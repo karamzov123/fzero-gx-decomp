@@ -21,14 +21,15 @@ void __AICallbackStackSwitch(register AIDCallback cb);
 extern const char *lbl_801A64D0;
 extern AISCallback lbl_801A69A0;
 extern AIDCallback lbl_801A69A4;
-extern u8 *lbl_801A69A8;
-extern volatile s32 lbl_801A69B0; // fzgx-allow: S2 SDK asynchronous state
-extern volatile s32 lbl_801A69B4; // fzgx-allow: S2 SDK asynchronous state
-extern OSTime lbl_801A69B8;
-extern OSTime lbl_801A69C0;
-extern OSTime lbl_801A69C8;
-extern OSTime lbl_801A69D0;
-extern OSTime lbl_801A69D8;
+OSTime lbl_801A69D8;
+OSTime lbl_801A69D0;
+OSTime lbl_801A69C8;
+OSTime lbl_801A69C0;
+OSTime lbl_801A69B8;
+volatile s32 lbl_801A69B4; /* fzgx-allow: S2 SDK asynchronous state */
+volatile s32 lbl_801A69B0; /* fzgx-allow: S2 SDK asynchronous state */
+u8 *lbl_801A69AC;
+u8 *lbl_801A69A8;
 
 u32 AIGetDSPSampleRate(void);
 u32 AIGetStreamPlayState(void);
@@ -231,7 +232,6 @@ void __AIDHandler(s16 interrupt, OSContext *context) {
 }
 
 extern u32 lbl_801A69E0;
-extern u8 *lbl_801A69AC;
 
 /* Dolphin SDK ai/ai.c: __AICallbackStackSwitch is a CodeWarrior asm function in the
  * original. It saves the stack pointer, switches r1 to the DMA callback stack, calls the

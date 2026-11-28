@@ -28,26 +28,26 @@ vu32 __DIRegs[16] : FZGX_ADDR___DIRegs;
 vu32 __PIRegs[12] : FZGX_ADDR___PIRegs;
 u32 __OSBusClock : FZGX_ADDR___OSBusClock;
 
-extern volatile BOOL StopAtNextInt; /* fzgx-allow: S2 SDK asynchronous state */
-extern u32 lbl_801A685C;
-extern DVDLowCallback Callback;
-extern DVDLowCallback lbl_801A6864;
-extern volatile BOOL WaitingCoverClose; /* fzgx-allow: S2 SDK asynchronous state */
+vu32 NextCommandNumber;
+volatile BOOL lbl_801A6898; /* fzgx-allow: S2 SDK asynchronous state */
+OSTime lbl_801A6890;
+volatile OSTime lbl_801A6888; /* fzgx-allow: S2 SDK asynchronous state */
+u32 WorkAroundSeekLocation;
+volatile u32 WorkAroundType; /* fzgx-allow: S2 SDK asynchronous state */
+BOOL lbl_801A6878;
+volatile BOOL WaitingCoverClose; /* fzgx-allow: S2 SDK asynchronous state */
+volatile u32 ResetOccurred; /* fzgx-allow: S2 SDK asynchronous state */
+volatile OSTime LastResetEnd; /* fzgx-allow: S2 SDK asynchronous state */
+DVDLowCallback lbl_801A6864;
+DVDLowCallback Callback;
+u32 lbl_801A685C;
+volatile BOOL StopAtNextInt; /* fzgx-allow: S2 SDK asynchronous state */
 extern BOOL Breaking;
-extern volatile u32 WorkAroundType; /* fzgx-allow: S2 SDK asynchronous state */
-extern u32 WorkAroundSeekLocation;
-extern vu32 NextCommandNumber;
-extern BOOL lbl_801A6878;
 extern u32 lbl_801A687C;
 extern u32 lbl_801A6880;
 extern u32 lbl_801A6884;
-extern volatile OSTime lbl_801A6888; /* fzgx-allow: S2 SDK asynchronous state */
 extern u32 lbl_801A688C;
-extern OSTime lbl_801A6890;
 extern u32 lbl_801A6894;
-extern volatile BOOL lbl_801A6898; /* fzgx-allow: S2 SDK asynchronous state */
-extern volatile OSTime LastResetEnd; // fzgx-allow: S2 SDK asynchronous state
-extern volatile u32 ResetOccurred; // fzgx-allow: S2 SDK asynchronous state
 extern BOOL lbl_801A6468;
 extern const f32 lbl_801A6F60;
 extern const f32 lbl_801A6F64;

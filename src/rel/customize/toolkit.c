@@ -383,7 +383,7 @@ extern s32 fn_1_45D0();
 
 Obj_3_bss_A2438 lbl_3_bss_A2438;
 u32 lbl_3_bss_A2454;
-u8 lbl_3_bss_A2458;
+u8 lbl_3_bss_A2458[8];
 
 static inline void InitCustomizeState(Obj_3_bss_A2438 *p) {
     p->unk_4 = 0x80000000;
@@ -403,7 +403,7 @@ void fn_3_1857C(void) {
     InitCustomizeState(&lbl_3_bss_A2438);
     lbl_3_bss_A2438.unk_0 = 0;
     lbl_3_bss_A2454 = fn_1_45D0(lbl_801A6410, 0x2000, lbl_3_data_3D14, 0x8C);
-    lbl_3_bss_A2458 = 1;
+    lbl_3_bss_A2458[0] = 1;
 }
 /* fzgx:end fn_3_1857C */
 

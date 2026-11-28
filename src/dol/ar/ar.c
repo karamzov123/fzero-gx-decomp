@@ -31,9 +31,12 @@ void ARStartDMA(u32 type, u32 mainmem_addr, u32 aram_addr, u32 length) {
     OSRestoreInterrupts(enabled);
 }
 
-extern u32 lbl_801A69F0;
-extern u32 *lbl_801A69F8;
-extern u32 lbl_801A69F4;
+volatile BOOL lbl_801A69FC; /* fzgx-allow: S2 SDK asynchronous state */
+u32 *lbl_801A69F8;
+u32 lbl_801A69F4;
+u32 lbl_801A69F0;
+u32 lbl_801A69EC;
+u32 lbl_801A69E8;
 
 u32 ARAlloc(u32 value) {
     register u32 previous;
@@ -75,7 +78,6 @@ extern const char *lbl_801A64D8;
 extern ARCallback lbl_801A69E0;
 
 // Hardware or OS state can change asynchronously.
-extern volatile BOOL lbl_801A69FC; // fzgx-allow: S2 SDK asynchronous state
 
 void __ARHandler(__OSInterrupt interrupt, OSContext *context);
 
@@ -124,9 +126,7 @@ void __ARClearInterrupt(void);
 
 extern u32 lbl_801A69E4;
 
-extern u32 lbl_801A69E8;
 
-extern u32 lbl_801A69EC;
 
 static inline void __ARClearInterrupt(void) {
     u16 tmp;

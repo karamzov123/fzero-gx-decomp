@@ -1,11 +1,19 @@
 #include "types.h"
 
 extern u8 lbl_8015D200[];
-extern void (*lbl_801A6AC0)(void *, u32);
-extern void (*lbl_801A6AC4)(void *, u32);
-extern u32 lbl_801A6AC8;
-extern u32 lbl_801A6ACC;
-extern u32 lbl_801A6AE0;
+u32 lbl_801A6AF0;
+u32 lbl_801A6AEC;
+u32 lbl_801A6AE8;
+u32 lbl_801A6AE4;
+u32 lbl_801A6AE0;
+u32 lbl_801A6ADC;
+u8 *lbl_801A6AD4__fzgx_offset_4;
+u8 *lbl_801A6AD4;
+u8 *lbl_801A6AD0;
+u32 lbl_801A6ACC;
+u32 lbl_801A6AC8;
+void (*lbl_801A6AC4)(void *, u32);
+void (*lbl_801A6AC0)(void *, u32);
 
 
 struct fn_80020D58_entry_a {
@@ -47,10 +55,6 @@ struct fn_80020D58_entry_b {
 };
 
 extern struct fn_80020D58_entry_b lbl_8015E880[];
-extern u32 lbl_801A6AE4;
-extern u32 lbl_801A6AE8;
-extern u32 lbl_801A6AEC;
-extern u32 lbl_801A6AF0;
 
 void fn_80020D58(void) {
     struct fn_80020D58_entry_a *entry_a;
@@ -132,7 +136,6 @@ struct fn_80020EA0_Arg0 {
     u32 unk_0;
 };
 
-extern u32 lbl_801A6AE4;
 
 void fn_80020EA0(struct fn_80020EA0_Arg0 *arg0) {
     arg0->unk_0 = (u32)((u8 *)&lbl_8015D200 + (lbl_801A6AE4 * 1920));
@@ -190,7 +193,6 @@ struct fn_80020F6C_Arg0 {
     u32 unk_0;
 };
 
-extern u32 lbl_801A6AE8;
 
 void fn_80020F6C(struct fn_80020F6C_Arg0 *arg0) {
     arg0->unk_0 = (u32)((u8 *)&lbl_8015E880 + (lbl_801A6AE8 * 1920));
@@ -200,20 +202,11 @@ struct fn_80020F88_Arg0 {
     u32 unk_0;
 };
 
-extern u32 lbl_801A6AEC;
 
 void fn_80020F88(struct fn_80020F88_Arg0 *arg0) {
     arg0->unk_0 = (u32)((u8 *)&lbl_8015E880 + (lbl_801A6AEC * 1920));
 }
 
-extern u8 *lbl_801A6AD0;
-extern u8 *lbl_801A6AD4;
-extern u8 *lbl_801A6AD4__fzgx_offset_4;
-extern u32 lbl_801A6ADC;
-extern u32 lbl_801A6AE4;
-extern u32 lbl_801A6AE8;
-extern u32 lbl_801A6AEC;
-extern u32 lbl_801A6AF0;
 extern u32 lbl_801A6B08;
 extern void DCInvalidateRange(void *, u32);
 extern void DCFlushRangeNoSync(void *, u32);
