@@ -489,7 +489,7 @@ typedef struct Fn847C_Dest {
     u32 unk_28;
 } Fn847C_Dest;
 
-extern void (*lbl_12_bss_4E40[2][4])(void *);
+void (*lbl_12_bss_4E40[2][4])(void *) __attribute__((aligned(32)));
 
 void fn_12_847C(void *obj, u32 arg1, s32 *arg2, u8 *arg3, s32 *arg4) {
     s32 ah;

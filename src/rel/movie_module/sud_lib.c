@@ -9,6 +9,17 @@ extern s32 lbl_12_bss_0;
 extern char lbl_12_rodata_0[49];
 extern u32 lbl_12_bss_4;
 
+extern s32 lbl_12_bss_0;
+extern u32 lbl_12_bss_4;
+
+
+
+__declspec(section ".data") u32 lbl_12_bss_4 __attribute__((aligned(4)));
+
+
+
+__declspec(section ".data") s32 lbl_12_bss_0 __attribute__((aligned(32)));
+
 /* fzgx:begin fn_12_4D4 */
 /* --- rel/movie_module/fn_12_4D4.c --- */
 
