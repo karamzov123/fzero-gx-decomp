@@ -166,7 +166,7 @@ typedef struct AdxSjdHandle {
     s32 header_length;
 } AdxSjdHandle;
 
-extern AdxSjdHandle lbl_801798C0[ADXSJD_MAX_HANDLES];
+AdxSjdHandle lbl_801798C0[ADXSJD_MAX_HANDLES];
 
 extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);

@@ -127,6 +127,7 @@ dol/adx/ax_rna_controls.c:
 
 dol/adx/ax_rna.c:
 	.text       start:0x8005A668 end:0x8005BE68 align:4
+	.bss        start:0x80190C78 end:0x80192BD0 align:4
 
 dol/fn_80046718.c:
 	.text       start:0x80046718 end:0x80046768 align:4
@@ -143,6 +144,7 @@ dol/av/avfile.c:
 
 dol/adx/adx_sjd.c:
 	.text       start:0x80041410 end:0x8004251C align:4
+	.bss        start:0x801798C0 end:0x8017A280 align:4
 
 dol/fn_8004ED18.c:
 	.text       start:0x8004ED18 end:0x8004ED3C align:4
@@ -210,6 +212,7 @@ dol/ahx/ahx_adxt.c:
 
 dol/adx/cri_cvfs.c:
 	.text       start:0x8005466C end:0x800555C0 align:4
+	.bss        start:0x80187430 end:0x801878B8 align:4
 
 dol/runtime/alloc.c:
 	.text       start:0x8007A150 end:0x8007B028 align:4
@@ -260,6 +263,7 @@ dol/os/heap.c:
 
 dol/av/game_main.c:
 	.text       start:0x800055E0 end:0x80005EDC align:4
+	.data       start:0x80095EA0 end:0x80095EC0 align:4
 
 dol/perf/perf.c:
 	.text       start:0x8003D4E0 end:0x8003E9EC align:4
@@ -765,6 +769,7 @@ dol/os/OSThread.c:
 
 dol/adx/adx_tlk.c:
 	.text       start:0x8004B7F4 end:0x8004D220 align:4
+	.data       start:0x8012B910 end:0x8012B918 align:4
 
 dol/trk/msghndlr.c:
 	.text       start:0x8008983C end:0x8008A5AC align:4
@@ -1028,9 +1033,6 @@ dol/data/CommandList.c:
 
 dol/data/TRK_Use_BBA.c:
 	.bss        start:0x801A5648 end:0x801A63B0 align:8
-
-dol/data/lbl_80095EA0.c:
-	.data       start:0x80095EA0 end:0x80095EC0 align:32
 
 dol/data/lbl_80095EC0.c:
 	.data       start:0x80095EC0 end:0x80121EC0 align:32
@@ -1393,9 +1395,6 @@ dol/data/lbl_80178CA8.c:
 dol/data/lbl_80178CB8.c:
 	.bss        start:0x80178CB8 end:0x801798C0 align:8
 
-dol/data/lbl_801798C0.c:
-	.bss        start:0x801798C0 end:0x8017A280 align:8
-
 dol/data/lbl_8017A280.c:
 	.bss        start:0x8017A280 end:0x8017A288 align:8
 
@@ -1468,9 +1467,6 @@ dol/data/lbl_801873C0.c:
 dol/data/lbl_801873D8.c:
 	.bss        start:0x801873D8 end:0x80187430 align:8
 
-dol/data/lbl_80187430.c:
-	.bss        start:0x80187430 end:0x801878B8 align:8
-
 dol/data/lbl_801878B8.c:
 	.bss        start:0x801878B8 end:0x801878C8 align:8
 
@@ -1506,15 +1502,6 @@ dol/data/lbl_80190178.c:
 
 dol/data/lbl_80190B70.c:
 	.bss        start:0x80190B70 end:0x80190C78 align:8
-
-dol/data/axrna_init_cnt.c:
-	.bss        start:0x80190C78 end:0x80190C80 align:8
-
-dol/data/lbl_80190C80.c:
-	.bss        start:0x80190C80 end:0x80190C88 align:8
-
-dol/data/axrna_update_pos.c:
-	.bss        start:0x80190C88 end:0x80192BD0 align:8
 
 dol/data/lbl_80192BD0.c:
 	.bss        start:0x80192BD0 end:0x80192D68 align:8
@@ -2244,9 +2231,6 @@ dol/data/lbl_801A78F8.c:
 
 dol/data/lbl_8012B8F8.c:
 	.data       start:0x8012B8F8 end:0x8012B900 align:8
-
-dol/data/lbl_8012B910.c:
-	.data       start:0x8012B910 end:0x8012B918 align:16
 
 dol/data/lbl_8012B938.c:
 	.data       start:0x8012B938 end:0x8012D9B8 align:8

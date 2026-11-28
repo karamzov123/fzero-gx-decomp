@@ -110,7 +110,7 @@ __declspec(section ".data") u32 lbl_8017E5B8;
 
 extern ADXTHandle lbl_80178CBC[16];
 extern s32 lbl_80178CB8[];
-extern u32 lbl_8012B910[];
+u32 lbl_8012B910[2] = { 1, 0 };
 extern const char lbl_80090A28[];
 extern const char lbl_80090A58[];
 extern const char lbl_80090A80[];

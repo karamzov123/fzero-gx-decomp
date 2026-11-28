@@ -29,7 +29,7 @@ extern u32 lbl_801A66CC;
 extern u8 lbl_801A66B0[4];
 extern char lbl_801A63C4[8];
 extern u8 lbl_801A66AC;
-extern char lbl_80095EA0[15];
+char lbl_80095EA0[15] = "fze.sample.rel";
 extern u8 lbl_8015B920[];
 extern u32 lbl_801A63D0;
 extern GXColor lbl_801A6E58;
