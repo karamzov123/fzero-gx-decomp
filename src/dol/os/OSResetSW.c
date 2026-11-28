@@ -15,7 +15,8 @@ extern OSResetCallback lbl_801A67D8;
 
 extern BOOL lbl_801A67DC;
 
-extern BOOL lbl_801A67E0;
+OSTime lbl_801A67E8;
+BOOL lbl_801A67E0;
 
 extern OSTime lbl_801A67F0;
 
@@ -42,10 +43,6 @@ void __OSResetSWInterruptHandler(__OSInterrupt interrupt, OSContext *context) {
 extern OSTime __OSStartTime;
 
 u8 GameChoice : FZGX_ADDR_GameChoice;
-
-
-
-extern OSTime lbl_801A67E8;
 
 
 BOOL OSGetResetButtonState(void) {

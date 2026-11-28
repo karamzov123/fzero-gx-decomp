@@ -298,7 +298,10 @@ s32 OSEnableScheduler();
 
 
 
-extern OSInterruptMask lbl_80123A60[];
+OSInterruptMask lbl_80123A60[12] __attribute__((aligned(32))) = {
+    0x00000100U, 0x00000040U, 0xF8000000U, 0x00000200U, 0x00000080U, 0x00003000U,
+    0x00000020U, 0x03FF8C00U, 0x04000000U, 0x00004000U, 0xFFFFFFFFU, 0x00000000U
+};
 
 static inline __OSInterruptHandler GetInterruptHandlerInline(__OSInterrupt interrupt) {
     return InterruptHandlerTable[interrupt];

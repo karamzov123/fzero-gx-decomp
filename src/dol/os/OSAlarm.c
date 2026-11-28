@@ -12,7 +12,7 @@ extern void *__OSGetExceptionHandler(u32 exception);
 extern void __OSSetExceptionHandler(u32 exception, void *handler);
 static void DecrementerExceptionHandler(register __OSException exception, register OSContext *context);
 
-extern struct OSAlarmQueue {
+struct OSAlarmQueue {
     OSAlarm *head;
     OSAlarm *tail;
 } AlarmQueue;

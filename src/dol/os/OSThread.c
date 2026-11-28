@@ -27,7 +27,7 @@ struct SDK_OSThread____bss_0 {
 
 extern vu32 RunQueueBits;
 extern volatile BOOL RunQueueHint; /* fzgx-allow: S2 SDK asynchronous state */
-extern vs32 Reschedule;
+vs32 Reschedule;
 extern OSSwitchThreadCallback SwitchThreadCallback;
 extern u8 _stack_addr[];
 extern u8 _stack_end[];

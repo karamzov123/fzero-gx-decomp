@@ -9,7 +9,7 @@
 #include "sdk_addresses.h"
 
 extern CARDControl lbl_80177960[2];
-extern u16 lbl_801A6BC0;
+u16 lbl_801A6BC0 __attribute__((aligned(32)));
 extern u32 lbl_801A650C;
 
 void OSCancelAlarm(OSAlarm *alarm);

@@ -22134,35 +22134,6 @@
     "unit_size": 120,
     "unit_start": 2148912560
   },
-  "main:AlarmQueue": {
-    "address": 2149214088,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "OSAlarmQueue AlarmQueue",
-        "path": "src/dol/OSInitAlarm.c"
-      }
-    ],
-    "definition": "u8 AlarmQueue[8]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "DecrementerExceptionCallback",
-      "InsertAlarm",
-      "OSCancelAlarm",
-      "OSInitAlarm"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-    "size": 8,
-    "source": "dol/data/AlarmQueue.c",
-    "symbol": "AlarmQueue",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 2149214088
-  },
   "main:AreWeInitialized": {
     "address": 2149214056,
     "align": 8,
@@ -23623,47 +23594,6 @@
     "unit_size": 8,
     "unit_start": 2149214416
   },
-  "main:Reschedule": {
-    "address": 2149214208,
-    "align": 32,
-    "declarations": [
-      {
-        "declaration": "u32 Reschedule",
-        "path": "src/dol/OSDisableScheduler.c"
-      },
-      {
-        "declaration": "int Reschedule",
-        "path": "src/dol/OSEnableScheduler.c"
-      },
-      {
-        "declaration": "vs32 Reschedule",
-        "path": "src/dol/SelectThread.c"
-      },
-      {
-        "declaration": "vs32 Reschedule",
-        "path": "src/dol/__OSThreadInit.c"
-      }
-    ],
-    "definition": "u32 Reschedule",
-    "method": "declared-bss",
-    "module": "main",
-    "references": [
-      "OSDisableScheduler",
-      "OSEnableScheduler",
-      "SelectThread",
-      "__OSThreadInit"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 4,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/Reschedule.c",
-    "symbol": "Reschedule",
-    "unit_align": 32,
-    "unit_size": 8,
-    "unit_start": 2149214208
-  },
   "main:ResetFunctionInfo": {
     "address": 2148678368,
     "align": 32,
@@ -23701,37 +23631,6 @@
     "unit_align": 32,
     "unit_size": 16,
     "unit_start": 2148678368
-  },
-  "main:ResetFunctionQueue": {
-    "address": 2149214160,
-    "align": 16,
-    "declarations": [
-      {
-        "declaration": "OSResetQueue ResetFunctionQueue",
-        "path": "src/dol/OSRegisterResetFunction.c"
-      },
-      {
-        "declaration": "u32 ResetFunctionQueue",
-        "path": "src/dol/OSResetSystem.c"
-      }
-    ],
-    "definition": "u8 ResetFunctionQueue[8]",
-    "method": "opaque-bss-header-mismatch",
-    "module": "main",
-    "references": [
-      "OSRegisterResetFunction",
-      "OSResetSystem"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-    "size": 8,
-    "source": "dol/data/ResetFunctionQueue.c",
-    "symbol": "ResetFunctionQueue",
-    "unit_align": 16,
-    "unit_size": 8,
-    "unit_start": 2149214160
   },
   "main:ResetOccurred": {
     "address": 2149214320,
@@ -28575,34 +28474,6 @@
     "unit_size": 128,
     "unit_start": 2148077920
   },
-  "main:lbl_800911E0": {
-    "address": 2148078048,
-    "align": 32,
-    "declarations": [
-      {
-        "declaration": "const int lbl_800911E0[16]",
-        "path": "src/dol/fn_8004F55C.c"
-      }
-    ],
-    "definition": "const int lbl_800911E0[16]",
-    "method": "typed-data",
-    "module": "main",
-    "references": [
-      "fn_8004F00C",
-      "fn_8004F26C",
-      "fn_8004F55C"
-    ],
-    "relocations": [],
-    "section": ".rodata",
-    "section_size": 64,
-    "sha256": "98257f6b2ba4c6da8dbbb4f0e8a3712e6c7b43972a14fd919763cbaafef2aa32",
-    "size": 64,
-    "source": "dol/data/lbl_800911E0.c",
-    "symbol": "lbl_800911E0",
-    "unit_align": 32,
-    "unit_size": 64,
-    "unit_start": 2148078048
-  },
   "main:lbl_80091390": {
     "address": 2148078480,
     "align": 16,
@@ -29575,32 +29446,6 @@
     "unit_align": 16,
     "unit_size": 64,
     "unit_start": 2148082416
-  },
-  "main:lbl_80092330": {
-    "address": 2148082480,
-    "align": 16,
-    "declarations": [
-      {
-        "declaration": "u8 lbl_80092330[]",
-        "path": "src/dol/fn_80058498.c"
-      }
-    ],
-    "definition": "const u8 lbl_80092330[]",
-    "method": "typed-data",
-    "module": "main",
-    "references": [
-      "fn_80058498"
-    ],
-    "relocations": [],
-    "section": ".rodata",
-    "section_size": 16,
-    "sha256": "b7e5d29a2e1ce6d58f15b5ca261e95e236c7ec861de331e67f97d556db90a82d",
-    "size": 16,
-    "source": "dol/data/lbl_80092330.c",
-    "symbol": "lbl_80092330",
-    "unit_align": 16,
-    "unit_size": 16,
-    "unit_start": 2148082480
   },
   "main:lbl_80092340": {
     "address": 2148082496,
@@ -32029,32 +31874,6 @@
     "unit_size": 2448,
     "unit_start": 2148675792
   },
-  "main:lbl_80123A60": {
-    "address": 2148678240,
-    "align": 32,
-    "declarations": [
-      {
-        "declaration": "OSInterruptMask lbl_80123A60[]",
-        "path": "src/dol/__OSDispatchInterrupt.c"
-      }
-    ],
-    "definition": "u32 lbl_80123A60[12]",
-    "method": "typed-data",
-    "module": "main",
-    "references": [
-      "__OSDispatchInterrupt"
-    ],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 48,
-    "sha256": "879d5430bf35c242284261d8098739682ba8b4a782105cf0c5adffc51456af62",
-    "size": 48,
-    "source": "dol/data/lbl_80123A60.c",
-    "symbol": "lbl_80123A60",
-    "unit_align": 32,
-    "unit_size": 48,
-    "unit_start": 2148678240
-  },
   "main:lbl_80123A90": {
     "address": 2148678288,
     "align": 16,
@@ -32096,58 +31915,6 @@
     "unit_align": 8,
     "unit_size": 40,
     "unit_start": 2148678328
-  },
-  "main:lbl_80123AF0": {
-    "address": 2148678384,
-    "align": 16,
-    "declarations": [
-      {
-        "declaration": "s32 lbl_80123AF0[12]",
-        "path": "src/dol/GetDates.c"
-      }
-    ],
-    "definition": "s32 lbl_80123AF0[12]",
-    "method": "typed-data",
-    "module": "main",
-    "references": [
-      "GetDates"
-    ],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 48,
-    "sha256": "cfccb814107befbfadf8d3c33a6635ee499d68a7187b6c4ad231c4ad935e2dda",
-    "size": 48,
-    "source": "dol/data/lbl_80123AF0.c",
-    "symbol": "lbl_80123AF0",
-    "unit_align": 16,
-    "unit_size": 48,
-    "unit_start": 2148678384
-  },
-  "main:lbl_80123B20": {
-    "address": 2148678432,
-    "align": 32,
-    "declarations": [
-      {
-        "declaration": "s32 lbl_80123B20[12]",
-        "path": "src/dol/GetDates.c"
-      }
-    ],
-    "definition": "s32 lbl_80123B20[12]",
-    "method": "typed-data",
-    "module": "main",
-    "references": [
-      "GetDates"
-    ],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 48,
-    "sha256": "e7ca51f9af3f824f8f5c56a12e71a161cc7d0fdbf4107a6ccf7d8fce92fe94e5",
-    "size": 48,
-    "source": "dol/data/lbl_80123B20.c",
-    "symbol": "lbl_80123B20",
-    "unit_align": 32,
-    "unit_size": 48,
-    "unit_start": 2148678432
   },
   "main:lbl_80123B50": {
     "address": 2148678480,
@@ -33424,32 +33191,6 @@
     "unit_size": 144,
     "unit_start": 2148709976
   },
-  "main:lbl_8012B6E8": {
-    "address": 2148710120,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "int lbl_8012B6E8",
-        "path": "src/dol/fn_800411F4.c"
-      }
-    ],
-    "definition": "u32 lbl_8012B6E8[2]",
-    "method": "typed-data",
-    "module": "main",
-    "references": [
-      "fn_800411F4"
-    ],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 8,
-    "sha256": "cbbc48750debb8535093b3deaf88ac7f4cff87425576a58de2bac754acdb4616",
-    "size": 8,
-    "source": "dol/data/lbl_8012B6E8.c",
-    "symbol": "lbl_8012B6E8",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 2148710120
-  },
   "main:lbl_8012B6F0": {
     "address": 2148710128,
     "align": 16,
@@ -33605,32 +33346,6 @@
     "unit_align": 8,
     "unit_size": 8,
     "unit_start": 2148710648
-  },
-  "main:lbl_8012B900": {
-    "address": 2148710656,
-    "align": 32,
-    "declarations": [
-      {
-        "declaration": "s32 lbl_8012B900[4]",
-        "path": "src/dol/fn_8004B4E0.c"
-      }
-    ],
-    "definition": "s32 lbl_8012B900[4]",
-    "method": "typed-data",
-    "module": "main",
-    "references": [
-      "fn_8004B4E0"
-    ],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 16,
-    "sha256": "4911c6d6333bcae33708f7e1ea651b522dd8083d0165fedfdac304781b5edc2f",
-    "size": 16,
-    "source": "dol/data/lbl_8012B900.c",
-    "symbol": "lbl_8012B900",
-    "unit_align": 32,
-    "unit_size": 16,
-    "unit_start": 2148710656
   },
   "main:lbl_8012B910": {
     "address": 2148710672,
@@ -37194,57 +36909,6 @@
     "unit_align": 8,
     "unit_size": 8,
     "unit_start": 2149046016
-  },
-  "main:lbl_8017D708": {
-    "address": 2149046024,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "ADXStream lbl_8017D708[ADXSTM_NUM_OBJECTS]",
-        "path": "src/dol/ADXSTM_ExecServer.c"
-      },
-      {
-        "declaration": "Stream lbl_8017D708[40]",
-        "path": "src/dol/fn_8004AC58.c"
-      },
-      {
-        "declaration": "Stream lbl_8017D708[40]",
-        "path": "src/dol/fn_8004AEF0.c"
-      },
-      {
-        "declaration": "Stream lbl_8017D708[40]",
-        "path": "src/dol/fn_8004B1DC.c"
-      },
-      {
-        "declaration": "AdxStm lbl_8017D708[40]",
-        "path": "src/dol/fn_8004B4E0.c"
-      },
-      {
-        "declaration": "u32 lbl_8017D708[]",
-        "path": "src/dol/fn_8004B7A0.c"
-      }
-    ],
-    "definition": "u8 lbl_8017D708[3680]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "ADXSTM_ExecServer",
-      "fn_8004AC58",
-      "fn_8004AEF0",
-      "fn_8004B1DC",
-      "fn_8004B4E0",
-      "fn_8004B7A0"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 3680,
-    "sha256": "5bf20baa8e81253184e83e29702e76687430b972a8233683351fa1a158abdcff",
-    "size": 3680,
-    "source": "dol/data/lbl_8017D708.c",
-    "symbol": "lbl_8017D708",
-    "unit_align": 8,
-    "unit_size": 3680,
-    "unit_start": 2149046024
   },
   "main:lbl_8017E568": {
     "address": 2149049704,
@@ -50121,63 +49785,6 @@
     "unit_size": 8,
     "unit_start": 2149214168
   },
-  "main:lbl_801A67E0": {
-    "address": 2149214176,
-    "align": 32,
-    "declarations": [
-      {
-        "declaration": "BOOL lbl_801A67E0",
-        "path": "src/dol/OSGetResetButtonState.c"
-      },
-      {
-        "declaration": "BOOL lbl_801A67E0",
-        "path": "src/dol/__OSResetSWInterruptHandler.c"
-      }
-    ],
-    "definition": "u8 lbl_801A67E0[8]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "OSGetResetButtonState",
-      "__OSResetSWInterruptHandler"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-    "size": 8,
-    "source": "dol/data/lbl_801A67E0.c",
-    "symbol": "lbl_801A67E0",
-    "unit_align": 32,
-    "unit_size": 8,
-    "unit_start": 2149214176
-  },
-  "main:lbl_801A67E8": {
-    "address": 2149214184,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "OSTime lbl_801A67E8",
-        "path": "src/dol/OSGetResetButtonState.c"
-      }
-    ],
-    "definition": "u8 lbl_801A67E8[8]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "OSGetResetButtonState"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-    "size": 8,
-    "source": "dol/data/lbl_801A67E8.c",
-    "symbol": "lbl_801A67E8",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 2149214184
-  },
   "main:lbl_801A67F0": {
     "address": 2149214192,
     "align": 16,
@@ -54846,42 +54453,6 @@
     "unit_align": 8,
     "unit_size": 8,
     "unit_start": 2149215160
-  },
-  "main:lbl_801A6BC0": {
-    "address": 2149215168,
-    "align": 32,
-    "declarations": [
-      {
-        "declaration": "u16 lbl_801A6BC0[4]",
-        "path": "src/dol/CARDInit.c"
-      },
-      {
-        "declaration": "u16 lbl_801A6BC0",
-        "path": "src/dol/fn_8002A744.c"
-      },
-      {
-        "declaration": "u16 lbl_801A6BC0",
-        "path": "src/dol/fn_8002A74C.c"
-      }
-    ],
-    "definition": "u16 lbl_801A6BC0[4]",
-    "method": "declared-bss",
-    "module": "main",
-    "references": [
-      "CARDInit",
-      "fn_8002A744",
-      "fn_8002A74C"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-    "size": 8,
-    "source": "dol/data/lbl_801A6BC0.c",
-    "symbol": "lbl_801A6BC0",
-    "unit_align": 32,
-    "unit_size": 8,
-    "unit_start": 2149215168
   },
   "main:lbl_801A6BF0": {
     "address": 2149215216,

@@ -6,7 +6,10 @@ extern void *memset(void *dst, int val, u32 n);
 extern u32 lbl_8018B2A0[];
 extern u32 lbl_8018B2A4[];
 extern u8 lbl_80132300[];
-extern u8 lbl_80092330[];
+const u8 lbl_80092330[16] __attribute__((aligned(16))) = {
+    0x3BU, 0x9AU, 0x9EU, 0x81U, 0x0DU, 0xBBU, 0x11U, 0xD2U,
+    0xA6U, 0xBFU, 0x44U, 0x45U, 0x53U, 0x54U, 0x00U, 0x00U
+};
 extern const f32 lbl_8009232C[];
 
 

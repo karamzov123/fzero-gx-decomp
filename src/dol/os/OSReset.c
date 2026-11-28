@@ -10,7 +10,7 @@ typedef struct OSResetQueue {
     OSResetFunctionInfo *last;
 } OSResetQueue;
 
-extern OSResetQueue ResetFunctionQueue;
+OSResetQueue ResetFunctionQueue;
 
 void OSRegisterResetFunction(OSResetFunctionInfo *func) {
     OSResetFunctionInfo *tmp;

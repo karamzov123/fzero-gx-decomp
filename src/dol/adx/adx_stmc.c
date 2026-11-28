@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 lbl_8017D708[3680];
+u8 lbl_8017D708[3680];
 extern s32 lbl_8017D6FC;
 extern void fn_800547C8(void *);
 extern void fn_80054AB0(void *);
@@ -723,7 +723,9 @@ typedef struct AdxStm {
     s32 unk_58;
 } AdxStm;
 
-extern s32 lbl_8012B900[4];
+s32 lbl_8012B900[4] __attribute__((aligned(32))) = {
+    16, 16, 24, 0
+};
 extern s32 lbl_8017D6F8[];
 extern void fn_80046738(void);
 extern void fn_80046718(void);
