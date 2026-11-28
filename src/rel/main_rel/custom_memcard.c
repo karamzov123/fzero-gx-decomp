@@ -414,7 +414,7 @@ void fn_1_13198C(s16 idx, void *a1, void *a2, EntryObj *a3, EntryObj *a4, s32 mo
 
     fn_8006F038((Vec3 *)a1, (Vec3 *)a2, 0);
     lbl_8006DCDC();
-    fn_1_F7870((u32)&lbl_1_data_1E5C0);
+    fn_1_F7870(&lbl_1_data_1E5C0);
 
     mask[0] = (*(((lbl_1_rodata_8610) + ((0)))));
     mask[1] = (*(((lbl_1_rodata_8610) + ((1)))));

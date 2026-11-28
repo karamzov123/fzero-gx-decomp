@@ -10540,10 +10540,10 @@ void fn_1_11677C(void *arg0) {
     lbl_8006DBAC((void *)lab_t0);
     lbl_8006E1B0((void *)((Vec3 *)(v2 + 40)), (void *)((Vec3 *)(v2 + 16)));
     lbl_8006D758();
-    lbl_8006E0A4((void *)((u32)&lbl_1_bss_89750));
+    lbl_8006E0A4((void *)&lbl_1_bss_89750);
     lbl_8006E0B4(-*(f32 *)(v2 + 16), -*(f32 *)(v2 + 20), -*(f32 *)(v2 + 24));
     lbl_8006DFC4((void *)((Vec3 *)(v46 + 136)));
-    lbl_8006DB74((void *)((u32)&loc_9C));
+    lbl_8006DB74((void *)&loc_9C);
     v3 = v2;
     *(struct fn_1_11677C_Copy12 *)((u8 *)v2 + 16) = *(struct fn_1_11677C_Copy12 *)&lbl_1_bss_89750;
     break;
@@ -10601,7 +10601,7 @@ void fn_1_11677C(void *arg0) {
     lbl_8006D668((void *)((struct Sig_fn_1_129D9C_fn_1_129D9C_vec *)&loc_84));
     fn_8006E978((void *)((f32 *)&loc_74), (void *)((Vec3 *)&loc_84), (void *)((Vec3 *)&loc_90));
     mathutil_mtxA_from_quat(&loc_74);
-    lbl_8006DB74((void *)((u32)&loc_CC));
+    lbl_8006DB74((void *)&loc_CC);
     lab_t0 = (Vec3 *)&loc_9C;
     lbl_8006DBAC((void *)lab_t0);
     {

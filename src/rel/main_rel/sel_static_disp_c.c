@@ -1207,7 +1207,7 @@ void fn_1_14A328(void) {
     *(f32 *)((u8 *)v3 + 0) = (f32)(s32)v10;
     } else {
     v11 = &lbl_1_bss_8E530;
-    v12 = (void *)(u32)&lbl_1_bss_8E538;
+    v12 = (void *)&lbl_1_bss_8E538;
     t1 = fn_1_8623C();
     v13 = fzgx_obj_lbl_1_bss_8E548;
     v1 = *((u8 *)&lbl_1_bss_3C30 + t1 * 160 + lbl_1_bss_3C30.unk_A7 + 226);

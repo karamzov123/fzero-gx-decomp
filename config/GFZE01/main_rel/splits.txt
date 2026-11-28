@@ -352,9 +352,6 @@ rel/main_rel/archive/fn_1_12AF50.c:
 rel/main_rel/archive/fn_1_12B3BC.c:
 	.text       start:0x0012B3BC end:0x0012B664 align:4
 
-rel/main_rel/archive/fn_1_12C0EC.c:
-	.text       start:0x0012C0EC end:0x0012C524 align:4
-
 rel/main_rel/archive/fn_1_12E424.c:
 	.text       start:0x0012E424 end:0x0012F028 align:4
 
@@ -539,7 +536,7 @@ rel/main_rel/bg_cas_c/fn_1_FD1D4.c:
 	.text       start:0x000FD1D4 end:0x000FD27C align:4
 
 rel/main_rel/archive/fn_1_12BF7C.c:
-	.text       start:0x0012BF7C end:0x0012C0EC align:4
+	.text       start:0x0012BF7C end:0x0012C524 align:4
 
 
 rel/main_rel/sel_static_disp/fn_1_13923C.c:
@@ -726,11 +723,8 @@ rel/main_rel/bg_common/fn_1_106DB4.c:
 	.text       start:0x00106DB4 end:0x00106EB0 align:4
 	.data       start:0x0003F408 end:0x0003F428 align:8
 
-rel/main_rel/archive/fn_1_12A9BC.c:
-	.text       start:0x0012A9BC end:0x0012AC28 align:4
-
 rel/main_rel/archive/fn_1_12A8A4.c:
-	.text       start:0x0012A8A4 end:0x0012A9BC align:4
+	.text       start:0x0012A8A4 end:0x0012AC28 align:4
 
 
 rel/main_rel/driver_b/fn_1_A9868.c:
@@ -763,7 +757,7 @@ rel/main_rel/sel_static_disp/fn_1_14108C.c:
 	.text       start:0x0014108C end:0x00141338 align:4
 
 rel/main_rel/live_camera/fn_1_11ABC.c:
-	.text       start:0x00011ABC end:0x00011C08 align:4
+	.text       start:0x00011ABC end:0x00011E98 align:4
 
 rel/main_rel/sel_static_disp/fn_1_1373B0.c:
 	.text       start:0x001373B0 end:0x00138A04 align:4
@@ -941,9 +935,6 @@ rel/main_rel/screen_effect/fn_1_727BC.c:
 	.text       start:0x000727BC end:0x00077B80 align:4
 	.data       start:0x0001D960 end:0x0001DCF0 align:8
 
-rel/main_rel/motasglist_b/fn_1_449A8.c:
-	.text       start:0x000449A8 end:0x00044A74 align:4
-
 
 rel/main_rel/live_camera/fn_1_11544.c:
 	.text       start:0x00011544 end:0x00011748 align:4
@@ -1055,7 +1046,7 @@ rel/main_rel/bg_common/fn_1_103D28.c:
 	.text       start:0x00103D28 end:0x00103FCC align:4
 
 rel/main_rel/bg_common/fn_1_105BD8.c:
-	.text       start:0x00105BD8 end:0x00105CC8 align:4
+	.text       start:0x00105BD8 end:0x00106084 align:4
 
 rel/main_rel/sound/fn_1_A33F0.c:
 	.text       start:0x000A33F0 end:0x000A358C align:4
@@ -1490,7 +1481,7 @@ rel/main_rel/effect_car/fn_1_6CF3C.c:
 	.text       start:0x0006CF3C end:0x0006D488 align:4
 
 rel/main_rel/motasglist_b/fn_1_442D8.c:
-	.text       start:0x000442D8 end:0x000449A8 align:4
+	.text       start:0x000442D8 end:0x000451E4 align:4
 
 
 rel/main_rel/ghost/fn_1_EE530.c:
@@ -1644,9 +1635,6 @@ rel/main_rel/live_camera/fn_1_107B8.c:
 	.text       start:0x000107B8 end:0x00010AF0 align:4
 
 
-
-rel/main_rel/live_camera/fn_1_11C08.c:
-	.text       start:0x00011C08 end:0x00011E98 align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14E2DC.c:
 	.text       start:0x0014E2DC end:0x0014E5E4 align:4
@@ -7275,9 +7263,6 @@ rel/main_rel/sel_static_disp/fn_1_14083C.c:
 rel/main_rel/enemy_ctrl/fn_1_C3A0C.c:
 	.text       start:0x000C3A0C end:0x000C40A0 align:4
 
-rel/main_rel/motasglist_b/fn_1_44A74.c:
-	.text       start:0x00044A74 end:0x000451E4 align:4
-
 rel/main_rel/camera_c/fn_1_B724.c:
 	.text       start:0x0000B724 end:0x0000B81C align:4
 
@@ -9365,9 +9350,6 @@ rel/main_rel/data/lbl_1_data_4C810.c:
 
 rel/main_rel/data/lbl_1_data_4C980.c:
 	.data       start:0x0004C980 end:0x0004C9C1 align:8
-
-rel/main_rel/bg_common/fn_1_105CC8.c:
-	.text       start:0x00105CC8 end:0x00106084 align:4
 
 rel/main_rel/sound/fn_1_A47F4.c:
 	.text       start:0x000A47F4 end:0x000A4BC8 align:4

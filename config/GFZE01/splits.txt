@@ -114,8 +114,8 @@ dol/fn_8005A5BC.c:
 dol/adx/ax_rna_controls.c:
 	.text       start:0x8005A628 end:0x8005A668 align:4
 
-dol/AXRNA_SetAdjsfreqFlg.c:
-	.text       start:0x8005A668 end:0x8005ADBC align:4
+dol/adx/ax_rna.c:
+	.text       start:0x8005A668 end:0x8005BE68 align:4
 
 dol/fn_80046718.c:
 	.text       start:0x80046718 end:0x80046768 align:4
@@ -417,8 +417,6 @@ dol/trk/dolphin_trk.c:
 dol/trk/dolphin_trk_glue.c:
 	.text       start:0x8008D224 end:0x8008D77C align:4
 
-dol/AXRNA_Destroy.c:
-	.text       start:0x8005B464 end:0x8005B534 align:4
 
 dol/adx/gcci.c:
 	.text       start:0x800555C0 end:0x800565F0 align:4
@@ -577,8 +575,6 @@ dol/adx/adx_errs.c:
 dol/adx/adx_xpnd.c:
 	.text       start:0x8004E098 end:0x8004E4DC align:4
 
-dol/axrna_voice_drop.c:
-	.text       start:0x8005BC20 end:0x8005BDD4 align:4
 
 dol/runtime/direct_io.c:
 	.text       start:0x8007EDB4 end:0x8007F508 align:4
@@ -777,8 +773,6 @@ dol/runtime/GCN_Mem_Alloc.c:
 dol/adx/sj_mem.c:
 	.text       start:0x80057774 end:0x80057D88 align:4
 
-dol/axrna_end_trans.c:
-	.text       start:0x8005ADBC end:0x8005B464 align:4
 
 dol/runtime/rand.c:
 	.text       start:0x80082908 end:0x80082928 align:4
@@ -915,11 +909,7 @@ dol/adx/adx_bau.c:
 dol/adx/svm.c:
 	.text       start:0x80058A40 end:0x80059BAC
 
-dol/AXRNA_Init.c:
-	.text       start:0x8005BDD4 end:0x8005BE68 align:4
 
-dol/AXRNA_Create.c:
-	.text       start:0x8005B534 end:0x8005BC20 align:4
 
 dol/fn_8008AF40.c:
 	.text       start:0x8008AF40 end:0x8008AF58 align:4

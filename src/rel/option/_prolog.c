@@ -5487,7 +5487,7 @@ void fn_4_AC58(void) {
 void fn_4_ACF0(void) {
     u32 v0;
     u32 t0;
-    t0 = fn_1_BA144((u32 *)(u32)&lbl_4_bss_5630);
+    t0 = fn_1_BA144((u32 *)&lbl_4_bss_5630);
     v0 = t0;
     if (t0 == 0) {
     lbl_4_data_2F1C = 1;

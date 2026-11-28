@@ -1470,7 +1470,7 @@ extern int fn_1_D6698(void);
 extern int fn_1_D66B0(void);
 extern void fn_1_D66F8(u8 arg0, u8 *arg1, s8 *arg2);
 extern int fn_1_D6740();
-extern void fn_1_F7870(u32);
+extern void fn_1_F7870(void *);
 extern s32 fn_1_F89E4(u8);
 extern u8 fn_1_F8CF0(s32);
 extern void fn_1_FC414(void *arg0, void *arg1);
@@ -1994,7 +1994,7 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
   *(f32 *)&loc_A0.unk_C=0.3f;
   *(f32 *)&loc_A0.unk_10=0.7f;
   *(f32 *)&loc_A0.unk_14=-1.0f;
-  fn_1_F7870((u32)&loc_A0);
+  fn_1_F7870(&loc_A0);
   fn_1_149CA4(48,69,180,270);
   lbl_8006D7F4(fn_1_520F8(138),208.0f,-1000.0f);
   lbl_8006E14C(-50.0f);

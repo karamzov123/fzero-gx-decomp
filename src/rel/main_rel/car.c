@@ -5630,7 +5630,7 @@ void fn_1_7F954(Car *arg0, u32 arg1) {
     v1++;
 }
     }
-    fn_1_46B4((*((struct fn_1_7F954_lbl_801A6410 *)&lbl_801A6410)).unk_0, (u32)arg0, (const char *)((u32)&lbl_1_data_1FFF0), 691);
+    fn_1_46B4((*((struct fn_1_7F954_lbl_801A6410 *)&lbl_801A6410)).unk_0, (u32)arg0, (const char *)&lbl_1_data_1FFF0, 691);
     v3 = lbl_1_bss_6D82C;
     v4 = v3;
     if (v3 != 0) {
@@ -5654,7 +5654,7 @@ void fn_1_7FA04(Car *arg0) {
     v1++;
     v0++;
     }
-    fn_1_46B4((*((struct fn_1_7FA04_lbl_801A6410 *)&lbl_801A6410)).unk_0, (u32)arg0, (const char *)((u32)&lbl_1_data_1FFF0), 709);
+    fn_1_46B4((*((struct fn_1_7FA04_lbl_801A6410 *)&lbl_801A6410)).unk_0, (u32)arg0, (const char *)&lbl_1_data_1FFF0, 709);
     v2 = lbl_1_bss_6D82C;
     v3 = v2;
     if (v2 != 0) {

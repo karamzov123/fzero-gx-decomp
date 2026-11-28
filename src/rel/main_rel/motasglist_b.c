@@ -1759,7 +1759,7 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} Vec3;
+} fn_1_449A8_Vec3;
 
 typedef struct {
     f32 x;
@@ -1773,8 +1773,8 @@ typedef struct {
 } TmpMtx;
 
 void fn_1_449A8(void *vector) {
-    Vec3 src;
-    Vec3 v;
+    fn_1_449A8_Vec3 src;
+    fn_1_449A8_Vec3 v;
     Quat q;
     TmpMtx m;
     Vec4 *p;
@@ -1817,7 +1817,7 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} Vec3;
+} fn_1_44A74_Vec3;
 
 /* one 0x18C-byte entry of the object's table at +0x8 */
 typedef struct Node {
@@ -1838,7 +1838,7 @@ typedef struct {
 
 #define LC_MTX ((f32 *)LC_BASE)
 
-static inline Vec3 *fn_1_44A74_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
+static inline fn_1_44A74_Vec3 *fn_1_44A74_cross(fn_1_44A74_Vec3 *a, fn_1_44A74_Vec3 *b, fn_1_44A74_Vec3 *out) {
     f32 ax;
     f32 ay;
     f32 az;
@@ -1869,10 +1869,10 @@ static inline Vec3 *fn_1_44A74_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
 }
 
 /* fn_1_44884, which MWCC inlines here */
-static inline void fn_1_44884_inlined(Vec3 *dir) {
-    Vec3 side;
-    Vec3 up;
-    Vec3 *pu = &up;
+static inline void fn_1_44884_inlined(fn_1_44A74_Vec3 *dir) {
+    fn_1_44A74_Vec3 side;
+    fn_1_44A74_Vec3 up;
+    fn_1_44A74_Vec3 *pu = &up;
 
     pu->x = lbl_801A6D00[2];
     pu->y = lbl_801A6D00[6];
@@ -1891,7 +1891,7 @@ static inline void fn_1_44884_inlined(Vec3 *dir) {
 }
 
 /* sets the translation of the locked-cache matrix A */
-static inline void set_translate(Vec3 *v) {
+static inline void set_translate(fn_1_44A74_Vec3 *v) {
     f32 *m = LC_MTX;
     f32 x = v->x;
     f32 y = v->y;
@@ -1911,10 +1911,10 @@ void fn_1_44A74(Obj *object, Node *entry) {
     f32 ty;
     f32 tx;
     Node *chain[3];
-    Vec3 v;
-    Vec3 w;
-    Vec3 p;
-    Vec3 *pp = &p;
+    fn_1_44A74_Vec3 v;
+    fn_1_44A74_Vec3 w;
+    fn_1_44A74_Vec3 p;
+    fn_1_44A74_Vec3 *pp = &p;
     Node *nodes;
     Node *node;
     Node *root;

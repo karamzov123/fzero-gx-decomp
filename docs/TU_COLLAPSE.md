@@ -807,3 +807,12 @@ Follow-up declaration reconciliation (`fn_1_F5D94`, `fn_1_4270C`, `fn_1_4300C`, 
 - `rel/main_rel/motasglist_b.c`: 11 -> 9 units (`fn_1_4270C..fn_1_42AD0..fn_1_4300C`)
 - `rel/main_rel/live_camera.c`: 21 -> 20 units (`fn_1_10AF0..fn_1_1138C`)
 - `rel/title/operation.c`: 31 -> 30 units (`fn_8_988C..fn_8_9B04`)
+
+### DOL `ax_rna.c` 6->1 collapse, 6 REL collapses, and 42 R5 `addr_to_int` removals (2026-11-28)
+
+Verified across `GFZP01`, `GFZJ01`, `GFZE01` (`16 files OK`), and `fzgx lint` (0 findings) — `code_units` 1233 -> 1222 (`main` 287 -> 282, `main_rel` 526 -> 520), `dol_tus_one_unit` 255 -> 256 / 259, `pool_remapped_units` 577 -> 573, `addr_to_int` 322 -> 280:
+
+- `dol/adx/ax_rna.c`: collapsed all 6 contiguous C units (`dol/AXRNA_SetAdjsfreqFlg.c`, `dol/axrna_end_trans.c`, `dol/AXRNA_Destroy.c`, `dol/AXRNA_Create.c`, `dol/axrna_voice_drop.c`, `dol/AXRNA_Init.c`, `0x8005A668..0x8005BE68`, 23 functions) into 1 TU under `GC/1.3.2` (`-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on -inline on,noauto`), reducing pool-remapped units by 2.
+- `dol/av/avsystem.c` (blocker documented): retail `.text` disassembly proves `avsystem.c` (`...data.0` = `0x8015A860`), `fn_80070AC0.c` (`...data.0` = `0x8015AA78`), and `fn_80070E1C.c` (`...data.0` = `0x8015AB70`) were 3 separate retail TUs with distinct `.data` string-pool bases; `THPDec.c` and `avdisp.c` remain split by interleaved asm units.
+- `rel/main_rel/` (6 units collapsed): `archive.c` 31 -> 29 (`fn_1_12A8A4..fn_1_12A9BC`, `fn_1_12BF7C..fn_1_12C0EC`), `motasglist_b.c` 9 -> 7 (`fn_1_442D8..fn_1_44A74`), `live_camera.c` 20 -> 19 (`fn_1_11ABC..fn_1_11C08`), `bg_common.c` 13 -> 12 (`fn_1_105BD8..fn_1_105CC8`).
+- R5 `addr_to_int` cleanup (-42): removed 16 redundant `(T *)(u32)&x` casts across 9 REL files and typed `DVDClose`, `fn_1_6DD68`, `fn_1_53FE4`, `fn_1_F7870`, and `fn_1_53C9C` call sites across `memcard.c`, `effect_car.c`, `sel_b.c`, `sel_static_disp_b.c`, `custom_memcard.c`, and `profile.c`.

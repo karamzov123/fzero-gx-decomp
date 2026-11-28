@@ -2865,11 +2865,11 @@ s32 fn_3_1EFE4(void) {
     fn_80008BEC(((u8 *)&lbl_3_bss_A2468 + 16), 0, 12);
     {
         fn_3_1EFE4_Sig_fn_8006F038_Vec3 loc_14 = {0.0f, 10.0f, -5.0f};
-        fn_80008BA8( (void *)((u32)((u8 *)&lbl_3_bss_A2468 + 4)), (void *)((u32)&loc_14), 12);
+        fn_80008BA8( (void *)((u32)((u8 *)&lbl_3_bss_A2468 + 4)), (void *)&loc_14, 12);
     }
     {
         fn_3_1EFE4_Sig_fn_8006F038_Vec3 loc_8 = {0.0f, 0.0f, 0.0f};
-        fn_80008BA8( (void *)((u32)((u8 *)&lbl_3_bss_A2468 + 16)), (void *)((u32)&loc_8), 12);
+        fn_80008BA8( (void *)((u32)((u8 *)&lbl_3_bss_A2468 + 16)), (void *)&loc_8, 12);
     }
     fn_8006F038( (Vec3 *)((fn_3_1EFE4_Sig_fn_8006F038_Vec3 *)((u8 *)&lbl_3_bss_A2468 + 4)), (Vec3 *)((fn_3_1EFE4_Sig_fn_8006F038_Vec3 *)((u8 *)&lbl_3_bss_A2468 + 16)), 0);
     lbl_8006DCDC();

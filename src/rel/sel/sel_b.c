@@ -3633,7 +3633,7 @@ extern int fn_1_D66B0(void);
 extern u8 fn_1_128DD8(u8 value);
 extern void *__cvt_fp2unsigned(f64);
 extern void *fn_1_5417C(u32 number); /* ordinal suffix of a number: font.c fn_1_541A8 reads it as u32 */
-extern u32 fn_1_53FE4(u32, u32);
+extern u32 fn_1_53FE4(void *, u32);
 extern void fn_1_4CF3C(const char *format, f32 x, ...);
 extern int fn_10_1E57C(int arg0, int arg1, int arg2);
 extern void fn_10_1E67C(const char *text);
@@ -3722,7 +3722,7 @@ extern void mathutil_mtxA_rotate_y(s32);
 extern void fn_1_13C134(void);
 extern void fn_1_13C16C(void);
 extern void fn_1_151BDC(u32);
-extern void fn_1_F7870(u32);
+extern void fn_1_F7870(void *);
 extern void fn_1_FCFA4(void *);
 extern void fn_8006F038(Sig_fn_8006F038_Vec3 *, Sig_fn_8006F038_Vec3 *, s16);
 extern void fn_80072558(void);
@@ -6279,7 +6279,7 @@ s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1) {
     xf.rot.y = pos.y;
     fn_8006F038(&xf.origin, &xf.rot, 0);
     lbl_8006DCDC();
-    fn_1_F7870((u32)&lbl_1_data_1E5C0);
+    fn_1_F7870(&lbl_1_data_1E5C0);
     fn_80008BA8(saved, &lbl_10_bss_1C, 0x390);
 
 #define rows ((fn_10_13128_SelRow *)&lbl_10_bss_1C)
@@ -6524,12 +6524,12 @@ u32 fn_10_13D64(u32 arg0, f32 arg1) {
     if ((s32)(*(u32 *)&lbl_801A66B4) == 5) {
     v2 = (3.2e+02f);
     v1 = 0;
-    t5 = fn_1_53C9C(v1, (u32)&(*(u32 *)"\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xF0\x92\xCA\x90M\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B"), v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    t5 = fn_1_53C9C(v1, (u32)"\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xF0\x92\xCA\x90M\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     v1 = t5;
     } else {
     v2 = (3.2e+02f);
     v1 = 0;
-    t6 = fn_1_53C9C(v1, (u32)&(*(u32 *)"Now receiving players' data."), v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    t6 = fn_1_53C9C(v1, (u32)"Now receiving players' data.", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     v1 = t6;
     }
     return v1;
@@ -6553,12 +6553,12 @@ u32 fn_10_13E18(u32 arg0, f32 arg1) {
     if ((s32)(*(u32 *)&lbl_801A66B4) == 5) {
     v2 = (3.2e+02f);
     v1 = 0;
-    t5 = fn_1_53C9C(v1, (u32)&(*(u32 *)"\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x82\xDC\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"), v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    t5 = fn_1_53C9C(v1, (u32)"\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x82\xDC\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     v1 = t5;
     } else {
     v2 = (3.2e+02f);
     v1 = 0;
-    t6 = fn_1_53C9C(v1, (u32)&(*(u32 *)"Wait a Moment..."), v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
+    t6 = fn_1_53C9C(v1, (u32)"Wait a Moment...", v2, (2.4e+02f), (0.1f), (2e+01f), (1.25f));
     v1 = t6;
     }
     return v1;
@@ -7962,7 +7962,7 @@ void fn_10_17E44(const struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1, 
             packet.flags = 10;
             packet.scale_x *= 0.8f;
             packet.scale_y *= 0.8f;
-            fn_1_53FE4((u32)&packet, 0);
+            fn_1_53FE4(&packet, 0);
             fn_1_495C8((void *)10);
             fn_1_496FC(arg1 + 240, arg2 + 11);
             fn_1_4CE48(112.0f, (Obj_1_bss_4B9CC *)"Z\x8B\x89");
@@ -8420,7 +8420,7 @@ void fn_10_1973C(void) {
     if (tab[idx * 0x14] == 4) {
         fn_1_8CED0(p, fn_1_48690(pkt.w[0]), fn_1_486C4(pkt.w[0]));
         p->unk_44 = 30.0f;
-        fn_1_8D1C8(p, (cb_t)fn_10_19C90, (void *)((u32)&idx));
+        fn_1_8D1C8(p, (cb_t)fn_10_19C90, (void *)&idx);
     }
 
     if (lbl_1_bss_8CA28) {
@@ -8967,7 +8967,7 @@ void fn_10_1AD5C(void) {
     last.z = 9.0f;
     last.mode = 10;
     last.flags = 0x9500;
-    fn_1_53FE4((u32)&last, 0);
+    fn_1_53FE4(&last, 0);
 }
 /* fzgx:end fn_10_1AD5C */
 
@@ -9573,7 +9573,7 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
     loc_54.scale_x = (0.800000012f);
     loc_54.scale_y = (0.800000012f);
     loc_54.flags = 10;
-    fn_1_53FE4((u32)&loc_54, 0);
+    fn_1_53FE4(&loc_54, 0);
     fn_1_495C8((void *)10);
     fn_1_496FC((50.0f) + loc_54.x, (f32)v12);
     fn_1_4CE48((120.0f), (Obj_1_bss_4B9CC *)"\x83" "A\x83\x8D\x83}\x83" "e\x83\x89\x83s\x81[\x82`\x8B\x89\x83\x89\x83" "C\x83Z\x83\x93\x83X");
@@ -9858,7 +9858,7 @@ s32 fzgx_loop_i_182804;
         sp.unk_10 = (0.699999988f);
         sp.unk_14 = (0.699999988f);
         fn_1_4CE48((110.0f), (Obj_1_bss_4B9CC *)"\x82\xC6\x82\xC4\x82\xE0\x82\xA0\x82\xF1\x82\xE7\x82\xC1\x82\xAB\x81[\x83\x89\x83" "C\x83Z\x83\x93\x83X");
-        fn_1_53FE4((u32)&sp, 0);
+        fn_1_53FE4(&sp, 0);
 
         y += (28.0f);
         yb = y;

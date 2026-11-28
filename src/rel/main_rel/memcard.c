@@ -2904,7 +2904,7 @@ extern void *fn_1_45D0(); /* alloc.c heap alloc (heap, size, file, line); caller
 extern void CARDFormatAsync(u8 byte, int value);
 extern f32 C_MTXOrtho(Sig_fn_80015EE8_Fn80015EE8Out *, f32, f32, f32, f32, f32, f32);
 extern void C_MTXPerspective(f32 *out, f32 a1, f32 a2, f32 a3, f32 a4);
-extern s32 DVDClose(u32);
+extern s32 DVDClose(void *);
 extern BOOL DVDOpen(const char *, Sig_DVDOpen_DVDFileInfo *);
 extern void GXGetProjectionv(f32* out);
 extern void GXGetScissor(u32 *left, u32 *top, u32 *width, u32 *height);
@@ -6372,7 +6372,7 @@ void fn_1_AD264(CardTask *a)
                         OSPanic(("memcard.c"), 1299, (lbl_1_data_3C810));
                     }
                 }
-                DVDClose((u32)&info1);
+                DVDClose(&info1);
                 a->unk_24->unk_08 |= 0x200;
             }
             break;
@@ -6406,7 +6406,7 @@ void fn_1_AD264(CardTask *a)
                             OSPanic(("memcard.c"), 1299, (lbl_1_data_3C810));
                         }
                     }
-                    DVDClose((u32)&info2);
+                    DVDClose(&info2);
                     a->unk_24->unk_08 |= 0x200;
                 }
                 break;
@@ -6474,7 +6474,7 @@ void fn_1_AD264(CardTask *a)
                         OSPanic(("memcard.c"), 1299, (lbl_1_data_3C810));
                     }
                 }
-                DVDClose((u32)&info3);
+                DVDClose(&info3);
                 a->unk_24->unk_08 |= 0x200;
             }
         } else {
@@ -6502,7 +6502,7 @@ void fn_1_AD264(CardTask *a)
                         OSPanic(("memcard.c"), 1299, (lbl_1_data_3C810));
                     }
                 }
-                DVDClose((u32)&info4);
+                DVDClose(&info4);
                 a->unk_24->unk_08 |= 0x200;
             }
         }
@@ -6545,7 +6545,7 @@ void fn_1_AD264(CardTask *a)
                         OSPanic(("memcard.c"), 1299, (lbl_1_data_3C810));
                     }
                 }
-                DVDClose((u32)&info5);
+                DVDClose(&info5);
                 a->unk_24->unk_08 |= 0x200;
             }
             break;
@@ -7488,7 +7488,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
                                 OSPanic("memcard.c", 1299, lbl_1_data_3C810);
                             }
                         }
-                        DVDClose((u32)&fileInfo);
+                        DVDClose(&fileInfo);
                         arg0->unk_24->unk_8 |= 0x200;
                     } else {
                         arg0->unk_3 = 0xB;
@@ -9277,7 +9277,7 @@ rec = ctx->unk_24->unk_DC + ctx->unk_2D * 0x30 - 0x30;
                             *(u32 *)(rec + 0x2c) = 0;
                         }
                         *(u32 *)(rec + 0x2c) = fn_1_4630((void *)lbl_801A6410, 0x0a, "memcard.c", 0x19b1);
-                        fn_80008BA8((void *)(*(u32 *)(rec + 0x2c)), (void *)((u32)&hdr10), 0x0a);
+                        fn_80008BA8((void *)(*(u32 *)(rec + 0x2c)), (void *)&hdr10, 0x0a);
                     } else if (rec[1] == 5) {
                         if (*(u32 *)(rec + 0x2c) != 0) {
                             fn_1_F4810(dc + 0x2060, &out.m0, &out.m5, &out.m2, &out.m3,
@@ -9298,7 +9298,7 @@ rec = ctx->unk_24->unk_DC + ctx->unk_2D * 0x30 - 0x30;
                             *(u32 *)(rec + 0x2c) = 0;
                         }
                         *(u32 *)(rec + 0x2c) = fn_1_4630((void *)lbl_801A6410, 8, "memcard.c", 0x19d1);
-                        fn_80008BA8((void *)(*(u32 *)(rec + 0x2c)), (void *)((u32)&buf8), 8);
+                        fn_80008BA8((void *)(*(u32 *)(rec + 0x2c)), (void *)&buf8, 8);
                     }
                 } else {
                     fn_80008BA8((void *)(*(u32 *)(rec + 0x2c)), (void *)((u32)(dc + 0x2060)), ctx->unk_24->unk_B8);
@@ -15383,8 +15383,8 @@ s32 fn_1_C24A4(void) {
         if (fn_1_F7954()) {
             v3 = lbl_1_bss_718C0;
             v4 = v3 + 4;
-            fn_80008BA8((void *)v4, (void *)((u32)&lbl_1_bss_8B3A0.unk_9F), 4);
-            fn_80008BA8((void *)(v4 + 4), (void *)((u32)&lbl_1_bss_8B3A0.unk_8C), 6);
+            fn_80008BA8((void *)v4, (void *)&lbl_1_bss_8B3A0.unk_9F, 4);
+            fn_80008BA8((void *)(v4 + 4), (void *)&lbl_1_bss_8B3A0.unk_8C, 6);
             fn_80008BA8((void *)(v4 + 10), (void *)((u32)((u8 *)&lbl_1_bss_8B3A0 + 0xC)), 128);
             strncpy((void *)loc_F4.text, (void *)lbl_1_bss_716C8[lbl_1_bss_7730A].unk_54, 32);
             OSTicksToCalendarTime(OSGetTime(), &loc_50);

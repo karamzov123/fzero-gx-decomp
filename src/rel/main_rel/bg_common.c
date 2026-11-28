@@ -2017,29 +2017,25 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} Vec3;
+} fn_1_105CC8_Vec3;
 
 typedef struct {
-    Vec3 unk_0;
+    fn_1_105CC8_Vec3 unk_0;
     u8 unk_C;
     u8 pad_D[3];
 } Fn106084Entry;
 
 typedef struct {
-    Vec3 unk_0;
+    fn_1_105CC8_Vec3 unk_0;
     u8 unk_C[4];
-    Vec3 unk_10;
+    fn_1_105CC8_Vec3 unk_10;
     u8 unk_1C[4];
 } Fn106084Slot;
 
 extern u32 lbl_801A63C0;
 extern s32 fn_1_58C4(void);
-extern void fn_1_681C(u8, void *);
-extern void fn_1_6914(u8, void *);
-extern void fn_1_6990(u8, void *);
 extern void fn_1_6898(u8, void *);
 extern s32 camera_get_state(void);
-extern f32 lbl_8006D668(void *);
 extern void lbl_8006DCA4(void);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern s32 fn_1_6EC0(u8);
@@ -2119,9 +2115,9 @@ static inline f32 spread(s32 k) {
     return (f32)(2.5f * (k / 32767.0f)) - 1.25f;
 }
 
-void fn_1_105CC8(Fn106084Entry *entry, Fn106084Slot *p, Color col, Color col2, Vec3 *pos,
-                 Vec3 *up, Vec3 *dir, Vec3 *side) {
-    f32 b; f32 c; f32 a; f32 d; Vec3 acc; s32 k; f32 dist; f32 scale_up; f32 m; f32 scale_side; f32 r; f32 s;
+void fn_1_105CC8(Fn106084Entry *entry, Fn106084Slot *p, Color col, Color col2, fn_1_105CC8_Vec3 *pos,
+                 fn_1_105CC8_Vec3 *up, fn_1_105CC8_Vec3 *dir, fn_1_105CC8_Vec3 *side) {
+    f32 b; f32 c; f32 a; f32 d; fn_1_105CC8_Vec3 acc; s32 k; f32 dist; f32 scale_up; f32 m; f32 scale_side; f32 r; f32 s;
     if (fn_1_58C4() <= 2) {
         fn_1_A714C(&a, &b, &c, &d);
         acc = *pos;

@@ -490,7 +490,7 @@ extern void fn_1_A3C78(s32 arg0, s32 arg1);
 extern void fn_1_6BFB8(u32 arg0);
 extern u32 fn_1_8627C(s32 index);
 extern u32 fn_1_1FB80(void *pos, u32 mask);
-extern void fn_1_6DD68(Fn1_6DD68Car *car, u32 unused, u32 count);
+extern void fn_1_6DD68(Fn1_6DD68Car *car, void *unused, u32 count);
 extern void fn_1_6E62C();
 extern s16 camera_get_mode(void);
 extern void fn_1_6ED40(struct fn_1_6ED40_Arg0 *arg0, void *arg1);
@@ -766,12 +766,12 @@ void fn_1_68284(u32 arg0) {
         a = __fabs(F32_AT(fn_1_8627C(id),0x108));
         intensity = fn_1_68284_clampf(0.0f, 10.0f, (f32)((a / 2.0f)) - 8.0f);
         bits = fn_1_1FB80((void *)(arg0+0x3c),0x1f8);
-        if (bits & 8) fn_1_6DD68((Fn1_6DD68Car *)arg0,(u32)&loc_38,16);
-        else if (bits & 16) fn_1_6DD68((Fn1_6DD68Car *)arg0,(u32)&loc_38,8);
-        else if (bits & 32) fn_1_6DD68((Fn1_6DD68Car *)arg0,(u32)&loc_38,4);
-        else if (bits & 64) fn_1_6DD68((Fn1_6DD68Car *)arg0,(u32)&loc_38,(s32)intensity);
-        else if (bits & 128) fn_1_6DD68((Fn1_6DD68Car *)arg0,(u32)&loc_38,(s32)intensity);
-        else if (bits & 256) fn_1_6DD68((Fn1_6DD68Car *)arg0,(u32)&loc_38,(s32)intensity);
+        if (bits & 8) fn_1_6DD68((Fn1_6DD68Car *)arg0, &loc_38,16);
+        else if (bits & 16) fn_1_6DD68((Fn1_6DD68Car *)arg0, &loc_38,8);
+        else if (bits & 32) fn_1_6DD68((Fn1_6DD68Car *)arg0, &loc_38,4);
+        else if (bits & 64) fn_1_6DD68((Fn1_6DD68Car *)arg0, &loc_38,(s32)intensity);
+        else if (bits & 128) fn_1_6DD68((Fn1_6DD68Car *)arg0, &loc_38,(s32)intensity);
+        else if (bits & 256) fn_1_6DD68((Fn1_6DD68Car *)arg0, &loc_38,(s32)intensity);
     }
     if (lbl_1_data_2A7E0.unk_0 == 4) {
         fn_1_8627C(id);
@@ -3704,7 +3704,7 @@ static inline void vscale(Fn1_6DD68Vec *src, Fn1_6DD68Vec *dst, f32 s) {
 #include "mathutil_mtxA_set_translate.h"
 
 // Spawn exhaust/spark particles behind a car, more of them the farther the camera is.
-void fn_1_6DD68(Fn1_6DD68Car *car, u32 unused, u32 count) {
+void fn_1_6DD68(Fn1_6DD68Car *car, void *unused, u32 count) {
     Fn1_6DD68Work work;
     Fn1_6DD68Vec pos;
     Obj_1_data_2A7E0_At3C *obj;

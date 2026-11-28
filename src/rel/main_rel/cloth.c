@@ -160,7 +160,7 @@ void fn_1_101AE8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     v7 = v4;
     if (v6 != 0) {
     v7 = (*((struct fn_1_101AE8_lbl_801A6410 *)&lbl_801A6410)).unk_0;
-    t7 = fn_1_46B4(v7, v6, (void *)((u32)&lbl_1_data_3F17C), 258);
+    t7 = fn_1_46B4(v7, v6, (void *)&lbl_1_data_3F17C, 258);
     v7 = t7;
     p_lbl_1_bss_85250->unk_20 = 0;
     }

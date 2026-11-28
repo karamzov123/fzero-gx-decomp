@@ -461,12 +461,12 @@ s32 fn_1_12A8A4(u32 arg0, void *arg1) {
 /* fzgx:end fn_1_12A8A4 */
 
 /* fzgx:begin fn_1_12A9BC */
-typedef struct ArchiveState {
+typedef struct fn_1_12A9BC_ArchiveState {
     s32 count;
     s32 loaded;
     u8 pad[4];
     u8 entries[1];
-} ArchiveState;
+} fn_1_12A9BC_ArchiveState;
 
 
 #pragma opt_propagation off
@@ -476,9 +476,9 @@ s32 fn_1_12A9BC(void *arg0, void *arg1) {
     s32 ok = 1;
     u8 work[12];
     u8 info[0x50];
-    ArchiveState *state;
+    fn_1_12A9BC_ArchiveState *state;
 
-    state = (ArchiveState *)&lbl_1_bss_897A0;
+    state = (fn_1_12A9BC_ArchiveState *)&lbl_1_bss_897A0;
 
     if (state->loaded != 0) {
         s32 count = state->count;
@@ -1707,9 +1707,9 @@ typedef struct {
     u32 unk10;
     u32 unk14;
     u32 unk18;
-} FnData;
+} fn_1_12C0EC_FnData;
 
-void fn_1_12C0EC(FnData *arg) {
+void fn_1_12C0EC(fn_1_12C0EC_FnData *arg) {
     arg->unk18 = 0;
     arg->unk14 = 0;
     arg->unk10 = 0;

@@ -111,3 +111,90 @@ void fn_1_1138C(Cam *c)
     }
 }
 /* fzgx:end fn_1_1138C */
+
+/* fzgx:begin fn_1_11C08 */
+#include "dolphin/hw_regs.h"
+
+typedef struct {
+    f32 x, y, z;
+} fn_1_11C08_Vec;
+
+/* local view of the live camera record, fields as this function uses them */
+typedef struct {
+    u8 unk_0;
+    u8 pad_1[3];
+    s16 unk_4;
+    s16 unk_6;
+    u8 pad_8[0xC];
+    s16 unk_14;
+    u8 pad_16[6];
+    fn_1_11C08_Vec unk_1C;
+    u8 pad_28[0xC];
+    fn_1_11C08_Vec unk_34;
+    u8 pad_40[0xC];
+    fn_1_11C08_Vec unk_4C;
+    u8 pad_58[0x18];
+    fn_1_11C08_Vec unk_70;
+} fn_1_11C08_Camera;
+
+extern void fn_1_862D4(s16, fn_1_11C08_Vec *);
+extern u32 fn_1_20A5C(fn_1_11C08_Vec *, u32 *);
+extern void fn_1_15578(fn_1_11C08_Vec *, fn_1_11C08_Vec *, u32 *, fn_1_11C08_Vec *, s32, u32 *, s32, s32, s32, s32);
+extern void lbl_8006DAEC(void);
+extern void lbl_8006DB30(void);
+
+/* fp_contract off: retail keeps each product separate (fmuls; fadds). opt_propagation off, with the x/y/z
+ * temporaries for the locked-cache stores, gives retail's register colouring (as in fn_1_11544) */
+/* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 200 disassembly lines (live_camera/fn_1_11C08.c) */
+#pragma fp_contract off
+
+/* moves dst toward src by rate * f of the difference, per component */
+static inline void fn_1_11C08_follow(fn_1_11C08_Vec *dst, f32 *src, f32 rate, f32 f) {
+    dst->x = dst->x + f * (rate * (src[0] - dst->x));
+    dst->y = dst->y + f * (rate * (src[1] - dst->y));
+    dst->z = dst->z + f * (rate * (src[2] - dst->z));
+}
+#include "mathutil_mtxA_set_translate.h"
+
+void fn_1_11C08(fn_1_11C08_Camera *cam) {
+    f32 mtx[3][4];
+    fn_1_11C08_Vec pos;
+    fn_1_11C08_Vec up;
+    fn_1_11C08_Vec target;
+    fn_1_11C08_Vec hit;
+    u32 id;
+    u32 buf;
+
+    if (cam->unk_0 == 3 && fn_1_40BB4() == 0) {
+        if ((lbl_1_bss_9F8.unk_A >> 1) & 1) {
+            cam->unk_14++;
+        }
+        if (lbl_1_bss_9F8.unk_A & 1) {
+            cam->unk_14--;
+        }
+        if (cam->unk_14 > 8) {
+            cam->unk_14 = 0;
+        }
+        if (cam->unk_14 < 0) {
+            cam->unk_14 = 8;
+        }
+    }
+
+    fn_1_8636C(cam->unk_6, mtx);
+    fn_1_11C08_follow(&cam->unk_34, &lbl_1_data_4AA0[cam->unk_4].unk_C, lbl_1_data_4AA0[cam->unk_4].unk_18,
+                      lbl_1_data_4484.unk_0);
+    fn_1_862D4(cam->unk_6, &pos);
+    lbl_8006DC6C(mtx);
+    mathutil_mtxA_set_translate((Vec3 *)&pos);
+    lbl_8006E1B0(&cam->unk_34, &cam->unk_1C);
+    cam->unk_4C = pos;
+    fn_1_862A8(cam->unk_6, &up);
+    fn_1_11C08_follow(&cam->unk_70, &up.x, 0.05f, lbl_1_data_4484.unk_0);
+    lbl_8006DAEC();
+    id = fn_1_20A5C(&cam->unk_1C, &buf);
+    target = cam->unk_4C;
+    fn_1_15578(&cam->unk_1C, &target, &buf, &hit, 0x40005, &id, 1, 0, 0, 0);
+    lbl_8006DB30();
+}
+#pragma fp_contract reset
+/* fzgx:end fn_1_11C08 */

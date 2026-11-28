@@ -4051,7 +4051,7 @@ typedef struct {
     f32 unk_7C;
 } LiveCamera;
 
-extern void fn_1_862D4(s16, Vec3 *);
+extern void fn_1_862D4(s16, void *);
 extern void fn_8006E2B0(void *, Vec3 *);
 
 #include "mathutil_mtxA_set_translate.h"
@@ -4115,7 +4115,7 @@ typedef struct {
     fn_1_11C08_Vec unk_70;
 } fn_1_11C08_Camera;
 
-extern void fn_1_862D4(s16, fn_1_11C08_Vec *);
+extern void fn_1_862D4(s16, void *);
 extern u32 fn_1_20A5C(fn_1_11C08_Vec *, u32 *);
 extern void fn_1_15578(fn_1_11C08_Vec *, fn_1_11C08_Vec *, u32 *, fn_1_11C08_Vec *, s32, u32 *, s32, s32, s32, s32);
 extern void lbl_8006DAEC(void);
