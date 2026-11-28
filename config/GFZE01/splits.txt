@@ -239,7 +239,7 @@ dol/axfx/reverb_hi.c:
 
 dol/ax/AXSPB.c:
 	.text       start:0x80021FBC end:0x800224E4 align:4
-	.sbss       start:0x801A6B58 end:0x801A6B60 align:4
+	.sbss       start:0x801A6B38 end:0x801A6B60 align:4
 
 dol/fn_800565F0.c:
 	.text       start:0x800565F0 end:0x800565FC align:4
@@ -405,7 +405,7 @@ dol/OS.c:
 	.text       start:0x8000A0FC end:0x8000ABE8 align:4
 	.bss        start:0x8015BF00 end:0x8015BF50 align:4
 	.sdata      start:0x801A6418 end:0x801A6428 align:8
-	.sbss       start:0x801A6748 end:0x801A6770 align:4
+	.sbss       start:0x801A6748 end:0x801A6788 align:4
 
 dol/os/OSCache.c:
 	.text       start:0x8000B614 end:0x8000BBAC align:4
@@ -418,6 +418,7 @@ dol/os/OSContext.c:
 dol/os/OSInterrupt.c:
 	.text       start:0x8000D4F4 end:0x8000DD60 align:4
 	.data       start:0x80123A60 end:0x80123A90 align:4
+	.sbss       start:0x801A67A8 end:0x801A67C0 align:4
 
 dol/os/OSSync.c:
 	.text       start:0x800100BC end:0x80010144 align:4
@@ -575,7 +576,7 @@ dol/pad/Pad.c:
 
 dol/ai/ai.c:
 	.text       start:0x8001DF44 end:0x8001E828 align:4
-	.sbss       start:0x801A69A8 end:0x801A69E0 align:4
+	.sbss       start:0x801A69A0 end:0x801A69E0 align:4
 
 dol/os/OSResetSW.c:
 	.text       start:0x8000F264 end:0x8000F610 align:4
@@ -587,7 +588,7 @@ dol/os/OSRtc.c:
 
 dol/gx/GXFifo.c:
 	.text       start:0x80031B50 end:0x80032370 align:4
-	.sbss       start:0x801A6C08 end:0x801A6C10 align:4
+	.sbss       start:0x801A6BF0 end:0x801A6C10 align:4
 
 dol/gx/GXGeometry.c:
 	.text       start:0x8003458C end:0x8003493C align:4
@@ -1265,15 +1266,6 @@ dol/data/lbl_80091130.c:
 
 dol/data/lbl_80091160.c:
 	.rodata     start:0x80091160 end:0x800911E0 align:32
-
-dol/data/lbl_801A6BF0.c:
-	.sbss       start:0x801A6BF0 end:0x801A6BF8 align:16
-
-dol/data/lbl_801A6BF8.c:
-	.sbss       start:0x801A6BF8 end:0x801A6C00 align:8
-
-dol/data/lbl_801A6C00.c:
-	.sbss       start:0x801A6C00 end:0x801A6C08 align:32
 
 dol/data/lbl_801A6CB0.c:
 	.sbss       start:0x801A6CB0 end:0x801A6CB8 align:16
@@ -2491,9 +2483,6 @@ dol/data/__DVDThreadQueue.c:
 dol/data/lbl_801A6998.c:
 	.sbss       start:0x801A6998 end:0x801A69A0 align:8
 
-dol/data/lbl_801A69A0.c:
-	.sbss       start:0x801A69A0 end:0x801A69A8 align:32
-
 dol/data/lbl_801A69E0.c:
 	.sbss       start:0x801A69E0 end:0x801A69E8 align:32
 
@@ -2523,18 +2512,6 @@ dol/data/lbl_801A6B08.c:
 
 dol/data/lbl_801A6B30.c:
 	.sbss       start:0x801A6B30 end:0x801A6B38 align:16
-
-dol/data/lbl_801A6B38.c:
-	.sbss       start:0x801A6B38 end:0x801A6B40 align:8
-
-dol/data/lbl_801A6B40.c:
-	.sbss       start:0x801A6B40 end:0x801A6B48 align:32
-
-dol/data/lbl_801A6B48.c:
-	.sbss       start:0x801A6B48 end:0x801A6B50 align:8
-
-dol/data/lbl_801A6B50.c:
-	.sbss       start:0x801A6B50 end:0x801A6B58 align:16
 
 dol/data/lbl_801A6BA0.c:
 	.sbss       start:0x801A6BA0 end:0x801A6BA8 align:32
@@ -2575,20 +2552,8 @@ dol/data/lbl_801A66C8.c:
 dol/data/lbl_801A6708.c:
 	.sbss       start:0x801A6708 end:0x801A6710 align:8
 
-dol/data/__OSSavedRegionEnd.c:
-	.sbss       start:0x801A6770 end:0x801A6778 align:16
-
-dol/data/__OSInIPL.c:
-	.sbss       start:0x801A6778 end:0x801A6788 align:8
-
 dol/data/__OSArenaHi.c:
 	.sbss       start:0x801A6790 end:0x801A67A0 align:16
-
-dol/data/InterruptHandlerTable.c:
-	.sbss       start:0x801A67A8 end:0x801A67B0 align:8
-
-dol/data/__OSLastInterrupt.c:
-	.sbss       start:0x801A67B0 end:0x801A67C0 align:16
 
 dol/data/lbl_801A67D8.c:
 	.sbss       start:0x801A67D8 end:0x801A67E0 align:8

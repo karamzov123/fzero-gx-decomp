@@ -9,13 +9,13 @@
 extern vu16 *__cpReg;
 extern vu32 *__piReg;
 
-extern GXFifoObj *lbl_801A6BF0; /* current CPU FIFO */
-extern GXFifoObj *lbl_801A6BF4; /* current GP FIFO */
-extern OSThread *lbl_801A6BF8;  /* thread suspended on FIFO overflow */
-extern GXBool lbl_801A6BFC;     /* CPU and GP share one FIFO */
-extern u32 lbl_801A6C00;
-extern GXBreakPtCallback lbl_801A6C04;
 u32 lbl_801A6C08;
+GXBreakPtCallback lbl_801A6C04;
+u32 lbl_801A6C00;
+GXBool lbl_801A6BFC;
+OSThread *lbl_801A6BF8;
+GXFifoObj *lbl_801A6BF4;
+GXFifoObj *lbl_801A6BF0;
 
 s32 OSResumeThread(OSThread *thread);
 s32 OSSuspendThread(OSThread *thread);

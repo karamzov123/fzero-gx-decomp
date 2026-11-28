@@ -3,8 +3,15 @@
 struct Entry { s32 unk_0; s16 unk_4; };
 #pragma pack()
 extern struct Entry lbl_80164D20[9];
-extern s32 lbl_801A6B38, lbl_801A6B3C, lbl_801A6B40, lbl_801A6B44, lbl_801A6B48, lbl_801A6B4C, lbl_801A6B50, lbl_801A6B54;
 s32 lbl_801A6B58;
+s32 lbl_801A6B54;
+s32 lbl_801A6B50;
+s32 lbl_801A6B4C;
+s32 lbl_801A6B48;
+s32 lbl_801A6B44;
+s32 lbl_801A6B40;
+s32 lbl_801A6B3C;
+s32 lbl_801A6B38;
 
 
 

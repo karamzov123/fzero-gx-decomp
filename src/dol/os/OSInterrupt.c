@@ -53,7 +53,10 @@ void *memset(void *dest, int value, size_t n);
 
 vu32 __PIRegs[12] : FZGX_ADDR___PIRegs;
 
-extern __OSInterruptHandler *InterruptHandlerTable;
+volatile OSTime __OSLastInterruptTime; /* fzgx-allow: S2 SDK asynchronous state */
+volatile __OSInterrupt __OSLastInterrupt; /* fzgx-allow: S2 SDK asynchronous state */
+volatile u32 __OSLastInterruptSrr0; /* fzgx-allow: S2 SDK asynchronous state */
+__OSInterruptHandler *InterruptHandlerTable;
 
 static void ExternalInterruptHandler(register __OSException exception, register OSContext *context);
 
@@ -278,13 +281,10 @@ OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask global) {
 
 /* --- dol/__OSDispatchInterrupt.c --- */
 // Hardware or OS state can change asynchronously.
-extern volatile __OSInterrupt __OSLastInterrupt; // fzgx-allow: S2 SDK asynchronous state
 
 // Hardware or OS state can change asynchronously.
-extern volatile u32 __OSLastInterruptSrr0; // fzgx-allow: S2 SDK asynchronous state
 
 // Hardware or OS state can change asynchronously.
-extern volatile OSTime __OSLastInterruptTime; // fzgx-allow: S2 SDK asynchronous state
 
 __OSInterruptHandler GetInterruptHandlerInline(__OSInterrupt interrupt);
 

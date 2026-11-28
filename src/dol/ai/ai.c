@@ -19,8 +19,6 @@ void __AI_SRC_INIT(void);
 void __AICallbackStackSwitch(register AIDCallback cb);
 
 extern const char *lbl_801A64D0;
-extern AISCallback lbl_801A69A0;
-extern AIDCallback lbl_801A69A4;
 OSTime lbl_801A69D8;
 OSTime lbl_801A69D0;
 OSTime lbl_801A69C8;
@@ -30,6 +28,8 @@ volatile s32 lbl_801A69B4; /* fzgx-allow: S2 SDK asynchronous state */
 volatile s32 lbl_801A69B0; /* fzgx-allow: S2 SDK asynchronous state */
 u8 *lbl_801A69AC;
 u8 *lbl_801A69A8;
+AIDCallback lbl_801A69A4;
+AISCallback lbl_801A69A0;
 
 u32 AIGetDSPSampleRate(void);
 u32 AIGetStreamPlayState(void);

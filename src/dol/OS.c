@@ -114,13 +114,9 @@ extern unsigned char OSDataPool[];
 
 
 
-extern void *__OSSavedRegionStart;
 
-extern void *__OSSavedRegionEnd;
 
-extern BOOL __OSInIPL;
 
-extern OSTime __OSStartTime;
 
 extern u8 __ArenaHi[];
 
@@ -146,6 +142,10 @@ static DVDCommandBlock __OSDriveBlock;
 
 const char *__OSVersion = "<< Dolphin SDK - OS\trelease build: Mar 17 2003 04:20:41 (0x2301) >>";
 
+OSTime __OSStartTime;
+BOOL __OSInIPL;
+void *__OSSavedRegionStart;
+void *__OSSavedRegionEnd;
 __OSExceptionHandler *OSExceptionTable;
 BOOL AreWeInitialized;
 f32 ZeroPS[2];
