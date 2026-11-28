@@ -4755,6 +4755,7 @@ void fn_1_59B00(fn_1_59B00_Effect *effect) {
 /* fzgx:end fn_1_59B00 */
 
 /* fzgx:begin fn_1_59B90 */
+#include "mathutil_lc.h"
 void fn_1_59B90(SelfObj *arg0) {
     MgrObj *mgr;
     NodeObj *r;
@@ -4771,7 +4772,7 @@ void fn_1_59B90(SelfObj *arg0) {
     mathutil_mtxA_rotate_x(arg0->unk_54);
     lbl_8006E14C(arg0->f28 / r->f14);
     if (fn_1_54E34(&r->v8, arg0->f28) != 0) {
-        psvec_set(&dir, *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C), *(f32 *)(0xE0000000 + 0x0C));
+        psvec_set(&dir, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         lbl_8006DB74(&pos);
         x = dir.x;
         y = dir.y;
@@ -5218,6 +5219,7 @@ void fn_1_5AC48(fn_1_5AC48_Effect *effect) {
 /* fzgx:end fn_1_5AC48 */
 
 /* fzgx:begin fn_1_5AF28 */
+#include "mathutil_lc.h"
 void fn_1_5AF28(SelfObj_5AF28 *arg0) {
     NodeObj *r;
     Mtx pos;
@@ -5229,7 +5231,7 @@ void fn_1_5AF28(SelfObj_5AF28 *arg0) {
     lbl_8006D7B0();
     lbl_8006E14C(arg0->f28 / r->f14);
     if (fn_1_54E34(&r->v8, arg0->f28) != 0) {
-        psvec_set(&dir, *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C), *(f32 *)(0xE0000000 + 0x0C));
+        psvec_set(&dir, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         len = lbl_8006D0B4(effect_sum_sq(dir.x, dir.y, dir.z));
         if (len > arg0->f28 + 0.1f) {
             lbl_8006DB74(&pos);
@@ -6045,7 +6047,6 @@ void fn_1_5D020(Fx *p) {
 /* fzgx:end fn_1_5D020 */
 
 /* fzgx:begin fn_1_5D1B8 */
-
 void fn_1_5D1B8(Self *self)
 {
 Vec3_5D1B8 v;
@@ -6239,14 +6240,15 @@ void fn_1_5D918(void) {
 /* fzgx:end fn_1_5D918 */
 
 /* fzgx:begin fn_1_5D91C */
+#include "mathutil_lc.h"
 static inline void set_translation(Fn5D91CObj *obj) {
     f32 x, y, z;
     x = obj->unk_94;
     y = obj->unk_98;
     z = obj->unk_9c;
-    *(f32 *)(0xE0000000 + 0x0C) = x;
-    *(f32 *)(0xE0000000 + 0x1C) = y;
-    *(f32 *)(0xE0000000 + 0x2C) = z;
+    mathutilData->mtxA[0][3] = x;
+    mathutilData->mtxA[1][3] = y;
+    mathutilData->mtxA[2][3] = z;
 }
 
 static inline f32 length(Fn5D91CVec *v) {
@@ -6681,6 +6683,7 @@ void fn_1_5EB08(FnObj *object) {
 /* fzgx:end fn_1_5EB08 */
 
 /* fzgx:begin fn_1_5EB98 */
+#include "mathutil_lc.h"
 static Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey lbl_1_data_1D7A8[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
 static Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey lbl_1_data_1D7D0[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
 static Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey lbl_1_data_1D7F8[2] = {{2, 0.0f, 0.0f, 0.0f, 0.0f}, {2, 1.0f, 0.0f, 0.0f, 0.0f}};
@@ -6821,7 +6824,7 @@ colorR=v63*(*(f32 *)((v0)+(28))) ; colorG=v63*(*(f32 *)((v0)+(32))) ; colorB=v63
 loc_54.a[20]=__OSf32tou8(colorR); loc_54.a[21]=__OSf32tou8(colorG); loc_54.a[22]=__OSf32tou8(colorB); loc_54.a[23]=255;
 lbl_8006D9D8((CamEntry *)&loc_30); lbl_8006D7B0();
 if(fn_1_54E34((void *)(v54+8),v61)!=0) {
-psvec_set(loc_24,*(f32 *)(0xE0000000+0x2C),*(f32 *)(0xE0000000+0x1C),*(f32 *)(0xE0000000+0xC));
+psvec_set(loc_24,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
 t33=Fn5EB98Length(loc_24);
 if(t33>0.1f+v61) {
 lbl_8006DB74(&loc_AC); lbl_8006D848((t33-v61)/t33); lbl_8006DFC4(&loc_AC);
@@ -6832,7 +6835,7 @@ fn_1_9EA94((struct Sig_fn_1_9EA94_fn_1_9EA94_Arg0 *)&loc_54);
 }
 lbl_8006D9D8((CamEntry *)&loc_3C); lbl_8006D7B0();
 if(fn_1_54E34((void *)(v54+8),v61)!=0) {
-psvec_set(loc_24,*(f32 *)(0xE0000000+0x2C),*(f32 *)(0xE0000000+0x1C),*(f32 *)(0xE0000000+0xC));
+psvec_set(loc_24,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
 t41=Fn5EB98Length(loc_24);
 if(t41>0.1f+v61) {
 lbl_8006DB74(&loc_AC); lbl_8006D848((t41-v61)/t41); lbl_8006DFC4(&loc_AC);
@@ -9043,6 +9046,7 @@ void fn_1_642E8(fn_1_642E8_EffectObject *self) {
 /* fzgx:end fn_1_642E8 */
 
 /* fzgx:begin fn_1_64388 */
+#include "mathutil_lc.h"
 void fn_1_64388(ArgObj *arg0) {
  SelfObj_64388 *obj;
  NodeObj_64388 *node;
@@ -9067,7 +9071,7 @@ void fn_1_64388(ArgObj *arg0) {
  if(ratio>2000.0f) return;
  if(ratio>1000.0f) alpha*=1.0f-(ratio-1000.0f)/1000.0f;
  lbl_8006D7DC(&pos);
- psvec_set(&dir,*(f32 *)(0xE0000000+0x2C),*(f32 *)(0xE0000000+0x1C),*(f32 *)(0xE0000000+0x0C));
+ psvec_set(&dir,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
  len=lbl_8006D0B4(effect_sum_sq(dir.x,dir.y,dir.z));
  if(len>2.1f) {
  lbl_8006DB74(&mtx);
@@ -10222,6 +10226,7 @@ void fn_1_662D8(Fn662D8Source *arg0) {
 /* fzgx:end fn_1_662D8 */
 
 /* fzgx:begin fn_1_67294 */
+#include "mathutil_lc.h"
 void fn_1_67294(Obj_67294 *arg0)
 {
 	Vec3_67294 v;
@@ -10239,7 +10244,7 @@ void fn_1_67294(Obj_67294 *arg0)
 	a = t->unk_28;
 	lbl_8006D9D8(&t->unk_3C);
 	lbl_8006D7B0();
-	psvec_set(&v, *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C), *(f32 *)(0xE0000000 + 0x0C));
+	psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
 	d = lbl_8006D0B4(effect_sum_sq(v.x, v.y, v.z));
 	if (d > 0.1f + a) {
 		lbl_8006DB74(&o);
@@ -10455,6 +10460,7 @@ void fn_1_67680(void *arg0) {
 /* fzgx:end fn_1_67680 */
 
 /* fzgx:begin fn_1_67D0C */
+#include "mathutil_lc.h"
 void fn_1_67D0C(Obj_67D0C *arg0)
 {
 	Vec3_67D0C v;
@@ -10472,7 +10478,7 @@ void fn_1_67D0C(Obj_67D0C *arg0)
 	a = 0.3f * t->unk_B4;
 	lbl_8006D9D8(&t->unk_3C);
 	lbl_8006D7B0();
-	psvec_set(&v, *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C), *(f32 *)(0xE0000000 + 0x0C));
+	psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
 	d = lbl_8006D0B4(effect_sum_sq(v.x, v.y, v.z));
 	if (d > 0.1f + a) {
 		lbl_8006DB74(&o);

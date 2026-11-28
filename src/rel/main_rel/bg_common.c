@@ -34,6 +34,7 @@ extern void fn_1_466B0(s32 arg0, s32 arg1);
 extern u32 lbl_1_bss_85288[2];
 
 /* fzgx:begin fn_1_103264 */
+#include "mathutil_lc.h"
 #include "psvec.h"
 #include "rel/main_rel/bg_lig.h"
 #include "rel/main_rel/camera.h"
@@ -163,7 +164,7 @@ void fn_1_103264(fn_1_D8EEC_LigEntry *arg0, void *arg1) {
     } else {
         v12 = p_lbl_1_rodata_78D0->unk_18;
         lbl_8006E1F0(&loc_20, p_lbl_1_rodata_78D0->unk_10, v12, v12);
-        psvec_set(&loc_8, *(f32 *)(0xE0000000 + 44), *(f32 *)(0xE0000000 + 28), *(f32 *)(0xE0000000 + 12));
+        psvec_set(&loc_8, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         v16 = loc_8.z;
         if (v16 < p_lbl_1_rodata_78D0->unk_18) {
             v17 = (((f32)(p_lbl_1_rodata_78D0->unk_28 * loc_8.x) + (f32)(p_lbl_1_rodata_78D0->unk_2C * loc_8.y)) / v16);
@@ -651,6 +652,7 @@ void fn_1_103F58(void *arg0) {
 /* fzgx:end fn_1_103F58 */
 
 /* fzgx:begin fn_1_103FCC noprologue */
+#include "mathutil_lc.h"
 #include "types.h"
 #include "psvec.h"
 
@@ -848,8 +850,8 @@ void fn_1_103FCC(void *arg0) {
     GXGetProjectionv((f32 *)&loc_24);
     v5 = 1.0f;
     v6 = v5 / loc_24.a[3];
-    v7 = *(f32 *)(0xE0000000 + 0x2C);
-    psvec_set(&loc_18, v7, *(f32 *)(0xE0000000 + 0x1C), *(f32 *)(0xE0000000 + 0x0C));
+    v7 = mathutilData->mtxA[2][3];
+    psvec_set(&loc_18, v7, mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     if (!(v7 >= -loc_C)) {
         v10 = v5 / v7;
         v11 = (loc_18.y * loc_24.a[3]);
@@ -902,7 +904,7 @@ void fn_1_103FCC(void *arg0) {
         lbl_8006DFC4(&loc_40);
         v40 = 0.0f;
         v41 = (u32)v18;
-        psvec_set(&loc_18, *(f32 *)(0xE0000000 + 44), *(f32 *)(0xE0000000 + 28), *(f32 *)(0xE0000000 + 12));
+        psvec_set(&loc_18, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
         lbl_8006DAEC();
         v38 = ((f32 *)((u8 *)v0 + 1300))[t0];
         v37 = v40;
@@ -1006,6 +1008,7 @@ void fn_1_104710(void) {
 /* fzgx:end fn_1_104710 */
 
 /* fzgx:begin fn_1_104730 */
+#include "mathutil_lc.h"
 extern f32 lbl_1_rodata_78E8[19];
 extern void fn_1_103B00();
 extern f32 lbl_1_rodata_7934[11];
@@ -1111,9 +1114,9 @@ void fn_1_104730(int index, int use_matrix) {
             f32 zero;
             fn_1_8636C(mode, lbl_801A6D00);
             zero = c->zero;
-            *(f32 *)(0xE0000000 + 0x0C) = zero;
-            *(f32 *)(0xE0000000 + 0x1C) = zero;
-            *(f32 *)(0xE0000000 + 0x2C) = zero;
+            mathutilData->mtxA[0][3] = zero;
+            mathutilData->mtxA[1][3] = zero;
+            mathutilData->mtxA[2][3] = zero;
             entry->basis.dir.x = -lbl_801A6D00[0][2];
             entry->basis.dir.y = -lbl_801A6D00[1][2];
             entry->basis.dir.z = -lbl_801A6D00[2][2];

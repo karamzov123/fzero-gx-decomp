@@ -125,9 +125,6 @@ extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
 extern void fn_1_DCED0(void);
 
 /* fzgx:begin fn_1_6400 */
-
-
-
 typedef struct {
     u32 unk_0;
     u32 unk_4;
@@ -307,7 +304,7 @@ void camera_update_state(__typeof__(lbl_1_bss_F68) state) {
 /* fzgx:end camera_update_state */
 
 /* fzgx:begin fn_1_66B8 */
-
+#include "mathutil_lc.h"
 typedef Obj_1_bss_F68_Target fn_1_66B8_Obj;
 
 struct fn_1_66B8_Global {
@@ -336,8 +333,8 @@ s32 fn_1_66B8(void *arg0, f32 arg1) {
 	}
 	if (arg0 == 0) {
 		arg0 = &v;
-		psvec_set(&v, *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C),
-				 *(f32 *)(0xE0000000 + 0xC));
+		psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3],
+				 mathutilData->mtxA[0][3]);
 	}
 	fn_1_550A8();
 	lbl_8006DAEC();
@@ -2269,7 +2266,6 @@ s32 camera_get_values(f32 *value0, f32 *value1) {
 /* fzgx:end camera_get_values */
 
 /* fzgx:begin fn_1_8708 */
-
 s32 fn_1_8708(s32 mode, f32 *value0, f32 *value1) {
     Obj_1_bss_F68_Target **pp;
     Obj_1_bss_F68_Target *obj;

@@ -1866,9 +1866,10 @@ void fn_1_A8834(FnA8834Camera *cam, FnA8834Vehicle *veh) {
 /* fzgx:end fn_1_A8834 */
 
 /* fzgx:begin fn_1_A89B0 */
+#include "mathutil_lc.h"
 /* primes the shared literal pool lbl_1_rodata_4A28 in retail order */
 
-#define MTXA ((f32 (*)[4])0xE0000000)
+#define MTXA (mathutilData->mtxA)
 
 /* Keep the source translation loads ordered before locked-cache writes. */
 static inline void mtxA_set_translate(volatile fzgx_Vec *p) {

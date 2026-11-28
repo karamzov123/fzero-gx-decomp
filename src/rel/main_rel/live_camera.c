@@ -3602,6 +3602,7 @@ void fn_1_10AF0(LiveCamState *cam) {
 /* fzgx:end fn_1_10AF0 */
 
 /* fzgx:begin fn_1_1138C */
+#include "mathutil_lc.h"
 typedef struct { f32 x, y, z; } V3;
 extern const f64 lbl_1_rodata_540;
 extern void fn_1_862D4(int, V3 *);
@@ -3662,9 +3663,9 @@ void fn_1_1138C(Cam *c)
         ax = a.x;
         ay = a.y;
         az = a.z;
-        *(f32 *)(0xE000000C) = ax;
-        *(f32 *)(0xE000001C) = ay;
-        *(f32 *)(0xE000002C) = az;
+        mathutilData->mtxA[0][3] = ax;
+        mathutilData->mtxA[1][3] = ay;
+        mathutilData->mtxA[2][3] = az;
     }
     lbl_8006E1B0((u8 *)&lbl_1_data_4754 + c->unk_4 * 16, c->unk_1C);
     c->unk_4C = a;
@@ -3681,6 +3682,7 @@ void fn_1_1138C(Cam *c)
 /* fzgx:end fn_1_1138C */
 
 /* fzgx:begin fn_1_11544 */
+#include "mathutil_lc.h"
 /* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 89 disassembly lines (live_camera/fn_1_11544.c) */
 #pragma fp_contract off
 
@@ -3741,7 +3743,7 @@ void fn_1_11544(LiveCam *cam) {
     f32 z;
     f32 y;
     f32 x;
-    f32 *const lc = (f32 *)0xE0000000; // fzgx-allow: A2 locked cache address
+    f32 *const lc = &mathutilData->mtxA[0][0];
 
     if (cam->unk_0 == 3 && fn_1_40BB4() == 0) {
         if ((lbl_1_bss_9F8.unk_A >> 1) & 1) {

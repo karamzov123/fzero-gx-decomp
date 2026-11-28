@@ -1469,6 +1469,7 @@ void fn_1_E2AE8(void) {
 /* fzgx:end fn_1_E2AE8 */
 
 /* fzgx:begin fn_1_E2DCC */
+#include "mathutil_lc.h"
 #pragma section code_type ".fzgxpool"
 static const u32 fn_1_E2DCC_fzgx_pool_table1[6] = {0xBF800000, 0x3F7FFFFE, 0x3F800001, 0xBF800001, 0xBF7FFFFE, 0x00000000};  /* fzgx-allow: A1 retail pool bytes */
 __declspec(section ".fzgxpool") static void fn_1_E2DCC_fzgx_pool_keep1(void) { const u32 *volatile cp; cp = fn_1_E2DCC_fzgx_pool_table1; }  /* fzgx-allow: S2 pool primer sink */
@@ -1683,7 +1684,7 @@ void fn_1_E2DCC(void) {
                 obj->unk_F4.y = story->unk_14.y * story->unk_4.y;
                 obj->unk_F4.z = story->unk_14.z * story->unk_4.z;
                 /* Locked cache: the current matrix at 0xE0000000 is not a data symbol. */
-                mtx = (f32 *)(0xE0000000 + 0);
+                mtx = &mathutilData->mtxA[0][0];
                 psvec_set(&obj->unk_54, mtx[11], mtx[7], mtx[3]);
                 obj->unk_60 = obj->unk_54;
                 fn_8006F6A8( (BgForMatrixAngles *)(s16 *)(angles));
@@ -3493,7 +3494,6 @@ f32 fn_1_E5734(E5734Obj *self) {
 /* fzgx:end fn_1_E5734 */
 
 /* fzgx:begin fn_1_E573C */
-
 s16 fn_1_E573C(E573CObj *self) {
     return self->value;
 }
@@ -3774,7 +3774,6 @@ void fn_1_E5AD8(void *base, f32 value) {
 /* fzgx:end fn_1_E5AD8 */
 
 /* fzgx:begin fn_1_E5AE0 */
-
 #pragma opt_common_subs off
 void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
     u32 flag = ((lbl_1_rodata_6A98)[0]);
@@ -5155,8 +5154,6 @@ void fn_1_E7E00(void) {
 /* fzgx:end fn_1_E7E00 */
 
 /* fzgx:begin fn_1_E7F88 */
-
-
 /* the retail TU's .bss words this function uses, at their retail offsets, so MWCC addresses them off one section
  * base; the fzgx_pool_gap_ objects span the retail data in between, which this function does not touch */
 u32 fzgx_obj_lbl_1_bss_7AE88;
@@ -6179,8 +6176,6 @@ return 0;
 /* fzgx:end fn_1_E8938 */
 
 /* fzgx:begin fn_1_E95B4 */
-
-
 void fn_1_E95B4(void) {
     f32 *table = lbl_1_rodata_6780;
     Obj_1_bss_7AEB8 *state;

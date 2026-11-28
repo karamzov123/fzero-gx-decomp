@@ -374,6 +374,7 @@ void fn_1_DCF54(BgForVec *pos, BgForVec *target, BgForVec *up) {
 /* fzgx:end fn_1_DCF54 */
 
 /* fzgx:begin fn_1_DCFA4 */
+#include "mathutil_lc.h"
 /* begin game/main_rel/bg_for_types.h (deltawave784/fzgx, CC0) */
 #ifndef GAME_MAIN_REL_BG_FOR_TYPES_H
 #define GAME_MAIN_REL_BG_FOR_TYPES_H
@@ -394,7 +395,7 @@ typedef Vec3 DCFA4Vec;
 typedef struct DCFA4Mtx { f32 m[3][4]; } DCFA4Mtx;
 static inline void matrix_translation(DCFA4Mtx *m) {
     f32 x, y, z;
-    u32 locked_cache_base = 0xE0000000;
+    u32 locked_cache_base = LC_BASE;
     /* WARNING: compiler-diff device, not original code: volatile locked-cache translation read; plain loads change 24 disassembly lines (no get-translate kernel) */
     x = *(volatile f32 *)(locked_cache_base + 0xC); /* volatile: locked-cache current matrix */
     /* WARNING: compiler-diff device, not original code: volatile locked-cache translation read; plain loads change 24 disassembly lines (no get-translate kernel) */
@@ -522,6 +523,7 @@ void fn_1_DCFA4(u32 arg0) {
 /* fzgx:end fn_1_DCFA4 */
 
 /* fzgx:begin fn_1_DD4DC */
+#include "mathutil_lc.h"
 typedef struct {
     u8 pad0[0x20];
     void *p20;
@@ -548,9 +550,9 @@ void fn_1_DD4DC(DDObj *obj) {
     lbl_8006DBAC(&obj->mC4);
     {
         f32 z, y, x;
-        x = *(f32 *)(0xE000000C);
-        y = *(f32 *)(0xE000001C);
-        z = *(f32 *)(0xE000002C);
+        x = mathutilData->mtxA[0][3];
+        y = mathutilData->mtxA[1][3];
+        z = mathutilData->mtxA[2][3];
         matrix.m[0][3] = x;
         matrix.m[1][3] = y;
         matrix.m[2][3] = z;
@@ -598,9 +600,9 @@ void fn_1_DD4DC(DDObj *obj) {
     lbl_8006DBAC(&obj->mC4);
     {
         f32 z, y, x;
-        x = *(f32 *)(0xE000000C);
-        y = *(f32 *)(0xE000001C);
-        z = *(f32 *)(0xE000002C);
+        x = mathutilData->mtxA[0][3];
+        y = mathutilData->mtxA[1][3];
+        z = mathutilData->mtxA[2][3];
         matrix.m[0][3] = x;
         matrix.m[1][3] = y;
         matrix.m[2][3] = z;
@@ -650,6 +652,7 @@ void fn_1_DD4DC(DDObj *obj) {
 /* fzgx:end fn_1_DD4DC */
 
 /* fzgx:begin fn_1_DD890 noprologue */
+#include "mathutil_lc.h"
 #include "types.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
@@ -948,9 +951,9 @@ void fn_1_DD890(DDObj *arg0, f32 arg1) {
         lbl_8006D784(&tempMtx);
         lbl_8006DBAC((Vec3 *)((u8 *)arg0 + 196));
         /* Locked cache current matrix: the volatile first load preserves translation-column load order. */
-        x = *(f32 *)(0xE0000000 + 0x0C); /* locked cache */
-        y = *(f32 *)(0xE0000000 + 0x1C); /* locked cache */
-        z = *(f32 *)(0xE0000000 + 0x2C); /* locked cache */
+        x = mathutilData->mtxA[0][3]; /* locked cache */
+        y = mathutilData->mtxA[1][3]; /* locked cache */
+        z = mathutilData->mtxA[2][3]; /* locked cache */
         tempMtx.m[0][3] = x;
         tempMtx.m[1][3] = y;
         tempMtx.m[2][3] = z;
@@ -1442,6 +1445,7 @@ void fn_1_DE4B0(DE4B0Obj *obj, DE4B0Vec *dir) {
 /* fzgx:end fn_1_DE4B0 */
 
 /* fzgx:begin fn_1_DE9C4 noprologue */
+#include "mathutil_lc.h"
 #include "types.h"
 #include "rel/main_rel/bg_for.h"
 #include "psvec.h"
@@ -1548,7 +1552,7 @@ void fn_1_DE9C4(struct fn_1_DE9C4_Arg0 *arg0) {
     mathutil_mtxA_rotate_z((182.04444885253906f * fn_1_9E14C(v2[4], (void *)v2[5], v4)));
     mathutil_mtxA_rotate_y((182.04444885253906f * fn_1_9E14C(v2[2], (void *)v2[3], v4)));
     mathutil_mtxA_rotate_x((182.04444885253906f * fn_1_9E14C(v2[0], (void *)v2[1], v4)));
-    psvec_set(&arg0->unk_54, *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C), *(f32 *)(0xE0000000 + 0x0C));
+    psvec_set(&arg0->unk_54, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     fn_8006F6A8(&loc_8);
     arg0->unk_78 = 9.58738019107841e-05f * loc_8.angle_y;
     arg0->unk_7C = 9.58738019107841e-05f * loc_8.angle_x;
@@ -1783,6 +1787,7 @@ s16 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit
 /* fzgx:end fn_1_DEDC4 */
 
 /* fzgx:begin fn_1_DF2A4 noprologue */
+#include "mathutil_lc.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_for.h"
@@ -1878,9 +1883,9 @@ static inline void fn_1_DF2A4_bound(f32 radius, f32 height, f32 *bound) {
 }
 #define fn_1_DF2A4_operand(left, right) ((f32)((f32)(*(&(left))) * (f32)(right)))
 static inline void fn_1_DF2A4_translation(DF2A4Vec *out) {
-    f32 x = *(f32 *)(0xE0000000 + 0x0C);
-    f32 y = *(f32 *)(0xE0000000 + 0x1C);
-    f32 z = *(f32 *)(0xE0000000 + 0x2C);
+    f32 x = mathutilData->mtxA[0][3];
+    f32 y = mathutilData->mtxA[1][3];
+    f32 z = mathutilData->mtxA[2][3];
     psvec_set(out, z, y, x);
 }
 s16 fn_1_DF2A4(DF2A4Vec *pos, DF2A4Vec * __restrict prev, void *mtx, DF2A4Vec *point, DF2A4Vec *normal,
@@ -1975,12 +1980,12 @@ s16 fn_1_DF2A4(DF2A4Vec *pos, DF2A4Vec * __restrict prev, void *mtx, DF2A4Vec *p
     }
     lbl_8006E0A4(&rot);
     lbl_8006DB74(&mtxB);
-    psvec_set(&lpos, *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C), *(f32 *)(0xE0000000 + 0x0C));
+    psvec_set(&lpos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     lbl_8006DC34(&mtxA);
     lbl_8006D7DC(pos);
     lbl_8006DFC4(&mtxA);
     lbl_8006E0A4(&rot);
-    psvec_set(&lprev, *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C), *(f32 *)(0xE0000000 + 0x0C));
+    psvec_set(&lprev, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     result = fn_1_DEDC4(&lprev, &lpos, &mtxB, point, normal, hit, out, radius);
     if (result != 0) {
         lbl_8006D758();

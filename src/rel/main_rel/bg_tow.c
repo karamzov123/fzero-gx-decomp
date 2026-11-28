@@ -253,6 +253,7 @@ void fn_1_153D48(BgTowWork *work) {
 /* fzgx:end fn_1_153D48 */
 
 /* fzgx:begin fn_1_153D74 */
+#include "mathutil_lc.h"
 void fn_1_153D74(BgTowWork *work) {
     BgTowSearch *search = &work->search;
     int count;
@@ -293,9 +294,9 @@ void fn_1_153D74(BgTowWork *work) {
             lbl_8006DAEC();
             fn_1_862D4(mode, &v);
             fn_1_8636C(mode, lbl_801A6D00);
-            *(f32 *)(0xE0000000 + 0x0c) = 0.0f;
-            *(f32 *)(0xE0000000 + 0x1c) = 0.0f;
-            *(f32 *)(0xE0000000 + 0x2c) = 0.0f;
+            mathutilData->mtxA[0][3] = 0.0f;
+            mathutilData->mtxA[1][3] = 0.0f;
+            mathutilData->mtxA[2][3] = 0.0f;
             search->dir[i].x = -lbl_801A6D00[2];
             search->dir[i].y = -lbl_801A6D00[6];
             search->dir[i].z = -lbl_801A6D00[10];
@@ -305,9 +306,9 @@ void fn_1_153D74(BgTowWork *work) {
             lbl_8006DB74(search->viewMtx[i]);
             fn_1_869B0(mode, &search->offset[i]);
             fn_8006F1F0(&v, &search->up[i], &search->pos[i]);
-            *(f32 *)(0xE0000000 + 0x0c) = 0.0f;
-            *(f32 *)(0xE0000000 + 0x1c) = 0.0f;
-            *(f32 *)(0xE0000000 + 0x2c) = 0.0f;
+            mathutilData->mtxA[0][3] = 0.0f;
+            mathutilData->mtxA[1][3] = 0.0f;
+            mathutilData->mtxA[2][3] = 0.0f;
             lbl_8006DD7C();
             lbl_8006DB74(search->camMtx[i]);
             lbl_8006DB30();
@@ -479,4 +480,3 @@ s32 fn_1_154410(s32 kind, BgTowObj *obj) {
     return 1;
 }
 /* fzgx:end fn_1_154410 */
-

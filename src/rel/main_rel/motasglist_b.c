@@ -1251,6 +1251,7 @@ void fn_1_433E0(Fn1433E0Object *object) {
 /* fzgx:end fn_1_433E0 */
 
 /* fzgx:begin fn_1_438AC */
+#include "mathutil_lc.h"
 #include "psvec.h"
 #include "rel/main_rel/car_test.h"
 #include "dolphin/hw_regs.h"
@@ -1340,9 +1341,9 @@ static inline void fn_1_438AC_set_translate(Fn183D28Vec3 *v) {
     f32 x = *(volatile f32 *)&v->x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
     f32 y = v->y;
     f32 z = v->z;
-    *(f32 *)(0xE0000000 + 0x0C) = x;
-    *(f32 *)(0xE0000000 + 0x1C) = y;
-    *(f32 *)(0xE0000000 + 0x2C) = z;
+    mathutilData->mtxA[0][3] = x;
+    mathutilData->mtxA[1][3] = y;
+    mathutilData->mtxA[2][3] = z;
 }
 
 void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
@@ -1405,7 +1406,7 @@ void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
     }
     /* Capture the column before writing the locked-cache matrix. */
     fn_1_438AC_set_translate(&loc_8);
-    psvec_set(&((struct { u8 pad[196]; Fn183D28Vec3 v; } *)arg1)->v, *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C), *(f32 *)(0xE0000000 + 0x0C));
+    psvec_set(&((struct { u8 pad[196]; Fn183D28Vec3 v; } *)arg1)->v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     rot.x = lbl_1_rodata_F54;
     rot.y = lbl_1_rodata_F54;
     rot.z = lbl_1_rodata_F54;
@@ -1735,6 +1736,7 @@ void fn_1_44884(Vec3 *dir) {
 /* fzgx:end fn_1_44884 */
 
 /* fzgx:begin fn_1_449A8 */
+#include "mathutil_lc.h"
 #include "psvec.h"
 
 extern void fn_8006E978(void *out, void *a, void *b);
@@ -1780,16 +1782,16 @@ void fn_1_449A8(void *vector) {
 
     lbl_8006DB74(&m);
 
-    psvec_set(&v, *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C),
-        *(f32 *)(0xE0000000 + 0x0C));
+    psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3],
+        mathutilData->mtxA[0][3]);
 
     fn_8006E978(&q, &src, vector);
     mathutil_mtxA_from_quat(&q);
     lbl_8006DFC4(&m);
 
-    *(f32 *)(0xE0000000 + 0x0C) = v.x;
-    *(f32 *)(0xE0000000 + 0x1C) = v.y;
-    *(f32 *)(0xE0000000 + 0x2C) = v.z;
+    mathutilData->mtxA[0][3] = v.x;
+    mathutilData->mtxA[1][3] = v.y;
+    mathutilData->mtxA[2][3] = v.z;
 }
 /* fzgx:end fn_1_449A8 */
 

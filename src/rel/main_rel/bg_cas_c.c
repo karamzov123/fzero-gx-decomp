@@ -501,6 +501,7 @@ fn_80072270(&loc_24);
 /* fzgx:end fn_1_FC760 */
 
 /* fzgx:begin fn_1_FCA10 noprologue */
+#include "mathutil_lc.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_cas.h"
@@ -863,9 +864,9 @@ void fn_1_FCA10(void) {
         lbl_8006E14C(-1.0f);
 
         /* Translation column of the locked-cache current matrix. */
-        *(f32 *)(0xE0000000 + 0x0C) = trans.x;
-        *(f32 *)(0xE0000000 + 0x1C) = trans.y;
-        *(f32 *)(0xE0000000 + 0x2C) = trans.z;
+        mathutilData->mtxA[0][3] = trans.x;
+        mathutilData->mtxA[1][3] = trans.y;
+        mathutilData->mtxA[2][3] = trans.z;
     }
 
     GXLoadTexMtxImm((*((Mtx34 * *)&lbl_801A6D00)), 0x24, 0);
@@ -1521,6 +1522,7 @@ void fn_1_FD388(void) {
 /* fzgx:end fn_1_FD388 */
 
 /* fzgx:begin fn_1_FD3A8 noprologue */
+#include "mathutil_lc.h"
 #include "types.h"
 #include "rel/main_rel/bg_cas.h"
 
@@ -1600,15 +1602,15 @@ void fn_1_FD3A8(void *arg0, f32 arg1) {
 
 
  t=-v9;
- r0=*(f32 *)((u8 *)0xE0000000+8); // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- r1=*(f32 *)((u8 *)0xE0000000+0x18); // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- r2=*(f32 *)((u8 *)0xE0000000+0x28); // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- r0=((((r0)) * ((t))))+*(f32 *)((u8 *)0xE0000000+0xc); // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- r1=r1*t+*(f32 *)((u8 *)0xE0000000+0x1c); // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- r2=((((r2)) * ((t))))+*(f32 *)((u8 *)0xE0000000+0x2c); // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- *(f32 *)((u8 *)0xE0000000+0xc)=r0; // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- *(f32 *)((u8 *)0xE0000000+0x1c)=r1; // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- *(f32 *)((u8 *)0xE0000000+0x2c)=r2; // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
+ r0=mathutilData->mtxA[0][2];
+ r1=mathutilData->mtxA[1][2];
+ r2=mathutilData->mtxA[2][2];
+ r0=((((r0)) * ((t))))+mathutilData->mtxA[0][3];
+ r1=r1*t+mathutilData->mtxA[1][3];
+ r2=((((r2)) * ((t))))+mathutilData->mtxA[2][3];
+ mathutilData->mtxA[0][3]=r0;
+ mathutilData->mtxA[1][3]=r1;
+ mathutilData->mtxA[2][3]=r2;
  }
  lbl_8006DB74(&loc_48); lbl_8006DCA4(); lbl_8006DFC4(&loc_48); fn_80072558();
  {f32 h=p_pool->unk_14; fn_80015C1C(&loc_18,v5,v6,v4,v3,lbl_1_bss_850D4,h,h,h,h);}
@@ -1619,15 +1621,15 @@ void fn_1_FD3A8(void *arg0, f32 arg1) {
 
 
  t=p_pool->unk_4C-v9;
- r0=*(f32 *)((u8 *)0xE0000000+8); // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- r1=*(f32 *)((u8 *)0xE0000000+0x18); // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- r2=*(f32 *)((u8 *)0xE0000000+0x28); // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- r0=((((r0)) * ((t))))+*(f32 *)((u8 *)0xE0000000+0xc); // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- r1=r1*t+*(f32 *)((u8 *)0xE0000000+0x1c); // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- r2=((((r2)) * ((t))))+*(f32 *)(((0x2c) + ((u8 *)0xE0000000))); // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- *(f32 *)((u8 *)0xE0000000+0xc)=r0; // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- *(f32 *)((u8 *)0xE0000000+0x1c)=r1; // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
- *(f32 *)((u8 *)0xE0000000+0x2c)=r2; // fzgx-allow: A2 literal is a data constant in this table, not a pointer cast
+ r0=mathutilData->mtxA[0][2];
+ r1=mathutilData->mtxA[1][2];
+ r2=mathutilData->mtxA[2][2];
+ r0=((((r0)) * ((t))))+mathutilData->mtxA[0][3];
+ r1=r1*t+mathutilData->mtxA[1][3];
+ r2=((((r2)) * ((t))))+mathutilData->mtxA[2][3];
+ mathutilData->mtxA[0][3]=r0;
+ mathutilData->mtxA[1][3]=r1;
+ mathutilData->mtxA[2][3]=r2;
  }
  GXInitTexObj((Sig_GXInitTexObj_GXTexObj *)(lbl_1_data_3EFA8+0x20),(u8 *)arg0+0x60,64,64,5,0,0,0);
  {f32 z=p_pool->unk_C; GXInitTexObjLOD((Sig_GXInitTexObjLOD_GXTexObj *)(lbl_1_data_3EFA8+0x20),1,1,z,z,z,0,0,0);}

@@ -4660,6 +4660,7 @@ void fn_1_22E8C(Fn_1_22E8COutput *self, Fn_1_22E8CInput *source) {
 /* fzgx:end fn_1_22E8C */
 
 /* fzgx:begin fn_1_22F90 */
+#include "mathutil_lc.h"
 /* Unknown retail object: .rodata 918, 0.57f (the float twin of the 0.57 that fn_1_22E8C reads), no retail reader */
 const f32 stcoli_unknown_918 = 0.57f;
 
@@ -4686,16 +4687,16 @@ void fn_1_22F90(u8 *arg0, int arg1) {
     *(f32 *)((u8 *)arg0+1252)=0.0f; *(f32 *)((u8 *)arg0+1256)=0.0f; *(f32 *)((u8 *)arg0+1260)=0.0f;
     *(f32 *)((u8 *)arg0+1264)=0.0f; *(f32 *)((u8 *)arg0+1268)=0.0f; *(f32 *)((u8 *)arg0+1272)=0.0f;
     lbl_8006E1F0(arg0+444,0.0f,1.0f,0.0f);
-    psvec_set((u8 *)arg0+124,*(f32 *)(0xE0000000+0x2C),*(f32 *)(0xE0000000+0x1C),*(f32 *)(0xE0000000+0x0C));
-    psvec_set((u8 *)arg0+136,*(f32 *)(0xE0000000+0x2C),*(f32 *)(0xE0000000+0x1C),*(f32 *)(0xE0000000+0x0C));
-    psvec_set((u8 *)arg0+1224,*(f32 *)(0xE0000000+0x2C),*(f32 *)(0xE0000000+0x1C),*(f32 *)(0xE0000000+0x0C));
+    psvec_set((u8 *)arg0+124,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
+    psvec_set((u8 *)arg0+136,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
+    psvec_set((u8 *)arg0+1224,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
     lbl_8006DAEC();
     v2=(0.0f); lbl_8006E0B4(v2,(-0.100000001f),v2);
-    psvec_set((u8 *)arg0+468,*(f32 *)(0xE0000000+0x2C),*(f32 *)(0xE0000000+0x1C),*(f32 *)(0xE0000000+0x0C));
+    psvec_set((u8 *)arg0+468,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
     lbl_8006DB30();
 {
     f32 v3;
-    psvec_set((u8 *)arg0+480,*(f32 *)(0xE0000000+0x2C),*(f32 *)(0xE0000000+0x1C),*(f32 *)(0xE0000000+0x0C));
+    psvec_set((u8 *)arg0+480,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
 
     v3=(0.0f);
     v5=(200.0f);
@@ -4727,7 +4728,7 @@ void fn_1_22F90(u8 *arg0, int arg1) {
     { struct fn_1_22F90_Copy16 init_c = {{0, 0, 0, 0x3F800000}}; *(struct fn_1_22F90_Copy16 *)(arg0+1476) = init_c; }
     *(u32 *)((u8 *)arg0+1300)=-1; *(u8 *)((u8 *)arg0+1496)=0;
     lbl_8006DAEC(); v10=(0.0f);
-    *(f32 *)(0xE0000000+0x0C)=v10; *(f32 *)(0xE0000000+0x1C)=v10; *(f32 *)(0xE0000000+0x2C)=v10;
+    mathutilData->mtxA[0][3]=v10; mathutilData->mtxA[1][3]=v10; mathutilData->mtxA[2][3]=v10;
     lbl_8006DB74((void *)((u32)(arg0+236))); lbl_8006DB74((void *)((u32)(arg0+284))); fn_1_29968((void *)((Sig_fn_1_29968_Owner *)arg0));
     lbl_8006DC34((arg0+1312));
     *(f32 *)((u8 *)arg0+1324)=*(f32 *)((u8 *)arg0+124);
@@ -4832,6 +4833,7 @@ void fn_1_23640(Sig_fn_1_23640_Fn_1_23640 *self, int value) {
 /* fzgx:end fn_1_23640 */
 
 /* fzgx:begin fn_1_236CC */
+#include "mathutil_lc.h"
 /* begin game/main_rel/stcoli_types.h (deltawave784/fzgx, CC0) */
 
 #define GAME_MAIN_REL_STCOLI_TYPES_H
@@ -4859,9 +4861,9 @@ void fn_1_23640(Sig_fn_1_23640_Fn_1_23640 *self, int value) {
 /* translation column of the current matrix in the locked cache */
 
 static inline void fn_1_236CC_set_translate(f32 x, f32 y, f32 z) {
-    *(f32 *)(0xE0000000 + 0x0C) = x;
-    *(f32 *)(0xE0000000 + 0x1C) = y;
-    *(f32 *)(0xE0000000 + 0x2C) = z;
+    mathutilData->mtxA[0][3] = x;
+    mathutilData->mtxA[1][3] = y;
+    mathutilData->mtxA[2][3] = z;
 }
 
 #define BODY_VA0(b) ((Vec3 *)(b)->pad_A0)
@@ -5395,7 +5397,6 @@ void fn_1_24A4C(fn_1_24A4C_Car *car) {
         }
     }
 }
-
 /* fzgx:end fn_1_24A4C */
 
 /* fzgx:begin fn_1_24F10 */
@@ -8822,8 +8823,6 @@ void fn_1_2BA48(St *p) {
 /* fzgx:end fn_1_2BA48 */
 
 /* fzgx:begin fn_1_2BBD0 */
-
-
 void fn_1_2BBD0(Fn_1_2BBD0 *self, Fn_1_2BBD0Arg *other, f32 threshold) {
     if (self->active == 0) {
         Vec3 vec;
@@ -8863,8 +8862,6 @@ void fn_1_2BBD0(Fn_1_2BBD0 *self, Fn_1_2BBD0Arg *other, f32 threshold) {
         lbl_8006DB30();
     }
 }
-
-
 /* fzgx:end fn_1_2BBD0 */
 
 /* fzgx:begin fn_1_2BD30 */
@@ -8980,10 +8977,10 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
 
 #undef GAME_MAIN_REL_CAMERA_TYPES_H
 #undef GAME_VEC3_H
-
 /* fzgx:end fn_1_2BD30 */
 
 /* fzgx:begin fn_1_2BF8C */
+#include "mathutil_lc.h"
 /* begin game/main_rel/camera_types.h (deltawave784/fzgx, CC0) */
 
 #define GAME_MAIN_REL_CAMERA_TYPES_H
@@ -9078,11 +9075,11 @@ s32 fn_1_2BF8C(u32 arg0) {
     lbl_8006DAEC();
     lbl_8006DBAC((void *)((Vec3 *)(arg0 + 332)));
     zero = 0.0f;
-    psvec_set(((u8 *)arg0 + 124), *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C), *(f32 *)(0xE0000000 + 0x0C));
-    psvec_set(((u8 *)arg0 + 136), *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C), *(f32 *)(0xE0000000 + 0x0C));
-    *(f32 *)(0xE0000000 + 0x0C) = zero;
-    *(f32 *)(0xE0000000 + 0x1C) = zero;
-    *(f32 *)(0xE0000000 + 0x2C) = zero;
+    psvec_set(((u8 *)arg0 + 124), mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
+    psvec_set(((u8 *)arg0 + 136), mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
+    mathutilData->mtxA[0][3] = zero;
+    mathutilData->mtxA[1][3] = zero;
+    mathutilData->mtxA[2][3] = zero;
     lbl_8006DB74((void *)((arg0 + 236)));
     lbl_8006DB74((void *)((arg0 + 284)));
     lbl_8006DB30();
@@ -9162,7 +9159,7 @@ s32 fn_1_2BF8C(u32 arg0) {
     lbl_8006E0B4(v0, 1.0f, v0);
     v8 = arg0;
     for (v1 = 0; v1 < 4; v1++) {
-        psvec_set(((u8 *)arg0 + 960 + 48 * v1), *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C), *(f32 *)(0xE0000000 + 0x0C));
+        psvec_set(((u8 *)arg0 + 960 + 48 * v1), mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     }
     fn_1_25A14((void *)v8);
     lbl_8006DB30();

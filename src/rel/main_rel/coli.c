@@ -6069,6 +6069,7 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
 /* fzgx:end fn_1_18214 */
 
 /* fzgx:begin fn_1_18784 */
+#include "mathutil_lc.h"
 /* WARNING: compiler-diff device, not original code */
 #pragma opt_propagation off
 
@@ -6112,7 +6113,7 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
             f32 *mtx;
             lbl_8006DB74((void *)p);
             /* Locked cache: the current matrix at 0xE0000000 is not a data symbol. */
-            mtx = (f32 *)(0xE0000000 + 0);
+            mtx = &mathutilData->mtxA[0][0];
             p->pos = *b;
             psvec_set(&p->v0.x, mtx[11], mtx[7], mtx[3]);
             p->e.x = -lbl_801A6D00[2];

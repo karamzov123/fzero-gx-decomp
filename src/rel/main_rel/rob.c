@@ -6692,8 +6692,6 @@ void fn_1_900C4(void) {
 /* fzgx:end fn_1_900C4 */
 
 /* fzgx:begin fn_1_9012C */
-
-
 /* fn_1_8F494, inlined */
 
 /* WARNING: compiler-diff device, not original code: static inline copy of fn_1_8F494 (retail inlines it here and in
@@ -7116,7 +7114,6 @@ void fn_1_9012C(Fn9012CCar *car) {
 /* fzgx:end fn_1_9012C */
 
 /* fzgx:begin fn_1_913FC */
-
 /* WARNING: compiler-diff device, not original code: static inline copy of fn_1_8F494 (retail inlines it here and in
  * fn_1_9012C). Calling fn_1_8F494 is not auto-inlined (434 words); declaring it `inline` drops its out-of-line copy. */
 static inline void fn_1_913FC_unload(Fn1913FCCar *car) {
@@ -7511,6 +7508,7 @@ void fn_1_92530(void *arg0) {
 /* fzgx:end fn_1_92530 */
 
 /* fzgx:begin fn_1_92554 */
+#include "mathutil_lc.h"
 f32 lbl_1_data_27AB0[2] = {0};
 f32 lbl_1_data_27AB8[2] = {0};
 /* fzgx-allow: S2 pool primer sink */
@@ -7560,7 +7558,7 @@ static inline void fn_1_92554_items(Node92554 *node, Car92554 *car) {
  * local in its own register (retail r21) instead of a folded constant; no natural form found
  * (cardev/r3_92554: ~40 variants at 12 words). Replaces #pragma opt_dead_assignments off. */
 static inline void fn_1_92554_mtxA(u8 **mtx) {
-    *mtx = (u8 *)0xE0000000; /* fzgx-allow: A2 locked-cache current matrix address */
+    *mtx = (u8 *)mathutilData;
 }
 
 void fn_1_92554(Car92554 *car, s32 arg1) {
@@ -7851,7 +7849,6 @@ void fn_1_92554(Car92554 *car, s32 arg1) {
         }
     }
 }
-
 /* fzgx:end fn_1_92554 */
 
 /* fzgx:begin fn_1_933D8 */
@@ -8516,7 +8513,6 @@ void fn_1_956EC(s32 id, u32 mask) {
 /* fzgx:end fn_1_956EC */
 
 /* fzgx:begin fn_1_95950 */
-
 void fn_1_95950(u32 arg0) {
     Obj_1_bss_8B3A0 *p_lbl_1_bss_8B3A0;
     u32 *v0;
@@ -9388,7 +9384,6 @@ void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {
 #undef LAYOUT_CHECK_JOIN
 #undef CHECK_SIZE
 #undef CHECK_OFFSET
-
 /* fzgx:end fn_1_97288 */
 
 /* fzgx:begin fn_1_977BC */

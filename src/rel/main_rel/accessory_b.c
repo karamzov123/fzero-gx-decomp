@@ -4294,12 +4294,13 @@ void fn_1_128F54(void) {
 /* fzgx:end fn_1_128F54 */
 
 /* fzgx:begin fn_1_12907C */
+#include "mathutil_lc.h"
 /* VIEWS */
 #define lbl_1_bss_9C (*(s8 (*)[8])&lbl_1_bss_9C)
 /* Translate the locked-cache matrix along its y column: m[i][3] += m[i][1] * y. */
 
 static inline void mtxA_translate_y(f32 y) {
-    f32 *mtx = (f32 *)0xE0000000;  /* fzgx-allow: A2 locked matrix */
+    f32 *mtx = &mathutilData->mtxA[0][0];
     f32 s = y;
     f32 x0, x1, y0, y1, z0, z1;
     x0 = mtx[1];
@@ -4405,7 +4406,7 @@ void fn_1_12907C(void) {
     lbl_8006D9D8(&pos);
     lbl_8006D7B0();
     mtxA_translate_y(0.2f);
-    psvec_set(&v, ((f32 *)0xE0000000)[11], ((f32 *)0xE0000000)[7], ((f32 *)0xE0000000)[3]);  /* fzgx-allow: A2 locked matrix */
+    psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     if (v.z > -1.0f) {
         v.z = -1.0f;
     }

@@ -4438,6 +4438,7 @@ void fn_1_9AF80(fn_1_9AF80_Obj *obj, s32 count, s32 reset) {
 /* fzgx:end fn_1_9AF80 */
 
 /* fzgx:begin fn_1_9BBE4 noprologue */
+#include "mathutil_lc.h"
 #include "types.h"
 #include "psvec.h"
 #include "rel/main_rel/burner.h"
@@ -5647,7 +5648,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
                 if ((s16)v14 < 4) {
                     lbl_8006DAEC();
                     lbl_8006DFC4(*(u32 *)(*(u32 *)(*(u32 *)((u8 *)v13 + 0x38) + 4) + 8) + 0x2D64);
-                    psvec_set(&loc_48, *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C), *(f32 *)(0xE0000000 + 0x0C));
+                    psvec_set(&loc_48, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                     lbl_8006DCA4();
                     v37 = &loc_48;
                     fn_8006E250((Vec3f *)v37, (Vec3f *)v37);
@@ -5663,7 +5664,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
                 if ((s16)v14 < 4) {
                     lbl_8006DAEC();
                     lbl_8006DFC4(*(u32 *)(*(u32 *)(*(u32 *)((u8 *)v13 + 0x38) + 4) + 8) + 0x844);
-                    psvec_set(&loc_48, *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C), *(f32 *)(0xE0000000 + 0x0C));
+                    psvec_set(&loc_48, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
                     lbl_8006DCA4();
                     fn_8006E250(&loc_48, &loc_48);
                     fn_1_D7724(&loc_3C, v14);
@@ -6472,9 +6473,6 @@ void fn_1_9D2EC(void) {
 /* fzgx:end fn_1_9D2EC */
 
 /* fzgx:begin fn_1_9D360 */
-
-
-
 // Builds the burner's entry pointers from its index list, then finalizes it.
 void fn_1_9D360(Burner *burner, fn_1_9D360_BurnerTable *table, u8 *indices) {
     void **out;
@@ -6847,6 +6845,7 @@ void fn_1_9D9E4(void) {
 /* fzgx:end fn_1_9D9E4 */
 
 /* fzgx:begin fn_1_9DB04 noprologue */
+#include "mathutil_lc.h"
 #include "psvec.h"
 
 #pragma section code_type ".fzgxpool"
@@ -6973,8 +6972,8 @@ void fn_1_9DB04(void) {
             cmp = *(f32 *)(lbl_1_data_2A7E0.unk_7C + 0x14);
         } else {
             cmp = fzgx_pool_lbl_1_rodata_41FC;
-            psvec_set(v, *(f32 *)(0xE0000000 + 0x2C), *(f32 *)(0xE0000000 + 0x1C),
-                *(f32 *)(0xE0000000 + 0x0C));
+            psvec_set(v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3],
+                mathutilData->mtxA[0][3]);
         }
         if (v[2] > cmp) {
             arr[i] = fzgx_pool_lbl_1_rodata_41FC;
