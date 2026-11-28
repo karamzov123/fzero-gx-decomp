@@ -731,7 +731,6 @@ void fn_1_14D8DC(u8 *arg0, u8 *arg1, s16 arg2) {
 #include "rel/main_rel/car_test.h"
 
 
-typedef unsigned long u32;
 
 typedef struct {
     u32 v[8];
@@ -739,7 +738,6 @@ typedef struct {
 
 typedef float f32;
 
-typedef signed long s32;
 
 typedef unsigned char u8;
 
@@ -1745,7 +1743,6 @@ void fn_1_14E5E4(void *arg0, s16 arg1, f32 arg2) {
 #include "rel/main_rel/car_test.h"
 
 
-typedef unsigned long u32;
 
 typedef struct {
     u32 v[8];
@@ -1753,7 +1750,6 @@ typedef struct {
 
 typedef float f32;
 
-typedef signed long s32;
 
 typedef unsigned char u8;
 

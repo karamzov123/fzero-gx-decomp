@@ -1284,11 +1284,10 @@ void fn_1_21E4(InputAxes *axes) {
 #include "ppc_intrinsics.h"
 typedef signed char s8;
 
-typedef signed long s32;
+#include "types.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef unsigned long u32;
 
 extern u8 lbl_1_data_2B78[];
 extern void fn_80008BEC(void *, int, u32);

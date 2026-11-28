@@ -414,11 +414,9 @@ void fn_1_155FA8(u32 value) {
 /* fzgx:end fn_1_155FA8 */
 
 /* fzgx:begin fn_1_155FB4 */
-typedef signed long s32;
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef unsigned long u32;
 
 typedef float f32;
 typedef double f64;

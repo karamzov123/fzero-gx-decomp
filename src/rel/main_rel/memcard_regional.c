@@ -53,11 +53,9 @@ extern const f64 lbl_1_rodata_4CB8;
 extern void fn_1_C36EC(void);
 
 /* fzgx:begin fn_1_ABB4C */
-typedef signed long s32;
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef unsigned long u32;
 
 /* lbl_1_bss_9F8: .bss size 0x50, referenced by 67 functions, shape {'object': 301} */
 typedef struct {

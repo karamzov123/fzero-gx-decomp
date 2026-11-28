@@ -19,9 +19,7 @@ u8 pad_00[0xA4];
 s16 unk_A4;
 } camera_reset_transition_Camera;
 
-typedef signed long s32;
 
-typedef unsigned long u32;
 
 typedef float f32;
 
@@ -725,11 +723,9 @@ void fn_1_8D08(fn_1_8D08_Camera *cam, f32 arg1) {
 
 typedef signed char s8;
 typedef signed short s16;
-typedef signed long s32;
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef unsigned long u32;
 
 typedef float f32;
 typedef double f64;

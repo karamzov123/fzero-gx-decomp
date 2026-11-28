@@ -11,9 +11,7 @@
 
 
 
-typedef signed long s32;
 
-typedef unsigned long u32;
 
 typedef struct {
 u32 flags;

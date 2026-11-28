@@ -20,9 +20,7 @@ u8 pad_00[0xA4];
 s16 unk_A4;
 } camera_reset_transition_Camera;
 
-typedef signed long s32;
 
-typedef unsigned long u32;
 
 typedef float f32;
 

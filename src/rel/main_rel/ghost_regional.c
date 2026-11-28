@@ -84,12 +84,10 @@ void fn_1_F1B78(u32 value) {
 
 /* fzgx:begin fn_1_F1B94 */
 typedef signed short s16;
-typedef signed long s32;
 
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef unsigned long u32;
 
 
 typedef float f32;

@@ -4983,12 +4983,10 @@ void fn_1_13A460(struct fn_1_13A460_Arg0 *arg0) {
 
 /* fzgx:begin fn_1_13A654 */
 typedef signed short s16;
-typedef signed long s32;
 
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef unsigned long u32;
 
 
 typedef float f32;

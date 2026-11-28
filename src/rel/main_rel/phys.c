@@ -21,7 +21,6 @@ typedef float f32;
 
 typedef signed short s16;
 
-typedef signed long s32;
 
 typedef unsigned char u8;
 
@@ -29,7 +28,6 @@ typedef unsigned long long u64;
 
 typedef unsigned short u16;
 
-typedef unsigned long u32;
 
 typedef struct Sig_fn_1_8D168_Fn1_8D168State {
     u8 pad[0x60];

@@ -38319,11 +38319,10 @@ void fn_16_2528(void) {
 /* fzgx:begin fn_16_2560 noprologue */
 typedef signed char s8;
 typedef signed short s16;
-typedef signed long s32;
+#include "types.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef unsigned long u32;
 
 typedef float f32;
 #pragma section code_type ".fzgxpool"

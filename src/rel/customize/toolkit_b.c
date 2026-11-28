@@ -10351,12 +10351,11 @@ void fn_3_26A34(s16 x, s16 y, s16 z) {
 
 /* fzgx:begin fn_3_273F4 noprologue */
 typedef signed short s16;
-typedef signed long s32;
+#include "types.h"
 
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef unsigned long u32;
 
 
 typedef float f32;

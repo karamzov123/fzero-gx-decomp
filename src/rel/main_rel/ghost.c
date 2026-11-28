@@ -17,7 +17,6 @@ typedef float f32;
 
 typedef unsigned char u8;
 
-typedef unsigned long u32;
 
 typedef signed short s16;
 
@@ -45,7 +44,6 @@ typedef struct {
 
 typedef unsigned short u16;
 
-typedef signed long s32;
 
 typedef struct GhostHeader {
     u8 unk_0;
@@ -7176,12 +7174,11 @@ void fn_1_EE530(void) {
 
 /* fzgx:begin fn_1_EEB44 noprologue */
 typedef signed short s16;
-typedef signed long s32;
+#include "types.h"
 
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef unsigned long u32;
 
 
 typedef float f32;

@@ -320,12 +320,11 @@ done:
 /* fzgx:end fn_1_101454 */
 
 /* fzgx:begin fn_1_10161C noprologue */
-typedef signed long s32;
+#include "types.h"
 
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef unsigned long u32;
 
 
 typedef float f32;

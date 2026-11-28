@@ -1085,13 +1085,11 @@ void fn_1_A7B30(s32 index, FnA7B30Vector *out) {
 typedef signed char s8;
 
 
-typedef signed long s32;
 
 
 typedef unsigned char u8;
 
 
-typedef unsigned long u32;
 
 
 typedef float f32;

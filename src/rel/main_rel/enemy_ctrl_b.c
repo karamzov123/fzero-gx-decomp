@@ -116,13 +116,11 @@ extern u8 jumptable_1_data_3D580[0x30];
 typedef signed short s16;
 
 /* _prologue */
-typedef unsigned long u32;
 
 /* _prologue */
 typedef unsigned short u16;
 
 /* _prologue */
-typedef signed long s32;
 
 /* _prologue */
 typedef unsigned char u8;
