@@ -786,3 +786,16 @@ verified across `GFZP01`, `GFZJ01`, `GFZE01`, and `fzgx lint` (0 findings):
 
 - `rel/movie_module/mps_dec.c`: 3 -> 1 unit (full 1-unit collapse under `GC/1.3.2 -use_lmw_stmw on` after `#undef`-guarding per-block `READ_BITS`/`READ_BIT`/`SKIP_BITS` macros)
 - `rel/movie_module/sfd_ply.c`: 14 -> 9 units (forward-declared Sofdec handle structs in prologue + `tutruth` + greedy `relmerge --keep`)
+
+### `tutruth` / `relmerge` fixes and 20-unit REL collapse batch (2026-11-28)
+
+Three targeted fixes in `tools/fzgx/tutruth.py` (recursive `#include` scanning for `hdecl`, collision-free `fresh_type_name()` when renaming colliding block typedefs, and preserving `prologue_storage` types over conflicting externs) plus three fixes in `tools/consolidate/relmerge.py` (appending new fragments into existing `*_regional.c` containers, validating non-empty pool maps with `poolfix.py` before accepting a merge, and rejecting local `@N` pool targets) eliminated 20 REL code units (`code_units` 1262 -> 1242, `pool_remapped_units` 584 -> 580, `noprologue` 859 -> 857), verified across `GFZP01`, `GFZJ01`, `GFZE01` (`16 files OK`), and `fzgx lint` (0 findings):
+
+- `rel/main_rel/sel_static_disp.c`: 46 -> 40 units (appended Japan/PAL fragments to `sel_static_disp_regional.c`)
+- `rel/customize/emb_paste_editor.c`: 18 -> 13 units (`tutruth` `noprologue` 14 -> 10 + 2-unit and 5-unit merges; Japan/PAL retained in `emb_paste_editor_regional.c`)
+- `rel/movie_module/sfd_ply.c`: 9 -> 6 units (4-unit merge `fn_12_2C640..fn_12_2CD44`)
+- `rel/main_rel/load.c`: 19 -> 17 units (appended Japan/PAL fragments to `load_regional.c`)
+- `rel/main_rel/bg_for.c`: 11 -> 10 units (appended Japan/PAL fragments to `bg_for_regional.c`)
+- `rel/main_rel/camera_b.c`: 7 -> 6 units (appended Japan/PAL fragments to `camera_b_regional.c`)
+- `rel/main_rel/get_line.c`: 3 -> 2 units (`fn_1_1071E8..fn_1_10780C`)
+- `rel/customize/toolkit.c`: 13 -> 12 units (`fn_3_1BA20..fn_3_1BF08`)

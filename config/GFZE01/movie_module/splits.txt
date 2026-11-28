@@ -92,12 +92,6 @@ rel/movie_module/sfd_mpv/fn_12_2A5C8.c:
 rel/movie_module/sfd_ply/fn_12_2B634.c:
 	.text       start:0x0002B634 end:0x0002BCF4 align:4
 
-rel/movie_module/sfd_ply/fn_12_2CC24.c:
-	.text       start:0x0002CC24 end:0x0002CD44 align:4
-
-rel/movie_module/sfd_ply/fn_12_2CD44.c:
-	.text       start:0x0002CD44 end:0x0002CD8C align:4
-
 rel/movie_module/fn_12_2CD8C.c:
 	.text       start:0x0002CD8C end:0x0002D008 align:4
 
@@ -403,13 +397,17 @@ rel/movie_module/sfd_tim/fn_12_2EBAC.c:
 	.text       start:0x0002EBAC end:0x0002ED74 align:4
 
 rel/movie_module/sfd_ply/fn_12_2C640.c:
-	.text       start:0x0002C640 end:0x0002C9C4 align:4
+	.text       start:0x0002C640 end:0x0002CD8C align:4
+	.data       start:0x00000CF0 end:0x00000D0C align:8
 
 rel/movie_module/fn_12_39678.c:
 	.text       start:0x00039678 end:0x00039CA4 align:4
 
 rel/movie_module/sfh_main/fn_12_32EAC.c:
 	.text       start:0x00032EAC end:0x000331A8 align:4
+
+rel/movie_module/sfh_main/fn_12_331A8.c:
+	.text       start:0x000331A8 end:0x000332DC align:4
 
 rel/movie_module/mpv_frm.c:
 	.text       start:0x0000A7B0 end:0x0000A9C4 align:4
@@ -443,9 +441,6 @@ rel/movie_module/fn_12_3D144.c:
 
 rel/movie_module/sfd_tim/fn_12_2E7C8.c:
 	.text       start:0x0002E7C8 end:0x0002E8C8 align:4
-
-rel/movie_module/sfh_main/fn_12_331A8.c:
-	.text       start:0x000331A8 end:0x000332DC align:4
 
 rel/movie_module/sfd_uo/fn_12_2F8A0.c:
 	.text       start:0x0002F8A0 end:0x0002FB54 align:4
@@ -500,10 +495,6 @@ rel/movie_module/mpv_dec/fn_12_8BD8.c:
 rel/movie_module/fn_12_6ECC.c:
 	.text       start:0x00006ECC end:0x00007870 align:4
 
-rel/movie_module/sfd_ply/fn_12_2C9C4.c:
-	.text       start:0x0002C9C4 end:0x0002CC24 align:4
-	.data       start:0x00000CF0 end:0x00000D0C align:8
-
 rel/movie_module/sfd_adxt/fn_12_20CE8.c:
 	.text       start:0x00020CE8 end:0x00020F4C align:4
 
@@ -512,6 +503,9 @@ rel/movie_module/sfd_adxt/fn_12_20B90.c:
 
 rel/movie_module/sfd_lib/fn_12_24950.c:
 	.text       start:0x00024950 end:0x00024C48 align:4
+
+rel/movie_module/sfd_lib/fn_12_24C48.c:
+	.text       start:0x00024C48 end:0x00024D78 align:4
 
 rel/movie_module/sfx_lib/fn_12_341C.c:
 	.text       start:0x0000341C end:0x000034A8 align:4
@@ -524,9 +518,6 @@ rel/movie_module/mpv_hdec/fn_12_C2C8.c:
 
 rel/movie_module/sfd_mpv/fn_12_27C58.c:
 	.text       start:0x00027C58 end:0x00028304 align:4
-
-rel/movie_module/sfd_lib/fn_12_24C48.c:
-	.text       start:0x00024C48 end:0x00024D78 align:4
 
 rel/movie_module/sfd_buf/fn_12_22954.c:
 	.text       start:0x00022954 end:0x00022FBC align:4

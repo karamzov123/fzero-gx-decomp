@@ -2012,5 +2012,348 @@
     "regional_split": [
       "\t.text       start:0x00008B10 end:0x00008D08 align:4"
     ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/emb_paste_editor/fn_3_12910.c",
+    "symbols": [
+      "fn_3_12910"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/customize/emb_paste_editor_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00012910 end:0x00012B14 align:4"
+    ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/emb_paste_editor/fn_3_12E4C.c",
+    "symbols": [
+      "fn_3_12E4C"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/customize/emb_paste_editor_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00012E4C end:0x00012FD4 align:4"
+    ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/emb_paste_editor/fn_3_12FD4.c",
+    "symbols": [
+      "fn_3_12FD4"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/customize/emb_paste_editor_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00012FD4 end:0x0001304C align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/bg_for/fn_1_E1408.c",
+    "symbols": [
+      "fn_1_E1408",
+      "fn_1_E1934"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/bg_for_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000E1408 end:0x000E1A00 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/camera_b/camera_update_transition.c",
+    "symbols": [
+      "camera_update_transition"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [],
+    "tu": "rel/main_rel/camera_b_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0000AE38 end:0x0000AEB8"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/camera_b/fn_1_AEB8.c",
+    "symbols": [
+      "fn_1_AEB8"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "pool": {
+      "@28": "lbl_1_rodata_230"
+    },
+    "tu": "rel/main_rel/camera_b_regional.c",
+    "matching_for": [
+      "GFZJ01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0000AEB8 end:0x0000AFC8 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/load/fn_1_45CD8.c",
+    "symbols": [
+      "fn_1_45CD8",
+      "fn_1_45D78",
+      "fn_1_45E84"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/load_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00045CD8 end:0x00045E98 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/load/fn_1_46C70.c",
+    "symbols": [
+      "fn_1_46C70",
+      "fn_1_46DC4",
+      "fn_1_46EA8",
+      "fn_1_46EB4",
+      "fn_1_46EC8",
+      "fn_1_46ED8"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/load_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00046C70 end:0x00046EE8 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sel_static_disp/fn_1_1375C0.c",
+    "symbols": [
+      "fn_1_1375C0"
+    ],
+    "status": "matching",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "pool": {
+      "@31": "lbl_1_rodata_8600",
+      "@36": "lbl_1_rodata_8608",
+      "@29": "lbl_1_rodata_85F0"
+    },
+    "tu": "rel/main_rel/sel_static_disp_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x001375C0 end:0x001380F0 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sel_static_disp/fn_1_1380F0.c",
+    "symbols": [
+      "fn_1_1380F0",
+      "fn_1_138120"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/main_rel/sel_static_disp_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x001380F0 end:0x00138144 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sel_static_disp/fn_1_138144.c",
+    "symbols": [
+      "fn_1_138144"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "pool": {
+      "@47": "lbl_1_rodata_8600",
+      "@50": "lbl_1_rodata_8608"
+    },
+    "tu": "rel/main_rel/sel_static_disp_regional.c",
+    "matching_for": [
+      "GFZJ01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00138144 end:0x00138A04 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sel_static_disp/fn_1_13B548.c",
+    "symbols": [
+      "fn_1_13B548"
+    ],
+    "status": "matching",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "pool": {
+      "@70": "lbl_1_rodata_8600"
+    },
+    "tu": "rel/main_rel/sel_static_disp_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0013B548 end:0x0013C134 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sel_static_disp/fn_1_13C5EC.c",
+    "symbols": [
+      "fn_1_13C5EC"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "pool": {
+      "@102": "lbl_1_rodata_8600",
+      "@92": "lbl_1_rodata_8898",
+      "@97": "lbl_1_rodata_85E8",
+      "@81": "lbl_1_rodata_8D88",
+      "@84": "lbl_1_rodata_8B30",
+      "@99": "lbl_1_rodata_8608",
+      "@83": "lbl_1_rodata_8B2C",
+      "@82": "lbl_1_rodata_863C",
+      "@86": "lbl_1_rodata_8A3C",
+      "@85": "lbl_1_rodata_87B4",
+      "@87": "lbl_1_rodata_861C",
+      "@89": "lbl_1_rodata_87D0",
+      "@88": "lbl_1_rodata_8D8C",
+      "@91": "lbl_1_rodata_8D90",
+      "@90": "lbl_1_rodata_85F0",
+      "@93": "lbl_1_rodata_8D94",
+      "@94": "lbl_1_rodata_8D98",
+      "@95": "lbl_1_rodata_8638",
+      "@96": "lbl_1_rodata_8D9C"
+    },
+    "tu": "rel/main_rel/sel_static_disp_regional.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0013C5EC end:0x0013D02C align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sel_static_disp/fn_1_141338.c",
+    "symbols": [
+      "fn_1_141338"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/main_rel/sel_static_disp_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00141338 end:0x00141360 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sel_static_disp/fn_1_141360.c",
+    "symbols": [
+      "fn_1_141360"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "pool": {
+      "@24": "lbl_1_rodata_8608",
+      "@27": "lbl_1_rodata_8600"
+    },
+    "tu": "rel/main_rel/sel_static_disp_regional.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00141360 end:0x00141614 align:4"
+    ]
   }
 ]

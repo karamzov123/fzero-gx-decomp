@@ -32,13 +32,7 @@ rel/customize/customize/fn_3_BD98.c:
 	.bss        start:0x0007ED58 end:0x0007EDC0 align:8
 
 rel/customize/emb_paste_editor/fn_3_11F60.c:
-	.text       start:0x00011F60 end:0x00011FD0 align:4
-
-rel/customize/emb_paste_editor/fn_3_11FD0.c:
-	.text       start:0x00011FD0 end:0x00011FF0
-
-rel/customize/fn_3_1304C.c:
-	.text       start:0x0001304C end:0x0001307C align:4
+	.text       start:0x00011F60 end:0x00011FF0 align:4
 
 rel/customize/emb_paste_editor/fn_3_1307C.c:
 	.text       start:0x0001307C end:0x000146C0 align:4
@@ -110,9 +104,6 @@ rel/customize/_prolog/fn_3_5E88.c:
 rel/customize/toolkit_b/fn_3_268D0.c:
 	.text       start:0x000268D0 end:0x00026A34 align:4
 
-rel/customize/emb_paste_editor/fn_3_12E4C.c:
-	.text       start:0x00012E4C end:0x00012FD4 align:4
-
 rel/customize/_prolog/fn_3_6F90.c:
 	.text       start:0x00006F90 end:0x00007038 align:4
 
@@ -123,7 +114,7 @@ rel/customize/toolkit_b/fn_3_2C164.c:
 	.text       start:0x0002C164 end:0x0002C290 align:4
 
 rel/customize/emb_paste_editor/fn_3_12910.c:
-	.text       start:0x00012910 end:0x00012B14 align:4
+	.text       start:0x00012910 end:0x0001307C align:4
 
 rel/customize/toolkit/fn_3_1A2EC.c:
 	.text       start:0x0001A2EC end:0x0001ACE4 align:4
@@ -136,9 +127,6 @@ rel/customize/toolkit_b/fn_3_1D338.c:
 
 rel/customize/_prolog/fn_3_131C.c:
 	.text       start:0x0000131C end:0x000015A0 align:4
-
-rel/customize/emb_paste_editor/fn_3_12FD4.c:
-	.text       start:0x00012FD4 end:0x0001304C align:4
 
 rel/customize/toolkit_b/fn_3_23724.c:
 	.text       start:0x00023724 end:0x00023A1C align:4
@@ -198,9 +186,6 @@ rel/customize/toolkit/fn_3_1B008.c:
 rel/customize/toolkit/fn_3_18614.c:
 	.text       start:0x00018614 end:0x00018960 align:4
 
-rel/customize/toolkit/fn_3_1BF08.c:
-	.text       start:0x0001BF08 end:0x0001C278 align:4
-
 rel/customize/_prolog/fn_3_4538.c:
 	.text       start:0x00004538 end:0x000048E0 align:4
 
@@ -221,9 +206,6 @@ rel/customize/toolkit_b/fn_3_2AAF4.c:
 
 rel/customize/_prolog/fn_3_48E0.c:
 	.text       start:0x000048E0 end:0x00004A84 align:4
-
-rel/customize/emb_paste_editor/fn_3_12B14.c:
-	.text       start:0x00012B14 end:0x00012E4C align:4
 
 rel/customize/_prolog/fn_3_3AE8.c:
 	.text       start:0x00003AE8 end:0x00003E58 align:4
@@ -253,7 +235,7 @@ rel/customize/toolkit_b/fn_3_1FF7C.c:
 	.text       start:0x0001FF7C end:0x00020374 align:4
 
 rel/customize/toolkit/fn_3_1BA20.c:
-	.text       start:0x0001BA20 end:0x0001BF08 align:4
+	.text       start:0x0001BA20 end:0x0001C278 align:4
 
 rel/customize/toolkit_b/fn_3_1EFE4.c:
 	.text       start:0x0001EFE4 end:0x0001F81C align:4

@@ -518,12 +518,12 @@ def drop_leading_args(body: str, name: str, k: int) -> str:
     return out
 
 
-def prologue_storage(p: Project, module: str, tf: tufile.TuFile, units: dict) -> Dict[str, str]:
+def prologue_storage(p: Project, module: str, tf: tufile.TuFile, units: dict) -> Tuple[Dict[str, str], Dict[str, str]]:
     """Keep named object definitions with their split owner, not in shared text."""
     code = masked(tf.prologue)
     # Do not move storage across a conditional or a scoped pragma.
     if re.search(r'^\s*#\s*(?:if\w*|pragma)\b', code, re.M):
-        return {}
+        return {}, {}
     code = re.sub(r'^[ \t]*#[^\n]*', lambda m: ' ' * len(m[0]), code, flags=re.M)
     objects = p.symbols(module)
     owners = {u['source']: n for n, u in units.items()}
@@ -532,6 +532,7 @@ def prologue_storage(p: Project, module: str, tf: tufile.TuFile, units: dict) ->
     start = depth = 0
     edits = []
     storage: Dict[str, str] = {}
+    storage_decls: Dict[str, str] = {}
     for m in re.finditer(r'[{};]', code):
         depth += (m[0] == '{') - (m[0] == '}')
         if depth or m[0] != ';':
@@ -549,10 +550,12 @@ def prologue_storage(p: Project, module: str, tf: tufile.TuFile, units: dict) ->
         if owner is None:
             continue
         storage[owner] = storage.get(owner, '') + tf.prologue[a:start] + '\n'
-        edits.append((a, start, 'extern ' + tf.prologue[a:d.end('head')] + ';'))
+        ext_decl = 'extern ' + tf.prologue[a:d.end('head')] + ';'
+        storage_decls[d['name']] = ext_decl
+        edits.append((a, start, ext_decl))
     for a, b, text in reversed(edits):
         tf.prologue = tf.prologue[:a] + text + tf.prologue[b:]
-    return storage
+    return storage, storage_decls
 
 
 def resolve(p: Project, tu_source: str, apply: bool = True,
@@ -578,7 +581,7 @@ def resolve(p: Project, tu_source: str, apply: bool = True,
     old_text = source.read_text()
     tf = tufile.parse(old_text)
     pristine = tufile.parse(old_text)
-    storage = prologue_storage(p, module, tf, units) if len(units) > 1 else {}
+    storage, storage_decls = prologue_storage(p, module, tf, units) if len(units) > 1 else ({}, {})
     extra_names = set()
     if extra_blocks:
         apply = False
@@ -605,20 +608,43 @@ def resolve(p: Project, tu_source: str, apply: bool = True,
         report['promoted_includes'] = block_includes
     header_names, header_typedefs = tutidy._header_names(p, tf.prologue)
     hdecl: Dict[str, str] = {}
-    for ln in tf.prologue.splitlines():
-        m = re.search(r'#include\s+"([^"]+)"', ln)
-        if m and (ROOT / 'include' / m.group(1)).exists():
-            for hl in (ROOT / 'include' / m.group(1)).read_text().splitlines():
-                hl = re.sub(r'\s*//.*$', '', hl)  # generated headers annotate declarations
-                if tutidy.DECL_LINE_RE.match(hl):
-                    n = tutidy._decl_name(hl)
-                    if n:
-                        hdecl.setdefault(n, hl.strip())
+    seen_inc: set = set()
+    inc_queue = [m.group(1) for ln in tf.prologue.splitlines() if (m := re.search(r'#include\s+"([^"]+)"', ln))]
+    while inc_queue:
+        inc_name = inc_queue.pop(0)
+        if inc_name in seen_inc:
+            continue
+        seen_inc.add(inc_name)
+        inc_path = ROOT / 'include' / inc_name
+        if not inc_path.exists():
+            continue
+        for hl in inc_path.read_text().splitlines():
+            im = re.search(r'#include\s+"([^"]+)"', hl)
+            if im and im.group(1) not in seen_inc:
+                inc_queue.append(im.group(1))
+            hl = re.sub(r'\s*//.*$', '', hl)  # generated headers annotate declarations
+            if tutidy.DECL_LINE_RE.match(hl):
+                n = tutidy._decl_name(hl)
+                if n:
+                    hdecl.setdefault(n, hl.strip())
     # block typedefs that collide with a header or prologue typedef: an identical definition
     # is dropped (the prologue carries it), a different one gets the block's prefix
-    # block -> private type names it renamed to `<block>_<name>`: a prologue declaration the block
-    # relied on must follow the rename (fn_9_454's view cast named the unrenamed, incomplete tag)
-    block_renames: Dict[str, set] = {}
+    # block -> {old_type: new_type}: a prologue declaration the block relied on must follow
+    # the rename (fn_9_454's view cast named the unrenamed, incomplete tag)
+    block_renames: Dict[str, Dict[str, str]] = {}
+    used_type_names: set = set(header_typedefs) | private_type_names(tf.prologue)
+    for b in tf.blocks:
+        used_type_names |= private_type_names(b.body)
+
+    def fresh_type_name(bname: str, t: str) -> str:
+        cand = f'{bname}_{t}'
+        k = 2
+        while cand in used_type_names:
+            cand = f'{bname}_{k}_{t}'
+            k += 1
+        used_type_names.add(cand)
+        return cand
+
     # blocks of one multi-block unit compile joined: a later block uses the types an earlier
     # block of its unit defines, so a rename of such a type follows into those blocks
     unit_rest: Dict[str, List[str]] = {}
@@ -627,12 +653,13 @@ def resolve(p: Project, tu_source: str, apply: bool = True,
         for k, s in enumerate(syms):
             unit_rest[s] = syms[k + 1:]
 
-    def rename_in_unit(bname: str, t: str) -> None:
+    def rename_in_unit(bname: str, t: str, new_name: Optional[str] = None) -> None:
+        repl = new_name or f'{bname}_{t}'
         for s in unit_rest.get(bname, []):
             ob = tf.get(s)
             if type_definition_span(ob.body, t):
                 break   # this block defines its own
-            ob.body = re.sub(r'\b' + re.escape(t) + r'\b', f'{bname}_{t}', ob.body)
+            ob.body = re.sub(r'\b' + re.escape(t) + r'\b', repl, ob.body)
     prologue_typedefs = set(re.findall(r'\}\s*([A-Za-z_]\w*)\s*;', tf.prologue, re.M)) | set(re.findall(r'^(?:typedef\s+)?struct\s+([A-Za-z_]\w*)\s*\{', tf.prologue, re.M))
     for b in tf.blocks:
         for t in sorted((set(re.findall(r'\}\s*([A-Za-z_]\w*)\s*;', b.body, re.M)) | set(re.findall(r'^(?:typedef\s+)?struct\s+([A-Za-z_]\w*)\s*\{', b.body, re.M))) & (set(header_typedefs) | prologue_typedefs)):
@@ -642,10 +669,11 @@ def resolve(p: Project, tu_source: str, apply: bool = True,
                 b.body = b.body[:span[0]] + b.body[span[1]:]
                 report.setdefault('dropped_typedefs', []).append((b.name, t))
             else:
-                b.body = re.sub(r'\b' + re.escape(t) + r'\b', f'{b.name}_{t}', b.body)
-                rename_in_unit(b.name, t)
+                new_t = fresh_type_name(b.name, t)
+                b.body = re.sub(r'\b' + re.escape(t) + r'\b', new_t, b.body)
+                rename_in_unit(b.name, t, new_t)
                 report.setdefault('renamed_typedefs', []).append((b.name, t))
-                block_renames.setdefault(b.name, set()).add(t)
+                block_renames.setdefault(b.name, {})[t] = new_t
     # the same private type defined by several blocks: identical text is hoisted once and
     # dropped from the blocks, differing definitions get each block's prefix
     defs_by_type: Dict[str, List[Tuple[str, str]]] = {}
@@ -711,9 +739,10 @@ def resolve(p: Project, tu_source: str, apply: bool = True,
         else:
             for bname, _ in owners:
                 b = tf.get(bname)
-                b.body = re.sub(r'\b' + re.escape(t) + r'\b', f'{bname}_{t}', b.body)
-                rename_in_unit(bname, t)
-                block_renames.setdefault(bname, set()).add(t)
+                new_t = fresh_type_name(bname, t)
+                b.body = re.sub(r'\b' + re.escape(t) + r'\b', new_t, b.body)
+                rename_in_unit(bname, t, new_t)
+                block_renames.setdefault(bname, {})[t] = new_t
             report.setdefault('renamed_typedefs', []).append(('*', t))
     # block-private static/inline helpers and pool primers that collide across blocks:
     # prefix with `<block>_` so whole-TU compilation never hits redeclaration errors
@@ -833,6 +862,9 @@ def resolve(p: Project, tu_source: str, apply: bool = True,
         if n in definitions:
             # the definer must agree with the prologue: only its own signature or a retyping of it
             c = [(src, t) for src, t in c if src in ('header', 'definition', 'definition-retyped')] or c[:1]
+        if n in storage_decls and n not in hdecl and admissible(storage_decls[n]):
+            # prologue storage moved to its owning unit: the prologue extern must match its definition
+            c = [('storage', storage_decls[n])]
         if n in hdecl and admissible(hdecl[n]):
             # a header declaration is the file's truth for everyone, definers included
             c = [('header', hdecl[n])]
@@ -860,9 +892,9 @@ def resolve(p: Project, tu_source: str, apply: bool = True,
         if own:
             return own
         decl = pdecl.get(n)
-        for tname in block_renames.get(bname, ()):
+        for tname, new_t in block_renames.get(bname, {}).items():
             if decl:
-                decl = re.sub(r'\b' + re.escape(tname) + r'\b', f'{bname}_{tname}', decl)
+                decl = re.sub(r'\b' + re.escape(tname) + r'\b', new_t, decl)
         return decl
 
     forced: set = set()

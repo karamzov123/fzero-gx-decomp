@@ -76,8 +76,13 @@ def attempt(us, names, tf, mv, cf):
                 if not (s1.startswith('@') or s1.startswith('...') or '__fzgx_offset_' in s1 or s1.startswith('fzgx_')): bad.append((f, off, s1, s2)); continue
                 delta = a2 - a1
                 tgt = s2 if delta == 0 else f'{s2}+0x{delta:X}' if delta > 0 else None
-                if tgt is None: bad.append((f, off, s1, s2, delta)); continue
+                if tgt is None or tgt.startswith('@'): bad.append((f, off, s1, s2, delta)); continue
                 if pool.setdefault(s1, tgt) != tgt: bad.append((f, s1, pool[s1], tgt))
+    if not bad and pool:
+        pargs = ','.join(f'{k}={v}' for k, v in sorted(pool.items()))
+        pr = subprocess.run(['python3', 'tools/fzgx/poolfix.py', str(o), pargs], capture_output=True, text=True)
+        if pr.returncode:
+            bad.append(('poolfix', (pr.stdout + pr.stderr).strip()[-200:]))
     return pool, bad
 
 
@@ -188,8 +193,6 @@ def regional(tu, own, keep):
     if len(sets) == 1:
         return list(sets.pop()), [], ''
     rtu = tu[:-2] + '_regional.c'
-    if pathlib.Path('src', rtu).exists():
-        sys.exit(f'{rtu} exists: retain these fragments by hand')
     htf = tufile.parse(git_show(f'src/{tu}'))
     hsplits = git_show(f'config/GFZE01/{mod}/splits.txt')
     frags, names = [], []
@@ -203,9 +206,27 @@ def regional(tu, own, keep):
         if isinstance(u.get('pool_for'), dict):
             f['pool_for'] = {k: v for k, v in u['pool_for'].items() if k in extra}
         frags.append(f); names += u['symbols']
-    rtf = tufile.TuFile(f'/* Previously matched Japan/PAL units of {pathlib.Path(tu).name}, retained until that TU '
-                        f'matches those releases as one unit. */\n' + htf.prologue,
-                        [b for b in htf.blocks if b.name in names])
+    new_pro = (f'/* Previously matched Japan/PAL units of {pathlib.Path(tu).name}, retained until that TU '
+               f'matches those releases as one unit. */\n' + htf.prologue)
+    new_blocks = [b for b in htf.blocks if b.name in names]
+    rpath = pathlib.Path('src', rtu)
+    if rpath.exists():
+        ertf = tufile.parse(rpath.read_text())
+        existing = {b.name for b in ertf.blocks}
+        if existing & set(names):
+            sys.exit(f'{rtu} already defines {sorted(existing & set(names))}')
+        if ertf.prologue.strip() != new_pro.strip():
+            # Keep each newly appended unit self-contained against its HEAD prologue
+            for u in frags:
+                ublocks = [b for b in new_blocks if b.name in u['symbols']]
+                head_pro = htf.prologue if any('noprologue' not in b.flags for b in ublocks) else ''
+                for b in ublocks:
+                    b.body = head_pro + ('\n' if head_pro else '') + b.body
+                    b.flags = list(dict.fromkeys(b.flags + ['noprologue']))
+                    head_pro = ''
+        ertf.blocks.extend(new_blocks)
+        return ['GFZE01'], frags, ertf.render()
+    rtf = tufile.TuFile(new_pro, new_blocks)
     return ['GFZE01'], frags, rtf.render()
 
 if __name__ == '__main__':

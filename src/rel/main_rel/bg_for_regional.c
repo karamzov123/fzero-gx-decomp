@@ -521,3 +521,191 @@ void fn_1_DE180(fn_1_DE180_Obj *obj, Vec3 *dir, f32 radius) {
 
 #pragma opt_common_subs reset
 /* fzgx:end fn_1_DE180 */
+
+/* fzgx:begin fn_1_E1408 */
+typedef struct {
+    f32 unk_0;
+    u8 pad4[0x1c];
+    f32 unk_20;
+    u8 pad24[0x10];
+    f32 unk_34;
+    u8 pad38[0x3c];
+    f32 unk_74;
+    u8 pad78[0x4];
+    f32 unk_7C;
+    u8 pad80[0x34];
+    f32 unk_B4;
+    u8 padB8[0x14];
+    f32 unk_CC;
+} E1408Pool;
+
+
+/* Earliest time t at which two moving spheres of combined radius r touch. */
+/* WARNING: compiler-diff device, not original code: opt_lifetimes off; removal changes 38 disassembly lines (bg_for/fn_1_E1408.c) */
+#pragma opt_lifetimes off
+static inline s32 E1408_sweep(const E1408Pool *pool, E1408Vec *dp, E1408Vec *dv, f32 r, f32 *t) {
+    f32 B;
+    f32 A;
+    f32 C;
+    f32 length;
+    f32 u;
+    f32 zero;
+    f32 disc;
+    f32 y = dp->y;
+    f32 x = dp->x;
+    f32 z = dp->z;
+
+    A = x * x;
+    A += y * y;
+    A += z * z;
+    if (A < pool->unk_7C) {
+        return 0;
+    }
+
+    {
+        f32 v = dv->y;
+        f32 w = dv->z;
+        /* WARNING: compiler-diff device, not original code: volatile first load; a plain dv->x changes 12 disassembly lines */
+        u = *(volatile f32 *)&dv->x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
+        length = u * u;
+        length += v * v;
+        length += w * w;
+        B = u * x;
+        B += v * y;
+        B += w * z;
+        C = length - (f32)(r * r);
+    }
+    zero = pool->unk_20;
+    disc = (f32)(B * B) - (f32)(A * C);
+    if (disc < zero) {
+        return 0;
+    }
+    if (C <= zero) {
+        *t = zero;
+        return 1;
+    }
+    if (C + (B + (A + B)) > zero) {
+        if (B >= zero) {
+            return 0;
+        }
+        if (-B >= A) {
+            return 0;
+        }
+    }
+    *t = -(B + lbl_8006D0B4(disc)) / A;
+    return 1;
+}
+
+/* Whether `me` may push `other` out of the way. */
+
+static inline u64 E1408_flags(u32 pb, u32 pa, u32 fb, u64 fa) {
+    fa = (u32)fa;
+    if (((fa & 0x80000) != 0 && ((u64)fb & 0x80000) == 0) || ((fa & 0x40000) == 0 && ((u64)fb & 0x40000) != 0)) {
+        pa = 1;
+    }
+    if ((((u64)fb & 0x80000) != 0 && (fa & 0x80000) == 0) || (((u64)fb & 0x40000) == 0 && (fa & 0x40000) != 0)) {
+        pb = 1;
+    }
+    return pb | ((u64)pa << 32);
+}
+
+static inline f32 fn_1_E1408_read_pointer(E1408Object * owner) { return owner->fieldF4; }
+static inline void E1408_separate(E1408Vec *a, E1408Vec *b, E1408Vec *delta, f32 scale) {
+    psvec_add(a, delta, a);
+    psvec_scale(delta, scale, delta);
+    psvec_add(b, delta, b);
+}
+s32 fn_1_E1408(E1408Object *a, E1408Object *b) {
+    E1408Vec n;
+    E1408Vec dp;
+    E1408Vec dv;
+    E1408Vec t20;
+    E1408Vec t14;
+    E1408Vec t8;
+    const E1408Pool *pool;
+    u32 pushA;
+    u32 pushB;
+    f32 r;
+    f32 t;
+    u64 fa;
+    u64 fb;
+
+    pool = (const E1408Pool *)lbl_1_rodata_6780;
+    if ((a->f138.flags & 0x40) != 0 || (b->f138.flags & 0x40) != 0) {
+        return 0;
+    }
+    if ((a->mask140 & b->mask140) == 0) {
+        return 0;
+    }
+
+    psvec_sub(&a->vel, &b->vel, &dv);
+    psvec_sub(&a->pos, &b->pos, &dp);
+    psvec_sub(&dp, &dv, &dp);
+    r = (f32)(pool->unk_CC * a->field84 * fn_1_E1408_read_pointer(a)) + (f32)(pool->unk_CC * b->field84 * fn_1_E1408_read_pointer(b));
+    if (E1408_sweep(pool, &dp, &dv, r, &t) == 0) {
+        return 0;
+    }
+
+    lbl_8006D5A4( (Vec3 *)(void *)(&a->vel), (Vec3 *)(void *)(&a->pos), (Vec3 *)(void *)(&a->pos), t);
+    lbl_8006D5A4( (Vec3 *)(void *)(&b->vel), (Vec3 *)(void *)(&b->pos), (Vec3 *)(void *)(&b->pos), t);
+    psvec_sub(&b->pos, &a->pos, &n);
+
+    fa = E1408_flags(0, 0, b->f138.flags, (u64)(u32)a->f138.flags);
+    pushA = (fa >> 32);
+    pushB = fa;
+
+    if (pushB == 1) {
+        lbl_8006D5F0((Vec *)(&n), (Vec *)(&t20), pool->unk_74 * r);
+        psvec_add(&a->pos, &t20, &b->pos);
+    } else if (pushA == 1) {
+        lbl_8006D5F0((Vec *)(&n), (Vec *)(&t14), -(pool->unk_74 * r));
+        psvec_add(&b->pos, &t14, &a->pos);
+    } else {
+        lbl_8006D5F0((Vec *)(&n), (Vec *)(&t8), -(pool->unk_B4 * r));
+        E1408_separate(&a->pos, &b->pos, &t8, pool->unk_0);
+    }
+
+    if ((a->f138.flags & 0x800000) != 0 || (b->f138.flags & 0x800000) != 0) {
+        return 0;
+    }
+    fn_1_DF6AC( (Vec *)(void *)(&n), (Vec *)(void *)(&a->field44), (Vec *)(void *)(&b->field44), (Vec *)(void *)(&a->field44), (Vec *)(void *)(&b->field44), a->field50, b->field50, a->field1C,
+               b->field1C, pool->unk_34 * (a->field18 + b->field18), pool->unk_20);
+    a->f138.flags |= 0x20000000;
+    b->f138.flags |= 0x20000000;
+    a->other = b;
+    b->other = a;
+    return 1;
+}
+/* fzgx:end fn_1_E1408 */
+
+/* fzgx:begin fn_1_E1934 */
+struct E1408Object;
+
+typedef struct {
+    u8 pad0[0x8];
+    s16 field8;
+    s16 fieldA;
+    u8 padC[0x12c];
+    u64 field138;
+    u8 pad140[0x68];
+} Fn1E1934Object;
+
+void fn_1_E1934(Fn1E1934Object *obj, Fn1E1934Object *base, s16 limit) {
+    s16 index;
+
+    if ((obj->field138 & 0x40) != 0) {
+        return;
+    }
+
+    if (obj->fieldA != base->fieldA) {
+        index = 0;
+    } else {
+        index = obj->field8 + 1;
+    }
+
+    while (index < limit) {
+        fn_1_E1408( (E1408Object *)((struct E1408Object *)obj), (E1408Object *)((struct E1408Object *)&base[index]));
+        index++;
+    }
+}
+/* fzgx:end fn_1_E1934 */

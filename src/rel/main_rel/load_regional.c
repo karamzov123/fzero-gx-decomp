@@ -239,3 +239,142 @@ u32 fn_1_46A8C(u32 value) {
     return current;
 }
 /* fzgx:end fn_1_46A8C */
+
+/* fzgx:begin fn_1_45CD8 */
+int fn_1_45CD8(int index) {
+    s32 j;
+
+    for (j = 0; j < 0x400; j++) {
+        index++;
+        if ((&lbl_1_bss_384D8.unk_0)[index * 4] == 0) {
+            return index;
+        }
+        if (index >= 0x400) {
+            index = 0;
+        }
+    }
+
+    return index;
+}
+/* fzgx:end fn_1_45CD8 */
+
+/* fzgx:begin fn_1_45D78 */
+typedef struct {
+    u32 unk_0;
+    u32 unk_4;
+    u32 unk_8;
+    u32 unk_C;
+} fn_1_45D78_LoadEntry;
+
+int fn_1_45D78(u32 start, u32 size, u32 *out_end, s32 mode) {
+    u32 limit;
+    fn_1_45D78_LoadEntry *entry;
+    u32 i;
+    u32 total;
+    u32 end;
+
+    limit = start + size;
+    entry = (fn_1_45D78_LoadEntry *)&lbl_1_bss_384D8;
+    total = -1;
+    for (i = 0; i < 0x400; i++, entry++) {
+        if (entry->unk_0 != 0) {
+            if (entry->unk_8 < limit) {
+                end = entry->unk_8 + entry->unk_C;
+                if (end > start) {
+                    if (mode == 0 && (entry->unk_0 & 0x10000000) != 0) {
+                        if (out_end != 0) {
+                            *out_end = end;
+                        }
+                        return 0;
+                    }
+                    entry->unk_0 = 0;
+                    if (total == (u32)-1) {
+                        total = 0;
+                    }
+                    total += entry->unk_C;
+                }
+            }
+        }
+    }
+    return total;
+}
+/* fzgx:end fn_1_45D78 */
+
+/* fzgx:begin fn_1_45E84 */
+s32 fn_1_45E84(s32 value) {
+    value += 1;
+    if (value >= 0x200) {
+        value = 0;
+    }
+    return value;
+}
+/* fzgx:end fn_1_45E84 */
+
+/* fzgx:begin fn_1_46C70 */
+s32 fn_1_46C70(void) {
+    s32 value;
+    s32 i;
+    Obj_1_bss_384D8 *entry;
+
+    value = fn_8000700C();
+    if (value == -1) {
+        return -1;
+    }
+
+    entry = &lbl_1_bss_384D8;
+    for (i = 0; i < 0x400; ) {
+        if (entry->unk_0 != 0 && (s32)entry->unk_4 == value) {
+            return entry->unk_8;
+        }
+        i++;
+        entry = (Obj_1_bss_384D8 *)((u8 *)entry + 0x10);
+    }
+    return -1;
+}
+/* fzgx:end fn_1_46C70 */
+
+/* fzgx:begin fn_1_46DC4 */
+s32 fn_1_46DC4(s32 value) {
+    u8 *entry;
+    s32 count;
+    s32 i;
+
+    count = 0;
+    value = fn_8000700C( (const char *)(s32)(value));
+    entry = (u8 *)&lbl_1_bss_384D8;
+    for (i = 0; i < 1024; i++, entry += 0x10) {
+        if ((((Obj_1_bss_384D8 *)entry)->unk_0 & 0x10000000) != 0 &&
+            (s32)((Obj_1_bss_384D8 *)entry)->unk_4 == value) {
+            ((Obj_1_bss_384D8 *)entry)->unk_0 &= ~0x10000000;
+            count++;
+        }
+    }
+    return count;
+}
+/* fzgx:end fn_1_46DC4 */
+
+/* fzgx:begin fn_1_46EA8 */
+void fn_1_46EA8(u32 value) {
+    lbl_1_bss_3DD28[0] = value;
+}
+/* fzgx:end fn_1_46EA8 */
+
+/* fzgx:begin fn_1_46EB4 */
+void fn_1_46EB4(u32 value, u32 value2) {
+    lbl_1_bss_3DCDC = value;
+    lbl_1_bss_3DFF4.unk_0 = value2;
+}
+/* fzgx:end fn_1_46EB4 */
+
+/* fzgx:begin fn_1_46EC8 */
+// Returns the current load-state value.
+u32 fn_1_46EC8(void) {
+    return lbl_1_bss_3DCDC;
+}
+/* fzgx:end fn_1_46EC8 */
+
+/* fzgx:begin fn_1_46ED8 */
+u32 fn_1_46ED8(void) {
+    return lbl_1_bss_3DFF4.unk_0;
+}
+/* fzgx:end fn_1_46ED8 */
