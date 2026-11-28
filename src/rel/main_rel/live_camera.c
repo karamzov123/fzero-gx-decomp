@@ -3346,7 +3346,7 @@ __declspec(section ".fzgxpool") static void fn_1_10AF0_fzgx_bss_prime(void) {
 
 extern u32 lbl_801A63C0;
 extern s32 fn_1_40BB4(void);
-extern void fn_1_862D4(int, Vec3 *);
+extern void fn_1_862D4(int, void *);
 extern void fn_1_8840(void);
 extern s8 fn_1_86624(void);
 extern f32 lbl_8006D0B4(f32);
@@ -3605,7 +3605,7 @@ void fn_1_10AF0(LiveCamState *cam) {
 #include "mathutil_lc.h"
 typedef struct { f32 x, y, z; } V3;
 extern const f64 lbl_1_rodata_540;
-extern void fn_1_862D4(int, V3 *);
+extern void fn_1_862D4(int, void *);
 
 typedef struct {
     u8 type;
@@ -3857,7 +3857,7 @@ extern u32 lbl_801A63C0;
 extern Entry lbl_1_data_47B4[];
 extern void fn_1_862A8(int, V3 *);
 extern void fn_1_8636C(int, void *);
-extern void fn_1_862D4(int, V3 *);
+extern void fn_1_862D4(int, void *);
 extern void fn_1_8645C(int, void *);
 extern void lbl_8006DBAC(void *);
 extern void lbl_8006E1B0(void *, void *);
@@ -3953,7 +3953,7 @@ extern LcInput lbl_1_bss_9F8;
 extern LcEntry lbl_1_data_47B4[];
 
 extern s32 fn_1_40BB4(void);
-extern void fn_1_862D4(int, LcVec *);
+extern void fn_1_862D4(int, void *);
 extern void fn_1_8645C(int, void *);
 extern void fn_1_8636C(int, void *);
 extern u32 fn_1_20A5C(void *, void *);
@@ -4225,7 +4225,7 @@ typedef void (*Cam11E98Handler)(Cam11E98 *, void *);
 
 extern u8 fn_1_86624(void);
 extern void fn_1_FCB0(Cam11E98 *);
-extern void fn_1_862D4(int, Cam11E98Vec *);
+extern void fn_1_862D4(int, void *);
 extern void fn_1_8636C(int, void *);
 extern void lbl_8006DD14(void *, void *);
 extern void lbl_8006DC6C(void *);
@@ -4400,7 +4400,7 @@ typedef struct {
 } Lc1212C;
 
 extern s32 fn_1_40BB4(void);
-extern void fn_1_862D4(int, Lc1212CVec *);
+extern void fn_1_862D4(int, void *);
 extern void fn_1_8636C(int, void *);
 extern void fn_1_862A8(int, void *);
 extern u32 fn_1_20A5C(void *, void *);

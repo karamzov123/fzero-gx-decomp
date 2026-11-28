@@ -3409,8 +3409,9 @@ int fn_1_12E468(struct fn_1_12E468_Arg0 *arg0, void *arg1) {
 /* fzgx:begin fn_1_12ECA8 */
 extern void fn_1_934CC(void *arg0, void *arg1, void *arg2);
 extern u8 lbl_1_bss_8B5CC[32];
-extern void fn_1_12E424(void);
-extern void fn_1_12E468(void);
+extern u8 fn_1_12E424(void *arg0, u8 *arg1);
+struct fn_1_12E468_Arg0;
+extern int fn_1_12E468(struct fn_1_12E468_Arg0 *, void *);
 
 typedef struct {
     u8 pad0[5];
@@ -3420,7 +3421,7 @@ typedef struct {
     u8 pad_a1[0x1f];
 } fn_1_12ECA8_FnEntry;
 
-extern fn_1_12ECA8_FnEntry *fn_1_12F118(void);
+extern void *fn_1_12F118(void);
 extern void *fn_1_36AD0(void);
 
 static inline s16 fn_1_12ECA8_lookup(s16 arg) {

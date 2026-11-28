@@ -59,9 +59,6 @@ rel/main_rel/game_b/fn_1_40F54.c:
 	.data       start:0x00006640 end:0x00006710 align:8
 	.bss        start:0x00038450 end:0x000384B8 align:8
 
-rel/main_rel/motasglist_b/fn_1_4300C.c:
-	.text       start:0x0004300C end:0x00043264 align:4
-
 rel/main_rel/motasglist_b/fn_1_433A4.c:
 	.text       start:0x000433A4 end:0x000433E0
 
@@ -359,7 +356,7 @@ rel/main_rel/archive/fn_1_12C0EC.c:
 	.text       start:0x0012C0EC end:0x0012C524 align:4
 
 rel/main_rel/archive/fn_1_12E424.c:
-	.text       start:0x0012E424 end:0x0012ECA8 align:4
+	.text       start:0x0012E424 end:0x0012F028 align:4
 
 rel/main_rel/archive/fn_1_130F98.c:
 	.text       start:0x00130F98 end:0x00131194 align:4
@@ -775,9 +772,6 @@ rel/main_rel/sel_static_disp/fn_1_1373B0.c:
 rel/main_rel/archive/fn_1_12CCB0.c:
 	.text       start:0x0012CCB0 end:0x0012D404 align:4
 
-rel/main_rel/archive/fn_1_12ECA8.c:
-	.text       start:0x0012ECA8 end:0x0012F028 align:4
-
 rel/main_rel/screen_effect_b/fn_1_79C88.c:
 	.text       start:0x00079C88 end:0x0007A648 align:4
 
@@ -1144,7 +1138,7 @@ rel/main_rel/live_camera/fn_1_103B0.c:
 	.text       start:0x000103B0 end:0x000107B8 align:4
 
 rel/main_rel/motasglist_b/fn_1_4270C.c:
-	.text       start:0x0004270C end:0x0004300C align:4
+	.text       start:0x0004270C end:0x00043264 align:4
 
 rel/main_rel/archive/fn_1_12E0B8.c:
 	.text       start:0x0012E0B8 end:0x0012E424 align:4
@@ -1569,9 +1563,6 @@ rel/main_rel/effect_car/fn_1_6BFB8.c:
 
 rel/main_rel/effect_car/fn_1_6AF70.c:
 	.text       start:0x0006AF70 end:0x0006B8A4 align:4
-
-rel/main_rel/live_camera/fn_1_1138C.c:
-	.text       start:0x0001138C end:0x00011544 align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_1507C4.c:
 	.text       start:0x001507C4 end:0x00150D3C align:4
@@ -7369,7 +7360,7 @@ rel/main_rel/sel_static_disp/fn_1_13EF64.c:
 	.text       start:0x0013EF64 end:0x0013F72C align:4
 
 rel/main_rel/live_camera/fn_1_10AF0.c:
-	.text       start:0x00010AF0 end:0x0001138C align:4
+	.text       start:0x00010AF0 end:0x00011544 align:4
 
 rel/main_rel/bg_for/fn_1_DEDC4.c:
 	.text       start:0x000DEDC4 end:0x000DF2A4 align:4

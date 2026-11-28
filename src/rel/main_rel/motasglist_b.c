@@ -194,7 +194,7 @@ struct fn_1_4270C_Arg1 {
 };
 extern const f32 lbl_1_rodata_F54;
 extern const f64 lbl_1_rodata_F58;
-extern s32 fn_1_431B8(Sig_fn_1_431B8_Fn1431B8Object *, Sig_fn_1_431B8_Fn1431B8Object *);
+extern s32 fn_1_431B8(void *, void *);
 void fn_1_4270C(void *arg0, struct fn_1_4270C_Arg1 *arg1, u32 arg2) {
     u32 v26_2;
     u32 v2;
@@ -557,7 +557,7 @@ typedef struct Fn142E74Object {
 } Fn142E74Object;
 
 extern void fn_1_438AC(Fn142E74Object *object, Fn142E74Entry *entry, s32 arg2);
-extern void fn_1_433E0(Fn142E74Object *object);
+extern void fn_1_433E0(void *object);
 extern void fn_1_4300C(void *object);
 
 void fn_1_42E74(Fn142E74Object *object) {
@@ -640,7 +640,7 @@ typedef struct Fn143058Object {
 } Fn143058Object;
 
 extern void fn_1_43E08(Fn143058Object *object, u8 *entry, void *arg2, void *arg3, f32 value);
-extern void fn_1_433E0(Fn143058Object *object);
+extern void fn_1_433E0(void *object);
 
 void fn_1_43058(Fn143058Object *object, void *arg2, void *arg3, f32 value) {
     u32 offset;
@@ -710,7 +710,9 @@ typedef struct Fn1431B8Object {
     u16 value2;
 } Fn1431B8Object;
 
-s32 fn_1_431B8(Fn1431B8Object *base, Fn1431B8Object *object) {
+s32 fn_1_431B8(void *base_, void *object_) {
+    Fn1431B8Object *base = (Fn1431B8Object *)base_;
+    Fn1431B8Object *object = (Fn1431B8Object *)object_;
     Fn1431B8Object *entry;
     s32 count;
 
@@ -1080,7 +1082,7 @@ extern int fn_1_41488(Sig_fn_1_41488_Fn41488Data *, const char *);
 extern void fn_1_4270C(Fn142AD0Object *object, void *arg1, u32 arg2);
 extern void fn_1_433A4(Fn1433A4Object *dst, Fn1433A4Object *src);
 extern void fn_1_438AC(Fn142E74Object *object, Fn142E74Entry *entry, s32 arg2);
-extern void fn_1_433E0(Fn1433E0Object *object);
+extern void fn_1_433E0(void *object);
 extern void fn_1_4300C(Fn14300CObject *object);
 extern void fn_1_43E08(Fn143058Object *object, u8 *entry, void *arg2, void *arg3, f32 value);
 extern void fn_8006E8DC(Fn1433E0Quat *);
@@ -1112,7 +1114,8 @@ static inline void mtxA_clear_translation(void) {
 }
 
 #pragma opt_propagation off
-void fn_1_433E0(Fn1433E0Object *object) {
+void fn_1_433E0(void *arg) {
+    Fn1433E0Object *object = (Fn1433E0Object *)arg;
     f32 *mtxA;
     Fn1433E0Entry *entry;
     Fn1433E0Entry *entries;
