@@ -198,3 +198,247 @@ void fn_1_11C08(fn_1_11C08_Camera *cam) {
 }
 #pragma fp_contract reset
 /* fzgx:end fn_1_11C08 */
+
+/* fzgx:begin fn_1_11544 */
+#include "mathutil_lc.h"
+/* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 89 disassembly lines (live_camera/fn_1_11544.c) */
+#pragma fp_contract off
+
+
+extern s32 fn_1_40BB4(void);
+extern void fn_1_862D4(s16, void *);
+extern void fn_1_8636C(s16, void *);
+extern void fn_1_862A8(s16, void *);
+extern const f64 lbl_1_rodata_540;
+extern const f32 lbl_1_rodata_604;
+extern void *fn_1_20A5C(void *, void *);
+extern void fn_1_15578(void *, void *, void *, void *, s32, void *, s32, s32, s32, s32);
+extern void lbl_8006DC6C(void *);
+extern void lbl_8006E1B0(void *, void *);
+extern void lbl_8006DAEC(void);
+extern void lbl_8006DB30(void);
+
+#include "game/vec3.h"
+
+typedef struct LiveCam {
+    u8 unk_0;
+    u8 pad_1[3];
+    s16 unk_4;
+    s16 unk_6;
+    u8 pad_8[0xC];
+    s16 unk_14;
+    u8 pad_16[6];
+    u8 unk_1c[0x30];
+    Vec3f unk_4c;
+    u8 pad_58[0x18];
+    Vec3f unk_70;
+} LiveCam;
+
+/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 50 disassembly lines (live_camera/fn_1_11544.c) */
+#pragma opt_propagation off
+void fn_1_11544(LiveCam *cam) {
+    /* WARNING: compiler-diff device, not original code: x copy carriers; reading cam->unk_70.x directly changes 30 disassembly lines */
+    f32 fzgx_live_;
+    /* WARNING: compiler-diff device, not original code: x copy carriers; reading cam->unk_70.x directly changes 30 disassembly lines */
+    f32 fzgx_live;
+    Vec3f sp_3c;
+    f32 sp_48[3][4];
+    Vec3f sp_30;
+    Vec3f sp_24;
+    Vec3f sp_18;
+    void *sp_14;
+    u32 sp_10;
+    f32 rate;
+    f32 factor;
+    /* WARNING: compiler-diff device, not original code: y/z copy carriers; reading cam->unk_70.y/z directly changes 30 disassembly lines */
+    f32 fzgx_y_;
+    /* WARNING: compiler-diff device, not original code: y/z copy carriers; reading cam->unk_70.y/z directly changes 30 disassembly lines */
+    f32 fzgx_y;
+    /* WARNING: compiler-diff device, not original code: y/z copy carriers; reading cam->unk_70.y/z directly changes 30 disassembly lines */
+    f32 fzgx_z_;
+    /* WARNING: compiler-diff device, not original code: y/z copy carriers; reading cam->unk_70.y/z directly changes 30 disassembly lines */
+    f32 fzgx_z;
+    f32 z;
+    f32 y;
+    f32 x;
+    f32 *const lc = &mathutilData->mtxA[0][0];
+
+    if (cam->unk_0 == 3 && fn_1_40BB4() == 0) {
+        if ((lbl_1_bss_9F8.unk_A >> 1) & 1) {
+            cam->unk_14++;
+        }
+        if (lbl_1_bss_9F8.unk_A & 1) {
+            cam->unk_14--;
+        }
+        if (cam->unk_14 > 5) {
+            cam->unk_14 = 0;
+        }
+        if (cam->unk_14 < 0) {
+            cam->unk_14 = 5;
+        }
+    }
+
+    fn_1_862D4(cam->unk_6, &sp_3c);
+    fn_1_8636C(cam->unk_6, sp_48);
+    fn_1_862A8(cam->unk_6, &sp_30);
+    lbl_8006DC6C(sp_48);
+
+    x = sp_3c.x;
+    y = sp_3c.y;
+    z = sp_3c.z;
+    lc[3] = x;
+    lc[7] = y;
+    lc[11] = z;
+    lbl_8006E1B0((u8 *)&lbl_1_data_4754 + cam->unk_4 * 16, cam->unk_1c);
+
+    cam->unk_4c = sp_3c;
+
+
+    factor = lbl_1_data_4484.unk_0;
+    rate = (0.0500000007f);
+
+    fzgx_live_ = cam->unk_70.x;
+    fzgx_live = fzgx_live_;
+    cam->unk_70.x += ((((sp_30.x - fzgx_live)) * ((0.0500000007f))) * factor);
+
+    fzgx_y_ = cam->unk_70.y;
+    fzgx_y = fzgx_y_;
+    cam->unk_70.y += ((sp_30.y - fzgx_y) * (0.0500000007f)) * factor;
+
+    fzgx_z_ = cam->unk_70.z;
+    fzgx_z = fzgx_z_;
+    cam->unk_70.z += ((sp_30.z - fzgx_z) * (0.0500000007f)) * factor;
+
+    lbl_8006DAEC();
+    sp_14 = fn_1_20A5C(cam->unk_1c, &sp_10);
+    sp_24 = cam->unk_4c;
+    fn_1_15578(cam->unk_1c, &sp_24, &sp_10, &sp_18, 0x40005, &sp_14, 1, 0, 0, 0);
+    lbl_8006DB30();
+}
+
+
+#pragma opt_propagation reset
+/* fzgx:end fn_1_11544 */
+
+/* fzgx:begin fn_1_11E98 noprologue */
+#include "types.h"
+#include "types.h"
+#include "types.h"
+#include "dolphin/hw_regs.h"
+
+#ifndef REL_MAIN_REL_LIVE_CAMERA_H
+#define REL_MAIN_REL_LIVE_CAMERA_H
+#ifndef REL_MAIN_REL_GLOBALS_H
+#define REL_MAIN_REL_GLOBALS_H
+
+#endif  // REL_MAIN_REL_GLOBALS_H
+
+// lbl_1_bss_17F8: .bss size 0x8, 2 refs from live_camera.c
+extern u32 lbl_1_bss_17F8;
+
+// lbl_1_data_4440: .data size 0x44, 2 refs from live_camera.c (own data block)
+extern u8 lbl_1_data_4440[0x44];
+
+#endif  // REL_MAIN_REL_LIVE_CAMERA_H
+
+/* end rel/main_rel/live_camera.h */
+
+typedef struct {
+    f32 x, y, z;
+} Cam11E98Vec;
+
+typedef struct {
+    u8 state;          /* 0x00 */
+    u8 pad_1[3];
+    s16 unk_4;         /* 0x04 */
+    s16 unk_6;         /* 0x06 */
+    u8 pad_8[0xA];
+    s16 unk_12;        /* 0x12 */
+    s16 unk_14;        /* 0x14 */
+    u8 pad_16[2];
+    u32 unk_18;        /* 0x18 */
+    Cam11E98Vec pos;   /* 0x1C */
+    u8 pad_28[0x24];
+    Cam11E98Vec unk_4C; /* 0x4C */
+    u8 pad_58[0x24];
+    u8 unk_7C[4];      /* 0x7C */
+} Cam11E98;
+
+typedef void (*Cam11E98Handler)(Cam11E98 *, void *);
+
+extern u8 fn_1_86624(void);
+extern void fn_1_FCB0(Cam11E98 *);
+extern void fn_1_862D4(int, void *);
+extern void fn_1_8636C(int, void *);
+extern void lbl_8006DD14(void *, void *);
+extern void lbl_8006DC6C(void *);
+extern void lbl_8006E1B0(Cam11E98Vec *, Cam11E98Vec *);
+extern u32 lbl_801A63C0;
+extern Cam11E98Vec lbl_1_rodata_63C;
+
+static inline f32 fn_1_11E98_dist2(Cam11E98Vec *a, Cam11E98Vec *b) {
+    f32 x = a->x;
+    f32 y = a->y;
+    f32 z = a->z;
+    x -= b->x;
+    y -= b->y;
+    z -= b->z;
+    x *= x;
+    x += y * y;
+    x += z * z;
+    return x;
+}
+
+// Write a translation into the current (locked-cache) matrix.
+
+// Pick the camera point nearest to the current target point and aim the camera from it.
+#include "mathutil_mtxA_set_translate.h"
+void fn_1_11E98(Cam11E98 *cam) {
+    u8 mtx[0x30];
+    Cam11E98Vec target;
+    Cam11E98Vec point;
+    Cam11E98Vec up;
+    f32 best;
+    f32 dist;
+    f32 dx, dy, dz;
+    u32 i;
+
+    if ((s8)fn_1_86624() == 1) {
+        fn_1_FCB0(cam);
+    }
+    if (cam->state == 5 || cam->state <= 1 || cam->state == 2) {
+        lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
+        cam->unk_4 = cam->unk_14 = (s32)((lbl_801A63C0 >> 16) & 0x7FFF) % 2;
+    }
+    fn_1_862D4(cam->unk_6, &target);
+    if (cam->unk_6 == (s32)lbl_1_bss_17F8) {
+        lbl_1_bss_17F8 = (s32)(lbl_1_bss_17F8 + 1) % (s8)fn_1_86624();
+    }
+    fn_1_862D4(lbl_1_bss_17F8, &point);
+    best = fn_1_11E98_dist2(&point, &target);
+    for (i = 0; i < (s8)fn_1_86624(); i++) {
+        if (i != cam->unk_6) {
+            fn_1_862D4(i, &point);
+            dist = fn_1_11E98_dist2(&point, &target);
+            if (!(best < dist)) {
+                best = dist;
+                lbl_1_bss_17F8 = i;
+            }
+        }
+    }
+    if (best > 5000.0f) {
+        cam->unk_12 = 0;
+        cam->unk_18 = 1;
+        ((Cam11E98Handler *)lbl_1_data_4440)[cam->unk_12](cam, lbl_1_data_4440);
+        return;
+    }
+    fn_1_8636C(lbl_1_bss_17F8, mtx);
+    lbl_8006DD14(mtx, cam->unk_7C);
+    fn_1_862D4(lbl_1_bss_17F8, &point);
+    lbl_8006DC6C(mtx);
+    mathutil_mtxA_set_translate((Vec3 *)&point);
+    up = lbl_1_rodata_63C;
+    lbl_8006E1B0(&up, &cam->pos);
+    cam->unk_4C = target;
+}
+/* fzgx:end fn_1_11E98 */

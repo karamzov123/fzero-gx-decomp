@@ -4533,17 +4533,17 @@ f32 fn_1_8C924(s32 index);
 s32 fn_1_8C93C(s32 index);
 s32 fn_1_8C968(s32 index);
 CarBody *fn_1_8C994(void);
-u32 fn_1_8C9A4(void);
-u32 fn_1_8C9B8(void);
+void *fn_1_8C9A4(void);
+void *fn_1_8C9B8(void);
 f32 *fn_1_8C9CC(void);
 f32 *fn_1_8C9E0(void);
 s8 *fn_1_8C9F4(void);
 u32 *fn_1_8CA00(void);
-u32 fn_1_8CA0C(void);
-u32 fn_1_8CA20(void);
-u32 fn_1_8CA34(void);
-u32 fn_1_8CA48(void);
-u32 fn_1_8CA5C(void);
+void *fn_1_8CA0C(void);
+void *fn_1_8CA20(void);
+void *fn_1_8CA34(void);
+void *fn_1_8CA48(void);
+void *fn_1_8CA5C(void);
 f32 fn_1_8CA70(u32 a, s32 b);
 f32 fn_1_8CAF4(u32 a, s32 b);
 void fn_1_8CB78(EntryTable *table);
@@ -12326,16 +12326,16 @@ CarBody *fn_1_8C994(void) {
 /* fzgx:begin fn_1_8C9A4 */
 // Returns the address of the object's field at offset 0x6.
 
-u32 fn_1_8C9A4(void) {
-    return (u32)&lbl_1_bss_6D838->unk_6;
+void *fn_1_8C9A4(void) {
+    return &lbl_1_bss_6D838->unk_6;
 }
 /* fzgx:end fn_1_8C9A4 */
 
 /* fzgx:begin fn_1_8C9B8 */
 // Return the address of the object's field at offset 0x7c.
 
-u32 fn_1_8C9B8(void) {
-    return (u32)&lbl_1_bss_6D838->pos;
+void *fn_1_8C9B8(void) {
+    return &lbl_1_bss_6D838->pos;
 }
 /* fzgx:end fn_1_8C9B8 */
 
@@ -12366,36 +12366,36 @@ u32 *fn_1_8CA00(void) {
 /* fzgx:end fn_1_8CA00 */
 
 /* fzgx:begin fn_1_8CA0C */
-u32 fn_1_8CA0C(void) {
-    return (u32)&lbl_1_bss_6D83C->kind;
+void *fn_1_8CA0C(void) {
+    return &lbl_1_bss_6D83C->kind;
 }
 /* fzgx:end fn_1_8CA0C */
 
 /* fzgx:begin fn_1_8CA20 */
 // Return the car object's data pointer adjusted to this function's subobject.
 
-u32 fn_1_8CA20(void) {
-    return (u32)&lbl_1_bss_6D83C->unk_3A8;
+void *fn_1_8CA20(void) {
+    return &lbl_1_bss_6D83C->unk_3A8;
 }
 /* fzgx:end fn_1_8CA20 */
 
 /* fzgx:begin fn_1_8CA34 */
 // Return the car object address adjusted to this function's field.
 
-u32 fn_1_8CA34(void) {
-    return (u32)&lbl_1_bss_6D83C->unk_3AC;
+void *fn_1_8CA34(void) {
+    return &lbl_1_bss_6D83C->unk_3AC;
 }
 /* fzgx:end fn_1_8CA34 */
 
 /* fzgx:begin fn_1_8CA48 */
-u32 fn_1_8CA48(void) {
-    return (u32)&lbl_1_bss_6D83C->unk_3B0;
+void *fn_1_8CA48(void) {
+    return &lbl_1_bss_6D83C->unk_3B0;
 }
 /* fzgx:end fn_1_8CA48 */
 
 /* fzgx:begin fn_1_8CA5C */
-u32 fn_1_8CA5C(void) {
-    return (u32)&lbl_1_bss_6D83C->unk_3B4;
+void *fn_1_8CA5C(void) {
+    return &lbl_1_bss_6D83C->unk_3B4;
 }
 /* fzgx:end fn_1_8CA5C */
 

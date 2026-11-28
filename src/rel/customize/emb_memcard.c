@@ -1731,10 +1731,10 @@ static void bss_prime(void) {
     sink = lbl_3_bss_7EDCC__fzgx_offset_4;
     sink = lbl_3_bss_7EDCC__fzgx_offset_8;
     sink = lbl_3_bss_7EDD8__fzgx_offset_0.unk_46;
-    sink = (u32)&fzgx_obj_lbl_3_bss_7EE40;
-    sink = (u32)&fzgx_obj_lbl_3_bss_87000;
-    sink = (u32)&fzgx_obj_lbl_3_bss_87040;
-    sink = (u32)&fzgx_obj_lbl_3_bss_8F200;
+    sink = *(u8 *)&fzgx_obj_lbl_3_bss_7EE40;
+    sink = *(u8 *)&fzgx_obj_lbl_3_bss_87000;
+    sink = *(u8 *)&fzgx_obj_lbl_3_bss_87040;
+    sink = *(u8 *)&fzgx_obj_lbl_3_bss_8F200;
 }
 #pragma section code_type ".text"
 

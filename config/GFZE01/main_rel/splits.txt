@@ -281,19 +281,13 @@ rel/main_rel/archive/fn_1_12A290.c:
 	.text       start:0x0012A290 end:0x0012A2D0 align:4
 
 rel/main_rel/archive/fn_1_12A2D0.c:
-	.text       start:0x0012A2D0 end:0x0012A350 align:4
+	.text       start:0x0012A2D0 end:0x0012A4B0 align:4
 
 rel/main_rel/archive/fn_1_12ADA0.c:
 	.text       start:0x0012ADA0 end:0x0012ADC8
 
 rel/main_rel/archive/fn_1_12AF50.c:
-	.text       start:0x0012AF50 end:0x0012B120 align:4
-
-rel/main_rel/archive/fn_1_12B3BC.c:
-	.text       start:0x0012B3BC end:0x0012B664 align:4
-
-rel/main_rel/archive/fn_1_12E424.c:
-	.text       start:0x0012E424 end:0x0012F028 align:4
+	.text       start:0x0012AF50 end:0x0012B664 align:4
 
 rel/main_rel/archive/fn_1_130F98.c:
 	.text       start:0x00130F98 end:0x00131194 align:4
@@ -467,7 +461,7 @@ rel/main_rel/load/fn_1_45850.c:
 
 
 rel/main_rel/archive/fn_1_12BF7C.c:
-	.text       start:0x0012BF7C end:0x0012C524 align:4
+	.text       start:0x0012BF7C end:0x0012CCB0 align:4
 
 
 rel/main_rel/sel_static_disp/fn_1_13923C.c:
@@ -652,9 +646,6 @@ rel/main_rel/sel_static_disp/fn_1_139D60.c:
 rel/main_rel/live_camera/fn_1_12620.c:
 	.text       start:0x00012620 end:0x0001304C align:4
 
-rel/main_rel/archive/fn_1_12B120.c:
-	.text       start:0x0012B120 end:0x0012B3BC align:4
-
 rel/main_rel/sel_static_disp/fn_1_1332FC.c:
 	.text       start:0x001332FC end:0x00134EE4 align:4
 
@@ -667,7 +658,7 @@ rel/main_rel/sel_static_disp/fn_1_14108C.c:
 	.text       start:0x0014108C end:0x00141338 align:4
 
 rel/main_rel/live_camera/fn_1_11ABC.c:
-	.text       start:0x00011ABC end:0x00011E98 align:4
+	.text       start:0x00011ABC end:0x0001212C align:4
 
 rel/main_rel/sel_static_disp/fn_1_1373B0.c:
 	.text       start:0x001373B0 end:0x00138A04 align:4
@@ -800,14 +791,8 @@ rel/main_rel/bg_win/fn_1_15BB34.c:
 rel/main_rel/sel_static_disp_c/fn_1_14EBF8.c:
 	.text       start:0x0014EBF8 end:0x0014ED00 align:4
 
-rel/main_rel/archive/fn_1_12C5E4.c:
-	.text       start:0x0012C5E4 end:0x0012CCB0 align:4
-
 rel/main_rel/load/fn_1_46BA0.c:
 	.text       start:0x00046BA0 end:0x00046BFC align:4
-
-rel/main_rel/archive/fn_1_12C524.c:
-	.text       start:0x0012C524 end:0x0012C5E4 align:4
 
 
 rel/main_rel/bg_common/fn_1_106CAC.c:
@@ -833,9 +818,6 @@ rel/main_rel/screen_effect/fn_1_727BC.c:
 	.text       start:0x000727BC end:0x00077B80 align:4
 	.data       start:0x0001D960 end:0x0001DCF0 align:8
 
-
-rel/main_rel/live_camera/fn_1_11544.c:
-	.text       start:0x00011544 end:0x00011748 align:4
 
 rel/main_rel/bitmap/fn_1_47AD4.c:
 	.text       start:0x00047AD4 end:0x000487EC align:4
@@ -1012,7 +994,7 @@ rel/main_rel/motasglist_b/fn_1_4270C.c:
 	.text       start:0x0004270C end:0x00043264 align:4
 
 rel/main_rel/archive/fn_1_12E0B8.c:
-	.text       start:0x0012E0B8 end:0x0012E424 align:4
+	.text       start:0x0012E0B8 end:0x0012F028 align:4
 
 rel/main_rel/phys/fn_1_E3778.c:
 	.text       start:0x000E3778 end:0x000E38D4 align:4
@@ -1057,9 +1039,6 @@ rel/main_rel/archive/fn_1_12A4B0.c:
 rel/main_rel/ghost/fn_1_EB0B0.c:
 	.text       start:0x000EB0B0 end:0x000EB0D8 align:4
 
-rel/main_rel/bg_win/fn_1_15BCDC.c:
-	.text       start:0x0015BCDC end:0x0015BE38 align:4
-
 rel/main_rel/sel_static_disp_c/fn_1_14F608.c:
 	.text       start:0x0014F608 end:0x0014FD7C align:4
 
@@ -1093,9 +1072,6 @@ rel/main_rel/camera/fn_1_6DD0.c:
 	.text       start:0x00006DD0 end:0x0000739C align:4
 
 
-
-rel/main_rel/archive/fn_1_12A350.c:
-	.text       start:0x0012A350 end:0x0012A4B0 align:4
 
 
 
@@ -1278,9 +1254,6 @@ rel/main_rel/bg_common/fn_1_1050D0.c:
 rel/main_rel/background/fn_1_9AABC.c:
 	.text       start:0x0009AABC end:0x0009AD20 align:4
 
-rel/main_rel/live_camera/fn_1_11E98.c:
-	.text       start:0x00011E98 end:0x0001212C align:4
-
 rel/main_rel/live_camera/fn_1_F6A8.c:
 	.text       start:0x0000F6A8 end:0x0000FA84 align:4
 
@@ -1446,7 +1419,7 @@ rel/main_rel/phys/fn_1_E8938.c:
 	.text       start:0x000E8938 end:0x000E9680 align:4
 
 rel/main_rel/bg_win/fn_1_15BBC4.c:
-	.text       start:0x0015BBC4 end:0x0015BCDC align:4
+	.text       start:0x0015BBC4 end:0x0015BE38 align:4
 
 rel/main_rel/background/fn_1_9A5CC.c:
 	.text       start:0x0009A5CC end:0x0009A770 align:4
@@ -7192,7 +7165,7 @@ rel/main_rel/sel_static_disp/fn_1_13EF64.c:
 	.text       start:0x0013EF64 end:0x0013F72C align:4
 
 rel/main_rel/live_camera/fn_1_10AF0.c:
-	.text       start:0x00010AF0 end:0x00011544 align:4
+	.text       start:0x00010AF0 end:0x00011748 align:4
 
 rel/main_rel/bg_for/fn_1_DEDC4.c:
 	.text       start:0x000DEDC4 end:0x000DF2A4 align:4

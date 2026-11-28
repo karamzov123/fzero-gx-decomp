@@ -3193,5 +3193,66 @@
     "regional_split": [
       "\t.text       start:0x001013A0 end:0x001013C0 align:4"
     ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/live_camera/fn_1_11544.c",
+    "symbols": [
+      "fn_1_11544"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [],
+    "pool": {
+      "@20": "lbl_1_rodata_540",
+      "@18": "lbl_1_rodata_604"
+    },
+    "tu": "rel/main_rel/live_camera_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00011544 end:0x00011748 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/live_camera/fn_1_11E98.c",
+    "symbols": [
+      "fn_1_11E98"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "pool": {
+      "@55": "lbl_1_rodata_648"
+    },
+    "tu": "rel/main_rel/live_camera_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00011E98 end:0x0001212C align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/bg_win/fn_1_15BCDC.c",
+    "symbols": [
+      "fn_1_15BCDC"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [],
+    "tu": "rel/main_rel/bg_win_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0015BCDC end:0x0015BE38 align:4"
+    ]
   }
 ]

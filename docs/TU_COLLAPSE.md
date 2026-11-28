@@ -843,3 +843,12 @@ Two tooling fixes unlocked 34 more REL code-unit collapses (`code_units` 1190 ->
 - `rel/main_rel/bg_cas_c.c`: 23 -> 6 units (`tutruth` `noprologue` 23 -> 3 + 4->1, 7->1, 9->1 merges)
 - `rel/main_rel/bg_cas_d.c`: 16 -> 3 units (`tutruth` `noprologue` 32 -> 0 + 8 pair merges + middle 6->1 merge)
 - `rel/main_rel/sel_static_disp_c.c`: 46 -> 42 units (`tutruth` `noprologue` 75 -> 59 + four 2->1 merges)
+
+### Breaking below 1,150 code units: 9 more REL collapses + 14 R5 `addr_to_int` removals (2026-11-28)
+
+Verified across `GFZP01`, `GFZJ01`, `GFZE01` (`16 files OK`), and `fzgx lint` (0 findings) — `code_units` 1156 -> 1147 (`main_rel` 468 -> 459), `pool_remapped_units` 564 -> 561, `addr_to_int` 264 -> 250:
+
+- `rel/main_rel/archive.c`: 29 -> 23 units (two 3->1 merges + two 2->1 merges)
+- `rel/main_rel/live_camera.c`: 19 -> 17 units (two 2->1 merges)
+- `rel/main_rel/bg_win.c`: 16 -> 15 units (2->1 merge)
+- R5 `addr_to_int` cleanup (-14): converted all 7 field-address getters in `rel/main_rel/car.c` from `u32` to `void *` (7 -> 0), replaced 4 `.fzgxpool` primer `(u32)&` touches in `rel/customize/emb_memcard.c`, and typed `lbl_8006D5A4`'s 2nd parameter as `void *` in `rel/main_rel/coli_b.c` (-3).

@@ -4106,7 +4106,7 @@ extern void lbl_8006D1B8(s16, f32 *);
 extern void lbl_8006D1BC(s32, f32 *, f32 *);
 extern s32 lbl_8006D24C(f32, f32);
 extern s16 lbl_8006D2AC(f32);
-extern void *lbl_8006D5A4(void *, u32, void *, f32);
+extern void *lbl_8006D5A4(void *, void *, void *, f32);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern f32 lbl_8006D668(void *);
 extern f32 lbl_8006D6FC(void *, void *);
@@ -5046,8 +5046,8 @@ s32 fn_1_239C4(struct fn_1_239C4_Arg0 *arg0, struct fn_1_239C4_Arg0 *arg1) {
     }
     v3 = v10+v11;
     loc_C = ((f32)(1.0f))-loc_C;
-    lbl_8006D5A4(&loc_94,(u32)&arg0->pos,&loc_AC,loc_C);
-    lbl_8006D5A4(&loc_88,(u32)&arg1->pos,&loc_A0,loc_C);
+    lbl_8006D5A4(&loc_94, &arg0->pos, &loc_AC, loc_C);
+    lbl_8006D5A4(&loc_88, &arg1->pos, &loc_A0, loc_C);
     v7 = DIST(&loc_AC,&loc_A0);
     v34 = 0;
     if (v7 < v3 && v7 > ((f32)(1.1920929e-07f))) v34 = 1;
@@ -9123,7 +9123,7 @@ s32 fn_1_2BF8C(u32 arg0) {
     loc_8.y = *(f32 *)(arg0 + 1456);
     loc_8.z = *(f32 *)(arg0 + 1472);
     v0 = (*(f32 *)(arg0 + 1304));
-    lbl_8006D5A4((void *)v8, (u32)&loc_8, (void *)(arg0 + 124), v0);
+    lbl_8006D5A4((void *)v8, &loc_8, (void *)(arg0 + 124), v0);
     v0 = (*(f32 *)(arg0 + 1304));
     v8 = (arg0 + 1312);
     fn_80008DB4((void *)v8, v0, (void *)(arg0 + 1428), (void *)(arg0 + 236));
