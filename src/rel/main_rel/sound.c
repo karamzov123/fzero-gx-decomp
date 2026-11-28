@@ -4577,7 +4577,6 @@ static void fn_1_A3654_fzgx_bss_layout(void) {
 #define ABS(v) __abs(v)
 
 /* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 36 disassembly lines (sound/fn_1_A3654.c) */
-#pragma opt_propagation off
 void fn_1_A3654(void *player, u32 id) {
     f32 speed;
     u32 flags;
@@ -4725,7 +4724,6 @@ void fn_1_A3A1C(void) {
         i++;
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_A3A1C */
 
 /* fzgx:begin fn_1_A3BD8 */

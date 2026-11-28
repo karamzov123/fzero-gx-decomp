@@ -661,12 +661,14 @@ def resolve(p: Project, tu_source: str, apply: bool = True,
             if type_definition_span(ob.body, t):
                 break   # this block defines its own
             ob.body = re.sub(r'\b' + re.escape(t) + r'\b', repl, ob.body)
-    prologue_typedefs = set(re.findall(r'\}\s*([A-Za-z_]\w*)\s*;', tf.prologue, re.M)) | set(re.findall(r'^(?:typedef\s+)?struct\s+([A-Za-z_]\w*)\s*\{', tf.prologue, re.M))
+    prologue_typedefs = set(re.findall(r'^\}\s*([A-Za-z_]\w*)\s*;', tf.prologue, re.M)) | set(re.findall(r'^(?:typedef\s+)?struct\s+([A-Za-z_]\w*)\s*\{', tf.prologue, re.M))
     for b in tf.blocks:
-        for t in sorted((set(re.findall(r'\}\s*([A-Za-z_]\w*)\s*;', b.body, re.M)) | set(re.findall(r'^(?:typedef\s+)?struct\s+([A-Za-z_]\w*)\s*\{', b.body, re.M))) & (set(header_typedefs) | prologue_typedefs)):
+        for t in sorted((set(re.findall(r'^\}\s*([A-Za-z_]\w*)\s*;', b.body, re.M)) | set(re.findall(r'^(?:typedef\s+)?struct\s+([A-Za-z_]\w*)\s*\{', b.body, re.M))) & (set(header_typedefs) | prologue_typedefs)):
             span = type_definition_span(b.body, t)
+            if not span:
+                continue
             pspan = type_definition_span(tf.prologue, t)
-            if span and pspan and re.sub(r'\s+', ' ', b.body[span[0]:span[1]]).strip() == re.sub(r'\s+', ' ', tf.prologue[pspan[0]:pspan[1]]).strip():
+            if pspan and re.sub(r'\s+', ' ', b.body[span[0]:span[1]]).strip() == re.sub(r'\s+', ' ', tf.prologue[pspan[0]:pspan[1]]).strip():
                 b.body = b.body[:span[0]] + b.body[span[1]:]
                 report.setdefault('dropped_typedefs', []).append((b.name, t))
             else:
@@ -681,7 +683,7 @@ def resolve(p: Project, tu_source: str, apply: bool = True,
     for b in tf.blocks:
         one_line = set(re.findall(r'^typedef\s+[^;{}]*?\(\s*\*\s*([A-Za-z_]\w*)\s*\)\s*\([^;]*\)\s*;', b.body, re.M))
         one_line |= {m for m in re.findall(r'^typedef\s+(?!struct\b|union\b|enum\b)[^;{}()\[]*?\b([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*;', b.body, re.M)}
-        for t in set(re.findall(r'\}\s*([A-Za-z_]\w*)\s*;', b.body, re.M)) | set(re.findall(r'^(?:typedef\s+)?(?:struct|union)\s+([A-Za-z_]\w*)\s*\{', b.body, re.M)) | one_line:
+        for t in set(re.findall(r'^\}\s*([A-Za-z_]\w*)\s*;', b.body, re.M)) | set(re.findall(r'^(?:typedef\s+)?(?:struct|union)\s+([A-Za-z_]\w*)\s*\{', b.body, re.M)) | one_line:
             span = type_definition_span(b.body, t)
             if span:
                 defs_by_type.setdefault(t, []).append((b.name, re.sub(r'\s+', ' ', b.body[span[0]:span[1]]).strip()))

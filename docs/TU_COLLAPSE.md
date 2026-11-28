@@ -859,3 +859,12 @@ Verified across `GFZP01`, `GFZJ01`, `GFZE01` (`16 files OK`), and `fzgx lint` (0
 
 - Second-pass greedy merges: `rel/main_rel/sel_static_disp_c.c` 42 -> 40 (-2), `rel/main_rel/sound.c` 26 -> 25 (-1).
 - R5 `addr_to_int` cleanup (-51): removed 26 redundant `(u32)&fn_*` casts across 7 REL files (and fixed 4 misdeclared `extern s32 fn_*;` function symbols in `option/_prolog.c` and `title/operation.c` to `extern void fn_*(void);`), plus 25 deref-load `v = (u32)&sym; v = *(u32 *)v;` collapses across `customize/_prolog.c` (-10), `memcard.c` (-10), `profile.c` (-4), and `sel_static_disp_c.c` (-1).
+
+### `tutruth` nested-struct-member fix + `movie_module` collapses (2026-11-28)
+
+Fixed a bug in `tools/fzgx/tutruth.py` where `\}\s*(\w+)\s*;` matched nested struct/union field names (e.g., `fields` / `view_video_frames` inside `SfdHandle_u0`) as top-level typedefs and renamed member accesses to `fn_..._fields`. Verified across `GFZP01`, `GFZJ01`, `GFZE01` (`16 files OK`), and `fzgx lint` (0 findings) — `code_units` 1144 -> 1142 (`movie_module` 163 -> 161), `noprologue` 818 -> 808, `pragma_setters` 612 -> 611:
+
+- `rel/movie_module/sfd_buf.c`: 3 -> 2 units (`noprologue` 3 -> 0)
+- `rel/movie_module/sfd_ply.c`: 6 -> 5 units (`noprologue` 4 -> 2)
+- `rel/movie_module/mpv_hdec.c`: `noprologue` 9 -> 4
+- `rel/main_rel/sound.c`: pruned 1 redundant `#pragma opt_propagation` setter via `pragma_prune.py`
