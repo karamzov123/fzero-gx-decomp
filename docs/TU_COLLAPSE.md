@@ -833,3 +833,13 @@ Verified across `GFZP01`, `GFZJ01`, `GFZE01` (`16 files OK`), and `fzgx lint` (0
 - `rel/movie_module/mwsfdcre.c`: 6 -> 5 units (`tutruth` + 2->1 merge)
 - Additional `tutruth` `noprologue` retirements in `screen_effect.c`, `screen_effect_b.c`, `phys.c`, `mpv_hdec.c`, `sfd_adxt.c`.
 - R5 `addr_to_int` cleanup (-16): eliminated all 14 `addr_to_int` casts in `rel/main_rel/live_camera.c` (14 -> 0) and 2 in `rel/option/_prolog.c` (`fn_1_B9DE8`/`fn_1_C0510`).
+
+### `tutruth`/`relmerge` fixes + 34-unit collapse in `bg_cas_c`, `bg_cas_d`, `sel_static_disp_c` (2026-11-28)
+
+Two tooling fixes unlocked 34 more REL code-unit collapses (`code_units` 1190 -> 1156, `main_rel` 502 -> 468, `pool_remapped_units` 568 -> 564, `noprologue` 809 -> 768), verified across `GFZP01`, `GFZJ01`, `GFZE01` (`16 files OK`), and `fzgx lint` (0 findings):
+
+- `tools/fzgx/tutruth.py`: `prologue_storage()` now converts non-`extern` prologue data definitions owned by another split unit (e.g., `lbl_1_bss_84428`, `lbl_1_data_3EED0`, `lbl_1_data_3EF30` owned by `bg_cas/fn_1_FA6C0.c`) into `extern` declarations instead of leaving them in the shared prologue.
+- `tools/consolidate/relmerge.py`: `regional()` now skips fragments whose symbols are already retained in `*_regional.c`, enabling multi-pass merges without duplicate-definition errors.
+- `rel/main_rel/bg_cas_c.c`: 23 -> 6 units (`tutruth` `noprologue` 23 -> 3 + 4->1, 7->1, 9->1 merges)
+- `rel/main_rel/bg_cas_d.c`: 16 -> 3 units (`tutruth` `noprologue` 32 -> 0 + 8 pair merges + middle 6->1 merge)
+- `rel/main_rel/sel_static_disp_c.c`: 46 -> 42 units (`tutruth` `noprologue` 75 -> 59 + four 2->1 merges)

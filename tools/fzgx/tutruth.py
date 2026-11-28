@@ -547,9 +547,10 @@ def prologue_storage(p: Project, module: str, tf: tufile.TuFile, units: dict) ->
         sym = objects.get(d['name'])
         unit = p.unit_of(sym) if sym and sym.kind == 'object' else None
         owner = owners.get(unit) if unit else None
-        if owner is None:
+        if owner is not None:
+            storage[owner] = storage.get(owner, '') + tf.prologue[a:start] + '\n'
+        elif unit is None:
             continue
-        storage[owner] = storage.get(owner, '') + tf.prologue[a:start] + '\n'
         ext_decl = 'extern ' + tf.prologue[a:d.end('head')] + ';'
         storage_decls[d['name']] = ext_decl
         edits.append((a, start, ext_decl))

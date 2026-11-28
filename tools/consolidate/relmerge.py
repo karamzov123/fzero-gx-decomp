@@ -213,8 +213,12 @@ def regional(tu, own, keep):
     if rpath.exists():
         ertf = tufile.parse(rpath.read_text())
         existing = {b.name for b in ertf.blocks}
-        if existing & set(names):
-            sys.exit(f'{rtu} already defines {sorted(existing & set(names))}')
+        frags = [f for f in frags if not (set(f['symbols']) <= existing)]
+        new_blocks = [b for b in new_blocks if b.name not in existing]
+        if not frags:
+            return ['GFZE01'], [], ''
+        if any(existing & set(f['symbols']) for f in frags):
+            sys.exit(f'{rtu} partially defines {sorted(existing & set(names))}')
         if ertf.prologue.strip() != new_pro.strip():
             # Keep each newly appended unit self-contained against its HEAD prologue
             for u in frags:
