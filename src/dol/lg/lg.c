@@ -208,7 +208,7 @@ typedef struct LGFFData {
     s32 unk_11F4;
 } LGFFData;
 
-extern Fn8006B048Entry lbl_80199670[4];
+Fn8006B048Entry lbl_80199670[4];
 /* volatile: retail reloads the cursor after storing it. */
 /* WARNING: compiler-diff device, not original code: volatile cursor (retail reloads it after the store); non-volatile 2254 dump lines (fn_8006BC84 loop shortens by one instruction and everything after shifts). Could be real shared state; no evidence either way */
 /* volatile: retail reads generation after the cursor stores. */
@@ -228,11 +228,11 @@ extern u32 lbl_801A7390;
 /* retail reloads the scale on every iteration */
 /* WARNING: compiler-diff device, not original code: volatile scale so the loop reloads it each iteration; plain const f32 10 diff lines (load hoisted) */
 extern volatile const f32 lbl_801A7394; // fzgx-allow: S2 retail reloads the scale on every iteration
-extern u8 lbl_8019DF90[132];
-extern s16 lbl_8019E014[64];
-extern s16 lbl_8019E094[64];
+u8 lbl_8019DF90[132];
+s16 lbl_8019E014[64];
+s16 lbl_8019E094[64];
 extern f32 lbl_801327F8[];
-extern s32 lbl_8019E114[];
+s32 lbl_8019E114[11];
 
 extern void fn_800137C4(s32, void *);
 extern s32 fn_80013428(s32, void *);

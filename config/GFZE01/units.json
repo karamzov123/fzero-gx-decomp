@@ -6678,8 +6678,6 @@
       "off"
     ],
     "pool": {
-      "...bss.0": "__OSErrorTable",
-      "__OSErrorTable": "__OSErrorTable",
       "__OSFpscrEnableBits": "lbl_801A6430",
       "@73": "@76"
     },
@@ -9818,19 +9816,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/RunQueueBits.c",
-    "symbols": [
-      "RunQueueBits",
-      "RunQueueHint"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/SamplingRate.c",
     "symbols": [
       "SamplingRate",
@@ -9969,44 +9954,6 @@
     "source": "dol/data/__OSArenaLo.c",
     "symbols": [
       "__OSArenaLo"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/__OSErrorTable.c",
-    "symbols": [
-      "__OSErrorTable"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/__peReg.c",
-    "symbols": [
-      "__peReg",
-      "__memReg"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/__piReg.c",
-    "symbols": [
-      "__piReg",
-      "__cpReg"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -11980,33 +11927,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_80199670.c",
-    "symbols": [
-      "lbl_80199670"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_8019DF90.c",
-    "symbols": [
-      "lbl_8019DF90",
-      "lbl_8019E014",
-      "lbl_8019E094",
-      "lbl_8019E114"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/lbl_8019E140.c",
     "symbols": [
       "lbl_8019E140"
@@ -12557,31 +12477,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_801A6B00.c",
-    "symbols": [
-      "lbl_801A6B00",
-      "lbl_801A6B04"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A6B08.c",
-    "symbols": [
-      "lbl_801A6B08"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/lbl_801A6B30.c",
     "symbols": [
       "lbl_801A6B30"
@@ -12597,45 +12492,6 @@
     "source": "dol/data/lbl_801A6BA0.c",
     "symbols": [
       "lbl_801A6BA0"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A6BA8.c",
-    "symbols": [
-      "lbl_801A6BA8",
-      "lbl_801A6BAC"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A6BB0.c",
-    "symbols": [
-      "lbl_801A6BB0",
-      "lbl_801A6BB4"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A6BB8.c",
-    "symbols": [
-      "lbl_801A6BB8",
-      "lbl_801A6BBC"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -17331,10 +17187,6 @@
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
     "pool": {
-      "peCount$12": "lbl_801A6BD8",
-      "time$13": "lbl_801A6BE0",
-      "calledOnce$14": "lbl_801A6BE8",
-      "resetFuncRegistered$43": "resetFuncRegistered$63",
       "@118": "lbl_801A705C",
       "@119": "lbl_801A7060",
       "@120": "lbl_801A7064",
@@ -75589,6 +75441,32 @@
     "symbols": [
       "__DBInterface",
       "DBVerbose"
+    ],
+    "status": "matching",
+    "matching_for": ["GFZE01"],
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "main",
+    "source": "dol/data/__peReg.c",
+    "symbols": [
+      "__peReg",
+      "__memReg"
+    ],
+    "status": "matching",
+    "matching_for": ["GFZE01"],
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "main",
+    "source": "dol/data/__piReg.c",
+    "symbols": [
+      "__piReg",
+      "__cpReg"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],

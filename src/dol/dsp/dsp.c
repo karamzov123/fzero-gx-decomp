@@ -85,13 +85,12 @@ void OSRegisterVersion(const char *version);
 volatile u16
     __DSPRegs[32] : FZGX_ADDR___DSPRegs; // fzgx-allow: S2 SDK asynchronous state
 
-extern DSPTaskInfo *lbl_801A6BB0;
-
-extern DSPTaskInfo *lbl_801A6BB4;
-
-extern DSPTaskInfo *lbl_801A6BB8;
-
-extern DSPTaskInfo *lbl_801A6BBC;
+DSPTaskInfo *lbl_801A6BBC;
+DSPTaskInfo *lbl_801A6BB8;
+DSPTaskInfo *lbl_801A6BB4;
+DSPTaskInfo *lbl_801A6BB0;
+DSPTaskInfo *lbl_801A6BAC;
+u32 lbl_801A6BA8;
 
 void fn_80028F50(const char *fmt, ...);
 
@@ -125,8 +124,6 @@ void DSPInit(void) {
 
 extern void __DSP_insert_task(DSPTaskInfo *);
 extern void __DSP_boot_task(DSPTaskInfo *);
-extern u32 lbl_801A6BA8;
-extern DSPTaskInfo *lbl_801A6BAC;
 
 u32 fn_80028DD0(void) {
     return lbl_801A6BA0;

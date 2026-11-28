@@ -275,6 +275,7 @@ dol/adx/adx_tsvr.c:
 
 dol/lg/lg.c:
 	.text       start:0x8006AA20 end:0x8006CCC8 align:4
+	.bss        start:0x80199670 end:0x8019E140 align:4
 	.sbss       start:0x801A6C88 end:0x801A6CA0 align:4
 
 dol/render/render_util.c:
@@ -317,6 +318,7 @@ dol/axart/axart3d.c:
 
 dol/dsp/dsp.c:
 	.text       start:0x80028CC0 end:0x80028F50 align:4
+	.sbss       start:0x801A6BA8 end:0x801A6BC0 align:4
 
 dol/card/CARDBlock.c:
 	.text       start:0x8002C0C0 end:0x8002C4C4 align:4
@@ -480,8 +482,9 @@ dol/runtime/string.c:
 
 dol/OSError.c:
 	.text       start:0x8000C41C end:0x8000CAC8 align:4
-	.sdata      start:0x801A6430 end:0x801A6438 align:8
 	.data       start:0x80122C30 end:0x80122F50 align:8
+	.bss        start:0x8015BF50 end:0x8015BF94 align:4
+	.sdata      start:0x801A6430 end:0x801A6438 align:8
 
 dol/__mem.c:
 	.init       start:0x80003458 end:0x80003590 align:4
@@ -774,7 +777,7 @@ dol/adx/adx_fs.c:
 
 dol/os/OSThread.c:
 	.text       start:0x80010144 end:0x8001140C align:4
-	.sbss       start:0x801A6800 end:0x801A6808 align:4
+	.sbss       start:0x801A67F8 end:0x801A6808 align:4
 
 dol/adx/adx_tlk.c:
 	.text       start:0x8004B7F4 end:0x8004D220 align:4
@@ -878,6 +881,7 @@ dol/fstload.c:
 
 dol/fn_8002123C.c:
 	.text       start:0x8002123C end:0x800218EC align:4
+	.sbss       start:0x801A6B00 end:0x801A6B10 align:4
 
 dol/CARDGetSerialNo.c:
 	.text       start:0x80030690 end:0x800307CC align:4
@@ -1031,9 +1035,6 @@ dol/gx/GXDisplayList.c:
 
 dol/data/lbl_8015B920.c:
 	.bss        start:0x8015B920 end:0x8015BE40 align:8
-
-dol/data/__OSErrorTable.c:
-	.bss        start:0x8015BF50 end:0x8015BF94 align:8
 
 dol/data/lbl_8015BFA0.c:
 	.bss        start:0x8015BFA0 end:0x8015BFC0 align:32
@@ -1506,12 +1507,6 @@ dol/data/lbl_80192BD0.c:
 
 dol/data/lbl_80192D68.c:
 	.bss        start:0x80192D68 end:0x801932A8 align:8
-
-dol/data/lbl_80199670.c:
-	.bss        start:0x80199670 end:0x8019DF90 align:8
-
-dol/data/lbl_8019DF90.c:
-	.bss        start:0x8019DF90 end:0x8019E140 align:8
 
 dol/data/lbl_8019E140.c:
 	.bss        start:0x8019E140 end:0x8019E150 align:8
@@ -2504,26 +2499,11 @@ dol/data/lbl_801A6A20.c:
 dol/data/lbl_801A6AF8.c:
 	.sbss       start:0x801A6AF8 end:0x801A6B00 align:8
 
-dol/data/lbl_801A6B00.c:
-	.sbss       start:0x801A6B00 end:0x801A6B08 align:32
-
-dol/data/lbl_801A6B08.c:
-	.sbss       start:0x801A6B08 end:0x801A6B10 align:8
-
 dol/data/lbl_801A6B30.c:
 	.sbss       start:0x801A6B30 end:0x801A6B38 align:16
 
 dol/data/lbl_801A6BA0.c:
 	.sbss       start:0x801A6BA0 end:0x801A6BA8 align:32
-
-dol/data/lbl_801A6BA8.c:
-	.sbss       start:0x801A6BA8 end:0x801A6BB0 align:8
-
-dol/data/lbl_801A6BB0.c:
-	.sbss       start:0x801A6BB0 end:0x801A6BB8 align:16
-
-dol/data/lbl_801A6BB8.c:
-	.sbss       start:0x801A6BB8 end:0x801A6BC0 align:8
 
 dol/data/__piReg.c:
 	.sbss       start:0x801A6BC8 end:0x801A6BD0 align:8
@@ -2560,9 +2540,6 @@ dol/data/lbl_801A67D8.c:
 
 dol/data/lbl_801A67F0.c:
 	.sbss       start:0x801A67F0 end:0x801A67F8 align:16
-
-dol/data/RunQueueBits.c:
-	.sbss       start:0x801A67F8 end:0x801A6800 align:8
 
 dol/data/__OSArenaLo.c:
 	.sdata      start:0x801A6428 end:0x801A6430 align:8
