@@ -389,8 +389,8 @@ void _prolog(void) {
     fzgx_obj_lbl_3_bss_20850 = fn_1_45D0((*(u32 (*)[])&lbl_801A6410)[0], 0x9BC, lbl_3_data_11DC__fzgx_offset_0, 0x3BB);
     fn_1_3CF0(fzgx_obj_lbl_3_bss_2084C, 0x20);
     fn_1_3CF0(fzgx_obj_lbl_3_bss_20850, 0x20);
-    (*(PrologFlags970 *)&lbl_1_bss_970).unk_0 = 0;
-    (*(PrologFlags970 *)&lbl_1_bss_970).unk_4 = 0;
+    ((PrologFlags970 *)&lbl_1_bss_970)->unk_0 = 0;
+    ((PrologFlags970 *)&lbl_1_bss_970)->unk_4 = 0;
     fn_1_435C(fzgx_obj_lbl_3_bss_2084C);
     fn_1_435C(fzgx_obj_lbl_3_bss_20850);
     fn_1_3F8C(lbl_3_data_11DC__fzgx_offset_C, fn_1_545B8, 0, 0xE);
@@ -434,7 +434,7 @@ void _prolog(void) {
     fzgx_obj_lbl_3_bss_F0.unk_6 = 0;
     fzgx_obj_lbl_3_bss_F0.unk_8 = 0;
     fzgx_obj_lbl_3_bss_F0.unk_A = lbl_801A66B4;
-    count = (*(PrologRecords *)&lbl_1_bss_7F0C0).unk_48F8;
+    count = ((PrologRecords *)&lbl_1_bss_7F0C0)->unk_48F8;
     lbl_3_bss_24370__fzgx_offset_0 = (count > 99999) ? 99999 : count;
     fn_1_465D0(lbl_3_data_1134__fzgx_offset_30, 2);
     fn_1_465D0(lbl_3_data_1134__fzgx_offset_4C, 2);

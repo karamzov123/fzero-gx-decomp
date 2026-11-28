@@ -3147,7 +3147,7 @@ void fn_1_C4ABC(Machine *car) {
         }
         if (ai->start_delay != 0) {
             ai->throttle = 0.0f;
-            if ((*((GameState *)&lbl_1_bss_3C30)).unk_0 & 0x4000) {
+            if (((GameState *)&lbl_1_bss_3C30)->unk_0 & 0x4000) {
                 ai->start_delay--;
             }
         } else {
@@ -3688,7 +3688,7 @@ void fn_1_C4ABC(Machine *car) {
             }
         }
         if (none) {
-            if (prog->unk_118 == (*((GameState *)&lbl_1_bss_3C30)).unk_4 - 1 && cpu_level.unk_0 > 1 && cpu_level.unk_0 < 5) {
+            if (prog->unk_118 == ((GameState *)&lbl_1_bss_3C30)->unk_4 - 1 && cpu_level.unk_0 > 1 && cpu_level.unk_0 < 5) {
                 tmp = *((Course *)lbl_1_bss_3BE0)->unk_90 - prog->unk_100;
             } else if (!first) {
                 tmp = *((Course *)lbl_1_bss_3BE0)->unk_90 + first_start - prog->unk_100;

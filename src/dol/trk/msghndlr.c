@@ -20,7 +20,7 @@ typedef struct TRKReplyBuffer {
 
 extern s32 fn_8008B484(void);
 extern void *memset(void *, int, u32);
-extern s32 fn_8008D398(u32, u32);
+extern s32 fn_8008D398(void *, u32);
 extern s32 fn_80089144(TRKBuffer *, u32);
 extern u32 fn_80089174(TRKBuffer *, u32);
 extern s32 fn_80088B00(TRKBuffer *);
@@ -63,7 +63,7 @@ DSError fn_8008983C(TRKBuffer *message) {
     reply.flag = 0x80;
     reply.length = sizeof(reply);
     reply.status = 0;
-    fn_8008D398((u32)&reply, sizeof(reply));
+    fn_8008D398(&reply, sizeof(reply));
     return 0;
 }
 
@@ -94,7 +94,7 @@ s32 fn_800898E4(void) {
     buffer.flag = 0x80;
     buffer.length = 0x40;
     buffer.status = type;
-    fn_8008D398((u32)&buffer, 0x40);
+    fn_8008D398(&buffer, 0x40);
     return 0;
 }
 
@@ -122,7 +122,7 @@ s32 fn_8008998C(TRKBuffer *arg0) {
             loc_108.a[4] = 128;
             *(u32 *)&loc_108 = 64;
             loc_108.a[8] = 17;
-            fn_8008D398((u32)&loc_108, 64);
+            fn_8008D398(&loc_108, 64);
             return 0;
         }
         break;
@@ -134,7 +134,7 @@ s32 fn_8008998C(TRKBuffer *arg0) {
             loc_C8.a[4] = 128;
             *(u32 *)&loc_C8 = 64;
             loc_C8.a[8] = 17;
-            fn_8008D398((u32)&loc_C8, 64);
+            fn_8008D398(&loc_C8, 64);
             return 0;
         }
         break;
@@ -143,7 +143,7 @@ s32 fn_8008998C(TRKBuffer *arg0) {
         loc_88.a[4] = 128;
         *(u32 *)&loc_88 = 64;
         loc_88.a[8] = 18;
-        fn_8008D398((u32)&loc_88, 64);
+        fn_8008D398(&loc_88, 64);
         return 0;
     }
     if (!TRKTargetStopped()) {
@@ -151,14 +151,14 @@ s32 fn_8008998C(TRKBuffer *arg0) {
         loc_48.a[4] = 128;
         *(u32 *)&loc_48 = 64;
         loc_48.a[8] = 22;
-        fn_8008D398((u32)&loc_48, 64);
+        fn_8008D398(&loc_48, 64);
         return 0;
     }
     memset(&loc_8, 0, 64);
     loc_8.a[4] = 128;
     *(u32 *)&loc_8 = 64;
     loc_8.a[8] = 0;
-    fn_8008D398((u32)&loc_8, 64);
+    fn_8008D398(&loc_8, 64);
     v5 = 0;
     switch (v0) {
     case 0:
@@ -183,7 +183,7 @@ s32 fn_80089BAC(void) {
         buffer0.flag = 0x80;
         buffer0.length = 0x40;
         buffer0.status = 0x16;
-        fn_8008D398((u32)&buffer0, 0x40);
+        fn_8008D398(&buffer0, 0x40);
         return 0;
     }
 
@@ -191,7 +191,7 @@ s32 fn_80089BAC(void) {
     buffer1.flag = 0x80;
     buffer1.length = 0x40;
     buffer1.status = 0;
-    fn_8008D398((u32)&buffer1, 0x40);
+    fn_8008D398(&buffer1, 0x40);
     return TRKTargetContinue();
 }
 
@@ -217,7 +217,7 @@ s32 fn_80089C5C(TRKBuffer *arg0) {
         buf0.flag = 0x80;
         buf0.length = 0x40;
         buf0.status = 0x14;
-        fn_8008D398((u32)&buf0, 0x40);
+        fn_8008D398(&buf0, 0x40);
         return 0;
     }
 
@@ -283,7 +283,7 @@ s32 fn_80089C5C(TRKBuffer *arg0) {
         buf2.flag = 0x80;
         buf2.length = 0x40;
         buf2.status = result;
-        fn_8008D398((u32)&buf2, 0x40);
+        fn_8008D398(&buf2, 0x40);
         return 0;
     }
 
@@ -308,7 +308,7 @@ s32 fn_80089EEC(TRKBuffer *arg0) {
         loc_4C.flag = 128;
         loc_4C.length = 64;
         loc_4C.status = 20;
-        fn_8008D398((u32)&loc_4C, 64);
+        fn_8008D398(&loc_4C, 64);
         return 0;
     }
     loc_8C.flag = 128;
@@ -344,7 +344,7 @@ s32 fn_80089EEC(TRKBuffer *arg0) {
         loc_C.flag = 128;
         loc_C.length = 64;
         loc_C.status = v10;
-        fn_8008D398((u32)&loc_C, 64);
+        fn_8008D398(&loc_C, 64);
         return 0;
     }
     MWTRACE(1, (p_lbl_80095890 + 96));
@@ -375,7 +375,7 @@ s32 fn_8008A1CC(TRKBuffer *arg0) {
         respA.flag = 0x80;
         respA.length = 0x40;
         respA.status = 0x12;
-        fn_8008D398((u32)&respA, 0x40);
+        fn_8008D398(&respA, 0x40);
         return 0;
     }
     out = v1;
@@ -403,7 +403,7 @@ s32 fn_8008A1CC(TRKBuffer *arg0) {
         respC.flag = 0x80;
         respC.length = 0x40;
         respC.status = err;
-        fn_8008D398((u32)&respC, 0x40);
+        fn_8008D398(&respC, 0x40);
         return 0;
     }
     MWTRACE(1, ((u32)p_lbl_80095890) + 0x60);
@@ -441,7 +441,7 @@ s32 fn_8008A3C0(TRKBuffer *arg0) {
         bufA.flag = 0x80;
         bufA.length = 0x40;
         bufA.status = 0x12;
-        fn_8008D398((u32)&bufA, 0x40);
+        fn_8008D398(&bufA, 0x40);
         return 0;
     }
 
@@ -483,7 +483,7 @@ s32 fn_8008A3C0(TRKBuffer *arg0) {
         bufC.flag = 0x80;
         bufC.length = 0x40;
         bufC.status = code;
-        fn_8008D398((u32)&bufC, 0x40);
+        fn_8008D398(&bufC, 0x40);
         return 0;
     }
 

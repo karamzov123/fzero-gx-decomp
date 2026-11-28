@@ -2001,7 +2001,7 @@ void fn_1_12BF7C(void *arg, s16 count, u32 a, u32 b) {
     u8 *p;
     s16 i;
 
-    if (((*(GlobalState *)&lbl_1_bss_8B3A0).unk94 & 0x80000000) == 0) {
+    if ((((GlobalState *)&lbl_1_bss_8B3A0)->unk94 & 0x80000000) == 0) {
         p = arg;
         i = 0;
         while (i < count) {

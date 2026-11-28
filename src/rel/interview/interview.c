@@ -2795,7 +2795,7 @@ extern void fn_17_802C(void);
 void fn_17_3160(void) {
     fn_17_3160_Rig *sub;
     camera_get_state_object();
-    if (!(((*(fn_17_3160_Pad *)&lbl_1_bss_D58).unk_2 >> 9) & 1) && (fzgx_obj_lbl_17_bss_58 & 2147483648U) != 0) {
+    if (!((((fn_17_3160_Pad *)&lbl_1_bss_D58)->unk_2 >> 9) & 1) && (fzgx_obj_lbl_17_bss_58 & 2147483648U) != 0) {
         fn_17_58E0();
     }
     switch (lbl_17_bss_FA__fzgx_offset_3E) {
@@ -3178,7 +3178,7 @@ void fn_17_38C4(void) {
     s16 i;
     u8 *base;
 
-    if (!(*(fn_17_38C4_InterviewState *)&lbl_17_bss_170).initialized)
+    if (!((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->initialized)
         return;
 
     base = *(u8 **)(lbl_1_data_2A7E0 + 0x3c);
@@ -3193,29 +3193,29 @@ void fn_17_38C4(void) {
         if (object != 0) {
             lbl_8006D758();
             lbl_8006E0A4((u8 *)&(*(fn_17_38C4_InterviewState *)&lbl_17_bss_170) + 8);
-            lbl_8006E14C((*(fn_17_38C4_InterviewState *)&lbl_17_bss_170).value_14);
-            fn_1_55FC4((*(fn_17_38C4_InterviewState *)&lbl_17_bss_170).value_14);
+            lbl_8006E14C(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->value_14);
+            fn_1_55FC4(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->value_14);
 
             switch (i) {
             case 2:
-                mathutil_mtxA_rotate_y((*(fn_17_38C4_InterviewState *)&lbl_17_bss_170).angle_1e);
+                mathutil_mtxA_rotate_y(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->angle_1e);
                 break;
             case 3:
-                mathutil_mtxA_rotate_y((*(fn_17_38C4_InterviewState *)&lbl_17_bss_170).angle_20);
-                mathutil_mtxA_rotate_z((*(fn_17_38C4_InterviewState *)&lbl_17_bss_170).angle_22);
+                mathutil_mtxA_rotate_y(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->angle_20);
+                mathutil_mtxA_rotate_z(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->angle_22);
                 break;
             case 4:
-                mathutil_mtxA_rotate_y((*(fn_17_38C4_InterviewState *)&lbl_17_bss_170).angle_24);
-                mathutil_mtxA_rotate_z((*(fn_17_38C4_InterviewState *)&lbl_17_bss_170).angle_26);
+                mathutil_mtxA_rotate_y(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->angle_24);
+                mathutil_mtxA_rotate_z(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->angle_26);
                 break;
             case 0:
             case 1:
-                mathutil_mtxA_rotate_y((*(fn_17_38C4_InterviewState *)&lbl_17_bss_170).angle_1c);
+                mathutil_mtxA_rotate_y(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->angle_1c);
                 break;
             }
 
             fn_80072558();
-            fn_1_55FF0((*(fn_17_38C4_InterviewState *)&lbl_17_bss_170).value_18);
+            fn_1_55FF0(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->value_18);
             fn_1_556B8(object);
         }
         i++;

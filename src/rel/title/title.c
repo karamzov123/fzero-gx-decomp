@@ -10005,33 +10005,33 @@ void fn_8_5B44(void) {
     f32 one;
 
     data = (const char *)&lbl_8_data_0;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_0 = lbl_801A66B4;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_0 = lbl_801A66B4;
     one = lbl_8_rodata_8;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_1 = 1;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_2 = 0;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_3 = 0;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_4 = 0x280;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_6 = 0x150;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_8 = 0;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_A = 0;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_C = one;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_10 = one;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_14 = 7;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_16 = 0;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_17 = -1;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_18 = -1;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_1C = 0;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_1 = 1;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_2 = 0;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_3 = 0;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_4 = 0x280;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_6 = 0x150;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_8 = 0;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_A = 0;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_C = one;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_10 = one;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_14 = 7;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_16 = 0;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_17 = -1;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_18 = -1;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_1C = 0;
 
-    if ((*(TitleDisplayState *)&lbl_1_bss_58).unk_15 == 2) {
+    if (((TitleDisplayState *)&lbl_1_bss_58)->unk_15 == 2) {
         strcpy(lbl_1_bss_198, data + 0x7e2c);
     } else {
         strcpy(lbl_1_bss_198, data + 0x7e3c);
     }
     strcpy(lbl_1_bss_198 + 0x40, data + 0x7e4c);
 
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_14 = 4;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_16 = 1;
-    (*(TitleDisplayState *)&lbl_1_bss_58).unk_17 = 0;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_14 = 4;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_16 = 1;
+    ((TitleDisplayState *)&lbl_1_bss_58)->unk_17 = 0;
     lbl_1_bss_968 = 8;
 }
 /* fzgx:end fn_8_5B44 */

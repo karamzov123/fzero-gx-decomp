@@ -1623,7 +1623,7 @@ int fn_12_2CC24(fn_12_2CC24_MovieModuleState *state) {
 
 
 int SFD_IsSvrWait(void) {
-    SfdHandle **handles = (*((SfdLibraryWork *)&lbl_12_bss_7C64)).handles;
+    SfdHandle **handles = ((SfdLibraryWork *)&lbl_12_bss_7C64)->handles;
     int i;
     int waiting;
     SfdHandle *handle;

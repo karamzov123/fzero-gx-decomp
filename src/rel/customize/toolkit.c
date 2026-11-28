@@ -473,8 +473,8 @@ typedef void (*EditorHandler)(EditorObj *);
 
 
 /* pressed / repeat button words of the current pad slot (0x14-byte rows) */
-#define PAD_PRESS() ((&lbl_1_bss_9F8[0].unk_10)[(*((EditorState *)&lbl_3_bss_A2438)).unk_0 * 10])
-#define PAD_REPEAT() (lbl_1_bss_9F8[(*((EditorState *)&lbl_3_bss_A2438)).unk_0].unk_12)
+#define PAD_PRESS() ((&lbl_1_bss_9F8[0].unk_10)[((EditorState *)&lbl_3_bss_A2438)->unk_0 * 10])
+#define PAD_REPEAT() (lbl_1_bss_9F8[((EditorState *)&lbl_3_bss_A2438)->unk_0].unk_12)
 #define BIT(word, n) (((word) >> (n)) & 1)
 
 /* entry is within [lo, hi] (unsigned byte range test) */
@@ -493,7 +493,7 @@ void fn_3_18614(void) {
     obj = (EditorObj *)fn_3_14074();
     mode = fn_3_19C94();
     obj->unk_1C = mode;
-    if ((*((EditorState *)&lbl_3_bss_A2438)).unk_4 & 0x20000000) {
+    if (((EditorState *)&lbl_3_bss_A2438)->unk_4 & 0x20000000) {
         return;
     }
     switch (mode) {
@@ -511,13 +511,13 @@ void fn_3_18614(void) {
     }
 
     trig = &lbl_1_bss_9F8[0].unk_8;
-    buttons = trig[(*((EditorState *)&lbl_3_bss_A2438)).unk_0 * 10];
+    buttons = trig[((EditorState *)&lbl_3_bss_A2438)->unk_0 * 10];
     if (BIT(buttons, 8)) {
         fn_1_A2D84(0xA9150400);
-        entry = (((MenuEntry *)&lbl_3_data_3618))[(*((EditorState *)&lbl_3_bss_A2438)).unk_F].unk_0;
-        (*((EditorState *)&lbl_3_bss_A2438)).unk_E = entry;
+        entry = (((MenuEntry *)&lbl_3_data_3618))[((EditorState *)&lbl_3_bss_A2438)->unk_F].unk_0;
+        ((EditorState *)&lbl_3_bss_A2438)->unk_E = entry;
         if (entry == 6) {
-            (((EditorHandler *)&lbl_3_data_3738))[(*((EditorState *)&lbl_3_bss_A2438)).unk_F](obj);
+            (((EditorHandler *)&lbl_3_data_3738))[((EditorState *)&lbl_3_bss_A2438)->unk_F](obj);
             return;
         }
         if (ENTRY_IN(entry, 11, 12) || ENTRY_IN(entry, 14, 17) || entry == 13) {
@@ -533,16 +533,16 @@ void fn_3_18614(void) {
     } else if (BIT(buttons, 9)) {
         fn_1_A2D84(0xA9150500);
         fn_3_19CCC();
-        (*((EditorState *)&lbl_3_bss_A2438)).unk_8 |= 0x40000000;
+        ((EditorState *)&lbl_3_bss_A2438)->unk_8 |= 0x40000000;
         obj->flags |= 0x10000000;
-        (*((EditorState *)&lbl_3_bss_A2438)).unk_10 = 0;
-        (*((EditorState *)&lbl_3_bss_A2438)).unk_E = 0x11;
+        ((EditorState *)&lbl_3_bss_A2438)->unk_10 = 0;
+        ((EditorState *)&lbl_3_bss_A2438)->unk_E = 0x11;
         return;
     }
 
     if ((PAD_PRESS() & 1) || (PAD_REPEAT() & 1)) {
-        if ((*((EditorState *)&lbl_3_bss_A2438)).unk_F % 3 != 0) {
-            (*((EditorState *)&lbl_3_bss_A2438)).unk_F--;
+        if (((EditorState *)&lbl_3_bss_A2438)->unk_F % 3 != 0) {
+            ((EditorState *)&lbl_3_bss_A2438)->unk_F--;
             fn_1_A2D84(0xA9150600);
         }
     }

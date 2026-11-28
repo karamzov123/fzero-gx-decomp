@@ -140,11 +140,11 @@ s32 fn_12_24A88(fn_12_24A88_MovieObject *object, s32 value) {
     }
 
     if (object == 0) {
-        if ((*((MovieGlobal *)&lbl_12_bss_7C64)).callback_data == 0) {
-            (*((MovieGlobal *)&lbl_12_bss_7C64)).callback_data = value;
+        if (((MovieGlobal *)&lbl_12_bss_7C64)->callback_data == 0) {
+            ((MovieGlobal *)&lbl_12_bss_7C64)->callback_data = value;
         }
-        if (value != 0 && (*((MovieGlobal *)&lbl_12_bss_7C64)).callback != 0) {
-            (*((MovieGlobal *)&lbl_12_bss_7C64)).callback((*((MovieGlobal *)&lbl_12_bss_7C64)).callback_context, value);
+        if (value != 0 && ((MovieGlobal *)&lbl_12_bss_7C64)->callback != 0) {
+            ((MovieGlobal *)&lbl_12_bss_7C64)->callback(((MovieGlobal *)&lbl_12_bss_7C64)->callback_context, value);
         }
     } else {
         if (object->callback_data == 0) {

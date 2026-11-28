@@ -6816,32 +6816,32 @@ void fn_8_C038(void) {
 
     shadow = 0;
     glow = 0;
-    c = (*(TitleCamera *)&lbl_1_data_1E5C0).unk_C;
+    c = ((TitleCamera *)&lbl_1_data_1E5C0)->unk_C;
     a = c;
     a *= 0.7f;
     sc = 0.7f;
-    b = (*(TitleCamera *)&lbl_1_data_1E5C0).unk_10 * sc;
+    b = ((TitleCamera *)&lbl_1_data_1E5C0)->unk_10 * sc;
     camera = (*(TitleCamera *)&lbl_1_data_1E5C0);
     camera.unk_C = a - b;
     camera.unk_10 = a + b;
-    camera.unk_14 = (*(TitleCamera *)&lbl_1_data_1E5C0).unk_14;
+    camera.unk_14 = ((TitleCamera *)&lbl_1_data_1E5C0)->unk_14;
     fn_1_F7870(&camera);
-    if (lbl_801A66B4 == 5 && (*(TitleScenes *)&lbl_1_bss_38460).unk_10 == 0) {
+    if (lbl_801A66B4 == 5 && ((TitleScenes *)&lbl_1_bss_38460)->unk_10 == 0) {
         return;
     }
-    if (lbl_801A66B4 != 5 && (*(TitleScenes *)&lbl_1_bss_38460).unk_14 == 0) {
+    if (lbl_801A66B4 != 5 && ((TitleScenes *)&lbl_1_bss_38460)->unk_14 == 0) {
         return;
     }
     if (lbl_801A66B4 == 5) {
-        ring0 = (*(TitleScenes *)&lbl_1_bss_38460).unk_10->models->unk_40;
-        ring1 = (*(TitleScenes *)&lbl_1_bss_38460).unk_10->models->unk_50;
-        logo = (*(TitleScenes *)&lbl_1_bss_38460).unk_10->models->unk_38;
-        band = (*(TitleScenes *)&lbl_1_bss_38460).unk_10->models->unk_48;
+        ring0 = ((TitleScenes *)&lbl_1_bss_38460)->unk_10->models->unk_40;
+        ring1 = ((TitleScenes *)&lbl_1_bss_38460)->unk_10->models->unk_50;
+        logo = ((TitleScenes *)&lbl_1_bss_38460)->unk_10->models->unk_38;
+        band = ((TitleScenes *)&lbl_1_bss_38460)->unk_10->models->unk_48;
     } else {
-        ring0 = (*(TitleScenes *)&lbl_1_bss_38460).unk_14->models->unk_40;
-        ring1 = (*(TitleScenes *)&lbl_1_bss_38460).unk_14->models->unk_50;
-        logo = (*(TitleScenes *)&lbl_1_bss_38460).unk_14->models->unk_38;
-        band = (*(TitleScenes *)&lbl_1_bss_38460).unk_14->models->unk_48;
+        ring0 = ((TitleScenes *)&lbl_1_bss_38460)->unk_14->models->unk_40;
+        ring1 = ((TitleScenes *)&lbl_1_bss_38460)->unk_14->models->unk_50;
+        logo = ((TitleScenes *)&lbl_1_bss_38460)->unk_14->models->unk_38;
+        band = ((TitleScenes *)&lbl_1_bss_38460)->unk_14->models->unk_48;
     }
     GXGetProjectionv(projection);
     C_MTXOrtho(ortho, 0.0f, 448.0f, 0.0f, 640.0f, 0.0f, 100.0f);

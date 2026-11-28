@@ -340,9 +340,9 @@ void fn_1_F2DDC(void) {
     
 
     if ((fzgx_obj_lbl_1_bss_7EFD4 & 1) != 0) {
-        fn_1_46B4(lbl_801A6410, (*(lbl_1_bss_7EFD8_t *)&fzgx_obj_lbl_1_bss_7EFD8).fzgx_u32_48,
+        fn_1_46B4(lbl_801A6410, ((lbl_1_bss_7EFD8_t *)&fzgx_obj_lbl_1_bss_7EFD8)->fzgx_u32_48,
                    lbl_1_data_3E8C8, 0x19d);
-        (*(lbl_1_bss_7EFD8_t *)&fzgx_obj_lbl_1_bss_7EFD8).fzgx_u32_48 = 0;
+        ((lbl_1_bss_7EFD8_t *)&fzgx_obj_lbl_1_bss_7EFD8)->fzgx_u32_48 = 0;
         fzgx_obj_lbl_1_bss_7F01C = 0;
         fzgx_obj_lbl_1_bss_7EFD4 = 0;
     }

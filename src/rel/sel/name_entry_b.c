@@ -333,23 +333,23 @@ typedef struct SelState {
 
 
 u8 fn_10_26434(void) {
-    if (((*(SelState *)&lbl_1_bss_9F8).flags10 & 1) ||
-        ((*(SelState *)&lbl_1_bss_9F8).flags12 & 1)) {
+    if ((((SelState *)&lbl_1_bss_9F8)->flags10 & 1) ||
+        (((SelState *)&lbl_1_bss_9F8)->flags12 & 1)) {
         if (lbl_10_bss_55CE2 == 1) {
             lbl_10_bss_55CE2 = 0;
             fn_1_A2D84((void *)0xA9011300); // fzgx-allow: A2 sound ID
         }
     }
 
-    if (((((*(SelState *)&lbl_1_bss_9F8).flags10 >> 1) & 1)) ||
-        ((((*(SelState *)&lbl_1_bss_9F8).flags12 >> 1) & 1))) {
+    if ((((((SelState *)&lbl_1_bss_9F8)->flags10 >> 1) & 1)) ||
+        (((((SelState *)&lbl_1_bss_9F8)->flags12 >> 1) & 1))) {
         if (lbl_10_bss_55CE2 == 0) {
             lbl_10_bss_55CE2 = 1;
             fn_1_A2D84((void *)0xA9011300); // fzgx-allow: A2 sound ID
         }
     }
 
-    if ((((*(SelState *)&lbl_1_bss_9F8).flags8 >> 8) & 1)) {
+    if (((((SelState *)&lbl_1_bss_9F8)->flags8 >> 8) & 1)) {
         fn_1_A2D84((void *)0xA9011100); // fzgx-allow: A2 sound ID
         if (lbl_10_bss_55CE2 == 0) {
             return 1;
@@ -359,7 +359,7 @@ u8 fn_10_26434(void) {
         }
     }
 
-    if ((((*(SelState *)&lbl_1_bss_9F8).flags8 >> 9) & 1)) {
+    if (((((SelState *)&lbl_1_bss_9F8)->flags8 >> 9) & 1)) {
         fn_1_A2D84((void *)0xA9011000); // fzgx-allow: A2 sound ID
         return 2;
     }

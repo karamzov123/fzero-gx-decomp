@@ -10111,9 +10111,9 @@ void fn_1_662D8(Fn662D8Source *arg0) {
         randvz = effect_random();
         effect.vel.z += (f64)(spread * (randvz - 0.5));
         velocity_factor = t4 / 2500.0f;
-        effect.vel.x += (f32)((*(Fn183D28Vec3 *)&loc_44).x * velocity_factor);
-        effect.vel.y += (f32)((*(Fn183D28Vec3 *)&loc_44).y * velocity_factor);
-        effect.vel.z += (f32)((*(Fn183D28Vec3 *)&loc_44).z * velocity_factor);
+        effect.vel.x += (f32)(((Fn183D28Vec3 *)&loc_44)->x * velocity_factor);
+        effect.vel.y += (f32)(((Fn183D28Vec3 *)&loc_44)->y * velocity_factor);
+        effect.vel.z += (f32)(((Fn183D28Vec3 *)&loc_44)->z * velocity_factor);
         effect.pos.x = px - effect.vel.x;
         effect.pos.y = py - effect.vel.y;
         effect.pos.z = pz - effect.vel.z;
@@ -10183,9 +10183,9 @@ void fn_1_662D8(Fn662D8Source *arg0) {
         loc_20 = loc_8;
         lbl_8006E1B0(&loc_20, &effect.pos);
     }
-    effect.anchor.x = (0.5f * (effect.pos.x + (*(Fn183D28Vec3 *)&loc_38).x));
-    effect.anchor.y = (0.5f * (effect.pos.y + (*(Fn183D28Vec3 *)&loc_38).y));
-    effect.anchor.z = (0.5f * (effect.pos.z + (*(Fn183D28Vec3 *)&loc_38).z));
+    effect.anchor.x = (0.5f * (effect.pos.x + ((Fn183D28Vec3 *)&loc_38)->x));
+    effect.anchor.y = (0.5f * (effect.pos.y + ((Fn183D28Vec3 *)&loc_38)->y));
+    effect.anchor.z = (0.5f * (effect.pos.z + ((Fn183D28Vec3 *)&loc_38)->z));
     effect.aux.x = arg0->drift.x;
     effect.aux.y = arg0->drift.y;
     effect.aux.z = arg0->drift.z;

@@ -1531,10 +1531,10 @@ void fn_1_C7224(void) {
     }
 
     if (fn_1_485A8(0x94) != 0) {
-        if ((*(Fn1C7224State *)&lbl_1_bss_8B3A0).flags & 0x40000000) {
+        if (((Fn1C7224State *)&lbl_1_bss_8B3A0)->flags & 0x40000000) {
             fn_1_C771C();
         } else if (fn_1_58C4() == 1) {
-            if (!((*(Fn1C7224State *)&lbl_1_bss_8B3A0).flags & 0x40000000)) {
+            if (!(((Fn1C7224State *)&lbl_1_bss_8B3A0)->flags & 0x40000000)) {
                 fn_1_C72D4();
             } else {
                 fn_1_C771C();
@@ -3449,8 +3449,8 @@ void fn_1_CDC8C(void) {
     f32 t;
 
     n = 0;
-    if ((*((HudSource *)&lbl_1_bss_84)).unk_0 != NULL) {
-        n = *(*((HudSource *)&lbl_1_bss_84)).unk_0;
+    if (((HudSource *)&lbl_1_bss_84)->unk_0 != NULL) {
+        n = *((HudSource *)&lbl_1_bss_84)->unk_0;
     }
     fn_1_CF5B0(n);
 
@@ -3468,8 +3468,8 @@ void fn_1_CDC8C(void) {
         d = a - fn_1_E5568(1);
         scale = 1.0f;
         d2 = d;
-        if ((*((HudSource *)&lbl_1_bss_84)).unk_0 != NULL) {
-            n = *(*((HudSource *)&lbl_1_bss_84)).unk_0;
+        if (((HudSource *)&lbl_1_bss_84)->unk_0 != NULL) {
+            n = *((HudSource *)&lbl_1_bss_84)->unk_0;
             if (n > 0) {
                 d2 = d - 1;
                 scale = blink_scale_b(n, scale);
@@ -3534,11 +3534,11 @@ void fn_1_CDC8C(void) {
         if (fn_1_58C4() == 1) {
             fn_1_52070(0);
         }
-        if ((*((HudSource *)&lbl_1_bss_84)).unk_4 != NULL) {
-            n = *(*((HudSource *)&lbl_1_bss_84)).unk_4;
+        if (((HudSource *)&lbl_1_bss_84)->unk_4 != NULL) {
+            n = *((HudSource *)&lbl_1_bss_84)->unk_4;
         }
-        if ((*((HudSource *)&lbl_1_bss_84)).unk_10 != 0) {
-            m = (*((HudSource *)&lbl_1_bss_84)).unk_10;
+        if (((HudSource *)&lbl_1_bss_84)->unk_10 != 0) {
+            m = ((HudSource *)&lbl_1_bss_84)->unk_10;
         }
 
         p2 = (*((const FontDrawPacket *)&lbl_1_rodata_26F8));
@@ -3639,9 +3639,9 @@ void fn_1_CDC8C(void) {
         if (fn_1_58C4() == 1) {
             fn_1_52070(0xA0);
         }
-        if ((*((HudSource *)&lbl_1_bss_84)).unk_C != NULL && (*((HudSource *)&lbl_1_bss_84)).unk_8 != NULL) {
-            v = *(f32 *)((*((HudSource *)&lbl_1_bss_84)).unk_8 + 0xFC) * (*((HudSource *)&lbl_1_bss_84)).unk_C[4]
-                - *(f32 *)((*((HudSource *)&lbl_1_bss_84)).unk_8 + 0xF8);
+        if (((HudSource *)&lbl_1_bss_84)->unk_C != NULL && ((HudSource *)&lbl_1_bss_84)->unk_8 != NULL) {
+            v = *(f32 *)(((HudSource *)&lbl_1_bss_84)->unk_8 + 0xFC) * ((HudSource *)&lbl_1_bss_84)->unk_C[4]
+                - *(f32 *)(((HudSource *)&lbl_1_bss_84)->unk_8 + 0xF8);
         }
         x0 = 105.0f;
         y0 = 24.0f;
@@ -3714,12 +3714,12 @@ void fn_1_CEB38(void) {
         f32 x0;
         f32 y0;
         s32 *p;
-        p = (*((HudSource *)&lbl_1_bss_84)).unk_0;
+        p = ((HudSource *)&lbl_1_bss_84)->unk_0;
         if (p != NULL) {
             time = *p;
         }
-        if ((*((HudSource *)&lbl_1_bss_84)).unk_10 != 0) {
-            slot = (*((HudSource *)&lbl_1_bss_84)).unk_10;
+        if (((HudSource *)&lbl_1_bss_84)->unk_10 != 0) {
+            slot = ((HudSource *)&lbl_1_bss_84)->unk_10;
         }
         if (time > 15.0f) {
             t = 1.0f;
@@ -3775,8 +3775,8 @@ void fn_1_CEB38(void) {
 
     if ((((u32 *)&lbl_1_data_3D544)[fn_1_5910()] >> 3) & 1) {
         n = 0;
-        if ((*((HudSource *)&lbl_1_bss_84)).unk_0 != NULL) {
-            n = *(*((HudSource *)&lbl_1_bss_84)).unk_0;
+        if (((HudSource *)&lbl_1_bss_84)->unk_0 != NULL) {
+            n = *((HudSource *)&lbl_1_bss_84)->unk_0;
         }
         m = n % 60;
         packet = (*((const FontDrawPacket *)&lbl_1_rodata_26F8));
@@ -3797,8 +3797,8 @@ void fn_1_CEB38(void) {
     if ((((u32 *)&lbl_1_data_3D544)[fn_1_5910()] >> 9) & 1) {
         packet2 = (*((const FontDrawPacket *)&lbl_1_rodata_26F8));
         n = 0;
-        if ((*((HudSource *)&lbl_1_bss_84)).unk_0 != NULL) {
-            n = *(*((HudSource *)&lbl_1_bss_84)).unk_0;
+        if (((HudSource *)&lbl_1_bss_84)->unk_0 != NULL) {
+            n = *((HudSource *)&lbl_1_bss_84)->unk_0;
         }
         packet2.image = 0xBA09;
         if (n > 105.0) {
@@ -3832,8 +3832,8 @@ void fn_1_CEB38(void) {
     if ((((u32 *)&lbl_1_data_3D544)[fn_1_5910()] >> 8) & 1) {
         packet3 = (*((const FontDrawPacket *)&lbl_1_rodata_26F8));
         n = 0;
-        if ((*((HudSource *)&lbl_1_bss_84)).unk_0 != NULL) {
-            n = *(*((HudSource *)&lbl_1_bss_84)).unk_0;
+        if (((HudSource *)&lbl_1_bss_84)->unk_0 != NULL) {
+            n = *((HudSource *)&lbl_1_bss_84)->unk_0;
         }
         packet3.image = 0xBA0C;
         if (n > 105.0) {
@@ -4421,7 +4421,7 @@ loc_20.color_add[0] = 255.0f * v16;
 loc_20.color_add[1] = 255.0f * v16;
 loc_20.color_add[2] = 255.0f * v16;
 loc_20.color_add[3] = 0;
-loc_20.z = ((*((fn_1_D07E0_FontDrawPacket *)&lbl_1_rodata_26F8)).z - 0.05f) + (0.01f * (s32)(v12 % v5));
+loc_20.z = (((fn_1_D07E0_FontDrawPacket *)&lbl_1_rodata_26F8)->z - 0.05f) + (0.01f * (s32)(v12 % v5));
 fn_8006F78C((Fn183D28Vec3 *)((u8 *)&(*((fn_1_D07E0_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)) + v7 * 12 + 5128), &loc_14, t0);
 v16 = (arg1 + loc_14.value0);
 loc_20.flags = 10;
@@ -4447,7 +4447,7 @@ fn_1_51564(0, 0, 8, 14, 4, 5);
 loc_20 = (*((fn_1_D07E0_FontDrawPacket *)&lbl_1_rodata_26F8));
 loc_20.image = (0x10000 - 27611);
 fn_1_5158C( (FontDrawPacket *)(fn_1_D07E0_FontDrawPacket *)(&loc_20), loc_20.image, 2, 2);
-loc_20.z = (*((fn_1_D07E0_FontDrawPacket *)&lbl_1_rodata_26F8)).z - phase;
+loc_20.z = ((fn_1_D07E0_FontDrawPacket *)&lbl_1_rodata_26F8)->z - phase;
 fn_8006F78C(point, &loc_8, t0);
 loc_20.x = (arg1 + loc_8.value0) - 4.0f;
 loc_20.y = arg2 + loc_8.value1;
@@ -4459,7 +4459,7 @@ loc_20.image = (0x10000 - 27611);
 v14 = v11 & 3;
 v15 = (v11 >> 2) + 2;
 fn_1_5158C( (FontDrawPacket *)(fn_1_D07E0_FontDrawPacket *)(&loc_20), loc_20.image, v14, v15);
-loc_20.z = (*((fn_1_D07E0_FontDrawPacket *)&lbl_1_rodata_26F8)).z - phase;
+loc_20.z = ((fn_1_D07E0_FontDrawPacket *)&lbl_1_rodata_26F8)->z - phase;
 fn_8006F78C(point, &loc_8, t0);
 loc_20.x = 4.0f + (arg1 + loc_8.value0);
 loc_20.y = arg2 + loc_8.value1;

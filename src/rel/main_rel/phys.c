@@ -947,7 +947,7 @@ fn_1_E1E9C_Obj_1_data_2A7E0_At3C *state;
 s32 i;
 fn_1_E1E9C_PhysEntry *entry;
 s16 j;
-state = (*((fn_1_E1E9C_Obj_1_data_2A7E0 *)&lbl_1_data_2A7E0)).unk_3C;
+state = ((fn_1_E1E9C_Obj_1_data_2A7E0 *)&lbl_1_data_2A7E0)->unk_3C;
 strtab = (const char *)&lbl_1_data_3DC98;
 if ((obj->flags & 0x2000000ULL) != 0) {
 switch ((((u8 *)&lbl_1_data_2B0D4))[fn_1_7B054()]) {
@@ -5688,7 +5688,7 @@ void fn_1_E87FC(PhysObj *obj) {
 
 /* fzgx:begin fn_1_E8938 */
 /* (*((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)): .bss size 0x14C, referenced by 87 functions, shape {'object': 253} */
-/* object reached through (*((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)).unk_A4 */
+/* object reached through ((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_A4 */
 typedef struct {
 u8 pad_0[0x19];
 u8 unk_19; /* 1 loads, 0 stores */
@@ -6066,7 +6066,7 @@ p_lbl_1_data_3DC98=(u8 *)&lbl_1_data_3DC98;
 p_lbl_1_bss_7AE88=(fn_1_E8938_Obj_1_bss_7AE88 *)&(*((fn_1_E8938_Obj_1_bss_7AE88 *)&lbl_1_bss_7AE88));
 pool=(u8 *)(((const f32 *)&lbl_1_rodata_6780));
 
-t0=((Sig_fn_1_24F10_Fn_1_24F10 *)fn_1_86254((*((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)).unk_9E));
+t0=((Sig_fn_1_24F10_Fn_1_24F10 *)fn_1_86254(((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_9E));
 v0=0;
 v1=0;
 v2=t0;

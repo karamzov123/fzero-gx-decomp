@@ -80,10 +80,10 @@ s32 fn_12_A660(fn_12_A660_MovieState *movie, s32 state) {
 
 static inline int MPVERR_SetCode(MPVContext *handle, int error) {
     if (handle == 0) {
-        (*((MPVErrorInfo *)&lbl_12_bss_4E60)).fields.view_first_error.first_error = error;
-        if (error != 0 && (*((MPVErrorInfo *)&lbl_12_bss_4E60)).fields.view_callback.callback != 0) {
-            (*((MPVErrorInfo *)&lbl_12_bss_4E60)).fields.view_callback.callback(
-                (*((MPVErrorInfo *)&lbl_12_bss_4E60)).fields.view_callback_object.callback_object, error);
+        ((MPVErrorInfo *)&lbl_12_bss_4E60)->fields.view_first_error.first_error = error;
+        if (error != 0 && ((MPVErrorInfo *)&lbl_12_bss_4E60)->fields.view_callback.callback != 0) {
+            ((MPVErrorInfo *)&lbl_12_bss_4E60)->fields.view_callback.callback(
+                ((MPVErrorInfo *)&lbl_12_bss_4E60)->fields.view_callback_object.callback_object, error);
         }
     } else {
         handle->fields.view_error_info.error_info.fields.view_first_error.first_error = error;

@@ -1194,7 +1194,7 @@ obj->unk_114 = ((fn_1_A7B5C_Vec3 *)&(*((fn_1_A7B5C_Obj_1_data_343C4 *)&lbl_1_dat
 if (src != ((void *)0) ) {
 parts = obj->parts;
 for (i = 0; i < 10; i++, parts++) {
-lbl_8006DD14(src->data + (s8)(&(*((fn_1_A7B5C_Obj_1_data_34348 *)&lbl_1_data_34348)).unk_0)[i] * 0x18c + 0x88, parts);
+lbl_8006DD14(src->data + (s8)(&((fn_1_A7B5C_Obj_1_data_34348 *)&lbl_1_data_34348)->unk_0)[i] * 0x18c + 0x88, parts);
 }
 obj->unk_c0 = *(f32 *)(src->data + 0xe80);
 obj->unk_c4 = *(f32 *)(src->data + 0xe90);

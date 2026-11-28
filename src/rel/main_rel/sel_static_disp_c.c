@@ -831,13 +831,13 @@ void fn_1_14A1AC(u8 arg) {
         lbl_1_bss_8E548 = 4;
         return;
     case 3:
-        lbl_1_bss_8E548 = (*((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)).unk_9 < 6 ? (*((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)).unk_9 : 6;
+        lbl_1_bss_8E548 = ((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)->unk_9 < 6 ? ((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)->unk_9 : 6;
         return;
     case 4:
-        lbl_1_bss_8E548 = (*((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)).unk_8 < 6 ? (*((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)).unk_8 : 6;
+        lbl_1_bss_8E548 = ((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)->unk_8 < 6 ? ((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)->unk_8 : 6;
         return;
     default:
-        lbl_1_bss_8E548 = (*((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)).unk_9 < 6 ? (*((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)).unk_9 : 6;
+        lbl_1_bss_8E548 = ((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)->unk_9 < 6 ? ((fn_1_14A1AC_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)->unk_9 : 6;
         return;
     }
 }

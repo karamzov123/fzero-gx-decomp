@@ -72,7 +72,7 @@ typedef struct SfdHandle SfdHandle;
 
 
 static inline int fn_12_3B15C_mwsst_IsValid(const MwsStHandle_u2 *handle) {
-    if ((*((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)).interface == 0) {
+    if (((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)->interface == 0) {
         return 0;
     }
     if (handle->active != 1) {
@@ -100,14 +100,14 @@ void fn_12_3B15C(MwsStHandle_u2 *handle) {
 
     if (fn_12_3B15C_mwsst_IsValid(sound) == 1) {
         void *backend = sound->backend;
-        if ((*((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)).interface != 0 && (*((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)).interface->stop != 0) {
-            (*((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)).interface->stop(backend);
+        if (((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)->interface != 0 && ((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)->interface->stop != 0) {
+            ((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)->interface->stop(backend);
         }
     }
     handle->active = 0;
     {
         fn_12_3B15C_MwsStManagerInterface *iface;
-        iface = (*((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)).interface;
+        iface = ((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)->interface;
         if (sound != 0 && iface != 0 && iface->destroy != 0) {
             fzgx_live = iface->destroy;
             fzgx_live(sound);
@@ -149,7 +149,7 @@ void fn_12_3B2EC(MwsStPlayerPrefix *wrapper) {
     int element_id = sound->element_id;
     int valid;
 
-    if ((*((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)).interface == 0) {
+    if (((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)->interface == 0) {
         valid = 0;
     } else if (sound->active != 1) {
         valid = 0;
@@ -164,8 +164,8 @@ void fn_12_3B2EC(MwsStPlayerPrefix *wrapper) {
     }
     if (backend != 0 && fn_12_3B15C_mwsst_IsValid(backend) == 1) {
         void *playback = backend->backend;
-        if ((*((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)).interface != 0 && (*((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)).interface->stop != 0) {
-            (*((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)).interface->stop(playback);
+        if (((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)->interface != 0 && ((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)->interface->stop != 0) {
+            ((fn_12_3B15C_MwsStManager *)&lbl_12_data_E90)->interface->stop(playback);
         }
     }
     stream->interface->reset(stream);
@@ -177,7 +177,7 @@ void fn_12_3B2EC(MwsStPlayerPrefix *wrapper) {
 /* --- rel/movie_module/MWSST_Pause.c --- */
 
 static inline int MWSST_Pause_mwsst_IsValid(const MwsStHandle *handle) {
-    if ((*((MwsStManager *)&lbl_12_data_E90)).interface == 0) {
+    if (((MwsStManager *)&lbl_12_data_E90)->interface == 0) {
         return 0;
     }
     if (handle->active != 1) {
@@ -192,8 +192,8 @@ static inline int MWSST_Pause_mwsst_IsValid(const MwsStHandle *handle) {
 void MWSST_Pause(MwsStHandle *handle, int paused) {
     if (MWSST_Pause_mwsst_IsValid(handle) == 1) {
         void *backend = handle->backend;
-        if ((*((MwsStManager *)&lbl_12_data_E90)).interface != 0 && (*((MwsStManager *)&lbl_12_data_E90)).interface->pause != 0) {
-            (*((MwsStManager *)&lbl_12_data_E90)).interface->pause(backend, paused);
+        if (((MwsStManager *)&lbl_12_data_E90)->interface != 0 && ((MwsStManager *)&lbl_12_data_E90)->interface->pause != 0) {
+            ((MwsStManager *)&lbl_12_data_E90)->interface->pause(backend, paused);
         }
     }
 }
@@ -208,8 +208,8 @@ int MWSST_GetStat(MwsStHandle *handle) {
         return 0;
     }
     backend = handle->backend;
-    if ((*((MwsStManager *)&lbl_12_data_E90)).interface != 0 && (*((MwsStManager *)&lbl_12_data_E90)).interface->get_status != 0) {
-        status = (*((MwsStManager *)&lbl_12_data_E90)).interface->get_status(backend);
+    if (((MwsStManager *)&lbl_12_data_E90)->interface != 0 && ((MwsStManager *)&lbl_12_data_E90)->interface->get_status != 0) {
+        status = ((MwsStManager *)&lbl_12_data_E90)->interface->get_status(backend);
     }
     return status;
 }

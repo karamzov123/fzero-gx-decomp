@@ -2630,12 +2630,12 @@ extern void fn_1_14E198(void *, fn_3_1EC2C_Vec3 *, s16, f32);
 
 static inline void set_eye(void) {
     fn_3_1EC2C_Vec3 at = {0.0f, 10.0f, -5.0f};
-    fn_80008BA8(&(*(BssA2468 *)&lbl_3_bss_A2468).unk_4, &at, 12);
+    fn_80008BA8(&((BssA2468 *)&lbl_3_bss_A2468)->unk_4, &at, 12);
 }
 
 static inline void set_target(void) {
     fn_3_1EC2C_Vec3 up = {0.0f, 0.0f, 0.0f};
-    fn_80008BA8(&(*(BssA2468 *)&lbl_3_bss_A2468).unk_10, &up, 12);
+    fn_80008BA8(&((BssA2468 *)&lbl_3_bss_A2468)->unk_10, &up, 12);
 }
 
 s32 fn_3_1EC2C(void) {
@@ -2646,12 +2646,12 @@ s32 fn_3_1EC2C(void) {
     f32 a;
     f32 b;
 
-    entry = &(*(Entry7E6F0 (*)[])&lbl_3_bss_7E6F0)[(*(Bss20 *)&lbl_3_bss_20).unk_C2];
-    fn_80008BEC(&(*(BssA2468 *)&lbl_3_bss_A2468).unk_4, 0, 12);
-    fn_80008BEC(&(*(BssA2468 *)&lbl_3_bss_A2468).unk_10, 0, 12);
+    entry = &(*(Entry7E6F0 (*)[])&lbl_3_bss_7E6F0)[((Bss20 *)&lbl_3_bss_20)->unk_C2];
+    fn_80008BEC(&((BssA2468 *)&lbl_3_bss_A2468)->unk_4, 0, 12);
+    fn_80008BEC(&((BssA2468 *)&lbl_3_bss_A2468)->unk_10, 0, 12);
     set_eye();
     set_target();
-    fn_8006F038(&(*(BssA2468 *)&lbl_3_bss_A2468).unk_4, &(*(BssA2468 *)&lbl_3_bss_A2468).unk_10, 0);
+    fn_8006F038(&((BssA2468 *)&lbl_3_bss_A2468)->unk_4, &((BssA2468 *)&lbl_3_bss_A2468)->unk_10, 0);
     lbl_8006DCDC();
 
     src = &(*(Light1E5C0 *)&lbl_1_data_1E5C0);
@@ -3186,7 +3186,7 @@ void fn_3_1F81C(void) {
     u32 n;
 
     i = 0;
-    obj = (*(fn_3_1F81C_CustomizeRoot *)&lbl_1_bss_38460).manager->slot->object;
+    obj = ((fn_3_1F81C_CustomizeRoot *)&lbl_1_bss_38460)->manager->slot->object;
     entry = obj->entries;
     for (; i < obj->count; i++, entry++) {
         if (entry->flags & 0x20000) {
