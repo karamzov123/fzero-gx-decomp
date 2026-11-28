@@ -4656,6 +4656,7 @@ f32 arg2;
 /* fzgx:end fn_1_6E62C */
 
 /* fzgx:begin fn_1_6ED40 */
+#include "mathutil_lc.h"
 /* begin game/main_rel/car_test_types.h (deltawave784/windows-and-types@cf9407c75) */
 #ifndef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -4712,9 +4713,9 @@ void fn_1_6ED40(struct fn_1_6ED40_Arg0 *arg0, void *arg1) {
  x=arg0->unk_3C;
  y=arg0->unk_40;
  z=arg0->unk_44;
- *(f32 *)(0xe0000000+0xc)=x;
- *(f32 *)(0xe0000000+0x1c)=y;
- *(f32 *)(0xe0000000+0x2c)=z;
+ mathutilData->mtxA[0][3]=x;
+ mathutilData->mtxA[1][3]=y;
+ mathutilData->mtxA[2][3]=z;
  }
  lbl_8006E1B0( (Fn183D28Vec3 *)(&loc_8), (Fn183D28Vec3 *)(&loc_8));
  v2=1;

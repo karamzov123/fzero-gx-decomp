@@ -1,4 +1,5 @@
 #include "types.h"
+#include "mathutil_lc.h"
 #include "psvec.h"
 
 typedef struct { u32 dummy[8]; } GXTexObj;
@@ -403,7 +404,7 @@ void fn_80074D88(u32 arg0, u32 arg1) {
     lbl_801A6D00[8] = lbl_801A7480;
     lbl_801A6D00[9] = lbl_801A7480;
     lbl_801A6D00[10] = lbl_801A7480;
-    matrix = (f32 *)(0xE0000000 + 0x00);
+    matrix = mathutilData->mtxA[0];
     matrix[3] = lbl_801A7480;
     matrix[7] = lbl_801A7480;
     matrix[11] = v1;
