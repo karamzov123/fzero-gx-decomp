@@ -108,17 +108,11 @@ extern struct DIRegs __DIRegs;
 
 extern unsigned char OSDataPool[];
 
-extern OSBootInfo *BootInfo_801A6748;
 
-extern u32 *BI2DebugFlag;
 
-extern u32 *BI2DebugFlagHolder;
 
-extern BOOL __OSIsGcam;
 
-extern BOOL AreWeInitialized;
 
-extern __OSExceptionHandler *OSExceptionTable;
 
 extern void *__OSSavedRegionStart;
 
@@ -152,8 +146,14 @@ static DVDCommandBlock __OSDriveBlock;
 
 const char *__OSVersion = "<< Dolphin SDK - OS\trelease build: Mar 17 2003 04:20:41 (0x2301) >>";
 
-extern f64 ZeroF;
-extern f32 ZeroPS[2];
+__OSExceptionHandler *OSExceptionTable;
+BOOL AreWeInitialized;
+f32 ZeroPS[2];
+f64 ZeroF;
+BOOL __OSIsGcam;
+u32 *BI2DebugFlagHolder;
+u32 *BI2DebugFlag;
+OSBootInfo *BootInfo_801A6748;
 
 /* Assembly in the original: the SDK's os.c writes __OSFPRInit as a CodeWarrior asm
  * function (MSR/HID2 access, paired-single and FPSCR initialisation, no compiler frame). */

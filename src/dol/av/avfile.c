@@ -32,10 +32,10 @@ extern u32 lbl_80122104[];
 extern u8 lbl_8015BD40[256];
 extern char lbl_801A63F8[2];
 extern char lbl_801A63FC[3];
-extern u32 lbl_801A66F8;
-extern u32 lbl_801A66FC;
-extern char **lbl_801A6700;
-extern u32 lbl_801A6704;
+u32 lbl_801A6704;
+char **lbl_801A6700;
+u32 lbl_801A66FC;
+u32 lbl_801A66F8;
 extern u32 lbl_801A6708;
 
 void fn_80006BDC(const char *fmt, ...);

@@ -32,28 +32,14 @@ vu32 __DIRegs[16] : FZGX_ADDR___DIRegs;
 extern volatile struct { u32 reg[16]; } __DVDRegs; /* fzgx-allow: S2 hardware register */
 u32 __OSBusClock : FZGX_ADDR___OSBusClock;
 
-extern OSBootInfo *bootInfo;
-extern DVDCommandBlock *executing;
-extern DVDDiskID *IDShouldBe;
-extern volatile BOOL DVDInitialized; /* fzgx-allow: S2 SDK asynchronous state */
 extern volatile BOOL lbl_801A68C8; /* fzgx-allow: S2 SDK asynchronous state */
 extern volatile BOOL lbl_801A68CC; /* fzgx-allow: S2 SDK asynchronous state */
 extern volatile BOOL lbl_801A68D0; /* fzgx-allow: S2 SDK asynchronous state */
-extern volatile BOOL lbl_801A68D4; /* fzgx-allow: S2 SDK asynchronous state */
-extern vu32 CurrCommand;
 extern volatile BOOL lbl_801A68DC; /* fzgx-allow: S2 SDK asynchronous state */
-extern vu32 lbl_801A68E0;
-extern DVDCBCallback lbl_801A68E4;
-extern vu32 ResumeFromHere;
 extern vu32 NumInternalRetry;
 extern vu32 LastError;
-extern vs32 lbl_801A68F4;
-extern volatile BOOL ResetRequired; /* fzgx-allow: S2 SDK asynchronous state */
 extern volatile BOOL CancelAllSyncComplete; /* fzgx-allow: S2 SDK asynchronous state */
-extern volatile BOOL PausingFlag; /* fzgx-allow: S2 SDK asynchronous state */
 extern volatile BOOL autoInvalidation; /* fzgx-allow: S2 SDK asynchronous state */
-extern volatile BOOL FatalErrorFlag; /* fzgx-allow: S2 SDK asynchronous state */
-extern volatile BOOL PauseFlag; /* fzgx-allow: S2 SDK asynchronous state */
 extern volatile BOOL Canceling; /* fzgx-allow: S2 SDK asynchronous state */
 extern volatile BOOL WaitingForCoverOpen; /* fzgx-allow: S2 SDK asynchronous state */
 extern volatile BOOL WaitingForCoverClose; /* fzgx-allow: S2 SDK asynchronous state */
@@ -82,12 +68,26 @@ static unsigned char lbl_8015CE60__fzgx_offset_0[32];
 static DVDCommandBlock DummyCommandBlock;
 
 typedef void (*stateFunc)(DVDCommandBlock *block);
-extern stateFunc lbl_801A6904;
 extern const char *__DVDVersion;
-extern volatile BOOL FirstTimeInBootrom; // fzgx-allow: S2 SDK asynchronous state
 extern u32 lbl_801A648C[1];
-extern vu32 CancelLastError;
-extern u32 lbl_801A68F0;
+stateFunc lbl_801A6904;
+volatile BOOL DVDInitialized; /* fzgx-allow: S2 SDK asynchronous state */
+volatile BOOL FirstTimeInBootrom; // fzgx-allow: S2 SDK asynchronous state
+volatile BOOL ResetRequired; /* fzgx-allow: S2 SDK asynchronous state */
+vs32 lbl_801A68F4;
+u32 lbl_801A68F0;
+vu32 CancelLastError;
+vu32 ResumeFromHere;
+DVDCBCallback lbl_801A68E4;
+vu32 lbl_801A68E0;
+vu32 CurrCommand;
+volatile BOOL FatalErrorFlag; /* fzgx-allow: S2 SDK asynchronous state */
+volatile BOOL lbl_801A68D4; /* fzgx-allow: S2 SDK asynchronous state */
+volatile BOOL PausingFlag; /* fzgx-allow: S2 SDK asynchronous state */
+volatile BOOL PauseFlag; /* fzgx-allow: S2 SDK asynchronous state */
+OSBootInfo *bootInfo;
+DVDDiskID *IDShouldBe;
+DVDCommandBlock *executing;
 extern void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext *context);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 #define BB2 ((u32 *)BB2_8015CE40)

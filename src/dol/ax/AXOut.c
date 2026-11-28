@@ -71,17 +71,17 @@ extern u32 lbl_801A6AFC;
 extern u32 lbl_801A6B04;
 extern u32 lbl_801A6B08;
 /* AI/DSP interrupt callbacks read and update this AXOut state variable asynchronously. */
-extern volatile u32 lbl_801A6B10;
 /* AI/DSP interrupt callbacks read and update this AXOut state variable asynchronously. */
-extern volatile u32 lbl_801A6B14;
 /* AI/DSP interrupt callbacks read and update this AXOut state variable asynchronously. */
-extern volatile OSTime lbl_801A6B18;
-extern u32 lbl_801A6B20;
 /* The DSP callback updates this flag asynchronously while the wait spins. */
-extern volatile s32 lbl_801A6B24;
-extern u32 lbl_801A6B28;
 /* AI/DSP interrupt callbacks update this AXOut state variable asynchronously. */
-extern volatile u32 lbl_801A6B2C;
+volatile u32 lbl_801A6B2C; /* fzgx-allow: S2 SDK asynchronous state */
+u32 lbl_801A6B28;
+volatile s32 lbl_801A6B24; /* fzgx-allow: S2 SDK asynchronous state */
+u32 lbl_801A6B20;
+volatile OSTime lbl_801A6B18; /* fzgx-allow: S2 SDK asynchronous state */
+volatile u32 lbl_801A6B14; /* fzgx-allow: S2 SDK asynchronous state */
+volatile u32 lbl_801A6B10; /* fzgx-allow: S2 SDK asynchronous state */
 extern u8 lbl_801A6B30[8];
 
 extern OSTime OSGetTime(void);

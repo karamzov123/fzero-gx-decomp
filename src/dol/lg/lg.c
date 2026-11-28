@@ -209,15 +209,15 @@ typedef struct LGFFData {
 } LGFFData;
 
 extern Fn8006B048Entry lbl_80199670[4];
-extern s32 lbl_801A6C88;
-extern u32 lbl_801A6C8C;
 /* volatile: retail reloads the cursor after storing it. */
 /* WARNING: compiler-diff device, not original code: volatile cursor (retail reloads it after the store); non-volatile 2254 dump lines (fn_8006BC84 loop shortens by one instruction and everything after shifts). Could be real shared state; no evidence either way */
-extern volatile u32 lbl_801A6C90;
 /* volatile: retail reads generation after the cursor stores. */
 /* WARNING: compiler-diff device, not original code: volatile generation counter read after the cursor stores; non-volatile 26 diff lines */
-extern volatile u32 lbl_801A6C94;
-extern s32 lbl_801A6C98;
+s32 lbl_801A6C98;
+volatile u32 lbl_801A6C94; /* fzgx-allow: S2 SDK asynchronous state */
+volatile u32 lbl_801A6C90; /* fzgx-allow: S2 SDK asynchronous state */
+u32 lbl_801A6C8C;
+s32 lbl_801A6C88;
 extern const f32 lbl_801A7370;
 extern const f32 lbl_801A7374;
 extern const f32 lbl_801A7378;

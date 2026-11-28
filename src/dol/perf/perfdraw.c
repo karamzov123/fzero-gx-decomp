@@ -130,12 +130,12 @@ extern u32 lbl_801A6C44;
 extern PerfDescriptor *lbl_801A6C48;
 extern PerfFrame *lbl_801A6C4C;
 extern u32 lbl_801A6C54;
-extern u32 lbl_801A6C60;
-extern f32 lbl_801A6C64;
-extern u32 lbl_801A6C68;
-extern u32 lbl_801A6C6C;
-extern f32 lbl_801A6C70;
-extern void (*lbl_801A6C74)(void);
+void (*lbl_801A6C74)(void);
+f32 lbl_801A6C70;
+u32 lbl_801A6C6C;
+u32 lbl_801A6C68;
+f32 lbl_801A6C64;
+u32 lbl_801A6C60;
 
 extern const f32 lbl_801A71C8;
 extern const f64 lbl_801A71D0;

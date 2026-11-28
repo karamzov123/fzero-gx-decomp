@@ -36,12 +36,12 @@ extern void OSReport(const char *msg, ...);
 extern int lbl_801A6410;            /* __OSCurrHeap */
 extern HeapContext lbl_8015BE40[8]; /* saved heap contexts */
 extern HeapContext lbl_8015BEE0;    /* the state a context switch displaced */
-extern int lbl_801A6730;            /* active context, -1 for none */
-extern int lbl_801A6734;
-extern void *lbl_801A6738;          /* ArenaEnd */
-extern void *lbl_801A673C;          /* ArenaStart */
-extern int lbl_801A6740;            /* NumHeaps */
-extern HeapDesc *lbl_801A6744;      /* HeapArray */
+HeapDesc *lbl_801A6744;
+int lbl_801A6740;
+void *lbl_801A673C;
+void *lbl_801A6738;
+int lbl_801A6734;
+int lbl_801A6730;
 
 #define CurrHeap lbl_801A6410
 #define HeapArray lbl_801A6744

@@ -134,6 +134,7 @@ dol/adx/adx_rnaa.c:
 
 dol/av/avfile.c:
 	.text       start:0x80006B4C end:0x800071B8 align:4
+	.sbss       start:0x801A66F8 end:0x801A6708 align:4
 
 dol/adx/adx_sjd.c:
 	.text       start:0x80041410 end:0x8004251C align:4
@@ -248,18 +249,21 @@ dol/adx/adx_sfa.c:
 
 dol/os/heap.c:
 	.text       start:0x80008E34 end:0x80009FBC align:4
+	.sbss       start:0x801A6730 end:0x801A6748 align:4
 
 dol/av/game_main.c:
 	.text       start:0x800055E0 end:0x80005EDC align:4
 
 dol/perf/perf.c:
 	.text       start:0x8003D4E0 end:0x8003E9EC align:4
+	.sbss       start:0x801A6C30 end:0x801A6C60 align:4
 
 dol/adx/adx_tsvr.c:
 	.text       start:0x8004D220 end:0x8004E098 align:4
 
 dol/lg/lg.c:
 	.text       start:0x8006AA20 end:0x8006CCC8 align:4
+	.sbss       start:0x801A6C88 end:0x801A6CA0 align:4
 
 dol/render/render_util.c:
 	.text       start:0x80007CDC end:0x80008E34 align:4
@@ -381,10 +385,12 @@ dol/__start.c:
 
 dol/av/mmu.c:
 	.text       start:0x800071B8 end:0x80007A44 align:4
+	.sbss       start:0x801A6710 end:0x801A6728 align:4
 
 dol/OS.c:
 	.text       start:0x8000A0FC end:0x8000ABE8 align:4
 	.sdata      start:0x801A6418 end:0x801A6428 align:8
+	.sbss       start:0x801A6748 end:0x801A6770 align:4
 
 dol/os/OSCache.c:
 	.text       start:0x8000B614 end:0x8000BBAC align:4
@@ -533,6 +539,7 @@ dol/db/db.c:
 dol/dvd/dvd.c:
 	.text       start:0x8001776C end:0x80019E64 align:4
 	.data       start:0x80123FD8 end:0x80124110 align:8
+	.sbss       start:0x801A68C0 end:0x801A6908 align:4
 
 dol/dsp/dsp_task.c:
 	.text       start:0x80028FA0 end:0x80029828 align:4
@@ -583,6 +590,7 @@ dol/gx/GXTev.c:
 
 dol/ax/AXOut.c:
 	.text       start:0x800218EC end:0x80021FBC align:4
+	.sbss       start:0x801A6B10 end:0x801A6B30 align:4
 
 dol/av/avload.c:
 	.text       start:0x80070F44 end:0x80071C04 align:4
@@ -724,9 +732,11 @@ dol/axfx/delay.c:
 dol/av/game_main_disc.c:
 	.text       start:0x80005EDC end:0x80006B4C align:4
 	.data       start:0x80122030 end:0x801220C0 align:8
+	.sbss       start:0x801A66D8 end:0x801A66F8 align:4
 
 dol/av/avdisp_mtx.c:
 	.text       start:0x800747D0 end:0x80075908 align:4
+	.sbss       start:0x801A6D48 end:0x801A6D80 align:4
 
 dol/gx/GXLight.c:
 	.text       start:0x80035420 end:0x80035A2C align:4
@@ -830,6 +840,7 @@ dol/gx/GXPerf.c:
 
 dol/perf/perfdraw.c:
 	.text       start:0x8003E9EC end:0x80041164 align:4
+	.sbss       start:0x801A6C60 end:0x801A6C78 align:4
 
 dol/misc_io.c:
 	.text       start:0x8008067C end:0x8008069C align:4
@@ -1253,42 +1264,6 @@ dol/data/lbl_801A6C10.c:
 dol/data/lbl_801A6C18.c:
 	.sbss       start:0x801A6C18 end:0x801A6C28 align:8
 
-dol/data/lbl_801A6C30.c:
-	.sbss       start:0x801A6C30 end:0x801A6C38 align:16
-
-dol/data/lbl_801A6C38.c:
-	.sbss       start:0x801A6C38 end:0x801A6C40 align:8
-
-dol/data/lbl_801A6C40.c:
-	.sbss       start:0x801A6C40 end:0x801A6C48 align:32
-
-dol/data/lbl_801A6C48.c:
-	.sbss       start:0x801A6C48 end:0x801A6C50 align:8
-
-dol/data/lbl_801A6C50.c:
-	.sbss       start:0x801A6C50 end:0x801A6C58 align:16
-
-dol/data/lbl_801A6C58.c:
-	.sbss       start:0x801A6C58 end:0x801A6C60 align:8
-
-dol/data/lbl_801A6C60.c:
-	.sbss       start:0x801A6C60 end:0x801A6C68 align:32
-
-dol/data/lbl_801A6C68.c:
-	.sbss       start:0x801A6C68 end:0x801A6C70 align:8
-
-dol/data/lbl_801A6C70.c:
-	.sbss       start:0x801A6C70 end:0x801A6C78 align:8
-
-dol/data/lbl_801A6C88.c:
-	.sbss       start:0x801A6C88 end:0x801A6C90 align:8
-
-dol/data/lbl_801A6C90.c:
-	.sbss       start:0x801A6C90 end:0x801A6C98 align:16
-
-dol/data/lbl_801A6C98.c:
-	.sbss       start:0x801A6C98 end:0x801A6CA0 align:8
-
 dol/data/lbl_801A6CA0.c:
 	.sbss       start:0x801A6CA0 end:0x801A6CA8 align:8
 
@@ -1351,27 +1326,6 @@ dol/data/lbl_801A6D38.c:
 
 dol/data/lbl_801A6D40.c:
 	.sbss       start:0x801A6D40 end:0x801A6D48 align:32
-
-dol/data/lbl_801A6D48.c:
-	.sbss       start:0x801A6D48 end:0x801A6D50 align:8
-
-dol/data/lbl_801A6D50.c:
-	.sbss       start:0x801A6D50 end:0x801A6D58 align:16
-
-dol/data/lbl_801A6D58.c:
-	.sbss       start:0x801A6D58 end:0x801A6D60 align:8
-
-dol/data/lbl_801A6D60.c:
-	.sbss       start:0x801A6D60 end:0x801A6D68 align:32
-
-dol/data/lbl_801A6D68.c:
-	.sbss       start:0x801A6D68 end:0x801A6D70 align:8
-
-dol/data/lbl_801A6D70.c:
-	.sbss       start:0x801A6D70 end:0x801A6D78 align:8
-
-dol/data/lbl_801A6D78.c:
-	.sbss       start:0x801A6D78 end:0x801A6D80 align:8
 
 dol/data/lbl_801A6D80.c:
 	.sbss       start:0x801A6D80 end:0x801A6D88 align:32
@@ -2613,33 +2567,6 @@ dol/data/lbl_801A68B0.c:
 dol/data/__DVDThreadQueue.c:
 	.sbss       start:0x801A68B8 end:0x801A68C0 align:8
 
-dol/data/executing.c:
-	.sbss       start:0x801A68C0 end:0x801A68C8 align:32
-
-dol/data/bootInfo.c:
-	.sbss       start:0x801A68C8 end:0x801A68D0 align:8
-
-dol/data/PausingFlag.c:
-	.sbss       start:0x801A68D0 end:0x801A68D8 align:16
-
-dol/data/FatalErrorFlag.c:
-	.sbss       start:0x801A68D8 end:0x801A68E0 align:8
-
-dol/data/lbl_801A68E0.c:
-	.sbss       start:0x801A68E0 end:0x801A68E8 align:32
-
-dol/data/ResumeFromHere.c:
-	.sbss       start:0x801A68E8 end:0x801A68F0 align:8
-
-dol/data/lbl_801A68F0.c:
-	.sbss       start:0x801A68F0 end:0x801A68F8 align:16
-
-dol/data/ResetRequired.c:
-	.sbss       start:0x801A68F8 end:0x801A6900 align:8
-
-dol/data/DVDInitialized.c:
-	.sbss       start:0x801A6900 end:0x801A6908 align:32
-
 dol/data/lbl_801A6910.c:
 	.sbss       start:0x801A6910 end:0x801A6918 align:16
 
@@ -2736,18 +2663,6 @@ dol/data/lbl_801A6B00.c:
 dol/data/lbl_801A6B08.c:
 	.sbss       start:0x801A6B08 end:0x801A6B10 align:8
 
-dol/data/lbl_801A6B10.c:
-	.sbss       start:0x801A6B10 end:0x801A6B18 align:16
-
-dol/data/lbl_801A6B18.c:
-	.sbss       start:0x801A6B18 end:0x801A6B20 align:8
-
-dol/data/lbl_801A6B20.c:
-	.sbss       start:0x801A6B20 end:0x801A6B28 align:32
-
-dol/data/lbl_801A6B28.c:
-	.sbss       start:0x801A6B28 end:0x801A6B30 align:8
-
 dol/data/lbl_801A6B30.c:
 	.sbss       start:0x801A6B30 end:0x801A6B38 align:16
 
@@ -2820,59 +2735,8 @@ dol/data/lbl_801A66C8.c:
 dol/data/lbl_801A66D0.c:
 	.sbss       start:0x801A66D0 end:0x801A66D8 align:16
 
-dol/data/lbl_801A66D8.c:
-	.sbss       start:0x801A66D8 end:0x801A66E0 align:8
-
-dol/data/lbl_801A66E0.c:
-	.sbss       start:0x801A66E0 end:0x801A66E8 align:32
-
-dol/data/lbl_801A66E8.c:
-	.sbss       start:0x801A66E8 end:0x801A66F0 align:8
-
-dol/data/lbl_801A66F0.c:
-	.sbss       start:0x801A66F0 end:0x801A66F8 align:16
-
-dol/data/lbl_801A66F8.c:
-	.sbss       start:0x801A66F8 end:0x801A6700 align:8
-
-dol/data/lbl_801A6700.c:
-	.sbss       start:0x801A6700 end:0x801A6708 align:32
-
 dol/data/lbl_801A6708.c:
 	.sbss       start:0x801A6708 end:0x801A6710 align:8
-
-dol/data/lbl_801A6710.c:
-	.sbss       start:0x801A6710 end:0x801A6718 align:16
-
-dol/data/lbl_801A6718.c:
-	.sbss       start:0x801A6718 end:0x801A6720 align:8
-
-dol/data/lbl_801A6720.c:
-	.sbss       start:0x801A6720 end:0x801A6728 align:32
-
-dol/data/lbl_801A6730.c:
-	.sbss       start:0x801A6730 end:0x801A6738 align:16
-
-dol/data/lbl_801A6738.c:
-	.sbss       start:0x801A6738 end:0x801A6740 align:8
-
-dol/data/lbl_801A6740.c:
-	.sbss       start:0x801A6740 end:0x801A6748 align:32
-
-dol/data/BootInfo_801A6748.c:
-	.sbss       start:0x801A6748 end:0x801A6750 align:8
-
-dol/data/BI2DebugFlagHolder.c:
-	.sbss       start:0x801A6750 end:0x801A6758 align:16
-
-dol/data/ZeroF.c:
-	.sbss       start:0x801A6758 end:0x801A6760 align:8
-
-dol/data/ZeroPS.c:
-	.sbss       start:0x801A6760 end:0x801A6768 align:32
-
-dol/data/AreWeInitialized.c:
-	.sbss       start:0x801A6768 end:0x801A6770 align:8
 
 dol/data/__OSSavedRegionEnd.c:
 	.sbss       start:0x801A6770 end:0x801A6778 align:16

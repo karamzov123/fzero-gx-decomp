@@ -72,18 +72,18 @@ extern volatile s32 lbl_801A6584;
 /* Pending token is sampled separately for its index and generation. */
 extern volatile u32 lbl_801A6588;
 /* Frame counter shared with the timer handler. */
-extern volatile u8 lbl_801A6C30;
-extern PerfAllocFn lbl_801A6C34;
-extern u32 lbl_801A6C38;
-extern void (*lbl_801A6C3C)(u32);
 /* Shared with token/timer handlers; counter rereads are observable. */
-extern volatile u32 lbl_801A6C40;
-extern u32 lbl_801A6C44;
-extern PerfEvent *lbl_801A6C48;
-extern PerfFrame *lbl_801A6C4C;
-extern u32 lbl_801A6C50;
-extern u32 lbl_801A6C54;
-extern u32 lbl_801A6C58[2];
+u32 lbl_801A6C58[2];
+u32 lbl_801A6C54;
+u32 lbl_801A6C50;
+PerfFrame *lbl_801A6C4C;
+PerfEvent *lbl_801A6C48;
+u32 lbl_801A6C44;
+volatile u32 lbl_801A6C40; /* fzgx-allow: S2 SDK asynchronous state */
+void (*lbl_801A6C3C)(u32);
+u32 lbl_801A6C38;
+PerfAllocFn lbl_801A6C34;
+volatile u8 lbl_801A6C30; /* fzgx-allow: S2 SDK asynchronous state */
 extern const PerfColor lbl_801A71B8;
 extern char lbl_8012B5F8[];
 extern char lbl_8012B624[];
