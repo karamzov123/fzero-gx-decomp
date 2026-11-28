@@ -694,7 +694,7 @@ extern u32 fn_1_4D0A0(void);
 extern void fn_1_49738(u32);
 extern void fn_1_49748(f32);
 extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4D0D4(u32 *, f32);
+extern void fn_1_4D0D4(void *, f32);
 extern s32 fn_1_5233C;
 
 void fn_8_6F1C(void) {
@@ -915,7 +915,7 @@ extern void fn_1_4D0A0(void);
 extern void fn_1_49738(u32);
 extern void fn_1_49748(f32);
 extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4D0D4(Color8_71A8 *, f32);
+extern void fn_1_4D0D4(void *, f32);
 
 /* Pool primers: fix the TU literal pool's first-use order (dropped at integration). */
 #pragma section RX ".fzgxpool"
@@ -1061,7 +1061,7 @@ extern void fn_1_4D0A0(void);
 extern void fn_1_49738(u32);
 extern void fn_1_49748(f32);
 extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4D0D4(Color_8_7484 *, f32);
+extern void fn_1_4D0D4(void *, f32);
 extern void fn_1_5233C(void);
 
 /* Primes the TU literal pool in retail order (lbl_8_rodata_160). */
@@ -1383,7 +1383,7 @@ extern void fn_1_4D0A0(void);
 extern void fn_1_49738(void *);
 extern void fn_1_49748(f32);
 extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4D0D4(Color_8_7734 *, f32);
+extern void fn_1_4D0D4(void *, f32);
 extern void fn_1_5233C(void);
 
 
@@ -1608,7 +1608,7 @@ extern u32 fn_1_4D0A0(void);
 extern void fn_1_49738(u32);
 extern void fn_1_49748(f32);
 extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4D0D4(u32 *, f32);
+extern void fn_1_4D0D4(void *, f32);
 
 struct FzgxCopy_4 { u32 words[1]; };
 extern s32 fn_1_5233C;
@@ -1902,7 +1902,7 @@ extern void fn_1_4D0A0(void);
 extern void fn_1_49738(u32);
 extern void fn_1_49748(f32);
 extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4D0D4(fn_8_7C4C_Color8 *, f32);
+extern void fn_1_4D0D4(void *, f32);
 extern void fn_1_5233C(void);
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
@@ -2161,7 +2161,7 @@ extern void fn_1_4955C(f32, f32);
 extern void fn_1_495A0(f32);
 extern void fn_1_4D0A0(void);
 extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4D0D4(Color8 *, f32);
+extern void fn_1_4D0D4(void *, f32);
 
 #pragma section code_type ".fzgxpool"
 void fn_8_81AC_primerA(f64 *d, f32 *f, s32 i) {
@@ -2258,7 +2258,7 @@ extern void fn_1_5233C(void);
 extern void fn_1_49748(f32);
 extern void fn_1_4AE0C(const char *,...);
 typedef struct { u8 r,g,b,a; } fn_8_8440_Color;
-extern void fn_1_4D0D4(void *,f32);
+extern void fn_1_4D0D4(void *, f32);
 typedef struct { u8 pad[0xa2c]; const char *a[21]; const char *b[11]; const char *c[11]; } fn_8_8440_TextData;
 extern u32 fn_8_CC4C(u32,u32);
 extern void pool_f32(f32);
@@ -2595,7 +2595,7 @@ static void fn_8_86FC_fzgx_data_layout_lbl_8_data_7E50(void) {
 }
 #pragma section code_type ".text"
 
-extern void fn_1_4D0D4(fn_8_86FC_Color *,f32);
+extern void fn_1_4D0D4(void *, f32);
 extern u32 fn_8_CC4C(u32,u32);
 extern void primer_d(f64);
 extern void primer_f(f32);
@@ -2691,7 +2691,7 @@ extern void fn_1_49738(void (*)(void));
 extern void fn_1_49748(f32);
 extern void fn_1_4AE0C(const char *, ...);
 typedef struct { u8 r, g, b, a; } fn_8_89B8_Color;
-extern void fn_1_4D0D4(fn_8_89B8_Color *, f32);
+extern void fn_1_4D0D4(void *, f32);
 typedef struct {
     u8 pad[0xBA8];
     const char *a[24];
@@ -3500,7 +3500,7 @@ void fn_8_988C(void) {
 /* fzgx:end fn_8_988C */
 
 /* fzgx:begin fn_8_9B04 */
-extern u32 fn_80008BA8(u32, u32, u32);
+extern void fn_80008BA8(u32, u32, u32);
 extern u32 fn_8_5C54(u32);
 
 struct fn_8_9B04_lbl_8_bss_2A8 {
@@ -3782,7 +3782,7 @@ extern void fn_1_4D0A0(void);
 extern void fn_1_49738(u32);
 extern void fn_1_49748(f32);
 extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4D0D4(Color_8_9FB4 *, f32);
+extern void fn_1_4D0D4(void *, f32);
 extern f32 fn_1_9E14C(u32, CurveKey_8_9FB4 *, f32);
 
 /* Pool primers: fix the TU literal pool's first-use order (dropped at integration). */
@@ -4309,7 +4309,7 @@ extern u32 fn_1_4D0A0(void);
 extern void fn_1_49738(u32);
 extern void fn_1_49748(f32);
 extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4D0D4(u32 *, f32);
+extern void fn_1_4D0D4(void *, f32);
 extern void fn_1_494DC(s16);
 extern void fn_1_49514(u32 *);
 extern s32 fn_1_5233C;
@@ -4514,7 +4514,7 @@ extern void fn_1_4D0A0(void);
 extern void fn_1_49738(u32);
 extern void fn_1_49748(f32);
 extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4D0D4(u32 *, f32);
+extern void fn_1_4D0D4(void *, f32);
 extern u32 fn_1_5233C(void);
 
 
@@ -4695,7 +4695,7 @@ extern void fn_1_4D0A0(void);
 extern void fn_1_49738(void *);
 extern void fn_1_49748(f32);
 extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4D0D4(fn_8_ABBC_Color *, f32);
+extern void fn_1_4D0D4(void *, f32);
 extern void fn_1_5233C(void);
 
 void fn_8_ABBC(void) {
@@ -4900,7 +4900,7 @@ extern void fn_1_4D0A0(void);
 extern void fn_1_49738(void *);
 extern void fn_1_49748(f32);
 extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4D0D4(fn_8_ADF4_Color *, f32);
+extern void fn_1_4D0D4(void *, f32);
 extern void fn_1_5233C(void);
 
 
@@ -5122,7 +5122,7 @@ extern void fn_1_4D0A0(void);
 extern void fn_1_49738(void (*)(void));
 extern void fn_1_49748(f32);
 extern void fn_1_4AE0C(const char *, ...);
-extern void fn_1_4D0D4(u32 *, f32);
+extern void fn_1_4D0D4(void *, f32);
 extern void fn_1_5233C(void);
 
 static inline void fn_8_B138_set_layer(struct fn_8_B138_layer *layer, f32 a, f32 b, f32 c) {

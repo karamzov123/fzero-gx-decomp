@@ -423,7 +423,7 @@ typedef struct Fn1_42AD0_Skel {
     Fn1_42AD0_Anim prev_anim;
 } Fn1_42AD0_Skel;
 
-extern void fn_1_4270C(Fn1_42AD0_Skel *, void *, u32);
+extern void fn_1_4270C(void *, struct fn_1_4270C_Arg1 *, u32);
 extern void fn_1_433A4(Fn1_42AD0_Anim *, Fn1_42AD0_Anim *);
 
 extern void fn_8006E5FC(void *);
@@ -439,7 +439,7 @@ void fn_1_42AD0(Fn1_42AD0_Skel *skel, void *data, u32 arg2, u16 blend, u32 flags
     u16 mode;
 
     if (blend == 0 || (skel->flags & 0x100)) {
-        fn_1_4270C(skel, data, arg2);
+        fn_1_4270C(skel, (struct fn_1_4270C_Arg1 *)data, arg2);
         return;
     }
     start = skel->anim.start;
@@ -488,7 +488,7 @@ void fn_1_42AD0(Fn1_42AD0_Skel *skel, void *data, u32 arg2, u16 blend, u32 flags
             bone->prev_scale = bone->scale;
         }
     }
-    fn_1_4270C(skel, data, arg2);
+    fn_1_4270C(skel, (struct fn_1_4270C_Arg1 *)data, arg2);
     new_length = (skel->anim.end - skel->anim.start);
     if (keep) {
         skel->flags |= 1;
@@ -558,7 +558,7 @@ typedef struct Fn142E74Object {
 
 extern void fn_1_438AC(Fn142E74Object *object, Fn142E74Entry *entry, s32 arg2);
 extern void fn_1_433E0(Fn142E74Object *object);
-extern void fn_1_4300C(Fn142E74Object *object);
+extern void fn_1_4300C(void *object);
 
 void fn_1_42E74(Fn142E74Object *object) {
     s32 i;
@@ -609,7 +609,8 @@ typedef struct Fn14300CObject {
     u8 pad1[0x38];
 } Fn14300CObject;
 
-void fn_1_4300C(Fn14300CObject *object) {
+void fn_1_4300C(void *arg) {
+    Fn14300CObject *object = (Fn14300CObject *)arg;
     fn_1_43264((u8 *)object + 0x40, object->value);
     if (object->flags & 1) {
         fn_1_43264((u8 *)object + 0x58, object->value);

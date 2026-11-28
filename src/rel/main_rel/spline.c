@@ -1,4 +1,5 @@
 #include "types.h"
+extern void fn_1_F5D94(void *);
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
 
@@ -1321,6 +1322,7 @@ void fn_1_F7578(void) {
 
 /* fzgx:begin fn_1_F75D8 noprologue */
 #include "types.h"
+extern void fn_1_F5D94(void *);
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/light.h"
 #include "psvec.h"
@@ -2590,6 +2592,7 @@ void fn_1_F9C6C(void) {
 
 /* fzgx:begin fn_1_F9CA0 noprologue */
 #include "types.h"
+extern void fn_1_F5D94(void *);
 
 extern struct fn_1_F9CA0_lbl_1_bss_7F0C0 lbl_1_bss_7F0C0;
 
@@ -2692,6 +2695,7 @@ void fn_1_F9E4C(void) {
 
 /* fzgx:begin fn_1_F9E80 noprologue */
 #include "types.h"
+extern void fn_1_F5D94(void *);
 
 extern struct fn_1_F9E80_lbl_1_bss_7F0C0 lbl_1_bss_7F0C0;
 
@@ -2712,6 +2716,7 @@ u32 fn_1_F9E80(u32 arg0, u32 arg1) {
 
 /* fzgx:begin fn_1_F9EB0 noprologue */
 #include "types.h"
+extern void fn_1_F5D94(void *);
 
 extern struct fn_1_F9EB0_lbl_1_bss_7F0C0 lbl_1_bss_7F0C0;
 
@@ -2743,6 +2748,7 @@ void fn_1_F9EE4(s32 arg0) {
 
 /* fzgx:begin fn_1_F9F2C noprologue */
 #include "types.h"
+extern void fn_1_F5D94(void *);
 
 extern u8 lbl_1_bss_7F0C0[];
 
@@ -2910,6 +2916,7 @@ u32 fn_1_FA180(u8 arg0, u8 arg1) {
 
 /* fzgx:begin fn_1_FA1A8 noprologue */
 #include "types.h"
+extern void fn_1_F5D94(void *);
 
 extern u32 fn_1_FA69C(u32);
 

@@ -799,3 +799,10 @@ Three targeted fixes in `tools/fzgx/tutruth.py` (recursive `#include` scanning f
 - `rel/main_rel/camera_b.c`: 7 -> 6 units (appended Japan/PAL fragments to `camera_b_regional.c`)
 - `rel/main_rel/get_line.c`: 3 -> 2 units (`fn_1_1071E8..fn_1_10780C`)
 - `rel/customize/toolkit.c`: 13 -> 12 units (`fn_3_1BA20..fn_3_1BF08`)
+
+Follow-up declaration reconciliation (`fn_1_F5D94`, `fn_1_4270C`, `fn_1_4300C`, `fn_1_12F118`, `fn_1_36AD0`, `fn_80008BA8`, `fn_1_4D0D4`) + greedy `relmerge.py --keep` eliminated 6 more REL code units (`code_units` 1242 -> 1236, `pool_remapped_units` 580 -> 578), verified across `GFZP01`, `GFZJ01`, `GFZE01` (`16 files OK`), and `fzgx lint` (0 findings):
+
+- `rel/main_rel/archive.c`: 35 -> 32 units (3-unit merge `fn_1_12C5E4..fn_1_12CB04` + 2-unit merge `fn_1_12CCB0..fn_1_12CEA8`)
+- `rel/main_rel/spline.c`: 16 -> 15 units (`fn_1_F4F08..fn_1_F5D94`)
+- `rel/main_rel/motasglist_b.c`: 11 -> 10 units (`fn_1_4270C..fn_1_42AD0`)
+- `rel/title/operation.c`: 31 -> 30 units (`fn_8_988C..fn_8_9B04`)

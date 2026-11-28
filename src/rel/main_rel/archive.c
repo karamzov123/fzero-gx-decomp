@@ -818,7 +818,7 @@ extern void strcat(void *arg0, void *arg1);
 extern s32 fn_1_F89E4(u8 value);
 
 extern u32 lbl_1_rodata_8160[4];
-extern u8 *fn_1_36AD0(void);
+extern void *fn_1_36AD0(void);
 
 typedef struct {
     u8 pad_0[0x81A8];
@@ -1032,7 +1032,7 @@ u8 pad2[4];
 };
 
 
-extern u8* fn_1_36AD0(void);
+extern void *fn_1_36AD0(void);
 
 
 extern u32 fn_1_151BE8(s16 arg0, s16 arg1);
@@ -1063,7 +1063,7 @@ extern void OSPanic(u8 *arg0, s32 arg1, u8 *arg2, ...);
 extern void strcat(void *arg0, void *arg1);
 
 
-extern u8* fn_1_36AD0(void);
+extern void *fn_1_36AD0(void);
 
 typedef struct {
     u32 unk_0;
@@ -1091,7 +1091,7 @@ void fn_1_12B5B4(s16 arg0, s16 arg1)
 /* fzgx:begin fn_1_12B664 */
 extern void fn_1_A2D84(u32);
 extern int fn_1_8623C(void);
-extern u8 *fn_1_36AD0(void);
+extern void *fn_1_36AD0(void);
 extern u32 fn_1_151BE8(s16, s16);
 
 typedef struct {
@@ -2021,8 +2021,8 @@ typedef struct {
     u8 pad_a1[0x1f];
 } fn_1_12C7B8_FnEntry;
 
-extern fn_1_12C7B8_FnEntry *fn_1_12F118(void);
-extern fn_1_12C7B8_FnEntry *fn_1_36AD0(void);
+extern void *fn_1_12F118(void);
+extern void *fn_1_36AD0(void);
 
 s16 fn_1_12C7B8(s16 arg) {
     fn_1_12C7B8_FnEntry *table;
@@ -2072,7 +2072,7 @@ typedef struct Record {
 } Record;
 extern MappingTable lbl_1_rodata_8180;
 extern void *fn_1_12F118(void);
-extern u8 *fn_1_36AD0(void);
+extern void *fn_1_36AD0(void);
 
 s16 fn_1_12C930(s16 arg0) {
     MappingTable table = lbl_1_rodata_8180;
@@ -2131,8 +2131,8 @@ typedef struct {
     u8 pad_a1[0x1f];
 } fn_1_12CB04_FnEntry;
 
-extern fn_1_12CB04_FnEntry *fn_1_12F118(void);
-extern fn_1_12CB04_FnEntry *fn_1_36AD0(void);
+extern void *fn_1_12F118(void);
+extern void *fn_1_36AD0(void);
 
 static inline s16 fn_1_12CB04_inline(s16 arg) {
     fn_1_12CB04_FnEntry *table;
@@ -2191,8 +2191,8 @@ typedef struct {
     u8 pad_a1[0x1f];
 } fn_1_12CCB0_FnEntry;
 
-extern fn_1_12CCB0_FnEntry *fn_1_12F118(void);
-extern fn_1_12CCB0_FnEntry *fn_1_36AD0(void);
+extern void *fn_1_12F118(void);
+extern void *fn_1_36AD0(void);
 
 static inline s16 fn_1_12C7B8(s16 arg) {
     fn_1_12CCB0_FnEntry *table;
@@ -2252,7 +2252,7 @@ s16 fn_1_12CCB0(s16 arg0, s16 arg1) {
 
 /* fzgx:begin fn_1_12CEA8 */
 extern void *fn_1_12F118(void);
-extern u8 *fn_1_36AD0(void);
+extern void *fn_1_36AD0(void);
 extern void fn_1_12D354(void *, void *, void *);
 extern u32 fn_1_8F198(u32, u32, void *, u32);
 typedef struct {
@@ -2691,7 +2691,7 @@ typedef struct {
     u8 pad_81A1[0x1F];
 } fn_1_12D404_Record;
 extern void *fn_1_12F118(void);
-extern u8 *fn_1_36AD0(void);
+extern void *fn_1_36AD0(void);
 extern void fn_1_8F198(void *, s32, void *, u32);
 extern void fn_1_8F45C(Fn1_8F45C_Object *, u32, void *, u32);
 extern void *fn_1_435C(void *);
@@ -2840,7 +2840,7 @@ extern void * fn_1_435C(void *);
 extern void fn_1_426C(u32);
 extern void fn_1_8F494(void *);
 extern void * fn_1_12F118(void);
-extern u8 * fn_1_36AD0(void);
+extern void *fn_1_36AD0(void);
 
 /* 0x20-byte slots overlaying lbl_1_bss_8B3A0 */
 typedef struct {
@@ -3135,7 +3135,7 @@ extern void fn_1_933D8(Fn12E0B8_Car *, void *, u16);
 
 
 extern void * fn_1_12F118(void);
-extern u8* fn_1_36AD0(void);
+extern void *fn_1_36AD0(void);
 extern u32 fn_1_95120(void *arg);
 
 
@@ -3304,7 +3304,7 @@ typedef struct Cars { Car *first; Car *extra; } Cars;
 
 extern u8 lbl_1_rodata_8180[164];
 extern void *fn_1_12F118(void);
-extern u8 *fn_1_36AD0(void);
+extern void *fn_1_36AD0(void);
 typedef struct Sig_fn_1_41488_Fn41488Data {
     u32 count; char *strings;
 } Sig_fn_1_41488_Fn41488Data;
@@ -3421,7 +3421,7 @@ typedef struct {
 } fn_1_12ECA8_FnEntry;
 
 extern fn_1_12ECA8_FnEntry *fn_1_12F118(void);
-extern fn_1_12ECA8_FnEntry *fn_1_36AD0(void);
+extern void *fn_1_36AD0(void);
 
 static inline s16 fn_1_12ECA8_lookup(s16 arg) {
     fn_1_12ECA8_FnEntry *table;
