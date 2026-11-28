@@ -7551,9 +7551,9 @@ static u32 fzgx_pool_lbl_3_data_178[(0x228-0x178)/4] = { /* fzgx-allow: A1 retai
     0xDF5B82E0, 0x82C75D82, 0xE882DC82, 0xB7814282,
     0xE682EB82, 0xB582A282, 0xC582B782, 0xA93F0A00,
 };
-static union { u32 w[6]; char *v[6]; } fzgx_pool_init_lbl_3_data_228 = {{  /* fzgx-allow: A1 retail data bytes and bindings */
-    (u32)&fzgx_pool_lbl_3_data_178, (u32)&lbl_3_data_100, (u32)&lbl_3_data_100, (u32)&lbl_3_data_100,
-    (u32)&lbl_3_data_100, (u32)&lbl_3_data_1C0
+static union { char *v[6]; u32 w[6]; } fzgx_pool_init_lbl_3_data_228 = {{  /* fzgx-allow: A1 retail data bytes and bindings */
+    (char *)&fzgx_pool_lbl_3_data_178, (char *)&lbl_3_data_100, (char *)&lbl_3_data_100, (char *)&lbl_3_data_100,
+    (char *)&lbl_3_data_100, (char *)&lbl_3_data_1C0
 }};
 static u32 fzgx_pool_lbl_3_data_240[(0x2E4-0x240)/4] = { /* fzgx-allow: A1 retail data bytes and bindings */
     0x53656C65, 0x63742074,

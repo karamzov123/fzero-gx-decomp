@@ -5130,7 +5130,7 @@ struct fn_1_130EE8_lbl_1_bss_8CA40 {
     u32 unk_28;
 };
 
-extern s32 fn_1_3F8C(u32, u32, u32, u32);
+extern s32 fn_1_3F8C(void *, void *, u32, u32);
 extern struct fn_1_130EE8_lbl_1_bss_8CA40 lbl_1_bss_8CA40;
 extern u32 fn_1_435C(u32);
 extern u32 lbl_1_data_40E7C;
@@ -5152,10 +5152,10 @@ void fn_1_130EE8(u32 arg0, u32 arg1) {
     p_lbl_1_bss_8CA40->unk_1C = arg0;
     p_lbl_1_bss_8CA40->unk_20 = arg1;
     fn_1_435C(arg0);
-    t1 = fn_1_3F8C((u32)&lbl_1_data_40E7C, (u32)fn_1_130F98, 0, 8);
+    t1 = fn_1_3F8C(&lbl_1_data_40E7C, (void *)fn_1_130F98, 0, 8);
     p_lbl_1_bss_8CA40->unk_24 = t1;
     fn_1_435C(arg1);
-    t3 = fn_1_3F8C((u32)&lbl_1_data_40E90, (u32)fn_1_131000, 0, 8);
+    t3 = fn_1_3F8C(&lbl_1_data_40E90, (void *)fn_1_131000, 0, 8);
     p_lbl_1_bss_8CA40->unk_28 = t3;
 }
 /* fzgx:end fn_1_130EE8 */
