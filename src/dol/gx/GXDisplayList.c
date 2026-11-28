@@ -10,7 +10,7 @@ typedef struct FifoBackup {
 
 FifoBackup lbl_801783A0;
 extern volatile u32 *__piReg; /* hardware register */
-extern struct __GXFifoObj *lbl_801A6C28;
+struct __GXFifoObj *lbl_801A6C28;
 
 extern struct __GXFifoObj *fn_80032360(void);
 extern void fn_8003458C(void);

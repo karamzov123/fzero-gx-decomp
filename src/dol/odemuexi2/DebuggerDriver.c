@@ -21,7 +21,7 @@ int OSRestoreInterrupts(int enabled);
 // Hardware or OS state can change asynchronously.
 volatile u32 __EXIRegs[] : FZGX_ADDR___EXIRegs;
 
-extern u8 lbl_801A6688;
+u8 lbl_801A6688 = 0x80U;
 
 BOOL fn_8008FC3C(void *buf, s32 len, u32 type);
 

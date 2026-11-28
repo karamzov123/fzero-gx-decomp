@@ -75,7 +75,7 @@ extern f32 lbl_801A74A8;
 extern struct fn_80078D60_gx_T *gx;
 extern u32 lbl_801A6628[2];
 extern u32 lbl_801A6DB0;
-extern s32 lbl_801A6DB8;
+s32 lbl_801A6DB8;
 extern u8 lbl_801A6DB4;
 
 extern u32 fn_80075908(u32, u32);

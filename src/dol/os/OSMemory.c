@@ -133,7 +133,12 @@ __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterr
 
 void OSRegisterResetFunction(OSResetFunctionInfo *func);
 
-extern OSResetFunctionInfo ResetFunctionInfo;
+OSResetFunctionInfo ResetFunctionInfo = {
+    OnReset,
+    0x7F,
+    NULL,
+    NULL,
+};
 
 void __OSInitMemoryProtection() {
     u32 padding[8];

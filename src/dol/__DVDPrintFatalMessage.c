@@ -18,7 +18,7 @@ int strncmp(const char *, const char *, size_t);
 BOOL DVDCompareDiskID(DVDDiskID *id1, DVDDiskID *id2);
 
 /* --- dol/__DVDPrintFatalMessage.c --- */
-extern u32 lbl_801A6908;
+u32 lbl_801A6908;
 
 void __DVDPrintFatalMessage(void) {
     if (lbl_801A6908 != 0) {

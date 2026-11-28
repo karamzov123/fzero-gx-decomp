@@ -64,8 +64,8 @@ typedef struct {
 } AdxfPartitionEntry;
 
 extern s32 lbl_80186764;
-extern ADXFFile lbl_80186B68[16];
-extern u32 lbl_80186768[];
+ADXFFile lbl_80186B68[16];
+u32 lbl_80186768[256];
 
 extern void fn_80046738(void);
 extern void fn_80046718(void);

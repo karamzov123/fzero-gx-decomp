@@ -40,7 +40,7 @@ struct AXAllocStack {
 
 extern AXVPBNode *lbl_8015D100[32];
 extern AXVPBNode *lbl_8015D180[32];
-extern u32 lbl_801A6AB8;
+u32 lbl_801A6AB8;
 extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL);
 extern void fn_80022E68(AXVPBNode *);

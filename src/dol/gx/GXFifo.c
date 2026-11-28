@@ -15,7 +15,7 @@ extern OSThread *lbl_801A6BF8;  /* thread suspended on FIFO overflow */
 extern GXBool lbl_801A6BFC;     /* CPU and GP share one FIFO */
 extern u32 lbl_801A6C00;
 extern GXBreakPtCallback lbl_801A6C04;
-extern u32 lbl_801A6C08;
+u32 lbl_801A6C08;
 
 s32 OSResumeThread(OSThread *thread);
 s32 OSSuspendThread(OSThread *thread);

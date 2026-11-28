@@ -5,7 +5,11 @@
  * (_savefpr_N/_restfpr_N/_savegpr_N/_restgpr_N, addressed off r11 by compiler-generated
  * prologues), the 64-bit integer helpers and the float conversions, with no compiler frames. */
 
-extern const f64 lbl_80094E30[3];
+const f64 lbl_80094E30[3] = {
+    0.0,
+    4294967296.0,
+    2147483648.0,
+};
 
 void _savefpr_14(void);
 void _savefpr_15(void);

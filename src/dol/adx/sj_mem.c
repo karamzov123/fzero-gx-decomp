@@ -261,7 +261,10 @@ typedef struct {
 } Fn80057B9CEntry;
 
 extern u8 lbl_801322D0[48];
-extern u8 lbl_800922E0[16];
+const u8 lbl_800922E0[16] = {
+    0xDDU, 0x9EU, 0xEEU, 0x41U, 0x16U, 0x79U, 0x11U, 0xD2U,
+    0x93U, 0x6CU, 0x00U, 0x60U, 0x08U, 0x94U, 0x48U, 0xBCU,
+};
 extern void fn_80057D60(void);
 
 Fn80057B9CEntry *fn_80057B9C(void *arg0, void *arg1) {
@@ -281,7 +284,7 @@ Fn80057B9CEntry *fn_80057B9C(void *arg0, void *arg1) {
     entry->vtable = lbl_801322D0;
     entry->arg0 = arg0;
     entry->arg1 = arg1;
-    entry->type = lbl_800922E0;
+    entry->type = (u8 *)lbl_800922E0;
     entry->callback = fn_80057D60;
     entry->self = entry;
     entry->link = entry->arg1;
