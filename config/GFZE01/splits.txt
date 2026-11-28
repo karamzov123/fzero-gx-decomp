@@ -19,6 +19,7 @@ dol/__OSInitAudioSystem.c:
 
 dol/os/OSLink.c:
 	.text       start:0x8000DD60 end:0x8000E794 align:4
+	.data       start:0x80123A90 end:0x80123AE0 align:4
 
 dol/os/OSMemory.c:
 	.text       start:0x8000E794 end:0x8000EA84 align:4
@@ -26,6 +27,7 @@ dol/os/OSMemory.c:
 
 dol/os/OSReboot.c:
 	.text       start:0x8000EAF4 end:0x8000EE70 align:4
+	.bss        start:0x8015BFA0 end:0x8015BFC0 align:4
 	.sbss       start:0x801A67C0 end:0x801A67D0 align:4
 
 dol/os/OSReset.c:
@@ -79,6 +81,7 @@ dol/fn_8008596C.c:
 
 dol/trk/support.c:
 	.text       start:0x8008A5AC end:0x8008AF40 align:4
+	.rodata     start:0x80095A78 end:0x80095B20 align:4
 	.bss        start:0x801A50B0 end:0x801A50B8 align:8
 
 dol/odemuexi2/DebuggerDriver.c:
@@ -192,6 +195,7 @@ dol/adx/adx_bwav.c:
 dol/adx/adx_mgc.c:
 	.text       start:0x8004E4DC end:0x8004EC34 align:4
 	.data       start:0x8012B918 end:0x8012B938 align:4
+	.bss        start:0x8017E980 end:0x80186630 align:4
 
 dol/trk/msg.c:
 	.text       start:0x80088B00 end:0x80088B44 align:4
@@ -470,6 +474,7 @@ dol/sasnd/sasnd_ctrl.c:
 
 dol/adx/mfci.c:
 	.text       start:0x80059BAC end:0x8005A5BC align:4
+	.bss        start:0x80190178 end:0x80190B70 align:4
 
 dol/adx/sj_uni.c:
 	.text       start:0x8005870C end:0x800587A8 align:4
@@ -888,6 +893,7 @@ dol/CARDGetSerialNo.c:
 
 dol/si/SISamplingRate.c:
 	.text       start:0x800132D4 end:0x800133DC align:4
+	.data       start:0x80123C68 end:0x80123D00 align:4
 
 dol/mtx/mtx.c:
 	.text       start:0x80015B24 end:0x80015D7C align:4
@@ -1035,9 +1041,6 @@ dol/gx/GXDisplayList.c:
 
 dol/data/lbl_8015B920.c:
 	.bss        start:0x8015B920 end:0x8015BE40 align:8
-
-dol/data/lbl_8015BFA0.c:
-	.bss        start:0x8015BFA0 end:0x8015BFC0 align:32
 
 dol/data/CommandList.c:
 	.bss        start:0x8015CD70 end:0x8015CDAC align:8
@@ -1439,9 +1442,6 @@ dol/data/lbl_8017E5A8.c:
 dol/data/lbl_8017E5B8.c:
 	.bss        start:0x8017E5B8 end:0x8017E980 align:8
 
-dol/data/lbl_8017E980.c:
-	.bss        start:0x8017E980 end:0x80186630 align:8
-
 dol/data/lbl_80186630.c:
 	.bss        start:0x80186630 end:0x80186640 align:8
 
@@ -1496,9 +1496,6 @@ dol/data/lbl_8018B2A0.c:
 dol/data/lbl_8018F2A8.c:
 	.bss        start:0x8018F2A8 end:0x8018FEB0 align:8
 
-dol/data/lbl_80190178.c:
-	.bss        start:0x80190178 end:0x80190B70 align:8
-
 dol/data/lbl_80190B70.c:
 	.bss        start:0x80190B70 end:0x80190C78 align:8
 
@@ -1520,23 +1517,11 @@ dol/data/lbl_80122F50.c:
 dol/data/lbl_801230D0.c:
 	.data       start:0x801230D0 end:0x80123A60 align:16
 
-dol/data/lbl_80123A90.c:
-	.data       start:0x80123A90 end:0x80123AB8 align:16
-
-dol/data/lbl_80123AB8.c:
-	.data       start:0x80123AB8 end:0x80123AE0 align:8
-
 dol/data/lbl_80123B50.c:
 	.data       start:0x80123B50 end:0x80123BA8 align:16
 
 dol/data/lbl_80123BB8.c:
 	.data       start:0x80123BB8 end:0x80123C68 align:8
-
-dol/data/XYNTSC.c:
-	.data       start:0x80123C68 end:0x80123C98 align:8
-
-dol/data/lbl_80123C98.c:
-	.data       start:0x80123C98 end:0x80123D00 align:8
 
 dol/data/lbl_80123D00.c:
 	.data       start:0x80123D00 end:0x80123FD8 align:32
@@ -2433,8 +2418,8 @@ dol/data/lbl_800922F0.c:
 dol/data/lbl_80095010.c:
 	.rodata     start:0x80095010 end:0x80095648 align:8
 
-dol/data/lbl_80095A78.c:
-	.rodata     start:0x80095A78 end:0x80095BB8 align:8
+dol/data/lbl_80095B20.c:
+	.rodata     start:0x80095B20 end:0x80095BB8 align:8
 
 dol/data/RunQueue.c:
 	.bss        start:0x8015C018 end:0x8015CA10 align:8
