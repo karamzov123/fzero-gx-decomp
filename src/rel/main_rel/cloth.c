@@ -148,11 +148,9 @@ void fn_1_101AE8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     v2 = p_lbl_1_bss_85250->unk_18;
     v5 = arg3;
     if (v2 != 0) {
-    v5 = (u32)&(*((struct fn_1_101AE8_lbl_801A6410 *)&lbl_801A6410));
-    v3 = (u32)&lbl_1_data_3F17C;
-    v4 = *(u32 *)(v5);
+    v4 = (*((struct fn_1_101AE8_lbl_801A6410 *)&lbl_801A6410)).unk_0;
     v5 = 257;
-    t6 = fn_1_46B4(v4, v2, (void *)(v3), v5);
+    t6 = fn_1_46B4(v4, v2, (void *)&lbl_1_data_3F17C, v5);
     v4 = t6;
     p_lbl_1_bss_85250->unk_18 = 0;
     }

@@ -1526,7 +1526,7 @@ v.y = loc_110.x0;
 v.z = loc_110.y0;
 loc_80 = v;
 }
-lbl_8006DBAC((Vec3 *)(entry + (s32)&((Sig_camera_get_target_orientation_camera_get_target_orientation_CameraObject *)0)->unk_594));
+lbl_8006DBAC((Vec3 *)(entry + (size_t)&((Sig_camera_get_target_orientation_camera_get_target_orientation_CameraObject *)0)->unk_594));
 lbl_8006E1B0(&loc_80, &loc_BC);
 loc_C8 = PV(fzgx_pool_rodata_lbl_1_rodata_200_60) ;
 lbl_8006E1C0(&loc_C8, &loc_C8);
@@ -1544,7 +1544,7 @@ arg0->unk_1F0 = ((arg0->unk_1F0) < (P32(fzgx_pool_rodata_lbl_1_rodata_230)) ? (P
 lbl_8006D5A4(&arg0->unk_1E4, &loc_BC, &arg0->unk_10, arg0->unk_1F0);
 lbl_8006D5A4(&arg0->unk_28, &loc_98, &arg0->unk_28, P32(fzgx_pool_rodata_lbl_1_rodata_200_C0) );
 lbl_8006D5A4(&arg0->unk_64, &loc_C8, &arg0->unk_64, P32(fzgx_pool_rodata_lbl_1_rodata_200_C0) );
-lbl_8006DD14((entry + (s32)&((Sig_camera_get_target_orientation_camera_get_target_orientation_CameraObject *)0)->unk_EC), &arg0->unk_34);
+lbl_8006DD14((entry + (size_t)&((Sig_camera_get_target_orientation_camera_get_target_orientation_CameraObject *)0)->unk_EC), &arg0->unk_34);
 arg0->unk_8 = ((f32)((arg0->unk_8) + ((P64(fzgx_pool_rodata_lbl_1_rodata_200_158)) - (arg0->unk_8)) * (P64(fzgx_pool_rodata_lbl_1_rodata_200_150)))) ;
 break;
 }

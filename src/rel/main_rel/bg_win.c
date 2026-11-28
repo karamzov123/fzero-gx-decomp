@@ -1730,7 +1730,7 @@ void fn_1_15E44C(void) {
         lbl_1_bss_8FE7C = 0;
         if (count - state < 4 && index != -1) {
             s32 offset = index * 0x34;
-            Obj_1_bss_8FDA8 *entry = (Obj_1_bss_8FDA8 *)((u32)&fzgx_obj_lbl_1_bss_8FDA8 + offset);
+            Obj_1_bss_8FDA8 *entry = (Obj_1_bss_8FDA8 *)((u8 *)&fzgx_obj_lbl_1_bss_8FDA8 + offset);
             entry->unk_0 |= 0x10;
             result = (void *)fn_1_435C(value);
             fn_1_3F8C((u32)lbl_1_data_4C980, (u32)fn_1_15E1E8, (u32)&entry->unk_9, 13);

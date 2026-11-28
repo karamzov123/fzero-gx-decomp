@@ -121,7 +121,7 @@ void fn_1_4A00(s32 enabled, u8 mode, void *value) {
     lbl_1_data_2CDC.unk_0 = mode;
     lbl_1_data_2CDC.unk_C = (u32)value;
     allocated = (void *)fn_1_435C((u32)value);
-    data->unk_6 = fn_1_3F8C(lbl_1_data_2CEC, (void (*)(void))fn_1_4E60, (u32)&lbl_1_data_2CDC, 0);
+    data->unk_6 = fn_1_3F8C(lbl_1_data_2CEC, (void (*)(void))fn_1_4E60, &lbl_1_data_2CDC, 0);
     fn_1_4010(data->unk_6, fn_1_4DE0);
     fn_1_435C((u32)allocated);
 }

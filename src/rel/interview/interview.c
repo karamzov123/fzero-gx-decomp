@@ -18057,7 +18057,7 @@ struct fn_17_4FE0_lbl_801A6410 {
     u32 unk_0;
 };
 
-extern u32 fn_1_46B4(u32, u32, u32, u32);
+extern u32 fn_1_46B4(u32, u32, const void *, u32);
 
 void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     struct fn_17_4FE0_lbl_17_bss_0 *p_lbl_17_bss_0;
@@ -18092,10 +18092,9 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     v1 = p_lbl_17_bss_0->unk_308;
     fn_1_7F934((void *)v1);
     v2 = p_lbl_17_bss_0->unk_308;
-    v4 = (u32)&lbl_17_data_63E50;
     v1 = *(u32 *)&lbl_801A6410;
     v3 = 3134;
-    t2 = fn_1_46B4(v1, v2, v4, v3);
+    t2 = fn_1_46B4(v1, v2, &lbl_17_data_63E50, v3);
     v1 = t2;
     p_lbl_17_bss_0->unk_308 = 0;
     }
@@ -18107,10 +18106,9 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     if (v5 != 0) {
     fn_1_14DBCC((void *)v7);
     v6 = p_lbl_17_bss_0->unk_30C;
-    v9 = (u32)&lbl_17_data_63E50;
     v7 = *(u32 *)&lbl_801A6410;
     v8 = 3139;
-    t4 = fn_1_46B4(v7, v6, v9, v8);
+    t4 = fn_1_46B4(v7, v6, &lbl_17_data_63E50, v8);
     v7 = t4;
     p_lbl_17_bss_0->unk_30C = 0;
     }
@@ -18124,7 +18122,7 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     if (p_lbl_17_bss_0->unk_8 != 0) {
     fn_1_FDFF4();
     v12 = (*(struct fn_17_4FE0_lbl_801A6410 *)&lbl_801A6410).unk_0;
-    t7 = fn_1_46B4(v12, p_lbl_17_bss_0->unk_8, (u32)&lbl_17_data_63E50, 3152);
+    t7 = fn_1_46B4(v12, p_lbl_17_bss_0->unk_8, &lbl_17_data_63E50, 3152);
     v12 = t7;
     }
 }

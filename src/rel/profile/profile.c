@@ -3312,7 +3312,7 @@ struct fn_16_B24_lbl_1_bss_6EAD0 {
     u32 unk_0;
 };
 
-extern s32 fn_1_3F8C(u32, u32, u32, u32);
+extern s32 fn_1_3F8C(const void *, void *, u32, u32);
 extern struct fn_16_B24_lbl_1_bss_6EAD0 lbl_1_bss_6EAD0;
 extern void fn_16_4E90(void);
 extern u32 fn_1_A1588(u32, u32);
@@ -3331,7 +3331,7 @@ void fn_16_B24(void) {
     fn_1_435C(lbl_16_bss_150);
     fn_1_4A00(1, 15, lbl_16_bss_150);
     lbl_16_bss_B0B4 = 0;
-    t2 = fn_1_3F8C((u32)&lbl_16_data_82D3C, (u32)fn_16_4E90, 0, 8);
+    t2 = fn_1_3F8C(&lbl_16_data_82D3C, (void *)fn_16_4E90, 0, 8);
     lbl_16_data_82B00 = t2;
     lbl_16_bss_21C = -1;
     v1 = 0;
@@ -38200,7 +38200,7 @@ void fn_16_2328(void) {
     fn_1_435C(lbl_16_bss_150);
     fn_1_4A00(1, 15, lbl_16_bss_150);
     lbl_16_bss_B0B4 = 0;
-    t2 = fn_1_3F8C((u32)&lbl_16_data_82D98, (u32)fn_16_6CD8, 0, 8);
+    t2 = fn_1_3F8C(&lbl_16_data_82D98, fn_16_6CD8, 0, 8);
     lbl_16_data_82B00 = t2;
     lbl_16_bss_21C = -1;
 }
@@ -40983,7 +40983,7 @@ extern u32 fn_1_4955C(f32, f32);
 extern u32 fn_1_495B0(u32);
 extern u32 fn_1_4965C(u32);
 extern u32 fn_1_496FC(f32, f32);
-extern u32 fn_1_4AE0C(u32, ...);
+extern u32 fn_1_4AE0C(const void *, ...);
 extern u32 lbl_16_data_83524;
 
 struct fn_16_6CD8_lbl_16_rodata_58 {
@@ -41005,7 +41005,7 @@ void fn_16_6CD8(void) {
     v0 = p_lbl_16_rodata_58->unk_20;
     fn_1_4955C(v0, v0);
     fn_1_496FC(p_lbl_16_rodata_58->unk_140, p_lbl_16_rodata_58->unk_1A0);
-    fn_1_4AE0C((u32)&lbl_16_data_83524);
+    fn_1_4AE0C(&lbl_16_data_83524);
     fn_1_133DBC(0);
 }
 /* fzgx:end fn_16_6CD8 */
