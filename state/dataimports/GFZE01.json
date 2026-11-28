@@ -22312,32 +22312,6 @@
     "unit_size": 60,
     "unit_start": 2148912496
   },
-  "main:DBVerbose": {
-    "address": 2149214292,
-    "align": 4,
-    "declarations": [
-      {
-        "declaration": "u32 DBVerbose",
-        "path": "src/dol/db/db.c"
-      }
-    ],
-    "definition": "u32 DBVerbose",
-    "method": "declared-bss",
-    "module": "main",
-    "references": [
-      "DBInit"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/__DBInterface.c",
-    "symbol": "DBVerbose",
-    "unit_align": 16,
-    "unit_size": 8,
-    "unit_start": 2149214288
-  },
   "main:DSPInitCode": {
     "address": 2148673448,
     "align": 8,
@@ -23663,37 +23637,6 @@
     "unit_align": 8,
     "unit_size": 48,
     "unit_start": 2148678760
-  },
-  "main:__DBInterface": {
-    "address": 2149214288,
-    "align": 16,
-    "declarations": [
-      {
-        "declaration": "u32 __DBInterface",
-        "path": "src/dol/db/db.c"
-      },
-      {
-        "declaration": "struct __DBIsExceptionMarked___DBInterface_T *__DBInterface",
-        "path": "src/dol/db/db.c"
-      }
-    ],
-    "definition": "u32 __DBInterface",
-    "method": "declared-bss",
-    "module": "main",
-    "references": [
-      "DBInit",
-      "__DBIsExceptionMarked"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/__DBInterface.c",
-    "symbol": "__DBInterface",
-    "unit_align": 16,
-    "unit_size": 8,
-    "unit_start": 2149214288
   },
   "main:__DVDLongFileNameFlag": {
     "address": 2149214388,
@@ -35459,6 +35402,32 @@
     "unit_size": 16,
     "unit_start": 2149049768
   },
+  "main:lbl_8017E5B8": {
+    "address": 2149049784,
+    "align": 8,
+    "declarations": [
+      {
+        "declaration": "int lbl_8017E5B8",
+        "path": "src/dol/ADXPD_ExecHndl.c"
+      }
+    ],
+    "definition": "int lbl_8017E5B8",
+    "method": "declared-bss",
+    "module": "main",
+    "references": [
+      "ADXPD_ExecHndl"
+    ],
+    "relocations": [],
+    "section": ".bss",
+    "section_size": 968,
+    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "size": 4,
+    "source": "dol/data/lbl_8017E5B8.c",
+    "symbol": "lbl_8017E5B8",
+    "unit_align": 8,
+    "unit_size": 968,
+    "unit_start": 2149049784
+  },
   "main:lbl_8017E980": {
     "address": 2149050752,
     "align": 8,
@@ -35889,6 +35858,177 @@
     "unit_size": 24,
     "unit_start": 2149086144
   },
+  "main:lbl_801873D8": {
+    "address": 2149086168,
+    "align": 8,
+    "declarations": [
+      {
+        "declaration": "struct fn_800545B0_lbl_801873D8 lbl_801873D8[]",
+        "path": "src/dol/fn_800545B0.c"
+      },
+      {
+        "declaration": "struct fn_80054608_lbl_801873D8 lbl_801873D8[]",
+        "path": "src/dol/fn_80054608.c"
+      }
+    ],
+    "definition": "u8 lbl_801873D8[4]",
+    "method": "opaque-bss",
+    "module": "main",
+    "references": [
+      "fn_800545B0",
+      "fn_80054608"
+    ],
+    "relocations": [],
+    "section": ".bss",
+    "section_size": 88,
+    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "size": 4,
+    "source": "dol/data/lbl_801873D8.c",
+    "symbol": "lbl_801873D8",
+    "unit_align": 8,
+    "unit_size": 88,
+    "unit_start": 2149086168
+  },
+  "main:lbl_801878B8": {
+    "address": 2149087416,
+    "align": 8,
+    "declarations": [
+      {
+        "declaration": "GcCiDebug lbl_801878B8",
+        "path": "src/dol/fn_8005640C.c"
+      }
+    ],
+    "definition": "u8 lbl_801878B8[12]",
+    "method": "opaque-bss",
+    "module": "main",
+    "references": [
+      "fn_800557CC",
+      "fn_8005596C",
+      "fn_80055EC0",
+      "fn_80056084",
+      "fn_8005640C",
+      "fn_80056584"
+    ],
+    "relocations": [],
+    "section": ".bss",
+    "section_size": 16,
+    "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+    "size": 12,
+    "source": "dol/data/lbl_801878B8.c",
+    "symbol": "lbl_801878B8",
+    "unit_align": 8,
+    "unit_size": 16,
+    "unit_start": 2149087416
+  },
+  "main:lbl_801878C8": {
+    "address": 2149087432,
+    "align": 8,
+    "declarations": [
+      {
+        "declaration": "u32 lbl_801878C8[]",
+        "path": "src/dol/fn_800555C4.c"
+      },
+      {
+        "declaration": "u32 lbl_801878C8[]",
+        "path": "src/dol/fn_80055624.c"
+      },
+      {
+        "declaration": "u32 lbl_801878C8[]",
+        "path": "src/dol/fn_80055708.c"
+      },
+      {
+        "declaration": "u32 lbl_801878C8[]",
+        "path": "src/dol/fn_80055768.c"
+      },
+      {
+        "declaration": "u32 lbl_801878C8[]",
+        "path": "src/dol/fn_80055D94.c"
+      },
+      {
+        "declaration": "u32 lbl_801878C8[]",
+        "path": "src/dol/fn_80055DF4.c"
+      },
+      {
+        "declaration": "u32 lbl_801878C8[]",
+        "path": "src/dol/fn_80056294.c"
+      },
+      {
+        "declaration": "u32 lbl_801878C8[]",
+        "path": "src/dol/fn_800563F8.c"
+      }
+    ],
+    "definition": "u8 lbl_801878C8[4]",
+    "method": "opaque-bss",
+    "module": "main",
+    "references": [
+      "fn_800555C4",
+      "fn_80055624",
+      "fn_80055708",
+      "fn_80055768",
+      "fn_80055D94",
+      "fn_80055DF4",
+      "fn_80056294",
+      "fn_800563F8"
+    ],
+    "relocations": [],
+    "section": ".bss",
+    "section_size": 4008,
+    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "size": 4,
+    "source": "dol/data/lbl_801878C8.c",
+    "symbol": "lbl_801878C8",
+    "unit_align": 8,
+    "unit_size": 4008,
+    "unit_start": 2149087432
+  },
+  "main:lbl_80188870": {
+    "address": 2149091440,
+    "align": 8,
+    "declarations": [
+      {
+        "declaration": "char lbl_80188870[256]",
+        "path": "src/dol/fn_800557CC.c"
+      },
+      {
+        "declaration": "char lbl_80188870[256]",
+        "path": "src/dol/fn_8005596C.c"
+      },
+      {
+        "declaration": "char lbl_80188870[256]",
+        "path": "src/dol/fn_80055EC0.c"
+      },
+      {
+        "declaration": "char lbl_80188870[256]",
+        "path": "src/dol/fn_80056084.c"
+      },
+      {
+        "declaration": "u8 lbl_80188870[]",
+        "path": "src/dol/fn_80056294.c"
+      },
+      {
+        "declaration": "char lbl_80188870[256]",
+        "path": "src/dol/fn_80056584.c"
+      }
+    ],
+    "definition": "char lbl_80188870[256]",
+    "method": "declared-bss",
+    "module": "main",
+    "references": [
+      "fn_80056084",
+      "fn_80056294",
+      "fn_80056584"
+    ],
+    "relocations": [],
+    "section": ".bss",
+    "section_size": 256,
+    "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+    "size": 256,
+    "source": "dol/data/lbl_80188870.c",
+    "symbol": "lbl_80188870",
+    "unit_align": 8,
+    "unit_size": 256,
+    "unit_start": 2149091440
+  },
   "main:lbl_80188970": {
     "address": 2149091696,
     "align": 8,
@@ -36105,6 +36245,68 @@
     "unit_align": 8,
     "unit_size": 8,
     "unit_start": 2149101072
+  },
+  "main:lbl_8018AE18": {
+    "address": 2149101080,
+    "align": 8,
+    "declarations": [
+      {
+        "declaration": "u32 lbl_8018AE18[]",
+        "path": "src/dol/fn_80057CC4.c"
+      },
+      {
+        "declaration": "struct fn_80057D0C_lbl_8018AE18 lbl_8018AE18[]",
+        "path": "src/dol/fn_80057D0C.c"
+      }
+    ],
+    "definition": "u8 lbl_8018AE18[4]",
+    "method": "opaque-bss",
+    "module": "main",
+    "references": [
+      "fn_80057CC4",
+      "fn_80057D0C"
+    ],
+    "relocations": [],
+    "section": ".bss",
+    "section_size": 1160,
+    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "size": 4,
+    "source": "dol/data/lbl_8018AE18.c",
+    "symbol": "lbl_8018AE18",
+    "unit_align": 8,
+    "unit_size": 1160,
+    "unit_start": 2149101080
+  },
+  "main:lbl_8018B2A0": {
+    "address": 2149102240,
+    "align": 8,
+    "declarations": [
+      {
+        "declaration": "u32 lbl_8018B2A0[]",
+        "path": "src/dol/fn_80058630.c"
+      },
+      {
+        "declaration": "struct fn_80058680_lbl_8018B2A0 lbl_8018B2A0[]",
+        "path": "src/dol/fn_80058680.c"
+      }
+    ],
+    "definition": "u8 lbl_8018B2A0[4]",
+    "method": "opaque-bss",
+    "module": "main",
+    "references": [
+      "fn_80058630",
+      "fn_80058680"
+    ],
+    "relocations": [],
+    "section": ".bss",
+    "section_size": 16392,
+    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "size": 4,
+    "source": "dol/data/lbl_8018B2A0.c",
+    "symbol": "lbl_8018B2A0",
+    "unit_align": 8,
+    "unit_size": 16392,
+    "unit_start": 2149102240
   },
   "main:lbl_8018F2A8": {
     "address": 2149118632,
@@ -45912,27 +46114,6 @@
     "unit_size": 8,
     "unit_start": 2149213896
   },
-  "main:lbl_801A66D0": {
-    "address": 2149213904,
-    "align": 16,
-    "declarations": [],
-    "definition": "u8 lbl_801A66D0[8]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "fn_80005E0C"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-    "size": 8,
-    "source": "dol/data/lbl_801A66D0.c",
-    "symbol": "lbl_801A66D0",
-    "unit_align": 16,
-    "unit_size": 8,
-    "unit_start": 2149213904
-  },
   "main:lbl_801A6708": {
     "address": 2149213960,
     "align": 8,
@@ -46020,68 +46201,6 @@
     "unit_align": 16,
     "unit_size": 16,
     "unit_start": 2149214096
-  },
-  "main:lbl_801A67A0": {
-    "address": 2149214112,
-    "align": 32,
-    "declarations": [
-      {
-        "declaration": "u8 *lbl_801A67A0",
-        "path": "src/dol/fn_8000CEBC.c"
-      },
-      {
-        "declaration": "u8 *lbl_801A67A0",
-        "path": "src/dol/fn_8000D1F0.c"
-      }
-    ],
-    "definition": "u8 lbl_801A67A0[4]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "fn_8000CEBC",
-      "fn_8000D1F0"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/lbl_801A67A0.c",
-    "symbol": "lbl_801A67A0",
-    "unit_align": 32,
-    "unit_size": 8,
-    "unit_start": 2149214112
-  },
-  "main:lbl_801A67A4": {
-    "address": 2149214116,
-    "align": 4,
-    "declarations": [
-      {
-        "declaration": "int lbl_801A67A4",
-        "path": "src/dol/fn_8000CEBC.c"
-      },
-      {
-        "declaration": "int lbl_801A67A4",
-        "path": "src/dol/fn_8000D1F0.c"
-      }
-    ],
-    "definition": "int lbl_801A67A4",
-    "method": "declared-bss",
-    "module": "main",
-    "references": [
-      "fn_8000CEBC",
-      "fn_8000D1F0"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/lbl_801A67A0.c",
-    "symbol": "lbl_801A67A4",
-    "unit_align": 32,
-    "unit_size": 8,
-    "unit_start": 2149214112
   },
   "main:lbl_801A67D8": {
     "address": 2149214168,
@@ -46398,73 +46517,6 @@
     "unit_align": 8,
     "unit_size": 16,
     "unit_start": 2149214264
-  },
-  "main:lbl_801A6848": {
-    "address": 2149214280,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_801A6848",
-        "path": "src/dol/InitializeUART.c"
-      },
-      {
-        "declaration": "u32 lbl_801A6848",
-        "path": "src/dol/WriteUARTN.c"
-      },
-      {
-        "declaration": "u32 lbl_801A6848",
-        "path": "src/dol/__OSEnableBarnacle.c"
-      }
-    ],
-    "definition": "u32 lbl_801A6848",
-    "method": "declared-bss",
-    "module": "main",
-    "references": [
-      "InitializeUART",
-      "WriteUARTN",
-      "__OSEnableBarnacle"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/lbl_801A6848.c",
-    "symbol": "lbl_801A6848",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 2149214280
-  },
-  "main:lbl_801A684C": {
-    "address": 2149214284,
-    "align": 4,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_801A684C",
-        "path": "src/dol/InitializeUART.c"
-      },
-      {
-        "declaration": "u32 lbl_801A684C",
-        "path": "src/dol/__OSEnableBarnacle.c"
-      }
-    ],
-    "definition": "u32 lbl_801A684C",
-    "method": "declared-bss",
-    "module": "main",
-    "references": [
-      "InitializeUART",
-      "__OSEnableBarnacle"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/lbl_801A6848.c",
-    "symbol": "lbl_801A684C",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 2149214280
   },
   "main:lbl_801A685C": {
     "address": 2149214300,
@@ -51116,63 +51168,6 @@
     "unit_align": 32,
     "unit_size": 8,
     "unit_start": 2149215520
-  },
-  "main:lbl_801A6D28": {
-    "address": 2149215528,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_801A6D28",
-        "path": "src/dol/fn_800723F8.c"
-      },
-      {
-        "declaration": "u32 lbl_801A6D28",
-        "path": "src/dol/fn_8007245C.c"
-      }
-    ],
-    "definition": "u32 lbl_801A6D28",
-    "method": "declared-bss",
-    "module": "main",
-    "references": [
-      "fn_800723F8",
-      "fn_8007245C"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/lbl_801A6D28.c",
-    "symbol": "lbl_801A6D28",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 2149215528
-  },
-  "main:lbl_801A6D2C": {
-    "address": 2149215532,
-    "align": 4,
-    "declarations": [
-      {
-        "declaration": "Entry8 *lbl_801A6D2C",
-        "path": "src/dol/fn_80071D30.c"
-      }
-    ],
-    "definition": "u8 lbl_801A6D2C[4]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "fn_80071D30"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/lbl_801A6D28.c",
-    "symbol": "lbl_801A6D2C",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 2149215528
   },
   "main:lbl_801A6D30": {
     "address": 2149215536,
@@ -324246,263 +324241,61 @@
     "unit_size": 3116,
     "unit_start": 0
   },
-  "main:lbl_801873D8": {
-    "address": 2149086168,
-    "align": 8,
+  "main:DBVerbose": {
+    "address": 2149214292,
+    "align": 4,
     "declarations": [
       {
-        "declaration": "struct fn_800545B0_lbl_801873D8 lbl_801873D8[]",
-        "path": "src/dol/fn_800545B0.c"
-      },
-      {
-        "declaration": "struct fn_80054608_lbl_801873D8 lbl_801873D8[]",
-        "path": "src/dol/fn_80054608.c"
+        "declaration": "u32 DBVerbose",
+        "path": "src/dol/db/db.c"
       }
     ],
-    "definition": "u8 lbl_801873D8[4]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "fn_800545B0",
-      "fn_80054608"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 88,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/lbl_801873D8.c",
-    "symbol": "lbl_801873D8",
-    "unit_align": 8,
-    "unit_size": 88,
-    "unit_start": 2149086168
-  },
-  "main:lbl_8018B2A0": {
-    "address": 2149102240,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_8018B2A0[]",
-        "path": "src/dol/fn_80058630.c"
-      },
-      {
-        "declaration": "struct fn_80058680_lbl_8018B2A0 lbl_8018B2A0[]",
-        "path": "src/dol/fn_80058680.c"
-      }
-    ],
-    "definition": "u8 lbl_8018B2A0[4]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "fn_80058630",
-      "fn_80058680"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 16392,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/lbl_8018B2A0.c",
-    "symbol": "lbl_8018B2A0",
-    "unit_align": 8,
-    "unit_size": 16392,
-    "unit_start": 2149102240
-  },
-  "main:lbl_8018AE18": {
-    "address": 2149101080,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_8018AE18[]",
-        "path": "src/dol/fn_80057CC4.c"
-      },
-      {
-        "declaration": "struct fn_80057D0C_lbl_8018AE18 lbl_8018AE18[]",
-        "path": "src/dol/fn_80057D0C.c"
-      }
-    ],
-    "definition": "u8 lbl_8018AE18[4]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "fn_80057CC4",
-      "fn_80057D0C"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 1160,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/lbl_8018AE18.c",
-    "symbol": "lbl_8018AE18",
-    "unit_align": 8,
-    "unit_size": 1160,
-    "unit_start": 2149101080
-  },
-  "main:lbl_8017E5B8": {
-    "address": 2149049784,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "int lbl_8017E5B8",
-        "path": "src/dol/ADXPD_ExecHndl.c"
-      }
-    ],
-    "definition": "int lbl_8017E5B8",
+    "definition": "u32 DBVerbose",
     "method": "declared-bss",
     "module": "main",
     "references": [
-      "ADXPD_ExecHndl"
+      "DBInit"
     ],
     "relocations": [],
-    "section": ".bss",
-    "section_size": 968,
+    "section": ".sbss",
+    "section_size": 8,
     "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
     "size": 4,
-    "source": "dol/data/lbl_8017E5B8.c",
-    "symbol": "lbl_8017E5B8",
-    "unit_align": 8,
-    "unit_size": 968,
-    "unit_start": 2149049784
+    "source": "dol/data/__DBInterface.c",
+    "symbol": "DBVerbose",
+    "unit_align": 16,
+    "unit_size": 8,
+    "unit_start": 2149214288
   },
-  "main:lbl_80188870": {
-    "address": 2149091440,
-    "align": 8,
+  "main:__DBInterface": {
+    "address": 2149214288,
+    "align": 16,
     "declarations": [
       {
-        "declaration": "char lbl_80188870[256]",
-        "path": "src/dol/fn_800557CC.c"
+        "declaration": "u32 __DBInterface",
+        "path": "src/dol/db/db.c"
       },
       {
-        "declaration": "char lbl_80188870[256]",
-        "path": "src/dol/fn_8005596C.c"
-      },
-      {
-        "declaration": "char lbl_80188870[256]",
-        "path": "src/dol/fn_80055EC0.c"
-      },
-      {
-        "declaration": "char lbl_80188870[256]",
-        "path": "src/dol/fn_80056084.c"
-      },
-      {
-        "declaration": "u8 lbl_80188870[]",
-        "path": "src/dol/fn_80056294.c"
-      },
-      {
-        "declaration": "char lbl_80188870[256]",
-        "path": "src/dol/fn_80056584.c"
+        "declaration": "struct __DBIsExceptionMarked___DBInterface_T *__DBInterface",
+        "path": "src/dol/db/db.c"
       }
     ],
-    "definition": "char lbl_80188870[256]",
+    "definition": "u32 __DBInterface",
     "method": "declared-bss",
     "module": "main",
     "references": [
-      "fn_80056084",
-      "fn_80056294",
-      "fn_80056584"
+      "DBInit",
+      "__DBIsExceptionMarked"
     ],
     "relocations": [],
-    "section": ".bss",
-    "section_size": 256,
-    "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
-    "size": 256,
-    "source": "dol/data/lbl_80188870.c",
-    "symbol": "lbl_80188870",
-    "unit_align": 8,
-    "unit_size": 256,
-    "unit_start": 2149091440
-  },
-  "main:lbl_801878C8": {
-    "address": 2149087432,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_801878C8[]",
-        "path": "src/dol/fn_800555C4.c"
-      },
-      {
-        "declaration": "u32 lbl_801878C8[]",
-        "path": "src/dol/fn_80055624.c"
-      },
-      {
-        "declaration": "u32 lbl_801878C8[]",
-        "path": "src/dol/fn_80055708.c"
-      },
-      {
-        "declaration": "u32 lbl_801878C8[]",
-        "path": "src/dol/fn_80055768.c"
-      },
-      {
-        "declaration": "u32 lbl_801878C8[]",
-        "path": "src/dol/fn_80055D94.c"
-      },
-      {
-        "declaration": "u32 lbl_801878C8[]",
-        "path": "src/dol/fn_80055DF4.c"
-      },
-      {
-        "declaration": "u32 lbl_801878C8[]",
-        "path": "src/dol/fn_80056294.c"
-      },
-      {
-        "declaration": "u32 lbl_801878C8[]",
-        "path": "src/dol/fn_800563F8.c"
-      }
-    ],
-    "definition": "u8 lbl_801878C8[4]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "fn_800555C4",
-      "fn_80055624",
-      "fn_80055708",
-      "fn_80055768",
-      "fn_80055D94",
-      "fn_80055DF4",
-      "fn_80056294",
-      "fn_800563F8"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 4008,
+    "section": ".sbss",
+    "section_size": 8,
     "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
     "size": 4,
-    "source": "dol/data/lbl_801878C8.c",
-    "symbol": "lbl_801878C8",
-    "unit_align": 8,
-    "unit_size": 4008,
-    "unit_start": 2149087432
-  },
-  "main:lbl_801878B8": {
-    "address": 2149087416,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "GcCiDebug lbl_801878B8",
-        "path": "src/dol/fn_8005640C.c"
-      }
-    ],
-    "definition": "u8 lbl_801878B8[12]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "fn_800557CC",
-      "fn_8005596C",
-      "fn_80055EC0",
-      "fn_80056084",
-      "fn_8005640C",
-      "fn_80056584"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 16,
-    "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
-    "size": 12,
-    "source": "dol/data/lbl_801878B8.c",
-    "symbol": "lbl_801878B8",
-    "unit_align": 8,
-    "unit_size": 16,
-    "unit_start": 2149087416
+    "source": "dol/data/__DBInterface.c",
+    "symbol": "__DBInterface",
+    "unit_align": 16,
+    "unit_size": 8,
+    "unit_start": 2149214288
   }
 }

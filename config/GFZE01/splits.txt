@@ -264,6 +264,7 @@ dol/os/heap.c:
 dol/av/game_main.c:
 	.text       start:0x800055E0 end:0x80005EDC align:4
 	.data       start:0x80095EA0 end:0x80095EC0 align:4
+	.sbss       start:0x801A66D0 end:0x801A66D8 align:4
 
 dol/perf/perf.c:
 	.text       start:0x8003D4E0 end:0x8003E9EC align:4
@@ -338,6 +339,7 @@ dol/adx/lsc.c:
 dol/av/avdisp_head.c:
 	.text       start:0x80071C04 end:0x800724CC align:4
 	.data       start:0x8015AC68 end:0x8015AD10 align:8
+	.sbss       start:0x801A6D28 end:0x801A6D30 align:4
 
 dol/__destroy_global_chain.c:
 	.text       start:0x8007971C end:0x80079764 align:4
@@ -531,6 +533,7 @@ dol/SetExiInterruptMask.c:
 
 dol/exi/EXIUart.c:
 	.text       start:0x80015464 end:0x80015A38 align:4
+	.sbss       start:0x801A6848 end:0x801A6850 align:4
 
 dol/os/OSTime.c:
 	.text       start:0x8001140C end:0x80011888 align:4
@@ -708,6 +711,7 @@ dol/trk/dispatch.c:
 
 dol/os/OSFont.c:
 	.text       start:0x8000CAC8 end:0x8000D4F4
+	.sbss       start:0x801A67A0 end:0x801A67A8 align:4
 
 dol/gx/GXInit.c:
 	.text       start:0x800307CC end:0x80031B50 align:4
@@ -1310,9 +1314,6 @@ dol/data/lbl_801A6D18.c:
 
 dol/data/lbl_801A6D20.c:
 	.sbss       start:0x801A6D20 end:0x801A6D28 align:32
-
-dol/data/lbl_801A6D28.c:
-	.sbss       start:0x801A6D28 end:0x801A6D30 align:8
 
 dol/data/lbl_801A6D30.c:
 	.sbss       start:0x801A6D30 end:0x801A6D38 align:16
@@ -2473,9 +2474,6 @@ dol/data/lbl_801A6830.c:
 dol/data/IDSerialPort1.c:
 	.sbss       start:0x801A6838 end:0x801A6848 align:8
 
-dol/data/lbl_801A6848.c:
-	.sbss       start:0x801A6848 end:0x801A6850 align:8
-
 dol/data/__DBInterface.c:
 	.sbss       start:0x801A6850 end:0x801A6858 align:16
 
@@ -2650,9 +2648,6 @@ dol/data/lbl_801A66C0.c:
 dol/data/lbl_801A66C8.c:
 	.sbss       start:0x801A66C8 end:0x801A66D0 align:8
 
-dol/data/lbl_801A66D0.c:
-	.sbss       start:0x801A66D0 end:0x801A66D8 align:16
-
 dol/data/lbl_801A6708.c:
 	.sbss       start:0x801A6708 end:0x801A6710 align:8
 
@@ -2664,9 +2659,6 @@ dol/data/__OSInIPL.c:
 
 dol/data/__OSArenaHi.c:
 	.sbss       start:0x801A6790 end:0x801A67A0 align:16
-
-dol/data/lbl_801A67A0.c:
-	.sbss       start:0x801A67A0 end:0x801A67A8 align:32
 
 dol/data/InterruptHandlerTable.c:
 	.sbss       start:0x801A67A8 end:0x801A67B0 align:8

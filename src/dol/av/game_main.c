@@ -419,7 +419,7 @@ void fn_80005B10(void *arg0) {
     *(f32 *)((u8 *)0xCC010000 + -32768) = lbl_801A6E94;  /* fzgx-allow: A2 */
 }
 
-extern u8 lbl_801A66D0[8];
+u8 lbl_801A66D0[8];
 
 /* The cache/paired-single timing loop is a CodeWarrior asm function in the original
  * (mfibatu and ps_sub in counted loops over a small-data buffer, no compiler frame). */

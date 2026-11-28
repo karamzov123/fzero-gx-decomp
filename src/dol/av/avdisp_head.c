@@ -68,7 +68,7 @@ extern u32 lbl_801A6410;
 extern u32 lbl_8019E210[];
 extern AvDispColor lbl_801A7920;
 extern AvDispColor lbl_801A7448;
-extern AvDispEntry8 *lbl_801A6D2C;
+AvDispEntry8 *lbl_801A6D2C;
 extern const f32 lbl_801A744C;
 extern const f32 lbl_801A7450;
 extern const f32 lbl_801A7454;
@@ -77,7 +77,7 @@ extern const f32 lbl_801A745C;
 extern const f32 lbl_801A7460;
 extern f32 lbl_8019F008[];
 extern u32 lbl_8019F024[];
-extern u32 lbl_801A6D28;
+u32 lbl_801A6D28;
 u32 lbl_8015AC68[21] __attribute__((aligned(8))) = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 12, 12, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8
 };
