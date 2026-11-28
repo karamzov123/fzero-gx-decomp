@@ -18091,10 +18091,9 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     }
     v1 = p_lbl_17_bss_0->unk_308;
     fn_1_7F934((void *)v1);
-    v3 = (u32)&(*(struct fn_17_4FE0_lbl_801A6410 *)&lbl_801A6410);
     v2 = p_lbl_17_bss_0->unk_308;
     v4 = (u32)&lbl_17_data_63E50;
-    v1 = *(u32 *)(v3);
+    v1 = *(u32 *)&lbl_801A6410;
     v3 = 3134;
     t2 = fn_1_46B4(v1, v2, v4, v3);
     v1 = t2;
@@ -18107,10 +18106,9 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     v9 = v4;
     if (v5 != 0) {
     fn_1_14DBCC((void *)v7);
-    v8 = (u32)&(*(struct fn_17_4FE0_lbl_801A6410 *)&lbl_801A6410);
     v6 = p_lbl_17_bss_0->unk_30C;
     v9 = (u32)&lbl_17_data_63E50;
-    v7 = *(u32 *)(v8);
+    v7 = *(u32 *)&lbl_801A6410;
     v8 = 3139;
     t4 = fn_1_46B4(v7, v6, v9, v8);
     v7 = t4;
@@ -129843,7 +129841,7 @@ void fn_17_6B2C(void) {
     typedef char LAYOUT_CHECK_JOIN(layout_size_, T)[(sizeof(T) == size) ? 1 : -1]
 #define CHECK_OFFSET(T, field, offset) \
     typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((unsigned long)&((T *)0)->field == offset) ? 1 : -1]
+        [((size_t)&((T *)0)->field == offset) ? 1 : -1]
 
 #endif
 

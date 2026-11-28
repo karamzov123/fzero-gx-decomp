@@ -4314,7 +4314,7 @@ __declspec(section ".fzgxpool") static void fzgx_pool_keep_98(void) { const u32 
 
 #define CHECK_OFFSET(T, field, offset) \
     typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((unsigned long)&((T *)0)->field == (offset)) ? 1 : -1]
+        [((size_t)&((T *)0)->field == (offset)) ? 1 : -1]
 
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -4713,7 +4713,7 @@ void fn_10_E45C(void) {
 
 #define CHECK_OFFSET(T, field, offset) \
     typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((unsigned long)&((T *)0)->field == (offset)) ? 1 : -1]
+        [((size_t)&((T *)0)->field == (offset)) ? 1 : -1]
 
 #define P(o) ((o)==0x44 ? 1.0f : (o)==0x48 ? 0.5f : (o)==0x4c ? 0.0f : (o)==0x58 ? 320.0f : (o)==0x74 ? 16384.0f : (o)==0x78 ? 65536.0f : (o)==0x7c ? 60.0f : (o)==0x128 ? 61.0f : (o)==0x12c ? 81.0f : (o)==0x130 ? 110.0f : (o)==0x134 ? 40.0f : (o)==0x138 ? 80.0f : (o)==0x13c ? 210.0f : (o)==0x140 ? 230.0f : (o)==0x144 ? 367.0f : (o)==0x148 ? 55.0f : (o)==0x14c ? 76.0f : (o)==0x150 ? 100.0f : (o)==0x154 ? 365.0f : (o)==0x158 ? 75.0f : (o)==0x15c ? 117.0f : (o)==0x160 ? 0.4583333432674408f : (o)==0x164 ? 165.0f : (o)==0x168 ? 155.0f : (o)==0x16c ? 87.0f : (o)==0x170 ? 184.0f : (o)==0x174 ? 90.0f : (o)==0x178 ? 381.0f : (o)==0x17c ? 475.0f : (o)==0x180 ? 174.0f : (o)==0x184 ? 423.0f : (o)==0x188 ? 194.0f : (o)==0x18c ? 8192.0f : (o)==0x190 ? 20.0f : (o)==0x194 ? -8192.0f : (o)==0x198 ? 362.0f : (o)==0x19c ? 524.0f : (o)==0x1a0 ? 72.0f : (o)==0x1a4 ? 11.0f : (o)==0x1a8 ? 0.9f : (o)==0x1ac ? 0.5416666865348816f : (o)==0x1b0 ? -4.0f : (o)==0x1b4 ? 334.0f : (o)==0x1b8 ? 341.0f : (o)==0x1bc ? -6.0f : (o)==0x1c0 ? 0.625f : (o)==0x1c4 ? 346.0f : 0.0f)
 
@@ -5267,7 +5267,7 @@ void fn_10_FF54(void) {
 
 #define CHECK_OFFSET(T, field, offset) \
     typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((unsigned long)&((T *)0)->field == (offset)) ? 1 : -1]
+        [((size_t)&((T *)0)->field == (offset)) ? 1 : -1]
 
 void fn_10_10168(void) {
     struct fn_10_10168_lbl_1_bss_8B3A0 *state;
@@ -8114,7 +8114,7 @@ void fn_10_17E44(const struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1, 
 
 #define CHECK_OFFSET(T, field, offset) \
     typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((unsigned long)&((T *)0)->field == (offset)) ? 1 : -1]
+        [((size_t)&((T *)0)->field == (offset)) ? 1 : -1]
 
 
 #define fn_10_18A50_pads ((fn_10_18A50_Pad *)&lbl_1_bss_9F8)
@@ -8308,7 +8308,7 @@ void fn_10_19290(void) {
 
 #define CHECK_OFFSET(T, field, offset) \
     typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((unsigned long)&((T *)0)->field == (offset)) ? 1 : -1]
+        [((size_t)&((T *)0)->field == (offset)) ? 1 : -1]
 
 /* label x: right-aligned against the screen edge, narrower in widescreen */
 
@@ -9353,7 +9353,7 @@ void fn_10_1BCD0(void) {
 
 #define CHECK_OFFSET(T, field, offset) \
     typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((unsigned long)&((T *)0)->field == (offset)) ? 1 : -1]
+        [((size_t)&((T *)0)->field == (offset)) ? 1 : -1]
 
 
 static inline const char * fn_10_1BFC4_read_pointer(const struct fn_10_1BFC4_arg2 * owner) { return owner->unk_4; }
@@ -9930,7 +9930,7 @@ for (fzgx_loop_i_177468 = 0; fzgx_loop_i_177468 < 6; fzgx_loop_i_177468++) {
             {
 for (fzgx_loop_i_179376 = 0; fzgx_loop_i_179376 < 6; fzgx_loop_i_179376++) {
                 fn_1_496FC((f32)n, (f32)yb);
-                attribute_index.value = fzgx_loop_i_179376 + (u32)&((struct fn_10_1D314_Arg0 *)0)->unk_3C;
+                attribute_index.value = fzgx_loop_i_179376 + (size_t)&((struct fn_10_1D314_Arg0 *)0)->unk_3C;
                 if (((u8 *)arg0)[attribute_index.value] == 0) {
                     sprintf(buf,"---", ((u8 *)arg0)[attribute_index.value]);
                 } else {
@@ -9994,7 +9994,7 @@ for (fzgx_loop_i_182804 = 0; fzgx_loop_i_182804 < 6; fzgx_loop_i_182804++) {
 for (fzgx_loop_i_182804 = 0; fzgx_loop_i_182804 < 6; fzgx_loop_i_182804++) {
                 fn_1_496FC((f32)(a + 0xAE), (f32)yb);
                 a = x;
-                attribute_index.value = fzgx_loop_i_182804 + (u32)&((struct fn_10_1D314_Arg0 *)0)->unk_3C;
+                attribute_index.value = fzgx_loop_i_182804 + (size_t)&((struct fn_10_1D314_Arg0 *)0)->unk_3C;
                 if (((u8 *)arg0)[attribute_index.value] == 0) {
                     sprintf(buf,"---", ((u8 *)arg0)[attribute_index.value]);
                 } else {

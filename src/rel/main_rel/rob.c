@@ -9279,7 +9279,7 @@ void fn_1_9724C(void *rob) {
 
 #define CHECK_OFFSET(T, field, offset) \
     typedef char LAYOUT_CHECK_JOIN(LAYOUT_CHECK_JOIN(layout_offset_, T), __LINE__) \
-        [((unsigned long)&((T *)0)->field == offset) ? 1 : -1]
+        [((size_t)&((T *)0)->field == offset) ? 1 : -1]
 
 void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {
     char path[64];

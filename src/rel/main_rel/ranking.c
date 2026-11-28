@@ -59,10 +59,10 @@ void fn_1_15555C(void) {
 
 /* fzgx:begin fn_1_1555B0 */
 s32 fn_1_1555B0(s32 value) {
-    u32 state = (u32)&lbl_1_bss_8EF20;
+    u8 *state = (u8 *)&lbl_1_bss_8EF20;
     s16 index_0;
     s16 index_1;
-    u32 table;
+    u8 *table;
     u32 i;
     s32 j;
     u8 *dst;
@@ -73,14 +73,14 @@ s32 fn_1_1555B0(s32 value) {
 
     *(u32 *)(state + 0x40) = value;
     fn_1_12EF80(value, &index_0, &index_1);
-    table = (u32)&lbl_1_bss_7F0C0 + (index_1 + index_0 * 6) * 0x180;
+    table = (u8 *)&lbl_1_bss_7F0C0 + (index_1 + index_0 * 6) * 0x180;
 
     for (i = 0; i < 10; i++) {
-        fn_80008BA8((void *)(*(u32 *)state + i * 0x38), (void *)(table + i * 0x20 + 0xf8), 0x20);
+        fn_80008BA8((void *)(*(u32 *)state + i * 0x38), table + i * 0x20 + 0xf8, 0x20);
     }
 
-    fn_80008BEC((void *)(state + 0x48), 0, 0x230);
-    dst = (u8 *)state + 0x48;
+    fn_80008BEC(state + 0x48, 0, 0x230);
+    dst = state + 0x48;
 
     for (j = 0; j < 10; j++, dst += 0x38) {
         fn_80008BA8(dst, (void *)(*(u32 *)state + j * 0x38), 0x38);

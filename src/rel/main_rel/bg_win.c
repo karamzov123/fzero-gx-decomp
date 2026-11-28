@@ -1721,7 +1721,7 @@ static void fzgx_bss_layout(void) {
 void fn_1_15E44C(void) {
     
     u8 state = lbl_1_bss_3C30.unk_13F5;
-    s32 index = *(s32 *)((u32)&lbl_1_bss_8FE80 + ((state - 1) % 4) * 4);
+    s32 index = *(s32 *)((u8 *)&lbl_1_bss_8FE80 + ((state - 1) % 4) * 4);
     u32 value = lbl_1_bss_8FEA0;
     void *result;
 
