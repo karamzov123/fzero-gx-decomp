@@ -109,7 +109,6 @@ int fn_80008F88(void *start, void *end) {
     return fn_80008FB0(start, end);
 }
 
-#pragma opt_propagation off
 int fn_80008FB0(void *start, void *end) {
     int heap;
     HeapDesc *hd;
@@ -138,7 +137,6 @@ int fn_80008FB0(void *start, void *end) {
     fn_800095A4();
     return -1;
 }
-#pragma opt_propagation reset
 
 void fn_80009064(int heap) {
     fn_8000951C(heap);

@@ -2,7 +2,6 @@
 #include <dolphin/base/PPCArch.h>
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os/OSError.h>
-#pragma peephole off
 
 
 void OSReport(const char *msg, ...);

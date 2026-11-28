@@ -1,6 +1,5 @@
 #include "types.h"
 /* WARNING: compiler-diff device, not original code: file-level use_lmw_stmw on (stmw/lmw prologues; 21 of 296 movie_module files carry it, possibly the vendor build setting, circumstantial) */
-#pragma use_lmw_stmw on
 
 /* --- rel/movie_module/fn_12_3DBDC.c --- */
 /* --- rel/movie_module/fn_12_3DBDC.c --- */

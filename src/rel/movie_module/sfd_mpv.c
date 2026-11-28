@@ -1997,7 +1997,6 @@ static inline int ready(MovieModule *movie) {
     if (fn_12_332DC(I(movie, 0x2910), I(movie, 0x2914), current->value, current->scale) != 0) return 0;
     return 1;
 }
-#pragma peephole off
 static inline int missing(MovieModule *movie, int mode) {
     int value;
     switch (mode) {
@@ -2009,7 +2008,6 @@ static inline int missing(MovieModule *movie, int mode) {
     if (value == 0) return 1;
     return 0;
 }
-#pragma peephole reset
 
 static inline int check_input(MovieModule *movie, int *input, int mode) {
     int result;

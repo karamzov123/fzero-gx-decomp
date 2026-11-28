@@ -63,7 +63,6 @@ extern void fn_8004ADF4(ADXStream *stream);
 extern u32 OSRestoreInterrupts(u32);
 extern u32 OSDisableInterrupts(void);
 
-#pragma use_lmw_stmw off
 void fn_80057378(void) {
     u8 local[16];
     int i;
@@ -82,7 +81,6 @@ void fn_80057378(void) {
     }
     fn_800566F0(local);
 }
-#pragma use_lmw_stmw on
 
 void fn_8005741C(void) {
     f64 loc_8[1];

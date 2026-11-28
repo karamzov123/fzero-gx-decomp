@@ -63,7 +63,6 @@ extern void fn_8004ADF4(ADXStream *stream);
 extern u32 OSRestoreInterrupts(u32);
 extern u32 OSDisableInterrupts(void);
 
-#pragma use_lmw_stmw off
 void fn_80057378(void);
 #pragma use_lmw_stmw on
 

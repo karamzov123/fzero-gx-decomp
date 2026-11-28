@@ -393,7 +393,6 @@ s32 fn_8004BBCC(ADXTHandle *object) {
     return object->paused;
 }
 
-#pragma use_lmw_stmw off
 void ADXT_Pause(ADXTHandle *handle, s32 paused) {
     s32 status;
     s32 count;
@@ -424,7 +423,6 @@ void ADXT_Pause(ADXTHandle *handle, s32 paused) {
     }
     fn_80046718();
 }
-#pragma use_lmw_stmw reset
 
 s32 fn_8004BD5C(ADXTHandle *arg0) {
     if (arg0 == 0) {
@@ -684,7 +682,6 @@ void ADXT_Stop(ADXTHandle *handle) {
     ADXT_Stop_inline(handle);
 }
 
-#pragma use_lmw_stmw off
 void fn_8004C794(ADXTHandle *handle, SJ *input) {
     s32 channel;
     ADXTHandle *cursor;
@@ -719,7 +716,6 @@ void fn_8004C794(ADXTHandle *handle, SJ *input) {
     }
     fn_80046718();
 }
-#pragma use_lmw_stmw reset
 
 void fn_8004C980(ADXTHandle *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     s32 v2;

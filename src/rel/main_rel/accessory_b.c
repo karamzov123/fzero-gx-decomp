@@ -4796,9 +4796,7 @@ void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
 /* fzgx:begin fn_1_12A080 */
 #pragma opt_common_subs reset
 
-#pragma opt_propagation off
 
-#pragma opt_common_subs off
 
 void fn_1_12A080(void) {
     f32 fzgx_live;
@@ -4818,7 +4816,6 @@ void fn_1_12A080(void) {
 
 #pragma opt_propagation off
 
-#pragma opt_common_subs off
 
 void fn_1_12A0E0(DisplayData *arg0)
 {
@@ -4863,7 +4860,6 @@ void fn_1_12A0E0(DisplayData *arg0)
     fn_1_520CC();
 }
 
-#pragma opt_common_subs reset
 
 #pragma opt_propagation reset
 #undef lbl_1_bss_9C

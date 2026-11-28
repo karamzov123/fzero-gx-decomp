@@ -128,7 +128,6 @@ static asm void RealMode(register u32 addr) {
     rfi
 }
 
-#pragma peephole off
 
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 

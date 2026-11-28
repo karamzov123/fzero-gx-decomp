@@ -59,7 +59,6 @@ s32 fn_12_AB00(MovieObject *movie, u32 *out) {
 /* fzgx:end fn_12_AB00 */
 
 /* fzgx:begin fn_12_AB60 */
-#pragma opt_propagation off
 
 /* --- rel/movie_module/fn_12_AB60.c --- */
 

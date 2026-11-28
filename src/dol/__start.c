@@ -191,7 +191,6 @@ extern void *memcpy(void *, const void *, u32);
 extern void *memset(void *, int, u32);
 extern void __flush_cache(void *, u32);
 
-#pragma peephole off
 __declspec(section ".init") void __init_data(void) {
     void *src;
     void *dst;
@@ -222,4 +221,3 @@ __declspec(section ".init") void __init_data(void) {
         }
     }
 }
-#pragma peephole reset

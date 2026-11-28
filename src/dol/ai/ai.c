@@ -254,7 +254,6 @@ asm void __AICallbackStackSwitch(register AIDCallback cb) {
     blr
 }
 
-#pragma peephole off
 void __AI_SRC_INIT(void) {
     OSTime rising_32khz = 0;
     OSTime rising_48khz = 0;

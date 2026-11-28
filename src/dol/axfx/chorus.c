@@ -336,7 +336,6 @@ s32 fn_800253F0(AXFXChorus *arg0) {
     return 1;
 }
 
-#pragma peephole off
 u32 fn_80025440(AXFXChorus *arg0) {
     u32 t0;
 
@@ -422,4 +421,3 @@ void fn_80025504(AXFXChorusSrc *arg0, AXFXChorus *arg1) {
     arg1->currentLast = v5;
 }
 #pragma opt_dead_assignments reset
-#pragma peephole reset

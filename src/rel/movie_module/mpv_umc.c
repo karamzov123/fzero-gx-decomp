@@ -705,7 +705,6 @@ struct MovieModule_u0 {
 };
 
 
-#pragma opt_dead_assignments off
 void fn_12_12270(MovieModule_u0 *module) {
     u32 local[2];
     u32 lab_t1;

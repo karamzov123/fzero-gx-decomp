@@ -917,7 +917,6 @@ int fn_12_B254(MPVContext_u1 *context, const u8 *data, int length) {
 
 
 
-#pragma peephole on
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 int fn_12_B3E0(fn_12_B3E0_MPVContext_u0 *context, const u8 *data, int length) {

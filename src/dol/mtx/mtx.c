@@ -90,7 +90,6 @@ asm void PSMTXQuat(register Mtx m, register const Quaternion *q) {
     blr
 }
 
-#pragma peephole off
 void fn_80015C1C(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
                  f32 arg6, f32 arg7, f32 arg8, f32 arg9) {
     f32 t;
@@ -138,4 +137,3 @@ void C_MTXLightPerspective(f32 *out, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) {
     out[10] = lbl_801A6F58;
     out[11] = lbl_801A6F4C;
 }
-#pragma peephole reset

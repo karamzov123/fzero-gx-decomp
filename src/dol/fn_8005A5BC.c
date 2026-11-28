@@ -1,5 +1,4 @@
 #include "types.h"
-#pragma opt_propagation off
 
 /* --- dol/fn_8005A588.c --- */
 extern u32 lbl_80190178[];

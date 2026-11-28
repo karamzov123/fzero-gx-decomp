@@ -1,7 +1,6 @@
 #include "sdk_addresses.h"
 #include <dolphin/os.h>
 #include "types.h"
-#pragma peephole off
 
 /* Dolphin SDK os/OSSync.c. SystemCallVector is a CodeWarrior asm function in the original
  * (HID0 access and rfi, no compiler frame); __OSInitSystemCall copies it to the system call

@@ -1,5 +1,4 @@
 #include "types.h"
-#pragma use_lmw_stmw on
 
 typedef int DSError;
 typedef int MessageBufferID;

@@ -1939,7 +1939,6 @@ typedef struct {
 extern void fn_80071718(void *arg);
 extern void fn_80008BEC(void *arg, s32 value, void *table);
 
-#pragma opt_common_subs off
 void fn_1_12C5E4(FnData *arg) {
     FnData *base;
     struct { s16 value; } outer;
@@ -1971,7 +1970,6 @@ void fn_1_12C5E4(FnData *arg) {
     }
     fn_80008BEC(base, 0, (void *)((u32)0x10000 - 0x51C0));
 }
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_12C5E4 */
 
 /* fzgx:begin fn_1_12C6BC */

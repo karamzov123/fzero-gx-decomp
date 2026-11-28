@@ -42,7 +42,6 @@ extern void fn_12_5FA0(void *, const void *, int *);
 extern void fn_12_5810();
 
 /* fzgx:begin fn_12_5810 */
-#pragma opt_loop_invariants off
 
 /* --- rel/movie_module/fn_12_5810.c --- */
 

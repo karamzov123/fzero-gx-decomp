@@ -3,7 +3,6 @@
 #include <dolphin/os/OSError.h>
 #include <dolphin/base/PPCArch.h>
 #include "sdk_addresses.h"
-#pragma peephole off
 
 /* Dolphin SDK os/OSContext.c. The context save/load, FPU save/load and FPU-unavailable
  * handler are CodeWarrior asm functions in the original (stmw/lmw of the whole register file,

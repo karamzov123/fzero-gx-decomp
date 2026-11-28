@@ -371,7 +371,6 @@ L_80024C04:
     blr
 }
 
-#pragma peephole off
 void fn_80024C88(Fn800244C8_ReverbStd *rv) {
     u8 i;
 
@@ -406,7 +405,6 @@ BOOL fn_80024DF0(Fn80024D84_ReverbStdParam *reverb) {
     OSRestoreInterrupts(old);
     return TRUE;
 }
-#pragma peephole reset
 
 void fn_80024E3C(s32 **buffer, Fn80024D84_ReverbStdParam *reverb) {
     if (reverb->active == 0) {

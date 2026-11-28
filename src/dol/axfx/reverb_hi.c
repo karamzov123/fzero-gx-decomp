@@ -595,7 +595,6 @@ L_80024164:
 }
 
 
-#pragma peephole off
 void fn_8002420C(Reverb *rv) {
     u8 i;
 
@@ -675,4 +674,3 @@ void fn_800243C4(struct ReverbHiBuf *arg0, struct ReverbHiParam *arg1) {
 }
 #pragma opt_dead_assignments reset
 #pragma opt_common_subs reset
-#pragma peephole reset

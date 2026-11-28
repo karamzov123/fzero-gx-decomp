@@ -3,7 +3,6 @@
 #include <dolphin/os.h>
 #include <dolphin/os/OSTime.h>
 
-#pragma peephole off
 
 /* Original SDK assembly, not a C reconstruction: retail 8001140C..8001142C are the
  * time-base leaves (OSGetTime rereads the upper half until it is stable). The

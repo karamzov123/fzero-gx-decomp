@@ -88,7 +88,6 @@ asm void Run(register void *entryPoint) {
     blr
 }
 
-#pragma peephole off
 void fn_8000EB04(s32 result, DVDCommandBlock *block) {
     lbl_801A67C8 = 1;
 }
@@ -151,7 +150,6 @@ void __OSReboot(u16 resetCode, u32 bootDol) {
     ICFlashInvalidate();
     Run((void *)FZGX_ADDR___OSRebootBuffer);
 }
-#pragma peephole reset
 
 
 void OSSetSaveRegion(void *start, void *end) {

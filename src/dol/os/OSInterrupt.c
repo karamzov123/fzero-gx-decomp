@@ -5,7 +5,6 @@
 #include <dolphin/types.h>
 #include "sdk_addresses.h"
 #include <dolphin/os/OSTime.h>
-#pragma peephole off
 
 /* Dolphin SDK os/OSInterrupt.c. The MSR[EE] accessors and the external interrupt entry are
  * CodeWarrior asm functions in the original (mfmsr/mtmsr, no compiler frame). The

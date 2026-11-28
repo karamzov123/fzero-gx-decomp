@@ -1,5 +1,4 @@
 #include "types.h"
-#pragma use_lmw_stmw on
 
 /* --- dol/fn_8008AD00.c --- */
 /*types*/

@@ -1,5 +1,4 @@
 #include "types.h"
-#pragma opt_loop_invariants off
 
 /* --- rel/movie_module/fn_12_57F0.c --- */
 extern void *memcpy(void *dst, const void *src, u32 size);

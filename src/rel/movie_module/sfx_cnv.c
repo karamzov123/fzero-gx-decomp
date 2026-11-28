@@ -543,7 +543,6 @@ void fn_12_D60(void *arg0, void *arg1, void *arg2) {
 
 /* fzgx:begin fn_12_D88 */
 /* --- rel/movie_module/fn_12_D88.c --- */
-#pragma use_lmw_stmw on
 #pragma pool_data on
 #pragma readonly_strings on
 
