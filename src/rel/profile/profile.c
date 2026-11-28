@@ -3433,12 +3433,10 @@ void fn_16_DC8(u32 arg0) {
     u32 t0, t1;
     v0 = arg0;
     if ((s32)lbl_16_data_82B00 != -1) {
-    v0 = (u32)&lbl_16_bss_150;
-    v0 = *(u32 *)(v0);
+    v0 = *(u32 *)&lbl_16_bss_150;
     t0 = fn_1_435C(v0);
     v0 = t0;
-    v0 = (u32)&lbl_16_data_82B00;
-    v0 = *(u32 *)(v0);
+    v0 = *(u32 *)&lbl_16_data_82B00;
     t1 = fn_1_426C(v0);
     v0 = t1;
     lbl_16_data_82B00 = -1;
@@ -38273,12 +38271,10 @@ void fn_16_24A4(u32 arg0) {
     u32 t0, t1;
     v0 = arg0;
     if ((s32)lbl_16_data_82B00 != -1) {
-    v0 = (u32)&lbl_16_bss_150;
-    v0 = *(u32 *)(v0);
+    v0 = *(u32 *)&lbl_16_bss_150;
     t0 = fn_1_435C(v0);
     v0 = t0;
-    v0 = (u32)&lbl_16_data_82B00;
-    v0 = *(u32 *)(v0);
+    v0 = *(u32 *)&lbl_16_data_82B00;
     t1 = fn_1_426C(v0);
     v0 = t1;
     lbl_16_data_82B00 = -1;

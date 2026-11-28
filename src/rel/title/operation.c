@@ -326,9 +326,9 @@ void fn_8_6A70(void) {
         fn_1_3ED8C(v0, 3, 1, (v6 & 0xFF), 10, 15, 0);
         v0 = 0;
         fn_1_3EB78(v0, 0, 0, 0);
-        v0 = (u32)&fn_8_663C;
+        v0 = (u32)fn_8_663C;
         fn_1_3EFF0(v0, 1);
-        v0 = (u32)&fn_8_67F8;
+        v0 = (u32)fn_8_67F8;
         fn_1_3F02C(v0);
         v0 = 0;
         fn_1_3EF08(v0);
@@ -695,7 +695,7 @@ extern void fn_1_49738(u32);
 extern void fn_1_49748(f32);
 extern void fn_1_4AE0C(const char *, ...);
 extern void fn_1_4D0D4(void *, f32);
-extern s32 fn_1_5233C;
+extern void fn_1_5233C(void);
 
 void fn_8_6F1C(void) {
     struct fn_8_6F1C_lbl_8_rodata_160 *p;
@@ -739,7 +739,7 @@ void fn_8_6F1C(void) {
     }
     fn_1_495A0(temp_f31);
     fn_1_4D0A0();
-    fn_1_49738((u32)&fn_1_5233C);
+    fn_1_49738((u32)fn_1_5233C);
     fn_1_49748((5.0f));
     fn_1_4AE0C((const char *)(*(u32 (*)[6])&lbl_8_data_8224)[lbl_801A66B4]);
     fn_1_49738(0);
@@ -1611,7 +1611,7 @@ extern void fn_1_4AE0C(const char *, ...);
 extern void fn_1_4D0D4(void *, f32);
 
 struct FzgxCopy_4 { u32 words[1]; };
-extern s32 fn_1_5233C;
+extern void fn_1_5233C(void);
 
 void fn_8_79C0(void) {
     struct fn_8_79C0_lbl_8_rodata_160 *r;
@@ -4312,8 +4312,8 @@ extern void fn_1_4AE0C(const char *, ...);
 extern void fn_1_4D0D4(void *, f32);
 extern void fn_1_494DC(s16);
 extern void fn_1_49514(u32 *);
-extern s32 fn_1_5233C;
-extern s32 fn_8_CC2C;
+extern void fn_1_5233C(void);
+extern void fn_8_CC2C(void);
 
 
 void fn_8_A3A4(void) {
@@ -4350,7 +4350,7 @@ void fn_8_A3A4(void) {
     fn_1_4955C((0.833333313f), (0.833333313f));
     fn_1_495A0(t);
     fn_1_4D0A0();
-    fn_1_49738((u32)&fn_1_5233C);
+    fn_1_49738((u32)fn_1_5233C);
     fn_1_49748((5.0f));
     fn_1_4AE0C(fzgx_pool_native_lbl_8_data_7E50_description[(*(u32 *)&lbl_801A66B4)]);
     fn_1_49738(0);
@@ -4363,7 +4363,7 @@ void fn_8_A3A4(void) {
     fn_1_49410();
     fn_1_494DC(5);
     fn_1_495B0(0x80000000);
-    fn_1_49738((u32)&fn_8_CC2C);
+    fn_1_49738((u32)fn_8_CC2C);
     fn_1_49748((5.0f));
     fn_1_49590((0.5f));
     fn_1_495C8(9);

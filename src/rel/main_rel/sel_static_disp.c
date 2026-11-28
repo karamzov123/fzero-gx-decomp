@@ -9489,7 +9489,7 @@ void fn_1_141360(u32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5)
     pkt.f39 = (v * tbl.e[(u8)idx].b);
     pkt.f3A = (v * tbl.e[(u8)idx].c);
     pkt.f30 = 0x4000000 + 0xA;
-    pkt.f50 = (u32)&fn_1_52718;
+    pkt.f50 = (u32)fn_1_52718;
     fn_1_4F734( (FontDrawPacket*)(fn_1_141360_Pkt *)(&pkt));
 }
 #pragma opt_propagation reset

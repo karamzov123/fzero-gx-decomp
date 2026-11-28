@@ -852,3 +852,10 @@ Verified across `GFZP01`, `GFZJ01`, `GFZE01` (`16 files OK`), and `fzgx lint` (0
 - `rel/main_rel/live_camera.c`: 19 -> 17 units (two 2->1 merges)
 - `rel/main_rel/bg_win.c`: 16 -> 15 units (2->1 merge)
 - R5 `addr_to_int` cleanup (-14): converted all 7 field-address getters in `rel/main_rel/car.c` from `u32` to `void *` (7 -> 0), replaced 4 `.fzgxpool` primer `(u32)&` touches in `rel/customize/emb_memcard.c`, and typed `lbl_8006D5A4`'s 2nd parameter as `void *` in `rel/main_rel/coli_b.c` (-3).
+
+### Breaking below 200 `addr_to_int` casts (-51) + 3 second-pass REL collapses (2026-11-28)
+
+Verified across `GFZP01`, `GFZJ01`, `GFZE01` (`16 files OK`), and `fzgx lint` (0 findings) — `code_units` 1147 -> 1144 (`main_rel` 459 -> 456), `pool_remapped_units` 561 -> 560, `addr_to_int` 250 -> 199:
+
+- Second-pass greedy merges: `rel/main_rel/sel_static_disp_c.c` 42 -> 40 (-2), `rel/main_rel/sound.c` 26 -> 25 (-1).
+- R5 `addr_to_int` cleanup (-51): removed 26 redundant `(u32)&fn_*` casts across 7 REL files (and fixed 4 misdeclared `extern s32 fn_*;` function symbols in `option/_prolog.c` and `title/operation.c` to `extern void fn_*(void);`), plus 25 deref-load `v = (u32)&sym; v = *(u32 *)v;` collapses across `customize/_prolog.c` (-10), `memcard.c` (-10), `profile.c` (-4), and `sel_static_disp_c.c` (-1).

@@ -340,9 +340,6 @@ rel/main_rel/sel_static_disp_c/fn_1_14E054.c:
 rel/main_rel/sel_static_disp_c/fn_1_14E198.c:
 	.text       start:0x0014E198 end:0x0014E1E0 align:4
 
-rel/main_rel/sel_static_disp_c/fn_1_14E8A4.c:
-	.text       start:0x0014E8A4 end:0x0014EBF8 align:4
-
 rel/main_rel/sel_static_disp_c/fn_1_14F118.c:
 	.text       start:0x0014F118 end:0x0014F19C
 
@@ -515,9 +512,6 @@ rel/main_rel/ghost/fn_1_EE3F4.c:
 rel/main_rel/sel_static_disp_c/fn_1_14ED00.c:
 	.text       start:0x0014ED00 end:0x0014F118 align:4
 	.data       start:0x000462B8 end:0x00046300 align:8
-
-rel/main_rel/sel_static_disp_c/fn_1_151668.c:
-	.text       start:0x00151668 end:0x0015176C align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14FDAC.c:
 	.text       start:0x0014FDAC end:0x001507C4 align:4
@@ -887,7 +881,7 @@ rel/main_rel/ghost/fn_1_EB4BC.c:
 	.text       start:0x000EB4BC end:0x000EB85C align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_150D3C.c:
-	.text       start:0x00150D3C end:0x00151668 align:4
+	.text       start:0x00150D3C end:0x0015176C align:4
 
 
 rel/main_rel/bg_for/fn_1_DE9C4.c:
@@ -974,9 +968,6 @@ rel/main_rel/bg_win/fn_1_15EC40.c:
 
 rel/main_rel/archive/fn_1_12DAEC.c:
 	.text       start:0x0012DAEC end:0x0012E0B8 align:4
-
-rel/main_rel/sound/fn_1_A1DCC.c:
-	.text       start:0x000A1DCC end:0x000A2210 align:4
 
 rel/main_rel/bg_cas_d/fn_1_10161C.c:
 	.text       start:0x0010161C end:0x00101AE8 align:4
@@ -1289,7 +1280,7 @@ rel/main_rel/bg_aur/fn_1_15176C.c:
 	.text       start:0x0015176C end:0x00151BDC align:4
 
 rel/main_rel/sound/fn_1_A1588.c:
-	.text       start:0x000A1588 end:0x000A1DCC align:4
+	.text       start:0x000A1588 end:0x000A2210 align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14B93C.c:
 	.text       start:0x0014B93C end:0x0014BC40 align:4
@@ -1457,7 +1448,7 @@ rel/main_rel/live_camera/fn_1_107B8.c:
 
 
 rel/main_rel/sel_static_disp_c/fn_1_14E2DC.c:
-	.text       start:0x0014E2DC end:0x0014E8A4 align:4
+	.text       start:0x0014E2DC end:0x0014EBF8 align:4
 
 rel/main_rel/sound/fn_1_A0680.c:
 	.text       start:0x000A0680 end:0x000A0978 align:4

@@ -222,9 +222,9 @@ void _prolog(void) {
         state->unk_6 = 1;
     }
     fn_1_4A00(1, 0x1E, bss->unk_18);
-    lbl_1_bss_7167C = (u32)&fn_17_23C;
-    lbl_1_bss_71680 = (u32)&fn_17_2B4;
-    lbl_1_bss_71684 = (u32)&fn_17_394;
+    lbl_1_bss_7167C = (u32)fn_17_23C;
+    lbl_1_bss_71680 = (u32)fn_17_2B4;
+    lbl_1_bss_71684 = (u32)fn_17_394;
     sA.x = ro->unk_C;
     sA.y = ro->unk_10;
     sA.z = ro->unk_14;
