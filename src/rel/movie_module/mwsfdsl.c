@@ -103,9 +103,26 @@ struct fn_12_34AB0_MovieModule {
     u8 pad_50[0x24];
     int field_74;
 };
+
+struct fn_12_3496C_2_MovieModule {
+    u8 pad_00[0x4c];
+    void *field_4c;
+};
+
+struct fn_12_34AB0_2_MovieModule {
+    u8 pad_00[0x08];
+    int field_08;
+    u8 pad_0c[0x40];
+    void *field_4c;
+    u8 pad_50[0x24];
+    int field_74;
+};
 extern int fn_12_3A36C();
+extern const u8 lbl_12_rodata_1420[];
 extern void MWSFSVM_Error(const char *format, ...);
+extern u32 fn_80056730(u32 arg0, u32 arg1);
 extern const u8 lbl_12_rodata_12E0[];
+extern int fn_800570DC(void *, void *);
 extern int fn_12_23280(void *arg0);
 extern char lbl_12_rodata_130C[42];
 extern u32 fn_800567EC();
@@ -116,9 +133,6 @@ extern void fn_80056E9C(void *, u8 *, u32, u32, u32);
 extern const char lbl_12_rodata_13C0[];
 extern const char lbl_12_rodata_13EC[];
 extern u32 fn_80056BE0(u32 arg0);
-extern const u8 lbl_12_rodata_1420[];
-extern u32 fn_80056730(u32 arg0, u32 arg1);
-extern int fn_800570DC(void *, void *);
 extern char lbl_12_rodata_1338[46];
 extern u8 lbl_12_rodata_1368[88];
 extern void* fn_80056B50(void* movies, int index);
@@ -131,7 +145,6 @@ extern void fn_12_3858C(fn_12_34798_MovieModule *);
 extern const u8 lbl_12_rodata_1480[];
 
 /* fzgx:begin fn_12_341E4 */
-
 /* --- rel/movie_module/fn_12_341E4.c --- */
 
 void fn_12_341E4(MovieState *movie, int value) {
@@ -153,7 +166,6 @@ void fn_12_341E4(MovieState *movie, int value) {
 /* fzgx:end fn_12_341E4 */
 
 /* fzgx:begin fn_12_3428C */
-
 /* --- rel/movie_module/fn_12_3428C.c --- */
 
 struct fn_12_3428C_Arg0 {
@@ -169,7 +181,6 @@ void fn_12_3428C(struct fn_12_3428C_Arg0 *arg0) {
 /* fzgx:end fn_12_3428C */
 
 /* fzgx:begin fn_12_342B8 */
-
 /* --- rel/movie_module/fn_12_342B8.c --- */
 
 u32 fn_12_342B8(void) {
@@ -294,7 +305,6 @@ void fn_12_34390(fn_12_34390_MovieModule *module, void *arg1, void *arg2) {
 /* fzgx:end fn_12_34390 */
 
 /* fzgx:begin fn_12_3454C */
-
 /* --- rel/movie_module/fn_12_3454C.c --- */
 
 void fn_12_3454C(fn_12_3454C_MovieModule *self, const char *arg1, const char *arg2) {
@@ -302,7 +312,7 @@ void fn_12_3454C(fn_12_3454C_MovieModule *self, const char *arg1, const char *ar
     u32 value_0c;
     u32 value_08;
 
-    if (fn_12_3A36C(self) == 0) {
+    if (fn_12_3A36C((void *)self) == 0) {
         MWSFSVM_Error(lbl_12_rodata_13C0);
     } else {
         void *movie = self->movie;
@@ -319,7 +329,6 @@ void fn_12_3454C(fn_12_3454C_MovieModule *self, const char *arg1, const char *ar
 /* fzgx:end fn_12_3454C */
 
 /* fzgx:begin fn_12_34610 */
-
 /* --- rel/movie_module/fn_12_34610.c --- */
 
 void fn_12_34610(fn_12_3454C_MovieModule *module) {
@@ -329,10 +338,10 @@ void fn_12_34610(fn_12_3454C_MovieModule *module) {
 
 /* fzgx:begin fn_12_34634 */
 void fn_12_34634(struct fn_12_34634_MovieModule *self) {
-    if (fn_12_3A36C(self) == 0) {
+    if (fn_12_3A36C((void *)self) == 0) {
         MWSFSVM_Error((const char *)lbl_12_rodata_1480);
     } else {
-        if (fn_12_3A36C(self) == 0) {
+        if (fn_12_3A36C((void *)self) == 0) {
             MWSFSVM_Error((((const char *)((char *)&lbl_12_rodata_12E0))));
         } else {
             if (self->field_70 == 1) {
@@ -431,7 +440,7 @@ void fn_12_34798(fn_12_34798_MovieModule *self, void *arg) {
     void (* fzgx_live)(fn_12_34798_MovieObject *);
     
 
-    if (fn_12_3A36C(self) == 0) {
+    if (fn_12_3A36C((void *)self) == 0) {
         MWSFSVM_Error(((char *)fzgx_pool_strings_lbl_12_rodata_12E0_204));
         return;
     }
@@ -441,7 +450,7 @@ void fn_12_34798(fn_12_34798_MovieModule *self, void *arg) {
     }
 
     fn_80056CD0(self->movie);
-    if (fn_12_3A36C(self) == 0) {
+    if (fn_12_3A36C((void *)self) == 0) {
         MWSFSVM_Error(((char *)fzgx_pool_strings_lbl_12_rodata_12E0_260));
     } else if (arg == 0) {
         MWSFSVM_Error(((char *)fzgx_pool_strings_lbl_12_rodata_12E0_290));
@@ -452,13 +461,13 @@ void fn_12_34798(fn_12_34798_MovieModule *self, void *arg) {
         self->field_74 += 1;
     }
 
-    if (fn_12_3A36C(self) == 0) {
+    if (fn_12_3A36C((void *)self) == 0) {
         MWSFSVM_Error(((char *)fn_12_34798_fzgx_pool_strings_lbl_12_rodata_12E0_140));
     } else {
         fn_80056730( (u32)(void *)(self->movie), 1);
     }
 
-    if (fn_12_3A36C(self) == 0) {
+    if (fn_12_3A36C((void *)self) == 0) {
         MWSFSVM_Error(((char *)fn_12_34798_fzgx_pool_strings_lbl_12_rodata_12E0_16C));
         return;
     }
@@ -466,7 +475,7 @@ void fn_12_34798(fn_12_34798_MovieModule *self, void *arg) {
     {
         fn_12_34798_MovieModule *module = (fn_12_34798_MovieModule *)(u32)self;
 
-        if (fn_12_3A36C(self) == 0) {
+        if (fn_12_3A36C((void *)self) == 0) {
             MWSFSVM_Error(((char *)fn_12_34798_fzgx_pool_strings_lbl_12_rodata_12E0_0));
         } else {
             int flag = self->field_70;
@@ -498,16 +507,14 @@ struct MovieModule {
     void *field_4c;
 };
 
-extern int fn_12_3A36C(struct MovieModule *, void *);
 extern const u8 lbl_12_rodata_1420[];
-extern void MWSFSVM_Error(const u8 *, ...);
-extern void fn_80056730(void *, void *);
+extern void MWSFSVM_Error(const char *, ...);
 
 void fn_12_3496C(struct MovieModule *self, void *arg) {
     if (fn_12_3A36C(self, arg) == 0) {
-        MWSFSVM_Error(lbl_12_rodata_1420);
+        MWSFSVM_Error((const char *)lbl_12_rodata_1420);
     } else {
-        fn_80056730(self->field_4c, arg);
+        fn_80056730((u32)self->field_4c, (u32)arg);
     }
 }
 /* fzgx:end fn_12_3496C */
@@ -534,7 +541,7 @@ __declspec(section ".fzgxpool") static void fzgx_pool_prime(void) {
 
 static inline void fn_12_349CC_inner(struct fn_12_349CC_MovieModule *self) {
     void *p;
-    if (fn_12_3A36C(self) == 0) {
+    if (fn_12_3A36C((void *)self) == 0) {
         MWSFSVM_Error("E1122642: mwPlyLinkStm: handle is invalid.");
         return;
     }
@@ -548,7 +555,7 @@ static inline void fn_12_349CC_inner(struct fn_12_349CC_MovieModule *self) {
 }
 
 void fn_12_349CC(struct fn_12_349CC_MovieModule *self) {
-    if (fn_12_3A36C(self) == 0) {
+    if (fn_12_3A36C((void *)self) == 0) {
         MWSFSVM_Error("E1122634: mwPlyStartSeamless: handle is invalid.");
         return;
     }
@@ -576,21 +583,20 @@ struct MovieModule {
     int field_74;
 };
 
-extern int fn_12_3A36C(struct MovieModule *, void *);
 extern const u8 lbl_12_rodata_12E0[];
-extern void MWSFSVM_Error(const u8 *, ...);
+extern void MWSFSVM_Error(const char *, ...);
 extern int fn_800570DC(void *, void *);
 
 void fn_12_34AB0(struct MovieModule *self, void *arg) {
     const u8 *base = lbl_12_rodata_12E0;
 
     if (fn_12_3A36C(self, arg) == 0) {
-        MWSFSVM_Error(base + 0x260);
+        MWSFSVM_Error((const char *)(base + 0x260));
     } else if (arg == 0) {
-        MWSFSVM_Error(base + 0x290);
+        MWSFSVM_Error((const char *)(base + 0x290));
     } else if (fn_800570DC(self->field_4c, arg) < 0) {
         self->field_08 = 4;
-        MWSFSVM_Error(base + 0x2bc, arg);
+        MWSFSVM_Error((const char *)(base + 0x2bc), arg);
     } else {
         self->field_74++;
     }

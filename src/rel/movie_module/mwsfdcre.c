@@ -1173,30 +1173,229 @@ typedef struct fn_12_38704_MwsCreateParams {
     int composition_mode;
     int buffer_format;
 } fn_12_38704_MwsCreateParams;
+
+typedef void (*MwsFreeFn)(void *object, void *memory);
+
+typedef struct SJ SJ;
+
+typedef struct MwsStHandle {
+    int active;
+    unsigned char reserved_004[8];
+    SJ *stream;
+    int element_id;
+    void *backend;
+} MwsStHandle;
+
+typedef struct SfdTransportInterface SfdTransportInterface;
+
+typedef struct SfdTransportSetup {
+    const SfdTransportInterface *entries[9];
+} SfdTransportSetup;
+
+typedef struct MwsCreateParams {
+    int file_type;
+    int maximum_bps;
+    int width;
+    int height;
+    int frame_count;
+    int decoder_count;
+    void *work;
+    int work_size;
+    int composition_mode;
+    int buffer_format;
+    int field_28;
+    int field_2C;
+} MwsCreateParams;
+
+typedef struct MwsPlayerInterface {
+    void *reserved[3];
+} MwsPlayerInterface;
+
+typedef struct MW_PLY_OBJ {
+    struct MwsPlayerInterface *interface;
+} MW_PLY_OBJ;
+
+typedef void *(*MwsMallocFn)(void *object, long size);
+
+typedef MW_PLY_OBJ *MWPLY;
+
+typedef struct SJInterface {
+    void *reserved[3];
+    void (*destroy)(SJ *sj);
+} SJInterface;
+
+struct SJ {
+    const SJInterface *interface;
+};
+
+typedef struct fn_12_364CC_2_MwsPlayer {
+    const void *interface;
+    int active;
+    int status;
+    MwsCreateParams create;
+    int playback_mode;
+    SfdHandle *sfd;
+    ADXStream *stream;
+    void *transport;
+    LSC *loader;
+    int field_050;
+    int field_054;
+    int flow_limit;
+    int field_05C;
+    unsigned char reserved_060[8];
+    int field_068;
+    int field_06C;
+    signed char concat_play;
+    signed char concat_stopped;
+    signed char paused;
+    unsigned char field_073;
+    int entry_count;
+    unsigned char reserved_078[12];
+    int field_084;
+    unsigned char reserved_088[0x20];
+    SFXHandle *sfx;
+    void *composition_work;
+    int composition_work_size;
+    unsigned char reserved_0B4[0x20];
+    MwsPictureUserConfig *picture_user;
+    unsigned char reserved_0D8[0x10];
+    SJ *additional_info_sj;
+    unsigned char reserved_0EC[0x40];
+    SJ *input_sj;
+    void *input_buffer;
+    int input_buffer_size;
+    int input_buffer_extra_size;
+    unsigned char reserved_13C[0x10];
+    SJ *memory_sj;
+    unsigned char reserved_150[8];
+    void *arena;
+    unsigned int arena_size;
+    unsigned char *arena_cursor;
+    unsigned int arena_used;
+    int allocation_count;
+    void *allocations[32];
+    MwsStHandle sound;
+    unsigned char reserved_204[0x24];
+} fn_12_364CC_2_MwsPlayer;
+
+typedef struct fn_12_364CC_2_MwsLibraryWork {
+    int field_00;
+    float frame_rate;
+    int video_frequency;
+    int frame_pool;
+    int field_10;
+    unsigned char reserved_014[0x14];
+    MwsMallocFn malloc_fn;
+    MwsFreeFn free_fn;
+    void *allocator_object;
+    unsigned char reserved_034[0x34];
+    fn_12_364CC_2_MwsPlayer players[8];
+} fn_12_364CC_2_MwsLibraryWork;
+
+typedef struct fn_12_3763C_2_MwsPlayer {
+    const void *interface;
+    int active;
+    int status;
+    MwsCreateParams create;
+    int playback_mode;
+    SfdHandle *sfd;
+    ADXStream *stream;
+    void *transport;
+    LSC *loader;
+    int field_050;
+    int field_054;
+    int flow_limit;
+    int field_05C;
+    unsigned char reserved_060[8];
+    int field_068;
+    int field_06C;
+    signed char concat_play;
+    signed char concat_stopped;
+    signed char paused;
+    unsigned char field_073;
+    int entry_count;
+    unsigned char reserved_078[12];
+    int field_084;
+    unsigned char reserved_088[0x20];
+    SFXHandle *sfx;
+    void *composition_work;
+    int composition_work_size;
+    unsigned char reserved_0B4[8];
+    MwsPictureUserConfig internal_picture_user;
+    unsigned char reserved_0C8[12];
+    MwsPictureUserConfig *picture_user;
+    void *picture_user_work;
+    int picture_user_header_size;
+    int picture_user_write;
+    int picture_user_read;
+    SJ *additional_info_sj;
+    unsigned char reserved_0EC[0x24];
+    char *filename;
+    int filename_capacity;
+    unsigned char reserved_118[0x14];
+    SJ *input_sj;
+    void *input_buffer;
+    int input_buffer_size;
+    int input_buffer_extra_size;
+    unsigned char reserved_13C[0x10];
+    SJ *memory_sj;
+    unsigned char reserved_150[8];
+    void *arena;
+    unsigned int arena_size;
+    unsigned char *arena_cursor;
+    unsigned int arena_used;
+    int allocation_count;
+    void *allocations[32];
+    MwsStHandle sound;
+    unsigned char reserved_204[0x24];
+} fn_12_3763C_2_MwsPlayer;
+
+typedef struct fn_12_3763C_2_MwsLibraryWork {
+    int field_00;
+    float frame_rate;
+    int video_frequency;
+    int frame_pool;
+    int field_10;
+    unsigned char reserved_014[0x14];
+    MwsMallocFn malloc_fn;
+    MwsFreeFn free_fn;
+    void *allocator_object;
+    unsigned char reserved_034[0x34];
+    fn_12_3763C_2_MwsPlayer players[8];
+} fn_12_3763C_2_MwsLibraryWork;
+
+typedef struct MovieModule {
+    u8 pad_0x00[0x40];
+    void* player;
+    u8 pad_0x44[0xE4];
+    void* movie;
+    void* movie_data_alt;
+    u32 movie_data_alt_1;
+    u32 movie_data_alt_2;
+    u32 movie_data_alt_3;
+    u32 movie_data_1;
+    u32 movie_data_2;
+    u32 movie_data_3;
+    u32 movie_data_4;
+    void* movie_data;
+    u32 movie_data_5;
+    u32 movie_data_6;
+} MovieModule;
 extern void MWSFSVM_Error(const char *format, ...);
 extern u32 * fn_12_38DBC();
-extern char lbl_12_rodata_1E18[40];
-extern char lbl_12_rodata_1E40[41];
-extern void *memset(void *, int, unsigned long);
-extern void fn_12_23E0C(void *, void *, Sig_fn_12_23E0C_MovieState *);
-extern void fn_12_336CC(const void *data, u32 size, void *out);
-extern int fn_12_2B6B0(u32 arg0);
 extern s32 fn_12_38A0C(s32 arg);
 extern void fn_12_390E4(fn_12_364CC_MwsPlayer *);
 extern void fn_12_35484(fn_12_364CC_MwsPlayer *);
-extern void fn_12_3B15C(fn_12_364CC_MwsStHandle *);
 extern void fn_12_35D74();
-extern void fn_12_34F64();
 extern u32 fn_80057114(u32 arg0);
-extern const char lbl_12_rodata_1E6C[0x20];
-extern const char lbl_12_rodata_1E8C[];
-extern fn_12_364CC_MwsPlayerInterface lbl_12_data_D38;
-extern char lbl_12_rodata_1D88[];
-extern int fn_12_35DB4();
-extern s32 fn_12_35548(void *);
+extern void fn_12_34F64();
+extern int fn_12_2B6B0(u32 arg0);
+extern void fn_12_3B15C(fn_12_364CC_MwsStHandle *);
+extern void *memset(void *, int, unsigned long);
 extern u32 fn_12_38AE0(void);
 extern int fn_12_2A434(MWSFCRE_ResetSfdHn_SfdHandle *, void *, int, int);
 extern int fn_12_2D888(u8 *base, int index, int value);
+extern int fn_12_2A5C8(MovieModule *arg0, int arg1, int arg2);
 extern fn_12_364CC_SJ *fn_80058498(void *, int, int);
 extern fn_12_364CC_SJ *fn_80057B9C(void *, int);
 extern s32 fn_12_2D500(u32 arg0, u32 arg1, u32 arg2);
@@ -1210,9 +1409,7 @@ extern void fn_12_356E8(fn_12_364CC_MwsPlayer *, int);
 extern fn_12_364CC_SJ *fn_12_354BC(fn_12_364CC_MwsPlayer *);
 extern int fn_12_35418(fn_12_364CC_MwsPlayer *);
 extern void fn_12_353FC(fn_12_364CC_MwsPlayer *);
-int fn_12_249BC(MWSFCRE_ResetSfdHn_SfdHandle *handle, SfdErrorCallback callback, SfdCallbackObject object);
-extern s32 fn_12_2B358(u32 arg0);
-extern void fn_12_388C4(SfdCallbackObject object, int error);
+extern fn_12_364CC_MwsPlayerInterface lbl_12_data_D38;
 extern void fn_12_3ABE0(void);
 extern void fn_12_3AA58(void);
 extern void mwSfdDestroy(mwSfdDestroy_MwsPlayer *player);
@@ -1230,11 +1427,24 @@ extern void fn_12_393F0(void);
 extern s32 fn_12_38340(struct fn_12_38340_Arg0 *arg0, struct fn_12_38340_Arg1 *arg1, u32 *arg2);
 extern void fn_12_2A6FC(SfdMpvParameters *, void **, void **);
 extern void fn_12_2145C(SfdAdxtParameters *);
+extern void *fn_12_2BCF4(struct MovieModule *module, s32 arg);
+int fn_12_249BC(MWSFCRE_ResetSfdHn_SfdHandle *handle, SfdErrorCallback callback, SfdCallbackObject object);
+extern void fn_12_388C4(SfdCallbackObject object, int error);
 extern char lbl_12_rodata_1DF4[33];
-extern void fn_12_2B188(void *arg0, void *arg1);
+extern s32 fn_12_2B188(void*, MovieRequest*);
 extern char lbl_12_rodata_221C[33];
 extern char lbl_12_rodata_2240[45];
 extern int fn_12_38704();
+extern int fn_12_35DB4();
+extern s32 fn_12_35548(void *);
+extern char lbl_12_rodata_1E18[40];
+extern char lbl_12_rodata_1E40[41];
+extern void fn_12_23E0C(void *, void *, Sig_fn_12_23E0C_MovieState *);
+extern void fn_12_336CC(const void *data, u32 size, void *out);
+extern const char lbl_12_rodata_1E6C[0x20];
+extern const char lbl_12_rodata_1E8C[];
+extern char lbl_12_rodata_1D88[];
+extern s32 fn_12_2B358(u32 arg0);
 extern const char lbl_12_rodata_2184[];
 
 /* fzgx:begin fn_12_35E34 */
@@ -1325,48 +1535,6 @@ void fn_12_35E84(u32 arg0, s32 arg1, void *arg2) {
 /* fzgx:end fn_12_35E84 */
 
 /* fzgx:begin mwSfdDestroy */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 static inline void mwSfdDestroy_mwsfcre_FreeAll(mwSfdDestroy_MwsPlayer *player) {
     mwSfdDestroy_MwsLibraryWork *work;
     int index;
@@ -1416,10 +1584,6 @@ void mwSfdDestroy(mwSfdDestroy_MwsPlayer *player) {
 /* fzgx:end mwSfdDestroy */
 
 /* fzgx:begin fn_12_36208 */
-
-
-
-
 typedef struct { fn_12_36208_MovieModule *value; } ModRef;
 typedef struct { const char *value; } MsgRef;
 
@@ -2024,32 +2188,6 @@ MwsPlayer *fn_12_364CC(MwsCreateParams *params) {
 /* fzgx:end fn_12_364CC */
 
 /* fzgx:begin MWSFCRE_ResetSfdHn */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 typedef struct LSC LSC;
 
 typedef struct SFXHandle SFXHandle;
@@ -2844,28 +2982,9 @@ SfdHandle *fn_12_3763C(MwsPlayer *player, MwsCreateParams *params) {
 #pragma opt_dead_assignments reset
 /* fzgx:end fn_12_3763C */
 
-/* fzgx:begin fn_12_38340 noprologue */
-#include "types.h"
-
+/* fzgx:begin fn_12_38340 */
 /* --- rel/movie_module/fn_12_38340.c --- */
 typedef u32 (*fn_12_38340_Fn0)(u32, u32);
-struct fn_12_38340_Arg0 {
- u8 pad_0[0x158];
- u32 arena;
- u32 capacity;
- u32 current;
- u32 used;
- s32 count;
- u32 unk_16C[32];
-};
-struct fn_12_38340_Arg1 {
- u8 pad_0[8];
- s32 unk_8;
- s32 unk_C;
-};
-extern u32 *fn_12_38DBC(void);
-extern char lbl_12_rodata_1DF4[33];
-extern void MWSFSVM_Error(const char *, ...);
 static inline u32 allocate(struct fn_12_38340_Arg0 *arg0, s32 size) {
  u32 result;
  u32 *manager;
@@ -2914,38 +3033,10 @@ s32 fn_12_38340(struct fn_12_38340_Arg0 *arg0, struct fn_12_38340_Arg1 *arg1, u3
 }
 /* fzgx:end fn_12_38340 */
 
-/* fzgx:begin fn_12_3858C noprologue */
+/* fzgx:begin fn_12_3858C */
 /* --- rel/movie_module/fn_12_3858C.c --- */
-typedef struct MovieModule {
-    u8 pad_0x00[0x40];
-    void* player;
-    u8 pad_0x44[0xE4];
-    void* movie;
-    void* movie_data_alt;
-    u32 movie_data_alt_1;
-    u32 movie_data_alt_2;
-    u32 movie_data_alt_3;
-    u32 movie_data_1;
-    u32 movie_data_2;
-    u32 movie_data_3;
-    u32 movie_data_4;
-    void* movie_data;
-    u32 movie_data_5;
-    u32 movie_data_6;
-} MovieModule;
 
-typedef struct MovieRequest {
-    u32 flags;
-    void* movie;
-    u32 data;
-    u32 data_size;
-    u32 data_type;
-    u32 data_flags;
-} MovieRequest;
 
-extern s32 fn_12_2B188(void*, MovieRequest*);
-extern void fn_12_38A0C(s32);
-extern char lbl_12_rodata_221C[33];
 
 void fn_12_3858C(MovieModule* module) {
     void* movie;
@@ -2985,12 +3076,8 @@ void fn_12_3858C(MovieModule* module) {
 }
 /* fzgx:end fn_12_3858C */
 
-/* fzgx:begin fn_12_38680 noprologue */
+/* fzgx:begin fn_12_38680 */
 /* --- rel/movie_module/fn_12_38680.c --- */
-extern char lbl_12_rodata_2240[45];
-extern u32 fn_12_38704(void);
-extern u32 fn_12_35DB4(u32, u32);
-extern s32 fn_12_35548(void *);
 
 typedef struct MovieResource {
     u8 pad[8];
@@ -3001,7 +3088,7 @@ typedef struct MovieResource {
 static inline u32 resource_offset(MovieResource *movie) {
     u32 offset;
 
-    offset = fn_12_35DB4(movie->field_8, movie->field_c);
+    offset = ((u32)fn_12_35DB4(movie->field_8, movie->field_c));
     if (fn_12_35548(movie) == 1) {
         offset += 0x20000;
     }
@@ -3016,7 +3103,7 @@ u32 fn_12_38680(MovieResource *movie) {
         return 0;
     }
 
-    base = fn_12_38704();
+    base = ((u32)fn_12_38704());
     return base + resource_offset(movie);
 }
 /* fzgx:end fn_12_38680 */

@@ -2500,5 +2500,267 @@
     "regional_split": [
       "\t.text       start:0x000449A8 end:0x00044A74 align:4"
     ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/camera/camera_init.c",
+    "symbols": [
+      "camera_init",
+      "live_camera_get",
+      "game_camera_get"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/camera_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00008AC0 end:0x00008B10 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/camera/fn_1_8708.c",
+    "symbols": [
+      "fn_1_8708"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/camera_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00008708 end:0x00008770 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/camera/fn_1_8840.c",
+    "symbols": [
+      "fn_1_8840"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/camera_regional.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00008840 end:0x000088D8 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/camera/fn_1_8A0C.c",
+    "symbols": [
+      "fn_1_8A0C"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/camera_regional.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00008A0C end:0x00008AC0 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/camera/game_camera_set_shake.c",
+    "symbols": [
+      "game_camera_set_shake"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [],
+    "tu": "rel/main_rel/camera_regional.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000088D8 end:0x00008A0C"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/camera/live_camera_set_shake.c",
+    "symbols": [
+      "live_camera_set_shake"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [],
+    "tu": "rel/main_rel/camera_regional.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00008770 end:0x00008840"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sound/fn_1_A2E5C.c",
+    "symbols": [
+      "fn_1_A2E5C"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [],
+    "tu": "rel/main_rel/sound_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000A2E5C end:0x000A2FC8 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sound/fn_1_A31E4.c",
+    "symbols": [
+      "fn_1_A31E4"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/sound_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000A31E4 end:0x000A33F0 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sound/fn_1_A358C.c",
+    "symbols": [
+      "fn_1_A358C"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [],
+    "tu": "rel/main_rel/sound_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000A358C end:0x000A3654 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sound/fn_1_A3D5C.c",
+    "symbols": [
+      "fn_1_A3D5C"
+    ],
+    "status": "matching",
+    "pool": {
+      "@106": "lbl_1_rodata_4550",
+      "@107": "lbl_1_rodata_4558",
+      "@108": "lbl_1_rodata_4554",
+      "@109": "lbl_1_rodata_4470",
+      "@110": "lbl_1_rodata_4474",
+      "@112": "lbl_1_rodata_4560",
+      "@111": "lbl_1_rodata_455C",
+      "@113": "lbl_1_rodata_4564",
+      "@114": "lbl_1_rodata_4568",
+      "@115": "lbl_1_rodata_456C",
+      "@116": "lbl_1_rodata_4570",
+      "@117": "lbl_1_rodata_4574",
+      "@121": "lbl_1_rodata_42F0",
+      "@118": "lbl_1_rodata_4578",
+      "@119": "lbl_1_rodata_4580"
+    },
+    "tu": "rel/main_rel/sound_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000A3D5C end:0x000A4268 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sound/fn_1_A47F4.c",
+    "symbols": [
+      "fn_1_A47F4"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "pool": {
+      "@157": "lbl_1_rodata_4598",
+      "@159": "lbl_1_rodata_45A4",
+      "@160": "lbl_1_rodata_45A8",
+      "@158": "lbl_1_rodata_45A0",
+      "@161": "lbl_1_rodata_45AC",
+      "@162": "lbl_1_rodata_45B0",
+      "@163": "lbl_1_rodata_4470",
+      "@164": "lbl_1_rodata_45B4",
+      "@165": "lbl_1_rodata_45B8",
+      "@166": "lbl_1_rodata_45C0",
+      "@167": "lbl_1_rodata_45C4",
+      "@168": "lbl_1_rodata_45C8",
+      "@169": "lbl_1_rodata_45CC"
+    },
+    "tu": "rel/main_rel/sound_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000A47F4 end:0x000A4BC8 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sound/fn_1_A59AC.c",
+    "symbols": [
+      "fn_1_A59AC"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [],
+    "tu": "rel/main_rel/sound_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000A59AC end:0x000A5AA0"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sound/fn_1_A5AA0.c",
+    "symbols": [
+      "fn_1_A5AA0"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/sound_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000A5AA0 end:0x000A5C98 align:4"
+    ]
   }
 ]

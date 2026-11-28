@@ -1,6 +1,389 @@
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/screen_effect.h"
+#include "dolphin/hw_regs.h"
+
+
+
+
+typedef union {
+    u8 u8;
+    u16 u16;
+    u32 u32;
+    f32 f32;
+} WGPipe;
+
+typedef struct {
+    f32 x, y, z;
+} Vec3;
+
+typedef struct fn_1_76650_ScreenEffect {
+    u8 pad_00[0xa0];
+    s32 field_a0;
+    s32 field_a4;
+    s32 field_a8;
+    s32 field_ac;
+    s32 field_b0;
+    u8 pad_b4[0x14];
+    s32 field_c8;
+    s32 field_cc;
+    s32 field_d0;
+    s32 field_d4;
+    s32 field_d8;
+    s32 field_dc;
+    s32 field_e0;
+    f32 field_e4;
+    s16 field_e8;
+    s16 field_ea;
+    s16 field_ec;
+    s16 field_ee;
+    s16 field_f0;
+    s16 field_f2;
+    s32 field_f4;
+    s16 field_f8;
+    s16 field_fa;
+    s16 field_fc;
+    s16 field_fe;
+    s16 field_100;
+    s16 field_102;
+    s32 field_104;
+    u8 field_108;
+} fn_1_76650_ScreenEffect;
+
+typedef struct Fn_1_72980_Obj {
+    u8 pad_0[0xdc];
+    u32 unk_dc;
+} Fn_1_72980_Obj;
+
+struct fn_1_729F8_Arg0 {
+    u8 pad_0[0xDC];
+    s32 unk_DC;
+    s32 unk_E0;
+    f32 unk_E4;
+    u16 unk_E8;
+    u16 unk_EA;
+    s16 unk_EC;
+    s16 unk_EE;
+    u16 unk_F0;
+    u16 unk_F2;
+    u32 unk_F4;
+    u16 unk_F8;
+    u16 unk_FA;
+    u16 unk_FC;
+    u16 unk_FE;
+    u16 unk_100;
+    u16 unk_102;
+    u32 unk_104;
+};
+
+typedef struct fn_1_75D84_Rect {
+    s16 unk_0;
+    s16 unk_2;
+    s16 unk_4;
+    s16 unk_6;
+    s16 unk_8;
+    s16 unk_A;
+} fn_1_75D84_Rect;
+
+typedef struct fn_1_75D84_Size {
+    s16 unk_0;
+    s16 unk_2;
+    s16 unk_4;
+    s16 unk_6;
+} fn_1_75D84_Size;
+
+struct fn_1_761B8_Arg0 {
+    u8 pad_0[0xE0];
+    u32 unk_E0;
+};
+
+typedef struct {
+    u8 pad_0[0xa0];
+    u32 unk_a0[5];
+    u32 unk_b4[5];
+    s32 unk_c8[5];
+    u32 unk_dc;
+    u32 unk_e0;
+    f32 unk_e4;
+    u16 unk_e8;
+    u16 unk_ea;
+    u16 unk_ec;
+    u16 unk_ee;
+    u16 unk_f0;
+    u16 unk_f2;
+    u32 unk_f4;
+    u16 unk_f8;
+    u16 unk_fa;
+    u16 unk_fc;
+    u16 unk_fe;
+    u16 unk_100;
+    u16 unk_102;
+    u32 unk_104;
+    u8 unk_108;
+} FnScreenEffect;
+
+typedef struct {
+    s16 unk_0;
+    s16 unk_2;
+    s16 unk_4;
+    s16 unk_6;
+    s16 unk_8;
+    s16 unk_A;
+} fn_1_77C5C_Rect;
+
+typedef struct {
+    s16 unk_0;
+    s16 unk_2;
+    s16 unk_4;
+    s16 unk_6;
+} fn_1_77C5C_Size;
+
+struct Sig_fn_8004E278_fn_8004E278_Arg0 {
+    u32 unk_0;
+};
+
+struct fn_1_76448_Arg0 {
+    u8 pad_0[0xA0];
+    u32 unk_A0[1];
+    u8 pad_A4[0x38];
+    u32 unk_DC;
+    u8 pad_E0[0x18];
+    s16 unk_F8;
+};
+
+typedef struct Fn1_76964Obj {
+    u8 pad_0[0xB4];
+    u32 unk_B4[6];
+    u8 pad_CC[0x10];
+    u32 unk_DC;
+    u8 pad_E0[0x20];
+    s16 unk_100;
+    s16 unk_102;
+} Fn1_76964Obj;
+
+struct fn_1_76A94_Obj {
+    u8 pad_0[0xA0];
+    u32 unk_A0[15];
+    u32 unk_DC;
+    u8 pad_E0[0x20];
+    s16 unk_100;
+    s16 unk_102;
+};
+
+typedef u8 Sig_GXGetTexBufferSize_GXBool;
+
+typedef struct Sig_GXInitTexObj__GXTexObj {
+    u32 dummy[8];
+} Sig_GXInitTexObj_GXTexObj;
+
+typedef enum Sig_GXInitTexObj__GXTexFmt {
+    Sig_GXInitTexObj_GX_TF_I4 = 0x0,
+    Sig_GXInitTexObj_GX_TF_I8 = 0x1,
+    Sig_GXInitTexObj_GX_TF_IA4 = 0x2,
+    Sig_GXInitTexObj_GX_TF_IA8 = 0x3,
+    Sig_GXInitTexObj_GX_TF_RGB565 = 0x4,
+    Sig_GXInitTexObj_GX_TF_RGB5A3 = 0x5,
+    Sig_GXInitTexObj_GX_TF_RGBA8 = 0x6,
+    Sig_GXInitTexObj_GX_TF_CMPR = 0xE,
+    Sig_GXInitTexObj_GX_CTF_R4 = 0x0 | 0x20,
+    Sig_GXInitTexObj_GX_CTF_RA4 = 0x2 | 0x20,
+    Sig_GXInitTexObj_GX_CTF_RA8 = 0x3 | 0x20,
+    Sig_GXInitTexObj_GX_CTF_YUVA8 = 0x6 | 0x20,
+    Sig_GXInitTexObj_GX_CTF_A8 = 0x7 | 0x20,
+    Sig_GXInitTexObj_GX_CTF_R8 = 0x8 | 0x20,
+    Sig_GXInitTexObj_GX_CTF_G8 = 0x9 | 0x20,
+    Sig_GXInitTexObj_GX_CTF_B8 = 0xA | 0x20,
+    Sig_GXInitTexObj_GX_CTF_RG8 = 0xB | 0x20,
+    Sig_GXInitTexObj_GX_CTF_GB8 = 0xC | 0x20,
+    Sig_GXInitTexObj_GX_TF_Z8 = 0x1 | 0x10,
+    Sig_GXInitTexObj_GX_TF_Z16 = 0x3 | 0x10,
+    Sig_GXInitTexObj_GX_TF_Z24X8 = 0x6 | 0x10,
+    Sig_GXInitTexObj_GX_CTF_Z4 = 0x0 | 0x10 | 0x20,
+    Sig_GXInitTexObj_GX_CTF_Z8M = 0x9 | 0x10 | 0x20,
+    Sig_GXInitTexObj_GX_CTF_Z8L = 0xA | 0x10 | 0x20,
+    Sig_GXInitTexObj_GX_CTF_Z16L = 0xC | 0x10 | 0x20,
+    Sig_GXInitTexObj_GX_TF_A8 = Sig_GXInitTexObj_GX_CTF_A8,
+} Sig_GXInitTexObj__GXTexFmt;
+
+typedef enum Sig_GXInitTexObj__GXTexWrapMode {
+    Sig_GXInitTexObj_GX_CLAMP,
+    Sig_GXInitTexObj_GX_REPEAT,
+    Sig_GXInitTexObj_GX_MIRROR,
+    Sig_GXInitTexObj_GX_MAX_TEXWRAPMODE,
+} Sig_GXInitTexObj__GXTexWrapMode;
+
+typedef struct Sig_GXInitTexObjLOD__GXTexObj {
+    u32 texture_filter;
+    u32 texture_lod;
+    u32 texture_size;
+    u32 texture_address;
+    u32 user_data;
+    u32 texture_format;
+    u32 tlut_name;
+    u16 texture_time_count;
+    u8 texture_tile_type;
+    u8 texture_flags;
+} Sig_GXInitTexObjLOD_GXTexObj;
+
+typedef enum Sig_GXInitTexObjLOD__GXTexFilter {
+    Sig_GXInitTexObjLOD_GX_NEAR,
+    Sig_GXInitTexObjLOD_GX_LINEAR,
+    Sig_GXInitTexObjLOD_GX_NEAR_MIP_NEAR,
+    Sig_GXInitTexObjLOD_GX_LIN_MIP_NEAR,
+    Sig_GXInitTexObjLOD_GX_NEAR_MIP_LIN,
+    Sig_GXInitTexObjLOD_GX_LIN_MIP_LIN,
+} Sig_GXInitTexObjLOD_GXTexFilter;
+
+typedef u8 Sig_GXInitTexObjLOD_GXBool;
+
+typedef enum Sig_GXInitTexObjLOD__GXAnisotropy {
+    Sig_GXInitTexObjLOD_GX_ANISO_1,
+    Sig_GXInitTexObjLOD_GX_ANISO_2,
+    Sig_GXInitTexObjLOD_GX_ANISO_4,
+    Sig_GXInitTexObjLOD_GX_MAX_ANISOTROPY,
+} Sig_GXInitTexObjLOD_GXAnisotropy;
+
+typedef struct fn_1_77384_Work {
+    u8 pad_0[0xA0];
+    u32 unk_A0[2];
+    u8 pad_A8[0x38];
+    s32 unk_E0;
+} fn_1_77384_Work;
+
+typedef struct Elem {
+    s16 x;
+    s16 y;
+    u32 unk_4;
+    u32 unk_8;
+} Elem;
+
+typedef struct Node {
+    struct Node *next;
+    u32 count;
+    Elem *elems;
+} Node;
+extern void OSPanic(const char *file, int line, const char *msg, ...);
+extern void fn_1_76650(fn_1_76650_ScreenEffect *effect);
+extern void fn_1_4E500(void);
+extern void fn_1_4E638(s32 arg);
+extern void fn_1_4E6F4(void);
+extern void fn_1_72980(Fn_1_72980_Obj *arg0);
+extern void * fn_1_729F8(struct fn_1_729F8_Arg0 *);
+extern void fn_80073778(void *obj, s32 index);
+extern f32 *lbl_801A6D00;
+extern u32 lbl_801A66A0;
+extern void fn_1_75D84(const f32 *pos, const fn_1_75D84_Rect *rect, fn_1_75D84_Size *size);
+extern void fn_1_761B8(struct fn_1_761B8_Arg0 *, u32);
+extern void fn_1_76C60();
+extern void fn_1_76EB8(void);
+extern void fn_1_77200();
+extern void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Size *size);
+extern u32 fn_1_4E220(void *, u32, u32, u32, u32);
+extern void lbl_8006D758(void);
+extern void lbl_8006D784(void *);
+extern void lbl_8006E1B0(void *, void *);
+extern void mathutil_mtxA_rotate_z(s32);
+extern void fn_800371F8(u32, void *);
+extern void fn_8003726C(u32, void *);
+extern void fn_800720B0(s32 arg0);
+extern void fn_8007245C(u32 value);
+extern void fn_800724C8(void);
+extern void fn_80072808(void);
+extern void fn_80072864(u32 arg0);
+extern void fn_800728A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void fn_800729B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern void fn_80072AB0(s32 arg0, s32 arg1, s32 arg2);
+extern void fn_80072C24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern void fn_80072CC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern void fn_80072D64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5);
+extern void fn_80072E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5);
+extern void fn_80072EDC(s32 arg0, s32 arg1);
+extern void fn_800734A8(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void fn_800735C8(s32 index, s32 value);
+extern void fn_80073620(s32 index, s32 value);
+extern void fn_80073678(u32 arg0);
+extern void fn_800736C0(u32,void *);
+extern void fn_80073898(u32 arg0);
+extern void fn_800738E0(s32 arg0, s32 arg1, s32 arg2);
+extern void fn_800739E0(s32 index, s32 arg1, s32 arg2);
+extern void fn_80073A58(int index, void *arg, s8 value);
+extern void fn_80073C6C(s32 index);
+extern void fn_80073D60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern void fn_800745A4(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5);
+extern void fn_80074660(u32 arg0);
+extern void fn_80074788(u32 arg0);
+extern void fn_800747D0(u32 arg0, u32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5, s32 arg6);
+extern void fn_80074918(u8 arg0, s32 arg1, u8 arg2);
+extern void GXLoadTexMtxImm(void *, u32, u32);
+extern void GXSetAlphaCompare(s32, s32, s32, s32, s32);
+extern u16 fn_1_A5DB0(void);
+extern void fn_8003462C(u32 type, u32 vtxfmt, u16 nverts);
+extern const f32 lbl_1_rodata_31A8;
+extern const f64 lbl_1_rodata_31D8[2];
+extern void DCInvalidateRange(struct Sig_fn_8004E278_fn_8004E278_Arg0 *, u32);
+extern void fn_1_76448(struct fn_1_76448_Arg0 *, u32);
+extern void fn_1_7880C(void);
+extern void fn_1_788B0();
+extern void GXInvalidateTexAll(void);
+extern u32 fn_8003526C(u32, u32);
+extern void fn_80074300();
+extern void fn_80074438(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
+extern void fn_1_76DC0(s32);
+extern f32 fn_1_76704(void *, void *);
+extern void fn_1_76964(Fn1_76964Obj *obj);
+extern void fn_1_769FC(u32 *, u8);
+extern void fn_1_76A94(struct fn_1_76A94_Obj *, u8);
+extern void fn_1_76DBC(void);
+extern u16 fn_1_A5D9C(void);
+extern const f32 lbl_1_rodata_31AC;
+extern const f32 lbl_1_rodata_31E8;
+extern u32 GXGetTexBufferSize(u16, u16, u32, Sig_GXGetTexBufferSize_GXBool, u8);
+extern u32 lbl_801A6410;
+extern int fn_80008E84(int heap);
+extern s32 fn_1_45D0();
+extern void GXInitTexObj(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, int arg5, int arg6, int arg7);
+extern void GXInitTexObjLOD(u32 arg0, int arg1, int arg2, int arg3, int arg4, int arg5, f32 arg6, f32 arg7, f32 arg8);
+extern const f32 lbl_1_rodata_31A0;
+extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
+extern u32 lbl_801A63C0;
+extern void fn_80038EEC(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z);
+extern void fn_80038F10(f32* out);
+extern void fn_1_77238(void);
+extern void fn_1_772E0(void);
+extern void fn_1_77384(fn_1_77384_Work *work);
+extern f32 lbl_1_rodata_31B0[10];
+extern s32 lbl_8006D2AC(f32);
+extern f32 lbl_8006D188(s32);
+extern s16 lbl_8006D3D0(f32 x);
+extern f32 lbl_8006D21C(s32);
+extern void DCFlushRange(void *, u32);
+extern u32 lbl_1_bss_6D1A8[278];
+extern u32 fn_80036104(void);
+extern u32 GXGetTexObjHeight(u32 arg0);
+extern u32 GXGetTexObjWidth(u32 arg0);
+extern u32 fn_800360D8(u32 arg0);
+extern void fn_1_9E598(Node *node);
+extern u8 fn_1_7879C(u32);
+extern const f32 lbl_1_rodata_323C;
+extern void fn_80072558(void);
+extern u32 lbl_8006DCA4(void);
+extern void lbl_8006E0A4(void *);
+extern void lbl_8006E13C(void *);
+extern void fn_800384FC(u8 numMajor, u8 numMinor);
+extern u32 lbl_1_bss_6C8DC[2];
+extern void fn_1_727BC();
+extern s32 fn_8006FDEC(void);
+extern void fn_8006FEFC(void);
+extern void fn_8006FD1C(void);
+extern void fn_1_79810(void);
+extern void fn_1_79948(void);
+extern void fn_1_791B0(void);
+extern void fn_1_9A1E8(void);
+
+/* fzgx:begin fn_1_72648 noprologue */
+#include "types.h"
+#include "rel/main_rel/globals.h"
+#include "rel/main_rel/screen_effect.h"
 
 extern u32 lbl_1_bss_6C8DC[2];
 extern u32 lbl_801A6410;
@@ -20,7 +403,6 @@ extern void fn_1_9A1E8(void);
 extern void fn_1_727BC();
 extern void fn_8006FDEC(void);
 
-/* fzgx:begin fn_1_72648 */
 void fn_1_72648(void) {
     if (lbl_1_bss_6C8DC[0] != 0) {
         fn_1_46B4(lbl_801A6410, lbl_1_bss_6C8DC[0], lbl_1_data_1DAC0, 0xf9);
@@ -29,7 +411,7 @@ void fn_1_72648(void) {
 }
 /* fzgx:end fn_1_72648 */
 
-/* fzgx:begin fn_1_7269C */
+/* fzgx:begin fn_1_7269C noprologue */
 typedef struct {
     u8 pad_0[0xa0];
     u32 unk_A0;
@@ -49,7 +431,7 @@ void fn_1_7269C(u32 arg0, u32 arg1, void *arg2) {
 }
 /* fzgx:end fn_1_7269C */
 
-/* fzgx:begin fn_1_72714 */
+/* fzgx:begin fn_1_72714 noprologue */
 // Initialize the effect system and return the requested slot subregion.
 void *fn_1_72714(u8 slot, u32 subregion) {
     Obj_1_bss_6C8EC *entry;
@@ -62,7 +444,7 @@ void *fn_1_72714(u8 slot, u32 subregion) {
 }
 /* fzgx:end fn_1_72714 */
 
-/* fzgx:begin fn_1_72768 */
+/* fzgx:begin fn_1_72768 noprologue */
 // Initialize the selected screen-effect slot with its requested value.
 void fn_1_72768(u32 arg0, u32 arg1) {
     Obj_1_bss_6C8EC *entry;
@@ -2432,14 +2814,7 @@ void fn_1_77384(fn_1_77384_Work *work) {
 /* fzgx:end fn_1_77384 */
 
 /* fzgx:begin fn_1_77B80 */
-extern u32 lbl_1_bss_6D1A8[278];
 
-extern u32 fn_80036104(void);
-extern u32 GXGetTexObjHeight(u32 arg0);
-extern u32 GXGetTexObjWidth(u32 arg0);
-extern u32 fn_800360D8(u32 arg0);
-extern void GXInitTexObj(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, int arg5, int arg6, int arg7);
-extern void GXInitTexObjLOD(u32 arg0, int arg1, int arg2, int arg3, int arg4, int arg5, f32 arg6, f32 arg7, f32 arg8);
 
 void fn_1_77B80(u32 arg0) {
     struct { u32 value; } value0;
@@ -2701,8 +3076,6 @@ void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Si
 /* fzgx:end fn_1_77C5C */
 
 /* fzgx:begin fn_1_7879C */
-extern const f32 lbl_1_rodata_323C;
-extern const f64 lbl_1_rodata_31D8;
 
 u8 fn_1_7879C(u32 arg0) {
     s32 v0;
@@ -2760,15 +3133,7 @@ __declspec(section ".fzgxpool") static void fn_1_7880C_fzgx_pool_prime4(void) {
 }
 #pragma section code_type ".text"
 
-typedef struct {
-    f32 x, y, z;
-} Vec3;
 
-extern void fn_80072558(void);
-extern u32 lbl_8006DCA4(void);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006E13C(void *);
-extern u32 fn_800384FC(u32, u32);
 
 void fn_1_7880C(void)
 {
@@ -2845,14 +3210,11 @@ __declspec(section ".fzgxpool") static void fzgx_pool_prime6(void) {
 }
 #pragma section code_type ".text"
 
-typedef struct { f32 x, y, z; } Vec3;
-extern u32 lbl_8006DCA4(void);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006E13C(void *);
-extern void fn_80072558(void);
-extern u32 fn_800384FC(u32, u32);
 
-void fn_1_788B0(u32 lab_unused0, u32 lab_unused1, u16 lab_unused2)
+void fn_1_788B0(lab_unused0, lab_unused1, lab_unused2)
+u32 lab_unused0;
+u32 lab_unused1;
+u16 lab_unused2;
 {
     Vec3 pos = { 0.0f, 0.0f, 0.0f };
     Vec3 scale = { 20.0f, 20.0f, 20.0f };

@@ -3,7 +3,6 @@
 #include "rel/main_rel/spline.h"
 #include "dolphin/hw_regs.h"
 #include "psvec.h"
-#include "rel/main_rel/bg_cas.h"
 #include "game/vec3.h"
 
 
@@ -90,9 +89,8 @@ extern void fn_1_7F230(void *arg0, u32 arg1, f32 arg2);
 extern void fn_1_FFC60(void *arg0);
 extern void fn_1_FEC7C(void *object);
 extern const f32 lbl_1_rodata_76A8;
-void fn_1_FA89C(SplineMain *arg0);
+extern void fn_1_FA89C(SplineMain *arg0);
 
-/* fzgx:begin fn_1_FB870 noprologue */
 #include "types.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
@@ -128,14 +126,14 @@ extern void lbl_8006E0A4(void *);
 extern void lbl_8006DB74(void *);
 extern void GXLoadTexMtxImm(void *, u32, u32);
 extern void fn_80072EDC(s32, s32);
-extern void fn_800734A8(s32, s32, s32, s32);
+extern void fn_800734A8(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void fn_80073778(void *, s32);
 extern void fn_800738E0(s32, s32, s32);
 extern void fn_800739E0(s32, s32, s32);
-extern void fn_80073A58(s32, void *, s32);
+extern void fn_80073A58(int index, void *arg, s8 value);
 extern void fn_80073C6C(s32);
 extern void fn_80073D60(s32, s32, s32, s32, s32);
-extern void fn_800745A4(s32, s32, s32, s32, u32, u32);
+extern void fn_800745A4(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5);
 
 void fn_1_FB9DC(u8 index);
 void fn_1_FBA88(u8 index);
@@ -149,9 +147,7 @@ u32 lbl_1_bss_85088[14];
 u8 *fn_1_FB870(void) {
     return &lbl_1_bss_84450;
 }
-/* fzgx:end fn_1_FB870 */
 
-/* fzgx:begin fn_1_FB87C noprologue */
 void fn_1_FB87C(u32 *values, u8 count) {
     u8 ids[5] = {0x49, 0x4A, 0x4B, 0x4C, 0x64};
     u32 *src;
@@ -175,9 +171,7 @@ void fn_1_FB87C(u32 *values, u8 count) {
         dst++;
     }
 }
-/* fzgx:end fn_1_FB87C */
 
-/* fzgx:begin fn_1_FB96C noprologue */
 // Initializes the selected background-cas state before running its setup stages.
 void fn_1_FB96C(u8 index) {
     lbl_1_bss_84454[index].active = 1;
@@ -185,16 +179,12 @@ void fn_1_FB96C(u8 index) {
     fn_1_FBA88(index);
     fn_1_FBC5C(index);
 }
-/* fzgx:end fn_1_FB96C */
 
-/* fzgx:begin fn_1_FB9C0 noprologue */
 // Clear the selected CAS state value.
 void fn_1_FB9C0(u8 index) {
     lbl_1_bss_84454[index].active = 0;
 }
-/* fzgx:end fn_1_FB9C0 */
 
-/* fzgx:begin fn_1_FB9DC noprologue */
 // Reset the per-slot flags and enable the flags associated with the selected slot.
 void fn_1_FB9DC(u8 index) {
     CasEntry *entry = &lbl_1_bss_84454[index];
@@ -231,9 +221,7 @@ void fn_1_FB9DC(u8 index) {
         break;
     }
 }
-/* fzgx:end fn_1_FB9DC */
 
-/* fzgx:begin fn_1_FBA88 noprologue */
 void fn_1_FBA88(u8 index) {
     s32 *p;
     CasEntry *entry = &lbl_1_bss_84454[index];
@@ -267,9 +255,7 @@ void fn_1_FBA88(u8 index) {
         }
     }
 }
-/* fzgx:end fn_1_FBA88 */
 
-/* fzgx:begin fn_1_FBC5C noprologue */
 void fn_1_FBC5C(u8 idx) {
     CasEntry *p;
     int i;
@@ -359,9 +345,7 @@ void fn_1_FBC5C(u8 idx) {
         break;
     }
 }
-/* fzgx:end fn_1_FBC5C */
 
-/* fzgx:begin fn_1_FBEA8 noprologue */
 void fn_1_FBEA8(void) {
     CasEntry *entries;
     CasEntry *entry;
@@ -395,9 +379,7 @@ void fn_1_FBEA8(void) {
         }
     }
 }
-/* fzgx:end fn_1_FBEA8 */
 
-/* fzgx:begin fn_1_FBFE4 noprologue */
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 
@@ -512,18 +494,11 @@ void fn_1_FBFE4(CasState *state) {
         break;
     }
 }
-/* fzgx:end fn_1_FBFE4 */
-
-/* fzgx:begin fn_1_FC40C */
 
 // fn_1_FC40C: empty in retail (single blr).
 void fn_1_FC40C(void) {
 }
-/* fzgx:end fn_1_FC40C */
-
-/* fzgx:begin fn_1_FC410 */
 
 // fn_1_FC410: empty in retail (single blr).
 void fn_1_FC410(void) {
 }
-/* fzgx:end fn_1_FC410 */

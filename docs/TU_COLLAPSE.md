@@ -816,3 +816,20 @@ Verified across `GFZP01`, `GFZJ01`, `GFZE01` (`16 files OK`), and `fzgx lint` (0
 - `dol/av/avsystem.c` (blocker documented): retail `.text` disassembly proves `avsystem.c` (`...data.0` = `0x8015A860`), `fn_80070AC0.c` (`...data.0` = `0x8015AA78`), and `fn_80070E1C.c` (`...data.0` = `0x8015AB70`) were 3 separate retail TUs with distinct `.data` string-pool bases; `THPDec.c` and `avdisp.c` remain split by interleaved asm units.
 - `rel/main_rel/` (6 units collapsed): `archive.c` 31 -> 29 (`fn_1_12A8A4..fn_1_12A9BC`, `fn_1_12BF7C..fn_1_12C0EC`), `motasglist_b.c` 9 -> 7 (`fn_1_442D8..fn_1_44A74`), `live_camera.c` 20 -> 19 (`fn_1_11ABC..fn_1_11C08`), `bg_common.c` 13 -> 12 (`fn_1_105BD8..fn_1_105CC8`).
 - R5 `addr_to_int` cleanup (-42): removed 16 redundant `(T *)(u32)&x` casts across 9 REL files and typed `DVDClose`, `fn_1_6DD68`, `fn_1_53FE4`, `fn_1_F7870`, and `fn_1_53C9C` call sites across `memcard.c`, `effect_car.c`, `sel_b.c`, `sel_static_disp_b.c`, `custom_memcard.c`, and `profile.c`.
+
+### Breaking below 1,200 code units: 32 REL units collapsed, 48 `noprologue` retired, 16 `addr_to_int` removed (2026-11-28)
+
+Verified across `GFZP01`, `GFZJ01`, `GFZE01` (`16 files OK`), and `fzgx lint` (0 findings) — `code_units` 1222 -> 1190 (`main_rel` 520 -> 502, `movie_module` 177 -> 163), `pool_remapped_units` 573 -> 568, `noprologue` 857 -> 809, `addr_to_int` 280 -> 264:
+
+- `rel/main_rel/bg_cas_b.c`: 2 -> 1 unit (full 1-unit TU collapse after dropping unused `bg_cas.h` include and reconciling `fn_800734A8`/`fn_80073A58`/`fn_800745A4` externs)
+- `rel/main_rel/sound.c`: 36 -> 26 units (`tutruth` `noprologue` 53 -> 23 + two 4->1 merges and four 2->1 merges)
+- `rel/main_rel/camera.c`: 18 -> 12 units (`tutruth` `noprologue` 38 -> 17 + 6->1 and 2->1 merges)
+- `rel/main_rel/background.c`: 15 -> 14 units (`tutruth` `noprologue` 26 -> 19 + 2->1 merge)
+- `rel/movie_module/mwsfdsvr.c`: 7 -> 3 units (`tutruth` + reconciled `fn_12_3AB00`/`fn_8004E580`/`fn_12_34CC8`/`fn_12_38DBC` + 5->1 merge)
+- `rel/movie_module/sfd_mpv.c`: 13 -> 9 units (`tutruth` + 4->1 and 2->1 merges)
+- `rel/movie_module/mpv_dec.c`: 5 -> 3 units (`tutruth` + 3->1 merge)
+- `rel/movie_module/sfd_tim.c`: 13 -> 11 units (`tutruth` + 3->1 merge)
+- `rel/movie_module/mwsfdsl.c`: 6 -> 5 units (`tutruth` + reconciled `MWSFSVM_Error`/`fn_80056730`/`fn_12_3A36C` + 2->1 merge)
+- `rel/movie_module/mwsfdcre.c`: 6 -> 5 units (`tutruth` + 2->1 merge)
+- Additional `tutruth` `noprologue` retirements in `screen_effect.c`, `screen_effect_b.c`, `phys.c`, `mpv_hdec.c`, `sfd_adxt.c`.
+- R5 `addr_to_int` cleanup (-16): eliminated all 14 `addr_to_int` casts in `rel/main_rel/live_camera.c` (14 -> 0) and 2 in `rel/option/_prolog.c` (`fn_1_B9DE8`/`fn_1_C0510`).

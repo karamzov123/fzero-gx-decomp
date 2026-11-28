@@ -788,7 +788,7 @@ extern void fn_1_B9904(u32, u32, u32, u32);
 extern u32 fn_1_B9C0C(void);
 extern s8 fn_1_BA144(u32 *);
 extern u32 fn_1_BC310(void *);
-extern u32 fn_1_C0510(u32);
+extern u32 fn_1_C0510(void *);
 extern u32 fn_1_C1394(void *);
 extern void fn_1_C34F0(void);
 extern u32 fn_1_C3688(void);
@@ -5399,14 +5399,14 @@ typedef struct {
 } Obj_4_bss_5630;
 
 extern void fn_1_B9BE0(void);
-extern void fn_1_B9DE8(u32);
+extern void fn_1_B9DE8(void *);
 extern u32 fn_1_B9C0C(void);
 extern u32 fn_1_1380F0(char *);
 extern u32 fn_1_13ABA8(u32);
 extern u32 fn_1_B7C00(void);
 extern s8 fn_1_BA144(u32 *);
 extern u32 fn_1_BC310(void *);
-extern u32 fn_1_C0510(u32);
+extern u32 fn_1_C0510(void *);
 extern u32 fn_1_C1394(void *);
 extern s32 lbl_801A66B4;
 
@@ -5435,7 +5435,7 @@ s32 lbl_4_bss_5678;  /* result of the frame */
 // Initialize the option state and reset its associated data value.
 void fn_4_AB30(void) {
     fn_1_B9BE0();
-    fn_1_B9DE8((u32)&lbl_4_bss_5630);
+    fn_1_B9DE8(&lbl_4_bss_5630);
     lbl_4_bss_5630.unk_0 = 4;
     lbl_4_bss_5630.unk_0 |= 0x10;
     lbl_4_bss_5630.unk_0 |= 0x20;
@@ -5511,7 +5511,7 @@ void fn_4_AD44(void) {
 
 /* fzgx:begin fn_4_AD78 noprologue */
 void fn_4_AD78(void) {
-    fn_1_C0510((u32)&lbl_4_bss_5630);
+    fn_1_C0510(&lbl_4_bss_5630);
     lbl_4_data_2F1C = 2;
 }
 /* fzgx:end fn_4_AD78 */

@@ -314,6 +314,961 @@ typedef struct SfdTimerSampleWindow {
 
 typedef void *SfdCallbackObject;
 
+typedef void *SfdCallbackObject;
+
+typedef int (*SfdExternalClockFn)(SfdCallbackObject object, int *value, int *scale);
+
+typedef struct SfdTimerTestTime {
+    long long value;
+    long long scale;
+} SfdTimerTestTime;
+
+typedef struct SfdTimerTestWork {
+    int test_enabled;
+    int paused;
+    int reset_history;
+    int adjust_enabled;
+    int average_count;
+    int average_index;
+    int errors[60];
+    SfdTimerTestTime input_time;
+    SfdTimerTestTime sample_time;
+    SfdTimerTestTime output_time;
+    SfdTimerTestTime tolerance;
+    SfdTimerTestTime excess_error;
+    SfdTimerTestTime adjustment_start;
+    SfdTimerTestTime adjustment_offset;
+    long long previous_sample;
+    long long adjusted_time;
+    long long maximum_time;
+    int adjustment_count;
+    int positive_adjustments;
+    int negative_adjustments;
+    int history_resets;
+    int excess_resets;
+    int average;
+    int adjusted_average;
+    int front_max;
+    int front_min;
+    int rear_max;
+    int rear_min;
+    int field_0x1BC;
+} SfdTimerTestWork;
+
+typedef struct SfdPtsManager {
+    void *field_00;
+    int field_04;
+    int field_08;
+} SfdPtsManager;
+
+typedef struct fn_12_20CE8_2_SfdHandle fn_12_20CE8_2_SfdHandle;
+
+typedef int (*SfdTimeSourceFn)(fn_12_20CE8_2_SfdHandle *handle, int *value, int *scale);
+
+typedef int (*SfdExternalClockFn)(SfdCallbackObject object, int *value, int *scale);
+
+typedef struct fn_12_20CE8_SfdTimerState {
+    SfdTimeSourceFn time_sources[6];
+    SfdTimerSkipState skip_state;
+    SfdTimerTimeUnit field_003C;
+    SfdTimerTimeUnit field_0068;
+    SfdTimerStreamTimeUnit stream_time;
+    SfdTimerTimeUnit field_00C0;
+    SfdTimerTimeUnit video_start_time;
+    SfdTimerTimeUnit elapsed_time;
+    int start_time_value;
+    int start_time_scale;
+    int field_014C;
+    long long field_0150;
+    long long audio_start_pts;
+    SfdTimerSampleHistory sample_history;
+    SfdTimerSampleWindow sample_window;
+    int video_end_time_value;
+    int video_end_time_scale;
+    int field_0284;
+    int field_0288;
+    int current_time_value;
+    int current_time_scale;
+    int interval_time_last;
+    int interval_time_estimate;
+    int interval_time_max;
+    int interval_time_min;
+    int field_02A4;
+    int video_clock_sample;
+    int speed;
+    int field_02B0;
+    int field_02B4;
+    int field_02B8;
+    int frame_time_repeat_count;
+    float previous_frame_time;
+    int previous_frame_ready;
+    float last_frame_time;
+    volatile int field_02CC; // fzgx-allow: S2 SDK state shared with the decoder/interrupt context
+    int previous_clock_sample;
+    SfdExternalClockFn external_clock_callback;
+    int previous_external_sample;
+    int current_clock_sample;
+    int clock_sample_scale;
+    int external_clock_wrap;
+    SfdCallbackObject external_clock_object;
+    int field_02EC;
+    SfdTimerTestWork test_work;
+    unsigned char unknown_04B0[0x100];
+    SfdPtsManager video_pts;
+    unsigned char unknown_05BC[0x24];
+} fn_12_20CE8_SfdTimerState;
+
+typedef struct fn_12_20CE8_SfdTransportState {
+    int prepared;
+    int terminated;
+    void *context;
+    const SfdTransportInterface *interface;
+    int parameter_10;
+    int parameter_14;
+    int parameter_18;
+    int buffer_output3;
+    int state;
+    unsigned char unknown_0024[0x20];
+} fn_12_20CE8_SfdTransportState;
+
+typedef struct SfdSeekRequest {
+    int field_00;
+    int position;
+    int field_08;
+} SfdSeekRequest;
+
+typedef struct SfdSeekState {
+    SfdSeeWork *work;
+    SfdSeekRequest request;
+} SfdSeekState;
+
+struct fn_12_20CE8_SfdHandle {
+    unsigned char unknown_0000[0xCC0];
+    fn_12_20CE8_SfdTimerState timer_state;
+    unsigned char unknown_12A0[0x1AA0 - 0x12A0];
+    fn_12_20CE8_SfdTransportState transports[9];
+    unsigned char unknown_1D04[0x2908 - 0x1D04];
+    SfdSeekState seek_state;
+};
+
+typedef void (*MoviePrepareFn)(void *, int, int, void *);
+
+typedef void (*MovieUpdateFn)(void *, int, void *);
+
+typedef void (*MovieProcessFn)(void *, int, void *);
+
+typedef struct MovieVTable {
+    void *unused[6];
+    MoviePrepareFn prepare;
+    MovieUpdateFn update;
+    MovieProcessFn process;
+} MovieVTable;
+
+typedef struct fn_12_20F4C_MovieData {
+    MovieVTable *vtable;
+} fn_12_20F4C_MovieData;
+
+typedef struct MovieState {
+    char pad0000[4];
+    fn_12_20F4C_MovieData *movie;
+    int field8;
+    char pad000c[0x3c];
+    int elapsed;
+} MovieState;
+
+typedef struct fn_12_20F4C_MovieModule {
+    char pad0000[0x1b74];
+    MovieState *state;
+} fn_12_20F4C_MovieModule;
+
+typedef struct SJCK {
+    unsigned char *data;
+    int len;
+} SJCK;
+
+typedef void (*SJErrorCallback)(void *object, int error);
+
+struct SJInterface {
+    void *reserved[3];
+    void (*destroy)(SJ *sj);
+    const void *(*get_uuid)(SJ *sj);
+    void (*reset)(SJ *sj);
+    void (*get_chunk)(SJ *sj, int channel, int max_size, SJCK *chunk);
+    void (*unget_chunk)(SJ *sj, int channel, SJCK *chunk);
+    void (*put_chunk)(SJ *sj, int channel, SJCK *chunk);
+    int (*get_num_data)(SJ *sj, int channel);
+    int (*is_get_chunk)(SJ *sj, int channel, int size, int *available);
+    void (*entry_error_func)(SJ *sj, SJErrorCallback callback, void *object);
+};
+
+struct SJ {
+    const SJInterface *interface;
+};
+
+typedef struct fn_12_206B8_SfdAdxtWork {
+    union {
+        unsigned char padding_extent[80];
+        struct {
+            AdxtHandle *decoder;
+        } view_decoder;
+        struct {
+            unsigned char padding_stream_joint[4];
+            SJ *stream_joint;
+        } view_stream_joint;
+        struct {
+            unsigned char padding_stream_buffer_size[8];
+            int stream_buffer_size;
+        } view_stream_buffer_size;
+        struct {
+            unsigned char padding_stream_buffer_extra_size[8];
+            int stream_buffer_extra_size;
+        } view_stream_buffer_extra_size;
+        struct {
+            unsigned char padding_stream_buffer[12];
+            void *stream_buffer;
+        } view_stream_buffer;
+        struct {
+            unsigned char padding_maximum_channels[20];
+            int maximum_channels;
+        } view_maximum_channels;
+        struct {
+            unsigned char padding_decoder_work_size[24];
+            int decoder_work_size;
+        } view_decoder_work_size;
+        struct {
+            unsigned char padding_decoder_buffer_size[28];
+            int decoder_buffer_size;
+        } view_decoder_buffer_size;
+        struct {
+            unsigned char padding_decoder_buffer[32];
+            void *decoder_buffer;
+        } view_decoder_buffer;
+        struct {
+            unsigned char padding_maximum_time_value[36];
+            int maximum_time_value;
+        } view_maximum_time_value;
+        struct {
+            unsigned char padding_maximum_time_scale[40];
+            int maximum_time_scale;
+        } view_maximum_time_scale;
+        struct {
+            unsigned char padding_paused[44];
+            int paused;
+        } view_paused;
+        struct {
+            unsigned char padding_discarded_samples[48];
+            int discarded_samples;
+        } view_discarded_samples;
+        struct {
+            unsigned char padding_header_inserted[52];
+            int header_inserted;
+        } view_header_inserted;
+        struct {
+            unsigned char padding_sample_offset[56];
+            int sample_offset;
+        } view_sample_offset;
+        struct {
+            unsigned char padding_copy[60];
+            SfdAdxtCopyFn copy;
+        } view_copy;
+        struct {
+            unsigned char padding_seek_depth[64];
+            int seek_depth;
+        } view_seek_depth;
+        struct {
+            unsigned char padding_server_frequency[68];
+            int server_frequency;
+        } view_server_frequency;
+        struct {
+            unsigned char padding_copied_bytes[72];
+            int copied_bytes;
+        } view_copied_bytes;
+        struct {
+            unsigned char padding_field_4C[72];
+            int field_4C;
+        } view_field_4C;
+        struct {
+            unsigned char padding_params[8];
+            fn_12_206B8_SfdAdxtParameters params;
+        } view_params;
+    } fields;
+} fn_12_206B8_SfdAdxtWork;
+
+typedef struct fn_12_215CC_MovieModule_u1 {
+    u8 pad_0[0x1b74];
+    void *field_1b74;
+} fn_12_215CC_MovieModule_u1;
+
+typedef struct fn_12_215A4_MovieModule {
+    u8 pad_0[0x1b74];
+    void **movie;
+} fn_12_215A4_MovieModule;
+
+typedef struct fn_12_2157C_MovieModule {
+    char _pad[0x1b74];
+    void *movie;
+} fn_12_2157C_MovieModule;
+
+typedef struct MovieInner {
+    void *value;
+} MovieInner;
+
+typedef struct fn_12_214B0_Movie {
+    u8 pad_0000[0x1b74];
+    MovieInner *inner;
+} fn_12_214B0_Movie;
+
+typedef struct SfdTransportState {
+    int prepared;
+    int terminated;
+    void *context;
+    const SfdTransportInterface *interface;
+    int parameter_10;
+    int parameter_14;
+    int parameter_18;
+    int buffer_output3;
+    int state;
+    unsigned char unknown_0024[0x20];
+} SfdTransportState;
+
+typedef struct fn_12_206B8_2_SfdTimerState {
+    union {
+        unsigned char padding_extent[1504];
+        struct {
+            unsigned char padding_unknown_02EC[748];
+            unsigned char unknown_02EC[0x2C4];
+        } fn_12_206B8_view_unknown_02EC;
+    } fn_12_206B8_fields;
+} fn_12_206B8_2_SfdTimerState;
+
+typedef struct fn_12_206B8_2_SfdHandle fn_12_206B8_2_SfdHandle;
+
+struct fn_12_206B8_2_SfdHandle {
+    union {
+        unsigned char padding_extent[13720];
+        struct {
+            unsigned char padding_timer_state[3184];
+            fn_12_206B8_2_SfdTimerState timer_state;
+        } fn_12_206B8_view_timer_state;
+    } fn_12_206B8_fields;
+};
+
+typedef struct fn_12_20B90_2_SfdHandle fn_12_20B90_2_SfdHandle;
+
+struct fn_12_20B90_2_SfdHandle {
+    unsigned char unknown_0000[0x1AA0];
+    SfdTransportState transports[9];
+};
+
+typedef struct fn_12_20CE8_2_SfdTimerState {
+    SfdTimeSourceFn time_sources[6];
+    SfdTimerSkipState skip_state;
+    SfdTimerTimeUnit field_003C;
+    SfdTimerTimeUnit field_0068;
+    SfdTimerStreamTimeUnit stream_time;
+    SfdTimerTimeUnit field_00C0;
+    SfdTimerTimeUnit video_start_time;
+    SfdTimerTimeUnit elapsed_time;
+    int start_time_value;
+    int start_time_scale;
+    int field_014C;
+    long long field_0150;
+    long long audio_start_pts;
+    SfdTimerSampleHistory sample_history;
+    SfdTimerSampleWindow sample_window;
+    int video_end_time_value;
+    int video_end_time_scale;
+    int field_0284;
+    int field_0288;
+    int current_time_value;
+    int current_time_scale;
+    int interval_time_last;
+    int interval_time_estimate;
+    int interval_time_max;
+    int interval_time_min;
+    int field_02A4;
+    int video_clock_sample;
+    int speed;
+    int field_02B0;
+    int field_02B4;
+    int field_02B8;
+    int frame_time_repeat_count;
+    float previous_frame_time;
+    int previous_frame_ready;
+    float last_frame_time;
+    volatile int field_02CC; // fzgx-allow: S2 SDK state shared with the decoder/interrupt context
+    int previous_clock_sample;
+    SfdExternalClockFn external_clock_callback;
+    int previous_external_sample;
+    int current_clock_sample;
+    int clock_sample_scale;
+    int external_clock_wrap;
+    SfdCallbackObject external_clock_object;
+    int field_02EC;
+    SfdTimerTestWork test_work;
+    unsigned char unknown_04B0[0x100];
+    SfdPtsManager video_pts;
+    unsigned char unknown_05BC[0x24];
+} fn_12_20CE8_2_SfdTimerState;
+
+struct fn_12_20CE8_2_SfdHandle {
+    unsigned char unknown_0000[0xCC0];
+    fn_12_20CE8_2_SfdTimerState timer_state;
+    unsigned char unknown_12A0[0x1AA0 - 0x12A0];
+    SfdTransportState transports[9];
+    unsigned char unknown_1D04[0x2908 - 0x1D04];
+    SfdSeekState seek_state;
+};
+
+typedef struct fn_12_206B8_2_SfdAdxtParameters {
+    union {
+        unsigned char padding_extent[28];
+        struct {
+            int stream_buffer_size;
+        } fn_12_206B8_view_stream_buffer_size;
+        struct {
+            unsigned char padding_stream_buffer_extra_size[4];
+            int stream_buffer_extra_size;
+        } fn_12_206B8_view_stream_buffer_extra_size;
+        struct {
+            unsigned char padding_stream_buffer[8];
+            void *stream_buffer;
+        } fn_12_206B8_view_stream_buffer;
+        struct {
+            unsigned char padding_maximum_channels[12];
+            int maximum_channels;
+        } fn_12_206B8_view_maximum_channels;
+        struct {
+            unsigned char padding_decoder_work_size[16];
+            int decoder_work_size;
+        } fn_12_206B8_view_decoder_work_size;
+        struct {
+            unsigned char padding_decoder_buffer_size[20];
+            int decoder_buffer_size;
+        } fn_12_206B8_view_decoder_buffer_size;
+        struct {
+            unsigned char padding_decoder_buffer[24];
+            void *decoder_buffer;
+        } fn_12_206B8_view_decoder_buffer;
+    } fn_12_206B8_fields;
+} fn_12_206B8_2_SfdAdxtParameters;
+
+typedef struct fn_12_206B8_2_SfdAdxtWork {
+    union {
+        unsigned char padding_extent[80];
+        struct {
+            AdxtHandle *decoder;
+        } fn_12_206B8_view_decoder;
+        struct {
+            unsigned char padding_stream_joint[4];
+            SJ *stream_joint;
+        } fn_12_206B8_view_stream_joint;
+        struct {
+            unsigned char padding_stream_buffer_size[8];
+            int stream_buffer_size;
+        } fn_12_206B8_view_stream_buffer_size;
+        struct {
+            unsigned char padding_stream_buffer_extra_size[8];
+            int stream_buffer_extra_size;
+        } fn_12_206B8_view_stream_buffer_extra_size;
+        struct {
+            unsigned char padding_stream_buffer[12];
+            void *stream_buffer;
+        } fn_12_206B8_view_stream_buffer;
+        struct {
+            unsigned char padding_maximum_channels[20];
+            int maximum_channels;
+        } fn_12_206B8_view_maximum_channels;
+        struct {
+            unsigned char padding_decoder_work_size[24];
+            int decoder_work_size;
+        } fn_12_206B8_view_decoder_work_size;
+        struct {
+            unsigned char padding_decoder_buffer_size[28];
+            int decoder_buffer_size;
+        } fn_12_206B8_view_decoder_buffer_size;
+        struct {
+            unsigned char padding_decoder_buffer[32];
+            void *decoder_buffer;
+        } fn_12_206B8_view_decoder_buffer;
+        struct {
+            unsigned char padding_maximum_time_value[36];
+            int maximum_time_value;
+        } fn_12_206B8_view_maximum_time_value;
+        struct {
+            unsigned char padding_maximum_time_scale[40];
+            int maximum_time_scale;
+        } fn_12_206B8_view_maximum_time_scale;
+        struct {
+            unsigned char padding_paused[44];
+            int paused;
+        } fn_12_206B8_view_paused;
+        struct {
+            unsigned char padding_discarded_samples[48];
+            int discarded_samples;
+        } fn_12_206B8_view_discarded_samples;
+        struct {
+            unsigned char padding_header_inserted[52];
+            int header_inserted;
+        } fn_12_206B8_view_header_inserted;
+        struct {
+            unsigned char padding_sample_offset[56];
+            int sample_offset;
+        } fn_12_206B8_view_sample_offset;
+        struct {
+            unsigned char padding_copy[60];
+            SfdAdxtCopyFn copy;
+        } fn_12_206B8_view_copy;
+        struct {
+            unsigned char padding_seek_depth[64];
+            int seek_depth;
+        } fn_12_206B8_view_seek_depth;
+        struct {
+            unsigned char padding_server_frequency[68];
+            int server_frequency;
+        } fn_12_206B8_view_server_frequency;
+        struct {
+            unsigned char padding_copied_bytes[72];
+            int copied_bytes;
+        } fn_12_206B8_view_copied_bytes;
+        struct {
+            unsigned char padding_field_4C[72];
+            int field_4C;
+        } fn_12_206B8_view_field_4C;
+        struct {
+            unsigned char padding_params[8];
+            fn_12_206B8_2_SfdAdxtParameters params;
+        } fn_12_206B8_view_params;
+    } fn_12_206B8_fields;
+} fn_12_206B8_2_SfdAdxtWork;
+
+typedef struct fn_12_2157C_2_MovieModule {
+    char _pad[0x1b74];
+    void *movie;
+} fn_12_2157C_2_MovieModule;
+
+typedef struct fn_12_214B0_2_Movie {
+    u8 pad_0000[0x1b74];
+    MovieInner *inner;
+} fn_12_214B0_2_Movie;
+
+typedef struct Movie_u1 {
+    u8 pad_0000[0x38];
+    void *field_0038;
+    void (*field_003c)(void);
+    int field_0040;
+} Movie_u1;
+
+typedef struct MovieData_u1 {
+    u8 pad_0000[0xcfc];
+    void *field_0cfc;
+} MovieData_u1;
+
+typedef struct MovieModule_u1 {
+    u8 pad_0000[0x1b74];
+    Movie_u1 *field_1b74;
+    u8 pad_1b78[0xd90];
+    MovieData_u1 *field_2908;
+} MovieModule_u1;
+extern void fn_12_24A88(u32, u32);
+extern u32 fn_12_2D73C(u8 *base, int index);
+extern void fn_12_33604(s32 movie_id);
+extern void fn_12_309C0(void* self, s32 value);
+extern void fn_12_30A20(u32 *dst, u32 value);
+extern u32 lbl_12_bss_6990[8];
+extern void fn_12_20F4C(fn_12_20F4C_MovieModule *module, void *unused, int frames, int *result);
+extern int fn_12_206B8(fn_12_206B8_2_SfdHandle *handle, fn_12_206B8_2_SfdAdxtWork *work);
+extern u32 fn_12_2B348(void);
+extern u32 lbl_12_bss_7C64[137];
+extern void fn_8004BE90(ADXTHandle *arg0, u32 arg1);
+extern void fn_8004ED18(void *, int);
+extern ADXTHandle *fn_8004CD70(s32 arg0, void *arg1, s32 arg2);
+extern void *fn_80058498(u32, u32, u32);
+extern void fn_8004C794(ADXTHandle *handle, SJ *input);
+extern void ADXT_Pause(ADXTHandle *handle, s32 paused);
+extern void fn_12_309B8(void *, int);
+extern s32 fn_12_205BC(MovieModule_u3 *arg0, s32 *arg1, s32 *arg2);
+extern void fn_12_2E41C(void *, void (*)(void), int);
+extern void fn_12_2D7DC(u8 *base, int index, int value);
+extern void fn_12_215CC(fn_12_215CC_MovieModule_u1 *movie);
+extern void fn_12_215A4(fn_12_215A4_MovieModule *this);
+extern void fn_12_2157C(fn_12_2157C_2_MovieModule *self);
+extern void fn_12_21554(fn_12_214B0_2_Movie *movie);
+extern void fn_12_214B0(fn_12_214B0_2_Movie *movie, int value);
+extern int fn_12_23F34();
+extern void fn_12_20B90(fn_12_20B90_2_SfdHandle *handle, const unsigned char *data, int size, int *consumed);
+extern s32 memcmp(u32 arg0, u32 arg1, u32 arg2);
+extern u8 lbl_12_rodata_A50[20];
+extern s32 ADXT_IsHeader(u32 arg0, s32 arg1, s32 *arg2);
+extern s32 ADXT_IsEndcode(u32 arg0, u32 arg1, u32 *arg2);
+extern void fn_12_20CE8(fn_12_20CE8_2_SfdHandle *handle, const unsigned char *data, int size, int *consumed);
+void fn_12_2E9E4(fn_12_20CE8_SfdTimerState *state, int value, int scale);
+int fn_12_2E9F0(fn_12_20CE8_SfdTimerState *state, int sample_rate, int *using_time_unit);
+unsigned int fn_12_2EA6C(fn_12_20CE8_SfdTimerState *state, int sample_rate);
+extern s32 ADXT_InsertSilence(ADXTHandle *handle, s32 channels, s32 samples);
+extern const f32 lbl_12_rodata_A68;
+extern const f32 lbl_12_rodata_A64;
+extern const f32 lbl_12_rodata_A6C;
+extern void fn_80088558();
+extern void fn_8004BBC8();
+extern s32 fn_8004BED0(ADXTHandle *arg0);
+extern void fn_8004BF0C();
+void SFTIM_GetTimeOneFrmVideo(fn_12_202FC_SfdHandle *handle, int *value, int *scale);
+extern unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
+extern s32 fn_8004C658(ADXTHandle *arg0);
+extern s32 fn_8004C0B4(ADXTHandle *arg0);
+extern s32 fn_8004BA40(ADXTHandle *handle, s32 samples);
+extern void ADXT_Stop(ADXTHandle *handle);
+extern void fn_8004CAC8(ADXTHandle *arg0);
+extern s32 fn_12_2E44C(MovieModule_u3 *, s32 *, s32 *);
+extern u32 lbl_12_bss_6988;
+extern s64 fn_12_335B8(void);
+extern u64 fn_12_335A4(void);
+extern void fn_12_2FE60(void *, Pair64 *, Pair64 *, Pair64 *);
+extern void fn_8004C164(ADXTHandle *handle, s32 *count, s32 *scale);
+extern void *fn_12_57F0(void *dst, const void *src, u32 size);
+extern void fn_800589BC(int *a, int frames, int *b, int *c);
+extern int fn_12_21D30(fn_12_2105C_MovieModule_u1 *, int);
+extern int fn_12_22390(u8 *module, int index, u32 *out);
+extern int fn_12_22008(fn_12_2105C_MovieModule_u1 *, int, int);
+extern int fn_12_21D50(fn_12_2105C_MovieModule_u1 *, int);
+extern void fn_12_21D60(fn_12_2105C_MovieModule_u1 *, int, int);
+extern int lbl_12_bss_698C;
+extern void fn_12_309B0(void *, int);
+extern void fn_12_21D40(void *base, int index, int value);
+extern int fn_12_23078(MovieModule_u1 *module, void *entry, int value);
+extern s32 fn_8004BD9C(ADXTHandle *arg0);
+extern s32 fn_8004C10C(ADXTHandle *arg0);
+extern s32 fn_8004C05C(ADXTHandle *arg0);
+extern void fn_8004BE98(ADXTHandle *arg0, s32 arg1);
+extern int fn_12_2105C();
+extern void fn_80047834(void);
+extern void ADXT_Finish(void);
+extern void fn_800411F4(void);
+extern u32 fn_8004784C(void);
+extern void fn_12_33428(u32 *dst, u32 value, u32 count);
+extern s16 fn_8004BF68();
+extern void ADXT_SetOutPan();
+extern u32 lbl_12_rodata_A78;
+extern s32 strncmp(const char *s1, const char *s2, size_t n);
+
+/* fzgx:begin fn_12_20284 noprologue */
+#include "types.h"
+typedef struct ADXStream ADXStream;
+typedef struct ADX_AMP ADX_AMP;
+typedef struct AXRNAHandle AXRNAHandle;
+typedef struct AdxtHandle AdxtHandle;
+typedef struct LSCObject LSCObject;
+typedef struct MovieModule_u1 MovieModule_u1;
+typedef struct SJ SJ;
+typedef struct SJInterface SJInterface;
+typedef struct SfdHandle SfdHandle;
+typedef struct SfdSeeWork SfdSeeWork;
+typedef struct SfdTestWork SfdTestWork;
+typedef struct SfdTransportInterface SfdTransportInterface;
+typedef struct AdxSjdHandle AdxSjdHandle;
+
+struct AdxtHandle {
+    unsigned char unknown_00[0x0C];
+    int field_0C;
+};
+
+typedef struct SfdTestTime {
+    union {
+        unsigned char padding_extent[16];
+        struct {
+            long long value;
+        } view_value;
+        struct {
+            unsigned char padding_scale[8];
+            long long scale;
+        } view_scale;
+    } fields;
+} SfdTestTime;
+
+typedef int SfdConditionValue;
+
+typedef struct fn_12_206B8_SfdHandle fn_12_206B8_SfdHandle;
+
+typedef void (*SfdAdxtCopyFn)(fn_12_206B8_SfdHandle *handle, const unsigned char *data, int size, int *consumed);
+
+typedef struct ADXTHandle {
+    s8 used;
+    s8 status;
+    s8 stream_type;
+    s8 maximum_channels;
+    AdxSjdHandle *decoder;
+    ADXStream *stream;
+    AXRNAHandle *rna;
+    SJ *stream_sj;
+    SJ *input_sj;
+    SJ *output_sj[2];
+    u8 *input_buffer;
+    s32 input_buffer_size;
+    s32 input_extra_size;
+    u8 *output_buffer;
+    s32 output_buffer_size;
+    s32 output_buffer_distance;
+    s32 server_frequency;
+    s16 stream_buffer_sectors;
+    s16 reload_threshold_sectors;
+    s16 output_volume;
+    s16 output_pan[2];
+    s16 output_balance;
+    s32 maximum_decode_samples;
+    s32 loop_count;
+    s32 loop_end_sector_bytes;
+    s32 field_54;
+    s32 field_58;
+    s32 field_5C;
+    s16 error_code;
+    u8 reserved_62[2];
+    s32 field_64;
+    s16 field_68;
+    s16 field_6A;
+    s8 stream_loop_enabled;
+    s8 auto_receiver;
+    u8 reserved_6E[2];
+    s8 suppress_playback;
+    s8 decoder_ready;
+    s8 paused;
+    u8 reserved_73;
+    ADX_AMP *amplifier;
+    SJ *amplifier_input[2];
+    SJ *amplifier_output[2];
+    s32 time_offset;
+    s32 eos_sector;
+    s32 loop_sample_count;
+    LSCObject *linked_stream_controller;
+    s8 link_enabled;
+    u8 reserved_99[3];
+    u32 playback_time;
+    s32 playback_start_vsync;
+    s32 linked_decoded_samples;
+    s8 pending_stream_start;
+    u8 reserved_A9[3];
+    u8 *work_end;
+    const char *pending_filename;
+    void *pending_directory;
+    s32 pending_file_offset;
+    s32 pending_file_sectors;
+} ADXTHandle;
+
+typedef struct fn_12_206B8_SfdTimerState {
+    union {
+        unsigned char padding_extent[1504];
+        struct {
+            unsigned char padding_unknown_02EC[748];
+            unsigned char unknown_02EC[0x2C4];
+        } view_unknown_02EC;
+    } fields;
+} fn_12_206B8_SfdTimerState;
+
+struct fn_12_206B8_SfdHandle {
+    union {
+        unsigned char padding_extent[13720];
+        struct {
+            unsigned char padding_timer_state[3184];
+            fn_12_206B8_SfdTimerState timer_state;
+        } view_timer_state;
+    } fields;
+};
+
+typedef struct fn_12_20B90_SfdTransportState {
+    int prepared;
+    int terminated;
+    void *context;
+    const SfdTransportInterface *interface;
+    int parameter_10;
+    int parameter_14;
+    int parameter_18;
+    int buffer_output3;
+    int state;
+    unsigned char unknown_0024[0x20];
+} fn_12_20B90_SfdTransportState;
+
+typedef struct fn_12_20B90_SfdHandle fn_12_20B90_SfdHandle;
+
+struct fn_12_20B90_SfdHandle {
+    unsigned char unknown_0000[0x1AA0];
+    fn_12_20B90_SfdTransportState transports[9];
+};
+
+typedef struct fn_12_2105C_MovieModule_u1 fn_12_2105C_MovieModule_u1;
+
+typedef void (*MovieReadFn)(fn_12_2105C_MovieModule_u1 *, int, int, int *);
+
+typedef struct MovieState_u1 {
+    void *movie;
+    u8 pad04[0x38];
+    MovieReadFn read;
+    int field40;
+    int field44;
+    int field48;
+} MovieState_u1;
+
+struct fn_12_2105C_MovieModule_u1 {
+    u8 pad0000[0xe70];
+    int fieldE70;
+    int fieldE74;
+    u8 padE78[0x1b74 - 0xe78];
+    MovieState_u1 *state;
+    int field1b78;
+    int field1b7c;
+    int field1b80;
+    u8 pad1b84[0x2908 - 0x1b84];
+    u8 *field2908;
+};
+
+typedef struct fn_12_202FC_SfdTimerState {
+    union {
+        unsigned char padding_extent[1504];
+        struct {
+            unsigned char padding_unknown_02EC[748];
+            unsigned char unknown_02EC[0x2C4];
+        } view_unknown_02EC;
+    } fields;
+} fn_12_202FC_SfdTimerState;
+
+typedef struct fn_12_202FC_SfdTransportState {
+    union {
+        unsigned char padding_extent[68];
+        struct {
+            unsigned char padding_context[8];
+            void *context;
+        } view_context;
+    } fields;
+} fn_12_202FC_SfdTransportState;
+
+typedef struct fn_12_202FC_SfdHandle fn_12_202FC_SfdHandle;
+
+struct fn_12_202FC_SfdHandle {
+    union {
+        unsigned char padding_extent[13720];
+        struct {
+            unsigned char padding_timer_state[3184];
+            fn_12_202FC_SfdTimerState timer_state;
+        } view_timer_state;
+        struct {
+            unsigned char padding_transports[6816];
+            fn_12_202FC_SfdTransportState transports[9];
+        } view_transports;
+    } fields;
+};
+
+typedef struct fn_12_206B8_SfdAdxtParameters {
+    union {
+        unsigned char padding_extent[28];
+        struct {
+            int stream_buffer_size;
+        } view_stream_buffer_size;
+        struct {
+            unsigned char padding_stream_buffer_extra_size[4];
+            int stream_buffer_extra_size;
+        } view_stream_buffer_extra_size;
+        struct {
+            unsigned char padding_stream_buffer[8];
+            void *stream_buffer;
+        } view_stream_buffer;
+        struct {
+            unsigned char padding_maximum_channels[12];
+            int maximum_channels;
+        } view_maximum_channels;
+        struct {
+            unsigned char padding_decoder_work_size[16];
+            int decoder_work_size;
+        } view_decoder_work_size;
+        struct {
+            unsigned char padding_decoder_buffer_size[20];
+            int decoder_buffer_size;
+        } view_decoder_buffer_size;
+        struct {
+            unsigned char padding_decoder_buffer[24];
+            void *decoder_buffer;
+        } view_decoder_buffer;
+    } fields;
+} fn_12_206B8_SfdAdxtParameters;
+
+struct fn_12_2145C_lbl_12_bss_6990 {
+    u32 unk_0;
+    u32 unk_4;
+    u32 unk_8;
+    u32 unk_C;
+    u32 unk_10;
+    u32 unk_14;
+    u32 unk_18;
+};
+
+typedef struct MovieData_u3 {
+    void *movie;
+    u8 pad_4[0x20];
+    s32 unk_24;
+    s32 unk_28;
+} MovieData_u3;
+
+typedef struct MovieModule_u3 {
+    u8 pad_0[0x48];
+    s32 unk_48;
+    u8 pad_4C[0xF60 - 0x4C];
+    u8 unk_F60[0x1B74 - 0xF60];
+    MovieData_u3 *movie_data;
+} MovieModule_u3;
+
+typedef struct Pair64 {
+    s64 a;
+    s64 b;
+} Pair64;
+
+typedef struct fn_12_20CE8_SfdHandle fn_12_20CE8_SfdHandle;
+
+typedef int (*SfdTimeSourceFn)(fn_12_20CE8_SfdHandle *handle, int *value, int *scale);
+
+typedef int (*SfdUserIsSkipFn)(fn_12_20CE8_SfdHandle *handle, int picture_type, int value, int scale);
+
+typedef struct SfdTimerSkipState {
+    SfdUserIsSkipFn callback;
+    int fields_04[7];
+    unsigned short field_20;
+    unsigned short field_22;
+} SfdTimerSkipState;
+
+typedef struct SfdTimerTimeUnit {
+    int active;
+    int fields_04[7];
+    unsigned short field_20;
+    unsigned short field_22;
+    int value;
+    int scale;
+} SfdTimerTimeUnit;
+
+typedef struct SfdTimerStreamTimeUnit {
+    int active;
+    int field_04;
+    int file_size;
+    int total_time_value;
+    int total_time_scale;
+    int byte_rate;
+    int seek_position;
+    int field_1C;
+    unsigned short field_20;
+    unsigned short field_22;
+    int value;
+    int scale;
+} SfdTimerStreamTimeUnit;
+
+typedef struct SfdTimerSampleHistory {
+    int fields_00[3];
+    int samples[32];
+} SfdTimerSampleHistory;
+
+typedef struct SfdTimerSampleWindow {
+    int enabled;
+    int fields_04[3];
+    int samples[32];
+} SfdTimerSampleWindow;
+
+typedef void *SfdCallbackObject;
+
 typedef int (*SfdExternalClockFn)(SfdCallbackObject object, int *value, int *scale);
 
 typedef struct SfdTimerTestTime {
@@ -691,14 +1646,12 @@ extern void ADXT_SetOutPan();
 extern u32 lbl_12_rodata_A78;
 extern s32 strncmp(const char *s1, const char *s2, size_t n);
 
-/* fzgx:begin fn_12_20284 */
-
 void fn_12_20284(u32 value) {
     fn_12_24A88(value, 0xff000c03);
 }
 /* fzgx:end fn_12_20284 */
 
-/* fzgx:begin fn_12_202AC */
+/* fzgx:begin fn_12_202AC noprologue */
 /* --- rel/movie_module/fn_12_202AC.c --- */
 /* --- rel/movie_module/fn_12_202AC.c --- */
 
@@ -707,14 +1660,14 @@ void fn_12_202AC(void *arg0) {
 }
 /* fzgx:end fn_12_202AC */
 
-/* fzgx:begin fn_12_202D4 */
+/* fzgx:begin fn_12_202D4 noprologue */
 /* --- rel/movie_module/fn_12_202D4.c --- */
 void fn_12_202D4(void *arg) {
     fn_12_24A88( (u32)(void *)(arg), 0xFF000C03);
 }
 /* fzgx:end fn_12_202D4 */
 
-/* fzgx:begin fn_12_202FC */
+/* fzgx:begin fn_12_202FC noprologue */
 typedef struct SfdTestWork SfdTestWork;
 
 
@@ -805,7 +1758,7 @@ int fn_12_202FC(fn_12_202FC_SfdHandle *handle, int state) {
 }
 /* fzgx:end fn_12_202FC */
 
-/* fzgx:begin fn_12_20448 */
+/* fzgx:begin fn_12_20448 noprologue */
 /* --- rel/movie_module/fn_12_20448.c --- */
 /* --- rel/movie_module/fn_12_20448.c --- */
 
@@ -820,7 +1773,7 @@ int fn_12_20448(fn_12_20448_MovieModule *arg0) {
 }
 /* fzgx:end fn_12_20448 */
 
-/* fzgx:begin fn_12_20474 */
+/* fzgx:begin fn_12_20474 noprologue */
 /* --- rel/movie_module/fn_12_20474.c --- */
 /* --- rel/movie_module/fn_12_20474.c --- */
 
@@ -849,7 +1802,7 @@ int fn_12_20474(fn_12_20474_MovieModule_u1 *arg0) {
 }
 /* fzgx:end fn_12_20474 */
 
-/* fzgx:begin fn_12_204D4 */
+/* fzgx:begin fn_12_204D4 noprologue */
 /* --- rel/movie_module/fn_12_204D4.c --- */
 // fn_12_204D4: returns a constant.
 int fn_12_204D4(void) {
@@ -857,7 +1810,7 @@ int fn_12_204D4(void) {
 }
 /* fzgx:end fn_12_204D4 */
 
-/* fzgx:begin fn_12_204DC */
+/* fzgx:begin fn_12_204DC noprologue */
 /* --- rel/movie_module/fn_12_204DC.c --- */
 
 typedef struct MovieModule_u2 {
@@ -926,7 +1879,7 @@ int fn_12_204DC(MovieModule_u2 *arg0) {
 }
 /* fzgx:end fn_12_204DC */
 
-/* fzgx:begin fn_12_205BC */
+/* fzgx:begin fn_12_205BC noprologue */
 /* --- rel/movie_module/fn_12_205BC.c --- */
 
 
@@ -2056,7 +3009,700 @@ void fn_12_20CE8(SfdHandle *handle, const unsigned char *data, int size, int *co
 }
 /* fzgx:end fn_12_20CE8 */
 
-/* fzgx:begin fn_12_20F4C */
+/* fzgx:begin fn_12_20F4C noprologue */
+#include "types.h"
+typedef struct ADXStream ADXStream;
+typedef struct ADX_AMP ADX_AMP;
+typedef struct AXRNAHandle AXRNAHandle;
+typedef struct AdxtHandle AdxtHandle;
+typedef struct LSCObject LSCObject;
+typedef struct MovieModule_u1 MovieModule_u1;
+typedef struct SJ SJ;
+typedef struct SJInterface SJInterface;
+typedef struct SfdHandle SfdHandle;
+typedef struct SfdSeeWork SfdSeeWork;
+typedef struct SfdTestWork SfdTestWork;
+typedef struct SfdTransportInterface SfdTransportInterface;
+typedef struct AdxSjdHandle AdxSjdHandle;
+
+struct AdxtHandle {
+    unsigned char unknown_00[0x0C];
+    int field_0C;
+};
+
+typedef struct SfdTestTime {
+    union {
+        unsigned char padding_extent[16];
+        struct {
+            long long value;
+        } view_value;
+        struct {
+            unsigned char padding_scale[8];
+            long long scale;
+        } view_scale;
+    } fields;
+} SfdTestTime;
+
+typedef int SfdConditionValue;
+
+typedef struct fn_12_206B8_SfdHandle fn_12_206B8_SfdHandle;
+
+typedef void (*SfdAdxtCopyFn)(fn_12_206B8_SfdHandle *handle, const unsigned char *data, int size, int *consumed);
+
+typedef struct ADXTHandle {
+    s8 used;
+    s8 status;
+    s8 stream_type;
+    s8 maximum_channels;
+    AdxSjdHandle *decoder;
+    ADXStream *stream;
+    AXRNAHandle *rna;
+    SJ *stream_sj;
+    SJ *input_sj;
+    SJ *output_sj[2];
+    u8 *input_buffer;
+    s32 input_buffer_size;
+    s32 input_extra_size;
+    u8 *output_buffer;
+    s32 output_buffer_size;
+    s32 output_buffer_distance;
+    s32 server_frequency;
+    s16 stream_buffer_sectors;
+    s16 reload_threshold_sectors;
+    s16 output_volume;
+    s16 output_pan[2];
+    s16 output_balance;
+    s32 maximum_decode_samples;
+    s32 loop_count;
+    s32 loop_end_sector_bytes;
+    s32 field_54;
+    s32 field_58;
+    s32 field_5C;
+    s16 error_code;
+    u8 reserved_62[2];
+    s32 field_64;
+    s16 field_68;
+    s16 field_6A;
+    s8 stream_loop_enabled;
+    s8 auto_receiver;
+    u8 reserved_6E[2];
+    s8 suppress_playback;
+    s8 decoder_ready;
+    s8 paused;
+    u8 reserved_73;
+    ADX_AMP *amplifier;
+    SJ *amplifier_input[2];
+    SJ *amplifier_output[2];
+    s32 time_offset;
+    s32 eos_sector;
+    s32 loop_sample_count;
+    LSCObject *linked_stream_controller;
+    s8 link_enabled;
+    u8 reserved_99[3];
+    u32 playback_time;
+    s32 playback_start_vsync;
+    s32 linked_decoded_samples;
+    s8 pending_stream_start;
+    u8 reserved_A9[3];
+    u8 *work_end;
+    const char *pending_filename;
+    void *pending_directory;
+    s32 pending_file_offset;
+    s32 pending_file_sectors;
+} ADXTHandle;
+
+typedef struct fn_12_206B8_SfdTimerState {
+    union {
+        unsigned char padding_extent[1504];
+        struct {
+            unsigned char padding_unknown_02EC[748];
+            unsigned char unknown_02EC[0x2C4];
+        } view_unknown_02EC;
+    } fields;
+} fn_12_206B8_SfdTimerState;
+
+struct fn_12_206B8_SfdHandle {
+    union {
+        unsigned char padding_extent[13720];
+        struct {
+            unsigned char padding_timer_state[3184];
+            fn_12_206B8_SfdTimerState timer_state;
+        } view_timer_state;
+    } fields;
+};
+
+typedef struct fn_12_20B90_SfdTransportState {
+    int prepared;
+    int terminated;
+    void *context;
+    const SfdTransportInterface *interface;
+    int parameter_10;
+    int parameter_14;
+    int parameter_18;
+    int buffer_output3;
+    int state;
+    unsigned char unknown_0024[0x20];
+} fn_12_20B90_SfdTransportState;
+
+typedef struct fn_12_20B90_SfdHandle fn_12_20B90_SfdHandle;
+
+struct fn_12_20B90_SfdHandle {
+    unsigned char unknown_0000[0x1AA0];
+    fn_12_20B90_SfdTransportState transports[9];
+};
+
+typedef struct fn_12_2105C_MovieModule_u1 fn_12_2105C_MovieModule_u1;
+
+typedef void (*MovieReadFn)(fn_12_2105C_MovieModule_u1 *, int, int, int *);
+
+typedef struct MovieState_u1 {
+    void *movie;
+    u8 pad04[0x38];
+    MovieReadFn read;
+    int field40;
+    int field44;
+    int field48;
+} MovieState_u1;
+
+struct fn_12_2105C_MovieModule_u1 {
+    u8 pad0000[0xe70];
+    int fieldE70;
+    int fieldE74;
+    u8 padE78[0x1b74 - 0xe78];
+    MovieState_u1 *state;
+    int field1b78;
+    int field1b7c;
+    int field1b80;
+    u8 pad1b84[0x2908 - 0x1b84];
+    u8 *field2908;
+};
+
+typedef struct fn_12_202FC_SfdTimerState {
+    union {
+        unsigned char padding_extent[1504];
+        struct {
+            unsigned char padding_unknown_02EC[748];
+            unsigned char unknown_02EC[0x2C4];
+        } view_unknown_02EC;
+    } fields;
+} fn_12_202FC_SfdTimerState;
+
+typedef struct fn_12_202FC_SfdTransportState {
+    union {
+        unsigned char padding_extent[68];
+        struct {
+            unsigned char padding_context[8];
+            void *context;
+        } view_context;
+    } fields;
+} fn_12_202FC_SfdTransportState;
+
+typedef struct fn_12_202FC_SfdHandle fn_12_202FC_SfdHandle;
+
+struct fn_12_202FC_SfdHandle {
+    union {
+        unsigned char padding_extent[13720];
+        struct {
+            unsigned char padding_timer_state[3184];
+            fn_12_202FC_SfdTimerState timer_state;
+        } view_timer_state;
+        struct {
+            unsigned char padding_transports[6816];
+            fn_12_202FC_SfdTransportState transports[9];
+        } view_transports;
+    } fields;
+};
+
+typedef struct fn_12_206B8_SfdAdxtParameters {
+    union {
+        unsigned char padding_extent[28];
+        struct {
+            int stream_buffer_size;
+        } view_stream_buffer_size;
+        struct {
+            unsigned char padding_stream_buffer_extra_size[4];
+            int stream_buffer_extra_size;
+        } view_stream_buffer_extra_size;
+        struct {
+            unsigned char padding_stream_buffer[8];
+            void *stream_buffer;
+        } view_stream_buffer;
+        struct {
+            unsigned char padding_maximum_channels[12];
+            int maximum_channels;
+        } view_maximum_channels;
+        struct {
+            unsigned char padding_decoder_work_size[16];
+            int decoder_work_size;
+        } view_decoder_work_size;
+        struct {
+            unsigned char padding_decoder_buffer_size[20];
+            int decoder_buffer_size;
+        } view_decoder_buffer_size;
+        struct {
+            unsigned char padding_decoder_buffer[24];
+            void *decoder_buffer;
+        } view_decoder_buffer;
+    } fields;
+} fn_12_206B8_SfdAdxtParameters;
+
+struct fn_12_2145C_lbl_12_bss_6990 {
+    u32 unk_0;
+    u32 unk_4;
+    u32 unk_8;
+    u32 unk_C;
+    u32 unk_10;
+    u32 unk_14;
+    u32 unk_18;
+};
+
+typedef struct MovieData_u3 {
+    void *movie;
+    u8 pad_4[0x20];
+    s32 unk_24;
+    s32 unk_28;
+} MovieData_u3;
+
+typedef struct MovieModule_u3 {
+    u8 pad_0[0x48];
+    s32 unk_48;
+    u8 pad_4C[0xF60 - 0x4C];
+    u8 unk_F60[0x1B74 - 0xF60];
+    MovieData_u3 *movie_data;
+} MovieModule_u3;
+
+typedef struct Pair64 {
+    s64 a;
+    s64 b;
+} Pair64;
+
+typedef struct fn_12_20CE8_SfdHandle fn_12_20CE8_SfdHandle;
+
+typedef int (*SfdTimeSourceFn)(fn_12_20CE8_SfdHandle *handle, int *value, int *scale);
+
+typedef int (*SfdUserIsSkipFn)(fn_12_20CE8_SfdHandle *handle, int picture_type, int value, int scale);
+
+typedef struct SfdTimerSkipState {
+    SfdUserIsSkipFn callback;
+    int fields_04[7];
+    unsigned short field_20;
+    unsigned short field_22;
+} SfdTimerSkipState;
+
+typedef struct SfdTimerTimeUnit {
+    int active;
+    int fields_04[7];
+    unsigned short field_20;
+    unsigned short field_22;
+    int value;
+    int scale;
+} SfdTimerTimeUnit;
+
+typedef struct SfdTimerStreamTimeUnit {
+    int active;
+    int field_04;
+    int file_size;
+    int total_time_value;
+    int total_time_scale;
+    int byte_rate;
+    int seek_position;
+    int field_1C;
+    unsigned short field_20;
+    unsigned short field_22;
+    int value;
+    int scale;
+} SfdTimerStreamTimeUnit;
+
+typedef struct SfdTimerSampleHistory {
+    int fields_00[3];
+    int samples[32];
+} SfdTimerSampleHistory;
+
+typedef struct SfdTimerSampleWindow {
+    int enabled;
+    int fields_04[3];
+    int samples[32];
+} SfdTimerSampleWindow;
+
+typedef void *SfdCallbackObject;
+
+typedef int (*SfdExternalClockFn)(SfdCallbackObject object, int *value, int *scale);
+
+typedef struct SfdTimerTestTime {
+    long long value;
+    long long scale;
+} SfdTimerTestTime;
+
+typedef struct SfdTimerTestWork {
+    int test_enabled;
+    int paused;
+    int reset_history;
+    int adjust_enabled;
+    int average_count;
+    int average_index;
+    int errors[60];
+    SfdTimerTestTime input_time;
+    SfdTimerTestTime sample_time;
+    SfdTimerTestTime output_time;
+    SfdTimerTestTime tolerance;
+    SfdTimerTestTime excess_error;
+    SfdTimerTestTime adjustment_start;
+    SfdTimerTestTime adjustment_offset;
+    long long previous_sample;
+    long long adjusted_time;
+    long long maximum_time;
+    int adjustment_count;
+    int positive_adjustments;
+    int negative_adjustments;
+    int history_resets;
+    int excess_resets;
+    int average;
+    int adjusted_average;
+    int front_max;
+    int front_min;
+    int rear_max;
+    int rear_min;
+    int field_0x1BC;
+} SfdTimerTestWork;
+
+typedef struct SfdPtsManager {
+    void *field_00;
+    int field_04;
+    int field_08;
+} SfdPtsManager;
+
+typedef struct fn_12_20CE8_SfdTimerState {
+    SfdTimeSourceFn time_sources[6];
+    SfdTimerSkipState skip_state;
+    SfdTimerTimeUnit field_003C;
+    SfdTimerTimeUnit field_0068;
+    SfdTimerStreamTimeUnit stream_time;
+    SfdTimerTimeUnit field_00C0;
+    SfdTimerTimeUnit video_start_time;
+    SfdTimerTimeUnit elapsed_time;
+    int start_time_value;
+    int start_time_scale;
+    int field_014C;
+    long long field_0150;
+    long long audio_start_pts;
+    SfdTimerSampleHistory sample_history;
+    SfdTimerSampleWindow sample_window;
+    int video_end_time_value;
+    int video_end_time_scale;
+    int field_0284;
+    int field_0288;
+    int current_time_value;
+    int current_time_scale;
+    int interval_time_last;
+    int interval_time_estimate;
+    int interval_time_max;
+    int interval_time_min;
+    int field_02A4;
+    int video_clock_sample;
+    int speed;
+    int field_02B0;
+    int field_02B4;
+    int field_02B8;
+    int frame_time_repeat_count;
+    float previous_frame_time;
+    int previous_frame_ready;
+    float last_frame_time;
+    volatile int field_02CC; // fzgx-allow: S2 SDK state shared with the decoder/interrupt context
+    int previous_clock_sample;
+    SfdExternalClockFn external_clock_callback;
+    int previous_external_sample;
+    int current_clock_sample;
+    int clock_sample_scale;
+    int external_clock_wrap;
+    SfdCallbackObject external_clock_object;
+    int field_02EC;
+    SfdTimerTestWork test_work;
+    unsigned char unknown_04B0[0x100];
+    SfdPtsManager video_pts;
+    unsigned char unknown_05BC[0x24];
+} fn_12_20CE8_SfdTimerState;
+
+typedef struct fn_12_20CE8_SfdTransportState {
+    int prepared;
+    int terminated;
+    void *context;
+    const SfdTransportInterface *interface;
+    int parameter_10;
+    int parameter_14;
+    int parameter_18;
+    int buffer_output3;
+    int state;
+    unsigned char unknown_0024[0x20];
+} fn_12_20CE8_SfdTransportState;
+
+typedef struct SfdSeekRequest {
+    int field_00;
+    int position;
+    int field_08;
+} SfdSeekRequest;
+
+typedef struct SfdSeekState {
+    SfdSeeWork *work;
+    SfdSeekRequest request;
+} SfdSeekState;
+
+struct fn_12_20CE8_SfdHandle {
+    unsigned char unknown_0000[0xCC0];
+    fn_12_20CE8_SfdTimerState timer_state;
+    unsigned char unknown_12A0[0x1AA0 - 0x12A0];
+    fn_12_20CE8_SfdTransportState transports[9];
+    unsigned char unknown_1D04[0x2908 - 0x1D04];
+    SfdSeekState seek_state;
+};
+
+typedef void (*MoviePrepareFn)(void *, int, int, void *);
+
+typedef void (*MovieUpdateFn)(void *, int, void *);
+
+typedef void (*MovieProcessFn)(void *, int, void *);
+
+typedef struct MovieVTable {
+    void *unused[6];
+    MoviePrepareFn prepare;
+    MovieUpdateFn update;
+    MovieProcessFn process;
+} MovieVTable;
+
+typedef struct fn_12_20F4C_MovieData {
+    MovieVTable *vtable;
+} fn_12_20F4C_MovieData;
+
+typedef struct MovieState {
+    char pad0000[4];
+    fn_12_20F4C_MovieData *movie;
+    int field8;
+    char pad000c[0x3c];
+    int elapsed;
+} MovieState;
+
+typedef struct fn_12_20F4C_MovieModule {
+    char pad0000[0x1b74];
+    MovieState *state;
+} fn_12_20F4C_MovieModule;
+
+typedef struct SJCK {
+    unsigned char *data;
+    int len;
+} SJCK;
+
+typedef void (*SJErrorCallback)(void *object, int error);
+
+struct SJInterface {
+    void *reserved[3];
+    void (*destroy)(SJ *sj);
+    const void *(*get_uuid)(SJ *sj);
+    void (*reset)(SJ *sj);
+    void (*get_chunk)(SJ *sj, int channel, int max_size, SJCK *chunk);
+    void (*unget_chunk)(SJ *sj, int channel, SJCK *chunk);
+    void (*put_chunk)(SJ *sj, int channel, SJCK *chunk);
+    int (*get_num_data)(SJ *sj, int channel);
+    int (*is_get_chunk)(SJ *sj, int channel, int size, int *available);
+    void (*entry_error_func)(SJ *sj, SJErrorCallback callback, void *object);
+};
+
+struct SJ {
+    const SJInterface *interface;
+};
+
+typedef struct fn_12_206B8_SfdAdxtWork {
+    union {
+        unsigned char padding_extent[80];
+        struct {
+            AdxtHandle *decoder;
+        } view_decoder;
+        struct {
+            unsigned char padding_stream_joint[4];
+            SJ *stream_joint;
+        } view_stream_joint;
+        struct {
+            unsigned char padding_stream_buffer_size[8];
+            int stream_buffer_size;
+        } view_stream_buffer_size;
+        struct {
+            unsigned char padding_stream_buffer_extra_size[8];
+            int stream_buffer_extra_size;
+        } view_stream_buffer_extra_size;
+        struct {
+            unsigned char padding_stream_buffer[12];
+            void *stream_buffer;
+        } view_stream_buffer;
+        struct {
+            unsigned char padding_maximum_channels[20];
+            int maximum_channels;
+        } view_maximum_channels;
+        struct {
+            unsigned char padding_decoder_work_size[24];
+            int decoder_work_size;
+        } view_decoder_work_size;
+        struct {
+            unsigned char padding_decoder_buffer_size[28];
+            int decoder_buffer_size;
+        } view_decoder_buffer_size;
+        struct {
+            unsigned char padding_decoder_buffer[32];
+            void *decoder_buffer;
+        } view_decoder_buffer;
+        struct {
+            unsigned char padding_maximum_time_value[36];
+            int maximum_time_value;
+        } view_maximum_time_value;
+        struct {
+            unsigned char padding_maximum_time_scale[40];
+            int maximum_time_scale;
+        } view_maximum_time_scale;
+        struct {
+            unsigned char padding_paused[44];
+            int paused;
+        } view_paused;
+        struct {
+            unsigned char padding_discarded_samples[48];
+            int discarded_samples;
+        } view_discarded_samples;
+        struct {
+            unsigned char padding_header_inserted[52];
+            int header_inserted;
+        } view_header_inserted;
+        struct {
+            unsigned char padding_sample_offset[56];
+            int sample_offset;
+        } view_sample_offset;
+        struct {
+            unsigned char padding_copy[60];
+            SfdAdxtCopyFn copy;
+        } view_copy;
+        struct {
+            unsigned char padding_seek_depth[64];
+            int seek_depth;
+        } view_seek_depth;
+        struct {
+            unsigned char padding_server_frequency[68];
+            int server_frequency;
+        } view_server_frequency;
+        struct {
+            unsigned char padding_copied_bytes[72];
+            int copied_bytes;
+        } view_copied_bytes;
+        struct {
+            unsigned char padding_field_4C[72];
+            int field_4C;
+        } view_field_4C;
+        struct {
+            unsigned char padding_params[8];
+            fn_12_206B8_SfdAdxtParameters params;
+        } view_params;
+    } fields;
+} fn_12_206B8_SfdAdxtWork;
+
+typedef struct fn_12_215CC_MovieModule_u1 {
+    u8 pad_0[0x1b74];
+    void *field_1b74;
+} fn_12_215CC_MovieModule_u1;
+
+typedef struct fn_12_215A4_MovieModule {
+    u8 pad_0[0x1b74];
+    void **movie;
+} fn_12_215A4_MovieModule;
+
+typedef struct fn_12_2157C_MovieModule {
+    char _pad[0x1b74];
+    void *movie;
+} fn_12_2157C_MovieModule;
+
+typedef struct MovieInner {
+    void *value;
+} MovieInner;
+
+typedef struct fn_12_214B0_Movie {
+    u8 pad_0000[0x1b74];
+    MovieInner *inner;
+} fn_12_214B0_Movie;
+extern void fn_12_24A88(u32, u32);
+void SFTIM_GetTimeOneFrmVideo(fn_12_202FC_SfdHandle *handle, int *value, int *scale);
+extern unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
+extern void ADXT_Pause(ADXTHandle *handle, s32 paused);
+extern s32 fn_8004C658(ADXTHandle *arg0);
+extern s32 fn_8004C0B4(ADXTHandle *arg0);
+extern s32 fn_8004BA40(ADXTHandle *handle, s32 samples);
+extern void fn_12_309B8(void *, int);
+extern void ADXT_Stop(ADXTHandle *handle);
+extern u32 lbl_12_bss_6990[8];
+extern u32 fn_12_2B348(void);
+extern u32 lbl_12_bss_7C64[137];
+extern void fn_8004CAC8(ADXTHandle *arg0);
+extern s32 fn_12_2E44C(MovieModule_u3 *, s32 *, s32 *);
+extern u32 lbl_12_bss_6988;
+extern s64 fn_12_335B8(void);
+extern u64 fn_12_335A4(void);
+extern void fn_12_2FE60(void *, Pair64 *, Pair64 *, Pair64 *);
+extern void fn_8004C164(ADXTHandle *handle, s32 *count, s32 *scale);
+extern u32 fn_12_2D73C(u8 *base, int index);
+extern void fn_12_33604(s32 movie_id);
+extern void fn_12_309C0(void* self, s32 value);
+extern void fn_12_30A20(u32 *dst, u32 value);
+extern void fn_12_20F4C(fn_12_20F4C_MovieModule *module, void *unused, int frames, int *result);
+extern int fn_12_206B8(fn_12_206B8_SfdHandle *handle, fn_12_206B8_SfdAdxtWork *work);
+extern void fn_8004BE90(ADXTHandle *arg0, u32 arg1);
+extern void fn_8004ED18(void *, int);
+extern ADXTHandle *fn_8004CD70(s32 arg0, void *arg1, s32 arg2);
+extern void *fn_80058498(u32, u32, u32);
+extern void fn_8004C794(ADXTHandle *handle, SJ *input);
+extern s32 fn_12_205BC(MovieModule_u3 *arg0, s32 *arg1, s32 *arg2);
+extern void fn_12_2E41C(void *, void (*)(void), int);
+extern void fn_12_2D7DC(u8 *base, int index, int value);
+extern void fn_12_215CC(fn_12_215CC_MovieModule_u1 *movie);
+extern void fn_12_215A4(fn_12_215A4_MovieModule *this);
+extern void fn_12_2157C(fn_12_2157C_MovieModule *self);
+extern void fn_12_21554(fn_12_214B0_Movie *movie);
+extern void fn_12_214B0(fn_12_214B0_Movie *movie, int value);
+extern int fn_12_23F34();
+extern void fn_12_20B90(fn_12_20B90_SfdHandle *handle, const unsigned char *data, int size, int *consumed);
+extern s32 memcmp(u32 arg0, u32 arg1, u32 arg2);
+extern u8 lbl_12_rodata_A50[20];
+extern s32 ADXT_IsHeader(u32 arg0, s32 arg1, s32 *arg2);
+extern s32 ADXT_IsEndcode(u32 arg0, u32 arg1, u32 *arg2);
+extern void fn_12_20CE8(fn_12_20CE8_SfdHandle *handle, const unsigned char *data, int size, int *consumed);
+void fn_12_2E9E4(fn_12_20CE8_SfdTimerState *state, int value, int scale);
+int fn_12_2E9F0(fn_12_20CE8_SfdTimerState *state, int sample_rate, int *using_time_unit);
+unsigned int fn_12_2EA6C(fn_12_20CE8_SfdTimerState *state, int sample_rate);
+extern s32 ADXT_InsertSilence(ADXTHandle *handle, s32 channels, s32 samples);
+extern void *fn_12_57F0(void *dst, const void *src, u32 size);
+extern void fn_800589BC(int *a, int frames, int *b, int *c);
+extern int fn_12_21D30(fn_12_2105C_MovieModule_u1 *, int);
+extern int fn_12_22390(u8 *module, int index, u32 *out);
+extern int fn_12_22008(fn_12_2105C_MovieModule_u1 *, int, int);
+extern int fn_12_21D50(fn_12_2105C_MovieModule_u1 *, int);
+extern void fn_12_21D60(fn_12_2105C_MovieModule_u1 *, int, int);
+extern int lbl_12_bss_698C;
+extern void fn_12_309B0(void *, int);
+extern void fn_12_21D40(void *base, int index, int value);
+extern int fn_12_23078(fn_12_2105C_MovieModule_u1 *, int, int);
+extern s32 fn_8004BD9C(ADXTHandle *arg0);
+extern s32 fn_8004C10C(ADXTHandle *arg0);
+extern s32 fn_8004C05C(ADXTHandle *arg0);
+extern void fn_8004BE98(ADXTHandle *arg0, s32 arg1);
+extern int fn_12_2105C();
+extern void fn_80047834(void);
+extern void ADXT_Finish(void);
+extern void fn_800411F4(void);
+extern u32 fn_8004784C(void);
+extern void fn_12_33428(u32 *dst, u32 value, u32 count);
+extern const f32 lbl_12_rodata_A68;
+extern const f32 lbl_12_rodata_A64;
+extern const f32 lbl_12_rodata_A6C;
+extern void fn_80088558();
+extern void fn_8004BBC8();
+extern s32 fn_8004BED0(ADXTHandle *arg0);
+extern void fn_8004BF0C();
+extern s16 fn_8004BF68();
+extern void ADXT_SetOutPan();
+extern u32 lbl_12_rodata_A78;
+extern s32 strncmp(const char *s1, const char *s2, size_t n);
+
 /* --- rel/movie_module/fn_12_20F4C.c --- */
 
 
@@ -2098,7 +3744,7 @@ void fn_12_20F4C(fn_12_20F4C_MovieModule *module, void *unused, int frames, int 
 }
 /* fzgx:end fn_12_20F4C */
 
-/* fzgx:begin fn_12_2105C */
+/* fzgx:begin fn_12_2105C noprologue */
 /* --- rel/movie_module/fn_12_2105C.c --- */
 typedef struct MovieInfo {
     int field0;
@@ -2281,7 +3927,7 @@ fn_12_2105C_MovieModule_u1 *m;
 #pragma opt_common_subs reset
 /* fzgx:end fn_12_2105C */
 
-/* fzgx:begin fn_12_213D8 */
+/* fzgx:begin fn_12_213D8 noprologue */
 /* --- rel/movie_module/fn_12_213D8.c --- */
 
 void fn_12_213D8(void) {
@@ -2289,7 +3935,7 @@ void fn_12_213D8(void) {
 }
 /* fzgx:end fn_12_213D8 */
 
-/* fzgx:begin fn_12_213F8 */
+/* fzgx:begin fn_12_213F8 noprologue */
 /* --- rel/movie_module/fn_12_213F8.c --- */
 
 int fn_12_213F8(void) {
@@ -2299,7 +3945,7 @@ int fn_12_213F8(void) {
 }
 /* fzgx:end fn_12_213F8 */
 
-/* fzgx:begin fn_12_21420 */
+/* fzgx:begin fn_12_21420 noprologue */
 /* --- rel/movie_module/fn_12_21420.c --- */
 
 int fn_12_21420(void) {
@@ -2404,7 +4050,700 @@ void fn_12_2157C(MovieModule *self) {
 }
 /* fzgx:end fn_12_2157C */
 
-/* fzgx:begin fn_12_215A4 */
+/* fzgx:begin fn_12_215A4 noprologue */
+#include "types.h"
+typedef struct ADXStream ADXStream;
+typedef struct ADX_AMP ADX_AMP;
+typedef struct AXRNAHandle AXRNAHandle;
+typedef struct AdxtHandle AdxtHandle;
+typedef struct LSCObject LSCObject;
+typedef struct MovieModule_u1 MovieModule_u1;
+typedef struct SJ SJ;
+typedef struct SJInterface SJInterface;
+typedef struct SfdHandle SfdHandle;
+typedef struct SfdSeeWork SfdSeeWork;
+typedef struct SfdTestWork SfdTestWork;
+typedef struct SfdTransportInterface SfdTransportInterface;
+typedef struct AdxSjdHandle AdxSjdHandle;
+
+struct AdxtHandle {
+    unsigned char unknown_00[0x0C];
+    int field_0C;
+};
+
+typedef struct SfdTestTime {
+    union {
+        unsigned char padding_extent[16];
+        struct {
+            long long value;
+        } view_value;
+        struct {
+            unsigned char padding_scale[8];
+            long long scale;
+        } view_scale;
+    } fields;
+} SfdTestTime;
+
+typedef int SfdConditionValue;
+
+typedef struct fn_12_206B8_SfdHandle fn_12_206B8_SfdHandle;
+
+typedef void (*SfdAdxtCopyFn)(fn_12_206B8_SfdHandle *handle, const unsigned char *data, int size, int *consumed);
+
+typedef struct ADXTHandle {
+    s8 used;
+    s8 status;
+    s8 stream_type;
+    s8 maximum_channels;
+    AdxSjdHandle *decoder;
+    ADXStream *stream;
+    AXRNAHandle *rna;
+    SJ *stream_sj;
+    SJ *input_sj;
+    SJ *output_sj[2];
+    u8 *input_buffer;
+    s32 input_buffer_size;
+    s32 input_extra_size;
+    u8 *output_buffer;
+    s32 output_buffer_size;
+    s32 output_buffer_distance;
+    s32 server_frequency;
+    s16 stream_buffer_sectors;
+    s16 reload_threshold_sectors;
+    s16 output_volume;
+    s16 output_pan[2];
+    s16 output_balance;
+    s32 maximum_decode_samples;
+    s32 loop_count;
+    s32 loop_end_sector_bytes;
+    s32 field_54;
+    s32 field_58;
+    s32 field_5C;
+    s16 error_code;
+    u8 reserved_62[2];
+    s32 field_64;
+    s16 field_68;
+    s16 field_6A;
+    s8 stream_loop_enabled;
+    s8 auto_receiver;
+    u8 reserved_6E[2];
+    s8 suppress_playback;
+    s8 decoder_ready;
+    s8 paused;
+    u8 reserved_73;
+    ADX_AMP *amplifier;
+    SJ *amplifier_input[2];
+    SJ *amplifier_output[2];
+    s32 time_offset;
+    s32 eos_sector;
+    s32 loop_sample_count;
+    LSCObject *linked_stream_controller;
+    s8 link_enabled;
+    u8 reserved_99[3];
+    u32 playback_time;
+    s32 playback_start_vsync;
+    s32 linked_decoded_samples;
+    s8 pending_stream_start;
+    u8 reserved_A9[3];
+    u8 *work_end;
+    const char *pending_filename;
+    void *pending_directory;
+    s32 pending_file_offset;
+    s32 pending_file_sectors;
+} ADXTHandle;
+
+typedef struct fn_12_206B8_SfdTimerState {
+    union {
+        unsigned char padding_extent[1504];
+        struct {
+            unsigned char padding_unknown_02EC[748];
+            unsigned char unknown_02EC[0x2C4];
+        } view_unknown_02EC;
+    } fields;
+} fn_12_206B8_SfdTimerState;
+
+struct fn_12_206B8_SfdHandle {
+    union {
+        unsigned char padding_extent[13720];
+        struct {
+            unsigned char padding_timer_state[3184];
+            fn_12_206B8_SfdTimerState timer_state;
+        } view_timer_state;
+    } fields;
+};
+
+typedef struct fn_12_20B90_SfdTransportState {
+    int prepared;
+    int terminated;
+    void *context;
+    const SfdTransportInterface *interface;
+    int parameter_10;
+    int parameter_14;
+    int parameter_18;
+    int buffer_output3;
+    int state;
+    unsigned char unknown_0024[0x20];
+} fn_12_20B90_SfdTransportState;
+
+typedef struct fn_12_20B90_SfdHandle fn_12_20B90_SfdHandle;
+
+struct fn_12_20B90_SfdHandle {
+    unsigned char unknown_0000[0x1AA0];
+    fn_12_20B90_SfdTransportState transports[9];
+};
+
+typedef struct fn_12_2105C_MovieModule_u1 fn_12_2105C_MovieModule_u1;
+
+typedef void (*MovieReadFn)(fn_12_2105C_MovieModule_u1 *, int, int, int *);
+
+typedef struct MovieState_u1 {
+    void *movie;
+    u8 pad04[0x38];
+    MovieReadFn read;
+    int field40;
+    int field44;
+    int field48;
+} MovieState_u1;
+
+struct fn_12_2105C_MovieModule_u1 {
+    u8 pad0000[0xe70];
+    int fieldE70;
+    int fieldE74;
+    u8 padE78[0x1b74 - 0xe78];
+    MovieState_u1 *state;
+    int field1b78;
+    int field1b7c;
+    int field1b80;
+    u8 pad1b84[0x2908 - 0x1b84];
+    u8 *field2908;
+};
+
+typedef struct fn_12_202FC_SfdTimerState {
+    union {
+        unsigned char padding_extent[1504];
+        struct {
+            unsigned char padding_unknown_02EC[748];
+            unsigned char unknown_02EC[0x2C4];
+        } view_unknown_02EC;
+    } fields;
+} fn_12_202FC_SfdTimerState;
+
+typedef struct fn_12_202FC_SfdTransportState {
+    union {
+        unsigned char padding_extent[68];
+        struct {
+            unsigned char padding_context[8];
+            void *context;
+        } view_context;
+    } fields;
+} fn_12_202FC_SfdTransportState;
+
+typedef struct fn_12_202FC_SfdHandle fn_12_202FC_SfdHandle;
+
+struct fn_12_202FC_SfdHandle {
+    union {
+        unsigned char padding_extent[13720];
+        struct {
+            unsigned char padding_timer_state[3184];
+            fn_12_202FC_SfdTimerState timer_state;
+        } view_timer_state;
+        struct {
+            unsigned char padding_transports[6816];
+            fn_12_202FC_SfdTransportState transports[9];
+        } view_transports;
+    } fields;
+};
+
+typedef struct fn_12_206B8_SfdAdxtParameters {
+    union {
+        unsigned char padding_extent[28];
+        struct {
+            int stream_buffer_size;
+        } view_stream_buffer_size;
+        struct {
+            unsigned char padding_stream_buffer_extra_size[4];
+            int stream_buffer_extra_size;
+        } view_stream_buffer_extra_size;
+        struct {
+            unsigned char padding_stream_buffer[8];
+            void *stream_buffer;
+        } view_stream_buffer;
+        struct {
+            unsigned char padding_maximum_channels[12];
+            int maximum_channels;
+        } view_maximum_channels;
+        struct {
+            unsigned char padding_decoder_work_size[16];
+            int decoder_work_size;
+        } view_decoder_work_size;
+        struct {
+            unsigned char padding_decoder_buffer_size[20];
+            int decoder_buffer_size;
+        } view_decoder_buffer_size;
+        struct {
+            unsigned char padding_decoder_buffer[24];
+            void *decoder_buffer;
+        } view_decoder_buffer;
+    } fields;
+} fn_12_206B8_SfdAdxtParameters;
+
+struct fn_12_2145C_lbl_12_bss_6990 {
+    u32 unk_0;
+    u32 unk_4;
+    u32 unk_8;
+    u32 unk_C;
+    u32 unk_10;
+    u32 unk_14;
+    u32 unk_18;
+};
+
+typedef struct MovieData_u3 {
+    void *movie;
+    u8 pad_4[0x20];
+    s32 unk_24;
+    s32 unk_28;
+} MovieData_u3;
+
+typedef struct MovieModule_u3 {
+    u8 pad_0[0x48];
+    s32 unk_48;
+    u8 pad_4C[0xF60 - 0x4C];
+    u8 unk_F60[0x1B74 - 0xF60];
+    MovieData_u3 *movie_data;
+} MovieModule_u3;
+
+typedef struct Pair64 {
+    s64 a;
+    s64 b;
+} Pair64;
+
+typedef struct fn_12_20CE8_SfdHandle fn_12_20CE8_SfdHandle;
+
+typedef int (*SfdTimeSourceFn)(fn_12_20CE8_SfdHandle *handle, int *value, int *scale);
+
+typedef int (*SfdUserIsSkipFn)(fn_12_20CE8_SfdHandle *handle, int picture_type, int value, int scale);
+
+typedef struct SfdTimerSkipState {
+    SfdUserIsSkipFn callback;
+    int fields_04[7];
+    unsigned short field_20;
+    unsigned short field_22;
+} SfdTimerSkipState;
+
+typedef struct SfdTimerTimeUnit {
+    int active;
+    int fields_04[7];
+    unsigned short field_20;
+    unsigned short field_22;
+    int value;
+    int scale;
+} SfdTimerTimeUnit;
+
+typedef struct SfdTimerStreamTimeUnit {
+    int active;
+    int field_04;
+    int file_size;
+    int total_time_value;
+    int total_time_scale;
+    int byte_rate;
+    int seek_position;
+    int field_1C;
+    unsigned short field_20;
+    unsigned short field_22;
+    int value;
+    int scale;
+} SfdTimerStreamTimeUnit;
+
+typedef struct SfdTimerSampleHistory {
+    int fields_00[3];
+    int samples[32];
+} SfdTimerSampleHistory;
+
+typedef struct SfdTimerSampleWindow {
+    int enabled;
+    int fields_04[3];
+    int samples[32];
+} SfdTimerSampleWindow;
+
+typedef void *SfdCallbackObject;
+
+typedef int (*SfdExternalClockFn)(SfdCallbackObject object, int *value, int *scale);
+
+typedef struct SfdTimerTestTime {
+    long long value;
+    long long scale;
+} SfdTimerTestTime;
+
+typedef struct SfdTimerTestWork {
+    int test_enabled;
+    int paused;
+    int reset_history;
+    int adjust_enabled;
+    int average_count;
+    int average_index;
+    int errors[60];
+    SfdTimerTestTime input_time;
+    SfdTimerTestTime sample_time;
+    SfdTimerTestTime output_time;
+    SfdTimerTestTime tolerance;
+    SfdTimerTestTime excess_error;
+    SfdTimerTestTime adjustment_start;
+    SfdTimerTestTime adjustment_offset;
+    long long previous_sample;
+    long long adjusted_time;
+    long long maximum_time;
+    int adjustment_count;
+    int positive_adjustments;
+    int negative_adjustments;
+    int history_resets;
+    int excess_resets;
+    int average;
+    int adjusted_average;
+    int front_max;
+    int front_min;
+    int rear_max;
+    int rear_min;
+    int field_0x1BC;
+} SfdTimerTestWork;
+
+typedef struct SfdPtsManager {
+    void *field_00;
+    int field_04;
+    int field_08;
+} SfdPtsManager;
+
+typedef struct fn_12_20CE8_SfdTimerState {
+    SfdTimeSourceFn time_sources[6];
+    SfdTimerSkipState skip_state;
+    SfdTimerTimeUnit field_003C;
+    SfdTimerTimeUnit field_0068;
+    SfdTimerStreamTimeUnit stream_time;
+    SfdTimerTimeUnit field_00C0;
+    SfdTimerTimeUnit video_start_time;
+    SfdTimerTimeUnit elapsed_time;
+    int start_time_value;
+    int start_time_scale;
+    int field_014C;
+    long long field_0150;
+    long long audio_start_pts;
+    SfdTimerSampleHistory sample_history;
+    SfdTimerSampleWindow sample_window;
+    int video_end_time_value;
+    int video_end_time_scale;
+    int field_0284;
+    int field_0288;
+    int current_time_value;
+    int current_time_scale;
+    int interval_time_last;
+    int interval_time_estimate;
+    int interval_time_max;
+    int interval_time_min;
+    int field_02A4;
+    int video_clock_sample;
+    int speed;
+    int field_02B0;
+    int field_02B4;
+    int field_02B8;
+    int frame_time_repeat_count;
+    float previous_frame_time;
+    int previous_frame_ready;
+    float last_frame_time;
+    volatile int field_02CC; // fzgx-allow: S2 SDK state shared with the decoder/interrupt context
+    int previous_clock_sample;
+    SfdExternalClockFn external_clock_callback;
+    int previous_external_sample;
+    int current_clock_sample;
+    int clock_sample_scale;
+    int external_clock_wrap;
+    SfdCallbackObject external_clock_object;
+    int field_02EC;
+    SfdTimerTestWork test_work;
+    unsigned char unknown_04B0[0x100];
+    SfdPtsManager video_pts;
+    unsigned char unknown_05BC[0x24];
+} fn_12_20CE8_SfdTimerState;
+
+typedef struct fn_12_20CE8_SfdTransportState {
+    int prepared;
+    int terminated;
+    void *context;
+    const SfdTransportInterface *interface;
+    int parameter_10;
+    int parameter_14;
+    int parameter_18;
+    int buffer_output3;
+    int state;
+    unsigned char unknown_0024[0x20];
+} fn_12_20CE8_SfdTransportState;
+
+typedef struct SfdSeekRequest {
+    int field_00;
+    int position;
+    int field_08;
+} SfdSeekRequest;
+
+typedef struct SfdSeekState {
+    SfdSeeWork *work;
+    SfdSeekRequest request;
+} SfdSeekState;
+
+struct fn_12_20CE8_SfdHandle {
+    unsigned char unknown_0000[0xCC0];
+    fn_12_20CE8_SfdTimerState timer_state;
+    unsigned char unknown_12A0[0x1AA0 - 0x12A0];
+    fn_12_20CE8_SfdTransportState transports[9];
+    unsigned char unknown_1D04[0x2908 - 0x1D04];
+    SfdSeekState seek_state;
+};
+
+typedef void (*MoviePrepareFn)(void *, int, int, void *);
+
+typedef void (*MovieUpdateFn)(void *, int, void *);
+
+typedef void (*MovieProcessFn)(void *, int, void *);
+
+typedef struct MovieVTable {
+    void *unused[6];
+    MoviePrepareFn prepare;
+    MovieUpdateFn update;
+    MovieProcessFn process;
+} MovieVTable;
+
+typedef struct fn_12_20F4C_MovieData {
+    MovieVTable *vtable;
+} fn_12_20F4C_MovieData;
+
+typedef struct MovieState {
+    char pad0000[4];
+    fn_12_20F4C_MovieData *movie;
+    int field8;
+    char pad000c[0x3c];
+    int elapsed;
+} MovieState;
+
+typedef struct fn_12_20F4C_MovieModule {
+    char pad0000[0x1b74];
+    MovieState *state;
+} fn_12_20F4C_MovieModule;
+
+typedef struct SJCK {
+    unsigned char *data;
+    int len;
+} SJCK;
+
+typedef void (*SJErrorCallback)(void *object, int error);
+
+struct SJInterface {
+    void *reserved[3];
+    void (*destroy)(SJ *sj);
+    const void *(*get_uuid)(SJ *sj);
+    void (*reset)(SJ *sj);
+    void (*get_chunk)(SJ *sj, int channel, int max_size, SJCK *chunk);
+    void (*unget_chunk)(SJ *sj, int channel, SJCK *chunk);
+    void (*put_chunk)(SJ *sj, int channel, SJCK *chunk);
+    int (*get_num_data)(SJ *sj, int channel);
+    int (*is_get_chunk)(SJ *sj, int channel, int size, int *available);
+    void (*entry_error_func)(SJ *sj, SJErrorCallback callback, void *object);
+};
+
+struct SJ {
+    const SJInterface *interface;
+};
+
+typedef struct fn_12_206B8_SfdAdxtWork {
+    union {
+        unsigned char padding_extent[80];
+        struct {
+            AdxtHandle *decoder;
+        } view_decoder;
+        struct {
+            unsigned char padding_stream_joint[4];
+            SJ *stream_joint;
+        } view_stream_joint;
+        struct {
+            unsigned char padding_stream_buffer_size[8];
+            int stream_buffer_size;
+        } view_stream_buffer_size;
+        struct {
+            unsigned char padding_stream_buffer_extra_size[8];
+            int stream_buffer_extra_size;
+        } view_stream_buffer_extra_size;
+        struct {
+            unsigned char padding_stream_buffer[12];
+            void *stream_buffer;
+        } view_stream_buffer;
+        struct {
+            unsigned char padding_maximum_channels[20];
+            int maximum_channels;
+        } view_maximum_channels;
+        struct {
+            unsigned char padding_decoder_work_size[24];
+            int decoder_work_size;
+        } view_decoder_work_size;
+        struct {
+            unsigned char padding_decoder_buffer_size[28];
+            int decoder_buffer_size;
+        } view_decoder_buffer_size;
+        struct {
+            unsigned char padding_decoder_buffer[32];
+            void *decoder_buffer;
+        } view_decoder_buffer;
+        struct {
+            unsigned char padding_maximum_time_value[36];
+            int maximum_time_value;
+        } view_maximum_time_value;
+        struct {
+            unsigned char padding_maximum_time_scale[40];
+            int maximum_time_scale;
+        } view_maximum_time_scale;
+        struct {
+            unsigned char padding_paused[44];
+            int paused;
+        } view_paused;
+        struct {
+            unsigned char padding_discarded_samples[48];
+            int discarded_samples;
+        } view_discarded_samples;
+        struct {
+            unsigned char padding_header_inserted[52];
+            int header_inserted;
+        } view_header_inserted;
+        struct {
+            unsigned char padding_sample_offset[56];
+            int sample_offset;
+        } view_sample_offset;
+        struct {
+            unsigned char padding_copy[60];
+            SfdAdxtCopyFn copy;
+        } view_copy;
+        struct {
+            unsigned char padding_seek_depth[64];
+            int seek_depth;
+        } view_seek_depth;
+        struct {
+            unsigned char padding_server_frequency[68];
+            int server_frequency;
+        } view_server_frequency;
+        struct {
+            unsigned char padding_copied_bytes[72];
+            int copied_bytes;
+        } view_copied_bytes;
+        struct {
+            unsigned char padding_field_4C[72];
+            int field_4C;
+        } view_field_4C;
+        struct {
+            unsigned char padding_params[8];
+            fn_12_206B8_SfdAdxtParameters params;
+        } view_params;
+    } fields;
+} fn_12_206B8_SfdAdxtWork;
+
+typedef struct fn_12_215CC_MovieModule_u1 {
+    u8 pad_0[0x1b74];
+    void *field_1b74;
+} fn_12_215CC_MovieModule_u1;
+
+typedef struct fn_12_215A4_MovieModule {
+    u8 pad_0[0x1b74];
+    void **movie;
+} fn_12_215A4_MovieModule;
+
+typedef struct fn_12_2157C_MovieModule {
+    char _pad[0x1b74];
+    void *movie;
+} fn_12_2157C_MovieModule;
+
+typedef struct MovieInner {
+    void *value;
+} MovieInner;
+
+typedef struct fn_12_214B0_Movie {
+    u8 pad_0000[0x1b74];
+    MovieInner *inner;
+} fn_12_214B0_Movie;
+extern void fn_12_24A88(u32, u32);
+void SFTIM_GetTimeOneFrmVideo(fn_12_202FC_SfdHandle *handle, int *value, int *scale);
+extern unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
+extern void ADXT_Pause(ADXTHandle *handle, s32 paused);
+extern s32 fn_8004C658(ADXTHandle *arg0);
+extern s32 fn_8004C0B4(ADXTHandle *arg0);
+extern s32 fn_8004BA40(ADXTHandle *handle, s32 samples);
+extern void fn_12_309B8(void *, int);
+extern void ADXT_Stop(ADXTHandle *handle);
+extern u32 lbl_12_bss_6990[8];
+extern u32 fn_12_2B348(void);
+extern u32 lbl_12_bss_7C64[137];
+extern void fn_8004CAC8(ADXTHandle *arg0);
+extern s32 fn_12_2E44C(MovieModule_u3 *, s32 *, s32 *);
+extern u32 lbl_12_bss_6988;
+extern s64 fn_12_335B8(void);
+extern u64 fn_12_335A4(void);
+extern void fn_12_2FE60(void *, Pair64 *, Pair64 *, Pair64 *);
+extern void fn_8004C164(ADXTHandle *handle, s32 *count, s32 *scale);
+extern u32 fn_12_2D73C(u8 *base, int index);
+extern void fn_12_33604(s32 movie_id);
+extern void fn_12_309C0(void* self, s32 value);
+extern void fn_12_30A20(u32 *dst, u32 value);
+extern void fn_12_20F4C(fn_12_20F4C_MovieModule *module, void *unused, int frames, int *result);
+extern int fn_12_206B8(fn_12_206B8_SfdHandle *handle, fn_12_206B8_SfdAdxtWork *work);
+extern void fn_8004BE90(ADXTHandle *arg0, u32 arg1);
+extern void fn_8004ED18(void *, int);
+extern ADXTHandle *fn_8004CD70(s32 arg0, void *arg1, s32 arg2);
+extern void *fn_80058498(u32, u32, u32);
+extern void fn_8004C794(ADXTHandle *handle, SJ *input);
+extern s32 fn_12_205BC(MovieModule_u3 *arg0, s32 *arg1, s32 *arg2);
+extern void fn_12_2E41C(void *, void (*)(void), int);
+extern void fn_12_2D7DC(u8 *base, int index, int value);
+extern void fn_12_215CC(fn_12_215CC_MovieModule_u1 *movie);
+extern void fn_12_215A4(fn_12_215A4_MovieModule *this);
+extern void fn_12_2157C(fn_12_2157C_MovieModule *self);
+extern void fn_12_21554(fn_12_214B0_Movie *movie);
+extern void fn_12_214B0(fn_12_214B0_Movie *movie, int value);
+extern int fn_12_23F34();
+extern void fn_12_20B90(fn_12_20B90_SfdHandle *handle, const unsigned char *data, int size, int *consumed);
+extern s32 memcmp(u32 arg0, u32 arg1, u32 arg2);
+extern u8 lbl_12_rodata_A50[20];
+extern s32 ADXT_IsHeader(u32 arg0, s32 arg1, s32 *arg2);
+extern s32 ADXT_IsEndcode(u32 arg0, u32 arg1, u32 *arg2);
+extern void fn_12_20CE8(fn_12_20CE8_SfdHandle *handle, const unsigned char *data, int size, int *consumed);
+void fn_12_2E9E4(fn_12_20CE8_SfdTimerState *state, int value, int scale);
+int fn_12_2E9F0(fn_12_20CE8_SfdTimerState *state, int sample_rate, int *using_time_unit);
+unsigned int fn_12_2EA6C(fn_12_20CE8_SfdTimerState *state, int sample_rate);
+extern s32 ADXT_InsertSilence(ADXTHandle *handle, s32 channels, s32 samples);
+extern void *fn_12_57F0(void *dst, const void *src, u32 size);
+extern void fn_800589BC(int *a, int frames, int *b, int *c);
+extern int fn_12_21D30(fn_12_2105C_MovieModule_u1 *, int);
+extern int fn_12_22390(u8 *module, int index, u32 *out);
+extern int fn_12_22008(fn_12_2105C_MovieModule_u1 *, int, int);
+extern int fn_12_21D50(fn_12_2105C_MovieModule_u1 *, int);
+extern void fn_12_21D60(fn_12_2105C_MovieModule_u1 *, int, int);
+extern int lbl_12_bss_698C;
+extern void fn_12_309B0(void *, int);
+extern void fn_12_21D40(void *base, int index, int value);
+extern int fn_12_23078(fn_12_2105C_MovieModule_u1 *, int, int);
+extern s32 fn_8004BD9C(ADXTHandle *arg0);
+extern s32 fn_8004C10C(ADXTHandle *arg0);
+extern s32 fn_8004C05C(ADXTHandle *arg0);
+extern void fn_8004BE98(ADXTHandle *arg0, s32 arg1);
+extern int fn_12_2105C();
+extern void fn_80047834(void);
+extern void ADXT_Finish(void);
+extern void fn_800411F4(void);
+extern u32 fn_8004784C(void);
+extern void fn_12_33428(u32 *dst, u32 value, u32 count);
+extern const f32 lbl_12_rodata_A68;
+extern const f32 lbl_12_rodata_A64;
+extern const f32 lbl_12_rodata_A6C;
+extern void fn_80088558();
+extern void fn_8004BBC8();
+extern s32 fn_8004BED0(ADXTHandle *arg0);
+extern void fn_8004BF0C();
+extern s16 fn_8004BF68();
+extern void ADXT_SetOutPan();
+extern u32 lbl_12_rodata_A78;
+extern s32 strncmp(const char *s1, const char *s2, size_t n);
+
 /* --- rel/movie_module/fn_12_215A4.c --- */
 
 
@@ -2413,7 +4752,7 @@ void fn_12_215A4(fn_12_215A4_MovieModule *this) {
 }
 /* fzgx:end fn_12_215A4 */
 
-/* fzgx:begin fn_12_215CC */
+/* fzgx:begin fn_12_215CC noprologue */
 /* --- rel/movie_module/fn_12_215CC.c --- */
 /* --- rel/movie_module/fn_12_215CC.c --- */
 
@@ -2423,7 +4762,7 @@ void fn_12_215CC(fn_12_215CC_MovieModule_u1 *movie) {
 }
 /* fzgx:end fn_12_215CC */
 
-/* fzgx:begin fn_12_215F4 */
+/* fzgx:begin fn_12_215F4 noprologue */
 /* --- rel/movie_module/fn_12_215F4.c --- */
 
 struct fn_12_215F4_Arg2 {
