@@ -11,10 +11,10 @@
 typedef void (*GXDrawSyncCallback)(u16 token);
 typedef void (*GXDrawDoneCallback)(void);
 
-extern GXDrawSyncCallback lbl_801A6C10;
-extern GXDrawDoneCallback lbl_801A6C14;
-extern GXBool lbl_801A6C18;
-extern OSThreadQueue lbl_801A6C1C;
+OSThreadQueue lbl_801A6C1C;
+GXBool lbl_801A6C18;
+GXDrawDoneCallback lbl_801A6C14;
+GXDrawSyncCallback lbl_801A6C10;
 
 void OSSleepThread(OSThreadQueue *queue);
 void OSWakeupThread(OSThreadQueue *queue);

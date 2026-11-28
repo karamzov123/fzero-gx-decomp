@@ -19,10 +19,10 @@ struct FSTEntry {
 
 vu32 __DIRegs[16] : FZGX_ADDR___DIRegs;
 
-extern OSBootInfo *BootInfo_801A68A0;
-extern FSTEntry *FstStart;
-extern char *FstStringStart;
-extern u32 MaxEntryNum;
+u32 MaxEntryNum;
+char *FstStringStart;
+FSTEntry *FstStart;
+OSBootInfo *BootInfo_801A68A0;
 extern u32 lbl_801A68B0;
 extern u32 __DVDLongFileNameFlag;
 extern OSThreadQueue __DVDThreadQueue;

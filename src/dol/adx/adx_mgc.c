@@ -75,8 +75,8 @@ extern u32 fn_80058D24(void);
 
 extern const char *const lbl_8009115C[];
 extern char lbl_80091160[49];
-extern ADXMThreadParams lbl_8012B918;
-extern AdxmCallbackPair lbl_8012B930;
+ADXMThreadParams lbl_8012B918 = {0};
+AdxmCallbackPair lbl_8012B930 = {0};
 extern AdxmVsyncCounter lbl_80178CB8;
 
 void fn_8004E7D4(void);

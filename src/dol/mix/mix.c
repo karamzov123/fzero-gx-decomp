@@ -1,9 +1,9 @@
 #include "types.h"
 
 
-extern s32 lbl_801A6B80;
-extern s32 lbl_801A6B84;
-extern u32 lbl_801A6B88;
+u32 lbl_801A6B88;
+s32 lbl_801A6B84;
+s32 lbl_801A6B80;
 extern u32 lbl_801A6B8C;
 
 

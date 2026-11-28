@@ -3,10 +3,10 @@
 extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL level);
 
-extern u32 lbl_801A6B70;
-extern u32 lbl_801A6B74;
-extern u32 lbl_801A6B78;
-extern u32 lbl_801A6B7C;
+u32 lbl_801A6B7C;
+u32 lbl_801A6B78;
+u32 lbl_801A6B74;
+u32 lbl_801A6B70;
 
 u32 fn_800235D4(void) {
     u32 result;

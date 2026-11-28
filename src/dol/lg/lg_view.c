@@ -10,10 +10,10 @@ typedef struct LgRenderMode {
 
 extern LgRenderMode *lbl_801A6CF4;
 extern void *lbl_801A6D00;
-extern f32 lbl_801A6CA0;
-extern f32 lbl_801A6CA4;
-extern GXColor lbl_801A6CA8;
-extern void (*lbl_801A6CAC)(void);
+void (*lbl_801A6CAC)(void);
+GXColor lbl_801A6CA8;
+f32 lbl_801A6CA4;
+f32 lbl_801A6CA0;
 
 extern void GXLoadPosMtxImm(void *, u32);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);

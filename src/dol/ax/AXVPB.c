@@ -4,9 +4,9 @@
 extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL);
 extern u32 lbl_80164D60[];
-extern u32 lbl_801A6B60;
-extern u32 lbl_801A6B64;
-extern u32 lbl_801A6B68;
+u32 lbl_801A6B68;
+u32 lbl_801A6B64;
+u32 lbl_801A6B60;
 extern void DCFlushRange(void *, u32);
 extern void DCInvalidateRange(void *, u32);
 
