@@ -19116,32 +19116,6 @@
     "unit_size": 804,
     "unit_start": 0
   },
-  "main:DSPInitCode": {
-    "address": 2148673448,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u8 DSPInitCode[128]",
-        "path": "src/dol/OSAudioSystem.c"
-      }
-    ],
-    "definition": "u8 DSPInitCode[128]",
-    "method": "typed-data",
-    "module": "main",
-    "references": [
-      "__OSInitAudioSystem"
-    ],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 128,
-    "sha256": "5b873ee91f33b0884574b814d7f46d81e283394de91b8b2ea9073ac218dee350",
-    "size": 128,
-    "source": "dol/data/DSPInitCode.c",
-    "symbol": "DSPInitCode",
-    "unit_align": 32,
-    "unit_size": 128,
-    "unit_start": 2148673448
-  },
   "main:DefaultThread": {
     "address": 2148910128,
     "align": 8,

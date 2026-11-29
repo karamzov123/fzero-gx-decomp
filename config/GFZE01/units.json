@@ -10118,18 +10118,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/DSPInitCode.c",
-    "symbols": [
-      "DSPInitCode"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/lbl_80123D00.c",
     "symbols": [
       "lbl_80123D00",

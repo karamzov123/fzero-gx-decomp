@@ -16,6 +16,7 @@ dol/os/OSArena.c:
 
 dol/__OSInitAudioSystem.c:
 	.text       start:0x8000B380 end:0x8000B614 align:4
+	.data       start:0x801227A8 end:0x80122828 align:8
 
 dol/os/OSLink.c:
 	.text       start:0x8000DD60 end:0x8000E794 align:4
@@ -1675,9 +1676,6 @@ dol/data/TRK_saved_exceptionID.c:
 
 dol/data/lbl_801220C0.c:
 	.data       start:0x801220C0 end:0x801225B0 align:8
-
-dol/data/DSPInitCode.c:
-	.data       start:0x801227A8 end:0x80122828 align:8
 
 dol/data/lbl_8012A848.c:
 	.data       start:0x8012A848 end:0x8012AA50 align:8
