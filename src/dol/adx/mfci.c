@@ -29,9 +29,8 @@ const char *const volatile lbl_80092528 = "\nMFCI/GC Ver.1.05 Build:May  9 2003 
 
 CvFsErrorCallback lbl_80190178;
 void *lbl_8019017C;
-char lbl_8019017C__fzgx_offset_4[300];
-MfCiObject lbl_8019017C__fzgx_offset_130[MFCI_MAX_HANDLES];
-int fzgx_pool_lbl_80190B70;
+static char sMfCiErrorMessage[300];
+static MfCiObject sMfCiHandles[MFCI_MAX_HANDLES];
 
 int sprintf(char *s, const char *format, ...);
 unsigned long strlen(const char *s);
@@ -47,9 +46,8 @@ static const void *fzgx_pool_layout(int x) {
     volatile u8 s; // fzgx-allow: S2 BSS primer ordering
     s = *(u8 *)&lbl_80190178;
     s = *(u8 *)&lbl_8019017C;
-    s = *(u8 *)&lbl_8019017C__fzgx_offset_4;
-    s = *(u8 *)&lbl_8019017C__fzgx_offset_130;
-    s = *(u8 *)&fzgx_pool_lbl_80190B70;
+    s = *(u8 *)&sMfCiErrorMessage;
+    s = *(u8 *)&sMfCiHandles;
     if (x == 0) return lbl_80092528;
     if (x == 1) return "E1041001:invalid entry number.(mfCiOpenEntry)";
     if (x == 2) return "E1041002:rw is illigal.(mfCiOpenEntry)";
@@ -90,8 +88,8 @@ static inline MfCiObject *mfci_alloc(void) {
     int index;
 
     for (index = 0; index < MFCI_MAX_HANDLES; index++) {
-        if (lbl_8019017C__fzgx_offset_130[index].used == 0) {
-            handle = &lbl_8019017C__fzgx_offset_130[index];
+        if (sMfCiHandles[index].used == 0) {
+            handle = &sMfCiHandles[index];
             break;
         }
     }
@@ -103,15 +101,15 @@ static inline unsigned char *mfci_get_adr_size(const char *filename, int *file_s
     unsigned long address;
 
     if (strlen(filename) != 17) {
-        sprintf(lbl_8019017C__fzgx_offset_4, "E01100308:length of '%s' is not 17 bytes.(mfci_get_adr_size)", filename);
+        sprintf(sMfCiErrorMessage, "E01100308:length of '%s' is not 17 bytes.(mfci_get_adr_size)", filename);
         if (lbl_80190178 != 0) {
-            lbl_80190178(lbl_8019017C, lbl_8019017C__fzgx_offset_4, 0);
+            lbl_80190178(lbl_8019017C, sMfCiErrorMessage, 0);
         }
     }
     if (filename[8] != '.') {
-        sprintf(lbl_8019017C__fzgx_offset_4, "E01100309:illegal file name format '%s'(mfci_get_adr_size)", filename);
+        sprintf(sMfCiErrorMessage, "E01100309:illegal file name format '%s'(mfci_get_adr_size)", filename);
         if (lbl_80190178 != 0) {
-            lbl_80190178(lbl_8019017C, lbl_8019017C__fzgx_offset_4, 0);
+            lbl_80190178(lbl_8019017C, sMfCiErrorMessage, 0);
         }
     }
 
@@ -128,9 +126,6 @@ static inline unsigned char *mfci_get_adr_size(const char *filename, int *file_s
 
 
 u32 fn_80059AB4(void);
-extern const char lbl_800925B8[];
-extern const char lbl_800925F8[];
-
 
 int fn_80059BAC(void *object) {
     const MfCiObject *handle = object;
