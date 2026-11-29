@@ -6,10 +6,9 @@
 extern s32 lbl_801A6410;
 extern u32 lbl_801A66B4;
 extern u8 lbl_1_bss_3E000[32];
-extern u32 lbl_1_bss_3E020;
-extern u8 lbl_1_bss_3E024[52];
+u32 lbl_1_bss_3E020;
+u8 lbl_1_bss_3E024[52];
 extern char lbl_1_data_1A364[4];
-extern char lbl_1_data_1A3AC[5];
 extern u8 lbl_1_data_19098[0x2F0];
 extern u8 lbl_1_data_19FC4[0x2F0];
 extern f32 lbl_1_rodata_10C0[5];
@@ -57,6 +56,11 @@ extern u8 lbl_1_bss_3E000[32];
 
 
 __declspec(section ".data") u8 lbl_1_bss_3E000[32] __attribute__((aligned(32)));
+
+u8 lbl_1_data_1A368[0x9] = "bitmap.c";
+u8 lbl_1_data_1A374[0x19] = "Error! : ctgr is wrong.\n";
+u8 lbl_1_data_1A390[0x1A] = "Error : heap_id is wrong.";
+char lbl_1_data_1A3AC[5] = "none";
 
 /* fzgx:begin fn_1_47AD4 */
 typedef struct {

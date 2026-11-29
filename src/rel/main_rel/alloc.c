@@ -13,7 +13,7 @@ extern void fn_80009AA8(u32 value, u32 count, const char *file, int line);
 extern u32 fn_1_435C(u32 value);
 extern void fn_1_426C(s16 value);
 extern u32 lbl_1_bss_F5C;
-extern u32 lbl_1_bss_F60[2];
+u32 lbl_1_bss_F60[2];
 extern s32 memcmp(Obj_1_bss_7AC20 *, u32 *, u32);
 extern u32 lbl_801A6410;
 extern Obj_1_bss_F68_Target *fn_1_45D0(u32, u32, u8 *, u32);

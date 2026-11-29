@@ -138,20 +138,20 @@ void fn_80047A50(void *);
 
 /* file-scope objects of the retail TU, in retail order */
 u32 lbl_8017B5A8[4];
-struct AdxSjePredictorFilter lbl_8017B5A8__fzgx_offset_10[ADXSJE_MAX_FILTERS];
-struct AdxSjeIirFilter lbl_8017B5A8__fzgx_offset_910[ADXSJE_MAX_FILTERS];
+struct AdxSjePredictorFilter lbl_8017B5B8[ADXSJE_MAX_FILTERS];
+struct AdxSjeIirFilter lbl_8017BEB8[ADXSJE_MAX_FILTERS];
 AdxSjeHandle lbl_8017BF78[ADXSJE_MAX_HANDLES];
 
-#define adxsje_prdflt_obj lbl_8017B5A8__fzgx_offset_10
-#define adxsje_iirflt_obj lbl_8017B5A8__fzgx_offset_910
+#define adxsje_prdflt_obj lbl_8017B5B8
+#define adxsje_iirflt_obj lbl_8017BEB8
 #define adxsje_obj lbl_8017BF78
 
 #pragma section code_type ".fzgxpool"
 static void fzgx_bss_layout(void) {
     volatile u8 s; /* fzgx-allow: S2 BSS primer ordering */
     s = *(u8 *)&lbl_8017B5A8;
-    s = *(u8 *)&lbl_8017B5A8__fzgx_offset_10;
-    s = *(u8 *)&lbl_8017B5A8__fzgx_offset_910;
+    s = *(u8 *)&lbl_8017B5B8;
+    s = *(u8 *)&lbl_8017BEB8;
     s = *(u8 *)&lbl_8017BF78;
 }
 #pragma section code_type ".text"

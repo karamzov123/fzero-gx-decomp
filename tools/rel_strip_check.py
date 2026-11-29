@@ -13,20 +13,39 @@ Names are counted, because a name can occur in many objects.
 A compiler-generated name (`@123`, a literal) changes when the compile changes, so ALLOW.txt
 cannot list it. Such a symbol can go only with an allowed symbol of the same object: the
 number of its removed copies must not be more than the number of its objects that also lost
-an allowed symbol. OUT lists the removed symbols.
+an allowed symbol. Symbols of `.fzgxpool` are not checked: no link places that section.
+OUT lists the removed symbols.
 """
+import struct
 import sys
 from collections import Counter
 
 from rel_forceactive import symbols
 
 
+def pool_sections(path):
+    # Indices of `.fzgxpool`, the layout-primer section that no link places.
+    data = open(path, "rb").read()
+    if data[:4] != b"\x7fELF":
+        return set()
+    shoff, = struct.unpack_from(">I", data, 0x20)
+    shentsize, shnum, shstrndx = struct.unpack_from(">HHH", data, 0x2E)
+    names = struct.unpack_from(">IIIII", data, shoff + shstrndx * shentsize)[4]
+    out = set()
+    for i in range(shnum):
+        at = names + struct.unpack_from(">I", data, shoff + i * shentsize)[0]
+        if data[at:data.index(b"\0", at)] == b".fzgxpool":
+            out.add(i)
+    return out
+
+
 def local_symbols(path):
-    # Local (binding 0) functions and data objects (type 2 and 1) in a real section.
+    # Local (binding 0) functions and data objects (type 2 and 1) in a section that the link places.
+    pool = pool_sections(path)
     return Counter(
         name
         for name, binding, kind, shndx in symbols(path)
-        if binding == 0 and kind in (1, 2) and 0 < shndx < 0xFF00
+        if binding == 0 and kind in (1, 2) and 0 < shndx < 0xFF00 and shndx not in pool
     )
 
 

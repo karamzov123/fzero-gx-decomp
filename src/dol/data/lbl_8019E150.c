@@ -15,47 +15,52 @@ extern u8 lbl_8019F158[168];
 extern u8 lbl_8019F200[16416];
 
 
-__declspec(section ".data") u8 lbl_8019F200[16416] __attribute__((aligned(8)));
 
-
-/* Storage extent is known; element/field types are not recovered. */
-__declspec(section ".data") u8 lbl_8019F158[168] __attribute__((aligned(8)));
 
 
 /* Storage extent is known; element/field types are not recovered. */
-__declspec(section ".data") u8 lbl_8019F14C[12] __attribute__((aligned(4)));
 
-
-__declspec(section ".data") f32 lbl_8019F130[7] __attribute__((aligned(4)));
 
 
 /* Storage extent is known; element/field types are not recovered. */
-__declspec(section ".data") u8 lbl_8019F040[240] __attribute__((aligned(8)));
+
+
+
+
 
 
 /* Storage extent is known; element/field types are not recovered. */
-__declspec(section ".data") u8 lbl_8019F024[28] __attribute__((aligned(4)));
 
-
-/* Storage extent is known; element/field types are not recovered. */
-__declspec(section ".data") u8 lbl_8019F008[28] __attribute__((aligned(4)));
 
 
 /* Storage extent is known; element/field types are not recovered. */
-__declspec(section ".data") u8 lbl_8019E308[3328] __attribute__((aligned(8)));
 
-
-/* Storage extent is known; element/field types are not recovered. */
-__declspec(section ".data") u8 lbl_8019E250[184] __attribute__((aligned(8)));
 
 
 /* Storage extent is known; element/field types are not recovered. */
+
+
+
+/* Storage extent is known; element/field types are not recovered. */
+
+
+
+/* Storage extent is known; element/field types are not recovered. */
+
+
+
+/* Storage extent is known; element/field types are not recovered. */
+
+
+
+/* Storage extent is known; element/field types are not recovered. */
+
+
+
+/* Storage extent is known; element/field types are not recovered. */
+
 __declspec(section ".data") u8 lbl_8019E210[64] __attribute__((aligned(8)));
 
-
-/* Storage extent is known; element/field types are not recovered. */
 __declspec(section ".data") u8 lbl_8019E18C[132] __attribute__((aligned(4)));
 
-
-/* Storage extent is known; element/field types are not recovered. */
 __declspec(section ".data") u8 lbl_8019E150[60] __attribute__((aligned(8)));

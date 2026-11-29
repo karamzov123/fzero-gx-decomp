@@ -32,21 +32,21 @@ struct SVMErrorCallback {
 // Hardware or OS state can change asynchronously.
 volatile int lbl_8018FEB0;
 // Hardware or OS state can change asynchronously.
-volatile int lbl_8018FEB0__fzgx_offset_4;
+volatile int lbl_8018FEB4;
 // Hardware or OS state can change asynchronously.
-volatile int lbl_8018FEB0__fzgx_offset_8;
-char lbl_8018FEB0__fzgx_offset_C[16];
-struct SVMCallback lbl_8018FEB0__fzgx_offset_1C;
-struct SVMCallback lbl_8018FEB0__fzgx_offset_24;
-int (*lbl_8018FEB0__fzgx_offset_2C)(int *value);
+volatile int lbl_8018FEB8;
+char lbl_8018FEBC[16];
+struct SVMCallback lbl_8018FECC;
+struct SVMCallback lbl_8018FED4;
+int (*lbl_8018FEDC)(int *value);
 char lbl_8018FEE0[128];
 struct SVMErrorCallback lbl_8018FF60;
 struct SVMCallback lbl_8018FF68;
 struct SVMCallback lbl_8018FF70;
 struct SVMCallback lbl_8018FF78[8];
-struct SVMServerCallback lbl_8018FF78__fzgx_offset_40[8][6];
-int lbl_8018FF78__fzgx_offset_1C0[8];
-int lbl_8018FF78__fzgx_offset_1E0[8];
+struct SVMServerCallback lbl_8018FFB8[8][6];
+int lbl_80190138[8];
+int lbl_80190158[8];
 
 const char *const lbl_80092350__fzgx_offset_30 = "\nSVM/GC Ver.1.51 Build:May  9 2003 17:10:11\n";
 extern const char lbl_80092350[];
@@ -63,20 +63,20 @@ extern char *strncpy(char *destination, const char *source, unsigned long size);
 static void fzgx_bss_layout(void) {
     volatile u8 s; // fzgx-allow: S2 BSS primer ordering
     s = *(u8 *)&lbl_8018FEB0;
-    s = *(u8 *)&lbl_8018FEB0__fzgx_offset_4;
-    s = *(u8 *)&lbl_8018FEB0__fzgx_offset_8;
-    s = *(u8 *)&lbl_8018FEB0__fzgx_offset_C;
-    s = *(u8 *)&lbl_8018FEB0__fzgx_offset_1C;
-    s = *(u8 *)&lbl_8018FEB0__fzgx_offset_24;
-    s = *(u8 *)&lbl_8018FEB0__fzgx_offset_2C;
+    s = *(u8 *)&lbl_8018FEB4;
+    s = *(u8 *)&lbl_8018FEB8;
+    s = *(u8 *)&lbl_8018FEBC;
+    s = *(u8 *)&lbl_8018FECC;
+    s = *(u8 *)&lbl_8018FED4;
+    s = *(u8 *)&lbl_8018FEDC;
     s = *(u8 *)&lbl_8018FEE0;
     s = *(u8 *)&lbl_8018FF60;
     s = *(u8 *)&lbl_8018FF68;
     s = *(u8 *)&lbl_8018FF70;
     s = *(u8 *)&lbl_8018FF78;
-    s = *(u8 *)&lbl_8018FF78__fzgx_offset_40;
-    s = *(u8 *)&lbl_8018FF78__fzgx_offset_1C0;
-    s = *(u8 *)&lbl_8018FF78__fzgx_offset_1E0;
+    s = *(u8 *)&lbl_8018FFB8;
+    s = *(u8 *)&lbl_80190138;
+    s = *(u8 *)&lbl_80190158;
     s = *(u8 *)&lbl_80092384;
     s = *(u8 *)&lbl_80092384__fzgx_offset_48;
     s = *(u8 *)&lbl_80092384__fzgx_offset_70;
@@ -93,12 +93,12 @@ static inline void svm_call_err1(const char *message) {
 
 static inline void svm_unlock(int type) {
     if (lbl_8018FF68.function != 0) {
-        lbl_8018FEB0__fzgx_offset_4 = lbl_8018FEB0__fzgx_offset_4 - 1;
-        if (lbl_8018FEB0__fzgx_offset_4 == 0) {
-            if (lbl_8018FEB0__fzgx_offset_8 != type) {
-                SVM_CallErr(lbl_80092384, lbl_8018FEB0__fzgx_offset_8, type);
+        lbl_8018FEB4 = lbl_8018FEB4 - 1;
+        if (lbl_8018FEB4 == 0) {
+            if (lbl_8018FEB8 != type) {
+                SVM_CallErr(lbl_80092384, lbl_8018FEB8, type);
             }
-            lbl_8018FEB0__fzgx_offset_8 = 0;
+            lbl_8018FEB8 = 0;
         }
         lbl_8018FF68.function(lbl_8018FF68.object);
     }
@@ -107,10 +107,10 @@ static inline void svm_unlock(int type) {
 static inline void svm_lock(int type) {
     if (lbl_8018FF70.function != 0) {
         lbl_8018FF70.function(lbl_8018FF70.object);
-        if (lbl_8018FEB0__fzgx_offset_4 == 0) {
-            lbl_8018FEB0__fzgx_offset_8 = type;
+        if (lbl_8018FEB4 == 0) {
+            lbl_8018FEB8 = type;
         }
-        lbl_8018FEB0__fzgx_offset_4 = lbl_8018FEB0__fzgx_offset_4 + 1;
+        lbl_8018FEB4 = lbl_8018FEB4 + 1;
     }
 }
 
@@ -121,16 +121,16 @@ static inline int svm_exec_svr(int server_type) {
     int result;
 
     result = 0;
-    callback = lbl_8018FF78__fzgx_offset_40[server_type];
+    callback = lbl_8018FFB8[server_type];
     for (index = 0; index < 6; index++) {
         if (callback->function != 0) {
-            lbl_8018FF78__fzgx_offset_1C0[server_type] = 1;
+            lbl_80190138[server_type] = 1;
             result |= callback->function(callback->object);
-            lbl_8018FF78__fzgx_offset_1C0[server_type] = 0;
+            lbl_80190138[server_type] = 0;
         }
         callback++;
     }
-    lbl_8018FF78__fzgx_offset_1E0[server_type]++;
+    lbl_80190158[server_type]++;
     return result;
 }
 
@@ -138,8 +138,8 @@ static inline int svm_exec_svr(int server_type) {
 unsigned int fn_80058A40(int *value) {
     unsigned int result;
     int previous;
-    if (lbl_8018FEB0__fzgx_offset_2C != 0) {
-        result = lbl_8018FEB0__fzgx_offset_2C(value);
+    if (lbl_8018FEDC != 0) {
+        result = lbl_8018FEDC(value);
     } else {
         svm_lock(1);
         previous = *value;
@@ -156,14 +156,14 @@ static inline void svm_clear(void) {
     int index;
     int *counter;
 
-    memset(lbl_8018FF78__fzgx_offset_1C0, 0, sizeof(lbl_8018FF78__fzgx_offset_1C0));
+    memset(lbl_80190138, 0, sizeof(lbl_80190138));
     memset(&lbl_8018FF70, 0, sizeof(lbl_8018FF70));
     memset(&lbl_8018FF68, 0, sizeof(lbl_8018FF68));
-    counter = lbl_8018FF78__fzgx_offset_1E0;
+    counter = lbl_80190158;
     for (index = 0; index < 6; index++) {
         *counter++ = 0;
     }
-    lbl_8018FEB0__fzgx_offset_2C = 0;
+    lbl_8018FEDC = 0;
 }
 
 void fn_80058B54(void) {
@@ -254,7 +254,7 @@ void fn_8005912C(int server_type, int id, SVMServerFunction function, void *obje
         svm_call_err1("1071202:SVM_SetCbSvrId:illegal svtype");
     }
     svm_lock(1);
-    callback = &lbl_8018FF78__fzgx_offset_40[server_type][id];
+    callback = &lbl_8018FFB8[server_type][id];
     if (callback->function != 0) {
         svm_call_err1("2100801:SVM_SetCbSvrId:over write callback function.");
     }
@@ -271,8 +271,8 @@ void fn_800592E0(int server_type, int id) {
         svm_call_err1(lbl_800924A4);
     }
     svm_lock(1);
-    lbl_8018FF78__fzgx_offset_40[server_type][id].function = 0;
-    lbl_8018FF78__fzgx_offset_40[server_type][id].object = 0;
+    lbl_8018FFB8[server_type][id].function = 0;
+    lbl_8018FFB8[server_type][id].object = 0;
     svm_unlock(1);
 }
 
@@ -284,7 +284,7 @@ int fn_80059428(int server_type, SVMServerFunction function, void *object) {
     struct SVMServerCallback *callback;
 
     svm_lock(1);
-    callback = lbl_8018FF78__fzgx_offset_40[server_type];
+    callback = lbl_8018FFB8[server_type];
     for (id = 0; id < 6; callback++, id++) {
         if (callback->function == 0) {
             callback->function = function;

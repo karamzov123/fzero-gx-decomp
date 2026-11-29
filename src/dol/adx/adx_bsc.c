@@ -73,11 +73,11 @@ typedef struct AdxBasicDecoderExt {
 } AdxBasicDecoderExt;
 
 s32 lbl_8017A288;
-void *lbl_8017A288__fzgx_offset_4;
-void *lbl_8017A288__fzgx_offset_8;
-s16 lbl_8017A288__fzgx_offset_C;
-s16 lbl_8017A288__fzgx_offset_E;
-s16 lbl_8017A288__fzgx_offset_10;
+void *lbl_8017A28C;
+void *lbl_8017A290;
+s16 lbl_8017A294;
+s16 lbl_8017A296;
+s16 lbl_8017A298;
 
 const char lbl_800900A0[] = "\nSKG/GC Ver.0.63 Build:May  9 2003 17:11:05\n";
 const s16 lbl_800900A0__fzgx_offset_30[1024] = {
@@ -265,11 +265,11 @@ extern s32 fn_8004683C(s8 *input, s32 length, s32 *ainf_length, u8 *ainf, s16 *v
 static void fzgx_bss_layout(void) {
     volatile u8 s; // fzgx-allow: S2 BSS primer ordering
     s = *(u8 *)&lbl_8017A288;
-    s = *(u8 *)&lbl_8017A288__fzgx_offset_4;
-    s = *(u8 *)&lbl_8017A288__fzgx_offset_8;
-    s = *(u8 *)&lbl_8017A288__fzgx_offset_C;
-    s = *(u8 *)&lbl_8017A288__fzgx_offset_E;
-    s = *(u8 *)&lbl_8017A288__fzgx_offset_10;
+    s = *(u8 *)&lbl_8017A28C;
+    s = *(u8 *)&lbl_8017A290;
+    s = *(u8 *)&lbl_8017A294;
+    s = *(u8 *)&lbl_8017A296;
+    s = *(u8 *)&lbl_8017A298;
     s = *(u8 *)lbl_8017A29C;
     s = *lbl_800900A0;
     s = *(u8 *)lbl_800900A0__fzgx_offset_30;
@@ -657,9 +657,9 @@ static inline s32 adxb_get_key(AdxBasicDecoderExt *decoder, u8 version, u8 revis
     } else if (revision >= 8) {
         if (decoder->default_key[0] == 0 && decoder->default_key[1] == 0 &&
             decoder->default_key[2] == 0) {
-            decoder->default_key[0] = lbl_8017A288__fzgx_offset_C;
-            decoder->default_key[1] = lbl_8017A288__fzgx_offset_E;
-            decoder->default_key[2] = lbl_8017A288__fzgx_offset_10;
+            decoder->default_key[0] = lbl_8017A294;
+            decoder->default_key[1] = lbl_8017A296;
+            decoder->default_key[2] = lbl_8017A298;
         }
         *state = decoder->default_key[0];
         *multiplier = decoder->default_key[1];

@@ -55,19 +55,19 @@ void fn_12_4CEC(void *arg0, void *arg1) {
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 double lbl_12_bss_798[8][8];
-double lbl_12_bss_798__fzgx_offset_200[8][8];
-const char *lbl_12_bss_798__fzgx_offset_400;
+double lbl_12_bss_998[8][8];
+const char *lbl_12_bss_B98;
 
 #define dctac_i_const lbl_12_bss_798
-#define dctac_f_const lbl_12_bss_798__fzgx_offset_200
-#define dctac_version_dummy lbl_12_bss_798__fzgx_offset_400
+#define dctac_f_const lbl_12_bss_998
+#define dctac_version_dummy lbl_12_bss_B98
 
 #pragma section code_type ".fzgxpool"
 static void fzgx_bss_layout(void) {
     volatile u8 s; /* fzgx-allow: S2 BSS primer ordering */
     s = *(u8 *)&lbl_12_bss_798;
-    s = *(u8 *)&lbl_12_bss_798__fzgx_offset_200;
-    s = *(u8 *)&lbl_12_bss_798__fzgx_offset_400;
+    s = *(u8 *)&lbl_12_bss_998;
+    s = *(u8 *)&lbl_12_bss_B98;
 }
 #pragma section code_type ".text"
 

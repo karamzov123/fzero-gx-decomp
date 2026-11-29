@@ -61,7 +61,7 @@ typedef struct AvDispProj {
 } AvDispProj;
 
 AvDispState lbl_8019E250;
-AvDispEntry8 lbl_8019E250__fzgx_offset_38[16];
+AvDispEntry8 lbl_8019E288[16];
 u8 lbl_8019E308[0xD00];
 
 extern AvDispGXData *gx;
@@ -162,7 +162,7 @@ void fn_80071D30(void) {
     lbl_8019E250.flags[1] = 0;
     lbl_8019E250.flags[2] = 0;
     lbl_8019E250.flags[3] = 0;
-    e = lbl_8019E250__fzgx_offset_38;
+    e = lbl_8019E288;
     lbl_801A6D2C = e;
     for (i = 2; i != 0; i--, e += 8) {
         e[0].v[0] = -1;

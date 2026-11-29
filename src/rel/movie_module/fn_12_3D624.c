@@ -4,11 +4,11 @@ extern u32 lbl_12_data_E98[];
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 f32 lbl_12_bss_1CC80[256];
-f32 lbl_12_bss_1CC80__fzgx_offset_400[256];
-f32 lbl_12_bss_1CC80__fzgx_offset_800[256];
-f32 lbl_12_bss_1CC80__fzgx_offset_C00[256];
-f32 lbl_12_bss_1CC80__fzgx_offset_1000[256];
-u32 lbl_12_bss_1CC80__fzgx_offset_1400;
+f32 lbl_12_bss_1D080[256];
+f32 lbl_12_bss_1D480[256];
+f32 lbl_12_bss_1D880[256];
+f32 lbl_12_bss_1DC80[256];
+u32 lbl_12_bss_1E080;
 
 const char fzgx_pool_head[0x34] = "\nCRI CFT/GC Ver.1.29 Build:May  9 2003 15:17:25\n";
 
@@ -33,11 +33,11 @@ __declspec(section ".fzgxpool") void fzgx_pool_primer(volatile f32 *p, s32 n) { 
 static void fzgx_bss_layout(void) {
     volatile u8 s; /* fzgx-allow: S2 BSS primer ordering */
     s = *(u8 *)&lbl_12_bss_1CC80;
-    s = *(u8 *)&lbl_12_bss_1CC80__fzgx_offset_400;
-    s = *(u8 *)&lbl_12_bss_1CC80__fzgx_offset_800;
-    s = *(u8 *)&lbl_12_bss_1CC80__fzgx_offset_C00;
-    s = *(u8 *)&lbl_12_bss_1CC80__fzgx_offset_1000;
-    s = *(u8 *)&lbl_12_bss_1CC80__fzgx_offset_1400;
+    s = *(u8 *)&lbl_12_bss_1D080;
+    s = *(u8 *)&lbl_12_bss_1D480;
+    s = *(u8 *)&lbl_12_bss_1D880;
+    s = *(u8 *)&lbl_12_bss_1DC80;
+    s = *(u8 *)&lbl_12_bss_1E080;
 }
 #pragma section code_type ".text"
 
@@ -53,9 +53,9 @@ void fn_12_3D624(void) {
     f32 *p0;
     f32 *p1;
 
-    lbl_12_bss_1CC80__fzgx_offset_1400 = lbl_12_data_E98[0];
-    for (i = 0, p4 = lbl_12_bss_1CC80__fzgx_offset_1000, p3 = lbl_12_bss_1CC80__fzgx_offset_C00,
-        p2 = lbl_12_bss_1CC80__fzgx_offset_800, p0 = lbl_12_bss_1CC80, p1 = lbl_12_bss_1CC80__fzgx_offset_400;
+    lbl_12_bss_1E080 = lbl_12_data_E98[0];
+    for (i = 0, p4 = lbl_12_bss_1DC80, p3 = lbl_12_bss_1D880,
+        p2 = lbl_12_bss_1D480, p0 = lbl_12_bss_1CC80, p1 = lbl_12_bss_1D080;
          i < 256; i++, p4++, p3++, p2++, p0++, p1++) {
         y = 1.164f * (f32)(i - 16);
         *p4 = y;

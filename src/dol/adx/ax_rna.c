@@ -357,10 +357,10 @@ void AXRNA_ExecHndl(AXRNAHandle *handle);
 u32 axrna_init_cnt;
 u8 *lbl_80190C7C;
 int lbl_80190C80;
-int lbl_80190C80__fzgx_offset_4;
+int lbl_80190C84;
 int axrna_update_pos;
 int axrna_update_hist[32];
-u8 lbl_80190C8C__fzgx_offset_80[0x103E];
+u8 lbl_80190D0C[0x103E];
 AXRNAHandle axrna_obj[16];
 
 #pragma section code_type ".fzgxpool"
@@ -369,10 +369,10 @@ static void fzgx_bss_layout(void) {
     s = *(u8 *)&axrna_init_cnt;
     s = *(u8 *)&lbl_80190C7C;
     s = *(u8 *)&lbl_80190C80;
-    s = *(u8 *)&lbl_80190C80__fzgx_offset_4;
+    s = *(u8 *)&lbl_80190C84;
     s = *(u8 *)&axrna_update_pos;
     s = *(u8 *)&axrna_update_hist;
-    s = *(u8 *)&lbl_80190C8C__fzgx_offset_80;
+    s = *(u8 *)&lbl_80190D0C;
     s = *(u8 *)&axrna_obj;
 }
 #pragma section code_type ".text"
@@ -1356,7 +1356,7 @@ void AXRNA_Init(void) {
     if (axrna_init_cnt == 0) {
         fn_8005C120();
         memset(axrna_obj, 0, sizeof(axrna_obj));
-        lbl_80190C7C = (u8 *)(((unsigned long)lbl_80190C8C__fzgx_offset_80 + 31) & ~31UL);
+        lbl_80190C7C = (u8 *)(((unsigned long)lbl_80190D0C + 31) & ~31UL);
     }
     axrna_init_cnt++;
 }

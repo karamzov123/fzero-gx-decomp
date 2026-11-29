@@ -311,6 +311,10 @@ def apply(obj: Path, mapping: Dict[str, str]) -> Dict[str, object]:
     # dropping the section would also lose owned bytes. Reject before rewriting.
     rodata = elf.section('.rodata')
     owns_rodata = rodata is not None and '.rodata' in owned_sections
+    # Bindings into other sections leave a .rodata that the unit's split owns alone.
+    rodata_bound = rodata is not None and bool(
+        {'.rodata', '...rodata.0'} & set(mapping) or
+        {s['name'] for s in elf.symbols() if s['shndx'] == rodata['index']} & set(mapping))
     if rodata is not None and owns_rodata:
         private = sorted({s['name'] for s in elf.symbols()
                           if s['shndx'] == rodata['index'] and s['name'] in mapping})
@@ -342,7 +346,8 @@ def apply(obj: Path, mapping: Dict[str, str]) -> Dict[str, object]:
         if len(left) == len(pending):
             break
         pending = left
-    emptied = not pending
+    # a referenced .rodata that no binding reaches into is the unit's own
+    emptied = not [name for name in pending if name != '.rodata' or rodata_bound]
     obj.write_bytes(bytes(elf.data))
     return {"retargeted": done + renamed, "skipped": skipped + missing, "rodata_emptied": emptied}
 

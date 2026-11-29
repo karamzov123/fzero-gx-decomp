@@ -26,6 +26,9 @@ Run from the repository root; dry-run first.
 | `tu_data.py CAND UNIT SECTION LO` | a candidate's data section against retail, relocated words masked, before `tu_own_data.py` |
 | `tu_define.py UNIT SECTION LO HI [--literals] [--apply]` | define a TU's extern data in the TU (or spell its literal pool) and hand the range to `tu_own_data.py` |
 | `data_strings.py MODULE [--apply]` | merge contiguous REL `.data` import units and restore their string literals |
+| `adopt_pool.py [--apply]` | one-unit TUs keep the private pool/strings/.bss that equal retail; import units and bindings go |
+| `rel_define.py MODULE TU SECTION LO HI [--apply]` | define a one-unit REL TU's extern data in the TU |
+| `sync_symbols.py [--apply] UNIT:SECTION...` | symbol table extents and names follow the objects a TU defines |
 | `data_split.py dol/data/U.c SYM... [--apply]` | splits a data-import unit at object boundaries (a unit is aligned to its most aligned object, so a trimmed unit can need splitting first) |
 | `rename_regions.py MAP.json` | after `fzgx rename --map`: restores units.json order and versions and renames in the region symbol files and TU maps |
 | `tu_cut.py SRC OUT FN...` | cuts a source down to some function definitions (declarations and static inlines kept), to split a unit that crosses TUs |

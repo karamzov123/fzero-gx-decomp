@@ -9,16 +9,11 @@ extern u8 lbl_8015CE60[32];
 
 
 /* Storage extent is known; element/field types are not recovered. */
-__declspec(section ".data") u8 lbl_8015CE60[32] __attribute__((aligned(8)));
+
 
 
 /* Storage extent is known; element/field types are not recovered. */
-__declspec(section ".data") u8 BB2[32] __attribute__((aligned(8)));
-
-
 
 __declspec(section ".data") DVDLowBuffer __DVDLowCurr __attribute__((aligned(4)));
-
-
 
 __declspec(section ".data") DVDLowBuffer __DVDLowPrev __attribute__((aligned(8)));

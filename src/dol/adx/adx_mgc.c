@@ -91,53 +91,53 @@ void fn_8004EB00(void);
 void (*lbl_8017E980)(void);
 int lbl_8017E984;
 /* Shared with the ADX server threads, which run asynchronously. */
-volatile int lbl_8017E984__fzgx_offset_4;
-int lbl_8017E984__fzgx_offset_8;
-int lbl_8017E984__fzgx_offset_C;
-int lbl_8017E984__fzgx_offset_10;
-int lbl_8017E984__fzgx_offset_14;
-int lbl_8017E984__fzgx_offset_18;
-int lbl_8017E984__fzgx_offset_1C;
-ADXMThread *lbl_8017E984__fzgx_offset_20;
-ADXMThread lbl_8017E984__fzgx_offset_24;
-ADXMThread lbl_8017E984__fzgx_offset_33C;
-ADXMThread lbl_8017E984__fzgx_offset_654;
-ADXMThread lbl_8017E984__fzgx_offset_96C;
-int lbl_8017E984__fzgx_offset_C84;
-int lbl_8017E984__fzgx_offset_C88;
+volatile int lbl_8017E988;
+int lbl_8017E98C;
+int lbl_8017E990;
+int lbl_8017E994;
+int lbl_8017E998;
+int lbl_8017E99C;
+int lbl_8017E9A0;
+ADXMThread *lbl_8017E9A4;
+ADXMThread lbl_8017E9A8;
+ADXMThread lbl_8017ECC0;
+ADXMThread lbl_8017EFD8;
+ADXMThread lbl_8017F2F0;
+int lbl_8017F608;
+int lbl_8017F60C;
 /* Shared with the ADX server threads, which run asynchronously. */
-volatile int lbl_8017E984__fzgx_offset_C8C; /* shared with async ADX server threads */
-volatile int lbl_8017E984__fzgx_offset_C90; /* shared with async ADX server threads */
-volatile int lbl_8017E984__fzgx_offset_C94; /* shared with async ADX server threads */
-volatile int lbl_8017E984__fzgx_offset_C98; /* shared with async ADX server threads */
-volatile int lbl_8017E984__fzgx_offset_C9C; /* shared with async ADX server threads */
-volatile int lbl_8017E984__fzgx_offset_CA0; /* shared with async ADX server threads */
-volatile int lbl_8017E984__fzgx_offset_CA4; /* shared with async ADX server threads */
-volatile int lbl_8017E984__fzgx_offset_CA8; /* shared with async ADX server threads */
-unsigned char lbl_8017E984__fzgx_offset_CAC[0x2000];
-unsigned char lbl_8017E984__fzgx_offset_2CAC[0x2000];
-unsigned char lbl_8017E984__fzgx_offset_4CAC[0x2000];
-unsigned char lbl_8017E984__fzgx_offset_6CAC[0x1000];
+volatile int lbl_8017F610; /* shared with async ADX server threads */
+volatile int lbl_8017F614; /* shared with async ADX server threads */
+volatile int lbl_8017F618; /* shared with async ADX server threads */
+volatile int lbl_8017F61C; /* shared with async ADX server threads */
+volatile int lbl_8017F620; /* shared with async ADX server threads */
+volatile int lbl_8017F624; /* shared with async ADX server threads */
+volatile int lbl_8017F628; /* shared with async ADX server threads */
+volatile int lbl_8017F62C; /* shared with async ADX server threads */
+unsigned char lbl_8017F630[0x2000];
+unsigned char lbl_80181630[0x2000];
+unsigned char lbl_80183630[0x2000];
+unsigned char lbl_80185630[0x1000];
 
 #define adxm_init_level lbl_8017E984
-#define adxm_main_thread lbl_8017E984__fzgx_offset_20
-#define adxm_mwidle_thread lbl_8017E984__fzgx_offset_24
-#define adxm_vsync_thread lbl_8017E984__fzgx_offset_33C
-#define adxm_fs_thread lbl_8017E984__fzgx_offset_654
-#define adxm_safe_thread lbl_8017E984__fzgx_offset_96C
-#define adxm_set_prio lbl_8017E984__fzgx_offset_C88
-#define adxm_fs_end lbl_8017E984__fzgx_offset_C8C
-#define adxm_fs_act lbl_8017E984__fzgx_offset_C90
-#define adxm_vsync_end lbl_8017E984__fzgx_offset_C94
-#define adxm_vsync_act lbl_8017E984__fzgx_offset_C98
-#define adxm_mwidle_end lbl_8017E984__fzgx_offset_C9C
-#define adxm_mwidle_act lbl_8017E984__fzgx_offset_CA0
-#define adxm_safe_end lbl_8017E984__fzgx_offset_CA4
-#define adxm_safe_act lbl_8017E984__fzgx_offset_CA8
-#define adxm_stack_mwidle lbl_8017E984__fzgx_offset_CAC
-#define adxm_stack_fs lbl_8017E984__fzgx_offset_2CAC
-#define adxm_stack_vsync lbl_8017E984__fzgx_offset_4CAC
-#define adxm_stack_safe lbl_8017E984__fzgx_offset_6CAC
+#define adxm_main_thread lbl_8017E9A4
+#define adxm_mwidle_thread lbl_8017E9A8
+#define adxm_vsync_thread lbl_8017ECC0
+#define adxm_fs_thread lbl_8017EFD8
+#define adxm_safe_thread lbl_8017F2F0
+#define adxm_set_prio lbl_8017F60C
+#define adxm_fs_end lbl_8017F610
+#define adxm_fs_act lbl_8017F614
+#define adxm_vsync_end lbl_8017F618
+#define adxm_vsync_act lbl_8017F61C
+#define adxm_mwidle_end lbl_8017F620
+#define adxm_mwidle_act lbl_8017F624
+#define adxm_safe_end lbl_8017F628
+#define adxm_safe_act lbl_8017F62C
+#define adxm_stack_mwidle lbl_8017F630
+#define adxm_stack_fs lbl_80181630
+#define adxm_stack_vsync lbl_80183630
+#define adxm_stack_safe lbl_80185630
 #define adxm_save_tprm lbl_8012B918
 
 #pragma section code_type ".fzgxpool"
@@ -145,32 +145,32 @@ static void fzgx_bss_layout(void) {
     volatile u8 s; /* fzgx-allow: S2 BSS primer ordering */
     s = *(u8 *)&lbl_8017E980;
     s = *(u8 *)&lbl_8017E984;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_4;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_8;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_C;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_10;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_14;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_18;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_1C;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_20;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_24;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_33C;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_654;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_96C;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_C84;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_C88;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_C8C;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_C90;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_C94;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_C98;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_C9C;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_CA0;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_CA4;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_CA8;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_CAC;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_2CAC;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_4CAC;
-    s = *(u8 *)&lbl_8017E984__fzgx_offset_6CAC;
+    s = *(u8 *)&lbl_8017E988;
+    s = *(u8 *)&lbl_8017E98C;
+    s = *(u8 *)&lbl_8017E990;
+    s = *(u8 *)&lbl_8017E994;
+    s = *(u8 *)&lbl_8017E998;
+    s = *(u8 *)&lbl_8017E99C;
+    s = *(u8 *)&lbl_8017E9A0;
+    s = *(u8 *)&lbl_8017E9A4;
+    s = *(u8 *)&lbl_8017E9A8;
+    s = *(u8 *)&lbl_8017ECC0;
+    s = *(u8 *)&lbl_8017EFD8;
+    s = *(u8 *)&lbl_8017F2F0;
+    s = *(u8 *)&lbl_8017F608;
+    s = *(u8 *)&lbl_8017F60C;
+    s = *(u8 *)&lbl_8017F610;
+    s = *(u8 *)&lbl_8017F614;
+    s = *(u8 *)&lbl_8017F618;
+    s = *(u8 *)&lbl_8017F61C;
+    s = *(u8 *)&lbl_8017F620;
+    s = *(u8 *)&lbl_8017F624;
+    s = *(u8 *)&lbl_8017F628;
+    s = *(u8 *)&lbl_8017F62C;
+    s = *(u8 *)&lbl_8017F630;
+    s = *(u8 *)&lbl_80181630;
+    s = *(u8 *)&lbl_80183630;
+    s = *(u8 *)&lbl_80185630;
 }
 #pragma section code_type ".text"
 
@@ -259,10 +259,10 @@ void fn_8004E7B4(void) {
 
 void fn_8004E7D4(void) {
     while (adxm_mwidle_act == 1) {
-        lbl_8017E984__fzgx_offset_18 += 1;
-        if (fn_80058C94() == 0 || lbl_8017E984__fzgx_offset_8 == 1) {
-            if (lbl_8017E984__fzgx_offset_8 == 1) {
-                lbl_8017E984__fzgx_offset_8 = 0;
+        lbl_8017E99C += 1;
+        if (fn_80058C94() == 0 || lbl_8017E98C == 1) {
+            if (lbl_8017E98C == 1) {
+                lbl_8017E98C = 0;
                 OSSetThreadPriority((OSThread *)&adxm_mwidle_thread, adxm_save_tprm.mwidle_priority);
             }
             if (lbl_8012B930.callback_0 != 0) {
@@ -288,7 +288,7 @@ void fn_8004E8A0(void) {
 void fn_8004E8F8(void) {
     while (adxm_vsync_act == 1) {
         VIWaitForRetrace();
-        lbl_8017E984__fzgx_offset_10 += 1;
+        lbl_8017E994 += 1;
         lbl_80178CB8.unk_0 += 1;
         fn_80058E44();
         if (adxm_mwidle_end == 0) {
@@ -315,14 +315,14 @@ void fn_8004E9D8(void) {
     s32 limit;
 
     if (adxm_mwidle_end != 1) {
-        lbl_8017E984__fzgx_offset_8 = 1;
+        lbl_8017E98C = 1;
         OSSetThreadPriority((OSThread *)&adxm_mwidle_thread, adxm_save_tprm.lock_priority);
 
         i = 0;
         limit = (s32)0x0bebc200;
         while (i < limit) {
             OSResumeThread((OSThread *)&adxm_mwidle_thread);
-            if (lbl_8017E984__fzgx_offset_8 == 0) {
+            if (lbl_8017E98C == 0) {
                 break;
             }
             i += 1;
@@ -337,11 +337,11 @@ void fn_8004E9D8(void) {
 void fn_8004EA94(void) {
     OSThread *value;
 
-    lbl_8017E984__fzgx_offset_4--;
-    if (lbl_8017E984__fzgx_offset_4 == 0) {
+    lbl_8017E988--;
+    if (lbl_8017E988 == 0) {
         value = (OSThread *)fn_800102AC();
         OSSuspendThread((OSThread *)&adxm_safe_thread);
-        OSSetThreadPriority(value, lbl_8017E984__fzgx_offset_C84);
+        OSSetThreadPriority(value, lbl_8017F608);
     }
 }
 
@@ -350,20 +350,20 @@ void fn_8004EB00(void) {
     OSThread *value;
     u32 result;
 
-    if (lbl_8017E984__fzgx_offset_4 == 0) {
+    if (lbl_8017E988 == 0) {
         interrupts = OSDisableInterrupts();
         OSDisableScheduler();
         adxm_set_prio = 1;
         value = (OSThread *)fn_800102AC();
         result = fn_80011358();
         OSSetThreadPriority(value, adxm_save_tprm.lock_priority);
-        lbl_8017E984__fzgx_offset_C84 = result;
+        lbl_8017F608 = result;
         adxm_set_prio = 0;
         OSEnableScheduler();
         OSRestoreInterrupts(interrupts);
         OSResumeThread((OSThread *)&adxm_safe_thread);
     }
-    lbl_8017E984__fzgx_offset_4++;
+    lbl_8017E988++;
 }
 
 void fn_8004EBB4(void) {

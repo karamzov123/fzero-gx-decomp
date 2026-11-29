@@ -145,6 +145,7 @@ dol/fn_80046718.c:
 
 dol/adx/adx_dcd.c:
 	.text       start:0x80046768 end:0x80046F88 align:4
+	.rodata     start:0x80090968 end:0x80090970 align:8
 
 dol/adx/adx_rnaa.c:
 	.text       start:0x8004ED3C end:0x8004EFA8 align:4
@@ -287,8 +288,10 @@ dol/av/game_main.c:
 
 dol/perf/perf.c:
 	.text       start:0x8003D4E0 end:0x8003E9EC align:4
+	.data       start:0x8012B590 end:0x8012B5F8 align:8
 	.bss        start:0x80178BF0 end:0x80178C18 align:4
 	.sbss       start:0x801A6C30 end:0x801A6C60 align:4
+	.sdata2     start:0x801A71C0 end:0x801A71C8 align:8
 
 dol/adx/adx_tsvr.c:
 	.text       start:0x8004D220 end:0x8004E098 align:4
@@ -364,6 +367,7 @@ dol/adx/lsc.c:
 dol/av/avdisp_head.c:
 	.text       start:0x80071C04 end:0x800724CC align:4
 	.data       start:0x8015AC68 end:0x8015AD10 align:8
+	.bss        start:0x8019E250 end:0x8019F008 align:8
 	.sbss       start:0x801A6D28 end:0x801A6D30 align:4
 
 dol/__destroy_global_chain.c:
@@ -429,6 +433,7 @@ dol/av/mmu.c:
 
 dol/OS.c:
 	.text       start:0x8000A0FC end:0x8000ABE8 align:4
+	.data       start:0x801225B0 end:0x801227A8 align:8
 	.bss        start:0x8015BF00 end:0x8015BF50 align:4
 	.sdata      start:0x801A6418 end:0x801A6428 align:8
 	.sbss       start:0x801A6748 end:0x801A6788 align:4
@@ -524,6 +529,7 @@ dol/__OSUnlockAllMutex.c:
 
 dol/runtime/string.c:
 	.text       start:0x80083970 end:0x80083E84 align:4
+	.rodata     start:0x80095010 end:0x80095030 align:8
 
 dol/OSError.c:
 	.text       start:0x8000C41C end:0x8000CAC8 align:4
@@ -607,6 +613,7 @@ dol/db/db.c:
 dol/dvd/dvd.c:
 	.text       start:0x8001776C end:0x80019E64 align:4
 	.data       start:0x80123FD8 end:0x80124110 align:8
+	.bss        start:0x8015CE40 end:0x8015CEB0 align:8
 	.sbss       start:0x801A68C0 end:0x801A6908 align:4
 
 dol/dsp/dsp_task.c:
@@ -622,6 +629,7 @@ dol/ClampStick.c:
 
 dol/pad/Pad.c:
 	.text       start:0x8001C304 end:0x8001DF44
+	.bss        start:0x8015D0B0 end:0x8015D100 align:8
 	.sbss       start:0x801A6978 end:0x801A6998 align:4
 
 dol/ai/ai.c:
@@ -1019,6 +1027,7 @@ dol/fn_80087E80.c:
 
 dol/axfx/reverb_std.c:
 	.text       start:0x800244C8 end:0x80024E6C align:4
+	.sdata2     start:0x801A6FC0 end:0x801A6FE8 align:8
 
 dol/fn_8003D42C.c:
 	.text       start:0x8003D42C end:0x8003D4C0 align:4
@@ -1087,6 +1096,7 @@ dol/sasnd/sasnd_fx.c:
 
 dol/fn_80086008.c:
 	.text       start:0x80086008 end:0x800868BC align:4
+	.rodata     start:0x800953D8 end:0x80095408 align:8
 	.sdata2     start:0x801A7648 end:0x801A7758 align:8
 
 dol/ahx/ahx_decode.c:
@@ -1142,9 +1152,6 @@ dol/data/lbl_80090958.c:
 
 dol/data/lbl_80090960.c:
 	.rodata     start:0x80090960 end:0x80090968 align:8
-
-dol/data/lbl_80090968.c:
-	.rodata     start:0x80090968 end:0x80090970 align:8
 
 dol/data/lbl_80090970.c:
 	.rodata     start:0x80090970 end:0x80090980 align:16
@@ -1213,13 +1220,16 @@ dol/data/lbl_80095910.c:
 	.rodata     start:0x80095910 end:0x80095A78 align:16
 
 dol/data/__DVDLowPrev.c:
-	.bss        start:0x8015CE28 end:0x8015CE80 align:8
+	.bss        start:0x8015CE28 end:0x8015CE40 align:8
 
-dol/data/lbl_8015CF68.c:
-	.bss        start:0x8015D0B0 end:0x80177BA0 align:8
+dol/data/lbl_8015D100.c:
+	.bss        start:0x8015D100 end:0x80177BA0 align:8
 
 dol/data/lbl_8019E150.c:
-	.bss        start:0x8019E150 end:0x801A3220 align:8
+	.bss        start:0x8019E150 end:0x8019E250 align:8
+
+dol/data/lbl_8019F008.c:
+	.bss        start:0x8019F008 end:0x801A3220 align:8
 
 dol/data/gTRKCPUState.c:
 	.bss        start:0x801A5160 end:0x801A5590 align:8
@@ -1244,12 +1254,6 @@ dol/data/lbl_80121FB0.c:
 
 dol/data/lbl_80121FC8.c:
 	.data       start:0x80121FC8 end:0x80122030 align:8
-
-dol/data/lbl_8012B590.c:
-	.data       start:0x8012B590 end:0x8012B5D0 align:16
-
-dol/data/lbl_8012B5D0.c:
-	.data       start:0x8012B5D0 end:0x8012B5F8 align:16
 
 dol/data/lbl_8012B5F8.c:
 	.data       start:0x8012B5F8 end:0x8012B654 align:8
@@ -1577,7 +1581,7 @@ dol/data/lbl_801A71B0.c:
 	.sdata2     start:0x801A71B0 end:0x801A71B8 align:8
 
 dol/data/lbl_801A71B8.c:
-	.sdata2     start:0x801A71B8 end:0x801A71C8 align:8
+	.sdata2     start:0x801A71B8 end:0x801A71C0 align:8
 
 dol/data/lbl_801A71C8.c:
 	.sdata2     start:0x801A71C8 end:0x801A71D8 align:8
@@ -1674,7 +1678,10 @@ dol/data/TRK_saved_exceptionID.c:
 	.bss        start:0x801A50B8 end:0x801A5160 align:8
 
 dol/data/lbl_801220C0.c:
-	.data       start:0x801220C0 end:0x80122828 align:32
+	.data       start:0x801220C0 end:0x801225B0 align:8
+
+dol/data/DSPInitCode.c:
+	.data       start:0x801227A8 end:0x80122828 align:8
 
 dol/data/lbl_8012A848.c:
 	.data       start:0x8012A848 end:0x8012AA50 align:8
@@ -1796,21 +1803,6 @@ dol/data/lbl_801A6FB0.c:
 dol/data/lbl_801A6FB8.c:
 	.sdata2     start:0x801A6FB8 end:0x801A6FC0 align:8
 
-dol/data/lbl_801A6FC0.c:
-	.sdata2     start:0x801A6FC0 end:0x801A6FC8 align:8
-
-dol/data/lbl_801A6FC8.c:
-	.sdata2     start:0x801A6FC8 end:0x801A6FD0 align:8
-
-dol/data/lbl_801A6FD0.c:
-	.sdata2     start:0x801A6FD0 end:0x801A6FD8 align:8
-
-dol/data/lbl_801A6FD8.c:
-	.sdata2     start:0x801A6FD8 end:0x801A6FE0 align:8
-
-dol/data/lbl_801A6FE0.c:
-	.sdata2     start:0x801A6FE0 end:0x801A6FE8 align:8
-
 dol/data/lbl_801A6FE8.c:
 	.sdata2     start:0x801A6FE8 end:0x801A6FF0 align:8
 
@@ -1854,8 +1846,11 @@ dol/data/lbl_80090990.c:
 dol/data/lbl_800922F0.c:
 	.rodata     start:0x800922F0 end:0x80092330 align:16
 
-dol/data/lbl_80095010.c:
-	.rodata     start:0x80095010 end:0x80095648 align:8
+dol/data/lbl_80095030.c:
+	.rodata     start:0x80095030 end:0x800953D8 align:8
+
+dol/data/lbl_80095408.c:
+	.rodata     start:0x80095408 end:0x80095648 align:8
 
 dol/data/lbl_80095B20.c:
 	.rodata     start:0x80095B20 end:0x80095BB8 align:8
@@ -1968,7 +1963,8 @@ dol/data/lbl_801A63C0.c:
 dol/data/lbl_801A6648.c:
 	.sdata      start:0x801A6648 end:0x801A6650 align:8
 
-dol/data/DummyCommandBlock.c:
-	.bss        start:0x8015CE80 end:0x8015CF38 align:8
+dol/data/lbl_8015CEB0.c:
+	.bss        start:0x8015CEB0 end:0x8015CF38 align:8
+
 dol/data/lbl_801A7918.c:
 	.sbss2      start:0x801A7918 end:0x801A7920 align:8

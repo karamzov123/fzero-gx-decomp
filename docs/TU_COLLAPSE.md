@@ -884,3 +884,16 @@ into definitions (type from the TU, extent from `symbols.txt`, initializer from 
 - dtk's link-order check is ownership evidence: giving `lbl_801A66A0` to `render_util.c` is a cycle, because it lies before
   `game_main.c`'s `.sbss`.
 - A private string copy left in `.data` after a `.rodata` transfer means the TU is compiled `-str readonly` (`rna_res.c`).
+
+### Adopting private pools (2026-11-29)
+
+A one-unit TU emits its own literal pool, strings and layout-ordered `.bss`; the pool map then threw those copies away and
+bound the code to import units. `tools/consolidate/adopt_pool.py [--apply]` keeps the copies when every binding of a section
+agrees on one retail base and bytes, relocation targets and outside names check out, cutting import units at object
+boundaries (28 ranges; pool-mapped units 530 -> 506). Run it repeatedly: a cut unit must be rebuilt first.
+
+- `BASES` in its report means the literal order differs from retail (a hidden TU boundary or a helper, as in `mathutil.c`);
+  `SELF` means the body still names its own datum as `extern`; `EXTREF` means another unit names it.
+- `poolfix.py` requires an empty `.rodata` only when a binding points into it, and `rel_strip_check.py` ignores `.fzgxpool`.
+- `tools/consolidate/sync_symbols.py UNIT:SECTION...` makes `symbols.txt` describe the objects the TU really defines and
+  renames `OWNER__fzgx_offset_HEX` objects to their address names. objdiff matched data 5,003,581 -> 5,065,849 bytes.
