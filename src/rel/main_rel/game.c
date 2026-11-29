@@ -11483,7 +11483,7 @@ static inline void game_reset_goal_slots(void)
 
     fn_1_86254(0)->unk_475 = 0;
     for (r = 1; r < fn_1_86624(); r++) {
-        *(s8 *)&fn_1_86254(r)->unk_475 = -1;
+        fn_1_86254(r)->unk_475 = -1;
     }
 }
 

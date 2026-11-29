@@ -251,7 +251,7 @@ struct Fn1_714A8Car {
 };
 
 struct fn_1_7099C_Arg0 {
- u8 pad_0[0x18]; u16 unk_18; u8 pad_1A[0x1E]; u32 unk_38;
+ u8 pad_0[0x18]; s16 unk_18; u8 pad_1A[0x1E]; u32 unk_38;
  Fn183D28Vec3 pos; Fn183D28Vec3 vel; u8 pad_54[0x64]; u8 matrix[0x30];
 };
 
@@ -6030,7 +6030,7 @@ void fn_1_7099C(struct fn_1_7099C_Arg0 *arg0, Fn183D28Vec3 *arg1, u32 arg2, f32 
  f64 clamp;
  Obj_1_bss_38458_Target **slot;
  v0=arg0->unk_38;
- speed=fn_1_8652C(*(s16 *)&arg0->unk_18);
+ speed=fn_1_8652C(arg0->unk_18);
  if ((s32)arg2 != 0) {
   if(speed < 100.0f) {
    if((fn_1_584AC() & 0xffff) % 3 != 0) return;
@@ -6040,7 +6040,7 @@ void fn_1_7099C(struct fn_1_7099C_Arg0 *arg0, Fn183D28Vec3 *arg1, u32 arg2, f32 
  }
  memset( &loc_14,0,232);
  slot=fzgx_obj_lbl_1_bss_38458;
- loc_14.id=*(s16 *)&arg0->unk_18;
+ loc_14.id=arg0->unk_18;
  loc_14.kind=29;
  loc_14.owner=0xffff;
  /* Read the resource manager pointer once for this effect. */

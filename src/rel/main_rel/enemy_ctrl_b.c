@@ -864,12 +864,7 @@ struct Cb424_msg {
 /* fn_1_CB424 */
 union Cb424_col {
 	u32 w;
-	struct {
-		u8 r;
-		u8 g;
-		u8 b;
-		u8 a;
-	} c;
+	GXColor c;
 };
 
 /* fn_1_CB424 */
@@ -2836,8 +2831,8 @@ f32 arg3;
 		out.unk_C = 0.8f;
 		out.unk_10 = 1.0f;
 		out.unk_18 = -1;
-		*(GXColor *)&out.unk_1C = lbl_1_rodata_5E14;
-		*(GXColor *)&out.unk_20 = lbl_1_rodata_5E18;
+		out.unk_1C.c = lbl_1_rodata_5E14;
+		out.unk_20.c = lbl_1_rodata_5E18;
 		out.unk_14 = p->unk_0;
 		if (p->unk_4 != 0) {
 			if ((p->unk_0 & 0xFFFFF000) == 0) {
