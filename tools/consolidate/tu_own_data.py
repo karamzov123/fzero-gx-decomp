@@ -26,6 +26,19 @@ def retail(lo, n):
     raise SystemExit(f'0x{lo:08X} is not initialized DOL data')
 
 
+def section_alignment(obj, name):
+    shoff = struct.unpack_from('>I', obj, 32)[0]
+    stride, count, names_index = struct.unpack_from('>HHH', obj, 46)
+    headers = [struct.unpack_from('>IIIIIIIIII', obj, shoff + i * stride) for i in range(count)]
+    names_header = headers[names_index]
+    names = obj[names_header[4]:names_header[4] + names_header[5]]
+    for header in headers:
+        offset = header[0]
+        if names[offset:names.index(b'\0', offset)].decode() == name:
+            return max(1, header[8])
+    raise SystemExit(f'compiled object has no {name} section')
+
+
 def drop_definition(text, name):
     text, n = re.subn(rf'^extern [^;\n]*\b{name}\b[^;\n]*;\n', '', text, flags=re.M)
     pat = rf'#pragma explicit_zero_data on\n__declspec\(section "[^"]+"\)[^\n]*\b{name}\b.*?#pragma explicit_zero_data reset\n'
@@ -50,6 +63,9 @@ def main():
         obj = d.compile_all(pathlib.Path('src', unit).read_text(), mv, cf, td, plain)[0]
         p = pathlib.Path(td, 'u.o'); p.write_bytes(obj); sg = objsig.sig(p); got = sg['sections'].get(sec, b'')
         relocated = {o & ~3 for o, _, _, _ in sg['relocs'].get(sec, [])}
+        compiled_align = section_alignment(obj, sec)
+    if lo % compiled_align:
+        raise SystemExit(f'{sec}: 0x{lo:X} violates compiled alignment {compiled_align}')
     if sec in ('.bss', '.sbss'):
         if not got or got > hi - lo:
             raise SystemExit(f'{sec}: compiled size {got} does not fit 0x{lo:X}..0x{hi:X}')
@@ -58,7 +74,14 @@ def main():
         differs = isinstance(got, bytes) and any(i not in relocated and got[i:i + 4] != want[i:min(i + 4, len(got))] for i in range(0, len(got), 4))
         if not isinstance(got, bytes) or not got or len(got) > hi - lo or differs or any(want[len(got):]):
             raise SystemExit(f'{sec}: compiled {len(got) if isinstance(got, bytes) else got} bytes differ from retail 0x{lo:X}..0x{hi:X}')
-    syms = {m[1]: int(m[2], 16) for m in re.finditer(rf'^(\S+) = {re.escape(sec)}:0x([0-9A-F]+);', open('config/GFZE01/symbols.txt').read(), re.M)}
+    records = list(re.finditer(rf'^(\S+) = {re.escape(sec)}:0x([0-9A-F]+);([^\n]*)', open('config/GFZE01/symbols.txt').read(), re.M))
+    syms = {m[1]: int(m[2], 16) for m in records}
+    sizes = {m[1]: int(z[1], 16) for m in records if (z := re.search(r'\bsize:0x([0-9A-F]+)', m[3]))}
+    for name, section, offset, size, bind in sg['defs']:
+        if section == sec and bind == 1 and name in syms and (
+                lo + offset != syms[name] or (sizes.get(name, 0) and size != sizes[name])):
+            raise SystemExit(f'{name}: compiled extent {lo + offset:#x}+{size:#x} '
+                             f'differs from retail {syms[name]:#x}+{sizes.get(name, 0):#x}')
     inside = {n for n, a in syms.items() if lo <= a < hi}
     delete, trim = [], []
     for u in units:
@@ -72,6 +95,22 @@ def main():
     print('delete', [u['source'] for u, _, _ in delete], 'trim', [u['source'] for u, _, _ in trim])
     if '--apply' not in sys.argv:
         return
+    target_block = re.search(rf'^{re.escape(unit)}:\n((?:\t.*\n)*)', text, re.M)
+    if not target_block:
+        raise SystemExit(f'{unit}: missing split')
+    lines = target_block[1].splitlines(True)
+    existing = [line for line in lines if line.split()[0] == sec]
+    if existing:
+        if len(existing) != 1:
+            raise SystemExit(f'{unit}: duplicate {sec} split')
+        old = re.search(r'start:0x(\w+) end:0x(\w+) align:(\d+)', existing[0])
+        if not old or not (lo <= int(old[1], 16) and int(old[2], 16) <= hi):
+            raise SystemExit(f'{unit}: existing {sec} split is not contained in the requested range')
+        lines.remove(existing[0])
+        align = max(int(old[3]), compiled_align)
+    else:
+        align = compiled_align
+    lines.append(f'\t{sec:<11} start:0x{lo:08X} end:0x{hi:08X} align:{align}\n')
     for u, a, b in trim:
         if a == lo and hi < b:          # the unit keeps its tail, under the name of its new first symbol
             src = pathlib.Path('src', u['source']); body = src.read_text()
@@ -109,7 +148,6 @@ def main():
     gone = {id(u) for u, _, _ in delete}
     units = [u for u in units if id(u) not in gone]
     m = re.search(rf'^{re.escape(unit)}:\n((?:\t.*\n)*)', text, re.M)
-    lines = m[1].splitlines(True) + [f'\t{sec:<11} start:0x{lo:08X} end:0x{hi:08X} align:{8 if sec == ".sdata2" else 4}\n']
     lines.sort(key=lambda l: ORDER.index(l.split()[0]))
     text = text[:m.start(1)] + ''.join(lines) + text[m.end(1):]
     pool = {k: v for k, v in target.get('pool', {}).items() if v.split('+')[0] not in inside}

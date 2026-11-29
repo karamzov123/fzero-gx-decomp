@@ -639,7 +639,7 @@ dol/ai/ai.c:
 
 dol/os/OSResetSW.c:
 	.text       start:0x8000F264 end:0x8000F610 align:4
-	.sbss       start:0x801A67E0 end:0x801A67F0 align:4
+	.sbss       start:0x801A67D8 end:0x801A67F8 align:8
 
 dol/os/OSRtc.c:
 	.text       start:0x8000F610 end:0x800100BC align:4
@@ -1951,12 +1951,6 @@ dol/data/lbl_801A6708.c:
 
 dol/data/__OSArenaHi.c:
 	.sbss       start:0x801A6790 end:0x801A67A0 align:16
-
-dol/data/lbl_801A67D8.c:
-	.sbss       start:0x801A67D8 end:0x801A67E0 align:8
-
-dol/data/lbl_801A67F0.c:
-	.sbss       start:0x801A67F0 end:0x801A67F8 align:16
 
 dol/data/__OSArenaLo.c:
 	.sdata      start:0x801A6428 end:0x801A6430 align:8
