@@ -9231,31 +9231,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/CommandList.c",
-    "symbols": [
-      "CommandList"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/__DVDLowPrev.c",
-    "symbols": [
-      "__DVDLowPrev",
-      "__DVDLowCurr"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/lbl_8015CEB0.c",
     "symbols": [
       "lbl_8015CEB0",
@@ -9346,20 +9321,6 @@
     "symbols": [
       "TRK_saved_exceptionID",
       "gTRKState"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/__DVDLowAlarmForWA.c",
-    "symbols": [
-      "__DVDLowAlarmForWA",
-      "AlarmForTimeout",
-      "AlarmForBreak"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -12919,12 +12880,7 @@
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
-    "mw_version": "GC/1.2.5n",
-    "pool": {
-      "...bss.0": "CommandList",
-      "CommandList_8015CD70": "CommandList",
-      "AlarmForTimeout": "AlarmForTimeout"
-    }
+    "mw_version": "GC/1.2.5n"
   },
   {
     "module": "main",

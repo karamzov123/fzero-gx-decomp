@@ -56,12 +56,12 @@ extern const f32 lbl_801A6F6C;
 extern const f32 lbl_801A6F70;
 extern const f32 lbl_801A6F74;
 
-static DVDCommand CommandList_8015CD70[3];
-static OSAlarm AlarmForWA;
+static DVDCommand CommandList[3];
+static OSAlarm __DVDLowAlarmForWA;
 static OSAlarm AlarmForTimeout;
-static unsigned char fzgx_pool_gap____bss_0_90[40];
-static DVDBuffer Prev;
-static DVDBuffer Curr;
+static OSAlarm AlarmForBreak;
+static DVDBuffer __DVDLowPrev;
+static DVDBuffer __DVDLowCurr;
 
 void Read(void *addr, u32 length, u32 offset, DVDLowCallback callback);
 BOOL DVDLowSeek(u32 offset, DVDLowCallback callback);
@@ -73,13 +73,13 @@ void SeekTwiceBeforeRead(void *addr, u32 length, u32 offset, DVDLowCallback call
 
 static inline BOOL ProcessNextCommand(void) {
     s32 n = NextCommandNumber;
-    if (CommandList_8015CD70[n].cmd == 1) {
+    if (CommandList[n].cmd == 1) {
         ++NextCommandNumber;
-        Read(CommandList_8015CD70[n].addr, CommandList_8015CD70[n].length, CommandList_8015CD70[n].offset, CommandList_8015CD70[n].callback);
+        Read(CommandList[n].addr, CommandList[n].length, CommandList[n].offset, CommandList[n].callback);
         return TRUE;
-    } else if (CommandList_8015CD70[n].cmd == 2) {
+    } else if (CommandList[n].cmd == 2) {
         ++NextCommandNumber;
-        DVDLowSeek(CommandList_8015CD70[n].offset, CommandList_8015CD70[n].callback);
+        DVDLowSeek(CommandList[n].offset, CommandList[n].callback);
         return TRUE;
     }
     return FALSE;
@@ -101,27 +101,27 @@ static inline BOOL HitCache(DVDBuffer *cur, DVDBuffer *prev) {
 }
 
 static inline void DoJustRead(void *addr, u32 length, u32 offset, DVDLowCallback callback) {
-    CommandList_8015CD70[0].cmd = -1;
+    CommandList[0].cmd = -1;
     NextCommandNumber = 0;
     Read(addr, length, offset, callback);
 }
 
 static inline void WaitBeforeRead(void *addr, u32 length, u32 offset, DVDLowCallback callback, OSTime timeout) {
-    CommandList_8015CD70[0].cmd = 1;
-    CommandList_8015CD70[0].addr = addr;
-    CommandList_8015CD70[0].length = length;
-    CommandList_8015CD70[0].offset = offset;
-    CommandList_8015CD70[0].callback = callback;
-    CommandList_8015CD70[1].cmd = -1;
+    CommandList[0].cmd = 1;
+    CommandList[0].addr = addr;
+    CommandList[0].length = length;
+    CommandList[0].offset = offset;
+    CommandList[0].callback = callback;
+    CommandList[1].cmd = -1;
     NextCommandNumber = 0;
-    OSCreateAlarm(&AlarmForWA);
-    OSSetAlarm(&AlarmForWA, timeout, AlarmHandler_dvdlow);
+    OSCreateAlarm(&__DVDLowAlarmForWA);
+    OSSetAlarm(&__DVDLowAlarmForWA, timeout, AlarmHandler_dvdlow);
 }
 
 
 void __DVDInitWA(void) {
     NextCommandNumber = 0;
-    CommandList_8015CD70[0].cmd = -1;
+    CommandList[0].cmd = -1;
     __DVDLowSetWAType(0, 0);
     OSInitAlarm();
 }
@@ -136,9 +136,9 @@ void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext *context) {
     if (lbl_801A6898) {
         lbl_801A6888 = __OSGetSystemTime();
         lbl_801A6468 = 0;
-        Prev.addr = Curr.addr;
-        Prev.length = Curr.length;
-        Prev.offset = Curr.offset;
+        __DVDLowPrev.addr = __DVDLowCurr.addr;
+        __DVDLowPrev.length = __DVDLowCurr.length;
+        __DVDLowPrev.offset = __DVDLowCurr.offset;
         if (StopAtNextInt == 1) {
             cause |= 8;
         }
@@ -194,7 +194,7 @@ void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext *context) {
             return;
         }
     } else {
-        CommandList_8015CD70[0].cmd = -1;
+        CommandList[0].cmd = -1;
         NextCommandNumber = 0;
     }
     OSClearContext(&exceptionContext);
@@ -259,15 +259,15 @@ void SeekTwiceBeforeRead(void *addr, u32 length, u32 offset, DVDLowCallback call
     } else {
         newOffset += WorkAroundSeekLocation;
     }
-    CommandList_8015CD70[0].cmd = 2;
-    CommandList_8015CD70[0].offset = newOffset;
-    CommandList_8015CD70[0].callback = callback;
-    CommandList_8015CD70[1].cmd = 1;
-    CommandList_8015CD70[1].addr = addr;
-    CommandList_8015CD70[1].length = length;
-    CommandList_8015CD70[1].offset = offset;
-    CommandList_8015CD70[1].callback = callback;
-    CommandList_8015CD70[2].cmd = -1;
+    CommandList[0].cmd = 2;
+    CommandList[0].offset = newOffset;
+    CommandList[0].callback = callback;
+    CommandList[1].cmd = 1;
+    CommandList[1].addr = addr;
+    CommandList[1].length = length;
+    CommandList[1].offset = offset;
+    CommandList[1].callback = callback;
+    CommandList[2].cmd = -1;
     NextCommandNumber = 0;
     DVDLowSeek(newOffset, callback);
 }
@@ -276,20 +276,20 @@ BOOL DVDLowRead(void *addr, u32 length, u32 offset, DVDLowCallback callback) {
     OSTime diff;
     u32 prev;
     __DIRegs[6] = length;
-    Curr.addr = addr;
-    Curr.length = length;
-    Curr.offset = offset;
+    __DVDLowCurr.addr = addr;
+    __DVDLowCurr.length = length;
+    __DVDLowCurr.offset = offset;
     if (WorkAroundType == 0) {
         DoJustRead(addr, length, offset, callback);
     } else if (WorkAroundType == 1) {
         if (lbl_801A6468) {
             SeekTwiceBeforeRead(addr, length, offset, callback);
         } else {
-            if (!HitCache(&Curr, &Prev)) {
+            if (!HitCache(&__DVDLowCurr, &__DVDLowPrev)) {
                 DoJustRead(addr, length, offset, callback);
             } else {
-                prev = (Prev.offset + Prev.length - 1) >> 15;
-                if (prev == Curr.offset >> 15 || prev + 1 == Curr.offset >> 15) {
+                prev = (__DVDLowPrev.offset + __DVDLowPrev.length - 1) >> 15;
+                if (prev == __DVDLowCurr.offset >> 15 || prev + 1 == __DVDLowCurr.offset >> 15) {
                     diff = __OSGetSystemTime() - lbl_801A6888;
                     if (((5) * (((u32)__OSBusClock / 4) / 1000)) < diff) {
                         DoJustRead(addr, length, offset, callback);

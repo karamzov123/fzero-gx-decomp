@@ -10,10 +10,7 @@ typedef struct DVDLowBuffer {
     u32 offset;
 } DVDLowBuffer;
 
-/* These objects share the retail section bases used by OSInit and DVDLow. */
+/* The drive block is shared with OS initialization. */
 extern DVDCommandBlock __OSDriveBlock;
-extern OSAlarm __DVDLowAlarmForWA;
-extern DVDLowBuffer __DVDLowPrev;
-extern DVDLowBuffer __DVDLowCurr;
 
 #endif
