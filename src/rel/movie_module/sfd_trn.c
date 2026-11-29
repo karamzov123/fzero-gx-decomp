@@ -138,7 +138,6 @@ extern int fn_12_2F474(struct fn_12_2F474_Movie *movie, struct MovieConfig *conf
 extern s32 fn_12_24A88(Sig_fn_12_24A88_MovieObject *, s32);
 
 /* fzgx:begin fn_12_2F1B4 */
-#pragma opt_propagation off
 
 /* --- rel/movie_module/fn_12_2F1B4.c --- */
 /* --- rel/movie_module/fn_12_2F1B4.c --- */

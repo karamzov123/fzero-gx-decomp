@@ -1263,7 +1263,6 @@ int fn_12_B3E0(fn_12_B3E0_MPVContext_u0 *context, const u8 *data, int length) {
 /* fzgx:begin fn_12_B598 */
 #pragma opt_lifetimes reset
 
-#pragma opt_propagation reset
 
 #pragma peephole reset
 
@@ -1333,7 +1332,6 @@ static const union { u32 w[10]; MovieFn const v[2][5]; } fzgx_pool_init_fzgx_tbl
         shift++;                                                \
     }
 
-#pragma opt_propagation off
 s32 fn_12_B598(MovieState *ctx, fn_12_B598_MovieObject_u1 *movie) {
     u32 result[2];
     u32 word;

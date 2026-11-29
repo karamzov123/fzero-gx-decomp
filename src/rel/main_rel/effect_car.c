@@ -2194,8 +2194,6 @@ __declspec(section ".fzgxpool") static void fn_1_6B8A4_fzgx_pool_prime7(void) {
 
 
 
-/* WARNING: compiler-diff device, not original code: opt_loop_invariants off; removal changes 366 disassembly lines (effect_car/fn_1_6B8A4.c) */
-#pragma opt_loop_invariants off
 void fn_1_6B8A4(arg0, arg1, arg2)
 u32 arg0;
 void * arg1;

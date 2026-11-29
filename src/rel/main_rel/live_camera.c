@@ -4354,8 +4354,6 @@ void fn_1_1138C(fn_1_1138C_Cam *c)
 
 
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 50 disassembly lines (live_camera/fn_1_11544.c) */
-#pragma opt_propagation off
 void fn_1_11544(LiveCam *cam) {
     /* WARNING: compiler-diff device, not original code: x copy carriers; reading cam->unk_70.x directly changes 30 disassembly lines */
     f32 fzgx_live_;
@@ -4437,7 +4435,6 @@ void fn_1_11544(LiveCam *cam) {
 }
 
 
-#pragma opt_propagation reset
 /* fzgx:end fn_1_11544 */
 
 /* fzgx:begin fn_1_11748 noprologue */

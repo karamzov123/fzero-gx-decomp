@@ -609,7 +609,6 @@ void fn_12_873C(fn_12_873C_MovieModule *module) {
 /* fzgx:end fn_12_873C */
 
 /* fzgx:begin fn_12_879C */
-#pragma opt_propagation reset
 
 /* --- rel/movie_module/fn_12_879C.c --- */
 typedef struct MovieModule_u2 {
@@ -627,7 +626,6 @@ typedef struct MovieModule_u2 {
     u32 field_314;
 } MovieModule_u2;
 
-#pragma opt_propagation off
 void fn_12_879C(MovieModule_u2 *module) {
     u32 *field110 = &module->field_110;
     u32 value;

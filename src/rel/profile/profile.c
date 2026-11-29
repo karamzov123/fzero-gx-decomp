@@ -37783,7 +37783,6 @@ void fn_16_18CC(void) {
 /* fzgx:end fn_16_18CC */
 
 /* fzgx:begin fn_16_1A24 noprologue */
-#pragma opt_propagation reset
 
 
 /* --- rel/profile/fn_16_1A24.c --- */
@@ -37819,7 +37818,6 @@ extern s32 fn_1_FA1A8(u32);
 extern void fn_1_933D8(Sig_fn_1_933D8_CarObject *, Sig_fn_1_933D8_EventObject *, u32);
 extern void fn_1_A2D84(u32);
 #pragma opt_common_subs off
-#pragma opt_propagation off
 #pragma opt_loop_invariants off
 s32 fn_16_1A24(void) {
     struct ProfileBss8B614 *p_lbl_1_bss_8B614;
@@ -37907,7 +37905,6 @@ s32 fn_16_1A24(void) {
 
 /* fzgx:begin fn_16_1D18 noprologue */
 #pragma opt_common_subs reset
-#pragma opt_propagation reset
 #pragma opt_loop_invariants reset
 
 /* --- rel/profile/fn_16_1D18.c --- */
@@ -37931,7 +37928,6 @@ extern void fn_800713E0(void *,u32);
 extern void fn_1_8019C(void *);
 extern void fn_1_47F74(s32);
 #pragma opt_common_subs off
-#pragma opt_propagation off
 #define lbl_1_bss_8B614 (*(struct State *)&lbl_1_bss_8B614)
 void fn_16_1D18(void) {
 struct State *state;
@@ -37991,7 +37987,6 @@ lbl_1_bss_8B614.i=0;
 
 /* fzgx:begin fn_16_1F1C noprologue */
 #undef lbl_1_bss_8B614
-#pragma opt_common_subs reset
 #pragma opt_propagation reset
 /* --- rel/profile/fn_16_1F1C.c --- */
 
@@ -38008,7 +38003,6 @@ struct fn_16_1F1C_lbl_1_bss_8B614 {
 extern u16 lbl_1_bss_96A;
 extern int fn_1_4C10(void);
 
-#pragma opt_common_subs off
 void fn_16_1F1C(void) {
     struct fn_16_1F1C_lbl_1_bss_8B614 *p;
     s32 v;
