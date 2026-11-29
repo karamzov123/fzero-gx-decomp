@@ -1,4 +1,5 @@
 #include "types.h"
+#include "mathutil_lc.h"
 #include "game/vec3.h"
 
 /* Engine math library (mathutil.c, shared with the Monkey Ball engine). Most routines are
@@ -1993,7 +1994,7 @@ f32 fn_8006EFB4(s16 *arg0, f32 arg1, f32 *arg2) {
 
     lbl_8006D8D8(arg0[1], arg2, arg1);
     mathutil_mtxA_rotate_x(arg0[0]);
-    pool = (f32 *)0xE0000000; /* fzgx-allow: A2 fixed float pool base */
+    pool = mathutilData->mtxA[0];
     v = -arg1;
     x = pool[2];
     x *= v;
@@ -2121,9 +2122,9 @@ u16 fn_8006F394(void) {
     volatile Vec3 v;
     f32 a, b, c;
     f32 scale = lbl_801A73F4;
-    a = *(f32 *)(0xE0000000 + 8);
-    c = *(f32 *)(0xE0000000 + 0x28);
-    b = *(f32 *)(0xE0000000 + 0x18);
+    a = mathutilData->mtxA[0][2];
+    c = mathutilData->mtxA[2][2];
+    b = mathutilData->mtxA[1][2];
     a *= scale;
     c *= scale;
     b *= scale;
@@ -2150,9 +2151,9 @@ void fn_8006F3E4(s16 *arg0, s16 *arg1, s16 *arg2) {
     vec.pos.y = lbl_801A73F4;
     vec.pos.z = lbl_801A73F0;
 
-    mx = *(f32 *)(0xE0000000 + 0x08);
-    my = *(f32 *)(0xE0000000 + 0x18);
-    mz = *(f32 *)(0xE0000000 + 0x28);
+    mx = mathutilData->mtxA[0][2];
+    my = mathutilData->mtxA[1][2];
+    mz = mathutilData->mtxA[2][2];
 
     vec.dir.x = mx * lbl_801A73F8;
     vec.dir.y = my * lbl_801A73F8;
@@ -2190,9 +2191,9 @@ void fn_8006F4E0(s16 *arg0) {
     {
         f32 a, b, c;
         f32 scale = lbl_801A73F8;
-        a = *(f32 *)(0xE0000000 + 0x08) * scale;
-        b = *(f32 *)(0xE0000000 + 0x18) * scale;
-        c = *(f32 *)(0xE0000000 + 0x28) * scale;
+        a = mathutilData->mtxA[0][2] * scale;
+        b = mathutilData->mtxA[1][2] * scale;
+        c = mathutilData->mtxA[2][2] * scale;
         v.dir.x = a;
         v.dir.y = b;
         v.dir.z = c;
