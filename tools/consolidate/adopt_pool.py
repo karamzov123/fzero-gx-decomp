@@ -177,6 +177,12 @@ def main():
                         new = cand; ren.append(v)
             s2 = R.compile_text(new, mv, cf) if ren else sg
             d2 = {n: s for n, s, v, z, b in s2['defs'] if b == 1}
+            extents = {n: (lo + v, z) for n, s, v, z, b in s2['defs'] if b == 1 and s == sec}
+            mismatched = [(n, extents[n], (syms[n][1], syms[n][2])) for n in names
+                          if n in extents and (extents[n][0] != syms[n][1]
+                                              or syms[n][2] and extents[n][1] != syms[n][2])]
+            if mismatched:
+                print('EXTENT', tag, mismatched); continue
             ext = [x for x in names if any(f not in mine for f in need.get(x, ())) and d2.get(x) != sec]
             if ext:
                 print('EXTREF', tag, f'{lo:#x}-{hi:#x}', len(ext), ext[:4], [sorted(f for f in need[x] if f not in mine)[0].split('/')[-1] for x in ext[:4]]); continue
