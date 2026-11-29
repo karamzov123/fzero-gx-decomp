@@ -1,7 +1,10 @@
-#include "types.h"
+#include "dol/gcci.h"
 
-extern u32 lbl_801322C8[];
+/* gcci_sub.c: the mode word is set here and tested by GCCI's DVD reader. */
+#pragma explicit_zero_data on
+GcCiReadMode lbl_801322C8 = {0, 0};
+#pragma explicit_zero_data reset
 
-void fn_800565F0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    lbl_801322C8[0] = arg3;
+void fn_800565F0(u32 unused0, u32 unused1, u32 unused2, s32 synchronous) {
+    lbl_801322C8.synchronous = synchronous;
 }

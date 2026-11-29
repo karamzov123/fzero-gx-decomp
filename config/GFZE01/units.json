@@ -11723,9 +11723,8 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_801322C8.c",
+    "source": "dol/data/lbl_801322D0.c",
     "symbols": [
-      "lbl_801322C8",
       "lbl_801322D0",
       "lbl_80132300",
       "lbl_80132330",
@@ -17512,7 +17511,7 @@
     ],
     "status": "matching",
     "mw_version": null,
-    "extra_cflags": []
+    "extra_cflags": ["-sdata", "0", "-sdata2", "0"]
   },
   {
     "module": "main",

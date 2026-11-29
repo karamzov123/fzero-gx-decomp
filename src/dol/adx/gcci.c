@@ -53,7 +53,6 @@ GcCiObject lbl_801878CC[GCCI_MAX_HANDLES];
 // Retail startup reads and writes this trailing word without changing its value.
 static volatile u32 sGcCiStartupWord;
 
-extern int lbl_801322C8[1];
 extern char lbl_80188870[256];
 
 s32 DVDGetCommandBlockStatus(const DVDCommandBlock *block);
@@ -421,7 +420,7 @@ int fn_8005596C(void *object, int sectors, void *buffer) {
     }
     aligned_length = (length + 31) & ~31;
     DCInvalidateRange(buffer, aligned_length);
-    if (lbl_801322C8[0] == 0) {
+    if (lbl_801322C8.synchronous == 0) {
         result = DVDReadAsyncPrio(&handle->file_info, buffer, aligned_length, offset, fn_800555C0, GCCI_DVD_PRIORITY);
     } else {
         result = DVDReadPrio(&handle->file_info, buffer, aligned_length, offset, GCCI_DVD_PRIORITY);

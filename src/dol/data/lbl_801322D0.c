@@ -4,13 +4,6 @@
 #include "dol/data/lbl_80132300.h"
 #include "dol/data/lbl_801324F0.h"
 
-#pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_801322C8[] __attribute__((aligned(8))) = {
-    0x00000000U, 0x00000000U
-};
-#pragma explicit_zero_data reset
-
-
 extern void fn_80057774(void);
 extern void fn_8005782C(void);
 extern void fn_8005795C(void);

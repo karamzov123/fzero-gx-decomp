@@ -3,6 +3,14 @@
 
 #include "dol/cri_cvfs.h"
 
+typedef struct GcCiReadMode {
+    s32 synchronous;
+    u32 reserved;
+} GcCiReadMode;
+
+extern GcCiReadMode lbl_801322C8;
+void fn_800565F0(u32 unused0, u32 unused1, u32 unused2, s32 synchronous);
+
 CvFsInterface* fn_80056584(void);
 void fn_8005640C(void);
 void fn_800563F8(CvFsErrorCallback callback, void* object);
