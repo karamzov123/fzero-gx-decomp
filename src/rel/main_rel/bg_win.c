@@ -1682,7 +1682,7 @@ void fn_1_15E434(u32 value) {
 #include "font.h"
 
 extern u32 fn_1_435C(u32 value);
-extern s32 fn_1_3F8C(u32, u32, u32, u32);
+extern s32 fn_1_3F8C(const void *, void *, void *, u32);
 extern void fn_1_15E1E8(u8 *value);
 
 typedef struct {
@@ -1734,7 +1734,7 @@ void fn_1_15E44C(void) {
             Obj_1_bss_8FDA8 *entry = (Obj_1_bss_8FDA8 *)((u8 *)&fzgx_obj_lbl_1_bss_8FDA8 + offset);
             entry->unk_0 |= 0x10;
             result = (void *)fn_1_435C(value);
-            fn_1_3F8C((u32)lbl_1_data_4C980, (u32)fn_1_15E1E8, (u32)&entry->unk_9, 13);
+            fn_1_3F8C(lbl_1_data_4C980, (void *)fn_1_15E1E8, &entry->unk_9, 13);
             (&fzgx_obj_lbl_1_bss_8FDA8.unk_9)[offset] = 0x3c;
             fn_1_435C((u32)result);
         }

@@ -176,8 +176,7 @@ u32 fn_12_33874(u32 arg0) {
     t0 = fn_12_3A36C(arg0);
     v0 = t0;
     if ((s32)t0 == 0) {
-    v0 = (u32)&lbl_12_rodata_1118;
-    MWSFSVM_Error((const char *)v0);
+    MWSFSVM_Error((const char *)&lbl_12_rodata_1118);
     v0 = 0;
     } else {
     v0 = *(u32 *)((u8 *)arg0 + 132);

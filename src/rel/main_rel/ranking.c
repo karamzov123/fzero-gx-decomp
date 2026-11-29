@@ -176,7 +176,7 @@ static void fzgx_bss_layout(void) {
 static inline s32 fn_1_1555B0_local(s32 value) {
     s16 index_0;
     s16 index_1;
-    u32 table;
+    u8 *table;
     u32 i;
     s32 j;
 
@@ -186,10 +186,10 @@ static inline s32 fn_1_1555B0_local(s32 value) {
 
     lbl_1_bss_8EF20__fzgx_offset_40 = value;
     fn_1_12EF80(value, &index_0, &index_1);
-    table = (u32)&lbl_1_bss_7F0C0 + (index_1 + index_0 * 6) * 0x180;
+    table = (u8 *)&lbl_1_bss_7F0C0 + (index_1 + index_0 * 6) * 0x180;
 
     for (i = 0; i < 10; i++) {
-        fn_80008BA8((void *)((u32)fzgx_obj_lbl_1_bss_8EF20 + i * 0x38), (void *)(table + i * 0x20 + 0xf8), 0x20);
+        fn_80008BA8((void *)((u32)fzgx_obj_lbl_1_bss_8EF20 + i * 0x38), table + i * 0x20 + 0xf8, 0x20);
     }
 
     fn_80008BEC(fzgx_obj_lbl_1_bss_8EF68, 0, 0x230);
@@ -533,7 +533,7 @@ break;
 
 /* fzgx:begin fn_1_156198 */
 u32 *fn_1_156198(u32 arg0) {
-    u32 v0;
+    u32 *v0;
     u32 v1;
     u32 v2;
     u32 v3;
@@ -546,7 +546,6 @@ u32 *fn_1_156198(u32 arg0) {
     /* frame */
     u32 t0;
     t0 = fn_1_156218(arg0, &loc_78, &loc_40, &loc_8);
-    v0 = t0;
     if ((s32)t0 == 0) {
         v0 = 0;
     } else {
@@ -564,9 +563,9 @@ u32 *fn_1_156198(u32 arg0) {
         lbl_1_bss_8F3FC[5] = v4;
         lbl_1_bss_8F3FC[6] = v5;
         lbl_1_bss_8F3FC[7] = v6;
-        v0 = (u32)&lbl_1_bss_8F3FC;
+        v0 = lbl_1_bss_8F3FC;
     }
-    return (u32 *)v0;
+    return v0;
 }
 /* fzgx:end fn_1_156198 */
 

@@ -2236,8 +2236,7 @@ struct fn_3_F044_TextEntry {
 };
 #define TEXT(off) ((const char *)(&lbl_3_data_318C.unk_0)[lbl_801A66B4 + (off) / 4])
 static inline Obj_3_bss_7EE40 *fn_3_F044_slot(u32 index) {
-    u32 slot;
-    slot = (u32)&lbl_3_bss_7EE40;
+    u8 *slot = (u8 *)&lbl_3_bss_7EE40;
     slot += index * 0x2060;
     return (Obj_3_bss_7EE40 *)slot;
 }

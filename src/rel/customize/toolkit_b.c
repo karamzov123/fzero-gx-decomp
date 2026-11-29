@@ -673,9 +673,9 @@ void (*vertex_callback)(fn_3_273F4_FontDrawPacket* packet, fn_3_273F4_FontVertex
 u32 unk_54;
 };
 
-struct fn_3_20374_Arg0 { u32 unk_0, unk_4, unk_8; };
+struct fn_3_20374_Arg0 { u32 unk_0; f32 unk_4; u32 unk_8; };
 
-struct fn_3_20748_Arg0 { u32 unk_0, unk_4, unk_8; };
+struct fn_3_20748_Arg0 { u32 unk_0; f32 unk_4; u32 unk_8; };
 
 typedef struct {
     u8 pad_0[0x390];
@@ -4445,7 +4445,7 @@ __declspec(section ".fzgxpool") static void fzgx_pool_prime17(void) {
     s = 3.5999999046325684f;
 }
 #pragma section code_type ".text"
-struct fn_3_20374_Arg0 { u32 unk_0, unk_4, unk_8; };
+struct fn_3_20374_Arg0 { u32 unk_0; f32 unk_4; u32 unk_8; };
 typedef struct { s16 unk_0; u16 pad; u32 unk_4; } Entry;
 s32 fn_3_20374(struct fn_3_20374_Arg0 *arg0) {
 const struct fn_3_20374_lbl_3_rodata_768 *p_lbl_3_rodata_768;
@@ -4464,7 +4464,7 @@ loc_14=*arg0;
 p_lbl_3_rodata_768=&(*((const struct fn_3_20374_lbl_3_rodata_768 *)&lbl_3_rodata_768));
 fn_80008BEC(&lbl_3_bss_A2468.pad_0[4],0,12);
 fn_80008BEC(&lbl_3_bss_A2468.pad_0[16],0,12);
-lbl_3_bss_A2468.unk_14=*(f32*)&loc_14.unk_4;
+lbl_3_bss_A2468.unk_14=loc_14.unk_4;
 fn_8006F038( (Vec3 *)((Sig_fn_8006F038_Vec3*)&lbl_3_bss_A2468.pad_0[4]), (Vec3 *)((Sig_fn_8006F038_Vec3*)&lbl_3_bss_A2468.pad_0[16]),0);
 lbl_8006DCDC();
 v1=0.7f;
@@ -5108,7 +5108,7 @@ __declspec(section ".fzgxpool") static void fzgx_pool_prime17(void) {
     s = 3.5999999046325684f;
 }
 #pragma section code_type ".text"
-struct fn_3_20748_Arg0 { u32 unk_0, unk_4, unk_8; };
+struct fn_3_20748_Arg0 { u32 unk_0; f32 unk_4; u32 unk_8; };
 typedef struct { s16 unk_0; u16 pad; u32 unk_4; } fn_3_20748_Entry;
 s32 fn_3_20748(struct fn_3_20748_Arg0 *arg0) {
 const struct fn_3_20374_lbl_3_rodata_768 *p_lbl_3_rodata_768;
@@ -5126,7 +5126,7 @@ loc_14=*arg0;
 p_lbl_3_rodata_768=&(*((const struct fn_3_20374_lbl_3_rodata_768 *)&lbl_3_rodata_768));
 fn_80008BEC(&lbl_3_bss_A2468.pad_0[4],0,12);
 fn_80008BEC(&lbl_3_bss_A2468.pad_0[16],0,12);
-lbl_3_bss_A2468.unk_14=*(f32*)&loc_14.unk_4;
+lbl_3_bss_A2468.unk_14=loc_14.unk_4;
 fn_8006F038( (Vec3 *)((Sig_fn_8006F038_Vec3*)&lbl_3_bss_A2468.pad_0[4]), (Vec3 *)((Sig_fn_8006F038_Vec3*)&lbl_3_bss_A2468.pad_0[16]),0);
 lbl_8006DCDC();
 v1=0.7f;

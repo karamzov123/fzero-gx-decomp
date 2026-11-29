@@ -3227,7 +3227,7 @@ typedef struct {
     f32 f_114;
     u32 f_118;
     u8 pad_11c[0x5e4];
-    u32 f_700;
+    void *f_700;
 } Mgr_27E34;
 
 /* fn_1_27E34 */
@@ -6808,7 +6808,7 @@ s32 fn_1_27E34(Object *arg0)
         k = obj->g_494;
         ctx.b->m_3c &= k->b->m_3c;
         ctx.a->m_3c &= k->a->m_3c;
-        ((Mgr_27E34 *)fn_1_14F04())->f_700 = (u32)&ctx;
+        ((Mgr_27E34 *)fn_1_14F04())->f_700 = &ctx;
     }
 
     if (fn_1_2A500((void *)obj, (void *)&obj->v_1d4, (void *)&cur, (void *)&out, (void *)mode, (void *)&dist)) {
@@ -9119,11 +9119,10 @@ s32 fn_1_2BF8C(u32 arg0) {
     lbl_801A66CC->delta.y = *(f32 *)((u8 *)arg0 + 1340);
     lbl_801A66CC->delta.z = *(f32 *)((u8 *)arg0 + 1356);
     loc_8.x = *(f32 *)(arg0 + 1440);
-    v8 = (u32)&lbl_801A66CC->delta;
     loc_8.y = *(f32 *)(arg0 + 1456);
     loc_8.z = *(f32 *)(arg0 + 1472);
     v0 = (*(f32 *)(arg0 + 1304));
-    lbl_8006D5A4((void *)v8, &loc_8, (void *)(arg0 + 124), v0);
+    lbl_8006D5A4(&lbl_801A66CC->delta, &loc_8, (void *)(arg0 + 124), v0);
     v0 = (*(f32 *)(arg0 + 1304));
     v8 = (arg0 + 1312);
     fn_80008DB4((void *)v8, v0, (void *)(arg0 + 1428), (void *)(arg0 + 236));

@@ -1029,7 +1029,6 @@ s32 fn_8008C730(u32 arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg4) {
     return v1;
 }
 
-#pragma auto_inline on
 DSError fn_8008C87C(const void *addr, size_t length, ValidMemoryOptions readWriteable) {
     DSError err = DS_InvalidMemory;
     const u8 *start;

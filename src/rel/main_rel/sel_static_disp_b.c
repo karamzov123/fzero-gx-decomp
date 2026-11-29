@@ -321,7 +321,7 @@ struct fn_1_14267C_lbl_1_rodata_92C0 {
 };
 
 /* fn_1_14267C */
-struct fn_1_14267C_lbl_1_data_1E5C0 { u32 unk_0,unk_4,unk_8,unk_C,unk_10,unk_14,unk_18,unk_1C,unk_20,unk_24,unk_28,unk_2C,unk_30; };
+struct fn_1_14267C_lbl_1_data_1E5C0 { u32 unk_0,unk_4,unk_8; f32 unk_C,unk_10,unk_14; u32 unk_18,unk_1C,unk_20,unk_24,unk_28,unk_2C,unk_30; };
 
 /* fn_1_14267C */
 struct PanelPoolU32 { u32 v; };
@@ -1991,9 +1991,9 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
   fn_800737E4((void *)&loc_D4,1);
   q=&lbl_1_data_1E5C0;
   loc_A0=*q;
-  *(f32 *)&loc_A0.unk_C=0.3f;
-  *(f32 *)&loc_A0.unk_10=0.7f;
-  *(f32 *)&loc_A0.unk_14=-1.0f;
+  loc_A0.unk_C=0.3f;
+  loc_A0.unk_10=0.7f;
+  loc_A0.unk_14=-1.0f;
   fn_1_F7870(&loc_A0);
   fn_1_149CA4(48,69,180,270);
   lbl_8006D7F4(fn_1_520F8(138),208.0f,-1000.0f);
