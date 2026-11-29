@@ -3391,9 +3391,8 @@ u32 fn_3_3E58(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     v1 = *(u32 *)(v1);
     t3 = fn_1_A176C(v1, v0);
     v1 = t3;
-    v0 = (u32)&lbl_3_bss_120;
     v1 = 133;
-    *(u32 *)((u8 *)v0 + 0) = -1;
+    *(u32 *)&lbl_3_bss_120 = -1;
     t4 = fn_1_47F74(v1);
     v1 = t4;
     v1 = 161;
@@ -3796,12 +3795,14 @@ s32 fn_3_4538(void) {
     if (fn_1_F7BE4(lbl_3_data_C4)) {
         s16 selection = lbl_3_data_C4;
         s32 offset = v2 * 0x81C0;
-        *(u8 *)((u32)&lbl_3_bss_140 + 0x81A0 + offset) = selection;
+        u8 *base = (u8 *)&lbl_3_bss_140 + 0x81A0;
+        base[offset] = selection;
         ((Obj_3_bss_140 *)((u8 *)&lbl_3_bss_140 + offset))->unk_5 = selection;
     } else {
         u8 selection = ((struct SaveRecord *)lbl_3_bss_243C0)->machine;
         s32 offset = v2 * 0x81C0;
-        *(u8 *)((u32)&lbl_3_bss_140 + 0x81A0 + offset) = selection;
+        u8 *base = (u8 *)&lbl_3_bss_140 + 0x81A0;
+        base[offset] = selection;
         ((Obj_3_bss_140 *)((u8 *)&lbl_3_bss_140 + offset))->unk_5 = selection;
     }
     if (fn_1_F7BE4(lbl_3_data_C4) && fn_3_837C(p_lbl_3_bss_F0->unk_8) == 1) {
@@ -8217,7 +8218,7 @@ struct fn_3_968C_fn_3_968C_lbl_3_data_11D8 {
 extern u32 fn_1_12A2B8(u32);
 extern u32 fn_1_12A2D0(u32);
 extern u32 fn_1_12A734(u32);
-extern u32 fn_1_14DC68(u32, u32);
+extern u32 fn_1_14DC68(const void *, u32);
 extern u32 fn_3_7B94(void);
 
 void fn_3_968C(u32 arg0) {
@@ -8233,7 +8234,7 @@ void fn_3_968C(u32 arg0) {
     t1 = fn_1_12A2D0(v0);
     v0 = t1;
     }
-    fn_1_14DC68((u32)&lbl_3_bss_6DE20, 25);
+    fn_1_14DC68(&lbl_3_bss_6DE20, 25);
     fn_1_12A2B8(0);
     v1 = (*(struct fn_3_968C_fn_3_968C_lbl_3_data_11D8 *)&lbl_3_data_11D8).unk_0;
     if ((s32)v1 != -1) {
@@ -8285,8 +8286,7 @@ void fn_3_9710(u32 arg0, u32 arg1) {
     fn_1_12A2D0(v0);
     }
     v1 = 25;
-    v0 = (u32)&lbl_3_bss_6DE20;
-    fn_1_14DC68((void *)v0, v1);
+    fn_1_14DC68(&lbl_3_bss_6DE20, v1);
     v0 = 0;
     fn_1_12A2B8(v0);
     v0 = *(u32 *)&lbl_3_data_11D8;
@@ -9064,7 +9064,7 @@ extern u32 lbl_3_bss_243C0[8304];
 extern void fn_1_A2D84(u32);
 extern u32 fn_1_151E20(u32, s16);
 extern void fn_1_151E74(u32 *, s16, int);
-extern void fn_80008BA8(u32, u32, u32);
+extern void fn_80008BA8(void *, const void *, u32);
 extern s32 memcmp(u32, u32, u32);
 
 /* Layout primer: touches the .bss objects in retail order (dropped at integration). */
@@ -9175,7 +9175,7 @@ s32 fn_3_9CA8(void) {
     lbl_3_bss_7EC08 = value_2;
 
     save = (u8 *)&lbl_3_bss_140 + slot * 0x81C0;
-    fn_80008BA8((u32)(save + 0x81A4), (u32)&lbl_3_bss_20, 0x18);
+    fn_80008BA8(save + 0x81A4, &lbl_3_bss_20, 0x18);
 
     if ((lbl_1_bss_9F8[index].unk_8 >> 9) & 1) {
         result = 13;

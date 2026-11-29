@@ -1770,11 +1770,11 @@ __declspec(section ".fzgxpool") static void fzgx_pool_prime7(void) {
 #pragma section code_type ".text"
 
 /* one past the camera state block: a field address equal to it has no value to show */
-#define END_ADDR ((u32)&lbl_1_bss_10D8__fzgx_offset_6C)
+#define END_ADDR ((void *)&lbl_1_bss_10D8__fzgx_offset_6C)
 
-/* the field address is advanced through a pointer cast so the offset stays on the
+/* the field address is advanced through a byte pointer so the offset stays on the
  * address variable (retail: addi r3, r3, 0xc; lfs f1, 0x0(r3)) */
-#define ADVANCE(off) p = (u32)((u8 *)p + (off))
+#define ADVANCE(off) p = (void *)((u8 *)p + (off))
 #define FIELD(type) (*(type *)p)
 
 #define SELECT_COLOR(n) \
@@ -1793,7 +1793,7 @@ void fn_1_CC5C(void) {
     u8 idx;
     u16 x;
     u16 y;
-    u32 p;
+    void *p;
 
     idx = fzgx_pool_fn_1_CC5C_menu_cursor;
     x = (idx % 4) * 150;
@@ -1808,7 +1808,7 @@ void fn_1_CC5C(void) {
         SELECT_COLOR(0);
         fn_1_4A0D8(fzgx_pool_fn_1_CC5C_fmt_1C0);
         SELECT_COLOR(1);
-        p = (u32)&fzgx_pool_fn_1_CC5C_menu_cursor;
+        p = (u8 *)&fzgx_pool_fn_1_CC5C_menu_cursor;
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_1D0, fzgx_pool_fn_1_CC5C_menu_cursor);
         SELECT_COLOR(2);
         fn_1_4A0D8(fzgx_pool_fn_1_CC5C_fmt_1D8);
@@ -1817,11 +1817,11 @@ void fn_1_CC5C(void) {
         SELECT_COLOR(4);
         fn_1_4A0D8(fzgx_pool_fn_1_CC5C_fmt_1F0);
         SELECT_COLOR(5);
-        p = (u32)&fzgx_obj_lbl_1_bss_104C;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_104C;
         ADVANCE(12);
         PRINT_VALUE2(fzgx_pool_fn_1_CC5C_fmt_200, FIELD(f32));
         SELECT_COLOR(6);
-        p = (u32)&fzgx_obj_lbl_1_bss_104C;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_104C;
         ADVANCE(8);
         PRINT_VALUE2(fzgx_pool_fn_1_CC5C_fmt_20C, FIELD(u32));
         SELECT_COLOR(7);
@@ -1851,78 +1851,78 @@ void fn_1_CC5C(void) {
         SELECT_COLOR(19);
         fn_1_4A0D8(fzgx_pool_fn_1_CC5C_fmt_2BC);
         SELECT_COLOR(20);
-        p = (u32)&fzgx_obj_lbl_1_bss_104C;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_104C;
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_2C0, fzgx_obj_lbl_1_bss_104C);
         SELECT_COLOR(21);
-        p = (u32)&fzgx_obj_camera_state;
+        p = (u8 *)&fzgx_obj_camera_state;
         ADVANCE(28);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_2CC, FIELD(f32));
         SELECT_COLOR(22);
-        p = (u32)&fzgx_obj_camera_state;
+        p = (u8 *)&fzgx_obj_camera_state;
         ADVANCE(32);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_2D8, FIELD(s16));
         SELECT_COLOR(23);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(4);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_2E8, FIELD(f32));
         SELECT_COLOR(24);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(8);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_2F8, FIELD(f32));
         SELECT_COLOR(25);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(12);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_304, FIELD(f32));
         SELECT_COLOR(26);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(16);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_310, FIELD(f32));
         SELECT_COLOR(27);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(20);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_2F8, FIELD(f32));
         SELECT_COLOR(28);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(24);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_304, FIELD(f32));
         SELECT_COLOR(29);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(28);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_320, FIELD(f32));
         SELECT_COLOR(30);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(32);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_330, FIELD(s16));
         SELECT_COLOR(31);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(40);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_340, FIELD(f32));
         SELECT_COLOR(32);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(44);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_2F8, FIELD(f32));
         SELECT_COLOR(33);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(48);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_304, FIELD(f32));
         SELECT_COLOR(34);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(52);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_310, FIELD(f32));
         SELECT_COLOR(35);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(56);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_2F8, FIELD(f32));
         SELECT_COLOR(36);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(60);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_304, FIELD(f32));
         SELECT_COLOR(37);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(64);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_320, FIELD(f32));
         SELECT_COLOR(38);
-        p = (u32)&fzgx_obj_lbl_1_bss_10D8;
+        p = (u8 *)&fzgx_obj_lbl_1_bss_10D8;
         ADVANCE(68);
         PRINT_VALUE(fzgx_pool_fn_1_CC5C_fmt_330, FIELD(s16));
     }

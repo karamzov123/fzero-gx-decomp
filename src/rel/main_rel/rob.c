@@ -4526,8 +4526,8 @@ extern u32 fn_1_4247C(void *, u32, void *);
 extern void fn_1_426AC(Sig_fn_1_426AC_Fn1426ACObject *, void *);
 extern void fn_1_426C(s32 value);
 extern void fn_1_426E4(void *arg0, void *arg1);
-extern void fn_1_4270C(void *arg0, s32 arg1, u32 arg2);
-extern void fn_1_42AD0(void *, s32, u16, s32, u16);
+extern void fn_1_4270C(void *arg0, const void *arg1, u32 arg2);
+extern void fn_1_42AD0(void *, const void *, u16, s32, u16);
 extern void fn_1_42E74(void *);
 extern void fn_1_43058(Fn8F62CModel *model, u32 arg1, u32 arg2, f32 value);
 extern void fn_1_43120(void *object, u32 index, Vec3 *vector);
@@ -9351,7 +9351,7 @@ void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {
             blendIn.a[2] = 0xFFFF;
             blendIn.a[3] = rate;
             blendIn.a[1] = rate;
-            fn_1_4270C(arg0->obj, (s32)&blendIn, arg0->motion = id);
+            fn_1_4270C(arg0->obj, &blendIn, arg0->motion = id);
             fn_1_42E74(arg0->obj);
         }
         id = fn_1_41488(arg0->obj->names, lbl_1_data_26DC0[arg0->kind]);
@@ -9363,16 +9363,16 @@ void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {
         current.a[3] = rate;
         current.a[1] = rate;
         if (arg0->blend <= 0.0f) {
-            fn_1_4270C(arg0->obj, (s32)&current, arg0->motion = id);
+            fn_1_4270C(arg0->obj, &current, arg0->motion = id);
         } else {
-            fn_1_42AD0(arg0->obj, (s32)&current, arg0->motion = id, 100, 84);
+            fn_1_42AD0(arg0->obj, &current, arg0->motion = id, 100, 84);
         }
         if (arg0->unk_1B0 != NULL && arg0->unk_1B4 != NULL) {
             rate = 100.0f * arg0->volume;
             sub.a[2] = 0xFFFF;
             sub.a[3] = rate;
             sub.a[1] = rate;
-            fn_1_4270C(arg0->unk_1B0, (s32)&sub, arg0->unk_1A8);
+            fn_1_4270C(arg0->unk_1B0, &sub, arg0->unk_1A8);
         }
     }
 }

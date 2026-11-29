@@ -2291,8 +2291,7 @@ f32 arg2;
     v5 = v25;
     }
     if (loc_50.owner == 0) {
-    v1 = (u32)&loc_50;
-    t3 = (memset( (void *)(v1), 0, 232));
+    t3 = (memset( (void *)(&loc_50), 0, 232));
     v1 = (s32)(t3);
     v26 = *(s16 *)(arg0 + 24);
     loc_50.id = v26;
@@ -2453,7 +2452,6 @@ f32 arg2;
     t15 = fn_1_584AC();
     v1 = t15;
     v59 = (v1 & 0xFFFF);
-    v1 = (u32)&loc_50;
     v47 = v59;
     v47 = ((v47 / 32767.0f));
     v47 = ((0.5f * v47));
@@ -2462,7 +2460,7 @@ f32 arg2;
     loc_50.color.x = v47;
     loc_50.color.y = v47;
     loc_50.color.z = v47;
-    t16 = fn_1_58F50((const void *)v1);
+    t16 = fn_1_58F50(&loc_50);
     v1 = t16;
     v47 = 2.0f;
     v9 = (v9 - v47);

@@ -15248,7 +15248,7 @@ void fn_1_C2454(void) {
 #define PH(off) (*(s16 *)((u8 *)&packet + (off)))
 
 static inline const char *fn_1_C24A4_string(u32 off) {
-    u32 address = (u32)&lbl_1_data_3B74C;
+    u8 *address = (u8 *)&lbl_1_data_3B74C;
     address += lbl_801A66B4 << 2;
     return *(const char **)(address + off);
 }

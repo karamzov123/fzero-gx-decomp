@@ -3,14 +3,15 @@
 #include "font.h"
 
 typedef struct {
-    u8 unk_0;
-    u8 unk_1;
-    u8 unk_2;
-    u8 pad_3[0x1];
-    u8 unk_4;
-    u8 unk_5;
-    u8 unk_6;
-    u8 pad_7[0x1];
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} Color;
+
+typedef struct {
+    Color prev;
+    Color cur;
     u32 unk_8;
     u8 unk_C;
     u8 unk_D;
@@ -25,13 +26,6 @@ typedef struct {
     s16 unk_20;
     u8 pad_22[0x6];
 } Obj_3_bss_A2410;
-
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} Color;
 
 typedef struct BorderColor { u8 r, g, b, a; } BorderColor;
 
@@ -85,7 +79,7 @@ Obj_3_bss_A2410 lbl_3_bss_A2410;
 void fn_3_17098(void) {
     lbl_3_bss_A2410.unk_8 = 0x40000000;
     lbl_3_bss_A2410.unk_C = 0;
-    *(Color *)&lbl_3_bss_A2410.unk_4 = lbl_3_data_35C0[lbl_3_bss_A2410.unk_C];
+    lbl_3_bss_A2410.cur = lbl_3_data_35C0[lbl_3_bss_A2410.unk_C];
     lbl_3_bss_A2410.unk_10 = 0;
     lbl_3_bss_A2410.unk_12 = 0;
     lbl_3_bss_A2410.unk_14 = 0;
@@ -118,10 +112,10 @@ void fn_3_17100(void) {
     if (((lbl_1_bss_9F8[lbl_3_bss_A2410.unk_D].unk_12 >> 7) & 0x1) != 0) {
     v3 = lbl_3_bss_A2410.unk_C;
     if ((v3 - 4) < 0) {
-    lbl_3_bss_A2410.unk_4 = lbl_3_bss_A2410.unk_10;
-    lbl_3_bss_A2410.unk_5 = lbl_3_bss_A2410.unk_12;
-    lbl_3_bss_A2410.unk_6 = lbl_3_bss_A2410.unk_14;
-    *(u32 *)&lbl_3_bss_A2410.unk_0 = ((u32 *)&lbl_3_data_35C0)[v3];
+    lbl_3_bss_A2410.cur.r = lbl_3_bss_A2410.unk_10;
+    lbl_3_bss_A2410.cur.g = lbl_3_bss_A2410.unk_12;
+    lbl_3_bss_A2410.cur.b = lbl_3_bss_A2410.unk_14;
+    lbl_3_bss_A2410.prev = lbl_3_data_35C0[v3];
     fn_1_A2D84(0xA9150600);
     lbl_3_bss_A2410.unk_E = lbl_3_bss_A2410.unk_C;
     lbl_3_bss_A2410.unk_C = 2;
@@ -129,7 +123,7 @@ void fn_3_17100(void) {
     lbl_3_bss_A2410.unk_1C = 0.0f;
     } else {
     lbl_3_bss_A2410.unk_8 = 0x40000000;
-    *(u32 *)&lbl_3_bss_A2410.unk_0 = ((u32 *)&lbl_3_data_35C0)[v3];
+    lbl_3_bss_A2410.prev = lbl_3_data_35C0[v3];
     fn_1_A2D84(0xA9150600);
     lbl_3_bss_A2410.unk_C -= 4;
     lbl_3_bss_A2410.unk_1C = 0.0f;
@@ -141,7 +135,7 @@ void fn_3_17100(void) {
     if ((v0 + 4) < 16) {
     v12 = (v0 << 2);
     lbl_3_bss_A2410.unk_8 = 0x40000000;
-    *(u32 *)&lbl_3_bss_A2410.unk_0 = *(u32 *)((u8 *)&lbl_3_data_35C0 + v12);
+    lbl_3_bss_A2410.prev = *(Color *)((u8 *)&lbl_3_data_35C0 + v12);
     fn_1_A2D84(0xA9150600);
     lbl_3_bss_A2410.unk_C += 4;
     lbl_3_bss_A2410.unk_1C = 0.0f;
@@ -152,7 +146,7 @@ void fn_3_17100(void) {
     v14 = lbl_3_bss_A2410.unk_C;
     if (v14 % 4 != 0) {
     lbl_3_bss_A2410.unk_8 = 0x40000000;
-    *(u32 *)&lbl_3_bss_A2410.unk_0 = ((u32 *)&lbl_3_data_35C0)[v14];
+    lbl_3_bss_A2410.prev = lbl_3_data_35C0[v14];
     fn_1_A2D84(0xA9150600);
     lbl_3_bss_A2410.unk_1C = 0.0f;
     lbl_3_bss_A2410.unk_C--;
@@ -163,7 +157,7 @@ void fn_3_17100(void) {
     v15 = lbl_3_bss_A2410.unk_C;
     if (v15 % 4 != 3) {
     lbl_3_bss_A2410.unk_8 = 0x40000000;
-    *(u32 *)&lbl_3_bss_A2410.unk_0 = ((u32 *)&lbl_3_data_35C0)[v15];
+    lbl_3_bss_A2410.prev = lbl_3_data_35C0[v15];
     fn_1_A2D84(0xA9150600);
     lbl_3_bss_A2410.unk_1C = 0.0f;
     lbl_3_bss_A2410.unk_C++;
@@ -190,9 +184,9 @@ void fn_3_17100(void) {
     if (lbl_3_bss_A2410.unk_C >= 3) {
     lbl_3_bss_A2410.unk_C = lbl_3_bss_A2410.unk_E;
     lbl_3_bss_A2410.unk_8 = 0x40000000;
-    lbl_3_bss_A2410.unk_0 = lbl_3_bss_A2410.unk_10;
-    lbl_3_bss_A2410.unk_1 = lbl_3_bss_A2410.unk_12;
-    lbl_3_bss_A2410.unk_2 = lbl_3_bss_A2410.unk_14;
+    lbl_3_bss_A2410.prev.r = lbl_3_bss_A2410.unk_10;
+    lbl_3_bss_A2410.prev.g = lbl_3_bss_A2410.unk_12;
+    lbl_3_bss_A2410.prev.b = lbl_3_bss_A2410.unk_14;
     lbl_3_bss_A2410.unk_1C = 0.0f;
     fn_3_177AC(lbl_3_data_35C0[lbl_3_bss_A2410.unk_C]);
     } else {
@@ -206,8 +200,7 @@ void fn_3_17100(void) {
     if (((v0 >> 4) & 0x1) != 0 || ((v0 >> 5) & 0x1) != 0) {
     v32 = (&lbl_3_bss_A2410.unk_10)[lbl_3_bss_A2410.unk_C];
     fn_3_177AC((Color){lbl_3_bss_A2410.unk_10, lbl_3_bss_A2410.unk_12, lbl_3_bss_A2410.unk_14, 255});
-    v0 = (u32)&lbl_3_bss_A2410;
-    if ((*(s16 *)((u8 *)v0 + 32)) > 40) {
+    if (lbl_3_bss_A2410.unk_20 > 40) {
     v1 = (lbl_1_bss_BF0[lbl_3_bss_A2410.unk_D].unk_8);
     if (v1 < 0.0f) {
     v34 = -8;
@@ -216,7 +209,7 @@ void fn_3_17100(void) {
     }
     v34 = (s16)v34;
     } else {
-    if ((*(s16 *)((u8 *)v0 + 32)) > 20) {
+    if (lbl_3_bss_A2410.unk_20 > 20) {
     v1 = (lbl_1_bss_BF0[lbl_3_bss_A2410.unk_D].unk_8);
     if (v1 < 0.0f) {
     v34 = -4;
@@ -234,7 +227,7 @@ void fn_3_17100(void) {
     v34 = (s16)v34;
     }
     }
-    if ((*(s16 *)((u8 *)v0 + 32)) >= 20) {
+    if (lbl_3_bss_A2410.unk_20 >= 20) {
     (&lbl_3_bss_A2410.unk_10)[lbl_3_bss_A2410.unk_C] = ((&lbl_3_bss_A2410.unk_10)[lbl_3_bss_A2410.unk_C] + (s16)v34) < 0 ? 0 : ((&lbl_3_bss_A2410.unk_10)[lbl_3_bss_A2410.unk_C] + (s16)v34) > 255 ? 255 : ((&lbl_3_bss_A2410.unk_10)[lbl_3_bss_A2410.unk_C] + (s16)v34);
     } else {
     v37 = lbl_1_bss_D58.unk_12;
@@ -244,10 +237,10 @@ void fn_3_17100(void) {
     }
     v1 = (lbl_1_bss_BF0[lbl_3_bss_A2410.unk_D].unk_8);
     if (__fabs(v1) >= 0.8f) {
-    v40 = *(s16 *)((u8 *)v0 + 32);
-    *(u16 *)((u8 *)v0 + 32) = (v40 + 1);
+    v40 = lbl_3_bss_A2410.unk_20;
+    lbl_3_bss_A2410.unk_20 = (v40 + 1);
     } else {
-    *(u16 *)((u8 *)v0 + 32) = 0;
+    lbl_3_bss_A2410.unk_20 = 0;
     }
     v41 = (&lbl_3_bss_A2410.unk_10)[lbl_3_bss_A2410.unk_C];
     if (v41 != 0 && v41 != 255 && v32 != (s32)v41) {
@@ -260,13 +253,13 @@ void fn_3_17100(void) {
 
 /* fzgx:begin fn_3_177AC */
 void fn_3_177AC(Color color) {
-    *(Color *)&lbl_3_bss_A2410.unk_4 = color;
+    lbl_3_bss_A2410.cur = color;
     if (__rlwnm(lbl_3_bss_A2410.unk_8, 3, 31, 31)) {
         Color prev = {0, 0, 0, 255};
         prev.r = lbl_3_bss_A2410.unk_10;
         prev.g = lbl_3_bss_A2410.unk_12;
         prev.b = lbl_3_bss_A2410.unk_14;
-        *(Color *)&lbl_3_bss_A2410.unk_0 = prev;
+        lbl_3_bss_A2410.prev = prev;
         lbl_3_bss_A2410.unk_10 = color.r;
         lbl_3_bss_A2410.unk_12 = color.g;
         lbl_3_bss_A2410.unk_14 = color.b;
@@ -275,8 +268,8 @@ void fn_3_177AC(Color color) {
 /* fzgx:end fn_3_177AC */
 
 /* fzgx:begin fn_3_17820 */
-u32 fn_3_17820(void) {
-    return *(u32 *)&lbl_3_bss_A2410.unk_4;
+Color fn_3_17820(void) {
+    return lbl_3_bss_A2410.cur;
 }
 /* fzgx:end fn_3_17820 */
 
@@ -347,13 +340,13 @@ void fn_3_17854(void) {
     pkt.y = 91.0f;
     pkt.z = 40.0f;
     if (__rlwnm(EDITOR.unk_8, 2, 31, 31) && !__rlwnm(EDITOR.unk_8, 3, 31, 31)) {
-        pkt.color[0] = EDITOR.unk_0 * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].r;
-        pkt.color[1] = EDITOR.unk_1 * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].g;
-        pkt.color[2] = EDITOR.unk_2 * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].b;
+        pkt.color[0] = EDITOR.prev.r * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].r;
+        pkt.color[1] = EDITOR.prev.g * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].g;
+        pkt.color[2] = EDITOR.prev.b * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].b;
     } else if (EDITOR.unk_8 & 0xA0000000) {
-        pkt.color[0] = EDITOR.unk_0 * (1.0f - EDITOR.unk_1C) + EDITOR.unk_10 * EDITOR.unk_1C;
-        pkt.color[1] = EDITOR.unk_1 * (1.0f - EDITOR.unk_1C) + EDITOR.unk_12 * EDITOR.unk_1C;
-        pkt.color[2] = EDITOR.unk_2 * (1.0f - EDITOR.unk_1C) + EDITOR.unk_14 * EDITOR.unk_1C;
+        pkt.color[0] = EDITOR.prev.r * (1.0f - EDITOR.unk_1C) + EDITOR.unk_10 * EDITOR.unk_1C;
+        pkt.color[1] = EDITOR.prev.g * (1.0f - EDITOR.unk_1C) + EDITOR.unk_12 * EDITOR.unk_1C;
+        pkt.color[2] = EDITOR.prev.b * (1.0f - EDITOR.unk_1C) + EDITOR.unk_14 * EDITOR.unk_1C;
         pkt.color[3] = 255;
     }
     pkt.flags = 5;
