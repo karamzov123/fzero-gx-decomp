@@ -7,11 +7,13 @@ typedef struct Sig_fn_12_48C4_MovieEntry {
 typedef struct MovieInner {
     u32 unk0;
     u32 unk4;
-    u32 pad8[3];
+    u32 unk8;
+    u32 unkC;
+    u32 unk10;
     u32 unk14;
 } MovieInner;
 extern u32 lbl_12_bss_C;
-extern u32 lbl_12_bss_10[300];
+extern MovieInner lbl_12_bss_10;
 extern void fn_12_48A0(u32 *value);
 extern void fn_12_354C(void *arg);
 extern u8 lbl_12_rodata_448[160];
@@ -39,7 +41,7 @@ u32 fn_12_307C(void) {
 /* --- rel/movie_module/fn_12_308C.c --- */
 
 u32 fn_12_308C(void) {
-    return lbl_12_bss_10[5];
+    return lbl_12_bss_10.unk14;
 }
 /* fzgx:end fn_12_308C */
 
@@ -52,10 +54,10 @@ void fn_12_309C(u32 a, u32 b, u32 c) {
     u32 count;
     u32 value;
 
-    callback = (Fn12Callback)lbl_12_bss_10[2];
-    count = lbl_12_bss_10[4];
-    value = lbl_12_bss_10[3];
-    lbl_12_bss_10[4] = count + 1;
+    callback = (Fn12Callback)lbl_12_bss_10.unk8;
+    count = lbl_12_bss_10.unk10;
+    value = lbl_12_bss_10.unkC;
+    lbl_12_bss_10.unk10 = count + 1;
     if (callback != 0) {
         callback(value, c);
     }
@@ -81,7 +83,7 @@ void fn_12_30E8(MovieModule *movie) {
         movie->field_00 = 0;
         fn_12_48A0( (u32 *)(void *)(arg0));
         fn_12_354C(arg1);
-        lbl_12_bss_10[0]--;
+        lbl_12_bss_10.unk0--;
     }
 }
 /* fzgx:end fn_12_30E8 */
@@ -110,10 +112,10 @@ static inline void report(u8 *text) {
  Fn12Callback callback;
  u32 count;
  u32 value;
- callback = (Fn12Callback)lbl_12_bss_10[2];
- count = lbl_12_bss_10[4];
- value = lbl_12_bss_10[3];
- lbl_12_bss_10[4] = count + 1;
+ callback = (Fn12Callback)lbl_12_bss_10.unk8;
+ count = lbl_12_bss_10.unk10;
+ value = lbl_12_bss_10.unkC;
+ lbl_12_bss_10.unk10 = count + 1;
  if (callback != 0) callback(value, (u32)text);
 }
 static inline void destroy(MovieModule_u1 *movie) {
@@ -123,13 +125,13 @@ static inline void destroy(MovieModule_u1 *movie) {
  movie->field_00 = 0;
  fn_12_48A0(arg0);
  fn_12_354C(arg1);
- lbl_12_bss_10[0]--;
+ lbl_12_bss_10.unk0--;
  }
 }
 static inline MovieModule_u1 *find_slot(void) {
- MovieModule_u1 *v1 = (MovieModule_u1 *)((u8 *)lbl_12_bss_10 + 24);
+ MovieModule_u1 *v1 = (MovieModule_u1 *)((u8 *)&lbl_12_bss_10 + 24);
  s32 v0;
- for (v0 = 0; v0 < (s32)lbl_12_bss_10[1]; v0++) {
+ for (v0 = 0; v0 < (s32)lbl_12_bss_10.unk4; v0++) {
  if ((s32)v1->field_00 == 0) return v1;
  v1++;
  }
@@ -176,7 +178,7 @@ MovieModule_u1 *fn_12_3148(u32 arg0, s32 arg1) {
  return 0;
  }
  v1->field_2c = v2;
- lbl_12_bss_10[0]++;
+ lbl_12_bss_10.unk0++;
  return v1;
 }
 /* fzgx:end fn_12_3148 */
@@ -184,8 +186,8 @@ MovieModule_u1 *fn_12_3148(u32 arg0, s32 arg1) {
 /* fzgx:begin fn_12_33BC */
 /* --- rel/movie_module/fn_12_33BC.c --- */
 void fn_12_33BC(u32 a, u32 b) {
-    lbl_12_bss_10[2] = a;
-    lbl_12_bss_10[3] = b;
+    lbl_12_bss_10.unk8 = a;
+    lbl_12_bss_10.unkC = b;
 }
 /* fzgx:end fn_12_33BC */
 
@@ -202,31 +204,7 @@ void fn_12_33D0(void) {
 }
 /* fzgx:end fn_12_33D0 */
 
-/* fzgx:begin fn_12_341C noprologue */
-#include "types.h"
-
-typedef struct MovieInner {
-    u32 unk0;
-    u32 unk4;
-    u32 pad8[3];
-    u32 unk14;
-} MovieInner;
-
-typedef struct MovieBss {
-    s32 count;
-    u32 unk4;
-    MovieInner inner;
-    u8 pad[0x4a8 - sizeof(MovieInner)];
-    const void *unk4B0;
-} MovieBss;
-
-extern u8 lbl_12_rodata_448[160];
-extern void fn_12_3D624(MovieInner *);
-extern void fn_12_4A18(void);
-extern void fn_12_4938(void);
-extern void fn_12_35F0(void);
-extern void *memset(void *, int, u32);
-
+/* fzgx:begin fn_12_341C */
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 s32 lbl_12_bss_8;
 u32 lbl_12_bss_C;

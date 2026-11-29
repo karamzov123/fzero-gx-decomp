@@ -280,18 +280,8 @@ typedef struct SFXFrameInfo {
     s32 field_74;
 } SFXFrameInfo;
 
-typedef struct Sig_fn_12_1578_MovieState {
-    int pad0;
-    int value;
-} Sig_fn_12_1578_MovieState;
-
-typedef struct Sig_fn_12_1578_MovieData {
-    int mode;
-    int value;
-    unsigned char pad[0x3c];
-    int field44;
-    int field48;
-} Sig_fn_12_1578_MovieData;
+typedef MovieState Sig_fn_12_1578_MovieState;
+typedef MovieData Sig_fn_12_1578_MovieData;
 
 typedef struct MovieArgs {
     int a;
@@ -347,7 +337,7 @@ extern void fn_12_3CB74(CFTYcc420Planar *source, CFTArgb8888Output *destination,
 extern void fn_12_3E09C(const void *source, void *destination, s32 width, s32 height);
 extern void fn_12_1F84(MovieArg0 *arg0, MovieArg1 *arg1, s32 arg2);
 extern void fn_12_21C8(SFXHandle *handle, SFXFrameInfo *frame, void *output);
-extern void fn_12_1578();
+extern void fn_12_1578(MovieState *state, MovieData *data, int arg);
 extern void fn_12_3D738();
 extern void fn_12_2F04();
 
@@ -860,8 +850,7 @@ void fn_12_13D0(u32 arg0, struct fn_12_13D0_Arg1 *arg1, u32 arg2) {
 }
 /* fzgx:end fn_12_13D0 */
 
-/* fzgx:begin fn_12_147C noprologue */
-#include "types.h"
+/* fzgx:begin fn_12_147C */
 /* WARNING: compiler-diff device, not original code: file-level use_lmw_stmw on (retail prologues use stmw/lmw; 21 of 296 movie_module files carry it, so it may be the vendor build setting of these Sofdec objects, circumstantial); without it 1330 dump lines */
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -870,50 +859,21 @@ void fn_12_13D0(u32 arg0, struct fn_12_13D0_Arg1 *arg1, u32 arg2) {
 #pragma force_active off
 
 /* --- rel/movie_module/fn_12_147C.c --- */
-typedef struct Sig_fn_12_740_MovieModule {
-    u8 pad[0x60];
-    int value;
-} Sig_fn_12_740_MovieModule;
-
-typedef struct Sig_fn_12_49D8_MovieState {
-    u8 pad[0x58];
-    s32 value;
-} Sig_fn_12_49D8_MovieState;
-
-struct Sig_fn_12_49AC_fn_12_49AC_Arg0 {
-    u8 pad_0[0x58];
-    u32 unk_58;
-};
-
-struct Sig_fn_12_738_MovieData {
-    u8 pad[0x64];
-    int value;
-};
-
 struct Sig_fn_12_13D0_fn_12_13D0_Arg1 {
     u8 pad_0[0x48];
     u32 unk_48;
 };
 
-extern s32 fn_12_307C(void);
-extern int fn_12_740(Sig_fn_12_740_MovieModule *);
-extern int fn_12_49D8(Sig_fn_12_49D8_MovieState *);
-extern s32 fn_12_49AC(struct Sig_fn_12_49AC_fn_12_49AC_Arg0 *);
-extern int fn_12_738(struct Sig_fn_12_738_MovieData *);
-extern void fn_12_13D0(u32, struct Sig_fn_12_13D0_fn_12_13D0_Arg1 *, void *);
-extern u32 fn_12_132C(u32, u32, void *);
-
-
 void fn_12_147C(Sig_fn_12_740_MovieModule *arg0, struct Sig_fn_12_13D0_fn_12_13D0_Arg1 *arg1, void *arg2) {
     s32 temp_r3;
     s32 var_r31;
 
-    if (fn_12_307C() == 0) {
-        temp_r3 = fn_12_740((Sig_fn_12_740_MovieModule *)(arg0));
+    if ((s32)fn_12_307C() == 0) {
+        temp_r3 = fn_12_740((MovieModule *)(arg0));
         switch (temp_r3) {                          /* irregular */
         case -1:
             var_r31 = 0;
-            if ((fn_12_49D8((Sig_fn_12_49D8_MovieState *)((Sig_fn_12_49D8_MovieState *) arg0)) == 1) && (fn_12_49AC((struct Sig_fn_12_49AC_fn_12_49AC_Arg0 *)((struct Sig_fn_12_49AC_fn_12_49AC_Arg0 *) arg0)) == 1) && (fn_12_738((struct Sig_fn_12_738_MovieData *)((struct Sig_fn_12_738_MovieData *) arg0)) == 0)) {
+            if ((fn_12_49D8((MovieState *)arg0) == 1) && (fn_12_49AC((struct fn_12_F70_Arg0 *)arg0) == 1) && (fn_12_738((struct MovieData *)arg0) == 0)) {
                 var_r31 = 1;
             }
             break;
@@ -928,62 +888,19 @@ void fn_12_147C(Sig_fn_12_740_MovieModule *arg0, struct Sig_fn_12_13D0_fn_12_13D
             break;
         }
         if (var_r31 == 1) {
-            fn_12_13D0((u32)((u32)(arg0)), (struct Sig_fn_12_13D0_fn_12_13D0_Arg1 *)(arg1), (void *)(arg2));
+            fn_12_13D0((u32)(arg0), (struct fn_12_13D0_Arg1 *)(arg1), (u32)(arg2));
             return;
         }
         goto block_16; /* Preserves the retail branch. */
     }
 block_16:
-    fn_12_132C((u32)((u32)(arg0)), (u32)((u32)(arg1)), (void *)(arg2));
+    fn_12_132C((void *)(arg0), (void *)(arg1), (void *)(arg2));
 }
 /* fzgx:end fn_12_147C */
 
-/* fzgx:begin fn_12_1578 noprologue */
+/* fzgx:begin fn_12_1578 */
 /* --- rel/movie_module/fn_12_1578.c --- */
-typedef struct Sig_fn_12_1578_MovieData {
-    int mode;
-    int value;
-    unsigned char pad[0x3c];
-    int field44;
-    int field48;
-} Sig_fn_12_1578_MovieData;
-typedef struct Sig_fn_12_1578_MovieState {
-    int pad0;
-    int value;
-} Sig_fn_12_1578_MovieState;
-typedef struct Sig_fn_12_748_MovieModule {
-    u8 pad30[0x30];
-    int value;
-} Sig_fn_12_748_MovieModule;
-typedef struct Sig_fn_12_34DC_MovieModuleObject {
-    int field_0;
-    int field_4;
-} Sig_fn_12_34DC_MovieModuleObject;
-typedef struct Sig_fn_12_3508_MovieModuleObject {
-    int field_0;
-    int field_4;
-    void *field_8;
-    void *field_C;
-    void *field_10;
-    int field_14;
-} Sig_fn_12_3508_MovieModuleObject;
-
-struct fn_12_1578_lbl_12_rodata_60 {
-    u8 pad_0[0xF4];
-    f32 unk_F4;
-    f64 unk_F8;
-};
-
-extern int fn_12_34DC(Sig_fn_12_34DC_MovieModuleObject *);
-extern int fn_12_748(Sig_fn_12_748_MovieModule *);
-extern const struct fn_12_1578_lbl_12_rodata_60 lbl_12_rodata_60;
-extern u32 fn_12_3D740(u32);
 extern void fn_12_309C(u32, u32, u32);
-extern void fn_12_34E4(void *, void *, void *);
-extern void fn_12_3508(Sig_fn_12_3508_MovieModuleObject *, void *, void *);
-extern void fn_12_3D730();
-extern void fn_12_3D734();
-extern void fn_12_3D73C();
 
 #pragma section code_type ".fzgxpool"
 static f32 fzgx_pool_primer_before(s32 value) {
@@ -1026,7 +943,7 @@ static inline void fn_12_1578_MakeTable(u8 *v30) {
     }
 }
 
-void fn_12_1578(Sig_fn_12_1578_MovieState * arg0, Sig_fn_12_1578_MovieData * arg1, int arg2, f32 arg3, f32 arg4) {
+void fn_12_1578(MovieState *arg0, MovieData *arg1, int arg2) {
     int v0;
     u32 v1;
     f32 v2;
@@ -1088,8 +1005,7 @@ void fn_12_1578(Sig_fn_12_1578_MovieState * arg0, Sig_fn_12_1578_MovieData * arg
     u32 loc_8[3];
     /* frame */
     int t0;
-    u32 t3;
-    u32 t6;
+
     int t9;
     /* 6 instruction(s) not lifted: see the ??? markers */
     v0 = ((Sig_fn_12_1578_MovieState *)(arg0))->value;
@@ -1146,8 +1062,7 @@ case 257:
     if (v0 == 1) {
     *(u32 *)((u8 *)arg0 + 52) = 21;
     v1 = *(u32 *)((u8 *)arg0 + 56);
-    t3 = fn_12_3D740(v1);
-    v1 = t3;
+    fn_12_3D740((void *)v1);
     }
     loc_38[0] = ((Sig_fn_12_1578_MovieData *)(arg1))->value;
     v1 = arg1->field44;
@@ -1198,8 +1113,7 @@ case 257:
     if (v0 == 1) {
     *(u32 *)((u8 *)arg0 + 52) = 21;
     v1 = *(u32 *)((u8 *)arg0 + 56);
-    t6 = fn_12_3D740(v1);
-    v1 = t6;
+    fn_12_3D740((void *)v1);
     }
     loc_2C[0] = ((Sig_fn_12_1578_MovieData *)(arg1))->value;
     v1 = arg1->field44;
@@ -1255,7 +1169,7 @@ case 257:
     if (v13 == 1) {
     *(u32 *)((u8 *)arg0 + 52) = 2;
     v1 = *(u32 *)((u8 *)arg0 + 44);
-    fn_12_3508((Sig_fn_12_3508_MovieModuleObject *)v1, (void *)*(u32 *)((u8 *)arg1 + 76), (void *)*(u32 *)((u8 *)arg0 + 56));
+    fn_12_3508((void *)v1, *(s32 *)((u8 *)arg1 + 76), (void *)*(u32 *)((u8 *)arg0 + 56));
     }
     loc_20[0] = ((Sig_fn_12_1578_MovieData *)(arg1))->value;
     v1 = arg1->field44;
