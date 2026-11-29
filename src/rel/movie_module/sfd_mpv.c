@@ -2303,8 +2303,8 @@ int fn_12_27478(SfdHandle *handle, SJ *stream) {
 /* fzgx:end fn_12_27478 */
 
 /* fzgx:begin fn_12_27884 noprologue */
-typedef char SfdHandleCheck[(int)&((SfdHandle *)0)->timer_summaries == 0x2918 ? 1 : -1];
-typedef char SfdWorkCheck[(int)&((SfdMpvFrameWork *)0)->picture_buffer == 0x8C4 ? 1 : -1];
+typedef char SfdHandleCheck[(size_t)&((SfdHandle *)0)->timer_summaries == 0x2918 ? 1 : -1];
+typedef char SfdWorkCheck[(size_t)&((SfdMpvFrameWork *)0)->picture_buffer == 0x8C4 ? 1 : -1];
 
 /* --- rel/movie_module/fn_12_27884.c --- */
 typedef struct MovieTimeCode {

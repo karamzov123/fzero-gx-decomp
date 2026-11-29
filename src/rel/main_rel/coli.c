@@ -3761,7 +3761,7 @@ extern void lbl_8006D1B8(s16, f32 *);
 extern void lbl_8006D1BC(s32, f32 *, f32 *);
 extern s32 lbl_8006D24C(f32, f32);
 extern s16 lbl_8006D2AC(f32);
-extern void *lbl_8006D5A4(void *, u32, void *, f32);
+extern void *lbl_8006D5A4(void *, const void *, void *, f32);
 extern void lbl_8006D5F0(void *, void *, f32);
 extern f32 lbl_8006D668(void *);
 extern f32 lbl_8006D6FC(void *, void *);
@@ -5328,7 +5328,7 @@ u32 fn_1_17098(void *arg0, u32 arg1, u32 v1, u32 arg3, u32 arg4, ColiContext *ct
             continue;
         }
         if (v1 & 0x80000) {
-            lbl_8006D5A4(arg0, arg1, &mid, 0.5f);
+            lbl_8006D5A4(arg0, (const void *)arg1, &mid, 0.5f);
             point = &mid;
         } else if (v1 & 0x40000) {
             point = (void *)arg1;
@@ -8390,7 +8390,7 @@ void fn_1_1DCD8(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment_1DCD8 *arg3, Vec3 *arg
     if (flat) {
         radius = 0.5f + (10.0f * (lbl_801A66CC->unk_1B4 / arg4->x)) * (0.1f - arg4->y / arg4->x);
         if (arg2 & 0x80000) {
-            lbl_8006D5A4(&v0_world, (u32)&v1_world, &q, 0.5f);
+            lbl_8006D5A4(&v0_world, &v1_world, &q, 0.5f);
         } else if (arg2 & 0x40000) {
             q = v1_world;
         } else {

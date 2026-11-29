@@ -7,11 +7,11 @@ extern void GXPokeAlphaRead(u32);
 extern void fn_8003432C(u32, u32, u32 *);
 
 extern Obj_1_bss_6EA80_Target *lbl_1_bss_6EA80;
-extern u32 lbl_1_bss_6EA84;
+extern void *lbl_1_bss_6EA84;
 
 
 
-__declspec(section ".data") u32 lbl_1_bss_6EA84 __attribute__((aligned(4)));
+__declspec(section ".data") void *lbl_1_bss_6EA84 __attribute__((aligned(4)));
 
 
 
@@ -38,7 +38,7 @@ f32 fn_1_9E194(s32 count, BackgroundCurveKey *keys, f32 t) {
 /* fzgx:begin fn_1_9E1B8 */
 void fn_1_9E1B8(void) {
     lbl_1_bss_6EA80 = 0;
-    lbl_1_bss_6EA84 = (u32)&lbl_1_bss_6EA80;
+    lbl_1_bss_6EA84 = &lbl_1_bss_6EA80;
 }
 /* fzgx:end fn_1_9E1B8 */
 
@@ -79,7 +79,7 @@ void fn_1_9E1D0(void) {
         node = node->unk_0;
     }
     lbl_1_bss_6EA80 = 0;
-    lbl_1_bss_6EA84 = (u32)&lbl_1_bss_6EA80;
+    lbl_1_bss_6EA84 = &lbl_1_bss_6EA80;
 }
 /* fzgx:end fn_1_9E1D0 */
 
@@ -197,10 +197,10 @@ struct Node {
 void fn_1_9E598(Node *node) {
     Node *tail;
 
-    tail = *(Node **)&lbl_1_bss_6EA84;
+    tail = (Node *)lbl_1_bss_6EA84;
     tail->next = node;
     node->next = 0;
-    lbl_1_bss_6EA84 = (u32)node;
+    lbl_1_bss_6EA84 = node;
 }
 /* fzgx:end fn_1_9E598 */
 
@@ -217,8 +217,8 @@ void fn_1_9E5B8(Obj_1_bss_6EA80_Target *node) {
         return;
     }
     *link = node->unk_0;
-    if (lbl_1_bss_6EA84 == (u32)node) {
-        lbl_1_bss_6EA84 = (u32)link;
+    if (lbl_1_bss_6EA84 == node) {
+        lbl_1_bss_6EA84 = link;
     }
 }
 /* fzgx:end fn_1_9E5B8 */

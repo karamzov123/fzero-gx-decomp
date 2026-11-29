@@ -5330,7 +5330,7 @@ typedef struct {
     u8 unk_0;
     u8 pad_1[3];
     u32 unk_4;
-    u32 unk_8;
+    void *unk_8;
     u32 unk_C;
     u8 pad_10[0x14];
 } MemcardRequest;
@@ -5381,7 +5381,7 @@ void fn_1_131194(void) {
         request.unk_4 = 0;
         request.unk_0 = 3;
         request.unk_C = state->unk_18;
-        request.unk_8 = (u32)&state->unk_34[0];
+        request.unk_8 = &state->unk_34[0];
         sprintf(&state->unk_34[0], (const char *)(data + 0x18C), cal.unk_14 % 100, cal.unk_10 + 1, cal.unk_0C, cal.unk_08, cal.unk_04);
         fn_1_AA6D8(0, state->unk_08, &request);
         state->unk_04 = 3;

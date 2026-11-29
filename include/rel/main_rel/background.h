@@ -32,7 +32,7 @@ f32 fn_1_9DFB8(s32 count, const BackgroundCurveKey *keys, s32 *cursor, s32 deriv
 // functions or living in its .data block), layouts recovered from every access in the module.
 
 // lbl_1_bss_6EA84: .bss size 0x4, 4 refs from background.c
-extern u32 lbl_1_bss_6EA84;
+extern void *lbl_1_bss_6EA84;
 
 // lbl_1_bss_6EA80: .bss size 0x4, 3 refs from background.c
 typedef struct {

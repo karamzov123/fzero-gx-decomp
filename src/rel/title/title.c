@@ -47,8 +47,8 @@ extern const f32 lbl_8_rodata_8;
 extern s32 fn_1_A66FC(s32);
 extern s32 lbl_1_bss_7180C;
 extern u32 fn_1_426C(u32);
-extern u32 fn_8_69D8(u32, u32);
-extern u32 fn_8_6C50(u32, u32);
+extern u32 fn_8_69D8(u32, void *);
+extern u32 fn_8_6C50(u32, void *);
 extern u32 fn_8_D024(void);
 extern u32 fn_8_D5F4(void);
 extern char lbl_1_bss_198[];
@@ -9705,7 +9705,7 @@ void fn_8_516C(void) {
     v0 = (*(struct fn_8_516C_lbl_1_bss_7C850 *)&lbl_1_bss_7C850).unk_0;
     (*(struct fn_8_516C_lbl_1_bss_7C850 *)&lbl_1_bss_7C850).unk_0 = (v0 + 1);
     if (p_lbl_8_bss_0->unk_23D == 0) {
-    fn_8_69D8(v0, (u32)&(*(struct fn_8_516C_lbl_1_bss_7C850 *)&lbl_1_bss_7C850));
+    fn_8_69D8(v0, &(*(struct fn_8_516C_lbl_1_bss_7C850 *)&lbl_1_bss_7C850));
     }
 }
 /* fzgx:end fn_8_516C */
@@ -9867,7 +9867,7 @@ void fn_8_5514(void) {
     v0 = (*(struct fn_8_5514_lbl_1_bss_7C850 *)&lbl_1_bss_7C850).unk_0;
     (*(struct fn_8_5514_lbl_1_bss_7C850 *)&lbl_1_bss_7C850).unk_0 = (v0 + 1);
     if (p_lbl_8_bss_0->unk_23D == 0) {
-    fn_8_6C50(v0, (u32)&(*(struct fn_8_5514_lbl_1_bss_7C850 *)&lbl_1_bss_7C850));
+    fn_8_6C50(v0, &(*(struct fn_8_5514_lbl_1_bss_7C850 *)&lbl_1_bss_7C850));
     }
 }
 /* fzgx:end fn_8_5514 */
