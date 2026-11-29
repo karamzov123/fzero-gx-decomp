@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "dolphin/gx.h"
 
 typedef struct AvDispColor {
@@ -386,9 +387,9 @@ void fn_800721FC(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 void fn_80072270(AvDispProj *arg0, u32 arg1, f32 arg2, f32 arg3) {
     f32 zero = lbl_801A745C;
     if (zero == arg0->unk_0) {
-        lbl_8019E250.unk_4 = __fabs(arg0->unk_18 / (arg0->unk_14 - lbl_801A7460));
+        lbl_8019E250.unk_4 = PPC_FABS(arg0->unk_18 / (arg0->unk_14 - lbl_801A7460));
     } else {
-        lbl_8019E250.unk_4 = __fabs((lbl_801A7460 + arg0->unk_18) / arg0->unk_14);
+        lbl_8019E250.unk_4 = PPC_FABS((lbl_801A7460 + arg0->unk_18) / arg0->unk_14);
     }
 
     lbl_8019E250.unk_8 = arg0->unk_18 / arg0->unk_14;

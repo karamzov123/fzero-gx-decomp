@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 
 typedef struct {
     u8 pad[0x34];
@@ -48,7 +49,6 @@ extern f32 lbl_801A6E90;
 extern f32 lbl_801A6E94;
 
 extern u32 OSGetResetCode(void);
-extern int __cntlzw(unsigned int value);
 extern u32 DVDInit(void);
 extern u32 OSGetProgressiveMode(void);
 extern u32 OSInit(void);
@@ -148,7 +148,7 @@ void main(int argc, char **argv) {
     u32 value;
 
     reset_code = OSGetResetCode();
-    reset_match = (u32)__cntlzw(((u32)1 << 31) - reset_code) >> 5;
+    reset_match = (u32)PPC_CNTLZW(((u32)1 << 31) - reset_code) >> 5;
     if (reset_match) {
         fn_800057F8();
     }
@@ -189,7 +189,7 @@ void fn_80005660(void) {
     fn_80070538();
     fn_800071B8();
     reset_code = OSGetResetCode();
-    reset_match = (u32)__cntlzw(((u32)1 << 31) - reset_code) >> 5;
+    reset_match = (u32)PPC_CNTLZW(((u32)1 << 31) - reset_code) >> 5;
     if (reset_match && OSGetProgressiveMode() != 0) {
         v1 = 1;
         t12 = fn_80070620(v1);

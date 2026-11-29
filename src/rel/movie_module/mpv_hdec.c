@@ -1434,8 +1434,8 @@ s32 fn_12_B598(MovieState *ctx, fn_12_B598_MovieObject_u1 *movie) {
 /* fzgx:end fn_12_B598 */
 
 /* fzgx:begin fn_12_B9E8 */
-typedef u32 (*fn_12_B9E8_Fn0)(u32, u32, u32, u32);
-typedef u32 (*fn_12_B9E8_Fn1)(u32, u32, u32);
+typedef u32 (*fn_12_B9E8_Fn0)(u32, u32, u32, void *);
+typedef u32 (*fn_12_B9E8_Fn1)(u32, u32, void *);
 typedef u32 (*fn_12_B9E8_Fn2)(u32, u32, void *);
 typedef struct MovieHdrView {
     u8 pad_0[0x12c8];
@@ -1461,7 +1461,7 @@ s32 fn_12_B9E8(struct fn_12_B9E8_Arg0 *arg0, u32 arg1) {
     arg0->unk_1304 = 2;
     *(u32 *)((u8 *)(u32)arg0 + 512) = (arg0->unk_200 + 1);
     v0 = *(u32 *)((u8 *)arg1 + 0);
-    ((fn_12_B9E8_Fn0)*(u32 *)((u8 *)v0 + 24))(arg1, 1, (0x80000000 - 1), (u32)&arg0->unk_12c8);
+    ((fn_12_B9E8_Fn0)*(u32 *)((u8 *)v0 + 24))(arg1, 1, (0x80000000 - 1), &arg0->unk_12c8);
     v1 = (((~0x3) & (arg0->unk_12c8)));
     v2 = *(u32 *)((u8 *)v1 + 4);
     v3 = (s32)((arg0->unk_12c8 - v1) << 3);
@@ -1522,7 +1522,7 @@ s32 fn_12_B9E8(struct fn_12_B9E8_Arg0 *arg0, u32 arg1) {
     fn_800589BC( (MovieBits *)(u32)(((u32)arg0 + 4808)), ((v1 - 8) - v8), (MovieBits *)((struct Sig_fn_800589BC_fn_800589BC_Arg2 *)((u32)arg0 + 4808)), (void *)((struct Sig_fn_800589BC_fn_800589BC_Arg3 *)&loc_8));
     v8 = *(u32 *)((u8 *)arg1 + 0);
     v10 = v8;
-    ((fn_12_B9E8_Fn1)*(u32 *)((u8 *)v10 + 32))(arg1, 0, (u32)&((MovieHdrView *)(u32)arg0)->f_12c8);
+    ((fn_12_B9E8_Fn1)*(u32 *)((u8 *)v10 + 32))(arg1, 0, &((MovieHdrView *)(u32)arg0)->f_12c8);
     v11 = *(u32 *)((u8 *)arg1 + 0);
     ((fn_12_B9E8_Fn2)*(u32 *)((u8 *)v11 + 28))(arg1, 1, &loc_8);
     return 0;

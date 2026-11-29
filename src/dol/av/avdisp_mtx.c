@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "mathutil_lc.h"
 #include "psvec.h"
 
@@ -337,7 +338,7 @@ u32 fn_80074D08(u32 arg0) {
 /* --- dol/fn_80074D18.c --- */
 
 void fn_80074D18(u32 arg0) {
-    lbl_801A6D64 = ((u32)__cntlzw(arg0) >> 5);
+    lbl_801A6D64 = ((u32)PPC_CNTLZW(arg0) >> 5);
 }
 
 /* --- dol/fn_80074D28.c --- */
@@ -358,7 +359,7 @@ void fn_80074D68(f32 arg0, f32 arg1, f32 arg2) {
 /* --- dol/fn_80074D78.c --- */
 
 void fn_80074D78(u32 arg0) {
-    lbl_801A6D58 = ((u32)__cntlzw(arg0) >> 5);
+    lbl_801A6D58 = ((u32)PPC_CNTLZW(arg0) >> 5);
 }
 /* WARNING: compiler-diff device, not original code: without opt_propagation off fn_80074D88 differs by 23 instructions (pragma spans fn_80074D88..fn_80075080) */
 #pragma opt_propagation off

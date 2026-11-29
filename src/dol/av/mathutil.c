@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "mathutil_lc.h"
 #include "game/vec3.h"
 
@@ -426,7 +427,7 @@ L_8006D3C8:
 s16 lbl_8006D3D0(f32 x) {
     f32 c;
 
-    if (__fabs(x) > 1.0) {
+    if (PPC_FABS(x) > 1.0) {
         if (x > 0.0f) {
             return 0x4000;
         }
@@ -446,13 +447,13 @@ s16 lbl_8006D46C(f32 x) {
     s16 angle;
     f32 c;
 
-    if (__fabs(x) > 1.0) {
+    if (PPC_FABS(x) > 1.0) {
         if (x > 0.0f) {
             return 0;
         }
         return -0x8000;
     }
-    if (__fabs(x) > 1.0) {
+    if (PPC_FABS(x) > 1.0) {
         if (x > 0.0f) {
             angle = 0x4000;
         } else {
