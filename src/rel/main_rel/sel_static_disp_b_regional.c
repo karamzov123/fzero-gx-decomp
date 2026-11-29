@@ -453,7 +453,7 @@ struct fn_1_142BDC_lbl_1_bss_3C30 {
     u8 unk_5;
 };
 
-extern f32 fn_1_4B068(s32);
+extern f32 fn_1_4B068(const void *);
 extern int fn_1_4F734(FontDrawPacket *);
 extern int sprintf(char *, const char *, ...);
 extern struct fn_1_142BDC_lbl_1_bss_3C30 lbl_1_bss_3C30;
@@ -592,7 +592,7 @@ void fn_1_142BDC(u32 arg0, u32 arg1, u32 arg2) {
             fn_1_496FC((s32)arg0_local, (s32)arg1);
             sprintf((char *)&loc_8, (const char *)&lbl_1_data_42488, (t0 + 1));
             fn_1_4A0D8((const char *)&loc_8);
-            t27 = fn_1_4B068((s32)&loc_8);
+            t27 = fn_1_4B068(&loc_8);
             v9 = t0 + 1;
             v12 = v9 % 100;
             v13 = 0;

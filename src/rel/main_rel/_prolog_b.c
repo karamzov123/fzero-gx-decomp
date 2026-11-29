@@ -2703,7 +2703,7 @@ extern u32 fn_80008BA8(void *, void *, u32);
 extern void fn_1_3BDC(u32 arg0);
 extern u32 fn_1_3C18(s32);
 
-extern u32 OSReport(u32, ...);
+extern u32 OSReport(const void *, ...);
 extern u32 fn_800090A4(u32);
 extern u32 fn_80009830(u32);
 extern u32 lbl_1_data_2C74;
@@ -2713,8 +2713,7 @@ s32 fn_1_45D0(u32 arg0, u32 arg1) {
     u32 t0, t1, t2;
     v0 = arg0;
     if ((s32)arg1 == 0) {
-    v0 = (u32)&lbl_1_data_2C74;
-    t0 = OSReport(v0, arg1);
+    t0 = OSReport(&lbl_1_data_2C74, arg1);
     v0 = t0;
     v0 = 0;
     } else {
@@ -2793,7 +2792,7 @@ extern u32 fn_80008BA8(void *, void *, u32);
 extern void fn_1_3BDC(u32 arg0);
 extern u32 fn_1_3C18(s32);
 
-extern u32 OSReport(u32, ...);
+extern u32 OSReport(const void *, ...);
 extern u32 fn_800090A4(u32);
 extern u32 fn_80009830(void);
 extern u32 lbl_1_data_2C74;
@@ -2805,8 +2804,7 @@ u32 fn_1_4630(u32 arg0, u32 arg1) {
     v0 = arg0;
     v1 = arg0;
     if (arg1 == 0) {
-    v0 = (u32)&lbl_1_data_2C74;
-    t0 = OSReport(v0, arg1);
+    t0 = OSReport(&lbl_1_data_2C74, arg1);
     v0 = t0;
     v1 = 0;
     } else {

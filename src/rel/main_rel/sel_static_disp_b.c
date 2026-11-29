@@ -1411,7 +1411,7 @@ extern void fn_1_49738(void *);
 extern void fn_1_49748(f32);
 extern void fn_1_4A0D8(const char *);
 extern void fn_1_4AE0C(const char *, ...);
-extern f32 fn_1_4B068(s32);
+extern f32 fn_1_4B068(const void *);
 extern f32 fn_1_4B090(s32);
 extern void fn_1_4CE48(f32, Obj_1_bss_4B9CC *);
 extern void fn_1_4CF3C(const char *format, f32 x, ...);
@@ -1853,7 +1853,7 @@ void fn_1_1421D8(u32 arg0, u32 arg1, u32 arg2) {
     fn_1_495B0(0x80000000);
     fn_1_49590(0.5f);
     fn_1_4A0D8((const char *)v2);
-    t15 = fn_1_4B068(v2);
+    t15 = fn_1_4B068((const void *)v2);
     v3 += t15;
     v3 += 14;
     v7 = p_lbl_1_bss_3C30->unk_6 * 24;
@@ -1867,7 +1867,7 @@ void fn_1_1421D8(u32 arg0, u32 arg1, u32 arg2) {
     fn_1_495B0(0x80000000);
     fn_1_49590(0.5f);
     fn_1_4A0D8((const char *)v8);
-    t23 = fn_1_4B068(v8);
+    t23 = fn_1_4B068((const void *)v8);
     v3 += t23;
     fn_1_494DC(8);
     v15 = 0.9583333134651184f;
@@ -2145,7 +2145,7 @@ void fn_1_142BDC(u32 arg0, u32 arg1, u32 arg2) {
             fn_1_496FC((s32)arg0_local, (s32)arg1);
             sprintf((char *)&loc_8, "%d", (t0 + 1));
             fn_1_4A0D8((const char *)&loc_8);
-            t27 = fn_1_4B068((s32)&loc_8);
+            t27 = fn_1_4B068(&loc_8);
             v9 = t0 + 1;
             v12 = v9 % 100;
             v13 = 0;
@@ -3100,7 +3100,7 @@ void fn_1_145C6C(s32 mode, Row_145C6C *row) {
                 center_src = 320.0f;
                 fn_1_4A0D8(name);
             }
-            width += fn_1_4B068((s32)name);
+            width += fn_1_4B068(name);
             fn_1_494DC(8);
             fn_1_4955C(0.5f, 0.5f);
             if (pass) {
@@ -3115,7 +3115,7 @@ void fn_1_145C6C(s32 mode, Row_145C6C *row) {
                 fn_1_496FC((left + width), 70.0f);
                 fn_1_4A0D8(text);
             }
-            width += fn_1_4B068((s32)text);
+            width += fn_1_4B068(text);
         }
         fn_1_12EF80(row->unk_34, (void *)&grid_row, (void *)&grid_col);
         packet = (*(const FontDrawPacket *)&lbl_1_rodata_26F8);
@@ -3228,7 +3228,7 @@ void fn_1_1461C8(s32 mode, u32 index) {
             fn_1_496FC(left, 72.0f);
             fn_1_4A0D8(text);
         }
-        width += fn_1_4B068((s32)text);
+        width += fn_1_4B068(text);
         width += 10;
 
         text = (const char *)((u32 *)(lbl_1_data_2BD54 + idx * 0x18))[lbl_801A66B4];
@@ -3246,7 +3246,7 @@ void fn_1_1461C8(s32 mode, u32 index) {
             fn_1_496FC((left + width), 72.0f);
             fn_1_4A0D8(text);
         }
-        width += fn_1_4B068((s32)text);
+        width += fn_1_4B068(text);
         total = width;
     }
 }
@@ -3987,7 +3987,7 @@ void fn_1_148444(s32 mode, fn_1_148444_Obj *obj) {
         sprintf(buf, "%03d", value < 0 ? 0 : (value > 999 ? 999 : value));
     }
     fn_1_4A0D8(buf);
-    width = fn_1_4B068((s32)buf);
+    width = fn_1_4B068(buf);
     packet = lbl_1_rodata_9318;
     packet.image = 0x9905;
     fn_1_51678(&packet, 0x9905, 100, 0, 10, 16);

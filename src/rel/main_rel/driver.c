@@ -1551,7 +1551,7 @@ static inline s8 tab_index(s8 c) {
 #pragma opt_loop_invariants off
 void fn_1_A8270(struct fn_1_A8270_Arg0 *self, s32 arg1) {
 	s32 i;
-	u32 *out;
+	void **out;
 	u32 unk_104;
 	struct fn_1_A8270_Entry *ent;
 	struct fn_1_A8270_Rec *rec;
@@ -1559,7 +1559,7 @@ void fn_1_A8270(struct fn_1_A8270_Arg0 *self, s32 arg1) {
     s32 lab_t0;
 
 	unk_104 = self->unk_104;
-	out = (u32 *)fn_80077A18();
+	out = (void **)fn_80077A18();
 	lbl_8006DAEC();
 	for (i = 0; i < self->unk_100; i++) {
 		ent = &self->unk_FC[i];
@@ -1571,7 +1571,7 @@ void fn_1_A8270(struct fn_1_A8270_Arg0 *self, s32 arg1) {
 			mathutil_mtxA_rotate_y(lab_t0);
 			mathutil_mtxA_rotate_x(self->unk_EC);
 			if (self->unk_E9 != 0) {
-				lbl_8006E0A4( (void *)((u32)&lbl_1_data_35654[self->unk_E8 * 12]));
+				lbl_8006E0A4(&lbl_1_data_35654[self->unk_E8 * 12]);
 			}
 			if (self->unk_E9 != 0) {
 				lbl_8006E14C(((const f32 *)lbl_1_data_355A4)[self->unk_E8]);
@@ -1583,7 +1583,7 @@ void fn_1_A8270(struct fn_1_A8270_Arg0 *self, s32 arg1) {
 					const s8 *str = (const s8 *)ent->unk_8;
 					u8 c = str[j];
 					s8 idx = tab_index(c);
-					out[j] = (u32)&self->unk_12C[idx * 12];
+					out[j] = &self->unk_12C[idx * 12];
 				}
 			} else if ((rec->unk_4 & 0xC) != 0) {
 				fn_80077A20(rec, 0);

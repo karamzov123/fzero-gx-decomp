@@ -338,9 +338,9 @@ typedef struct fn_1_7AA50_Fx {
 } fn_1_7AA50_Fx;
 
 typedef struct {
-    s32 a;
-    u32 b;
-    u32 c;
+    void *a;
+    void *b;
+    void *c;
     u32 d;
 } LoadArgs;
 
@@ -2917,9 +2917,9 @@ extern u8 jumptable_1_data_1DCC8[0x28];
 
 
 typedef struct {
-    s32 a;
-    u32 b;
-    u32 c;
+    void *a;
+    void *b;
+    void *c;
     u32 d;
 } LoadArgs;
 typedef struct {
@@ -3117,10 +3117,10 @@ void fn_1_7ACDC(u32 course)
     if (!state->header.unk_1) {
         fn_1_9AABC(course_local);
     }
-    args.a = (u32)&state->maps;
-    args.b = (u32)&lbl_1_bss_38460[2];
+    args.a = &state->maps;
+    args.b = &lbl_1_bss_38460[2];
     if (!state->header.unk_1) {
-        args.c = (u32)&lbl_1_bss_384B4;
+        args.c = &lbl_1_bss_384B4;
     }
     fn_1_1384C(&args);
     manager = &lbl_1_bss_3BE0;
