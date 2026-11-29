@@ -831,7 +831,7 @@ fn_8_E440_u8 unk_C; /* 8 loads, 1 stores */
 fn_8_E440_u8 unk_D; /* 5 loads, 4 stores */
 fn_8_E440_u8 unk_E; /* 10 loads, 4 stores */
 fn_8_E440_u8 unk_F; /* 3 loads, 12 stores */
-fn_8_E440_u8 unk_10; /* 1 loads, 0 stores */
+fn_8_E440_s8 unk_10; /* 1 loads, 0 stores */
 fn_8_E440_u8 unk_11; /* 2 loads, 1 stores */
 fn_8_E440_u16 unk_12; /* 3 loads, 3 stores */
 fn_8_E440_u8 unk_14; /* 2 loads, 2 stores */
@@ -1056,17 +1056,17 @@ Obj_10_bss_55CD8_Target **ref = &(*(Obj_10_bss_55CD8_Target * *)&lbl_8_bss_550);
 Obj_10_bss_55CD8_Target *before = *(Obj_10_bss_55CD8_Target **)ref;
 Obj_10_bss_55CD8_Target *after;
 fn_8_E440_s32 prev;
-prev = *(fn_8_E440_s8 *)&before->unk_10;
+prev = before->unk_10;
 before->unk_10 = ((fn_8_E440_s8 *)lbl_1_bss_A48)[before->unk_C << 4] >> 2;
 after = *ref;
-if (*(fn_8_E440_s8 *)&after->unk_10 == 0) {
+if (after->unk_10 == 0) {
 fn_8_E440_u8 t = lbl_1_bss_A48[after->unk_C << 4];
 if ((fn_8_E440_s8)t > 0) {
 after->unk_10 = 1;
 } else if ((fn_8_E440_s8)t < 0) {
-*(fn_8_E440_s8 *)&after->unk_10 = -1;
+after->unk_10 = -1;
 } else {
-*(fn_8_E440_s8 *)&after->unk_10 = prev < 0 ? -1 : 1;
+after->unk_10 = prev < 0 ? -1 : 1;
 }
 }
 }

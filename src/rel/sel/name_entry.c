@@ -13,7 +13,7 @@ typedef struct {
     u8 unk_D;
     u8 unk_E;
     u8 unk_F;
-    u8 unk_10;
+    s8 unk_10;
     u8 unk_11;
     u16 unk_12;
     u8 unk_14;
@@ -859,17 +859,17 @@ Obj_10_bss_55CD8_Target **ref = &lbl_10_bss_55CD8;
 Obj_10_bss_55CD8_Target *before = *(Obj_10_bss_55CD8_Target **)ref;
 Obj_10_bss_55CD8_Target *after;
 s32 prev;
-prev = *(s8 *)&before->unk_10;
+prev = before->unk_10;
 before->unk_10 = ((s8 *)lbl_1_bss_A48)[before->unk_C << 4] >> 2;
 after = *ref;
-if (*(s8 *)&after->unk_10 == 0) {
+if (after->unk_10 == 0) {
 u8 t = lbl_1_bss_A48[after->unk_C << 4];
 if ((s8)t > 0) {
 after->unk_10 = 1;
 } else if ((s8)t < 0) {
-*(s8 *)&after->unk_10 = -1;
+after->unk_10 = -1;
 } else {
-*(s8 *)&after->unk_10 = prev < 0 ? -1 : 1;
+after->unk_10 = prev < 0 ? -1 : 1;
 }
 }
 }

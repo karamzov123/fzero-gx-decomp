@@ -36,7 +36,7 @@ typedef struct {
     u8 unk_D; /* 5 loads, 4 stores */
     u8 unk_E; /* 10 loads, 3 stores */
     u8 unk_F; /* 3 loads, 12 stores */
-    u8 unk_10; /* 1 loads, 0 stores */
+    s8 unk_10; /* 1 loads, 0 stores */
     u8 unk_11; /* 2 loads, 1 stores */
     u16 unk_12; /* 3 loads, 3 stores */
     u8 unk_14; /* 2 loads, 2 stores */
@@ -875,17 +875,17 @@ Obj_4_bss_5680_Target **ref = &lbl_4_bss_5680;
 Obj_4_bss_5680_Target *before = *(Obj_4_bss_5680_Target **)ref;
 Obj_4_bss_5680_Target *after;
 s32 prev;
-prev = *(s8 *)&before->unk_10;
+prev = before->unk_10;
 before->unk_10 = ((s8 *)lbl_1_bss_A48)[before->unk_C << 4] >> 2;
 after = *ref;
-if (*(s8 *)&after->unk_10 == 0) {
+if (after->unk_10 == 0) {
 u8 t = lbl_1_bss_A48[after->unk_C << 4];
 if ((s8)t > 0) {
 after->unk_10 = 1;
 } else if ((s8)t < 0) {
-*(s8 *)&after->unk_10 = -1;
+after->unk_10 = -1;
 } else {
-*(s8 *)&after->unk_10 = prev < 0 ? -1 : 1;
+after->unk_10 = prev < 0 ? -1 : 1;
 }
 }
 }
