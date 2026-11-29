@@ -8,7 +8,8 @@ the type (an open array is sized from symbols.txt; `T x[]` over one element beco
 every use is `x[0]`). Objects the TU does not declare, and initializers, come from the data-import
 unit. The edit is kept only if the compiled code is unchanged (bytes, and every relocation resolves to
 the same address), the section lays every object at its retail address and initialized bytes equal
-retail. `--apply` then runs tu_own_data.py; the three-region link gate remains the proof.
+retail. With --literals the range is a literal pool: the TU's `extern const f32/f64` names become the
+literals themselves (the compiled section must reproduce the pool, and code must be unchanged). `--apply` then runs tu_own_data.py; the three-region link gate remains the proof.
 """
 import itertools, pathlib, re, struct, subprocess, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
@@ -114,8 +115,42 @@ def choices(text, name, size, probe, src):
     return ex, None, out
 
 
+def number(raw, dbl):
+    """The shortest C literal with these bits."""
+    v = struct.unpack('>d' if dbl else '>f', raw)[0]
+    if v != v or v in (float('inf'), float('-inf')):
+        return None
+    for prec in range(1, 18):
+        s = repr(float(f'{v:.{prec}g}'))
+        if struct.pack('>d' if dbl else '>f', float(s)) == raw:
+            return s if dbl else s + 'f'
+
+
+def literals(source, sec, lo, hi, unit, syms, names, probe, path, text, pool):
+    """Spell every float constant of the pool in place."""
+    new, spelled = text, []
+    for n in names:
+        ex = re.search(rf'^extern ([^;\n]*?)\b{n}\b((?:\[[^\]]*\])*)[^;\n]*;[^\n]*\n', new, re.M)
+        if not ex:
+            if re.search(rf'\b{n}\b', new):
+                return None, f'{n}: used without a one-line extern'
+            continue
+        kind = re.sub(r'\b(?:const|static|volatile)\b', '', ex[1]).strip()
+        if kind not in ('f32', 'f64', 'float', 'double'):
+            return None, f'{n}: {kind!r} is not a float'
+        dbl = kind in ('f64', 'double'); lit = number(retail(syms[n][1], 8 if dbl else 4), dbl)
+        if lit is None:
+            return None, f'{n}: no literal'
+        paren = f'({lit})' if lit.startswith('-') else lit
+        new = new.replace(ex[0], '', 1)
+        if ex[2]:
+            new = re.sub(rf'\*{n}\b(?!\[)|\b{n}\[(?:0x)?0\]', paren, new)
+        new = re.sub(rf'\b{n}\b', paren, new); spelled.append((n, lit))
+    return new, spelled
+
+
 def main():
-    args = [a for a in sys.argv[1:] if a != '--apply']
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
     source, sec, lo, hi = args[0], args[1], int(args[2], 16), int(args[3], 16)
     units = json.load(open(UNITS)); unit = next(u for u in units if u['source'] == source)
     syms = symbols(); probe = Probe(unit); pool = unit.get('pool', {})
@@ -123,6 +158,31 @@ def main():
     path = pathlib.Path('src', source); text = path.read_text()
     owner = {n: pathlib.Path('src', u['source']).read_text() for u in units if u.get('data') and u['module'] == 'main' for n in u['symbols']}
     before = code(probe(text), syms, sec, None, pool)
+    if '--literals' in sys.argv:
+        new, info = literals(source, sec, lo, hi, unit, syms, names, probe, path, text, pool)
+        why = info if new is None else None
+        sg = probe(new) if new else None
+        if new and sg is None:
+            why = 'compile: ' + probe.error(new)
+        if sg:
+            blob, want = sg['sections'].get(sec, b''), retail(lo, hi - lo)
+            after = code(sg, syms, sec, lo, pool)
+            if not blob or len(blob) > len(want) or any(want[len(blob):]) or blob != want[:len(blob)]:
+                why = f'pool differs: {blob.hex(" ", 4)} / {want.hex(" ", 4)}'
+            elif {k: v[0] for k, v in after.items()} != {k: v[0] for k, v in before.items()}:
+                k = next(k for k in before if after.get(k, [b''])[0] != before[k][0])
+                x, y = before[k][0], after[k][0]
+                why = f'code differs: {sum(x[i:i + 4] != y[i:i + 4] for i in range(0, max(len(x), len(y)), 4))} words'
+            elif after != before:
+                k = next(k for k in before if after[k] != before[k])
+                why = 'targets differ: ' + str([(x, y) for x, y in zip(before[k][1], after[k][1]) if x != y][:3])
+        if why:
+            print(f'FAIL {source} {sec} {lo:08X}-{hi:08X}: {why}'); return 1
+        print(f'OK   {source} {sec} {lo:08X}-{hi:08X}', ' '.join(f'{n}={v}' for n, v in info))
+        if '--apply' in sys.argv:
+            path.write_text(new)
+            return subprocess.run([sys.executable, 'tools/consolidate/tu_own_data.py', source, sec, f'{lo:X}', f'{hi:X}', '--apply']).returncode
+        return 0
     edits = []
     for n in names:
         ex, fallback, out = choices(text, n, syms[n][2], probe, owner.get(n, ''))

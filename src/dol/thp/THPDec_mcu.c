@@ -28,8 +28,6 @@ struct BlockStates {
 
 extern u8 lbl_8008FF50[];
 extern f32 lbl_801A7194;
-extern f32 lbl_801A7198;
-extern f32 lbl_801A719C;
 extern f32 lbl_801A71A0;
 extern s32 fn_8003D42C();
 
@@ -162,8 +160,8 @@ s32 fn_8003B930(int value, struct ThpTable *data) {
 
 void fn_8003B9AC(register void *d, register void *a, register void *b, register void *c, u32 n) {
     register f32 k0 = lbl_801A7194;
-    register f32 k1 = lbl_801A7198;
-    register f32 k2 = lbl_801A719C;
+    register f32 k1 = 0.8595f;
+    register f32 k2 = 0.8757f;
     register f32 k3 = lbl_801A71A0;
     u32 i;
 
@@ -174,8 +172,8 @@ void fn_8003B9AC(register void *d, register void *a, register void *b, register 
 
 void fn_8003BB30(register void *d, register void *a, register void *b, register void *c, u32 n) {
     register f32 k0 = lbl_801A7194;
-    register f32 k1 = lbl_801A7198;
-    register f32 k2 = lbl_801A719C;
+    register f32 k1 = 0.8595f;
+    register f32 k2 = 0.8757f;
     register f32 k3 = lbl_801A71A0;
     register f32 t1, t2, t3;
     u32 i;

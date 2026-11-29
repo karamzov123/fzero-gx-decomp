@@ -115,11 +115,6 @@ extern u32 lbl_801A6D1C;
 extern u32 lbl_801A6D20;
 extern u32 lbl_801A6D24;
 extern u32 *lbl_801A6D30;
-extern const f32 lbl_801A7410;
-extern const f32 lbl_801A7414;
-extern const f64 lbl_801A7418;
-extern const f32 lbl_801A7420;
-extern const f32 lbl_801A7424;
 extern u32 lbl_801A7918;
 
 extern u32 VISetBlack(u32);
@@ -638,10 +633,10 @@ void fn_80070774(u32 arg0, u32 arg1, u32 arg2) {
 }
 
 void fn_80070A58(void) {
-    lbl_801A6D00->unk_198 = lbl_801A7410;
-    lbl_801A6D00->unk_19c = lbl_801A7414;
-    lbl_801A6D00->unk_1a0 = lbl_801A7420;
-    lbl_801A6D00->unk_1a4 = lbl_801A7424;
+    lbl_801A6D00->unk_198 = 0.0f;
+    lbl_801A6D00->unk_19c = 1.0f;
+    lbl_801A6D00->unk_1a0 = 0.5f;
+    lbl_801A6D00->unk_1a4 = 1.5f;
     lbl_801A6D00->unk_1a8 = -1;
     lbl_801A6D00->unk_1ac = 0;
     lbl_801A6D00->unk_1ad = 1;

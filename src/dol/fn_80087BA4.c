@@ -21,13 +21,6 @@ static const double twon24 = 5.96046447753906250000e-08;
 int __kernel_rem_pio2(double *x, double *y, int e0, int nx, int prec, const int *ipio2);
 
 /* --- dol/fn_80087BA4.c --- */
-extern f64 lbl_801A7838;
-extern f64 lbl_801A7840;
-extern f64 lbl_801A7848;
-extern f64 lbl_801A7850;
-extern f64 lbl_801A7858;
-extern f64 lbl_801A7860;
-extern f64 lbl_801A7868;
 
 f64 fn_80087BA4(f64 x, f64 y, u32 mode) {
     union {
@@ -53,15 +46,15 @@ f64 fn_80087BA4(f64 x, f64 y, u32 mode) {
     z = value.d;
     x2 = z * z;
     x3 = x2 * z;
-    p = x2 * ((x2 * ((lbl_801A7858 * x2) + lbl_801A7850)) + lbl_801A7848) + lbl_801A7840;
-    p = x2 * p + lbl_801A7838;
+    p = x2 * ((x2 * ((1.58969099521155e-10 * x2) + (-2.5050760253406863e-08))) + 2.7557313707070068e-06) + (-0.0001984126982985795);
+    p = x2 * p + 0.00833333333332249;
 
     if ((s32)mode == 0) {
-        p = x3 * (x2 * p + lbl_801A7860) + z;
+        p = x3 * (x2 * p + (-0.16666666666666632)) + z;
         return p;
     } else {
         f64 t;
         t = x3 * p;
-        return z - ((x2 * (lbl_801A7868 * y - t) - y) - lbl_801A7860 * x3);
+        return z - ((x2 * (0.5 * y - t) - y) - (-0.16666666666666632) * x3);
     }
 }

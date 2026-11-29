@@ -24,6 +24,7 @@ Run from the repository root; dry-run first.
 | `steer_prune.py --kind K [--apply]` | removes steering that no longer changes any object: `volatile`, one-member `carrier`s, `register`, `castview` (`*(T *)&x`), `pcast` (`(T)(e)`), `icast` (`(T)x`), `ptrcast` (`(T *)e`), `plus0`, `derefaddr` (`*&x`), `parens` (`((x))`), `soloparen` (`(x)`), `unusedlocal` (declarations inside function bodies whose name is never used); per block, bisected on failure, all regions |
 | `pragma_rank.py`, `pragma_diff.py`, `trysrc.py` | rank pragma setters by words changed; show the asm diff; try a hand rewrite (scoped to one function) against the unit object |
 | `tu_data.py CAND UNIT SECTION LO` | a candidate's data section against retail, relocated words masked, before `tu_own_data.py` |
+| `tu_define.py UNIT SECTION LO HI [--literals] [--apply]` | define a TU's extern data in the TU (or spell its literal pool) and hand the range to `tu_own_data.py` |
 | `data_split.py dol/data/U.c SYM... [--apply]` | splits a data-import unit at object boundaries (a unit is aligned to its most aligned object, so a trimmed unit can need splitting first) |
 | `rename_regions.py MAP.json` | after `fzgx rename --map`: restores units.json order and versions and renames in the region symbol files and TU maps |
 | `tu_cut.py SRC OUT FN...` | cuts a source down to some function definitions (declarations and static inlines kept), to split a unit that crosses TUs |

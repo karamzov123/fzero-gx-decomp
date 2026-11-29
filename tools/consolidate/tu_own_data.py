@@ -117,6 +117,14 @@ def main():
         target['pool'] = pool
     else:
         target.pop('pool', None)
+    for region, m in list(target.get('pool_for', {}).items()):
+        m = {k: v for k, v in m.items() if v.split('+')[0] not in inside}
+        if m:
+            target['pool_for'][region] = m
+        else:
+            del target['pool_for'][region]
+    if not target.get('pool_for', True):
+        del target['pool_for']
     open(SPLITS, 'w').write(text); raw = json.dumps(units, indent=2) + '\n'
     raw = re.sub(r'"matching_for": \[\n\s+([^\]]+?)\n\s+\]', lambda x: '"matching_for": [' + ', '.join(y.strip() for y in x[1].split(',')) + ']', raw)
     open(UNITS, 'w').write(raw)

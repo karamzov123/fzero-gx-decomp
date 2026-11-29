@@ -39,7 +39,6 @@ static const double one = 1.0;
 double modf(double x, double *iptr);
 
 /* --- dol/fn_800883E8.c --- */
-extern const f64 lbl_801A78F0;
 extern f64 fn_80087BA4(s32, f64, f64);
 extern s32 __ieee754_rem_pio2(f64 *);
 extern f64 __kernel_cos(f64, f64);
@@ -57,7 +56,7 @@ f64 fn_800883E8(f64 angle) {
 
     bits.value = angle;
     if ((bits.words.hi & 0x7fffffff) <= 0x3fe921fb) {
-        return fn_80087BA4(0, angle, lbl_801A78F0);
+        return fn_80087BA4(0, angle, 0.0);
     }
     if ((bits.words.hi & 0x7fffffff) >= 0x7ff00000) {
         return angle - angle;
