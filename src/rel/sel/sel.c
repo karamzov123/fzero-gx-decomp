@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "sofdec/sj.h"
 
 /* ---- sel.c: character, course and machine select (fze.sel.rel, first translation unit) ---- */
@@ -7614,7 +7615,7 @@ pos = pos < 0 ? step : (pos > 110 ? 110 : pos);
 if ((cursor->unk_94 & 2) != 0 && (fn_10_AB98_s8)(*(fn_10_AB98_u8 (*)[0x1A0])&(*(u8 (*)[0x1A0])&lbl_10_data_2B4))[pos] == 0) {
 step = 1;
 }
-count = __abs((fn_10_AB98_s16)step);
+count = PPC_ABS((fn_10_AB98_s16)step);
 dir = sel_sign(step);
 while (count-- > 0) {
 next = pos + dir;
@@ -7710,7 +7711,7 @@ static inline void fn_10_AE14_tail(fn_10_AE14_Cursor *cursor, s32 dir, s16 old) 
         if ((cursor->flags & 2) && fmove == 0 && (*(s8 (*)[])&(*(u8 (*)[0x1A0])&lbl_10_data_2B4))[next] == 0) {
             fmove = 1;
         }
-        steps = __abs(fmove);
+        steps = PPC_ABS(fmove);
         step = fmove < 0 ? -1 : fmove > 0;
         while (steps-- > 0) {
             next = WRAP(next + step, 0x6E);

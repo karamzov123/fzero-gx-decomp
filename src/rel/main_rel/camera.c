@@ -1239,6 +1239,7 @@ void fn_1_727C(void) {
 /* fzgx:end fn_1_727C */
 
 /* fzgx:begin fn_1_739C noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "dolphin/os/OSFastCast.h"
@@ -1569,7 +1570,7 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
             if (lbl_1_bss_6F1E4[me].unk_0 & 2) {
                 u8 now = lbl_1_bss_6F1E4[me].unk_6;
                 u8 d = now - vol;
-                if (__abs(d) > 4) {
+                if (PPC_ABS(d) > 4) {
                     if (d > 0) {
                         lbl_1_bss_6F1E4[me].unk_6 = now + 4;
                     } else {
@@ -1730,7 +1731,7 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
         if (lbl_1_bss_6F1E4[first].unk_0 & 2) {
             u8 now = lbl_1_bss_6F1E4[first].unk_6;
             u8 d = now - vol;
-            if (__abs(d) > 4) {
+            if (PPC_ABS(d) > 4) {
                 if (d > 0) {
                     lbl_1_bss_6F1E4[first].unk_6 = now + 4;
                 } else {

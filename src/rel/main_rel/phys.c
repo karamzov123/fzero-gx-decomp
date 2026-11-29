@@ -2387,6 +2387,7 @@ void fn_1_E39F0(void) {
 /* fzgx:end fn_1_E39F0 */
 
 /* fzgx:begin fn_1_E3C38 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
@@ -2814,7 +2815,7 @@ void fn_1_E3C38(E3C38Obj *objs, s16 count) {
         if ((obj->unk_138 & 0x2000) == 0) {
             fn_80008BA8(&obj->unk_60, &obj->unk_54, 12);
             obj->unk_50 = lbl_8006D0B4(fn_1_E3C38_len2(&obj->unk_44));
-            if (__fabs(obj->unk_50) < 1.1920928955078125e-07) {
+            if (PPC_FABS(obj->unk_50) < 1.1920928955078125e-07) {
                 obj->unk_138 |= 0x10000000;
                 fn_1_E57FC(obj, 0);
             } else {
@@ -3823,6 +3824,7 @@ void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
 /* fzgx:end fn_1_E5AE0 */
 
 /* fzgx:begin fn_1_E5CC4 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "psvec.h"
 
@@ -4423,7 +4425,7 @@ void fn_1_E5CC4(E5CC4Obj *objs, s16 count) {
         if ((q->unk_138 & 0x2000) == 0) {
             fn_80008BA8(&q->unk_60, &q->unk_54, 12);
             q->unk_50 = lbl_8006D0B4(E5CC4_len2(&q->unk_44));
-            if (__fabs(q->unk_50) < 1.1920928955078125e-07) {
+            if (PPC_FABS(q->unk_50) < 1.1920928955078125e-07) {
                 q->unk_138 |= 0x10000000;
                 E5CC4_set_vel(q, 0);
             } else {

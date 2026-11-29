@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "psvec.h"
 #include "dolphin/hw_regs.h"
 #include "dolphin/gx.h"
@@ -70,7 +71,6 @@ extern void *lbl_801A6410;
 extern ShadowCam *lbl_801A66CC;
 extern ShadowMtx *lbl_801A6D00;
 
-extern f64 __fabs(f64);
 extern void *GXGetTexBufferSize(int, int, int, int, int);
 extern void GXInitTexObj(void *, void *, int, int, int, int, int, int);
 extern void GXInitTexObjLOD(void *, int, int, f32, f32, f32, int, int, int);
@@ -244,9 +244,9 @@ void fn_1_568F8(ShadowMap *map) {
     GXGetProjectionv(proj);
 
     if (flag) {
-        ax = __fabs(target->dir.x);
-        ay = __fabs(target->dir.y);
-        az = __fabs(target->dir.z);
+        ax = PPC_FABS(target->dir.x);
+        ay = PPC_FABS(target->dir.y);
+        az = PPC_FABS(target->dir.z);
         if (ax <= ay && ax <= az) {
             axisX = (ShadowVec){1.0f, 0.0f, 0.0f};
             vec = &axisX;
@@ -354,9 +354,9 @@ void fn_1_56D4C(ShadowMap *entry) {
         return;
     }
     entry->flags |= 1;
-    ax = __fabs(target->dir.x);
-    ay = __fabs(target->dir.y);
-    az = __fabs(target->dir.z);
+    ax = PPC_FABS(target->dir.x);
+    ay = PPC_FABS(target->dir.y);
+    az = PPC_FABS(target->dir.z);
     if (ax <= ay && ax <= az) {
         axis_x = (ShadowVec){1.0f, 0.0f, 0.0f};
         axis = &axis_x;

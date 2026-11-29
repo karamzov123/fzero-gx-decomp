@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/customize/globals.h"
 #include "font.h"
 
@@ -48,7 +49,6 @@ typedef struct PadInput {
     u16 unk_12;
 } PadInput;
 
-extern f64 __fabs(f64);
 extern StickInput lbl_1_bss_BF0[];
 extern PadInput lbl_1_bss_D58;
 extern PadInput lbl_1_bss_9F8[4];
@@ -236,7 +236,7 @@ void fn_3_17100(void) {
     }
     }
     v1 = (lbl_1_bss_BF0[lbl_3_bss_A2410.unk_D].unk_8);
-    if (__fabs(v1) >= 0.8f) {
+    if (PPC_FABS(v1) >= 0.8f) {
     v40 = lbl_3_bss_A2410.unk_20;
     lbl_3_bss_A2410.unk_20 = (v40 + 1);
     } else {

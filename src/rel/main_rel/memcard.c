@@ -20,6 +20,7 @@
 #define lbl_1_data_3D11C hdr_data_3D11C
 #define lbl_1_data_3D124 hdr_data_3D124
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/memcard.h"
@@ -13048,7 +13049,7 @@ void fn_1_BC29C(void) {
 
 /* |sin| of the frame timer, scaled to a 16-bit angle */
 
-#define WAVE(shift) __fabs(lbl_8006D188(lbl_1_bss_718BC << (shift)))
+#define WAVE(shift) PPC_FABS(lbl_8006D188(lbl_1_bss_718BC << (shift)))
 
 /* top of list row i: rows are 19 units apart */
 

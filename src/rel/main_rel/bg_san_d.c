@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
@@ -206,11 +207,11 @@ void fn_1_DC454(SanContainer *container, void *arg) {
             entry->value30 = 0.0f;
             entry->value34 = 0.0f;
         } else {
-            entry->value2c = __fabs(lbl_8006D188(
+            entry->value2c = PPC_FABS(lbl_8006D188(
                 (182.04444885253906f * lbl_801A66A0)));
-            entry->value30 = __fabs(lbl_8006D188(
+            entry->value30 = PPC_FABS(lbl_8006D188(
                 ((((lbl_801A66A0) * (182.04444885253906f)) * (0.5)))));
-            entry->value34 = __fabs(lbl_8006D188(
+            entry->value34 = PPC_FABS(lbl_8006D188(
                 (2.0 * (182.04444885253906f * lbl_801A66A0))));
         }
         fn_1_1030D4(entry, saved_arg);
@@ -437,7 +438,7 @@ void fn_1_DC764(Handler *handler) {
     d2 = lbl_8006D6FC(&side, &dir);
     wave = 0.85f + (f32)(0.15f * lbl_8006D188(65536.0f * (lbl_801A66A0 % 60) / 60.0f));
     base = 0.0f;
-    size = base + (f64)(wave / 2.0f * __fabs(d));
+    size = base + (f64)(wave / 2.0f * PPC_FABS(d));
     scale = size * obj->unk_2264[port] / 30.0f;
     GXGetProjectionv(proj);
     C_MTXOrtho(ortho, 5.0f, -5.0f, -5.0f, 5.0f, 0.1f, 90000.0f);
@@ -447,7 +448,7 @@ void fn_1_DC764(Handler *handler) {
     fn_1_5621C(scale, scale, scale, 1.0f);
     fn_80074A60(1, 1);
     x = -(sign * (d2 + lateral / 60.0f));
-    lbl_8006D860(1.0 / (1.0 + (f64)(3.0 * __fabs(x))), 1.0f, 1.0f);
+    lbl_8006D860(1.0 / (1.0 + (f64)(3.0 * PPC_FABS(x))), 1.0f, 1.0f);
     t = (x > 0.0f) ? 0.0f : -(3.0f * x);
     lc_translate(t);
     fn_80072B7C(0);

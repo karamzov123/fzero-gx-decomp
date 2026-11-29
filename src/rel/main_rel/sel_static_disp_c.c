@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
 #include "game/pad.h"
@@ -10216,11 +10217,11 @@ void fn_1_150D3C(Object *obj, void *arg) {
             entry->y = (0.0f);
             entry->z = (0.0f);
         } else {
-            entry->x = __fabs(
+            entry->x = PPC_FABS(
                 lbl_8006D188(((182.044449f) * lbl_801A66A0)));
-            entry->y = __fabs(
+            entry->y = PPC_FABS(
                 lbl_8006D188(((182.044449f) * lbl_801A66A0 * (0.5))));
-            entry->z = __fabs(
+            entry->z = PPC_FABS(
                 lbl_8006D188(((182.044449f) * lbl_801A66A0 * (2.0))));
         }
         fn_1_1030D4(entry, arg);

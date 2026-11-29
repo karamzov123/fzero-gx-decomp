@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "font.h"
 
 /* winning.c: the winning run and the award scene (fze.winning.rel, one translation unit) */
@@ -286,7 +287,6 @@ extern const FontDrawPacket lbl_1_rodata_26F8;
 extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
 extern int sprintf(char *, const char *, ...);
-extern f64 __fabs(f64);
 extern void *fn_1_4630(u32, u32, const char *, s32);
 extern u32 fn_1_45D0(u32, u32, const char *, s32);
 extern void fn_1_46B4(u32, u32, const char *, int);
@@ -2869,7 +2869,7 @@ void fn_15_4578(void) {
                 packet.z = 20.0f;
                 packet.flags = 10;
                 packet.image = 2;
-                alpha = __fabs(lbl_15_bss_158[0].anim.x - 320.0f) / 320.0;
+                alpha = PPC_FABS(lbl_15_bss_158[0].anim.x - 320.0f) / 320.0;
                 backdrop_t = 1.0f - alpha;
                 alpha = winning_clamp(backdrop_t,0.0f,1.0f);
                 packet.alpha = alpha;

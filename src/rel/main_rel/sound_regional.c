@@ -359,6 +359,7 @@ void fn_1_A358C(s32 arg0) {
 /* fzgx:end fn_1_A358C */
 
 /* fzgx:begin fn_1_A3D5C noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "dolphin/os/OSFastCast.h"
 
@@ -380,7 +381,7 @@ extern u32 OSGetSoundMode(void);
 
 #pragma pool_data off
 
-#define ABS(x) __abs(x)
+#define ABS(x) PPC_ABS(x)
 #define SQ(x) ((x) * (x))
 static inline f32 CLAMP(f32 x, f32 lo, f32 hi) {
     if (x < lo) {
@@ -491,6 +492,7 @@ u8 fn_1_A3D5C(void *obj, s8 *pan, s8 *span, u8 *vol) {
 /* fzgx:end fn_1_A3D5C */
 
 /* fzgx:begin fn_1_A47F4 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "game/vec3.h"
 #include "dolphin/os/OSFastCast.h"
@@ -586,7 +588,7 @@ void fn_1_A47F4(s32 index, u8 vol, u32 player, s8 *pitch, s8 *fine) {
     } else if (faster) {
         scale = 1.0f;
     } else {
-        rel = __fabs(rel);
+        rel = PPC_FABS(rel);
         if (rel > 50.0f) {
             scale = 50.0f / rel;
         } else {

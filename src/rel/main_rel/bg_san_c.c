@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
@@ -619,7 +620,6 @@ extern void fn_1_DB9B0();
 
 extern f32 lbl_8006D188(s32);
 extern f32 lbl_8006D534(Vec3 *, Vec3 *);
-extern f64 __fabs(f64);
 extern u32 lbl_8006D46C(f32);
 extern void lbl_8006D5F0(Vec3 *, Vec3 *, f32);
 extern void fn_1_681C(u8, void *);
@@ -706,7 +706,7 @@ void fn_1_DB9B0(void *arg0) {
                     lbl_8006D5F0(&loc_68, &loc_74, 0.5f);
                 }
                 psvec_scale(&loc_74, ((2.5 * *(f32 *)((u8 *)v1 + 32)) * (1.0 + v20)), &loc_5C);
-                v33 = __fabs(lbl_8006D188(lbl_8006D46C(lbl_8006D534(&loc_8C, &loc_80))));
+                v33 = PPC_FABS(lbl_8006D188(lbl_8006D46C(lbl_8006D534(&loc_8C, &loc_80))));
                 v34 = (v33 * (255.0f * lbl_8006D188((32768.0f * v20))));
                 if (*(s32 *)((u8 *)arg0 + 16) < 248) {
                     v34 = ((u8)v34 * ((*(s32 *)((u8 *)arg0 + 16) - 128) / 120.0f));
@@ -745,7 +745,7 @@ void fn_1_DB9B0(void *arg0) {
                     lbl_8006D5F0(&loc_20, &loc_2C, 0.5f);
                 }
                 psvec_scale(&loc_2C, ((2.5 * *(f32 *)((u8 *)v1 + 32)) * (1.0 + v49)), &loc_14);
-                v62 = __fabs(lbl_8006D188(lbl_8006D46C(lbl_8006D534(&loc_44, &loc_38))));
+                v62 = PPC_FABS(lbl_8006D188(lbl_8006D46C(lbl_8006D534(&loc_44, &loc_38))));
                 v63 = (v62 * (255.0f * lbl_8006D188((32768.0f * v49))));
                 if (*(s32 *)((u8 *)arg0 + 16) < 248) {
                     v63 = ((u8)v63 * ((*(s32 *)((u8 *)arg0 + 16) - 128) / 120.0f));

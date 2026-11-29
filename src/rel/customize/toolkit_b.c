@@ -1000,7 +1000,6 @@ extern s32 fn_3_20748(struct fn_3_20748_Arg0 *arg0);
 extern void fn_3_28EBC(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7, s16 arg8);
 extern s32 fn_3_20B3C(u32);
 extern void fn_3_1D338(s16);
-extern f64 __fabs(f64);
 extern void fn_3_0();
 extern void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
 extern void fn_80077B04(f32 value);
@@ -12561,6 +12560,7 @@ void fn_3_29508(void) {
 /* fzgx:end fn_3_29508 */
 
 /* fzgx:begin fn_3_29C94 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
@@ -12808,7 +12808,6 @@ extern void fn_1_496FC(f32, f32);
 extern void fn_1_49514(u32 *);
 extern u16 fn_1_A5DB0(void);
 extern f32 lbl_8006D188(s16);
-extern f64 __fabs(f64);
 extern void fn_3_0(s16);
 extern void fn_3_1C278(s16, s16, s16, s16, void *, f32);
 
@@ -12905,9 +12904,9 @@ void fn_3_29C94(void) {
     fn_1_4F734(&pkt);
     scale = fn_1_A5DB0() / 480.0f;
     st = &lbl_3_bss_F0;
-    frac = __fabs((f32)(st->unk_2C - st->unk_2A)) / 90.0;
-    a = __fabs(lbl_8006D188(((s32)(182.04444885253906f * (180.0f * frac)) + 0x4000)));
-    b = __fabs(lbl_8006D188((182.04444885253906f * (90.0f * frac))));
+    frac = PPC_FABS((f32)(st->unk_2C - st->unk_2A)) / 90.0;
+    a = PPC_FABS(lbl_8006D188(((s32)(182.04444885253906f * (180.0f * frac)) + 0x4000)));
+    b = PPC_FABS(lbl_8006D188((182.04444885253906f * (90.0f * frac))));
     lbl_3_bss_A248C.unk_4 = 640;
     lbl_3_bss_A248C.unk_0 = 320.0f - lbl_3_bss_A248C.unk_4 / 2.0f;
     lbl_3_bss_A248C.unk_6 = 100.0f * a;

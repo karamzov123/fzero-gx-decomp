@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/cloth.h"
 #include "rel/main_rel/game.h"
@@ -3940,7 +3941,6 @@ extern void C_MTXOrtho(Sig_fn_80015EE8_Fn80015EE8Out *, f32, f32, f32, f32, f32,
 extern void OSCancelThread(void *arg0);
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSPanic(const char *, int, const char *, ...);
-extern f64 __fabs(f64);
 extern void _restgpr_27(void);
 extern void _savegpr_27(void);
 extern s32 camera_get_state(void);
@@ -4579,7 +4579,7 @@ void fn_1_12907C(void) {
         }
         break;
     }
-    m = (__fabs(sx) > __fabs(sy)) ? __fabs(sx) : __fabs(sy);
+    m = (PPC_FABS(sx) > PPC_FABS(sy)) ? PPC_FABS(sx) : PPC_FABS(sy);
     if (m > 0.8f) {
         f32 k = 0.8f / m;
         v.x *= k;

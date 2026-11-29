@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 
 #include "rel/main_rel/enemy_ctrl.h"
@@ -1008,8 +1009,6 @@ extern void DCInvalidateRange(void *, void *);
 extern u32 GXPeekZ(u32, u32, struct Sig_GXPeekZ_GXPeekZ_Arg2 *);
 extern void GXPokeAlphaRead(u32 arg0);
 extern void OSReport(const char *msg, ...);
-extern int __abs(int);
-extern f64 __fabs(f64);
 extern s32 camera_get_flags(void);
 extern s16 camera_get_mode(void);
 extern s32 camera_get_state(void);

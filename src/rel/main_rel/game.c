@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #include "font.h"
 #include "dolphin/hw_regs.h"
@@ -4832,7 +4833,6 @@ extern s64 OSGetTime(void);
 extern void OSPanic(const void *, u32, const char *, ...);
 extern void OSReport(const char *format, ...);
 extern void VIWaitForRetrace(void);
-extern f64 __fabs(f64);
 extern s16 camera_get_entry_field_0x2(u32 index);
 extern s32 camera_get_flags(void);
 extern u32 camera_get_status(void);
@@ -7791,7 +7791,7 @@ void fn_1_2FDBC(struct fn_1_2FDBC_arg *arg0) {
         ms = lbl_801A66CC->unk_8B5 + lbl_801A66CC->unk_8B4 * 60;
         ms *= 60.0f;
         ms += (((lbl_801A66CC->unk_8B6) * (60.0f))) / 1000.0f;
-        if (__fabs(ms - arg0->unk_49C->unk_1E4) > 20.0) {
+        if (PPC_FABS(ms - arg0->unk_49C->unk_1E4) > 20.0) {
             flag = 1;
         }
     }

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #define lbl_1_bss_6D820 globals_h_6D820
 #define lbl_1_bss_6D838 globals_h_6D838
 #include "rel/main_rel/globals.h"
@@ -3336,7 +3337,6 @@ extern void GXInvalidateTexAll(void);
 extern u32 GXLoadPosMtxImm(u32, u32);
 extern void OSReport(const char *, ...);
 extern s32 __cvt_fp2unsigned(f32);
-extern f64 __fabs(f64);
 extern void _restgpr_27(void);
 extern void _savegpr_27(void);
 extern s16 camera_get_entry_field_0xa4(u32);
@@ -5194,7 +5194,7 @@ static inline f32 fn_1_7ECB8_fade(f32 z, f64 limit, f32 k) {
     Vec3 pos;
 
     psvec_set(&pos, z, HW_F32(0x1C), HW_F32(0xC));
-    return depth_fade(z, __fabs(z), limit, k);
+    return depth_fade(z, PPC_FABS(z), limit, k);
 }
 
 static inline void fn_1_7ECB8_light(f32 fade) {
@@ -7348,7 +7348,7 @@ void fn_1_83694(u8 *car)
 
     if ((((u8 *)&lbl_1_bss_A88)[idx * 6] >> 4) & 1) {
         a = *(f32 *)(car + 0x1fc);
-        if (__fabs(a) > 0.5 && __fabs(a - *(f32 *)(car + 0x20c)) > 0.20000000298023224) {
+        if (PPC_FABS(a) > 0.5 && PPC_FABS(a - *(f32 *)(car + 0x20c)) > 0.20000000298023224) {
             *(u32 *)car |= 8;
         }
     }
@@ -7408,7 +7408,7 @@ static inline void fn_1_83858_clear(CarBody *car) {
 
 static inline void fn_1_83858_human(CarBody *car) {
     car->unk_1F8 = lbl_1_bss_C70[car->unk_474].brake;
-    car->unk_1FC = car->unk_1FC * __fabs(car->unk_1FC);
+    car->unk_1FC = car->unk_1FC * PPC_FABS(car->unk_1FC);
     if ((lbl_1_bss_A88.unk_0[car->unk_474].unk_0 >> 4) & 1) {
         car->unk_0 |= 0x1000;
     }
@@ -7439,7 +7439,7 @@ void fn_1_83858(CarBody *car) {
             car->unk_1F4 = lbl_1_bss_C70[port].accel;
             car->unk_200 = lbl_1_bss_C70[port].pitch;
             car->unk_204 = lbl_1_bss_C70[port].side;
-            if (((lbl_1_bss_A88.unk_0[port].unk_0 >> 7) & 1) && __fabs(car->unk_1FC) > 0.8f) {
+            if (((lbl_1_bss_A88.unk_0[port].unk_0 >> 7) & 1) && PPC_FABS(car->unk_1FC) > 0.8f) {
                 car->unk_0 |= 0x20000;
                 car->unk_610 = 0.4f * car->unk_1FC;
                 if (car->unk_1FC > 0.0f) {
@@ -7449,7 +7449,7 @@ void fn_1_83858(CarBody *car) {
                 }
             }
             if (!(car->unk_0 & 0x8000) && car->unk_481 > 60 && ((lbl_1_bss_A88.unk_0[port].unk_0 >> 5) & 1) &&
-                __fabs(car->unk_1FC) > 0.2f) {
+                PPC_FABS(car->unk_1FC) > 0.2f) {
                 car->unk_0 |= 8;
             }
             if ((lbl_1_bss_CC0.unk_0[port] >> 2) & 1) {
@@ -10873,7 +10873,7 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
             } else if (t > 1.0f) {
                 t = 1.0f;
             }
-            x = x - (f64)(x * __fabs((f32)(2.0f * t) - 1.0f));
+            x = x - (f64)(x * PPC_FABS((f32)(2.0f * t) - 1.0f));
         }
     }
     lbl_8006E0B4(x, (lbl_1_bss_960 == 9 && !(car->unk_0 & 0x400)) ? 0.1f : 1.0f, 0.0f);
@@ -11373,7 +11373,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
         changed = fn_1_8A1B4_changed(p);
         if (lbl_1_bss_3BE0->unk_7D != 0) {
             sa = fn_1_8A1B4_table()[0].unk_4;
-            if (changed != 0 || (__fabs(cur) < 50.0 && __fabs(prev) < 50.0)) {
+            if (changed != 0 || (PPC_FABS(cur) < 50.0 && PPC_FABS(prev) < 50.0)) {
                 za = car->pos.z;
                 zb = p->unk_1F0.z;
                 below = za < 0.0f;
@@ -11390,7 +11390,7 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
             if (dir == 0) {
                 e = fn_1_8A1B4_table();
                 sb = e[count - 1].unk_4;
-                if (changed != 0 || (__fabs(p->unk_FC - cur) < 50.0 && __fabs(p->unk_FC - prev) < 50.0)) {
+                if (changed != 0 || (PPC_FABS(p->unk_FC - cur) < 50.0 && PPC_FABS(p->unk_FC - prev) < 50.0)) {
                     da = car->pos.x * sb->unk_28.x;
                     w = p->unk_1F0.x;
                     db = w * sb->unk_28.x;
@@ -11453,8 +11453,8 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
             if (p->unk_118 < p->unk_11C) {
                 p->unk_118 = p->unk_11C;
                 if (p->unk_11C != 0) {
-                    fa = __fabs(za);
-                    fb = __fabs(zb);
+                    fa = PPC_FABS(za);
+                    fb = PPC_FABS(zb);
                     t = fb / (fa + fb);
                     if (fn_1_8A1B4_nonfinite(t)) {
                         t = 0.0f;
@@ -11771,7 +11771,7 @@ void fn_1_8B9B8(Race8B9B8 *race) {
                     lbl_8006D6FC(&a, &b);
                     ang = sign * lbl_8006D46C();
                     if (q->unk_7C & 1) {
-                        ang = ((ang < 0.0f) ? -1.0 : 1.0) * (32768.0 - __fabs(ang));
+                        ang = ((ang < 0.0f) ? -1.0 : 1.0) * (32768.0 - PPC_FABS(ang));
                     }
                 }
                 q->unk_108 = q->unk_84 * (ang / (65536.0f * q->unk_6C));
@@ -11794,7 +11794,7 @@ void fn_1_8B9B8(Race8B9B8 *race) {
                     a.y = y;
                 }
                 psvec_set(&b, HW_F32(0x2C), HW_F32(0x1C), HW_F32(0xC));
-                dist = __fabs(b.x);
+                dist = PPC_FABS(b.x);
                 half = 0.5f * q->unk_3C;
                 if (dist <= half) {
                     width = 2.0f * q->unk_3C;
@@ -11814,7 +11814,7 @@ void fn_1_8B9B8(Race8B9B8 *race) {
                         lbl_8006D6FC(&a, &b);
                         ang = sign * lbl_8006D46C();
                         if (q->unk_7C & 1) {
-                            ang = ((ang < 0.0f) ? -1.0 : 1.0) * (32768.0 - __fabs(ang));
+                            ang = ((ang < 0.0f) ? -1.0 : 1.0) * (32768.0 - PPC_FABS(ang));
                         }
                     }
                     q->unk_108 = 0.5 * ((ang / 32768.0f) * q->unk_84);

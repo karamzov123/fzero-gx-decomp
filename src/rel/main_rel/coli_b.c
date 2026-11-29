@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
@@ -3990,7 +3991,6 @@ struct fn_1_2BF8C_lbl_1_rodata_840 {
 extern void ADXT_Stop(void *);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void OSReport(const char *format, ...);
-extern f64 __fabs(f64);
 extern f32 __fmadds(f32, f32, f32);
 extern void fn_1_12860(void *, void *);
 extern s16 fn_1_12EF24(s16 row, s16 column);
@@ -4395,7 +4395,7 @@ void fn_1_2277C(StcoliObj *obj, StcoliDesc *desc)
         if (obj->maxLen < len) {
             obj->maxLen = len;
         }
-        ax = __fabs(pt->pos.x);
+        ax = PPC_FABS(pt->pos.x);
         if (obj->maxX < ax) {
             obj->maxX = ax;
         }
@@ -4553,7 +4553,7 @@ void fn_1_22B10(struct fn_1_22B10_Arg0 *p, f32 speed) {
         flag = 0;
     }
 
-    t = d * __fabs(a - p->unk_C);
+    t = d * PPC_FABS(a - p->unk_C);
     if (d > 0.0f) {
         k = 1.0f;
         if (p->unk_8 < 0.4f) {
@@ -4576,9 +4576,9 @@ void fn_1_22B10(struct fn_1_22B10_Arg0 *p, f32 speed) {
 
     x = p->unk_8;
     if (x > 0.6f && d < 0.0f) {
-        p->unk_8 = x + (2.0f * d) * __fabs(0.7f - x);
+        p->unk_8 = x + (2.0f * d) * PPC_FABS(0.7f - x);
     } else {
-        p->unk_8 += 0.6f * (-d * __fabs(b - x));
+        p->unk_8 += 0.6f * (-d * PPC_FABS(b - x));
     }
 
     if (p->unk_8 < 0.4f) {
@@ -4593,7 +4593,7 @@ void fn_1_22B10(struct fn_1_22B10_Arg0 *p, f32 speed) {
         if (d < 0.0f) {
             m *= 2.0f;
         }
-        p->unk_3C -= __fabs(0.7f * (m * (p->unk_3C * d)));
+        p->unk_3C -= PPC_FABS(0.7f * (m * (p->unk_3C * d)));
         if (p->unk_3C < 0.01f) {
             p->unk_3C = 0.01f;
         }
@@ -4901,7 +4901,7 @@ void fn_1_236CC(Body *b) {
     if (b->flags & 0x4) {
         b->f580 *= 0.02f;
     }
-    if (__fabs(b->f1F8) > 0.009999999776482582) {
+    if (PPC_FABS(b->f1F8) > 0.009999999776482582) {
         b->f580 *= 0.04f;
     }
     fn_1_25480((void *)b, &vel, speed);
@@ -5598,7 +5598,7 @@ f32 fn_1_253A4(ColObj *p) {
         f32 t = 1.5f * f1;
         p->fa4 = p->fa4 + t;
     }
-    if (__fabs(p->fa4) < 1.0) {
+    if (PPC_FABS(p->fa4) < 1.0) {
         p->fa4 = 0.0f;
     }
     p->f20c = p->f1fc;
@@ -5643,7 +5643,7 @@ void fn_1_25480(Fn_1_25480_Obj *p, void *vel, f32 rate)
     len = __fmadds(vy, vy, len);
     len = __fmadds(vz, vz, len);
     drive = -p->fC0;
-    yaw = __fabs(p->fB8);
+    yaw = PPC_FABS(p->fB8);
     speed = lbl_8006D0B4(len);
     if (!(p->flags & 0x03800000) && speed > (10.0f * p->mass) / 216.0) {
         slip = p->fD4 / speed;
@@ -5657,7 +5657,7 @@ void fn_1_25480(Fn_1_25480_Obj *p, void *vel, f32 rate)
     }
     drive = fn_1_26F34((u32)p, drive, yaw, slip);
     grip = fn_1_2B478((void *)p);
-    grip = 0.6f + (f64)(0.55f * __fabs(grip));
+    grip = 0.6f + (f64)(0.55f * PPC_FABS(grip));
     if (grip > 1.0f) {
         grip = 1.0f;
     }
@@ -5744,7 +5744,7 @@ void fn_1_25870(Fn_1_25870 *self) {
             } else {
                 trigger = 0;
                 if ((flags & 0x1000) != 0 &&
-                    __fabs(self->field1fc) > 0.10000000149011612) {
+                    PPC_FABS(self->field1fc) > 0.10000000149011612) {
                     trigger = 1;
                 }
                 if ((self->flags & 0x8) != 0) {
@@ -5766,10 +5766,10 @@ void fn_1_25870(Fn_1_25870 *self) {
     }
     flags = self->flags;
     if ((flags & 0x4000) != 0 &&
-        __fabs(self->field1fc) < 0.10000000149011612) {
+        PPC_FABS(self->field1fc) < 0.10000000149011612) {
         self->flags = flags & ~0x4000;
     }
-    if (__fabs(self->field1f8) > 0.30000001192092896) {
+    if (PPC_FABS(self->field1f8) > 0.30000001192092896) {
         self->flags |= 0x4000;
     }
     if ((self->flags & 0x4000) == 0) {
@@ -6123,7 +6123,7 @@ static inline f32 collision_factor(f32 speed, CollisionObject *obj,
                                   Vec3 *projected, Vec3 *remainder,
                                   f32 projection)
 {
-    f32 factor = 2.0 * __fabs(0.5f + speed);
+    f32 factor = 2.0 * PPC_FABS(0.5f + speed);
     psvec_scale(&obj->normal, projection, projected);
     psvec_sub(&obj->velocity, projected, remainder);
     return factor;
@@ -6211,7 +6211,7 @@ void fn_1_266A8(CollisionObject *obj)
         if (speed > 0.023148148148148147) {
             f32 normalDot = lbl_8006D6FC(&obj->collision, &obj->normal);
             damage = 0.0f;
-            if ((f32)__fabs(normalDot) < 0.7f) {
+            if ((f32)PPC_FABS(normalDot) < 0.7f) {
                 normalDot = dot;
                 normalDot *= dot;
                 normalDot = (0.15f + normalDot) / 1.5f;
@@ -6279,11 +6279,11 @@ void fn_1_266A8(CollisionObject *obj)
         if (speed > 1.8518518518518519) {
             f32 factor;
             if (obj->flags & 0x80) {
-                factor = 3.4000000953674316 - (f64)(1.7000000476837158 * __fabs(dot));
+                factor = 3.4000000953674316 - (f64)(1.7000000476837158 * PPC_FABS(dot));
             } else if (obj->field_216) {
-                factor = 2.0 - __fabs(dot);
+                factor = 2.0 - PPC_FABS(dot);
             } else {
-                factor = 3.0 - (f64)(1.5 * __fabs(dot));
+                factor = 3.0 - (f64)(1.5 * PPC_FABS(dot));
             }
             if (dot < -0.4f && speed > 3.240740740740741) {
                 k = -factor;
@@ -6670,15 +6670,15 @@ f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
                 v9 = *(f32 *)(arg0 + 40);
         }
     }
-    if (__fabs(v11) < *(f32 *)(arg0 + 40)) *(u32 *)arg1 &= ~0x10;
+    if (PPC_FABS(v11) < *(f32 *)(arg0 + 40)) *(u32 *)arg1 &= ~0x10;
     unk_1 = 1;
-    if (v0 == 0 && !(__fabs(*(f32 *)(arg0 + 508)) > (f64)0.7f)) unk_1 = 0;
-    if (__fabs(v11) > v9 && unk_1 != 0) {
+    if (v0 == 0 && !(PPC_FABS(*(f32 *)(arg0 + 508)) > (f64)0.7f)) unk_1 = 0;
+    if (PPC_FABS(v11) > v9 && unk_1 != 0) {
         *(u32 *)arg1 |= 4;
         if (v11 < 0.0f) v9 = -v9;
         v11 = v9;
     } else {
-        if (__fabs(v11) < 1.1920928955078125e-7) v11 = 0.0f;
+        if (PPC_FABS(v11) < 1.1920928955078125e-7) v11 = 0.0f;
         *(u32 *)arg1 &= ~4;
     }
     v13 = *(u32 *)arg0;
@@ -6709,7 +6709,7 @@ f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
                 if ((v21 & 4) != 0) v27 = 0.0f;
                 else {
                     v28 = (f64)0.3f;
-                    v27 *= v28 + (f64)0.7f * __fabs(*(f32 *)(arg0 + 508));
+                    v27 *= v28 + (f64)0.7f * PPC_FABS(*(f32 *)(arg0 + 508));
                 }
                 v31 *= 0.1f + (v27 * v24);
             } else v31 *= 0.1f;
@@ -7732,7 +7732,7 @@ void fn_1_29800(struct S *p) {
         v0 = 1;
     }
     if (v0 != 0) {
-        f4 = 2.0 * __fabs(p->f1FC);
+        f4 = 2.0 * PPC_FABS(p->f1FC);
         if ((p->f58C & 2) != 0) {
             f4 = 0.0f;
         }
@@ -7742,7 +7742,7 @@ void fn_1_29800(struct S *p) {
         } else {
             f32 two = 2.0f;
             f32 m = two * p->f1F4;
-            f64 pr = m * __fabs(two - f4);
+            f64 pr = m * PPC_FABS(two - f4);
             f4 = f4 + pr;
             if ((p->flags & 0x20) != 0 && (p->flags & 0x200000) == 0) {
                 f4 = f4 * two;
@@ -7895,7 +7895,7 @@ void fn_1_29A0C(Machine *m)
         m->unk_4B0 = 182.04444885253906f * (scale * (-5.0f * m->unk_1F0 * speed));
         angle = (s16)(10430.3779296875f * (speed * (4.5f * (m->unk_A4 / m->unk_B0))));
         angle += m->unk_4B0;
-        grip = 1.0f - __abs(angle) / 3640.0f;
+        grip = 1.0f - PPC_ABS(angle) / 3640.0f;
         if (grip < 0.0f) {
             grip = 0.0f;
         }
@@ -8011,7 +8011,7 @@ void fn_1_2A214(StColiObj *obj)
     } else {
         limit = (0.0500000007f) * obj->b0;
     }
-    if (__fabs(obj->a4) > limit) {
+    if (PPC_FABS(obj->a4) > limit) {
         if (obj->a4 < (0.0f)) {
             obj->a4 = -limit;
         } else {
@@ -8934,9 +8934,9 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
         fn_1_2BD30_set(&out->dir, 0.0f, 0.0f, negOne);
     }
 
-    ax = __fabs(out->dir.x);
-    ay = 0.05000000074505806 * __fabs(out->dir.y);
-    az = __fabs(out->dir.z);
+    ax = PPC_FABS(out->dir.x);
+    ay = 0.05000000074505806 * PPC_FABS(out->dir.y);
+    az = PPC_FABS(out->dir.z);
     out->depth = 0.0f;
     if (ax > ay) {
         if (ax > az) {
@@ -8970,7 +8970,7 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
     }
     lbl_8006E1C0(&out->axis, &out->axis);
     lbl_8006DB30();
-    return __fabs(m);
+    return PPC_FABS(m);
 }
 
 #pragma opt_dead_assignments reset

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "font.h"
 
 typedef unsigned long size_t;
@@ -62,7 +63,6 @@ extern char *strcat(char *, const char *);
 extern size_t strlen(const char *);
 extern int sprintf(char *, const char *, ...);
 extern void *memset(void *, int, u32);
-extern int __abs(int);
 extern void *fn_1_45D0(u32, u32, const char *, u32);
 extern s32 fn_1_3F8C(u32, u32, u32, u32);
 extern void fn_1_435C(u32);
@@ -631,7 +631,7 @@ v1 = (fn_10_23990_s8)v3;
 v26 = (fn_10_23990_f32)(fn_10_23990_s32)v2 * *(fn_10_23990_f32 *)((fn_10_23990_u8 *)arg0 + 8);
 v5 = (fn_10_23990_f32)(v1 + 320);
 *(fn_10_23990_f32 *)((fn_10_23990_u8 *)&loc_18 + 4) = v5 + v26;
-if (__abs((fn_10_23990_s32)v2) > 0) {
+if (PPC_ABS((fn_10_23990_s32)v2) > 0) {
 v3 = 1;
 if ((fn_10_23990_s32)v2 < 0) v3 = -1;
 state_value = (fn_10_23990_s32)v2 >> 31;

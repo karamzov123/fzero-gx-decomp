@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 
 /* The name-entry screen of the option menu: the character pages, the letter tasks, the input and the draw task. */
 
@@ -113,7 +114,6 @@ extern char *strcat(char *, const char *);
 extern s32 strncmp(const char *, const char *, size_t);
 extern int sprintf(char *, const char *, ...);
 extern size_t strlen(const char *);
-extern int __abs(int);
 
 const char lbl_4_rodata_410[] = "\211p\220\224";
 const char lbl_4_rodata_418[] =
@@ -647,7 +647,7 @@ v1 = (s8)v3;
 v26 = v2 * *(f32 *)(arg0 + 8);
 v5 = (v1 + 320);
 *(f32 *)((u8 *)&loc_18 + 4) = v5 + v26;
-if (__abs(v2) > 0) {
+if (PPC_ABS(v2) > 0) {
 v3 = 1;
 if (v2 < 0) v3 = -1;
 state_value = v2 >> 31;

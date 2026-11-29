@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/cloth.h"
@@ -73,7 +74,6 @@ extern void fn_800711A8(void *);
 extern void fn_80071718(void *);
 extern const struct fn_1_101BC4_lbl_1_rodata_77F8 lbl_1_rodata_77F8;
 extern f32 fn_1_1024C4(const Point1024C4 *a, const Point1024C4 *b);
-extern f64 __fabs(f64);
 extern s32 fn_80077B14(struct Obj1024F8 *);
 extern void *fn_80077B64(struct Sig_fn_80077B64_fn_80077B64_Arg0 *);
 extern u32 fn_1_4630();
@@ -322,7 +322,7 @@ void fn_1_101BC4(u32 arg0) {
                     ((Obj_1_bss_85250_At18 *)v26)->unk_40 = v28;
                 }
                 if (((Obj_1_bss_85250_At18 *)v26)->unk_14 > p_lbl_1_rodata_77F8->unk_70) {
-                    v5 = __fabs(((Obj_1_bss_85250_At18 *)v26)->unk_18);
+                    v5 = PPC_FABS(((Obj_1_bss_85250_At18 *)v26)->unk_18);
                     if (v5 > p_lbl_1_rodata_77F8->unk_78 && v5 < p_lbl_1_rodata_77F8->unk_80) {
                         v28 = p_lbl_1_rodata_77F8->unk_54;
                         ((Obj_1_bss_85250_At18 *)v26)->unk_0 = 1;
@@ -376,7 +376,7 @@ void fn_1_101BC4(u32 arg0) {
             v6 = v2 + 1;
             while (v6 < p_lbl_1_bss_85250->unk_1C) {
                 if (((Obj_1_bss_85250_At18 *)v1)->unk_1 == ((Obj_1_bss_85250_At18 *)v37)->unk_1 &&
-                    __fabs((((Obj_1_bss_85250_At18 *)v1)->unk_14 - ((Obj_1_bss_85250_At18 *)v37)->unk_14)) < v3 &&
+                    PPC_FABS((((Obj_1_bss_85250_At18 *)v1)->unk_14 - ((Obj_1_bss_85250_At18 *)v37)->unk_14)) < v3 &&
                     ((Obj_1_bss_85250_At18 *)v1)->unk_18 > ((Obj_1_bss_85250_At18 *)v37)->unk_18)
                     fn_1_10240C(v1, v37, 68);
                 v6++;
@@ -393,8 +393,8 @@ void fn_1_101BC4(u32 arg0) {
             while (v6 < p_lbl_1_bss_85250->unk_1C) {
                 if (((Obj_1_bss_85250_At18 *)v1)->unk_1 == ((Obj_1_bss_85250_At18 *)v39)->unk_1) {
                     v40 = p_lbl_1_rodata_77F8->unk_88;
-                    if (__fabs((((Obj_1_bss_85250_At18 *)v1)->unk_14 - ((Obj_1_bss_85250_At18 *)v39)->unk_14)) < v40 &&
-                        __fabs((((Obj_1_bss_85250_At18 *)v1)->unk_18 - ((Obj_1_bss_85250_At18 *)v39)->unk_18)) < v40 &&
+                    if (PPC_FABS((((Obj_1_bss_85250_At18 *)v1)->unk_14 - ((Obj_1_bss_85250_At18 *)v39)->unk_14)) < v40 &&
+                        PPC_FABS((((Obj_1_bss_85250_At18 *)v1)->unk_18 - ((Obj_1_bss_85250_At18 *)v39)->unk_18)) < v40 &&
                         *(f32 *)(v1 + 16) > *(f32 *)(v39 + 16))
                         fn_1_10240C(v1, v39, 68);
                 }
@@ -413,8 +413,8 @@ void fn_1_101BC4(u32 arg0) {
                 v45 = ((Obj_1_bss_85250_At18 *)v44)->unk_14;
                 v46 = ((Obj_1_bss_85250_At18 *)v44)->unk_58;
                 v5 = p_lbl_1_rodata_77F8->unk_88;
-                if (__fabs((v45 - v46)) < v5) {
-                    if (__fabs(v45) < v5 && __fabs(v46) < v5)
+                if (PPC_FABS((v45 - v46)) < v5) {
+                    if (PPC_FABS(v45) < v5 && PPC_FABS(v46) < v5)
                         p_lbl_1_bss_85250->unk_28++;
                     p_lbl_1_bss_85250->unk_2C++;
                 }
@@ -434,7 +434,7 @@ void fn_1_101BC4(u32 arg0) {
         while (v2 < p_lbl_1_bss_85250->unk_1C - 1) {
             if (((Obj_1_bss_85250_At18 *)v4)->unk_1 == 1 && ((Obj_1_bss_85250_At18 *)v4)->unk_45 == 1) {
                 v50 = ((Obj_1_bss_85250_At18 *)v4)->unk_14;
-                if (__fabs((v50 - ((Obj_1_bss_85250_At18 *)v4)->unk_58)) < p_lbl_1_rodata_77F8->unk_88) {
+                if (PPC_FABS((v50 - ((Obj_1_bss_85250_At18 *)v4)->unk_58)) < p_lbl_1_rodata_77F8->unk_88) {
                     v51 = v4 + 68;
                     *(u32 *)((u32)p_lbl_1_bss_85250->unk_20 + v6_2 * 24) = v4;
                     *(u32 *)((u32)p_lbl_1_bss_85250->unk_20 + v6_2 * 24 + 4) = v51;
@@ -462,7 +462,7 @@ void fn_1_101BC4(u32 arg0) {
             v59 = (u32)p_lbl_1_bss_85250->unk_18 + v2 * 68 + 68;
             for (; v60 < p_lbl_1_bss_85250->unk_1C; v60++, v59 += 68) {
                 if (((Obj_1_bss_85250_At18 *)v4)->unk_1 == 1 && ((Obj_1_bss_85250_At18 *)v59)->unk_1 == 1 &&
-                    __fabs((((Obj_1_bss_85250_At18 *)v4)->unk_18 - ((Obj_1_bss_85250_At18 *)v59)->unk_18)) < v3) {
+                    PPC_FABS((((Obj_1_bss_85250_At18 *)v4)->unk_18 - ((Obj_1_bss_85250_At18 *)v59)->unk_18)) < v3) {
                     *(u32 *)((u32)p_lbl_1_bss_85250->unk_20 + v6_2 * 24) = v4;
                     *(u32 *)((u32)p_lbl_1_bss_85250->unk_20 + v6_2 * 24 + 4) = v59;
                     v15 = fn_1_1024C4( (const Point1024C4 *)((const Sig_fn_1_1024C4_Point1024C4 *)v4), (const Point1024C4 *)((const Sig_fn_1_1024C4_Point1024C4 *)v59));

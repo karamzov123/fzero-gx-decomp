@@ -154,7 +154,6 @@ extern void mathutil_mtxA_rotate_x(s16);
 extern void fn_80072558(void);
 extern void lbl_8006E1B0(void *, void *);
 extern void fn_8006E250(void *, void *);
-extern f64 __fabs(f64);
 extern u32 lbl_3_bss_7ED58[18];
 extern u32 lbl_3_data_1A18;
 extern void fn_1_C1394(u32 *arg0);
@@ -2045,6 +2044,7 @@ s32 arg_sp0;
 /* fzgx:end fn_3_11994 */
 
 /* fzgx:begin fn_3_11A38 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "psvec.h"
 
@@ -2119,7 +2119,6 @@ extern void fn_80072558(void);
 extern void lbl_8006E1B0(void *, void *);
 extern void fn_8006E250(void *, void *);
 extern void fn_80008BA8(void *, void *, u32);
-extern f64 __fabs(f64);
 extern void fzgx_touch(void *);
 
 /* Retail lbl_3_rodata_288 pool up to this function's literals: words read only by other
@@ -2239,7 +2238,7 @@ void fn_3_11A38(void) {
     yaw = 0.0f;
     pitch = 0.0f;
 
-    if (__fabs(stick_y) >= 0.75) {
+    if (PPC_FABS(stick_y) >= 0.75) {
         if (STATE.unk_4E > 40) {
             pitch = 256.0f * stick_y;
         } else {
@@ -2250,7 +2249,7 @@ void fn_3_11A38(void) {
         STATE.unk_4E = 0;
     }
 
-    if (__fabs(stick_x) >= 0.75) {
+    if (PPC_FABS(stick_x) >= 0.75) {
         if (STATE.unk_4C > 40) {
             yaw = 512.0f * stick_x;
         } else {
@@ -2281,8 +2280,8 @@ void fn_3_11A38(void) {
     }
 
     move.z = move.y = move.x = speed = 0.0f;
-    if (__fabs(lbl_1_bss_BF0[STATE.unk_14].substick_x) <= 0.1f &&
-        __fabs(lbl_1_bss_BF0[STATE.unk_14].substick_y) <= 0.1f) {
+    if (PPC_FABS(lbl_1_bss_BF0[STATE.unk_14].substick_x) <= 0.1f &&
+        PPC_FABS(lbl_1_bss_BF0[STATE.unk_14].substick_y) <= 0.1f) {
         STATE.unk_48 = 0;
     } else {
         STATE.unk_48++;
@@ -2296,10 +2295,10 @@ void fn_3_11A38(void) {
             speed = 0.01f;
         }
     }
-    if (__fabs(lbl_1_bss_BF0[STATE.unk_14].substick_x) >= 0.5) {
+    if (PPC_FABS(lbl_1_bss_BF0[STATE.unk_14].substick_x) >= 0.5) {
         move.x = lbl_1_bss_BF0[STATE.unk_14].substick_x;
     }
-    if (__fabs(lbl_1_bss_BF0[STATE.unk_14].substick_y) >= 0.5) {
+    if (PPC_FABS(lbl_1_bss_BF0[STATE.unk_14].substick_y) >= 0.5) {
         move.y = lbl_1_bss_BF0[STATE.unk_14].substick_y;
     }
     psvec_scale_add(&VIEW.view.b, &move, speed, &pos);

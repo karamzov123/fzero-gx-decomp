@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_for.h"
 #include "psvec.h"
@@ -434,7 +435,7 @@ static inline void draw_vec(DCFA4Vec *v, s16 *angles, u8 *pool) {
     len = __fmadds(y, y, len);
     len = __fmadds(z, z, len);
     len = lbl_8006D0B4(len);
-    if (!(__fabs(len) < *(f64 *)(pool + 0x18))) {
+    if (!(PPC_FABS(len) < *(f64 *)(pool + 0x18))) {
         fn_8006EE70(v, angles);
         mathutil_mtxA_rotate_z(angles[2]);
         mathutil_mtxA_rotate_y(angles[1]);
@@ -559,7 +560,7 @@ void fn_1_DD4DC(DDObj *obj) {
     }
     lbl_8006DFE8(&matrix);
     magnitude = obj->f50;
-    if (!(__fabs(magnitude) < *(f64 *)((u8 *)pool + 0x18))) {
+    if (!(PPC_FABS(magnitude) < *(f64 *)((u8 *)pool + 0x18))) {
         fn_8006EE70(&obj->v44, angle1);
         mathutil_mtxA_rotate_z(angle1[2]);
         mathutil_mtxA_rotate_y(angle1[1]);
@@ -583,7 +584,7 @@ void fn_1_DD4DC(DDObj *obj) {
         sum = __fmadds(obj->v2C.z, obj->v2C.z, sum);
         magnitude = lbl_8006D0B4(sum);
     }
-    if (!(__fabs(magnitude) < *(f64 *)((u8 *)pool + 0x18))) {
+    if (!(PPC_FABS(magnitude) < *(f64 *)((u8 *)pool + 0x18))) {
         fn_8006EE70(&obj->v2C, angle2);
         mathutil_mtxA_rotate_z(angle2[2]);
         mathutil_mtxA_rotate_y(angle2[1]);
@@ -620,7 +621,7 @@ void fn_1_DD4DC(DDObj *obj) {
         sum = __fmadds(obj->v6C.z, obj->v6C.z, sum);
         magnitude = lbl_8006D0B4(sum);
     }
-    if (!(__fabs(magnitude) < *(f64 *)((u8 *)pool + 0x18))) {
+    if (!(PPC_FABS(magnitude) < *(f64 *)((u8 *)pool + 0x18))) {
         fn_8006EE70(&obj->v6C, angle3);
         mathutil_mtxA_rotate_z(angle3[2]);
         mathutil_mtxA_rotate_y(angle3[1]);
@@ -652,6 +653,7 @@ void fn_1_DD4DC(DDObj *obj) {
 /* fzgx:end fn_1_DD4DC */
 
 /* fzgx:begin fn_1_DD890 noprologue */
+#include "ppc_intrinsics.h"
 #include "mathutil_lc.h"
 #include "types.h"
 #include "types.h"
@@ -967,7 +969,7 @@ void fn_1_DD890(DDObj *arg0, f32 arg1) {
         sum += y * y;
         sum += z * z;
         length = lbl_8006D0B4(sum);
-        if (!(__fabs(length) < 1.1920928955078125e-07)) {
+        if (!(PPC_FABS(length) < 1.1920928955078125e-07)) {
             fn_8006EE70((const Vec3 *)&arg0->m110.m[1][2], angles);
             mathutil_mtxA_rotate_z(angles[2]);
             mathutil_mtxA_rotate_y(angles[1]);
@@ -1750,7 +1752,7 @@ s16 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit
             return 0;
         }
         d = -mathutil_vec_dot_prod(&nrm, &npt);
-        reach = __fabs(d) * lbl_8006D0E8(xz_sq(&nrm));
+        reach = PPC_FABS(d) * lbl_8006D0E8(xz_sq(&nrm));
         if (reach > radius) {
             return 0;
         }
@@ -1765,7 +1767,7 @@ s16 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit
     } else {
         f32 cross_d;
         cross_d = -mathutil_vec_dot_prod(&nrm, &npt);
-        reach = __fabs(cross_d) * lbl_8006D0E8(xz_sq(&nrm));
+        reach = PPC_FABS(cross_d) * lbl_8006D0E8(xz_sq(&nrm));
         nrm.y = 0.0f;
         lbl_8006D668( (Vec *)(Vec3 *)(&nrm));
         psvec_scale(&nrm, radius, out);
@@ -1787,6 +1789,7 @@ s16 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit
 /* fzgx:end fn_1_DEDC4 */
 
 /* fzgx:begin fn_1_DF2A4 noprologue */
+#include "ppc_intrinsics.h"
 #include "mathutil_lc.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
@@ -1927,7 +1930,7 @@ s16 fn_1_DF2A4(DF2A4Vec *pos, DF2A4Vec * __restrict prev, void *mtx, DF2A4Vec *p
     }
     fn_8006E2B0(normal, &nrm);
     cosv = lbl_8006D534(&up, &nrm);
-    if (__fabs(cosv) < *(f64 *)(pool + 0x18)) {
+    if (PPC_FABS(cosv) < *(f64 *)(pool + 0x18)) {
         fn_80008BEC(out, 0, 12);
         lbl_8006D5F0(normal, &off, -radius);
         psvec_add(pos, &off, &p5c);

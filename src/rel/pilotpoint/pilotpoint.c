@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "font.h"
 
 /* pilotpoint.c: the pilot point screen after a race (fze.pilotpoint.rel, one translation unit) */
@@ -44,7 +45,6 @@ typedef struct PadInput {
 extern PadInput lbl_1_bss_9F8[4];
 
 #include "game/pad.h"
-extern f64 __fabs(f64);
 extern void lbl_8006DAEC(void);
 extern void lbl_8006DBE4(void);
 extern void lbl_8006DC20(void);
@@ -2066,7 +2066,7 @@ u32 fn_14_34FC(void) {
         }
         return 0;
     }
-    v3 = __fabs(v1);
+    v3 = PPC_FABS(v1);
     if (v3 <= 1.0 && v3 >= 0.0) return 0;
     if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 1)) direction = 1;
     if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 0)) direction--;
@@ -2886,7 +2886,7 @@ static void draw_points_total(f32 label_x, f32 value_x, f32 y, s32 points) {
         fn_14_1090_Color c = {255, 255, 255, 0};
         fn_1_49514(&c);
     }
-    if (__abs(points) > 1) {
+    if (PPC_ABS(points) > 1) {
         fn_1_4AE0C("%dpts\n", points);
     } else {
         fn_1_4AE0C("%dpt\n", points);
@@ -4802,7 +4802,7 @@ void fn_14_BCF8(void) {
     } else if (lbl_14_bss_0 > 318.0) {
         t = lbl_8006D0B4((f32)(336.0 - lbl_14_bss_0) / 17.0);
         t = lbl_8006D188(16384.0f + 32768.0f * t);
-        t = __fabs(t);
+        t = PPC_FABS(t);
         pkt = lbl_1_rodata_26F8;
         pkt.image = 0x9208;
         pkt.x = 320.0f;
@@ -5009,7 +5009,7 @@ void fn_14_C850(fn_14_1090_Score *score, f32 t) {
         }
         t2 = t * t;
         for (k = 0, len = 10; k < 10; k++) {
-            if (__fabs((f32)score->cur) < len) {
+            if (PPC_FABS((f32)score->cur) < len) {
                 len = k + 1;
                 break;
             }
@@ -5022,7 +5022,7 @@ void fn_14_C850(fn_14_1090_Score *score, f32 t) {
         total += 1;
         offset = 0;
         i = 0;
-        value = __fabs((f32)score->cur);
+        value = PPC_FABS((f32)score->cur);
         while (i < len) {
             if (score->cur < 0 && i == len - 1) {
                 c = '-';
@@ -5091,7 +5091,7 @@ void fn_14_CC70(s32 frame) {
         if (frame < 168.0 && frame > 138.0) {
             t = frame - 138.0;
             t /= 30.0;
-            t = 0.5 - __fabs(t - 0.5f);
+            t = 0.5 - PPC_FABS(t - 0.5f);
             t *= 2.0f;
             pkt = lbl_1_rodata_26F8;
             pkt.image = 0x944D;

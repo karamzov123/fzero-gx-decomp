@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "game/vec3.h"
 
@@ -510,9 +511,9 @@ void fn_1_D3FDC(void *arg0, void *arg1) {
             entry->green = 0.0f;
             entry->blue = 0.0f;
         } else {
-            entry->red = __fabs(lbl_8006D188((182.04444885253906f * lbl_801A66A0)));
-            entry->green = __fabs(lbl_8006D188((0.5 * (182.04444885253906f * lbl_801A66A0))));
-            entry->blue = __fabs(lbl_8006D188((2.0 * (182.04444885253906f * lbl_801A66A0))));
+            entry->red = PPC_FABS(lbl_8006D188((182.04444885253906f * lbl_801A66A0)));
+            entry->green = PPC_FABS(lbl_8006D188((0.5 * (182.04444885253906f * lbl_801A66A0))));
+            entry->blue = PPC_FABS(lbl_8006D188((2.0 * (182.04444885253906f * lbl_801A66A0))));
         }
         fn_1_1030D4(entry, arg1);
         count--;

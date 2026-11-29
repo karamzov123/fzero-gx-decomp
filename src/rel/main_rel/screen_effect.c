@@ -2652,6 +2652,7 @@ void fn_1_772E0(void) {
 /* fzgx:end fn_1_772E0 */
 
 /* fzgx:begin fn_1_77384 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 
 extern u32 lbl_1_bss_6C8D8;
@@ -2726,7 +2727,7 @@ void fn_1_77384(fn_1_77384_Work *work) {
                 break;
             }
             case 3: {
-                s32 v = MIN(127.0f, ((work->unk_E0 * 2) % 64) * (0.2f * __abs(y % 16 - 8)));
+                s32 v = MIN(127.0f, ((work->unk_E0 * 2) % 64) * (0.2f * PPC_ABS(y % 16 - 8)));
                 if (y % 32 < 16) {
                     dx = v;
                     dy = 0;
@@ -2738,7 +2739,7 @@ void fn_1_77384(fn_1_77384_Work *work) {
             }
             case 4: {
                 s8 t = CLAMP((320.0f - x) / 4.0f, -128.0f, 127.0f);
-                dx = CLAMP(t * (30 - work->unk_E0) * (0.3 + 0.2f * __abs(y % 16 - 8)), -128.0, 127.0);
+                dx = CLAMP(t * (30 - work->unk_E0) * (0.3 + 0.2f * PPC_ABS(y % 16 - 8)), -128.0, 127.0);
                 dy = 0;
                 break;
             }

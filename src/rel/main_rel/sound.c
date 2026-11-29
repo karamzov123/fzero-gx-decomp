@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/sound.h"
@@ -4574,7 +4575,7 @@ static void fn_1_A3654_fzgx_bss_layout(void) {
         fn_80067898(id);                                                            \
     }
 
-#define ABS(v) __abs(v)
+#define ABS(v) PPC_ABS(v)
 
 /* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 36 disassembly lines (sound/fn_1_A3654.c) */
 void fn_1_A3654(void *player, u32 id) {
@@ -4894,7 +4895,7 @@ void fn_1_A3C78(s32 arg0, s32 arg1) {
 
 #pragma pool_data off
 
-#define ABS(x) __abs(x)
+#define ABS(x) PPC_ABS(x)
 #define SQ(x) ((x) * (x))
 static inline f32 fn_1_A3D5C_CLAMP(f32 x, f32 lo, f32 hi) {
     if (x < lo) {
@@ -5305,7 +5306,7 @@ void fn_1_A47F4(s32 index, u8 vol, u32 player, s8 *pitch, s8 *fine) {
     } else if (faster) {
         scale = 1.0f;
     } else {
-        rel = __fabs(rel);
+        rel = PPC_FABS(rel);
         if (rel > 50.0f) {
             scale = 50.0f / rel;
         } else {
@@ -5834,7 +5835,7 @@ void fn_1_A5594(u32 arg0, Fn183D28Vec3 *pos)
     /* retail: OSFastCast __OSf32tou8 (psq_st ..., 1, qr2; lbz) */
     scaled = lbl_1_rodata_4564 * t;
     vol = __OSf32tou8(scaled);
-    if (__abs(angle) < 0x4000) {
+    if (PPC_ABS(angle) < 0x4000) {
         raw = lbl_1_rodata_4578 * -angle;
     } else if (angle > 0) {
         raw = lbl_1_rodata_4578 * -(0x8000 - angle);

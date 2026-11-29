@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/sel/globals.h"
 /* sel.h without the objects this TU defines */
 
@@ -3695,7 +3696,6 @@ extern void fn_1_4965C(u8);
 extern int fn_1_142004(u32);
 extern u32 fn_1_8623C(void);
 extern u32 lbl_801A63C0;
-extern int __abs(int);
 extern void DCFlushRange(void *, u32);
 extern void GXInvalidateTexAll(void);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
@@ -3815,7 +3815,6 @@ extern void fn_10_21978(void);
 extern void fn_10_1D314(); /* WARNING: compiler-diff device, not original code: no prototype, see the course_index parameter in fn_10_1D314 */
 extern u16 lbl_1_bss_8CA20;
 extern u16 lbl_1_bss_8CA22;
-extern f64 __fabs(f64);
 extern u8 fn_10_1E57C__fzgx_offset_30[];
 extern char lbl_10_data_6380[];
 extern char lbl_10_data_6654[];
@@ -6178,7 +6177,7 @@ void fn_10_12E34(const FontDrawPacket *packet, FontVertex *vertices) {
         for (j = 0; j < 4; j++) {
             /* retail reads packet+0x54 as a float (lfs), though font.h types it u32 */
             if ((s32)*(f32 *)&packet->unk_54 != 0) {
-                if (__abs((s32)((lbl_801A66A0 >> 1) & 0x7F) - i) < 2) {
+                if (PPC_ABS((s32)((lbl_801A66A0 >> 1) & 0x7F) - i) < 2) {
                     lbl_10_bss_556C0[i * 4 + j] = texel;
                 } else {
                     lbl_10_bss_556C0[i * 4 + j] = 0x8080;
@@ -9754,8 +9753,8 @@ s32 fzgx_loop_i_182804;
 
     if (arg0->unk_0 == (fn_1_D66B0() & 0xFF)) {
         SelectionColor color = {0, 0, 0, 0};
-        ((u8 *)&color)[0] = (u8)(s32)((120.0) * __fabs(lbl_8006D188((s16)(lbl_801A66A0 << 9))));
-        ((u8 *)&color)[1] = (u8)(s32)((80.0) * __fabs(lbl_8006D188((s16)(lbl_801A66A0 << 9))));
+        ((u8 *)&color)[0] = (u8)(s32)((120.0) * PPC_FABS(lbl_8006D188((s16)(lbl_801A66A0 << 9))));
+        ((u8 *)&color)[1] = (u8)(s32)((80.0) * PPC_FABS(lbl_8006D188((s16)(lbl_801A66A0 << 9))));
         sp.unk_3C = *(u32 *)&color;
     }
 

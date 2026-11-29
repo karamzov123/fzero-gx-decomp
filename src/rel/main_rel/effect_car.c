@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/effect_car.h"
 #include "game/vec3.h"
@@ -504,7 +505,6 @@ extern void fn_1_6AF70(u32 arg0, void * arg1);
 extern void fn_1_6B8A4();
 extern void fn_1_6F288(struct EffectCar *arg0);
 extern void fn_1_106EA4(f32 arg0);
-extern f64 __fabs(f64);
 extern void *memset(void *, int, u32);
 extern void *fn_1_86254(int index);
 extern void fn_1_8658C(int, void *);
@@ -763,7 +763,7 @@ void fn_1_68284(u32 arg0) {
         if (lbl_801A66A0 & 1) S32_AT(arg0,0x14)++;
     }
     if (lbl_1_data_2A7E0.unk_0 == 10) {
-        a = __fabs(F32_AT(fn_1_8627C(id),0x108));
+        a = PPC_FABS(F32_AT(fn_1_8627C(id),0x108));
         intensity = fn_1_68284_clampf(0.0f, 10.0f, (f32)((a / 2.0f)) - 8.0f);
         bits = fn_1_1FB80((void *)(arg0+0x3c),0x1f8);
         if (bits & 8) fn_1_6DD68((Fn1_6DD68Car *)arg0, &loc_38,16);
@@ -2624,7 +2624,7 @@ void fn_1_6BFB8(u32 arg0) {
     loc_20.color.x = v3 * v40;
     loc_20.color.y = v41 * v40;
     loc_20.color.z = v42 * v40;
-    if ((v9 & 0x40) && loc_20.vel.z > 0.0 && __fabs(loc_20.vel.y) < 0.8) {
+    if ((v9 & 0x40) && loc_20.vel.z > 0.0 && PPC_FABS(loc_20.vel.y) < 0.8) {
         FIELD(s16,arg0,0xac) = 15;
         loc_20.unk_B2 = 0;
         if ((s8)FIELD(u8,v0,0x475) != -1 && fn_1_6EC0(FIELD(u8,v0,0x475)) && !camera_get_entry_field_0xa4(FIELD(u8,v0,0x475))) return;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "psvec.h"
 #include "dolphin/hw_regs.h"
@@ -1201,7 +1202,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         memset(buf, 0, 0x1e1);
         lbl_8006DCA4();
         lbl_8006E1B0(&b->pos, &pos);
-        edge = (1.0 - __fabs(lbl_8006D534(&pos, &fwd)));
+        edge = (1.0 - PPC_FABS(lbl_8006D534(&pos, &fwd)));
         fa = 0.11313709f * (10.0f + (f32)(80.0f * edge));
         fa = -(fa * size / (pos.z * dist));
         if (fa > 0.05f) {

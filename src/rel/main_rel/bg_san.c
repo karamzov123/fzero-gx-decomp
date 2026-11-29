@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
@@ -1142,11 +1143,11 @@ void fn_1_D8D58(fn_1_D8D58_LigObject *obj, void *arg) {
             entry->y = y;
             entry->z = y;
         } else {
-            entry->x = __fabs(lbl_8006D188(
+            entry->x = PPC_FABS(lbl_8006D188(
                 (lbl_801A66A0 * 182.04444885253906f)));
-            entry->y = __fabs(lbl_8006D188(
+            entry->y = PPC_FABS(lbl_8006D188(
                 (lbl_801A66A0 * 182.04444885253906f * 0.5)));
-            entry->z = __fabs(lbl_8006D188(
+            entry->z = PPC_FABS(lbl_8006D188(
                 (lbl_801A66A0 * 182.04444885253906f * 2.0)));
         }
 

@@ -387,7 +387,6 @@ extern void fn_1_AA6D8(s32, s32, void *);
 extern void fn_1_F1D70(void);
 extern u8 fn_1_B7C00(void);
 extern u8 fn_1_B7CD4(void);
-extern f64 __fabs(f64);
 extern u32 lbl_801A66B4;
 extern u32 lbl_801A66A0;
 extern u32 lbl_1_rodata_6B70;
@@ -564,7 +563,6 @@ extern void lbl_8006DC20(void);
 extern void fn_80074A60(u32 arg0, u32 arg1);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void fn_80074A6C(void);
-extern int __abs(int);
 extern u8 fn_1_3F114(void);
 extern void fn_1_F190C();
 extern void fn_1_48418(int index);
@@ -4421,11 +4419,11 @@ int fn_1_EB85C(void) {
 /* fzgx:end fn_1_EB85C */
 
 /* fzgx:begin fn_1_EB8F4 noprologue */
+#include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/ghost.h"
 #include "font.h"
 
-extern f64 __fabs(f64);
 
 extern u32 lbl_801A66B4;
 extern u32 lbl_801A66A0;
@@ -4903,9 +4901,9 @@ void fn_1_EB8F4(void)
             PW(arrow,0x30) = 10;
             PW(arrow,0x38) = lbl_1_rodata_6B74;
             PH(arrow,0x28) = 0x4000;
-            PF(arrow,0x10) *= lbl_1_rodata_6BE8 + lbl_1_rodata_6BF0 * __fabs(lbl_8006D188((lbl_801A66A0 << 9)));
-            PF(arrow,0x14) *= lbl_1_rodata_6BE8 + lbl_1_rodata_6BF0 * __fabs(lbl_8006D188((lbl_801A66A0 << 9)));
-            PF(arrow,0x2C) = lbl_1_rodata_6BF8 - lbl_1_rodata_6C00 * __fabs(lbl_8006D188((lbl_801A66A0 << 9)));
+            PF(arrow,0x10) *= lbl_1_rodata_6BE8 + lbl_1_rodata_6BF0 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
+            PF(arrow,0x14) *= lbl_1_rodata_6BE8 + lbl_1_rodata_6BF0 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
+            PF(arrow,0x2C) = lbl_1_rodata_6BF8 - lbl_1_rodata_6C00 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
             fn_1_4F734(&arrow.packet);
         }
         if (lbl_1_bss_7EA00__fzgx_offset_10 < count - 7) {
@@ -4916,9 +4914,9 @@ void fn_1_EB8F4(void)
             PW(arrow,0x30) = 10;
             PW(arrow,0x38) = lbl_1_rodata_6B78;
             PH(arrow,0x28) = -0x4000;
-            PF(arrow,0x10) *= lbl_1_rodata_6BE8 + lbl_1_rodata_6BF0 * __fabs(lbl_8006D188((lbl_801A66A0 << 9)));
-            PF(arrow,0x14) *= lbl_1_rodata_6BE8 + lbl_1_rodata_6BF0 * __fabs(lbl_8006D188((lbl_801A66A0 << 9)));
-            PF(arrow,0x2C) = lbl_1_rodata_6BF8 - lbl_1_rodata_6C00 * __fabs(lbl_8006D188((lbl_801A66A0 << 9)));
+            PF(arrow,0x10) *= lbl_1_rodata_6BE8 + lbl_1_rodata_6BF0 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
+            PF(arrow,0x14) *= lbl_1_rodata_6BE8 + lbl_1_rodata_6BF0 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
+            PF(arrow,0x2C) = lbl_1_rodata_6BF8 - lbl_1_rodata_6C00 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
             fn_1_4F734(&arrow.packet);
         }
     }
@@ -4930,7 +4928,7 @@ void fn_1_EB8F4(void)
     PF(selection,8) = (88 + (lbl_1_bss_7EA00 - (lbl_1_bss_7EA00__fzgx_offset_10)) * 35);
     PF(selection,0x2C) = lbl_1_rodata_6C18;
     selectionColor = lbl_1_rodata_6B7C;
-    ((u8 *)&selectionColor)[2] = lbl_1_rodata_6C20 + lbl_1_rodata_6C28 * __fabs(lbl_8006D188((lbl_801A66A0 << 9)));
+    ((u8 *)&selectionColor)[2] = lbl_1_rodata_6C20 + lbl_1_rodata_6C28 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
     PF(selection,0xc) = lbl_1_rodata_6C30;
     PW(selection,0x38) = selectionColor;
     fn_1_4F734(&selection.packet);
@@ -4975,19 +4973,19 @@ void fn_1_EB8F4(void)
                         PF(badge,0x20) = lbl_1_rodata_6C48;
                         PF(badge,4) = lbl_1_rodata_6C4C;
                         PF(badge,8) = (row + 99);
-                        if (__fabs(lbl_8006D188((lbl_801A66A0 << 9))) < lbl_1_rodata_6C50) {
+                        if (PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9))) < lbl_1_rodata_6C50) {
                             pulse = lbl_1_rodata_6C50;
-                        } else if (__fabs(lbl_8006D188((lbl_801A66A0 << 9))) > lbl_1_rodata_6BF8) {
+                        } else if (PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9))) > lbl_1_rodata_6BF8) {
                             pulse = lbl_1_rodata_6BF8;
                         } else {
-                            pulse = __fabs(lbl_8006D188((lbl_801A66A0 << 9)));
+                            pulse = PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
                         }
                         PF(badge,0x10) = lbl_1_rodata_6C58 * (lbl_1_rodata_6C60 * pulse);
                         PF(badge,0x14) = lbl_1_rodata_6C68;
                         badgeColor = lbl_1_rodata_6B88;
-                        ((u8 *)&badgeColor)[0] = lbl_1_rodata_6C70 + lbl_1_rodata_6C78 * __fabs(lbl_8006D188((lbl_801A66A0 << 9)));
-                        ((u8 *)&badgeColor)[1] = lbl_1_rodata_6C70 + lbl_1_rodata_6C78 * __fabs(lbl_8006D188((lbl_801A66A0 << 9)));
-                        ((u8 *)&badgeColor)[2] = lbl_1_rodata_6C70 + lbl_1_rodata_6C78 * __fabs(lbl_8006D188((lbl_801A66A0 << 9)));
+                        ((u8 *)&badgeColor)[0] = lbl_1_rodata_6C70 + lbl_1_rodata_6C78 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
+                        ((u8 *)&badgeColor)[1] = lbl_1_rodata_6C70 + lbl_1_rodata_6C78 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
+                        ((u8 *)&badgeColor)[2] = lbl_1_rodata_6C70 + lbl_1_rodata_6C78 * PPC_FABS(lbl_8006D188((lbl_801A66A0 << 9)));
                         PF(badge,0xc) = lbl_1_rodata_6C80;
                         PW(badge,0x38) = badgeColor;
                         fn_1_4F734(&badge.packet);
@@ -6136,6 +6134,7 @@ packed_flag:
 /* fzgx:end fn_1_ECF88 */
 
 /* fzgx:begin fn_1_ED540 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "psvec.h"
 
@@ -6412,8 +6411,6 @@ extern void lbl_8006DC20(void);
 extern void fn_80074A60(u32, u32);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void fn_80074A6C(void);
-extern f64 __fabs(f64);
-extern int __abs(int);
 
 #define gclamp(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 #define gfade(d) (lbl_1_rodata_6CEC * (gclamp((d) - lbl_1_rodata_6CF4, lbl_1_rodata_6B60, lbl_1_rodata_6CF0) / lbl_1_rodata_6CF8))
@@ -6575,9 +6572,9 @@ void fn_1_ED540(void) {
             {
                 s32 j;
                 for (j = 0; j < i; j++) {
-                    if (__fabs(ghostPos[i].x - posTable[j].x) < lbl_1_rodata_6D08 &&
-                        __fabs(ghostPos[i].y - posTable[j].y) < lbl_1_rodata_6D08 &&
-                        __fabs(ghostPos[i].z - posTable[j].z) < lbl_1_rodata_6D08) {
+                    if (PPC_FABS(ghostPos[i].x - posTable[j].x) < lbl_1_rodata_6D08 &&
+                        PPC_FABS(ghostPos[i].y - posTable[j].y) < lbl_1_rodata_6D08 &&
+                        PPC_FABS(ghostPos[i].z - posTable[j].z) < lbl_1_rodata_6D08) {
                         if (lbl_801A66A0 / 60 % 5 == i) {
                             fn_80008BEC(&ghostShadowMtx[j], 0, sizeof(GMtx));
                         } else {
@@ -6667,7 +6664,7 @@ next:
             fn_1_4955C(lbl_1_rodata_6BBC * SCREEN_SCALE, lbl_1_rodata_6BBC * SCREEN_SCALE);
             fn_1_496FC(fn_1_519FC(lbl_1_rodata_6D18), fn_1_51AC0(lbl_1_rodata_6D1C));
             fn_1_4AE0C("%c%02d<%02d=%03d", SIGN_CHAR(ghostTime),
-                       __abs(ghostTime) / 60000, __abs(ghostTime) % 60000 / 1000, __abs(ghostTime) % 1000);
+                       PPC_ABS(ghostTime) / 60000, PPC_ABS(ghostTime) % 60000 / 1000, PPC_ABS(ghostTime) % 1000);
         }
     }
     if (ghostCount != 0 && ghostTimer != 0) {
@@ -6698,7 +6695,7 @@ next:
             fn_1_495A0(lbl_1_rodata_6BBC * alpha);
             fn_1_496FC(fn_1_519FC(lbl_1_rodata_6D20), fn_1_51AC0(lbl_1_rodata_6D24));
             fn_1_4AE0C("%c%02d<%02d=%03d", SIGN_CHAR(ghostDiff),
-                       __abs(ghostDiff) / 60000, __abs(ghostDiff) % 60000 / 1000, __abs(ghostDiff) % 1000);
+                       PPC_ABS(ghostDiff) / 60000, PPC_ABS(ghostDiff) % 60000 / 1000, PPC_ABS(ghostDiff) % 1000);
         }
         if (fn_1_3F164() == 0) {
             ghostTimer--;
@@ -9862,6 +9859,7 @@ f32 fn_1_F1650(const u32 *value) {
 /* fzgx:end fn_1_F1650 */
 
 /* fzgx:begin fn_1_F17B4 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 
 s32 fn_1_F17B4(const void *value) {
@@ -9884,7 +9882,7 @@ s32 fn_1_F17B4(const void *value) {
         exponent += 0xf;
     } else {
         converted = (f32)exponent;
-        converted = __fabs(converted);
+        converted = PPC_FABS(converted);
         magnitude = converted;
         magnitude = (magnitude << 27) >> 27;
         exponent = ~magnitude + 0x10;

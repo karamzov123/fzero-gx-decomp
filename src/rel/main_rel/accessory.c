@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #define lbl_1_data_3FFBC globals_h_3FFBC
 #define lbl_1_data_40530 globals_h_40530
 #include "rel/main_rel/globals.h"
@@ -3945,7 +3946,6 @@ extern void C_MTXOrtho(Sig_fn_80015EE8_Fn80015EE8Out *, f32, f32, f32, f32, f32,
 extern void OSCancelThread(void *arg0);
 extern s32 OSIsThreadTerminated(void *arg0);
 extern void OSPanic(const char *, int, const char *, ...);
-extern f64 __fabs(f64);
 extern void _restgpr_27(void);
 extern void _savegpr_27(void);
 extern s32 camera_get_state(void);
@@ -4622,7 +4622,7 @@ void fn_1_107C74(BgOwner *owner) {
             model = entry->unk_C->unk_150->unk_8 + lbl_1_data_3FFBC[entry->unk_8] * 0x18C;
             lbl_1_bss_88B4C = 0;
             range = (BgRange *)owner->unk_150;
-            if (__fabs(range->unk_4C - range->unk_48) <= 0.00000011920928955078125) {
+            if (PPC_FABS(range->unk_4C - range->unk_48) <= 0.00000011920928955078125) {
                 a = fn_1_107C74_zero;
                 b = a;
                 lbl_8006DBAC((void *)(model + 0x88));
@@ -6065,7 +6065,7 @@ void fn_1_10A8D0(Graph_10A8D0 *g) {
     p = &g->nodes[g->nodeCount / 2];
     for (i = g->nodeCount / 2; i < g->nodeCount; i++, p++) {
         half = g->nodeCount / 2;
-        p->value = -1.0 * __fabs(lbl_8006D188((s16)(((i - half) << 15) / half + 0x4000)));
+        p->value = -1.0 * PPC_FABS(lbl_8006D188((s16)(((i - half) << 15) / half + 0x4000)));
         p->value *= 0.75f;
         p->value -= 0.25f;
     }
@@ -10088,9 +10088,9 @@ void fn_1_11492C(Work_11492C *arg0) {
    n6->vel.z += (f64)(0.2 * (n6->pos.z - n6->prev.z));
    kind6 = arg0->owner->kind;
    if (kind6 == 4 || kind6 == 35) {
-    n6->vel.x += (f64)(__fabs(random.x) * fn_1_11492C_rand01());
+    n6->vel.x += (f64)(PPC_FABS(random.x) * fn_1_11492C_rand01());
     n6->vel.y += fn_1_11492C_randf(0.0035f);
-    n6->vel.z += (f64)(__fabs(random.z) * fn_1_11492C_rand01());
+    n6->vel.z += (f64)(PPC_FABS(random.z) * fn_1_11492C_rand01());
    } else if (kind6 == 21 || kind6 == 33 || kind6 == 41 || kind6 == 42 || kind6 == 43 || kind6 == 36) {
     n6->vel.x += fn_1_11492C_randf(0.001f);
     n6->vel.y += fn_1_11492C_randf(0.0041f);
@@ -12707,7 +12707,7 @@ void fn_1_11B958(Work_11B958 *arg0) {
  f32 z,y,x;
  lbl_8006DBAC((void *)((Vec3 *)(model6+136)));
  lbl_8006E1B0((void *)&n6->local,(void *)&target2);
-#define SS (1.0-__fabs(n6->weight))
+#define SS (1.0-PPC_FABS(n6->weight))
  x=0.35f*(target2.x-n6->pos.x)*SS;
  y=0.35f*(target2.y-n6->pos.y)*SS;
  z=0.35f*(target2.z-n6->pos.z)*SS;
@@ -13037,7 +13037,7 @@ void fn_1_11C440(Work_11C440 *arg0) {
  f32 z,y,x;
  lbl_8006DBAC((void *)((Vec3 *)(model6+136)));
  lbl_8006E1B0((void *)&n6->local,(void *)&target2);
-#define SS (1.0-__fabs(n6->weight))
+#define SS (1.0-PPC_FABS(n6->weight))
  x=0.35f*(target2.x-n6->pos.x)*SS;
  y=0.35f*(target2.y-n6->pos.y)*SS;
  z=0.35f*(target2.z-n6->pos.z)*SS;
@@ -13265,7 +13265,7 @@ void fn_1_11CD3C(Work_11CD3C *arg0) {
  if(!(n6->flags&1)) {
  lbl_8006DBAC((void *)((Vec3 *)(model6+136)));
  lbl_8006E1B0((void *)&n6->local,(void *)&target);
-#define KK (1.0499999523162842-(f64)(0.7*__fabs(n6->weight)))
+#define KK (1.0499999523162842-(f64)(0.7*PPC_FABS(n6->weight)))
  dif.x=(target.x-n6->pos.x)*KK;
  dif.y=0.76*(target.y-n6->pos.y);
  dif.z=(target.z-n6->pos.z)*KK;
@@ -15987,7 +15987,7 @@ void fn_1_125DF0(Work_125DF0 *arg0) {
  model6=arg0->owner->model->base+INDEX(arg0->index)*396;
  for(i6=0,n6=arg0->nodes;i6<arg0->count;i6++,n6++) {
  f32 s;
- s=__fabs(n6->weight);
+ s=PPC_FABS(n6->weight);
  s*=s;
  if(s<0.2f) s=0.2f;
  if(s>0.98f) s=0.98f;
@@ -16334,7 +16334,7 @@ void fn_1_126774(Work_126774 *arg0) {
  f32 z,y,x;
  lbl_8006DBAC((void *)((Vec3 *)(model6+136)));
  lbl_8006E1B0((void *)&n6->local,(void *)&target2);
-#define SS (1.0-__fabs(n6->weight))
+#define SS (1.0-PPC_FABS(n6->weight))
  x=0.35f*(target2.x-n6->pos.x)*SS;
  y=0.35f*(target2.y-n6->pos.y)*SS;
  z=0.35f*(target2.z-n6->pos.z)*SS;

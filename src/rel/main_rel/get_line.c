@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_common.h"
 
@@ -239,9 +240,9 @@ u32 fn_1_1071E8(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
   pos=*(s8*)((u8*)lbl_1_bss_86EC0+arg1+(lbl_1_bss_86EC4__fzgx_offset_3[0]<<9))/256.0;
   sign=pos>0.0f?1.0:-1.0;
   if(1.0!=loc_C) lbl_8006E15C(1.0f,loc_C,1.0f);
-  if(__fabs(pos)<width) {
+  if(PPC_FABS(pos)<width) {
    lbl_8006E0B4(pos*t2,(0.5*-*(f32*)((u8*)v4+0x40)),0.0f);
-  } else if(__fabs(pos)>0.5-width) {
+  } else if(PPC_FABS(pos)>0.5-width) {
    lbl_8006E0B4((t2*((f64)(0.5*sign)-pos)),(0.5**(f32*)((u8*)v4+0x40)),0.0f);
   } else {
    f=(pos-(f32)(sign*width))/(0.5-(f64)(2.0*width));
@@ -253,7 +254,7 @@ u32 fn_1_1071E8(u8 *arg0,u32 arg1,void *arg2,void *arg3,void *arg4) {
  }
  if(arg4) *(f32*)arg4=half;
  if(arg3) {
-  if((v4->flags&0x01400000) || ((v4->flags&0x00800001)==0x00800001 && __fabs(loc_C)>0.5)) {
+  if((v4->flags&0x01400000) || ((v4->flags&0x00800001)==0x00800001 && PPC_FABS(loc_C)>0.5)) {
    if(v4->flags&1) normal_out(arg3,-1.0f);
    else normal_out(arg3,1.0f);
   } else *(Vec3*)arg3=*(Vec3*)((u8*)v4+0x5c);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
@@ -4434,7 +4435,6 @@ extern void GXInvalidateTexAll(void);
 extern void GXLoadPosMtxImm(const void *, u32);
 extern void OSReport(const char *, ...);
 extern s32 __cvt_fp2unsigned(f32);
-extern f64 __fabs(f64);
 extern void _restgpr_27(void);
 extern void _savegpr_27(void);
 extern s16 camera_get_entry_field_0xa4(u32);

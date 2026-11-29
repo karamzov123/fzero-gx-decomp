@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
 #include "dolphin/hw_regs.h"
@@ -542,7 +543,7 @@ void fn_1_17C8(s8 *outX, s8 *outY, StickPoint *gate, u8 *dz) {
         s32 q;
         s32 c;
         s32 sign;
-        if (__fabs(det) < 1.1920928955078125e-07) {
+        if (PPC_FABS(det) < 1.1920928955078125e-07) {
             continue;
         }
         inv = 1.0f / det;
@@ -553,13 +554,13 @@ void fn_1_17C8(s8 *outX, s8 *outY, StickPoint *gate, u8 *dz) {
         }
         n = (f32)(s * fn_1_17C8_fzgx_pool_lbl_1_rodata_70[i].x) + (f32)(t * fn_1_17C8_fzgx_pool_lbl_1_rodata_70[j].x);
         neg = (u32)n >> 31;
-        q = ((__abs(n) - dz[0]) * 100) / (100 - dz[0]);
+        q = ((PPC_ABS(n) - dz[0]) * 100) / (100 - dz[0]);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);
         sign = neg ? -1 : 1;
         *outX = sign * c;
         n = (f32)(s * fn_1_17C8_fzgx_pool_lbl_1_rodata_70[i].y) + (f32)(t * fn_1_17C8_fzgx_pool_lbl_1_rodata_70[j].y);
         neg = (u32)n >> 31;
-        q = ((__abs(n) - dz[1]) * 100) / (100 - dz[1]);
+        q = ((PPC_ABS(n) - dz[1]) * 100) / (100 - dz[1]);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);
         sign = neg ? -1 : 1;
         *outY = sign * c;
@@ -587,7 +588,7 @@ s8 fn_1_1ACC(s8 arg0, u8 *arg1, u8 *arg2) {
         if (val >= -arg2[1]) {
             return 0;
         }
-        diff = __abs(val) - arg2[1];
+        diff = PPC_ABS(val) - arg2[1];
         is_neg = TRUE;
         total = arg1[1] - arg2[1];
     } else {
@@ -809,17 +810,18 @@ s8 fn_1_1FE8(u16 *arg0, struct fn_1_1FE8_Arg1 *arg1, u32 arg2, s8 arg3) {
     }
     v1 = arg2 & 0x3f0;
     if (!v1) return v5;
-    if ((v1 >> 4) & 1) { if (v5 < __abs(arg1->unk_0)) v5 = arg1->unk_0; }
-    if ((v1 >> 5) & 1) { if (v5 < __abs(arg1->unk_1)) v5 = arg1->unk_1; }
-    if ((v1 >> 6) & 1) { if (v5 < __abs(arg1->unk_2)) v5 = arg1->unk_2; }
-    if ((v1 >> 7) & 1) { if (v5 < __abs(arg1->unk_3)) v5 = arg1->unk_3; }
-    if ((v1 >> 8) & 1) { if (v5 < __abs(arg1->unk_5 - arg1->unk_4)) v5 = arg1->unk_5 - arg1->unk_4; }
-    if ((v1 >> 9) & 1) { s32 v27 = arg1->unk_6 - arg1->unk_7; if (v5 < __abs(v27)) v5 = v27; }
+    if ((v1 >> 4) & 1) { if (v5 < PPC_ABS(arg1->unk_0)) v5 = arg1->unk_0; }
+    if ((v1 >> 5) & 1) { if (v5 < PPC_ABS(arg1->unk_1)) v5 = arg1->unk_1; }
+    if ((v1 >> 6) & 1) { if (v5 < PPC_ABS(arg1->unk_2)) v5 = arg1->unk_2; }
+    if ((v1 >> 7) & 1) { if (v5 < PPC_ABS(arg1->unk_3)) v5 = arg1->unk_3; }
+    if ((v1 >> 8) & 1) { if (v5 < PPC_ABS(arg1->unk_5 - arg1->unk_4)) v5 = arg1->unk_5 - arg1->unk_4; }
+    if ((v1 >> 9) & 1) { s32 v27 = arg1->unk_6 - arg1->unk_7; if (v5 < PPC_ABS(v27)) v5 = v27; }
     return v5;
 }
 /* fzgx:end fn_1_1FE8 */
 
 /* fzgx:begin fn_1_21E4 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 
 #define CLAMP(x, l, h) (((x) < (l)) ? (l) : (((x) > (h)) ? (h) : (x)))
@@ -1030,7 +1032,7 @@ static inline s8 axis_from_digital(s8 arg0, u8 *arg1, u8 *arg2) {
         if (val >= -arg2[1]) {
             return 0;
         }
-        diff = __abs(val) - arg2[1];
+        diff = PPC_ABS(val) - arg2[1];
         is_neg = TRUE;
         total = arg1[1] - arg2[1];
     } else {
@@ -1067,7 +1069,7 @@ static inline void stick_to_gate(s8 *outX, s8 *outY, StickPoint *gate, u8 *dz) {
         s32 q;
         s32 c;
         s32 sign;
-        if (__fabs(det) < 1.1920928955078125e-07) {
+        if (PPC_FABS(det) < 1.1920928955078125e-07) {
             continue;
         }
         inv = 1.0f / det;
@@ -1078,13 +1080,13 @@ static inline void stick_to_gate(s8 *outX, s8 *outY, StickPoint *gate, u8 *dz) {
         }
         n = (f32)(s * fzgx_pool_lbl_1_rodata_70[i].x) + (f32)(t * fzgx_pool_lbl_1_rodata_70[j].x);
         neg = (u32)n >> 31;
-        q = ((__abs(n) - dz[0]) * 100) / (100 - dz[0]);
+        q = ((PPC_ABS(n) - dz[0]) * 100) / (100 - dz[0]);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);
         sign = neg ? -1 : 1;
         *outX = sign * c;
         n = (f32)(s * fzgx_pool_lbl_1_rodata_70[i].y) + (f32)(t * fzgx_pool_lbl_1_rodata_70[j].y);
         neg = (u32)n >> 31;
-        q = ((__abs(n) - dz[1]) * 100) / (100 - dz[1]);
+        q = ((PPC_ABS(n) - dz[1]) * 100) / (100 - dz[1]);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);
         sign = neg ? -1 : 1;
         *outY = sign * c;
@@ -1278,6 +1280,7 @@ void fn_1_21E4(InputAxes *axes) {
 /* fzgx:end fn_1_21E4 */
 
 /* fzgx:begin fn_1_2F04 noprologue */
+#include "ppc_intrinsics.h"
 typedef signed char s8;
 
 typedef signed long s32;
@@ -1459,19 +1462,19 @@ old = *lv;
 switch (sh2) {
 case 31:
 case 30:
-level = __abs(axes[0]);
+level = PPC_ABS(axes[0]);
 break;
 case 29:
 case 28:
-level = __abs(axes[1]);
+level = PPC_ABS(axes[1]);
 break;
 case 27:
 case 26:
-level = __abs(axes[2]);
+level = PPC_ABS(axes[2]);
 break;
 case 25:
 case 24:
-level = __abs(axes[3]);
+level = PPC_ABS(axes[3]);
 break;
 default:
 level = 72;

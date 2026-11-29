@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "font.h"
 #include "game/pad.h"
 #include "dolphin/hw_regs.h"
@@ -2795,7 +2796,7 @@ void fn_4_3568(void) {
         case 1:
             v = lbl_1_bss_9C8[port].stickX;
             if ((CAL_PADS[port].trig >> 8) & 1) {
-                if (__abs(v) <= 20) {
+                if (PPC_ABS(v) <= 20) {
                     fn_1_A2D84(0xA9010200);
                 } else {
                     fn_1_A2D84(0xA9010100);

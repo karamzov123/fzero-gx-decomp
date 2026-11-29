@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/archive.h"
 #include "dolphin/hw_regs.h"
@@ -371,8 +372,6 @@ extern u32 fn_1_864E8(int index);
 extern f32 fn_1_8652C(int index);
 extern f32 lbl_8006D534(Vec *, Vec *);
 extern f32 lbl_8006D0B4(f32);
-extern f64 __fabs(f64);
-extern int __abs(int);
 extern void fn_1_130F98(void);
 extern void fn_1_131000(void);
 extern void fn_1_AA6D8(s32 arg0, u8 arg1, void *arg2);
@@ -1649,6 +1648,7 @@ void fn_1_12B664(s16 idx, Menu_12B664 *obj, Slot_12B664 *slots)
 /* fzgx:end fn_1_12B664 */
 
 /* fzgx:begin fn_1_12BB18 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "types.h"
 #include "types.h"
@@ -1946,11 +1946,11 @@ s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, fn_1_12BB18_Data *d
         }
 
         x = FN_1_12BB18_STICK[i].x;
-        if (__abs(x) == 72) {
+        if (PPC_ABS(x) == 72) {
             delta = (x < 0) ? -3 : 3;
-        } else if (__abs(x) > 60) {
+        } else if (PPC_ABS(x) > 60) {
             delta = (x < 0) ? -2 : 2;
-        } else if (__abs(x) > 40) {
+        } else if (PPC_ABS(x) > 40) {
             delta = (x < 0) ? -1 : 1;
         } else if (FN_1_12BB18_BIT(FN_1_12BB18_INPUT[i].trigger, 0)) {
             delta = -1;
@@ -4382,7 +4382,7 @@ void fn_1_12F4A8(Machine *m) {
         fn_1_130B8C( (struct fn_1_130B8C_p0 *)(CpuBlock *)(ai), (struct fn_1_130B8C_p1 *)(Progress *)(self));
         break;
     case 3:
-        near = __fabs(leader->unk_F8 - self->unk_F8) < 40.0;
+        near = PPC_FABS(leader->unk_F8 - self->unk_F8) < 40.0;
         ai->unk_10 = 0.0f;
         if (near && !(m->flags & 0x2800000)) {
             ai->throttle = 0.3f;
@@ -4464,7 +4464,7 @@ void fn_1_12F4A8(Machine *m) {
                 ai->lateral = self->unk_108 / self->unk_68;
             }
         case 6:
-            if (__fabs(selfRatio - leaderRatio) < 0.15f &&
+            if (PPC_FABS(selfRatio - leaderRatio) < 0.15f &&
                 self->unk_F8 - leader->unk_F8 < 20.0f * (s32)(((pad->flags >> 5) & 1) + 1) && !found &&
                 self->unk_F8 > 5.0f + leader->unk_F8 && !(m->flags & 0x20) && !level &&
                 (pad->flags & 0x20008)) {
@@ -4472,7 +4472,7 @@ void fn_1_12F4A8(Machine *m) {
             }
             if (ai->mode == 5) {
                 ai->throttle = 0.8f + (f32)(0.05f * level);
-            } else if ((!found && __fabs(self->unk_108 / self->unk_68) < 0.4f) || (pad->flags & 0x20028)) {
+            } else if ((!found && PPC_FABS(self->unk_108 / self->unk_68) < 0.4f) || (pad->flags & 0x20028)) {
                 if (m->unk_17C > 600.0f && leader->unk_F8 < self->unk_F8) {
                     ai->throttle = 0.5f;
                 } else if (!found) {
@@ -4569,7 +4569,7 @@ void fn_1_12F4A8(Machine *m) {
             }
         } else if (fn_1_864E8(1) & 0x880) {
             ai->throttle = 1.3f;
-            if (__abs((leader->unk_F8 - self->unk_F8)) < 5.0f) {
+            if (PPC_ABS((leader->unk_F8 - self->unk_F8)) < 5.0f) {
                 ai->lateral = leader->unk_108 / leader->unk_68;
             }
         } else {
@@ -4629,7 +4629,7 @@ void fn_1_12F4A8(Machine *m) {
                 ai->unk_10 = 1.0f;
             }
         }
-        if (__fabs(self->unk_F8 - leader->unk_F8) > 10.0) {
+        if (PPC_FABS(self->unk_F8 - leader->unk_F8) > 10.0) {
             ai->lateral += laneOfs;
         }
         ai->lateral = CLAMP(ai->lateral, -0.4f, 0.4f);
@@ -4637,8 +4637,8 @@ void fn_1_12F4A8(Machine *m) {
         break;
     }
     case 20:
-        near = __fabs(leader->unk_F8 - self->unk_F8) < 120.0f - (f32)(40.0f * level);
-        far = __fabs(leader->unk_F8 - self->unk_F8) > 1000.0;
+        near = PPC_FABS(leader->unk_F8 - self->unk_F8) < 120.0f - (f32)(40.0f * level);
+        far = PPC_FABS(leader->unk_F8 - self->unk_F8) > 1000.0;
         ai->unk_10 = 0.0f;
         if (near && !(m->flags & 0x2800000)) {
             if (m->unk_17C > 500.0f) {
@@ -4670,7 +4670,7 @@ void fn_1_12F4A8(Machine *m) {
         ai->flags |= 1;
         break;
     case 24:
-        if (__fabs(self->unk_108 / self->unk_68) < 0.35f) {
+        if (PPC_FABS(self->unk_108 / self->unk_68) < 0.35f) {
             ai->throttle = 0.25f;
         } else {
             cpu_pedals(ai, 1.0f, 0.0f);
@@ -4735,7 +4735,7 @@ void fn_1_12F4A8(Machine *m) {
     }
     case 29:
         ahead29 = leader->unk_F8 > self->unk_F8;
-        d = __fabs(leader->unk_F8 - self->unk_F8);
+        d = PPC_FABS(leader->unk_F8 - self->unk_F8);
         near29 = d < 50.0;
         near2_29 = d < 25.0;
         ai->unk_10 = 0.0f;
@@ -4781,7 +4781,7 @@ void fn_1_12F4A8(Machine *m) {
         prev = ai->unk_24;
         savedId30 = m->unk_6;
         ahead30 = leader->unk_F8 > self->unk_F8 - 5.0f;
-        d = __fabs(leader->unk_F8 - self->unk_F8);
+        d = PPC_FABS(leader->unk_F8 - self->unk_F8);
         near30 = d < 10.0;
         near2_30 = d < 5.0;
         cpu_pedals(ai, 0.0f, ai->throttle);

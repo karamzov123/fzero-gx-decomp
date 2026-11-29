@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 #include "rel/customize/editor.h"
@@ -2596,7 +2597,7 @@ void fn_3_1BA20(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 *arg5) {
 
     v1 = arg3 - arg1;
     v4 = arg4 - arg2;
-    v10 = __abs(v1) > __abs(v4) ? __abs(v1) : __abs(v4);
+    v10 = PPC_ABS(v1) > PPC_ABS(v4) ? PPC_ABS(v1) : PPC_ABS(v4);
     t0 = lbl_8006D118(&loc_28, 1.0f);
     v21 = (v10 * t0);
     v19 = (2.0f + (1.0f + ((-2.0f * loc_28) * v10)));
@@ -2708,7 +2709,7 @@ fn_3_1BF08_s16 d1;
 fn_3_1BF08_s16 d2;
 fn_3_1BF08_u32 c0;
 fn_3_1BF08_u32 c1;
-radius = __abs(dx) > __abs(dy) ? __abs(dx) : __abs(dy);
+radius = PPC_ABS(dx) > PPC_ABS(dy) ? PPC_ABS(dx) : PPC_ABS(dy);
 k = ((fn_3_1BF08_f32)lbl_8006D118( (f32 *)(fn_3_1BF08_f32 *)(&scale), 1.0f));
 x = radius * k;
 d1 = 2.0f + (1.0f + (fn_3_1BF08_f32)((fn_3_1BF08_f32)(-2.0f * scale) * radius));

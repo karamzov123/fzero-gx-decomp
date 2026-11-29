@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/live_camera.h"
 #include "font.h"
@@ -4210,9 +4211,9 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
         d += dy * dy;
         d += dz * dz;
         if (d > lbl_1_bss_17D0__fzgx_offset_18) {
-            cam->unk_58 = cam->unk_58 + (f64)(0.02 * (65.0 - cam->unk_58) * __abs(fzgx_obj_lbl_1_data_4484.unk_0));
+            cam->unk_58 = cam->unk_58 + (f64)(0.02 * (65.0 - cam->unk_58) * PPC_ABS(fzgx_obj_lbl_1_data_4484.unk_0));
         } else if (d != lbl_1_bss_17D0__fzgx_offset_18) {
-            cam->unk_58 = cam->unk_58 + (f64)(0.05 * (10.0 - cam->unk_58) * __abs(fzgx_obj_lbl_1_data_4484.unk_0));
+            cam->unk_58 = cam->unk_58 + (f64)(0.05 * (10.0 - cam->unk_58) * PPC_ABS(fzgx_obj_lbl_1_data_4484.unk_0));
         }
         lbl_1_bss_17D0__fzgx_offset_18 = d;
         break;
@@ -4275,14 +4276,14 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
             break;
         }
         if (rec->unk_24 == 1) {
-            cam->unk_58 = cam->unk_58 + (f64)(0.05 * (4.0 - cam->unk_58) * __abs(fzgx_obj_lbl_1_data_4484.unk_0));
+            cam->unk_58 = cam->unk_58 + (f64)(0.05 * (4.0 - cam->unk_58) * PPC_ABS(fzgx_obj_lbl_1_data_4484.unk_0));
             if (cam->unk_58 <= 4.0) {
                 cam->unk_58 = 4.0f;
             }
         } else if (d > lbl_1_bss_17D0__fzgx_offset_1C) {
-            cam->unk_58 = cam->unk_58 + (f64)(0.05 * (65.0 - cam->unk_58) * __abs(fzgx_obj_lbl_1_data_4484.unk_0));
+            cam->unk_58 = cam->unk_58 + (f64)(0.05 * (65.0 - cam->unk_58) * PPC_ABS(fzgx_obj_lbl_1_data_4484.unk_0));
         } else {
-            cam->unk_58 = cam->unk_58 + (f64)(0.05 * (10.0 - cam->unk_58) * __abs(fzgx_obj_lbl_1_data_4484.unk_0));
+            cam->unk_58 = cam->unk_58 + (f64)(0.05 * (10.0 - cam->unk_58) * PPC_ABS(fzgx_obj_lbl_1_data_4484.unk_0));
         }
         break;
     }

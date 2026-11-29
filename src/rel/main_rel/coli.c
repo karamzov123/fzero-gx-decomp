@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
@@ -3645,7 +3646,6 @@ struct fn_1_2BF8C_lbl_801A66CC {
 extern void ADXT_Stop(void *);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void OSReport(const char *format, ...);
-extern f64 __fabs(f64);
 extern f32 __fmadds(f32, f32, f32);
 extern void fn_1_12860(void *, void *);
 extern s16 fn_1_12EF24(s16 row, s16 column);
@@ -6134,9 +6134,9 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
         bx = b->x;
         sm = scx + s2;
         scx = scx * bx;
-        tmp___fabs = __fabs(scx);
+        tmp___fabs = PPC_FABS(scx);
         ax = tmp___fabs;
-        tmp___fabs = __fabs(s2 * b->y);
+        tmp___fabs = PPC_FABS(s2 * b->y);
         ay = tmp___fabs;
         px = bx * sm;
 }
@@ -7313,7 +7313,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
             c = up;
         }
         psvec_sub_scale_add(&p0, &p1, t, &delta, &pt);
-        if (__fabs(pt.x) <= 0.5 ||
+        if (PPC_FABS(pt.x) <= 0.5 ||
             (!((hit >> 25) & 1) && (arg2 & 0x02000000) && in &&
              ((pt.x > 0.0f && (seg->unk_0 & 0x800) &&
                coli_bit(ctx->unk_4->unk_3C[ctx->unk_0->unk_0], 1)) ||
@@ -7767,7 +7767,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
             contact = contact1;
         }
         psvec_sub_scale_add(&pa, &pb, t, &d, &p);
-        inside = __fabs(p.x) <= 0.5;
+        inside = PPC_FABS(p.x) <= 0.5;
         if (inside ||
             (ok &&
              ((!use_own && !__rlwinm(hit, 7, 31, 31) && (flags & 0x02000000) &&
@@ -8045,7 +8045,7 @@ void fn_1_1D0CC(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *arg3, Vec3 *arg4, Col
     if (arg5 != 0 && bit0 == 0) test2 = 1;
     bit21 = arg2 & 0x200000;
     circle = 0;
-    if (bit21 != 0 && __fabs(arg4->y / arg4->x - 1.0f) < 0.01f) circle = 1;
+    if (bit21 != 0 && PPC_FABS(arg4->y / arg4->x - 1.0f) < 0.01f) circle = 1;
     use_world = circle;
     lbl_8006DAEC();
     lbl_8006DF44();
@@ -8350,7 +8350,7 @@ void fn_1_1DCD8(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment_1DCD8 *arg3, Vec3 *arg
     ratio = arg4->y / arg4->x;
     flat = ratio < 0.1f;
     circle = 0;
-    if ((arg2 & 0x200000) && __fabs(ratio - 1.0f) < 0.01f) circle = 1;
+    if ((arg2 & 0x200000) && PPC_FABS(ratio - 1.0f) < 0.01f) circle = 1;
     use_world = circle;
     lbl_8006DAEC();
     lbl_8006DF44();
@@ -8396,11 +8396,11 @@ void fn_1_1DCD8(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment_1DCD8 *arg3, Vec3 *arg
         } else {
             q = v0_world;
         }
-        y = __fabs(q.x) / (0.5f * arg4->x);
+        y = PPC_FABS(q.x) / (0.5f * arg4->x);
         if (y > 1.0f) y = 1.0f;
         y = sign * (0.5f * arg4->y) * lbl_8006D0B4(1.0f - (f32)(y * y));
         if (y >= v0_world.y) edge = 0;
-        if (__fabs(q.x) <= radius * arg4->x) {
+        if (PPC_FABS(q.x) <= radius * arg4->x) {
             t = (v1_world.y - y) / (v1_world.y - v0_world.y);
             if (v1_world.y >= v0_world.y) {
                 if (0.0f <= t && t <= 1.0f && fn_1_1DCD8_finite(t)) {
@@ -8946,9 +8946,9 @@ u32 fn_1_1FB80(void *pos, u32 mask) {
                 mathutil_mtxA_rotate_x(vol.value->rot_x);
             }
             fn_8006E250((void *)pos, (void *)&local);
-            if (__fabs(local.x) <= 5.0f * vol.value->size_x
-             && __fabs(local.y) <= 5.0f * vol.value->size_y
-             && __fabs(local.z) <= 5.0f * vol.value->size_z) {
+            if (PPC_FABS(local.x) <= 5.0f * vol.value->size_x
+             && PPC_FABS(local.y) <= 5.0f * vol.value->size_y
+             && PPC_FABS(local.z) <= 5.0f * vol.value->size_z) {
                 result.value |= vol.value->flags;
             }
         }
@@ -8986,9 +8986,9 @@ u32 fn_1_1FC98(void *pos, u32 mask) {
                 mathutil_mtxA_rotate_x(vol.value->rot_x);
             }
             fn_8006E250((void *)pos, (void *)&local);
-            if (__fabs(local.x) <= 5.0f * vol.value->size_x
-             && __fabs(local.y) <= 5.0f * vol.value->size_y
-             && __fabs(local.z) <= 5.0f * vol.value->size_z) {
+            if (PPC_FABS(local.x) <= 5.0f * vol.value->size_x
+             && PPC_FABS(local.y) <= 5.0f * vol.value->size_y
+             && PPC_FABS(local.z) <= 5.0f * vol.value->size_z) {
                 result.value |= vol.value->flags;
             }
         }
@@ -9309,11 +9309,11 @@ void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f
         if (1.0 != dir) {
             lbl_8006E15C(1.0f, dir, 1.0f);
         }
-        if (__fabs(pos) < half) {
+        if (PPC_FABS(pos) < half) {
             lbl_8006E0B4(pos * scale, 0.5 * -obj->unk_40, 0.0f);
         } else {
             f64 poolHalf = 0.5;
-            if (__fabs(pos) > poolHalf - half) {
+            if (PPC_FABS(pos) > poolHalf - half) {
                 lbl_8006E0B4(scale * ((f64)(poolHalf * sign) - pos), poolHalf * obj->unk_40, 0.0f);
                 if (noOut == 0) {
                     mathutil_mtxA_rotate_z_s_c(0.0f, -1.0f);
@@ -10352,13 +10352,13 @@ void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
     } else {
         value = obj->unk_2C;
     }
-    width = __fabs(value * (2.0f * scale->x));
+    width = PPC_FABS(value * (2.0f * scale->x));
     if (anim->unk_28 != 0) {
         value = fn_1_9E14C(anim->unk_4, (u32)anim->unk_28, t);
     } else {
         value = obj->unk_18;
     }
-    radius = __fabs(value * scale->y);
+    radius = PPC_FABS(value * scale->y);
 
     zero = 0.0f;
     half = 0.5f;

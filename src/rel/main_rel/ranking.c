@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ranking.h"
 
@@ -1136,7 +1137,6 @@ typedef struct Sig_fn_8006B55C_Fn8006B55CData {
     u8 flags_pad[4]; Sig_fn_8006B55C_Fn8006B55CFlags flags; u8 _pad0[3];
     u16 value; u8 _pad1[0x44]; u8 payload[1];
 } Sig_fn_8006B55C_Fn8006B55CData;
-extern f64 __fabs(f64);
 extern f32 lbl_1_rodata_D8C8[18];
 typedef struct {
     u32 flags; Sig_fn_8006B55C_Fn8006B55CData *data; u32 pad8; u32 handle;
@@ -1157,7 +1157,7 @@ void fn_1_156C08(void *arg0_p) {
     else if (v1 < -25.0f) v1 = -25.0f;
     v1 += arg0->value;
     negative = v1 < 0.0f;
-    v7 = __fabs(v1);
+    v7 = PPC_FABS(v1);
     if (v7 > 30.0f) {
         v7 = (f32)(1.5f * (v7 - 30.0f)) + 30.0f;
         if (v7 > 170.0f) {

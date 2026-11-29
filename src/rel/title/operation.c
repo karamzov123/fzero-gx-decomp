@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/title/globals.h"
 #include "rel/title/operation.h"
 extern u8 lbl_1_bss_38460[0x54];
@@ -2881,6 +2882,7 @@ void fn_8_8C80(void) {
 /* fzgx:end fn_8_8C80 */
 
 /* fzgx:begin fn_8_8E00 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 
 #include "rel/main_rel/game.h"
@@ -3327,14 +3329,14 @@ void fn_8_8E00(void) {
     lbl_8006DBAC((Vec3 *)&m1);
     fn_80072558();
     if (model3) fn_1_556B8(model3);
-    fn_1_5621C(RF(0x38),(RD(0x10)-__fabs(d)),(RD(0x10)-__fabs(d)),RF(0x38));
+    fn_1_5621C(RF(0x38),(RD(0x10)-PPC_FABS(d)),(RD(0x10)-PPC_FABS(d)),RF(0x38));
     lbl_8006DBAC((Vec3 *)&m1);
     mathutil_mtxA_rotate_x((RF(0xe0)*d));
     lbl_8006E0B4(RF(0xe4),RF(0x34),RF(0x34));
     fn_80072558();
     if (model0) fn_1_556B8(model0);
     v=RF(0x38); fn_1_5621C(v,v,v,v);
-    fn_1_5621C(RF(0x38),(RD(0x10)-__fabs(e)),(RD(0x10)-__fabs(e)),RF(0x38));
+    fn_1_5621C(RF(0x38),(RD(0x10)-PPC_FABS(e)),(RD(0x10)-PPC_FABS(e)),RF(0x38));
     lbl_8006DBAC((Vec3 *)&m1);
     mathutil_mtxA_rotate_x((RF(0xe0)*e));
     lbl_8006E0B4(RF(0xe8),RF(0x34),RF(0x34));
@@ -3354,13 +3356,13 @@ void fn_8_8E00(void) {
     lbl_8006DB74(&m1);
     fn_80072558();
     if (model5) fn_1_556B8(model5);
-    if (c>RF(0x34)) fn_1_5621C(RF(0x38),(RD(0x10)-__fabs(c)),(RD(0x10)-__fabs(c)),RF(0x38));
+    if (c>RF(0x34)) fn_1_5621C(RF(0x38),(RD(0x10)-PPC_FABS(c)),(RD(0x10)-PPC_FABS(c)),RF(0x38));
     lbl_8006DBAC((Vec3 *)&m1);
     lbl_8006E0B4(RF(0xf8),RF(0x34),RF(0xfc));
     if (c>RF(0x34)) mathutil_mtxA_rotate_y((RF(0x100)*c));
     if (model6) fn_1_556B8(model6);
     v=RF(0x38); fn_1_5621C(v,v,v,v);
-    if (c<RF(0x34)) fn_1_5621C(RF(0x38),(RD(0x10)-__fabs(c)),(RD(0x10)-__fabs(c)),RF(0x38));
+    if (c<RF(0x34)) fn_1_5621C(RF(0x38),(RD(0x10)-PPC_FABS(c)),(RD(0x10)-PPC_FABS(c)),RF(0x38));
     lbl_8006DBAC((Vec3 *)&m1);
     lbl_8006E0B4(RF(0x104),RF(0x34),RF(0xfc));
     if (c<RF(0x34)) mathutil_mtxA_rotate_y((RF(0x100)*c));
@@ -6137,6 +6139,7 @@ void fn_8_B840(void) {
 /* fzgx:end fn_8_B840 */
 
 /* fzgx:begin fn_8_BAEC noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 
 struct fn_8_BAEC_lbl_8_bss_2A8 {
@@ -6168,7 +6171,7 @@ void fn_8_BAEC(void) {
     }
 
     base->unk_9C = lbl_801A66A0 * 512;
-    fn_8006CE1C(lbl_8_rodata_198 - (f32)__fabs((f32)(base->unk_128 / 2 - base->unk_124)) / (base->unk_128 / 2));
+    fn_8006CE1C(lbl_8_rodata_198 - (f32)PPC_FABS((f32)(base->unk_128 / 2 - base->unk_124)) / (base->unk_128 / 2));
 }
 /* fzgx:end fn_8_BAEC */
 
@@ -6199,7 +6202,7 @@ void fn_8_BC04(void) {
         fn_80008BEC((u8 *)p + 216, 0, 60);
         fn_1_5370(1, 0);
     }
-    fn_8006CE1C((*(f32 (*)[89])&lbl_8_rodata_198)[0] - (f32)__fabs((f32)(p->unk_124 - p->unk_128 / 2)) / (p->unk_128 / 2));
+    fn_8006CE1C((*(f32 (*)[89])&lbl_8_rodata_198)[0] - (f32)PPC_FABS((f32)(p->unk_124 - p->unk_128 / 2)) / (p->unk_128 / 2));
 }
 /* fzgx:end fn_8_BC04 */
 
