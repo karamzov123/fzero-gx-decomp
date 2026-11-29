@@ -484,6 +484,7 @@ dol/sasnd/sasnd_ctrl.c:
 dol/adx/mfci.c:
 	.text       start:0x80059BAC end:0x8005A5BC align:4
 	.rodata     start:0x800924F8 end:0x80092790 align:4
+	.data       start:0x801324F0 end:0x80132558 align:8
 	.bss        start:0x80190178 end:0x80190B70 align:4
 
 dol/adx/sj_uni.c:
@@ -2346,7 +2347,10 @@ dol/data/lbl_8012D9B8.c:
 	.data       start:0x8012D9B8 end:0x80132260 align:8
 
 dol/data/lbl_801322D0.c:
-	.data       start:0x801322D0 end:0x801325D8 align:8
+	.data       start:0x801322D0 end:0x801324F0 align:8
+
+dol/data/lbl_80132558.c:
+	.data       start:0x80132558 end:0x801325D8 align:8
 
 dol/data/lbl_8015B100.c:
 	.data       start:0x8015B100 end:0x8015B400 align:32

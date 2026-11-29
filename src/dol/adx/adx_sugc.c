@@ -1,4 +1,5 @@
 #include "dol/gcci.h"
+#include "dol/mfci.h"
 
 extern u8 lbl_80091198__fzgx_offset_0[];
 static const u32 fzgx_pool_rodata_lbl_80091198[15] = {  /* fzgx-allow: A1 retail data bytes and bindings */
@@ -16,8 +17,6 @@ static const u32 fzgx_pool_rodata_lbl_80091198_44[1] = {  /* fzgx-allow: A1 reta
 };
 
 extern void fn_8005466C(void (*)(u32, u32), u32);
-extern u8 *fn_8005A5A8(void);
-extern void fn_80055304(u32 *, void *, u32);
 extern void fn_800551D0(u32 *);
 extern u32 fn_800474E4(u32, u32);
 
@@ -27,9 +26,9 @@ void fn_8004EC34(u32 *p) {
     /* retail keeps this dead load of f3c (lwz r0, 0x3c): a volatile read reproduces it */
     *(volatile u32 *)&(*(u32 *)(((u8 *)fzgx_pool_rodata_lbl_80091198_3C)));
     fn_8005466C(fn_8004ECF4, 0);
-    fn_80055304(&(*(u32 *)(((u8 *)fzgx_pool_rodata_lbl_80091198_40))), fn_8005A5A8, 0);
+    fn_80055304((char *)fzgx_pool_rodata_lbl_80091198_40, fn_8005A5A8, 0);
     fn_8005466C(fn_8004ECF4, 0);
-    fn_80055304(&(*(u32 *)(((u8 *)fzgx_pool_rodata_lbl_80091198_44))), fn_80056584, 0);
+    fn_80055304((char *)fzgx_pool_rodata_lbl_80091198_44, fn_80056584, 0);
     fn_800551D0(&(*(u32 *)(((u8 *)fzgx_pool_rodata_lbl_80091198_44))));
     if (p) {
         fn_800565F0(0, 0, 0, (s32)*p);

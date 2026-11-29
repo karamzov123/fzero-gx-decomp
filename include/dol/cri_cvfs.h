@@ -43,4 +43,6 @@ struct CvFsInterface {
     int (*OptFn2)(void* object, int arg1, int arg2, int arg3);
 };
 
+void fn_80055304(char* name, CvFsInterfaceFactory factory, void* init_parameter);
+
 #endif

@@ -11727,8 +11727,20 @@
     "symbols": [
       "lbl_801322D0",
       "lbl_80132300",
-      "lbl_80132330",
-      "lbl_801324F0",
+      "lbl_80132330"
+    ],
+    "status": "matching",
+    "matching_for": [
+      "GFZE01"
+    ],
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "main",
+    "source": "dol/data/lbl_80132558.c",
+    "symbols": [
       "lbl_80132558",
       "axrna_pan_tbl"
     ],

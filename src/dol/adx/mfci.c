@@ -1,4 +1,4 @@
-#include "types.h"
+#include "dol/mfci.h"
 
 #define MFCI_MAX_HANDLES 40
 #define MFCI_DEFAULT_SECTOR_LENGTH 0x800
@@ -24,12 +24,10 @@ typedef struct MfCiObject {
     long request_length;
 } MfCiObject;
 
-typedef void (*MfCiErrorCallback)(void *object, const char *message, void *handle);
-
 // Hardware or OS state can change asynchronously.
 const char *const volatile lbl_80092528 = "\nMFCI/GC Ver.1.05 Build:May  9 2003 17:10:33\n";
 
-MfCiErrorCallback lbl_80190178;
+CvFsErrorCallback lbl_80190178;
 void *lbl_8019017C;
 char lbl_8019017C__fzgx_offset_4[300];
 MfCiObject lbl_8019017C__fzgx_offset_130[MFCI_MAX_HANDLES];
@@ -132,25 +130,17 @@ static inline unsigned char *mfci_get_adr_size(const char *filename, int *file_s
 u32 fn_80059AB4(void);
 extern const char lbl_800925B8[];
 extern const char lbl_800925F8[];
-extern u8 lbl_801324F0[104];
 
 
-typedef u32 (*fn_80059BAC_Fn0)(u32, u32, u32);
-u32 fn_80059BAC(u32 arg0) {
-    u32 v0;
-    u32 t0;
-    v0 = arg0;
-    if (arg0 == 0) {
-    if (((u32)lbl_80190178) != 0) {
-    v0 = ((u32)lbl_8019017C);
-    t0 = ((fn_80059BAC_Fn0)((u32)lbl_80190178))(v0, (u32)"E0092912:handl is null.", 0);
-    v0 = t0;
+int fn_80059BAC(void *object) {
+    const MfCiObject *handle = object;
+    if (handle == NULL) {
+        if (lbl_80190178 != NULL) {
+            lbl_80190178(lbl_8019017C, "E0092912:handl is null.", NULL);
+        }
+        return 0;
     }
-    v0 = 0;
-    } else {
-    v0 = *(u32 *)(v0 + 20);
-    }
-    return v0;
+    return handle->transfer_length;
 }
 
 typedef void (*fn_80059C0C_Fn0)(u32, void *, u32);
@@ -166,7 +156,8 @@ struct fn_80059C0C_Data {
     u8 pad_1C[0x9D4];
 };
 
-void fn_80059C0C(struct fn_80059C0C_Data *arg0, s32 arg1) {
+void fn_80059C0C(void *object, int arg1) {
+    struct fn_80059C0C_Data *arg0 = object;
     struct { s32 value; } v2;
     s32 t;
     fn_80059C0C_Fn0 callback;
@@ -187,26 +178,20 @@ void fn_80059C0C(struct fn_80059C0C_Data *arg0, s32 arg1) {
     }
 }
 
-typedef u32 (*fn_80059CA4_Fn0)(u32, u32, u32);
-u32 fn_80059CA4(u32 arg0) {
-    u32 v0;
-    u32 t0;
-    v0 = arg0;
-    if (arg0 == 0) {
-        if (((u32)lbl_80190178) != 0) {
-            v0 = ((u32)lbl_8019017C);
-            t0 = ((fn_80059CA4_Fn0)((u32)lbl_80190178))(v0, (u32)"E0040301:handl is null.", 0);
-            v0 = t0;
+int fn_80059CA4(void *object) {
+    const MfCiObject *handle = object;
+    if (handle == NULL) {
+        if (lbl_80190178 != NULL) {
+            lbl_80190178(lbl_8019017C, "E0040301:handl is null.", NULL);
         }
-        v0 = 0;
-    } else {
-        v0 = *(u32 *)(v0 + 4);
+        return 0;
     }
-    return v0;
+    return handle->sector_length;
 }
 
 typedef u32 (*fn_80059D04_Fn0)(u32, u32, u32);
-s32 fn_80059D04(s8 *arg0) {
+CvFsStatus fn_80059D04(void *object) {
+    s8 *arg0 = object;
     u32 v0;
     u32 t0;
     if (arg0 == 0) {
@@ -227,7 +212,8 @@ typedef struct Fn80059D68 {
     u8 unk01;
 } Fn80059D68;
 
-void fn_80059D68(Fn80059D68 *self) {
+void fn_80059D68(void *object) {
+    Fn80059D68 *self = object;
     if (self == 0) {
         if (((u32)lbl_80190178) != 0) {
             ((fn_80059D68_Fn0)((u32)lbl_80190178))(
@@ -240,7 +226,7 @@ void fn_80059D68(Fn80059D68 *self) {
     }
 }
 
-long fn_80059DD8(void *mfci, long nsct, void *buf) {
+int fn_80059DD8(void *mfci, int nsct, void *buf) {
     MfCiObject *handle = mfci;
     unsigned char *address;
     int file_size;
@@ -299,34 +285,28 @@ long fn_80059DD8(void *mfci, long nsct, void *buf) {
     return handle->request_sectors;
 }
 
-typedef u32 (*fn_8005A060_Fn0)(u32, u32, u32);
-u32 fn_8005A060(u32 arg0) {
-    u32 v0;
-    u32 t0;
-    v0 = arg0;
-    if (arg0 == 0) {
-        if (((u32)lbl_80190178) != 0) {
-            v0 = ((u32)lbl_8019017C);
-            t0 = ((fn_8005A060_Fn0)((u32)lbl_80190178))(v0, (u32)"E01100306:handl is null.", 0);
-            v0 = t0;
+int fn_8005A060(void *object) {
+    const MfCiObject *handle = object;
+    if (handle == NULL) {
+        if (lbl_80190178 != NULL) {
+            lbl_80190178(lbl_8019017C, "E01100306:handl is null.", NULL);
         }
-        v0 = 0;
-    } else {
-        v0 = *(u32 *)(v0 + 16);
+        return 0;
     }
-    return v0;
+    return handle->sector_position;
 }
 
 typedef u32 (*fn_8005A0C0_Fn0)(u32, u32, u32);
 
 #pragma opt_common_subs off
-u32 fn_8005A0C0(u32 arg0, u32 arg1, u32 arg2) {
+int fn_8005A0C0(void *arg0, int offset, int origin) {
+    u32 arg1 = (u32)offset;
+    u32 arg2 = (u32)origin;
     u32 v0;
     u32 v1;
     u32 v2;
     u32 v3;
     u32 t0, t1, t2;
-    v0 = arg0;
     if (arg0 == 0) {
         v1 = arg1;
         v2 = arg2;
@@ -353,8 +333,8 @@ u32 fn_8005A0C0(u32 arg0, u32 arg1, u32 arg2) {
                 }
             }
         }
-        v3 = *(u32 *)(arg0 + 12);
-        v0 = *(u32 *)(arg0 + 16);
+        v3 = *(u32 *)((u8 *)arg0 + 12);
+        v0 = *(u32 *)((u8 *)arg0 + 16);
         if ((s32)v0 < (s32)v3) {
             v3 = v0;
         }
@@ -362,7 +342,7 @@ u32 fn_8005A0C0(u32 arg0, u32 arg1, u32 arg2) {
         *(u32 *)((u8 *)arg0 + 16) = (s32)*(u32 *)((u8 *)arg0 + 16) > 0 ? *(u32 *)((u8 *)arg0 + 16) : 0;
         t2 = fn_80059AB4();
         v0 = t2;
-        v0 = *(u32 *)(arg0 + 16);
+        v0 = *(u32 *)((u8 *)arg0 + 16);
     }
     return v0;
 }
@@ -437,9 +417,9 @@ int mfCiGetFileSize(const char *filename) {
 
 #pragma opt_propagation off
 
-void fn_8005A588(u32 arg0, u32 arg1) {
-    lbl_80190178 = (MfCiErrorCallback)arg0;
-    lbl_8019017C = (void *)arg1;
+void fn_8005A588(CvFsErrorCallback callback, void *object) {
+    lbl_80190178 = callback;
+    lbl_8019017C = object;
 }
 
 void fn_8005A59C(void) {
@@ -448,8 +428,26 @@ void fn_8005A59C(void) {
     }
 }
 
+CvFsInterface lbl_801324F0 = {
+    fn_8005A59C,
+    fn_8005A588,
+    mfCiGetFileSize,
+    NULL,
+    fn_8005A24C,
+    mfCiClose,
+    fn_8005A0C0,
+    fn_8005A060,
+    fn_80059DD8,
+    NULL,
+    fn_80059D68,
+    fn_80059D04,
+    fn_80059CA4,
+    fn_80059C0C,
+    fn_80059BAC,
+};
+
 // The retail code performs this read even though its value is discarded.
-u8 *fn_8005A5A8(void) {
+CvFsInterface *fn_8005A5A8(void) {
     lbl_80092528[0];
-    return lbl_801324F0;
+    return &lbl_801324F0;
 }
