@@ -78,7 +78,7 @@ def main():
     syms = {m[1]: int(m[2], 16) for m in records}
     sizes = {m[1]: int(z[1], 16) for m in records if (z := re.search(r'\bsize:0x([0-9A-F]+)', m[3]))}
     for name, section, offset, size, bind in sg['defs']:
-        if section == sec and bind == 1 and name in syms and (
+        if section == sec and name in syms and (
                 lo + offset != syms[name] or (sizes.get(name, 0) and size != sizes[name])):
             raise SystemExit(f'{name}: compiled extent {lo + offset:#x}+{size:#x} '
                              f'differs from retail {syms[name]:#x}+{sizes.get(name, 0):#x}')
