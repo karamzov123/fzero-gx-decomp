@@ -1559,8 +1559,8 @@ s32 fn_1_D123C(u32 arg0) {
     DCInvalidateRange(aligned, (void *)size);
     fn_1_458A0(&res, aligned, (void *)size, 0);
     entry[0] = aligned[0];
-    entry[1] = (u32)&aligned[1];
-    entry[2] = (u32)aligned;
+    ((u32 **)entry)[1] = &aligned[1];
+    ((u32 **)entry)[2] = aligned;
     entry[3] = 0;
     (*(u32 **)&lbl_1_bss_7ACE0)[(u8)arg0] = (u32)entry;
     sprintf(buf, (const char *)(base + 0x3C4), v4);

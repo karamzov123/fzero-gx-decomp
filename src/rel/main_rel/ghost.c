@@ -7048,10 +7048,10 @@ static inline f32 eefade(f32 value) { return lbl_1_rodata_6CEC*(eeclamp(value-lb
 #pragma opt_lifetimes off
 void fn_1_EE530(void) {
  Obj_1_bss_7B180 *p_lbl_1_bss_7B180;
- u32 v2;
+ u8 *v2;
  f32 **v5;
  u32 *v6;
- u32 v7, v8, v10, v4, v3, v1;
+ u8 *v7, *v8; u32 v10; u8 *v4, *v3, *v1;
  u32 v0;
  s32 v9;
  u32 v11;
@@ -7071,14 +7071,14 @@ void fn_1_EE530(void) {
  else if (p_lbl_1_bss_7B180->unk_174E <= 3) v0=1;
  else v0=2;
 
- v1=(u32)p_lbl_1_bss_7B180->arr_38C4;
- v2=(u32)&p_lbl_1_bss_7B180->unk_39B4;
- v3=(u32)&p_lbl_1_bss_7B180->unk_39F0;
- v4=(u32)&p_lbl_1_bss_7B180->unk_1800;
+ v1=(u8 *)p_lbl_1_bss_7B180->arr_38C4;
+ v2=(u8 *)&p_lbl_1_bss_7B180->unk_39B4;
+ v3=(u8 *)&p_lbl_1_bss_7B180->unk_39F0;
+ v4=(u8 *)&p_lbl_1_bss_7B180->unk_1800;
  v5=(f32 **)&p_lbl_1_bss_7B180->unk_1600;
  v6=&p_lbl_1_bss_7B180->unk_1824;
- v7=(u32)&p_lbl_1_bss_7B180->unk_17A8;
- v8=(u32)&p_lbl_1_bss_7B180->unk_1794;
+ v7=(u8 *)&p_lbl_1_bss_7B180->unk_17A8;
+ v8=(u8 *)&p_lbl_1_bss_7B180->unk_1794;
  v9=-32767;
  for(v10=0;v10<p_lbl_1_bss_7B180->unk_174E;v10++) {
  lbl_8006DD14((void *)v1,loc_50);

@@ -936,7 +936,7 @@ void fn_3_104C4(void) {
  Obj_3_bss_7EDD8 *p;
  u16 v;
  u32 index;
- u32 slot;
+ u8 *slot;
  u32 state;
  p = (Obj_3_bss_7EDD8 *)&lbl_3_bss_7EDD8;
  if ((((struct InputEntry *)(lbl_1_bss_9F8.unk_12))[index = p->unk_14].unk_0 & 1) ||
@@ -959,7 +959,7 @@ void fn_3_104C4(void) {
  }
  if (((lbl_1_bss_9F8.unk_8[p->unk_14].unk_0 >> 8) & 1) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
   fn_1_A2D84(0xA9010100);
-  slot = (u32)&lbl_3_bss_7EE40;
+  slot = (u8 *)&lbl_3_bss_7EE40;
   index = lbl_3_bss_7EDD8.unk_15;
   slot += index * 0x2060;
   if (((Obj_3_bss_7EE40 *)slot)->unk_24 & 0x80000000)

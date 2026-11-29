@@ -12400,7 +12400,7 @@ void fn_1_B9CCC(s32 index, u32 flags) {
 #define lbl_801A66B4 (*(u32 *)&lbl_801A66B4)
 #define FILE_STR ((const char *)"memcard.c")
 
-static inline s32 fn_1_B9DE8_mount(u32 data, s32 chan) {
+static inline s32 fn_1_B9DE8_mount(void *data, s32 chan) {
     s32 result;
     MemcardSlot_B9DE8 *slot = (MemcardSlot_B9DE8 *)&lbl_1_bss_716C8 + chan;
     slot->unk_C = fn_1_45D0(lbl_801A6410, 0xA000, FILE_STR, 0x256D);
@@ -12422,7 +12422,7 @@ static inline s32 fn_1_B9DE8_mount(u32 data, s32 chan) {
     return result;
 }
 
-static inline void fn_1_B9DE8_unmount(u32 data, s32 chan) {
+static inline void fn_1_B9DE8_unmount(void *data, s32 chan) {
     MemcardSlot_B9DE8 *slot = (MemcardSlot_B9DE8 *)&lbl_1_bss_716C8 + chan;
     do {
     } while (CARDUnmount(chan) == -1);
@@ -12448,7 +12448,7 @@ static inline void fn_1_B9DE8_unmount(u32 data, s32 chan) {
 } while (0)
 
 void fn_1_B9DE8(MemcardArg_B9DE8 *arg0) {
-    u32 data = (u32)&lbl_1_data_35AC8;
+    void *data = &lbl_1_data_35AC8;
     u32 *lang = &lbl_801A66B4;
     u32 *flag = &lbl_1_bss_7A380;
     u64 *serial;

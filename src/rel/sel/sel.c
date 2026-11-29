@@ -5253,7 +5253,7 @@ s16 fn_10_578C(void *arg0) {
     v1 = 0;
     v0.value = t0 != 0;
     p_lbl_1_bss_9F8.value = (*(u8 (*)[])&lbl_1_bss_9F8);
-    p_lbl_1_bss_8B3A0 = &(*(struct fn_10_578C_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0.unk_0);
+    p_lbl_1_bss_8B3A0 = (struct fn_10_578C_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0;
     v4.value = p_lbl_1_bss_9C8.value;
     v3.value = p_lbl_1_bss_9F8.value;
     for (; v1 < 4; v4.value += 12, v3.value += 20, v1++) {
@@ -5917,12 +5917,12 @@ void fn_10_73AC(void) {
     }
 
     {
-        u32 flags = (*(struct S8B3A0 *)&lbl_1_bss_8B3A0.unk_0).unk_140;
+        u32 flags = ((struct S8B3A0 *)&lbl_1_bss_8B3A0)->unk_140;
         s32 ready;
 
         if ((flags & 0x80000000) != 0 &&
             (flags & 0x40000000) == 0 &&
-            ((*(struct S8B3A0 *)&lbl_1_bss_8B3A0.unk_0).unk_94 & 8) == 0) {
+            (((struct S8B3A0 *)&lbl_1_bss_8B3A0)->unk_94 & 8) == 0) {
             ready = 1;
         } else {
             if (fn_1_4C10() != 0) {
@@ -5946,7 +5946,7 @@ void fn_10_73AC(void) {
     }
 
     rows.p = &(*(struct fn_10_73AC_S9C8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9C8))[0];
-    base = &(*(struct S8B3A0 *)&lbl_1_bss_8B3A0.unk_0);
+    base = (struct S8B3A0 *)&lbl_1_bss_8B3A0;
     for (i = 0; i < 4;
          rows.p = (struct fn_10_73AC_S9C8 *)((u8 *)rows.p + 0xC), i++) {
         if (rows.p->fA == -1) {
@@ -6671,9 +6671,9 @@ void fn_10_8BB8(void) {
     if ((s32)(*(struct S14 *)(&lbl_10_bss_14)).f == -1) {
         fn_1_4C10();
     }
-    v0 = (*(struct fn_10_8BB8_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0.unk_0).unk_140;
+    v0 = ((struct fn_10_8BB8_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_140;
     if ((v0 & 0x80000000) != 0 && (v0 & 0x40000000) == 0 &&
-        ((*(struct fn_10_8BB8_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0.unk_0).unk_94 & 8) == 0) {
+        (((struct fn_10_8BB8_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_94 & 8) == 0) {
         v1 = 1;
     } else {
         if (fn_1_4C10() != 0) v1 = 1;
@@ -6689,7 +6689,7 @@ void fn_10_8BB8(void) {
     {
     s16 fzgx_loop_v3_1334;
     p_lbl_1_bss_9C8 = (u8 *)&(*(u8 (*)[])&lbl_1_bss_9C8);
-    p_lbl_1_bss_8B3A0 = &(*(struct fn_10_8BB8_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0.unk_0);
+    p_lbl_1_bss_8B3A0 = (struct fn_10_8BB8_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0;
     fzgx_loop_v3_1334 = 0;
     while (fzgx_loop_v3_1334 < 4) {
         if ((s8)p_lbl_1_bss_9C8[fzgx_loop_v3_1334 * 12 + 10] != -1 &&
@@ -7260,7 +7260,7 @@ s16 fn_10_A0E8(SelState *state) {
         if ((*(SelSlot9C8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9C8))[i].unk_a == -1) {
             continue;
         }
-        if (PPC_RLWNM((&(*(struct SelState98 *)&lbl_1_bss_8B3A0.unk_0))->unk_98, ((i + 1) & 31), 31, 31) != 0) {
+        if (PPC_RLWNM(((struct SelState98 *)&lbl_1_bss_8B3A0)->unk_98, ((i + 1) & 31), 31, 31) != 0) {
             if ((((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_10 >> 3) & 1) ||
                 (((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_12 >> 3) & 1)) {
                 counter--;

@@ -439,11 +439,7 @@ void fn_1_9FF9C(void) {
 }
 /* fzgx:end fn_1_9FF9C */
 
-/* fzgx:begin fn_1_9FFD8 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/sound.h"
-
+/* fzgx:begin fn_1_9FFD8 */
 struct fn_1_9FFD8_lbl_1_bss_6EA98 {
     u32 unk_0;
     u8 pad_4[0x9];
@@ -476,16 +472,10 @@ extern u32 OSGetSoundMode(void);
 extern u32 fn_1_44A4(void);
 extern u32 ARAlloc(u32);
 extern u32 fn_80020778(void);
-extern u32 fn_80025E18(void);
 extern u32 fn_8004CD70(u32, u32, u32);
 extern u32 fn_8004E59C(u32);
-extern u32 fn_8004EC34(u32);
-extern u32 fn_80068BFC(u32, u32, u32, u32, u32);
-extern u32 fn_1_45D0(void *arg0, u32 arg1, u32 *arg2, int arg3);
 extern void AIInit(u8 *arg0);
 extern void fn_1_4438(void);
-extern void fn_1_9FE74(void);
-extern void fn_1_9FEE8(void);
 extern void fn_1_9FF50(void);
 extern void fn_1_9FF54(void);
 extern void fn_1_9FF58(void);
@@ -501,17 +491,15 @@ extern void fn_800411F4(void);
 extern void fn_8004B7D4(u32);
 extern void fn_8004BBA4(u32, u32);
 extern void fn_80065890(u32);
-extern void fn_8006589C(u32);
-extern void fn_800658A8(u32);
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 u32 fzgx_obj_lbl_1_bss_6EA98;
 u32 fzgx_obj_lbl_1_bss_6EA9C[2];
 u8 lbl_1_bss_6EAA4;
 u8 fzgx_pool_lbl_1_bss_6EA98_gap_6EAA5;
-u8 lbl_1_bss_6EAA6;
+s8 lbl_1_bss_6EAA6;
 u8 fzgx_pool_lbl_1_bss_6EA98_gap_6EAA7;
-u32 lbl_1_bss_6EAA8[2];
+u8 lbl_1_bss_6EAA8[8];
 u8 lbl_1_bss_6EAB0;
 u8 fzgx_pool_lbl_1_bss_6EA98_gap_6EAB1;
 u16 fzgx_pool_lbl_1_bss_6EA98_gap_6EAB1_fill_6EAB2;

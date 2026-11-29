@@ -10240,7 +10240,7 @@ void fn_1_67294(Obj_67294 *arg0)
 	u32 g;
 	Obj_67294 *t = arg0;
 
-	ctx = *(Ctx **)&lbl_1_bss_38458->unk_8;
+	ctx = (Ctx *)lbl_1_bss_38458->unk_8;
 	g = ctx->unk_168;
 	a = t->unk_28;
 	lbl_8006D9D8(&t->unk_3C);
@@ -10474,7 +10474,7 @@ void fn_1_67D0C(Obj_67D0C *arg0)
 	u32 g;
 	Obj_67D0C *t = arg0;
 
-	ctx = (*(Mid **)&lbl_1_bss_38458)->unk_8;
+	ctx = (Ctx_67D0C *)lbl_1_bss_38458->unk_8;
 	g = ctx->unk_50;
 	a = 0.3f * t->unk_B4;
 	lbl_8006D9D8(&t->unk_3C);
