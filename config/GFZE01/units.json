@@ -10847,8 +10847,18 @@
       "lbl_801A644C",
       "lbl_801A6454",
       "__EXIVersion",
-      "lbl_801A6468",
-      "lbl_801A6470",
+      "lbl_801A6468"
+    ],
+    "status": "matching",
+    "matching_for": ["GFZE01"],
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "main",
+    "source": "dol/data/__DVDVersion.c",
+    "symbols": [
       "__DVDVersion",
       "autoInvalidation",
       "lbl_801A6480",
@@ -12903,7 +12913,6 @@
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
     "pool": {
-      "@113": "lbl_801A6470",
       "@114": "lbl_80123E28",
       "@135": "lbl_80123EF0",
       "@234": "lbl_80123F5C"

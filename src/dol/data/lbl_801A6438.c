@@ -22,94 +22,71 @@ extern u32 lbl_801A648C[1];
 
 
 
+
+
+extern void fn_80010140(void);
+
+
+extern struct SIBiosData lbl_80123B50;
+
+
+
+
+
+
+
+
+extern u8 lbl_80123D00[];
+
+
+
+
+
+
+
+
+extern char lbl_80123F90[];
+
+
+
+
+
+extern void fn_80017768(void);
+
 #pragma explicit_zero_data on
 __declspec(section ".sdata") u16 lbl_801A6438[4] __attribute__((aligned(8))) = {
     0xFFFFU, 0x0000U, 0x0000U, 0x0000U
 };
 #pragma explicit_zero_data reset
 
-
-extern void fn_80010140(void);
 #pragma explicit_zero_data on
 __declspec(section ".sdata") Data_SwitchThreadCallback SwitchThreadCallback __attribute__((aligned(8))) = {
     fn_80010140
 };
 #pragma explicit_zero_data reset
 
-
-extern struct SIBiosData lbl_80123B50;
 #pragma explicit_zero_data on
 __declspec(section ".sdata") Data___SIVersion __SIVersion __attribute__((aligned(8))) = {
     (u8 *)&lbl_80123B50
 };
 #pragma explicit_zero_data reset
 
-
-
 #pragma explicit_zero_data on
 __declspec(section ".sdata") char lbl_801A644C[5] __attribute__((aligned(4))) = "Busy";
 #pragma explicit_zero_data reset
-
-
 
 #pragma explicit_zero_data on
 __declspec(section ".sdata") char lbl_801A6454[8] __attribute__((aligned(4))) = "Unknown";
 #pragma explicit_zero_data reset
 
-
-extern u8 lbl_80123D00[];
 #pragma explicit_zero_data on
 __declspec(section ".sdata") Data___EXIVersion __EXIVersion __attribute__((aligned(8))) = {
     (u8 *)&lbl_80123D00
 };
 #pragma explicit_zero_data reset
 
-
-
 #pragma explicit_zero_data on
 __declspec(section ".sdata") u32 lbl_801A6468[2] __attribute__((aligned(8))) = {
     0x00000001U, 0x00000000U
-};
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".sdata") char lbl_801A6470[8] __attribute__((aligned(8))) = "dvdfs.c";
-#pragma explicit_zero_data reset
-
-
-extern char lbl_80123F90[];
-#pragma explicit_zero_data on
-__declspec(section ".sdata") Data___DVDVersion __DVDVersion __attribute__((aligned(8))) = {
-    (u8 *)&lbl_80123F90
-};
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".sdata") s32 autoInvalidation __attribute__((aligned(4))) = 1;
-#pragma explicit_zero_data reset
-
-
-extern void fn_80017768(void);
-#pragma explicit_zero_data on
-__declspec(section ".sdata") Data_lbl_801A6480 lbl_801A6480 __attribute__((aligned(8))) = {
-    fn_80017768
-};
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".sdata") char lbl_801A6484[6] __attribute__((aligned(4))) = "dvd.c";
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".sdata") u32 lbl_801A648C[1] __attribute__((aligned(4))) = {
-    0xFFFFFFFFU
 };
 #pragma explicit_zero_data reset

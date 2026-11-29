@@ -40,6 +40,7 @@ dol/si/SISteering.c:
 
 dol/dvd/dvdfs.c:
 	.text       start:0x80016DC0 end:0x8001776C align:4
+	.sdata      start:0x801A6470 end:0x801A6478 align:8
 	.sbss       start:0x801A68A0 end:0x801A68B0 align:4
 
 dol/dvd/dvderror.c:
@@ -1865,7 +1866,10 @@ dol/data/FifoObj.c:
 	.bss        start:0x80178098 end:0x80178118 align:8
 
 dol/data/lbl_801A6438.c:
-	.sdata      start:0x801A6438 end:0x801A6490 align:8
+	.sdata      start:0x801A6438 end:0x801A6470 align:8
+
+dol/data/__DVDVersion.c:
+	.sdata      start:0x801A6478 end:0x801A6490 align:8
 
 dol/data/lbl_801A64A0.c:
 	.sdata      start:0x801A64B0 end:0x801A6630 align:16

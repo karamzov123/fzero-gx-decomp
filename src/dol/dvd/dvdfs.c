@@ -27,7 +27,6 @@ extern u32 lbl_801A68B0;
 extern u32 __DVDLongFileNameFlag;
 extern OSThreadQueue __DVDThreadQueue;
 extern u32 lbl_801A68B4;
-extern char lbl_801A6470[8];
 extern char lbl_80123F28[];
 
 void OSReport(const char *msg, ...);
@@ -254,10 +253,10 @@ BOOL DVDChangeDir(char *dirName) {
 BOOL DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, int length, int offset,
                       DVDCallback callback, s32 prio) {
     if (offset < 0 || (u32)offset >= fileInfo->length) {
-        OSPanic(lbl_801A6470, 0x2e6, lbl_80123F28);
+        OSPanic("dvdfs.c", 0x2e6, lbl_80123F28);
     }
     if (offset + length < 0 || (u32)(offset + length) >= fileInfo->length + 0x20) {
-        OSPanic(lbl_801A6470, 0x2ec, lbl_80123F28);
+        OSPanic("dvdfs.c", 0x2ec, lbl_80123F28);
     }
     fileInfo->callback = callback;
     DVDReadAbsAsyncPrio(&fileInfo->cb, addr, length, (s32)(fileInfo->startAddr + offset),

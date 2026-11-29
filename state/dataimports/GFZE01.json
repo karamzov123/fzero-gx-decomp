@@ -19721,13 +19721,13 @@
       }
     ],
     "section": ".sdata",
-    "section_size": 88,
+    "section_size": 56,
     "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
     "size": 4,
     "source": "dol/data/lbl_801A6438.c",
     "symbol": "SwitchThreadCallback",
     "unit_align": 8,
-    "unit_size": 88,
+    "unit_size": 56,
     "unit_start": 2149213240
   },
   "main:TRK_Use_BBA": {
@@ -20028,14 +20028,14 @@
       }
     ],
     "section": ".sdata",
-    "section_size": 88,
+    "section_size": 24,
     "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
     "size": 4,
-    "source": "dol/data/lbl_801A6438.c",
+    "source": "dol/data/__DVDVersion.c",
     "symbol": "__DVDVersion",
     "unit_align": 8,
-    "unit_size": 88,
-    "unit_start": 2149213240
+    "unit_size": 24,
+    "unit_start": 2149213304
   },
   "main:__EXIVersion": {
     "address": 2149213280,
@@ -20066,13 +20066,13 @@
       }
     ],
     "section": ".sdata",
-    "section_size": 88,
+    "section_size": 56,
     "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
     "size": 4,
     "source": "dol/data/lbl_801A6438.c",
     "symbol": "__EXIVersion",
     "unit_align": 8,
-    "unit_size": 88,
+    "unit_size": 56,
     "unit_start": 2149213240
   },
   "main:__GXVersion": {
@@ -20250,13 +20250,13 @@
       }
     ],
     "section": ".sdata",
-    "section_size": 88,
+    "section_size": 56,
     "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
     "size": 4,
     "source": "dol/data/lbl_801A6438.c",
     "symbol": "__SIVersion",
     "unit_align": 8,
-    "unit_size": 88,
+    "unit_size": 56,
     "unit_start": 2149213240
   },
   "main:__cpReg": {
@@ -20567,14 +20567,14 @@
     ],
     "relocations": [],
     "section": ".sdata",
-    "section_size": 88,
+    "section_size": 24,
     "sha256": "b40711a88c7039756fb8a73827eabe2c0fe5a0346ca7e0a104adc0fc764f528d",
     "size": 4,
-    "source": "dol/data/lbl_801A6438.c",
+    "source": "dol/data/__DVDVersion.c",
     "symbol": "autoInvalidation",
     "unit_align": 8,
-    "unit_size": 88,
-    "unit_start": 2149213240
+    "unit_size": 24,
+    "unit_start": 2149213304
   },
   "main:axrna_pan_tbl": {
     "address": 2148738396,
@@ -33331,13 +33331,13 @@
     ],
     "relocations": [],
     "section": ".sdata",
-    "section_size": 88,
+    "section_size": 56,
     "sha256": "3d73c71ad63f39a8a47bee131c1705f2b8c446a26c36ce5a9b6e6e4162fc9f86",
     "size": 8,
     "source": "dol/data/lbl_801A6438.c",
     "symbol": "lbl_801A6438",
     "unit_align": 8,
-    "unit_size": 88,
+    "unit_size": 56,
     "unit_start": 2149213240
   },
   "main:lbl_801A644C": {
@@ -33357,13 +33357,13 @@
     ],
     "relocations": [],
     "section": ".sdata",
-    "section_size": 88,
+    "section_size": 56,
     "sha256": "ac8146bf00473378fc45069f8f544ed9690ab06f372f6d4cacde30e13ab2e9ad",
     "size": 5,
     "source": "dol/data/lbl_801A6438.c",
     "symbol": "lbl_801A644C",
     "unit_align": 8,
-    "unit_size": 88,
+    "unit_size": 56,
     "unit_start": 2149213240
   },
   "main:lbl_801A6454": {
@@ -33383,13 +33383,13 @@
     ],
     "relocations": [],
     "section": ".sdata",
-    "section_size": 88,
+    "section_size": 56,
     "sha256": "3fe48b830328325da01e153032aa0605f953467e84a90f0a03bf598c717e7bdd",
     "size": 8,
     "source": "dol/data/lbl_801A6438.c",
     "symbol": "lbl_801A6454",
     "unit_align": 8,
-    "unit_size": 88,
+    "unit_size": 56,
     "unit_start": 2149213240
   },
   "main:lbl_801A6468": {
@@ -33414,41 +33414,13 @@
     ],
     "relocations": [],
     "section": ".sdata",
-    "section_size": 88,
+    "section_size": 56,
     "sha256": "cbbc48750debb8535093b3deaf88ac7f4cff87425576a58de2bac754acdb4616",
     "size": 8,
     "source": "dol/data/lbl_801A6438.c",
     "symbol": "lbl_801A6468",
     "unit_align": 8,
-    "unit_size": 88,
-    "unit_start": 2149213240
-  },
-  "main:lbl_801A6470": {
-    "address": 2149213296,
-    "align": 16,
-    "declarations": [
-      {
-        "declaration": "char lbl_801A6470[8]",
-        "path": "src/dol/DVDReadAsyncPrio.c"
-      }
-    ],
-    "definition": "char lbl_801A6470[8]",
-    "method": "string",
-    "module": "main",
-    "references": [
-      "DVDConvertPathToEntrynum",
-      "DVDReadAsyncPrio",
-      "DVDReadPrio"
-    ],
-    "relocations": [],
-    "section": ".sdata",
-    "section_size": 88,
-    "sha256": "982a9988cf9bc314c46e5eae27c52efa7ed26d874ed5cc5e990395c229137d6c",
-    "size": 8,
-    "source": "dol/data/lbl_801A6438.c",
-    "symbol": "lbl_801A6470",
-    "unit_align": 8,
-    "unit_size": 88,
+    "unit_size": 56,
     "unit_start": 2149213240
   },
   "main:lbl_801A6480": {
@@ -33480,14 +33452,14 @@
       }
     ],
     "section": ".sdata",
-    "section_size": 88,
+    "section_size": 24,
     "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
     "size": 4,
-    "source": "dol/data/lbl_801A6438.c",
+    "source": "dol/data/__DVDVersion.c",
     "symbol": "lbl_801A6480",
     "unit_align": 8,
-    "unit_size": 88,
-    "unit_start": 2149213240
+    "unit_size": 24,
+    "unit_start": 2149213304
   },
   "main:lbl_801A6484": {
     "address": 2149213316,
@@ -33511,14 +33483,14 @@
     ],
     "relocations": [],
     "section": ".sdata",
-    "section_size": 88,
+    "section_size": 24,
     "sha256": "4b83e19833458874892e4c80ed0b2589f8658ce335cfce6b2d7948d6c125de79",
     "size": 6,
-    "source": "dol/data/lbl_801A6438.c",
+    "source": "dol/data/__DVDVersion.c",
     "symbol": "lbl_801A6484",
     "unit_align": 8,
-    "unit_size": 88,
-    "unit_start": 2149213240
+    "unit_size": 24,
+    "unit_start": 2149213304
   },
   "main:lbl_801A648C": {
     "address": 2149213324,
@@ -33537,14 +33509,14 @@
     ],
     "relocations": [],
     "section": ".sdata",
-    "section_size": 88,
+    "section_size": 24,
     "sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e",
     "size": 4,
-    "source": "dol/data/lbl_801A6438.c",
+    "source": "dol/data/__DVDVersion.c",
     "symbol": "lbl_801A648C",
     "unit_align": 8,
-    "unit_size": 88,
-    "unit_start": 2149213240
+    "unit_size": 24,
+    "unit_start": 2149213304
   },
   "main:lbl_801A64B0": {
     "address": 2149213360,
