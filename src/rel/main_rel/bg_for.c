@@ -2142,22 +2142,7 @@ void fn_1_DF6AC(Vec *a, Vec *b, Vec *c, Vec *out_b, Vec *out_c, f32 scale_b, f32
 #pragma opt_common_subs reset
 /* fzgx:end fn_1_DF6AC */
 
-/* fzgx:begin fn_1_DFBBC noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/bg_for.h"
-extern void OSPanic(const char *, int, const char *, ...);
-extern struct fn_1_DCE60_lbl_1_rodata_6750 lbl_1_rodata_6750;
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DD14(void *, void *);
-extern void fn_1_A7024(f32, f32, f32, f32);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DCDC(void);
-extern void lbl_8006DB30(void);
-extern void fn_1_E1408(void *, void *);
-
-#include "psvec.h"
-
+/* fzgx:begin fn_1_DFBBC */
 /* bg_for.c's literal pool up to 1.0f at 0x28, so -1.0f, 0.0f and 1.0f land at retail's offsets */
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fzgx_pool_prime1(void) {
@@ -2234,30 +2219,6 @@ __declspec(section ".fzgxpool") static void fzgx_pool_keep12(void) { const u32 *
 
 typedef Vec3 Vec;
 
-typedef struct {
-    u8 pad_0[0x90];
-    s32 *lap;
-} DFBBCLapInfo;
-
-/* local view of a machine */
-typedef struct {
-    u32 flags;
-    s16 index;
-    u8 pad_6[0x2];
-    f32 mass;
-    u8 pad_C[0x70];
-    Vec pos;
-    Vec prev_pos;
-    Vec vel;
-    u8 pad_A0[0xAC];
-    u8 mtx[0x30];
-    f32 speed;
-    u8 pad_180[0x3C];
-    Vec up;
-    u8 pad_1C8[0x2D4];
-    DFBBCLapInfo *lap_info;
-} DFBBCCar;
-
 /* local view of one physics object */
 typedef struct {
     u8 pad_0[0xA];
@@ -2287,20 +2248,6 @@ typedef struct {
     u8 pad_14C[0x24];
     Vec hit_vel;
 } DFBBCObj;
-
-extern u32 lbl_801A66A0;
-extern f32 lbl_8006D534(Vec *, Vec *);
-extern f32 lbl_8006D0B4(f32);
-extern void fn_80008BA8(void *, const void *, u32);
-extern void lbl_8006D5F0(Vec *, Vec *, f32);
-extern f32 lbl_8006D668(Vec *);
-extern void lbl_8006D5A4(Vec *, Vec *, Vec *, f32);
-extern void lbl_8006DBAC(void *);
-extern void fn_8006E250(Vec *, Vec *);
-extern void fn_1_A2D84(u32);
-extern void fn_1_A3BD8(s32, u32);
-extern void fn_1_DF6AC(Vec *, Vec *, Vec *, Vec *, Vec *, f32, f32, f32, f32, f32, f32);
-extern void fn_1_24F10(DFBBCCar *, f32);
 
 /* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 64 disassembly lines (bg_for/fn_1_DFBBC.c) */
 #pragma opt_common_subs off
@@ -3095,20 +3042,7 @@ void fn_1_E1934(Fn1E1934Object *obj, Fn1E1934Object *base, s16 limit) {
 }
 /* fzgx:end fn_1_E1934 */
 
-/* fzgx:begin fn_1_E1A00 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/bg_for.h"
-extern void OSPanic(const char *, int, const char *, ...);
-extern struct fn_1_DCE60_lbl_1_rodata_6750 lbl_1_rodata_6750;
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DD14(void *, void *);
-extern void fn_1_A7024(f32, f32, f32, f32);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DCDC(void);
-extern void lbl_8006DB30(void);
-extern void fn_1_E1408(void *, void *);
-
+/* fzgx:begin fn_1_E1A00 */
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fzgx_pool_prime1(void) {
     volatile f32 s; volatile f64 d;  /* fzgx-allow: S2 pool primer sinks */
@@ -3182,21 +3116,6 @@ static const u32 fzgx_pool_table12[1] = {0x3FE00000};  /* fzgx-allow: A1 retail 
 __declspec(section ".fzgxpool") static void fzgx_pool_keep12(void) { const u32 *volatile cp; cp = fzgx_pool_table12; }  /* fzgx-allow: S2 pool primer sink */
 #pragma section code_type ".text"
 
-extern void fn_1_E57F4(void *, f32);
-extern void fn_1_E57FC(void *, void *);
-extern void fn_1_E5840(void *, const void *);
-extern void fn_1_E5884(void *, void *);
-extern void fn_1_E58CC(void *, const void *);
-extern void fn_1_E5970(void *, f32);
-extern void fn_1_E5978(void *, f32);
-extern void fn_1_E5980(void *, f32);
-extern void fn_1_E5988(void *, void *);
-extern void fn_1_E5A0C(void *, void *);
-extern void fn_1_E5A50(void *, void *);
-extern void fn_1_E5A94(void *, void *);
-extern void fn_1_E5AD8(void *, f32);
-extern void fn_80008BA8(void *, const void *, u32);
-extern const f32 lbl_1_rodata_6780[];
 
 typedef struct {
     u8 pad0[0x8];

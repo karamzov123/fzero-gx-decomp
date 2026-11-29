@@ -1780,59 +1780,7 @@ void fn_1_E174(f32 arg0) {
 #pragma opt_lifetimes reset
 /* fzgx:end fn_1_E174 */
 
-/* fzgx:begin fn_1_E688 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/live_camera.h"
-
-extern void OSPanic(u8 *file, int line, u8 *message, ...);
-extern u32 fn_80008E30(u32);
-extern u8 lbl_1_bss_17B4[12];
-extern void strcpy(Obj_1_bss_3B30 *, void *);
-extern u32 *fn_1_1304C(Obj_1_bss_3B30 *, u32);
-extern u8 lbl_1_bss_1810[8984];
-extern void fn_8000659C(void);
-extern u32 OSIsThreadTerminated(u8 *);
-
-extern void fn_1_6DD0(void *);
-extern u32 *fn_1_1289C(u32 *);
-extern s32 fn_1_4C10(void);
-extern s32 fn_1_40BB4(void);
-extern s32 fn_1_F2F34(void);
-extern u32 fn_1_F45A4(void);
-extern u32 fn_1_F4594(void);
-extern f32 lbl_1_rodata_4E0[5];
-extern f32 lbl_1_bss_1160[403];
-extern void fn_1_5370(s32, s16);
-extern f32 lbl_1_rodata_4F4[19];
-extern const f64 lbl_1_rodata_548[2];
-extern u32 lbl_801A63C0;
-extern void fn_1_8636C(s16, void *);
-extern void fn_1_862A8(s16, void *);
-extern void lbl_8006DC6C(void *);
-extern void lbl_8006E1B0(void *, void *);
-extern s32 lbl_8006D24C(f32, f32);
-extern int sprintf(char *, const char *, ...);
-
-#include "font.h"
-
-extern int sprintf(char *, const char *, ...);
-extern void fn_1_49410(void);
-extern void fn_1_4954C(f32);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_495A0(f32);
-extern void fn_1_49590(f32);
-extern void fn_1_495C8(u8);
-extern void fn_1_495B0(u32);
-extern void fn_1_496FC(f32, f32);
-extern f32 fn_1_4B068(const char *);
-extern void fn_1_49514(u32 *);
-extern s8 fn_1_A5DC4(void);
-extern u16 fn_1_48690(u32);
-extern u16 fn_1_486C4(u32);
-extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
-extern const FontDrawPacket lbl_1_rodata_26F8;
-
+/* fzgx:begin fn_1_E688 */
 typedef struct {
     u8 r, g, b, a;
 } Fn1E688Color;
