@@ -13,6 +13,8 @@
  * is what the retail streams show. Pointers are untyped so every per-block Vec
  * typedef can be passed without a cast. */
 
+#ifdef __MWERKS__
+
 /* ab = a - b */
 static inline void psvec_sub(const register void *a, const register void *b, register void *ab) {
     register f32 axy, bxy, az, bz;
@@ -100,5 +102,52 @@ static inline void psvec_set(register void *dst, register f32 z, register f32 y,
         stfs z, 8(dst)
     }
 }
+
+#else
+
+/* Other compilers (ports): the same kernels on three consecutive floats. */
+static inline void psvec_sub(const void *a, const void *b, void *ab) {
+    const f32 *pa = (const f32 *)a, *pb = (const f32 *)b;
+    f32 *o = (f32 *)ab;
+    f32 x = pa[0] - pb[0], y = pa[1] - pb[1], z = pa[2] - pb[2];
+    o[0] = x; o[1] = y; o[2] = z;
+}
+
+static inline void psvec_add(const void *a, const void *b, void *ab) {
+    const f32 *pa = (const f32 *)a, *pb = (const f32 *)b;
+    f32 *o = (f32 *)ab;
+    f32 x = pa[0] + pb[0], y = pa[1] + pb[1], z = pa[2] + pb[2];
+    o[0] = x; o[1] = y; o[2] = z;
+}
+
+static inline void psvec_scale(const void *a, f32 s, void *dst) {
+    const f32 *pa = (const f32 *)a;
+    f32 *o = (f32 *)dst;
+    f32 x = pa[0] * s, y = pa[1] * s, z = pa[2] * s;
+    o[0] = x; o[1] = y; o[2] = z;
+}
+
+static inline void psvec_scale_add(const void *acc, const void *v, f32 s, void *dst) {
+    const f32 *pa = (const f32 *)acc, *pv = (const f32 *)v;
+    f32 *o = (f32 *)dst;
+    f32 x = pa[0] + pv[0] * s, y = pa[1] + pv[1] * s, z = pa[2] + pv[2] * s;
+    o[0] = x; o[1] = y; o[2] = z;
+}
+
+static inline void psvec_sub_scale_add(const void *a, const void *b, f32 s, void *d, void *out) {
+    const f32 *pa = (const f32 *)a, *pb = (const f32 *)b;
+    f32 *pd = (f32 *)d, *o = (f32 *)out;
+    f32 bx = pb[0], by = pb[1], bz = pb[2];
+    f32 dx = pa[0] - bx, dy = pa[1] - by, dz = pa[2] - bz;
+    pd[0] = dx; pd[1] = dy; pd[2] = dz;
+    o[0] = bx + dx * s; o[1] = by + dy * s; o[2] = bz + dz * s;
+}
+
+static inline void psvec_set(void *dst, f32 z, f32 y, f32 x) {
+    f32 *o = (f32 *)dst;
+    o[0] = x; o[1] = y; o[2] = z;
+}
+
+#endif  /* __MWERKS__ */
 
 #endif
