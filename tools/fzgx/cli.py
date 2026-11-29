@@ -41,6 +41,8 @@ def cmd_data_import(a, p):
     if a.regenerate:
         from .project import ROOT
         saved = json.loads((ROOT / 'state/dataimports' / f'{p.version}.json').read_text())
+        # tools/consolidate/data_strings.py merged these units; the importer would split them again
+        saved = {k: r for k, r in saved.items() if not r.get('literals')}
         if a.symbols:
             requested = {f'{sym.module}:{sym.name}' if (sym := p.resolve(name)) else name for name in a.symbols}
             if missing := requested - saved.keys():

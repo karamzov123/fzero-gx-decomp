@@ -30,39 +30,12 @@ rel/sel/sel/fn_10_0.c:
 rel/sel/data/lbl_10_bss_55CE0.c:
 	.bss        start:0x00055CE0 end:0x00055CE3 align:32
 
-rel/sel/data/lbl_10_data_6A48.c:
-	.data       start:0x00006A48 end:0x00006A68 align:8
-
-rel/sel/data/lbl_10_data_6A68.c:
-	.data       start:0x00006A68 end:0x00006AB0 align:8
-
-rel/sel/data/lbl_10_data_6AB0.c:
-	.data       start:0x00006AB0 end:0x00006AF8 align:8
-
-rel/sel/data/lbl_10_data_6AF8.c:
-	.data       start:0x00006AF8 end:0x00006B48 align:8
-
-rel/sel/data/lbl_10_data_6B48.c:
-	.data       start:0x00006B48 end:0x00006B50 align:8
-
-rel/sel/data/lbl_10_data_6B50.c:
-	.data       start:0x00006B50 end:0x00006B58 align:8
-
-rel/sel/data/lbl_10_data_6B58.c:
-	.data       start:0x00006B58 end:0x00006B60 align:8
-
-rel/sel/data/lbl_10_data_6B60.c:
-	.data       start:0x00006B60 end:0x00006B68 align:8
-
-rel/sel/data/lbl_10_data_6B68.c:
-	.data       start:0x00006B68 end:0x00006B88 align:8
-
-rel/sel/data/lbl_10_data_6B88.c:
-	.data       start:0x00006B88 end:0x00006BD0 align:8
-
 rel/sel/record.c:
 	.text       start:0x00026554 end:0x000269A4 align:4
 	.data       start:0x00006BD0 end:0x00006BEF align:8
 
 rel/sel/data/lbl_10_rodata_1D70.c:
 	.rodata     start:0x00001D70 end:0x00001E28 align:8
+
+rel/sel/data/lbl_10_data_6A48.c:
+	.data       start:0x00006A48 end:0x00006BD0 align:8

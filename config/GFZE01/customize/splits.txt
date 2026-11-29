@@ -492,77 +492,11 @@ rel/customize/data/lbl_3_bss_9F640.c:
 rel/customize/data/lbl_3_bss_9F690.c:
 	.bss        start:0x0009F690 end:0x000A1768 align:8
 
-rel/customize/data/lbl_3_data_4648.c:
-	.data       start:0x00004648 end:0x00004B70 align:8
-
-rel/customize/data/lbl_3_data_4B70.c:
-	.data       start:0x00004B70 end:0x00004BB4 align:8
-
 rel/customize/data/lbl_3_data_1668.c:
 	.data       start:0x00001668 end:0x00001698 align:8
 
 rel/customize/data/lbl_3_data_1930.c:
 	.data       start:0x00001930 end:0x00001958 align:8
-
-rel/customize/data/lbl_3_data_1A40.c:
-	.data       start:0x00001A40 end:0x00001A70 align:8
-
-rel/customize/data/lbl_3_data_1A70.c:
-	.data       start:0x00001A70 end:0x00001C70 align:8
-
-rel/customize/data/lbl_3_data_1C70.c:
-	.data       start:0x00001C70 end:0x00001C98 align:8
-
-rel/customize/data/lbl_3_data_1C98.c:
-	.data       start:0x00001C98 end:0x00001CA8 align:8
-
-rel/customize/data/lbl_3_data_1CA8.c:
-	.data       start:0x00001CA8 end:0x00001D10 align:8
-
-rel/customize/data/lbl_3_data_1D10.c:
-	.data       start:0x00001D10 end:0x00001E50 align:8
-
-rel/customize/data/lbl_3_data_1E50.c:
-	.data       start:0x00001E50 end:0x00001E68 align:8
-
-rel/customize/data/lbl_3_data_1E68.c:
-	.data       start:0x00001E68 end:0x00001EA8 align:8
-
-rel/customize/data/lbl_3_data_1EA8.c:
-	.data       start:0x00001EA8 end:0x00001EB0 align:8
-
-rel/customize/data/lbl_3_data_1EB0.c:
-	.data       start:0x00001EB0 end:0x00002DE0 align:8
-
-rel/customize/data/lbl_3_data_2DE0.c:
-	.data       start:0x00002DE0 end:0x00002E80 align:8
-
-rel/customize/data/lbl_3_data_2E80.c:
-	.data       start:0x00002E80 end:0x00002E90 align:8
-
-rel/customize/data/lbl_3_data_2E90.c:
-	.data       start:0x00002E90 end:0x00002EC0 align:8
-
-rel/customize/data/lbl_3_data_2EC0.c:
-	.data       start:0x00002EC0 end:0x000032F0 align:8
-
-rel/customize/data/lbl_3_data_32F0.c:
-	.data       start:0x000032F0 end:0x00003308 align:8
-
-rel/customize/data/lbl_3_data_3308.c:
-	.data       start:0x00003308 end:0x00003320 align:8
-
-rel/customize/data/lbl_3_data_3320.c:
-	.data       start:0x00003320 end:0x00003360 align:8
-
-rel/customize/data/lbl_3_data_3618.c:
-	.data       start:0x00003618 end:0x00003738 align:8
-
-rel/customize/data/lbl_3_data_3738.c:
-	.data       start:0x00003738 end:0x00003780 align:8
-
-rel/customize/data/lbl_3_data_3780.c:
-	.data       start:0x00003780 end:0x00004648 align:8
 
 rel/customize/data/lbl_3_rodata_0.c:
 	.rodata     start:0x00000000 end:0x00000270 align:8
@@ -575,3 +509,27 @@ rel/customize/data/lbl_3_rodata_6A0.c:
 
 rel/customize/data/lbl_3_bss_7EBA0.c:
 	.bss        start:0x0007EBA0 end:0x0007EBA8 align:32
+
+rel/customize/data/lbl_3_data_1A40.c:
+	.data       start:0x00001A40 end:0x00002F78 align:8
+
+rel/customize/data/lbl_3_data_2F78.c:
+	.data       start:0x00002F78 end:0x00003068 align:8
+
+rel/customize/data/lbl_3_data_3068.c:
+	.data       start:0x00003068 end:0x00003180 align:8
+
+rel/customize/data/lbl_3_data_318C.c:
+	.data       start:0x00003180 end:0x000032F0 align:8
+
+rel/customize/data/lbl_3_data_32F0.c:
+	.data       start:0x000032F0 end:0x00003360 align:8
+
+rel/customize/data/lbl_3_data_3618.c:
+	.data       start:0x00003618 end:0x00003738 align:8
+
+rel/customize/data/lbl_3_data_3738.c:
+	.data       start:0x00003738 end:0x00003780 align:8
+
+rel/customize/data/lbl_3_data_3780.c:
+	.data       start:0x00003780 end:0x00004BB4 align:8

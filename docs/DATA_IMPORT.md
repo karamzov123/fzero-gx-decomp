@@ -154,3 +154,14 @@ A data initializer that points at a slice becomes `(u8 *)&OWNER + D`. Verify wit
 and objdiff's function count; then import the module's `.bss` as usual.
 
 Result: all of customize, main_rel and sel `.bss` imported; data 89.4% -> 94.6%.
+
+## String literals restored (2026-11-29)
+
+The importer cut every string literal of a pointer table into its own object and, because split units start
+8-aligned, into its own unit: 2,169 of `main_rel`'s 2,504 data units were strings that no code names.
+`tools/consolidate/data_strings.py MODULE [--apply]` merges contiguous `.data` units and writes the strings back
+into the initializers (`char *t[] = {"a", "b"}` makes MWCC emit the strings, then the table; equal strings of a
+file are shared). A string stays a named object when anything outside the merged unit refers to it or when the
+emission order would not put it at its retail address. Each merged unit must reproduce the old units' bytes and
+relocation targets. Result: 2,366 units -> 63 and 5,147 strings literal again (all modules); the records of
+merged units carry `literals` and `--regenerate` skips them.
