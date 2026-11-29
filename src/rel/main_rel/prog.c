@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "dolphin/hw_regs.h"
 #include "dolphin/os/OSTime.h"
 #include "dol/gx_tables.h"
@@ -251,7 +252,7 @@ s32 fn_1_A6480(void) {
     switch (state) {
     case 0:
         fn_8006CE1C(0.0f);
-        if (((u32)__cntlzw(((-2147483647 - 1) - OSGetResetCode())) >> 5) != 0) {
+        if (((u32)PPC_CNTLZW(((-2147483647 - 1) - OSGetResetCode())) >> 5) != 0) {
             lbl_1_data_341B8->state = 2;
         } else {
             if (buttonA != 0) {
@@ -305,7 +306,7 @@ s32 fn_1_A66FC(s32 value) {
     s32 result;
 
     lbl_1_bss_6F5F4 = value;
-    if (((u32)__cntlzw(((-2147483647 - 1) - OSGetResetCode())) >> 5) != 0) {
+    if (((u32)PPC_CNTLZW(((-2147483647 - 1) - OSGetResetCode())) >> 5) != 0) {
         if (OSGetProgressiveMode() != 0) {
             result = 1;
         } else {

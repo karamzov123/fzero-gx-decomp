@@ -14764,6 +14764,7 @@ void fn_3_2BFB4(void) {
 /* fzgx:end fn_3_2BFB4 */
 
 /* fzgx:begin fn_3_2C164 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "font.h"
 
@@ -14815,7 +14816,7 @@ void fn_3_2C164(void) {
     p_lbl_3_rodata_768 = (struct fn_3_2C164_lbl_3_rodata_768 *)&lbl_3_rodata_768;
     p_lbl_3_bss_F0 = (struct fn_3_2C164_lbl_3_bss_F0 *)&lbl_3_bss_F0;
     while ((s16)fzgx_loop_v0_1245 < 3) {
-    fn_3_2B778(v1, 236, 10, fzgx_loop_v0_1245, ((u32)__cntlzw(((s16)fzgx_loop_v0_1245 - p_lbl_3_bss_F0->unk_4)) >> 5));
+    fn_3_2B778(v1, 236, 10, fzgx_loop_v0_1245, ((u32)PPC_CNTLZW(((s16)fzgx_loop_v0_1245 - p_lbl_3_bss_F0->unk_4)) >> 5));
     v1 += 192;
     fzgx_loop_v0_1245++;
     }

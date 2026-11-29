@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 
 /* A light definition (0x34 bytes): position, direction, two colours and the spot/distance setup. */
 typedef struct {
@@ -138,7 +139,7 @@ static u16 lbl_1_bss_6D7D0[8];
 static s32 lbl_1_bss_6D7E0;
 
 static inline s32 light_highest_bit(u32 mask) {
-    s32 bit = 31 - __cntlzw(mask);
+    s32 bit = 31 - PPC_CNTLZW(mask);
     if (bit > 7 || bit < 0) {
         OSPanic("light.c", 48, "illegal light mask.");
     }
@@ -236,7 +237,7 @@ u32 fn_1_7BD6C(s32 mask) {
         }
         set->lights[i] = lbl_1_bss_6D7D0[i];
         mask &= ~(bit << i);
-        i = 31 - __cntlzw(mask);
+        i = 31 - PPC_CNTLZW(mask);
     }
     lbl_1_bss_6D7C0++;
     return result;

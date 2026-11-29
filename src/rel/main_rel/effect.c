@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
@@ -8676,7 +8677,7 @@ void fn_1_635BC(Fn1635BCEffect *e) {
 
     flags = fn_1_864E8(e->id);
     /* WARNING: compiler-diff device, not original code: retail li r0,19; rlwnm. comes only from the intrinsic; every shift/mask/rotate spelling folds to rlwinm (153 words) */
-    if (((flags & 0x8) || (flags & 0x20000)) && __rlwnm(e->flags, 19, 31, 31)) {
+    if (((flags & 0x8) || (flags & 0x20000)) && PPC_RLWNM(e->flags, 19, 31, 31)) {
         e->timer++;
     } else {
         e->vel_x *= 0.98f;

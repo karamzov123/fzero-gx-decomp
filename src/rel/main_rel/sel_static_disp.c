@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
 #include "game/pad.h"
@@ -5614,9 +5615,9 @@ void fn_1_13ABA8(u32 arg0) {
         start = 320 - totalWidth / 2;
         remaining = arg0;
         width = 0;
-        nextBit = __cntlzw(arg0);
+        nextBit = PPC_CNTLZW(arg0);
         for (; remaining != 0;
-             nextBit = __cntlzw(remaining)) {
+             nextBit = PPC_CNTLZW(remaining)) {
             bit = nextBit;
             switch (bit) {
                 DRAW_CASE(4, 0xBC0, 3)
@@ -6002,6 +6003,7 @@ s32 fn_1_13B24C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, const char* arg4) {
 /* fzgx:end fn_1_13B24C */
 
 /* fzgx:begin fn_1_13B328 noprologue */
+#include "ppc_intrinsics.h"
 void fn_1_13B328(u32 arg0, s32 arg1) {
     FontDrawPacket packet;
     PtrTab tab;
@@ -6027,7 +6029,7 @@ void fn_1_13B328(u32 arg0, s32 arg1) {
         var_r27 = 0;
         do {
             var_r24 = arg0;
-            var_r23 = __cntlzw(arg0);
+            var_r23 = PPC_CNTLZW(arg0);
             var_r25 = 0;
             var_r28 = 320 - var_r26 / 2;
             while (var_r24 != 0) {
@@ -6044,7 +6046,7 @@ void fn_1_13B328(u32 arg0, s32 arg1) {
                     var_r25 += 0x18;
                 }
                 var_r24 &= ~(0x80000000U >> var_r23);
-                var_r23 = __cntlzw(var_r24);
+                var_r23 = PPC_CNTLZW(var_r24);
             }
             if (var_r27 == 0) {
                 var_r26 = var_r25 - 0x18;

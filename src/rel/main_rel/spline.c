@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 extern void fn_1_F5D94(void *);
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
@@ -2051,7 +2052,7 @@ void fn_1_F89C0(void) {
 // Returns the selected bit from the rolling flag mask.
 u32 fn_1_F89E4(u8 value) {
     /* WARNING: compiler-diff device, not original code: variable-count rlwnm bit test; no C spelling emits rlwnm (MWCC_IDIOMS dead end); possibly an original intrinsic */
-    return __rlwnm(((u32 *)&lbl_1_bss_7F0C0)[4672], (value + 1) & 0x1f, 31, 31);
+    return PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4672], (value + 1) & 0x1f, 31, 31);
 }
 /* fzgx:end fn_1_F89E4 */
 
@@ -2072,7 +2073,7 @@ void fn_1_F8A18(void) {
 // Tests the spline flag selected by the low byte of the input.
 u32 fn_1_F8A38(u32 value) {
     /* WARNING: compiler-diff device, not original code: variable-count rlwnm bit test; no C spelling emits rlwnm (MWCC_IDIOMS dead end); possibly an original intrinsic */
-    return __rlwnm(((u32 *)&lbl_1_bss_7F0C0)[4673], ((value & 0xff) + 1) & 0x1f, 31, 31);
+    return PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4673], ((value & 0xff) + 1) & 0x1f, 31, 31);
 }
 /* fzgx:end fn_1_F8A38 */
 
@@ -2196,7 +2197,7 @@ u8 fn_1_F8C50(s32 arg0) {
     u32 value = ((struct fn_1_F8C50_lbl_1_bss_7F0C0 *)&lbl_1_bss_7F0C0)->unk_4910;
     shift &= 31;
     /* WARNING: compiler-diff device, not original code: variable-count rlwnm bit test; no C spelling emits rlwnm (MWCC_IDIOMS dead end); possibly an original intrinsic */
-    return __rlwnm(value, shift, 31, 31);
+    return PPC_RLWNM(value, shift, 31, 31);
 }
 /* fzgx:end fn_1_F8C50 */
 
@@ -2232,7 +2233,7 @@ struct Spline_Bss_4914 {
 u8 fn_1_F8CF0(s32 shift) {
     u32 val = ((struct Spline_Bss_4914 *)&lbl_1_bss_7F0C0)->val;
     /* WARNING: compiler-diff device, not original code: variable-count rlwnm bit test; no C spelling emits rlwnm (MWCC_IDIOMS dead end); possibly an original intrinsic */
-    return __rlwnm(val, (32 - shift) & 0x1F, 31, 31);
+    return PPC_RLWNM(val, (32 - shift) & 0x1F, 31, 31);
 }
 /* fzgx:end fn_1_F8CF0 */
 
@@ -2388,14 +2389,14 @@ s32 fn_1_F9028(s16 arg0) {
         break;
     case 1:
         /* WARNING: compiler-diff device, not original code: variable-count rlwnm bit test; no C spelling emits rlwnm (MWCC_IDIOMS dead end); possibly an original intrinsic */
-        ret = __rlwnm(((u32 *)&lbl_1_bss_7F0C0)[4672], ((u8)group_idx + 1) & 0x1F, 31, 31) != 0;
+        ret = PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4672], ((u8)group_idx + 1) & 0x1F, 31, 31) != 0;
         break;
     case 2:
         ret = check_case2(elem.unk_8);
         break;
     case 3:
         /* WARNING: compiler-diff device, not original code: variable-count rlwnm bit test; no C spelling emits rlwnm (MWCC_IDIOMS dead end); possibly an original intrinsic */
-        ret = (u8)__rlwnm(((u32 *)&lbl_1_bss_7F0C0)[4677], (32 - group_idx) & 0x1F, 31, 31) != 0;
+        ret = (u8)PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4677], (32 - group_idx) & 0x1F, 31, 31) != 0;
         break;
     }
 
@@ -2423,14 +2424,14 @@ s32 fn_1_F9244(s16 arg0) {
         break;
     case 1:
         /* WARNING: compiler-diff device, not original code: variable-count rlwnm bit test; no C spelling emits rlwnm (MWCC_IDIOMS dead end); possibly an original intrinsic */
-        ret = __rlwnm(((u32 *)&lbl_1_bss_7F0C0)[4673], ((u8)group_idx + 1) & 0x1F, 31, 31) != 0;
+        ret = PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4673], ((u8)group_idx + 1) & 0x1F, 31, 31) != 0;
         break;
     case 2:
         ret = ghost_test_record_flag0(elem.unk_8) ? 1 : 0;
         break;
     case 3:
         /* WARNING: compiler-diff device, not original code: variable-count rlwnm bit test; no C spelling emits rlwnm (MWCC_IDIOMS dead end); possibly an original intrinsic */
-        ret = (u8)__rlwnm(((u32 *)&lbl_1_bss_7F0C0)[4676], (32 - group_idx * 2) & 0x1F, 31, 31) != 0;
+        ret = (u8)PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4676], (32 - group_idx * 2) & 0x1F, 31, 31) != 0;
         break;
     }
 
@@ -2489,14 +2490,14 @@ s32 fn_1_F965C(s16 arg0) {
         break;
     case 1:
         /* WARNING: compiler-diff device, not original code: variable-count rlwnm bit test; no C spelling emits rlwnm (MWCC_IDIOMS dead end); possibly an original intrinsic */
-        ret = (u8)__rlwnm(((u32 *)&lbl_1_bss_7F0C0)[4672], ((u8)group_idx + 0x11) & 0x1F, 31, 31) != 0;
+        ret = (u8)PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4672], ((u8)group_idx + 0x11) & 0x1F, 31, 31) != 0;
         break;
     case 2:
         ret = !fn_1_F210C(elem.unk_8);
         break;
     case 3:
         /* WARNING: compiler-diff device, not original code: variable-count rlwnm bit test; no C spelling emits rlwnm (MWCC_IDIOMS dead end); possibly an original intrinsic */
-        ret = (u8)__rlwnm(((u32 *)&lbl_1_bss_7F0C0)[4676], (32 - (group_idx * 2 + 1)) & 0x1F, 31, 31) != 0;
+        ret = (u8)PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4676], (32 - (group_idx * 2 + 1)) & 0x1F, 31, 31) != 0;
         break;
     }
 
@@ -2870,7 +2871,7 @@ u32 fn_1_FA0BC(s32 mode) {
 
         for (i = 1; i < 6; i++) {
             /* WARNING: compiler-diff device, not original code: variable-count rlwnm bit test; no C spelling emits rlwnm (MWCC_IDIOMS dead end); possibly an original intrinsic */
-            if (__rlwnm(flags, ((((u8)i) + 1) & 0x1f), 31, 31) == 0) {
+            if (PPC_RLWNM(flags, ((((u8)i) + 1) & 0x1f), 31, 31) == 0) {
                 return 0;
             }
         }
@@ -2881,7 +2882,7 @@ u32 fn_1_FA0BC(s32 mode) {
 
         for (i = 0; i < 6; i++) {
             /* WARNING: compiler-diff device, not original code: variable-count rlwnm bit test; no C spelling emits rlwnm (MWCC_IDIOMS dead end); possibly an original intrinsic */
-            if (__rlwnm(flags, ((((u8)i) + 1) & 0x1f), 31, 31) != 0) {
+            if (PPC_RLWNM(flags, ((((u8)i) + 1) & 0x1f), 31, 31) != 0) {
                 return 1;
             }
         }

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #define lbl_1_bss_7ACD8 _face_h_lbl_1_bss_7ACD8
 #include "rel/main_rel/face.h"
@@ -198,7 +199,7 @@ void fn_1_D19B8(u8 *arg0) {
     while (i < (s8)fn_1_86624()) {
         v1 = lbl_1_data_20D1C[(s16)fn_1_12C930((s8)fn_1_12C7B8(fn_1_86690(i)))];
         fn_1_868C0(i);
-        v2 = 31 - __cntlzw((s8)*arg0);
+        v2 = 31 - PPC_CNTLZW((s8)*arg0);
         v3 = v2;
         v3 %= 4;
         if (v3 != 0 && v3 != 4) {

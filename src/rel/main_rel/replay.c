@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/replay.h"
 
@@ -466,7 +467,7 @@ u32 fn_1_F2F58(void) {
     if ((flags & 1) == 0) {
         return 0;
     }
-    return (u32)__cntlzw(((flags >> 2) & 1)) >> 5;
+    return (u32)PPC_CNTLZW(((flags >> 2) & 1)) >> 5;
 }
 /* fzgx:end fn_1_F2F58 */
 
@@ -1263,7 +1264,7 @@ u32 fn_1_F45A4(void) {
 
 /* fzgx:begin fn_1_F45B4 */
 u32 fn_1_F45B4(void) {
-    return ((__cntlzw(((lbl_1_bss_7EFD4 >> 4) & 0x1)) >> 5) & 0xFF);
+    return ((PPC_CNTLZW(((lbl_1_bss_7EFD4 >> 4) & 0x1)) >> 5) & 0xFF);
 }
 /* fzgx:end fn_1_F45B4 */
 

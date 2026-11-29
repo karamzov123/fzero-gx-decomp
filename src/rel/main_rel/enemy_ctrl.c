@@ -2969,7 +2969,7 @@ static inline u32 cpu_rand(void) {
 }
 
 static inline s32 cpu_bit(u32 mask, s32 n) {
-    return __rlwnm(mask, (n + 1) & 31, 31, 31);
+    return PPC_RLWNM(mask, (n + 1) & 31, 31, 31);
 }
 
 /* the squared length of (x, y) */

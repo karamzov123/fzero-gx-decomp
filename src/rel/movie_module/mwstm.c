@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 extern u32 fn_8004AEE4(void);
 extern void fn_8004AD84(void);
 extern void fn_8004B0EC(void *);
@@ -79,7 +80,7 @@ void fn_12_34FA8(void *arg) {
 u32 fn_12_34FD0(void) {
     u32 t0;
     t0 = fn_8004AEE4();
-    return ((u32)__cntlzw((4 - t0)) >> 5);
+    return ((u32)PPC_CNTLZW((4 - t0)) >> 5);
 }
 /* fzgx:end fn_12_34FD0 */
 

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/interview/globals.h"
 #include "rel/interview/interview.h"
 extern f32 lbl_17_rodata_0[6];
@@ -16923,7 +16924,7 @@ void fn_17_3A28(s32 a, s16 b, s16 c) {
 
     
 
-    switch ((31 - __cntlzw(lbl_17_bss_10__fzgx_offset_0[c].flags)) & 3) {
+    switch ((31 - PPC_CNTLZW(lbl_17_bss_10__fzgx_offset_0[c].flags)) & 3) {
     case 0:
         mask = 0x80000000;
         break;
@@ -16967,7 +16968,7 @@ void fn_17_3A28(s32 a, s16 b, s16 c) {
     lbl_17_bss_34__fzgx_offset_0[b] = fn_1_97F1C(lbl_17_bss_D8__fzgx_offset_0[b], a);
     fn_1_12A2B8(0);
 
-    switch ((31 - __cntlzw(lbl_17_bss_10__fzgx_offset_0[c].flags)) & 3) {
+    switch ((31 - PPC_CNTLZW(lbl_17_bss_10__fzgx_offset_0[c].flags)) & 3) {
     case 0:
         level = 0;
         break;
@@ -17365,7 +17366,7 @@ void fn_17_424C(void) {
         return;
     }
     obj = fzgx_obj_lbl_17_bss_198 = fn_1_4630(lbl_801A6410, 0x4E0, fzgx_pool_data_63E50, 2592);
-    switch ((31 - __cntlzw(fzgx_obj_lbl_17_bss_10->unk_6)) & 3) {
+    switch ((31 - PPC_CNTLZW(fzgx_obj_lbl_17_bss_10->unk_6)) & 3) {
     case 0:
         mask = 0x80000000;
         level = 0;
@@ -17860,7 +17861,7 @@ extern u32 fn_1_7F254(fn_17_49DC_Machine *, s32);
 extern void fn_1_FD844(fn_17_49DC_Machine *, fn_17_49DC_Projector *);
 
 static inline s32 fn_17_49DC_lod(u8 flags) {
-    switch ((31 - __cntlzw(flags)) & 3) {
+    switch ((31 - PPC_CNTLZW(flags)) & 3) {
     case 0:
         return 0;
     case 1:

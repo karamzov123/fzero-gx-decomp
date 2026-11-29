@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 
 /* Object put: queues model draws into the depth ordering table (ord_tbl.c) together with the render
@@ -209,7 +210,7 @@ void fn_1_55210(ObjPutObject *obj) {
             node->state = lbl_1_bss_6C7A4;
             for (i = 0; i < 4; i++) {
                 /* WARNING: compiler-diff device, not original code: __rlwnm light-bit test (7 natural spellings measured, best 4 words off) */
-                if (__rlwnm(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
+                if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
                     node->lights[i] = fn_1_548AC(sizeof(ObjPutMtx));
                     if (node->lights[i] != NULL) {
                         lbl_8006DD14(&lbl_801A66CC->lights[i], node->lights[i]);
@@ -258,7 +259,7 @@ void fn_1_553C4(ObjPutObject *obj, s32 index) {
             node->state = lbl_1_bss_6C7A4;
             for (i = 0; i < 4; i++) {
                 /* WARNING: compiler-diff device, not original code: __rlwnm light-bit test (7 natural spellings measured, best 4 words off) */
-                if (__rlwnm(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
+                if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
                     node->lights[i] = fn_1_548AC(sizeof(ObjPutMtx));
                     if (node->lights[i] != NULL) {
                         lbl_8006DD14(&lbl_801A66CC->lights[i], node->lights[i]);
@@ -372,7 +373,7 @@ void fn_1_557C4(ObjPutObject *obj) {
         node->state = lbl_1_bss_6C7A4;
         for (i = 0; i < 4; i++) {
             /* WARNING: compiler-diff device, not original code: __rlwnm light-bit test (7 natural spellings measured, best 4 words off) */
-            if (__rlwnm(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
+            if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
                 node->lights[i] = fn_1_548AC(sizeof(ObjPutMtx));
                 if (node->lights[i] != NULL) {
                     lbl_8006DD14(&lbl_801A66CC->lights[i], node->lights[i]);
@@ -410,7 +411,7 @@ void fn_1_55924(ObjPutObject *obj, s32 index) {
         node->state = lbl_1_bss_6C7A4;
         for (i = 0; i < 4; i++) {
             /* WARNING: compiler-diff device, not original code: __rlwnm light-bit test (7 natural spellings measured, best 4 words off) */
-            if (__rlwnm(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31)) {
+            if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31)) {
                 node->lights[i] = fn_1_548AC(sizeof(ObjPutMtx));
                 if (node->lights[i] != NULL) {
                     lbl_8006DD14(&lbl_801A66CC->lights[i], node->lights[i]);
@@ -449,7 +450,7 @@ void fn_1_55A84(ObjPutCallback callback, ObjPutObject *obj, void *arg0, void *ar
             node->node.state = lbl_1_bss_6C7A4;
             for (i = 0; i < 4; i++) {
                 /* WARNING: compiler-diff device, not original code: __rlwnm light-bit test (7 natural spellings measured, best 4 words off) */
-                if (__rlwnm(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
+                if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
                     node->node.lights[i] = fn_1_548AC(sizeof(ObjPutMtx));
                     if (node->node.lights[i] != NULL) {
                         lbl_8006DD14(&lbl_801A66CC->lights[i], node->node.lights[i]);
@@ -490,7 +491,7 @@ void fn_1_55C48(ObjPutNode *node) {
         if (node->lights[i] != NULL) {
             fn_800749B0(i, node->lights[i]);
         /* WARNING: compiler-diff device, not original code: __rlwnm light-bit test (7 natural spellings measured, best 4 words off) */
-        } else if (__rlwnm(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
+        } else if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
             fn_800749B0(i, NULL);
         }
     }
@@ -498,7 +499,7 @@ void fn_1_55C48(ObjPutNode *node) {
     fn_1_56554();
     for (j = 0; j < 4; j++) {
         /* WARNING: compiler-diff device, not original code: __rlwnm light-bit test (7 natural spellings measured, best 4 words off) */
-        if (__rlwnm(lbl_1_bss_6C7CC.lightMask, (j + 1) & 31, 31, 31) != 0) {
+        if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (j + 1) & 31, 31, 31) != 0) {
             fn_800749B0(j, &lbl_801A66CC->lights[j]);
         } else if (node->lights[j] != NULL) {
             fn_800749B0(j, NULL);
@@ -521,7 +522,7 @@ void fn_1_55D6C(ObjPutCallbackNode *node) {
         if (node->node.lights[i] != NULL) {
             fn_800749B0(i, node->node.lights[i]);
         /* WARNING: compiler-diff device, not original code: __rlwnm light-bit test (7 natural spellings measured, best 4 words off) */
-        } else if (__rlwnm(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
+        } else if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
             fn_800749B0(i, NULL);
         }
     }
@@ -529,7 +530,7 @@ void fn_1_55D6C(ObjPutCallbackNode *node) {
     fn_1_56554();
     for (j = 0; j < 4; j++) {
         /* WARNING: compiler-diff device, not original code: __rlwnm light-bit test (7 natural spellings measured, best 4 words off) */
-        if (__rlwnm(lbl_1_bss_6C7CC.lightMask, (j + 1) & 31, 31, 31) != 0) {
+        if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (j + 1) & 31, 31, 31) != 0) {
             fn_800749B0(j, &lbl_801A66CC->lights[j]);
         } else if (node->node.lights[j] != NULL) {
             fn_800749B0(j, NULL);
@@ -552,7 +553,7 @@ void fn_1_55EA0(ObjPutNode *node) {
         if (node->lights[i] != NULL) {
             fn_800749B0(i, node->lights[i]);
         /* WARNING: compiler-diff device, not original code: __rlwnm light-bit test (7 natural spellings measured, best 4 words off) */
-        } else if (__rlwnm(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
+        } else if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31) != 0) {
             fn_800749B0(i, NULL);
         }
     }
@@ -560,7 +561,7 @@ void fn_1_55EA0(ObjPutNode *node) {
     fn_1_56554();
     for (j = 0; j < 4; j++) {
         /* WARNING: compiler-diff device, not original code: __rlwnm light-bit test (7 natural spellings measured, best 4 words off) */
-        if (__rlwnm(lbl_1_bss_6C7CC.lightMask, (j + 1) & 31, 31, 31) != 0) {
+        if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (j + 1) & 31, 31, 31) != 0) {
             fn_800749B0(j, &lbl_801A66CC->lights[j]);
         } else if (node->lights[j] != NULL) {
             fn_800749B0(j, NULL);
@@ -605,7 +606,7 @@ u32 fn_1_56018(s32 enable) {
     if (enable == 0) {
         for (i = 0; i < 4; i++) {
             /* WARNING: compiler-diff device, not original code: __rlwnm light-bit test (7 natural spellings measured, best 4 words off) */
-            if (__rlwnm(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31)) {
+            if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31)) {
                 fn_800749B0(0, NULL);
             }
         }
@@ -613,7 +614,7 @@ u32 fn_1_56018(s32 enable) {
     } else {
         for (i = 0; i < 4; i++) {
             /* WARNING: compiler-diff device, not original code: __rlwnm light-bit test (7 natural spellings measured, best 4 words off) */
-            if (__rlwnm(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31)) {
+            if (PPC_RLWNM(lbl_1_bss_6C7CC.lightMask, (i + 1) & 31, 31, 31)) {
                 fn_800749B0(i, &lbl_801A66CC->lights[i]);
             }
         }

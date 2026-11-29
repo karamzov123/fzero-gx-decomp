@@ -5246,14 +5246,14 @@ f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub) {
 /* WARNING: compiler-diff device, not original code (variable-amount __rlwnm bit test: retail
  * addi/clrlwi/rlwnm.; no natural spelling is known project-wide, see objput.c). Every bit test of this TU uses it. */
 static inline u32 coli_bit(u32 flags, s32 bit) {
-    return __rlwnm(flags, (bit + 1) & 31, 31, 31);
+    return PPC_RLWNM(flags, (bit + 1) & 31, 31, 31);
 }
 
 static inline void coli_dispatch(void *arg0, u32 arg1, u32 flags, struct Sig_fn_1_18B40_fn_1_18B40_Obj *obj, struct Sig_fn_1_18B40_fn_1_18B40_Vec *vector, ColiContext *ctx, void *arg6, s32 index, f32 t) {
     ((f32 *)vector)[0] = 1.0f;
     ((f32 *)vector)[1] = 1.0f;
     ((f32 *)vector)[2] = 1.0f;
-    lbl_1_data_5548[__cntlzw(obj->flags & 0x3FE0000)](arg0, (void *)arg1, flags, obj, vector, ctx, arg6, index, t);
+    lbl_1_data_5548[PPC_CNTLZW(obj->flags & 0x3FE0000)](arg0, (void *)arg1, flags, obj, vector, ctx, arg6, index, t);
 }
 
 static inline s32 coli_selective(u32 flags) {
@@ -5306,7 +5306,7 @@ u32 fn_1_17098(void *arg0, u32 arg1, u32 v1, u32 arg3, u32 arg4, ColiContext *ct
     v0 = coli_selective(v1);
     if (v0 != 0) {
         /* WARNING: compiler-diff device, not original code: li/rlwnm with a constant amount; coli_bit(v1, 0) swaps r0/r3 (7 words) */
-        u32 bit = __rlwnm(v1, 1, 31, 31) != 0;
+        u32 bit = PPC_RLWNM(v1, 1, 31, 31) != 0;
         v1 |= 0x80000000U >> bit;
     }
     if ((s32)arg4 > 1) {
@@ -6189,7 +6189,7 @@ void fn_1_18B40(void * arg0, void * arg1, u32 arg2, struct fn_1_18B40_Obj *arg3,
                 if ((entry->flags & 0x2) == 0) {
                     saved = *arg4;
                     lbl_8006DBE4();
-                    lbl_1_data_5548[__cntlzw(entry->flags & 0x3FE0000)](arg0, arg1, arg2, entry, arg4, arg6, arg7, arg9, arg8);
+                    lbl_1_data_5548[PPC_CNTLZW(entry->flags & 0x3FE0000)](arg0, arg1, arg2, entry, arg4, arg6, arg7, arg9, arg8);
                     fn_1_18B40(arg0, arg1, arg2, entry, arg4, arg5, arg6, arg7, arg8, arg9);
                     *arg4 = saved;
                 }
@@ -7737,7 +7737,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         }
     }
 
-    if (ok && below && !__rlwinm(hit, 3, 31, 31)) {
+    if (ok && below && !PPC_RLWINM(hit, 3, 31, 31)) {
         seen |= 0x20000000;
         if (contact1->flags == 0) {
             hit = 0x20000000;
@@ -7761,7 +7761,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
     }
 
     if (hit != 0) {
-        if (__rlwinm(hit, 7, 31, 31)) {
+        if (PPC_RLWINM(hit, 7, 31, 31)) {
             contact = contact0;
         } else {
             contact = contact1;
@@ -7770,7 +7770,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         inside = PPC_FABS(p.x) <= 0.5;
         if (inside ||
             (ok &&
-             ((!use_own && !__rlwinm(hit, 7, 31, 31) && (flags & 0x02000000) &&
+             ((!use_own && !PPC_RLWINM(hit, 7, 31, 31) && (flags & 0x02000000) &&
                ((p.x > 0.0f && right && coli_bit(ctx->unk_4->unk_3C[ctx->unk_0->unk_0], 1)) ||
                 (p.x <= 0.0f && left && coli_bit(ctx->unk_4->unk_3C[ctx->unk_0->unk_0], 0)))) ||
               (use_own &&
@@ -7793,7 +7793,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
                     }
                 }
             }
-            if (__rlwinm(hit, 7, 31, 31)) {
+            if (PPC_RLWINM(hit, 7, 31, 31)) {
                 contact->normal.x = -lbl_801A6D00[1];
                 contact->normal.y = -lbl_801A6D00[5];
                 contact->normal.z = -lbl_801A6D00[9];
@@ -7835,7 +7835,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
             hit = 0;
             seen = 0;
         }
-        if (__rlwinm(hit, 7, 31, 31)) {
+        if (PPC_RLWINM(hit, 7, 31, 31)) {
             hit = 0;
             mask = 0;
         }
@@ -7864,7 +7864,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         if (-0.5f >= pa.x) {
             mask &= ~0x80000000;
         }
-        if (fn_1_192E8((void *)a, (void *)b, (void *)&pa, (void *)&pb, (void *)wall, (void *)scale, (void *)ctx, id, (void *)&mask, !__rlwinm(hit, 3, 31, 31), 1.0f)) {
+        if (fn_1_192E8((void *)a, (void *)b, (void *)&pa, (void *)&pb, (void *)wall, (void *)scale, (void *)ctx, id, (void *)&mask, !PPC_RLWINM(hit, 3, 31, 31), 1.0f)) {
             hit |= 0x80000000;
         }
         lbl_8006DB30();
@@ -7893,7 +7893,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         if (0.5f <= pa.x) {
             mask &= ~0x40000000;
         }
-        if (fn_1_192E8((void *)a, (void *)b, (void *)&pa, (void *)&pb, (void *)wall, (void *)scale, (void *)ctx, id, (void *)&mask, !__rlwinm(hit, 3, 31, 31), -1.0f)) {
+        if (fn_1_192E8((void *)a, (void *)b, (void *)&pa, (void *)&pb, (void *)wall, (void *)scale, (void *)ctx, id, (void *)&mask, !PPC_RLWINM(hit, 3, 31, 31), -1.0f)) {
             hit |= 0x40000000;
         }
         lbl_8006DB30();
@@ -7904,7 +7904,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         seen_rest = seen & ~0x02000000;
         ctx->unk_0->unk_1C[ctx->unk_0->unk_0] = wall;
         ctx->unk_0->unk_2C[ctx->unk_0->unk_0] = scale[0];
-        ctx->unk_0->unk_3C[ctx->unk_0->unk_0] = wall->unk_0 | (__rlwinm(hit, 7, 31, 31) ? 4 : 0);
+        ctx->unk_0->unk_3C[ctx->unk_0->unk_0] = wall->unk_0 | (PPC_RLWINM(hit, 7, 31, 31) ? 4 : 0);
         if (mask != 0 || hit_rest != 0 || seen_rest != 0) {
             ctx->unk_0->unk_3C[ctx->unk_0->unk_0] |= seen_rest | (mask | hit_rest) | 0x10000000;
         }
@@ -8081,7 +8081,7 @@ void fn_1_1D0CC(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *arg3, Vec3 *arg4, Col
     inside = !(sign * ((v0.x * v0.x) + (v0.y * v0.y) - 0.25f) >= 0.0f);
     /* WARNING: compiler-diff device, not original code: retail clears bit 29 with rlwinm from a freshly
      * loaded 0x20000000, which `&= ~0x20000000` does not give (the constant is hoisted: 654 words) */
-    if (inside) mask = __rlwinm(mask, 0, 3, 1);
+    if (inside) mask = PPC_RLWINM(mask, 0, 3, 1);
     ok[0] = allowed(arg5, arg3, arg7, 2);
     a = dot2(&d, &d);
     b = dot2(&d, &v1);
@@ -9699,7 +9699,7 @@ s32 fn_1_210A8(Vec3 *pos, f32 *out_t, s32 index, s32 mode, Vec3 *out_pos) {
     for (k = 0; k < count; k++) {
         /* WARNING: compiler-diff device, not original code: `k & 1` changes the function under
          * opt_propagation off (225 words) */
-        side = single ? 0 : __rlwinm(k, 0, 31, 31);
+        side = single ? 0 : PPC_RLWINM(k, 0, 31, 31);
         cur = (index + step[side] + count) % count;
         if (mode != 0 && (ref != segs[cur].unk_8->unk_0 || refid != segs[cur].unk_0)) {
             skip[side] = 1;
@@ -10450,7 +10450,7 @@ s32 fn_1_224F8(Vec3 *start, Vec3 *end, u32 *mask) {
     if (lbl_1_bss_3BE0 == NULL) {
         return -1;
     }
-    first = __cntlzw(*mask);
+    first = PPC_CNTLZW(*mask);
     lbl_8006DAEC();
     for (i = first, gate = &((StcoliGate *)lbl_1_bss_3BE0->unk_B0)[first]; i < (s32)lbl_1_bss_3BE0->unk_AC; i++, gate++) {
         if (!coli_bit(*mask, i)) {

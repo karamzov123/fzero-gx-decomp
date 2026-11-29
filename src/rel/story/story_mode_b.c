@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "game/pad.h"
 #include "font.h"
 
@@ -260,7 +261,7 @@ void fn_7_41FC(StoryContext *context) {
     t = lbl_7_bss_1990;
     timer = context->timers;
     for (i = 0; i < 8; i++, timer++) {
-        if (!__rlwnm(lbl_7_bss_196C, (i + 1) & 31, 31, 31) && *timer >= 0) {
+        if (!PPC_RLWNM(lbl_7_bss_196C, (i + 1) & 31, 31, 31) && *timer >= 0) {
             (*timer)--;
         }
     }
@@ -272,7 +273,7 @@ void fn_7_41FC(StoryContext *context) {
                 OSReport("Too Many Scenario Trigger\n\n");
                 return;
             }
-            if (__rlwnm(context->done[n >> 5], ((n & 31) + 1) & 31, 31, 31)) {
+            if (PPC_RLWNM(context->done[n >> 5], ((n & 31) + 1) & 31, 31, 31)) {
                 ok = 0;
                 break;
             }
@@ -465,13 +466,13 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
             if (b == -1) {
                 b = (32 - c) & 31;
                 for (c = 0; c < fn_1_E5430(a); c++) {
-                    if (__rlwnm(fn_1_E57C4(fn_1_E54A8(a, c)), b, 31, 31)) {
+                    if (PPC_RLWNM(fn_1_E57C4(fn_1_E54A8(a, c)), b, 31, 31)) {
                         v1 = 1;
                         break;
                     }
                 }
             } else {
-                v1 = __rlwnm(fn_1_E57C4(fn_1_E54A8(a, b)), (32 - c) & 31, 31, 31) ? 1 : 0;
+                v1 = PPC_RLWNM(fn_1_E57C4(fn_1_E54A8(a, b)), (32 - c) & 31, 31, 31) ? 1 : 0;
             }
             break;
         case 2:

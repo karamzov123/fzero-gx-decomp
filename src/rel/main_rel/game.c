@@ -8892,7 +8892,7 @@ void fn_1_32A40(Racer *racer) {
         if (a) {
             /* WARNING: compiler-diff device, not original code: __rlwnm keeps retail's variable rotate bit test
                (shift, mask and rotate spellings are 441-452 words off). No natural spelling is known. */
-            if ((__rlwnm(lbl_1_bss_718E0[2], (32 - racer->unk_474) & 31, 31, 31))) {
+            if ((PPC_RLWNM(lbl_1_bss_718E0[2], (32 - racer->unk_474) & 31, 31, 31))) {
                 b = 1;
             }
         }
@@ -10442,7 +10442,7 @@ void fn_1_36B10(void)
        pad test (lhz; rlwinm. with no branch). The body must be something the optimizer keeps and the code
        generator deletes: an empty body, `;`, an empty inline call or a dead local store drop the whole test. */
     if (PAD_BIT(lbl_1_bss_D58.unk_0, 10)) {
-        __cntlzw(0);
+        PPC_CNTLZW(0);
     }
     if (lbl_1_bss_50E8 != -1) {
         if (lbl_1_bss_50E8 == 0x24) {

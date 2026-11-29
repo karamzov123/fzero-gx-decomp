@@ -262,6 +262,7 @@ extern u32 lbl_1_data_2C74;
 extern Fn1_4730Entry lbl_1_bss_DCC[32];
 
 /* fzgx:begin fn_1_1304 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 
 extern const struct fn_1_1304_lbl_1_rodata_9C_pool {
@@ -477,7 +478,7 @@ void fn_1_1304(Sig_fn_8001CF80_PADStatus *pads) {
     if (recalBits != 0) {
         bits = recalBits;
         while (bits != 0) {
-            chan = __cntlzw(bits);
+            chan = PPC_CNTLZW(bits);
             if (pads[chan].err) {
                 recalBits &= ~(0x80000000 >> chan);
             }
@@ -795,13 +796,13 @@ s8 fn_1_1FE8(u16 *arg0, struct fn_1_1FE8_Arg1 *arg1, u32 arg2, s8 arg3) {
     v6 = v1 & 15;
     if (v6) {
         v2 = *arg0;
-        v3 = __cntlzw(v6);
+        v3 = PPC_CNTLZW(v6);
         while (v6 != 0) {
             v7 = &lbl_1_rodata_C4[(31-v3)*2];
-            if (__rlwnm(v2, (v7[0]+1)&31, 31, 31)) v5 -= 25;
-            if (__rlwnm(v2, (v7[1]+1)&31, 31, 31)) v5 += 25;
+            if (PPC_RLWNM(v2, (v7[0]+1)&31, 31, 31)) v5 -= 25;
+            if (PPC_RLWNM(v2, (v7[1]+1)&31, 31, 31)) v5 += 25;
             v6 &= ~(0x80000000U >> v3);
-            v3 = __cntlzw(v6);
+            v3 = PPC_CNTLZW(v6);
         }
     }
     if (v5 != 0) {
@@ -1129,7 +1130,7 @@ static inline s32 button_direction(u16 *state, u16 flags) {
         return 0;
     }
     bits = flags;
-    n = __cntlzw(bits);
+    n = PPC_CNTLZW(bits);
     while (bits != 0) {
         e = lbl_1_rodata_CC[31 - n];
         if (e[0] == 0) {
@@ -1137,14 +1138,14 @@ static inline s32 button_direction(u16 *state, u16 flags) {
         } else {
             v = state[0];
         }
-        if (__rlwnm(v, (e[1] + 1) & 31, 31, 31)) {
+        if (PPC_RLWNM(v, (e[1] + 1) & 31, 31, 31)) {
             dir--;
         }
-        if (__rlwnm(v, (e[2] + 1) & 31, 31, 31)) {
+        if (PPC_RLWNM(v, (e[2] + 1) & 31, 31, 31)) {
             dir++;
         }
         bits &= ~(0x80000000 >> n);
-        n = __cntlzw(bits);
+        n = PPC_CNTLZW(bits);
     }
     if (dir < 0) {
         return -1;
@@ -1167,14 +1168,14 @@ static inline BOOL button_combo(u16 *state, InputAxes *axes, u16 flags) {
     bits = flags & 0xf;
     if (bits != 0) {
         v = state[0];
-        n = __cntlzw(bits);
+        n = PPC_CNTLZW(bits);
         while (bits != 0) {
             e = lbl_1_rodata_C4[31 - n];
-            if (__rlwnm(v, (e[0] + 1) & 31, 31, 31) && __rlwnm(v, (e[1] + 1) & 31, 31, 31)) {
+            if (PPC_RLWNM(v, (e[0] + 1) & 31, 31, 31) && PPC_RLWNM(v, (e[1] + 1) & 31, 31, 31)) {
                 return TRUE;
             }
             bits &= ~(0x80000000 >> n);
-            n = __cntlzw(bits);
+            n = PPC_CNTLZW(bits);
         }
     }
     bits = flags & 0x3f0;
@@ -1421,7 +1422,7 @@ sh = 31 - j;
 if (sh == 24) {
 continue;
 }
-if (__rlwnm(bits->held0, (32 - j) & 31, 31, 31) ) {
+if (PPC_RLWNM(bits->held0, (32 - j) & 31, 31, 31) ) {
 *t = 0;
 held = 1;
 } else {
@@ -1430,7 +1431,7 @@ if (*t != 0) {
 (*t)--;
 }
 }
-if (*t != 0 || !__rlwnm(bits->enable0, (32 - j) & 31, 31, 31) ) {
+if (*t != 0 || !PPC_RLWNM(bits->enable0, (32 - j) & 31, 31, 31) ) {
 bits->out0 &= ~(0x80000000 >> sh);
 } else {
 if (held) {
@@ -1444,7 +1445,7 @@ bits->out0 |= 0x80000000 >> sh;
 t2 = timer1.value;
 lv = level_p.value;
 for (k = 0; k < 12; t2++, lv++, k++) {
-if (__rlwnm(bits->held1, (32 - k) & 31, 31, 31) ) {
+if (PPC_RLWNM(bits->held1, (32 - k) & 31, 31, 31) ) {
 *t2 = 0;
 held2 = 1;
 } else {
@@ -1457,7 +1458,7 @@ sh2 = 31 - k;
 mask = 0x80000000 >> sh2;
 bits->out1 &= ~mask;
 cur = *t2;
-if (cur == 0 && __rlwnm(bits->enable1, (32 - k) & 31, 31, 31) ) {
+if (cur == 0 && PPC_RLWNM(bits->enable1, (32 - k) & 31, 31, 31) ) {
 old = *lv;
 switch (sh2) {
 case 31:

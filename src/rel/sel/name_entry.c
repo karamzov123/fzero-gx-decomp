@@ -157,7 +157,7 @@ return;
 }
 n2 = (p->unk_C + 1) & 0x1F;
 t = lbl_10_bss_55CD8->unk_20;
-if (__rlwnm(t, n2, 31, 31) != 0) {
+if (PPC_RLWNM(t, n2, 31, 31) != 0) {
 if (p->unk_0 != 1 || p->unk_1 != 0x18) {
 p->unk_0 = 4;
 p->unk_1 = 0x10;

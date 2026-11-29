@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "dolphin/gx.h"
 
 /* fzgx:begin fn_3_BD98 */
@@ -1104,7 +1105,7 @@ void fn_3_CE94(s16 arg3) {
             loc_14.y = (lbl_3_bss_7EDD8.unk_1C * 25 + 214);
             loc_14.z = 15.0f;
             *(f32 *)((u8 *)&loc_14 + 0x2C) = 0.5f;
-            if ((__rlwnm(lbl_3_bss_7EDD8.unk_C, 32 - (28), 31, 31))) {
+            if ((PPC_RLWNM(lbl_3_bss_7EDD8.unk_C, 32 - (28), 31, 31))) {
                 loc_14.color[0] = (40.0f + (f32)(40.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
                 loc_14.color[1] = (80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
                 loc_14.color[2] = (80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
@@ -1908,7 +1909,7 @@ void fzgx_pool_primer_3(volatile f32 *f, volatile f64 *d) { /* fzgx-allow: S2 pr
 #define CTX ((u8 *)&fzgx_obj_lbl_3_bss_8F200)
 
 #define SLOT(i) ((u8 *)&lbl_3_bss_7EE40[i])
-#define BIT(v,n) __rlwnm(v,n,31,31)
+#define BIT(v,n) PPC_RLWNM(v,n,31,31)
 
 #pragma opt_propagation off
 #define clamp_fade(x) ((x) < 0 ? 0.0f : (f32)(x) > 10.0f ? 10.0f : (f32)(x))

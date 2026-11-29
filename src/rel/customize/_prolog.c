@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/customize/globals.h"
 extern u32 lbl_1_bss_6D82C;
 extern u32 lbl_1_bss_6EAD0;
@@ -4828,7 +4829,7 @@ void fn_3_5A50(void) {
         struct fn_3_5A50_Entry *entry = &(*(struct fn_3_5A50_Entry (*)[4])&lbl_3_bss_20860)[i];
         u32 shift = 1;
         if (entry->ready != 0) {
-            if (__rlwnm((*(struct Meta (*)[4])&lbl_3_bss_140)[i].value, shift, 31, 31)) {
+            if (PPC_RLWNM((*(struct Meta (*)[4])&lbl_3_bss_140)[i].value, shift, 31, 31)) {
                 entry->flags |= 0x04000000;
                 fn_1_7F3AC(entry);
                 entry->flags &= ~0x04000000;

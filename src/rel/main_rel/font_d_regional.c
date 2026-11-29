@@ -1,5 +1,6 @@
 /* Retained Japan/PAL compiler inputs pending a verified whole-TU regional build. */
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/font.h"
@@ -353,6 +354,7 @@ void fn_1_55118(void) {
 /* fzgx:end fn_1_55118 */
 
 /* fzgx:begin fn_1_55210 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "rel/main_rel/font.h"
 
@@ -409,7 +411,7 @@ void fn_1_55210(void *value) {
             obj->unk_3C = fn_1_7BE94();
             obj->unk_40 = lbl_1_bss_6C7A4;
             for (i = 0, offset = 0; i < 4; i++, offset += 0x30) {
-                if ((__rlwnm(lbl_1_bss_6C7CC.unk_0, ((i + 1) & 31), 31, 31) != 0)) {
+                if ((PPC_RLWNM(lbl_1_bss_6C7CC.unk_0, ((i + 1) & 31), 31, 31) != 0)) {
                     obj->entry[i] = fn_1_548AC(0x30);
                     if (((obj->entry)[i]) != 0) {
                         lbl_8006DD14(((((((((u8 *)lbl_801A66CC))) + offset) + (((0xe0)))))), ((obj->entry)[i]));
@@ -432,6 +434,7 @@ void fn_1_55210(void *value) {
 /* fzgx:end fn_1_55210 */
 
 /* fzgx:begin fn_1_553C4 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "rel/main_rel/font.h"
 
@@ -488,7 +491,7 @@ void fn_1_553C4(void *value, void *arg) {
             obj->unk_3C = fn_1_7BE94();
             obj->unk_40 = lbl_1_bss_6C7A4;
             for (i = 0, offset = 0; i < 4; i++, offset += 0x30) {
-                if ((__rlwnm(lbl_1_bss_6C7CC.unk_0, ((i + 1) & 31), 31, 31) != 0)) {
+                if ((PPC_RLWNM(lbl_1_bss_6C7CC.unk_0, ((i + 1) & 31), 31, 31) != 0)) {
                     obj->entry[i] = fn_1_548AC(0x30);
                     if (((obj->entry)[i]) != 0) {
                         lbl_8006DD14(((((((((u8 *)lbl_801A66CC))) + offset) + (((0xe0)))))), ((obj->entry)[i]));
@@ -669,7 +672,7 @@ void fn_1_557C4(void *value) {
         object->unk_40 = lbl_1_bss_6C7A4;
         bits = &lbl_1_bss_6C7CC;
         for (i = 0, offset = 0; i < 4; i++, offset += 0x30) {
-            if ((__rlwnm(bits->unk_0, ((i + 1) & 0x1f), 31, 31) != 0)) {
+            if ((PPC_RLWNM(bits->unk_0, ((i + 1) & 0x1f), 31, 31) != 0)) {
                 object->unk_68[i] = fn_1_548AC(0x30);
                 if ((*((object->unk_68) + i)) != 0) {
                     lbl_8006DD14(lbl_801A66CC + offset + 0xE0, (*((object->unk_68) + i)));
@@ -718,7 +721,7 @@ void fn_1_55924(void *value, void *arg) {
         object->settings = lbl_1_bss_6C7A4;
         flags = &lbl_1_bss_6C7CC;
         for (i = 0; i < 4; i++) {
-            if (__rlwnm(flags->unk_0, (i + 1) & 31, 31, 31)) {
+            if (PPC_RLWNM(flags->unk_0, (i + 1) & 31, 31, 31)) {
                 object->items[i] = fn_1_548AC(0x30);
                 if (object->items[i] != 0) {
                     lbl_8006DD14((((i * 0x30) + lbl_801A66CC) + (0xE0)), object->items[i]);
@@ -788,7 +791,7 @@ void fn_1_55A84(FontCallback callback, FontInput *value, void *arg2, void *arg3)
             flags = (u32 *)&lbl_1_bss_6C7CC;
             while (i < 4) {
                 shift = (i + 1) & 31;
-                if ((__rlwnm(*flags, shift, 31, 31) != 0)) {
+                if ((PPC_RLWNM(*flags, shift, 31, 31) != 0)) {
                     cursor->unk_68 = fn_1_548AC(0x30);
                     if (cursor->unk_68 != 0) {
                         lbl_8006DD14(lbl_801A66CC + offset + 0xe0, cursor->unk_68);
@@ -819,6 +822,7 @@ void fn_1_55A84(FontCallback callback, FontInput *value, void *arg2, void *arg3)
 /* fzgx:end fn_1_55A84 */
 
 /* fzgx:begin fn_1_55C48 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "rel/main_rel/font.h"
 
@@ -863,7 +867,7 @@ void fn_1_55C48(Fn1_55C48Object *value) {
                 lab_t0 = i;
                 lab_t0_ = lab_t0;
                 fn_800749B0(lab_t0_, entry->unk_68);
-            } else if ((__rlwnm(state->unk_0, ((u32)(i + 1) % 32), 31, 31) != 0)) {
+            } else if ((PPC_RLWNM(state->unk_0, ((u32)(i + 1) % 32), 31, 31) != 0)) {
                 lab_t0__2 = i;
                 fn_800749B0(lab_t0__2, 0);
             }
@@ -884,7 +888,7 @@ void fn_1_55C48(Fn1_55C48Object *value) {
         table = (u32 *)&lbl_801A66CC;
         entry_2 = value;
         for (j = 0, offset = 0; j < 4; j++, offset += 0x30, entry_2 = (Fn1_55C48Object *)((u8 *)entry_2 + 4)) {
-            if ((__rlwnm(state->unk_0, ((u32)(j + 1) % 32), 31, 31) != 0)) {
+            if ((PPC_RLWNM(state->unk_0, ((u32)(j + 1) % 32), 31, 31) != 0)) {
                 lab_t0__2 = j;
                 fn_800749B0(lab_t0__2, (((0xe0) + ((u8 *)*table)) + offset));
             } else if ((entry_2->unk_68) != 0) {
@@ -897,6 +901,7 @@ void fn_1_55C48(Fn1_55C48Object *value) {
 /* fzgx:end fn_1_55C48 */
 
 /* fzgx:begin fn_1_55D6C noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "rel/main_rel/font.h"
 
@@ -944,7 +949,7 @@ void fn_1_55D6C(Fn1_55D6CObject *value) {
                 lab_t0 = i;
                 lab_t0_ = lab_t0;
                 fn_800749B0(lab_t0_, entry->unk_68);
-            } else if ((__rlwnm(state->unk_0, ((u32)(i + 1) % 32), 31, 31) != 0)) {
+            } else if ((PPC_RLWNM(state->unk_0, ((u32)(i + 1) % 32), 31, 31) != 0)) {
                 lab_t0__2 = i;
                 fn_800749B0(lab_t0__2, 0);
             }
@@ -965,7 +970,7 @@ void fn_1_55D6C(Fn1_55D6CObject *value) {
         table = (u32 *)&lbl_801A66CC;
         entry_2 = value;
         for (j = 0, offset = 0; j < 4; j++, offset += 0x30, entry_2 = (Fn1_55D6CObject *)((u8 *)entry_2 + 4)) {
-            if ((__rlwnm(state->unk_0, ((u32)(j + 1) % 32), 31, 31) != 0)) {
+            if ((PPC_RLWNM(state->unk_0, ((u32)(j + 1) % 32), 31, 31) != 0)) {
                 lab_t0__2 = j;
                 fn_800749B0(lab_t0__2, (((0xe0) + ((u8 *)*table)) + offset));
             } else if ((entry_2->unk_68) != 0) {
@@ -1016,7 +1021,7 @@ void fn_1_55EA0(Fn1_55EA0Object *value) {
                 lab_t0 = i;
                 lab_t0_ = lab_t0;
                 fn_800749B0(lab_t0_, entry->unk_68);
-            } else if ((__rlwnm(state->unk_0, ((u32)(i + 1) % 32), 31, 31) != 0)) {
+            } else if ((PPC_RLWNM(state->unk_0, ((u32)(i + 1) % 32), 31, 31) != 0)) {
                 lab_t0__2 = i;
                 fn_800749B0(lab_t0__2, 0);
             }
@@ -1037,7 +1042,7 @@ void fn_1_55EA0(Fn1_55EA0Object *value) {
         table = (u32 *)&lbl_801A66CC;
         entry_2 = value;
         for (j = 0, offset = 0; j < 4; j++, offset += 0x30, entry_2 = (Fn1_55EA0Object *)((u8 *)entry_2 + 4)) {
-            if ((__rlwnm(state->unk_0, ((u32)(j + 1) % 32), 31, 31) != 0)) {
+            if ((PPC_RLWNM(state->unk_0, ((u32)(j + 1) % 32), 31, 31) != 0)) {
                 lab_t0__2 = j;
                 fn_800749B0(lab_t0__2, (((0xe0) + ((u8 *)*table)) + offset));
             } else if ((entry_2->unk_68) != 0) {

@@ -254,7 +254,7 @@ void fn_3_17100(void) {
 /* fzgx:begin fn_3_177AC */
 void fn_3_177AC(Color color) {
     lbl_3_bss_A2410.cur = color;
-    if (__rlwnm(lbl_3_bss_A2410.unk_8, 3, 31, 31)) {
+    if (PPC_RLWNM(lbl_3_bss_A2410.unk_8, 3, 31, 31)) {
         Color prev = {0, 0, 0, 255};
         prev.r = lbl_3_bss_A2410.unk_10;
         prev.g = lbl_3_bss_A2410.unk_12;
@@ -339,7 +339,7 @@ void fn_3_17854(void) {
     pkt.x = 564.0f;
     pkt.y = 91.0f;
     pkt.z = 40.0f;
-    if (__rlwnm(EDITOR.unk_8, 2, 31, 31) && !__rlwnm(EDITOR.unk_8, 3, 31, 31)) {
+    if (PPC_RLWNM(EDITOR.unk_8, 2, 31, 31) && !PPC_RLWNM(EDITOR.unk_8, 3, 31, 31)) {
         pkt.color[0] = EDITOR.prev.r * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].r;
         pkt.color[1] = EDITOR.prev.g * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].g;
         pkt.color[2] = EDITOR.prev.b * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].b;

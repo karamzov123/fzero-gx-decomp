@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 
 typedef struct MovieState {
     u8 pad0[0x40];
@@ -186,7 +187,7 @@ void fn_12_3428C(struct fn_12_3428C_Arg0 *arg0) {
 u32 fn_12_342B8(void) {
     u32 t0;
     t0 = fn_80056C20();
-    return ((u32)__cntlzw((3 - t0)) >> 5);
+    return ((u32)PPC_CNTLZW((3 - t0)) >> 5);
 }
 /* fzgx:end fn_12_342B8 */
 

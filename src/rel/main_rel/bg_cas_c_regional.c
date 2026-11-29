@@ -588,6 +588,7 @@ void fn_1_FD27C(fn_1_FD27C_Fn1FD27CArg0 *arg0, fn_1_FD27C_Fn1FD27CArg1 *arg1) {
 /* fzgx:end fn_1_FD27C */
 
 /* fzgx:begin fn_1_FD324 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_cas.h"
@@ -655,7 +656,7 @@ int fn_1_FD324(void *arg0) {
 	if (p == 0) {
 		return 0;
 	}
-	if ((__rlwnm(p->a, 6, 31, 31) != 0 && p->b == 0)) {
+	if ((PPC_RLWNM(p->a, 6, 31, 31) != 0 && p->b == 0)) {
 		return 0;
 	}
 	if (p->c == 0) {
@@ -1166,6 +1167,7 @@ int fn_1_FD844(FD844_Src *src, FD844_Ctx *ctx) {
 /* fzgx:end fn_1_FD844 */
 
 /* fzgx:begin fn_1_FDB40 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_cas.h"
@@ -1241,7 +1243,7 @@ s32 fn_1_FDB40(void **arg0) {
     if (*(s16 *)(p + 954) == 5) {
         return 0;
     }
-    if (__rlwnm(*(u32 *)(p + 912), 6, 31, 31) && *(u32 *)(p + 928) == 0) {
+    if (PPC_RLWNM(*(u32 *)(p + 912), 6, 31, 31) && *(u32 *)(p + 928) == 0) {
         return 0;
     }
     if ((*(u32 *)(p + 912) & 0x200000) != 0) {

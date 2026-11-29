@@ -1587,7 +1587,7 @@ void fn_15_2458(s16 id, s16 slot, s16 index, u32 kind) {
     u32 color;
     WinRob *rob;
 
-    switch ((31 - __cntlzw(lbl_15_bss_2C->racers[index].color)) & 3) {
+    switch ((31 - PPC_CNTLZW(lbl_15_bss_2C->racers[index].color)) & 3) {
     case 0:
         color = 0x80000000;
         break;
@@ -1665,7 +1665,7 @@ void fn_15_2620(WinRob *rob) {
     } else {
         rob->flags |= 0x20000000;
     }
-    switch ((31 - __cntlzw(lbl_15_bss_2C->racers[rob->unk_4C4].color)) & 3) {
+    switch ((31 - PPC_CNTLZW(lbl_15_bss_2C->racers[rob->unk_4C4].color)) & 3) {
     case 0:
         color = 0;
         break;
@@ -2188,7 +2188,7 @@ void fn_15_3B24(void) {
         src = &racers[slot];
         entry->id = src->id;
         entry->color = src->color;
-        switch ((31 - __cntlzw(entry->color)) & 3) {
+        switch ((31 - PPC_CNTLZW(entry->color)) & 3) {
         case 0:
             entry->color = 0x10;
             break;

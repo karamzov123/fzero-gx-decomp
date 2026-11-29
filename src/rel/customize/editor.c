@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/editor.h"
 #include "font.h"
@@ -516,7 +517,7 @@ void fn_3_15F44(void) {
     PF(16) = PF(20) = 4.0f * v36;
     loc_C.a[12] = 10;
     loc_C.named.callback = (void (*)(void))fn_1_52690;
-    if (!__rlwnm(p_flags->unk_C, 3, 31, 31)) {
+    if (!PPC_RLWNM(p_flags->unk_C, 3, 31, 31)) {
         if (((u8 *)&loc_8)[0] >= 8 || ((u8 *)&loc_8)[1] >= 8 || ((u8 *)&loc_8)[2] >= 8)
             PB(0x38) = PB(0x39) = PB(0x3A) = 255 - v56;
         if (((u8 *)&loc_8)[0] < 248 || ((u8 *)&loc_8)[1] < 248 || ((u8 *)&loc_8)[2] < 248)
@@ -537,7 +538,7 @@ void fn_3_15F44(void) {
     PF(16) = 1.0f;
     PF(20) = 1.0714285373687744f;
     loc_C.a[12] = 5;
-    if (!__rlwnm(p_flags->unk_C, 3, 31, 31)) {
+    if (!PPC_RLWNM(p_flags->unk_C, 3, 31, 31)) {
         PB(0x38) = PB(0x39) = PB(0x3A) = 255 - (u8)v56 * 2;
         PB(0x3C) = PB(0x3D) = PB(0x3E) = ((u8)v56 * 2);
     } else {

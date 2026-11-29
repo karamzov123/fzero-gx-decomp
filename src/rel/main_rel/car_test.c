@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "game/pad.h"
 #include "game/main_rel/car_types.h"
 
@@ -306,7 +307,7 @@ void fn_1_7C2A0(Car *car) {
             u8 *c = lbl_1_bss_6D7E8->lights->color;
             fn_80074D68(c[0] / 255.0f, c[1] / 255.0f, c[2] / 255.0f);
         }
-        fn_80074D78((u32)__cntlzw(lbl_1_bss_6D7E8->flags & 0x80000000) >> 5);
+        fn_80074D78((u32)PPC_CNTLZW(lbl_1_bss_6D7E8->flags & 0x80000000) >> 5);
         lbl_8006DAEC();
         lbl_8006D7DC(&car->body->pos);
         lbl_8006DB74(car->body->mtx);

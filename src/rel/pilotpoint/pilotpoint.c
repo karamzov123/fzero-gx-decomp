@@ -3676,7 +3676,7 @@ static inline u8 fn_14_8600_AddGroup(s16 index, u16 type, s32 kind) {
 
     p = &lbl_14_bss_92FC[index];
     for (i = 0; mask != 0 && i < 12; i++) {
-        bit = 31 - __cntlzw(mask);
+        bit = 31 - PPC_CNTLZW(mask);
         if (bit < 12) {
             p->kind = type;
             p->id = fn_1_14F270(bit, kind, 0x80000000);

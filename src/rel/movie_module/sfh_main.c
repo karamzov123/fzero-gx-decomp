@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 
 struct fn_12_330E0_lbl_12_bss_1B75C {
     u8 pad_0[0x4];
@@ -80,7 +81,7 @@ s32 fn_12_32EAC(struct fn_12_32EAC_Arg0 *arg0, struct fn_12_32EAC_Arg1 *arg1) {
     u32 v3;
     arg1->unk_0 = 0;
     v0 = arg0->unk_4 + 32;
-    if ((s32)((u32)__cntlzw(arg0->unk_0) >> 5) == 1) return 0;
+    if ((s32)((u32)PPC_CNTLZW(arg0->unk_0) >> 5) == 1) return 0;
     if (arg0->unk_8 < 2048) {
         arg0->unk_0 = -1;
         return 0;

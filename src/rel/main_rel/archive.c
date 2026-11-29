@@ -1907,7 +1907,7 @@ s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, fn_1_12BB18_Data *d
             continue;
         }
         if (st->state == 0) {
-            if (__rlwnm(data->mask, (i + 1) & 31, 31, 31) &&
+            if (PPC_RLWNM(data->mask, (i + 1) & 31, 31, 31) &&
                 FN_1_12BB18_BIT(FN_1_12BB18_INPUT[i].held, 9) &&
                 (!(lbl_1_bss_8B3A0.unk_94 & 0x40000000) || (lbl_1_bss_8B3A0.unk_94 & 0x4000))) {
                 if (lbl_1_bss_960 == 1) {

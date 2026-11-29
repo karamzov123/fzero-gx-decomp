@@ -707,7 +707,6 @@ struct fn_4_9B20_lbl_4_bss_0 {
 
 
 extern void ADXT_Stop(u32);
-extern int __cntlzw(unsigned int value);
 extern void fn_1_1280(u32);
 extern void fn_1_133DBC(void);
 extern void fn_1_134AD4(void);
@@ -2965,7 +2964,7 @@ void fn_4_40C4(u32 arg0, char *arg1) {
 
         y = 280 + (i * 2 - 3) * 24;
         fn_1_496FC(320.0f, y);
-        if (__rlwnm(lbl_4_bss_BA, (32 - i) & 31, 31, 31)) {
+        if (PPC_RLWNM(lbl_4_bss_BA, (32 - i) & 31, 31, 31)) {
             text = lbl_4_data_8E0[lbl_801A66B4];
         } else {
             text = lbl_4_data_900[lbl_801A66B4];
@@ -2993,7 +2992,7 @@ void fn_4_40C4(u32 arg0, char *arg1) {
     }
     if (lbl_4_bss_BB == 1) {
         option_draw_cursor_dim(320.0f, (arg0 * 2 - 3) * 24 + 280, 0.15f, max, 0.0f, 1.0f);
-        if (__rlwnm(lbl_4_bss_BA, (32 - arg0) & 31, 31, 31)) {
+        if (PPC_RLWNM(lbl_4_bss_BA, (32 - arg0) & 31, 31, 31)) {
             scale = 2.0f;
         } else {
             scale = 3.0f;
@@ -3108,7 +3107,7 @@ void fn_4_4834(void) {
             fn_1_A2D84(0xA9010000);
         } else if (((lbl_1_bss_9F8[0].rep & 1) != 0) || ((lbl_1_bss_9F8[0].unk_12 & 1) != 0)) {
             fn_1_A2D84(0xA9010000);
-            flag = !__rlwnm(lbl_4_bss_BA, (32 - lbl_4_bss_BD) & 31, 31, 31);
+            flag = !PPC_RLWNM(lbl_4_bss_BA, (32 - lbl_4_bss_BD) & 31, 31, 31);
             lbl_4_bss_BA = (lbl_4_bss_BA |
                 (0x80000000u >> (31 - lbl_4_bss_BD)));
         }
@@ -3380,7 +3379,7 @@ s32 fn_4_4B74(u32 arg0, u32 arg1) {
         break;
     }
 
-    return 31 - __cntlzw(v);
+    return 31 - PPC_CNTLZW(v);
 }
 /* fzgx:end fn_4_4B74 */
 
@@ -3528,7 +3527,7 @@ void fn_4_4DF8(void) {
     for (i = 0; i < 11; i++) {
         if (i < 9) {
             v = fn_4_4DF8_get(kind, i);
-            bit = 31 - __cntlzw(v);
+            bit = 31 - PPC_CNTLZW(v);
             if (i < 4) {
                 if (kind == 1) {
                     name = lbl_4_data_1AF8[bit][lbl_801A66B4];
@@ -3631,7 +3630,7 @@ void fn_4_4DF8(void) {
     }
 
     v = fn_4_4DF8_get(kind, lbl_4_bss_11A);
-    bit = 31 - __cntlzw(v);
+    bit = 31 - PPC_CNTLZW(v);
     n = 31 - bit;
     p = lbl_1_rodata_26F8;
     switch (kind) {
@@ -4130,7 +4129,7 @@ static inline u32 opt_cfg_get_bit(PadCfg *cfg, s32 type, u8 item) {
     case 7: v = cfg[idx].stick[3]; break;
     case 8: v = cfg[idx].stick[4]; break;
     }
-    return 31 - __cntlzw(v);
+    return 31 - PPC_CNTLZW(v);
 }
 
 static inline void opt_cfg_set_bit(PadCfg *cfg, s32 type, u8 item, u32 bit) {
@@ -4287,11 +4286,11 @@ void fn_4_6720(void) {
             if (lbl_4_bss_11A < 4) {
                 do {
                     bit = bit == 0 ? 15 : bit - 1;
-                } while (!(__rlwnm(lbl_4_data_1520[idx], (32 - bit) & 31, 31, 31)));
+                } while (!(PPC_RLWNM(lbl_4_data_1520[idx], (32 - bit) & 31, 31, 31)));
             } else {
                 do {
                     bit = bit == 0 ? 31 : bit - 1;
-                } while (!(__rlwnm(lbl_4_data_1528[idx], (32 - bit) & 31, 31, 31)));
+                } while (!(PPC_RLWNM(lbl_4_data_1528[idx], (32 - bit) & 31, 31, 31)));
             }
             opt_cfg_set_bit(lbl_4_bss_C4, type, lbl_4_bss_11A, bit);
         } else if (PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_118].rep, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_4_bss_118].unk_12, 1)) {
@@ -4304,7 +4303,7 @@ void fn_4_6720(void) {
                     } else {
                         bit++;
                     }
-                } while (!(__rlwnm(lbl_4_data_1520[idx], (32 - bit) & 31, 31, 31)));
+                } while (!(PPC_RLWNM(lbl_4_data_1520[idx], (32 - bit) & 31, 31, 31)));
             } else {
                 do {
                     if (bit == 31) {
@@ -4312,7 +4311,7 @@ void fn_4_6720(void) {
                     } else {
                         bit++;
                     }
-                } while (!(__rlwnm(lbl_4_data_1528[idx], (32 - bit) & 31, 31, 31)));
+                } while (!(PPC_RLWNM(lbl_4_data_1528[idx], (32 - bit) & 31, 31, 31)));
             }
             opt_cfg_set_bit(lbl_4_bss_C4, type, lbl_4_bss_11A, bit);
         }

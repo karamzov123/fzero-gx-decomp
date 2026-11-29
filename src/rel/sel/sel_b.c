@@ -4667,7 +4667,7 @@ void fn_10_E45C(void) {
         found = 0;
         for (i = 0; i < 4; i++) {
             if ((s8)lbl_1_bss_9C8[i * 12 + 10] != -1 &&
-                __rlwnm(((fn_10_E45C_SelState *)&lbl_1_bss_8B3A0)->bits, (i + 1) & 31, 31, 31) &&
+                PPC_RLWNM(((fn_10_E45C_SelState *)&lbl_1_bss_8B3A0)->bits, (i + 1) & 31, 31, 31) &&
                 (((fn_10_18A50_Pad *)&lbl_1_bss_9F8)[i].unk_0 >> 8) & 1) {
                 found = 1;
                 break;
@@ -8130,7 +8130,7 @@ void fn_10_18A50(const struct fn_10_18A50_Arg0 *arg0, s32 y) {
         v10 = arg0->unk_E0[arg0->unk_9E];
         for (v6 = 0; v6 < 4; v6++) {
             if ((s8)lbl_1_bss_9C8[v6 * 12 + 10] != -1 &&
-                (__rlwnm(*(u32 *)((((u8 *)&lbl_1_bss_8B3A0)) + 0x98), (v6 + 1) & 31, 31, 31))) {
+                (PPC_RLWNM(*(u32 *)((((u8 *)&lbl_1_bss_8B3A0)) + 0x98), (v6 + 1) & 31, 31, 31))) {
                 if (PAD_BIT(fn_10_18A50_pads[v6].unk_10, 1) || PAD_BIT(fn_10_18A50_pads[v6].unk_12, 1) ||
                     PAD_BIT(fn_10_18A50_pads[v6].unk_10, 0) || PAD_BIT(fn_10_18A50_pads[v6].unk_12, 0)) {
                     v10 = arg0->unk_E0[v6];

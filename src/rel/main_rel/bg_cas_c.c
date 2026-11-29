@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
 #include "dolphin/hw_regs.h"
@@ -1171,7 +1172,7 @@ int fn_1_FD324(void *arg0) {
 	if (p == 0) {
 		return 0;
 	}
-	if ((__rlwnm(p->a, 6, 31, 31) != 0 && p->b == 0)) {
+	if ((PPC_RLWNM(p->a, 6, 31, 31) != 0 && p->b == 0)) {
 		return 0;
 	}
 	if (p->c == 0) {
@@ -1622,7 +1623,7 @@ s32 fn_1_FDB40(void **arg0) {
     if (*(s16 *)(p + 954) == 5) {
         return 0;
     }
-    if (__rlwnm(*(u32 *)(p + 912), 6, 31, 31) && *(u32 *)(p + 928) == 0) {
+    if (PPC_RLWNM(*(u32 *)(p + 912), 6, 31, 31) && *(u32 *)(p + 928) == 0) {
         return 0;
     }
     if ((*(u32 *)(p + 912) & 0x200000) != 0) {

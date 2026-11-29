@@ -1,5 +1,6 @@
 /* Previously matched Japan/PAL units of emb_paste_editor.c, retained until that TU matches those releases as one unit. */
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/emb_paste_editor.h"
 
@@ -65,7 +66,7 @@ void fn_3_12910(void) {
 
     t = (struct fn_3_12910_tbl_ent *)lbl_3_data_3234;
     p = (struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8);
-    idx = __cntlzw(p->unk_C);
+    idx = PPC_CNTLZW(p->unk_C);
     ((void (*)(void))(*(u32 *)(lbl_3_data_3234 + idx * 12 + 8)))();
 
     f = p->unk_C;
@@ -188,6 +189,7 @@ void fn_3_12E4C(Customize *self, u8 index, Vec3 *first, Vec3 *second) {
 /* fzgx:end fn_3_12E4C */
 
 /* fzgx:begin fn_3_12FD4 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/emb_memcard.h"
@@ -230,7 +232,7 @@ void fn_3_12FD4(u32 arg0, u32 arg1, u32 arg2, struct fn_3_12FD4_Arg3 *arg3, stru
     u32 v2;
     u32 v3;
     u32 v4;
-    if (__rlwnm(arg0, 6, 31, 31)) {
+    if (PPC_RLWNM(arg0, 6, 31, 31)) {
         v1 = ((arg2 & 0xFF) << 5);
         arg3->unk_0 = *(f32 *)((u8 *)&lbl_3_data_246C + v1);
         arg4->unk_0 = *(f32 *)((u32)&lbl_3_data_246C + v1 + 4);

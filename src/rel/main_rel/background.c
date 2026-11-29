@@ -3678,6 +3678,7 @@ void fn_1_9AF80(fn_1_9AF80_Obj *obj, s32 count, s32 reset) {
 /* fzgx:end fn_1_9AF80 */
 
 /* fzgx:begin fn_1_9BBE4 noprologue */
+#include "ppc_intrinsics.h"
 #include "mathutil_lc.h"
 #include "types.h"
 #include "psvec.h"
@@ -4932,7 +4933,7 @@ void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3) {
         light_active = 0;
         if ((*(u32 *)v13 & 0xE000000) != 0) {
             for (v18 = 0, light = light_table; v18 < 3; v18++, light++) {
-                if (*light != 0 && ((__rlwnm(*(u32 *)v13, (32 - (v18 + 25)) & 31, 31, 31))) != 0) {
+                if (*light != 0 && ((PPC_RLWNM(*(u32 *)v13, (32 - (v18 + 25)) & 31, 31, 31))) != 0) {
                     fn_1_5638C(*light);
                     light_active = 1;
                 }

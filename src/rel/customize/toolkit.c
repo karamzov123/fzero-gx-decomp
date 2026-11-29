@@ -574,6 +574,7 @@ void fn_3_18614(void) {
 /* fzgx:end fn_3_18614 */
 
 /* fzgx:begin fn_3_18960 noprologue */
+#include "ppc_intrinsics.h"
 typedef signed char s8;
 typedef signed short s16;
 typedef signed long s32;
@@ -952,7 +953,7 @@ else p.alpha = (s16)arg0 / 30.0f;
 }
 fn_1_49410(); fn_1_495B0(0x80000000); fn_1_495C8(1);
 fn_1_496FC(320.0f,372.0f);
-if (fn_3_19C94() == 16 || fn_3_19C94() == 15 || fn_3_19C94() == 11 || (__rlwnm(*(u32 *)fn_3_14074(), 7, 31, 31)))
+if (fn_3_19C94() == 16 || fn_3_19C94() == 15 || fn_3_19C94() == 11 || (PPC_RLWNM(*(u32 *)fn_3_14074(), 7, 31, 31)))
 fn_1_4954C(30.0f);
 else fn_1_4954C(0.1f);
 if (lbl_801A66B4 != 5) {
@@ -1037,7 +1038,7 @@ p.scale_y = p.scale_x = 1.0f + pulse; p.alpha = 1.0f - pulse;
 p.image = 0x8901; p.x = 320.0f; p.y = 399.0f; p.z = 20.0f; (*(s16 *)((u8 *)&p + 0x28)) = 16384; p.flags = 10; fn_1_4F734(&p) ;
 if (lbl_3_bss_A2438.unk_1A < 10) lbl_3_bss_A2438.unk_1A++;
 }
-if ((__rlwnm(lbl_3_bss_A2438.unk_8, 32 - (30), 31, 31))) {
+if ((PPC_RLWNM(lbl_3_bss_A2438.unk_8, 32 - (30), 31, 31))) {
 p = lbl_1_rodata_26F8 ;
 p.image = 12; p.x = 320.0f; p.y = 248.0f; p.z = 18.0f; p.alpha = 1.0f; p.flags = 10;
 fn_1_50A90(&p,7,7,360,68);
@@ -1702,7 +1703,7 @@ void fn_3_1A648(void) {
 
     if ((entries[lbl_3_bss_A2438.unk_0].unk_0 & 1) != 0 ||
         (*(u16 *)((u8 *)&(*(struct fn_3_1A648_lbl_1_bss_9F8 *)&(*((struct fn_3_1A1D8_lbl_1_bss_9F8 *)&lbl_1_bss_9F8))) + lbl_3_bss_A2438.unk_0 * 0x14 + 0x12) & 1) != 0) {
-        if (__rlwnm(lbl_3_bss_A2438.unk_8, 2, 31, 31)) {
+        if (PPC_RLWNM(lbl_3_bss_A2438.unk_8, 2, 31, 31)) {
             if (lbl_3_bss_A2438.unk_10 == 0) {
                 fn_1_A2D84(0xA9010000);
             }
@@ -1715,7 +1716,7 @@ void fn_3_1A648(void) {
 
     if (((entries[lbl_3_bss_A2438.unk_0].unk_0 >> 1) & 1) != 0 ||
         ((*(u16 *)((u8 *)&(*(struct fn_3_1A648_lbl_1_bss_9F8 *)&(*((struct fn_3_1A1D8_lbl_1_bss_9F8 *)&lbl_1_bss_9F8))) + lbl_3_bss_A2438.unk_0 * 0x14 + 0x12) >> 1) & 1) != 0) {
-        if (__rlwnm(lbl_3_bss_A2438.unk_8, 2, 31, 31)) {
+        if (PPC_RLWNM(lbl_3_bss_A2438.unk_8, 2, 31, 31)) {
             if (lbl_3_bss_A2438.unk_10 != 0) {
                 fn_1_A2D84(0xA9010000);
             }
@@ -1731,7 +1732,7 @@ void fn_3_1A648(void) {
 
     if (((entries[lbl_3_bss_A2438.unk_0].unk_0 >> 3) & 1) != 0 ||
         ((*(u16 *)((u8 *)&(*(struct fn_3_1A648_lbl_1_bss_9F8 *)&(*((struct fn_3_1A1D8_lbl_1_bss_9F8 *)&lbl_1_bss_9F8))) + lbl_3_bss_A2438.unk_0 * 0x14 + 0x12) >> 3) & 1) != 0) {
-        if (!__rlwnm(lbl_3_bss_A2438.unk_8, 2, 31, 31)) {
+        if (!PPC_RLWNM(lbl_3_bss_A2438.unk_8, 2, 31, 31)) {
             if (lbl_3_bss_A2438.unk_15 != 0) {
                 fn_1_A2D84(0xA9150600);
                 lbl_3_bss_A2438.unk_15--;
@@ -1746,7 +1747,7 @@ void fn_3_1A648(void) {
 
     if (((entries[lbl_3_bss_A2438.unk_0].unk_0 >> 2) & 1) != 0 ||
         ((*(u16 *)((u8 *)&(*(struct fn_3_1A648_lbl_1_bss_9F8 *)&(*((struct fn_3_1A1D8_lbl_1_bss_9F8 *)&lbl_1_bss_9F8))) + lbl_3_bss_A2438.unk_0 * 0x14 + 0x12) >> 2) & 1) != 0) {
-        if (!__rlwnm(lbl_3_bss_A2438.unk_8, 2, 31, 31)) {
+        if (!PPC_RLWNM(lbl_3_bss_A2438.unk_8, 2, 31, 31)) {
             t3 = ((u8)fn_3_14064());
             if (lbl_3_bss_A2438.unk_12 + 20 < (s32)(t3 & 0xFF)) {
                 if (lbl_3_bss_A2438.unk_15 < 3) {
@@ -1780,7 +1781,7 @@ void fn_3_1A648(void) {
         t4 = fn_3_1401C();
         t5 = fn_3_1402C(((((lbl_3_bss_A2438.unk_12) + lbl_3_bss_A2438.unk_14) +
                               (lbl_3_bss_A2438.unk_15 * 5))));
-        if (!__rlwnm(lbl_3_bss_A2438.unk_8, 2, 31, 31)) {
+        if (!PPC_RLWNM(lbl_3_bss_A2438.unk_8, 2, 31, 31)) {
             lbl_3_bss_A2438.unk_8 = lbl_3_bss_A2438.unk_8 | 0x40000000;
         } else if (lbl_3_bss_A2438.unk_10 != 0) {
             if (t5 != 0) {
@@ -1801,7 +1802,7 @@ void fn_3_1A648(void) {
     }
 
     if (((entries_2[lbl_3_bss_A2438.unk_0].unk_0 >> 9) & 1) != 0) {
-        if (__rlwnm(lbl_3_bss_A2438.unk_8, 2, 31, 31)) {
+        if (PPC_RLWNM(lbl_3_bss_A2438.unk_8, 2, 31, 31)) {
             lbl_3_bss_A2438.unk_8 = lbl_3_bss_A2438.unk_8 & ~0x40000000;
             lbl_3_bss_A2438.unk_10 = 0;
         } else {

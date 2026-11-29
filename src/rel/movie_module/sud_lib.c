@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 extern char lbl_12_rodata_3C[2];
 extern char lbl_12_rodata_40[9];
 extern s32 memcmp(u32, const char *, s32);
@@ -72,7 +73,7 @@ u32 fn_12_5EC(u32 arg0, u32 arg1) {
     v0 += 18;
     t0 = ((u32)strncmp( (const char *)(u32)(v0), (const char *)&lbl_12_rodata_34, 1));
     v0 = t0;
-    v0 = ((u32)__cntlzw(v0) >> 5);
+    v0 = ((u32)PPC_CNTLZW(v0) >> 5);
     }
     return v0;
 }
