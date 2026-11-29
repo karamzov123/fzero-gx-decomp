@@ -1,4 +1,4 @@
-#include "types.h"
+#include "dol/gcci.h"
 
 extern u8 lbl_80091198__fzgx_offset_0[];
 static const u32 fzgx_pool_rodata_lbl_80091198[15] = {  /* fzgx-allow: A1 retail data bytes and bindings */
@@ -17,7 +17,6 @@ static const u32 fzgx_pool_rodata_lbl_80091198_44[1] = {  /* fzgx-allow: A1 reta
 
 extern void fn_8005466C(void (*)(u32, u32), u32);
 extern u8 *fn_8005A5A8(void);
-extern u32 fn_80056584(void);
 extern void fn_80055304(u32 *, void *, u32);
 extern void fn_800551D0(u32 *);
 extern void fn_800565F0(u32, u32, u32, u32);

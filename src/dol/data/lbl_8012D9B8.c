@@ -3,6 +3,7 @@
 #include "dol/mpeg_audio.h"
 #include "dol/data/lbl_80130BC0.h"
 #include "dol/data/lbl_80132260.h"
+#include "dol/gcci.h"
 #include "dol/data/lbl_801322D0.h"
 #include "dol/data/lbl_80132300.h"
 #include "dol/data/lbl_801324F0.h"
@@ -4316,21 +4317,8 @@ __declspec(section ".data") u8 lbl_801319E0[] __attribute__((aligned(8))) = {
 #pragma explicit_zero_data reset
 
 
-extern void fn_800555C4(void);
-extern void fn_80055624(void);
-extern void fn_80055708(void);
-extern void fn_80055768(void);
-extern void fn_800557CC(void);
-extern void fn_8005596C(void);
-extern void fn_80055D94(void);
-extern void fn_80055DF4(void);
-extern void fn_80055EC0(void);
-extern void fn_80056084(void);
-extern void fn_80056294(void);
-extern void fn_800563F8(void);
-extern void fn_8005640C(void);
 #pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_80132260 lbl_80132260 __attribute__((aligned(8))) = {
+__declspec(section ".data") CvFsInterface lbl_80132260 __attribute__((aligned(8))) = {
     fn_8005640C,
     fn_800563F8,
     fn_80056294,

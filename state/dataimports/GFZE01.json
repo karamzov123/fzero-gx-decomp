@@ -30606,14 +30606,14 @@
     "align": 32,
     "declarations": [
       {
-        "declaration": "u32 lbl_80132260[]",
-        "path": "src/dol/fn_80056584.c"
+        "declaration": "CvFsInterface lbl_80132260",
+        "path": "include/dol/data/lbl_80132260.h"
       }
     ],
-    "definition": "Data_lbl_80132260 lbl_80132260",
+    "definition": "CvFsInterface lbl_80132260",
     "header": {
       "path": "dol/data/lbl_80132260.h",
-      "text": "#ifndef DATA_LBL_80132260_H\n#define DATA_LBL_80132260_H\n\n#include \"types.h\"\n\ntypedef struct {\n    void (*at_0)(void);\n    void (*at_4)(void);\n    void (*at_8)(void);\n    u32 at_C;\n    void (*at_10)(void);\n    void (*at_14)(void);\n    void (*at_18)(void);\n    void (*at_1C)(void);\n    void (*at_20)(void);\n    u32 at_24;\n    void (*at_28)(void);\n    void (*at_2C)(void);\n    void (*at_30)(void);\n    void (*at_34)(void);\n    void (*at_38)(void);\n    u32 at_3C;\n    u32 at_40;\n    u32 at_44;\n    u32 at_48;\n    u32 at_4C;\n    u32 at_50;\n    u32 at_54;\n    u32 at_58;\n    u32 at_5C;\n    u32 at_60;\n    u32 at_64;\n} Data_lbl_80132260;\nextern Data_lbl_80132260 lbl_80132260;\n\n#endif\n"
+      "text": "#ifndef DATA_LBL_80132260_H\n#define DATA_LBL_80132260_H\n\n#include \"dol/cri_cvfs.h\"\n\nextern CvFsInterface lbl_80132260;\n\n#endif\n"
     },
     "method": "relocated-table",
     "module": "main",

@@ -1,4 +1,6 @@
 #include <dolphin/dvd.h>
+#include "dol/data/lbl_80132260.h"
+#include "dol/gcci.h"
 
 #define GCCI_MAX_HANDLES 40
 #define GCCI_DEFAULT_SECTOR_LENGTH 0x800
@@ -44,11 +46,9 @@ typedef struct GcCiDebug {
     long canceling;
 } GcCiDebug;
 
-typedef void (*GcCiErrorCallback)(void *object, const char *message, void *handle);
-
 GcCiDebug lbl_801878B8;
 void *lbl_801878C4;
-GcCiErrorCallback lbl_801878C8;
+CvFsErrorCallback lbl_801878C8;
 GcCiObject lbl_801878CC[GCCI_MAX_HANDLES];
 // Retail startup reads and writes this trailing word without changing its value.
 static volatile u32 sGcCiStartupWord;
@@ -118,7 +118,7 @@ static inline int gcci_is_dvd_finished(const GcCiObject *handle) {
 }
 
 
-extern u32 lbl_80132260[];
+
 static inline int gcci_is_idle(const GcCiObject *handle) {
     int idle = 0;
     if (handle->status == GCCI_STATUS_COMPLETE || handle->status == GCCI_STATUS_IDLE) {
@@ -265,7 +265,8 @@ static inline GcCiObject *gcci_find_unused_handle(void) {
 void fn_800555C0(s32 result, DVDFileInfo *file_info) {
 }
 
-u32 fn_800555C4(const GcCiObject *handle) {
+int fn_800555C4(void *object) {
+    const GcCiObject *handle = object;
     if (handle == NULL) {
         if (lbl_801878C8 != NULL) {
             lbl_801878C8(lbl_801878C4, sGcCiNullHandle, NULL);
@@ -275,7 +276,8 @@ u32 fn_800555C4(const GcCiObject *handle) {
     return handle->transfer_length;
 }
 
-void fn_80055624(GcCiObject *handle, u32 sector_length) {
+void fn_80055624(void *object, int sector_length) {
+    GcCiObject *handle = object;
     s32 old_sector_length;
     u32 sector_position;
     u32 byte_position;
@@ -296,12 +298,13 @@ void fn_80055624(GcCiObject *handle, u32 sector_length) {
             handle->sector_length = sector_length;
             handle->sector_count = (handle->sector_length - 1 + handle->file_size) / handle->sector_length;
             handle->sector_position = (s32)byte_position / handle->sector_length;
-            handle->transfer_length = handle->request_sectors * sector_length;
+            handle->transfer_length = (u32)handle->request_sectors * (u32)sector_length;
         }
     }
 }
 
-u32 fn_80055708(const GcCiObject *handle) {
+int fn_80055708(void *object) {
+    const GcCiObject *handle = object;
     if (handle == NULL) {
         if (lbl_801878C8 != NULL) {
             lbl_801878C8(lbl_801878C4, sGcCiCommandNullHandle, NULL);
@@ -311,7 +314,8 @@ u32 fn_80055708(const GcCiObject *handle) {
     return handle->sector_length;
 }
 
-s32 fn_80055768(const GcCiObject *handle) {
+CvFsStatus fn_80055768(void *object) {
+    const GcCiObject *handle = object;
     if (handle == NULL) {
         if (lbl_801878C8 != NULL) {
             lbl_801878C8(lbl_801878C4, sGcCiNullHandle, NULL);
@@ -430,7 +434,8 @@ int fn_8005596C(void *object, int sectors, void *buffer) {
     return handle->request_sectors;
 }
 
-u32 fn_80055D94(const GcCiObject *handle) {
+int fn_80055D94(void *object) {
+    const GcCiObject *handle = object;
     if (handle == NULL) {
         if (lbl_801878C8 != NULL) {
             lbl_801878C8(lbl_801878C4, sGcCiNullHandle, NULL);
@@ -440,7 +445,8 @@ u32 fn_80055D94(const GcCiObject *handle) {
     return handle->sector_position;
 }
 
-u32 fn_80055DF4(GcCiObject *handle, s32 offset, s32 origin) {
+int fn_80055DF4(void *object, int offset, int origin) {
+    GcCiObject *handle = object;
     s32 value;
     s32 max_value;
 
@@ -523,7 +529,7 @@ void *fn_80056084(const char *filename, void *parameter, int mode) {
     return handle;
 }
 
-u32 fn_80056294(char *arg0, u32 arg1, u32 arg2) {
+int fn_80056294(const char *filename) {
     char buf[260];
     DVDFileInfo info;
     char *p;
@@ -531,14 +537,14 @@ u32 fn_80056294(char *arg0, u32 arg1, u32 arg2) {
     u32 i;
     u32 size;
 
-    if (arg0 == 0) {
+    if (filename == NULL) {
         if (lbl_801878C8 != NULL) {
             lbl_801878C8(lbl_801878C4, sGcCiSizeNullName, NULL);
         }
         return 0;
     }
     strcpy(buf, lbl_80188870);
-    strcat(buf, arg0);
+    strcat(buf, filename);
     n = strlen(buf);
     p = buf;
     for (i = 0; i < n; i++) {
@@ -566,9 +572,9 @@ u32 fn_80056294(char *arg0, u32 arg1, u32 arg2) {
 }
 
 /* --- dol/fn_800563F8.c --- */
-void fn_800563F8(u32 arg0, u32 arg1) {
-    lbl_801878C8 = (GcCiErrorCallback)arg0;
-    lbl_801878C4 = (void *)arg1;
+void fn_800563F8(CvFsErrorCallback callback, void *object) {
+    lbl_801878C8 = callback;
+    lbl_801878C4 = object;
 }
 
 static inline void gcci_update_transfers(void) {
@@ -583,7 +589,7 @@ static inline void gcci_update_transfers(void) {
 
 void fn_8005640C(void) { gcci_update_transfers(); }
 
-void *fn_80056584(void) {
+CvFsInterface *fn_80056584(void) {
     sGcCiStartupWord = sGcCiStartupWord;
     memset(lbl_80188870, 0, sizeof(lbl_80188870));
     lbl_801878C8 = 0;
