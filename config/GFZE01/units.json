@@ -17281,9 +17281,9 @@
     "tu": "rel/main_rel/bg_cas_c.c",
     "pool": {
       "...rodata.0": "lbl_1_rodata_7600",
-      "@12": "lbl_1_rodata_760C",
-      "@18": "lbl_1_rodata_7614",
-      "@20": "lbl_1_rodata_761C"
+      "@34": "lbl_1_rodata_760C",
+      "@40": "lbl_1_rodata_7614",
+      "@42": "lbl_1_rodata_761C"
     }
   },
   {

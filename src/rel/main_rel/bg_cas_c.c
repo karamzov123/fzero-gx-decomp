@@ -508,55 +508,7 @@ fn_80072270(&loc_24);
 }
 /* fzgx:end fn_1_FC760 */
 
-/* fzgx:begin fn_1_FCA10 noprologue */
-#include "mathutil_lc.h"
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/bg_cas.h"
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/bg_cas.h"
-
-/* begin game/main_rel/bg_cas_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_BG_CAS_TYPES_H
-#define GAME_MAIN_REL_BG_CAS_TYPES_H
-
-// Types (and the externs that name them) of bg_cas.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-typedef struct {
-    f32 x, y, z;
-} fn_1_FF6B8_CasVec;
-
-typedef struct {
-    s32 life;        /* 0x00 */
-    fn_1_FF6B8_CasVec pos;      /* 0x04 */
-    fn_1_FF6B8_CasVec prev;     /* 0x10 */
-    fn_1_FF6B8_CasVec vel;      /* 0x1C */
-    s16 rot;         /* 0x28 */
-    s16 rotVel;      /* 0x2A */
-    f32 scale;       /* 0x2C */
-    f32 size;        /* 0x30 */
-} CasParticle;
-
-typedef struct {
-    u8 pad_0[0x4];
-    s32 active;      /* 0x04 */
-    fn_1_FF6B8_CasVec pos;      /* 0x08 */
-    u8 pad_14[0xC];
-    fn_1_FF6B8_CasVec vel;      /* 0x20 */
-    u8 pad_2C[0xC];
-    f32 size;        /* 0x38 */
-    CasParticle particles[20]; /* 0x3C */
-} CasEmitter;
-
-extern void fn_1_FF6B8(CasEmitter *em);
-
-#endif  // GAME_MAIN_REL_BG_CAS_TYPES_H
-
-/* end game/main_rel/bg_cas_types.h */
-
+/* fzgx:begin fn_1_FCA10 */
 struct fn_1_FD3A8_lbl_1_rodata_7600 {
     u8 pad_0[0xC];
     f32 unk_C;
@@ -567,10 +519,6 @@ struct fn_1_FD3A8_lbl_1_rodata_7600 {
     u8 pad_20[0x28];
     u32 unk_48;
     f32 unk_4C;
-};
-
-struct fn_1_FD3A8_lbl_801A6D00 {
-    u32 unk_0;
 };
 
 typedef struct Sig_GXInitTexObj__GXTexObj {
@@ -643,150 +591,6 @@ typedef enum Sig_GXInitTexObjLOD__GXAnisotropy {
     Sig_GXInitTexObjLOD_GX_ANISO_4,
     Sig_GXInitTexObjLOD_GX_MAX_ANISOTROPY,
 } Sig_GXInitTexObjLOD_GXAnisotropy;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} FD844_Vec;
-
-typedef struct {
-    f32 x, y, z;
-} CasVec;
-
-typedef struct {
-    CasVec v;
-    u8 pad_C[0x34];
-} CasMtx;
-
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-} CasObj;
-
-typedef struct {
-    f32 x, y, z;
-} CasSparkVec;
-
-typedef struct {
-    CasSparkVec pos;
-    CasSparkVec base;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    f32 unk_2C;
-    s32 unk_30;
-} CasSpark;
-
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    f32 unk_C;
-    u32 unk_10;
-    CasSpark sparks[20];
-} CasSparkSet;
-extern const f32 lbl_1_rodata_7600;
-extern const f32 lbl_1_rodata_7604;
-extern u32 GXGetTexBufferSize(u16, u16, u32, u8, u8);
-extern void fn_80008BEC(void *dest, int value, u32 size);
-extern void fn_1_FC4E0(void *arg0, int arg1);
-extern void fn_1_FC51C(void);
-extern struct fn_1_FD3A8_lbl_801A6D00 lbl_801A6D00;
-extern void GXInitTexObj(void *, void *, u32, u32, u32, u32, u32, u32);
-extern void GXInitTexObjLOD(void *, u32, u32, f32, f32, f32, u8, u8, u32);
-extern void GXLoadTexMtxImm(void *, u32, u32);
-extern u32 fn_800371F8(u32, void *);
-extern u32 lbl_8006DCA4(void);
-extern void fn_1_57720(u32 value_1, u32 value_2, u32 value_3, u32 value_4);
-extern void fn_80015C1C(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
-extern void fn_8003462C(u32 arg0, u32 arg1, u32 arg2);
-extern void fn_800720B0(int);
-extern void fn_8007245C(u32 value);
-extern void fn_800724C8(void);
-extern void fn_80072558(void);
-extern void fn_80072864(u32 arg0);
-extern void fn_800728A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void fn_80072AB0(s32 arg0, s32 arg1, s32 arg2);
-extern void fn_80072C24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_80072CC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void fn_80072D64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5);
-extern void fn_80072E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5);
-extern void fn_800734A8(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void fn_80073678(u32 arg0);
-extern void fn_80073778(void *obj, s32 index);
-extern void fn_80073898(u32 arg0);
-extern void fn_80073C6C(s32 index);
-extern void fn_800745A4(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5);
-extern void fn_80074660(u32 arg0);
-extern void fn_80074788(u32 arg0);
-extern void fn_800747D0(u32 arg0, u32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5, s32 arg6);
-extern void fn_80074918(u8 arg0, s32 arg1, u8 arg2);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DBAC(void *);
-extern void lbl_8006DD7C(void);
-extern void lbl_8006DFC4(void *);
-extern void fn_1_FC760(void *, void *);
-extern void fn_8006F1F0(FD844_Vec *, FD844_Vec *, FD844_Vec *);
-extern void mathutil_mtxA_rotate_x(s16);
-extern void mathutil_mtxA_rotate_y(s16);
-extern u32 fn_1_584AC(void);
-extern void *memset(void *, int, u32);
-extern s32 fn_1_58C4(void);
-extern CasVec lbl_1_rodata_77F8;
-extern CasVec lbl_1_rodata_7804;
-extern CasMtx *fn_80077B14(CasObj *);
-extern void fn_1_1024F8(void);
-extern void fn_1_102750(void);
-extern void fn_1_102C08(void);
-extern void fn_800736C0(u32, void *);
-extern void fn_800735C8(s32 index, s32 value);
-extern void fn_80073620(s32 index, s32 value);
-extern void lbl_8006D758(void);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006E14C(f32);
-extern void *fn_1_563B8(void *);
-extern void fn_1_566EC(int arg0, int arg1);
-extern void fn_1_7EB8C(void *, f32);
-extern void fn_1_7F20C();
-extern void fn_1_7F230();
-extern void fn_1_7F1E8();
-extern void *fn_1_14DD68(void *);
-extern void *fn_1_14DDF4(void *);
-extern void lbl_8006E0A4(void *);
-extern int fn_1_FCF50(void);
-extern void fn_1_FCA10(void);
-extern f32 lbl_1_rodata_761C[13];
-extern void fn_1_FD3A8();
-extern void fn_1_FE7D8(u8 *, s32);
-extern void fn_1_FF420(CasEmitter *em);
-extern void fn_1_9A508(Obj_1_data_2A7E0 *arg0);
-extern void fn_1_9AD54(void);
-extern void fn_1_9AD88(void);
-extern void fn_1_10069C(Obj_1_data_2A7E0_At3C *);
-extern void fn_1_FF038(Obj_1_data_2A7E0_At3C *);
-extern const f64 lbl_1_rodata_760C;
-extern void OSPanic(const char *file, int line, const char *msg, ...);
-extern void lbl_8006E13C(void *);
-extern void fn_80008BA8(u32 arg0, u32 arg1, u32 arg2);
-extern u8 lbl_1_bss_851E0[36];
-extern void fn_1_FFC60(CasSparkSet *state);
-extern void fn_1_FEC7C(void *object);
-extern f32 lbl_1_rodata_7590[2];
-extern const f32 lbl_1_rodata_7598;
-extern u8 lbl_1_bss_850E0[256];
-extern const f32 lbl_1_rodata_76A8;
-extern u32 fn_1_904(void);
-extern u32 fn_1_914(void);
-extern void fn_1_681C(u32 index, u32 *output);
-extern u32 fn_1_1FB80(void *, u32);
-extern void fn_1_FC60C(void);
-extern void DCFlushRange(void *, u32);
-extern void fn_1_FB9DC(int index);
-extern void fn_1_FBC5C(u8 idx);
 
 typedef f32 Mtx34[3][4];
 
