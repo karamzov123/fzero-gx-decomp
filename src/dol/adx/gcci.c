@@ -73,28 +73,32 @@ char *strcpy(char *dst, const char *src);
 char *strcat(char *dst, const char *src);
 u32 strlen(const char *str);
 
+/* Diagnostic strings in retail order; each array includes its terminator and alignment tail. */
+static const char sGcCiBuild[44] = "\nGCCI Ver.1.09 Build:May  9 2003 17:09:53\n";
+static const char sGcCiNullHandle[24] = "E0092912:handl is null.";
+static const char sGcCiInvalidateNullHandle[24] = "E0040302:handl is null.";
+static const char sGcCiInvalidateSize[28] = "E0040303:invalidate size.";
+static const char sGcCiCommandNullHandle[24] = "E0040301:handl is null.";
+static const char sGcCiCancelFailed[28] = "E0092917:DVDCancel failed.";
+static const char sGcCiCancelTimeout[32] = "E0092918:DVDCancel time out.";
+static const char sGcCiRequestSectors[32] = "E0092913:nsct < 0.(gcCiReqRd)";
+static const char sGcCiRequestBuffer[36] = "E0092914:buf is null.(gcCiReqRd)";
+static const char sGcCiOpenNullName[36] = "E0092908:fname is null.(gcCiOpen)";
+static const char sGcCiOpenMode[36] = "E0092909:rw is illigal.(gcCiOpen)";
+static const char sGcCiOpenHandles[48] = "E0092910:not enough handle resource.(gcCiOpen)";
+static const char sGcCiOpenFailed[36] = "E0092911:DVDOpen fail.(gcCiOpen)";
+static const char sGcCiSizeNullName[44] = "E0092901:fname is null.(gcCiGetFileSize)";
+static const char sGcCiSizeOpenFailed[48] = "E0040201:can't open a file.(gcCiGetFileSize)";
+static const char sGcCiSizeCloseFailed[48] = "E0040202:can't close a file.(gcCiGetFileSize)";
+
 #pragma section code_type ".fzgxpool"
-static const void *fzgx_bss_layout(int x) {
+static void fzgx_bss_layout(void) {
     volatile u8 s; // fzgx-allow: S2 BSS primer ordering
     s = *(u8 *)&lbl_801878B8;
     s = *(u8 *)&lbl_801878C4;
     s = *(u8 *)&lbl_801878C8;
     s = *(u8 *)&lbl_801878CC;
     s = (u8)sGcCiStartupWord;
-    if (x == 0) return "\nGCCI Ver.1.09 Build:May  9 2003 17:09:53\n";
-    if (x == 1) return "E0092912:handl is null.";
-    if (x == 2) return "E0040302:handl is null.";
-    if (x == 3) return "E0040303:invalidate size.";
-    if (x == 4) return "E0040301:handl is null.";
-    if (x == 5) return "E0092917:DVDCancel failed.";
-    if (x == 6) return "E0092918:DVDCancel time out.";
-    if (x == 7) return "E0092913:nsct < 0.(gcCiReqRd)";
-    if (x == 8) return "E0092914:buf is null.(gcCiReqRd)";
-    if (x == 9) return "E0092908:fname is null.(gcCiOpen)";
-    if (x == 10) return "E0092909:rw is illigal.(gcCiOpen)";
-    if (x == 11) return "E0092910:not enough handle resource.(gcCiOpen)";
-    if (x == 12) return "E0092911:DVDOpen fail.(gcCiOpen)";
-    return 0;
 }
 #pragma section code_type ".text"
 
@@ -114,11 +118,6 @@ static inline int gcci_is_dvd_finished(const GcCiObject *handle) {
 }
 
 
-extern const char lbl_80091F7C[];
-extern const char lbl_80091F94[];
-extern const char lbl_80091FAC[];
-extern const u32 lbl_80091FC8[];
-extern const char lbl_80091F50[];
 extern u32 lbl_80132260[];
 static inline int gcci_is_idle(const GcCiObject *handle) {
     int idle = 0;
@@ -197,7 +196,7 @@ static inline void gcci_StopTr(void *object) {
 
     handle = object;
     if (handle == 0) {
-        gcci_call_error("E0092912:handl is null.", 0);
+        gcci_call_error(sGcCiNullHandle, 0);
         return;
     }
     if (handle->status == GCCI_STATUS_COMPLETE || handle->status == GCCI_STATUS_IDLE) {
@@ -209,7 +208,7 @@ static inline void gcci_StopTr(void *object) {
     cancel_result = DVDCancel(&handle->file_info.cb);
     lbl_801878B8.canceling = 0;
     if (cancel_result < 0) {
-        gcci_call_error("E0092917:DVDCancel failed.", handle);
+        gcci_call_error(sGcCiCancelFailed, handle);
         return;
     }
     start = OSTicksToMilliseconds(OSGetTick());
@@ -219,7 +218,7 @@ static inline void gcci_StopTr(void *object) {
         current = OSTicksToMilliseconds(OSGetTick());
         elapsed = (current >= start) ? (current - start) : (0xFFFFFFFF - start + current);
         if (elapsed > GCCI_CANCEL_TIMEOUT_MS) {
-            gcci_call_error("E0092918:DVDCancel time out.", handle);
+            gcci_call_error(sGcCiCancelTimeout, handle);
             break;
         }
     }
@@ -269,7 +268,7 @@ void fn_800555C0(s32 result, DVDFileInfo *file_info) {
 u32 fn_800555C4(const GcCiObject *handle) {
     if (handle == NULL) {
         if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, lbl_80091F7C, NULL);
+            lbl_801878C8(lbl_801878C4, sGcCiNullHandle, NULL);
         }
         return 0;
     }
@@ -283,13 +282,13 @@ void fn_80055624(GcCiObject *handle, u32 sector_length) {
 
     if (handle == NULL) {
         if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, lbl_80091F94, NULL);
+            lbl_801878C8(lbl_801878C4, sGcCiInvalidateNullHandle, NULL);
         }
     } else {
         old_sector_length = handle->sector_length;
         if ((old_sector_length % 32) != 0) {
             if (lbl_801878C8 != NULL) {
-                lbl_801878C8(lbl_801878C4, lbl_80091FAC, NULL);
+                lbl_801878C8(lbl_801878C4, sGcCiInvalidateSize, NULL);
             }
         } else {
             sector_position = handle->sector_position;
@@ -305,7 +304,7 @@ void fn_80055624(GcCiObject *handle, u32 sector_length) {
 u32 fn_80055708(const GcCiObject *handle) {
     if (handle == NULL) {
         if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, (const char *)lbl_80091FC8, NULL);
+            lbl_801878C8(lbl_801878C4, sGcCiCommandNullHandle, NULL);
         }
         return 0;
     }
@@ -315,7 +314,7 @@ u32 fn_80055708(const GcCiObject *handle) {
 s32 fn_80055768(const GcCiObject *handle) {
     if (handle == NULL) {
         if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, lbl_80091F7C, NULL);
+            lbl_801878C8(lbl_801878C4, sGcCiNullHandle, NULL);
         }
         return 0;
     }
@@ -331,7 +330,7 @@ void fn_800557CC(void *object) {
 
     handle = object;
     if (handle == 0) {
-        gcci_call_error("E0092912:handl is null.", 0);
+        gcci_call_error(sGcCiNullHandle, 0);
         return;
     }
     if (handle->status == GCCI_STATUS_COMPLETE || handle->status == GCCI_STATUS_IDLE) {
@@ -343,7 +342,7 @@ void fn_800557CC(void *object) {
     cancel_result = DVDCancel(&handle->file_info.cb);
     lbl_801878B8.canceling = 0;
     if (cancel_result < 0) {
-        gcci_call_error("E0092917:DVDCancel failed.", handle);
+        gcci_call_error(sGcCiCancelFailed, handle);
         return;
     }
     start = OSTicksToMilliseconds(OSGetTick());
@@ -353,7 +352,7 @@ void fn_800557CC(void *object) {
         current = OSTicksToMilliseconds(OSGetTick());
         elapsed = (current >= start) ? (current - start) : (0xFFFFFFFF - start + current);
         if (elapsed > GCCI_CANCEL_TIMEOUT_MS) {
-            gcci_call_error("E0092918:DVDCancel time out.", handle);
+            gcci_call_error(sGcCiCancelTimeout, handle);
             break;
         }
     }
@@ -372,19 +371,19 @@ int fn_8005596C(void *object, int sectors, void *buffer) {
 
     if (handle == 0) {
         if (lbl_801878C8 != 0) {
-            lbl_801878C8(lbl_801878C4, "E0092912:handl is null.", 0);
+            lbl_801878C8(lbl_801878C4, sGcCiNullHandle, 0);
         }
         return 0;
     }
     if (sectors < 0) {
         if (lbl_801878C8 != 0) {
-            lbl_801878C8(lbl_801878C4, "E0092913:nsct < 0.(gcCiReqRd)", handle);
+            lbl_801878C8(lbl_801878C4, sGcCiRequestSectors, handle);
         }
         return 0;
     }
     if (buffer == 0) {
         if (lbl_801878C8 != 0) {
-            lbl_801878C8(lbl_801878C4, "E0092914:buf is null.(gcCiReqRd)", handle);
+            lbl_801878C8(lbl_801878C4, sGcCiRequestBuffer, handle);
         }
         return 0;
     }
@@ -434,7 +433,7 @@ int fn_8005596C(void *object, int sectors, void *buffer) {
 u32 fn_80055D94(const GcCiObject *handle) {
     if (handle == NULL) {
         if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, lbl_80091F7C, NULL);
+            lbl_801878C8(lbl_801878C4, sGcCiNullHandle, NULL);
         }
         return 0;
     }
@@ -447,7 +446,7 @@ u32 fn_80055DF4(GcCiObject *handle, s32 offset, s32 origin) {
 
     if (handle == 0) {
         if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, lbl_80091F7C, NULL);
+            lbl_801878C8(lbl_801878C4, sGcCiNullHandle, NULL);
         }
         return 0;
     }
@@ -490,21 +489,21 @@ void *fn_80056084(const char *filename, void *parameter, int mode) {
     int file_size;
 
     if (filename == 0) {
-        gcci_call_error("E0092908:fname is null.(gcCiOpen)", 0);
+        gcci_call_error(sGcCiOpenNullName, 0);
         return 0;
     }
     if (mode != 0) {
-        gcci_call_error("E0092909:rw is illigal.(gcCiOpen)", 0);
+        gcci_call_error(sGcCiOpenMode, 0);
         return 0;
     }
     handle = gcci_find_unused_handle();
     if (handle == 0) {
-        gcci_call_error("E0092910:not enough handle resource.(gcCiOpen)", 0);
+        gcci_call_error(sGcCiOpenHandles, 0);
         return 0;
     }
     gcci_make_path(path, filename);
     if (DVDOpen(path, &handle->file_info) == 0) {
-        gcci_call_error("E0092911:DVDOpen fail.(gcCiOpen)", 0);
+        gcci_call_error(sGcCiOpenFailed, 0);
         memset(handle, 0, sizeof(*handle));
         return 0;
     }
@@ -527,16 +526,14 @@ void *fn_80056084(const char *filename, void *parameter, int mode) {
 u32 fn_80056294(char *arg0, u32 arg1, u32 arg2) {
     char buf[260];
     DVDFileInfo info;
-    const char *base;
     char *p;
     u32 n;
     u32 i;
     u32 size;
 
-    base = lbl_80091F50;
     if (arg0 == 0) {
         if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, base + 0x1ac, NULL);
+            lbl_801878C8(lbl_801878C4, sGcCiSizeNullName, NULL);
         }
         return 0;
     }
@@ -551,7 +548,7 @@ u32 fn_80056294(char *arg0, u32 arg1, u32 arg2) {
     }
     if (!DVDOpen(buf, &info)) {
         if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, base + 0x1d8, NULL);
+            lbl_801878C8(lbl_801878C4, sGcCiSizeOpenFailed, NULL);
         }
         return 0;
     }
@@ -561,7 +558,7 @@ u32 fn_80056294(char *arg0, u32 arg1, u32 arg2) {
     }
     if (!DVDClose(&info)) {
         if (lbl_801878C8 != NULL) {
-            lbl_801878C8(lbl_801878C4, base + 0x208, NULL);
+            lbl_801878C8(lbl_801878C4, sGcCiSizeCloseFailed, NULL);
         }
         return 0;
     }

@@ -8404,10 +8404,7 @@
       "on",
       "-inline",
       "on,noauto"
-    ],
-    "pool": {
-      "...rodata.0": "lbl_80091F50"
-    }
+    ]
   },
   {
     "module": "main",
@@ -10904,37 +10901,6 @@
     "symbols": [
       "lbl_80091160",
       "lbl_80091198"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_80091F50.c",
-    "symbols": [
-      "lbl_80091F50",
-      "lbl_80091F7C",
-      "lbl_80091F94",
-      "lbl_80091FAC"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_80091FC8.c",
-    "symbols": [
-      "lbl_80091FC8"
     ],
     "status": "matching",
     "matching_for": [
