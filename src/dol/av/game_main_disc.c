@@ -137,7 +137,7 @@ extern u32 fn_8006FFCC(u32);
 extern void VIWaitForRetrace(void);
 extern void OSResetSystem(int, u32, int);
 extern void VISetBlack(u32);
-extern u32 strcpy(u32, u32);
+extern char *strcpy(void *, const void *);
 extern void fn_80006B4C(void);
 
 s32 fn_80006334(u8 *arg0);
@@ -598,7 +598,7 @@ u8 fn_80006AF4(void) {
 }
 
 void fn_80006AFC(void) {
-    strcpy((u32)&lbl_8015BD40, (u32)&lbl_801A63F8);
+    strcpy(&lbl_8015BD40, &lbl_801A63F8);
     fn_80006B30(0);
 }
 

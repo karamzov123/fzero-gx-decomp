@@ -98,7 +98,7 @@ extern void fn_80072614(AvDispColor);
 extern u32 fn_800377F8(u32, void *, f32, f32);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void GXSetProjectionv();
-extern u32 memcpy(u32, u32, u32);
+extern void *memcpy(void *, const void *, u32);
 extern u32 fn_8003887C(void);
 extern u32 fn_80038944(void);
 extern void GXClearVtxDesc(u32 value);
@@ -404,11 +404,11 @@ void fn_80072270(AvDispProj *arg0, u32 arg1, f32 arg2, f32 arg3) {
 }
 
 void fn_80072344(void) {
-    memcpy((u32)&lbl_8019F024, (u32)&lbl_8019F008, 28);
+    memcpy(&lbl_8019F024, &lbl_8019F008, 28);
 }
 
 void fn_80072378(void) {
-    memcpy((u32)&lbl_8019F008, (u32)&lbl_8019F024, 28);
+    memcpy(&lbl_8019F008, &lbl_8019F024, 28);
     GXSetProjectionv(&lbl_8019F008);
 }
 

@@ -196,7 +196,7 @@ void fn_8004DFF0(void *object);
 
 void fn_8004D220(u32 arg0) {
     struct Vec loc;
-    u32 g = (u32)&lbl_8017E5A8;
+    u8 *g = (u8 *)&lbl_8017E5A8;
 
     if (arg0 == 0) {
         fn_800474E4(lbl_80091098);

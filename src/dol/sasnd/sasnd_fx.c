@@ -1,7 +1,7 @@
 #include "sasnd/sasnd.h"
 
-extern void fn_800211E0(u32, u32);
-extern void fn_800211EC(u32, u32);
+extern void fn_800211E0(void *, void *);
+extern void fn_800211EC(void *, void *);
 extern u32 fn_800090A4(u32);
 extern u32 lbl_801A6410;
 extern u32 fn_80024DF0(void *);
@@ -59,7 +59,7 @@ lbl_801939B4.unk_13C = 0; lbl_801939B4.unk_148 = (record)[1] / 1000.0f; lbl_8019
 required = record[2] * 384 + 52536;
 if (required <= available) {
 fn_80024D84(&lbl_801939B4);
-fn_800211E0((u32)fn_80024E3C, (u32)&lbl_801939B4);
+fn_800211E0(fn_80024E3C, &lbl_801939B4);
 } else { lbl_801A6C80->unk_470 = 255; if (lbl_801A6C80->callback != NULL) lbl_801A6C80->callback(-1, required - available) ; }
 offset = 20;
 break;
@@ -68,7 +68,7 @@ lbl_80193680.unk_1C4 = 0; lbl_80193680.unk_1D0 = (record)[1] / 1000.0f; lbl_8019
 required = record[2] * 384 + 81328;
 if (required <= available) {
 fn_80024308(&lbl_80193680);
-fn_800211E0((u32)fn_800243C4, (u32)&lbl_80193680);
+fn_800211E0(fn_800243C4, &lbl_80193680);
 } else { lbl_801A6C80->unk_470 = 255; if (lbl_801A6C80->callback != NULL) lbl_801A6C80->callback(-1, required - available) ; }
 offset = 24;
 break;
@@ -77,7 +77,7 @@ lbl_80193404.unk_90 = (record)[1]; lbl_80193404.unk_94 = (record)[2]; lbl_801934
 required = 5760;
 if (available >= 5760) {
 fn_800251F0(&lbl_80193404);
-fn_800211E0((u32)fn_80025504, (u32)&lbl_80193404);
+fn_800211E0(fn_80025504, &lbl_80193404);
 } else { lbl_801A6C80->unk_470 = 255; if (lbl_801A6C80->callback != NULL) lbl_801A6C80->callback(-1, required - available) ; }
 offset = 12;
 break;
@@ -86,7 +86,7 @@ lbl_80193308.unk_3C = (record)[1]; lbl_80193308.unk_40 = (record)[2]; lbl_801933
 required = (((record)[1] * 32 - 1) / 160 + ((record)[2] * 32 - 1) / 160 + ((record)[3] * 32 - 1) / 160) * 640 ;
 if (required <= available) {
 fn_80025C28(&lbl_80193308);
-fn_800211E0((u32)fn_80025854, (u32)&lbl_80193308);
+fn_800211E0(fn_80025854, &lbl_80193308);
 } else { lbl_801A6C80->unk_470 = 255; if (lbl_801A6C80->callback != NULL) lbl_801A6C80->callback(-1, required - available) ; }
 offset = 36;
 break;
@@ -100,7 +100,7 @@ lbl_80193860.unk_13C = 0; lbl_80193860.unk_148 = (src)[1] / 1000.0f; lbl_8019386
 required = src[2] * 384 + 52536;
 if (required <= available) {
 fn_80024D84(&lbl_80193860);
-fn_800211EC((u32)fn_80024E3C, (u32)&lbl_80193860);
+fn_800211EC(fn_80024E3C, &lbl_80193860);
 } else { lbl_801A6C80->unk_471 = 255; if (lbl_801A6C80->callback != NULL) lbl_801A6C80->callback(-2, required - available) ; }
 break;
 }
@@ -110,7 +110,7 @@ lbl_801934A0.unk_1C4 = 0; lbl_801934A0.unk_1D0 = (src)[1] / 1000.0f; lbl_801934A
 required = src[2] * 384 + 81328;
 if (required <= available) {
 fn_80024308(&lbl_801934A0);
-fn_800211EC((u32)fn_800243C4, (u32)&lbl_801934A0);
+fn_800211EC(fn_800243C4, &lbl_801934A0);
 } else { lbl_801A6C80->unk_471 = 255; if (lbl_801A6C80->callback != NULL) lbl_801A6C80->callback(-2, required - available) ; }
 break;
 }
@@ -120,7 +120,7 @@ lbl_80193368.unk_90 = (src)[1]; lbl_80193368.unk_94 = (src)[2]; lbl_80193368.unk
 required = 5760;
 if (available >= 5760) {
 fn_800251F0(&lbl_80193368);
-fn_800211EC((u32)fn_80025504, (u32)&lbl_80193368);
+fn_800211EC(fn_80025504, &lbl_80193368);
 } else { lbl_801A6C80->unk_471 = 255; if (lbl_801A6C80->callback != NULL) lbl_801A6C80->callback(-2, required - available) ; }
 break;
 }
@@ -130,7 +130,7 @@ lbl_801932A8.unk_3C = (src)[1]; lbl_801932A8.unk_40 = (src)[2]; lbl_801932A8.unk
 required = (((src)[1] * 32 - 1) / 160 + ((src)[2] * 32 - 1) / 160 + ((src)[3] * 32 - 1) / 160) * 640 ;
 if (required <= available) {
 fn_80025C28(&lbl_801932A8);
-fn_800211EC((u32)fn_80025854, (u32)&lbl_801932A8);
+fn_800211EC(fn_80025854, &lbl_801932A8);
 } else { lbl_801A6C80->unk_471 = 255; if (lbl_801A6C80->callback != NULL) lbl_801A6C80->callback(-2, required - available) ; }
 break;
 }

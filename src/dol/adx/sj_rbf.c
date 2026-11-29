@@ -456,20 +456,16 @@ void fn_80058680(void) {
     v1 = 0;
     v2 = 0;
     if ((s32)lbl_8018B2A0[0] == 0) {
-        v1 = 0;
-        v0 = (u32)&lbl_8018B2A4;
-        v2 = 16384;
-        t1 = (u32)memset((void *)v0, v1, v2);
-        v0 = t1;
+        memset(lbl_8018B2A4, 0, 16384);
     }
     v3 = lbl_8018B2A0[0];
     lbl_8018B2A0[0] = (v3 + 1);
     fn_800576DC();
 }
 
-extern u32 fn_80058A20(u32);
+extern u32 fn_80058A20(const void *);
 extern u32 lbl_80092340[];
 
 void fn_800586E4(void) {
-    fn_80058A20((u32)&lbl_80092340);
+    fn_80058A20(lbl_80092340);
 }

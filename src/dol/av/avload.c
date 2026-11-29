@@ -54,7 +54,7 @@ extern u32 ARGetDMAStatus(void);
 extern void ARStartDMA(u32, void *, u32, u32);
 extern void *strstr(void *arg0, u32 arg1);
 extern void fn_80071C04(void *, u32);
-extern u32 OSPanic(u32, ...);
+extern u32 OSPanic(const char *, ...);
 extern u32 sprintf(void *, ...);
 extern void OSReport(const char *, ...);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, s32, s32, s32, u8);
@@ -118,7 +118,7 @@ u32 fn_80071100(u32 arg0, u32 arg1, u32 arg2) {
     if (arg1 == 0) {
         arg1 = ((fn_80071100_Fn0)lbl_801A6D0C)(32, arg1, arg2_local);
         if (arg1 == 0) {
-            fn_8007174C((u32)&lbl_8015AB70, (u32)&lbl_8015ABCC);
+            fn_8007174C((u32)lbl_8015AB70, (u32)lbl_8015ABCC);
         }
         flag = 1;
     }
@@ -360,8 +360,8 @@ void *fn_800715A0(u32 arg0, u32 arg1) {
     t0 = ((fn_800715A0_Fn0)lbl_801A6D0C)((v1 + 32), arg1);
     v2 = t0;
     if (t0 == 0) {
-        v2 = (u32)&lbl_8015ABD8;
-        v3 = (u32)&lbl_8015ABC0;
+        v2 = (u32)lbl_8015ABD8;
+        v3 = (u32)lbl_8015ABC0;
         fn_8007174C(v2, v3);
     }
     v4 = ((t0 + 63) & ~0x1F);
@@ -418,7 +418,7 @@ void fn_80071718(struct fn_80071718_Arg0 *arg0) {
 void fn_8007174C(u32 arg0, u32 arg1) {
     char buf[1024];
     sprintf(buf, arg0, arg1);
-    OSPanic((u32)&lbl_8015ABFC, 498, buf);
+    OSPanic(lbl_8015ABFC, 498, buf);
 }
 
 void fn_80071794(u32 lab_unused0) {

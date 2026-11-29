@@ -49,7 +49,7 @@ extern u32 fn_800517C0(u32 *, u32);
 extern u32 fn_8005190C(void);
 extern u32 fn_80051958(const char *);
 extern int fn_80053A30(void);
-extern u32 fn_800589BC(u32, u32, SJCK *, SJCK *);
+extern u32 fn_800589BC(const SJCK *, u32, SJCK *, SJCK *);
 
 void fn_80053F38(AhxPlayer *player);
 
@@ -144,7 +144,7 @@ void fn_80053F38(AhxPlayer *player) {
     lbl_801873DC[1] = fn_80053A30();
     total = count.value * size;
     for (j.value = 0; j.value < n; j.value++) {
-        fn_800589BC((u32)&items[j.value], total, &items[j.value], &temps[j.value]);
+        fn_800589BC(&items[j.value], total, &items[j.value], &temps[j.value]);
         list[j.value]->interface->put_chunk(list[j.value], 1, &items[j.value]);
         list[j.value]->interface->unget_chunk(list[j.value], 0, &temps[j.value]);
     }

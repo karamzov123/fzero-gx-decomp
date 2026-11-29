@@ -21,7 +21,7 @@ extern char *strcpy(void *, const void *);
 extern size_t strlen(const char *);
 extern s32 strncmp(const char *, const char *, size_t);
 extern char *strcat(char *, const char *);
-extern u32 strncpy(u32, u32, u32);
+extern char *strncpy(void *, const void *, u32);
 extern int strcmp(const char *, const char *);
 
 extern char lbl_801220C0[];
@@ -106,8 +106,7 @@ u32 fn_80006D1C(struct AvFileHandle *arg0, u32 arg1, u32 arg2, u32 arg3) {
     v2 = arg2;
     v3 = arg3;
     if ((s32)arg0->unk_0 != 1) {
-        v0 = (u32)&lbl_801220F0;
-        fn_80006BDC((const char *)v0, v1);
+        fn_80006BDC((const char *)lbl_801220F0, v1);
         v1 = arg1;
         v2 = arg2;
         v3 = arg3;
@@ -195,8 +194,8 @@ void fn_80006E10(const char *path) {
     }
 }
 
-void fn_80006FE0(u32 arg0, u32 arg1) {
-    strncpy(arg0, (u32)&lbl_8015BD40, arg1);
+void fn_80006FE0(void *arg0, u32 arg1) {
+    strncpy(arg0, lbl_8015BD40, arg1);
 }
 
 s32 fn_8000700C(const char *path) {
