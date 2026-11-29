@@ -130,11 +130,6 @@ static inline unsigned char *mfci_get_adr_size(const char *filename, int *file_s
 
 
 u32 fn_80059AB4(void);
-extern u32 lbl_80092634[];
-extern u32 lbl_8009264C[];
-extern u32 lbl_80092664[];
-extern u32 lbl_800926DC[];
-extern u32 lbl_800926F8[];
 extern const char lbl_800925B8[];
 extern const char lbl_800925F8[];
 extern u8 lbl_801324F0[104];
@@ -148,7 +143,7 @@ u32 fn_80059BAC(u32 arg0) {
     if (arg0 == 0) {
     if (((u32)lbl_80190178) != 0) {
     v0 = ((u32)lbl_8019017C);
-    t0 = ((fn_80059BAC_Fn0)((u32)lbl_80190178))(v0, (u32)&lbl_80092634, 0);
+    t0 = ((fn_80059BAC_Fn0)((u32)lbl_80190178))(v0, (u32)"E0092912:handl is null.", 0);
     v0 = t0;
     }
     v0 = 0;
@@ -179,7 +174,7 @@ void fn_80059C0C(struct fn_80059C0C_Data *arg0, s32 arg1) {
     if (arg0 == 0) {
         callback = ((fn_80059C0C_Fn0)lbl_80190178);
         if (callback != 0) {
-            callback(((u32)lbl_8019017C), &lbl_8009264C, 0);
+            callback(((u32)lbl_8019017C), "E0040302:handl is null.", 0);
         }
     } else {
         t = arg0->unk_10 * arg0->unk_4;
@@ -200,7 +195,7 @@ u32 fn_80059CA4(u32 arg0) {
     if (arg0 == 0) {
         if (((u32)lbl_80190178) != 0) {
             v0 = ((u32)lbl_8019017C);
-            t0 = ((fn_80059CA4_Fn0)((u32)lbl_80190178))(v0, (u32)&lbl_80092664, 0);
+            t0 = ((fn_80059CA4_Fn0)((u32)lbl_80190178))(v0, (u32)"E0040301:handl is null.", 0);
             v0 = t0;
         }
         v0 = 0;
@@ -217,7 +212,7 @@ s32 fn_80059D04(s8 *arg0) {
     if (arg0 == 0) {
         if (((u32)lbl_80190178) != 0) {
             v0 = ((u32)lbl_8019017C);
-            t0 = ((fn_80059D04_Fn0)((u32)lbl_80190178))(v0, (u32)&lbl_80092634, 0);
+            t0 = ((fn_80059D04_Fn0)((u32)lbl_80190178))(v0, (u32)"E0092912:handl is null.", 0);
             v0 = t0;
         }
         return 0;
@@ -236,7 +231,7 @@ void fn_80059D68(Fn80059D68 *self) {
     if (self == 0) {
         if (((u32)lbl_80190178) != 0) {
             ((fn_80059D68_Fn0)((u32)lbl_80190178))(
-                ((u32)lbl_8019017C), &lbl_80092634, 0);
+                ((u32)lbl_8019017C), "E0092912:handl is null.", 0);
         }
     } else {
         fn_80059B44();
@@ -312,7 +307,7 @@ u32 fn_8005A060(u32 arg0) {
     if (arg0 == 0) {
         if (((u32)lbl_80190178) != 0) {
             v0 = ((u32)lbl_8019017C);
-            t0 = ((fn_8005A060_Fn0)((u32)lbl_80190178))(v0, (u32)&lbl_800926DC, 0);
+            t0 = ((fn_8005A060_Fn0)((u32)lbl_80190178))(v0, (u32)"E01100306:handl is null.", 0);
             v0 = t0;
         }
         v0 = 0;
@@ -337,7 +332,7 @@ u32 fn_8005A0C0(u32 arg0, u32 arg1, u32 arg2) {
         v2 = arg2;
         if (((u32)lbl_80190178) != 0) {
             v2 = (u32)&lbl_8019017C;
-            v1 = (u32)&lbl_800926F8;
+            v1 = (u32)"E01100305:handl is null.";
             v0 = *(u32 *)(v2);
             v2 = 0;
             t0 = ((fn_8005A0C0_Fn0)((u32)lbl_80190178))(v0, v1, v2);

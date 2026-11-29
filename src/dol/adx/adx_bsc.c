@@ -214,7 +214,7 @@ const char lbl_800900A0__fzgx_offset_830[] = "%08X";
 const char lbl_800900A0__fzgx_offset_838[] = "E1060101 ADXB_DecodeHeaderAdx: ";
 const char lbl_800900A0__fzgx_offset_858[] = "can't play AHX data by this handle";
 
-extern AdxBasicDecoderExt lbl_8017A29C[16];
+AdxBasicDecoderExt lbl_8017A29C[16];
 
 extern u32 fn_8004251C(u32);
 extern u32 fn_800433A4(u32);
@@ -270,6 +270,7 @@ static void fzgx_bss_layout(void) {
     s = *(u8 *)&lbl_8017A288__fzgx_offset_C;
     s = *(u8 *)&lbl_8017A288__fzgx_offset_E;
     s = *(u8 *)&lbl_8017A288__fzgx_offset_10;
+    s = *(u8 *)lbl_8017A29C;
     s = *lbl_800900A0;
     s = *(u8 *)lbl_800900A0__fzgx_offset_30;
     s = *lbl_800900A0__fzgx_offset_830;

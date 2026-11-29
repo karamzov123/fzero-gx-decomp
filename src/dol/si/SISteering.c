@@ -14,7 +14,7 @@ typedef struct SISteeringControl {
     void (*proc)(s32);
 } SISteeringControl;
 
-extern SISteeringControl lbl_8015CC10[4];
+SISteeringControl lbl_8015CC10[4];
 extern s32 lbl_801A6828;
 extern u32 lbl_801A6834;
 

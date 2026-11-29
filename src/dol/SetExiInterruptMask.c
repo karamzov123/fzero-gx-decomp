@@ -12,7 +12,7 @@
 /* --- dol/SetExiInterruptMask.c --- */
 __OSInterruptHandler __OSGetInterruptHandler(__OSInterrupt interrupt);
 
-extern EXIControl Ecb[3];
+EXIControl Ecb[3];
 
 void SetExiInterruptMask(s32 chan, EXIControl *exi) {
     EXIControl *exi2;
