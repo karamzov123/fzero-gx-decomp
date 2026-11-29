@@ -500,16 +500,12 @@ void fn_12_34798(fn_12_34798_MovieModule *self, void *arg) {
 }
 /* fzgx:end fn_12_34798 */
 
-/* fzgx:begin fn_12_3496C noprologue */
-#include "types.h"
-
+/* fzgx:begin fn_12_3496C */
 struct MovieModule {
     u8 pad_00[0x4c];
     void *field_4c;
 };
 
-extern const u8 lbl_12_rodata_1420[];
-extern void MWSFSVM_Error(const char *, ...);
 
 void fn_12_3496C(struct MovieModule *self, void *arg) {
     if (fn_12_3A36C(self, arg) == 0) {
@@ -571,9 +567,7 @@ void fn_12_349CC(struct fn_12_349CC_MovieModule *self) {
 }
 /* fzgx:end fn_12_349CC */
 
-/* fzgx:begin fn_12_34AB0 noprologue */
-#include "types.h"
-
+/* fzgx:begin fn_12_34AB0 */
 /* --- rel/movie_module/fn_12_34AB0.c --- */
 struct MovieModule {
     u8 pad_00[0x08];
@@ -584,9 +578,6 @@ struct MovieModule {
     int field_74;
 };
 
-extern const u8 lbl_12_rodata_12E0[];
-extern void MWSFSVM_Error(const char *, ...);
-extern int fn_800570DC(void *, void *);
 
 void fn_12_34AB0(struct MovieModule *self, void *arg) {
     const u8 *base = lbl_12_rodata_12E0;

@@ -375,13 +375,7 @@ extern void fn_3_156A8(void);
 extern u32 lbl_3_rodata_744[9];
 extern void fn_3_15240(u8 *canvas, s16 x0, s16 y0, u16 n, s16 x1, s16 y1);
 
-/* fzgx:begin fn_3_1857C noprologue */
-#include "types.h"
-#include "rel/customize/toolkit.h"
-
-extern u32 lbl_801A6410;
-extern s32 fn_1_45D0();
-
+/* fzgx:begin fn_3_1857C */
 Obj_3_bss_A2438 lbl_3_bss_A2438;
 u32 lbl_3_bss_A2454;
 u8 lbl_3_bss_A2458[8];

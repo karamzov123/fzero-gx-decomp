@@ -363,9 +363,7 @@ void fn_8_6C50(void) {
 }
 /* fzgx:end fn_8_6C50 */
 
-/* fzgx:begin fn_8_6C90 noprologue */
-#include "types.h"
-#include "rel/title/globals.h"
+/* fzgx:begin fn_8_6C90 */
 #include "rel/title/title.h"
 extern u8 lbl_1_bss_58[0x2c];
 extern u8 lbl_1_bss_7C850[0xc];
@@ -378,11 +376,7 @@ extern u32 lbl_1_bss_970;
 extern u8 lbl_1_bss_9F8[0x50];
 extern u32 lbl_1_rodata_26F8;
 extern u32 lbl_801A63C0;
-extern void * lbl_801A6410;
-extern u32 lbl_801A66A0;
-extern s32 lbl_801A66B4;
 extern u8 lbl_8_rodata_0[0x8];
-extern u8 lbl_8_rodata_160[0x28];
 extern f32 lbl_8_rodata_C;
 extern u32 lbl_1_bss_7167C;
 extern u32 lbl_1_bss_71680;
@@ -415,14 +409,12 @@ extern u32 fn_8_D024(void);
 extern u32 fn_8_D5F4(void);
 extern char lbl_1_bss_198[];
 extern u8 *fn_1_36AD0(void);
-extern void fn_1_3F02C(void *);
 extern void fn_1_F47A0(u32);
 extern void fn_80008BA8(void *, void *, u32);
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_8_6594(u32 arg0);
 extern void fn_8_67B0(void);
 extern void fn_1_F4794(u16);
-extern u32 fn_1_D0790(void);
 extern u32 fn_8_8C80(u32);
 
 #include "rel/title/title.h"
@@ -551,9 +543,7 @@ void fn_8_6C90(void) {
 }
 /* fzgx:end fn_8_6C90 */
 
-/* fzgx:begin fn_8_6F1C noprologue */
-#include "types.h"
-#include "rel/title/globals.h"
+/* fzgx:begin fn_8_6F1C */
 #include "rel/title/title.h"
 extern u8 lbl_1_bss_58[0x2c];
 extern u8 lbl_1_bss_7C850[0xc];
@@ -566,11 +556,7 @@ extern u32 lbl_1_bss_970;
 extern u8 lbl_1_bss_9F8[0x50];
 extern u32 lbl_1_rodata_26F8;
 extern u32 lbl_801A63C0;
-extern void * lbl_801A6410;
-extern u32 lbl_801A66A0;
-extern s32 lbl_801A66B4;
 extern u8 lbl_8_rodata_0[0x8];
-extern u8 lbl_8_rodata_160[0x28];
 extern f32 lbl_8_rodata_C;
 extern u32 lbl_1_bss_7167C;
 extern u32 lbl_1_bss_71680;
@@ -603,14 +589,12 @@ extern u32 fn_8_D024(void);
 extern u32 fn_8_D5F4(void);
 extern char lbl_1_bss_198[];
 extern u8 *fn_1_36AD0(void);
-extern void fn_1_3F02C(void *);
 extern void fn_1_F47A0(u32);
 extern void fn_80008BA8(void *, void *, u32);
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_8_6594(u32 arg0);
 extern void fn_8_67B0(void);
 extern void fn_1_F4794(u16);
-extern u32 fn_1_D0790(void);
 extern u32 fn_8_8C80(u32);
 
 #pragma section code_type ".fzgxpool"
@@ -1295,9 +1279,7 @@ void fn_8_7484(void) {
 }
 /* fzgx:end fn_8_7484 */
 
-/* fzgx:begin fn_8_7734 noprologue */
-#include "types.h"
-#include "rel/title/globals.h"
+/* fzgx:begin fn_8_7734 */
 #include "rel/title/title.h"
 extern u8 lbl_1_bss_58[0x2c];
 extern u8 lbl_1_bss_7C850[0xc];
@@ -1310,11 +1292,7 @@ extern u32 lbl_1_bss_970;
 extern u8 lbl_1_bss_9F8[0x50];
 extern u32 lbl_1_rodata_26F8;
 extern u32 lbl_801A63C0;
-extern void * lbl_801A6410;
-extern u32 lbl_801A66A0;
-extern s32 lbl_801A66B4;
 extern u8 lbl_8_rodata_0[0x8];
-extern u8 lbl_8_rodata_160[0x28];
 extern f32 lbl_8_rodata_C;
 extern u32 lbl_1_bss_7167C;
 extern u32 lbl_1_bss_71680;
@@ -1347,14 +1325,12 @@ extern u32 fn_8_D024(void);
 extern u32 fn_8_D5F4(void);
 extern char lbl_1_bss_198[];
 extern u8 *fn_1_36AD0(void);
-extern void fn_1_3F02C(void *);
 extern void fn_1_F47A0(u32);
 extern void fn_80008BA8(void *, void *, u32);
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_8_6594(u32 arg0);
 extern void fn_8_67B0(void);
 extern void fn_1_F4794(u16);
-extern u32 fn_1_D0790(void);
 extern u32 fn_8_8C80(u32);
 
 #include "rel/title/title.h"
@@ -1451,9 +1427,7 @@ void fn_8_7734(void) {
 }
 /* fzgx:end fn_8_7734 */
 
-/* fzgx:begin fn_8_79C0 noprologue */
-#include "types.h"
-#include "rel/title/globals.h"
+/* fzgx:begin fn_8_79C0 */
 #include "rel/title/title.h"
 extern u8 lbl_1_bss_58[0x2c];
 extern u8 lbl_1_bss_7C850[0xc];
@@ -1466,11 +1440,7 @@ extern u32 lbl_1_bss_970;
 extern u8 lbl_1_bss_9F8[0x50];
 extern u32 lbl_1_rodata_26F8;
 extern u32 lbl_801A63C0;
-extern void * lbl_801A6410;
-extern u32 lbl_801A66A0;
-extern s32 lbl_801A66B4;
 extern u8 lbl_8_rodata_0[0x8];
-extern u8 lbl_8_rodata_160[0x28];
 extern f32 lbl_8_rodata_C;
 extern u32 lbl_1_bss_7167C;
 extern u32 lbl_1_bss_71680;
@@ -1503,14 +1473,12 @@ extern u32 fn_8_D024(void);
 extern u32 fn_8_D5F4(void);
 extern char lbl_1_bss_198[];
 extern u8 *fn_1_36AD0(void);
-extern void fn_1_3F02C(void *);
 extern void fn_1_F47A0(u32);
 extern void fn_80008BA8(void *, void *, u32);
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_8_6594(u32 arg0);
 extern void fn_8_67B0(void);
 extern void fn_1_F4794(u16);
-extern u32 fn_1_D0790(void);
 extern u32 fn_8_8C80(u32);
 
 #pragma section code_type ".fzgxpool"
@@ -2073,9 +2041,7 @@ void fn_8_7EFC(void) {
 #pragma pop
 /* fzgx:end fn_8_7EFC */
 
-/* fzgx:begin fn_8_81AC noprologue */
-#include "types.h"
-#include "rel/title/globals.h"
+/* fzgx:begin fn_8_81AC */
 #include "rel/title/title.h"
 extern u8 lbl_1_bss_58[0x2c];
 extern u8 lbl_1_bss_7C850[0xc];
@@ -2088,11 +2054,7 @@ extern u32 lbl_1_bss_970;
 extern u8 lbl_1_bss_9F8[0x50];
 extern u32 lbl_1_rodata_26F8;
 extern u32 lbl_801A63C0;
-extern void * lbl_801A6410;
-extern u32 lbl_801A66A0;
-extern s32 lbl_801A66B4;
 extern u8 lbl_8_rodata_0[0x8];
-extern u8 lbl_8_rodata_160[0x28];
 extern f32 lbl_8_rodata_C;
 extern u32 lbl_1_bss_7167C;
 extern u32 lbl_1_bss_71680;
@@ -2125,14 +2087,12 @@ extern u32 fn_8_D024(void);
 extern u32 fn_8_D5F4(void);
 extern char lbl_1_bss_198[];
 extern u8 *fn_1_36AD0(void);
-extern void fn_1_3F02C(void *);
 extern void fn_1_F47A0(u32);
 extern void fn_80008BA8(void *, void *, u32);
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_8_6594(u32 arg0);
 extern void fn_8_67B0(void);
 extern void fn_1_F4794(u16);
-extern u32 fn_1_D0790(void);
 extern u32 fn_8_8C80(u32);
 
 #include "rel/title/title.h"

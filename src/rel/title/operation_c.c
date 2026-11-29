@@ -1172,9 +1172,7 @@ return;
 #pragma opt_common_subs reset
 /* fzgx:end fn_8_E440 */
 
-/* fzgx:begin fn_8_EFA4 noprologue */
-#include "types.h"
-#include "rel/title/globals.h"
+/* fzgx:begin fn_8_EFA4 */
 #include "rel/title/name_entry.h"
 extern s16 lbl_1_bss_960;
 extern void fn_1_4A0D8(const char *);
@@ -1187,7 +1185,6 @@ extern u32 fn_1_435C(u32);
 extern u32 fn_1_46B4(u32, u32, u32, u32);
 extern u32 fn_1_48140(u32);
 extern u32 fn_1_A8F78(void);
-extern u8 lbl_8_bss_554;
 extern u32 strcpy(u32, u32);
 extern u8 lbl_8_bss_555;
 
@@ -1500,9 +1497,7 @@ fn_8_EFA4_u32 unk_0[1];
 struct fn_4_C768_Clr { fn_8_EFA4_u32 w; };
 union NativeColor {fn_8_EFA4_u32 w;fn_8_EFA4_s8 b[4];};
 
-extern fn_8_EFA4_s32 lbl_801A66B4;
 extern struct fn_4_C768_lbl_1_data_418D4 lbl_1_data_418D4;
-extern fn_8_EFA4_u8 lbl_1_rodata_26F8[];
 
 extern fn_8_EFA4_u32 lbl_801A66A0;
 extern fn_8_EFA4_u32 fn_1_49410(void);
@@ -1510,7 +1505,6 @@ extern fn_8_EFA4_u32 fn_1_134AD4(void);
 extern int fn_1_4F734(FontDrawPacket *);
 extern fn_8_EFA4_u32 fn_1_13ABA8(fn_8_EFA4_u32);
 extern fn_8_EFA4_f32 lbl_8006D188(fn_8_EFA4_s16);
-extern void * memset(void *, int, fn_8_EFA4_u32);
 extern char * strncpy(char *, const char *, fn_8_EFA4_size_t);
 extern void fn_1_494DC(fn_8_EFA4_s16);
 extern void fn_1_495C8(fn_8_EFA4_u8);

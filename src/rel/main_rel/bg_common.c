@@ -1494,8 +1494,7 @@ void fn_1_1049E0(void *arg0, f32 arg1) {
 }
 /* fzgx:end fn_1_1049E0 */
 
-/* fzgx:begin fn_1_1050D0 noprologue */
-#include "types.h"
+/* fzgx:begin fn_1_1050D0 */
 #include "dolphin/types.h"
 #include "dolphin/hw_regs.h"
 #include "rel/main_rel/cloth.h"
@@ -1562,8 +1561,6 @@ struct fn_1_1050D0_lbl_1_rodata_78D0 {
     f32 unk_10C;
 };
 extern struct fn_1_1050D0_lbl_1_rodata_78D0 lbl_1_rodata_78D0;
-extern s32 fn_1_58C4(void);
-extern s32 fn_1_5910(void);
 extern u16 lbl_1_bss_85298[272];
 extern u32 lbl_801A66A0;
 extern void *lbl_801A6D00;
@@ -1573,7 +1570,6 @@ extern u32 fn_1_F2F34(void);
 extern void lbl_8006D7F4(f32, f32, f32);
 extern void lbl_8006DAEC(void);
 extern void lbl_8006DBE4(void);
-extern void lbl_8006DCA4(void);
 extern void lbl_8006DFC4(void *);
 extern void lbl_8006E0A4(void *);
 extern void mathutil_mtxA_rotate_x(s32);
@@ -2644,22 +2640,16 @@ void fn_1_106B68(void) {
 }
 /* fzgx:end fn_1_106B68 */
 
-/* fzgx:begin fn_1_106CAC noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
+/* fzgx:begin fn_1_106CAC */
 #include "rel/main_rel/cloth.h"
 
 extern void fn_1_105744(void);
 extern void fn_1_106DB4(void);
 extern void fn_1_9D0EC(u32, u32, void*, void*);
 extern void fn_1_103AA8(void);
-extern u32 lbl_1_bss_85288[2];
 extern void fn_1_103AD4(void);
 extern void fn_1_105768(void);
-extern void fn_1_9E5B8(void *);
-extern struct fn_1_10240C_lbl_801A6410 lbl_801A6410;
 extern u32 fn_1_45D0(u32, u32, void *, u32);
-extern u32 fn_1_46B4(u32, u32, void *, u32);
 extern u32 fn_80008BA8(u32, u32, u32);
 
 extern s32 fn_1_151AF0(void *arg0, int arg1, void *arg2, void *arg3, void *arg4, void *arg5);
