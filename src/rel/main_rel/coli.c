@@ -4726,7 +4726,6 @@ s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *
 /* fzgx:end fn_1_15578 */
 
 /* fzgx:begin fn_1_163BC */
-/* fzgx:begin fn_1_163BC noprologue */
 
 s32 fn_1_163BC(Vec3 *arg0, Vec3 *arg1, s32 mask, s32 arg3) {
     Vec3 a;

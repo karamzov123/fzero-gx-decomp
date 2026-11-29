@@ -69,7 +69,7 @@ void fn_10_26554(void) {
 }
 /* fzgx:end fn_10_26554 */
 
-/* fzgx:begin fn_10_266AC noprologue */
+/* fzgx:begin fn_10_266AC */
 
 
 extern u8 lbl_10_bss_55CDC;

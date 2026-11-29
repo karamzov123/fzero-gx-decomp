@@ -1,17 +1,26 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 
-struct fn_12_330E0_lbl_12_bss_1B75C {
-    u8 pad_0[0x4];
-    u32 unk_4;
-};
+typedef struct SFHHandle {
+    int state;
+    const unsigned char *header;
+    int header_size;
+    int version;
+} SFHHandle;
+
+typedef struct SFHObjectInfo {
+    int capacity;
+    int active_count;
+    SFHHandle *objects;
+} SFHObjectInfo;
+
 extern s32 memcmp(u32 arg0, u32 arg1, u32 arg2);
 extern char lbl_12_rodata_10DC[5];
 extern char lbl_12_rodata_10E4[25];
 extern u8 *strstr(u8 *str, const u8 *needle);
 extern void *memcpy(void *, const void *, u32);
 extern void *memset(void *, int, u32);
-extern u32 lbl_12_bss_1B75C[5];
+extern SFHObjectInfo lbl_12_bss_1B75C;
 extern s32 lbl_12_bss_1B758;
 extern const char lbl_12_rodata_10A8[49];
 
@@ -114,8 +123,8 @@ u32 fn_12_330E0(struct fn_12_330E0_Arg0 *arg0) {
     arg0->unk_4 = 0;
     arg0->unk_8 = 0;
     arg0->unk_C = 0;
-    v0 = (*((struct fn_12_330E0_lbl_12_bss_1B75C *)&lbl_12_bss_1B75C)).unk_4;
-    (*((struct fn_12_330E0_lbl_12_bss_1B75C *)&lbl_12_bss_1B75C)).unk_4 = (v0 - 1);
+    v0 = lbl_12_bss_1B75C.active_count;
+    lbl_12_bss_1B75C.active_count = (v0 - 1);
     return v0;
 }
 /* fzgx:end fn_12_330E0 */
@@ -137,10 +146,10 @@ MovieEntry *fn_12_3310C(u32 arg0, u32 arg1) {
     s32 index;
     s32 i;
 
-    count = (s32)lbl_12_bss_1B75C[0];
+    count = lbl_12_bss_1B75C.capacity;
     last = 0;
-    index = (s32)lbl_12_bss_1B75C[1];
-    entry = (MovieEntry *)lbl_12_bss_1B75C[2];
+    index = lbl_12_bss_1B75C.active_count;
+    entry = (MovieEntry *)lbl_12_bss_1B75C.objects;
     if (index >= count) {
         return 0;
     }
@@ -156,7 +165,7 @@ MovieEntry *fn_12_3310C(u32 arg0, u32 arg1) {
     last->used = 1;
     last->arg0 = arg0;
     last->arg1 = arg1;
-    lbl_12_bss_1B75C[1]++;
+    lbl_12_bss_1B75C.active_count++;
     return last;
 }
 /* fzgx:end fn_12_3310C */
@@ -168,31 +177,14 @@ void fn_12_33178(u32 arg0) {
     if (--lbl_12_bss_1B758 > 0) {
         return;
     }
-    lbl_12_bss_1B75C[0] = 0;
-    lbl_12_bss_1B75C[1] = 0;
-    lbl_12_bss_1B75C[2] = 0;
+    lbl_12_bss_1B75C.capacity = 0;
+    lbl_12_bss_1B75C.active_count = 0;
+    lbl_12_bss_1B75C.objects = 0;
 }
 /* fzgx:end fn_12_33178 */
 
-/* fzgx:begin fn_12_331A8 noprologue */
-#include "types.h"
-
-typedef struct SFHHandle {
-    int state;
-    const unsigned char *header;
-    int header_size;
-    int version;
-} SFHHandle;
-
-typedef struct SFHObjectInfo {
-    int capacity;
-    int active_count;
-    SFHHandle *objects;
-} SFHObjectInfo;
-
-extern const char lbl_12_rodata_10A8[49];
-
-u32 lbl_12_bss_1B758;
+/* fzgx:begin fn_12_331A8 */
+s32 lbl_12_bss_1B758;
 SFHObjectInfo lbl_12_bss_1B75C;
 u32 lbl_12_bss_1B75C__fzgx_offset_C;
 
