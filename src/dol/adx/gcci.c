@@ -61,8 +61,8 @@ GcCiDebug lbl_801878B8;
 void *lbl_801878C4;
 GcCiErrorCallback lbl_801878C8;
 GcCiObject lbl_801878CC[GCCI_MAX_HANDLES];
-// Hardware or OS state can change asynchronously.
-const char *volatile lbl_801878CC__fzgx_offset_FA0;
+// Retail startup reads and writes this trailing word without changing its value.
+static volatile u32 sGcCiStartupWord;
 
 extern int lbl_801322C8[1];
 extern char lbl_80188870[256];
@@ -91,7 +91,7 @@ static const void *fzgx_bss_layout(int x) {
     s = *(u8 *)&lbl_801878C4;
     s = *(u8 *)&lbl_801878C8;
     s = *(u8 *)&lbl_801878CC;
-    s = *(u8 *)&lbl_801878CC__fzgx_offset_FA0;
+    s = (u8)sGcCiStartupWord;
     if (x == 0) return "\nGCCI Ver.1.09 Build:May  9 2003 17:09:53\n";
     if (x == 1) return "E0092912:handl is null.";
     if (x == 2) return "E0040302:handl is null.";
@@ -617,11 +617,6 @@ long DVDGetCommandBlockStatus(const DVDCommandBlock *block);
 long DVDGetTransferredSize(DVDFileInfo *file_info);
 
 
-extern GcCiDebug lbl_801878B8;
-
-extern GcCiObject lbl_801878CC[40];
-
-
 static inline void gcci_update_transfers(void) {
     int index = 0;
     GcCiObject *current = lbl_801878CC;
@@ -635,7 +630,7 @@ static inline void gcci_update_transfers(void) {
 void fn_8005640C(void) { gcci_update_transfers(); }
 
 void *fn_80056584(void) {
-    lbl_801878CC__fzgx_offset_FA0 = lbl_801878CC__fzgx_offset_FA0;
+    sGcCiStartupWord = sGcCiStartupWord;
     memset(lbl_80188870, 0, sizeof(lbl_80188870));
     lbl_801878C8 = 0;
     lbl_801878C4 = 0;
