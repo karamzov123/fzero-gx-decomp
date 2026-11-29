@@ -150,8 +150,8 @@ void *fn_1_D35D4(void *name, void *user) {
         return 0;
     }
 
-    size0 = (__lwbrx(lbl_1_bss_3BC0, 0) + 39) & ~31;
-    size1 = (__lwbrx(lbl_1_bss_3BC0, 4) + 31) & ~31;
+    size0 = (PPC_LWBRX(lbl_1_bss_3BC0, 0) + 39) & ~31;
+    size1 = (PPC_LWBRX(lbl_1_bss_3BC0, 4) + 31) & ~31;
 
     buffer0 = fn_1_45D0(lbl_801A6410, ((size1 + 31) & ~31) + 32, "mdlload.c", 0x7a);
     data = (u8 *)buffer0 + 32;
@@ -193,8 +193,8 @@ void *fn_1_D3768(void *name, void *user) {
         return 0;
     }
 
-    (void)__lwbrx(lbl_1_bss_3BC0, 0);
-    data_size = __lwbrx(lbl_1_bss_3BC0, 4);
+    (void)PPC_LWBRX(lbl_1_bss_3BC0, 0);
+    data_size = PPC_LWBRX(lbl_1_bss_3BC0, 4);
     aligned_size = (data_size + 0x1f) & ~0x1f;
     data = fn_1_45D0(lbl_801A6410, ((aligned_size + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x7a);
     result = (MdlModel *)((u8 *)data + 0x20);
@@ -242,8 +242,8 @@ void *fn_1_D38C4(void *name) {
         return 0;
     }
 
-    size = (__lwbrx(lbl_1_bss_3BC0, 0) + 0x27) & ~0x1f;
-    size2 = (__lwbrx(lbl_1_bss_3BC0, 4) + 0x1f) & ~0x1f;
+    size = (PPC_LWBRX(lbl_1_bss_3BC0, 0) + 0x27) & ~0x1f;
+    size2 = (PPC_LWBRX(lbl_1_bss_3BC0, 4) + 0x1f) & ~0x1f;
 
     data = fn_1_45D0(lbl_801A6410, ((size2 + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x1d6);
     aligned = (void *)(((u32)data + 0x3f) & ~0x1f);
@@ -287,8 +287,8 @@ void *fn_1_D3A4C(void *name) {
         return 0;
     }
 
-    value0 = __lwbrx(lbl_1_bss_3BC0, 0);
-    value1 = __lwbrx(lbl_1_bss_3BC0, 4);
+    value0 = PPC_LWBRX(lbl_1_bss_3BC0, 0);
+    value1 = PPC_LWBRX(lbl_1_bss_3BC0, 4);
     size = (value1 + 31) & ~31;
     ptr = (u32)fn_1_45D0(lbl_801A6410, (((size + 31) & ~31) + 32), "mdlload.c", 470);
     result = (ptr + 63) & ~31;

@@ -473,6 +473,7 @@ found:
 /* fzgx:end fn_1_12A350 */
 
 /* fzgx:begin fn_1_12A4B0 noprologue */
+#include "ppc_intrinsics.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/archive.h"
@@ -598,8 +599,8 @@ u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2) {
         }
         /* The archive header stores two little-endian 32-bit words. */
         hp = &lbl_1_bss_897AC__fzgx_offset_1B14[0];
-        (void)__lwbrx(hp, 0);
-        size = __lwbrx(hp, 4);
+        (void)PPC_LWBRX(hp, 0);
+        size = PPC_LWBRX(hp, 4);
         aligned = (size + 0x1F) & ~0x1F;
         if (arg2 != 0) {
             tmp = (u32)fn_1_45D0(lbl_801A6410, aligned, strings + 8, 0xC1);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_win.h"
 #include "font.h"
@@ -245,7 +246,7 @@ static inline u32 swap32(u32 value) {
     u32 temp;
 
     temp = value;
-    return __lwbrx(&temp, 0);
+    return PPC_LWBRX(&temp, 0);
 }
 
 void fn_1_15B970(BgWinStringTable *obj) {

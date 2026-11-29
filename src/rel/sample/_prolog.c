@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 
 /* the key string lives in .rodata, so the file builds its literals read-only */
 #pragma readonly_strings on
@@ -46,15 +47,15 @@ u32 _prolog(void) {
     name = (u8 *)(((u32)&loc_47.a[3] & ~0x3));
     lab_t0 = name;
     t3 = memset(lab_t0, 98, 40);
-    __stwbrx(*(u32 *)magic ^ 11566, name, 0);
+    PPC_STWBRX(*(u32 *)magic ^ 11566, name, 0);
     key = v1 - 0x461CB145;
     name[2] += 0x10;
     name[3] += 0x27;
-    __stwbrx(key,name,4);
+    PPC_STWBRX(key,name,4);
     name[16] = name[15] = key >> 8;
     name[11] = name[6];
     name[12] = name[7];
-    half = __lhbrx(name,10) + 0x203;
+    half = PPC_LHBRX(name,10) + 0x203;
     *(u16 *)(name+8) = half;
     name[14] = half;
     name[13] = half >> 8;
@@ -134,8 +135,8 @@ u32 *fn_18_444(Fn18_444_Args *args) {
     src = args->src;
     callback = args->callback;
     out = args->dst;
-    end = __lwbrx(src, 0) + 8;
-    size = __lwbrx(src, 4);
+    end = PPC_LWBRX(src, 0) + 8;
+    size = PPC_LWBRX(src, 4);
     if (end == 0 || size == 0) {
         return NULL;
     }

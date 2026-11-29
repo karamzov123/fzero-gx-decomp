@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "sofdec/mpvmc_ppc_h2.h"
 #include "sofdec/mpvmc_ppc.h"
 
@@ -35,7 +36,7 @@ void fn_12_D42C(MPVMCContext *context) {
     for (row = 0; row < 8; row++) {
         top0 = reference0[0];
         bottom0 = reference1[0];
-        __dcbt((void *)reference1, stride);
+        PPC_DCBT((void *)reference1, stride);
         top1 = reference0[1];
         bottom1 = reference1[1];
         sum0 = (u32)top0 + (u32)top1 + (u32)bottom0 + (u32)bottom1 + 2;
@@ -223,7 +224,7 @@ void fn_12_D948(MPVMCContext *context) {
  * is chosen by the source address modulo 8 (see sofdec/mpvmc_ppc.h). */
 void fn_12_DC78(MPVMCContext *context) {
     register const u8 *s = context->reference0;
-    __dcbt((void *)s, 0);
+    PPC_DCBT((void *)s, 0);
     switch ((u32)s & 7) {
     case 0: {
         MPVMC08_COPY_AL0(context, s);

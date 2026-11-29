@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 typedef struct MovieModule MovieModule;
 #include "sfxmc.h"
 #include "psvec_quant.h"
@@ -116,9 +117,9 @@ extern void fn_12_1EF80(MPVMCContext *context);
 
 /* One 8x8 block row pair: two 8-byte rows a stride apart, then advance two rows. */
 #define ROW2_DCBZ(_n) \
-    __dcbz(d, 0); \
+    PPC_DCBZ(d, 0); \
     f0 = *(f64 *)s; \
-    __dcbz(d, (_n) * 8); \
+    PPC_DCBZ(d, (_n) * 8); \
     f1 = *(f64 *)(s + (_n) * 8); \
     s += (_n) * 16; \
     *(f64 *)d = f0; \
@@ -135,7 +136,7 @@ extern void fn_12_1EF80(MPVMCContext *context);
 
 /* One 16-byte row, then advance one row. */
 #define ROW16_DCBZ(_n) \
-    __dcbz(d, 0); \
+    PPC_DCBZ(d, 0); \
     f0 = *(f64 *)s; \
     f1 = *(f64 *)(s + 8); \
     s += (_n) * 8; \
@@ -227,6 +228,7 @@ void fn_12_11860(MovieModule *module, s32 count) {
 /* fzgx:end fn_12_11860 */
 
 /* fzgx:begin fn_12_118E8 noprologue */
+#include "ppc_intrinsics.h"
 /* --- rel/movie_module/fn_12_118E8.c --- */
 typedef struct McBiSrc {
     u8 pad_0[4];
@@ -270,10 +272,10 @@ void fn_12_118E8(McBiSrc *src, McDst *out, s32 cbp) {
             if (((u32)d & 0x1F) == 0) {
                 coef += 64;
                 for (j = 4; j != 0; j--) {
-                    __dcbz(d, 0);
+                    PPC_DCBZ(d, 0);
                     sfxmc_avg_row0(pred0, pred1, d);
                     d += stride;
-                    __dcbz(d, 0);
+                    PPC_DCBZ(d, 0);
                     sfxmc_avg_row1(pred0, pred1, d);
                     d += stride;
                     pred0 += 0x10;
@@ -292,10 +294,10 @@ void fn_12_118E8(McBiSrc *src, McDst *out, s32 cbp) {
             }
         } else if (((u32)d & 0x1F) == 0) {
             for (j = 4; j != 0; j--) {
-                __dcbz(d, 0);
+                PPC_DCBZ(d, 0);
                 sfxmc_avg_add_row0(coef, pred0, pred1, d);
                 d += stride;
-                __dcbz(d, 0);
+                PPC_DCBZ(d, 0);
                 sfxmc_avg_add_row1(coef, pred0, pred1, d);
                 d += stride;
                 pred0 += 0x10;
@@ -319,6 +321,7 @@ void fn_12_118E8(McBiSrc *src, McDst *out, s32 cbp) {
 /* fzgx:end fn_12_118E8 */
 
 /* fzgx:begin fn_12_11CE0 noprologue */
+#include "ppc_intrinsics.h"
 /* --- rel/movie_module/fn_12_11CE0.c --- */
 typedef struct McSrc {
     u8 pad_0[4];
@@ -361,36 +364,36 @@ u32 fn_12_11CE0(McSrc *src, McDst *out, s32 cbp) {
             next_coef = coef + 64;
             n = stride / 8;
             if (((u32)d & 0x1F) == 0) {
-                __dcbz(d, 0);
+                PPC_DCBZ(d, 0);
                 f8 = ((f64 *)pred)[0];
                 f9 = ((f64 *)pred)[1];
                 f10 = ((f64 *)pred)[2];
                 f11 = ((f64 *)pred)[3];
                 *(f64 *)d = f8;
                 q = d + n * 8;
-                __dcbz(q, 0);
+                PPC_DCBZ(q, 0);
                 *(f64 *)q = f9;
                 q += n * 8;
-                __dcbz(q, 0);
+                PPC_DCBZ(q, 0);
                 *(f64 *)q = f10;
                 q += n * 8;
-                __dcbz(q, 0);
+                PPC_DCBZ(q, 0);
                 *(f64 *)q = f11;
                 q += n * 8;
-                __dcbz(q, 0);
+                PPC_DCBZ(q, 0);
                 f8 = ((f64 *)pred)[4];
                 f9 = ((f64 *)pred)[5];
                 f10 = ((f64 *)pred)[6];
                 f11 = ((f64 *)pred)[7];
                 *(f64 *)q = f8;
                 q += n * 8;
-                __dcbz(q, 0);
+                PPC_DCBZ(q, 0);
                 *(f64 *)q = f9;
                 q += n * 8;
-                __dcbz(q, 0);
+                PPC_DCBZ(q, 0);
                 *(f64 *)q = f10;
                 q += n * 8;
-                __dcbz(q, 0);
+                PPC_DCBZ(q, 0);
                 *(f64 *)q = f11;
             } else {
                 f8 = ((f64 *)pred)[0];
@@ -419,10 +422,10 @@ u32 fn_12_11CE0(McSrc *src, McDst *out, s32 cbp) {
             pred += 0x40;
         } else if (((u32)d & 0x1F) == 0) {
             for (j = 4; j != 0; j--) {
-                __dcbz(d, 0);
+                PPC_DCBZ(d, 0);
                 sfxmc_add_row0(coef, pred, d);
                 d += stride;
-                __dcbz(d, 0);
+                PPC_DCBZ(d, 0);
                 sfxmc_add_row1(coef, pred, d);
                 d += stride;
                 pred += 0x10;
@@ -745,16 +748,16 @@ void fn_12_12324(u8 *src, u32 *table, void *unused) {
         q += 2;
         if (((u32)p & 0x1F) == 0) {
             for (i = 2; i != 0; i--) {
-                __dcbz(p, 0);
+                PPC_DCBZ(p, 0);
                 psq3_row(src, p);
                 p += stride;
-                __dcbz(p, 0);
+                PPC_DCBZ(p, 0);
                 psq3_row(src + 0x10, p);
                 p += stride;
-                __dcbz(p, 0);
+                PPC_DCBZ(p, 0);
                 psq3_row(src + 0x20, p);
                 p += stride;
-                __dcbz(p, 0);
+                PPC_DCBZ(p, 0);
                 psq3_row(src + 0x30, p);
                 p += stride;
                 src += 0x40;

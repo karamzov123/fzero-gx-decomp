@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 extern int sprintf(char *, const char *, ...);
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/som.h"
@@ -71,8 +72,8 @@ u32 *fn_1_1304C(SomSource *source, void *image) {
     header[1] |= fn_1_1361C(file, buffers) << 8;
     header[1] |= fn_1_1361C(file, buffers);
 
-    end = __lwbrx(header, 0) + 8;
-    size = __lwbrx(header, 4);
+    end = PPC_LWBRX(header, 0) + 8;
+    size = PPC_LWBRX(header, 4);
     if (end == 0 || size == 0) {
         return 0;
     }

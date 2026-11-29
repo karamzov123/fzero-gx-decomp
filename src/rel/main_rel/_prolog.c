@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 
 extern struct ArenaData lbl_1_data_8;
@@ -61,6 +62,7 @@ extern u32 fn_1_3C18(s32);
 
 /* fzgx:begin _prolog noprologue */
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "dolphin/hw_regs.h"
 
 #pragma section code_type ".fzgxpool"
@@ -836,7 +838,7 @@ void fn_1_95C(void) {
             machine = (u32 *)(data + fn_1_15C35C(3, 8, 4, 20) * 0xB4 - i * 0xB4);
             for (w = 0, dst = machine; w < 45; dst++, w++) {
                 if (w != 18) {
-                    *dst = __lwbrx(machine, w * 4);
+                    *dst = PPC_LWBRX(machine, w * 4);
                 }
             }
             machine[0] = (u32)name;
@@ -852,7 +854,7 @@ void fn_1_95C(void) {
                 part = (u32 *)(group + fn_1_15C35C(10, 3, 8, 2) * 0xB4 - i * 0xB4);
                 for (w = 0, dst = part; w < 45; dst++, w++) {
                     if (w != 18) {
-                        *dst = __lwbrx(part, w * 4);
+                        *dst = PPC_LWBRX(part, w * 4);
                     }
                 }
                 part[0] = (u32)name;
@@ -926,6 +928,7 @@ void fn_1_E9C(void) {
 
 /* fzgx:begin fn_1_ECC noprologue */
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 
 typedef void (*Fn)(void);

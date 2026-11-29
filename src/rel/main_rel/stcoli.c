@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 
 typedef struct Fn1_1384C_Found Fn1_1384C_Found;
 
@@ -535,8 +536,8 @@ void fn_1_13B98(s32 course, s32 initModels) {
         fn_1_45730("stage/COLI_COURSE01.lz", file);
     }
     fn_1_458A0(file, lbl_1_bss_3BC0, 0x20, 0);
-    compSize = (__lwbrx(lbl_1_bss_3BC0, 0) + 0x27) & ~0x1F;
-    uncompSize = (__lwbrx(lbl_1_bss_3BC0, 4) + 0x1F) & ~0x1F;
+    compSize = (PPC_LWBRX(lbl_1_bss_3BC0, 0) + 0x27) & ~0x1F;
+    uncompSize = (PPC_LWBRX(lbl_1_bss_3BC0, 4) + 0x1F) & ~0x1F;
     uncompData = fn_1_45D0(lbl_801A6410, uncompSize, "stcoli.c", 0x181);
     compData = fn_1_45D0(lbl_801A6410, compSize, "stcoli.c", 0x182);
     if (fn_1_458A0(file, compData, compSize, 0) < 0) {

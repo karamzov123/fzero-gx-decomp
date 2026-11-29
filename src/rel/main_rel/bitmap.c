@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bitmap.h"
 
@@ -92,8 +93,8 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
  len=strlen(name);
  if(len>=3 && (len += (u32)name, strncmp((const char *)len-3,lbl_1_data_1A364,3)==0)) {
   if(fn_1_458A0(&info,lbl_1_bss_3E000,0x20,0)<0) return 0;
-  sizeA=(__lwbrx(lbl_1_bss_3E000,0)+0x27)&~0x1F;
-  sizeB=(__lwbrx(lbl_1_bss_3E000,4)+0x1F)&~0x1F;
+  sizeA=(PPC_LWBRX(lbl_1_bss_3E000,0)+0x27)&~0x1F;
+  sizeB=(PPC_LWBRX(lbl_1_bss_3E000,4)+0x1F)&~0x1F;
   if(arg3!=0) {
    if(arg2!=0) {
     arena=OSGetArenaHi();

@@ -5200,6 +5200,7 @@ u32 fn_1_12860(u32 arg0, u32 arg1) {
 /* fzgx:end fn_1_12860 */
 
 /* fzgx:begin fn_1_1289C noprologue */
+#include "ppc_intrinsics.h"
 typedef struct LiveCameraLzssArgs {
     u8 *src;
     u8 *dst;
@@ -5226,8 +5227,8 @@ u32 *fn_1_1289C(u32 *raw_args) {
     src = args->src;
     callback = args->callback;
     out = args->dst;
-    end = __lwbrx(src, 0) + 8;
-    size = __lwbrx(src, 4);
+    end = PPC_LWBRX(src, 0) + 8;
+    size = PPC_LWBRX(src, 4);
     if (end == 0 || size == 0) {
         return NULL;
     }
@@ -5283,6 +5284,7 @@ u32 *fn_1_1289C(u32 *raw_args) {
 /* fzgx:end fn_1_1289C */
 
 /* fzgx:begin fn_1_12B88 noprologue */
+#include "ppc_intrinsics.h"
 #include "rel/main_rel/live_camera.h"
 #include "rel/main_rel/live_camera.h"
 #include "psvec.h"
@@ -5507,8 +5509,8 @@ u32 fn_1_12B88(char *path, u8 *out, u8 *ctx) {
     hdr[1] |= fn_1_1350C(&file, ctx) << 16;
     hdr[1] |= fn_1_1350C(&file, ctx) << 8;
     hdr[1] |= fn_1_1350C(&file, ctx);
-    end = __lwbrx(hdr, 0) + 8;
-    size = __lwbrx(hdr, 4);
+    end = PPC_LWBRX(hdr, 0) + 8;
+    size = PPC_LWBRX(hdr, 4);
     if (end == 0 || size == 0) {
         return 0;
     }

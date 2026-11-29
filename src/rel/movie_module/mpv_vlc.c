@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 
 typedef struct DivResult {
     s32 quot;
@@ -1164,9 +1165,9 @@ void fn_12_11254(MovieModule *movie, s32 frame) {
 
 /* One 8x8 block row pair: two 8-byte rows a stride apart, then advance two rows. */
 #define ROW2_DCBZ(_n) \
-    __dcbz(d, 0); \
+    PPC_DCBZ(d, 0); \
     f0 = *(f64 *)s; \
-    __dcbz(d, (_n) * 8); \
+    PPC_DCBZ(d, (_n) * 8); \
     f1 = *(f64 *)(s + (_n) * 8); \
     s += (_n) * 16; \
     *(f64 *)d = f0; \
@@ -1183,7 +1184,7 @@ void fn_12_11254(MovieModule *movie, s32 frame) {
 
 /* One 16-byte row, then advance one row. */
 #define ROW16_DCBZ(_n) \
-    __dcbz(d, 0); \
+    PPC_DCBZ(d, 0); \
     f0 = *(f64 *)s; \
     f1 = *(f64 *)(s + 8); \
     s += (_n) * 8; \

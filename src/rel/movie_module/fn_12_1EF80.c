@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 
 /* --- rel/movie_module/fn_12_1EF80.c --- */
 /* --- rel/movie_module/fn_12_1EF80.c --- */
@@ -31,7 +32,7 @@ void fn_12_1EF80(MPVMCContext *context) {
     reference1 = context->reference1;
     destination = (u32 *)context->destination;
     for (row = 0; row < 16; row++) {
-        __dcbt((void *)reference1, stride);
+        PPC_DCBT((void *)reference1, stride);
         a0 = reference0[0];
         b0 = reference1[0];
         a1 = reference0[1];
@@ -110,7 +111,7 @@ void fn_12_1F1AC(MPVMCContext *context) {
     switch ((u32)s & 3) {
     case 0:
         for (i = 0; i < 16; i++) {
-            __dcbt((void *)s, stride);
+            PPC_DCBT((void *)s, stride);
             w0 = ((const u32 *)s)[0];
             w1 = ((const u32 *)s)[1];
             w2 = ((const u32 *)s)[2];
@@ -134,7 +135,7 @@ void fn_12_1F1AC(MPVMCContext *context) {
     case 1:
         s -= 1;
         for (i = 0; i < 16; i++) {
-            __dcbt((void *)s, stride);
+            PPC_DCBT((void *)s, stride);
             v0 = ((const u32 *)s)[0];
             v1 = ((const u32 *)s)[1];
             v3 = ((const u32 *)s)[3];
@@ -162,7 +163,7 @@ void fn_12_1F1AC(MPVMCContext *context) {
     case 2:
         s -= 2;
         for (i = 0; i < 16; i++) {
-            __dcbt((void *)s, stride);
+            PPC_DCBT((void *)s, stride);
             v0 = ((const u32 *)s)[0];
             v1 = ((const u32 *)s)[1];
             v2 = ((const u32 *)s)[2];
@@ -190,7 +191,7 @@ void fn_12_1F1AC(MPVMCContext *context) {
     case 3:
         s -= 3;
         for (i = 0; i < 16; i++) {
-            __dcbt((void *)s, stride);
+            PPC_DCBT((void *)s, stride);
             w0 = ((const u32 *)s)[0];
             a0 = ((const u32 *)s)[1];
             a1 = ((const u32 *)s)[2];
@@ -228,11 +229,11 @@ void fn_12_1F61C(MPVMCContext *context) {
     reference0 = context->reference0;
     output = (u32 *)context->destination;
     stride = context->reference_stride;
-    __dcbt((void *)reference1, 0);
+    PPC_DCBT((void *)reference1, 0);
     switch ((unsigned long)reference0 & 3) {
     case 0:
         for (row = 0; row < 16; row++) {
-            __dcbt((void *)reference1, stride);
+            PPC_DCBT((void *)reference1, stride);
             left0 = ((const u32 *)reference0)[0];
             right0 = ((const u32 *)reference1)[0];
             left1 = ((const u32 *)reference0)[1];
@@ -261,7 +262,7 @@ void fn_12_1F61C(MPVMCContext *context) {
         reference0 -= 1;
         reference1 -= 1;
         for (row = 0; row < 16; row++) {
-            __dcbt((void *)reference1, stride);
+            PPC_DCBT((void *)reference1, stride);
             left1 = ((const u32 *)reference0)[1];
             right1 = ((const u32 *)reference1)[1];
             left2 = ((const u32 *)reference0)[2];
@@ -300,7 +301,7 @@ void fn_12_1F61C(MPVMCContext *context) {
         reference0 -= 2;
         reference1 -= 2;
         for (row = 0; row < 16; row++) {
-            __dcbt((void *)reference1, stride);
+            PPC_DCBT((void *)reference1, stride);
             left1 = ((const u32 *)reference0)[1];
             right1 = ((const u32 *)reference1)[1];
             left2 = ((const u32 *)reference0)[2];
@@ -339,7 +340,7 @@ void fn_12_1F61C(MPVMCContext *context) {
         reference0 -= 3;
         reference1 -= 3;
         for (row = 0; row < 16; row++) {
-            __dcbt((void *)reference1, stride);
+            PPC_DCBT((void *)reference1, stride);
             left1 = ((const u32 *)reference0)[1];
             right1 = ((const u32 *)reference1)[1];
             left2 = ((const u32 *)reference0)[2];
@@ -379,7 +380,7 @@ void fn_12_1F61C(MPVMCContext *context) {
 
 void fn_12_1FADC(MPVMCContext *context) {
     const u8 *s = context->reference0;
-    __dcbt((void *)s, 0);
+    PPC_DCBT((void *)s, 0);
     switch ((u32)s & 7) {
     case 0: {
         s32 stride = context->reference_stride;
@@ -541,7 +542,7 @@ void fn_12_1FADC(MPVMCContext *context) {
         d = (u32 *)context->destination;
         stride = context->reference_stride;
         for (i = 0; i < 16; i++) {
-            __dcbt((void *)p, stride);
+            PPC_DCBT((void *)p, stride);
             w0 = *(const u32 *)(p - 1);
             w1 = *(const u32 *)(p + 3);
             w2 = *(const u32 *)(p + 7);
@@ -573,7 +574,7 @@ void fn_12_1FADC(MPVMCContext *context) {
         d = (u32 *)context->destination;
         stride = context->reference_stride;
         for (i = 0; i < 16; i++) {
-            __dcbt((void *)p, stride);
+            PPC_DCBT((void *)p, stride);
             w0 = *(const u32 *)(p - 3);
             w1 = *(const u32 *)(p + 1);
             w2 = *(const u32 *)(p + 5);
