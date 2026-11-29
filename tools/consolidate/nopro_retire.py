@@ -114,6 +114,31 @@ def main():
         for fn, body in acc: by_tu[tu].append((fn, body))
     for tu, acc in sorted(by_tu.items(), key=lambda x: -len(x[1]))[:15]: print(f'  {len(acc):4d} {tu}')
     if not apply: return
+    # The comparison canonicalizes compiler-private literal names. Carry the
+    # measured old-to-new names into the affected unit's pool bindings too.
+    # Do not guess bindings for other regions from a GFZE01-only compile.
+    by_source = {u['source']: u for u in units}
+    pool_updates = 0
+    for tu, src, acc, st, *extra in results:
+        if not acc:
+            continue
+        rename = extra[0]
+        unit = by_source[src]
+        pool = unit.get('pool', {})
+        regional_pools = unit.get('pool_for', {})
+        if any(k in rename for p in regional_pools.values() for k in p):
+            raise ValueError(f'{src}: regional pool mappings require separate evidence')
+        changed = {k: rename[k] for k in pool if k in rename}
+        if not changed:
+            continue
+        if regional_pools or set(unit.get('matching_for', [])) != {'GFZE01'}:
+            raise ValueError(f'{src}: regional pool mappings require separate evidence')
+        new_pool = {rename.get(k, k): v for k, v in pool.items()}
+        if len(new_pool) != len(pool):
+            raise ValueError(f'{src}: literal rename collides with an existing binding')
+        unit['pool'] = new_pool
+        pool_updates += 1
+        print(src, 'pool renames', changed)
     for tu, acc in by_tu.items():
         p = pathlib.Path('src', tu); txt = p.read_text()
         for fn, body in acc:
@@ -123,6 +148,10 @@ def main():
             body = body if body.endswith('\n') else body + '\n'
             txt = txt[:m.start()] + f'/* fzgx:begin {fn}{flags} */\n' + body + f'/* fzgx:end {fn} */' + txt[m.end():]
         p.write_text(txt)
+    if pool_updates:
+        out = json.dumps(units, indent=2) + '\n'
+        out = re.sub(r'"matching_for": \[\n\s+([^\]]+?)\n\s+\]', lambda mm: '"matching_for": [' + ', '.join(x.strip() for x in mm.group(1).split(',')) + ']', out)
+        pathlib.Path('config/GFZE01/units.json').write_text(out)
     print('applied', tot)
 
 if __name__ == '__main__':
