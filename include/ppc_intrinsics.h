@@ -27,21 +27,21 @@
 
 #else
 
-#include <math.h>
+/* No host <math.h> / <string.h>: the game declares its own libc (MSL), and the host headers'
+   prototypes conflict with those declarations. Compiler builtins need no header. */
 #include <stddef.h>
 #include <stdint.h>
-#include <string.h>
 
 static inline f64 ppc_fabs(f64 x) {
-    return fabs(x);
+    return __builtin_fabs(x);
 }
 
 static inline f32 ppc_fabsf(f32 x) {
-    return (f32)fabs((f64)x);
+    return (f32)__builtin_fabs((f64)x);
 }
 
 static inline f64 ppc_frsqrte(f64 x) {
-    return 1.0 / sqrt(x);
+    return 1.0 / __builtin_sqrt(x);
 }
 
 static inline s32 ppc_abs(s32 x) {
@@ -89,7 +89,7 @@ static inline void ppc_stwbrx(u32 val, void *base, s32 off) {
 
 static inline void ppc_dcbz(void *base, s32 off) {
     uintptr_t addr = ((uintptr_t)((u8 *)base + off)) & ~(uintptr_t)31;
-    memset((void *)addr, 0, 32);
+    __builtin_memset((void *)addr, 0, 32);
 }
 
 static inline void ppc_dcbt(const void *base, s32 off) {
