@@ -13,6 +13,8 @@
  * kernels in a new header. See include/mathutil.h.
  */
 
+#ifdef __MWERKS__
+
 /* a . b accumulated in one register (SMB1 counterpart: mathutil_vec_dot_prod): loads
  * x1, x2, y1, y2, z1, z2, then fmuls/fmadds/fmadds. Validated 2026-11-08 (GC/1.3.2
  * -O4,p) on main_rel fn_1_DEDC4, four calls: with a C dot product the best body
@@ -33,5 +35,12 @@ static inline f32 mathutil_vec_dot_prod(register Vec3 *a, register Vec3 *b) {
     }
     return result;
 }
+
+#else
+
+/* Other compilers (ports). */
+static inline f32 mathutil_vec_dot_prod(Vec3 *a, Vec3 *b) { return a->x * b->x + a->y * b->y + a->z * b->z; }
+
+#endif  /* __MWERKS__ */
 
 #endif  // MATHUTIL_VEC_DOT_PROD_H

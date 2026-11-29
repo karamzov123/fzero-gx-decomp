@@ -13,6 +13,8 @@
  * kernels in a new header. See include/mathutil.h.
  */
 
+#ifdef __MWERKS__
+
 /* mtxA translation = v (SMB1 counterpart: mathutil_mtxA_set_translate). Validated
  * 2026-11-08 (GC/1.3.2 -O4,p) on main_rel fn_1_98F28 (trail sprites, once per trail).
  * The C spelling (three LC_MTX stores) hoists 0xE000 into a callee-saved register for the
@@ -32,5 +34,19 @@ static inline void mathutil_mtxA_set_translate(register Vec3 *v) {
         stfs z, 0x2C(mtxA)
     }
 }
+
+#else
+
+#include "mathutil_lc.h"
+
+/* Other compilers (ports): matrix A's translation column = v. */
+static inline void mathutil_mtxA_set_translate(Vec3 *v) {
+    f32 x = v->x, y = v->y, z = v->z;
+    mathutilData->mtxA[0][3] = x;
+    mathutilData->mtxA[1][3] = y;
+    mathutilData->mtxA[2][3] = z;
+}
+
+#endif  /* __MWERKS__ */
 
 #endif  // MATHUTIL_MTXA_SET_TRANSLATE_H

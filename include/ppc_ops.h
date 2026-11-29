@@ -12,6 +12,8 @@
  * MWCC 1.3.2 treats `__dcbi` as an ordinary external call, and intrinsics.h /
  * ppc_intrinsics.h are not available to the project. */
 
+#ifdef __MWERKS__
+
 /* dcbi base, offset. Validated 2026-11-04 (probe compile, GC/1.3.2 -O4,p): retail movie_module
  * fn_12_D038's thirteen-iteration loop of seven `dcbi r4, r3; addi r3, r3, 0x20` is reproduced
  * instruction for instruction by `off += 0x20` around seven calls per iteration. */
@@ -35,5 +37,15 @@ static inline s64 ppc_get_time_base(void) {
     }
     return ((s64)hi << 32) | lo;
 }
+
+#else
+
+/* Other compilers (ports): no data cache to invalidate; the time base comes from the platform
+ * layer, which provides the SDK's OSGetTime. */
+s64 OSGetTime(void);
+static inline void ppc_dcbi(void *base, s32 offset) { (void)base; (void)offset; }
+static inline s64 ppc_get_time_base(void) { return OSGetTime(); }
+
+#endif  /* __MWERKS__ */
 
 #endif  // PPC_OPS_H

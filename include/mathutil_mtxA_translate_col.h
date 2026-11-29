@@ -13,6 +13,8 @@
  * kernels in a new header. See include/mathutil.h.
  */
 
+#ifdef __MWERKS__
+
 /* mtxA translation += column 2 of mtxA * d, in place (mtxA is the locked-cache matrix).
  * No exact SMB1 counterpart: SMB1's mathutil_unk_inline computes the same
  * col2 * a + translate with the same load/fmadds order, but stores the result to a Vec;
@@ -65,5 +67,22 @@ static inline void mathutil_mtxA_translate_x(register f32 d) {
         stfs z, 0x2C(mtxA)
     }
 }
+
+#else
+
+#include "mathutil_lc.h"
+
+/* Other compilers (ports): matrix A's translation column += column c * d. */
+static inline void mathutil_mtxA_translate_col_(int c, f32 d) {
+    f32 (*m)[4] = mathutilData->mtxA;
+    f32 x = m[0][c] * d + m[0][3], y = m[1][c] * d + m[1][3], z = m[2][c] * d + m[2][3];
+    m[0][3] = x;
+    m[1][3] = y;
+    m[2][3] = z;
+}
+static inline void mathutil_mtxA_translate_z(f32 d) { mathutil_mtxA_translate_col_(2, d); }
+static inline void mathutil_mtxA_translate_x(f32 d) { mathutil_mtxA_translate_col_(0, d); }
+
+#endif  /* __MWERKS__ */
 
 #endif  // MATHUTIL_MTXA_TRANSLATE_COL_H

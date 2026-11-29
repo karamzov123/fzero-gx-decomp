@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+#ifdef __MWERKS__
+
 /* Paired-single fill kernel, kept out of psvec.h on purpose: adding any inline function to a
  * header shifts MWCC's anonymous literal numbering (@N) in every unit that includes it, and
  * the pool maps of matched units (units.json `pool`, e.g. live_camera fn_1_EBE4 @44) are keyed
@@ -25,5 +27,16 @@ static inline void psvec_fill4(register void *dst, register f32 v) {
         psq_st v, 40(dst), 0, 0
     }
 }
+
+#else
+
+/* Other compilers (ports): twelve consecutive floats = v. */
+static inline void psvec_fill4(void *dst, f32 v) {
+    f32 *o = (f32 *)dst;
+    int i;
+    for (i = 0; i < 12; i++) o[i] = v;
+}
+
+#endif  /* __MWERKS__ */
 
 #endif  // PSVEC_FILL_H
