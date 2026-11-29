@@ -383,6 +383,7 @@ rel/main_rel/_prolog/fn_1_634.c:
 
 rel/main_rel/ranking_b/fn_1_1577D0.c:
 	.text       start:0x001577D0 end:0x001586A8 align:4
+	.rodata     start:0x0000D920 end:0x0000D958 align:8
 	.data       start:0x0004C788 end:0x0004C7D0 align:8
 	.bss        start:0x0008F568 end:0x0008F588 align:8
 
@@ -2407,7 +2408,10 @@ rel/main_rel/data/lbl_1_rodata_83C0.c:
 	.rodata     start:0x000083C0 end:0x000092C0 align:8
 
 rel/main_rel/data/lbl_1_rodata_D5B8.c:
-	.rodata     start:0x0000D5B8 end:0x0000DAE8 align:8
+	.rodata     start:0x0000D5B8 end:0x0000D920 align:8
+
+rel/main_rel/data/lbl_1_rodata_D958.c:
+	.rodata     start:0x0000D958 end:0x0000DAE8 align:8
 
 rel/main_rel/data/lbl_1_rodata_DAF8.c:
 	.rodata     start:0x0000DAF8 end:0x0000DD5C align:8
