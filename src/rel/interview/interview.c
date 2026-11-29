@@ -861,6 +861,7 @@ void fn_17_C9C(void) {
 /* fzgx:end fn_17_C9C */
 
 /* fzgx:begin fn_17_DB4 noprologue */
+#include "game/pad.h"
 #include "types.h"
 
 /* local view of the record lbl_17_bss_10 points to */
@@ -1062,22 +1063,22 @@ void fn_17_DB4(void) {
     fn_1_A8E78(fzgx_pool_data_63F14);
     fn_1_A8E78(fzgx_pool_data_63F2C);
     mode = fzgx_obj_lbl_17_bss_10;
-    if (__rlwinm(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_10, 29, 31, 31) ||
-        __rlwinm(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_12, 29, 31, 31)) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_10, 3) ||
+        PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_12, 3)) {
         dir = -1;
-    } else if (__rlwinm(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_10, 30, 31, 31) ||
-               __rlwinm(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_12, 30, 31, 31)) {
+    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_10, 2) ||
+               PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_12, 2)) {
         dir = 1;
     } else {
         dir = 0;
     }
     /* retail stores a halfword at 0xFC (sth), though symbols.txt typed the slice lbl_17_bss_FA (now lbl_17_bss_D8+0x22) as byte data */
     lbl_17_bss_FA__fzgx_offset_2 = (lbl_17_bss_FA__fzgx_offset_2 + dir + 5) % 5;
-    if (__rlwinm(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_10, 0, 31, 31) ||
-        __rlwinm(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_12, 0, 31, 31)) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_10, 0) ||
+        PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_12, 0)) {
         dir = -1;
-    } else if (__rlwinm(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_10, 31, 31, 31) ||
-               __rlwinm(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_12, 31, 31, 31)) {
+    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_10, 1) ||
+               PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_12, 1)) {
         dir = 1;
     } else {
         dir = 0;
@@ -1536,6 +1537,7 @@ void fn_17_1798(void) {
 /* fzgx:end fn_17_1798 */
 
 /* fzgx:begin fn_17_1DA4 noprologue */
+#include "game/pad.h"
 #include "types.h"
 
 typedef struct {
@@ -1711,13 +1713,13 @@ void fn_17_1DA4(void) {
         }
         lbl_17_bss_FA__fzgx_offset_2E = 0;
     }
-    if ((__rlwinm(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_10, 29, 31, 31) ||
-         __rlwinm(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_12, 29, 31, 31)) &&
+    if ((PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_10, 3) ||
+         PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_12, 3)) &&
         lbl_17_bss_FA__fzgx_offset_2E) {
         dir = -1;
         fn_1_A2D84(0xA91A0500);
-    } else if ((__rlwinm(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_10, 30, 31, 31) ||
-                __rlwinm(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_12, 30, 31, 31)) &&
+    } else if ((PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_10, 2) ||
+                PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_12, 2)) &&
                lbl_17_bss_FA__fzgx_offset_2E) {
         dir = 1;
         fn_1_A2D84(0xA91A0500);

@@ -3712,6 +3712,7 @@ void fn_1_14BFB8(void) {
 /* fzgx:end fn_1_14BFB8 */
 
 /* fzgx:begin fn_1_14BFD8 noprologue */
+#include "game/pad.h"
 #include "types.h"
 
 typedef struct InputButtons {
@@ -3788,10 +3789,10 @@ void fn_1_14BFD8(s16 port, u8 *sel, s32 arg2) {
     InputButtons *trig;
     u8 unk_30;
 
-    blocked = __rlwinm(lbl_1_bss_9F8[port].unk_0.button, 29, 31, 31) || __rlwinm(lbl_1_bss_9F8[port].unk_0.unk_2, 29, 31, 31) || __rlwinm(lbl_1_bss_9F8[port].unk_0.button, 30, 31, 31) || __rlwinm(lbl_1_bss_9F8[port].unk_0.unk_2, 30, 31, 31);
+    blocked = PAD_BIT(lbl_1_bss_9F8[port].unk_0.button, 3) || PAD_BIT(lbl_1_bss_9F8[port].unk_0.unk_2, 3) || PAD_BIT(lbl_1_bss_9F8[port].unk_0.button, 2) || PAD_BIT(lbl_1_bss_9F8[port].unk_0.unk_2, 2);
     padPressed(port, &trig);
-    left = (__rlwinm(lbl_1_bss_9F8[port].unk_10.button, 0, 31, 31) || __rlwinm(lbl_1_bss_9F8[port].unk_10.unk_2, 0, 31, 31)) && !blocked;
-    right = (__rlwinm(lbl_1_bss_9F8[port].unk_10.button, 31, 31, 31) || __rlwinm(lbl_1_bss_9F8[port].unk_10.unk_2, 31, 31, 31)) && !blocked;
+    left = (PAD_BIT(lbl_1_bss_9F8[port].unk_10.button, 0) || PAD_BIT(lbl_1_bss_9F8[port].unk_10.unk_2, 0)) && !blocked;
+    right = (PAD_BIT(lbl_1_bss_9F8[port].unk_10.button, 1) || PAD_BIT(lbl_1_bss_9F8[port].unk_10.unk_2, 1)) && !blocked;
     confirm = (trig->button >> 10) & 1;
 
     if (sel != NULL) {

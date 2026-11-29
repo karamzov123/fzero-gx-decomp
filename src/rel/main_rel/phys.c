@@ -4778,6 +4778,7 @@ void fn_1_E7524(PhysDebugObj *obj) {
 /* fzgx:end fn_1_E7524 */
 
 /* fzgx:begin fn_1_E7764 noprologue */
+#include "game/pad.h"
 extern u32 strlen(const char* string);
 extern void GXLoadTexMtxImm(void *, u32, s32);
 
@@ -4939,35 +4940,35 @@ void fn_1_E7764(void) {
     E7764Entry *e;
 
     mode = 2;
-    if (__rlwinm(lbl_1_bss_9F8.unk_2, 25, 31, 31)) {
+    if (PAD_BIT(lbl_1_bss_9F8.unk_2, 7)) {
         mode = 0;
     }
-    if (__rlwinm(lbl_1_bss_9F8.unk_2, 27, 31, 31)) {
+    if (PAD_BIT(lbl_1_bss_9F8.unk_2, 5)) {
         mode = 1;
     }
-    if (__rlwinm(lbl_1_bss_9F8.unk_2, 28, 31, 31)) {
+    if (PAD_BIT(lbl_1_bss_9F8.unk_2, 4)) {
         mode = 2;
     }
-    if (__rlwinm(lbl_1_bss_9F8.unk_2, 26, 31, 31)) {
+    if (PAD_BIT(lbl_1_bss_9F8.unk_2, 6)) {
         mode = 4;
     }
-    if (__rlwinm(lbl_1_bss_9F8.unk_0, 21, 31, 31)) {
+    if (PAD_BIT(lbl_1_bss_9F8.unk_0, 11)) {
         mode = 3;
-        if (__rlwinm(lbl_1_bss_9F8.unk_2, 25, 31, 31)) {
+        if (PAD_BIT(lbl_1_bss_9F8.unk_2, 7)) {
             mode = 5;
         }
-        if (__rlwinm(lbl_1_bss_9F8.unk_2, 28, 31, 31)) {
+        if (PAD_BIT(lbl_1_bss_9F8.unk_2, 4)) {
             mode = 3;
         }
     }
     lbl_1_bss_7B14C__fzgx_offset_2E = 5;
-    if (__rlwinm((&lbl_1_bss_9F8.unk_2)[10], 25, 31, 31)) {
+    if (PAD_BIT((&lbl_1_bss_9F8.unk_2)[10], 7)) {
         lbl_1_bss_7B14C__fzgx_offset_2E = 100;
     }
-    if (__rlwinm((&lbl_1_bss_9F8.unk_2)[10], 26, 31, 31)) {
+    if (PAD_BIT((&lbl_1_bss_9F8.unk_2)[10], 6)) {
         lbl_1_bss_7B14C__fzgx_offset_2E = 1;
     }
-    if (__rlwinm((&lbl_1_bss_9F8.unk_2)[10], 28, 31, 31) || __rlwinm((&lbl_1_bss_9F8.unk_2)[10], 27, 31, 31)) {
+    if (PAD_BIT((&lbl_1_bss_9F8.unk_2)[10], 4) || PAD_BIT((&lbl_1_bss_9F8.unk_2)[10], 5)) {
         lbl_1_bss_7B14C__fzgx_offset_2E = 25;
     }
     lbl_1_bss_7B14C__fzgx_offset_2C = 0;

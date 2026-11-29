@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/pad.h"
 #include "font.h"
 
 typedef struct GXColor {
@@ -346,7 +347,7 @@ void fn_7_44DC(void) {
 
 /* fzgx:begin fn_7_4648 */
 static inline s32 storyButtonEither(u16 buttons) {
-    switch (__rlwinm(buttons, 24, 31, 31) | __rlwinm(buttons, 23, 31, 31)) {
+    switch (PAD_BIT(buttons, 8) | PAD_BIT(buttons, 9)) {
     default: return 1;
     case 0: return 0;
     }
@@ -597,12 +598,12 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
             break;
         }
         case 1: {
-            u32 pressed = __rlwinm(lbl_1_bss_9F8[lbl_7_bss_1995].buttons, 24, 31, 31);
+            u32 pressed = PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_1995].buttons, 8);
             v1 = pressed;
             break;
         }
         case 2: {
-            u32 pressed = __rlwinm(lbl_1_bss_9F8[lbl_7_bss_1995].buttons, 23, 31, 31);
+            u32 pressed = PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_1995].buttons, 9);
             v1 = pressed;
             break;
         }
