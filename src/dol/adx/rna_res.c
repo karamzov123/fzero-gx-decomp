@@ -83,7 +83,6 @@ typedef struct fn_8005BFB4_Globals {
 extern fn_8005BFB4_Globals lbl_80192BD0;
 extern u32 ARFree(u32 *);
 extern void fn_8005A5BC(const char *message);
-extern char lbl_800929AC[43];
 extern void *memset(void *, int, u32);
 
 void fn_8005BFB4(void) {
@@ -110,7 +109,7 @@ void fn_8005BFB4(void) {
         if (((0) == (p->unk_4))) {
             ARFree(&stamp);
             if (stamp != p->unk_C) {
-                fn_8005A5BC(lbl_800929AC);
+                fn_8005A5BC("E1090601:Free area other than ADX buffer.\n");
             }
             p->unk_8 = 0;
             p->unk_C = 0;

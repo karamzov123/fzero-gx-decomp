@@ -4,8 +4,8 @@ struct SjUniCounter {
     u32 unk_0;
 };
 
-extern struct SjUniCounter lbl_8018F2A8[];
-extern u32 lbl_8018F2AC[];
+struct SjUniCounter lbl_8018F2A8[1];
+u32 lbl_8018F2AC[769];
 extern void *memset(void *, int, u32);
 
 void fn_8005870C(void) {

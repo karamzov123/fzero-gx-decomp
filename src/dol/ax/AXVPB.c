@@ -753,7 +753,9 @@ void fn_80023438(u32 arg0, u32 arg1) {
     OSRestoreInterrupts(level);
 }
 
-extern f32 lbl_801A6F78[2];
+const f32 lbl_801A6F78[2] = {
+    65536.0f, 0.0f
+};
 extern u32 __cvt_fp2unsigned(f32 value);
 typedef struct Fn800234D0State {
     u8 pad_000[0x1c];

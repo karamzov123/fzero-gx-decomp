@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 lbl_801A6410;
-extern char lbl_80094E48[54];
+const char lbl_80094E48[54] = "GCN_Mem_Alloc.c : InitDefaultHeap. No Heap Available\n";
 extern char lbl_80094E80[57];
 
 extern void OSReport(const char *, ...);

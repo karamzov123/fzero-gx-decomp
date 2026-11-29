@@ -40,8 +40,8 @@ extern u32 lbl_80188A88[];
 extern LSCObject lbl_80188A8C[16];
 /* read through a volatile lvalue so the access is not optimised away */
 extern volatile u32 lbl_800922C0[];
-extern s32 lbl_8018AE10[];
-extern s32 lbl_8018AE14[];
+s32 lbl_8018AE10[1];
+s32 lbl_8018AE14;
 
 extern void fn_80056710(void *);
 extern void fn_80057114(void *);
@@ -151,7 +151,7 @@ void fn_800576DC(void) {
     volatile s32 *counter = (volatile s32 *)&lbl_8018AE10;
     *counter = *counter - 1;
     if (*counter == 0) {
-        OSRestoreInterrupts(lbl_8018AE14[0]);
+        OSRestoreInterrupts(lbl_8018AE14);
     }
 }
 
@@ -160,7 +160,7 @@ u32 fn_80057728(void) {
     u32 t0;
     if ((s32)lbl_8018AE10[0] == 0) {
         t0 = OSDisableInterrupts();
-        lbl_8018AE14[0] = t0;
+        lbl_8018AE14 = t0;
     }
     v1 = lbl_8018AE10[0];
     lbl_8018AE10[0] = v1 + 1;

@@ -868,3 +868,19 @@ Fixed a bug in `tools/fzgx/tutruth.py` where `\}\s*(\w+)\s*;` matched nested str
 - `rel/movie_module/sfd_ply.c`: 6 -> 5 units (`noprologue` 4 -> 2)
 - `rel/movie_module/mpv_hdec.c`: `noprologue` 9 -> 4
 - `rel/main_rel/sound.c`: pruned 1 redundant `#pragma opt_propagation` setter via `pragma_prune.py`
+
+## DOL data ownership, 2026-11-29
+
+`tools/consolidate/tu_define.py UNIT SECTION LO HI [--apply]` is the source half of `tu_own_data.py`: it turns a TU's `extern` data
+into definitions (type from the TU, extent from `symbols.txt`, initializer from the import unit), tries declaration order,
+`static`/`const` and `-sdata 0`, and keeps the edit only if code, relocation targets, layout and bytes are unchanged. Measured:
+
+- `mathutil.c` was three retail files. Its `.sdata2` pools start at 0x801A73B8, 0x801A73D0 and 0x801A73F0 and repeat FLT_EPSILON, 0.0f
+  and 1.0f. With native literals per file no unit needs a pool map, and `lbl_801A73B4` was one 4-byte float.
+- MWCC prints `x / 2.0f` as `fmuls x, 0.5f` (variable first); `x * 0.5f` puts the literal first.
+- A matched body can name its own literal: `strtold.c` has a `double` zero and a `long double` zero, so the type of a compared value
+  decides which literal it loads.
+- An oversized import hides the next object's alignment: `DriveInfo` is 32-byte aligned (`ATTRIBUTE_ALIGN(32)` in the SDK).
+- dtk's link-order check is ownership evidence: giving `lbl_801A66A0` to `render_util.c` is a cycle, because it lies before
+  `game_main.c`'s `.sbss`.
+- A private string copy left in `.data` after a `.rodata` transfer means the TU is compiled `-str readonly` (`rna_res.c`).

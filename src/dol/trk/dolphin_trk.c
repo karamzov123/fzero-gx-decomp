@@ -12,7 +12,7 @@ struct lbl_801A5638_t {
 };
 
 extern struct gTRKState_t gTRKState;
-extern struct lbl_801A5638_t lbl_801A5638[];
+struct lbl_801A5638_t lbl_801A5638[2];
 extern u32 gTRKCPUState[];
 extern u32 lbl_8015B898[];
 extern u8 gTRKInterruptVectorTable[];

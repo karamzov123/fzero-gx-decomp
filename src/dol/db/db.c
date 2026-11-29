@@ -12,8 +12,8 @@ typedef struct DBInterface {
     void *exceptionReturn;
 } DBInterface;
 
-extern DBInterface *__DBInterface;
-extern BOOL DBVerbose;
+static DBInterface *__DBInterface;
+static BOOL DBVerbose;
 
 void __DBExceptionDestination(void);
 

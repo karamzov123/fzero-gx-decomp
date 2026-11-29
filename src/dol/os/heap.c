@@ -34,8 +34,8 @@ typedef struct HeapContext {
 extern void OSReport(const char *msg, ...);
 
 extern int lbl_801A6410;            /* __OSCurrHeap */
-extern HeapContext lbl_8015BE40[8]; /* saved heap contexts */
-extern HeapContext lbl_8015BEE0;    /* the state a context switch displaced */
+HeapContext lbl_8015BE40[8]; /* saved heap contexts */
+HeapContext lbl_8015BEE0;    /* the state a context switch displaced */
 HeapDesc *lbl_801A6744;
 int lbl_801A6740;
 void *lbl_801A673C;

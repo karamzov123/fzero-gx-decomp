@@ -31,7 +31,7 @@ typedef struct TRKBuffer {
 
 extern BOOL gTRKBigEndian;
 TRKBuffer lbl_801A36E8[3] __attribute__((aligned(8)));
-extern char lbl_800956A0[];
+const char lbl_800956A0[29] = "ERROR : No buffer available\n";
 extern u32 lbl_80095678[];
 extern u32 MWTRACE(u32, ...);
 extern u32 fn_8008D398(u32, u32);

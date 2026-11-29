@@ -96,7 +96,7 @@ typedef union PerfWGPipe {
 } PerfWGPipe;
 
 extern PerfLines lbl_8012B658;
-extern PerfDrawState lbl_80178C18;
+PerfDrawState lbl_80178C18;
 extern u32 lbl_801A6590;
 extern f32 lbl_801A6594;
 extern PerfColor lbl_801A6598;

@@ -4055,7 +4055,7 @@
       "file": "mathutil.c",
       "text": [
         "8006CFF8",
-        "8006FCB4"
+        "8006E5FC"
       ],
       "functions": [
         "mathutil_init",
@@ -4111,12 +4111,40 @@
         "mathutil_mtxA_rotate_z",
         "mathutil_mtxA_from_quat",
         "mathutil_quat_mult",
-        "func_80008378",
+        "func_80008378"
+      ],
+      "how": {
+        "donor-name": 54
+      },
+      "lib": "av",
+      "notes": ".sdata2 0x801A73B8..0x801A73D0; the next pool repeats FLT_EPSILON and 1.0f, so the quaternion routines are another file."
+    },
+    {
+      "file": "mathutil_quat.c",
+      "text": [
+        "8006E5FC",
+        "8006ED0C"
+      ],
+      "functions": [
         "fn_8006E5FC",
         "fn_8006E7E4",
         "fn_8006E8DC",
         "fn_8006E978",
-        "fn_8006EB4C",
+        "fn_8006EB4C"
+      ],
+      "how": {
+        "data-evidence": 5
+      },
+      "lib": "av",
+      "notes": "Literal pool 0x801A73D0..0x801A73F0 repeats FLT_EPSILON, 0.0f and 1.0f of neighbouring pools. The file name is a placeholder."
+    },
+    {
+      "file": "mathutil_vec.c",
+      "text": [
+        "8006ED0C",
+        "8006FCB4"
+      ],
+      "functions": [
         "fn_8006ED0C",
         "fn_8006EDBC",
         "fn_8006EE70",
@@ -4141,9 +4169,10 @@
         "fn_8006FC5C"
       ],
       "how": {
-        "donor-name": 81
+        "data-evidence": 22
       },
-      "lib": "av"
+      "lib": "av",
+      "notes": "Literal pool 0x801A73F0..0x801A7410 restarts 0.0f, 1.0f, 0.5f. The boundary among the literal-free functions 0x8006ED0C..0x8006F1F0 follows their role (vector angles). The file name is a placeholder."
     },
     {
       "file": "avsystem.c",

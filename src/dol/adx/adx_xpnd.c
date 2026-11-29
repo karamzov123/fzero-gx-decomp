@@ -33,8 +33,8 @@ extern int fn_8004EFA8(const signed char *input, int num_blocks, short *output_l
                        short coefficient0, short coefficient1, short *random_state,
                        short random_multiplier, short random_increment);
 
-extern int lbl_8017E5B8;
-extern AdxXpnd lbl_8017E5BC[16];
+int lbl_8017E5B8;
+AdxXpnd lbl_8017E5BC[16];
 
 void ADXPD_ExecHndl(AdxXpnd *decoder) {
     if (decoder->status == 1) {

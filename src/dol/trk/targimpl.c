@@ -208,7 +208,7 @@ extern u32 lbl_80095BA8[];
 extern ASMTemplate lbl_80095B30;
 extern ASMTemplate lbl_80095B58;
 extern ASMTemplate lbl_80095B80;
-extern u8 lbl_801A5624[20];
+u8 lbl_801A5624[20];
 extern const memRange lbl_80095B20[1];
 
 extern void fn_80088764(TRKEvent *, NubEventType);
@@ -228,7 +228,7 @@ extern DSError TRKAppendBuffer_ui32(TRKBuffer *buffer, const u32 *data, int coun
 extern DSError TRKReadBuffer_ui32(TRKBuffer *buffer, u32 *data, int count);
 extern u32 fn_8008D154(u32);
 
-extern u8 gTRKSaveState[];
+u8 gTRKSaveState[148];
 extern u16 TRK_saved_exceptionID;
 void TRKUARTInterruptHandler(void);
 void TRKSaveExtended1Block(void);

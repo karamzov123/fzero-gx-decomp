@@ -87,7 +87,7 @@ volatile u8 lbl_801A6C30; /* fzgx-allow: S2 SDK asynchronous state */
 extern const PerfColor lbl_801A71B8;
 extern char lbl_8012B5F8[];
 extern char lbl_8012B624[];
-extern u8 lbl_80178BF0[40];
+u8 lbl_80178BF0[40];
 
 extern void GXReadXfRasMetric(u32 *, u32 *, u32 *, u32 *);
 extern void GXClearGPMetric(void);

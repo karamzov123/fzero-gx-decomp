@@ -5,7 +5,7 @@ extern int TRKInitializeNub(void);
 extern void TRKNubWelcome(void);
 extern void TRKNubMainLoop(void);
 extern int TRKTerminateNub(void);
-extern int TRK_mainError __attribute__((section(".data")));
+int TRK_mainError;
 
 void TRK_main(void) {
     int error;

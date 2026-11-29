@@ -8,8 +8,8 @@ typedef struct {
     u8 *reg_save_area;
 } va_list_t;
 
-extern u32 lbl_80188970[];
-extern u32 lbl_80188974[65];
+u32 lbl_80188970[1];
+u32 lbl_80188974[65];
 extern void fn_8008077C(char *, const char *, void *);
 
 #pragma opt_propagation off

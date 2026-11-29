@@ -136,7 +136,7 @@ extern u32 BOOT_REGION_END : FZGX_ADDR_BOOT_REGION_END;
 
 vu16 __OSDeviceCode : FZGX_ADDR___OSDeviceCode;
 
-static DVDDriveInfo DriveInfo;
+static DVDDriveInfo DriveInfo __attribute__((aligned(32)));
 
 static DVDCommandBlock __OSDriveBlock;
 

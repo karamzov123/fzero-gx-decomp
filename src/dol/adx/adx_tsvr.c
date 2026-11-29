@@ -122,7 +122,7 @@ struct Vec {
     u32 b;
 };
 
-extern u32 lbl_8017E5A8[];
+u32 lbl_8017E5A8[4];
 extern const char lbl_80091098[];
 extern char lbl_800910C4[];
 extern const char lbl_80091104[];

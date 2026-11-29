@@ -1089,7 +1089,9 @@
       "form": "asm-function",
       "sha256": "12ad6585a65bbf3f5896faeee7996503ce39231bb3e9f38362c4a8fb7ab1a754",
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
-    },
+    }
+  ],
+  "src/dol/av/mathutil_vec.c": [
     {
       "symbol": "fn_8006FC1C",
       "form": "asm-function",

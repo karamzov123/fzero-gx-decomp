@@ -8,7 +8,7 @@ struct fn_8005A5BC_lbl_80190B70 {
     char buffer[1];
 };
 
-extern u32 lbl_80190B70[];
+u32 lbl_80190B70[1];
 extern void strncpy(void *, void *, int);
 
 void fn_8005A5BC(u32 arg0) {
@@ -23,7 +23,7 @@ void fn_8005A5BC(u32 arg0) {
 }
 
 /* --- dol/fn_8005A614.c --- */
-extern u32 lbl_80190B74[];
+u32 lbl_80190B74[65];
 
 void fn_8005A614(u32 arg0, u32 arg1) {
     lbl_80190B70[0] = arg0;
