@@ -467,6 +467,7 @@ dol/trk/dolphin_trk_glue.c:
 dol/adx/gcci.c:
 	.text       start:0x800555C0 end:0x800565F0 align:4
 	.rodata     start:0x80091F50 end:0x80092188 align:16
+	.data       start:0x80132260 end:0x801322C8 align:8
 	.bss        start:0x801878B8 end:0x80188870 align:8
 
 dol/runtime/file_io.c:
@@ -2341,7 +2342,10 @@ dol/data/lbl_8012B368.c:
 	.data       start:0x8012B368 end:0x8012B400 align:8
 
 dol/data/lbl_8012D9B8.c:
-	.data       start:0x8012D9B8 end:0x801325D8 align:8
+	.data       start:0x8012D9B8 end:0x80132260 align:8
+
+dol/data/lbl_801322C8.c:
+	.data       start:0x801322C8 end:0x801325D8 align:8
 
 dol/data/lbl_8015B100.c:
 	.data       start:0x8015B100 end:0x8015B400 align:32

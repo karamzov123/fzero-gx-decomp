@@ -1,5 +1,5 @@
 #include <dolphin/dvd.h>
-#include "dol/data/lbl_80132260.h"
+
 #include "dol/gcci.h"
 
 #define GCCI_MAX_HANDLES 40
@@ -588,6 +588,24 @@ static inline void gcci_update_transfers(void) {
 }
 
 void fn_8005640C(void) { gcci_update_transfers(); }
+
+CvFsInterface lbl_80132260 = {
+    fn_8005640C,
+    fn_800563F8,
+    fn_80056294,
+    NULL,
+    fn_80056084,
+    fn_80055EC0,
+    fn_80055DF4,
+    fn_80055D94,
+    fn_8005596C,
+    NULL,
+    fn_800557CC,
+    fn_80055768,
+    fn_80055708,
+    fn_80055624,
+    fn_800555C4,
+};
 
 CvFsInterface *fn_80056584(void) {
     sGcCiStartupWord = sGcCiStartupWord;
