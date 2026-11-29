@@ -35550,17 +35550,6 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/data/lbl_12_rodata_1108.c",
-    "symbols": [
-      "lbl_12_rodata_1108"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "movie_module",
     "source": "rel/movie_module/data/lbl_12_rodata_1118.c",
     "symbols": [
       "lbl_12_rodata_1118",

@@ -9,7 +9,6 @@ unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor) {
     }
     return (unsigned int)(((long long)multiplicand * multiplier) / divisor);
 }
-extern const f64 lbl_12_rodata_1108;
 extern f64 floor(f64);
 
 s32 fn_12_334FC(s32 a, s32 b, s32 c) {
@@ -19,6 +18,6 @@ s32 fn_12_334FC(s32 a, s32 b, s32 c) {
         return sign == 0 ? limit - 1 : limit;
     }
     return (s32)floor(
-        lbl_12_rodata_1108
+        0.5
         + (f64)a * (f64)b / (f64)c);
 }

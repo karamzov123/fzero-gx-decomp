@@ -272,7 +272,7 @@ rel/movie_module/fn_12_33428.c:
 
 rel/movie_module/muldiv.c:
 	.text       start:0x000334A0 end:0x000335A4 align:4
-	.rodata     start:0x00001110 end:0x00001118 align:8
+	.rodata     start:0x00001108 end:0x00001118 align:8
 
 rel/movie_module/uty_tmr/fn_12_335A4.c:
 	.text       start:0x000335A4 end:0x00033664 align:4
@@ -694,9 +694,6 @@ rel/movie_module/data/lbl_12_rodata_A08.c:
 
 rel/movie_module/data/lbl_12_rodata_10A8.c:
 	.rodata     start:0x000010A8 end:0x00001100 align:8
-
-rel/movie_module/data/lbl_12_rodata_1108.c:
-	.rodata     start:0x00001108 end:0x00001110 align:8
 
 rel/movie_module/data/lbl_12_rodata_1118.c:
 	.rodata     start:0x00001118 end:0x000024D0 align:8
