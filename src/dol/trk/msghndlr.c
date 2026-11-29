@@ -36,7 +36,7 @@ extern u32 fn_8008BB7C(u32, u32, u32, void *, u32);
 extern DSError TRKAppendBuffer(TRKBuffer *, const void *, size_t);
 extern DSError TRKAppendBuffer_ui8(TRKBuffer *, const u8 *, int);
 extern DSError TRKReadBuffer(TRKBuffer *, void *, size_t);
-extern s32 fn_8008C730(u32, u32, u32 *, u32, s32);
+extern s32 fn_8008C730(void *, u32, u32 *, u32, s32);
 extern void MWTRACE(u32, ...);
 extern s32 fn_8008963C(const char *message);
 extern void fn_8008D7C0(u32 serialIO);
@@ -177,7 +177,7 @@ s32 fn_80089BAC(void) {
     TRKReplyBuffer buffer0;
     TRKReplyBuffer buffer1;
 
-    MWTRACE(1, (u32)&lbl_800958C4);
+    MWTRACE(1, &lbl_800958C4);
     if (!TRKTargetStopped()) {
         memset(&buffer0, 0, 0x40);
         buffer0.flag = 0x80;
@@ -287,9 +287,9 @@ s32 fn_80089C5C(TRKBuffer *arg0) {
         return 0;
     }
 
-    MWTRACE(1, (u32)&lbl_800958F0);
+    MWTRACE(1, &lbl_800958F0);
     result = fn_80088B00(self);
-    MWTRACE(1, (u32)&lbl_80095910, result);
+    MWTRACE(1, &lbl_80095910, result);
     return result;
 }
 
@@ -381,7 +381,7 @@ s32 fn_8008A1CC(TRKBuffer *arg0) {
     out = v1;
     fn_80089144(arg0, 0x40);
     TRKReadBuffer(arg0, &buf, out);
-    err = fn_8008C730((u32)&buf, v0, &out, (((u32)v2 >> 3) & 1) ^ 1, 0);
+    err = fn_8008C730(&buf, v0, &out, (((u32)v2 >> 3) & 1) ^ 1, 0);
     fn_80089174(arg0, 0);
     if (err == 0) {
         memset(&respB, 0, 0x40);
@@ -446,7 +446,7 @@ s32 fn_8008A3C0(TRKBuffer *arg0) {
     }
 
     loc_8 = v1;
-    v4 = fn_8008C730((u32)&bufD, v0, &loc_8, ((((u32)v2) >> 3) & 1) ^ 1, 1);
+    v4 = fn_8008C730(&bufD, v0, &loc_8, ((((u32)v2) >> 3) & 1) ^ 1, 1);
     fn_80089174(arg0, 0);
 
     if (v4 == 0) {

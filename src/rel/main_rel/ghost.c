@@ -4194,7 +4194,7 @@ void fn_1_EB330(void) {
     fn_80008BEC(local, 0, 0x24);
     fn_80008BEC(&lbl_1_bss_77380, 0, 0x30);
     local[0] = 2;
-    *(u32 *)(local + 0xc) = (u32)&lbl_1_bss_77380;
+    *(void **)(local + 0xc) = &lbl_1_bss_77380;
     *(u32 *)(local + 0x20) = 4;
 
     if (fn_1_B7E98(0) != 0 && fn_1_B7E98(1) != 0) {

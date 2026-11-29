@@ -1227,13 +1227,11 @@ __declspec(section ".fzgxpool") void fn_8_7484_pool_primer3(Color_8_7484 *c) {
 
 void fn_8_7484(void) {
     s32 x;
-    u32 base;
     f32 t;
     f32 alpha;
     s32 now;
 
     now = lbl_8_bss_3CC;
-    base = (u32)&lbl_8_data_7E50;
     if (now < 15.0) {
         t = 1.0 - (f32)now / 15.0;
         x = (640.0f * t) + 320.0f;
@@ -2790,7 +2788,7 @@ extern u32 fn_1_46EE8(void);
 extern void fn_1_46B4(u32, u32, const char *, int);
 
 void fn_8_8C80(void) {
-    u32 base;
+    u8 *base;
     u32 *v0;
     u32 *v1;
     u32 *v2;
@@ -2800,7 +2798,7 @@ void fn_8_8C80(void) {
     s32 v6;
     u32 v7;
 
-    base = (u32)&(*(struct fn_8_8C80_ctx *)&lbl_8_bss_2A8);
+    base = (u8 *)&(*(struct fn_8_8C80_ctx *)&lbl_8_bss_2A8);
     fn_1_469BC();
     fn_1_46EE8();
     v0 = (u32 *)(base + 0x13c);
@@ -3383,7 +3381,7 @@ extern void fn_8006CE1C(f32);
 
 void fn_8_988C(void) {
     u32 data;
-    u32 ctx;
+    u8 *ctx;
     u32 *src;
     u32 *v25C;
     u32 *v13C;
@@ -3399,7 +3397,7 @@ void fn_8_988C(void) {
     u32 dest;
 
     data = (u32)(*(u8 (*)[])&lbl_8_data_7E50);
-    ctx = (u32)&(*(struct fn_8_988C_ctx *)&lbl_8_bss_2A8);
+    ctx = (u8 *)&(*(struct fn_8_988C_ctx *)&lbl_8_bss_2A8);
     fn_1_A8F78();
     fn_1_4BB0();
     fn_8006CE1C(lbl_8_rodata_194);

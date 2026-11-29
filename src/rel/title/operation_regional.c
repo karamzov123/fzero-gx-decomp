@@ -99,7 +99,7 @@ extern void fn_8006CE1C(f32);
 
 void fn_8_988C(void) {
     u32 data;
-    u32 ctx;
+    u8 *ctx;
     u32 *src;
     u32 *v25C;
     u32 *v13C;
@@ -115,7 +115,7 @@ void fn_8_988C(void) {
     u32 dest;
 
     data = (u32)(*(u8 (*)[])&lbl_8_data_7E50);
-    ctx = (u32)&(*(struct fn_8_988C_ctx *)&lbl_8_bss_2A8);
+    ctx = (u8 *)&(*(struct fn_8_988C_ctx *)&lbl_8_bss_2A8);
     fn_1_A8F78();
     fn_1_4BB0();
     fn_8006CE1C(lbl_8_rodata_194);

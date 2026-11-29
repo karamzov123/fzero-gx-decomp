@@ -13,7 +13,7 @@ typedef struct CircleBuffer {
 extern void *memcpy(void *, const void *, u32);
 extern void fn_8008E73C(void *);
 extern void fn_8008E718(void *);
-extern u32 fn_8008E76C(u32, u32, u32);
+extern u32 fn_8008E76C(void *, u32, u32);
 
 s32 fn_8008E114(CircleBuffer *arg0, u32 arg1, u32 arg2) {
     u32 v2;
@@ -79,7 +79,7 @@ void fn_8008E324(CircleBuffer *arg0, u32 arg1, u32 arg2) {
     arg0->write_ptr = v0;
     arg0->bytes_to_read = 0;
     arg0->bytes_to_write = arg0->size;
-    fn_8008E76C((u32)&arg0->cs, v0, arg2);
+    fn_8008E76C(&arg0->cs, v0, arg2);
 }
 
 u32 fn_8008E374(CircleBuffer *arg0) {
