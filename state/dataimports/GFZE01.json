@@ -28350,42 +28350,6 @@
     "unit_size": 256,
     "unit_start": 2149025984
   },
-  "main:lbl_801789C0": {
-    "address": 2149026240,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "ProfRec lbl_801789C0[]",
-        "path": "src/dol/fn_8003C6D0.c"
-      },
-      {
-        "declaration": "ImgStats lbl_801789C0",
-        "path": "src/dol/fn_8003CBB0.c"
-      },
-      {
-        "declaration": "ProfRec lbl_801789C0[]",
-        "path": "src/dol/fn_8003CE74.c"
-      }
-    ],
-    "definition": "u8 lbl_801789C0[560]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "fn_8003C6D0",
-      "fn_8003CBB0",
-      "fn_8003CE74"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 560,
-    "sha256": "738c079dff6c9b77a0891ac42db1cabcab933a672b14aed8ecfcf94c0e77bb40",
-    "size": 560,
-    "source": "dol/data/lbl_801789C0.c",
-    "symbol": "lbl_801789C0",
-    "unit_align": 8,
-    "unit_size": 560,
-    "unit_start": 2149026240
-  },
   "main:lbl_80178CA8": {
     "address": 2149026984,
     "align": 8,

@@ -747,3 +747,5 @@ void fn_8003CE74(JpegCtx *handle, u8 *dst, u8 alpha) {
     gqr_put6(dec->gqr6);
     gqr_put7(dec->gqr7);
 }
+
+ProfRec lbl_801789C0[10];

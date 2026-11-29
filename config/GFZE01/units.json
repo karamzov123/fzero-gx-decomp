@@ -41436,18 +41436,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_801789C0.c",
-    "symbols": [
-      "lbl_801789C0"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/lbl_8017B160.c",
     "symbols": [
       "lbl_8017B160"
