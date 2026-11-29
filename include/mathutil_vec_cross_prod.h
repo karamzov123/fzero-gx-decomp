@@ -13,6 +13,8 @@
  * kernels in a new header. See include/mathutil.h.
  */
 
+#ifdef __MWERKS__
+
 /* out = a x b, written component by component (SMB1 counterpart:
  * mathutil_vec_cross_prod). Validated 2026-11-07 (GC/1.3.2 -O4,p) on main_rel
  * fn_1_10976C, four calls. The kernel's load order is part of the match: loading
@@ -41,5 +43,17 @@ static inline void mathutil_vec_cross_prod(register Vec3 *a, register Vec3 *b, r
         stfs z, out->z
     }
 }
+
+#else
+
+/* Other compilers (ports): out = a x b, every input read before out is written. */
+static inline void mathutil_vec_cross_prod(Vec3 *a, Vec3 *b, Vec3 *out) {
+    f32 ax = a->x, ay = a->y, az = a->z, bx = b->x, by = b->y, bz = b->z;
+    out->x = ay * bz - az * by;
+    out->y = az * bx - ax * bz;
+    out->z = ax * by - ay * bx;
+}
+
+#endif  /* __MWERKS__ */
 
 #endif  // MATHUTIL_VEC_CROSS_PROD_H

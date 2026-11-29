@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+#ifdef __MWERKS__
+
 /* Truncate to integer through a stack word pair (recovered 2026-11-07, fn_1_144F40).
  *
  * Retail's fractional-part code `x - (f32)trunc(x)` (main_rel sel_static_disp fn_1_144F40,
@@ -26,5 +28,17 @@ static inline s32 fpscr_trunc(register f32 x) {
     }
     return w[1];
 }
+
+#else
+
+/* Other compilers (ports): fctiwz, rounding toward zero, saturating. */
+static inline s32 fpscr_trunc(f32 x) {
+    if (x != x) return (s32)0x80000000;
+    if (x <= -2147483648.0f) return (s32)0x80000000;
+    if (x >= 2147483648.0f) return 0x7FFFFFFF;
+    return (s32)x;
+}
+
+#endif  /* __MWERKS__ */
 
 #endif

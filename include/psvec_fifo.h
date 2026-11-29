@@ -15,6 +15,8 @@
  * Validated byte-exact 2026-11-07: GXLoadTexMtxImm (4x3, 4x2), fn_800356B8 (light object);
  * 2026-11-08: GXLoadPosMtxImm (4x3), GXLoadNrmMtxImm (3x3 from 3x4). */
 
+#ifdef __MWERKS__
+
 /* Copies twelve f32 from mtx to the FIFO. */
 static inline void WriteMTXPS4x3(const register void *mtx, register volatile void *dest) {
     register f32 a, b, c, d, e, f;
@@ -94,5 +96,31 @@ static inline void WriteLightObjPS(const register void *src, register volatile v
         psq_st f, 0(dest), 0, 0
     }
 }
+
+#else
+
+/* Other compilers (ports): the same words, in order, to the write-gather port at dest. */
+static inline void psvec_fifo_floats_(const f32 *s, int n, volatile void *dest) {
+    int i;
+    for (i = 0; i < n; i++) *(volatile f32 *)dest = s[i];
+}
+static inline void WriteMTXPS4x3(const void *mtx, volatile void *dest) { psvec_fifo_floats_((const f32 *)mtx, 12, dest); }
+static inline void WriteMTXPS4x2(const void *mtx, volatile void *dest) { psvec_fifo_floats_((const f32 *)mtx, 8, dest); }
+static inline void WriteMTXPS3x3from3x4(const void *mtx, volatile void *dest) {
+    const f32 *m = (const f32 *)mtx;
+    psvec_fifo_floats_(m + 0, 3, dest);
+    psvec_fifo_floats_(m + 4, 3, dest);
+    psvec_fifo_floats_(m + 8, 3, dest);
+}
+static inline void WriteLightObjPS(const void *src, volatile void *dest) {
+    u32 color = *(const u32 *)((const u8 *)src + 12);
+    *(volatile u32 *)dest = 0;
+    *(volatile u32 *)dest = 0;
+    *(volatile u32 *)dest = 0;
+    *(volatile u32 *)dest = color;
+    psvec_fifo_floats_((const f32 *)((const u8 *)src + 16), 12, dest);
+}
+
+#endif  /* __MWERKS__ */
 
 #endif  // PSVEC_FIFO_H
