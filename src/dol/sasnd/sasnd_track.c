@@ -1,4 +1,5 @@
 #include "sasnd/sasnd.h"
+#include "ppc_intrinsics.h"
 #pragma use_lmw_stmw on
 
 extern f64 fn_80088578(f64 x);
@@ -12,13 +13,9 @@ extern unsigned long lbl_801A664C[];
 
 #define NAN (*(float *)lbl_801A6648)
 #define INFINITY (*(float *)lbl_801A664C)
-
-extern f64 __frsqrte(f64);
-extern f64 __fabs(f64);
-
 static inline double sqrt(double x) {
     if (x > 0.0) {
-        double guess = __frsqrte(x);
+        double guess = PPC_FRSQRTE(x);
         guess = .5 * guess * (3.0 - guess * guess * x);
         guess = .5 * guess * (3.0 - guess * guess * x);
         guess = .5 * guess * (3.0 - guess * guess * x);
@@ -505,7 +502,7 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
         params.cur_lo = cur;
 
         ratio = GetPitchRatio(region, key, track);
-        hi = __fabs(ratio);
+        hi = PPC_FABS(ratio);
         lo = GetRatioFrac(ratio, hi);
         if (hi >= 4 && lo != 0) {
             hi = 4;

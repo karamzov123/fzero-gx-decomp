@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 
 typedef struct SJCK {
     unsigned char *data;
@@ -1145,8 +1146,8 @@ static inline void adxsje_prdflt_exec(
             ((filter->coefficient1 * filter->previous1) >> 12);
         residual = adxsje_clamp_to_s16(value);
         filter->residual[index] = residual;
-        if (__abs(residual) > filter->maximum) {
-            filter->maximum = __abs(residual);
+        if (PPC_ABS(residual) > filter->maximum) {
+            filter->maximum = PPC_ABS(residual);
         }
         filter->previous1 = filter->previous0;
         filter->previous0 = sample;

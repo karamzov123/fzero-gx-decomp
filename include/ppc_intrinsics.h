@@ -13,6 +13,8 @@
 #ifdef __MWERKS__
 
 #define PPC_FABS(x) __fabs(x)
+#define PPC_FABSF(x) __fabsf(x)
+#define PPC_FRSQRTE(x) __frsqrte(x)
 #define PPC_ABS(x) __abs(x)
 #define PPC_CNTLZW(x) __cntlzw(x)
 #define PPC_RLWINM(x, sh, mb, me) __rlwinm((x), (sh), (mb), (me))
@@ -32,6 +34,14 @@
 
 static inline f64 ppc_fabs(f64 x) {
     return fabs(x);
+}
+
+static inline f32 ppc_fabsf(f32 x) {
+    return (f32)fabs((f64)x);
+}
+
+static inline f64 ppc_frsqrte(f64 x) {
+    return 1.0 / sqrt(x);
 }
 
 static inline s32 ppc_abs(s32 x) {
@@ -88,6 +98,8 @@ static inline void ppc_dcbt(const void *base, s32 off) {
 }
 
 #define PPC_FABS(x) ppc_fabs((f64)(x))
+#define PPC_FABSF(x) ppc_fabsf((f32)(x))
+#define PPC_FRSQRTE(x) ppc_frsqrte((f64)(x))
 #define PPC_ABS(x) ppc_abs((s32)(x))
 #define PPC_CNTLZW(x) ppc_cntlzw((u32)(x))
 #define PPC_RLWINM(x, sh, mb, me) ppc_rlwnm((u32)(x), (u32)(sh), (u32)(mb), (u32)(me))

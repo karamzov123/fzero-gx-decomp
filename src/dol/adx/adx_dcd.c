@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 
 /* --- dol/fn_80046768.c --- */
 /* --- dol/fn_80046718.c --- */
@@ -407,12 +408,11 @@ extern const f32 lbl_80090958;
 extern const f32 lbl_8009095C;
 extern const f32 lbl_80090960;
 extern const f32 lbl_80090964;
-extern f64 __frsqrte(f64);
 extern f64 fn_80087E80(f32);
 
 static f64 fn_80046D94_refine(f64 x) {
     f64 r;
-    r = __frsqrte(x);
+    r = PPC_FRSQRTE(x);
     r = lbl_80090948 * r * (lbl_80090950 - x * (r * r));
     r = lbl_80090948 * r * (lbl_80090950 - x * (r * r));
     r = lbl_80090948 * r * (lbl_80090950 - x * (r * r));

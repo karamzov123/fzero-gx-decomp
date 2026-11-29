@@ -2313,7 +2313,7 @@ void fn_8006F78C(void *arg0, Vec3 *arg1, f32 arg2) {
 
     lbl_8006E1B0(arg0, arg1);
     value2 = arg1->z;
-    if (__fabsf(value2) > lbl_801A7400) {
+    if (PPC_FABSF(value2) > lbl_801A7400) {
         factor = lbl_801A661C / (value2 * arg2);
         value0 = -arg1->x * factor;
         arg1->x = lbl_801A6618 + value0;
@@ -2335,7 +2335,7 @@ void fn_8006F828(void *arg0, Vec3 *arg1, f32 arg2) {
 
     lbl_8006E1B0(arg0, arg1);
     value2 = arg1->z;
-    if (__fabsf(value2) > lbl_801A7400) {
+    if (PPC_FABSF(value2) > lbl_801A7400) {
         factor = lbl_801A661C / (value2 * arg2);
         value0 = -arg1->x * factor;
         arg1->x = lbl_801A6618 + value0;
@@ -2359,7 +2359,7 @@ void fn_8006F900(void *arg0, Vec3 *arg1, f32 arg2) {
 
     lbl_8006E1B0(arg0, arg1);
     value8 = arg1->z;
-    if (__fabsf(value8) > lbl_801A7400) {
+    if (PPC_FABSF(value8) > lbl_801A7400) {
         factor = lbl_801A73F8 / (value8 * arg2);
         arg1->x = factor * (arg1->x * (lbl_801A740C * lbl_801A661C / (lbl_801A740C * lbl_801A6618)));
         arg1->y = arg1->y * factor;

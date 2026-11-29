@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include "psvec_quant.h"
 
 struct ThpTable {
@@ -50,19 +51,19 @@ void fn_8003B63C(u8 *self, u8 idx, s16 *out) {
     s32 t;
     u8 selector;
 
-    __dcbz(out, 0);
+    PPC_DCBZ(out, 0);
     off = idx * 0x30;
     tab = self + off;
     selector = (tab[0x6c4] & 0x7F) << 1;
-    __dcbz(out, 0x20);
+    PPC_DCBZ(out, 0x20);
     n = fn_8003B8A8((struct ThpRoot *)self, selector);
-    __dcbz(out, 0x40);
+    PPC_DCBZ(out, 0x40);
     v = 0;
-    __dcbz(out, 0x60);
+    PPC_DCBZ(out, 0x60);
     d = (struct ThpTable *)(self + (u8)((tab[0x6c5] << 1) + 1) * 0xa8 + 0x420);
     if (n != 0) {
         v = fn_8003B798((u32)self, n & 0xFF);
-        if (__cntlzw(v) > (32 - n)) {
+        if (PPC_CNTLZW(v) > (32 - n)) {
             v = (-1 << n) + v;
             v++;
         }
@@ -81,7 +82,7 @@ void fn_8003B63C(u8 *self, u8 idx, s16 *out) {
         if (m != 0) {
             i += t;
             w = fn_8003B798((u32)self, m);
-            if (__cntlzw(w) > (32 - m)) {
+            if (PPC_CNTLZW(w) > (32 - m)) {
                 w = (-1 << m) + w;
                 w++;
             }

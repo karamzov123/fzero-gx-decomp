@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 #include <types.h>
 
 
@@ -113,7 +114,7 @@ static const double qS4 = 7.70381505559019352791e-02;
 
 static inline double sqrt(double x) {
     if (x > 0.0) {
-        double guess = __frsqrte(x);
+        double guess = PPC_FRSQRTE(x);
         guess = .5 * guess * (3.0 - guess * guess * x);
         guess = .5 * guess * (3.0 - guess * guess * x);
         guess = .5 * guess * (3.0 - guess * guess * x);

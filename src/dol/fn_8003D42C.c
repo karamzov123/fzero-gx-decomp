@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ppc_intrinsics.h"
 
 struct fn_8003D42C_Arg0 {
     u8 pad_0[0x400];
@@ -55,7 +56,7 @@ test:
         v1_2 = arg0->unk_414;
         v0 = arg0->unk_410;
         arg0->unk_414 = v1_2 + 1;
-        v0 = __rlwnm(v0, v1_2, 31, 31);
+        v0 = PPC_RLWNM(v0, v1_2, 31, 31);
     }
     return v0;
 }

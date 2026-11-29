@@ -143,7 +143,6 @@ extern const f32 lbl_80090958;
 extern const f32 lbl_8009095C;
 extern const f32 lbl_80090960;
 extern const f32 lbl_80090964;
-extern f64 __frsqrte(f64);
 extern f64 fn_80087E80(f32);
 
 void fn_80046D94(s32 arg0, s32 arg1, short *arg2, short *arg3);

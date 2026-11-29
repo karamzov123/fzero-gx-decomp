@@ -1,4 +1,5 @@
 #include "sasnd/sasnd.h"
+#include "ppc_intrinsics.h"
 #pragma use_lmw_stmw on
 
 /* MSL __float_nan / __float_huge */
@@ -7,13 +8,9 @@ extern unsigned long lbl_801A664C[];
 
 #define NAN (*(float *)lbl_801A6648)
 #define INFINITY (*(float *)lbl_801A664C)
-
-extern f64 __frsqrte(f64);
-extern f64 __fabs(f64);
-
 static inline double sqrt(double x) {
     if (x > 0.0) {
-        double guess = __frsqrte(x);
+        double guess = PPC_FRSQRTE(x);
         guess = .5 * guess * (3.0 - guess * guess * x);
         guess = .5 * guess * (3.0 - guess * guess * x);
         guess = .5 * guess * (3.0 - guess * guess * x);
@@ -150,7 +147,7 @@ if (t > 1200) {
 t = 1200;
 }
 } else if (v < 0) {
-t = __fabs(v);
+t = PPC_FABS(v);
 t *= 1200;
 t >>= 7;
 t *= slot->unk_13;
@@ -176,7 +173,7 @@ if (t > 120) {
 t = 120;
 }
 } else if (v < 0) {
-t = __fabs(v);
+t = PPC_FABS(v);
 t *= 120;
 t >>= 7;
 t *= (&((SndSlot *)state->slot)[s]) ->unk_13;
@@ -1238,7 +1235,7 @@ void fn_8005DCEC(u16 *arg0, u8 arg1) {
             env = 1200;
         }
     } else if (t < 0) {
-        env = note->unk_28 - fn_scale(__fabs(t), 1200, arg1);
+        env = note->unk_28 - fn_scale(PPC_FABS(t), 1200, arg1);
         if (env < 0) {
             env = 0;
         }
@@ -1254,7 +1251,7 @@ void fn_8005DCEC(u16 *arg0, u8 arg1) {
             env2 = 120;
         }
     } else if (t < 0) {
-        env2 = note->unk_2A - fn_scale(__fabs(t), 120, arg1);
+        env2 = note->unk_2A - fn_scale(PPC_FABS(t), 120, arg1);
         if (env2 < 0) {
             env2 = 0;
         }

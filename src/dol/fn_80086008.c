@@ -9,6 +9,7 @@
  * ====================================================
  */
 #include "types.h"
+#include "ppc_intrinsics.h"
 
 /* MSL __float_nan / __float_huge */
 extern unsigned long lbl_801A6648[];
@@ -61,7 +62,7 @@ ivln2_l  =  1.92596299112661746887e-08;
 
 static inline double sqrt(double x) {
     if (x > 0.0) {
-        double guess = __frsqrte(x);
+        double guess = PPC_FRSQRTE(x);
         guess = .5 * guess * (3.0 - guess * guess * x);
         guess = .5 * guess * (3.0 - guess * guess * x);
         guess = .5 * guess * (3.0 - guess * guess * x);
@@ -148,7 +149,7 @@ double fn_80086008(double x, double y)
 		}
 	}
 
-	ax  = __fabs(x);
+	ax  = PPC_FABS(x);
 	qqq = ax; /*x is +-0,+-inf,+-1*/
 	          /* special value of x */
 	if (lx == 0) {

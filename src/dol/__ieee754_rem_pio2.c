@@ -1,10 +1,8 @@
 
 #include "types.h"
+#include "ppc_intrinsics.h"
 
 extern int __kernel_rem_pio2(double *, double *, int, int, int, const int *);
-
-extern double __fabs(double value);
-
 extern const int lbl_80095408[];
 
 extern const int lbl_80095510[];
@@ -66,7 +64,7 @@ int __ieee754_rem_pio2(double x, double *y) {
         }
     }
     if (ix <= 0x413921fb) {
-        t = __fabs(x);
+        t = PPC_FABS(x);
         n = (int)(t * invpio2 + half);
         fn = (double)n;
         r = t - fn * pio2_1;
