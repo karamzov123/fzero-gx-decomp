@@ -27,6 +27,8 @@
 #define OS_FASTCAST_S8 4
 #define OS_FASTCAST_S16 5
 
+#ifdef __MWERKS__
+
 /* __OSf32tou8 does the byte load inside the asm into a register local, as the SDK does
  * (fn_1_59EE4: the C load gives the lbz a later register number than the following address,
  * which swaps r4/r5; the asm load into `ret` gives retail's order). Every other user is
@@ -105,5 +107,19 @@ static inline f32 __OSs16tof32(register s16 *in) {
     }
     return r;
 }
+
+#else
+
+/* Other compilers (ports): the quantizers saturate to the integer range and drop the fraction. */
+static inline u8 __OSf32tou8(f32 inF) { return inF <= 0.0f ? 0 : inF >= 255.0f ? 255 : (u8)inF; }
+static inline u16 __OSf32tou16(f32 inF) { return inF <= 0.0f ? 0 : inF >= 65535.0f ? 65535 : (u16)inF; }
+static inline s8 __OSf32tos8(f32 inF) { return inF <= -128.0f ? -128 : inF >= 127.0f ? 127 : (s8)inF; }
+static inline s16 __OSf32tos16(f32 inF) { return inF <= -32768.0f ? -32768 : inF >= 32767.0f ? 32767 : (s16)inF; }
+static inline f32 __OSu8tof32(u8 *in) { return (f32)*in; }
+static inline f32 __OSu16tof32(u16 *in) { return (f32)*in; }
+static inline f32 __OSs8tof32(s8 *in) { return (f32)*in; }
+static inline f32 __OSs16tof32(s16 *in) { return (f32)*in; }
+
+#endif  /* __MWERKS__ */
 
 #endif  // DOLPHIN_OS_OSFASTCAST_H

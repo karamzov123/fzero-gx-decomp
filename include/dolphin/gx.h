@@ -23,7 +23,12 @@ typedef union PPCWGPipe {
 } PPCWGPipe;
 typedef PPCWGPipe WGPipe;
 
+#ifdef __MWERKS__
 volatile PPCWGPipe GXWGFifo : GX_FIFO_BASE; /* volatile: hardware port */
+#else
+/* Other compilers (ports): the platform layer defines the pipe and consumes its writes. */
+extern volatile PPCWGPipe GXWGFifo; /* volatile: hardware port */
+#endif
 
 #define GX_WRITE_U8(v) (GXWGFifo.u8 = (u8)(v))
 #define GX_WRITE_U16(v) (GXWGFifo.u16 = (u16)(v))
