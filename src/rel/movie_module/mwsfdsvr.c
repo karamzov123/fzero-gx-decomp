@@ -367,30 +367,30 @@ extern u32 fn_12_3AB00(void *);
 extern void *fn_12_34CC8(void);
 extern void fn_12_34CA8();
 extern struct mwsfdsvr____rodata_0 lbl_12_rodata_2D28;
-extern int fn_12_34C84(void);
+extern void *fn_12_34C84(void);
 extern void fn_12_34C64();
-extern u32 fn_80056BE0(u32 arg0);
+extern int fn_80056BE0(LSC *loader);
 extern s32 fn_12_38A0C(s32 arg);
 extern void fn_12_3858C(fn_12_3AE84_MwsPlayer *player);
 extern void fn_12_3500C();
 extern u32 fn_12_342B8();
-extern void MWSFSVM_Error(const u8 *message, ...);
-extern int MWSST_GetStat(MwsStHandle *handle);
-extern void MWSST_Pause(MwsStHandle *handle, int paused);
-extern void fn_12_34E90();
+extern void MWSFSVM_Error(const void *message, ...);
+extern int MWSST_GetStat(void *handle);
+extern void MWSST_Pause(void *handle, int paused);
+extern int fn_12_34E90();
 extern u32 fn_12_34FD0();
-extern void fn_12_34EE4();
-extern void fn_12_34F04(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
+extern int fn_12_34EE4();
+extern void fn_12_34F04(void *stream, const char *filename, int offset, int length, int end_position);
 extern int fn_12_23280(void *arg0);
 extern void fn_12_39A18(fn_12_3AE84_MwsPlayer *player);
-extern void mwSfdPause(MwsPlayer *player, int paused);
+extern void mwSfdPause(fn_12_3AE84_MwsPlayer *player, int paused);
 extern void fn_8004EC14(void);
 extern void fn_12_34B64(void);
 extern void fn_12_341BC(void);
 extern void fn_12_341C0(void);
 extern int fn_12_2CC24(Sig_fn_12_2CC24_MovieModuleState *);
 extern u32 fn_12_2CD44(Sig_fn_12_2CD44_MovieModuleState *);
-extern int fn_12_3AE84(MwsPlayer *player);
+extern int fn_12_3AE84(fn_12_3AE84_MwsPlayer *player);
 extern u32 lbl_12_bss_1CC60;
 extern u8 lbl_12_rodata_2D5C[180];
 extern u32 fn_12_3A9A0(Sig_fn_12_3A9A0_MovieObject * arg0);
@@ -512,7 +512,7 @@ u32 fn_12_3A9A0(Sig_fn_12_3A9A0_MovieObject * arg0) {
     } else {
     v1 = (u32)(arg0);
     *(u32 *)((u8 *)arg0 + 104) = 1;
-    t1 = ((u32)fn_12_3AE84( (MwsPlayer *)((fn_12_3AE84_MwsPlayer *)(u32)(v1))));
+    t1 = ((u32)fn_12_3AE84(((fn_12_3AE84_MwsPlayer *)(u32)(v1))));
     v1 = t1;
     }
     v1 = v0;
@@ -682,9 +682,7 @@ s32 fn_12_3ACD0(fn_12_3ACD0_2_MovieObject *self) {
 #pragma opt_lifetimes reset
 /* fzgx:end fn_12_3ACD0 */
 
-/* fzgx:begin fn_12_3ADC4 noprologue */
-#include "types.h"
-
+/* fzgx:begin fn_12_3ADC4 */
 /* --- rel/movie_module/fn_12_3ADC4.c --- */
 typedef struct MovieObject {
     u8 pad[0x58];
@@ -726,143 +724,12 @@ s32 fn_12_3ADC4(MovieObject *self) {
 }
 /* fzgx:end fn_12_3ADC4 */
 
-/* fzgx:begin fn_12_3AE84 noprologue */
+/* fzgx:begin fn_12_3AE84 */
 /* --- rel/movie_module/fn_12_3AE84.c --- */
-typedef struct SJCK {
-    unsigned char *data;
-    int len;
-} SJCK;
-
-typedef struct SJ SJ;
-
-typedef struct SJInterface SJInterface;
-
-typedef void (*SJErrorCallback)(void *object, int error);
-
-struct SJInterface {
-    void *reserved[3];
-    void (*destroy)(SJ *sj);
-    const void *(*get_uuid)(SJ *sj);
-    void (*reset)(SJ *sj);
-    void (*get_chunk)(SJ *sj, int channel, int max_size, SJCK *chunk);
-    void (*unget_chunk)(SJ *sj, int channel, SJCK *chunk);
-    void (*put_chunk)(SJ *sj, int channel, SJCK *chunk);
-    int (*get_num_data)(SJ *sj, int channel);
-    int (*is_get_chunk)(SJ *sj, int channel, int size, int *available);
-    void (*entry_error_func)(SJ *sj, SJErrorCallback callback, void *object);
-};
-
-struct SJ {
-    const SJInterface *interface;
-};
-
-typedef struct LSC LSC;
-
-typedef struct SfdHandle SfdHandle;
-
-typedef struct MwsPlayer MwsPlayer;
-
-typedef struct MwsStHandle MwsStHandle;
-
-typedef struct MwsSupply MwsSupply;
-
-typedef struct MwsSupplyInterface {
-    void *reserved[5];
-    void (*start)(MwsSupply *supply);
-} MwsSupplyInterface;
-
-struct MwsSupply {
-    const MwsSupplyInterface *interface;
-};
-
-struct MwsStHandle {
-    int active;
-    unsigned char reserved_004[0x08];
-    SJ *stream;
-    int element_id;
-    void *backend;
-};
-
-struct MwsPlayer {
-    int reserved_000;
-    int active;
-    int status;
-    unsigned char reserved_00C[0x34];
-    SfdHandle *sfd;
-    void *stream;
-    unsigned char reserved_048[0x04];
-    LSC *loader;
-    unsigned char reserved_050[12];
-    int sleeping_server;
-    int in_mwply_server;
-    int in_sfd_server;
-    int decoder_server_active;
-    unsigned char reserved_070[0x04];
-    signed char concat_play;
-    signed char terminating_supply;
-    signed char paused;
-    unsigned char reserved_077[157];
-    const char *filename;
-    int filename_capacity;
-    int start_requested;
-    int file_offset;
-    int file_length;
-    int file_end_position;
-    MwsSupply *supply;
-    unsigned char reserved_1D4[0xC0];
-    MwsStHandle sound;
-    unsigned char reserved_2AC[0x0C];
-};
-
-struct mwsfdsvr____rodata_0 {
-    unsigned char padding_0[92];
-    const char start_failed[41];
-    unsigned char padding_133[3];
-    const char link_failed[42];
-    unsigned char padding_178[2];
-    const char terminate_failed[46];
-};
-extern struct mwsfdsvr____rodata_0 lbl_12_rodata_2D28;
-
-extern void *fn_12_34C84(void);
-extern void fn_12_34C64(void *value);
-
-extern int fn_80056BE0(LSC *loader);
-
-extern int fn_12_38A0C(int error);
-
-extern void fn_12_3858C(MwsPlayer *player);
-
-extern void fn_12_3500C(MwsPlayer *player);
-
-extern int fn_12_342B8(LSC *loader);
-
-extern void MWSFSVM_Error(const char *message, ...);
-
-extern int MWSST_GetStat(MwsStHandle *sound);
-
-extern void MWSST_Pause(MwsStHandle *sound, int paused);
-
-extern int fn_12_34E90(void *stream);
-
-extern int fn_12_34FD0(void *stream);
-
-extern int fn_12_34EE4(void *stream);
-
-extern void fn_12_34F04(void *stream, const char *filename, int offset, int length,
-                        int end_position);
-
 extern int fn_12_2DA6C(SfdHandle *handle);
-
-extern int fn_12_23280(SfdHandle *handle);
-
 extern int fn_12_2B2E4(SfdHandle *handle);
 
-extern void fn_12_39A18(MwsPlayer *player);
-
-extern void mwSfdPause(MwsPlayer *player, int paused);
-
-int fn_12_3AE84(MwsPlayer *player) {
+int fn_12_3AE84(fn_12_3AE84_MwsPlayer *player) {
     const char * fzgx_live;
     struct mwsfdsvr____rodata_0 *data = &lbl_12_rodata_2D28;
 
@@ -898,7 +765,7 @@ int fn_12_3AE84(MwsPlayer *player) {
             fn_12_34C64(callback_result.value);
         }
         if (player->sound.active == 1) {
-            MwsStHandle *sound = &player->sound;
+            fn_12_3AE84_MwsStHandle *sound = &player->sound;
             int sfd_status = fn_12_2DA6C(player->sfd);
             int sound_status = MWSST_GetStat(sound);
             if (sfd_status == 3 && sound_status == 2) {
@@ -946,10 +813,10 @@ int fn_12_3AE84(MwsPlayer *player) {
     case 3:
         break;
     }
-    if (player->stream != 0 && fn_12_34FD0(player->stream) != 0) {
+    if (player->stream != 0 && (s32)fn_12_34FD0(player->stream) != 0) {
         player->status = 4;
     }
-    if (player->loader != 0 && fn_12_342B8(player->loader) == 1) {
+    if (player->loader != 0 && (s32)fn_12_342B8(player->loader) == 1) {
         player->status = 4;
     }
     fn_12_3500C(player);

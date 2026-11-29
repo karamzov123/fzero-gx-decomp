@@ -1892,10 +1892,7 @@ void fn_1_10576C(void) {
 }
 /* fzgx:end fn_1_10576C */
 
-/* fzgx:begin fn_1_105AB8 noprologue */
-#include "types.h"
-
-extern u32 fn_1_58C4(void);
+/* fzgx:begin fn_1_105AB8 */
 extern u32 lbl_1_rodata_7A0C[1];
 extern u32 lbl_1_rodata_7A10;
 extern void fn_1_105BD8(u32, u32 *, u32 *, u32 *, u32 *);
@@ -1918,11 +1915,11 @@ void fn_1_105AB8(u8 *base, s32 value) {
     u32 arg;
 
     fn_1_58C4();
-    limit = 0x400 / fn_1_58C4();
-    if (0x200 / fn_1_58C4() > limit) {
-        limit = 0x400 / fn_1_58C4();
+    limit = 0x400 / (u32)fn_1_58C4();
+    if (0x200 / (u32)fn_1_58C4() > limit) {
+        limit = 0x400 / (u32)fn_1_58C4();
     } else {
-        limit = 0x200 / fn_1_58C4();
+        limit = 0x200 / (u32)fn_1_58C4();
     }
 
     *(u32 *)(base + 0xC000) = limit;
