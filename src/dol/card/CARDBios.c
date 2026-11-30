@@ -431,6 +431,8 @@ s32 __CARDEraseSector(s32 chan, u32 addr, CARDCallback callback) {
 }
 
 extern const char *lbl_801A6508;
+char lbl_8012AA08[] = "<< Dolphin SDK - CARD\trelease build: Sep  5 2002 05:35:20 (0x2301) >>";
+
 s32 OnReset_CARDBios(u32 arg0);
 OSResetFunctionInfo lbl_8012AA50 = {
     (BOOL (*)(BOOL))OnReset_CARDBios,

@@ -32,11 +32,10 @@ void DSPSendMailToDSP(u32 mail) {
 }
 
 struct dspMessages {
-    char padding_0[72];
-    char message_48[30];
-    char padding_66[2];
-    char message_68[12];
-    char message_74[9];
+    char version[72];
+    char initFormat[32];
+    char buildDate[12];
+    char buildTime[12];
 };
 
 typedef enum {
@@ -75,7 +74,12 @@ typedef enum {
     OS_INTR_MAX
 } OSInterruptType;
 
-extern struct dspMessages lbl_8012A848;
+struct dspMessages lbl_8012A848 __attribute__((aligned(8))) = {
+    "<< Dolphin SDK - DSP\trelease build: Sep  5 2002 05:35:13 (0x2301) >>",
+    "DSPInit(): Build Date: %s %s\n",
+    "Sep  5 2002",
+    "05:35:13"
+};
 
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
@@ -105,7 +109,7 @@ void DSPInit(void) {
 
     BOOL old;
     u16 tmp;
-    fn_80028F50(messages->message_48, messages->message_68, messages->message_74);
+    fn_80028F50(messages->initFormat, messages->buildDate, messages->buildTime);
     if (lbl_801A6BA0 == 1)
         return;
     OSRegisterVersion(lbl_801A6500);

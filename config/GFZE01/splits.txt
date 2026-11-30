@@ -344,6 +344,7 @@ dol/axart/axart3d.c:
 
 dol/dsp/dsp.c:
 	.text       start:0x80028CC0 end:0x80028F50 align:4
+	.data       start:0x8012A848 end:0x8012A8C8 align:8
 	.sbss       start:0x801A6BA8 end:0x801A6BC0 align:4
 
 dol/card/CARDBlock.c:
@@ -623,7 +624,7 @@ dol/dsp/dsp_task.c:
 
 dol/card/CARDBios.c:
 	.text       start:0x80029828 end:0x8002ABC0 align:4
-	.data       start:0x8012AA50 end:0x8012AA60 align:4
+	.data       start:0x8012AA08 end:0x8012AA60 align:8
 	.sbss       start:0x801A6BC0 end:0x801A6BC8 align:4
 
 dol/ClampStick.c:
@@ -1679,8 +1680,8 @@ dol/data/TRK_saved_exceptionID.c:
 dol/data/lbl_801220C0.c:
 	.data       start:0x801220C0 end:0x801225B0 align:8
 
-dol/data/lbl_8012A848.c:
-	.data       start:0x8012A848 end:0x8012AA50 align:8
+dol/data/lbl_8012A8C8.c:
+	.data       start:0x8012A8C8 end:0x8012AA08 align:8
 
 dol/data/lbl_8012AA60.c:
 	.data       start:0x8012AA60 end:0x8012AD40 align:32

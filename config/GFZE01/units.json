@@ -10184,11 +10184,9 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_8012A848.c",
+    "source": "dol/data/lbl_8012A8C8.c",
     "symbols": [
-      "lbl_8012A848",
-      "lbl_8012A8C8",
-      "lbl_8012AA08"
+      "lbl_8012A8C8"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
