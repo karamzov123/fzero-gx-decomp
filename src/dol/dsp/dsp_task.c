@@ -271,6 +271,26 @@ u32 DSPReadMailFromDSP(void);
 
 void DSPSendMailToDSP(u32 mail);
 
+struct DSPTaskMessages {
+    char booting[32];
+    char iramMemoryAddress[48];
+    char iramDspAddress[48];
+    char iramLength[48];
+    char dramMemoryAddress[48];
+    char startVector[48];
+    char addedTask[48];
+};
+
+struct DSPTaskMessages lbl_8012A8C8 __attribute__((aligned(8))) = {
+    "DSP is booting task: 0x%08X\n",
+    "__DSP_boot_task()  : IRAM MMEM ADDR: 0x%08X\n",
+    "__DSP_boot_task()  : IRAM DSP ADDR : 0x%08X\n",
+    "__DSP_boot_task()  : IRAM LENGTH   : 0x%08X\n",
+    "__DSP_boot_task()  : DRAM MMEM ADDR: 0x%08X\n",
+    "__DSP_boot_task()  : Start Vector  : 0x%08X\n",
+    "__DSP_add_task() : Added task    : 0x%08X\n",
+};
+
 void fn_80028F50(const char *fmt, ...);
 
 void __DSP_boot_task(DSPTaskInfo_u1 *task) {
@@ -309,12 +329,12 @@ void __DSP_boot_task(DSPTaskInfo_u1 *task) {
     DSPSendMailToDSP((u32)(0xffff & task->dsp_init_vector));
     while (DSPCheckMailToDSP()) {
     }
-    fn_80028F50("DSP is booting task: 0x%08X\n", task);
-    fn_80028F50("__DSP_boot_task()  : IRAM MMEM ADDR: 0x%08X\n", (u32)(task->iram_mmem_addr));
-    fn_80028F50("__DSP_boot_task()  : IRAM DSP ADDR : 0x%08X\n", (u32)(task->iram_addr));
-    fn_80028F50("__DSP_boot_task()  : IRAM LENGTH   : 0x%08X\n", (u32)(task->iram_length));
-    fn_80028F50("__DSP_boot_task()  : DRAM MMEM ADDR: 0x%08X\n", (u32)(task->dram_length));
-    fn_80028F50("__DSP_boot_task()  : Start Vector  : 0x%08X\n", (u32)(task->dsp_init_vector));
+    fn_80028F50(lbl_8012A8C8.booting, task);
+    fn_80028F50(lbl_8012A8C8.iramMemoryAddress, (u32)(task->iram_mmem_addr));
+    fn_80028F50(lbl_8012A8C8.iramDspAddress, (u32)(task->iram_addr));
+    fn_80028F50(lbl_8012A8C8.iramLength, (u32)(task->iram_length));
+    fn_80028F50(lbl_8012A8C8.dramMemoryAddress, (u32)(task->dram_length));
+    fn_80028F50(lbl_8012A8C8.startVector, (u32)(task->dsp_init_vector));
 }
 
 void __DSP_insert_task(DSPTaskInfo *task) {

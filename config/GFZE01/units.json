@@ -10184,18 +10184,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_8012A8C8.c",
-    "symbols": [
-      "lbl_8012A8C8"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/lbl_8012AA60.c",
     "symbols": [
       "lbl_8012AA60",
@@ -12742,10 +12730,7 @@
     "status": "matching",
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true,
-    "pool": {
-      "...data.0": "lbl_8012A8C8"
-    }
+    "collapsed": true
   },
   {
     "module": "main",

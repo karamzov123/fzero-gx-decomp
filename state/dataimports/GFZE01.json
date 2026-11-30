@@ -25510,27 +25510,6 @@
     "unit_size": 20408,
     "unit_start": 2148681112
   },
-  "main:lbl_8012A8C8": {
-    "address": 2148706504,
-    "align": 8,
-    "declarations": [],
-    "definition": "char lbl_8012A8C8[320]",
-    "method": "string-pool",
-    "module": "main",
-    "references": [
-      "__DSP_boot_task"
-    ],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 320,
-    "sha256": "464000bb8cb311ec7444f054bcf1641dadd5b8e5a3703788a992fe193af23e28",
-    "size": 320,
-    "source": "dol/data/lbl_8012A8C8.c",
-    "symbol": "lbl_8012A8C8",
-    "unit_align": 8,
-    "unit_size": 320,
-    "unit_start": 2148706504
-  },
   "main:lbl_8012AA60": {
     "address": 2148706912,
     "align": 32,

@@ -621,6 +621,7 @@ dol/dvd/dvd.c:
 
 dol/dsp/dsp_task.c:
 	.text       start:0x80028FA0 end:0x80029828 align:4
+	.data       start:0x8012A8C8 end:0x8012AA08 align:8
 
 dol/card/CARDBios.c:
 	.text       start:0x80029828 end:0x8002ABC0 align:4
@@ -1679,9 +1680,6 @@ dol/data/TRK_saved_exceptionID.c:
 
 dol/data/lbl_801220C0.c:
 	.data       start:0x801220C0 end:0x801225B0 align:8
-
-dol/data/lbl_8012A8C8.c:
-	.data       start:0x8012A8C8 end:0x8012AA08 align:8
 
 dol/data/lbl_8012AA60.c:
 	.data       start:0x8012AA60 end:0x8012AD40 align:32
