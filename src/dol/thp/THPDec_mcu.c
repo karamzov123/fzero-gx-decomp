@@ -26,7 +26,7 @@ struct BlockStates {
     struct BlockState block[0x100];
 };
 
-extern u8 lbl_8008FF50[];
+extern const u8 lbl_8008FF50[80];
 extern f32 lbl_801A7194;
 extern f32 lbl_801A71A0;
 extern s32 fn_8003D42C();

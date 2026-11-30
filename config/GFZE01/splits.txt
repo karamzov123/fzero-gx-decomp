@@ -1003,6 +1003,7 @@ dol/fn_80072558.c:
 
 dol/thp/THPDec_hdr.c:
 	.text       start:0x80039C40 end:0x8003AB08 align:4
+	.rodata     start:0x8008FF50 end:0x8008FFE0 align:16
 	.sdata2     start:0x801A7178 end:0x801A7180 align:8
 
 dol/av/avdisp_state.c:
@@ -1134,7 +1135,10 @@ dol/data/lbl_80095EC0.c:
 	.data       start:0x80095EC0 end:0x80121EC0 align:32
 
 dol/data/lbl_8008FF40.c:
-	.rodata     start:0x8008FF40 end:0x8009009C align:32
+	.rodata     start:0x8008FF40 end:0x8008FF50 align:32
+
+dol/data/lbl_8008FFE0.c:
+	.rodata     start:0x8008FFE0 end:0x8009009C align:32
 
 dol/data/lbl_80090930.c:
 	.rodata     start:0x80090930 end:0x80090938 align:16

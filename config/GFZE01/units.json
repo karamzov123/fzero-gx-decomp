@@ -9422,8 +9422,18 @@
     "module": "main",
     "source": "dol/data/lbl_8008FF40.c",
     "symbols": [
-      "lbl_8008FF40",
-      "lbl_8008FF50",
+      "lbl_8008FF40"
+    ],
+    "status": "matching",
+    "matching_for": ["GFZE01"],
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "main",
+    "source": "dol/data/lbl_8008FFE0.c",
+    "symbols": [
       "lbl_8008FFE0",
       "lbl_80090010",
       "lbl_80090018",
@@ -15382,11 +15392,7 @@
       "-inline",
       "on,noauto"
     ],
-    "collapsed": true,
-    "pool": {
-      "fzgx_pool_rodata_lbl_8008FF50": "lbl_8008FF50",
-      "...rodata.0": "lbl_8008FF50"
-    }
+    "collapsed": true
   },
   {
     "module": "main",

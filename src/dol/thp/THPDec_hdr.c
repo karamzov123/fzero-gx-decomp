@@ -62,14 +62,16 @@ typedef struct ThpDec {
     u8 *heap;              /* 0x7B4 */
 } ThpDec;
 
-static const u32 fzgx_pool_rodata_lbl_8008FF50[20] = {  /* fzgx-allow: A1 retail data bytes and bindings */
-    0x10810, 0x902030A, 0x11182019, 0x120B0405, 0xC131A21, 0x28302922, 0x1B140D06, 0x70E151C,
-    0x232A3138, 0x39322B24, 0x1D160F17, 0x1E252C33, 0x3A3B342D, 0x261F272E, 0x353C3D36, 0x2F373E3F,
-    0x3F3F3F3F, 0x3F3F3F3F, 0x3F3F3F3F, 0x3F3F3F3F
+const u8 lbl_8008FF50[80] __attribute__((aligned(16))) = {
+    0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5,
+    12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, 14, 21, 28,
+    35, 42, 49, 56, 57, 50, 43, 36, 29, 22, 15, 23, 30, 37, 44, 51,
+    58, 59, 52, 45, 38, 31, 39, 46, 53, 60, 61, 54, 47, 55, 62, 63,
+    63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63,
 };
-static const u32 fzgx_pool_rodata_lbl_8008FF50_50[16] = {  /* fzgx-allow: A1 retail data bytes and bindings */
-    0x3FF00000, 0x0, 0x3FF63150, 0xC0000000, 0x3FF4E7AE, 0xA0000000, 0x3FF2D062, 0xE0000000,  /* fzgx-allow: A1 retail data bytes */
-    0x3FF00000, 0x0, 0x3FE92469, 0xC0000000, 0x3FE1517A, 0x80000000, 0x3FD1A855, 0xE0000000  /* fzgx-allow: A1 retail data bytes */
+static const f64 quantScale[8] = {
+    1.0, 1.3870398998260498, 1.3065630197525024, 1.1758755445480347,
+    1.0, 0.78569495677948, 0.5411961078643799, 0.27589938044548035
 };
 
 u8 fn_8003A4E8(ThpDec *d, u8 idx, u8 *counts);
@@ -143,29 +145,30 @@ s32 fn_80039E48(ThpDec *arg0) {
     u16 v19;
     u16 v22;
     union { f64 alignment; f32 values[64]; } quantBuffer;
-    f64 *scale;
+    /* Preserve the existing MWCC stack layout; direct scale loads below match retail. */
+    const f64 *scale;
     v2 = (arg0->ptr[0] << 8) | arg0->ptr[1];
     arg0->ptr += 2;
-    scale = (f64 *)(((const u8 *)fzgx_pool_rodata_lbl_8008FF50_50));
+    scale = quantScale;
     v2 -= 2;
     do {
         v4 = *arg0->ptr++;
         for (v5 = 0; (u16)v5 < 64; v5 += 8) {
-            quantBuffer.values[((const u8 *)fzgx_pool_rodata_lbl_8008FF50)[v5]] = (f32)(u32)*arg0->ptr++;
-            quantBuffer.values[((const u8 *)fzgx_pool_rodata_lbl_8008FF50)[(u16)(v5 + 1)]] = (f32)(u32)*arg0->ptr++;
-            quantBuffer.values[((const u8 *)fzgx_pool_rodata_lbl_8008FF50)[(u16)(v5 + 2)]] = (f32)(u32)*arg0->ptr++;
-            quantBuffer.values[((const u8 *)fzgx_pool_rodata_lbl_8008FF50)[(u16)(v5 + 3)]] = (f32)(u32)*arg0->ptr++;
-            quantBuffer.values[((const u8 *)fzgx_pool_rodata_lbl_8008FF50)[(u16)(v5 + 4)]] = (f32)(u32)*arg0->ptr++;
-            quantBuffer.values[((const u8 *)fzgx_pool_rodata_lbl_8008FF50)[(u16)(v5 + 5)]] = (f32)(u32)*arg0->ptr++;
-            quantBuffer.values[((const u8 *)fzgx_pool_rodata_lbl_8008FF50)[(u16)(v5 + 6)]] = (f32)(u32)*arg0->ptr++;
-            quantBuffer.values[((const u8 *)fzgx_pool_rodata_lbl_8008FF50)[(u16)(v5 + 7)]] = (f32)(u32)*arg0->ptr++;
+            quantBuffer.values[lbl_8008FF50[v5]] = (f32)(u32)*arg0->ptr++;
+            quantBuffer.values[lbl_8008FF50[(u16)(v5 + 1)]] = (f32)(u32)*arg0->ptr++;
+            quantBuffer.values[lbl_8008FF50[(u16)(v5 + 2)]] = (f32)(u32)*arg0->ptr++;
+            quantBuffer.values[lbl_8008FF50[(u16)(v5 + 3)]] = (f32)(u32)*arg0->ptr++;
+            quantBuffer.values[lbl_8008FF50[(u16)(v5 + 4)]] = (f32)(u32)*arg0->ptr++;
+            quantBuffer.values[lbl_8008FF50[(u16)(v5 + 5)]] = (f32)(u32)*arg0->ptr++;
+            quantBuffer.values[lbl_8008FF50[(u16)(v5 + 6)]] = (f32)(u32)*arg0->ptr++;
+            quantBuffer.values[lbl_8008FF50[(u16)(v5 + 7)]] = (f32)(u32)*arg0->ptr++;
         }
         arg0->validQuantTabs |= 1 << v4;
         v20 = 0;
         for (v19 = 0; v19 < 8; v19++) {
             for (v22 = 0; v22 < 8; v22++) {
-                arg0->quant[v4][v20] = ((f64 *)(((const u8 *)fzgx_pool_rodata_lbl_8008FF50_50)))[v22] *
-                    ((f64)quantBuffer.values[v20] * ((f64 *)(((const u8 *)fzgx_pool_rodata_lbl_8008FF50_50)))[v19]);
+                arg0->quant[v4][v20] = quantScale[v22] *
+                    ((f64)quantBuffer.values[v20] * quantScale[v19]);
                 v20++;
             }
         }
