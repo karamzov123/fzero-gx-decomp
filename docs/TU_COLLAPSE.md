@@ -813,7 +813,7 @@ Follow-up declaration reconciliation (`fn_1_F5D94`, `fn_1_4270C`, `fn_1_4300C`, 
 Verified across `GFZP01`, `GFZJ01`, `GFZE01` (`16 files OK`), and `fzgx lint` (0 findings) — `code_units` 1233 -> 1222 (`main` 287 -> 282, `main_rel` 526 -> 520), `dol_tus_one_unit` 255 -> 256 / 259, `pool_remapped_units` 577 -> 573, `addr_to_int` 322 -> 280:
 
 - `dol/adx/ax_rna.c`: collapsed all 6 contiguous C units (`dol/AXRNA_SetAdjsfreqFlg.c`, `dol/axrna_end_trans.c`, `dol/AXRNA_Destroy.c`, `dol/AXRNA_Create.c`, `dol/axrna_voice_drop.c`, `dol/AXRNA_Init.c`, `0x8005A668..0x8005BE68`, 23 functions) into 1 TU under `GC/1.3.2` (`-sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on -inline on,noauto`), reducing pool-remapped units by 2.
-- `dol/av/avsystem.c` (blocker documented): retail `.text` disassembly proves `avsystem.c` (`...data.0` = `0x8015A860`), `fn_80070AC0.c` (`...data.0` = `0x8015AA78`), and `fn_80070E1C.c` (`...data.0` = `0x8015AB70`) were 3 separate retail TUs with distinct `.data` string-pool bases; `THPDec.c` and `avdisp.c` remain split by interleaved asm units.
+- `dol/av/avsystem.c` (blocker documented): retail `.text` disassembly proves `avsystem.c` (`...data.0` = `0x8015A860`), `fn_80070AC0.c` (`...data.0` = `0x8015AA78`), and `fn_80070E1C.c` (`...data.0` = `0x8015AB70`) were 3 separate retail TUs with distinct `.data` string-pool bases (superseded 2026-11-30: two of the three cuts were misplaced, see below); `THPDec.c` and `avdisp.c` remain split by interleaved asm units.
 - `rel/main_rel/` (6 units collapsed): `archive.c` 31 -> 29 (`fn_1_12A8A4..fn_1_12A9BC`, `fn_1_12BF7C..fn_1_12C0EC`), `motasglist_b.c` 9 -> 7 (`fn_1_442D8..fn_1_44A74`), `live_camera.c` 20 -> 19 (`fn_1_11ABC..fn_1_11C08`), `bg_common.c` 13 -> 12 (`fn_1_105BD8..fn_1_105CC8`).
 - R5 `addr_to_int` cleanup (-42): removed 16 redundant `(T *)(u32)&x` casts across 9 REL files and typed `DVDClose`, `fn_1_6DD68`, `fn_1_53FE4`, `fn_1_F7870`, and `fn_1_53C9C` call sites across `memcard.c`, `effect_car.c`, `sel_b.c`, `sel_static_disp_b.c`, `custom_memcard.c`, and `profile.c`.
 
@@ -952,7 +952,7 @@ The same two signals (a pool that repeats a value, a section that restarts 8-ali
 - `game_main.c` ends at 80005A08: its pool 801A6E40..6E58 is followed by one that repeats 480.0f and 0.0f, `.sdata` leaves a gap at 801A63CC,
   and PAL inserts functions there. `fn_80005A08`..`fn_80005E0C` draw the boot picture (`boot_picture.c`, a placeholder name).
 - `game_main_disc.c` ends at 80006AFC: `fn_80006AFC` and `fn_80006B30` use `avfile.c`'s buffer, `"/"` literal and read callback.
-- `avload.c` starts at 80070E1C: `fn_80070E1C` shares the string at 8015AB70 with three `avload.c` functions.
+- `avload.c` takes `fn_80070E1C`, which shares the string at 8015AB70 with three `avload.c` functions (its start moved again, below).
 
 Closed: 40 data-import units removed (all of `.sdata` 801A63C0..6418, `.sbss` 801A66A0..6710 and `.sbss2` 801A7900..7928 is owned), the
 pool maps of `game_main`, `game_main_disc`, `heap` and `fn_80070E1C` retired, `fp_contract` pragma device of `fn_8000659C` replaced by the
@@ -970,3 +970,27 @@ Open: `avload.c` still maps four literals (retail creates 10.0f after the unsign
 `heap.c` and `FileReadAsync Buffer Over.` in `avfile.c` belong to functions the linker removed and are named objects. The `GXDraw` and
 `GXTransform` pools start with a constant no surviving function uses first (consistent with removed SDK functions), so they stay mapped;
 `GXTexture` and `perfdraw` change code under native literals and were not pursued.
+
+## Frame loop, avsystem, avload and single-owner `.sbss` words, 2026-11-30
+
+`avsystem.c` was cut in the wrong place in both the tree and this document. Which function uses which word settles it:
+
+| File | `.text` | Evidence |
+| --- | --- | --- |
+| `avframe.c` (placeholder) | 8006FCB4..80070158 | only these use `.sbss` 801A6CB0..6CDC and `.data` 8015A860..AA72 |
+| `avsystem.c` | 80070158..80070D60 | `fn_800702E4`, `fn_80070620` and `fn_80070AC0` share one `"avsystem.c"` literal; `.data` 8015AA78, `.sbss` 801A6CE0, `.bss` 8019E140 |
+| `avload.c` | 80070D60..80071C04 | `fn_80070D60`..`fn_80070E00` set the callbacks at `.sbss` 801A6D08..6D28 that the loaders call |
+
+A literal shared by two units is proof that they are one file. An `...data.0`-looking base address is not proof of a boundary: MWCC also bases
+several string literals of one function on the first of them.
+
+Other ownership: `arq.c` takes `fn_800206FC`/`fn_8002071C` (chunk size at 801A6A20; the rest of that unit is now `dol/ax/AX.c`); `dsp_task.c` owns
+the task list 801A6BA8..6BC0 that `dsp.c` defined, and `dsp.c` its init flag; `SISamplingRate`, `SISteering`, `fn_800137C4`, EXIBios, `EXIUart`,
+`SIBios`, `dvdfs`, `Pad`, `OSArena`, `OSFont` and TRK `exi2` own their `.sbss`; `arc`, `perf`, `msg`, `lsc`, `lsc_crs`, `adx_mgc` and `targimpl`
+spell their strings and constant tables. MWCC 1.2.5 to 2.5 lay `.sbss` out in reverse declaration order, so declaring a file's whole section once
+in descending address order is enough.
+
+Open: `gcci.c` must not define `lbl_80188870` (the code changes), `adx_dcd.c` must not use literals for its filter constants, and the `.bss` of
+`ahx_decode`, `ahx_synthobj`, `ahx_player`, `adx_fs` and `ADXT_InsertHdrSfa` is in first-access order of code that is not there. The second
+`.sdata` word of TRK `exi2` and the `Pad` version strings were not pursued. `tu_own_data.py` now refuses a range whose last symbol the unit
+does not define.

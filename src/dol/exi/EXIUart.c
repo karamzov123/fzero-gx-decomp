@@ -6,11 +6,12 @@
 s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 extern int OSGetConsoleType(void);
 
-/* UART state (.sbss): channel, device, enable magic, Barnacle enable magic */
-extern s32 lbl_801A6840;
-extern u32 lbl_801A6844;
 u32 lbl_801A684C;
 u32 lbl_801A6848;
+u32 lbl_801A6844;
+s32 lbl_801A6840;
+
+/* UART state (.sbss): channel, device, enable magic, Barnacle enable magic */
 
 BOOL ProbeBarnacle(s32 chan, u32 dev, u32 *revision) {
     BOOL err;

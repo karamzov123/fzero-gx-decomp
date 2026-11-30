@@ -3,8 +3,8 @@
 #define ROUND(n, a) (((u32)(n) + (a) - 1) & ~((a) - 1))
 #define TRUNC(n, a) (((u32)(n)) & ~((a) - 1))
 
-extern void *__OSArenaHi;
-extern void *__OSArenaLo;
+void *__OSArenaHi;
+void *__OSArenaLo = (void *)-1;
 
 void *OSGetArenaHi(void) {
     return __OSArenaHi;

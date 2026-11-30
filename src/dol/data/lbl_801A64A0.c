@@ -81,8 +81,6 @@ extern u8 lbl_801A6608[8];
 extern char lbl_801A6610[6];
 extern f32 lbl_801A6618;
 extern f32 lbl_801A661C;
-extern u8 lbl_801A6620;
-extern u8 lbl_801A6621[7];
 
 extern char lbl_80124598[];
 #pragma explicit_zero_data on
@@ -432,15 +430,5 @@ __declspec(section ".sdata") f32 lbl_801A6618 __attribute__((aligned(4))) = 320.
 
 #pragma explicit_zero_data on
 __declspec(section ".sdata") f32 lbl_801A661C __attribute__((aligned(4))) = 224.0f;
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".sdata") u8 lbl_801A6620 __attribute__((aligned(16))) = 0x01U;
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".sdata") u8 lbl_801A6621[7] __attribute__((aligned(1))) = {
-    0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U
-};
 #pragma explicit_zero_data reset
 

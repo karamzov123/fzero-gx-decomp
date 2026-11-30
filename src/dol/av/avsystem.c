@@ -1,17 +1,8 @@
+/* AV system: locked-cache blocks, arenas, video mode and GX start-up. */
 #include "types.h"
 #include "dolphin/os/OSTime.h"
 #include "dol/av_vertex_format.h"
 #include "dol/globals.h"
-
-typedef struct AvSysFifo {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    void *unk_14;
-    void *unk_18;
-} AvSysFifo;
 
 typedef struct AvSysRenderMode {
     u32 unk_0;
@@ -21,7 +12,7 @@ typedef struct AvSysRenderMode {
     u8 pad_A[0xF];
     u8 unk_19;
     u8 unk_1A[0x18];
-    u8 unk_32[0];
+    u8 unk_32[0xA];
 } AvSysRenderMode;
 
 typedef struct AvSysState {
@@ -39,15 +30,6 @@ typedef struct AvSysState {
     u8 unk_1ae;
     u8 unk_1af;
 } AvSysState;
-
-struct fn_80070D60_Arg0 {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-};
 
 typedef enum AvSysPixelFmt {
     AVSYS_GX_PF_RGB8_Z24,
@@ -67,96 +49,32 @@ typedef enum AvSysZFmt16 {
     AVSYS_GX_ZC_FAR,
 } AvSysZFmt16;
 
-extern u32 __OSBusClock : 0x800000F8; /* fzgx-allow: A1 fixed cached-RAM bus-clock word; retail carries no reloc */
-
 extern u8 lbl_8012AFB8[60];
 extern u8 lbl_8012AFF4[60];
 extern u32 lbl_8012B030[];
 extern u32 lbl_8012B06C[];
 extern u32 lbl_8012B0A8[];
-extern char lbl_8015AA10[];
-extern char lbl_8015AA78[11];
-extern char lbl_8015AA84[160];
-extern char lbl_8015AB24[32];
-extern u8 lbl_8019E140[16];
-extern u32 lbl_8019E150[];
-extern u8 lbl_8019E18C[];
-extern u8 lbl_801A6620;
-extern u8 lbl_801A6621;
-extern u32 lbl_801A6CB0;
-extern u8 lbl_801A6CB4;
-extern u32 lbl_801A6CB8;
-extern u16 lbl_801A6CBC;
-extern u32 lbl_801A6CC0;
-extern u16 lbl_801A6CC4;
-extern u16 lbl_801A6CC6;
-extern u32 lbl_801A6CC8;
-extern u32 lbl_801A6CCC;
-extern u32 lbl_801A6CD0;
-extern u32 lbl_801A6CD4;
-extern u32 lbl_801A6CD8;
-extern u32 lbl_801A6CE0;
-extern u32 lbl_801A6CE4;
-extern u8 lbl_801A6CE8;
-extern u8 lbl_801A6CE9;
-extern u8 lbl_801A6CEA;
-extern u32 lbl_801A6CEC;
-extern u32 lbl_801A6CF0;
-extern AvSysRenderMode *lbl_801A6CF4;
-extern u32 lbl_801A6CF8;
-extern u32 lbl_801A6CFC;
-extern AvSysState *lbl_801A6D00;
-extern u32 lbl_801A6D08;
-extern u32 lbl_801A6D0C;
-extern u32 lbl_801A6D10;
-extern u32 lbl_801A6D14;
-extern u32 lbl_801A6D18;
-extern u32 lbl_801A6D1C;
-extern u32 lbl_801A6D20;
-extern u32 lbl_801A6D24;
 extern u32 *lbl_801A6D30;
 
-extern u32 VISetBlack(u32);
 extern void VISetNextFrameBuffer(u32);
 extern void VIFlush(void);
 extern void VIWaitForRetrace(void);
 extern s32 VIGetTvFormat(void);
 extern s32 VIConfigure(void *);
-extern u32 GXDrawDone(void);
-extern void GXSetDrawDone(void);
-extern u32 GXGetFifoPtrs(u32, u32 *, u32 *);
-extern void GXSetGPFifo(void *);
-extern u32 GXSetCPUFifo(void *);
-extern void GXGetGPStatus(u8 *, u8 *, u8 *, u8 *, u8 *);
-extern void GXClearVtxDesc(void);
-extern u32 GXSetAlphaCompare(u32, u32, u32, u32, u32);
-extern s32 GXAdjustForOverscan(void *, u32 *, s32, s32);
+extern s32 GXAdjustForOverscan(void *, void *, s32, s32);
 extern void *GXInit(u32, u32);
 extern u32 GXSetDispCopyYScale(f32);
 extern void GXInitFifoBase(void *, u32, u32);
 extern void GXInitFifoPtrs(void *, u32, u32);
 extern void GXSetDispCopyGamma(u32);
-extern u32 fn_80034444(u32);
-extern u32 fn_80032368(void);
-extern u32 fn_80032360(void);
-extern void fn_80031FF4(void);
-extern void fn_80072B28(u32);
 extern void fn_80035110(void *, u8);
-extern u32 fn_8001BE6C(void);
-extern u32 OSGetTick(void);
-extern OSTime OSGetTime(void);
-extern void OSReport(const char *, ...);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void *OSGetArenaLo(void);
-extern u32 OSGetArenaHi(void);
-extern void OSSetArenaLo(u32);
-extern void OSSetArenaHi(u32);
+extern void *OSGetArenaHi(void);
+extern void OSSetArenaLo(void *);
+extern void OSSetArenaHi(void *);
 extern u32 LCEnable(void);
 extern void DCFlushRange(void *, u32);
-extern s32 fn_8003401C(u16);
-extern u32 fn_80072BD0(u32);
-extern u32 fn_80074918(u32, u32, u32);
-extern void fn_800723F8(void);
 extern u32 OSGetConsoleSimulatedMemSize(void);
 extern u32 OSGetPhysicalMemSize(void);
 extern void fn_80034ECC(u8, u8 *, u32, u8 *);
@@ -175,207 +93,28 @@ extern void fn_80037C2C(AvSysPixelFmt, AvSysZFmt16);
 extern void fn_80037D14(u8);
 extern void lbl_8006D758(void);
 extern void lbl_8006DCDC(void);
-extern void fn_80071CB4(void);
-extern void fn_80071CC0(void);
-extern void fn_80071CE0(void);
-extern void fn_80071CE8(void);
-extern void fn_80071D0C(void);
-extern void fn_80071D2C(void);
-extern void fn_80071C64(void);
-extern void fn_80071C8C(void);
 
-void fn_8007001C(void);
-s32 fn_80070068(void);
-void fn_800700B4(void);
-void fn_800700F4(void);
-void fn_80070100(void);
 void fn_80070A58(void);
 void *fn_80070CF8(u32 size);
 
-/* avsystem.c's .data layout (lbl_8015A860..): vertex-descriptor tables + strings */
-AvVertexAttrFormat lbl_8015A860[12] = {
-    { 0x09, 1, 4, 0 }, { 0x0A, 0, 4, 0 }, { 0x0B, 1, 5, 0 }, { 0x0D, 1, 4, 0 },
-    { 0x0E, 1, 4, 0 }, { 0x0F, 1, 4, 0 }, { 0x10, 1, 4, 0 }, { 0x11, 1, 4, 0 },
-    { 0x12, 1, 4, 0 }, { 0x13, 1, 4, 0 }, { 0x14, 1, 4, 0 }, { 0xFF, 1, 4, 0 },
-};
-AvVertexAttrFormat avVertexAttrsPacked[12] = {
-    { 0x09, 1, 3, 13 }, { 0x0A, 0, 3, 14 }, { 0x0B, 1, 5, 0 }, { 0x0D, 1, 3, 13 },
-    { 0x0E, 1, 3, 13 }, { 0x0F, 1, 3, 13 }, { 0x10, 1, 4, 0 }, { 0x11, 1, 4, 0 },
-    { 0x12, 1, 4, 0 }, { 0x13, 1, 4, 0 }, { 0x14, 1, 4, 0 }, { 0xFF, 1, 4, 0 },
-};
-AvVertexAttrFormat avVertexAttrsPositionNormal[3] = {
-    { 0x09, 1, 4, 0 }, { 0x0D, 1, 4, 0 }, { 0xFF, 1, 4, 0 },
-};
+u8 lbl_801A6620 = 1;
+u8 lbl_801A6621 = 1;
 
-char lbl_8015AA10[] = "\t[warning]\tGP WAIT Timeout... (sending object %d/%d)\n"
-    "\tlong interval object No.%d = %d micro sec.\n";
+AvSysState *lbl_801A6D00;
+u32 lbl_801A6CFC;
+u32 lbl_801A6CF8;
+AvSysRenderMode *lbl_801A6CF4;
+u32 lbl_801A6CF0;
+u32 lbl_801A6CEC;
+u8 lbl_801A6CEA;
+u8 lbl_801A6CE9;
+u8 lbl_801A6CE8;
+u32 lbl_801A6CE4;
+u32 lbl_801A6CE0;
 
-void fn_8006FCB4(void) {
-    VISetBlack(0);
-    fn_80034444((u32)fn_800700F4);
-    lbl_801A6CB4 = 0;
-    GXDrawDone();
-    lbl_801A6CD0 = 1;
-    lbl_801A6CCC = -1;
-    lbl_801A6CC6 = 0;
-    lbl_801A6CC4 = 0;
-    fn_80070100();
-    fn_8007001C();
-    lbl_801A6CD4 = 0;
-}
-
-void fn_8006FD1C(void) {
-    u32 value_c;
-    u32 value_8;
-
-    lbl_801A6CB4 = 0;
-    GXSetDrawDone();
-
-    if ((lbl_801A6CE0 & 0x04) != 0) {
-        GXGetFifoPtrs(fn_80032368(), &value_c, &value_8);
-        fn_80032360();
-        fn_80031FF4();
-        fn_800700B4();
-        GXSetGPFifo((void *)lbl_801A6D30[(u32)fn_80070068() + 5]);
-    }
-
-    GXGetFifoPtrs(fn_80032360(), &value_c, &value_8);
-    lbl_801A6CD8 = value_8;
-    fn_80072B28(1);
-    fn_8007001C();
-    fn_80035110((void *)lbl_801A6D30[0], 1);
-    fn_80070100();
-    lbl_801A6CCC = fn_8001BE6C();
-    lbl_801A6CC8 = OSGetTick();
-    lbl_801A6CC6 = 0;
-    lbl_801A6CC4 = 0;
-    lbl_801A6CB8 = OSGetTick();
-    lbl_801A6CC0 = 0;
-    lbl_801A6CBC = 0;
-}
-
-s32 fn_8006FDEC(void) {
-    u32 value_c;
-    u32 value_8;
-    s32 ret;
-    OSTime t0;
-
-    ret = 0;
-    t0 = OSGetTime();
-
-    while (lbl_801A6CB4 == 0) {
-        if (OSGetTime() - t0 > (OSTime)(__OSBusClock >> 2)) {
-            OSReport(lbl_8015AA10, lbl_801A6CC6, lbl_801A6CC4, lbl_801A6CBC,
-                     (lbl_801A6CC0 << 3) / ((__OSBusClock >> 2) / 125000));
-            if (lbl_801A6CB0 != 0) {
-                ((void (*)(void))lbl_801A6CB0)();
-            }
-            ret = 1;
-            break;
-        }
-    }
-
-    GXGetFifoPtrs(fn_80032360(), &value_c, &value_8);
-
-    if (lbl_801A6CD8 > value_8) {
-        lbl_801A6CD4 = lbl_801A6CE4 + value_8 - lbl_801A6CD8;
-    } else {
-        lbl_801A6CD4 = value_8 - lbl_801A6CD8;
-    }
-
-    return ret;
-}
-
-void fn_8006FEFC(void) {
-    while (fn_8001BE6C() - lbl_801A6CCC < lbl_801A6CD0 - 1) {
-    }
-
-    VISetNextFrameBuffer(*lbl_801A6D30);
-    VIFlush();
-    VIWaitForRetrace();
-
-    if ((lbl_801A6CE0 & 0x20) == 0) {
-        lbl_801A6D30[0] = lbl_801A6D30[1 + lbl_801A6D30[4]];
-        lbl_801A6D30[4] ^= 1;
-    }
-
-    lbl_801A6D30[3]++;
-}
-
-void fn_8006FF8C(s32 value) {
-    if (value != 0 || ((value = lbl_801A6CE0) & 0x10) != 0) {
-        lbl_801A6CE0 |= 0x20;
-    } else {
-        lbl_801A6CE0 = value & ~0x20;
-    }
-}
-
-u32 fn_8006FFBC(void) {
-    return lbl_801A6CD4;
-}
-
-void fn_8006FFC4(u32 arg0) {
-    lbl_801A6CD0 = arg0;
-}
-
-u32 fn_8006FFCC(u32 arg0) {
-    u32 v0;
-    v0 = lbl_801A6CB0;
-    lbl_801A6CB0 = arg0;
-    return v0;
-}
-
-u16 fn_8006FFDC(void) {
-    u16 temp_r31;
-
-    temp_r31 = lbl_801A6CC4;
-    fn_8003401C(lbl_801A6CC4);
-    (lbl_801A6CC4) += 1;
-    return temp_r31;
-}
-
-void fn_8007001C(void) {
-    fn_80074918(1, 3, 1);
-    GXSetAlphaCompare(7, 0, 0, 7, 0);
-    fn_80072BD0(1);
-}
-
-s32 fn_80070068(void) {
-    void *v0;
-    void *t0;
-    t0 = (void *)fn_80032360();
-    v0 = (void *)lbl_801A6D30[5];
-    if (t0 != v0) {
-        GXSetCPUFifo(v0);
-        return 1;
-    } else {
-        GXSetCPUFifo((void *)lbl_801A6D30[6]);
-        return 0;
-    }
-}
-
-void fn_800700B4(void) {
-    u8 v3;
-    u8 v2;
-    u8 v1;
-    u8 v0;
-
-    do {
-        GXGetGPStatus(&v3, &v3, &v2, &v1, &v0);
-    } while (v2 != 1);
-}
-
-void fn_800700F4(void) {
-    lbl_801A6CB4 = 1;
-}
-
-void fn_80070100(void) {
-    GXClearVtxDesc();
-    fn_800723F8();
-    fn_800726C0(0, lbl_8015A860);
-    fn_800726C0(1, avVertexAttrsPacked);
-    fn_800726C0(7, avVertexAttrsPositionNormal);
-}
+u8 lbl_8019E140[16];
+AvSysRenderMode lbl_8019E150;
+u8 lbl_8019E18C[0x80]; /* GXFifoObj */
 
 void fn_80070158(s32 useLC) {
     /* WARNING: compiler-diff device, not original code: one-field carriers offset/first: plain u32 offset and first give 43 instructions of diff in fn_80070158 (zero propagated into r0, register order); plain first alone gives 24 */
@@ -445,10 +184,15 @@ s32 fn_800702E4(u32 arg0) {
         }
     }
     if (result == 0) {
-        OSPanic(lbl_8015AA78, 158, lbl_8015AA84);
+        OSPanic("avsystem.c", 158, "\n\n... Not enough Locked Cache.\n");
     }
     return result;
 }
+
+/* Messages of functions the linker removed. */
+char lbl_8015AAA4[] = "ArenaAllocateDirection: no effect this call.\n";
+char lbl_8015AAD4[] = "SetSimulate24MB: no effect this call.\n";
+char lbl_8015AAFC[] = "SetAbsolute24MB: no effect this call.\n";
 
 s32 fn_8007048C(void) {
     s32 i;
@@ -471,7 +215,7 @@ void fn_80070538(void) {
     u32 var_r29;
 
     temp_r30 = OSGetArenaLo();
-    var_r29 = OSGetArenaHi();
+    var_r29 = (u32)OSGetArenaHi();
     lbl_801A6CF8 = 0;
     lbl_801A6CFC = 0;
     temp_r31 = OSGetConsoleSimulatedMemSize();
@@ -494,8 +238,8 @@ void fn_80070538(void) {
         }
     }
     lbl_801A6621 = 0;
-    OSSetArenaLo((u32)temp_r30);
-    OSSetArenaHi(var_r29);
+    OSSetArenaLo(temp_r30);
+    OSSetArenaHi((void *)var_r29);
     fn_80070A58();
 }
 
@@ -534,15 +278,15 @@ void fn_80070620(s32 arg0) {
         break;
     default:
 #ifdef VERSION_GFZP01
-        OSPanic(lbl_8015AA78, 0x15D, lbl_8015AB24);
+        OSPanic("avsystem.c", 0x15D, "init_system: invalid TV format\n");
 #else
-        OSPanic(lbl_8015AA78, 0x157, lbl_8015AB24);
+        OSPanic("avsystem.c", 0x157, "init_system: invalid TV format\n");
 #endif
         break;
     }
-    GXAdjustForOverscan(lbl_801A6CF4, lbl_8019E150, 0, 0x10);
-    lbl_801A6CF4 = (AvSysRenderMode *)lbl_8019E150;
-    VIConfigure(lbl_8019E150);
+    GXAdjustForOverscan(lbl_801A6CF4, &lbl_8019E150, 0, 0x10);
+    lbl_801A6CF4 = &lbl_8019E150;
+    VIConfigure(&lbl_8019E150);
     lbl_801A6CEA = 1;
 }
 
@@ -645,3 +389,74 @@ void fn_80070A58(void) {
     lbl_801A6D00->unk_1af = 0;
 }
 
+/* the body of fn_800702E4 (same TU), which retail inlines here with the block count computed from a byte size */
+static inline u32 alloc_blocks(u32 size) {
+    u32 count;
+    s32 i;
+    u32 n;
+    u32 result;
+    s32 j;
+
+    result = 0;
+    for (i = 0; i < 16; i++) {
+        if (lbl_8019E140[i] == 0) {
+            count = (size + 0x3FF) >> 10;
+            n = count - 1;
+            j = i + 1;
+            while (n != 0 && j < 16) {
+                if (lbl_8019E140[j] != 0) {
+                    break;
+                }
+                n--;
+                j++;
+            }
+            if (n == 0) {
+                result = lbl_801A6CF0 + (i << 10);
+                for (j = 0; j < count; j++) {
+                    lbl_8019E140[i + j] = count - j;
+                }
+                break;
+            }
+        }
+    }
+    if (result == 0) {
+        OSPanic("avsystem.c", 158, "\n\n... Not enough Locked Cache.\n");
+    }
+    return result;
+}
+
+void fn_80070AC0(u32 count, s32 locked) {
+    if (count == 0) {
+#ifdef VERSION_GFZP01
+        OSPanic("avsystem.c", 520, "Matrix Stack is 0.\nnot support system.\n");
+#else
+        OSPanic("avsystem.c", 514, "Matrix Stack is 0.\nnot support system.\n");
+#endif
+    }
+    lbl_8006D758();
+    lbl_8006DCDC();
+    if (locked != 0 && !(lbl_801A6CE0 & 2)) {
+        locked = 0;
+    }
+    if (locked != 0) {
+        lbl_801A6D00->unk_90 = alloc_blocks(count * 0x30);
+    } else {
+        lbl_801A6D00->unk_90 = (u32)fn_80070CF8(count * 0x30);
+    }
+    lbl_801A6D00->unk_94 = lbl_801A6D00->unk_90 + count * 0x30;
+}
+
+void *fn_80070CF8(u32 size) {
+    u8 *memory;
+
+    size = (size + 31) & ~31u;
+    if (lbl_801A6620 != 0) {
+        memory = OSGetArenaHi();
+        memory -= size;
+        OSSetArenaHi(memory);
+    } else {
+        memory = OSGetArenaLo();
+        OSSetArenaLo(memory + size);
+    }
+    return memory;
+}

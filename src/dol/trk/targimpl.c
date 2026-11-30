@@ -204,12 +204,12 @@ extern ProcessorState_PPC gTRKCPUState;
 extern TRKExceptionStatus gTRKExceptionStatus;
 extern TRKStepStatus lbl_8015B884;
 extern u8 gTRKRestoreFlags[9];
-extern u32 lbl_80095BA8[];
-extern ASMTemplate lbl_80095B30;
-extern ASMTemplate lbl_80095B58;
-extern ASMTemplate lbl_80095B80;
 u8 lbl_801A5624[20];
-extern const memRange lbl_80095B20[1];
+
+const memRange lbl_80095B20[1] = {{NULL, (u8 *)-1, TRUE, TRUE}};
+const ASMTemplate lbl_80095B30 = {0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000};
+const ASMTemplate lbl_80095B58 = {0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000};
+const ASMTemplate lbl_80095B80 = {0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000};
 
 extern void fn_80088764(TRKEvent *, NubEventType);
 extern DSError TRKPostEvent(TRKEvent *);
@@ -597,7 +597,7 @@ s32 fn_8008B6CC(u32 arg0, u32 arg1, u32 arg2) {
         p->unk_10 = arg1;
         p->unk_4 = 1;
         p->unk_0 = 1;
-        t0 = MWTRACE(v0, (u32)&lbl_80095BA8);
+        t0 = MWTRACE(v0, (u32)"TargetDoStep()\n");
         v0 = t0;
         v1 = p->unk_4;
         gTRKCPUState.Extended1.MSR = gTRKCPUState.Extended1.MSR | 1024;
@@ -627,7 +627,7 @@ s32 fn_8008B784(u32 arg0, u32 arg1) {
         v0 = 1;
         p->type = 0;
         p->active = 1;
-        t0 = MWTRACE(v0, (u32)&lbl_80095BA8);
+        t0 = MWTRACE(v0, (u32)"TargetDoStep()\n");
         v0 = t0;
         v1 = p->type;
         gTRKCPUState.Extended1.MSR = gTRKCPUState.Extended1.MSR | 1024;
@@ -722,7 +722,7 @@ s32 TRKTargetInterrupt(TRKEvent *arg0) {
                 lbl_8015B884.active = 0;
             } else {
                 lbl_8015B884.active = 1;
-                MWTRACE(1, (u32)&lbl_80095BA8);
+                MWTRACE(1, (u32)"TargetDoStep()\n");
                 v3 = lbl_8015B884.type;
                 p_cpu->Extended1.MSR = p_cpu->Extended1.MSR | 0x400;
                 if (v3 == 0 || v3 == 16) {

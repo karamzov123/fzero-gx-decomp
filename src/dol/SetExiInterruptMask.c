@@ -14,6 +14,8 @@ __OSInterruptHandler __OSGetInterruptHandler(__OSInterrupt interrupt);
 
 EXIControl Ecb[3];
 
+u32 IDSerialPort1;
+
 void SetExiInterruptMask(s32 chan, EXIControl *exi) {
     EXIControl *exi2;
     exi2 = &Ecb[2];
@@ -44,7 +46,6 @@ void SetExiInterruptMask(s32 chan, EXIControl *exi) {
 
 /* --- dol/EXIImm.c --- */
 vu32 __EXIRegs[16] : FZGX_ADDR___EXIRegs;
-
 
 BOOL EXIImm(s32 chan, void *buf, s32 len, u32 type, EXICallback callback) {
     EXIControl *exi = &Ecb[chan];
@@ -119,8 +120,6 @@ BOOL EXIDma(s32 chan, void *buf, s32 len, u32 type, EXICallback callback) {
 
 /* --- dol/EXISync.c --- */
 u32 OSGetConsoleType();
-
-
 
 static inline void CompleteTransfer(s32 chan) {
     EXIControl *exi = &Ecb[chan];
@@ -210,11 +209,7 @@ u32 __OSBusClock : FZGX_ADDR___OSBusClock;
 
 OSTime OSGetTime(void);
 
-
-
 s32 __EXIProbeStartTime[2] : FZGX_ADDR___EXIProbeStartTime;
-
-
 
 BOOL __EXIProbe(s32 chan) {
     EXIControl *exi = &Ecb[chan];
@@ -256,7 +251,6 @@ BOOL __EXIProbe(s32 chan) {
 /* --- dol/EXIProbe.c --- */
 s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 
-
 BOOL __EXIProbe(s32 chan);
 
 BOOL EXIProbe(s32 chan) {
@@ -273,11 +267,7 @@ BOOL EXIProbe(s32 chan) {
 /* --- dol/EXIProbeEx.c --- */
 s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 
-
-
 BOOL __EXIProbe(s32 chan);
-
-
 
 s32 EXIProbeEx(s32 chan) {
     if (EXIProbe(chan)) {
@@ -292,9 +282,7 @@ s32 EXIProbeEx(s32 chan) {
 /* --- dol/EXIAttach.c --- */
 s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 
-
 BOOL __EXIProbe(s32 chan);
-
 
 static inline BOOL __EXIAttach(s32 chan, EXICallback extCallback) {
     EXIControl *exi = &Ecb[chan];
@@ -414,9 +402,6 @@ BOOL EXIDeselect(s32 chan) {
 /* --- dol/EXIIntrruptHandler.c --- */
 void OSSetCurrentContext(OSContext *context);
 
-
-
-
 void EXIIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
     s32 chan;
     EXIControl *exi;
@@ -437,10 +422,6 @@ void EXIIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
 
 /* --- dol/TCIntrruptHandler.c --- */
 void OSSetCurrentContext(OSContext *context);
-
-
-
-
 
 void TCIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
     OSContext exceptionContext;
@@ -465,7 +446,6 @@ void TCIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
 
 /* --- dol/EXTIntrruptHandler.c --- */
 void OSSetCurrentContext(OSContext *context);
-
 
 void EXTIntrruptHandler(__OSInterrupt interrupt, OSContext *context) {
     s32 chan;
@@ -496,12 +476,7 @@ s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
-
 extern const char *__EXIVersion;
-
-
-extern u32 IDSerialPort1;
-
 
 BOOL __EXIProbe(s32 chan);
 
@@ -620,11 +595,6 @@ void UnlockedHandler(s32 chan, OSContext *context) {
 void SetExiInterruptMask(s32 chan, EXIControl *exi);
 
 BOOL __EXIProbe(s32 chan);
-
-
-
-
-
 
 void UnlockedHandler(s32 chan, OSContext *context);
 

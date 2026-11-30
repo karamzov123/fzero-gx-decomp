@@ -16,8 +16,6 @@ void OSReport(const char *msg, ...);
 
 vu16 __VIRegs[59] : FZGX_ADDR___VIRegs;
 
-extern u32 SamplingRate;
-
 static XY fzgx_pool_XYNTSC[12] = {
     {263 - 17, 2}, {15, 18}, {30, 9}, {44, 6},  {52, 5},  {65, 4},
     {87, 3},       {87, 3},  {87, 3}, {131, 2}, {131, 2}, {131, 2},
@@ -27,6 +25,8 @@ static XY fzgx_pool_XYPAL[12] = {
     {313 - 17, 2}, {15, 21}, {29, 11}, {45, 7},  {52, 6},  {63, 5},
     {78, 4},       {104, 3}, {104, 3}, {104, 3}, {104, 3}, {156, 2},
 };
+
+u32 SamplingRate;
 
 void SISetSamplingRate(u32 msec) {
     XY *xy;

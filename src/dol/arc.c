@@ -29,9 +29,7 @@ typedef struct ARCFileInfo {
     u32 length;
 } ARCFileInfo;
 
-extern char lbl_80132788[34];
 extern char lbl_801A6610[6];
-extern char lbl_801327AC[70];
 extern void OSPanic(const char *file, int line, const char *format, ...);
 extern void OSReport(const char *, ...);
 extern s32 fn_8007ED90(s32);
@@ -42,7 +40,7 @@ BOOL fn_8006A8CC(ARCHandle *handle, char *path, u32 maxlen);
 u32 fn_8006A3DC(ARCHeader *src, ARCHandle *dst) {
     u8 *data;
     if (src->magic != 0x55AA382D) {
-        OSPanic(lbl_801A6610, 0x3b, lbl_80132788);
+        OSPanic(lbl_801A6610, 0x3b, "ARCInitHandle: bad archive format");
     }
 
     dst->archiveStartAddr = src;
@@ -64,7 +62,7 @@ s32 fn_8006A480(ARCHandle *arg0, const char *arg1, ARCFileInfo *arg2) {
     idx = fn_8006A554(arg0, (u8 *)arg1);
     if (idx < 0) {
         fn_8006A8CC(arg0, buf, 0x80);
-        OSReport(lbl_801327AC, arg1, buf);
+        OSReport("Warning: ARCOpen(): file '%s' was not found under %s in the archive.\n", arg1, buf);
         return 0;
     }
     if (idx < 0 || ((entries[idx].isDirAndStringOff & 0xFF000000) == 0 ? 0 : 1)) {

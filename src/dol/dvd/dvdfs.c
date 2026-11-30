@@ -19,12 +19,6 @@ struct FSTEntry {
 
 vu32 __DIRegs[16] : FZGX_ADDR___DIRegs;
 
-u32 MaxEntryNum;
-char *FstStringStart;
-FSTEntry *FstStart;
-OSBootInfo *BootInfo_801A68A0;
-extern u32 lbl_801A68B0;
-extern u32 __DVDLongFileNameFlag;
 extern OSThreadQueue __DVDThreadQueue;
 extern u32 lbl_801A68B4;
 static char invalidShortName[] __attribute__((aligned(8))) =
@@ -50,6 +44,12 @@ BOOL DVDGetCurrentDir(char *path, u32 maxlen);
 void fn_80017590(s32 result, DVDCommandBlock *block);
 void fn_800176D8(s32 result, DVDCommandBlock *block);
 
+u32 __DVDLongFileNameFlag;
+u32 lbl_801A68B0;
+u32 MaxEntryNum;
+char *FstStringStart;
+FSTEntry *FstStart;
+OSBootInfo *BootInfo_801A68A0;
 
 void __DVDFSInit(void) {
     BootInfo_801A68A0 = (OSBootInfo *)0x80000000; /* fzgx-allow: A1,A2 unnamed OS/hardware memory */

@@ -73,8 +73,7 @@ extern u32 fn_80059AB4(void);
 extern u32 fn_80059B44(void);
 extern u32 fn_80058D24(void);
 
-extern const char *const lbl_8009115C[];
-extern char lbl_80091160[49];
+const char *const lbl_8009115C = "\nADXGC Ver.1.21 Build:May  9 2003 17:11:17\n";
 ADXMThreadParams lbl_8012B918 = {0};
 AdxmCallbackPair lbl_8012B930 = {0};
 extern AdxmVsyncCounter lbl_80178CB8;
@@ -199,7 +198,7 @@ u32 fn_8004E580(void) {
 }
 
 void fn_8004E59C(ADXMThreadParams *params) {
-    const char *build = lbl_8009115C[0];
+    const char *build = lbl_8009115C;
 
     if (adxm_init_level == 0) {
         fn_80058BFC(build);
@@ -328,7 +327,7 @@ void fn_8004E9D8(void) {
             i += 1;
         }
         if (i == limit) {
-            fn_800595A4(lbl_80091160);
+            fn_800595A4("1060102: Internal Error: adxm_goto_mwidle_border");
         }
         OSSetThreadPriority((OSThread *)&adxm_mwidle_thread, adxm_save_tprm.mwidle_priority);
     }

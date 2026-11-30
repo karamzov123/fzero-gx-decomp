@@ -85,6 +85,10 @@ def main():
             raise SystemExit(f'{name}: compiled extent {lo + offset:#x}+{size:#x} '
                              f'differs from retail {syms[name]:#x}+{sizes.get(name, 0):#x}')
     inside = {n for n, a in syms.items() if lo <= a < hi}
+    end = lo + (got if isinstance(got, int) else len(got))
+    beyond = sorted(n for n in inside if syms[n] >= end)
+    if beyond:
+        raise SystemExit(f'{sec}: the unit does not define {", ".join(beyond)}')
     delete, trim = [], []
     for u in units:
         if not u.get('data'):

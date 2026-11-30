@@ -4,10 +4,7 @@
 extern void OSRegisterVersion(const char *id);
 extern void fn_8001E7E4(void (*)(void));
 extern const char *lbl_801A64E0;
-extern s32 lbl_801A6A24;
 struct ARQRequest;
-extern struct ARQRequest *lbl_801A6A04;
-extern struct ARQRequest *lbl_801A6A0C;
 
 typedef void (*ARQCallback)(u32 pointerToARQRequest);
 
@@ -24,13 +21,16 @@ typedef struct ARQRequest {
 
 void ARStartDMA(u32 type, u32 mainmem_addr, u32 aram_addr, u32 length);
 
-extern ARQRequest *lbl_801A6A08;
-
-extern ARQRequest *lbl_801A6A14;
-
-extern ARQCallback lbl_801A6A1C;
-
-extern u32 lbl_801A6A20;
+s32 lbl_801A6A24;
+u32 lbl_801A6A20;
+ARQCallback lbl_801A6A1C;
+ARQCallback lbl_801A6A18;
+ARQRequest *lbl_801A6A14;
+ARQRequest *lbl_801A6A10;
+struct ARQRequest *lbl_801A6A0C;
+ARQRequest *lbl_801A6A08;
+struct ARQRequest *lbl_801A6A04;
+ARQRequest *lbl_801A6A00;
 
 void __ARQServiceQueueLo(void) {
     if ((lbl_801A6A14 == 0) && (lbl_801A6A08)) {
@@ -65,14 +65,6 @@ void fn_80020460(void) {
 }
 
 void ARStartDMA(u32 type, u32 mainmem_addr, u32 aram_addr, u32 length);
-
-extern ARQRequest *lbl_801A6A00;
-
-extern ARQRequest *lbl_801A6A10;
-
-
-extern ARQCallback lbl_801A6A18;
-
 
 void __ARQPopTaskQueueHi(void);
 
@@ -162,4 +154,16 @@ void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, u32 
         }
     }
     OSRestoreInterrupts(enabled);
+}
+
+void fn_800206FC(u32 size) {
+    if ((size & 0x1F) != 0) {
+        lbl_801A6A20 = size + (32 - (size & 0x1F));
+        return;
+    }
+    lbl_801A6A20 = size;
+}
+
+u32 fn_8002071C(void) {
+    return lbl_801A6A20;
 }

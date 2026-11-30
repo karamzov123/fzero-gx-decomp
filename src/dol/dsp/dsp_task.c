@@ -14,23 +14,20 @@ u32 DSPReadMailFromDSP(void);
 
 void DSPSendMailToDSP(u32 mail);
 
-extern DSPTaskInfo *lbl_801A6BBC;
-
-extern DSPTaskInfo *lbl_801A6BB4;
-
-extern DSPTaskInfo *lbl_801A6BB8;
-
 void __DSP_exec_task(DSPTaskInfo *, DSPTaskInfo *);
 
 void __DSP_remove_task(DSPTaskInfo *task);
 
 vu16 __DSPRegs[32] : FZGX_ADDR___DSPRegs;
 
-extern DSPTaskInfo *lbl_801A6BAC;
-
-extern BOOL lbl_801A6BA8;
-
 void __DSP_exec_task(DSPTaskInfo *curr, DSPTaskInfo *next);
+
+DSPTaskInfo *lbl_801A6BBC;
+DSPTaskInfo *lbl_801A6BB8;
+DSPTaskInfo *lbl_801A6BB4;
+u32 lbl_801A6BB0;
+DSPTaskInfo *lbl_801A6BAC;
+BOOL lbl_801A6BA8;
 
 void __DSPHandler(__OSInterrupt, OSContext *context) {
     DSPTaskInfo *tmp_task;

@@ -1258,31 +1258,30 @@
       "file": "arq.c",
       "text": [
         "80020360",
-        "800206FC"
+        "80020724"
       ],
       "functions": [
         "__ARQServiceQueueLo",
         "fn_80020460",
         "__ARQInterruptServiceRoutine",
         "ARQInit",
-        "ARQPostRequest"
+        "ARQPostRequest",
+        "fn_800206FC",
+        "fn_8002071C"
       ],
       "how": {
-        "sdkimport": 3,
-        "between": 1,
-        "donor-name": 1
+        "data-evidence": 7
       },
-      "lib": "ar"
+      "lib": "ar",
+      "notes": ".sbss 0x801A6A00..0x801A6A28: fn_800206FC and fn_8002071C set and return the chunk size at 0x801A6A20, which the queue service uses and ARQInit resets."
     },
     {
       "file": "AX.c",
       "text": [
-        "800206FC",
+        "80020724",
         "80020874"
       ],
       "functions": [
-        "fn_800206FC",
-        "fn_8002071C",
         "fn_80020724",
         "fn_80020778",
         "fn_800207B4",
@@ -1290,9 +1289,10 @@
         "fn_80020800"
       ],
       "how": {
-        "sdk-order": 7
+        "sdk-order": 5
       },
-      "lib": "ax"
+      "lib": "ar",
+      "notes": ".sbss restarts at 0x801A6A28."
     },
     {
       "file": "AXAlloc.c",
@@ -4190,10 +4190,10 @@
       "notes": "Literal pool 0x801A73F0..0x801A7410 restarts 0.0f, 1.0f, 0.5f. The boundary among the literal-free functions 0x8006ED0C..0x8006F1F0 follows their role (vector angles). The file name is a placeholder."
     },
     {
-      "file": "avsystem_video.c",
+      "file": "avframe.c",
       "text": [
         "8006FCB4",
-        "80070AC0"
+        "80070158"
       ],
       "functions": [
         "fn_8006FCB4",
@@ -4209,7 +4209,21 @@
         "fn_80070068",
         "fn_800700B4",
         "fn_800700F4",
-        "fn_80070100",
+        "fn_80070100"
+      ],
+      "how": {
+        "data-evidence": 14
+      },
+      "lib": "",
+      "notes": ".sbss 0x801A6CB0..0x801A6CDC and .data 0x8015A860..0x8015AA72 (vertex formats and the GP time-out message) are used only here; both sections restart 8-aligned for the next file (0x801A6CE0, 0x8015AA78). The file name is a placeholder."
+    },
+    {
+      "file": "avsystem.c",
+      "text": [
+        "80070158",
+        "80070D60"
+      ],
+      "functions": [
         "fn_80070158",
         "fn_800702E4",
         "fn_8007048C",
@@ -4218,42 +4232,28 @@
         "fn_80070704",
         "fn_8007075C",
         "fn_80070774",
-        "fn_80070A58"
-      ],
-      "how": {
-        "data-evidence": 23
-      },
-      "lib": "",
-      "notes": "Source file dol/av/avsystem.c. .data 0x8015A860..0x8015AA74; the next object is at 0x8015AA78, and the following functions address their strings from 0x8015AA78, so \"avsystem.c\" names the next file. .sbss2 0x801A7918. The file name is a placeholder."
-    },
-    {
-      "file": "avsystem.c",
-      "text": [
-        "80070AC0",
-        "80070E1C"
-      ],
-      "functions": [
+        "fn_80070A58",
         "fn_80070AC0",
-        "fn_80070CF8",
-        "fn_80070D60",
-        "fn_80070D94",
-        "fn_80070DE0",
-        "fn_80070DF0",
-        "fn_80070E00"
+        "fn_80070CF8"
       ],
       "how": {
-        "string": 7
+        "string": 11
       },
       "lib": "",
-      "notes": "Source file dol/fn_80070AC0.c. .data 0x8015AA78 holds \"avsystem.c\", used as the assert file name."
+      "notes": "fn_800702E4, fn_80070620 and fn_80070AC0 use one \"avsystem.c\" literal (0x8015AA78). .data 0x8015AA78..0x8015AB70, .bss 0x8019E140..0x8019E20C, .sdata 0x801A6620, .sbss 0x801A6CE0..0x801A6D04, .sdata2 0x801A7410, .sbss2 0x801A7918."
     },
     {
       "file": "avload.c",
       "text": [
-        "80070E1C",
+        "80070D60",
         "80071C04"
       ],
       "functions": [
+        "fn_80070D60",
+        "fn_80070D94",
+        "fn_80070DE0",
+        "fn_80070DF0",
+        "fn_80070E00",
         "fn_80070E1C",
         "fn_80070F44",
         "fn_80071044",
@@ -4273,10 +4273,10 @@
         "fn_800718BC"
       ],
       "how": {
-        "string": 17
+        "string": 22
       },
       "lib": "",
-      "notes": "fn_80070E1C uses the same string as fn_80070F44, fn_80071044 and fn_80071100 (0x8015AB70); .data 0x8015AB70..0x8015AC68 starts 8-aligned there and holds \"avload.c\". The literal pool starts 0.0f, unsigned conversion constant, 10.0f; the surviving code gives 0.0f, 10.0f first."
+      "notes": "The callbacks at .sbss 0x801A6D08..0x801A6D28 are set by fn_80070D60..fn_80070E00 and called by the loaders; fn_80070E1C shares its string with three loaders; .data 0x8015AB70..0x8015AC68 holds \"avload.c\". The literal pool starts 0.0f, unsigned conversion constant, 10.0f; the surviving code gives 0.0f, 10.0f first."
     },
     {
       "file": "avsupport.c",

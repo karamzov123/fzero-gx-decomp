@@ -4,8 +4,6 @@ extern void fn_800566F0(void *);
 extern void fn_8004AC58(void *);
 
 extern u32 fn_800565FC(const char *, ...);
-extern u32 lbl_80092188[];
-extern u32 lbl_800921D0[];
 
 
 u32 fn_80056730(u32 arg0, u32 arg1) {
@@ -13,7 +11,7 @@ u32 fn_80056730(u32 arg0, u32 arg1) {
     u32 t0;
     v0 = arg0;
     if (arg0 == 0) {
-    t0 = fn_800565FC((const char *)lbl_80092188);
+    t0 = fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
     v0 = t0;
     } else {
     *(u8 *)((u8 *)v0 + 3) = arg1;
@@ -45,7 +43,7 @@ u32 fn_800567AC(u32 arg0) {
     u32 t0;
     v0 = arg0;
     if (arg0 == 0) {
-    t0 = fn_800565FC((const char *)lbl_80092188);
+    t0 = fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
     v0 = t0;
     v0 = -1;
     } else {
@@ -54,18 +52,17 @@ u32 fn_800567AC(u32 arg0) {
     return v0;
 }
 
-extern u32 lbl_800921AC[];
 
 u32 fn_800567EC(u32 arg0, u32 arg1) {
     u32 v0;
     u32 t0, t1;
     v0 = arg0;
     if (arg0 == 0) {
-    t0 = fn_800565FC((const char *)lbl_80092188);
+    t0 = fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
     v0 = t0;
     } else {
     if ((s32)arg1 < 0 || (s32)arg1 > (s32)*(u32 *)(v0 + 24)) {
-    t1 = fn_800565FC((const char *)lbl_800921AC, arg1);
+    t1 = fn_800565FC("E0010: Illigal parameter min=%d\n", arg1);
     v0 = t1;
     } else {
     *(u32 *)((u8 *)v0 + 20) = arg1;
@@ -92,7 +89,7 @@ u32 fn_80056850(u32 arg0, u32 arg1) {
 
     v0 = arg0;
     if (arg0 == 0) {
-    fn_800565FC((const char *)lbl_80092188);
+    fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
     v0 = 0;
     } else {
     tbl = (Table *)arg0;
@@ -102,7 +99,7 @@ u32 fn_80056850(u32 arg0, u32 arg1) {
     }
     }
     if (v3 == 16) {
-    fn_800565FC((const char *)lbl_800921D0, arg1);
+    fn_800565FC("E0012: Can not find stream ID =%d\n", arg1);
     v0 = 0;
     } else {
     v0 = tbl->entries[v3].val;
@@ -127,7 +124,7 @@ int fn_80056950(Lsc950Table *tbl, int value) {
     int count;
 
     if (tbl == 0) {
-        fn_800565FC((const char *)&lbl_80092188);
+        fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
         return -1;
     }
 
@@ -138,7 +135,7 @@ int fn_80056950(Lsc950Table *tbl, int value) {
     }
 
     if (count == 16) {
-        fn_800565FC((const char *)&lbl_800921D0);
+        fn_800565FC("E0012: Can not find stream ID =%d\n");
         return -1;
     }
 
@@ -149,7 +146,7 @@ u32 fn_80056A50(s32 *arg0, s32 arg1) {
     s32 i;
 
     if (arg0 == 0) {
-        fn_800565FC((const char *)&lbl_80092188);
+        fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
         return 0;
     }
 
@@ -161,14 +158,13 @@ u32 fn_80056A50(s32 *arg0, s32 arg1) {
     }
 
     if (i == 16) {
-        fn_800565FC((const char *)&lbl_800921D0);
+        fn_800565FC("E0012: Can not find stream ID =%d\n");
         return 0;
     }
 
     return arg0[i * 8 + 15];
 }
 
-extern u32 lbl_800921F4[];
 
 typedef struct {
     u8 pad20[0x20];
@@ -180,11 +176,11 @@ typedef struct {
 
 s32 fn_80056B50(Fn80056B50Data *arg0, s32 arg1) {
     if (arg0 == 0) {
-        fn_800565FC((const char *)&lbl_80092188);
+        fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
         return -1;
     }
     if (arg1 < 0 || arg1 >= (s32)arg0->count) {
-        fn_800565FC((const char *)&lbl_800921F4);
+        fn_800565FC("E0009: Illigal parameter no=%d\n");
         return -1;
     }
     arg1 = arg0->offset + arg1;
@@ -197,7 +193,7 @@ u32 fn_80056BE0(u32 arg0) {
     u32 t0;
     v0 = arg0;
     if (arg0 == 0) {
-    t0 = fn_800565FC((const char *)lbl_80092188);
+    t0 = fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
     v0 = t0;
     v0 = -1;
     } else {
@@ -212,7 +208,7 @@ u32 fn_80056C20(u32 arg0) {
 
     v0 = arg0;
     if (arg0 == 0) {
-        t0 = fn_800565FC((const char *)lbl_80092188);
+        t0 = fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
         v0 = t0;
         v0 = -1;
     } else {
@@ -262,7 +258,7 @@ typedef struct Fn80056CD0 {
 
 void fn_80056CD0(Fn80056CD0 *arg0) {
     if (arg0 == 0) {
-        fn_800565FC((const char *)&lbl_80092188);
+        fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
     } else if (arg0->flag1) {
         arg0->flag1 = 0;
         if (arg0->resource != 0 && arg0->flag2 == 1) {
@@ -271,7 +267,7 @@ void fn_80056CD0(Fn80056CD0 *arg0) {
         }
         arg0->field2c = 0;
         if (arg0 == 0) {
-            fn_800565FC((const char *)&lbl_80092188);
+            fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
         } else if (!arg0->flag1) {
             arg0->field1c = 0;
             arg0->field20 = 0;
@@ -497,7 +493,7 @@ u32 fn_80057114(u32 arg0) {
     v0 = arg0;
     if (arg0 != 0) {
     if (arg0 == 0) {
-    t0 = fn_800565FC((const char *)lbl_80092188);
+    t0 = fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
     v0 = t0;
     } else {
     if ((s8)*(u8 *)(arg0 + 1) != 0) {
@@ -511,7 +507,7 @@ u32 fn_80057114(u32 arg0) {
     v0 = 0;
     *(u32 *)((u8 *)arg0 + 44) = v0;
     if (arg0 == 0) {
-    t2 = fn_800565FC((const char *)lbl_80092188);
+    t2 = fn_800565FC("E0003: Illigal parameter lsc=NULL\n");
     v0 = t2;
     } else {
     if ((s8)*(u8 *)(arg0 + 1) == 0) {
@@ -560,8 +556,6 @@ typedef struct Fn800571EC_Entry {
     Fn800571EC_Slot slots[16];
 } Fn800571EC_Entry;
 
-extern char lbl_80092238[];
-extern char lbl_80092264[];
 
 static inline Fn800571EC_Entry *fn_800571EC_FindFree(void) {
     Fn800571EC_Entry *entry = NULL;
@@ -582,7 +576,7 @@ Fn800571EC_Entry *fn_800571EC(Fn800571EC_Stream *stream) {
     s32 i;
 
     if (stream == NULL) {
-        fn_800565FC(lbl_80092238);
+        fn_800565FC("E0001: Illigal parameter=sj (LSC_Create)\n");
         return NULL;
     }
 
@@ -590,7 +584,7 @@ Fn800571EC_Entry *fn_800571EC(Fn800571EC_Stream *stream) {
     entry = fn_800571EC_FindFree();
 
     if (entry == NULL) {
-        fn_800565FC(lbl_80092264);
+        fn_800565FC("E0002: Not enough instance (LSC_Create)\n");
     } else {
         entry->unk_8 = stream;
         entry->unk_1 = 0;

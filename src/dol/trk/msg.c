@@ -32,7 +32,6 @@ typedef struct TRKBuffer {
 extern BOOL gTRKBigEndian;
 extern u8 lbl_801A36E8[];
 extern char lbl_800956A0[];
-extern u32 lbl_80095678[];
 extern u32 MWTRACE(u32, ...);
 extern u32 fn_8008D398(u32, u32);
 extern u32 fn_8008AF40(u32);
@@ -45,6 +44,6 @@ DSError TRKAppendBuffer(TRKBuffer *msg, const void *data, size_t length);
 s32 fn_80088B00(TRKBuffer *arg0) {
     u32 t0;
     t0 = fn_8008D398((u32)arg0->data, arg0->length);
-    MWTRACE(1, (u32)&lbl_80095678, t0);
+    MWTRACE(1, (u32)"MessageSend : cc_write returned %ld\n", t0);
     return 0;
 }

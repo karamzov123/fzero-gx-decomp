@@ -1,12 +1,10 @@
 #include "types.h"
 
-
 /* --- dol/fn_800137C4.c --- */
 extern u8 lbl_8015CC10[160];
 extern u32 OSDisableInterrupts(void);
 extern u32 OSRestoreInterrupts(u32);
 extern s32 SIIsChanBusy(u32);
-extern u32 lbl_801A6834;
 extern u32 SIGetStatus(u32);
 extern s32 SIGetResponse(u32, void *);
 extern u32 SIDisablePolling(u32);
@@ -27,6 +25,9 @@ struct SIOutput {
     u8 data[6];
     s8 status;
 };
+
+u32 lbl_801A6834;
+u32 lbl_801A6830;
 
 u32 fn_800137C4(u32 channel, struct SIOutput *response) {
     u32 interrupts;
@@ -74,7 +75,6 @@ u32 fn_800137C4(u32 channel, struct SIOutput *response) {
 
 /* --- dol/SamplingHandler.c --- */
 /* --- dol/SamplingHandler.c --- */
-extern u32 lbl_801A6830;
 extern void OSClearContext(void *);
 extern void OSSetCurrentContext(void *);
 

@@ -25,7 +25,6 @@ typedef struct PADClampRegion {
 typedef void (*SPECCallback)(s32, PADStatus *, u32 *);
 typedef void (*PADSamplingCallback)(void);
 
-extern u32 __PADSpec;
 extern const char *lbl_801A64B0;
 extern s32 lbl_801A64B4;
 extern u32 lbl_801A64B8;
@@ -35,15 +34,16 @@ extern SPECCallback lbl_801A64C4;
 extern u32 lbl_801A64C8;
 extern u32 lbl_801A64CC;
 extern u32 lbl_801A6818;
+u32 __PADSpec;
+BOOL lbl_801A6998;
 PADSamplingCallback lbl_801A6994;
 u32 lbl_801A6990;
 u32 lbl_801A698C;
 u32 lbl_801A6988;
 u32 lbl_801A6984;
-u32 lbl_801A697C__fzgx_offset_4;
+u32 lbl_801A6980;
 u32 lbl_801A697C;
 BOOL lbl_801A6978;
-extern BOOL lbl_801A6998;
 extern u32 lbl_801A699C;
 extern u32 lbl_801A69A0;
 extern BOOL lbl_801A69A4;
@@ -113,18 +113,18 @@ static inline void PADDisable(s32 chan) {
 
 static inline void DoReset(void) {
     u32 chanBit;
-    lbl_801A64B4 = __cntlzw(lbl_801A697C__fzgx_offset_4);
+    lbl_801A64B4 = __cntlzw(lbl_801A6980);
     if (lbl_801A64B4 == 32) {
         return;
     }
     chanBit = 0x80000000 >> lbl_801A64B4;
-    lbl_801A697C__fzgx_offset_4 &= ~chanBit;
+    lbl_801A6980 &= ~chanBit;
     memset(&lbl_8015D0C0__fzgx_offset_0[lbl_801A64B4], 0, sizeof(PADStatus));
     SIGetTypeAsync(lbl_801A64B4, PADTypeAndStatusCallback);
 }
 
 static inline BOOL PADSync(void) {
-    return lbl_801A697C__fzgx_offset_4 == 0 && (s32)lbl_801A64B4 == 32 && !SIBusy();
+    return lbl_801A6980 == 0 && (s32)lbl_801A64B4 == 32 && !SIBusy();
 }
 
 
@@ -270,8 +270,8 @@ int PADReset(u32 mask) {
     mask |= lbl_801A6990;
     lbl_801A6990 = 0;
     mask &= ~(lbl_801A6988 | lbl_801A698C);
-    lbl_801A697C__fzgx_offset_4 |= mask;
-    disableBits = lbl_801A697C__fzgx_offset_4 & lbl_801A697C;
+    lbl_801A6980 |= mask;
+    disableBits = lbl_801A6980 & lbl_801A697C;
     lbl_801A697C &= ~mask;
     if (lbl_801A64C0 == 4) {
         lbl_801A6984 |= mask;
@@ -291,8 +291,8 @@ BOOL PADRecalibrate(u32 mask) {
     mask |= lbl_801A6990;
     lbl_801A6990 = 0;
     mask &= ~(lbl_801A6988 | lbl_801A698C);
-    lbl_801A697C__fzgx_offset_4 |= mask;
-    disableBits = lbl_801A697C__fzgx_offset_4 & lbl_801A697C;
+    lbl_801A6980 |= mask;
+    disableBits = lbl_801A6980 & lbl_801A697C;
     lbl_801A697C &= ~mask;
     if (!(__gUnknown800030E3 & 0x40)) {
         lbl_801A6984 |= mask;
@@ -346,7 +346,7 @@ u32 PADRead(PADStatus *status) {
             PADReset(0);
             status->err = -2;
             memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
-        } else if ((lbl_801A697C__fzgx_offset_4 & chanBit) || lbl_801A64B4 == chan) {
+        } else if ((lbl_801A6980 & chanBit) || lbl_801A64B4 == chan) {
             status->err = -2;
             memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
         } else if (!(lbl_801A697C & chanBit)) {
@@ -619,7 +619,6 @@ void PADSetAnalogMode(u32 mode) {
 
 BOOL OnReset_Pad(BOOL final) {
     BOOL sync;
-    extern BOOL lbl_801A6998;
     if (lbl_801A6994)
         PADSetSamplingCallback_Pad(((void *)0));
     if (!final) {

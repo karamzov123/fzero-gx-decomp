@@ -32,14 +32,14 @@ typedef void (*AvloadFreeFn)(void *);
 typedef u32 (*fn_80071100_Fn0)(u32, u32, u32);
 typedef u32 (*fn_800715A0_Fn0)(u32, u32);
 
-extern AvloadFreeFn lbl_801A6D08;
-extern u32 lbl_801A6D0C;
-extern u32 lbl_801A6D10;
-extern u32 lbl_801A6D14;
-extern u32 lbl_801A6D18;
-extern u32 lbl_801A6D1C;
-extern u32 lbl_801A6D20;
-extern u32 lbl_801A6D24;
+u32 lbl_801A6D24;
+u32 lbl_801A6D20;
+u32 lbl_801A6D1C;
+u32 lbl_801A6D18;
+u32 lbl_801A6D14;
+u32 lbl_801A6D10;
+u32 lbl_801A6D0C;
+AvloadFreeFn lbl_801A6D08;
 
 extern void fn_80078DA8(void *, void *, u32);
 extern void DCInvalidateRange(void *, u32);
@@ -56,6 +56,62 @@ extern void GXInitTexObjLOD(GXTexObj *, s32, s32, f32, f32, f32, u8, u8, s32);
 void fn_8007174C(u32 arg0, u32 arg1);
 void fn_800718BC(Layer *layer, TexHeader *tex, TexFile *file);
 
+struct fn_80070D60_Arg0 {
+    u32 unk_0;
+    u32 unk_4;
+    u32 unk_8;
+    u32 unk_C;
+    u32 unk_10;
+    u32 unk_14;
+};
+
+void fn_80070D60(struct fn_80070D60_Arg0 *arg0) {
+    lbl_801A6D24 = arg0->unk_0;
+    lbl_801A6D20 = arg0->unk_4;
+    lbl_801A6D1C = arg0->unk_8;
+    lbl_801A6D18 = arg0->unk_C;
+    lbl_801A6D14 = arg0->unk_10;
+    lbl_801A6D10 = arg0->unk_14;
+}
+
+extern void fn_80071CB4(void);
+extern void fn_80071CC0(void);
+extern void fn_80071CE0(void);
+extern void fn_80071CE8(void);
+extern void fn_80071D0C(void);
+extern void fn_80071D2C(void);
+
+void fn_80070D94(void) {
+    lbl_801A6D24 = (u32)fn_80071CB4;
+    lbl_801A6D20 = (u32)fn_80071CC0;
+    lbl_801A6D1C = (u32)fn_80071CE0;
+    lbl_801A6D18 = (u32)fn_80071CE8;
+    lbl_801A6D14 = (u32)fn_80071D0C;
+    lbl_801A6D10 = (u32)fn_80071D2C;
+}
+
+u32 fn_80070DE0(u32 arg0) {
+    u32 v0;
+    v0 = lbl_801A6D0C;
+    lbl_801A6D0C = arg0;
+    return v0;
+}
+
+u32 fn_80070DF0(u32 arg0) {
+    u32 v0;
+    v0 = (u32)lbl_801A6D08;
+    lbl_801A6D08 = (AvloadFreeFn)arg0;
+    return v0;
+}
+
+extern void fn_80071C64(void);
+extern void fn_80071C8C(void);
+
+void fn_80070E00(void) {
+    lbl_801A6D0C = (u32)fn_80071C64;
+    lbl_801A6D08 = (AvloadFreeFn)fn_80071C8C;
+}
+
 typedef u32 (*fn_80070E1C_Fn0)(u32, u32);
 typedef s32 (*fn_80070E1C_Fn1)(u32, u32);
 typedef u32 (*fn_80070E1C_Fn2)(u32);
@@ -63,7 +119,6 @@ typedef u32 (*fn_80070E1C_Fn3)(u32);
 typedef u32 (*fn_80070E1C_Fn4)(u32, u32, u32, u32);
 typedef u32 (*fn_80070E1C_Fn5)(u32);
 typedef u32 (*fn_80070E1C_Fn6)(u32);
-
 
 extern u32 fn_80078F0C(u32, u32, u32, u32);
 

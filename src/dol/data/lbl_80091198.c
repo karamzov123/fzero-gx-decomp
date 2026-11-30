@@ -8,12 +8,6 @@ extern const char lbl_80091160[49];
 
 
 #pragma explicit_zero_data on
-__declspec(section ".rodata") const char lbl_80091160[49] __attribute__((aligned(32))) = "1060102: Internal Error: adxm_goto_mwidle_border";
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
 __declspec(section ".rodata") const Data_lbl_80091198 lbl_80091198 __attribute__((aligned(8))) = {
     0x0A414458U,
     0x47435344U,
