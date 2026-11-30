@@ -6,26 +6,26 @@ typedef struct PerfColor {
 } PerfColor;
 
 typedef struct PerfLines {
-    u8 pad_0[0xC];
+    f32 unk_0[3];
     f32 unk_C;
-    u8 pad_10[0x8];
+    f32 unk_10[2];
     f32 unk_18;
-    u8 pad_1C[0x4];
+    f32 unk_1C;
     f32 unk_20;
-    u8 pad_24[0x4];
+    f32 unk_24;
     f32 unk_28;
     f32 unk_2C;
-    u8 pad_30[0x4];
+    f32 unk_30;
     f32 unk_34;
     f32 unk_38;
     f32 unk_3C;
-    u8 pad_40[0xC];
+    f32 unk_40[3];
     f32 unk_4C;
-    u8 pad_50[0xC];
+    f32 unk_50[3];
     f32 unk_5C;
-    u8 pad_60[0x24];
+    f32 unk_60[9];
     f32 unk_84;
-    u8 pad_88[0x4];
+    f32 unk_88;
     f32 unk_8C;
 } PerfLines;
 
@@ -95,7 +95,15 @@ typedef union PerfWGPipe {
     f32 F32;
 } PerfWGPipe;
 
-extern PerfLines lbl_8012B658;
+PerfLines lbl_8012B658 = {
+    {0.0f, 0.0f, 0.0f}, 10.0f,
+    {0.0f, 0.0f}, 616.0f, 0.0f, 616.0f, 0.0f, 616.0f, 10.0f,
+    0.0f, 10.0f, 616.0f, 10.0f,
+    {205.333328f, 0.0f, 205.333328f}, 10.0f,
+    {410.666656f, 0.0f, 410.666656f}, 10.0f,
+    {616.0f, 0.0f, 616.0f, 10.0f, 0.0f, 0.0f, 616.0f, 0.0f, 0.0f},
+    0.0f, 616.0f, 0.0f,
+};
 PerfDrawState lbl_80178C18;
 extern u32 lbl_801A6590;
 extern f32 lbl_801A6594;

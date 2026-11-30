@@ -25832,37 +25832,6 @@
     "unit_size": 92,
     "unit_start": 2148709880
   },
-  "main:lbl_8012B658": {
-    "address": 2148709976,
-    "align": 4,
-    "declarations": [
-      {
-        "declaration": "struct fn_8003E9EC_lbl_8012B658 lbl_8012B658",
-        "path": "src/dol/fn_8003E9EC.c"
-      },
-      {
-        "declaration": "u8 lbl_8012B658[]",
-        "path": "src/dol/fn_8003FF88.c"
-      }
-    ],
-    "definition": "f32 lbl_8012B658[36]",
-    "method": "float-pool",
-    "module": "main",
-    "references": [
-      "fn_8003E9EC",
-      "fn_8003FF88"
-    ],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 144,
-    "sha256": "f2f606597567b86961ad07052cbe0b71f70e8b506a4d51f45b54bd5737596be6",
-    "size": 144,
-    "source": "dol/data/lbl_8012B658.c",
-    "symbol": "lbl_8012B658",
-    "unit_align": 8,
-    "unit_size": 144,
-    "unit_start": 2148709976
-  },
   "main:lbl_8012B6F0": {
     "address": 2148710128,
     "align": 16,

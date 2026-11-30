@@ -10250,18 +10250,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_8012B658.c",
-    "symbols": [
-      "lbl_8012B658"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/lbl_8012B6F0.c",
     "symbols": [
       "lbl_8012B6F0",
