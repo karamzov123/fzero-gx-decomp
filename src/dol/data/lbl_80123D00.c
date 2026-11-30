@@ -2,7 +2,6 @@
 #include "types.h"
 
 extern char lbl_80123D00[272];
-extern char lbl_80123E10[24];
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_80123D00[272] __attribute__((aligned(32))) = "<< Dolphin SDK - EXI\trelease build: Mar 11 2003 11:19:00 (0x2301) >>\000\000\000\000Memory Card"
@@ -10,8 +9,4 @@ __declspec(section ".data") char lbl_80123D00[272] __attribute__((aligned(32))) 
     "\000Memory Card 2043\000\000\000\000USB Adapter\000Net Card\000\000\000\000Artist Ether\000\000"
     "\000\000Broadband Adapter\000\000\000Stream Hanger\000\000\000IS-DOL-VIEWER\000\000\000\000\000"
     "\000";
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_80123E10[24] __attribute__((aligned(16))) = "DBExceptionDestination\n";
 #pragma explicit_zero_data reset

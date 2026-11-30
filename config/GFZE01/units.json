@@ -9950,10 +9950,8 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_80095850.c",
+    "source": "dol/data/lbl_80095890.c",
     "symbols": [
-      "lbl_80095850",
-      "lbl_8009586C",
       "lbl_80095890",
       "lbl_800958C4"
     ],
@@ -10130,8 +10128,7 @@
     "module": "main",
     "source": "dol/data/lbl_80123D00.c",
     "symbols": [
-      "lbl_80123D00",
-      "lbl_80123E10"
+      "lbl_80123D00"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],

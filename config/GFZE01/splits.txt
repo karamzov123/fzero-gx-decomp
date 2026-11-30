@@ -612,6 +612,7 @@ dol/card/CARDRdwr.c:
 
 dol/db/db.c:
 	.text       start:0x80015A38 end:0x80015B24 align:4
+	.data       start:0x80123E10 end:0x80123E28 align:16
 	.sbss       start:0x801A6850 end:0x801A6858 align:4
 
 dol/dvd/dvd.c:
@@ -789,6 +790,7 @@ dol/trk/usr_put.c:
 
 dol/trk/dispatch.c:
 	.text       start:0x800896C4 end:0x8008983C align:4
+	.rodata     start:0x80095850 end:0x80095890 align:16
 	.data       start:0x8015B7C0 end:0x8015B82C align:32
 
 dol/os/OSFont.c:
@@ -1218,8 +1220,8 @@ dol/data/lbl_800927D0.c:
 dol/data/lbl_80095678.c:
 	.rodata     start:0x80095678 end:0x800956A0 align:8
 
-dol/data/lbl_80095850.c:
-	.rodata     start:0x80095850 end:0x800958F0 align:16
+dol/data/lbl_80095890.c:
+	.rodata     start:0x80095890 end:0x800958F0 align:16
 
 dol/data/lbl_800958F0.c:
 	.rodata     start:0x800958F0 end:0x80095910 align:16
@@ -1487,7 +1489,7 @@ dol/data/lbl_8019E140.c:
 	.bss        start:0x8019E140 end:0x8019E150 align:8
 
 dol/data/lbl_80123D00.c:
-	.data       start:0x80123D00 end:0x80123E28 align:32
+	.data       start:0x80123D00 end:0x80123E10 align:32
 
 dol/data/lbl_80124110.c:
 	.data       start:0x80124110 end:0x801241C8 align:16

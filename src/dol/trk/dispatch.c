@@ -54,9 +54,8 @@ enum {
 
 extern TRKBuffer lbl_801A36E8[3];
 extern u32 lbl_801A5098[6];
-extern u8 lbl_800956C0[400];
-extern char lbl_80095850[];
-extern char lbl_8009586C[];
+static const char lbl_80095850[] __attribute__((aligned(16))) = "Dispatch command 0x%08x\n";
+static const char lbl_8009586C[] __attribute__((aligned(4))) = "Dispatch complete err = %ld\n";
 
 extern DSError fn_8008AF50(void *);
 extern DSError fn_8008AF48(void *);
@@ -91,12 +90,6 @@ extern s32 fn_8008983C(TRKBuffer *);
 
 s32 fn_800894FC(void);
 
-static const char fzgx_pool_strings_lbl_800956C0_0[36] = "TRK_Packet_Header \t    %ld bytes\n";
-static const char fzgx_pool_strings_lbl_800956C0_24[36] = "TRK_CMD_ReadMemory     %ld bytes\n";
-static const char fzgx_pool_strings_lbl_800956C0_48[36] = "TRK_CMD_WriteMemory    %ld bytes\n";
-static const char fzgx_pool_strings_lbl_800956C0_6C[32] = "TRK_CMD_Connect \t    %ld bytes\n";
-static const char fzgx_pool_strings_lbl_800956C0_8C[32] = "TRK_CMD_ReplyAck\t    %ld bytes\n";
-static const char fzgx_pool_strings_lbl_800956C0_AC[36] = "TRK_CMD_ReadRegisters\t%ld bytes\n";
 static inline void TRKSetBufferUsed(TRKBuffer *msg, BOOL state);
 DSError TRKInitializeMessageBuffers(void);
 int fn_80089380(void);
