@@ -115,7 +115,6 @@ extern u32 lbl_801A6D1C;
 extern u32 lbl_801A6D20;
 extern u32 lbl_801A6D24;
 extern u32 *lbl_801A6D30;
-extern u32 lbl_801A7918;
 
 extern u32 VISetBlack(u32);
 extern void VISetNextFrameBuffer(u32);
@@ -167,7 +166,11 @@ extern void fn_80071D30(void);
 extern void fn_80074188(u32, u32, u32, u32);
 extern void fn_8007423C(u32, u32, u32, u32);
 extern void fn_800743C4(s32, u32);
-extern void fn_800744F8(void *, u32);
+typedef struct GXColor {
+    u8 r, g, b, a;
+} GXColor;
+
+extern void fn_800744F8(GXColor, u32);
 extern void fn_80037C2C(AvSysPixelFmt, AvSysZFmt16);
 extern void fn_80037D14(u8);
 extern void lbl_8006D758(void);
@@ -572,7 +575,6 @@ void fn_80070774(u32 arg0, u32 arg1, u32 arg2) {
     u32 v2;
     s32 v1;
     u32 v0;
-    u32 loc_8;
 
     v0 = (((((lbl_801A6CF4->unk_4 + 15) & 0xFFF0) * 528) << 1));
     t0 = (u32)fn_80070CF8(v0);
@@ -617,8 +619,7 @@ void fn_80070774(u32 arg0, u32 arg1, u32 arg2) {
         fn_80037C2C(AVSYS_GX_PF_RGB8_Z24, AVSYS_GX_ZC_LINEAR);
         fn_80037D14(0);
     }
-    loc_8 = lbl_801A7918;
-    fn_800744F8(&loc_8, 0xFFFFFF);
+    fn_800744F8((GXColor){0, 0, 0, 0}, 0xFFFFFF);
     fn_80035110((void *)lbl_801A6D30[1], 1);
     fn_80035110((void *)lbl_801A6D30[2], 0);
     fn_80035110((void *)lbl_801A6D30[1], 0);

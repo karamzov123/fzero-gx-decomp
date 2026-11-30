@@ -16,7 +16,7 @@
       "file": "game_main.c",
       "text": [
         "800055E0",
-        "80005EDC"
+        "80005A08"
       ],
       "functions": [
         "main",
@@ -26,23 +26,37 @@
         "fn_800057F8",
         "fn_80005858",
         "fn_800058D8",
-        "fn_8000591C",
+        "fn_8000591C"
+      ],
+      "how": {
+        "data-evidence": 8
+      },
+      "lib": "av",
+      "notes": "First .sbss of the DOL (0x801A66A0..0x801A66D0, shared with the RELs), .sdata 0x801A63C0..0x801A63CB, .sdata2 0x801A6E40..0x801A6E58 and .sbss2 0x801A7900. The next pool repeats 480.0f and 0.0f, .sdata leaves a 4-byte gap at 0x801A63CC, and PAL inserts other functions at this boundary."
+    },
+    {
+      "file": "boot_picture.c",
+      "text": [
+        "80005A08",
+        "80005EDC"
+      ],
+      "functions": [
         "fn_80005A08",
         "fn_80005AD0",
         "fn_80005B10",
         "fn_80005E0C"
       ],
       "how": {
-        "string-range": 12,
-        "literal-dedupe": 1
+        "data-evidence": 4
       },
-      "lib": "av"
+      "lib": "av",
+      "notes": "Literal pool 0x801A6E58..0x801A6E98, .bss 0x8015B920, .sbss 0x801A66D0, .sdata 0x801A63D0 (pointer to the picture at .data 0x80095EC0); the next pool repeats the key colour, 0.0f, 100.0f, 480.0f and 640.0f. The file name is a placeholder."
     },
     {
       "file": "game_main_disc.c",
       "text": [
         "80005EDC",
-        "80006B4C"
+        "80006AFC"
       ],
       "functions": [
         "fn_80005EDC",
@@ -57,23 +71,23 @@
         "fn_80006914",
         "fn_8000691C",
         "fn_80006AEC",
-        "fn_80006AF4",
-        "fn_80006AFC",
-        "fn_80006B30"
+        "fn_80006AF4"
       ],
       "how": {
-        "string-range": 15,
-        "literal-dedupe": 1
+        "data-evidence": 13
       },
-      "lib": "av"
+      "lib": "av",
+      "notes": "Literal pool 0x801A6E98..0x801A6F00, the disc messages and their tables at .data 0x80121EC0..0x801220C0 and .sdata 0x801A63D8..0x801A63F8, .bss 0x8015B940, .sbss 0x801A66D8..0x801A66F8. Built with -fp_contract off. The file name is a placeholder."
     },
     {
       "file": "avfile.c",
       "text": [
-        "80006B4C",
+        "80006AFC",
         "800071B8"
       ],
       "functions": [
+        "fn_80006AFC",
+        "fn_80006B30",
         "fn_80006B4C",
         "fn_80006B70",
         "fn_80006BDC",
@@ -89,9 +103,10 @@
         "fn_8000700C"
       ],
       "how": {
-        "string-range": 13
+        "string": 15
       },
-      "lib": "av"
+      "lib": "av",
+      "notes": "fn_80006AFC and fn_80006B30 use this file's directory buffer (0x8015BD40), \"/\" literal (0x801A63F8) and read callback (0x801A6708). .data 0x801220C0..0x801221A0 holds \"avfile.c\" and a message of a removed function (FileReadAsync)."
     },
     {
       "file": "mmu.c",
@@ -4175,10 +4190,10 @@
       "notes": "Literal pool 0x801A73F0..0x801A7410 restarts 0.0f, 1.0f, 0.5f. The boundary among the literal-free functions 0x8006ED0C..0x8006F1F0 follows their role (vector angles). The file name is a placeholder."
     },
     {
-      "file": "avsystem.c",
+      "file": "avsystem_video.c",
       "text": [
         "8006FCB4",
-        "80070F44"
+        "80070AC0"
       ],
       "functions": [
         "fn_8006FCB4",
@@ -4203,30 +4218,43 @@
         "fn_80070704",
         "fn_8007075C",
         "fn_80070774",
-        "fn_80070A58",
+        "fn_80070A58"
+      ],
+      "how": {
+        "data-evidence": 23
+      },
+      "lib": "",
+      "notes": "Source file dol/av/avsystem.c. .data 0x8015A860..0x8015AA74; the next object is at 0x8015AA78, and the following functions address their strings from 0x8015AA78, so \"avsystem.c\" names the next file. .sbss2 0x801A7918. The file name is a placeholder."
+    },
+    {
+      "file": "avsystem.c",
+      "text": [
+        "80070AC0",
+        "80070E1C"
+      ],
+      "functions": [
         "fn_80070AC0",
         "fn_80070CF8",
         "fn_80070D60",
         "fn_80070D94",
         "fn_80070DE0",
         "fn_80070DF0",
-        "fn_80070E00",
-        "fn_80070E1C"
+        "fn_80070E00"
       ],
       "how": {
-        "string": 3,
-        "between": 6,
-        "string-range": 22
+        "string": 7
       },
-      "lib": ""
+      "lib": "",
+      "notes": "Source file dol/fn_80070AC0.c. .data 0x8015AA78 holds \"avsystem.c\", used as the assert file name."
     },
     {
       "file": "avload.c",
       "text": [
-        "80070F44",
+        "80070E1C",
         "80071C04"
       ],
       "functions": [
+        "fn_80070E1C",
         "fn_80070F44",
         "fn_80071044",
         "fn_80071100",
@@ -4245,10 +4273,10 @@
         "fn_800718BC"
       ],
       "how": {
-        "string": 1,
-        "string-range": 15
+        "string": 17
       },
-      "lib": ""
+      "lib": "",
+      "notes": "fn_80070E1C uses the same string as fn_80070F44, fn_80071044 and fn_80071100 (0x8015AB70); .data 0x8015AB70..0x8015AC68 starts 8-aligned there and holds \"avload.c\". The literal pool starts 0.0f, unsigned conversion constant, 10.0f; the surviving code gives 0.0f, 10.0f first."
     },
     {
       "file": "avsupport.c",

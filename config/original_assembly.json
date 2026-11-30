@@ -1105,14 +1105,6 @@
       "evidence": "Engine mathutil.c (shared with the Monkey Ball engine) writes these routines as CodeWarrior asm functions (nofralloc): they operate on the locked-cache matrix stack with psq_l/psq_st and paired-single arithmetic, share entry labels and FPSCR tests (mcrfs) across routines, and keep register contracts outside the EABI, with no compiler frames; the remaining routines are compiled C in the same TU."
     }
   ],
-  "src/dol/av/game_main.c": [
-    {
-      "symbol": "fn_80005E0C",
-      "form": "asm-function",
-      "sha256": "dbab610b01c8f2c9acc301c4acd316900e487c2c30f2b08c967a83255c0a2837",
-      "evidence": "The engine boot code (game_main.c) writes fn_80005E0C as a CodeWarrior asm function (nofralloc): retail 0x80005E0C..0x80005EDC is a counted timing loop that reads IBAT0U with mfibatu and clears paired singles with ps_sub around stores to a small-data buffer addressed through its uncached mirror (addis 0x4000), instructions MWCC never emits from C, with no compiler frame."
-    }
-  ],
   "src/rel/main_rel/background_b.c": [
     {
       "symbol": "fn_1_9DFB8",
@@ -1165,6 +1157,14 @@
       "form": "asm-function",
       "sha256": "7297d9e76dbef271859788d108413159c2e3f846bc07bad2cc63db434983dfae",
       "evidence": "Retail func_8008D6BC is a frameless leaf writing the GX LOAD_BP_REG command (0x61) and r3 to the write-gather FIFO: lis r5,0xCC00; li r4,0x61; ori r5,r5,0x8000; stb r4,0(r5); stw r3,0(r5); blr, returning its argument. Same MWCC probe result as fn_80078344: natural C at -O4,p or level 0 gives lis 0xCC01 with a displacement and r0, never the lis/ori composition with argument-register scratch; the former C needed dummy K&R register parameters at optimization level 0."
+    }
+  ],
+  "src/dol/av/boot_picture.c": [
+    {
+      "symbol": "fn_80005E0C",
+      "form": "asm-function",
+      "sha256": "dbab610b01c8f2c9acc301c4acd316900e487c2c30f2b08c967a83255c0a2837",
+      "evidence": "The engine boot code (game_main.c) writes fn_80005E0C as a CodeWarrior asm function (nofralloc): retail 0x80005E0C..0x80005EDC is a counted timing loop that reads IBAT0U with mfibatu and clears paired singles with ps_sub around stores to a small-data buffer addressed through its uncached mirror (addis 0x4000), instructions MWCC never emits from C, with no compiler frame."
     }
   ]
 }

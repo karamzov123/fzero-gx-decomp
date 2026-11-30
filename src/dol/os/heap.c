@@ -33,7 +33,7 @@ typedef struct HeapContext {
 
 extern void OSReport(const char *msg, ...);
 
-extern int lbl_801A6410;            /* __OSCurrHeap */
+int lbl_801A6410 = -1;               /* __OSCurrHeap */
 HeapContext lbl_8015BE40[8]; /* saved heap contexts */
 HeapContext lbl_8015BEE0;    /* the state a context switch displaced */
 HeapDesc *lbl_801A6744;
@@ -521,3 +521,12 @@ long fn_80009FA4(int heap) {
 long fn_80009FB4(void *ptr) {
     return ((Cell *)((u8 *)ptr - HEADERSIZE))->size;
 }
+
+/* Messages of functions the linker removed (OSDumpHeap and an allocation check). */
+char lbl_80122518[] = "\nOSDumpHeap(%d):\n";
+char lbl_8012252C[] = "--------Inactive\n";
+char lbl_80122540[] = "addr\tsize\t\tend\tprev\tnext\n";
+char lbl_8012255C[] = "--------Allocated\n";
+char lbl_80122570[] = "%x\t%d\t%x\t%x\t%x\n";
+char lbl_80122580[] = "--------Free\n";
+char lbl_80122590[] = "Not allocate heap block.";

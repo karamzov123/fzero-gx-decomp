@@ -944,3 +944,29 @@ Open:
   (`docs/ASM_POLICY.md`), so the existing devices stay; a second independent site of the same helper would be evidence.
 - The start of `avsupport.c`, the place of `fn_80077654`/`fn_80077714`, and the owner of `.sbss` 801A6D30 have no data evidence.
   `gxutil.c` keeps its four older devices, and PAL keeps retail code there (it polls the pipe inside the fog and matrix routines).
+
+## Game entry, boot picture, disc messages and avfile, 2026-11-30
+
+The same two signals (a pool that repeats a value, a section that restarts 8-aligned) move three more DOL boundaries:
+
+- `game_main.c` ends at 80005A08: its pool 801A6E40..6E58 is followed by one that repeats 480.0f and 0.0f, `.sdata` leaves a gap at 801A63CC,
+  and PAL inserts functions there. `fn_80005A08`..`fn_80005E0C` draw the boot picture (`boot_picture.c`, a placeholder name).
+- `game_main_disc.c` ends at 80006AFC: `fn_80006AFC` and `fn_80006B30` use `avfile.c`'s buffer, `"/"` literal and read callback.
+- `avload.c` starts at 80070E1C: `fn_80070E1C` shares the string at 8015AB70 with three `avload.c` functions.
+
+Closed: 40 data-import units removed (all of `.sdata` 801A63C0..6418, `.sbss` 801A66A0..6710 and `.sbss2` 801A7900..7928 is owned), the
+pool maps of `game_main`, `game_main_disc`, `heap` and `fn_80070E1C` retired, `fp_contract` pragma device of `fn_8000659C` replaced by the
+file's `-fp_contract off`, disc messages written as string tables, and the hard-coded FIFO address in both files replaced by
+`GX_WRITE_F32`. `mmu.c`, `render_clear.c`, `heap.c`, `render_util.c` and `avsystem.c` take their strings and colours. Source coverage:
+`boot_picture` in three regions (was USA), `game_main` in USA and Japan; PAL's `game_main` and the non-USA disc messages stay retail.
+
+- A constant stored through a `volatile` FIFO is reloaded every time. A plain-pointer store hides that and forces named `extern` constants;
+  the `volatile` port with ordinary literals reproduces retail.
+- A struct literal passed by value (`f((GXColor){0, 0, 0, 0})`, or a block-scope local) is one load from `.sbss2`; a function-scope local is
+  copied to the stack first.
+- A regional auto object inherits its alignment from the symbol: Japan's picture after `fz.sample.rel` needs `align:32` in `symbols.txt`.
+
+Open: `avload.c` still maps four literals (retail creates 10.0f after the unsigned conversion constant). The `OSDumpHeap` strings in
+`heap.c` and `FileReadAsync Buffer Over.` in `avfile.c` belong to functions the linker removed and are named objects. The `GXDraw` and
+`GXTransform` pools start with a constant no surviving function uses first (consistent with removed SDK functions), so they stay mapped;
+`GXTexture` and `perfdraw` change code under native literals and were not pursued.

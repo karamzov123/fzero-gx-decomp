@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef u32 (*fn_80006D1C_Fn0)(u32, u32, u32, u32);
+typedef u32 (*AvReadCallback)(u32, u32, u32, u32);
 
 struct AvFileHandle {
     u32 unk_0;
@@ -24,30 +24,35 @@ extern char *strcat(char *, const char *);
 extern char *strncpy(void *, const void *, u32);
 extern int strcmp(const char *, const char *);
 
-extern char lbl_801220C0[];
-extern u32 lbl_801220CC[];
-extern u32 lbl_801220E0[];
-extern u32 lbl_801220F0[];
-extern u32 lbl_80122104[];
-extern u8 lbl_8015BD40[256];
-extern char lbl_801A63F8[2];
-extern char lbl_801A63FC[3];
+u8 lbl_8015BD40[256];
+
+AvReadCallback lbl_801A6708;
 u32 lbl_801A6704;
 char **lbl_801A6700;
 u32 lbl_801A66FC;
 u32 lbl_801A66F8;
-extern u32 lbl_801A6708;
 
+void fn_80006B30(AvReadCallback callback);
+u32 fn_80006B4C(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 void fn_80006BDC(const char *fmt, ...);
 u32 fn_80006C4C(s32 arg0, u32 arg1);
 
-void fn_80006B4C(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    DVDReadPrio(arg0, arg1, arg2, arg3, 2);
+void fn_80006AFC(void) {
+    strcpy(lbl_8015BD40, "/");
+    fn_80006B30(0);
+}
+
+void fn_80006B30(AvReadCallback callback) {
+    lbl_801A6708 = callback != 0 ? callback : fn_80006B4C;
+}
+
+u32 fn_80006B4C(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
+    return DVDReadPrio(arg0, arg1, arg2, arg3, 2);
 }
 
 void fn_80006B70(u32 arg0, u32 arg1) {
-    fn_80006BDC(lbl_801220C0, arg0);
-    fn_80006BDC((const char *)&lbl_801220CC);
+    fn_80006BDC("file:%s\n", arg0);
+    fn_80006BDC("open from DVD...");
     *(u32 *)((u8 *)arg1 + 0) = 0;
     DVDOpen(arg0, (arg1 + 4));
 }
@@ -66,9 +71,9 @@ u32 fn_80006C4C(s32 arg0, u32 arg1) {
         return 0;
     }
 
-    fn_80006BDC((const char *)&lbl_801220E0, arg0);
+    fn_80006BDC("entry num:%08x\n", arg0);
     if ((arg0 & 0x7fff0000) == 0) {
-        fn_80006BDC((const char *)&lbl_801220CC);
+        fn_80006BDC("open from DVD...");
         result = DVDFastOpen(arg0, arg1 + 4);
         if (result != 0) {
             *(u32 *)arg1 = 0;
@@ -106,16 +111,16 @@ u32 fn_80006D1C(struct AvFileHandle *arg0, u32 arg1, u32 arg2, u32 arg3) {
     v2 = arg2;
     v3 = arg3;
     if ((s32)arg0->unk_0 != 1) {
-        fn_80006BDC((const char *)lbl_801220F0, v1);
+        fn_80006BDC("reading from DVD...", v1);
         v1 = arg1;
         v2 = arg2;
         v3 = arg3;
         v0 = ((u32)arg0 + 4);
-        t1 = ((fn_80006D1C_Fn0)lbl_801A6708)(v0, v1, v2, v3);
+        t1 = lbl_801A6708(v0, v1, v2, v3);
         v0 = t1;
         v4 = v0;
     }
-    fn_80006BDC((const char *)&lbl_80122104, v4);
+    fn_80006BDC("done(%x bytes).\n", v4);
     return v4;
 }
 
@@ -167,7 +172,7 @@ void fn_80006E10(const char *path) {
                     break;
                 }
             }
-        } else if (strncmp((const char *)v0, lbl_801A63FC, 2) == 0) {
+        } else if (strncmp((const char *)v0, "..", 2) == 0) {
             for (v2 = strlen((const char *)lbl_8015BD40) - 1; v2 >= 0; v2--) {
                 if (lbl_8015BD40[v2] == '/') {
                     lbl_8015BD40[v2] = 0;
@@ -176,11 +181,11 @@ void fn_80006E10(const char *path) {
                 }
             }
             if (lbl_8015BD40[0] == 0) {
-                strcpy(lbl_8015BD40, lbl_801A63F8);
+                strcpy(lbl_8015BD40, "/");
             }
         } else {
             if (lbl_8015BD40[0] != '/' || p_lbl_8015BD40[1] != 0) {
-                strcat((char *)lbl_8015BD40, lbl_801A63F8);
+                strcat((char *)lbl_8015BD40, "/");
             }
             strcat((char *)lbl_8015BD40, (const char *)v0);
             v0 += strlen((const char *)v0);
@@ -198,18 +203,20 @@ void fn_80006FE0(void *arg0, u32 arg1) {
     strncpy(arg0, lbl_8015BD40, arg1);
 }
 
+/* The file name and a message of a function the linker removed (FileReadAsync). */
+char lbl_80122118[] = "avfile.c";
+char lbl_80122124[] = "FileReadAsync Buffer Over.\n";
+
 s32 fn_8000700C(const char *path) {
-    char *str;
     char buf[0x88];
     s32 result;
     s32 i;
 
-    str = lbl_801220C0;
     if (lbl_801A66F8 == 0) {
         result = DVDConvertPathToEntrynum(path);
     } else {
         if (lbl_801A6704 == 0) {
-            OSPanic(str + 0x58, 749, str + 0x80);
+            OSPanic(lbl_80122118, 749, "no initialize entrynum_buffer");
         }
         if (path[0] == '/') {
             for (i = 1; i < strlen(path) + 1; i++) {
@@ -221,13 +228,13 @@ s32 fn_8000700C(const char *path) {
         } else {
             strcpy(buf, (const char *)lbl_8015BD40);
             if (lbl_8015BD40[0] != '/' || lbl_8015BD40[1] != 0) {
-                strcat(buf, lbl_801A63F8);
+                strcat(buf, "/");
             }
             strcat(buf, path);
         }
-        fn_80006BDC(str + 0xa0, path);
-        fn_80006BDC(str + 0xb0, lbl_8015BD40);
-        fn_80006BDC(str + 0xc0, buf);
+        fn_80006BDC("filename:%s\n", path);
+        fn_80006BDC("nowdir  :%s\n", lbl_8015BD40);
+        fn_80006BDC("fullname:%s\n", buf);
         i = 0;
         result = -1;
         for (; i < (s32)lbl_801A66FC; i++) {
@@ -236,7 +243,7 @@ s32 fn_8000700C(const char *path) {
                 break;
             }
         }
-        fn_80006BDC(str + 0xd0, buf, result | 0x7FFF0000);
+        fn_80006BDC("%s -> %08x\n", buf, result | 0x7FFF0000);
     }
     return result;
 }

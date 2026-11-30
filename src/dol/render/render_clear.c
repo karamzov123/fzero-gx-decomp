@@ -5,7 +5,7 @@
 extern void fn_800744F8(GXColor, u32);
 extern void fn_80008204(GXColor *color);
 
-extern GXColor lbl_801A6408;
+GXColor lbl_801A6408 = {0, 0, 0, 255};
 s32 lbl_801A6728;
 
 static inline void RenderSetClearColor(GXColor color) {

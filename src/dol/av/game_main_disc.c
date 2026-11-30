@@ -1,5 +1,5 @@
 #include "types.h"
-#include "dolphin/hw_regs.h"
+#include "dolphin/gx.h"
 
 struct Mtx44Struct {
     f32 unk_0;
@@ -15,6 +15,10 @@ struct Mtx44Struct {
     f32 unk_2C;
     u8 pad_30[0x10];
 };
+
+typedef struct GXColor {
+    u8 r, g, b, a;
+} GXColor;
 
 typedef struct {
     void *image;
@@ -36,7 +40,7 @@ typedef struct OSFontHeader {
 } OSFontHeader;
 
 typedef struct StringGroup {
-    u8 **lines;
+    char **lines;
     s32 numStrings;
 } StringGroup;
 
@@ -52,25 +56,9 @@ typedef struct {
     s8 unk0A;
 } RecC;
 
-extern u32 lbl_801A6E98;
 extern u32 lbl_801A6D00[2];
-extern const f32 lbl_801A6E9C;
-extern const f32 lbl_801A6EA0;
-extern const f32 lbl_801A6EA4;
-extern const f32 lbl_801A6EA8;
-extern FontGlyph lbl_8015B940[128];
-extern char lbl_801A63F0[4];
-extern char lbl_801A63F4[4];
-extern u8 *lbl_80121F1C[];
-extern u8 lbl_80121F84[];
-extern u8 *lbl_80121FC8[];
-extern u8 lbl_80121FDC[];
-extern u8 lbl_80121FF4[];
-extern u8 lbl_80122014[];
-extern u8 *lbl_801A63D8[];
-extern u8 *lbl_801A63E0[];
-extern u8 lbl_801A63E8[];
-extern u8 *lbl_801A63EC[];
+FontGlyph lbl_8015B940[128];
+
 StringGroup *lbl_801A66F4;
 u32 lbl_801A66F0;
 s16 lbl_801A66EC;
@@ -82,14 +70,9 @@ u8 lbl_801A66DB;
 u8 lbl_801A66DA;
 u8 lbl_801A66D9;
 u8 lbl_801A66D8;
-extern const f64 lbl_801A6EC8;
-extern const f64 lbl_801A6EF8;
-extern u32 lbl_8015BD40[];
-extern u32 lbl_801A63F8;
-extern u32 lbl_801A6708[2];
 
 extern u32 GXLoadPosMtxImm(u32, u32);
-extern u32 fn_800371F8(u32, void *);
+extern u32 fn_800371F8(u32, GXColor);
 extern void fn_80071ED4(u32, f32, f32);
 extern u32 fn_80072CC4(u32, u32, u32, u32, u32);
 extern u32 fn_80072D64(u32, u32, u32, u32, u32, u32);
@@ -137,21 +120,48 @@ extern u32 fn_8006FFCC(u32);
 extern void VIWaitForRetrace(void);
 extern void OSResetSystem(int, u32, int);
 extern void VISetBlack(u32);
-extern char *strcpy(void *, const void *);
-extern void fn_80006B4C(void);
 
 s32 fn_80006334(u8 *arg0);
 void fn_8000659C(void);
 void fn_80006914(void (*arg0)(void));
 void fn_8000691C(void);
 void fn_80006AEC(s32 (*arg0)(void));
-void fn_80006B30(void (*func)(void));
 
-u8 *lbl_80122030[5] = {
-    lbl_80121FDC, lbl_801A63E8, lbl_80121FF4, lbl_80121F84, lbl_80122014,
+char *lbl_80121F1C[3] = {
+    "The Disc Cover is open.",
+    "If you want to continue the game,",
+    "please close the Disc Cover.",
 };
 
-char lbl_80122044[23] = "Reading the Game Disc.";
+char *lbl_801A63D8[2] = {
+    "Please insert",
+    "the F-ZERO GX Game Disc.",
+};
+
+char *lbl_801A63E0[2] = {
+    "Please insert",
+    "the F-ZERO GX Game Disc.",
+};
+
+char *lbl_80121FC8[5] = {
+    "The Game Disc could not be read.",
+    "",
+    "Please read",
+    "the Nintendo GameCube Instruction Booklet",
+    "for more information.",
+};
+
+char *lbl_80122030[5] = {
+    "An error has occurred.",
+    "",
+    "Turn the power off and refer to",
+    "the Nintendo GameCube Instruction Booklet",
+    "for further instructions.",
+};
+
+char *lbl_801A63EC[1] = {
+    "Reading the Game Disc.",
+};
 
 StringGroup lbl_8012205C[6] = {
     {lbl_80121F1C, 3},
@@ -161,8 +171,6 @@ StringGroup lbl_8012205C[6] = {
     {lbl_80122030, 5},
     {lbl_801A63EC, 1},
 };
-
-#define FIFO_F32(v) (*(volatile f32 *)GX_FIFO_BASE = (v))  /* fzgx-allow: A2,S2 GX write-gather FIFO (hw_regs.h) */
 
 static inline FontGlyph *find_glyph(s32 code) {
     FontGlyph *glyph = lbl_8015B940;
@@ -177,10 +185,7 @@ static inline FontGlyph *find_glyph(s32 code) {
 }
 
 void fn_80005EDC(void) {
-    u32 color = lbl_801A6E98;
-    u32 buf0;
-    u32 buf1;
-    u32 buf2;
+    GXColor color = {0, 255, 0, 255};
     struct Mtx44Struct mtx;
 
     fn_8007245C(8704);
@@ -197,28 +202,25 @@ void fn_80005EDC(void) {
     fn_80072CC4(0, 7, 1, 4, 2);
     fn_80072E20(0, 0, 0, 0, 1, 0);
     fn_800747D0(4, 0, 0, 0, 0, 2, 2);
-    buf0 = color;
-    fn_800371F8(1, &buf0);
+    fn_800371F8(1, color);
     fn_80074918(1, 7, 0);
     fn_800728A8(1, 4, 5, 0);
-    fn_80071ED4(0, lbl_801A6E9C, lbl_801A6EA0);
+    fn_80071ED4(0, 0.0f, 100.0f);
     fn_80072864(2);
     lbl_8006D758();
     GXLoadPosMtxImm(lbl_801A6D00[0], 0);
-    C_MTXOrtho(&mtx, lbl_801A6E9C, lbl_801A6EA4, lbl_801A6E9C, lbl_801A6EA8, lbl_801A6E9C, lbl_801A6EA0);
+    C_MTXOrtho(&mtx, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 100.0f);
     fn_800737E4(&mtx, 1);
-    ((u8 *)&color)[0] = 255;
-    ((u8 *)&color)[1] = 255;
-    ((u8 *)&color)[2] = 255;
-    ((u8 *)&color)[3] = 255;
-    buf1 = color;
-    fn_800371F8(1, &buf1);
-    ((u8 *)&color)[0] = 0;
-    ((u8 *)&color)[1] = 0;
-    ((u8 *)&color)[2] = 0;
-    ((u8 *)&color)[3] = 0;
-    buf2 = color;
-    fn_800371F8(2, &buf2);
+    color.r = 255;
+    color.g = 255;
+    color.b = 255;
+    color.a = 255;
+    fn_800371F8(1, color);
+    color.r = 0;
+    color.g = 0;
+    color.b = 0;
+    color.a = 0;
+    fn_800371F8(2, color);
 }
 
 void fn_800060D8(f32 x, f32 y, f32 z, u8 *str) {
@@ -252,26 +254,26 @@ void fn_800060D8(f32 x, f32 y, f32 z, u8 *str) {
         y2 = 24.0 + y;
         x2 = x + glyph->width;
         fn_8003462C(0x80, 7, 4);
-        FIFO_F32(x);
-        FIFO_F32(y);
-        FIFO_F32(nz);
-        FIFO_F32(0.0f);
-        FIFO_F32(0.0f);
-        FIFO_F32(x2);
-        FIFO_F32(y);
-        FIFO_F32(nz);
-        FIFO_F32(glyph->width / 24.0);
-        FIFO_F32(0.0f);
-        FIFO_F32(x2);
-        FIFO_F32(y2);
-        FIFO_F32(nz);
-        FIFO_F32(glyph->width / 24.0);
-        FIFO_F32(1.0f);
-        FIFO_F32(x);
-        FIFO_F32(y2);
-        FIFO_F32(nz);
-        FIFO_F32(0.0f);
-        FIFO_F32(1.0f);
+        GX_WRITE_F32(x);
+        GX_WRITE_F32(y);
+        GX_WRITE_F32(nz);
+        GX_WRITE_F32(0.0f);
+        GX_WRITE_F32(0.0f);
+        GX_WRITE_F32(x2);
+        GX_WRITE_F32(y);
+        GX_WRITE_F32(nz);
+        GX_WRITE_F32(glyph->width / 24.0);
+        GX_WRITE_F32(0.0f);
+        GX_WRITE_F32(x2);
+        GX_WRITE_F32(y2);
+        GX_WRITE_F32(nz);
+        GX_WRITE_F32(glyph->width / 24.0);
+        GX_WRITE_F32(1.0f);
+        GX_WRITE_F32(x);
+        GX_WRITE_F32(y2);
+        GX_WRITE_F32(nz);
+        GX_WRITE_F32(0.0f);
+        GX_WRITE_F32(1.0f);
         x += glyph->width;
     }
 }
@@ -299,7 +301,7 @@ void fn_800063AC(u32 arg0, u32 arg1, u32 arg2) {
     struct {
         u32 arena;
         s32 stringIndex;
-        u8 **strings;
+        char **strings;
         s32 groupIndex;
         StringGroup *group;
         void *font;
@@ -352,7 +354,7 @@ void fn_800063AC(u32 arg0, u32 arg1, u32 arg2) {
     for (groupIndex = 0; groupIndex < (s32)lbl_801A66F0; groupIndex++, group++) {
         strings = group->lines;
         for (stringIndex = 0; stringIndex < group->numStrings; stringIndex++, strings++) {
-            text = *strings;
+            text = (u8 *)*strings;
             count = lbl_801A66EC;
             while ((code = *text) != 0) {
                 start = text;
@@ -393,8 +395,6 @@ void fn_800063AC(u32 arg0, u32 arg1, u32 arg2) {
 #undef text
 }
 
-/* WARNING: compiler-diff device, not original code: without fp_contract off fn_8000659C differs by 44 instructions (the double text-layout arithmetic fuses to fmadd/fnmsub) */
-#pragma fp_contract off
 static inline u32 is_wide(u8 *str) {
     return (*str >> 7) & 1;
 }
@@ -405,10 +405,10 @@ static inline s32 get_text_width(u8 *str) {
     FontGlyph *glyph;
 
     while (*str != 0) {
-        if (strcmp((char *)str, lbl_801A63F0) == 0) {
+        if (strcmp((char *)str, "\x81\x42") == 0) {
             break;
         }
-        if (strcmp((char *)str, lbl_801A63F4) == 0) {
+        if (strcmp((char *)str, "\x81\x41") == 0) {
             break;
         }
         if (is_wide(str)) {
@@ -439,9 +439,9 @@ static inline void show_message(s32 msg) {
         fn_80005EDC();
         group = &lbl_801A66F4[msg];
         for (i = 0; i < group->numStrings; i++) {
-            fn_800060D8(320.0 - 0.5 * get_text_width(group->lines[i]),
+            fn_800060D8(320.0 - 0.5 * get_text_width((u8 *)group->lines[i]),
                         240.0 - 0.5 * (24.0 * group->numStrings) + 24.0 * i,
-                        10.0f, group->lines[i]);
+                        10.0f, (u8 *)group->lines[i]);
         }
     }
     fn_8006FDEC();
@@ -515,7 +515,6 @@ void fn_8000659C(void) {
         lbl_801A66E4();
     }
 }
-#pragma fp_contract reset
 
 void (*fn_800068F4(void (*value)(void)))(void) {
     void (*old_value)(void) = lbl_801A66E8;
@@ -566,7 +565,7 @@ void fn_8000691C(void) {
     }
 
     d = lbl_801A66D9;
-    if (d > lbl_801A6EF8) {
+    if (d > 30.0) {
         VIWaitForRetrace();
         VISetBlack(1);
         fn_8006FFCC(0);
@@ -595,13 +594,4 @@ void fn_80006AEC(s32 (*arg0)(void)) {
 
 u8 fn_80006AF4(void) {
     return lbl_801A66D8;
-}
-
-void fn_80006AFC(void) {
-    strcpy(&lbl_8015BD40, &lbl_801A63F8);
-    fn_80006B30(0);
-}
-
-void fn_80006B30(void (*func)(void)) {
-    lbl_801A6708[0] = (u32)(func != 0 ? func : fn_80006B4C);
 }

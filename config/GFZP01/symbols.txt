@@ -2356,6 +2356,7 @@ lbl_80095E34 = .rodata:0x80097CF4; // type:object
 lbl_80095E64 = .rodata:0x80097D24; // type:object
 lbl_80095E78 = .rodata:0x80097D38; // type:object
 lbl_80095EA0 = .data:0x80097D60; // type:object
+lbl_80095EC0 = .data:0x80097DA0; // type:object align:32
 lbl_801220C0 = .data:0x80124970; // type:object
 lbl_801220CC = .data:0x8012497C; // type:object
 lbl_801220E0 = .data:0x80124990; // type:object

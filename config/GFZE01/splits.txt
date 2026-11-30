@@ -153,9 +153,40 @@ dol/adx/adx_dcd.c:
 dol/adx/adx_rnaa.c:
 	.text       start:0x8004ED3C end:0x8004EFA8 align:4
 
+dol/av/game_main.c:
+	.text       start:0x800055E0 end:0x80005A08 align:4
+	.data       start:0x80095EA0 end:0x80095EC0 align:8
+	.sdata      start:0x801A63C0 end:0x801A63D0 align:8
+	.sbss       start:0x801A66A0 end:0x801A66D0 align:8
+	.sdata2     start:0x801A6E40 end:0x801A6E58 align:8
+	.sbss2      start:0x801A7900 end:0x801A7908 align:8
+
+dol/av/boot_picture.c:
+	.text       start:0x80005A08 end:0x80005EDC align:4
+	.bss        start:0x8015B920 end:0x8015B940 align:8
+	.sdata      start:0x801A63D0 end:0x801A63D8 align:8
+	.sbss       start:0x801A66D0 end:0x801A66D8 align:8
+	.sdata2     start:0x801A6E58 end:0x801A6E98 align:8
+	.sbss2      start:0x801A7908 end:0x801A7910 align:8
+
+dol/av/game_main_disc.c:
+	.text       start:0x80005EDC end:0x80006AFC align:4
+	.data       start:0x80121EC0 end:0x801220C0 align:8
+	.bss        start:0x8015B940 end:0x8015BD40 align:8
+	.sdata      start:0x801A63D8 end:0x801A63F8 align:8
+	.sbss       start:0x801A66D8 end:0x801A66F8 align:8
+	.sdata2     start:0x801A6E98 end:0x801A6F00 align:8
+
 dol/av/avfile.c:
-	.text       start:0x80006B4C end:0x800071B8 align:4
-	.sbss       start:0x801A66F8 end:0x801A6708 align:4
+	.text       start:0x80006AFC end:0x800071B8 align:4
+	.data       start:0x801220C0 end:0x801221A0 align:8
+	.bss        start:0x8015BD40 end:0x8015BE40 align:8
+	.sdata      start:0x801A63F8 end:0x801A6400 align:8
+	.sbss       start:0x801A66F8 end:0x801A6710 align:8
+
+dol/av/avload.c:
+	.text       start:0x80070E1C end:0x80071C04 align:4
+	.data       start:0x8015AB70 end:0x8015AC68 align:8
 
 dol/adx/adx_sjd.c:
 	.text       start:0x80041410 end:0x8004251C align:4
@@ -187,6 +218,7 @@ dol/ahx/ahx_player.c:
 
 dol/render/render_clear.c:
 	.text       start:0x80007A44 end:0x80007CDC align:4
+	.sdata      start:0x801A6408 end:0x801A6410 align:8
 	.sbss       start:0x801A6728 end:0x801A672C align:4
 	.sdata2     start:0x801A6F00 end:0x801A6F0C align:8
 
@@ -194,14 +226,11 @@ dol/av/avsystem.c:
 	.text       start:0x8006FCB4 end:0x80070AC0 align:4
 	.data       start:0x8015A860 end:0x8015AA78 align:32
 	.sdata2     start:0x801A7410 end:0x801A7428 align:8
+	.sbss2      start:0x801A7918 end:0x801A7920 align:8
 
 dol/fn_80070AC0.c:
 	.text       start:0x80070AC0 end:0x80070E1C align:4
 	.data       start:0x8015AA78 end:0x8015AB70 align:8
-
-dol/fn_80070E1C.c:
-	.text       start:0x80070E1C end:0x80070F44 align:4
-	.data       start:0x8015AB70 end:0x8015ABC0 align:16
 
 dol/adx/adx_bwav.c:
 	.text       start:0x8004251C end:0x800433A4 align:4
@@ -281,13 +310,10 @@ dol/adx/adx_sfa.c:
 
 dol/os/heap.c:
 	.text       start:0x80008E34 end:0x80009FBC align:4
+	.data       start:0x801221C0 end:0x801225B0 align:8
 	.bss        start:0x8015BE40 end:0x8015BF00 align:4
+	.sdata      start:0x801A6410 end:0x801A6418 align:8
 	.sbss       start:0x801A6730 end:0x801A6748 align:4
-
-dol/av/game_main.c:
-	.text       start:0x800055E0 end:0x80005EDC align:4
-	.data       start:0x80095EA0 end:0x80095EC0 align:4
-	.sbss       start:0x801A66D0 end:0x801A66D8 align:4
 
 dol/perf/perf.c:
 	.text       start:0x8003D4E0 end:0x8003E9EC align:4
@@ -309,6 +335,7 @@ dol/lg/lg.c:
 dol/render/render_util.c:
 	.text       start:0x80007CDC end:0x80008E34 align:4
 	.sdata2     start:0x801A6F10 end:0x801A6F3C align:8
+	.sbss2      start:0x801A7910 end:0x801A7918 align:8
 
 dol/os/OSAlarm.c:
 	.text       start:0x8000ABE8 end:0x8000B314 align:4
@@ -461,6 +488,8 @@ dol/__start.c:
 
 dol/av/mmu.c:
 	.text       start:0x800071B8 end:0x80007A44 align:4
+	.data       start:0x801221A0 end:0x801221C0 align:8
+	.sdata      start:0x801A6400 end:0x801A6408 align:8
 	.sbss       start:0x801A6710 end:0x801A6728 align:4
 
 dol/OS.c:
@@ -701,10 +730,6 @@ dol/ax/AXOut.c:
 	.text       start:0x800218EC end:0x80021FBC align:4
 	.sbss       start:0x801A6B10 end:0x801A6B30 align:4
 
-dol/av/avload.c:
-	.text       start:0x80070F44 end:0x80071C04 align:4
-	.data       start:0x8015ABC0 end:0x8015AC68 align:32
-
 dol/adx/adx_errs.c:
 	.text       start:0x80046F88 end:0x80047608 align:4
 
@@ -855,11 +880,6 @@ dol/arc.c:
 
 dol/axfx/delay.c:
 	.text       start:0x80025854 end:0x80025D00 align:4
-
-dol/av/game_main_disc.c:
-	.text       start:0x80005EDC end:0x80006B4C align:4
-	.data       start:0x80122030 end:0x801220C0 align:8
-	.sbss       start:0x801A66D8 end:0x801A66F8 align:4
 
 dol/gx/GXLight.c:
 	.text       start:0x80035420 end:0x80035A2C align:4
@@ -1130,9 +1150,6 @@ dol/gx/GXDisplayList.c:
 	.bss        start:0x801783A0 end:0x801788C0 align:8
 	.sbss       start:0x801A6C28 end:0x801A6C30 align:4
 
-dol/data/lbl_8015B920.c:
-	.bss        start:0x8015B920 end:0x8015BE40 align:8
-
 dol/data/TRK_Use_BBA.c:
 	.bss        start:0x801A5648 end:0x801A63B0 align:8
 
@@ -1237,27 +1254,6 @@ dol/data/lbl_8019E150.c:
 
 dol/data/gTRKCPUState.c:
 	.bss        start:0x801A5160 end:0x801A5590 align:8
-
-dol/data/lbl_80121EC0.c:
-	.data       start:0x80121EC0 end:0x80121ED8 align:32
-
-dol/data/lbl_80121ED8.c:
-	.data       start:0x80121ED8 end:0x80121F28 align:8
-
-dol/data/lbl_80121F28.c:
-	.data       start:0x80121F28 end:0x80121F38 align:8
-
-dol/data/lbl_80121F38.c:
-	.data       start:0x80121F38 end:0x80121F78 align:8
-
-dol/data/lbl_80121F78.c:
-	.data       start:0x80121F78 end:0x80121FB0 align:8
-
-dol/data/lbl_80121FB0.c:
-	.data       start:0x80121FB0 end:0x80121FC8 align:16
-
-dol/data/lbl_80121FC8.c:
-	.data       start:0x80121FC8 end:0x80122030 align:8
 
 dol/data/lbl_8012B5F8.c:
 	.data       start:0x8012B5F8 end:0x8012B654 align:8
@@ -1621,77 +1617,8 @@ dol/data/lbl_8012B8F8.c:
 dol/data/TRK_saved_exceptionID.c:
 	.bss        start:0x801A50B8 end:0x801A5160 align:8
 
-dol/data/lbl_801220C0.c:
-	.data       start:0x801220C0 end:0x801225B0 align:8
-
 dol/data/lbl_8012AA60.c:
 	.data       start:0x8012AA60 end:0x8012AD40 align:32
-
-dol/data/lbl_801A7900.c:
-	.sbss2      start:0x801A7900 end:0x801A7908 align:8
-
-dol/data/lbl_801A7908.c:
-	.sbss2      start:0x801A7908 end:0x801A7910 align:8
-
-dol/data/lbl_801A7910.c:
-	.sbss2      start:0x801A7910 end:0x801A7918 align:8
-
-dol/data/lbl_801A6E40.c:
-	.sdata2     start:0x801A6E40 end:0x801A6E48 align:8
-
-dol/data/lbl_801A6E48.c:
-	.sdata2     start:0x801A6E48 end:0x801A6E50 align:8
-
-dol/data/lbl_801A6E50.c:
-	.sdata2     start:0x801A6E50 end:0x801A6E58 align:8
-
-dol/data/lbl_801A6E58.c:
-	.sdata2     start:0x801A6E58 end:0x801A6E60 align:8
-
-dol/data/lbl_801A6E60.c:
-	.sdata2     start:0x801A6E60 end:0x801A6E68 align:8
-
-dol/data/lbl_801A6E68.c:
-	.sdata2     start:0x801A6E68 end:0x801A6E70 align:8
-
-dol/data/lbl_801A6E70.c:
-	.sdata2     start:0x801A6E70 end:0x801A6E80 align:8
-
-dol/data/lbl_801A6E80.c:
-	.sdata2     start:0x801A6E80 end:0x801A6E90 align:8
-
-dol/data/lbl_801A6E90.c:
-	.sdata2     start:0x801A6E90 end:0x801A6E98 align:8
-
-dol/data/lbl_801A6E98.c:
-	.sdata2     start:0x801A6E98 end:0x801A6EA0 align:8
-
-dol/data/lbl_801A6EA0.c:
-	.sdata2     start:0x801A6EA0 end:0x801A6EA8 align:8
-
-dol/data/lbl_801A6EA8.c:
-	.sdata2     start:0x801A6EA8 end:0x801A6EB8 align:8
-
-dol/data/lbl_801A6EB8.c:
-	.sdata2     start:0x801A6EB8 end:0x801A6EC0 align:8
-
-dol/data/lbl_801A6EC0.c:
-	.sdata2     start:0x801A6EC0 end:0x801A6ED0 align:8
-
-dol/data/lbl_801A6ED0.c:
-	.sdata2     start:0x801A6ED0 end:0x801A6ED8 align:8
-
-dol/data/lbl_801A6ED8.c:
-	.sdata2     start:0x801A6ED8 end:0x801A6EE0 align:8
-
-dol/data/lbl_801A6EE0.c:
-	.sdata2     start:0x801A6EE0 end:0x801A6EE8 align:8
-
-dol/data/lbl_801A6EE8.c:
-	.sdata2     start:0x801A6EE8 end:0x801A6EF8 align:8
-
-dol/data/lbl_801A6EF8.c:
-	.sdata2     start:0x801A6EF8 end:0x801A6F00 align:8
 
 dol/data/lbl_801A6F48.c:
 	.sdata2     start:0x801A6F48 end:0x801A6F50 align:8
@@ -1856,35 +1783,11 @@ dol/data/__piReg.c:
 dol/data/__peReg.c:
 	.sbss       start:0x801A6BD0 end:0x801A6BD8 align:16
 
-dol/data/lbl_801A66A0.c:
-	.sbss       start:0x801A66A0 end:0x801A66A8 align:32
-
-dol/data/lbl_801A66A8.c:
-	.sbss       start:0x801A66A8 end:0x801A66B0 align:8
-
-dol/data/lbl_801A66B0.c:
-	.sbss       start:0x801A66B0 end:0x801A66B8 align:16
-
-dol/data/lbl_801A66B8.c:
-	.sbss       start:0x801A66B8 end:0x801A66C0 align:8
-
-dol/data/lbl_801A66C0.c:
-	.sbss       start:0x801A66C0 end:0x801A66C8 align:32
-
-dol/data/lbl_801A66C8.c:
-	.sbss       start:0x801A66C8 end:0x801A66D0 align:8
-
-dol/data/lbl_801A6708.c:
-	.sbss       start:0x801A6708 end:0x801A6710 align:8
-
 dol/data/__OSArenaHi.c:
 	.sbss       start:0x801A6790 end:0x801A67A0 align:16
 
 dol/data/__OSArenaLo.c:
 	.sdata      start:0x801A6428 end:0x801A6430 align:8
-
-dol/data/lbl_801A63C0.c:
-	.sdata      start:0x801A63C0 end:0x801A6418 align:32
 
 dol/data/lbl_801A6648.c:
 	.sdata      start:0x801A6648 end:0x801A6650 align:8
@@ -1892,5 +1795,3 @@ dol/data/lbl_801A6648.c:
 dol/data/lbl_8015CEB0.c:
 	.bss        start:0x8015CEB0 end:0x8015CF38 align:8
 
-dol/data/lbl_801A7918.c:
-	.sbss2      start:0x801A7918 end:0x801A7920 align:8

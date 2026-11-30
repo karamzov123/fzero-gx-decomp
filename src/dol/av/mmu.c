@@ -24,7 +24,7 @@ extern void OSSetArenaHi(u32);
 extern void *memset(void *, int, u32);
 extern u32 fn_80007730(u32);
 extern u32 fn_800077E0(u32);
-extern void OSPanic(u8 *, s32, u8 *, ...);
+extern void OSPanic(const char *, int, const char *, ...);
 
 u16 lbl_801A6726;
 u16 lbl_801A6724;
@@ -35,8 +35,6 @@ u32 lbl_801A6714;
 u32 lbl_801A6710;
 extern u32 lbl_801A6CE0;
 extern u32 lbl_801A6CF8;
-extern u32 lbl_801221A0[];
-extern u32 lbl_801A6400;
 
 typedef struct Entry {
     u32 a : 1;
@@ -149,19 +147,12 @@ void fn_800071B8(void) {
 }
 
 void fn_8000740C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    u32 v0;
-    u32 v1;
-    u32 v2;
     Entry *t0;
     u32 t2;
 
     t0 = (Entry *)fn_80007730(arg0);
-    v1 = (u32)t0;
     if (t0 == 0) {
-        v1 = (u32)&lbl_801A6400;
-        v2 = (u32)&lbl_801221A0;
-        v0 = 461;
-        OSPanic((u8 *)v1, v0, (u8 *)v2);
+        OSPanic("mmu.c", 461, "MMU: can't allocate PTE.\n");
     }
     t2 = fn_80007654(arg0);
     t0->b = t2;
@@ -192,7 +183,7 @@ void fn_800074C4(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     while (i < n) {
         t0 = (Entry *)fn_80007730(p0);
         if (t0 == 0) {
-            OSPanic((u8 *)&lbl_801A6400, 461, (u8 *)&lbl_801221A0);
+            OSPanic("mmu.c", 461, "MMU: can't allocate PTE.\n");
         }
         t0->b = fn_80007654(p0);
         t0->d = (u32)(p0) >> 22;

@@ -38,8 +38,6 @@ extern GXColor lbl_801A6408;
 extern s32 lbl_801A6728;
 extern s32 lbl_801A66A0;
 extern void *lbl_801A6D00;
-extern GXColor lbl_801A7910;
-extern GXColor lbl_801A7914;
 
 extern void fn_8003462C(u32, u32, u32);
 extern f32 lbl_8006D188(s32);
@@ -271,8 +269,8 @@ void fn_80008204(GXColor *color) {
     fn_800735C8(0, 0xc);
     fn_800736C0(0, c);
     fn_800734A8(0, 0xff, 0xff, 4);
-    fn_800725DC(lbl_801A7910);
-    fn_80072614(lbl_801A7914);
+    fn_800725DC((GXColor){0, 0, 0, 0});
+    fn_80072614((GXColor){0, 0, 0, 0});
     fn_80072C24(0, 0xf, 0xf, 0xf, 0xe);
     fn_80072D64(0, 0, 0, 0, 1, 0);
     fn_80072CC4(0, 7, 7, 7, 6);

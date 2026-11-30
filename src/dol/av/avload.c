@@ -32,13 +32,6 @@ typedef void (*AvloadFreeFn)(void *);
 typedef u32 (*fn_80071100_Fn0)(u32, u32, u32);
 typedef u32 (*fn_800715A0_Fn0)(u32, u32);
 
-extern char lbl_8015AB70[31];
-char lbl_8015ABC0[] __attribute__((aligned(32))) = "from ARAM";
-char lbl_8015ABCC[] __attribute__((aligned(4))) = "from MEMORY";
-char lbl_8015ABD8[] __attribute__((aligned(8))) = "alloc: tex:<%s> not enough memory.";
-char lbl_8015ABFC[] __attribute__((aligned(4))) = "avload.c";
-char lbl_8015AC08[] __attribute__((aligned(8))) = "invalid texture!\n";
-char lbl_8015AC1C[] __attribute__((aligned(4))) = "Warning: texture init : %dx%d texture not support repeat or mirror.\n";
 extern AvloadFreeFn lbl_801A6D08;
 extern u32 lbl_801A6D0C;
 extern u32 lbl_801A6D10;
@@ -63,6 +56,42 @@ extern void GXInitTexObjLOD(GXTexObj *, s32, s32, f32, f32, f32, u8, u8, s32);
 void fn_8007174C(u32 arg0, u32 arg1);
 void fn_800718BC(Layer *layer, TexHeader *tex, TexFile *file);
 
+typedef u32 (*fn_80070E1C_Fn0)(u32, u32);
+typedef s32 (*fn_80070E1C_Fn1)(u32, u32);
+typedef u32 (*fn_80070E1C_Fn2)(u32);
+typedef u32 (*fn_80070E1C_Fn3)(u32);
+typedef u32 (*fn_80070E1C_Fn4)(u32, u32, u32, u32);
+typedef u32 (*fn_80070E1C_Fn5)(u32);
+typedef u32 (*fn_80070E1C_Fn6)(u32);
+
+
+extern u32 fn_80078F0C(u32, u32, u32, u32);
+
+u32 fn_80070E1C(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
+    u32 alloc;
+    u32 size;
+    u32 t0;
+
+    t0 = ((fn_80070E1C_Fn0)lbl_801A6D24)(arg0, arg1);
+    if (((fn_80070E1C_Fn1)lbl_801A6D20)(arg0, t0) == 0) {
+        return 0;
+    }
+    size = ((fn_80070E1C_Fn2)lbl_801A6D1C)(t0);
+    alloc = ((fn_80070E1C_Fn3)lbl_801A6D0C)((size + 31) & ~0x1F);
+    if (alloc == 0) {
+        fn_8007174C((u32)"alloc: <%s> not enough memory.", arg0);
+    }
+    ((fn_80070E1C_Fn4)lbl_801A6D18)(t0, alloc, size, 0);
+    ((fn_80070E1C_Fn5)lbl_801A6D14)(t0);
+    ((fn_80070E1C_Fn6)lbl_801A6D10)(t0);
+    if (*(u32 *)alloc != 0x47434D46) {
+        OSReport(("invalid model format<%s>\n"), arg0);
+        return 0;
+    }
+    fn_80078F0C(alloc, arg1, 0, (u32)("Single Load Model"));
+    return alloc;
+}
+
 void *fn_80070F44(u32 arg0, u32 arg1, s32 arg_sp0) {
     void *temp_r31;
     s32 temp_r3_3;
@@ -76,7 +105,7 @@ void *fn_80070F44(u32 arg0, u32 arg1, s32 arg_sp0) {
     temp_r3_3 = ((s32 (*)(s32))(lbl_801A6D1C))(temp_r3_2);
     temp_r3 = (((void *(*)(s32))(lbl_801A6D0C))(((temp_r3_3 + 0x1F) & 0xFFFFFFE0) + 0x20));
     if (temp_r3 == NULL) {
-        fn_8007174C((u32)(lbl_8015AB70), arg0);
+        fn_8007174C((u32)("alloc: <%s> not enough memory."), arg0);
     }
     temp_r31 = ((u8 *)(temp_r3) + 0x20);
     ((s32 (*)(s32, void *, s32, s32))(lbl_801A6D18))(temp_r3_2, temp_r31, temp_r3_3, 0);
@@ -94,7 +123,7 @@ void *fn_80071044(u32 arg0, u32 size, u32 arg2) {
     rounded_size = (size + 0x1f) & ~0x1f;
     buffer = ((void *(*)(u32))lbl_801A6D0C)(rounded_size + 0x20);
     if (buffer == 0) {
-        fn_8007174C((u32)lbl_8015AB70, (u32)lbl_8015ABC0);
+        fn_8007174C((u32)"alloc: <%s> not enough memory.", (u32)"from ARAM");
     }
     data = (u8 *)buffer + 0x20;
     DCInvalidateRange(data, rounded_size);
@@ -118,7 +147,7 @@ u32 fn_80071100(u32 arg0, u32 arg1, u32 arg2) {
     if (arg1 == 0) {
         arg1 = ((fn_80071100_Fn0)lbl_801A6D0C)(32, arg1, arg2_local);
         if (arg1 == 0) {
-            fn_8007174C((u32)lbl_8015AB70, (u32)lbl_8015ABCC);
+            fn_8007174C((u32)"alloc: <%s> not enough memory.", (u32)"from MEMORY");
         }
         flag = 1;
     }
@@ -335,7 +364,7 @@ void *fn_80071484(u32 arg0) {
     temp_r31 = ((s32 (*)(s32))(lbl_801A6D1C))(temp_r28);
     temp_r30 = ((void *(*)(s32))(lbl_801A6D0C))(((temp_r31 + 0x1F) & 0xFFFFFFE0) + 0x20);
     if (temp_r30 == NULL) {
-        fn_8007174C((u32)lbl_8015ABD8, arg0);
+        fn_8007174C((u32)"alloc: tex:<%s> not enough memory.", arg0);
     }
     temp_r29 = (void *)(((u32)temp_r30 + 0x3F) & 0xFFFFFFE0);
     ((s32 (*)(s32, void *, s32, s32))(lbl_801A6D18))(temp_r28, temp_r29, temp_r31, 0);
@@ -360,8 +389,8 @@ void *fn_800715A0(u32 arg0, u32 arg1) {
     t0 = ((fn_800715A0_Fn0)lbl_801A6D0C)((v1 + 32), arg1);
     v2 = t0;
     if (t0 == 0) {
-        v2 = (u32)lbl_8015ABD8;
-        v3 = (u32)lbl_8015ABC0;
+        v2 = (u32)"alloc: tex:<%s> not enough memory.";
+        v3 = (u32)"from ARAM";
         fn_8007174C(v2, v3);
     }
     v4 = ((t0 + 63) & ~0x1F);
@@ -389,7 +418,7 @@ void *fn_80071678(s32 *arg0, void *arg1) {
     if (var_r31 == NULL) {
         var_r31 = (((void *(*)(s32))(lbl_801A6D0C))(0x20));
         if (var_r31 == NULL) {
-            fn_8007174C((u32)(lbl_8015ABD8), (u32)(lbl_8015ABCC));
+            fn_8007174C((u32)("alloc: tex:<%s> not enough memory."), (u32)("from MEMORY"));
         }
         var_r4 = 1;
     }
@@ -418,7 +447,7 @@ void fn_80071718(struct fn_80071718_Arg0 *arg0) {
 void fn_8007174C(u32 arg0, u32 arg1) {
     char buf[1024];
     sprintf(buf, arg0, arg1);
-    OSPanic(lbl_8015ABFC, 498, buf);
+    OSPanic("avload.c", 498, buf);
 }
 
 void fn_80071794(u32 lab_unused0) {
@@ -498,7 +527,7 @@ void fn_800718BC(Layer *layer, TexHeader *tex, TexFile *file) {
 
     image = file->unk_8 + tex->unk_4;
     if (tex->unk_0 & 0x100) {
-        OSReport(lbl_8015AC08);
+        OSReport("invalid texture!\n");
         layer->unk_8 = NULL;
         return;
     }
@@ -528,7 +557,7 @@ void fn_800718BC(Layer *layer, TexHeader *tex, TexFile *file) {
     lod = mip_count(tex->unk_8, tex->unk_A);
     if (lod == 0xFF) {
         if (wrap_t != 0 || wrap_s != 0) {
-            OSReport(lbl_8015AC1C, tex->unk_8, tex->unk_A);
+            OSReport("Warning: texture init : %dx%d texture not support repeat or mirror.\n", tex->unk_8, tex->unk_A);
         }
         wrap_s = 0;
         wrap_t = 0;
