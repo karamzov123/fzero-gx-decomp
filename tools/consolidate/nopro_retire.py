@@ -23,12 +23,36 @@ def gen(tf, syms):
 import declfix
 MVCF = {}
 TYPEDEF_RE = re.compile(r'typedef\s+(?:struct|union|enum)\b[^{;]*\{[^{}]*\}\s*\w+\s*;')
+INCLUDE_RE = re.compile(r'^[ \t]*#[ \t]*include\s+[<"]([^>"]+)[>"]', re.M)
+
+
+def header_typedef_sources(pro):
+    """Yield possible typedef sources, including project headers reached by the prologue.
+
+    This is candidate discovery, not preprocessing: the compiler and the object
+    comparison decide whether the declaration is active in this unit.
+    """
+    root = pathlib.Path('include').resolve()
+    seen = set()
+    queue = [(root, pro)]
+    while queue:
+        parent, text = queue.pop()
+        yield text
+        for name in INCLUDE_RE.findall(text):
+            for base in dict.fromkeys((parent, root)):
+                path = (base / name).resolve()
+                if not path.is_relative_to(root) or not path.is_file():
+                    continue
+                if path not in seen:
+                    seen.add(path)
+                    queue.append((path.parent, path.read_text(errors='replace')))
+                break
+
 
 def drop_identical_typedefs(body, pro):
-    """Drop a block's typedef that the prologue already defines with identical text: an anonymous
-    struct typedef defined twice is two distinct types, which renaming cannot reconcile."""
+    """Try dropping a block typedef repeated in the prologue or its project headers."""
     norm = lambda t: re.sub(r'\s+', ' ', re.sub(r'//[^\n]*|/\*.*?\*/', '', t, flags=re.S)).strip()
-    known = {norm(m.group(0)) for m in TYPEDEF_RE.finditer(pro)}
+    known = {norm(m.group(0)) for text in header_typedef_sources(pro) for m in TYPEDEF_RE.finditer(text)}
     return TYPEDEF_RE.sub(lambda m: '' if norm(m.group(0)) in known else m.group(0), body)
 
 def candidates(fn, body, pro, info):
