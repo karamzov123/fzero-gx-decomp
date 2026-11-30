@@ -897,3 +897,50 @@ boundaries (28 ranges; pool-mapped units 530 -> 506). Run it repeatedly: a cut u
 - `poolfix.py` requires an empty `.rodata` only when a binding points into it, and `rel_strip_check.py` ignores `.fzgxpool`.
 - `tools/consolidate/sync_symbols.py UNIT:SECTION...` makes `symbols.txt` describe the objects the TU really defines and
   renames `OWNER__fzgx_offset_HEX` objects to their address names. objdiff matched data 5,003,581 -> 5,065,849 bytes.
+
+## The AV display block is six files, 2026-11-30
+
+The draft map called 0x80071C04..0x80079654 one `avdisp.c`; the tree had it as six C units, five standalone `.s` units and 22 data
+imports, and every internal cut was at the wrong place. Retail data settles the boundaries:
+
+| File | `.text` | Evidence |
+| --- | --- | --- |
+| `avsupport.c` | 80071C04..80071D30 | `.bss` `DVDFileInfo` ends at 8019E24C; the next object starts at 8019E250 |
+| `gxutil.c` | 80071D30..80072778 | pool 801A7448..7464; `fn_800725DC`..`fn_800726C0` use its `.bss` |
+| `gxcache.c` | 80072778..800749B0 | pool 801A7468..7480 repeats 0.0f; the 0xCA0-byte cache at `lbl_801A6D38` |
+| `avmaterial.c` | 800749B0..800777D4 | pool 801A7480..74A4 repeats 0.0f and the unsigned conversion constant; `.bss` addressed off 8019F040 |
+| `avdisp.c` | 800777D4..800791A4 | pool 801A74A8 repeats 1.0f, 0.0f; its `.data` holds `"avdisp.c"` |
+| `avcopy.c` | 800791A4..80079654 | `.sbss` restarts 8-aligned at 801A6DB0 (801A6DAC is a gap, not a variable) |
+
+Only `avdisp.c` is a retail name. Compiler GC/2.5 (`fn_800736C0` and `fn_800744F8` rule out earlier versions) with `-inline on,noauto`
+(`-inline auto` inlines `fn_800747D0` into itself).
+
+Closed: 11 code units -> 6, each one whole file; 20 data-import units removed and 2 trimmed; pool maps of `avdisp_mtx`, `avdisp_mat` and
+`avdisp_state` replaced by one (`avmaterial.c`); the 15-object `.bss` primer cut to 6 and marked; optimizer devices gone from
+`fn_80073E8C`, `fn_80075908`, `fn_80076790` and `fn_80078360` (two). The state cache, materials, models and archives are typed in
+`include/dol/gx_state_cache.h` and `include/dol/av_material.h`; strings are literals, and the `lbl_8015AD38` address arithmetic is gone.
+The five paired-single/DMA routines are CodeWarrior `asm` functions in their files, bytes unchanged. `gxcache`, `avmaterial`, `avdisp`,
+`avcopy` and `avsupport` now build from source in all three regions (PAL polls `PPCMfwpar() & 1` around FIFO work and asserts on line 2424),
+`gxutil` in USA and Japan.
+
+Laws measured here:
+
+- A conditional assigned to an **enum** local keeps the branch and a register copy (`li r4,0; beq; li r4,6; mr r29,r4`); the same expression
+  in an `s32` becomes branchless. Two compared values that are both enums also order their temporaries differently
+  (`fn_80075908`): with `int` fields only `opt_common_subs off` matched.
+- A callback declared to return `s32` whose result is returned through a `u8` inline gives `clrlwi r0,r3,24 ... clrlwi. r0,r0,24`.
+- `a[(s32)(i - 1)]` with unsigned `i` keeps `addi r0,i,-1; slwi; stwx`; `a[i - 1]` folds to `stw -4(...)`.
+- A trailing word in a dtk `.sbss` symbol may be alignment between files. Defining it links in USA only because the symbol is
+  `force_active`; PAL strips it and every later address moves. That mismatch found the `avcopy.c` boundary.
+
+Open:
+
+- `avmaterial.c` still binds its literals to imports. Retail's pool starts 0.0f, 255.0f, 1.0f and `.bss` starts with `lbl_8019F040`, but no
+  surviving function uses them in that order, and `lbl_801A6D54`, `lbl_801A6D50`, `lbl_801A6D4C`, `lbl_801A6D48` are read and never set: the
+  linker removed setters. Their source is not recoverable from GX, so the order stays a marked primer rather than an invented function.
+- `fn_80074D88` and `fn_80075240` store three floats through an unfolded base. Several hundred C spellings, compilers 1.2.5n to 2.7 and the
+  optimizer pragmas do not give retail's float registers; an inline-assembly `stfs x,0(p); stfs y,4(p); stfs z,8(p)` helper gives
+  `fn_80074D88` and leaves only the image-base carrier in `fn_80075240` (relocation-masked comparison, not linked). An allocation match is not proof of original assembly
+  (`docs/ASM_POLICY.md`), so the existing devices stay; a second independent site of the same helper would be evidence.
+- The start of `avsupport.c`, the place of `fn_80077654`/`fn_80077714`, and the owner of `.sbss` 801A6D30 have no data evidence.
+  `gxutil.c` keeps its four older devices, and PAL keeps retail code there (it polls the pipe inside the fog and matrix routines).

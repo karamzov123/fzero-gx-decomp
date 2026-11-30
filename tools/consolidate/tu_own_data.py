@@ -43,6 +43,8 @@ def drop_definition(text, name):
     text, n = re.subn(rf'^extern [^;\n]*\b{name}\b[^;\n]*;\n', '', text, flags=re.M)
     pat = rf'#pragma explicit_zero_data on\n__declspec\(section "[^"]+"\)[^\n]*\b{name}\b.*?#pragma explicit_zero_data reset\n'
     text, m = re.subn(pat, '', text, count=1, flags=re.S)
+    if m != 1:              # an uninitialized (.bss) import
+        text, m = re.subn(rf'^__declspec\(section "[^"]+"\)[^\n=]*\b{name}\b[^\n=]*;\n', '', text, count=1, flags=re.M)
     if m != 1:
         raise SystemExit(f'cannot find the definition of {name}')
     return re.sub(r'\n{3,}', '\n\n', text)
@@ -66,7 +68,7 @@ def main():
         compiled_align = section_alignment(obj, sec)
     if lo % compiled_align:
         raise SystemExit(f'{sec}: 0x{lo:X} violates compiled alignment {compiled_align}')
-    if sec in ('.bss', '.sbss'):
+    if sec in ('.bss', '.sbss', '.sbss2'):
         if not got or got > hi - lo:
             raise SystemExit(f'{sec}: compiled size {got} does not fit 0x{lo:X}..0x{hi:X}')
     else:

@@ -1,10 +1,9 @@
+/* GX helpers: fog, projection, vertex descriptors and matrix upload. */
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/gx.h"
-
-typedef struct AvDispColor {
-    u8 r, g, b, a;
-} AvDispColor;
+#include "dol/av_vertex_format.h"
+#include "dol/gx_state_cache.h"
 
 typedef struct AvDispEntry8 {
     s8 v[6];
@@ -20,35 +19,18 @@ typedef struct AvDispState {
     f32 unk_14;
     f32 unk_18;
     f32 unk_1C;
-    AvDispColor unk_20;
+    GXStateColor unk_20;
     u32 unk_24;
     u32 colorReg;
     u32 unk_2C;
-    AvDispColor unk_30;
-    AvDispColor unk_34;
+    GXStateColor unk_30;
+    GXStateColor unk_34;
 } AvDispState;
 
 typedef struct AvDispGXData {
     u16 vNumNot;
     u16 bpSentNot;
 } AvDispGXData;
-
-typedef struct AvDispTexObject {
-    u32 flags;
-    u16 index;
-    u16 pad06;
-    u32 value;
-} AvDispTexObject;
-
-typedef struct AvDispTexEntry {
-    u32 pad00;
-    u32 data;
-} AvDispTexEntry;
-
-typedef struct AvDispFileInfo {
-    u8 pad_0[0x34];
-    u32 unk_34;
-} AvDispFileInfo;
 
 typedef struct AvDispProj {
     f32 unk_0;
@@ -62,22 +44,12 @@ typedef struct AvDispProj {
 
 AvDispState lbl_8019E250;
 AvDispEntry8 lbl_8019E288[16];
-u8 lbl_8019E308[0xD00];
+AvVertexAttrFormat lbl_8019E308[8][26];
 
 extern AvDispGXData *gx;
-extern u32 lbl_801A6410;
-extern u32 lbl_8019E210[];
-extern AvDispColor lbl_801A7920;
-extern AvDispColor lbl_801A7448;
 AvDispEntry8 *lbl_801A6D2C;
-extern const f32 lbl_801A744C;
-extern const f32 lbl_801A7450;
-extern const f32 lbl_801A7454;
-extern const f32 lbl_801A7458;
-extern const f32 lbl_801A745C;
-extern const f32 lbl_801A7460;
-extern f32 lbl_8019F008[];
-extern u32 lbl_8019F024[];
+f32 lbl_8019F008[7];
+f32 lbl_8019F024[7];
 u32 lbl_801A6D28;
 u32 lbl_8015AC68[21] __attribute__((aligned(8))) = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 12, 12, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8
@@ -86,15 +58,9 @@ u32 lbl_8015ACBC[21] __attribute__((aligned(4))) = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 6, 6, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
 };
 
-extern void fn_800718BC(AvDispTexObject *, void *, AvDispTexEntry *);
-extern u32 fn_80008E34(u32, u32);
-extern u32 fn_80008E5C(u32, u32);
-extern u32 DVDOpen(void);
-extern u32 DVDReadPrio(u32, u32, u32, u32, u32);
-extern u32 DVDClose(void);
 extern u32 fn_800793D4(void *, u32, u32);
-extern void fn_800725DC(AvDispColor);
-extern void fn_80072614(AvDispColor);
+void fn_800725DC(GXStateColor color);
+void fn_80072614(GXStateColor color);
 extern u32 fn_800377F8(u32, void *, f32, f32);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void GXSetProjectionv();
@@ -103,60 +69,18 @@ extern u32 fn_8003887C(void);
 extern u32 fn_80038944(void);
 extern void GXClearVtxDesc(u32 value);
 extern void GXSetVtxDesc(u32 index, u32 value);
+extern void GXSetVtxAttrFmt(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits);
 
 void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2);
 void fn_800720B0(s32 arg0);
 void fn_800721FC(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 
-void fn_80071C04(AvDispTexObject *obj, AvDispTexEntry *entry) {
-    if (obj->flags & 0x00200000) {
-        obj->value = 0;
-    } else if (entry == 0) {
-        obj->value = 0;
-    } else {
-        fn_800718BC(obj, (u8 *)entry->data + obj->index * 16, entry);
-    }
-}
-
-void fn_80071C64(u32 arg0) {
-    fn_80008E34(lbl_801A6410, arg0);
-}
-
-void fn_80071C8C(u32 arg0) {
-    fn_80008E5C(lbl_801A6410, arg0);
-}
-
-u32 fn_80071CB4(void) {
-    return (u32)&lbl_8019E210;
-}
-
-void fn_80071CC0(void) {
-    DVDOpen();
-}
-
-u32 fn_80071CE0(AvDispFileInfo *arg0) {
-    return arg0->unk_34;
-}
-
-void fn_80071CE8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    DVDReadPrio(arg0, arg1, arg2, arg3, 2);
-}
-
-void fn_80071D0C(void) {
-    DVDClose();
-}
-
-void fn_80071D2C(void) {
-}
-
 void fn_80071D30(void) {
-    AvDispColor c1;
-    AvDispColor c0;
+    GXStateColor c1 = {0, 0, 0, 0};
+    GXStateColor c0 = {255, 255, 255, 255};
     AvDispEntry8 *e;
     s32 i;
 
-    c1 = lbl_801A7920;
-    c0 = lbl_801A7448;
     lbl_8019E250.unk_2C = 0;
     lbl_8019E250.flags[0] = 0;
     lbl_8019E250.flags[1] = 0;
@@ -214,12 +138,12 @@ void fn_80071D30(void) {
         e[7].v[4] = -1;
         e[7].v[5] = -1;
     }
-    fn_800793D4(lbl_8019E308, 0xFF, 0xD00);
+    fn_800793D4(lbl_8019E308, 0xFF, sizeof(lbl_8019E308));
     lbl_8019E250.unk_20 = c1;
     lbl_8019E250.unk_30 = c1;
     lbl_8019E250.unk_34 = c1;
-    fn_800721FC(lbl_801A744C, lbl_801A7450, lbl_801A7454, lbl_801A7458);
-    fn_80071ED4(lbl_801A745C, lbl_801A745C, 4);
+    fn_800721FC(60.0f, (4.0f / 3.0f), 0.01f, 2000.0f);
+    fn_80071ED4(0.0f, 0.0f, 4);
     fn_800720B0(0);
     fn_800725DC(c0);
     fn_80072614(c0);
@@ -233,7 +157,7 @@ void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2) {
     f32 t;
     u32 x;
     u32 w;
-    /* WARNING: compiler-diff device, not original code: loc_8 holds the fog colour word at 8(r1) and the float-to-bits pun at 12(r1); an AvDispColor local plus a union gives 13 instructions of diff (r4/r5 swap in the unk_24 updates) */
+    /* WARNING: compiler-diff device, not original code: loc_8 holds the fog colour word at 8(r1) and the float-to-bits pun at 12(r1); an GXStateColor local plus a union gives 13 instructions of diff (r4/r5 swap in the unk_24 updates) */
     struct { u32 a[2]; } loc_8;
 
     v0 = lbl_8019E250.unk_4;
@@ -256,7 +180,7 @@ void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2) {
     loc_8.a[0] = b;
     fn_800377F8(arg2, &loc_8, arg0, arg1);
     if (arg0 == arg1) {
-        t = lbl_801A745C;
+        t = 0.0f;
     } else {
         t = arg0 / (arg1 - arg0);
     }
@@ -285,7 +209,7 @@ static inline void WriteBPReg(u32 value) {
     GXWGFifo.u32 = value;
 }
 
-void fn_80072014(AvDispColor color) {
+void fn_80072014(GXStateColor color) {
     u32 reg;
 
     if (lbl_8019E250.unk_20.r == color.r && lbl_8019E250.unk_20.g == color.g && lbl_8019E250.unk_20.b == color.b) {
@@ -374,7 +298,7 @@ void fn_800721FC(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     lbl_8019E250.unk_8 = arg3;
     C_MTXPerspective(m, arg0, arg1, arg2, arg3);
     v0 = m[0][0];
-    lbl_8019F008[0] = lbl_801A745C;
+    lbl_8019F008[0] = 0.0f;
     lbl_8019F008[1] = v0;
     lbl_8019F008[2] = m[0][2];
     lbl_8019F008[3] = m[1][1];
@@ -385,11 +309,11 @@ void fn_800721FC(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 }
 
 void fn_80072270(AvDispProj *arg0, u32 arg1, f32 arg2, f32 arg3) {
-    f32 zero = lbl_801A745C;
+    f32 zero = 0.0f;
     if (zero == arg0->unk_0) {
-        lbl_8019E250.unk_4 = PPC_FABS(arg0->unk_18 / (arg0->unk_14 - lbl_801A7460));
+        lbl_8019E250.unk_4 = PPC_FABS(arg0->unk_18 / (arg0->unk_14 - 1.0f));
     } else {
-        lbl_8019E250.unk_4 = PPC_FABS((lbl_801A7460 + arg0->unk_18) / arg0->unk_14);
+        lbl_8019E250.unk_4 = PPC_FABS((1.0f + arg0->unk_18) / arg0->unk_14);
     }
 
     lbl_8019E250.unk_8 = arg0->unk_18 / arg0->unk_14;
@@ -463,4 +387,150 @@ void fn_8007245C(u32 value) {
 }
 
 void fn_800724C8(void) {
+}
+
+asm void u_gxutil_upload_some_mtx(void *matrix, s32 id) {
+    nofralloc
+    mr r5, r4
+    add r4, r4, r4
+    add r4, r4, r5
+    li r7, 0x10
+    add r5, r4, r4
+    lis r6, 0xcc00
+    add r4, r5, r4
+    ori r6, r6, 0x8000
+    add r5, r5, r5
+    addis r5, r5, 0xb
+    stb r7, 0x0(r6)
+    stw r5, 0x0(r6)
+    psq_l f0, 0x0(r3), 0, 0
+    psq_l f1, 0x8(r3), 0, 0
+    psq_l f2, 0x10(r3), 0, 0
+    psq_l f3, 0x18(r3), 0, 0
+    psq_l f4, 0x20(r3), 0, 0
+    psq_l f5, 0x28(r3), 0, 0
+    psq_st f0, 0x0(r6), 0, 0
+    psq_st f1, 0x0(r6), 0, 0
+    psq_st f2, 0x0(r6), 0, 0
+    psq_st f3, 0x0(r6), 0, 0
+    psq_st f4, 0x0(r6), 0, 0
+    psq_st f5, 0x0(r6), 0, 0
+    addis r4, r4, 0x8
+    addi r4, r4, 0x400
+    stb r7, 0x0(r6)
+    stw r4, 0x0(r6)
+    psq_st f0, 0x0(r6), 0, 0
+    psq_st f1, 0x0(r6), 1, 0
+    psq_st f2, 0x0(r6), 0, 0
+    psq_st f3, 0x0(r6), 1, 0
+    psq_st f4, 0x0(r6), 0, 0
+    psq_st f5, 0x0(r6), 1, 0
+    blr
+}
+
+asm void fn_80072558(void) {
+    nofralloc
+    lis r4, 0xe000
+    xor r3, r3, r3
+    mr r5, r3
+    li r7, 0x10
+    lis r6, 0xcc00
+    ori r6, r6, 0x8000
+    add r5, r5, r5
+    addis r5, r5, 0xb
+    stb r7, 0x0(r6)
+    stw r5, 0x0(r6)
+    psq_l f0, 0x0(r4), 0, 0
+    psq_l f1, 0x8(r4), 0, 0
+    psq_l f2, 0x10(r4), 0, 0
+    psq_l f3, 0x18(r4), 0, 0
+    psq_l f4, 0x20(r4), 0, 0
+    psq_l f5, 0x28(r4), 0, 0
+    psq_st f0, 0x0(r6), 0, 0
+    psq_st f1, 0x0(r6), 0, 0
+    psq_st f2, 0x0(r6), 0, 0
+    psq_st f3, 0x0(r6), 0, 0
+    psq_st f4, 0x0(r6), 0, 0
+    psq_st f5, 0x0(r6), 0, 0
+    addis r3, r3, 0x8
+    addi r3, r3, 0x400
+    stb r7, 0x0(r6)
+    stw r3, 0x0(r6)
+    psq_st f0, 0x0(r6), 0, 0
+    psq_st f1, 0x0(r6), 1, 0
+    psq_st f2, 0x0(r6), 0, 0
+    psq_st f3, 0x0(r6), 1, 0
+    psq_st f4, 0x0(r6), 0, 0
+    psq_st f5, 0x0(r6), 1, 0
+    blr
+}
+
+/* WARNING: compiler-diff device, not original code: without opt_dead_assignments off fn_800725DC and fn_80072614 differ by 5 instructions (lis of the FIFO is hoisted above the early return in retail); GXWGFifo stores, fifo assigned first or at its declaration all give 5 */
+#pragma opt_dead_assignments off
+void fn_800725DC(GXStateColor color) {
+    u32 value;
+    u32 fifo;
+    AvDispState *p;
+
+    p = &lbl_8019E250;
+    value = *(u32 *)&color;
+    fifo = GX_FIFO_BASE;
+    if (*(u32 *)&p->unk_30 == value) {
+        return;
+    }
+    *(u32 *)&p->unk_30 = value;
+    *(volatile u8 *)fifo = 16; /* Hardware access must remain ordered. */
+    *(volatile u32 *)fifo = 0x100C; /* Hardware access must remain ordered. */
+    *(volatile u32 *)fifo = value; /* Hardware access must remain ordered. */
+}
+
+void fn_80072614(GXStateColor color) {
+    u32 value;
+    u32 fifo;
+    AvDispState *p;
+
+    p = &lbl_8019E250;
+    value = *(u32 *)&color;
+    fifo = GX_FIFO_BASE;
+    if (*(u32 *)&p->unk_34 == value) {
+        return;
+    }
+    *(u32 *)&p->unk_34 = value;
+    *(volatile u8 *)fifo = 16; /* Hardware access must remain ordered. */
+    *(volatile u32 *)fifo = 0x100A; /* Hardware access must remain ordered. */
+    *(volatile u32 *)fifo = value; /* Hardware access must remain ordered. */
+}
+#pragma opt_dead_assignments reset
+
+void fn_8007264C(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits) {
+    AvVertexAttrFormat *entry = lbl_8019E308[format];
+
+    if (entry->attr != attr || entry->componentCount != count || entry->componentType != type ||
+        entry->fractionalBits != fractionalBits) {
+        entry->attr = attr;
+        entry->componentCount = count;
+        entry->componentType = type;
+        entry->fractionalBits = fractionalBits;
+        GXSetVtxAttrFmt(format, attr, count, type, fractionalBits);
+    }
+}
+
+static inline void SetVertexFormat(u32 format, AvVertexAttrFormat *entry, s32 attr, s32 count, s32 type, u8 fractionalBits) {
+    if (entry->attr != attr || entry->componentCount != count || entry->componentType != type ||
+        entry->fractionalBits != fractionalBits) {
+        entry->attr = attr;
+        entry->componentCount = count;
+        entry->componentType = type;
+        entry->fractionalBits = fractionalBits;
+        GXSetVtxAttrFmt(format, attr, count, type, fractionalBits);
+    }
+}
+
+void fn_800726C0(u32 format, AvVertexAttrFormat *attrs) {
+    AvVertexAttrFormat *entry = lbl_8019E308[format];
+
+    while (attrs->attr < 26) {
+        SetVertexFormat(format, entry, attrs->attr, attrs->componentCount, attrs->componentType, attrs->fractionalBits);
+        attrs++;
+    }
 }

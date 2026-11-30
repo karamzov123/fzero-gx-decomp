@@ -3,7 +3,6 @@
 
 extern u8 lbl_8019E150[60];
 extern u8 lbl_8019E18C[132];
-extern u8 lbl_8019E210[64];
 extern u8 lbl_8019E250[184];
 extern u8 lbl_8019E308[3328];
 extern u8 lbl_8019F008[28];
@@ -14,52 +13,25 @@ extern u8 lbl_8019F14C[12];
 extern u8 lbl_8019F158[168];
 extern u8 lbl_8019F200[16416];
 
-
-
-
+/* Storage extent is known; element/field types are not recovered. */
 
 /* Storage extent is known; element/field types are not recovered. */
 
-
+/* Storage extent is known; element/field types are not recovered. */
 
 /* Storage extent is known; element/field types are not recovered. */
 
-
-
-
-
+/* Storage extent is known; element/field types are not recovered. */
 
 /* Storage extent is known; element/field types are not recovered. */
 
-
+/* Storage extent is known; element/field types are not recovered. */
 
 /* Storage extent is known; element/field types are not recovered. */
 
-
-
 /* Storage extent is known; element/field types are not recovered. */
 
-
-
 /* Storage extent is known; element/field types are not recovered. */
-
-
-
-/* Storage extent is known; element/field types are not recovered. */
-
-
-
-/* Storage extent is known; element/field types are not recovered. */
-
-
-
-/* Storage extent is known; element/field types are not recovered. */
-
-
-
-/* Storage extent is known; element/field types are not recovered. */
-
-__declspec(section ".data") u8 lbl_8019E210[64] __attribute__((aligned(8)));
 
 __declspec(section ".data") u8 lbl_8019E18C[132] __attribute__((aligned(4)));
 
