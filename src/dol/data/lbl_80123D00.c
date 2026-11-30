@@ -3,13 +3,6 @@
 
 extern char lbl_80123D00[272];
 extern char lbl_80123E10[24];
-extern char lbl_80123E28[200];
-extern char lbl_80123EF0[55];
-extern char lbl_80123F28[52];
-extern char lbl_80123F5C[47];
-extern char lbl_80123F90[69];
-
-
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_80123D00[272] __attribute__((aligned(32))) = "<< Dolphin SDK - EXI\trelease build: Mar 11 2003 11:19:00 (0x2301) >>\000\000\000\000Memory Card"
@@ -19,40 +12,6 @@ __declspec(section ".data") char lbl_80123D00[272] __attribute__((aligned(32))) 
     "\000";
 #pragma explicit_zero_data reset
 
-
-
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_80123E10[24] __attribute__((aligned(16))) = "DBExceptionDestination\n";
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_80123E28[200] __attribute__((aligned(8))) = "DVDConvertEntrynumToPath(possibly DVDOpen or DVDChangeDir or DVDOpenDir): specified directory or"
-    " file (%s) doesn't match standard 8.3 format. This is a temporary restriction and will be remove"
-    "d soon\n";
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_80123EF0[55] __attribute__((aligned(16))) = "Warning: DVDOpen(): file '%s' was not found under %s.\n";
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_80123F28[52] __attribute__((aligned(8))) = "DVDReadAsync(): specified area is out of the file  ";
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_80123F5C[47] __attribute__((aligned(4))) = "DVDRead(): specified area is out of the file  ";
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_80123F90[69] __attribute__((aligned(16))) = "<< Dolphin SDK - DVD\trelease build: Oct 29 2002 09:56:49 (0x2301) >>";
 #pragma explicit_zero_data reset

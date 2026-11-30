@@ -69,6 +69,7 @@ static DVDCommandBlock DummyCommandBlock;
 
 typedef void (*stateFunc)(DVDCommandBlock *block);
 extern const char *__DVDVersion;
+char lbl_80123F90[] = "<< Dolphin SDK - DVD\trelease build: Oct 29 2002 09:56:49 (0x2301) >>";
 extern u32 lbl_801A648C[1];
 stateFunc lbl_801A6904;
 volatile BOOL DVDInitialized; /* fzgx-allow: S2 SDK asynchronous state */

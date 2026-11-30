@@ -10131,12 +10131,7 @@
     "source": "dol/data/lbl_80123D00.c",
     "symbols": [
       "lbl_80123D00",
-      "lbl_80123E10",
-      "lbl_80123E28",
-      "lbl_80123EF0",
-      "lbl_80123F28",
-      "lbl_80123F5C",
-      "lbl_80123F90"
+      "lbl_80123E10"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -12827,12 +12822,7 @@
     "status": "matching",
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true,
-    "pool": {
-      "@114": "lbl_80123E28",
-      "@135": "lbl_80123EF0",
-      "@234": "lbl_80123F5C"
-    }
+    "collapsed": true
   },
   {
     "module": "main",
