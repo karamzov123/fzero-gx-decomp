@@ -34,29 +34,29 @@ The full scope, requirements and measured baseline are in
 
 ## Current Status
 
-Measured on **2026-11-27**, USA **GFZE01**:
+Measured on **2026-11-30** at `6ee7a4ced`, USA **GFZE01**:
 
 | Measure | Value |
 |---|---|
 | Target executables | **16 / 16** link and match the retail SHA-1 byte for byte (`16 files OK`) |
-| Function match (objdiff) | **7,351 / 7,351** functions, 100% of code and data bytes |
-| Authored C credit (`fzgx honest`) | **7,160** functions, **98.82%** of code bytes; the rest is evidenced or reviewed assembly |
+| Function match (objdiff) | **7,351 / 7,351** functions and 100% of code bytes; 5,065,905 of 5,068,409 data bytes (99.95%) at object level |
+| C source form | **7,157** functions, **98.80%** of code bytes; the other 194 are 175 CodeWarrior `asm` functions, 14 standalone and 5 mixed, reviewed in `config/original_assembly.json` and the audit. This is not a device-free count |
 | Lint | 0 findings (`fzgx lint`) |
-| Other regions | PAL `GFZP01` and NTSC-J `GFZJ01` build byte-for-byte from a fresh checkout; 585 code units are still USA-only |
+| Other regions | PAL `GFZP01` and NTSC-J `GFZJ01` build byte-for-byte from a fresh checkout; 547 code units are still USA-only |
 
 The binary is finished; the source is not yet recompilation-ready. Progress against the
 [recompilation scope](docs/RECOMPILATION_SCOPE.md), both columns measured by
 [`tools/scope_metrics.py`](tools/scope_metrics.py) (`--rev 2d61b75e9` for the baseline), so they
 use the same definitions:
 
-| Requirement | 2026-11-20 | 2026-11-27 |
+| Requirement | 2026-11-20 | 2026-11-30 |
 |---|---|---|
-| TU map | RELs: 14 `tus.json` covering 4,074 functions; DOL: none | Every executable mapped: all RELs (4,905 functions; `movie_module` from the CRI Sofdec link order, `sample` provisional) and the DOL (2,230 functions in 259 TUs, plus a `.init` map); some boundaries and names are inferred and say so |
-| R1: one unit per TU | 3,214 code units; 13 of 69 REL TU files build as one unit; 1,095 `noprologue` blocks | 1,407 code units; 87 of 145 REL TU files and 255 of 259 DOL TUs build as one unit; 603 `noprologue` blocks |
-| R2/R3: data ownership, build independence | 4,565 data units; 1,214 pool-remapped units; `.fzgxpool` primers in 142 files; 8,684 scaffolding names | 3,444 data units; 592 pool-remapped units; primers in 98 files; 4,735 scaffolding names |
-| R4: platform boundary (REL source) | 338 hardware-address literals; 675 MWCC intrinsic calls | 250 literals; 634 intrinsic calls |
-| R5: portable game C (REL source) | 404 address-to-integer casts; 274 pointer views of `unk_` fields | 318 casts; 223 views |
-| R6: compiler-diff devices | 92 marked; 816 optimizer-pragma setters | 519 marked; 621 setters. The marked count rose because existing steering was labelled as devices, not added |
+| TU map | RELs: 14 `tus.json` covering 4,074 functions; DOL: none | Every executable mapped: all RELs (4,905 functions; `movie_module` from the CRI Sofdec link order, `sample` provisional) and the DOL (2,230 functions in 268 TUs, plus a `.init` map); some boundaries and names are inferred and say so |
+| R1: one unit per TU | 3,214 code units; 13 of 69 REL TU files build as one unit; 1,095 `noprologue` blocks | 1,139 code units; 95 of 158 REL TU files and 267 of 268 DOL TUs build as one unit; 780 `noprologue` blocks (86 in regional files; the earlier figure of 603 measures 714 at its own revision) |
+| R2/R3: data ownership, build independence | 4,565 data units; 1,214 pool-remapped units; `.fzgxpool` primers in 142 files; 8,684 scaffolding names | 605 data units; 494 pool-remapped units; primers in 86 files; 4,664 scaffolding names |
+| R4: platform boundary (REL source) | 338 hardware-address literals; 675 MWCC intrinsic calls | 12 literals; 4 intrinsic calls |
+| R5: portable game C (REL source) | 404 address-to-integer casts; 274 pointer views of `unk_` fields | 49 casts; 60 views |
+| R6: compiler-diff devices | 92 marked; 816 optimizer-pragma setters | 528 marked; 595 setters. The marked count rose because existing steering was labelled as devices, not added |
 | R7: naming | 6,395 `fn_` functions | 6,314 |
 
 These are separate gates: a green hash or object report does not prove the source is natural,
@@ -65,14 +65,14 @@ device-free or portable. See the [assembly and device policy](docs/ASM_POLICY.md
 
 ### Next Steps
 
-1. **TU collapse of the remaining REL files** (R1, R3): 60 REL TU files still build as several
-   units, most of them in `main_rel` (596 units), `movie_module` (272), `customize` and
-   `interview`. The pipeline is `tools/consolidate/rel_unit_split.py` -> `fzgx tutruth` ->
+1. **TU collapse of the remaining REL files** (R1, R3): 63 REL TU files still build as several
+   units, most of them in `main_rel` (456 units), `movie_module` (161), `customize` (117) and
+   `interview` (51). The pipeline is `tools/consolidate/rel_unit_split.py` -> `fzgx tutruth` ->
    `tools/consolidate/relmerge.py` (see [TU_COLLAPSE.md](docs/TU_COLLAPSE.md)). Reconciliation
    now checks each matching region and keeps named prologue data with the split that owns it.
-2. **Data ownership** (R2): 3,444 import units remain, mostly small string and table slices.
-   `tools/consolidate/rel_own_data.py` can move verified adjacent imports into one-unit REL TUs;
-   the first transfers are in `sample/_prolog.c` and `main_rel/burner.c`.
+2. **Data ownership** (R2): 605 import units remain. Import units are now large merged ranges, so
+   the count alone understates the data left. Evidence that moves a range to its file: a literal
+   pool that repeats a value, a section that restarts 8-byte aligned, a literal shared by two units.
 3. **Platform boundary and portable C** (R4, R5): route hardware and intrinsics through SDK
    interfaces; replace pointer/integer punning with typed pointers.
 4. Device removal, natural C and naming continue alongside (R6, R7).
@@ -89,7 +89,18 @@ used only as evidence for TU boundaries and names: its main.dol names 88 source 
 pair 123 function names with their source files. None of its bytes or code are committed or
 copied; derived names and boundaries carry provenance.
 
-### Recent Work (2026-11-21 to 2026-11-27)
+### Recent Work (2026-11-28 to 2026-11-30)
+
+- **DOL TU boundaries:** `mathutil`, the AV display block, game entry, frame loop, `avsystem.c`, `avload.c`,
+  `avfile.c` and `arq.c` were recut from retail data evidence (259 -> 268 mapped TUs; several file
+  names are placeholders). 267 of 268 build as one unit (`THPDec.c` is the exception).
+- **Data ownership:** data units 3,444 -> 605 through string merging, private-pool adoption and TUs
+  defining their own strings, literals and BSS; matched data is 99.95%.
+- **Portability:** hardware literals, intrinsics and address casts in REL source fell sharply (lexical counts, table above).
+- **Regions:** PAL and Japan now build more of the AV code from source (for example 122 and 143 of
+  the 143 functions in the display block).
+
+### Earlier Work (2026-11-21 to 2026-11-27)
 
 - **DOL:** TU map complete (259 TUs); 255 TUs build as one unit, including mixed C/assembly TUs
   written as CodeWarrior `asm` functions (assembly units 182 -> 19). MSL, MetroTRK, AV and startup
