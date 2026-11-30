@@ -10329,8 +10329,7 @@
     "source": "dol/data/lbl_80132788.c",
     "symbols": [
       "lbl_80132788",
-      "lbl_801327AC",
-      "lbl_801327F8"
+      "lbl_801327AC"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],

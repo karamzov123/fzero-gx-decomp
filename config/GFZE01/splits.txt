@@ -302,6 +302,7 @@ dol/adx/adx_tsvr.c:
 
 dol/lg/lg.c:
 	.text       start:0x8006AA20 end:0x8006CCC8 align:4
+	.data       start:0x801327F8 end:0x80132820 align:8
 	.bss        start:0x80199670 end:0x8019E140 align:4
 	.sbss       start:0x801A6C88 end:0x801A6CA0 align:4
 
@@ -1267,7 +1268,7 @@ dol/data/lbl_8012B5F8.c:
 	.data       start:0x8012B5F8 end:0x8012B654 align:8
 
 dol/data/lbl_80132788.c:
-	.data       start:0x80132788 end:0x80132820 align:8
+	.data       start:0x80132788 end:0x801327F8 align:8
 
 dol/fn_80078944.c:
 	.text       start:0x80078944 end:0x800789D8 align:4

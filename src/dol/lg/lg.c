@@ -231,7 +231,10 @@ extern volatile const f32 lbl_801A7394; // fzgx-allow: S2 retail reloads the sca
 u8 lbl_8019DF90[132];
 s16 lbl_8019E014[64];
 s16 lbl_8019E094[64];
-extern f32 lbl_801327F8[];
+f32 lbl_801327F8[10] __attribute__((aligned(8))) = {
+    0.0995469242f, 0.0998378024f, 0.100064509f, 0.100226693f, 0.100324109f,
+    0.100324109f, 0.100226693f, 0.100064509f, 0.0998378024f, 0.0995469242f,
+};
 s32 lbl_8019E114[11];
 
 extern void fn_800137C4(s32, void *);
