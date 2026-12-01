@@ -1,210 +1,146 @@
-#include "types.h"
+#include "sofdec/sfd_handle.h"
 
-typedef struct MovieEntry {
-    u32 unk00;
-    void *unk04;
-    void *unk08;
-    u32 unk0c;
-} MovieEntry;
+/* sfd_uo.c (CRI SFD): the transport of user output. The library is compiled with deferred
+ * inlining, so this file is in the opposite order of the retail code. */
 
-typedef struct MovieModule_u1 {
-    u8 unk0000[0x1cc8];
-    MovieEntry *entries;
-    u8 unk1ccc[4];
-    int count;
-} MovieModule_u1;
+extern void fn_12_2269C(SfdHandle *handle, int buffer, int channel, SfdBufferChannel *config); /* SFBUF_SetUoch */
 
-struct Sig_fn_12_2269C_fn_12_2269C_Copy16 { u32 a[4]; };
+int fn_12_2FA88(SfdHandle *handle);
+int fn_12_2FA80(SfdHandle *handle);
+int fn_12_2F9E8(SfdHandle *handle);
+int fn_12_2F970(SfdHandle *handle);
+int fn_12_2F968(SfdHandle *handle);
+int fn_12_2F960(SfdHandle *handle);
+int fn_12_2F958(SfdHandle *handle);
+int fn_12_2F950(SfdHandle *handle);
+int fn_12_2F948(SfdHandle *handle, int state);
+int fn_12_2F920(SfdHandle *handle, void *transfer);
+int fn_12_2F8F8(SfdHandle *handle, int parameter, int value);
+int fn_12_2F8D0(SfdHandle *handle, void *transfer);
+int fn_12_2F8A8(SfdHandle *handle, int parameter, int value);
+int fn_12_2F8A0(SfdHandle *handle, int parameter, int value);
 
-typedef struct MovieModule {
-    u8 pad_0000[0x1cd0];
-    int movie_state;
-} MovieModule;
-extern void fn_12_24A88(void *, int);
-extern void fn_12_2269C(MovieModule_u1 *, int, int, void *);
-extern int fn_12_2F1D0(MovieModule *, int);
-extern int fn_12_21D30(MovieModule *, int);
-extern void fn_12_2F1E0(MovieModule *, int, int);
-extern int fn_12_2F1F0(MovieModule *, int);
-extern int fn_12_21D50(MovieModule_u1 *module, int index);
-extern void fn_12_2F200(MovieModule *, int, int);
-extern s32 fn_12_24990(u32 arg0);
+const SfdTransportInterface lbl_12_rodata_E90 = { /* SFD_tr_uo */
+    fn_12_2FA88, fn_12_2FA80, fn_12_2F9E8, fn_12_2F970, fn_12_2F968,
+    fn_12_2F960, fn_12_2F958, fn_12_2F950, fn_12_2F948, fn_12_2F920,
+    fn_12_2F8F8, fn_12_2F8D0, fn_12_2F8A8, fn_12_2F8A0
+};
 
-/* fzgx:begin fn_12_2F8A0 */
-/* --- rel/movie_module/fn_12_2F8A0.c --- */
-// fn_12_2F8A0: returns a constant.
-int fn_12_2F8A0(void) {
-    return 0;
-}
-/* fzgx:end fn_12_2F8A0 */
+/* SFD_SetUsrSj */
+int fn_12_2FA90(SfdHandle *handle, int channel, SJ *stream_joint, SfdBufferHandleFn callback) {
+    SfdUserOutput *output;
+    int buffer;
 
-/* fzgx:begin fn_12_2F8A8 */
-/* --- rel/movie_module/fn_12_2F8A8.c --- */
-
-void fn_12_2F8A8(void *arg0) {
-    fn_12_24A88(arg0, 0xFF000601);
-}
-/* fzgx:end fn_12_2F8A8 */
-
-/* fzgx:begin fn_12_2F8D0 */
-/* --- rel/movie_module/fn_12_2F8D0.c --- */
-void fn_12_2F8D0(void *arg0) {
-    fn_12_24A88(arg0, 0xFF000601);
-}
-/* fzgx:end fn_12_2F8D0 */
-
-/* fzgx:begin fn_12_2F8F8 */
-/* --- rel/movie_module/fn_12_2F8F8.c --- */
-
-void fn_12_2F8F8(void *arg) {
-    fn_12_24A88(arg, 0xff000601);
-}
-/* fzgx:end fn_12_2F8F8 */
-
-/* fzgx:begin fn_12_2F920 */
-/* --- rel/movie_module/fn_12_2F920.c --- */
-/* --- rel/movie_module/fn_12_2F920.c --- */
-
-void fn_12_2F920(void *arg0) {
-    fn_12_24A88(arg0, 0xff000601u);
-}
-/* fzgx:end fn_12_2F920 */
-
-/* fzgx:begin fn_12_2F948 */
-/* --- rel/movie_module/fn_12_2F948.c --- */
-// fn_12_2F948: returns a constant.
-int fn_12_2F948(void) {
-    return 0;
-}
-/* fzgx:end fn_12_2F948 */
-
-/* fzgx:begin fn_12_2F950 */
-/* --- rel/movie_module/fn_12_2F950.c --- */
-// fn_12_2F950: returns a constant.
-int fn_12_2F950(void) {
-    return 0;
-}
-/* fzgx:end fn_12_2F950 */
-
-/* fzgx:begin fn_12_2F958 */
-/* --- rel/movie_module/fn_12_2F958.c --- */
-// fn_12_2F958: returns a constant.
-int fn_12_2F958(void) {
-    return 0;
-}
-/* fzgx:end fn_12_2F958 */
-
-/* fzgx:begin fn_12_2F960 */
-/* --- rel/movie_module/fn_12_2F960.c --- */
-// fn_12_2F960: returns a constant.
-int fn_12_2F960(void) {
-    return 0;
-}
-/* fzgx:end fn_12_2F960 */
-
-/* fzgx:begin fn_12_2F968 */
-/* --- rel/movie_module/fn_12_2F968.c --- */
-// fn_12_2F968: returns a constant.
-int fn_12_2F968(void) {
-    return 0;
-}
-/* fzgx:end fn_12_2F968 */
-
-/* fzgx:begin fn_12_2F970 */
-struct MovieSlot { u32 pre; struct Sig_fn_12_2269C_fn_12_2269C_Copy16 copy; };
-struct MovieState { u8 pad[0x1cc8]; struct MovieSlot *slots; u8 pad2[4]; s32 value; };
-typedef struct Fn122F970Loop { u32 zero; int index; } Fn122F970Loop;
-#pragma opt_loop_invariants off
-int fn_12_2F970(struct MovieState *arg0) {
-    Fn122F970Loop s;
-    struct MovieSlot *p;
-    u32 *fzgx_live;
-    u32 v;
-    p = (struct MovieSlot *)((u8 *)arg0 + 0x28d4);
-    arg0->slots = p;
-    v = arg0->value;
-    s.zero = 0;
-    p->pre = s.zero;
-    s.index = s.zero;
-    do {
-        fzgx_live = p->copy.a;
-        fzgx_live[0] = s.zero;
-        fzgx_live = p->copy.a;
-        fzgx_live[1] = s.zero;
-        fzgx_live = p->copy.a;
-        fzgx_live[2] = s.zero;
-        fzgx_live = p->copy.a;
-        fzgx_live[3] = s.zero;
-        fn_12_2269C( (MovieModule_u1 *)((u8 *)arg0), v, s.index, (void *)(struct Sig_fn_12_2269C_fn_12_2269C_Copy16 *)(&p->copy));
-        s.index++;
-        p = (struct MovieSlot *)((u8 *)p + 0x10);
-    } while (s.index < 3);
-    return 0;
-}
-#pragma opt_loop_invariants reset
-/* fzgx:end fn_12_2F970 */
-
-/* fzgx:begin fn_12_2F9E8 */
-/* --- rel/movie_module/fn_12_2F9E8.c --- */
-/* --- rel/movie_module/fn_12_2F9E8.c --- */
-
-
-int fn_12_2F9E8(MovieModule *module) {
-    if (fn_12_2F1D0(module, 8) != 1 &&
-        fn_12_21D30(module, module->movie_state) == 1) {
-        fn_12_2F1E0(module, 8, 1);
+    if (fn_12_24990(handle) != 0) {
+        return fn_12_24A88(0, 0xFF000191);
     }
-
-    if (fn_12_2F1F0(module, 8) != 1 &&
-        fn_12_21D50( (MovieModule_u1 *)(MovieModule *)(module), module->movie_state) == 1) {
-        fn_12_2F200(module, 8, 1);
+    buffer = handle->transports[8].parameter_10;
+    output = handle->transports[8].context;
+    if (buffer == 8) {
+        return fn_12_24A88(handle, 0xFF000602);
     }
-
+    output->channels[channel].stream_joint = stream_joint;
+    output->channels[channel].handle_callback = callback;
+    output->channels[channel].object_callback = 0;
+    output->channels[channel].object = 0;
+    fn_12_2269C(handle, buffer, channel, &output->channels[channel]);
     return 0;
 }
-/* fzgx:end fn_12_2F9E8 */
 
-/* fzgx:begin fn_12_2FA80 */
-/* --- rel/movie_module/fn_12_2FA80.c --- */
-// fn_12_2FA80: returns a constant.
-int fn_12_2FA80(void) {
+static void sfuo_InitCh(SfdHandle *handle, SfdUserOutput *output, int buffer);
+
+/* SFUO_Init */
+int fn_12_2FA88(SfdHandle *handle) {
     return 0;
 }
-/* fzgx:end fn_12_2FA80 */
 
-/* fzgx:begin fn_12_2FA88 */
-/* --- rel/movie_module/fn_12_2FA88.c --- */
-// fn_12_2FA88: returns a constant.
-int fn_12_2FA88(void) {
+/* SFUO_Finish */
+int fn_12_2FA80(SfdHandle *handle) {
     return 0;
 }
-/* fzgx:end fn_12_2FA88 */
 
-/* fzgx:begin fn_12_2FA90 */
-/* --- rel/movie_module/fn_12_2FA90.c --- */
-/* --- rel/movie_module/fn_12_2FA90.c --- */
+/* SFUO_ExecServer */
+int fn_12_2F9E8(SfdHandle *handle) {
+    if (fn_12_2F1D0(handle, 8) != 1 && fn_12_21D30(handle, handle->transports[8].parameter_10) == 1) {
+        fn_12_2F1E0(handle, 8, 1);
+    }
+    if (fn_12_2F1F0(handle, 8) != 1 && fn_12_21D50(handle, handle->transports[8].parameter_10) == 1) {
+        fn_12_2F200(handle, 8, 1);
+    }
+    return 0;
+}
 
+/* SFUO_Create */
+int fn_12_2F970(SfdHandle *handle) {
+    int buffer;
 
+    handle->transports[8].context = &handle->user_output;
+    buffer = handle->transports[8].parameter_10;
+    handle->user_output.state = 0;
+    sfuo_InitCh(handle, &handle->user_output, buffer);
+    return 0;
+}
 
-int fn_12_2FA90(MovieModule_u1 *module, int index, void *arg1, void *arg2) {
-    int count;
-    MovieEntry *entries;
+static void sfuo_InitCh(SfdHandle *handle, SfdUserOutput *output, int buffer) {
+    int i;
 
-    if (fn_12_24990( (u32)(MovieModule_u1 *)(module)) != 0) {
-        fn_12_24A88(0, 0xff000191);
-    } else {
-        count = module->count;
-        entries = module->entries;
-        if (count == 8) {
-            fn_12_24A88(module, 0xff000602);
-        } else {
-            entries[index].unk04 = arg1;
-            entries[index].unk08 = arg2;
-            entries[index].unk0c = 0;
-            entries[index + 1].unk00 = 0;
-            fn_12_2269C(module, count, index, &entries[index].unk04);
-            return 0;
-        }
+    for (i = 0; i < 3; i++) {
+        SfdBufferChannel *channel = &output->channels[i];
+
+        channel->stream_joint = 0;
+        channel->handle_callback = 0;
+        channel->object_callback = 0;
+        channel->object = 0;
+        fn_12_2269C(handle, buffer, i, channel);
     }
 }
-/* fzgx:end fn_12_2FA90 */
+
+/* SFUO_Destroy */
+int fn_12_2F968(SfdHandle *handle) {
+    return 0;
+}
+
+/* SFUO_Standby */
+int fn_12_2F960(SfdHandle *handle) {
+    return 0;
+}
+
+/* SFUO_Start */
+int fn_12_2F958(SfdHandle *handle) {
+    return 0;
+}
+
+/* SFUO_Stop */
+int fn_12_2F950(SfdHandle *handle) {
+    return 0;
+}
+
+/* SFUO_Pause */
+int fn_12_2F948(SfdHandle *handle, int state) {
+    return 0;
+}
+
+/* SFUO_GetWrite */
+int fn_12_2F920(SfdHandle *handle, void *transfer) {
+    return fn_12_24A88(handle, 0xFF000601);
+}
+
+/* SFUO_AddWrite */
+int fn_12_2F8F8(SfdHandle *handle, int parameter, int value) {
+    return fn_12_24A88(handle, 0xFF000601);
+}
+
+/* SFUO_GetRead */
+int fn_12_2F8D0(SfdHandle *handle, void *transfer) {
+    return fn_12_24A88(handle, 0xFF000601);
+}
+
+/* SFUO_AddRead */
+int fn_12_2F8A8(SfdHandle *handle, int parameter, int value) {
+    return fn_12_24A88(handle, 0xFF000601);
+}
+
+/* SFUO_Seek */
+int fn_12_2F8A0(SfdHandle *handle, int parameter, int value) {
+    return 0;
+}

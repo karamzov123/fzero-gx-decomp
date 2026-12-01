@@ -1073,7 +1073,7 @@
    "file": "sfd_pl2.c",
    "text": [
     175272,
-    176440
+    176520
    ],
    "functions": [
     "fn_12_2ACA8",
@@ -1081,23 +1081,26 @@
     "fn_12_2AD78",
     "fn_12_2AD88",
     "fn_12_2ADDC",
-    "fn_12_2AF5C"
+    "fn_12_2AF5C",
+    "fn_12_2B138"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/sfd/sfd_pl2.c",
    "how": {
     "donor-size": 3,
     "donor-order": 1,
     "name": 2
-   }
+   },
+   "notes": [
+    "fn_12_2B138: SFD_GetPaStat, error code 0x141 (SFD_Pause is 0x142, SFD_Standby 0x143)"
+   ]
   },
   {
    "file": "sfd_ply.c",
    "text": [
-    176440,
-    183692
+    176520,
+    183760
    ],
    "functions": [
-    "fn_12_2B138",
     "fn_12_2B188",
     "fn_12_2B1E8",
     "fn_12_2B25C",
@@ -1117,28 +1120,27 @@
     "fn_12_2CC24",
     "SFD_IsSvrWait",
     "fn_12_2CD44",
-    "fn_12_2CD6C"
+    "fn_12_2CD6C",
+    "fn_12_2CD8C"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/sfd/sfd_ply.c",
    "how": {
-    "inferred": 1,
     "donor-size": 10,
     "donor-order": 4,
     "interior": 1,
     "name": 5
    },
    "notes": [
-    "fn_12_2B138: inferred: GX sfd_ply getter before SFD_SetSupplySj"
+    "fn_12_2CD8C: SFPLY_Init, the only reader of the last word of the sfd_ply.c condition table"
    ]
   },
   {
    "file": "sfd_pts.c",
    "text": [
-    183692,
+    183760,
     184328
    ],
    "functions": [
-    "fn_12_2CD8C",
     "fn_12_2CDD0",
     "fn_12_2CF20",
     "fn_12_2CFEC"
@@ -1153,32 +1155,28 @@
    "file": "sfd_see.c",
    "text": [
     184328,
-    185600
+    185456
    ],
    "functions": [
     "fn_12_2D008",
     "fn_12_2D288",
     "fn_12_2D420",
-    "fn_12_2D450",
-    "fn_12_2D470"
+    "fn_12_2D450"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/sfdcore/sfd/sfd_see.c",
    "how": {
     "name": 2,
-    "donor-size": 2,
-    "inferred": 1
-   },
-   "notes": [
-    "fn_12_2D470: inferred: called from mwsfdfrm; sfd_set starts with the donor first function"
-   ]
+    "donor-size": 2
+   }
   },
   {
    "file": "sfd_set.c",
    "text": [
-    185600,
+    185456,
     187060
    ],
    "functions": [
+    "fn_12_2D470",
     "fn_12_2D500",
     "fn_12_2D58C",
     "fn_12_2D664",
@@ -1193,7 +1191,10 @@
     "donor-size": 4,
     "interior": 2,
     "name": 2
-   }
+   },
+   "notes": [
+    "fn_12_2D470: error code 0x11C of the sfd_set.c group (0x117 and 0x119 follow it); sfd_see.c uses 0x15x"
+   ]
   },
   {
    "file": "sfd_tim.c",

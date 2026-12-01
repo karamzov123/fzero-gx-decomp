@@ -33255,38 +33255,6 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/sfd_tim/SFTIM_GetTimeOneFrmVideo.c",
-    "symbols": [
-      "fn_12_2DEF0",
-      "fn_12_2DF28",
-      "SFTIM_GetTimeOneFrmVideo",
-      "fn_12_2DFF0",
-      "fn_12_2E0B0",
-      "fn_12_2E128",
-      "fn_12_2E1A0",
-      "fn_12_2E218",
-      "fn_12_2E284",
-      "fn_12_2E2DC",
-      "fn_12_2E334",
-      "fn_12_2E374",
-      "fn_12_2E41C",
-      "fn_12_2E42C",
-      "fn_12_2E44C",
-      "fn_12_2E490",
-      "fn_12_2E5E4",
-      "fn_12_2E63C",
-      "fn_12_2E6AC"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "tu": "rel/movie_module/sfd_tim.c"
-  },
-  {
-    "module": "movie_module",
     "source": "rel/movie_module/_prolog.c",
     "symbols": [
       "_prolog",
@@ -33296,30 +33264,6 @@
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
     "collapsed": true
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/data/lbl_12_bss_1B730.c",
-    "symbols": [
-      "lbl_12_bss_1B730",
-      "lbl_12_bss_1B734"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/data/lbl_12_bss_1B738.c",
-    "symbols": [
-      "lbl_12_bss_1B738",
-      "lbl_12_bss_1B73C"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
   },
   {
     "module": "movie_module",
@@ -33846,8 +33790,17 @@
       "lbl_12_rodata_A68",
       "lbl_12_rodata_A6C",
       "lbl_12_rodata_A70",
-      "lbl_12_rodata_A78",
-      "lbl_12_rodata_A80",
+      "lbl_12_rodata_A78"
+    ],
+    "status": "matching",
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "movie_module",
+    "source": "rel/movie_module/data/lbl_12_rodata_AB8.c",
+    "symbols": [
       "lbl_12_rodata_AB8",
       "lbl_12_rodata_ADC",
       "lbl_12_rodata_AEC"
@@ -33859,23 +33812,24 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/data/lbl_12_rodata_B58.c",
+    "source": "rel/movie_module/data/lbl_12_rodata_B90.c",
     "symbols": [
-      "lbl_12_rodata_B58",
       "lbl_12_rodata_B90",
       "lbl_12_rodata_BC8",
       "lbl_12_rodata_BD8",
       "lbl_12_rodata_C10",
       "lbl_12_rodata_C34",
-      "lbl_12_rodata_C54",
-      "lbl_12_rodata_C78",
-      "lbl_12_rodata_E10",
-      "lbl_12_rodata_E34",
-      "lbl_12_rodata_E80",
-      "lbl_12_rodata_E88",
-      "lbl_12_rodata_E8C",
-      "lbl_12_rodata_E90",
-      "lbl_12_rodata_EC8",
+      "lbl_12_rodata_C54"
+    ],
+    "status": "matching",
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "movie_module",
+    "source": "rel/movie_module/data/lbl_12_rodata_F00.c",
+    "symbols": [
       "lbl_12_rodata_F00",
       "lbl_12_rodata_1018",
       "lbl_12_rodata_1020",
@@ -34260,38 +34214,6 @@
   },
   {
     "module": "movie_module",
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "collapsed": true,
-    "tu": "rel/movie_module/sfd_aoap.c",
-    "source": "rel/movie_module/sfd_aoap/fn_12_2166C.c",
-    "symbols": [
-      "fn_12_2166C",
-      "fn_12_21674",
-      "fn_12_2169C",
-      "fn_12_216C4",
-      "fn_12_216EC",
-      "fn_12_21714",
-      "fn_12_2178C",
-      "fn_12_217F8",
-      "fn_12_21864",
-      "fn_12_218D0",
-      "fn_12_218D8",
-      "fn_12_21924",
-      "fn_12_219D8",
-      "fn_12_219E0",
-      "fn_12_219E8",
-      "fn_12_21A64",
-      "fn_12_21AE4",
-      "fn_12_21B70"
-    ]
-  },
-  {
-    "module": "movie_module",
     "source": "rel/movie_module/sfd_buf/fn_12_21C00.c",
     "symbols": [
       "fn_12_21C00",
@@ -34369,34 +34291,6 @@
     ],
     "collapsed": true,
     "tu": "rel/movie_module/sfd_con.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_mem/fn_12_24D78.c",
-    "symbols": [
-      "fn_12_24D78",
-      "fn_12_24D80",
-      "fn_12_24DA8",
-      "fn_12_24DD0",
-      "fn_12_24E00",
-      "fn_12_24E28",
-      "fn_12_24E30",
-      "fn_12_24E38",
-      "fn_12_24E40",
-      "fn_12_24E48",
-      "fn_12_24E50",
-      "fn_12_24E58",
-      "fn_12_24E84",
-      "fn_12_24E8C"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "collapsed": true,
-    "tu": "rel/movie_module/sfd_mem.c"
   },
   {
     "module": "movie_module",
@@ -34679,391 +34573,6 @@
       "on"
     ],
     "collapsed": true
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_pl2/fn_12_2ACA8.c",
-    "symbols": [
-      "fn_12_2ACA8",
-      "fn_12_2AD10",
-      "fn_12_2AD78",
-      "fn_12_2AD88",
-      "fn_12_2ADDC",
-      "fn_12_2AF5C"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "collapsed": true,
-    "tu": "rel/movie_module/sfd_pl2.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_ply/fn_12_2B138.c",
-    "symbols": [
-      "fn_12_2B138",
-      "fn_12_2B188",
-      "fn_12_2B1E8",
-      "fn_12_2B25C",
-      "fn_12_2B2E4",
-      "fn_12_2B348"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "tu": "rel/movie_module/sfd_ply.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_ply/fn_12_2B358.c",
-    "symbols": [
-      "fn_12_2B358"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "tu": "rel/movie_module/sfd_ply.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_ply/fn_12_2B634.c",
-    "symbols": [
-      "fn_12_2B634",
-      "fn_12_2B6B0",
-      "fn_12_2B9F8",
-      "fn_12_2BA6C",
-      "fn_12_2BAE0",
-      "fn_12_2BCF4",
-      "fn_12_2BE3C"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "tu": "rel/movie_module/sfd_ply.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_ply/fn_12_2C0F8.c",
-    "symbols": [
-      "fn_12_2C0F8"
-    ],
-    "status": "matching",
-    "tu": "rel/movie_module/sfd_ply.c",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ]
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_ply/fn_12_2C640.c",
-    "symbols": [
-      "fn_12_2C640",
-      "fn_12_2C9C4",
-      "fn_12_2CC24",
-      "SFD_IsSvrWait",
-      "fn_12_2CD44",
-      "fn_12_2CD6C"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "tu": "rel/movie_module/sfd_ply.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/fn_12_2CD8C.c",
-    "symbols": [
-      "fn_12_2CD8C",
-      "fn_12_2CDD0",
-      "fn_12_2CF20",
-      "fn_12_2CFEC"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "collapsed": true
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_see/fn_12_2D008.c",
-    "symbols": [
-      "fn_12_2D008",
-      "fn_12_2D288",
-      "fn_12_2D420",
-      "fn_12_2D450",
-      "fn_12_2D470"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "collapsed": true,
-    "tu": "rel/movie_module/sfd_see.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_set/fn_12_2D500.c",
-    "symbols": [
-      "fn_12_2D500",
-      "fn_12_2D58C",
-      "fn_12_2D664",
-      "fn_12_2D73C",
-      "fn_12_2D74C",
-      "fn_12_2D7DC",
-      "fn_12_2D888",
-      "fn_12_2DA6C"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "tu": "rel/movie_module/sfd_set.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_tim/fn_12_2DAB4.c",
-    "symbols": [
-      "fn_12_2DAB4",
-      "fn_12_2DABC"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "collapsed": true,
-    "tu": "rel/movie_module/sfd_tim.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_tim/fn_12_2DBD4.c",
-    "symbols": [
-      "fn_12_2DBD4"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "pool": {
-      "@62": "lbl_12_rodata_E80"
-    },
-    "tu": "rel/movie_module/sfd_tim.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_tim/fn_12_2DEB0.c",
-    "symbols": [
-      "fn_12_2DEB0"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "tu": "rel/movie_module/sfd_tim.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_tim/fn_12_2E714.c",
-    "symbols": [
-      "fn_12_2E714"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "tu": "rel/movie_module/sfd_tim.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_tim/fn_12_2E7C8.c",
-    "symbols": [
-      "fn_12_2E7C8"
-    ],
-    "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [
-      "-O2"
-    ],
-    "tu": "rel/movie_module/sfd_tim.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_tim/fn_12_2E8C8.c",
-    "symbols": [
-      "fn_12_2E8C8"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "tu": "rel/movie_module/sfd_tim.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_tim/fn_12_2E9E4.c",
-    "symbols": [
-      "fn_12_2E9E4",
-      "fn_12_2E9F0",
-      "fn_12_2EA6C",
-      "fn_12_2EAC4"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "collapsed": true,
-    "tu": "rel/movie_module/sfd_tim.c",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ]
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_tim/fn_12_2EBAC.c",
-    "symbols": [
-      "fn_12_2EBAC"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "tu": "rel/movie_module/sfd_tim.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_tim/fn_12_2ED74.c",
-    "symbols": [
-      "fn_12_2ED74",
-      "fn_12_2EDAC",
-      "fn_12_2EE48",
-      "fn_12_2EE7C",
-      "fn_12_2F19C",
-      "fn_12_2F1A0"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "tu": "rel/movie_module/sfd_tim.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_trn/fn_12_2F1B4.c",
-    "symbols": [
-      "fn_12_2F1B4",
-      "fn_12_2F1D0",
-      "fn_12_2F1E0",
-      "fn_12_2F1F0",
-      "fn_12_2F200",
-      "fn_12_2F210",
-      "fn_12_2F264",
-      "fn_12_2F2F4",
-      "fn_12_2F474",
-      "fn_12_2F63C",
-      "fn_12_2F730",
-      "fn_12_2F7AC"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "collapsed": true,
-    "tu": "rel/movie_module/sfd_trn.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_uo/fn_12_2F8A0.c",
-    "symbols": [
-      "fn_12_2F8A0",
-      "fn_12_2F8A8",
-      "fn_12_2F8D0",
-      "fn_12_2F8F8",
-      "fn_12_2F920",
-      "fn_12_2F948",
-      "fn_12_2F950",
-      "fn_12_2F958",
-      "fn_12_2F960",
-      "fn_12_2F968",
-      "fn_12_2F970",
-      "fn_12_2F9E8",
-      "fn_12_2FA80",
-      "fn_12_2FA88",
-      "fn_12_2FA90"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "collapsed": true,
-    "tu": "rel/movie_module/sfd_uo.c"
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/sfd_vom/fn_12_2FB54.c",
-    "symbols": [
-      "fn_12_2FB54",
-      "fn_12_2FB5C",
-      "fn_12_2FB84",
-      "fn_12_2FC18",
-      "fn_12_2FC40",
-      "fn_12_2FC68",
-      "fn_12_2FC70",
-      "fn_12_2FC78",
-      "fn_12_2FC80",
-      "fn_12_2FC88",
-      "fn_12_2FC90",
-      "fn_12_2FC98",
-      "fn_12_2FD8C",
-      "fn_12_2FD94"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
-    "collapsed": true,
-    "tu": "rel/movie_module/sfd_vom.c"
   },
   {
     "module": "movie_module",
@@ -39646,6 +39155,337 @@
       "fn_12_3858C",
       "fn_12_38680",
       "fn_12_38704"
+    ]
+  },
+  {
+    "module": "movie_module",
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on",
+      "-str",
+      "reuse,readonly",
+      "-inline",
+      "auto,deferred"
+    ],
+    "collapsed": true,
+    "source": "rel/movie_module/sfd_aoap.c",
+    "symbols": [
+      "fn_12_2166C",
+      "fn_12_21674",
+      "fn_12_2169C",
+      "fn_12_216C4",
+      "fn_12_216EC",
+      "fn_12_21714",
+      "fn_12_2178C",
+      "fn_12_217F8",
+      "fn_12_21864",
+      "fn_12_218D0",
+      "fn_12_218D8",
+      "fn_12_21924",
+      "fn_12_219D8",
+      "fn_12_219E0",
+      "fn_12_219E8",
+      "fn_12_21A64",
+      "fn_12_21AE4",
+      "fn_12_21B70"
+    ]
+  },
+  {
+    "module": "movie_module",
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on",
+      "-str",
+      "reuse,readonly",
+      "-inline",
+      "auto,deferred"
+    ],
+    "collapsed": true,
+    "source": "rel/movie_module/sfd_mem.c",
+    "symbols": [
+      "fn_12_24D78",
+      "fn_12_24D80",
+      "fn_12_24DA8",
+      "fn_12_24DD0",
+      "fn_12_24E00",
+      "fn_12_24E28",
+      "fn_12_24E30",
+      "fn_12_24E38",
+      "fn_12_24E40",
+      "fn_12_24E48",
+      "fn_12_24E50",
+      "fn_12_24E58",
+      "fn_12_24E84",
+      "fn_12_24E8C"
+    ]
+  },
+  {
+    "module": "movie_module",
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "auto,deferred"
+    ],
+    "collapsed": true,
+    "source": "rel/movie_module/sfd_pl2.c",
+    "symbols": [
+      "fn_12_2ACA8",
+      "fn_12_2AD10",
+      "fn_12_2AD78",
+      "fn_12_2AD88",
+      "fn_12_2ADDC",
+      "fn_12_2AF5C",
+      "fn_12_2B138"
+    ]
+  },
+  {
+    "module": "movie_module",
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on",
+      "-str",
+      "reuse,readonly",
+      "-inline",
+      "auto,deferred"
+    ],
+    "collapsed": true,
+    "source": "rel/movie_module/sfd_ply.c",
+    "symbols": [
+      "fn_12_2B188",
+      "fn_12_2B1E8",
+      "fn_12_2B25C",
+      "fn_12_2B2E4",
+      "fn_12_2B348",
+      "fn_12_2B358",
+      "fn_12_2B634",
+      "fn_12_2B6B0",
+      "fn_12_2B9F8",
+      "fn_12_2BA6C",
+      "fn_12_2BAE0",
+      "fn_12_2BCF4",
+      "fn_12_2BE3C",
+      "fn_12_2C0F8",
+      "fn_12_2C640",
+      "fn_12_2C9C4",
+      "fn_12_2CC24",
+      "SFD_IsSvrWait",
+      "fn_12_2CD44",
+      "fn_12_2CD6C",
+      "fn_12_2CD8C"
+    ]
+  },
+  {
+    "module": "movie_module",
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "auto,deferred"
+    ],
+    "collapsed": true,
+    "source": "rel/movie_module/sfd_pts.c",
+    "symbols": [
+      "fn_12_2CDD0",
+      "fn_12_2CF20",
+      "fn_12_2CFEC"
+    ]
+  },
+  {
+    "module": "movie_module",
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on",
+      "-str",
+      "reuse,readonly",
+      "-inline",
+      "auto,deferred"
+    ],
+    "collapsed": true,
+    "source": "rel/movie_module/sfd_tim.c",
+    "symbols": [
+      "fn_12_2DAB4",
+      "fn_12_2DABC",
+      "fn_12_2DBD4",
+      "fn_12_2DEB0",
+      "fn_12_2DEF0",
+      "fn_12_2DF28",
+      "SFTIM_GetTimeOneFrmVideo",
+      "fn_12_2DFF0",
+      "fn_12_2E0B0",
+      "fn_12_2E128",
+      "fn_12_2E1A0",
+      "fn_12_2E218",
+      "fn_12_2E284",
+      "fn_12_2E2DC",
+      "fn_12_2E334",
+      "fn_12_2E374",
+      "fn_12_2E41C",
+      "fn_12_2E42C",
+      "fn_12_2E44C",
+      "fn_12_2E490",
+      "fn_12_2E5E4",
+      "fn_12_2E63C",
+      "fn_12_2E6AC",
+      "fn_12_2E714",
+      "fn_12_2E7C8",
+      "fn_12_2E8C8",
+      "fn_12_2E9E4",
+      "fn_12_2E9F0",
+      "fn_12_2EA6C",
+      "fn_12_2EAC4",
+      "fn_12_2EBAC",
+      "fn_12_2ED74",
+      "fn_12_2EDAC",
+      "fn_12_2EE48",
+      "fn_12_2EE7C",
+      "fn_12_2F19C",
+      "fn_12_2F1A0"
+    ]
+  },
+  {
+    "module": "movie_module",
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "auto,deferred"
+    ],
+    "collapsed": true,
+    "source": "rel/movie_module/sfd_trn.c",
+    "symbols": [
+      "fn_12_2F1B4",
+      "fn_12_2F1D0",
+      "fn_12_2F1E0",
+      "fn_12_2F1F0",
+      "fn_12_2F200",
+      "fn_12_2F210",
+      "fn_12_2F264",
+      "fn_12_2F2F4",
+      "fn_12_2F474",
+      "fn_12_2F63C",
+      "fn_12_2F730",
+      "fn_12_2F7AC"
+    ]
+  },
+  {
+    "module": "movie_module",
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on",
+      "-str",
+      "reuse,readonly",
+      "-inline",
+      "auto,deferred"
+    ],
+    "collapsed": true,
+    "source": "rel/movie_module/sfd_uo.c",
+    "symbols": [
+      "fn_12_2F8A0",
+      "fn_12_2F8A8",
+      "fn_12_2F8D0",
+      "fn_12_2F8F8",
+      "fn_12_2F920",
+      "fn_12_2F948",
+      "fn_12_2F950",
+      "fn_12_2F958",
+      "fn_12_2F960",
+      "fn_12_2F968",
+      "fn_12_2F970",
+      "fn_12_2F9E8",
+      "fn_12_2FA80",
+      "fn_12_2FA88",
+      "fn_12_2FA90"
+    ]
+  },
+  {
+    "module": "movie_module",
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on",
+      "-str",
+      "reuse,readonly",
+      "-inline",
+      "auto,deferred"
+    ],
+    "collapsed": true,
+    "source": "rel/movie_module/sfd_vom.c",
+    "symbols": [
+      "fn_12_2FB54",
+      "fn_12_2FB5C",
+      "fn_12_2FB84",
+      "fn_12_2FC18",
+      "fn_12_2FC40",
+      "fn_12_2FC68",
+      "fn_12_2FC70",
+      "fn_12_2FC78",
+      "fn_12_2FC80",
+      "fn_12_2FC88",
+      "fn_12_2FC90",
+      "fn_12_2FC98",
+      "fn_12_2FD8C",
+      "fn_12_2FD94"
+    ]
+  },
+  {
+    "module": "movie_module",
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "auto,deferred"
+    ],
+    "collapsed": true,
+    "source": "rel/movie_module/sfd_see.c",
+    "symbols": [
+      "fn_12_2D008",
+      "fn_12_2D288",
+      "fn_12_2D420",
+      "fn_12_2D450"
+    ]
+  },
+  {
+    "module": "movie_module",
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "auto,deferred"
+    ],
+    "collapsed": true,
+    "source": "rel/movie_module/sfd_set.c",
+    "symbols": [
+      "fn_12_2D470",
+      "fn_12_2D500",
+      "fn_12_2D58C",
+      "fn_12_2D664",
+      "fn_12_2D73C",
+      "fn_12_2D74C",
+      "fn_12_2D7DC",
+      "fn_12_2D888",
+      "fn_12_2DA6C"
     ]
   }
 ]

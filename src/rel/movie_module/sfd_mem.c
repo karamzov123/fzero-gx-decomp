@@ -1,133 +1,99 @@
-#include "types.h"
-extern void fn_12_24A88(int arg0, int arg1);
-extern u32 fn_12_22254(u32, u32, u32, u32);
-extern s32 fn_12_224FC(u8 *arg0, int arg1, u32 *arg2);
-extern u32 fn_12_21D60(u32, u32, u32);
+#include "sofdec/sfd_handle.h"
 
-/* fzgx:begin fn_12_24D78 */
-/* --- rel/movie_module/fn_12_24D78.c --- */
-// fn_12_24D78: returns a constant.
-int fn_12_24D78(void) {
-    return 0;
-}
-/* fzgx:end fn_12_24D78 */
+/* sfd_mem.c (CRI SFD): the transport of input in memory. The library is compiled with deferred
+ * inlining, so this file is in the opposite order of the retail code. */
 
-/* fzgx:begin fn_12_24D80 */
-/* --- rel/movie_module/fn_12_24D80.c --- */
+extern int fn_12_22254(SfdHandle *handle, int buffer, int parameter, int value); /* SFBUF_RingAddWrite */
+extern int fn_12_224FC(SfdHandle *handle, int buffer, SfdBufferTransfer *transfer); /* SFBUF_RingGetWrite */
 
-void fn_12_24D80(int arg0) {
-    fn_12_24A88(arg0, 0xff000501);
-}
-/* fzgx:end fn_12_24D80 */
+int fn_12_24E8C(SfdHandle *handle);
+int fn_12_24E84(SfdHandle *handle);
+int fn_12_24E58(SfdHandle *handle);
+int fn_12_24E50(SfdHandle *handle);
+int fn_12_24E48(SfdHandle *handle);
+int fn_12_24E40(SfdHandle *handle);
+int fn_12_24E38(SfdHandle *handle);
+int fn_12_24E30(SfdHandle *handle);
+int fn_12_24E28(SfdHandle *handle, int state);
+int fn_12_24E00(SfdHandle *handle, void *transfer);
+int fn_12_24DD0(SfdHandle *handle, int parameter, int value);
+int fn_12_24DA8(SfdHandle *handle, void *transfer);
+int fn_12_24D80(SfdHandle *handle, int parameter, int value);
+int fn_12_24D78(SfdHandle *handle, int parameter, int value);
 
-/* fzgx:begin fn_12_24DA8 */
-/* --- rel/movie_module/fn_12_24DA8.c --- */
-
-void fn_12_24DA8(void *arg0) {
-    fn_12_24A88( (int)(void *)(arg0), -16775935);
-}
-/* fzgx:end fn_12_24DA8 */
-
-/* fzgx:begin fn_12_24DD0 */
-/* --- rel/movie_module/fn_12_24DD0.c --- */
-
-struct fn_12_24DD0_Arg0 {
-    u8 pad_0[0x1AB4];
-    u32 unk_1AB4;
+const SfdTransportInterface lbl_12_rodata_B58 = { /* SFD_tr_in_mem */
+    fn_12_24E8C, fn_12_24E84, fn_12_24E58, fn_12_24E50, fn_12_24E48,
+    fn_12_24E40, fn_12_24E38, fn_12_24E30, fn_12_24E28, fn_12_24E00,
+    fn_12_24DD0, fn_12_24DA8, fn_12_24D80, fn_12_24D78
 };
 
-void fn_12_24DD0(struct fn_12_24DD0_Arg0 *arg0, u32 arg1, u32 arg2) {
-    fn_12_22254((u32)arg0, arg0->unk_1AB4, arg1, arg2);
-}
-/* fzgx:end fn_12_24DD0 */
-
-/* fzgx:begin fn_12_24E00 */
-/* --- rel/movie_module/fn_12_24E00.c --- */
-typedef struct MovieContext {
-    u8 pad_0000[0x1ab4];
-    void *movie;
-} MovieContext;
-
-
-void fn_12_24E00(MovieContext *context, void *argument) {
-    fn_12_224FC( (u8 *)(void *)(context), (int)(void *)(context->movie), (u32 *)(void *)(argument));
-}
-/* fzgx:end fn_12_24E00 */
-
-/* fzgx:begin fn_12_24E28 */
-/* --- rel/movie_module/fn_12_24E28.c --- */
-// fn_12_24E28: returns a constant.
-int fn_12_24E28(void) {
+/* SFMEM_Init */
+int fn_12_24E8C(SfdHandle *handle) {
     return 0;
 }
-/* fzgx:end fn_12_24E28 */
 
-/* fzgx:begin fn_12_24E30 */
-/* --- rel/movie_module/fn_12_24E30.c --- */
-// fn_12_24E30: returns a constant.
-int fn_12_24E30(void) {
+/* SFMEM_Finish */
+int fn_12_24E84(SfdHandle *handle) {
     return 0;
 }
-/* fzgx:end fn_12_24E30 */
 
-/* fzgx:begin fn_12_24E38 */
-/* --- rel/movie_module/fn_12_24E38.c --- */
-// fn_12_24E38: returns a constant.
-int fn_12_24E38(void) {
+/* SFMEM_ExecServer */
+int fn_12_24E58(SfdHandle *handle) {
+    fn_12_21D60(handle, handle->transports[0].parameter_14, 1);
     return 0;
 }
-/* fzgx:end fn_12_24E38 */
 
-/* fzgx:begin fn_12_24E40 */
-/* --- rel/movie_module/fn_12_24E40.c --- */
-// fn_12_24E40: returns a constant.
-int fn_12_24E40(void) {
+/* SFMEM_Create */
+int fn_12_24E50(SfdHandle *handle) {
     return 0;
 }
-/* fzgx:end fn_12_24E40 */
 
-/* fzgx:begin fn_12_24E48 */
-/* --- rel/movie_module/fn_12_24E48.c --- */
-// fn_12_24E48: returns a constant.
-int fn_12_24E48(void) {
+/* SFMEM_Destroy */
+int fn_12_24E48(SfdHandle *handle) {
     return 0;
 }
-/* fzgx:end fn_12_24E48 */
 
-/* fzgx:begin fn_12_24E50 */
-/* --- rel/movie_module/fn_12_24E50.c --- */
-// fn_12_24E50: returns a constant.
-int fn_12_24E50(void) {
+/* SFMEM_Standby */
+int fn_12_24E40(SfdHandle *handle) {
     return 0;
 }
-/* fzgx:end fn_12_24E50 */
 
-/* fzgx:begin fn_12_24E58 */
-/* --- rel/movie_module/fn_12_24E58.c --- */
-
-struct fn_12_24E58_Arg0 {
-    u8 pad_0[0x1AB4];
-    u32 unk_1AB4;
-};
-
-s32 fn_12_24E58(struct fn_12_24E58_Arg0 *arg0) {
-    fn_12_21D60((u32)arg0, arg0->unk_1AB4, 1);
+/* SFMEM_Start */
+int fn_12_24E38(SfdHandle *handle) {
     return 0;
 }
-/* fzgx:end fn_12_24E58 */
 
-/* fzgx:begin fn_12_24E84 */
-/* --- rel/movie_module/fn_12_24E84.c --- */
-// fn_12_24E84: returns a constant.
-int fn_12_24E84(void) {
+/* SFMEM_Stop */
+int fn_12_24E30(SfdHandle *handle) {
     return 0;
 }
-/* fzgx:end fn_12_24E84 */
 
-/* fzgx:begin fn_12_24E8C */
-/* --- rel/movie_module/fn_12_24E8C.c --- */
-// fn_12_24E8C: returns a constant.
-int fn_12_24E8C(void) {
+/* SFMEM_Pause */
+int fn_12_24E28(SfdHandle *handle, int state) {
     return 0;
 }
-/* fzgx:end fn_12_24E8C */
+
+/* SFMEM_GetWrite */
+int fn_12_24E00(SfdHandle *handle, void *transfer) {
+    return fn_12_224FC(handle, handle->transports[0].parameter_14, transfer);
+}
+
+/* SFMEM_AddWrite */
+int fn_12_24DD0(SfdHandle *handle, int parameter, int value) {
+    return fn_12_22254(handle, handle->transports[0].parameter_14, parameter, value);
+}
+
+/* SFMEM_GetRead */
+int fn_12_24DA8(SfdHandle *handle, void *transfer) {
+    return fn_12_24A88(handle, 0xFF000501);
+}
+
+/* SFMEM_AddRead */
+int fn_12_24D80(SfdHandle *handle, int parameter, int value) {
+    return fn_12_24A88(handle, 0xFF000501);
+}
+
+/* SFMEM_Seek */
+int fn_12_24D78(SfdHandle *handle, int parameter, int value) {
+    return 0;
+}

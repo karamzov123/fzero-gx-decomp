@@ -1,0 +1,369 @@
+#ifndef SOFDEC_SFD_HANDLE_H
+#define SOFDEC_SFD_HANDLE_H
+
+#include "types.h"
+#include "sofdec/sfd_header.h"
+#include "sofdec/sj.h"
+
+/* CRI SFD (Sofdec core), GX version 1.852. Names come from the CC0 MK Deception reconstruction of a
+ * later version; the layout (0x29D8 bytes) is GX's. Fields that no recovered code names keep their
+ * offset. */
+
+typedef struct SfdHandle SfdHandle;
+
+typedef void (*SfdErrorFn)(void *object, int error);
+typedef void (*SfdBufferHandleFn)(SfdHandle *handle, int buffer);
+typedef void (*SfdBufferObjectFn)(void *object, int buffer);
+
+typedef struct SfdErrorInfo {
+    SfdErrorFn callback;
+    void *callback_object;
+    int first_error;
+    int field_0C;
+    int field_10;
+} SfdErrorInfo;
+
+typedef int (*SfdTransportFn)(SfdHandle *handle);
+typedef int (*SfdTransportPauseFn)(SfdHandle *handle, int state);
+typedef int (*SfdTransportBufferFn)(SfdHandle *handle, void *transfer);
+typedef int (*SfdTransportTransferFn)(SfdHandle *handle, int parameter, int value);
+
+typedef struct SfdTransportInterface {
+    SfdTransportFn init;
+    SfdTransportFn finish;
+    SfdTransportFn exec_server;
+    SfdTransportFn create;
+    SfdTransportFn destroy;
+    SfdTransportFn standby;
+    SfdTransportFn start;
+    SfdTransportFn stop;
+    SfdTransportPauseFn pause;
+    SfdTransportBufferFn get_write;
+    SfdTransportTransferFn add_write;
+    SfdTransportBufferFn get_read;
+    SfdTransportTransferFn add_read;
+    SfdTransportTransferFn seek;
+} SfdTransportInterface;
+
+typedef struct SfdTransportSetup {
+    const SfdTransportInterface *entries[9];
+} SfdTransportSetup;
+
+typedef struct SfdTransportRegistry {
+    const SfdTransportInterface *entries[15];
+} SfdTransportRegistry;
+
+typedef struct SfdBufferCreateConfig {
+    const SfdTransportSetup *transport_setup;
+    u8 *memory;
+    int buffer_sizes[7];
+    int field_24;
+    int ring_alignment;
+} SfdBufferCreateConfig;
+
+typedef struct SfdCreateConfig {
+    SfdBufferCreateConfig buffer;
+    int picture_user_buffer_minimum;
+    int maximum_width;
+    int maximum_height;
+    int video_output_format;
+    u8 *handle_memory;
+    u32 handle_memory_size;
+} SfdCreateConfig;
+
+/* SFD_GetHdrInf: what the stream headers say. */
+typedef struct SfdPlaybackSettings {
+    int values_00[5];
+    int frame_rate_code;
+    int values_18[10];
+} SfdPlaybackSettings;
+
+/* SFD_GetPlyInf: counters of the playback. */
+typedef struct SfdPlaybackRuntime {
+    int decoded_pictures;
+    int skipped_pictures;
+    int field_08;
+    int field_0C;
+    int field_10;
+    int frame_outstanding;
+    int buffer_pause;
+    int buffer_pause_count;
+    int field_20;
+    int field_24;
+    int field_28[6];
+} SfdPlaybackRuntime;
+
+typedef int (*SfdTimeSourceFn)(SfdHandle *handle, int *value, int *scale);
+typedef int (*SfdUserIsSkipFn)(SfdHandle *handle, int picture_type, int value, int scale);
+
+typedef struct SfdTimeUnit {
+    int active;
+    int fields_04[7];
+    int value;
+    int scale;
+} SfdTimeUnit;
+
+typedef struct SfdTimerState {
+    SfdTimeSourceFn time_sources[6];
+    SfdUserIsSkipFn is_skip;
+    SfdTimeUnit unit_01C;
+    SfdTimeUnit unit_044;
+    SfdTimeUnit stream_time;
+    SfdTimeUnit unit_094;
+    SfdTimeUnit video_start_time;
+    SfdTimeUnit elapsed_time;
+    int start_time_value;
+    int start_time_scale;
+    int field_114;
+    int audio_start_pts;
+    int history_fields[3];
+    int history_samples[32];
+    int window_enabled;
+    int window_fields[3];
+    int window_samples[32];
+    int video_end_value;
+    int video_end_scale;
+    int field_240;
+    int field_244;
+    int current_time_value;
+    int current_time_scale;
+    int interval_last;
+    int interval_estimate;
+    int interval_max;
+    int interval_min;
+    int field_260;
+    int video_clock_sample;
+    int speed;
+    int field_26C;
+    int field_270;
+    int field_274;
+    int frame_time_repeat_count;
+    float previous_frame_time;
+    int previous_frame_ready;
+    float last_frame_time;
+    volatile int frame_clock;
+    int previous_clock_sample;
+    SfdTimeSourceFn external_clock;
+    volatile int previous_external_sample;
+    volatile int current_clock_sample;
+    volatile int clock_sample_scale;
+    u8 unknown_2A0[0x1E0];
+} SfdTimerState;
+
+/* One picture time stamp of a ring buffer. */
+typedef struct SfdPtsEntry {
+    int pts;
+    u8 *data;
+    int size;
+} SfdPtsEntry;
+
+typedef struct SfdPtsQueue {
+    SfdPtsEntry *entries;
+    int capacity;
+    int count;
+    int write_index;
+    int read_index;
+} SfdPtsQueue;
+
+typedef struct SfdBufferSupply {
+    int kind;
+    SJ *stream_joint;
+    u8 *buffer;
+    int buffer_size;
+    int extra_size;
+    int field_14;
+} SfdBufferSupply;
+
+typedef struct SfdBufferRing {
+    SfdBufferSupply supply;
+    u8 *delimiter_position;
+    u8 *delimiter_end;
+    int write_total;
+    int read_total;
+    SfdPtsQueue pts_queue;
+} SfdBufferRing;
+
+typedef struct SfdBufferChannel {
+    SJ *stream_joint;
+    SfdBufferHandleFn handle_callback;
+    SfdBufferObjectFn object_callback;
+    void *object;
+} SfdBufferChannel;
+
+typedef union SfdBufferWork {
+    SfdBufferRing ring;
+    SfdBufferChannel user_channels[3];
+    u8 raw[0x3C];
+} SfdBufferWork;
+
+typedef struct SfdBufferState {
+    int storage_mode;
+    int active;
+    int prepared;
+    int terminated;
+    SfdBufferWork work;
+    int input_transport;
+    int output_transport;
+    int field_54[8];
+} SfdBufferState;
+
+/* Data that a transport can take or give: two chunks and three words. */
+typedef struct SfdBufferTransfer {
+    SJCK chunks[2];
+    int field_10;
+    int total;
+    int field_18;
+} SfdBufferTransfer;
+
+typedef struct SfdTransportState {
+    int prepared;
+    int terminated;
+    void *context;
+    const SfdTransportInterface *interface;
+    int parameter_10;
+    int parameter_14;
+    int parameter_18;
+    int parameter_1C;
+    int state;
+    u8 unknown_24[0x20];
+} SfdTransportState;
+
+/* How the audio transport sets and gets pan and volume (SFD_tr_ao_auto_p). */
+typedef struct SfdAudioOutput SfdAudioOutput;
+struct SfdAudioOutput {
+    void *context;
+    void (*set_pan)(SfdHandle *handle, int channel, int pan, SfdAudioOutput *output);
+    int (*get_pan)(SfdHandle *handle, int channel, SfdAudioOutput *output);
+    void (*set_volume)(SfdHandle *handle, int volume, SfdAudioOutput *output);
+    int (*get_volume)(SfdHandle *handle, SfdAudioOutput *output);
+    int reserved_14[2];
+};
+
+typedef struct SfdUserOutput {
+    int state;
+    SfdBufferChannel channels[3];
+} SfdUserOutput;
+
+/* What the first headers of one stream say: 0 until the headers are read. */
+typedef struct SfdSeeHead {
+    int active;
+    int byte_rate;
+    int field_08;
+} SfdSeeHead;
+
+typedef struct SfdSeeTiming {
+    int byte_rate;
+    int discovered_file_size;
+    int discovered_time_value;
+    int discovered_time_scale;
+    int video_enabled;
+    int audio_enabled;
+    int field_18;
+    int file_size;
+    int total_time_value;
+    int total_time_scale;
+    int requested_byte_rate;
+    int seek_position;
+} SfdSeeTiming;
+
+/* The work of a seek: what is known of the movie (the start of SFD_EntrySeek's buffer). */
+typedef struct SfdSeeWork {
+    int analyzed;
+    int byte_rate;
+    int field_08;
+    SfdHeaderState header;
+    SfdSeeHead system;
+    u8 unknown_08AC[0x218];
+    SfdSeeHead video;
+    u8 unknown_0AD0[0x22C];
+    SfdSeeHead audio;
+    u8 unknown_0D08[0x8C];
+    SfdSeeTiming timing;
+} SfdSeeWork;
+
+typedef struct SfdSeekRequest {
+    int field_00;
+    int position;
+    int field_08;
+} SfdSeekRequest;
+
+typedef struct SfdSeekState {
+    SfdSeeWork *work;
+    SfdSeekRequest request;
+} SfdSeekState;
+
+typedef struct SfdTimerSummary {
+    s64 total;
+    s64 minimum;
+    s64 maximum;
+    int count;
+    int field_1C;
+} SfdTimerSummary;
+
+struct SfdHandle {
+    SfdCreateConfig create_config;
+    int server_request;
+    int playback_state;
+    int requested_state;
+    int paused;
+    int pause_count;
+    u8 unknown_0058[0x20];
+    SfdHeaderState header_state;
+    SfdPlaybackSettings playback_settings;
+    SfdPlaybackRuntime playback_runtime;
+    SfdErrorInfo error_info;
+    int conditions_primary[100];
+    int conditions_secondary[100];
+    SfdTimerState timer_state;
+    SfdBufferState buffers[8];
+    u8 unknown_14E0[0x5C0];
+    SfdTransportState transports[9];
+    u8 unknown_1D04[0xBB4];
+    SfdAudioOutput audio_output;
+    SfdUserOutput user_output;
+    SfdSeekState seek_state;
+    SfdTimerSummary timer_summaries[6];
+};
+
+typedef struct SfdTimerLibraryWork {
+    int vsync_count;
+    int field_04;
+    int source;
+} SfdTimerLibraryWork;
+
+typedef struct SfdLibraryWork {
+    int default_conditions[100];
+    const SfdTransportRegistry *transport_registry_source;
+    int timer_source;
+    int field_198;
+    SfdErrorInfo error_info;
+    SfdTimerLibraryWork timer_work;
+    int buffer_work;
+    SfdTransportRegistry transport_registry;
+    int reset_in_progress;
+    int retained_adxt;
+    SfdHandle *handles[8];
+} SfdLibraryWork;
+
+extern SfdLibraryWork lbl_12_bss_7C64; /* SFLIB_libwork */
+
+int fn_12_24990(SfdHandle *handle);              /* SFLIB_CheckHn */
+int fn_12_24A88(SfdHandle *handle, int error);   /* SFLIB_SetErr */
+void fn_12_24B64(SfdErrorInfo *info);            /* SFLIB_InitErrInf */
+void fn_12_24950(int *token);                    /* SFLIB_UnlockCs */
+void fn_12_24970(int *token);                    /* SFLIB_LockCs */
+int fn_12_21D30(SfdHandle *handle, int buffer);                /* SFBUF_GetTermFlg */
+void fn_12_21D40(SfdHandle *handle, int buffer, int terminated); /* SFBUF_SetTermFlg */
+int fn_12_21D50(SfdHandle *handle, int buffer);                /* SFBUF_GetPrepFlg */
+void fn_12_21D60(SfdHandle *handle, int buffer, int prepared); /* SFBUF_SetPrepFlg */
+int fn_12_2D73C(SfdHandle *handle, int condition);             /* SFSET_GetCond */
+void fn_12_2D7DC(SfdHandle *handle, int condition, int value); /* SFSET_SetCond */
+int fn_12_2F1B4(SfdHandle *handle, int transport);             /* SFTRN_IsSetup */
+int fn_12_2F1D0(SfdHandle *handle, int transport);             /* SFTRN_GetTermFlg */
+void fn_12_2F1E0(SfdHandle *handle, int transport, int terminated); /* SFTRN_SetTermFlg */
+int fn_12_2F1F0(SfdHandle *handle, int transport);             /* SFTRN_GetPrepFlg */
+void fn_12_2F200(SfdHandle *handle, int transport, int prepared); /* SFTRN_SetPrepFlg */
+int fn_12_2F210(SfdHandle *handle, int transport, int callback, int parameter, int value); /* SFTRN_CallTrtTrif */
+int fn_12_2F264(SfdHandle *handle, int callback);              /* SFTRN_CallTrSetup */
+
+#endif

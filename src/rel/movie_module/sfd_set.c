@@ -1,198 +1,133 @@
-#include "types.h"
+#include "sofdec/sfd_handle.h"
 
-typedef struct MovieModule {
-    u8 pad_0[0x48];
-    u32 value;
-} MovieModule;
-extern int fn_12_24990();
-extern u32 fn_12_24A88(u32, u32);
-extern u32 lbl_12_bss_7C64[137];
-extern int fn_12_2F1B4(u8 *base, int index);
+/* sfd_set.c (CRI SFD): conditions and information. The library is compiled with deferred inlining, so
+ * this file is in the opposite order of the retail code. */
 
-/* fzgx:begin fn_12_2D500 */
+void fn_12_2D7DC(SfdHandle *handle, int condition, int value);
 
-s32 fn_12_2D500(u32 arg0, u32 arg1, u32 arg2) {
-    u32 v0;
-    u32 t0, t1;
-    t0 = ((u32)fn_12_24990(arg0, arg1, arg2));
-    v0 = t0;
-    if ((s32)t0 != 0) {
-    v0 = 0;
-    t1 = fn_12_24A88(v0, (0xFF000000 + 279));
-    v0 = t1;
-    } else {
-    v0 = (arg0 + (arg1 * 68));
-    v0 = *(u32 *)((u8 *)v0 + 6824);
-    if (v0 == 0) {
-    *(u32 *)((u8 *)arg2 + 0) = 0;
-    } else {
-    *(u32 *)((u8 *)arg2 + 0) = *(u32 *)((u8 *)v0 + 0);
+/* SFD_GetHnStat */
+int fn_12_2DA6C(SfdHandle *handle) {
+    if (fn_12_24990(handle) != 0) {
+        fn_12_24A88(0, 0xFF000111);
     }
-    v0 = 0;
-    }
-    return v0;
+    return handle->playback_state;
 }
-/* fzgx:end fn_12_2D500 */
 
-/* fzgx:begin fn_12_2D58C */
-struct fn_12_2D58C_Copy64 { u32 a[16]; };
-
-
-s32 fn_12_2D58C(u32 arg0, u32 arg1) {
-    s32 t0;
-    t0 = fn_12_24990(arg0);
-    if (t0 != 0) {
-    return ((s32)fn_12_24A88( (u32)(void *)(0), 0xFF000000 + 281));
-    }
-    *(struct fn_12_2D58C_Copy64 *)((u8 *)arg1 + 0) = *(struct fn_12_2D58C_Copy64 *)((u8 *)arg0 + 2380);
-    return 0;
-}
-/* fzgx:end fn_12_2D58C */
-
-/* fzgx:begin fn_12_2D664 */
-/* --- rel/movie_module/fn_12_2D664.c --- */
-
-typedef struct MovieData {
-    u32 values[16];
-} MovieData;
-
-int fn_12_2D664(u8 *base, u8 *out) {
-    if (fn_12_24990(base, out) != 0) {
-        return ((int)fn_12_24A88(0, 0xff000114));
-    } else {
-        *(MovieData *)out = *(MovieData *)(base + 0x90c);
+static int sfset_CanSet(SfdHandle *handle, int condition, int value) {
+    if (condition == 6 && value == 1 && fn_12_2F1B4(handle, 3) == 0) {
         return 0;
     }
+    if (condition == 5 && value == 1 && fn_12_2F1B4(handle, 2) == 0) {
+        return 0;
+    }
+    return 1;
 }
-/* fzgx:end fn_12_2D664 */
 
-/* fzgx:begin fn_12_2D73C */
-/* --- rel/movie_module/fn_12_2D73C.c --- */
-u32 fn_12_2D73C(u8 *base, int index) {
-    u8 *entry = base;
-    entry += index << 2;
-    return *(u32 *)(entry + 0x9a0);
+static void sfset_SetCondDef(SfdHandle *handle, int condition, int value) {
+    if (sfset_CanSet(handle, condition, value) != 0) {
+        handle->conditions_secondary[condition] = value;
+    }
 }
-/* fzgx:end fn_12_2D73C */
 
-/* fzgx:begin fn_12_2D74C */
-/* --- rel/movie_module/fn_12_2D74C.c --- */
+static void sfset_SetCondAll(int condition, int value) {
+    SfdHandle **slot;
+    int i;
+    SfdHandle *handle;
 
-u32 fn_12_2D74C(u8 *base, int index, u32 *out) {
-    u8 *entry = base;
+    slot = lbl_12_bss_7C64.handles;
+    for (i = 0; i < 8; i++, slot++) {
+        handle = *slot;
+        if (handle != 0) {
+            fn_12_2D7DC(handle, condition, value);
+        }
+    }
+    lbl_12_bss_7C64.default_conditions[condition] = value;
+}
 
-    if (base == 0) {
-        *out = lbl_12_bss_7C64[index];
-    } else if (fn_12_24990(base, index, out)) {
-        return ((s32)fn_12_24A88(0, 0xff000113u));
+/* SFD_SetCond */
+int fn_12_2D888(SfdHandle *handle, int condition, int value) {
+    if (handle == 0) {
+        sfset_SetCondAll(condition, value);
     } else {
-        entry += index << 2;
-        *out = *(u32 *)(entry + 0x9a0);
+        if (fn_12_24990(handle) != 0) {
+            return fn_12_24A88(0, 0xFF000112);
+        }
+        fn_12_2D7DC(handle, condition, value);
+        sfset_SetCondDef(handle, condition, value);
     }
     return 0;
 }
-/* fzgx:end fn_12_2D74C */
 
-/* fzgx:begin fn_12_2D7DC */
-/* --- rel/movie_module/fn_12_2D7DC.c --- */
-
-void fn_12_2D7DC(u8 *base, int index, int value) {
-    int allowed;
-
-    if (index == 6 && value == 1 && fn_12_2F1B4(base, 3) == 0) {
-        allowed = 0;
-    } else if (index == 5 && value == 1 && fn_12_2F1B4(base, 2) == 0) {
-        allowed = 0;
-    } else {
-        allowed = 1;
-    }
-
-    if (allowed != 0) {
-        u8 *entry = base;
-        entry += index << 2;
-        *(int *)(entry + 0x9a0) = value;
+/* SFSET_SetCond */
+void fn_12_2D7DC(SfdHandle *handle, int condition, int value) {
+    if (sfset_CanSet(handle, condition, value) != 0) {
+        handle->conditions_primary[condition] = value;
     }
 }
-/* fzgx:end fn_12_2D7DC */
 
-/* fzgx:begin fn_12_2D888 */
-
-int fn_12_2D888(u8 *base, int index, int value) {
-    int allowed;
-
-    if (base == 0) {
-        u32 entry;
-        int i;
-        u8 **p;
-        int offset;
-
-        offset = index << 2;
-        p = (u8 **)((u8 *)&lbl_12_bss_7C64 + 0x204);
-        for (i = 0; i < 8; i++, p++) {
-            entry = (u32)*p;
-            if (entry != 0) {
-                if (((6) == (index)) && value == 1 &&
-                    fn_12_2F1B4((u8 *)entry, 3) == 0) {
-                    allowed = 0;
-                } else if (index == 5 && value == 1 &&
-                           fn_12_2F1B4((u8 *)entry, 2) == 0) {
-                    allowed = 0;
-                } else {
-                    allowed = 1;
-                }
-                if (allowed != 0) {
-                    *(int *)(offset + entry + 0x9a0) = value;
-                }
-            }
-        }
-        *(int *)((u8 *)lbl_12_bss_7C64 + offset) = value;
+/* SFD_GetCond */
+int fn_12_2D74C(SfdHandle *handle, int condition, int *value) {
+    if (handle == 0) {
+        *value = lbl_12_bss_7C64.default_conditions[condition];
     } else {
-        if (fn_12_24990() != 0) {
-            return ((s32)fn_12_24A88(0, 0xff000112));
-        } else {
-            if (((6) == (index)) && value == 1 &&
-                fn_12_2F1B4(base, 3) == 0) {
-                allowed = 0;
-            } else if (index == 5 && value == 1 &&
-                       fn_12_2F1B4(base, 2) == 0) {
-                allowed = 0;
-            } else {
-                allowed = 1;
-            }
-            if (allowed != 0) {
-                u8 *ptr = base;
-                ptr += index << 2;
-                *(int *)(ptr + 0x9a0) = value;
-            }
-
-            if (((6) == (index)) && value == 1 &&
-                fn_12_2F1B4(base, 3) == 0) {
-                allowed = 0;
-            } else if (index == 5 && value == 1 &&
-                       fn_12_2F1B4(base, 2) == 0) {
-                allowed = 0;
-            } else {
-                allowed = 1;
-            }
-            if (allowed != 0) {
-                u8 *ptr = base;
-                ptr += index << 2;
-                *(int *)(ptr + 0xb30) = value;
-            }
+        if (fn_12_24990(handle) != 0) {
+            return fn_12_24A88(0, 0xFF000113);
         }
+        *value = handle->conditions_primary[condition];
     }
     return 0;
 }
-/* fzgx:end fn_12_2D888 */
 
-/* fzgx:begin fn_12_2DA6C */
-/* --- rel/movie_module/fn_12_2DA6C.c --- */
-
-
-u32 fn_12_2DA6C(MovieModule *module) {
-    if (fn_12_24990(module) != 0) {
-        fn_12_24A88(0, (int)0xff000111);
-    }
-    return module->value;
+/* SFSET_GetCond */
+int fn_12_2D73C(SfdHandle *handle, int condition) {
+    return handle->conditions_primary[condition];
 }
-/* fzgx:end fn_12_2DA6C */
+
+/* SFD_GetHdrInf */
+int fn_12_2D664(SfdHandle *handle, SfdPlaybackSettings *output) {
+    if (fn_12_24990(handle) != 0) {
+        return fn_12_24A88(0, 0xFF000114);
+    }
+    *output = handle->playback_settings;
+    return 0;
+}
+
+/* SFD_GetPlyInf */
+int fn_12_2D58C(SfdHandle *handle, SfdPlaybackRuntime *output) {
+    if (fn_12_24990(handle) != 0) {
+        return fn_12_24A88(0, 0xFF000119);
+    }
+    *output = handle->playback_runtime;
+    return 0;
+}
+
+/* SFD_GetTrHn */
+int fn_12_2D500(SfdHandle *handle, int transport, void **output) {
+    void *context;
+
+    if (fn_12_24990(handle) != 0) {
+        return fn_12_24A88(0, 0xFF000117);
+    }
+    context = handle->transports[transport].context;
+    if (context == 0) {
+        *output = 0;
+    } else {
+        *output = *(void **)context;
+    }
+    return 0;
+}
+
+/* Takes the raw bytes of the Sofdec header. */
+int fn_12_2D470(SfdHandle *handle, u8 **data, int *size) {
+    if (fn_12_24990(handle) != 0) {
+        return fn_12_24A88(0, 0xFF00011C);
+    }
+    if (handle->header_state.processed != 0) {
+        *data = handle->header_state.raw_header;
+        *size = handle->header_state.raw_header_size;
+    } else {
+        *data = 0;
+        *size = 0;
+    }
+    return 0;
+}

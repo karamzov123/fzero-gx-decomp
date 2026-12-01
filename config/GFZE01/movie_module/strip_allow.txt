@@ -1,13 +1,33 @@
 # Symbols that the dead-stripping link may remove (tools/rel_forceactive.py, tools/rel_strip_check.py).
 # A static function here is one that MWCC inlined at every call. Retail holds the inlined copy,
 # and the literals or .bss objects the function uses first keep the order its position gives them.
+# A global function here is a CRI library call that retail does not keep because nothing calls it.
+# Its messages are in the retail .rodata at the place its definition gives them.
+MWSFCRE_DestroySfd  # mwsfdcre.c
+MWSFD_CnvFrmHighHalfARGB8888  # mwsfdsfx.c
+MWSFD_CnvFrmLowHalfARGB8888  # mwsfdsfx.c
+MWSFD_MakeTblZ16  # mwsfdsfx.c
+MWSFD_MakeTblZ32  # mwsfdsfx.c
+MWSFSVR_IsSvrBdrHndl  # mwsfdsvr.c
 dctFsriInitTbl  # dct_fsri.c, inlined in DCT_FsriInit
+mwPlyAttachAddInfBuf  # mwsfdsfx.c
+mwPlyAttachM2v  # mwsfdset.c
+mwPlyAttachPicUsrBuf  # mwsfdcre.c
+mwPlyFxCnvFrmMbARGB8888  # mwsfdsfx.c
+mwPlyFxCnvFrmRGB888  # mwsfdsfx.c
+mwPlyFxGetOutZoffset  # mwsfdsfx.c
+mwPlyFxGetOutZscale  # mwsfdsfx.c
+mwPlyFxSetOutZoffset  # mwsfdsfx.c
+mwPlyFxSetOutZscale  # mwsfdsfx.c
+mwPlySetFloatSpeed  # mwsfdset.c
+mwPlySetSpeed  # mwsfdset.c
 mwPlySfdInit  # mwsfdlib.c
 mwPlySfdStandby  # mwsfdply.c
 mwPlyStartSub  # mwsfdsl.c
 mw_sfd_start_ex  # mwsfdply.c
 mwl_convFrmStruct  # mwsfdfrm.c
 mwl_convPtypeFromSFD  # mwsfdfrm.c
+mwl_convPtypeToSFD  # mwsfdfrm.c
 mwsfcre_ArenaMalloc  # mwsfdcre.c
 mwsfcre_AttachPicUsrBuf  # mwsfdcre.c
 mwsfcre_CalcCompoWork  # mwsfdcre.c
@@ -40,26 +60,47 @@ mwsst_DestroyHn  # mwsfdsst.c
 mwsst_IsValid  # mwsfdsst.c
 mwsst_ReleaseLib  # mwsfdsst.c
 mwsst_StopBackend  # mwsfdsst.c
+sfaoap_ChkRet  # sfd_aoap.c
 sfh_is_free  # sfh_main.c, inlined in fn_12_32EAC
+sfpl2_PauseSub  # sfd_pl2.c
+sfply_ChkCrePara  # sfd_ply.c
+sfply_FindFreeHn  # sfd_ply.c
+sfply_GetSupply  # sfd_ply.c
+sfply_InitTsum  # sfd_ply.c
+sfply_IsAudBufFull  # sfd_ply.c
+sfply_IsBpaOff  # sfd_ply.c
+sfply_IsEndTime  # sfd_ply.c
+sfply_IsOverTime  # sfd_ply.c
+sfply_IsPrepared  # sfd_ply.c
+sfply_IsStagnant  # sfd_ply.c
+sfply_IsStartable  # sfd_ply.c
+sfply_IsTermAll  # sfd_ply.c
+sfply_IsTermAny  # sfd_ply.c
+sfply_IsVidBufFull  # sfd_ply.c
+sfply_ResetHn  # sfd_ply.c
+sfply_SetSupply  # sfd_ply.c
+sfply_StatStby  # sfd_ply.c
+sfply_StopHn  # sfd_ply.c
+sfply_StopPlay  # sfd_ply.c
+sfply_StopTr  # sfd_ply.c
+sfpts_Search  # sfd_pts.c
+sfpts_Wrap  # sfd_pts.c
+sfpts_Write  # sfd_pts.c
+sfsee_ExecEstimate  # sfd_see.c
+sfsee_GetInputEndPosition  # sfd_see.c
+sfsee_UpdateByteRate  # sfd_see.c
+sfset_CanSet  # sfd_set.c
+sfset_SetCondAll  # sfd_set.c
+sfset_SetCondDef  # sfd_set.c
+sftim_CallTimeFn  # sfd_tim.c
+sftim_CheckStagnant  # sfd_tim.c
+sftim_IsClockOn  # sfd_tim.c
+sftim_IsFrameClockOn  # sfd_tim.c
+sftim_IsNtscFilm  # sfd_tim.c
+sftim_ToFloat  # sfd_tim.c
+sftim_VbInHn  # sfd_tim.c
+sftrn_CallFinish  # sfd_trn.c
+sftrn_CallInit  # sfd_trn.c
+sfuo_InitCh  # sfd_uo.c
 sfxz_MakeZ16Tbl  # sfx_zmv.c, inlined in fn_12_3A64
 sfxz_MakeZ32Tbl  # sfx_zmv.c, inlined in fn_12_3710
-# A global function here is a CRI library call that retail does not keep because nothing calls it.
-# Its messages are in the retail .rodata at the place its definition gives them.
-MWSFCRE_DestroySfd  # mwsfdcre.c
-MWSFD_CnvFrmHighHalfARGB8888  # mwsfdsfx.c
-MWSFD_CnvFrmLowHalfARGB8888  # mwsfdsfx.c
-MWSFD_MakeTblZ16  # mwsfdsfx.c
-MWSFD_MakeTblZ32  # mwsfdsfx.c
-MWSFSVR_IsSvrBdrHndl  # mwsfdsvr.c
-mwPlyAttachAddInfBuf  # mwsfdsfx.c
-mwPlyAttachM2v  # mwsfdset.c
-mwPlyAttachPicUsrBuf  # mwsfdcre.c
-mwPlyFxCnvFrmMbARGB8888  # mwsfdsfx.c
-mwPlyFxCnvFrmRGB888  # mwsfdsfx.c
-mwPlyFxGetOutZoffset  # mwsfdsfx.c
-mwPlyFxGetOutZscale  # mwsfdsfx.c
-mwPlyFxSetOutZoffset  # mwsfdsfx.c
-mwPlyFxSetOutZscale  # mwsfdsfx.c
-mwPlySetFloatSpeed  # mwsfdset.c
-mwPlySetSpeed  # mwsfdset.c
-mwl_convPtypeToSFD  # mwsfdfrm.c

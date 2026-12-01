@@ -1009,3 +1009,17 @@ Evidence: `docs/TU_COLLAPSE.md`, "Sofdec has one compiler profile".
 - A helper that returns the switch result (`mwl_convFrmStruct`) replaces a one-field struct carrier.
 
 Evidence: `docs/TU_COLLAPSE.md`, "CRI MWPLY uses deferred inlining".
+
+## More on `-inline auto,deferred` (2026-12-01, CRI SFD core)
+
+- `-inline auto` judges a callee by the statements it has in the source. If a helper is factored out of a function that retail calls, the function can
+  become small enough to be inlined: write it in full. If retail has it inlined, factor more.
+- A value that retail loads again in a join needs no volatile view if the source fetches the structure again there (`handle->seek_state.work`, `fn_12_2D008`).
+- A `volatile` member, for a field that another context writes, replaces `opt_propagation off` (`fn_12_2E490`, `fn_12_2EAC4`).
+- A `long` index keeps the `cmpwi 32; bge` guard of an unrolled loop of known length.
+- `return a < b ? a : a - b` in an inlined helper gave the registers of `fn_12_2CF20`; the same choice written with an `if` differs in 6 words.
+- An inlined `(float)x` helper moves the conversion constant ahead of the literal of the statement that calls it.
+- An address that is passed to an inline helper (`&handle->buffers[i].work.ring.pts_queue`) folds into each load; the same address in a local does not.
+- A loop over two pointers, with one of them used after the loop: declare the loop pointer first (`fn_12_2F63C`, no `opt_propagation off`).
+
+Evidence: `docs/TU_COLLAPSE.md`, "The SFD core uses deferred inlining too".

@@ -1040,7 +1040,7 @@ Laws measured here:
 
 Failed or open:
 
-- (MWPLY only: the next section. This is about the SFD core.) `-inline deferred` was tested for Sofdec because `Init` is the last function and first in `.bss`; it puts the version pointer before the work
+- (Superseded for MWPLY and the SFD core by the next two sections: the files were tested in `.text` order.) `-inline deferred` was tested for Sofdec because `Init` is the last function and first in `.bss`; it puts the version pointer before the work
   area (`sfx_lib`) and fails. Forward order with `-inline auto` matches. `sfd_hds.c` and `mwsfdsvr.c` still need `-inline on,noauto`: retail calls
   `fn_12_24570` and `fn_12_24670`, which `auto` inlines. No single inline mode is proven for the library.
 - `DCT_FsriInitSparseTbl` keeps `opt_loop_invariants off`, now marked as a device: nine spellings, four inline modes and eight compilers fail.
@@ -1104,3 +1104,45 @@ Uncertain:
 - `fn_12_3B65C` is placed in `cftyp422_ppc.c` by elimination. The names of the static helpers are not retail's.
 - The compiler stays GC/1.3.2. GC/2.0 gives the same functions for all 14 files; 2.0p1 does not (`fn_12_38DC8`), nor do 1.3 (five files) and 1.2.5. 2.5
   to 2.7 differ only in `fn_12_3763C`, with its device (9 words); without devices the same three functions differ from retail in all of them.
+
+## The SFD core uses deferred inlining too; 11 files build whole, 2026-12-01
+
+CRI numbers its error codes (`0xFF000xxx`) in source order. In the SFD core (movie_module 2166C..2FD9C) they fall as addresses rise, as the MWPLY
+messages do: `sfd_aoap` 1A4 to 1A1, `sfd_pl2` 146 to 141, `sfd_ply` 139 to 131, `sfd_set` 11C to 111. Each file was written whole in the opposite order of
+`.text` with `-inline auto,deferred`, on one typed player handle (`sofdec/sfd_handle.h`, `SfdHandle`, 0x29D8 bytes; its offsets come from retail).
+The earlier test of deferred inlining failed because it kept the source in `.text` order.
+
+| File | `.text` | Was | Owns |
+| --- | --- | --- | --- |
+| `sfd_aoap.c` | 2166C..21C00 | 1 unit | `.rodata` A80..AB8 |
+| `sfd_mem.c` | 24D78..24E94 | 1 unit | `.rodata` B58..B90 |
+| `sfd_pl2.c` | 2ACA8..2B188 | 1 unit and part of another | no data |
+| `sfd_ply.c` | 2B188..2CDD0 | 5 units and part of another | `.rodata` C78..E10, `.data` CF0..D0C |
+| `sfd_pts.c` | 2CDD0..2D008 | part of 1 unit | no data |
+| `sfd_see.c` | 2D008..2D470 | 1 unit (with a function of `sfd_set.c`) | no data |
+| `sfd_set.c` | 2D470..2DAB4 | 1 unit | no data |
+| `sfd_tim.c` | 2DAB4..2F1B4 | 9 units, map | `.rodata` E10..E90, `.bss` 1B730..1B740 |
+| `sfd_trn.c` | 2F1B4..2F8A0 | 1 unit | no data |
+| `sfd_uo.c`, `sfd_vom.c` | 2F8A0..2FD9C | 2 units | `.rodata` E90..F00 |
+
+Boundaries resolved: `fn_12_2B138` is `SFD_GetPaStat` of `sfd_pl2.c` (code 141, after 142 and 143); `fn_12_2CD8C` is `SFPLY_Init` of `sfd_ply.c` (it checks
+the last word, 0x5A5A5A5A, of that file's condition table); `fn_12_2D470` has code 11C, of the `sfd_set.c` group (`sfd_see.c` uses 15x).
+
+`.bss` 1B730..1B740 is four words of `sfd_tim.c` that were two data imports. The four timer fields that the retail code reads again after a call
+(`frame_clock`, `previous_external_sample`, `current_clock_sample`, `clock_sample_scale`) are `volatile` members, which closed `fn_12_2E490` and `fn_12_2EAC4`
+without `opt_propagation off`. `sfd_see.c` loses both volatile views: the header byte rate needed no view once the layout was `SfdHeaderState`, and the last
+fallback takes the work from the handle again.
+
+Closed: code units 1108 -> 1095 (movie_module 130 -> 117), pool-mapped 476 -> 475, `opt_* off` pragmas 553 -> 548, marked devices 538 -> 537 (with the
+unmarked carriers and pragmas of `sfd_ply.c`, `sfd_tim.c`, `sfd_trn.c` and `sfd_uo.c`). No block of the 11 files has a private view of the handle any more. Data units stay
+593 (three imports gone, three left by splitting two of them). Matched data (5,065,905 bytes) and source coverage (2,796 PAL, 3,247 Japan, 7,351 USA functions) are unchanged.
+
+Devices that remain, all marked:
+
+- `sfd_tim.c`: `opt_common_subs off`, a carrier and the written-out `fn_12_2E714` in `fn_12_2DBD4` (44 register words without them), and `dont_inline` on
+  `fn_12_2DEB0` (retail calls it, `-inline auto` expands it).
+- `sfd_pts.c`: three one-field carriers in `fn_12_2CDD0` (17 to 24 words each). `fn_12_2CF20` needs none.
+
+Uncertain: the meaning of handle fields that keep an offset as name; the size of `SfdSeeWork` past what `sfd_see.c` reads; `sftim_ToFloat`, which gives the
+conversion constant its place before 10000.0f, is inferred from that place only. The names of the static helpers are not retail's. `sfd_adxt`, `sfd_mpv`, `sfd_mps` and
+`sfd_buf` still have their old units; `sfd_mpv`'s codes fall too (F1B to F01), so the same method is the next thing to try there.
