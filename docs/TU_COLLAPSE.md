@@ -1224,3 +1224,26 @@ literal, which fits `sfd_adxt.c`, but a file of its own would fit too. `DCT_AcFd
 `sfd_tst`'s names for the `.bss` words are the donor's.
 
 Next: `sfd_mpv` (9 units); then every file outside Sofdec where retail does not pool `.rodata` (see `docs/MWCC_IDIOMS.md`).
+
+### The patched compiler `GC/1.3.2r` stands for `<math.h>` (main_rel, 2026-12-02)
+
+`GC/1.3.2r` is Animal Crossing's patched 1.3.2 (`.rodata` pooling off), not a CodeWarrior release. `enemy_ctrl_b.c` (47 functions, one unit) needed it: stock GC/1.3.2 matches 16. With `msl/math.h` stock
+GC/1.3.2, 2.0 and 2.5 match 47, so the unit is now GC/1.3.2. The other unit on 1.3.2r, `sel_static_disp.c` `fn_1_139D60..13A848`, also matches with the stock compiler and the header (6 of 6); it keeps 1.3.2r
+until that file is collapsed, because the header would go in the prologue of its 40 units.
+
+Survey of the RELs: for each function that uses three or more `.rodata` floats, whether retail loads them one by one or off a base (retail REL relocations). Files that load them one by one
+throughout, and so include `<math.h>`:
+
+| File | Units | Pool-mapped | State |
+| --- | ---: | ---: | --- |
+| `enemy_ctrl_b.c` | 1 | 0 | done here |
+| `sel_static_disp.c` | 40 | 30 | `fn_1_133A8C`, `fn_1_133BD8` and `fn_1_13DA0C` load from one base (arrays, or another file: not checked) |
+| `ghost.c` | 40 | 30 | all of the measured functions |
+| `sound.c` | 25 | 18 | all |
+| `motasglist.c`, `motasglist_b.c` | 1, 7 | 0, 5 | all |
+| `camera.c` | 12 | 5 | one function measured only |
+
+`accessory.c`, `effect.c`, `interview.c`, `sel_b.c`, `pilotpoint.c`, `font.c`, `phys.c` and `memcard.c` pool. The measure is a heuristic (a load from the first object of a base counts as
+pooled); it selects files to test, and the proof is the compile. In these files external float constants and literal maps are not needed once a file builds whole.
+
+objdiff's matched data falls again, to 5,063,617 bytes (the `.rodata` of `enemy_ctrl_b.c`, 0x6B8 bytes, has the 16 weak bytes in front).

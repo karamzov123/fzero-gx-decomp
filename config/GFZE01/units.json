@@ -26477,7 +26477,7 @@
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
-    "mw_version": "GC/1.3.2r",
+    "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-fp_contract",
       "off"

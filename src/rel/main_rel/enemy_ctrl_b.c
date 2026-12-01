@@ -1,3 +1,4 @@
+#include "msl/math.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
