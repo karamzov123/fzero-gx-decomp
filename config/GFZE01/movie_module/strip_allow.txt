@@ -1,0 +1,7 @@
+# Local symbols that the dead-stripping link may remove (tools/rel_strip_check.py).
+# Each entry is a static function that MWCC inlined at every call. Retail holds the inlined copy,
+# and the literals or .bss objects the function uses first keep the order its position gives them.
+dctFsriInitTbl  # dct_fsri.c, inlined in DCT_FsriInit
+sfh_is_free  # sfh_main.c, inlined in fn_12_32EAC
+sfxz_MakeZ16Tbl  # sfx_zmv.c, inlined in fn_12_3A64
+sfxz_MakeZ32Tbl  # sfx_zmv.c, inlined in fn_12_3710

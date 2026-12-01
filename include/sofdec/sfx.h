@@ -3,11 +3,9 @@
 
 #include "types.h"
 
-typedef struct SFXZObject SFXZObject;
+/* CRI SFX/GC Ver.1.24: frame conversion and composition (sfx_*.c). */
 
-typedef void (*SFXZConvertCallback)(u32 *source, void *destination, f32 near_clip, f32 far_clip);
-
-struct SFXZObject {
+typedef struct SFXZObject {
     s32 active;
     s32 z_bit;
     s32 tag_info_set;
@@ -24,8 +22,49 @@ struct SFXZObject {
     u8 reserved_34[8];
     f32 near_clip;
     f32 far_clip;
-    SFXZConvertCallback convert_callback;
-    void *field_48;
-};
+} SFXZObject;
+
+typedef struct SFXAObject {
+    s32 active;
+    s32 need_luminance_update;
+    s32 reverse_luminance;
+    s32 luminance_low;
+    s32 luminance_high;
+} SFXAObject;
+
+typedef struct SFXHandle {
+    s32 active;
+    s32 composition_mode;
+    s32 effect_type;
+    s32 output_width;
+    u8 reserved_10[0x10];
+    SFXZObject *depth;
+    s32 depth_enabled;
+    s32 field_28;
+    SFXAObject *alpha;
+    s32 color_adjustment;
+    s32 table_type;
+    u8 *work_buffers[4];
+    s32 reserved_48[2];
+    void *work;
+    s32 work_size;
+    const char *picture_user_data;
+    s32 picture_user_data_size;
+    s32 frame_number;
+    u8 reserved_64[0x2C];
+} SFXHandle;
+
+typedef void (*SFXErrorCallback)(void *object, const char *message);
+
+typedef struct SFXLibraryWork {
+    s32 active_count;
+    s32 handle_count;
+    SFXErrorCallback error_callback;
+    void *error_object;
+    s32 error_count;
+    s32 ccir_fx;
+    SFXHandle handles[8];
+    u8 reserved_498[0x10];
+} SFXLibraryWork;
 
 #endif

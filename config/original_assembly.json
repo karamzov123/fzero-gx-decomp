@@ -1166,5 +1166,13 @@
       "sha256": "dbab610b01c8f2c9acc301c4acd316900e487c2c30f2b08c967a83255c0a2837",
       "evidence": "The engine boot code (game_main.c) writes fn_80005E0C as a CodeWarrior asm function (nofralloc): retail 0x80005E0C..0x80005EDC is a counted timing loop that reads IBAT0U with mfibatu and clears paired singles with ps_sub around stores to a small-data buffer addressed through its uncached mirror (addis 0x4000), instructions MWCC never emits from C, with no compiler frame."
     }
+  ],
+  "src/rel/movie_module/dct_fsri.c": [
+    {
+      "symbol": "fn_12_52E8",
+      "form": "asm-function",
+      "sha256": "0ff2531e53d9391b04fade83d9f3333ec523f233d4f43e74f4c8cd2e3176351a",
+      "evidence": "Evidenced original assembly (docs/findings/gfze01-assembly-origin-audit.md#movie-gqr): frameless li/oris/mtspr GQR7 leaf; MWCC has no mtspr intrinsic for it. DCT_FsriSetGqr in the CC0 MK Deception decomp is an asm block at this place in dct_fsri.c. It was a standalone .s unit that split dct_fsri.c; the 16 bytes are unchanged."
+    }
   ]
 }

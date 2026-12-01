@@ -4,8 +4,6 @@
 #include "sofdec/cft_y84c44_ppc.h"
 #include "sofdec/cft_yuyv_ppc.h"
 #pragma section RX ".fzgxpool"
-#pragma use_lmw_stmw on
-
 /* --- rel/movie_module/MWSST_StartSj.c --- */
 extern MwsStManager lbl_12_data_E90;
 

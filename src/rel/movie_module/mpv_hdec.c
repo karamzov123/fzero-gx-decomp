@@ -1532,10 +1532,6 @@ s32 fn_12_B9E8(struct fn_12_B9E8_Arg0 *arg0, u32 arg1) {
 
 /* fzgx:begin fn_12_BBC0 */
 /* --- rel/movie_module/fn_12_BBC0.c --- */
-#pragma use_lmw_stmw on
-
-
-
 /* read n bits (n < 32) from the cached big-endian bit window */
 #define GET_BITS(n, dst)                                        \
     if (shift >= 32 - (n)) {                                    \

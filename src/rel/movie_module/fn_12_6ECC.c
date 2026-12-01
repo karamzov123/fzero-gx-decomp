@@ -1,6 +1,4 @@
 #include "types.h"
-#pragma use_lmw_stmw on
-
 /* --- rel/movie_module/fn_12_6ECC.c --- */
 /* --- rel/movie_module/fn_12_6ECC.c --- */
 typedef struct MovieEntry {

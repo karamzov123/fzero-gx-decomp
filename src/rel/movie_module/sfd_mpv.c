@@ -4328,8 +4328,6 @@ void fn_12_28304(SfdHandle *handle, MPVPictureInfo *picture, int pts, int group_
 
 
 /* retail saves r21-r31 with stmw/lmw, as movie_module code does throughout */
-#pragma use_lmw_stmw on
-
 static inline int check_result(fn_12_284F8_2_SfdHandle *handle, int result, int consumed, int error_code) {
     int error;
     switch (result) {
@@ -4931,7 +4929,6 @@ static inline void sfmpv_GoDdelim(SfdHandle *handle, int delimiter_mask) {
     fn_12_22008(handle, handle->video_buffer, consumed);
 }
 
-#pragma use_lmw_stmw on
 int fn_12_28CC4(SfdHandle *handle, s32 active_size, s32 delimiter_type, int *processed) {
     SfdMpvFrameWork *work;
     SfdMpvDecodeTimer *timer = &handle->timer;
@@ -5014,8 +5011,6 @@ int fn_12_28CC4(SfdHandle *handle, s32 active_size, s32 delimiter_type, int *pro
 /* fzgx:end fn_12_28CC4 */
 
 /* fzgx:begin fn_12_29524 */
-#pragma use_lmw_stmw on
-
 /* --- rel/movie_module/fn_12_29524.c --- */
 
 

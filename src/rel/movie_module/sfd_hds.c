@@ -1,434 +1,434 @@
 #include "types.h"
+#include "sofdec/sfd_header.h"
+#include "sofdec/sfh.h"
 
-typedef struct MovieBuffer {
-    u8 data[0x894];
-} MovieBuffer;
+typedef struct SfdSeekWork {
+    u8 pad_00[0x0C];
+    SfdHeaderState header_state;
+} SfdSeekWork;
 
-typedef struct MovieData {
-    u8 pad_00[0x0c];
-    MovieBuffer buffer;
-} MovieData;
+typedef struct SfdHandle {
+    u8 pad_0000[0x78];
+    SfdHeaderState header_state;
+    u8 pad_090C[0x24];
+    s32 audio_element_count;
+    s32 video_element_count;
+    s32 private_element_count;
+    u8 pad_093C[0x2908 - 0x93C];
+    SfdSeekWork *seek_work;
+} SfdHandle;
 
-typedef struct MovieSlotInfo {
-s32 unk_00; s32 unk_04; s32 unk_08; s32 unk_0c;
-s32 unk_10; s32 unk_14; s32 unk_18; s32 unk_1c;
-s32 unk_20; s32 unk_24; s32 unk_28; s32 unk_2c;
-s32 unk_30; s32 unk_34; s32 unk_38; s32 unk_3c;
-s32 unk_40; s32 unk_44; s32 unk_48; s32 unk_4c;
-s32 unk_50; s32 unk_54; s32 unk_58; s32 unk_5c;
-s32 unk_60; s32 unk_64; s32 unk_68; s32 unk_6c;
-s32 unk_70; s32 unk_74; s32 unk_78; s32 unk_7c;
-s32 unk_80; s32 unk_84; s32 unk_88; s32 unk_8c;
-} MovieSlotInfo;
+s32 fn_12_24E94(SfdHandle *handle);
+void *fn_12_57F0(void *destination, const void *source, u32 size);
 
-typedef struct fn_12_245C4_MovieModule {
-    u8 pad_00[0x78];
-    MovieBuffer buffer;
-    u8 pad_90c[0x2908 - 0x90c];
-    MovieData *movie;
-} fn_12_245C4_MovieModule;
-
-typedef struct fn_12_24670_MovieModule {
-    u8 pad_00[0x78];
-    MovieBuffer buffer;
-    u8 pad_90c[0x2908 - 0x90c];
-    MovieData *movie;
-} fn_12_24670_MovieModule;
-
-typedef struct fn_12_24570_MovieModule {
-    u32 unk_00;
-    u8 pad_04[8];
-    u32 unk_0c;
-    u8 pad_10[0x80];
-    u32 unk_90;
-    u8 unk_94[1];
-} fn_12_24570_MovieModule;
-extern int fn_12_32EAC(void *, s32 *);
-extern int fn_12_328CC(void *, s32 *, s32 *);
-extern int fn_12_323B0(void *, s32 *);
-extern int fn_12_32834(void *, s32 *);
-extern int fn_12_327AC(void *, s32 *);
-extern int fn_12_32714(void *, s32 *);
-extern int fn_12_3267C(void *, s32 *);
-extern int fn_12_325F4(void *, s32 *);
-extern int fn_12_3256C(void *, s32 *);
-extern int fn_12_324E4(void *, s32 *);
-extern int fn_12_3245C(void *, s32 *);
-extern int fn_12_32318(void *, s32 *);
-extern int fn_12_32280(void *, s32 *);
-extern int fn_12_321E8(void *, s32 *);
-extern int fn_12_32DBC(void *, u8, s32 *);
-extern int fn_12_320A0(void *, u8, s32 *);
-extern int fn_12_31F44(void *, u8, s32 *);
-extern int fn_12_31DFC(void *, u8, s32 *);
-extern int fn_12_31CA4(void *, u8, s32 *);
-extern int fn_12_31B5C(void *, u8, s32 *);
-extern int fn_12_319EC(void *, u8, s32 *);
-extern int fn_12_31860(void *, u8, s32 *, s32 *);
-extern int fn_12_316A8(void *, u8, s32 *);
-extern int fn_12_32A70(void *, u8, s32 *);
-extern int fn_12_31528(void *, u8, s32 *);
-extern int fn_12_313A8(void *, u8, s32 *);
-extern int fn_12_31224(void *, u8, s32 *);
-extern int fn_12_310A0(void *, u8, s32 *);
-extern int fn_12_30F20(void *, u8, s32 *);
-extern int fn_12_30D8C(void *, u8, s32 *);
-extern int fn_12_30BF8(void *, u8, s32 *);
-extern void * fn_12_3310C();
-extern void fn_12_23F5C(void *arg0, MovieSlotInfo *arg1);
-extern void fn_12_330E0(void *);
-extern int fn_12_24E94(fn_12_245C4_MovieModule *self);
-extern void fn_12_24570(fn_12_24570_MovieModule *self);
-extern void *fn_12_57F0(void *dst, const void *src, u32 size);
-extern int fn_12_24670(fn_12_24670_MovieModule *self, void *arg, int size);
-extern void fn_12_33178();
-extern u8 lbl_12_bss_7A50[520];
-extern void fn_12_331A8(s32, u8 *);
+u8 lbl_12_bss_7A50[0x208];
 
 /* fzgx:begin fn_12_23F00 */
-typedef struct MovieSub {
-    u8 pad_00[0x14];
-    s32 unk_14;
-    void *unk_18;
-} MovieSub;
+s32 fn_12_23F00(SfdHandle *handle) {
+    SfdHeaderState *header = &handle->header_state;
+    SfdHeaderVideoInfo *video = &header->video;
 
-typedef struct fn_12_23F00_MovieModule {
-    u8 pad_00[0x78];
-    s32 unk_78;
-    u8 pad_7c[0x58];
-    u8 unk_d4[1];
-} fn_12_23F00_MovieModule;
-
-void *fn_12_23F00(fn_12_23F00_MovieModule *self) {
-    void *base = (u8 *)self + 0xd4;
-
-    if (self->unk_78 == 0) {
-        return (void *)-1;
+    if (header->processed == 0) {
+        return -1;
     }
-    if (((MovieSub *)base)->unk_14 != 0) {
-        return ((MovieSub *)base)->unk_18;
+    if (video->has_effective_features != 0) {
+        return video->color_type;
     }
-    return (void *)-1;
+    return -1;
 }
 /* fzgx:end fn_12_23F00 */
 
 /* fzgx:begin fn_12_23F34 */
-/* --- rel/movie_module/fn_12_23F34.c --- */
-typedef struct fn_12_23F34_MovieModule {
-    u8 pad_00[0x78];
-    s32 unk_78;
-    u32 unk_7c;
-    u8 *unk_80;
-} fn_12_23F34_MovieModule;
+s32 fn_12_23F34(SfdHandle *handle) {
+    SfdHeaderState *header = &handle->header_state;
 
-u8 *fn_12_23F34(fn_12_23F34_MovieModule *self) {
-    if (self->unk_78 != 0) {
-        return self->unk_80 + self->unk_7c * 0x64;
+    if (header->processed != 0) {
+        return header->mux_version_major * 100 + header->mux_version_minor;
     }
     return 0;
 }
 /* fzgx:end fn_12_23F34 */
 
 /* fzgx:begin fn_12_23F5C */
-/* --- rel/movie_module/fn_12_23F5C.c --- */
-static inline s32 scan(void *movie, s32 first, s32 last, s32 *value) {
+static inline s32 sfhds_SearchStmId(SFHHandle *decoder, s32 first, s32 last, s32 *value) {
     s32 index;
     for (index = first; index <= last; index++) {
-        if (fn_12_32DBC(movie, index, value) != 0 && *value != 0) {
+        if (fn_12_32DBC(decoder, index, value) != 0 && *value != 0) {
             return index;
         }
     }
     return 0;
 }
-void fn_12_23F5C(void *arg0, MovieSlotInfo *arg1) {
-    MovieSlotInfo *out = arg1;
-    void *movie = arg0;
+void fn_12_23F5C(SFHHandle *decoder, SfdHeaderState *header) {
     s32 index;
     s32 value;
-    s32 sp8c; s32 sp88; s32 sp84; s32 sp80;
-    s32 sp7c; s32 sp78; s32 sp74; s32 sp70; s32 sp6c;
-    s32 sp68; s32 sp64; s32 sp60; s32 sp5c; s32 sp58;
-    s32 sp54; s32 sp50; s32 sp4c; s32 sp48; s32 sp44;
-    s32 sp40; s32 sp3c; s32 sp38; s32 sp34; s32 sp30;
-    s32 sp2c; s32 sp28; s32 sp24; s32 sp20; s32 sp1c;
-    s32 sp18; s32 sp14; s32 sp10; s32 sp0c; s32 sp08;
-    if (fn_12_32EAC(movie, &sp8c) == 0) sp8c = 0;
-    if (sp8c == 0) return;
-    if (fn_12_328CC(movie, &sp84, &sp80) == 0) {
-        sp84 = 0; sp80 = 0;
+    s32 is_sfd_header;
+    s32 byte_rate;
+    s32 version_major;
+    s32 version_minor;
+    s32 private_stream_1_exists;
+    s32 private_stream_2_exists;
+    s32 audio_stream_exists;
+    s32 video_stream_exists;
+    s32 effective_features;
+    s32 header_size;
+    s32 pack_type;
+    s32 packet_size_length;
+    s32 pack_size;
+    s32 element_count;
+    s32 audio_element_count;
+    s32 video_element_count;
+    s32 private_element_count;
+    s32 maximum_audio_length;
+    s32 maximum_video_length;
+    s32 maximum_frame_count;
+    s32 audio_codec;
+    s32 audio_layer;
+    s32 audio_channel_count;
+    s32 audio_sample_rate;
+    s32 video_codec;
+    s32 video_bit_rate;
+    s32 video_picture_rate;
+    s32 color_type;
+    s32 picture_type;
+    s32 fixed_flag;
+    s32 sequence_header_fixed_flag;
+    s32 expand;
+    s32 gop_n;
+    s32 gop_m;
+    if (fn_12_32EAC(decoder, &is_sfd_header) == 0) {
+        is_sfd_header = 0;
     }
-    out->unk_04 = sp84;
-    out->unk_08 = sp80;
-    index = out->unk_08 + out->unk_04 * 0x64;
-    if (fn_12_323B0(movie, &sp88) == 0) sp88 = 0;
-    if (index < 0x6e) sp88 = -sp88;
-    out->unk_0c = sp88;
-    if (fn_12_32834(movie, &sp68) == 0) value = -1; else value = sp68;
-    out->unk_10 = value;
-    if (fn_12_327AC(movie, &sp64) == 0) value = -1; else value = sp64;
-    out->unk_14 = value;
-    if (fn_12_32714(movie, &sp60) == 0) value = -1; else value = sp60;
-    out->unk_18 = value;
-    if (out->unk_18 == -1) out->unk_18 = 2;
-    if (fn_12_3267C(movie, &sp5c) == 0) value = -1; else value = sp5c;
-    out->unk_1c = value;
-    if (fn_12_325F4(movie, &sp58) == 0) value = -1; else value = sp58;
-    out->unk_20 = value;
-    if (fn_12_3256C(movie, &sp54) == 0) value = -1; else value = sp54;
-    out->unk_24 = value;
-    if (fn_12_324E4(movie, &sp50) == 0) value = -1; else value = sp50;
-    out->unk_28 = value;
-    if (fn_12_3245C(movie, &sp4c) == 0) value = -1; else value = sp4c;
-    out->unk_2c = value;
-    if (fn_12_32318(movie, &sp48) == 0) value = -1; else value = sp48;
-    out->unk_30 = value;
-    if (fn_12_32280(movie, &sp44) == 0) value = -1; else value = sp44;
-    out->unk_34 = value;
-    if (fn_12_321E8(movie, &sp40) == 0) value = -1; else value = sp40;
-    out->unk_38 = value;
-    if (fn_12_32DBC(movie, 0xbd, &sp7c) != 0 && sp7c != 0) value = 0xbd; else value = 0;
-    out->unk_3c = value;
-    if (fn_12_32DBC(movie, 0xbf, &sp78) != 0 && sp78 != 0) value = 0xbf; else value = 0;
-    out->unk_40 = value;
-    out->unk_44 = scan(movie, 0xc0, 0xdf, &sp74);
-    out->unk_48 = scan(movie, 0xe0, 0xef, &sp70);
-    index = out->unk_44;
+    if (is_sfd_header == 0) return;
+    if (fn_12_328CC(decoder, &version_major, &version_minor) == 0) {
+        version_major = 0; version_minor = 0;
+    }
+    header->mux_version_major = version_major;
+    header->mux_version_minor = version_minor;
+    index = header->mux_version_minor + header->mux_version_major * 0x64;
+    if (fn_12_323B0(decoder, &byte_rate) == 0) byte_rate = 0;
+    if (index < 0x6e) byte_rate = -byte_rate;
+    header->byte_rate = byte_rate;
+    if (fn_12_32834(decoder, &header_size) == 0) {
+        value = -1;
+    } else {
+        value = header_size;
+    }
+    header->header_size = value;
+    if (fn_12_327AC(decoder, &pack_type) == 0) {
+        value = -1;
+    } else {
+        value = pack_type;
+    }
+    header->pack_type = value;
+    if (fn_12_32714(decoder, &packet_size_length) == 0) {
+        value = -1;
+    } else {
+        value = packet_size_length;
+    }
+    header->packet_size_length = value;
+    if (header->packet_size_length == -1) header->packet_size_length = 2;
+    if (fn_12_3267C(decoder, &pack_size) == 0) {
+        value = -1;
+    } else {
+        value = pack_size;
+    }
+    header->pack_size = value;
+    if (fn_12_325F4(decoder, &element_count) == 0) {
+        value = -1;
+    } else {
+        value = element_count;
+    }
+    header->element_count = value;
+    if (fn_12_3256C(decoder, &audio_element_count) == 0) {
+        value = -1;
+    } else {
+        value = audio_element_count;
+    }
+    header->audio_element_count = value;
+    if (fn_12_324E4(decoder, &video_element_count) == 0) {
+        value = -1;
+    } else {
+        value = video_element_count;
+    }
+    header->video_element_count = value;
+    if (fn_12_3245C(decoder, &private_element_count) == 0) {
+        value = -1;
+    } else {
+        value = private_element_count;
+    }
+    header->private_element_count = value;
+    if (fn_12_32318(decoder, &maximum_audio_length) == 0) {
+        value = -1;
+    } else {
+        value = maximum_audio_length;
+    }
+    header->maximum_audio_length = value;
+    if (fn_12_32280(decoder, &maximum_video_length) == 0) {
+        value = -1;
+    } else {
+        value = maximum_video_length;
+    }
+    header->maximum_video_length = value;
+    if (fn_12_321E8(decoder, &maximum_frame_count) == 0) {
+        value = -1;
+    } else {
+        value = maximum_frame_count;
+    }
+    header->maximum_frame_count = value;
+    if (fn_12_32DBC(decoder, 0xbd, &private_stream_1_exists) != 0 && private_stream_1_exists != 0) value = 0xbd; else value = 0;
+    header->private_stream_1 = value;
+    if (fn_12_32DBC(decoder, 0xbf, &private_stream_2_exists) != 0 && private_stream_2_exists != 0) value = 0xbf; else value = 0;
+    header->private_stream_2 = value;
+    header->audio_stream = sfhds_SearchStmId(decoder, 0xc0, 0xdf, &audio_stream_exists);
+    header->video_stream = sfhds_SearchStmId(decoder, 0xe0, 0xef, &video_stream_exists);
+    index = header->audio_stream;
     if (index != 0) {
-        if (fn_12_320A0(movie, index, &sp3c) == 0) value = -1; else value = sp3c;
-        out->unk_4c = value;
-        if (fn_12_31F44(movie, index, &sp38) == 0) value = -1; else value = sp38;
-        out->unk_50 = value;
-        if (fn_12_31DFC(movie, index, &sp34) == 0) value = -1; else value = sp34;
-        out->unk_54 = value;
-        if (fn_12_31CA4(movie, index, &sp30) == 0) value = -1; else value = sp30;
-        out->unk_58 = value;
+        if (fn_12_320A0(decoder, index, &audio_codec) == 0) {
+        value = -1;
+    } else {
+        value = audio_codec;
     }
-    index = out->unk_48;
-    if (fn_12_31B5C(movie, index, &sp2c) == 0) value = -1; else value = sp2c;
-    out->unk_5c = value;
-    if (fn_12_319EC(movie, index, &sp28) == 0) value = -1; else value = sp28;
-    out->unk_60 = value;
-    if (fn_12_31860(movie, index, &out->unk_64, &out->unk_68) == 0) {
-        out->unk_64 = -1; out->unk_68 = -1;
+        header->audio.codec = value;
+        if (fn_12_31F44(decoder, index, &audio_layer) == 0) {
+        value = -1;
+    } else {
+        value = audio_layer;
     }
-    if (fn_12_316A8(movie, index, &sp24) == 0) value = -1; else value = sp24;
-    out->unk_6c = value;
-    if (fn_12_32A70(movie, index, &sp6c) == 0) sp6c = 0;
-    out->unk_70 = (sp6c != 0);
-    if (sp6c != 0) {
-        if (fn_12_31528(movie, index, &sp20) == 0) value = -1; else value = sp20;
-        out->unk_74 = value;
-        if (fn_12_313A8(movie, index, &sp1c) == 0) value = -1; else value = sp1c;
-        out->unk_78 = value;
-        if (fn_12_31224(movie, index, &sp18) == 0) value = -1; else value = sp18;
-        out->unk_7c = value;
-        if (fn_12_310A0(movie, index, &sp14) == 0) value = -1; else value = sp14;
-        out->unk_80 = value;
-        if (fn_12_30F20(movie, index, &sp10) == 0) value = -1; else value = sp10;
-        out->unk_84 = value;
-        if (fn_12_30D8C(movie, index, &sp0c) == 0) value = -1; else value = sp0c;
-        out->unk_88 = value;
-        if (fn_12_30BF8(movie, index, &sp08) == 0) value = -1; else value = sp08;
-        out->unk_8c = value;
+        header->audio.layer = value;
+        if (fn_12_31DFC(decoder, index, &audio_channel_count) == 0) {
+        value = -1;
+    } else {
+        value = audio_channel_count;
     }
-    out->unk_00 = 1;
+        header->audio.channel_count = value;
+        if (fn_12_31CA4(decoder, index, &audio_sample_rate) == 0) {
+        value = -1;
+    } else {
+        value = audio_sample_rate;
+    }
+        header->audio.sample_rate = value;
+    }
+    index = header->video_stream;
+    if (fn_12_31B5C(decoder, index, &video_codec) == 0) {
+        value = -1;
+    } else {
+        value = video_codec;
+    }
+    header->video.codec = value;
+    if (fn_12_319EC(decoder, index, &video_bit_rate) == 0) {
+        value = -1;
+    } else {
+        value = video_bit_rate;
+    }
+    header->video.bit_rate = value;
+    if (fn_12_31860(decoder, index, &header->video.width, &header->video.height) == 0) {
+        header->video.width = -1; header->video.height = -1;
+    }
+    if (fn_12_316A8(decoder, index, &video_picture_rate) == 0) {
+        value = -1;
+    } else {
+        value = video_picture_rate;
+    }
+    header->video.picture_rate = value;
+    if (fn_12_32A70(decoder, index, &effective_features) == 0) effective_features = 0;
+    header->video.has_effective_features = (effective_features != 0);
+    if (effective_features != 0) {
+        if (fn_12_31528(decoder, index, &color_type) == 0) {
+        value = -1;
+    } else {
+        value = color_type;
+    }
+        header->video.color_type = value;
+        if (fn_12_313A8(decoder, index, &picture_type) == 0) {
+        value = -1;
+    } else {
+        value = picture_type;
+    }
+        header->video.picture_type = value;
+        if (fn_12_31224(decoder, index, &fixed_flag) == 0) {
+        value = -1;
+    } else {
+        value = fixed_flag;
+    }
+        header->video.fixed_flag = value;
+        if (fn_12_310A0(decoder, index, &sequence_header_fixed_flag) == 0) {
+        value = -1;
+    } else {
+        value = sequence_header_fixed_flag;
+    }
+        header->video.sequence_header_fixed_flag = value;
+        if (fn_12_30F20(decoder, index, &expand) == 0) {
+        value = -1;
+    } else {
+        value = expand;
+    }
+        header->video.expand = value;
+        if (fn_12_30D8C(decoder, index, &gop_n) == 0) {
+        value = -1;
+    } else {
+        value = gop_n;
+    }
+        header->video.gop_n = value;
+        if (fn_12_30BF8(decoder, index, &gop_m) == 0) {
+        value = -1;
+    } else {
+        value = gop_m;
+    }
+        header->video.gop_m = value;
+    }
+    header->processed = 1;
 }
 /* fzgx:end fn_12_23F5C */
 
 /* fzgx:begin fn_12_24570 */
+void fn_12_24570(SfdHeaderState *header) {
+    SFHHandle *decoder = fn_12_3310C(header->raw_header, header->raw_header_size);
 
-
-void fn_12_24570(fn_12_24570_MovieModule *self) {
-    void *movie;
-
-    movie = fn_12_3310C(self->unk_94, self->unk_90);
-    if (movie != 0) {
-        fn_12_23F5C(movie, (MovieSlotInfo *)(fn_12_24570_MovieModule *)(self));
-        fn_12_330E0(movie);
+    if (decoder != 0) {
+        fn_12_23F5C(decoder, header);
+        fn_12_330E0(decoder);
     }
 }
 /* fzgx:end fn_12_24570 */
 
 /* fzgx:begin fn_12_245C4 */
-/* --- rel/movie_module/fn_12_245C4.c --- */
-
-
-
-
-void fn_12_245C4(fn_12_245C4_MovieModule *self) {
-    MovieBuffer *copy;
-
-    if (self->movie == 0) {
-        copy = 0;
-    } else if (fn_12_24E94(self) > 0) {
-        copy = 0;
-    } else {
-        copy = &self->movie->buffer;
+static inline SfdHeaderState *sfhds_GetSeekHeader(SfdHandle *handle) {
+    if (handle->seek_work == 0) {
+        return 0;
     }
+    if (fn_12_24E94(handle) > 0) {
+        return 0;
+    }
+    return &handle->seek_work->header_state;
+}
 
-    if (copy != 0) {
-        self->buffer = *copy;
-        fn_12_24570( (fn_12_24570_MovieModule *)(void *)(self->buffer.data));
-        *(u32 *)((u8 *)self + 0x930) = *(u32 *)((u8 *)self + 0x9c);
-        *(u32 *)((u8 *)self + 0x934) = *(u32 *)((u8 *)self + 0xa0);
-        *(u32 *)((u8 *)self + 0x938) = *(u32 *)((u8 *)self + 0xa4);
+static inline void sfhds_PublishElementCounts(SfdHandle *handle) {
+    handle->audio_element_count = handle->header_state.audio_element_count;
+    handle->video_element_count = handle->header_state.video_element_count;
+    handle->private_element_count = handle->header_state.private_element_count;
+}
+
+void fn_12_245C4(SfdHandle *handle) {
+    SfdHeaderState *seek_header = sfhds_GetSeekHeader(handle);
+
+    if (seek_header != 0) {
+        handle->header_state = *seek_header;
+        fn_12_24570(&handle->header_state);
+        sfhds_PublishElementCounts(handle);
     }
 }
 /* fzgx:end fn_12_245C4 */
 
 /* fzgx:begin fn_12_24670 */
-/* --- rel/movie_module/fn_12_245C4.c --- */
+s32 fn_12_24670(SfdHandle *handle, const u8 *data, s32 size) {
+    SfdHeaderState *seek_header;
+    s32 copy_size;
 
-
-
-
-/* --- rel/movie_module/fn_12_24670.c --- */
-
-int fn_12_24670(fn_12_24670_MovieModule *self, void *arg, int size) {
-    int copy_size;
-    MovieBuffer *copy;
-
-    if (*(s32 *)self->buffer.data != 0) {
+    if (handle->header_state.processed != 0) {
         return 0;
     }
-
-    copy_size = 0x800;
-    if (size < 0x800) {
+    copy_size = sizeof(handle->header_state.raw_header);
+    if (size < copy_size) {
         copy_size = size;
     }
-    fn_12_57F0((u8 *)self + 0x10c, arg, copy_size);
-    *(u32 *)((u8 *)self + 0x108) = copy_size;
-    fn_12_24570( (fn_12_24570_MovieModule *)(void *)(self->buffer.data));
-    *(u32 *)((u8 *)self + 0x930) = *(u32 *)((u8 *)self + 0x9c);
-    *(u32 *)((u8 *)self + 0x934) = *(u32 *)((u8 *)self + 0xa0);
-    *(u32 *)((u8 *)self + 0x938) = *(u32 *)((u8 *)self + 0xa4);
-
-    if (self->movie == 0) {
-        copy = 0;
-    } else if (fn_12_24E94( (fn_12_245C4_MovieModule *)(fn_12_24670_MovieModule *)(self)) > 0) {
-        copy = 0;
-    } else {
-        copy = (MovieBuffer *)((u8 *)self->movie + 0x0c);
-    }
-    if (copy != 0) {
-        *copy = self->buffer;
+    fn_12_57F0(handle->header_state.raw_header, data, copy_size);
+    handle->header_state.raw_header_size = copy_size;
+    fn_12_24570(&handle->header_state);
+    sfhds_PublishElementCounts(handle);
+    seek_header = sfhds_GetSeekHeader(handle);
+    if (seek_header != 0) {
+        *seek_header = handle->header_state;
     }
     return 1;
 }
 /* fzgx:end fn_12_24670 */
 
 /* fzgx:begin fn_12_24760 */
-/* --- rel/movie_module/fn_12_24760.c --- */
+static inline s32 sfhds_IsSfdHeader(const u8 *data, s32 size) {
+    SFHHandle *decoder;
+    s32 is_sfd_header;
 
-u32 fn_12_24760(void) {
-    void *movie;
-    u32 result;
-
-    movie = fn_12_3310C();
-    if (movie == 0) {
+    decoder = fn_12_3310C(data, size);
+    if (decoder == 0) {
         return 0;
     }
-    if (fn_12_32EAC(movie, (s32 *)(u32 *)(&result)) == 0) {
-        result = 0;
+    if (fn_12_32EAC(decoder, &is_sfd_header) == 0) {
+        is_sfd_header = 0;
     }
-    fn_12_330E0(movie);
-    return result;
+    fn_12_330E0(decoder);
+    return is_sfd_header;
+}
+
+s32 fn_12_24760(const u8 *data, s32 size) {
+    return sfhds_IsSfdHeader(data, size);
 }
 /* fzgx:end fn_12_24760 */
 
 /* fzgx:begin fn_12_247BC */
-/* --- rel/movie_module/fn_12_247BC.c --- */
+static inline s32 sfhds_ReadBytes(const u8 *data, s32 count) {
+    s32 value = *data++;
+    s32 i;
 
-static inline s32 read_bytes(u8 *p, s32 count) {
-    s32 value = *p++;
-    int i;
     for (i = 1; i < count; i++) {
         value <<= 8;
-        value |= *p++;
+        value |= *data++;
     }
     return value;
 }
 
-static inline s32 get_info(const void *data, u32 size) {
-    void *movie;
-    s32 result;
-    movie = fn_12_3310C(data, size);
-    if (movie == 0) return 0;
-    if (fn_12_32EAC(movie, &result) == 0) result = 0;
-    fn_12_330E0(movie);
-    return result;
-}
-
-int fn_12_247BC(void *self, s32 type, u8 *data, s32 size, s32 *out) {
+s32 fn_12_247BC(SfdHandle *handle, s32 type, const u8 *data, s32 size, s32 *header_flag) {
     s32 code;
-    *out = 0;
-    if (type != 2) return 0;
+
+    *header_flag = 0;
+    if (type != 2) {
+        return 0;
+    }
     data -= 6;
     size += 6;
-    code = read_bytes(data, 4);
-    if (code != 0x1bf) {
+    code = sfhds_ReadBytes(data, 4);
+    if (code != 0x1BF) {
         data -= 2;
         size += 2;
-        code = read_bytes(data, 4);
-        if (code != 0x1bf) return 0;
+        code = sfhds_ReadBytes(data, 4);
+        if (code != 0x1BF) {
+            return 0;
+        }
     }
-    if (!get_info(data - 12, size + 12)) return 0;
-    *out = fn_12_24670( (fn_12_24670_MovieModule *)(void *)(self), data - 12, size + 12);
+    if (sfhds_IsSfdHeader(data - 12, size + 12) == 0) {
+        return 0;
+    }
+    *header_flag = fn_12_24670(handle, data - 12, size + 12);
     return 1;
 }
 /* fzgx:end fn_12_247BC */
 
 /* fzgx:begin fn_12_248D4 */
-/* --- rel/movie_module/fn_12_248D4.c --- */
-/* --- rel/movie_module/fn_12_248D4.c --- */
-typedef struct fn_12_248D4_MovieModule {
-    u32 unk_00;
-    u8 pad_04[8];
-    u32 unk_0c;
-    u8 pad_10[0x80];
-    u32 unk_90;
-} fn_12_248D4_MovieModule;
-
-void fn_12_248D4(fn_12_248D4_MovieModule *self) {
-    self->unk_00 = 0;
-    self->unk_0c = 0;
-    self->unk_90 = 0;
+void fn_12_248D4(SfdHeaderState *header) {
+    header->processed = 0;
+    header->byte_rate = 0;
+    header->raw_header_size = 0;
 }
 /* fzgx:end fn_12_248D4 */
 
 /* fzgx:begin fn_12_248E8 */
-/* --- rel/movie_module/fn_12_248E8.c --- */
-/* --- rel/movie_module/fn_12_248E8.c --- */
-typedef struct MovieModule_u1 {
-    u32 unk_00;
-    u32 unk_04;
-    u32 unk_08;
-    u32 unk_0c;
-    u8 pad_10[0x80];
-    u32 unk_90;
-} MovieModule_u1;
-
-void fn_12_248E8(MovieModule_u1 *self) {
-    self->unk_00 = 0;
-    self->unk_04 = 0;
-    self->unk_08 = 0;
-    self->unk_0c = 0;
-    self->unk_90 = 0;
+void fn_12_248E8(SfdHeaderState *header) {
+    header->processed = 0;
+    header->mux_version_major = 0;
+    header->mux_version_minor = 0;
+    header->byte_rate = 0;
+    header->raw_header_size = 0;
 }
 /* fzgx:end fn_12_248E8 */
 
 /* fzgx:begin fn_12_24904 */
-/* --- rel/movie_module/fn_12_24904.c --- */
-
 void fn_12_24904(void) {
     fn_12_33178();
 }
 /* fzgx:end fn_12_24904 */
 
 /* fzgx:begin fn_12_24924 */
-/* --- rel/movie_module/fn_12_24924.c --- */
-
 void fn_12_24924(void) {
-    fn_12_331A8(0x20, lbl_12_bss_7A50);
+    fn_12_331A8(0x20, (SFHHandle *)lbl_12_bss_7A50);
 }
 /* fzgx:end fn_12_24924 */

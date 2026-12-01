@@ -852,7 +852,6 @@ void fn_12_13D0(u32 arg0, struct fn_12_13D0_Arg1 *arg1, u32 arg2) {
 
 /* fzgx:begin fn_12_147C */
 /* WARNING: compiler-diff device, not original code: file-level use_lmw_stmw on (retail prologues use stmw/lmw; 21 of 296 movie_module files carry it, so it may be the vendor build setting of these Sofdec objects, circumstantial); without it 1330 dump lines */
-#pragma use_lmw_stmw on
 #pragma pool_data on
 #pragma readonly_strings on
 #pragma force_active on
@@ -1415,7 +1414,6 @@ void fn_12_1F84(MovieArg0 *arg0, MovieArg1 *arg1, s32 arg2)
 /* fzgx:end fn_12_1F84 */
 
 /* fzgx:begin fn_12_21C8 */
-#pragma use_lmw_stmw on
 #pragma pool_data on
 #pragma readonly_strings on
 

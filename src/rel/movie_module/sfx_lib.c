@@ -1,199 +1,135 @@
 #include "types.h"
+#include "sofdec/sfx.h"
 
-typedef struct Sig_fn_12_48C4_MovieEntry {
- s32 active; u8 unk04[0x38]; f32 unk3c; f32 unk40;
-} Sig_fn_12_48C4_MovieEntry;
+void *memset(void *dst, int value, u32 size);
+SFXZObject *fn_12_48C4(void);
+void fn_12_48A0(SFXZObject *object);
+void fn_12_4934(void);
+void fn_12_4938(void);
+SFXAObject *fn_12_3570(void);
+void fn_12_354C(SFXAObject *object);
+void fn_12_35EC(void);
+void fn_12_35F0(void);
+void fn_12_49F8(void);
+void fn_12_4A18(void);
+void fn_12_3D624(SFXLibraryWork *work);
 
-typedef struct MovieInner {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
-    u32 unk10;
-    u32 unk14;
-} MovieInner;
-extern u32 lbl_12_bss_C;
-extern MovieInner lbl_12_bss_10;
-extern void fn_12_48A0(u32 *value);
-extern void fn_12_354C(void *arg);
-extern u8 lbl_12_rodata_448[160];
-extern Sig_fn_12_48C4_MovieEntry *fn_12_48C4(void);
-extern void *fn_12_3570(void *);
-extern void *memset(void *, int, u32);
-extern s32 lbl_12_bss_8;
-extern void fn_12_4934(void);
-extern void fn_12_35EC(void);
-extern void fn_12_49F8(void);
-extern void fn_12_3D624(MovieInner *);
-extern void fn_12_4A18(void);
-extern void fn_12_4938(void);
-extern void fn_12_35F0(void);
+const char lbl_12_rodata_448[] = "\nCRI SFX/GC Ver.1.24 Build:May  9 2003 15:19:50\n";
+
+s32 lbl_12_bss_8 = 0;
+s32 lbl_12_bss_C = 0;
+SFXLibraryWork lbl_12_bss_10;
+const char *lbl_12_bss_4B8;
 
 /* fzgx:begin fn_12_307C */
-/* --- rel/movie_module/fn_12_307C.c --- */
-
-u32 fn_12_307C(void) {
+s32 fn_12_307C(void) {
     return lbl_12_bss_C;
 }
 /* fzgx:end fn_12_307C */
 
 /* fzgx:begin fn_12_308C */
-/* --- rel/movie_module/fn_12_308C.c --- */
-
-u32 fn_12_308C(void) {
-    return lbl_12_bss_10.unk14;
+s32 fn_12_308C(void) {
+    return lbl_12_bss_10.ccir_fx;
 }
 /* fzgx:end fn_12_308C */
 
 /* fzgx:begin fn_12_309C */
-/* --- rel/movie_module/fn_12_309C.c --- */
-typedef void (*Fn12Callback)(u32, u32);
+void fn_12_309C(SFXHandle *handle, void *frame, const char *message) {
+    SFXErrorCallback callback = lbl_12_bss_10.error_callback;
+    void *object = lbl_12_bss_10.error_object;
 
-void fn_12_309C(u32 a, u32 b, u32 c) {
-    Fn12Callback callback;
-    u32 count;
-    u32 value;
-
-    callback = (Fn12Callback)lbl_12_bss_10.unk8;
-    count = lbl_12_bss_10.unk10;
-    value = lbl_12_bss_10.unkC;
-    lbl_12_bss_10.unk10 = count + 1;
+    lbl_12_bss_10.error_count++;
     if (callback != 0) {
-        callback(value, c);
+        callback(object, message);
     }
 }
 /* fzgx:end fn_12_309C */
 
 /* fzgx:begin fn_12_30E8 */
-/* --- rel/movie_module/fn_12_30E8.c --- */
+void fn_12_30E8(SFXHandle *handle) {
+    if (handle != 0) {
+        SFXZObject *depth = handle->depth;
+        SFXAObject *alpha = handle->alpha;
 
-typedef struct MovieModule {
-    u32 field_00;
-    u8 pad_04[0x1c];
-    void *field_20;
-    u8 pad_24[8];
-    void *field_2c;
-} MovieModule;
-
-void fn_12_30E8(MovieModule *movie) {
-    if (movie != 0) {
-        void *arg0 = movie->field_20;
-        void *arg1 = movie->field_2c;
-
-        movie->field_00 = 0;
-        fn_12_48A0( (u32 *)(void *)(arg0));
-        fn_12_354C(arg1);
-        lbl_12_bss_10.unk0--;
+        handle->active = 0;
+        fn_12_48A0(depth);
+        fn_12_354C(alpha);
+        lbl_12_bss_10.active_count--;
     }
 }
 /* fzgx:end fn_12_30E8 */
 
 /* fzgx:begin fn_12_3148 */
-/* --- rel/movie_module/fn_12_3148.c --- */
-/* --- rel/movie_module/fn_12_3148.c --- */
-typedef struct MovieModule_u1 {
- u32 field_00;
- u32 field_04, field_08, field_0c;
- u8 pad_10[0x10];
- void *field_20;
- u32 field_24, field_28;
- void *field_2c;
- u32 field_30, field_34;
- /* Volatile preserves the retail reload after each address-field store. */
- volatile u32 field_38, field_3c, field_40, field_44;
- u8 pad_48[8];
- u32 field_50;
- s32 field_54;
- u8 pad_58[8];
- s32 field_60;
- u8 pad_64[0x2c];
-} MovieModule_u1;
-static inline void report(u8 *text) {
- Fn12Callback callback;
- u32 count;
- u32 value;
- callback = (Fn12Callback)lbl_12_bss_10.unk8;
- count = lbl_12_bss_10.unk10;
- value = lbl_12_bss_10.unkC;
- lbl_12_bss_10.unk10 = count + 1;
- if (callback != 0) callback(value, (u32)text);
+static inline SFXHandle *sfx_FindFreeHandle(void) {
+    SFXHandle *handle = lbl_12_bss_10.handles;
+    s32 i;
+
+    for (i = 0; i < lbl_12_bss_10.handle_count; i++) {
+        if (handle->active == 0) {
+            return handle;
+        }
+        handle++;
+    }
+    return 0;
 }
-static inline void destroy(MovieModule_u1 *movie) {
- if (movie != 0) {
- void *arg0 = movie->field_20;
- void *arg1 = movie->field_2c;
- movie->field_00 = 0;
- fn_12_48A0(arg0);
- fn_12_354C(arg1);
- lbl_12_bss_10.unk0--;
- }
+static inline s32 sfx_IsEnoughWork(s32 size) {
+    return size >= 0x301f;
 }
-static inline MovieModule_u1 *find_slot(void) {
- MovieModule_u1 *v1 = (MovieModule_u1 *)((u8 *)&lbl_12_bss_10 + 24);
- s32 v0;
- for (v0 = 0; v0 < (s32)lbl_12_bss_10.unk4; v0++) {
- if ((s32)v1->field_00 == 0) return v1;
- v1++;
- }
- return 0;
-}
-MovieModule_u1 *fn_12_3148(u32 arg0, s32 arg1) {
- u8 *p_lbl_12_rodata_448 = lbl_12_rodata_448;
- MovieModule_u1 *v1 = find_slot();
- void *v2;
- if (v1 == 0) return v1;
- switch (arg1 >= 0x301f) {
- default:
- report(p_lbl_12_rodata_448 + 0x34);
- return 0;
- case 1:
- break;
- }
- memset(v1, 0, 0x90);
- v1->field_04 = 0;
- v1->field_08 = 0;
- v1->field_0c = 0;
- v1->field_24 = 1;
- v1->field_28 = 0;
- v1->field_34 = 0;
- v1->field_38 = (arg0 + 31) & ~31;
- v1->field_3c = v1->field_38 + 0x400;
- v1->field_40 = v1->field_3c + 0x400;
- v1->field_44 = v1->field_40 + 0x400;
- v1->field_50 = arg0;
- v1->field_54 = arg1;
- v1->field_60 = -1;
- v1->field_00 = 1;
- v2 = fn_12_48C4();
- if (v2 == 0) {
- report(p_lbl_12_rodata_448 + 0x60);
- destroy(v1);
- return 0;
- }
- v1->field_20 = v2;
- v2 = fn_12_3570(v2);
- if (v2 == 0) {
- report(p_lbl_12_rodata_448 + 0x80);
- destroy(v1);
- return 0;
- }
- v1->field_2c = v2;
- lbl_12_bss_10.unk0++;
- return v1;
+
+SFXHandle *fn_12_3148(void *buffer, s32 buffer_size) {
+    SFXHandle *handle = sfx_FindFreeHandle();
+    SFXZObject *depth;
+    SFXAObject *alpha;
+
+    if (handle == 0) {
+        return handle;
+    }
+    if (sfx_IsEnoughWork(buffer_size) != 1) {
+        fn_12_309C(0, 0, "E201194: sfx_InitHn: work size is short.");
+        return 0;
+    }
+    memset(handle, 0, sizeof(*handle));
+    handle->composition_mode = 0;
+    handle->effect_type = 0;
+    handle->output_width = 0;
+    handle->depth_enabled = 1;
+    handle->field_28 = 0;
+    handle->table_type = 0;
+    handle->work_buffers[0] = (u8 *)(((u32)buffer + 31) & ~31);
+    handle->work_buffers[1] = handle->work_buffers[0] + 0x400;
+    handle->work_buffers[2] = handle->work_buffers[1] + 0x400;
+    handle->work_buffers[3] = handle->work_buffers[2] + 0x400;
+    handle->work = buffer;
+    handle->work_size = buffer_size;
+    handle->frame_number = -1;
+    handle->active = 1;
+    depth = fn_12_48C4();
+    if (depth == 0) {
+        fn_12_309C(0, 0, "E201281: SfxZHn: can't create.");
+        fn_12_30E8(handle);
+        return 0;
+    }
+    handle->depth = depth;
+    alpha = fn_12_3570();
+    if (alpha == 0) {
+        fn_12_309C(0, 0, "E202011: SfxAHn: can't create.");
+        fn_12_30E8(handle);
+        return 0;
+    }
+    handle->alpha = alpha;
+    lbl_12_bss_10.active_count++;
+    return handle;
 }
 /* fzgx:end fn_12_3148 */
 
 /* fzgx:begin fn_12_33BC */
-/* --- rel/movie_module/fn_12_33BC.c --- */
-void fn_12_33BC(u32 a, u32 b) {
-    lbl_12_bss_10.unk8 = a;
-    lbl_12_bss_10.unkC = b;
+void fn_12_33BC(SFXErrorCallback callback, void *object) {
+    lbl_12_bss_10.error_callback = callback;
+    lbl_12_bss_10.error_object = object;
 }
 /* fzgx:end fn_12_33BC */
 
 /* fzgx:begin fn_12_33D0 */
-/* --- rel/movie_module/fn_12_33D0.c --- */
-
 void fn_12_33D0(void) {
     if (lbl_12_bss_8 > 0) {
         fn_12_4934();
@@ -205,39 +141,12 @@ void fn_12_33D0(void) {
 /* fzgx:end fn_12_33D0 */
 
 /* fzgx:begin fn_12_341C */
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-s32 lbl_12_bss_8;
-u32 lbl_12_bss_C;
-MovieInner lbl_12_bss_10;
-u32 lbl_12_bss_10__fzgx_offset_18[292];
-const void *lbl_12_bss_10__fzgx_offset_4A8;
-u32 lbl_12_bss_10__fzgx_offset_4AC;
-u32 lbl_12_bss_4C0[42];
-u32 lbl_12_bss_568[140];
-u32 lbl_12_bss_798[258];
-
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&lbl_12_bss_8;
-    s = *(u8 *)&lbl_12_bss_C;
-    s = *(u8 *)&lbl_12_bss_10;
-    s = *(u8 *)&lbl_12_bss_10__fzgx_offset_18;
-    s = *(u8 *)&lbl_12_bss_10__fzgx_offset_4A8;
-    s = *(u8 *)&lbl_12_bss_10__fzgx_offset_4AC;
-    s = *(u8 *)&lbl_12_bss_4C0;
-    s = *(u8 *)&lbl_12_bss_568;
-    s = *(u8 *)&lbl_12_bss_798;
-}
-#pragma section code_type ".text"
-
 void fn_12_341C(void) {
-    
     if (lbl_12_bss_8 < 1) {
-        lbl_12_bss_10__fzgx_offset_4A8 = lbl_12_rodata_448;
-        memset(&lbl_12_bss_10, 0, 0x4a8);
-        lbl_12_bss_10.unk4 = 8;
-        lbl_12_bss_10.unk14 = 1;
+        lbl_12_bss_4B8 = lbl_12_rodata_448;
+        memset(&lbl_12_bss_10, 0, sizeof(lbl_12_bss_10));
+        lbl_12_bss_10.handle_count = 8;
+        lbl_12_bss_10.ccir_fx = 1;
         fn_12_3D624(&lbl_12_bss_10);
         fn_12_4A18();
         fn_12_4938();

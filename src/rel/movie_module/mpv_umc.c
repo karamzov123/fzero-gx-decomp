@@ -198,8 +198,6 @@ void fn_12_112D4(Stride *stride, Src *src, Dst *dst) {
 /* fzgx:begin fn_12_11860 noprologue */
 #include "types.h"
 #include "sfxmc.h"
-#pragma use_lmw_stmw on
-
 /* --- rel/movie_module/fn_12_11860.c --- */
 typedef struct MovieModule MovieModule;
 typedef void (*MovieCallback)(MovieModule *, s32, void *, void *);

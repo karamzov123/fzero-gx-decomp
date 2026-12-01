@@ -185,7 +185,6 @@ void fn_12_CCB0(const MovieData *movie, u32 *first, u32 *second) {
 /* fzgx:end fn_12_CCB0 */
 
 /* fzgx:begin fn_12_CCC4 */
-#pragma use_lmw_stmw on
 
 
 
@@ -312,28 +311,7 @@ static inline void movie_lc_clear(void *slot) {
 
     if ((lbl_12_bss_528C[18] & 0x10000000) != 0) {
         off = 0;
-        for (i = 32; i != 0; i--) {
-            ppc_dcbi(p, off);
-            ppc_dcbz_l(p, off);
-            off += 32;
-            ppc_dcbi(p, off);
-            ppc_dcbz_l(p, off);
-            off += 32;
-            ppc_dcbi(p, off);
-            ppc_dcbz_l(p, off);
-            off += 32;
-            ppc_dcbi(p, off);
-            ppc_dcbz_l(p, off);
-            off += 32;
-            ppc_dcbi(p, off);
-            ppc_dcbz_l(p, off);
-            off += 32;
-            ppc_dcbi(p, off);
-            ppc_dcbz_l(p, off);
-            off += 32;
-            ppc_dcbi(p, off);
-            ppc_dcbz_l(p, off);
-            off += 32;
+        for (i = 256; i != 0; i--) {
             ppc_dcbi(p, off);
             ppc_dcbz_l(p, off);
             off += 32;
@@ -367,19 +345,7 @@ void fn_12_D038(void) {
     buffer = (void *)lbl_12_bss_528C[20];
     if ((lbl_12_bss_528C[18] & 0x10000000) != 0) {
         v1 = 0;
-        for (v0 = 13; v0 != 0; v0--) {
-            ppc_dcbi(buffer, v1);
-            v1 += 32;
-            ppc_dcbi(buffer, v1);
-            v1 += 32;
-            ppc_dcbi(buffer, v1);
-            v1 += 32;
-            ppc_dcbi(buffer, v1);
-            v1 += 32;
-            ppc_dcbi(buffer, v1);
-            v1 += 32;
-            ppc_dcbi(buffer, v1);
-            v1 += 32;
+        for (v0 = 91; v0 != 0; v0--) {
             ppc_dcbi(buffer, v1);
             v1 += 32;
         }

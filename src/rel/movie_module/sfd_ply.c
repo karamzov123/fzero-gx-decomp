@@ -616,8 +616,6 @@ int fn_12_2B634(struct fn_12_2B634_MovieModule *module) {
 /* fzgx:end fn_12_2B634 */
 
 /* fzgx:begin fn_12_2B6B0 */
-#pragma use_lmw_stmw on
-
 struct fn_12_2B6B0_Copy64 { u32 a[17]; };
 
 static inline void setFlag(int value) { lbl_12_bss_7C64[127]=value; }

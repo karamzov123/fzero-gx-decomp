@@ -994,3 +994,58 @@ Open: `gcci.c` must not define `lbl_80188870` (the code changes), `adx_dcd.c` mu
 `ahx_decode`, `ahx_synthobj`, `ahx_player`, `adx_fs` and `ADXT_InsertHdrSfa` is in first-access order of code that is not there. The second
 `.sdata` word of TRK `exi2` and the `Pad` version strings were not pursued. `tu_own_data.py` now refuses a range whose last symbol the unit
 does not define.
+
+## Sofdec has one compiler profile; nine TUs own their data, 2026-12-01
+
+The CRI version strings of movie_module's DCT, MPV, SFD and MWSFD libraries carry `Append: MW2407 GC05Sep2002Patch3`. MWCC's
+`__MWERKS__` is 0x2407 for GC/1.3.2 to 2.7 and not for 1.2.5 (0x2301) or 1.3 (0x2406), so every Sofdec unit held on GC/1.2.5 or GC/1.3 had the
+wrong profile. Measured over the 784 functions compiled from the current sources: GC/1.3.2 with `-use_lmw_stmw on` reproduces 779. The
+per-function settings (`-use_lmw_stmw` off, `-sdata 8`, `-O4,s`, GC/1.2.5, GC/1.3, GC/2.7) were artefacts of untyped source. 86 units took the
+single profile with identical objects in all three regions; `fn_12_21C00`, `fn_12_2E7C8`, the REL's own `_prolog.c` and `dct_fsri.c` (GC/2.7) stay.
+
+| File | `.text` | Was | Owns now |
+| --- | --- | --- | --- |
+| `sfx_lib.c` | 307C..34A8 | 2 units, primer, map | `.rodata` 448..4E8, `.bss` 8..4C0 |
+| `sfx_alp.c` | 34A8..3630 | parts of 2 crossing units | `.bss` 4C0..568 |
+| `sfx_zmv.c` | 3630..4980 | parts of 2 units, primer, map | `.rodata` 4E8..590, `.bss` 568..798 |
+| `dct_ver.c` | 4E14..4E28 | 1 unit, BSS only | `.rodata` 5B8..610, `.bss` BA0..BA8 |
+| `dct_fsri.c` | 4E28..57F0 | 2 units and a `.s` unit, 2 maps | `.rodata` 610..668, `.data` 0..30, `.bss` BA8..4DB0 |
+| `sfd_hds.c` | 23F00..24950 | 2 units (GC/1.2.5 and 1.3.2) | `.bss` 7A50..7C58 |
+| `sfd_lib.c` | 24950..24D78 | 2 units, primer, map | `.rodata` B00..B58, `.bss` 7C58..7E88 |
+| `sfh_main.c` | 30BF8..332DC | 2 units and part of a crossing unit, primer, map | `.rodata` 10A8..1100, `.data` D10..D38, `.bss` 1B758..1B770 |
+| `mpv_cmc.c` | 8AEC..8BD8 | 2 units (GC/1.2.5 and 1.3.2) | no data |
+
+`mpv_dec.c`, `mwsfdsvr.c` and `mpv_lib.c`'s C half then merged unchanged except for `mpv_lib.c`'s two cache loops, which are plain 256- and
+91-iteration loops that MWCC unrolls. Three partial runs merged in `mwsfdsl.c`, `sfd_tim.c` and `sfx_cnv.c`. Closed: code units 1139 -> 1123,
+one-unit REL TU files 95 -> 107 (of 158 -> 161), pool-mapped units 494 -> 486, primer files 86 -> 82, data units 605 -> 599, standalone assembly
+units 14 -> 13 (`fn_12_52E8` is an `asm` function of `dct_fsri.c`, bytes unchanged), and the `opt_dead_assignments` device of `fn_12_3570`, the
+`PPC_CNTLZW` in `sfh_main.c` and 15 redundant `use_lmw_stmw` pragmas are gone. The nine files share `sofdec/sfx.h`, `sfh.h` and `sfd_header.h`.
+Matched data is unchanged (5,065,905 bytes) and source coverage per region is unchanged (2,796 PAL, 3,247 Japan, 7,351 USA functions).
+Shapes and field names come from the CC0 MK Deception Sofdec sources; layouts, calls and bytes are GX's.
+
+Laws measured here:
+
+- **`= 0` decides `.bss` order.** MWCC emits a scalar initialized to zero at its definition, in definition order, ahead of the tentative
+  definitions, which follow in first-access order. `s32 a = 0; s32 b = 0; Work w; const char *v;` gives retail's `a, b, w, v` with no primer.
+  An aggregate with `= {0}` goes to `.data` instead.
+- **A removed static function leaves its order behind.** MWCC inlines a small or once-called `static` function and still emits it; mwld strips it
+  (`-strip_partial`), but its literals and `.bss` objects keep the place its position gave them. `sfxz_MakeZ32Tbl` before its caller puts the doubles
+  ahead of the caller's strings; `dctFsriInitTbl` before `DCT_FsriInitSparseTbl` puts `BB0` ahead of `DB0`. `config/GFZE01/movie_module/strip_allow.txt`
+  names the four. Earlier notes ("first-access order of code that is not there") describe the same thing.
+- **`const` on a pointer parameter moves loads past stores.** `fn_12_365C` looked GC/1.3.2-only; without `const` every version matches.
+  `DCT_FsriInitScanTbl` keeps `const` and needs GC/2.5 or later, so the Sofdec compiler may be 2.5 to 2.7 throughout; no other function decides it.
+- Typed members replace compiler overrides: `&header->video` in `fn_12_23F00`, `output->blocks` in `fn_12_8B0C` and a single `result` in `fn_12_2ED74`
+  were the three functions that only matched GC/1.2.5 or (lmw off) single-function settings.
+- `return object;` in an early exit (`fn_12_3570`) keeps the store scheduling that needed `opt_dead_assignments off`.
+
+Failed or open:
+
+- `-inline deferred` was tested for Sofdec because `Init` is the last function and first in `.bss`; it puts the version pointer before the work
+  area (`sfx_lib`) and fails. Forward order with `-inline auto` matches. `sfd_hds.c` and `mwsfdsvr.c` still need `-inline on,noauto`: retail calls
+  `fn_12_24570` and `fn_12_24670`, which `auto` inlines. No single inline mode is proven for the library.
+- `DCT_FsriInitSparseTbl` keeps `opt_loop_invariants off`, now marked as a device: nine spellings, four inline modes and eight compilers fail.
+- `dct_ac.c`: a static `dctac_Cos` and a removed `DCT_AcFdctDouble` give retail's literal and `.bss` order exactly, but MWCC then pools the doubles
+  off one base (it does so from three distinct doubles; retail loads four separately). Same shape in `fn_12_2FE60`. Not changed.
+- `sfd_buf.c` is one word short as one unit (`fn_12_21C00`, `li r29,0` against `mr r29,r31`); 19 spellings. `sfd_tst.c` stays two units.
+- The other multi-unit Sofdec files now fail only on duplicate struct tags and prototypes, not on flags.
+- The extent of `lbl_12_bss_7A50` (0x204 to 0x208 bytes; 32 handles use 0x200) and the names of `stride_250`/`stride_252` are not recovered.

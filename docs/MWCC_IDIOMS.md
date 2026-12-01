@@ -986,3 +986,12 @@ the numbers describe the tested variants, not guarantees for other TUs or profil
 - A volatile snapshot read: every non-volatile spelling moves the load (`fn_1_48D80`, `fn_1_53830`).
 - Spelling one field two ways, or casting at one site, can match but is itself a device; not taken
   (`fn_1_D47F0`).
+
+## `.bss` and literal order without primers (2026-12-01, Sofdec)
+
+- `s32 a = 0;` is emitted to `.bss` at its definition, in definition order, ahead of the tentative definitions (first-access order).
+- A `static` function that MWCC inlines everywhere is still emitted and later stripped by mwld; its literals and first accesses keep their place.
+  Look for a missing static helper before adding a primer, and list it in the module's `strip_allow.txt`.
+- A `const` pointer parameter lets the scheduler move loads past stores; drop it before trying another compiler version.
+
+Evidence: `docs/TU_COLLAPSE.md`, "Sofdec has one compiler profile".

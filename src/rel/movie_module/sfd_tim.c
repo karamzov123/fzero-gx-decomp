@@ -1507,16 +1507,18 @@ s32 fn_12_2ED74(fn_12_2ED74_MovieModuleState *state, s32 value) {
     s32 third = state->field_258;
     s32 first_sum;
     s32 second_sum;
+    s32 result;
 
     first_sum = first + second;
     second_sum = first + third;
     if (value < first_sum) {
-        return first_sum;
+        result = first_sum;
+    } else if (value < second_sum) {
+        result = second_sum;
+    } else {
+        result = 0x7fffffff;
     }
-    if (value < second_sum) {
-        return second_sum;
-    }
-    return 0x7fffffff;
+    return result;
 }
 /* fzgx:end fn_12_2ED74 */
 

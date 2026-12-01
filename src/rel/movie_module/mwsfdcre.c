@@ -3125,7 +3125,6 @@ static inline int fn_12_38704_mwsfcre_CalcFrameSize(int source_width, int source
     return luma_size + chroma_size * 2 + 0x20;
 }
 
-#pragma use_lmw_stmw on
 #pragma opt_propagation off
 
 /* Adds up the sizes fn_12_3763C allocates for these parameters; work_<off> are the sizes fn_12_3763C keeps at

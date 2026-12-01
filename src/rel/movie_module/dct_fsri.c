@@ -1,30 +1,41 @@
 #include "types.h"
 #include "sofdec/mpvidct_ppc.h"
 
-typedef struct MPVBlockCtx {
-    s8 coded[0x2C];
+typedef struct DctFsriParams {
+    s8 coded[0x28];
+    s32 coded_block_pattern;
     f32 *coefficients;
     u32 **outputs;
     u8 pad_34[0x14];
     f32 *work;
-} MPVBlockCtx;
-extern void fn_12_4F3C(MPVBlockCtx *ctx, s32 mask);
-extern f32 lbl_12_data_0[12];
-extern void *memset(void *dst, int value, u32 size);
-extern void fn_12_4D14(void);
-extern void fn_12_4CEC(void *arg0, void *arg1);
-extern double lbl_12_bss_BB0[64];
-extern void * fn_12_4E14(void);
-extern const double lbl_12_rodata_610[8];
-extern const char *lbl_12_bss_BA8;
-extern void DCT_FsriInitSparseTbl(void);
+    u8 pad_4C[8];
+} DctFsriParams;
+
+void *memset(void *dst, int value, u32 size);
+const char *fn_12_4E14(void);
+void fn_12_4D14(void);
+void fn_12_4CEC(const double *input, double *output);
+
+const double lbl_12_rodata_610[8] = {
+    0.35355339059327379, 0.49039264020161522, 0.46193976625564337, 0.41573480615127262,
+    0.35355339059327379, 0.27778511650980109, 0.19134171618254489, 0.097545161008064138,
+};
+
+f32 lbl_12_data_0[12] = {
+    1.41421354f, 1.41421354f, 2.61312604f, 2.61312604f, 1.08239222f, 1.08239222f,
+    0.765366852f, 0.765366852f, 0.5f, 0.5f, -0.5f, -0.5f,
+};
+
+const char *lbl_12_bss_BA8 = 0;
+double lbl_12_bss_BB0[64];
+float lbl_12_bss_DB0[64][64];
 
 /* fzgx:begin DCT_FsriInitScanTbl */
-/* --- rel/movie_module/DCT_FsriInitScanTbl.c --- */
-static inline int DCT_FsriInitScanTbl_dctFsriScanIndex(int index) {
+static inline int dctFsriScanIndex(int index) {
     int row = index / 8;
     int offset = index % 8;
     int result;
+
     if ((row % 2) == 0) {
         offset *= 2;
     } else {
@@ -39,44 +50,32 @@ static inline int DCT_FsriInitScanTbl_dctFsriScanIndex(int index) {
     return result;
 }
 
+static inline void dctFsriStoreSparseCoefficient(int coefficient, int index, const double *value) {
+    lbl_12_bss_DB0[dctFsriScanIndex(coefficient)][index] = *value;
+}
+
+void fn_12_4F3C(DctFsriParams *ctx, s32 mask);
+
 void DCT_FsriInitScanTbl(const signed char source[64], signed char destination[64]) {
     int index;
+
     for (index = 0; index < 64; index++) {
-        destination[index] = (signed char)DCT_FsriInitScanTbl_dctFsriScanIndex(source[index]);
+        destination[index] = dctFsriScanIndex(source[index]);
     }
 }
 /* fzgx:end DCT_FsriInitScanTbl */
 
 /* fzgx:begin fn_12_4F18 */
-/* --- rel/movie_module/fn_12_4F18.c --- */
-typedef struct MovieModule {
-    u8 pad_28[0x28];
-    void *field_28;
-} MovieModule;
-
-
-void fn_12_4F18(MovieModule *module) {
-    fn_12_4F3C( (MPVBlockCtx *)(MovieModule *)(module), (s32)(void *)(module->field_28));
+void fn_12_4F18(DctFsriParams *params) {
+    fn_12_4F3C(params, params->coded_block_pattern);
 }
 /* fzgx:end fn_12_4F18 */
 
 /* fzgx:begin fn_12_4F3C */
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".data") f32 lbl_12_data_0[12] __attribute__((aligned(8))) = {
-    1.41421354f, 1.41421354f, 2.61312604f, 2.61312604f, 1.08239222f, 1.08239222f, 0.765366852f, 0.765366852f, 0.5f, 0.5f, -0.5f, -0.5f
-};
-#pragma explicit_zero_data reset
-
-/* --- rel/movie_module/fn_12_4F3C.c --- */
-
-
 /* Inverse DCT of the six blocks of a macroblock. `mask` has one bit per block, top bit first; a block
  * whose `coded` flag is clear has only a DC coefficient and is filled with its rounded value. The
  * register variables are declared in the order that gives retail's registers. */
-void fn_12_4F3C(MPVBlockCtx *ctx, s32 mask) {
+void fn_12_4F3C(DctFsriParams *ctx, s32 mask) {
     register s32 n;
     register s8 *flag;
     register f32 *tbl;
@@ -178,138 +177,82 @@ void fn_12_4F3C(MPVBlockCtx *ctx, s32 mask) {
 /* fzgx:end fn_12_4F3C */
 
 /* fzgx:begin fn_12_52C4 */
-/* --- rel/movie_module/fn_12_52C4.c --- */
-void fn_12_52C4(void *arg) {
-    fn_12_4F3C(arg, -1);
+void fn_12_52C4(DctFsriParams *params) {
+    fn_12_4F3C(params, -1);
 }
 /* fzgx:end fn_12_52C4 */
 
+/* fzgx:begin fn_12_52E8 */
+/* GQR7 = s16 load and store, scale 0: frameless li/oris/mtspr leaf (docs/findings/gfze01-assembly-origin-audit.md). */
+asm void fn_12_52E8(void) {
+    nofralloc
+    li r0, 7
+    oris r0, r0, 7
+    mtspr GQR7, r0
+    blr
+}
+/* fzgx:end fn_12_52E8 */
+
 /* fzgx:begin DCT_FsriInitSparseTbl */
-float lbl_12_bss_DB0[64][64] __attribute__((aligned(16)));
+static void dctFsriInitTbl(void) {
+    int row;
+    int column;
 
-#pragma opt_loop_invariants off
-
-/* --- rel/movie_module/DCT_FsriInitSparseTbl.c --- */
-
-
-
-
-static inline int DCT_FsriInitSparseTbl_dctFsriScanIndex(int index) {
-    int row = index / 8;
-    int offset = index % 8;
-    int result;
-    if ((row % 2) == 0) {
-        offset *= 2;
-    } else {
-        row--;
-        offset = offset * 2 + 1;
-    }
-    result = offset + row * 8;
-    if ((result < 0) || (result >= 256)) {
-        while (1) {
+    for (row = 0; row < 8; row++) {
+        for (column = 0; column < 8; column++) {
+            lbl_12_bss_BB0[row * 8 + column] = lbl_12_rodata_610[row] * lbl_12_rodata_610[column];
         }
     }
-    return result;
 }
 
-static inline void dctFsriStoreSparseCoefficient(int coefficient, int index, const double *value) {
-    lbl_12_bss_DB0[DCT_FsriInitSparseTbl_dctFsriScanIndex(coefficient)][index] = (float)*value;
-}
-
+/* WARNING: compiler-diff device, not original code: retail recomputes the scan index in the inner loop. */
+#pragma opt_loop_invariants off
 void DCT_FsriInitSparseTbl(void) {
-    union DctCoefficientMatrix {
-        double matrix[8][8];
-        double coefficients[64];
-    } source, destination;
+    double source[64];
+    double destination[64];
     int coefficient;
+
     memset(lbl_12_bss_DB0, 0, sizeof(lbl_12_bss_DB0));
     fn_12_4D14();
     for (coefficient = 0; coefficient < 64; coefficient++) {
         int index;
         for (index = 0; index < 64; index++) {
             if (index == coefficient) {
-                source.coefficients[index] = 1.0 / lbl_12_bss_BB0[index];
+                source[index] = 1.0 / lbl_12_bss_BB0[index];
             } else {
-                source.coefficients[index] = 0.0;
+                source[index] = 0.0;
             }
         }
-        fn_12_4CEC(source.matrix, destination.matrix);
+        fn_12_4CEC(source, destination);
         for (index = 0; index < 64; index++) {
-            dctFsriStoreSparseCoefficient(coefficient, index, &destination.coefficients[index]);
+            dctFsriStoreSparseCoefficient(coefficient, index, &destination[index]);
         }
     }
 }
 /* fzgx:end DCT_FsriInitSparseTbl */
 
 /* fzgx:begin fn_12_5548 */
-/* --- rel/movie_module/fn_12_5548.c --- */
-/* --- rel/movie_module/fn_12_5548.c --- */
+#pragma opt_loop_invariants reset
 
-void fn_12_5548(void *dst) {
-    memset(dst, 0, 0x54);
+void fn_12_5548(DctFsriParams *params) {
+    memset(params, 0, sizeof(*params));
 }
 /* fzgx:end fn_12_5548 */
 
 /* fzgx:begin DCT_FsriInitScaleTbl */
-/* --- rel/movie_module/DCT_FsriInitScaleTbl.c --- */
-
 void DCT_FsriInitScaleTbl(float scale_table[64]) {
     int index;
+
     for (index = 0; index < 64; index++) {
-        scale_table[DCT_FsriInitSparseTbl_dctFsriScanIndex(index)] = (float)lbl_12_bss_BB0[index];
+        scale_table[dctFsriScanIndex(index)] = lbl_12_bss_BB0[index];
     }
 }
 /* fzgx:end DCT_FsriInitScaleTbl */
 
 /* fzgx:begin DCT_FsriInit */
-/* --- rel/movie_module/DCT_FsriInit.c --- */
-
-
-
-
 void DCT_FsriInit(void) {
-    int row;
-    int column;
-    lbl_12_bss_BA8 = ((const char *)fn_12_4E14());
-    for (row = 0; row < 8; row++) {
-        for (column = 0; column < 8; column++) {
-            lbl_12_bss_BB0[row * 8 + column] = lbl_12_rodata_610[row] * lbl_12_rodata_610[column];
-        }
-    }
+    lbl_12_bss_BA8 = fn_12_4E14();
+    dctFsriInitTbl();
     DCT_FsriInitSparseTbl();
 }
-
-#define READ_BITS(n, dst) \
-    if ((s32)v5 >= 32 - (n)) { \
-        v5 -= 32 - (n); \
-        if (v5 != 0) { \
-            v10 |= v7 >> ((n) - v5); \
-            (dst) = v10 >> (32 - (n)); \
-            v10 = v7 << v5; \
-        } else { \
-            (dst) = v10 >> (32 - (n)); \
-            v10 = v7; \
-        } \
-        v7 = *(u32 *)v8; \
-        v8 += 4; \
-    } else { \
-        (dst) = v10 >> (32 - (n)); \
-        v10 <<= (n); \
-        v5 += (n); \
-    }
-#define SKIP_BITS(n) \
-    v5 += (n); \
-    if ((s32)v5 >= 32) { \
-        v5 -= 32; \
-        v10 = v7 << v5; \
-        v7 = *(u32 *)v8; \
-        v8 += 4; \
-    } else { \
-        v10 <<= (n); \
-    }
-#define PEEK_BITS(n, dst) \
-    (dst) = v10 >> (32 - (n)); \
-    if ((s32)v5 > 32 - (n)) { \
-        (dst) |= v7 >> (64 - (n) - v5); \
-    }
 /* fzgx:end DCT_FsriInit */

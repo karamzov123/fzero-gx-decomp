@@ -1606,8 +1606,6 @@ extern s32 fn_12_6ECC(s32 count, void *memory);
 extern u8 lbl_12_bss_7E8C[6164];
 extern s32 fn_12_24990(u32 arg0);
 
-#pragma use_lmw_stmw on
-
 typedef struct MpsHandle MpsHandle;
 
 typedef struct MpsValues {

@@ -2580,7 +2580,6 @@ static inline int sfadxt_SearchFrmTop(SfdHandle *handle, const unsigned char *da
     return offset - data;
 }
 
-#pragma use_lmw_stmw on
 void fn_12_20B90(SfdHandle *handle, const unsigned char *data, int size, int *consumed) {
     SfdAdxtWork *work;
     int excluded;
@@ -2926,7 +2925,6 @@ static inline int sfadxt_SearchEndcode(const unsigned char *data, int limit, int
     return scanned;
 }
 
-#pragma use_lmw_stmw on
 void fn_12_20CE8(SfdHandle *handle, const unsigned char *data, int size, int *consumed) {
     int block_size;
     int bytes_per_frame;
