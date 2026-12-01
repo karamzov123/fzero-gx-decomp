@@ -1034,3 +1034,15 @@ Evidence: `docs/TU_COLLAPSE.md`, "The SFD core uses deferred inlining too".
 - A word-by-word score must add the difference in size: a wrapper that was not inlined scored 6 on a 0x324-byte function.
 
 Evidence: `docs/TU_COLLAPSE.md`, "sfd_buf, sfd_con and sfd_mps build whole".
+
+## `.rodata` that retail does not pool (2026-12-02)
+
+- A file that defines an `extern inline` (or `inline`) function with a function-local `static const` object, used or not, gets a weak object at the start of `.rodata`, and MWCC then loads every
+  literal, string and constant of that section by itself. `.data` and `.bss` are still addressed off one base. `static inline`, a non-`const` local or a later definition of the function has no effect.
+- MSL's `math.h` has such a function (`sqrtf`). So unpooled `.rodata` with pooled `.bss`/`.data` means that the file includes `<math.h>` (`include/msl/math.h`); it is not `-pool off`, an optimizer pragma
+  or a set of external constants. The weak names (`_half$localstatic3$sqrtf`, `_three$localstatic4$sqrtf`) go in the module's `strip_allow.txt`.
+- Test: compile the file with the header; `-pool off` gives the same `.rodata` code but changes `.bss`/`.data` too.
+- An `s64` to `double` cast calls `__cvt_sll_dbl`; an explicit call in lifted code is that cast. `__div2i` is a 64-bit division.
+- A value that is assigned from a ternary in an inlined helper (`return a > b ? a - 1 : a;`) takes another register than the same choice with two returns (`fn_12_2FE60`).
+
+Evidence: `docs/TU_COLLAPSE.md`, "sfd_adxt, sfd_tst and dct_ac build whole".

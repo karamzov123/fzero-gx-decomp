@@ -4,6 +4,7 @@
 #include "types.h"
 #include "sofdec/sfd_header.h"
 #include "sofdec/sfd_header_inf.h"
+#include "sofdec/sftst.h"
 #include "sofdec/sj.h"
 
 /* CRI SFD (Sofdec core), GX version 1.852. Names come from the CC0 MK Deception reconstruction of a
@@ -148,7 +149,8 @@ typedef struct SfdTimerState {
     volatile int previous_external_sample;
     volatile int current_clock_sample;
     volatile int clock_sample_scale;
-    u8 unknown_2A0[0x1E0];
+    SFTST_Work test_work;
+    u8 unknown_460[0x20];
 } SfdTimerState;
 
 /* One picture time stamp of a ring buffer. */
@@ -261,7 +263,8 @@ struct SfdAudioOutput {
     int (*get_pan)(SfdHandle *handle, int channel, SfdAudioOutput *output);
     void (*set_volume)(SfdHandle *handle, int volume, SfdAudioOutput *output);
     int (*get_volume)(SfdHandle *handle, SfdAudioOutput *output);
-    int reserved_14[2];
+    void (*set_speed)(SfdHandle *handle, int speed);
+    int reserved_18;
 };
 
 typedef struct SfdUserOutput {
@@ -275,6 +278,16 @@ typedef struct SfdSeeHead {
     int byte_rate;
     int field_08;
 } SfdSeeHead;
+
+/* What the audio transport (sfd_adxt.c) keeps of a stream for a seek. */
+typedef struct SfdSeeAudio {
+    int active;
+    int byte_rate;
+    int field_08;
+    int channel_count;
+    int sample_rate;
+    int sample_count;
+} SfdSeeAudio;
 
 typedef struct SfdSeeTiming {
     int byte_rate;
@@ -321,8 +334,8 @@ typedef struct SfdSeeWork {
     SfdSeeSystem system;
     SfdSeeHead video;
     u8 unknown_0AD0[0x22C];
-    SfdSeeHead audio;
-    u8 unknown_0D08[0x8C];
+    SfdSeeAudio audio;
+    u8 unknown_0D14[0x80];
     SfdSeeTiming timing;
 } SfdSeeWork;
 
@@ -364,7 +377,8 @@ struct SfdHandle {
     SfdVideoFrame video_frames[16];
     SfdTransportState transports[9];
     int mps_work[0x80];
-    u8 unknown_1F04[0x9B4];
+    u8 unknown_1F04[0x908];
+    int adxt_work[0x2B];
     SfdAudioOutput audio_output;
     SfdUserOutput user_output;
     SfdSeekState seek_state;

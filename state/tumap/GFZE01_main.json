@@ -4552,7 +4552,7 @@
         "__shl2i",
         "__shr2u",
         "__shr2i",
-        "fn_80079D74",
+        "__cvt_sll_dbl",
         "__cvt_dbl_usll"
       ],
       "how": {

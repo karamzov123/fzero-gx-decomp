@@ -1189,3 +1189,38 @@ Uncertain:
   MPS work is not recovered.
 
 Next: `sfd_adxt` (8 units) and `sfd_mpv` (9 units, codes F1B to F01).
+
+## sfd_adxt, sfd_tst and dct_ac build whole; unpooled literals mean `<math.h>`, 2026-12-02
+
+Retail loads the `.rodata` literals of `fn_12_214B0`, `fn_12_4D14` and `fn_12_2FE60` one by one; MWCC addressed ours off one base, in every compiler, level and spelling
+(open since the Sofdec profile batch). The cause is a header. MSL's `math.h` defines `sqrtf` as an `extern inline` function with two function-local `static const` doubles. MWCC
+emits them as weak objects at the start of the file's `.rodata`, whether or not anything uses them, and then does not address that section off a base. `.data`
+and `.bss` are still pooled. The three files are the ones that call `cos` (`dct_ac`), `log` (`sfd_adxt`) or an inlined `floor` (`sfd_tst`); all other Sofdec functions with three or more
+float literals pool them (`fn_12_3710`, `fn_12_3A64`, `DCT_FsriInit`, `fn_12_38AF0`, `cftyp422_ppc`, `cftfx`) and call no math function. The link strips the weak constants
+(`strip_allow.txt`). The header is `include/msl/math.h`.
+
+| File | `.text` | Was | Owns now |
+| --- | --- | --- | --- |
+| `mpv_mcy.c` | 1EF80..20168 | part of a crossing unit | `.rodata` A08..A18, `.data` CD0..CF0 |
+| `mpv_m2v.c` | 20168..2018C | part of it | no data |
+| `sfd_adxt.c` | 2018C..2166C | 8 units and part of it, 26 `noprologue` blocks, map | `.rodata` A18..A80, `.bss` 6988..69B0 |
+| `sfd_tst.c` | 2FE60..30BF8 | 2 units | `.rodata` F00..10A8, `.bss` 1B740..1B758 |
+| `dct_ac.c` | 4A38..4E14 | 1 unit, map, `.bss` primer | `.rodata` 590..5B8, `.bss` 798..BA0 |
+
+`sfd_adxt.c` and `sfd_tst.c` are `-inline auto,deferred` in the opposite order of `.text`, like the rest of the SFD core: `sfd_tst`'s first literal is the string of its last function.
+`dct_ac.c` stays in `.text` order. Retired: `opt_propagation off` and two carriers (`fn_12_208C4`), `opt_common_subs off` and a `(void)` use (`fn_12_2105C`), `PPC_CNTLZW` (`fn_12_215F4`),
+the explicit `__div2i` calls and pointer views of `fn_12_2FE60`, and a loop-variable split in `fn_12_4A38`. `fn_80079D74` is MWCC's `__cvt_sll_dbl`, which a conversion from `s64` calls; it has
+that name now (the reviewed assembly body is unchanged: the old digest is that of the same tokens under the old name). `SFTST_Work` is a member of `SfdTimerState`, and `SfdSeeAudio` is the seek
+record of `sfd_adxt.c`. No marked device is in any of the five files.
+
+Closed: code units 1091 -> 1084 (movie_module 113 -> 106), data units 591 -> 585, pool-mapped units 475 -> 473, `noprologue` 741 -> 715, primer files 78 -> 77, pragma setters 577 -> 575. Marked devices
+538, unchanged. Source coverage is unchanged (2,796 PAL, 3,247 Japan, 7,351 USA functions).
+
+objdiff's matched data falls from 5,065,905 to 5,065,337 bytes: it compares sections of objects, and the `.rodata` of the three files has the 16 bytes that the link removes. The linked `.rodata`
+is retail's (16/16 hashes in three regions). This is a limit of that measure, not a difference in the data.
+
+Uncertain: the PAL and Japanese builds compile the five files under the same declarations, but their data is verified by the hash only. `fn_12_215F4` ("(c)CRI") is compiled last and its string is the last
+literal, which fits `sfd_adxt.c`, but a file of its own would fit too. `DCT_AcFdctDouble` is in the source because the order of `.bss` shows it, and its body is the donor's.
+`sfd_tst`'s names for the `.bss` words are the donor's.
+
+Next: `sfd_mpv` (9 units); then every file outside Sofdec where retail does not pool `.rodata` (see `docs/MWCC_IDIOMS.md`).

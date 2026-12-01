@@ -635,7 +635,7 @@ L_80079D6C:
     blr
 }
 
-asm void fn_80079D74(void) {
+asm void __cvt_sll_dbl(void) {
     nofralloc
     stwu r1, -0x10(r1)
     clrrwi. r5, r3, 31

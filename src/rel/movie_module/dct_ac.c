@@ -1,108 +1,83 @@
+#include "msl/math.h"
 #include "types.h"
-#include "sofdec/sfx.h"
-extern f64 lbl_12_bss_798[8][8];
-extern void fn_12_4A38(f64 *arg0, f64 *arg1, f64 (*table)[8]);
-extern f64 fn_80087E80(f64 value);
-extern const char *fn_12_4E14(void);
-extern const double lbl_12_rodata_598;
-extern const double lbl_12_rodata_5A8;
-extern const double lbl_12_rodata_5B0;
 
-/* fzgx:begin fn_12_4A38 */
-/* --- rel/movie_module/fn_12_4A38.c --- */
-void fn_12_4A38(f64 *arg0, f64 *arg1, f64 (*arg2)[8]) {
-    f64 tmp[64];
-    s32 i;
-    s32 j;
-    s32 k;
-    f64 s;
+/* dct_ac.c (CRI DCT): the accurate DCT. */
 
-    {
-    s32 fzgx_loop_i_142;
-for (fzgx_loop_i_142 = 0; fzgx_loop_i_142 < 8; fzgx_loop_i_142++) {
-        for (j = 0; j < 8; j++) {
-            s = 0.0;
+double fn_80087E80(double x);  /* cos */
+const char *fn_12_4E14(void);  /* DCT_GetVersion */
+
+double lbl_12_bss_798[8][8];   /* dctac_i_const */
+double lbl_12_bss_998[8][8];   /* dctac_f_const */
+const char *lbl_12_bss_B98;    /* dctac_version_dummy */
+
+void fn_12_4A38(const double *input, double *output, double transform[8][8]) {
+    double temporary[64];
+    double sum;
+    int row;
+    int column;
+    int k;
+
+    for (row = 0; row < 8; row++) {
+        for (column = 0; column < 8; column++) {
+            sum = 0.0;
             for (k = 0; k < 8; k++) {
-                s += arg2[k][j] * arg0[fzgx_loop_i_142 * 8 + k];
+                sum += transform[k][column] * input[row * 8 + k];
             }
-            tmp[fzgx_loop_i_142 * 8 + j] = s;
+            temporary[row * 8 + column] = sum;
         }
     }
-    i = fzgx_loop_i_142;
-}
-
-    for (i = 0; i < 8; i++) {
-        for (j = 0; j < 8; j++) {
-            s = 0.0;
+    for (column = 0; column < 8; column++) {
+        for (row = 0; row < 8; row++) {
+            sum = 0.0;
             for (k = 0; k < 8; k++) {
-                s += arg2[k][j] * tmp[i + k * 8];
+                sum += transform[k][row] * temporary[k * 8 + column];
             }
-            arg1[j * 8 + i] = s;
+            output[row * 8 + column] = sum;
         }
     }
 }
-/* fzgx:end fn_12_4A38 */
 
-/* fzgx:begin fn_12_4CEC */
-
-void fn_12_4CEC(void *arg0, void *arg1) {
-    fn_12_4A38(arg0, arg1, lbl_12_bss_798);
-}
-/* fzgx:end fn_12_4CEC */
-
-/* fzgx:begin fn_12_4D14 */
-/* DCT_AcInit, from the CC0 MK Deception decomp (dct_ac.c) */
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-double lbl_12_bss_798[8][8];
-double lbl_12_bss_998[8][8];
-const char *lbl_12_bss_B98;
-
-#define dctac_i_const lbl_12_bss_798
-#define dctac_f_const lbl_12_bss_998
-#define dctac_version_dummy lbl_12_bss_B98
-
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s; /* fzgx-allow: S2 BSS primer ordering */
-    s = *(u8 *)&lbl_12_bss_798;
-    s = *(u8 *)&lbl_12_bss_998;
-    s = *(u8 *)&lbl_12_bss_B98;
-}
-#pragma section code_type ".text"
-
-static inline double dctac_Cos(double angle, int column) {
-    return fn_80087E80(angle * (lbl_12_rodata_598 + (double)column));
+static double dctac_Cos(double angle, int column) {
+    return fn_80087E80(angle * (0.5 + (double)column));
 }
 
+/* DCT_AcIdctDouble */
+void fn_12_4CEC(const double *input, double *output) {
+    fn_12_4A38(input, output, lbl_12_bss_798);
+}
+
+/* Not in the retail code: the order of the .bss objects shows it. */
+void DCT_AcFdctDouble(const double *input, double *output) {
+    fn_12_4A38(input, output, lbl_12_bss_998);
+}
+
+/* DCT_AcInit */
 void fn_12_4D14(void) {
-    double* inverse_element;
-    double* forward_element;
-    double* inverse_row;
-    double* forward_column;
+    double *inverse_element;
+    double *forward_element;
+    double *inverse_row;
+    double *forward_column;
     int row;
     int column;
     double scale;
     double angle;
 
-    dctac_version_dummy = fn_12_4E14();
-    inverse_row = &dctac_i_const[0][0];
-    forward_column = &dctac_f_const[0][0];
+    lbl_12_bss_B98 = fn_12_4E14();
+    inverse_row = &lbl_12_bss_798[0][0];
+    forward_column = &lbl_12_bss_998[0][0];
     for (row = 0; row < 8; row++, inverse_row += 8, forward_column++) {
         if (row == 0) {
-            scale = lbl_12_rodata_5A8;
+            scale = 0.35355339059327379;
         } else {
-            scale = lbl_12_rodata_598;
+            scale = 0.5;
         }
-        angle = lbl_12_rodata_5B0 * row;
+        angle = 0.39269908169872414 * row;
         inverse_element = inverse_row;
         forward_element = forward_column;
-        for (column = 0; column < 8;
-             column++, inverse_element++, forward_element += 8) {
+        for (column = 0; column < 8; column++, inverse_element++, forward_element += 8) {
             double value = scale * dctac_Cos(angle, column);
             *inverse_element = value;
             *forward_element = value;
         }
     }
 }
-/* fzgx:end fn_12_4D14 */

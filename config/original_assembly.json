@@ -771,9 +771,9 @@
       "evidence": "CodeWarrior PowerPC EABI runtime runtime.c writes every routine of this TU as a function-level asm (nofralloc), as in the published runtime sources (TP, Pikmin 2, MP4) and in retail order 0x80079764..0x80079EF0: the out-of-line save/restore entries store and load f14-f31/r14-r31 off r11 (a register MWCC never binds) with one entry label per first register, and the 64-bit divide/modulo/shift helpers and float conversions use cntlzw/subfe/addze carry chains and fctiwz/stfiwx sequences with no compiler frames."
     },
     {
-      "symbol": "fn_80079D74",
+      "symbol": "__cvt_sll_dbl",
       "form": "asm-function",
-      "sha256": "361d87b6b040bf5fca9dfb3bdfb2560b6857bda38ef58876f73a03eaaac03ca7",
+      "sha256": "387670a88af43c0361816892beb97c29396b1ae9f7df28c7f0bf051a1b9bf750",
       "evidence": "CodeWarrior PowerPC EABI runtime runtime.c writes every routine of this TU as a function-level asm (nofralloc), as in the published runtime sources (TP, Pikmin 2, MP4) and in retail order 0x80079764..0x80079EF0: the out-of-line save/restore entries store and load f14-f31/r14-r31 off r11 (a register MWCC never binds) with one entry label per first register, and the 64-bit divide/modulo/shift helpers and float conversions use cntlzw/subfe/addze carry chains and fctiwz/stfiwx sequences with no compiler frames."
     },
     {
