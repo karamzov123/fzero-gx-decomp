@@ -3,7 +3,7 @@
 extern u32 lbl_12_data_E98[];
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-f32 lbl_12_bss_1CC80[256];
+f32 lbl_12_bss_1CC80[256] __attribute__((aligned(32)));
 f32 lbl_12_bss_1D080[256];
 f32 lbl_12_bss_1D480[256];
 f32 lbl_12_bss_1D880[256];

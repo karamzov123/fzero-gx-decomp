@@ -730,16 +730,17 @@ def generate_build_ninja(
     n.newline()
 
     # A REL link that dead-strips takes every global symbol of its objects as a root
-    # (tools/rel_forceactive.py has the evidence), so only unreferenced local symbols go.
+    # (tools/rel_forceactive.py has the evidence) but the library calls that strip_allow.txt names,
+    # so only those and unreferenced local symbols go.
     rel_forceactive = config.tools_dir / "rel_forceactive.py"
     n.rule(
         name="rel_forceactive",
-        command=f"$python {rel_forceactive} $lcf $out @$out.rsp",
+        command=f"$python {rel_forceactive} $lcf $out $allow @$out.rsp",
         description="FORCEACTIVE $out",
         rspfile="$out.rsp",
         rspfile_content="$in_newline",
     )
-    # The REL is not made when the link removed a local symbol that the allow list does not have.
+    # The REL is not made when the link removed a symbol that the allow list does not have.
     rel_strip_check = config.tools_dir / "rel_strip_check.py"
     n.rule(
         name="rel_strip_check",
@@ -964,22 +965,25 @@ def generate_build_ninja(
                 plf_ldscript = self.ldscript
                 if self.entry and config.rel_strip_partial:
                     plf_ldscript = build_path / self.name / "ldscript.strip.lcf"
+                    allow = config.config_path.parent / self.name / "strip_allow.txt"
+                    allow_dep = [allow] if allow.exists() else []
                     n.build(
                         outputs=plf_ldscript,
                         rule="rel_forceactive",
                         inputs=self.inputs,
-                        implicit=[self.ldscript, rel_forceactive],
-                        variables={"lcf": serialize_path(self.ldscript)},
+                        implicit=[self.ldscript, rel_forceactive] + allow_dep,
+                        variables={
+                            "lcf": serialize_path(self.ldscript),
+                            "allow": serialize_path(allow),
+                        },
                         order_only="post-compile",
                     )
-                    allow = config.config_path.parent / self.name / "strip_allow.txt"
                     self.strip_check = [build_path / self.name / f"{self.name}.strip_check"]
                     n.build(
                         outputs=self.strip_check,
                         rule="rel_strip_check",
                         inputs=self.inputs,
-                        implicit=[plf_path, rel_strip_check, rel_forceactive]
-                        + ([allow] if allow.exists() else []),
+                        implicit=[plf_path, rel_strip_check, rel_forceactive] + allow_dep,
                         variables={"plf": serialize_path(plf_path), "allow": serialize_path(allow)},
                     )
                 plf_ldflags = f"$ldflags -sdata 0 -sdata2 0 -r1 -lcf {serialize_path(plf_ldscript)}"

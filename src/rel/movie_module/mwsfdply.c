@@ -1,184 +1,212 @@
-#include "types.h"
-#include "sofdec/mwsfd.h"
-#include "sofdec/mwsst.h"
+#include "sofdec/mwply.h"
 
-typedef struct Sig_fn_12_3A384_Fn12_3A384_Object {
-    u8 _pad[0x44];
-    u32 value;
-} Sig_fn_12_3A384_Fn12_3A384_Object;
+/* mwsfdply.c (CRI MWPLY): start, stop and pause. The library is compiled with deferred inlining,
+ * so this file is in the opposite order of the retail code. */
 
-struct MwsPauseMessages {
-    char unknown_000[0x84];
-    char invalid_handle[40];
-    char pause_failed[35];
-    char padding_0cf;
-    char on[3];
-    char padding_0d3;
-    char off[4];
-};
-
-struct MovieModuleMessages {
-    u8 unknown_000[0x84];
-    char invalid_handle[0x28];
-    char pause_failed[0x24];
-    char on[3];
-    char padding_0d3;
-    char off[4];
-    u8 unknown_0d8[0x28];
-    char finalize_failed[0x4C];
-    char start_failed[0x2C];
-    char prepare_failed[0x2C];
-    char state_failed[0x20];
-    char no_player[0x40];
-};
-
-typedef struct MovieEntryVTable {
-    void *pad_00[3];
-    void (*method_0C)(void *self);
-} MovieEntryVTable;
-
-typedef struct MovieEntry {
-    MovieEntryVTable *vtable;
-} MovieEntry;
-
-typedef struct fn_12_393F0_MovieModule {
-    u8 pad_00[0x08];
-    s32 field_08;
-    s32 field_0C;
-    u8 pad_10[0x30];
-    SfdHandle *sfd;
-    void *field_44;
-    u8 pad_48[0x29];
-    u8 field_71;
-    s8 paused;
-    u8 pad_73[0x09];
-    s32 field_7C;
-    s32 field_80;
-    s32 field_84;
-    u8 pad_88[0xA0];
-    MovieEntry *field_128;
-    u8 pad_12C[0x20];
-    MovieEntry *field_14C;
-    void *field_150;
-    void *field_154;
-    u8 pad_158[0x94];
-    MwsStHandle sound;
-} fn_12_393F0_MovieModule;
-extern void MWSFSVM_Error(const void *, ...);
-extern f64 lbl_12_rodata_24C8;
-extern void fn_12_3A384(Sig_fn_12_3A384_Fn12_3A384_Object *, u32, u32);
-extern s32 fn_12_3A36C();
-extern u8 lbl_12_rodata_24D8[128];
-extern void *fn_12_39CA4(void *);
-extern u8 lbl_12_rodata_2480[];
-extern s32 fn_8004F818(s32 arg0, s32 arg1, char *arg2, u32 *arg3, u32 *arg4, u32 *arg5);
-extern u32 fn_12_2D74C(u8 *base, int index, u32 *out);
-extern u32 fn_12_38AD0(void);
-extern s32 fn_12_38A0C(s32 arg);
-extern int fn_12_2AF5C(SfdHandle *handle, int paused);
-extern void fn_12_3A888(MwsPlayer *player);
-extern char lbl_12_rodata_2558[39];
-extern s32 fn_12_2B358(u32 arg0);
-extern u8 lbl_12_rodata_2580[240];
-extern void fn_12_3B540(void *);
-extern void fn_12_34EB0(void *arg);
-extern void fn_12_341E4(void *, s32);
-extern void fn_80056CD0(void *);
-extern u32 *fn_12_38DBC(void);
+extern u32 strlen(const char *string);
+extern char *strcpy(char *destination, const char *source);
+extern char *strncpy(char *destination, const char *source, u32 size);
+extern int fn_8004F818(int partition, int file, char *filename, int *offset, int *length, int *end_position); /* ADXF_GetFnameRangeEx */
+extern void fn_80056CD0(LSC *loader);                                /* LSC_Stop */
+extern SJ *fn_80057B9C(void *buffer, int size);                      /* SJMEM_Create */
+extern int fn_12_2AD88(SfdHandle *sfd);                              /* SFD_Standby */
+extern int fn_12_2AF5C(SfdHandle *sfd, int paused);                  /* SFD_Pause */
+extern int fn_12_2B138(SfdHandle *sfd);                              /* SFD_GetPaStat */
+extern int fn_12_2B358(SfdHandle *sfd);                              /* SFD_Stop */
+extern int fn_12_2B634(SfdHandle *sfd);                              /* SFD_Start */
+extern int fn_12_2D74C(SfdHandle *sfd, int condition, int *value);   /* SFD_GetCond */
+extern void fn_12_33A14(MwsPlayer *player);                          /* MWSFFRM_InitSfhInfTable */
+extern void fn_12_341E4(MwsPlayer *player, int link);                /* mwPlyLinkStm */
+extern void fn_12_34EB0(ADXStream *stream);                          /* MWSTM_ReqStop */
+extern void fn_12_35010(MwsPlayer *player, int offset, int length);  /* MWSFSEE_StartFnameSub2 */
+extern void fn_12_35014(MwsPlayer *player, int offset, int length);  /* MWSFSEE_StartFnameSub1 */
+extern void fn_12_353C4(MwsPlayer *player);                          /* MWSFTAG_ResetAinfSj */
+extern void fn_12_353FC(MwsPlayer *player);                          /* MWSFTAG_InitTagInf */
+extern int fn_12_35418(MwsPlayer *player);                           /* MWSFTAG_SetAinfSj */
 extern int MWSFCRE_ResetSfdHn(MwsPlayer *player);
-extern void fn_12_3B2EC(void *);
-extern void fn_12_33A14(void *);
-extern void fn_12_353C4(void *);
-extern s32 fn_12_35418(void *);
-extern void fn_12_353FC(void *);
-extern s32 fn_12_2AD88(u32 arg0);
-extern void fn_12_3858C(void *);
-extern MovieEntry *fn_80057B9C(void *arg0, void *arg1);
+extern void fn_12_3858C(MwsPlayer *player);                          /* MWSFCRE_SetSupplySj */
+extern int fn_12_38AD0(void);                                        /* MWSFD_GetPauseBdr */
+extern SJ *fn_12_39CA4(MwsPlayer *player);                           /* mwPlyGetInputSj */
+extern void fn_12_3A384(MwsPlayer *player, int limit, int maximum);  /* MWSFD_SetFlowLimit */
+extern void fn_12_3A888(MwsPlayer *player);                          /* mwlSfdSleepDecSvr */
+extern void fn_12_3B2EC(MwsPlayer *player);                          /* MWSST_Reset */
+extern void fn_12_3B540(MwsStHandle *sound);                         /* MWSST_Stop */
 
-/* fzgx:begin fn_12_38DC8 */
-/* --- rel/movie_module/fn_12_38D94.c --- */
-/* --- rel/movie_module/fn_12_38D94.c --- */
+void fn_12_39678(MwsPlayer *player, const char *filename, int offset, int length);
+void fn_12_390E4(MwsPlayer *player);
+void mwSfdPause(MwsPlayer *player, int paused);
+static void mwsfply_RecordFname(MwsPlayer *player, const char *filename);
+static void mwsfply_RecordAfs(MwsPlayer *player, int partition, int file);
 
-/* --- rel/movie_module/fn_12_38DC8.c --- */
-
-void fn_12_38DC8(Sig_fn_12_3A384_Fn12_3A384_Object *arg0) {
-    s32 temp_r5;
-
-    temp_r5 = *(s32 *)((u8 *)(arg0) + 308);
-    fn_12_3A384((Sig_fn_12_3A384_Fn12_3A384_Object *)(arg0), (u32)((u32) (s32) ((*(f64 *)((u8 *)(&lbl_12_rodata_24C8) + 0)) * (f64) temp_r5)), (u32)((u32) temp_r5));
+/* mwPlySfdStart */
+int fn_12_39A18(MwsPlayer *player) {
+    if (fn_12_2B634(player->sfd) != 0) {
+        fn_12_38A0C(-0x133);
+        MWSFSVM_Error("E20010703G mwPlySfdStart: ");
+        return -0x133;
+    }
+    return 0;
 }
-/* fzgx:end fn_12_38DC8 */
 
-/* fzgx:begin fn_12_38E24 */
-/* --- rel/movie_module/fn_12_38E24.c --- */
-typedef struct MovieVTable MovieVTable;
-typedef struct Movie Movie;
+int fn_12_399B4(MwsPlayer *player) {
+    int status = fn_12_2B138(player->sfd);
 
-struct MovieVTable {
-    u8 pad[0x3c];
-    void (*update)(Movie *, void *);
-};
-
-struct Movie {
-    MovieVTable *vtable;
-    u8 pad_004[0x10c];
-    void *resource;
-    u8 pad_114[4];
-    u32 loaded;
-    u32 value0;
-    u32 value1;
-    u32 value2;
-};
-
-
-void fn_12_38E24(Movie *movie, void *arg1, void *arg2) {
-    u32 value0;
-    u32 value2;
-    u32 value1;
-
-    if (fn_12_3A36C(movie) == 0) {
-        MWSFSVM_Error(lbl_12_rodata_24D8);
-    } else {
-        movie->vtable->update(movie, fn_12_39CA4(movie));
-        if (fn_8004F818( (s32)(void *)(arg1), (s32)(void *)(arg2), (char *)(void *)(movie->resource), &value0, &value1, &value2) == 0) {
-            movie->value0 = value0;
-            movie->value1 = value1;
-            movie->value2 = value2;
-            movie->loaded = 1;
-        } else {
-            MWSFSVM_Error((((u8 *)&lbl_12_rodata_2480)));
-        }
-        movie->loaded = 1;
+    switch (status) {
+    case 1:
+        return 1;
+    case 0:
+        return 0;
+    default:
+        MWSFSVM_Error("E10821A : Invalid value of SFD_GetPaStat : %d", status);
+        return 0;
     }
 }
-/* fzgx:end fn_12_38E24 */
 
-/* fzgx:begin mwSfdPause */
+/* mwSfdStartFname */
+void fn_12_39930(MwsPlayer *player, const char *filename) {
+    if (fn_12_3A36C(player) == 0) {
+        MWSFSVM_Error("E1122601: mwPlyStartFname: handle is invalid.");
+        return;
+    }
+    if (filename == 0) {
+        MWSFSVM_Error("E10915C: mwPlyStartFname: fname is NULL.");
+        return;
+    }
+    fn_12_39678(player, filename, 0, -1);
+}
 
+static int mwPlySfdStandby(MwsPlayer *player) {
+    if (fn_12_2AD88(player->sfd) != 0) {
+        fn_12_38A0C(-0x137);
+        MWSFSVM_Error("E20010703F mwPlySfdStandby: ");
+        return -0x137;
+    }
+    return 0;
+}
 
+static void mw_sfd_start_ex(MwsPlayer *player) {
+    MwsLibraryWork *work = fn_12_38DBC();
 
+    if (player->sfd != 0) {
+        if (MWSFCRE_ResetSfdHn(player) != 0) {
+            MWSFSVM_Error("E0203263: mw_sfd_start_ex: RESET failed.");
+            return;
+        }
+        fn_12_3B2EC(player);
+        fn_12_33A14(player);
+        fn_12_353C4(player);
+        if (fn_12_35418(player) != 0) {
+            MWSFSVM_Error("E201213 mw_sfd_start_ex: can't set AddInfSJ");
+            return;
+        }
+        fn_12_353FC(player);
+    }
+    player->frames_obtained = 0;
+    player->frames_released = 0;
+    mwPlySfdStandby(player);
+    mwSfdPause(player, player->paused);
+    MWSST_Pause(&player->sound, 1);
+    MWSST_StartSj(&player->sound);
+    player->frames_skipped_display = 0;
+    player->terminating_supply = 0;
+    player->status = 1;
+}
 
+/* WARNING: compiler-diff device, not original code: retail calls this function; without the pragma
+ * -inline auto expands this reconstruction of it in fn_12_39930. */
+#pragma dont_inline on
+/* mwSfdStartFnameSub */
+void fn_12_39678(MwsPlayer *player, const char *filename, int offset, int length) {
+    player->supply_sj = player->input_sj;
+    fn_12_390E4(player);
+    mw_sfd_start_ex(player);
+    mwsfply_RecordFname(player, filename);
+    player->file_offset = 0;
+    player->file_length = 0;
+    player->file_end_position = 0xFFFFF;
+    player->start_requested = 1;
+    fn_12_35014(player, offset, length);
+    fn_12_35010(player, offset, length);
+}
 
+#pragma dont_inline reset
 
+/* mwSfdStartMem */
+void fn_12_393F0(MwsPlayer *player, void *buffer, int size) {
+    if (fn_12_3A36C(player) == 0) {
+        MWSFSVM_Error("E1122610 mwSfdStartMem: handle is invalid.");
+        return;
+    }
+    fn_12_390E4(player);
+    player->memory_sj->interface->destroy(player->memory_sj);
+    player->memory_sj = fn_80057B9C(buffer, size);
+    player->supply_sj = player->memory_sj;
+    player->memory_buffer = buffer;
+    player->memory_buffer_size = size;
+    mw_sfd_start_ex(player);
+    fn_12_3858C(player);
+}
 
+/* mwSfdStartSj */
+void fn_12_3916C(MwsPlayer *player, SJ *sj) {
+    if (fn_12_3A36C(player) == 0) {
+        MWSFSVM_Error("E1122609 mwSfdStartSj: handle is invalid.");
+        return;
+    }
+    fn_12_390E4(player);
+    player->supply_sj = sj;
+    player->supply_mode = 2;
+    player->supply_buffer = 0;
+    player->supply_buffer_size = 0;
+    player->supply_buffer_extra_size = 0;
+    mw_sfd_start_ex(player);
+    fn_12_3858C(player);
+}
 
+/* mwSfdStopDec */
+void fn_12_390E4(MwsPlayer *player) {
+    SfdHandle *sfd = player->sfd;
 
+    if (sfd != 0) {
+        fn_12_3A888(player);
+        player->status = 0;
+        if (fn_12_2B358(sfd) != 0) {
+            fn_12_38A0C(-0x134);
+            MWSFSVM_Error("E2003 mwSfdStop:can't stop SFD");
+        }
+        fn_12_3B540(&player->sound);
+        if (player->stream != 0) {
+            fn_12_34EB0(player->stream);
+        }
+    }
+}
+
+/* mwSfdStop */
+void fn_12_3901C(MwsPlayer *player) {
+    if (fn_12_3A36C(player) == 0) {
+        MWSFSVM_Error("E1122602 mwSfdStop: handle is invalid.");
+        return;
+    }
+    fn_12_390E4(player);
+    fn_12_341E4(player, 0);
+    player->entry_count = 0;
+    fn_80056CD0(player->loader);
+}
 
 void mwSfdPause(MwsPlayer *player, int paused) {
-    struct MwsPauseMessages *messages = &(*((struct MwsPauseMessages *)&lbl_12_rodata_2480));
-
     SfdHandle *sfd;
     int pause_status;
+
     if (fn_12_3A36C(player) == 0) {
-        MWSFSVM_Error((messages->invalid_handle));
+        MWSFSVM_Error("E1122604 mwSfdPause; handle is invalid.");
         return;
     }
     sfd = player->sfd;
     if (player->paused == 0 && paused == 0) {
         return;
     }
-    if (((int)fn_12_38AD0()) == 1 && player->playback_mode == 1) {
-        if (((int)fn_12_2D74C( (u8 *)(SfdHandle *)(sfd), 6, (u32 *)(int *)(&pause_status))) == 0) {
+    if (fn_12_38AD0() == 1 && player->create.file_type == 1) {
+        if (fn_12_2D74C(sfd, 6, &pause_status) == 0) {
             if (pause_status == 1) {
                 fn_12_3A888(player);
             }
@@ -188,304 +216,51 @@ void mwSfdPause(MwsPlayer *player, int paused) {
     }
     if (fn_12_2AF5C(sfd, paused) != 0) {
         fn_12_38A0C(-0x136);
-        {
-            const char *format = messages->pause_failed;
-            const char *state = messages->off;
-            if (paused == 1) {
-                state = messages->on;
-            }
-            MWSFSVM_Error(format, state);
-        }
+        MWSFSVM_Error("E2007 mwSfdPause; can't pause (%s)", paused == 1 ? "ON" : "OFF");
     }
     MWSST_Pause(&player->sound, paused);
     player->paused = paused;
 }
-/* fzgx:end mwSfdPause */
 
-/* fzgx:begin fn_12_3901C */
-/* --- rel/movie_module/fn_12_3901C.c --- */
-
-typedef struct fn_12_3901C_MovieModule {
-    u8 pad0[0x8];
-    void *field8;
-    u8 padc[0x34];
-    void *field40;
-    void *field44;
-    void *field48;
-    void *field4c;
-    u8 pad50[0x24];
-    u32 field74;
-    u8 pad78[0x174];
-    u8 field1ec;
-} fn_12_3901C_MovieModule;
-
-void fn_12_3901C(fn_12_3901C_MovieModule *module) {
-    void *movie;
-
-    if (fn_12_3A36C() == 0) {
-        MWSFSVM_Error(lbl_12_rodata_2558);
-    } else {
-        movie = module->field40;
-        if (movie != 0) {
-            fn_12_3A888( (MwsPlayer *)(void *)(module));
-            module->field8 = 0;
-            if (fn_12_2B358( (u32)(void *)(movie)) != 0) {
-                fn_12_38A0C(-0x134);
-                MWSFSVM_Error(lbl_12_rodata_2580);
-            }
-            fn_12_3B540(&module->field1ec);
-            movie = module->field44;
-            if (movie != 0) {
-                fn_12_34EB0(movie);
-            }
-        }
-        fn_12_341E4(module, 0);
-        module->field74 = 0;
-        fn_80056CD0(module->field4c);
-    }
-}
-/* fzgx:end fn_12_3901C */
-
-/* fzgx:begin fn_12_390E4 */
-/* --- rel/movie_module/fn_12_390E4.c --- */
-typedef struct MovieModule_u1 {
-    u8 pad0[0x8];
-    void *field8;
-    u8 padc[0x34];
-    void *field40;
-    void *field44;
-    u8 pad48[0x1a4];
-    u8 field1ec;
-} MovieModule_u1;
-
-void fn_12_390E4(MovieModule_u1 *module) {
-    void *movie;
-
-    movie = module->field40;
-    if (movie != 0) {
-        fn_12_3A888( (MwsPlayer *)(void *)(module));
-        module->field8 = 0;
-        if (fn_12_2B358( (u32)(void *)(movie)) != 0) {
-            fn_12_38A0C(-0x134);
-            MWSFSVM_Error(lbl_12_rodata_2580);
-        }
-        fn_12_3B540(&module->field1ec);
-        movie = module->field44;
-        if (movie != 0) {
-            fn_12_34EB0(movie);
-        }
-    }
-}
-/* fzgx:end fn_12_390E4 */
-
-/* fzgx:begin fn_12_3916C */
-typedef struct fn_12_3916C_MovieModule {
-    u8 pad00[0x8];
-    s32 field08;
-    s32 field0c;
-    u8 pad10[0x30];
-    void *sfd;
-    void *stream;
-    u8 pad48[0x28];
-    u8 field70;
-    u8 field71;
-    s8 paused;
-    u8 pad73[0x9];
-    s32 field7c;
-    s32 field80;
-    s32 field84;
-    u8 pad88[0xa0];
-    s32 field128;
-    u8 pad12c[0x10];
-    s32 field13c;
-    s32 field140;
-    s32 field144;
-    s32 field148;
-    u8 pad14c[0xa0];
-    MwsStHandle sound;
-} fn_12_3916C_MovieModule;
-
-
-
-void fn_12_3916C(fn_12_3916C_MovieModule *player, u32 arg1) {
-    u8 *messages = (u8 *)&lbl_12_rodata_2480;
-    void *sfd;
-    s32 old;
-    s32 pause_status;
-    const char *state;
-
+/* mwPlyStartAfs */
+void fn_12_38E24(MwsPlayer *player, int partition, int file) {
     if (fn_12_3A36C(player) == 0) {
-        MWSFSVM_Error((const char *)(messages + 0x120));
+        MWSFSVM_Error("E1122638: mwPlyStartAfs: handle is invalid.");
         return;
     }
-    sfd = player->sfd;
-    if (sfd != 0) {
-        fn_12_3A888( (MwsPlayer *)(void *)(player));
-        player->field08 = 0;
-        if (fn_12_2B358( (u32)(void *)(sfd)) != 0) {
-            fn_12_38A0C(-0x134);
-            MWSFSVM_Error((const char *)(messages + 0x100));
-        }
-        fn_12_3B540(&player->sound);
-        if (player->stream != 0) {
-            fn_12_34EB0(player->stream);
-        }
-    }
-    player->field128 = arg1;
-    player->field13c = 2;
-    player->field140 = 0;
-    player->field144 = 0;
-    player->field148 = 0;
-    fn_12_38DBC();
-    if (player->sfd != 0) {
-        if (MWSFCRE_ResetSfdHn( (MwsPlayer *)(void *)(player)) != 0) {
-            MWSFSVM_Error((const char *)(messages + 0x14c));
-            goto finish; /* shared exit: retail branches to the common finish block */
-        }
-        fn_12_3B2EC(player);
-        fn_12_33A14(player);
-        fn_12_353C4(player);
-        if (fn_12_35418(player) != 0) {
-            MWSFSVM_Error((const char *)(messages + 0x178));
-            goto finish; /* shared exit: retail branches to the common finish block */
-        }
-        fn_12_353FC(player);
-    }
-    player->field7c = 0;
-    player->field80 = 0;
-    if (fn_12_2AD88((u32)player->sfd) != 0) {
-        fn_12_38A0C(-0x137);
-        MWSFSVM_Error((const char *)(messages + 0x1a4));
-    }
-    old = player->paused;
-    if (fn_12_3A36C(player) == 0) {
-        MWSFSVM_Error((const char *)(messages + 0x84));
-    } else {
-        sfd = player->sfd;
-        if (player->paused != 0 || old != 0) {
-            if (((s32)fn_12_38AD0()) == 1 && player->field0c == 1) {
-                if (((s32)fn_12_2D74C((u8 *)sfd, 6, (u32 *)&pause_status)) == 0) {
-                    if (pause_status == 1) {
-                        fn_12_3A888( (MwsPlayer *)(void *)(player));
-                    }
-                } else {
-                    fn_12_3A888( (MwsPlayer *)(void *)(player));
-                }
-            }
-            if (fn_12_2AF5C((SfdHandle *)sfd, old) != 0) {
-                const char *state;
-                const char *msg;
-                fn_12_38A0C(-0x136);
-                msg = (const char *)(messages + 0xac);
-                state = (const char *)(messages + 0xd4);
-                if (old == 1) {
-                    state = (const char *)(messages + 0xd0);
-                }
-                MWSFSVM_Error(msg, state);
-            }
-            MWSST_Pause(&player->sound, (s8)old);
-            player->paused = (s8)old;
-        }
-    }
-    MWSST_Pause(&player->sound, 1);
-    MWSST_StartSj(&player->sound);
-    player->field84 = 0;
-    player->field71 = 0;
-    player->field08 = 1;
-finish:
-    fn_12_3858C(player);
+    player->interface->start_sj(player, fn_12_39CA4(player));
+    mwsfply_RecordAfs(player, partition, file);
+    player->start_requested = 1;
 }
-/* fzgx:end fn_12_3916C */
 
-/* fzgx:begin fn_12_393F0 */
+/* MWSFPLY_SetFlowLimit */
+void fn_12_38DC8(MwsPlayer *player) {
+    int size = player->input_buffer_size;
+    int limit = 0.8 * size;
 
-void fn_12_393F0(fn_12_393F0_MovieModule *module, void *arg0, void *arg1) {
-    SfdHandle * fzgx_live;
-    struct MovieModuleMessages *messages = &(*((struct MovieModuleMessages *)&lbl_12_rodata_2480));
-    int paused;
-    int pause_status;
-    SfdHandle *sfd;
-    if (fn_12_3A36C(module) == 0) {
-        MWSFSVM_Error(messages->no_player);
-        return;
-    }
-    fzgx_live = module->sfd;
-    sfd = fzgx_live;
-    if (sfd != 0) {
-        fn_12_3A888( (MwsPlayer *)(void *)(module));
-        module->field_08 = 0;
-        if (fn_12_2B358( (u32)(void *)(sfd)) != 0) {
-            fn_12_38A0C(-0x134);
-            MWSFSVM_Error(messages->finalize_failed);
-        }
-        fn_12_3B540(&module->sound);
-        if (module->field_44 != 0) {
-            fn_12_34EB0(module->field_44);
-        }
-    }
-    module->field_14C->vtable->method_0C(module->field_14C);
-    module->field_14C = fn_80057B9C(arg0, arg1);
-    module->field_128 = module->field_14C;
-    module->field_150 = arg0;
-    module->field_154 = arg1;
-    fn_12_38DBC();
-    if (module->sfd != 0) {
-        if (MWSFCRE_ResetSfdHn((MwsPlayer *)module) != 0) {
-            MWSFSVM_Error(messages->start_failed);
-            goto finish; /* Keep the verified branch to finish. */
-        }
-        fn_12_3B2EC(module);
-        fn_12_33A14(module);
-        fn_12_353C4(module);
-        if (fn_12_35418(module) != 0) {
-            MWSFSVM_Error(messages->prepare_failed);
-            goto finish; /* Keep the verified branch to finish. */
-        }
-        fn_12_353FC(module);
-    }
-    module->field_7C = 0;
-    module->field_80 = 0;
-    if (fn_12_2AD88( (u32)(void *)(module->sfd)) != 0) {
-        fn_12_38A0C(-0x137);
-        MWSFSVM_Error(messages->state_failed);
-    }
-    paused = module->paused;
-    if (fn_12_3A36C(module) == 0) {
-        MWSFSVM_Error(messages->invalid_handle);
-    } else {
-        fzgx_live = module->sfd;
-        sfd = fzgx_live;
-        if (module->paused == 0 && paused == 0) goto start_sound; /* Keep the verified branch to start_sound. */
-        if (((s32)fn_12_38AD0()) == 1 && module->field_0C == 1) {
-            if (((int)fn_12_2D74C( (u8 *)(SfdHandle *)(sfd), 6, (u32 *)(int *)(&pause_status))) == 0) {
-                if (pause_status == 1) {
-                    fn_12_3A888( (MwsPlayer *)(void *)(module));
-                }
-            } else {
-                fn_12_3A888( (MwsPlayer *)(void *)(module));
-            }
-        }
-        if (fn_12_2AF5C(sfd, paused) != 0) {
-            fn_12_38A0C(-0x136);
-            {
-                const char *format = messages->pause_failed;
-                const char *state = messages->off;
-                if (paused == 1) {
-                    state = messages->on;
-                }
-                MWSFSVM_Error(format, state);
-            }
-        }
-        MWSST_Pause(&module->sound, paused);
-        module->paused = paused;
-    }
-start_sound:
-    MWSST_Pause(&module->sound, 1);
-    MWSST_StartSj(&module->sound);
-    module->field_84 = 0;
-    module->field_71 = 0;
-    module->field_08 = 1;
-finish:
-    fn_12_3858C( (void *)(fn_12_393F0_MovieModule *)(module));
+    fn_12_3A384(player, limit, size);
 }
-/* fzgx:end fn_12_393F0 */
+
+static void mwsfply_RecordFname(MwsPlayer *player, const char *filename) {
+    if ((int)strlen(filename) > player->filename_capacity) {
+        MWSFSVM_Error("E211121: filename is longer.");
+        strncpy(player->filename, filename, player->filename_capacity);
+    } else {
+        strcpy(player->filename, filename);
+    }
+}
+
+static void mwsfply_RecordAfs(MwsPlayer *player, int partition, int file) {
+    int length;
+    int end_position;
+    int offset;
+
+    if (fn_8004F818(partition, file, player->filename, &offset, &length, &end_position) == 0) {
+        player->file_offset = offset;
+        player->file_length = length;
+        player->file_end_position = end_position;
+        player->start_requested = 1;
+    } else {
+        MWSFSVM_Error("E211151: ADXF_GetFnameRangeEx() faild.");
+    }
+}

@@ -1040,7 +1040,7 @@ Laws measured here:
 
 Failed or open:
 
-- `-inline deferred` was tested for Sofdec because `Init` is the last function and first in `.bss`; it puts the version pointer before the work
+- (MWPLY only: the next section. This is about the SFD core.) `-inline deferred` was tested for Sofdec because `Init` is the last function and first in `.bss`; it puts the version pointer before the work
   area (`sfx_lib`) and fails. Forward order with `-inline auto` matches. `sfd_hds.c` and `mwsfdsvr.c` still need `-inline on,noauto`: retail calls
   `fn_12_24570` and `fn_12_24670`, which `auto` inlines. No single inline mode is proven for the library.
 - `DCT_FsriInitSparseTbl` keeps `opt_loop_invariants off`, now marked as a device: nine spellings, four inline modes and eight compilers fail.
@@ -1049,3 +1049,58 @@ Failed or open:
 - `sfd_buf.c` is one word short as one unit (`fn_12_21C00`, `li r29,0` against `mr r29,r31`); 19 spellings. `sfd_tst.c` stays two units.
 - The other multi-unit Sofdec files now fail only on duplicate struct tags and prototypes, not on flags.
 - The extent of `lbl_12_bss_7A50` (0x204 to 0x208 bytes; 32 handles use 0x200) and the names of `stride_250`/`stride_252` are not recovered.
+
+## CRI MWPLY uses deferred inlining; all 14 files own their data, 2026-12-01
+
+movie_module 3379C..3B65C is CRI's player library (MWPLY, "MWSFD/GC Ver.2.73"). Retail evidence for `-inline auto,deferred`:
+
+- CRI numbered its messages in source order (E1122601 StartFname, 602 Stop, 603 GetTime, 604 Pause, 605 SetOutVol, ...). The functions and the
+  strings are in descending order in every file: deferred inlining compiles the last function of a file first.
+- `fn_12_39CF8` contains `mwPlyGetSfdHn` (`fn_12_3A7D8`), which is after it in `.text`; `fn_12_39A68` contains four such functions.
+- Messages of public calls that retail does not have (`mwPlyAttachM2v`, `mwPlySetFloatSpeed`, `mwPlyFxGetOutZscale`, ...) are in `.rodata` exactly
+  where the compile order puts their definitions, so the retail link removed global functions of the library that nothing called.
+
+Each file was written whole, in the opposite order, with one `MwsPlayer` (0x228 bytes) and one `MwsLibraryWork` in `sofdec/mwply.h`. The first compile
+gave retail's `.rodata`, `.data` and `.bss` of every file that has them, byte for byte.
+
+| File | `.text` | Was | Owns |
+| --- | --- | --- | --- |
+| `mwsfdfrm.c` | 3379C..3412C | 1 unit, map | `.rodata` 1118..12E0 |
+| `mwsfdrna.c`, `mwsfdrsc.c`, `mwstm.c`, `mwsfdsee.c` | 3412C..341E4, 34E90..35018 | 4 units | no data |
+| `mwsfdsl.c` | 341E4..34B64 | 4 units, 3 maps, primer | `.rodata` 12E0..15D0, `.bss` 1B780..1B8A0 |
+| `mwsfdsvm.c` | 34B64..34E90 | 1 unit, aligned BSS views | `.bss` 1B8A0..1B9B0 |
+| `mwsfdsfx.c` | 35018..35E34 | 4 units and part of another, map, primer | `.rodata` 15D0..1D88 |
+| `mwsfdcre.c` | 35E34..388C4 | 5 units, 2 maps, 2 primers | `.rodata` 1D88..2270, `.data` D38..E90, `.bss` 1B9B0..1B9D8 |
+| `mwsfdlib.c` | 388C4..38DC8 | 3 units, map, primer | `.rodata` 2270..2480, `.bss` 1B9D8..1CC58 |
+| `mwsfdply.c` | 38DC8..39A68 | 1 unit and part of another, map | `.rodata` 2480..2718 |
+| `mwsfdset.c` | 39A68..3A888 | 3 units and part of another, 2 maps | `.rodata` 2718..2D28 |
+| `mwsfdsvr.c` | 3A888..3B15C | 1 unit | `.rodata` 2D28..2E10, `.bss` 1CC58..1CC64 |
+| `mwsfdsst.c` | 3B15C..3B65C | 1 unit and part of another | `.data` E90..E98 |
+
+Boundaries resolved: `fn_12_35018` and `fn_12_3503C` are `mwsfdsfx.c`, not `mwsfdsee.c` (donor order, before `MWSFSFX_SetPicUsrDat`); `fn_12_39678..39A18`
+are `mwsfdply.c` and `fn_12_39A68` is `mwPlyGetPlyInf` of `mwsfdset.c` (the old unit crossed the boundary); `MWSST_StartSj` is `mwsfdsst.c` (same
+manager object), and the rest of its old unit is `cftyp422_ppc.c`. The CFT tables at `.bss` 1CC80 are 32-byte aligned: `mwsfdsvr.c` ends at 1CC64.
+
+Closed: code units 1123 -> 1108 (movie_module 145 -> 130), pool-mapped units 486 -> 476, primer files 82 -> 78, data units 599 -> 593. The
+optimizer pragmas of `fn_12_3A598`, `fn_12_33C78`, `fn_12_36208`, `fn_12_3A9A0`, `fn_12_3AB00` and `fn_12_3ACD0` are gone, with the volatile view of
+`fn_12_3AE84`, the one-field carriers of `fn_12_33A44` and `fn_12_36208`, and the `PPC_CNTLZW` of `mwsfdsl.c`, `mwsfdsfx.c` and `mwstm.c`. Matched data is
+unchanged (5,065,905 bytes), and so is source coverage (2,796 PAL, 3,247 Japan, 7,351 USA functions).
+
+Build rule: `strip_allow.txt` may name a global function. Such a name is not a root of the dead-stripping link (`tools/rel_forceactive.py`), and
+`tools/rel_strip_check.py` now compares global symbols too, so a removal that is not listed still stops the build. The check found a guessed
+`.bss` object (`mwsfd_svr_bdr_cnt`, from the later CRI version) on its first run; it is not in the source.
+
+Devices that remain, all marked: `dont_inline` on `fn_12_39678`, `mwsftag_GetAinfFromSj` and `fn_12_38340` (retail calls them once each and `-inline auto`
+expands them), `opt_propagation off` on `fn_12_35B08` and `fn_12_38704`, `opt_dead_assignments off` on `fn_12_3763C`. Except for the three `dont_inline`
+they were there before, unmarked.
+
+Uncertain:
+
+- Seventeen library functions are in the source only because their messages are in `.rodata`. Their names and messages are retail's; their bodies
+  are the smallest that give the literals, and the conversion calls that the six `CnvFrm`/`MakeTbl` calls made are not recovered. The comment
+  "Not in the retail code" marks them (and `MWSFCRE_DestroySfd`, whose body is known from its inlined copy in `mwSfdDestroy`). The four `E21105x` messages name one function twice; the second name is a guess (`HighHalf`).
+- Retail calls `fn_12_3A9A0`, `fn_12_3AA58` and `fn_12_3AB00` where `-inline auto` expands them, and no spelling, level or compiler from 1.3.2 to 2.7 changes it.
+  `mwsfdsvr.c` is therefore `-inline on,noauto,deferred` with `inline` helpers, the other files are `-inline auto,deferred`.
+- `fn_12_3B65C` is placed in `cftyp422_ppc.c` by elimination. The names of the static helpers are not retail's.
+- The compiler stays GC/1.3.2. GC/2.0 gives the same functions for all 14 files; 2.0p1 does not (`fn_12_38DC8`), nor do 1.3 (five files) and 1.2.5. 2.5
+  to 2.7 differ only in `fn_12_3763C`, with its device (9 words); without devices the same three functions differ from retail in all of them.

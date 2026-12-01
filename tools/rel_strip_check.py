@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Fail when the dead-stripping link of a REL removed a local symbol that is not allowed.
+"""Fail when the dead-stripping link of a REL removed a symbol that is not allowed.
 
 Usage: rel_strip_check.py PLF ALLOW.txt OUT @OBJECTS.rsp
 
-With `-strip_partial`, mwld removes each local symbol that nothing references
-(tools/rel_forceactive.py). If the removed code or data had no bytes in retail, the hash check
-cannot see the removal. This check compares the local functions and data objects that the
-objects define with the local symbols of the PLF. Each named symbol that the link removed must
-be in ALLOW.txt (one name per line, `#` starts a comment, a missing file is an empty list).
+With `-strip_partial`, mwld removes each symbol that nothing references: local symbols, and the
+global symbols that ALLOW.txt takes out of the roots (tools/rel_forceactive.py). If the removed
+code or data had no bytes in retail, the hash check cannot see the removal. This check compares
+the functions and data objects that the objects define with the symbols of the PLF. Each named
+symbol that the link removed must be in ALLOW.txt (one name per line, `#` starts a comment, a missing file is an empty list).
 Names are counted, because a name can occur in many objects.
 
 A compiler-generated name (`@123`, a literal) changes when the compile changes, so ALLOW.txt
@@ -20,7 +20,7 @@ import struct
 import sys
 from collections import Counter
 
-from rel_forceactive import symbols
+from rel_forceactive import allowed, symbols
 
 
 def pool_sections(path):
@@ -39,13 +39,13 @@ def pool_sections(path):
     return out
 
 
-def local_symbols(path):
-    # Local (binding 0) functions and data objects (type 2 and 1) in a section that the link places.
+def placed_symbols(path):
+    # Functions and data objects (type 2 and 1) in a section that the link places.
     pool = pool_sections(path)
     return Counter(
         name
         for name, binding, kind, shndx in symbols(path)
-        if binding == 0 and kind in (1, 2) and 0 < shndx < 0xFF00 and shndx not in pool
+        if kind in (1, 2) and 0 < shndx < 0xFF00 and shndx not in pool
     )
 
 
@@ -54,14 +54,11 @@ def main():
     defined = Counter()
     owners = {}
     for obj in open(rsp.lstrip("@")).read().split():
-        for name, count in local_symbols(obj).items():
+        for name, count in placed_symbols(obj).items():
             defined[name] += count
             owners.setdefault(name, []).append(obj)
-    removed = defined - local_symbols(plf)
-    try:
-        allow = {line.split("#")[0].strip() for line in open(allow_path)} - {""}
-    except FileNotFoundError:
-        allow = set()
+    removed = defined - placed_symbols(plf)
+    allow = allowed(allow_path)
     named = [name for name in removed if not name.startswith("@")]
     errors = [name for name in named if name not in allow]
     helpers = {obj for name in named if name in allow for obj in owners[name]}
@@ -71,7 +68,7 @@ def main():
         if name.startswith("@") and removed[name] > len(helpers.intersection(owners[name]))
     ]
     if errors:
-        print(f"{plf}: the link removed local symbols that {allow_path} does not allow:")
+        print(f"{plf}: the link removed symbols that {allow_path} does not allow:")
         for name in sorted(errors):
             print(f"    {name} (defined in {', '.join(owners[name])})")
         sys.exit(1)

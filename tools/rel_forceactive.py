@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the linker command file of a REL partial link that dead-strips.
 
-Usage: rel_forceactive.py IN.lcf OUT.lcf @OBJECTS.rsp
+Usage: rel_forceactive.py IN.lcf OUT.lcf ALLOW.txt @OBJECTS.rsp
 
 The retail RELs were linked with dead-stripping: a static function that the compiler inlined
 at every call is not in the retail code, but the literals it created are still at the place of
@@ -11,6 +11,12 @@ in retail (main_rel fn_1_8CA20). The roots of the original link are not known. T
 assumes that they were the global symbols, the smallest root set that keeps such functions
 when they are global: the FORCEACTIVE block of IN.lcf is replaced by every global symbol that
 the objects define. Local symbols with no reference are then removed by `-strip_partial`.
+
+A library is the exception: the messages of public CRI calls such as mwPlyAttachM2v are in
+movie_module's .rodata, in the order that MWCC gives them, and the calls are not in its code, so
+the retail link removed global functions of a library that nothing called. A global name in
+ALLOW.txt (config/<version>/<module>/strip_allow.txt, a missing file is an empty list) is not a
+root. tools/rel_strip_check.py reads the same list.
 """
 import struct
 import sys
@@ -39,11 +45,19 @@ def global_symbols(path):
     return [name for name, binding, kind, shndx in symbols(path) if binding and shndx and kind <= 2]
 
 
+def allowed(path):
+    # Names that the dead-stripping link may remove: one per line, `#` starts a comment.
+    try:
+        return {line.split("#")[0].strip() for line in open(path)} - {""}
+    except FileNotFoundError:
+        return set()
+
+
 def main():
-    lcf_in, lcf_out, rsp = sys.argv[1], sys.argv[2], sys.argv[3]
+    lcf_in, lcf_out, allow_path, rsp = sys.argv[1:5]
     objects = open(rsp.lstrip("@")).read().split()
     head = open(lcf_in).read().split("FORCEACTIVE")[0]
-    seen = set()
+    seen = allowed(allow_path)
     lines = []
     for obj in objects:
         for name in global_symbols(obj):

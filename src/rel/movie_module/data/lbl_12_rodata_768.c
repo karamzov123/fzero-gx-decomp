@@ -13,10 +13,6 @@
 #include "rel/movie_module/data/lbl_12_rodata_E34.h"
 #include "rel/movie_module/data/lbl_12_rodata_E90.h"
 #include "rel/movie_module/data/lbl_12_rodata_EC8.h"
-#include "rel/movie_module/data/lbl_12_rodata_1D88.h"
-#include "rel/movie_module/data/lbl_12_rodata_1DAC.h"
-#include "rel/movie_module/data/lbl_12_rodata_1DD0.h"
-#include "rel/movie_module/data/lbl_12_rodata_22C4.h"
 
 extern const char lbl_12_rodata_0[49];
 extern const char lbl_12_rodata_34[2];
@@ -111,93 +107,6 @@ extern const char lbl_12_rodata_10E4[25];
 extern const f64 lbl_12_rodata_1100;
 extern const f64 lbl_12_rodata_1108;
 extern const f64 lbl_12_rodata_1110;
-extern const char lbl_12_rodata_1118[49];
-extern const char lbl_12_rodata_114C[50];
-extern const char lbl_12_rodata_1180[136];
-extern const char lbl_12_rodata_1208[37];
-extern const u8 lbl_12_rodata_1230[80];
-extern const char lbl_12_rodata_1280[46];
-extern const char lbl_12_rodata_12B0[46];
-extern const char lbl_12_rodata_12E0[43];
-extern const char lbl_12_rodata_130C[42];
-extern const char lbl_12_rodata_1338[46];
-extern const u8 lbl_12_rodata_1368[88];
-extern const char lbl_12_rodata_13C0[];
-extern const char lbl_12_rodata_13EC[];
-extern const u8 lbl_12_rodata_1420[];
-extern const u8 lbl_12_rodata_1480[];
-extern const u8 lbl_12_rodata_15D0[];
-extern const char lbl_12_rodata_1778[8];
-extern const u8 lbl_12_rodata_1780[64];
-extern const char lbl_12_rodata_17C0[8];
-extern const char lbl_12_rodata_17C8[8];
-extern const u8 lbl_12_rodata_17D0[252];
-extern const char lbl_12_rodata_18CC[51];
-extern const char lbl_12_rodata_1900[51];
-extern const char lbl_12_rodata_1934[252];
-extern const char lbl_12_rodata_1A30[47];
-extern const char lbl_12_rodata_1A60[46];
-extern const char lbl_12_rodata_1A90[47];
-extern const u8 lbl_12_rodata_1AC0[256];
-extern const char lbl_12_rodata_1BC0[49];
-extern const char lbl_12_rodata_1BF4[49];
-extern const char lbl_12_rodata_1C28[49];
-extern const char lbl_12_rodata_1C5C[48];
-extern const char lbl_12_rodata_1C8C[51];
-extern const u8 lbl_12_rodata_1CC0[200];
-#include "rel/movie_module/data/lbl_12_rodata_1D88.h"
-#include "rel/movie_module/data/lbl_12_rodata_1DAC.h"
-#include "rel/movie_module/data/lbl_12_rodata_1DD0.h"
-extern const char lbl_12_rodata_1DF4[33];
-extern const char lbl_12_rodata_1E18[40];
-extern const char lbl_12_rodata_1E40[41];
-extern const char lbl_12_rodata_1E6C[0x20];
-extern const char lbl_12_rodata_1E8C[];
-extern const char lbl_12_rodata_2184[];
-extern const char lbl_12_rodata_221C[33];
-extern const char lbl_12_rodata_2240[45];
-extern const u32 lbl_12_rodata_2270[21];
-#include "rel/movie_module/data/lbl_12_rodata_22C4.h"
-extern const u8 lbl_12_rodata_2480[72];
-extern const f64 lbl_12_rodata_24C8;
-extern const f64 lbl_12_rodata_24D0;
-extern const u8 lbl_12_rodata_24D8[128];
-extern const char lbl_12_rodata_2558[39];
-extern const u8 lbl_12_rodata_2580[240];
-extern const char lbl_12_rodata_2670[46];
-extern const char lbl_12_rodata_26A0[41];
-extern const char lbl_12_rodata_26CC[46];
-extern const char lbl_12_rodata_26FC[27];
-extern const char lbl_12_rodata_2718[304];
-extern const char lbl_12_rodata_2848[49];
-extern const char lbl_12_rodata_287C[52];
-extern const char lbl_12_rodata_28B0[46];
-extern const char lbl_12_rodata_28E0[52];
-extern const char lbl_12_rodata_2914[44];
-extern const char lbl_12_rodata_2940[44];
-extern const char lbl_12_rodata_296C[44];
-extern const char lbl_12_rodata_2998[44];
-extern const char lbl_12_rodata_29C4[42];
-extern const char lbl_12_rodata_29F0[35];
-extern const char lbl_12_rodata_2A14[50];
-extern const char lbl_12_rodata_2A48[49];
-extern const char lbl_12_rodata_2A7C[28];
-extern const char lbl_12_rodata_2A98[47];
-extern const char lbl_12_rodata_2AC8[45];
-extern const char lbl_12_rodata_2AF8[47];
-extern const char lbl_12_rodata_2B28[38];
-extern const char lbl_12_rodata_2B50[48];
-extern const char lbl_12_rodata_2B80[48];
-extern const char lbl_12_rodata_2BB0[45];
-extern const char lbl_12_rodata_2BE0[41];
-extern const char lbl_12_rodata_2C0C[48];
-extern const char lbl_12_rodata_2C3C[45];
-extern const char lbl_12_rodata_2C6C[40];
-extern const char lbl_12_rodata_2C94[47];
-extern const char lbl_12_rodata_2CC4[45];
-extern const char lbl_12_rodata_2CF4[45];
-extern const char lbl_12_rodata_2D28[51];
-extern const u8 lbl_12_rodata_2D5C[180];
 extern const f32 lbl_12_rodata_2E10[22];
 extern const f32 lbl_12_rodata_2E68[4];
 extern const f32 lbl_12_rodata_2E78;

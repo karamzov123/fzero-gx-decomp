@@ -995,3 +995,17 @@ the numbers describe the tested variants, not guarantees for other TUs or profil
 - A `const` pointer parameter lets the scheduler move loads past stores; drop it before trying another compiler version.
 
 Evidence: `docs/TU_COLLAPSE.md`, "Sofdec has one compiler profile".
+
+## `-inline auto,deferred` (2026-12-01, CRI MWPLY)
+
+- Signs of it: a function contains the inlined body of one that is later in `.text`; assert or error numbers fall as addresses rise.
+- MWCC compiles the last function of the file first: write the file in the opposite order of `.text`. Strings and other literals are in compile
+  order (from the first use in the last function), initialized `.data`/`.rodata` objects are in definition order, and tentative `.bss`
+  definitions are in the opposite of definition order.
+- A `#pragma dont_inline on` region acts on the functions defined in it (they are not expanded elsewhere), not on the calls in it.
+- The register order of a whole function can depend on a helper nested in an inlined helper: splitting the arena branch out of
+  `mwsfcre_Malloc` gave `fn_12_36208` (68 register words) with no pragma. `const` removed from a helper's pointer parameter gave `fn_12_3B2EC`;
+  an untyped (`void *`) parameter copied to a typed local gave the extra `mr` of every inlined copy of `mwSfdDestroy` and `mwPlyStartSub`.
+- A helper that returns the switch result (`mwl_convFrmStruct`) replaces a one-field struct carrier.
+
+Evidence: `docs/TU_COLLAPSE.md`, "CRI MWPLY uses deferred inlining".

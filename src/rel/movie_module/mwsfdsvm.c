@@ -1,183 +1,111 @@
-#include "types.h"
+#include "sofdec/mwply.h"
 #include "runtime/va_list.h"
 
-struct fn_12_34E4C_lbl_12_bss_1B8A0 {
-    u8 pad_0[0x100];
-    u32 unk_100;
-    u32 unk_104;
-    u32 unk_108;
-    u32 unk_10C;
-};
+/* mwsfdsvm.c (CRI MWPLY): the player's side of the SVM server manager. The library is compiled with
+ * deferred inlining, so this file and its .bss are in the opposite order of the retail code. */
 
-struct fn_12_34CEC_lbl_12_bss_1B9A0 {
-    u32 unk_0;
-};
+typedef int (*SvmServerFn)(void *object);
 
-struct fn_12_34D50_lbl_12_bss_1B9A4 {
-    u32 unk_0;
-};
-
-struct fn_12_34DB4_lbl_12_bss_1B9A8 {
-    u32 unk_0;
-};
-extern void fn_80058FE4(int idx);
-void* memset(void* destination, int value, size_t size);
-extern void fn_800595A4(const char *msg);
-extern unsigned int fn_80058A40();
+extern void *memset(void *destination, int value, u32 size);
+extern int fn_8008077C(char *output, const char *format, __va_list arguments); /* vsprintf */
+extern int fn_80058A40(int *lock);                                  /* SVM_TestAndSet */
+extern void fn_80058B54(void);                                      /* SVM_Finish */
+extern void fn_80058BFC(void);                                      /* SVM_Init */
+extern void fn_80058FE4(int server_type);                           /* SVM_GotoSvrBorder */
+extern void fn_8005912C(int server_type, int id, SvmServerFn function, void *object); /* SVM_SetCbSvrId */
+extern void fn_800592E0(int server_type, int id);                   /* SVM_DelCbSvr */
+extern int fn_80059428(int server_type, SvmServerFn function, void *object); /* SVM_SetCbSvr */
+extern void fn_800595A4(const char *message);                       /* SVM_CallErr1 */
 extern void fn_800596D4(void);
-extern void fn_80059914(void);
 extern void fn_800597F4(void);
+extern void fn_80059914(void);
 extern void fn_800599E4(void);
-extern void fn_800592E0(int server_type, int id);
-extern u32 fn_80059428(u32, u32, u32);
-extern void fn_8005912C(u32, void *, void *, void *);
-extern void fn_80058B54(void);
-extern void fn_80058BFC(void);
 
-char lbl_12_bss_1B8A0[256] __attribute__((aligned(32)));
-u32 lbl_12_bss_1B9A4;
-u32 lbl_12_bss_1B9A0 __attribute__((aligned(32)));
-u32 lbl_12_bss_1B9A8[2] __attribute__((aligned(8)));
+static int mwg_vbin_fid;
+static int mwg_vsync_fid;
+static int mwg_idle_fid;
+static int mwg_main_fid;
+static char errstr[0x100];
 
-/* fzgx:begin fn_12_34B64 */
-/* --- rel/movie_module/fn_12_34B64.c --- */
-
-void fn_12_34B64(void) {
-    fn_80058FE4(6);
+/* MWSFSVM_Init */
+void fn_12_34E4C(void) {
+    fn_80058BFC();
+    mwg_vbin_fid = 0;
+    mwg_vsync_fid = 0;
+    mwg_idle_fid = 0;
+    mwg_main_fid = 0;
 }
-/* fzgx:end fn_12_34B64 */
 
-/* fzgx:begin MWSFSVM_Error */
-/* --- rel/movie_module/MWSFSVM_Error.c --- */
-
-
-int fn_8008077C(char *output, const char *format, __va_list args);
-
-
-void MWSFSVM_Error(const char *format, ...) {
-    __va_list arguments;
-    memset(lbl_12_bss_1B8A0, 0, sizeof(lbl_12_bss_1B8A0));
-    ((void)(format), __builtin_va_info(&(arguments)));
-    fn_8008077C(lbl_12_bss_1B8A0, format, arguments);
-    fn_800595A4(lbl_12_bss_1B8A0);
-    ((void)0);
+/* MWSFSVM_Finish */
+void fn_12_34E2C(void) {
+    fn_80058B54();
 }
-/* fzgx:end MWSFSVM_Error */
 
-/* fzgx:begin fn_12_34C44 */
-/* --- rel/movie_module/fn_12_34C44.c --- */
-
-void fn_12_34C44(void) {
-    fn_80058A40();
+/* MWSFSVM_EntryIdVfunc */
+void fn_12_34DE4(int id, SvmServerFn function, void *object) {
+    fn_8005912C(2, id, function, object);
+    mwg_vsync_fid = id;
 }
-/* fzgx:end fn_12_34C44 */
 
-/* fzgx:begin fn_12_34C64 */
-/* --- rel/movie_module/fn_12_34C64.c --- */
-
-void fn_12_34C64(void) {
-    fn_800596D4();
+/* MWSFSVM_DeleteVfunc */
+void fn_12_34DB4(void) {
+    fn_800592E0(2, mwg_vsync_fid);
 }
-/* fzgx:end fn_12_34C64 */
 
-/* fzgx:begin fn_12_34C84 */
-/* --- rel/movie_module/fn_12_34C84.c --- */
-
-int fn_12_34C84(void) {
-    fn_80059914();
-    return 1;
+/* MWSFSVM_EntryIdleFunc */
+void fn_12_34D80(SvmServerFn function, void *object) {
+    mwg_idle_fid = fn_80059428(6, function, object);
 }
-/* fzgx:end fn_12_34C84 */
 
-/* fzgx:begin fn_12_34CA8 */
-/* --- rel/movie_module/fn_12_34CA8.c --- */
-
-void fn_12_34CA8(void) {
-    fn_800597F4();
+/* MWSFSVM_DeleteIdleFunc */
+void fn_12_34D50(void) {
+    fn_800592E0(6, mwg_idle_fid);
 }
-/* fzgx:end fn_12_34CA8 */
 
-/* fzgx:begin fn_12_34CC8 */
-/* --- rel/movie_module/fn_12_34CC8.c --- */
+/* MWSFSVM_EntryMainFunc */
+void fn_12_34D1C(SvmServerFn function, void *object) {
+    mwg_main_fid = fn_80059428(5, function, object);
+}
+
+/* MWSFSVM_DeleteMainFunc */
+void fn_12_34CEC(void) {
+    fn_800592E0(5, mwg_main_fid);
+}
 
 int fn_12_34CC8(void) {
     fn_800599E4();
     return 1;
 }
-/* fzgx:end fn_12_34CC8 */
 
-/* fzgx:begin fn_12_34CEC */
-/* --- rel/movie_module/fn_12_34CEC.c --- */
-
-
-void fn_12_34CEC(void) {
-    fn_800592E0(5, (*((struct fn_12_34CEC_lbl_12_bss_1B9A0 *)&lbl_12_bss_1B9A0)).unk_0);
+void fn_12_34CA8(int state) {
+    fn_800597F4();
 }
-/* fzgx:end fn_12_34CEC */
 
-/* fzgx:begin fn_12_34D1C */
-/* --- rel/movie_module/fn_12_34D1C.c --- */
-
-void fn_12_34D1C(u32 arg0, u32 arg1) {
-    lbl_12_bss_1B9A0 = fn_80059428(5, arg0, arg1);
+int fn_12_34C84(void) {
+    fn_80059914();
+    return 1;
 }
-/* fzgx:end fn_12_34D1C */
 
-/* fzgx:begin fn_12_34D50 */
-/* --- rel/movie_module/fn_12_34D50.c --- */
-
-
-void fn_12_34D50(void) {
-    fn_800592E0(6, (*((struct fn_12_34D50_lbl_12_bss_1B9A4 *)&lbl_12_bss_1B9A4)).unk_0);
+void fn_12_34C64(int state) {
+    fn_800596D4();
 }
-/* fzgx:end fn_12_34D50 */
 
-/* fzgx:begin fn_12_34D80 */
-/* --- rel/movie_module/fn_12_34D80.c --- */
-
-void fn_12_34D80(u32 arg0, u32 arg1) {
-    lbl_12_bss_1B9A4 = fn_80059428(6, arg0, arg1);
+/* MWSFSVM_TestAndSet */
+int fn_12_34C44(int *lock) {
+    return fn_80058A40(lock);
 }
-/* fzgx:end fn_12_34D80 */
 
-/* fzgx:begin fn_12_34DB4 */
-/* --- rel/movie_module/fn_12_34DB4.c --- */
+void MWSFSVM_Error(const char *format, ...) {
+    __va_list arguments;
 
-
-void fn_12_34DB4(void) {
-    fn_800592E0(2, (*((struct fn_12_34DB4_lbl_12_bss_1B9A8 *)&lbl_12_bss_1B9A8)).unk_0);
+    memset(errstr, 0, sizeof(errstr));
+    ((void)(format), __builtin_va_info(&(arguments)));
+    fn_8008077C(errstr, format, arguments);
+    fn_800595A4(errstr);
+    ((void)0);
 }
-/* fzgx:end fn_12_34DB4 */
 
-/* fzgx:begin fn_12_34DE4 */
-/* --- rel/movie_module/fn_12_34DE4.c --- */
-/* --- rel/movie_module/fn_12_34DE4.c --- */
-
-void fn_12_34DE4(void *arg0, void *arg1, void *arg2) {
-    fn_8005912C(2, arg0, arg1, arg2);
-    lbl_12_bss_1B9A8[0] = (u32)arg0;
+/* MWSFSVM_GotoIdleBorder */
+void fn_12_34B64(void) {
+    fn_80058FE4(6);
 }
-/* fzgx:end fn_12_34DE4 */
-
-/* fzgx:begin fn_12_34E2C */
-/* --- rel/movie_module/fn_12_34E2C.c --- */
-
-void fn_12_34E2C(void) {
-    fn_80058B54();
-}
-/* fzgx:end fn_12_34E2C */
-
-/* fzgx:begin fn_12_34E4C */
-/* --- rel/movie_module/fn_12_34E4C.c --- */
-
-
-void fn_12_34E4C(void) {
-    struct fn_12_34E4C_lbl_12_bss_1B8A0 *p_lbl_12_bss_1B8A0;
-    p_lbl_12_bss_1B8A0 = (struct fn_12_34E4C_lbl_12_bss_1B8A0 *)&(*((struct fn_12_34E4C_lbl_12_bss_1B8A0 *)&lbl_12_bss_1B8A0));
-    fn_80058BFC();
-    p_lbl_12_bss_1B8A0->unk_10C = 0;
-    p_lbl_12_bss_1B8A0->unk_108 = 0;
-    p_lbl_12_bss_1B8A0->unk_104 = 0;
-    p_lbl_12_bss_1B8A0->unk_100 = 0;
-}
-/* fzgx:end fn_12_34E4C */

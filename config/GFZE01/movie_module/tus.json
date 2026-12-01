@@ -1673,31 +1673,27 @@
    "file": "mwsfdsee.c",
    "text": [
     217100,
-    217184
+    217112
    ],
    "functions": [
     "fn_12_3500C",
     "fn_12_35010",
-    "fn_12_35014",
-    "fn_12_35018",
-    "fn_12_3503C"
+    "fn_12_35014"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/mwply/mwsfdsee.c",
    "how": {
-    "donor-size": 3,
-    "inferred": 2
-   },
-   "notes": [
-    "fn_12_35018, fn_12_3503C: inferred: wrappers called from mwsfdfrm"
-   ]
+    "donor-size": 3
+   }
   },
   {
    "file": "mwsfdsfx.c",
    "text": [
-    217184,
+    217112,
     220724
    ],
    "functions": [
+    "fn_12_35018",
+    "fn_12_3503C",
     "fn_12_35060",
     "fn_12_35084",
     "fn_12_35108",
@@ -1736,8 +1732,11 @@
     "donor-size": 18,
     "interior": 10,
     "name": 3,
-    "donor-order": 1
-   }
+    "donor-order": 3
+   },
+   "notes": [
+    "fn_12_35018, fn_12_3503C: donor-order: MWSFD_IsFrmDivField and MWSFSFX_IsFrmCcs before MWSFSFX_SetPicUsrDat"
+   ]
   },
   {
    "file": "mwsfdcre.c",
@@ -1902,7 +1901,7 @@
    "file": "mwsfdsst.c",
    "text": [
     242012,
-    245488
+    243292
    ],
    "functions": [
     "fn_12_3B15C",
@@ -1910,26 +1909,22 @@
     "MWSST_Pause",
     "MWSST_GetStat",
     "fn_12_3B540",
-    "MWSST_StartSj",
-    "fn_12_3B65C"
+    "MWSST_StartSj"
    ],
    "source": "CRI Sofdec crimw/dev/sofdec/src/mwply/mwsfdsst.c",
    "how": {
     "name": 4,
-    "donor-size": 2,
-    "inferred": 1
-   },
-   "notes": [
-    "fn_12_3B65C: inferred: called from sfx_alp fn_12_34E4; the donor mwsfdsbt/mwsfx objects are absent"
-   ]
+    "donor-size": 2
+   }
   },
   {
    "file": "cftyp422_ppc.c",
    "text": [
-    245488,
+    243292,
     251696
    ],
    "functions": [
+    "fn_12_3B65C",
     "fn_12_3BEF0",
     "fn_12_3C17C",
     "fn_12_3C4A8",
@@ -1942,8 +1937,12 @@
    "how": {
     "donor-order": 3,
     "donor-size": 2,
-    "interior": 2
-   }
+    "interior": 2,
+    "inferred": 1
+   },
+   "notes": [
+    "fn_12_3B65C: inferred: called from sfx_alp fn_12_34E4, not a mwply call; mwsfdsst owns no .rodata and its .data is before E98"
+   ]
   },
   {
    "file": "cftfx.c",
