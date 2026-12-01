@@ -1146,3 +1146,46 @@ Devices that remain, all marked:
 Uncertain: the meaning of handle fields that keep an offset as name; the size of `SfdSeeWork` past what `sfd_see.c` reads; `sftim_ToFloat`, which gives the
 conversion constant its place before 10000.0f, is inferred from that place only. The names of the static helpers are not retail's. `sfd_adxt`, `sfd_mpv`, `sfd_mps` and
 `sfd_buf` still have their old units; `sfd_mpv`'s codes fall too (F1B to F01), so the same method is the next thing to try there.
+
+## sfd_buf, sfd_con and sfd_mps build whole, 2026-12-01
+
+Three more SFD core files are whole `-inline auto,deferred` units in the opposite order of `.text`, on the same `SfdHandle`. 64 functions.
+
+| File | `.text` | Was | Owns now |
+| --- | --- | --- | --- |
+| `sfd_buf.c` | 21C00..22FBC | 2 units (one on `-opt speed,level=2,peephole,schedule`) | no data |
+| `sfd_con.c` | 22FBC..23F00 | 1 unit | `.rodata` AB8..B00, `.bss` 69B0..7A50 (the old unit had the `.bss` as three aligned arrays in an explicit section) |
+| `sfd_mps.c` | 24E94..267C0 | 4 units (13 `noprologue` blocks) | `.rodata` B90..BD8, `.bss` 7E88..96A0 |
+
+Evidence for the mode: `sfd_mps`'s codes fall as addresses rise (D0D, D0B, D0A, D08/D09, D06, D03/D05, D01, with D0E and D0C added later out of order),
+`Init` is the last function of `sfd_buf` and `sfd_mps` as in the other files, and the first whole-file compile gave retail's `.rodata` (transport
+table, then packet table) and `.bss` (`copy_sj_error`, then the MPS work). `sfd_buf`'s own codes (401, 40B, 408, 409, 40A) do not fall and decide nothing; the file
+compiles exactly under the mode, and the old `fn_12_21C00` word (`li r29,0` against `mr r29,r31`), open since the 1.852 profile was fixed, is closed by it.
+
+`fn_12_2396C` (two optimizer pragmas and two one-field carriers before) is plain C. Retired with them: the per-unit `-opt` override, the `opt_dead_assignments off` of
+`fn_12_25DA8` and `fn_12_26734`, `inline_max_size`/`inline_max_total_size`, the carrier of `fn_12_250F0`, and an unmarked `opt_propagation off` that had no `reset` and ran from
+`fn_12_26664` to the end of its unit. The MPS decoder's structures are in `sofdec/mps.h`; `SfdHeaderInf` (0x40 bytes: retail clears 0x40) is one type in
+`sofdec/sfd_header_inf.h`, used by `sfd_con.c` and by `mwPlyGetHdrInf` in `mwsfdcre.c`, whose private copy was 0x48 bytes and had pointers as `u32`.
+`SfdSeeWork.system` is the seek record of `sfd_mps.c`, and the handle has `video_frames[16]` and `mps_work[0x80]`.
+
+Closed: code units 1095 -> 1091 (movie_module 117 -> 113), `noprologue` blocks 754 -> 741, data units 593 -> 591, pragma setters 581 -> 577. Matched data
+(5,065,905 bytes) and source coverage (2,796 PAL, 3,247 Japan, 7,351 USA functions) are unchanged. Marked devices go up, 534 -> 538: the four below were there before
+without a mark or under another device.
+
+Devices that remain in `sfd_mps.c`, all marked:
+
+- `fn_12_266A8` (Init): `opt_propagation off`. Retail keeps `li r0,360; cmpwi r0,512`. 42 spellings (seven forms of the endless loop, six of the test) all fold it.
+- `fn_12_26534`: `dont_inline` (retail calls it, `-inline auto` expands it in `fn_12_26664`, also when it is written out in full), and a copy of the handle in its loop helper.
+- `fn_12_26218`: the size is an unsigned parameter with a signed copy (2 words), and the zero test and the search use `goto`, as in the old body.
+
+Uncertain:
+
+- `sfd_con.c` may be two files. 22FBC..232DC is exactly the donor's `sfd_con.c`; 232DC..23F00 is `SFD_GetHdrInf` (`fn_12_23E0C`) and its callees, which the donor does not
+  link. The two halves share no data and do not call each other, and they compile to retail's bytes as one file or as two, so nothing in the code decides it. They are not part of
+  `sfd_hds.c`: `fn_12_2396C` calls `fn_12_24760`, a one-line wrapper that `auto` would expand. The old map (one file) is kept.
+- `sfd_hds.c` stays `-inline on,noauto` in `.text` order. In deferred order `auto` expands `fn_12_24570` and `fn_12_24670`, which retail calls; 9 of its 12 functions match. It is the same
+  open question as `fn_12_2DEB0`, `fn_12_26534` and the three of MWPLY.
+- The names of the static helpers are not retail's. `sfmps_work` storage is taken as 0x200 bytes from the size test. The meaning of `SfdBufferTransfer.total` and of the last 0x1C bytes of the
+  MPS work is not recovered.
+
+Next: `sfd_adxt` (8 units) and `sfd_mpv` (9 units, codes F1B to F01).

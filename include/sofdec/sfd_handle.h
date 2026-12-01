@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "sofdec/sfd_header.h"
+#include "sofdec/sfd_header_inf.h"
 #include "sofdec/sj.h"
 
 /* CRI SFD (Sofdec core), GX version 1.852. Names come from the CC0 MK Deception reconstruction of a
@@ -190,8 +191,32 @@ typedef struct SfdBufferChannel {
     void *object;
 } SfdBufferChannel;
 
+typedef struct SfdVideoFrame {
+    int state;
+    u8 unknown_04[0x58];
+} SfdVideoFrame;
+
+typedef struct SfdBufferVideo {
+    u8 *buffer;
+    int buffer_size;
+    int field_08;
+    int field_0C;
+    SfdVideoFrame *frames;
+} SfdBufferVideo;
+
+typedef struct SfdBufferAudio {
+    u8 *buffer;
+    int buffer_size;
+    int fields_08[7];
+    int field_24;
+    int field_28;
+    int field_2C;
+} SfdBufferAudio;
+
 typedef union SfdBufferWork {
     SfdBufferRing ring;
+    SfdBufferVideo video;
+    SfdBufferAudio audio;
     SfdBufferChannel user_channels[3];
     u8 raw[0x3C];
 } SfdBufferWork;
@@ -266,14 +291,34 @@ typedef struct SfdSeeTiming {
     int seek_position;
 } SfdSeeTiming;
 
+/* The last system headers of a stream: one with video and one with audio. */
+typedef struct SfdSystemHeaders {
+    u8 data[2][0xB0];
+    int length[2];
+} SfdSystemHeaders;
+
+/* What the system transport (sfd_mps.c) keeps of a stream for a seek. */
+typedef struct SfdSeeSystem {
+    int active;
+    int byte_rate;
+    int rate_bound;
+    int video_bound;
+    int audio_bound;
+    int scr_base;
+    int video_pts_baseline;
+    int first_video_stream;
+    int first_audio_stream;
+    SfdSystemHeaders headers;
+    u8 unknown_18C[0x98];
+} SfdSeeSystem;
+
 /* The work of a seek: what is known of the movie (the start of SFD_EntrySeek's buffer). */
 typedef struct SfdSeeWork {
     int analyzed;
     int byte_rate;
     int field_08;
     SfdHeaderState header;
-    SfdSeeHead system;
-    u8 unknown_08AC[0x218];
+    SfdSeeSystem system;
     SfdSeeHead video;
     u8 unknown_0AD0[0x22C];
     SfdSeeHead audio;
@@ -316,9 +361,10 @@ struct SfdHandle {
     int conditions_secondary[100];
     SfdTimerState timer_state;
     SfdBufferState buffers[8];
-    u8 unknown_14E0[0x5C0];
+    SfdVideoFrame video_frames[16];
     SfdTransportState transports[9];
-    u8 unknown_1D04[0xBB4];
+    int mps_work[0x80];
+    u8 unknown_1F04[0x9B4];
     SfdAudioOutput audio_output;
     SfdUserOutput user_output;
     SfdSeekState seek_state;

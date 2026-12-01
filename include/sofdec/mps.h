@@ -1,0 +1,77 @@
+#ifndef SOFDEC_MPS_H
+#define SOFDEC_MPS_H
+
+#include "types.h"
+
+/* CRI MPS (MPEG system decoder), GX version. Names come from the CC0 MK Deception reconstruction of a
+ * later version; the layout is GX's (time stamps are 32-bit). */
+
+typedef void (*MpsErrorFn)(void *object, int error);
+
+typedef struct MpsPackHeader {
+    int scr;
+    int is_mpeg1;
+    int mux_rate;
+} MpsPackHeader;
+
+typedef struct MpsSystemHeader {
+    int header_length;
+    int rate_bound;
+    int audio_bound;
+    int video_bound;
+    int fixed_flag;
+    int csps_flag;
+    int audio_lock_flag;
+    int video_lock_flag;
+} MpsSystemHeader;
+
+typedef struct MpsPacketHeader {
+    int stream_id;
+    int stream_type;
+    int stream_index;
+    int field_0C;
+    int field_10;
+    int pts;
+    int dts;
+    int payload_length;
+} MpsPacketHeader;
+
+typedef struct MpsHandle {
+    int state;
+    MpsErrorFn error_callback;
+    void *error_object;
+    int error;
+    int packet_length_bytes;
+    MpsPackHeader pack_header;
+    MpsSystemHeader last_system_header;
+    MpsSystemHeader system_headers[3];
+    MpsPacketHeader packet_header;
+} MpsHandle;
+
+typedef struct MpsLibWork {
+    MpsErrorFn error_callback;
+    void *error_object;
+    int error;
+    int handle_count;
+    MpsHandle handles[1];
+} MpsLibWork;
+
+/* Classes of start codes (MPS_CheckDelim, MPS_DecHd). */
+#define MPS_DELIM_PACK 0x10000
+#define MPS_DELIM_SYSHD 0x20000
+#define MPS_DELIM_PKET 0x40000
+#define MPS_DELIM_END 0x80000
+
+int fn_12_654C(MpsHandle *handle, const u8 *data, int size, int *consumed, int *header_flags); /* MPS_DecHd */
+int fn_12_67A4(const u8 *data);                                      /* MPS_CheckDelim */
+int fn_12_683C(MpsHandle *handle, MpsPacketHeader *header);          /* MPS_GetPketHd */
+int fn_12_68D4(MpsHandle *handle, MpsSystemHeader *header);          /* MPS_GetLastSysHd */
+int fn_12_696C(MpsHandle *handle, MpsSystemHeader *header, int index); /* MPS_GetSysHd */
+int fn_12_6A18(MpsHandle *handle, MpsPackHeader *header);            /* MPS_GetPackHd */
+int fn_12_6A90(MpsHandle *handle);                                   /* MPS_Destroy */
+MpsHandle *fn_12_6B28(void);                                         /* MPS_Create */
+int fn_12_6CA8(MpsHandle *handle, MpsErrorFn callback, void *object); /* MPS_SetErrFn */
+void fn_12_6DE8(void);                                               /* MPS_Finish */
+int fn_12_6ECC(int handle_count, void *work);                        /* MPS_Init */
+
+#endif

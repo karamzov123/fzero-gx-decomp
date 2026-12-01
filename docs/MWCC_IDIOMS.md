@@ -1023,3 +1023,14 @@ Evidence: `docs/TU_COLLAPSE.md`, "CRI MWPLY uses deferred inlining".
 - A loop over two pointers, with one of them used after the loop: declare the loop pointer first (`fn_12_2F63C`, no `opt_propagation off`).
 
 Evidence: `docs/TU_COLLAPSE.md`, "The SFD core uses deferred inlining too".
+
+## Array elements of a handle (2026-12-01, CRI sfd_buf/sfd_con)
+
+- `T *items = handle->items; T *item = &items[i];` (two steps) computes `handle + i * size` and folds the array's offset into each displacement; `item = &handle->items[i]`
+  in one step adds the offset first. The two-step form replaces "shifted handle" casts (`sfd_buf.c`, nine functions).
+- `data = &data[n + 1]` gives `add data, n, data; addi data, data, 1` (the order that `data += n` does not give) with no integer cast.
+- A difference that is used several times (`first - data`) can be left as an expression: as a named local it takes another register, and the whole permutation moves (`fn_12_2396C`, 32 words).
+- A pointer local to a static structure is folded away if it is passed to an inlined helper, and kept if the helper's code is in the same function.
+- A word-by-word score must add the difference in size: a wrapper that was not inlined scored 6 on a 0x324-byte function.
+
+Evidence: `docs/TU_COLLAPSE.md`, "sfd_buf, sfd_con and sfd_mps build whole".

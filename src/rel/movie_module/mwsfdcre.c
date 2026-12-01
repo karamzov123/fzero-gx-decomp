@@ -1,4 +1,5 @@
 #include "sofdec/mwply.h"
+#include "sofdec/sfd_header_inf.h"
 
 /* mwsfdcre.c (CRI MWPLY): creation and destruction of a player. The library is compiled with deferred
  * inlining, so this file is in the opposite order of the retail code. The calls that retail does not
@@ -58,25 +59,6 @@ typedef struct SfdBufferSupply {
     int extra_size;
     int field_14;
 } SfdBufferSupply;
-
-typedef struct SfdHeaderInf {
-    s8 is_sofdec;
-    s8 is_valid;
-    u8 unknown_02[2];
-    u32 video_streams;
-    u32 has_video;
-    u32 audio_streams;
-    u8 unknown_10[4];
-    int width;
-    int height;
-    u8 unknown_1C[4];
-    int field_20;
-    u8 unknown_24[4];
-    s8 field_28;
-    u8 unknown_29[3];
-    int field_2C;
-    u8 unknown_30[0x18];
-} SfdHeaderInf;
 
 typedef struct MwsHeaderInf {
     int is_playable;
@@ -946,14 +928,14 @@ void fn_12_35E84(const void *data, int size, MwsHeaderInf *output) {
         return;
     }
     file_type = 0;
-    if (header.video_streams == 0) {
-        if (header.has_video != 0) {
-            if (header.audio_streams == 0) {
+    if (header.system == 0) {
+        if (header.video != 0) {
+            if (header.audio == 0) {
                 file_type = 2;
             }
         }
     } else {
-        if (header.audio_streams == 0) {
+        if (header.audio == 0) {
             file_type = 3;
         } else {
             file_type = 1;
@@ -962,9 +944,9 @@ void fn_12_35E84(const void *data, int size, MwsHeaderInf *output) {
     inf.file_type = file_type;
     inf.width = header.width;
     inf.height = header.height;
-    inf.field_10 = header.field_20;
-    inf.field_14 = header.field_2C;
-    inf.field_18 = header.field_28;
+    inf.field_10 = header.frame_rate;
+    inf.field_14 = header.sample_rate;
+    inf.field_18 = header.channel_count;
     fn_12_336CC(data, size, &inf);
     if (inf.file_type == 0) {
         playable = 0;

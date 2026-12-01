@@ -869,7 +869,8 @@
     "inferred": 6
    },
    "notes": [
-    "fn_12_232DC, fn_12_23410, fn_12_23700, fn_12_2396C, fn_12_23BFC, fn_12_23E0C: inferred: one static call tree under fn_12_23E0C, tables 0xAB8..0xAEC before sfd_lib .rodata 0xB00; sfd_hds starts with the donor first function"
+    "fn_12_232DC, fn_12_23410, fn_12_23700, fn_12_2396C, fn_12_23BFC, fn_12_23E0C: inferred: one static call tree under fn_12_23E0C, tables 0xAB8..0xAEC before sfd_lib .rodata 0xB00; sfd_hds starts with the donor first function",
+    "2026-12-01: 22FBC..232DC is the whole donor sfd_con.c; 232DC..23F00 (SFD_GetHdrInf) compiles to the same bytes in this file or in its own, so the boundary is not decided"
    ]
   },
   {

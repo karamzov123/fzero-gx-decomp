@@ -155,7 +155,7 @@ void fn_12_2D008(SfdHandle *handle) {
         } else {
             byte_rate = work->system.byte_rate;
         }
-        field_08 = work->system.field_08;
+        field_08 = work->system.rate_bound;
     } else if (video_ready != 0) {
         byte_rate = work->video.byte_rate;
         field_08 = work->video.field_08;
