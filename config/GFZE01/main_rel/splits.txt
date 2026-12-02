@@ -6,8 +6,16 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:32
 
-rel/main_rel/_prolog/fn_1_1280.c:
-	.text       start:0x00001280 end:0x00001304 align:4
+rel/main_rel/_prolog.c:
+	.text       start:0x00000000 end:0x00000E9C align:4
+	.rodata     start:0x00000000 end:0x00000070 align:8
+	.data       start:0x00000000 end:0x00000460 align:8
+	.bss        start:0x00000000 end:0x000000A8 align:32
+
+rel/main_rel/mode.c:
+	.text       start:0x00000E9C end:0x00001304 align:4
+	.data       start:0x00000460 end:0x00002A40 align:8
+	.bss        start:0x00000960 end:0x00000970 align:32
 
 rel/main_rel/alloc/fn_1_4928.c:
 	.text       start:0x00004928 end:0x00005124 align:4
@@ -381,9 +389,6 @@ rel/main_rel/bg_win/fn_1_15E1E8.c:
 rel/main_rel/bg_win/fn_1_15E540.c:
 	.text       start:0x0015E540 end:0x0015EC40 align:4
 
-rel/main_rel/_prolog/fn_1_634.c:
-	.text       start:0x00000634 end:0x00000ECC align:4
-
 rel/main_rel/ranking_b/fn_1_1577D0.c:
 	.text       start:0x001577D0 end:0x001586A8 align:4
 	.rodata     start:0x0000D920 end:0x0000D958 align:8
@@ -722,9 +727,6 @@ rel/main_rel/live_camera/fn_1_FB50.c:
 
 rel/main_rel/archive/fn_1_12AC28.c:
 	.text       start:0x0012AC28 end:0x0012ADA0 align:4
-
-rel/main_rel/_prolog/fn_1_ECC.c:
-	.text       start:0x00000ECC end:0x00001280 align:4
 
 rel/main_rel/sound/fn_1_A358C.c:
 	.text       start:0x000A358C end:0x000A3A1C align:4
@@ -1634,12 +1636,6 @@ rel/main_rel/data/lbl_1_bss_198.c:
 rel/main_rel/data/lbl_1_bss_958.c:
 	.bss        start:0x00000958 end:0x00000960 align:8
 
-rel/main_rel/data/lbl_1_bss_960.c:
-	.bss        start:0x00000960 end:0x00000968 align:32
-
-rel/main_rel/data/lbl_1_bss_968.c:
-	.bss        start:0x00000968 end:0x00000970 align:8
-
 rel/main_rel/data/lbl_1_bss_970.c:
 	.bss        start:0x00000970 end:0x00000978 align:16
 
@@ -1843,9 +1839,6 @@ rel/main_rel/camera_b/fn_1_90E0.c:
 	.text       start:0x000090E0 end:0x0000A888 align:4
 	.data       start:0x00003678 end:0x00003BD0 align:8
 
-rel/main_rel/_prolog/_prolog.c:
-	.text       start:0x00000000 end:0x00000634 align:4
-
 rel/main_rel/_prolog_b/fn_1_21E4.c:
 	.text       start:0x000021E4 end:0x00002F04 align:4
 
@@ -1898,12 +1891,6 @@ rel/main_rel/sel_static_disp/fn_1_13C5EC.c:
 rel/main_rel/archive/fn_1_12F4A8.c:
 	.text       start:0x0012F4A8 end:0x00130B8C align:4
 	.data       start:0x00040CC8 end:0x00040D50 align:8
-
-rel/main_rel/data/lbl_1_bss_0.c:
-	.bss        start:0x00000000 end:0x00000058 align:32
-
-rel/main_rel/data/lbl_1_bss_58.c:
-	.bss        start:0x00000058 end:0x000000A8 align:8
 
 rel/main_rel/data/lbl_1_bss_17B0.c:
 	.bss        start:0x000017B0 end:0x000017C0 align:16
@@ -2277,8 +2264,8 @@ rel/main_rel/data/lbl_1_rodata_DAF8.c:
 rel/main_rel/data/lbl_1_rodata_DD60.c:
 	.rodata     start:0x0000DD60 end:0x0000DEEC align:8
 
-rel/main_rel/data/lbl_1_rodata_0.c:
-	.rodata     start:0x00000000 end:0x00000160 align:8
+rel/main_rel/data/lbl_1_rodata_70.c:
+	.rodata     start:0x00000070 end:0x00000160 align:8
 
 rel/main_rel/data/lbl_1_rodata_188.c:
 	.rodata     start:0x00000200 end:0x00000400 align:8
@@ -2384,8 +2371,8 @@ rel/main_rel/ptclput.c:
 rel/main_rel/data/lbl_1_rodata_2D70.c:
 	.rodata     start:0x00002D70 end:0x000033A8 align:8
 
-rel/main_rel/data/lbl_1_data_0.c:
-	.data       start:0x00000000 end:0x00002CD0 align:8
+rel/main_rel/data/lbl_1_data_2A40.c:
+	.data       start:0x00002A40 end:0x00002CD0 align:8
 
 rel/main_rel/data/lbl_1_data_2CD0.c:
 	.data       start:0x00002CD0 end:0x00002CD8 align:8

@@ -362,18 +362,6 @@ extern void fn_1_52BB0(void);
 extern void fn_1_52BD4(void);
 
 #pragma explicit_zero_data on
-__declspec(section ".rodata") const u32 lbl_1_rodata_0[] __attribute__((aligned(4))) = {
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0xFFF80000U, 0x00000000U, 0x00000000U
-};
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const u32 lbl_1_rodata_28[] __attribute__((aligned(8))) = {
-    0x00000000U, 0xFFF00000U, 0xFFF00000U, 0xFFF00000U, 0xFFF00000U, 0xFFF00000U, 0xFFF00000U, 0xFFFC0000U, 0xFFF00000U, 0xFFF00000U, 0x425C0000U, 0x3DCCCCCDU, 0x47AFC800U, 0x44200000U, 0x43F00000U, 0x00000000U, 0x43C80000U, 0x3ECCCCCDU
-};
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
 __declspec(section ".rodata") const f32 lbl_1_rodata_70[11] __attribute__((aligned(4))) = {
     6.21018051e+26f, 9.97147732e-39f, -6.4916504e-27f, 1.36306039e-38f, 1.46937354e-39f, 2.98465363e-39f, 2.93873588e-39f, 1.46936794e-39f, -0.0f, -0.0f, 2.86985925e-42f
 };

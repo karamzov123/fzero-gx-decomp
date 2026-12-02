@@ -68,3 +68,4 @@ spline_set_spawn_rot_scale  # bg_cas.c: out-of-line copy of an auto-inlined stat
 cpu_line_scan  # enemy_ctrl.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
 cpu_outside_ranges  # enemy_ctrl.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
 cpu_deal_slots  # enemy_ctrl.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
+prolog_stripped_file_name  # _prolog.c, WARNING: compiler-diff device. Dead function that places "main.c" at .data 0x418. Retail has no copy
