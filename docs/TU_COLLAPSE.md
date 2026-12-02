@@ -1871,3 +1871,28 @@ Verification:
 Uncertain:
 - `winning_stripped_suffix` (`9.0f`/`1.04f` at `.rodata 0xFC..0x100`) and `sel_stripped_rodata_28` (`u32->f64` constant at `.rodata 0x28`) remain open marked devices until the stripped code that originally emitted them is recovered.
 - `sel_b.c` (`GC/2.5`, 11 `.fzgxpool` primers, `lbl_10_bss_51750__fzgx_offset_2`) remains open.
+
+### Direct TU builds for `car_colchg`, `pilotpoint`, `replay`, `story`, and `option/name_entry`, plus `profile.rel` 2-TU boundary
+
+Five already-consolidated zero-pool, zero-data-unit TUs now compile directly from source (194 functions across 5 RELs):
+
+| File | `.text` | Functions | `.rodata` | `.data` | `.bss` |
+| --- | --- | ---: | --- | --- | --- |
+| `rel/car_colchg/car_colchg.c` | `0x0..0x1CB0` | 37 | `0x0..0x5C` | `0x0..0x344` | `0x0..0xE8` |
+| `rel/pilotpoint/pilotpoint.c` | `0x0..0xDFE8` | 68 | `0x0..0x54C` | `0x0..0x3534` | `0x0..0x9482` |
+| `rel/replay/replay_mode.c` | `0x0..0xFAC` | 19 | `0x0..0x1C` | `0x0..0xB0` | `0x0..0x5E` |
+| `rel/story/story_mode.c` | `0x0..0x4108` | 61 | `0x0..0x780` | `0x0..0x13FE0` | `0x0..0x1960` |
+| `rel/option/name_entry.c` | `0xADF4..0xD888` | 9 | `0x410..0xC34` | `0x2F78..0x30E0` | `0x5680..0x5686` |
+
+- `car_colchg`, `pilotpoint`, `replay`, and `story` (with existing direct `story_mode_b.c`) are now 100% direct-TU with 0 `mwcc_pool` maps and 0 data-import units.
+
+**`profile.rel` retail 2-TU boundary (`config/GFZE01/profile/tus.json`)**:
+- Retail `.rodata` pool-base addressing (`0x0` vs `0x58`), `.rodata` float literal duplication (`0.0f`, `0.5f`, `1.0f`, `0.625f`, `2.0f`, `240.0f`, `320.0f`, `480.0f` all duplicated across `0x58`), and `.data` pool-base addressing (`0x0` vs `0x82DB0`) prove `profile.rel` is two retail translation units:
+  - `profile.c` (`_prolog`..`fn_16_2528`, 26 fns): `.text 0x0..0x2560`, `.rodata 0x0..0x58`, `.data 0x0..0x82DB0`, `.bss 0x0..0x860C8` (all 13 `.bss` globals).
+  - `profile_b.c` (name unknown, `fn_16_2560`..`fn_16_6CD8`, 15 fns): `.text 0x2560..0x6D48`, `.rodata 0x58..0x23C`, `.data 0x82DB0..0x8353A`, no `.bss` of its own.
+- A whole-TU `GC/1.3.2` prototype of `profile.c` matched `.rodata` (`0x0..0x58`), `.data` (`0x0..0x82DB0`, 535,977 bytes), all 14 `.bss` symbol offsets (`0x0..0x860C8`), all 26 function sizes, and 22/26 functions byte-exact, with 4 register-allocation ties remaining (`fn_16_E20`, `fn_16_1038`, `fn_16_14D4`, `fn_16_20F4`). Build splits for `profile` remain unchanged until those 4 ties and `profile_b.c` are closed.
+
+Verification:
+- All 5 direct units verified 100.0% code/data match in `report.json` (194/194 functions).
+- All three regional builds (`GFZE01`, `GFZJ01`, `GFZP01`) and explicit `dtk shasum -q -c` passed 16/16.
+- `fzgx lint` reported zero findings.

@@ -1,7 +1,7 @@
 [
   {
     "module": "car_colchg",
-    "source": "rel/car_colchg/car_colchg/_prolog.c",
+    "source": "rel/car_colchg/car_colchg.c",
     "symbols": [
       "_prolog",
       "fn_9_298",
@@ -43,8 +43,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/car_colchg/car_colchg.c"
+    "extra_cflags": []
   },
   {
     "module": "customize",
@@ -34388,7 +34387,7 @@
   },
   {
     "module": "option",
-    "source": "rel/option/name_entry/fn_4_ADF4.c",
+    "source": "rel/option/name_entry.c",
     "symbols": [
       "fn_4_ADF4",
       "fn_4_B528",
@@ -34406,15 +34405,15 @@
     ],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
-      "-fp_contract off",
+      "-fp_contract",
+      "off",
       "-opt",
       "nocse"
-    ],
-    "tu": "rel/option/name_entry.c"
+    ]
   },
   {
     "module": "pilotpoint",
-    "source": "rel/pilotpoint/pilotpoint/_prolog.c",
+    "source": "rel/pilotpoint/pilotpoint.c",
     "symbols": [
       "_prolog",
       "_epilog",
@@ -34491,9 +34490,9 @@
     ],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
-      "-fp_contract off"
-    ],
-    "tu": "rel/pilotpoint/pilotpoint.c"
+      "-fp_contract",
+      "off"
+    ]
   },
   {
     "module": "profile",
@@ -35106,7 +35105,7 @@
   },
   {
     "module": "replay",
-    "source": "rel/replay/replay_mode/fn_13_0.c",
+    "source": "rel/replay/replay_mode.c",
     "symbols": [
       "fn_13_0",
       "fn_13_3FC",
@@ -35133,8 +35132,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/replay/replay_mode.c"
+    "extra_cflags": []
   },
   {
     "module": "sample",
@@ -35448,7 +35446,7 @@
   },
   {
     "module": "story",
-    "source": "rel/story/story_mode/_prolog.c",
+    "source": "rel/story/story_mode.c",
     "symbols": [
       "_prolog",
       "fn_7_244",
@@ -35520,8 +35518,7 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ],
-    "tu": "rel/story/story_mode.c"
+    ]
   },
   {
     "module": "story",

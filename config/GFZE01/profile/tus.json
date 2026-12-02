@@ -4,9 +4,11 @@
  "tus": [
   {
    "file": "profile.c",
-   "text": [0, 27976],
+   "text": [0, 9568],
+   "rodata": [0, 88],
    "data_sec": 5,
-   "data": [0, 537914],
+   "data": [0, 535984],
+   "bss": [0, 549064],
    "anchor_refs": [0, 1764],
    "functions": [
     "_prolog",
@@ -34,7 +36,21 @@
     "fn_16_23A8",
     "fn_16_24A4",
     "fn_16_24FC",
-    "fn_16_2528",
+    "fn_16_2528"
+   ],
+   "notes": [
+    "GFZE01 files/fze.profile.rel, SHA-1 3477c1c3a491545aaeb38647746c6eef9bac3f1e: profile.c at section 5 +0x82BF8.",
+    "Every .rodata reader in _prolog..fn_16_2528 addresses pool base 0x0 (0x0..0x58); every .data reader addresses pool base 0x0 (0x0..0x82DB0, ending at MovieProfileDisp); owns all 13 .bss globals (0x0..0x860C8)."
+   ]
+  },
+  {
+   "file": "profile_b.c",
+   "text": [9568, 27976],
+   "rodata": [88, 572],
+   "data_sec": 5,
+   "data": [535984, 537914],
+   "bss": [0, 0],
+   "functions": [
     "fn_16_2560",
     "fn_16_2B68",
     "fn_16_2EEC",
@@ -52,9 +68,8 @@
     "fn_16_6CD8"
    ],
    "notes": [
-    "GFZE01 files/fze.profile.rel, SHA-1 3477c1c3a491545aaeb38647746c6eef9bac3f1e: profile.c at section 5 +0x82BF8.",
-    "_epilog has direct relocations to the filename. _prolog reaches it through section-base arithmetic and registers callbacks in the neighboring profile code.",
-    "Helper ownership and the remaining data extent are inferred from the single filename anchor and the REL section limits. This map does not change build splits."
+    "Original filename unknown (placeholder profile_b.c). Every .rodata reader in fn_16_2560..fn_16_6CD8 addresses pool base 0x58 (0x58..0x23C), duplicating 0.0f, 0.5f, 1.0f, 0.625f, 2.0f, 240.0f, 320.0f, and 480.0f from profile.c.",
+    "Every .data reader addresses pool base 0x82DB0 (0x82DB0..0x8353A, starting at NO. and the localized profile UI string table). No .bss objects of its own (reads extern BSS from profile.c)."
    ]
   }
  ]
