@@ -106,7 +106,6 @@ u8 lbl_1_bss_8EDA0 = 0;
 RepMemcardReplay lbl_1_bss_8EDA4;
 RepMemcardText lbl_1_bss_8EDF0;
 
-/* fzgx:begin fn_1_154708 */
 void fn_1_154708(u32 arg0) {
     lbl_1_bss_8ED9C = arg0;
     lbl_1_data_49AA8 = -1;
@@ -121,9 +120,7 @@ void fn_1_154708(u32 arg0) {
     lbl_1_bss_8ED94 = 0;
     fn_1_B9BE0();
 }
-/* fzgx:end fn_1_154708 */
 
-/* fzgx:begin fn_1_154798 */
 void fn_1_154798(void) {
     if (lbl_1_data_49AB4 >= 0) {
         lbl_1_data_49AAC = lbl_1_data_49AB0;
@@ -134,9 +131,7 @@ void fn_1_154798(void) {
         lbl_1_data_49A18[lbl_1_data_49AB0]();
     }
 }
-/* fzgx:end fn_1_154798 */
 
-/* fzgx:begin fn_1_1547FC */
 void fn_1_1547FC(void) {
     fn_1_B9C0C();
     if (lbl_1_bss_8ED90 != 0) {
@@ -154,9 +149,7 @@ void fn_1_1547FC(void) {
         lbl_1_data_49AA8 = -1;
     }
 }
-/* fzgx:end fn_1_1547FC */
 
-/* fzgx:begin fn_1_1548A8 */
 // Initialize the tow settings and select the mode-dependent input value.
 void fn_1_1548A8(void) {
     s16 mode;
@@ -178,9 +171,7 @@ void fn_1_1548A8(void) {
     }
     lbl_1_data_49AB4 = 1;
 }
-/* fzgx:end fn_1_1548A8 */
 
-/* fzgx:begin fn_1_154930 */
 void fn_1_154930(void) {
     s8 result;
 
@@ -196,9 +187,7 @@ void fn_1_154930(void) {
         fn_1_BC310(&lbl_1_bss_8EDA4);
     }
 }
-/* fzgx:end fn_1_154930 */
 
-/* fzgx:begin fn_1_1549B8 */
 // Copy the tow state into the active settings and advance the tow mode.
 void fn_1_1549B8(void) {
     lbl_1_bss_8EDA4.unk_8 = (u32)lbl_1_bss_8ED90;
@@ -207,9 +196,7 @@ void fn_1_1549B8(void) {
     fn_1_C0510(&lbl_1_bss_8EDA4, lbl_1_bss_8ED94, (u32)lbl_1_bss_8ED90);
     lbl_1_data_49AB4 = 3;
 }
-/* fzgx:end fn_1_1549B8 */
 
-/* fzgx:begin fn_1_154A08 */
 /* REP_MEMCARD_ACTION: wait for the memory-card task, then keep (or drop) the loaded replay. */
 void fn_1_154A08(void) {
     void *buf;
@@ -251,9 +238,7 @@ void fn_1_154A08(void) {
         lbl_1_data_49AB4 = 1;
     }
 }
-/* fzgx:end fn_1_154A08 */
 
-/* fzgx:begin fn_1_154BE4 */
 void fn_1_154BE4(void) {
     if (lbl_1_bss_8EDA4.unk_14 != 2 && lbl_1_bss_8ED90 != 0) {
         fn_1_46B4(lbl_801A6410, lbl_1_bss_8ED90, "rep_memcard.c", 0x10D);
@@ -267,9 +252,7 @@ void fn_1_154BE4(void) {
     lbl_1_data_49AB0 = -1;
     lbl_1_data_49AB4 = -1;
 }
-/* fzgx:end fn_1_154BE4 */
 
-/* fzgx:begin fn_1_154C84 */
 s32 fn_1_154C84(void) {
     if (lbl_1_data_49AB0 == 4) {
         return 0;
@@ -279,15 +262,11 @@ s32 fn_1_154C84(void) {
     }
     return 0;
 }
-/* fzgx:end fn_1_154C84 */
 
-/* fzgx:begin fn_1_154CC4 */
 void fn_1_154CC4(s32 state) {
     lbl_1_data_49AB4 = state;
 }
-/* fzgx:end fn_1_154CC4 */
 
-/* fzgx:begin fn_1_154CD0 */
 void fn_1_154CD0(void *data, u32 size) {
     if (lbl_1_bss_8ED90 != 0) {
         fn_1_46B4(lbl_801A6410, lbl_1_bss_8ED90, "rep_memcard.c", 0x12f);
@@ -298,9 +277,7 @@ void fn_1_154CD0(void *data, u32 size) {
     fn_80008BA8(lbl_1_bss_8ED90, data, size);
     lbl_1_bss_8ED94 = size;
 }
-/* fzgx:end fn_1_154CD0 */
 
-/* fzgx:begin fn_1_154D84 */
 /* Saves the pending memory-card data and clears the pending state. */
 u32 fn_1_154D84(void *dest) {
     if (lbl_1_bss_8ED90 == 0) {
@@ -315,22 +292,16 @@ u32 fn_1_154D84(void *dest) {
     lbl_1_bss_8ED94 = 0;
     return 1;
 }
-/* fzgx:end fn_1_154D84 */
 
-/* fzgx:begin fn_1_154E24 */
 u8 fn_1_154E24(void) {
     return lbl_1_bss_8EDA0;
 }
-/* fzgx:end fn_1_154E24 */
 
-/* fzgx:begin fn_1_154E34 */
 void *fn_1_154E34(u32 *size) {
     *size = lbl_1_bss_8ED94;
     return lbl_1_bss_8ED90;
 }
-/* fzgx:end fn_1_154E34 */
 
-/* fzgx:begin fn_1_154E4C */
 void fn_1_154E4C(void) {
     memset(&lbl_1_bss_8EDF0, 0, sizeof(lbl_1_bss_8EDF0));
     lbl_1_bss_8EDF0.unk_C = 0;
@@ -343,9 +314,7 @@ void fn_1_154E4C(void) {
     lbl_1_bss_8EDF0.unk_2C = 0.5f;
     fn_1_154FA8();
 }
-/* fzgx:end fn_1_154E4C */
 
-/* fzgx:begin fn_1_154ED0 */
 void fn_1_154ED0(RepMemcardSource *src) {
     fn_1_154F1C();
     lbl_1_bss_8EDF0.unk_C = (u32)src;
@@ -353,9 +322,7 @@ void fn_1_154ED0(RepMemcardSource *src) {
     lbl_1_bss_8EDF0.unk_0 = 0;
     lbl_1_bss_8EDF0.unk_4 = 0;
 }
-/* fzgx:end fn_1_154ED0 */
 
-/* fzgx:begin fn_1_154F1C */
 /* Reset the message state and clear its text buffer. */
 // Reset the memory-card state and clear its backing buffer.
 void fn_1_154F1C(void) {
@@ -365,42 +332,30 @@ void fn_1_154F1C(void) {
     memset(&lbl_1_bss_8EDF0.unk_34, 0, 250);
     lbl_1_bss_8EDF0.unk_34 = 0;
 }
-/* fzgx:end fn_1_154F1C */
 
-/* fzgx:begin fn_1_154F74 */
 // Stores the two memory-card state values used by the replication subsystem.
 void fn_1_154F74(u32 x, u32 y) {
     lbl_1_bss_8EDF0.unk_20 = x;
     lbl_1_bss_8EDF0.unk_24 = y;
 }
-/* fzgx:end fn_1_154F74 */
 
-/* fzgx:begin fn_1_154F88 */
 // Stores the current float value in the memory-card state.
 void fn_1_154F88(f32 value) {
     lbl_1_bss_8EDF0.unk_2C = value;
 }
-/* fzgx:end fn_1_154F88 */
 
-/* fzgx:begin fn_1_154F98 */
 void fn_1_154F98(u32 value) {
     lbl_1_bss_8EDF0.unk_30 = value;
 }
-/* fzgx:end fn_1_154F98 */
 
-/* fzgx:begin fn_1_154FA8 */
 void fn_1_154FA8(void) {
     lbl_1_bss_8EDF0.unk_8 |= 4;
 }
-/* fzgx:end fn_1_154FA8 */
 
-/* fzgx:begin fn_1_154FC0 */
 void fn_1_154FC0(void) {
     lbl_1_bss_8EDF0.unk_8 &= ~4;
 }
-/* fzgx:end fn_1_154FC0 */
 
-/* fzgx:begin fn_1_154FD8 */
 void fn_1_154FD8(void) {
     RepMemcardText *obj;
     f32 value;
@@ -429,9 +384,7 @@ void fn_1_154FD8(void) {
     }
     fn_1_49614();
 }
-/* fzgx:end fn_1_154FD8 */
 
-/* fzgx:begin fn_1_155120 */
 /* WARNING: compiler-diff device, not original code: without both pragmas MWCC allocates the text pointer loads differently */
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
@@ -499,9 +452,7 @@ void fn_1_155120(void) {
 }
 #pragma opt_common_subs reset
 #pragma opt_lifetimes reset
-/* fzgx:end fn_1_155120 */
 
-/* fzgx:begin fn_1_15530C */
 u8 *fn_1_15530C(u8 *text) {
     RepMemcardText *obj = &lbl_1_bss_8EDF0;
 
@@ -576,4 +527,3 @@ u8 *fn_1_15530C(u8 *text) {
     }
     return text;
 }
-/* fzgx:end fn_1_15530C */

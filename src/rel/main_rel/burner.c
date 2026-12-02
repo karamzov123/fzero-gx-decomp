@@ -106,7 +106,6 @@ BurnerPool *lbl_1_bss_6EA04;
 u32 lbl_1_bss_6EA08;
 s32 lbl_1_bss_6EA0C;
 
-/* fzgx:begin fn_1_981C4 */
 void fn_1_981C4(void) {
     lbl_1_bss_6EA04 = fn_1_4630(lbl_801A6410, sizeof(BurnerPool), lbl_1_data_27E08, 378);
     lbl_1_bss_6EA04->next = NULL;
@@ -114,9 +113,7 @@ void fn_1_981C4(void) {
     lbl_1_bss_6EA08 = 0;
     lbl_1_bss_6EA0C = 0;
 }
-/* fzgx:end fn_1_981C4 */
 
-/* fzgx:begin fn_1_98230 */
 typedef struct BurnerNode BurnerNode;
 typedef struct BurnerEntry BurnerEntry;
 typedef void (*BurnerCallback)(BurnerNode *, BurnerEntry *);
@@ -151,9 +148,7 @@ void fn_1_98230(void) {
         lbl_1_bss_6EA08 = 0;
     }
 }
-/* fzgx:end fn_1_98230 */
 
-/* fzgx:begin fn_1_982C4 */
   // array of 0x4AC-byte records
 
 typedef struct Fn1982C4Node Fn1982C4Node;
@@ -183,9 +178,7 @@ void fn_1_982C4(void) {
 
     fn_1_46B4(lbl_801A6410, lbl_1_bss_6EA04, lbl_1_data_27E08, 0x1d0);
 }
-/* fzgx:end fn_1_982C4 */
 
-/* fzgx:begin fn_1_9835C */
 typedef struct BurnerNode_9835C BurnerNode_9835C;
 typedef struct BurnerEntry_9835C BurnerEntry_9835C;
 
@@ -214,9 +207,7 @@ void fn_1_9835C(void) {
         node = next;
     }
 }
-/* fzgx:end fn_1_9835C */
 
-/* fzgx:begin fn_1_983CC */
 typedef struct {
     u32 x;
     u32 y;
@@ -288,9 +279,7 @@ void fn_1_983CC(void *arg0, Fn1983CCEntry *entries) {
         entry = (Fn1983CCEntry *)((u8 *)entry + 0x38);
     }
 }
-/* fzgx:end fn_1_983CC */
 
-/* fzgx:begin fn_1_984F0 */
 typedef struct BurnerNode_984F0 BurnerNode_984F0;
 
 struct BurnerNode_984F0 {
@@ -321,9 +310,7 @@ void fn_1_984F0(void *object) {
         node = next;
     }
 }
-/* fzgx:end fn_1_984F0 */
 
-/* fzgx:begin fn_1_98590 */
 typedef struct Fn198590Node Fn198590Node;
 
 struct Fn198590Node {
@@ -353,9 +340,7 @@ void fn_1_98590(void) {
         lbl_1_bss_6EA08 = 0;
     }
 }
-/* fzgx:end fn_1_98590 */
 
-/* fzgx:begin fn_1_985EC */
 typedef struct BurnerEntry_985EC BurnerEntry_985EC;
 
 struct BurnerEntry_985EC {
@@ -384,15 +369,11 @@ void fn_1_985EC(u32 key) {
         node = next;
     }
 }
-/* fzgx:end fn_1_985EC */
 
-/* fzgx:begin fn_1_98634 */
 void fn_1_98634(f32 value) {
     lbl_1_bss_6EA00 = value;
 }
-/* fzgx:end fn_1_98634 */
 
-/* fzgx:begin fn_1_98640 */
 void fn_1_98640(BurnerObj *src) {
     BurnerObj *obj = fn_1_986A4();
 
@@ -400,9 +381,7 @@ void fn_1_98640(BurnerObj *src) {
     fn_1_98804(obj);
     lbl_1_data_27DE0[obj->type].init(obj);
 }
-/* fzgx:end fn_1_98640 */
 
-/* fzgx:begin fn_1_986A4 */
 void *fn_1_986A4(void) {
     BurnerObj *obj;
     s8 *used = lbl_1_bss_6EA04->used;
@@ -422,15 +401,11 @@ void *fn_1_986A4(void) {
     obj->next = NULL;
     return obj;
 }
-/* fzgx:end fn_1_986A4 */
 
-/* fzgx:begin fn_1_987D0 */
 void fn_1_987D0(BurnerObj *obj) {
     lbl_1_bss_6EA04->used[((u32)obj - (u32)lbl_1_bss_6EA04->objs) / sizeof(BurnerObj)] = 0;
 }
-/* fzgx:end fn_1_987D0 */
 
-/* fzgx:begin fn_1_98804 */
 void fn_1_98804(BurnerObj *obj) {
     BurnerObj *next = lbl_1_bss_6EA04->next;
 
@@ -441,9 +416,7 @@ void fn_1_98804(BurnerObj *obj) {
     }
     lbl_1_bss_6EA04->next = obj;
 }
-/* fzgx:end fn_1_98804 */
 
-/* fzgx:begin fn_1_98840 */
 void fn_1_98840(BurnerObj *obj) {
     BurnerObj *next = obj->next;
     BurnerObj *prev = obj->prev;
@@ -453,9 +426,7 @@ void fn_1_98840(BurnerObj *obj) {
         next->prev = prev;
     }
 }
-/* fzgx:end fn_1_98840 */
 
-/* fzgx:begin fn_1_9885C */
 typedef struct {
     u32 unk_0;
     s32 unk_4;
@@ -482,15 +453,11 @@ void fn_1_9885C(struct fn_1_9885C_Arg0 *arg0) {
     lbl_8006DFC4((void *)(v0 + 236));
     lbl_8006E1B0((void *)((u32)arg0 + 12), (void *)((u32)arg0 + 88));
 }
-/* fzgx:end fn_1_9885C */
 
-/* fzgx:begin fn_1_988D8 */
 // fn_1_988D8: empty in retail (single blr).
 void fn_1_988D8(void) {
 }
-/* fzgx:end fn_1_988D8 */
 
-/* fzgx:begin fn_1_988DC */
 extern s16 camera_get_mode(void);
 extern u32 fn_1_58C4(void);
 extern u32 fn_1_8645C(s32 arg0, u32 arg1);
@@ -717,9 +684,7 @@ void fn_1_988DC(void *arg0) {
     }
 }
 #pragma opt_common_subs reset
-/* fzgx:end fn_1_988DC */
 
-/* fzgx:begin fn_1_98E18 */
 /* begin game/main_rel/burner_types.h (deltawave784/fzgx, CC0) */
 #ifndef GAME_MAIN_REL_BURNER_TYPES_H
 #define GAME_MAIN_REL_BURNER_TYPES_H
@@ -903,9 +868,7 @@ void fn_1_98E18(fn_1_98E18_Burner *b) {
         }
     }
 }
-/* fzgx:end fn_1_98E18 */
 
-/* fzgx:begin fn_1_98F28 */
 typedef Vec3 fn_1_98F28_Vec;
 
 typedef struct {
@@ -1383,15 +1346,11 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         }
     }
 }
-/* fzgx:end fn_1_98F28 */
 
-/* fzgx:begin fn_1_9A0A4 */
 // fn_1_9A0A4: empty in retail (single blr).
 void fn_1_9A0A4(void) {
 }
-/* fzgx:end fn_1_9A0A4 */
 
-/* fzgx:begin fn_1_9A0A8 */
 extern int fn_1_6EC0(u8);
 extern u32 fn_1_5910(void);
 extern void fn_1_681C(u32, f32 *);
@@ -1453,4 +1412,3 @@ __declspec(section ".data") u8 lbl_1_data_27E14[12] __attribute__((aligned(4))) 
     0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U
 };
 #pragma explicit_zero_data reset
-/* fzgx:end fn_1_9A0A8 */

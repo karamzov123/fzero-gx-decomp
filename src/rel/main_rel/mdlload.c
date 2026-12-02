@@ -133,7 +133,6 @@ s32 lbl_1_bss_7AD68;
 s32 lbl_1_bss_7AD6C;
 s32 lbl_1_bss_7AD70;
 
-/* fzgx:begin fn_1_D35D4 */
 void *fn_1_D35D4(void *name, void *user) {
     u8 local[0x58];
     u32 size1;
@@ -175,9 +174,7 @@ void *fn_1_D35D4(void *name, void *user) {
     object->flags &= ~1;
     return fn_1_D3B6C(object);
 }
-/* fzgx:end fn_1_D35D4 */
 
-/* fzgx:begin fn_1_D3768 */
 // Loads, prepares, and submits the owner's model payload.
 void *fn_1_D3768(void *name, void *user) {
     u8 buffer[0x58];
@@ -211,21 +208,15 @@ void *fn_1_D3768(void *name, void *user) {
     result->flags &= ~1;
     return fn_1_D3B6C(result);
 }
-/* fzgx:end fn_1_D3768 */
 
-/* fzgx:begin fn_1_D3884 */
 void *fn_1_D3884(void *name) {
     return fn_80071484(name);
 }
-/* fzgx:end fn_1_D3884 */
 
-/* fzgx:begin fn_1_D38A4 */
 void *fn_1_D38A4(void *data, void *base) {
     return fn_80071678(data, base);
 }
-/* fzgx:end fn_1_D38A4 */
 
-/* fzgx:begin fn_1_D38C4 */
 void *fn_1_D38C4(void *name) {
     u8 path[96];
     u32 size2;
@@ -269,9 +260,7 @@ void *fn_1_D38C4(void *name) {
     result->unk_0C = 0;
     return result;
 }
-/* fzgx:end fn_1_D38C4 */
 
-/* fzgx:begin fn_1_D3A4C */
 void *fn_1_D3A4C(void *name) {
     u8 buffer[96];
     u32 result;
@@ -305,9 +294,7 @@ void *fn_1_D3A4C(void *name) {
     ((MdlModel *)ptr)->unk_0C = 0;
     return (void *)ptr;
 }
-/* fzgx:end fn_1_D3A4C */
 
-/* fzgx:begin fn_1_D3B6C */
 /* Release the model's resources only when it resides above the arena high-water mark. */
 // Release the list's resources only when it resides above the arena high-water mark.
 void *fn_1_D3B6C(MdlModel *model) {
@@ -321,22 +308,16 @@ void *fn_1_D3B6C(MdlModel *model) {
 
     return model;
 }
-/* fzgx:end fn_1_D3B6C */
 
-/* fzgx:begin fn_1_D3BE8 */
 // Increment the model-loader byte counter.
 void fn_1_D3BE8(void *resource) {
     lbl_1_bss_7AD58++;
 }
-/* fzgx:end fn_1_D3BE8 */
 
-/* fzgx:begin fn_1_D3C00 */
 // fn_1_D3C00: empty in retail (single blr).
 void fn_1_D3C00(void) {
 }
-/* fzgx:end fn_1_D3C00 */
 
-/* fzgx:begin fn_1_D3C04 */
 void fn_1_D3C04(void) {
     void *state = lbl_1_data_2A7E0.unk_3C;
 
@@ -345,9 +326,7 @@ void fn_1_D3C04(void) {
     fn_1_D3F24(state);
     *(u32 *)((u8 *)state + 0xFD64) = (u32)-1;
 }
-/* fzgx:end fn_1_D3C04 */
 
-/* fzgx:begin fn_1_D3C58 */
 /* Initializes the model-loader state for every available entry. */
 void fn_1_D3C58(void) {
     Obj_1_data_2A7E0_At3C *state;
@@ -366,9 +345,7 @@ void fn_1_D3C58(void) {
     fn_1_D4360(state);
     fn_1_D4964((u32)state);
 }
-/* fzgx:end fn_1_D3C58 */
 
-/* fzgx:begin fn_1_D3CF4 */
 void fn_1_D3CF4(void) {
     int count;
     int i;
@@ -394,15 +371,11 @@ void fn_1_D3CF4(void) {
     fn_1_D41D8();
     fn_1_D3FDC((void *)obj, t1);
 }
-/* fzgx:end fn_1_D3CF4 */
 
-/* fzgx:begin fn_1_D3DDC */
 void fn_1_D3DDC(void) {
     fn_1_D3F88(lbl_1_data_2A7E0.unk_3C);
 }
-/* fzgx:end fn_1_D3DDC */
 
-/* fzgx:begin fn_1_D3E08 */
 /* Refreshes the model state and applies the indexed limit when loading is inactive. */
 void fn_1_D3E08(void) {
     u32 model_index;
@@ -420,15 +393,11 @@ void fn_1_D3E08(void) {
 
     fn_1_D4174(model, update_value);
 }
-/* fzgx:end fn_1_D3E08 */
 
-/* fzgx:begin fn_1_D3E8C */
 // fn_1_D3E8C: empty in retail (single blr).
 void fn_1_D3E8C(void) {
 }
-/* fzgx:end fn_1_D3E8C */
 
-/* fzgx:begin fn_1_D3E90 */
 s32 fn_1_D3E90(void) {
     s16 value;
     u8 data[8];
@@ -446,9 +415,7 @@ s32 fn_1_D3E90(void) {
     fn_1_681C(fn_1_5910(), data);
     return fn_1_1FB80(data, 1);
 }
-/* fzgx:end fn_1_D3E90 */
 
-/* fzgx:begin fn_1_D3F24 */
 void fn_1_D3F24(void *base) {
     s32 value;
     s32 count;
@@ -466,9 +433,7 @@ void fn_1_D3F24(void *base) {
         ptr += 0xac;
     }
 }
-/* fzgx:end fn_1_D3F24 */
 
-/* fzgx:begin fn_1_D3F88 */
 // Iterate through items in a structure, calling fn_1_1030A4 on each.
 void fn_1_D3F88(void *base) {
     s32 count;
@@ -484,9 +449,7 @@ void fn_1_D3F88(void *base) {
         ptr += 0xac;
     }
 }
-/* fzgx:end fn_1_D3F88 */
 
-/* fzgx:begin fn_1_D3FDC */
 typedef struct ColorEntry {
     u8 pad0[8];
     u32 flags;
@@ -520,9 +483,7 @@ void fn_1_D3FDC(void *arg0, void *arg1) {
         entry++;
     }
 }
-/* fzgx:end fn_1_D3FDC */
 
-/* fzgx:begin fn_1_D4174 */
 /* Process each model-load entry in the caller-provided table. */
 void fn_1_D4174(void *base, void *arg) {
     s32 remaining;
@@ -538,9 +499,7 @@ void fn_1_D4174(void *base, void *arg) {
         entry += 0xac;
     }
 }
-/* fzgx:end fn_1_D4174 */
 
-/* fzgx:begin fn_1_D41D8 */
 typedef struct {
     u8 pad_0[0xC];
     s16 unk_C;
@@ -582,9 +541,7 @@ void fn_1_D41D8(void) {
         item++;
     }
 }
-/* fzgx:end fn_1_D41D8 */
 
-/* fzgx:begin fn_1_D42A8 */
 typedef struct D42Vec { f32 x, y, z; } D42Vec;
 
 static inline f32 d42dist(D42Vec *a, D42Vec *b) {
@@ -614,15 +571,11 @@ void fn_1_D42A8(u32 arg0, int arg1) {
     ((f32 *)arg0)[arg1] = d42dist(&a, &b) < 30.0f ? d42dist(&a, &b) : 30.0f;
 }
 #pragma opt_common_subs reset
-/* fzgx:end fn_1_D42A8 */
 
-/* fzgx:begin fn_1_D4360 */
 void fn_1_D4360(void *base) {
     *(s32 *)((char *)base + 0xc074) = 200;
 }
-/* fzgx:end fn_1_D4360 */
 
-/* fzgx:begin fn_1_D4370 */
 struct D4370State {
     f32 unk_0;
     s32 unk_4;
@@ -734,9 +687,7 @@ void fn_1_D4370(void *arg0) {
     sp8 = loc_1C.words[0];
     fn_1_9A7A8(&sp8);
 }
-/* fzgx:end fn_1_D4370 */
 
-/* fzgx:begin fn_1_D47D8 */
 struct Entry {
     s8 flag[0x18];
 };
@@ -751,9 +702,7 @@ void fn_1_D47D8(void *state, s32 index) {
 
     base->entries[index].flag[0] = -1;
 }
-/* fzgx:end fn_1_D47D8 */
 
-/* fzgx:begin fn_1_D47F0 */
 typedef struct {
     s8 state;
     u8 pad[3];
@@ -804,9 +753,7 @@ void fn_1_D47F0(void *base, u32 index) {
     }
 }
 #pragma opt_common_subs reset
-/* fzgx:end fn_1_D47F0 */
 
-/* fzgx:begin fn_1_D4964 */
 static inline int random15(void) {
     lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
     return (lbl_801A63C0 >> 16) & 0x7FFF;
@@ -873,9 +820,7 @@ void fn_1_D4964(u32 arg0) {
     GXInvalidateTexAll();
     lbl_1_data_2A7E0.unk_2C=(u32)fn_1_D523C;
 }
-/* fzgx:end fn_1_D4964 */
 
-/* fzgx:begin fn_1_D4FFC */
 struct MdlLoadState_D4FFC {
     u8 pad_0[0x2620];
     f32 rand0;
@@ -919,9 +864,7 @@ void fn_1_D4FFC(u8 *base, u32 index) {
         s->sel[index] = -1;
     }
 }
-/* fzgx:end fn_1_D4FFC */
 
-/* fzgx:begin fn_1_D523C */
 typedef struct {
     u8 pad_0[0x15];
     u8 unk_15;
@@ -1016,9 +959,7 @@ void fn_1_D523C(void *arg) {
     state->unk_18 = n18_2;
     state->unk_14 = n14_6;
 }
-/* fzgx:end fn_1_D523C */
 
-/* fzgx:begin fn_1_D550C */
 /* pos += dir * len */
 static inline void spark_offset(Vec3 *pos, Vec3 *dir, f32 len) {
     pos->x += (f32)(dir->x * len);
@@ -1115,9 +1056,7 @@ void fn_1_D550C(void *arg) {
     e->step = 96.0f * (spark_rand15() / 32767.0f - 0.5f);
     e->count = 20;
 }
-/* fzgx:end fn_1_D550C */
 
-/* fzgx:begin fn_1_D5958 */
 // fn_1_D5958: iterate through 4 structures, calling fn_1_D550C on each.
 void fn_1_D5958(void *arg) {
     void *ptr = arg;
@@ -1127,9 +1066,7 @@ void fn_1_D5958(void *arg) {
         ptr = (char *)ptr + 0x30;
     }
 }
-/* fzgx:end fn_1_D5958 */
 
-/* fzgx:begin fn_1_D59A8 */
 struct fn_1_D59A8_elem {
     f32 pos[3];
     u8 pad_C[0x18];
@@ -1207,9 +1144,7 @@ void fn_1_D59A8(struct fn_1_D59A8_obj *obj) {
     add_scaled(obj->elems[3].pos, v2c, v14, 20.0f);
     obj->elems[3].unk_24 = 70.0f;
 }
-/* fzgx:end fn_1_D59A8 */
 
-/* fzgx:begin fn_1_D5C68 */
 /* sqrt(0.5); nothing in retail references it */
 const f32 lbl_1_rodata_6320 = 0.70710677f;
 
@@ -1217,4 +1152,3 @@ const f32 lbl_1_rodata_6320 = 0.70710677f;
 int fn_1_D5C68(void) {
     return 0;
 }
-/* fzgx:end fn_1_D5C68 */

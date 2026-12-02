@@ -18423,7 +18423,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/burner/fn_1_981C4.c",
+    "source": "rel/main_rel/burner.c",
     "symbols": [
       "fn_1_981C4",
       "fn_1_98230",
@@ -18452,8 +18452,7 @@
       "GFZE01"
     ],
     "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/burner.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -29366,7 +29365,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/mdlload/fn_1_D35D4.c",
+    "source": "rel/main_rel/mdlload.c",
     "symbols": [
       "fn_1_D35D4",
       "fn_1_D3768",
@@ -29407,8 +29406,7 @@
       "GFZE01"
     ],
     "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/mdlload.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -30459,7 +30457,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/rep_memcard/fn_1_154708.c",
+    "source": "rel/main_rel/rep_memcard.c",
     "symbols": [
       "fn_1_154708",
       "fn_1_154798",
@@ -30492,8 +30490,7 @@
       "GFZE01"
     ],
     "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/rep_memcard.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",

@@ -1571,3 +1571,9 @@ This pass does not establish original filenames for the descriptive `_b` units. 
 `sud_lib.c`, `mpv_cdec.c`, `sfd_hds.c`, `sfd_lib.c`, and `relocation.c` compile directly in USA, Japan and PAL, with 41 function extents and 154 text relocations verified per region. `story_mode_b.c` compiles directly in USA only, with seven function extents, 249 text relocations, and 60 initialized-data relocations verified. In each matching region, the GC/1.3.2 objects match their previous generated builds and their extracted retail sections, including the four zero tail bytes in the `sfd_lib.c` read-only split.
 
 Removed six generated source paths and 48 block wrappers without changing ownership, code, or compiler flags. Japan and PAL retain retail selection for `story_mode_b.c`; its original filename is still unknown. All three builds and retail hash sets passed 16/16; `fzgx lint` reported zero findings. `cftfx.c` and `operation_b.c` were excluded because other worktrees contain changes to them.
+
+### `burner.c`, `mdlload.c`, and `rep_memcard.c` build directly in USA
+
+Removed three generated inputs and 79 block wrappers without moving split boundaries or changing bodies, section ownership, or GC/1.3.2 flags. The direct objects match both their previous compiler objects and the extracted retail splits: 79 function extents, 21,640 text bytes, 735 text relocations, and 27 initialized-data relocations. Initialized bytes and BSS extents agree, including the measured tail alignment. Japan and PAL still select retail; all three builds and retail hash sets passed 16/16, with zero `fzgx lint` findings.
+
+Three other direct-source probes reproduced their generated objects, but their text exceeded the retail extents: option `name_entry.c` by 396 bytes, sel `name_entry.c` by 608 bytes, and `replay_mode.c` by 132 bytes. They were not integrated; the extra code needs to be identified before those units count as whole-object matches.

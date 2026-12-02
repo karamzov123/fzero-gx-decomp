@@ -362,7 +362,7 @@ rel/main_rel/sel_static_disp_c/fn_1_14F344.c:
 rel/main_rel/sel_static_disp_c/fn_1_14FD7C.c:
 	.text       start:0x0014FD7C end:0x0014FDAC
 
-rel/main_rel/rep_memcard/fn_1_154708.c:
+rel/main_rel/rep_memcard.c:
 	.text       start:0x00154708 end:0x001554D0 align:4
 	.rodata     start:0x0000D598 end:0x0000D5B8 align:8
 	.data       start:0x00049A18 end:0x00049B08 align:8
@@ -435,7 +435,7 @@ rel/main_rel/_prolog_b/fn_1_451C.c:
 rel/main_rel/sel_static_disp_c/fn_1_14BCBC.c:
 	.text       start:0x0014BCBC end:0x0014BD44 align:4
 
-rel/main_rel/burner/fn_1_981C4.c:
+rel/main_rel/burner.c:
 	.text       start:0x000981C4 end:0x0009A1E8 align:4
 	.rodata     start:0x00004100 end:0x000041F0 align:8
 	.data       start:0x00027DE0 end:0x00027E20 align:8
@@ -2282,7 +2282,7 @@ rel/main_rel/data/lbl_1_rodata_41F0.c:
 rel/main_rel/data/lbl_1_rodata_42E0.c:
 	.rodata     start:0x000042E0 end:0x00004820 align:8
 
-rel/main_rel/mdlload/fn_1_D35D4.c:
+rel/main_rel/mdlload.c:
 	.text       start:0x000D35D4 end:0x000D5C70 align:4
 	.rodata     start:0x00006168 end:0x00006324 align:8
 	.data       start:0x0003DBD8 end:0x0003DBE8 align:8
