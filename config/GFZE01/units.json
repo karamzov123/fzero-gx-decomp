@@ -16561,7 +16561,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/background_b/fn_1_9DDA8.c",
+    "source": "rel/main_rel/background_b.c",
     "symbols": [
       "fn_1_9DDA8",
       "fn_1_9DFB8"
@@ -16574,9 +16574,7 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ],
-    "tu": "rel/main_rel/background_b.c",
-    "collapsed": true
+    ]
   },
   {
     "module": "main_rel",

@@ -1517,3 +1517,9 @@ The four independently emitted float pools discussed above start at `.rodata` 0x
 USA MWCC objects match all 73 function extents, 665 text relocations, initialized section bytes, and BSS extents against retail, accounting only for the measured zero tail alignment. All four objects also matched their previous generated compiler inputs in a scratch probe. Japan and PAL retain retail selection. All three regions build and pass 16/16 hashes; `fzgx lint` reports zero findings.
 
 Three separate whole-file probes stopped before object comparison: `emb_memcard.c` has conflicting struct and array declarations of `lbl_3_bss_7ED58`; `mpv_vlc.c` disagrees on the signedness of `lbl_12_bss_63B0`; `option/_prolog.c` declares `lbl_1_bss_9F8` through distinct pad types. These probes did not change those sources or close their boundaries.
+
+### `background_b.c` builds directly as mixed C and assembly
+
+The C curve evaluator and evidenced CodeWarrior assembly function now build directly from `background_b.c` under the existing GC/1.3.2 profile. The existing text range 0x9DDA8..0x9E14C and read-only range 0x42A0..0x42C0 are unchanged. Both function extents, all 932 text bytes and both relocations match retail; the 28 emitted read-only bytes plus four zero alignment bytes also match. No assembly or approval changed. Japan and PAL keep retail selection. All three regions pass 16/16 hashes and `fzgx lint` reports zero findings.
+
+An `mpv_vlc.c` follow-up in scratch reconciled the table declarations and scoped the propagation pragma. The full source then compiled, but stock inlining expanded `fn_12_10F3C` from 556 to 4,180 bytes. Disabling automatic inlining restored the length and all other function bytes but left that initializer different. The probe still used the BSS primer and did not transfer data ownership, so it was not integrated.

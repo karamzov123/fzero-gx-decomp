@@ -2,8 +2,6 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/background.h"
 
-/* fzgx:begin fn_1_9DDA8 */
-#include "dolphin/hw_regs.h"
 #include "dolphin/hw_regs.h"
 
 /* begin game/main_rel/background_types.h (deltawave784/fzgx, CC0) */
@@ -97,9 +95,7 @@ f32 fn_1_9DDA8(s32 count, BackgroundCurveKey *keys, s32 derivative, f32 t) {
         }
     }
 }
-/* fzgx:end fn_1_9DDA8 */
 
-/* fzgx:begin fn_1_9DFB8 */
 /* Original assembly (CodeWarrior asm function): cached keyframe curve evaluator over 20-byte
  * keys (docs/findings/gfze01-main-rel-assembly-frontier.md): static branch hints, self-XOR zeroing,
  * locked-cache constant loads through the clobbered derivative register and a dead duplicate branch
@@ -222,4 +218,3 @@ L_0009E138:
     lfs f1, 0x8(r4)
     blr
 }
-/* fzgx:end fn_1_9DFB8 */

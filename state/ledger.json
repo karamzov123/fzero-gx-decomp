@@ -71166,7 +71166,7 @@
   {
    "symbol": "fn_1_9DDA8",
    "module": "main_rel",
-   "unit": "rel/main_rel/background_b/fn_1_9DDA8.c",
+   "unit": "rel/main_rel/background_b.c",
    "addr": 646568,
    "size": 528,
    "status": "matched",
@@ -71183,7 +71183,7 @@
   {
    "symbol": "fn_1_9DFB8",
    "module": "main_rel",
-   "unit": "rel/main_rel/background/fn_1_9DFB8.c",
+   "unit": "rel/main_rel/background_b.c",
    "addr": 647096,
    "size": 404,
    "status": "asm",

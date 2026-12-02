@@ -1151,7 +1151,7 @@ rel/main_rel/ghost/fn_1_EC910.c:
 rel/main_rel/background/fn_1_9A864.c:
 	.text       start:0x0009A864 end:0x0009AA2C align:4
 
-rel/main_rel/background_b/fn_1_9DDA8.c:
+rel/main_rel/background_b.c:
 	.text       start:0x0009DDA8 end:0x0009E14C align:4
 	.rodata     start:0x000042A0 end:0x000042C0 align:8
 
