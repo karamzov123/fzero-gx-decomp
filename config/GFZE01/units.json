@@ -18336,7 +18336,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/ord_tbl/fn_1_542C4.c",
+    "source": "rel/main_rel/ord_tbl.c",
     "symbols": [
       "fn_1_542C4",
       "fn_1_54320",
@@ -18357,12 +18357,11 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/ord_tbl.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/frustum/fn_1_549F4.c",
+    "source": "rel/main_rel/frustum.c",
     "symbols": [
       "fn_1_549F4",
       "fn_1_54DCC",
@@ -18377,8 +18376,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/frustum.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",

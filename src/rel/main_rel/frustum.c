@@ -47,7 +47,6 @@ extern void fn_800794F0(void *dst, void *src, u32 size);
 /* The frustum saved by fn_1_550A8. */
 Frustum lbl_1_bss_6C710;
 
-/* fzgx:begin fn_1_549F4 */
 /* Sets the camera position, rotation and field of view and computes the frustum's side planes
  * (SMB1 func_80020AB8). */
 void fn_1_549F4(FrustumVec *pos, FrustumAngles *rot, f32 fov, f32 aspect, f32 offsetY, f32 offsetX) {
@@ -117,23 +116,17 @@ void fn_1_549F4(FrustumVec *pos, FrustumAngles *rot, f32 fov, f32 aspect, f32 of
     lbl_801A66CC->frustum.viewNormals[3].z = -sincos[1];
     lbl_8006E1C0(&lbl_801A66CC->frustum.viewNormals[3], &lbl_801A66CC->frustum.worldNormals[3]);
 }
-/* fzgx:end fn_1_549F4 */
 
-/* fzgx:begin fn_1_54DCC */
 /* Copies the frustum state out. */
 void fn_1_54DCC(Frustum *out) {
     fn_800794F0(out, &lbl_801A66CC->frustum, sizeof(Frustum));
 }
-/* fzgx:end fn_1_54DCC */
 
-/* fzgx:begin fn_1_54E00 */
 /* Restores a frustum state saved by fn_1_54DCC. */
 void fn_1_54E00(Frustum *in) {
     fn_800794F0(&lbl_801A66CC->frustum, in, sizeof(Frustum));
 }
-/* fzgx:end fn_1_54E00 */
 
-/* fzgx:begin fn_1_54E34 */
 /* Returns whether a sphere (centre in world space) touches the frustum (SMB1 test_sphere_in_frustum). */
 s32 fn_1_54E34(FrustumVec *center, f32 radius) {
     FrustumVec v;
@@ -161,9 +154,7 @@ s32 fn_1_54E34(FrustumVec *center, f32 radius) {
     }
     return 1;
 }
-/* fzgx:end fn_1_54E34 */
 
-/* fzgx:begin fn_1_54F5C */
 /* Same test with the radius scaled first; the view-space centre is kept in the work block
  * (SMB1 test_scaled_sphere_in_frustum). */
 s32 fn_1_54F5C(FrustumVec *center, f32 radius, f32 scale) {
@@ -192,18 +183,13 @@ s32 fn_1_54F5C(FrustumVec *center, f32 radius, f32 scale) {
     }
     return 1;
 }
-/* fzgx:end fn_1_54F5C */
 
-/* fzgx:begin fn_1_550A8 */
 /* Saves the frustum (objput.c pushes it around its draws). */
 void fn_1_550A8(void) {
     fn_800794F0(&lbl_1_bss_6C710, &lbl_801A66CC->frustum, sizeof(Frustum));
 }
-/* fzgx:end fn_1_550A8 */
 
-/* fzgx:begin fn_1_550E0 */
 /* Restores the frustum saved by fn_1_550A8. */
 void fn_1_550E0(void) {
     fn_800794F0(&lbl_801A66CC->frustum, &lbl_1_bss_6C710, sizeof(Frustum));
 }
-/* fzgx:end fn_1_550E0 */

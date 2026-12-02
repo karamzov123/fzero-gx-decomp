@@ -84,12 +84,12 @@ rel/main_rel/sprite/fn_1_4DCD0.c:
 	.data       start:0x0001C500 end:0x0001C650 align:8
 	.bss        start:0x0004C678 end:0x00064710 align:8
 
-rel/main_rel/ord_tbl/fn_1_542C4.c:
+rel/main_rel/ord_tbl.c:
 	.text       start:0x000542C4 end:0x000549F4 align:4
 	.rodata     start:0x00002870 end:0x00002880 align:8
 	.bss        start:0x00064710 end:0x0006C710 align:16
 
-rel/main_rel/frustum/fn_1_549F4.c:
+rel/main_rel/frustum.c:
 	.text       start:0x000549F4 end:0x00055118 align:4
 	.rodata     start:0x00002880 end:0x000028A8 align:8
 	.bss        start:0x0006C710 end:0x0006C798 align:8
