@@ -1583,3 +1583,43 @@ Three other direct-source probes reproduced their generated objects, but their t
 Removed the generated path and 43 block wrappers for the USA GC/2.5 object, without changing its text or data boundaries. The direct object matches its previous compiler object and the retail split: 43 function extents, 5,652 text bytes, 362 text relocations, and the read-only, initialized, and BSS sections (including seven zero tail bytes in the initialized split). Japan and PAL still select `regional/objput.c` for their existing five-function range; both objects match retail, including all 15 relocations each. All three regions passed 16/16 retail hashes; `fzgx lint` reported zero findings.
 
 Direct probes for `enemy_ctrl_b.c` and `rob.c` reproduced their previous compiler objects but exceeded the USA retail text extents by 204 and 416 bytes respectively. Neither was converted. `ranking_d.c` was excluded because another worktree has changes to it.
+
+### `bg_aur.c` takes its retail boundary and builds whole in all regions
+
+`bg_aur.c` now spans `.text` 0x150500..0x151AF0 (19 functions), `.rodata` 0xCF40..0xD048 and `.data` 0x463C8..0x46408, as one direct GC/1.3.2 unit with `-fp_contract off`. Previously this file held 0x15176C..0x153988. Eight functions came from `sel_static_disp_c.c`'s 0x14FDAC unit, and eleven came from its 0x1507C4, 0x150D3C, 0x150ED0, 0x151054 and 0x151668 units. Most of that code sat behind pool maps and `.fzgxpool` primers.
+
+Evidence for the boundary:
+- The retail background handler table `lbl_1_data_2A9B8` (.data 0x2ADEC..0x2AE0C) lists 150500, 150518, 150570, 1505B4, 150574, 150608, 150650, 151764 and 15176C.
+- The decoded `bl` graph shows that 150654..151668 are called only from those functions.
+- 15176C's assert strings name `bg_aur.c` in `.data` 0x463C8.
+- The unit reproduces the pool and strings that the removed `lbl_1_rodata_9828`/`lbl_1_data_46300` data units used to own.
+- fn_1_150464, called from fn_1_7F3AC/7F658, stays in `sel_static_disp_c.c`.
+
+The previous `bg_aur.c` keeps its blocks as `bg_aur_b.c` (0x151AF0..0x153988; name unknown).
+
+Retired:
+- Three pool-mapped code units (1,605 -> 1,604 units; pool maps 437 -> 434).
+- Five `.fzgxpool` primer functions.
+- The 15176C unit's pool map.
+- The CF40..D048 and 463C8..46408 slices of two data units.
+- 36 ledger unit paths, now pointing at `bg_aur.c`/`bg_aur_b/`.
+
+The bodies are hand-typed: work, light, elevator and point structs instead of byte-offset views. The levers that matched them were:
+- indexed `elevs[i]` and `timer[i]` instead of pointer walks;
+- a ternary clamp;
+- a float tested as a flag;
+- an unrolled three-axis loop.
+
+Added one marked device: `bg_aur_stripped`, listed in `strip_allow.txt`. It holds the 22 literals at `.rodata` 0xCFC8..0xD028 that no function reads in USA or PAL; these come from code retail stripped. Its double must be exactly `307.199951171875`. A nearby `307.19999694824219` changed one byte of the REL.
+
+Regional coverage grew. Japan and PAL had matched 7 of these functions through the old 0x150D3C unit; they now link `bg_aur.o` for all 19. `tools/region_config.py` refused the unit because it never places 4-byte `blr` functions (`.text: 2 unnamed functions and bytes differ`). fn_1_150570 and fn_1_150650 were therefore added to `config/{GFZJ01,GFZP01}/main_rel/symbols.txt` by hand, after checking both regions hold `blr` at the neighbour-derived addresses. A rerun of `region_config.py` without `--units` would drop them.
+
+Verification:
+- The direct object matched retail per function in USA, Japan and PAL.
+- All three builds and `dtk shasum` passed 16/16. The REL hash covers relocations: the USA object has 97 text relocations, 95 of which match the retail split; the other 2 load the stripped stub's literals.
+- `fzgx lint` reported zero findings.
+
+Uncertain:
+- fn_1_151AF0 has no data references and is called from bg_common's fn_1_106CAC. It could be the last function of `bg_aur.c` instead of the first of `bg_aur_b.c`.
+- The stripped code's body is unknown.
+- The field names are descriptive (`type45`, `range6_min`, ...), not original.

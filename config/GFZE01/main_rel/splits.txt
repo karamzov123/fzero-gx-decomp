@@ -322,7 +322,7 @@ rel/main_rel/sel_static_disp/fn_1_13EE60.c:
 	.text       start:0x0013EE60 end:0x0013EF64
 
 rel/main_rel/data/lbl_1_rodata_9828.c:
-	.rodata     start:0x00009828 end:0x0000D048 align:8
+	.rodata     start:0x00009828 end:0x0000CF40 align:8
 
 
 
@@ -516,7 +516,7 @@ rel/main_rel/sel_static_disp_c/fn_1_14ED00.c:
 	.data       start:0x000462B8 end:0x00046300 align:8
 
 rel/main_rel/sel_static_disp_c/fn_1_14FDAC.c:
-	.text       start:0x0014FDAC end:0x001507C4 align:4
+	.text       start:0x0014FDAC end:0x00150500 align:4
 
 
 rel/main_rel/sound/fn_1_A4BC8.c:
@@ -864,8 +864,10 @@ rel/main_rel/enemy_ctrl_b/fn_1_C6F8C.c:
 rel/main_rel/ghost/fn_1_EB4BC.c:
 	.text       start:0x000EB4BC end:0x000EB85C align:4
 
-rel/main_rel/sel_static_disp_c/fn_1_150D3C.c:
-	.text       start:0x00150D3C end:0x0015176C align:4
+rel/main_rel/bg_aur.c:
+	.text       start:0x00150500 end:0x00151AF0 align:4
+	.rodata     start:0x0000CF40 end:0x0000D048 align:8
+	.data       start:0x000463C8 end:0x00046408 align:8
 
 
 rel/main_rel/bg_for/fn_1_DE9C4.c:
@@ -1224,8 +1226,8 @@ rel/main_rel/effect_car/fn_1_6C87C.c:
 rel/main_rel/sel_static_disp/fn_1_136174.c:
 	.text       start:0x00136174 end:0x001363F0 align:4
 
-rel/main_rel/bg_aur/fn_1_15176C.c:
-	.text       start:0x0015176C end:0x00151BDC align:4
+rel/main_rel/bg_aur_b/fn_1_151AF0.c:
+	.text       start:0x00151AF0 end:0x00151BDC align:4
 
 rel/main_rel/sound/fn_1_A1588.c:
 	.text       start:0x000A1588 end:0x000A2210 align:4
@@ -1307,9 +1309,6 @@ rel/main_rel/effect_car/fn_1_6BFB8.c:
 
 rel/main_rel/effect_car/fn_1_6AF70.c:
 	.text       start:0x0006AF70 end:0x0006B8A4 align:4
-
-rel/main_rel/sel_static_disp_c/fn_1_1507C4.c:
-	.text       start:0x001507C4 end:0x00150D3C align:4
 
 rel/main_rel/ghost/fn_1_F0168.c:
 	.text       start:0x000F0168 end:0x000F0508 align:4
@@ -1801,7 +1800,7 @@ rel/main_rel/data/lbl_1_bss_8E518.c:
 rel/main_rel/data/lbl_1_bss_8E550.c:
 	.bss        start:0x0008E550 end:0x0008E560 align:16
 
-rel/main_rel/bg_aur/fn_1_151BDC.c:
+rel/main_rel/bg_aur_b/fn_1_151BDC.c:
 	.text       start:0x00151BDC end:0x00153988 align:4
 	.rodata     start:0x0000D048 end:0x0000D508 align:8
 	.bss        start:0x0008ED88 end:0x0008ED90 align:8
@@ -2498,7 +2497,7 @@ rel/main_rel/data/lbl_1_data_42878.c:
 	.data       start:0x00042878 end:0x000462B8 align:8
 
 rel/main_rel/data/lbl_1_data_46300.c:
-	.data       start:0x00046300 end:0x00046408 align:8
+	.data       start:0x00046300 end:0x000463C8 align:8
 
 rel/main_rel/data/lbl_1_data_46528.c:
 	.data       start:0x00046468 end:0x00049A18 align:8

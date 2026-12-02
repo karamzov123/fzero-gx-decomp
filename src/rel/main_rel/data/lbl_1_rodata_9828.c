@@ -2692,19 +2692,3 @@ __declspec(section ".rodata") const Data_lbl_1_rodata_CE10 lbl_1_rodata_CE10 __a
     0x00000000U
 };
 #pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_1_rodata_CF40[] __attribute__((aligned(4))) = {
-    0.0f, -1.0f, 0.0f, 20.0f, 10.0f, 32767.0f, 176.0f, -0.0f, -1.1920929e-07f, 2400.0f, 50.0f, 0.5f
-};
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_1_rodata_CF70[54] __attribute__((aligned(4))) = {
-    60.0f, 0.200000003f, 0.800000012f, 0.699999988f, 0.300000012f, 7.0f, 1.75f, 0.0f, 255.0f, 1.0f, 102.0f, 0.0f, 0.000500000024f, 0.00300000003f, 0.649999976f, 0.75f, 182.044449f, 0.0f, 2.0f, 0.0f, 176.0f, 0.0f, 6.0f, 0.0500000007f, 15.0f, 0.100000001f, 1.5f, 2.0f, 0.400000006f, -0.100000001f, 30.0f, 180.0f, 2.5f, 0.0799999982f, -0.200000003f, 0.049999997f, -10.0f, 0.166666672f, 3.79999995f, 0.0f, -1.44999993f, -1.58818684e-23f, 9.0f, 51.0f, 127.5f, 191.25f, 12250.0f, -12250.0f, 300.0f, 1000.0f, -30.0f, 0.00999999978f, 0.899999976f, 0.0f
-};
-#pragma explicit_zero_data reset

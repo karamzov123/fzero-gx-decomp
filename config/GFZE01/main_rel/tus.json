@@ -4625,7 +4625,7 @@
    "file": "sel_static_disp_c.c",
    "text": [
     1351720,
-    1382252
+    1377536
    ],
    "data_sec": 5,
    "data": [
@@ -4735,7 +4735,29 @@
     "fn_1_14FE48",
     "fn_1_14FEAC",
     "fn_1_1502BC",
-    "fn_1_150464",
+    "fn_1_150464"
+   ],
+   "confidence": {
+    "text+data": 102,
+    "text-range": 0,
+    "data-vote": 0
+   }
+  },
+  {
+   "file": "bg_aur.c",
+   "text": [
+    1377536,
+    1383152
+   ],
+   "data_sec": 5,
+   "data": [
+    287688,
+    287752
+   ],
+   "anchor_refs": [
+    1382252
+   ],
+   "functions": [
     "fn_1_150500",
     "fn_1_150518",
     "fn_1_150570",
@@ -4753,30 +4775,29 @@
     "fn_1_150F74",
     "fn_1_151054",
     "fn_1_151668",
-    "fn_1_151764"
+    "fn_1_151764",
+    "fn_1_15176C"
    ],
    "confidence": {
-    "text+data": 120,
+    "text+data": 19,
     "text-range": 0,
     "data-vote": 0
-   }
+   },
+   "notes": "Retail background handler table lbl_1_data_2A9B8 lists fn_1_150500, 150518, 150570, 1505B4, 150574, 150608, 150650, 151764 and 15176C (.data 0x2ADEC..0x2AE0C); 150654-151668 are called only from them, 15176C names \"bg_aur.c\" (.data 0x463C8). The file compiles as one unit and reproduces .rodata 0xCF40..0xD048 (literal pool, including 22 literals of stripped code) and .data 0x463C8..0x46408. fn_1_150464 (called from fn_1_7F3AC/7F658) stays in sel_static_disp_c.c."
   },
   {
-   "file": "bg_aur.c",
+   "file": "bg_aur_b.c",
    "text": [
-    1382252,
+    1383152,
     1390984
    ],
    "data_sec": 5,
    "data": [
-    287688,
+    287752,
     287752
    ],
-   "anchor_refs": [
-    1382252
-   ],
+   "anchor_refs": [],
    "functions": [
-    "fn_1_15176C",
     "fn_1_151AF0",
     "fn_1_151BDC",
     "fn_1_151BE8",
@@ -4796,10 +4817,11 @@
     "fn_1_152FAC"
    ],
    "confidence": {
-    "text+data": 1,
-    "text-range": 32,
+    "text+data": 0,
+    "text-range": 17,
     "data-vote": 0
-   }
+   },
+   "notes": "Unnamed: the functions after bg_aur.c up to bg_tow.c (0x153988); .rodata 0xD048..0xD508, .bss 0x8ED88. No filename evidence. fn_1_151AF0 (no data references, called from bg_common fn_1_106CAC) is placed here by default; it could also be the last function of bg_aur.c."
   },
   {
    "file": "bg_tow.c",

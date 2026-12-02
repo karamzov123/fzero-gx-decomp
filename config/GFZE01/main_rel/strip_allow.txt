@@ -69,3 +69,4 @@ cpu_line_scan  # enemy_ctrl.c: out-of-line copy of an auto-inlined static helper
 cpu_outside_ranges  # enemy_ctrl.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
 cpu_deal_slots  # enemy_ctrl.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
 prolog_stripped_file_name  # _prolog.c, WARNING: compiler-diff device. Dead function that places "main.c" at .data 0x418. Retail has no copy
+bg_aur_stripped  # bg_aur.c, WARNING: compiler-diff device. Stub for code retail stripped; holds the 22 unread literals of .rodata 0xCFC8..0xD028. Retail has no copy
