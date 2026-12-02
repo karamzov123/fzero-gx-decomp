@@ -19,30 +19,6 @@ extern const u8 lbl_1_rodata_7A4C[4];
 
 
 #pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_1_rodata_77F8[3] __attribute__((aligned(4))) = {
-    0.0f, 0.0f, 0.0f
-};
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const u32 lbl_1_rodata_7804[37] __attribute__((aligned(4))) = {
-    0x00000000U, 0x00000000U, 0x00000000U, 0xFF0000FFU, 0x00FF00FFU, 0xFF0000FFU, 0x00FF00FFU, 0x41A00000U, 0x42480000U, 0x3F000000U, 0x3F7FF972U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x3E7AD7F2U, 0x9ABCAF48U, 0xBF800000U, 0x00000000U, 0x4187999AU, 0x00000000U, 0x3FFF3333U, 0x33333333U, 0xBFFF3333U, 0x33333333U, 0x3FC00000U, 0x00000000U, 0x3FE00000U, 0x00000000U, 0x3FE33333U, 0x33333333U, 0x3F1A36E2U, 0xE0000000U, 0x3F800000U, 0x3F8CCCCDU, 0x3F733333U, 0x00000000U
-};
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f64 lbl_1_rodata_7898[7] __attribute__((aligned(8))) = {
-    0.01, 0.0013611111376020642, 5.377642739288688e-19, 5.3309736227035684e-35, 40265319.90625, 1.03846012032219e+34, -0.00048828125
-};
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
 __declspec(section ".rodata") const f32 lbl_1_rodata_78D0 __attribute__((aligned(4))) = 60.0f;
 #pragma explicit_zero_data reset
 

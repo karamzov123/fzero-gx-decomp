@@ -266,12 +266,9 @@ rel/main_rel/bg_cas_c/fn_1_FC4E0.c:
 rel/main_rel/bg_cas_c/fn_1_FCF50.c:
 	.text       start:0x000FCF50 end:0x000FD3A8 align:4
 
-rel/main_rel/bg_cas_d/fn_1_1011CC.c:
-	.text       start:0x000FE5E0 end:0x00101348 align:4
+rel/main_rel/bg_cas_d.c:
+	.text       start:0x000FE5E0 end:0x001014B4 align:4
 	.rodata     start:0x000076A8 end:0x000077F8 align:8
-
-rel/main_rel/bg_cas_d/fn_1_101348.c:
-	.text       start:0x00101348 end:0x0010161C align:4
 
 rel/main_rel/bg_common/fn_1_104710.c:
 	.text       start:0x00104710 end:0x001050D0 align:4
@@ -448,8 +445,14 @@ rel/main_rel/phys/fn_1_E49D4.c:
 rel/main_rel/bg_win/fn_1_15E1D0.c:
 	.text       start:0x0015E1D0 end:0x0015E1E8 align:4
 
-rel/main_rel/cloth/fn_1_101AE8.c:
-	.text       start:0x00101AE8 end:0x00103264 align:4
+rel/main_rel/cloth.c:
+	.text       start:0x001014B4 end:0x00102FD0 align:4
+	.rodata     start:0x000077F8 end:0x000078D0 align:8
+	.data       start:0x0003EFB8 end:0x0003F188 align:8
+	.bss        start:0x00085250 end:0x00085280 align:16
+
+rel/main_rel/bg_common/fn_1_102FD0.c:
+	.text       start:0x00102FD0 end:0x00103264 align:4
 
 
 rel/main_rel/reset.c:
@@ -947,9 +950,6 @@ rel/main_rel/bg_win/fn_1_15EC40.c:
 
 rel/main_rel/archive/fn_1_12DAEC.c:
 	.text       start:0x0012DAEC end:0x0012E0B8 align:4
-
-rel/main_rel/bg_cas_d/fn_1_10161C.c:
-	.text       start:0x0010161C end:0x00101AE8 align:4
 
 rel/main_rel/spline/fn_1_F4F08.c:
 	.text       start:0x000F4E3C end:0x000F65A0 align:4
@@ -2140,9 +2140,6 @@ rel/main_rel/data/lbl_1_bss_850D8.c:
 rel/main_rel/data/lbl_1_bss_850E0.c:
 	.bss        start:0x000850E0 end:0x00085250 align:32
 
-rel/main_rel/data/lbl_1_bss_85250.c:
-	.bss        start:0x00085250 end:0x00085280 align:16
-
 rel/main_rel/data/lbl_1_bss_85280.c:
 	.bss        start:0x00085280 end:0x00085288 align:32
 
@@ -2340,8 +2337,8 @@ rel/main_rel/data/lbl_1_rodata_7648.c:
 rel/main_rel/data/lbl_1_rodata_7650.c:
 	.rodata     start:0x00007650 end:0x000076A8 align:8
 
-rel/main_rel/data/lbl_1_rodata_77F8.c:
-	.rodata     start:0x000077F8 end:0x00007A48 align:8
+rel/main_rel/data/lbl_1_rodata_78D0.c:
+	.rodata     start:0x000078D0 end:0x00007A48 align:8
 
 rel/main_rel/data/lbl_1_rodata_8160.c:
 	.rodata     start:0x00008160 end:0x000083C0 align:8
@@ -2368,7 +2365,10 @@ rel/main_rel/data/lbl_1_data_3E910.c:
 	.data       start:0x0003E910 end:0x0003EED0 align:8
 
 rel/main_rel/data/lbl_1_data_3EFA8.c:
-	.data       start:0x0003EFA8 end:0x0003F408 align:8
+	.data       start:0x0003EFA8 end:0x0003EFB8 align:8
+
+rel/main_rel/data/lbl_1_data_3F188.c:
+	.data       start:0x0003F188 end:0x0003F408 align:8
 
 rel/main_rel/data/lbl_1_rodata_4820.c:
 	.rodata     start:0x00004820 end:0x000048C8 align:8
