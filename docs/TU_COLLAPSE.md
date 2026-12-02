@@ -1279,3 +1279,40 @@ Retail `.rodata`, `.data`, and `.bss` ownership resolves the `alloc.c` / `alloc_
 - **Remaining / uncertain**: `camera.c` still keeps 8 pragma pairs (`opt_propagation off` on `fn_1_5948` and `fn_1_6BC0`, `opt_common_subs off` on `fn_1_627C`, `peephole off` on `fn_1_681C`/`fn_1_6898`/`fn_1_6914`/`fn_1_6990`, and `opt_dead_assignments off` on `fn_1_6D2C`; each was individually tested and is still required under `GC/2.5`). `camera.c` compiles with `GC/2.5` (matching `fn_1_56B8`, `live_camera_set_shake`, and `game_camera_set_shake` together when `delta` is non-`const` `f32 *`), whereas stock `GC/1.3.2` still hoists `saved` stack loads in `fn_1_56B8`. The 136-byte tail `lbl_1_bss_F7D[136]` (`0xF80..0x1008`) has no observed direct references inside `camera.c` and stays typed as trailing `.bss` storage until its consumers in neighboring TUs are unified.
 
 
+
+### `camera_b.c`: data boundaries corrected; the whole file matches 11 of 13 functions (2026-12-02)
+
+**Boundaries.** Retail `.data` relocations fix where the three camera files meet:
+
+| `.data` | Read by | File |
+| --- | --- | --- |
+| 0x3678..0x3BD0 | `fn_1_8B10`, `fn_1_8D08`, `fn_1_90E0` | `camera_b.c` |
+| 0x3BD0..0x4068 (the 14-entry preset table) | `fn_1_AEB8`, `fn_1_AFC8` | `camera_b.c` |
+| 0x4068..0x43B8 (a word and five `printf` formats) | `fn_1_BD54`, `fn_1_C178`, `fn_1_C268`, `fn_1_C304`, `camera_report_position`, ... | `camera_c.c` |
+| 0x43B8..0x4420 (`"OVERTAKE"`..`"LAP"` again and their table `lbl_1_data_4400`) | live-camera functions | `live_camera.c` |
+
+The second copy of the OVERTAKE..LAP strings is the start of another file, as in `camera.c` and `camera_b.c` (0x3684). `tus.json` had `camera_b.c` up to 0x4420 and
+`camera_c.c` empty; it now has 0x3678..0x4068, 0x4068..0x43B8 and 0x43B8..0x5188. The data import `lbl_1_data_3BD0.c` crossed all three files; `data_split.py` (now also for
+REL modules) cut it at 0x4068 and 0x43B8, so each data unit lies in one file (data units 578 -> 580). No code or other data moved; 16/16 hashes in three regions, lint clean.
+
+**Collapse attempt (not installed).** One clean source for the whole file, compiled once (GC/1.3.2, main_rel flags), matches 11 of the 13 functions, and its `.rodata` (0x200..0x400, all
+literals and aggregate initializers at retail's offsets), `.data` (0x3678..0x4068) and `.bss` (`camera_transition_count`) have retail's layout. Installed, it would retire the 21 pool primers of
+`fn_1_AFC8`, the pool maps of four units, the `fzgx_pool_*` constants and the `noprologue` blocks. Findings on the way:
+
+- `fn_1_90E0` needs no `opt_propagation off` inside the whole file (aligned instruction diff 667 -> 112 without it, and `fn_1_A888` becomes exact).
+- `fn_1_58C4` returns `u32` and `fn_1_86678` returns `u16` (the callers' extensions show it).
+- `fn_1_90E0` compares the double `0.05 - 4e-5f * t` with a float bound held in an `f32` (`lfs` of 0.01f); the literal `0.01f` written in the comparison is promoted to a double constant.
+- Retail `.rodata` 0x3B0..0x3E0 (0.02, 64.0f, 135.0 and 24 zero bytes) is read by no function in the USA or PAL builds: it belongs to code that the link removed. The shape
+  `r = 0.02 * v; if (r > 64.0f) r = 64.0f; return r + 135.0;` puts the three literals in retail order, and a 24-byte zero `const` object defined after it fills the rest. The body is unknown, so this
+  would be a marked device.
+
+`fn_1_8D08` (39 differing instructions in an aligned diff) and `fn_1_90E0` (60) still differ, both only in the floating-point registers of literal constants: the look distance `-10.0f` of the
+matrix-column sequence (three sites), the `0.5` of the angle blend and the constants of the NaN-reset block. Retail colors these constants after the values computed with them, as it colors a
+declared local; ours are propagated constants that are colored first. A `volatile` read of a named `const` restores the registers at the look-distance site, which shows the cause, but it takes
+the literal out of the pool. Nothing else tested reproduces it: every compiler in `build/compilers/GC` (1.3.2, 2.0, 2.5, 2.6 and 2.7 give identical output), `-O4,s`, `-O3`, `-inline on`/`deferred`,
+`-opt nopeephole`/`nocse`, `-use_lmw_stmw on`, `-fp_contract off` for the file, the per-function pragmas `opt_propagation`, `opt_common_subs`, `opt_loop_invariants`, `opt_dead_assignments`,
+`scheduling`, `optimization_level 2/3` and `opt_lifetimes`, and ten inline-helper spellings of the matrix column (locals, expressions, parameter order, `__fmadds`).
+
+Uncertain: which source form makes MWCC treat a literal as a variable here; whether `fn_1_8D08`/`fn_1_90E0` were compiled with different settings from the rest of the file. The candidate, its
+pieces and the probe scripts are kept locally in `.fzgx/tu_collapse/camera_b_1202/` (not committed). Next: find that form in a small probe that reproduces `fn_1_8D08`'s first site, then install
+the file with the dead-code literals as a marked device.

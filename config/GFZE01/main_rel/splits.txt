@@ -2474,7 +2474,13 @@ rel/main_rel/data/lbl_1_data_2CD8.c:
 	.data       start:0x00002CD8 end:0x000032A8 align:8
 
 rel/main_rel/data/lbl_1_data_3BD0.c:
-	.data       start:0x00003BD0 end:0x00004420 align:8
+	.data       start:0x00003BD0 end:0x00004068 align:8
+
+rel/main_rel/data/lbl_1_data_4068.c:
+	.data       start:0x00004068 end:0x000043B8 align:8
+
+rel/main_rel/data/lbl_1_data_43B8.c:
+	.data       start:0x000043B8 end:0x00004420 align:8
 
 rel/main_rel/data/lbl_1_data_4420.c:
 	.data       start:0x00004420 end:0x00004430 align:8

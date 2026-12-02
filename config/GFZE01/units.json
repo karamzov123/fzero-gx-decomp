@@ -20689,13 +20689,35 @@
     "module": "main_rel",
     "source": "rel/main_rel/data/lbl_1_data_3BD0.c",
     "symbols": [
-      "lbl_1_data_3BD0",
+      "lbl_1_data_3BD0"
+    ],
+    "status": "matching",
+    "matching_for": ["GFZE01"],
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/data/lbl_1_data_4068.c",
+    "symbols": [
       "lbl_1_data_4068",
       "lbl_1_data_406C",
       "lbl_1_data_40C8",
       "lbl_1_data_4128",
       "lbl_1_data_4144",
-      "lbl_1_data_4198",
+      "lbl_1_data_4198"
+    ],
+    "status": "matching",
+    "matching_for": ["GFZE01"],
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/data/lbl_1_data_43B8.c",
+    "symbols": [
       "lbl_1_data_43B8",
       "lbl_1_data_43C4",
       "lbl_1_data_43CC",
