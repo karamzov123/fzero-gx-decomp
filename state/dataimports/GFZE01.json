@@ -36645,69 +36645,6 @@
     "unit_size": 48,
     "unit_start": 448376
   },
-  "main_rel:lbl_1_bss_6D7F0": {
-    "address": 448496,
-    "align": 16,
-    "declarations": [
-      {
-        "declaration": "u8 lbl_1_bss_6D7F0",
-        "path": "include/rel/main_rel/car_test.h"
-      },
-      {
-        "declaration": "u8 lbl_1_bss_6D7F0",
-        "path": "src/rel/main_rel/accessory.c"
-      }
-    ],
-    "definition": "u8 lbl_1_bss_6D7F0",
-    "method": "declared-bss",
-    "module": "main_rel",
-    "references": [
-      "fn_1_7E8F4",
-      "fn_1_7E9C4"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 48,
-    "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
-    "size": 1,
-    "source": "rel/main_rel/data/lbl_1_bss_6D7F0.c",
-    "symbol": "lbl_1_bss_6D7F0",
-    "unit_align": 16,
-    "unit_size": 48,
-    "unit_start": 448496
-  },
-  "main_rel:lbl_1_bss_6D7F4": {
-    "address": 448500,
-    "align": 4,
-    "declarations": [
-      {
-        "declaration": "Obj_1_bss_6D7F4 lbl_1_bss_6D7F4",
-        "path": "include/rel/main_rel/car_test.h"
-      },
-      {
-        "declaration": "Obj_1_bss_6D7F4 lbl_1_bss_6D7F4",
-        "path": "src/rel/main_rel/accessory.c"
-      }
-    ],
-    "definition": "Obj_1_bss_6D7F4 lbl_1_bss_6D7F4",
-    "method": "declared-bss",
-    "module": "main_rel",
-    "references": [
-      "fn_1_7E8F4",
-      "fn_1_7E9C4",
-      "fn_1_7EB0C"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 48,
-    "sha256": "85759b3811ff7dc47b03792ac85317be51431a3f9e01dcafce317ed736a391b0",
-    "size": 44,
-    "source": "rel/main_rel/data/lbl_1_bss_6D7F0.c",
-    "symbol": "lbl_1_bss_6D7F4",
-    "unit_align": 16,
-    "unit_size": 48,
-    "unit_start": 448496
-  },
   "main_rel:lbl_1_bss_6EA10": {
     "address": 453136,
     "align": 16,
@@ -136161,58 +136098,6 @@
     "unit_align": 8,
     "unit_size": 1592,
     "unit_start": 11632
-  },
-  "main_rel:lbl_1_rodata_3500": {
-    "address": 13568,
-    "align": 4,
-    "declarations": [
-      {
-        "declaration": "const f32 lbl_1_rodata_3500",
-        "path": "src/rel/main_rel/car_test.c"
-      }
-    ],
-    "definition": "const f32 lbl_1_rodata_3500",
-    "method": "float-pool",
-    "module": "main_rel",
-    "references": [
-      "fn_1_7E8F4"
-    ],
-    "relocations": [],
-    "section": ".rodata",
-    "section_size": 4896,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "rel/main_rel/data/lbl_1_rodata_3500.c",
-    "symbol": "lbl_1_rodata_3500",
-    "unit_align": 8,
-    "unit_size": 4896,
-    "unit_start": 13568
-  },
-  "main_rel:lbl_1_rodata_3504": {
-    "address": 13572,
-    "align": 4,
-    "declarations": [
-      {
-        "declaration": "const f32 lbl_1_rodata_3504",
-        "path": "src/rel/main_rel/car_test.c"
-      }
-    ],
-    "definition": "const f32 lbl_1_rodata_3504",
-    "method": "float-pool",
-    "module": "main_rel",
-    "references": [
-      "fn_1_7E8F4"
-    ],
-    "relocations": [],
-    "section": ".rodata",
-    "section_size": 4896,
-    "sha256": "9dc1b62d60acff118f222dc22cb76a1c7e9f2fcc1ae7d16c56861eb0301bd59a",
-    "size": 4,
-    "source": "rel/main_rel/data/lbl_1_rodata_3500.c",
-    "symbol": "lbl_1_rodata_3504",
-    "unit_align": 8,
-    "unit_size": 4896,
-    "unit_start": 13568
   },
   "main_rel:lbl_1_rodata_360": {
     "address": 864,
