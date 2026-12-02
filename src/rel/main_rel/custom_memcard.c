@@ -19,15 +19,9 @@ extern void fn_1_132774(void *arg0);
 extern u32 lbl_801A6410;
 extern void OSReport(const char* format, ...);
 
-extern u8 lbl_1_data_41930[0x10];
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".data") u8 lbl_1_data_41930[0x10] __attribute__((aligned(8))) = {
-    0x25U, 0x64U, 0x50U, 0x20U, 0x83U, 0x4AU, 0x83U, 0x89U, 0x81U, 0x5BU, 0x5BU, 0x25U, 0x64U, 0x5DU, 0x0AU, 0x00U
-};
-#pragma explicit_zero_data reset
+char lbl_1_data_41928[] __attribute__((aligned(8))) = "NULL\n";
+/* Shift-JIS: カラー. */
+char lbl_1_data_41930[] __attribute__((aligned(8))) = "%dP \x83\x4A\x83\x89\x81\x5B[%d]\n";
 
 /* fzgx:begin fn_1_1312F0 */
 // Reset the memcard state after reporting an unavailable card.
@@ -408,7 +402,7 @@ void fn_1_13198C(s16 idx, void *a1, void *a2, EntryObj *a3, EntryObj *a4, s32 mo
 
     cur = (EntryObj *)((u8 *)a3 + id * 0x4E0);
     if (0 == cur) {
-        OSReport((const char *)&lbl_1_data_41928);
+        OSReport(lbl_1_data_41928);
         return;
     }
 
@@ -1132,7 +1126,7 @@ void fn_1_132774(void *arg0) {
                     }
                 }
                 fn_1_496FC(lbl_1_rodata_8658, (i * 24 + 100));
-                fn_1_4AE0C((const char *)lbl_1_data_41930, i + 1, bit);
+                fn_1_4AE0C(lbl_1_data_41930, i + 1, bit);
             }
         }
     }

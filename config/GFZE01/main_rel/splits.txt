@@ -307,7 +307,7 @@ rel/main_rel/archive/fn_1_130F98.c:
 
 rel/main_rel/custom_memcard/fn_1_1312F0.c:
 	.text       start:0x001312F0 end:0x001332FC align:4
-	.data       start:0x00041930 end:0x00041940 align:8
+	.data       start:0x00041928 end:0x00041940 align:8
 
 rel/main_rel/sel_static_disp/fn_1_137288.c:
 	.text       start:0x00137288 end:0x00137364
@@ -2487,9 +2487,6 @@ rel/main_rel/data/lbl_1_data_414D8.c:
 
 rel/main_rel/data/lbl_1_data_416B8.c:
 	.data       start:0x000416B8 end:0x00041928 align:8
-
-rel/main_rel/data/lbl_1_data_41928.c:
-	.data       start:0x00041928 end:0x00041930 align:8
 
 rel/main_rel/data/lbl_1_data_41940.c:
 	.data       start:0x00041940 end:0x00041A30 align:8

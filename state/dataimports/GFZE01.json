@@ -96834,33 +96834,6 @@
     "unit_size": 624,
     "unit_start": 267960
   },
-  "main_rel:lbl_1_data_41928": {
-    "address": 268584,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_1_data_41928",
-        "path": "include/rel/main_rel/custom_memcard.h"
-      }
-    ],
-    "definition": "char lbl_1_data_41928[6]",
-    "literals": true,
-    "method": "string",
-    "module": "main_rel",
-    "references": [
-      "fn_1_13198C"
-    ],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 6,
-    "sha256": "5fdb14e2535dde5eb416ed5dd2a9115b9100f0f723319663fe47b601cfa74a04",
-    "size": 6,
-    "source": "rel/main_rel/data/lbl_1_data_41928.c",
-    "symbol": "lbl_1_data_41928",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 268584
-  },
   "main_rel:lbl_1_data_41940": {
     "address": 268608,
     "align": 8,
