@@ -520,7 +520,7 @@ rel/main_rel/sel_static_disp_c/fn_1_14DB48.c:
 rel/main_rel/driver/fn_1_A9250.c:
 	.text       start:0x000A9250 end:0x000A96BC align:4
 
-rel/main_rel/accessory_b/fn_1_128F10.c:
+rel/main_rel/accessory_b.c:
 	.text       start:0x00128F10 end:0x0012A290 align:4
 	.rodata     start:0x00008068 end:0x00008160 align:8
 	.data       start:0x000405C8 end:0x00040600 align:8

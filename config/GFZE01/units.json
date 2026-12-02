@@ -15944,7 +15944,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/accessory_b/fn_1_128F10.c",
+    "source": "rel/main_rel/accessory_b.c",
     "symbols": [
       "fn_1_128F10",
       "fn_1_128F54",
@@ -15960,15 +15960,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/accessory_b.c",
-    "pool": {
-      "color$180": "lbl_1_rodata_8070",
-      "mathutil_mtxA_rotate_z__fzgx_offset_C": "mathutil_mtxA_rotate_z+0xC"
-    },
-    "own": [
-      "lbl_1_rodata_8070"
-    ]
+    "extra_cflags": []
   },
   {
     "module": "main_rel",

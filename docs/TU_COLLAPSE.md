@@ -1396,3 +1396,10 @@ regional coverage as the units it replaces. Next: teach the pairing about `lbl_1
 - **Retired:** all 70 `.fzgxpool` primer/table/sink references (1 primer file), every `fzgx-allow:` lint suppression, the `fzgx_pool_f32_*` locals, and the two `fzgx:begin` blocks.
 - **Marked devices (3, all `WARNING: compiler-diff device`, listed in `strip_allow.txt`):** `bg_lig_b_stripped_spawner_a` and `bg_lig_b_stripped_spawner_b` emit the dead-stripped particle spawner's `.rodata` (`0x63C8..0x643B`, from which `fn_1_D6C10` reuses `800.0f`, `60.0f` and `182.04444885253906`); `bg_lig_b_stripped_tail_order` shares `zero_vec` (`0x643C`) and places `0.05` (`0x6480`) before `fn_1_D6C10`'s `0.02` (`0x6488`), because under MWCC GC/1.3.2 writing `0.05 + (f64)(0.02 * ...)` swaps `f31` and `0x160(r1)` while `v1 = 0.02 * ...; 0.05 + v1` swaps the two `.rodata` slots.
 - **Regions:** `GFZE01`-only, matching the unit it replaces. All three regions pass 16/16 (`dtk shasum -c`), `fzgx lint` reports `0 finding(s)`.
+
+### `accessory_b.c` builds whole without a pool map (2026-12-02)
+
+`accessory_b.c` (`.text` 0x128F10..0x12A290, 8 functions: rear-view danger indicator and overhead name/marker tags) is now one direct source file and unit (`rel/main_rel/accessory_b.c`), GC/1.3.2 with `main_rel`'s default flags (`-inline auto`), keeping its native `.rodata` (0x8068..0x8160), `.data` (0x405C8..0x40600) and `.bss` (0x89760..0x897A8).
+
+- **Retired:** 1 `mwcc_pool` unit (`451 -> 450`; calling `mathutil_mtxA_rotate_z_s_c` directly instead of `mathutil_mtxA_rotate_z__fzgx_offset_C`, and dropping the unneeded `color$180 -> lbl_1_rodata_8070` remap since `lbl_1_rodata_8070` is local), ~4,100 lines of unused `accessory.c` prologue, the `lbl_1_bss_9C` macro cast, and all 8 `fzgx:begin` blocks. Zero devices added.
+- **Regions:** `GFZE01`-only, matching the unit it replaces. All three regions pass 16/16 (`dtk shasum -c`), `fzgx lint` reports `0 finding(s)`.
