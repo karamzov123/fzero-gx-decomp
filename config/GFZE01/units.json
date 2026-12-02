@@ -35155,54 +35155,6 @@
   },
   {
     "module": "sel",
-    "source": "rel/sel/data/lbl_10_bss_55CE0.c",
-    "symbols": [
-      "lbl_10_bss_55CE0",
-      "lbl_10_bss_55CE1",
-      "lbl_10_bss_55CE2"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "sel",
-    "source": "rel/sel/data/lbl_10_data_6A48.c",
-    "symbols": [
-      "lbl_10_data_6A48",
-      "lbl_10_data_6B2C",
-      "lbl_10_data_6B68",
-      "lbl_10_data_6BAC"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "sel",
-    "source": "rel/sel/data/lbl_10_rodata_1D70.c",
-    "symbols": [
-      "lbl_10_rodata_1D70",
-      "lbl_10_rodata_1D8C"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "sel",
     "source": "rel/sel/name_entry/fn_10_2325C.c",
     "symbols": [
       "fn_10_2325C",
@@ -35226,14 +35178,16 @@
   },
   {
     "module": "sel",
-    "source": "rel/sel/name_entry_b/fn_10_25E1C.c",
+    "source": "rel/sel/record.c",
     "symbols": [
       "fn_10_25E1C",
       "fn_10_26000",
       "fn_10_260D4",
       "fn_10_261E4",
       "fn_10_26424",
-      "fn_10_26434"
+      "fn_10_26434",
+      "fn_10_26554",
+      "fn_10_266AC"
     ],
     "status": "matching",
     "matching_for": [
@@ -35243,28 +35197,7 @@
     "extra_cflags": [
       "-inline",
       "on,noauto"
-    ],
-    "tu": "rel/sel/name_entry_b.c",
-    "collapsed": true,
-    "pool": {
-      "...rodata.0": "lbl_10_rodata_1D70",
-      "...data.0": "lbl_10_data_6A48"
-    }
-  },
-  {
-    "module": "sel",
-    "source": "rel/sel/record.c",
-    "symbols": [
-      "fn_10_26554",
-      "fn_10_266AC"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "collapsed": true
+    ]
   },
   {
     "module": "sel",

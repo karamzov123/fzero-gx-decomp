@@ -285,51 +285,31 @@
    }
   },
   {
-   "file": "name_entry_b.c",
-   "text": [
-    155164,
-    157012
-   ],
-   "data_sec": 5,
-   "data": [
-    27600,
-    27600
-   ],
-   "anchor_refs": [],
-   "functions": [
-    "fn_10_25E1C",
-    "fn_10_26000",
-    "fn_10_260D4",
-    "fn_10_261E4",
-    "fn_10_26424",
-    "fn_10_26434"
-   ],
-   "confidence": {
-    "text+data": 6,
-    "text-range": 0,
-    "data-vote": 0
-   }
-  },
-  {
    "file": "record.c",
    "text": [
-    157012,
+    155164,
     158116
    ],
    "data_sec": 5,
    "data": [
-    27600,
+    27208,
     27631
    ],
    "anchor_refs": [
     157012
    ],
    "functions": [
+    "fn_10_25E1C",
+    "fn_10_26000",
+    "fn_10_260D4",
+    "fn_10_261E4",
+    "fn_10_26424",
+    "fn_10_26434",
     "fn_10_26554",
     "fn_10_266AC"
    ],
    "confidence": {
-    "text+data": 1,
+    "text+data": 8,
     "text-range": 0,
     "data-vote": 0
    }

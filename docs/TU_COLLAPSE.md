@@ -1825,3 +1825,25 @@ Uncertain:
 - Original filename of `custom_memcard_b.c` is unknown (its `.data` and `.rodata` sit right before `sel_static_disp.c`).
 - `fn_1_1310B8`'s existing `#pragma peephole off`, `fn_1_131620`'s existing one-field `i` carrier, and `custom_memcard_bss_order` remain open devices.
 - `custom_memcard_b.c` `.rodata` ownership (slicing `lbl_1_rodata_83C0.c`) remains open.
+
+### `sel/name_entry_b.c` belongs to `sel/record.c`, which now builds whole with zero `sel` data units remaining
+
+Shared `.rodata`, `.data`, `.bss`, and cross-calls show `name_entry_b.c` (`fn_10_25E1C`..`fn_10_26434`, 6 functions) and `record.c` (`fn_10_26554`, `fn_10_266AC`) are one retail `GC/1.3.2` (`-inline on,noauto`) translation unit `rel/sel/record.c`:
+
+| File | `.text` | Functions | `.rodata` | `.data` | `.bss` |
+| --- | --- | ---: | --- | --- | --- |
+| `rel/sel/record.c` | `0x25E1C..0x269A4` | 8 | `0x1D70..0x1E28` | `0x6A48..0x6BEF` | `0x55CE0..0x55CE3` |
+
+Evidence and closures:
+- `fn_10_266AC` reads `lbl_10_rodata_1D70` (same pool as `fn_10_25E1C`/`fn_10_260D4`/`fn_10_261E4`), `lbl_10_data_6B2C` (`sEraseQuestion`, same `.data` block as `sEraseYes`/`sEraseNo` and immediately preceding `"record.c"` at `0x6BD0`), and `lbl_10_bss_55CE0`–`55CE2`; `fn_10_26000` calls `fn_10_26554` and `fn_10_266AC` calls `fn_10_261E4`.
+- Retires `src/rel/sel/name_entry_b.c`, the `.fzgxpool` primer `fzgx_pool_fn_10_261E4`, all 21 `fzgx_pool_sQuestionEn`..`fzgx_pool_sEraseNo` scaffolding globals, 1 `mwcc_pool` map (`414 -> 413`), all 3 remaining `sel` data-import units (`lbl_10_rodata_1D70.c`, `lbl_10_data_6A48.c`, `lbl_10_bss_55CE0.c`; 9 records in `state/dataimports/GFZE01.json`, leaving `sel` with 0 data units), and 12 raw GX FIFO address casts in `fn_10_266AC` (now `GXWGFifo.f32`).
+- Adds 1 marked stripped-code stub (`record_stripped_dialog_box` in `config/GFZE01/sel/strip_allow.txt`) for the 15 literals at `.rodata 0x1DA8..0x1DE8` that precede `fn_10_261E4`.
+- Split objects drop `1,583 -> 1,579`; regional source coverage is unchanged (`matching_for: ["GFZE01"]`).
+
+Verification:
+- All 8 functions and `.rodata` (184 bytes), `.data` (423 bytes), and `.bss` (3 bytes, align 32) of `record.o` verified exact against retail.
+- All three regional builds (`GFZE01`, `GFZJ01`, `GFZP01`) and explicit `dtk shasum -q -c` passed 16/16.
+- `fzgx lint` reported zero findings.
+
+Uncertain:
+- `record_stripped_dialog_box` remains open until the stripped dialog helper preceding `fn_10_261E4` is recovered.
