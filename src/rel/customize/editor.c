@@ -134,7 +134,6 @@ s16 lbl_3_bss_A240C;
 /* Unknown retail object: .rodata 0x538, 4 bytes (colour FF FF FF FF). No code or data in any REL refers to it. */
 const Col4 lbl_3_rodata_538 = {0xFFFFFFFF};
 
-/* fzgx:begin fn_3_1552C */
 void fn_3_1552C(void) {
     EditObj *ptr;
 
@@ -151,29 +150,21 @@ void fn_3_1552C(void) {
     fn_80008BEC((void *)lbl_3_bss_A23EC.unk_8, 0, 0x2000);
     lbl_3_bss_A2408 = 0;
 }
-/* fzgx:end fn_3_1552C */
 
-/* fzgx:begin fn_3_1560C */
 void fn_3_1560C(void) {
     lbl_3_bss_A23EC.unk_C = (u32)1 << 31;
 }
-/* fzgx:end fn_3_1560C */
 
-/* fzgx:begin fn_3_15620 */
 void fn_3_15620(void) {
     lbl_3_bss_A23EC.unk_10 = 0;
     lbl_3_bss_A23EC.unk_C = 0x40000000;
 }
-/* fzgx:end fn_3_15620 */
 
-/* fzgx:begin fn_3_1563C */
 void fn_3_1563C(void) {
     fn_1_46B4(lbl_801A6410, lbl_3_bss_A23EC.unk_4, "editor.c", 0x71);
     fn_1_46B4(lbl_801A6410, lbl_3_bss_A23EC.unk_8, "editor.c", 0x72);
 }
-/* fzgx:end fn_3_1563C */
 
-/* fzgx:begin fn_3_156A8 */
 void fn_3_156A8(void) {
     u8 value = (lbl_3_bss_A23EC.unk_11 & 0x7f) << 1;
     lbl_3_bss_A23EC.unk_11 = value;
@@ -181,9 +172,7 @@ void fn_3_156A8(void) {
         lbl_3_bss_A23EC.unk_11 = 1;
     }
 }
-/* fzgx:end fn_3_156A8 */
 
-/* fzgx:begin fn_3_156D0 */
 #define BUF ((void **)&lbl_3_bss_A23EC.unk_4)[(lbl_3_bss_A23EC.unk_0 + 1) % 2]
 #define CALL(n) (((EditorFunc *)&lbl_3_data_3738)[n])(obj)
 #define INPUT(f) (lbl_1_bss_9F8[state->unk_12].f)
@@ -337,9 +326,7 @@ void fn_3_156D0(void) {
 #undef CALL
 #undef INPUT
 #undef BIT
-/* fzgx:end fn_3_156D0 */
 
-/* fzgx:begin fn_3_15F44 */
 #define PF(off) (*(f32 *)((u8 *)&loc_C + (off)))
 #define PB(off) (*((u8 *)&loc_C + (off)))
 
@@ -550,9 +537,7 @@ void fn_3_15F44(void) {
 }
 #undef PF
 #undef PB
-/* fzgx:end fn_3_15F44 */
 
-/* fzgx:begin fn_3_1683C */
 void fn_3_1683C(Arg0 *arg0, s16 off, s16 size) {
     s16 x;
     s16 y;
@@ -587,9 +572,7 @@ void fn_3_1683C(Arg0 *arg0, s16 off, s16 size) {
     fn_1_AA538();
     fn_1_4E0F4();
 }
-/* fzgx:end fn_3_1683C */
 
-/* fzgx:begin fn_3_169B8 */
 #define SPEED (lbl_3_bss_A23EC.unk_11)
 /* WARNING: compiler-diff device, not original code (volatile view of the pad port) */
 #define PORT (*(volatile u8 *)&lbl_3_bss_A23EC.unk_12)
@@ -671,9 +654,7 @@ void fn_3_169B8(void)
 #undef PORT
 #undef BUTTON
 #undef CLAMP_POS
-/* fzgx:end fn_3_169B8 */
 
-/* fzgx:begin fn_3_16E14 */
 /* WARNING: compiler-diff device, not original code (opt_common_subs off for this function only) */
 #pragma opt_common_subs off
 void fn_3_16E14(s16 x, s16 y) {
@@ -723,9 +704,7 @@ for (k = 0; (u8)k < (u8)count; k++) {
 }
 }
 #pragma opt_common_subs reset
-/* fzgx:end fn_3_16E14 */
 
-/* fzgx:begin fn_3_16FD0 */
 void fn_3_16FD0(void *arg0) {
     BorderColor color = {0, 0, 0, 0};
     u32 i;
@@ -746,4 +725,3 @@ void fn_3_16FD0(void *arg0) {
         }
     }
 }
-/* fzgx:end fn_3_16FD0 */

@@ -3676,7 +3676,7 @@
   {
    "symbol": "fn_3_1552C",
    "module": "customize",
-   "unit": "rel/customize/editor/fn_3_1552C.c",
+   "unit": "rel/customize/editor.c",
    "addr": 87340,
    "size": 224,
    "status": "matched",
@@ -3693,7 +3693,7 @@
   {
    "symbol": "fn_3_1560C",
    "module": "customize",
-   "unit": "rel/customize/editor/fn_3_1552C.c",
+   "unit": "rel/customize/editor.c",
    "addr": 87564,
    "size": 20,
    "status": "matched",
@@ -3710,7 +3710,7 @@
   {
    "symbol": "fn_3_15620",
    "module": "customize",
-   "unit": "rel/customize/editor/fn_3_1552C.c",
+   "unit": "rel/customize/editor.c",
    "addr": 87584,
    "size": 28,
    "status": "matched",
@@ -3727,7 +3727,7 @@
   {
    "symbol": "fn_3_1563C",
    "module": "customize",
-   "unit": "rel/customize/editor/fn_3_1552C.c",
+   "unit": "rel/customize/editor.c",
    "addr": 87612,
    "size": 108,
    "status": "matched",
@@ -3744,7 +3744,7 @@
   {
    "symbol": "fn_3_156A8",
    "module": "customize",
-   "unit": "rel/customize/editor/fn_3_1552C.c",
+   "unit": "rel/customize/editor.c",
    "addr": 87720,
    "size": 40,
    "status": "matched",
@@ -3761,7 +3761,7 @@
   {
    "symbol": "fn_3_156D0",
    "module": "customize",
-   "unit": "rel/customize/editor/fn_3_1552C.c",
+   "unit": "rel/customize/editor.c",
    "addr": 87760,
    "size": 2164,
    "status": "matched",
@@ -3778,7 +3778,7 @@
   {
    "symbol": "fn_3_15F44",
    "module": "customize",
-   "unit": "rel/customize/editor/fn_3_1552C.c",
+   "unit": "rel/customize/editor.c",
    "addr": 89924,
    "size": 2296,
    "status": "matched",
@@ -3795,7 +3795,7 @@
   {
    "symbol": "fn_3_1683C",
    "module": "customize",
-   "unit": "rel/customize/editor/fn_3_1552C.c",
+   "unit": "rel/customize/editor.c",
    "addr": 92220,
    "size": 380,
    "status": "matched",
@@ -3812,7 +3812,7 @@
   {
    "symbol": "fn_3_169B8",
    "module": "customize",
-   "unit": "rel/customize/editor/fn_3_1552C.c",
+   "unit": "rel/customize/editor.c",
    "addr": 92600,
    "size": 1116,
    "status": "matched",
@@ -3829,7 +3829,7 @@
   {
    "symbol": "fn_3_16E14",
    "module": "customize",
-   "unit": "rel/customize/editor/fn_3_1552C.c",
+   "unit": "rel/customize/editor.c",
    "addr": 93716,
    "size": 444,
    "status": "matched",
@@ -3846,7 +3846,7 @@
   {
    "symbol": "fn_3_16FD0",
    "module": "customize",
-   "unit": "rel/customize/editor/fn_3_1552C.c",
+   "unit": "rel/customize/editor.c",
    "addr": 94160,
    "size": 200,
    "status": "matched",
@@ -3863,7 +3863,7 @@
   {
    "symbol": "fn_3_17098",
    "module": "customize",
-   "unit": "rel/customize/editor_b/fn_3_17098.c",
+   "unit": "rel/customize/editor_b.c",
    "addr": 94360,
    "size": 72,
    "status": "matched",
@@ -3880,7 +3880,7 @@
   {
    "symbol": "fn_3_170E0",
    "module": "customize",
-   "unit": "rel/customize/editor_b/fn_3_17098.c",
+   "unit": "rel/customize/editor_b.c",
    "addr": 94432,
    "size": 32,
    "status": "matched",
@@ -3897,7 +3897,7 @@
   {
    "symbol": "fn_3_17100",
    "module": "customize",
-   "unit": "rel/customize/editor_b/fn_3_17098.c",
+   "unit": "rel/customize/editor_b.c",
    "addr": 94464,
    "size": 1708,
    "status": "matched",
@@ -3914,7 +3914,7 @@
   {
    "symbol": "fn_3_177AC",
    "module": "customize",
-   "unit": "rel/customize/editor_b/fn_3_17098.c",
+   "unit": "rel/customize/editor_b.c",
    "addr": 96172,
    "size": 116,
    "status": "matched",
@@ -3931,7 +3931,7 @@
   {
    "symbol": "fn_3_17820",
    "module": "customize",
-   "unit": "rel/customize/editor_b/fn_3_17098.c",
+   "unit": "rel/customize/editor_b.c",
    "addr": 96288,
    "size": 16,
    "status": "matched",
@@ -3948,7 +3948,7 @@
   {
    "symbol": "fn_3_17830",
    "module": "customize",
-   "unit": "rel/customize/editor_b/fn_3_17098.c",
+   "unit": "rel/customize/editor_b.c",
    "addr": 96304,
    "size": 36,
    "status": "matched",
@@ -3965,7 +3965,7 @@
   {
    "symbol": "fn_3_17854",
    "module": "customize",
-   "unit": "rel/customize/editor_b/fn_3_17098.c",
+   "unit": "rel/customize/editor_b.c",
    "addr": 96340,
    "size": 3368,
    "status": "matched",

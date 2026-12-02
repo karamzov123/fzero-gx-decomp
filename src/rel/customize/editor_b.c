@@ -75,7 +75,6 @@ Color lbl_3_data_35C0[16] = {
 
 Obj_3_bss_A2410 lbl_3_bss_A2410;
 
-/* fzgx:begin fn_3_17098 */
 void fn_3_17098(void) {
     lbl_3_bss_A2410.unk_8 = 0x40000000;
     lbl_3_bss_A2410.unk_C = 0;
@@ -86,15 +85,11 @@ void fn_3_17098(void) {
     lbl_3_bss_A2410.unk_16 = 0xFF;
     lbl_3_bss_A2410.unk_20 = 0;
 }
-/* fzgx:end fn_3_17098 */
 
-/* fzgx:begin fn_3_170E0 */
 void fn_3_170E0(void) {
     fn_3_17100();
 }
-/* fzgx:end fn_3_170E0 */
 
-/* fzgx:begin fn_3_17100 */
 void fn_3_17100(void) {
     s32 v0;
     f32 v1;
@@ -249,9 +244,7 @@ void fn_3_17100(void) {
     }
     }
 }
-/* fzgx:end fn_3_17100 */
 
-/* fzgx:begin fn_3_177AC */
 void fn_3_177AC(Color color) {
     lbl_3_bss_A2410.cur = color;
     if (PPC_RLWNM(lbl_3_bss_A2410.unk_8, 3, 31, 31)) {
@@ -265,22 +258,16 @@ void fn_3_177AC(Color color) {
         lbl_3_bss_A2410.unk_14 = color.b;
     }
 }
-/* fzgx:end fn_3_177AC */
 
-/* fzgx:begin fn_3_17820 */
 Color fn_3_17820(void) {
     return lbl_3_bss_A2410.cur;
 }
-/* fzgx:end fn_3_17820 */
 
-/* fzgx:begin fn_3_17830 */
 void fn_3_17830(void) {
     lbl_3_bss_A2410.unk_1C = 0.0f;
     lbl_3_bss_A2410.unk_8 |= 0x20000000u;
 }
-/* fzgx:end fn_3_17830 */
 
-/* fzgx:begin fn_3_17854 */
 #define PALETTE lbl_3_data_35C0
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 #define EDITOR lbl_3_bss_A2410
@@ -481,4 +468,3 @@ void fn_3_17854(void) {
     pkt.flags = 5;
     fn_1_4F734(&pkt);
 }
-/* fzgx:end fn_3_17854 */

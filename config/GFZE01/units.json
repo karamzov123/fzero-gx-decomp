@@ -2559,7 +2559,7 @@
   },
   {
     "module": "customize",
-    "source": "rel/customize/editor/fn_3_1552C.c",
+    "source": "rel/customize/editor.c",
     "symbols": [
       "fn_3_1552C",
       "fn_3_1560C",
@@ -2581,12 +2581,11 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ],
-    "tu": "rel/customize/editor.c"
+    ]
   },
   {
     "module": "customize",
-    "source": "rel/customize/editor_b/fn_3_17098.c",
+    "source": "rel/customize/editor_b.c",
     "symbols": [
       "fn_3_17098",
       "fn_3_170E0",
@@ -2604,8 +2603,7 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ],
-    "tu": "rel/customize/editor_b.c"
+    ]
   },
   {
     "module": "customize",
