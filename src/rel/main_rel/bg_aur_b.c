@@ -1,68 +1,10 @@
 #include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/bg_aur_b.h"
 
 extern int fn_8003BE1C(void *arg0, void *arg1);
 extern int fn_8003C1A4(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4);
 extern void fn_8003CE74(void *arg0, void *arg1, int arg2);
 extern void fn_8003CBB0(void *arg0, void *arg1, void *arg2, void *arg3);
 extern void fn_8003C6D0(void *arg0, void *arg1, void *arg2, void *arg3);
-extern u16 lbl_1_bss_8ED8C;
-extern u16 lbl_1_bss_8ED8E;
-extern void fn_1_151C9C(void);
-extern void fn_80074A7C(void (*callback)(void));
-extern void fn_1_153AF8(u32 *entries);
-extern void fn_1_153D48(void *background);
-extern void fn_1_9A508(void);
-extern int fn_1_58C4(void);
-extern void fn_1_5948(int);
-extern void fn_1_627C(int);
-extern void fn_1_9D260(void);
-extern void fn_1_9AD54(void);
-extern void fn_1_153D74(void *);
-extern void fn_1_153B24(void *);
-extern void fn_1_153C60(Obj_1_data_2A7E0_At3C *value);
-extern void fn_1_1540B0(Obj_1_data_2A7E0_At3C *value);
-extern void fn_1_9AD88(void);
-extern void fn_80008BEC(void *arg0, u32 arg1, u32 arg2);
-
-extern void fn_1_153AF8(u32 *entries);
-extern void fn_1_153D48(void *background);
-extern void fn_1_9A508(void);
-extern u8 lbl_1_rodata_D048[1200];
-extern int fn_1_8D690(s16 value);
-extern int fn_1_8D72C(s16 value);
-
-/* fzgx:begin fn_1_151AF0 */
-int fn_1_151AF0(void *arg0, int mode, void *arg2, void *arg3, void *arg4, void *arg5) {
-    u8 local_8[4];
-    u8 local_c[8];
-    u8 local_14[12];
-
-    if (fn_8003BE1C(arg0, local_c) == 0) {
-        return 0;
-    }
-    if (fn_8003C1A4(local_14, local_8, arg5, arg0, local_c) == 0) {
-        return 0;
-    }
-    switch (mode) {
-    case 0:
-        fn_8003CE74(local_14, arg2, 0xff);
-        break;
-    case 1:
-        fn_8003CBB0(local_14, arg2, arg3, arg4);
-        break;
-    case 2:
-        fn_8003C6D0(local_14, arg2, arg3, arg4);
-        break;
-    }
-    return 1;
-}
-/* fzgx:end fn_1_151AF0 */
-
-/* fzgx:begin fn_1_151BDC noprologue */
-#include "types.h"
-
 typedef struct GXColor {
     u8 r;
     u8 g;
@@ -126,6 +68,31 @@ extern s32 fn_1_F7EDC(s16 id);
 
 void fn_1_151C9C(MenuModel *model);
 
+int fn_1_151AF0(void *arg0, int mode, void *arg2, void *arg3, void *arg4, void *arg5) {
+    u8 local_8[4];
+    u8 local_c[8];
+    u8 local_14[12];
+
+    if (fn_8003BE1C(arg0, local_c) == 0) {
+        return 0;
+    }
+    if (fn_8003C1A4(local_14, local_8, arg5, arg0, local_c) == 0) {
+        return 0;
+    }
+    switch (mode) {
+    case 0:
+        fn_8003CE74(local_14, arg2, 0xff);
+        break;
+    case 1:
+        fn_8003CBB0(local_14, arg2, arg3, arg4);
+        break;
+    case 2:
+        fn_8003C6D0(local_14, arg2, arg3, arg4);
+        break;
+    }
+    return 1;
+}
+
 MenuColorData *lbl_1_bss_8ED88;
 s16 lbl_1_bss_8ED8C;
 s16 lbl_1_bss_8ED8E;
@@ -133,9 +100,7 @@ s16 lbl_1_bss_8ED8E;
 void fn_1_151BDC(MenuColorData *data) {
     lbl_1_bss_8ED88 = data;
 }
-/* fzgx:end fn_1_151BDC */
 
-/* fzgx:begin fn_1_151BE8 noprologue */
 u32 fn_1_151BE8(s16 row, s16 col) {
     u32 colors[75][4] = {
         { 0xFA323201, 0x008C2801, 0x328CFA01, 0xFADC6401 },
@@ -217,23 +182,17 @@ u32 fn_1_151BE8(s16 row, s16 col) {
 
     return colors[row][col];
 }
-/* fzgx:end fn_1_151BE8 */
 
-/* fzgx:begin fn_1_151C3C noprologue */
 void fn_1_151C3C(s16 index, s16 row) {
     lbl_1_bss_8ED8C = index;
     lbl_1_bss_8ED8E = row;
     fn_80074A7C(fn_1_151C9C);
 }
-/* fzgx:end fn_1_151C3C */
 
-/* fzgx:begin fn_1_151C78 noprologue */
 void fn_1_151C78(void) {
     fn_80074A7C(NULL);
 }
-/* fzgx:end fn_1_151C78 */
 
-/* fzgx:begin fn_1_151C9C noprologue */
 static inline void color_scale(GXColor *c, f32 k) {
     c->r = c->r * k;
     c->g = c->g * k;
@@ -268,9 +227,7 @@ void fn_1_151C9C(MenuModel *model) {
         }
     }
 }
-/* fzgx:end fn_1_151C9C */
 
-/* fzgx:begin fn_1_151E20 noprologue */
 u32 fn_1_151E20(u32 value, s16 index) {
     u32 result = (u32)-1;
 
@@ -290,9 +247,7 @@ u32 fn_1_151E20(u32 value, s16 index) {
     }
     return result;
 }
-/* fzgx:end fn_1_151E20 */
 
-/* fzgx:begin fn_1_151E74 noprologue */
 void fn_1_151E74(u32 *value, s16 index, int byte) {
     switch (index) {
     case 0:
@@ -309,9 +264,7 @@ void fn_1_151E74(u32 *value, s16 index, int byte) {
         break;
     }
 }
-/* fzgx:end fn_1_151E74 */
 
-/* fzgx:begin fn_1_151EF8 noprologue */
 void fn_1_151EF8(s16 *ids, s16 id_count, GridCell *table, s16 rows, s16 cols) {
     s16 i;
     s16 j;
@@ -352,9 +305,7 @@ void fn_1_151EF8(s16 *ids, s16 id_count, GridCell *table, s16 rows, s16 cols) {
         }
     }
 }
-/* fzgx:end fn_1_151EF8 */
 
-/* fzgx:begin fn_1_152208 noprologue */
 void fn_1_152208(s16 *ids, s16 id_count, GridCell *table, s16 rows, s16 cols) {
     s16 i;
     s16 k;
@@ -396,9 +347,7 @@ void fn_1_152208(s16 *ids, s16 id_count, GridCell *table, s16 rows, s16 cols) {
         }
     }
 }
-/* fzgx:end fn_1_152208 */
 
-/* fzgx:begin fn_1_152510 noprologue */
 void fn_1_152510(s16 *ids, s16 id_count, GridCell *table, s16 rows, s16 cols) {
     s16 i;
     s16 k;
@@ -444,9 +393,7 @@ void fn_1_152510(s16 *ids, s16 id_count, GridCell *table, s16 rows, s16 cols) {
         }
     }
 }
-/* fzgx:end fn_1_152510 */
 
-/* fzgx:begin fn_1_152840 noprologue */
 int fn_1_152840(s16 id, GridCell *table, s16 rows, s16 cols) {
     s16 count;
     s16 i;
@@ -465,9 +412,7 @@ int fn_1_152840(s16 id, GridCell *table, s16 rows, s16 cols) {
     }
     return 0;
 }
-/* fzgx:end fn_1_152840 */
 
-/* fzgx:begin fn_1_1528D0 noprologue */
 s32 fn_1_1528D0(s16 grp, s16 ent, GridCell *table, s16 rows, s16 cols) {
     if (lbl_1_bss_8B3A0.flags & 0x20000) {
         if (table[grp * cols + ent].flags & (CELL_HIDDEN | CELL_LOCKED)) {
@@ -483,9 +428,7 @@ s32 fn_1_1528D0(s16 grp, s16 ent, GridCell *table, s16 rows, s16 cols) {
     }
     return table[grp * cols + ent].id;
 }
-/* fzgx:end fn_1_1528D0 */
 
-/* fzgx:begin fn_1_152970 noprologue */
 s32 fn_1_152970(s16 *grp, s16 *ent, s16 id, u32 mask, GridCell *table, s16 rows, s16 cols) {
     s16 count;
     s16 i;
@@ -506,9 +449,7 @@ s32 fn_1_152970(s16 *grp, s16 *ent, s16 id, u32 mask, GridCell *table, s16 rows,
     }
     return 0;
 }
-/* fzgx:end fn_1_152970 */
 
-/* fzgx:begin fn_1_152A28 noprologue */
 s32 fn_1_152A28(s16 id, s16 y, s16 x, GridCell *table, s16 rows, s16 cols) {
     s16 ent;
     s16 grp;
@@ -534,9 +475,7 @@ s32 fn_1_152A28(s16 id, s16 y, s16 x, GridCell *table, s16 rows, s16 cols) {
     }
     return res;
 }
-/* fzgx:end fn_1_152A28 */
 
-/* fzgx:begin fn_1_152CB4 noprologue */
 s32 fn_1_152CB4(s32 id, s16 y, s16 x, GridCell *table, s16 rows, s16 cols) {
     s16 ent;
     s16 grp;
@@ -587,9 +526,7 @@ s32 fn_1_152CB4(s32 id, s16 y, s16 x, GridCell *table, s16 rows, s16 cols) {
     }
     return id;
 }
-/* fzgx:end fn_1_152CB4 */
 
-/* fzgx:begin fn_1_152FAC noprologue */
 static inline s16 grid_scan_grp(s16 grp, s16 ent, s16 step, GridCell *table, s16 rows, s16 cols, s16 *found) {
     s16 cnt = 0;
 
@@ -707,4 +644,3 @@ s32 fn_1_152FAC(s16 idx, s32 id, s16 y, s16 x, GridCell *table, s16 rows, s16 co
     lbl_1_bss_8B3A0.cur[idx].grp = grp;
     return id;
 }
-/* fzgx:end fn_1_152FAC */

@@ -1189,8 +1189,10 @@ rel/main_rel/bg_win/fn_1_15EFEC.c:
 rel/main_rel/sel_static_disp/fn_1_136174.c:
 	.text       start:0x00136174 end:0x001363F0 align:4
 
-rel/main_rel/bg_aur_b/fn_1_151AF0.c:
-	.text       start:0x00151AF0 end:0x00151BDC align:4
+rel/main_rel/bg_aur_b.c:
+	.text       start:0x00151AF0 end:0x00153988 align:4
+	.rodata     start:0x0000D048 end:0x0000D508 align:8
+	.bss        start:0x0008ED88 end:0x0008ED90 align:8
 
 rel/main_rel/sound/fn_1_A1588.c:
 	.text       start:0x000A1588 end:0x000A2210 align:4
@@ -1731,11 +1733,6 @@ rel/main_rel/data/lbl_1_bss_8E518.c:
 
 rel/main_rel/data/lbl_1_bss_8E550.c:
 	.bss        start:0x0008E550 end:0x0008E560 align:16
-
-rel/main_rel/bg_aur_b/fn_1_151BDC.c:
-	.text       start:0x00151BDC end:0x00153988 align:4
-	.rodata     start:0x0000D048 end:0x0000D508 align:8
-	.bss        start:0x0008ED88 end:0x0008ED90 align:8
 
 rel/main_rel/sel_static_disp/fn_1_14083C.c:
 	.text       start:0x0014083C end:0x00140EE8 align:4

@@ -1952,3 +1952,33 @@ Uncertain:
 - Whether `0x7638` is a stripped function's literal or an unread aggregate inside `fn_1_FCFA4` is undecided.
 - The `cas_set_white`/`cas_depth`/`cas_up_vector` helper names and the `Cas*` field names are descriptive.
 - `region_config.py` should eventually carry object alignment, so the `align:16` hand edit survives a regeneration. A trial regeneration also rewrote 109 unrelated `matching_for` lists, so it was not used here.
+
+### `bg_aur_b.c` builds whole in all regions
+
+`bg_aur_b.c` (`fn_1_151AF0`..`fn_1_152FAC`, 17 functions) is now one direct GC/1.3.2 unit. It owns `.text 0x151AF0..0x153988`, `.rodata 0xD048..0xD508` and `.bss 0x8ED88..0x8ED90`. USA, Japan and PAL all link the compiled object. Before, it was 2 block units:
+- `fn_1_151AF0` alone, matching USA only, so Japan and PAL kept the retail object for it;
+- 16 `noprologue` blocks.
+
+Evidence for the ranges:
+- The retail REL relocations into `.rodata 0xD048..0xD508` and `.bss 0x8ED88..0x8ED90` come only from these functions.
+- `fn_1_151BE8` copies the 75x4 colour table; `fn_1_151C9C` uses the 1.0f and the u8->float constant.
+- `0x8ED90`/`0x8ED94` belong to `rep_memcard`.
+- `fzgx headers` had typed `lbl_1_bss_8ED88` as `u32` in `include/rel/main_rel/bg_aur_b.h`, which only this file included. The header is removed; the TU defines the real `MenuColorData *`.
+
+The blocks' own declarations become the file's, and the old prologue's conflicting copies are dropped:
+- `fn_1_151C9C(void)` against `(MenuModel *)`;
+- `u16` against `s16` for `lbl_1_bss_8ED8C`/`8ED8E`;
+- `int` against `s32` callee returns.
+
+All 17 functions matched on the first whole-file compile. There were no pool maps, primers or devices to retire. This change retires 1 unit and 16 `noprologue` blocks.
+
+Verification:
+- Per function, all 17 functions match in USA, Japan and PAL.
+- All 82 `.text` relocation targets equal retail in each region.
+- `.rodata` is byte-exact in each region.
+- All three builds and `dtk shasum -c` pass 16/16.
+- `fzgx lint` reports zero findings.
+
+Uncertain:
+- `fn_1_151AF0` has no reference anywhere: no caller in any module and no data relocation. It is the only caller of `fn_8003BE1C`/`C1A4`/`C6D0`/`CBB0`/`CE74`, so nothing decides whether it ends `bg_aur.c` or starts `bg_aur_b.c`. It stays where the TU map puts it.
+- The file name `bg_aur_b.c` is a placeholder. The library is used by `customize`, `sel` and `pilotpoint`, which call 12 of its functions.
