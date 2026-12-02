@@ -1623,3 +1623,65 @@ Uncertain:
 - fn_1_151AF0 has no data references and is called from bg_common's fn_1_106CAC. It could be the last function of `bg_aur.c` instead of the first of `bg_aur_b.c`.
 - The stripped code's body is unknown.
 - The field names are descriptive (`type45`, `range6_min`, ...), not original.
+
+### `effect_car.c` builds whole and owns its literal pool
+
+`effect_car.c` (`fn_1_680F8`..`fn_1_723E0`, 37 functions) is now one direct GC/1.3.2 unit with the module's default flags (`fp_contract` on, `-inline auto`). It owns `.text 0x680F8..0x72648`, `.rodata 0x2D70..0x3180`, `.data 0x1D8A8..0x1D960` and `.bss 0x6C878..0x6C8D8`. Before this change it was 18 block units. Every one carried a pool map, and the file held 70 `.fzgxpool` primer functions and 76 `fzgx_pool_table` objects. Its literals came from the data unit `lbl_1_rodata_2D70` (0x2D70..0x33A8).
+
+Evidence for the ranges:
+- `.text` is the existing 37-function mapping and is unchanged.
+- `.rodata`: every slot from 0x2D70 to 0x317C is read only by these functions or is unread. Reader lists come from following each function's pool base register.
+- The whole-TU compile reproduces those 0x40C bytes in retail order with native float literals.
+- 0x317C..0x3180 is zero alignment for the next unit, which `data_split.py` now starts at `lbl_1_rodata_3180` (align 8).
+- `.data` ends at 0x1D960, where the matched `screen_effect` unit (`fn_1_727BC`) begins. `tus.json` had both files meeting at 0x1DAC0; both are corrected.
+
+Retired:
+- 18 pool maps (434 -> 416). Units fell 1,604 -> 1,587.
+- Every primer, pool table and `fzgx_` name in the file. This includes the `fzgx_obj_lbl_1_bss_38458` copy: the unit now references the real `lbl_1_bss_38458`, which belongs to another TU.
+- The `lbl_1_rodata_2D70` import records `lbl_1_rodata_2D70` and `lbl_1_rodata_314C`.
+- 37 ledger unit paths, which now point at `effect_car.c`.
+
+Source changes that matched the remaining bodies:
+- Native literals replace pool reads. The lifter's byte-offset `F(0xNN)`/`D(0xNN)` macros are expanded into literals.
+- A repeated value in the retail pool means an aggregate initializer, because MWCC deduplicates scalars within a TU but not aggregate initializers:
+  - `fn_1_6C87C`, `fn_1_7099C` and `fn_1_6DD68` use block-local `{0.0f, 0.1f, …}` vectors.
+  - `fn_1_6ED40` uses a local `static const` initializer.
+  - `fn_1_6F404` uses `{0.0f, 0.4f, 1.0f}`.
+  - `fn_1_72318` uses an `EffectWorkVec` with `{0.0f, 5.0f, 0.0f}`. A `Vec3` struct copy grew the frame by 12 bytes.
+- `fn_1_6DD68` and `fn_1_6F404` use a ternary clamp that repeats its argument. It creates the bounds before the argument's constants; an inline clamp or an if-chain creates the argument first.
+- `fn_1_7099C` keeps 0.4f in an `f32` local. Mixed with a double, a literal is folded to `(f64)0.4f` in the pool, but retail loads an `f32` and widens it.
+
+Unchanged: the per-block pragma devices of `fn_1_6E62C` (5 functions) and `fn_1_71768` (2 functions) still cover their whole former unit. A `reset` now ends each one before the next unit's first function (`fn_1_6F90C`, `fn_1_71D0C`), as the per-block build implied. Each of the 14 pragma devices was removed individually at TU scope, and each removal still breaks its function (4 to 287 differing rows).
+
+Literal-order laws measured with GC/1.3.2 probes:
+- `+` and `*` create the right operand's constants first.
+- `-` creates them left to right.
+- Separate statements create them in source order.
+- A fused `a*b+c` still creates the addend first.
+- A `(f32)` cast on a product blocks fusion.
+- Named file-scope `static const` objects are emitted where they are defined. Local initializers are emitted at their first use.
+
+Added 10 marked devices, all listed in `strip_allow.txt`:
+- `effect_car_stripped_0` to `effect_car_stripped_7` hold the unread literals of eight `.rodata` runs in retail order. Each sits at the source position that the retail pool order implies.
+- `effect_car_order_6AF70` and `effect_car_order_6B8A4` create the first new literals of those two functions in retail order. In both functions retail creates the add constant first but numbers or homes the multiply constant first, without fusion. No spelling reproduced both:
+  - single expressions;
+  - split statements;
+  - all operand orders and cast barriers (96 variants of the `fn_1_6AF70` timer expression);
+  - inline helpers;
+  - constant-holding locals;
+  - per-function or TU-wide `fp_contract off`.
+- The file's device count goes from 19 to 29.
+
+Regions: the unit stays USA-only, as its 18 predecessors were. `region_config.py --units rel/main_rel/effect_car.c` refuses it for Japan (`.text: symbols move apart`), so Japan and PAL keep their retail objects.
+
+Verification:
+- The whole-TU object matched retail per function and in `.rodata`.
+- All three builds and explicit `dtk shasum -c` passed 16/16. The link uses `build/GFZE01/src/rel/main_rel/effect_car.o`, and the REL hash covers every relocation.
+- The strip check lists exactly the 10 devices.
+- `fzgx lint` reported zero findings.
+
+Uncertain:
+- The bodies of the eight stripped functions are unknown.
+- The source shape that gives the coupled order in `fn_1_6AF70`/`fn_1_6B8A4` is unknown; possibly a macro or a different expression tree.
+- Why Japan's `.text` diverges was not traced.
+- Field and helper names are descriptive.
