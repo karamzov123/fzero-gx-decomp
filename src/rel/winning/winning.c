@@ -2125,18 +2125,15 @@ void fn_15_3B00(void) {
 /* fzgx:end fn_15_3B00 */
 
 /* fzgx:begin fn_15_3B24 */
-/* WARNING: compiler-diff device, not original code (carried from main: the .fzgxpool literal primer
-   of these two .rodata words, fzgx_pool_prime11 in main). Retail has 9.0f at .rodata 0xFC and 1.04f
-   at 0x100 here, before the literals of fn_15_3B24. No retail code reads 9.0f, and fn_15_4578 reads
-   1.04f again (a deduplicated literal). No function with a retail inlined copy makes these two words.
-   The unit has a one-entry pool map (units.json) only so that the build drops the .fzgxpool section. */
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fzgx_pool_prime_suffix(void) {
-    volatile f32 s;  /* fzgx-allow: S2 pool primer sink */
-    s = 9.0f;
-    s = 1.04f;
+/* WARNING: compiler-diff device, not original code (replaces the earlier .fzgxpool primer
+   fzgx_pool_prime_suffix). Retail has 9.0f at .rodata 0xFC and 1.04f at 0x100 here, before the
+   literals of fn_15_3B24. No retail code reads 9.0f, and fn_15_4578 reads 1.04f again (a
+   deduplicated literal). No function with a retail inlined copy makes these two words.
+   Dead-stripped by the link (config/GFZE01/winning/strip_allow.txt). */
+static void winning_stripped_suffix(f32 *f) {
+    f[0] = 9.0f;
+    f[1] = 1.04f;
 }
-#pragma section code_type ".text"
 
 /* WARNING: compiler-diff device, not original code (carried from main: opt_propagation off) */
 #pragma opt_propagation off

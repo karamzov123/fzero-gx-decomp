@@ -3046,17 +3046,13 @@ void _epilog(void) {
     }
 }
 const f32 lbl_10_rodata_4[8] = {0.0f, 320.0f, 240.0f, 1e-5f, 1e-4f, 0.5f, 480.0f, 2.0f};
-/* WARNING: compiler-diff device, not original code.
-   Retail .rodata 0x28 holds the u32->f64 conversion constant ahead of every function that uses
-   it (fn_10_6518 reads it at 0x28). The code that created it there is not in the retail .text.
-   This primer in the .fzgxpool section creates the constant at its retail offset; the unit's
-   pool step (poolfix.py) drops the section. */
-#pragma section code_type ".fzgxpool"
-static void fzgx_rodata_28(u32 i) {
-    volatile f64 d;  /* fzgx-allow: S2 part of the WARNING primer above */
-    d = i;
+/* WARNING: compiler-diff device, not original code (replaces the earlier .fzgxpool primer
+   fzgx_rodata_28). Retail .rodata 0x28 holds the u32->f64 conversion constant ahead of every
+   function that uses it (fn_10_6518 reads it at 0x28). The code that created it there is not in
+   the retail .text. Dead-stripped by the link (config/GFZE01/sel/strip_allow.txt). */
+static void sel_stripped_rodata_28(f64 *d, u32 i) {
+    *d = i;
 }
-#pragma section code_type ".text"
 /* fzgx:end _epilog */
 
 /* fzgx:begin fn_10_D2C */

@@ -13,13 +13,13 @@ rel/sel/sel_b/fn_10_D044.c:
 	.data       start:0x00000D00 end:0x000068E0 align:8
 	.bss        start:0x00055680 end:0x00055CD8 align:32
 
-rel/sel/name_entry/fn_10_2325C.c:
+rel/sel/name_entry.c:
 	.text       start:0x0002325C end:0x00025E1C align:4
 	.rodata     start:0x00001548 end:0x00001D70 align:8
 	.data       start:0x000068E0 end:0x00006A48 align:8
 	.bss        start:0x00055CD8 end:0x00055CE0 align:8
 
-rel/sel/sel/fn_10_0.c:
+rel/sel/sel.c:
 	.text       start:0x00000000 end:0x0000D044 align:4
 	.rodata     start:0x00000000 end:0x00000154 align:8
 	.data       start:0x00000000 end:0x00000CFC align:8

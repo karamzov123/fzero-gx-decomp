@@ -1847,3 +1847,27 @@ Verification:
 
 Uncertain:
 - `record_stripped_dialog_box` remains open until the stripped dialog helper preceding `fn_10_261E4` is recovered.
+
+### `winning/winning.c`, `sel/sel.c`, and `sel/name_entry.c` build directly without `mwcc_pool` or `.fzgxpool`
+
+Three already-consolidated single-unit RELs (`winning/winning.c` = entire `winning` REL, `sel/sel.c`, and `sel/name_entry.c`) now compile directly as native `GC/1.3.2` translation units:
+
+| File | `.text` | Functions | `.rodata` | `.data` | `.bss` |
+| --- | --- | ---: | --- | --- | --- |
+| `rel/winning/winning.c` | `0x0..0x588C` | 48 | `0x0..0x1EC` | `0x0..0x1F7D` | `0x0..0x480` |
+| `rel/sel/sel.c` | `0x0..0xD044` | 116 | `0x0..0x154` | `0x0..0xCFC` | `0x0..0x55680` |
+| `rel/sel/name_entry.c` | `0x2325C..0x25E1C` | 8 | `0x1548..0x1D70` | `0x68E0..0x6A48` | `0x55CD8..0x55CE0` |
+
+Closures:
+- Retires 2 `mwcc_pool` maps (`413 -> 411`), 2 `.fzgxpool` primers (`fzgx_pool_prime_suffix` in `winning.c`, `fzgx_rodata_28` in `sel.c`), and 3 generated fragment paths (`rel/winning/winning/_prolog.c`, `rel/sel/sel/fn_10_0.c`, `rel/sel/name_entry/fn_10_2325C.c`).
+- Replaces the two `.fzgxpool` primers with plain marked stripped-code stubs (`winning_stripped_suffix` in new `config/GFZE01/winning/strip_allow.txt`, `sel_stripped_rodata_28` in `config/GFZE01/sel/strip_allow.txt`).
+- `winning` REL is now 100% direct-TU with 0 `mwcc_pool` maps, 0 `.fzgxpool` sections, and 0 data-import units; `sel` now has 3 of 4 TUs direct (`sel.c`, `name_entry.c`, `record.c`) with only `sel_b.c` remaining on `mwcc_pool` / `GC/2.5`.
+
+Verification:
+- All 172 functions and all `.rodata`/`.data`/`.bss` sections verified 100.0% exact in `report.json` and `STRIP CHECK`.
+- All three regional builds (`GFZE01`, `GFZJ01`, `GFZP01`) and explicit `dtk shasum -q -c` passed 16/16.
+- `fzgx lint` reported zero findings.
+
+Uncertain:
+- `winning_stripped_suffix` (`9.0f`/`1.04f` at `.rodata 0xFC..0x100`) and `sel_stripped_rodata_28` (`u32->f64` constant at `.rodata 0x28`) remain open marked devices until the stripped code that originally emitted them is recovered.
+- `sel_b.c` (`GC/2.5`, 11 `.fzgxpool` primers, `lbl_10_bss_51750__fzgx_offset_2`) remains open.
