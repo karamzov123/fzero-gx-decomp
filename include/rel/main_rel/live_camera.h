@@ -176,12 +176,6 @@ extern Obj_1_bss_17D0 lbl_1_bss_17D0;
 // lbl_1_bss_17B0: .bss size 0x4, 2 refs from live_camera.c
 extern u32 lbl_1_bss_17B0;
 
-// lbl_1_data_5180: .data size 0x4, 1 refs from live_camera.c (own data block)
-extern u32 lbl_1_data_5180;
-
-// lbl_1_data_5184: .data size 0x4, 1 refs from live_camera.c (own data block)
-extern u32 lbl_1_data_5184;
-
 // lbl_1_data_4420: .data size 0xE, 1 refs from live_camera.c (own data block)
 extern u8 lbl_1_data_4420[0xE];
 

@@ -2,7 +2,10 @@
 #include "ppc_intrinsics.h"
 extern int sprintf(char *, const char *, ...);
 #include "rel/main_rel/globals.h"
-#include "rel/main_rel/som.h"
+
+u32 lbl_1_data_5180 = 0x10000;
+volatile u32 lbl_1_data_5184 = 0x8000;  /* fzgx-allow: S2 volatile keeps the verified access order */
+char lbl_1_data_5188[] = "som.c";
 
 extern u32 lbl_1_bss_3BBC;
 extern void fn_1_465D0(char *, int);
@@ -10,7 +13,6 @@ extern void fn_1_465D0(char *, int);
 extern int fn_1_458A0(void *, void *, u32, u32);
 extern void OSPanic(const void *, int, const void *, ...);
 
-/* fzgx:begin fn_1_1304C */
 typedef void (*SomCallback)(u32);
 
 typedef struct SomSource {
@@ -26,7 +28,6 @@ extern void fn_1_46B4(void *heap, void *ptr, void *file, u32 line);
 extern u8 fn_1_1361C(void *file, void *buffers);
 extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern void *volatile lbl_801A6410[1];  /* fzgx-allow: S2 volatile keeps the verified access order */
-extern volatile u32 lbl_1_data_5184;  /* fzgx-allow: S2 volatile keeps the verified access order */
 extern u8 lbl_1_bss_1800[];
 
 /* LZSS decoder: 4 KB ring buffer, 12-bit offsets, 4-bit lengths (threshold 2). */
@@ -134,12 +135,8 @@ u32 *fn_1_1304C(SomSource *source, void *image) {
     }
     return &size;
 }
-/* fzgx:end fn_1_1304C */
 
-/* fzgx:begin fn_1_1350C */
-#define lbl_1_data_5184 _lc_lbl_1_data_5184
 #include "rel/main_rel/live_camera.h"
-#undef lbl_1_data_5184
 
 extern u32 fn_80008E30(u32);
 extern u8 lbl_1_bss_17B4[12];
@@ -194,9 +191,7 @@ u8 fn_1_1350C(void *arg0, u8 *arg1) {
     }
     return result;
 }
-/* fzgx:end fn_1_1350C */
 
-/* fzgx:begin fn_1_1361C */
 extern void fn_1_45964(void *a, void *buf, int n, u32 off, void *cb);
 extern void fn_1_1383C(void);
 extern void DCInvalidateRange(void *addr, u32 len);
@@ -204,8 +199,6 @@ extern void fn_8000659C(void);
 extern void fn_1_3308(void);
 extern void fn_1_D3214(void);
 extern void VIWaitForRetrace(void);
-
-extern volatile u32 lbl_1_data_5184;  // volatile: retail reloads it on every access
 
 typedef struct {
     u8 _0[0x2328];
@@ -266,10 +259,7 @@ u8 fn_1_1361C(void *a, void *b_ptr) {
         return ret;
     }
 }
-/* fzgx:end fn_1_1361C */
 
-/* fzgx:begin fn_1_1383C */
 void fn_1_1383C(void) {
     lbl_1_bss_3BBC = 1;
 }
-/* fzgx:end fn_1_1383C */

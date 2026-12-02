@@ -668,15 +668,3 @@ __declspec(section ".data") LiveCameraPreset lbl_1_data_4AA0[55] __attribute__((
 }
 };
 #pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_1_data_5180 __attribute__((aligned(8))) = 0x00010000U;
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_1_data_5184 __attribute__((aligned(4))) = 0x00008000U;
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_5188[6] __attribute__((aligned(8))) = "som.c";
-#pragma explicit_zero_data reset

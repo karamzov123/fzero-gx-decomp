@@ -21673,10 +21673,7 @@
       "lbl_1_data_4568",
       "lbl_1_data_4754",
       "lbl_1_data_47B4",
-      "lbl_1_data_4AA0",
-      "lbl_1_data_5180",
-      "lbl_1_data_5184",
-      "lbl_1_data_5188"
+      "lbl_1_data_4AA0"
     ],
     "status": "matching",
     "matching_for": [
@@ -32980,7 +32977,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/som/fn_1_1304C.c",
+    "source": "rel/main_rel/som.c",
     "symbols": [
       "fn_1_1304C",
       "fn_1_1350C",
@@ -32992,9 +32989,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/som.c",
-    "collapsed": true
+    "extra_cflags": []
   },
   {
     "module": "main_rel",

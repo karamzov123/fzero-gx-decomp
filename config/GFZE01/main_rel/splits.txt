@@ -1281,8 +1281,9 @@ rel/main_rel/bg_common/fn_1_106D30.c:
 
 
 
-rel/main_rel/som/fn_1_1304C.c:
+rel/main_rel/som.c:
 	.text       start:0x0001304C end:0x0001384C align:4
+	.data       start:0x00005180 end:0x00005190 align:8
 
 rel/main_rel/stcoli/fn_1_1384C.c:
 	.text       start:0x0001384C end:0x00014F04 align:4
@@ -2386,7 +2387,7 @@ rel/main_rel/data/lbl_1_data_4430.c:
 	.data       start:0x00004430 end:0x00004440 align:8
 
 rel/main_rel/data/lbl_1_data_4440.c:
-	.data       start:0x00004440 end:0x00005190 align:8
+	.data       start:0x00004440 end:0x00005180 align:8
 
 rel/main_rel/data/lbl_1_data_67B8.c:
 	.data       start:0x000067B8 end:0x000067D0 align:8
