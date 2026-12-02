@@ -1,79 +1,74 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
-extern void fn_1_F5D94(void *);
 #include "rel/main_rel/globals.h"
-#include "rel/main_rel/spline.h"
+#include "rel/main_rel/burner.h"
+#include "rel/main_rel/camera.h"
+#include "game/vec3.h"
+#include "rel/main_rel/car_test.h"
+#include "dolphin/gx.h"
 
-extern void mathutil_quat_mult(f32 *, f32 *, f32 *);
-extern void fn_1_F56F8(f32 *out, f32 *in);
-extern const f32 lbl_1_rodata_6D78;
-extern void fn_1_F57A8(f32 *out, f32 *in);
-extern const f32 lbl_1_rodata_6D70;
-extern f64 fn_80088538(f32);
-extern f64 fn_800883E8(f32);
-extern f32 lbl_8006D0B4(f32);
-extern f64 fn_80087E80(f32);
-extern void fn_8006E8DC(void *);
 extern void fn_1_9A508(Obj_1_data_2A7E0 *arg0);
-extern void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0);
-extern void fn_1_9AD88(void);
-struct fn_1_F65A0_Arg0;
-extern void fn_1_F65A0(struct fn_1_F65A0_Arg0 *effect);
-extern void fn_1_F7578(void);
-extern void fn_8001D32C(u32 *);
-extern void fn_80008BEC(void *dst, s32 value, u32 size);
-extern void fn_1_F75D8(void *, int, int, int);
-extern void fn_1_F8918(u8 *, u8 *);
-extern s32 memcmp(u8 *, Obj_1_bss_7F0C0 *, u32);
-extern void fn_1_F85A0(Obj_1_bss_7F0C0 *, u8 *);
-extern u16 lbl_1_data_414[36];
-extern int fn_1_8D5F0(s16 value);
-extern void fn_1_F7CAC(s16);
-extern s32 fn_1_F7BE4(s16);
-extern void fn_1_F7F48(s16 value);
-extern int fn_1_14D6D8(s16 value);
-extern void fn_1_F83F0(s16 value);
-extern void fn_1_F8214(s16 value);
-extern void fn_1_F8A04(void);
-extern void fn_1_F8A90(void);
-extern void fn_1_F8A7C(void);
-extern void fn_1_F8AFC(u32 value);
-extern void fn_1_F8B64(void);
-extern void fn_1_F8BA8(void);
-extern void fn_1_F8B7C(void);
-extern void fn_1_F8BD4(void);
-extern void fn_1_F8C28(s32 value);
-extern void fn_1_F8CCC(s32 value);
-extern void fn_1_F8CA0(s32 value);
-extern struct Table lbl_1_rodata_6FF0;
-extern void strcpy(void *arg0, u32 arg1);
-extern void fn_1_F9D04(u8 index);
-extern void fn_1_F9D90(void);
-extern void fn_1_F9E38(void);
-extern void fn_1_F9EE4(s32 value);
-extern u8 fn_1_FA69C(s32 index);
-extern void fn_1_3EF14(void *);
-extern s32 fn_1_58C4(void);
-extern void fn_1_FA89C(Obj_1_data_2A7E0_At3C *obj);
-extern void fn_1_76BF8(void);
-extern void fn_1_72648(void);
-extern void fn_1_FB0B4(Obj_1_bss_84428 *data);
-extern void fn_1_FB180(int *value);
 extern void fn_1_9AD54(void);
-extern void fn_1_FB18C(void);
+extern void fn_1_9AD88(void);
 
-extern void fn_1_F8918(u8 *, u8 *);
-extern u16 lbl_1_data_414[36];
-extern void PADControlMotor(int index, int value);
-extern u32 lbl_801A66A0;
+struct fn_1_F65A0_Arg0;
+void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0);
+void fn_1_F5D94(void *arg0);
+void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj);
 
-/* fzgx:begin fn_1_F5B88 */
+
+// fn_1_F5AAC: empty in retail (single blr).
+void fn_1_F5AAC(void) {
+}
+
+
+void fn_1_F5AB0(void) {
+    Obj_1_data_2A7E0_At3C *arg0 = lbl_1_data_2A7E0.unk_3C;
+    fn_1_9A508(&lbl_1_data_2A7E0);
+    fn_1_F5B88(arg0);
+}
+
+
+// fn_1_F5AEC: empty in retail (single blr).
+void fn_1_F5AEC(void) {
+}
+
+
+// Update the spline state after refreshing the shared data.
+void fn_1_F5AF0(void) {
+    Obj_1_data_2A7E0_At3C *state;
+
+    state = lbl_1_data_2A7E0.unk_3C;
+    fn_1_9AD54();
+    if ((s32)state->unk_10 != 0) {
+        fn_1_F5D94(state);
+    }
+}
+
+
+// fn_1_F5B38: empty in retail (single blr).
+void fn_1_F5B38(void) {
+}
+
+
+void fn_1_F5B3C(void) {
+    Obj_1_data_2A7E0_At3C *obj = lbl_1_data_2A7E0.unk_3C;
+
+    fn_1_9AD88();
+    if ((s32)obj->unk_10 != 0) {
+        fn_1_F65A0((struct fn_1_F65A0_Arg0 *)obj);
+    }
+}
+
+
+// fn_1_F5B84: empty in retail (single blr).
+void fn_1_F5B84(void) {
+}
+
+
 extern s32 fn_1_58C4(void);
 extern u32 lbl_801A63C0;
 
-typedef struct {
-    f32 x, y, z;
-} Vec3f;
 
 typedef struct {
     Vec3f unk_0;
@@ -136,10 +131,16 @@ void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0) {
         node->unk_30 = (15.0f * (rand_next() / 32767.0f));
     }
 }
-/* fzgx:end fn_1_F5B88 */
 
-/* fzgx:begin fn_1_F5D94 */
-#include "rel/main_rel/burner.h"
+/* WARNING: compiler-diff device, not original code: orders 1.5f before 2.0f in fn_1_F5D94's clamp without changing its branch/register layout (strip_allow.txt). */
+static void spline_b_order_F5D94(f32 *f, f64 *d) {
+    d[0] = 4503601774854144.0;
+    f[0] = 0.1f;
+    f[1] = 36.0f;
+    d[1] = 0.5;
+    f[2] = 1.5f;
+}
+
 
 #ifndef GAME_MAIN_REL_BURNER_TYPES_H
 #define GAME_MAIN_REL_BURNER_TYPES_H
@@ -174,22 +175,13 @@ typedef struct Vec3 {
 
 /* end game/vec3.h */
 
-struct fn_1_F5D94_lbl_801A6D00 { u32 unk_0; };
 extern u32 lbl_801A63C0;
-extern struct fn_1_F5D94_lbl_801A6D00 lbl_801A6D00;
-extern u32 lbl_801A66CC;
+extern void *lbl_801A6D00;
+extern void *lbl_801A66CC;
 extern void lbl_8006DBAC(Vec3 *);
 extern f32 lbl_8006D0B4(f32);
 
-#pragma section code_type ".fzgxpool"
-void fzgx_fn_1_F5D94_pool_primer(volatile f32 *p, volatile f64 *q) {  /* fzgx-allow: S2 volatile keeps the verified access order */
-    *p = 0.0f; *p = 6.0f; *p = 32767.0f; *p = 0.02f;
-    *p = 1.0f; *p = 15.0f; *q = 4503601774854144.0;
-    *p = 0.1f; *p = 36.0f; *q = 0.5; *p = 1.5f; *p = 2.0f;
-    *p = 0.4f; *p = 0.5f; *p = 0.2f; *p = 30.0f; *p = 180.0f;
-    *p = 2.5f; *p = 0.025f; *p = 0.0005f; *p = 0.04f; *p = 0.05f;
-}
-#pragma section code_type ".text"
+
 
 #define F(o) (*(f32 *)((u8 *)v13 + (o)))
 #define I(o) (*(s32 *)((u8 *)v13 + (o)))
@@ -234,7 +226,7 @@ void fn_1_F5D94(void *arg0) {
 
     lbl_8006DBAC((Vec3 *)lbl_801A66CC);
     fn_8006E294(&loc_8);
-    lbl_8006DBAC((Vec3 *)(lbl_801A6D00.unk_0 + 48));
+    lbl_8006DBAC((Vec3 *)((u8 *)lbl_801A6D00 + 48));
     fn_8006E294(&loc_14);
     F(8) = fn_1_F5D94_distance(&loc_14, &loc_8);
     v2 = F(12);
@@ -313,14 +305,16 @@ void fn_1_F5D94(void *arg0) {
         v13 = (u8 *)v13 + 52;
     }
 }
-/* fzgx:end fn_1_F5D94 */
 
-/* fzgx:begin fn_1_F65A0 */
-#include "rel/main_rel/burner.h"
-#include "rel/main_rel/camera.h"
-#include "game/vec3.h"
-#include "rel/main_rel/car_test.h"
-#include "dolphin/gx.h"
+/* WARNING: compiler-diff device, not original code: orders 0.8f before 0.049999997f and 20.0f before 3.8f in fn_1_F65A0's clamps without changing branch/register layout (strip_allow.txt). */
+static void spline_b_order_F65A0(f32 *f) {
+    f[0] = 0.8f;
+    f[1] = 0.049999997f;
+    f[2] = -10.0f;
+    f[3] = 0.16666667f;
+    f[4] = 20.0f;
+}
+
 
 #ifndef GAME_MAIN_REL_BURNER_TYPES_H
 #define GAME_MAIN_REL_BURNER_TYPES_H
@@ -357,8 +351,6 @@ typedef struct CameraStateLocal {
     f32 unk_DC;
 } CameraStateLocal;
 
-extern Transform *lbl_801A6D00;
-extern CameraStateLocal *lbl_801A66CC;
 
 #endif  // GAME_MAIN_REL_CAMERA_TYPES_H
 
@@ -446,44 +438,7 @@ static inline F65Color F65AssignColor(F65Color *dst, F65Color src) {
     return src;
 }
 
-#pragma section code_type ".fzgxpool"
-static void fzgx_pool_primer(f32 *f, f64 *g) {
- *f++ = 0.0000000000000000f;
- *f++ = 6.0000000000000000f;
- *f++ = 32767.000000000000f;
- *f++ = 0.019999999552965164f;
- *f++ = 1.0000000000000000f;
- *f++ = 15.000000000000000f;
- *g++ = 4503601774854144.0;
- *f++ = 0.10000000149011612f;
- *f++ = 36.000000000000000f;
- *g++ = 0.50000000000000000;
- *f++ = 1.5000000000000000f;
- *f++ = 2.0000000000000000f;
- *f++ = 0.40000000596046448f;
- *f++ = 0.50000000000000000f;
- *f++ = 0.20000000298023224f;
- *f++ = 30.000000000000000f;
- *f++ = 180.00000000000000f;
- *f++ = 2.5000000000000000f;
- *f++ = 0.025000000372529030f;
- *f++ = 0.00050000002374872565f;
- *f++ = 0.039999999105930328f;
- *f++ = 0.050000000745058060f;
- *f++ = 0.80000001192092896f;
- *f++ = 0.049999997019767761f;
- *f++ = -10.000000000000000f;
- *f++ = 0.16666667163372040f;
- *f++ = 20.000000000000000f;
- *f++ = 3.7999999523162842f;
- *g++ = -0.10000000000000001;
- *f++ = 10.000000000000000f;
- *f++ = 9.0000000000000000f;
- *f++ = 255.00000000000000f;
- *f++ = 127.50000000000000f;
- *f++ = 25.500000000000000f;
-}
-#pragma section code_type ".text"
+
 
 /* Eight dummy vertices that flush the previous draw state. */
 #define F65_DUMMY_QUADS()                                                   \
@@ -731,295 +686,15 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
         }
     }
 }
-/* fzgx:end fn_1_F65A0 */
 
-/* fzgx:begin fn_1_F70C0 */
+
 // fn_1_F70C0: returns a constant.
 int fn_1_F70C0(void) {
     return 1;
 }
-/* fzgx:end fn_1_F70C0 */
 
-/* fzgx:begin fn_1_F70C8 */
+
 // fn_1_F70C8: returns a constant.
 int fn_1_F70C8(void) {
     return 1;
 }
-/* fzgx:end fn_1_F70C8 */
-
-/* fzgx:begin fn_1_F70D0 */
-// Clear the spline state buffers and mark the state as initialized.
-void fn_1_F70D0(void) {
-    u32 *state = (u32 *)&lbl_1_bss_7F028;
-
-    fn_80008BEC((u8 *)state + 4, 0, 0x10);
-    fn_80008BEC((u8 *)state + 0x14, 0, 0x10);
-    *(u8 *)state |= 1;
-}
-/* fzgx:end fn_1_F70D0 */
-
-/* fzgx:begin fn_1_F7128 */
-void fn_1_F7128(void) {
-    int i;
-    Obj_1_bss_7F03C *dst;
-    Obj_1_bss_7F02C *src;
-
-    dst = &lbl_1_bss_7F03C;
-    src = &lbl_1_bss_7F02C;
-    for (i = 0; i < 4; i++) {
-        if (src->unk_0 != 0) {
-            dst->unk_0 = src->unk_0;
-            if (src->unk_0 == 6 || src->unk_0 == 5) {
-                dst->unk_2 = 0;
-            } else if ((u8)(src->unk_0 - 1) <= 2 || src->unk_0 == 4) {
-                PADControlMotor(i, 1);
-                dst->unk_2 = src->unk_2;
-            }
-            src->unk_0 = 0;
-        }
-        dst = (Obj_1_bss_7F03C *)((u8 *)dst + 4);
-        src = (Obj_1_bss_7F02C *)((u8 *)src + 4);
-    }
-
-    dst = &lbl_1_bss_7F03C;
-    for (i = 0; i < 4; i++) {
-        if (dst->unk_0 == 6) {
-            PADControlMotor(i, 0);
-            dst->unk_0 = 0;
-        } else if (dst->unk_0 == 5) {
-            PADControlMotor(i, 2);
-            dst->unk_0 = 0;
-        } else {
-            if (dst->unk_0 == 3) {
-                if (lbl_801A66A0 & 1) {
-                    PADControlMotor(i, 0);
-                } else {
-                    PADControlMotor(i, 1);
-                }
-            }
-            if (dst->unk_0 == 4) {
-                if (lbl_801A66A0 & 1) {
-                    PADControlMotor(i, 2);
-                } else {
-                    PADControlMotor(i, 1);
-                }
-            }
-            if (dst->unk_2 != 0) {
-                dst->unk_2--;
-            }
-            if (dst->unk_2 == 1) {
-                PADControlMotor(i, dst->unk_0 == 1 ? 2 : 0);
-                dst->unk_0 = 0;
-                dst->unk_2 = 0;
-            }
-        }
-        dst = (Obj_1_bss_7F03C *)((u8 *)dst + 4);
-    }
-}
-/* fzgx:end fn_1_F7128 */
-
-/* fzgx:begin fn_1_F7308 */
-void fn_1_F7308(void) {
-    fn_1_F7578();
-    lbl_1_bss_7F028 &= 0xFE;
-}
-/* fzgx:end fn_1_F7308 */
-
-/* fzgx:begin fn_1_F7338 */
-extern int fn_1_866B4(s8);
-extern int fn_1_864FC(s8);
-extern void fn_1_F73A8(int, void *, void *);
-
-void fn_1_F7338(int arg0, void *arg1, void *arg2) {
-    s8 value;
-
-    value = fn_1_866B4(arg0);
-    if (value >= 0) {
-        switch (fn_1_864FC(value) & 0x10) {
-        case 0:
-            fn_1_F73A8(arg0, arg1, arg2);
-            break;
-        default:
-            break;
-        }
-    }
-}
-/* fzgx:end fn_1_F7338 */
-
-/* fzgx:begin fn_1_F73A8 */
-extern void mathutil_quat_mult(f32 *, f32 *, f32 *);
-extern void fn_1_F56F8(f32 *out, f32 *in);
-extern const f32 lbl_1_rodata_6D78;
-extern void fn_1_F57A8(f32 *out, f32 *in);
-extern const f32 lbl_1_rodata_6D70;
-extern f64 fn_80088538(f32);
-extern f64 fn_800883E8(f32);
-extern f32 lbl_8006D0B4(f32);
-extern f64 fn_80087E80(f32);
-extern void fn_8006E8DC(void *);
-extern void fn_1_9A508(Obj_1_data_2A7E0 *arg0);
-extern void fn_1_F5B88(Obj_1_data_2A7E0_At3C *arg0);
-extern void fn_1_9AD88(void);
-extern void fn_1_F65A0(struct fn_1_F65A0_Arg0 *effect);
-extern void fn_1_F7578(void);
-extern void fn_8001D32C(u32 *);
-extern void fn_80008BEC(void *dst, s32 value, u32 size);
-extern void fn_1_F75D8(void *, int, int, int);
-extern void fn_1_F8918(u8 *, u8 *);
-extern s32 memcmp(u8 *, Obj_1_bss_7F0C0 *, u32);
-extern void fn_1_F85A0(Obj_1_bss_7F0C0 *, u8 *);
-extern u16 lbl_1_data_414[36];
-extern int fn_1_8D5F0(s16 value);
-extern void fn_1_F7CAC(s16);
-extern s32 fn_1_F7BE4(s16);
-extern void fn_1_F7F48(s16 value);
-extern int fn_1_14D6D8(s16 value);
-extern void fn_1_F83F0(s16 value);
-extern void fn_1_F8214(s16 value);
-extern void fn_1_F8A04(void);
-extern void fn_1_F8A90(void);
-extern void fn_1_F8A7C(void);
-extern void fn_1_F8AFC(u32 value);
-extern void fn_1_F8B64(void);
-extern void fn_1_F8BA8(void);
-extern void fn_1_F8B7C(void);
-extern void fn_1_F8BD4(void);
-extern void fn_1_F8C28(s32 value);
-extern void fn_1_F8CCC(s32 value);
-extern void fn_1_F8CA0(s32 value);
-extern struct Table lbl_1_rodata_6FF0;
-extern void strcpy(void *arg0, u32 arg1);
-extern void fn_1_F9D04(u8 index);
-extern void fn_1_F9D90(void);
-extern void fn_1_F9E38(void);
-extern void fn_1_F9EE4(s32 value);
-extern u8 fn_1_FA69C(s32 index);
-extern void fn_1_3EF14(void *);
-extern s32 fn_1_58C4(void);
-extern void fn_1_FA89C(Obj_1_data_2A7E0_At3C *obj);
-extern void fn_1_76BF8(void);
-extern void fn_1_72648(void);
-extern void fn_1_FB0B4(Obj_1_bss_84428 *data);
-extern void fn_1_FB180(int *value);
-extern void fn_1_9AD54(void);
-extern void fn_1_FB18C(void);
-
-extern void fn_1_F8918(u8 *, u8 *);
-extern u16 lbl_1_data_414[36];
-extern void PADControlMotor(int index, int value);
-extern u32 lbl_801A66A0;
-
-u8 lbl_1_data_3E8F0 = 0x0F;
-
-void fn_1_F73A8(s32 idx, s32 kind, s32 val) {
-    Obj_1_bss_7F02C *p;
-    if ((lbl_1_bss_7F028 & 1) == 0) return;
-    if (kind == 0) return;
-    if (idx < 0 || idx >= 4) return;
-    {
-        if (val > 180) return;
-        if ((lbl_1_data_3E8F0 & (1 << idx)) == 0) return;
-        if (kind == 6 || kind == 5) val = 0;
-        p = (Obj_1_bss_7F02C *)((u8 *)&lbl_1_bss_7F02C + (idx << 2));
-        switch (p->unk_0) {
-        case 6:
-            if (kind == 5) p->unk_0 = kind;
-            break;
-        case 1:
-            switch (kind) {
-            case 5:
-            case 6:
-                p->unk_0 = kind;
-                break;
-            case 1:
-                if (p->unk_2 < val) {
-                    p->unk_0 = kind;
-                    p->unk_2 = val;
-                }
-                break;
-            }
-            break;
-        case 2:
-            switch (kind) {
-            case 5:
-            case 6:
-                p->unk_0 = kind;
-                break;
-            case 2:
-            case 3:
-            case 4:
-                if (p->unk_2 < val) break;
-            case 1:
-                p->unk_0 = kind;
-                p->unk_2 = val;
-                break;
-            }
-            break;
-        case 3:
-            switch (kind) {
-            case 5:
-            case 6:
-                p->unk_0 = kind;
-                break;
-            case 3:
-            case 4:
-                if (p->unk_2 < val) break;
-            case 1:
-            case 2:
-                p->unk_0 = kind;
-                p->unk_2 = val;
-                break;
-            }
-            break;
-        case 4:
-            switch (kind) {
-            case 5:
-            case 6:
-                p->unk_0 = kind;
-                break;
-            case 4:
-                if (p->unk_2 < val) break;
-            case 1:
-            case 2:
-            case 3:
-                p->unk_0 = kind;
-                p->unk_2 = val;
-                break;
-            }
-            break;
-        case 0:
-            p->unk_0 = kind;
-            p->unk_2 = val;
-            break;
-        }
-    }
-}
-/* fzgx:end fn_1_F73A8 */
-
-/* fzgx:begin fn_1_F755C */
-void fn_1_F755C(u8 value) {
-    lbl_1_data_3E8F0 = value;
-}
-/* fzgx:end fn_1_F755C */
-
-/* fzgx:begin fn_1_F7568 */
-u8 fn_1_F7568(void) {
-    return lbl_1_data_3E8F0;
-}
-/* fzgx:end fn_1_F7568 */
-
-/* fzgx:begin fn_1_F7578 */
-// Initialize the spline work buffers to their default values.
-
-void fn_1_F7578(void) {
-    u32 values[4];
-
-    values[0] = 2;
-    values[1] = 2;
-    values[2] = 2;
-    values[3] = 2;
-    fn_8001D32C(values);
-    fn_80008BEC(&lbl_1_bss_7F02C, 0, 0x10);
-    fn_80008BEC(&lbl_1_bss_7F03C, 0, 0x10);
-}
-/* fzgx:end fn_1_F7578 */

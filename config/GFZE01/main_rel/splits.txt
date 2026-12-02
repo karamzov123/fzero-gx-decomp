@@ -953,11 +953,19 @@ rel/main_rel/bg_win/fn_1_15EC40.c:
 rel/main_rel/archive/fn_1_12DAEC.c:
 	.text       start:0x0012DAEC end:0x0012E0B8 align:4
 
-rel/main_rel/spline/fn_1_F4F08.c:
-	.text       start:0x000F4E3C end:0x000F5B88 align:4
+rel/main_rel/spline.c:
+	.text       start:0x000F4E3C end:0x000F5AAC align:4
+	.rodata     start:0x00006D68 end:0x00006D88 align:8
+	.data       start:0x0003E8E0 end:0x0003E8F0 align:8
 
-rel/main_rel/spline_b/fn_1_F5B88.c:
-	.text       start:0x000F5B88 end:0x000F65A0 align:4
+rel/main_rel/spline_b.c:
+	.text       start:0x000F5AAC end:0x000F70D0 align:4
+	.rodata     start:0x00006D88 end:0x00006E20 align:8
+
+rel/main_rel/rumble.c:
+	.text       start:0x000F70D0 end:0x000F75D8 align:4
+	.data       start:0x0003E8F0 end:0x0003E910 align:8
+	.bss        start:0x0007F028 end:0x0007F050 align:8
 
 rel/main_rel/live_camera/fn_1_1189C.c:
 	.text       start:0x0001189C end:0x00011ABC align:4
@@ -1030,9 +1038,6 @@ rel/main_rel/sel_static_disp_c/fn_1_14DEC8.c:
 
 
 
-rel/main_rel/spline_b/fn_1_F73A8.c:
-	.text       start:0x000F73A8 end:0x000F75D8 align:4
-	.data       start:0x0003E8F0 end:0x0003E910 align:8
 
 rel/main_rel/sel_static_disp_c/fn_1_14D994.c:
 	.text       start:0x0014D994 end:0x0014DB48 align:4
@@ -1777,8 +1782,6 @@ rel/main_rel/phys/fn_1_DF2A4.c:
 
 
 
-rel/main_rel/spline_b/fn_1_F65A0.c:
-	.text       start:0x000F65A0 end:0x000F73A8 align:4
 
 
 rel/main_rel/camera_b/fn_1_90E0.c:
@@ -2052,8 +2055,6 @@ rel/main_rel/data/lbl_1_bss_7E9E8.c:
 rel/main_rel/data/lbl_1_bss_7EA00.c:
 	.bss        start:0x0007EA00 end:0x0007ED58 align:32
 
-rel/main_rel/data/lbl_1_bss_7F028.c:
-	.bss        start:0x0007F028 end:0x0007F050 align:8
 
 rel/main_rel/data/lbl_1_bss_7F050.c:
 	.bss        start:0x0007F050 end:0x0007F0A0 align:16
@@ -2239,8 +2240,8 @@ rel/main_rel/mdlload.c:
 rel/main_rel/data/lbl_1_rodata_6780.c:
 	.rodata     start:0x00006780 end:0x00006D60 align:8
 
-rel/main_rel/data/lbl_1_rodata_6D68.c:
-	.rodata     start:0x00006D68 end:0x00007480 align:8
+rel/main_rel/data/lbl_1_rodata_6E20.c:
+	.rodata     start:0x00006E20 end:0x00007480 align:8
 
 rel/main_rel/bg_cas.c:
 	.text       start:0x000FA6C0 end:0x000FB870 align:4
@@ -2406,8 +2407,6 @@ rel/main_rel/data/lbl_1_data_3E190.c:
 rel/main_rel/data/lbl_1_data_3E198.c:
 	.data       start:0x0003E198 end:0x0003E8C8 align:8
 
-rel/main_rel/data/lbl_1_data_3E8E0.c:
-	.data       start:0x0003E8E0 end:0x0003E8F0 align:8
 
 rel/main_rel/data/lbl_1_data_40600.c:
 	.data       start:0x00040600 end:0x00040BB0 align:8

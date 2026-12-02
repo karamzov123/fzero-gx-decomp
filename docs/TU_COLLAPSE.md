@@ -1766,3 +1766,35 @@ Uncertain:
 - The original names of `spline_b.c` and `spline_c.c` are unknown.
 - Each copied prologue still carries the other files' externs.
 - `spline_c.c` is the largest of the three (106 functions, many small accessors on `lbl_1_bss_7F0C0`/`lbl_1_bss_84420`). It could hide a further cut that only a data-free scan can't see.
+
+### `spline.c`, `spline_b.c` and `rumble.c` build whole at their retail boundaries
+
+Handler-table, pool-base, `.data` and `.bss` evidence split the 28-function range `0xF4E3C..0xF75D8` into three direct USA `GC/1.3.2` translation units that own all of their `.rodata`, `.data` and `.bss`:
+
+| File | `.text` | Functions | `.rodata` | `.data` | `.bss` | Flags |
+| --- | --- | ---: | --- | --- | --- | --- |
+| `spline.c` | `0xF4E3C..0xF5AAC` | 8 | `0x6D68..0x6D88` | `0x3E8E0..0x3E8F0` | — | `-fp_contract off -pool off` |
+| `spline_b.c` (name unknown) | `0xF5AAC..0xF70D0` | 12 | `0x6D88..0x6E20` | — | — | default |
+| `rumble.c` (name unproven; `"RumbleMain"` in `game.c`) | `0xF70D0..0xF75D8` | 8 | — | `0x3E8F0..0x3E910` | `0x7F028..0x7F050` | default |
+
+Boundary evidence:
+- **`spline.c`** (`fn_1_F4E3C`..`fn_1_F5A2C`): cubic spline and quaternion math, emitting `"spline.c"` at `.data 0x3E8E0` and its 7 float literals (`3.0f, 2.0f, 0.0f, 1.0f, -4.0f, -0.95f, 0.95f`) at `.rodata 0x6D68..0x6D88` natively. Retires `#pragma fp_contract off` in `fn_1_F588C` (whole TU compiles with `-fp_contract off -pool off`), retires `lbl_1_data_3E8E0.c`, and moves `fn_1_F5AAC`..`fn_1_F5B84` into `spline_b.c`.
+- **`spline_b.c`** (`fn_1_F5AAC`..`fn_1_F70C8`): `lbl_1_data_2AA24.c` places all 9 callbacks (`fn_1_F5AAC`..`fn_1_F5B84`, `fn_1_F70C0`, `fn_1_F70C8`) together as one background handler entry, and `fn_1_F5AB0`/`fn_1_F5AF0`/`fn_1_F5B3C` dispatch to `fn_1_F5B88`/`fn_1_F5D94`/`fn_1_F65A0`, which share the 148-byte `.rodata 0x6D88..0x6E20` pool. Retires 2 `pool` maps (including 35 `@N` entries in `fn_1_F65A0`) and 2 `.fzgxpool` primers. Adds 2 marked devices (`spline_b_order_F5D94`, `spline_b_order_F65A0`, `strip_allow.txt`) for three coupled clamp literal-order pairs (`1.5f`/`2.0f`, `0.8f`/`0.049999997f`, `20.0f`/`3.8f`) where natural C spellings either swapped the pool pair or altered the branch/register schedule.
+- **`rumble.c`** (`fn_1_F70D0`..`fn_1_F7578`): controller rumble manager (`PADControlMotor`; `game.c` registers `fn_1_F7128` as `"RumbleMain"` in `lbl_1_bss_7F04C`). Compiles cleanly under stock `GC/1.3.2` (retiring `GC/1.3` on `fn_1_F73A8`..`fn_1_F7578`), owns `lbl_1_data_3E8F0` + `jumptable_1_data_3E8F4` and `.bss 0x7F028..0x7F050` (`lbl_1_bss_7F028`, `lbl_1_bss_7F02C`, `lbl_1_bss_7F03C`, `lbl_1_bss_7F04C`), retires `lbl_1_bss_7F028.c`, and replaces byte-offset pointer arithmetic in `fn_1_F70D0` with direct symbol references.
+
+Data imports:
+- Retired `lbl_1_data_3E8E0.c`, `lbl_1_bss_7F028.c`, and 10 records from `state/dataimports/GFZE01.json`.
+- Sliced `lbl_1_rodata_6D68.c` at `0x6E20` into `lbl_1_rodata_6E20.c` (`.rodata 0x6E20..0x7480`, 1,632 bytes exact).
+- `mwcc_pool` units drop `416 -> 414`; split objects drop `1,593 -> 1,590`.
+
+Regions: all three TUs stay USA-only (`matching_for: ["GFZE01"]`), preserving Japan and PAL coverage.
+
+Verification:
+- Object section sizes and relocations verified for `spline.o`, `spline_b.o`, `rumble.o`, and `lbl_1_rodata_6E20.o`.
+- All three regional builds (`GFZE01`, `GFZJ01`, `GFZP01`) and explicit `dtk shasum -q -c` passed 16/16.
+- `fzgx lint` reported zero findings.
+
+Uncertain:
+- Original filenames for `spline_b.c` and `rumble.c` are not proven by retail filename strings (`"RumbleMain"` is a task name in `game.c`).
+- `fn_1_F5458`'s existing `f64 lab_t3` device in `spline.c` and the two new coupled-order stubs (`spline_b_order_F5D94`, `spline_b_order_F65A0`) in `spline_b.c` remain open for natural-C recovery.
+- `spline_c.c` remains open for boundary review, data ownership, and collapse.

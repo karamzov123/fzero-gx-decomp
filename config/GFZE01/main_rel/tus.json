@@ -3678,7 +3678,7 @@
    "file": "spline.c",
    "text": [
     1003068,
-    1006472
+    1006252
    ],
    "data_sec": 5,
    "data": [
@@ -3696,25 +3696,50 @@
     "fn_1_F56F8",
     "fn_1_F57A8",
     "fn_1_F588C",
-    "fn_1_F5A2C",
-    "fn_1_F5AAC",
-    "fn_1_F5AB0",
-    "fn_1_F5AEC",
-    "fn_1_F5AF0",
-    "fn_1_F5B38",
-    "fn_1_F5B3C",
-    "fn_1_F5B84"
+    "fn_1_F5A2C"
    ],
    "confidence": {
-    "text+data": 6,
-    "text-range": 140,
+    "text+data": 8,
+    "text-range": 0,
     "data-vote": 0
    }
   },
   {
    "file": "spline_b.c",
    "text": [
-    1006472,
+    1006252,
+    1011920
+   ],
+   "data_sec": 4,
+   "data": [
+    28040,
+    28192
+   ],
+   "anchor_refs": [],
+   "functions": [
+    "fn_1_F5AAC",
+    "fn_1_F5AB0",
+    "fn_1_F5AEC",
+    "fn_1_F5AF0",
+    "fn_1_F5B38",
+    "fn_1_F5B3C",
+    "fn_1_F5B84",
+    "fn_1_F5B88",
+    "fn_1_F5D94",
+    "fn_1_F65A0",
+    "fn_1_F70C0",
+    "fn_1_F70C8"
+   ],
+   "confidence": {
+    "text+data": 12,
+    "text-range": 0,
+    "data-vote": 0
+   }
+  },
+  {
+   "file": "rumble.c",
+   "text": [
+    1011920,
     1013208
    ],
    "data_sec": 5,
@@ -3724,11 +3749,6 @@
    ],
    "anchor_refs": [],
    "functions": [
-    "fn_1_F5B88",
-    "fn_1_F5D94",
-    "fn_1_F65A0",
-    "fn_1_F70C0",
-    "fn_1_F70C8",
     "fn_1_F70D0",
     "fn_1_F7128",
     "fn_1_F7308",
@@ -3739,7 +3759,7 @@
     "fn_1_F7578"
    ],
    "confidence": {
-    "text+data": 13,
+    "text+data": 8,
     "text-range": 0,
     "data-vote": 0
    }
