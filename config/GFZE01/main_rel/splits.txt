@@ -2330,7 +2330,7 @@ rel/main_rel/data/lbl_1_rodata_6358.c:
 rel/main_rel/data/lbl_1_rodata_6780.c:
 	.rodata     start:0x00006780 end:0x00007480 align:8
 
-rel/main_rel/bg_cas/fn_1_FA6C0.c:
+rel/main_rel/bg_cas.c:
 	.text       start:0x000FA6C0 end:0x000FB870 align:4
 	.rodata     start:0x00007480 end:0x00007590 align:8
 	.data       start:0x0003EED0 end:0x0003EFA8 align:8

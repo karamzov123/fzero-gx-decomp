@@ -16797,7 +16797,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/bg_cas/fn_1_FA6C0.c",
+    "source": "rel/main_rel/bg_cas.c",
     "symbols": [
       "fn_1_FA6C0",
       "fn_1_FA75C",
@@ -16819,15 +16819,8 @@
     "matching_for": [
       "GFZE01"
     ],
-    "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/bg_cas.c",
-    "pool": {
-      "@424": "lbl_1_data_3EF90"
-    },
-    "own": [
-      "lbl_1_data_3EF90"
-    ]
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": []
   },
   {
     "module": "main_rel",

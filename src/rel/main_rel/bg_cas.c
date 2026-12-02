@@ -78,7 +78,6 @@ Obj_1_data_3EF30 lbl_1_data_3EF30 = {
     {0x3FU, 0x80U, 0x00U, 0x00U, 0x3FU, 0x80U, 0x00U, 0x00U, 0xBFU, 0x80U, 0x00U, 0x00U, 0x3FU, 0x80U, 0x00U, 0x00U, 0xBFU, 0x80U, 0x00U, 0x00U, 0x3FU, 0x80U, 0x00U, 0x00U, 0x3FU, 0x80U, 0x00U, 0x00U, 0xBFU, 0x80U, 0x00U, 0x00U, 0xBFU, 0x80U, 0x00U, 0x00U, 0xBFU, 0x80U, 0x00U, 0x00U, 0x3FU, 0x80U, 0x00U, 0x00U, 0x3FU, 0x80U, 0x00U, 0x00U, 0xBFU, 0x80U, 0x00U, 0x00U, 0x3FU, 0x80U, 0x00U, 0x00U, 0xBFU, 0x80U, 0x00U, 0x00U, 0xBFU, 0x80U, 0x00U, 0x00U, 0xBFU, 0x80U, 0x00U, 0x00U, 0x3FU, 0x80U, 0x00U, 0x00U, 0xBFU, 0x80U, 0x00U, 0x00U, 0xBFU, 0x80U, 0x00U, 0x00U, 0xBFU, 0x80U, 0x00U, 0x00U}
 };
 
-/* fzgx:begin fn_1_FA6C0 */
 extern u32 fn_1_76504(s32, void *, s32);
 extern u32 lbl_801A63D0;
 extern void fn_1_7269C(u32, u32, void *);
@@ -93,9 +92,7 @@ void fn_1_FA6C0(void) {
     fn_1_7269C((u8)obj->unk_16C, 0, (void *)lbl_801A63D0);
     fn_1_72768((u8)obj->unk_16C, (u32)fn_1_FAB40);
 }
-/* fzgx:end fn_1_FA6C0 */
 
-/* fzgx:begin fn_1_FA75C */
 extern void fn_1_76BF8(void);
 extern void fn_1_72648(void);
 extern void fn_1_9A508(Obj_1_data_2A7E0 *arg0);
@@ -138,41 +135,29 @@ void fn_1_FA75C(void) {
         *status = 0;
     }
 }
-/* fzgx:end fn_1_FA75C */
 
-/* fzgx:begin fn_1_FA82C */
 // fn_1_FA82C: empty in retail (single blr).
 void fn_1_FA82C(void) {
 }
-/* fzgx:end fn_1_FA82C */
 
-/* fzgx:begin fn_1_FA830 */
 void fn_1_FA830(void) {
     fn_1_9AD54();
     fn_1_FB18C();
 }
-/* fzgx:end fn_1_FA830 */
 
-/* fzgx:begin fn_1_FA854 */
 void fn_1_FA854(void) {
     fn_1_76BF8();
     fn_1_72648();
 }
-/* fzgx:end fn_1_FA854 */
 
-/* fzgx:begin fn_1_FA878 */
 void fn_1_FA878(void) {
     fn_1_9AD88();
 }
-/* fzgx:end fn_1_FA878 */
 
-/* fzgx:begin fn_1_FA898 */
 // fn_1_FA898: empty in retail (single blr).
 void fn_1_FA898(void) {
 }
-/* fzgx:end fn_1_FA898 */
 
-/* fzgx:begin fn_1_FA89C */
 extern u32 __cvt_fp2unsigned(f64);
 extern void fn_1_A714C(f32 *, f32 *, f32 *, f32 *);
 extern void C_MTXLightPerspective(f32 *, f32, f32, f32, f32, f32, f32);
@@ -240,9 +225,7 @@ void fn_1_FA89C(SplineMain *arg0) {
         v2++;
     }
 }
-/* fzgx:end fn_1_FA89C */
 
-/* fzgx:begin fn_1_FAB40 */
 #include "game/vec3.h"
 
 typedef struct {
@@ -463,9 +446,7 @@ void fn_1_FAB40(void) {
         fn_1_627C(i);
     }
 }
-/* fzgx:end fn_1_FAB40 */
 
-/* fzgx:begin fn_1_FB0A8 */
 Obj_1_bss_84428 *fn_1_FB0A8(void) {
     return &lbl_1_bss_84428;
 }
@@ -473,9 +454,7 @@ Obj_1_bss_84428 *fn_1_FB0A8(void) {
 typedef struct {
     f32 x, y, z;
 } SplineVec;
-/* fzgx:end fn_1_FB0A8 */
 
-/* fzgx:begin fn_1_FB0B4 */
 void fn_1_FB0B4(Obj_1_bss_84428 *data) {
     SplineVec first = {0.0f, 20.0f, 0.0f};
     SplineVec second = {20.0f, 0.0f, 0.0f};
@@ -490,16 +469,12 @@ void fn_1_FB0B4(Obj_1_bss_84428 *data) {
     fn_80008BA8((u8 *)&lbl_1_bss_84428 + 0x10, &first, 0xc);
     fn_80008BA8((u8 *)&lbl_1_bss_84428 + 0x1c, &second, 0xc);
 }
-/* fzgx:end fn_1_FB0B4 */
 
-/* fzgx:begin fn_1_FB180 */
 // Set the destination value to one.
 void fn_1_FB180(int *value) {
     *value = 1;
 }
-/* fzgx:end fn_1_FB180 */
 
-/* fzgx:begin fn_1_FB18C */
 typedef struct {
     u8 pad_0[0x8];
     s16 unk_8;
@@ -571,9 +546,37 @@ static inline void spline_fade_pass(void) {
 }
 
 /* Spawn scan over the n objects, starting at the running spawn count. */
-static inline void spline_spawn_loop(s16 n) {
+static void spline_set_spawn_pos(SplineObj *obj3, SplineVec *out, SplineVec *tmp) {
     /* Unused preset table: retail keeps its initializer in the literal pool. */
     Obj_1_bss_84428 presets[3] = {{1}, {1, 300, 5, 5, 200}, {1, 600, 3, 20, 500}};
+    f32 dx;
+    f32 dy;
+    f32 dz;
+
+    /* position: box center offset by a random point of the box */
+    psvec_scale(&lbl_1_bss_84428.unk_1C, -0.5f, tmp);
+    dx = lbl_1_bss_84428.unk_1C * (spline_rand() / 32767.0f);
+    dy = lbl_1_bss_84428.unk_20 * (spline_rand() / 32767.0f);
+    dz = lbl_1_bss_84428.unk_24 * (spline_rand() / 32767.0f);
+    tmp->x += dx;
+    tmp->y += dy;
+    tmp->z += dz;
+    psvec_add((u8 *)&lbl_1_bss_84428 + 0x10, tmp, out);
+    fn_1_E5988(obj3, out);
+}
+
+static void spline_set_spawn_rot_scale(SplineObj *obj3, SplineVec *scale, SplineVec *rot) {
+    rot->x = 0.05235988f * (spline_rand() % 2 + 2);
+    rot->y = 0.05235988f * (spline_rand() % 2 + 2);
+    rot->z = 0.05235988f * (spline_rand() % 2 + 2);
+    fn_1_E5A94(obj3, rot);
+
+    fn_80008BEC(scale, 0, sizeof(*scale));
+    scale->z = (spline_rand() % 180 + 30) / 216.0;
+    fn_1_E57FC(obj3, scale);
+}
+
+static inline void spline_spawn_loop(s16 n) {
     s16 i3;
     s16 count;
     SplineObj *obj3;
@@ -586,49 +589,17 @@ static inline void spline_spawn_loop(s16 n) {
             SplineVec tmp;
             SplineVec scale;
             SplineVec rot;
-            f32 dx;
-            f32 dy;
-            f32 dz;
 
             fn_1_E594C(obj3, 3);
             fn_1_E594C(obj3, 0x8000);
             fn_1_E57F4(1.0f, obj3);
             obj3->unk_154 = 0;
-
-            /* position: box center offset by a random point of the box */
-            psvec_scale(&lbl_1_bss_84428.unk_1C, -0.5f, &tmp);
-            dx = lbl_1_bss_84428.unk_1C * (spline_rand() / 32767.0f);
-            dy = lbl_1_bss_84428.unk_20 * (spline_rand() / 32767.0f);
-            dz = lbl_1_bss_84428.unk_24 * (spline_rand() / 32767.0f);
-            tmp.x += dx;
-            tmp.y += dy;
-            tmp.z += dz;
-            psvec_add((u8 *)&lbl_1_bss_84428 + 0x10, &tmp, &out);
-            fn_1_E5988(obj3, &out);
-
-            rot.x = 0.05235988f * (spline_rand() % 2 + 2);
-            rot.y = 0.05235988f * (spline_rand() % 2 + 2);
-            rot.z = 0.05235988f * (spline_rand() % 2 + 2);
-            fn_1_E5A94(obj3, &rot);
-
-            fn_80008BEC(&scale, 0, sizeof(scale));
-            scale.z = (spline_rand() % 180 + 30) / 216.0;
-            fn_1_E57FC(obj3, &scale);
+            spline_set_spawn_pos(obj3, &out, &tmp);
+            spline_set_spawn_rot_scale(obj3, &scale, &rot);
             count++;
         }
     }
 }
-
-/* WARNING: compiler-diff device, not original code */
-/* Retail pools the spawn literals before fn_1_FB18C's own initializer. */
-#pragma section code_type ".fzgxpool"
-void fzgx_pool_primer3(f32 *f, f64 *d) {
-    f[0] = -0.5f;
-    f[1] = 32767.0f;
-    f[2] = 0.05235988f;
-    d[0] = 216.0;
-}
-#pragma section code_type ".text"
 
 void fn_1_FB18C(void) {
     SplineObj *obj1;
@@ -671,9 +642,7 @@ void fn_1_FB18C(void) {
         }
     }
 }
-/* fzgx:end fn_1_FB18C */
 
-/* fzgx:begin fn_1_FB770 */
 int fn_1_FB770(int flag, u32 *value) {
     Obj_1_data_2A7E0_At3C *object = lbl_1_data_2A7E0.unk_3C;
 
@@ -688,9 +657,7 @@ int fn_1_FB770(int flag, u32 *value) {
     return 1;
     return 1;
 }
-/* fzgx:end fn_1_FB770 */
 
-/* fzgx:begin fn_1_FB798 */
 int fn_1_FB798(int mode, u32 *value) {
     Obj_1_data_2A7E0_At3C *entry = lbl_1_data_2A7E0.unk_3C;
 
@@ -721,4 +688,3 @@ int fn_1_FB798(int mode, u32 *value) {
 
     return 1;
 }
-/* fzgx:end fn_1_FB798 */

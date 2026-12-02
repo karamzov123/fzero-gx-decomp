@@ -1412,3 +1412,11 @@ regional coverage as the units it replaces. Next: teach the pairing about `lbl_1
 - **Native aggregates and literals.** `fn_1_1586AC` copies two block-scoped zero vectors (`0xD978`, `0xD984`), `fn_1_158984` uses a local `RankingColor` `{100, 100, 100, 0}` (`0xD990`) and ordinary literals (`0xD994..0xD9CF`), and `fn_1_15906C` emits its four zero vectors and five literals (`0xD9D0..0xDA1F`) natively.
 - **Retired:** 1 `mwcc_pool` unit (`450 -> 449`), all `.fzgxpool` primers and `fzgx_pool_table_*` copies (1 primer file, 10 primer refs), `lbl_1_rodata_D958.c` (3 `state/dataimports/GFZE01.json` entries; `lbl_1_rodata_DA20.c` holds the remaining `0xDA20..0xDAE8`), and all 9 `fzgx:begin` blocks. Zero compiler-diff devices added.
 - **Regions:** `GFZE01`-only, matching the unit it replaces. All three regions pass 16/16 (`dtk shasum -c`), `fzgx lint` reports `0 finding(s)`.
+
+### `bg_cas.c` builds whole without its `.fzgxpool` primer or pool map (2026-12-02)
+
+`bg_cas.c` (`.text` 0xFA6C0..0xFB870, 15 functions, owning `.rodata` 0x7480..0x7590, `.data` 0x3EED0..0x3EFA8 and `.bss` 0x84428..0x84450) is now one direct source file and unit (`rel/main_rel/bg_cas.c`), GC/1.3.2 with `main_rel`'s default flags (`-inline auto`).
+
+- **Retired the `.fzgxpool` device.** Extracting the spawn position and rotation/scale setup of `spline_spawn_loop` into two small `static` helpers (`spline_set_spawn_pos` and `spline_set_spawn_rot_scale`) lets `-inline auto` inline both into `fn_1_FB18C` while emitting their out-of-line copies first, placing `presets[3]` (`0x74E4`) and `-0.5f`, `32767.0f`, `0.05235988f`, `216.0` (`0x755C..0x756F`) in exact retail order before `fn_1_FB18C`'s `up` initializer (`0x7570`). The uncalled copies are stripped by the linker (`strip_allow.txt`, compiler artefact, not a device).
+- **Retired:** 1 `mwcc_pool` unit (`449 -> 448`; `lbl_1_data_3EF90` `"bg_cas.c"` is local in `symbols.txt`), 1 `.fzgxpool` primer file and marked compiler-diff device (`fzgx_pool_primer3`), and all 15 `fzgx:begin` blocks.
+- **Regions:** `GFZE01`-only, matching the unit it replaces. All three regions pass 16/16 (`dtk shasum -c`), `fzgx lint` reports `0 finding(s)`.
