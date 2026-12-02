@@ -32463,7 +32463,21 @@
       "fn_1_F5AF0",
       "fn_1_F5B38",
       "fn_1_F5B3C",
-      "fn_1_F5B84",
+      "fn_1_F5B84"
+    ],
+    "status": "matching",
+    "matching_for": [
+      "GFZE01"
+    ],
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/spline.c",
+    "collapsed": true
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/spline_b/fn_1_F5B88.c",
+    "symbols": [
       "fn_1_F5B88",
       "fn_1_F5D94"
     ],
@@ -32473,7 +32487,7 @@
     ],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
-    "tu": "rel/main_rel/spline.c",
+    "tu": "rel/main_rel/spline_b.c",
     "collapsed": true,
     "pool": {
       "...rodata.0": "lbl_1_rodata_6D88"
@@ -32481,7 +32495,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/spline/fn_1_F65A0.c",
+    "source": "rel/main_rel/spline_b/fn_1_F65A0.c",
     "symbols": [
       "fn_1_F65A0",
       "fn_1_F70C0",
@@ -32496,7 +32510,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "tu": "rel/main_rel/spline.c",
+    "tu": "rel/main_rel/spline_b.c",
     "pool": {
       "...rodata.0": "lbl_1_rodata_6D88",
       "@8": "lbl_1_rodata_6D88",
@@ -32538,7 +32552,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/spline/fn_1_F73A8.c",
+    "source": "rel/main_rel/spline_b/fn_1_F73A8.c",
     "symbols": [
       "fn_1_F73A8",
       "fn_1_F755C",
@@ -32550,12 +32564,12 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3",
-    "tu": "rel/main_rel/spline.c",
+    "tu": "rel/main_rel/spline_b.c",
     "collapsed": true
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/spline/fn_1_F75D8.c",
+    "source": "rel/main_rel/spline_c/fn_1_F75D8.c",
     "symbols": [
       "fn_1_F75D8"
     ],
@@ -32565,7 +32579,7 @@
     ],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
-    "tu": "rel/main_rel/spline.c",
+    "tu": "rel/main_rel/spline_c.c",
     "pool": {
       "...rodata.0": "lbl_1_rodata_6E20",
       "@67": "lbl_1_rodata_6E20",
@@ -32582,7 +32596,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/spline/fn_1_F7870.c",
+    "source": "rel/main_rel/spline_c/fn_1_F7870.c",
     "symbols": [
       "fn_1_F7870",
       "fn_1_F78AC",
@@ -32597,7 +32611,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "tu": "rel/main_rel/spline.c",
+    "tu": "rel/main_rel/spline_c.c",
     "collapsed": true,
     "pool": {
       "...bss.0": "lbl_1_bss_7F0A0"
@@ -32605,7 +32619,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/spline/fn_1_F7B2C.c",
+    "source": "rel/main_rel/spline_c/fn_1_F7B2C.c",
     "symbols": [
       "fn_1_F7B2C",
       "fn_1_F7B80",
@@ -32669,22 +32683,22 @@
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
-    "tu": "rel/main_rel/spline.c"
+    "tu": "rel/main_rel/spline_c.c"
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/spline/fn_1_F9CA0.c",
+    "source": "rel/main_rel/spline_c/fn_1_F9CA0.c",
     "symbols": [
       "fn_1_F9CA0"
     ],
     "status": "matching",
     "mw_version": null,
     "extra_cflags": [],
-    "tu": "rel/main_rel/spline.c"
+    "tu": "rel/main_rel/spline_c.c"
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/spline/fn_1_F9CD0.c",
+    "source": "rel/main_rel/spline_c/fn_1_F9CD0.c",
     "symbols": [
       "fn_1_F9CD0",
       "fn_1_F9D04",
@@ -32702,33 +32716,33 @@
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
-    "tu": "rel/main_rel/spline.c"
+    "tu": "rel/main_rel/spline_c.c"
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/spline/fn_1_F9E80.c",
+    "source": "rel/main_rel/spline_c/fn_1_F9E80.c",
     "symbols": [
       "fn_1_F9E80"
     ],
     "status": "matching",
     "mw_version": null,
     "extra_cflags": [],
-    "tu": "rel/main_rel/spline.c"
+    "tu": "rel/main_rel/spline_c.c"
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/spline/fn_1_F9EB0.c",
+    "source": "rel/main_rel/spline_c/fn_1_F9EB0.c",
     "symbols": [
       "fn_1_F9EB0"
     ],
     "status": "matching",
     "mw_version": null,
     "extra_cflags": [],
-    "tu": "rel/main_rel/spline.c"
+    "tu": "rel/main_rel/spline_c.c"
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/spline/fn_1_F9EE4.c",
+    "source": "rel/main_rel/spline_c/fn_1_F9EE4.c",
     "symbols": [
       "fn_1_F9EE4"
     ],
@@ -32739,11 +32753,11 @@
     ],
     "mw_version": null,
     "extra_cflags": [],
-    "tu": "rel/main_rel/spline.c"
+    "tu": "rel/main_rel/spline_c.c"
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/spline/fn_1_F9F2C.c",
+    "source": "rel/main_rel/spline_c/fn_1_F9F2C.c",
     "symbols": [
       "fn_1_F9F2C"
     ],
@@ -32754,11 +32768,11 @@
     ],
     "mw_version": null,
     "extra_cflags": [],
-    "tu": "rel/main_rel/spline.c"
+    "tu": "rel/main_rel/spline_c.c"
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/spline/fn_1_F9FB4.c",
+    "source": "rel/main_rel/spline_c/fn_1_F9FB4.c",
     "symbols": [
       "fn_1_F9FB4",
       "fn_1_F9FEC",
@@ -32775,11 +32789,11 @@
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
-    "tu": "rel/main_rel/spline.c"
+    "tu": "rel/main_rel/spline_c.c"
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/spline/fn_1_FA1A8.c",
+    "source": "rel/main_rel/spline_c/fn_1_FA1A8.c",
     "symbols": [
       "fn_1_FA1A8"
     ],
@@ -32790,11 +32804,11 @@
     ],
     "mw_version": null,
     "extra_cflags": [],
-    "tu": "rel/main_rel/spline.c"
+    "tu": "rel/main_rel/spline_c.c"
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/spline/fn_1_FA1D8.c",
+    "source": "rel/main_rel/spline_c/fn_1_FA1D8.c",
     "symbols": [
       "fn_1_FA1D8",
       "fn_1_FA450",
@@ -32813,7 +32827,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "tu": "rel/main_rel/spline.c",
+    "tu": "rel/main_rel/spline_c.c",
     "pool": {
       "...data.0": "lbl_1_data_3E910",
       "@39": "lbl_1_rodata_7478"

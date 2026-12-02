@@ -1724,3 +1724,45 @@ Uncertain:
 - The phys TU's end at `fn_1_E9680` rests on ghost.c's `.data` references and the 0x6B60 pool, not on a filename string.
 - Whether `phys.c` is the original name of the whole 82-function file is not proven. `"phys.c"` sits at `.data 0x3DDB4`, after `fn_1_E1A00`'s table.
 - The `phys.c` collapse itself (28 units, 21 pool maps) remains open.
+
+### `spline.c` was three TUs: `spline.c`, `spline_b.c`, `spline_c.c`
+
+The 133-function mapping `fn_1_F4F08`..`fn_1_FA69C` is now three files. `fn_1_F4E3C`, previously listed under `replay.c` in `tus.json` though already linked in a spline unit, joins `spline.c`.
+
+| File | `.text` | Functions | `.rodata` | `.data` | `.bss` |
+| --- | --- | --- | --- | --- | --- |
+| `spline.c` | `0xF4E3C..0xF5B88` | 15 | `0x6D68..0x6D88` | `0x3E8E0..0x3E8F0` | — |
+| `spline_b.c` (name unknown) | `0xF5B88..0xF75D8` | 13 | pool `0x6D88..0x6E20` | `0x3E8F0..0x3E910` | `0x7F028..0x7F050` |
+| `spline_c.c` (name unknown) | `0xF75D8..0xFA6C0` | 106 | pool from `0x6E20` | `0x3E910..0x3EF90` | from `0x7F050` |
+
+Evidence for each file:
+- **`spline.c`:**
+  - `fn_1_F4F08` passes the `"spline.c"` string at 0x3E8E0.
+  - `fn_1_F4E3C`, `fn_1_F4F08` and `fn_1_F5458` share the single deduplicated 2.0 at 0x6D6C.
+- **`spline_b.c`:**
+  - `fn_1_F5B88`, `fn_1_F5D94` and `fn_1_F65A0` address their literals through base 0x6D88.
+  - `fn_1_F70D0`..`fn_1_F7578` use `.bss` 0x7F028..0x7F03C and `.data` 0x3E8F0.
+- **`spline_c.c`:**
+  - `fn_1_F75D8` addresses base 0x6E20.
+  - `fn_1_F75D8` and later use `.bss` 0x7F050/0x7F0A0/0x7F0C0.
+  - `fn_1_FA1D8` reads `.data` 0x3E910 (the story/course/ghost/sound menu strings follow).
+
+Both pool starts are preceded by a zero alignment word (0x6D84, 0x6E1C): a new section starting on its own 8-byte alignment.
+
+Method:
+- `unit_split.py` cut the `fn_1_F4F08` unit (it spanned `fn_1_F4E3C`..`fn_1_F5D94`) at `fn_1_F5B88`, deriving each half's pool map from relocations.
+- `tu_split_file.py` then moved whole units into `spline_c.c` and `spline_b.c`.
+- Prologues were copied unchanged and `noprologue` flags kept (6 in `spline_c.c`).
+- Units go 1,588 -> 1,589 and pool maps are unchanged.
+- Data ownership is unchanged: the `lbl_1_rodata_6D68`, `lbl_1_data_3E8E0`/`3E910` and `lbl_1_bss_7F028`/`7F050`/`7F0A0`/`7F0C0` imports still own those bytes.
+
+Per-function regional coverage is identical for all 163 replay/spline functions. Japan and PAL still build 6 and 9 `spline_c` units from source.
+
+Verification:
+- All three builds and `dtk shasum -c` passed 16/16.
+- `fzgx lint` reported zero findings.
+
+Uncertain:
+- The original names of `spline_b.c` and `spline_c.c` are unknown.
+- Each copied prologue still carries the other files' externs.
+- `spline_c.c` is the largest of the three (106 functions, many small accessors on `lbl_1_bss_7F0C0`/`lbl_1_bss_84420`). It could hide a further cut that only a data-free scan can't see.

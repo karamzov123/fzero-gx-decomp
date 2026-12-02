@@ -3626,7 +3626,7 @@
    "file": "replay.c",
    "text": [
     993152,
-    1003272
+    1003068
    ],
    "data_sec": 5,
    "data": [
@@ -3666,8 +3666,7 @@
     "fn_1_F4794",
     "fn_1_F47A0",
     "fn_1_F47AC",
-    "fn_1_F4810",
-    "fn_1_F4E3C"
+    "fn_1_F4810"
    ],
    "confidence": {
     "text+data": 3,
@@ -3678,18 +3677,19 @@
   {
    "file": "spline.c",
    "text": [
-    1003272,
-    1025728
+    1003068,
+    1006472
    ],
    "data_sec": 5,
    "data": [
     256224,
-    257936
+    256240
    ],
    "anchor_refs": [
     1003272
    ],
    "functions": [
+    "fn_1_F4E3C",
     "fn_1_F4F08",
     "fn_1_F5458",
     "fn_1_F55C4",
@@ -3703,7 +3703,27 @@
     "fn_1_F5AF0",
     "fn_1_F5B38",
     "fn_1_F5B3C",
-    "fn_1_F5B84",
+    "fn_1_F5B84"
+   ],
+   "confidence": {
+    "text+data": 6,
+    "text-range": 140,
+    "data-vote": 0
+   }
+  },
+  {
+   "file": "spline_b.c",
+   "text": [
+    1006472,
+    1013208
+   ],
+   "data_sec": 5,
+   "data": [
+    256240,
+    256272
+   ],
+   "anchor_refs": [],
+   "functions": [
     "fn_1_F5B88",
     "fn_1_F5D94",
     "fn_1_F65A0",
@@ -3716,7 +3736,27 @@
     "fn_1_F73A8",
     "fn_1_F755C",
     "fn_1_F7568",
-    "fn_1_F7578",
+    "fn_1_F7578"
+   ],
+   "confidence": {
+    "text+data": 13,
+    "text-range": 0,
+    "data-vote": 0
+   }
+  },
+  {
+   "file": "spline_c.c",
+   "text": [
+    1013208,
+    1025728
+   ],
+   "data_sec": 5,
+   "data": [
+    256272,
+    257936
+   ],
+   "anchor_refs": [],
+   "functions": [
     "fn_1_F75D8",
     "fn_1_F7870",
     "fn_1_F78AC",
@@ -3825,8 +3865,8 @@
     "fn_1_FA69C"
    ],
    "confidence": {
-    "text+data": 6,
-    "text-range": 140,
+    "text+data": 106,
+    "text-range": 0,
     "data-vote": 0
    }
   },
