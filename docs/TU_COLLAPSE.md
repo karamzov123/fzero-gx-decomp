@@ -1356,3 +1356,27 @@ Marked devices (3, all `WARNING: compiler-diff device`):
 
 Uncertain: what the original pad access was, and what the two stripped functions contained. `fn_1_CC5C`'s doubled `p == END` test (`PRINT_VALUE2`) and the editor's byte-pointer `ADVANCE`
 come from the matched block unchanged. The Shift-JIS menu strings are hex escapes with English glosses.
+
+### `get_line.c` builds whole with the module's own flags; an auto-inlined helper explains its first literal (2026-12-02)
+
+`get_line.c` (`.text` 0x106EB0..0x107900, 4 functions: the course-line debug probe and its sample buffer `il`) is one source file and one unit, GC/1.3.2 with main_rel's
+default flags (`-inline auto`). It defines `.rodata` 0x7A48..0x7AB8 (cut from `lbl_1_rodata_77F8.c` with `data_split.py`), `.data` 0x3F428..0x3F510 (the `s16` -1 and the
+`OSPanic`/`printf` strings as string literals) and `.bss` 0x86EC0..0x86ED0 natively. Retired: 2 pool-mapped code units (1054 -> 1053, pool 454 -> 452), 4 data units (574 -> 570),
+the `.bss` layout primer, the `.fzgxpool` literal primer and every `fzgx_obj_*`/`fzgx_pad_*` object (36 references). No compiler-diff device is added.
+
+- **The first literal.** Retail `.rodata` starts with the int-to-double constant 0x4330000080000000, before `fn_1_106EB0`'s 256.0 and 0.0f. Inside one function MWCC
+  creates conversion constants after the function's float literals (retail `fn_1_1071E8` converts `u32` in its first statement, and its 2^52 constant is the last
+  literal of the file), so something compiled before `fn_1_106EB0` converts an `int`. A small static helper `get_line_pos` (the floored position, used by the init
+  block and the main body) does it: under `-inline auto` MWCC inlines it at both uses and still emits its own copy first, which the link strips. A probe confirms
+  that `-inline auto` both inlines a small static function and emits it. The helper is in `strip_allow.txt` as a compiler artefact, not a device. An explicit `inline`
+  helper, a non-static or `extern inline` definition, an `inline` definition after a plain prototype, `-inline all`/`smart`/`level=8` and deferred inlining all fail
+  (an out-of-line copy is either not emitted, or it is called instead of inlined).
+- **`.bss` order.** `u8 *lbl_1_bss_86EC0 = NULL;` emits the buffer pointer first; first access gives the rest (`86EC4` flag, `86EC5`..`86EC7`, `86EC8` last position, `86ECC`
+  sample index, `86ECE` last sample). dtk's 8-byte `lbl_1_bss_86EC4` is five objects; `sync_symbols.py` wrote them.
+- **Kept from the matched blocks:** the init stays a `static inline` helper (written directly in `fn_1_106EB0` it costs 4 instructions); `fn_1_1071E8` still needs
+  `opt_lifetimes off`, `opt_dead_assignments off` and its existing `volatile` first load (34, 77 and 6 differing instructions without them). The first two sample reads are
+  spelled `base + (i + row * 512)` and the later ones `base + i + row * 512`, as in retail.
+
+Regions: the file matches GFZJ01 and GFZP01 too (all four functions, relocations masked), but `region_config.py` does not pair USA `lbl_1_bss_7AC88` (an external
+read by `fn_1_1071E8`; JP 0x7AC48 is `rgn_lbl_1_bss_7AC48`, PAL 0x7B9A8 is unnamed) and refuses the unit ("1 of 4 functions differ"). The unit is GFZE01-only, the same
+regional coverage as the units it replaces. Next: teach the pairing about `lbl_1_bss_7AC88` (also read by `coli.c`, `coli_b.c`, `enemy_ctrl.c` and `stcoli.c`).

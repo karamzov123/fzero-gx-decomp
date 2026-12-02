@@ -274,8 +274,11 @@ rel/main_rel/bg_common/fn_1_104710.c:
 rel/main_rel/bg_common/fn_1_105724.c:
 	.text       start:0x00105724 end:0x00105AB8 align:4
 
-rel/main_rel/get_line/fn_1_106EB0.c:
-	.text       start:0x00106EB0 end:0x001071E8 align:4
+rel/main_rel/get_line.c:
+	.text       start:0x00106EB0 end:0x00107900 align:4
+	.rodata     start:0x00007A48 end:0x00007AB8 align:8
+	.data       start:0x0003F428 end:0x0003F510 align:8
+	.bss        start:0x00086EC0 end:0x00086ED0 align:8
 
 rel/main_rel/archive/fn_1_12A290.c:
 	.text       start:0x0012A290 end:0x0012A2D0 align:4
@@ -1297,9 +1300,6 @@ rel/main_rel/effect_car/fn_1_6AF70.c:
 rel/main_rel/sel_static_disp_c/fn_1_1507C4.c:
 	.text       start:0x001507C4 end:0x00150D3C align:4
 
-rel/main_rel/get_line/fn_1_1071E8.c:
-	.text       start:0x001071E8 end:0x00107900 align:4
-
 rel/main_rel/ghost/fn_1_F0168.c:
 	.text       start:0x000F0168 end:0x000F0508 align:4
 
@@ -1492,9 +1492,6 @@ rel/main_rel/data/lbl_1_bss_8FE80.c:
 
 rel/main_rel/data/lbl_1_bss_8FEA0.c:
 	.bss        start:0x0008FEA0 end:0x0008FEA4 align:32
-
-rel/main_rel/data/lbl_1_data_3F428.c:
-	.data       start:0x0003F428 end:0x0003F510 align:8
 
 
 
@@ -2175,9 +2172,6 @@ rel/main_rel/data/lbl_1_bss_85298.c:
 rel/main_rel/data/lbl_1_bss_854B8.c:
 	.bss        start:0x000854B8 end:0x00086EC0 align:8
 
-rel/main_rel/data/lbl_1_bss_86EC0.c:
-	.bss        start:0x00086EC0 end:0x00086ED0 align:32
-
 rel/main_rel/data/lbl_1_bss_6F1E0.c:
 	.bss        start:0x0006F1E0 end:0x0006F2C8 align:32
 
@@ -2364,13 +2358,7 @@ rel/main_rel/data/lbl_1_rodata_7650.c:
 	.rodata     start:0x00007650 end:0x000076A8 align:8
 
 rel/main_rel/data/lbl_1_rodata_77F8.c:
-	.rodata     start:0x000077F8 end:0x00007A50 align:8
-
-rel/main_rel/data/lbl_1_rodata_7A50.c:
-	.rodata     start:0x00007A50 end:0x00007A58 align:8
-
-rel/main_rel/data/lbl_1_rodata_7A58.c:
-	.rodata     start:0x00007A58 end:0x00007AB8 align:8
+	.rodata     start:0x000077F8 end:0x00007A48 align:8
 
 rel/main_rel/data/lbl_1_rodata_8160.c:
 	.rodata     start:0x00008160 end:0x000083C0 align:8

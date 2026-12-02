@@ -58,3 +58,4 @@ _half$localstatic3$sqrtf  # msl/math.h, the weak constants of sqrtf
 _three$localstatic4$sqrtf  # msl/math.h
 camera_c_stripped_pers  # camera_c.c, WARNING: compiler-diff device. Dead function that places 55.0f at .rodata 0x40C. Retail has no copy
 camera_c_stripped_half  # camera_c.c, WARNING: compiler-diff device. Dead function that places 0.5f at .rodata 0x4A0. Retail has no copy
+get_line_pos  # get_line.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
