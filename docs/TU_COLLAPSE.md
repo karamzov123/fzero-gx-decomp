@@ -1896,3 +1896,59 @@ Verification:
 - All 5 direct units verified 100.0% code/data match in `report.json` (194/194 functions).
 - All three regional builds (`GFZE01`, `GFZJ01`, `GFZP01`) and explicit `dtk shasum -q -c` passed 16/16.
 - `fzgx lint` reported zero findings.
+
+### `bg_cas_c.c` builds whole in all regions and owns its pool, `.data` and `.bss`
+
+`bg_cas_c.c` (`fn_1_FC414`..`fn_1_FE5C4`, 23 functions) is now one direct GC/1.3.2 unit with the module's default flags. It owns `.text 0xFC414..0xFE5E0`, `.rodata 0x7600..0x76A8`, `.data 0x3EFA8..0x3EFB8` and `.bss 0x850C0..0x85250`. USA, Japan and PAL all link the compiled object.
+
+Before this change, USA built it from 6 block units. Five of them carried pool maps (23 entries). Japan and PAL built it from 15 `noprologue` fragments in `bg_cas_c_regional.c`, and Japan also used the USA `fn_1_FD3A8` unit. Its data came from 10 data-import units: `lbl_1_rodata_7600/7608/7620/7638/7648/7650`, `lbl_1_data_3EFA8` and `lbl_1_bss_850C0/850D8/850E0`.
+
+Evidence for the ranges:
+- `.rodata`: the retail REL relocations into `0x7600..0x76A8` come only from these functions. `bg_cas_d.c`'s pool base is `0x76A8`.
+- The whole-TU compile reproduces all 0xA8 bytes in retail order, in all three regions.
+- `.data`: only `fn_1_FCA10`, `fn_1_FCF74`, `fn_1_FCFA4` and `fn_1_FD3A8` reference `0x3EFA8`/`0x3EFB0`. `bg_cas.c` (`fn_1_FB798`) owns `0x3EF90`/`0x3EF9C`, and `cloth.c` begins at `0x3EFB8`.
+- `tus.json` gave all four `bg_cas*` files an empty `.data` range at `0x3F17C`. Their ranges are corrected, and `cloth.c` now starts at `0x3EFB8`.
+- `.bss`: every relocation into `0x850C0..0x85250` comes from these functions.
+
+Retired:
+- 5 pool maps (pool-mapped units 411 -> 406). Code units fell 1,027 -> 1,022.
+- The 3 USA and 1 regional `.fzgxpool` primer sections.
+- 10 `fzgx_obj_*`/`__fzgx_offset_*` scaffolding names.
+- 17 `noprologue` blocks, `bg_cas_c_regional.c` and its 15 regional fragments.
+- 10 data-import units (41 import records), so data units fell 548 -> 538.
+- `fn_1_FD3A8`'s `opt_lifetimes off` pragma.
+- Every primer `volatile` sink, and `fn_1_FCFA4`'s `volatile` byte reload, which a plain `++lbl_1_data_3EFB0[i]` replaces. The one `volatile` left is the GX FIFO port, which no longer hardcodes `0xCC008000`.
+
+Source shapes that matched (GC/1.3.2 laws, measured with the whole-TU compile):
+- **`.bss` order:** `lbl_1_bss_850C0..850D0` are seven separate `= 0` file-scope objects, not one struct. `= 0` objects go first in `.bss`, ahead of the first-access-ordered rest. This also gives retail's by-name `lis; stb X@l` for the `850C6` flag.
+- **Unfolded `0.0f * x`:** a literal `0.0f * d` folds away, but retail keeps the multiply. `cas_depth(0.0f)`, a `static inline` lerp, keeps it.
+- **`fn_1_FD3A8`'s FPR coloring:** the remaining v9 f31/f27 coloring flip came from the `GXInitTexObjLOD` `0.0f` literal arguments. A reload through a pool pointer reproduced it, but no plain C spelling did. The existing locked-cache kernel `mathutil_mtxA_translate_z` (`include/mathutil_mtxA_translate_col.h`) replaces both open-coded translate blocks. With it the function matches with natural literals and no pragma. The header already recorded this function as a user.
+- **Retail `fn_1_FCFA4` reads `.rodata 0x7608`**, the first `0xFFFFFFFF` aggregate, created between `fn_1_FC414`'s literals and `fn_1_FC51C`'s. A `static inline cas_set_white` defined there gives exactly that reference. An aggregate written inside `fn_1_FCFA4` creates and reads its own copy instead. The relocation table caught this; the masked per-function compare did not. Check every relocation target (`.fzgx/t3/relchk.py`-style), not only code words.
+- `fn_1_FD844`'s `{0, 1, 0}` up vector is a `static inline` helper defined before `fn_1_FD3A8`. That is where retail's `0x763C` sits.
+- `fn_1_FDC00`'s callees take an `s32` argument (from their declarations elsewhere). Unprototyped calls promoted the float.
+- `fn_1_FD388` forwards both of its arguments to `fn_1_FD3A8`.
+
+Added 3 marked devices, all listed in `strip_allow.txt`:
+- `bg_cas_c_stripped_0` creates the unread `0xFFFFFFFF` aggregate at `0x7638`.
+- `bg_cas_c_stripped_1` and `_2` create `0x7660..0x76A8`, the unread literals of stripped code:
+  - `{0,0,5}` and `{0,0,0}`;
+  - 0.35f and 0.01f;
+  - the u32->float constant;
+  - `0xFFFFFFFF`;
+  - 28 zero bytes.
+- An aggregate created after scalars needs a second function, because aggregates are created before scalars within one function.
+
+Regions: the whole object matches every function and every relocation target in Japan and PAL. In those regions `cloth.c` is still a retail auto object, which dtk aligned to 8. That put the next `.bss` 8 bytes early, because retail's `cloth.o` `.bss` is 16-aligned (as its USA compile shows). The old import unit hid this by sizing `lbl_1_bss_85224` to 0x2C. `lbl_1_bss_85250` now carries `align:16` in `config/GFZJ01|GFZP01/main_rel/symbols.txt`, a hand edit like the `bg_aur` blr names, because `region_config.py` writes no object alignment.
+
+Verification:
+- Per function, all 23 functions match in USA, Japan and PAL.
+- Each region's relocation-target check covers 420 `.text` relocations, all equal to retail.
+- `.rodata` is byte-exact.
+- All three builds and `dtk shasum -c` pass 16/16.
+- `fzgx lint` reports zero findings.
+
+Uncertain:
+- The stripped bodies behind the three stubs are unknown.
+- Whether `0x7638` is a stripped function's literal or an unread aggregate inside `fn_1_FCFA4` is undecided.
+- The `cas_set_white`/`cas_depth`/`cas_up_vector` helper names and the `Cas*` field names are descriptive.
+- `region_config.py` should eventually carry object alignment, so the `align:16` hand edit survives a regeneration. A trial regeneration also rewrote 109 unrelated `matching_for` lists, so it was not used here.
