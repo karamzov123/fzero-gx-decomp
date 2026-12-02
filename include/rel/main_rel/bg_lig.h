@@ -93,7 +93,4 @@ extern u8 lbl_1_data_3DBE8[0x9];
 // lbl_1_data_3DBF4: .data size 0x11, 1 refs from bg_lig.c (own data block)
 extern u8 lbl_1_data_3DBF4[0x11];
 
-// lbl_1_data_3DC38: .data size 0x18, 1 refs from bg_lig.c (own data block)
-extern u8 lbl_1_data_3DC38[0x18];
-
 #endif  // REL_MAIN_REL_BG_LIG_H

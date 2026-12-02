@@ -642,10 +642,10 @@ rel/main_rel/live_camera/fn_1_12620.c:
 rel/main_rel/sel_static_disp/fn_1_1332FC.c:
 	.text       start:0x001332FC end:0x00134EE4 align:4
 
-rel/main_rel/bg_lig/fn_1_D5C70.c:
+rel/main_rel/bg_lig.c:
 	.text       start:0x000D5C70 end:0x000D6748 align:4
-	.rodata     start:0x00006328 end:0x00006358 align:8
-	.data       start:0x0003DBE8 end:0x0003DC38 align:8
+	.rodata     start:0x00006328 end:0x00006360 align:8
+	.data       start:0x0003DBE8 end:0x0003DC50 align:8
 
 rel/main_rel/sel_static_disp/fn_1_14108C.c:
 	.text       start:0x0014108C end:0x00141338 align:4
@@ -2239,10 +2239,6 @@ rel/main_rel/data/lbl_1_data_33FF0.c:
 rel/main_rel/data/lbl_1_data_49B08.c:
 	.data       start:0x00049B08 end:0x0004C788 align:8
 
-rel/main_rel/data/lbl_1_data_3DC38.c:
-	.data       start:0x0003DC38 end:0x0003DC50 align:8
-
-
 rel/main_rel/avline/fn_1_57714.c:
 	.text       start:0x00057714 end:0x000584AC align:4
 	.data       start:0x0001C670 end:0x0001C698 align:8
@@ -2290,9 +2286,6 @@ rel/main_rel/mdlload/fn_1_D35D4.c:
 	.rodata     start:0x00006168 end:0x00006324 align:8
 	.data       start:0x0003DBD8 end:0x0003DBE8 align:8
 	.bss        start:0x0007AD60 end:0x0007AD78 align:8
-
-rel/main_rel/data/lbl_1_rodata_6358.c:
-	.rodata     start:0x00006358 end:0x00006360 align:8
 
 rel/main_rel/data/lbl_1_rodata_6780.c:
 	.rodata     start:0x00006780 end:0x00006D60 align:8

@@ -1,13 +1,11 @@
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_lig.h"
+#include "sdk_addresses.h"
 
 extern void fn_80008BA8(void *arg0, void *arg1, int arg2);
 extern u32 lbl_801A66A0;
-extern u32 lbl_1_rodata_6358;
 
-/* fzgx:begin fn_1_D5C70 */
-#include "sdk_addresses.h"
 
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern u32 lbl_801A63C0;
@@ -114,9 +112,7 @@ s32 fn_1_D5C70(u32 arg0, u32 *arg1) {
     }
     return 1;
 }
-/* fzgx:end fn_1_D5C70 */
 
-/* fzgx:begin fn_1_D5FA8 */
 typedef union PPCWGPipe {
 u8 u8;
 u16 u16;
@@ -151,7 +147,6 @@ extern void fn_80072864(u32);
 extern void fn_8007245C(u32);
 extern u32 fn_800371F8(u32, void *);
 extern void fn_8003462C(u32, u32, u32);
-extern u32 lbl_801A66C8;
 typedef struct HeapBlock {
 struct HeapBlock *prev;
 struct HeapBlock *next;
@@ -261,96 +256,68 @@ head = head->next;
 }
 }
 }
-/* fzgx:end fn_1_D5FA8 */
 
-/* fzgx:begin fn_1_D6680 */
 // fn_1_D6680: returns a constant.
 int fn_1_D6680(void) {
     return 0;
 }
-/* fzgx:end fn_1_D6680 */
 
-/* fzgx:begin fn_1_D6688 */
 // fn_1_D6688: returns a constant.
 int fn_1_D6688(void) {
     return 1;
 }
-/* fzgx:end fn_1_D6688 */
 
-/* fzgx:begin fn_1_D6690 */
 // fn_1_D6690: returns a constant.
 int fn_1_D6690(void) {
     return 0;
 }
-/* fzgx:end fn_1_D6690 */
 
-/* fzgx:begin fn_1_D6698 */
 // fn_1_D6698: returns a constant.
 int fn_1_D6698(void) {
     return 0;
 }
-/* fzgx:end fn_1_D6698 */
 
-/* fzgx:begin fn_1_D66A0 */
 // fn_1_D66A0: returns a constant.
 int fn_1_D66A0(void) {
     return 0;
 }
-/* fzgx:end fn_1_D66A0 */
 
-/* fzgx:begin fn_1_D66A8 */
 // fn_1_D66A8: returns a constant.
 int fn_1_D66A8(void) {
     return 0;
 }
-/* fzgx:end fn_1_D66A8 */
 
-/* fzgx:begin fn_1_D66B0 */
 // fn_1_D66B0: returns a constant.
 int fn_1_D66B0(void) {
     return 0;
 }
-/* fzgx:end fn_1_D66B0 */
 
-/* fzgx:begin fn_1_D66B8 */
 // fn_1_D66B8: empty in retail (single blr).
 void fn_1_D66B8(void) {
 }
-/* fzgx:end fn_1_D66B8 */
 
-/* fzgx:begin fn_1_D66BC */
 int fn_1_D66BC(void *unused, void *arg)
 {
-    fn_80008BA8(arg, lbl_1_data_3DC38, 0x10);
+    /* Shift-JIS: アミューズメント. The caller gets the 16 encoded bytes. */
+    static char label[] __attribute__((aligned(8))) =
+        "\x83\x41\x83\x7E\x83\x85\x81\x5B\x83\x59\x83\x81\x83\x93\x83\x67";
+
+    fn_80008BA8(arg, label, sizeof(label) - 1);
     return 1;
 }
-/* fzgx:end fn_1_D66BC */
 
-/* fzgx:begin fn_1_D66F4 */
 // fn_1_D66F4: empty in retail (single blr).
 void fn_1_D66F4(void) {
 }
-/* fzgx:end fn_1_D66F4 */
 
-/* fzgx:begin fn_1_D66F8 */
-struct fn_1_D66F8_Arg1 {
-    u8 unk_0;
-};
-struct fn_1_D66F8_Arg2 {
-    u8 unk_0;
-};
 void fn_1_D66F8(u8 arg0, u8 *arg1, s8 *arg2) {
-    u32 sp8;
+    u8 table[4] = { 6, 2, 5, 4 };
 
-    sp8 = lbl_1_rodata_6358;
-    (*arg1) = *((((u8 *)(&sp8) + arg0)));
-    (*arg2) = (lbl_801A66A0 / ((arg0 + 1) * 0x1E)) & 3;
+    *arg1 = table[arg0];
+    *arg2 = (lbl_801A66A0 / ((arg0 + 1) * 0x1E)) & 3;
 }
-/* fzgx:end fn_1_D66F8 */
 
-/* fzgx:begin fn_1_D6740 */
 // fn_1_D6740: returns a constant.
 int fn_1_D6740(void) {
     return 1;
 }
-/* fzgx:end fn_1_D6740 */
