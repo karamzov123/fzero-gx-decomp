@@ -1559,3 +1559,9 @@ Two additional USA probes reproduced the generated objects but not the retail te
 Removed three generated source paths and 34 block wrappers, retaining all existing GC/1.3.2 settings, storage ownership and split boundaries. The direct compiler objects match both their previous generated builds and the corresponding retail splits: 34 function extents, 7,780 text bytes, 315 text relocations, 103 initialized-data relocations, and section bytes and BSS extents with the measured tail alignment. Japan and PAL still select retail. All three builds and explicit retail hash checks passed 16/16; `fzgx lint` reported zero findings.
 
 These conversions do not establish the original filenames for `enemy_ctrl_c.c` and `ranking_b.c` or resolve the discrepancy between the wider heuristic `ranking_b.c` data range and its verified split. `alloc.c` also passed a USA direct-object baseline probe but was left untouched because another worktree contains changes to the file.
+
+### Four more `main_rel` translation units build directly
+
+Converted `game_b.c`, `bg_tow.c`, `prog.c`, and `prog_b.c` without moving any split boundaries or changing code, assembly, compiler settings, or data ownership. Removed four generated source paths and 55 block wrappers. The USA objects match their previous generated objects and retail: 55 function extents, 510 text relocations and 68 data/read-only relocations, including the pointer-rich `prog.c` literal pool. Section contents and BSS extents agree after the measured tail alignment. Japan and PAL both retain and match the eight-function `prog_b.c` source object; the other three remain USA-only. All three regional builds and hash sets passed 16/16; `fzgx lint` reported zero findings.
+
+This pass does not establish original filenames for the descriptive `_b` units. `motasglist.c` was skipped because upstream PR #22 touches its source and adds a unit mapped to it.

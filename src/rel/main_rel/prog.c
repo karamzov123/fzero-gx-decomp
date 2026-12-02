@@ -101,25 +101,18 @@ s32 lbl_1_bss_6F600;
 static ProgScan lbl_1_bss_6F5F8;
 ProgScan *lbl_1_data_341B8 = &lbl_1_bss_6F5F8;
 
-/* fzgx:begin fn_1_A5D88 */
 u16 fn_1_A5D88(void) {
     return lbl_801A6CF4->fbWidth;
 }
-/* fzgx:end fn_1_A5D88 */
 
-/* fzgx:begin fn_1_A5D9C */
 u16 fn_1_A5D9C(void) {
     return lbl_801A6CF4->efbHeight;
 }
-/* fzgx:end fn_1_A5D9C */
 
-/* fzgx:begin fn_1_A5DB0 */
 u16 fn_1_A5DB0(void) {
     return lbl_801A6CF4->xfbHeight;
 }
-/* fzgx:end fn_1_A5DB0 */
 
-/* fzgx:begin fn_1_A5DC4 */
 // Return whether relocation processing is in one of the active states.
 s8 fn_1_A5DC4(void) {
     if ((s32)lbl_1_bss_6F5F0 == 1 || (s32)lbl_1_bss_6F5F0 == 2) {
@@ -127,9 +120,7 @@ s8 fn_1_A5DC4(void) {
     }
     return 0;
 }
-/* fzgx:end fn_1_A5DC4 */
 
-/* fzgx:begin fn_1_A5DEC */
 void fn_1_A5DEC(void) {
     u32 ticks;
     u32 start;
@@ -152,9 +143,7 @@ void fn_1_A5DEC(void) {
     }
     lbl_1_data_341B8->enabled = 0;
 }
-/* fzgx:end fn_1_A5DEC */
 
-/* fzgx:begin fn_1_A5EFC */
 void fn_1_A5EFC(void) {
     lbl_1_bss_6F5F0 = 0;
     if ((s32)lbl_1_data_341B8->enabled != 0) {
@@ -163,9 +152,7 @@ void fn_1_A5EFC(void) {
         lbl_1_data_341B8->timer = 600;
     }
 }
-/* fzgx:end fn_1_A5EFC */
 
-/* fzgx:begin fn_1_A5F44 */
 void fn_1_A5F44(void) {
     char *displayIn[6] = {"Would you like to display in", "", "", "", "",
                           "\203v\203\215\203O\203\214\203b\203V\203u\203\202\201[\203h\202\305"};
@@ -230,9 +217,7 @@ void fn_1_A5F44(void) {
         return;
     }
 }
-/* fzgx:end fn_1_A5F44 */
 
-/* fzgx:begin fn_1_A6480 */
 s32 fn_1_A6480(void) {
     s32 buttonA;
     s32 buttonB;
@@ -298,9 +283,7 @@ s32 fn_1_A6480(void) {
     }
     return 0;
 }
-/* fzgx:end fn_1_A6480 */
 
-/* fzgx:begin fn_1_A66FC */
 // Records the reset state and performs the appropriate relocation startup or recovery.
 s32 fn_1_A66FC(s32 value) {
     s32 result;
@@ -328,9 +311,7 @@ s32 fn_1_A66FC(s32 value) {
     }
     return result;
 }
-/* fzgx:end fn_1_A66FC */
 
-/* fzgx:begin fn_1_A67E8 */
 void fn_1_A67E8(void) {
     s32 mode;
     s32 next;
@@ -347,9 +328,7 @@ void fn_1_A67E8(void) {
     lbl_1_bss_6F5F0 = mode;
     fn_1_A6870(&lbl_1_bss_6F5F0);
 }
-/* fzgx:end fn_1_A67E8 */
 
-/* fzgx:begin fn_1_A6840 */
 void fn_1_A6840(u32 value) {
     u32 *value_ptr;
 
@@ -357,9 +336,7 @@ void fn_1_A6840(u32 value) {
     *value_ptr = value & 0xff;
     fn_1_A6870(value_ptr);
 }
-/* fzgx:end fn_1_A6840 */
 
-/* fzgx:begin fn_1_A6870 */
 void fn_1_A6870(u32 *mode) {
     GXRenderModeObj *rmode;
     s32 tv;
@@ -463,9 +440,7 @@ void fn_1_A6870(u32 *mode) {
         lbl_801A66B0[3] = 0;
     }
 }
-/* fzgx:end fn_1_A6870 */
 
-/* fzgx:begin fn_1_A6E68 */
 void fn_1_A6E68(void) {
     if (448.0f == lbl_801A6CF4->xfbHeight) {
         fn_1_A9868();
@@ -480,21 +455,15 @@ void fn_1_A6E68(void) {
         fn_1_AA538();
     }
 }
-/* fzgx:end fn_1_A6E68 */
 
-/* fzgx:begin fn_1_A6F10 */
 u32 *fn_1_A6F10(void) {
     return &lbl_1_bss_6F5F0;
 }
-/* fzgx:end fn_1_A6F10 */
 
-/* fzgx:begin fn_1_A6F1C */
 u32 fn_1_A6F1C(void) {
     return lbl_1_bss_6F5F0;
 }
-/* fzgx:end fn_1_A6F1C */
 
-/* fzgx:begin fn_1_A6F2C */
 s32 fn_1_A6F2C(void) {
     s32 result = 0;
     s8 state;
@@ -508,9 +477,7 @@ s32 fn_1_A6F2C(void) {
 
     return result;
 }
-/* fzgx:end fn_1_A6F2C */
 
-/* fzgx:begin fn_1_A6F6C */
 s32 fn_1_A6F6C(void) {
     s32 result = 0;
 
@@ -522,11 +489,8 @@ s32 fn_1_A6F6C(void) {
 
     return result;
 }
-/* fzgx:end fn_1_A6F6C */
 
-/* fzgx:begin fn_1_A6FA0 */
 void fn_1_A6FA0(void) {
     fn_1_4A00(0, 0x3c, lbl_1_bss_6F5F4);
     lbl_1_data_341B8->state = 5;
 }
-/* fzgx:end fn_1_A6FA0 */

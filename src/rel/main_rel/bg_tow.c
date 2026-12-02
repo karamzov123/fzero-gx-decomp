@@ -102,13 +102,10 @@ static inline f32 bg_tow_randf(void) {
     return (f32)(s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f;
 }
 
-/* fzgx:begin fn_1_153988 */
 // fn_1_153988: empty in retail (single blr).
 void fn_1_153988(void) {
 }
-/* fzgx:end fn_1_153988 */
 
-/* fzgx:begin fn_1_15398C */
 // Prepares the shared background object and advances the background system.
 void fn_1_15398C(void) {
     BgTowWork *work = (BgTowWork *)lbl_1_data_2A7E0.unk_3C;
@@ -117,9 +114,7 @@ void fn_1_15398C(void) {
     fn_1_153D48(work);
     fn_1_9A508();
 }
-/* fzgx:end fn_1_15398C */
 
-/* fzgx:begin fn_1_1539D0 */
 // Calls initialization, then loops calling two functions for each item
 void fn_1_1539D0(void) {
     int count = fn_1_58C4();
@@ -130,9 +125,7 @@ void fn_1_1539D0(void) {
         fn_1_627C(i);
     }
 }
-/* fzgx:end fn_1_1539D0 */
 
-/* fzgx:begin fn_1_153A28 */
 void fn_1_153A28(void) {
     BgTowWork *work;
     int count;
@@ -149,15 +142,11 @@ void fn_1_153A28(void) {
     }
     fn_1_153B24(work);
 }
-/* fzgx:end fn_1_153A28 */
 
-/* fzgx:begin fn_1_153AAC */
 // fn_1_153AAC: empty in retail (single blr).
 void fn_1_153AAC(void) {
 }
-/* fzgx:end fn_1_153AAC */
 
-/* fzgx:begin fn_1_153AB0 */
 // Initializes the background Aurora object.
 void fn_1_153AB0(void) {
     BgTowWork *work = (BgTowWork *)lbl_1_data_2A7E0.unk_3C;
@@ -166,15 +155,11 @@ void fn_1_153AB0(void) {
     fn_1_1540B0(work);
     fn_1_9AD88();
 }
-/* fzgx:end fn_1_153AB0 */
 
-/* fzgx:begin fn_1_153AF4 */
 // fn_1_153AF4: empty in retail (single blr).
 void fn_1_153AF4(void) {
 }
-/* fzgx:end fn_1_153AF4 */
 
-/* fzgx:begin fn_1_153AF8 */
 // Clears the first entry and any following entries selected by its count.
 void fn_1_153AF8(BgTowWork *work) {
     int i;
@@ -184,9 +169,7 @@ void fn_1_153AF8(BgTowWork *work) {
         work->windows[i] = NULL;
     }
 }
-/* fzgx:end fn_1_153AF8 */
 
-/* fzgx:begin fn_1_153B24 */
 void fn_1_153B24(BgTowWork *work) {
     s32 i;
 
@@ -216,9 +199,7 @@ void fn_1_153B24(BgTowWork *work) {
         }
     }
 }
-/* fzgx:end fn_1_153B24 */
 
-/* fzgx:begin fn_1_153C60 */
 void fn_1_153C60(BgTowWork *work) {
     s32 i;
     BgTowObj *obj;
@@ -243,16 +224,12 @@ void fn_1_153C60(BgTowWork *work) {
         }
     }
 }
-/* fzgx:end fn_1_153C60 */
 
-/* fzgx:begin fn_1_153D48 */
 // Clears the Aurora background data region.
 void fn_1_153D48(BgTowWork *work) {
     fn_80008BEC(&work->search, 0, sizeof(BgTowSearch));
 }
-/* fzgx:end fn_1_153D48 */
 
-/* fzgx:begin fn_1_153D74 */
 #include "mathutil_lc.h"
 void fn_1_153D74(BgTowWork *work) {
     BgTowSearch *search = &work->search;
@@ -335,9 +312,7 @@ void fn_1_153D74(BgTowWork *work) {
         psvec_add(&search->pos[i].x, &d.x, &search->pos[i].x);
     }
 }
-/* fzgx:end fn_1_153D74 */
 
-/* fzgx:begin fn_1_1540B0 */
 void fn_1_1540B0(BgTowWork *work) {
     s32 i;
     BgTowSearch *search;
@@ -355,9 +330,7 @@ void fn_1_1540B0(BgTowWork *work) {
         fn_1_154164(work, &zero, search->camPointMtx[i], 1);
     }
 }
-/* fzgx:end fn_1_1540B0 */
 
-/* fzgx:begin fn_1_154164 */
 void fn_1_154164(BgTowWork *work, const BgTowVec *offset, void *rotation, s32 all) {
     f32 *pos;
     BgTowObj *part;
@@ -401,9 +374,7 @@ void fn_1_154164(BgTowWork *work, const BgTowVec *offset, void *rotation, s32 al
         fn_1_9BBE4(part, 0, 0, mtx);
     }
 }
-/* fzgx:end fn_1_154164 */
 
-/* fzgx:begin fn_1_1543E8 */
 u32 fn_1_1543E8(s32 kind, void **source) {
     BgTowWork *work = (BgTowWork *)lbl_1_data_2A7E0.unk_3C;
 
@@ -417,9 +388,7 @@ u32 fn_1_1543E8(s32 kind, void **source) {
 
     return 1;
 }
-/* fzgx:end fn_1_1543E8 */
 
-/* fzgx:begin fn_1_154410 */
 s32 fn_1_154410(s32 kind, BgTowObj *obj) {
     BgTowWork *work = (BgTowWork *)lbl_1_data_2A7E0.unk_3C;
     BgTowSearch *search;
@@ -479,4 +448,3 @@ s32 fn_1_154410(s32 kind, BgTowObj *obj) {
     }
     return 1;
 }
-/* fzgx:end fn_1_154410 */

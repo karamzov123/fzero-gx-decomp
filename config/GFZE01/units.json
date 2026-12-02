@@ -17705,7 +17705,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/bg_tow/fn_1_153988.c",
+    "source": "rel/main_rel/bg_tow.c",
     "symbols": [
       "fn_1_153988",
       "fn_1_15398C",
@@ -17729,8 +17729,7 @@
       "GFZE01"
     ],
     "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/bg_tow.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -27541,7 +27540,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/game_b/fn_1_40F54.c",
+    "source": "rel/main_rel/game_b.c",
     "symbols": [
       "fn_1_40F54",
       "fn_1_40F78",
@@ -27562,8 +27561,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/game_b.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -30225,7 +30223,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/prog/fn_1_A5D88.c",
+    "source": "rel/main_rel/prog.c",
     "symbols": [
       "fn_1_A5D88",
       "fn_1_A5D9C",
@@ -30251,12 +30249,11 @@
       "GFZE01"
     ],
     "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/prog.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/prog_b/fn_1_A6FE8.c",
+    "source": "rel/main_rel/prog_b.c",
     "symbols": [
       "fn_1_A6FE8",
       "fn_1_A7024",
@@ -30269,8 +30266,7 @@
     ],
     "status": "matching",
     "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/prog_b.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",

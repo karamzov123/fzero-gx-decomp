@@ -51,7 +51,7 @@ rel/main_rel/coli/fn_1_14F04.c:
 	.rodata     start:0x000006C8 end:0x00000840 align:8
 	.data       start:0x00005548 end:0x000056D8 align:8
 
-rel/main_rel/game_b/fn_1_40F54.c:
+rel/main_rel/game_b.c:
 	.text       start:0x00040F54 end:0x00041518 align:4
 	.data       start:0x00006640 end:0x00006710 align:8
 	.bss        start:0x00038450 end:0x000384B8 align:8
@@ -2197,7 +2197,7 @@ rel/main_rel/light.c:
 
 
 
-rel/main_rel/bg_tow/fn_1_153988.c:
+rel/main_rel/bg_tow.c:
 	.text       start:0x00153988 end:0x00154708 align:4
 	.rodata     start:0x0000D508 end:0x0000D598 align:8
 	.data       start:0x00046408 end:0x00046468 align:8
@@ -2324,13 +2324,13 @@ rel/main_rel/data/lbl_1_rodata_78D0.c:
 rel/main_rel/data/lbl_1_rodata_8160.c:
 	.rodata     start:0x00008160 end:0x000083C0 align:8
 
-rel/main_rel/prog/fn_1_A5D88.c:
+rel/main_rel/prog.c:
 	.text       start:0x000A5D88 end:0x000A6FE8 align:4
 	.rodata     start:0x000048C8 end:0x000049F8 align:8
 	.data       start:0x000341B8 end:0x00034348 align:8
 	.bss        start:0x0006F5F0 end:0x0006F608 align:8
 
-rel/main_rel/prog_b/fn_1_A6FE8.c:
+rel/main_rel/prog_b.c:
 	.text       start:0x000A6FE8 end:0x000A7294 align:4
 	.rodata     start:0x000049F8 end:0x00004A28 align:8
 	.bss        start:0x0006F608 end:0x0006F638 align:8
