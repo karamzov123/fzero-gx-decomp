@@ -101035,7 +101035,7 @@
   {
    "symbol": "fn_12_34A8",
    "module": "movie_module",
-   "unit": "rel/movie_module/fn_12_34A8.c",
+   "unit": "rel/movie_module/sfx_alp.c",
    "addr": 13480,
    "size": 28,
    "status": "matched",
@@ -101052,7 +101052,7 @@
   {
    "symbol": "fn_12_34C4",
    "module": "movie_module",
-   "unit": "rel/movie_module/fn_12_34A8.c",
+   "unit": "rel/movie_module/sfx_alp.c",
    "addr": 13508,
    "size": 24,
    "status": "matched",
@@ -101069,7 +101069,7 @@
   {
    "symbol": "fn_12_34DC",
    "module": "movie_module",
-   "unit": "rel/movie_module/fn_12_34A8.c",
+   "unit": "rel/movie_module/sfx_alp.c",
    "addr": 13532,
    "size": 8,
    "status": "matched",
@@ -101086,7 +101086,7 @@
   {
    "symbol": "fn_12_34E4",
    "module": "movie_module",
-   "unit": "rel/movie_module/fn_12_34A8.c",
+   "unit": "rel/movie_module/sfx_alp.c",
    "addr": 13540,
    "size": 36,
    "status": "matched",
@@ -101103,7 +101103,7 @@
   {
    "symbol": "fn_12_3508",
    "module": "movie_module",
-   "unit": "rel/movie_module/fn_12_34A8.c",
+   "unit": "rel/movie_module/sfx_alp.c",
    "addr": 13576,
    "size": 68,
    "status": "matched",
@@ -101120,7 +101120,7 @@
   {
    "symbol": "fn_12_354C",
    "module": "movie_module",
-   "unit": "rel/movie_module/fn_12_34A8.c",
+   "unit": "rel/movie_module/sfx_alp.c",
    "addr": 13644,
    "size": 36,
    "status": "matched",
@@ -101137,7 +101137,7 @@
   {
    "symbol": "fn_12_3570",
    "module": "movie_module",
-   "unit": "rel/movie_module/fn_12_3570.c",
+   "unit": "rel/movie_module/sfx_alp.c",
    "addr": 13680,
    "size": 124,
    "status": "matched",
@@ -101154,7 +101154,7 @@
   {
    "symbol": "fn_12_35EC",
    "module": "movie_module",
-   "unit": "rel/movie_module/fn_12_35EC.c",
+   "unit": "rel/movie_module/sfx_alp.c",
    "addr": 13804,
    "size": 4,
    "status": "matched",
@@ -101171,7 +101171,7 @@
   {
    "symbol": "fn_12_35F0",
    "module": "movie_module",
-   "unit": "rel/movie_module/fn_12_35EC.c",
+   "unit": "rel/movie_module/sfx_alp.c",
    "addr": 13808,
    "size": 64,
    "status": "matched",
@@ -102395,7 +102395,7 @@
   {
    "symbol": "fn_12_8AEC",
    "module": "movie_module",
-   "unit": "rel/movie_module/mpv_cdec/fn_12_89D4.c",
+   "unit": "rel/movie_module/mpv_cmc.c",
    "addr": 35564,
    "size": 32,
    "status": "matched",
@@ -102412,7 +102412,7 @@
   {
    "symbol": "fn_12_8B0C",
    "module": "movie_module",
-   "unit": "rel/movie_module/fn_12_8B0C.c",
+   "unit": "rel/movie_module/mpv_cmc.c",
    "addr": 35596,
    "size": 64,
    "status": "matched",
@@ -102429,7 +102429,7 @@
   {
    "symbol": "fn_12_8B4C",
    "module": "movie_module",
-   "unit": "rel/movie_module/mpv_cmc/fn_12_8B4C.c",
+   "unit": "rel/movie_module/mpv_cmc.c",
    "addr": 35660,
    "size": 140,
    "status": "matched",
@@ -110300,7 +110300,7 @@
   {
    "symbol": "fn_12_335A4",
    "module": "movie_module",
-   "unit": "rel/movie_module/fn_12_334FC.c",
+   "unit": "rel/movie_module/uty_tmr.c",
    "addr": 210340,
    "size": 20,
    "status": "matched",
@@ -110317,7 +110317,7 @@
   {
    "symbol": "fn_12_335B8",
    "module": "movie_module",
-   "unit": "rel/movie_module/uty_tmr/fn_12_335B8.c",
+   "unit": "rel/movie_module/uty_tmr.c",
    "addr": 210360,
    "size": 76,
    "status": "matched",
@@ -110334,7 +110334,7 @@
   {
    "symbol": "fn_12_33604",
    "module": "movie_module",
-   "unit": "rel/movie_module/uty_tmr/fn_12_335B8.c",
+   "unit": "rel/movie_module/uty_tmr.c",
    "addr": 210436,
    "size": 96,
    "status": "matched",

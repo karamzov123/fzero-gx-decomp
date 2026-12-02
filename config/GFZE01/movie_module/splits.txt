@@ -9,7 +9,7 @@ Sections:
 rel/movie_module/fn_12_3074.c:
 	.text       start:0x00003074 end:0x0000307C align:4
 
-rel/movie_module/mpv_cmc/fn_12_8AEC.c:
+rel/movie_module/mpv_cmc.c:
 	.text       start:0x00008AEC end:0x00008BD8 align:4
 
 rel/movie_module/mpv_get.c:
@@ -95,7 +95,7 @@ rel/movie_module/muldiv.c:
 	.text       start:0x000334A0 end:0x000335A4 align:4
 	.rodata     start:0x00001108 end:0x00001118 align:8
 
-rel/movie_module/uty_tmr/fn_12_335A4.c:
+rel/movie_module/uty_tmr.c:
 	.text       start:0x000335A4 end:0x00033664 align:4
 
 rel/movie_module/sfd_mpv/fn_12_26D24.c:
@@ -346,7 +346,7 @@ rel/movie_module/sfx_lib/fn_12_307C.c:
 	.rodata     start:0x00000448 end:0x000004E8 align:8
 	.bss        start:0x00000008 end:0x000004C0 align:8
 
-rel/movie_module/sfx_alp/fn_12_34A8.c:
+rel/movie_module/sfx_alp.c:
 	.text       start:0x000034A8 end:0x00003630 align:4
 	.bss        start:0x000004C0 end:0x00000568 align:8
 

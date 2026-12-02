@@ -1547,3 +1547,9 @@ This closes the generated inputs, not the inferred TU map. The neighboring direc
 `mpv_dec.c`, `mpv_err.c`, `mpv_get.c`, and `mpv_lib.c` replace four generated source paths and 23 block wrappers. Their existing text ranges and the 24-byte `mpv_err.c` BSS range are unchanged. The direct MWCC objects match their previous compiler objects and retail in USA, Japan, and PAL: 23 function extents and 119 text relocations per region, with matching section payloads and BSS extents. All three regions passed 16/16 retail hashes and `fzgx lint` reported zero findings.
 
 The `mpv_lib.c` conversion covers its existing 0xCAB4..0xD0B8 split, not the inferred TU map's full range through 0xD42C. Existing optimizer overrides in `mpv_dec.c` are unchanged; direct compilation does not establish their original provenance.
+
+### Three more Sofdec sources build directly in all regions
+
+`sfx_alp.c`, `mpv_cmc.c`, and `uty_tmr.c` replace three generated source paths and 15 block wrappers, retaining their GC/1.3.2 settings and existing splits. The previous compiler objects and retail agree with the direct objects in USA, Japan, and PAL: 15 function extents, 820 text bytes, 21 text relocations, and the 168-byte `sfx_alp.c` BSS range per region. All three builds passed 16/16 retail hashes, with zero `fzgx lint` findings.
+
+Two additional USA probes reproduced the generated objects but not the retail text extents: `sfx_zmv.c` emits 6,156 bytes against 4,944 retail, and `dct_fsri.c` emits 2,840 against 2,504. Neither was converted. These are pre-existing differences, not proof that deleting the wrappers changed code generation.

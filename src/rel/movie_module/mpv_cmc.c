@@ -36,7 +36,6 @@ typedef struct MPVContext {
 void fn_12_2013C(MPVMCContext *context);
 void fn_12_E0C8(MPVMCFunction functions[4]);
 
-/* fzgx:begin fn_12_8AEC */
 void fn_12_8AEC(MPVContext *context) {
     s32 count;
 
@@ -48,9 +47,7 @@ void fn_12_8AEC(MPVContext *context) {
     context->secondary_output_blocks.count = count;
     context->output_blocks.count = count;
 }
-/* fzgx:end fn_12_8AEC */
 
-/* fzgx:begin fn_12_8B0C */
 void fn_12_8B0C(MPVContext *context) {
     MPVOutputBlocks *output = &context->output_blocks;
     MPVOutputBlock *blocks = output->blocks;
@@ -73,9 +70,7 @@ void fn_12_8B0C(MPVContext *context) {
     blocks[4].stride = stride_252;
     blocks[5].stride = stride_252;
 }
-/* fzgx:end fn_12_8B0C */
 
-/* fzgx:begin fn_12_8B4C */
 void fn_12_8B4C(MPVContext *context) {
     u8 *destination;
     MPVOutputBlocks *output;
@@ -101,4 +96,3 @@ void fn_12_8B4C(MPVContext *context) {
         blocks[i].stride = 8;
     }
 }
-/* fzgx:end fn_12_8B4C */

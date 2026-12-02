@@ -3,15 +3,12 @@
 extern s64 lbl_12_bss_1B778;
 extern s32 lbl_12_bss_1B770[4];
 
-/* fzgx:begin fn_12_335A4 */
 /* --- rel/movie_module/fn_12_335A4.c --- */
 
 u64 fn_12_335A4(void) {
     return *(u64 *)(((u32 *)&lbl_12_bss_1B778));
 }
-/* fzgx:end fn_12_335A4 */
 
-/* fzgx:begin fn_12_335B8 */
 /* --- rel/movie_module/fn_12_335B8.c --- */
 
 s64 fn_12_335B8(void) {
@@ -20,9 +17,7 @@ s64 fn_12_335B8(void) {
     }
     return ppc_get_time_base();
 }
-/* fzgx:end fn_12_335B8 */
 
-/* fzgx:begin fn_12_33604 */
 /* --- rel/movie_module/fn_12_33604.c --- */
 
 void fn_12_33604(s32 movie_id) {
@@ -46,4 +41,3 @@ void fn_12_33604(s32 movie_id) {
         state[2] = zero;
     }
 }
-/* fzgx:end fn_12_33604 */

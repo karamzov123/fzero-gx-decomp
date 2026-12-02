@@ -35222,7 +35222,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/uty_tmr/fn_12_335A4.c",
+    "source": "rel/movie_module/uty_tmr.c",
     "symbols": [
       "fn_12_335A4",
       "fn_12_335B8",
@@ -35233,9 +35233,7 @@
     "extra_cflags": [
       "-use_lmw_stmw",
       "on"
-    ],
-    "collapsed": true,
-    "tu": "rel/movie_module/uty_tmr.c"
+    ]
   },
   {
     "module": "movie_module",
@@ -35525,7 +35523,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/mpv_cmc/fn_12_8AEC.c",
+    "source": "rel/movie_module/mpv_cmc.c",
     "symbols": [
       "fn_12_8AEC",
       "fn_12_8B0C",
@@ -35533,8 +35531,6 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "collapsed": true,
-    "tu": "rel/movie_module/mpv_cmc.c",
     "extra_cflags": [
       "-use_lmw_stmw",
       "on"
@@ -39256,9 +39252,7 @@
       "-str",
       "reuse,readonly"
     ],
-    "collapsed": true,
-    "tu": "rel/movie_module/sfx_alp.c",
-    "source": "rel/movie_module/sfx_alp/fn_12_34A8.c",
+    "source": "rel/movie_module/sfx_alp.c",
     "symbols": [
       "fn_12_34A8",
       "fn_12_34C4",
