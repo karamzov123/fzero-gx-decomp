@@ -248,15 +248,3 @@ __declspec(section ".data") char lbl_1_data_3E89C[4] __attribute__((aligned(4)))
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_1_data_3E8A0[33] __attribute__((aligned(8))) = "cid: %d  rid: %d  array_num: %d\n";
 #pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3E8C8[9] __attribute__((aligned(8))) = "replay.c";
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3E8D4[10] __attribute__((aligned(4))) = "%x %x %d\n";
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3E8E0[9] __attribute__((aligned(8))) = "spline.c";
-#pragma explicit_zero_data reset

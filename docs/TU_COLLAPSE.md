@@ -1429,3 +1429,11 @@ Retail `.rodata` proves `background_c.c` (`0x9E14C..0x9F7DC`, 14 functions) is t
 - **`background_d.c`** (`.text` 0x9E608..0x9F7DC, 5 functions, default `main_rel` flags): owns `.rodata` 0x42D0..0x42D8 natively (`0.0f`, `1.0f` as literals; `fn_1_9F4B4` uses `volatile f32 *` for its GX FIFO writes).
 - **Retired:** 1 `mwcc_pool` unit (`448 -> 447`), 1 data unit (`lbl_1_rodata_42C0.c`, 3 `state/dataimports/GFZE01.json` entries), and all 14 `fzgx:begin` blocks. Zero compiler-diff devices added.
 - **Regions:** `GFZE01`-only, matching the unit replaced. All three regions pass 16/16 (`dtk shasum -c`), `fzgx lint` reports `0 finding(s)`.
+
+### `replay.c` builds whole and owns its `.rodata`, `.data` and `.bss` (2026-12-02)
+
+`replay.c` (`.text` 0xF2780..0xF4E3C, 29 functions) is now one direct source file and unit (`rel/main_rel/replay.c`), GC/1.3.2 with `main_rel`'s default flags (`-inline auto`). `fn_1_F4E3C` (0xF4E3C..0xF4F08) uses `spline.c`'s `.rodata` (`0x6D68..`) and moved to `src/rel/main_rel/spline.c`.
+
+- **Native data ownership:** `.rodata` 0x6D60..0x6D68 (`25.0f`, `5.0f`, split from `lbl_1_rodata_6780.c` via `data_split.py`), `.data` 0x3E8C8..0x3E8E0 (`"replay.c"`, `"%x %x %d\n"`, split from `lbl_1_data_3E198.c` via `data_split.py`), and `.bss` 0x7EFD0..0x7F028 (`u16 lbl_1_bss_7EFD0 = 0; u8 lbl_1_bss_7EFD4 __attribute__((aligned(4))) = 0; Obj_1_bss_7EFD8 lbl_1_bss_7EFD8; u16 lbl_1_bss_7F01C; u32 lbl_1_bss_7F020;`).
+- **Retired:** 1 `mwcc_pool` unit (`447 -> 446`), 5 data-import units (`lbl_1_rodata_6D60.c`, `lbl_1_data_3E8C8.c`, `lbl_1_bss_7EFD0.c`, `lbl_1_bss_7EFD8.c`, `lbl_1_bss_7F020.c`; 9 `state/dataimports/GFZE01.json` entries, net -3 data files after splitting `lbl_1_rodata_6D68.c` and `lbl_1_data_3E8E0.c`), and all 29 `fzgx:begin` blocks in `replay.c`. Zero compiler-diff devices added.
+- **Regions:** `GFZE01`-only, matching the unit replaced. All three regions pass 16/16 (`dtk shasum -c`), `fzgx lint` reports `0 finding(s)`.

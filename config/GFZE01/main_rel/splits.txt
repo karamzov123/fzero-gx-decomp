@@ -683,8 +683,11 @@ rel/main_rel/phys/fn_1_E35F0.c:
 rel/main_rel/phys/fn_1_E7E00.c:
 	.text       start:0x000E7E00 end:0x000E7F88 align:4
 
-rel/main_rel/replay/fn_1_F2780.c:
-	.text       start:0x000F2780 end:0x000F4F08 align:4
+rel/main_rel/replay.c:
+	.text       start:0x000F2780 end:0x000F4E3C align:4
+	.rodata     start:0x00006D60 end:0x00006D68 align:8
+	.data       start:0x0003E8C8 end:0x0003E8E0 align:8
+	.bss        start:0x0007EFD0 end:0x0007F028 align:8
 
 rel/main_rel/ghost/fn_1_EF768.c:
 	.text       start:0x000EF768 end:0x000EF85C align:4
@@ -949,7 +952,7 @@ rel/main_rel/bg_cas_d/fn_1_10161C.c:
 	.text       start:0x0010161C end:0x00101AE8 align:4
 
 rel/main_rel/spline/fn_1_F4F08.c:
-	.text       start:0x000F4F08 end:0x000F65A0 align:4
+	.text       start:0x000F4E3C end:0x000F65A0 align:4
 
 rel/main_rel/live_camera/fn_1_1189C.c:
 	.text       start:0x0001189C end:0x00011ABC align:4
@@ -1482,12 +1485,6 @@ rel/main_rel/data/lbl_1_bss_3DD28.c:
 
 
 
-
-rel/main_rel/data/lbl_1_bss_7EFD0.c:
-	.bss        start:0x0007EFD0 end:0x0007EFD8 align:16
-
-rel/main_rel/data/lbl_1_bss_7EFD8.c:
-	.bss        start:0x0007EFD8 end:0x0007F020 align:8
 
 rel/main_rel/data/lbl_1_bss_8FD68.c:
 	.bss        start:0x0008FD68 end:0x0008FDA8 align:8
@@ -2132,9 +2129,6 @@ rel/main_rel/data/lbl_1_bss_7E9E8.c:
 rel/main_rel/data/lbl_1_bss_7EA00.c:
 	.bss        start:0x0007EA00 end:0x0007ED58 align:32
 
-rel/main_rel/data/lbl_1_bss_7F020.c:
-	.bss        start:0x0007F020 end:0x0007F028 align:32
-
 rel/main_rel/data/lbl_1_bss_7F028.c:
 	.bss        start:0x0007F028 end:0x0007F050 align:8
 
@@ -2330,7 +2324,10 @@ rel/main_rel/data/lbl_1_rodata_6358.c:
 	.rodata     start:0x00006358 end:0x00006360 align:8
 
 rel/main_rel/data/lbl_1_rodata_6780.c:
-	.rodata     start:0x00006780 end:0x00007480 align:8
+	.rodata     start:0x00006780 end:0x00006D60 align:8
+
+rel/main_rel/data/lbl_1_rodata_6D68.c:
+	.rodata     start:0x00006D68 end:0x00007480 align:8
 
 rel/main_rel/bg_cas.c:
 	.text       start:0x000FA6C0 end:0x000FB870 align:4
@@ -2494,7 +2491,10 @@ rel/main_rel/data/lbl_1_data_3E190.c:
 	.data       start:0x0003E190 end:0x0003E198 align:8
 
 rel/main_rel/data/lbl_1_data_3E198.c:
-	.data       start:0x0003E198 end:0x0003E8F0 align:8
+	.data       start:0x0003E198 end:0x0003E8C8 align:8
+
+rel/main_rel/data/lbl_1_data_3E8E0.c:
+	.data       start:0x0003E8E0 end:0x0003E8F0 align:8
 
 rel/main_rel/data/lbl_1_data_40600.c:
 	.data       start:0x00040600 end:0x00040BB0 align:8

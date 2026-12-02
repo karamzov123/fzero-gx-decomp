@@ -3,9 +3,14 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/replay.h"
 
+u16 lbl_1_bss_7EFD0 = 0;
+u8 lbl_1_bss_7EFD4 __attribute__((aligned(4))) = 0;
+Obj_1_bss_7EFD8 lbl_1_bss_7EFD8;
+u16 lbl_1_bss_7F01C;
+u32 lbl_1_bss_7F020;
+
 extern u32 OSGetTick(void);
 
-/* fzgx:begin fn_1_F2780 */
 
 typedef struct State {
     u8 pad0[0x19];
@@ -45,38 +50,19 @@ typedef struct lbl_1_bss_7F01C_t {
 } lbl_1_bss_7F01C_t;
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-u16 fzgx_obj_lbl_1_bss_7EFD0;
-u16 fzgx_pool_lbl_1_bss_7EFD0_gap_7EFD2;
-u8 fzgx_obj_lbl_1_bss_7EFD4;
-u8 fzgx_pool_lbl_1_bss_7EFD0_gap_7EFD5;
-u16 fzgx_pool_lbl_1_bss_7EFD0_gap_7EFD5_fill_7EFD6;
-State fzgx_obj_lbl_1_bss_7EFD8;
-u16 fzgx_obj_lbl_1_bss_7F01C;
 
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_7EFD0;
-    s = *(u8 *)&fzgx_pool_lbl_1_bss_7EFD0_gap_7EFD2;
-    s = fzgx_obj_lbl_1_bss_7EFD4;
-    s = *(u8 *)&fzgx_pool_lbl_1_bss_7EFD0_gap_7EFD5;
-    s = *(u8 *)&fzgx_pool_lbl_1_bss_7EFD0_gap_7EFD5_fill_7EFD6;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_7EFD8;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_7F01C;
-}
-#pragma section code_type ".text"
 
 void fn_1_F2780(void) {
     Object *object;
     State *state;
 
     
-    state = &fzgx_obj_lbl_1_bss_7EFD8;
-    object = fn_1_4630(lbl_801A6410, (1 << 16) + 0x14c, (char *)lbl_1_data_3E8C8, 0x75);
+    object = fn_1_4630(lbl_801A6410, (1 << 16) + 0x14c, "replay.c", 0x75);
+    state = (State *)&lbl_1_bss_7EFD8;
     state->object = object;
-    fzgx_obj_lbl_1_bss_7F01C = 0;
+    lbl_1_bss_7F01C = 0;
     object->halfa0 = 0;
-    fzgx_obj_lbl_1_bss_7EFD4 = 0x29;
+    lbl_1_bss_7EFD4 = 0x29;
     state->byte19 = 0;
     state->byte1a = 1;
     state->byte1c = 0;
@@ -90,9 +76,7 @@ void fn_1_F2780(void) {
     *(u32 *)((u8 *)state + 0xc) = 0;
     state->byte1b = 0;
 }
-/* fzgx:end fn_1_F2780 */
 
-/* fzgx:begin fn_1_F2820 */
 extern u32 OSGetTick(void);
 
 /* One recorded input run: a pad sample plus how many frames it repeats. */
@@ -139,9 +123,6 @@ typedef struct ReplayControl {
 } ReplayControl;
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-u16 fzgx_pool_lbl_1_bss_7EFD0_gap_7EFD2;
-u8 fzgx_pool_lbl_1_bss_7EFD0_gap_7EFD5;
-u16 fzgx_pool_lbl_1_bss_7EFD0_gap_7EFD5_fill_7EFD6;
 
 
 extern u32 fn_1_864E8(int);
@@ -150,9 +131,9 @@ extern u8 fn_1_86678(int);
 extern u8 fn_1_F2D30(void *, void *, u8);
 extern void fn_1_F2CD8(void *, void *, u8);
 
-#define g_flags fzgx_obj_lbl_1_bss_7EFD4
-#define g_ctrl (*(ReplayControl *)&fzgx_obj_lbl_1_bss_7EFD8)
-#define g_end (*(u16 *)&fzgx_obj_lbl_1_bss_7F01C)
+#define g_flags lbl_1_bss_7EFD4
+#define g_ctrl (*(ReplayControl *)&lbl_1_bss_7EFD8)
+#define g_end (*(u16 *)&lbl_1_bss_7F01C)
 
 void fn_1_F2820(ReplayInput *inputs, u8 *out, u8 *mask) {
     ReplayEntry *entry;
@@ -259,9 +240,7 @@ void fn_1_F2820(ReplayInput *inputs, u8 *out, u8 *mask) {
         }
     }
 }
-/* fzgx:end fn_1_F2820 */
 
-/* fzgx:begin fn_1_F2CD8 */
 void fn_1_F2CD8(void *value_v, void *cursor_v, u8 index) {
     u8 *value = (u8 *)value_v; u8 **cursor = (u8 **)cursor_v;
     s32 target;
@@ -285,9 +264,7 @@ void fn_1_F2CD8(void *value_v, void *cursor_v, u8 index) {
         *cursor = value;
     }
 }
-/* fzgx:end fn_1_F2CD8 */
 
-/* fzgx:begin fn_1_F2D30 */
 u8 fn_1_F2D30(void *value_v, void *cursor_v, u8 index_u8) {
     u8 *value = (u8 *)value_v; u8 **cursor = (u8 **)cursor_v; u32 index = index_u8;
     u8 target;
@@ -318,9 +295,7 @@ u8 fn_1_F2D30(void *value_v, void *cursor_v, u8 index_u8) {
 
     return *cursor != (u8 *)entries_end + lbl_1_bss_7EFD8.unk_14 * 7;
 }
-/* fzgx:end fn_1_F2D30 */
 
-/* fzgx:begin fn_1_F2DDC */
 extern u32 OSGetTick(void);
 
 extern u32 lbl_801A6410;
@@ -332,25 +307,20 @@ typedef struct lbl_1_bss_7EFD8_t {
 } lbl_1_bss_7EFD8_t;
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-u16 fzgx_pool_lbl_1_bss_7EFD0_gap_7EFD2;
-u8 fzgx_pool_lbl_1_bss_7EFD0_gap_7EFD5;
-u16 fzgx_pool_lbl_1_bss_7EFD0_gap_7EFD5_fill_7EFD6;
 
 
 void fn_1_F2DDC(void) {
     
 
-    if ((fzgx_obj_lbl_1_bss_7EFD4 & 1) != 0) {
-        fn_1_46B4(lbl_801A6410, ((lbl_1_bss_7EFD8_t *)&fzgx_obj_lbl_1_bss_7EFD8)->fzgx_u32_48,
-                   lbl_1_data_3E8C8, 0x19d);
-        ((lbl_1_bss_7EFD8_t *)&fzgx_obj_lbl_1_bss_7EFD8)->fzgx_u32_48 = 0;
-        fzgx_obj_lbl_1_bss_7F01C = 0;
-        fzgx_obj_lbl_1_bss_7EFD4 = 0;
+    if ((lbl_1_bss_7EFD4 & 1) != 0) {
+        fn_1_46B4(lbl_801A6410, ((lbl_1_bss_7EFD8_t *)&lbl_1_bss_7EFD8)->fzgx_u32_48,
+                   (u8 *)"replay.c", 0x19d);
+        ((lbl_1_bss_7EFD8_t *)&lbl_1_bss_7EFD8)->fzgx_u32_48 = 0;
+        lbl_1_bss_7F01C = 0;
+        lbl_1_bss_7EFD4 = 0;
     }
 }
-/* fzgx:end fn_1_F2DDC */
 
-/* fzgx:begin fn_1_F2E50 */
 extern u32 OSGetTick(void);
 
 struct fn_1_F2E50_rec {
@@ -367,28 +337,23 @@ struct fn_1_F2E50_lbl_1_bss_7EFD0 {
 
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-u16 fzgx_pool_lbl_1_bss_7EFD0_gap_7EFD2;
-u8 fzgx_pool_lbl_1_bss_7EFD0_gap_7EFD5;
-u16 fzgx_pool_lbl_1_bss_7EFD0_gap_7EFD5_fill_7EFD6;
 
 
 void fn_1_F2E50(u32 arg0) {
-    if ((fzgx_obj_lbl_1_bss_7EFD4 & 1) == 0) {
+    if ((lbl_1_bss_7EFD4 & 1) == 0) {
         return;
     }
-    fzgx_obj_lbl_1_bss_7EFD4 = 1;
+    lbl_1_bss_7EFD4 = 1;
     if (arg0 == 0) {
-        fzgx_obj_lbl_1_bss_7EFD4 |= 42;
-        *(u16 *)(((struct fn_1_F2E50_rec *)&fzgx_obj_lbl_1_bss_7EFD8)->unk_40 + 160) = 0;
-        fzgx_obj_lbl_1_bss_7F01C = 0;
+        lbl_1_bss_7EFD4 |= 42;
+        *(u16 *)(((struct fn_1_F2E50_rec *)&lbl_1_bss_7EFD8)->unk_40 + 160) = 0;
+        lbl_1_bss_7F01C = 0;
     } else if (arg0 == 1) {
-        fzgx_obj_lbl_1_bss_7EFD4 |= 44;
-        *(u16 *)(((struct fn_1_F2E50_rec *)&fzgx_obj_lbl_1_bss_7EFD8)->unk_40 + 160) = 0;
+        lbl_1_bss_7EFD4 |= 44;
+        *(u16 *)(((struct fn_1_F2E50_rec *)&lbl_1_bss_7EFD8)->unk_40 + 160) = 0;
     }
 }
-/* fzgx:end fn_1_F2E50 */
 
-/* fzgx:begin fn_1_F2EB8 */
 #include "types.h"
 
 struct fn_1_F2EB8_lbl_1_bss_7EFD4 {
@@ -403,9 +368,7 @@ void fn_1_F2EB8(void) {
     if ((v0 & 0x1) == 0) { return; }
     (*(struct fn_1_F2EB8_lbl_1_bss_7EFD4 *)&lbl_1_bss_7EFD4).unk_0 = (v0 & -41);
 }
-/* fzgx:end fn_1_F2EB8 */
 
-/* fzgx:begin fn_1_F2EDC */
 #include "types.h"
 
 struct fn_1_F2EDC_lbl_1_bss_7EFD4 {
@@ -420,9 +383,7 @@ void fn_1_F2EDC(void) {
     if ((v0 & 0x1) == 0) { return; }
     (*(struct fn_1_F2EDC_lbl_1_bss_7EFD4 *)&lbl_1_bss_7EFD4).unk_0 = (v0 | 8);
 }
-/* fzgx:end fn_1_F2EDC */
 
-/* fzgx:begin fn_1_F2EFC */
 // Clears the active replay flag and marks the replay entry as ready.
 void fn_1_F2EFC(void) {
     u8 flags = lbl_1_bss_7EFD4;
@@ -437,9 +398,7 @@ void fn_1_F2EFC(void) {
     lbl_1_bss_7EFD4 = flags & ~8;
     lbl_1_bss_7EFD8.unk_19 = 1;
 }
-/* fzgx:end fn_1_F2EFC */
 
-/* fzgx:begin fn_1_F2F34 */
 #include "types.h"
 
 
@@ -458,9 +417,7 @@ u32 fn_1_F2F34(void) {
     v0 = ((v0 >> 2) & 0x1);
     return v0;
 }
-/* fzgx:end fn_1_F2F34 */
 
-/* fzgx:begin fn_1_F2F58 */
 u32 fn_1_F2F58(void) {
     u8 flags = lbl_1_bss_7EFD4;
 
@@ -469,9 +426,7 @@ u32 fn_1_F2F58(void) {
     }
     return (u32)PPC_CNTLZW(((flags >> 2) & 1)) >> 5;
 }
-/* fzgx:end fn_1_F2F58 */
 
-/* fzgx:begin fn_1_F2F84 */
 extern u32 fn_1_C39FC(void);
 extern u32 lbl_801A63C0;
 extern u8 fn_1_3F23C(u8);
@@ -554,9 +509,7 @@ void fn_1_F2F84(void) {
     lbl_1_bss_7EFD8.unk_1B = 0;
 }
 #pragma opt_dead_assignments reset
-/* fzgx:end fn_1_F2F84 */
 
-/* fzgx:begin fn_1_F326C */
 typedef signed char s8;
 typedef signed short s16;
 typedef signed long s32;
@@ -750,9 +703,7 @@ replay_update_last(state, track, count, i, value);
 }
 }
 }
-/* fzgx:end fn_1_F326C */
 
-/* fzgx:begin fn_1_F3574 */
 typedef signed char s8;
 
 
@@ -837,9 +788,7 @@ fn_1_862D4(i, (f32 *)(ReplayTriple_F3574 *)(&event->begin[i]));
 event->end[i] = event->begin[i];
 }
 }
-/* fzgx:end fn_1_F3574 */
 
-/* fzgx:begin fn_1_F37F4 */
 #include "types.h"
 
 
@@ -867,9 +816,7 @@ void fn_1_F37F4(void) {
         }
     }
 }
-/* fzgx:end fn_1_F37F4 */
 
-/* fzgx:begin fn_1_F38C0 */
 extern u32 OSGetTick(void);
 
 extern void *fn_1_86254(int);
@@ -925,9 +872,7 @@ void fn_1_F38C0(void) {
 #undef p
 #undef start
 #undef n
-/* fzgx:end fn_1_F38C0 */
 
-/* fzgx:begin fn_1_F3AB0 */
 extern s32 fn_1_F45CC(u32 key, void *out);
 extern void fn_1_862D4(int, void *);
 
@@ -981,9 +926,7 @@ void fn_1_F3AB0(Obj_1_bss_7EFD8 *obj) {
         entry = (ReplayEntry_F3AB0 *)((u8 *)entry + 0x84);
     }
 }
-/* fzgx:end fn_1_F3AB0 */
 
-/* fzgx:begin fn_1_F3BC0 */
 #ifndef GAME_MAIN_REL_REPLAY_TYPES_H
 #define GAME_MAIN_REL_REPLAY_TYPES_H
 
@@ -1094,7 +1037,7 @@ void fn_1_F3BC0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     t20 = (u8 *)(fn_1_36AD0());
     v9 = ((ReplayGhost_F3BC0 *)(t20 + v12))->unk_0;
     t21 = (u8 *)(fn_1_36AD0());
-    OSReport((const char *)lbl_1_data_3E8D4, ((ReplayGhost_F3BC0 *)(t21 + v12))->unk_0, 0x80000000, v9);
+    OSReport("%x %x %d\n", ((ReplayGhost_F3BC0 *)(t21 + v12))->unk_0, 0x80000000, v9);
     v8 = (v9 & 0x80000000) != 0;
     fn_1_F43F0(v0, loc_8, v8, 1, (0x90000 - 16384));
     if (v8 != 0) {
@@ -1166,9 +1109,7 @@ void fn_1_F3BC0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     fn_1_154CD0((u32)v0, ((((loc_8[0] + 7) >> 3) + 31) & ~0x1F));
     fn_1_7899C();
 }
-/* fzgx:end fn_1_F3BC0 */
 
-/* fzgx:begin fn_1_F43F0 */
 void fn_1_F43F0(u8 *bits, u32 *position, u32 mask, u32 count, u32 limit) {
     u32 value;
     u32 index;
@@ -1189,9 +1130,7 @@ void fn_1_F43F0(u8 *bits, u32 *position, u32 mask, u32 count, u32 limit) {
         *position = value + 1;
     }
 }
-/* fzgx:end fn_1_F43F0 */
 
-/* fzgx:begin fn_1_F444C */
 extern void fn_80008BA8(u32 *, f32 *, int, f32);
 
 void fn_1_F444C(u8 *out, u32 *pos, u32 limit, f32 value) {
@@ -1222,9 +1161,7 @@ void fn_1_F444C(u8 *out, u32 *pos, u32 limit, f32 value) {
         *pos = v + 1;
     }
 }
-/* fzgx:end fn_1_F444C */
 
-/* fzgx:begin fn_1_F453C */
 struct fn_1_F453C_Arg0 {
     u8 unk_0[1];
 };
@@ -1249,27 +1186,19 @@ u32 fn_1_F453C(struct fn_1_F453C_Arg0 *arg0, struct fn_1_F453C_Arg1 *arg1, u32 a
     }
     return v2;
 }
-/* fzgx:end fn_1_F453C */
 
-/* fzgx:begin fn_1_F4594 */
 u32 fn_1_F4594(void) {
     return lbl_1_bss_7EFD8.unk_4;
 }
-/* fzgx:end fn_1_F4594 */
 
-/* fzgx:begin fn_1_F45A4 */
 u32 fn_1_F45A4(void) {
     return lbl_1_bss_7EFD8.unk_8;
 }
-/* fzgx:end fn_1_F45A4 */
 
-/* fzgx:begin fn_1_F45B4 */
 u32 fn_1_F45B4(void) {
     return ((PPC_CNTLZW(((lbl_1_bss_7EFD4 >> 4) & 0x1)) >> 5) & 0xFF);
 }
-/* fzgx:end fn_1_F45B4 */
 
-/* fzgx:begin fn_1_F45CC */
 typedef struct { u8 raw[0x80]; } ReplayEntry_F45CC;
 typedef struct { u8 raw[0x84]; } ReplayOutput;
 typedef struct { u32 w[3]; } CopyChunk;
@@ -1327,21 +1256,15 @@ s32 fn_1_F45CC(u32 key, void *out) {
     }
     return out_count;
 }
-/* fzgx:end fn_1_F45CC */
 
-/* fzgx:begin fn_1_F4794 */
 void fn_1_F4794(u16 value) {
     lbl_1_bss_7F01C = value;
 }
-/* fzgx:end fn_1_F4794 */
 
-/* fzgx:begin fn_1_F47A0 */
 void fn_1_F47A0(u32 value) {
     lbl_1_bss_7F020 = value;
 }
-/* fzgx:end fn_1_F47A0 */
 
-/* fzgx:begin fn_1_F47AC */
 u32 fn_1_F47AC(void) {
     u32 tick;
     u8 flags;
@@ -1358,9 +1281,7 @@ u32 fn_1_F47AC(void) {
     }
     return tick;
 }
-/* fzgx:end fn_1_F47AC */
 
-/* fzgx:begin fn_1_F4810 */
 struct fn_1_F4810_Arg0 { u8 unk_0[1]; };
 struct fn_1_F4810_Arg1 { u8 unk_0; };
 struct fn_1_F4810_Arg3 { u8 unk_0; };
@@ -1446,75 +1367,4 @@ void fn_1_F4810(struct fn_1_F4810_Arg0 *arg0, struct fn_1_F4810_Arg1 *arg1, u8 *
 }
 #pragma opt_loop_invariants reset
 #pragma opt_propagation reset
-/* fzgx:end fn_1_F4810 */
 
-/* fzgx:begin fn_1_F4E3C */
-extern const f32 lbl_1_rodata_6D6C;
-extern const f32 lbl_1_rodata_6D68;
-
-f32 fn_1_F4E3C(s32 count, f32 *x, f32 *z, f32 *y, f32 value) {
-    s32 lo;
-    s32 hi;
-    s32 mid;
-    f32 x0;
-    f32 y0;
-    f32 y1;
-    f32 x1;
-    f32 z0;
-    f32 z1;
-    f32 t;
-    f32 two;
-    f32 dy;
-    f32 dx;
-    f32 thr;
-    f32 tdy;
-    f32 dz;
-    f32 u;
-    f32 s;
-    f32 v;
-    f32 w;
-    f32 s2;
-    f32 w2;
-    f32 r;
-    f32 sum;
-
-    hi = count - 1;
-    lo = 0;
-    while (lo < hi) {
-        mid = (lo + hi) / 2;
-        if (x[mid] < value) {
-            lo = mid + 1;
-        } else {
-            hi = mid;
-        }
-    }
-    if (lo > 0) {
-        lo--;
-    }
-
-    x0 = x[lo];
-    y0 = y[lo];
-    y1 = y[lo + 1];
-    x1 = x[lo + 1];
-    z0 = z[lo];
-    z1 = z[lo + 1];
-
-    t = value - x0;
-    two = lbl_1_rodata_6D6C * y0;
-    dy = y1 - y0;
-    dx = x1 - x0;
-    tdy = t * dy;
-    thr = lbl_1_rodata_6D68 * y0;
-    dz = z1 - z0;
-    u = tdy / dx;
-    s = two + y1;
-    v = dz / dx;
-    w = thr + u;
-    s2 = dx * s;
-    w2 = t * w;
-    r = v - s2;
-    sum = w2 + r;
-    sum = t * sum;
-    return z0 + sum;
-}
-/* fzgx:end fn_1_F4E3C */
