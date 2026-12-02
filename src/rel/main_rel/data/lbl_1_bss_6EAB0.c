@@ -2,11 +2,18 @@
 #include "types.h"
 
 extern u8 lbl_1_bss_6EAB0[1];
-extern u8 lbl_1_bss_6EAB4[28];
+extern u8 lbl_1_bss_6EAB4[18];
+extern u8 lbl_1_bss_6EAC6;
 
 
 /* Storage extent is known; the header type does not reproduce the retail layout. */
-__declspec(section ".data") u8 lbl_1_bss_6EAB4[28] __attribute__((aligned(4)));
+__declspec(section ".data") u8 lbl_1_bss_6EAC8[8] __attribute__((aligned(4)));
+__declspec(section ".data") u8 lbl_1_bss_6EAC7;
+__declspec(section ".data") u8 lbl_1_bss_6EAC6;
+
+
+/* Storage extent is known; the header type does not reproduce the retail layout. */
+__declspec(section ".data") u8 lbl_1_bss_6EAB4[18] __attribute__((aligned(4)));
 
 
 /* Storage extent is known; the header type does not reproduce the retail layout. */

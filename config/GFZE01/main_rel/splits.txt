@@ -10,19 +10,15 @@ rel/main_rel/_prolog/fn_1_1280.c:
 	.text       start:0x00001280 end:0x00001304 align:4
 
 rel/main_rel/alloc/fn_1_4928.c:
-	.text       start:0x00004928 end:0x00005948 align:4
-	.rodata     start:0x00000160 end:0x00000188 align:8
-	.data       start:0x00003318 end:0x00003558 align:8
+	.text       start:0x00004928 end:0x00005124 align:4
+	.rodata     start:0x00000160 end:0x00000178 align:8
 	.bss        start:0x00000F60 end:0x00000F68 align:8
 
-rel/main_rel/camera/camera_get_flags.c:
-	.text       start:0x0000660C end:0x000066B8 align:4
-
-rel/main_rel/camera/camera_compare_values.c:
-	.text       start:0x00008250 end:0x0000847C align:4
-
-rel/main_rel/camera/camera_init.c:
-	.text       start:0x00008708 end:0x00008B10 align:4
+rel/main_rel/camera.c:
+	.text       start:0x00005124 end:0x00008B10 align:4
+	.rodata     start:0x00000178 end:0x00000200 align:8
+	.data       start:0x000032A8 end:0x00003678 align:8
+	.bss        start:0x00000F68 end:0x00001008 align:8
 
 rel/main_rel/camera_b/fn_1_8B10.c:
 	.text       start:0x00008B10 end:0x000090E0 align:4
@@ -397,9 +393,6 @@ rel/main_rel/sel_static_disp/fn_1_141338.c:
 rel/main_rel/sel_static_disp/fn_1_13EDDC.c:
 	.text       start:0x0013EDDC end:0x0013EE60 align:4
 
-rel/main_rel/camera/fn_1_6400.c:
-	.text       start:0x00006400 end:0x0000660C align:4
-
 rel/main_rel/_prolog_b/fn_1_3238.c:
 	.text       start:0x00003238 end:0x00003308 align:4
 
@@ -489,12 +482,6 @@ rel/main_rel/relocation/fn_1_A5C98.c:
 rel/main_rel/sel_static_disp/fn_1_140EE8.c:
 	.text       start:0x00140EE8 end:0x0014108C align:4
 
-rel/main_rel/camera/fn_1_847C.c:
-	.text       start:0x0000847C end:0x0000857C align:4
-
-rel/main_rel/camera/fn_1_857C.c:
-	.text       start:0x0000857C end:0x00008708 align:4
-
 rel/main_rel/camera_c/fn_1_C178.c:
 	.text       start:0x0000C178 end:0x0000C268 align:4
 
@@ -567,9 +554,6 @@ rel/main_rel/sel_static_disp/fn_1_13F72C.c:
 
 rel/main_rel/_prolog_b/fn_1_3B34.c:
 	.text       start:0x00003B34 end:0x0000451C align:4
-
-rel/main_rel/camera/fn_1_681C.c:
-	.text       start:0x0000681C end:0x00006B48 align:4
 
 rel/main_rel/archive/fn_1_12F028.c:
 	.text       start:0x0012F028 end:0x0012F4A8 align:4
@@ -736,9 +720,6 @@ rel/main_rel/live_camera/fn_1_FB50.c:
 rel/main_rel/archive/fn_1_12AC28.c:
 	.text       start:0x0012AC28 end:0x0012ADA0 align:4
 
-rel/main_rel/camera/fn_1_6B48.c:
-	.text       start:0x00006B48 end:0x00006D2C align:4
-
 rel/main_rel/_prolog/fn_1_ECC.c:
 	.text       start:0x00000ECC end:0x00001280 align:4
 
@@ -800,14 +781,8 @@ rel/main_rel/bg_common/fn_1_106CAC.c:
 	.text       start:0x00106CAC end:0x00106D30 align:4
 
 
-rel/main_rel/camera/fn_1_6D2C.c:
-	.text       start:0x00006D2C end:0x00006DD0 align:4
-
 rel/main_rel/ghost/fn_1_F1C54.c:
 	.text       start:0x000F1C54 end:0x000F1D60 align:4
-
-rel/main_rel/camera/fn_1_66B8.c:
-	.text       start:0x000066B8 end:0x0000681C align:4
 
 rel/main_rel/effect_car/fn_1_6FD58.c:
 	.text       start:0x0006FD58 end:0x000702A0 align:4
@@ -1051,13 +1026,6 @@ rel/main_rel/background/fn_1_9A508.c:
 
 rel/main_rel/archive/fn_1_12A734.c:
 	.text       start:0x0012A734 end:0x0012A7C4 align:4
-
-rel/main_rel/camera/fn_1_6DD0.c:
-	.text       start:0x00006DD0 end:0x0000739C align:4
-
-
-
-
 
 rel/main_rel/sel_static_disp_c/fn_1_14DEC8.c:
 	.text       start:0x0014DEC8 end:0x0014E054 align:4
@@ -1501,15 +1469,6 @@ rel/main_rel/data/lbl_1_bss_DC0.c:
 rel/main_rel/data/lbl_1_bss_F58.c:
 	.bss        start:0x00000F58 end:0x00000F60 align:8
 
-rel/main_rel/data/lbl_1_bss_F68.c:
-	.bss        start:0x00000F68 end:0x00000F70 align:8
-
-rel/main_rel/data/live_camera.c:
-	.bss        start:0x00000F70 end:0x00000F78 align:8
-
-rel/main_rel/data/lbl_1_bss_F78.c:
-	.bss        start:0x00000F78 end:0x00001008 align:8
-
 rel/main_rel/data/camera_transition_count.c:
 	.bss        start:0x00001008 end:0x00001010 align:8
 
@@ -1926,11 +1885,6 @@ rel/main_rel/background/fn_1_9D420.c:
 rel/main_rel/bg_for/fn_1_DF6AC.c:
 	.text       start:0x000DF6AC end:0x000DFBBC align:4
 
-rel/main_rel/alloc_b/fn_1_5948.c:
-	.text       start:0x00005948 end:0x00006400 align:4
-	.data       start:0x00003558 end:0x000035B0 align:8
-
-
 rel/main_rel/_prolog_b/fn_1_3308.c:
 	.text       start:0x00003308 end:0x00003920 align:4
 
@@ -2004,10 +1958,6 @@ rel/main_rel/background/fn_1_9A1E8.c:
 rel/main_rel/sel_static_disp/fn_1_13C5EC.c:
 	.text       start:0x0013C5EC end:0x0013D460 align:4
 	.data       start:0x00041DF0 end:0x00041E50 align:8
-
-
-rel/main_rel/camera/fn_1_739C.c:
-	.text       start:0x0000739C end:0x00008250 align:4
 
 
 rel/main_rel/archive/fn_1_12F4A8.c:
@@ -2408,7 +2358,7 @@ rel/main_rel/data/lbl_1_rodata_0.c:
 	.rodata     start:0x00000000 end:0x00000160 align:8
 
 rel/main_rel/data/lbl_1_rodata_188.c:
-	.rodata     start:0x00000188 end:0x000006B0 align:8
+	.rodata     start:0x00000200 end:0x000006B0 align:8
 
 rel/main_rel/data/lbl_1_rodata_F30.c:
 	.rodata     start:0x00000F30 end:0x00000F40 align:8
@@ -2522,18 +2472,6 @@ rel/main_rel/data/lbl_1_data_2CD0.c:
 
 rel/main_rel/data/lbl_1_data_2CD8.c:
 	.data       start:0x00002CD8 end:0x000032A8 align:8
-
-rel/main_rel/data/lbl_1_data_32A8.c:
-	.data       start:0x000032A8 end:0x00003318 align:8
-
-rel/main_rel/data/lbl_1_data_35B0.c:
-	.data       start:0x000035B0 end:0x000035E8 align:8
-
-rel/main_rel/data/lbl_1_data_35E8.c:
-	.data       start:0x000035E8 end:0x00003630 align:8
-
-rel/main_rel/data/lbl_1_data_3630.c:
-	.data       start:0x00003630 end:0x00003678 align:8
 
 rel/main_rel/data/lbl_1_data_3BD0.c:
 	.data       start:0x00003BD0 end:0x00004420 align:8

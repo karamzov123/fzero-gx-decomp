@@ -224,7 +224,7 @@ typedef struct {
     f32 unk_0;  // 1 loads, 0 stores
     u8 pad_4[0x1C];
 } Obj_1_data_35C8;
-extern Obj_1_data_35C8 lbl_1_data_35C8;
+extern f32 lbl_1_data_35C8[8];
 
 // jumptable_1_data_33EC: .data size 0x30, 1 refs from camera.c (own data block)
 extern u8 jumptable_1_data_33EC[0x30];
