@@ -3376,12 +3376,12 @@
    "file": "bg_for.c",
    "text": [
     904180,
-    924688
+    905124
    ],
    "data_sec": 5,
    "data": [
     253048,
-    253364
+    253080
    ],
    "anchor_refs": [
     904180
@@ -3390,7 +3390,31 @@
     "fn_1_DCBF4",
     "fn_1_DCE60",
     "fn_1_DCED0",
-    "fn_1_DCF54",
+    "fn_1_DCF54"
+   ],
+   "confidence": {
+    "text+data": 2,
+    "text-range": 17,
+    "data-vote": 3
+   }
+  },
+  {
+   "file": "phys.c",
+   "text": [
+    905124,
+    956032
+   ],
+   "data_sec": 5,
+   "data": [
+    253080,
+    255532
+   ],
+   "anchor_refs": [
+    924688,
+    931312,
+    949760
+   ],
+   "functions": [
     "fn_1_DCFA4",
     "fn_1_DD4DC",
     "fn_1_DD890",
@@ -3405,31 +3429,7 @@
     "fn_1_E07B8",
     "fn_1_E1408",
     "fn_1_E1934",
-    "fn_1_E1A00"
-   ],
-   "confidence": {
-    "text+data": 2,
-    "text-range": 17,
-    "data-vote": 3
-   }
-  },
-  {
-   "file": "phys.c",
-   "text": [
-    924688,
-    956032
-   ],
-   "data_sec": 5,
-   "data": [
-    253364,
-    255532
-   ],
-   "anchor_refs": [
-    924688,
-    931312,
-    949760
-   ],
-   "functions": [
+    "fn_1_E1A00",
     "fn_1_E1C10",
     "fn_1_E1E9C",
     "fn_1_E252C",

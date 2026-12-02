@@ -1685,3 +1685,42 @@ Uncertain:
 - The source shape that gives the coupled order in `fn_1_6AF70`/`fn_1_6B8A4` is unknown; possibly a macro or a different expression tree.
 - Why Japan's `.text` diverges was not traced.
 - Field and helper names are descriptive.
+
+### `bg_for.c` is the spotlight group; its other functions belong to `phys.c`
+
+`bg_for.c` now holds only `fn_1_DCBF4`, `fn_1_DCE60`, `fn_1_DCED0` and `fn_1_DCF54` (`.text 0xDCBF4..0xDCFA4`). It is a direct GC/1.3.2 unit owning:
+- `.rodata 0x6750..0x6780`;
+- `.data 0x3DC78..0x3DC98`: the `"bg_for.c"` / `"SPOT LIGHT OVER!"` strings of `fn_1_DCBF4`'s `OSPanic` calls;
+- `.bss 0x7ADE8..0x7AE88`: the camera that `fn_1_DCF54` writes.
+
+The file is 126 lines of plain C, with no blocks, pool map or primer. The other 15 functions of the old mapping (`fn_1_DCFA4`..`fn_1_E1A00`, `.text 0xDCFA4..0xE1C10`) moved to the head of `phys.c`. The phys TU now spans `.text 0xDCFA4..0xE9680` (82 functions) and starts its `.data` at 0x3DC98.
+
+Evidence:
+- **Pool base.** MWCC addresses a TU's pooled literals through one base: the TU's `.rodata` start. This was checked on `effect_car.c`, `bg_aur.c`, `camera_c.c`, `get_line.c`, `replay.c` and `enemy_ctrl.c`, whose lowest in-range HA target is always their split start.
+  - `fn_1_DCE60` loads from base 0x6750.
+  - Every pool reader from `fn_1_DCFA4` to `fn_1_E95B4` uses base 0x6780. That covers the old `bg_for.c` functions and all of `phys.c`.
+  - The next TU (`fn_1_EA314`..) uses base 0x6B60.
+  - phys functions read slots that the old bg_for functions created first: -1 at 0x6780, 0.25, 5.0 at 0x67A4, and 1.0 at 0x67A8.
+  - Repeated values in the pool are aggregate initializers within single functions, or distinct doubles.
+- **Data.** The PYLON/FLAG0/ROCK/SROCK/COIN/ETANK name table at 0x3DC98 is read by `fn_1_E1E9C`, `fn_1_E4A38`, `fn_1_E7524` and `fn_1_E8938`. `fn_1_E1A00`'s `.data` (0x3DCE0..0x3DDA8) lies between that table and the phys data at 0x3DDA8, which `fn_1_E3324` reads.
+
+Method:
+- The 6-function `fn_1_DCBF4` unit was cut at `fn_1_DCFA4`.
+- Each moved multi-block unit first became `noprologue`, with only the old `bg_for.c` declarations its blocks name. Each pruned unit compiled to an identical object.
+- `fzgx tutruth rel/main_rel/phys.c` then reconciled 7 of those units with the phys prologue. It also re-keyed renumbered `@N` pool keys in `fn_1_E4A38`, `fn_1_E5430` and `fn_1_E7F88`.
+- `tutruth` left `fn_1_E2DCC` self-contained because its object differed. The only difference was `@N` numbering: its 43 pool keys were re-keyed by (section, offset, size), and its block is back under the prologue.
+
+Totals:
+- `noprologue` blocks of the two files: 22 before, 22 after. `fn_1_DD890`, `fn_1_DE9C4` and `fn_1_DF2A4` keep the flags they had.
+- Pool maps are unchanged at 416. Units go 1,587 -> 1,588: the old unit became `bg_for.c` plus `phys/fn_1_DCFA4.c`.
+
+Regions: all of these units were and remain USA-only; Japan and PAL coverage is unchanged.
+
+Verification:
+- All three builds and explicit `dtk shasum -c` passed 16/16.
+- `fzgx lint` reported zero findings.
+
+Uncertain:
+- The phys TU's end at `fn_1_E9680` rests on ghost.c's `.data` references and the 0x6B60 pool, not on a filename string.
+- Whether `phys.c` is the original name of the whole 82-function file is not proven. `"phys.c"` sits at `.data 0x3DDB4`, after `fn_1_E1A00`'s table.
+- The `phys.c` collapse itself (28 units, 21 pool maps) remains open.
