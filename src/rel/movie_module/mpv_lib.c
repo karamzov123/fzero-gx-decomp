@@ -57,7 +57,6 @@ extern u32 fn_12_CCC4(u32 arg0);
 extern int fn_12_2017C(void);
 extern void fn_12_20184(void);
 
-/* fzgx:begin fn_12_CAB4 */
 /* --- rel/movie_module/fn_12_CAB4.c --- */
 
 s32 fn_12_CAB4(u32 arg0) {
@@ -74,9 +73,7 @@ s32 fn_12_CAB4(u32 arg0) {
     v0 = ((s32)(v0 | (2 - v1)) >> 31);
     return v0;
 }
-/* fzgx:end fn_12_CAB4 */
 
-/* fzgx:begin fn_12_CAE4 */
 /* --- rel/movie_module/fn_12_CAE4.c --- */
 
 typedef struct MovieManager {
@@ -127,16 +124,12 @@ s32 fn_12_CAE4(MovieObject *movie, s32 index, MovieCallback callback) {
     callbacks[index] = value;
     return 0;
 }
-/* fzgx:end fn_12_CAE4 */
 
-/* fzgx:begin fn_12_CBC4 */
 /* --- rel/movie_module/fn_12_CBC4.c --- */
 // fn_12_CBC4: empty in retail (single blr).
 void fn_12_CBC4(void) {
 }
-/* fzgx:end fn_12_CBC4 */
 
-/* fzgx:begin fn_12_CBC8 */
 /* --- rel/movie_module/fn_12_CBC8.c --- */
 
 s32 fn_12_CBC8(u32 arg0) {
@@ -168,9 +161,7 @@ s32 fn_12_CBC8(u32 arg0) {
     *(u32 *)((u8 *)movie + 392) = 1;
     return 0;
 }
-/* fzgx:end fn_12_CBC8 */
 
-/* fzgx:begin fn_12_CCB0 */
 /* --- rel/movie_module/fn_12_CCB0.c --- */
 typedef struct MovieData {
     u8 unk_90[0x90];
@@ -182,9 +173,7 @@ void fn_12_CCB0(const MovieData *movie, u32 *first, u32 *second) {
     *first = movie->unk_120;
     *second = movie->unk_124;
 }
-/* fzgx:end fn_12_CCB0 */
 
-/* fzgx:begin fn_12_CCC4 */
 
 
 
@@ -277,9 +266,7 @@ u32 fn_12_CCC4(u32 arg0) {
     *(u32 *)((u8 *)arg0 + 392) = 2;
     return arg0;
 }
-/* fzgx:end fn_12_CCC4 */
 
-/* fzgx:begin fn_12_CF2C */
 /* --- rel/movie_module/fn_12_CF2C.c --- */
 typedef struct MovieSlot {
     u8 pad_0[0x188];
@@ -331,9 +318,7 @@ void *fn_12_CF2C(void) {
     slot->unk_1300 = ((u32)fn_12_2017C());
     return slot;
 }
-/* fzgx:end fn_12_CF2C */
 
-/* fzgx:begin fn_12_D038 */
 /* --- rel/movie_module/fn_12_D038.c --- */
 
 void fn_12_D038(void) {
@@ -351,4 +336,3 @@ void fn_12_D038(void) {
         }
     }
 }
-/* fzgx:end fn_12_D038 */

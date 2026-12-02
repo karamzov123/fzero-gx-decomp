@@ -35542,7 +35542,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/mpv_dec/fn_12_8BD8.c",
+    "source": "rel/movie_module/mpv_dec.c",
     "symbols": [
       "fn_12_8BD8",
       "fn_12_8F80",
@@ -35557,8 +35557,7 @@
     "extra_cflags": [
       "-use_lmw_stmw",
       "on"
-    ],
-    "tu": "rel/movie_module/mpv_dec.c"
+    ]
   },
   {
     "module": "movie_module",
@@ -35592,7 +35591,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/mpv_err/fn_12_A660.c",
+    "source": "rel/movie_module/mpv_err.c",
     "symbols": [
       "fn_12_A660",
       "fn_12_A6E8",
@@ -35604,9 +35603,7 @@
     "extra_cflags": [
       "-use_lmw_stmw",
       "on"
-    ],
-    "collapsed": true,
-    "tu": "rel/movie_module/mpv_err.c"
+    ]
   },
   {
     "module": "movie_module",
@@ -35632,9 +35629,7 @@
       "-use_lmw_stmw",
       "on"
     ],
-    "collapsed": true,
-    "tu": "rel/movie_module/mpv_get.c",
-    "source": "rel/movie_module/mpv_get/fn_12_A9C4.c",
+    "source": "rel/movie_module/mpv_get.c",
     "symbols": [
       "fn_12_A9C4",
       "fn_12_AA38",
@@ -35694,7 +35689,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/mpv_lib/fn_12_CAB4.c",
+    "source": "rel/movie_module/mpv_lib.c",
     "symbols": [
       "fn_12_CAB4",
       "fn_12_CAE4",
@@ -35710,9 +35705,7 @@
     "extra_cflags": [
       "-use_lmw_stmw",
       "on"
-    ],
-    "collapsed": true,
-    "tu": "rel/movie_module/mpv_lib.c"
+    ]
   },
   {
     "module": "movie_module",

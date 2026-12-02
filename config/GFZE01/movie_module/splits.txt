@@ -12,10 +12,10 @@ rel/movie_module/fn_12_3074.c:
 rel/movie_module/mpv_cmc/fn_12_8AEC.c:
 	.text       start:0x00008AEC end:0x00008BD8 align:4
 
-rel/movie_module/mpv_get/fn_12_A9C4.c:
+rel/movie_module/mpv_get.c:
 	.text       start:0x0000A9C4 end:0x0000ABDC align:4
 
-rel/movie_module/mpv_lib/fn_12_CAB4.c:
+rel/movie_module/mpv_lib.c:
 	.text       start:0x0000CAB4 end:0x0000D0B8 align:4
 
 rel/movie_module/mpv_umc/fn_12_112D4.c:
@@ -137,7 +137,7 @@ rel/movie_module/fn_12_A374.c:
 	.text       start:0x0000A374 end:0x0000A660 align:4
 	.data       start:0x00000068 end:0x000000B0 align:8
 
-rel/movie_module/mpv_err/fn_12_A660.c:
+rel/movie_module/mpv_err.c:
 	.text       start:0x0000A660 end:0x0000A7B0 align:4
 	.bss        start:0x00004E60 end:0x00004E78 align:32
 
@@ -179,7 +179,7 @@ rel/movie_module/fn_12_D42C.c:
 	.text       start:0x0000D42C end:0x0000E0F4 align:4
 	.data       start:0x000000B0 end:0x000000D0 align:8
 
-rel/movie_module/mpv_dec/fn_12_8BD8.c:
+rel/movie_module/mpv_dec.c:
 	.text       start:0x00008BD8 end:0x0000A0D8 align:4
 
 rel/movie_module/fn_12_6ECC.c:

@@ -40,7 +40,6 @@ extern u32 lbl_12_bss_4E60[6];
 
 __declspec(section ".data") u32 lbl_12_bss_4E60[6] __attribute__((aligned(32)));
 
-/* fzgx:begin fn_12_A660 */
 #define SKIP(n) do { bits += (n); if (bits >= 32) { bits -= 32; current = next << bits; next = *p++; } else current <<= (n); } while(0)
 #define PEEK(n, dst) do { dst = current >> (32-(n)); if (bits > 32-(n)) dst |= next >> (64-(n)-bits); } while(0)
 #define ONE(dst) do { dst = current >> 31; if (bits == 31) { current = next; next = *p++; bits = 0; } else { current <<= 1; bits++; } } while(0)
@@ -70,9 +69,7 @@ s32 fn_12_A660(fn_12_A660_MovieState *movie, s32 state) {
     }
     return state;
 }
-/* fzgx:end fn_12_A660 */
 
-/* fzgx:begin fn_12_A6E8 */
 /* --- rel/movie_module/fn_12_A6E8.c --- */
 
 
@@ -106,9 +103,7 @@ int fn_12_A6E8(MPVContext *handle, MPVErrorCallback callback, int object) {
     handle->fields.view_error_info.error_info.fields.view_callback_object.callback_object = object;
     return 0;
 }
-/* fzgx:end fn_12_A6E8 */
 
-/* fzgx:begin fn_12_A774 */
 /* --- rel/movie_module/fn_12_A774.c --- */
 typedef struct fn_12_A774_MovieState {
     u32 field_0;
@@ -125,9 +120,7 @@ void fn_12_A774(fn_12_A774_MovieState *movie) {
     movie->field_c = 0;
     movie->field_10 = 0;
 }
-/* fzgx:end fn_12_A774 */
 
-/* fzgx:begin fn_12_A790 */
 void fn_12_A790(void) {
     lbl_12_bss_4E60[0] = 0;
     lbl_12_bss_4E60[1] = 0;
@@ -135,4 +128,3 @@ void fn_12_A790(void) {
     lbl_12_bss_4E60[3] = 0;
     lbl_12_bss_4E60[4] = 0;
 }
-/* fzgx:end fn_12_A790 */

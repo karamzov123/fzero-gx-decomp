@@ -1541,3 +1541,9 @@ USA matches all 18 function extents, 12,368 text bytes, 443 text relocations, an
 Removed three generated source paths and 17 block wrappers without changing function bodies, compiler flags, or section ownership. The direct GC/1.3.2 objects match the previous compiler objects and retail in USA, Japan, and PAL: 17 function extents and 39 text relocations per region, with the existing eight-byte `mps_lib.c` BSS range intact. All three regional builds and explicit hash checks passed 16/16; `fzgx lint` reported zero findings.
 
 This closes the generated inputs, not the inferred TU map. The neighboring direct object beginning at 0x670C crosses the map's provisional decoder/getter boundary at 0x67A4. The object beginning at 0x6ECC also contains functions after the map's `mps_lib.c` boundary at 0x6FEC. Neither neighbor was split or reassigned without independent ownership evidence.
+
+### Four Sofdec MPV sources build directly in all regions
+
+`mpv_dec.c`, `mpv_err.c`, `mpv_get.c`, and `mpv_lib.c` replace four generated source paths and 23 block wrappers. Their existing text ranges and the 24-byte `mpv_err.c` BSS range are unchanged. The direct MWCC objects match their previous compiler objects and retail in USA, Japan, and PAL: 23 function extents and 119 text relocations per region, with matching section payloads and BSS extents. All three regions passed 16/16 retail hashes and `fzgx lint` reported zero findings.
+
+The `mpv_lib.c` conversion covers its existing 0xCAB4..0xD0B8 split, not the inferred TU map's full range through 0xD42C. Existing optimizer overrides in `mpv_dec.c` are unchanged; direct compilation does not establish their original provenance.

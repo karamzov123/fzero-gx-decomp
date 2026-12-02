@@ -123,7 +123,6 @@ extern s16 *lbl_12_bss_6940;
 extern u32 lbl_12_bss_6924;
 extern u32 lbl_12_bss_6920;
 
-/* fzgx:begin fn_12_8BD8 */
 typedef void (*fn1_t)(void *);
 typedef void (*fn0_t)(u32);
 
@@ -313,9 +312,7 @@ void fn_12_8BD8(struct fn_12_8BD8_ctx *arg0, SJ *arg1) {
     MPV_GoNextDelimSj( (SJ *)((fn_12_8F80_SJ *)(SJ *)(arg1)));
 }
 #pragma opt_propagation reset
-/* fzgx:end fn_12_8BD8 */
 
-/* fzgx:begin fn_12_8F80 */
 
 
 typedef struct MPVContext MPVContext;
@@ -797,9 +794,7 @@ void fn_12_8F80(MPVContext *context, fn_12_8F80_2_SJ *stream) {
     MPV_GoNextDelimSj( (SJ *)(fn_12_8F80_2_SJ *)(stream));
 }
 #pragma opt_common_subs reset
-/* fzgx:end fn_12_8F80 */
 
-/* fzgx:begin fn_12_9594 */
 /* --- rel/movie_module/fn_12_9594.c --- */
 
 
@@ -892,9 +887,7 @@ s32 fn_12_9594(MovieBits *state, MovieCode *code, s32 *out, s32 *base) {
     state->field_c = ptr;
     return ret;
 }
-/* fzgx:end fn_12_9594 */
 
-/* fzgx:begin fn_12_9730 */
 #pragma opt_lifetimes reset
 
 /* --- rel/movie_module/fn_12_9730.c --- */
@@ -911,9 +904,7 @@ void fn_12_9730(MovieModule *module) {
     module->field_320 = 0x400;
     module->field_31c = 0x400;
 }
-/* fzgx:end fn_12_9730 */
 
-/* fzgx:begin fn_12_9744 */
 /* --- rel/movie_module/fn_12_9744.c --- */
 typedef struct MovieState {
     u8 _pad10[0x10];
@@ -929,9 +920,7 @@ void fn_12_9744(MovieState *movie) {
     movie->field_18 = 0;
     movie->field_1c = 0;
 }
-/* fzgx:end fn_12_9744 */
 
-/* fzgx:begin fn_12_975C */
 struct fn_12_975C_Arg1 { u32 unk_0; };
 extern u32 lbl_12_bss_693C, lbl_12_bss_6938, lbl_12_bss_692C;
 extern int MPV_GoNextDelimSj(SJ *);
@@ -1071,9 +1060,7 @@ void fn_12_975C(u32 arg0, struct fn_12_975C_Arg1 *arg1) {
 }
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
-/* fzgx:end fn_12_975C */
 
-/* fzgx:begin fn_12_9D08 */
 typedef void (*fn1_t)(void *);
 typedef void (*fn0_t)(u32);
 
@@ -1270,4 +1257,3 @@ void fn_12_9D08(struct fn_12_9D08_ctx *arg0, SJ *arg1) {
     MPV_GoNextDelimSj( (SJ *)((fn_12_8F80_SJ *)(SJ *)(arg1)));
 }
 #pragma opt_propagation reset
-/* fzgx:end fn_12_9D08 */
