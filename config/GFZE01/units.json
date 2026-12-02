@@ -16739,7 +16739,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/bitmap/fn_1_47AD4.c",
+    "source": "rel/main_rel/bitmap.c",
     "symbols": [
       "fn_1_47AD4",
       "fn_1_47E54",
@@ -16764,10 +16764,8 @@
       "fn_1_48780"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01"],
     "mw_version": "GC/1.3.2",
-    "tu": "rel/main_rel/bitmap.c",
-    "collapsed": true,
     "extra_cflags": []
   },
   {

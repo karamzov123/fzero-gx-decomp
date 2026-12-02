@@ -1982,3 +1982,34 @@ Verification:
 Uncertain:
 - `fn_1_151AF0` has no reference anywhere: no caller in any module and no data relocation. It is the only caller of `fn_8003BE1C`/`C1A4`/`C6D0`/`CBB0`/`CE74`, so nothing decides whether it ends `bg_aur.c` or starts `bg_aur_b.c`. It stays where the TU map puts it.
 - The file name `bg_aur_b.c` is a placeholder. The library is used by `customize`, `sel` and `pilotpoint`, which call 12 of its functions.
+
+### `bitmap.c` is a direct TU in USA and Japan; PAL's source differences are recorded
+
+`bitmap.c` (`fn_1_47AD4`..`fn_1_48780`, 21 functions) was one collapsed TU-block unit, linked in USA only. It is now a direct GC/1.3.2 unit linked in USA and Japan. It owns `.text 0x47AD4..0x487EC`, `.data 0x1A368..0x1A3B8` and `.bss 0x3E000..0x3E058`, as before. Japan needed no source change: all 21 functions and all 177 `.text` relocation targets equal Japanese retail.
+
+PAL differs in source, not just in addresses. Retail PAL `fn_1_47AD4` is 0x3A0 bytes against USA's 0x380, and two additions account for the difference:
+1. **A fallback file lookup.** When `fn_1_45730` fails for `paths[lbl_801A66B4]`, PAL retries with `paths[0]` before returning 0.
+2. **An `arg3 != 0` guard** around rebuilding the texture header (`dst[0]`, `dst[1]`, and the `dst[3]` allocation).
+
+The `bitmap.c` line numbers passed to `OSPanic`/`fn_1_45D0` confirm both additions:
+- +4 after the lookup (307 against 0x12F, 346 against 0x156);
+- +5 inside the guard (365 against 0x168);
+- +6 for every later message.
+
+The source now carries these as `#if VERSION == VERSION_PAL` branches, `VERSION_SELECT` values and `BITMAP_LINE`.
+
+PAL still links retail. With the branches, PAL compiles 20/21 functions exact and all 178 `.text` relocation targets equal retail. `fn_1_47AD4` has the right size and instruction stream, but five webs take a different callee-saved order:
+- retail: `arg1` r31, `arg0` r30, `handle` r29, `arg3` r28, `arg2` r27;
+- ours: `handle`, `arg3`, `arg2`, `arg1`, `arg0` from r31 down.
+
+Things that did not change it:
+- moving any declaration to any position (14 locals);
+- local copies of `arg0`/`arg1`/`arg2`/`arg3`, with or without `opt_propagation off`;
+- the typed `BitmapResource *` parameter instead of the cast copy.
+
+Since the instructions are otherwise identical, the interference graph is the same. The order therefore comes from web numbering, which source order and copies did not reach.
+
+Verification:
+- USA and Japan: 21/21 functions; 177 relocation targets equal retail.
+- All three builds and `dtk shasum -c` pass 16/16.
+- `fzgx lint` reports 0 findings.

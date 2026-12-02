@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bitmap.h"
@@ -62,7 +63,10 @@ u8 lbl_1_data_1A374[0x19] = "Error! : ctgr is wrong.\n";
 u8 lbl_1_data_1A390[0x1A] = "Error : heap_id is wrong.";
 char lbl_1_data_1A3AC[5] = "none";
 
-/* fzgx:begin fn_1_47AD4 */
+/* Source line of the messages after fn_1_47AD4: the PAL file is six lines longer there
+   (four for the fallback lookup, two for the arg3 guard in fn_1_47AD4). */
+#define BITMAP_LINE(usa) ((usa) + VERSION_SELECT(0, 6, 0))
+
 typedef struct {
  u32 unk_0;
  u32 unk_4[1];
@@ -91,7 +95,17 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
  s32 tmp_fn_1_45850;
  fn_8006FDEC();
  name=(const char *)(*((lbl_801A66B4) + arg0->unk_4));
+#if VERSION == VERSION_PAL
+ /* PAL falls back to the first language's file when the selected one is missing.
+    (PAL objects still link the retail code: this branch reproduces it except for the
+    callee-saved order of arg0, arg1, arg2, arg3 and handle.) */
+ if(fn_1_45730((void *)name,&info)==0) {
+  name=(const char *)arg0->unk_4[0];
+  if(fn_1_45730((void *)name,&info)==0) return 0;
+ }
+#else
  if(fn_1_45730((void *)name,&info)==0) return 0;
+#endif
  if(arg1==0) *(&lbl_1_data_6CA0.unk_0+arg1*3)=lbl_801A6410;
  handle=*(&lbl_1_data_6CA0.unk_0+arg1*3);
  len=strlen(name);
@@ -104,7 +118,7 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
     arena=OSGetArenaHi();
     dst=OSAllocFromArenaLo(sizeB+0x10,0x20);
     tmp=OSAllocFromArenaHi(sizeA,0x20);
-   } else dst=fn_1_45D0(handle,sizeB+0x10,(const unsigned char *)lbl_1_data_1A368,0x12F);
+   } else dst=fn_1_45D0(handle,sizeB+0x10,(const unsigned char *)lbl_1_data_1A368,VERSION_SELECT(0x12F, 307, 0x12F));
   } else dst=arg0->unk_20;
   hdr=(dst+0x2F)&~0x1F;
   if(arg2!=0) {
@@ -119,17 +133,27 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
   sizeC=(fn_1_45B2C(&info)+0x1F)&~0x1F;
   if(arg3!=0) {
    if(arg2!=0) dst=OSAllocFromArenaLo(sizeC+0x20,0x20);
-   else dst=fn_1_45D0(handle,sizeC+0x20,(const unsigned char *)lbl_1_data_1A368,0x156);
+   else dst=fn_1_45D0(handle,sizeC+0x20,(const unsigned char *)lbl_1_data_1A368,VERSION_SELECT(0x156, 346, 0x156));
   } else dst=arg0->unk_20;
   hdr=(dst+0x2F)&~0x1F;
   fn_1_458A0(&info,(void *)hdr,sizeC,0);
   tmp_fn_1_45850 = fn_1_45850(&info);
   tmp_fn_1_45850;
  }
+#if VERSION == VERSION_PAL
+ /* PAL rebuilds the texture header only when it allocated a new buffer. */
+ if(arg3!=0) {
+  *(u32 *)dst=*(u32 *)hdr;
+  *(u32 *)(dst+4)=hdr+4;
+  if(arg2!=0) *(u32 *)(dst+0xC)=OSAllocFromArenaLo(*(u32 *)dst<<5,0x20);
+  else *(u32 *)(dst+0xC)=fn_1_45D0(handle,*(u32 *)dst<<5,(const unsigned char *)lbl_1_data_1A368,365);
+ }
+#else
  *(u32 *)dst=*(u32 *)hdr;
  *(u32 *)(dst+4)=hdr+4;
  if(arg2!=0) *(u32 *)(dst+0xC)=OSAllocFromArenaLo(*(u32 *)dst<<5,0x20);
  else *(u32 *)(dst+0xC)=fn_1_45D0(handle,*(u32 *)dst<<5,(const unsigned char *)lbl_1_data_1A368,0x168);
+#endif
  for(i=0;i<*(u32 *)dst;i++) {
   u32 flags;
   u8 *data;
@@ -146,9 +170,7 @@ s32 fn_1_47AD4(BitmapResource *arg0_bmp,s32 arg1,s32 arg2,s32 arg3) {
  fn_1_4877C();
  return 1;
 }
-/* fzgx:end fn_1_47AD4 */
 
-/* fzgx:begin fn_1_47E54 */
 void fn_1_47E54(s32 index) {
     s32 valid;
 
@@ -158,13 +180,11 @@ void fn_1_47E54(s32 index) {
         valid = index >= 0;
     }
     if (valid == 0) {
-        OSPanic(lbl_1_data_1A368, 0x18c, lbl_1_data_1A374);
+        OSPanic(lbl_1_data_1A368, BITMAP_LINE(0x18c), lbl_1_data_1A374);
     }
     fn_1_465D0(lbl_1_data_FCD4[index].paths[lbl_801A66B4], 1);
 }
-/* fzgx:end fn_1_47E54 */
 
-/* fzgx:begin fn_1_47EE4 */
 void fn_1_47EE4(s32 index) {
     BitmapResource *object;
     s32 valid;
@@ -176,15 +196,13 @@ void fn_1_47EE4(s32 index) {
         valid = index >= 0;
     }
     if (valid == 0) {
-        OSPanic(lbl_1_data_1A368, 0x1a8, lbl_1_data_1A374);
+        OSPanic(lbl_1_data_1A368, BITMAP_LINE(0x1a8), lbl_1_data_1A374);
     }
     if (object->loaded == 0) {
         fn_1_47AD4(object, 0, 1, 1);
     }
 }
-/* fzgx:end fn_1_47EE4 */
 
-/* fzgx:begin fn_1_47F74 */
 void fn_1_47F74(s32 index) {
     BitmapResource *object;
     s32 valid;
@@ -196,15 +214,13 @@ void fn_1_47F74(s32 index) {
         valid = index >= 0;
     }
     if (valid == 0) {
-        OSPanic(lbl_1_data_1A368, 0x1b5, lbl_1_data_1A374);
+        OSPanic(lbl_1_data_1A368, BITMAP_LINE(0x1b5), lbl_1_data_1A374);
     }
     if (object->loaded == 0) {
         fn_1_47AD4(object, 0, 0, 1);
     }
 }
-/* fzgx:end fn_1_47F74 */
 
-/* fzgx:begin fn_1_48004 */
 void fn_1_48004(s32 index, s32 image) {
     BitmapResource *entry;
     s32 valid;
@@ -216,7 +232,7 @@ void fn_1_48004(s32 index, s32 image) {
         valid = index >= 0;
     }
     if (valid == 0) {
-        OSPanic(lbl_1_data_1A368, 0x1c5, lbl_1_data_1A374);
+        OSPanic(lbl_1_data_1A368, BITMAP_LINE(0x1c5), lbl_1_data_1A374);
     }
     if (entry->loaded == 0) {
         if (image == 0) {
@@ -226,7 +242,7 @@ void fn_1_48004(s32 index, s32 image) {
                 valid = index >= 0;
             }
             if (valid == 0) {
-                OSPanic(lbl_1_data_1A368, 0x1b5, lbl_1_data_1A374);
+                OSPanic(lbl_1_data_1A368, BITMAP_LINE(0x1b5), lbl_1_data_1A374);
             }
             if (entry->loaded == 0) {
                 fn_1_47AD4(entry, 0, 0, 1);
@@ -237,23 +253,17 @@ void fn_1_48004(s32 index, s32 image) {
         }
     }
 }
-/* fzgx:end fn_1_48004 */
 
-/* fzgx:begin fn_1_4811C */
 // Enables the bitmap entry identified by the caller.
 void fn_1_4811C(int arg) {
     fn_1_48214(arg, 1);
 }
-/* fzgx:end fn_1_4811C */
 
-/* fzgx:begin fn_1_48140 */
 // Disables the bitmap entry supplied by the caller.
 void fn_1_48140(int index) {
     fn_1_48214(index, 0);
 }
-/* fzgx:end fn_1_48140 */
 
-/* fzgx:begin fn_1_48164 */
 // Enables matching bitmap entries in the shared bitmap table.
 void fn_1_48164(int value) {
     s16 index;
@@ -267,18 +277,14 @@ void fn_1_48164(int value) {
         }
     }
 }
-/* fzgx:end fn_1_48164 */
 
-/* fzgx:begin fn_1_481E8 */
 // Initializes the bitmap entry and refreshes the related bitmap state.
 void fn_1_481E8(int arg0) {
     fn_1_48214(arg0, 0);
     fn_1_4DDC0();
     fn_1_4F724();
 }
-/* fzgx:end fn_1_481E8 */
 
-/* fzgx:begin fn_1_48214 */
 typedef struct {
     u32 unk_0;
     u32 unk_4;
@@ -316,9 +322,9 @@ void fn_1_48214(s32 index, s32 enabled) {
         if (record->loaded != 0) {
             if (record->heap == 0) {
                 fn_1_46B4(lbl_801A6410, (u32)record->images->textures,
-                          (char *)lbl_1_data_1A368, 0x21e);
+                          (char *)lbl_1_data_1A368, BITMAP_LINE(0x21e));
                 fn_1_46B4(lbl_801A6410, (u32)record->images,
-                          (char *)lbl_1_data_1A368, 0x21f);
+                          (char *)lbl_1_data_1A368, BITMAP_LINE(0x21f));
                 record->loaded = 0;
             } else {
                 BitmapEntry *bitmap =
@@ -326,9 +332,9 @@ void fn_1_48214(s32 index, s32 enabled) {
                                     record->heap * 12);
 
                 fn_1_46B4(bitmap->unk_0, (u32)record->images->textures,
-                          (char *)lbl_1_data_1A368, 0x223);
+                          (char *)lbl_1_data_1A368, BITMAP_LINE(0x223));
                 fn_1_46B4(bitmap->unk_0, (u32)record->images,
-                          (char *)lbl_1_data_1A368, 0x224);
+                          (char *)lbl_1_data_1A368, BITMAP_LINE(0x224));
                 record->loaded = 0;
                 if (enabled == 0) {
                     found = 0;
@@ -356,9 +362,7 @@ void fn_1_48214(s32 index, s32 enabled) {
         record++;
     }
 }
-/* fzgx:end fn_1_48214 */
 
-/* fzgx:begin fn_1_48418 */
 typedef struct {
     s32 unk_0;
     s32 unk_4;
@@ -374,16 +378,14 @@ void fn_1_48418(int index) {
         valid = index >= 0;
     }
     if (valid == 0) {
-        OSPanic(lbl_1_data_1A368, 0x248, lbl_1_data_1A390);
+        OSPanic(lbl_1_data_1A368, BITMAP_LINE(0x248), lbl_1_data_1A390);
     }
     if (obj->unk_0 == -1) {
-        obj->unk_4 = fn_1_45D0(lbl_801A6410, obj->unk_8, lbl_1_data_1A368, 0x250);
+        obj->unk_4 = fn_1_45D0(lbl_801A6410, obj->unk_8, lbl_1_data_1A368, BITMAP_LINE(0x250));
         obj->unk_0 = fn_80008F88(obj->unk_4, obj->unk_4 + obj->unk_8);
     }
 }
-/* fzgx:end fn_1_48418 */
 
-/* fzgx:begin fn_1_484CC */
 // Releases a bitmap and invalidates dependent texture records.
 void fn_1_484CC(s32 index) {
     BitmapResource *texture_record;
@@ -408,24 +410,18 @@ void fn_1_484CC(s32 index) {
 
     fn_80009064(bitmap_entry[0]);
     fn_1_46B4(lbl_801A6410, bitmap_entry[1],
-              (char *)lbl_1_data_1A368, 0x265);
+              (char *)lbl_1_data_1A368, BITMAP_LINE(0x265));
     bitmap_entry[0] = (u32)-1;
 }
-/* fzgx:end fn_1_484CC */
 
-/* fzgx:begin fn_1_485A8 */
 u32 fn_1_485A8(s32 index) {
     return lbl_1_data_FCD4[index].loaded != 0;
 }
-/* fzgx:end fn_1_485A8 */
 
-/* fzgx:begin fn_1_485C8 */
 void fn_1_485C8(u32 arg0) {
     lbl_1_bss_3E020 = (u32)lbl_1_data_FCD4[arg0].images;
 }
-/* fzgx:end fn_1_485C8 */
 
-/* fzgx:begin fn_1_485E8 */
 // Find the resource matching value, load its data, and return the destination buffer.
 void *fn_1_485E8(s32 index, s32 value) {
     s32 entry = 0;
@@ -442,9 +438,7 @@ void *fn_1_485E8(s32 index, s32 value) {
     strcpy(lbl_1_bss_3E024, lbl_1_data_1A3AC);
     return lbl_1_bss_3E024;
 }
-/* fzgx:end fn_1_485E8 */
 
-/* fzgx:begin fn_1_48690 */
 // Return the current bitmap width, or the default width when no bitmap is active.
 u16 fn_1_48690(u32 unused) {
     void *bitmap = fn_1_48730(unused);
@@ -455,9 +449,7 @@ u16 fn_1_48690(u32 unused) {
 
     return 8;
 }
-/* fzgx:end fn_1_48690 */
 
-/* fzgx:begin fn_1_486C4 */
 // Return the current bitmap height, or the default height when no bitmap is active.
 u16 fn_1_486C4(u32 value) {
     void *bitmap = fn_1_48730(value);
@@ -467,9 +459,7 @@ u16 fn_1_486C4(u32 value) {
     }
     return 8;
 }
-/* fzgx:end fn_1_486C4 */
 
-/* fzgx:begin fn_1_486F8 */
 // Return the bitmap entry flags for the slot identified by value.
 u32 fn_1_486F8(u32 value) {
     void *bitmap = fn_1_48730(value);
@@ -479,9 +469,7 @@ u32 fn_1_486F8(u32 value) {
     }
     return 0;
 }
-/* fzgx:end fn_1_486F8 */
 
-/* fzgx:begin fn_1_48730 */
 // Look up the bitmap data for the table and slot encoded in value.
 void *fn_1_48730(u32 value) {
     u32 table_index = (value >> 8) & 0xffff;
@@ -493,15 +481,11 @@ void *fn_1_48730(u32 value) {
     }
     return 0;
 }
-/* fzgx:end fn_1_48730 */
 
-/* fzgx:begin fn_1_4877C */
 // fn_1_4877C: empty in retail (single blr).
 void fn_1_4877C(void) {
 }
-/* fzgx:end fn_1_4877C */
 
-/* fzgx:begin fn_1_48780 */
 void fn_1_48780(void) {
     BitmapResource *obj;
     int i;
@@ -514,4 +498,3 @@ void fn_1_48780(void) {
         obj++;
     }
 }
-/* fzgx:end fn_1_48780 */
