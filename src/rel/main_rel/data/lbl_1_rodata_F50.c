@@ -10,89 +10,10 @@
 #include "rel/main_rel/data/lbl_1_rodata_C08.h"
 #include "rel/main_rel/data/lbl_1_rodata_D80.h"
 #include "rel/main_rel/data/lbl_1_rodata_EB4.h"
-extern const f32 lbl_1_rodata_F50;
-extern const f32 lbl_1_rodata_F54;
-extern const f64 lbl_1_rodata_F58;
-extern const f64 lbl_1_rodata_F60;
-extern const f32 lbl_1_rodata_F68;
-extern const f32 lbl_1_rodata_F6C;
-extern const f32 lbl_1_rodata_F70;
-extern const f32 lbl_1_rodata_F74;
-extern const f32 lbl_1_rodata_F78;
-extern const f32 lbl_1_rodata_F7C;
-extern const f32 lbl_1_rodata_F80[2];
 extern const u32 lbl_1_rodata_F88[18];
 #include "rel/main_rel/data/lbl_1_rodata_10F8.h"
 #include "rel/main_rel/data/lbl_1_rodata_26F8.h"
 #include "rel/main_rel/data/lbl_1_rodata_27B0.h"
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_1_rodata_F50 __attribute__((aligned(4))) = 1.0f;
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_1_rodata_F54 __attribute__((aligned(4))) = 0.0f;
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f64 lbl_1_rodata_F58 __attribute__((aligned(8))) = 4503599627370496.0;
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f64 lbl_1_rodata_F60 __attribute__((aligned(8))) = 4503601774854144.0;
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_1_rodata_F68 __attribute__((aligned(4))) = 182.044449f;
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_1_rodata_F6C __attribute__((aligned(4))) = 90.0f;
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_1_rodata_F70 __attribute__((aligned(4))) = 3.0f;
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_1_rodata_F74 __attribute__((aligned(4))) = 2.0f;
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_1_rodata_F78 __attribute__((aligned(4))) = -2.0f;
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_1_rodata_F7C __attribute__((aligned(4))) = 0.0333333351f;
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_1_rodata_F80[2] __attribute__((aligned(4))) = {
-    1.1920929e-07f, 0.0f
-};
-#pragma explicit_zero_data reset
 
 
 

@@ -1240,7 +1240,7 @@ throughout, and so include `<math.h>`:
 | `sel_static_disp.c` | 40 | 30 | `fn_1_133A8C`, `fn_1_133BD8` and `fn_1_13DA0C` load from one base (arrays, or another file: not checked) |
 | `ghost.c` | 40 | 30 | all of the measured functions |
 | `sound.c` | 25 | 18 | all |
-| `motasglist.c`, `motasglist_b.c` | 1, 7 | 0, 5 | all |
+| `motasglist.c`, `motasglist_b.c` | 1, 1 | 0, 0 | `motasglist_b.c` done below |
 | `camera.c` | 12 | 5 | one function measured only |
 
 `accessory.c`, `effect.c`, `interview.c`, `sel_b.c`, `pilotpoint.c`, `font.c`, `phys.c` and `memcard.c` pool. The measure is a heuristic (a load from the first object of a base counts as
@@ -1256,3 +1256,14 @@ reference count, and `SFMPVF_IsNextFrmReady` holds the whole decision and return
 
 `sfd_mpv.c` (267C0..2A85C, 34 functions, 16 KB) is deferred too: in retail's transport table `SFMPV_Seek` has the lowest address and `SFMPV_Init` the highest but one, the opposite of the
 donor's source order. It is the last multi-unit file of the SFD core.
+
+### `motasglist_b.c` builds whole and realigns `fn_1_4502C`–`fn_1_451D4` into `load.c` (2026-12-01)
+
+Retail `.rodata` and `.bss` ownership resolves the `motasglist_b.c` / `load.c` boundary and collapses `motasglist_b.c` into one direct unit (`src/rel/main_rel/motasglist_b.c`):
+
+- **Boundary (`tus.json`, `splits.txt`, `units.json`)**: `fn_1_4502C` initializes `load.c`'s entire `.bss` (`0x384C0..0x3DD30`) and calls `fn_1_46EB4`, and `fn_1_451D4` is the ARQ callback clearing `lbl_1_bss_384CC` polled by `fn_1_451E4`. Neither references `motasglist_b.c`'s `.rodata`. Both were moved from `motasglist_b.c` (`0x4247C..0x4502C`, 20 functions) to the start of `load.c` (`0x4502C..0x47AD4`, as `rel/main_rel/load/fn_1_4502C.c`, retaining its `.bss` pool map and primer until `load.c` owns its `.bss`).
+- **Whole-TU collapse and native `.rodata`**: With `#include "msl/math.h"`, stock `GC/1.3.2` emits `motasglist_b.c`'s entire `.rodata` literal table (`0xF50..0xF88`, 56 bytes: `1.0f`, `0.0f`, unsigned/signed int-to-float constants, `182.044449f`, `90.0f`, `3.0f`, `2.0f`, `-2.0f`, `0.0333333351f`, `1.1920929e-07f`) in exact retail order and matches all 20 functions (`11,184 / 11,184` bytes, 319/319 relocations) across USA (`GFZE01`), Japan (`GFZJ01`), and PAL (`GFZP01`).
+- **Retired**: 5 code units (`1,084 -> 1,079`; `main_rel` `456 -> 451`), 4 pool-mapped units (`473 -> 469`), 2 `noprologue` blocks (`715 -> 713`), 2 pragma setters (`575 -> 573`), 1 primer file (`77 -> 76`), 11 external `.rodata` data-import entries (`lbl_1_rodata_F50..F80`; `lbl_1_rodata_F88` stays in `rel/main_rel/data/lbl_1_rodata_F50.c` at `0xF88..0xFD0`), the `volatile` load-order cast in `fn_1_438AC`, and `src/rel/main_rel/motasglist_b_regional.c` (2 regional fragments). Regional source coverage rose from `3,247 -> 3,249` functions in `GFZJ01` and `2,796 -> 2,798` in `GFZP01`.
+- **Verification**: All three regions pass `16 files OK` (`dtk shasum -c`), `fzgx lint` reports `0 finding(s)`, USA matches `7,351 / 7,351` functions. objdiff's USA matched data is `5,063,561` (was `5,063,617`: the 56-byte `.rodata` section of `motasglist_b.o` has the 16 weak `msl/math.h` bytes in front that the linker strips).
+- **Remaining / uncertain**: `motasglist_b.c` still keeps four `#pragma opt_propagation off` blocks (`fn_1_4247C`, `fn_1_433E0..fn_1_43E08`, `fn_1_44884`, `fn_1_44A74`) and `#pragma opt_lifetimes off` on `fn_1_44A74` (removing them drops `motasglist_b.c` to `5,036 / 11,184`; `-O4,p` is required by `fn_1_442D8`). `fn_1_4502C`/`fn_1_451D4` still wait on `load.c` `.bss` ownership to retire their `.bss` primer and pool map, and `motasglist_b.c`'s internal skeleton/keyframe struct types can be further unified with `motasglist.c`.
+

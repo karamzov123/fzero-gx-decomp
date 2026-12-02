@@ -55,8 +55,12 @@ rel/main_rel/game_b/fn_1_40F54.c:
 	.data       start:0x00006640 end:0x00006710 align:8
 	.bss        start:0x00038450 end:0x000384B8 align:8
 
-rel/main_rel/motasglist_b/fn_1_433A4.c:
-	.text       start:0x000433A4 end:0x000433E0
+rel/main_rel/motasglist_b.c:
+	.text       start:0x0004247C end:0x0004502C align:4
+	.rodata     start:0x00000F50 end:0x00000F88 align:8
+
+rel/main_rel/load/fn_1_4502C.c:
+	.text       start:0x0004502C end:0x000451E4 align:4
 
 rel/main_rel/load/fn_1_45AD4.c:
 	.text       start:0x00045AD4 end:0x00045BF0 align:4
@@ -805,9 +809,6 @@ rel/main_rel/ghost/fn_1_F1C54.c:
 rel/main_rel/camera/fn_1_66B8.c:
 	.text       start:0x000066B8 end:0x0000681C align:4
 
-rel/main_rel/motasglist_b/fn_1_43264.c:
-	.text       start:0x00043264 end:0x000433A4 align:4
-
 rel/main_rel/effect_car/fn_1_6FD58.c:
 	.text       start:0x0006FD58 end:0x000702A0 align:4
 
@@ -985,9 +986,6 @@ rel/main_rel/live_camera/fn_1_1189C.c:
 rel/main_rel/live_camera/fn_1_103B0.c:
 	.text       start:0x000103B0 end:0x000107B8 align:4
 
-rel/main_rel/motasglist_b/fn_1_4270C.c:
-	.text       start:0x0004270C end:0x00043264 align:4
-
 rel/main_rel/archive/fn_1_12E0B8.c:
 	.text       start:0x0012E0B8 end:0x0012F028 align:4
 
@@ -1001,9 +999,6 @@ rel/main_rel/bg_win/fn_1_15C6C0.c:
 
 
 
-
-rel/main_rel/motasglist_b/fn_1_4247C.c:
-	.text       start:0x0004247C end:0x0004270C align:4
 
 rel/main_rel/sound/fn_1_A3BD8.c:
 	.text       start:0x000A3BD8 end:0x000A4268 align:4
@@ -1126,9 +1121,6 @@ rel/main_rel/effect_car/fn_1_71024.c:
 rel/main_rel/archive/fn_1_12B664.c:
 	.text       start:0x0012B664 end:0x0012BB18 align:4
 
-rel/main_rel/motasglist_b/fn_1_43E08.c:
-	.text       start:0x00043E08 end:0x000442D8 align:4
-
 rel/main_rel/live_camera/fn_1_1212C.c:
 	.text       start:0x0001212C end:0x00012620 align:4
 
@@ -1213,9 +1205,6 @@ rel/main_rel/sound/fn_1_A266C.c:
 	.text       start:0x000A266C end:0x000A2A70 align:4
 
 
-rel/main_rel/motasglist_b/fn_1_433E0.c:
-	.text       start:0x000433E0 end:0x00043E08 align:4
-
 rel/main_rel/bg_cas_c/fn_1_FCA10.c:
 	.text       start:0x000FCA10 end:0x000FCF50 align:4
 
@@ -1295,10 +1284,6 @@ rel/main_rel/phys/fn_1_E733C.c:
 
 rel/main_rel/effect_car/fn_1_6CF3C.c:
 	.text       start:0x0006CF3C end:0x0006D488 align:4
-
-rel/main_rel/motasglist_b/fn_1_442D8.c:
-	.text       start:0x000442D8 end:0x000451E4 align:4
-
 
 rel/main_rel/ghost/fn_1_EE530.c:
 	.text       start:0x000EE530 end:0x000EEB44 align:4
@@ -2429,7 +2414,7 @@ rel/main_rel/data/lbl_1_rodata_F30.c:
 	.rodata     start:0x00000F30 end:0x00000F40 align:8
 
 rel/main_rel/data/lbl_1_rodata_F50.c:
-	.rodata     start:0x00000F50 end:0x00000FD0 align:8
+	.rodata     start:0x00000F88 end:0x00000FD0 align:8
 
 rel/main_rel/data/lbl_1_rodata_3500.c:
 	.rodata     start:0x00003500 end:0x00003508 align:8
