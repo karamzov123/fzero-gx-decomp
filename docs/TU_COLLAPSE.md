@@ -1316,3 +1316,43 @@ the literal out of the pool. Nothing else tested reproduces it: every compiler i
 Uncertain: which source form makes MWCC treat a literal as a variable here; whether `fn_1_8D08`/`fn_1_90E0` were compiled with different settings from the rest of the file. The candidate, its
 pieces and the probe scripts are kept locally in `.fzgx/tu_collapse/camera_b_1202/` (not committed). Next: find that form in a small probe that reproduces `fn_1_8D08`'s first site, then install
 the file with the dead-code literals as a marked device.
+
+Later the same day: in `fn_1_8D08`, `#pragma opt_propagation off` (before `opt_lifetimes off`) together with `static const Vec fwd = {0.0f, 0.0f, -1.0f}; cam->unk_98 = fwd;`
+matches all three look-distance sites (39 -> 35 differing instructions). What remains is the scheduling of the `fwd` copy (retail copies after the `sth` and reuses `r3`/`r0` from `li r3,0`/`li r0,-1`)
+and swapped `f3`/`f4` in the angle blend. Under the same pragma `fn_1_90E0` gets worse (60 -> 357), so the pragma is per function. Still not installed.
+
+### `camera_c.c` builds whole and owns its `.rodata`, `.data` and `.bss` (2026-12-02)
+
+`camera_c.c` (`.text` 0xB724..0xDA34, 30 functions: the free debug camera, its two-key editor and the key playback) is now one source file and one unit,
+GC/1.3.2 with `-inline on,noauto`, matching in GFZE01, GFZJ01 and GFZP01. It defines its retail `.rodata` 0x400..0x4E0 (literals and the editor's colour table), `.data`
+0x4068..0x43B8 (pitch, screen position and selected item, then the formats and menu strings as string literals) and `.bss` 0x1010..0x1148 natively.
+Retired: 14 code units (1067 -> 1054; 9 of them pool-mapped, 463 -> 454), 7 data units plus the middle piece of `lbl_1_rodata_188.c` (split at 0x400 and 0x4E0 by `data_split.py`;
+580 -> 574), the `.fzgxpool` primers, the `fzgx_obj_*`/`fzgx_pool_*` layout objects (204 references) and 21 of 25 pragma lines. 16/16 hashes in all three regions, lint clean.
+
+What decided it:
+
+- **Same-file calls.** Under the module's `-inline auto`, `fn_1_C770` absorbs `camera_save_slot`, `camera_snapshot`, `fn_1_C10C`, `fn_1_C178`... (0x918 bytes against retail's 0x4EC).
+  Retail calls them: the unit carries `-inline on,noauto`, as `ax_rna.c` and `avdisp.c` do.
+- **`.bss` order.** Uninitialised objects are emitted in first-access order, which put `camera_state` (first written by `fn_1_B724`) at 0x1010. Writing `= 0` on the first three
+  scalars (`lbl_1_bss_1010`, `lbl_1_bss_1014`, `lbl_1_bss_1015`) emits them first in definition order; first access then gives exactly retail's order for the rest. Aggregates with
+  `= {0}` go to `.data` instead, so only scalars can take the initializer.
+- **Objects that dtk merged.** Retail stores the key saved for playback at base+0x110 (0x1120), not through `lbl_1_bss_10D8`: the 0x70-byte `lbl_1_bss_10D8` is two keys (0x48), the saved key
+  `lbl_1_bss_1120` (0x24) and a word `lbl_1_bss_1144`. `fn_1_CC5C` compares each item's value address with `&lbl_1_bss_1144`, an item without a value. `lbl_1_bss_104C` (0x40) is the playback
+  state (0x10) and a 0x30 matrix `lbl_1_bss_105C`. `lbl_1_data_4068` is a `u16` pitch (`lhz`/`extsh`) followed by two bytes. `sync_symbols.py` wrote these sizes and names.
+- **Parameter order.** `fn_1_C770` evaluates the floats before the frame count, so `fn_1_C038` is `(f32 start, f32 end, s32 frames)`; the registers are the same in either order.
+- **No `opt_common_subs off`** in `fn_1_CC5C` inside the whole file. `opt_lifetimes off` (`fn_1_B870`) and `fp_contract off` (`fn_1_BD54`) are still needed; `-fp_contract off` for the
+  whole file breaks `fn_1_B724` and `fn_1_B870`.
+
+Marked devices (3, all `WARNING: compiler-diff device`):
+
+- `PAD0`, a cast of the pad array `lbl_1_bss_9F8` to its own element pointer. MWCC then reads the held buttons as an indirect access: it re-reads them after the stores to the stick offsets and
+  keeps the pad's address in a register, as retail `fn_1_B870` does. A plain element access, `&lbl_1_bss_9F8[0]`, a const pointer local, `volatile` and an incomplete array all keep one read
+  (11 -> 24..134 differing instructions). The stick array `lbl_1_bss_A48` needs no cast.
+- `camera_c_stripped_pers` and `camera_c_stripped_half`: retail `.rodata` holds 55.0f at 0x40C (after `fn_1_B724`'s literals, before `fn_1_B870`'s zero aggregates) and 0.5f at 0x4A0
+  (after `fn_1_C038`'s 0.0f, before `fn_1_C268`'s 55.0), but their first users are later functions. MWCC creates aggregate initializers when it parses a function and scalar literals when
+  it generates code (a store's literal before its condition's), so no form inside `fn_1_B870` or `fn_1_C3B8` comes earlier; a file-scope `const` lands at 0xC but its uses still take a
+  propagated literal. Only code compiled in between creates them there, and the link strips it (both are in `strip_allow.txt`, like `game_debug_scenario`). F-Zero AX (`-sdata2`, reverse
+  function order) uses the same literals in the same functions and shows no extra function either.
+
+Uncertain: what the original pad access was, and what the two stripped functions contained. `fn_1_CC5C`'s doubled `p == END` test (`PRINT_VALUE2`) and the editor's byte-pointer `ADVANCE`
+come from the matched block unchanged. The Shift-JIS menu strings are hex escapes with English glosses.
