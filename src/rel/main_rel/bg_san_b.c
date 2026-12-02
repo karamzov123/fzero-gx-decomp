@@ -13,7 +13,6 @@ extern void fn_1_FB87C(u32 *, u32);
 extern u32 fn_1_FBFE4();
 extern void fn_1_FB96C(int);
 
-/* fzgx:begin fn_1_DA7B8 */
 #include "rel/main_rel/bg_san.h"
 
 extern void fn_1_DAAFC();
@@ -22,9 +21,7 @@ extern void fn_1_DAAFC();
 void fn_1_DA7B8(void) {
     fn_1_DAAFC(lbl_1_data_2A7E0.unk_3C);
 }
-/* fzgx:end fn_1_DA7B8 */
 
-/* fzgx:begin fn_1_DA7E4 */
 struct fn_1_DA7E4_Sub {
     u8 pad_0[0x9A0];
     u32 blk[141];
@@ -67,9 +64,7 @@ void fn_1_DA7E4(void) {
     lbl_1_data_2A7E0.unk_2C = (u32)fn_1_FBFE4;
     fn_1_103D28(&obj->unk_BD8, 10, 0.6f);
 }
-/* fzgx:end fn_1_DA7E4 */
 
-/* fzgx:begin fn_1_DA9F0 */
 #include "rel/main_rel/bg_san.h"
 
 extern u32 fn_1_58C4();
@@ -83,16 +78,12 @@ void fn_1_DA9F0(void) {
         fn_1_DAB1C(background_state);
     }
 }
-/* fzgx:end fn_1_DA9F0 */
 
-/* fzgx:begin fn_1_DAA34 */
 void fn_1_DAA34(void) {
     fn_1_9AD54();
     fn_1_FBEA8();
 }
-/* fzgx:end fn_1_DAA34 */
 
-/* fzgx:begin fn_1_DAA58 */
 #include "rel/main_rel/bg_san.h"
 
 extern void fn_1_FB9C0(u32 value);
@@ -113,45 +104,33 @@ void fn_1_DAA58(void) {
     fn_1_103F10(&state->unk_BD8);
     fn_1_DAB3C(state);
 }
-/* fzgx:end fn_1_DAA58 */
 
-/* fzgx:begin fn_1_DAAC4 */
 #include "rel/main_rel/bg_san.h"
 
 void fn_1_DAAC4(void) {
     fn_1_103F58(&lbl_1_data_2A7E0.unk_3C->unk_BD8);
     fn_1_9AD88();
 }
-/* fzgx:end fn_1_DAAC4 */
 
-/* fzgx:begin fn_1_DAAF8 */
 // fn_1_DAAF8: empty in retail (single blr).
 void fn_1_DAAF8(void) {
 }
-/* fzgx:end fn_1_DAAF8 */
 
-/* fzgx:begin fn_1_DAAFC */
 // Initialize the background-san subsystem through its shared setup routine.
 void fn_1_DAAFC(void) {
     fn_1_58C4();
 }
-/* fzgx:end fn_1_DAAFC */
 
-/* fzgx:begin fn_1_DAB1C */
 // Runs the background sanitation update.
 void fn_1_DAB1C(void) {
     fn_1_58C4();
 }
-/* fzgx:end fn_1_DAB1C */
 
-/* fzgx:begin fn_1_DAB3C */
 // Perform the background sanitation step.
 void fn_1_DAB3C(void) {
     fn_1_58C4();
 }
-/* fzgx:end fn_1_DAB3C */
 
-/* fzgx:begin fn_1_DAB5C */
 typedef struct {
     u8 pad_0[0x14];
     f32 unk_14;
@@ -180,9 +159,7 @@ s32 fn_1_DAB5C(s32 mode, Fn1DAB5C_Obj **arg) {
     }
     return 1;
 }
-/* fzgx:end fn_1_DAB5C */
 
-/* fzgx:begin fn_1_DABB4 */
 typedef struct {
     f32 x, y, z;
 } Fn1DABB4_Vec;
@@ -274,4 +251,3 @@ u32 fn_1_DABB4(s32 mode, Fn1DABB4_Obj *arg1) {
     }
     return 1;
 }
-/* fzgx:end fn_1_DABB4 */

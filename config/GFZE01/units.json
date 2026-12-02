@@ -17590,7 +17590,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/bg_san/fn_1_D720C.c",
+    "source": "rel/main_rel/bg_san.c",
     "symbols": [
       "fn_1_D720C",
       "fn_1_D7274",
@@ -17627,12 +17627,11 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/bg_san.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/bg_san_b/fn_1_DA7B8.c",
+    "source": "rel/main_rel/bg_san_b.c",
     "symbols": [
       "fn_1_DA7B8",
       "fn_1_DA7E4",
@@ -17652,12 +17651,11 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/bg_san_b.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/bg_san_c/fn_1_DAD68.c",
+    "source": "rel/main_rel/bg_san_c.c",
     "symbols": [
       "fn_1_DAD68",
       "fn_1_DAD6C",
@@ -17681,12 +17679,11 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/bg_san_c.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/bg_san_d/fn_1_DC204.c",
+    "source": "rel/main_rel/bg_san_d.c",
     "symbols": [
       "fn_1_DC204",
       "fn_1_DC208",
@@ -17710,8 +17707,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/bg_san_d.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",

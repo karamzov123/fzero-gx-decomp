@@ -17,7 +17,6 @@ extern void fn_1_5489C(void *, void *);
 extern void lbl_8006DCA4();
 extern void fn_1_103264(void *, void *);
 
-/* fzgx:begin fn_1_D720C */
 #include "rel/main_rel/bg_lig.h"
 
 extern void fn_80008BA8(void *arg0, void *arg1, int arg2);
@@ -55,9 +54,7 @@ void fn_1_D720C(void) {
     result = fn_1_76504(0x1d, local, 0);
     fn_1_7269C(result, 0, lbl_801A63D0);
 }
-/* fzgx:end fn_1_D720C */
 
-/* fzgx:begin fn_1_D7274 */
 #include "rel/main_rel/bg_lig.h"
 
 extern s32 fn_1_58C4(void);
@@ -138,9 +135,7 @@ void fn_1_D7274(void) {
     }
 }
 #pragma opt_pointer_analysis reset
-/* fzgx:end fn_1_D7274 */
 
-/* fzgx:begin fn_1_D744C */
 extern void fn_80008BA8(void *arg0, void *arg1, int arg2);
 extern u32 lbl_801A63D0;
 extern u32 fn_1_76504(s32, void *, s32);
@@ -174,9 +169,7 @@ void fn_1_D744C(void) {
         fn_1_627C(i);
     }
 }
-/* fzgx:end fn_1_D744C */
 
-/* fzgx:begin fn_1_D74C4 */
 // Initializes background-light data and installs the completion callback.
 void fn_1_D74C4(void) {
     Obj_1_bss_7AD78 *tmp;
@@ -208,9 +201,7 @@ void fn_1_D74C4(void) {
     }
     lbl_1_data_2A7E0.unk_2C = (u32)fn_1_E87FC;
 }
-/* fzgx:end fn_1_D74C4 */
 
-/* fzgx:begin fn_1_D75CC */
 struct fn_1_D75CC_lbl_1_data_2A7E0 {
     u8 pad_0[0x3C];
     u32 unk_3C;
@@ -242,9 +233,7 @@ void fn_1_D75CC(void) {
     fn_1_72648();
     fn_1_D8D08((LigContainer *)temp_r30);
 }
-/* fzgx:end fn_1_D75CC */
 
-/* fzgx:begin fn_1_D7688 */
 void fn_1_D7688(void) {
     Obj_1_data_2A7E0_At3C *obj = lbl_1_data_2A7E0.unk_3C;
     void *value = fn_1_9D260(&lbl_1_data_2A7E0);
@@ -253,15 +242,11 @@ void fn_1_D7688(void) {
     fn_1_D8EEC((LigContainer *)obj, value);
     fn_1_9AD88();
 }
-/* fzgx:end fn_1_D7688 */
 
-/* fzgx:begin fn_1_D76EC */
 // fn_1_D76EC: empty in retail (single blr).
 void fn_1_D76EC(void) {
 }
-/* fzgx:end fn_1_D76EC */
 
-/* fzgx:begin fn_1_D76F0 */
 // Copies a three-component float vector into the indexed light buffer entry.
 void fn_1_D76F0(const f32 *src, s16 index) {
     f32 *dst = (f32 *)lbl_1_data_2A7E0.unk_3C;
@@ -271,9 +256,7 @@ void fn_1_D76F0(const f32 *src, s16 index) {
     dst[1] = src[1];
     dst[2] = src[2];
 }
-/* fzgx:end fn_1_D76F0 */
 
-/* fzgx:begin fn_1_D7724 */
 typedef struct {
     u32 x;
     u32 y;
@@ -287,9 +270,7 @@ void fn_1_D7724(Vec3Bits *dst, s16 index) {
 
     *dst = *src;
 }
-/* fzgx:end fn_1_D7724 */
 
-/* fzgx:begin fn_1_D7758 */
 typedef Vec3 Vec;
 
 /* one of the 20 records of 0x30 bytes from lbl_1_data_2A7E0.unk_3C + 0x30 (fn_1_D79E4 clears them) */
@@ -358,15 +339,11 @@ void fn_1_D7758(Vec *pos, f32 scale) {
     }
 }
 #pragma fp_contract reset
-/* fzgx:end fn_1_D7758 */
 
-/* fzgx:begin fn_1_D79E4 */
 void fn_1_D79E4(void *obj) {
     memset((u8 *)obj + 0x30, 0, 0x3c0);
 }
-/* fzgx:end fn_1_D79E4 */
 
-/* fzgx:begin fn_1_D7A10 */
 typedef struct LigSeg {
 	u8 pad0[0x30];
 	f32 f30;
@@ -428,9 +405,7 @@ void fn_1_D7A10(LigSeg *obj) {
 		obj = (LigSeg *)((u8 *)obj + 0x30);
 	}
 }
-/* fzgx:end fn_1_D7A10 */
 
-/* fzgx:begin fn_1_D7B7C */
 typedef struct LigDrawEntry {
     u8 pad0[0x24];
     f32 value;
@@ -474,9 +449,7 @@ void fn_1_D7B7C(LigDrawEntry *base) {
         }
     }
 }
-/* fzgx:end fn_1_D7B7C */
 
-/* fzgx:begin fn_1_D7C44 */
 #include "rel/main_rel/background.h"
 
 typedef struct {
@@ -572,9 +545,7 @@ void fn_1_D7C44(LigEvt *arg0) {
 	lbl_8006D758();
 	fn_1_9EDE8(&obj);
 }
-/* fzgx:end fn_1_D7C44 */
 
-/* fzgx:begin fn_1_D7EF4 */
 #include "mathutil_vec_cross_prod.h"
 #include "rel/main_rel/bg_lig.h"
 
@@ -683,9 +654,7 @@ void fn_1_D7EF4(LigParticle *e, u32 index) {
     e->step = 768.0f * lig_randf(rand15());
     e->count = 15;
 }
-/* fzgx:end fn_1_D7EF4 */
 
-/* fzgx:begin fn_1_D8388 */
 extern s32 fn_1_58C4(void);
 
 // Initializes each lighting entry while the lighting system is available.
@@ -702,9 +671,7 @@ void fn_1_D8388(void *obj) {
         } while (i < 0xf);
     }
 }
-/* fzgx:end fn_1_D8388 */
 
-/* fzgx:begin fn_1_D83E4 */
 #include "rel/main_rel/bg_lig.h"
 #include "rel/main_rel/bg_lig.h"
 
@@ -858,9 +825,7 @@ void fn_1_D83E4(LigLightObj *obj, u32 index) {
     obj->unk_6b0 = 33.0f;
 }
 #pragma opt_propagation reset
-/* fzgx:end fn_1_D83E4 */
 
-/* fzgx:begin fn_1_D8784 */
 struct LigSource;
 extern void fn_1_D8878(struct LigSource *);
 typedef void (*LigCallback)(struct LigSource *);
@@ -913,9 +878,7 @@ void fn_1_D8784(fn_1_D8784_LigObject *obj) {
         }
     }
 }
-/* fzgx:end fn_1_D8784 */
 
-/* fzgx:begin fn_1_D8878 */
 #include "rel/main_rel/background.h"
 
 typedef Vec3 LigVec;
@@ -1087,9 +1050,7 @@ void fn_1_D8878(LigSource *src) {
     lbl_8006D758();
     fn_1_9EDE8(&packet);
 }
-/* fzgx:end fn_1_D8878 */
 
-/* fzgx:begin fn_1_D8CA8 */
 void fn_1_D8CA8(fn_1_D8CA8_LigObject *obj) {
     s32 count = obj->count;
     fn_1_D8CA8_LigEntry *entry = obj->entries;
@@ -1101,9 +1062,7 @@ void fn_1_D8CA8(fn_1_D8CA8_LigObject *obj) {
         entry++;
     }
 }
-/* fzgx:end fn_1_D8CA8 */
 
-/* fzgx:begin fn_1_D8D08 */
 void fn_1_D8D08(LigContainer *container) {
     s32 count = container->count;
     fn_1_D8D08_LigEntry *entry = container->entries;
@@ -1114,9 +1073,7 @@ void fn_1_D8D08(LigContainer *container) {
         entry++;
     }
 }
-/* fzgx:end fn_1_D8D08 */
 
-/* fzgx:begin fn_1_D8D58 */
 #include "rel/main_rel/bg_lig.h"
 
 extern u32 lbl_801A66A0;
@@ -1156,9 +1113,7 @@ void fn_1_D8D58(fn_1_D8D58_LigObject *obj, void *arg) {
         entry++;
     }
 }
-/* fzgx:end fn_1_D8D58 */
 
-/* fzgx:begin fn_1_D8EEC */
 // Applies the operation to each entry in the object.
 void fn_1_D8EEC(LigContainer *obj, void *arg) {
     s32 count = obj->count;
@@ -1170,9 +1125,7 @@ void fn_1_D8EEC(LigContainer *obj, void *arg) {
         entry++;
     }
 }
-/* fzgx:end fn_1_D8EEC */
 
-/* fzgx:begin fn_1_D8F4C */
 typedef struct {
     u8 pad_0[0x24];
     u32 unk_24;
@@ -1208,9 +1161,7 @@ u32 fn_1_D8F4C(s32 index, FnInput *input) {
 
     return 1;
 }
-/* fzgx:end fn_1_D8F4C */
 
-/* fzgx:begin fn_1_D8FC4 */
 typedef struct {
     u32 unk_0;
     u8 pad_4[0x4];
@@ -1269,9 +1220,7 @@ s32 fn_1_D8FC4(s32 arg0, s32 arg1) {
     }
     return 1;
 }
-/* fzgx:end fn_1_D8FC4 */
 
-/* fzgx:begin fn_1_D9224 */
 #include "mathutil.h"
 
 typedef struct {
@@ -1552,9 +1501,7 @@ void fn_1_D9224(fn_1_D9224_State *state, void *model) {
         }
     }
 }
-/* fzgx:end fn_1_D9224 */
 
-/* fzgx:begin fn_1_D9D8C */
 typedef struct {
     f32 x;
     f32 y;
@@ -1711,9 +1658,7 @@ void fn_1_D9D8C(fn_1_D9D8C_State *state, void *model, s32 index) {
         }
     }
 }
-/* fzgx:end fn_1_D9D8C */
 
-/* fzgx:begin fn_1_DA3A0 */
 #include "psvec.h"
 #include "rel/main_rel/bg_lig.h"
 
@@ -1803,9 +1748,7 @@ void fn_1_DA3A0(void *arg0) {
   }
  }
 }
-/* fzgx:end fn_1_DA3A0 */
 
-/* fzgx:begin fn_1_DA6A8 */
 extern void fn_1_46B4(u32, u32, const char *, int);
 struct fn_1_DA6A8_Copy12 { u32 a[3]; };
 struct fn_1_DA6A8_lbl_801A6410 {
@@ -1851,4 +1794,3 @@ void fn_1_DA6A8(void *arg0, u32 arg1) {
 }
 
 Obj_1_bss_7AD78 lbl_1_bss_7AD78;
-/* fzgx:end fn_1_DA6A8 */

@@ -19,13 +19,10 @@ extern void lbl_8006DCA4();
 extern void fn_1_DB53C(void *, f32);
 extern u32 fn_1_105AB8(u32, u32);
 
-/* fzgx:begin fn_1_DAD68 */
 // fn_1_DAD68: empty in retail (single blr).
 void fn_1_DAD68(void) {
 }
-/* fzgx:end fn_1_DAD68 */
 
-/* fzgx:begin fn_1_DAD6C */
 #include "rel/main_rel/bg_san.h"
 
 void fn_1_DAD6C(void) {
@@ -35,9 +32,7 @@ void fn_1_DAD6C(void) {
     fn_1_9A508();
     fn_1_DAF94(obj);
 }
-/* fzgx:end fn_1_DAD6C */
 
-/* fzgx:begin fn_1_DADA8 */
 #include "types.h"
 
 extern u32 fn_1_58C4();
@@ -63,9 +58,7 @@ void fn_1_DADA8(void) {
     v1++;
     }
 }
-/* fzgx:end fn_1_DADA8 */
 
-/* fzgx:begin fn_1_DAE24 */
 extern u32 fn_1_58C4();
 extern s32 fn_1_5948();
 
@@ -95,15 +88,11 @@ void fn_1_DAE24(void) {
     }
     fn_1_DB138(object);
 }
-/* fzgx:end fn_1_DAE24 */
 
-/* fzgx:begin fn_1_DAEF8 */
 // fn_1_DAEF8: empty in retail (single blr).
 void fn_1_DAEF8(void) {
 }
-/* fzgx:end fn_1_DAEF8 */
 
-/* fzgx:begin fn_1_DAEFC */
 extern void fn_1_DB198();
 
 // Initializes the current background object and updates it for the active state.
@@ -125,15 +114,11 @@ void fn_1_DAEFC(void) {
         }
     }
 }
-/* fzgx:end fn_1_DAEFC */
 
-/* fzgx:begin fn_1_DAF90 */
 // fn_1_DAF90: empty in retail (single blr).
 void fn_1_DAF90(void) {
 }
-/* fzgx:end fn_1_DAF90 */
 
-/* fzgx:begin fn_1_DAF94 */
 extern u32 fn_1_58C4();
 
 typedef struct V3 { f32 x, y, z; } V3;
@@ -186,9 +171,7 @@ void fn_1_DAF94(Obj *obj) {
         }
     }
 }
-/* fzgx:end fn_1_DAF94 */
 
-/* fzgx:begin fn_1_DB138 */
 typedef struct {
     u8 unk_00[0x10];
     s32 unk_10;
@@ -212,9 +195,7 @@ void fn_1_DB138(BgSanContext *context) {
         }
     }
 }
-/* fzgx:end fn_1_DB138 */
 
-/* fzgx:begin fn_1_DB198 */
 typedef struct BgSanObject {
     u8 unk_00[0x10];
     s32 unk_10;
@@ -261,9 +242,7 @@ void fn_1_DB198(BgSanObject *object, void *arg1) {
         }
     }
 }
-/* fzgx:end fn_1_DB198 */
 
-/* fzgx:begin fn_1_DB268 */
 typedef struct {
     f32 x, y, z;
 } Fn1DB268_Vec;
@@ -379,9 +358,7 @@ void fn_1_DB268(Fn1DB268_Effect *effect) {
     }
     effect->pos = source->pos;
 }
-/* fzgx:end fn_1_DB268 */
 
-/* fzgx:begin fn_1_DB53C */
 typedef struct DB53CVec {
     f32 x;
     f32 y;
@@ -589,9 +566,7 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
         }
     }
 }
-/* fzgx:end fn_1_DB53C */
 
-/* fzgx:begin fn_1_DB9B0 */
 #include "psvec.h"
 #include "rel/main_rel/bg_lig.h"
 #include "dolphin/types.h"
@@ -767,9 +742,7 @@ void fn_1_DB9B0(void *arg0) {
     }
 }
 #pragma opt_lifetimes reset
-/* fzgx:end fn_1_DB9B0 */
 
-/* fzgx:begin fn_1_DC084 */
 extern u32 fn_1_58C4();
 extern void fn_1_681C(u8, void *);
 extern f32 lbl_8006D0B4(f32 value);
@@ -806,16 +779,12 @@ f32 fn_1_DC084(Vec3 *pos) {
     }
     return best;
 }
-/* fzgx:end fn_1_DC084 */
 
-/* fzgx:begin fn_1_DC1B8 */
 // fn_1_DC1B8: returns a constant.
 int fn_1_DC1B8(void) {
     return 0;
 }
-/* fzgx:end fn_1_DC1B8 */
 
-/* fzgx:begin fn_1_DC1C0 */
 typedef struct {
     u8 pad_0[0x14];
     u32 unk_14;
@@ -838,4 +807,3 @@ int fn_1_DC1C0(int arg0, int arg1) {
     }
     return 1;
 }
-/* fzgx:end fn_1_DC1C0 */
