@@ -1420,3 +1420,12 @@ regional coverage as the units it replaces. Next: teach the pairing about `lbl_1
 - **Retired the `.fzgxpool` device.** Extracting the spawn position and rotation/scale setup of `spline_spawn_loop` into two small `static` helpers (`spline_set_spawn_pos` and `spline_set_spawn_rot_scale`) lets `-inline auto` inline both into `fn_1_FB18C` while emitting their out-of-line copies first, placing `presets[3]` (`0x74E4`) and `-0.5f`, `32767.0f`, `0.05235988f`, `216.0` (`0x755C..0x756F`) in exact retail order before `fn_1_FB18C`'s `up` initializer (`0x7570`). The uncalled copies are stripped by the linker (`strip_allow.txt`, compiler artefact, not a device).
 - **Retired:** 1 `mwcc_pool` unit (`449 -> 448`; `lbl_1_data_3EF90` `"bg_cas.c"` is local in `symbols.txt`), 1 `.fzgxpool` primer file and marked compiler-diff device (`fzgx_pool_primer3`), and all 15 `fzgx:begin` blocks.
 - **Regions:** `GFZE01`-only, matching the unit it replaces. All three regions pass 16/16 (`dtk shasum -c`), `fzgx lint` reports `0 finding(s)`.
+
+### `background_c.c` split into its two retail TUs (`background_c.c` + `background_d.c`) owning `.rodata` and `.bss` (2026-12-02)
+
+Retail `.rodata` proves `background_c.c` (`0x9E14C..0x9F7DC`, 14 functions) is two adjacent TUs: `fn_1_9E29C`/`fn_1_9E514` pool `0.5f`, `1.0f`, `0.0f`, `16777216.0f` at `0x42C0..0x42D0`, and `fn_1_9E608..fn_1_9F4B4` emit fresh `0.0f`, `1.0f` at `0x42D0..0x42D8`.
+
+- **`background_c.c`** (`.text` 0x9E14C..0x9E608, 9 functions, `-fp_contract off`): owns `.rodata` 0x42C0..0x42D0 and `.bss` 0x6EA80..0x6EA88 (`lbl_1_bss_6EA80`, `lbl_1_bss_6EA84` as plain `.bss` globals without `__declspec(section ".data")`). `fn_1_9E514` uses float literals directly and `(u32)value`.
+- **`background_d.c`** (`.text` 0x9E608..0x9F7DC, 5 functions, default `main_rel` flags): owns `.rodata` 0x42D0..0x42D8 natively (`0.0f`, `1.0f` as literals; `fn_1_9F4B4` uses `volatile f32 *` for its GX FIFO writes).
+- **Retired:** 1 `mwcc_pool` unit (`448 -> 447`), 1 data unit (`lbl_1_rodata_42C0.c`, 3 `state/dataimports/GFZE01.json` entries), and all 14 `fzgx:begin` blocks. Zero compiler-diff devices added.
+- **Regions:** `GFZE01`-only, matching the unit replaced. All three regions pass 16/16 (`dtk shasum -c`), `fzgx lint` reports `0 finding(s)`.
