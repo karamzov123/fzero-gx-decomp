@@ -2240,7 +2240,7 @@ rel/main_rel/data/lbl_1_data_33FF0.c:
 rel/main_rel/data/lbl_1_data_49B08.c:
 	.data       start:0x00049B08 end:0x0004C788 align:8
 
-rel/main_rel/avline/fn_1_57714.c:
+rel/main_rel/avline.c:
 	.text       start:0x00057714 end:0x000584AC align:4
 	.data       start:0x0001C670 end:0x0001C698 align:8
 	.bss        start:0x0006C840 end:0x0006C848 align:8

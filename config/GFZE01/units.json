@@ -16486,7 +16486,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/avline/fn_1_57714.c",
+    "source": "rel/main_rel/avline.c",
     "symbols": [
       "fn_1_57714",
       "fn_1_57720",
@@ -16508,9 +16508,7 @@
     "matching_for": [
       "GFZE01",
       "GFZJ01"
-    ],
-    "tu": "rel/main_rel/avline.c",
-    "collapsed": true
+    ]
   },
   {
     "module": "main_rel",

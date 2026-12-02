@@ -98,23 +98,18 @@ static inline void GXColor4u8(const u8 r, const u8 g, const u8 b, const u8 a) {
     GXWGFifo.u8 = a;
 }
 
-/* fzgx:begin fn_1_57714 */
 // Updates the shadow-map enable flag.
 void fn_1_57714(u8 zMode) {
     lbl_1_data_1C670.zMode = zMode;
 }
-/* fzgx:end fn_1_57714 */
 
-/* fzgx:begin fn_1_57720 */
 void fn_1_57720(u32 type, u32 src, u32 dst, u32 op) {
     lbl_1_data_1C670.blendType = type;
     lbl_1_data_1C670.blendSrc = src;
     lbl_1_data_1C670.blendDst = dst;
     lbl_1_data_1C670.blendOp = op;
 }
-/* fzgx:end fn_1_57720 */
 
-/* fzgx:begin fn_1_5773C */
 void fn_1_5773C(AvVec *a, AvVec *b, AvColor *color) {
     AvColor c;
 
@@ -127,9 +122,7 @@ void fn_1_5773C(AvVec *a, AvVec *b, AvColor *color) {
     GXPosition3f32(b->x, b->y, b->z);
     GXColor4u8(c.r, c.g, c.b, c.a);
 }
-/* fzgx:end fn_1_5773C */
 
-/* fzgx:begin fn_1_57810 */
 void fn_1_57810(u16 n, AvVec *verts, AvColor *color) {
     AvColor c;
     int i;
@@ -149,9 +142,7 @@ void fn_1_57810(u16 n, AvVec *verts, AvColor *color) {
         p++;
     }
 }
-/* fzgx:end fn_1_57810 */
 
-/* fzgx:begin fn_1_579A0 */
 void fn_1_579A0(AvVertex *a, AvVertex *b) {
     fn_1_57DC0();
     GXLoadPosMtxImm(lbl_801A6D00, 0);
@@ -161,9 +152,7 @@ void fn_1_579A0(AvVertex *a, AvVertex *b) {
     GXPosition3f32(b->x, b->y, b->z);
     GXColor4u8(b->color.r, b->color.g, b->color.b, a->color.a);
 }
-/* fzgx:end fn_1_579A0 */
 
-/* fzgx:begin fn_1_57A70 */
 void fn_1_57A70(u16 n, AvVertex *verts) {
     s32 i;
     AvVertex *p;
@@ -181,9 +170,7 @@ void fn_1_57A70(u16 n, AvVertex *verts) {
         p++;
     }
 }
-/* fzgx:end fn_1_57A70 */
 
-/* fzgx:begin fn_1_57BBC */
 void fn_1_57BBC(AvVertex *a, AvVertex *b) {
     AvLineDraw *draw;
     AvVertex *verts;
@@ -208,9 +195,7 @@ void fn_1_57BBC(AvVertex *a, AvVertex *b) {
     lbl_8006DB74(draw->mtx);
     fn_1_5489C(list, draw);
 }
-/* fzgx:end fn_1_57BBC */
 
-/* fzgx:begin fn_1_57CD0 */
 void fn_1_57CD0(u16 n, AvVertex *src) {
     u32 size;
     AvLineDraw *draw;
@@ -239,9 +224,7 @@ void fn_1_57CD0(u16 n, AvVertex *src) {
     lbl_8006DB74(draw->mtx);
     fn_1_5489C(list, draw);
 }
-/* fzgx:end fn_1_57CD0 */
 
-/* fzgx:begin fn_1_57DC0 */
 void fn_1_57DC0(void) {
     fn_800746A8(lbl_1_data_1C670.zMode, lbl_1_data_1C670.zFunc);
     fn_8007245C(0xA00);
@@ -257,9 +240,7 @@ void fn_1_57DC0(void) {
     fn_80073898(0);
     fn_80074788(1);
 }
-/* fzgx:end fn_1_57DC0 */
 
-/* fzgx:begin fn_1_57E84 */
 void fn_1_57E84(AvLineDraw *draw) {
     AvLineState saved;
     AvVertex *v;
@@ -281,28 +262,20 @@ void fn_1_57E84(AvLineDraw *draw) {
     }
     lbl_1_data_1C670 = saved;
 }
-/* fzgx:end fn_1_57E84 */
 
-/* fzgx:begin fn_1_58114 */
 void fn_1_58114(void) {
     lbl_1_bss_6C840 = fn_1_45D0(lbl_801A6410, 100 * sizeof(AvLine), "avline.c", 0x39F);
 }
-/* fzgx:end fn_1_58114 */
 
-/* fzgx:begin fn_1_58158 */
 // fn_1_58158: loads global values and calls fn_1_46B4.
 void fn_1_58158(void) {
     fn_1_46B4(lbl_801A6410, lbl_1_bss_6C840, "avline.c", 0x3A6);
 }
-/* fzgx:end fn_1_58158 */
 
-/* fzgx:begin fn_1_5819C */
 void fn_1_5819C(void) {
     lbl_1_bss_6C844 = 0;
 }
-/* fzgx:end fn_1_5819C */
 
-/* fzgx:begin fn_1_581AC */
 s32 fn_1_581AC(u16 zMode, u16 count, AvVertex *verts) {
     if (lbl_1_bss_6C844 == 100) {
         return 0;
@@ -313,9 +286,7 @@ s32 fn_1_581AC(u16 zMode, u16 count, AvVertex *verts) {
     lbl_1_bss_6C844++;
     return 1;
 }
-/* fzgx:end fn_1_581AC */
 
-/* fzgx:begin fn_1_58248 */
 static inline void AvLine_draw(u16 count, AvVertex *v) {
     s32 i;
 
@@ -348,4 +319,3 @@ void fn_1_58248(void) {
     }
     lbl_1_bss_6C844 = 0;
 }
-/* fzgx:end fn_1_58248 */
