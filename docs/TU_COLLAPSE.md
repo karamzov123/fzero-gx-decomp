@@ -1247,3 +1247,12 @@ throughout, and so include `<math.h>`:
 pooled); it selects files to test, and the proof is the compile. In these files external float constants and literal maps are not needed once a file builds whole.
 
 objdiff's matched data falls again, to 5,063,617 bytes (the `.rodata` of `enemy_ctrl_b.c`, 0x6B8 bytes, has the 16 weak bytes in front).
+
+### sfd_mpvf builds whole (2026-12-02)
+
+`sfd_mpvf.c` (2A85C..2ACA8, 12 functions) is one `-inline auto,deferred` unit in the opposite order of `.text`, on `sofdec/sfd_mpv.h` (the frame pool of transport 2). It was the second
+half of `fn_12_2A6FC.c` (which crossed into `sfd_mpv.c`) and all of `fn_12_2A9DC.c`. GX's version is older than the donor's: frames are compared by one time value, there is no
+reference count, and `SFMPVF_IsNextFrmReady` holds the whole decision and returns `int` (there is no `sfmpvf_ReferNextFrmReady`). No device. Code units 1084 -> 1083.
+
+`sfd_mpv.c` (267C0..2A85C, 34 functions, 16 KB) is deferred too: in retail's transport table `SFMPV_Seek` has the lowest address and `SFMPV_Init` the highest but one, the opposite of the
+donor's source order. It is the last multi-unit file of the SFD core.

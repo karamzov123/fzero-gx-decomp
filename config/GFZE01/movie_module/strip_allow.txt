@@ -128,6 +128,7 @@ sfmps_SaveSeekSystem  # sfd_mps.c
 sfmps_SaveSystemHeader  # sfd_mps.c
 sfmps_SelectVideo  # sfd_mps.c
 sfmps_UpdateBounds  # sfd_mps.c
+sfmpvf_IsEarlier  # sfd_mpvf.c
 sfpl2_PauseSub  # sfd_pl2.c
 sfply_ChkCrePara  # sfd_ply.c
 sfply_FindFreeHn  # sfd_ply.c

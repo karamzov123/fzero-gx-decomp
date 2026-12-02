@@ -110,9 +110,6 @@ rel/movie_module/mpv_umc/fn_12_124A0.c:
 rel/movie_module/mpv_vlc/fn_12_11188.c:
 	.text       start:0x00011188 end:0x000112D4 align:4
 
-rel/movie_module/fn_12_2A9DC.c:
-	.text       start:0x0002A9DC end:0x0002ACA8 align:4
-
 rel/movie_module/sud_lib/fn_12_4D4.c:
 	.text       start:0x000004D4 end:0x0000068C align:4
 	.bss        start:0x00000000 end:0x00000008 align:32
@@ -175,7 +172,7 @@ rel/movie_module/fn_12_D0B8.c:
 	.text       start:0x0000D0B8 end:0x0000D42C align:4
 
 rel/movie_module/fn_12_2A6FC.c:
-	.text       start:0x0002A6FC end:0x0002A9DC align:4
+	.text       start:0x0002A6FC end:0x0002A85C align:4
 	.bss        start:0x000096A0 end:0x00009710 align:8
 
 rel/movie_module/fn_12_D42C.c:
@@ -517,3 +514,6 @@ rel/movie_module/dct_ac.c:
 	.text       start:0x00004A38 end:0x00004E14 align:4
 	.rodata     start:0x00000590 end:0x000005B8 align:8
 	.bss        start:0x00000798 end:0x00000BA0 align:8
+
+rel/movie_module/sfd_mpvf.c:
+	.text       start:0x0002A85C end:0x0002ACA8 align:4
