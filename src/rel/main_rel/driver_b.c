@@ -77,7 +77,6 @@ static inline void GXColor4u8(const u8 r, const u8 g, const u8 b, const u8 a) {
     GXWGFifo.u8 = a;
 }
 
-/* fzgx:begin fn_1_A9868 */
 void fn_1_A9868(void) {
     Mtx44 proj;
     DebugDraw *dd = (DebugDraw *)&lbl_1_bss_71690;
@@ -112,9 +111,7 @@ void fn_1_A9868(void) {
     fn_80074918(1, 7, 0);
     dd->active = 1;
 }
-/* fzgx:end fn_1_A9868 */
 
-/* fzgx:begin fn_1_A9A28 */
 /* Draws one line (GXBegin 0xA8, two vertices) from (x0, y0) to (x1, y1), each coordinate offset by 0.5. */
 /* Draws one line (GXBegin 0xA8, two vertices) from (x0, y0) to (x1, y1), each coordinate offset by 0.5,
  * while lbl_1_bss_71690.unk_0 is set. */
@@ -127,9 +124,7 @@ void fn_1_A9A28(s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
         GXColor4u8(color.r, color.g, color.b, color.a);
     }
 }
-/* fzgx:end fn_1_A9A28 */
 
-/* fzgx:begin fn_1_A9B70 */
 /* Outlines the w by h rectangle at (x, y) with four lines, filling it first through fn_1_A9FFC when either side
  * is 2 or less. */
 /* Outlines the w by h rectangle at (x, y) with four lines, filling it first through fn_1_A9FFC when either side
@@ -147,9 +142,7 @@ void fn_1_A9B70(s16 x, s16 y, s16 w, s16 h, GXColor color) {
     fn_1_A9A28(x, y + 1, x, y + h, color);
     fn_1_A9A28(x + 1, y + h - 1, x + w, y + h - 1, color);
 }
-/* fzgx:end fn_1_A9B70 */
 
-/* fzgx:begin fn_1_A9FFC */
 /* Fills the w by h rectangle at (x, y) with one color (GXBegin 0x80, four vertices), each coordinate offset
  * by 0.5. */
 /* Fills the w by h rectangle at (x, y) with one color (GXBegin 0x80, four vertices), each coordinate offset
@@ -167,9 +160,7 @@ void fn_1_A9FFC(s16 x, s16 y, s16 w, s16 h, GXColor color) {
         GXColor4u8(color.r, color.g, color.b, color.a);
     }
 }
-/* fzgx:end fn_1_A9FFC */
 
-/* fzgx:begin fn_1_AA188 */
 /* Fills the w by h rectangle at (x, y) with one color per corner (GXBegin 0x80, four vertices, clockwise from
  * (x, y)), each coordinate offset by 0.5. */
 /* Fills the w by h rectangle at (x, y) with one color per corner (GXBegin 0x80, four vertices, clockwise from
@@ -187,9 +178,7 @@ void fn_1_AA188(s16 x, s16 y, s16 w, s16 h, GXColor c0, GXColor c1, GXColor c2, 
         GXColor4u8(c3.r, c3.g, c3.b, c3.a);
     }
 }
-/* fzgx:end fn_1_AA188 */
 
-/* fzgx:begin fn_1_AA350 */
 /* Draws n points (GXBegin 0x98) from the x and y arrays, one RGBA color per point. */
 void fn_1_AA350(s16 *x, s16 *y, u8 *color, u32 n) {
     u32 i;
@@ -202,9 +191,7 @@ void fn_1_AA350(s16 *x, s16 *y, u8 *color, u32 n) {
         }
     }
 }
-/* fzgx:end fn_1_AA350 */
 
-/* fzgx:begin fn_1_AA538 */
 // Initialize the shared rendering state and submit the associated configuration.
 void fn_1_AA538(void) {
     DebugDraw *dd = (DebugDraw *)&lbl_1_bss_71690;
@@ -213,4 +200,3 @@ void fn_1_AA538(void) {
     fn_80074918(1, 3, 1);
     dd->active = 1;
 }
-/* fzgx:end fn_1_AA538 */

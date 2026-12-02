@@ -22,17 +22,6 @@ typedef struct {
 } Obj_1_bss_6F648;
 extern Obj_1_bss_6F648 lbl_1_bss_6F648;
 
-// lbl_1_bss_71690: .bss size 0x30, 7 refs from driver.c
-typedef struct {
-    u32 unk_0;  // 9 loads, 2 stores
-    f32 unk_4;  // 1 loads, 0 stores
-    f32 unk_8;  // 1 loads, 0 stores
-    f32 unk_C;  // 1 loads, 0 stores
-    f32 unk_10;  // 1 loads, 0 stores
-    u8 pad_14[0x1C];
-} Obj_1_bss_71690;
-extern Obj_1_bss_71690 lbl_1_bss_71690;
-
 // lbl_1_data_34348: .data size 0xC, 4 refs from driver.c
 typedef struct {
     u8 unk_0;  // 2 loads, 0 stores

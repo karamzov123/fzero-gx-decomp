@@ -25690,7 +25690,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/driver_b/fn_1_A9868.c",
+    "source": "rel/main_rel/driver_b.c",
     "symbols": [
       "fn_1_A9868",
       "fn_1_A9A28",
@@ -25705,8 +25705,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/driver_b.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",

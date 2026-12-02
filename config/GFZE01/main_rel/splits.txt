@@ -624,7 +624,7 @@ rel/main_rel/archive/fn_1_12A8A4.c:
 	.text       start:0x0012A8A4 end:0x0012AC28 align:4
 
 
-rel/main_rel/driver_b/fn_1_A9868.c:
+rel/main_rel/driver_b.c:
 	.text       start:0x000A9868 end:0x000AA590 align:4
 	.rodata     start:0x00004AA0 end:0x00004AE0 align:8
 	.bss        start:0x00071690 end:0x000716C0 align:8
