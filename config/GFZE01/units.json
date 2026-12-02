@@ -17679,7 +17679,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/bg_lig_b/fn_1_D6748.c",
+    "source": "rel/main_rel/bg_lig_b.c",
     "symbols": [
       "fn_1_D6748",
       "fn_1_D6C10"
@@ -17689,9 +17689,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/bg_lig_b.c",
-    "collapsed": true
+    "extra_cflags": []
   },
   {
     "module": "main_rel",

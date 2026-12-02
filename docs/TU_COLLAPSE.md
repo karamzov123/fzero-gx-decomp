@@ -1388,3 +1388,11 @@ regional coverage as the units it replaces. Next: teach the pairing about `lbl_1
 - **Cleaner C, zero pragmas.** Writing `(lbl_1_bss_6D620[0].enabled != 0 || lbl_1_bss_6D620[0].unk_10 < 0x20) != 0` in `fn_1_7E8F4` and `fn_1_7E9C4` matches retail without `#pragma opt_propagation off`, without `fzgx_obj_*` layout scaffolding, and without the byte-pointer casts in `fn_1_7E9C4`.
 - **Retired:** 1 pool-mapped unit (`452 -> 451`), 2 data units (`570 -> 568`: `lbl_1_rodata_3500.c` and `lbl_1_bss_6D7F0.c`, 4 `state/dataimports/GFZE01.json` entries), 24 `fzgx_obj_*` references, and 2 pragma lines. Zero devices added.
 - **Regions:** `GFZE01`-only, matching the unit it replaces (`fn_80072014` is not paired in `GFZP01`). All three regions pass 16/16 (`dtk shasum -c`), `fzgx lint` reports `0 finding(s)`.
+
+### `bg_lig_b.c` builds whole without `.fzgxpool` primers (2026-12-02)
+
+`bg_lig_b.c` (`.text` 0xD6748..0xD720C, 2 functions: `fn_1_D6748` and `fn_1_D6C10`, owning `.rodata` 0x6360..0x6490) is now one direct source file and unit (`rel/main_rel/bg_lig_b.c`), GC/1.3.2 with `main_rel`'s default flags (`-inline auto`). Both functions share the unified `ParticleDesc` and `Vec3` layouts.
+
+- **Retired:** all 70 `.fzgxpool` primer/table/sink references (1 primer file), every `fzgx-allow:` lint suppression, the `fzgx_pool_f32_*` locals, and the two `fzgx:begin` blocks.
+- **Marked devices (3, all `WARNING: compiler-diff device`, listed in `strip_allow.txt`):** `bg_lig_b_stripped_spawner_a` and `bg_lig_b_stripped_spawner_b` emit the dead-stripped particle spawner's `.rodata` (`0x63C8..0x643B`, from which `fn_1_D6C10` reuses `800.0f`, `60.0f` and `182.04444885253906`); `bg_lig_b_stripped_tail_order` shares `zero_vec` (`0x643C`) and places `0.05` (`0x6480`) before `fn_1_D6C10`'s `0.02` (`0x6488`), because under MWCC GC/1.3.2 writing `0.05 + (f64)(0.02 * ...)` swaps `f31` and `0x160(r1)` while `v1 = 0.02 * ...; 0.05 + v1` swaps the two `.rodata` slots.
+- **Regions:** `GFZE01`-only, matching the unit it replaces. All three regions pass 16/16 (`dtk shasum -c`), `fzgx lint` reports `0 finding(s)`.

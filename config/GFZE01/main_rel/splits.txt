@@ -1378,7 +1378,7 @@ rel/main_rel/camera_b/fn_1_AFC8.c:
 	.text       start:0x0000AFC8 end:0x0000B724 align:4
 
 
-rel/main_rel/bg_lig_b/fn_1_D6748.c:
+rel/main_rel/bg_lig_b.c:
 	.text       start:0x000D6748 end:0x000D720C align:4
 	.rodata     start:0x00006360 end:0x00006490 align:8
 
