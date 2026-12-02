@@ -185,10 +185,10 @@ rel/main_rel/memcard/fn_1_AA590.c:
 
 
 
-rel/main_rel/enemy_ctrl/fn_1_C47B4.c:
-	.text       start:0x000C47B4 end:0x000C6F8C align:4
+rel/main_rel/enemy_ctrl.c:
+	.text       start:0x000C39FC end:0x000C6F8C align:4
 	.rodata     start:0x00005168 end:0x000059C0 align:8
-	.data       start:0x0003D230 end:0x0003D288 align:8
+	.data       start:0x0003D138 end:0x0003D288 align:8
 	.bss        start:0x0007AC48 end:0x0007ACA0 align:8
 
 rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c:
@@ -1260,9 +1260,6 @@ rel/main_rel/bg_win/fn_1_15E44C.c:
 rel/main_rel/load/fn_1_45964.c:
 	.text       start:0x00045964 end:0x00045A58 align:4
 
-rel/main_rel/enemy_ctrl/fn_1_C40A0.c:
-	.text       start:0x000C40A0 end:0x000C42F4 align:4
-
 rel/main_rel/load/fn_1_451E4.c:
 	.text       start:0x000451E4 end:0x00045730 align:4
 	.data       start:0x00006730 end:0x000067B8 align:8
@@ -1345,9 +1342,6 @@ rel/main_rel/bg_win/fn_1_15BBC4.c:
 rel/main_rel/background/fn_1_9A5CC.c:
 	.text       start:0x0009A5CC end:0x0009A770 align:4
 
-
-rel/main_rel/enemy_ctrl/fn_1_C39FC.c:
-	.text       start:0x000C39FC end:0x000C3A0C align:4
 
 rel/main_rel/ghost/fn_1_F0D10.c:
 	.text       start:0x000F0D10 end:0x000F0E00 align:4
@@ -1818,9 +1812,6 @@ rel/main_rel/bg_aur/fn_1_151BDC.c:
 rel/main_rel/sel_static_disp/fn_1_14083C.c:
 	.text       start:0x0014083C end:0x00140EE8 align:4
 
-rel/main_rel/enemy_ctrl/fn_1_C3A0C.c:
-	.text       start:0x000C3A0C end:0x000C40A0 align:4
-
 rel/main_rel/bg_common/fn_1_106084.c:
 	.text       start:0x00106084 end:0x00106CAC align:4
 
@@ -1838,10 +1829,6 @@ rel/main_rel/_prolog_b/fn_1_3308.c:
 
 rel/main_rel/background/fn_1_9C724.c:
 	.text       start:0x0009C724 end:0x0009CC40 align:4
-
-rel/main_rel/enemy_ctrl/fn_1_C42F4.c:
-	.text       start:0x000C42F4 end:0x000C47B4 align:4
-
 
 rel/main_rel/bg_for/fn_1_DF2A4.c:
 	.text       start:0x000DF2A4 end:0x000DF6AC align:4
@@ -2459,9 +2446,6 @@ rel/main_rel/data/lbl_1_data_2CC30.c:
 
 rel/main_rel/data/lbl_1_data_2CC70.c:
 	.data       start:0x0002CC68 end:0x00033EF0 align:8
-
-rel/main_rel/data/lbl_1_data_3D138.c:
-	.data       start:0x0003D138 end:0x0003D230 align:8
 
 rel/main_rel/data/lbl_1_data_3D670.c:
 	.data       start:0x0003D670 end:0x0003D680 align:8

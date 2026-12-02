@@ -65,3 +65,6 @@ bg_lig_b_stripped_tail_order  # bg_lig_b.c, WARNING: compiler-diff device. Dead 
 snap_to_grid  # ranking_c.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
 spline_set_spawn_pos  # bg_cas.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
 spline_set_spawn_rot_scale  # bg_cas.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
+cpu_line_scan  # enemy_ctrl.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
+cpu_outside_ranges  # enemy_ctrl.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)
+cpu_deal_slots  # enemy_ctrl.c: out-of-line copy of an auto-inlined static helper (-inline auto emits it; nothing calls it)

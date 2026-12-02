@@ -22503,27 +22503,6 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_3D138.c",
-    "symbols": [
-      "lbl_1_data_3D138",
-      "lbl_1_data_3D144",
-      "lbl_1_data_3D14C",
-      "lbl_1_data_3D158",
-      "lbl_1_data_3D160",
-      "lbl_1_data_3D16C",
-      "lbl_1_data_3D174",
-      "lbl_1_data_3D180"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
     "source": "rel/main_rel/data/lbl_1_data_3D670.c",
     "symbols": [
       "lbl_1_data_3D670",
@@ -27458,8 +27437,12 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/enemy_ctrl/fn_1_C47B4.c",
+    "source": "rel/main_rel/enemy_ctrl.c",
     "symbols": [
+      "fn_1_C39FC",
+      "fn_1_C3A0C",
+      "fn_1_C40A0",
+      "fn_1_C42F4",
       "fn_1_C47B4",
       "fn_1_C487C",
       "fn_1_C489C",
@@ -27469,20 +27452,13 @@
       "fn_1_C6F80"
     ],
     "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-fp_contract",
       "off"
     ],
-    "tu": "rel/main_rel/enemy_ctrl.c",
-    "pool": {
-      "fn_1_C47B4": "fn_1_C47B4"
-    },
-    "own": [
-      "fn_1_C47B4"
+    "matching_for": [
+      "GFZE01"
     ]
   },
   {
@@ -29673,94 +29649,6 @@
     "mw_version": null,
     "extra_cflags": [],
     "tu": "rel/main_rel/mdlload.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/enemy_ctrl/fn_1_C39FC.c",
-    "symbols": [
-      "fn_1_C39FC"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/enemy_ctrl.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/enemy_ctrl/fn_1_C3A0C.c",
-    "symbols": [
-      "fn_1_C3A0C"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/enemy_ctrl.c",
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_5168",
-      "...data.0": "lbl_1_data_3D138",
-      "lbl_1_data_3D138": "lbl_1_data_3D138",
-      "lbl_1_data_3D158": "lbl_1_data_3D158",
-      "lbl_1_data_3D230": "lbl_1_data_3D230",
-      "lbl_1_data_3D234": "lbl_1_data_3D234",
-      "...bss.0": "lbl_1_bss_7AC48",
-      "fzgx_obj_lbl_1_bss_7AC48": "lbl_1_bss_7AC48",
-      "lbl_1_bss_7AC50": "lbl_1_bss_7AC50",
-      "lbl_1_bss_7AC54": "lbl_1_bss_7AC54",
-      "lbl_1_bss_7AC64": "lbl_1_bss_7AC64",
-      "lbl_1_bss_7AC88": "lbl_1_bss_7AC88"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/enemy_ctrl/fn_1_C40A0.c",
-    "symbols": [
-      "fn_1_C40A0"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/enemy_ctrl.c",
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_5168",
-      "fzgx_pool_lbl_1_rodata_5168_a": "lbl_1_rodata_5168"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/enemy_ctrl/fn_1_C42F4.c",
-    "symbols": [
-      "fn_1_C42F4"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/enemy_ctrl.c",
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_5168",
-      "...bss.0": "lbl_1_bss_7AC48",
-      "fzgx_obj_lbl_1_bss_7AC48": "lbl_1_bss_7AC48",
-      "fzgx_obj_lbl_1_bss_7AC50": "lbl_1_bss_7AC50",
-      "fzgx_obj_lbl_1_bss_7AC54": "lbl_1_bss_7AC54",
-      "fzgx_obj_lbl_1_bss_7AC64": "lbl_1_bss_7AC64",
-      "fzgx_obj_lbl_1_bss_7AC90": "lbl_1_bss_7AC90",
-      "lbl_1_bss_7AC90__fzgx_offset_4": "lbl_1_bss_7AC90+0x4",
-      "lbl_1_bss_7AC90__fzgx_offset_8": "lbl_1_bss_7AC90+0x8",
-      "...data.0": "lbl_1_data_3D138",
-      "fzgx_obj_lbl_1_data_3D138": "lbl_1_data_3D138",
-      "fzgx_obj_lbl_1_data_3D230": "lbl_1_data_3D230",
-      "fzgx_obj_lbl_1_data_3D234": "lbl_1_data_3D234",
-      "lbl_1_data_3D234__fzgx_offset_10": "lbl_1_data_3D234+0x10",
-      "lbl_1_data_3D234__fzgx_offset_34": "lbl_1_data_3D234+0x34"
-    }
   },
   {
     "module": "main_rel",
