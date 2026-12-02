@@ -18367,7 +18367,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/objput/fn_1_55118.c",
+    "source": "rel/main_rel/objput.c",
     "symbols": [
       "fn_1_55118",
       "fn_1_55210",
@@ -18418,8 +18418,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/objput.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",

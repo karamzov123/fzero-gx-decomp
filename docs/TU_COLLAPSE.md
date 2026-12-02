@@ -1577,3 +1577,9 @@ Removed six generated source paths and 48 block wrappers without changing owners
 Removed three generated inputs and 79 block wrappers without moving split boundaries or changing bodies, section ownership, or GC/1.3.2 flags. The direct objects match both their previous compiler objects and the extracted retail splits: 79 function extents, 21,640 text bytes, 735 text relocations, and 27 initialized-data relocations. Initialized bytes and BSS extents agree, including the measured tail alignment. Japan and PAL still select retail; all three builds and retail hash sets passed 16/16, with zero `fzgx lint` findings.
 
 Three other direct-source probes reproduced their generated objects, but their text exceeded the retail extents: option `name_entry.c` by 396 bytes, sel `name_entry.c` by 608 bytes, and `replay_mode.c` by 132 bytes. They were not integrated; the extra code needs to be identified before those units count as whole-object matches.
+
+### `objput.c` builds directly in USA without losing regional source
+
+Removed the generated path and 43 block wrappers for the USA GC/2.5 object, without changing its text or data boundaries. The direct object matches its previous compiler object and the retail split: 43 function extents, 5,652 text bytes, 362 text relocations, and the read-only, initialized, and BSS sections (including seven zero tail bytes in the initialized split). Japan and PAL still select `regional/objput.c` for their existing five-function range; both objects match retail, including all 15 relocations each. All three regions passed 16/16 retail hashes; `fzgx lint` reported zero findings.
+
+Direct probes for `enemy_ctrl_b.c` and `rob.c` reproduced their previous compiler objects but exceeded the USA retail text extents by 204 and 416 bytes respectively. Neither was converted. `ranking_d.c` was excluded because another worktree has changes to it.
