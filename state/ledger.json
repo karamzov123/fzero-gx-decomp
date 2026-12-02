@@ -64672,7 +64672,7 @@
   {
    "symbol": "fn_1_7BA08",
    "module": "main_rel",
-   "unit": "rel/main_rel/light/fn_1_7BA08.c",
+   "unit": "rel/main_rel/light.c",
    "addr": 506376,
    "size": 64,
    "status": "matched",
@@ -64689,7 +64689,7 @@
   {
    "symbol": "fn_1_7BA48",
    "module": "main_rel",
-   "unit": "rel/main_rel/light/fn_1_7BA08.c",
+   "unit": "rel/main_rel/light.c",
    "addr": 506440,
    "size": 176,
    "status": "matched",
@@ -64706,7 +64706,7 @@
   {
    "symbol": "fn_1_7BAF8",
    "module": "main_rel",
-   "unit": "rel/main_rel/light/fn_1_7BA08.c",
+   "unit": "rel/main_rel/light.c",
    "addr": 506616,
    "size": 136,
    "status": "matched",
@@ -64723,7 +64723,7 @@
   {
    "symbol": "fn_1_7BB80",
    "module": "main_rel",
-   "unit": "rel/main_rel/light/fn_1_7BA08.c",
+   "unit": "rel/main_rel/light.c",
    "addr": 506752,
    "size": 332,
    "status": "matched",
@@ -64740,7 +64740,7 @@
   {
    "symbol": "fn_1_7BCCC",
    "module": "main_rel",
-   "unit": "rel/main_rel/light/fn_1_7BA08.c",
+   "unit": "rel/main_rel/light.c",
    "addr": 507084,
    "size": 160,
    "status": "matched",
@@ -64757,7 +64757,7 @@
   {
    "symbol": "fn_1_7BD6C",
    "module": "main_rel",
-   "unit": "rel/main_rel/light/fn_1_7BA08.c",
+   "unit": "rel/main_rel/light.c",
    "addr": 507244,
    "size": 296,
    "status": "matched",
@@ -64774,7 +64774,7 @@
   {
    "symbol": "fn_1_7BE94",
    "module": "main_rel",
-   "unit": "rel/main_rel/light/fn_1_7BA08.c",
+   "unit": "rel/main_rel/light.c",
    "addr": 507540,
    "size": 24,
    "status": "matched",
@@ -64791,7 +64791,7 @@
   {
    "symbol": "fn_1_7BEAC",
    "module": "main_rel",
-   "unit": "rel/main_rel/light/fn_1_7BA08.c",
+   "unit": "rel/main_rel/light.c",
    "addr": 507564,
    "size": 240,
    "status": "matched",
@@ -77932,7 +77932,7 @@
   {
    "symbol": "fn_1_D0D88",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855432,
    "size": 16,
    "status": "matched",
@@ -77949,7 +77949,7 @@
   {
    "symbol": "fn_1_D0D98",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855448,
    "size": 16,
    "status": "matched",
@@ -77966,7 +77966,7 @@
   {
    "symbol": "fn_1_D0DA8",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855464,
    "size": 16,
    "status": "matched",
@@ -77983,7 +77983,7 @@
   {
    "symbol": "fn_1_D0DB8",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855480,
    "size": 16,
    "status": "matched",
@@ -78000,7 +78000,7 @@
   {
    "symbol": "fn_1_D0DC8",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855496,
    "size": 16,
    "status": "matched",
@@ -78017,7 +78017,7 @@
   {
    "symbol": "fn_1_D0DD8",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855512,
    "size": 16,
    "status": "matched",
@@ -78034,7 +78034,7 @@
   {
    "symbol": "fn_1_D0DE8",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855528,
    "size": 16,
    "status": "matched",
@@ -78051,7 +78051,7 @@
   {
    "symbol": "fn_1_D0DF8",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855544,
    "size": 16,
    "status": "matched",
@@ -78068,7 +78068,7 @@
   {
    "symbol": "fn_1_D0E08",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855560,
    "size": 16,
    "status": "matched",
@@ -78085,7 +78085,7 @@
   {
    "symbol": "fn_1_D0E18",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855576,
    "size": 16,
    "status": "matched",
@@ -78102,7 +78102,7 @@
   {
    "symbol": "fn_1_D0E28",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855592,
    "size": 12,
    "status": "matched",
@@ -78119,7 +78119,7 @@
   {
    "symbol": "fn_1_D0E34",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855604,
    "size": 16,
    "status": "matched",
@@ -78136,7 +78136,7 @@
   {
    "symbol": "fn_1_D0E44",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855620,
    "size": 16,
    "status": "matched",
@@ -78153,7 +78153,7 @@
   {
    "symbol": "fn_1_D0E54",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855636,
    "size": 16,
    "status": "matched",
@@ -78170,7 +78170,7 @@
   {
    "symbol": "fn_1_D0E64",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855652,
    "size": 16,
    "status": "matched",
@@ -78187,7 +78187,7 @@
   {
    "symbol": "fn_1_D0E74",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855668,
    "size": 236,
    "status": "matched",
@@ -78204,7 +78204,7 @@
   {
    "symbol": "fn_1_D0F60",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 855904,
    "size": 732,
    "status": "matched",
@@ -78221,7 +78221,7 @@
   {
    "symbol": "fn_1_D123C",
    "module": "main_rel",
-   "unit": "rel/main_rel/enemy_ctrl_c/fn_1_D123C.c",
+   "unit": "rel/main_rel/enemy_ctrl_c.c",
    "addr": 856636,
    "size": 1348,
    "status": "matched",
@@ -98536,7 +98536,7 @@
   {
    "symbol": "fn_1_1577D0",
    "module": "main_rel",
-   "unit": "rel/main_rel/ranking_b/fn_1_1577D0.c",
+   "unit": "rel/main_rel/ranking_b.c",
    "addr": 1406928,
    "size": 80,
    "status": "matched",
@@ -98553,7 +98553,7 @@
   {
    "symbol": "fn_1_157820",
    "module": "main_rel",
-   "unit": "rel/main_rel/ranking_b/fn_1_1577D0.c",
+   "unit": "rel/main_rel/ranking_b.c",
    "addr": 1407008,
    "size": 164,
    "status": "matched",
@@ -98570,7 +98570,7 @@
   {
    "symbol": "fn_1_1578C4",
    "module": "main_rel",
-   "unit": "rel/main_rel/ranking_b/fn_1_1577D0.c",
+   "unit": "rel/main_rel/ranking_b.c",
    "addr": 1407172,
    "size": 92,
    "status": "matched",
@@ -98587,7 +98587,7 @@
   {
    "symbol": "fn_1_157920",
    "module": "main_rel",
-   "unit": "rel/main_rel/ranking_b/fn_1_1577D0.c",
+   "unit": "rel/main_rel/ranking_b.c",
    "addr": 1407264,
    "size": 16,
    "status": "matched",
@@ -98604,7 +98604,7 @@
   {
    "symbol": "fn_1_157930",
    "module": "main_rel",
-   "unit": "rel/main_rel/ranking_b/fn_1_1577D0.c",
+   "unit": "rel/main_rel/ranking_b.c",
    "addr": 1407280,
    "size": 16,
    "status": "matched",
@@ -98621,7 +98621,7 @@
   {
    "symbol": "fn_1_157940",
    "module": "main_rel",
-   "unit": "rel/main_rel/ranking_b/fn_1_1577D0.c",
+   "unit": "rel/main_rel/ranking_b.c",
    "addr": 1407296,
    "size": 16,
    "status": "matched",
@@ -98638,7 +98638,7 @@
   {
    "symbol": "fn_1_157950",
    "module": "main_rel",
-   "unit": "rel/main_rel/ranking_b/fn_1_1577D0.c",
+   "unit": "rel/main_rel/ranking_b.c",
    "addr": 1407312,
    "size": 1656,
    "status": "matched",
@@ -98655,7 +98655,7 @@
   {
    "symbol": "fn_1_157FC8",
    "module": "main_rel",
-   "unit": "rel/main_rel/ranking_b/fn_1_1577D0.c",
+   "unit": "rel/main_rel/ranking_b.c",
    "addr": 1408968,
    "size": 1760,
    "status": "matched",

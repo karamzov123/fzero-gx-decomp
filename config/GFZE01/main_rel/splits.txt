@@ -199,7 +199,7 @@ rel/main_rel/enemy_ctrl.c:
 	.data       start:0x0003D138 end:0x0003D288 align:8
 	.bss        start:0x0007AC48 end:0x0007ACA0 align:8
 
-rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c:
+rel/main_rel/enemy_ctrl_c.c:
 	.text       start:0x000D0D88 end:0x000D1780 align:4
 	.rodata     start:0x00006078 end:0x000060A0 align:8
 	.data       start:0x0003D648 end:0x0003D670 align:8
@@ -389,7 +389,7 @@ rel/main_rel/bg_win/fn_1_15E1E8.c:
 rel/main_rel/bg_win/fn_1_15E540.c:
 	.text       start:0x0015E540 end:0x0015EC40 align:4
 
-rel/main_rel/ranking_b/fn_1_1577D0.c:
+rel/main_rel/ranking_b.c:
 	.text       start:0x001577D0 end:0x001586A8 align:4
 	.rodata     start:0x0000D920 end:0x0000D958 align:8
 	.data       start:0x0004C788 end:0x0004C7D0 align:8
@@ -2147,7 +2147,7 @@ rel/main_rel/data/lbl_1_bss_6F1E0.c:
 	.bss        start:0x0006F1E0 end:0x0006F2C8 align:32
 
 
-rel/main_rel/light/fn_1_7BA08.c:
+rel/main_rel/light.c:
 	.text       start:0x0007BA08 end:0x0007BF9C align:4
 	.data       start:0x0001E558 end:0x0001EEB0 align:8
 	.bss        start:0x0006D7A8 end:0x0006D7E8 align:8

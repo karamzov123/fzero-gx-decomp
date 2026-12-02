@@ -27290,7 +27290,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/enemy_ctrl_c/fn_1_D0D88.c",
+    "source": "rel/main_rel/enemy_ctrl_c.c",
     "symbols": [
       "fn_1_D0D88",
       "fn_1_D0D98",
@@ -27319,8 +27319,7 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ],
-    "tu": "rel/main_rel/enemy_ctrl_c.c"
+    ]
   },
   {
     "module": "main_rel",
@@ -28578,7 +28577,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/light/fn_1_7BA08.c",
+    "source": "rel/main_rel/light.c",
     "symbols": [
       "fn_1_7BA08",
       "fn_1_7BA48",
@@ -28594,8 +28593,7 @@
       "GFZE01"
     ],
     "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/light.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -30374,7 +30372,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/ranking_b/fn_1_1577D0.c",
+    "source": "rel/main_rel/ranking_b.c",
     "symbols": [
       "fn_1_1577D0",
       "fn_1_157820",
@@ -30390,8 +30388,7 @@
       "GFZE01"
     ],
     "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/ranking_b.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",

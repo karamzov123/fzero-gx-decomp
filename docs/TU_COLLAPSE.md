@@ -1553,3 +1553,9 @@ The `mpv_lib.c` conversion covers its existing 0xCAB4..0xD0B8 split, not the inf
 `sfx_alp.c`, `mpv_cmc.c`, and `uty_tmr.c` replace three generated source paths and 15 block wrappers, retaining their GC/1.3.2 settings and existing splits. The previous compiler objects and retail agree with the direct objects in USA, Japan, and PAL: 15 function extents, 820 text bytes, 21 text relocations, and the 168-byte `sfx_alp.c` BSS range per region. All three builds passed 16/16 retail hashes, with zero `fzgx lint` findings.
 
 Two additional USA probes reproduced the generated objects but not the retail text extents: `sfx_zmv.c` emits 6,156 bytes against 4,944 retail, and `dct_fsri.c` emits 2,840 against 2,504. Neither was converted. These are pre-existing differences, not proof that deleting the wrappers changed code generation.
+
+### `light.c`, `enemy_ctrl_c.c`, and `ranking_b.c` build directly in USA
+
+Removed three generated source paths and 34 block wrappers, retaining all existing GC/1.3.2 settings, storage ownership and split boundaries. The direct compiler objects match both their previous generated builds and the corresponding retail splits: 34 function extents, 7,780 text bytes, 315 text relocations, 103 initialized-data relocations, and section bytes and BSS extents with the measured tail alignment. Japan and PAL still select retail. All three builds and explicit retail hash checks passed 16/16; `fzgx lint` reported zero findings.
+
+These conversions do not establish the original filenames for `enemy_ctrl_c.c` and `ranking_b.c` or resolve the discrepancy between the wider heuristic `ranking_b.c` data range and its verified split. `alloc.c` also passed a USA direct-object baseline probe but was left untouched because another worktree contains changes to the file.
