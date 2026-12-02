@@ -149,7 +149,6 @@ void fn_1_571E8(ShadowQuad *quad);
 
 static const ShadowColor lbl_1_rodata_28B0 = {0, 0, 0, 0};
 
-/* fzgx:begin fn_1_5672C */
 void fn_1_5672C(ShadowMap *maps, int count) {
     void *size;
     int i;
@@ -172,9 +171,7 @@ void fn_1_5672C(ShadowMap *maps, int count) {
         map++;
     }
 }
-/* fzgx:end fn_1_5672C */
 
-/* fzgx:begin fn_1_56858 */
 // Register each entry's resources, then clear it for reuse.
 void fn_1_56858(ShadowMap *maps, u32 count) {
     u32 i;
@@ -186,16 +183,12 @@ void fn_1_56858(ShadowMap *maps, u32 count) {
         memset(map, 0, sizeof(ShadowMap));
     }
 }
-/* fzgx:end fn_1_56858 */
 
-/* fzgx:begin fn_1_568EC */
 void fn_1_568EC(ShadowMap *map, ShadowTarget *target, ShadowModel *model) {
     map->target = target;
     map->model = model;
 }
-/* fzgx:end fn_1_568EC */
 
-/* fzgx:begin fn_1_568F8 */
 static inline void shadow_set_chan(ShadowColor color) {
     fn_80074788(1);
     fn_80074660(0);
@@ -314,9 +307,7 @@ void fn_1_568F8(ShadowMap *map) {
     fn_80074188(left, top, width, height);
     fn_80072270(proj);
 }
-/* fzgx:end fn_1_568F8 */
 
-/* fzgx:begin fn_1_56D4C */
 static inline void fn_1_56D4C_negate(ShadowVec *src, ShadowVec *dst) {
     dst->x = -src->x;
     dst->y = -src->y;
@@ -432,9 +423,7 @@ void fn_1_56D4C(ShadowMap *entry) {
         entry->alpha = 1.0f;
     }
 }
-/* fzgx:end fn_1_56D4C */
 
-/* fzgx:begin fn_1_571E8 */
 static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;
@@ -487,9 +476,7 @@ void fn_1_571E8(ShadowQuad *quad) {
     fn_80074918(1, 3, 1);
     GXSetAlphaCompare(7, 0, 0, 7, 0);
 }
-/* fzgx:end fn_1_571E8 */
 
-/* fzgx:begin fn_1_5745C */
 /* The locked cache holds the transform; the active camera is shared render state. */
 /* WARNING: compiler-diff device, not original code. The volatile camera read keeps the retail lwzu form. */
 static inline void ShadowCam_set_lc(void) {
@@ -561,4 +548,3 @@ void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
     fn_1_5489C(list, quad);
 }
 #pragma opt_common_subs reset
-/* fzgx:end fn_1_5745C */

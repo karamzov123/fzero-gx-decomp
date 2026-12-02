@@ -591,7 +591,7 @@ rel/main_rel/spline/fn_1_F9F2C.c:
 rel/main_rel/sel_static_disp_c/fn_1_14A1AC.c:
 	.text       start:0x0014A1AC end:0x0014A284 align:4
 
-rel/main_rel/shadowmap/fn_1_5672C.c:
+rel/main_rel/shadowmap.c:
 	.text       start:0x0005672C end:0x00057714 align:4
 	.rodata     start:0x000028B0 end:0x00002950 align:8
 	.data       start:0x0001C660 end:0x0001C670 align:8

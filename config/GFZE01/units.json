@@ -32941,7 +32941,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/shadowmap/fn_1_5672C.c",
+    "source": "rel/main_rel/shadowmap.c",
     "symbols": [
       "fn_1_5672C",
       "fn_1_56858",
@@ -32956,8 +32956,7 @@
       "GFZE01"
     ],
     "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/shadowmap.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
