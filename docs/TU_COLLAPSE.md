@@ -1798,3 +1798,30 @@ Uncertain:
 - Original filenames for `spline_b.c` and `rumble.c` are not proven by retail filename strings (`"RumbleMain"` is a task name in `game.c`).
 - `fn_1_F5458`'s existing `f64 lab_t3` device in `spline.c` and the two new coupled-order stubs (`spline_b_order_F5D94`, `spline_b_order_F65A0`) in `spline_b.c` remain open for natural-C recovery.
 - `spline_c.c` remains open for boundary review, data ownership, and collapse.
+
+### `custom_memcard.c` takes its retail boundary from `archive.c` and builds whole
+
+Assert-line, string-table, state-machine and `.bss` evidence put the 20 functions `fn_1_130EE8`..`fn_1_1318D4` (`.text 0x130EE8..0x13198C`) in one direct USA `GC/1.3.2` translation unit owning all of its `.data` and `.bss`, and separate the 7 trailing functions `fn_1_13198C`..`fn_1_132FB4` into `custom_memcard_b.c`:
+
+| File | `.text` | Functions | `.data` | `.bss` | Flags |
+| --- | --- | ---: | --- | --- | --- |
+| `custom_memcard.c` | `0x130EE8..0x13198C` | 20 | `0x40D50..0x40F58` | `0x8CA40..0x8E3C8` | default |
+| `custom_memcard_b.c` (name unknown) | `0x13198C..0x1332FC` | 7 | `0x41928..0x41940` | — | `-fp_contract off` |
+
+Boundary evidence:
+- **`custom_memcard.c`** (`fn_1_130EE8`..`fn_1_1318D4`): the 11 functions `fn_1_130EE8`..`fn_1_131194` previously mapped to the tail of `archive.c` share the `lbl_1_bss_8CA40` state machine, dispatch through `lbl_1_data_40D50` (`fn_1_1310FC`..`fn_1_131620`), register `"CustomMemcardMain"` / `"CustomMemcardDisp"`, and pass `"custom_memcard.c"` (`0x40EA4`) with monotonic line numbers (`0xF5` in `fn_1_131194` through `0x22b` in `fn_1_1318D4`).
+- **`custom_memcard.c` data ownership**: emits `.data 0x40D50..0x40F58` (dispatch table, state-name table, task names, `"custom_memcard.c"` and all error/format strings) and `.bss 0x8CA40..0x8E3C8` (`lbl_1_bss_8CA40`..`lbl_1_bss_8E384`) natively as typed globals. Retires 3 `archive.c` units (`fn_1_130EE8.c`, `fn_1_130F98.c`, `fn_1_131194.c`), 2 `noprologue` blocks, 5 data-import units (`lbl_1_data_40D50.c`, `lbl_1_data_40EF8.c`, `lbl_1_data_40F30.c`, `lbl_1_bss_8CA40.c`, `lbl_1_bss_8E380.c`; 13 records in `state/dataimports/GFZE01.json`), the `.fzgxpool` primer `fzgx_bss_layout`, and all 12 `fzgx_obj_*` / `__fzgx_offset_*` scaffolding globals. Adds 1 marked BSS-order stub (`custom_memcard_bss_order` in `strip_allow.txt`) to place `lbl_1_bss_8E380` before `lbl_1_bss_8E384` without altering `fn_1_1317C4`.
+- **`custom_memcard_b.c`** (`fn_1_13198C`..`fn_1_132FB4`): 3D/UI display helpers using `.data 0x41928..0x41940`, `.rodata 0x8600..0x86D4`, and `lbl_1_bss_8B3A0` / `lbl_1_bss_8E3C8`. Keeps only its 2 `@N` conversion-constant pool entries (`@197 -> lbl_1_rodata_8608`, `@326 -> lbl_1_rodata_8600`).
+- Split objects drop `1,590 -> 1,583`; `mwcc_pool` units stay at `414`.
+
+Regions: both units stay USA-only (`matching_for: ["GFZE01"]`), preserving Japan and PAL coverage.
+
+Verification:
+- All 20 functions, `.data` (514 bytes, 8-byte aligned to 520), and `.bss` (6,536 bytes, 32-byte aligned) of `custom_memcard.o` verified exact against retail.
+- All three regional builds (`GFZE01`, `GFZJ01`, `GFZP01`) and explicit `dtk shasum -q -c` passed 16/16.
+- `fzgx lint` reported zero findings.
+
+Uncertain:
+- Original filename of `custom_memcard_b.c` is unknown (its `.data` and `.rodata` sit right before `sel_static_disp.c`).
+- `fn_1_1310B8`'s existing `#pragma peephole off`, `fn_1_131620`'s existing one-field `i` carrier, and `custom_memcard_bss_order` remain open devices.
+- `custom_memcard_b.c` `.rodata` ownership (slicing `lbl_1_rodata_83C0.c`) remains open.

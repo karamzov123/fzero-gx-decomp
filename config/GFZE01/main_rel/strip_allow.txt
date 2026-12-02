@@ -82,3 +82,4 @@ effect_car_order_6AF70  # effect_car.c, WARNING: compiler-diff device. Creates f
 effect_car_order_6B8A4  # effect_car.c, WARNING: compiler-diff device. Creates fn_1_6B8A4's first literals in retail pool order. Retail has no copy
 spline_b_order_F5D94  # spline_b.c, WARNING: compiler-diff device. Orders 1.5f before 2.0f in fn_1_F5D94 clamp without changing branch/register layout. Retail has no copy
 spline_b_order_F65A0  # spline_b.c, WARNING: compiler-diff device. Orders 0.8f before 0.049999997f and 20.0f before 3.8f in fn_1_F65A0 clamps without changing branch/register layout. Retail has no copy
+custom_memcard_bss_order  # custom_memcard.c, WARNING: compiler-diff device. Places lbl_1_bss_8E380 at .bss 0x8E380 before lbl_1_bss_8E384 (0x8E384). Retail has no copy

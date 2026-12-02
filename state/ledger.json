@@ -91838,7 +91838,7 @@
   {
    "symbol": "fn_1_130EE8",
    "module": "main_rel",
-   "unit": "rel/main_rel/archive/fn_1_130EE8.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1249000,
    "size": 176,
    "status": "matched",
@@ -91855,7 +91855,7 @@
   {
    "symbol": "fn_1_130F98",
    "module": "main_rel",
-   "unit": "rel/main_rel/archive/fn_1_130F98.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1249176,
    "size": 104,
    "status": "matched",
@@ -91872,7 +91872,7 @@
   {
    "symbol": "fn_1_131000",
    "module": "main_rel",
-   "unit": "rel/main_rel/archive/fn_1_130F98.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1249280,
    "size": 4,
    "status": "matched",
@@ -91889,7 +91889,7 @@
   {
    "symbol": "fn_1_131004",
    "module": "main_rel",
-   "unit": "rel/main_rel/archive/fn_1_130F98.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1249284,
    "size": 76,
    "status": "matched",
@@ -91906,7 +91906,7 @@
   {
    "symbol": "fn_1_131050",
    "module": "main_rel",
-   "unit": "rel/main_rel/archive/fn_1_130F98.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1249360,
    "size": 52,
    "status": "matched",
@@ -91923,7 +91923,7 @@
   {
    "symbol": "fn_1_131084",
    "module": "main_rel",
-   "unit": "rel/main_rel/archive/fn_1_130F98.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1249412,
    "size": 52,
    "status": "matched",
@@ -91940,7 +91940,7 @@
   {
    "symbol": "fn_1_1310B8",
    "module": "main_rel",
-   "unit": "rel/main_rel/archive/fn_1_130F98.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1249464,
    "size": 40,
    "status": "matched",
@@ -91957,7 +91957,7 @@
   {
    "symbol": "fn_1_1310E0",
    "module": "main_rel",
-   "unit": "rel/main_rel/archive/fn_1_130F98.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1249504,
    "size": 28,
    "status": "matched",
@@ -91974,7 +91974,7 @@
   {
    "symbol": "fn_1_1310FC",
    "module": "main_rel",
-   "unit": "rel/main_rel/archive/fn_1_130F98.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1249532,
    "size": 88,
    "status": "matched",
@@ -91991,7 +91991,7 @@
   {
    "symbol": "fn_1_131154",
    "module": "main_rel",
-   "unit": "rel/main_rel/archive/fn_1_130F98.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1249620,
    "size": 64,
    "status": "matched",
@@ -92008,7 +92008,7 @@
   {
    "symbol": "fn_1_131194",
    "module": "main_rel",
-   "unit": "rel/main_rel/archive/fn_1_131194.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1249684,
    "size": 348,
    "status": "matched",
@@ -92025,7 +92025,7 @@
   {
    "symbol": "fn_1_1312F0",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1250032,
    "size": 160,
    "status": "matched",
@@ -92042,7 +92042,7 @@
   {
    "symbol": "fn_1_131390",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1250192,
    "size": 276,
    "status": "matched",
@@ -92059,7 +92059,7 @@
   {
    "symbol": "fn_1_1314A4",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1250468,
    "size": 180,
    "status": "matched",
@@ -92076,7 +92076,7 @@
   {
    "symbol": "fn_1_131558",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1250648,
    "size": 200,
    "status": "matched",
@@ -92093,7 +92093,7 @@
   {
    "symbol": "fn_1_131620",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1250848,
    "size": 404,
    "status": "matched",
@@ -92110,7 +92110,7 @@
   {
    "symbol": "fn_1_1317B4",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1251252,
    "size": 16,
    "status": "matched",
@@ -92127,7 +92127,7 @@
   {
    "symbol": "fn_1_1317C4",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1251268,
    "size": 244,
    "status": "matched",
@@ -92144,7 +92144,7 @@
   {
    "symbol": "fn_1_1318B8",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1251512,
    "size": 28,
    "status": "matched",
@@ -92161,7 +92161,7 @@
   {
    "symbol": "fn_1_1318D4",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard.c",
    "addr": 1251540,
    "size": 184,
    "status": "matched",
@@ -92178,7 +92178,7 @@
   {
    "symbol": "fn_1_13198C",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard_b.c",
    "addr": 1251724,
    "size": 516,
    "status": "matched",
@@ -92195,7 +92195,7 @@
   {
    "symbol": "fn_1_131B90",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard_b.c",
    "addr": 1252240,
    "size": 120,
    "status": "matched",
@@ -92212,7 +92212,7 @@
   {
    "symbol": "fn_1_131C08",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard_b.c",
    "addr": 1252360,
    "size": 2176,
    "status": "matched",
@@ -92229,7 +92229,7 @@
   {
    "symbol": "fn_1_132488",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard_b.c",
    "addr": 1254536,
    "size": 60,
    "status": "matched",
@@ -92246,7 +92246,7 @@
   {
    "symbol": "fn_1_1324C4",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard_b.c",
    "addr": 1254596,
    "size": 688,
    "status": "matched",
@@ -92263,7 +92263,7 @@
   {
    "symbol": "fn_1_132774",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard_b.c",
    "addr": 1255284,
    "size": 2112,
    "status": "matched",
@@ -92280,7 +92280,7 @@
   {
    "symbol": "fn_1_132FB4",
    "module": "main_rel",
-   "unit": "rel/main_rel/custom_memcard/fn_1_1312F0.c",
+   "unit": "rel/main_rel/custom_memcard_b.c",
    "addr": 1257396,
    "size": 840,
    "status": "matched",
