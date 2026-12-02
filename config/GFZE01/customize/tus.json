@@ -223,7 +223,7 @@
    "file": "emblem.c",
    "text": [
     77948,
-    87340
+    83648
    ],
    "data_sec": 5,
    "data": [
@@ -261,7 +261,27 @@
     "fn_3_1443C",
     "fn_3_1445C",
     "fn_3_14600",
-    "fn_3_146BC",
+    "fn_3_146BC"
+   ],
+   "confidence": {
+    "text+data": 0,
+    "text-range": 27,
+    "data-vote": 0
+   }
+  },
+  {
+   "file": "emblem_canvas.c",
+   "text": [
+    83648,
+    87340
+   ],
+   "data_sec": 5,
+   "data": [
+    13744,
+    13744
+   ],
+   "anchor_refs": [],
+   "functions": [
     "fn_3_146C0",
     "fn_3_14778",
     "fn_3_14794",
@@ -273,7 +293,7 @@
    ],
    "confidence": {
     "text+data": 0,
-    "text-range": 27,
+    "text-range": 0,
     "data-vote": 0
    }
   },

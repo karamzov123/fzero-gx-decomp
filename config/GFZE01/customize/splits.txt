@@ -34,7 +34,7 @@ rel/customize/customize/fn_3_BD98.c:
 rel/customize/emb_paste_editor/fn_3_11F60.c:
 	.text       start:0x00011F60 end:0x00011FF0 align:4
 
-rel/customize/emb_paste_editor/fn_3_1307C.c:
+rel/customize/emblem.c:
 	.text       start:0x0001307C end:0x000146C0 align:4
 	.rodata     start:0x000004E0 end:0x00000538 align:8
 	.data       start:0x00003360 end:0x000035B0 align:8
@@ -88,7 +88,7 @@ rel/customize/emb_paste_editor/fn_3_1180C.c:
 rel/customize/_prolog/fn_3_3438.c:
 	.text       start:0x00003438 end:0x0000368C align:4
 
-rel/customize/emblem/fn_3_146C0.c:
+rel/customize/emblem_canvas.c:
 	.text       start:0x000146C0 end:0x0001552C align:4
 	.bss        start:0x000A23D8 end:0x000A23E8 align:8
 

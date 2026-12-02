@@ -2905,7 +2905,7 @@
   },
   {
     "module": "customize",
-    "source": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+    "source": "rel/customize/emblem.c",
     "symbols": [
       "fn_3_1307C",
       "fn_3_1308C",
@@ -2937,8 +2937,7 @@
       "GFZE01"
     ],
     "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/customize/emblem.c"
+    "extra_cflags": []
   },
   {
     "module": "customize",
@@ -2996,7 +2995,7 @@
   },
   {
     "module": "customize",
-    "source": "rel/customize/emblem/fn_3_146C0.c",
+    "source": "rel/customize/emblem_canvas.c",
     "symbols": [
       "fn_3_146C0",
       "fn_3_14778",
@@ -3012,8 +3011,7 @@
       "GFZE01"
     ],
     "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/customize/emblem.c"
+    "extra_cflags": []
   },
   {
     "module": "customize",

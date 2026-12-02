@@ -3132,7 +3132,7 @@
   {
    "symbol": "fn_3_1307C",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 77948,
    "size": 16,
    "status": "matched",
@@ -3149,7 +3149,7 @@
   {
    "symbol": "fn_3_1308C",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 77964,
    "size": 28,
    "status": "matched",
@@ -3166,7 +3166,7 @@
   {
    "symbol": "fn_3_130A8",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 77992,
    "size": 32,
    "status": "matched",
@@ -3183,7 +3183,7 @@
   {
    "symbol": "fn_3_130C8",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 78024,
    "size": 708,
    "status": "matched",
@@ -3200,7 +3200,7 @@
   {
    "symbol": "fn_3_1338C",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 78732,
    "size": 272,
    "status": "matched",
@@ -3217,7 +3217,7 @@
   {
    "symbol": "fn_3_1349C",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 79004,
    "size": 108,
    "status": "matched",
@@ -3234,7 +3234,7 @@
   {
    "symbol": "fn_3_13508",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 79112,
    "size": 676,
    "status": "matched",
@@ -3251,7 +3251,7 @@
   {
    "symbol": "fn_3_137AC",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 79788,
    "size": 580,
    "status": "matched",
@@ -3268,7 +3268,7 @@
   {
    "symbol": "fn_3_139F0",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 80368,
    "size": 936,
    "status": "matched",
@@ -3285,7 +3285,7 @@
   {
    "symbol": "fn_3_13D98",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 81304,
    "size": 268,
    "status": "matched",
@@ -3302,7 +3302,7 @@
   {
    "symbol": "fn_3_13EA4",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 81572,
    "size": 356,
    "status": "matched",
@@ -3319,7 +3319,7 @@
   {
    "symbol": "fn_3_14008",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 81928,
    "size": 20,
    "status": "matched",
@@ -3336,7 +3336,7 @@
   {
    "symbol": "fn_3_1401C",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 81948,
    "size": 16,
    "status": "matched",
@@ -3353,7 +3353,7 @@
   {
    "symbol": "fn_3_1402C",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 81964,
    "size": 56,
    "status": "matched",
@@ -3370,7 +3370,7 @@
   {
    "symbol": "fn_3_14064",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 82020,
    "size": 16,
    "status": "matched",
@@ -3387,7 +3387,7 @@
   {
    "symbol": "fn_3_14074",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 82036,
    "size": 12,
    "status": "matched",
@@ -3404,7 +3404,7 @@
   {
    "symbol": "fn_3_14080",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 82048,
    "size": 296,
    "status": "matched",
@@ -3421,7 +3421,7 @@
   {
    "symbol": "fn_3_141A8",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 82344,
    "size": 284,
    "status": "matched",
@@ -3438,7 +3438,7 @@
   {
    "symbol": "fn_3_142C4",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 82628,
    "size": 344,
    "status": "matched",
@@ -3455,7 +3455,7 @@
   {
    "symbol": "fn_3_1441C",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 82972,
    "size": 32,
    "status": "matched",
@@ -3472,7 +3472,7 @@
   {
    "symbol": "fn_3_1443C",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 83004,
    "size": 32,
    "status": "matched",
@@ -3489,7 +3489,7 @@
   {
    "symbol": "fn_3_1445C",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 83036,
    "size": 420,
    "status": "matched",
@@ -3506,7 +3506,7 @@
   {
    "symbol": "fn_3_14600",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 83456,
    "size": 188,
    "status": "matched",
@@ -3523,7 +3523,7 @@
   {
    "symbol": "fn_3_146BC",
    "module": "customize",
-   "unit": "rel/customize/emb_paste_editor/fn_3_1307C.c",
+   "unit": "rel/customize/emblem.c",
    "addr": 83644,
    "size": 4,
    "status": "matched",
@@ -3540,7 +3540,7 @@
   {
    "symbol": "fn_3_146C0",
    "module": "customize",
-   "unit": "rel/customize/emblem/fn_3_146C0.c",
+   "unit": "rel/customize/emblem_canvas.c",
    "addr": 83648,
    "size": 184,
    "status": "matched",
@@ -3557,7 +3557,7 @@
   {
    "symbol": "fn_3_14778",
    "module": "customize",
-   "unit": "rel/customize/emblem/fn_3_146C0.c",
+   "unit": "rel/customize/emblem_canvas.c",
    "addr": 83832,
    "size": 28,
    "status": "matched",
@@ -3574,7 +3574,7 @@
   {
    "symbol": "fn_3_14794",
    "module": "customize",
-   "unit": "rel/customize/emblem/fn_3_146C0.c",
+   "unit": "rel/customize/emblem_canvas.c",
    "addr": 83860,
    "size": 536,
    "status": "matched",
@@ -3591,7 +3591,7 @@
   {
    "symbol": "fn_3_149AC",
    "module": "customize",
-   "unit": "rel/customize/emblem/fn_3_146C0.c",
+   "unit": "rel/customize/emblem_canvas.c",
    "addr": 84396,
    "size": 528,
    "status": "matched",
@@ -3608,7 +3608,7 @@
   {
    "symbol": "fn_3_14BBC",
    "module": "customize",
-   "unit": "rel/customize/emblem/fn_3_146C0.c",
+   "unit": "rel/customize/emblem_canvas.c",
    "addr": 84924,
    "size": 604,
    "status": "matched",
@@ -3625,7 +3625,7 @@
   {
    "symbol": "fn_3_14E18",
    "module": "customize",
-   "unit": "rel/customize/emblem/fn_3_146C0.c",
+   "unit": "rel/customize/emblem_canvas.c",
    "addr": 85528,
    "size": 1064,
    "status": "matched",
@@ -3642,7 +3642,7 @@
   {
    "symbol": "fn_3_15240",
    "module": "customize",
-   "unit": "rel/customize/emblem/fn_3_146C0.c",
+   "unit": "rel/customize/emblem_canvas.c",
    "addr": 86592,
    "size": 124,
    "status": "matched",
@@ -3659,7 +3659,7 @@
   {
    "symbol": "fn_3_152BC",
    "module": "customize",
-   "unit": "rel/customize/emblem/fn_3_146C0.c",
+   "unit": "rel/customize/emblem_canvas.c",
    "addr": 86716,
    "size": 624,
    "status": "matched",
