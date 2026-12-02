@@ -30449,14 +30449,13 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/relocation/fn_1_A5C98.c",
+    "source": "rel/main_rel/relocation.c",
     "symbols": [
       "fn_1_A5C98"
     ],
     "status": "matching",
     "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/relocation.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -35369,7 +35368,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/sud_lib/fn_12_4D4.c",
+    "source": "rel/movie_module/sud_lib.c",
     "symbols": [
       "fn_12_4D4",
       "fn_12_59C",
@@ -35382,9 +35381,7 @@
     "extra_cflags": [
       "-use_lmw_stmw",
       "on"
-    ],
-    "collapsed": true,
-    "tu": "rel/movie_module/sud_lib.c"
+    ]
   },
   {
     "module": "movie_module",
@@ -35486,7 +35483,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/mpv_cdec/fn_12_7870.c",
+    "source": "rel/movie_module/mpv_cdec.c",
     "symbols": [
       "fn_12_7870",
       "fn_12_78C0",
@@ -35510,9 +35507,7 @@
       "on",
       "-inline",
       "on,noauto"
-    ],
-    "collapsed": true,
-    "tu": "rel/movie_module/mpv_cdec.c"
+    ]
   },
   {
     "module": "movie_module",
@@ -37086,7 +37081,7 @@
   },
   {
     "module": "story",
-    "source": "rel/story/story_mode_b/fn_7_4108.c",
+    "source": "rel/story/story_mode_b.c",
     "symbols": [
       "fn_7_4108",
       "fn_7_41FC",
@@ -37101,8 +37096,7 @@
       "GFZE01"
     ],
     "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/story/story_mode_b.c"
+    "extra_cflags": []
   },
   {
     "module": "title",
@@ -39340,9 +39334,7 @@
       "-inline",
       "on,noauto"
     ],
-    "collapsed": true,
-    "tu": "rel/movie_module/sfd_hds.c",
-    "source": "rel/movie_module/sfd_hds/fn_12_23F00.c",
+    "source": "rel/movie_module/sfd_hds.c",
     "symbols": [
       "fn_12_23F00",
       "fn_12_23F34",
@@ -39368,9 +39360,7 @@
       "-str",
       "reuse,readonly"
     ],
-    "collapsed": true,
-    "tu": "rel/movie_module/sfd_lib.c",
-    "source": "rel/movie_module/sfd_lib/fn_12_24950.c",
+    "source": "rel/movie_module/sfd_lib.c",
     "symbols": [
       "fn_12_24950",
       "fn_12_24970",

@@ -490,7 +490,7 @@ rel/main_rel/sel_static_disp_c/fn_1_14E09C.c:
 rel/main_rel/sel_static_disp_c/fn_1_14BED0.c:
 	.text       start:0x0014BED0 end:0x0014BFD8 align:4
 
-rel/main_rel/relocation/fn_1_A5C98.c:
+rel/main_rel/relocation.c:
 	.text       start:0x000A5C98 end:0x000A5D88 align:4
 
 rel/main_rel/sel_static_disp/fn_1_140EE8.c:

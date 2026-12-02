@@ -36,7 +36,6 @@ extern void fn_12_80BC(f64 *output, MovieDecodeContext *context, s32 mask);
 extern void fn_12_8344(f64 *output, MovieDecodeContext_u1 *context, s32 mask);
 extern void fn_12_8878(s16 *source, f64 *output, u32 *entries, const u8 *table);
 
-/* fzgx:begin fn_12_7870 */
 /* --- rel/movie_module/fn_12_7870.c --- */
 struct fn_12_7870_Arg2 {
 u32 unk_0;
@@ -65,9 +64,7 @@ a8 = a << 3;
 arg2->unk_0 = (a8 * arg3->unk_C) + (b << 3);
 arg2->unk_4 = (a << 4) * y + (b << 4);
 }
-/* fzgx:end fn_12_7870 */
 
-/* fzgx:begin fn_12_78C0 */
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
 
@@ -100,9 +97,7 @@ void fn_12_78C0(MovieModule_u1 *movie, s32 frame) {
     }
     movie->frame_count = end;
 }
-/* fzgx:end fn_12_78C0 */
 
-/* fzgx:begin fn_12_7940 */
 /* --- rel/movie_module/fn_12_7940.c --- */
 typedef struct Sig_fn_12_7E58_MovieBlockOffsets {
     u32 luma;
@@ -234,9 +229,7 @@ void fn_12_7940(MovieDecoder_u1 *m, s32 n) {
         fn_12_7E58( (struct fn_12_7E58_a *)(f64 *)(blk), (struct fn_12_7E58_b *)(Sig_fn_12_7E58_MovieBlockOffsets *)(&ofs), (struct fn_12_7E58_c_u0 *)(Sig_fn_12_7E58_MovieFrameBuffer *)(fbout));
     }
 }
-/* fzgx:end fn_12_7940 */
 
-/* fzgx:begin fn_12_7E58 */
 /* --- rel/movie_module/fn_12_7E58.c --- */
 
 
@@ -363,9 +356,7 @@ void fn_12_7E58(struct fn_12_7E58_a *arg0, struct fn_12_7E58_b *arg1, struct fn_
     *(f64 *)q0 = fn_12_7E58_array_read(p, 20);
     *(f64 *)q1 = fn_12_7E58_array_read(s, 20);
 }
-/* fzgx:end fn_12_7E58 */
 
-/* fzgx:begin fn_12_80BC */
 #pragma opt_common_subs reset
 
 #pragma opt_dead_assignments reset
@@ -431,9 +422,7 @@ void fn_12_80BC(f64 *output, MovieDecodeContext *context, s32 mask) {
         count++;
     } while (count < 6);
 }
-/* fzgx:end fn_12_80BC */
 
-/* fzgx:begin fn_12_8344 */
 /* --- rel/movie_module/fn_12_8344.c --- */
 
 void fn_12_8344(f64 *output, MovieDecodeContext_u1 *context, s32 mask) {
@@ -476,9 +465,7 @@ void fn_12_8344(f64 *output, MovieDecodeContext_u1 *context, s32 mask) {
         count++;
     } while (count < 6);
 }
-/* fzgx:end fn_12_8344 */
 
-/* fzgx:begin fn_12_847C */
 /* --- rel/movie_module/fn_12_847C.c --- */
 typedef struct Fn847C_Dest {
     u8 pad_0[0x18];
@@ -549,9 +536,7 @@ void fn_12_847C(void *obj, u32 arg1, s32 *arg2, u8 *arg3, s32 *arg4) {
     d->unk_28 = d->unk_28 + 8;
     g(d);
 }
-/* fzgx:end fn_12_847C */
 
-/* fzgx:begin fn_12_86B8 */
 
 void fn_12_86B8(void *arg0) {
     u32 temp_r3;
@@ -574,9 +559,7 @@ void fn_12_86B8(void *arg0) {
     (*(u32 *)((u8 *)(arg0) + 596)) = (u32) (temp_r3 + 0x180);
     fn_12_80BC( (f64 *)((u32)(temp_r3)), (MovieDecodeContext *)((void *)(temp_r30)), (u32)(*(u32 *)((u8 *)(arg0) + 788)));
 }
-/* fzgx:end fn_12_86B8 */
 
-/* fzgx:begin fn_12_873C */
 /* --- rel/movie_module/fn_12_873C.c --- */
 typedef struct fn_12_873C_MovieModule {
     u8 _pad110[0x110];
@@ -606,9 +589,7 @@ void fn_12_873C(fn_12_873C_MovieModule *module) {
         fn_12_8344( (f64 *)(u32)(old_value), (MovieDecodeContext_u1 *)(u32 *)(field110), module->field_314);
     }
 }
-/* fzgx:end fn_12_873C */
 
-/* fzgx:begin fn_12_879C */
 
 /* --- rel/movie_module/fn_12_879C.c --- */
 typedef struct MovieModule_u2 {
@@ -638,9 +619,7 @@ void fn_12_879C(MovieModule_u2 *module) {
     }
 }
 #pragma opt_propagation reset
-/* fzgx:end fn_12_879C */
 
-/* fzgx:begin fn_12_87FC */
 /* --- rel/movie_module/fn_12_87FC.c --- */
 typedef struct fn_12_87FC_MovieModule {
     u8 _pad0[0x110];
@@ -671,9 +650,7 @@ void fn_12_87FC(fn_12_87FC_MovieModule *module) {
     }
     fn_12_7E58( (struct fn_12_7E58_a *)(void *)(*(void **)(field_110 + 8)), (struct fn_12_7E58_b *)(void *)(local), (struct fn_12_7E58_c_u0 *)(void *)(field_234 + 0x10));
 }
-/* fzgx:end fn_12_87FC */
 
-/* fzgx:begin fn_12_8878 */
 #pragma opt_dead_assignments reset
 
 /* --- rel/movie_module/fn_12_8878.c --- */
@@ -715,9 +692,7 @@ void fn_12_8878(s16 *source, f64 *output, u32 *entries, const u8 *table) {
         }
     }
 }
-/* fzgx:end fn_12_8878 */
 
-/* fzgx:begin fn_12_89D4 */
 /* --- rel/movie_module/fn_12_89D4.c --- */
 /* --- rel/movie_module/fn_12_89D4.c --- */
 typedef struct fn_12_89D4_MovieModule {
@@ -738,9 +713,7 @@ void fn_12_89D4(fn_12_89D4_MovieModule *module) {
     module->field_254 = value + 0x180;
     fn_12_8878( (s16 *)(void *)(&module->field_340), (f64 *)(u32)(value), (u32 *)(void *)(&module->field_154), (const u8 *)(void *)(module->field_40));
 }
-/* fzgx:end fn_12_89D4 */
 
-/* fzgx:begin fn_12_8A10 */
 /* --- rel/movie_module/fn_12_8A10.c --- */
 typedef u32 (*fn_12_8A10_Fn0)(u32, u32, void *, u32);
 struct fn_12_8A10_Arg0 {
@@ -775,4 +748,3 @@ void fn_12_8A10(struct fn_12_8A10_Arg0 *arg0) {
     *(u32 *)((u8 *)v0 + 44) = (*(u32 *)((u8 *)v0 + 36) + 8);
     fn_12_8878( (s16 *)((void *)((u32)arg0 + 832)), (f64 *)(u32)(v2), (u32 *)((void *)v0), (const u8 *)((void *)*(u32 *)((u8 *)(u32)arg0 + 64)));
 }
-/* fzgx:end fn_12_8A10 */

@@ -72,19 +72,14 @@ SfdHandle *lbl_12_bss_7C5C = 0;
 const char *lbl_12_bss_7C60 = 0;
 SfdLibraryWork lbl_12_bss_7C64;
 
-/* fzgx:begin fn_12_24950 */
 void fn_12_24950(void) {
     fn_8004EBB4();
 }
-/* fzgx:end fn_12_24950 */
 
-/* fzgx:begin fn_12_24970 */
 void fn_12_24970(void) {
     fn_8004EBD4();
 }
-/* fzgx:end fn_12_24970 */
 
-/* fzgx:begin fn_12_24990 */
 s32 fn_12_24990(SfdHandle *handle) {
     lbl_12_bss_7C5C = handle;
     if (handle == 0) {
@@ -95,9 +90,7 @@ s32 fn_12_24990(SfdHandle *handle) {
     }
     return 0;
 }
-/* fzgx:end fn_12_24990 */
 
-/* fzgx:begin fn_12_249BC */
 static inline void sflib_CallErrFn(SfdErrorInfo *info, s32 error) {
     if (error != 0 && info->callback != 0) {
         info->callback(info->callback_object, error);
@@ -121,9 +114,7 @@ s32 fn_12_249BC(SfdHandle *handle, SfdErrorCallback callback, void *object) {
     }
     return 0;
 }
-/* fzgx:end fn_12_249BC */
 
-/* fzgx:begin fn_12_24A88 */
 s32 fn_12_24A88(SfdHandle *handle, s32 error) {
     if (error == 0) {
         return 0;
@@ -144,9 +135,7 @@ s32 fn_12_24A88(SfdHandle *handle, s32 error) {
     }
     return error;
 }
-/* fzgx:end fn_12_24A88 */
 
-/* fzgx:begin fn_12_24B64 */
 void fn_12_24B64(SfdErrorInfo *info) {
     info->callback = 0;
     info->callback_object = 0;
@@ -154,9 +143,7 @@ void fn_12_24B64(SfdErrorInfo *info) {
     info->field_0C = 0;
     info->field_10 = 0;
 }
-/* fzgx:end fn_12_24B64 */
 
-/* fzgx:begin fn_12_24B80 */
 static inline s32 sflib_CheckResult(s32 result) {
     s32 error = 0;
 
@@ -197,9 +184,7 @@ s32 fn_12_24B80(void) {
     }
     return error;
 }
-/* fzgx:end fn_12_24B80 */
 
-/* fzgx:begin fn_12_24C48 */
 s32 fn_12_24C48(SfdLibraryConfig *config) {
     s32 timer_source;
     const SfdTransportRegistry *registry_source;
@@ -232,10 +217,7 @@ s32 fn_12_24C48(SfdLibraryConfig *config) {
     fn_12_24924();
     return 0;
 }
-/* fzgx:end fn_12_24C48 */
 
-/* fzgx:begin fn_12_24D68 */
 s32 fn_12_24D68(const char *version, s32 handle_size) {
     return handle_size == sizeof(SfdHandle);
 }
-/* fzgx:end fn_12_24D68 */

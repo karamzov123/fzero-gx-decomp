@@ -18,7 +18,6 @@ extern void OSUnlink(void *);
 extern void OSPanic(void *, ...);
 extern void fn_1_46B4(void *, void *, void *, int);
 
-/* fzgx:begin fn_1_A5C98 */
 #include "types.h"
 
 typedef struct Fn1A5C98Object {
@@ -51,4 +50,3 @@ void fn_1_A5C98(Fn1A5C98Object *self) {
         self->unk4 = 0;
     }
 }
-/* fzgx:end fn_1_A5C98 */

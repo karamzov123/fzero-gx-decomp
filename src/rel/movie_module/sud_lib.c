@@ -21,7 +21,6 @@ __declspec(section ".data") const void *lbl_12_bss_4 __attribute__((aligned(4)))
 
 __declspec(section ".data") s32 lbl_12_bss_0 __attribute__((aligned(32)));
 
-/* fzgx:begin fn_12_4D4 */
 /* --- rel/movie_module/fn_12_4D4.c --- */
 
 void fn_12_4D4(u32 movie, s32 count, u32 *result, u32 *duration) {
@@ -45,9 +44,7 @@ void fn_12_4D4(u32 movie, s32 count, u32 *result, u32 *duration) {
         i++;
     }
 }
-/* fzgx:end fn_12_4D4 */
 
-/* fzgx:begin fn_12_59C */
 /* --- rel/movie_module/fn_12_59C.c --- */
 
 s32 fn_12_59C(void *movie, s32 index) {
@@ -56,9 +53,7 @@ s32 fn_12_59C(void *movie, s32 index) {
     }
     return strncmp( (const char *)(void *)((char *)movie + 0x13), lbl_12_rodata_38, 1) == 0;
 }
-/* fzgx:end fn_12_59C */
 
-/* fzgx:begin fn_12_5EC */
 /* --- rel/movie_module/fn_12_5EC.c --- */
 /* --- rel/movie_module/fn_12_5EC.c --- */
 /* --- rel/movie_module/fn_12_5EC.c --- */
@@ -77,9 +72,7 @@ u32 fn_12_5EC(u32 arg0, u32 arg1) {
     }
     return v0;
 }
-/* fzgx:end fn_12_5EC */
 
-/* fzgx:begin fn_12_63C */
 /* --- rel/movie_module/fn_12_63C.c --- */
 
 void fn_12_63C(void) {
@@ -87,9 +80,7 @@ void fn_12_63C(void) {
         lbl_12_bss_0--;
     }
 }
-/* fzgx:end fn_12_63C */
 
-/* fzgx:begin fn_12_65C */
 /* --- rel/movie_module/fn_12_65C.c --- */
 
 void fn_12_65C(void) {
@@ -98,4 +89,3 @@ void fn_12_65C(void) {
         lbl_12_bss_0 = lbl_12_bss_0 + 1;
     }
 }
-/* fzgx:end fn_12_65C */

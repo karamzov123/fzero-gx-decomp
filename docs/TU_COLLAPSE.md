@@ -1565,3 +1565,9 @@ These conversions do not establish the original filenames for `enemy_ctrl_c.c` a
 Converted `game_b.c`, `bg_tow.c`, `prog.c`, and `prog_b.c` without moving any split boundaries or changing code, assembly, compiler settings, or data ownership. Removed four generated source paths and 55 block wrappers. The USA objects match their previous generated objects and retail: 55 function extents, 510 text relocations and 68 data/read-only relocations, including the pointer-rich `prog.c` literal pool. Section contents and BSS extents agree after the measured tail alignment. Japan and PAL both retain and match the eight-function `prog_b.c` source object; the other three remain USA-only. All three regional builds and hash sets passed 16/16; `fzgx lint` reported zero findings.
 
 This pass does not establish original filenames for the descriptive `_b` units. `motasglist.c` was skipped because upstream PR #22 touches its source and adds a unit mapped to it.
+
+### Six more sources bypass generated TU inputs
+
+`sud_lib.c`, `mpv_cdec.c`, `sfd_hds.c`, `sfd_lib.c`, and `relocation.c` compile directly in USA, Japan and PAL, with 41 function extents and 154 text relocations verified per region. `story_mode_b.c` compiles directly in USA only, with seven function extents, 249 text relocations, and 60 initialized-data relocations verified. In each matching region, the GC/1.3.2 objects match their previous generated builds and their extracted retail sections, including the four zero tail bytes in the `sfd_lib.c` read-only split.
+
+Removed six generated source paths and 48 block wrappers without changing ownership, code, or compiler flags. Japan and PAL retain retail selection for `story_mode_b.c`; its original filename is still unknown. All three builds and retail hash sets passed 16/16; `fzgx lint` reported zero findings. `cftfx.c` and `operation_b.c` were excluded because other worktrees contain changes to them.

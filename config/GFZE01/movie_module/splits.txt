@@ -110,7 +110,7 @@ rel/movie_module/mpv_umc/fn_12_124A0.c:
 rel/movie_module/mpv_vlc/fn_12_11188.c:
 	.text       start:0x00011188 end:0x000112D4 align:4
 
-rel/movie_module/sud_lib/fn_12_4D4.c:
+rel/movie_module/sud_lib.c:
 	.text       start:0x000004D4 end:0x0000068C align:4
 	.bss        start:0x00000000 end:0x00000008 align:32
 
@@ -205,7 +205,7 @@ rel/movie_module/fn_12_3D624.c:
 	.text       start:0x0003D624 end:0x0003D730 align:4
 	.bss        start:0x0001CC80 end:0x0001E088 align:32
 
-rel/movie_module/mpv_cdec/fn_12_7870.c:
+rel/movie_module/mpv_cdec.c:
 	.text       start:0x00007870 end:0x00008AEC align:4
 	.bss        start:0x00004E40 end:0x00004E60 align:32
 
@@ -366,11 +366,11 @@ rel/movie_module/dct_fsri/DCT_FsriInitScanTbl.c:
 	.data       start:0x00000000 end:0x00000030 align:8
 	.bss        start:0x00000BA8 end:0x00004DB0 align:8
 
-rel/movie_module/sfd_hds/fn_12_23F00.c:
+rel/movie_module/sfd_hds.c:
 	.text       start:0x00023F00 end:0x00024950 align:4
 	.bss        start:0x00007A50 end:0x00007C58 align:8
 
-rel/movie_module/sfd_lib/fn_12_24950.c:
+rel/movie_module/sfd_lib.c:
 	.text       start:0x00024950 end:0x00024D78 align:4
 	.rodata     start:0x00000B00 end:0x00000B58 align:8
 	.bss        start:0x00007C58 end:0x00007E88 align:8
