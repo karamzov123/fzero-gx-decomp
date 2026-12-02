@@ -45,7 +45,6 @@ typedef struct fn_12_6A18_MovieModule {
 extern s32 fn_12_6C78(u32 arg0);
 extern int fn_12_6D5C(int arg0, int arg1);
 
-/* fzgx:begin fn_12_68D4 */
 
 
 
@@ -56,9 +55,7 @@ int fn_12_68D4(fn_12_68D4_MovieModule *module, fn_12_68D4_MovieValues *result) {
     *result = module->values;
     return 0;
 }
-/* fzgx:end fn_12_68D4 */
 
-/* fzgx:begin fn_12_696C */
 
 
 
@@ -69,9 +66,7 @@ int fn_12_696C(fn_12_696C_MovieModule *module, fn_12_696C_MovieValues *result, i
     *result = module->values[index];
     return 0;
 }
-/* fzgx:end fn_12_696C */
 
-/* fzgx:begin fn_12_6A18 */
 /* --- rel/movie_module/fn_12_6A18.c --- */
 /* --- rel/movie_module/fn_12_6A18.c --- */
 
@@ -84,18 +79,13 @@ int fn_12_6A18(fn_12_6A18_MovieModule *module, fn_12_6A18_MovieValues *result) {
     *result = module->values;
     return 0;
 }
-/* fzgx:end fn_12_6A18 */
 
-/* fzgx:begin fn_12_6A88 */
 /* --- rel/movie_module/fn_12_6A88.c --- */
 // fn_12_6A88: empty in retail (single blr).
 void fn_12_6A88(void) {
 }
-/* fzgx:end fn_12_6A88 */
 
-/* fzgx:begin fn_12_6A8C */
 /* --- rel/movie_module/fn_12_6A8C.c --- */
 // fn_12_6A8C: empty in retail (single blr).
 void fn_12_6A8C(void) {
 }
-/* fzgx:end fn_12_6A8C */

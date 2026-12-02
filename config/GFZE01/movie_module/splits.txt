@@ -51,7 +51,7 @@ rel/movie_module/fn_12_68C.c:
 rel/movie_module/sfx_cnv/fn_12_13D0.c:
 	.text       start:0x000013D0 end:0x00001F84 align:4
 
-rel/movie_module/mps_lib/fn_12_6A90.c:
+rel/movie_module/mps_lib.c:
 	.text       start:0x00006A90 end:0x00006ECC align:4
 	.bss        start:0x00004DB0 end:0x00004DB8 align:16
 
@@ -66,7 +66,7 @@ rel/movie_module/cftyp422_ppc.c:
 rel/movie_module/fn_12_57F0.c:
 	.text       start:0x000057F0 end:0x00005810 align:4
 
-rel/movie_module/mps_dec/fn_12_5810.c:
+rel/movie_module/mps_dec.c:
 	.text       start:0x00005810 end:0x0000670C align:4
 
 rel/movie_module/mpv_hdec/MPV_GoNextDelimSj.c:
@@ -78,7 +78,7 @@ rel/movie_module/sfx_cnv/fn_12_11A8.c:
 rel/movie_module/fn_12_336CC.c:
 	.text       start:0x000336CC end:0x0003379C align:4
 
-rel/movie_module/mps_get/fn_12_68D4.c:
+rel/movie_module/mps_get.c:
 	.text       start:0x000068D4 end:0x00006A90 align:4
 
 rel/movie_module/fn_12_332DC.c:

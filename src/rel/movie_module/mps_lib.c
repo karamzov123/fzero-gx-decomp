@@ -46,7 +46,6 @@ __declspec(section ".data") u8 lbl_12_bss_4DB4[4] __attribute__((aligned(4)));
 
 __declspec(section ".data") u32 lbl_12_bss_4DB0 __attribute__((aligned(16)));
 
-/* fzgx:begin fn_12_6A90 */
 /* --- rel/movie_module/fn_12_6A90.c --- */
 typedef struct fn_12_6A90_MovieModule_u1 {
     s32 state;
@@ -84,9 +83,7 @@ s32 fn_12_6A90(fn_12_6A90_MovieModule_u1 *module) {
     module->state = 1;
     return 0;
 }
-/* fzgx:end fn_12_6A90 */
 
-/* fzgx:begin fn_12_6B28 */
 /* --- rel/movie_module/fn_12_6B28.c --- */
 /* --- rel/movie_module/fn_12_6B28.c --- */
 typedef struct MovieEntry {
@@ -222,9 +219,7 @@ MovieEntry *fn_12_6B28(void) {
     entry->unkbc = -1;
     return entry;
 }
-/* fzgx:end fn_12_6B28 */
 
-/* fzgx:begin fn_12_6C78 */
 /* --- rel/movie_module/fn_12_6C78.c --- */
 
 s32 fn_12_6C78(u32 arg0) {
@@ -241,9 +236,7 @@ s32 fn_12_6C78(u32 arg0) {
     v0 = ((s32)(~(v0 | (1 - v1))) >> 31);
     return v0;
 }
-/* fzgx:end fn_12_6C78 */
 
-/* fzgx:begin fn_12_6CA8 */
 /* --- rel/movie_module/fn_12_6CA8.c --- */
 typedef void (*fn_12_6CA8_MovieCallback)(void *, s32);
 
@@ -302,9 +295,7 @@ s32 fn_12_6CA8(fn_12_6CA8_MovieModule_u1 *module, fn_12_6CA8_MovieCallback callb
     }
     return 0;
 }
-/* fzgx:end fn_12_6CA8 */
 
-/* fzgx:begin fn_12_6D5C */
 s32 fn_12_6D5C(fn_12_6D5C_MovieObject *movie, s32 value) {
     if (movie == 0) {
         movie = (*((fn_12_6D5C_MovieObject * *)&lbl_12_bss_4DB8));
@@ -324,9 +315,7 @@ s32 fn_12_6D5C(fn_12_6D5C_MovieObject *movie, s32 value) {
     }
     return value;
 }
-/* fzgx:end fn_12_6D5C */
 
-/* fzgx:begin fn_12_6DE8 */
 typedef struct fn_12_6DE8_MovieError {
     void (*callback)(void *, s32);
     void *argument;
@@ -371,4 +360,3 @@ void fn_12_6DE8(void) {
     fn_12_6704();
     fn_12_6A88();
 }
-/* fzgx:end fn_12_6DE8 */

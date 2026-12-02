@@ -1535,3 +1535,9 @@ The adjacent `car_test.c` probe was not retained. Its direct object matched the 
 Kept the existing object boundary at text 0x17098, `.rodata` 0x5F0, `.data` 0x35C0 and `.bss` 0xA2410. The first object contains the `editor.c` allocation/free filename, and each direct GC/2.5 object independently matches its retail range. Removed two generated source paths and 18 block wrappers without changing function bodies or adding pool remaps. The descriptive `editor_b.c` name and the existing `editor.c` optimization override are unchanged; this does not establish the original name or flags of either range beyond the filename evidence.
 
 USA matches all 18 function extents, 12,368 text bytes, 443 text relocations, and the read-only, initialized, and BSS layouts including retail tail alignment. Both direct objects equal the corresponding previous compiler objects after normalizing compiler-local names. Japan and PAL retain retail selection. All three builds and explicit retail hash checks passed 16/16; `fzgx lint` reported zero findings.
+
+### Sofdec `mps_dec.c`, `mps_get.c`, and `mps_lib.c` build directly
+
+Removed three generated source paths and 17 block wrappers without changing function bodies, compiler flags, or section ownership. The direct GC/1.3.2 objects match the previous compiler objects and retail in USA, Japan, and PAL: 17 function extents and 39 text relocations per region, with the existing eight-byte `mps_lib.c` BSS range intact. All three regional builds and explicit hash checks passed 16/16; `fzgx lint` reported zero findings.
+
+This closes the generated inputs, not the inferred TU map. The neighboring direct object beginning at 0x670C crosses the map's provisional decoder/getter boundary at 0x67A4. The object beginning at 0x6ECC also contains functions after the map's `mps_lib.c` boundary at 0x6FEC. Neither neighbor was split or reassigned without independent ownership evidence.

@@ -41,7 +41,6 @@ extern void fn_12_62F8(movie_bitstream_out *out, const u8 *data, u32 *kind);
 extern void fn_12_5FA0(void *, const void *, int *);
 extern void fn_12_5810();
 
-/* fzgx:begin fn_12_5810 */
 
 /* --- rel/movie_module/fn_12_5810.c --- */
 
@@ -227,9 +226,7 @@ u32 arg7;
         arg0->unk_1C = arg0->unk_C + v14 - *arg2;
     }
 }
-/* fzgx:end fn_12_5810 */
 
-/* fzgx:begin fn_12_5FA0 */
 
 #undef READ_BITS
 #define READ_BITS(value, n) \
@@ -311,9 +308,7 @@ void fn_12_5FA0(void *output, const void *data, int *count) {
         (*count)++;
     }
 }
-/* fzgx:end fn_12_5FA0 */
 
-/* fzgx:begin fn_12_62F8 */
 
 #undef READ_BITS
 #define READ_BITS(n, result) \
@@ -383,9 +378,7 @@ void fn_12_62F8(movie_bitstream_out *out, const u8 *data, u32 *kind)
     out->value = j;
     *kind = 12;
 }
-/* fzgx:end fn_12_62F8 */
 
-/* fzgx:begin fn_12_654C */
 /* --- rel/movie_module/fn_12_654C.c --- */
 
 
@@ -440,19 +433,14 @@ int fn_12_654C(MovieModule *movie, const u8 *data, int size, int *offset, int *f
     }
     return 0;
 }
-/* fzgx:end fn_12_654C */
 
-/* fzgx:begin fn_12_6704 */
 /* --- rel/movie_module/fn_12_6704.c --- */
 /* --- rel/movie_module/fn_12_6704.c --- */
 // fn_12_6704: empty in retail (single blr).
 void fn_12_6704(void) {
 }
-/* fzgx:end fn_12_6704 */
 
-/* fzgx:begin fn_12_6708 */
 /* --- rel/movie_module/fn_12_6708.c --- */
 // fn_12_6708: empty in retail (single blr).
 void fn_12_6708(void) {
 }
-/* fzgx:end fn_12_6708 */

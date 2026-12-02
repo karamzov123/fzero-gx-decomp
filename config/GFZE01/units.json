@@ -34201,7 +34201,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/mps_dec/fn_12_5810.c",
+    "source": "rel/movie_module/mps_dec.c",
     "symbols": [
       "fn_12_5810",
       "fn_12_5FA0",
@@ -34215,9 +34215,7 @@
     "extra_cflags": [
       "-use_lmw_stmw",
       "on"
-    ],
-    "collapsed": true,
-    "tu": "rel/movie_module/mps_dec.c"
+    ]
   },
   {
     "module": "movie_module",
@@ -35444,7 +35442,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/mps_get/fn_12_68D4.c",
+    "source": "rel/movie_module/mps_get.c",
     "symbols": [
       "fn_12_68D4",
       "fn_12_696C",
@@ -35457,12 +35455,11 @@
     "extra_cflags": [
       "-use_lmw_stmw",
       "on"
-    ],
-    "tu": "rel/movie_module/mps_get.c"
+    ]
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/mps_lib/fn_12_6A90.c",
+    "source": "rel/movie_module/mps_lib.c",
     "symbols": [
       "fn_12_6A90",
       "fn_12_6B28",
@@ -35476,9 +35473,7 @@
     "extra_cflags": [
       "-use_lmw_stmw",
       "on"
-    ],
-    "collapsed": true,
-    "tu": "rel/movie_module/mps_lib.c"
+    ]
   },
   {
     "module": "movie_module",
