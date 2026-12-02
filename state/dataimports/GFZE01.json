@@ -174810,89 +174810,6 @@
     "unit_size": 872,
     "unit_start": 54712
   },
-  "main_rel:lbl_1_rodata_D958": {
-    "address": 55640,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "struct fn_1_158984_lbl_1_rodata_D958 lbl_1_rodata_D958",
-        "path": "src/rel/main_rel/ranking.c"
-      },
-      {
-        "declaration": "u32 lbl_1_rodata_D958[8]",
-        "path": "src/rel/main_rel/ranking.c"
-      }
-    ],
-    "definition": "const u32 lbl_1_rodata_D958[8]",
-    "method": "typed-data",
-    "module": "main_rel",
-    "references": [
-      "fn_1_158984",
-      "fn_1_15906C"
-    ],
-    "relocations": [],
-    "section": ".rodata",
-    "section_size": 400,
-    "sha256": "cda6ba27fb9aa3ed3d78b83bd634971d20cd34f230b7b3252b37d5c349096e71",
-    "size": 32,
-    "source": "rel/main_rel/data/lbl_1_rodata_D958.c",
-    "symbol": "lbl_1_rodata_D958",
-    "unit_align": 8,
-    "unit_size": 400,
-    "unit_start": 55640
-  },
-  "main_rel:lbl_1_rodata_D978": {
-    "address": 55672,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_1_rodata_D978[3]",
-        "path": "src/rel/main_rel/ranking.c"
-      }
-    ],
-    "definition": "const u32 lbl_1_rodata_D978[3]",
-    "method": "typed-data",
-    "module": "main_rel",
-    "references": [
-      "fn_1_1586AC"
-    ],
-    "relocations": [],
-    "section": ".rodata",
-    "section_size": 400,
-    "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
-    "size": 12,
-    "source": "rel/main_rel/data/lbl_1_rodata_D958.c",
-    "symbol": "lbl_1_rodata_D978",
-    "unit_align": 8,
-    "unit_size": 400,
-    "unit_start": 55640
-  },
-  "main_rel:lbl_1_rodata_D984": {
-    "address": 55684,
-    "align": 4,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_1_rodata_D984[39]",
-        "path": "src/rel/main_rel/ranking.c"
-      }
-    ],
-    "definition": "const u32 lbl_1_rodata_D984[39]",
-    "method": "typed-data",
-    "module": "main_rel",
-    "references": [
-      "fn_1_1586AC"
-    ],
-    "relocations": [],
-    "section": ".rodata",
-    "section_size": 400,
-    "sha256": "b16428bd491754d560390de62532f3401af4929172a36198d0344405211956ab",
-    "size": 156,
-    "source": "rel/main_rel/data/lbl_1_rodata_D958.c",
-    "symbol": "lbl_1_rodata_D984",
-    "unit_align": 8,
-    "unit_size": 400,
-    "unit_start": 55640
-  },
   "main_rel:lbl_1_rodata_DA20": {
     "address": 55840,
     "align": 8,
@@ -174903,14 +174820,14 @@
     "references": [],
     "relocations": [],
     "section": ".rodata",
-    "section_size": 400,
+    "section_size": 200,
     "sha256": "f6b273cfbd7674c261c8ce0a8419386dc135547d5bc6a6ec4433698dc2e2e2ba",
     "size": 88,
-    "source": "rel/main_rel/data/lbl_1_rodata_D958.c",
+    "source": "rel/main_rel/data/lbl_1_rodata_DA20.c",
     "symbol": "lbl_1_rodata_DA20",
     "unit_align": 8,
-    "unit_size": 400,
-    "unit_start": 55640
+    "unit_size": 200,
+    "unit_start": 55840
   },
   "main_rel:lbl_1_rodata_DA78": {
     "address": 55928,
@@ -174922,14 +174839,14 @@
     "references": [],
     "relocations": [],
     "section": ".rodata",
-    "section_size": 400,
+    "section_size": 200,
     "sha256": "79483702e6adebbbecb67a5d1a6e5bd18f402f967a7568f22e317504eddd1e1a",
     "size": 84,
-    "source": "rel/main_rel/data/lbl_1_rodata_D958.c",
+    "source": "rel/main_rel/data/lbl_1_rodata_DA20.c",
     "symbol": "lbl_1_rodata_DA78",
     "unit_align": 8,
-    "unit_size": 400,
-    "unit_start": 55640
+    "unit_size": 200,
+    "unit_start": 55840
   },
   "main_rel:lbl_1_rodata_DACC": {
     "address": 56012,
@@ -174941,14 +174858,14 @@
     "references": [],
     "relocations": [],
     "section": ".rodata",
-    "section_size": 400,
+    "section_size": 200,
     "sha256": "67aaccd3b163a53a1907b22be91d2efad955bd03dd0d56d82a9893a4d2516c4c",
     "size": 28,
-    "source": "rel/main_rel/data/lbl_1_rodata_D958.c",
+    "source": "rel/main_rel/data/lbl_1_rodata_DA20.c",
     "symbol": "lbl_1_rodata_DACC",
     "unit_align": 8,
-    "unit_size": 400,
-    "unit_start": 55640
+    "unit_size": 200,
+    "unit_start": 55840
   },
   "main_rel:lbl_1_rodata_DAF8": {
     "address": 56056,

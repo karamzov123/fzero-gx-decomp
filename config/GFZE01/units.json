@@ -25711,11 +25711,8 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_rodata_D958.c",
+    "source": "rel/main_rel/data/lbl_1_rodata_DA20.c",
     "symbols": [
-      "lbl_1_rodata_D958",
-      "lbl_1_rodata_D978",
-      "lbl_1_rodata_D984",
       "lbl_1_rodata_DA20",
       "lbl_1_rodata_DA78",
       "lbl_1_rodata_DACC"
@@ -30788,7 +30785,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/ranking_c/fn_1_1586A8.c",
+    "source": "rel/main_rel/ranking_c.c",
     "symbols": [
       "fn_1_1586A8",
       "fn_1_1586AC",
@@ -30805,11 +30802,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "tu": "rel/main_rel/ranking_c.c",
-    "collapsed": true,
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_D958"
-    }
+    "extra_cflags": []
   },
   {
     "module": "main_rel",

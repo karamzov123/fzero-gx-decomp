@@ -361,8 +361,9 @@ rel/main_rel/rep_memcard/fn_1_154708.c:
 rel/main_rel/ranking/fn_1_1554D0.c:
 	.text       start:0x001554D0 end:0x001577D0 align:4
 
-rel/main_rel/ranking_c/fn_1_1586A8.c:
+rel/main_rel/ranking_c.c:
 	.text       start:0x001586A8 end:0x00159440 align:4
+	.rodata     start:0x0000D958 end:0x0000DA20 align:8
 
 rel/main_rel/ranking_d/fn_1_159440.c:
 	.text       start:0x00159440 end:0x0015B70C align:4
@@ -2284,8 +2285,8 @@ rel/main_rel/data/lbl_1_rodata_83C0.c:
 rel/main_rel/data/lbl_1_rodata_D5B8.c:
 	.rodata     start:0x0000D5B8 end:0x0000D920 align:8
 
-rel/main_rel/data/lbl_1_rodata_D958.c:
-	.rodata     start:0x0000D958 end:0x0000DAE8 align:8
+rel/main_rel/data/lbl_1_rodata_DA20.c:
+	.rodata     start:0x0000DA20 end:0x0000DAE8 align:8
 
 rel/main_rel/data/lbl_1_rodata_DAF8.c:
 	.rodata     start:0x0000DAF8 end:0x0000DD5C align:8

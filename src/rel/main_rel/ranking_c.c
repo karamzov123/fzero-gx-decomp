@@ -1,48 +1,122 @@
 #include "types.h"
+#include "psvec.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ranking.h"
 
-extern void fn_1_9AD88(void);
-extern void OSReport(const char *format, ...);
-extern void fn_1_9AD54(void);
+/* ranking_c.c: background floating-object grid update (main.rel, one translation unit) */
 
+typedef struct {
+    f32 x, y, z;
+} RankingVector;
+
+typedef struct {
+    u32 flags;
+    u8 pad_4[8];
+    RankingVector position;
+    s16 angle_x, angle_y, angle_z;
+    u8 pad_1E[0x1E];
+    u32 unk_3C;
+} RankingModel;
+
+typedef struct {
+    s32 active;
+    s32 cooldown;
+    RankingVector velocity;
+    RankingVector spin;
+    RankingVector copy;
+    s32 ix;
+    s32 iy;
+    s32 iz;
+    RankingModel *model;
+} RankingSlot;
+
+typedef struct {
+    u8 pad_0[0x118];
+    u32 unk_118;
+} RankingCar;
+
+typedef struct {
+    u8 pad_0[0xD4];
+    RankingVector vector;
+} RankingScratch;
+
+typedef struct {
+    u8 r, g, b, a;
+} RankingColor;
 
 extern void fn_1_9A508(void);
+extern void fn_1_9A7A8(void *);
+extern void fn_1_9AD54(void);
+extern void fn_1_9AD88(void);
+extern f32 lbl_8006D188(u32);
+extern s16 camera_get_mode(void);
+extern s32 fn_1_58C4(void);
+extern u32 fn_1_5948(u32);
+extern u32 fn_1_627C(u32);
+extern void *fn_1_8627C(s32);
+extern void fn_1_681C(u32, u32 *);
+extern u32 lbl_801A63C0;
+extern u32 lbl_801A66A0;
+extern RankingScratch *lbl_801A66CC;
 
-/* fzgx:begin fn_1_1586A8 */
-// fn_1_1586A8: empty in retail (single blr).
+static inline s32 random15(void) {
+    lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
+    return (lbl_801A63C0 >> 16) & 0x7FFF;
+}
+
+/* Auto-inlined into fn_1_15906C; -inline auto also emits an out-of-line copy
+ * whose literals land at the head of .rodata (0xD958..0xD977) and whose code
+ * is stripped by the linker (strip_allow.txt). */
+static void snap_to_grid(RankingSlot *record) {
+    RankingModel *obj = record->model;
+    s32 *grid_x = &record->ix;
+    s32 ix, iy, iz;
+    f32 *z_component;
+
+    *grid_x = (s32)(10.0f + obj->position.x / 100.0f) < 0 ? 0
+            : (s32)(10.0f + obj->position.x / 100.0f) > 19 ? 19
+            : (s32)(10.0f + obj->position.x / 100.0f);
+    record->iy = (s32)(10.0f + obj->position.y / 100.0f) < 0 ? 0
+               : (s32)(10.0f + obj->position.y / 100.0f) > 19 ? 19
+               : (s32)(10.0f + obj->position.y / 100.0f);
+    record->iz = (s32)(20.0f + obj->position.z / 100.0f) < 0 ? 0
+               : (s32)(20.0f + obj->position.z / 100.0f) > 39 ? 39
+               : (s32)(20.0f + obj->position.z / 100.0f);
+    ix = record->ix;
+    iy = record->iy;
+    iz = record->iz;
+    obj = record->model;
+    obj->position.x = (100.0f * ix) - 1000.0f;
+    obj->position.y = (100.0f * iy) - 1000.0f;
+    z_component = &obj->position.z;
+    *z_component = (f32)(100.0f * (f32)iz) - 2000.0f;
+}
+
 void fn_1_1586A8(void) {
 }
-/* fzgx:end fn_1_1586A8 */
-
-/* fzgx:begin fn_1_1586AC */
-struct RankingResetVector { u32 a[3]; };
-struct RankingResetRecord {
-    u32 unk_0;
-    u32 unk_4;
-    struct RankingResetVector unk_8;
-    struct RankingResetVector unk_14;
-    u8 pad_20[0x1C];
-};
-extern u32 lbl_1_rodata_D978[3];
-extern u32 lbl_1_rodata_D984[39];
-extern void fn_1_9A508(void);
 
 void fn_1_1586AC(void) {
     Obj_1_data_2A7E0_At3C *manager;
     s32 record_index;
-    struct RankingResetRecord *record;
+    RankingSlot *record;
     s32 x;
     s32 y;
     s32 z;
+
     manager = lbl_1_data_2A7E0.unk_3C;
     manager->unk_0 = 0;
     /* The 400-record effect pool follows the 20-by-20-by-40 occupancy grid. */
-    record = (struct RankingResetRecord *)((u8 *)manager + 0xFA0C);
+    record = (RankingSlot *)((u8 *)manager + 0xFA0C);
     for (record_index = 0; record_index < 400; record_index++, record++) {
-        record->unk_0 = 0;
-        record->unk_8 = *(struct RankingResetVector *)lbl_1_rodata_D978;
-        record->unk_14 = *(struct RankingResetVector *)lbl_1_rodata_D984;
+        record->active = 0;
+        {
+            RankingVector v = {0.0f, 0.0f, 0.0f};
+            record->velocity = v;
+        }
+        {
+            RankingVector v = {0.0f, 0.0f, 0.0f};
+            record->spin = v;
+        }
     }
     /* Only the first 20 words of each 40-word grid row are reset by retail. */
     for (x = 0; x < 20; x++) {
@@ -54,107 +128,9 @@ void fn_1_1586AC(void) {
     }
     fn_1_9A508();
 }
-/* fzgx:end fn_1_1586AC */
 
-/* fzgx:begin fn_1_158980 */
-// fn_1_158980: empty in retail (single blr).
 void fn_1_158980(void) {
 }
-/* fzgx:end fn_1_158980 */
-
-/* fzgx:begin fn_1_158984 */
-#include "psvec.h"
-
-extern void OSReport(const char *format, ...);
-
-
-
-
-struct fn_1_158984_Arg0 {
-    u8 pad_0[0x118];
-    u32 unk_118;
-};
-struct fn_1_158984_lbl_1_rodata_D958 {
-    u8 pad_0[0x18];
-    f64 unk_18;
-    u8 pad_20[0x18];
-    u32 unk_38;
-    f32 unk_3C;
-    f32 unk_40;
-    f32 unk_44;
-    f32 unk_48;
-    f32 unk_4C;
-    f32 unk_50;
-    f32 unk_54;
-    f64 unk_58;
-    f32 unk_60;
-    f32 unk_64;
-    f32 unk_68;
-    u8 pad_6C[0x4];
-    f64 unk_70;
-};
-typedef struct { f32 x, y, z; } RankingVector;
-typedef struct {
-    u32 flags;
-    u8 pad_4[8];
-    RankingVector position;
-    s16 angle_x, angle_y, angle_z;
-} RankingModel;
-typedef struct {
-    s32 active;
-    s32 cooldown;
-    RankingVector velocity;
-    RankingVector spin;
-    u8 pad_20[0x18];
-    RankingModel *model;
-} RankingSlot;
-struct fn_1_158984_lbl_801A66A0 { u32 unk_0; };
-typedef struct {
-    u8 pad_0[0xD4];
-    RankingVector vector;
-} RankingScratch;
-
-extern f32 lbl_8006D188(u32);
-extern s16 camera_get_mode(void);
-extern s32 fn_1_58C4(void);
-extern struct fn_1_158984_lbl_1_rodata_D958 lbl_1_rodata_D958;
-extern struct fn_1_158984_lbl_801A66A0 lbl_801A66A0;
-extern RankingScratch *lbl_801A66CC;
-extern u32 fn_1_5948(u32);
-extern u32 fn_1_627C(u32);
-extern void *fn_1_8627C(s32);
-extern void fn_1_681C(u32, u32 *);
-extern void fn_1_9A7A8(u32 *);
-
-#pragma section code_type ".fzgxpool"
-void fzgx_pool_primer_head(f32 *f, f64 *d) {
-    f[0] = 10.0f;
-    f[1] = 100.0f;
-    f[2] = 20.0f;
-    f[3] = 1000.0f;
-    f[4] = 2000.0f;
-    f[5] = 0.0f;
-    d[0] = 4503601774854144.0;
-}
-#pragma section code_type ".text"
-const u32 fzgx_pool_table_20[6] = { 0, 0, 0, 0, 0, 0 };
-const u32 fzgx_pool_table_38[1] = { 0x64646400 };
-#pragma section code_type ".fzgxpool"
-void fzgx_pool_primer_tail(f32 *f, f64 *d) {
-    f[0] = 65536.0f;
-    f[1] = 300.0f;
-    f[2] = 600.0f;
-    f[3] = 900.0f;
-    f[4] = 256.0f;
-    f[5] = 768.0f;
-    f[6] = 1280.0f;
-    d[0] = 0.01;
-    f[7] = 800.0f;
-    f[8] = 500.0f;
-    f[9] = 40000.0f;
-    d[1] = 4503599627370496.0;
-}
-#pragma section code_type ".text"
 
 void fn_1_158984(void) {
     Obj_1_data_2A7E0_At3C *data;
@@ -164,17 +140,15 @@ void fn_1_158984(void) {
     s32 j;
     RankingSlot *other;
     s32 collided;
-    struct fn_1_158984_Arg0 *camera;
+    RankingCar *camera;
     s32 mode;
     f32 width_x, center_x, x;
     f32 width_y, center_y, y, upper_x, z;
     f32 wrap_width_y, wrap_center_y, wrap_y, wrap_upper_y;
     f32 wrap_width_z, wrap_center_z, wrap_z, wrap_upper_z;
     s32 inside_x, inside_y, inside_z;
-    f32 dx, dy, dz;
     f64 damp;
     f32 spin_y, spin_z;
-    u32 color;
 
     data = lbl_1_data_2A7E0.unk_3C;
     fn_1_9AD54();
@@ -194,9 +168,9 @@ void fn_1_158984(void) {
     slot = (RankingSlot *)((u8 *)data + 0xFA0C);
     for (i = 0; i < (s32)data->unk_0; i++, slot++) {
         if ((s32)data->unk_4 == 2) {
-            slot->spin.x = lbl_8006D188((s32)(65536.0f * (lbl_801A66A0.unk_0 % 300) / 300.0f));
-            slot->spin.y = lbl_8006D188((s32)(65536.0f * (lbl_801A66A0.unk_0 % 600) / 600.0f));
-            slot->spin.z = lbl_8006D188((s32)(65536.0f * (lbl_801A66A0.unk_0 % 900) / 900.0f));
+            slot->spin.x = lbl_8006D188((s32)(65536.0f * (lbl_801A66A0 % 300) / 300.0f));
+            slot->spin.y = lbl_8006D188((s32)(65536.0f * (lbl_801A66A0 % 600) / 600.0f));
+            slot->spin.z = lbl_8006D188((s32)(65536.0f * (lbl_801A66A0 % 900) / 900.0f));
             spin_y = 768.0f;
             spin_z = 1280.0f;
             slot->model->angle_x += (s32)(256.0f * slot->spin.x);
@@ -287,158 +261,89 @@ no_wrap:
         }
         if ((s32)data->unk_8 >= (s32)data->unk_0) data->unk_8 = 0;
     }
-    color = fzgx_pool_table_38[0];
-    fn_1_9A7A8(&color);
+    {
+        RankingColor color = {100, 100, 100, 0};
+        fn_1_9A7A8(&color);
+    }
 }
-/* fzgx:end fn_1_158984 */
 
-/* fzgx:begin fn_1_15903C */
-// fn_1_15903C: empty in retail (single blr).
 void fn_1_15903C(void) {
 }
-/* fzgx:end fn_1_15903C */
 
-/* fzgx:begin fn_1_159040 */
 void fn_1_159040(void) {
     fn_1_9AD88();
 }
-/* fzgx:end fn_1_159040 */
 
-/* fzgx:begin fn_1_159060 */
-// fn_1_159060: empty in retail (single blr).
 void fn_1_159060(void) {
 }
-/* fzgx:end fn_1_159060 */
 
-/* fzgx:begin fn_1_159064 */
-// fn_1_159064: returns a constant.
 int fn_1_159064(void) {
     return 0;
 }
-/* fzgx:end fn_1_159064 */
 
-/* fzgx:begin fn_1_15906C */
-struct RankingEffectObject {
-    u8 pad_0[0xC];
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 pad_18[0x24];
-    u32 unk_3C;
-};
-struct RankingVector_906C { f32 a[3]; };
-struct RankingEffectRecord {
-    s32 flag;
-    s32 time;
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 pad_14[12];
-    struct RankingVector_906C copy;
-    s32 ix;
-    s32 iy;
-    s32 iz;
-    struct RankingEffectObject *obj;
-};
-/* Native initializer templates precede the random-magnitude literals in retail. */
-static inline void clear_record_copy(struct RankingEffectRecord *record) {
-    struct RankingVector_906C initial = {{0,0,0}};
+static inline void clear_record_copy(RankingSlot *record) {
+    RankingVector initial = {0.0f, 0.0f, 0.0f};
     record->copy = initial;
 }
-static inline void set_direction_x(struct RankingEffectRecord *record, f32 magnitude) {
-    struct RankingVector_906C vec = {{0,0,0}};
-    vec.a[0] = magnitude;
-    *(struct RankingVector_906C *)&record->x = vec;
-}
-static inline void set_direction_y(struct RankingEffectRecord *record, f32 magnitude) {
-    struct RankingVector_906C vec = {{0,0,0}};
-    vec.a[1] = magnitude;
-    *(struct RankingVector_906C *)&record->x = vec;
-}
-static inline void set_direction_z(struct RankingEffectRecord *record, f32 magnitude) {
-    struct RankingVector_906C vec = {{0,0,0}};
-    vec.a[2] = magnitude;
-    *(struct RankingVector_906C *)&record->x = vec;
-}
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fzgx_pool_prime18(void) {
-    volatile f32 s; volatile f64 d;  /* fzgx-allow: S2 pool primer sinks */
-    d = 10.0;
-    d = 0.8;
-    d = 0.2;
-    s = 32767.0f;
-    s = -1.0f;
-}
-#pragma section code_type ".text"
 
-
-
-struct RankingRandomState { u32 unk_0; };
-extern struct RankingRandomState lbl_801A63C0;
-
-static inline s32 random15(void) {
-    u32 next_seed;
-    next_seed = lbl_801A63C0.unk_0 * 0x676A4B6B + 0x33CB;
-    lbl_801A63C0.unk_0 = next_seed;
-    return (lbl_801A63C0.unk_0 >> 16) & 0x7FFF;
+static inline void set_direction_x(RankingSlot *record, f32 magnitude) {
+    RankingVector vec = {0.0f, 0.0f, 0.0f};
+    vec.x = magnitude;
+    record->velocity = vec;
 }
-s8 fn_1_15906C(u32 arg0, struct RankingEffectObject *arg1, f32 arg2) {
-    f32 *z_component;
-    s32 *grid_x;
+
+static inline void set_direction_y(RankingSlot *record, f32 magnitude) {
+    RankingVector vec = {0.0f, 0.0f, 0.0f};
+    vec.y = magnitude;
+    record->velocity = vec;
+}
+
+static inline void set_direction_z(RankingSlot *record, f32 magnitude) {
+    RankingVector vec = {0.0f, 0.0f, 0.0f};
+    vec.z = magnitude;
+    record->velocity = vec;
+}
+
+#pragma fp_contract off
+s8 fn_1_15906C(u32 arg0, RankingModel *arg1, f32 arg2) {
     Obj_1_data_2A7E0_At3C *effects;
-    struct RankingEffectRecord *record;
+    RankingSlot *record;
     f32 magnitude;
     s32 axis;
-    struct RankingEffectObject *obj;
+
     effects = lbl_1_data_2A7E0.unk_3C;
     switch (arg0) {
     case 0:
         if (arg1 == 0) break;
         arg1->unk_3C = 0;
-        record = (struct RankingEffectRecord *)((u8 *)effects + effects->unk_0 * 60 + 0xFA0C);
-        record->obj = arg1;
+        record = (RankingSlot *)((u8 *)effects + effects->unk_0 * 60 + 0xFA0C);
+        record->model = arg1;
         clear_record_copy(record);
         if ((s32)effects->unk_0 < 50) {
-            record->flag = 1;
-            record->time = 60;
-        } else record->flag = 0;
-        #pragma fp_contract off
+            record->active = 1;
+            record->cooldown = 60;
+        } else {
+            record->active = 0;
+        }
         magnitude = (10.0 * (0.8 + (random15() / 32767.0f) * 0.2));
         axis = random15() % 3;
         switch (axis) {
-        case 0: {
+        case 0:
             set_direction_x(record, magnitude);
             break;
-        }
-        case 1: {
+        case 1:
             set_direction_y(record, magnitude);
             break;
-        }
-        case 2: {
+        case 2:
             set_direction_z(record, magnitude);
             break;
         }
-        }
         if (random15() % 2) {
-            record->x *= -1.0f;
-            record->y *= -1.0f;
-            record->z *= -1.0f;
+            record->velocity.x *= -1.0f;
+            record->velocity.y *= -1.0f;
+            record->velocity.z *= -1.0f;
         }
-        obj = record->obj;
-        grid_x = &record->ix;
-        *grid_x = (s32)(10.0f + obj->x / 100.0f) < 0 ? 0 : (s32)(10.0f + obj->x / 100.0f) > 19 ? 19 : (s32)(10.0f + obj->x / 100.0f);
-        record->iy = (s32)(10.0f + obj->y / 100.0f) < 0 ? 0 : (s32)(10.0f + obj->y / 100.0f) > 19 ? 19 : (s32)(10.0f + obj->y / 100.0f);
-        record->iz = (s32)(20.0f + obj->z / 100.0f) < 0 ? 0 : (s32)(20.0f + obj->z / 100.0f) > 39 ? 39 : (s32)(20.0f + obj->z / 100.0f);
-        {
-            s32 ix = record->ix;
-            s32 iy = record->iy;
-            s32 iz = record->iz;
-            obj = record->obj;
-            obj->x = (100.0f * ix) - 1000.0f;
-            obj->y = (100.0f * iy) - 1000.0f;
-            z_component = &obj->z;
-            *z_component = (f32)(100.0f * (f32)iz) - 2000.0f;
-        }
+        snap_to_grid(record);
         /* The grid begins after the three-word effect-manager header. */
         {
             struct RankingGridRow { u32 cell[20][40]; };
@@ -454,4 +359,3 @@ s8 fn_1_15906C(u32 arg0, struct RankingEffectObject *arg1, f32 arg2) {
     return 1;
 }
 #pragma fp_contract reset
-/* fzgx:end fn_1_15906C */

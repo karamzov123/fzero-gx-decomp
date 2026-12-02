@@ -1403,3 +1403,12 @@ regional coverage as the units it replaces. Next: teach the pairing about `lbl_1
 
 - **Retired:** 1 `mwcc_pool` unit (`451 -> 450`; calling `mathutil_mtxA_rotate_z_s_c` directly instead of `mathutil_mtxA_rotate_z__fzgx_offset_C`, and dropping the unneeded `color$180 -> lbl_1_rodata_8070` remap since `lbl_1_rodata_8070` is local), ~4,100 lines of unused `accessory.c` prologue, the `lbl_1_bss_9C` macro cast, and all 8 `fzgx:begin` blocks. Zero devices added.
 - **Regions:** `GFZE01`-only, matching the unit it replaces. All three regions pass 16/16 (`dtk shasum -c`), `fzgx lint` reports `0 finding(s)`.
+
+### `ranking_c.c` builds whole and owns its `.rodata`; an auto-inlined helper explains its head pool (2026-12-02)
+
+`ranking_c.c` (`.text` 0x1586A8..0x159440, 9 functions: background floating-object grid update) is now one direct source file and unit (`rel/main_rel/ranking_c.c`), GC/1.3.2 with `main_rel`'s default flags (`-inline auto`). It defines `.rodata` 0xD958..0xDA20 natively (cut from `lbl_1_rodata_D958.c` at `lbl_1_rodata_DA20` with `data_split.py`).
+
+- **The head literals (`0xD958..0xD977`).** Retail `.rodata` opens with `10.0f`, `100.0f`, `20.0f`, `1000.0f`, `2000.0f` and the signed int-to-double constant `0x4330000080000000` before `fn_1_1586AC`'s zero vectors (`0xD978`, `0xD984`). All six belong to `snap_to_grid`, a `static` helper auto-inlined into `fn_1_15906C`: under `-inline auto` MWCC emits its out-of-line copy first (creating the head literals in exact retail order) and the linker strips the uncalled copy (`strip_allow.txt`, compiler artefact, not a device).
+- **Native aggregates and literals.** `fn_1_1586AC` copies two block-scoped zero vectors (`0xD978`, `0xD984`), `fn_1_158984` uses a local `RankingColor` `{100, 100, 100, 0}` (`0xD990`) and ordinary literals (`0xD994..0xD9CF`), and `fn_1_15906C` emits its four zero vectors and five literals (`0xD9D0..0xDA1F`) natively.
+- **Retired:** 1 `mwcc_pool` unit (`450 -> 449`), all `.fzgxpool` primers and `fzgx_pool_table_*` copies (1 primer file, 10 primer refs), `lbl_1_rodata_D958.c` (3 `state/dataimports/GFZE01.json` entries; `lbl_1_rodata_DA20.c` holds the remaining `0xDA20..0xDAE8`), and all 9 `fzgx:begin` blocks. Zero compiler-diff devices added.
+- **Regions:** `GFZE01`-only, matching the unit it replaces. All three regions pass 16/16 (`dtk shasum -c`), `fzgx lint` reports `0 finding(s)`.
