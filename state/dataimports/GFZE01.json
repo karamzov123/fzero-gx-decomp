@@ -163504,12 +163504,12 @@
     "align": 32,
     "declarations": [
       {
-        "declaration": "struct _epilog_lbl_16_bss_0 lbl_16_bss_0",
-        "path": "src/rel/profile/_epilog.c"
+        "declaration": "ProfileStartupStorage lbl_16_bss_0",
+        "path": "include/rel/profile/data/lbl_16_bss_0.h"
       }
     ],
-    "definition": "u8 lbl_16_bss_0[168]",
-    "method": "opaque-bss",
+    "definition": "ProfileStartupStorage lbl_16_bss_0",
+    "method": "declared-bss",
     "module": "profile",
     "references": [
       "_prolog",

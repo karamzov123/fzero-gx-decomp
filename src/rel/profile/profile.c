@@ -237,8 +237,7 @@ struct _epilog_lbl_801A6410 {
 };
 
 struct _epilog_lbl_16_bss_0 {
-    u32 unk_0;
-    u8 pad_4[0x148];
+    u8 pad_0[0x14C];
     u32 unk_14C;
     u32 unk_150;
 };
@@ -484,7 +483,6 @@ extern void fn_16_A34(void);
 extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_1_4BB0(void);
 extern void fn_8006CE1C(f32 alpha);
-extern s32 fn_1_45D0();
 extern void fn_1_3CF0(u32, u32);
 extern u32 fn_1_435C(u32 value);
 
@@ -513,7 +511,7 @@ extern s16 fn_16_E20(void);
 extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 extern int fn_1_4C10(void);
 extern s32 fn_1_F7BE4(s16 arg0);
-extern struct _epilog_lbl_16_bss_0 lbl_16_bss_0;
+#include "rel/profile/data/lbl_16_bss_0.h"
 extern void fn_1_412A0(u32 index);
 extern u32 fn_1_467F4(void);
 extern void fn_1_A0AA4(void);
@@ -522,7 +520,7 @@ extern void fn_1_3308(void);
 extern void fn_1_41A8(void);
 extern void fn_1_451E4(void);
 extern void fn_1_469BC(void);
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
+#include "rel/main_rel/heap.h"
 extern void fn_1_48140(int index);
 extern void fn_1_8D168(Sig_fn_1_8D168_Fn1_8D168State *);
 extern void fn_1_D3214(void);
@@ -2919,12 +2917,11 @@ typedef struct Sig_fn_1_8D168_Fn1_8D168State {
 } Sig_fn_1_8D168_Fn1_8D168State;
 
 struct _epilog_lbl_16_bss_0 {
-    u32 unk_0;
-    u8 pad_4[0x148];
+    u8 pad_0[0x14C];
     u32 unk_14C;
     u32 unk_150;
 };
-extern struct _epilog_lbl_16_bss_0 lbl_16_bss_0;
+#include "rel/profile/data/lbl_16_bss_0.h"
 extern int lbl_801A6410;
 extern u32 fn_1_412A0(u32);
 extern u32 fn_1_435C(u32);
@@ -2935,7 +2932,7 @@ extern void fn_1_3308(void);
 extern void fn_1_41A8(void);
 extern void fn_1_451E4(void);
 extern void fn_1_469BC(void);
-extern void fn_1_46B4(u32, u32, const char *, int);
+#include "rel/main_rel/heap.h"
 extern void fn_1_48140(int);
 extern void fn_1_8D168(Sig_fn_1_8D168_Fn1_8D168State *);
 extern void fn_1_D3214(void);
@@ -3003,7 +3000,8 @@ void _epilog(void) {
     fn_1_41A8();
     fn_1_435C(p_lbl_16_bss_0->unk_150);
     fn_1_41A8();
-    fn_1_46B4(lbl_801A6410, p_lbl_16_bss_0->unk_0, (const char *)&lbl_16_data_82BF8, 0xda);
+    fn_1_46B4(lbl_801A6410, ((ProfileStartupStorage *)p_lbl_16_bss_0)->lightBuffer,
+              (const char *)&lbl_16_data_82BF8, 0xda);
     fn_1_469BC();
     while (fn_1_467F4() != 0) {
         fn_1_451E4();

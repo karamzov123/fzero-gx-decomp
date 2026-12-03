@@ -1549,7 +1549,7 @@ extern u8 lbl_1_bss_DA4;
 extern char lbl_1_data_2C9C[20];
 extern char lbl_1_data_2CB0[31];
 extern void OSPanic(const char *message, int line, const char *file, ...);
-extern void fn_80009AA8(u32 value, u32 count, const char *file, int line);
+extern void fn_80009AA8(int heap, void *allocation, const char *file, int line);
 extern u32 fn_1_156754(u32);
 extern u32 fn_1_A5864(void);
 extern u32 fn_1_F7578(void);
@@ -2686,7 +2686,7 @@ extern u8 lbl_1_bss_DA4;
 extern char lbl_1_data_2C9C[20];
 extern char lbl_1_data_2CB0[31];
 extern void OSPanic(const char *message, int line, const char *file, ...);
-extern void fn_80009AA8(u32 value, u32 count, const char *file, int line);
+extern void fn_80009AA8(int heap, void *allocation, const char *file, int line);
 extern u32 fn_1_156754(u32);
 extern u32 fn_1_A5864(void);
 extern u32 fn_1_F7578(void);
@@ -2770,7 +2770,7 @@ extern u8 lbl_1_bss_DA4;
 extern char lbl_1_data_2C9C[20];
 extern char lbl_1_data_2CB0[31];
 extern void OSPanic(const char *message, int line, const char *file, ...);
-extern void fn_80009AA8(u32 value, u32 count, const char *file, int line);
+extern void fn_80009AA8(int heap, void *allocation, const char *file, int line);
 extern u32 fn_1_156754(u32);
 extern u32 fn_1_A5864(void);
 extern u32 fn_1_F7578(void);
@@ -2826,15 +2826,17 @@ u32 fn_1_4630(u32 arg0, u32 arg1) {
 /* fzgx:end fn_1_4630 */
 
 /* fzgx:begin fn_1_46B4 noprologue */
+#include "rel/main_rel/heap.h"
+
 extern char lbl_1_data_2C9C[20];
 extern void OSPanic(const char *message, int line, const char *file, ...);
-extern void fn_80009AA8(u32 value, u32 count, const char *file, int line);
+extern void fn_80009AA8(int heap, void *allocation, const char *file, int line);
 
-void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3) {
-    if (arg1 == 0) {
-        OSPanic(arg2, arg3, lbl_1_data_2C9C);
+void fn_1_46B4(int heap, void *allocation, const char *file, int line) {
+    if (allocation == NULL) {
+        OSPanic(file, line, lbl_1_data_2C9C);
     }
-    fn_80009AA8(arg0, arg1, arg2, arg3);
+    fn_80009AA8(heap, allocation, file, line);
 }
 /* fzgx:end fn_1_46B4 */
 
@@ -2842,29 +2844,29 @@ void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3) {
 typedef struct {
     u32 unk_00;
     u32 unk_04;
-    u32 unk_08;
+    void *allocation;
 } Fn1_4730Entry;
 
 extern Fn1_4730Entry lbl_1_bss_DCC[32];
 
-void fn_1_4730(u32 value, u32 count, u32 size, const char *file, int line) {
+void fn_1_4730(int heap, void *allocation, u32 size, const char *file, int line) {
     s32 remaining;
     Fn1_4730Entry *entry;
 
-    if (count == 0) {
+    if (allocation == NULL) {
         OSPanic(file, line, lbl_1_data_2C9C);
     }
     if (size == 0) {
-        if (count == 0) {
+        if (allocation == NULL) {
             OSPanic(file, line, lbl_1_data_2C9C);
         }
-        fn_80009AA8(value, count, file, line);
+        fn_80009AA8(heap, allocation, file, line);
     }
 
     entry = lbl_1_bss_DCC;
     remaining = 0x20;
     while (remaining > 0) {
-        if (entry->unk_08 == 0) {
+        if (entry->allocation == NULL) {
             break;
         }
         remaining--;
@@ -2873,9 +2875,9 @@ void fn_1_4730(u32 value, u32 count, u32 size, const char *file, int line) {
     if (remaining == 0) {
         OSPanic(file, line, lbl_1_data_2CB0);
     }
-    entry->unk_00 = value;
+    entry->unk_00 = heap;
     entry->unk_04 = size;
-    entry->unk_08 = count;
+    entry->allocation = allocation;
 }
 /* fzgx:end fn_1_4730 */
 
