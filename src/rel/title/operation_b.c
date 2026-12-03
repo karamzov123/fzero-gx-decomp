@@ -245,3 +245,18 @@ void fn_8_D034(void) {
 
 #pragma opt_propagation reset
 /* fzgx:end fn_8_D034 */
+
+/* fzgx:begin fn_8_D5F4 */
+extern u32 fn_1_48140(u32);
+extern u32 fn_1_15555C(u32);
+extern u32 fn_1_14BD74(u32);
+
+void fn_8_D5F4(void) {
+    u32 t2, t3;
+    fn_1_48140(149);
+    fn_1_48140(152);
+    t2 = fn_1_48140(151);
+    t3 = fn_1_15555C(t2);
+    fn_1_14BD74(t3);
+}
+/* fzgx:end fn_8_D5F4 */

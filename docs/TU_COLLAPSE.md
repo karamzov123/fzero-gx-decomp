@@ -2106,3 +2106,43 @@ PAL keeps the menu language in the saved spline state; the other releases don't.
 All 7 functions and all 62 relocation targets equal PAL retail, and `.rodata` is byte-exact. PAL's `.text` is 0x30 bytes longer and is placed with `split_next_for` (`fn_1_F7A20`). PAL's `symbols.txt` gains the `spline_c.c` data names.
 
 Both `spline_c.c` and `spline_d.c` are now single units linked from source in USA, Japan and PAL.
+
+### title `name_entry.c` is the shared name-entry TU; `operation_c.c` was a map artifact
+
+`title`'s `fn_8_D630`..`fn_8_100B4` (9 functions, `.text 0xD630..0x100C4`) are the same source file as `sel/name_entry.c` (`fn_10_2325C`..) and `option/name_entry.c` (`fn_4_ADF4`..):
+- The first seven functions have identical sizes in all three modules (`0x734 0x6DC 0xB64 0xA40 0x278 0x340 0xE8`).
+- `fn_8_F9E4`/`fn_8_FC5C` pass `"name_entry.c"` to the allocator and free calls.
+- The TU's sections line up object for object: `.rodata 0x408..0xC2C` (sel `0x1548..0x1D70`), `.data 0xA1E8..0xA350` (sel `0x68E0..0x6A48`) and `.bss 0x550..0x556` (sel `0x55CD8..0x55CE0`).
+- Only the tail differs: title ends with `fn_8_10084` (copies the entered name out) and `fn_8_100B4` (sets the done flag), where sel has `fn_10_25CB0`.
+
+The map had cut `fn_8_D5F4`..`fn_8_FC5C` into a separate `operation_c.c` (5 block units, 4 `pool` maps, `.fzgxpool` primers and private font-type copies) and left `name_entry.c` with only its last 3 functions and no data. Both were wrong.
+
+`rel/title/name_entry.c` is now one direct `GC/1.3.2` (`-fp_contract off`) unit:
+- It is sel's device-free source with title's names and the two title tail functions.
+- It owns `.rodata 0x408..0xC2C` (the four character pages and the literal pool), `.data 0xA1E8..0xA350` (the 8-entry page table and strings) and `.bss 0x550..0x556`.
+- Its three inlined helpers are listed in new `config/GFZE01/title/strip_allow.txt`.
+- It is linked in USA and Japan.
+- Japan's earlier source is two `VERSION` branches:
+  - `fn_8_E440` does not clear `unk_F` before resetting the menu cursors; it is 8 bytes shorter, placed with `split_resize_for`.
+  - The allocator and free line numbers are `VERSION_SELECT(0x4EF, 0x553, 0x4ED)` and `VERSION_SELECT(0x562, 0x5CA, 0x560)`.
+
+`fn_8_D5F4` (3 sound calls, no data) has no counterpart in the shared TU, so it joins `operation_b.c` as a second block of that unit. This placement is inferred from the text range only: option's `fn_4_ADB0`/`fn_4_ADF0` and sel's `fn_10_2323C`/`fn_10_2324C` likewise sit at the end of the preceding TU. `tus.json` now records `operation_b.c` as `.text 0xD034..0xD630`, `.data 0xA0C0..0xA1E8` (the `fn_8_D034` base and the `.rodata 0x368` message table targets) and `name_entry.c` as `.text 0xD630..0x100C4`, `.data 0xA1E8..0xA350`.
+
+Closures:
+- Retires `src/rel/title/operation_c.c` (5 block units, 4 `mwcc_pool` maps, its `.fzgxpool` primers and scaffolding), the old 3-function `name_entry.c` unit, and 3 data-import units (`lbl_8_rodata_408.c`, `lbl_8_bss_550.c`, and the `lbl_8_data_A1E8.c` tail split from `lbl_8_data_8050.c`; 89 records).
+- `scope_metrics`:
+  - code units 1011 -> 1006, data units 532 -> 530;
+  - `pool` maps 403 -> 399, primer lines 2393 -> 2358, primer files 58 -> 57;
+  - scaffolding names 4464 -> 4450, pragma setters 574 -> 571, `noprologue` 659 -> 658;
+  - devices unchanged (561).
+
+Verification:
+- USA: all 9 functions, `.rodata`/`.data` bytes and all 483 relocation targets equal retail (`report.json` 9/9, 100% data).
+- Japan: all 9 functions and all 483 relocation targets equal retail at `.text 0xD534`, `.rodata 0x3C8`, `.data 0x8978`.
+- `GFZE01`, `GFZJ01` and `GFZP01` build 16/16, explicit `dtk shasum -q -c` passes in all three, and `fzgx lint` reports 0 findings.
+
+Open:
+- PAL keeps the retail object. Its `name_entry.c` is `0xCD4` bytes longer, and its symbol table has no names for most of the TU.
+- `operation_b.c` still carries its `.fzgxpool` primers and does not own `.data 0xA0C0..0xA1E8`.
+- `fn_8_D5F4`'s TU placement is inferred.
+- sel's unmarked `opt_*` pragmas come with the shared source.

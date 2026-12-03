@@ -124053,7 +124053,7 @@
   {
    "symbol": "fn_8_D5F4",
    "module": "title",
-   "unit": "rel/title/operation_c/fn_8_D5F4.c",
+   "unit": "rel/title/operation_b/fn_8_D034.c",
    "addr": 54772,
    "size": 60,
    "status": "matched",
@@ -124070,7 +124070,7 @@
   {
    "symbol": "fn_8_D630",
    "module": "title",
-   "unit": "rel/title/operation_c/fn_8_D5F4.c",
+   "unit": "rel/title/name_entry.c",
    "addr": 54832,
    "size": 1844,
    "status": "matched",
@@ -124087,7 +124087,7 @@
   {
    "symbol": "fn_8_DD64",
    "module": "title",
-   "unit": "rel/title/operation_c/fn_8_DD64.c",
+   "unit": "rel/title/name_entry.c",
    "addr": 56676,
    "size": 1756,
    "status": "matched",
@@ -124104,7 +124104,7 @@
   {
    "symbol": "fn_8_E440",
    "module": "title",
-   "unit": "rel/title/operation_c/fn_8_DD64.c",
+   "unit": "rel/title/name_entry.c",
    "addr": 58432,
    "size": 2916,
    "status": "matched",
@@ -124121,7 +124121,7 @@
   {
    "symbol": "fn_8_EFA4",
    "module": "title",
-   "unit": "rel/title/operation_c/fn_8_EFA4.c",
+   "unit": "rel/title/name_entry.c",
    "addr": 61348,
    "size": 2624,
    "status": "matched",
@@ -124138,7 +124138,7 @@
   {
    "symbol": "fn_8_F9E4",
    "module": "title",
-   "unit": "rel/title/operation_c/fn_8_F9E4.c",
+   "unit": "rel/title/name_entry.c",
    "addr": 63972,
    "size": 632,
    "status": "matched",
@@ -124155,7 +124155,7 @@
   {
    "symbol": "fn_8_FC5C",
    "module": "title",
-   "unit": "rel/title/operation_c/fn_8_FC5C.c",
+   "unit": "rel/title/name_entry.c",
    "addr": 64604,
    "size": 832,
    "status": "matched",

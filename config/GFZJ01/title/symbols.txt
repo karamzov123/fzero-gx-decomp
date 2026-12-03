@@ -145,6 +145,7 @@ fn_8_D034 = .text:0x0000CF38; // type:function size:0x5C0
 fn_8_D5F4 = .text:0x0000D4F8; // type:function size:0x3C
 fn_8_D630 = .text:0x0000D534; // type:function size:0x734
 fn_8_DD64 = .text:0x0000DC68; // type:function size:0x6DC
+fn_8_E440 = .text:0x0000E344; // type:function size:0xB5C
 fn_8_EFA4 = .text:0x0000EEA0; // type:function size:0xA40
 fn_8_F9E4 = .text:0x0000F8E0; // type:function size:0x278
 fn_8_FC5C = .text:0x0000FB58; // type:function size:0x340

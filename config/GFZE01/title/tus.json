@@ -166,46 +166,20 @@
    "file": "operation_b.c",
    "text": [
     53300,
-    54772
+    54832
    ],
    "data_sec": 5,
    "data": [
-    41608,
-    41608
+    41152,
+    41448
    ],
    "anchor_refs": [],
    "functions": [
-    "fn_8_D034"
+    "fn_8_D034",
+    "fn_8_D5F4"
    ],
    "confidence": {
-    "text+data": 1,
-    "text-range": 0,
-    "data-vote": 0
-   }
-  },
-  {
-   "file": "operation_c.c",
-   "text": [
-    54772,
-    65436
-   ],
-   "data_sec": 5,
-   "data": [
-    41608,
-    41608
-   ],
-   "anchor_refs": [],
-   "functions": [
-    "fn_8_D5F4",
-    "fn_8_D630",
-    "fn_8_DD64",
-    "fn_8_E440",
-    "fn_8_EFA4",
-    "fn_8_F9E4",
-    "fn_8_FC5C"
-   ],
-   "confidence": {
-    "text+data": 7,
+    "text+data": 2,
     "text-range": 0,
     "data-vote": 0
    }
@@ -213,26 +187,32 @@
   {
    "file": "name_entry.c",
    "text": [
-    65436,
+    54832,
     65732
    ],
    "data_sec": 5,
    "data": [
-    41608,
+    41448,
     41808
    ],
    "anchor_refs": [
     65436
    ],
    "functions": [
+    "fn_8_D630",
+    "fn_8_DD64",
+    "fn_8_E440",
+    "fn_8_EFA4",
+    "fn_8_F9E4",
+    "fn_8_FC5C",
     "fn_8_FF9C",
     "fn_8_10084",
     "fn_8_100B4"
    ],
    "confidence": {
-    "text+data": 1,
-    "text-range": 2,
-    "data-vote": 1
+    "text+data": 9,
+    "text-range": 0,
+    "data-vote": 0
    }
   }
  ]

@@ -32912,17 +32912,32 @@
   },
   {
     "module": "title",
-    "source": "rel/title/data/lbl_8_bss_550.c",
+    "source": "rel/title/name_entry.c",
     "symbols": [
-      "lbl_8_bss_550",
-      "lbl_8_bss_554",
-      "lbl_8_bss_555"
+      "fn_8_D630",
+      "fn_8_DD64",
+      "fn_8_E440",
+      "fn_8_EFA4",
+      "fn_8_F9E4",
+      "fn_8_FC5C",
+      "fn_8_FF9C",
+      "fn_8_10084",
+      "fn_8_100B4"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
+    "matching_for": ["GFZE01", "GFZJ01"],
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "split_resize_for": {
+      "GFZJ01": {
+        ".text": [
+          "fn_8_E440"
+        ]
+      }
+    }
   },
   {
     "module": "title",
@@ -32999,11 +33014,7 @@
       "lbl_8_data_A178",
       "lbl_8_data_A17C",
       "lbl_8_data_A180",
-      "lbl_8_data_A184",
-      "lbl_8_data_A1E8",
-      "lbl_8_data_A288",
-      "lbl_8_data_A2C8",
-      "lbl_8_data_A2E0"
+      "lbl_8_data_A184"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -33197,113 +33208,6 @@
     "data": true,
     "mw_version": null,
     "extra_cflags": []
-  },
-  {
-    "module": "title",
-    "source": "rel/title/data/lbl_8_rodata_408.c",
-    "symbols": [
-      "lbl_8_rodata_408",
-      "lbl_8_rodata_410",
-      "lbl_8_rodata_494",
-      "lbl_8_rodata_518",
-      "lbl_8_rodata_520",
-      "lbl_8_rodata_570",
-      "lbl_8_rodata_57C",
-      "lbl_8_rodata_628",
-      "lbl_8_rodata_6D4",
-      "lbl_8_rodata_780",
-      "lbl_8_rodata_78C",
-      "lbl_8_rodata_840",
-      "lbl_8_rodata_8F4",
-      "lbl_8_rodata_9A8",
-      "lbl_8_rodata_9B8",
-      "lbl_8_rodata_9F4",
-      "lbl_8_rodata_A04",
-      "lbl_8_rodata_A40",
-      "lbl_8_rodata_A48",
-      "lbl_8_rodata_A8C",
-      "lbl_8_rodata_A94",
-      "lbl_8_rodata_AF8",
-      "lbl_8_rodata_B00",
-      "lbl_8_rodata_B08",
-      "lbl_8_rodata_B0C",
-      "lbl_8_rodata_B10",
-      "lbl_8_rodata_B14",
-      "lbl_8_rodata_B18",
-      "lbl_8_rodata_B1C",
-      "lbl_8_rodata_B20",
-      "lbl_8_rodata_B24",
-      "lbl_8_rodata_B28",
-      "lbl_8_rodata_B2C",
-      "lbl_8_rodata_B30",
-      "lbl_8_rodata_B38",
-      "lbl_8_rodata_B40",
-      "lbl_8_rodata_B48",
-      "lbl_8_rodata_B50",
-      "lbl_8_rodata_B58",
-      "lbl_8_rodata_B5C",
-      "lbl_8_rodata_B60",
-      "lbl_8_rodata_B68",
-      "lbl_8_rodata_B70",
-      "lbl_8_rodata_B74",
-      "lbl_8_rodata_B78",
-      "lbl_8_rodata_B7C",
-      "lbl_8_rodata_B80",
-      "lbl_8_rodata_B88",
-      "lbl_8_rodata_B90",
-      "lbl_8_rodata_B98",
-      "lbl_8_rodata_B9C",
-      "lbl_8_rodata_BA0",
-      "lbl_8_rodata_BA4",
-      "lbl_8_rodata_BA8",
-      "lbl_8_rodata_BAC",
-      "lbl_8_rodata_BB0",
-      "lbl_8_rodata_BB4",
-      "lbl_8_rodata_BB8",
-      "lbl_8_rodata_BBC",
-      "lbl_8_rodata_BC0",
-      "lbl_8_rodata_BC4",
-      "lbl_8_rodata_BC8",
-      "lbl_8_rodata_BCC",
-      "lbl_8_rodata_BD0",
-      "lbl_8_rodata_BD4",
-      "lbl_8_rodata_BD8",
-      "lbl_8_rodata_BDC",
-      "lbl_8_rodata_BE0",
-      "lbl_8_rodata_BE4",
-      "lbl_8_rodata_BE8",
-      "lbl_8_rodata_BF0",
-      "lbl_8_rodata_BF8",
-      "lbl_8_rodata_C00",
-      "lbl_8_rodata_C04",
-      "lbl_8_rodata_C08",
-      "lbl_8_rodata_C0C",
-      "lbl_8_rodata_C10",
-      "lbl_8_rodata_C18",
-      "lbl_8_rodata_C1C",
-      "lbl_8_rodata_C20",
-      "lbl_8_rodata_C24",
-      "lbl_8_rodata_C28"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "title",
-    "source": "rel/title/name_entry.c",
-    "symbols": [
-      "fn_8_FF9C",
-      "fn_8_10084",
-      "fn_8_100B4"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "mw_version": null,
-    "extra_cflags": [],
-    "collapsed": true
   },
   {
     "module": "title",
@@ -34347,7 +34251,8 @@
     "module": "title",
     "source": "rel/title/operation_b/fn_8_D034.c",
     "symbols": [
-      "fn_8_D034"
+      "fn_8_D034",
+      "fn_8_D5F4"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -34357,146 +34262,6 @@
       "off"
     ],
     "tu": "rel/title/operation_b.c"
-  },
-  {
-    "module": "title",
-    "source": "rel/title/operation_c/fn_8_D5F4.c",
-    "symbols": [
-      "fn_8_D5F4",
-      "fn_8_D630"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "mw_version": "GC/1.3.2",
-    "tu": "rel/title/operation_c.c",
-    "collapsed": true,
-    "pool": {
-      "...rodata.0": "lbl_8_rodata_408",
-      "@13": "lbl_8_rodata_408+0x5A0",
-      "@22": "lbl_8_rodata_408+0x6A8",
-      "@23": "lbl_8_rodata_408+0x6B0",
-      "@24": "lbl_8_rodata_408+0x6B8",
-      "@25": "lbl_8_rodata_408+0x6C0",
-      "@26": "lbl_8_rodata_408+0x6C4",
-      "@27": "lbl_8_rodata_408+0x6C8",
-      "@28": "lbl_8_rodata_408+0x6D0",
-      "@29": "lbl_8_rodata_408+0x6D4",
-      "@30": "lbl_8_rodata_408+0x6D8",
-      "@31": "lbl_8_rodata_408+0x6E0",
-      "@32": "lbl_8_rodata_408+0x6E8",
-      "@33": "lbl_8_rodata_408+0x6EC",
-      "@34": "lbl_8_rodata_408+0x6F0",
-      "@35": "lbl_8_rodata_408+0x6F8"
-    },
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
-  },
-  {
-    "module": "title",
-    "source": "rel/title/operation_c/fn_8_DD64.c",
-    "symbols": [
-      "fn_8_DD64",
-      "fn_8_E440"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "mw_version": "GC/1.3.2",
-    "tu": "rel/title/operation_c.c",
-    "pool": {
-      "...rodata.0": "lbl_8_rodata_408",
-      "@6": "lbl_8_rodata_AF8",
-      "@12": "lbl_8_rodata_B00",
-      "@21": "lbl_8_rodata_408+0x700",
-      "@22": "lbl_8_rodata_408+0x704",
-      "@23": "lbl_8_rodata_408+0x708",
-      "@49": "lbl_8_rodata_408+0x70C",
-      "@51": "lbl_8_rodata_408+0x710",
-      "@53": "lbl_8_rodata_408+0x714",
-      "@55": "lbl_8_rodata_408+0x718",
-      "@87": "lbl_8_rodata_408+0x71C",
-      "@88": "lbl_8_rodata_408+0x720",
-      "@122": "lbl_8_rodata_408+0x724",
-      "@123": "lbl_8_rodata_408+0x728",
-      "@124": "lbl_8_rodata_408+0x730",
-      "@125": "lbl_8_rodata_408+0x738",
-      "@126": "lbl_8_rodata_408+0x740",
-      "@127": "lbl_8_rodata_408+0x748",
-      "@128": "lbl_8_rodata_408+0x750",
-      "@129": "lbl_8_rodata_408+0x754"
-    },
-    "collapsed": true,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
-  },
-  {
-    "module": "title",
-    "source": "rel/title/operation_c/fn_8_EFA4.c",
-    "symbols": [
-      "fn_8_EFA4"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "mw_version": null,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/title/operation_c.c",
-    "pool": {
-      "...rodata.0": "lbl_8_rodata_408",
-      "@37": "lbl_8_rodata_AF8",
-      "@38": "lbl_8_rodata_B00"
-    }
-  },
-  {
-    "module": "title",
-    "source": "rel/title/operation_c/fn_8_F9E4.c",
-    "symbols": [
-      "fn_8_F9E4"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/title/operation_c.c",
-    "pool": {
-      "...rodata.0": "lbl_8_rodata_408",
-      "...data.0": "lbl_8_data_A1E8",
-      "fzgx_obj_lbl_8_data_A1E8": "lbl_8_data_A1E8",
-      "lbl_8_data_A1E8__fzgx_offset_50": "lbl_8_data_A1E8+0x50",
-      "fzgx_obj_lbl_8_data_A288": "lbl_8_data_A288",
-      "fzgx_obj_lbl_8_data_A2C8": "lbl_8_data_A2C8",
-      "fzgx_obj_lbl_8_data_A2E0": "lbl_8_data_A2E0",
-      "lbl_8_data_A2E0__fzgx_offset_38": "lbl_8_data_A2E0+0x38",
-      "lbl_8_data_A2E0__fzgx_offset_48": "lbl_8_data_A2E0+0x48",
-      "lbl_8_data_A2E0__fzgx_offset_60": "lbl_8_data_A2E0+0x60",
-      "...bss.0": "lbl_8_bss_550",
-      "fzgx_obj_lbl_8_bss_550": "lbl_8_bss_550",
-      "fzgx_obj_lbl_8_bss_554": "lbl_8_bss_554",
-      "fzgx_obj_lbl_8_bss_555": "lbl_8_bss_555"
-    }
-  },
-  {
-    "module": "title",
-    "source": "rel/title/operation_c/fn_8_FC5C.c",
-    "symbols": [
-      "fn_8_FC5C"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
-    "mw_version": null,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/title/operation_c.c"
   },
   {
     "module": "title",
