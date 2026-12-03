@@ -2096,3 +2096,13 @@ Japan's `spline_d.c` is an earlier version of the same source. Its `fn_1_F9F2C` 
 Placement: Japan's `.text` loses 0xEC bytes across several functions, so `split_next_for` now skips the uniform-move rule. A listed section runs from its first symbol both tables place to the regional address of the object that follows it, and the shared symbols must keep their order. Japan uses it for `.text` (`fn_1_FA6C0`) and `.data` (`lbl_1_data_3EED0`). Japan's `symbols.txt` gains `fn_1_F9F2C`, `fn_1_FA1D8`, `lbl_1_data_3E9B0` and `lbl_1_data_3EED0`.
 
 `spline_d.c` is now one unit for every region. `spline_d_regional.c` and its 6 Japan fragments (84 functions) are gone.
+
+#### PAL builds `spline_c.c` whole
+
+PAL keeps the menu language in the saved spline state; the other releases don't. Two additions, both `VERSION_PAL` branches:
+- `fn_1_F7954` stores `lbl_801A66B4` (the current language) in state byte `0x86` before saving.
+- `fn_1_F79C8`, after loading, calls a PAL-only function when that byte differs from the current language. The function, at PAL `.text 0xA08`, stores its argument in `lbl_801A66B4` and calls two helpers. It is named `rgn_fn_1_A08` in PAL's `symbols.txt`, like PAL's existing `rgn_fn_1_924`.
+
+All 7 functions and all 62 relocation targets equal PAL retail, and `.rodata` is byte-exact. PAL's `.text` is 0x30 bytes longer and is placed with `split_next_for` (`fn_1_F7A20`). PAL's `symbols.txt` gains the `spline_c.c` data names.
+
+Both `spline_c.c` and `spline_d.c` are now single units linked from source in USA, Japan and PAL.

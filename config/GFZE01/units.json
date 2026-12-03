@@ -29822,9 +29822,13 @@
       "fn_1_F79C8"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "fn_1_F7A20"
+      }
+    }
   },
   {
     "module": "main_rel",
