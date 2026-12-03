@@ -3,80 +3,22 @@
 
 #include "types.h"
 
+typedef void (*ProfileModeCallback)(void);
+
 typedef struct {
-    u32 at_0;
-    u32 at_4;
-    u32 at_8;
-    u32 at_C;
-    u32 at_10;
-    u32 at_14;
-    u32 at_18;
-    u32 at_1C;
-    void (*at_20)(void);
-    void (*at_24)(void);
-    void (*at_28)(void);
-    u32 at_2C;
-    u32 at_30;
-    u32 at_34;
-    u32 at_38;
-    u32 at_3C;
-    u32 at_40;
-    u32 at_44;
-    u32 at_48;
-    void (*at_4C)(void);
-    void (*at_50)(void);
-    void (*at_54)(void);
-    u32 at_58;
-    u32 at_5C;
-    u32 at_60;
-    u32 at_64;
-    u32 at_68;
-    u32 at_6C;
-    u32 at_70;
-    u32 at_74;
-    void (*at_78)(void);
-    void (*at_7C)(void);
-    void (*at_80)(void);
-    u32 at_84;
-    u32 at_88;
-    u32 at_8C;
-    u32 at_90;
-    u32 at_94;
-    u32 at_98;
-    u32 at_9C;
-    u32 at_A0;
-    void (*at_A4)(void);
-    void (*at_A8)(void);
-    void (*at_AC)(void);
-    u32 at_B0;
-    u32 at_B4;
-    u32 at_B8;
-    u32 at_BC;
-    u32 at_C0;
-    u32 at_C4;
-    u32 at_C8;
-    u32 at_CC;
-    void (*at_D0)(void);
-    void (*at_D4)(void);
-    void (*at_D8)(void);
-    u32 at_DC;
-    u32 at_E0;
-    u32 at_E4;
-    u32 at_E8;
-    u32 at_EC;
-    u32 at_F0;
-    u32 at_F4;
-    u32 at_F8;
-    void (*at_FC)(void);
-    void (*at_100)(void);
-    void (*at_104)(void);
-    u32 at_108;
-    u32 at_10C;
-    u32 at_110;
-    u32 at_114;
-    u32 at_118;
-    u32 at_11C;
-} Data_lbl_16_data_82C1C;
-extern Data_lbl_16_data_82C1C lbl_16_data_82C1C;
+    char name[32];
+    ProfileModeCallback enter;
+    ProfileModeCallback update;
+    ProfileModeCallback leave;
+} ProfileMode;
+
+typedef struct {
+    ProfileMode modes[6];
+    char vehiclePath[12];
+    char parentPath[4];
+    char machineTaskName[8];
+} ProfileModeTable;
+
+extern ProfileModeTable lbl_16_data_82C1C;
 
 #endif

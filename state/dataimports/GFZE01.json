@@ -164254,17 +164254,17 @@
     "align": 4,
     "declarations": [
       {
-        "declaration": "struct fn_16_910_lbl_16_data_82C1C lbl_16_data_82C1C",
-        "path": "src/rel/profile/fn_16_910.c"
+        "declaration": "ProfileModeTable lbl_16_data_82C1C",
+        "path": "include/rel/profile/data/lbl_16_data_82C1C.h"
       }
     ],
-    "definition": "Data_lbl_16_data_82C1C lbl_16_data_82C1C",
+    "definition": "ProfileModeTable lbl_16_data_82C1C",
     "header": {
       "path": "rel/profile/data/lbl_16_data_82C1C.h",
-      "text": "#ifndef DATA_LBL_16_DATA_82C1C_H\n#define DATA_LBL_16_DATA_82C1C_H\n\n#include \"types.h\"\n\ntypedef struct {\n    u32 at_0;\n    u32 at_4;\n    u32 at_8;\n    u32 at_C;\n    u32 at_10;\n    u32 at_14;\n    u32 at_18;\n    u32 at_1C;\n    void (*at_20)(void);\n    void (*at_24)(void);\n    void (*at_28)(void);\n    u32 at_2C;\n    u32 at_30;\n    u32 at_34;\n    u32 at_38;\n    u32 at_3C;\n    u32 at_40;\n    u32 at_44;\n    u32 at_48;\n    void (*at_4C)(void);\n    void (*at_50)(void);\n    void (*at_54)(void);\n    u32 at_58;\n    u32 at_5C;\n    u32 at_60;\n    u32 at_64;\n    u32 at_68;\n    u32 at_6C;\n    u32 at_70;\n    u32 at_74;\n    void (*at_78)(void);\n    void (*at_7C)(void);\n    void (*at_80)(void);\n    u32 at_84;\n    u32 at_88;\n    u32 at_8C;\n    u32 at_90;\n    u32 at_94;\n    u32 at_98;\n    u32 at_9C;\n    u32 at_A0;\n    void (*at_A4)(void);\n    void (*at_A8)(void);\n    void (*at_AC)(void);\n    u32 at_B0;\n    u32 at_B4;\n    u32 at_B8;\n    u32 at_BC;\n    u32 at_C0;\n    u32 at_C4;\n    u32 at_C8;\n    u32 at_CC;\n    void (*at_D0)(void);\n    void (*at_D4)(void);\n    void (*at_D8)(void);\n    u32 at_DC;\n    u32 at_E0;\n    u32 at_E4;\n    u32 at_E8;\n    u32 at_EC;\n    u32 at_F0;\n    u32 at_F4;\n    u32 at_F8;\n    void (*at_FC)(void);\n    void (*at_100)(void);\n    void (*at_104)(void);\n    u32 at_108;\n    u32 at_10C;\n    u32 at_110;\n    u32 at_114;\n    u32 at_118;\n    u32 at_11C;\n} Data_lbl_16_data_82C1C;\nextern Data_lbl_16_data_82C1C lbl_16_data_82C1C;\n\n#endif\n"
+      "text": "#ifndef DATA_LBL_16_DATA_82C1C_H\n#define DATA_LBL_16_DATA_82C1C_H\n\n#include \"types.h\"\n\ntypedef void (*ProfileModeCallback)(void);\n\ntypedef struct {\n    char name[32];\n    ProfileModeCallback enter;\n    ProfileModeCallback update;\n    ProfileModeCallback leave;\n} ProfileMode;\n\ntypedef struct {\n    ProfileMode modes[6];\n    char vehiclePath[12];\n    char parentPath[4];\n    char machineTaskName[8];\n} ProfileModeTable;\n\nextern ProfileModeTable lbl_16_data_82C1C;\n\n#endif\n"
     },
     "literals": true,
-    "method": "relocated-table",
+    "method": "declared-relocated-record",
     "module": "profile",
     "references": [
       "fn_16_910"

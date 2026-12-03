@@ -3,6 +3,7 @@
 #include "rel/profile/data/lbl_16_bss_B0B8.h"
 #include "font.h"
 #include "rel/profile/data/lbl_16_data_82F28.h"
+#include "rel/profile/data/lbl_16_data_82C1C.h"
 
 struct Entry {
     u8 pad0[0x324]; s32 handle; u8 pad328[0x10]; void *objects[5][3]; u8 pad374[8]; u32 items[49];
@@ -252,17 +253,6 @@ typedef struct Sig_fn_1_8D168_Fn1_8D168State {
     u8 pad[0x60];
     u32 field_60;
 } Sig_fn_1_8D168_Fn1_8D168State;
-
-struct fn_16_910_lbl_16_data_82C1C_0_E44 {
-    u8 pad_0[0x20];
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-};
-
-struct fn_16_910_lbl_16_data_82C1C {
-    struct fn_16_910_lbl_16_data_82C1C_0_E44 unk_0[1];
-};
 
 struct fn_16_9EC_lbl_16_bss_14C {
     u32 unk_0;
@@ -530,7 +520,7 @@ extern u32 fn_16_A38(void);
 extern void fn_16_AA8(void);
 extern void fn_16_B24(void);
 extern void fn_16_CAC(void);
-extern void fn_16_DC8(u32);
+extern void fn_16_DC8(void);
 extern s16 fn_16_E20(void);
 extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 extern int fn_1_4C10(void);
@@ -550,9 +540,8 @@ extern void fn_1_8D168(Sig_fn_1_8D168_Fn1_8D168State *);
 extern void fn_1_D3214(void);
 extern void VIWaitForRetrace(void);
 extern s16 lbl_1_bss_962;
-extern struct fn_16_910_lbl_16_data_82C1C lbl_16_data_82C1C;
-extern u32 lbl_1_bss_71688;
-extern u32 lbl_1_bss_7168C;
+extern ProfileModeCallback lbl_1_bss_71688;
+extern ProfileModeCallback lbl_1_bss_7168C;
 extern u16 lbl_1_bss_968;
 extern u32 lbl_16_bss_14C;
 extern void fn_1_3CC4();
@@ -626,7 +615,7 @@ extern void fn_16_2054(void);
 extern s32 fn_16_20F4(void);
 extern void fn_16_2328(void);
 extern void fn_16_23A8(void);
-extern void fn_16_24A4(u32);
+extern void fn_16_24A4(void);
 extern s32 fn_16_24FC(void);
 extern void fn_16_2528(void);
 extern void fn_1_8F494(Sig_fn_1_8F494_Fn1_8F494_Object *);
@@ -2930,7 +2919,7 @@ void fn_16_AA8(void);
 void * fn_16_B10(void);
 void fn_16_B24(void);
 void fn_16_CAC(void);
-void fn_16_DC8(u32 arg0);
+void fn_16_DC8(void);
 s16 fn_16_E20(void);
 extern s32 fn_1_4A00();
 extern s32 fn_1_4C10();
@@ -3041,30 +3030,18 @@ void _epilog(void) {
 /* fzgx:begin fn_16_910 noprologue */
 /* --- rel/profile/fn_16_910.c --- */
 
-typedef u32 (*fn_16_910_Fn0)(void);
-struct fn_16_910_lbl_16_data_82C1C_0_E44 {
-    u8 pad_0[0x20];
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-};
-struct fn_16_910_lbl_16_data_82C1C {
-    struct fn_16_910_lbl_16_data_82C1C_0_E44 unk_0[1];
-};
+#include "rel/profile/data/lbl_16_data_82C1C.h"
 
 extern s16 lbl_1_bss_962;
-extern struct fn_16_910_lbl_16_data_82C1C lbl_16_data_82C1C;
-extern u32 lbl_1_bss_71688;
-extern u32 lbl_1_bss_7168C;
+extern ProfileModeCallback lbl_1_bss_71688;
+extern ProfileModeCallback lbl_1_bss_7168C;
 
 void fn_16_910(void) {
-    struct fn_16_910_lbl_16_data_82C1C *p;
-    s32 idx;
-    p = (struct fn_16_910_lbl_16_data_82C1C *)&lbl_16_data_82C1C;
-    idx = lbl_1_bss_962 - 190;
-    lbl_1_bss_71688 = p->unk_0[idx].unk_24;
-    lbl_1_bss_7168C = p->unk_0[idx].unk_28;
-    ((fn_16_910_Fn0)p->unk_0[idx].unk_20)();
+    ProfileMode *modes = lbl_16_data_82C1C.modes;
+    s32 index = lbl_1_bss_962 - 190;
+    lbl_1_bss_71688 = modes[index].update;
+    lbl_1_bss_7168C = modes[index].leave;
+    modes[index].enter();
 }
 /* fzgx:end fn_16_910 */
 
@@ -3344,18 +3321,11 @@ struct fn_16_DC8_lbl_16_data_82B00 {
 
 extern u32 fn_1_426C(u32);
 
-void fn_16_DC8(u32 arg0) {
-    u32 v0;
-    u32 t0, t1;
-    v0 = arg0;
+void fn_16_DC8(void) {
     if ((s32)lbl_16_data_82B00 != -1) {
-    v0 = *(u32 *)&lbl_16_bss_150;
-    t0 = fn_1_435C(v0);
-    v0 = t0;
-    v0 = *(u32 *)&lbl_16_data_82B00;
-    t1 = fn_1_426C(v0);
-    v0 = t1;
-    lbl_16_data_82B00 = -1;
+        fn_1_435C(lbl_16_bss_150);
+        fn_1_426C(lbl_16_data_82B00);
+        lbl_16_data_82B00 = -1;
     }
 }
 /* fzgx:end fn_16_DC8 */
@@ -37594,7 +37564,7 @@ void fn_16_2054(void);
 s32 fn_16_20F4(void);
 void fn_16_2328(void);
 void fn_16_23A8(void);
-void fn_16_24A4(u32 arg0);
+void fn_16_24A4(void);
 s32 fn_16_24FC(void);
 void fn_16_2528(void);
 #include "rel/main_rel/task.h"
@@ -38176,18 +38146,11 @@ struct fn_16_24A4_lbl_16_data_82B00 {
 };
 
 
-void fn_16_24A4(u32 arg0) {
-    u32 v0;
-    u32 t0, t1;
-    v0 = arg0;
+void fn_16_24A4(void) {
     if ((s32)lbl_16_data_82B00 != -1) {
-    v0 = *(u32 *)&lbl_16_bss_150;
-    t0 = fn_1_435C(v0);
-    v0 = t0;
-    v0 = *(u32 *)&lbl_16_data_82B00;
-    t1 = fn_1_426C(v0);
-    v0 = t1;
-    lbl_16_data_82B00 = -1;
+        fn_1_435C(lbl_16_bss_150);
+        fn_1_426C(lbl_16_data_82B00);
+        lbl_16_data_82B00 = -1;
     }
 }
 /* fzgx:end fn_16_24A4 */
