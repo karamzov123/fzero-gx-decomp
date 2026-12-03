@@ -77,8 +77,10 @@ u32 lbl_1_bss_84420;
 
 extern void OSReport(const char *msg, ...);
 
-/* WARNING: compiler-diff device, not original code. Stub for a debug dump retail stripped: it
-   creates the unread format strings of .data 0x3E910..0x3E9B0 in retail order (strip_allow.txt). */
+#if VERSION != VERSION_JPN
+/* WARNING: compiler-diff device, not original code. Stub for a debug dump retail stripped from
+   USA and PAL (Japan has no such strings): it creates the unread format strings of .data 0x3E910..0x3E9B0 in retail order
+   (strip_allow.txt). */
 static void spline_d_stripped_0(char *car, s32 num, char *carShop, char *parts, char *partsShop,
                                 s32 course, s32 courseShop, s32 music, s32 musicShop, s32 ghost) {
     OSReport("[Car   ]%s\n", car);
@@ -93,6 +95,7 @@ static void spline_d_stripped_0(char *car, s32 num, char *carShop, char *parts, 
     OSReport("[GhostShop%2d]%d\n", ghost, ghost);
     OSReport("[Ghost    %2d]%d\n", ghost, ghost);
 }
+#endif
 
 typedef struct { s16 unk_0, unk_2, unk_4, unk_6, unk_8; } fn_1_F9028_Element;
 typedef struct { fn_1_F9028_Element elements[44]; } fn_1_F9028_Table;
@@ -155,6 +158,12 @@ const fn_1_F9028_Table lbl_1_rodata_6E38 = {{
 #else
 #define EURO(de, fr, es, it) "", "", "", ""
 #endif
+/* Japan has the original English title of chapter 9. */
+#if VERSION == VERSION_JPN
+#define CHAPTER_9_TITLE "Chapter 9 The Last Match: Enter the Supreme Creators"
+#else
+#define CHAPTER_9_TITLE "Chapter 9 Finale: Enter the Creators"
+#endif
 const struct Table lbl_1_rodata_6FF0 = {{
     {"Story", EURO("Story", "Aventure", "Historia", "Storia"), "\203X\203g\201[\203\212\201["},
     {"Course", EURO("Strecke", "Course", "Circuito", "Pista"), "\203R\201[\203X"},
@@ -171,7 +180,7 @@ const StringTable lbl_1_rodata_7050 = {{
     {"Chapter 6 Black Shadow's Trap", EURO("Kapitel 6 Black Shadows Falle", "Chapitre 6 Le pi\350ge de Black Shadow", "Cap\355tulo 6 La trampa de Black Shadow", "Capitolo 6 La trappola di Black Shadow"), "\221\3466\230b \203u\203\211\203b\203N\203V\203\203\203h\201[\202\314\343\251"},
     {"Chapter 7 The F-ZERO Grand Prix", EURO("Kapitel 7 Der F-ZERO Grand Prix", "Chapitre 7 Le Grand Prix F-ZERO", "Cap\355tulo 7 El Grand Prix F-ZERO", "Capitolo 7 Il Gran Premio F-ZERO"), "\221\3467\230b F-ZERO\203O\203\211\203\223\203v\203\212"},
     {"Chapter 8 Secrets of the Champion Belt", EURO("Kapitel 8 Die Geheimnisse des Siegerg\374rtels", "Chapitre 8 Le secret des ceintures", "Cap\355tulo 8 El secreto de los cinturones", "Capitolo 8 I segreti della cintura del campione"), "\221\3468\230b \203`\203\203\203\223\203s\203I\203\223\203x\203\213\203g\202\314\224\351\226\247"},
-    {"Chapter 9 Finale: Enter the Creators", EURO("Kapitel 9 Finale: Die Sch\366pfer warten auf dich", "Chapitre 9 Finale: l'arriv\351e des cr\351ateurs", "Cap\355tulo 9 Final: los Creadores", "Capitolo 9 Finale: arrivano i creatori"), "\221\3469\230b \221n\221\242\216\345\202\306\202\314\215\305\217I\214\210\220\355"},
+    {CHAPTER_9_TITLE, EURO("Kapitel 9 Finale: Die Sch\366pfer warten auf dich", "Chapitre 9 Finale: l'arriv\351e des cr\351ateurs", "Cap\355tulo 9 Final: los Creadores", "Capitolo 9 Finale: arrivano i creatori"), "\221\3469\230b \221n\221\242\216\345\202\306\202\314\215\305\217I\214\210\220\355"},
     {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
     {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
     {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
@@ -250,7 +259,9 @@ void fn_1_F7A20(void) {
     ((u8 *)lbl_1_bss_84420)[0] = 0x7C;
     ((u8 *)lbl_1_bss_84420)[8] = 1;
     fn_1_FA4D4();
+#if VERSION != VERSION_JPN
     fn_1_FA61C();
+#endif
 }
 void fn_1_F7B2C(void *arg0) {
     s16 i;
@@ -1062,15 +1073,18 @@ void fn_1_F9EB0(u8 index, u8 shift) {
     u16 *flags = &lbl_1_bss_7F0C0.unk_66;
     flags[index * 0x18] |= 0x8000 >> shift;
 }
-// Reset one spline slot and clear its working buffer.
+// Reset one spline slot; USA and PAL also clear its working buffer.
 void fn_1_F9EE4(s32 arg0) {
-    *(u16 *)((u8 *)&lbl_1_bss_7F0C0 + ((arg0 & 0xFF) * 0x30) + 0x66) = 0;
+    (&lbl_1_bss_7F0C0.unk_66)[(arg0 & 0xFF) * 0x18] = 0;
+#if VERSION != VERSION_JPN
     fn_80008BEC((u8 *)&lbl_1_bss_7F0C0 + ((arg0 & 0xFF) * 0x30) + 0x6C, 0, 0x28);
+#endif
 }
 void fn_1_F9F2C(u8 a, u8 b, u8 c, u8 d) {
     s32 index;
     u8 *bits;
 
+#if VERSION != VERSION_JPN
     if (a >= 0x29) {
         return;
     }
@@ -1084,6 +1098,7 @@ void fn_1_F9F2C(u8 a, u8 b, u8 c, u8 d) {
         return;
     }
 
+#endif
     index = b * 20 + a * 100 + c * 4 + d;
     bits = (u8 *)&lbl_1_bss_7F0C0;
     bits[0x4956 + index / 8] |= 1 << (index % 8);
@@ -1196,16 +1211,25 @@ u32 fn_1_FA180(u8 arg0, u8 arg1) {
     return val & bit;
 }
 u32 fn_1_FA1A8(u32 arg0) {
+#if VERSION == VERSION_JPN
+    return fn_1_FA69C((s16)arg0);
+#else
     u32 t0;
     t0 = fn_1_FA69C((s16)arg0);
     return (((-t0) | t0) >> 31);
+#endif
 }
 
 extern u32 fn_1_F2740(u32, u32);
 extern char *strncpy(char *, const char *, size_t);
 extern s32 lbl_801A66B4;
 
+/* Japan lists Super Arrow before Mrs. Arrow; the later releases swap them. */
+#if VERSION == VERSION_JPN
+static u8 lbl_1_data_3ECF0[10] = {6, 4, 5, 2, 1, 25, 19, 20, 22, 21};
+#else
 static u8 lbl_1_data_3ECF0[10] = {6, 4, 5, 2, 1, 25, 20, 19, 22, 21};
+#endif
 static char *lbl_1_data_3EDC0[10] = {
     "\202b.\203t\203@\203\213\203R\203\223\201@",
     "\203T\203\200\203\211\203C\201@\203S\203\215\201[",
@@ -1213,11 +1237,17 @@ static char *lbl_1_data_3EDC0[10] = {
     "\203X\203`\203\205\203\217\201[\203g\201@\201@",
     "\203W\203\207\203f\203B\201@\201@\201@\201@",
     "\203W\203\207\203\223\201@\203^\203i\203J\201@",
+#if VERSION == VERSION_JPN
+    "\203X\201[\203p\201[\201@\203A\203\215\201[",
+    "\203~\203Z\203X\201@\203A\203\215\201[\201@",
+#else
     "\203~\203Z\203X\201@\203A\203\215\201[\201@",
     "\203X\201[\203p\201[\201@\203A\203\215\201[",
+#endif
     "\203j\201[\203\213\203Z\203\223\201@\201@\201@",
     "\203S\203}\201[\201\225\203V\203I\201[\201@"
 };
+#if VERSION != VERSION_JPN
 static char *lbl_1_data_3EEA4[10] = {
     "\202b.\202e\202`\202k\202b\202n\202m",
     "\202f\202n\202q\202n\202g\201@\201@\201@",
@@ -1230,6 +1260,7 @@ static char *lbl_1_data_3EEA4[10] = {
     "\202m\202d\202d\202k\202r\202d\202m\201@",
     "\202f\201\225\202r\201@\201@\201@\201@\201@"
 };
+#endif
 
 /* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 312 disassembly lines (spline/fn_1_FA1D8.c) */
 #pragma opt_common_subs off
@@ -1292,11 +1323,15 @@ void fn_1_FA1D8(u32 arg0, u32 arg1, SplineTimeTable *table) {
         table->entries[i].unk1D = 0xFF;
         table->entries[i].unk1E = 0xFF;
         table->entries[i].unk1F = 0xFF;
+#if VERSION == VERSION_JPN
+        strncpy(table->entries[i].name, lbl_1_data_3EDC0[i], 16);
+#else
         if (lbl_801A66B4 == 5) {
             strncpy(table->entries[i].name, lbl_1_data_3EDC0[i], 16);
         } else {
             strncpy(table->entries[i].name, lbl_1_data_3EEA4[i], 16);
         }
+#endif
         sec0++;
         if (sec0 >= 60) {
             min0++;
@@ -1374,7 +1409,8 @@ u32 fn_1_FA5E0(u32 arg0, u32 arg1) {
     v1 = (v1 & v2);
     return v1;
 }
-// Clears the low flag bit in the spline state.
+/* The spline state flag functions exist only in USA and PAL. */
+#if VERSION != VERSION_JPN
 /* PAL starts with the spline state flag set; the other releases clear it. */
 void fn_1_FA61C(void) {
 #if VERSION == VERSION_PAL
@@ -1397,6 +1433,7 @@ void fn_1_FA650(void) {
         state[0x85] |= 1;
     }
 }
+#endif
 
 void fn_1_FA67C(s32 index) {
     u8 *base;

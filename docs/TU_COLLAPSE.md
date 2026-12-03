@@ -2080,6 +2080,19 @@ Effect:
 - PAL links the compiled `spline_d.o`.
 - `spline_d_regional.c` keeps only Japan's 6 fragments (84 functions). The 3 PAL-only fragments are gone, and the rest no longer list PAL.
 
-Japan is still an earlier source version:
-- `fn_1_F9F2C`, `FA1D8`, `FA61C`, `FA638` and `FA650` do not exist in Japan.
-- Japan's `fn_1_F7A20`, `F9EE4` and `FA1A8` differ.
+#### Japan builds `spline_d.c` whole; `spline_d_regional.c` is retired
+
+Japan's `spline_d.c` is an earlier version of the same source. Its `fn_1_F9F2C` (at `0xF7210`) and `fn_1_FA1D8` (at `0xF748C`) were unnamed in Japan's `symbols.txt`; they are not missing. The differences, each written as a `VERSION_JPN` branch:
+- **No debug dump.** Japan's `.data` starts with `"Story"` at `0x3D6D8`, with no `[Car   ]%s` format strings, so the `spline_d_stripped_0` stub is USA/PAL only.
+- **Chapter 9's English title** is "Chapter 9 The Last Match: Enter the Supreme Creators" (`CHAPTER_9_TITLE`).
+- **Super Arrow comes before Mrs. Arrow** in both the byte table and the Japanese name table.
+- **No English name table** (`lbl_1_data_3EEA4`). `fn_1_FA1D8` copies the Japanese names unconditionally.
+- `fn_1_F9EE4` does not clear the 40-byte working buffer, and `fn_1_F9F2C` has no range checks.
+- `fn_1_FA1A8` returns `fn_1_FA69C`'s result as is.
+- `fn_1_FA61C`, `FA638` and `FA650` do not exist, and `fn_1_F7A20` does not call `fn_1_FA61C`.
+
+`fn_1_F9EE4` clears its slot flag through the `unk_66` array, the spelling of its sibling flag functions; the byte-offset form gives Japan different registers. All 96 Japanese functions are exact, `.rodata` (0x648 bytes) and `.data` (0x448 bytes) are byte-exact, and all 685 relocation targets equal retail.
+
+Placement: Japan's `.text` loses 0xEC bytes across several functions, so `split_next_for` now skips the uniform-move rule. A listed section runs from its first symbol both tables place to the regional address of the object that follows it, and the shared symbols must keep their order. Japan uses it for `.text` (`fn_1_FA6C0`) and `.data` (`lbl_1_data_3EED0`). Japan's `symbols.txt` gains `fn_1_F9F2C`, `fn_1_FA1D8`, `lbl_1_data_3E9B0` and `lbl_1_data_3EED0`.
+
+`spline_d.c` is now one unit for every region. `spline_d_regional.c` and its 6 Japan fragments (84 functions) are gone.

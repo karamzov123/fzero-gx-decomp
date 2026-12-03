@@ -29931,10 +29931,13 @@
       "fn_1_FA69C"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
     "split_next_for": {
+      "GFZJ01": {
+        ".text": "fn_1_FA6C0",
+        ".data": "lbl_1_data_3EED0"
+      },
       "GFZP01": {
         ".data": "lbl_1_data_3EED0"
       }
