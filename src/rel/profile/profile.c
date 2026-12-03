@@ -528,7 +528,7 @@ extern void VIWaitForRetrace(void);
 extern s16 lbl_1_bss_962;
 extern ProfileModeCallback lbl_1_bss_71688;
 extern ProfileModeCallback lbl_1_bss_7168C;
-extern u16 lbl_1_bss_968;
+extern s16 lbl_1_bss_968;
 #include "rel/profile/data/task_managers.h"
 extern void fn_1_3CC4();
 extern void fn_1_407C(void);
@@ -3033,7 +3033,7 @@ void fn_16_910(void) {
 /* fzgx:begin fn_16_96C noprologue */
 /* --- rel/profile/fn_16_96C.c --- */
 
-extern u16 lbl_1_bss_968;
+extern s16 lbl_1_bss_968;
 
 void fn_16_96C(void) {
     u32 v1;
@@ -3256,7 +3256,7 @@ struct fn_16_CAC_lbl_1_bss_8B614 {
 struct fn_16_CAC_lbl_16_bss_150 {
     u32 unk_0;
 };
-extern u16 lbl_1_bss_96A;
+extern s16 lbl_1_bss_96A;
 
 
 void fn_16_CAC(void) {
@@ -37868,7 +37868,7 @@ struct fn_16_1F1C_lbl_1_bss_8B614 {
     u16 unk_54;
 };
 
-extern u16 lbl_1_bss_96A;
+extern s16 lbl_1_bss_96A;
 extern int fn_1_4C10(void);
 
 void fn_16_1F1C(void) {
