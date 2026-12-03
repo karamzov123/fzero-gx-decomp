@@ -2013,3 +2013,55 @@ Verification:
 - USA and Japan: 21/21 functions; 177 relocation targets equal retail.
 - All three builds and `dtk shasum -c` pass 16/16.
 - `fzgx lint` reports 0 findings.
+
+### `spline_c.c` is two retail TUs: `spline_c.c` (E+J) and `spline_d.c` (USA) own their data
+
+The map's `spline_c.c` (`fn_1_F75D8`..`fn_1_FA69C`, 106 functions) was twelve USA TU-block units. There were also six data-import units for `.rodata 0x6E20..0x7480`, `.data 0x3E910..0x3EED0` and `.bss 0x7F050..0x84428`. It is now two direct GC/1.3.2 units built with the module's default flags.
+
+The boundary comes from the `.bss` section base:
+- Retail `fn_1_F7A20` hoists one `.bss` base whose relocation targets `0x7F0A0`, and then reaches `0x7F0A0+0`, `+0x20` and `+0x5380` from it.
+- MWCC addresses several TU-defined objects off the anonymous `...bss.0` symbol with addend 0. A hoisted base therefore marks the TU's `.bss` start.
+- So the TU that holds `fn_1_F7A20` begins its `.bss` at `0x7F0A0`.
+- `0x7F050..0x7F0A0` (five 16-byte override tables read by `fn_1_F75D8`) belongs to an earlier TU.
+
+`.bss` is laid out in first-access order. `fn_1_F75D8`..`fn_1_F79C8` therefore sit in front of that TU, and they own `.rodata 0x6E20..0x6E38`. The `.data` base relocation in `fn_1_FA1D8` targets `0x3E910`, which places the unreferenced `[Car   ]%s\n` debug strings `0x3E910..0x3E9B0` in the second TU.
+
+The two units:
+- **`spline_c.c`**: `.text 0xF75D8..0xF7A20` (7 functions), `.rodata 0x6E20..0x6E38`, `.bss 0x7F050..0x7F0A0`. Built from source in USA and Japan; Japan previously linked retail. Japan needed no source change: all 7 functions and all 55 relocation targets equal Japanese retail.
+- **`spline_d.c`**: `.text 0xF7A20..0xFA6C0` (99 functions), `.rodata 0x6E38..0x7480` (the 44×5 `s16` table, the `"Story"` menu strings and the 44×6 name table), `.data 0x3E910..0x3EED0` and `.bss 0x7F0A0..0x84428`. Built from source in USA.
+
+Japan and PAL keep exactly the from-source coverage of `spline_d.c` they had before: 9 fragments in `spline_d_regional.c` (6 for Japan, 9 for PAL). The other regional differences:
+- PAL `fn_1_FA61C` sets a bit that USA clears.
+- PAL's `.data` layout moves `fn_1_FA1D8`'s offsets.
+- Japan lacks `fn_1_F9F2C`/`FA1D8`/`FA61C`/`FA638`/`FA650`.
+
+Source shapes the whole-file compile required:
+- `fn_1_F75D8` takes a fourth parameter, because retail callers set r6.
+- `0x7F050` is five separate arrays; one struct changes `fn_1_F75D8`'s code.
+- The `fn_1_F9CA0`/`F9E80` bit tests index the two `u16` arrays.
+- `fn_1_FA69C` returns `u32`, and `fn_1_FA1A8` compares it with 0.
+- `fn_1_FA1D8` writes its `1.5` literal natively, instead of reading `lbl_1_rodata_7470`.
+
+Retired:
+- 12 USA block units and 6 data-import units (65 records); the units list goes from 1559 to 1543.
+- 3 `pool` maps (403 left).
+- The `.fzgxpool` primer and layout primer in `fn_1_F7A20`.
+- 9 `fzgx_obj`/`__fzgx_offset`/`fzgx_pool_init` names.
+- 6 `noprologue` blocks.
+
+Added: one marked stub, `spline_d_stripped_0` (in `strip_allow.txt`). It creates the 11 unread `.data` format strings in retail order. Kept: the `rlwnm` `WARNING`s, the `fn_1_F7F48` one-field flag, and `fn_1_FA1D8`'s `opt_common_subs off` (without it, 11 diffs remain).
+
+Symbols:
+- `sync_symbols.py` split `lbl_1_bss_7F050` into its five objects and trimmed `lbl_1_bss_84420` (to 4 bytes) and `lbl_1_data_3EE90` (to 0x3C).
+- Japan's `symbols.txt` gets the matching names, including `lbl_1_bss_7F0A0` at Japan's `0x7F080`. Without it, Japan's auto-named `0x7F080` object collides with the USA name `lbl_1_bss_7F080`.
+
+Verification:
+- USA: 106/106 functions. All 759 relocation targets (including same-section `bl` displacements) equal retail. `.rodata` (0x660 bytes) and `.data` (0x5BC bytes) are byte-exact. objdiff reports 100% data for both units.
+- Japan: `spline_c.c` 7/7 functions, 55 relocation targets.
+- All three builds and `dtk shasum -c` pass 16/16.
+- `fzgx lint` reports 0 findings.
+
+Uncertain:
+- The text cut between `fn_1_F79C8` and `fn_1_F7A20` follows from the `.bss` order, not from a direct reference.
+- Both file names are placeholders.
+- No code in retail writes the `0x7F050` override tables.

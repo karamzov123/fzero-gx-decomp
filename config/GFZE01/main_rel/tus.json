@@ -3768,12 +3768,12 @@
    "file": "spline_c.c",
    "text": [
     1013208,
-    1025728
+    1014304
    ],
    "data_sec": 5,
    "data": [
     256272,
-    257936
+    256272
    ],
    "anchor_refs": [],
    "functions": [
@@ -3783,7 +3783,27 @@
     "fn_1_F78D8",
     "fn_1_F7904",
     "fn_1_F7954",
-    "fn_1_F79C8",
+    "fn_1_F79C8"
+   ],
+   "confidence": {
+    "text+data": 0,
+    "text-range": 7,
+    "data-vote": 0
+   }
+  },
+  {
+   "file": "spline_d.c",
+   "text": [
+    1014304,
+    1025728
+   ],
+   "data_sec": 5,
+   "data": [
+    256272,
+    257936
+   ],
+   "anchor_refs": [],
+   "functions": [
     "fn_1_F7A20",
     "fn_1_F7B2C",
     "fn_1_F7B80",
@@ -3885,7 +3905,7 @@
     "fn_1_FA69C"
    ],
    "confidence": {
-    "text+data": 106,
+    "text+data": 99,
     "text-range": 0,
     "data-vote": 0
    }
