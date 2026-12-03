@@ -2173,3 +2173,26 @@ Closures:
 Verification:
 - In all three regions, all 9 functions, all 82 relocation targets and every `.rodata`/`.data` byte equal retail.
 - `GFZE01`, `GFZJ01` and `GFZP01` build 16/16, explicit `dtk shasum -q -c` passes, and `fzgx lint` reports 0 findings. objdiff reads 9/9 functions and 100% data.
+
+### Sofdec `mpv_umc.c` builds whole in all regions, with its GQR leaf as an approved `asm` function
+
+`rel/movie_module/mpv_umc.c` (`0x112D4..0x126B0`, 14 functions, CRI `sfdcore/mpv/mpv_umc.c` by the movie TU map) was 5 block units (5 `noprologue` blocks with private copies of the shared types) plus a standalone `.s` unit `fn_12_12564` that split the file between `fn_12_124A0` and `fn_12_1258C`.
+
+It is now one direct `GC/1.3.2` (`-use_lmw_stmw on`) unit:
+- It is linked in USA, Japan and PAL (all at the same addresses).
+- It owns `.rodata 0x9E8..0x9F0` (the `{1.0f, 0.0f}` paired-single bias that `fn_12_118E8` loads) and `.bss 0x6948..0x6988` (the two typed `MPVMCFunction [2][2][2]` motion-compensation tables that `fn_12_12624` fills and `fn_12_11F5C` reads).
+- `fn_12_12564` is a CodeWarrior `asm void` function in place. It sets GQR4/GQR3/GQR5 with `li; oris; mtspr`, the evidenced form in [the movie GQR audit](findings/gfze01-assembly-origin-audit.md#movie-gqr). It is registered in `config/original_assembly.json` like `dct_fsri.c`'s `fn_12_52E8`.
+- The blocks' two `MovieModule` views merge into one layout.
+- `fn_12_121BC`'s `opt_propagation off` had no reset, so it ended at the old unit boundary. The whole TU resets it before `fn_12_124A0`; without the reset, `fn_12_124A0` and `fn_12_12590` differ.
+
+Closures:
+- Retires 5 block units, 1 `asm` unit (`fn_12_12564.s`) and 5 `noprologue` blocks.
+- Retires 3 data-import units: `lbl_12_bss_6948.c`, `lbl_12_bss_6968.c`, and the `lbl_12_rodata_9E8.c` tail split from `lbl_12_rodata_768.c`.
+- `scope_metrics`: code units 1006 -> 1001, asm units 13 -> 12, data units 530 -> 528, `noprologue` 658 -> 653.
+
+Verification:
+- All 14 functions, all 35 relocation targets, the `.rodata` bytes and the `.bss` layout equal retail.
+- `GFZE01`, `GFZJ01` and `GFZP01` build 16/16, explicit `dtk shasum -q -c` passes, and `fzgx lint` reports 0 findings (the asm span is approved by hash). objdiff reads 14/14 functions and 100% data.
+
+Open:
+- The `opt_propagation off` pair in `fn_12_120E4`/`fn_12_121BC` is inherited.

@@ -18,14 +18,10 @@ rel/movie_module/mpv_get.c:
 rel/movie_module/mpv_lib.c:
 	.text       start:0x0000CAB4 end:0x0000D0B8 align:4
 
-rel/movie_module/mpv_umc/fn_12_112D4.c:
-	.text       start:0x000112D4 end:0x00011860 align:4
-
-rel/movie_module/mpv_umc/fn_12_11860.c:
-	.text       start:0x00011860 end:0x000120E4 align:4
-
-rel/movie_module/mpv_umc/fn_12_1258C.c:
-	.text       start:0x0001258C end:0x000126B0 align:4
+rel/movie_module/mpv_umc.c:
+	.text       start:0x000112D4 end:0x000126B0 align:4
+	.rodata     start:0x000009E8 end:0x000009F0 align:8
+	.bss        start:0x00006948 end:0x00006988 align:8
 
 rel/movie_module/sfd_mpv/fn_12_270AC.c:
 	.text       start:0x000270AC end:0x00027478 align:4
@@ -101,12 +97,6 @@ rel/movie_module/uty_tmr.c:
 rel/movie_module/sfd_mpv/fn_12_26D24.c:
 	.text       start:0x00026D24 end:0x000270AC align:4
 
-rel/movie_module/mpv_umc/fn_12_120E4.c:
-	.text       start:0x000120E4 end:0x000124A0 align:4
-
-rel/movie_module/mpv_umc/fn_12_124A0.c:
-	.text       start:0x000124A0 end:0x00012564 align:4
-
 rel/movie_module/mpv_vlc/fn_12_11188.c:
 	.text       start:0x00011188 end:0x000112D4 align:4
 
@@ -155,9 +145,6 @@ rel/movie_module/fn_12_33664.c:
 
 rel/movie_module/fn_12_33698.c:
 	.text       start:0x00033698 end:0x000336CC align:4
-
-rel/movie_module/fn_12_12564.c:
-	.text       start:0x00012564 end:0x0001258C align:4
 
 rel/movie_module/fn_12_3CB74.c:
 	.text       start:0x0003CB74 end:0x0003D144 align:4
@@ -302,12 +289,6 @@ rel/movie_module/data/lbl_12_bss_6938.c:
 rel/movie_module/data/lbl_12_bss_6940.c:
 	.bss        start:0x00006940 end:0x00006948 align:32
 
-rel/movie_module/data/lbl_12_bss_6948.c:
-	.bss        start:0x00006948 end:0x00006968 align:8
-
-rel/movie_module/data/lbl_12_bss_6968.c:
-	.bss        start:0x00006968 end:0x00006988 align:8
-
 rel/movie_module/data/lbl_12_bss_9710.c:
 	.bss        start:0x00009710 end:0x0001B730 align:16
 
@@ -327,7 +308,7 @@ rel/movie_module/data/lbl_12_rodata_668.c:
 	.rodata     start:0x00000668 end:0x000006A0 align:8
 
 rel/movie_module/data/lbl_12_rodata_768.c:
-	.rodata     start:0x00000768 end:0x000009F0 align:8
+	.rodata     start:0x00000768 end:0x000009E8 align:8
 
 rel/movie_module/data/lbl_12_rodata_BD8.c:
 	.rodata     start:0x00000BD8 end:0x00000C78 align:8
