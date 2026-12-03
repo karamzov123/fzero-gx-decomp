@@ -3272,8 +3272,7 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/spline_d_regional.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x000F7B2C end:0x000F9CA0 align:4"
@@ -3290,8 +3289,7 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/spline_d_regional.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x000F9CA0 end:0x000F9CD0 align:4"
@@ -3319,8 +3317,7 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/spline_d_regional.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x000F9CD0 end:0x000F9E80 align:4"
@@ -3337,8 +3334,7 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/spline_d_regional.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x000F9E80 end:0x000F9EB0 align:4"
@@ -3355,45 +3351,10 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/spline_d_regional.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x000F9EB0 end:0x000F9EE4 align:4"
-    ]
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/spline_d/fn_1_F9EE4.c",
-    "symbols": [
-      "fn_1_F9EE4"
-    ],
-    "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/spline_d_regional.c",
-    "matching_for": [
-      "GFZP01"
-    ],
-    "regional_split": [
-      "\t.text       start:0x000F9EE4 end:0x000F9F2C align:4"
-    ]
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/spline_d/fn_1_F9F2C.c",
-    "symbols": [
-      "fn_1_F9F2C"
-    ],
-    "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/spline_d_regional.c",
-    "matching_for": [
-      "GFZP01"
-    ],
-    "regional_split": [
-      "\t.text       start:0x000F9F2C end:0x000F9FB4 align:4"
     ]
   },
   {
@@ -3417,28 +3378,10 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/spline_d_regional.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x000F9FB4 end:0x000FA1A8 align:4"
-    ]
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/spline_d/fn_1_FA1A8.c",
-    "symbols": [
-      "fn_1_FA1A8"
-    ],
-    "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/spline_d_regional.c",
-    "matching_for": [
-      "GFZP01"
-    ],
-    "regional_split": [
-      "\t.text       start:0x000FA1A8 end:0x000FA1D8 align:4"
     ]
   }
 ]

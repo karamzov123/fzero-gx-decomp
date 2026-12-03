@@ -2065,3 +2065,21 @@ Uncertain:
 - The text cut between `fn_1_F79C8` and `fn_1_F7A20` follows from the `.bss` order, not from a direct reference.
 - Both file names are placeholders.
 - No code in retail writes the `0x7F050` override tables.
+
+#### PAL builds `spline_d.c` whole
+
+PAL `spline_d.c` differs from USA in two places in its source:
+1. **The four European columns.** The `"Story"`/`"Course"`/`"Ghost"`/`"Sound"` menu table (`lbl_1_rodata_6FF0`) and the 44×6 title table (`lbl_1_rodata_7050`) are the same pointer tables in both releases. PAL fills columns 1–4 with German, French, Spanish and Italian text, where USA has `""`. Columns 0 (English) and 5 (Japanese) are byte-identical, and so is the rest of `.data`. The source writes those columns as `EURO(de, fr, es, it)`, which expands to the text in PAL and to `"", "", "", ""` elsewhere, so USA preprocesses to the same tokens as before. `-str reuse` shares repeated strings exactly as retail does (the German `"Story"`, the French `"Course"`, the Italian `"Fantasma"`).
+2. **`fn_1_FA61C`.** PAL sets the flag bit with `|= 1`; USA clears it with `&= 0xfe`.
+
+With both written as version branches, PAL compiles all 99 functions exact. Its `.rodata` (0x648 bytes) and `.data` (0xCC4 bytes) are byte-exact, and every relocation target equals retail.
+
+`.data` grows by 0x708 bytes with no single owning object, because each translation sits next to its English string. `split_resize_for` names one resized object, so it cannot describe this. `configure.py` therefore gains `split_next_for`: the regional section ends where the USA object that directly follows it (`lbl_1_data_3EED0`) starts in that region. It applies only when both symbol tables place that object and the result is not shorter than the uniform move. PAL `symbols.txt` gets `lbl_1_data_3E910` and `lbl_1_data_3EED0` at their PAL addresses.
+
+Effect:
+- PAL links the compiled `spline_d.o`.
+- `spline_d_regional.c` keeps only Japan's 6 fragments (84 functions). The 3 PAL-only fragments are gone, and the rest no longer list PAL.
+
+Japan is still an earlier source version:
+- `fn_1_F9F2C`, `FA1D8`, `FA61C`, `FA638` and `FA650` do not exist in Japan.
+- Japan's `fn_1_F7A20`, `F9EE4` and `FA1A8` differ.

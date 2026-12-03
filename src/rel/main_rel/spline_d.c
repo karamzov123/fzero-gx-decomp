@@ -2,6 +2,7 @@
    Owns .text 0xF7A20..0xFA6C0, .rodata 0x6E38..0x7480, .data 0x3E910..0x3EED0 and
    .bss 0x7F0A0..0x84428. */
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/spline.h"
@@ -148,57 +149,63 @@ const fn_1_F9028_Table lbl_1_rodata_6E38 = {{
     {42, 3, 99, 1, -1},
     {43, 3, 99, 4, -1},
 }};
+/* The German, French, Spanish and Italian columns are filled only in the PAL release. */
+#if VERSION == VERSION_PAL
+#define EURO(de, fr, es, it) de, fr, es, it
+#else
+#define EURO(de, fr, es, it) "", "", "", ""
+#endif
 const struct Table lbl_1_rodata_6FF0 = {{
-    {"Story", "", "", "", "", "\203X\203g\201[\203\212\201["},
-    {"Course", "", "", "", "", "\203R\201[\203X"},
-    {"Ghost", "", "", "", "", "\203S\201[\203X\203g"},
-    {"Sound", "", "", "", "", "\203T\203E\203\223\203h"},
+    {"Story", EURO("Story", "Aventure", "Historia", "Storia"), "\203X\203g\201[\203\212\201["},
+    {"Course", EURO("Strecke", "Course", "Circuito", "Pista"), "\203R\201[\203X"},
+    {"Ghost", EURO("Geist", "Fant\364me", "Fantasma", "Fantasma"), "\203S\201[\203X\203g"},
+    {"Sound", EURO("Sound", "Son", "Sonido", "Musica"), "\203T\203E\203\223\203h"},
 }};
 const StringTable lbl_1_rodata_7050 = {{
-    {"Prologue Black Shadow's Disgrace", "", "", "", "", "\203U\203X\203g\201[\203\212\201[\203I\203u\203L\203\203\203v\203e\203\223\203t\203@\203\213\203R\203\223 \203v\203\215\203\215\201[\203O"},
-    {"Chapter 1 Captain Falcon Trains", "", "", "", "", "\221\3461\230b \203L\203\203\203v\203e\203\223\203t\203@\203\213\203R\203\223\202\314\223\301\214P"},
-    {"Chapter 2 Goroh: The Vengeful Samurai", "", "", "", "", "\221\3462\230b \225\234\217Q\202\314\203T\203\200\203\211\203C\203S\203\215\201["},
-    {"Chapter 3 High Stakes in Mute City", "", "", "", "", "\221\3463\230b \203~\203\205\201[\203g\203V\203e\203B\202\305\221\345\217\237\225\211!"},
-    {"Chapter 4 Challenge of the Bloody Chain", "", "", "", "", "\221\3464\230b \211F\222\210\226\\\221\226\221\260\202\314\222\247\220\355"},
-    {"Chapter 5 Save Jody!", "", "", "", "", "\221\3465\230b \203W\203\207\203f\203B\202\360\213~\202\246!"},
-    {"Chapter 6 Black Shadow's Trap", "", "", "", "", "\221\3466\230b \203u\203\211\203b\203N\203V\203\203\203h\201[\202\314\343\251"},
-    {"Chapter 7 The F-ZERO Grand Prix", "", "", "", "", "\221\3467\230b F-ZERO\203O\203\211\203\223\203v\203\212"},
-    {"Chapter 8 Secrets of the Champion Belt", "", "", "", "", "\221\3468\230b \203`\203\203\203\223\203s\203I\203\223\203x\203\213\203g\202\314\224\351\226\247"},
-    {"Chapter 9 Finale: Enter the Creators", "", "", "", "", "\221\3469\230b \221n\221\242\216\345\202\306\202\314\215\305\217I\214\210\220\355"},
-    {"AX Course %s", "", "", "", "", "AX\203R\201[\203X %s"},
-    {"AX Course %s", "", "", "", "", "AX\203R\201[\203X %s"},
-    {"AX Course %s", "", "", "", "", "AX\203R\201[\203X %s"},
-    {"AX Course %s", "", "", "", "", "AX\203R\201[\203X %s"},
-    {"AX Course %s", "", "", "", "", "AX\203R\201[\203X %s"},
-    {"AX Course %s", "", "", "", "", "AX\203R\201[\203X %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Staff Ghost %s", "", "", "", "", "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
-    {"Sounds of %s", "", "", "", "", "%s\202\314\203T\203E\203\223\203h"},
-    {"Sounds of %s", "", "", "", "", "%s\202\314\203T\203E\203\223\203h"},
+    {"Prologue Black Shadow's Disgrace", EURO("Prolog Black Shadows Schande", "Prologue La disgr\342ce de Black Shadow", "Pr\363logo Black Shadow cae en desgracia", "Prologo La vergogna di Black Shadow"), "\203U\203X\203g\201[\203\212\201[\203I\203u\203L\203\203\203v\203e\203\223\203t\203@\203\213\203R\203\223 \203v\203\215\203\215\201[\203O"},
+    {"Chapter 1 Captain Falcon Trains", EURO("Kapitel 1 Captain Falcons Training", "Chapitre 1 L'entra\356nement de Captain Falcon", "Cap\355tulo 1 El Captain Falcon se entrena", "Capitolo 1 Captain Falcon si allena"), "\221\3461\230b \203L\203\203\203v\203e\203\223\203t\203@\203\213\203R\203\223\202\314\223\301\214P"},
+    {"Chapter 2 Goroh: The Vengeful Samurai", EURO("Kapitel 2 Goroh: Der rachs\374chtige Samurai", "Chapitre 2 Goroh: le samoura\357 vindicatif", "Cap\355tulo 2 Goroh: el samurai rencoroso", "Capitolo 2 Goroh: il samurai vendicativo"), "\221\3462\230b \225\234\217Q\202\314\203T\203\200\203\211\203C\203S\203\215\201["},
+    {"Chapter 3 High Stakes in Mute City", EURO("Kapitel 3 Hohe Ziele in Mute City", "Chapitre 3 Rien ne va plus \340 Mute City", "Cap\355tulo 3 Doble o nada en Mute City", "Capitolo 3 Posta alta a Mute City"), "\221\3463\230b \203~\203\205\201[\203g\203V\203e\203B\202\305\221\345\217\237\225\211!"},
+    {"Chapter 4 Challenge of the Bloody Chain", EURO("Kapitel 4 Herausforderung der Bloody Chain", "Chapitre 4 Le d\351fi de Bloody Chain", "Cap\355tulo 4 El desaf\355o de Bloody Chain", "Capitolo 4 La sfida dei Bloody Chain"), "\221\3464\230b \211F\222\210\226\\\221\226\221\260\202\314\222\247\220\355"},
+    {"Chapter 5 Save Jody!", EURO("Kapitel 5 Rette Jody!", "Chapitre 5 Sauvez Jody!", "Cap\355tulo 5 Falcon salva a Jody", "Capitolo 5 Salva Jody!"), "\221\3465\230b \203W\203\207\203f\203B\202\360\213~\202\246!"},
+    {"Chapter 6 Black Shadow's Trap", EURO("Kapitel 6 Black Shadows Falle", "Chapitre 6 Le pi\350ge de Black Shadow", "Cap\355tulo 6 La trampa de Black Shadow", "Capitolo 6 La trappola di Black Shadow"), "\221\3466\230b \203u\203\211\203b\203N\203V\203\203\203h\201[\202\314\343\251"},
+    {"Chapter 7 The F-ZERO Grand Prix", EURO("Kapitel 7 Der F-ZERO Grand Prix", "Chapitre 7 Le Grand Prix F-ZERO", "Cap\355tulo 7 El Grand Prix F-ZERO", "Capitolo 7 Il Gran Premio F-ZERO"), "\221\3467\230b F-ZERO\203O\203\211\203\223\203v\203\212"},
+    {"Chapter 8 Secrets of the Champion Belt", EURO("Kapitel 8 Die Geheimnisse des Siegerg\374rtels", "Chapitre 8 Le secret des ceintures", "Cap\355tulo 8 El secreto de los cinturones", "Capitolo 8 I segreti della cintura del campione"), "\221\3468\230b \203`\203\203\203\223\203s\203I\203\223\203x\203\213\203g\202\314\224\351\226\247"},
+    {"Chapter 9 Finale: Enter the Creators", EURO("Kapitel 9 Finale: Die Sch\366pfer warten auf dich", "Chapitre 9 Finale: l'arriv\351e des cr\351ateurs", "Cap\355tulo 9 Final: los Creadores", "Capitolo 9 Finale: arrivano i creatori"), "\221\3469\230b \221n\221\242\216\345\202\306\202\314\215\305\217I\214\210\220\355"},
+    {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
+    {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
+    {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
+    {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
+    {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
+    {"AX Course %s", EURO("AX Strecke %s", "AX Course %s", "AX Circuito %s", "AX Pista %s"), "AX\203R\201[\203X %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Staff Ghost %s", EURO("Top-Geist %s", "Fant\364me des Cr\351ateurs %s", "Nave fantasma del equipo %s", "Staff Fantasma %s"), "\203X\203^\203b\203t\203S\201[\203X\203g %s"},
+    {"Sounds of %s", EURO("%s Sound", "Musique de %s", "Sonidos de %s", "Suoni di %s"), "%s\202\314\203T\203E\203\223\203h"},
+    {"Sounds of %s", EURO("%s Sound", "Musique de %s", "Sonidos de %s", "Suoni di %s"), "%s\202\314\203T\203E\203\223\203h"},
 }};
 
 extern void fn_1_F7B2C(void *);
@@ -217,11 +224,6 @@ extern void fn_1_FA4D4(void);
 extern void fn_1_FA61C(void);
 extern u32 fn_800793D4(u8 *, u32, u32);
 
-typedef struct {
-    u32 pre[0x3D];
-    u32 fF4;
-    SplineTimeTable *dummy_never_used;
-} Elem_F7A20;
 void fn_1_F7A20(void) {
     s32 i;
 
@@ -1373,8 +1375,13 @@ u32 fn_1_FA5E0(u32 arg0, u32 arg1) {
     return v1;
 }
 // Clears the low flag bit in the spline state.
+/* PAL starts with the spline state flag set; the other releases clear it. */
 void fn_1_FA61C(void) {
+#if VERSION == VERSION_PAL
+    ((u8 *)lbl_1_bss_84420)[0x85] |= 1;
+#else
     ((u8 *)lbl_1_bss_84420)[0x85] &= 0xfe;
+#endif
 }
 // Returns whether the spline state flag is enabled.
 u8 fn_1_FA638(void) {

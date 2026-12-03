@@ -339,7 +339,8 @@ config.libs = [
 #   "mw_version": null|"GC/1.3", "extra_cflags": [...],
 #   "pool_for": {<VERSION>: <replacement pool map>} (optional),
 #   "split_end_for": {<VERSION>: {<section>: <first omitted USA symbol>}} (optional),
-#   "split_resize_for": {<VERSION>: {<section>: [<resized function>, ...]}} (optional)}
+#   "split_resize_for": {<VERSION>: {<section>: [<resized function>, ...]}} (optional),
+#   "split_next_for": {<VERSION>: {<section>: <USA symbol right after the section>}} (optional)}
 # As in dtk-template: "matching" alone is Matching (every version); with "matching_for"
 # it is MatchingFor(*matching_for). Other versions build only the units that match them,
 # from their own symbols.txt (GFZE01 names at their addresses); their splits are the
@@ -471,6 +472,16 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                              f"(its symbols in config/{config.version} do not move together)")
                 d = deltas.pop()
                 end = hi + d + sum(growth for _, _, growth in resizes)
+                # A section whose regional contents grow without a single owning object
+                # (interleaved string literals) ends where the USA object that follows it
+                # starts in the region; both symbol tables must place that object.
+                next_at = u.get("split_next_for", {}).get(config.version, {}).get(sec)
+                if next_at is not None:
+                    us_sec, us_addr, _ = us_syms.get(next_at, (None, 0, 0))
+                    rg_sec, rg_addr, _ = rg_syms.get(next_at, (None, 0, 0))
+                    if resizes or us_sec != sec or rg_sec != sec or us_addr != hi or rg_addr < end:
+                        sys.exit(f"{config.version}: {u['source']} {sec} cannot end at {next_at}")
+                    end = rg_addr
                 moved.append(f"{r.group(1)}{lo + d:08X}{r.group(4)}{end:08X}{r.group(6)}")
             start = min(int(re.search(r"start:0x([0-9A-F]+)", x).group(1), 16) for x in moved)
             body.append((start, f"{u['source']}:\n" + "\n".join(moved)))
