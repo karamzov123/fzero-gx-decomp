@@ -1272,7 +1272,7 @@ def load_records(engine,args):
                     selected is not None and symbol != selected or
                     args.module and symbol.module != args.module or
                     args.max_size is not None and symbol.size > args.max_size or
-                    original_assembly.source_form(unit['source'], symbol.name) != 'c'):
+                    original_assembly.unit_source_form(unit, symbol.name) != 'c'):
                 continue
             state = ledger.get(p.key(symbol))
             if not state or state['status'] != 'matched' or state['link_state'] != 'verified':

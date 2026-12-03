@@ -217,7 +217,6 @@ static inline void cas_set_white(CasColor *c) {
     *c = white;
 }
 
-#pragma opt_common_subs off
 void fn_1_FC51C(void) {
     fn_1_FC60C();
 
@@ -238,7 +237,6 @@ void fn_1_FC51C(void) {
     GXInitTexObj(lbl_1_bss_85204, lbl_1_bss_851E0, 8, 4, 1, 0, 0, 0);
     GXInitTexObjLOD(lbl_1_bss_85204, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
 }
-#pragma opt_common_subs reset
 
 void fn_1_FC60C(void) {
     u8 *tex;

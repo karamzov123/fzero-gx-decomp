@@ -61,10 +61,13 @@ def measure(tree):
     m['asm_units'] = sum(1 for u in code if u.get('asm'))
     m['data_units'] = sum(1 for u in usa if u.get('data'))
     m['pool_remapped_units'] = sum(1 for u in code if u.get('pool'))
-    # R1: REL TU files and how many build as one unit
-    per_tu = collections.Counter(u['tu'] for u in code if u.get('tu'))
+    # R1: active REL source containers, not proof of retail TU boundaries.
+    # Tagged units share a container; direct units no longer carry a tu key.
+    per_tu = collections.Counter((u['module'], u.get('tu') or u['source'])
+                                 for u in code if u['module'] != 'main')
     m['rel_tu_files'] = len(per_tu)
     m['rel_tu_files_one_unit'] = sum(1 for n in per_tu.values() if n == 1)
+    m['rel_tu_files_multi_unit'] = sum(1 for n in per_tu.values() if n > 1)
     # TU maps: mapped functions per executable
     mapped = 0
     for p in tree.files(f'config/{VERSION}'):

@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from . import oracle, tufile, verify
-from .original_assembly import source_form
+from .original_assembly import unit_source_form
 from .carve import carve
 from .context import build_context
 from .ledger import Ledger
@@ -142,7 +142,7 @@ def sync(p: Project) -> Dict[str, int]:
     for u in p.load_units():
         if u["status"] == "matching":
             for s in u.get("symbols", []):
-                form = source_form(u['source'], s, bool(u.get('asm')))
+                form = unit_source_form(u, s)
                 target_status = "matched" if form == 'c' else "asm"
                 key = _key(p, f"{u['module']}:{s}")
                 row = l.get(key) or l.get(s)

@@ -165,7 +165,6 @@ void fn_1_131084(void *arg0, s32 arg1) {
     lbl_1_bss_8CA44 = 4;
 }
 
-#pragma peephole off
 void fn_1_1310B8(void) {
     s32 status = lbl_1_bss_8CA40;
     if (status != -1) {
@@ -175,7 +174,6 @@ void fn_1_1310B8(void) {
     s_cm_slot = 0;
     lbl_1_bss_8CA6C = 0;
 }
-#pragma peephole reset
 
 s32 fn_1_1310E0(void) {
     return lbl_1_bss_8CA40 != -1;

@@ -54,7 +54,7 @@ def measure(project):
                 unknown.append(key)
                 forms['unregistered'] += 1
                 continue
-            forms[original_assembly.source_form(unit['source'], symbol.name, bool(unit.get('asm')))] += 1
+            forms[original_assembly.unit_source_form(unit, symbol.name)] += 1
             if unit.get('status') != 'matching':
                 continue
             path = 'src/' + (unit.get('tu') or unit['source'])

@@ -67,6 +67,11 @@ def source_form(source: str, symbol: str, standalone: bool = False) -> str:
     return 'original-assembly' if 'asm-function' in forms else 'mixed' if forms else 'c'
 
 
+def unit_source_form(unit: dict, symbol: str) -> str:
+    """Classify the tracked source, not the generated unit's output path."""
+    return source_form(unit.get('tu') or unit['source'], symbol, bool(unit.get('asm')))
+
+
 def findings(path: Path, text: str) -> list[tuple[str, int, str]]:
     try:
         relative = path.resolve().relative_to(ROOT).as_posix()

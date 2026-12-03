@@ -2,7 +2,28 @@
 
 This is a living checklist for finishing the USA reconstruction. Update the relevant row in the same change that resolves it, with a commit or PR link and the evidence used to close it. A passing retail hash is required, but it does not by itself establish original source form or the absence of compiler workarounds. See [assembly policy](ASM_POLICY.md).
 
-## Measured baseline
+## Current audit: 2026-12-03, `209a5c4a38f702d65f48ad465f0c79f9a33a84c0`
+
+Fresh Ninja builds and independent DTK checksum checks passed 16/16 targets each for GFZE01, GFZP01 and GFZJ01; lint reported zero findings. USA objdiff reports 7,351/7,351 exact functions and 2,937,044/2,937,044 exact code bytes. Its object-level data match is 5,054,521/5,068,409 bytes (99.73%); that is not the linked-image checksum or a measure of typed ownership. Regional checksum success can include retail fallback.
+
+| Track | Observation at the pinned revision | Next action |
+| --- | --- | --- |
+| Source form | All 7,351 known nonzero-size functions have built matching registrations: 7,157 C (2,901,792 bytes), 177 reviewed original CodeWarrior asm, 12 standalone asm and 5 mixed C/asm. This uses tracked TU paths for assembly review, including generated `car.c` and `dct_fsri.c` fragments. The committed ledger snapshot lags actual source form: `honest --snapshot` gives 7,144 authored C credits after classification, with 13 built C functions still missing snapshot credit and 4 reviewed asm functions still carrying ledger C status. | Keep registry form, built coverage and snapshot credit separate; reconcile on the authoritative ledger only when coordinated with its owner. Use the [per-symbol origin inventory](US_ASSEMBLY_INVENTORY.csv); the five `mixed-review` candidates remain, not all 12 standalone entries. |
+| R1: map and collapse | 181/210 active REL source containers are one-unit (29 split, down from 63 at `6ee7a4ced`); 267/268 DOL draft text-map entries touch just one unit. A source container or one-unit count is not evidence of a retail boundary. REL maps contain 4,905 listed functions; the DOL text map lists 2,230 plus a separate [15-function `.init` map](../state/tumap/GFZE01_main_init.json). | `main_rel` has 16 of the 29 split containers. Start with one `ghost.c` or `sel_static_disp.c` shared-base cohort (each 40 units, 30 pooled), or do the bounded `profile` boundary/ABI job independently (19 units, 14 pooled in `profile.c`). |
+| R2/R3: ownership and build independence | Since `6ee7a4ced`, matching code units fell 1,139 → 1,001, pool remaps 494 → 399, standalone data units 605 → 528, and `noprologue` tags 780 → 653. These overlap; packing data imports does not grant ownership to the original TU. | Automate grouping of failed section-adoption probes and rerun only after a change to a relevant TU, declaration, split, compiler profile or relocation binding. Prove initialized bytes, BSS extents, and every binding. DOL `AXOut.c` / `AXVPB.c` self-references and REL `ranking.c` BSS extent are concrete leads, not ready candidates. |
+| R4/R5/R7: platform and interfaces | REL lexical review signals include 11 hardware literals, 4 direct intrinsic calls, 51 address-to-integer casts and 60 unknown-field views; these are not audited defects. | Consolidate shared declarations while fixing the next TU; do not run unconditional cast or signature rewrites across unrelated owners. |
+| R6: devices | Census: 566 marked locations, 211 known primer owners and 405 unique owners in the confirmed-debt categories (238 in `main_rel`). These are overlapping indicators, not a device-free C percentage. | Prefer eliminating a proven typed-ownership or source-shape blocker over stripping whole classes of pragmas. |
+
+Reproducible sweep results in a GFZE01-configured isolated worktree:
+
+- `python3 tools/consolidate/nopro_retire.py --fix`: 289 units probed, zero retirable blocks, zero baseline failures. Do not rerun unchanged declarations.
+- `python3 tools/consolidate/adopt_pool.py`: 35 section rejections and zero ready transfers; 10 ambiguous bases, 10 range/alignment rejects, 5 byte/relocation mismatches, 5 external consumers, 2 unresolved self-references, 2 missing bases and 1 extent mismatch. Use individual diagnostics to choose the next data-owner proof.
+- `python3 tools/consolidate/devprobe.py`: 211 marked-site probes produced no unchanged candidate; 9 regional-only sites were outside the configured unit set. `python3 tools/consolidate/pragma_prune.py` found two redundant unmarked setters: `opt_common_subs` in `main_rel:fn_1_FC51C` and `peephole` in `main_rel:fn_1_1310B8`. The audit batch removes both setter/reset pairs after MWCC object-equivalence checks and regional gates; that is not two newly matched or fully natural functions.
+- `python3 tools/fzgx.py tu-check -v rel/profile/profile.c`: the raw whole-file compile first hits a duplicate `struct ProfileSub`. `tutruth --dry-run --repair-budget 0` got as far as a callback-type conflict (`lbl_1_bss_7167C = fn_16_96C`) in the proposed shared prologue, while retaining all 19 existing exact units across USA/Japan. Check the recorded split at `.text 0x2560` and prove the prototype and data views on each side. Neither result is a whole-TU match.
+
+The pragma sweep's before/after objects are byte-identical under the actual regional Ninja profiles: `bg_cas_c.c` in all three regions, `custom_memcard.c` in USA only (unchanged retail fallback elsewhere). This closes the `fn_1_1310B8` peephole item below; its pre-existing objdiff operand discrepancy is not a new match.
+
+## Historical source-form baseline
 
 Source baseline: `cf69ca45b2de3c6c7120f4fcf546ef1d4d8c70c9` plus the conversion of four DOL `mixed-review` standalone `.s` units (`PPCMffpscr`, `PPCMtfpscr`, `fn_800071B8`, `fn_80007664`) to genuine mixed C + inline `asm` in this batch, built against the original USA inputs. All 16 targets match (`16 files OK`); 7,159 of 7,351 functions have compiled C credit (`192` functions outside C credit: `mixed=5`, `original-assembly=5`, `standalone-assembly=182`), with 13 of 16 modules at full C credit and zero functions credited without compiled C credit. C credit is not a certified device-free natural-C total.
 
@@ -16,13 +37,13 @@ Source baseline: `cf69ca45b2de3c6c7120f4fcf546ef1d4d8c70c9` plus the conversion 
 
 In the `fzgx devicecensus` run after retiring all 6 `.fzgxpool` primer blocks in `bg_san.c` and all 8 `mwcc_pool` maps (`1,373 -> 1,365`): `marked-warning` has 104 explicit spots (61 owner functions, 1 unassigned), `layout-primer-function` has 9,581 spots (858 owner functions across 133 files, down from 864 across 134 files), and the known marked/dead-write/primer/tagged-staging owner-function union is 918 (down from 924). Counts overlap and are not an exhaustive device backlog. Ordinary uses of `volatile`, pragmas, or one-field types are review signals, not defects by themselves. Data ownership and native translation-unit boundaries are separate review tracks; this baseline does not certify their completion.
 
-## Worklist
+## Source-origin and TU worklist
 
 | Status | Work | Evidence / next action |
 | --- | --- | --- |
 | Verified | USA binary parity | Keep all 16 checks green on each landed change (`16 files OK`). |
-| Blocked | `main_rel` font: `fn_1_4B6D4`, `fn_1_4B788` | [Font probe](findings/gfze01-main-rel-assembly-frontier.md#font-pair-follow-up). Reopen on evidence of how the entry scheduler moves an independent `lis` before `stwu`; do not repeat ordinary source spelling or compiler-flag sweeps. |
-| Closed (`evidenced-assembly`) | `main_rel` curve: `fn_1_9DFB8` | [Origin audit](findings/gfze01-main-rel-assembly-frontier.md#curve-evaluator-fn_1_9dfb8-origin-audit-evidenced-assembly): six `bCC+` hints (`0/7,159` in C), two `xor rX, rX, rX`, locked-cache `0xE000019C` reads via clobbered `r6`, dead branch preserved after `b`. Retain `.s`. |
+| Closed (C form) | `main_rel` font: `fn_1_4B6D4`, `fn_1_4B788` | `2931d8322` closed the [font probe](findings/gfze01-main-rel-assembly-frontier.md#font-pair-follow-up) with the native `font.c` TU under GC/2.5 and `-fp_contract off`. This does not close the TU's entire device audit. |
+| Closed (`evidenced-assembly`) | `main_rel` curve: `fn_1_9DFB8` | Retained as reviewed CodeWarrior asm in `background_b.c` (`19a2dbe0a`); see the [origin audit](findings/gfze01-main-rel-assembly-frontier.md#curve-evaluator-fn_1_9dfb8-origin-audit-evidenced-assembly). |
 | Closed (`evidenced-assembly`) | `movie_module`: `fn_12_52E8`, `fn_12_12564`, `fn_12_33664`, `fn_12_33698` | [Movie GQR audit](findings/gfze01-assembly-origin-audit.md#movie-gqr): frameless `GQR2`–`GQR7` `mtspr`/`mfspr` leaves (`li; oris; mtspr`); MWCC `GC/1.3.2` has no `__mtspr`/`__mfspr` builtins. |
 | Audited (`mixed-review`) | `movie_module`: `fn_12_D0B8`, `fn_12_3CB74`, `fn_12_3D144` | [Movie middleware audit](findings/gfze01-assembly-origin-audit.md#movie-middleware): MWCC C prologues and outer loops wrapping inline `asm` (`HID2`/`dcbi`/`dcbz_l` locked-cache setup; `GQR4` + `dcbz` + paired-single YCC420->ARGB8888 kernels). `fn_12_D0B8` already calls `DCT_FsriInit` cleanly on `main`. |
 | Audited (170 `evidenced-assembly`, 2 `mixed-review`, 4 closed) | `main`: 176 standalone assembly functions | [DOL origin audit](findings/gfze01-assembly-origin-audit.md#main-dol-176-audited---170-evidenced-assembly-6-mixed-review) and [symbol inventory](US_ASSEMBLY_INVENTORY.csv): 0 `needs-origin-review` remaining; `PPCMffpscr`, `PPCMtfpscr`, `fn_800071B8`, and `fn_80007664` converted to verified mixed C + inline `asm` registered in `config/original_assembly.json`; 2 `mixed-review` candidates remaining (`fn_8003AB08`, `fn_8003B010`), 170 `evidenced-assembly` across 14 SDK/TRK/runtime/AV/audio families. |
@@ -54,11 +75,12 @@ From the built GFZE01 checkout being audited:
 
 ```sh
 python3 configure.py
-ninja build/GFZE01/ok
+ninja
 build/tools/dtk shasum -q -c config/GFZE01/build.sha1
 python3 tools/fzgx.py lint
 python3 tools/fzgx.py honest --snapshot --closure
 python3 tools/fzgx.py devicecensus
+python3 tools/scope_metrics.py --rev HEAD
 ```
 
 Record the audited commit before changing counts. In the symbol inventory use `needs-origin-review`, `blocked`, `evidenced-assembly`, `mixed-review`, or `closed`; retain closed rows with a link or commit in the evidence column, and keep the headline counts tied to a fresh build rather than the number of rows. When picking up work, note the module-qualified symbols and discovery or compiler experiment you are testing. To close an item, record the chosen source form and origin evidence, exact object/relocation results where applicable, sibling/TU checks, the linked hashes, lint, and the landing commit. For device families, record which functions remain affected, not just the number of warning comments removed.

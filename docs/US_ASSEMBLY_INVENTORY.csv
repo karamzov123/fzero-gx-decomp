@@ -181,13 +181,17 @@ main,mathutil_mtxA_rotate_y,140,standalone-assembly,evidenced-assembly,docs/find
 main,mathutil_mtxA_rotate_z,116,standalone-assembly,evidenced-assembly,docs/findings/gfze01-assembly-origin-audit.md#av-mathutil
 main,mathutil_quat_mult,116,standalone-assembly,evidenced-assembly,docs/findings/gfze01-assembly-origin-audit.md#av-mathutil
 main,u_gxutil_upload_some_mtx,140,standalone-assembly,evidenced-assembly,docs/findings/gfze01-assembly-origin-audit.md#av-gxutil
-main_rel,fn_1_4B6D4,180,standalone-assembly,blocked,docs/findings/gfze01-main-rel-assembly-frontier.md#font-pair-follow-up
-main_rel,fn_1_4B788,180,standalone-assembly,blocked,docs/findings/gfze01-main-rel-assembly-frontier.md#font-pair-follow-up
-main_rel,fn_1_9DFB8,404,standalone-assembly,evidenced-assembly,docs/findings/gfze01-main-rel-assembly-frontier.md#curve-evaluator-fn_1_9dfb8-origin-audit-evidenced-assembly
-movie_module,fn_12_12564,40,standalone-assembly,evidenced-assembly,docs/findings/gfze01-assembly-origin-audit.md#movie-gqr
+main,fn_80078344,28,original-assembly,evidenced-assembly,3e3097b9f and config/original_assembly.json
+main,func_8008D6BC,24,original-assembly,evidenced-assembly,3e3097b9f and config/original_assembly.json
+main_rel,fn_1_4B6D4,180,c,closed,2931d8322 (GC/2.5 font.c)
+main_rel,fn_1_4B788,180,c,closed,2931d8322 (GC/2.5 font.c)
+main_rel,fn_1_892CC,28,original-assembly,evidenced-assembly,24482d538 and config/original_assembly.json
+main_rel,fn_1_892E8,20,original-assembly,evidenced-assembly,24482d538 and config/original_assembly.json
+main_rel,fn_1_9DFB8,404,original-assembly,evidenced-assembly,19a2dbe0a and docs/findings/gfze01-main-rel-assembly-frontier.md#curve-evaluator-fn_1_9dfb8-origin-audit-evidenced-assembly
+movie_module,fn_12_12564,40,original-assembly,evidenced-assembly,209a5c4a3 and docs/findings/gfze01-assembly-origin-audit.md#movie-gqr
 movie_module,fn_12_33664,52,standalone-assembly,evidenced-assembly,docs/findings/gfze01-assembly-origin-audit.md#movie-gqr
 movie_module,fn_12_33698,52,standalone-assembly,evidenced-assembly,docs/findings/gfze01-assembly-origin-audit.md#movie-gqr
 movie_module,fn_12_3CB74,1488,standalone-assembly,mixed-review,docs/findings/gfze01-assembly-origin-audit.md#movie-middleware
 movie_module,fn_12_3D144,1248,standalone-assembly,mixed-review,docs/findings/gfze01-assembly-origin-audit.md#movie-middleware
-movie_module,fn_12_52E8,16,standalone-assembly,evidenced-assembly,docs/findings/gfze01-assembly-origin-audit.md#movie-gqr
+movie_module,fn_12_52E8,16,original-assembly,evidenced-assembly,4d45d5d99 and docs/findings/gfze01-assembly-origin-audit.md#movie-gqr
 movie_module,fn_12_D0B8,884,standalone-assembly,mixed-review,docs/findings/gfze01-assembly-origin-audit.md#movie-middleware

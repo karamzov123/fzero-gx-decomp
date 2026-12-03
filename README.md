@@ -52,7 +52,7 @@ use the same definitions:
 | Requirement | 2026-11-20 | 2026-11-30 |
 |---|---|---|
 | TU map | RELs: 14 `tus.json` covering 4,074 functions; DOL: none | Every executable mapped: all RELs (4,905 functions; `movie_module` from the CRI Sofdec link order, `sample` provisional) and the DOL (2,230 functions in 268 TUs, plus a `.init` map); some boundaries and names are inferred and say so |
-| R1: one unit per TU | 3,214 code units; 13 of 69 REL TU files build as one unit; 1,095 `noprologue` blocks | 1,139 code units; 95 of 158 REL TU files and 267 of 268 DOL TUs build as one unit; 780 `noprologue` blocks (86 in regional files; the earlier figure of 603 measures 714 at its own revision) |
+| R1: one unit per TU | 3,214 code units; 56 split REL source containers; 1,095 `noprologue` blocks | 1,139 code units; 63 split REL source containers and 267 of 268 DOL text-map entries touching one unit; 780 `noprologue` blocks (86 in regional files) |
 | R2/R3: data ownership, build independence | 4,565 data units; 1,214 pool-remapped units; `.fzgxpool` primers in 142 files; 8,684 scaffolding names | 605 data units; 494 pool-remapped units; primers in 86 files; 4,664 scaffolding names |
 | R4: platform boundary (REL source) | 338 hardware-address literals; 675 MWCC intrinsic calls | 12 literals; 4 intrinsic calls |
 | R5: portable game C (REL source) | 404 address-to-integer casts; 274 pointer views of `unk_` fields | 49 casts; 60 views |

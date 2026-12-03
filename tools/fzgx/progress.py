@@ -33,7 +33,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 from .project import ROOT
-from .original_assembly import source_form
+from .original_assembly import unit_source_form
 
 CONFIG = ROOT / "config" / "GFZE01"
 RANGE_RE = re.compile(r"start:(0x[0-9A-Fa-f]+)\s+end:(0x[0-9A-Fa-f]+)")
@@ -179,7 +179,7 @@ def state(module: str, symbol: str) -> dict:
         "registered": rec is not None,
         "compiled": gen_built(rec),
         "unit": rec.get("source") if rec else None,
-        "source_form": source_form(rec['source'], symbol, bool(rec.get('asm'))) if rec else None,
+        "source_form": unit_source_form(rec, symbol) if rec else None,
     }
 
 
@@ -225,7 +225,7 @@ def measure(status: Optional[Dict[str, str]] = None) -> dict:
             key = qualified if multiplicity[symbol] > 1 else symbol
             r = rec.get(qualified)
             credited = status.get(qualified, status.get(key)) == "matched"
-            form = source_form(r['source'], symbol, bool(r.get('asm'))) if r else None
+            form = unit_source_form(r, symbol) if r else None
             rows.append({
                 "module": module, "symbol": key, "size": size,
                 "credited": credited,
