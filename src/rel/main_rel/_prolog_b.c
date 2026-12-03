@@ -2137,10 +2137,12 @@ void fn_1_3CF0(struct fn_1_3CF0_Mgr *buf, u32 count) {
 /* fzgx:end fn_1_3CF0 */
 
 /* fzgx:begin fn_1_3F8C */
+#include "rel/main_rel/task.h"
+
 typedef struct Fn1_3F8C_Entry Fn1_3F8C_Entry;
 
 struct Fn1_3F8C_Entry {
-    void *func;
+    TaskCallback func;
     void *arg;
     Fn1_3F8C_Entry *next;
     Fn1_3F8C_Entry *prev;
@@ -2148,7 +2150,7 @@ struct Fn1_3F8C_Entry {
     u32 stamp;
     u32 reserved18;
     u32 reserved1c;
-    char *name;
+    const char *name;
 };
 
 typedef struct Fn1_3F8C_Table {
@@ -2157,7 +2159,7 @@ typedef struct Fn1_3F8C_Table {
 } Fn1_3F8C_Table;
 
 // Retrieves an entry from the free list and links it into the indexed list.
-s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority) {
+s32 fn_1_3F8C(const char *name, TaskCallback callback, void *context, u32 priority) {
     Fn1_3F8C_Table *table = (Fn1_3F8C_Table *)lbl_1_bss_DAC;
     Fn1_3F8C_Entry *entry = table->head;
     u8 *slot;
@@ -2172,8 +2174,8 @@ s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority) {
     link = *(Fn1_3F8C_Entry **)(slot + 0x18);
     entry->next = link->next;
     entry->prev = *(Fn1_3F8C_Entry **)(slot + 0x18);
-    entry->arg = arg;
-    entry->func = func;
+    entry->arg = context;
+    entry->func = callback;
     entry->reserved18 = 0;
     entry->reserved1c = 0;
     entry->name = name;
@@ -2235,7 +2237,8 @@ u32 fn_1_4060(void) {
 /* fzgx:end fn_1_4060 */
 
 /* fzgx:begin fn_1_407C */
-typedef u32 (*fn_1_407C_Fn0)(u32);
+#include "rel/main_rel/task.h"
+
 struct fn_1_407C_lbl_1_bss_DAC {
     s32 unk_0;
 };
@@ -2251,7 +2254,7 @@ void fn_1_407C(s32 arg_sp0) {
     u8 temp_r28;
     s32 var_r27;
     void *var_r24;
-    s32 (*temp_r23)(s32);
+    TaskCallback temp_r23;
 
     var_r27 = 0;
     temp_r30 = (*(struct fn_1_407C_lbl_1_bss_DAC *)&lbl_1_bss_DAC).unk_0;
@@ -2262,13 +2265,13 @@ void fn_1_407C(s32 arg_sp0) {
         if (!(temp_r29 & (1 << var_r27))) {
             var_r24 = (*(void **)((u8 *)((*(void **)((var_r31) + 24))) + 8));
             while (var_r24 != NULL) {
-                temp_r23 = (s32 (*)(s32))(*(s32 (**)(s32))(var_r24));
+                temp_r23 = *(TaskCallback *)var_r24;
                 (*(void **)((temp_r30) + 8)) = var_r24;
                 (*(struct fn_1_407C_lbl_1_bss_DAC *)&lbl_1_bss_DAC).unk_0 = temp_r30;
                 (*(struct fn_1_407C_lbl_1_bss_DA8 *)&lbl_1_bss_DA8).unk_0 = temp_r30;
                 if (((temp_r28 == 0) || ((u8) (temp_r28 & (*(s32 *)((u8 *)(var_r24) + 20))) != 0)) && (temp_r23 != NULL)) {
                     fn_1_3BDC(5U);
-                    temp_r23(*(s32 *)((u8 *)(var_r24) + 4));
+                    temp_r23(*(void **)((u8 *)var_r24 + 4));
                     (*(s32 *)((u8 *)(var_r24) + 28)) = ((*(s32 *)((u8 *)(var_r24) + 28)) + fn_1_3C18(5));
                 }
                 (*(struct fn_1_407C_lbl_1_bss_DAC *)&lbl_1_bss_DAC).unk_0 = temp_r30;
