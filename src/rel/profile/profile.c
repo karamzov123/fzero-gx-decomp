@@ -238,8 +238,8 @@ struct _epilog_lbl_801A6410 {
 
 struct _epilog_lbl_16_bss_0 {
     u8 pad_0[0x14C];
-    u32 unk_14C;
-    u32 unk_150;
+    struct fn_1_3CF0_Mgr *unk_14C;
+    struct fn_1_3CF0_Mgr *unk_150;
 };
 
 typedef struct Sig_fn_1_8D168_Fn1_8D168State {
@@ -483,8 +483,8 @@ extern void fn_16_A34(void);
 extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_1_4BB0(void);
 extern void fn_8006CE1C(f32 alpha);
-extern void fn_1_3CF0(u32, u32);
-extern u32 fn_1_435C(u32 value);
+#include "rel/main_rel/task_manager.h"
+
 
 extern u32 fn_1_7BA08(u16 maxLights, u16 maxSpecs, u16 maxSets);
 extern void fn_1_7BA48(u8 *buf);
@@ -496,7 +496,7 @@ extern void fn_1_8CED0(void *, u16, u16);
 extern void fn_1_8D0A4(void *);
 extern void fn_1_545B8(void);
 extern void fn_1_7BAF8(u8 *buf);
-extern u32 lbl_16_bss_150;
+#include "rel/profile/data/task_managers.h"
 extern s32 lbl_16_bss_21C;
 extern s16 lbl_16_bss_B060[41];
 extern s16 lbl_16_bss_B0B2;
@@ -529,9 +529,9 @@ extern s16 lbl_1_bss_962;
 extern ProfileModeCallback lbl_1_bss_71688;
 extern ProfileModeCallback lbl_1_bss_7168C;
 extern u16 lbl_1_bss_968;
-extern u32 lbl_16_bss_14C;
+#include "rel/profile/data/task_managers.h"
 extern void fn_1_3CC4();
-extern void fn_1_407C(s32 arg_sp0);
+extern void fn_1_407C(void);
 extern struct fn_16_B24_lbl_1_bss_6EAD0 lbl_1_bss_6EAD0;
 extern void fn_16_4E90(void *context);
 extern void fn_1_A1588(void *h, u8 track);
@@ -756,12 +756,12 @@ extern void fn_16_A34(void);
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_4BB0(void);
 extern void fn_8006CE1C(f32);
-extern u32 fn_1_45D0(u32, u32, const char *, int);
-extern void fn_1_3CF0(u32, u32);
-extern u32 fn_1_435C(u32);
-extern s32 fn_1_3F8C(const char *, void (*)(void), u32, u32);
+#include "rel/main_rel/heap.h"
+#include "rel/main_rel/task_manager.h"
+/* Startup still registers DrawOrdSys, also called directly without a context. */
+extern s32 fn_1_3F8C(const char *, void (*)(), void *, u32);
 extern u32 fn_1_7BA08(u16, u16, u16);
-extern void fn_1_7BA48(u32);
+extern void fn_1_7BA48(u8 *buf);
 extern void fn_1_A0680(void);
 extern void fn_1_47F74(s32);
 extern void fn_1_411A4(u32);
@@ -769,7 +769,7 @@ extern u16 fn_1_A5D88(void);
 extern void fn_1_8CED0(void *, u16, u16);
 extern void fn_1_8D0A4(void *);
 extern void fn_1_545B8(void);
-extern void fn_1_7BAF8(void);
+extern void fn_1_7BAF8(u8 *buf);
 
 /* The TU's .data: each pilot's biography (6 languages x 2048) and machine text
  * ([2][6][64]) is its own object, so MWCC addresses them off one section base. */
@@ -2695,20 +2695,20 @@ static u8 fzgx_pool_gap_82B00[0xF8] = {0};
 #pragma explicit_zero_data reset
 
 /* The TU's own .bss objects (lbl_16_bss_0 is their section base in retail). */
-static u32 fzgx_obj_lbl_16_bss_0;
+static u8 *fzgx_obj_lbl_16_bss_0;
 static char *bioText[41];
 static char *machineText[41];
-static u32 drawOrdHeap;
-static u32 lightHeap;
+static struct fn_1_3CF0_Mgr *drawOrdHeap;
+static struct fn_1_3CF0_Mgr *lightHeap;
 static ProfileSlot slots[2];
 
 #pragma section RX ".fzgxpool"
 __declspec(section ".fzgxpool") void fzgx_bss_layout__prolog(volatile u32 *w) { /* volatile keeps every reference */
-    w[0] = fzgx_obj_lbl_16_bss_0;
+    w[0] = (u32)fzgx_obj_lbl_16_bss_0;
     w[0] = (u32)bioText[0];
     w[0] = (u32)machineText[0];
-    w[0] = drawOrdHeap;
-    w[0] = lightHeap;
+    w[0] = (u32)drawOrdHeap;
+    w[0] = (u32)lightHeap;
     w[0] = slots[0].pad_0[0];
 }
 #pragma section RX ".text"
@@ -2890,7 +2890,7 @@ void _prolog(void) {
 /* fzgx:begin _epilog noprologue */
 #include "types.h"
 #include "rel/profile/profile_state.h"
-extern u32 lbl_16_bss_150;
+#include "rel/profile/data/task_managers.h"
 extern s32 lbl_16_bss_21C;
 extern s16 lbl_16_bss_B060[41];
 extern s16 lbl_16_bss_B0B2;
@@ -2906,7 +2906,7 @@ void fn_16_B24(void);
 void fn_16_CAC(void);
 void fn_16_DC8(void);
 s16 fn_16_E20(void);
-extern s32 fn_1_4A00();
+extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 extern s32 fn_1_4C10();
 extern s32 fn_1_F7BE4();
 
@@ -2918,13 +2918,13 @@ typedef struct Sig_fn_1_8D168_Fn1_8D168State {
 
 struct _epilog_lbl_16_bss_0 {
     u8 pad_0[0x14C];
-    u32 unk_14C;
-    u32 unk_150;
+    struct fn_1_3CF0_Mgr *unk_14C;
+    struct fn_1_3CF0_Mgr *unk_150;
 };
 #include "rel/profile/data/lbl_16_bss_0.h"
 extern int lbl_801A6410;
 extern u32 fn_1_412A0(u32);
-extern u32 fn_1_435C(u32);
+#include "rel/main_rel/task_manager.h"
 extern s32 fn_1_467F4(void);
 extern u32 fn_1_A0AA4(void);
 extern u32 lbl_16_data_82BF8;
@@ -3058,9 +3058,9 @@ void fn_16_96C(void) {
 /* fzgx:begin fn_16_9EC noprologue */
 /* --- rel/profile/fn_16_9EC.c --- */
 
-extern struct fn_16_9EC_lbl_16_bss_14C lbl_16_bss_14C;
-extern u32 fn_1_3CC4(u32);
-extern u32 fn_1_407C(u32);
+#include "rel/profile/data/task_managers.h"
+extern void fn_1_3CC4(void);
+extern void fn_1_407C(void);
 
 struct fn_16_9EC_lbl_16_bss_14C {
     u32 unk_0;
@@ -3070,12 +3070,11 @@ struct fn_16_9EC_lbl_16_bss_150 {
 };
 
 void fn_16_9EC(void) {
-    u32 t0, t1, t3;
-    t0 = fn_1_435C(lbl_16_bss_14C.unk_0);
-    t1 = fn_1_407C(t0);
-    fn_1_3CC4(t1);
-    t3 = fn_1_435C(lbl_16_bss_150);
-    fn_1_407C(t3);
+    fn_1_435C(lbl_16_bss_14C);
+    fn_1_407C();
+    fn_1_3CC4();
+    fn_1_435C(lbl_16_bss_150);
+    fn_1_407C();
 }
 /* fzgx:end fn_16_9EC */
 
@@ -20267,8 +20266,8 @@ extern u8 *fn_1_12D254(s32, s32);
 extern s32 fn_1_465D0(u8 *, s32);
 extern s16 fn_1_12CCB0(s16, s16);
 extern s16 fn_1_46B44(u32, u32);
-extern u32 fn_1_435C(u32);
-extern void fn_1_4A00(s32, u8, u32);
+#include "rel/main_rel/task_manager.h"
+extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 #include "rel/main_rel/task.h"
 extern s32 fn_1_80CC4(s32, s32, s32, void *);
 extern void fn_80008BEC(void *, int, u32);
@@ -20280,10 +20279,10 @@ extern void fn_1_47F74(s32);
 extern u32 fn_1_A1964(u32);
 
 /* The TU's own .bss objects (lbl_16_bss_0 is their section base in retail). */
-static u32 fzgx_obj_lbl_16_bss_0;
+static u8 *fzgx_obj_lbl_16_bss_0;
 static char *lbl_16_bss_0__fzgx_offset_4[41];
 static u8 fzgx_pool_fzgx_bss_A8[0xA8];
-static u32 lbl_16_bss_150__fzgx_offset_0;
+static struct fn_1_3CF0_Mgr *lbl_16_bss_150__fzgx_offset_0;
 static struct Panel lbl_16_bss_154__fzgx_offset_0;
 static u8 fzgx_pool_fzgx_bss_200[0x1C];
 static s32 lbl_16_bss_21C__fzgx_offset_0;
@@ -20292,10 +20291,10 @@ static s32 lbl_16_bss_21C__fzgx_offset_0;
 static const u32 fzgx_pool_table_4[1] = { 0 };
 #pragma section RX ".fzgxpool"
 __declspec(section ".fzgxpool") void fzgx_pool_primer(volatile f32 *o, volatile f64 *d, volatile u32 *w) { /* volatile keeps every reference */
-    w[0] = fzgx_obj_lbl_16_bss_0;
+    w[0] = (u32)fzgx_obj_lbl_16_bss_0;
     w[0] = (u32)lbl_16_bss_0__fzgx_offset_4[0];
     w[0] = fzgx_pool_fzgx_bss_A8[0];
-    w[0] = lbl_16_bss_150__fzgx_offset_0;
+    w[0] = (u32)lbl_16_bss_150__fzgx_offset_0;
     o[0] = lbl_16_bss_154__fzgx_offset_0.depth;
     w[0] = fzgx_pool_fzgx_bss_200[0];
     w[0] = lbl_16_bss_21C__fzgx_offset_0;
@@ -37347,13 +37346,13 @@ extern s16 fn_1_12C930(s16);
 extern void fn_1_8F198(void *, s32, u32, u32);
 extern int fn_1_41488(StringTable *, const char *);
 extern void fn_1_933D8(void *, Slot *, u16);
-extern u32 fn_1_435C(u32);
+#include "rel/main_rel/task_manager.h"
 #include "rel/main_rel/task.h"
 extern void fn_1_8F62C(void *context);
 extern s16 fn_1_12CCB0(s16, s16);
 extern s32 fn_1_12CB04(s16);
 extern int fn_1_4C10(void);
-extern void fn_1_4A00(s32, u8, u32);
+extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 extern int sprintf(char *, const char *, ...);
 extern char *strcpy(char *, const char *);
 
@@ -37362,8 +37361,8 @@ extern char *strcpy(char *, const char *);
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 u32 lbl_16_bss_0[42];
 u32 lbl_16_bss_A8[41];
-u32 lbl_16_bss_14C;
-u32 lbl_16_bss_150;
+struct fn_1_3CF0_Mgr *lbl_16_bss_14C;
+struct fn_1_3CF0_Mgr *lbl_16_bss_150;
 u32 lbl_16_bss_154[50];
 s32 lbl_16_bss_21C;
 u32 lbl_16_bss_220[11152];
@@ -37536,7 +37535,7 @@ struct ProfileBss220Elem {
 extern struct ProfileBss8B614 lbl_1_bss_8B614;
 extern struct ProfilePad9F8 lbl_1_bss_9F8[];
 extern struct ProfileBss220Elem lbl_16_bss_220[];
-extern u32 lbl_16_bss_150;
+#include "rel/profile/data/task_managers.h"
 #include "rel/profile/data/lbl_16_data_82B00.h"
 extern const f32 lbl_16_rodata_0[22];
 void fn_16_18CC(void);
@@ -37552,7 +37551,7 @@ s32 fn_16_24FC(void);
 void fn_16_2528(void);
 #include "rel/main_rel/task.h"
 extern void fn_1_426C(u32);
-extern u32 fn_1_4A00();
+extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 
 /* --- rel/profile/fn_16_18CC.c --- */
 #include "rel/profile/data/lbl_16_data_0.h"
@@ -37592,9 +37591,9 @@ struct fn_16_18CC_lbl_16_bss_220_elem {
     u8 pad_328[0x118];
 };
 
-extern u32 lbl_16_bss_14C;
+#include "rel/profile/data/task_managers.h"
 
-extern u32 fn_1_435C(u32);
+#include "rel/main_rel/task_manager.h"
 extern void fn_1_8F494(Sig_fn_1_8F494_Fn1_8F494_Object *);
 extern s32 fn_1_12CB04(s16);
 extern void fn_1_48140(int);

@@ -2,11 +2,11 @@
 #include "types.h"
 
 extern u32 lbl_1_bss_DA8;
-extern u32 lbl_1_bss_DAC;
+#include "rel/main_rel/task_manager.h"
 
 
 
-__declspec(section ".data") u32 lbl_1_bss_DAC __attribute__((aligned(4)));
+__declspec(section ".data") void *lbl_1_bss_DAC __attribute__((aligned(4)));
 
 
 

@@ -45188,31 +45188,11 @@
     "align": 4,
     "declarations": [
       {
-        "declaration": "u32 lbl_1_bss_DAC",
-        "path": "src/rel/main_rel/_prolog.c"
-      },
-      {
-        "declaration": "u32 lbl_1_bss_DAC",
-        "path": "src/rel/main_rel/_prolog.c"
-      },
-      {
-        "declaration": "u32 lbl_1_bss_DAC",
-        "path": "src/rel/main_rel/_prolog.c"
-      },
-      {
-        "declaration": "struct fn_1_3CF0_Mgr *lbl_1_bss_DAC",
-        "path": "src/rel/main_rel/_prolog.c"
-      },
-      {
-        "declaration": "Manager *lbl_1_bss_DAC",
-        "path": "src/rel/main_rel/_prolog.c"
-      },
-      {
-        "declaration": "u32 lbl_1_bss_DAC",
-        "path": "src/rel/main_rel/_prolog.c"
+        "declaration": "void *lbl_1_bss_DAC",
+        "path": "include/rel/main_rel/task_manager.h"
       }
     ],
-    "definition": "u32 lbl_1_bss_DAC",
+    "definition": "void *lbl_1_bss_DAC",
     "method": "declared-bss",
     "module": "main_rel",
     "references": [
@@ -163533,15 +163513,11 @@
     "align": 4,
     "declarations": [
       {
-        "declaration": "u32 lbl_16_bss_14C",
-        "path": "src/rel/profile/fn_16_18CC.c"
-      },
-      {
-        "declaration": "struct fn_16_9EC_lbl_16_bss_14C lbl_16_bss_14C",
-        "path": "src/rel/profile/fn_16_9EC.c"
+        "declaration": "struct fn_1_3CF0_Mgr *lbl_16_bss_14C",
+        "path": "include/rel/profile/data/task_managers.h"
       }
     ],
-    "definition": "u32 lbl_16_bss_14C",
+    "definition": "struct fn_1_3CF0_Mgr *lbl_16_bss_14C",
     "method": "declared-bss",
     "module": "profile",
     "references": [
@@ -163564,47 +163540,11 @@
     "align": 16,
     "declarations": [
       {
-        "declaration": "u32 lbl_16_bss_150",
-        "path": "src/rel/profile/fn_16_18CC.c"
-      },
-      {
-        "declaration": "u32 lbl_16_bss_150",
-        "path": "src/rel/profile/fn_16_1F1C.c"
-      },
-      {
-        "declaration": "struct fn_16_2054_lbl_16_bss_150 lbl_16_bss_150",
-        "path": "src/rel/profile/fn_16_2054.c"
-      },
-      {
-        "declaration": "struct fn_16_2328_lbl_16_bss_150 lbl_16_bss_150",
-        "path": "src/rel/profile/fn_16_2328.c"
-      },
-      {
-        "declaration": "u32 lbl_16_bss_150",
-        "path": "src/rel/profile/fn_16_23A8.c"
-      },
-      {
-        "declaration": "u32 lbl_16_bss_150",
-        "path": "src/rel/profile/fn_16_24A4.c"
-      },
-      {
-        "declaration": "struct fn_16_9EC_lbl_16_bss_150 lbl_16_bss_150",
-        "path": "src/rel/profile/fn_16_9EC.c"
-      },
-      {
-        "declaration": "struct fn_16_B24_lbl_16_bss_150 lbl_16_bss_150",
-        "path": "src/rel/profile/fn_16_B24.c"
-      },
-      {
-        "declaration": "struct fn_16_CAC_lbl_16_bss_150 lbl_16_bss_150",
-        "path": "src/rel/profile/fn_16_CAC.c"
-      },
-      {
-        "declaration": "u32 lbl_16_bss_150",
-        "path": "src/rel/profile/fn_16_DC8.c"
+        "declaration": "struct fn_1_3CF0_Mgr *lbl_16_bss_150",
+        "path": "include/rel/profile/data/task_managers.h"
       }
     ],
-    "definition": "u32 lbl_16_bss_150",
+    "definition": "struct fn_1_3CF0_Mgr *lbl_16_bss_150",
     "method": "declared-bss",
     "module": "profile",
     "references": [

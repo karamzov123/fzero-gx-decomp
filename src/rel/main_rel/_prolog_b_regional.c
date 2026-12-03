@@ -191,7 +191,7 @@ extern u32 lbl_1_bss_DA8;
 extern void fn_1_43A4(void);
 extern u32 lbl_1_data_2C70;
 extern int fn_80008E84();
-extern u32 lbl_1_bss_DAC;
+#include "rel/main_rel/task_manager.h"
 extern void fn_8006FFC4(u32 arg0);
 extern void fn_1_48780(void);
 extern u32 lbl_801A66B4;
@@ -332,6 +332,7 @@ void fn_1_3CC4(void) {
 /* fzgx:end fn_1_3CC4 */
 
 /* fzgx:begin fn_1_3CF0 */
+#include "rel/main_rel/task_manager.h"
 /* 0x24-byte work node: 32 fixed nodes follow the manager, then `count` extra nodes */
 
 
@@ -511,7 +512,7 @@ struct fn_1_407C_lbl_1_bss_DA8 {
 };
 
 
-void fn_1_407C(s32 arg_sp0) {
+void fn_1_407C(void) {
     u32 var_r31;
     u32 temp_r30;
     s32 temp_r29;
@@ -588,7 +589,7 @@ struct fn_1_41A8_Manager {
 void fn_1_41A8(void) {
     fn_1_41A8_Manager *entry;
     fn_1_41A8_Manager *manager;
-    u32 *dac;
+    void **dac;
     u32 *da8;
     int i;
     fn_1_41A8_Node *node;
@@ -605,12 +606,12 @@ void fn_1_41A8(void) {
             while (node != 0) {
                 callback = node->callback;
                 manager->head = node;
-                *dac = (u32)manager;
+                *dac = manager;
                 *da8 = (u32)manager;
                 if (callback != 0) {
                     callback(node->field_4, 1);
                 }
-                *dac = (u32)manager;
+                *dac = manager;
                 *da8 = (u32)manager;
                 node = node->next;
                 fn_1_43A4();
@@ -619,7 +620,7 @@ void fn_1_41A8(void) {
             entry = (fn_1_41A8_Manager *)((u8 *)entry + 4);
         }
         manager->head = 0;
-        lbl_1_bss_DAC = (u32)manager;
+        lbl_1_bss_DAC = manager;
         lbl_1_bss_DA8 = 0;
     }
 }
