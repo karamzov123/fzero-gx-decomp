@@ -4582,7 +4582,7 @@ void fn_1_8F198(Fn1_8F198_Object *obj, s32 idx, u32 mask, u32 mask2);
 void fn_1_8F45C(Fn1_8F45C_Object *obj);
 void fn_1_8F494(Fn1_8F494_Object *obj);
 void fn_1_8F5A4(Fn1_8F5A4_Object *obj);
-void fn_1_8F62C(Fn8F62CCar *car);
+void fn_1_8F62C(void *context);
 void fn_1_8FE74(Fn8FE74Obj *arg0, Fn8FE74Entry *arg1, s32 arg2);
 u32 fn_1_900B4(void);
 void fn_1_900C4(void);

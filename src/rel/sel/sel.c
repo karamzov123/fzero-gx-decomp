@@ -2578,7 +2578,7 @@ extern u8 *lbl_1_bss_718C0;
 extern u32 lbl_801A63C0;
 extern int fn_1_8623C(void);
 extern void fn_1_12B4EC(s16, s16);
-extern void fn_1_12B120(u8 *, void *, void *, s32 *, void *, s32 *);
+extern void fn_1_12B120(u8 *, u32, u32, s32 *, void *, s32 *);
 extern void fn_1_7B084(void *, int);
 extern void fn_1_9A958(int, int);
 extern void fn_1_46EA8(u32);
@@ -5110,7 +5110,7 @@ void fn_10_5230(void) {
     desc->unk_30 = 0xF0000000;
     desc->unk_34 = 1;
     desc->unk_60 = 1;
-    fn_1_12B120((u8 *)desc, ((void *)lbl_10_bss_49384), ((void *)lbl_10_bss_49388),
+    fn_1_12B120((u8 *)desc, lbl_10_bss_49384, lbl_10_bss_49388,
                 (*(s32 (*)[4])&lbl_10_bss_51758), (*(u8 (*)[0x20])&lbl_10_bss_51768),
                 &lbl_10_bss_51740);
     selector = lbl_10_bss_4938C;

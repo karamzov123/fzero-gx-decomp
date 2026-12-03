@@ -593,7 +593,7 @@ extern s32 fn_16_1A24(void);
 extern void fn_1_8F198(void *, s32, u32, u32);
 extern int fn_1_41488(StringTable *table, const char *value);
 extern void fn_1_933D8(void *, Slot *, u16);
-extern void fn_1_8F62C(void);
+extern void fn_1_8F62C(void *context);
 extern int sprintf(char *s, const char *format, ...);
 extern const f32 lbl_16_rodata_0[22];
 extern void fn_16_18CC(void);
@@ -37352,8 +37352,8 @@ extern void fn_1_8F198(void *, s32, u32, u32);
 extern int fn_1_41488(StringTable *, const char *);
 extern void fn_1_933D8(void *, Slot *, u16);
 extern u32 fn_1_435C(u32);
-extern s32 fn_1_3F8C(void *, void (*)(void), void *, u32);
-extern void fn_1_8F62C(void);
+#include "rel/main_rel/task.h"
+extern void fn_1_8F62C(void *context);
 extern s16 fn_1_12CCB0(s16, s16);
 extern s32 fn_1_12CB04(s16);
 extern int fn_1_4C10(void);
@@ -37417,12 +37417,12 @@ void fn_16_14D4(void) {
         name = fn_1_41488(lbl_1_bss_8B614.car0.slot.field_8->table, *(char **)(((u8 *)fzgx_pool_data_lbl_16_data_82B34)));
         fn_1_933D8(car, &lbl_1_bss_8B614.car0.slot, name);
         fn_1_435C(lbl_16_bss_14C);
-        *(s32 *)(((u8 *)fzgx_pool_data_lbl_16_data_0_82B04)) = fn_1_3F8C(((u8 *)fzgx_pool_data_lbl_16_data_0_82D34), fn_1_8F62C, car, 8);
+        *(s32 *)(((u8 *)fzgx_pool_data_lbl_16_data_0_82B04)) = fn_1_3F8C((const char *)fzgx_pool_data_lbl_16_data_0_82D34, fn_1_8F62C, car, 8);
         for (ctr.v = 0; ctr.v < (s16)fn_1_12CB04(index); ctr.v++) {
             fn_1_8F198(&lbl_1_bss_8B614.cars[ctr.v], fn_1_12CCB0(index, ctr.v), s2->arg5C, s2->arg60);
             fn_1_933D8(&lbl_1_bss_8B614.cars[ctr.v], &lbl_1_bss_8B614.cars[ctr.v].slot, name);
             fn_1_435C(lbl_16_bss_14C);
-            ((s32 *)(((u8 *)fzgx_pool_data_lbl_16_data_0_82B08)))[ctr.v] = fn_1_3F8C(((u8 *)fzgx_pool_data_lbl_16_data_0_82D34), fn_1_8F62C, &lbl_1_bss_8B614.cars[ctr.v], 8);
+            ((s32 *)(((u8 *)fzgx_pool_data_lbl_16_data_0_82B08)))[ctr.v] = fn_1_3F8C((const char *)fzgx_pool_data_lbl_16_data_0_82D34, fn_1_8F62C, &lbl_1_bss_8B614.cars[ctr.v], 8);
         }
         state->mode = 4;
         lbl_1_bss_8B614.flags = 0;

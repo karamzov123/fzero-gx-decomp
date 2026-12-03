@@ -367,7 +367,7 @@ extern void fn_1_8E728(WinRob *, u8);
 extern void fn_1_8F198(WinRob *, s32, u32, u32);
 extern void fn_1_8F45C(WinRob *, s32, u32, u32);
 extern void fn_1_8F494(void *);
-extern void fn_1_8F62C(WinRob *);
+extern void fn_1_8F62C(void *context);
 extern void fn_1_92530(WinRob *);
 extern void fn_1_934CC(WinRob *, RobAnim *, const char *);
 extern void fn_1_981C4(void);
