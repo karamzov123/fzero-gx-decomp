@@ -53,11 +53,6 @@ extern void fn_1_4965C(u8);
 extern f32 lbl_8006D188(u32);
 extern void fn_1_55FF0(f32);
 extern u32 fn_1_D0790(void);
-extern int fn_8_CF58(void);
-extern int fn_8_CF60(void);
-extern int fn_8_CF68(void);
-extern s32 fn_8_CF70(void);
-extern void fn_8_D020(void);
 
 /* fzgx:begin fn_8_67F8 */
 struct fn_8_67F8_lbl_8_bss_2B8 {
@@ -7230,71 +7225,3 @@ fn_1_56000(1,3,1);
 }
 /* fzgx:end fn_8_CC4C */
 
-/* fzgx:begin fn_8_CF58 */
-// fn_8_CF58: returns a constant.
-int fn_8_CF58(void) {
-    return 0;
-}
-/* fzgx:end fn_8_CF58 */
-
-/* fzgx:begin fn_8_CF60 */
-// fn_8_CF60: returns a constant.
-int fn_8_CF60(void) {
-    return 0;
-}
-/* fzgx:end fn_8_CF60 */
-
-/* fzgx:begin fn_8_CF68 */
-// fn_8_CF68: returns a constant.
-int fn_8_CF68(void) {
-    return 2;
-}
-/* fzgx:end fn_8_CF68 */
-
-/* fzgx:begin fn_8_CF70 */
-s32 fn_8_CF70(void) {
-    fn_1_D0790();
-    return 0;
-}
-/* fzgx:end fn_8_CF70 */
-
-/* fzgx:begin fn_8_CF94 */
-extern u32 fn_1_5370(u32, u32);
-
-struct fn_8_CF94_Arg0 {
-    u32 unk_0;
-    u8 pad_4[0xA4];
-    u32 unk_A8;
-    u32 unk_AC;
-    u8 pad_B0[0x14];
-    u32 unk_C4;
-    u8 pad_C8[0x4];
-    u32 unk_CC;
-};
-
-void fn_8_CF94(struct fn_8_CF94_Arg0 *arg0) {
-    arg0->unk_A8 = (u32)fn_8_CF58;
-    arg0->unk_C4 = (u32)fn_8_CF68;
-    arg0->unk_CC = (u32)fn_8_CF60;
-    arg0->unk_AC = (u32)fn_8_CF70;
-    arg0->unk_0 = (arg0->unk_0 | 513);
-    arg0->unk_0 = ((arg0->unk_0 | 0x200000) | 256);
-    arg0->unk_0 = (arg0->unk_0 | 32768);
-    arg0->unk_0 = (arg0->unk_0 | 0x1000000);
-    fn_1_5370(1, 0);
-}
-/* fzgx:end fn_8_CF94 */
-
-/* fzgx:begin fn_8_D020 */
-// fn_8_D020: empty in retail (single blr).
-void fn_8_D020(void) {
-}
-/* fzgx:end fn_8_D020 */
-
-/* fzgx:begin fn_8_D024 */
-extern u32 lbl_8_bss_544;
-
-void fn_8_D024(void) {
-    lbl_8_bss_544 = 4;
-}
-/* fzgx:end fn_8_D024 */

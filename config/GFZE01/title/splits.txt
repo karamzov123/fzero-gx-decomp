@@ -19,7 +19,7 @@ rel/title/operation/fn_8_BC04.c:
 	.text       start:0x0000BC04 end:0x0000BD08 align:4
 
 rel/title/operation/fn_8_C7B0.c:
-	.text       start:0x0000C7B0 end:0x0000D034 align:4
+	.text       start:0x0000C7B0 end:0x0000CF58 align:4
 
 rel/title/operation/fn_8_BAEC.c:
 	.text       start:0x0000BAEC end:0x0000BC04 align:4
@@ -91,9 +91,10 @@ rel/title/operation/fn_8_71A8.c:
 rel/title/operation/fn_8_9FB4.c:
 	.text       start:0x00009FB4 end:0x0000A3A4 align:4
 
-rel/title/operation_b/fn_8_D034.c:
-	.text       start:0x0000D034 end:0x0000D630 align:4
+rel/title/operation_b.c:
+	.text       start:0x0000CF58 end:0x0000D630 align:4
 	.rodata     start:0x00000368 end:0x00000408 align:8
+	.data       start:0x0000A0C0 end:0x0000A1E8 align:8
 	.bss        start:0x00000540 end:0x00000550 align:8
 
 rel/title/operation/fn_8_C038.c:
@@ -146,4 +147,4 @@ rel/title/data/lbl_8_bss_238.c:
 	.bss        start:0x00000238 end:0x000002A8 align:8
 
 rel/title/data/lbl_8_data_8050.c:
-	.data       start:0x00007E60 end:0x0000A1E8 align:8
+	.data       start:0x00007E60 end:0x0000A0C0 align:8

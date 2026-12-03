@@ -1171,34 +1171,3 @@ __declspec(section ".data") Data_lbl_8_data_A01C lbl_8_data_A01C __attribute__((
     0x00000000U
 };
 #pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") u8 lbl_8_data_A0C0 __attribute__((aligned(8))) = 0x24U;
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_A0C4[] __attribute__((aligned(4))) = "By inputting data with the Paddle lever, view\nchange button and/or start button during the\nran"
-    "king display, you can sort by best laps,\nmaximum speed and machine type ranking. ";
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_A174[] __attribute__((aligned(4))) = "GER";
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_A178[] __attribute__((aligned(8))) = "FRA";
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_A17C[] __attribute__((aligned(4))) = "SPA";
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_A180[] __attribute__((aligned(8))) = "ITA";
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_A184[] __attribute__((aligned(4))) = {
-    0x83U, 0x75U, 0x81U, 0x5BU, 0x83U, 0x58U, 0x83U, 0x67U, 0x83U, 0x7BU, 0x83U, 0x5EU, 0x83U, 0x93U, 0x82U, 0xE2U, 0x83U, 0x72U, 0x83U, 0x85U, 0x81U, 0x5BU, 0x83U, 0x60U, 0x83U, 0x46U, 0x83U, 0x93U, 0x83U, 0x57U, 0x83U, 0x7BU, 0x83U, 0x5EU, 0x83U, 0x93U, 0x82U, 0xC8U, 0x82U, 0xC7U, 0x82U, 0xF0U, 0x89U, 0x9FU, 0x82U, 0xB7U, 0x82U, 0xC6U, 0x0AU, 0x83U, 0x89U, 0x83U, 0x93U, 0x83U, 0x4CU, 0x83U, 0x93U, 0x83U, 0x4FU, 0x82U, 0xCCU, 0x95U, 0x5CU, 0x8EU, 0xA6U, 0x82U, 0xF0U, 0x90U, 0xD8U, 0x82U, 0xE8U, 0x91U, 0xD6U, 0x82U, 0xA6U, 0x82U, 0xE9U, 0x82U, 0xB1U, 0x82U, 0xC6U, 0x82U, 0xAAU, 0x82U, 0xC5U, 0x82U, 0xABU, 0x82U, 0xDCU, 0x82U, 0xB7U, 0x81U, 0x42U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U
-};
-#pragma explicit_zero_data reset

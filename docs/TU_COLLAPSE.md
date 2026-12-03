@@ -2146,3 +2146,30 @@ Open:
 - `operation_b.c` still carries its `.fzgxpool` primers and does not own `.data 0xA0C0..0xA1E8`.
 - `fn_8_D5F4`'s TU placement is inferred.
 - sel's unmarked `opt_*` pragmas come with the shared source.
+
+### title `operation_b.c` is the ranking-info scene `0xCF58..0xD630` and builds whole in all regions
+
+The call graph fixes the boundary:
+- `fn_8_D024`, `fn_8_D034` and `fn_8_D5F4` are one scene's init, main and exit. title.c calls them from `fn_8_55CC`, `fn_8_5608` and `fn_8_5810`.
+- `fn_8_D024` writes the scene's `.bss 0x544` countdown.
+- `fn_8_CF94` and `fn_8_D020` are referenced only by `fn_8_D034` (installed as callbacks).
+- `fn_8_CF58`, `CF60`, `CF68` and `CF70` are referenced only by `fn_8_CF94` (the screen task's handlers).
+- `fn_8_CC4C` and everything before it address `operation.c`'s `.rodata 0x160` pool.
+
+`rel/title/operation_b.c` is now one direct `GC/1.3.2` (`-fp_contract off`) unit of 9 functions:
+- It owns `.rodata 0x368..0x408`, `.data 0xA0C0..0xA1E8` and `.bss 0x540..0x550`, and is linked in USA, Japan and PAL.
+- The `.rodata` is the message table copy, the white color and the literal pool.
+- The `.data` is the attract counter `= 36` and the help text in English, the placeholders `GER`/`FRA`/`SPA`/`ITA`, and Japanese.
+- The help text is a natural local `const char *msgs[6]` initializer. The `.bss` order comes from `= 0` scalar definitions.
+- The 7 handler and init functions moved out of `operation.c`'s `fn_8_C7B0` unit (now `0xC7B0..0xCF58`, 4 functions).
+
+Closures:
+- Retires `operation_b.c`'s `.fzgxpool` primers (`.bss` layout sink, message table, color, padding table, 20-literal pool primer) and the `lbl_8_data_A0C0` data views.
+- Retires the `lbl_8_data_A0C0.c` slice of `lbl_8_data_8050.c` (7 data-import records).
+- `sync_symbols` records the real `.data` objects (`lbl_8_data_A184` 0x5E; `lbl_8_data_A1E8`/`A238`, the two halves of `name_entry.c`'s page table).
+- The inherited 9-bit field view of the pad word in `fn_8_D034` is now a marked device. Plain shifts, masks, a pointer local and an `s16` view all swap r3/r4. Devices 561 -> 562; the view was previously unmarked.
+- `opt_propagation off` on `fn_8_D034` stays (inherited pragma setter). Without it, 29 rows of literal loads are rescheduled.
+
+Verification:
+- In all three regions, all 9 functions, all 82 relocation targets and every `.rodata`/`.data` byte equal retail.
+- `GFZE01`, `GFZJ01` and `GFZP01` build 16/16, explicit `dtk shasum -q -c` passes, and `fzgx lint` reports 0 findings. objdiff reads 9/9 functions and 100% data.

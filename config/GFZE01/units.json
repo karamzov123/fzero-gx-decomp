@@ -33007,14 +33007,7 @@
       "lbl_8_data_9B8C",
       "lbl_8_data_9C04",
       "lbl_8_data_9E04",
-      "lbl_8_data_A01C",
-      "lbl_8_data_A0C0",
-      "lbl_8_data_A0C4",
-      "lbl_8_data_A174",
-      "lbl_8_data_A178",
-      "lbl_8_data_A17C",
-      "lbl_8_data_A180",
-      "lbl_8_data_A184"
+      "lbl_8_data_A01C"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -34141,14 +34134,7 @@
       "fn_8_C7B0",
       "fn_8_C9A8",
       "fn_8_CC2C",
-      "fn_8_CC4C",
-      "fn_8_CF58",
-      "fn_8_CF60",
-      "fn_8_CF68",
-      "fn_8_CF70",
-      "fn_8_CF94",
-      "fn_8_D020",
-      "fn_8_D024"
+      "fn_8_CC4C"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -34249,19 +34235,25 @@
   },
   {
     "module": "title",
-    "source": "rel/title/operation_b/fn_8_D034.c",
+    "source": "rel/title/operation_b.c",
     "symbols": [
+      "fn_8_CF58",
+      "fn_8_CF60",
+      "fn_8_CF68",
+      "fn_8_CF70",
+      "fn_8_CF94",
+      "fn_8_D020",
+      "fn_8_D024",
       "fn_8_D034",
       "fn_8_D5F4"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ],
-    "tu": "rel/title/operation_b.c"
+    ]
   },
   {
     "module": "title",

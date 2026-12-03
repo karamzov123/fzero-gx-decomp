@@ -123917,7 +123917,7 @@
   {
    "symbol": "fn_8_CF58",
    "module": "title",
-   "unit": "rel/title/operation/fn_8_C7B0.c",
+   "unit": "rel/title/operation_b.c",
    "addr": 53080,
    "size": 8,
    "status": "matched",
@@ -123934,7 +123934,7 @@
   {
    "symbol": "fn_8_CF60",
    "module": "title",
-   "unit": "rel/title/operation/fn_8_C7B0.c",
+   "unit": "rel/title/operation_b.c",
    "addr": 53088,
    "size": 8,
    "status": "matched",
@@ -123951,7 +123951,7 @@
   {
    "symbol": "fn_8_CF68",
    "module": "title",
-   "unit": "rel/title/operation/fn_8_C7B0.c",
+   "unit": "rel/title/operation_b.c",
    "addr": 53096,
    "size": 8,
    "status": "matched",
@@ -123968,7 +123968,7 @@
   {
    "symbol": "fn_8_CF70",
    "module": "title",
-   "unit": "rel/title/operation/fn_8_C7B0.c",
+   "unit": "rel/title/operation_b.c",
    "addr": 53104,
    "size": 36,
    "status": "matched",
@@ -123985,7 +123985,7 @@
   {
    "symbol": "fn_8_CF94",
    "module": "title",
-   "unit": "rel/title/operation/fn_8_C7B0.c",
+   "unit": "rel/title/operation_b.c",
    "addr": 53140,
    "size": 140,
    "status": "matched",
@@ -124002,7 +124002,7 @@
   {
    "symbol": "fn_8_D020",
    "module": "title",
-   "unit": "rel/title/operation/fn_8_C7B0.c",
+   "unit": "rel/title/operation_b.c",
    "addr": 53280,
    "size": 4,
    "status": "matched",
@@ -124019,7 +124019,7 @@
   {
    "symbol": "fn_8_D024",
    "module": "title",
-   "unit": "rel/title/operation/fn_8_C7B0.c",
+   "unit": "rel/title/operation_b.c",
    "addr": 53284,
    "size": 16,
    "status": "matched",
@@ -124036,7 +124036,7 @@
   {
    "symbol": "fn_8_D034",
    "module": "title",
-   "unit": "rel/title/operation_b/fn_8_D034.c",
+   "unit": "rel/title/operation_b.c",
    "addr": 53300,
    "size": 1472,
    "status": "matched",
@@ -124053,7 +124053,7 @@
   {
    "symbol": "fn_8_D5F4",
    "module": "title",
-   "unit": "rel/title/operation_b/fn_8_D034.c",
+   "unit": "rel/title/operation_b.c",
    "addr": 54772,
    "size": 60,
    "status": "matched",

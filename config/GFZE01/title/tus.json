@@ -91,7 +91,7 @@
    "file": "operation.c",
    "text": [
     26616,
-    53300
+    53080
    ],
    "data_sec": 5,
    "data": [
@@ -147,14 +147,7 @@
     "fn_8_C7B0",
     "fn_8_C9A8",
     "fn_8_CC2C",
-    "fn_8_CC4C",
-    "fn_8_CF58",
-    "fn_8_CF60",
-    "fn_8_CF68",
-    "fn_8_CF70",
-    "fn_8_CF94",
-    "fn_8_D020",
-    "fn_8_D024"
+    "fn_8_CC4C"
    ],
    "confidence": {
     "text+data": 8,
@@ -165,7 +158,7 @@
   {
    "file": "operation_b.c",
    "text": [
-    53300,
+    53080,
     54832
    ],
    "data_sec": 5,
@@ -175,11 +168,18 @@
    ],
    "anchor_refs": [],
    "functions": [
+    "fn_8_CF58",
+    "fn_8_CF60",
+    "fn_8_CF68",
+    "fn_8_CF70",
+    "fn_8_CF94",
+    "fn_8_D020",
+    "fn_8_D024",
     "fn_8_D034",
     "fn_8_D5F4"
    ],
    "confidence": {
-    "text+data": 2,
+    "text+data": 9,
     "text-range": 0,
     "data-vote": 0
    }
