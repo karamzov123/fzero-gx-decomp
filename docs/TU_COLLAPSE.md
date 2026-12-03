@@ -2219,3 +2219,25 @@ Verification:
 Open:
 - `fn_12_2814C` in `sfd_mpv.c` carries `#pragma pool_data off` / `reset` so `lbl_12_rodata_C10`/`C34`/`C54` keep retail's separate `lis/addi` loads under `-inline deferred`.
 - Inherited `opt_propagation`/`opt_lifetimes`/`opt_common_subs` pragmas in these four TUs remain unchanged.
+
+### `option/_prolog.c`, `customize/emb_memcard.c`, and `main_rel/{driver.c, print.c, rel_loader.c}` direct TUs (`option.rel` 0 split containers)
+
+Three multi-unit containers are now closed into clean direct TUs owning their retail `.rodata`, `.data`, and `.bss` sections:
+
+- **`option.rel` (`0` multi-unit containers left)**: split `rel/option/_prolog.c` (previously 3 block units) into 3 direct TUs — `rel/option/fn_4_0.c` (`0x0000..0x0250`, 1 fn, `GC/1.3.2`, all three regions), `rel/option/_prolog.c` (`0x0250..0xAB30`, 58 fns, `GC/2.5`, owning `.rodata 0x0..0x410`, `.data 0x0..0x2F00`, `.bss 0x0..0x5628`, USA), and `rel/option/option_b.c` (`0xAB30..0xADF4`, 10 fns, `GC/1.3.2`, owning `.data 0x2F00..0x2F78`, `.bss 0x5628..0x5680`, USA). `option.rel` now has 4 direct TUs, 0 `noprologue` blocks, and 0 pool remaps.
+- **`rel/customize/emb_memcard.c`**: retail section boundaries at `0xC400` separate `emb_memcard.c` (`0xBD98..0xC400`, 11 fns, direct `GC/1.3.2`, owning `.rodata 0x270..0x288`, `.data 0x1958..0x1A40`, `.bss 0x7ED58..0x7EDC0`) from `fn_3_C400..fn_3_F948` (`0xC400..0xF984`, 8 fns, sharing `.rodata 0x288`, `.data 0x1A40`, and `.bss 0x7EDC0..0x9F640` with `emb_paste_editor.c`), which moved into `rel/customize/emb_paste_editor.c`.
+- **`rel/main_rel/{driver.c, print.c, rel_loader.c}`**: retail `.bss` base (`0x6F648`) and `"[ERROR] print.c : ..."` debug strings split the old 6-unit `driver.c` container into 3 direct `GC/1.3.2` TUs in USA:
+  - `rel/main_rel/driver.c` (`0xA7294..0xA8FA0`, 29 fns): owns `.rodata 0x4A28..0x4A98`, `.data 0x34348..0x35990` (with `lbl_1_data_343C4..lbl_1_data_35864` defined at file tail so `fn_1_A8270` keeps retail separate `lis/addi` loads), `.bss 0x6F640..0x6F648`. Retires 2 pool remaps and `fzgx_pool_prime_a861c`.
+  - `rel/main_rel/print.c` (`0xA8FA0..0xA96FC`, 11 fns): owns `.rodata 0x4A98..0x4AA0`, `.data 0x35990..0x359D8`, `.bss 0x6F648..0x71670`. Retires 3 block units, 3 pool remaps, 2 `.fzgxpool` primers, 1 `noprologue` block, and 4 standalone data units (`lbl_1_data_35990.c`, `lbl_1_bss_6F648.c`, `lbl_1_bss_70658.c`, `lbl_1_bss_71658.c`).
+  - `rel/main_rel/rel_loader.c` (`0xA96FC..0xA9868`, 7 fns): owns `.data 0x359D8..0x35AC8` and `.bss 0x71670..0x71690`. Retires 7 `noprologue` blocks and `lbl_1_rodata_4A28.c`.
+
+Closures (`scope_metrics`):
+- `code_units`: 985 → 982 (-3); `data_units`: 500 → 495 (-5); `pool_remapped_units`: 393 → 388 (-5).
+- `rel_tu_files_multi_unit`: 25 → 22 (-3); `primer_files`: 52 → 50 (-2); `noprologue`: 637 → 626 (-11); `scaffolding_names`: 4419 → 4409 (-10).
+
+Verification:
+- `GFZE01`, `GFZJ01` and `GFZP01` all build 16/16 (`dtk shasum -c` OK in all three regions) and `fzgx lint` reports 0 findings.
+
+Open:
+- `customize/emb_paste_editor.c` still holds `fn_3_C400..fn_3_F948` as a separate unit until `emb_paste_editor.c` is collapsed.
+- Inherited optimizer pragmas in `driver.c` and `print.c` (`fn_1_A948C` `#pragma opt_lifetimes off`) remain unchanged.

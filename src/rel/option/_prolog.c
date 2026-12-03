@@ -1213,68 +1213,7 @@ u8 lbl_4_data_1213 = 0xFFU;
 
 s16 lbl_4_data_1214 = -1;
 
-/* fzgx:begin fn_4_0 noprologue */
-#include "types.h"
-#include "game/pad.h"
 
-/* A pad state (0x14 bytes); lbl_1_bss_9F8 holds one per port. */
-typedef struct {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[0x4];
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[0x4];
-    u16 unk_10;
-    u16 unk_12;
-} fn_4_0_Pad;
-
-extern fn_4_0_Pad lbl_1_bss_9F8[4];
-
-extern void fn_1_A2D84(u32);
-
-s32 fn_4_0(u32 out0, u32 a, u32 b, s32 index, u32 select)
-{
-    u32 x, y;
-    s32 n;
-    u32 res, mid;
-
-    n = 0;
-    res = out0;
-    if (index == -1) {
-        if (select == 0) {
-            x = PAD_BIT(lbl_1_bss_9F8[0].unk_10, 3) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 3);
-            y = PAD_BIT(lbl_1_bss_9F8[0].unk_10, 2) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 2);
-        } else {
-            x = PAD_BIT(lbl_1_bss_9F8[0].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 0);
-            y = PAD_BIT(lbl_1_bss_9F8[0].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 1);
-        }
-    } else {
-        if (select == 0) {
-            x = PAD_BIT(lbl_1_bss_9F8[index].unk_10, 3) || PAD_BIT(lbl_1_bss_9F8[index].unk_12, 3);
-            y = PAD_BIT(lbl_1_bss_9F8[index].unk_10, 2) || PAD_BIT(lbl_1_bss_9F8[index].unk_12, 2);
-        } else {
-            x = PAD_BIT(lbl_1_bss_9F8[index].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[index].unk_12, 0);
-            y = PAD_BIT(lbl_1_bss_9F8[index].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[index].unk_12, 1);
-        }
-    }
-    if (x) n = -1;
-    if (y) n++;
-    if ((b - a) == 1) {
-        if (n == -1) res = a;
-        else if (n == 1) res = b;
-    } else {
-        mid = out0 + n;
-        if ((s32)mid < (s32)a) res = b;
-        else if (mid > b) res = a;
-        else res = mid;
-    }
-    if (out0 != res) fn_1_A2D84(0xA9010000);
-    return res;
-}
-/* fzgx:end fn_4_0 */
-
-/* fzgx:begin fn_4_250 */
 void fn_4_250(void) {
     f32 v0;
     f32 v1;
@@ -1290,9 +1229,7 @@ void fn_4_250(void) {
     loc_8.flags = 10;
     fn_1_4F734((FontDrawPacket *)&loc_8);
 }
-/* fzgx:end fn_4_250 */
 
-/* fzgx:begin fn_4_2D4 */
 static inline f64 fn_4_2D4_operand(f64 right, f64 left) { return left + right; }
 
 static void option_draw_cursor(f32 x, f32 y, f32 z, f32 w, f32 h, f32 scale) {
@@ -1425,9 +1362,7 @@ void fn_4_2D4(u32 arg0, char *arg1) {
     height = 72.0f;
     fn_1_53BD8(0, 320.0f, 240.0f, 96.0 + width, 48.0 + height, 0.025f);
 }
-/* fzgx:end fn_4_2D4 */
 
-/* fzgx:begin _prolog */
 void _prolog(void) {
     lbl_4_bss_4 = fn_1_45D0(lbl_801A6410, 0xE3C, (u32)"option.c", 0x320);
     lbl_4_bss_8 = fn_1_45D0(lbl_801A6410, 0xE3C, (u32)"option.c", 0x321);
@@ -1474,9 +1409,7 @@ OptionScene lbl_4_data_1260[10] = {
     {"SMD_OPTION_CARD_MANAGE", {fn_4_89E4, fn_4_8A54, fn_4_8AE0}},
     {"SMD_OPTION_CARD_GDATA", {fn_4_8DC0, fn_4_8E38, fn_4_9A78}},
 };
-/* fzgx:end _prolog */
 
-/* fzgx:begin fn_4_800 */
 void fn_4_800(void) {
     u8 value;
 
@@ -1499,9 +1432,7 @@ void fn_4_800(void) {
         break;
     }
 }
-/* fzgx:end fn_4_800 */
 
-/* fzgx:begin fn_4_894 */
 // Initializes both option subsystems in sequence.
 
 void fn_4_894(void) {
@@ -1515,9 +1446,7 @@ void fn_4_894(void) {
     second_state = fn_1_435C(lbl_4_bss_8);
     fn_1_407C(second_state);
 }
-/* fzgx:end fn_4_894 */
 
-/* fzgx:begin _epilog */
 // Module teardown: fades the overlay, resets the option camera and font state,
 
 // frees both cached fonts, then stops the two sound-bank entries.
@@ -1540,9 +1469,7 @@ void _epilog(void) {
         ADXT_Stop(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_4);
     }
 }
-/* fzgx:end _epilog */
 
-/* fzgx:begin fn_4_9B0 */
 void fn_4_9B0(void) {
     OptionScene *p;
     s16 idx;
@@ -1554,9 +1481,7 @@ void fn_4_9B0(void) {
     lbl_1_bss_7168C = (u32)p->func[2];
     p->func[0]();
 }
-/* fzgx:end fn_4_9B0 */
 
-/* fzgx:begin fn_4_A0C */
 OptionMenuItem lbl_4_data_144C[3] = {
     {0x4D, {"Controller", "", "", "", "", "\203R\203\223\203g\203\215\201[\203\211"}},
     {0x4E, {"Memory Card", "", "", "", "", "\203\201\203\202\203\212\201[\203J\201[\203h"}},
@@ -1590,18 +1515,14 @@ void fn_4_A0C(void) {
     fn_1_1380F0(lbl_4_data_E8[lbl_801A66B4]);
     fn_1_13ABA8(0x28000000);
 }
-/* fzgx:end fn_4_A0C */
 
-/* fzgx:begin fn_4_D10 */
 void fn_4_D10(void) {
     fn_1_435C(lbl_4_bss_8);
     lbl_4_bss_0 = fn_1_3F8C((u32)"option_menu_disp", (u32)fn_4_A0C, 0, 5);
     lbl_4_bss_10 = 0;
     fn_1_4A00(1, 15, lbl_4_bss_8);
 }
-/* fzgx:end fn_4_D10 */
 
-/* fzgx:begin fn_4_D7C */
 void fn_4_D7C(void) {
     struct fn_4_D7C_lbl_1_bss_970 *p;
     u32 v;
@@ -1631,9 +1552,7 @@ void fn_4_D7C(void) {
         }
     }
 }
-/* fzgx:end fn_4_D7C */
 
-/* fzgx:begin fn_4_EA0 */
 // Clear the pending option selection after applying its associated value.
 
 void fn_4_EA0(void) {
@@ -1643,9 +1562,7 @@ void fn_4_EA0(void) {
         lbl_4_bss_0 = 0;
     }
 }
-/* fzgx:end fn_4_EA0 */
 
-/* fzgx:begin fn_4_EF8 */
 static void option_cal_kind(s32 port) {
     switch (fn_1_3BB0(port)) {
     default:
@@ -1831,9 +1748,7 @@ void fn_4_EF8(s32 port) {
         fn_4_EF8_remap(&lbl_4_bss_40[6].x);
     }
 }
-/* fzgx:end fn_4_EF8 */
 
-/* fzgx:begin fn_4_1444 */
 /* GX write-gather FIFO: every store is a hardware write */
 #define GX_FIFO_F32 (*(volatile f32 *)GX_FIFO_BASE)
 
@@ -1994,9 +1909,7 @@ static void option_print_stick(s32 left, s32 vx, s32 vy) {
     fn_1_4AE0C("X:%4d\n", vx);
     fn_1_4AE0C("Y:%4d", vy);
 }
-/* fzgx:end fn_4_1444 */
 
-/* fzgx:begin fn_4_18B8 */
 /* begin dolphin/gx.h (deltawave784/fzgx, CC0) */
 
 #define DOLPHIN_GX_H
@@ -2158,9 +2071,7 @@ void fn_4_18B8(void) {
 
     option_end_2d();
 }
-/* fzgx:end fn_4_18B8 */
 
-/* fzgx:begin fn_4_2394 */
 /* begin dolphin/gx.h (deltawave784/fzgx, CC0) */
 
 #define DOLPHIN_GX_H
@@ -2307,9 +2218,7 @@ fn_1_4AE0C("%4d", value);
 }
 
 #pragma opt_lifetimes reset
-/* fzgx:end fn_4_2394 */
 
-/* fzgx:begin fn_4_2700 */
 /* GX write-gather pipe: every store is a FIFO push, so it must stay volatile. */
 #define GX_FIFO_F32 (*(volatile f32 *)GX_FIFO_BASE)
 
@@ -2386,9 +2295,7 @@ void fn_4_2700(u16 depth, GXColor outline, GXColor fill, f32 width, f32 height) 
     GX_FIFO_F32 = top;
     GX_FIFO_F32 = z;
 }
-/* fzgx:end fn_4_2700 */
 
-/* fzgx:begin fn_4_28FC */
 /* Tip of a bar marker: above or below the bar at 300, pointing at the bar. */
 static void option_marker_pos(f32 pos, s32 below, f32 *x, f32 *y, f32 *d) {
     /* WARNING: compiler-diff device, not original code (carried from main). `pos = pos;` makes MWCC
@@ -2582,9 +2489,7 @@ void fn_4_28FC(void) {
 
     option_end_2d();
 }
-/* fzgx:end fn_4_28FC */
 
-/* fzgx:begin fn_4_3128 */
 /* Draws the controller calibration screen. The .bss byte at 0x5A picks the step (retail English texts):
  * 0 "Adjust the Calibration. Press the A Button on the Controller you want adjusted.", 1 "Save changes?",
  * 2 the Control Stick (fn_4_18B8) or steering wheel (fn_4_28FC) adjustment, 3 "Is this OK?",
@@ -2683,9 +2588,7 @@ void fn_4_3128(void) {
     fn_1_1380F0(guide);
     fn_1_13ABA8(flags);
 }
-/* fzgx:end fn_4_3128 */
 
-/* fzgx:begin fn_4_347C */
 void fn_4_347C(void) {
     fn_1_435C(lbl_4_bss_8);
     lbl_4_bss_0 = fn_1_3F8C((u32)"option_calib_disp", (u32)fn_4_3128, 0, 20);
@@ -2701,9 +2604,7 @@ void fn_4_347C(void) {
     lbl_4_bss_58 = lbl_1_bss_9C8[lbl_4_bss_5D].stickX;
     lbl_4_bss_59 = lbl_1_bss_9C8[lbl_4_bss_5D].stickY;
 }
-/* fzgx:end fn_4_347C */
 
-/* fzgx:begin fn_4_3568 */
 #define CAL_PADS lbl_1_bss_9F8
 
 void fn_4_3568(void) {
@@ -2905,9 +2806,7 @@ void fn_4_3568(void) {
         break;
     }
 }
-/* fzgx:end fn_4_3568 */
 
-/* fzgx:begin fn_4_406C */
 // Finalizes the pending option callback and clears its handle.
 
 void fn_4_406C(void) {
@@ -2917,9 +2816,7 @@ void fn_4_406C(void) {
         lbl_4_bss_0 = 0;
     }
 }
-/* fzgx:end fn_4_406C */
 
-/* fzgx:begin fn_4_40C4 */
 u8 lbl_4_data_14E2 = 0xFFU;
 
 s16 lbl_4_data_14E4 = -1;
@@ -3002,9 +2899,7 @@ void fn_4_40C4(u32 arg0, char *arg1) {
     height = 168.0f;
     fn_1_53BD8(0, 320.0f, 280.0f, 96.0 + max, 48.0 + height, 0.25f);
 }
-/* fzgx:end fn_4_40C4 */
 
-/* fzgx:begin fn_4_467C */
 void fn_4_467C(void) {
     char *t0;
     char *t1;
@@ -3035,9 +2930,7 @@ void fn_4_467C(void) {
     fn_1_1380F0(t0);
     fn_1_13ABA8(t2);
 }
-/* fzgx:end fn_4_467C */
 
-/* fzgx:begin fn_4_4784 */
 void fn_4_4784(void) {
     u32 t0, t1, t3, t5;
     t0 = fn_1_F7568();
@@ -3055,9 +2948,7 @@ void fn_4_4784(void) {
     lbl_4_bss_10 = 0;
     fn_1_4A00(1, 15, lbl_4_bss_8);
 }
-/* fzgx:end fn_4_4784 */
 
-/* fzgx:begin fn_4_4834 */
 void fn_4_4834(void) {
     int flag = 0;
     u16 state;
@@ -3137,9 +3028,7 @@ void fn_4_4834(void) {
         break;
     }
 }
-/* fzgx:end fn_4_4834 */
 
-/* fzgx:begin fn_4_4B10 */
 /* Stop active option sounds and clear the pending sound handle. */
 
 void fn_4_4B10(void) {
@@ -3155,9 +3044,7 @@ void fn_4_4B10(void) {
         state->unk_0 = 0;
     }
 }
-/* fzgx:end fn_4_4B10 */
 
-/* fzgx:begin fn_4_4B74 */
 u16 lbl_4_data_1520[4] = {
     0x81FFU, 0x811FU, 0x831FU, 0x0000U
 };
@@ -3379,9 +3266,7 @@ s32 fn_4_4B74(u32 arg0, u32 arg1) {
 
     return 31 - PPC_CNTLZW(v);
 }
-/* fzgx:end fn_4_4B74 */
 
-/* fzgx:begin fn_4_4CB8 */
 void fn_4_4CB8(s32 arg0, u32 arg1, u32 arg2) {
     u32 mask;
     s32 slot;
@@ -3419,9 +3304,7 @@ void fn_4_4CB8(s32 arg0, u32 arg1, u32 arg2) {
         break;
     }
 }
-/* fzgx:end fn_4_4CB8 */
 
-/* fzgx:begin fn_4_4DF8 */
 static inline u32 fn_4_4DF8_get(s32 kind, s32 field) {
     s32 slot = option_pad_slot(kind);
     u32 value;
@@ -3997,9 +3880,7 @@ void fn_4_4DF8(void) {
         break;
     }
 }
-/* fzgx:end fn_4_4DF8 */
 
-/* fzgx:begin fn_4_63D4 */
 void fn_4_63D4(void) {
 char *str;
 u32 flags;
@@ -4072,9 +3953,7 @@ break;
 fn_1_1380F0(str);
 fn_1_13ABA8(flags);
 }
-/* fzgx:end fn_4_63D4 */
 
-/* fzgx:begin fn_4_6678 */
 void fn_4_6678(void) {
     u32 t1;
     fn_1_435C(lbl_4_bss_8);
@@ -4089,9 +3968,7 @@ void fn_4_6678(void) {
     lbl_4_bss_10 = 0;
     fn_1_4A00(1, 15, lbl_4_bss_8);
 }
-/* fzgx:end fn_4_6678 */
 
-/* fzgx:begin fn_4_6720 */
 static inline u32 opt_type_index(s32 type) {
     u32 idx;
     switch (type) {
@@ -4414,9 +4291,7 @@ void fn_4_6720(void) {
         break;
     }
 }
-/* fzgx:end fn_4_6720 */
 
-/* fzgx:begin fn_4_78E0 */
 /* Clears the pending option state after notifying the option handlers. */
 
 void fn_4_78E0(void) {
@@ -4426,9 +4301,7 @@ void fn_4_78E0(void) {
         lbl_4_bss_0 = 0;
     }
 }
-/* fzgx:end fn_4_78E0 */
 
-/* fzgx:begin fn_4_7938 */
 /* The controller settings menu: Calibration, Customize, Controller Rumble. */
 
 OptionMenuItem lbl_4_data_2C58[3] = {
@@ -4450,18 +4323,14 @@ void fn_4_7938(void) {
     fn_1_1380F0(lbl_4_data_E8[lbl_801A66B4]);
     fn_1_13ABA8(0x28000000);
 }
-/* fzgx:end fn_4_7938 */
 
-/* fzgx:begin fn_4_7C38 */
 void fn_4_7C38(void) {
     fn_1_435C(lbl_4_bss_8);
     lbl_4_bss_0 = fn_1_3F8C((u32)"option_ctrl_menu_disp", (u32)fn_4_7938, 0, 5);
     lbl_4_bss_10 = 0;
     fn_1_4A00(1, 15, lbl_4_bss_8);
 }
-/* fzgx:end fn_4_7C38 */
 
-/* fzgx:begin fn_4_7CA4 */
 void fn_4_7CA4(void) {
     if (lbl_4_bss_10 != 0) {
         if (fn_1_4C10() == 0) {
@@ -4483,9 +4352,7 @@ void fn_4_7CA4(void) {
     }
     fn_1_4A00(0, 15, lbl_4_bss_8);
 }
-/* fzgx:end fn_4_7CA4 */
 
-/* fzgx:begin fn_4_7D94 */
 // Reset the option subsystem after releasing its active resource.
 
 void fn_4_7D94(void) {
@@ -4495,9 +4362,7 @@ void fn_4_7D94(void) {
         lbl_4_bss_0 = 0;
     }
 }
-/* fzgx:end fn_4_7D94 */
 
-/* fzgx:begin fn_4_7DEC */
 /* The memory card menu: Manage All Forms of Game Data, Manage Game Data. */
 
 OptionMenuItem lbl_4_data_2D24[2] = {
@@ -4518,18 +4383,14 @@ void fn_4_7DEC(void) {
     fn_1_1380F0(lbl_4_data_E8[lbl_801A66B4]);
     fn_1_13ABA8(0x28000000);
 }
-/* fzgx:end fn_4_7DEC */
 
-/* fzgx:begin fn_4_80EC */
 void fn_4_80EC(void) {
     fn_1_435C(lbl_4_bss_8);
     lbl_4_bss_0 = fn_1_3F8C((u32)"option_card_menu_disp", (u32)fn_4_7DEC, 0, 5);
     lbl_4_bss_10 = 0;
     fn_1_4A00(1, 15, lbl_4_bss_8);
 }
-/* fzgx:end fn_4_80EC */
 
-/* fzgx:begin fn_4_8158 */
 void fn_4_8158(void) {
     u32 v0;
     u32 t0, t2, t5;
@@ -4557,9 +4418,7 @@ void fn_4_8158(void) {
         fn_1_4A00(0, 15, lbl_4_bss_8);
     }
 }
-/* fzgx:end fn_4_8158 */
 
-/* fzgx:begin fn_4_8248 */
 /* Finalize the pending option state and clear its completion flag. */
 
 void fn_4_8248(void) {
@@ -4569,9 +4428,7 @@ void fn_4_8248(void) {
         lbl_4_bss_0 = 0;
     }
 }
-/* fzgx:end fn_4_8248 */
 
-/* fzgx:begin fn_4_82A0 */
 u8 lbl_4_data_2D72 = 0xFFU;
 
 s16 lbl_4_data_2D74 = -1;
@@ -4636,9 +4493,7 @@ void fn_4_82A0(void) {
     fn_1_1380F0(guide);
     fn_1_13ABA8(flags);
 }
-/* fzgx:end fn_4_82A0 */
 
-/* fzgx:begin fn_4_869C */
 void fn_4_869C(void) {
     u32 t1;
     lbl_4_bss_283 = lbl_1_bss_718E0.unk_3;
@@ -4650,9 +4505,7 @@ void fn_4_869C(void) {
     lbl_4_bss_10 = 0;
     fn_1_4A00(1, 15, lbl_4_bss_8);
 }
-/* fzgx:end fn_4_869C */
 
-/* fzgx:begin fn_4_8720 */
 void fn_4_8720(void) {
     if (lbl_4_bss_10 != 0) {
         if (fn_1_4C10() == 0) {
@@ -4706,9 +4559,7 @@ void fn_4_8720(void) {
         }
     }
 }
-/* fzgx:end fn_4_8720 */
 
-/* fzgx:begin fn_4_898C */
 /* Reset the option state after releasing its active resource. */
 
 void fn_4_898C(void) {
@@ -4718,9 +4569,7 @@ void fn_4_898C(void) {
         lbl_4_bss_0 = 0;
     }
 }
-/* fzgx:end fn_4_898C */
 
-/* fzgx:begin fn_4_89E4 */
 void fn_4_89E4(void) {
     u32 t2;
     fn_4_AB30();
@@ -4730,9 +4579,7 @@ void fn_4_89E4(void) {
     lbl_4_bss_0 = t2;
     fn_1_4A00(1, 15, lbl_4_bss_8);
 }
-/* fzgx:end fn_4_89E4 */
 
-/* fzgx:begin fn_4_8A54 */
 /* Advance the option resource state and clear a completed selection. */
 
 void fn_4_8A54(void) {
@@ -4753,9 +4600,7 @@ void fn_4_8A54(void) {
         }
     }
 }
-/* fzgx:end fn_4_8A54 */
 
-/* fzgx:begin fn_4_8AE0 */
 // Completes the pending option callback and clears its handle.
 
 void fn_4_8AE0(void) {
@@ -4767,9 +4612,7 @@ void fn_4_8AE0(void) {
         lbl_4_bss_0 = 0;
     }
 }
-/* fzgx:end fn_4_8AE0 */
 
-/* fzgx:begin fn_4_8B3C */
 /* Draws the heading of a memory-card prompt. */
 static void option_draw_card_heading(char *text, f32 y) {
     f32 scale;
@@ -4886,9 +4729,7 @@ void fn_4_8B3C(void) {
     fn_1_1380F0(message);
     fn_1_13ABA8(flags);
 }
-/* fzgx:end fn_4_8B3C */
 
-/* fzgx:begin fn_4_8DC0 */
 void fn_4_8DC0(void) {
     u32 t1;
     lbl_4_bss_286 = 0;
@@ -4899,9 +4740,7 @@ void fn_4_8DC0(void) {
     lbl_4_bss_10 = 0;
     fn_1_4A00(1, 15, lbl_4_bss_8);
 }
-/* fzgx:end fn_4_8DC0 */
 
-/* fzgx:begin fn_4_8E38 */
 /* Reads the yes / no choice of a memory-card prompt from the first pad. */
 static void option_card_yes_no_input(u8 *no) {
     if ((lbl_1_bss_9F8[0].rep & 1) || (lbl_1_bss_9F8[0].unk_12 & 1)) {
@@ -5111,9 +4950,7 @@ void fn_4_8E38(void) {
         fn_1_4A00(0, 15, lbl_4_bss_8);
     }
 }
-/* fzgx:end fn_4_8E38 */
 
-/* fzgx:begin fn_4_9A78 */
 // Finalizes the pending option callback and clears its handle.
 
 void fn_4_9A78(void) {
@@ -5123,9 +4960,7 @@ void fn_4_9A78(void) {
         lbl_4_bss_0 = 0;
     }
 }
-/* fzgx:end fn_4_9A78 */
 
-/* fzgx:begin fn_4_9AD0 */
 /* Shows the "saving" message while the option data is written to the memory card. */
 void fn_4_9AD0(void) {
     if (lbl_4_bss_5618 != 0) {
@@ -5133,9 +4968,7 @@ void fn_4_9AD0(void) {
         fn_1_13ABA8(0);
     }
 }
-/* fzgx:end fn_4_9AD0 */
 
-/* fzgx:begin fn_4_9B20 */
 /* Opens the save screen and checks whether the memory card can take the option data. */
 void fn_4_9B20(void) {
     fn_1_435C(lbl_4_bss_8);
@@ -5164,9 +4997,7 @@ void fn_4_9B20(void) {
         lbl_4_bss_5622 = 120;
     }
 }
-/* fzgx:end fn_4_9B20 */
 
-/* fzgx:begin fn_4_9C14 */
 /* Runs the save-wait screen: asks to overwrite or create the save file, then writes the option data. */
 void fn_4_9C14(void) {
     struct fn_4_9C14_Request request;
@@ -5305,9 +5136,7 @@ void fn_4_9C14(void) {
         fn_1_4A00(0, 15, lbl_4_bss_8);
     }
 }
-/* fzgx:end fn_4_9C14 */
 
-/* fzgx:begin fn_4_A734 */
 // Finalizes the pending option callback and clears its handle.
 
 void fn_4_A734(void) {
@@ -5317,9 +5146,7 @@ void fn_4_A734(void) {
         lbl_4_bss_0 = 0;
     }
 }
-/* fzgx:end fn_4_A734 */
 
-/* fzgx:begin fn_4_A78C */
 void fn_4_A78C(u8 *arg0) {
     u8 loc_8[32];
     u8 *p;
@@ -5346,9 +5173,7 @@ void fn_4_A78C(u8 *arg0) {
         *out = 0;
     }
 }
-/* fzgx:end fn_4_A78C */
 
-/* fzgx:begin fn_4_A82C */
 /* Maps a two-byte (SJIS) character to its one-byte equivalent. */
 u8 *fn_4_A82C(u8 *s) {
     static u8 wide_upper[] = "\x82\x60\x82\x61\x82\x62\x82\x63\x82\x64\x82\x65\x82\x66\x82\x67\x82\x68\x82\x69\x82\x6A\x82\x6B\x82\x6C\x82\x6D\x82\x6E\x82\x6F\x82\x70\x82\x71\x82\x72\x82\x73\x82\x74\x82\x75\x82\x76\x82\x77\x82\x78\x82\x79";
@@ -5383,156 +5208,3 @@ u8 *fn_4_A82C(u8 *s) {
     }
     return 0;
 }
-/* fzgx:end fn_4_A82C */
-
-/* fzgx:begin fn_4_AB30 noprologue */
-#include "types.h"
-
-typedef struct {
-    u32 unk_0;
-    u8 unk_4;
-    u8 pad_5[0x1D];
-    u8 unk_22;
-    u8 pad_23[0x25];
-} Obj_4_bss_5630;
-
-extern void fn_1_B9BE0(void);
-extern void fn_1_B9DE8(void *);
-extern u32 fn_1_B9C0C(void);
-extern u32 fn_1_1380F0(char *);
-extern u32 fn_1_13ABA8(u32);
-extern u32 fn_1_B7C00(void);
-extern s8 fn_1_BA144(u32 *);
-extern u32 fn_1_BC310(void *);
-extern u32 fn_1_C0510(void *);
-extern u32 fn_1_C1394(void *);
-extern s32 lbl_801A66B4;
-
-void fn_4_ACF0(void);
-void fn_4_AD78(void);
-void fn_4_ADB0(void);
-void fn_4_AD44(void);
-void fn_4_ADAC(void);
-void fn_4_ADF0(void);
-
-/* per state: the update handlers (fn_4_ABB0) and the draw handlers (fn_4_AC58) */
-void (*lbl_4_data_2F00[3])(void) = {fn_4_ACF0, fn_4_AD78, fn_4_ADB0};
-void (*lbl_4_data_2F0C[3])(void) = {fn_4_AD44, fn_4_ADAC, fn_4_ADF0};
-s32 lbl_4_data_2F18 = -1;  /* current state */
-s32 lbl_4_data_2F1C = -1;  /* next state */
-char *lbl_4_data_2F60[6] = {
-    "Use \x83\xad or \x83\xb5 to choose. ", "", "", "", "",
-    "\x83\xad\x82\xa9\x83\xb5\x82\xc5\x8d\x80\x96\xda\x82\xf0\x91I\x82\xf1\x82\xc5\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81" "B",
-};
-
-u32 lbl_4_bss_5628 = 0;  /* frames left in the current state */
-u32 lbl_4_bss_562C = 0;  /* frames of the next state */
-Obj_4_bss_5630 lbl_4_bss_5630;
-s32 lbl_4_bss_5678;  /* result of the frame */
-
-// Initialize the option state and reset its associated data value.
-void fn_4_AB30(void) {
-    fn_1_B9BE0();
-    fn_1_B9DE8(&lbl_4_bss_5630);
-    lbl_4_bss_5630.unk_0 = 4;
-    lbl_4_bss_5630.unk_0 |= 0x10;
-    lbl_4_bss_5630.unk_0 |= 0x20;
-    lbl_4_bss_5630.unk_4 = 0xc;
-    lbl_4_data_2F1C = 0;
-}
-/* fzgx:end fn_4_AB30 */
-
-/* fzgx:begin fn_4_AB90 noprologue */
-void fn_4_AB90(void) {
-    fn_1_B9C0C();
-}
-/* fzgx:end fn_4_AB90 */
-
-/* fzgx:begin fn_4_ABB0 noprologue */
-u32 fn_4_ABB0(void) {
-    lbl_4_bss_5678 = 0;
-    if (lbl_4_data_2F1C >= 0 && lbl_4_bss_5628 == 0) {
-        lbl_4_data_2F18 = lbl_4_data_2F1C;
-        lbl_4_data_2F1C = -1;
-        lbl_4_bss_5628 = lbl_4_bss_562C;
-        lbl_4_bss_562C = 0;
-    }
-    if (lbl_4_data_2F18 >= 0) {
-        if (lbl_4_bss_5628 != 0) {
-            lbl_4_bss_5628--;
-        }
-        lbl_4_data_2F00[lbl_4_data_2F18]();
-    }
-    return lbl_4_bss_5678;
-}
-/* fzgx:end fn_4_ABB0 */
-
-/* fzgx:begin fn_4_AC58 noprologue */
-void fn_4_AC58(void) {
-    fn_1_1380F0(lbl_4_data_2F60[lbl_801A66B4]);
-    if ((u8)fn_1_B7C00() || (s32)lbl_4_bss_5630.unk_22 == 2) {
-        fn_1_13ABA8(0);
-    } else {
-        fn_1_13ABA8(0x28000000);
-    }
-    if (lbl_4_data_2F18 >= 0) {
-        lbl_4_data_2F0C[lbl_4_data_2F18]();
-    }
-}
-/* fzgx:end fn_4_AC58 */
-
-/* fzgx:begin fn_4_ACF0 noprologue */
-void fn_4_ACF0(void) {
-    u32 v0;
-    u32 t0;
-    t0 = fn_1_BA144((u32 *)&lbl_4_bss_5630);
-    v0 = t0;
-    if (t0 == 0) {
-    lbl_4_data_2F1C = 1;
-    } else {
-    if ((s8)t0 == 1) {
-    lbl_4_bss_5678 = 78;
-    }
-    }
-}
-/* fzgx:end fn_4_ACF0 */
-
-/* fzgx:begin fn_4_AD44 noprologue */
-void fn_4_AD44(void) {
-    u32 t0;
-    t0 = fn_1_B7C00();
-    if ((t0 & 0xFF) == 0) {
-    fn_1_BC310(&lbl_4_bss_5630);
-    }
-}
-/* fzgx:end fn_4_AD44 */
-
-/* fzgx:begin fn_4_AD78 noprologue */
-void fn_4_AD78(void) {
-    fn_1_C0510(&lbl_4_bss_5630);
-    lbl_4_data_2F1C = 2;
-}
-/* fzgx:end fn_4_AD78 */
-
-/* fzgx:begin fn_4_ADAC noprologue */
-// fn_4_ADAC: empty in retail (single blr).
-void fn_4_ADAC(void) {
-}
-/* fzgx:end fn_4_ADAC */
-
-/* fzgx:begin fn_4_ADB0 noprologue */
-void fn_4_ADB0(void) {
-    u32 t0;
-    t0 = fn_1_B7C00();
-    if ((t0 & 0xFF) == 0) {
-    lbl_4_data_2F1C = 0;
-    fn_1_C1394(&lbl_4_bss_5630);
-    }
-}
-/* fzgx:end fn_4_ADB0 */
-
-/* fzgx:begin fn_4_ADF0 noprologue */
-// fn_4_ADF0: empty in retail (single blr).
-void fn_4_ADF0(void) {
-}
-/* fzgx:end fn_4_ADF0 */
