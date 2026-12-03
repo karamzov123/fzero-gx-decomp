@@ -2196,3 +2196,26 @@ Verification:
 
 Open:
 - The `opt_propagation off` pair in `fn_12_120E4`/`fn_12_121BC` is inherited.
+
+### Sofdec `mpv_vlc.c`, `mpv_hdec.c`, `sfx_cnv.c` and `sfd_mpv.c` build whole in all regions (0 multi-unit containers left in `movie_module`)
+
+The remaining four multi-unit containers in `movie_module` are now single direct `GC/1.3.2` TUs linked in USA, Japan and PAL, owning their retail `.rodata` and `.bss` sections:
+
+- **`rel/movie_module/mpv_vlc.c`** (`0xE0F4..0x112D4`, 18 functions): one direct `GC/1.3.2` (`-use_lmw_stmw on -inline on,noauto,deferred`) unit owning `.rodata 0x938..0x9E8` (run-level tables) and `.bss 0x52F0..0x6948` (all 16 backing VLC tables and 22 exported table pointers). `-inline deferred` emits both `.text` and `.bss` in reverse declaration order, matching retail without `.fzgxpool` primers or pool remaps. Retires 3 block units, 1 pool remap, 1 `.fzgxpool` primer, 2 `noprologue` blocks, 6 scaffolding names, and 26 standalone `.bss` data units (38 data-import records).
+- **`rel/movie_module/mpv_hdec.c`** (`0xABDC..0xCAB4`, 14 functions): one direct `GC/1.3.2` (`-use_lmw_stmw on -str reuse,readonly`) unit owning `.rodata 0x768..0x890` (8 typed function-pointer dispatch tables + `"IDCPREC"`/`"STCCODE"`). Replaces all 8 `fzgx_pool_init_*` union devices and 22 `fn_12_*__fzgx_offset_0` scaffolding names, and retires 4 block units, 1 pool remap, 4 `noprologue` blocks, and 5 data-import records from `lbl_12_rodata_768.c`.
+- **`rel/movie_module/sfx_cnv.c`** (`0x8E4..0x3074`, 16 functions): one direct `GC/1.3.2` (`-use_lmw_stmw on -str reuse,readonly -inline on,noauto`) unit owning `.rodata 0x60..0x448`. Replaces all `lbl_12_rodata_*` / `pool + offset` views with real string literals and records the 6 dead-stripped CRI library functions (`SFX_CnvFrmRgb888`, `SFX_MakeTblZ32`, `SFX_MakeTblZ16`, `sfxcnv_MakeTable`, `SFX_CnvFrmARGB8888Mb`, `SFX_CnvFrmMbARGB8888`) in `config/GFZE01/movie_module/strip_allow.txt`. Retires 3 block units, 3 pool remaps, all 6 `.fzgxpool` primers, and 5 data-import records from `lbl_12_rodata_0.c`.
+- **`rel/movie_module/sfd_mpv.c`** (`0x267C0..0x2A85C`, 34 functions, absorbing `fn_12_2A6FC.c`): one direct `GC/1.3.2` (`-use_lmw_stmw on -inline on,noauto,deferred`) unit owning `.rodata 0xBD8..0xC78` (`SFD_tr_vd_mpv` + `sfmpv_fps_round` + drop-frame tables) and `.bss 0x96A0..0x1B730`. Retires 10 code units (9 `sfd_mpv/*` blocks + `fn_12_2A6FC.c`), 1 pool remap, 2 `.fzgxpool` primers, 10 `noprologue` blocks, 3 scaffolding names, and 2 standalone data units (`lbl_12_rodata_BD8.c`, `lbl_12_bss_9710.c`).
+
+Closures (`scope_metrics`):
+- `code_units`: 1001 → 985 (`movie_module`: 101 → 85, 0 multi-unit containers remaining).
+- `data_units`: 528 → 500 (-28 standalone data units).
+- `pool_remapped_units`: 399 → 393 (-6).
+- `rel_tu_files_multi_unit`: 29 → 25 (-4).
+- `primer_files`: 56 → 52 (-4); `noprologue`: 653 → 637 (-16); `scaffolding_names`: 4450 → 4419 (-31); `devices`: 562 → 562; `pragma_setters`: 569 → 569.
+
+Verification:
+- `GFZE01`, `GFZJ01` and `GFZP01` all build 16/16 (`dtk shasum -c` OK in all three regions) and `fzgx lint` reports 0 findings.
+
+Open:
+- `fn_12_2814C` in `sfd_mpv.c` carries `#pragma pool_data off` / `reset` so `lbl_12_rodata_C10`/`C34`/`C54` keep retail's separate `lis/addi` loads under `-inline deferred`.
+- Inherited `opt_propagation`/`opt_lifetimes`/`opt_common_subs` pragmas in these four TUs remain unchanged.

@@ -178,3 +178,9 @@ sftst_Scale  # sfd_tst.c
 sfuo_InitCh  # sfd_uo.c
 sfxz_MakeZ16Tbl  # sfx_zmv.c, inlined in fn_12_3A64
 sfxz_MakeZ32Tbl  # sfx_zmv.c, inlined in fn_12_3710
+SFX_CnvFrmARGB8888Mb  # sfx_cnv.c
+SFX_CnvFrmMbARGB8888  # sfx_cnv.c
+SFX_CnvFrmRgb888  # sfx_cnv.c
+SFX_MakeTblZ16  # sfx_cnv.c
+SFX_MakeTblZ32  # sfx_cnv.c
+sfxcnv_MakeTable  # sfx_cnv.c

@@ -6,6 +6,10 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:32
 
+rel/movie_module/sfx_cnv.c:
+	.text       start:0x000008E4 end:0x00003074 align:4
+	.rodata     start:0x00000060 end:0x00000448 align:8
+
 rel/movie_module/fn_12_3074.c:
 	.text       start:0x00003074 end:0x0000307C align:4
 
@@ -15,16 +19,22 @@ rel/movie_module/mpv_cmc.c:
 rel/movie_module/mpv_get.c:
 	.text       start:0x0000A9C4 end:0x0000ABDC align:4
 
+rel/movie_module/mpv_hdec.c:
+	.text       start:0x0000ABDC end:0x0000CAB4 align:4
+	.rodata     start:0x00000768 end:0x00000890 align:8
+
 rel/movie_module/mpv_lib.c:
 	.text       start:0x0000CAB4 end:0x0000D0B8 align:4
+
+rel/movie_module/mpv_vlc.c:
+	.text       start:0x0000E0F4 end:0x000112D4 align:4
+	.rodata     start:0x00000938 end:0x000009E8 align:8
+	.bss        start:0x000052F0 end:0x00006948 align:16
 
 rel/movie_module/mpv_umc.c:
 	.text       start:0x000112D4 end:0x000126B0 align:4
 	.rodata     start:0x000009E8 end:0x000009F0 align:8
 	.bss        start:0x00006948 end:0x00006988 align:8
-
-rel/movie_module/sfd_mpv/fn_12_270AC.c:
-	.text       start:0x000270AC end:0x00027478 align:4
 
 rel/movie_module/SFTMR_AddTsum.c:
 	.text       start:0x0002FD9C end:0x0002FE60 align:4
@@ -38,14 +48,8 @@ rel/movie_module/fn_12_3E394.c:
 	.text       start:0x0003E394 end:0x0003EBEC align:4
 	.rodata     start:0x00002E98 end:0x00002E9C align:8
 
-rel/movie_module/mpv_hdec/fn_12_ABDC.c:
-	.text       start:0x0000ABDC end:0x0000AE70 align:4
-
 rel/movie_module/fn_12_68C.c:
 	.text       start:0x0000068C end:0x000008E4 align:4
-
-rel/movie_module/sfx_cnv/fn_12_13D0.c:
-	.text       start:0x000013D0 end:0x00001F84 align:4
 
 rel/movie_module/mps_lib.c:
 	.text       start:0x00006A90 end:0x00006ECC align:4
@@ -64,12 +68,6 @@ rel/movie_module/fn_12_57F0.c:
 
 rel/movie_module/mps_dec.c:
 	.text       start:0x00005810 end:0x0000670C align:4
-
-rel/movie_module/mpv_hdec/MPV_GoNextDelimSj.c:
-	.text       start:0x0000AE70 end:0x0000B9E8 align:4
-
-rel/movie_module/sfx_cnv/fn_12_11A8.c:
-	.text       start:0x000008E4 end:0x000013D0 align:4
 
 rel/movie_module/fn_12_336CC.c:
 	.text       start:0x000336CC end:0x0003379C align:4
@@ -94,12 +92,6 @@ rel/movie_module/muldiv.c:
 rel/movie_module/uty_tmr.c:
 	.text       start:0x000335A4 end:0x00033664 align:4
 
-rel/movie_module/sfd_mpv/fn_12_26D24.c:
-	.text       start:0x00026D24 end:0x000270AC align:4
-
-rel/movie_module/mpv_vlc/fn_12_11188.c:
-	.text       start:0x00011188 end:0x000112D4 align:4
-
 rel/movie_module/sud_lib.c:
 	.text       start:0x000004D4 end:0x0000068C align:4
 	.bss        start:0x00000000 end:0x00000008 align:32
@@ -114,12 +106,6 @@ rel/movie_module/fn_12_670C.c:
 rel/movie_module/_prolog.c:
 	.text       start:0x00000000 end:0x000004D4 align:4
 
-rel/movie_module/sfd_mpv/fn_12_267C0.c:
-	.text       start:0x000267C0 end:0x00026D24 align:4
-
-rel/movie_module/mpv_vlc/fn_12_E0F4.c:
-	.text       start:0x0000E0F4 end:0x00010F3C align:4
-
 rel/movie_module/fn_12_4980.c:
 	.text       start:0x00004980 end:0x00004A38 align:4
 
@@ -131,14 +117,8 @@ rel/movie_module/mpv_err.c:
 	.text       start:0x0000A660 end:0x0000A7B0 align:4
 	.bss        start:0x00004E60 end:0x00004E78 align:32
 
-rel/movie_module/sfx_cnv/fn_12_1F84.c:
-	.text       start:0x00001F84 end:0x00003074 align:4
-
 rel/movie_module/mpv_frm.c:
 	.text       start:0x0000A7B0 end:0x0000A9C4 align:4
-
-rel/movie_module/mpv_hdec/fn_12_B9E8.c:
-	.text       start:0x0000B9E8 end:0x0000C2C8 align:4
 
 rel/movie_module/fn_12_33664.c:
 	.text       start:0x00033664 end:0x00033698 align:4
@@ -152,15 +132,8 @@ rel/movie_module/fn_12_3CB74.c:
 rel/movie_module/fn_12_3D144.c:
 	.text       start:0x0003D144 end:0x0003D624 align:4
 
-rel/movie_module/sfd_mpv/fn_12_29524.c:
-	.text       start:0x00029524 end:0x0002A6FC align:4
-
 rel/movie_module/fn_12_D0B8.c:
 	.text       start:0x0000D0B8 end:0x0000D42C align:4
-
-rel/movie_module/fn_12_2A6FC.c:
-	.text       start:0x0002A6FC end:0x0002A85C align:4
-	.bss        start:0x000096A0 end:0x00009710 align:8
 
 rel/movie_module/fn_12_D42C.c:
 	.text       start:0x0000D42C end:0x0000E0F4 align:4
@@ -172,21 +145,6 @@ rel/movie_module/mpv_dec.c:
 rel/movie_module/fn_12_6ECC.c:
 	.text       start:0x00006ECC end:0x00007870 align:4
 	.rodata     start:0x000006A0 end:0x00000768 align:8
-
-rel/movie_module/mpv_hdec/fn_12_C2C8.c:
-	.text       start:0x0000C2C8 end:0x0000CAB4 align:4
-
-rel/movie_module/sfd_mpv/fn_12_27C58.c:
-	.text       start:0x00027C58 end:0x00028304 align:4
-
-rel/movie_module/sfd_mpv/fn_12_27478.c:
-	.text       start:0x00027478 end:0x00027C58 align:4
-
-rel/movie_module/mpv_vlc/fn_12_10F3C.c:
-	.text       start:0x00010F3C end:0x00011188 align:4
-
-rel/movie_module/sfd_mpv/fn_12_28304.c:
-	.text       start:0x00028304 end:0x000284F8 align:4
 
 rel/movie_module/fn_12_3D624.c:
 	.text       start:0x0003D624 end:0x0003D730 align:4
@@ -211,107 +169,17 @@ rel/movie_module/data/lbl_12_bss_4E78.c:
 rel/movie_module/data/lbl_12_bss_5280.c:
 	.bss        start:0x00005280 end:0x000052F0 align:32
 
-rel/movie_module/data/lbl_12_bss_52F0.c:
-	.bss        start:0x000052F0 end:0x000054F0 align:16
-
-rel/movie_module/data/lbl_12_bss_54F0.c:
-	.bss        start:0x000054F0 end:0x000058F0 align:16
-
-rel/movie_module/data/lbl_12_bss_58F0.c:
-	.bss        start:0x000058F0 end:0x00005CF0 align:16
-
-rel/movie_module/data/lbl_12_bss_5CF0.c:
-	.bss        start:0x00005CF0 end:0x00005D70 align:16
-
-rel/movie_module/data/lbl_12_bss_5D70.c:
-	.bss        start:0x00005D70 end:0x000061F0 align:16
-
-rel/movie_module/data/lbl_12_bss_61F0.c:
-	.bss        start:0x000061F0 end:0x00006230 align:16
-
-rel/movie_module/data/lbl_12_bss_6230.c:
-	.bss        start:0x00006230 end:0x00006330 align:16
-
-rel/movie_module/data/lbl_12_bss_6330.c:
-	.bss        start:0x00006330 end:0x000063B0 align:16
-
-rel/movie_module/data/lbl_12_bss_63B0.c:
-	.bss        start:0x000063B0 end:0x000063F0 align:16
-
-rel/movie_module/data/lbl_12_bss_63F0.c:
-	.bss        start:0x000063F0 end:0x00006430 align:16
-
-rel/movie_module/data/lbl_12_bss_6430.c:
-	.bss        start:0x00006430 end:0x00006530 align:16
-
-rel/movie_module/data/lbl_12_bss_6530.c:
-	.bss        start:0x00006530 end:0x00006570 align:16
-
-rel/movie_module/data/lbl_12_bss_6570.c:
-	.bss        start:0x00006570 end:0x00006670 align:16
-
-rel/movie_module/data/lbl_12_bss_6670.c:
-	.bss        start:0x00006670 end:0x000066F0 align:16
-
-rel/movie_module/data/lbl_12_bss_66F0.c:
-	.bss        start:0x000066F0 end:0x000068F0 align:16
-
-rel/movie_module/data/lbl_12_bss_68F0.c:
-	.bss        start:0x000068F0 end:0x000068F8 align:16
-
-rel/movie_module/data/lbl_12_bss_68F8.c:
-	.bss        start:0x000068F8 end:0x00006900 align:8
-
-rel/movie_module/data/lbl_12_bss_6900.c:
-	.bss        start:0x00006900 end:0x00006908 align:32
-
-rel/movie_module/data/lbl_12_bss_6908.c:
-	.bss        start:0x00006908 end:0x00006910 align:8
-
-rel/movie_module/data/lbl_12_bss_6910.c:
-	.bss        start:0x00006910 end:0x00006918 align:16
-
-rel/movie_module/data/lbl_12_bss_6918.c:
-	.bss        start:0x00006918 end:0x00006920 align:8
-
-rel/movie_module/data/lbl_12_bss_6920.c:
-	.bss        start:0x00006920 end:0x00006928 align:32
-
-rel/movie_module/data/lbl_12_bss_6928.c:
-	.bss        start:0x00006928 end:0x00006930 align:8
-
-rel/movie_module/data/lbl_12_bss_6930.c:
-	.bss        start:0x00006930 end:0x00006938 align:16
-
-rel/movie_module/data/lbl_12_bss_6938.c:
-	.bss        start:0x00006938 end:0x00006940 align:8
-
-rel/movie_module/data/lbl_12_bss_6940.c:
-	.bss        start:0x00006940 end:0x00006948 align:32
-
-rel/movie_module/data/lbl_12_bss_9710.c:
-	.bss        start:0x00009710 end:0x0001B730 align:16
-
-rel/movie_module/sfd_mpv/fn_12_284F8.c:
-	.text       start:0x000284F8 end:0x00028CC4 align:4
-
-rel/movie_module/sfd_mpv/fn_12_28CC4.c:
-	.text       start:0x00028CC4 end:0x00029524 align:4
-
 rel/movie_module/data/lbl_12_data_E98.c:
 	.data       start:0x00000E98 end:0x00000EE8 align:8
 
 rel/movie_module/data/lbl_12_rodata_0.c:
-	.rodata     start:0x00000000 end:0x00000448 align:8
+	.rodata     start:0x00000000 end:0x00000060 align:8
 
 rel/movie_module/data/lbl_12_rodata_668.c:
 	.rodata     start:0x00000668 end:0x000006A0 align:8
 
 rel/movie_module/data/lbl_12_rodata_768.c:
-	.rodata     start:0x00000768 end:0x000009E8 align:8
-
-rel/movie_module/data/lbl_12_rodata_BD8.c:
-	.rodata     start:0x00000BD8 end:0x00000C78 align:8
+	.rodata     start:0x00000890 end:0x00000938 align:8
 
 rel/movie_module/data/lbl_12_rodata_2E10.c:
 	.rodata     start:0x00002E10 end:0x00002E78 align:4
@@ -495,6 +363,11 @@ rel/movie_module/dct_ac.c:
 	.text       start:0x00004A38 end:0x00004E14 align:4
 	.rodata     start:0x00000590 end:0x000005B8 align:8
 	.bss        start:0x00000798 end:0x00000BA0 align:8
+
+rel/movie_module/sfd_mpv.c:
+	.text       start:0x000267C0 end:0x0002A85C align:4
+	.rodata     start:0x00000BD8 end:0x00000C78 align:8
+	.bss        start:0x000096A0 end:0x0001B730 align:8
 
 rel/movie_module/sfd_mpvf.c:
 	.text       start:0x0002A85C end:0x0002ACA8 align:4
