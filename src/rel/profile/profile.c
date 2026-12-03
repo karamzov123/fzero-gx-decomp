@@ -117,30 +117,6 @@ typedef struct fn_16_6508_ProfileState {
     s16 unk_c;
 } fn_16_6508_ProfileState;
 
-struct ProfileSub {
-    u8 *handle;
-    s16 id;
-    u8 pad6[0x4E8 - 6];
-};
-
-struct _prolog_ProfileState {
-    u16 unk_0;
-    u16 unk_2;
-    u32 flags;
-    s16 unk_8;
-    s16 unk_A;
-    s16 unk_C;
-    u8 pad_E[0x58 - 0xE];
-    s16 busy;
-    s16 cursor;
-    u32 unk_5C;
-    u32 unk_60;
-    void *(*unk_64)(void);
-    u32 unk_68;
-    struct ProfileSub subs[3];
-    u8 pad_F24[0x140C - 0xF24];
-};
-
 struct _epilog_ProfileBss8B614 {
     u32 unk_0;
     u32 unk_4;
@@ -522,7 +498,7 @@ extern struct Unk8B3A0 lbl_1_bss_8B3A0;
 extern u32 lbl_801A66B4;
 extern u32 lbl_801A6410;
 extern s16 lbl_1_bss_96A;
-extern void fn_16_96C(u32);
+extern void fn_16_96C(void);
 extern void fn_16_9EC(void);
 extern void fn_16_910(void);
 extern void * fn_16_B10(void);
@@ -779,51 +755,26 @@ extern u32 lbl_16_data_83524;
 
 /* fzgx:begin _prolog noprologue */
 #include "types.h"
+#include "rel/profile/profile_state.h"
 
 /* one 0x64-byte record per player panel, set up by fn_1_8CED0 */
 typedef struct {
     u8 pad_0[0x64];
 } ProfileSlot;
 
-struct ProfileSub {
-    u8 *handle;
-    s16 id;
-    u8 pad6[0x4E8 - 6];
-};
-
-struct ProfileState {
-    u16 unk_0;
-    u16 unk_2;
-    u32 flags;
-    s16 unk_8;
-    s16 unk_A;
-    s16 unk_C;
-    u8 pad_E[0x58 - 0xE];
-    s16 busy;
-    s16 cursor;
-    u32 unk_5C;
-    u32 unk_60;
-    void *(*unk_64)(void);
-    u32 unk_68;
-    struct ProfileSub subs[3];
-    u8 pad_F24[0x140C - 0xF24];
-};
-
 struct Unk8B3A0 {
     u8 pad_0[0x9E];
     u8 unk_9E;
 };
 
-extern struct ProfileState lbl_1_bss_8B614;
 extern struct Unk8B3A0 lbl_1_bss_8B3A0;
 extern u32 lbl_801A66B4;
-extern u32 lbl_801A6410;
+extern int lbl_801A6410;
 extern s16 lbl_1_bss_96A;
 extern void (*lbl_1_bss_7167C)(void);
 extern void (*lbl_1_bss_71680)(void);
 extern void (*lbl_1_bss_71684)(void);
 
-extern void fn_16_96C(void);
 extern void fn_16_9EC(void);
 extern void fn_16_910(void);
 extern void *fn_16_B10(void);
@@ -2964,28 +2915,7 @@ void _prolog(void) {
 
 /* fzgx:begin _epilog noprologue */
 #include "types.h"
-
-struct ProfileBss8B614 {
-    u32 unk_0;
-    u32 unk_4;
-    s16 unk_8;
-    u16 unk_A;
-    s16 unk_C;
-    u16 unk_E;
-    f32 unk_10, unk_14, unk_18, unk_1C, unk_20, unk_24;
-    s16 unk_28;
-    s16 unk_2A;
-    u32 unk_2C;
-    u16 unk_30;
-    u8 pad_32[0x1A];
-    u32 unk_4C;
-    s16 unk_50;
-    s16 unk_52;
-    s16 unk_54;
-    u8 pad_56[2];
-    s16 unk_58;
-};
-extern struct ProfileBss8B614 lbl_1_bss_8B614;
+#include "rel/profile/profile_state.h"
 extern u32 lbl_16_bss_150;
 extern s32 lbl_16_bss_21C;
 extern s16 lbl_16_bss_B060[41];
@@ -2993,7 +2923,6 @@ extern s16 lbl_16_bss_B0B2;
 extern u32 lbl_16_data_82B00;
 void _epilog(void);
 void fn_16_910(void);
-void fn_16_96C(u32 arg0);
 void fn_16_9EC(void);
 void fn_16_A34(void);
 u32 fn_16_A38(void);
@@ -3019,12 +2948,8 @@ struct _epilog_lbl_16_bss_0 {
     u32 unk_14C;
     u32 unk_150;
 };
-struct _epilog_lbl_801A6410 {
-    u32 unk_0;
-};
-
 extern struct _epilog_lbl_16_bss_0 lbl_16_bss_0;
-extern struct _epilog_lbl_801A6410 lbl_801A6410;
+extern int lbl_801A6410;
 extern u32 fn_1_412A0(u32);
 extern u32 fn_1_435C(u32);
 extern s32 fn_1_467F4(void);
@@ -3102,7 +3027,7 @@ void _epilog(void) {
     fn_1_41A8();
     fn_1_435C(p_lbl_16_bss_0->unk_150);
     fn_1_41A8();
-    fn_1_46B4(lbl_801A6410.unk_0, p_lbl_16_bss_0->unk_0, (const char *)&lbl_16_data_82BF8, 0xda);
+    fn_1_46B4(lbl_801A6410, p_lbl_16_bss_0->unk_0, (const char *)&lbl_16_data_82BF8, 0xda);
     fn_1_469BC();
     while (fn_1_467F4() != 0) {
         fn_1_451E4();
@@ -3146,33 +3071,24 @@ void fn_16_910(void) {
 /* fzgx:begin fn_16_96C noprologue */
 /* --- rel/profile/fn_16_96C.c --- */
 
-struct fn_16_96C_lbl_1_bss_8B614 {
-    u8 pad_0[0x4];
-    u32 unk_4;
-};
-
 extern u16 lbl_1_bss_968;
 
-void fn_16_96C(u32 arg0) {
-    u32 v0;
+void fn_16_96C(void) {
     u32 v1;
     u32 v2;
     fn_16_AA8();
-    v0 = arg0;
     if ((s32)fn_16_A38() == 0 && (s32)fn_1_4C10() == 0) {
-    v1 = lbl_1_bss_8B614.unk_4;
-    v2 = v1;
-    if ((v1 & ~0x7FFFFFFF) != 0) {
-    v2 = (v2 & 0x7FFFFFFF);
-    lbl_1_bss_8B614.unk_4 = v2;
-    lbl_1_bss_968 = 1;
-    } else {
-    if ((v2 & 0x40000000) != 0) {
-    v2 = (v2 & 0xBFFFFFFF);
-    lbl_1_bss_8B614.unk_4 = v2;
-    lbl_1_bss_968 = 8;
-    }
-    }
+        v1 = lbl_1_bss_8B614.flags;
+        v2 = v1;
+        if ((v1 & ~0x7FFFFFFF) != 0) {
+            v2 = (v2 & 0x7FFFFFFF);
+            lbl_1_bss_8B614.flags = v2;
+            lbl_1_bss_968 = 1;
+        } else if ((v2 & 0x40000000) != 0) {
+            v2 = (v2 & 0xBFFFFFFF);
+            lbl_1_bss_8B614.flags = v2;
+            lbl_1_bss_968 = 8;
+        }
     }
 }
 /* fzgx:end fn_16_96C */
@@ -3228,7 +3144,7 @@ u32 fn_16_A38(void) {
     flags = lbl_1_bss_8B614.unk_4C;
     if ((flags & 0x80000000) != 0 &&
         (flags & 0x1) == 0 &&
-        (lbl_1_bss_8B614.unk_4 & 0x10000000) == 0) {
+        (lbl_1_bss_8B614.flags & 0x10000000) == 0) {
         return 1;
     }
     return fn_1_4C10() != 0;
@@ -3250,7 +3166,7 @@ struct fn_16_AA8_lbl_1_bss_8B614 {
 void fn_16_AA8(void) {
     s16 delta;
     s16 value;
-    struct ProfileBss8B614 *p = &lbl_1_bss_8B614;
+    struct ProfileState *p = &lbl_1_bss_8B614;
 
     if (!(p->unk_4C & 0x80000000)) {
         return;
@@ -3281,7 +3197,7 @@ struct fn_16_B10_lbl_1_bss_8B614 {
 };
 
 void * fn_16_B10(void) {
-    lbl_1_bss_8B614.unk_58 = 2;
+    lbl_1_bss_8B614.busy = 2;
     return &lbl_1_bss_8B614;
 }
 /* fzgx:end fn_16_B10 */
@@ -3390,7 +3306,7 @@ void fn_16_CAC(void) {
     if (lbl_16_bss_21C == -1) {
         fn_1_4C10();
     }
-    if ((lbl_1_bss_8B614.unk_4C & 0x80000000) && !(lbl_1_bss_8B614.unk_4C & 1) && !(lbl_1_bss_8B614.unk_4 & 0x10000000)) {
+    if ((lbl_1_bss_8B614.unk_4C & 0x80000000) && !(lbl_1_bss_8B614.unk_4C & 1) && !(lbl_1_bss_8B614.flags & 0x10000000)) {
         var_r0 = 1;
     } else if (fn_1_4C10() != 0) {
         var_r0 = 1;
@@ -3410,7 +3326,7 @@ void fn_16_CAC(void) {
             lbl_16_bss_B0B4 = 0;
         }
         if (temp_r3 == -1) {
-            lbl_1_bss_8B614.unk_4 |= 0x80000000;
+            lbl_1_bss_8B614.flags |= 0x80000000;
         }
         if (temp_r3 == 1) {
             lbl_16_bss_21C = 0xC0;
