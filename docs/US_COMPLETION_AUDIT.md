@@ -46,6 +46,10 @@ The pragma sweep's before/after objects are byte-identical under the actual regi
 
 The USA BSS definition at `+0xB0B8` now uses the same `ProfileBiographyBuffer` type as the writer `fn_16_1038` and reader `fn_16_3340`. Its 41 × 6 × 2048-byte extent is `0x7B000` in both compiled and retail objects. The entire compiled BSS object is byte-identical to its pre-edit version. A dry regeneration preserved the shared 13-symbol, `0x860C8` BSS import and selected the typed declaration with no skips. All three builds passed explicit 16/16 DTK checks and zero lint findings. The BSS split and regional coverage did not move.
 
+### Profile scissor rectangle (base `9668043aa`)
+
+`fn_16_2528` reads four signed halfwords at offsets 0, 2, 4, and 6 and passes them in that order to the scissor setter `fn_80074188`. Both writers (`fn_16_3340`, `fn_16_4E90`) and the BSS definition at `+0x860C0` now share the eight-byte `ProfileRect` type. The retail scissor setter returns `void`; the caller no longer declares a fabricated return value. Stock MWCC preserved all affected code and relocation signatures and produced a byte-identical BSS object. The shared 13-object dry regeneration selected `ProfileRect`, all 42 previously sourced profile functions remained exact against their retail objects, and all three DTK checks passed 16/16 with zero lint findings. No split moved; the first-side direct compile still stops at the external task registrations.
+
 ## Historical source-form baseline
 
 Source baseline: `cf69ca45b2de3c6c7120f4fcf546ef1d4d8c70c9` plus the conversion of four DOL `mixed-review` standalone `.s` units (`PPCMffpscr`, `PPCMtfpscr`, `fn_800071B8`, `fn_80007664`) to genuine mixed C + inline `asm` in this batch, built against the original USA inputs. All 16 targets match (`16 files OK`); 7,159 of 7,351 functions have compiled C credit (`192` functions outside C credit: `mixed=5`, `original-assembly=5`, `standalone-assembly=182`), with 13 of 16 modules at full C credit and zero functions credited without compiled C credit. C credit is not a certified device-free natural-C total.

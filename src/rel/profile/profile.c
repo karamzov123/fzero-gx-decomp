@@ -4,16 +4,10 @@
 #include "font.h"
 #include "rel/profile/data/lbl_16_data_82F28.h"
 #include "rel/profile/data/lbl_16_data_82C1C.h"
+#include "rel/profile/data/lbl_16_bss_860C0.h"
 
 struct Entry {
     u8 pad0[0x324]; s32 handle; u8 pad328[0x10]; void *objects[5][3]; u8 pad374[8]; u32 items[49];
-};
-
-struct fn_16_2528_lbl_16_bss_860C0 {
-    s16 unk_0;
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
 };
 
 typedef struct {
@@ -343,12 +337,6 @@ struct fn_16_20F4_BF0 {
     u8 pad_10[0x10];
 };
 
-typedef struct ProfileRect {
-    s16 x;
-    s16 y;
-    s16 width;
-    s16 height;
-} ProfileRect;
 
 typedef struct fn_16_2560_FontVertex {
 f32 x, y, z;
@@ -629,8 +617,7 @@ extern struct fn_16_20F4_A48 lbl_1_bss_A48[];
 extern struct fn_16_20F4_BF0 lbl_1_bss_BF0[];
 extern char lbl_16_data_82D98[17];
 extern void fn_16_6CD8(void *context);
-extern struct fn_16_2528_lbl_16_bss_860C0 lbl_16_bss_860C0;
-extern u32 fn_80074188(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
+extern void fn_80074188(u32 left, u32 top, u32 width, u32 height);
 extern void fn_1_517EC(FontDrawPacket *p, s16 x, s16 y, s16 width, s16 height, s16 texture_width, s16 texture_height);
 extern s8 fn_1_A5DC4(void);
 extern u16 fn_1_486C4();
@@ -38180,18 +38167,11 @@ s32 fn_16_24FC(void) {
 /* fzgx:begin fn_16_2528 noprologue */
 /* --- rel/profile/fn_16_2528.c --- */
 
-extern struct fn_16_2528_lbl_16_bss_860C0 lbl_16_bss_860C0;
-extern u32 fn_80074188(u32, u32, u32, u32);
-
-struct fn_16_2528_lbl_16_bss_860C0 {
-    s16 unk_0;
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
-};
+#include "rel/profile/data/lbl_16_bss_860C0.h"
+extern void fn_80074188(u32 left, u32 top, u32 width, u32 height);
 
 void fn_16_2528(void) {
-    fn_80074188(lbl_16_bss_860C0.unk_0, lbl_16_bss_860C0.unk_2, lbl_16_bss_860C0.unk_4, lbl_16_bss_860C0.unk_6);
+    fn_80074188(lbl_16_bss_860C0.x, lbl_16_bss_860C0.y, lbl_16_bss_860C0.width, lbl_16_bss_860C0.height);
 }
 /* fzgx:end fn_16_2528 */
 
@@ -38875,10 +38855,10 @@ void fn_16_3340(s16 arg0) {
         shift = 94;
     }
     t = fn_1_A5DB0() / 480.0f;
-    lbl_16_bss_860C0.unk_4 = 520;
-    lbl_16_bss_860C0.unk_2 = (142.0f * t);
-    lbl_16_bss_860C0.unk_0 = 0;
-    lbl_16_bss_860C0.unk_6 = 206;
+    lbl_16_bss_860C0.width = 520;
+    lbl_16_bss_860C0.y = (142.0f * t);
+    lbl_16_bss_860C0.x = 0;
+    lbl_16_bss_860C0.height = 206;
     if (((*((struct fn_16_3340_ProfileMenuState *)&lbl_1_bss_8B614)).flags & 0x80000000) && ((*((struct fn_16_3340_ProfileMenuState *)&lbl_1_bss_8B614)).flags & 0x02000000)) {
         progress = clamp01((f32)(*((struct fn_16_3340_ProfileMenuState *)&lbl_1_bss_8B614)).timer / (*((struct fn_16_3340_ProfileMenuState *)&lbl_1_bss_8B614)).duration);
         if ((*((struct fn_16_3340_ProfileMenuState *)&lbl_1_bss_8B614)).duration > 0) {
@@ -39480,12 +39460,6 @@ __declspec(section ".fzgxpool") static void fzgx_pool_prime21(void) {
 static const u32 fzgx_pool_table22[1] = {0x00000000};  /* fzgx-allow: A1 retail pool bytes */
 #pragma section code_type ".text"
 
-typedef struct ProfileRect {
-    s16 x;
-    s16 y;
-    s16 width;
-    s16 height;
-} ProfileRect;
 typedef struct ProfileState {
     u8 pad_0[0xA];
     s16 unk_A;
@@ -39496,7 +39470,7 @@ typedef struct ProfileState {
     s16 unk_52;
     s16 unk_54;
 } ProfileState;
-extern ProfileRect lbl_16_bss_860C0;
+#include "rel/profile/data/lbl_16_bss_860C0.h"
 extern ProfileState lbl_1_bss_8B614;
 extern s16 lbl_16_bss_B060[41];
 extern s16 lbl_16_bss_B0B2;

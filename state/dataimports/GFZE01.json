@@ -163815,16 +163815,12 @@
     "align": 32,
     "declarations": [
       {
-        "declaration": "struct fn_16_2528_lbl_16_bss_860C0 lbl_16_bss_860C0",
-        "path": "src/rel/profile/fn_16_2528.c"
-      },
-      {
-        "declaration": "struct fn_16_2528_lbl_16_bss_860C0 lbl_16_bss_860C0",
-        "path": "src/rel/profile/fn_16_3340.c"
+        "declaration": "ProfileRect lbl_16_bss_860C0",
+        "path": "include/rel/profile/data/lbl_16_bss_860C0.h"
       }
     ],
-    "definition": "u8 lbl_16_bss_860C0[8]",
-    "method": "opaque-bss",
+    "definition": "ProfileRect lbl_16_bss_860C0",
+    "method": "declared-bss",
     "module": "profile",
     "references": [
       "fn_16_4E90",
