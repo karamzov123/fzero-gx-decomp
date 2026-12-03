@@ -164066,27 +164066,15 @@
     "align": 8,
     "declarations": [
       {
-        "declaration": "struct fn_16_2054_lbl_16_data_82B00 lbl_16_data_82B00",
-        "path": "src/rel/profile/fn_16_2054.c"
-      },
-      {
-        "declaration": "u32 lbl_16_data_82B00",
-        "path": "src/rel/profile/fn_16_2328.c"
-      },
-      {
-        "declaration": "struct fn_16_24A4_lbl_16_data_82B00 lbl_16_data_82B00",
-        "path": "src/rel/profile/fn_16_24A4.c"
-      },
-      {
-        "declaration": "u32 lbl_16_data_82B00",
-        "path": "src/rel/profile/fn_16_B24.c"
-      },
-      {
-        "declaration": "struct fn_16_DC8_lbl_16_data_82B00 lbl_16_data_82B00",
-        "path": "src/rel/profile/fn_16_DC8.c"
+        "declaration": "ProfileTaskIds lbl_16_data_82B00",
+        "path": "include/rel/profile/data/lbl_16_data_82B00.h"
       }
     ],
-    "definition": "u32 lbl_16_data_82B00[4]",
+    "definition": "ProfileTaskIds lbl_16_data_82B00",
+    "header": {
+      "path": "rel/profile/data/lbl_16_data_82B00.h",
+      "text": "#ifndef REL_PROFILE_DISPLAY_TASKS_H\n#define REL_PROFILE_DISPLAY_TASKS_H\n\n#include \"types.h\"\n\ntypedef struct {\n    s32 display;\n    s32 machine;\n    s32 child[2];\n} ProfileTaskIds;\n\nextern ProfileTaskIds lbl_16_data_82B00;\n\n#endif\n"
+    },
     "literals": true,
     "method": "typed-data",
     "module": "profile",

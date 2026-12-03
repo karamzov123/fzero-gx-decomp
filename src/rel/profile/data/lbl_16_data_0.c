@@ -3,6 +3,7 @@
 #include "rel/profile/data/lbl_16_data_0.h"
 #include "rel/profile/data/lbl_16_data_82B34.h"
 #include "rel/profile/data/lbl_16_data_82C1C.h"
+#include "rel/profile/data/lbl_16_data_82B00.h"
 #include "rel/profile/data/lbl_16_data_82F28.h"
 
 extern void fn_1_12B4(void);
@@ -1947,8 +1948,8 @@ __declspec(section ".data") ProfileTextData lbl_16_data_0 __attribute__((aligned
 #pragma explicit_zero_data reset
 
 #pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_16_data_82B00[4] __attribute__((aligned(8))) = {
-    0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU, 0xFFFFFFFFU
+__declspec(section ".data") ProfileTaskIds lbl_16_data_82B00 __attribute__((aligned(8))) = {
+    -1, -1, { -1, -1 }
 };
 #pragma explicit_zero_data reset
 

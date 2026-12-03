@@ -502,7 +502,7 @@ extern u32 lbl_16_bss_150;
 extern s32 lbl_16_bss_21C;
 extern s16 lbl_16_bss_B060[41];
 extern s16 lbl_16_bss_B0B2;
-extern u32 lbl_16_data_82B00;
+#include "rel/profile/data/lbl_16_data_82B00.h"
 extern void _epilog(void);
 extern u32 fn_16_A38(void);
 extern void fn_16_AA8(void);
@@ -2896,7 +2896,7 @@ extern u32 lbl_16_bss_150;
 extern s32 lbl_16_bss_21C;
 extern s16 lbl_16_bss_B060[41];
 extern s16 lbl_16_bss_B0B2;
-extern u32 lbl_16_data_82B00;
+#include "rel/profile/data/lbl_16_data_82B00.h"
 void _epilog(void);
 void fn_16_910(void);
 void fn_16_9EC(void);
@@ -3205,14 +3205,14 @@ void fn_16_B24(void) {
     s32 v2;
     s16 v4;
     u32 v6;
-    u32 t2;
+    s32 t2;
     u32 t3;
 
     fn_1_435C(lbl_16_bss_150);
     fn_1_4A00(1, 15, lbl_16_bss_150);
     lbl_16_bss_B0B4 = 0;
     t2 = fn_1_3F8C(lbl_16_data_82D3C, fn_16_4E90, NULL, 8);
-    lbl_16_data_82B00 = t2;
+    lbl_16_data_82B00.display = t2;
     lbl_16_bss_21C = -1;
     v1 = 0;
     t3 = fn_1_F7BE4(30);
@@ -3302,17 +3302,15 @@ void fn_16_CAC(void) {
 /* fzgx:begin fn_16_DC8 noprologue */
 /* --- rel/profile/fn_16_DC8.c --- */
 
-struct fn_16_DC8_lbl_16_data_82B00 {
-    u32 unk_0;
-};
 
-extern u32 fn_1_426C(u32);
+
+extern void fn_1_426C(u32);
 
 void fn_16_DC8(void) {
-    if ((s32)lbl_16_data_82B00 != -1) {
+    if (lbl_16_data_82B00.display != -1) {
         fn_1_435C(lbl_16_bss_150);
-        fn_1_426C(lbl_16_data_82B00);
-        lbl_16_data_82B00 = -1;
+        fn_1_426C(lbl_16_data_82B00.display);
+        lbl_16_data_82B00.display = -1;
     }
 }
 /* fzgx:end fn_16_DC8 */
@@ -37541,7 +37539,7 @@ extern struct ProfileBss8B614 lbl_1_bss_8B614;
 extern struct ProfilePad9F8 lbl_1_bss_9F8[];
 extern struct ProfileBss220Elem lbl_16_bss_220[];
 extern u32 lbl_16_bss_150;
-extern u32 lbl_16_data_82B00;
+#include "rel/profile/data/lbl_16_data_82B00.h"
 extern const f32 lbl_16_rodata_0[22];
 void fn_16_18CC(void);
 s32 fn_16_1A24(void);
@@ -37555,7 +37553,7 @@ void fn_16_24A4(void);
 s32 fn_16_24FC(void);
 void fn_16_2528(void);
 #include "rel/main_rel/task.h"
-extern s32 fn_1_426C();
+extern void fn_1_426C(u32);
 extern u32 fn_1_4A00();
 
 /* --- rel/profile/fn_16_18CC.c --- */
@@ -37930,9 +37928,7 @@ struct fn_16_2054_lbl_16_bss_220_0_E1088 {
     u32 unk_324;
     u8 pad_328[0x118];
 };
-struct fn_16_2054_lbl_16_data_82B00 {
-    u32 unk_0;
-};
+
 struct fn_16_2054_lbl_16_bss_150 {
     u32 unk_0;
 };
@@ -37953,10 +37949,10 @@ extern struct fn_16_2054_lbl_16_data_82B54 lbl_16_data_82B54;
 void fn_16_2054(void) {
     struct ProfileBss220Elem *temp_r4;
 
-    if ((s32) lbl_16_data_82B00 != -1) {
+    if (lbl_16_data_82B00.display != -1) {
         fn_1_435C(lbl_16_bss_150);
-        fn_1_426C(lbl_16_data_82B00);
-        lbl_16_data_82B00 = -1U;
+        fn_1_426C(lbl_16_data_82B00.display);
+        lbl_16_data_82B00.display = -1;
     }
     fn_1_48140((*(s32 *)&((&lbl_16_data_82B54)[lbl_1_bss_8B614.unk_C])));
     temp_r4 = &lbl_16_bss_220[lbl_1_bss_8B614.unk_C];
@@ -38063,12 +38059,12 @@ struct fn_16_2328_lbl_16_bss_150 {
 };
 
 void fn_16_2328(void) {
-    u32 t2;
+    s32 t2;
     fn_1_435C(lbl_16_bss_150);
     fn_1_4A00(1, 15, lbl_16_bss_150);
     lbl_16_bss_B0B4 = 0;
     t2 = fn_1_3F8C(lbl_16_data_82D98, fn_16_6CD8, NULL, 8);
-    lbl_16_data_82B00 = t2;
+    lbl_16_data_82B00.display = t2;
     lbl_16_bss_21C = -1;
 }
 /* fzgx:end fn_16_2328 */
@@ -38128,16 +38124,14 @@ void fn_16_23A8(void) {
 
 /* --- rel/profile/fn_16_24A4.c --- */
 
-struct fn_16_24A4_lbl_16_data_82B00 {
-    u32 unk_0;
-};
+
 
 
 void fn_16_24A4(void) {
-    if ((s32)lbl_16_data_82B00 != -1) {
+    if (lbl_16_data_82B00.display != -1) {
         fn_1_435C(lbl_16_bss_150);
-        fn_1_426C(lbl_16_data_82B00);
-        lbl_16_data_82B00 = -1;
+        fn_1_426C(lbl_16_data_82B00.display);
+        lbl_16_data_82B00.display = -1;
     }
 }
 /* fzgx:end fn_16_24A4 */
