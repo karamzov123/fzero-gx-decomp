@@ -163988,9 +163988,14 @@
   "profile:lbl_16_bss_B0B8": {
     "address": 45240,
     "align": 8,
-    "declarations": [],
-    "definition": "u8 lbl_16_bss_B0B8[503808]",
-    "method": "opaque-bss",
+    "declarations": [
+      {
+        "declaration": "ProfileBiographyBuffer lbl_16_bss_B0B8",
+        "path": "include/rel/profile/data/lbl_16_bss_B0B8.h"
+      }
+    ],
+    "definition": "ProfileBiographyBuffer lbl_16_bss_B0B8",
+    "method": "declared-bss",
     "module": "profile",
     "references": [
       "fn_16_1038",
