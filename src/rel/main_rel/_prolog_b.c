@@ -2644,6 +2644,7 @@ u32 fn_1_451C(void) {
 /* fzgx:end fn_1_451C */
 
 /* fzgx:begin fn_1_45D0 noprologue */
+#include "rel/main_rel/heap.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 
@@ -2705,30 +2706,25 @@ extern u32 fn_80008BA8(void *, void *, u32);
 extern void fn_1_3BDC(u32 arg0);
 extern u32 fn_1_3C18(s32);
 
-extern u32 OSReport(const void *, ...);
-extern u32 fn_800090A4(u32);
-extern u32 fn_80009830(u32);
-extern u32 lbl_1_data_2C74;
+extern void OSReport(const char *, ...);
+extern long fn_800090A4(int heap);
+extern void *fn_80009830(int heap, u32 size, const char *file, int line);
+extern char lbl_1_data_2C74[38];
 
-s32 fn_1_45D0(u32 arg0, u32 arg1) {
-    u32 v0;
-    u32 t0, t1, t2;
-    v0 = arg0;
-    if ((s32)arg1 == 0) {
-    t0 = OSReport(&lbl_1_data_2C74, arg1);
-    v0 = t0;
-    v0 = 0;
+void *fn_1_45D0(int heap, s32 size, const char *file, int line) {
+    void *allocation;
+
+    if (size == 0) {
+        OSReport(lbl_1_data_2C74);
+        allocation = NULL;
     } else {
-    t1 = fn_80009830(v0);
-    v0 = t1;
-    if (v0 == 0) {
-    v0 = arg0;
-    t2 = fn_800090A4(v0);
-    v0 = t2;
-    v0 = 0;
+        allocation = fn_80009830(heap, size, file, line);
+        if (allocation == NULL) {
+            fn_800090A4(heap);
+            allocation = NULL;
+        }
     }
-    }
-    return v0;
+    return allocation;
 }
 /* fzgx:end fn_1_45D0 */
 
