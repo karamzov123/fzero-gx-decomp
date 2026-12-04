@@ -7222,7 +7222,6 @@ void fn_10_9788(void *argInput) {
 /* fzgx:end fn_10_9788 */
 
 /* fzgx:begin fn_10_A0E8 */
-#pragma opt_common_subs off
 
 s16 fn_10_A0E8(SelState *state) {
     s32 res;
@@ -7238,19 +7237,19 @@ s16 fn_10_A0E8(SelState *state) {
             continue;
         }
         if (PPC_RLWNM(((struct SelState98 *)&lbl_1_bss_8B3A0)->unk_98, ((i + 1) & 31), 31, 31) != 0) {
-            if ((((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_10 >> 3) & 1) ||
-                (((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_12 >> 3) & 1)) {
+            if (PAD_BIT((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_10, 3) ||
+                PAD_BIT((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_12, 3)) {
                 counter--;
             }
-            if ((((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_10 >> 2) & 1) ||
-                (((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_12 >> 2) & 1)) {
+            if (PAD_BIT((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_10, 2) ||
+                PAD_BIT((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_12, 2)) {
                 counter++;
             }
-            if ((((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_10 >> 2) & 1) ||
-                (((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_12 >> 2) & 1)) {
+            if (PAD_BIT((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_10, 2) ||
+                PAD_BIT((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_12, 2)) {
                 fn_1_12F128(i);
-            } else if ((((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_10 >> 3) & 1) ||
-                       (((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_12 >> 3) & 1)) {
+            } else if (PAD_BIT((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_10, 3) ||
+                       PAD_BIT((*(SelSlot9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))[i].unk_12, 3)) {
                 fn_1_12F128(i);
             }
         }
@@ -7272,11 +7271,9 @@ s16 fn_10_A0E8(SelState *state) {
     }
     return lbl_10_bss_55608;
 }
-#pragma opt_common_subs reset
 /* fzgx:end fn_10_A0E8 */
 
 /* fzgx:begin fn_10_A25C */
-#pragma opt_common_subs off
 
 void fn_10_A25C(SelObjA25C *obj) {
     struct { s16 value; } count;
@@ -7302,21 +7299,21 @@ void fn_10_A25C(SelObjA25C *obj) {
         }
 
         if (PPC_RLWNM(((SelGlobA25C *)&lbl_1_bss_8B3A0.unk_0)->unk_98, ((((1) + j)) & 31), 31, 31) != 0) {
-            if (((((j)[(*(SelInfoA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9F8))]).unk_10 >> 3) & 1) ||
-                ((((j)[(*(SelInfoA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9F8))]).unk_12 >> 3) & 1)) {
+            if (PAD_BIT(((j)[(*(SelInfoA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9F8))]).unk_10, 3) ||
+                PAD_BIT(((j)[(*(SelInfoA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9F8))]).unk_12, 3)) {
                 delta--;
             }
 
-            if (((((j)[(*(SelInfoA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9F8))]).unk_10 >> 2) & 1) ||
+            if (PAD_BIT(((j)[(*(SelInfoA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9F8))]).unk_10, 2) ||
                 (((1) & ((((j)[(*(SelInfoA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9F8))]).unk_12 >> 2))))) {
                 delta++;
             }
 
-            if (((((j)[(*(SelInfoA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9F8))]).unk_10 >> 2) & 1) ||
-                ((((j)[(*(SelInfoA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9F8))]).unk_12 >> 2) & 1)) {
+            if (PAD_BIT(((j)[(*(SelInfoA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9F8))]).unk_10, 2) ||
+                PAD_BIT(((j)[(*(SelInfoA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9F8))]).unk_12, 2)) {
                 fn_1_12F128(j);
-            } else if (((((j)[(*(SelInfoA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9F8))]).unk_10 >> 3) & 1) ||
-                       ((((j)[(*(SelInfoA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9F8))]).unk_12 >> 3) & 1)) {
+            } else if (PAD_BIT(((j)[(*(SelInfoA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9F8))]).unk_10, 3) ||
+                       PAD_BIT(((j)[(*(SelInfoA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9F8))]).unk_12, 3)) {
                 fn_1_12F128(j);
             }
         }
@@ -7355,11 +7352,9 @@ void fn_10_A25C(SelObjA25C *obj) {
     }
 }
 
-#pragma opt_common_subs reset
 /* fzgx:end fn_10_A25C */
 
 /* fzgx:begin fn_10_A480 */
-#pragma opt_common_subs off
 
 void fn_10_A480(struct fn_10_A480_Arg0 *arg0) {
 fn_10_A480_s16 v4 = 0;
@@ -7367,8 +7362,6 @@ fn_10_A480_s32 temp;
 fn_10_A480_s16 v1;
 fn_10_A480_s16 v2;
 fn_10_A480_s16 v3;
-fn_10_A480_u16 v9;
-fn_10_A480_u16 v8;
 fn_10_A480_s32 v12;
 fn_10_A480_s32 lower;
 fn_10_A480_s32 v10;
@@ -7386,16 +7379,15 @@ loop_test:
 if (v2 < 4) goto loop_body; /* Keep the verified branch to loop_body. */
 for (v3 = 0; v3 < 4; v3++) {
 if (((struct fn_10_A480_E9C8 *)&lbl_1_bss_9C8)[v3].id != -1 && PPC_RLWNM(((struct fn_10_A480_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0.unk_0)->unk_98, (v3 + 1) & 31, 31, 31)) {
-if ((((((struct fn_10_A480_E9F8 *)&(*(fn_10_A480_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v3].a >> 3) & 1) || (((((struct fn_10_A480_E9F8 *)&(*(fn_10_A480_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v3].b >> 3) & 1)) {
+if (PAD_BIT((((struct fn_10_A480_E9F8 *)&(*(fn_10_A480_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v3].a, 3) || PAD_BIT((((struct fn_10_A480_E9F8 *)&(*(fn_10_A480_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v3].b, 3)) {
 v4--;
 }
-if ((((((struct fn_10_A480_E9F8 *)&(*(fn_10_A480_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v3].a >> 2) & 1) || (((((struct fn_10_A480_E9F8 *)&(*(fn_10_A480_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v3].b >> 2) & 1)) {
+if (PAD_BIT((((struct fn_10_A480_E9F8 *)&(*(fn_10_A480_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v3].a, 2) || PAD_BIT((((struct fn_10_A480_E9F8 *)&(*(fn_10_A480_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v3].b, 2)) {
 v4++;
 }
-v8 = (((struct fn_10_A480_E9F8 *)&(*(fn_10_A480_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v3].a;
-if (((v8 >> 2) & 1) || (((v9 = (((struct fn_10_A480_E9F8 *)&(*(fn_10_A480_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v3].b) >> 2) & 1)) {
+if (PAD_BIT((((struct fn_10_A480_E9F8 *)&(*(fn_10_A480_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v3].a, 2) || PAD_BIT((((struct fn_10_A480_E9F8 *)&(*(fn_10_A480_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v3].b, 2)) {
 fn_1_12F128(v3);
-} else if (((v8 >> 3) & 1) || ((v9 >> 3) & 1)) {
+} else if (PAD_BIT((((struct fn_10_A480_E9F8 *)&(*(fn_10_A480_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v3].a, 3) || PAD_BIT((((struct fn_10_A480_E9F8 *)&(*(fn_10_A480_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v3].b, 3)) {
 fn_1_12F128(v3);
 }
 }
@@ -7424,18 +7416,14 @@ fn_1_A2D84(0xA9010000);
 }
 }
 
-#pragma opt_common_subs reset
 /* fzgx:end fn_10_A480 */
 
 /* fzgx:begin fn_10_A634 */
-#pragma opt_common_subs off
 
 void fn_10_A634(void *arg0) {
 struct { fn_10_A634_s32 value; } v0;
 fn_10_A634_s16 v2;
 fn_10_A634_s16 v1;
-fn_10_A634_u16 v7;
-fn_10_A634_u16 v6;
 fn_10_A634_s32 out;
 fn_10_A634_s32 v8;
 fn_10_A634_s32 v9;
@@ -7444,16 +7432,15 @@ v2 = 0;
 for (v1 = 0; v1 < 4; v1++) {
 if ((((struct fn_10_A634_E9C8 *)&(*(fn_10_A634_u8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9C8))))[v1].id != -1 &&
 PPC_RLWNM(((struct fn_10_A634_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0.unk_0)->unk_98, (v1 + 1) & 31, 31, 31)) {
-if ((((((struct fn_10_A634_E9F8 *)&(*(fn_10_A634_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v1].a >> 3) & 1) || (((((struct fn_10_A634_E9F8 *)&(*(fn_10_A634_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v1].b >> 3) & 1)) {
+if (PAD_BIT((((struct fn_10_A634_E9F8 *)&(*(fn_10_A634_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v1].a, 3) || PAD_BIT((((struct fn_10_A634_E9F8 *)&(*(fn_10_A634_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v1].b, 3)) {
 v2--;
 }
-if ((((((struct fn_10_A634_E9F8 *)&(*(fn_10_A634_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v1].a >> 2) & 1) || (((((struct fn_10_A634_E9F8 *)&(*(fn_10_A634_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v1].b >> 2) & 1)) {
+if (PAD_BIT((((struct fn_10_A634_E9F8 *)&(*(fn_10_A634_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v1].a, 2) || PAD_BIT((((struct fn_10_A634_E9F8 *)&(*(fn_10_A634_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v1].b, 2)) {
 v2++;
 }
-v6 = (((struct fn_10_A634_E9F8 *)&(*(fn_10_A634_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v1].a;
-if (((v6 >> 2) & 1) || (((v7 = (((struct fn_10_A634_E9F8 *)&(*(fn_10_A634_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v1].b) >> 2) & 1)) {
+if (PAD_BIT((((struct fn_10_A634_E9F8 *)&(*(fn_10_A634_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v1].a, 2) || PAD_BIT((((struct fn_10_A634_E9F8 *)&(*(fn_10_A634_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v1].b, 2)) {
 fn_1_12F128(v1);
-} else if (((v6 >> 3) & 1) || ((v7 >> 3) & 1)) {
+} else if (PAD_BIT((((struct fn_10_A634_E9F8 *)&(*(fn_10_A634_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v1].a, 3) || PAD_BIT((((struct fn_10_A634_E9F8 *)&(*(fn_10_A634_Obj_1_bss_9F8 *)&(*(u8 (*)[])&lbl_1_bss_9F8))))[v1].b, 3)) {
 fn_1_12F128(v1);
 }
 }
@@ -7482,7 +7469,6 @@ fn_1_A2D84(0xA9010000);
 }
 }
 
-#pragma opt_common_subs reset
 /* fzgx:end fn_10_A634 */
 
 /* fzgx:begin fn_10_A7DC */
