@@ -7730,26 +7730,19 @@ void fn_1_29800(struct S *p) {
 /* fzgx:end fn_1_29800 */
 
 /* fzgx:begin fn_1_29968 */
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_dead_assignments off
+#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 void fn_1_29968(Sig_fn_1_29968_Owner *self)
 {
     f32 v;
-    f32 scale;
-    f32 step;
-    f32 t;
 
     lbl_8006DAEC();
-    t = self->unk_30C;
-    t = t / -self->unk_254;
-    v = t - 1.0f;
-    scale = 182.04445f;
-    step = 30.0f;
-    mathutil_mtxA_rotate_x((s32)(scale * (step * ((v < -0.2f) ? -0.2f : ((v > 0.2f) ? 0.2f : v)))));
+    v = self->unk_30C / -self->unk_254;
+    v = CLAMP(v - 1.0f, -0.2f, 0.2f);
+    mathutil_mtxA_rotate_x((182.04444885253906f * (30.0f * v)));
     lbl_8006DB74((void *)&self->unk_5E0);
     lbl_8006DB30();
 }
-#pragma opt_dead_assignments reset
+#undef CLAMP
 /* fzgx:end fn_1_29968 */
 
 /* fzgx:begin fn_1_29A0C */
@@ -8604,12 +8597,14 @@ static inline f32 fn_1_2B684_clamp(f32 t) {
 }
 
 static inline f32 fn_1_2B684_square(f32 t) {
-    if (t < 0.0) return 0.0f;
-    return t * t;
+    if (t < 0.0) {
+        t = 0.0f;
+    } else {
+        t = t * t;
+    }
+    return t;
 }
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
 
 void fn_1_2B684(Fn2B684Obj *obj) {
     f32 dirv[3];
@@ -8676,9 +8671,9 @@ void fn_1_2B684(Fn2B684Obj *obj) {
             sq += y * y;
             sq += z * z;
             if (lbl_8006D0B4(sq) > 0.1f) {
-                sq = fn_1_2B684_square(dot);
-                t = 1.0f - sq;
-                fn_8006E7E4((void *)&q, (void *)&axis, (1365.0f * t));
+                t = 1.0f - fn_1_2B684_square(dot);
+                t = 1365.0f * t;
+                fn_8006E7E4((void *)&q, (void *)&axis, t);
                 mathutil_mtxA_from_quat(&q);
                 lbl_8006DFC4(obj->mtx14C);
                 lbl_8006DB74(obj->mtx14C);
@@ -8697,7 +8692,6 @@ void fn_1_2B684(Fn2B684Obj *obj) {
 #undef GAME_MAIN_REL_STCOLI_TYPES_H
 #undef GAME_VEC3_H
 #undef dir
-#pragma opt_propagation reset
 /* fzgx:end fn_1_2B684 */
 
 /* fzgx:begin fn_1_2BA48 */
