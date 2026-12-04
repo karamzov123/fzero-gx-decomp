@@ -5212,8 +5212,7 @@ f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub) {
 
 /* FILE-SCOPE */ typedef void (*ColiDispatch)(void *, u32, u32, struct Sig_fn_1_18B40_fn_1_18B40_Obj *, f32, struct Sig_fn_1_18B40_fn_1_18B40_Vec *, ColiContext *, void *, s32);
 
-/* WARNING: compiler-diff device, not original code (variable-amount __rlwnm bit test: retail
- * addi/clrlwi/rlwnm.; no natural spelling is known project-wide, see objput.c). Every bit test of this TU uses it. */
+/* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
 static inline u32 coli_bit(u32 flags, s32 bit) {
     return PPC_RLWNM(flags, (bit + 1) & 31, 31, 31);
 }
