@@ -24,7 +24,7 @@ typedef struct {
     u32 unk_38;  // 3 loads, 5 stores
     u32 unk_3C;  // 1 loads, 8 stores
     u8 pad_40[0x20];
-    u32 unk_60;  // 4 loads, 2 stores
+    void *texture;
 } Obj_1_bss_7ACD8_Target;
 extern Obj_1_bss_7ACD8_Target *lbl_1_bss_7ACD8;
 
