@@ -178,19 +178,19 @@ static const char fzgx_pool_add_device_failed[36] =
 static CvFsErrorCallback lbl_80187430 = NULL;
 static void* lbl_80187434 = NULL;
 int lbl_80187438 = 0;
-static char lbl_80187434__fzgx_offset_8[297];
-static char lbl_80187434__fzgx_offset_134[9];
+static char lbl_8018743C[297];
+static char lbl_80187568[9];
 static CvFsDevice lbl_80187574[32];
-static CvFsObject lbl_80187574__fzgx_offset_200[40];
+static CvFsObject lbl_80187774[40];
 #pragma pop
 #define cvfs_build lbl_80091390__fzgx_offset_30
 #define cvfs_errfn lbl_80187430
 #define cvfs_errobj lbl_80187434
 #define cvfs_init_cnt lbl_80187438
-#define add_dev_tmp lbl_80187434__fzgx_offset_8
-#define cvfs_defdev lbl_80187434__fzgx_offset_134
+#define add_dev_tmp lbl_8018743C
+#define cvfs_defdev lbl_80187568
 #define cvfs_tbl lbl_80187574
-#define cvfs_obj lbl_80187574__fzgx_offset_200
+#define cvfs_obj lbl_80187774
 
 void fn_80055580(void);
 

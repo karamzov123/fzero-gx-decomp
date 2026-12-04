@@ -7,7 +7,7 @@ u32 lbl_801A6AE8;
 u32 lbl_801A6AE4;
 u32 lbl_801A6AE0;
 u32 lbl_801A6ADC;
-u8 *lbl_801A6AD4__fzgx_offset_4;
+u8 *lbl_801A6AD8;
 u8 *lbl_801A6AD4;
 u8 *lbl_801A6AD0;
 u32 lbl_801A6ACC;
@@ -224,7 +224,7 @@ void fn_80020FA4(void) {
     v1 = base + lbl_801A6AE4 * 1920;
     lbl_801A6AD0 = v0;
     lbl_801A6AD4 = v1;
-    lbl_801A6AD4__fzgx_offset_4 = v0 + 5760;
+    lbl_801A6AD8 = v0 + 5760;
     lbl_801A6ADC = (u32)(v1 + 5760);
 
     if (lbl_801A6AC0 != 0) {
