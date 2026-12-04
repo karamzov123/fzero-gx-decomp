@@ -8,6 +8,7 @@
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_vec_cross_prod.h"
 #include "fpscr_floorf.h"
+#include "psvec_set_xyz.h"
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
 
@@ -7129,11 +7130,6 @@ void fn_1_287E8(Fn_1_287E8 *self) {
 
 #define GAME_VEC3_H
 
-/* Keeps the zero local of the v4B4 reset: retail loads 0.0f before 10000.0f (5 words without). */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
-
 void fn_1_289B4(Body *p, u32 *out, void *arg2) {
     s32 i;
     s32 pending;
@@ -7148,7 +7144,6 @@ void fn_1_289B4(Body *p, u32 *out, void *arg2) {
     f32 a;
     f32 b;
     f32 vx, vy, vz;
-    f32 zero;
     u16 limit;
     u32 flags;
     u8 v;
@@ -7295,10 +7290,7 @@ void fn_1_289B4(Body *p, u32 *out, void *arg2) {
         }
     }
 
-    zero = 0.0f;
-    p->v4B4.x = 10000.0f;
-    p->v4B4.y = zero;
-    p->v4B4.z = zero;
+    vec_set_xyz(&p->v4B4, 10000.0f, 0.0f, 0.0f);
     if (p->b4C0 != 0) {
         p->b4C0--;
     }
@@ -7312,7 +7304,6 @@ void fn_1_289B4(Body *p, u32 *out, void *arg2) {
     }
 }
 
-#pragma opt_propagation reset
 #undef GAME_MAIN_REL_STCOLI_TYPES_H
 #undef GAME_VEC3_H
 /* fzgx:end fn_1_289B4 */
@@ -8243,12 +8234,6 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
 /* fzgx:begin fn_1_2ABD4 */
 /* Machine body fields read by the wheel suspension step. */
 
-static inline void fn_1_2ABD4_set(Vec3 *v, f32 x, f32 y, f32 z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 static inline f32 fn_1_2ABD4_distance(Vec3 *a, Vec3 *b) {
     f32 t;
     f32 dy;
@@ -8265,11 +8250,8 @@ static inline f32 fn_1_2ABD4_distance(Vec3 *a, Vec3 *b) {
     return lbl_8006D0B4(t);
 }
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_dead_assignments off
 
 void fn_1_2ABD4(fn_1_2ABD4_Body *body, fn_1_2ABD4_Wheel *wheel) {
-    f32 one;
     f32 k;
     f32 limit;
     f32 dist;
@@ -8324,11 +8306,10 @@ void fn_1_2ABD4(fn_1_2ABD4_Body *body, fn_1_2ABD4_Wheel *wheel) {
     if (len <= (0.0f)) {
         wheel->flags |= 2;
         wheel->compression = (0.0f);
-        k = (0.0f);
-        one = (1.0f);
-        fn_1_2ABD4_set(&wheel->normal, (0.0f), one, (0.0f));
+        k = 0.0f;
+        vec_set_xyz(&wheel->normal, 0.0f, 1.0f, 0.0f);
         if (wheel->flags & 8) {
-            fn_1_2ABD4_set(&wheel->hitNormal, (0.0f), one, (0.0f));
+            vec_set_xyz(&wheel->hitNormal, 0.0f, 1.0f, 0.0f);
         }
     } else {
         wheel->flags &= ~2;
@@ -8349,7 +8330,6 @@ void fn_1_2ABD4(fn_1_2ABD4_Body *body, fn_1_2ABD4_Wheel *wheel) {
     psvec_scale(&wheel->normal, k, &wheel->force);
 }
 
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_2ABD4 */
 
 /* fzgx:begin fn_1_2AF0C */
@@ -8379,8 +8359,6 @@ static inline void hover_cross(const Vec3 *a, const Vec3 *b, Vec3 *out) {
     out->z = z;
 }
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_dead_assignments off
 s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
     CornerQuads quads = {{{2, 1, 0, 3}, {2, 3, 1, 3}, {0, 2, 3, 2}, {3, 1, 0, 1}, {1, 0, 2, 0}}};
     u8 entry[4];
@@ -8448,15 +8426,9 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
             c->unk_0 |= 0xA;
             c->unk_58 = zero;
             c->unk_44 = zero;
-            c->unk_2C.x = zero;
-            c->unk_2C.y = one;
-            c->unk_2C.z = zero;
-            c->unk_38.x = zero;
-            c->unk_38.y = one;
-            c->unk_38.z = zero;
-            c->unk_4C.x = zero;
-            c->unk_4C.y = zero;
-            c->unk_4C.z = zero;
+            vec_set_xyz(&c->unk_2C, zero, one, zero);
+            vec_set_xyz(&c->unk_38, zero, one, zero);
+            vec_set_xyz(&c->unk_4C, zero, zero, zero);
         }
     }
     if (entry[0] == entry[1] && entry[1] == entry[2] && entry[2] == entry[3]) {
@@ -8509,7 +8481,6 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
     return result;
 }
 
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_2AF0C */
 
 /* fzgx:begin fn_1_2B478 */
@@ -8810,12 +8781,6 @@ const f32 stcoli_unknown_BAC[2] = {9990.0f, -10.0f};
 
 /* end game/main_rel/camera_types.h */
 
-static inline void fn_1_2BD30_set(Vec3 *v, f32 x, f32 y, f32 z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 static inline int fn_1_2BD30_nonfinite(f32 x) {
     return (*(u32 *)&x & 0x7F800000) == 0x7F800000;
 }
@@ -8825,8 +8790,6 @@ static inline int fn_1_2BD30_nonfinite(f32 x) {
  * opt_dead_assignments off (6 words with the plain read) */
 static inline f32 fn_1_2BD30_read_pointer(StcoliObj2BD30 * owner) { return owner->velZ; }
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_dead_assignments off
 
 f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
     Vec3 local;
@@ -8850,8 +8813,7 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
     if (lbl_8006D0B4(lengthSquared) > 0.00000011920929f) {
         lbl_8006D668(&out->dir);
     } else {
-        f32 negOne = -1.0f;
-        fn_1_2BD30_set(&out->dir, 0.0f, 0.0f, negOne);
+        vec_set_xyz(&out->dir, 0.0f, 0.0f, -1.0f);
     }
 
     ax = PPC_FABS(out->dir.x);
@@ -8861,19 +8823,19 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
     if (ax > ay) {
         if (ax > az) {
             m = ax;
-            fn_1_2BD30_set(&out->axis, out->dir.x, 0.0f, 0.0f);
+            vec_set_xyz(&out->axis, out->dir.x, 0.0f, 0.0f);
         } else {
             m = az;
-            fn_1_2BD30_set(&out->axis, 0.0f, 0.0f, out->dir.z);
+            vec_set_xyz(&out->axis, 0.0f, 0.0f, out->dir.z);
             out->depth = out->dir.z;
         }
     } else {
         if (ay > az) {
             m = ay;
-            fn_1_2BD30_set(&out->axis, 0.0f, out->dir.y, 0.0f);
+            vec_set_xyz(&out->axis, 0.0f, out->dir.y, 0.0f);
         } else {
             m = az;
-            fn_1_2BD30_set(&out->axis, 0.0f, 0.0f, out->dir.z);
+            vec_set_xyz(&out->axis, 0.0f, 0.0f, out->dir.z);
             out->depth = out->dir.z;
         }
     }
@@ -8893,7 +8855,6 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
     return PPC_FABS(m);
 }
 
-#pragma opt_dead_assignments reset
 
 #undef GAME_MAIN_REL_CAMERA_TYPES_H
 #undef GAME_VEC3_H

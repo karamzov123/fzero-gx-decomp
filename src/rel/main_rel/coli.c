@@ -7,6 +7,7 @@
 #include "psvec.h"
 #include "mathutil_mtxA_translate_col.h"
 #include "mathutil_vec_dot_prod.h"
+#include "psvec_set_xyz.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "fpscr_floorf.h"
 #include "rel/main_rel/camera.h"
@@ -6514,11 +6515,6 @@ static inline void fn_1_19AE0_axis_y(Vec3 *out, f32 scale)
     out->z = z;
 }
 
-/* retail keeps the course-1 node-107 block's zero = 0.0f assignment alive (f6) */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_dead_assignments off
-
 void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ctx, void *arg6, s32 id, f32 arg8)
 {
     int has_ctx;
@@ -6780,26 +6776,18 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
             t2 = (arg1->x - v.x) / (arg1->x - arg0->x);
             if (!fn_1_19AE0_finite(t2)) t2 = 0.0f;
             if (__fabsf(arg1->y + (f32)(t2 * (arg0->y - arg1->y)) - v.y) <= seg->unk_40) {
-                f32 zero = 0.0f;
-
                 c = &lbl_801A66CC->contacts[lbl_801A66CC->num_contacts];
                 c->flags = 0;
                 c->t = -1.0f;
                 lbl_801A66CC->num_contacts++;
                 c->position = v;
                 psvec_sub_scale_add(arg0, arg1, t2, &delta2, &c->point);
-                c->normal.x = -1.0f;
-                c->normal.y = zero;
-                c->normal.z = zero;
+                vec_set_xyz(&c->normal, -1.0f, 0.0f, 0.0f);
                 d = arg0->x - v.x;
-                if (d > zero) {
-                    c->correction.x = -d - 0.5f;
-                    c->correction.y = zero;
-                    c->correction.z = zero;
+                if (d > 0.0f) {
+                    vec_set_xyz(&c->correction, -d - 0.5f, 0.0f, 0.0f);
                 } else {
-                    c->correction.x = zero;
-                    c->correction.y = zero;
-                    c->correction.z = zero;
+                    vec_set_xyz(&c->correction, 0.0f, 0.0f, 0.0f);
                 }
                 c->t = t2;
                 c->flags = 0x400;
@@ -6832,7 +6820,6 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
     }
 }
 
-#pragma opt_dead_assignments reset
 #undef GAME_VEC3_H
 #undef LC
 /* fzgx:end fn_1_19AE0 */
@@ -6863,10 +6850,6 @@ static inline void fn_1_1ACC0_axis_y(Vec3 *out, f32 scale)
     out->z = z;
 }
 
-/* retail keeps the zero local of the low-height block alive (f1) */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_dead_assignments off
 
 void fn_1_1ACC0(Vec3 *arg0, Vec3 *arg1, fn_1_1ACC0_Seg *arg2, f32 *arg3, f32 arg4)
 {
@@ -6895,16 +6878,12 @@ void fn_1_1ACC0(Vec3 *arg0, Vec3 *arg1, fn_1_1ACC0_Seg *arg2, f32 *arg3, f32 arg
     lbl_8006E1B0((void *)arg1, (void *)&b);
     lbl_8006DB30();
     if (height < -5.0f) {
-        f32 zero = 0.0f;
-
         c->point = *arg1;
         c->normal.x = lbl_801A6D00[1];
         c->normal.y = lbl_801A6D00[5];
         c->normal.z = lbl_801A6D00[9];
-        c->correction.x = zero;
-        c->correction.y = zero;
-        c->correction.z = zero;
-        c->t = zero;
+        vec_set_xyz(&c->correction, 0.0f, 0.0f, 0.0f);
+        c->t = 0.0f;
         c->flags |= 0x100;
         c->unk_0 = lbl_801A66CC->index;
         c->unk_4 = lbl_801A66CC->segment;
@@ -6950,7 +6929,6 @@ void fn_1_1ACC0(Vec3 *arg0, Vec3 *arg1, fn_1_1ACC0_Seg *arg2, f32 *arg3, f32 arg
     lbl_8006DB30();
 }
 
-#pragma opt_dead_assignments reset
 
 #undef GAME_VEC3_H
 #undef LC
@@ -9888,100 +9866,60 @@ static inline void gx_pos3(f32 x, f32 y, f32 z) {
     GX_FIFO = z;
 }
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
+void fn_1_21950(u32 arg0, f32 left, f32 right) {
+    f32 *width = (f32 *)arg0;
+    int hasLeft;
+    int hasRight;
+    Vec3 f;
+    Vec3 e;
+    Vec3 d;
+    Vec3 c;
+    Vec3 b;
+    Vec3 a;
 
-void fn_1_21950(u32 arg0, f32 arg1, f32 arg2) {
-    f32 v11_2;
-    u32 v2;
-    u32 v5;
-    f32 v4;
-    f32 v6;
-    f32 v7;
-    f32 v8;
-    f32 v9;
-    f32 v10;
-    f32 v11;
-    f32 v12;
-    f32 v13;
-    f32 v14;
-    f32 loc_44[3];
-    f32 loc_38[3];
-    f32 loc_2C[3];
-    f32 loc_20[3];
-    f32 loc_14[3];
-    f32 loc_8[3];
-    void * lab_t0;
-    /* frame */
-
-    v2 = (0.0f != arg1);
-    v5 = (0.0f != arg2);
-    v4 = -0.5f;
-    loc_8[0] = v4;
-    loc_8[1] = 0.0f;
-    loc_8[2] = 0.0f;
-    loc_8[0] = (v4 * *(f32 *)(arg0));
-    /* WARNING: compiler-diff device, not original code: lab_t0 carrier (2 words without) */
-    lab_t0 = loc_8;
-    lbl_8006E1B0(lab_t0, loc_8);
-    v6 = 0.0f;
-    v7 = 0.5f;
-    loc_14[1] = v6;
-    loc_14[0] = v7;
-    loc_14[2] = v6;
-    loc_14[0] = (v7 * *(f32 *)(arg0));
-    lbl_8006E1B0(loc_14, loc_14);
-    if ((s32)v2 != 0) {
-    v8 = 0.0f;
-    v9 = -0.5f;
-    loc_20[1] = v8;
-    loc_20[0] = v9;
-    loc_20[2] = v8;
-    loc_20[0] = (v9 * *(f32 *)(arg0));
-    lbl_8006E1B0(loc_20, loc_20);
-    v11 = 0.0f;
-    v10 = -0.5f;
-    loc_2C[1] = arg1;
-    loc_2C[0] = v10;
-    loc_2C[2] = v11;
-    loc_2C[0] = (v10 * *(f32 *)(arg0));
-    lbl_8006E1B0(loc_2C, loc_2C);
+    hasLeft = 0.0f != left;
+    hasRight = 0.0f != right;
+    vec_set_xyz(&a, -0.5f, 0.0f, 0.0f);
+    a.x *= *width;
+    lbl_8006E1B0(&a, &a);
+    vec_set_xyz(&b, 0.5f, 0.0f, 0.0f);
+    b.x *= *width;
+    lbl_8006E1B0(&b, &b);
+    if (hasLeft) {
+        vec_set_xyz(&c, -0.5f, 0.0f, 0.0f);
+        c.x *= *width;
+        lbl_8006E1B0(&c, &c);
+        vec_set_xyz(&d, -0.5f, left, 0.0f);
+        d.x *= *width;
+        lbl_8006E1B0(&d, &d);
     }
-    if ((s32)v5 != 0) {
-    v11_2 = 0.0f;
-    v12 = 0.5f;
-    loc_38[1] = v11_2;
-    loc_38[0] = v12;
-    loc_38[2] = v11_2;
-    loc_38[0] = (v12 * *(f32 *)(arg0));
-    lbl_8006E1B0(loc_38, loc_38);
-    v14 = 0.0f;
-    v13 = 0.5f;
-    loc_44[1] = arg2;
-    loc_44[0] = v13;
-    loc_44[2] = v14;
-    loc_44[0] = (v13 * *(f32 *)(arg0));
-    lbl_8006E1B0(loc_44, loc_44);
+    if (hasRight) {
+        vec_set_xyz(&e, 0.5f, 0.0f, 0.0f);
+        e.x *= *width;
+        lbl_8006E1B0(&e, &e);
+        vec_set_xyz(&f, 0.5f, right, 0.0f);
+        f.x *= *width;
+        lbl_8006E1B0(&f, &f);
     }
     lbl_8006DAEC();
     lbl_8006DCA4();
     fn_80072558();
     fn_8003462C(0xb0, 0, 2);
-    GX_FIFO = loc_8[0];
-    GX_FIFO = loc_8[1];
-    GX_FIFO = loc_8[2];
-    GX_FIFO = loc_14[0];
-    GX_FIFO = loc_14[1];
-    GX_FIFO = loc_14[2];
-    if ((s32)v2 != 0) {
-    fn_8003462C(0xb0, 0, 2);
-    gx_pos3(loc_20[0], loc_20[1], loc_20[2]);
-    gx_pos3(loc_2C[0], loc_2C[1], loc_2C[2]);
+    GX_FIFO = a.x;
+    GX_FIFO = a.y;
+    GX_FIFO = a.z;
+    GX_FIFO = b.x;
+    GX_FIFO = b.y;
+    GX_FIFO = b.z;
+    if (hasLeft) {
+        fn_8003462C(0xb0, 0, 2);
+        gx_pos3(c.x, c.y, c.z);
+        gx_pos3(d.x, d.y, d.z);
     }
-    if ((s32)v5 != 0) {
-    fn_8003462C(0xb0, 0, 2);
-    gx_pos3(loc_38[0], loc_38[1], loc_38[2]);
-    gx_pos3(loc_44[0], loc_44[1], loc_44[2]);
+    if (hasRight) {
+        fn_8003462C(0xb0, 0, 2);
+        gx_pos3(e.x, e.y, e.z);
+        gx_pos3(f.x, f.y, f.z);
     }
     lbl_8006DB30();
 }
