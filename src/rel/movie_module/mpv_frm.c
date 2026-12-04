@@ -7,6 +7,7 @@ extern s32 fn_12_A660(void *movie, s32 code);
 extern int MPV_GoNextDelimSj(SJ *sj);
 extern int MPV_MoveChunk(SJ *sj, int count, int size);
 
+/* WARNING: compiler-diff device, not original code: opt_propagation off for fn_12_A7B0 (16 diff lines without it). */
 #pragma opt_propagation off
 void fn_12_A7B0(void *movie, SJ *sj) {
     s32 tmp_fn_12_A660;
@@ -397,6 +398,7 @@ extern void fn_12_33698(u32 saved[8]);
 
 extern void fn_12_33664(u32 saved[8]);
 
+/* WARNING: compiler-diff device, not original code: peephole off for fn_12_A858 (2 diff lines without it: mr r31,r3 scheduled earlier). */
 #pragma peephole off
 int fn_12_A858(SJ_u1 *context_arg, MPVFrameBuffers *stream_arg, MPVContext_u1 *buffers_arg) {
     u32 saved_gqr[8];
