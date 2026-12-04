@@ -2299,3 +2299,66 @@ Verification:
 Open:
 - `customize/emb_paste_editor.c` still holds `fn_3_C400..fn_3_F948` as a separate unit until `emb_paste_editor.c` is collapsed.
 - Inherited optimizer pragmas in `driver.c` and `print.c` (`fn_1_A948C` `#pragma opt_lifetimes off`) remain unchanged.
+
+## `screen_effect.c` builds whole in all three regions; `screen_effect_b.c` owns `.data` 0x1DCF0, 2026-12-04
+
+`rel/main_rel/screen_effect.c` (`.text 0x72648..0x789E8`, 37 functions) is one direct `GC/2.5 -fp_contract off` unit. It owns
+`.rodata 0x3180..0x3278`, `.data 0x1D960..0x1DCF0` and `.bss 0x6C8D8..0x6D600`. Before this it was 7 code units on two compilers
+(GC/1.3.2 and GC/2.5), 30 `noprologue` blocks, 6 pool maps, 15 `.fzgxpool` primer functions and 4 data-import units. Japan and PAL
+now build all 37 functions from this source; before, they built 5 and 3 of the 7 units.
+
+Boundaries (retail evidence):
+- `.data` ends at 0x1DCF0, not 0x1EE44 as `tus.json` said. `screen_effect_b.c` addresses its `.data` from base 0x1DCF0
+  (`fn_1_7ACDC`: `addi r29, base`; `addi r26, r29, 692` reaches 0x1DFA4; `fn_1_7B098` uses +2000 and +2016). So 0x1DFA4 and
+  the link-state name table belong to `screen_effect_b.c`. This corrects the alignment-based claim in 8f852385b that 0x1DFA4 is
+  `screen_effect.c`'s. `tus.json` now records `screen_effect.c` `.data [0x1D960, 0x1DCF0]` and `screen_effect_b.c` `[0x1DCF0, 0x1E558]`.
+- `.rodata` ends where `screen_effect_b.c`'s pool begins (0x3278). `lbl_1_rodata_3180.c` is split: the tail
+  `0x3278..0x33A8` stays an import unit (`lbl_1_rodata_3278.c`, 27 records moved, 22 retired).
+- `.bss` is 0xD0C bytes (0x6C8D8..0x6D5E4); the 0x1C tail is padding before the 32-aligned `lbl_1_bss_6D600`.
+
+Source shapes the whole-TU compile needed:
+- Prototypes: `fn_1_727BC(u8, u8)` and `fn_1_76A94(..., u8)` (u8 parameters; `fn_1_7269C` passes them through without `clrlwi`);
+  real `GXInitTexObj`/`GXInitTexObjLOD` signatures; `lbl_8006D3D0` returns `s32` (no `extsh`); `PPC_ABS` from
+  `ppc_intrinsics.h` (the dropped include made `fn_1_77384` 0x40 bytes long).
+- Literals instead of `extern const` pool views (`40.0f`, `1.0f`, `480.0f`, `0.0f`, `0.5f`, `0.1422991f`). The externs
+  compiled and passed a relocation-name check, but nothing defines those names in a whole-TU link.
+- `.bss` objects: `= 0` scalars 0x6C8D8..0x6C8E8 first in definition order (0x6C8E0 is read by no retained code), then
+  `lbl_1_bss_6C8EC`, then statics in first-access order. `fn_1_729F8`'s old `p_bss` view over `&lbl_1_bss_6C8D8` was really
+  separate statics: a `u8` flag (0x6D14C), a `FontDrawPacket` (0x6D150, passed to `fn_1_4E220`; 0x6D150 + 0x58 = 0x6D1A8),
+  the texture pointer (0x6D1A8), three `u16` (0x6D1AC/AE/B0) and a `u8` (0x6D1B2). Retail folds every offset into the
+  displacement off the hoisted section base. Struct members or array elements add an `addi` (+12 bytes), so they are not the original shape.
+- Japan: `fn_1_729F8` is 0x40 shorter (case 29 has one `fn_800747D0(2, 0, 1, 1, 0, 0, 2)` instead of two calls; case 32 lacks
+  four `fn_80073C6C` calls), and every later assert line is 7 lower. Both are `VERSION_JPN` branches plus
+  `SCREEN_EFFECT_LINE(usa)`. `split_next_for` places Japan `.text` (ends at `fn_1_789E8`) and PAL `.bss` (ends at
+  `lbl_1_bss_6D600`, 0x18 shorter after padding).
+
+Measured MWCC law (GC/2.5, probe compiles): a function that touches three distinct objects of one section (globals
+included; two are not enough) makes MWCC create that section's anonymous base object (`...bss.0`). Section bases take
+virtual registers in creation order across the TU. Retail `fn_1_729F8` (`.bss` base r31 over `.rodata` r30, `lis` temporary
+r6) and `fn_1_77C5C` (`lis r6` `.bss`, `lis r7` `.rodata`) need `...bss.0` created before `fn_1_727BC` creates `...data.0`. No
+retained function does that. One marked device remains: `screen_effect_fzgx_bss_base` in `.fzgxpool` reads the three leading
+`= 0` words. It replaces the old 15 primers. The unread word 0x6C8E0 suggests a function the link stripped, but nothing
+recovers its body, so it is not reconstructed.
+
+Region symbol edits (hand, like `bg_aur`/`cloth`): Japan names its 0x1DC80 and 0x1DD18 objects `lbl_1_data_1DD18` and
+`lbl_1_data_1DDB0`; PAL names 0x1DAB0/0x1DABC `lbl_1_data_1D0B0`/`lbl_1_data_1D0BC`. Bytes were checked against USA.
+Without these names, dtk auto-names them by address and they collide with this TU's USA-named globals. Both regions get
+`align:32` on `lbl_1_bss_6D600` (Japan placed it 0x18 early). USA `symbols.txt`: `sync_symbols.py` sized
+`lbl_1_bss_6C8DC`, added `lbl_1_bss_6C8E0` and trimmed `lbl_1_rodata_323C`; the eleven statics 0x6D14C..0x6D4DC are
+listed as `scope:local` objects with their real sizes.
+
+Closures (`scope_metrics`, HEAD `22a6df3ce` -> this change): `code_units` 977 -> 971, `data_units` 492 -> 489,
+`pool_remapped_units` 386 -> 380, `rel_tu_files_multi_unit` 22 -> 21, `noprologue` 633 -> 603, `primer` 2339 -> 2322,
+`devices` 562 -> 563 (the one marked device above).
+
+Verification: all 37 functions match the retail `.text` of USA, PAL and Japan (normalized compare). `.rodata`, `.data` and
+`.bss` layouts are byte- and offset-exact. All 832 relocations into the TU's own sections bind correctly (827 in Japan).
+`GFZE01`, `GFZP01` and `GFZJ01` each build 16/16 under `dtk shasum -c`, and `fzgx lint` reports 0 findings.
+
+Open:
+- The `.bss` base device stands until the stripped code (or another creation-order cause) is recovered.
+- `include/rel/main_rel/screen_effect.h` (generated) still declares `lbl_1_bss_6D14C` with the old 0x5C layout. Regenerate
+  headers rather than editing them. `screen_effect_b.c` blocks still carry unused externs for this TU's old names.
+- Names: the two packet statics are `sPacketActive`/`sPacket`; the other new statics keep address names.
+- `tus.json` data ranges for `light.c` and `car_test` also disagree with `splits.txt` (`light.c` `.data` starts 0x1E558);
+  this change does not correct them.

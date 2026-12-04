@@ -1,4 +1,7 @@
+#include "ppc_intrinsics.h"
+#include "version.h"
 #include "types.h"
+#include "font.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/screen_effect.h"
 #include "dolphin/hw_regs.h"
@@ -172,9 +175,6 @@ struct fn_1_76A94_Obj {
 
 typedef u8 Sig_GXGetTexBufferSize_GXBool;
 
-typedef struct Sig_GXInitTexObj__GXTexObj {
-    u32 dummy[8];
-} Sig_GXInitTexObj_GXTexObj;
 
 typedef enum Sig_GXInitTexObj__GXTexFmt {
     Sig_GXInitTexObj_GX_TF_I4 = 0x0,
@@ -278,7 +278,7 @@ extern void fn_1_76C60();
 extern void fn_1_76EB8(void);
 extern void fn_1_77200();
 extern void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Size *size);
-extern u32 fn_1_4E220(void *, u32, u32, u32, u32);
+extern void fn_1_4E220(FontDrawPacket *packet, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
 extern void lbl_8006D758(void);
 extern void lbl_8006D784(void *);
 extern void lbl_8006E1B0(void *, void *);
@@ -318,8 +318,6 @@ extern void GXLoadTexMtxImm(void *, u32, u32);
 extern void GXSetAlphaCompare(s32, s32, s32, s32, s32);
 extern u16 fn_1_A5DB0(void);
 extern void fn_8003462C(u32 type, u32 vtxfmt, u16 nverts);
-extern const f32 lbl_1_rodata_31A8;
-extern const f64 lbl_1_rodata_31D8[2];
 extern void DCInvalidateRange(struct Sig_fn_8004E278_fn_8004E278_Arg0 *, u32);
 extern void fn_1_76448(struct fn_1_76448_Arg0 *, u32);
 extern void fn_1_7880C(void);
@@ -335,15 +333,12 @@ extern void fn_1_769FC(u32 *, u8);
 extern void fn_1_76A94(struct fn_1_76A94_Obj *, u8);
 extern void fn_1_76DBC(void);
 extern u16 fn_1_A5D9C(void);
-extern const f32 lbl_1_rodata_31AC;
-extern const f32 lbl_1_rodata_31E8;
 extern u32 GXGetTexBufferSize(u16, u16, u32, Sig_GXGetTexBufferSize_GXBool, u8);
 extern u32 lbl_801A6410;
 extern int fn_80008E84(int heap);
 extern s32 fn_1_45D0();
-extern void GXInitTexObj(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, int arg5, int arg6, int arg7);
-extern void GXInitTexObjLOD(u32 arg0, int arg1, int arg2, int arg3, int arg4, int arg5, f32 arg6, f32 arg7, f32 arg8);
-extern const f32 lbl_1_rodata_31A0;
+extern void GXInitTexObj(Sig_GXInitTexObjLOD_GXTexObj *obj, void *image, u16 width, u16 height, Sig_GXInitTexObj__GXTexFmt format, Sig_GXInitTexObj__GXTexWrapMode wrap_s, Sig_GXInitTexObj__GXTexWrapMode wrap_t, u8 mipmap);
+extern void GXInitTexObjLOD(Sig_GXInitTexObjLOD_GXTexObj *obj, Sig_GXInitTexObjLOD_GXTexFilter min_filt, Sig_GXInitTexObjLOD_GXTexFilter mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, Sig_GXInitTexObjLOD_GXBool bias_clamp, Sig_GXInitTexObjLOD_GXBool do_edge_lod, Sig_GXInitTexObjLOD_GXAnisotropy max_aniso);
 extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern u32 lbl_801A63C0;
 extern void fn_80038EEC(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z);
@@ -351,27 +346,23 @@ extern void fn_80038F10(f32* out);
 extern void fn_1_77238(void);
 extern void fn_1_772E0(void);
 extern void fn_1_77384(fn_1_77384_Work *work);
-extern f32 lbl_1_rodata_31B0[10];
 extern s32 lbl_8006D2AC(f32);
 extern f32 lbl_8006D188(s32);
-extern s16 lbl_8006D3D0(f32 x);
+extern s32 lbl_8006D3D0(f32 x);
 extern f32 lbl_8006D21C(s32);
 extern void DCFlushRange(void *, u32);
-extern u32 lbl_1_bss_6D1A8[278];
-extern u32 fn_80036104(void);
-extern u32 GXGetTexObjHeight(u32 arg0);
-extern u32 GXGetTexObjWidth(u32 arg0);
-extern u32 fn_800360D8(u32 arg0);
+extern Sig_GXInitTexObj__GXTexFmt fn_80036104(Sig_GXInitTexObjLOD_GXTexObj *obj);
+extern u16 GXGetTexObjHeight(Sig_GXInitTexObjLOD_GXTexObj *obj);
+extern u16 GXGetTexObjWidth(Sig_GXInitTexObjLOD_GXTexObj *obj);
+extern void *fn_800360D8(Sig_GXInitTexObjLOD_GXTexObj *obj);
 extern void fn_1_9E598(Node *node);
 extern u8 fn_1_7879C(u32);
-extern const f32 lbl_1_rodata_323C;
 extern void fn_80072558(void);
 extern u32 lbl_8006DCA4(void);
 extern void lbl_8006E0A4(void *);
 extern void lbl_8006E13C(void *);
 extern void fn_800384FC(u8 numMajor, u8 numMinor);
-extern u32 lbl_1_bss_6C8DC[2];
-extern void fn_1_727BC();
+extern void fn_1_727BC(u8 slot, u8 index);
 extern s32 fn_8006FDEC(void);
 extern void fn_8006FEFC(void);
 extern void fn_8006FD1C(void);
@@ -380,87 +371,82 @@ extern void fn_1_79948(void);
 extern void fn_1_791B0(void);
 extern void fn_1_9A1E8(void);
 
-/* fzgx:begin fn_1_72648 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
+/* Japan's fn_1_729F8 is seven source lines shorter (cases 29 and 32), so every later assert line is seven lower. */
+#define SCREEN_EFFECT_LINE(usa) ((usa) - VERSION_SELECT(0, 0, 7))
 
-extern u32 lbl_1_bss_6C8DC[2];
-extern u32 lbl_801A6410;
-extern void fn_1_46B4(u32 arg0, u32 arg1, void *arg2, u32 arg3);
-extern void fn_1_727BC(u32 arg0, u32 arg1, void *arg2);
-extern void fn_1_76A94(void *arg0, u32 arg1);
-extern void fn_1_76DBC(void);
-extern void fn_80072864(int arg0);
-extern void fn_8006FDEC(void);
-extern void fn_8006FEFC(void);
-extern void fn_8006FD1C(void);
-extern void fn_1_79810(void);
-extern void fn_1_79948(void);
-extern void fn_1_791B0(void);
-extern void fn_1_9A1E8(void);
+/* .bss */
+u32 lbl_1_bss_6C8D8 = 0;
+u32 lbl_1_bss_6C8DC = 0;
+u32 lbl_1_bss_6C8E0 = 0; /* no retained code reads this word */
+u32 lbl_1_bss_6C8E4 = 0;
+u32 lbl_1_bss_6C8E8 = 0;
+Obj_1_bss_6C8EC lbl_1_bss_6C8EC;
+static u8 sPacketActive;
+static FontDrawPacket sPacket;
+static Sig_GXInitTexObjLOD_GXTexObj *lbl_1_bss_6D1A8;
+static u16 lbl_1_bss_6D1AC;
+static u16 lbl_1_bss_6D1AE;
+static u16 lbl_1_bss_6D1B0;
+static u8 lbl_1_bss_6D1B2;
+static BOOL sGridInit;
+static Node sGridNode;
+static Elem sGridElems[66];
+static u32 sGridAlpha[66];
 
-extern void fn_1_727BC();
-extern void fn_8006FDEC(void);
+
+/* WARNING: compiler-diff device, not original code. A function that touches three objects of one section makes
+   MWCC create that section's base object, and section bases take virtual registers in creation order. Retail
+   fn_1_729F8 and fn_1_77C5C need the .bss base created before the .data base (fn_1_727BC) and the .rodata pool
+   base (fn_1_729F8): r31 over r30, the lis temporary in r6, and r6 over r7. No retained function touches three
+   .bss objects before then; the unread word 0x6C8E0 suggests code the link stripped. The three leading `= 0`
+   words keep their definition-order layout, and the link drops .fzgxpool. */
+#pragma section code_type ".fzgxpool"
+static void screen_effect_fzgx_bss_base(void) {
+    volatile u32 s;  /* fzgx-allow: S2 section-base primer sink */
+    s = lbl_1_bss_6C8D8;
+    s = lbl_1_bss_6C8DC;
+    s = lbl_1_bss_6C8E0;
+}
+#pragma section code_type ".text"
 
 void fn_1_72648(void) {
-    if (lbl_1_bss_6C8DC[0] != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_1_bss_6C8DC[0], lbl_1_data_1DAC0, 0xf9);
-        lbl_1_bss_6C8DC[0] = 0;
+    if (lbl_1_bss_6C8DC != 0) {
+        fn_1_46B4(lbl_801A6410, lbl_1_bss_6C8DC, (const char *)lbl_1_data_1DAC0, 0xf9);
+        lbl_1_bss_6C8DC = 0;
     }
 }
-/* fzgx:end fn_1_72648 */
 
-/* fzgx:begin fn_1_7269C noprologue */
 typedef struct {
     u8 pad_0[0xa0];
     u32 unk_A0;
     u8 pad_A4[0x24];
     u32 unk_C8;
 } fn_1_7269C_ScreenEffectEntry;
-
-void fn_1_7269C(u32 arg0, u32 arg1, void *arg2) {
+void fn_1_7269C(u8 slot, u8 index, void *arg2) {
     fn_1_7269C_ScreenEffectEntry *object;
 
-    object = (fn_1_7269C_ScreenEffectEntry *)((u8 *)&lbl_1_bss_6C8EC + (arg0 & 0xff) * 0x10c);
-    fn_1_727BC(arg0, arg1, arg2);
-    ((fn_1_7269C_ScreenEffectEntry *)((u8 *)object + (arg1 & 0xff) * 4))->unk_A0 = (u32)arg2;
-    ((fn_1_7269C_ScreenEffectEntry *)((u8 *)object + (arg1 & 0xff) * 4))->unk_C8 = 1;
-    fn_1_76A94(object, arg1);
+    object = (fn_1_7269C_ScreenEffectEntry *)((u8 *)&lbl_1_bss_6C8EC + slot * 0x10c);
+    fn_1_727BC(slot, index);
+    ((fn_1_7269C_ScreenEffectEntry *)((u8 *)object + index * 4))->unk_A0 = (u32)arg2;
+    ((fn_1_7269C_ScreenEffectEntry *)((u8 *)object + index * 4))->unk_C8 = 1;
+    fn_1_76A94((struct fn_1_76A94_Obj *)object, index);
     fn_1_76DBC();
 }
-/* fzgx:end fn_1_7269C */
 
-/* fzgx:begin fn_1_72714 noprologue */
 // Initialize the effect system and return the requested slot subregion.
-void *fn_1_72714(u8 slot, u32 subregion) {
-    Obj_1_bss_6C8EC *entry;
-    u32 offset;
-
-    fn_1_727BC();
-    entry = (Obj_1_bss_6C8EC *)((u8 *)&lbl_1_bss_6C8EC + slot * 0x10c);
-    offset = (subregion & 0xff) * 0x20;
-    return (u8 *)entry + offset;
+void *fn_1_72714(u8 slot, u8 index) {
+    fn_1_727BC(slot, index);
+    return (u8 *)&lbl_1_bss_6C8EC + slot * 0x10c + index * 0x20;
 }
-/* fzgx:end fn_1_72714 */
 
-/* fzgx:begin fn_1_72768 noprologue */
 // Initialize the selected screen-effect slot with its requested value.
-void fn_1_72768(u32 arg0, u32 arg1) {
+void fn_1_72768(u8 slot, u32 value) {
     Obj_1_bss_6C8EC *entry;
-    u32 index;
 
-    fn_1_727BC(arg0, 0);
-    index = (u8)arg0;
-    entry = (Obj_1_bss_6C8EC *)((u8 *)&lbl_1_bss_6C8EC + index * 0x10c);
-    entry->unk_104 = arg1;
+    fn_1_727BC(slot, 0);
+    entry = (Obj_1_bss_6C8EC *)((u8 *)&lbl_1_bss_6C8EC + slot * 0x10c);
+    entry->unk_104 = value;
 }
-/* fzgx:end fn_1_72768 */
-
-/* fzgx:begin fn_1_727BC noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
 
 Obj_1_data_1D960 lbl_1_data_1D960 = {{0x00,0x00,0x00,0x01}, 0x00000011, {0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x39,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x3A,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x13,0x00,0x00,0x00,0x05,0x00,0x00,0x00,0x05,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x06,0x00,0x00,0x00,0x06,0x00,0x00,0x00,0x01,0x00,0x00,0x00,0x27}};
 Obj_1_data_1D9B8 lbl_1_data_1D9B8 = {{0x00,0x00,0x00,0x00,0x00}, 0x00, {0x06,0x00,0x00,0x00,0x00,0x01,0x06,0x00,0x00,0x00,0x00,0x01,0x06,0x00,0x00,0x00,0x00,0x01,0x06,0x00,0x00,0x00,0x00,0x01,0x06,0x00,0x00,0x00,0x00,0x01,0x06,0x00,0x00,0x00,0x00,0x01,0x06,0x00,0x00,0x00,0x00,0x01,0x06,0x06,0x00,0x00,0x00,0x02,0x06,0x06,0x00,0x00,0x00,0x02,0x06,0x06,0x00,0x00,0x00,0x02,0x06,0x06,0x00,0x00,0x00,0x02,0x00,0x01,0x06,0x00,0x00,0x03,0x00,0x01,0x06,0x00,0x00,0x03,0x00,0x01,0x06,0x00,0x00,0x03,0x00,0x01,0x06,0x03,0x00,0x04,0x00,0x00,0x00,0x00,0x00,0x01,0x04,0x06,0x00,0x00,0x00,0x02,0x04,0x06,0x00,0x00,0x00,0x02,0x04,0x06,0x00,0x00,0x00,0x02,0x04,0x06,0x00,0x00,0x00,0x02,0x04,0x06,0x00,0x00,0x00,0x02,0x04,0x06,0x00,0x00,0x00,0x02,0x04,0x06,0x00,0x00,0x00,0x02,0x04,0x06,0x00,0x00,0x00,0x02,0x06,0x06,0x00,0x00,0x00,0x02,0x06,0x03,0x00,0x00,0x00,0x02,0x06,0x03,0x00,0x00,0x00,0x02,0x05,0x00,0x00,0x00,0x00,0x01,0x06,0x00,0x00,0x00,0x00,0x01,0x05,0x04,0x00,0x00,0x00,0x02,0x09,0x00,0x00,0x00,0x00,0x01,0x04,0x08,0x00,0x00,0x00,0x02,0x04,0x00,0x00,0x00,0x00,0x01,0x01,0x01,0x06,0x00,0x00,0x03,0x06,0x00,0x00,0x00,0x00,0x01,0x00,0x01,0x07,0x00,0x00,0x03,0x04,0x00,0x00,0x00,0x00,0x01}};
@@ -472,14 +458,11 @@ u8 lbl_1_data_1DABC[4] = {0x08,0x00,0x00,0x00};
 u8 lbl_1_data_1DAC0[] = "screen_effect.c";
 char lbl_1_data_1DAD0[] = "Can't Double Create Heap\n";
 char lbl_1_data_1DAEC[] = "Error! : Wrong Value.";
-
 struct fn_1_727BC_lbl_1_data_1D960_58_E6 {
     u8 pad_0[0x5];
     u8 unk_5;
 };
-extern void OSPanic(const char *, int, const char *, ...);
-
-void fn_1_727BC(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+void fn_1_727BC(u8 arg0, u8 arg1) {
     u32 v0;
     s32 v1;
     s32 v2;
@@ -499,16 +482,8 @@ void fn_1_727BC(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     }
     OSPanic((const char *)lbl_1_data_1DAC0, 394, lbl_1_data_1DAEC);
 }
-/* fzgx:end fn_1_727BC */
-
-/* fzgx:begin fn_1_72848 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
 
 struct fn_1_76650_ScreenEffect;
-extern void fn_1_76650(struct fn_1_76650_ScreenEffect *);
-
 void fn_1_72848(void) {
     u8 i;
 
@@ -516,17 +491,8 @@ void fn_1_72848(void) {
     for (i = 0; i < 8; i++) {
         fn_1_76650((struct fn_1_76650_ScreenEffect *)((u8 *)&lbl_1_bss_6C8EC + i * 0x10c));
     }
-    lbl_1_bss_6D14C.unk_0 = 0;
+    sPacketActive = 0;
 }
-/* fzgx:end fn_1_72848 */
-
-/* fzgx:begin fn_1_728B0 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-extern void fn_1_4E500(void);
-extern void fn_1_4E638(int);
-extern void fn_1_4E6F4(void);
 
 typedef struct {
     u8 pad_0[0xdc];
@@ -535,19 +501,15 @@ typedef struct {
     u8 pad_E4[0x20];
     void (*unk_104)(void *);
 } fn_1_728B0_ScreenEffectEntry;
-
 struct Fn_1_72980_Obj;
 struct fn_1_729F8_Arg0;
-extern void fn_1_72980(struct Fn_1_72980_Obj *);
-extern void *fn_1_729F8(struct fn_1_729F8_Arg0 *);
-
 void fn_1_728B0(void) {
     u8 i;
     u8 *base;
     fn_1_728B0_ScreenEffectEntry *obj;
     void *result;
 
-    if (lbl_1_bss_6D14C.unk_0 == 0) {
+    if (sPacketActive == 0) {
         fn_1_4E500();
         fn_1_4E638(0);
         base = (u8 *)&lbl_1_bss_6C8EC;
@@ -568,18 +530,6 @@ void fn_1_728B0(void) {
         fn_1_4E6F4();
     }
 }
-/* fzgx:end fn_1_728B0 */
-
-/* fzgx:begin fn_1_72980 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-extern void fn_80073778(void *, s32);
-
-typedef struct Fn_1_72980_Obj {
-    u8 pad_0[0xdc];
-    u32 unk_dc;
-} Fn_1_72980_Obj;
 
 void fn_1_72980(Fn_1_72980_Obj *arg0) {
     int index;
@@ -596,42 +546,6 @@ void fn_1_72980(Fn_1_72980_Obj *arg0) {
         i++;
     }
 }
-/* fzgx:end fn_1_72980 */
-
-/* fzgx:begin fn_1_729F8 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-
-struct fn_1_729F8_Arg0 {
-    u8 pad_0[0xDC];
-    s32 unk_DC;
-    s32 unk_E0;
-    f32 unk_E4;
-    u16 unk_E8;
-    u16 unk_EA;
-    s16 unk_EC;
-    s16 unk_EE;
-    u16 unk_F0;
-    u16 unk_F2;
-    u32 unk_F4;
-    u16 unk_F8;
-    u16 unk_FA;
-    u16 unk_FC;
-    u16 unk_FE;
-    u16 unk_100;
-    u16 unk_102;
-    u32 unk_104;
-};
-
-struct fn_1_729F8_Bss {
-    u8 pad_0[0x8D0];
-    u32 unk_8D0;
-    u16 unk_8D4;
-    u16 unk_8D6;
-    u16 unk_8D8;
-    u8 unk_8DA;
-};
 
 struct fn_1_729F8_Data {
     u8 pad_0[0x150];
@@ -639,7 +553,6 @@ struct fn_1_729F8_Data {
     f32 unk_154;
     f32 unk_158;
 };
-
 struct fn_1_729F8_RoData {
     u32 w0;
     u32 w1;
@@ -650,63 +563,10 @@ struct fn_1_729F8_RoData {
     u32 w6;
     u32 w7;
 };
-
-extern f32 *lbl_801A6D00;
-extern u32 lbl_801A66A0;
-
-
-
 struct fn_1_75D84_Rect;
 struct fn_1_75D84_Size;
 struct fn_1_761B8_Arg0;
-extern void fn_1_75D84(const f32 *, const struct fn_1_75D84_Rect *, struct fn_1_75D84_Size *);
-extern void fn_1_761B8(struct fn_1_761B8_Arg0 *, u32);
-extern void fn_1_76C60();
-extern void fn_1_76EB8(void);
-extern void fn_1_77200();
-extern u32 fn_1_77C5C(void *, void *, void *);
-extern u32 fn_1_4E220(void *, u32, u32, u32, u32);
-extern void lbl_8006D758(void);
-extern void lbl_8006D784(void *);
-extern void lbl_8006E1B0(void *, void *);
-extern void mathutil_mtxA_rotate_z(s32);
-extern void fn_800371F8(u32, void *);
-extern void fn_8003726C(u32, void *);
-extern void fn_800720B0(u32);
-extern void fn_8007245C(u32);
-extern void fn_800724C8(void);
-extern void fn_80072808(void);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_800729B0(s32, s32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_80072EDC(s32, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_800735C8(s32, s32);
-extern void fn_80073620(s32, s32);
-extern void fn_80073678(u32);
-extern void fn_800736C0(u32, void *);
-extern void fn_80073778(void *, s32);
-extern void fn_80073898(u32);
-extern void fn_800738E0(s32, s32, s32);
-extern void fn_800739E0(s32, s32, s32);
-extern void fn_80073A58(int, void *, s8);
-extern void fn_80073C6C(s32);
-extern void fn_80073D60(s32, s32, s32, s32, s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
-extern void fn_800747D0(u32, u32, s32, s32, u32, s32, s32);
-extern void fn_80074918(u8, s32, u8);
-extern void GXLoadTexMtxImm(void *, u32, u32);
-extern void GXSetAlphaCompare(s32, s32, s32, s32, s32);
-
 union Color { struct {u8 r, g, b, a;} bytes; u32 word; };
-
 /* The four vec3 rows and the colour/scratch words are members of a single
    aggregate each in the original; splitting them changes the stack layout. */
 #define v168 vbuf
@@ -717,7 +577,6 @@ union Color { struct {u8 r, g, b, a;} bytes; u32 word; };
 
 void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
 {
-    struct fn_1_729F8_Bss *p_bss;
     f32 vbuf[12];
     f32 m138[12];
     f32 m108[12];
@@ -764,7 +623,6 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
     i = 0;
     id = 0;
 
-    p_bss = (struct fn_1_729F8_Bss *)&lbl_1_bss_6C8D8;
 
     { const union Color initial = {{0xFF,0xFF,0xFF,0xFF}}; color80 = initial; }
     v18C[0] = 0.0f;
@@ -1356,7 +1214,7 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         v168[1] = v174[1] = 0.0f;
         v180[1] = v18C[1] = arg0->unk_EE;
         fn_1_77200();
-        fn_1_4E220((u8 *)&p_bss->unk_8D0 - 0x58, 1, 1, 2, 33);
+        fn_1_4E220(&sPacket, 1, 1, 2, 33);
         fn_80074660(2);
         fn_80073678(2);
         fn_1_75D84(v168, (const struct fn_1_75D84_Rect *)&arg0->unk_E8, (struct fn_1_75D84_Size *)&arg0->unk_F8);
@@ -1395,9 +1253,13 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_800745A4(0, 1, 4, 60, 0, 125);
         fn_800745A4(1, 1, 4, 36, 0, 125);
         fn_80074788(1);
+#if VERSION != VERSION_JPN
         fn_800747D0(0, 0, 0, 0, 0, 0, 2);
         fn_800747D0(2, 0, 0, 1, 0, 0, 2);
-        fn_80073778((void *)p_bss->unk_8D0, 1);
+#else
+        fn_800747D0(2, 0, 1, 1, 0, 0, 2);
+#endif
+        fn_80073778(lbl_1_bss_6D1A8, 1);
         a90[0] = 0.0f;
         a90[1] = 0.0f;
         a90[2] = 0.003f;
@@ -1418,7 +1280,7 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_80072E20(0, 0, 0, 0, 1, 0);
         fn_800728A8(1, 4, 5, 0);
         fn_80074918(1, 7, 0);
-        fn_1_77C5C(v168, &arg0->unk_E8, &arg0->unk_F8);
+        fn_1_77C5C(v168, (const fn_1_77C5C_Rect *)&arg0->unk_E8, (const fn_1_77C5C_Size *)&arg0->unk_F8);
         break;
 
     case 30:
@@ -1435,9 +1297,9 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_80072AB0(1, 0, 0);
         fn_800729B0(2, 3, 1, 2, 3);
         fn_80072AB0(0, 0, 2);
-        color84.bytes.r = p_bss->unk_8D4;
-        color84.bytes.g = (p_bss->unk_8D4 >> 8) & 0xff;
-        color84.bytes.a = p_bss->unk_8D6;
+        color84.bytes.r = lbl_1_bss_6D1AC;
+        color84.bytes.g = (lbl_1_bss_6D1AC >> 8) & 0xff;
+        color84.bytes.a = lbl_1_bss_6D1AE;
         s2C = color84.word;
         fn_800371F8(1, &s2C);
         s28 = color84.word;
@@ -1447,7 +1309,7 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_80072D64(0, 10, 0, 0, 1, 0);
         fn_80072CC4(0, 7, 7, 7, 7);
         fn_80072E20(0, 0, 0, 0, 1, 0);
-        color80.bytes.r = p_bss->unk_8D8;
+        color80.bytes.r = lbl_1_bss_6D1B0;
         s24 = color80.word;
         fn_800736C0(1, &s24);
         fn_800735C8(1, 13);
@@ -1478,10 +1340,12 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         fn_800745A4(0, 1, 4, 60, 0, 125);
         fn_800745A4(1, 1, 4, 60, 0, 125);
         fn_80073678(4);
+#if VERSION != VERSION_JPN
         fn_80073C6C(0);
         fn_80073C6C(1);
         fn_80073C6C(2);
         fn_80073C6C(3);
+#endif
         fn_800734A8(0, 0, 1, 255);
         fn_80072C24(0, 15, 8, 14, 2);
         fn_80072D64(0, 0, 0, 0, 0, 0);
@@ -1534,7 +1398,7 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         break;
 
     case 33:
-        color84.bytes.a = (255 - p_bss->unk_8DA);
+        color84.bytes.a = (255 - lbl_1_bss_6D1B2);
         { union Color s0C = color84;
         fn_800371F8(1, &s0C); }
         fn_80072C24(0, 8, 15, 15, 15);
@@ -1577,59 +1441,18 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
         break;
     }
 }
-
 u8 lbl_1_data_1DB9C[] = "Error!: draw_quad   (s,t) is wrong\n";
-/* fzgx:end fn_1_729F8 */
 
-/* fzgx:begin fn_1_75D84 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-
-
-typedef struct fn_1_75D84_Rect {
-    s16 unk_0;
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
-    s16 unk_8;
-    s16 unk_A;
-} fn_1_75D84_Rect;
-
-typedef struct fn_1_75D84_Size {
-    s16 unk_0;
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
-} fn_1_75D84_Size;
-
-typedef union {
-    u8 u8;
-    u16 u16;
-    u32 u32;
-    f32 f32;
-} WGPipe;
-
-#include "dolphin/hw_regs.h"
 volatile WGPipe GXWGFifo : GX_FIFO_BASE; /* volatile: hardware port */
-
-extern u16 fn_1_A5DB0(void);
-extern void fn_8003462C(u32, u32, u32);
-extern void OSPanic(const char *, int, const char *, ...);
-extern u8 lbl_1_data_1DAC0[0x10];
-extern u8 lbl_1_data_1DB9C[0x24];
-
 static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;
     GXWGFifo.f32 = z;
 }
-
 static inline void GXTexCoord2f32(const f32 s, const f32 t) {
     GXWGFifo.f32 = s;
     GXWGFifo.f32 = t;
 }
-
 static inline BOOL fn_1_75D84_in_unit(f32 v) {
     if (v > 1.0f) {
         return FALSE;
@@ -1639,7 +1462,6 @@ static inline BOOL fn_1_75D84_in_unit(f32 v) {
     }
     return TRUE;
 }
-
 void fn_1_75D84(const f32 *pos, const fn_1_75D84_Rect *rect, fn_1_75D84_Size *size) {
     f32 s[4];
     f32 t[4];
@@ -1656,7 +1478,7 @@ void fn_1_75D84(const f32 *pos, const fn_1_75D84_Rect *rect, fn_1_75D84_Size *si
 
     for (i = 0; i < 4; i++) {
         if (!fn_1_75D84_in_unit(s[i]) || !fn_1_75D84_in_unit(t[i])) {
-            OSPanic((const char *)lbl_1_data_1DAC0, 1939, (const char *)lbl_1_data_1DB9C);
+            OSPanic((const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(1939), (const char *)lbl_1_data_1DB9C);
         }
     }
 
@@ -1670,21 +1492,6 @@ void fn_1_75D84(const f32 *pos, const fn_1_75D84_Rect *rect, fn_1_75D84_Size *si
     GXPosition3f32(pos[9] + rect->unk_8, pos[10] + rect->unk_A, 0.0f);
     GXTexCoord2f32(s[3], t[3]);
 }
-/* fzgx:end fn_1_75D84 */
-
-/* fzgx:begin fn_1_761B8 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-
-struct fn_1_761B8_Arg0 {
-    u8 pad_0[0xE0];
-    u32 unk_E0;
-};
-
-extern const f32 lbl_1_rodata_31A8;
-extern const f64 lbl_1_rodata_31D8[2];
-extern void fn_1_76C60();
 
 void fn_1_761B8(struct fn_1_761B8_Arg0 *arg0, u32 arg1) {
     u32 v0;
@@ -1692,20 +1499,10 @@ void fn_1_761B8(struct fn_1_761B8_Arg0 *arg0, u32 arg1) {
     v0 = (arg0->unk_E0 + arg1);
     arg0->unk_E0 = v0;
     v1 = (s32)arg0->unk_E0;
-    if (v1 > lbl_1_rodata_31A8) {
+    if (v1 > 40.0f) {
         fn_1_76C60();
     }
 }
-/* fzgx:end fn_1_761B8 */
-
-/* fzgx:begin fn_1_76218 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-
-struct Sig_fn_8004E278_fn_8004E278_Arg0 {
-    u32 unk_0;
-};
 
 struct Sig_fn_1_76448_fn_1_76448_Arg0 {
     u8 pad_0[0xA0];
@@ -1715,7 +1512,6 @@ struct Sig_fn_1_76448_fn_1_76448_Arg0 {
     u8 pad_E0[0x18];
     s16 unk_F8;
 };
-
 typedef struct {
     u8 pad_0[0xa0];
     u32 unk_a0[5];
@@ -1740,16 +1536,7 @@ typedef struct {
     u32 unk_104;
     u8 unk_108;
 } Sig_fn_1_76C60_FnScreenEffect;
-
-extern void DCInvalidateRange(struct Sig_fn_8004E278_fn_8004E278_Arg0 *, u32);
 struct fn_1_76448_Arg0;
-extern void fn_1_76448(struct fn_1_76448_Arg0 *, u32);
-extern void fn_1_76C60();
-extern u32 fn_1_7880C(void);
-extern u32 fn_1_788B0(void);
-extern void GXInvalidateTexAll(void);
-
-
 void fn_1_76218(s32 arg0) {
     s32 temp_r4;
     s32 var_r5;
@@ -1850,28 +1637,7 @@ void fn_1_76218(s32 arg0) {
         GXInvalidateTexAll();
     }
 }
-
 char lbl_1_data_1DC54[] = "Error!: ScrefcSetMode   Manager is Full\n";
-/* fzgx:end fn_1_76218 */
-
-/* fzgx:begin fn_1_76448 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-extern u32 fn_8003526C(u32, u32);
-extern u32 fn_80074300(u32, u32, u32, u32);
-extern u32 fn_80074438(u32, u32, u32, u32);
-
-#include "types.h"
-
-struct fn_1_76448_Arg0 {
-    u8 pad_0[0xA0];
-    u32 unk_A0[1];
-    u8 pad_A4[0x38];
-    u32 unk_DC;
-    u8 pad_E0[0x18];
-    s16 unk_F8;
-};
 
 void fn_1_76448(struct fn_1_76448_Arg0 *arg0, u32 arg1) {
     u32 v0;
@@ -1886,12 +1652,6 @@ void fn_1_76448(struct fn_1_76448_Arg0 *arg0, u32 arg1) {
     fn_80074438((*(s16 *)((u8 *)arg0 + 256) & 0xFFFF), (*(s16 *)((u8 *)arg0 + 258) & 0xFFFF), *(u32 *)(v3 + 4), (*(u32 *)((u8 *)arg0 + 244) & 0xFF));
     fn_8003526C(arg0->unk_A0[v0], 0);
 }
-/* fzgx:end fn_1_76448 */
-
-/* fzgx:begin fn_1_76504 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
 
 typedef struct fn_1_76504_Effect {
     u8 pad_0[0xA0];
@@ -1899,31 +1659,20 @@ typedef struct fn_1_76504_Effect {
     s32 unk_DC;
     u8 pad_E0[0x2C];
 } fn_1_76504_Effect;
-
 typedef struct fn_1_76504_Kind {
     u8 pad_0[0x5];
     u8 count;
 } fn_1_76504_Kind;
-
-extern void OSPanic(const char *, int, const char *, ...);
 struct fn_1_76650_ScreenEffect;
 struct Fn1_76964Obj;
 struct fn_1_76A94_Obj;
-extern void fn_1_76650(struct fn_1_76650_ScreenEffect *);
-extern void fn_1_76DC0(s32);
-extern f32 fn_1_76704(void *, void *);
-extern void fn_1_76964(struct Fn1_76964Obj *);
-extern void fn_1_769FC(u32 *, u8);
-extern void fn_1_76A94(struct fn_1_76A94_Obj *, u8);
-extern void fn_1_76DBC(void);
-
 u8 fn_1_76504(s32 kind, s32 arg1, s32 flag) {
     u8 *data = (u8 *)&lbl_1_data_1D960;
     fn_1_76504_Effect *effect;
     u8 i;
     u8 j;
 
-    if (lbl_1_bss_6D14C.unk_0 != 0) {
+    if (sPacketActive != 0) {
         return 0xFF;
     }
     if (kind == 0 || kind >= 0x26) {
@@ -1935,7 +1684,7 @@ u8 fn_1_76504(s32 kind, s32 arg1, s32 flag) {
             goto found;  /* fzgx-allow: S1 retail falls from the exhausted loop straight into OSPanic */
         }
     }
-    OSPanic((const char *)data + 0x160, 0x879, (const char *)data + 0x2F4);
+    OSPanic((const char *)data + 0x160, SCREEN_EFFECT_LINE(2169), (const char *)data + 0x2F4);
 found:
     fn_1_76650((struct fn_1_76650_ScreenEffect *)effect);
     effect->unk_DC = kind;
@@ -1954,47 +1703,6 @@ found:
     fn_1_76DBC();
     return i;
 }
-/* fzgx:end fn_1_76504 */
-
-/* fzgx:begin fn_1_76650 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-extern u16 fn_1_A5D9C(void);
-extern const f32 lbl_1_rodata_31AC;
-
-typedef struct fn_1_76650_ScreenEffect {
-    u8 pad_00[0xa0];
-    s32 field_a0;
-    s32 field_a4;
-    s32 field_a8;
-    s32 field_ac;
-    s32 field_b0;
-    u8 pad_b4[0x14];
-    s32 field_c8;
-    s32 field_cc;
-    s32 field_d0;
-    s32 field_d4;
-    s32 field_d8;
-    s32 field_dc;
-    s32 field_e0;
-    f32 field_e4;
-    s16 field_e8;
-    s16 field_ea;
-    s16 field_ec;
-    s16 field_ee;
-    s16 field_f0;
-    s16 field_f2;
-    s32 field_f4;
-    s16 field_f8;
-    s16 field_fa;
-    s16 field_fc;
-    s16 field_fe;
-    s16 field_100;
-    s16 field_102;
-    s32 field_104;
-    u8 field_108;
-} fn_1_76650_ScreenEffect;
 
 void fn_1_76650(fn_1_76650_ScreenEffect *effect) {
     s32 value;
@@ -2015,7 +1723,7 @@ void fn_1_76650(fn_1_76650_ScreenEffect *effect) {
     effect->field_fe = value;
     effect->field_dc = 0;
     effect->field_e0 = 0;
-    effect->field_e4 = lbl_1_rodata_31AC;
+    effect->field_e4 = 1.0f;
     effect->field_104 = 0;
     effect->field_108 = 0;
     effect->field_a0 = 0;
@@ -2029,22 +1737,9 @@ void fn_1_76650(fn_1_76650_ScreenEffect *effect) {
     effect->field_b0 = 0;
     effect->field_d8 = 0;
 }
-/* fzgx:end fn_1_76650 */
-
-/* fzgx:begin fn_1_76704 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
 
 struct fn_1_76704_Copy16 { u32 a[4]; };
-
-extern const f32 lbl_1_rodata_31E8;
-extern const f64 lbl_1_rodata_31D8[2];
-extern u16 fn_1_A5DB0(void);
-extern u8 lbl_1_data_1DAC0[0x10];
 u8 lbl_1_data_1DC80[] = "Error!: ScrefcSetModeLocsize   Copy size is zero.\n";
-extern void OSPanic(const char *, int, const char *, ...);
-
 f32 fn_1_76704(void * arg0, void * arg1) {
     u8 *p = arg0;
     s32 a;
@@ -2055,7 +1750,7 @@ f32 fn_1_76704(void * arg0, void * arg1) {
     u32 t1;
     if (arg1 != 0) {
         if (*(s16 *)((u8 *)arg1 + 4) <= 1 || *(s16 *)((u8 *)arg1 + 6) <= 1) {
-            OSPanic((const char *)lbl_1_data_1DAC0, 2262, (const char *)lbl_1_data_1DC80);
+            OSPanic((const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2262), (const char *)lbl_1_data_1DC80);
         }
         *(struct fn_1_76704_Copy16 *)(p + 232) = *(struct fn_1_76704_Copy16 *)arg1;
     } else {
@@ -2069,7 +1764,7 @@ f32 fn_1_76704(void * arg0, void * arg1) {
     }
     *(u16 *)(p + 248) = *(s16 *)(p + 232);
     t1 = (fn_1_A5DB0());
-    *(u16 *)(p + 250) = (s32)((f32)(*(s16 *)(p + 234) * (s32)(t1 & 0xFFFF)) / lbl_1_rodata_31E8);
+    *(u16 *)(p + 250) = (s32)((f32)(*(s16 *)(p + 234) * (s32)(t1 & 0xFFFF)) / 480.0f);
     a = *(s16 *)(p + 248);
     t1 = a - (((a & 1) ^ ((u32)a >> 31)) - ((u32)a >> 31));
     a = t1;
@@ -2079,7 +1774,7 @@ f32 fn_1_76704(void * arg0, void * arg1) {
     *(u16 *)(p + 250) = b;
     *(u16 *)(p + 252) = (*(s16 *)(p + 236) + *(s16 *)(p + 232)) - *(s16 *)(p + 248);
     v8 = (((*(s16 *)(p + 238) + *(s16 *)(p + 234)) - *(s16 *)(p + 250)) * (((fn_1_A5DB0())) & 0xFFFF));
-    *(u16 *)(p + 254) = (s32)(v8 / lbl_1_rodata_31E8);
+    *(u16 *)(p + 254) = (s32)(v8 / 480.0f);
     v9 = *(s16 *)(p + 252);
     if ((v9 % 8) > 0) {
         v9 = (v9 / 8 + 1) * 8;
@@ -2099,31 +1794,11 @@ f32 fn_1_76704(void * arg0, void * arg1) {
     }
     return v8;
 }
-/* fzgx:end fn_1_76704 */
-
-/* fzgx:begin fn_1_76964 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-
-typedef struct Fn1_76964Obj {
-    u8 pad_0[0xB4];
-    u32 unk_B4[6];
-    u8 pad_CC[0x10];
-    u32 unk_DC;
-    u8 pad_E0[0x20];
-    s16 unk_100;
-    s16 unk_102;
-} Fn1_76964Obj;
 
 typedef struct {
     u8 unk_0[5];
     u8 unk_5;
 } Fn1_76964Record;
-
-typedef u8 Sig_GXGetTexBufferSize_GXBool;
-extern u32 GXGetTexBufferSize(u16, u16, u32, Sig_GXGetTexBufferSize_GXBool, u8);
-
 void fn_1_76964(Fn1_76964Obj *obj) {
     int i;
 
@@ -2137,114 +1812,18 @@ void fn_1_76964(Fn1_76964Obj *obj) {
             0);
     }
 }
-/* fzgx:end fn_1_76964 */
-
-/* fzgx:begin fn_1_769FC noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-extern u32 lbl_801A6410;
-extern u32 fn_80008E84(u32);
-
-extern u32 lbl_801A6410;
-extern s32 fn_1_45D0(u32, u32, void *, u32);
-extern u32 fn_80008E84(u32);
 
 void fn_1_769FC(u32 *arg0, u8 index)
 {
     lbl_1_bss_6C8E8 = fn_80008E84(lbl_1_bss_6C8E4);
 
     arg0[index + 0x28] =
-        fn_1_45D0(lbl_801A6410, arg0[index + 0x2D], lbl_1_data_1DAC0, 0x919);
+        fn_1_45D0(lbl_801A6410, arg0[index + 0x2D], lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2329));
 
     arg0[index + 0x32] = 0;
 
     fn_80008E84(lbl_1_bss_6C8E8);
 }
-/* fzgx:end fn_1_769FC */
-
-/* fzgx:begin fn_1_76A94 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-
-typedef enum Sig_GXInitTexObj__GXTexFmt {
-    Sig_GXInitTexObj_GX_TF_I4 = 0x0,
-    Sig_GXInitTexObj_GX_TF_I8 = 0x1,
-    Sig_GXInitTexObj_GX_TF_IA4 = 0x2,
-    Sig_GXInitTexObj_GX_TF_IA8 = 0x3,
-    Sig_GXInitTexObj_GX_TF_RGB565 = 0x4,
-    Sig_GXInitTexObj_GX_TF_RGB5A3 = 0x5,
-    Sig_GXInitTexObj_GX_TF_RGBA8 = 0x6,
-    Sig_GXInitTexObj_GX_TF_CMPR = 0xE,
-    Sig_GXInitTexObj_GX_CTF_R4 = 0x0 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_RA4 = 0x2 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_RA8 = 0x3 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_YUVA8 = 0x6 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_A8 = 0x7 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_R8 = 0x8 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_G8 = 0x9 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_B8 = 0xA | 0x20,
-    Sig_GXInitTexObj_GX_CTF_RG8 = 0xB | 0x20,
-    Sig_GXInitTexObj_GX_CTF_GB8 = 0xC | 0x20,
-    Sig_GXInitTexObj_GX_TF_Z8 = 0x1 | 0x10,
-    Sig_GXInitTexObj_GX_TF_Z16 = 0x3 | 0x10,
-    Sig_GXInitTexObj_GX_TF_Z24X8 = 0x6 | 0x10,
-    Sig_GXInitTexObj_GX_CTF_Z4 = 0x0 | 0x10 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_Z8M = 0x9 | 0x10 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_Z8L = 0xA | 0x10 | 0x20,
-    Sig_GXInitTexObj_GX_CTF_Z16L = 0xC | 0x10 | 0x20,
-    Sig_GXInitTexObj_GX_TF_A8 = Sig_GXInitTexObj_GX_CTF_A8,
-} Sig_GXInitTexObj__GXTexFmt;
-typedef struct Sig_GXInitTexObj__GXTexObj {
-    u32 dummy[8];
-} Sig_GXInitTexObj_GXTexObj;
-typedef enum Sig_GXInitTexObj__GXTexWrapMode {
-    Sig_GXInitTexObj_GX_CLAMP,
-    Sig_GXInitTexObj_GX_REPEAT,
-    Sig_GXInitTexObj_GX_MIRROR,
-    Sig_GXInitTexObj_GX_MAX_TEXWRAPMODE,
-} Sig_GXInitTexObj__GXTexWrapMode;
-typedef enum Sig_GXInitTexObjLOD__GXAnisotropy {
-    Sig_GXInitTexObjLOD_GX_ANISO_1,
-    Sig_GXInitTexObjLOD_GX_ANISO_2,
-    Sig_GXInitTexObjLOD_GX_ANISO_4,
-    Sig_GXInitTexObjLOD_GX_MAX_ANISOTROPY,
-} Sig_GXInitTexObjLOD_GXAnisotropy;
-typedef u8 Sig_GXInitTexObjLOD_GXBool;
-typedef enum Sig_GXInitTexObjLOD__GXTexFilter {
-    Sig_GXInitTexObjLOD_GX_NEAR,
-    Sig_GXInitTexObjLOD_GX_LINEAR,
-    Sig_GXInitTexObjLOD_GX_NEAR_MIP_NEAR,
-    Sig_GXInitTexObjLOD_GX_LIN_MIP_NEAR,
-    Sig_GXInitTexObjLOD_GX_NEAR_MIP_LIN,
-    Sig_GXInitTexObjLOD_GX_LIN_MIP_LIN,
-} Sig_GXInitTexObjLOD_GXTexFilter;
-typedef struct Sig_GXInitTexObjLOD__GXTexObj {
-    u32 texture_filter;
-    u32 texture_lod;
-    u32 texture_size;
-    u32 texture_address;
-    u32 user_data;
-    u32 texture_format;
-    u32 tlut_name;
-    u16 texture_time_count;
-    u8 texture_tile_type;
-    u8 texture_flags;
-} Sig_GXInitTexObjLOD_GXTexObj;
-extern void GXInitTexObj(Sig_GXInitTexObj_GXTexObj *, void *, u16, u16, Sig_GXInitTexObj__GXTexFmt, Sig_GXInitTexObj__GXTexWrapMode, Sig_GXInitTexObj__GXTexWrapMode, u8);
-extern void GXInitTexObjLOD(Sig_GXInitTexObjLOD_GXTexObj *, Sig_GXInitTexObjLOD_GXTexFilter, Sig_GXInitTexObjLOD_GXTexFilter, f32, f32, f32, Sig_GXInitTexObjLOD_GXBool, Sig_GXInitTexObjLOD_GXBool, Sig_GXInitTexObjLOD_GXAnisotropy);
-
-extern const f32 lbl_1_rodata_31A0;
-
-struct fn_1_76A94_Obj {
-    u8 pad_0[0xA0];
-    u32 unk_A0[15];
-    u32 unk_DC;
-    u8 pad_E0[0x20];
-    s16 unk_100;
-    s16 unk_102;
-};
 
 #pragma opt_dead_assignments off
 void fn_1_76A94(struct fn_1_76A94_Obj *obj, u8 arg1) {
@@ -2274,20 +1853,14 @@ void fn_1_76A94(struct fn_1_76A94_Obj *obj, u8 arg1) {
     }
     if (fmt != 3) {
         fzgx_live = obj->unk_A0;
-        GXInitTexObj((Sig_GXInitTexObj_GXTexObj *)((u8 *)obj + i * 32), (void *)fzgx_live[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_CLAMP, Sig_GXInitTexObj_GX_CLAMP, 0);
+        GXInitTexObj((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), (void *)fzgx_live[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_CLAMP, Sig_GXInitTexObj_GX_CLAMP, 0);
     } else {
         fzgx_live = obj->unk_A0;
-        GXInitTexObj((Sig_GXInitTexObj_GXTexObj *)((u8 *)obj + i * 32), (void *)fzgx_live[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_REPEAT, Sig_GXInitTexObj_GX_REPEAT, 0);
+        GXInitTexObj((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), (void *)fzgx_live[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_REPEAT, Sig_GXInitTexObj_GX_REPEAT, 0);
     }
-    GXInitTexObjLOD((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), Sig_GXInitTexObjLOD_GX_LINEAR, Sig_GXInitTexObjLOD_GX_LINEAR, lbl_1_rodata_31A0, lbl_1_rodata_31A0, lbl_1_rodata_31A0, 0, 0, Sig_GXInitTexObjLOD_GX_ANISO_1);
+    GXInitTexObjLOD((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), Sig_GXInitTexObjLOD_GX_LINEAR, Sig_GXInitTexObjLOD_GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, Sig_GXInitTexObjLOD_GX_ANISO_1);
 }
 #pragma opt_dead_assignments reset
-/* fzgx:end fn_1_76A94 */
-
-/* fzgx:begin fn_1_76BD0 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
 
 void fn_1_76BD0(u8 index, u8 value) {
     Obj_1_bss_6C8EC *obj =
@@ -2297,21 +1870,12 @@ void fn_1_76BD0(u8 index, u8 value) {
         obj->unk_108 = value;
     }
 }
-/* fzgx:end fn_1_76BD0 */
-
-/* fzgx:begin fn_1_76BF8 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-
-extern void fn_1_76C60();
 
 typedef struct {
     u8 pad_0[0xDC];
     s32 unk_DC;
     u8 pad_E0[0x2C];
 } fn_1_76BF8_ScreenEffectEntry;
-
 void fn_1_76BF8(void) {
     u8 i;
     fn_1_76BF8_ScreenEffectEntry *entry;
@@ -2324,43 +1888,6 @@ void fn_1_76BF8(void) {
         }
     }
 }
-/* fzgx:end fn_1_76BF8 */
-
-/* fzgx:begin fn_1_76C60 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-extern u32 lbl_801A6410;
-extern void fn_1_46B4(u32 arg0, u32 arg1, void *arg2, u32 arg3);
-extern void fn_1_76DBC(void);
-extern u16 fn_1_A5D9C(void);
-extern const f32 lbl_1_rodata_31AC;
-extern u32 fn_80008E84(u32);
-
-typedef struct {
-    u8 pad_0[0xa0];
-    u32 unk_a0[5];
-    u32 unk_b4[5];
-    s32 unk_c8[5];
-    u32 unk_dc;
-    u32 unk_e0;
-    f32 unk_e4;
-    u16 unk_e8;
-    u16 unk_ea;
-    u16 unk_ec;
-    u16 unk_ee;
-    u16 unk_f0;
-    u16 unk_f2;
-    u32 unk_f4;
-    u16 unk_f8;
-    u16 unk_fa;
-    u16 unk_fc;
-    u16 unk_fe;
-    u16 unk_100;
-    u16 unk_102;
-    u32 unk_104;
-    u8 unk_108;
-} FnScreenEffect;
 
 // Clears the active screen-effect state and resets its rendering parameters.
 void fn_1_76C60(FnScreenEffect *arg) {
@@ -2371,7 +1898,7 @@ void fn_1_76C60(FnScreenEffect *arg) {
     i = 0;
     while (i < ((u8 *)&lbl_1_data_1D9B8)[arg->unk_dc * 6 + 5]) {
         if (arg->unk_c8[i] == 0) {
-            fn_1_46B4(lbl_801A6410, arg->unk_a0[i], lbl_1_data_1DAC0, 0x9a1);
+            fn_1_46B4(lbl_801A6410, arg->unk_a0[i], (const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2465));
             arg->unk_a0[i] = 0;
         }
         i++;
@@ -2393,7 +1920,7 @@ void fn_1_76C60(FnScreenEffect *arg) {
     arg->unk_fe = value;
     arg->unk_dc = 0;
     arg->unk_e0 = 0;
-    arg->unk_e4 = lbl_1_rodata_31AC;
+    arg->unk_e4 = 1.0f;
     arg->unk_104 = 0;
     arg->unk_108 = 0;
     arg->unk_a0[0] = 0;
@@ -2408,31 +1935,10 @@ void fn_1_76C60(FnScreenEffect *arg) {
     arg->unk_c8[4] = 0;
     fn_1_76DBC();
 }
-/* fzgx:end fn_1_76C60 */
-
-/* fzgx:begin fn_1_76DBC noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-extern void fn_1_76DBC(void);
 
 // fn_1_76DBC: empty in retail (single blr).
 void fn_1_76DBC(void) {
 }
-/* fzgx:end fn_1_76DBC */
-
-/* fzgx:begin fn_1_76DC0 noprologue */
-#include "types.h"
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-#include "dolphin/hw_regs.h"
-
-extern u32 lbl_801A63C0;
-extern const f32 lbl_1_rodata_31AC;
 
 void fn_1_76DC0(s32 arg0) {
     
@@ -2450,8 +1956,8 @@ void fn_1_76DC0(s32 arg0) {
         arg0 = 23;
     }
     if (arg0 == 23) {
-        lbl_1_data_1DAB4 = (*(f32 *)&lbl_1_rodata_31AC);
-        lbl_1_data_1DAB8 = (*(f32 *)&lbl_1_rodata_31AC);
+        lbl_1_data_1DAB4 = 1.0f;
+        lbl_1_data_1DAB8 = 1.0f;
     }
     if (arg0 != 24) return;
     lbl_1_data_1DAB0[0] = 48;
@@ -2461,37 +1967,8 @@ void fn_1_76DC0(s32 arg0) {
     lbl_1_data_1DAB0[2] = 40;
     lbl_1_data_1DAB0[3] = 32;
 }
-/* fzgx:end fn_1_76DC0 */
-
-/* fzgx:begin fn_1_76EB8 noprologue */
-#include "types.h"
-#include "rel/main_rel/screen_effect.h"
 
 struct EffectTail { u32 unk_150; f32 unk_154; f32 unk_158; };
-extern u16 fn_1_A5D9C(void);
-extern u32 fn_80038EEC(f32,f32,f32,f32,f32,f32);
-extern void fn_8003462C(u32, u32, u32);
-extern void fn_80038F10(f32 *);
-extern void fn_800720B0(u32);
-extern void fn_8007245C(u32);
-extern void fn_800724C8(void);
-extern void fn_80072864(u32);
-extern void fn_800728A8(s32, s32, s32, s32);
-extern void fn_80072AB0(s32, s32, s32);
-extern void fn_80072C24(s32, s32, s32, s32, s32);
-extern void fn_80072CC4(s32, s32, s32, s32, s32);
-extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
-extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_800735C8(s32, s32);
-extern void fn_80073620(s32, s32);
-extern void fn_80073678(u32);
-extern void fn_800736C0(u32,void *);
-extern void fn_80073898(u32);
-extern void fn_80073C6C(s32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80074660(u32);
-extern void fn_80074788(u32);
 void fn_1_76EB8(void) {
     Obj_1_data_1D960 *p_lbl_1_data_1D960;
     s32 lab_t1;
@@ -2572,39 +2049,13 @@ void fn_1_76EB8(void) {
     *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v6;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
     fn_80038EEC(loc_C.a[0],loc_C.a[1],loc_C.a[2],loc_C.a[3],loc_C.a[4],loc_C.a[5]);
 }
-/* fzgx:end fn_1_76EB8 */
 
-/* fzgx:begin fn_1_77200 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-extern void fn_1_77238(void);
-extern void fn_1_772E0(void);
 struct fn_1_77384_Work;
-extern void fn_1_77384(struct fn_1_77384_Work *);
-
 void fn_1_77200(void *arg) {
     fn_1_77238();
     fn_1_772E0();
     fn_1_77384(arg);
 }
-/* fzgx:end fn_1_77200 */
-
-/* fzgx:begin fn_1_77238 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-extern void fn_1_77238(void);
-extern void fn_80072864(u32);
-extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
-extern void fn_80074660(u32);
-extern void fn_80073678(u32);
-extern void fn_80073898(u32);
-extern void fn_80074788(u32);
-extern void fn_800738E0(s32, s32, s32);
-extern void fn_80073D60(s32, s32, s32, s32, s32);
-extern void fn_800734A8(u32, s32, s32, s32);
-extern void fn_80072EDC(s32, s32);
 
 void fn_1_77238(void) {
     fn_80072864(2);
@@ -2618,19 +2069,6 @@ void fn_1_77238(void) {
     fn_800734A8(0, 0, 0, 255);
     fn_80072EDC(0, 3);
 }
-/* fzgx:end fn_1_77238 */
-
-/* fzgx:begin fn_1_772E0 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/screen_effect.h"
-extern void fn_1_772E0(void);
-extern f32 lbl_1_rodata_31B0[10];
-extern const f32 lbl_1_rodata_31A0;
-extern void lbl_8006D784(void *);
-extern void fn_80073A58(int, void *, s8);
-extern void fn_800739E0(s32, s32, s32);
-extern void GXLoadTexMtxImm(void *, u32, u32);
 
 void fn_1_772E0(void) {
     f32 first[16];
@@ -2638,51 +2076,26 @@ void fn_1_772E0(void) {
     f32 values[6];
 
     lbl_8006D784(&first[4]);
-    values[0] = lbl_1_rodata_31B0[0] * first[4];
-    values[1] = lbl_1_rodata_31B0[0] * first[5];
-    values[2] = *(const f32 *)&lbl_1_rodata_31A0;
-    values[3] = lbl_1_rodata_31B0[0] * first[8];
-    values[4] = lbl_1_rodata_31B0[0] * first[9];
-    values[5] = lbl_1_rodata_31A0;
+    values[0] = 0.5f * first[4];
+    values[1] = 0.5f * first[5];
+    values[2] = 0.0f;
+    values[3] = 0.5f * first[8];
+    values[4] = 0.5f * first[9];
+    values[5] = 0.0f;
     fn_80073A58(1, values, 1);
     fn_800739E0(0, 0, 0);
     lbl_8006D784(second);
     GXLoadTexMtxImm(second, 30, 1);
 }
-/* fzgx:end fn_1_772E0 */
-
-/* fzgx:begin fn_1_77384 noprologue */
-#include "ppc_intrinsics.h"
-#include "types.h"
 
 extern u32 lbl_1_bss_6C8D8;
-
-
 char lbl_1_data_1DCB4[] = "Error!:noise_update";
-
-typedef struct fn_1_77384_Work {
-    u8 pad_0[0xA0];
-    u32 unk_A0[2];
-    u8 pad_A8[0x38];
-    s32 unk_E0;
-} fn_1_77384_Work;
-
-extern u32 lbl_801A63C0;
-extern void OSPanic(const char *, int, const char *, ...);
-extern s32 lbl_8006D2AC(f32);
-extern f32 lbl_8006D188(s32);
-extern s32 lbl_8006D3D0(f32);
-extern f32 lbl_8006D21C(s32);
-extern void DCFlushRange(void *, u32);
-
 static inline s32 fn_1_77384_rand(void) {
     lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
     return (lbl_801A63C0 >> 16) & 0x7FFF;
 }
-
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-
 void fn_1_77384(fn_1_77384_Work *work) {
     u16 shift;
     s32 i;
@@ -2702,7 +2115,7 @@ void fn_1_77384(fn_1_77384_Work *work) {
         }
     }
     if (shift == 0) {
-        OSPanic((const char *)lbl_1_data_1DAC0, 2847, lbl_1_data_1DCB4);
+        OSPanic((const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2847), lbl_1_data_1DCB4);
     }
 
     for (y = 0; y < 64; y++) {
@@ -2812,156 +2225,14 @@ void fn_1_77384(fn_1_77384_Work *work) {
     }
     DCFlushRange((void *)work->unk_A0[1], 0x2000);
 }
-/* fzgx:end fn_1_77384 */
 
-/* fzgx:begin fn_1_77B80 */
-
-
-void fn_1_77B80(u32 arg0) {
-    struct { u32 value; } value0;
-
-    lbl_1_bss_6D1A8[0] = arg0;
-    value0.value = fn_80036104();
-    GXInitTexObj(lbl_1_bss_6D1A8[0], fn_800360D8(lbl_1_bss_6D1A8[0]), (GXGetTexObjWidth(lbl_1_bss_6D1A8[0])), (GXGetTexObjHeight(lbl_1_bss_6D1A8[0])), value0.value, 1, 1, 0);
-    GXInitTexObjLOD(lbl_1_bss_6D1A8[0], 1, 1, 0, 0, 0,
-        0.0f, 0.0f, 0.0f);
-}
-/* fzgx:end fn_1_77B80 */
-
-/* fzgx:begin fn_1_77C5C noprologue */
-#include "types.h"
-
-
-typedef struct Elem {
-    s16 x;
-    s16 y;
-    u32 unk_4;
-    u32 unk_8;
-} Elem;
-
-typedef struct Node {
-    struct Node *next;
-    u32 count;
-    Elem *elems;
-} Node;
-
-/* screen_effect.c .bss in retail order */
-static u32 lbl_1_bss_6C8D8;
-static u32 lbl_1_bss_6C8DC[2];
-static u32 lbl_1_bss_6C8E4;
-static u32 lbl_1_bss_6C8E8;
-static u8 lbl_1_bss_6C8EC[0x860];
-static u8 lbl_1_bss_6D14C[0x5C];
-static u32 lbl_1_bss_6D1A8[3];
-static BOOL sGridInit;
-static Node sGridNode;
-static Elem sGridElems[66];
-static u32 sGridAlpha[66];
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fzgx_bss_order(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink */
-    s = *(u8 *)&lbl_1_bss_6C8D8;
-    s = *(u8 *)&lbl_1_bss_6C8DC;
-    s = *(u8 *)&lbl_1_bss_6C8E4;
-    s = *(u8 *)&lbl_1_bss_6C8E8;
-    s = *(u8 *)&lbl_1_bss_6C8EC;
-    s = *(u8 *)&lbl_1_bss_6D14C;
-    s = *(u8 *)&lbl_1_bss_6D1A8;
-    s = *(u8 *)&sGridInit;
-    s = *(u8 *)&sGridNode;
-    s = *(u8 *)&sGridElems;
-    s = *(u8 *)&sGridAlpha;
-}
-#pragma section code_type ".text"
-
-#pragma section code_type ".fzgxpool"
-static const u32 fzgx_pool_table1[8] = {0xFFFFFFFF, 0xFFFFFFFF, 0xFF910000, 0xFF760044, 0x6600FF32, 0x94009494, 0xCB0005CF, 0x00FF0000};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fzgx_pool_keep1(void) { const u32 *volatile cp; cp = fzgx_pool_table1; }  /* fzgx-allow: S2 pool primer sink */
-__declspec(section ".fzgxpool") static void fzgx_pool_prime2(void) {
-    volatile f32 s; volatile f64 d;  /* fzgx-allow: S2 pool primer sinks */
-    s = 0.0f;
-    s = 255.0f;
-    s = 40.0f;
-    s = 1.0f;
-    s = 0.5f;
-    s = 0.02500000037252903f;
-    s = 40.959999084472656f;
-    s = 409.6000061035156f;
-    s = 2.0f;
-    s = -2.0f;
-    s = 0.009999999776482582f;
-    s = 0.003000000026077032f;
-    s = 5.0f;
-    s = 15.0f;
-    d = 4503601774854144.0;
-    d = 4503599627370496.0;
-    s = 480.0f;
-    s = 0.949999988079071f;
-    s = 640.0f;
-    s = 30.0f;
-    s = 127.0f;
-    s = 0.20000000298023224f;
-    s = -128.0f;
-    s = 320.0f;
-    s = 0.25f;
-}
-static const u32 fzgx_pool_table3[1] = {0x00000000};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fzgx_pool_keep3(void) { const u32 *volatile cp; cp = fzgx_pool_table3; }  /* fzgx-allow: S2 pool primer sink */
-__declspec(section ".fzgxpool") static void fzgx_pool_prime4(void) {
-    volatile f32 s; volatile f64 d;  /* fzgx-allow: S2 pool primer sinks */
-    d = 0.3;
-    d = -128.0;
-    d = 127.0;
-    s = 0.0009765625f;
-    s = 32.0f;
-    s = 1.4600000381469727f;
-    s = 639.0f;
-    s = 10.0f;
-    s = 0.1422991007566452f;
-}
-#pragma section code_type ".text"
-
-
-typedef struct {
-    s16 unk_0;
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
-    s16 unk_8;
-    s16 unk_A;
-} fn_1_77C5C_Rect;
-
-typedef struct {
-    s16 unk_0;
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
-} fn_1_77C5C_Size;
-
-typedef union {
-    u8 u8;
-    u16 u16;
-    u32 u32;
-    f32 f32;
-} WGPipe;
-
-#include "dolphin/hw_regs.h"
-volatile WGPipe GXWGFifo : GX_FIFO_BASE; /* volatile: hardware port */
-
-extern u8 lbl_1_data_1DAC0[0x44];
-extern u8 lbl_1_data_1DB9C[0x24];
-extern u16 fn_1_A5DB0(void);
-extern void fn_1_9E598(Node *);
-extern u8 fn_1_7879C(u32);
-extern void OSPanic(const char *, int, const char *, ...);
-extern void fn_8007245C(u32);
-extern void fn_8003462C(u32, u32, u32);
-extern void fn_800724C8(void);
-
-static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
+void fn_1_77B80(Sig_GXInitTexObjLOD_GXTexObj *obj) {
+    lbl_1_bss_6D1A8 = obj;
+    GXInitTexObj(lbl_1_bss_6D1A8, fn_800360D8(lbl_1_bss_6D1A8), GXGetTexObjWidth(lbl_1_bss_6D1A8),
+                 GXGetTexObjHeight(lbl_1_bss_6D1A8), fn_80036104(obj), Sig_GXInitTexObj_GX_REPEAT,
+                 Sig_GXInitTexObj_GX_REPEAT, 0);
+    GXInitTexObjLOD(lbl_1_bss_6D1A8, Sig_GXInitTexObjLOD_GX_LINEAR, Sig_GXInitTexObjLOD_GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0,
+                    Sig_GXInitTexObjLOD_GX_ANISO_1);
 }
 
 static inline void GXColor4u8(const u8 r, const u8 g, const u8 b, const u8 a) {
@@ -2970,12 +2241,6 @@ static inline void GXColor4u8(const u8 r, const u8 g, const u8 b, const u8 a) {
     GXWGFifo.u8 = b;
     GXWGFifo.u8 = a;
 }
-
-static inline void GXTexCoord2f32(const f32 s, const f32 t) {
-    GXWGFifo.f32 = s;
-    GXWGFifo.f32 = t;
-}
-
 static inline BOOL fn_1_77C5C_in_unit(f32 v) {
     if (v > 1.0f) {
         return FALSE;
@@ -2985,7 +2250,6 @@ static inline BOOL fn_1_77C5C_in_unit(f32 v) {
     }
     return TRUE;
 }
-
 void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Size *size) {
     f32 s[4];
     f32 t[4];
@@ -3022,7 +2286,7 @@ void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Si
 
     for (i = 0; i < 4; i++) {
         if (!fn_1_77C5C_in_unit(s[i]) || !fn_1_77C5C_in_unit(t[i])) {
-            OSPanic((const char *)lbl_1_data_1DAC0, 3108, (const char *)lbl_1_data_1DB9C);
+            OSPanic((const char *)lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(3108), (const char *)lbl_1_data_1DB9C);
         }
     }
 
@@ -3074,67 +2338,13 @@ void fn_1_77C5C(const f32 *pos, const fn_1_77C5C_Rect *rect, const fn_1_77C5C_Si
         }
     }
 }
-/* fzgx:end fn_1_77C5C */
-
-/* fzgx:begin fn_1_7879C */
 
 u8 fn_1_7879C(u32 arg0) {
     s32 v0;
 
-    v0 = (lbl_1_rodata_323C * (s32)((arg0 - 0x1000000) + 2048));
+    v0 = (0.1422991f * (s32)((arg0 - 0x1000000) + 2048));
     return (v0 < 0 ? 0 : (v0 <= 255 ? v0 : 0xff));
 }
-/* fzgx:end fn_1_7879C */
-
-/* fzgx:begin fn_1_7880C */
-#pragma section code_type ".fzgxpool"
-static const u32 fn_1_7880C_fzgx_pool_table1[8] = {0xFFFFFFFF, 0xFFFFFFFF, 0xFF910000, 0xFF760044, 0x6600FF32, 0x94009494, 0xCB0005CF, 0x00FF0000};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fn_1_7880C_fzgx_pool_keep1(void) { const u32 *volatile cp; cp = fn_1_7880C_fzgx_pool_table1; }  /* fzgx-allow: S2 pool primer sink */
-__declspec(section ".fzgxpool") static void fn_1_7880C_fzgx_pool_prime2(void) {
-    volatile f32 s; volatile f64 d;  /* fzgx-allow: S2 pool primer sinks */
-    s = 0.0f;
-    s = 255.0f;
-    s = 40.0f;
-    s = 1.0f;
-    s = 0.5f;
-    s = 0.02500000037252903f;
-    s = 40.959999084472656f;
-    s = 409.6000061035156f;
-    s = 2.0f;
-    s = -2.0f;
-    s = 0.009999999776482582f;
-    s = 0.003000000026077032f;
-    s = 5.0f;
-    s = 15.0f;
-    d = 4503601774854144.0;
-    d = 4503599627370496.0;
-    s = 480.0f;
-    s = 0.949999988079071f;
-    s = 640.0f;
-    s = 30.0f;
-    s = 127.0f;
-    s = 0.20000000298023224f;
-    s = -128.0f;
-    s = 320.0f;
-    s = 0.25f;
-}
-static const u32 fn_1_7880C_fzgx_pool_table3[1] = {0x00000000};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fn_1_7880C_fzgx_pool_keep3(void) { const u32 *volatile cp; cp = fn_1_7880C_fzgx_pool_table3; }  /* fzgx-allow: S2 pool primer sink */
-__declspec(section ".fzgxpool") static void fn_1_7880C_fzgx_pool_prime4(void) {
-    volatile f32 s; volatile f64 d;  /* fzgx-allow: S2 pool primer sinks */
-    d = 0.3;
-    d = -128.0;
-    d = 127.0;
-    s = 0.0009765625f;
-    s = 32.0f;
-    s = 1.4600000381469727f;
-    s = 639.0f;
-    s = 10.0f;
-    s = 0.1422991007566452f;
-}
-#pragma section code_type ".text"
-
-
 
 void fn_1_7880C(void)
 {
@@ -3155,62 +2365,6 @@ void fn_1_7880C(void)
     fn_80072558();
     fn_800384FC(10, 10);
 }
-/* fzgx:end fn_1_7880C */
-
-/* fzgx:begin fn_1_788B0 */
-#pragma section code_type ".fzgxpool"
-static const u32 fn_1_788B0_fzgx_pool_table1[8] = {0xFFFFFFFF, 0xFFFFFFFF, 0xFF910000, 0xFF760044, 0x6600FF32, 0x94009494, 0xCB0005CF, 0x00FF0000};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fn_1_788B0_fzgx_pool_keep1(void) { const u32 *volatile cp; cp = fn_1_788B0_fzgx_pool_table1; }  /* fzgx-allow: S2 pool primer sink */
-__declspec(section ".fzgxpool") static void fn_1_788B0_fzgx_pool_prime2(void) {
-    volatile f32 s; volatile f64 d;  /* fzgx-allow: S2 pool primer sinks */
-    s = 0.0f;
-    s = 255.0f;
-    s = 40.0f;
-    s = 1.0f;
-    s = 0.5f;
-    s = 0.02500000037252903f;
-    s = 40.959999084472656f;
-    s = 409.6000061035156f;
-    s = 2.0f;
-    s = -2.0f;
-    s = 0.009999999776482582f;
-    s = 0.003000000026077032f;
-    s = 5.0f;
-    s = 15.0f;
-    d = 4503601774854144.0;
-    d = 4503599627370496.0;
-    s = 480.0f;
-    s = 0.949999988079071f;
-    s = 640.0f;
-    s = 30.0f;
-    s = 127.0f;
-    s = 0.20000000298023224f;
-    s = -128.0f;
-    s = 320.0f;
-    s = 0.25f;
-}
-static const u32 fn_1_788B0_fzgx_pool_table3[1] = {0x00000000};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fn_1_788B0_fzgx_pool_keep3(void) { const u32 *volatile cp; cp = fn_1_788B0_fzgx_pool_table3; }  /* fzgx-allow: S2 pool primer sink */
-__declspec(section ".fzgxpool") static void fn_1_788B0_fzgx_pool_prime4(void) {
-    volatile f32 s; volatile f64 d;  /* fzgx-allow: S2 pool primer sinks */
-    d = 0.3;
-    d = -128.0;
-    d = 127.0;
-    s = 0.0009765625f;
-    s = 32.0f;
-    s = 1.4600000381469727f;
-    s = 639.0f;
-    s = 10.0f;
-    s = 0.1422991007566452f;
-}
-static const u32 fzgx_pool_table5[6] = {0x00000000, 0x00000000, 0x00000000, 0x41A00000, 0x41A00000, 0x41A00000};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fzgx_pool_keep5(void) { const u32 *volatile cp; cp = fzgx_pool_table5; }  /* fzgx-allow: S2 pool primer sink */
-__declspec(section ".fzgxpool") static void fzgx_pool_prime6(void) {
-    volatile f32 s; volatile f64 d;  /* fzgx-allow: S2 pool primer sinks */
-    s = 20.0f;
-}
-#pragma section code_type ".text"
-
 
 void fn_1_788B0(lab_unused0, lab_unused1, lab_unused2)
 u32 lab_unused0;
@@ -3232,30 +2386,24 @@ u16 lab_unused2;
     fn_80072558();
     fn_800384FC(10, 10);
 }
-/* fzgx:end fn_1_788B0 */
 
-/* fzgx:begin fn_1_78950 */
 // Reset the screen effect state and refresh its processing stages twice.
 void fn_1_78950(void) {
     int i;
 
-    lbl_1_bss_6D14C.unk_0 = 1;
+    sPacketActive = 1;
     for (i = 0; i < 2; i++) {
         fn_8006FDEC();
         fn_8006FEFC();
         fn_8006FD1C();
     }
 }
-/* fzgx:end fn_1_78950 */
 
-/* fzgx:begin fn_1_7899C */
 // Reset the screen-effect state before the next effect begins.
 void fn_1_7899C(void) {
-    lbl_1_bss_6D14C.unk_0 = 0;
+    sPacketActive = 0;
 }
-/* fzgx:end fn_1_7899C */
 
-/* fzgx:begin fn_1_789AC */
 void fn_1_789AC(void) {
     fn_1_79810();
     fn_1_79948();
@@ -3263,4 +2411,3 @@ void fn_1_789AC(void) {
     fn_1_9A1E8();
     lbl_1_data_1DFA4.unk_4 = 0;
 }
-/* fzgx:end fn_1_789AC */
