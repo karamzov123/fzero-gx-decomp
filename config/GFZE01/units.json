@@ -35955,9 +35955,7 @@
       "-str",
       "reuse,readonly"
     ],
-    "collapsed": true,
-    "tu": "rel/movie_module/sfx_zmv.c",
-    "source": "rel/movie_module/sfx_zmv/fn_12_3630.c",
+    "source": "rel/movie_module/sfx_zmv.c",
     "symbols": [
       "fn_12_3630",
       "fn_12_365C",
@@ -36000,9 +35998,7 @@
       "-str",
       "reuse,readonly"
     ],
-    "collapsed": true,
-    "tu": "rel/movie_module/dct_fsri.c",
-    "source": "rel/movie_module/dct_fsri/DCT_FsriInitScanTbl.c",
+    "source": "rel/movie_module/dct_fsri.c",
     "symbols": [
       "DCT_FsriInitScanTbl",
       "fn_12_4F18",

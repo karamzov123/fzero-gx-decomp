@@ -198,7 +198,7 @@ rel/movie_module/sfx_alp.c:
 	.text       start:0x000034A8 end:0x00003630 align:4
 	.bss        start:0x000004C0 end:0x00000568 align:8
 
-rel/movie_module/sfx_zmv/fn_12_3630.c:
+rel/movie_module/sfx_zmv.c:
 	.text       start:0x00003630 end:0x00004980 align:4
 	.rodata     start:0x000004E8 end:0x00000590 align:8
 	.bss        start:0x00000568 end:0x00000798 align:8
@@ -208,7 +208,7 @@ rel/movie_module/dct_ver/fn_12_4E14.c:
 	.rodata     start:0x000005B8 end:0x00000610 align:8
 	.bss        start:0x00000BA0 end:0x00000BA8 align:8
 
-rel/movie_module/dct_fsri/DCT_FsriInitScanTbl.c:
+rel/movie_module/dct_fsri.c:
 	.text       start:0x00004E28 end:0x000057F0 align:4
 	.rodata     start:0x00000610 end:0x00000668 align:8
 	.data       start:0x00000000 end:0x00000030 align:8

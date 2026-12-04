@@ -1554,6 +1554,12 @@ The `mpv_lib.c` conversion covers its existing 0xCAB4..0xD0B8 split, not the inf
 
 Two additional USA probes reproduced the generated objects but not the retail text extents: `sfx_zmv.c` emits 6,156 bytes against 4,944 retail, and `dct_fsri.c` emits 2,840 against 2,504. Neither was converted. These are pre-existing differences, not proof that deleting the wrappers changed code generation.
 
+### `sfx_zmv.c` and `dct_fsri.c` build directly in all regions
+
+The follow-up at base `da14c6576` resolves the raw-object size concern above. The extra `.text` is precisely three local out-of-line helpers already emitted by the generated builds: `sfxz_MakeZ32Tbl` (604 bytes), `sfxz_MakeZ16Tbl` (608 bytes), and `dctFsriInitTbl` (336 bytes). They have no references from the retail functions and do not survive the retail link. Comparing by surviving function and normalizing relocations to retail section coordinates verifies all 21 function extents, 7,448 text bytes, and 91 text relocations per region. The direct objects also match the prior generated objects in all allocated sections and all relocations. The `sfx_zmv` retail split includes one read-only tail byte and four BSS tail bytes beyond its native object.
+
+Both source paths now bypass generation using the existing Sofdec TU map and unchanged split ranges and compiler settings (GC/1.3.2 and GC/2.7 respectively). The now-unused block comments remain in source. Existing compiler directives, data ownership and the evidenced `fn_12_52E8` assembly are unchanged; this verifies direct builds, not device-free source. USA, PAL and Japan each passed 16 independent DTK hashes, and `fzgx lint` reported zero findings.
+
 ### `light.c`, `enemy_ctrl_c.c`, and `ranking_b.c` build directly in USA
 
 Removed three generated source paths and 34 block wrappers, retaining all existing GC/1.3.2 settings, storage ownership and split boundaries. The direct compiler objects match both their previous generated builds and the corresponding retail splits: 34 function extents, 7,780 text bytes, 315 text relocations, 103 initialized-data relocations, and section bytes and BSS extents with the measured tail alignment. Japan and PAL still select retail. All three builds and explicit retail hash checks passed 16/16; `fzgx lint` reported zero findings.
