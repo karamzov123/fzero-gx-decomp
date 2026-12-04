@@ -378,7 +378,6 @@ static f32 name_entry_glyph_size(s32 index) {
 }
 
 /* Carried from main: this function matches only with the optimizer settings below. */
-#pragma opt_common_subs off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 void fn_8_DD64(u32 arg0) {
@@ -448,8 +447,7 @@ v3 = 42;
 { s32 __reg_value_v2 = (v2 + v9); v2 = __reg_value_v2; }
 v1 = (u32)strncpy((char *)v1, (const char *)v2, v3);
 } else if (v19 < 10) {
-v10 = v19 - 10;
-v10 = v8->length + v10;
+v10 = v8->length + v19 - 10;
 if (v10 < 0) {
 v2 = (s32)((u32)v8->chars);
 v1 = v0;
@@ -665,7 +663,6 @@ fn_1_4A0D8((const char *)v0);
 }
 #pragma opt_loop_invariants reset
 #pragma opt_lifetimes reset
-#pragma opt_common_subs reset
 /* fzgx:end fn_8_DD64 */
 
 /* fzgx:begin fn_8_E440 */
