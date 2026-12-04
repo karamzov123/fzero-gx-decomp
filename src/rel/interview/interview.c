@@ -7,13 +7,24 @@ extern const f32 lbl_17_rodata_1C;
 extern u8 lbl_1_bss_5138[0x104];
 extern u32 lbl_1_bss_6D82C;
 extern u32 lbl_1_bss_6EAB4;
-extern u32 lbl_1_bss_6EAD0;
+extern void *lbl_1_bss_6EAD0;
 extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_96A;
 extern u8 lbl_1_bss_9F8[0x50];
-extern u8 lbl_1_bss_D58[0x18];
+typedef struct {
+    u16 unk_0;
+    u16 unk_2;
+    u8 pad_4[0x4];
+    u16 unk_8;
+    u16 unk_A;
+    u8 pad_C[0x4];
+    u16 unk_10;
+    u16 unk_12;
+    u8 pad_14[0x4];
+} InterviewPadStatus;
+extern InterviewPadStatus lbl_1_bss_D58;
 extern char * lbl_1_data_20D1C[];
-extern u32 lbl_1_rodata_26F8;
+extern const struct FontDrawPacket lbl_1_rodata_26F8;
 extern u32 lbl_801A6410;
 extern s32 lbl_801A66B4;
 extern void *lbl_801A6D00;
@@ -52,7 +63,6 @@ extern u8 lbl_17_data_62A48[660];
 extern void fn_1_8F62C(void *);
 extern void fn_1_9818C(s16 value);
 extern void fn_1_8F494(void *arg0);
-extern u32 lbl_17_rodata_1B8;
 extern void fn_1_8F45C(void *, s32, u32, u32);
 extern void fn_1_789E8(void);
 extern void fn_1_9A5CC(void);
@@ -186,7 +196,9 @@ extern void *memset(void *, int, u32);
 extern void fn_1_4A00(s32, s32, u32);
 extern u32 fn_1_B724(void *, void *, u32, f32);
 
+/* WARNING: compiler-diff device, not original code: retail holds the .bss/.rodata bases in r30/r29 across the calls; without it 227 diff lines */
 #pragma opt_common_subs off
+/* WARNING: compiler-diff device, not original code: same base-register holding; without it 205 diff lines (both off: 226) */
 #pragma opt_propagation off
 void _prolog(void) {
     const PrologRodata *ro;
@@ -254,9 +266,9 @@ void _epilog(void) {
     fn_8006CE1C(lbl_17_rodata_20);
     fn_1_48140(140);
     fn_1_48140(161);
-    fn_1_435C((*(u32 (*)[1])&lbl_17_bss_14)[0]);
+    fn_1_435C(lbl_17_bss_14);
     fn_1_41A8();
-    fn_1_435C((*(u32 (*)[1])&lbl_17_bss_18)[0]);
+    fn_1_435C(lbl_17_bss_18);
     fn_1_41A8();
 }
 /* fzgx:end _epilog */
@@ -266,13 +278,13 @@ extern s32 lbl_17_bss_24[4];
 extern void fn_17_6C8(void);
 
 void fn_17_23C(void) {
-    if ((*(s32 (*)[2])&lbl_17_bss_58)[0] & 0x10000000) {
+    if (lbl_17_bss_58 & 0x10000000) {
         if (lbl_17_bss_24[0] != 0) {
             lbl_17_bss_24[0]--;
         }
         if (lbl_17_bss_24[0] == 0) {
             lbl_17_bss_24[0] = 30;
-            (*(s32 (*)[2])&lbl_17_bss_58)[0] &= ~0x10000000;
+            lbl_17_bss_58 &= ~0x10000000;
             fn_17_6C8();
         }
     }
@@ -293,8 +305,10 @@ void fn_17_2B4(void) {
     f32 *constants;
     u8 local[8];
     f32 state_value;
+    /* WARNING: compiler-diff device, not original code: one-field carrier; a plain f32 (any declaration order, block-scoped, or the call as the argument) schedules the lfs/fmr pair differently (268-276 lines) */
     struct { f32 value; } angle;
 
+    /* WARNING: compiler-diff device, not original code: view keeps the rodata address in r30; plain lbl_17_rodata_0 rematerializes it (78 lines) */
     constants = (f32 *)(*(u8 (*)[])&lbl_17_rodata_0);
     fn_1_435C(lbl_17_bss_14);
     fn_1_407C();
@@ -310,7 +324,7 @@ void fn_17_2B4(void) {
     fn_1_549F4((u8 *)state + 4, &local, state_value, angle.value, constants[8], constants[8]);
     angle.value = fn_1_A6FE8();
     fn_1_A7024(state_value, angle.value, constants[9], constants[10]);
-    fn_1_435C((*(u32 (*)[2])&lbl_17_bss_18)[0]);
+    fn_1_435C(lbl_17_bss_18);
     fn_1_407C();
 }
 /* fzgx:end fn_17_2B4 */
@@ -365,7 +379,6 @@ void fn_17_3F0(void) {
     u32 t;
     s32 neg;
     u32 mode;
-    const char * lab_t1;
     base = (const u8 *)&lbl_17_data_0 + 0x60000;
     info = (InterviewInfo *)lbl_17_bss_10;
     strcpy(lbl_1_bss_198, (const char *)(base + 0x3e5c));
@@ -373,8 +386,7 @@ void fn_17_3F0(void) {
     n = info->unk_5;
     if (n == 30) { t = 0; } else { t = n + 1; if (n > 30) t = n; }
     sprintf(lbl_1_bss_198 + 0x80, (const char *)(base + 0x3e70), t);
-    lab_t1 = (const char *)(base + 0x3e80);
-    strcpy(lbl_1_bss_198 + 0xc0, lab_t1);
+    strcpy(lbl_1_bss_198 + 0xc0, (const char *)(base + 0x3e80));
     n = info->unk_5;
     if (n == 30) { t = 0; } else { t = n + 1; if (n > 30) t = n; }
     sprintf(lbl_1_bss_198 + 0x100, (const char *)(base + 0x3e90), lbl_1_data_370[t]);
@@ -697,11 +709,8 @@ extern void ADXT_Stop(u32);
 extern void fn_1_3FDA8(u32, u32);
 
 void fn_17_9F8(void) {
-    s32 tmp_call12;
-    u8 fzgx_value;
     struct fn_17_9F8_state *st = &lbl_17_bss_0;
     u8 flag;
-    s32 lab_t1;
 
     if (st->flags_58 & 0x200000) {
         if (fn_1_C24A4()) {
@@ -760,13 +769,11 @@ void fn_17_9F8(void) {
     if (st->unk_30 == 0) {
         fn_1_3FDA8(st->unk_14, st->unk_18);
     }
-    fzgx_value = 1;
-    st->unk_30 = fzgx_value;
+    st->unk_30 = 1;
     if ((s32)lbl_1_bss_5138.unk_E2 != 0) {
         return;
     }
-    tmp_call12 = fn_1_C24A4();
-    if (tmp_call12) {
+    if (fn_1_C24A4()) {
         st->unk_24 = 0x1e;
         return;
     }
@@ -778,8 +785,7 @@ void fn_17_9F8(void) {
     st->flags_58 |= 0x10000000;
     lbl_1_bss_6EAB4.unk_0 |= 0x2c;
     fn_1_A2A70(0xc, 0x1d);
-    lab_t1 = 0x1e;
-    fn_1_4A00(0, lab_t1, st->unk_18);
+    fn_1_4A00(0, 0x1e, st->unk_18);
     st->unk_30 = 0;
 }
 /* fzgx:end fn_17_9F8 */
@@ -1047,7 +1053,7 @@ void fn_17_DB4(void) {
 
     if (fzgx_obj_lbl_17_bss_58 & 0x00200000) {
         if ((s32)lbl_1_bss_5138.unk_E2 != 0) {
-            s32 pressed = (lbl_1_bss_9F8[lbl_1_bss_25E98].unk_8 >> 8) & 1;
+            s32 pressed = PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_8, 8);
             if (lbl_1_bss_5138.unk_E2 != 0 && pressed != 0 &&
                 lbl_1_bss_5138.unk_E0 >= 15 && lbl_1_bss_5138.unk_E0 <= 120) {
                 lbl_1_bss_5138.unk_E0 = 120;
@@ -1181,12 +1187,12 @@ void fn_17_DB4(void) {
         fzgx_obj_lbl_17_bss_58 &= ~0x00400000;
     }
     buttons = &lbl_1_bss_D58;
-    if ((buttons->unk_8 >> 12) & 1) {
+    if (PAD_BIT(buttons->unk_8, 12)) {
         if (!fn_1_B7C00()) {
             lbl_1_bss_968 = 10;
         }
     }
-    if ((buttons->unk_8 >> 8) & 1) {
+    if (PAD_BIT(buttons->unk_8, 8)) {
         if (!fn_1_B7C00()) {
             fzgx_obj_lbl_17_bss_58 &= ~0xC;
             /* retail stores one byte at 0x28 (stb), though symbols.txt types lbl_17_bss_24 as 4-byte data */
@@ -1754,7 +1760,7 @@ void fn_17_1DA4(void) {
             color->b += 0.1 * (80 - color->b);
         }
     }
-    if (((lbl_1_bss_9F8[lbl_1_bss_25E98].unk_8 >> 8) & 1) && !fn_1_B7C00() && lbl_17_bss_FA__fzgx_offset_2E) {
+    if ((PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_8, 8)) && !fn_1_B7C00() && lbl_17_bss_FA__fzgx_offset_2E) {
         n = fn_17_1DA4_entry(kind, lbl_17_bss_FA__fzgx_offset_6, lbl_17_bss_D8__fzgx_offset_20,
                              lbl_17_bss_FA__fzgx_offset_E);
         fzgx_obj_lbl_17_bss_60.unk_C = n - 1;
@@ -2015,7 +2021,7 @@ void fn_17_2414(void) {
         }
         fn_1_4AEC0(0);
     }
-    packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
+    packet = lbl_1_rodata_26F8;
     packet.x = 320.0f;
     packet.y = 180.0f;
     packet.z = 10.0f;
@@ -2193,6 +2199,7 @@ static inline s16 fn_17_2938_entry(s32 kind, s16 row, s16 col, s16 i) {
 
 void fn_17_2938(void) {
     fn_17_2938_Mode *mode;
+    /* WARNING: compiler-diff device, not original code: one-field counter carrier; retail copies i from the stored zero (mr r6,r4); plain s16 62 lines, s32/int 268, chained zero 66 */
     struct { s16 value; } i;  /* a one-member struct keeps the counter in retail's registers; a plain s16 does not */
     s32 kind;
     void *p;
@@ -2307,7 +2314,7 @@ void fn_17_2B9C(void) {
 extern void fn_17_3270(u32, u32);
 
 void fn_17_2D24(void) {
-    fn_17_3270(lbl_17_bss_14, (*(u32 (*)[2])&lbl_17_bss_18)[0]);
+    fn_17_3270(lbl_17_bss_14, lbl_17_bss_18);
 }
 /* fzgx:end fn_17_2D24 */
 
@@ -2482,6 +2489,7 @@ extern u32 fn_17_72C0(u32);
 
 void fn_17_2D5C(u32 arg0, u32 arg1) {
     u8 *owner;
+    /* WARNING: compiler-diff device, not original code: strings addressed off the .data base (lbl_17_data_0 is the first object); needs the TU string objects */
     u8 *data = (*(u8 (*)[])&lbl_17_data_0) + 0x60000;
 
     lbl_17_bss_FA__fzgx_offset_32 = 0;
@@ -2499,7 +2507,7 @@ void fn_17_2D5C(u32 arg0, u32 arg1) {
     fzgx_obj_lbl_17_bss_150 = arg1;
     fn_17_3C5C();
     fn_17_424C();
-    fzgx_obj_lbl_17_bss_C = fn_1_45D0(*(*(u32 (*)[1])&lbl_801A6410), (void *)fn_1_7BA08(0x20, 0x20, 0x40), data + 0x3E50, 0x758);
+    fzgx_obj_lbl_17_bss_C = fn_1_45D0(lbl_801A6410, (void *)fn_1_7BA08(0x20, 0x20, 0x40), data + 0x3E50, 0x758);
     fn_1_435C(arg0);
     fn_1_3F8C(data + 0x4004, fn_17_3090, 0, 5);
     fn_1_435C(arg1);
@@ -2524,17 +2532,17 @@ void fn_17_2D5C(u32 arg0, u32 arg1) {
     fn_17_7F94();
     lbl_17_bss_60__fzgx_offset_74 = -0x4B;
     fzgx_obj_lbl_17_bss_D6 = -0x14;
-    if (*(u32 *)*(*(u8 * (*)[1])&lbl_1_bss_6EAD0) == 0) {
-        *(u32 *)*(*(u8 * (*)[1])&lbl_1_bss_6EAD0) = fn_8004CD70(2, *(*(u8 * (*)[1])&lbl_1_bss_6EAD0) + 0x10, 0x4A248);
+    if (*(u32 *)(u8 *)lbl_1_bss_6EAD0 == 0) {
+        *(u32 *)(u8 *)lbl_1_bss_6EAD0 = fn_8004CD70(2, (u8 *)lbl_1_bss_6EAD0 + 0x10, 0x4A248);
     }
-    if (*(u32 *)(*(*(u8 * (*)[1])&lbl_1_bss_6EAD0) + 4) == 0) {
-        *(u32 *)(*(*(u8 * (*)[1])&lbl_1_bss_6EAD0) + 4) = fn_8004CD70(2, *(*(u8 * (*)[1])&lbl_1_bss_6EAD0) + 0x4A258, 0x4A248);
+    if (*(u32 *)((u8 *)lbl_1_bss_6EAD0 + 4) == 0) {
+        *(u32 *)((u8 *)lbl_1_bss_6EAD0 + 4) = fn_8004CD70(2, (u8 *)lbl_1_bss_6EAD0 + 0x4A258, 0x4A248);
     }
-    fn_80051E64(*(u32 *)(*(*(u8 * (*)[1])&lbl_1_bss_6EAD0) + 4), *(*(u8 * (*)[1])&lbl_1_bss_6EAD0) + 0x944A0, 0x3000);
+    fn_80051E64(*(u32 *)((u8 *)lbl_1_bss_6EAD0 + 4), (u8 *)lbl_1_bss_6EAD0 + 0x944A0, 0x3000);
     lbl_1_bss_6EAB4 &= 0xFFFFFFD3;
-    fn_1_A1588(*(u32 *)*(*(u8 * (*)[1])&lbl_1_bss_6EAD0), 0x12);
-    fn_8004BF0C(*(u32 *)*(*(u8 * (*)[1])&lbl_1_bss_6EAD0), lbl_17_bss_60__fzgx_offset_74);
-    fn_8004BF0C(*(u32 *)(*(*(u8 * (*)[1])&lbl_1_bss_6EAD0) + 4), fzgx_obj_lbl_17_bss_D6);
+    fn_1_A1588(*(u32 *)(u8 *)lbl_1_bss_6EAD0, 0x12);
+    fn_8004BF0C(*(u32 *)(u8 *)lbl_1_bss_6EAD0, lbl_17_bss_60__fzgx_offset_74);
+    fn_8004BF0C(*(u32 *)((u8 *)lbl_1_bss_6EAD0 + 4), fzgx_obj_lbl_17_bss_D6);
     memset(&fzgx_obj_lbl_17_bss_60, 0, 0x74);
     fn_17_71C0(&fzgx_obj_lbl_17_bss_60);
     fzgx_obj_lbl_17_bss_60.unk_8 = owner[5];
@@ -2784,10 +2792,6 @@ __declspec(section ".fzgxpool") static void fzgx_rodata_prime(void) {
 }
 #pragma section code_type ".text"
 
-typedef struct {
-    u16 unk_0;
-    u16 unk_2;
-} fn_17_3160_Pad;
 
 extern void *camera_get_state_object(void);
 extern void fn_17_58E0(void);
@@ -2798,7 +2802,7 @@ extern void fn_17_802C(void);
 void fn_17_3160(void) {
     fn_17_3160_Rig *sub;
     camera_get_state_object();
-    if (!((((fn_17_3160_Pad *)&lbl_1_bss_D58)->unk_2 >> 9) & 1) && (fzgx_obj_lbl_17_bss_58 & 2147483648U) != 0) {
+    if (!((lbl_1_bss_D58.unk_2 >> 9) & 1) && (fzgx_obj_lbl_17_bss_58 & 2147483648U) != 0) {
         fn_17_58E0();
     }
     switch (lbl_17_bss_FA__fzgx_offset_3E) {
@@ -2870,9 +2874,9 @@ extern void fn_1_410A0(void);
 extern void fn_17_602C(void);
 
 void fn_17_3270(void *arg0, void *arg1) {
-    ADXT_Stop((*(fn_17_3270_InterviewState * *)&lbl_1_bss_6EAD0)->first);
-    ADXT_Stop((*(fn_17_3270_InterviewState * *)&lbl_1_bss_6EAD0)->second);
-    fn_80051E30((*(fn_17_3270_InterviewState * *)&lbl_1_bss_6EAD0)->second);
+    ADXT_Stop(((fn_17_3270_InterviewState *)lbl_1_bss_6EAD0)->first);
+    ADXT_Stop(((fn_17_3270_InterviewState *)lbl_1_bss_6EAD0)->second);
+    fn_80051E30(((fn_17_3270_InterviewState *)lbl_1_bss_6EAD0)->second);
     fn_1_A0AA4();
     fn_17_416C();
     fn_17_4858();
@@ -2880,7 +2884,7 @@ void fn_17_3270(void *arg0, void *arg1) {
     fn_17_4FE0();
 
     if (lbl_17_bss_C != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_17_bss_C, (*(u8 (*)[592])&lbl_17_data_63E50), 0x81d);
+        fn_1_46B4(lbl_801A6410, lbl_17_bss_C, lbl_17_data_63E50, 0x81d);
         lbl_17_bss_C = 0;
     }
 
@@ -3157,31 +3161,18 @@ void fn_17_3410(void) {
 /* fzgx:end fn_17_3410 */
 
 /* fzgx:begin fn_17_38C4 */
-typedef struct {
-    u8 initialized;
-    u8 pad_01[0x13];
-    f32 value_14;
-    f32 value_18;
-    s16 angle_1c;
-    s16 angle_1e;
-    s16 angle_20;
-    s16 angle_22;
-    s16 angle_24;
-    s16 angle_26;
-} fn_17_38C4_InterviewState;
-
 extern void lbl_8006D758(void);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void fn_80072558(void);
 extern void fn_1_556B8(void *);
 
 void fn_17_38C4(void) {
-    f32 *rodata = (*(f32 (*)[])&lbl_17_rodata_0);
+    f32 *rodata = lbl_17_rodata_0;
     void *object;
     s16 i;
     u8 *base;
 
-    if (!((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->initialized)
+    if (!lbl_17_bss_170.unk_0)
         return;
 
     base = *(u8 **)(lbl_1_data_2A7E0 + 0x3c);
@@ -3195,30 +3186,30 @@ void fn_17_38C4(void) {
         object = *(void **)(base + 0x114 + i * 4);
         if (object != 0) {
             lbl_8006D758();
-            lbl_8006E0A4((u8 *)&(*(fn_17_38C4_InterviewState *)&lbl_17_bss_170) + 8);
-            lbl_8006E14C(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->value_14);
-            fn_1_55FC4(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->value_14);
+            lbl_8006E0A4(&lbl_17_bss_170.unk_8);
+            lbl_8006E14C(lbl_17_bss_170.unk_14);
+            fn_1_55FC4(lbl_17_bss_170.unk_14);
 
             switch (i) {
             case 2:
-                mathutil_mtxA_rotate_y(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->angle_1e);
+                mathutil_mtxA_rotate_y(lbl_17_bss_170.unk_1E);
                 break;
             case 3:
-                mathutil_mtxA_rotate_y(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->angle_20);
-                mathutil_mtxA_rotate_z(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->angle_22);
+                mathutil_mtxA_rotate_y(lbl_17_bss_170.unk_20);
+                mathutil_mtxA_rotate_z(lbl_17_bss_170.unk_22);
                 break;
             case 4:
-                mathutil_mtxA_rotate_y(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->angle_24);
-                mathutil_mtxA_rotate_z(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->angle_26);
+                mathutil_mtxA_rotate_y(lbl_17_bss_170.unk_24);
+                mathutil_mtxA_rotate_z(lbl_17_bss_170.unk_26);
                 break;
             case 0:
             case 1:
-                mathutil_mtxA_rotate_y(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->angle_1c);
+                mathutil_mtxA_rotate_y(lbl_17_bss_170.unk_1C);
                 break;
             }
 
             fn_80072558();
-            fn_1_55FF0(((fn_17_38C4_InterviewState *)&lbl_17_bss_170)->value_18);
+            fn_1_55FF0(lbl_17_bss_170.unk_18);
             fn_1_556B8(object);
         }
         i++;
@@ -16932,9 +16923,9 @@ void fn_17_3A28(s32 a, s16 b, s16 c) {
     fn_1_8F198(obj, a, 0x80000000, mask);
 
     if (c == 0) {
-        struct { void **value; } table;
-        table.value = (void **)(((u8 *)fzgx_pool_data_lbl_17_data_0_630C0));
-        fn_1_934CC(obj, obj + 0x148, table.value[c]);
+        void **table;
+        table = (void **)(((u8 *)fzgx_pool_data_lbl_17_data_0_630C0));
+        fn_1_934CC(obj, obj + 0x148, table[c]);
     } else {
         s16 * table;
         table = (s16 *)(((u8 *)fn_17_3A28_fzgx_pool_data_lbl_17_data_0_62C34));
@@ -17114,10 +17105,10 @@ typedef struct {
 extern s16 fn_1_12C710(int);
 extern s32 fn_1_12CB04(s16 arg0);
 
-#define SLOTS ((Obj_17_bss_D8_At0 **)&lbl_17_bss_D8)
 
 /* fzgx: the address is an argument of an inlined function, so MWCC re-materialises
    it per call instead of CSE-ing it off the TU base (retail 0x3F58 lis/addi r3). */
+/* WARNING: compiler-diff device, not original code: helper with parameter self-assignments forces the per-site lis/addi of lbl_17_bss_D8; removing the self-assignments or the helper: 326 lines */
 static inline Obj_17_bss_D8_AtC *slot_ptr(void *db, u32 offset) {
     db = db;
     offset = offset;
@@ -17132,8 +17123,8 @@ static inline Obj_17_bss_D8_AtC *slot_ptr(void *db, u32 offset) {
         f32 flat; \
         fn_1_8F62C(node); \
         flag = i; \
-        row_x = ROWS[lbl_17_bss_D8.unk_0->unk_88].x; \
-        row_z = ROWS[lbl_17_bss_D8.unk_0->unk_88].z; \
+        row_x = ROWS[lbl_17_bss_D8.unk_0[0]->unk_88].x; \
+        row_z = ROWS[lbl_17_bss_D8.unk_0[0]->unk_88].z; \
         switch (flag) { \
         case 0: \
             flat = rod[8]; \
@@ -17155,19 +17146,19 @@ static inline Obj_17_bss_D8_AtC *slot_ptr(void *db, u32 offset) {
 void fn_17_3E08(void) {
     Obj_17_bss_D8_At0 *o;
     s16 i;
-    f32 *rod = (*(f32 (*)[])&lbl_17_rodata_0);
+    f32 *rod = lbl_17_rodata_0;
     s32 flag;
     for (i = 0; i < 2; i++) {
-        o = SLOTS[i];
+        o = lbl_17_bss_D8.unk_0[i];
         switch ((s16)fn_1_12CB04(fn_1_12C710(o->unk_88))) {
         case 2:
             SEAT_NODE(o, Obj_17_bss_D8_At0);
-            SEAT_NODE((Obj_17_bss_D8_At8 *)SLOTS[2], Obj_17_bss_D8_At8);
+            SEAT_NODE(lbl_17_bss_D8.unk_0[2], Obj_17_bss_D8_At0);
             SEAT_NODE(slot_ptr(&lbl_17_bss_D8, 0xC), Obj_17_bss_D8_AtC);
             break;
         case 1:
             SEAT_NODE(o, Obj_17_bss_D8_At0);
-            SEAT_NODE(lbl_17_bss_D8.unk_8, Obj_17_bss_D8_At8);
+            SEAT_NODE(lbl_17_bss_D8.unk_0[2], Obj_17_bss_D8_At0);
             break;
         case 0:
             SEAT_NODE(o, Obj_17_bss_D8_At0);
@@ -17180,7 +17171,7 @@ void fn_17_3E08(void) {
 /* fzgx:begin fn_17_416C */
 extern u32 lbl_17_bss_34[8];
 
-extern void fn_1_46B4(u32 arg0, u32 arg1, u8 *arg2, s32 arg3);
+extern void fn_1_46B4(u32 arg0, void *arg1, u8 *arg2, s32 arg3);
 
 void fn_17_416C(void) {
     s32 i;
@@ -17188,27 +17179,30 @@ void fn_17_416C(void) {
     for (i = 0; i < 8; i++) {
         fn_1_9818C(lbl_17_bss_34[i]);
         lbl_17_bss_34[i] = (u32)-1;
-        if ((*(u32 (*)[8])&lbl_17_bss_D8)[i] != 0) {
-            fn_1_8F494((void *)(*(u32 (*)[8])&lbl_17_bss_D8)[i]);
-            fn_1_46B4(lbl_801A6410, (*(u32 (*)[8])&lbl_17_bss_D8)[i], (*(u8 (*)[592])&lbl_17_data_63E50), 0x9e8);
-            (*(u32 (*)[8])&lbl_17_bss_D8)[i] = 0;
+        if (lbl_17_bss_D8.unk_0[i] != 0) {
+            fn_1_8F494(lbl_17_bss_D8.unk_0[i]);
+            fn_1_46B4(lbl_801A6410, lbl_17_bss_D8.unk_0[i], lbl_17_data_63E50, 0x9e8);
+            lbl_17_bss_D8.unk_0[i] = 0;
         }
     }
 }
 /* fzgx:end fn_17_416C */
 
 /* fzgx:begin fn_17_4214 */
+struct fn_17_4214_Copy12 { u32 a[3]; };
 struct fn_17_4214_Arg0 {
     u8 pad_0[0x88];
     u32 unk_88;
     u8 pad_8C[0x14];
     u16 unk_A0;
+    u8 pad_A2[0x6];
+    struct fn_17_4214_Copy12 unk_A8;
 };
-struct fn_17_4214_Copy12 { u32 a[3]; };
+extern struct fn_17_4214_Copy12 lbl_17_rodata_1B8;
 
 void fn_17_4214(struct fn_17_4214_Arg0 *arg0) {
     if ((s32)arg0->unk_88 != 4) { return; }
-    *(struct fn_17_4214_Copy12 *)((u8 *)(u32)arg0 + 168) = *(struct fn_17_4214_Copy12 *)&lbl_17_rodata_1B8;
+    arg0->unk_A8 = lbl_17_rodata_1B8;
     arg0->unk_A0 = 12288;
 }
 /* fzgx:end fn_17_4214 */
@@ -17415,29 +17409,17 @@ void fn_17_424C(void) {
 /* fzgx:end fn_17_424C */
 
 /* fzgx:begin fn_17_4540 */
-typedef struct {
-    u8 pad[0x88];
-    // Hardware-style shared state must be read exactly as published.
-    int value;
-} fn_17_4540_InterviewState;
-
-typedef struct {
-    u8 pad[0xc];
-    // Hardware-style shared state must be read exactly as published.
-    s16 value;
-} fn_17_4540_InterviewData;
-
 
 
 
 
 void fn_17_4540(void) {
-    fn_17_4540_InterviewState *state = (*(fn_17_4540_InterviewState * *)&lbl_17_bss_D8);
-    fn_17_4540_InterviewData *data = &(*(fn_17_4540_InterviewData *)&lbl_17_bss_60);
+    Obj_17_bss_D8_At0 *state = lbl_17_bss_D8.unk_0[0];
+    Obj_17_bss_60 *data = &lbl_17_bss_60;
 
-    if (state->value != 7)
+    if ((s32)state->unk_88 != 7)
         return;
-    if (data->value == 8)
+    if (data->unk_C == 8)
         return;
 }
 /* fzgx:end fn_17_4540 */
@@ -17652,10 +17634,10 @@ extern u32 lbl_17_bss_198[95];
 extern void fn_1_46B4(u32 arg0, u32 arg1, void *arg2, s32 arg3);
 
 void fn_17_4858(void) {
-    if (((*(u32 (*)[2])&lbl_17_bss_58)[0] & 0x00400000) != 0 &&
+    if ((lbl_17_bss_58 & 0x00400000) != 0 &&
         lbl_17_bss_198[0] != 0) {
         fn_1_8F494((void *)lbl_17_bss_198[0]);
-        fn_1_46B4(lbl_801A6410, lbl_17_bss_198[0], (*(u8 (*)[592])&lbl_17_data_63E50), 0xae9);
+        fn_1_46B4(lbl_801A6410, lbl_17_bss_198[0], lbl_17_data_63E50, 0xae9);
         lbl_17_bss_198[0] = 0;
     }
 }
@@ -17670,6 +17652,7 @@ extern void fn_1_435C(u32);
 extern void fn_1_3F8C(void *, void (*)(void), int, int);
 
 void fn_17_48D0(void) {
+    /* WARNING: compiler-diff device, not original code: strings addressed off the .data base (lbl_17_data_0 is the first object); needs the TU string objects */
     u8 *base = (*(u8 (*)[420])&lbl_17_data_0) + 0x60000;
 
     fn_1_435C(lbl_17_bss_14C);
@@ -17893,17 +17876,17 @@ void fn_17_49DC(void) {
     fn_80008BEC(&lbl_17_bss_198__fzgx_offset_170, 0, 4);
     fn_80008BEC(&lbl_17_bss_198__fzgx_offset_174, 0, 4);
     if (entry.unk_C & 0x04000000) {
-        lbl_17_bss_198__fzgx_offset_174 = fn_1_4630((*(u32 (*)[1])&lbl_801A6410)[0], 0xA20, "interview.c", 2936);
+        lbl_17_bss_198__fzgx_offset_174 = fn_1_4630(lbl_801A6410, 0xA20, "interview.c", 2936);
         fn_80006E10("vehicle_parts/");
         fn_1_14D728(&entry.unk_10, lbl_17_bss_198__fzgx_offset_174);
         fn_80006E10("..");
-        lbl_17_bss_198__fzgx_offset_170 = fn_1_4630((*(u32 (*)[1])&lbl_801A6410)[0], 0x440, "interview.c", 2942);
+        lbl_17_bss_198__fzgx_offset_170 = fn_1_4630(lbl_801A6410, 0x440, "interview.c", 2942);
         lbl_17_bss_198__fzgx_offset_170->unk_3BA = 0;
         lbl_17_bss_198__fzgx_offset_170->unk_3A0 = lbl_17_bss_198__fzgx_offset_174;
         lbl_17_bss_198__fzgx_offset_170->unk_390 = 0x04000000;
         lbl_17_bss_198__fzgx_offset_170->unk_324 = -1;
     } else {
-        lbl_17_bss_198__fzgx_offset_170 = fn_1_4630((*(u32 (*)[1])&lbl_801A6410)[0], 0x440, "interview.c", 2951);
+        lbl_17_bss_198__fzgx_offset_170 = fn_1_4630(lbl_801A6410, 0x440, "interview.c", 2951);
         lbl_17_bss_198__fzgx_offset_170->unk_3BA = 0;
         DCFlushRange(lbl_17_bss_198__fzgx_offset_170, 0x460);
         fn_1_7F518(entry.unk_2, name, 0);
@@ -17946,7 +17929,7 @@ void fn_17_49DC(void) {
         return;
     }
     /* retail stores a word at 0x8 (stw), though symbols.txt types lbl_17_bss_3 as byte data */
-    lbl_17_bss_3__fzgx_offset_5 = fn_1_45D0((*(u32 (*)[1])&lbl_801A6410)[0], 0x10440, "interview.c", 3043);
+    lbl_17_bss_3__fzgx_offset_5 = fn_1_45D0(lbl_801A6410, 0x10440, "interview.c", 3043);
     machine->unk_5 = machine->unk_81A0;
     lbl_17_bss_3__fzgx_offset_5->unk_10424 = 0;
     lbl_17_bss_3__fzgx_offset_5->unk_10428 = fn_1_FDC00;
@@ -17984,6 +17967,7 @@ extern void mathutil_mtxA_rotate_y(s32);
 extern void fn_80072558(void);
 extern void fn_1_556B8(void *);
 
+/* WARNING: compiler-diff device, not original code: without it 289 diff lines */
 #pragma opt_propagation off
 void fn_17_4E54(void) {
     f32 *constants = lbl_17_rodata_0;
@@ -18012,7 +17996,7 @@ void fn_17_4E54(void) {
             fn_1_14E5E4(object->field_3a0, constants[6], index);
         } else {
             if (object->kind_328 >= 0x29)
-                OSPanic((*(u8 (*)[592])&lbl_17_data_63E50), 0xc20, (*(u8 (*)[76])&lbl_17_data_64150));
+                OSPanic(lbl_17_data_63E50, 0xc20, lbl_17_data_64150);
             entry = (fn_17_4E54_InterviewEntry *)((u8 *)state->object_308 + index * 0xc);
             fn_1_556B8(entry->value_334->value_0);
             lbl_8006DAEC();
@@ -18038,12 +18022,7 @@ struct fn_17_4FE0_lbl_17_bss_0 {
     u32 unk_308;
     u32 unk_30C;
 };
-struct fn_17_4FE0_lbl_1_bss_6D82C {
-    u32 unk_0;
-};
-struct fn_17_4FE0_lbl_801A6410 {
-    u32 unk_0;
-};
+
 
 extern u32 fn_1_46B4(u32, u32, const void *, u32);
 
@@ -18063,7 +18042,7 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     u32 v11;
     u32 v12;
     u32 t0, t2, t4, t7;
-    p_lbl_17_bss_0 = (struct fn_17_4FE0_lbl_17_bss_0 *)&(*(struct fn_17_4FE0_lbl_17_bss_0 *)&lbl_17_bss_0);
+    p_lbl_17_bss_0 = (struct fn_17_4FE0_lbl_17_bss_0 *)&lbl_17_bss_0;
     v0 = p_lbl_17_bss_0->unk_308;
     v1 = v0;
     v2 = arg1;
@@ -18080,7 +18059,7 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     v1 = p_lbl_17_bss_0->unk_308;
     fn_1_7F934((void *)v1);
     v2 = p_lbl_17_bss_0->unk_308;
-    v1 = *(u32 *)&lbl_801A6410;
+    v1 = lbl_801A6410;
     v3 = 3134;
     t2 = fn_1_46B4(v1, v2, &lbl_17_data_63E50, v3);
     v1 = t2;
@@ -18094,22 +18073,22 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     if (v5 != 0) {
     fn_1_14DBCC((void *)v7);
     v6 = p_lbl_17_bss_0->unk_30C;
-    v7 = *(u32 *)&lbl_801A6410;
+    v7 = lbl_801A6410;
     v8 = 3139;
     t4 = fn_1_46B4(v7, v6, &lbl_17_data_63E50, v8);
     v7 = t4;
     p_lbl_17_bss_0->unk_30C = 0;
     }
-    v10 = (*(struct fn_17_4FE0_lbl_1_bss_6D82C *)&lbl_1_bss_6D82C).unk_0;
+    v10 = lbl_1_bss_6D82C;
     v11 = v10;
     if (v10 != 0) {
     fn_80071718((void *)v11);
-    (*(struct fn_17_4FE0_lbl_1_bss_6D82C *)&lbl_1_bss_6D82C).unk_0 = 0;
+    lbl_1_bss_6D82C = 0;
     }
     v12 = v11;
     if (p_lbl_17_bss_0->unk_8 != 0) {
     fn_1_FDFF4();
-    v12 = (*(struct fn_17_4FE0_lbl_801A6410 *)&lbl_801A6410).unk_0;
+    v12 = lbl_801A6410;
     t7 = fn_1_46B4(v12, p_lbl_17_bss_0->unk_8, &lbl_17_data_63E50, 3152);
     v12 = t7;
     }
@@ -128897,9 +128876,9 @@ extern void fn_1_46B4(u32, u32, void *, u32);
 void fn_17_602C(void) {
     u32 value;
 
-    value = *(u32 *)((*(u8 (*)[118])&lbl_17_bss_60) + 0x10);
+    value = lbl_17_bss_60.unk_10;
     if (value != 0) {
-        fn_1_46B4(lbl_801A6410, value, (*(u8 (*)[592])&lbl_17_data_63E50), 0xed7);
+        fn_1_46B4(lbl_801A6410, value, lbl_17_data_63E50, 0xed7);
     }
 }
 /* fzgx:end fn_17_602C */
@@ -128911,7 +128890,7 @@ typedef struct {
 } fn_17_6078_InterviewState;
 
 void fn_17_6078(void) {
-    fn_17_6078_InterviewState *state = *(fn_17_6078_InterviewState **)(*(u8 (*)[34])&lbl_17_bss_D8);
+    fn_17_6078_InterviewState *state = (fn_17_6078_InterviewState *)lbl_17_bss_D8.unk_0[0];
 
     switch (state->state) {
     case 0x1c:
@@ -128924,37 +128903,22 @@ void fn_17_6078(void) {
 /* fzgx:end fn_17_6078 */
 
 /* fzgx:begin fn_17_60B4 */
-typedef struct fn_17_60B4_InterviewState {
-    s32 value;
-    u8 unk04[8];
-    s16 status;
-    u8 unk0E[6];
-    void *data;
-} fn_17_60B4_InterviewState;
-
-typedef struct fn_17_60B4_InterviewData {
-    u8 unk00[0x84];
-    s16 lower_bound;
-    u8 unk86[0x12];
-    s16 upper_bound;
-} fn_17_60B4_InterviewData;
-
 typedef struct InterviewManager {
     u8 unk00[0x18];
     u32 flags;
 } InterviewManager;
 
 void fn_17_60B4(void) {
-    fn_17_60B4_InterviewState *state = &(*(fn_17_60B4_InterviewState *)&lbl_17_bss_60);
-    fn_17_60B4_InterviewData *data = state->data;
+    Obj_17_bss_60 *state = &lbl_17_bss_60;
+    Obj_17_bss_60_At14 *data = state->unk_14;
 
-    if (state->status == 9 &&
-        state->value >= data->lower_bound &&
-        state->value < data->upper_bound) {
-        (*(InterviewManager * *)&lbl_17_bss_D8)->flags |= 0x08000000;
+    if (state->unk_C == 9 &&
+        state->unk_0 >= data->unk_84 &&
+        state->unk_0 < data->unk_98) {
+        ((InterviewManager *)lbl_17_bss_D8.unk_0[0])->flags |= 0x08000000;
         fn_17_613C();
     } else {
-        (*(InterviewManager * *)&lbl_17_bss_D8)->flags &= ~0x08000000;
+        ((InterviewManager *)lbl_17_bss_D8.unk_0[0])->flags &= ~0x08000000;
     }
 }
 /* fzgx:end fn_17_60B4 */
@@ -129183,7 +129147,7 @@ void fn_17_613C(void) {
     u32 j;
     u32 k;
 
-    switch ((*(InterviewWork * *)&lbl_17_bss_D8)->state) {
+    switch (((InterviewWork *)lbl_17_bss_D8.unk_0[0])->state) {
     case 30:
     case 31:
         return;
@@ -129193,6 +129157,7 @@ void fn_17_613C(void) {
     fn_17_613C_InterviewTextParams params;
     static const fn_17_613C_InterviewColor fzgx_pool_color = {0, 0, 0, 0xFF};
 
+    /* WARNING: compiler-diff device, not original code: font.h FontDrawPacket.color is u8[4]; retail copies the color as one 4-byte struct word, so this block keeps a lookalike packet type */
     params = (*(fn_17_613C_InterviewTextParams *)&lbl_1_rodata_26F8);
     params.font = 18;
     if (fn_1_A5DC4()) {
@@ -129216,12 +129181,12 @@ void fn_17_613C(void) {
     fn_1_4E724(&params);
     }
 
-    work = (*(InterviewWork * *)&lbl_17_bss_D8);
+    work = (InterviewWork *)lbl_17_bss_D8.unk_0[0];
     base = work->models[work->index];
     for (i = 0; i < work->entry_counts[work->index]; i++) {
         entry = &work->entries[work->index][i];
         model = fn_80071268(base, entry->name);
-        if (strcmp(entry->name, (*(char (*)[])&lbl_17_data_6437C)) == 0) {
+        if (strcmp(entry->name, (char *)lbl_17_data_6437C) == 0) {
         f32 rate = lbl_8006D21C(0x71C);
         fn_17_613C_InterviewVec pos;
         fn_17_613C_InterviewVec ofs = {0.0f, 0.0f, -0.01f};
@@ -129371,15 +129336,6 @@ void fn_17_65F4(void) {
 /* fzgx:end fn_17_65F4 */
 
 /* fzgx:begin fn_17_66C0 */
-typedef struct fn_17_66C0_InterviewState {
-    u8 pad[0x88];
-    s32 mode;
-} fn_17_66C0_InterviewState;
-
-typedef struct fn_17_66C0_InterviewGlobals {
-    fn_17_66C0_InterviewState *state;
-    u8 *object;
-} fn_17_66C0_InterviewGlobals;
 
 
 
@@ -129389,12 +129345,13 @@ typedef struct fn_17_66C0_InterviewGlobals {
 extern u8 lbl_17_bss_2;
 extern void fn_1_935E4(u8 *object, u8 *message, const char *text, f32 value);
 
+/* WARNING: compiler-diff device, not original code: retail keeps table+0x2c34 in a register for lhax; without it the offset folds into lha (8 lines) */
 #pragma opt_propagation off
 void fn_17_66C0(void) {
+    /* WARNING: compiler-diff device, not original code: strings addressed off the .data base (lbl_17_data_0 is the first object); needs the TU string objects */
     u8 *table = (*(u8 (*)[420])&lbl_17_data_0) + 0x60000;
-    fn_17_66C0_InterviewGlobals *globals = (fn_17_66C0_InterviewGlobals *)(*(u8 (*)[34])&lbl_17_bss_D8);
-    s32 mode = ((fn_17_66C0_InterviewState *)globals->state)->mode;
-    u8 *object = globals->object;
+    s32 mode = lbl_17_bss_D8.unk_0[0]->unk_88;
+    u8 *object = (u8 *)lbl_17_bss_D8.unk_0[1];
     s16 *modes = (s16 *)(table + 0x2c34);
 
     switch (modes[mode]) {
@@ -129453,6 +129410,7 @@ typedef struct fn_17_67C4_InterviewData {
 
 extern void fn_1_935E4(void *, void *, void *, f32);
 
+/* WARNING: compiler-diff device, not original code: without it 51 diff lines (58 with the slot read from the header field) */
 #pragma opt_propagation off
 void fn_17_67C4(void *arg) {
     fn_17_67C4_InterviewState *state = (fn_17_67C4_InterviewState *)&lbl_17_bss_0;
@@ -129632,12 +129590,13 @@ void fn_17_69EC(void *arg0, f32 farg0) {
 extern u8 lbl_17_bss_3[9];
 extern void fn_1_935E4(u8 *object, u8 *message, const char *text, f32 value);
 
+/* WARNING: compiler-diff device, not original code: retail keeps table+0x2c34 in a register for lhax; without it the offset folds into lha (8 lines) */
 #pragma opt_propagation off
 void fn_17_6B2C(void) {
     u8 *table = (u8 *)&lbl_17_data_0 + 0x60000;
     Obj_17_bss_D8 *globals = &lbl_17_bss_D8;
-    u32 mode = globals->unk_0->unk_88;
-    u8 *object = (u8 *)globals->unk_4;
+    u32 mode = globals->unk_0[0]->unk_88;
+    u8 *object = (u8 *)globals->unk_0[1];
     s16 *modes = (s16 *)(table + 0x2c34);
     switch (modes[mode]) {
     case 2:
@@ -143508,7 +143467,7 @@ static u32 fzgx_pool_data_lbl_17_data_0_6444C[3] = {  /* fzgx-allow: A1 retail d
 void fn_17_6C30(fn_17_6C30_InterviewEntry *entry) {
     char buf[128];
     
-    const char *name = (*(const char * (*)[])&lbl_1_data_20D1C)[(s16)fn_1_12C930((s16)fzgx_obj_lbl_17_bss_D8.state->mode)];
+    const char *name = lbl_1_data_20D1C[(s16)fn_1_12C930((s16)fzgx_obj_lbl_17_bss_D8.state->mode)];
     s16 index = entry->index;
 
     if (index < 10) {
@@ -143523,9 +143482,9 @@ void fn_17_6C30(fn_17_6C30_InterviewEntry *entry) {
         sprintf(buf, (const char *)(((u8 *)fzgx_pool_data_lbl_17_data_0_64170)), name, index + 1);
     }
     fn_1_97204(fzgx_obj_lbl_17_bss_D8.message, buf);
-    (*(s16 *)&lbl_17_bss_D6) = -0x14;
+    lbl_17_bss_D6 = -0x14;
     lbl_1_bss_6EAB4 &= ~0x2c;
-    fn_8004BF0C((*(AdxPlayer * *)&lbl_1_bss_6EAD0)->handle, -0x14);
+    fn_8004BF0C(((AdxPlayer *)lbl_1_bss_6EAD0)->handle, -0x14);
 }
 /* fzgx:end fn_17_6C30 */
 
@@ -143551,25 +143510,27 @@ extern s16 fn_1_12C930(s16),fn_1_12C710(s32),fn_1_12CB04(s16);
 extern s32 sprintf(char*,const char*,...);
 extern void fn_1_97204(Model*,const char*),fn_8004BF0C(s32,s16);
 #pragma push
+/* WARNING: compiler-diff device, not original code: without it (and the push/pop) 47 diff lines */
 #pragma opt_propagation off
 void fn_17_6D60(Event *event) {
+ /* WARNING: compiler-diff device, not original code: strings addressed off the .data base (lbl_17_data_0 is the first object); needs the TU string objects */
  const char *data=(*(const char (*)[])&lbl_17_data_0)+0x60000;
  char name[0x80];
- Model *first=(*(Model * (*)[])&lbl_17_bss_D8)[0];
+ Model *first=(Model *)lbl_17_bss_D8.unk_0[0];
  s16 type=fn_1_12C710(first->index);
- const char *prefix=(*(const char * (*)[])&lbl_1_data_20D1C)[fn_1_12C930(first->index)];
- Model *model=(*(Model * (*)[])&lbl_17_bss_D8)[0];
+ const char *prefix=lbl_1_data_20D1C[fn_1_12C930(first->index)];
+ Model *model=(Model *)lbl_17_bss_D8.unk_0[0];
  sprintf(name,data+0x417c,prefix,event->index+1);
  switch(fn_1_12CB04(type)) {
  case 2:{Model *p,*q;fn_1_97204(model,name);
- p=(*(Model * (*)[])&lbl_17_bss_D8)[2];sprintf(name,data+0x4184,event->index+1);fn_1_97204(p,name);
- {s16 index=event->index;event=(Event*)(*(Model * (*)[])&lbl_17_bss_D8)[3];sprintf(name,data+0x418c,index+1);fn_1_97204((Model*)event,name);}break;}
- case 1:{Model *p;fn_1_97204(model,name);{s16 index=event->index;event=(Event*)(*(Model * (*)[])&lbl_17_bss_D8)[2];sprintf(name,data+0x4194,index+1);fn_1_97204((Model*)event,name);}break;}
+ p=(Model *)lbl_17_bss_D8.unk_0[2];sprintf(name,data+0x4184,event->index+1);fn_1_97204(p,name);
+ {s16 index=event->index;event=(Event*)lbl_17_bss_D8.unk_0[3];sprintf(name,data+0x418c,index+1);fn_1_97204((Model*)event,name);}break;}
+ case 1:{Model *p;fn_1_97204(model,name);{s16 index=event->index;event=(Event*)lbl_17_bss_D8.unk_0[2];sprintf(name,data+0x4194,index+1);fn_1_97204((Model*)event,name);}break;}
  case 0:fn_1_97204(model,name);break;
  }
  {s32 offset=type*2;const char *times=data+0x2c88;s16 delay=*(const s16*)(times+offset);
- (*(s16 (*)[])&lbl_17_bss_D6)[0]=delay;lbl_1_bss_6EAB4&=~0x2c;
- fn_8004BF0C((*(Chain * (*)[])&lbl_1_bss_6EAD0)[0]->handle,delay);}
+ lbl_17_bss_D6=delay;lbl_1_bss_6EAB4&=~0x2c;
+ fn_8004BF0C(((Chain *)lbl_1_bss_6EAD0)->handle,delay);}
 }
 #pragma pop
 /* fzgx:end fn_17_6D60 */
@@ -143650,7 +143611,7 @@ static void fzgx_bss_layout(void) {
 extern u8 lbl_17_data_64458[4];
 extern u8 lbl_17_data_6445C[140];
 extern u32 lbl_1_bss_6EAB4;
-extern u32 lbl_1_bss_6EAD0;
+extern void *lbl_1_bss_6EAD0;
 
 extern void fn_1_97204(void *arg0, void *arg1);
 extern s32 strcmp(void *arg0, void *arg1);
@@ -143689,7 +143650,7 @@ void fn_17_6F30(InterviewObject *object) {
     lbl_17_bss_58[0] = flags;
     lbl_17_bss_D6 = -20;
     lbl_1_bss_6EAB4 &= -0x2d;
-    handle = *(InterviewSubstate **)&lbl_1_bss_6EAD0;
+    handle = lbl_1_bss_6EAD0;
     fn_8004BF0C(handle->field4, -20);
 }
 /* fzgx:end fn_17_6F30 */
@@ -143717,7 +143678,7 @@ void fn_17_7020(fn_17_7020_InterviewObject *object) {
 
     text = object->text;
     if (text->text[0] == 0) {
-        value = (*(u8 (*)[4])&lbl_17_data_64458);
+        value = lbl_17_data_64458;
     } else {
         u8 *cursor;
 
@@ -143728,7 +143689,7 @@ void fn_17_7020(fn_17_7020_InterviewObject *object) {
         *cursor = 0;
         value = text->text;
     }
-    fn_1_97204(*(void **)((*(u8 (*)[34])&lbl_17_bss_D8) + 4), value);
+    fn_1_97204((void *)lbl_17_bss_D8.unk_0[1], value);
 }
 /* fzgx:end fn_17_7020 */
 
@@ -143857,36 +143818,29 @@ u32 fn_17_72C0(u32 arg0) {
     Entry_72C0 *q;
     Entry_72C0 *p;
     File_72C0 file;
-    u32 name;
+    char *name;
     int i;
-    char * lab_t0;
 
     fn_80006E10((char *)(base + 0x4464));
-    name = (*(u32 (*)[])&lbl_1_data_20D1C)[(s16)fn_1_12C930(arg0)];
+    name = lbl_1_data_20D1C[(s16)fn_1_12C930(arg0)];
     switch (lbl_17_bss_54) {
     case 5:
-        lab_t0 = buf;
-        sprintf(lab_t0, (char *)(base + 0x4468), name);
+        sprintf(buf, (char *)(base + 0x4468), name);
         break;
     case 0:
-        lab_t0 = buf;
-        sprintf(lab_t0, (char *)(base + 0x4474), name);
+        sprintf(buf, (char *)(base + 0x4474), name);
         break;
     case 1:
-        lab_t0 = buf;
-        sprintf(lab_t0, (char *)(base + 0x4484), name);
+        sprintf(buf, (char *)(base + 0x4484), name);
         break;
     case 2:
-        lab_t0 = buf;
-        sprintf(lab_t0, (char *)(base + 0x4494), name);
+        sprintf(buf, (char *)(base + 0x4494), name);
         break;
     case 3:
-        lab_t0 = buf;
-        sprintf(lab_t0, (char *)(base + 0x44a4), name);
+        sprintf(buf, (char *)(base + 0x44a4), name);
         break;
     case 4:
-        lab_t0 = buf;
-        sprintf(lab_t0, (char *)(base + 0x44b4), name);
+        sprintf(buf, (char *)(base + 0x44b4), name);
         break;
     }
     if (fn_1_45730(buf, &file) == 0) {
@@ -143929,7 +143883,7 @@ typedef struct Interview {
 } Interview;
 
 void fn_17_74C0(Interview *interview) {
-    fn_17_74C0_InterviewState *state = *(fn_17_74C0_InterviewState **)(*(u8 (*)[34])&lbl_17_bss_D8);
+    fn_17_74C0_InterviewState *state = (fn_17_74C0_InterviewState *)lbl_17_bss_D8.unk_0[0];
     InterviewChild *child = (InterviewChild *)((u8 *)interview + 0x18);
 
     interview->value_58 = 0;
@@ -144646,10 +144600,7 @@ struct dat_s {
     u32 unk_38;
     s32 unk_3C;
 };
-struct bss2_s {
-    u8 pad_0[0xE2];
-    u8 unk_E2;
-};
+
 
 
 
@@ -144664,25 +144615,27 @@ extern void fn_17_86C4(f32, f32, f32, f32);
 extern void fn_17_87C0(f32);
 extern void fn_17_8D28(void);
 
+/* WARNING: compiler-diff device, not original code: without it 362 diff lines */
 #pragma opt_propagation off
-static inline f32 fn_17_802C_read_pointer(void) { return (0.0f); }
-static inline f32 fn_17_802C_read_pointer__(void) { return (1.0f); }
+
 void fn_17_802C(void) {
     struct bss_s *pb;
     struct dat_s *pd;
     s32 v0;
     s32 v1;
     f32 v2;
-    struct { f32 value; } v3;
+    f32 v3;
+    /* WARNING: compiler-diff device, not original code: one-field carrier; plain f32 22 lines, folding it into v6 363 */
     struct { f32 value; } v4;
     s32 v5;
     f32 v6;
-    struct { f32 value; } v9;
+    f32 v9;
     f32 v10;
     s32 v11;
     s32 v12;
-    struct { f32 value; } v13;
-    struct { f32 value; } v14;
+    f32 v13;
+    f32 v14;
+    /* WARNING: compiler-diff device, not original code: one-field carrier; plain f32 14 lines alone, 343 with the other carriers removed */
     struct { f32 value; } v15;
     s32 v16;
     f32 v17;
@@ -144698,8 +144651,8 @@ void fn_17_802C(void) {
     u32 v36;
     f32 v37;
 
-    pb = (struct bss_s *)&(*(struct bss_s *)&lbl_17_bss_0);
-    (void) pb;  /* fzgx: keeps the web at its definition */
+    pb = (struct bss_s *)&lbl_17_bss_0;
+
     if ((pb->unk_58 & 0x08000000) != 0) {
         fn_17_86C4((320.0f), (413.0f), (640.0f), (94.0f));
     }
@@ -144711,54 +144664,54 @@ void fn_17_802C(void) {
         fn_17_86C4((320.0f), (373.0f), (640.0f), (67.0f));
     }
     v0 = pb->unk_20;
-    v1 = (*(struct dat_s *)&lbl_17_data_63058).unk_28;
+    v1 = lbl_17_data_63058.unk_28;
     if (v0 >= v1) {
-        v2 = fn_17_802C_read_pointer__();
-        v3.value = v2 - ((v1 + 120 - v0) / (120.0f));
-        v4.value = (v3.value < fn_17_802C_read_pointer()) ? fn_17_802C_read_pointer() : ((v3.value > v2) ? v2 : v3.value);
+        v2 = 1.0f;
+        v3 = v2 - ((v1 + 120 - v0) / (120.0f));
+        v4.value = (v3 < 0.0f) ? 0.0f : ((v3 > v2) ? v2 : v3);
         v6 = v4.value;
-        v5 = (*(struct dat_s *)&lbl_17_data_63058).unk_30;
+        v5 = lbl_17_data_63058.unk_30;
         if (v0 >= v5 && pb->unk_F8 != 3) {
-            v9.value = (v5 + 30 - v0) / (30.0f);
-            v9.value = (v9.value < fn_17_802C_read_pointer()) ? fn_17_802C_read_pointer() : ((v9.value > fn_17_802C_read_pointer__()) ? fn_17_802C_read_pointer__() : v9.value);
-            v6 = v9.value;
+            v9 = (v5 + 30 - v0) / (30.0f);
+            v9 = (v9 < 0.0f) ? 0.0f : ((v9 > 1.0f) ? 1.0f : v9);
+            v6 = v9;
         }
         fn_17_87C0(v6);
     }
     v11 = pb->unk_20;
-    v12 = (*(struct dat_s *)&lbl_17_data_63058).unk_30;
+    v12 = lbl_17_data_63058.unk_30;
     if (v11 >= v12 && pb->unk_F8 != 3) {
-        v13.value = fn_17_802C_read_pointer__();
-        v15.value = fn_17_802C_read_pointer();
-        v14.value = v13.value - ((v12 + 30 - v11) / (30.0f));
-        v14.value = (v14.value < v15.value) ? v15.value : ((v14.value > v13.value) ? v13.value : v14.value);
-        v17 = v14.value;
-        v16 = (*(struct dat_s *)&lbl_17_data_63058).unk_38;
+        v13 = 1.0f;
+        v15.value = 0.0f;
+        v14 = v13 - ((v12 + 30 - v11) / (30.0f));
+        v14 = (v14 < v15.value) ? v15.value : ((v14 > v13) ? v13 : v14);
+        v17 = v14;
+        v16 = lbl_17_data_63058.unk_38;
         if (v11 >= v16 && (pb->unk_F9 != 0 || pb->unk_FA != 0)) {
-            v9.value = (v16 + 30 - v11) / (30.0f);
-            v9.value = (v9.value < fn_17_802C_read_pointer()) ? fn_17_802C_read_pointer() : ((v9.value > fn_17_802C_read_pointer__()) ? fn_17_802C_read_pointer__() : v9.value);
-            v17 = v9.value;
+            v9 = (v16 + 30 - v11) / (30.0f);
+            v9 = (v9 < 0.0f) ? 0.0f : ((v9 > 1.0f) ? 1.0f : v9);
+            v17 = v9;
         }
         fn_17_849C(v17);
     } else {
-        pb->unk_354 = fn_17_802C_read_pointer();
+        pb->unk_354 = 0.0f;
     }
-    pd = (struct dat_s *)&(*(struct dat_s *)&lbl_17_data_63058);
+    pd = (struct dat_s *)&lbl_17_data_63058;
     v22 = pb->unk_20;
     v23 = pd->unk_38;
     if (v22 >= v23 && pb->unk_F9 != 0) {
-        v24 = (*(struct bss2_s *)&lbl_1_bss_5138).unk_E2;
+        v24 = lbl_1_bss_5138[0xE2];
         if (v22 >= pd->unk_3C) {
             pb->unk_FB = 0;
         } else {
-            v25 = fn_17_802C_read_pointer__();
+            v25 = 1.0f;
             v26 = v25 - ((v23 + 30 - v22) / (30.0f));
-            v26 = (v26 < fn_17_802C_read_pointer()) ? fn_17_802C_read_pointer() : ((v26 > v25) ? v25 : v26);
+            v26 = (v26 < 0.0f) ? 0.0f : ((v26 > v25) ? v25 : v26);
             pb->unk_110 = v26;
         }
         if ((s32)v24 != 0) {
             v10 = pb->unk_110 - (0.0399999991f);
-            v10 = (v10 < fn_17_802C_read_pointer()) ? fn_17_802C_read_pointer() : ((v10 > fn_17_802C_read_pointer__()) ? fn_17_802C_read_pointer__() : v10);
+            v10 = (v10 < 0.0f) ? 0.0f : ((v10 > 1.0f) ? 1.0f : v10);
             pb->unk_110 = v10;
         }
         fn_17_8870(pb->unk_110);
@@ -144767,18 +144720,18 @@ void fn_17_802C(void) {
     v32 = pd->unk_38;
     v33 = 0;
     if (v31 >= v32 && pb->unk_FA != 0 && pb->unk_F9 == 0) {
-        v36 = (*(struct bss2_s *)&lbl_1_bss_5138).unk_E2;
-        if (v31 >= (*(struct dat_s *)&lbl_17_data_63058).unk_3C) {
+        v36 = lbl_1_bss_5138[0xE2];
+        if (v31 >= (s32)lbl_17_data_63058.unk_3C) {
             pb->unk_FB = 0;
         } else {
-            v37 = fn_17_802C_read_pointer__();
+            v37 = 1.0f;
             v34 = v37 - ((v32 + 30 - v31) / (30.0f));
-            v34 = (v34 < fn_17_802C_read_pointer()) ? fn_17_802C_read_pointer() : ((v34 > v37) ? v37 : v34);
+            v34 = (v34 < 0.0f) ? 0.0f : ((v34 > v37) ? v37 : v34);
             pb->unk_114 = v34;
         }
         if ((s32)v36 != 0) {
             v34 = pb->unk_114 - (0.0399999991f);
-            v34 = (v34 < fn_17_802C_read_pointer()) ? fn_17_802C_read_pointer() : ((v34 > fn_17_802C_read_pointer__()) ? fn_17_802C_read_pointer__() : v34);
+            v34 = (v34 < 0.0f) ? 0.0f : ((v34 > 1.0f) ? 1.0f : v34);
             pb->unk_114 = v34;
         }
         v33 = fn_17_8B44(pb->unk_114);
@@ -144962,10 +144915,6 @@ __declspec(section ".fzgxpool") static void fn_17_849C_fzgx_pool_prime32(void) {
 
 extern s32 lbl_17_bss_20;
 
-typedef struct {
-    u8 pad_0[0x30];
-    s32 unk_30;
-} Obj_17_data_63058_view;
 
 extern int fn_1_4F734(void *);
 
@@ -144984,13 +144933,14 @@ typedef struct {
     u32 word40[7];
 } fn_17_849C_InterviewParams;
 
+/* WARNING: compiler-diff device, not original code: without it 40 diff lines */
 #pragma opt_dead_assignments off
 void fn_17_849C(f32 value) {
+    /* WARNING: compiler-diff device, not original code: clamp result carriers fzgx_value_/fzgx_value; storing the clamp directly: 16 lines each */
     f32 fzgx_value_;
     f32 fzgx_value;
-    f32 fzgx_live;
     f32 k_2;
-    Obj_17_data_63058_view *data;
+    Obj_17_data_63058 *data;
     s32 *counter;
     fn_17_849C_InterviewParams params;
     f32 v_2;
@@ -145002,6 +144952,7 @@ void fn_17_849C(f32 value) {
     step = 0.02 * (2.0f - ((0)[lbl_17_bss_354]));
     lbl_17_bss_354[0] = ((0)[lbl_17_bss_354]) + step;
 
+    /* WARNING: compiler-diff device, not original code: font.h FontDrawPacket.color is u8[4]; retail stores the color as one word (word3c), so this block keeps a lookalike packet type */
     params = *(fn_17_849C_InterviewParams *)(*(u32 (*)[])&lbl_1_rodata_26F8);
     params.float08 = 320.0f;
     params.float0c = 240.0f;
@@ -145012,7 +144963,7 @@ void fn_17_849C(f32 value) {
     fn_1_4F734(&params);
 
     counter = &lbl_17_bss_20;
-    data = &(*(Obj_17_data_63058_view *)&lbl_17_data_63058);
+    data = &lbl_17_data_63058;
     params.float10 = 10.0f;
     params.word04 = 0x8c06;
     if (lbl_17_bss_20 > data->unk_30 + 20) {
@@ -145029,8 +144980,7 @@ void fn_17_849C(f32 value) {
         params.float14 = 0.0f;
         params.float18 = 0.0f;
     }
-    fzgx_live = params.float18;
-    params.float30 = (fzgx_live / 2.0f);
+    params.float30 = params.float18 / 2.0f;
     fn_1_4F734(&params);
 
     params.float10 = 30.0f;
@@ -145050,8 +145000,7 @@ void fn_17_849C(f32 value) {
         params.float14 = 0.0f;
         params.float18 = 0.0f;
     }
-    fzgx_live = params.float18;
-    params.float30 = fzgx_live / 3.0f;
+    params.float30 = params.float18 / 3.0f;
     fn_1_4F734(&params);
 }
 #pragma opt_dead_assignments reset
@@ -145209,7 +145158,7 @@ void fn_17_8870(f32 alpha) {
     offset = lbl_17_bss_D8__fzgx_offset_22 ? -22.0f : 0.0f;
     fn_1_520A0();
     fn_1_52070(320);
-    packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
+    packet = lbl_1_rodata_26F8;
     packet.image = 0xA105;
     packet.x = 320.0f;
     packet.y = 238.0f + offset;
@@ -145518,21 +145467,6 @@ __declspec(section ".fzgxpool") static void fn_17_8C7C_fzgx_pool_prime32(void) {
 }
 #pragma section code_type ".text"
 
-struct Copy88 {
-    u32 a[22];
-};
-
-struct RoData {
-    u8 pad_0[0x18];
-    f32 unk_18;
-    u8 pad_1C[0x4C];
-    f64 unk_68;
-    u8 pad_70[0x2C];
-    f32 unk_9C;
-    u8 pad_A0[0x234];
-    f32 unk_2D4;
-};
-
 extern int fn_1_4F734(FontDrawPacket *);
 
 
@@ -145542,18 +145476,17 @@ extern int fn_1_4F734(FontDrawPacket *);
 // Places the interview prompt glyph for the given slot: seeds a font packet
 // from the shared template, then fills in the cell position and cell size.
 void fn_17_8C7C(s16 arg0) {
-    struct Copy88 loc_8;
-    u8 *rodata = (u8 *)&(*(struct RoData *)&lbl_17_rodata_0);
+    FontDrawPacket loc_8;
 
-    loc_8 = *(struct Copy88 *)&lbl_1_rodata_26F8;
-    loc_8.a[0] = 0x10000 - 0x7400;
-    *(f32 *)((u8 *)&loc_8 + 4) = arg0;
-    *(f32 *)((u8 *)&loc_8 + 8) = (412.0f);
-    *(f32 *)((u8 *)&loc_8 + 12) = (2.0f);
-    *(f32 *)((u8 *)&loc_8 + 16) = (1.0f);
-    *(f32 *)((u8 *)&loc_8 + 20) = (1.0f);
-    loc_8.a[12] = 10;
-    fn_1_4F734((FontDrawPacket *)&loc_8);
+    loc_8 = lbl_1_rodata_26F8;
+    loc_8.image = 0x10000 - 0x7400;
+    loc_8.x = arg0;
+    loc_8.y = 412.0f;
+    loc_8.z = 2.0f;
+    loc_8.scale_x = 1.0f;
+    loc_8.scale_y = 1.0f;
+    loc_8.flags = 10;
+    fn_1_4F734(&loc_8);
 }
 /* fzgx:end fn_17_8C7C */
 
@@ -145567,7 +145500,6 @@ typedef struct {
 } Sig_fn_1_51914_fn_1_51914_state;
 
 
-struct fn_17_8D28_Copy88 { u32 a[22]; };
 struct fn_17_8D28_lbl_17_rodata_0 {
     u8 pad_0[0x20];
     f32 unk_20;
@@ -145584,7 +145516,7 @@ struct fn_17_8D28_lbl_17_rodata_0 {
 extern int fn_1_4F734(FontDrawPacket *);
 extern struct fn_17_8D28_lbl_17_rodata_0 lbl_17_rodata_0;
 extern u32 fn_17_8E68(u32, u32);
-extern u32 lbl_1_rodata_26F8;
+extern const FontDrawPacket lbl_1_rodata_26F8;
 extern void fn_1_51914(const Sig_fn_1_51914_fn_1_51914_state *);
 extern void fn_1_51990(void *);
 
@@ -145594,31 +145526,31 @@ void fn_17_8D28(void) {
     f32 v0;
     f32 v3;
     f32 v2;
-    struct fn_17_8D28_Copy88 loc_8;
+    FontDrawPacket loc_8;
     /* frame */
     p_lbl_17_rodata_0 = (struct fn_17_8D28_lbl_17_rodata_0 *)&lbl_17_rodata_0;
-    loc_8 = *(struct fn_17_8D28_Copy88 *)&lbl_1_rodata_26F8;
-    loc_8.a[0] = (0x10000 - 29689);
+    loc_8 = lbl_1_rodata_26F8;
+    loc_8.image = (0x10000 - 29689);
     fn_1_51914((const Sig_fn_1_51914_fn_1_51914_state *)&loc_8);
-    loc_8 = *(struct fn_17_8D28_Copy88 *)&lbl_1_rodata_26F8;
+    loc_8 = lbl_1_rodata_26F8;
     v0 = p_lbl_17_rodata_0->unk_20;
     v1 = p_lbl_17_rodata_0->unk_2D8;
-    loc_8.a[0] = (0x10000 - 29694);
-    *(f32 *)((u8 *)&loc_8 + 4) = v0;
-    *(f32 *)((u8 *)&loc_8 + 8) = v1;
-    *(f32 *)((u8 *)&loc_8 + 12) = p_lbl_17_rodata_0->unk_A8;
-    loc_8.a[12] = 5;
+    loc_8.image = (0x10000 - 29694);
+    loc_8.x = v0;
+    loc_8.y = v1;
+    loc_8.z = p_lbl_17_rodata_0->unk_A8;
+    loc_8.flags = 5;
     fn_1_51990(&loc_8);
-    fn_1_4F734((FontDrawPacket *)&loc_8);
-    loc_8 = *(struct fn_17_8D28_Copy88 *)&lbl_1_rodata_26F8;
+    fn_1_4F734(&loc_8);
+    loc_8 = lbl_1_rodata_26F8;
     v2 = p_lbl_17_rodata_0->unk_2DC;
     v3 = p_lbl_17_rodata_0->unk_2E0;
-    loc_8.a[0] = (0x10000 - 29695);
-    *(f32 *)((u8 *)&loc_8 + 4) = v2;
-    *(f32 *)((u8 *)&loc_8 + 8) = v3;
-    *(f32 *)((u8 *)&loc_8 + 12) = p_lbl_17_rodata_0->unk_1B0;
-    loc_8.a[12] = 5;
-    fn_1_4F734((FontDrawPacket *)&loc_8);
+    loc_8.image = (0x10000 - 29695);
+    loc_8.x = v2;
+    loc_8.y = v3;
+    loc_8.z = p_lbl_17_rodata_0->unk_1B0;
+    loc_8.flags = 5;
+    fn_1_4F734(&loc_8);
     fn_17_8E68(28, 64);
 }
 /* fzgx:end fn_17_8D28 */
@@ -145839,10 +145771,10 @@ void fn_17_8E68(s16 arg0, s16 arg1) {
     fn_1_496FC(arg0, arg1);
     fn_1_49590(0.5f);
     if (time.hour < 12) {
-        fn_1_4AE0C((*(char (*)[16])&lbl_17_data_644E8), time.mon + 1, time.mday,
+        fn_1_4AE0C((char *)lbl_17_data_644E8, time.mon + 1, time.mday,
                    (s16)time.hour, time.min);
     } else {
-        fn_1_4AE0C((char *)(*(u8 (*)[102])&lbl_17_data_644F8), time.mon + 1, time.mday,
+        fn_1_4AE0C((char *)lbl_17_data_644F8, time.mon + 1, time.mday,
                    (s16)(time.hour - 12), time.min);
     }
 }
@@ -145960,7 +145892,7 @@ void fn_17_8F84(void) {
     FontDrawPacket packet;
     char text[1024];
 
-    packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
+    packet = lbl_1_rodata_26F8;
     packet.image = 0x8C09;
     packet.x = 0.0f;
     packet.y = 410.0f;
@@ -145974,7 +145906,7 @@ void fn_17_8F84(void) {
     }
     fn_1_4F734(&packet);
 
-    packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
+    packet = lbl_1_rodata_26F8;
     packet.image = 0x8C05;
     packet.x = 0.0f;
     packet.y = 410.0f;
@@ -146019,7 +145951,7 @@ void fn_17_8F84(void) {
     }
     fn_17_9314(text);
 
-    packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
+    packet = lbl_1_rodata_26F8;
     packet.image = 0x8C05;
     packet.x = 0.0f;
     packet.y = 448.0f;
@@ -146291,6 +146223,7 @@ void fn_17_9314(const char *text) {
     if (fn_1_A5DC4()) {
         static const fn_17_9314_InterviewColor fzgx_pool_color = {0, 0, 0, 0xFF};
 
+        /* WARNING: compiler-diff device, not original code: font.h FontDrawPacket.color is u8[4]; retail copies the color as one 4-byte struct word, so this block keeps a lookalike packet type */
         params = (*(fn_17_9314_InterviewTextParams *)&lbl_1_rodata_26F8);
         params.font = 5;
         params.x = -8.0f;
@@ -146307,6 +146240,7 @@ void fn_17_9314(const char *text) {
     } else {
         static const fn_17_9314_InterviewColor fzgx_pool_color = {0, 0, 0, 0xFF};
 
+        /* WARNING: compiler-diff device, not original code: font.h FontDrawPacket.color is u8[4]; retail copies the color as one 4-byte struct word, so this block keeps a lookalike packet type */
         params = (*(fn_17_9314_InterviewTextParams *)&lbl_1_rodata_26F8);
         params.font = 5;
         params.x = -8.0f;
