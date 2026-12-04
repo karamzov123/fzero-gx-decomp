@@ -152,6 +152,12 @@ The referencing MWCC and retail objects are unchanged from the before-builds. Th
 
 This does not prove original TU ownership. The adjacent Sofdec timer state and base-relative writer still need reconstruction. The title code's address-only declaration for the allocation checkpoint and the driver's address-to-pointer conversions also remain unchanged.
 
+### Native placement for 100 typed USA main REL BSS objects
+
+At base `5a5a63397`, convert 56 data-only sources containing 100 existing typed BSS definitions (41,664 bytes). Remove all 100 forced `.data` placement directives and 76 redundant alignment attributes. Retain explicit alignment where the unannotated object did not reproduce the production layout. Keep whole data units together and preserve declaration order, types, headers, and split ranges. This eliminates placement directives and regeneration recipes; it does not claim new semantic types or original code-TU ownership. The pre-conversion import records in the base commit preserve the original layout and provenance.
+
+Screened 100 eligible, non-overlapping typed BSS source units; 94 reproduced the measured layout under stock MWCC, and 56 of those make up this batch. For each landed unit, the production object has no relocations and reproduces the previous MWCC BSS extent and alignment. Every affected symbol matches the extracted retail section, offset, size, and binding. PAL and Japan still use retail for these objects. All three full builds passed 16 independent DTK hash checks each, and `fzgx lint` reported zero findings. No code, pool map, assembly, or regional coverage changed.
+
 ## Historical source-form baseline
 
 Source baseline: `cf69ca45b2de3c6c7120f4fcf546ef1d4d8c70c9` plus the conversion of four DOL `mixed-review` standalone `.s` units (`PPCMffpscr`, `PPCMtfpscr`, `fn_800071B8`, `fn_80007664`) to genuine mixed C + inline `asm` in this batch, built against the original USA inputs. All 16 targets match (`16 files OK`); 7,159 of 7,351 functions have compiled C credit (`192` functions outside C credit: `mixed=5`, `original-assembly=5`, `standalone-assembly=182`), with 13 of 16 modules at full C credit and zero functions credited without compiled C credit. C credit is not a certified device-free natural-C total.
