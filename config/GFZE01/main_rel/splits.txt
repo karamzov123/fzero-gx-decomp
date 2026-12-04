@@ -729,7 +729,7 @@ rel/main_rel/car_test_b.c:
 	.rodata     start:0x00003500 end:0x00003508 align:8
 	.bss        start:0x0006D7F0 end:0x0006D820 align:8
 
-rel/main_rel/car/fn_1_7EB8C.c:
+rel/main_rel/car.c:
 	.text       start:0x0007EB8C end:0x0008E4A4 align:4
 	.rodata     start:0x00003508 end:0x00003E48 align:8
 	.data       start:0x0001F1D8 end:0x000209C0 align:8

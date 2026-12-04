@@ -1600,6 +1600,12 @@ Follow-up at base `93ed515da`: both units now compile directly in USA. The extra
 
 The existing TU map, split extents, MWCC profiles, source and assembly are unchanged. PAL and Japan retain retail selection. All three builds and 48 independent DTK hash checks passed; lint reported zero findings. No pool remaps, primers, or compiler directives were retired.
 
+### The 246-function `car.c` builds directly in USA
+
+At base `e4c749373`, the retail TU map and accepted split agree on `.text 0x7EB8C..0x8E4A4` and `.data 0x1F1D8..0x209C0`. The build now compiles `car.c` directly with the same GC/1.3.2 settings, including `-inline on,noauto`, and retains the existing `.rodata` and `.bss` ranges. The generated input `car/fn_1_7EB8C.c` is no longer needed.
+
+The direct and previous generated MWCC objects have identical allocated sections and relocations. The USA retail comparison verifies 246 function extents, 63,768 text bytes, 2,077 text relocations, 260 read-only-data relocations, and 299 initialized-data relocations. The four literal-order helpers and `depth_fade_far` account for 156 extra unreferenced text bytes in both MWCC objects. The source bodies, compiler devices, assembly and data ownership are unchanged; in particular, the literal-order devices remain open. PAL and Japan retain retail selection, all 48 regional DTK hashes passed, and lint reported zero findings.
+
 ### `bg_aur.c` takes its retail boundary and builds whole in all regions
 
 `bg_aur.c` now spans `.text` 0x150500..0x151AF0 (19 functions), `.rodata` 0xCF40..0xD048 and `.data` 0x463C8..0x46408, as one direct GC/1.3.2 unit with `-fp_contract off`. Previously this file held 0x15176C..0x153988. Eight functions came from `sel_static_disp_c.c`'s 0x14FDAC unit, and eleven came from its 0x1507C4, 0x150D3C, 0x150ED0, 0x151054 and 0x151668 units. Most of that code sat behind pool maps and `.fzgxpool` primers.

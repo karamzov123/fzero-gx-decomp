@@ -18821,7 +18821,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/car/fn_1_7EB8C.c",
+    "source": "rel/main_rel/car.c",
     "symbols": [
       "fn_1_7EB8C",
       "fn_1_7ECB8",
@@ -19078,8 +19078,7 @@
     "extra_cflags": [
       "-inline",
       "on,noauto"
-    ],
-    "tu": "rel/main_rel/car.c"
+    ]
   },
   {
     "module": "main_rel",
