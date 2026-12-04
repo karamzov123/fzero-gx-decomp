@@ -2642,6 +2642,7 @@ lbl_801878CC = .bss:0x8018712C; // type:object
 lbl_80188870 = .bss:0x801880D0; // type:object
 lbl_80188970 = .bss:0x801881D0; // type:object
 lbl_80188974 = .bss:0x801881D4; // type:object
+lbl_80188978 = .bss:0x801881D8; // type:object
 lbl_80188A78 = .bss:0x801882D8; // type:object
 lbl_80188A88 = .bss:0x801882E8; // type:object
 lbl_80188A8C = .bss:0x801882EC; // type:object
