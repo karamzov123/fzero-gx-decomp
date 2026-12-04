@@ -98,5 +98,13 @@
   "fields": {
    "0": "Vec3"
   }
+ },
+ "lbl_1_data_2CD8": {
+  "type": "GXColor"
+ },
+ "lbl_1_data_2CDC": {
+  "fields": {
+   "8": "GXColor"
+  }
  }
 }
