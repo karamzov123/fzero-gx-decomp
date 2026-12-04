@@ -1073,9 +1073,9 @@
     "mw_version": "GC/1.3.2",
     "tu": "rel/main_rel/font_b_regional.c",
     "pool": {
-      "@35": "lbl_1_rodata_2758",
-      "@39": "lbl_1_rodata_2778",
-      "@133": "lbl_1_rodata_2754"
+      "@34": "lbl_1_rodata_2758",
+      "@38": "lbl_1_rodata_2778",
+      "@132": "lbl_1_rodata_2754"
     },
     "collapsed": true,
     "regional_split": [

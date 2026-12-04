@@ -287,14 +287,12 @@ u8 *fn_1_4DDB0(void) {
 /* fzgx:begin fn_1_4DDC0 */
 #include "rel/main_rel/font.h"
 
-#pragma opt_unroll_loops off
+typedef struct { u32 active; u8 pad[0x7C]; } fn_1_4DDC0_Sprite;
 void fn_1_4DDC0(void) {
-    Obj_1_bss_4C688 *ptr;
-    int count;
-    ptr = &lbl_1_bss_4C688;
-    for (count = 0; count < 64; count++) {
-        ptr->unk_0 = 0;
-        ptr = (Obj_1_bss_4C688 *)((u8 *)ptr + 0x80);
+    fn_1_4DDC0_Sprite *s = (fn_1_4DDC0_Sprite *)&lbl_1_bss_4C688;
+    s32 i;
+    for (i = 0; i < 64; i++, s++) {
+        s->active = 0;
     }
 }
 /* fzgx:end fn_1_4DDC0 */
@@ -404,16 +402,13 @@ Slot *fn_1_4DF60(void) {
 /* fzgx:begin fn_1_4E060 */
 #include "rel/main_rel/font.h"
 
+typedef struct { u32 active; u8 pad[0x7C]; } fn_1_4E060_Sprite;
 void fn_1_4E060(void) {
-    Obj_1_bss_4C688 *p;
-    u32 count;
-    u32 zero;
+    fn_1_4E060_Sprite *s = (fn_1_4E060_Sprite *)&lbl_1_bss_4C688;
+    u32 i;
 
-    p = &lbl_1_bss_4C688;
-    zero = 0;
-    for (count = 0; count < 64; count++) {
-        p->unk_0 = zero;
-        p = (Obj_1_bss_4C688 *)((u8 *)p + 0x80);
+    for (i = 0; i < 64; i++, s++) {
+        s->active = 0;
     }
 }
 /* fzgx:end fn_1_4E060 */
@@ -876,7 +871,6 @@ typedef struct fn_1_508C4_FontObject {
 } fn_1_508C4_FontObject;
 
 
-#pragma opt_propagation off
 void fn_1_508C4(fn_1_508C4_FontObject *obj, f32 dx, f32 dy) {
     fn_1_508C4_FontObject work;
     s32 x;
@@ -902,10 +896,8 @@ void fn_1_508C4(fn_1_508C4_FontObject *obj, f32 dx, f32 dy) {
             s32 w;
 
             work = *obj;
-            h = y_end - y;
-            h = h < height ? h : height;
-            w = x_end - x;
-            w = w < width ? w : width;
+            h = y_end - y < height ? y_end - y : height;
+            w = x_end - x < width ? x_end - x : width;
             fn_1_51678((FontDrawPacket *)&work, obj->unk0, 0, 0, w, h);
             work.start_x = x;
             work.start_y = y;
@@ -913,7 +905,6 @@ void fn_1_508C4(fn_1_508C4_FontObject *obj, f32 dx, f32 dy) {
         }
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_508C4 */
 
 /* fzgx:begin fn_1_50A90 */
@@ -2266,8 +2257,7 @@ typedef struct {
     f32 f10, f14, f18, f1c, f20, f24;
 } Fn53Obj;
 
-#pragma opt_propagation off
-void fn_1_53FE4(Fn53Obj *arg, u8 idx) {
+void fn_1_53FE4(void *arg, u8 idx) {
     u32 p;
     s16 h;
     s16 w;
@@ -2276,7 +2266,7 @@ void fn_1_53FE4(Fn53Obj *arg, u8 idx) {
     s16 x;
     s16 y;
     Fn53Obj *obj;
-    obj = arg;
+    obj = (Fn53Obj *)arg;
     p = obj->p;
     x = (idx % 10) * 20;
     y = (idx / 10) * 20;
@@ -2292,5 +2282,4 @@ void fn_1_53FE4(Fn53Obj *arg, u8 idx) {
     obj->f24 = iw * (y + 20);
     fn_1_4F734((FontDrawPacket *)obj);
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_53FE4 */
