@@ -756,6 +756,9 @@ void fn_15_3AC(void) {
 /* fzgx:end fn_15_3AC */
 
 /* fzgx:begin fn_15_644 */
+/* WARNING: compiler-diff device, not original code (the `(s32 *)&cursor` casts at both calls: with
+   s32 cursor objects and no cast MWCC propagates the address and keeps the cached loads; only
+   circumstantial evidence says the original had the cast, so it stays marked) */
 /* Moves a menu cursor by dir and wraps it in 0..count-1. The cursors are int objects and the
    parameter is an s32 pointer, so each call has a cast. MWCC does not follow the cast pointer to
    its object: the store ends every cached load (the pad words, lbl_15_bss_38), as retail does. */
