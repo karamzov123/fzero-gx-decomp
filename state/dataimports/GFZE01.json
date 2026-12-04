@@ -161243,32 +161243,6 @@
     "unit_size": 1096,
     "unit_start": 0
   },
-  "movie_module:lbl_12_rodata_668": {
-    "address": 1640,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "const char lbl_12_rodata_668[50]",
-        "path": "src/rel/movie_module/fn_12_6ECC.c"
-      }
-    ],
-    "definition": "const char lbl_12_rodata_668[50]",
-    "method": "string",
-    "module": "movie_module",
-    "references": [
-      "fn_12_6ECC"
-    ],
-    "relocations": [],
-    "section": ".rodata",
-    "section_size": 56,
-    "sha256": "f21ec3705f849b94b6f3a99e036c8290d6a420d20efc7642f327fb5d9af3f607",
-    "size": 50,
-    "source": "rel/movie_module/data/lbl_12_rodata_668.c",
-    "symbol": "lbl_12_rodata_668",
-    "unit_align": 8,
-    "unit_size": 56,
-    "unit_start": 1640
-  },
   "movie_module:lbl_12_rodata_890": {
     "address": 2192,
     "align": 8,

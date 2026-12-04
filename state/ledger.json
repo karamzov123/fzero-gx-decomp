@@ -102072,7 +102072,7 @@
   {
    "symbol": "fn_12_6ECC",
    "module": "movie_module",
-   "unit": "rel/movie_module/fn_12_6ECC.c",
+   "unit": "rel/movie_module/mps_lib.c",
    "addr": 28364,
    "size": 288,
    "status": "matched",

@@ -35,12 +35,7 @@ extern void fn_12_33428(u32 *dst, u32 value, u32 count);
 extern void fn_12_6704(void);
 extern void fn_12_6A88(void);
 
-extern u32 lbl_12_bss_4DB0;
-extern u8 lbl_12_bss_4DB4[4];
-
-
-/* Storage extent is known; element/field types are not recovered. */
-__declspec(section ".data") u8 lbl_12_bss_4DB4[4] __attribute__((aligned(4)));
+const char *lbl_12_bss_4DB4;
 
 
 
@@ -138,9 +133,9 @@ typedef struct MovieEntry {
 } MovieEntry;
 
 typedef struct MovieModule {
-    u8 unk00[0xc];
+    u32 callback_words[3];
     s32 count;
-    MovieEntry entries[1];
+    MovieEntry entries[];
 } MovieModule;
 
 static inline MovieEntry *fn_12_6B28_find(MovieModule *module) {
@@ -360,3 +355,46 @@ void fn_12_6DE8(void) {
     fn_12_6704();
     fn_12_6A88();
 }
+
+extern const char lbl_12_rodata_668[];
+extern void fn_12_6708(void);
+extern void fn_12_6A8C(void);
+
+static inline void initialize_entry_range(MovieEntry *entries, s32 count, s32 first) {
+    for (; first < count; first++) {
+        entries[first].state = 1;
+    }
+}
+
+static inline s32 initialize_entries(s32 count, void *memory) {
+    MovieModule *workspace;
+    u32 word_count;
+
+    lbl_12_bss_4DB4 = lbl_12_rodata_668;
+    lbl_12_bss_4DB8[0] = (u32)memory;
+    word_count = (u32)((count - 1) * 0xc0 + 0xd0) >> 2;
+    fn_12_33428((u32 *)memory, 0, word_count);
+    workspace = (MovieModule *)lbl_12_bss_4DB8[0];
+    workspace->callback_words[0] = 0;
+    workspace->callback_words[1] = 0;
+    workspace->callback_words[2] = 0;
+    ((MovieModule *)lbl_12_bss_4DB8[0])->count = count;
+    initialize_entry_range(((MovieModule *)lbl_12_bss_4DB8[0])->entries, count, 0);
+    return 0;
+}
+
+s32 fn_12_6ECC(s32 count, void *memory) {
+    s32 result = initialize_entries(count, memory);
+    if (result != 0) {
+        return result;
+    }
+    fn_12_6708();
+    fn_12_6A8C();
+    return 0;
+}
+
+#ifdef __MWERKS__
+__declspec(section ".rodata")
+#endif
+const char lbl_12_rodata_668[] __attribute__((aligned(8))) =
+    "\nCRI MPS/GC Ver.1.669 Build:May  9 2003 15:17:49\n";
