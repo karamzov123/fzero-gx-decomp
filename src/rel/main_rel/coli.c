@@ -6,6 +6,7 @@
 #include "game/vec3.h"
 #include "psvec.h"
 #include "mathutil_mtxA_translate_col.h"
+#include "mathutil_vec_dot_prod.h"
 #include "fpscr_floorf.h"
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
@@ -4052,21 +4053,6 @@ static inline s32 FZGX_NONFINITE(f32 f) {
 }
 
 /* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
-
-static inline f32 fn_1_14F18_dot(Vec3 *a, Vec3 *b) {
-    f32 r;
-    f32 y;
-    f32 z;
-    r = a->x * b->x;
-    y = a->y;
-    z = a->z;
-    r = y * b->y + r;
-    r = z * b->z + r;
-    return r;
-}
-
-/* WARNING: compiler-diff device, not original code */
 #pragma opt_common_subs off
 
 /* WARNING: compiler-diff device, not original code */
@@ -4129,7 +4115,7 @@ s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT,
     for (i = 0; i < count;) {
         psvec_sub(&hit, v, &lbl_801A66CC->delta);
         d = &lbl_801A66CC->delta;
-        if (fn_1_14F18_dot(d, n) < 0.0f) {
+        if (mathutil_vec_dot_prod(d, n) < 0.0f) {
             if (fn_1_1FFA0((void *)pos, (void *)arg1, (void *)v, (void *)e[1], (void *)&out0, (void *)&out1) > radius * radius) {
                 return 0;
             }
@@ -4147,7 +4133,6 @@ s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT,
     *outT = 1.0f - tOut;
     return 1;
 }
-#pragma opt_propagation reset
 #pragma opt_common_subs reset
 #pragma opt_lifetimes reset
 /* fzgx:end fn_1_14F18 */
@@ -4174,21 +4159,6 @@ static inline void fn_1_15248_cross(Vec3 *a, Vec3 *b, Vec3 *out)
     out->x = x;
     out->y = y;
     out->z = z;
-}
-
-static inline f32 fn_1_15248_dot(Vec3 *a, Vec3 *b)
-{
-    f32 d;
-    f32 y, z;
-    /* Snapshot the shared scratch components before accumulating. */
-    /* WARNING: compiler-diff device, not original code */
-    y = *(volatile f32 *)&a->y;
-    /* WARNING: compiler-diff device, not original code */
-    z = *(volatile f32 *)&a->z;  /* fzgx-allow: S2 volatile view keeps the verified load order */
-    d = a->x * b->x;
-    d = y * b->y + d;
-    d = z * b->z + d;
-    return d;
 }
 
 s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius)
@@ -4274,7 +4244,7 @@ s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius)
         f32 d;
         psvec_sub(pos, verts, &lbl_801A66CC->delta);
         delta = &lbl_801A66CC->delta;
-        d = fn_1_15248_dot(delta, nrm);
+        d = mathutil_vec_dot_prod(delta, nrm);
         if (d < zero) {
             break;
         }
@@ -6338,7 +6308,6 @@ int fn_1_192E8(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2, Vec3 *arg3,
     struct fn_1_192E8_Arg4 *arg4, f32 *arg5, struct fn_1_192E8_Context *arg6,
     int arg7, u32 *arg9_input, int arg10_input, f32 arg8)
 {
-    f32 dot_z, dot_y, dot_x;
     f32 v0;
     f32 v1;
     int hit;
@@ -6418,17 +6387,7 @@ int fn_1_192E8(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2, Vec3 *arg3,
         if (hit) {
             fn_1_192E8_normal(&normal, arg8);
             if (arg6 != 0) {
-                dot_x = arg6->table->normal.x;
-                /* Keep the normal's y read in the scalar dot-product local. */
-                /* WARNING: compiler-diff device, not original code */
-                dot_y = *(volatile f32 *)&arg6->table->normal.y;
-                dot_x = (dot_x * normal.x);
-                /* The z read follows the first product in the dot kernel. */
-                /* WARNING: compiler-diff device, not original code */
-                dot_z = *(volatile f32 *)&arg6->table->normal.z;
-                dot_x = dot_y * normal.y + dot_x;
-                dot_x = dot_z * normal.z + dot_x;
-                if (dot_x < 0.0f) {
+                if (mathutil_vec_dot_prod(&arg6->table->normal, &normal) < 0.0f) {
                     *arg9 &= ~(0x80000000U >> v2);
                     hit = 0;
                 }
@@ -10303,8 +10262,6 @@ void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
 
 /* end game/main_rel/car_test_types.h */
 
-#define LC_MTX ((f32 (*)[4])LC_BASE)
-
 /* GX write-gather FIFO: the compiler is free to reorder these stores */
 
 #define GX_FIFO_F32 (*(f32 *)GX_FIFO_BASE)
@@ -10316,15 +10273,9 @@ static inline void fn_1_2221C_pos3(f32 x, f32 y, f32 z) {
 }
 
 /* WARNING: compiler-diff device, not original code */
-#pragma opt_lifetimes off
-
-/* WARNING: compiler-diff device, not original code */
 #pragma opt_propagation off
 
 void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
-    f32 tz;
-    f32 ty;
-    f32 tx;
     Vec3 *q;
     Vec3 *b;
     Vec3 *p;
@@ -10333,7 +10284,6 @@ void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
     f32 half;
     f32 y;
     f32 radius;
-    f32 offset;
     f32 value;
     f32 x;
     s32 output_i;
@@ -10342,8 +10292,6 @@ void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
     fn_1_2221C_Anim *anim;
     s32 angle;
     Vec3 buf[18];
-    /* WARNING: compiler-diff device, not original code */
-    struct { f32 (*value)[4]; } m;
 
     anim = obj->anim;
     if (anim->unk_3C != 0) {
@@ -10362,18 +10310,9 @@ void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
     zero = 0.0f;
     half = 0.5f;
     b = buf;
-    for (i = 0, m.value = LC_MTX; i < 2; i++) {
+    for (i = 0; i < 2; i++) {
         lbl_8006DAEC();
-        offset = width * ((i == 0) ? 0.5f : -0.5f);
-        tx = m.value[0][0];
-        tx = tx * offset + m.value[0][3];
-        ty = m.value[1][0];
-        ty = ty * offset + m.value[1][3];
-        tz = m.value[2][0];
-        tz = tz * offset + m.value[2][3];
-        m.value[0][3] = tx;
-        m.value[1][3] = ty;
-        m.value[2][3] = tz;
+        mathutil_mtxA_translate_x(width * ((i == 0) ? 0.5f : -0.5f));
         angle = (i == 0) ? 0 : 0x8000;
         q = b;
         for (j = 0; j <= 8; j++) {
@@ -10417,9 +10356,7 @@ void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
     lbl_8006DB30();
 }
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
-#undef LC_MTX
 #undef GX_FIFO_F32
-#pragma opt_lifetimes reset
 #pragma opt_propagation reset
 /* fzgx:end fn_1_2221C */
 
