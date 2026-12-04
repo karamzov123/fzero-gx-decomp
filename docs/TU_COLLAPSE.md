@@ -1928,6 +1928,8 @@ At base `7609c1c5b`, the HA/LO pair in `fn_10_1772C` targets `.bss +0x51752`, wh
 
 The USA comparison verifies 90,648 instruction bytes and all 4,718 resolved retail relocations. The new object preserves the previous production payload and bindings outside the discarded primer section, after equating the old timer addend with the native symbol. The neighboring `sel.c` object is byte-identical. The linker still discards `.fzgxpool`; the 11 existing source primers were not removed, and their literal-layout dependencies remain open. PAL and Japan retain their existing selection. All three builds and 48 independent DTK hashes passed; lint reported zero findings.
 
+All 11 `sel_b.c` primers were also tested individually with GC/2.5 at `09cba6c71`. Removing nine changed surviving relocation bindings or sites. Removing `fzgx_pool_prime_4A0` or `fzgx_pool_keep_111C` left the text and normalized bindings intact, but changed the read-only payload (a reorder and a 144-byte loss respectively). No primer removal was retained; the zero-relocation-difference cases still need evidence for their data ownership.
+
 ### Direct TU builds for `car_colchg`, `pilotpoint`, `replay`, `story`, and `option/name_entry`, plus `profile.rel` 2-TU boundary
 
 Five already-consolidated zero-pool, zero-data-unit TUs now compile directly from source (194 functions across 5 RELs):

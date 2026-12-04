@@ -38873,36 +38873,6 @@
     "unit_size": 64,
     "unit_start": 503048
   },
-  "main_rel:lbl_1_bss_7AD58": {
-    "address": 503128,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u8 lbl_1_bss_7AD58[8]",
-        "path": "src/rel/main_rel/mdlload.c"
-      },
-      {
-        "declaration": "u8 lbl_1_bss_7AD58[8]",
-        "path": "src/rel/main_rel/mdlload.c"
-      }
-    ],
-    "definition": "u8 lbl_1_bss_7AD58[8]",
-    "method": "declared-bss",
-    "module": "main_rel",
-    "references": [
-      "fn_1_D3BE8"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 8,
-    "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-    "size": 8,
-    "source": "rel/main_rel/data/lbl_1_bss_7AD58.c",
-    "symbol": "lbl_1_bss_7AD58",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 503128
-  },
   "main_rel:lbl_1_bss_7AE88": {
     "address": 503432,
     "align": 8,

@@ -132,6 +132,12 @@ At base `3f20bd0c7`, USA `main_rel:fn_1_3308` computes `.bss +0xC70` from the re
 
 MWCC emits an unchanged 80-byte BSS object with eight-byte section alignment and no relocations. The `car.c` object and all three `_prolog_b.c` objects that map this storage are byte-identical to their baselines. `fn_1_3308`, `fn_1_83694`, and `fn_1_83858` also score 100% against retail, with the producer's base pair and the car's five HA/LO pairs preserved. All 48 independent regional DTK checks passed; lint reported zero findings. The existing split, section-base remaps, assembly, and regional coverage are unchanged. Consolidating the early input BSS with its producer remains open.
 
+### Model-loader counter uses native byte storage
+
+At base `09cba6c71`, retail `fn_1_D3BE8` increments `.bss +0x7AD58` using `lbz` and `stb` at offset zero. Its `u8` declaration now agrees with the native BSS definition instead of linking against a forced eight-byte array. The standalone split remains eight bytes wide; the following cache starts at the same eight-aligned address, and the seven-byte tail does not need a C array. This does not prove the original TU boundary; merging the counter into the cache TU still changes code generation as noted above.
+
+The model-loader MWCC object is byte-identical, including both address relocations. The native definition emits a one-byte NOBITS symbol with no relocations; the linked BSS layout and all 48 regional hashes are unchanged. Lint reported zero findings.
+
 ## Historical source-form baseline
 
 Source baseline: `cf69ca45b2de3c6c7120f4fcf546ef1d4d8c70c9` plus the conversion of four DOL `mixed-review` standalone `.s` units (`PPCMffpscr`, `PPCMtfpscr`, `fn_800071B8`, `fn_80007664`) to genuine mixed C + inline `asm` in this batch, built against the original USA inputs. All 16 targets match (`16 files OK`); 7,159 of 7,351 functions have compiled C credit (`192` functions outside C credit: `mixed=5`, `original-assembly=5`, `standalone-assembly=182`), with 13 of 16 modules at full C credit and zero functions credited without compiled C credit. C credit is not a certified device-free natural-C total.
