@@ -3203,5 +3203,41 @@
     "regional_split": [
       "\t.text       start:0x0000857C end:0x00008708 align:4"
     ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/ghost/fn_1_ECF68.c",
+    "symbols": [
+      "fn_1_ECF68"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [],
+    "tu": "rel/main_rel/ghost.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000ECF68 end:0x000ECF88"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/ghost/fn_1_ECF88.c",
+    "symbols": [
+      "fn_1_ECF88"
+    ],
+    "status": "matching",
+    "pool": {
+      "@92": "lbl_1_rodata_6B68"
+    },
+    "tu": "rel/main_rel/ghost.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000ECF88 end:0x000ED540 align:4"
+    ]
   }
 ]

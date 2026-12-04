@@ -5563,7 +5563,9 @@ void fn_1_ECE04(void)
 }
 /* fzgx:end fn_1_ECE04 */
 
-/* fzgx:begin fn_1_ECF68 */
+/* fzgx:begin fn_1_ECF68 noprologue */
+extern void fn_1_F23E8(void);
+
 void fn_1_ECF68(void) {
     fn_1_F23E8();
 }

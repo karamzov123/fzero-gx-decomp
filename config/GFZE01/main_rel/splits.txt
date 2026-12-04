@@ -199,7 +199,7 @@ rel/main_rel/ghost/fn_1_ECDFC.c:
 	.text       start:0x000ECDFC end:0x000ECE04 align:4
 
 rel/main_rel/ghost/fn_1_ECF68.c:
-	.text       start:0x000ECF68 end:0x000ECF88
+	.text       start:0x000ECF68 end:0x000ED540 align:4
 
 rel/main_rel/ghost/fn_1_EF0A0.c:
 	.text       start:0x000EF0A0 end:0x000EF5E0 align:4
@@ -1014,9 +1014,6 @@ rel/main_rel/live_camera/fn_1_F6A8.c:
 
 rel/main_rel/archive/fn_1_12BB18.c:
 	.text       start:0x0012BB18 end:0x0012BF7C align:4
-
-rel/main_rel/ghost/fn_1_ECF88.c:
-	.text       start:0x000ECF88 end:0x000ED540 align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14B1FC.c:
 	.text       start:0x0014B1FC end:0x0014B4FC align:4

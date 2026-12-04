@@ -25803,29 +25803,21 @@
     "module": "main_rel",
     "source": "rel/main_rel/ghost/fn_1_ECF68.c",
     "symbols": [
-      "fn_1_ECF68"
-    ],
-    "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/ghost.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/ghost/fn_1_ECF88.c",
-    "symbols": [
+      "fn_1_ECF68",
       "fn_1_ECF88"
     ],
     "status": "matching",
     "matching_for": [
-      "GFZE01",
-      "GFZP01"
+      "GFZE01"
     ],
+    "mw_version": null,
+    "extra_cflags": [],
     "tu": "rel/main_rel/ghost.c",
     "pool": {
-      "@92": "lbl_1_rodata_6B68"
+      "@96": "lbl_1_rodata_6B68"
     }
   },
+
   {
     "module": "main_rel",
     "source": "rel/main_rel/ghost/fn_1_ED540.c",
