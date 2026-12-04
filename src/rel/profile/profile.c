@@ -270,11 +270,11 @@ struct fn_16_E20_entry {
     u16 unk_0;
     u16 unk_2;
     u8 pad_4[4];
-    volatile u16 unk_8; // fzgx-allow: S2 retail reloads this field on every read
+    u16 unk_8;
     u16 unk_A;
     u8 pad_C[4];
-    volatile u16 unk_10; // fzgx-allow: S2 retail reloads this field on every read
-    volatile u16 unk_12; // fzgx-allow: S2 retail reloads this field on every read
+    u16 unk_10;
+    u16 unk_12;
 };
 
 struct ProfileBss220Elem {
@@ -3314,17 +3314,17 @@ void fn_16_DC8(void) {
 
 /* fzgx:begin fn_16_E20 noprologue */
 /* --- rel/profile/fn_16_E20.c --- */
+#include "game/pad.h"
 
-/* Flag words that retail reloads on every read. */
 struct fn_16_E20_entry {
     u16 unk_0;
     u16 unk_2;
     u8 pad_4[4];
-    volatile u16 unk_8; // fzgx-allow: S2 retail reloads this field on every read
+    u16 unk_8;
     u16 unk_A;
     u8 pad_C[4];
-    volatile u16 unk_10; // fzgx-allow: S2 retail reloads this field on every read
-    volatile u16 unk_12; // fzgx-allow: S2 retail reloads this field on every read
+    u16 unk_10;
+    u16 unk_12;
 };
 struct fn_16_E20_state {
     u8 pad_0[8];
@@ -3352,10 +3352,10 @@ s16 fn_16_E20(void) {
 
     idx = lbl_1_bss_8B614.unk_8;
     v = 0;
-    if ((lbl_1_bss_9F8[idx].unk_10 & 1) || (lbl_1_bss_9F8[idx].unk_12 & 1)) {
+    if (PAD_BIT(lbl_1_bss_9F8[idx].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[idx].unk_12, 0)) {
         v = -1;
     }
-    if (((lbl_1_bss_9F8[idx].unk_10 >> 1) & 1) || ((lbl_1_bss_9F8[idx].unk_12 >> 1) & 1)) {
+    if (PAD_BIT(lbl_1_bss_9F8[idx].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[idx].unk_12, 1)) {
         v++;
     }
     if (v != 0) {
@@ -3388,11 +3388,11 @@ s16 fn_16_E20(void) {
         } while (fn_1_F7BE4(lbl_16_bss_B060[found]) == 0);
         lbl_1_bss_8B614.unk_C = lbl_16_bss_B060[found];
     }
-    if ((lbl_1_bss_9F8[idx].unk_8 >> 9) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[idx].unk_8, 9)) {
         fn_1_A2D84(0xA9010200);
         return -1;
     }
-    if ((lbl_1_bss_9F8[idx].unk_8 >> 8) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[idx].unk_8, 8)) {
         fn_1_A2D84(0xA9010100);
         return 1;
     }
@@ -3433,6 +3433,7 @@ struct State {
     struct Sub subs[3];
 };
 /* held view of the state block (keeps the address a variable, not a constant) */
+/* WARNING: compiler-diff device, not original code: one-field carrier type; plain struct State * locals give 521 diff lines */
 struct StateRef { struct State *p; };
 struct Entry {
     u8 pad0[0x324]; s32 handle; u8 pad328[0x10]; void *objects[5][3]; u8 pad374[8]; u32 items[49];
@@ -20318,11 +20319,13 @@ __declspec(section ".fzgxpool") void fzgx_pool_primer(volatile f32 *o, volatile 
     o[0] = 0.625f;
 }
 
+/* WARNING: compiler-diff device, not original code: 570 diff lines without it */
 #pragma opt_common_subs off
+/* WARNING: compiler-diff device, not original code: 245 diff lines without it */
 #pragma opt_propagation off
+/* WARNING: compiler-diff device, not original code: argument-order helper; the direct fn_800713E0 call gives 132 diff lines */
 static inline void fn_16_1038_call_fn_800713E0(u32 a1, void * a0) { fn_800713E0(a0, a1); }
 void fn_16_1038(void) {
-    u32 *fzgx_value;
     s16 index2;
     struct StateRef state7;
     struct StateRef state6;
@@ -20337,6 +20340,7 @@ void fn_16_1038(void) {
     struct StateRef state2;
     struct StateRef state4;
     struct StateRef state;
+    /* WARNING: compiler-diff device, not original code: one-field carrier; plain s16 index gives 20 diff lines */
     struct { s16 value; } index;
     s16 key;
     struct Params params;
@@ -20442,8 +20446,7 @@ void fn_16_1038(void) {
     lbl_1_bss_8B614.q = 0.5f;
     lbl_1_bss_8B614.r = *(const f32 *)fzgx_pool_table_4;
     lbl_16_bss_154__fzgx_offset_0.depth = 30.0f;
-    fzgx_value = &lbl_1_bss_8B614.flags;
-    *fzgx_value = 0;
+    lbl_1_bss_8B614.flags = 0;
     lbl_1_bss_8B614.flags |= 0x80000000;
     lbl_1_bss_8B614.flags |= 0x10000000;
     lbl_1_bss_8B614.j = 1;
@@ -37389,12 +37392,11 @@ static void fzgx_bss_layout(void) {
 #pragma section code_type ".text"
 
 void fn_16_14D4(void) {
-    struct { struct Bss0 *p; } bssw;
     struct State *state;
-#define bss (bssw.p)
     s16 index;
     struct State *s2;
     s32 busy;
+    /* WARNING: compiler-diff device, not original code: one-field carrier; plain s16 swaps callee-saved r22-r24 (and renumbers the literal pool) */
     struct { s16 v; } ctr; /* loop counter held in a one-member struct */
     int name;
     s16 res;
@@ -37599,17 +37601,22 @@ extern s32 fn_1_12CB04(s16);
 extern void fn_1_48140(int);
 extern void fn_1_80F1C(s32, void *);
 
+/* WARNING: compiler-diff device, not original code: 6 diff lines without it: retail keeps d + 0x2B54 in a register (addi + lwzx), propagation folds it into the load */
 #pragma opt_propagation off
 void fn_16_18CC(void) {
     struct fn_16_18CC_Entry *p;
     struct fn_16_18CC_ProfileHandles *d;
+    /* WARNING: compiler-diff device, not original code: one-field carrier; plain s32 i gives 16 diff lines (callee-saved order), no declaration order of i/idx matches (72 tried) */
     struct { s32 value; } i;
+    /* WARNING: compiler-diff device, not original code: one-field carrier; plain s16 idx gives 18 diff lines (callee-saved order) */
     struct { s16 value; } idx;
     struct fn_16_18CC_lbl_16_bss_220_elem *e;
     /* one-member carriers: a constant address in a plain pointer is rematerialised */
+    /* WARNING: compiler-diff device, not original code: one-field carrier; a plain pointer rematerialises the constant address (1995 diff lines) */
     struct { struct fn_16_18CC_Entry *value; } ent;
     s32 *handles;
     u32 tb;
+    /* WARNING: compiler-diff device, not original code: carrier; passing &p->obj directly gives 40 diff lines (callee-saved order) */
     Sig_fn_1_8F494_Fn1_8F494_Object * lab_t0;
 
     d = (struct fn_16_18CC_ProfileHandles *)((u8 *)&lbl_16_data_0 + 0x80000);
@@ -37685,7 +37692,9 @@ extern struct fn_16_1A24_lbl_16_data_82B34 lbl_16_data_82B34;
 extern s32 fn_1_FA1A8(u32);
 extern void fn_1_933D8(Sig_fn_1_933D8_CarObject *, Sig_fn_1_933D8_EventObject *, u32);
 extern void fn_1_A2D84(u32);
+/* WARNING: compiler-diff device, not original code: 224 diff lines without it (fn_16_1A24 also compiles under fn_16_18CC's opt_propagation off: 16 diff lines without) */
 #pragma opt_common_subs off
+/* WARNING: compiler-diff device, not original code: 1509 diff lines without it */
 #pragma opt_loop_invariants off
 s32 fn_16_1A24(void) {
     struct ProfileBss8B614 *p_lbl_1_bss_8B614;
@@ -37777,10 +37786,6 @@ s32 fn_16_1A24(void) {
 
 /* --- rel/profile/fn_16_1D18.c --- */
 #include "rel/profile/data/lbl_16_data_0.h"
-struct State {
-u8 pad0[12]; s16 index; u8 padE[2];
-f32 a,b,c,d,e,f; s16 g,h; u32 i; s16 selection; u8 pad32[0x1A]; u32 flags; s16 j,k,l; u8 pad56[6]; s32 slot;
-};
 struct Entry {
 u8 pad0[0x324]; s32 handle; u8 pad328[0x10]; void *objects[5][3]; u8 pad374[8]; u32 items[49];
 };
@@ -37795,10 +37800,10 @@ extern void fn_1_80270(void *,void *);
 extern void fn_800713E0(void *,u32);
 extern void fn_1_8019C(void *);
 extern void fn_1_47F74(s32);
+/* WARNING: compiler-diff device, not original code: 1407 diff lines without it (fn_16_1D18 also compiles under fn_16_18CC's opt_propagation off: 1353 diff lines without) */
 #pragma opt_common_subs off
-#define lbl_1_bss_8B614 (*(struct State *)&lbl_1_bss_8B614)
 void fn_16_1D18(void) {
-struct State *state;
+struct ProfileBss8B614 *state;
 u8 *data;
 struct Entry *entry;
 s16 index;
@@ -37810,17 +37815,17 @@ fn_1_435C(lbl_16_bss_150);
 fn_1_4A00(1,15,lbl_16_bss_150);
 lbl_16_bss_B0B4=0;
 *(s32 *)(data+0x2B00)=fn_1_3F8C((const char *)data+0x2D84,fn_16_6B24,NULL,8);
-state=(struct State *)&lbl_1_bss_8B614;
-index=state->index;
+state=&lbl_1_bss_8B614;
+index=state->unk_C;
 lbl_16_bss_21C=-1;
-state->a=pool[0];
-state->b=pool[16];
-state->c=pool[17];
-state->d=pool[0];
-state->e=pool[16];
-state->f=pool[0];
-state->g=330;
-state->h=330;
+state->unk_10=pool[0];
+state->unk_14=pool[16];
+state->unk_18=pool[17];
+state->unk_1C=pool[0];
+state->unk_20=pool[16];
+state->unk_24=pool[0];
+state->unk_28=330;
+state->unk_2A=330;
 offset=index*0x440;
 entry=(struct Entry *)((u8 *)lbl_16_bss_220+offset);
 ((struct Entry *)((u8 *)lbl_16_bss_220+offset))->handle=(s16)fn_1_80CC4(index,0,0,entry);
@@ -37833,28 +37838,27 @@ fn_1_12AB38(data+0x2D24);
 fn_1_80270(&params,entry);
 fn_1_12AB38(data+0x2D30);
 {
-struct State *second = (struct State *)&lbl_1_bss_8B614;
-s32 off = state->index*0x440;
+struct ProfileBss8B614 *second = &lbl_1_bss_8B614;
+s32 off = state->unk_C*0x440;
 u8 *objects = (u8 *)lbl_16_bss_220+0x338;
-fn_800713E0(*(void **)(objects+off+second->slot*12),((struct Entry *)((u8 *)lbl_16_bss_220+off))->items[second->selection]);
-fn_1_8019C(*(void **)(objects+state->index*0x440+second->slot*12));
+fn_800713E0(*(void **)(objects+off+second->unk_5C*12),((struct Entry *)((u8 *)lbl_16_bss_220+off))->items[second->unk_30]);
+fn_1_8019C(*(void **)(objects+state->unk_C*0x440+second->unk_5C*12));
 }
 {
 s32 *handles = (s32 *)(data+0x2B54);
-fn_1_47F74(handles[state->index]);
+fn_1_47F74(handles[state->unk_C]);
 }
-lbl_1_bss_8B614.flags=0;
-lbl_1_bss_8B614.flags|=0x80000000;
-lbl_1_bss_8B614.flags|=0x10000000;
-lbl_1_bss_8B614.j=1;
-lbl_1_bss_8B614.k=0;
-lbl_1_bss_8B614.l=15;
-lbl_1_bss_8B614.i=0;
+lbl_1_bss_8B614.unk_4C=0;
+lbl_1_bss_8B614.unk_4C|=0x80000000;
+lbl_1_bss_8B614.unk_4C|=0x10000000;
+lbl_1_bss_8B614.unk_50=1;
+lbl_1_bss_8B614.unk_52=0;
+lbl_1_bss_8B614.unk_54=15;
+lbl_1_bss_8B614.unk_2C=0;
 }
 /* fzgx:end fn_16_1D18 */
 
 /* fzgx:begin fn_16_1F1C noprologue */
-#undef lbl_1_bss_8B614
 #pragma opt_propagation reset
 /* --- rel/profile/fn_16_1F1C.c --- */
 
@@ -37871,6 +37875,7 @@ struct fn_16_1F1C_lbl_1_bss_8B614 {
 extern s16 lbl_1_bss_96A;
 extern int fn_1_4C10(void);
 
+/* WARNING: compiler-diff device, not original code: fn_16_1F1C compiles under fn_16_1D18's opt_common_subs off (10 diff lines without: lbl_16_bss_21C address/value registers swap) */
 void fn_16_1F1C(void) {
     struct fn_16_1F1C_lbl_1_bss_8B614 *p;
     s32 v;
@@ -37959,6 +37964,7 @@ void fn_16_2054(void) {
 
 /* fzgx:begin fn_16_20F4 noprologue */
 /* --- rel/profile/fn_16_20F4.c --- */
+#include "game/pad.h"
 struct fn_16_20F4_9F8 {
     u16 unk_0;
     u8 pad_2[0x6];
@@ -37990,11 +37996,11 @@ struct fn_16_20F4_BF0 {
 };
 extern struct fn_16_20F4_A48 lbl_1_bss_A48[];
 extern struct fn_16_20F4_BF0 lbl_1_bss_BF0[];
+/* WARNING: compiler-diff device, not original code: 14 diff lines without it */
 #pragma opt_propagation off
+/* WARNING: compiler-diff device, not original code: identity helper; plain pool[n] swaps f0/f1 (4 diff lines), operand-swapped and split spellings also differ */
 static inline const f32 *fn_16_20F4_array_read(const f32 *array) { return array; }
 s32 fn_16_20F4(void) {
-    u16 * p; /* Controller flags are read on each test. */
-    volatile u16 *q;
     s32 idx = lbl_1_bss_8B614.unk_8;
     s16 flag = 0;
     s32 a;
@@ -38012,20 +38018,14 @@ s32 fn_16_20F4(void) {
     v = (v < fn_16_20F4_array_read(pool)[20]) ? fn_16_20F4_array_read(pool)[20]
       : (v > fn_16_20F4_array_read(pool)[21] ? fn_16_20F4_array_read(pool)[21] : v);
     lbl_1_bss_8B614.unk_18 = v;
-    {
-    s32 offset = idx * 20;
-    p = (u16 *)((u8 *)lbl_1_bss_9F8 + offset);
-    p += 4;
-    if ((*p >> 4) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[idx].unk_8, 4)) {
         fn_1_A2D84(0xA9010000);
         lbl_1_bss_8B614.unk_2C = lbl_1_bss_8B614.unk_2C != 1;
     }
-    q = (u16 *)((u32)lbl_1_bss_9F8 + offset + 18);
-    }
-    if ((*q >> 8) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[idx].unk_12, 8)) {
         flag = 1;
     }
-    if ((*q >> 9) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[idx].unk_12, 9)) {
         flag--;
     }
     if (flag != 0) {
@@ -38034,7 +38034,7 @@ s32 fn_16_20F4(void) {
         lbl_1_bss_8B614.unk_30 = t;
         fn_1_A2D84(0xA9010000);
     }
-    if ((*p >> 9) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[idx].unk_8, 9)) {
         fn_1_A2D84(0xA9010000 + 0x200);
         return -1;
     }
@@ -38077,6 +38077,7 @@ struct fn_16_23A8_lbl_1_bss_8B614 {
 };
 
 
+/* WARNING: compiler-diff device, not original code: 10 diff lines without it (lbl_16_bss_21C address/value registers swap) */
 #pragma opt_common_subs off
 void fn_16_23A8(void) {
     u32 v0;
@@ -38369,7 +38370,9 @@ static void fzgx_data_layout_lbl_16_data_82DB0(void) {
 extern const Packet lbl_1_rodata_26F8;
 
 static const f32 prime1=20.0f, prime2=10.0f, prime3=0.6f, prime4=456.0f, prime5=0.125f, prime6=5.0f, prime7=1.4444444f, prime8=1.0f, prime9=46.0f, prime10=52.0f, prime11=0.5f, prime12=71.0f, prime13=22.0f, prime14=98.0f, prime15=93.388237f, prime16=0.76862746f;
+/* WARNING: compiler-diff device, not original code: identity helper; inline array reads give 164 diff lines */
 static inline char * fn_16_2560_array_read(char * *array, s32 index) { return array[index]; }
+/* WARNING: compiler-diff device, not original code: 164 diff lines without it (callee-saved order); an if/else init form gives 933 */
 #pragma opt_dead_assignments off
 void fn_16_2560(s16 input) {
 s16 a=0;
@@ -39176,7 +39179,7 @@ struct fn_16_4490_lbl_1_bss_8B614 {
 extern struct fn_16_4490_lbl_1_bss_8B614 lbl_1_bss_8B614;
 extern u32 lbl_16_data_830C0[][4];
 extern u8 lbl_16_data_83440[];
-extern u32 lbl_1_rodata_26F8;
+extern const struct fn_16_4490_Copy88 lbl_1_rodata_26F8;
 
 const u32 fzgx_pool_pool_0[8] = {0xFFFF0000,0x41A00000,0x41200000,0x3F19999A,0x43E40000,0x3E000000,0x40A00000,0x3FB8E38E};
 #pragma section code_type ".fzgxpool"
@@ -39245,31 +39248,31 @@ void fn_16_4490(s16 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4, f32 arg5, f32 
     char buffer[64];
     struct fn_16_4490_Copy88 packet;
     p_pool = (u8 *)&fzgx_pool_pool_0;
-    packet = *(struct fn_16_4490_Copy88 *)&lbl_1_rodata_26F8;
+    packet = lbl_1_rodata_26F8;
     PW(0)=0x8919;
     PF(4)=(s16)arg1; PF(8)=(s16)arg2; PF(12)=(s16)arg3;
     PF(0x2c)=arg4; PW(0x30)=0x0400000f; (*(void (**)(void))&PW(0x50))=fn_16_2528;
     PW(0x38)=fzgx_pool_pool_f4[0]; PF(0x10)*=arg5; PF(0x14)*=arg5;
     fn_1_4F734((FontDrawPacket *)&packet);
-    packet = *(struct fn_16_4490_Copy88 *)&lbl_1_rodata_26F8;
+    packet = lbl_1_rodata_26F8;
     PW(0)=0x8919;
     PF(4)=(s16)arg1; PF(8)=(s16)arg2; PF(12)=(s16)arg3;
     PF(0x2c)=arg4; PW(0x30)=0x0408000d; (*(void (**)(void))&PW(0x50))=fn_16_2528;
     PW(0x38)=fzgx_pool_pool_f8[0]; PF(0x10)*=arg5; PF(0x14)*=arg5;
     fn_1_4F734((FontDrawPacket *)&packet);
-    packet = *(struct fn_16_4490_Copy88 *)&lbl_1_rodata_26F8;
+    packet = lbl_1_rodata_26F8;
     PW(0)=0x8919;
     PF(4)=(s16)arg1; PF(8)=(s16)arg2; PF(12)=(s16)arg3;
     PF(0x2c)=arg4; PW(0x30)=0x04100007; (*(void (**)(void))&PW(0x50))=fn_16_2528;
     PW(0x38)=fzgx_pool_pool_fc[0]; PF(0x10)*=arg5; PF(0x14)*=arg5;
     fn_1_4F734((FontDrawPacket *)&packet);
-    packet = *(struct fn_16_4490_Copy88 *)&lbl_1_rodata_26F8;
+    packet = lbl_1_rodata_26F8;
     PW(0)=0x8919;
     PF(4)=(s16)arg1; PF(8)=(s16)arg2; PF(12)=(s16)arg3;
     PF(0x2c)=arg4; PW(0x30)=0x04180005; (*(void (**)(void))&PW(0x50))=fn_16_2528;
     PW(0x38)=fzgx_pool_pool_100[0]; PF(0x10)*=arg5; PF(0x14)*=arg5;
     fn_1_4F734((FontDrawPacket *)&packet);
-    packet = *(struct fn_16_4490_Copy88 *)&lbl_1_rodata_26F8;
+    packet = lbl_1_rodata_26F8;
     PW(0)=lbl_16_data_830C0[fn_1_12C930(arg0)][lbl_1_bss_8B614.unk_30];
     PF(4)=(s16)arg1; PF(8)=(s16)arg2; PF(12)=(s16)arg3-1;
     PF(0x2c)=arg4; PW(0x30)=0x0400000a; (*(void (**)(void))&PW(0x50))=fn_16_2528;
@@ -39277,7 +39280,7 @@ void fn_16_4490(s16 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4, f32 arg5, f32 
     PF(0x10)*=arg6; PF(0x14)*=arg6;
     fn_1_4F734((FontDrawPacket *)&packet);
     number=fn_16_4490_number(arg0);
-    packet = *(struct fn_16_4490_Copy88 *)&lbl_1_rodata_26F8;
+    packet = lbl_1_rodata_26F8;
     PW(0)=0x891a;
     PF(4)=fn_16_4490_float(arg1)-(f32)(37.0f*arg5);
     y=fn_16_4490_float(arg2)-(f32)(74.0f*arg5);
@@ -39288,7 +39291,7 @@ void fn_16_4490(s16 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4, f32 arg5, f32 
     fn_16_4490_digits((FontDrawPacket *)&packet,PW(0),number,1);
     fn_1_4F734((FontDrawPacket *)&packet);
     number=fn_16_4490_number(arg0);
-    packet = *(struct fn_16_4490_Copy88 *)&lbl_1_rodata_26F8;
+    packet = lbl_1_rodata_26F8;
     PW(0)=0x891a;
     PF(4)=(s16)arg1-(f32)(26.0f*arg5); PF(8)=y; PF(12)=(s16)arg3;
     PF(0x2c)=arg4; PW(0x30)=0x04000005; (*(void (**)(void))&PW(0x50))=fn_16_2528;
@@ -40098,12 +40101,13 @@ __declspec(section ".fzgxpool") static void fn_16_61D4_fzgx_pool_prime18(void) {
 
 
 
+/* WARNING: compiler-diff device, not original code: operand-order helper; both direct product spellings give 6 diff lines */
 static inline f32 fn_16_61D4_operand(f32 right, f32 left) { return left * right; }
 
 void fn_16_61D4(void) {
-    f32 *fzgx_value;
     ProfilePacket pkt;
     f32 t;
+    /* WARNING: compiler-diff device, not original code: one-field carrier; plain f32 gives 448 diff lines */
     struct { f32 value; } val;
 
     if ((lbl_1_bss_8B614.unk_4c & /* fzgx-allow: A1 flag bit test */ 0x80000000) != 0
@@ -40129,8 +40133,7 @@ void fn_16_61D4(void) {
         pkt.unk_04 = 440.0f;
         pkt.unk_08 = 456.0f;
         pkt.unk_0c = 2.0f;
-        fzgx_value = &pkt.unk_2c;
-        *fzgx_value = 1.0f - val.value;
+        pkt.unk_2c = 1.0f - val.value;
         pkt.unk_30 = 14;
         pkt.unk_10 *= 1.6f;
         pkt.unk_14 *= 1.6f;
