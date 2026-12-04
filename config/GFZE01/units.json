@@ -18059,7 +18059,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/sprite/fn_1_4DCD0.c",
+    "source": "rel/main_rel/sprite.c",
     "symbols": [
       "fn_1_4DCD0",
       "fn_1_4DCE0",
@@ -18158,8 +18158,7 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ],
-    "tu": "rel/main_rel/sprite.c"
+    ]
   },
   {
     "module": "main_rel",
@@ -21104,7 +21103,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp_b/fn_1_1420E0.c",
+    "source": "rel/main_rel/sel_static_disp_b.c",
     "symbols": [
       "fn_1_1420E0",
       "fn_1_1421D8",
@@ -21160,8 +21159,7 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ],
-    "tu": "rel/main_rel/sel_static_disp_b.c"
+    ]
   },
   {
     "module": "main_rel",
