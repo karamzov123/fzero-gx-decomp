@@ -37,6 +37,8 @@ extern void fn_1_4060(void);
 
 extern u16 fn_1_3F8C();
 
+static char lbl_1_data_2CD0[] = "alloc.c";
+
 /* fzgx:begin fn_1_4928 */
 typedef struct {
     u32 unk_00;
@@ -61,11 +63,9 @@ void fn_1_4928(void) {
                 count = entry->unk_08;
                 value = entry->unk_00;
                 if (count == 0) {
-                    OSPanic((const char *)&lbl_1_data_2CD0, 0x15b,
-                                lbl_1_data_2C9C);
+                    OSPanic(lbl_1_data_2CD0, 0x15b, lbl_1_data_2C9C);
                 }
-                fn_80009AA8(value, count, (const char *)&lbl_1_data_2CD0,
-                            0x15b);
+                fn_80009AA8(value, count, lbl_1_data_2CD0, 0x15b);
                 entry->unk_08 = 0;
             }
         }

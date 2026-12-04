@@ -78957,33 +78957,6 @@
     "unit_size": 29320,
     "unit_start": 183400
   },
-  "main_rel:lbl_1_data_2CD0": {
-    "address": 11472,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_1_data_2CD0",
-        "path": "include/rel/main_rel/alloc.h"
-      }
-    ],
-    "definition": "char lbl_1_data_2CD0[8]",
-    "literals": true,
-    "method": "string",
-    "module": "main_rel",
-    "references": [
-      "fn_1_4928"
-    ],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 8,
-    "sha256": "9d7b883fce3795bdb3964d6437c64f04a21d2e11d0e030cf998e416004c8f597",
-    "size": 8,
-    "source": "rel/main_rel/data/lbl_1_data_2CD0.c",
-    "symbol": "lbl_1_data_2CD0",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 11472
-  },
   "main_rel:lbl_1_data_2CD20": {
     "address": 183584,
     "align": 8,
