@@ -8589,7 +8589,7 @@ void fn_1_635BC(Fn1635BCEffect *e) {
     f32 scale;
 
     flags = fn_1_864E8(e->id);
-    /* WARNING: compiler-diff device, not original code: retail li r0,19; rlwnm. comes only from the intrinsic; every shift/mask/rotate spelling folds to rlwinm (153 words) */
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (((flags & 0x8) || (flags & 0x20000)) && PPC_RLWNM(e->flags, 19, 31, 31)) {
         e->timer++;
     } else {
