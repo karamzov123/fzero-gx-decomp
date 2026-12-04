@@ -2223,6 +2223,7 @@ void fn_1_6BFB8(u32 arg0) {
         v4 = LENGTH();
         for (v21.value = 1; v21.value < player_count; v21.value++) {
             fn_1_681C(v21.value, loc_8);
+            /* WARNING: compiler-diff device, not original code: v4 = v4 keeps retail's empty keep path (bge; b), same idiom as fn_1_6F90C */
             v4 < LENGTH() ? (v4 = v4) : (v4 = LENGTH());
         }
         if (v4 > 100.0f) return;
@@ -2442,7 +2443,6 @@ void fn_1_6C87C(Fn1_6C87CCar *car, Fn1_6C87CVec *dir, f32 arg2) {
 }
 #undef RANDF
 #undef CLAMP
-#define lbl_8006D5F0(a, b, c) lbl_8006D5F0((c), (a), (b))
 
 void fn_1_6CF3C(struct fn_1_6CF3C_Arg0 *arg0, struct fn_1_6CF3C_Vec *arg1, f32 arg2, f32 arg3) {
     s16 v0;
@@ -2479,7 +2479,7 @@ void fn_1_6CF3C(struct fn_1_6CF3C_Arg0 *arg0, struct fn_1_6CF3C_Vec *arg1, f32 a
         t2 = __fmadds(v16, v16, t2);
         t2 = lbl_8006D0B4(__fmadds(arg0->unk_48.z, arg0->unk_48.z, t2));
         if (t2 > v6) {
-            lbl_8006D5F0(&arg0->unk_48, &arg0->unk_48, v6);
+            lbl_8006D5F0(v6, &arg0->unk_48, &arg0->unk_48);
         }
         *(struct fn_1_6CF3C_Vec *)(&loc_8.pos) = arg0->unk_3C;
         *(struct fn_1_6CF3C_Vec *)(&loc_8.vel) = arg0->unk_48;
@@ -2496,7 +2496,7 @@ void fn_1_6CF3C(struct fn_1_6CF3C_Arg0 *arg0, struct fn_1_6CF3C_Vec *arg1, f32 a
         v24 = arg3 * ((fn_1_584AC() / 32767.0f) - 0.5);
         loc_8.vel.z = (f32)((f64)loc_8.vel.z + v24);
         t2 = (v7 < 0.2 ? 0.2 : (v7 > 1.3 ? 1.3 : v7));
-        lbl_8006D5F0(arg1, arg1, t2);
+        lbl_8006D5F0(t2, arg1, arg1);
         loc_8.vel.x += arg1->x;
         loc_8.vel.y += arg1->y;
         loc_8.vel.z += arg1->z;
@@ -2517,7 +2517,6 @@ void fn_1_6CF3C(struct fn_1_6CF3C_Arg0 *arg0, struct fn_1_6CF3C_Vec *arg1, f32 a
         v15--;
     }
 }
-#undef lbl_8006D5F0
 /* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2FA4..0x2FBC in retail order (strip_allow.txt). */
 static void effect_car_stripped_1(f32 *f, f64 *d) {
     f32 v[4] = {0.0f, 1.0f, 0.5f, 34.0f};
@@ -4204,6 +4203,7 @@ void fn_1_71768(u32 arg0, u32 arg1) {
     fn_1_681C(v8 & 0xFF, loc_8);
     t5 = fn_1_71768_distance(arg0, loc_8);
     v3 = t5;
+    /* WARNING: compiler-diff device, not original code: v7 = v7 keeps retail's empty keep path (bge; b); v7 = MIN(v7, dist) with the call repeated changes 41 words (same idiom as fn_1_6F90C) */
     v7 < v3 ? (v7 = v7) : (v7 = fn_1_71768_distance(arg0, loc_8));
     v8++;
     }
