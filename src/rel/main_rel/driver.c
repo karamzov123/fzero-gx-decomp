@@ -416,9 +416,7 @@ typedef struct CarR29 {
     f32 unk_14;
 } CarR29;
 
-typedef struct Vec3f {
-    f32 x, y, z;
-} Vec3f;
+#include "game/vec3.h"
 
 typedef struct {
     u32 x;
@@ -531,7 +529,7 @@ u8 pad[8];
 u8 *data;
 } A7B5C_Src;
 
-typedef struct { f32 x, y, z; } fzgx_Vec;
+typedef Vec3 fzgx_Vec;
 
 typedef struct fn_1_A89B0_Obj {
     fzgx_Mtx mtx;           /* 0x000 */
@@ -573,11 +571,6 @@ typedef struct RelModule {
     void *bss;
 } RelModule;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
 extern VIRetraceCallback fn_8001A78C(VIRetraceCallback callback);
 extern VIRetraceCallback fn_8001A7D0(VIRetraceCallback callback);
 extern void fn_1_3920(void);
@@ -764,60 +757,52 @@ typedef struct Entry {
 } Entry;
 
 
-#pragma opt_common_subs off
-static inline Slot * fn_1_A744C_array_read(Slot * *array, s32 index) { return array[index]; }
-void fn_1_A744C(Entry *entries, u32 count) {
+static inline void driver_copy_textures(Entry *entry, s32 variant) {
     char buffer[128];
-    s16 variant;
+    s8 driver;
     s32 j;
-    Entry *subentry;
-    s32 driver;
-    char * lab_t0;
-    s32 variantArg;
-    s8 index;
     Slot *slot;
+    s8 index;
     Resource *resource;
-    s32 variantChoice;
-    u32 i;
-    Entry *entry;
-    char * lab_t0_;
-    fn_80006E10( (const char *)((u32)"chara/"));
-    for (i = 0, entry = entries; i < count; i++, entry = (Entry *)((char *)entry + 0x440)) {
-        variant = entry->unk_3B8 % 4;
-        if (variant != 0) {
-            subentry = entry;
-            variantChoice = variant;
-            variantArg = variant;
-            driver = entry->unk_328;
-            for (j = 0; j < 3; j++, subentry = (Entry *)((char *)subentry + 4)) {
-                slot = fn_1_A744C_array_read(subentry->unk_394, 0);
-                if (slot != 0) {
-                    if (j == 0) {
-                        index = fn_1_12C930(driver);
-                    } else {
-                        index = fn_1_12CCB0(driver, j - 1);
-                    }
-                    if (index >= 0) {
-                        if (variantChoice == 0) {
-                            lab_t0 = buffer;
-                            lab_t0_ = lab_t0;
-                            sprintf(lab_t0_, driver_texture_format, ((char **)lbl_1_data_20D1C)[index]);
-                        } else {
-                            lab_t0 = buffer;
-                            lab_t0_ = lab_t0;
-                            sprintf(lab_t0_, driver_texture_variant_format, ((char **)lbl_1_data_20D1C)[index], variantArg);
-                        }
-                        resource = fn_1_D3884(buffer);
-                        fn_80008BA8( (void *)(u32)(fn_80071470((u32)slot->unk_108->unk_8, 0)), (void *)(u32)((fn_80071470((u32)resource->unk_8, 0))), (fn_80077D40()));
-                        fn_80071718(resource);
-                    }
+
+    driver = entry->unk_328;
+    for (j = 0; j < 3; j++) {
+        slot = entry->unk_394[j];
+        if (slot != NULL) {
+            if (j == 0) {
+                index = fn_1_12C930(driver);
+            } else {
+                index = fn_1_12CCB0(driver, j - 1);
+            }
+            if (index >= 0) {
+                if (variant == 0) {
+                    sprintf(buffer, driver_texture_format, ((char **)lbl_1_data_20D1C)[index]);
+                } else {
+                    sprintf(buffer, driver_texture_variant_format, ((char **)lbl_1_data_20D1C)[index], variant);
                 }
+                resource = fn_1_D3884(buffer);
+                fn_80008BA8((void *)fn_80071470((u32)slot->unk_108->unk_8, 0),
+                            (void *)fn_80071470((u32)resource->unk_8, 0), fn_80077D40(resource));
+                fn_80071718(resource);
             }
         }
     }
-    fn_80006E10( (const char *)((u32)".."));
 }
-#pragma opt_common_subs reset
+
+void fn_1_A744C(Entry *entries, u32 count) {
+    u32 i;
+    Entry *entry;
+    s16 variant;
+
+    fn_80006E10("chara/");
+    for (i = 0, entry = entries; i < count; i++, entry++) {
+        variant = entry->unk_3B8 % 4;
+        if (variant != 0) {
+            driver_copy_textures(entry, variant);
+        }
+    }
+    fn_80006E10("..");
+}
 
 typedef struct {
     u8 pad_0[0x328];
@@ -839,56 +824,11 @@ typedef struct {
     char unk_3c[0x10];
 } Fn1A75dcData;
 
-
-
-#pragma opt_propagation off
-static inline void * fn_1_A75DC_read_pointer_(Fn1A75dcObject * owner) { return owner->unk_394; }
-void fn_1_A75DC(Fn1A75dcObject *obj, void *arg) {
-    s32 i;
-    Fn1A75dcObject *entry;
-    s32 index;
-    s16 lab_t1;
-    struct { void * value; } other;
-    Fn1A75dcResult *result;
-    void *first_value;
-    char buffer[0x80];
-
-    fn_80006E10( (const char *)((u32)"chara/"));
-    index = obj->unk_328;
-    entry = obj;
-    i = 0;
-    while (i < 3) {
-        Fn1A75dcEntry *item = (Fn1A75dcEntry *)fn_1_A75DC_read_pointer_(entry);
-        if (item != 0) {
-            s8 slot;
-            if (((0) == i)) {
-                slot = fn_1_12C930(index);
-            } else {
-                lab_t1 = (i - 1);
-                slot = fn_1_12CCB0(index, lab_t1);
-            }
-            if (slot >= 0) {
-                if ((s32)arg == 0) {
-                    sprintf(buffer, driver_texture_format,
-                        ((char **)lbl_1_data_20D1C)[slot]);
-                } else {
-                    sprintf(buffer, driver_texture_variant_format,
-                        ((char **)lbl_1_data_20D1C)[slot], arg);
-                }
-                result = fn_1_D3884(buffer);
-                other.value = (void *)fn_80077D40(result);
-                first_value = (void *)fn_80071470((u32)result->unk_8, 0);
-                fn_80008BA8( (void *)(u32)(fn_80071470((u32)(item->unk_108)->unk_8, 0)), (void *)((u32)first_value), (u32)other.value);
-                fn_80071718(result);
-            }
-        }
-        i++;
-        entry = (Fn1A75dcObject *)((u8 *)entry + 4);
-    }
-    fn_80006E10( (const char *)((u32)".."));
+void fn_1_A75DC(Entry *obj, s32 variant) {
+    fn_80006E10("chara/");
+    driver_copy_textures(obj, variant);
+    fn_80006E10("..");
 }
-
-#pragma opt_propagation reset
 
 typedef struct FnA7728Resource {
     u8 pad_104[0x104];
@@ -1107,6 +1047,9 @@ u8 pad_5C[0xF74];
 
 
 
+/* WARNING: compiler-diff device, not original code. Propagation only changes the inlined init's 0.0f
+ * (retail keeps it in f0 across all stores, ours f2 with the 0.1f/-0.1f constants below it); plain
+ * literals, assignment chains, an if-chain or switch without the helper all give the same 96 lines. */
 #pragma opt_propagation off
 
 static inline void A7B5C_init(A7B5C_Obj *obj, s8 kind, s8 type, f32 unused) {
@@ -1479,11 +1422,11 @@ void fn_1_A7F84(void *arg0, u32 arg1) {
 
 #pragma opt_propagation reset
 
-static inline s8 tab_index(s8 c) {
+static inline s8 tab_index(s32 c) {
 	const s8 *p = (const s8 *)&lbl_1_data_34348;
 	s32 k;
 	for (k = 0; k < 10; k++) {
-		if (c == *p) {
+		if ((s8)c == *p) {
 			return k;
 		}
 		p++;
@@ -1492,7 +1435,7 @@ static inline s8 tab_index(s8 c) {
 }
 
 
-#pragma opt_loop_invariants off
+
 void fn_1_A8270(struct fn_1_A8270_Arg0 *self, s32 arg1) {
 	s32 i;
 	void **out;
@@ -1500,7 +1443,6 @@ void fn_1_A8270(struct fn_1_A8270_Arg0 *self, s32 arg1) {
 	struct fn_1_A8270_Entry *ent;
 	struct fn_1_A8270_Rec *rec;
 	s32 ok;
-    s32 lab_t0;
 
 	unk_104 = self->unk_104;
 	out = (void **)fn_80077A18();
@@ -1511,8 +1453,7 @@ void fn_1_A8270(struct fn_1_A8270_Arg0 *self, s32 arg1) {
 		if (rec != 0) {
 			lbl_8006D9D8(&self->unk_F0);
 			mathutil_mtxA_rotate_z(self->unk_EE);
-			lab_t0 = self->unk_EA;
-			mathutil_mtxA_rotate_y(lab_t0);
+			mathutil_mtxA_rotate_y(self->unk_EA);
 			mathutil_mtxA_rotate_x(self->unk_EC);
 			if (self->unk_E9 != 0) {
 				lbl_8006E0A4(&lbl_1_data_35654[self->unk_E8 * 12]);
@@ -1546,7 +1487,7 @@ void fn_1_A8270(struct fn_1_A8270_Arg0 *self, s32 arg1) {
 	}
 	lbl_8006DB30();
 }
-#pragma opt_loop_invariants reset
+
 
 typedef struct FnA8528Object {
     u8 pad_ea[0xea];
@@ -1779,42 +1720,17 @@ void fn_1_A8834(FnA8834Camera *cam, FnA8834Vehicle *veh) {
 }
 
 #include "mathutil_lc.h"
+#include "mathutil_mtxA_set_translate.h"
+#include "mathutil_mtxA_translate_col.h"
 /* primes the shared literal pool lbl_1_rodata_4A28 in retail order */
 
 #define MTXA (mathutilData->mtxA)
-
-/* Keep the source translation loads ordered before locked-cache writes. */
-static inline void mtxA_set_translate(volatile fzgx_Vec *p) {
-    MTXA[0][3] = p->x;
-    MTXA[1][3] = p->y;
-    MTXA[2][3] = p->z;
-}
-
-static inline void mtxA_translate_x(f32 scale) {
-    f32 x;
-    f32 y;
-    f32 z;
-    x = MTXA[0][0];
-    y = MTXA[1][0];
-    z = MTXA[2][0];
-    x = x * scale + MTXA[0][3];
-    y = y * scale + MTXA[1][3];
-    z = z * scale + MTXA[2][3];
-    MTXA[0][3] = x;
-    MTXA[1][3] = y;
-    MTXA[2][3] = z;
-}
-#pragma opt_propagation off
-#pragma opt_lifetimes off
 
 void fn_1_A89B0(fn_1_A89B0_Obj *obj, fn_1_A89B0_Arg1 *arg1, s32 side) {
     fzgx_Vec tip;
     fzgx_Vec dir;
     fzgx_Vec bend;
     fzgx_Vec mid;
-    f32 tz;
-    f32 ty;
-    f32 tx;
     f32 a;
     f32 b;
     f32 scale;
@@ -1831,8 +1747,6 @@ void fn_1_A89B0(fn_1_A89B0_Obj *obj, fn_1_A89B0_Arg1 *arg1, s32 side) {
     f32 lenDiff;
     f32 dist;
     f32 distsq;
-    f32 tipz;
-    f32 tipy;
     f32 delta;
 
     if (arg1 != NULL) {
@@ -1876,29 +1790,21 @@ void fn_1_A89B0(fn_1_A89B0_Obj *obj, fn_1_A89B0_Arg1 *arg1, s32 side) {
     lbl_8006DB74(vec);
 
     lbl_8006D758();
-    /* Keep the source translation loads ordered before locked-cache writes. */
-    tx = ofs->x;
-    ty = ofs->y;
-    tz = ofs->z;
-    MTXA[0][3] = tx;
-    MTXA[1][3] = ty;
-    MTXA[2][3] = tz;
-    mtxA_translate_x(scale);
+    mathutil_mtxA_set_translate(ofs);
+    mathutil_mtxA_translate_x(scale);
     mathutil_mtxA_rotate_z((182.04445f * (-60.0f * v)));
     lbl_8006E0B4(-scale, 0.0f, 0.02f);
     psvec_set(&tip.x, MTXA[2][3], MTXA[1][3], MTXA[0][3]);
     m2 = &obj->joints[j2][0][0];
     lbl_8006DBAC(vec);
 
-    tipy = tip.y;
-    tipz = tip.z;
-    distsq = tip.x;
-    dir.x = delta = distsq - (*((fzgx_Mtx *)lbl_801A6D00))[0][3];
-    distsq = (delta * delta);
-    dir.y = delta = tipy - (*((fzgx_Mtx *)lbl_801A6D00))[1][3];
-    distsq = delta * delta + distsq;
-    dir.z = delta = tipz - (*((fzgx_Mtx *)lbl_801A6D00))[2][3];
-    dist = lbl_8006D0B4(delta * delta + distsq);
+    dir.x = delta = tip.x - (*((fzgx_Mtx *)lbl_801A6D00))[0][3];
+    distsq = delta * delta;
+    dir.y = delta = tip.y - (*((fzgx_Mtx *)lbl_801A6D00))[1][3];
+    distsq += delta * delta;
+    dir.z = delta = tip.z - (*((fzgx_Mtx *)lbl_801A6D00))[2][3];
+    distsq += delta * delta;
+    dist = lbl_8006D0B4(distsq);
     lbl_8006D668(&dir);
     fn_1_44884( (Vec3 *)(void *)(&dir));
 
@@ -1907,12 +1813,12 @@ void fn_1_A89B0(fn_1_A89B0_Obj *obj, fn_1_A89B0_Arg1 *arg1, s32 side) {
     lenDiff = r1sq - (obj->len2 * obj->len2);
     x = (lenDiff + (f32)(dist * dist)) / (2.0f * dist);
     if (r1 > x) {
-        distsq = lbl_8006D0B4(r1sq - (f32)(x * x));
+        y = lbl_8006D0B4(r1sq - (f32)(x * x));
     } else {
-        distsq = 0.0f;
+        y = 0.0f;
         x = r1;
     }
-    y = -distsq;
+    y = -y;
     lbl_8006E1F0(&bend, x, y, 0.0f);
     mid.x = vec[3] + bend.x;
     mid.y = vec[7] + bend.y;
@@ -1926,7 +1832,7 @@ void fn_1_A89B0(fn_1_A89B0_Obj *obj, fn_1_A89B0_Arg1 *arg1, s32 side) {
     bend.z = tip.z - mid.z;
     lbl_8006D668(&bend);
     fn_1_44884( (Vec3 *)(void *)(&bend));
-    mtxA_set_translate(&mid);
+    mathutil_mtxA_set_translate(&mid);
     lbl_8006DB74(m2);
     lbl_8006DB30();
 }
