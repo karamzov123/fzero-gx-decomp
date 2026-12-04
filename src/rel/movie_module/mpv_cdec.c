@@ -565,9 +565,7 @@ void fn_12_86B8(void *arg0) {
 /* --- rel/movie_module/fn_12_873C.c --- */
 typedef struct fn_12_873C_MovieModule {
     u8 _pad110[0x110];
-    u32 field_110;
-    u8 _pad114[4];
-    u32 field_118;
+    MovieDecodeContext_u1 decode;
     u8 _pad11c[0x128];
     u32 field_244;
     u8 _pad248[0xc];
@@ -579,17 +577,15 @@ typedef struct fn_12_873C_MovieModule {
 } fn_12_873C_MovieModule;
 
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off for fn_12_873C and fn_12_879C (17 diff lines each region without it). */
-#pragma opt_propagation off
 void fn_12_873C(fn_12_873C_MovieModule *module) {
-    u32 *field110 = &module->field_110;
+    MovieDecodeContext_u1 *context = &module->decode;
     u32 value;
 
-    fn_12_847C(module, module->field_118, (s32 *)(void *)(&value), (u8 *)(void *)(&module->field_244), (s32 *)(void *)(&module->field_2e4));
+    fn_12_847C(module, (u32)context->data, (s32 *)&value, (u8 *)&module->field_244, (s32 *)&module->field_2e4);
     {
         u32 old_value = module->field_254;
         module->field_254 = old_value + 0x180;
-        fn_12_8344( (f64 *)(u32)(old_value), (MovieDecodeContext_u1 *)(u32 *)(field110), module->field_314);
+        fn_12_8344((f64 *)old_value, context, module->field_314);
     }
 }
 
@@ -597,9 +593,7 @@ void fn_12_873C(fn_12_873C_MovieModule *module) {
 /* --- rel/movie_module/fn_12_879C.c --- */
 typedef struct MovieModule_u2 {
     u8 _pad110[0x110];
-    u32 field_110;
-    u8 _pad114[4];
-    u32 field_118;
+    MovieDecodeContext_u1 decode;
     u8 _pad11c[0x118];
     u32 field_234;
     u8 _pad238[0x1c];
@@ -611,24 +605,21 @@ typedef struct MovieModule_u2 {
 } MovieModule_u2;
 
 void fn_12_879C(MovieModule_u2 *module) {
-    u32 *field110 = &module->field_110;
+    MovieDecodeContext_u1 *context = &module->decode;
     u32 value;
 
-    fn_12_847C(module, module->field_118, (s32 *)(void *)(&value), (u8 *)(void *)(&module->field_234), (s32 *)(void *)(&module->field_2c0));
+    fn_12_847C(module, (u32)context->data, (s32 *)&value, (u8 *)&module->field_234, (s32 *)&module->field_2c0);
     {
         u32 old_value = module->field_254;
         module->field_254 = old_value + 0x180;
-        fn_12_8344( (f64 *)(u32)(old_value), (MovieDecodeContext_u1 *)(u32 *)(field110), module->field_314);
+        fn_12_8344((f64 *)old_value, context, module->field_314);
     }
 }
-#pragma opt_propagation reset
 
 /* --- rel/movie_module/fn_12_87FC.c --- */
 typedef struct fn_12_87FC_MovieModule {
     u8 _pad0[0x110];
-    u32 field_110;
-    u8 _pad114[0x4];
-    u32 field_118;
+    MovieDecodeContext_u1 decode;
     u8 _pad11c[0x118];
     u8 field_234[0x20];
     u32 field_254;
@@ -637,25 +628,19 @@ typedef struct fn_12_87FC_MovieModule {
     u32 field_314;
 } fn_12_87FC_MovieModule;
 
-
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off for fn_12_87FC (2 diff lines without it: mr r6,r31 scheduled before addi r30; 6 declaration/carrier variants tried). */
-#pragma opt_dead_assignments off
 void fn_12_87FC(fn_12_87FC_MovieModule *module) {
-    u8 local[8];
+    struct fn_12_7E58_b block;
     u8 *field_234 = module->field_234;
-    u8 *field_110 = (u8 *)module + 0x110;
-    void * lab_t2;
-    lab_t2 = local;
-    fn_12_847C(module, module->field_118, (s32 *)(void *)(lab_t2), (u8 *)(void *)(field_234), (s32 *)(void *)((u8 *)module + 0x2c0));
+    MovieDecodeContext_u1 *context = &module->decode;
+
+    fn_12_847C(module, (u32)context->data, (s32 *)&block, field_234, (s32 *)module->field_2c0);
     {
         u32 value = module->field_254;
         module->field_254 = value + 0x180;
-        fn_12_8344( (f64 *)(u32)(value), (MovieDecodeContext_u1 *)(void *)(field_110), module->field_314);
+        fn_12_8344((f64 *)value, context, module->field_314);
     }
-    fn_12_7E58( (struct fn_12_7E58_a *)(void *)(*(void **)(field_110 + 8)), (struct fn_12_7E58_b *)(void *)(local), (struct fn_12_7E58_c_u0 *)(void *)(field_234 + 0x10));
+    fn_12_7E58((struct fn_12_7E58_a *)context->data, &block, (struct fn_12_7E58_c_u0 *)(field_234 + 0x10));
 }
-
-#pragma opt_dead_assignments reset
 
 /* --- rel/movie_module/fn_12_8878.c --- */
 static inline void decode8(u8 *dst, const s16 *source, const u8 *table) {
