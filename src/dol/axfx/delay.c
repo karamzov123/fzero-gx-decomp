@@ -164,18 +164,12 @@ void fn_80025C28(AXFXDelay *state) {
     fn_80025A24(state);
 }
 
-#pragma opt_propagation off
 s32 fn_80025C70(AXFXDelay *arg0) {
-    u32 v0;
-    u32 v1;
-    u32 t0;
+    BOOL t0;
 
     t0 = OSDisableInterrupts();
-    v0 = arg0->unk_30;
-    v1 = t0;
-    if (v0 != 0) {
-        v1 = v0;
-        ((AXFXFreeFn)lbl_801A64FC)(v0);
+    if (arg0->unk_30 != 0) {
+        ((AXFXFreeFn)lbl_801A64FC)(arg0->unk_30);
     }
     if (arg0->unk_34 != 0) {
         ((AXFXFreeFn)lbl_801A64FC)(arg0->unk_34);
@@ -186,4 +180,3 @@ s32 fn_80025C70(AXFXDelay *arg0) {
     OSRestoreInterrupts(t0);
     return 1;
 }
-#pragma opt_propagation reset
