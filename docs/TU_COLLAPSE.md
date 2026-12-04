@@ -1606,6 +1606,12 @@ At base `e4c749373`, the retail TU map and accepted split agree on `.text 0x7EB8
 
 The direct and previous generated MWCC objects have identical allocated sections and relocations. The USA retail comparison verifies 246 function extents, 63,768 text bytes, 2,077 text relocations, 260 read-only-data relocations, and 299 initialized-data relocations. The four literal-order helpers and `depth_fade_far` account for 156 extra unreferenced text bytes in both MWCC objects. The source bodies, compiler devices, assembly and data ownership are unchanged; in particular, the literal-order devices remain open. PAL and Japan retain retail selection, all 48 regional DTK hashes passed, and lint reported zero findings.
 
+### `effect.c` and `game.c` build directly in USA
+
+At base `e181f86f5`, the existing TU map and retail split agree on the two text ranges: `effect.c` at `0x584AC..0x680F8` (190 functions), and `game.c` at `0x2C768..0x40F54` (158 functions). Both now build from their tracked sources with unchanged GC/1.3.2 profiles and unchanged text, read-only data, initialized data, and BSS ownership. PAL and Japan still select retail for these units.
+
+The direct MWCC objects match the generated baselines in every allocated section and relocation. After accounting for 4,480 bytes in 19 out-of-line `game.c` helpers absent from retail, all 348 retail function extents, 148,536 instruction bytes, and 5,366 resolved relocations match. Section comparison also accounted for four read-only and four BSS tail bytes in `effect.c` and seven initialized-data tail bytes in `game.c`. All three regional builds, 48 independent DTK hashes, and lint passed. No assembly or compiler-device changes were made. The effect TU's candidate data anchor in the TU map is not its verified owned data range; this build change does not resolve that discrepancy.
+
 ### `bg_aur.c` takes its retail boundary and builds whole in all regions
 
 `bg_aur.c` now spans `.text` 0x150500..0x151AF0 (19 functions), `.rodata` 0xCF40..0xD048 and `.data` 0x463C8..0x46408, as one direct GC/1.3.2 unit with `-fp_contract off`. Previously this file held 0x15176C..0x153988. Eight functions came from `sel_static_disp_c.c`'s 0x14FDAC unit, and eleven came from its 0x1507C4, 0x150D3C, 0x150ED0, 0x151054 and 0x151668 units. Most of that code sat behind pool maps and `.fzgxpool` primers.

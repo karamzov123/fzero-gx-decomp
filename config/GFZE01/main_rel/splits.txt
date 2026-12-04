@@ -524,7 +524,7 @@ rel/main_rel/effect_car.c:
 rel/main_rel/sel_static_disp/fn_1_13B24C.c:
 	.text       start:0x0013B24C end:0x0013B548 align:4
 
-rel/main_rel/game/fn_1_2C768.c:
+rel/main_rel/game.c:
 	.text       start:0x0002C768 end:0x00040F54 align:4
 	.rodata     start:0x00000BD8 end:0x00000F30 align:8
 	.data       start:0x00005730 end:0x00006640 align:8
@@ -895,7 +895,7 @@ rel/main_rel/sel_static_disp_c/fn_1_14DEC8.c:
 rel/main_rel/sel_static_disp_c/fn_1_14D994.c:
 	.text       start:0x0014D994 end:0x0014DB48 align:4
 
-rel/main_rel/effect/fn_1_584D4.c:
+rel/main_rel/effect.c:
 	.text       start:0x000584AC end:0x000680F8 align:4
 	.rodata     start:0x00002950 end:0x00002D70 align:8
 	.data       start:0x0001C698 end:0x0001D8A8 align:8
