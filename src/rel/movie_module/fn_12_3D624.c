@@ -43,6 +43,7 @@ static void fzgx_bss_layout(void) {
 
 /* Fills five 256-entry float tables with scaled (i - 16) and (i - 128) values for i = 0..255,
  * after copying the word at lbl_12_data_E98 to the word after them. */
+/* WARNING: compiler-diff device, not original code: opt_propagation off (18 diff lines without it: y and the 1.164f/bias FPRs renumber; dropping y, its declaration position and the store order tried). */
 #pragma opt_propagation off
 void fn_12_3D624(void) {
     s32 i;
