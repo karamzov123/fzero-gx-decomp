@@ -6,7 +6,7 @@
 
 
 #pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_1_data_2CD8 __attribute__((aligned(8))) = 0x000000FFU;
+__declspec(section ".data") GXColor lbl_1_data_2CD8 __attribute__((aligned(8))) = { 0x00U, 0x00U, 0x00U, 0xFFU };
 #pragma explicit_zero_data reset
 
 #pragma explicit_zero_data on
@@ -17,7 +17,7 @@ __declspec(section ".data") Obj_1_data_2CDC lbl_1_data_2CDC __attribute__((align
     0x00U,
     0x0000U,
     -1,
-    0x000000FFU,
+    { 0x00U, 0x00U, 0x00U, 0xFFU },
     0x00000000U
 };
 #pragma explicit_zero_data reset
