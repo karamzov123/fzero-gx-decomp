@@ -1045,7 +1045,9 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/font_b_regional.c",
     "pool": {
-      "@27": "lbl_1_rodata_2758"
+      "@34": "lbl_1_rodata_2758",
+      "@31": "lbl_1_rodata_2750",
+      "@32": "lbl_1_rodata_27A4"
     },
     "matching_for": [
       "GFZJ01",

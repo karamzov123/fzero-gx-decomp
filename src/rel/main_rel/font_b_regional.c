@@ -714,16 +714,12 @@ void fn_1_50164(f32 a, f32 b, f32 c, f32 d) {
 
 struct Pkt88 { u32 words[22]; };
 
-extern const f32 lbl_1_rodata_2750;
-extern const f32 lbl_1_rodata_27A4;
 extern const f64 lbl_1_rodata_2758;
 extern u16 fn_1_48690(u32);
 extern u16 fn_1_486C4(u32);
 extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
 extern int fn_1_4F734(FontDrawPacket *);
 
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
 void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
     struct Pkt88 loc_8;
     f32 temp_f31;
@@ -738,6 +734,7 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
     f32 half;
     f32 temp_f24;
     f32 temp_f23;
+    f32 inner_h;
     f32 var_f22;
     f32 temp_f30;
     u32 temp_r4;
@@ -748,8 +745,8 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
     temp_f24 = (fn_1_486C4((*(u32 *)(arg0))) - farg4) - farg5;
     temp_f25 = (temp_f23 - farg2) - farg3;
     temp_f26 = (farg0 - farg2) - farg3;
-    temp_f23 = (farg1 - farg4) - farg5;
-    if (farg0 <= lbl_1_rodata_2750 || farg1 <= lbl_1_rodata_2750 || temp_f25 <= lbl_1_rodata_2750 || temp_f24 <= lbl_1_rodata_2750 || temp_f26 <= lbl_1_rodata_2750 || temp_f23 <= lbl_1_rodata_2750 || farg2 < lbl_1_rodata_2750 || farg3 < lbl_1_rodata_2750 || farg4 < lbl_1_rodata_2750 || farg5 < lbl_1_rodata_2750) {
+    inner_h = (farg1 - farg4) - farg5;
+    if (farg0 <= 0.0f || farg1 <= 0.0f || temp_f25 <= 0.0f || temp_f24 <= 0.0f || temp_f26 <= 0.0f || inner_h <= 0.0f || farg2 < 0.0f || farg3 < 0.0f || farg4 < 0.0f || farg5 < 0.0f) {
         return;
     }
     {
@@ -761,7 +758,7 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
             var_f22 = *(f32 *)((u8 *)(arg0) + 4);
             break;
         case 2:
-            half = farg0 * lbl_1_rodata_27A4;
+            half = farg0 / 2.0f;
             var_f22 = (*(f32 *)((u8 *)(arg0) + 4)) - half;
             break;
         case 3:
@@ -775,7 +772,7 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
             var_f30 = *(f32 *)((u8 *)(arg0) + 8);
             break;
         case 2:
-            half = farg1 * lbl_1_rodata_27A4;
+            half = farg1 / 2.0f;
             var_f30 = (*(f32 *)((u8 *)(arg0) + 8)) - half;
             break;
         case 3:
@@ -809,7 +806,7 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
         fn_1_4F734((FontDrawPacket *)((FontDrawPacket *) &loc_8));
         loc_8 = *(struct Pkt88 *)(arg0);
         fn_1_51678((FontDrawPacket *)((FontDrawPacket *) &loc_8), (*(u32 *)(arg0)), (0), farg4, farg2, temp_f24);
-        temp_f28 = temp_f23 / temp_f24;
+        temp_f28 = inner_h / temp_f24;
         (*(f32 *)((u8 *)(&loc_8) + 4)) = var_f22;
         temp_f30 = var_f30 + farg4;
         (loc_8.words)[0xC] &= 0xFFFFFFF0;
@@ -834,7 +831,7 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
         loc_8 = *(struct Pkt88 *)(arg0);
         temp_f28_2 = farg4 + temp_f24;
         fn_1_51678((FontDrawPacket *)((FontDrawPacket *) &loc_8), (*(u32 *)(arg0)), (0), temp_f28_2, farg2, farg5);
-        temp_f30_2 = temp_f23 + temp_f30;
+        temp_f30_2 = inner_h + temp_f30;
         (*(f32 *)((u8 *)(&loc_8) + 4)) = var_f22;
         (*(f32 *)((u8 *)(&loc_8) + 8)) = temp_f30_2;
         (loc_8.words)[0xC] &= 0xFFFFFFF0;
@@ -854,9 +851,7 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
         fn_1_4F734((FontDrawPacket *)((FontDrawPacket *) &loc_8));
     }
 }
-#pragma opt_lifetimes reset
 
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_50190 */
 
 /* fzgx:begin fn_1_508C4 */
