@@ -162,12 +162,7 @@ extern Obj_10_bss_55670 lbl_10_bss_55670;
 // lbl_10_bss_49384: .bss size 0x4, 2 refs from sel.c
 extern u32 lbl_10_bss_49384;
 
-// lbl_10_bss_51752: .bss size 0x36, 2 refs from sel.c
-typedef struct {
-    u16 unk_0;  // 2 loads, 0 stores
-    u8 pad_2[0x34];
-} Obj_10_bss_51752;
-extern Obj_10_bss_51752 lbl_10_bss_51752;
+extern u16 lbl_10_bss_51752;
 
 // lbl_10_bss_51750: .bss size 0x1, 2 refs from sel.c
 extern u8 lbl_10_bss_51750;
@@ -1519,11 +1514,7 @@ struct fn_10_1615C_Widths { u16 v[7]; };
 struct fn_10_1615C_Steps { u16 v[6]; };
 /* fn_10_1615C */
 struct fn_10_1615C_Lengths { s32 v[7]; };
-/* fn_10_1615C */
-typedef struct lbl_10_bss_51752_t {
-    u16 unk_0;
-    u8 pad_2[0x34];
-} lbl_10_bss_51752_t;
+
 /* fn_10_175F0 */
 typedef struct { u8 pad[0x90]; s16 unk_90; u16 pad92; u32 unk_94; } Panel175F0;
 /* fn_10_1772C */
@@ -3751,7 +3742,6 @@ extern void fn_10_1772C(void);
 extern void fn_10_17814(s32 arg0);
 extern void fn_10_17E44(const struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1, s32 arg2);
 extern u16 fn_1_A5D88(void);
-extern u16 lbl_10_bss_51750__fzgx_offset_2[27];
 extern u8 lbl_10_data_601C[];
 extern u8 lbl_10_data_6028[];
 extern u8 lbl_10_data_6038[];
@@ -7390,8 +7380,8 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
 
     color = bannerColor;
     y = 38;
-    if (lbl_1_bss_8B3A0.unk_0 != 2 && lbl_1_bss_8B3A0.unk_0 != 10 && lbl_10_bss_51752.unk_0 != 0) {
-        y += (60 - lbl_10_bss_51752.unk_0) << 1;
+    if (lbl_1_bss_8B3A0.unk_0 != 2 && lbl_1_bss_8B3A0.unk_0 != 10 && lbl_10_bss_51752 != 0) {
+        y += (60 - lbl_10_bss_51752) << 1;
         y = y <= 168 ? y : 168;
     }
     if (lbl_10_bss_5174E != 0) {
@@ -7778,7 +7768,7 @@ void fn_10_1772C(void) {
     int i;
     struct fn_10_1772C_SelEntry entry;
 
-    if (lbl_10_bss_51750__fzgx_offset_2[0] == 0) {
+    if (lbl_10_bss_51752 == 0) {
         for (i = 0; i < 4; i++) {
             entry.even = ((i % 2) == 0);
             entry.divisible = ((i % 3) == 0);

@@ -196,12 +196,7 @@ extern u32 lbl_10_bss_49384;
 // lbl_10_data_1038: .data size 0x4, 2 refs from sel.c (own data block)
 extern u32 lbl_10_data_1038;
 
-// lbl_10_bss_51752: .bss size 0x36, 2 refs from sel.c
-typedef struct {
-    u16 unk_0;  // 2 loads, 0 stores
-    u8 pad_2[0x34];
-} Obj_10_bss_51752;
-extern Obj_10_bss_51752 lbl_10_bss_51752;
+extern u16 lbl_10_bss_51752;
 
 // lbl_10_bss_51750: .bss size 0x1, 2 refs from sel.c
 extern u8 lbl_10_bss_51750;

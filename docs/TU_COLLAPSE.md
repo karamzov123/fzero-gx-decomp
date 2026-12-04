@@ -1922,6 +1922,12 @@ Uncertain:
 - `winning_stripped_suffix` (`9.0f`/`1.04f` at `.rodata 0xFC..0x100`) and `sel_stripped_rodata_28` (`u32->f64` constant at `.rodata 0x28`) remain open marked devices until the stripped code that originally emitted them is recovered.
 - `sel_b.c` (`GC/2.5`, 11 `.fzgxpool` primers, `lbl_10_bss_51750__fzgx_offset_2`) remains open.
 
+### `sel_b.c` builds directly without a pool remap in USA
+
+At base `7609c1c5b`, the HA/LO pair in `fn_10_1772C` targets `.bss +0x51752`, which `sel.c` already owns as a two-byte countdown. Replace the out-of-bounds neighbor view (`0x51750 + 2`) and the competing 54-byte consumer declaration with the real `u16` object. The other map was a self-binding of the existing `.rodata +0x158` definition; ordinary MWCC production preserves the section without it. The 91-function unit now compiles from tracked `sel_b.c` without generation or `mwcc_pool`, and the split ranges and GC/2.5 flags are unchanged.
+
+The USA comparison verifies 90,648 instruction bytes and all 4,718 resolved retail relocations. The new object preserves the previous production payload and bindings outside the discarded primer section, after equating the old timer addend with the native symbol. The neighboring `sel.c` object is byte-identical. The linker still discards `.fzgxpool`; the 11 existing source primers were not removed, and their literal-layout dependencies remain open. PAL and Japan retain their existing selection. All three builds and 48 independent DTK hashes passed; lint reported zero findings.
+
 ### Direct TU builds for `car_colchg`, `pilotpoint`, `replay`, `story`, and `option/name_entry`, plus `profile.rel` 2-TU boundary
 
 Five already-consolidated zero-pool, zero-data-unit TUs now compile directly from source (194 functions across 5 RELs):

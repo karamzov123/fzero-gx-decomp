@@ -33836,7 +33836,7 @@
   },
   {
     "module": "sel",
-    "source": "rel/sel/sel_b/fn_10_D044.c",
+    "source": "rel/sel/sel_b.c",
     "symbols": [
       "fn_10_D044",
       "fn_10_D5D4",
@@ -33938,14 +33938,6 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ],
-    "tu": "rel/sel/sel_b.c",
-    "pool": {
-      "lbl_10_bss_51750__fzgx_offset_2": "lbl_10_bss_51750+0x2",
-      "lbl_10_rodata_158": "lbl_10_rodata_158"
-    },
-    "own": [
-      "lbl_10_rodata_158"
     ]
   },
   {
