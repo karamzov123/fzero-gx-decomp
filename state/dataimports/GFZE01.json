@@ -41447,32 +41447,6 @@
     "unit_size": 24,
     "unit_start": 576040
   },
-  "main_rel:lbl_1_bss_8E3C8": {
-    "address": 582600,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u8 lbl_1_bss_8E3C8[8]",
-        "path": "src/rel/main_rel/custom_memcard.c"
-      }
-    ],
-    "definition": "u8 lbl_1_bss_8E3C8[8]",
-    "method": "declared-bss",
-    "module": "main_rel",
-    "references": [
-      "fn_1_131C08"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 8,
-    "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-    "size": 8,
-    "source": "rel/main_rel/data/lbl_1_bss_8E3C8.c",
-    "symbol": "lbl_1_bss_8E3C8",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 582600
-  },
   "main_rel:lbl_1_bss_8E3D0": {
     "address": 582608,
     "align": 16,

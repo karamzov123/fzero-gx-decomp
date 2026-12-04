@@ -360,7 +360,6 @@ typedef struct Sig_fn_1_FCFA4_CasObj {
 extern int fn_1_D6698(void);
 extern int fn_1_D66B0(void);
 extern u32 lbl_801A66A0;
-extern u8 lbl_1_bss_8E3C8[8];
 extern s16 lbl_1_bss_96A;
 extern void *lbl_801A6D00;
 extern const f32 lbl_1_rodata_8620;
@@ -386,17 +385,20 @@ extern void fn_1_FCFA4(Sig_fn_1_FCFA4_CasObj *);
 extern void fn_1_FD27C(Sig_fn_1_FCFA4_CasObj *, Sig_fn_1_FCFA4_CasEntry *);
 extern void fn_1_FDD7C(Sig_fn_1_FCFA4_CasObj *, Sig_fn_1_FCFA4_CasEntry *);
 
+/* Unsigned preview angles, indexed by player slot. */
+u16 lbl_1_bss_8E3C8[4] __attribute__((aligned(8)));
+
 static inline void fn_1_131C08_update(u32 index, s32 active)
 {
     if (active == 0) {
-        ((u16 *)lbl_1_bss_8E3C8)[index] = (lbl_1_rodata_8620 * (lbl_801A66A0 % 360));
+        lbl_1_bss_8E3C8[index] = (lbl_1_rodata_8620 * (lbl_801A66A0 % 360));
     } else {
-        u16 *angles = (u16 *)lbl_1_bss_8E3C8;
-        s32 angle = angles[index];
+        u16 *slot = &lbl_1_bss_8E3C8[index];
+        s32 angle = *slot;
         if (angle < 0x7555) {
-            angles[index] = ((u32)angle + lbl_1_rodata_8628 * (lbl_1_rodata_8630 - (u32)angle));
+            *slot = ((u32)angle + lbl_1_rodata_8628 * (lbl_1_rodata_8630 - (u32)angle));
         } else {
-            angles[index] = ((u32)angle + lbl_1_rodata_8628 * (lbl_1_rodata_8634 - (u32)angle));
+            *slot = ((u32)angle + lbl_1_rodata_8628 * (lbl_1_rodata_8634 - (u32)angle));
         }
     }
 }
@@ -483,7 +485,7 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
     }
     lbl_8006D758();
     mathutil_mtxA_rotate_x(0xEAAA);
-    mathutil_mtxA_rotate_y((s16)((u16 *)lbl_1_bss_8E3C8)[v12]);
+    mathutil_mtxA_rotate_y((s16)lbl_1_bss_8E3C8[v12]);
     lbl_8006E14C(lbl_1_rodata_8638);
     lbl_8006DB74((u8 *)lbl_801A6D00 + 0x60);
     lbl_8006DB74(matrix);

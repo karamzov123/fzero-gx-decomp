@@ -1826,6 +1826,14 @@ Uncertain:
 - `fn_1_1310B8`'s existing `#pragma peephole off`, `fn_1_131620`'s existing one-field `i` carrier, and `custom_memcard_bss_order` remain open devices.
 - `custom_memcard_b.c` `.rodata` ownership (slicing `lbl_1_rodata_83C0.c`) remains open.
 
+#### `custom_memcard_b.c` owns the preview angle array
+
+In USA retail, `fn_1_131C08` materializes `.bss +0x8E3C8` five times. Its indexed stores (`sthx`) and unsigned loads (`lhzx`) scale the player index by two, and its final read sign-extends the halfword before calling `mathutil_mtxA_rotate_y`. The retail object is eight bytes, immediately after `custom_memcard.c`'s BSS and before the next object at `0x8E3D0`. Both update paths and the rotation read now use the same four-element `u16` array defined in `custom_memcard_b.c`. One standalone BSS import and its provenance record are retired; no function boundary or assembly source changed.
+
+With `GC/1.3.2 -fp_contract off`, the first typed-array probe preserved the 8-byte BSS layout but exchanged two registers in both inlined update paths (18 changed instruction words), failing the USA `main_rel` hash. Taking the address of the selected slot for the read-modify-write retained retail allocation without a cast or compiler directive. The compiler renumbered the two existing conversion constants (`@197` → `@195`, `@326` → `@324`); their payloads and all 26 raw-object references are unchanged. Both remaps remain: the data import containing their targets also serves other TUs, and this batch does not establish the `.rodata` boundary or original filename.
+
+After pool retargeting, all seven GFZE01 functions, the entire `.text`, all 458 relocations (sites, types, symbols and addends), the 24-byte `.data`, and the 8-byte `.bss` match the fresh retail split. The linked PLF retains the BSS object at `0x8E3C8` and its neighbor at `0x8E3D0`. Japan and PAL still use retail inputs for this group. All three full Ninja builds and independent DTK checks passed 16/16 each; `fzgx lint` reported zero findings.
+
 ### `sel/name_entry_b.c` belongs to `sel/record.c`, which now builds whole with zero `sel` data units remaining
 
 Shared `.rodata`, `.data`, `.bss`, and cross-calls show `name_entry_b.c` (`fn_10_25E1C`..`fn_10_26434`, 6 functions) and `record.c` (`fn_10_26554`, `fn_10_266AC`) are one retail `GC/1.3.2` (`-inline on,noauto`) translation unit `rel/sel/record.c`:

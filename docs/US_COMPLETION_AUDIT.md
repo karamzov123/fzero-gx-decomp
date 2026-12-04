@@ -86,6 +86,10 @@ The profile declarations of `lbl_1_bss_96A` and `lbl_1_bss_968` now agree with t
 
 The 26-block direct probe now gets past the mode selectors and first stops in `fn_16_1038`: its private `struct State` declaration for `lbl_1_bss_8B614` conflicts with the shared `ProfileState` view. Resolve the actual fields used by `fn_16_1038` (including the `0x4E8` subrecord stride and the two words at `+0x64/+0x68`) using its retail load widths, signedness and call arguments before extending the shared type. No splits or regional source selections changed.
 
+### Custom memcard preview BSS ownership (base `9c626609b`)
+
+The seven-function USA `custom_memcard_b.c` object now owns the four unsigned halfword preview angles at `.bss +0x8E3C8`, replacing one standalone eight-byte import. [Retail access, compiler and relocation evidence](TU_COLLAPSE.md#custom_memcard_bc-owns-the-preview-angle-array): all seven functions and 458 relocation bindings match retail; USA, Japan and PAL each pass 16/16 DTK checks and lint reports zero findings. Regional source coverage is unchanged. The two conversion-constant remaps were rekeyed, not removed; the original filename and `.rodata` ownership are still unresolved.
+
 ## Historical source-form baseline
 
 Source baseline: `cf69ca45b2de3c6c7120f4fcf546ef1d4d8c70c9` plus the conversion of four DOL `mixed-review` standalone `.s` units (`PPCMffpscr`, `PPCMtfpscr`, `fn_800071B8`, `fn_80007664`) to genuine mixed C + inline `asm` in this batch, built against the original USA inputs. All 16 targets match (`16 files OK`); 7,159 of 7,351 functions have compiled C credit (`192` functions outside C credit: `mixed=5`, `original-assembly=5`, `standalone-assembly=182`), with 13 of 16 modules at full C credit and zero functions credited without compiled C credit. C credit is not a certified device-free natural-C total.
