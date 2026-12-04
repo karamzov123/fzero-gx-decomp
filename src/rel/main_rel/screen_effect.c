@@ -1825,9 +1825,7 @@ void fn_1_769FC(u32 *arg0, u8 index)
     fn_80008E84(lbl_1_bss_6C8E8);
 }
 
-#pragma opt_dead_assignments off
 void fn_1_76A94(struct fn_1_76A94_Obj *obj, u8 arg1) {
-    u32 * fzgx_live;
     u32 i;
     u32 fmt;
     u32 w;
@@ -1838,8 +1836,8 @@ void fn_1_76A94(struct fn_1_76A94_Obj *obj, u8 arg1) {
 
     i = arg1 & 0xFF;
     row = (u8 *)&lbl_1_data_1D9B8 + (obj->unk_DC * 6);
-    tbl = (u32 *)&lbl_1_data_1D960;
     fmt = row[i];
+    tbl = (u32 *)&lbl_1_data_1D960;
     fidx = fmt << 3;
     if (fmt == 3) {
         w = 64;
@@ -1852,15 +1850,12 @@ void fn_1_76A94(struct fn_1_76A94_Obj *obj, u8 arg1) {
         h = obj->unk_102;
     }
     if (fmt != 3) {
-        fzgx_live = obj->unk_A0;
-        GXInitTexObj((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), (void *)fzgx_live[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_CLAMP, Sig_GXInitTexObj_GX_CLAMP, 0);
+        GXInitTexObj((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), (void *)obj->unk_A0[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_CLAMP, Sig_GXInitTexObj_GX_CLAMP, 0);
     } else {
-        fzgx_live = obj->unk_A0;
-        GXInitTexObj((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), (void *)fzgx_live[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_REPEAT, Sig_GXInitTexObj_GX_REPEAT, 0);
+        GXInitTexObj((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), (void *)obj->unk_A0[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_REPEAT, Sig_GXInitTexObj_GX_REPEAT, 0);
     }
     GXInitTexObjLOD((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), Sig_GXInitTexObjLOD_GX_LINEAR, Sig_GXInitTexObjLOD_GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, Sig_GXInitTexObjLOD_GX_ANISO_1);
 }
-#pragma opt_dead_assignments reset
 
 void fn_1_76BD0(u8 index, u8 value) {
     Obj_1_bss_6C8EC *obj =
