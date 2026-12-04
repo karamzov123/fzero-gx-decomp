@@ -1659,9 +1659,7 @@ void fn_1_146550(s32 mode, fn_1_146550_Row *__restrict row) {
 /* fzgx:end fn_1_146550 */
 
 /* fzgx:begin fn_1_146B5C */
-#pragma opt_propagation off
 void fn_1_146B5C(u32 unused, u8 *arg1) {
-    s32 pos;
     s32 c;
     s32 b;
     s32 a;
@@ -1676,17 +1674,15 @@ void fn_1_146B5C(u32 unused, u8 *arg1) {
     a = *(s32 *)(arg1 + 0x68);
     b = *(s32 *)(arg1 + 0x70);
     c = *(s32 *)(arg1 + 0x64);
-    pos = a + b;
 
     pkt.image = 0x973E;
-    pkt.x = (pos + 0x37);
+    pkt.x = a + 0x37 + b;
     pkt.y = (c + 4);
     pkt.z = lbl_1_rodata_970C[0];
 
     fn_1_5158C(&pkt, 0x973E, (v % 10), (v / 10));
     fn_1_4F734(&pkt);
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_146B5C */
 
 /* fzgx:begin fn_1_147188 noprologue */
