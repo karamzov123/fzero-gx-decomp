@@ -36072,9 +36072,7 @@
       "-str",
       "reuse,readonly"
     ],
-    "collapsed": true,
-    "tu": "rel/movie_module/sfh_main.c",
-    "source": "rel/movie_module/sfh_main/fn_12_30BF8.c",
+    "source": "rel/movie_module/sfh_main.c",
     "symbols": [
       "fn_12_30BF8",
       "fn_12_30D8C",

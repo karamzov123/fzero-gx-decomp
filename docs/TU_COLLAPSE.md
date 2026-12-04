@@ -1560,6 +1560,12 @@ The follow-up at base `da14c6576` resolves the raw-object size concern above. Th
 
 Both source paths now bypass generation using the existing Sofdec TU map and unchanged split ranges and compiler settings (GC/1.3.2 and GC/2.7 respectively). The now-unused block comments remain in source. Existing compiler directives, data ownership and the evidenced `fn_12_52E8` assembly are unchanged; this verifies direct builds, not device-free source. USA, PAL and Japan each passed 16 independent DTK hashes, and `fzgx lint` reported zero findings.
 
+### The 35-function Sofdec header parser builds directly in all regions
+
+At base `04f978d80`, the existing CRI Sofdec TU map places `sfh_main.c` at movie-module `.text 0x30BF8..0x332DC`, with `.rodata 0x10A8..0x1100`, `.data 0xD10..0xD38`, and `.bss 0x1B758..0x1B770`. Build the existing file directly instead of generating `sfh_main/fn_12_30BF8.c`, retaining those ranges, the GC/1.3.2 compiler profile, and all source bodies.
+
+In USA, PAL and Japan the direct object matches all allocated sections and relocations of the generated object. Against each retail split, the 35 surviving functions match all 9,956 instruction bytes, 27 resolved text relocations, and nine initialized-data relocations. The 16-byte local MWCC copy of `sfh_is_free` is unreferenced and absent from retail; the read-only, initialized-data and BSS tails are three, four and four bytes respectively. All 48 independent DTK checks passed, with zero lint findings. This removes a generated build input; it does not move ownership, change assembly, or retire compiler devices.
+
 ### `light.c`, `enemy_ctrl_c.c`, and `ranking_b.c` build directly in USA
 
 Removed three generated source paths and 34 block wrappers, retaining all existing GC/1.3.2 settings, storage ownership and split boundaries. The direct compiler objects match both their previous generated builds and the corresponding retail splits: 34 function extents, 7,780 text bytes, 315 text relocations, 103 initialized-data relocations, and section bytes and BSS extents with the measured tail alignment. Japan and PAL still select retail. All three builds and explicit retail hash checks passed 16/16; `fzgx lint` reported zero findings.
