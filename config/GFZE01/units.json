@@ -25146,7 +25146,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/enemy_ctrl_b/fn_1_C6F8C.c",
+    "source": "rel/main_rel/enemy_ctrl_b.c",
     "symbols": [
       "fn_1_C6F8C",
       "fn_1_C7224",
@@ -25204,8 +25204,7 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ],
-    "tu": "rel/main_rel/enemy_ctrl_b.c"
+    ]
   },
   {
     "module": "main_rel",
@@ -28476,7 +28475,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/rob/fn_1_8E4A4.c",
+    "source": "rel/main_rel/rob.c",
     "symbols": [
       "fn_1_8E4A4",
       "fn_1_8E728",
@@ -28542,8 +28541,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/rob.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",

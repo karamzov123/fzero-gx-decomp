@@ -1596,6 +1596,10 @@ Removed the generated path and 43 block wrappers for the USA GC/2.5 object, with
 
 Direct probes for `enemy_ctrl_b.c` and `rob.c` reproduced their previous compiler objects but exceeded the USA retail text extents by 204 and 416 bytes respectively. Neither was converted. `ranking_d.c` was excluded because another worktree has changes to it.
 
+Follow-up at base `93ed515da`: both units now compile directly in USA. The extra text is entirely unreferenced out-of-line copies: `fn_1_D0428_course_name` (204 bytes) in `enemy_ctrl_b.c`, and `rob_open_lip` (132), `rob_set_blink_wait` (120), and `rob_load_coin_models` (164) in `rob.c`. The direct objects reproduce the generated objects' allocated sections and relocations. Against retail, all 105 function extents, 80,668 text bytes, 3,570 text relocations, 20 read-only-data relocations and 1,485 initialized-data relocations match after translating to retail coordinates. The two unreferenced weak `sqrtf` constants account for the 16-byte `enemy_ctrl_b.c` read-only prefix; section tails and native BSS were checked separately.
+
+The existing TU map, split extents, MWCC profiles, source and assembly are unchanged. PAL and Japan retain retail selection. All three builds and 48 independent DTK hash checks passed; lint reported zero findings. No pool remaps, primers, or compiler directives were retired.
+
 ### `bg_aur.c` takes its retail boundary and builds whole in all regions
 
 `bg_aur.c` now spans `.text` 0x150500..0x151AF0 (19 functions), `.rodata` 0xCF40..0xD048 and `.data` 0x463C8..0x46408, as one direct GC/1.3.2 unit with `-fp_contract off`. Previously this file held 0x15176C..0x153988. Eight functions came from `sel_static_disp_c.c`'s 0x14FDAC unit, and eleven came from its 0x1507C4, 0x150D3C, 0x150ED0, 0x151054 and 0x151668 units. Most of that code sat behind pool maps and `.fzgxpool` primers.
