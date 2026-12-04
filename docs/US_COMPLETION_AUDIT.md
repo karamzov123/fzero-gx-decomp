@@ -158,6 +158,12 @@ At base `5a5a63397`, convert 56 data-only sources containing 100 existing typed 
 
 Screened 100 eligible, non-overlapping typed BSS source units; 94 reproduced the measured layout under stock MWCC, and 56 of those make up this batch. For each landed unit, the production object has no relocations and reproduces the previous MWCC BSS extent and alignment. Every affected symbol matches the extracted retail section, offset, size, and binding. PAL and Japan still use retail for these objects. All three full builds passed 16 independent DTK hash checks each, and `fzgx lint` reported zero findings. No code, pool map, assembly, or regional coverage changed.
 
+### REL native BSS placement sweep (112 more definitions)
+
+At base `7058edc8e`, apply the same stock-MWCC layout proof across the remaining eligible typed REL imports. Of 83 candidate data-only units, 75 pass: 57 definitions in `main_rel`, 33 in `customize`, 12 in `interview`, seven in `title`, and three in `movie_module`. Together they contain 436,506 bytes of named storage in 436,514 bytes of existing splits. Remove 112 section directives, 25 unnecessary alignment attributes, and exactly 112 regeneration entries; keep the existing declarations, explicit alignment where required, and split ranges. The three movie-module definitions compile from source in all three regions; the other 109 remain USA-only.
+
+Every selected production object preserves its old MWCC BSS extent and alignment and matches retail at the symbol level (section, offset, size, binding). No selected BSS object has relocations. USA, PAL, and Japan passed all 48 explicit DTK hash checks; lint reported zero findings. The eight unaccepted units, mixed or opaque layouts, DOL storage, and attribution to original code TUs remain outside this proof. No coverage, pool map, or assembly changes were made.
+
 ## Historical source-form baseline
 
 Source baseline: `cf69ca45b2de3c6c7120f4fcf546ef1d4d8c70c9` plus the conversion of four DOL `mixed-review` standalone `.s` units (`PPCMffpscr`, `PPCMtfpscr`, `fn_800071B8`, `fn_80007664`) to genuine mixed C + inline `asm` in this batch, built against the original USA inputs. All 16 targets match (`16 files OK`); 7,159 of 7,351 functions have compiled C credit (`192` functions outside C credit: `mixed=5`, `original-assembly=5`, `standalone-assembly=182`), with 13 of 16 modules at full C credit and zero functions credited without compiled C credit. C credit is not a certified device-free natural-C total.
