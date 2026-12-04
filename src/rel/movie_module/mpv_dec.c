@@ -154,8 +154,6 @@ struct fn_12_8BD8_ctx {
 };
 
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off for fn_12_8BD8 (16 diff lines without it). */
-#pragma opt_propagation off
 void fn_12_8BD8(struct fn_12_8BD8_ctx *arg0, SJ *arg1) {
     SJCK localA;
     SJCK localB;
@@ -172,7 +170,6 @@ void fn_12_8BD8(struct fn_12_8BD8_ctx *arg0, SJ *arg1) {
     u8 run_code;
     s32 old;
     s32 n;
-    u32 lab_t1;
 
     arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->chunk);
 
@@ -304,15 +301,13 @@ void fn_12_8BD8(struct fn_12_8BD8_ctx *arg0, SJ *arg1) {
     }
 
     arg0->unk_12d0 = sh & 7;
-    ptr = (u32 *)((u8 *)ptr + ((sh - arg0->unk_12d0 + 7) >> 3));
-    ptr = (u32 *)((u8 *)ptr - 8);
-    lab_t1 = (u32)arg0->chunk.data;
-    fn_800589BC(&arg0->chunk, ((u32)ptr - lab_t1), &arg0->chunk, &localB);
+    /* The reader runs two words ahead of the consumed bits. */
+    n = (u32)ptr - 8 + ((sh - arg0->unk_12d0 + 7) >> 3) - (u32)arg0->chunk.data;
+    fn_800589BC(&arg0->chunk, n, &arg0->chunk, &localB);
     arg1->interface->put_chunk(arg1, 0, &arg0->chunk);
     arg1->interface->unget_chunk(arg1, 1, &localB);
     MPV_GoNextDelimSj( (SJ *)((fn_12_8F80_SJ *)(SJ *)(arg1)));
 }
-#pragma opt_propagation reset
 
 
 
@@ -522,8 +517,6 @@ static inline void mpvdec_InitMacroblockReader(const u8 *data, int extra_offset,
     }
 }
 
-/* WARNING: compiler-diff device, not original code: opt_common_subs off for fn_12_8F80 (52 diff lines without it: r0/r3 swaps in the two VLC table reads). */
-#pragma opt_common_subs off
 void fn_12_8F80(MPVContext *context, fn_12_8F80_2_SJ *stream) {
     fn_12_8F80_2_SJCK refill_remainder;
     fn_12_8F80_2_SJCK final_remainder;
@@ -611,19 +604,21 @@ void fn_12_8F80(MPVContext *context, fn_12_8F80_2_SJ *stream) {
         }
         if ((context->fn_12_8F80_fields.view_field_344.field_344 & 0x20) == 0) {
             int descriptor;
+            u8 length;
             peek = bits >> 26;
             if (bit_offset > 26) {
                 peek |= next_bits >> (58 - bit_offset);
             }
             descriptor = lbl_12_bss_6928[peek];
             context->fn_12_8F80_fields.view_field_344.field_344 = (u32)descriptor >> 8;
-            bit_offset += ((0xff) & (descriptor));
+            length = descriptor & 0xff;
+            bit_offset += length;
             if (bit_offset >= 32) {
                 bit_offset -= 32;
                 bits = next_bits << bit_offset;
                 next_bits = *words++;
             } else {
-                bits <<= descriptor & 0xff;
+                bits <<= length;
             }
         }
         if ((context->fn_12_8F80_fields.view_field_344.field_344 & 0x10) != 0) {
@@ -701,20 +696,21 @@ void fn_12_8F80(MPVContext *context, fn_12_8F80_2_SJ *stream) {
         }
         if ((context->fn_12_8F80_fields.view_field_344.field_344 & 2) != 0) {
             s16 descriptor;
-            u8 code_length;
+            u8 length;
             peek = bits >> 23;
             if (bit_offset > 23) {
                 peek |= next_bits >> (55 - bit_offset);
             }
             descriptor = lbl_12_bss_691C[peek];
             context->fn_12_8F80_fields.view_cbp_mask.cbp_mask = ((u32)(u16)descriptor << 16) & 0xFFF00000;
-            bit_offset += ((0xff) & (descriptor));
+            length = descriptor & 0xff;
+            bit_offset += length;
             if (bit_offset >= 32) {
                 bit_offset -= 32;
                 bits = next_bits << bit_offset;
                 next_bits = *words++;
             } else {
-                bits <<= ((0xff) & (descriptor));
+                bits <<= length;
             }
         } else {
             context->fn_12_8F80_fields.view_cbp_mask.cbp_mask = 0;
@@ -795,13 +791,12 @@ void fn_12_8F80(MPVContext *context, fn_12_8F80_2_SJ *stream) {
                                                                                  &final_remainder);
     MPV_GoNextDelimSj( (SJ *)(fn_12_8F80_2_SJ *)(stream));
 }
-#pragma opt_common_subs reset
 
 /* --- rel/movie_module/fn_12_9594.c --- */
 
 
 
-/* WARNING: compiler-diff device, not original code: opt_lifetimes off for fn_12_9594 (11 diff lines without it: the (s8) token keeps its own register and is copied into index; 7 spellings of token/index/shift tried). */
+/* WARNING: compiler-diff device, not original code: opt_lifetimes off for fn_12_9594 (11 diff lines without it: the (s8) token keeps its own register and is copied into index; 7 spellings of token/index/shift tried, and a natural rewrite with named delta/residual/adjust locals: 78-89 lines, since retail keeps one register per variable across r29-r31 and reuses nb's r11 for the adjust). */
 #pragma opt_lifetimes off
 s32 fn_12_9594(MovieBits *state, MovieCode *code, s32 *out, s32 *base) {
     u32 bits;
@@ -1096,8 +1091,6 @@ struct fn_12_9D08_ctx {
 };
 
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off for fn_12_9D08 (16 diff lines without it). */
-#pragma opt_propagation off
 void fn_12_9D08(struct fn_12_9D08_ctx *arg0, SJ *arg1) {
     SJCK localA;
     SJCK localB;
@@ -1114,7 +1107,6 @@ void fn_12_9D08(struct fn_12_9D08_ctx *arg0, SJ *arg1) {
     u8 run_code;
     s32 old;
     s32 n;
-    u32 lab_t1;
 
     arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->chunk);
 
@@ -1253,12 +1245,10 @@ void fn_12_9D08(struct fn_12_9D08_ctx *arg0, SJ *arg1) {
     }
 
     arg0->unk_12d0 = sh & 7;
-    ptr = (u32 *)((u8 *)ptr + ((sh - arg0->unk_12d0 + 7) >> 3));
-    ptr = (u32 *)((u8 *)ptr - 8);
-    lab_t1 = (u32)arg0->chunk.data;
-    fn_800589BC(&arg0->chunk, ((u32)ptr - lab_t1), &arg0->chunk, &localB);
+    /* The reader runs two words ahead of the consumed bits. */
+    n = (u32)ptr - 8 + ((sh - arg0->unk_12d0 + 7) >> 3) - (u32)arg0->chunk.data;
+    fn_800589BC(&arg0->chunk, n, &arg0->chunk, &localB);
     arg1->interface->put_chunk(arg1, 0, &arg0->chunk);
     arg1->interface->unget_chunk(arg1, 1, &localB);
     MPV_GoNextDelimSj( (SJ *)((fn_12_8F80_SJ *)(SJ *)(arg1)));
 }
-#pragma opt_propagation reset
