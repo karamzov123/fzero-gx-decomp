@@ -6651,11 +6651,8 @@ void fn_10_8B0C(void) {
 #pragma opt_common_subs off
 
 
-#pragma opt_dead_assignments off
 
 void fn_10_8BB8(void) {
-    struct fn_10_8BB8_lbl_1_bss_8B3A0 * p_lbl_1_bss_8B3A0;
-    u8 * p_lbl_1_bss_9C8;
     u32 v0;
     int v1;
     s16 v3;
@@ -6682,16 +6679,14 @@ void fn_10_8BB8(void) {
     }
     {
     s16 fzgx_loop_v3_1334;
-    p_lbl_1_bss_9C8 = (u8 *)&(*(u8 (*)[])&lbl_1_bss_9C8);
-    p_lbl_1_bss_8B3A0 = (struct fn_10_8BB8_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0;
     fzgx_loop_v3_1334 = 0;
     while (fzgx_loop_v3_1334 < 4) {
-        if ((s8)p_lbl_1_bss_9C8[fzgx_loop_v3_1334 * 12 + 10] != -1 &&
-            PPC_RLWNM(p_lbl_1_bss_8B3A0->unk_98, (fzgx_loop_v3_1334 + 1) & 31, 31, 31) != 0) {
-            if (((((struct fn_10_8BB8_S9F8 *)((*(struct fn_10_8BB8_S9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))))[p_lbl_1_bss_8B3A0->unk_9E].f8 >> 8) & 1) != 0)
+        if ((s8)((u8 *)&lbl_1_bss_9C8)[fzgx_loop_v3_1334 * 12 + 10] != -1 &&
+            PPC_RLWNM(((struct fn_10_8BB8_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_98, (fzgx_loop_v3_1334 + 1) & 31, 31, 31) != 0) {
+            if (((((struct fn_10_8BB8_S9F8 *)((*(struct fn_10_8BB8_S9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))))[((struct fn_10_8BB8_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_9E].f8 >> 8) & 1) != 0)
                 v4 = (v4 + 1);
                 (void) v4;  /* fzgx: keeps the web at its definition */
-            if (((((struct fn_10_8BB8_S9F8 *)((*(struct fn_10_8BB8_S9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))))[p_lbl_1_bss_8B3A0->unk_9E].f8 >> 8) & 1) != 0)
+            if (((((struct fn_10_8BB8_S9F8 *)((*(struct fn_10_8BB8_S9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))))[((struct fn_10_8BB8_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_9E].f8 >> 8) & 1) != 0)
                 fn_1_12F150(fzgx_loop_v3_1334, 2, 1);
         }
         fzgx_loop_v3_1334++;
@@ -6706,7 +6701,6 @@ void fn_10_8BB8(void) {
     }
 }
 
-#pragma opt_dead_assignments reset
 #pragma opt_common_subs reset
 /* fzgx:end fn_10_8BB8 */
 
@@ -6744,16 +6738,12 @@ void fn_10_8DFC(void) {
 /* fzgx:end fn_10_8DFC */
 
 /* fzgx:begin fn_10_8F0C */
-#pragma opt_dead_assignments off
 
 #pragma opt_common_subs off
 
 void fn_10_8F0C(void) {
     u32 fzgx_condition_1630;
     fn_10_8F0C_SelState *st;
-    SelSlot *slot;
-    fn_10_8F0C_SelState *g;
-    fn_10_8F0C_SelState *h;
     u16 *val;
     s32 ready;
     s16 count = 0;
@@ -6787,16 +6777,13 @@ void fn_10_8F0C(void) {
             lbl_10_bss_14 = (-1);
             ((U16Box *)&lbl_1_bss_96A)->unk_0 = value;
         } else {
-            slot = (*(SelSlot (*)[])&lbl_1_bss_9C8);
-            g = &(*((fn_10_8F0C_SelState *)&lbl_1_bss_8B3A0));
-            h = &(*((fn_10_8F0C_SelState *)&lbl_1_bss_8B3A0));
             for (i = 0; i < 4; i++) {
-                if (((i)[slot]).unk_A != -1) {
-                    if (PPC_RLWNM(g->unk_98, ((i + 1) & 31), 31, 31) != 0) {
-                        if (((((g->unk_9E)[(*(Sel9F8 (*)[])&lbl_1_bss_9F8)]).unk_8 >> 12) & 1) != 0) {
+                if ((*(SelSlot (*)[])&lbl_1_bss_9C8)[i].unk_A != -1) {
+                    if (PPC_RLWNM(((fn_10_8F0C_SelState *)&lbl_1_bss_8B3A0)->unk_98, ((i + 1) & 31), 31, 31) != 0) {
+                        if (((((((fn_10_8F0C_SelState *)&lbl_1_bss_8B3A0)->unk_9E)[(*(Sel9F8 (*)[])&lbl_1_bss_9F8)]).unk_8 >> 12) & 1) != 0) {
                             count++;
                         }
-                        if (((((h->unk_9E)[(*(Sel9F8 (*)[])&lbl_1_bss_9F8)]).unk_8 >> 12) & 1) != 0) {
+                        if (((((((fn_10_8F0C_SelState *)&lbl_1_bss_8B3A0)->unk_9E)[(*(Sel9F8 (*)[])&lbl_1_bss_9F8)]).unk_8 >> 12) & 1) != 0) {
                             fn_1_12F150(i, 0, 1);
                         }
                     }
@@ -6819,7 +6806,6 @@ void fn_10_8F0C(void) {
 
 #pragma opt_common_subs reset
 
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_10_8F0C */
 
 /* fzgx:begin fn_10_9154 */
