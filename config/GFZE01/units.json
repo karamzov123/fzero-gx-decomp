@@ -19229,8 +19229,8 @@
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
     "pool": {
-      "@58": "lbl_1_rodata_6C8",
-      "@136": "lbl_1_rodata_6D0"
+      "@61": "lbl_1_rodata_6C8",
+      "@139": "lbl_1_rodata_6D0"
     },
     "own": [
       "lbl_1_rodata_6C8",
