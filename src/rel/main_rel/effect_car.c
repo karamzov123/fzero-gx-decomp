@@ -2856,13 +2856,10 @@ typedef struct {
     u32 unk_E8;
 } Tgt_T;
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 16 disassembly lines (effect_car/fn_1_6DD68.c) */
-#pragma opt_propagation off
 void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2) {
     f32 u;
     f32 t;
     f32 v;
-    f32 w;
 
     if (fn_1_58C4() >= 3) {
         return;
@@ -2878,15 +2875,13 @@ void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2) {
     x.unk_3C.x = x.unk_3C.x - x.unk_48.x;
     x.unk_3C.y = x.unk_3C.y - x.unk_48.y;
     x.unk_3C.z = x.unk_3C.z - x.unk_48.z;
-    t = (u32)(fn_1_584AC() & 0xFFFF) / 32767.0f;
-    w = (0.2f * t);
-    u = 0.8f + w;
+    t = 0.2f * ((u32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+    u = 0.8f + t;
     v = arg2 * u;
     x.unk_2C = 5.0f * v;
     x.unk_28 = 3.0f * v;
-    t = (u32)(fn_1_584AC() & 0xFFFF) / 32767.0f;
-    w = (0.2f * t);
-    u = 0.8f + w;
+    t = 0.2f * ((u32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+    u = 0.8f + t;
     x.unk_1C = (255.0f * (0.5f * (1.0f + u))) / 255.0f;
     x.unk_20 = (224.0f * u) / 255.0f;
     x.unk_24 = (176.0f * u) / 255.0f;
@@ -2895,7 +2890,6 @@ void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2) {
     fn_1_58F50(&x);
 }
 }
-#pragma opt_propagation reset
 /* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x3010..0x301C in retail order (strip_allow.txt). */
 static void effect_car_stripped_3(f32 *f) {
     f32 v[3] = {0.0f, 0.1f, 2.0f};
@@ -4150,8 +4144,6 @@ void fn_1_714A8(struct Fn1_714A8Car *car, f32 *axis, u32 arg2, f32 size) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: opt_lifetimes off; removal changes 14 disassembly lines (effect_car/fn_1_71768.c) */
-#pragma opt_lifetimes off
 static inline f32 fn_1_71768_distance(u32 arg0, const f32 *loc_8) {
     f32 y, z, x;
     x = *(f32 *)(arg0 + 60) - loc_8[0];
@@ -4165,12 +4157,9 @@ static inline f32 fn_1_71768_distance(u32 arg0, const f32 *loc_8) {
     return lbl_8006D0B4(x);
 }
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 32 disassembly lines (effect_car/fn_1_71768.c) */
-#pragma opt_propagation off
 void fn_1_71768(u32 arg0, u32 arg1) {
     u32 v0;
     u8 v22;
-    f32 v14;
     s16 v1;
     s32 v2;
     f32 v3;
@@ -4178,13 +4167,11 @@ void fn_1_71768(u32 arg0, u32 arg1) {
     f32 v5;
     f32 v7;
     s32 v8;
-    f32 v13;
     f32 v25;
     f32 v26;
     f64 v27;
     f64 v28;
     f64 v31;
-    f32 v29;
     f32 v30;
     f32 v32;
     f32 v33;
@@ -4220,11 +4207,7 @@ void fn_1_71768(u32 arg0, u32 arg1) {
     v7 < v3 ? (v7 = v7) : (v7 = fn_1_71768_distance(arg0, loc_8));
     v8++;
     }
-    v3 = 30.0f;
-    v13 = (v3 * (v7 / 800.0f));
-    v14 = 1.0f;
-    v14 = v13 < v14 ? v14 : (v13 > v3 ? v3 : v13);
-    loc_14.scale = v14;
+    loc_14.scale = CLAMP(30.0f * (v7 / 800.0f), 1.0f, 30.0f);
     } else {
     loc_14.scale = 1.0f;
     }
@@ -4242,12 +4225,10 @@ void fn_1_71768(u32 arg0, u32 arg1) {
     loc_14.vel.x = (f32)(f64)((f64)(loc_14.vel.x) + (f64)(v27));
     v28 = ((v26) * (((((u32)(fn_1_584AC() & 0xFFFF) / 32767.0f)) - (0.5))));
     loc_14.vel.y = (f32)(f64)((f64)(loc_14.vel.y) + (f64)(v28));
-    t7 = fn_1_584AC();
-    v29 = (loc_14.scale / 3.0f);
-    v30 = 1.0f;
-    v31 = ((v26) * (((((t7 & 0xFFFF) / 32767.0f)) - (0.5))));
+    v31 = ((v26) * (((((u32)(fn_1_584AC() & 0xFFFF) / 32767.0f)) - (0.5))));
     loc_14.vel.z = (f32)(f64)((f64)(loc_14.vel.z) + (f64)(v31));
-    v30 = (v30 * (v29 < v30 ? v30 : (v29 > (v5 = 5.0f) ? v5 : v29)));
+    v30 = 1.0f;
+    v30 *= CLAMP(loc_14.scale / 3.0f, 1.0f, 5.0f);
     lbl_8006D5F0(v30, (void *)(arg1), (void *)(arg1));
     loc_14.vel.x = (f32)(loc_14.vel.x + *(f32 *)((u8 *)arg1 + 0));
     loc_14.vel.y = (f32)(loc_14.vel.y + *(f32 *)((u8 *)arg1 + 4));
@@ -4294,8 +4275,6 @@ static void effect_car_stripped_7(f32 *f) {
 
     f[0] = v[0] + v[1] + v[2] + v[3];
 }
-#pragma opt_lifetimes reset
-#pragma opt_propagation reset
 
 typedef struct Fn1_71D0CEffect {
     u8 pad_00[0xc];
