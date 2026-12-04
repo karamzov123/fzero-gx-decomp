@@ -6645,7 +6645,6 @@ void fn_10_8B0C(void) {
 /* fzgx:end fn_10_8B0C */
 
 /* fzgx:begin fn_10_8BB8 */
-#pragma opt_common_subs off
 
 
 
@@ -6654,7 +6653,6 @@ void fn_10_8BB8(void) {
     int v1;
     s16 v3;
     s16 v4 = 0;
-    struct S14 *p14;
 
     if ((s32)(*(struct S14 *)(&lbl_10_bss_14)).f == -1) {
         fn_1_4C10();
@@ -6668,10 +6666,9 @@ void fn_10_8BB8(void) {
         else v1 = 0;
     }
     if (v1 != 0) return;
-    p14 = &(*(struct S14 *)(&lbl_10_bss_14));
-    if ((s32)p14->f != -1) {
-        lbl_1_bss_96A = p14->f;
-        p14->f = -1;
+    if (lbl_10_bss_14 != -1) {
+        lbl_1_bss_96A = lbl_10_bss_14;
+        lbl_10_bss_14 = -1;
         return;
     }
     {
@@ -6680,10 +6677,9 @@ void fn_10_8BB8(void) {
     while (fzgx_loop_v3_1334 < 4) {
         if ((s8)((u8 *)&lbl_1_bss_9C8)[fzgx_loop_v3_1334 * 12 + 10] != -1 &&
             PPC_RLWNM(((struct fn_10_8BB8_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_98, (fzgx_loop_v3_1334 + 1) & 31, 31, 31) != 0) {
-            if (((((struct fn_10_8BB8_S9F8 *)((*(struct fn_10_8BB8_S9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))))[((struct fn_10_8BB8_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_9E].f8 >> 8) & 1) != 0)
+            if (PAD_BIT(((struct fn_10_8BB8_S9F8 *)((*(struct fn_10_8BB8_S9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))))[((struct fn_10_8BB8_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_9E].f8, 8) != 0)
                 v4 = (v4 + 1);
-                (void) v4;  /* fzgx: keeps the web at its definition */
-            if (((((struct fn_10_8BB8_S9F8 *)((*(struct fn_10_8BB8_S9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))))[((struct fn_10_8BB8_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_9E].f8 >> 8) & 1) != 0)
+            if (PAD_BIT(((struct fn_10_8BB8_S9F8 *)((*(struct fn_10_8BB8_S9F8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9F8))))[((struct fn_10_8BB8_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_9E].f8, 8) != 0)
                 fn_1_12F150(fzgx_loop_v3_1334, 2, 1);
         }
         fzgx_loop_v3_1334++;
@@ -6698,7 +6694,6 @@ void fn_10_8BB8(void) {
     }
 }
 
-#pragma opt_common_subs reset
 /* fzgx:end fn_10_8BB8 */
 
 /* fzgx:begin fn_10_8D90 */
@@ -6736,22 +6731,19 @@ void fn_10_8DFC(void) {
 
 /* fzgx:begin fn_10_8F0C */
 
-#pragma opt_common_subs off
 
 void fn_10_8F0C(void) {
     u32 fzgx_condition_1630;
     fn_10_8F0C_SelState *st;
-    u16 *val;
     s32 ready;
     s16 count = 0;
     s16 i;
     u8 flag;
 
-    *(u16 *)&(*((U16Box *)&lbl_1_bss_96A)) = 14;
+    lbl_1_bss_96A = 14;
     st = &(*((fn_10_8F0C_SelState *)&lbl_1_bss_8B3A0));
     if ((st->unk_A4)->unk_20 != 0) {
-        val = &st->unk_A4->unk_20;
-        *val = (st->unk_A4)->unk_20 - 1;
+        st->unk_A4->unk_20--;
         if ((st->unk_A4)->unk_20 == 0) {
             fn_1_A2D84(0xA9121E00);
         }
@@ -6772,15 +6764,15 @@ void fn_10_8F0C(void) {
         if ((lbl_10_bss_14) != -1) {
             s32 value = lbl_10_bss_14;
             lbl_10_bss_14 = (-1);
-            ((U16Box *)&lbl_1_bss_96A)->unk_0 = value;
+            lbl_1_bss_96A = value;
         } else {
             for (i = 0; i < 4; i++) {
                 if ((*(SelSlot (*)[])&lbl_1_bss_9C8)[i].unk_A != -1) {
                     if (PPC_RLWNM(((fn_10_8F0C_SelState *)&lbl_1_bss_8B3A0)->unk_98, ((i + 1) & 31), 31, 31) != 0) {
-                        if (((((((fn_10_8F0C_SelState *)&lbl_1_bss_8B3A0)->unk_9E)[(*(Sel9F8 (*)[])&lbl_1_bss_9F8)]).unk_8 >> 12) & 1) != 0) {
+                        if (PAD_BIT(((((fn_10_8F0C_SelState *)&lbl_1_bss_8B3A0)->unk_9E)[(*(Sel9F8 (*)[])&lbl_1_bss_9F8)]).unk_8, 12) != 0) {
                             count++;
                         }
-                        if (((((((fn_10_8F0C_SelState *)&lbl_1_bss_8B3A0)->unk_9E)[(*(Sel9F8 (*)[])&lbl_1_bss_9F8)]).unk_8 >> 12) & 1) != 0) {
+                        if (PAD_BIT(((((fn_10_8F0C_SelState *)&lbl_1_bss_8B3A0)->unk_9E)[(*(Sel9F8 (*)[])&lbl_1_bss_9F8)]).unk_8, 12) != 0) {
                             fn_1_12F150(i, 0, 1);
                         }
                     }
@@ -6801,7 +6793,6 @@ void fn_10_8F0C(void) {
     }
 }
 
-#pragma opt_common_subs reset
 
 /* fzgx:end fn_10_8F0C */
 
