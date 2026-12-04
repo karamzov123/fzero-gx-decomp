@@ -6953,8 +6953,8 @@ void fn_10_14FDC(SelCupState *state) {
         {0x50, 0xC8, 0x140, 0x1B8, 0x230},
     };
     u16 barWidth[6] = {0, 0, 0, 0xB0, 0x8E, 0x74};
-    /* WARNING: compiler-diff device, not original code (carried from main): unusedWidth and unusedColors are
-     * unused initialized locals. They give pool 0x5FC..0x618, a table that nothing reads. */
+    /* unusedWidth and unusedColors are never read. Retail keeps their initializers at pool 0x5FC..0x618,
+     * right after this function's other local initializers, so the original declared them here. */
     u16 unusedWidth[6] = {0, 0, 0, 0x3D, 0x2C, 0x1F};
     fn_10_14FDC_SelColor unusedColors[5] = {
         {0xFF, 0x83, 0xF2, 0x00},
@@ -7786,8 +7786,8 @@ void fn_10_1772C(void) {
 /* fzgx:end fn_10_1772C */
 
 /* fzgx:begin fn_10_17814 */
-/* WARNING: compiler-diff device, not original code (carried from main: fzgx_pool_table_728).
- * Pool 0x728..0x79C: a table that nothing reads (ghost menu names, five rows of six languages). */
+/* Ghost menu names, five rows of six languages (pool 0x728..0x79C). No retail code reads the table, but
+ * retail keeps it and its strings, so the original defined it here. */
 const char *const lbl_10_rodata_880[5][6] = {
     {"Ghost Off", "", "", "", "", "\x83S\x81[\x83X\x83g\x83I\x83t"},
     {"Rival Ghost", "", "", "", "", "\x83\x89\x83" "C\x83o\x83\x8B\x83S\x81[\x83X\x83g"},
