@@ -6243,7 +6243,6 @@ void fn_10_7A10(void) {
 /* fzgx:end fn_10_7A10 */
 
 /* fzgx:begin fn_10_7E84 */
-#pragma opt_lifetimes off
 
 void fn_10_7E84(void) {
     u8 *state;
@@ -6261,8 +6260,7 @@ void fn_10_7E84(void) {
     index = ((state)[0x9e]);
     flags = *(u32 *)(state + 0x94);
     rec = state + (index << 5);
-    count = *(s16 *)(rec + 0xe);
-    rec = (u8 *)(rec + 0xe);
+    count = *(s16 *)(rec += 0xe);
 
     if ((flags & (1u << 31)) == 0) {
         call_ptr = base + 0x1b7c;
@@ -6301,7 +6299,6 @@ void fn_10_7E84(void) {
     *(u32 *)(state + 0x94) = flags & 0xfffff7ff;
 }
 
-#pragma opt_lifetimes reset
 /* fzgx:end fn_10_7E84 */
 
 /* fzgx:begin fn_10_7FC0 */
