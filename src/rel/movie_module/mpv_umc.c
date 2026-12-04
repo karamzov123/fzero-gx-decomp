@@ -664,7 +664,6 @@ void fn_12_12270(MovieModule_u0 *module) {
 /* fzgx:end fn_12_12270 */
 
 /* fzgx:begin fn_12_12324 */
-#pragma opt_dead_assignments reset
 
 /* --- rel/movie_module/fn_12_12324.c --- */
 void fn_12_12324(u8 *src, u32 *table, void *unused) {
