@@ -243,9 +243,6 @@ struct fn_4_347C_lbl_1_bss_9C8 {
 };
 
 /* fn_4_3568 */
-typedef volatile u16 vu16;
-
-/* fn_4_3568 */
 typedef struct { u32 unk_0; u32 unk_4; } Sig_fn_1_B7F58_Result;
 
 /* fn_4_3568 */
@@ -1219,7 +1216,7 @@ void fn_4_250(void) {
     f32 v1;
     FontDrawPacket loc_8;
     /* frame */
-    loc_8 = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+    loc_8 = lbl_1_rodata_26F8;
     v0 = (167.0f);
     v1 = (38.0f);
     loc_8.image = (0x10000 - 28668);
@@ -1236,7 +1233,7 @@ static void option_draw_cursor(f32 x, f32 y, f32 z, f32 w, f32 h, f32 scale) {
     static const fn_4_2D4_Color4 color = {0x00, 0xD0, 0xD0, 0x00};
     FontDrawPacket packet;
 
-    packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
+    packet = lbl_1_rodata_26F8;
     packet.image = 0x12;
     packet.x = x;
     packet.y = y;
@@ -1253,7 +1250,7 @@ static void option_draw_cursor_dim(f32 x, f32 y, f32 z, f32 w, f32 h, f32 scale)
     static const fn_4_2D4_Color4 color = {0x00, 0xD0, 0xD0, 0x00};
     FontDrawPacket packet;
 
-    packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
+    packet = lbl_1_rodata_26F8;
     packet.image = 0x12;
     packet.x = x;
     packet.y = y;
@@ -1270,7 +1267,7 @@ static void option_draw_mark(f32 x, f32 y, f32 z, f32 w) {
     static const fn_4_2D4_Color4 color = {0xFF, 0x00, 0x00, 0x00};
     FontDrawPacket packet;
 
-    packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
+    packet = lbl_1_rodata_26F8;
     packet.image = 0x12;
     packet.x = x;
     packet.y = y;
@@ -1978,7 +1975,7 @@ static inline void draw_marker(f32 ox, f32 x, f32 y) {
     y *= 1.1f;
     x = ox + x;
     y = 210.0f - y;
-    packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
+    packet = lbl_1_rodata_26F8;
     packet.x = x;
     packet.y = y;
     packet.z = 0.03f;
@@ -2130,7 +2127,6 @@ f32 top;
 f32 halfW;
 f32 x;
 f32 z;
-    f32 lab_t0;
 
 fn_1_49410();
 fn_1_49738(fn_1_5233C);
@@ -2201,18 +2197,15 @@ GXWGFifo.f32 = left;
 GXWGFifo.f32 = z;
 if (lbl_801A66B4 == 5) {
 fn_1_495C8(9);
-lab_t0 = 320.0f;
-fn_1_496FC(lab_t0, x);
+fn_1_496FC(320.0f, x);
 fn_4_2394_shadow();
 fn_1_4A0D8(buf);
 } else {
 fn_1_495C8(8);
 fn_4_2394_shadow();
-lab_t0 = 192.0f;
-fn_1_496FC(lab_t0, x);
+fn_1_496FC(192.0f, x);
 fn_1_4A0D8(buf);
-lab_t0 = 380.0f;
-fn_1_496FC(lab_t0, x);
+fn_1_496FC(380.0f, x);
 fn_1_4AE0C("%4d", value);
 }
 }
@@ -2859,6 +2852,7 @@ void fn_4_40C4(u32 arg0, char *arg1) {
 
         y = 280 + (i * 2 - 3) * 24;
         fn_1_496FC(320.0f, y);
+        /* WARNING: compiler-diff device, not original code: variable-amount bit test: (x >> n) & 1 gives rlwinm (267 diff lines; known dead end, see MWCC_IDIOMS) */
         if (PPC_RLWNM(lbl_4_bss_BA, (32 - i) & 31, 31, 31)) {
             text = lbl_4_data_8E0[lbl_801A66B4];
         } else {
@@ -2887,6 +2881,7 @@ void fn_4_40C4(u32 arg0, char *arg1) {
     }
     if (lbl_4_bss_BB == 1) {
         option_draw_cursor_dim(320.0f, (arg0 * 2 - 3) * 24 + 280, 0.15f, max, 0.0f, 1.0f);
+        /* WARNING: compiler-diff device, not original code: variable-amount bit test: (x >> n) & 1 gives rlwinm (267 diff lines; known dead end, see MWCC_IDIOMS) */
         if (PPC_RLWNM(lbl_4_bss_BA, (32 - arg0) & 31, 31, 31)) {
             scale = 2.0f;
         } else {
@@ -2990,12 +2985,13 @@ void fn_4_4834(void) {
             lbl_4_bss_BB = 0;
             break;
         }
-        if (((lbl_1_bss_9F8[0].rep >> 1) & 1) || ((lbl_1_bss_9F8[0].unk_12 >> 1) & 1)) {
+        if (PAD_BIT(lbl_1_bss_9F8[0].rep, 1) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 1)) {
             lbl_4_bss_BA = (lbl_4_bss_BA &
                 ~(0x80000000u >> (31 - lbl_4_bss_BD)));
             fn_1_A2D84(0xA9010000);
-        } else if (((lbl_1_bss_9F8[0].rep & 1) != 0) || ((lbl_1_bss_9F8[0].unk_12 & 1) != 0)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].rep, 0) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 0)) {
             fn_1_A2D84(0xA9010000);
+            /* WARNING: compiler-diff device, not original code: variable-amount bit test: (x >> n) & 1 gives rlwinm (223 diff lines; known dead end, see MWCC_IDIOMS) */
             flag = !PPC_RLWNM(lbl_4_bss_BA, (32 - lbl_4_bss_BD) & 31, 31, 31);
             lbl_4_bss_BA = (lbl_4_bss_BA |
                 (0x80000000u >> (31 - lbl_4_bss_BD)));
@@ -4161,10 +4157,12 @@ void fn_4_6720(void) {
             if (lbl_4_bss_11A < 4) {
                 do {
                     bit = bit == 0 ? 15 : bit - 1;
+                /* WARNING: compiler-diff device, not original code: variable-amount bit test: (x >> n) & 1 gives rlwinm (192 diff lines; known dead end, see MWCC_IDIOMS) */
                 } while (!(PPC_RLWNM(lbl_4_data_1520[idx], (32 - bit) & 31, 31, 31)));
             } else {
                 do {
                     bit = bit == 0 ? 31 : bit - 1;
+                /* WARNING: compiler-diff device, not original code: variable-amount bit test: (x >> n) & 1 gives rlwinm (192 diff lines on the matching 1520 loops; known dead end, see MWCC_IDIOMS) */
                 } while (!(PPC_RLWNM(lbl_4_data_1528[idx], (32 - bit) & 31, 31, 31)));
             }
             opt_cfg_set_bit(lbl_4_bss_C4, type, lbl_4_bss_11A, bit);
@@ -4178,6 +4176,7 @@ void fn_4_6720(void) {
                     } else {
                         bit++;
                     }
+                /* WARNING: compiler-diff device, not original code: variable-amount bit test: (x >> n) & 1 gives rlwinm (192 diff lines; known dead end, see MWCC_IDIOMS) */
                 } while (!(PPC_RLWNM(lbl_4_data_1520[idx], (32 - bit) & 31, 31, 31)));
             } else {
                 do {
@@ -4186,6 +4185,7 @@ void fn_4_6720(void) {
                     } else {
                         bit++;
                     }
+                /* WARNING: compiler-diff device, not original code: variable-amount bit test: (x >> n) & 1 gives rlwinm (192 diff lines on the matching 1520 loops; known dead end, see MWCC_IDIOMS) */
                 } while (!(PPC_RLWNM(lbl_4_data_1528[idx], (32 - bit) & 31, 31, 31)));
             }
             opt_cfg_set_bit(lbl_4_bss_C4, type, lbl_4_bss_11A, bit);
@@ -4515,10 +4515,10 @@ void fn_4_8720(void) {
         }
     } else if (lbl_4_bss_280 != 0) {
         lbl_4_bss_281 = fn_4_0(lbl_4_bss_281, 0, 1, -1, 1);
-        if ((lbl_1_bss_9F8[0].trig >> 9) & 1) {
+        if (PAD_BIT(lbl_1_bss_9F8[0].trig, 9)) {
             fn_1_A2D84(0xA9010200);
             lbl_4_bss_280 = 0;
-        } else if ((lbl_1_bss_9F8[0].trig >> 8) & 1) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].trig, 8)) {
             fn_1_A2D84(0xA9010100);
             if (lbl_4_bss_281 == 0) {
                 lbl_1_bss_718E0.unk_3 = lbl_4_bss_283;
@@ -4535,19 +4535,19 @@ void fn_4_8720(void) {
             }
         }
     } else {
-        if ((PAD_BIT(lbl_1_bss_9F8[0].rep, 0) || (lbl_1_bss_9F8[0].unk_12 & 1)) && lbl_4_bss_282 == 1) {
+        if ((PAD_BIT(lbl_1_bss_9F8[0].rep, 0) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 0)) && lbl_4_bss_282 == 1) {
             lbl_4_bss_282 = 0;
             fn_1_A2D84(0xA9010000);
-        } else if ((PAD_BIT(lbl_1_bss_9F8[0].rep, 1) || ((lbl_1_bss_9F8[0].unk_12 >> 1) & 1)) && lbl_4_bss_282 == 0) {
+        } else if ((PAD_BIT(lbl_1_bss_9F8[0].rep, 1) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 1)) && lbl_4_bss_282 == 0) {
             lbl_4_bss_282 = 1;
             fn_1_A2D84(0xA9010000);
         }
-        if (((lbl_1_bss_9F8[0].trig >> 8) & 1) && lbl_4_bss_282 != lbl_4_bss_283) {
+        if (PAD_BIT(lbl_1_bss_9F8[0].trig, 8) && lbl_4_bss_282 != lbl_4_bss_283) {
             fn_1_A2D84(0xA9010100);
             fn_1_A6840(lbl_4_bss_282);
             lbl_4_bss_283 = lbl_4_bss_282;
         }
-        if ((lbl_1_bss_9F8[0].trig >> 9) & 1) {
+        if (PAD_BIT(lbl_1_bss_9F8[0].trig, 9)) {
             fn_1_A2D84(0xA9010200);
             if (lbl_4_bss_283 != lbl_1_bss_718E0.unk_3) {
                 lbl_4_bss_280 = 1;
