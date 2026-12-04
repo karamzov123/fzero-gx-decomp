@@ -2523,7 +2523,6 @@ typedef struct Fn_1_22E8COutput {
 } Fn_1_22E8COutput;
 
 /* fn_1_22F90 */
-typedef struct { u8 pad_0[0x254]; f32 unk_254; u8 pad_258[0xB4]; f32 unk_30C; u8 pad_310[0x2D0]; Mtx unk_5E0; } Sig_fn_1_29968_Owner;
 
 /* fn_1_22F90 */
 typedef struct { unsigned char *field00; unsigned char *field04; unsigned char data[0xb8]; } Sig_fn_1_235C8_Fn_1_235C8;
@@ -3215,8 +3214,8 @@ typedef struct {
 
 /* fn_1_27E34 */
 typedef struct {
-    u8 pad_0[0x47c];
-    u32 f_47c;
+    u8 pad_0[0x7c];
+    u32 mask;
 } MgrEntry;
 
 /* fn_1_27E34 */
@@ -3228,7 +3227,9 @@ typedef struct {
     u32 f_110;
     f32 f_114;
     u32 f_118;
-    u8 pad_11c[0x5e4];
+    u8 pad_11c[0x400 - 0x11c];
+    MgrEntry probes[4];
+    u8 pad_600[0x100];
     void *f_700;
 } Mgr_27E34;
 
@@ -4313,7 +4314,7 @@ void fn_1_29044(Object29044 *self, Vec3 *vec, void *arg2);
 void fn_1_290E8(Racer290E8 *p);
 void fn_1_294D0(fn_1_294D0_Body *p);
 void fn_1_29800(struct S *p);
-void fn_1_29968(Sig_fn_1_29968_Owner *self);
+void fn_1_29968(Machine *self);
 void fn_1_29A0C(Machine *m);
 void fn_1_2A214(StColiObj *obj);
 void fn_1_2A2A4(Fn1_2A2A4Object *self);
@@ -4731,7 +4732,7 @@ void fn_1_22F90(u8 *arg0, int arg1) {
     *(u32 *)((u8 *)arg0+1300)=-1; *(u8 *)((u8 *)arg0+1496)=0;
     lbl_8006DAEC(); v10=(0.0f);
     mathutilData->mtxA[0][3]=v10; mathutilData->mtxA[1][3]=v10; mathutilData->mtxA[2][3]=v10;
-    lbl_8006DB74((void *)((u32)(arg0+236))); lbl_8006DB74((void *)((u32)(arg0+284))); fn_1_29968((void *)((Sig_fn_1_29968_Owner *)arg0));
+    lbl_8006DB74((void *)((u32)(arg0+236))); lbl_8006DB74((void *)((u32)(arg0+284))); fn_1_29968((Machine *)arg0);
     lbl_8006DC34((arg0+1312));
     *(f32 *)((u8 *)arg0+1324)=*(f32 *)((u8 *)arg0+124);
     *(f32 *)((u8 *)arg0+1340)=*(f32 *)((u8 *)arg0+128);
@@ -6756,13 +6757,8 @@ void fn_1_27DE4(CollisionObject_278B8 *obj)
 /* fzgx:end fn_1_27DE4 */
 
 /* fzgx:begin fn_1_27E34 */
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_dead_assignments off
-
 s32 fn_1_27E34(Object *arg0)
 {
-    /* WARNING: compiler-diff device, not original code */
-    f32 one;
     Ctx_27E34 ctx;
     Vec3 tmp;
     Vec3 out;
@@ -6774,7 +6770,6 @@ s32 fn_1_27E34(Object *arg0)
     s32 ret;
     s32 a;
     s32 b;
-    MgrEntry *ent;
 
     mode = 0x04060005;
     a = fn_1_8C704(obj->f_4);
@@ -6828,10 +6823,7 @@ s32 fn_1_27E34(Object *arg0)
 
     if (dist <= 0.0f) {
         ret = 0;
-        obj->v_1bc.x = 0.0f;
-        one = 1.0f;
-        obj->v_1bc.y = one;
-        obj->v_1bc.z = 0.0f;
+        vec_set_xyz(&obj->v_1bc, 0.0f, 1.0f, 0.0f);
         obj->v_1d4 = cur;
         obj->v_1c8 = 0.0f;
         obj->v_21c = 0;
@@ -6842,14 +6834,11 @@ s32 fn_1_27E34(Object *arg0)
         obj->v_1c8 = dist;
         obj->v_1cc = mgr->f_110;
         obj->v_1d0 = mgr->f_114;
-        ent = (MgrEntry *)((u8 *)mgr + (mgr->f_10c << 7));
-        obj->v_21c = ent->f_47c;
+        obj->v_21c = mgr->probes[mgr->f_10c].mask;
         obj->v_61c = mgr->f_118;
     }
     return ret;
 }
-
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_27E34 */
 
 /* fzgx:begin fn_1_28184 */
@@ -7722,7 +7711,7 @@ void fn_1_29800(struct S *p) {
 
 /* fzgx:begin fn_1_29968 */
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-void fn_1_29968(Sig_fn_1_29968_Owner *self)
+void fn_1_29968(Machine *self)
 {
     f32 v;
 
@@ -7740,22 +7729,6 @@ void fn_1_29968(Sig_fn_1_29968_Owner *self)
 #define GAME_VEC3_H
 
 #define LC ((f32 *)LC_BASE)
-
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-
-/* the same-TU fn_1_29968, which retail inlines here */
-
-static inline void fn_1_29A0C_present(Machine *m)
-{
-    f32 v;
-
-    lbl_8006DAEC();
-    v = m->unk_30C / -m->unk_254;
-    v = CLAMP(v - 1.0f, -0.2f, 0.2f);
-    mathutil_mtxA_rotate_x((182.04444885253906f * (30.0f * v)));
-    lbl_8006DB74(&m->unk_5E0);
-    lbl_8006DB30();
-}
 
 static inline f32 fn_1_29A0C_length(Vec3 *p)
 {
@@ -7812,7 +7785,7 @@ void fn_1_29A0C(Machine *m)
     LC[7] = 0.0f;
     LC[11] = 0.0f;
     lbl_8006DB74(&m->unk_EC);
-    fn_1_29A0C_present(m);
+    fn_1_29968(m);
     mathutil_mtxA_rotate_z((10430.3779296875f * (m->unk_4EC / m->unk_B4)));
     mathutil_mtxA_rotate_y((10430.3779296875f * (m->unk_4E8 / m->unk_B0)));
     mathutil_mtxA_rotate_x((10430.3779296875f * (m->unk_4E4 / m->unk_AC)));
@@ -7928,7 +7901,6 @@ void fn_1_29A0C(Machine *m)
 #pragma opt_lifetimes reset
 #undef GAME_VEC3_H
 #undef LC
-#undef CLAMP
 /* fzgx:end fn_1_29A0C */
 
 /* fzgx:begin fn_1_2A214 */
