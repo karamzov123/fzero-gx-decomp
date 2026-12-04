@@ -5025,7 +5025,11 @@ void fn_1_EB8F4(void)
 }
 /* fzgx:end fn_1_EB8F4 */
 
-/* fzgx:begin fn_1_EC900 */
+/* fzgx:begin fn_1_EC900 noprologue */
+#include "dolphin/types.h"
+
+extern u32 lbl_1_bss_7B1A4;
+
 // Return the current ghost state value.
 u32 fn_1_EC900(void) {
     return lbl_1_bss_7B1A4;

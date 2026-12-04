@@ -82573,7 +82573,7 @@
   {
    "symbol": "fn_1_EC900",
    "module": "main_rel",
-   "unit": "rel/main_rel/ghost/fn_1_EC900.c",
+   "unit": "rel/main_rel/ghost/fn_1_EB8F4.c",
    "addr": 968960,
    "size": 16,
    "status": "matched",
@@ -83491,7 +83491,7 @@
   {
    "symbol": "fn_1_F1C54",
    "module": "main_rel",
-   "unit": "rel/main_rel/ghost/fn_1_F1C54.c",
+   "unit": "rel/main_rel/ghost/fn_1_F1A24.c",
    "addr": 990292,
    "size": 268,
    "status": "matched",

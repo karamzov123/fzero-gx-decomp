@@ -3239,5 +3239,23 @@
     "regional_split": [
       "\t.text       start:0x000ECF88 end:0x000ED540 align:4"
     ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/ghost/fn_1_EC900.c",
+    "symbols": [
+      "fn_1_EC900"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [],
+    "tu": "rel/main_rel/ghost.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000EC900 end:0x000EC910"
+    ]
   }
 ]
