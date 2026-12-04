@@ -144,6 +144,14 @@ At base `49409173c`, the USA face heap address at `.bss +0x7ACF0` is now defined
 
 The 24-function `face.c` also now compiles directly instead of passing through the source generator. Its existing face-manager BSS pool remap remains. The pooled object preserves the old object's allocated sections and relocations, and matches all 6,804 retail instruction bytes and 330 resolved relocations. PAL and Japan retain retail selection. All 48 independent hashes passed; lint reported zero findings.
 
+### Five imported scalar definitions use their native BSS types
+
+At base `0c65f5441`, restore typed definitions in five existing splits. The camera transition counter uses `s16`; the live-camera index (`0x17F8`), driver table address (`0x6F638`), and allocation checkpoint (`0x7AC40`) use the `u32` types already declared in their owning headers. Their four eight-byte splits still retain the retail address and extent; MWCC only emits the live two or four bytes. The allocation checkpoint retains its measured 32-byte alignment. The Sofdec timer scale (`0x1B778`) uses `s64` rather than two unsigned words and its getter returns the value directly, matching the caller declaration. It remains eight bytes wide in every region. Removed five generator entries and all five forced section directives without changing split ranges.
+
+The referencing MWCC and retail objects are unchanged from the before-builds. The USA retail extracts have 54 direct relocation records to these five names, all with a zero addend; PAL and Japan each have four to the Sofdec scale. The native definitions have no relocations. All three full builds and 48 independent DTK checks passed; lint had zero findings.
+
+This does not prove original TU ownership. The adjacent Sofdec timer state and base-relative writer still need reconstruction. The title code's address-only declaration for the allocation checkpoint and the driver's address-to-pointer conversions also remain unchanged.
+
 ## Historical source-form baseline
 
 Source baseline: `cf69ca45b2de3c6c7120f4fcf546ef1d4d8c70c9` plus the conversion of four DOL `mixed-review` standalone `.s` units (`PPCMffpscr`, `PPCMtfpscr`, `fn_800071B8`, `fn_80007664`) to genuine mixed C + inline `asm` in this batch, built against the original USA inputs. All 16 targets match (`16 files OK`); 7,159 of 7,351 functions have compiled C credit (`192` functions outside C credit: `mixed=5`, `original-assembly=5`, `standalone-assembly=182`), with 13 of 16 modules at full C credit and zero functions credited without compiled C credit. C credit is not a certified device-free natural-C total.

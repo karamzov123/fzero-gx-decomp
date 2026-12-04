@@ -5,8 +5,8 @@ extern s32 lbl_12_bss_1B770[4];
 
 /* --- rel/movie_module/fn_12_335A4.c --- */
 
-u64 fn_12_335A4(void) {
-    return *(u64 *)(((u32 *)&lbl_12_bss_1B778));
+s64 fn_12_335A4(void) {
+    return lbl_12_bss_1B778;
 }
 
 /* --- rel/movie_module/fn_12_335B8.c --- */
