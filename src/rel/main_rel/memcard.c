@@ -10294,7 +10294,7 @@ void fn_1_B5310(void) {
     }
     fn_1_496FC(320.0f, 152.0f);
     fn_1_4A0D8((void *)lbl_1_data_3B74C[28][lbl_801A66B4]);
-    /* WARNING: compiler-diff device, not original code: retail keeps the rotate by a zero register */
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     pulse = pulse_color(PPC_RLWNM(lbl_1_bss_71810.unk_2A, 0, 31, 31));
     fn_1_496FC(288.0f, 280.0f);
     fn_1_495C8(10);
