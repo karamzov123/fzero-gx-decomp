@@ -96,7 +96,13 @@ Adapted [M-121](https://github.com/Thaolia/fzero-gx-decomp/commit/2a956abab) and
 
 The USA MWCC `GC/1.3.2 -fp_contract off` production object (`rel/main_rel/face/fn_1_D1780.c`, 24 functions) is unchanged in sections, symbol definitions and all 330 `.text` relocations. Its 6,804 `.text` bytes match the retail split. Twelve local-literal/section-base relocation names differ from the retail labels but resolve to the same section offsets; the three existing objdiff residuals from those names are unchanged. Japan and PAL still use retail inputs for this group. All three full builds passed 16/16 independent DTK checks, and `fzgx lint` reported zero findings. No split, pool binding, initializer primer, assembly, or compiler setting changed.
 
-The whole donor branch was not merged. The independently authored shape of M-124 (use the model-table flags member instead of `entry2[4]` in `fn_1_D123C`) is another candidate; validate the type against the current model loader and both callers before taking it. Leave host-only owner macros and alternate compiler bodies out of a retail reconstruction batch.
+The whole donor branch was not merged. Keep host-only owner macros and alternate compiler bodies out of a retail reconstruction batch.
+
+### Shared loaded model archive and ownership flag (Thaolia M-124)
+
+[M-124](https://github.com/Thaolia/fzero-gx-decomp/commit/a74aac418) identified the raw flags write in `fn_1_D123C`. Retail loads and clears bit 0 at `+0x10` after `fn_80071100`; `fn_80078DA8` initializes the loaded archive and `fn_800711A8` frees its header when that bit is clear. Rather than add a parallel face-specific view, `fn_1_D123C` now uses the archive type from `avdisp.c`, moved unchanged in layout to `dol/av_model_archive.h`. This keeps the on-disc and loaded records distinct. A host layout probe put `flags` at `+0x10` on ILP32 and `+0x20` on LP64 for this shared type; the donor's narrower view was not imported.
+
+The `avdisp` MWCC objects in all three regions and the USA `enemy_ctrl_c` object retain identical sections, definitions and relocation tuples versus the baseline and identical `.text` versus their retail splits. All 48 linked retail hashes pass; `fzgx lint` reports zero findings. Splits, assembly, pool bindings and regional source coverage were not changed. Extending the same type into `avload.c` was left out: a trial renumbered private constants and failed the current pool map. Its baseline objects were restored and verified unchanged. The loader ABI, destructor view and fixed archive/file placement still need separate work before claiming host-runtime correctness.
 
 ## Historical source-form baseline
 

@@ -5,6 +5,7 @@
 #include "rel/main_rel/enemy_ctrl.h"
 #include "font.h"
 #include "dolphin/hw_regs.h"
+#include "dol/av_model_archive.h"
 #include "lc_mtx.h"
 
 /* _prologue */
@@ -1465,7 +1466,7 @@ s32 fn_1_D123C(u32 arg0) {
     u32 size;
     u32 *aligned2;
     u32 size2;
-    u32 *entry2;
+    AvModelArchive *entry2;
 
     fn_80006E10((u32)(base + 0x2BC));
     sid = (s8)arg0;
@@ -1554,9 +1555,9 @@ s32 fn_1_D123C(u32 arg0) {
     }
     size2 = fn_1_45B2C(&res);
     if ((*(u32 **)&lbl_1_bss_7ACDC)[(u8)arg0] != 0) {
-        entry2 = (u32 *)(*(u32 **)&lbl_1_bss_7ACDC)[(u8)arg0];
+        entry2 = (AvModelArchive *)(*(u32 **)&lbl_1_bss_7ACDC)[(u8)arg0];
     } else {
-        entry2 = (u32 *)fn_1_45D0(*(u32 *)&lbl_801A6410,
+        entry2 = (AvModelArchive *)fn_1_45D0(*(u32 *)&lbl_801A6410,
                              (((size2 + 0x1F) & ~0x1F) + 0x20),
                              base + 0x3BC, 0x121);
     }
@@ -1564,7 +1565,7 @@ s32 fn_1_D123C(u32 arg0) {
     DCInvalidateRange(aligned2, (void *)size2);
     fn_1_458A0(&res, aligned2, (void *)size2, 0);
     fn_80071100((u32)aligned2, (u32)entry2, (*(u32 **)&lbl_1_bss_7ACE0)[(u8)arg0]);
-    entry2[4] &= ~1;
+    entry2->flags &= ~AV_MODEL_ARCHIVE_CALLER_STORAGE;
     (*(u32 **)&lbl_1_bss_7ACDC)[(u8)arg0] = (u32)entry2;
     fn_80006E10((u32)(base + 0x3B8));
     return 1;

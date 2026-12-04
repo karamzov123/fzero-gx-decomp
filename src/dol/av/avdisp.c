@@ -4,6 +4,7 @@
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
 #include "dol/av_material.h"
+#include "dol/av_model_archive.h"
 #include "dol/gx_state_cache.h"
 
 #if VERSION == VERSION_PAL
@@ -15,21 +16,6 @@ extern u32 PPCMfwpar(void);
 #else
 #define WAIT_GATHER_PIPE()
 #endif
-
-typedef struct AvModelEntry {
-    AvModel *model;
-    char *name;
-} AvModelEntry;
-
-/* Loaded model archive. */
-typedef struct AvModelArchive {
-    u32 count;
-    u8 *models;
-    AvModelEntry *entries;
-    char *names;
-    u32 unk_10;
-    u8 *textureObjects;
-} AvModelArchive;
 
 /* Model archive as stored: counts and offsets that fn_80078DA8 turns into pointers. */
 typedef struct AvModelFile {
@@ -900,7 +886,7 @@ void fn_80078DA8(AvModelArchive *archive, AvModelFile *file, AvTextureList *text
     archive->models = (u8 *)file + file->modelOffset;
     archive->entries = file->entries;
     archive->names = (char *)&archive->entries[file->count];
-    archive->unk_10 = 0;
+    archive->flags = 0;
     archive->textureObjects = 0;
     for (i = 0; i < archive->count; i++) {
         AvModelEntry *entry = &archive->entries[i];
