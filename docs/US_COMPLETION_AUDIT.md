@@ -118,6 +118,14 @@ Stock GC/2.5 produced the same 2,044 instruction bytes, all 16 function extents,
 
 An earlier `movie_module:uty_tmr.c` probe was not landed. Retail initializes the adjacent words at `.bss +0x1B770..+0x1B780` through one base, but the two readers materialize `+0x1B778` directly. A typed aggregate matched the writer and the 16-byte footprint but changed four load displacements and four relocation bindings in the readers, even with a pointer to the member. Separate typed definitions instead added 12 instruction bytes in the writer. The layout evidence is useful, but neither spelling proves matching ownership; both timer imports remain in place.
 
+### The face window loader and its BSS definition share a type (base `9b1fcf3ae`)
+
+USA `main_rel:fn_1_D2FC0` passes `.bss +0x7ACF8` to the window REL loader. `fn_1_D3020` writes two pointers at offsets 0 and 4 and passes both to `OSLink`. `FaceWindowModule` now describes both the definition and the loader argument, replacing the byte array, cast, and forced section/alignment attributes. The symbol stays in its existing eight-byte split; this restores the type, not the original TU boundary. The hand-maintained definition is no longer a data-import regeneration entry.
+
+MWCC emits an eight-byte, eight-aligned native `.bss` object with no relocations. Both loader functions (96 and 292 text bytes) match their USA retail extents and bytes; the HA/LO pair at `.text +0xD2FFE/+0xD3006` still resolves to `.bss +0x7ACF8`. The pre-existing pooled face consumer object and the other two objects including `face.h` were byte-identical. USA, PAL, and Japan builds passed all 16 independent DTK hashes each; lint had zero findings. No pool map, primer, assembly, or regional source coverage changed.
+
+Moving both `0x7ACF0` and `0x7ACF8` into `face.c` was rejected: MWCC interleaved the native objects with the remapped face-manager BSS and the pool step did not accept the result. The model loader's nearby `0x7AD58` counter also remains separate: moving it before the cache in `mdlload.c` shifted all ten cache load/store displacements in `fn_1_D523C` by eight, despite reproducing the BSS offsets. Neither consolidation was landed.
+
 ## Historical source-form baseline
 
 Source baseline: `cf69ca45b2de3c6c7120f4fcf546ef1d4d8c70c9` plus the conversion of four DOL `mixed-review` standalone `.s` units (`PPCMffpscr`, `PPCMtfpscr`, `fn_800071B8`, `fn_80007664`) to genuine mixed C + inline `asm` in this batch, built against the original USA inputs. All 16 targets match (`16 files OK`); 7,159 of 7,351 functions have compiled C credit (`192` functions outside C credit: `mixed=5`, `original-assembly=5`, `standalone-assembly=182`), with 13 of 16 modules at full C credit and zero functions credited without compiled C credit. C credit is not a certified device-free natural-C total.

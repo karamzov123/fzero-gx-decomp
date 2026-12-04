@@ -35,7 +35,6 @@ extern void* fn_1_48E8(u32, u32);
 extern void OSLink(void*, void*);
 extern void OSReport(const char*, ...);
 extern u32 fn_80008E84(u32);
-extern u8 lbl_1_bss_7ACF8[8];
 extern void strcpy(void *, const void *);
 extern void strcat(void *, const void *);
 
@@ -477,7 +476,6 @@ extern void* fn_1_48E8(u32, u32);
 extern void OSLink(void*, void*);
 extern void OSReport(const char*, ...);
 extern u32 fn_80008E84(u32);
-extern u8 lbl_1_bss_7ACF8[8];
 extern void strcpy(void *, const void *);
 extern void strcat(void *, const void *);
 
@@ -1052,11 +1050,6 @@ typedef struct LocalData {
     u32 size;
 } LocalData;
 
-typedef struct Output {
-    void* data;
-    void* aux;
-} Output;
-
 typedef struct Allocated {
     u8 unk_0[0x20];
     u32 size;
@@ -1067,7 +1060,7 @@ typedef struct Allocated {
 extern int DVDOpen(void*, LocalData*);
 extern int fn_80006354(LocalData*, void*, u32, u32);
 extern void DVDClose(LocalData*);
-void fn_1_D3020(void* unused, Output* output);
+void fn_1_D3020(void* unused, FaceWindowModule* output);
 
 void fn_1_D2FC0(void) {
     struct {
@@ -1077,12 +1070,12 @@ void fn_1_D2FC0(void) {
     strcpy(&loc_8, "fze.");
     strcat(&loc_8, "window");
     strcat(&loc_8, ".rel");
-    fn_1_D3020(&loc_8, (Output *)&lbl_1_bss_7ACF8);
+    fn_1_D3020(&loc_8, &lbl_1_bss_7ACF8);
 }
 /* fzgx:end fn_1_D2FC0 */
 
 /* fzgx:begin fn_1_D3020 */
-void fn_1_D3020(void* unused, Output* output) {
+void fn_1_D3020(void* unused, FaceWindowModule* output) {
     LocalData local;
     Allocated* object;
     s32 size;
