@@ -268,40 +268,31 @@ s32 fn_8003A3D4(ThpDec *d) {
     d->ptr += 3;
     return fn_8003A91C(d);
 }
-/* WARNING: compiler-diff device, not original code: opt_propagation off + opt_lifetimes off around this function (THP SDK source has no pragmas); without both 715 object diff lines, keeping only opt_lifetimes off 14 */
-#pragma opt_propagation off
-#pragma opt_lifetimes off
 u8 fn_8003A4E8(ThpDec *d, u8 idx, u8 *counts) {
-    /* WARNING: compiler-diff device, not original code: one-field carrier; plain s8 c 50 diff lines */
-    struct { s8 value; } c;
     s32 j;
-    u32 t;
-    s32 k;
+    s32 p;
+    s32 l;
     s32 i;
-    s32 n = 0;
-    s32 base;
+    s32 n;
 
+    n = 0;
     for (j = 1; j <= 16; j++) {
-        n += ((j - 1)[counts]);
+        n += counts[j - 1];
     }
-    ((idx & 0xFF)[d->huff]).huffsize = (s8 *)d->heap;
-    base = n + (u32)d->heap;
-    d->heap = (u8 *)(base + 1);
-    t = 0;
-    for (i = 1; i <= 16; i++) {
-        n = ((i - 1)[counts]);
-        c.value = i;
-        for (k = 0; k != n; k++) {
-            ((idx & 0xFF)[d->huff]).huffsize[t] = c.value;
-            t++;
+    d->huff[idx].huffsize = (s8 *)d->heap;
+    d->heap += n + 1;
+    p = 0;
+    for (l = 1; l <= 16; l++) {
+        i = counts[l - 1];
+        while (i--) {
+            d->huff[idx].huffsize[p] = l;
+            p++;
         }
     }
-    ((idx & 0xFF)[d->huff]).huffsize[t] = 0;
-    ((idx & 0xFF)[d->huff]).size_len = t;
+    d->huff[idx].huffsize[p] = 0;
+    d->huff[idx].size_len = p;
     return 0;
 }
-#pragma opt_lifetimes reset
-#pragma opt_propagation reset
 
 u8 fn_8003A680(ThpDec *arg0, u8 arg1) {
     s32 length;
