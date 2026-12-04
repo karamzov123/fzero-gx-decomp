@@ -126,6 +126,12 @@ MWCC emits an eight-byte, eight-aligned native `.bss` object with no relocations
 
 Moving both `0x7ACF0` and `0x7ACF8` into `face.c` was rejected: MWCC interleaved the native objects with the remapped face-manager BSS and the pool step did not accept the result. The model loader's nearby `0x7AD58` counter also remains separate: moving it before the cache in `mdlload.c` shifted all ten cache load/store displacements in `fn_1_D523C` by eight, despite reproducing the BSS offsets. Neither consolidation was landed.
 
+### The controller producer and car consumer share their analog record type
+
+At base `3f20bd0c7`, USA `main_rel:fn_1_3308` computes `.bss +0xC70` from the relocation to `+0x978` and displacement `0x2F8`. It stores five floats at offsets `0, 4, 8, 0xC, 0x10` and steps by `0x14` for each port. The car consumers read the same fields. The existing BSS definition is now native `PadAnalog[4]`, using the same header type as both producer and consumer. This removes the flattened view, forced section and alignment attributes, and stale regeneration entry.
+
+MWCC emits an unchanged 80-byte BSS object with eight-byte section alignment and no relocations. The `car.c` object and all three `_prolog_b.c` objects that map this storage are byte-identical to their baselines. `fn_1_3308`, `fn_1_83694`, and `fn_1_83858` also score 100% against retail, with the producer's base pair and the car's five HA/LO pairs preserved. All 48 independent regional DTK checks passed; lint reported zero findings. The existing split, section-base remaps, assembly, and regional coverage are unchanged. Consolidating the early input BSS with its producer remains open.
+
 ## Historical source-form baseline
 
 Source baseline: `cf69ca45b2de3c6c7120f4fcf546ef1d4d8c70c9` plus the conversion of four DOL `mixed-review` standalone `.s` units (`PPCMffpscr`, `PPCMtfpscr`, `fn_800071B8`, `fn_80007664`) to genuine mixed C + inline `asm` in this batch, built against the original USA inputs. All 16 targets match (`16 files OK`); 7,159 of 7,351 functions have compiled C credit (`192` functions outside C credit: `mixed=5`, `original-assembly=5`, `standalone-assembly=182`), with 13 of 16 modules at full C credit and zero functions credited without compiled C credit. C credit is not a certified device-free natural-C total.

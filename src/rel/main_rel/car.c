@@ -9,6 +9,7 @@
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
 #include "game/main_rel/car_types.h"
+#include "rel/main_rel/pad_analog.h"
 #include "psvec.h"
 #include "lc_mtx.h"
 #include "mathutil_mtxA_set_translate.h"
@@ -3613,23 +3614,6 @@ extern u8 lbl_1_bss_6E990[];
 extern u8 lbl_1_bss_8CA28;
 extern s8 lbl_1_bss_9C;
 extern struct fn_1_83858_lbl_1_bss_A88 lbl_1_bss_A88;
-typedef struct {
-    u8 pad_0[0x4];
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    u8 pad_14[0x3C];
-} Obj_1_bss_C70;
-/* one controller's analog input, 0x14 bytes */
-typedef struct {
-    f32 steer;
-    f32 accel;
-    f32 brake;
-    f32 pitch;
-    f32 side;
-} PadAnalog;
-extern PadAnalog lbl_1_bss_C70[4];
 extern struct fn_1_83858_lbl_1_bss_CC0 lbl_1_bss_CC0;
 extern Fn9012CPad lbl_1_bss_D58;
 extern struct fn_1_83858_lbl_1_bss_D70 lbl_1_bss_D70;

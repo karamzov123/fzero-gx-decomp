@@ -44417,41 +44417,6 @@
     "unit_size": 8,
     "unit_start": 192
   },
-  "main_rel:lbl_1_bss_C70": {
-    "address": 3184,
-    "align": 4,
-    "declarations": [
-      {
-        "declaration": "Obj_1_bss_C70 lbl_1_bss_C70",
-        "path": "include/rel/main_rel/car.h"
-      },
-      {
-        "declaration": "u32 lbl_1_bss_C70",
-        "path": "src/rel/main_rel/car.c"
-      },
-      {
-        "declaration": "TitleMotion lbl_1_bss_C70",
-        "path": "src/rel/title/operation.c"
-      }
-    ],
-    "definition": "Obj_1_bss_C70 lbl_1_bss_C70",
-    "method": "declared-bss",
-    "module": "main_rel",
-    "references": [
-      "fn_1_83694",
-      "fn_1_83858"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 80,
-    "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
-    "size": 80,
-    "source": "rel/main_rel/data/lbl_1_bss_C70.c",
-    "symbol": "lbl_1_bss_C70",
-    "unit_align": 8,
-    "unit_size": 80,
-    "unit_start": 3184
-  },
   "main_rel:lbl_1_bss_C8": {
     "address": 200,
     "align": 8,

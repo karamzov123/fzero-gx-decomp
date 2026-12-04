@@ -1590,6 +1590,7 @@ void fn_1_3238(void) {
 /* fzgx:begin fn_1_3308 noprologue */
 #include "types.h"
 #include "rel/main_rel/globals.h"
+#include "rel/main_rel/pad_analog.h"
 
 /* one pad as PADRead returns it (PADStatus) */
 typedef struct InputPad {
@@ -1653,15 +1654,6 @@ typedef struct InputAxisFloats {
     f32 value[8];
 } InputAxisFloats;
 
-/* .bss 0xC70[port]: record bytes 1..5 / 100 */
-typedef struct InputControlFloats {
-    f32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-} InputControlFloats;
-
 extern void fn_1_1304(InputPad *pads);
 extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern void PADClamp(InputPad *pads);
@@ -1684,7 +1676,7 @@ InputPortAxes fzgx_obj_lbl_1_bss_A48[4];
 InputControl fzgx_obj_lbl_1_bss_A88[4];
 u32 fzgx_obj_lbl_1_bss_AA0[84];
 InputAxisFloats lbl_1_bss_BF0[4];
-InputControlFloats fzgx_obj_lbl_1_bss_C70[4];
+PadAnalog fzgx_obj_lbl_1_bss_C70[4];
 u8 lbl_1_bss_CC0[0x98];
 InputPortButtons lbl_1_bss_D58__fzgx_offset_0;
 
@@ -1744,18 +1736,18 @@ static inline void input_update_buttons(void) {
 static inline void input_update_floats(InputAxes *src, InputPad *pad) {
     InputControl *control;
     InputAxisFloats *axis;
-    InputControlFloats *value;
+    PadAnalog *value;
     u32 port;
 
     control = fzgx_obj_lbl_1_bss_A88;
     axis = lbl_1_bss_BF0;
     value = fzgx_obj_lbl_1_bss_C70;
     for (port = 0; port < 4; port++) {
-        value->unk_0 = control->unk_1 / 100.0f;
-        value->unk_4 = control->unk_2 / 100.0f;
-        value->unk_8 = control->unk_3 / 100.0f;
-        value->unk_C = control->unk_4 / 100.0f;
-        value->unk_10 = control->unk_5 / 100.0f;
+        value->steer = control->unk_1 / 100.0f;
+        value->accel = control->unk_2 / 100.0f;
+        value->brake = control->unk_3 / 100.0f;
+        value->pitch = control->unk_4 / 100.0f;
+        value->side = control->unk_5 / 100.0f;
         if (pad->err == -1) {
             fn_80008BEC(axis, 0, sizeof(InputAxisFloats));
         } else {
@@ -1814,23 +1806,23 @@ void fn_1_3308(void) {
     raw = lbl_1_bss_9C8;
     input_update_floats(axes, raw);
 
-    /* request bits 0x04/0x08: accelerator/brake past 0.97; .bss 0xCC0[port]: bits newly set */
+    /* request bits 0x04/0x08: final two control channels past 0.97; .bss 0xCC0[port]: bits newly set */
     {
         u32 port;
         u8 *newly;
         InputControl *control;
-        InputControlFloats *value;
+        PadAnalog *value;
 
         control = fzgx_obj_lbl_1_bss_A88;
         newly = lbl_1_bss_CC0;
         value = fzgx_obj_lbl_1_bss_C70;
         for (port = 0; port < 4; port++, control++) {
-            if (value->unk_C > 0.97) {
+            if (value->pitch > 0.97) {
                 control->unk_0 |= 0x04;
             } else {
                 control->unk_0 &= ~0x04;
             }
-            if (value->unk_10 > 0.97) {
+            if (value->side > 0.97) {
                 control->unk_0 |= 0x08;
             } else {
                 control->unk_0 &= ~0x08;

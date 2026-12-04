@@ -89,17 +89,6 @@ extern u8 lbl_1_data_2065C;
 // lbl_1_bss_6D824: .bss size 0x4, 2 refs from car.c
 extern u32 lbl_1_bss_6D824;
 
-// lbl_1_bss_C70: .bss size 0x50, 2 refs from car.c
-typedef struct {
-    u8 pad_0[0x4];
-    f32 unk_4;  // 1 loads, 0 stores
-    f32 unk_8;  // 4 loads, 0 stores
-    f32 unk_C;  // 1 loads, 0 stores
-    f32 unk_10;  // 1 loads, 0 stores
-    u8 pad_14[0x3C];
-} Obj_1_bss_C70;
-extern Obj_1_bss_C70 lbl_1_bss_C70;
-
 // lbl_1_bss_A88: .bss size 0x18, 2 refs from car.c
 typedef struct {
     u8 unk_0;  // 1 loads, 0 stores
