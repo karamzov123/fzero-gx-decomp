@@ -1512,7 +1512,6 @@ void fn_8005FCD8(u32 arg0) {
     }
 }
 
-#pragma opt_dead_assignments off
 void fn_8005FDE0(u32 arg0) {
     u32 channel;
     u32 value;
@@ -1756,11 +1755,6 @@ void fn_8005FDE0(u32 arg0) {
             break;
         case 0xc0:
             {
-                typedef struct {
-                    u32 pad0[2];
-                    u8 *data;
-                    u32 padC;
-                } CommandSlot;
                 u8 scan;
                 u32 ch;
                 u32 chOffset;
@@ -1776,9 +1770,8 @@ void fn_8005FDE0(u32 arg0) {
                 ch = word & 0xf;
                 chOffset = ch << 6;
                 {
-                    CommandSlot *slot = (CommandSlot *)&obj->chan[ch];
+                    data = (u8 *)obj->chan[ch].bank;
                     index = obj->voiceMap[0][0][chOffset + (sub = (word >> 22) & 0x3c)];
-                    data = slot->data;
                 }
                 if (index != 0xff) {
                     indexOffset = (u8)index << 5;
@@ -1806,6 +1799,3 @@ void fn_8005FDE0(u32 arg0) {
         }
     }
 }
-#pragma opt_dead_assignments reset
-
-#pragma opt_dead_assignments reset
