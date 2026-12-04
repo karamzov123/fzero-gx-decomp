@@ -1283,7 +1283,6 @@ int fn_12_B3E0(fn_12_B3E0_MPVContext_u0 *context, const u8 *data, int length) {
 #pragma opt_lifetimes reset
 
 
-#pragma peephole reset
 
 /* --- rel/movie_module/fn_12_B598.c --- */
 
