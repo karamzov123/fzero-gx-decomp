@@ -164,6 +164,14 @@ At base `7058edc8e`, apply the same stock-MWCC layout proof across the remaining
 
 Every selected production object preserves its old MWCC BSS extent and alignment and matches retail at the symbol level (section, offset, size, binding). No selected BSS object has relocations. USA, PAL, and Japan passed all 48 explicit DTK hash checks; lint reported zero findings. The eight unaccepted units, mixed or opaque layouts, DOL storage, and attribution to original code TUs remain outside this proof. No coverage, pool map, or assembly changes were made.
 
+### Ghost shared-BSS pilot: two-word flag record and ABI blockers
+
+At base `b6001ee19`, retail ghost readers load a word at `.bss +0x7B188`; `fn_1_EA314` also tests the word at `0x7B180 + 0xC`, which `fn_1_ECE04` clears. These are the two words of the eight-byte `0x7B188` split, not a scalar with padding. Define `GhostRunFlags` in native BSS and use its first member in direct consumers. The split stays in place. Remove unused conflicting declarations of `fn_1_A71AC` and `fn_1_E4A38`; correct the zero-fill routine `fn_80008BEC` to the integer fill argument of its actual DOL definition.
+
+The standalone object reproduces retail's eight-byte all-BSS extent and alignment with no relocations. The scoped ghost and physics MWCC objects and header siblings are byte-identical to baseline (70 USA, 19 PAL, 16 Japan), with source selection unchanged. Twelve direct retail flag relocations were checked in the USA cohort. All 48 regional hashes passed and lint reported zero findings.
+
+The whole-file probe now gets past the three above declaration conflicts and first stops at incompatible `strstr` declarations. The contiguous `0xEF85C` subset is separately blocked: using the real `u8` declaration for `fn_1_B7CD4` failed the USA `main.rel` hash, and its combined probe then reaches `fn_1_B7C5C`'s conflicting return type. Applying the record to the section-base mirrors also failed: two pool aliases ceased to exist and removing those obsolete aliases still failed linked hashes. Keep the mirrors, split boundaries, and pool maps untouched. The next proof is the pointer-return ABI at the retail `strstr` calls or the byte-return call sequence in the smaller contiguous subset, before attempting a storage transfer.
+
 ## Historical source-form baseline
 
 Source baseline: `cf69ca45b2de3c6c7120f4fcf546ef1d4d8c70c9` plus the conversion of four DOL `mixed-review` standalone `.s` units (`PPCMffpscr`, `PPCMtfpscr`, `fn_800071B8`, `fn_80007664`) to genuine mixed C + inline `asm` in this batch, built against the original USA inputs. All 16 targets match (`16 files OK`); 7,159 of 7,351 functions have compiled C credit (`192` functions outside C credit: `mixed=5`, `original-assembly=5`, `standalone-assembly=182`), with 13 of 16 modules at full C credit and zero functions credited without compiled C credit. C credit is not a certified device-free natural-C total.

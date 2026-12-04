@@ -62,8 +62,8 @@ typedef struct {
 #endif
 extern Obj_1_bss_7AE88 lbl_1_bss_7AE88;
 
-// lbl_1_bss_7B188: .bss size 0x8, 6 refs from phys.c
-extern u32 lbl_1_bss_7B188;
+#include "rel/main_rel/ghost_state.h"
+extern GhostRunFlags lbl_1_bss_7B188;
 
 // lbl_1_data_3E358: .data size 0xC, 5 refs from phys.c (own data block)
 extern u8 lbl_1_data_3E358[0xC];

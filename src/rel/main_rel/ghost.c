@@ -616,10 +616,8 @@ extern void fn_80088598();
 #include "rel/main_rel/phys.h"
 
 extern void lbl_8006DCA4(void *base, void *arg);
-extern void fn_1_A71AC(void);
 extern void fn_8006F828(void *base, f32 *out);
-extern void fn_1_E4A38(void *base, s32 x, s32 y, void *arg);
-extern void fn_80008BEC(void *dst, void *value, u32 size);
+extern void fn_80008BEC(void *dst, int value, u32 size);
 extern void fn_80008BA8(void *dst, void *value, u32 size);
 extern f32 lbl_1_rodata_67A8;
 extern u32 lbl_1_rodata_6A8C[3];
@@ -648,7 +646,7 @@ extern void fn_1_B9C0C(void);
 extern void fn_1_1596DC(s32);
 extern void fn_1_484CC(s32);
 
-extern void fn_80008BEC(void *dst, void *value, u32 size);
+extern void fn_80008BEC(void *dst, int value, u32 size);
 extern void fn_80008BA8(void *dst, void *value, u32 size);
 
 extern f32 lbl_1_rodata_67A8;
@@ -726,7 +724,7 @@ extern void DCFlushRange(void *, u32);
 extern void fn_1_F0508(void);
 extern void fn_1_F1D8C(s32);
 extern void fn_1_F1A24(void);
-extern void fn_80008BEC(void *dst, void *value, u32 size);
+extern void fn_80008BEC(void *dst, int value, u32 size);
 
 /* the retail TU's .bss objects this function uses, at their retail offsets, so MWCC addresses them off one
  * section base; the fzgx_pool_gap_ objects span the retail objects in between, which this function does not touch */
@@ -975,7 +973,7 @@ static s32 fzgx_pool_native_lbl_1_data_3E358_pending[2] = {0xFFFFFFFF, 0xFFFF000
 void fn_1_E9BA8(void) {
     
     s32 next;
-    if ((s32)lbl_1_bss_7B188 == 0) return;
+    if ((s32)lbl_1_bss_7B188.active == 0) return;
     if (fn_1_4C10() != 0) return;
     if (lbl_1_bss_960 == 9) {
         lbl_1_bss_7C85C.unk_0 = ((u32)fn_80008E84(fn_1_3F8C0()));
@@ -999,7 +997,7 @@ void fn_1_E9BA8(void) {
 void fn_1_E9C68(void) {
     u32 value;
 
-    if ((s32)lbl_1_bss_7B188 == 0) {
+    if ((s32)lbl_1_bss_7B188.active == 0) {
         return;
     }
 
@@ -1025,10 +1023,8 @@ void fn_1_E9C68(void) {
 #include "rel/main_rel/phys.h"
 
 extern void lbl_8006DCA4(void *base, void *arg);
-extern void fn_1_A71AC(void);
 extern void fn_8006F828(void *base, f32 *out);
-extern void fn_1_E4A38(void *base, s32 x, s32 y, void *arg);
-extern void fn_80008BEC(void *dst, void *value, u32 size);
+extern void fn_80008BEC(void *dst, int value, u32 size);
 extern void fn_80008BA8(void *dst, void *value, u32 size);
 extern f32 lbl_1_rodata_67A8;
 extern u32 lbl_1_rodata_6A8C[3];
@@ -1057,7 +1053,7 @@ extern void fn_1_B9C0C(void);
 extern void fn_1_1596DC(s32);
 extern void fn_1_484CC(s32);
 
-extern void fn_80008BEC(void *dst, void *value, u32 size);
+extern void fn_80008BEC(void *dst, int value, u32 size);
 extern void fn_80008BA8(void *dst, void *value, u32 size);
 
 extern f32 lbl_1_rodata_67A8;
@@ -1080,7 +1076,7 @@ extern void fn_80071718(u32);
 extern void fn_1_435C(u32);
 extern void fn_1_426C(s32);
 extern int sprintf(char *, const char *, ...);
-extern void fn_80008BEC(void *dst, void *value, u32 size);
+extern void fn_80008BEC(void *dst, int value, u32 size);
 extern void fzgx_touch(void *);
 
 typedef struct {
@@ -1349,10 +1345,8 @@ void fn_1_E9CFC(void) {
 #include "rel/main_rel/phys.h"
 
 extern void lbl_8006DCA4(void *base, void *arg);
-extern void fn_1_A71AC(void);
 extern void fn_8006F828(void *base, f32 *out);
-extern void fn_1_E4A38(void *base, s32 x, s32 y, void *arg);
-extern void fn_80008BEC(void *dst, void *value, u32 size);
+extern void fn_80008BEC(void *dst, int value, u32 size);
 extern void fn_80008BA8(void *dst, void *value, u32 size);
 extern f32 lbl_1_rodata_67A8;
 extern u32 lbl_1_rodata_6A8C[3];
@@ -1381,7 +1375,7 @@ extern void fn_1_B9C0C(void);
 extern void fn_1_1596DC(s32);
 extern void fn_1_484CC(s32);
 
-extern void fn_80008BEC(void *dst, void *value, u32 size);
+extern void fn_80008BEC(void *dst, int value, u32 size);
 extern void fn_80008BA8(void *dst, void *value, u32 size);
 
 extern f32 lbl_1_rodata_67A8;
@@ -1903,7 +1897,7 @@ void fn_1_EB074(u32 value) {
 void fn_1_EB080(int mode) {
     u32* state = (u32*)lbl_1_data_3E358;
 
-    if ((int)lbl_1_bss_7B188 == 0) {
+    if ((int)lbl_1_bss_7B188.active == 0) {
         return;
     }
 
@@ -1922,10 +1916,8 @@ void fn_1_EB080(int mode) {
 #include "rel/main_rel/phys.h"
 
 extern void lbl_8006DCA4(void *base, void *arg);
-extern void fn_1_A71AC(void);
 extern void fn_8006F828(void *base, f32 *out);
-extern void fn_1_E4A38(void *base, s32 x, s32 y, void *arg);
-extern void fn_80008BEC(void *dst, void *value, u32 size);
+extern void fn_80008BEC(void *dst, int value, u32 size);
 extern void fn_80008BA8(void *dst, void *value, u32 size);
 extern f32 lbl_1_rodata_67A8;
 extern u32 lbl_1_rodata_6A8C[3];
@@ -1954,7 +1946,7 @@ extern void fn_1_B9C0C(void);
 extern void fn_1_1596DC(s32);
 extern void fn_1_484CC(s32);
 
-extern void fn_80008BEC(void *dst, void *value, u32 size);
+extern void fn_80008BEC(void *dst, int value, u32 size);
 extern void fn_80008BA8(void *dst, void *value, u32 size);
 
 extern f32 lbl_1_rodata_67A8;
@@ -1965,11 +1957,12 @@ extern void fn_1_9C724(void);
 extern void fn_1_DD890(void *);
 extern void fn_1_9CC40(void);
 
-extern u32 lbl_1_bss_7B188;
+#include "rel/main_rel/ghost_state.h"
+extern GhostRunFlags lbl_1_bss_7B188;
 extern u8 lbl_1_bss_7C85C__fzgx_offset_72;
 
 int fn_1_EB0B0(void) {
-    return (lbl_1_bss_7B188 != 0) ? lbl_1_bss_7C85C__fzgx_offset_72 : 0;
+    return (lbl_1_bss_7B188.active != 0) ? lbl_1_bss_7C85C__fzgx_offset_72 : 0;
 }
 /* fzgx:end fn_1_EB0B0 */
 
@@ -3508,7 +3501,8 @@ typedef struct {
 extern Obj_1_bss_7AE88 lbl_1_bss_7AE88;  // typedefs.json decl override
 
 // lbl_1_bss_7B188: .bss size 0x8, 6 refs from phys.c
-extern u32 lbl_1_bss_7B188;
+#include "rel/main_rel/ghost_state.h"
+extern GhostRunFlags lbl_1_bss_7B188;
 
 // lbl_1_data_3E52C: .data size 0x4, 5 refs from phys.c (own data block)
 extern u32 lbl_1_data_3E52C;
@@ -3820,10 +3814,8 @@ fail:
 #include "rel/main_rel/phys.h"
 
 extern void lbl_8006DCA4(void *base, void *arg);
-extern void fn_1_A71AC(void);
 extern void fn_8006F828(void *base, f32 *out);
-extern void fn_1_E4A38(void *base, s32 x, s32 y, void *arg);
-extern void fn_80008BEC(void *dst, void *value, u32 size);
+extern void fn_80008BEC(void *dst, int value, u32 size);
 extern void fn_80008BA8(void *dst, void *value, u32 size);
 extern f32 lbl_1_rodata_67A8;
 extern u32 lbl_1_rodata_6A8C[3];
@@ -3852,7 +3844,7 @@ extern void fn_1_B9C0C(void);
 extern void fn_1_1596DC(s32);
 extern void fn_1_484CC(s32);
 
-extern void fn_80008BEC(void *dst, void *value, u32 size);
+extern void fn_80008BEC(void *dst, int value, u32 size);
 extern void fn_80008BA8(void *dst, void *value, u32 size);
 
 extern f32 lbl_1_rodata_67A8;
@@ -3865,7 +3857,7 @@ extern void fn_1_9CC40(void);
 
 // Return whether the active state is one of the physics states.
 int fn_1_EB200(void) {
-    if ((s32)lbl_1_bss_7B188 == 0) {
+    if ((s32)lbl_1_bss_7B188.active == 0) {
         return 0;
     }
 
@@ -3882,7 +3874,7 @@ int fn_1_EB200(void) {
 /* fzgx:begin fn_1_EB248 noprologue */
 // Return whether the current state is one of the supported race states.
 int fn_1_EB248(void) {
-    if ((s32)lbl_1_bss_7B188 == 0) {
+    if ((s32)lbl_1_bss_7B188.active == 0) {
         return 0;
     }
 
@@ -3902,10 +3894,8 @@ int fn_1_EB248(void) {
 
 /* fzgx:begin fn_1_EB29C noprologue */
 extern void lbl_8006DCA4(void *base, void *arg);
-extern void fn_1_A71AC(void);
 extern void fn_8006F828(void *base, f32 *out);
-extern void fn_1_E4A38(void *base, s32 x, s32 y, void *arg);
-extern void fn_80008BEC(void *dst, void *value, u32 size);
+extern void fn_80008BEC(void *dst, int value, u32 size);
 extern void fn_80008BA8(void *dst, void *value, u32 size);
 extern f32 lbl_1_rodata_67A8;
 extern u32 lbl_1_rodata_6A8C[3];
@@ -3934,7 +3924,7 @@ extern void fn_1_B9C0C(void);
 extern void fn_1_1596DC(s32);
 extern void fn_1_484CC(s32);
 
-extern void fn_80008BEC(void *dst, void *value, u32 size);
+extern void fn_80008BEC(void *dst, int value, u32 size);
 extern void fn_80008BA8(void *dst, void *value, u32 size);
 
 extern f32 lbl_1_rodata_67A8;
@@ -8423,9 +8413,7 @@ void fn_1_EFA18(void) {
 #include "rel/main_rel/phys.h"
 
 extern void lbl_8006DCA4(void *base, void *arg);
-extern void fn_1_A71AC(void);
 extern void fn_8006F828(void *base, f32 *out);
-extern void fn_1_E4A38(void *base, s32 x, s32 y, void *arg);
 extern f32 lbl_1_rodata_67A8;
 extern u32 lbl_1_rodata_6A8C[3];
 extern u32 strstr(const u8* left, const char* right);

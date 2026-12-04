@@ -34511,45 +34511,6 @@
     "unit_size": 8,
     "unit_start": 503008
   },
-  "main_rel:lbl_1_bss_7B188": {
-    "address": 504200,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_1_bss_7B188",
-        "path": "include/rel/main_rel/phys.h"
-      },
-      {
-        "declaration": "u32 lbl_1_bss_7B188",
-        "path": "src/rel/main_rel/phys.c"
-      },
-      {
-        "declaration": "u32 lbl_1_bss_7B188",
-        "path": "src/rel/main_rel/phys.c"
-      }
-    ],
-    "definition": "u8 lbl_1_bss_7B188[8]",
-    "method": "opaque-bss-header-mismatch",
-    "module": "main_rel",
-    "references": [
-      "fn_1_E9BA8",
-      "fn_1_E9C68",
-      "fn_1_EB080",
-      "fn_1_EB0B0",
-      "fn_1_EB200",
-      "fn_1_EB248"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 8,
-    "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-    "size": 8,
-    "source": "rel/main_rel/data/lbl_1_bss_7B188.c",
-    "symbol": "lbl_1_bss_7B188",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 504200
-  },
   "main_rel:lbl_1_bss_7B198": {
     "address": 504216,
     "align": 8,
