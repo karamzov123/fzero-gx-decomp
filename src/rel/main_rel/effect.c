@@ -7,6 +7,8 @@
 #include "dolphin/os/OSFastCast.h"
 #include "game/vec3.h"
 #include "mathutil.h"
+#include "mathutil_mtxA_set_translate.h"
+#include "mathutil_vec_cross_prod.h"
 #include "psvec.h"
 #include "lc_mtx.h"
 #include "rel/main_rel/camera.h"
@@ -5498,29 +5500,8 @@ static inline void fn_1_5B7F8_transform(void *mtx, Fn183D28Vec3 *out, Fn183D28Ve
     lbl_8006E1B0(source, dest);
 }
 
-/* Locked-cache transform scratch: the stores must follow the three loads in order. */
-
-/* WARNING: compiler-diff device, not original code: volatile column loads; natural mtx_set_translate at the loop site is 40 words */
-#define FN_1_5B7F8_SET_TRANS(v, tag) \
-    do { \
-        f32 tag##_z; \
-        f32 tag##_y; \
-        f32 tag##_x; \
-        tag##_x = *(volatile f32 *)&(v).x; /* fzgx-allow: S2 volatile keeps the column loads in order */ \
-        tag##_y = (v).y; \
-        tag##_z = (v).z; \
-        lc[3] = tag##_x; \
-        lc[7] = tag##_y; \
-        lc[11] = tag##_z; \
-    } while (0)
-
-static inline void fn_1_5B7F8_init_lc(volatile f32 **cache) {  /* fzgx-allow: S2 volatile keeps the verified access order */
-    *cache = (volatile f32 *)LC_BASE; /* Locked-cache transform matrix. */
-}
 
 void fn_1_5B7F8(struct fn_1_5B7F8_Arg0 *e) {
-    /* WARNING: compiler-diff device, not original code: volatile LC pointer set through fn_1_5B7F8_init_lc keeps the LC base in r26 */
-    volatile f32 *lc; /* Locked-cache transform matrix. */
     fn_1_5B7F8_Wave *wave;
     fn_1_5B7F8_Point pts[14];
     int j;
@@ -5581,7 +5562,6 @@ void fn_1_5B7F8(struct fn_1_5B7F8_Arg0 *e) {
         p = pts;
         ++p;
         for (j = 1; j < e->unk_AC; j++, p++) {
-            fn_1_5B7F8_init_lc(&lc);
             off.x = 0.4 * dir.x;
             s = lbl_8006D188(e->unk_98);
             off.z = wave->z;
@@ -5592,7 +5572,7 @@ void fn_1_5B7F8(struct fn_1_5B7F8_Arg0 *e) {
                 off.z += (f64)(3.0 * (fn_1_584AC() / 32767.0f));
             }
             lbl_8006DC6C(mtx);
-            FN_1_5B7F8_SET_TRANS(position.pos, loop);
+            mathutil_mtxA_set_translate((Vec3 *)&position.pos);
             lbl_8006E1B0(&off, &p->pos);
             p->color = color;
             ++wave;
@@ -5639,7 +5619,6 @@ void fn_1_5B7F8(struct fn_1_5B7F8_Arg0 *e) {
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef GAME_MAIN_REL_CAR_TYPES_H
 #undef FN_1_5B7F8_WAVE
-#undef FN_1_5B7F8_SET_TRANS
 /* fzgx:end fn_1_5B7F8 */
 
 /* fzgx:begin fn_1_5BF6C */
@@ -5695,16 +5674,6 @@ f32 lbl_1_data_1D730[15][2] = {
 
 /* end game/main_rel/car_types.h */
 
-static inline void fn5C058Translation(volatile f32 *mtx, volatile Fn183D28Vec3 *v) {  /* fzgx-allow: S2 volatile keeps the verified access order */
-    f32 x, y, z;
-    /* Preserve the locked-cache translation-column load ordering. */
-    x = v->x;
-    y = v->y;
-    z = v->z;
-    mtx[3] = x;
-    mtx[7] = y;
-    mtx[11] = z;
-}
 
 static inline void fn5C058TransformVector(Fn183D28Vec3 *out, Fn183D28Vec3 *in) {
     Fn183D28Vec3 *translated = out;
@@ -5716,22 +5685,15 @@ static inline void fn5C058TransformVector(Fn183D28Vec3 *out, Fn183D28Vec3 *in) {
     lbl_8006E1B0(in, translated);
 }
 
-static inline int fn5C058CacheInit(volatile f32 **cache) {  /* fzgx-allow: S2 volatile keeps the verified access order */
-    *cache = (f32 *)LC_BASE;
-    return 1;
-}
 
 #define fn5C058Random() ((f32)fn_1_584AC() / 32767.0f)
 
-/* WARNING: compiler-diff device, not original code: without it 6 words (tail pointers r28/r29 for retail r25/r26) */
-#pragma opt_lifetimes off
-
 void fn_1_5C058(struct fn_1_5C058_Arg0 *arg0) {
     f32 v13, v14, v16;
-    /* WARNING: compiler-diff device, not original code: volatile LC pointer and its init/translation helpers (natural loop-site translate: 43 words) */
-    volatile f32 *cache;  /* fzgx-allow: S2 volatile keeps the verified access order */
     u32 color;
     f32 *v25;
+    Fn5C058Vertex *tail3;
+    Fn5C058Vertex *tail2;
     s32 v24;
     Fn5C058Vertex *v23;
     s32 v42;
@@ -5769,7 +5731,6 @@ void fn_1_5C058(struct fn_1_5C058_Arg0 *arg0) {
     loc_98[0].color = *(u32 *)loc_14;
     loc_18.x = arg0->unk_94;
     for (v25 = &lbl_1_data_1D730[1][0], v23 = &loc_98[1], v24 = 1; v24 < arg0->unk_AC; v25 += 2, v24++, v23++) {
-        fn5C058CacheInit(&cache);
         loc_30.x = 0.4 * loc_18.x;
         loc_30.y = v25[0] * lbl_8006D188((s32)arg0->unk_98);
         loc_30.z = v25[1];
@@ -5777,7 +5738,7 @@ void fn_1_5C058(struct fn_1_5C058_Arg0 *arg0) {
             loc_30.z = loc_30.z + (f64)(3.0 * fn5C058Random());
         }
         lbl_8006DC6C(&loc_68);
-        fn5C058Translation(cache, &loc_24);
+        mathutil_mtxA_set_translate((Vec3 *)&loc_24);
         lbl_8006E1B0(&loc_30, &v23->pos);
         v23->color = *(u32 *)loc_14;
         v41 = 0.1 * v24;
@@ -5797,18 +5758,18 @@ void fn_1_5C058(struct fn_1_5C058_Arg0 *arg0) {
     if (arg0->unk_AC > 4) {
         fn_1_57A70(arg0->unk_AC - 3, loc_98);
         loc_48[0] = loc_98[arg0->unk_AC - 4];
-        v25 = (f32 *)&loc_98[-3];
-        loc_48[1] = ((Fn5C058Vertex *)v25)[arg0->unk_AC];
+        tail3 = &loc_98[-3];
+        loc_48[1] = tail3[arg0->unk_AC];
         v42 *= 0.7;
         fn_1_57714(v42);
         fn_1_57A70(2, loc_48);
-        loc_48[0] = ((Fn5C058Vertex *)v25)[arg0->unk_AC];
-        cache = (f32 *)&loc_98[-2];
-        loc_48[1] = ((Fn5C058Vertex *)cache)[arg0->unk_AC];
+        loc_48[0] = tail3[arg0->unk_AC];
+        tail2 = &loc_98[-2];
+        loc_48[1] = tail2[arg0->unk_AC];
         v42 *= 0.5;
         fn_1_57714(v42);
         fn_1_57A70(2, loc_48);
-        loc_48[0] = ((Fn5C058Vertex *)cache)[arg0->unk_AC];
+        loc_48[0] = tail2[arg0->unk_AC];
         loc_48[1] = loc_98[arg0->unk_AC - 1];
         v42 *= 0.5;
         fn_1_57714(v42);
@@ -5818,7 +5779,6 @@ void fn_1_5C058(struct fn_1_5C058_Arg0 *arg0) {
     }
 }
 
-#pragma opt_lifetimes reset
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef GAME_MAIN_REL_CAR_TYPES_H
 #undef fn5C058Random
@@ -8755,15 +8715,7 @@ void fn_1_63858(struct fn_1_63858_Object *object) {
 
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
-/* fzgx-allow: S2 keeps the verified access order */
-
-/* WARNING: compiler-diff device, not original code: assigning the LC base through a pointer keeps it a named web in r25; a plain assignment gives r31 (32 words) */
-static inline void fn_1_638E8_locked_cache(f32 **ptr) {
-    *ptr = (f32 *)LC_BASE;
-}
-
 void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
-    f32 *locked_ptr;
     u32 v33;
     s16 v2;
     Fn183D28Vec3 *v52;
@@ -8892,7 +8844,6 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         v54 = v30 + v51;
         v55 = v44 * (v53 * (v31 + (v49 / v47)));
         v55 = v55 * (v31 - (v35 / *(u32 *)(v0 + 20)));
-        fn_1_638E8_locked_cache(&locked_ptr);
         if ((u8)v1 != 0) {
             v54 *= 0.4f;
             v55 *= 1.5f;
@@ -8928,9 +8879,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         loc_38.color[2] = loc_8;
         loc_14 = *(Fn183D28Vec3 *)v52;
         lbl_8006D7B0();
-        locked_ptr[3] = loc_14.x;
-        locked_ptr[7] = loc_14.y;
-        locked_ptr[11] = loc_14.z;
+        mathutil_mtxA_set_translate((Vec3 *)&loc_14);
         if (fn_1_54E34((void *)(v42 + 8), v54) != 0) {
             f32 x = loc_14.x;
             f32 y = loc_14.y;
@@ -9946,28 +9895,6 @@ static inline s32 effect_rand2(void) {
 
 #define effect_random2() ((f32)effect_rand2() / 32767.0f)
 
-static inline void effect_cross_store(const Fn183D28Vec3 *a, const Fn183D28Vec3 *b, Fn183D28Vec3 *out) {
-    f32 ax, ay, az;
-    f32 x, y, z;
-    ay = a->y;
-    az = a->z;
-    ax = a->x;
-    x = (ay * b->z);
-    y = (az * b->x);
-    z = (ax * b->y);
-    x = x - az * b->y;
-    y = y - ax * b->z;
-    z = z - ay * b->x;
-    /* The cross-product intermediate is materialized in the retail frame. */
-    out->x = x;
-    /* Materialize the cross-product y component. */
-    out->y = y;
-    /* Materialize the cross-product z component. */
-    /* WARNING: compiler-diff device, not original code: volatile store keeps the cross product in its frame slot (362 words without) */
-    *(volatile f32 *)&out->z = z;
-}
-
-#define effect_cross(a, b, out) effect_cross_store(a, b, out)
 
 static inline u32 effect_aux_jitter(Fn183D28Vec3 *v) {
     f32 x, y;
@@ -10206,7 +10133,7 @@ void fn_1_662D8(Fn662D8Source *arg0) {
     }
 
     {
-        effect_cross(&arg0->drift, &effect.aux, &loc_14);
+        mathutil_vec_cross_prod((Vec3 *)&arg0->drift, (Vec3 *)&effect.aux, (Vec3 *)&loc_14);
         effect.direction.x = loc_14.x + (f32)(0.4f * (f32)(effect_random() - 0.5f));
         effect.direction.y = loc_14.y + (f32)(0.4f * (f32)(effect_random() - 0.5f));
         effect.direction.z = loc_14.z + (f32)(0.4f * (f32)(effect_random() - 0.5f));
@@ -10219,7 +10146,6 @@ void fn_1_662D8(Fn662D8Source *arg0) {
 #undef GAME_MAIN_REL_CAR_TYPES_H
 #undef effect_random
 #undef effect_random2
-#undef effect_cross
 #undef unk_28
 #undef unk_2C
 #undef drift
