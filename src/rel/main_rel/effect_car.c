@@ -39,7 +39,7 @@ typedef struct Fn1_6C87CCar {
     u8 unk_b8[0x30];
 } Fn1_6C87CCar;
 
-struct fn_1_6D488_Arg0 { u8 pad_0[0x18]; s16 unk_18; };
+struct fn_1_6D488_Arg0 { u8 pad_0[0x18]; s16 unk_18; u8 pad_1a[0x9e]; f32 mtx[3][4]; };
 
 typedef struct Vec68B6C {
     f32 x, y, z;
@@ -2505,13 +2505,7 @@ static void effect_car_stripped_1(f32 *f, f64 *d) {
     f[0] = v[0] + v[1] + v[2] + v[3];
     d[0] = 10.0;
 }
-/* WARNING: compiler-diff device, not original code: opt_loop_invariants off; removal changes 339 disassembly lines (effect_car/fn_1_6D488.c) */
-#pragma opt_loop_invariants off
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 340 disassembly lines (effect_car/fn_1_6D488.c) */
-#pragma opt_propagation off
 void fn_1_6D488(struct fn_1_6D488_Arg0 *arg0) {
-    /* WARNING: compiler-diff device, not original code: pointer carrier; passing the address directly changes 340 disassembly lines */
-    void * lab_t1;
     u16 count;
     EffectParticle loc_20;
     struct Sig_fn_1_867CC_fn_1_867CC_Arg1 loc_14;
@@ -2530,14 +2524,13 @@ void fn_1_6D488(struct fn_1_6D488_Arg0 *arg0) {
         loc_20.unk_5A = (s32)(768.0f + (f32)(768.0f * ((f32)(u16)fn_1_584AC() / 32767.0f)));
         loc_20.unk_5C = (s32)(768.0f + (f32)(768.0f * ((f32)(u16)fn_1_584AC() / 32767.0f)));
         if (!fn_1_66B8(&loc_14, 4.0f)) break;
-        lbl_8006DC6C((u8 *)arg0 + 0xb8);
+        lbl_8006DC6C(arg0->mtx);
         mathutil_mtxA_set_translate((Vec3 *)&loc_14);
         mathutil_mtxA_rotate_y(loc_20.rot_y);
         mathutil_mtxA_rotate_x(loc_20.rot_x);
         {
             Vec3 velocity = {0.0f, 0.0f, -2.0f};
-            lab_t1 = &loc_20.pos;
-            lbl_8006E1B0(&velocity, lab_t1);
+            lbl_8006E1B0(&velocity, &loc_20.pos);
         }
         loc_20.scale = 4.0f;
         if ((s8)fn_1_86634(arg0->unk_18) != -1) fn_1_59078( (Obj_1_bss_6C84C_Target *)(&loc_20));
@@ -2545,8 +2538,6 @@ void fn_1_6D488(struct fn_1_6D488_Arg0 *arg0) {
         count--;
     }
 }
-#pragma opt_propagation reset
-#pragma opt_loop_invariants reset
 struct Fn1_6D6A8Work {
     u8 pad_00[0x8];
     u32 field_08;
