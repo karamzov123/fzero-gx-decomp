@@ -6,6 +6,7 @@
 #include "game/vec3.h"
 #include "psvec.h"
 #include "mathutil_mtxA_set_translate.h"
+#include "mathutil_vec_cross_prod.h"
 #include "fpscr_floorf.h"
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
@@ -6857,13 +6858,11 @@ s32 fn_1_27E34(Object *arg0)
 
 /* The TU's shared literal pool, addressed through one base register. */
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_common_subs off
-
 static inline f32 norm28184(Vec3 *v) {
-    f32 n = v->x * v->x;
-    n += v->y * v->y;
-    n += v->z * v->z;
+    f32 x = v->x, y = v->y, z = v->z;
+    f32 n = x * x;
+    n += y * y;
+    n += z * z;
     return lbl_8006D0B4(n);
 }
 
@@ -6975,7 +6974,6 @@ void fn_1_28184(Racer28184 *r) {
     lbl_8006DB30();
 }
 #undef GAME_VEC3_H
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_28184 */
 
 /* fzgx:begin fn_1_28660 */
@@ -7043,26 +7041,21 @@ void fn_1_28660(Fn_1_28660 *self) {
 /* fzgx:end fn_1_28660 */
 
 /* fzgx:begin fn_1_287E8 */
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_common_subs off
-
 void fn_1_287E8(Fn_1_287E8 *self) {
 
     if (self->field17c < (300.0f)) {
         if (!self->field190) {
-            self->flags = ((~8) & self->flags);
+            self->flags &= ~8;
         }
-        self->flags = self->flags & ~0x20000;
+        self->flags &= ~0x20000;
     }
 
     if (self->field480 != 0) {
-        self->flags = self->flags & ~8;
+        self->flags &= ~8;
     }
 
     if ((self->flags & 8) != 0) {
-        u32 total = self->field190;
-
-        if (total == 0) {
+        if (self->field190 == 0) {
             self->field190 = 0x40000;
             self->field194 = 0x1000;
             if (self->field1fc > (0.0f)) {
@@ -7071,10 +7064,8 @@ void fn_1_287E8(Fn_1_287E8 *self) {
                 self->field196 = 1;
             }
         } else {
-            u16 step = self->field194;
-
-            if (total > step) {
-                self->field190 = total - step;
+            if (self->field190 > self->field194) {
+                self->field190 -= self->field194;
                 if (self->field190 < 0x20000) {
                     self->field194 = self->field194 - 0x41;
                     if (self->field194 < 0x50) {
@@ -7084,10 +7075,10 @@ void fn_1_287E8(Fn_1_287E8 *self) {
             } else {
                 self->field190 = 0;
                 self->field194 = 0;
-                self->flags = self->flags & ~8;
+                self->flags &= ~8;
             }
         }
-        self->flags = self->flags & ~0x20000;
+        self->flags &= ~0x20000;
     } else {
         self->field190 = 0;
     }
@@ -7099,14 +7090,14 @@ void fn_1_287E8(Fn_1_287E8 *self) {
         if (counter == 0) {
             self->field480 = 6;
         } else if (counter == 1) {
-            self->flags = self->flags & ~0x20000;
+            self->flags &= ~0x20000;
         } else {
             self->field480 = counter - 1;
         }
 
         if ((self->flags & 0x02800000) != 0 ||
             self->field200 < (0.5f)) {
-            self->flags = self->flags & ~0x20000;
+            self->flags &= ~0x20000;
             self->field480 = 1;
         }
     } else {
@@ -7123,7 +7114,6 @@ void fn_1_287E8(Fn_1_287E8 *self) {
     self->field212 = 0;
 }
 
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_287E8 */
 
 /* fzgx:begin fn_1_289B4 */
@@ -7328,19 +7318,8 @@ void fn_1_289B4(Body *p, u32 *out, void *arg2) {
 /* fzgx:end fn_1_289B4 */
 
 /* fzgx:begin fn_1_28F08 */
-/* WARNING: compiler-diff device, not original code: operand/read_pointer helpers keep the
- * products and the v.z reads apart under opt_propagation off (27 words with plain v.z reads) */
-static inline f32 fn_1_28F08_operand(f32 left, f32 right) { return left + right; }
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
-
-static inline f32 fn_1_28F08_read_pointer(Vec3 * owner) { return owner->z; }
-
 void fn_1_28F08(ScaleInfo *scale, Vec3 *src, f32 bias)
 {
-    /* WARNING: compiler-diff device, not original code */
-    f32 y;
     Vec3 v;
     Mtx mtx;
     f32 len;
@@ -7357,21 +7336,24 @@ void fn_1_28F08(ScaleInfo *scale, Vec3 *src, f32 bias)
         v.x = 0.0f;
     }
 
-    if (fn_1_28F08_read_pointer(&v) > 3.0f) {
+    if (v.z > 3.0f) {
         v.z -= 3.0f;
-    } else if (fn_1_28F08_read_pointer(&v) < -3.0f) {
+    } else if (v.z < -3.0f) {
         v.z += 3.0f;
     } else {
         v.z = 0.0f;
     }
 
-    v.x = v.x / scale->inv_x;
-    y = v.y;
-    v.y = y / scale->inv_y;
-    v.z = fn_1_28F08_read_pointer(&v) / scale->inv_z;
-
-    y = v.y;
-    len = lbl_8006D0B4(fn_1_28F08_operand((v.x * v.x), (y * y)) + fn_1_28F08_read_pointer(&v) * fn_1_28F08_read_pointer(&v));
+    v.x /= scale->inv_x;
+    v.y /= scale->inv_y;
+    v.z /= scale->inv_z;
+    {
+        f32 x = v.x, y = v.y, z = v.z;
+        f32 sq = x * x;
+        sq += y * y;
+        sq += z * z;
+        len = lbl_8006D0B4(sq);
+    }
 
     fn_8006E7E4(&v, &v, (10430.378f * len));
     lbl_8006DAEC();
@@ -7380,8 +7362,6 @@ void fn_1_28F08(ScaleInfo *scale, Vec3 *src, f32 bias)
     lbl_8006DB30();
     lbl_8006DFC4((void *)&mtx);
 }
-
-#pragma opt_propagation reset
 /* fzgx:end fn_1_28F08 */
 
 /* fzgx:begin fn_1_29044 */
@@ -7397,45 +7377,17 @@ void fn_1_28F08(ScaleInfo *scale, Vec3 *src, f32 bias)
 
 /* end game/vec3.h */
 
-/* Volatile preserves the ordered input stack copy before the call. */
-
-/* WARNING: compiler-diff device, not original code */
-static inline void copy_vec(volatile Vec3 *out, f32 z, f32 y, f32 x)
-{
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
-static inline void cross_vec(const Vec3 *a, const Vec3 *b, Vec3 *out)
-{
-    f32 ax = a->x;
-    f32 ay = a->y;
-    f32 az = a->z;
-    f32 bx = b->x;
-    f32 by = b->y;
-    f32 bz = b->z;
-    f32 x, y, z;
-    x = ay * bz;
-    x -= az * by;
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
 void fn_1_29044(Object29044 *self, Vec3 *vec, void *arg2)
 {
     Vec3 result;
     Vec3 cross;
     Vec3 input;
 
-    copy_vec(&input, vec->z, vec->y, vec->x);
+    input.x = vec->x;
+    input.y = vec->y;
+    input.z = vec->z;
     fn_8006E2B0(arg2, &result);
-    cross_vec(&input, &result, &cross);
+    mathutil_vec_cross_prod(&input, &result, &cross);
     psvec_add(&self->v, &cross, &self->v);
 }
 #undef GAME_VEC3_H
@@ -8645,21 +8597,6 @@ void fn_1_2B524(Fn2B524_Self *self) {
 
 #define GAME_VEC3_H
 
-static inline void fn_1_2B684_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
-    f32 ax = a->x, ay = a->y, bz = b->z;
-    f32 az = a->z, bx = b->x, by = b->y;
-    f32 x = ay * bz;
-    f32 y = az * bx;
-    f32 z;
-    y -= ax * bz;
-    x -= az * by;
-    z = ax * by;
-    z -= ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
 static inline f32 fn_1_2B684_clamp(f32 t) {
     if (t < 0.0f) return 0.0f;
     if (t > 1.0f) return 1.0f;
@@ -8670,9 +8607,6 @@ static inline f32 fn_1_2B684_square(f32 t) {
     if (t < 0.0) return 0.0f;
     return t * t;
 }
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_common_subs off
 
 /* WARNING: compiler-diff device, not original code */
 #pragma opt_propagation off
@@ -8721,7 +8655,7 @@ void fn_1_2B684(Fn2B684Obj *obj) {
     obj->flags |= 2;
     fn_8006E2B0(&push, (void *)&spin);
     psvec_scale(&spin, 0.5f, &spin);
-    fn_1_2B684_cross(&dir, &spin, &torque);
+    mathutil_vec_cross_prod(&dir, &spin, &torque);
     psvec_add(&obj->posA0, &torque, &obj->pos4F0);
     lbl_8006D5F0(&obj->dir1BC, &push, 0.2f * (scale * obj->mass));
     psvec_add(&obj->vel, &push, &obj->vel);
@@ -8733,21 +8667,14 @@ void fn_1_2B684(Fn2B684Obj *obj) {
         lbl_8006E1F0((void *)&up, 0.0f, 1.0f, 0.0f);
         dot = lbl_8006D6FC(&up, &obj->dir1BC);
         if (dot < 0.99f) {
-            f32 by, bz, y, x, bx, az, ay, ax, z;
-            ax = up.x; ay = up.y; az = up.z;
-            bz = obj->dir1BC.z; bx = obj->dir1BC.x; by = obj->dir1BC.y;
-            x = ay * bz;
-            y = az * bx;
-            z = ax * by;
-            x -= az * by;
-            y -= ax * bz;
-            z -= ay * bx;
-            axis.x = x;
-            axis.y = y;
-            axis.z = z;
-            sq = axis.x * axis.x;
-            sq += axis.y * axis.y;
-            sq += axis.z * axis.z;
+            f32 x, y, z;
+            mathutil_vec_cross_prod(&up, &obj->dir1BC, &axis);
+            x = axis.x;
+            y = axis.y;
+            z = axis.z;
+            sq = x * x;
+            sq += y * y;
+            sq += z * z;
             if (lbl_8006D0B4(sq) > 0.1f) {
                 sq = fn_1_2B684_square(dot);
                 t = 1.0f - sq;
@@ -8767,7 +8694,6 @@ void fn_1_2B684(Fn2B684Obj *obj) {
     }
 }
 
-#pragma opt_common_subs reset
 #undef GAME_MAIN_REL_STCOLI_TYPES_H
 #undef GAME_VEC3_H
 #undef dir
