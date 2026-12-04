@@ -4693,7 +4693,7 @@ case -0x7f:
 obj->unk_8 = 0x1f;
 break;
 case -0x77:
-if ((*((s16 *)&lbl_1_bss_960)) == 3) {
+if (lbl_1_bss_960 == 3) {
 obj->unk_8 = 0x4d;
 } else {
 obj->unk_8 = 0x4c;
@@ -5573,12 +5573,12 @@ void fn_1_ACA78(void *arg0) {
         temp_r3_3 = (*(void **)((u8 *)(arg0) + 36));
         (*(s32 *)((u8 *)(temp_r3_3) + 8)) = ((*(s32 *)((u8 *)(temp_r3_3) + 8)) & 0xFFFFFFFB);
         if (var_r30 == 0) {
-            if ((*(s16 *)(&lbl_1_bss_960)) == 1) {
+            if (lbl_1_bss_960 == 1) {
                 (*(s16 *)((u8 *)(arg0) + 8)) = 0x63;
             } else {
                 (*(s16 *)((u8 *)(arg0) + 8)) = 0x61;
             }
-        } else if ((*(s16 *)(&lbl_1_bss_960)) == 1) {
+        } else if (lbl_1_bss_960 == 1) {
             (*(s16 *)((u8 *)(arg0) + 8)) = 0x64;
         } else {
             (*(s16 *)((u8 *)(arg0) + 8)) = 0x62;
@@ -5818,7 +5818,6 @@ void fn_1_AD1E4(Fn1AD1E4State *state, Fn1AD1E4Object *object) {
 #define lbl_1_bss_772C8 (*(u8 *)&lbl_1_bss_772C8)
 #define lbl_1_bss_7730A (*(u8 *)&lbl_1_bss_7730A)
 /* VIEWS */
-#define lbl_1_bss_960 (*(s16 *)&lbl_1_bss_960)
 #define lbl_1_bss_9F8 (*(CardSlotInfo *)&lbl_1_bss_9F8)
 #define lbl_801A6410 (*(MgrRoot *)&lbl_801A6410)
 void fn_1_AD264(CardTask *a)
@@ -6655,7 +6654,6 @@ void fn_1_AD264(CardTask *a)
         lbl_1_bss_718B4 = a->unk_24->unk_04;
     }
 }
-#undef lbl_1_bss_960
 #undef lbl_1_bss_9F8
 #undef lbl_801A6410
 #undef lbl_1_bss_716C8
@@ -8994,7 +8992,7 @@ void fn_1_B277C(UnkCtx_1_B277C *ctx) {
                      (ctx->unk_24->unk_94)[3] != ((const u8 *)lbl_1_rodata_4AE0)[0x1ba])) {
                     ctx->unk_03 = 0x21;
 rec = ctx->unk_24->unk_DC + ctx->unk_2D * 0x30 - 0x30;
-                    if (*(s16 *)&lbl_1_bss_960 != 1) {
+                    if (lbl_1_bss_960 != 1) {
                         rec[0] = 1;
                     } else {
                         fn_1_46B4(lbl_801A6410, *(u32 *)(rec + 0x2c), "memcard.c", 0x1933);
@@ -9069,7 +9067,7 @@ rec = ctx->unk_24->unk_DC + ctx->unk_2D * 0x30 - 0x30;
                 rec = w->unk_94 + ctx->unk_2D * 0x30 - 0x30;
                 ctx->unk_03 = 0x21;
                 dc = ctx->unk_24->unk_DC;
-                if (*(s16 *)&lbl_1_bss_960 == 2) {
+                if (lbl_1_bss_960 == 2) {
                     if (rec[1] == 2) {
                         hdr10.m0 = dc[0x2060];
                         hdr10.m1 = dc[0x2061];
@@ -11051,7 +11049,7 @@ u8 idx;
 s32 ready;
 u32 status0, status1;
 Color tint4, tint3, tint2, tint1;
-if ((*(s16 *)&lbl_1_bss_960) == 9) {
+if (lbl_1_bss_960 == 9) {
 if (fn_1_B7C00() != 0) {
 fn_1_4FD64();
 }
@@ -12210,7 +12208,6 @@ void fn_1_B9DE8(MemcardArg_B9DE8 *arg0) {
 
 /* VIEWS */
 /* VIEWS */
-#define lbl_1_bss_960 (*(s16 *)&lbl_1_bss_960)
 #define lbl_1_bss_9F8 (*(Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8)
 #define lbl_801A6410 (*(struct fn_1_BA144_lbl_801A6410 *)&lbl_801A6410)
 
@@ -12605,7 +12602,6 @@ break;
 return 2;
 }
 
-#undef lbl_1_bss_960
 #undef lbl_1_bss_9F8
 #undef lbl_801A6410
 #undef gMeta
@@ -12758,7 +12754,7 @@ void fn_1_BC29C(void) {
         fn_1_46B4(lbl_801A6410, lbl_1_bss_7A380[0], "memcard.c", 0x2ad4);
         lbl_1_bss_7A380[0] = 0;
     }
-    if (*(s16 *)&lbl_1_bss_960 != 2) {
+    if (lbl_1_bss_960 != 2) {
         fn_1_1596DC(2);
         fn_1_484CC(2);
     }
@@ -13251,7 +13247,7 @@ void fn_1_BC310(McMenu *menu) {
                 fn_1_49514(tint);
             }
             fn_1_4CF3C(MSG(83), 55.0f);
-            if ((*(s16 *)&lbl_1_bss_960) == 2) {
+            if (lbl_1_bss_960 == 2) {
                 ghost_a = file->info;
                 ghost_b = NULL;
             } else {
@@ -13403,7 +13399,7 @@ void fn_1_BC310(McMenu *menu) {
             s32 lit_panel;
 
             fn_1_496FC(380.0f, panel_y);
-            if ((*(s16 *)&lbl_1_bss_960) == 2 && ((menu->flags & 0x20) || (menu->flags & 4))) {
+            if (lbl_1_bss_960 == 2 && ((menu->flags & 0x20) || (menu->flags & 4))) {
                 lit_panel = 1;
             } else {
                 lit_panel = 0;
@@ -13426,7 +13422,7 @@ void fn_1_BC310(McMenu *menu) {
                                    menu->cursor < menu->count[menu->card] - 1) {
                             Color grey = {0x80, 0x80, 0x80, 0x00};
                             fn_1_49514(grey);
-                        } else if ((*(s16 *)&lbl_1_bss_960) == 2 && (menu->flags & 0x20)) {
+                        } else if (lbl_1_bss_960 == 2 && (menu->flags & 0x20)) {
                             Color grey = {0x80, 0x80, 0x80, 0x00};
                             fn_1_49514(grey);
                         } else {
@@ -13508,7 +13504,7 @@ void fn_1_BC310(McMenu *menu) {
         fn_1_495C8(0);
         fn_1_496FC(64.0f, 340.0f);
         if (lbl_1_bss_77380[menu->card][menu->cursor].type == 2) {
-            if ((*(s16 *)&lbl_1_bss_960) == 2) {
+            if (lbl_1_bss_960 == 2) {
                 ghost_a = lbl_1_bss_77380[menu->card][menu->cursor].info;
                 ghost_b = NULL;
             } else {
@@ -13520,7 +13516,7 @@ void fn_1_BC310(McMenu *menu) {
                 fn_1_BF700(ghost_a->unk_0, 0, 1, 0x166, 0x14A, 1.2f, 1.2f, 0.0600000024f);
                 fn_1_BF9C4(ghost_a->unk_1, 0xFD, 0x15E, 0.75f, 0.0600000024f);
                 fn_1_BFCF8((void *)ghost_a->unk_2, (void *)ghost_a->unk_3, (void *)ghost_a->unk_4, 0x214, 0x176, 1.0f, 0.0600000024f);
-                if ((*(s16 *)&lbl_1_bss_960) == 2) {
+                if (lbl_1_bss_960 == 2) {
                     fn_1_C0374(0x214, 0x160, 0.6f, ghost_a->unk_0, ghost_a->unk_6, ghost_a->unk_7, ghost_a->unk_8, ghost_a->unk_9, 0.0600000024f);
                 } else if (ghost_a->unk_0 >= 0x29 && ghost_a->unk_6 != 0) {
                     fn_1_1358BC(0x214, 0x160, 10, ghost_a->unk_0, lbl_801A66B4, ghost_a->unk_7, ghost_a->unk_8,
@@ -13533,7 +13529,7 @@ void fn_1_BC310(McMenu *menu) {
                 fn_1_BF700(ghost_b->unk_0, 0, 1, 0x166, 0x14A, 1.2f, 1.2f, 0.0600000024f);
                 fn_1_BF9C4(ghost_b->unk_1, 0xFD, 0x15E, 0.75f, 0.0600000024f);
                 fn_1_BFCF8((void *)ghost_b->unk_24, (void *)ghost_b->unk_25, (void *)ghost_b->unk_26, 0x214, 0x176, 1.0f, 0.0600000024f);
-                if ((*(s16 *)&lbl_1_bss_960) == 2) {
+                if (lbl_1_bss_960 == 2) {
                     fn_1_C0374(0x214, 0x160, 0.6f, ghost_b->unk_0, ghost_b->unk_4, ghost_b->unk_5, ghost_b->unk_6, ghost_b->unk_7, 0.0600000024f);
                 } else if (ghost_b->unk_0 >= 0x29 && ghost_b->unk_4 != 0) {
                     fn_1_1358BC(0x214, 0x160, 10, ghost_b->unk_0, lbl_801A66B4, ghost_b->unk_5, ghost_b->unk_6,
@@ -13558,7 +13554,7 @@ void fn_1_BC310(McMenu *menu) {
             key = &lbl_1_bss_7A39C[menu->card][menu->cursor];
             fn_1_BF9C4(key->unk_0, 0xFD, 0x15E, 0.75f, 0.0600000024f);
             fn_1_BF700(key->unk_3, i, 1, 0x16A, 0x14A, 1.2f, 1.2f, 0.0600000024f);
-            if ((*(s16 *)&lbl_1_bss_960) == 2) {
+            if (lbl_1_bss_960 == 2) {
                 fn_1_C0374(0x214, 0x172, 0.6f, key->unk_3, key->unk_4, key->unk_5, key->unk_6, key->unk_7, 0.0600000024f);
             } else if (key->unk_3 >= 0x29 && key->unk_4 != 0) {
                 fn_1_1358BC(0x214, 0x172, 10, key->unk_3, lbl_801A66B4, key->unk_5, key->unk_6, key->unk_7,
@@ -13944,7 +13940,7 @@ void fn_1_BF700(s32 index, s32 cell, s32 mode, s32 x, s32 y, f32 scale_x, f32 sc
     s32 n;
     s32 col;
     s32 row;
-    s16 state = *(s16 *)&lbl_1_bss_960;
+    s16 state = lbl_1_bss_960;
 
     if (state != 12 && (u16)(state - 2) > 1) {
         return;
@@ -13954,7 +13950,7 @@ void fn_1_BF700(s32 index, s32 cell, s32 mode, s32 x, s32 y, f32 scale_x, f32 sc
     }
     n = index >= 41 ? 41 : index;
     packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
-    if (*(s16 *)&lbl_1_bss_960 == 3 || *(s16 *)&lbl_1_bss_960 == 12) {
+    if (lbl_1_bss_960 == 3 || lbl_1_bss_960 == 12) {
         packet.image = 0x9012;
     } else {
         packet.image = 0x973A;
@@ -14897,7 +14893,6 @@ void fn_1_C2454(void) {
 #define lbl_1_data_3B74C (*(Obj_1_data_3B74C_L *)&lbl_1_data_3B74C)
 /* VIEWS */
 #define lbl_1_bss_8B3A0 (*(Obj_1_bss_8B3A0_L *)&lbl_1_bss_8B3A0)
-#define lbl_1_bss_960 (*(s16 *)&lbl_1_bss_960)
 #define lbl_1_bss_9F8 (*(Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8)
 #define lbl_1_rodata_26F8 (*(struct fn_1_C24A4_Copy88 *)&lbl_1_rodata_26F8)
 #define lbl_801A66B4 (*(u32 *)&lbl_801A66B4)
@@ -15269,7 +15264,6 @@ s32 fn_1_C24A4(void) {
     return 0;
 }
 #undef lbl_1_bss_8B3A0
-#undef lbl_1_bss_960
 #undef lbl_1_bss_9F8
 #undef lbl_1_rodata_26F8
 #undef lbl_801A66B4
