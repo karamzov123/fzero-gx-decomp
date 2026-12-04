@@ -154,6 +154,7 @@ struct fn_12_8BD8_ctx {
 };
 
 
+/* WARNING: compiler-diff device, not original code: opt_propagation off for fn_12_8BD8 (16 diff lines without it). */
 #pragma opt_propagation off
 void fn_12_8BD8(struct fn_12_8BD8_ctx *arg0, SJ *arg1) {
     SJCK localA;
@@ -521,6 +522,7 @@ static inline void mpvdec_InitMacroblockReader(const u8 *data, int extra_offset,
     }
 }
 
+/* WARNING: compiler-diff device, not original code: opt_common_subs off for fn_12_8F80 (52 diff lines without it: r0/r3 swaps in the two VLC table reads). */
 #pragma opt_common_subs off
 void fn_12_8F80(MPVContext *context, fn_12_8F80_2_SJ *stream) {
     fn_12_8F80_2_SJCK refill_remainder;
@@ -799,6 +801,7 @@ void fn_12_8F80(MPVContext *context, fn_12_8F80_2_SJ *stream) {
 
 
 
+/* WARNING: compiler-diff device, not original code: opt_lifetimes off for fn_12_9594 (11 diff lines without it: the (s8) token keeps its own register and is copied into index; 7 spellings of token/index/shift tried). */
 #pragma opt_lifetimes off
 s32 fn_12_9594(MovieBits *state, MovieCode *code, s32 *out, s32 *base) {
     u32 bits;
@@ -935,6 +938,7 @@ typedef u32 (*fn_12_975C_Fn8)(struct fn_12_975C_Arg1 *,u32,void *);
 #define SJPUT() (((fn_12_975C_Fn7)*(u32 *)(arg1->unk_0+32))(arg1,0,arg0+4808))
 #define SJRET(p) (((fn_12_975C_Fn8)*(u32 *)(arg1->unk_0+28))(arg1,1,p))
 #define ADV(n) { v11 += (n); if(v11>=32) { v11-=32; v12=v13<<v11; v13=*(u32 *)v14; v14+=4; } else v12<<=(n); }
+/* WARNING: compiler-diff device, not original code: opt_propagation off (68 diff lines without it) and opt_lifetimes off (262) for fn_12_975C. */
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 static inline void fn_12_975C_call_fn_800589BC(s32 a0, u32 a1, struct Sig_fn_800589BC_fn_800589BC_Arg2 *a2, struct Sig_fn_800589BC_fn_800589BC_Arg3 *a3) { fn_800589BC((const SJCK *)a0, a1, (SJCK *)a2, (SJCK *)a3); }
@@ -1092,6 +1096,7 @@ struct fn_12_9D08_ctx {
 };
 
 
+/* WARNING: compiler-diff device, not original code: opt_propagation off for fn_12_9D08 (16 diff lines without it). */
 #pragma opt_propagation off
 void fn_12_9D08(struct fn_12_9D08_ctx *arg0, SJ *arg1) {
     SJCK localA;
