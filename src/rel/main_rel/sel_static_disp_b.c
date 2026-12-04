@@ -2006,8 +2006,6 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
 /* fzgx:end fn_1_14267C */
 
 /* fzgx:begin fn_1_142BDC */
-#define lbl_1_bss_3C30 (*(struct fn_1_142BDC_lbl_1_bss_3C30 *)&lbl_1_bss_3C30)
-#define lbl_1_rodata_26F8 (*(u32 *)&lbl_1_rodata_26F8)
 void fn_1_142BDC(u32 arg0, u32 arg1, u32 arg2) {
     struct fn_1_142BDC_lbl_1_rodata_92C0 *p_lbl_1_rodata_92C0;
     u32 v0;
@@ -2162,8 +2160,6 @@ void fn_1_142BDC(u32 arg0, u32 arg1, u32 arg2) {
         }
     }
 }
-#undef lbl_1_bss_3C30
-#undef lbl_1_rodata_26F8
 /* fzgx:end fn_1_142BDC */
 
 /* fzgx:begin fn_1_14328C */
