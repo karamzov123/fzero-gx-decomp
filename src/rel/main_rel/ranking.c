@@ -1132,13 +1132,27 @@ typedef struct {
     u32 flags; Sig_fn_8006B55C_Fn8006B55CData *data; u32 pad8; u32 handle;
     u8 pad10[0x28]; f32 value; f32 delta;
 } Sig_fn_1_156C08_Entry;
-#pragma opt_propagation off
+/* Starts the request on a handle (opening the handle first if it is unset); nonzero on success. */
+static inline int ranking_open_request(u32 *handle, void *owner, void *request) {
+    int success = 0;
+    u32 h = *handle;
+
+    if (h + 0x10000 == 0xffff) {
+        if (fn_8006B55C(owner, handle, request) >= 0) {
+            success = 1;
+        }
+    } else {
+        if (fn_8006B628(h, request) >= 0) {
+            success = 1;
+        }
+    }
+    return success;
+}
+
 void fn_1_156C08(void *arg0_p) {
     Sig_fn_1_156C08_Entry *arg0 = (Sig_fn_1_156C08_Entry *)arg0_p;
-    f32 v1; f32 v3; s32 v13; s32 v13_2; f32 v7; s32 negative; u32 *ph;
+    f32 v1; f32 v3; s32 v13_2; f32 v7; s32 negative;
     f32 *pool = lbl_1_rodata_D8C8;
-    Sig_fn_8006B55C_Fn8006B55CData *data;
-    u32 handle;
     struct { u8 a[36]; } loc_8;
     v1 = -1.899999976158142f;
     (void)v1; (void)v1;
@@ -1156,38 +1170,27 @@ void fn_1_156C08(void *arg0_p) {
         }
     }
     if (negative) v7 = -v7;
-    v13 = 0;
-    loc_8.a[0] = v13;
+    loc_8.a[0] = 0;
     *(u32 *)((u8 *)&loc_8 + 4) = -1;
-    *(u32 *)((u8 *)&loc_8 + 8) = v13;
+    *(u32 *)((u8 *)&loc_8 + 8) = 0;
     *(u16 *)((u8 *)&loc_8 + 12) = (s32)v7;
     *(u16 *)((u8 *)&loc_8 + 14) = 90;
-    *(u32 *)((u8 *)&loc_8 + 16) = v13;
-    *(u32 *)((u8 *)&loc_8 + 20) = v13;
-    loc_8.a[24] = v13;
+    *(u32 *)((u8 *)&loc_8 + 16) = 0;
+    *(u32 *)((u8 *)&loc_8 + 20) = 0;
+    loc_8.a[24] = 0;
     loc_8.a[25] = 190;
-    handle = arg0->handle; data = arg0->data;
-    if (handle == (u32)-1) {
-        ph = &arg0->handle;
-        if (fn_8006B55C((u32)data, ph, &loc_8) < 0) {
-        } else { v13 = 1; }
-    } else {
-        if (fn_8006B628(handle, &loc_8) < 0) {
-        } else { v13 = 1; }
-    }
-    if (v13 != 0 && (arg0->flags & 2) == 0) {
+    if (ranking_open_request(&arg0->handle, arg0->data, &loc_8) && (arg0->flags & 2) == 0) {
         if (fn_8006B6F8(arg0->handle) >= 0) arg0->flags |= 2;
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_156C08 */
 
 /* fzgx:begin fn_1_156D9C */
 typedef struct {
     s32 unk_00;
-    u32 unk_04;
+    void *unk_04;
     u8 _pad_08[0x10];
-    s32 unk_18;
+    u32 unk_18;
     u8 _pad_1c[0x24];
     f32 unk_40;
     f32 unk_44;
@@ -1214,16 +1217,12 @@ typedef struct {
 } RankEntry_D9C;
 
 
-#pragma opt_dead_assignments off
 void fn_1_156D9C(void *slot_p)
 {
     RankSlot *slot = (RankSlot *)slot_p;
     u32 digit;
     s32 idx;
     RankEntry_D9C entry;
-    s32 ok = 0;
-    u32 id;
-    u32 data;
 
     if (slot->unk_4c & 1) {
         f32 v = 10.0f * slot->unk_44;
@@ -1245,8 +1244,6 @@ void fn_1_156D9C(void *slot_p)
 
     digit = (u8)(*((u8 *)&lbl_1_data_49B20 + slot->unk_4d % 5));
 
-    ok = 0;
-
     entry.unk_04 = -1;
     entry.unk_0e = 0x5a;
     entry.unk_08 = 0;
@@ -1260,35 +1257,18 @@ void fn_1_156D9C(void *slot_p)
     entry.unk_20 = 0;
     entry.unk_21 = 0;
 
-    id = slot->unk_18;
-    data = slot->unk_04;
-    if (id + 0x10000 == 0xffff) {
-        if (fn_8006B55C(data, (u32 *)&slot->unk_18, &entry) >= 0) {
-            ok = 1;
-        }
-    } else {
-        if (fn_8006B628(id, &entry) >= 0) {
-            ok = 1;
-        }
-    }
-
-    if (ok && !(slot->unk_00 & 0x10)) {
+    if (ranking_open_request(&slot->unk_18, slot->unk_04, &entry) && !(slot->unk_00 & 0x10)) {
         if (fn_8006B6F8(slot->unk_18) >= 0) {
             slot->unk_00 |= 0x10;
         }
     }
 }
-
-
-
-
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_156D9C */
 
 /* fzgx:begin fn_1_156F54 */
 typedef struct {
     u32 flags;
-    u32 resource;
+    void *resource;
     u8 _pad08[0xc];
     u32 key;
     u8 _pad18[0x34];
@@ -1316,22 +1296,6 @@ extern s32 fn_8006B55C();
 extern s32 fn_8006B628();
 extern s32 fn_8006B6F8();
 
-static inline int OpenRequest(RankingState *state, Request *request) {
-    int success = 0;
-    u32 key = state->key;
-    u32 resource = state->resource;
-
-    if (key + 0x10000 == 0xffff) {
-        if (fn_8006B55C(resource, &state->key, request) >= 0) {
-            success = 1;
-        }
-    } else {
-        if (fn_8006B628(key, request) >= 0) {
-            success = 1;
-        }
-    }
-    return success;
-}
 
 void fn_1_156F54(RankingState *state) {
     Request request;
@@ -1351,7 +1315,7 @@ void fn_1_156F54(RankingState *state) {
         request._pad21 = 0;
 
         if (!(state->flags & 8)) {
-            if (OpenRequest(state, &request) && !(state->flags & 8)) {
+            if (ranking_open_request(&state->key, state->resource, &request) && !(state->flags & 8)) {
                 if (fn_8006B6F8(state->key) >= 0) {
                     state->flags |= 8;
                 }
@@ -1497,10 +1461,8 @@ typedef struct {
     u8 value29;
 } RankingRequest;
 
-#pragma opt_dead_assignments off
 void fn_1_157200(RankingState_7200 *state) {
     if (state->status & 0x10) {
-        s32 success = 0;
         RankingRequest request;
 
         request.kind = 5;
@@ -1512,42 +1474,27 @@ void fn_1_157200(RankingState_7200 *state) {
         } else if (state->value < ((lbl_1_rodata_D914)[0])) {
             request.value16 = 270;
         } else {
-            request.value16 = success;
+            request.value16 = 0;
         }
 
-        success = 0;
         request.value18 = 40;
-        request.value1a = success;
-        request.value1c = success;
+        request.value1a = 0;
+        request.value1c = 0;
         request.value20 = 2;
         request.value24 = 10;
-        request.value28 = success;
-        request.value29 = success;
+        request.value28 = 0;
+        request.value29 = 0;
 
-        {
-            u32 entry;
-            void *arg04;
-            if (!(state->flags & 0x20)) {
-            entry = state->entry;
-            arg04 = state->arg04;
-            if ((entry + 0x10000) == 0xffff) {
-                if (fn_8006B55C(arg04, &state->entry, &request) >= 0) {
-                    success = 1;
-                }
-            } else if (fn_8006B628(entry, &request) >= 0) {
-                success = 1;
-            }
-            if (success && !(state->flags & 0x20) &&
+        if (!(state->flags & 0x20)) {
+            if (ranking_open_request(&state->entry, state->arg04, &request) && !(state->flags & 0x20) &&
                 fn_8006B6F8(state->entry) >= 0) {
                 state->flags |= 0x20;
             }
         } else {
             fn_8006B6F8(state->entry);
         }
-        }
     }
 }
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_157200 */
 
 /* fzgx:begin fn_1_157358 */
@@ -1561,7 +1508,7 @@ typedef struct {
     u32 flags;
     void *field04;
     u8 _pad08[0x18];
-    void *data;
+    u32 data;
     u8 _pad24[0x0c];
     u8 value30;
     u8 _pad31[0x0f];
@@ -1587,15 +1534,11 @@ typedef struct {
     u8 value21;
 } Packet;
 
-#pragma opt_propagation off
 #pragma opt_common_subs off
 void fn_1_157358(fn_1_157358_RankingState *state) {
     f32 *table = lbl_1_rodata_D8C8;
     f32 value;
     Packet packet;
-    s32 success;
-    void *data;
-    void *node;
 
     if (state->enabled4c & 0x20) {
         value = state->value40 / table[20];
@@ -1620,40 +1563,26 @@ void fn_1_157358(fn_1_157358_RankingState *state) {
         return;
     }
 
-    success = 0;
     packet.type = 2;
     packet.value04 = -1;
-    packet.value08 = success;
+    packet.value08 = 0;
     packet.value0c = state->value30;
     packet.width = 0x5a;
     packet.height = 0x28;
-    packet.x = success;
-    packet.y = success;
-    packet.value18 = success;
-    packet.value1c = success;
-    packet.value20 = success;
-    packet.value21 = success;
+    packet.x = 0;
+    packet.y = 0;
+    packet.value18 = 0;
+    packet.value1c = 0;
+    packet.value20 = 0;
+    packet.value21 = 0;
 
-    data = state->data;
-    node = state->field04;
-    if (data == (void *)-1) {
-        if (fn_8006B55C(node, &state->data, &packet) >= 0) {
-            success = 1;
-        }
-    } else {
-        if (fn_8006B628(data, &packet) >= 0) {
-            success = 1;
-        }
-    }
-    if (success && !(state->flags & 0x40)) {
+    if (ranking_open_request(&state->data, state->field04, &packet) && !(state->flags & 0x40)) {
         if (fn_8006B6F8(state->data) >= 0) {
             state->flags |= 0x40;
         }
     }
 }
 #pragma opt_common_subs reset
-
-#pragma opt_propagation reset
 /* fzgx:end fn_1_157358 */
 
 /* fzgx:begin fn_1_1574E0 */
@@ -1753,47 +1682,28 @@ typedef struct {
     u8 value21;
 } fn_1_157598_RankingConfig;
 
-#pragma opt_dead_assignments off
 void fn_1_157598(fn_1_157598_RankingState *state) {
-    s32 success;
-    u32 value;
-    void *owner;
     fn_1_157598_RankingConfig config;
-    success = 0;
 
     if (!(state->state & 0x40)) {
         return;
     }
 
-    success = 0;
     config.type = 4;
     config.duration = 700;
-    config.flags = success;
+    config.flags = 0;
     config.strength = 250;
     config.angle = 90;
     config.value10 = 100;
-    config.value12 = success;
-    config.value14 = success;
+    config.value12 = 0;
+    config.value14 = 0;
     config.value18 = 20;
     config.value1c = 200;
-    config.value20 = success;
-    config.value21 = success;
+    config.value20 = 0;
+    config.value21 = 0;
 
     if (!(((0x80) & state->flags))) {
-        value = state->value;
-        owner = state->owner;
-
-        if (value + 0x10000u == 0xffffu) {
-            if (fn_8006B55C(owner, &state->value, &config) >= 0) {
-                success = 1;
-            }
-        } else {
-            if (fn_8006B628(value, &config) >= 0) {
-                success = 1;
-            }
-        }
-
-        if (success) {
+        if (ranking_open_request(&state->value, state->owner, &config)) {
             if (!(((0x80) & state->flags))) {
                 if (fn_8006B6F8(state->value) >= 0) {
                     state->flags |= 0x80;
@@ -1804,7 +1714,6 @@ void fn_1_157598(fn_1_157598_RankingState *state) {
         fn_8006B6F8(state->value);
     }
 }
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_157598 */
 
 /* fzgx:begin fn_1_1576B4 */
@@ -1831,47 +1740,33 @@ typedef struct {
 
 typedef struct {
     u32 flags;
-    u32 field04;
+    void *field04;
     u8 _pad08[0x24];
-    void *data;
+    u32 data;
     u8 _pad30[0x1c];
     u8 enabled;
 } RankingState_76B4;
 
-#pragma opt_propagation off
+
 void fn_1_1576B4(RankingState_76B4 *state) {
     RankingConfig_76B4 config;
-    u32 field04;
-    void *data;
-    s32 success;
 
     if (state->enabled & 2) {
-        success = 0;
         config.field00 = 4;
         config.field04 = 0x258;
-        config.field08 = success;
+        config.field08 = 0;
         config.field0c = 0xfa;
         config.field0e = 0x32;
         config.field10 = 0x96;
-        config.field12 = success;
-        config.field14 = success;
+        config.field12 = 0;
+        config.field14 = 0;
         config.field18 = 0x14;
         config.field1c = 0x64;
-        config.field20 = success;
-        config.field21 = success;
+        config.field20 = 0;
+        config.field21 = 0;
 
         if (!(((0x100) & state->flags))) {
-            field04 = state->field04;
-            data = state->data;
-            if ((u32)data == 0xffffffffU) {
-                if (fn_8006B55C(field04, &state->data, &config) >= 0) {
-                    success = 1;
-                }
-            } else if (fn_8006B628(data, &config) >= 0) {
-                success = 1;
-            }
-
-            if (success && !(((0x100) & state->flags)) &&
+            if (ranking_open_request(&state->data, state->field04, &config) && !(((0x100) & state->flags)) &&
                 fn_8006B6F8(state->data) >= 0) {
                 state->flags |= 0x100;
             }
@@ -1880,5 +1775,4 @@ void fn_1_1576B4(RankingState_76B4 *state) {
         }
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_1576B4 */
