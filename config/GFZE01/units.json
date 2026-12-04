@@ -25234,7 +25234,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/face/fn_1_D1780.c",
+    "source": "rel/main_rel/face.c",
     "symbols": [
       "fn_1_D1780",
       "fn_1_D17E8",
@@ -25266,8 +25266,6 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "tu": "rel/main_rel/face.c",
-    "collapsed": true,
     "pool": {
       "...bss.0": "lbl_1_bss_7ACD8"
     },

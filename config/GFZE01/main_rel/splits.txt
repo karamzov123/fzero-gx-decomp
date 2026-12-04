@@ -175,7 +175,7 @@ rel/main_rel/enemy_ctrl_c.c:
 	.rodata     start:0x00006078 end:0x000060A0 align:8
 	.data       start:0x0003D648 end:0x0003D670 align:8
 
-rel/main_rel/face/fn_1_D1780.c:
+rel/main_rel/face.c:
 	.text       start:0x000D1780 end:0x000D3214 align:4
 	.rodata     start:0x000060A0 end:0x00006158 align:8
 	.data       start:0x0003DB40 end:0x0003DBC0 align:8

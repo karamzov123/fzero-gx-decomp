@@ -38726,33 +38726,6 @@
     "unit_size": 8,
     "unit_start": 503016
   },
-  "main_rel:lbl_1_bss_7ACF0": {
-    "address": 503024,
-    "align": 16,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_1_bss_7ACF0",
-        "path": "include/rel/main_rel/face.h"
-      }
-    ],
-    "definition": "u8 lbl_1_bss_7ACF0[8]",
-    "method": "opaque-bss-header-mismatch",
-    "module": "main_rel",
-    "references": [
-      "fn_1_D1780",
-      "fn_1_D17E8"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 8,
-    "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-    "size": 8,
-    "source": "rel/main_rel/data/lbl_1_bss_7ACF0.c",
-    "symbol": "lbl_1_bss_7ACF0",
-    "unit_align": 16,
-    "unit_size": 8,
-    "unit_start": 503024
-  },
   "main_rel:lbl_1_bss_7AD00": {
     "address": 503040,
     "align": 32,

@@ -138,6 +138,12 @@ At base `09cba6c71`, retail `fn_1_D3BE8` increments `.bss +0x7AD58` using `lbz` 
 
 The model-loader MWCC object is byte-identical, including both address relocations. The native definition emits a one-byte NOBITS symbol with no relocations; the linked BSS layout and all 48 regional hashes are unchanged. Lint reported zero findings.
 
+### Face heap storage matches its consumers' declared type
+
+At base `49409173c`, the USA face heap address at `.bss +0x7ACF0` is now defined as the `u32` already declared in `face.h`. Retail `fn_1_D1780` saves the allocator result with a word store and `fn_1_D17E8` loads that word for the free call. Stock MWCC emits a four-byte native BSS object with no relocations, retaining the isolated split's 16-byte alignment. The eight-byte split is unchanged and no C array is needed to reproduce its tail. The generated import recipe was removed; the original TU ownership is still unproven.
+
+The 24-function `face.c` also now compiles directly instead of passing through the source generator. Its existing face-manager BSS pool remap remains. The pooled object preserves the old object's allocated sections and relocations, and matches all 6,804 retail instruction bytes and 330 resolved relocations. PAL and Japan retain retail selection. All 48 independent hashes passed; lint reported zero findings.
+
 ## Historical source-form baseline
 
 Source baseline: `cf69ca45b2de3c6c7120f4fcf546ef1d4d8c70c9` plus the conversion of four DOL `mixed-review` standalone `.s` units (`PPCMffpscr`, `PPCMtfpscr`, `fn_800071B8`, `fn_80007664`) to genuine mixed C + inline `asm` in this batch, built against the original USA inputs. All 16 targets match (`16 files OK`); 7,159 of 7,351 functions have compiled C credit (`192` functions outside C credit: `mixed=5`, `original-assembly=5`, `standalone-assembly=182`), with 13 of 16 modules at full C credit and zero functions credited without compiled C credit. C credit is not a certified device-free natural-C total.
