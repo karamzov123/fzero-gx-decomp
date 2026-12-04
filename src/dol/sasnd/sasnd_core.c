@@ -1218,7 +1218,6 @@ s32 fn_80068BFC(u32 arg0,u32 arg1,u32 arg2,u32 arg3,u32 arg4,u32 arg5) {
 /* Sentinel stored in SeqTrack.loop: no return address pending. */
 #define SEQ_NO_LOOP 0xFF000000u
 
-#pragma opt_lifetimes off
 void fn_80068EB4(void) {
     u8 i;
     u8 *q;
@@ -1355,15 +1354,15 @@ void fn_80068EB4(void) {
         }
         msg = *q++;
         if (msg & 0x80) {
-            msg = (msg & 0x7F) << 7;
-            msg = (msg | (*q++ & 0x7F)) & 0x3FFF;
+            b = *q++;
+            msg = ((msg & 0x7F) << 7) | (b & 0x7F);
+            msg &= 0x3FFF;
         }
         ((i)[lbl_801A6C80->seq]).wait += msg << 16;
         ((i)[lbl_801A6C80->seq]).cur = q;
     next:;
     }
 }
-#pragma opt_lifetimes reset
 
 
 void fn_800692A4(u32 arg0) {
