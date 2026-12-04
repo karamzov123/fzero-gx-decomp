@@ -8263,7 +8263,6 @@ void fn_1_110478(Work_110478 *arg0) {
  }
 }
 
-#pragma opt_common_subs reset
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_CAR_TEST_H
@@ -8687,7 +8686,6 @@ void fn_1_111980(Work_111980 *arg0) {
  }
 }
 
-#pragma opt_common_subs reset
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_CAR_TEST_H
@@ -13905,7 +13903,6 @@ static inline void fn_1_11F250_constrain(Node *a, Node *b, Link *l, f32 *len, Ve
 
 #undef delta
 
-#pragma opt_common_subs off
 
 static inline void fn_1_11F250_loop0(Work_11F250 *arg0) {
  u32 i1;
@@ -14055,7 +14052,6 @@ void fn_1_11F250(Work_11F250 *arg0) {
  }
 }
 
-#pragma opt_common_subs reset
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_CAR_TEST_H
@@ -14831,7 +14827,6 @@ static inline void sim_sphere(SimRope *r, s32 bone, f32 x, f32 y, f32 z,
     }
 }
 
-#pragma inline_max_size(4096)
 
 #pragma opt_common_subs off
 
