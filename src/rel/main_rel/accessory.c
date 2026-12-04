@@ -5151,7 +5151,6 @@ void fn_1_108BD0(Fn1108BD0_Object *object, s32 joint_index, f32 margin, f32 x, f
 }
 
 void fn_1_108EEC(fn_1_108EEC_Arg *arg0, s32 arg5, s32 arg6, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
-    f32 fzgx_live;
     u8 *p;
     u32 i;
     fn_1_108EEC_Node *n;
@@ -5195,8 +5194,7 @@ void fn_1_108EEC(fn_1_108EEC_Arg *arg0, s32 arg5, s32 arg6, f32 arg1, f32 arg2, 
             len2 = len2 + dz * dz;
             if (len2 < rad2) {
                 scale = arg1 / lbl_8006D0B4(len2);
-                fzgx_live = c.x;
-                c.x = (f32)(fzgx_live * scale) + v.x;
+                c.x = (f32)(c.x * scale) + v.x;
                 c.y = (f32)(c.y * scale) + v.y;
                 c.z = (f32)(c.z * scale) + v.z;
                 lbl_8006DBAC(p + 0x88);
@@ -10382,7 +10380,6 @@ static inline f32 fn_1_11677C_operand(f32 right, f32 left) { return left + right
 
 void fn_1_11677C(void *arg0) {
     struct fn_1_11677C_Part { u8 pad_0[0x88]; Vec3 matrix; u8 pad_94[0xF8]; };
-    Vec3 * lab_t0;
     u32 v16;
     u32 v2, v3, v4, v5, v6;
     u32 v7, v8, v9;
@@ -10429,8 +10426,7 @@ void fn_1_11677C(void *arg0) {
     v46 = (u8 *)(v0 + v14 * 396);
     for (v16 = 0; v16 < v8; v16++) {
     if ((*(u8 *)(v2) & 1) != 0) {
-    lab_t0 = (Vec3 *)(v46 + 136);
-    lbl_8006DBAC((void *)lab_t0);
+    lbl_8006DBAC((void *)(Vec3 *)(v46 + 136));
     lbl_8006E1B0((void *)((Vec3 *)(v2 + 40)), (void *)((Vec3 *)(v2 + 16)));
     lbl_8006D758();
     lbl_8006E0A4((void *)&lbl_1_bss_89750);
@@ -10460,8 +10456,7 @@ void fn_1_11677C(void *arg0) {
     struct { f32 a[3]; } loc_8;
     v2 = 0;
     loc_90 = loc_84;
-    lab_t0 = (Vec3 *)&loc_9C;
-    lbl_8006DBAC((void *)lab_t0);
+    lbl_8006DBAC((void *)(Vec3 *)&loc_9C);
     v4 = *(u32 *)((u8 *)arg0 + 36);
     v20 = 0;
     while (v20 < *(u32 *)((u8 *)arg0 + 24)) {
@@ -10495,8 +10490,7 @@ void fn_1_11677C(void *arg0) {
     fn_8006E978((void *)((f32 *)&loc_74), (void *)((Vec3 *)&loc_84), (void *)((Vec3 *)&loc_90));
     mathutil_mtxA_from_quat(&loc_74);
     lbl_8006DB74((void *)&loc_CC);
-    lab_t0 = (Vec3 *)&loc_9C;
-    lbl_8006DBAC((void *)lab_t0);
+    lbl_8006DBAC((void *)(Vec3 *)&loc_9C);
     {
     u8 *v46;
     u32 v4;
@@ -10571,8 +10565,7 @@ void fn_1_11677C(void *arg0) {
     v0 = *(u32 *)((u8 *)arg0 + 12);
     v0 = *(u32 *)(v0 + 336);
     v0 = *(u32 *)(v0 + 8);
-    lab_t0 = (Vec3 *)(v0 + 532);
-    lbl_8006DBAC((void *)lab_t0);
+    lbl_8006DBAC((void *)(Vec3 *)(v0 + 532));
     lbl_8006E1B0((void *)((Vec3 *)&loc_38), (void *)((Vec3 *)&loc_38));
     v2 = *(u32 *)((u8 *)arg0 + 36);
     v3 = 0;
@@ -10599,8 +10592,7 @@ void fn_1_11677C(void *arg0) {
     v0 = *(u32 *)((u8 *)arg0 + 12);
     v0 = *(u32 *)(v0 + 336);
     v0 = *(u32 *)(v0 + 8);
-    lab_t0 = (Vec3 *)(v0 + 532);
-    lbl_8006DBAC((void *)lab_t0);
+    lbl_8006DBAC((void *)(Vec3 *)(v0 + 532));
     lbl_8006E1B0((void *)((Vec3 *)&loc_20), (void *)((Vec3 *)&loc_20));
     v2 = *(u32 *)((u8 *)arg0 + 36);
     v3 = 0;
@@ -10627,8 +10619,7 @@ void fn_1_11677C(void *arg0) {
     v0 = *(u32 *)((u8 *)arg0 + 12);
     v0 = *(u32 *)(v0 + 336);
     v0 = *(u32 *)(v0 + 8);
-    lab_t0 = (Vec3 *)(v0 + 532);
-    lbl_8006DBAC((void *)lab_t0);
+    lbl_8006DBAC((void *)(Vec3 *)(v0 + 532));
     lbl_8006E1B0((void *)((Vec3 *)&loc_8), (void *)((Vec3 *)&loc_8));
     v2 = *(u32 *)((u8 *)arg0 + 36);
     v3 = 0;
@@ -15041,8 +15032,7 @@ void fn_1_123050(SimRope *r) {
         n->vel.y *= 0.59;
         n->vel.z *= 0.59;
         n->vel.x += (f64)(0.4 * (n->pos.x - n->prev.x));
-        fzgx_live = n->pos.y;
-        n->vel.y += (f64)(0.4 * (fzgx_live - n->prev.y));
+        n->vel.y += (f64)(0.4 * (n->pos.y - n->prev.y));
         n->vel.z += (f64)(0.4 * (n->pos.z - n->prev.z));
         n->vel.x += (f64)(0.5 * noise.x);
         n->vel.y += (f64)(0.5 * noise.y);
