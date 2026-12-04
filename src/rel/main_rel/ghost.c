@@ -5337,13 +5337,13 @@ void fn_1_EC910(void)
 }
 /* fzgx:end fn_1_EC910 */
 
-/* fzgx:begin fn_1_ECDFC */
+/* fzgx:begin fn_1_ECDFC noprologue */
 // fn_1_ECDFC: empty in retail (single blr).
 void fn_1_ECDFC(void) {
 }
 /* fzgx:end fn_1_ECDFC */
 
-/* fzgx:begin fn_1_ECE00 */
+/* fzgx:begin fn_1_ECE00 noprologue */
 // fn_1_ECE00: empty in retail (single blr).
 void fn_1_ECE00(void) {
 }
@@ -10005,19 +10005,27 @@ void fn_1_F1A24(void) {
 }
 /* fzgx:end fn_1_F1A24 */
 
-/* fzgx:begin fn_1_F1B78 */
+/* fzgx:begin fn_1_F1B78 noprologue */
+extern u32 lbl_1_bss_7C848[2];
+
 void fn_1_F1B78(u32 value) {
     lbl_1_bss_7C848[0] = value;
 }
 /* fzgx:end fn_1_F1B78 */
 
-/* fzgx:begin fn_1_F1B84 */
+/* fzgx:begin fn_1_F1B84 noprologue */
+extern u8 lbl_1_bss_7C85C__fzgx_offset_71;
+
 u8 fn_1_F1B84(void) {
     return lbl_1_bss_7C85C__fzgx_offset_71;
 }
 /* fzgx:end fn_1_F1B84 */
 
-/* fzgx:begin fn_1_F1B94 */
+/* fzgx:begin fn_1_F1B94 noprologue */
+#include "rel/main_rel/globals.h"
+
+extern u8 *fn_1_3F0D8(u32, f32 *, u8 *);
+
 typedef struct {
 u32 unk_0;
 u32 unk_4;

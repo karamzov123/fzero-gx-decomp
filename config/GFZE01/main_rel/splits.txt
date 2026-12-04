@@ -196,7 +196,7 @@ rel/main_rel/ghost/fn_1_EC900.c:
 	.text       start:0x000EC900 end:0x000EC910
 
 rel/main_rel/ghost/fn_1_ECDFC.c:
-	.text       start:0x000ECDFC end:0x000ECE04 align:4
+	.text       start:0x000ECDFC end:0x000ECF68 align:4
 
 rel/main_rel/ghost/fn_1_ECF68.c:
 	.text       start:0x000ECF68 end:0x000ED540 align:4
@@ -212,9 +212,6 @@ rel/main_rel/ghost/fn_1_EF924.c:
 
 rel/main_rel/ghost/fn_1_EF978.c:
 	.text       start:0x000EF978 end:0x000EFA8C align:4
-
-rel/main_rel/ghost/fn_1_F1B78.c:
-	.text       start:0x000F1B78 end:0x000F1C54 align:4
 
 rel/main_rel/ghost/fn_1_F1D60.c:
 	.text       start:0x000F1D60 end:0x000F23E8 align:4
@@ -654,7 +651,7 @@ rel/main_rel/load/fn_1_45BF0.c:
 	.text       start:0x00045BF0 end:0x00045E98 align:4
 
 rel/main_rel/ghost/fn_1_F1A24.c:
-	.text       start:0x000F1A24 end:0x000F1B78 align:4
+	.text       start:0x000F1A24 end:0x000F1C54 align:4
 
 rel/main_rel/motasglist/fn_1_41518.c:
 	.text       start:0x00041518 end:0x0004247C align:4
@@ -942,9 +939,6 @@ rel/main_rel/sel_static_disp/fn_1_13B548.c:
 
 rel/main_rel/load/fn_1_45A58.c:
 	.text       start:0x00045A58 end:0x00045AD4 align:4
-
-rel/main_rel/ghost/fn_1_ECE04.c:
-	.text       start:0x000ECE04 end:0x000ECF68 align:4
 
 rel/main_rel/ghost/fn_1_F0B5C.c:
 	.text       start:0x000F0B5C end:0x000F0D10 align:4
