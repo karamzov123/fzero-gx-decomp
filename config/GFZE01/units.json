@@ -29720,9 +29720,7 @@
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-fp_contract",
-      "off",
-      "-opt",
-      "nocse"
+      "off"
     ]
   },
   {
