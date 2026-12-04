@@ -8890,8 +8890,7 @@ void fn_1_32A40(Racer *racer) {
             !(lbl_1_bss_26B1C & (1 << idx));
         b = 0;
         if (a) {
-            /* WARNING: compiler-diff device, not original code: __rlwnm keeps retail's variable rotate bit test
-               (shift, mask and rotate spellings are 441-452 words off). No natural spelling is known. */
+            /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if ((PPC_RLWNM(lbl_1_bss_718E0[2], (32 - racer->unk_474) & 31, 31, 31))) {
                 b = 1;
             }
