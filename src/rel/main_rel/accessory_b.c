@@ -625,7 +625,6 @@ end:
  return;
 }
 
-#pragma opt_common_subs off
 
 void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
                  u8 arg5, u8 arg6, u8 arg7, f32 arg3) {
@@ -712,7 +711,6 @@ void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
     }
 }
 
-#pragma opt_common_subs reset
 
 
 
@@ -726,9 +724,7 @@ void fn_1_12A080(void) {
     fn_80074918(1, 3, 1);
 }
 
-#pragma opt_common_subs reset
 
-#pragma opt_propagation reset
 
 #pragma opt_propagation off
 
