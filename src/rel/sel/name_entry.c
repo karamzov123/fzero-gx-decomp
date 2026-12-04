@@ -385,8 +385,7 @@ static f32 name_entry_glyph_size(s32 index) {
     }
 }
 
-/* Carried from main: this function matches only with the optimizer settings below. */
-#pragma opt_common_subs off
+/* WARNING: compiler-diff device, not original code: opt_lifetimes off (66 diff lines without it) and opt_loop_invariants off (304); the lifter body is the real problem. */
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 void fn_10_23990(fn_10_23990_u32 arg0) {
@@ -456,7 +455,7 @@ v3 = 42;
 { fn_10_23990_s32 __reg_value_v2 = (v2 + v9); v2 = __reg_value_v2; }
 v1 = (fn_10_23990_u32)strncpy((char *)v1, (const char *)v2, v3);
 } else if (v19 < 10) {
-v10 = v19 - 10;
+v10 = (fn_10_23990_s32)v19 - 10;
 v10 = v8->length + v10;
 if (v10 < 0) {
 v2 = (fn_10_23990_s32)((fn_10_23990_u32)v8->chars);
@@ -673,7 +672,6 @@ fn_1_4A0D8((const char *)v0);
 }
 #pragma opt_loop_invariants reset
 #pragma opt_lifetimes reset
-#pragma opt_common_subs reset
 /* fzgx:end fn_10_23990 */
 
 /* fzgx:begin fn_10_2406C */
@@ -686,7 +684,7 @@ u8 *p8;
 u8 *pC;
 u32 pad;
 } MenuEntry;
-/* Carried from main: this function matches only with the optimizer settings below. */
+/* WARNING: compiler-diff device, not original code: opt_common_subs off (479 diff lines without it). */
 #pragma opt_common_subs off
 void fn_10_2406C(void) {
 void *rp;
@@ -1361,7 +1359,7 @@ f32 unk_700;
 f32 unk_704;
 f32 unk_708;
 } RData;
-/* Carried from main: this function matches only with the optimizer settings below. */
+/* WARNING: compiler-diff device, not original code: opt_loop_invariants off (61 diff lines without it). */
 #pragma opt_loop_invariants off
 void fn_10_25610(u32 arg0, u32 arg1, u8 arg2) {
 Node *n;
@@ -1500,7 +1498,7 @@ typedef struct {
 } Entry_4_D420;
 typedef struct { fn_10_25888_u32 v; } Word;
 
-/* Carried from main: this function matches only with the optimizer settings below. */
+/* WARNING: compiler-diff device, not original code: opt_loop_invariants off (86 diff lines without it). */
 #pragma opt_loop_invariants off
 fn_10_25888_s32 fn_10_25888(void) {
     fn_10_25888_s32 bit;
@@ -1578,7 +1576,7 @@ void fn_10_25BC8(void) {
 /* fzgx:end fn_10_25BC8 */
 
 /* fzgx:begin fn_10_25CB0 */
-/* Carried from main: this function matches only with the optimizer settings below. */
+/* WARNING: compiler-diff device, not original code: opt_loop_invariants off (37 diff lines without it). */
 #pragma opt_loop_invariants off
 void fn_10_25CB0(u32 arg0) {
     name_entry_set_default_name();
