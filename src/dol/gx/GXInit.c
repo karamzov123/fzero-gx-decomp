@@ -77,47 +77,39 @@ extern u32 fn_80033EB0(void);
 extern u32 fn_80034378(u32);
 extern u32 fn_80034444(u32);
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off around fn_8003086C: without it 16 diff lines */
-#pragma opt_propagation off
+/* volatile: each counter read must reach the memory-interface registers. */
+#define GX_GET_MEM_REG(reg) (*(volatile u16 *)(__memReg + (reg) * 2))
+
+static inline u32 __GXReadMEMCounterU32(u32 regAddrL, u32 regAddrH) {
+    u32 ctrH0;
+    u32 ctrH1;
+    u32 ctrL;
+
+    ctrH0 = GX_GET_MEM_REG(regAddrH);
+    do {
+        ctrH1 = ctrH0;
+        ctrH0 = GX_GET_MEM_REG(regAddrH);
+        ctrL = GX_GET_MEM_REG(regAddrL);
+    } while (ctrH0 != ctrH1);
+    return (ctrH0 << 16) | ctrL;
+}
+
 s32 fn_8003086C(s32 arg0) {
     static u32 peCount;
     static OSTime time;
     static u32 calledOnce;
-    u32 prev;
-    u32 hi;
-    u32 lo;
-    volatile u16 *p50;  /* fzgx-allow: S2 memory-mapped register */
-    volatile u16 *p46;  /* fzgx-allow: S2 memory-mapped register */
     OSTime now;
     u32 v;
-    s64 diff;
 
     if (arg0 == 0) {
         if (calledOnce == 0) {
-            p46 = (volatile u16 *)(__memReg + 0x4e);  /* fzgx-allow: S2 memory-mapped register */
-            p50 = (volatile u16 *)(__memReg + 0x50);  /* fzgx-allow: S2 memory-mapped register */
-            hi = *p46;
-            do {
-                prev = hi;
-                hi = *p46;
-                lo = *p50;
-            } while (hi != prev);
-            peCount = (hi << 16) | lo;
-            now = OSGetTime();
-            time = now;
+            peCount = __GXReadMEMCounterU32(0x28, 0x27);
+            time = OSGetTime();
             calledOnce = 1;
             return 0;
         }
         now = OSGetTime();
-        p46 = (volatile u16 *)(__memReg + 0x4e);  /* fzgx-allow: S2 memory-mapped register */
-        p50 = (volatile u16 *)(__memReg + 0x50);  /* fzgx-allow: S2 memory-mapped register */
-        hi = *p46;
-        do {
-            prev = hi;
-            hi = *p46;
-            lo = *p50;
-        } while (hi != prev);
-        v = (hi << 16) | lo;
+        v = __GXReadMEMCounterU32(0x28, 0x27);
         if ((now - time) < 10) {
             return 0;
         }
@@ -147,8 +139,6 @@ s32 fn_8003086C(s32 arg0) {
     return 1;
 }
 
-
-#pragma opt_propagation reset
 
 
 void * GXInit(u32 arg0, u32 arg1, u32 arg2) {
