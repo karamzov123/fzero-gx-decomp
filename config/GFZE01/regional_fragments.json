@@ -2316,7 +2316,7 @@
       "off"
     ],
     "pool": {
-      "@70": "lbl_1_rodata_8600"
+      "@78": "lbl_1_rodata_8600"
     },
     "tu": "rel/main_rel/sel_static_disp_regional.c",
     "matching_for": [
