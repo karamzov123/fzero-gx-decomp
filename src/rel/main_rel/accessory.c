@@ -4823,7 +4823,6 @@ void fn_1_108128(Fn108128Context *context, u32 stride) {
 }
 
 /* VIEWS */
-#define lbl_801A6410 (*(void * *)&lbl_801A6410)
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_ACCESSORY_H
@@ -4943,7 +4942,6 @@ void fn_1_10846C(Obj10846C *obj) {
         }
     }
 }
-#undef lbl_801A6410
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
@@ -6532,7 +6530,6 @@ void fn_1_10BA00(Obj10BA00 *obj) {
 #undef LINK
 
 /* VIEWS */
-#define lbl_1_bss_88B50 (*(u8 (*)[0xC00])&lbl_1_bss_88B50)
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -6709,7 +6706,6 @@ void fn_1_10BE3C(Work_10BE3C *arg0) {
  }
  }
 }
-#undef lbl_1_bss_88B50
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_CAR_TEST_H
@@ -8696,37 +8692,7 @@ void fn_1_111980(Work_111980 *arg0) {
 #undef delta
 
 /* VIEWS */
-#define lbl_1_bss_38458 (*(Obj_1_bss_38458_Target_L * *)&lbl_1_bss_38458)
-#define lbl_1_bss_38460 (*(Obj_1_bss_38460_L *)&lbl_1_bss_38460)
-#define lbl_1_bss_3BE0 (*(Obj_1_bss_3BE0_Target_L * *)&lbl_1_bss_3BE0)
 #define lbl_1_bss_3C00 ((u8 *)&lbl_1_bss_3C00)
-#define lbl_1_bss_3C30 (*(Obj_1_bss_3C30_L *)&lbl_1_bss_3C30)
-#define lbl_1_bss_4B9CC (*(Obj_1_bss_4B9CC_L *)&lbl_1_bss_4B9CC)
-#define lbl_1_bss_4C688 (*(Obj_1_bss_4C688_L *)&lbl_1_bss_4C688)
-#define lbl_1_bss_6C7A4 (*(Obj_1_bss_6C7A4_L *)&lbl_1_bss_6C7A4)
-#define lbl_1_bss_6D838 (*(Obj_1_bss_6D838_Target_L * *)&lbl_1_bss_6D838)
-#define lbl_1_bss_6EAB4 (*(Obj_1_bss_6EAB4_L *)&lbl_1_bss_6EAB4)
-#define lbl_1_bss_7B180 (*(Obj_1_bss_7B180_L *)&lbl_1_bss_7B180)
-#define lbl_1_bss_7EFD8 (*(Obj_1_bss_7EFD8_L *)&lbl_1_bss_7EFD8)
-#define lbl_1_bss_7F0C0 (*(Obj_1_bss_7F0C0_L *)&lbl_1_bss_7F0C0)
-#define lbl_1_bss_85250 (*(Obj_1_bss_85250_L *)&lbl_1_bss_85250)
-#define lbl_1_bss_85280 (*(Obj_1_bss_85280_L *)&lbl_1_bss_85280)
-#define lbl_1_bss_86ED0 (*(Obj_1_bss_86ED0_L *)&lbl_1_bss_86ED0)
-#define lbl_1_bss_88B50 (*(Obj_1_bss_88B50_L *)&lbl_1_bss_88B50)
-#define lbl_1_bss_89750 (*(Obj_1_bss_89750_L *)&lbl_1_bss_89750)
-#define lbl_1_bss_89760 (*(Obj_1_bss_89760_L *)&lbl_1_bss_89760)
-#define lbl_1_bss_89770 (*(Obj_1_bss_89770_L *)&lbl_1_bss_89770)
-#define lbl_1_bss_8B3A0 (*(Obj_1_bss_8B3A0_L *)&lbl_1_bss_8B3A0)
-#define lbl_1_bss_9F8 (*(Obj_1_bss_9F8_L *)&lbl_1_bss_9F8)
-#define lbl_1_bss_F68 (*(Obj_1_bss_F68_Target_L * *)&lbl_1_bss_F68)
-#define lbl_1_data_2A7E0 (*(Obj_1_data_2A7E0_L *)&lbl_1_data_2A7E0)
-#define lbl_1_data_3C7B8 (*(char (*)[0xA])&lbl_1_data_3C7B8)
-#define lbl_1_data_3D544 (*(Obj_1_data_3D544_L *)&lbl_1_data_3D544)
-#define lbl_1_data_3F284 (*(Obj_1_bss_85280_L *)&lbl_1_data_3F284)
-#define lbl_1_data_3F28C (*(Obj_1_data_3F28C_L *)&lbl_1_data_3F28C)
-#define lbl_1_data_3F2EC (*(Obj_1_data_3F2EC_L *)&lbl_1_data_3F2EC)
-#define lbl_1_data_5730 (*(char (*)[0xC])&lbl_1_data_5730)
-#define lbl_801A6410 (*(void * *)&lbl_801A6410)
 /* begin game/main_rel/accessory_types.h (fork-deltawave784/windows-and-types@f88123fa) */
 
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
@@ -9084,37 +9050,7 @@ void fn_1_112F40(fn_1_10D2F0_Obj *obj) {
         }
     }
 }
-#undef lbl_1_bss_38458
-#undef lbl_1_bss_38460
-#undef lbl_1_bss_3BE0
 #undef lbl_1_bss_3C00
-#undef lbl_1_bss_3C30
-#undef lbl_1_bss_4B9CC
-#undef lbl_1_bss_4C688
-#undef lbl_1_bss_6C7A4
-#undef lbl_1_bss_6D838
-#undef lbl_1_bss_6EAB4
-#undef lbl_1_bss_7B180
-#undef lbl_1_bss_7EFD8
-#undef lbl_1_bss_7F0C0
-#undef lbl_1_bss_85250
-#undef lbl_1_bss_85280
-#undef lbl_1_bss_86ED0
-#undef lbl_1_bss_88B50
-#undef lbl_1_bss_89750
-#undef lbl_1_bss_89760
-#undef lbl_1_bss_89770
-#undef lbl_1_bss_8B3A0
-#undef lbl_1_bss_9F8
-#undef lbl_1_bss_F68
-#undef lbl_1_data_2A7E0
-#undef lbl_1_data_3C7B8
-#undef lbl_1_data_3D544
-#undef lbl_1_data_3F284
-#undef lbl_1_data_3F28C
-#undef lbl_1_data_3F2EC
-#undef lbl_1_data_5730
-#undef lbl_801A6410
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_ACCESSORY_H
@@ -10365,7 +10301,6 @@ void fn_1_1166EC(Fn1154D0Object *obj) {
 }
 
 /* VIEWS */
-#define lbl_1_bss_89750 (*(Obj_1_bss_89750_L *)&lbl_1_bss_89750)
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -10693,7 +10628,6 @@ void fn_1_11677C(void *arg0) {
     }
 }
 
-#undef lbl_1_bss_89750
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_CAR_TEST_H
@@ -12309,7 +12243,6 @@ void fn_1_11A774(Work_11A774 *arg0) {
 #undef delta
 
 /* VIEWS */
-#define lbl_801A6410 (*(void * *)&lbl_801A6410)
 void fn_1_11B4E4(Obj11B4E4 *obj) {
     u32 c0;
     Node11B4E4 *e4;
@@ -12429,7 +12362,6 @@ void fn_1_11B4E4(Obj11B4E4 *obj) {
         }
     }
 }
-#undef lbl_801A6410
 
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -13171,7 +13103,6 @@ void fn_1_11CD3C(Work_11CD3C *arg0) {
 #undef KK
 
 /* VIEWS */
-#define lbl_801A6410 (*(void * *)&lbl_801A6410)
 void fn_1_11D1FC(Obj_11D1FC *obj) {
     u32 i;
     u32 j;
@@ -13422,7 +13353,6 @@ void fn_1_11D1FC(Obj_11D1FC *obj) {
     obj->links[15].b = &nodes[12];
     obj->links[15].length = fn_1_1289BC((void *)&nodes[11], (void *)&nodes[12]);
 }
-#undef lbl_801A6410
 
 /* VIEWS */
 
@@ -16507,7 +16437,6 @@ void fn_1_12744C(Work_12744C *arg0) {
 #undef delta
 
 /* VIEWS */
-#define lbl_1_bss_88B40 (*(Vec3 *)&lbl_1_bss_88B40)
 void fn_1_127FB8(Fn127FB8Object *obj) {
     f32 value;
     u32 i;
@@ -16704,7 +16633,6 @@ void fn_1_1286F4(Vec3 *out) {
     }
     *out = lbl_1_bss_88B40;
 }
-#undef lbl_1_bss_88B40
 
 /* VIEWS */
 #define lbl_801A6410 (*(void * *)&lbl_801A6410)
