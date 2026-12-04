@@ -554,7 +554,6 @@ typedef struct {
 void fn_1_5948(u32 arg0) {
     f32 v6;
     f32 v7;
-    f32 lab_t1;
     f32 v9, v10;
     f32 v14, v11, v12, v13, v15, v16;
     f32 v40, v38;
@@ -731,8 +730,7 @@ void fn_1_5948(u32 arg0) {
         viewport->unk_58 = 1.0f;
         viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + arg0 * 8);
         viewport->unk_5C = 1.0f;
-        lab_t1 = 0.0f;
-        fn_80038EEC(0.0f, lab_t1, v9, v10, 0.0f, 1.0f);
+        fn_80038EEC(0.0f, 0.0f, v9, v10, 0.0f, 1.0f);
         fn_80074188(0, 0, v9, v10);
     } else {
         Obj_1_bss_F68_Target *viewport;
@@ -746,8 +744,7 @@ void fn_1_5948(u32 arg0) {
         viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + viewportOffset);
         viewport->unk_5C = v13;
         v13 *= v10;
-        lab_t1 = v11;
-        fn_80038EEC(v14, lab_t1, v12, v13, v15, v16);
+        fn_80038EEC(v14, v11, v12, v13, v15, v16);
         fn_80074188(v14, v11, v12, v13);
     }
     if ((arg0 == 0 && (CAM_MODE == 9 || (u8)(CAM_MODE - 9) <= 1)) ||
@@ -1383,7 +1380,6 @@ s16 fn_1_6B48(s32 index) {
 
 
 static inline void change_camera(u32 flags, GameCameraEntry *entries) {
-    s16 *fzgx_value;
     s16 old_index;
     u32 new_index;
 
@@ -1403,8 +1399,7 @@ static inline void change_camera(u32 flags, GameCameraEntry *entries) {
     if ((s16)new_index == old_index) {
         return;
     }
-    fzgx_value = &game_camera_entries->unk_2;
-    *fzgx_value = (s16)new_index;
+    game_camera_entries->unk_2 = (s16)new_index;
     fn_1_86254(old_index)->active = -1;
     fn_1_86254((s16)new_index)->active = 0;
 }
@@ -1725,7 +1720,6 @@ typedef struct {
 void fn_1_727C(void) {
     u32 camera_index;
     Fn1_727C_Globals *globals;
-    u32 lab_t1;
     s8 status;
     u8 index;
 
@@ -1749,12 +1743,10 @@ void fn_1_727C(void) {
         switch (status) {
         case 0: case 1: case 2: case 3: case 4:
         case 5: case 6: case 7: case 8: case 10:
-            lab_t1 = index;
-            fn_1_739C( (Vec *)(void *)(globals->table_1 + camera_index * 0x1fc + 0x10), lab_t1, 4);
+            fn_1_739C( (Vec *)(void *)(globals->table_1 + camera_index * 0x1fc + 0x10), index, 4);
             break;
         case 9:
-            lab_t1 = index;
-            fn_1_739C( (Vec *)(void *)(globals->table_2 + 0x1c), lab_t1, 4);
+            fn_1_739C( (Vec *)(void *)(globals->table_2 + 0x1c), index, 4);
             break;
         }
     }
