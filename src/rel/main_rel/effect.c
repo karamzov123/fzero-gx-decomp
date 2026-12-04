@@ -9,6 +9,7 @@
 #include "mathutil.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_vec_cross_prod.h"
+#include "mathutil_vec_distance_sq.h"
 #include "psvec.h"
 #include "lc_mtx.h"
 #include "rel/main_rel/camera.h"
@@ -4604,24 +4605,10 @@ void fn_1_5962C(Fn_1_5962C_State *self) {
 
 #define GAME_VEC3_H
 
-/* WARNING: compiler-diff device, not original code: without it 32 words (register reuse of the segment temps) */
-#pragma opt_lifetimes off
-
-/* WARNING: compiler-diff device, not original code: without it 26 words */
-#pragma opt_propagation off
-
 void fn_1_59770(fn_1_59770_Effect *effect)
 {
-    f32 workZ;
-    f32 workY;
-    f32 headY;
-    f32 headX;
-    f32 workX;
-    f32 width;
-    f32 offset;
-    f32 tailX;
-    f32 shiftedX;
-    f32 offsetY;
+    f32 s;
+    f32 ox, oy;
     f32 mtx[3][4];
     fn_1_59770_Sprite sprite;
     Vec3 head;
@@ -4657,40 +4644,18 @@ void fn_1_59770(fn_1_59770_Effect *effect)
         } else {
             dir.z = 0.0f;
             lbl_8006D668(&dir);
-            width = scale;
-            width *= 0.1f;
-            workZ = dir.x;
-            workY = dir.y;
-            /* Keep the endpoint loads in their original evaluation order. */
-            headX = head.x;
-            workX = tail.x;
-            offset = workZ * width;
-            offsetY = workY * width;
-            workY = tail.y;
-            tailX = workX - offset;
-            headY = head.y;
-            shiftedX = headX + offset;
-            offset = workY - offsetY;
-            width = 0.5f;
-            headY = headY + offsetY;
-            workY = shiftedX - tailX;
-            headX = shiftedX + tailX;
-            head.x = shiftedX;
-            offsetY = headY - offset;
-            workY = workY * workY;
-            head.y = headY;
-            shiftedX = head.z - tail.z;
-            tail.x = tailX;
-            headY = headY + offset;
-            workY = offsetY * offsetY + workY;
-            tail.y = offset;
-            dy = width * headY;
-            headX = width * headX;
-            mid.x = headX;
-            mid.y = dy;
-            mid.z = width * (head.z + tail.z);
-            workY = shiftedX * shiftedX + workY;
-            len = lbl_8006D0B4(workY);
+            s = scale;
+            s *= 0.1f;
+            ox = dir.x * s;
+            oy = dir.y * s;
+            head.x = head.x + ox;
+            head.y = head.y + oy;
+            tail.x = tail.x - ox;
+            tail.y = tail.y - oy;
+            mid.x = 0.5f * (head.x + tail.x);
+            mid.y = 0.5f * (head.y + tail.y);
+            mid.z = 0.5f * (head.z + tail.z);
+            len = lbl_8006D0B4(mathutil_vec_distance_sq(&head, &tail));
             fn_8006EDBC(&head, &tail, &rotX, &rotY);
             lbl_8006D7DC(&mid);
             mathutil_mtxA_rotate_y(rotY);
@@ -4714,9 +4679,7 @@ void fn_1_59770(fn_1_59770_Effect *effect)
     }
 }
 
-#pragma opt_propagation reset
 #undef GAME_VEC3_H
-#pragma opt_lifetimes reset
 /* fzgx:end fn_1_59770 */
 
 /* fzgx:begin fn_1_59A70 */
@@ -7877,9 +7840,6 @@ void fn_1_618B8(struct obj_state *p)
 /* fzgx:end fn_1_618B8 */
 
 /* fzgx:begin fn_1_619E4 */
-/* WARNING: compiler-diff device, not original code: without it 33 words */
-#pragma opt_common_subs off
-
 void fn_1_619E4(fn_1_619E4_Obj *obj) {
 void *model;
 f32 size;
@@ -7926,13 +7886,7 @@ start.y = start.y - oy;
 mid.x = 0.5f * (end.x + start.x);
 mid.y = 0.5f * (end.y + start.y);
 mid.z = 0.5f * (end.z + start.z);
-dx = end.x - start.x;
-oy = end.y - start.y;
-ox = end.z - start.z;
-len = dx * dx;
-len = oy * oy + len;
-len = ox * ox + len;
-len = lbl_8006D0B4(len);
+len = lbl_8006D0B4(mathutil_vec_distance_sq(&end, &start));
 fn_8006EDBC(&end, &start, &rotX, &rotY);
 lbl_8006D7DC(&mid);
 mathutil_mtxA_rotate_y(rotY);
@@ -7953,7 +7907,6 @@ fn_1_9F914(&param, model);
 }
 }
 
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_619E4 */
 
 /* fzgx:begin fn_1_61C84 */
