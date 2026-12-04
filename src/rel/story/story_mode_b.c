@@ -361,9 +361,10 @@ static inline f32 storyDistanceSquared(const Vec *a, const Vec *b) {
     return result;
 }
 
-/* WARNING: compiler-diff device, not original code (opt_propagation, opt_lifetimes, opt_common_subs off) */
+/* WARNING: compiler-diff device, not original code (opt_propagation, opt_common_subs off). Without
+ * opt_common_subs, case 11 keeps id in r3 and copies it for case 2 (14 diff lines over 720 declaration and
+ * definition orders); without opt_propagation, case 7 and the case 14 pad read differ (18 diff lines). */
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 #pragma opt_common_subs off
 s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
     u16 v0;
@@ -446,6 +447,7 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
         s32 b;
         s32 a;
         s32 c;
+        s32 i;
         f32 radius;
         a = trigger->unk_8;
         b = trigger->unk_C;
@@ -458,8 +460,8 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
         case 1:
             if (b == -1) {
                 b = (32 - c) & 31;
-                for (c = 0; c < fn_1_E5430(a); c++) {
-                    if (PPC_RLWNM(fn_1_E57C4(fn_1_E54A8(a, c)), b, 31, 31)) {
+                for (i = 0; i < fn_1_E5430(a); i++) {
+                    if (PPC_RLWNM(fn_1_E57C4(fn_1_E54A8(a, i)), b, 31, 31)) {
                         v1 = 1;
                         break;
                     }
@@ -470,8 +472,8 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
             break;
         case 2:
             if (b == -1) {
-                for (b = 0; b < fn_1_E5430(a); b++) {
-                    u32 flags = fn_1_E57C4(fn_1_E54A8(a, b));
+                for (i = 0; i < fn_1_E5430(a); i++) {
+                    u32 flags = fn_1_E57C4(fn_1_E54A8(a, i));
                     if (flags & c) {
                         v1 = 1;
                         break;
@@ -623,7 +625,6 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
     return v1;
 }
 #pragma opt_common_subs reset
-#pragma opt_lifetimes reset
 #pragma opt_propagation reset
 
 s32 fn_7_4E28(s32 op, s32 a, s32 b) {
