@@ -47,7 +47,7 @@ rel/main_rel/live_camera/fn_1_DA34.c:
 rel/main_rel/live_camera/fn_1_EE04.c:
 	.text       start:0x0000EE04 end:0x0000F3D0 align:4
 
-rel/main_rel/coli/fn_1_14F04.c:
+rel/main_rel/coli.c:
 	.text       start:0x00014F04 end:0x0002277C align:4
 	.rodata     start:0x000006C8 end:0x00000840 align:8
 	.data       start:0x00005548 end:0x000056D8 align:8
@@ -901,7 +901,7 @@ rel/main_rel/effect.c:
 	.data       start:0x0001C698 end:0x0001D8A8 align:8
 	.bss        start:0x0006C848 end:0x0006C878 align:8
 
-rel/main_rel/coli_b/fn_1_2277C.c:
+rel/main_rel/coli_b.c:
 	.text       start:0x0002277C end:0x0002C768 align:4
 	.rodata     start:0x00000840 end:0x00000BD8 align:8
 	.data       start:0x000056D8 end:0x00005730 align:8

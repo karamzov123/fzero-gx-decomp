@@ -1620,6 +1620,12 @@ At base `37de97c18`, the two TUs now build directly with their existing GC/2.5 p
 
 The direct objects match the generated baselines in every allocated section and relocation. All 133 surviving retail functions, 58,684 instruction bytes and 2,329 resolved relocations match. Six out-of-line local helpers account for all 980 extra MWCC text bytes; none is a surviving relocation target. Section checks account for the eight-byte `sprite.c` BSS tail (`gap_05_00064708_bss`) and the verified zero tails in initialized sections. All three regional builds and 48 independent DTK checks passed, with zero lint findings. No source bodies, assembly, pool maps, primers or compiler devices changed; the original filename of `sel_static_disp_b.c` was not established by this conversion.
 
+### The two collision TUs build from their tracked sources in USA
+
+At base `6bc1c2a9a`, `coli.c` and `coli_b.c` replace two generated inputs at the existing USA text boundary `0x2277C`. GC/1.3.2, split extents, source bodies, and the three existing literal bindings remain unchanged. The direct objects reproduce the previous pooled objects in every allocated section and relocation. Normalized retail comparison verifies 112 function extents and 1,802 relocations (1,715 text and 87 data), including the definitions of the aliases exported by the pool step. PAL and Japan retain retail selection. The three regional builds, all 48 independent DTK hashes, and lint passed.
+
+The attempted retirement of `coli_b.c`'s `@60` binding did not land. Plain `0.0f` resolves to the correct local literal but changes register selection and scheduling around the vector reset in `fn_1_25A14`; putting the initializer before the immediately preceding loop also failed the USA `main.rel` hash. The matched source and binding remain. Direct compilation here removes source generation, not the post-compile pool step.
+
 ### `bg_aur.c` takes its retail boundary and builds whole in all regions
 
 `bg_aur.c` now spans `.text` 0x150500..0x151AF0 (19 functions), `.rodata` 0xCF40..0xD048 and `.data` 0x463C8..0x46408, as one direct GC/1.3.2 unit with `-fp_contract off`. Previously this file held 0x15176C..0x153988. Eight functions came from `sel_static_disp_c.c`'s 0x14FDAC unit, and eleven came from its 0x1507C4, 0x150D3C, 0x150ED0, 0x151054 and 0x151668 units. Most of that code sat behind pool maps and `.fzgxpool` primers.
