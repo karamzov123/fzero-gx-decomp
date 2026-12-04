@@ -878,24 +878,18 @@ extern s32 fn_8006B55C();
 extern s32 fn_8006B628();
 extern s32 fn_8006B6F8();
 
-#pragma opt_propagation off
 void fn_1_1568C4(void *arg) {
     fn_1_1568C4_RankingState *state = (fn_1_1568C4_RankingState *)arg;
     u32 value;
-    s32 success = 0;
+    s32 success;
     fn_1_1568C4_RankingConfig config;
     u32 key;
 
-    key = 7;
-    config.field8 = key;
+    config.field8 = 7;
     config.fieldC = -1;
-    config.field10 = success;
-    config.field14 = success;
-    config.field15 = success;
-    config.field17 = 0x55;
-    config.field16 = 0x55;
-    config.field1A = 0x55;
-    config.field18 = 0x55;
+    config.field15 = config.field14 = config.field10 = success = 0;
+    config.field16 = config.field17 = 0x55;
+    config.field18 = config.field1A = 0x55;
 
     value = state->value;
     key = state->key;
@@ -914,7 +908,6 @@ void fn_1_1568C4(void *arg) {
         state->flags |= 1;
     }
 }
-#pragma opt_propagation reset
 
 typedef struct {
     u32 flags;
