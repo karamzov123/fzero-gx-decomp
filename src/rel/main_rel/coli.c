@@ -7,6 +7,7 @@
 #include "psvec.h"
 #include "mathutil_mtxA_translate_col.h"
 #include "mathutil_vec_dot_prod.h"
+#include "mathutil_mtxA_set_translate.h"
 #include "fpscr_floorf.h"
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
@@ -1580,9 +1581,7 @@ typedef struct {
     u8 pad_44[0x24];
     f32 unk_68;
     f32 unk_6C;
-    f32 unk_70;
-    f32 unk_74;
-    f32 unk_78;
+    Vec3 pos;
     u32 unk_7C;
 } fn_1_203E4_Obj;
 
@@ -9169,39 +9168,6 @@ f32 fn_1_20258(Fn_1_20258 *self, f32 *out_ratio) {
 
 #define MTXA ((f32(*)[4])LC_BASE)
 
-/* mtxA translation along its x axis */
-
-static inline void fn_1_203E4_translate_x(f32 (*mtx)[4], f32 d) {
-    f32 x, y, z;
-    x = ((0)[mtx])[0];
-    y = ((1)[mtx])[0];
-    z = ((2)[mtx])[0];
-    x = x * d + mtx[0][3];
-    y = y * d + mtx[1][3];
-    z = z * d + mtx[2][3];
-    mtx[0][3] = x;
-    mtx[1][3] = y;
-    mtx[2][3] = z;
-}
-
-/* Translation used by the curved section. */
-
-static inline void fn_1_203E4_translate_curve(f32 (*mtx)[4], f32 d) {
-    f32 x, y, z, xx, yy, zz;
-    x = mtx[0][0];
-    y = mtx[1][0];
-    z = mtx[2][0];
-    xx = mtx[0][3];
-    yy = mtx[1][3];
-    zz = mtx[2][3];
-    x = x * d + xx;
-    y = y * d + yy;
-    z = z * d + zz;
-    mtx[0][3] = x;
-    mtx[1][3] = y;
-    mtx[2][3] = z;
-}
-
 /* mtxA translation along its y axis */
 
 static inline void fn_1_203E4_translate_y(f32 (*mtx)[4], f32 d) {
@@ -9217,14 +9183,12 @@ static inline void fn_1_203E4_translate_y(f32 (*mtx)[4], f32 d) {
     mtx[2][3] = z;
 }
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
 
 /* WARNING: compiler-diff device, not original code */
 #pragma opt_lifetimes off
 
 void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f32 dir) {
-    f32 tz, ty, tx, distance;
+    f32 distance;
     f32 (*mtx)[4];
     u32 flags;
     f32 half;
@@ -9232,14 +9196,7 @@ void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f
 
     if (0.0 == dir) {
         lbl_8006DC6C(obj);
-        mtx = MTXA;
-        /* Preserve the retail order of translation-column loads. */
-        tx = obj->unk_70;
-        ty = obj->unk_74;
-        tz = obj->unk_78;
-        ((0)[mtx])[3] = tx;
-        ((1)[mtx])[3] = ty;
-        ((2)[mtx])[3] = tz;
+        mathutil_mtxA_set_translate(&obj->pos);
     } else {
         lbl_8006DBAC(obj);
     }
@@ -9249,14 +9206,10 @@ void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f
     }
     if ((flags & 0x2200000) || 0.0f == dir) {
         distance = pos * scale;
-        fn_1_203E4_translate_x(mtx = MTXA, distance);
+        mathutil_mtxA_translate_x(distance);
     } else if (flags & 0x1800000) {
-        f64 angle, angleScale;
         lbl_8006E15C(1.0f, dir, 1.0f);
-        angleScale = 32768.0;
-        angle = 2.0;
-        angle *= pos;
-        mathutil_mtxA_rotate_z(angleScale * (angle * obj->unk_6C));
+        mathutil_mtxA_rotate_z(32768.0 * (2.0 * pos * obj->unk_6C));
         fn_1_203E4_translate_y(mtx = MTXA, 0.5 * -obj->unk_68);
         if (noOut == 0 && (obj->unk_7C & 1)) {
             mathutil_mtxA_rotate_z_s_c(0.0f, -1.0f);
@@ -9278,7 +9231,7 @@ void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f
                 }
             } else {
                 pos = (pos - (f32)(sign * half)) / (poolHalf - (f64)(2.0 * half));
-                fn_1_203E4_translate_curve(mtx = MTXA, poolHalf * (sign * obj->unk_3C));
+                mathutil_mtxA_translate_x(poolHalf * (sign * obj->unk_3C));
                 mathutil_mtxA_rotate_z(32768.0f * pos);
                 fn_1_203E4_translate_y(mtx = MTXA, 0.5 * -obj->unk_40);
             }
@@ -9298,7 +9251,6 @@ void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f
 
 #pragma opt_lifetimes reset
 
-#pragma opt_propagation reset
 #undef GAME_VEC3_H
 #undef MTXA
 #undef fn_1_203E4_flip
