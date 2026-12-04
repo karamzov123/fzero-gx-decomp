@@ -632,45 +632,29 @@ BOOL fn_80024378(struct ReverbHiParam *arg0) {
     return 1;
 }
 
-#pragma opt_common_subs off
-#pragma opt_dead_assignments off
-void fn_800243C4(struct ReverbHiBuf *arg0, struct ReverbHiParam *arg1) {
-    u32 i;
-    s32 v5;
-    s32 v4;
-    s32 v3;
-    f64 v1;
-    f64 v0;
-    f64 v2;
+static inline void ReverbHICallback(u32 left, u32 right, u32 sur, struct ReverbHiParam *rev) {
+    u8 i;
 
-    if (!arg1->active) {
-        v3 = arg0->surround;
-        v4 = arg0->right;
-        v5 = arg0->left;
-
-        v1 = (1.0f);
-        v0 = (0.5f);
-        v2 = (0.0f);
-        i = 0;
-        while ((((0xFF) & i)) < 3) {
-            switch ((((0xFF) & i))) {
-            case 0:
-                if ((0.0f) != arg1->rv.width) {
-                    f32 t = (0.5f) * arg1->rv.width;
-                    fn_80023B70(v5, v4, t, (1.0f) - t);
-                }
-                fn_80023D00(v5, (u32)arg1, 0);
-                break;
-            case 1:
-                fn_80023D00(v4, (u32)arg1, 1);
-                break;
-            case 2:
-                fn_80023D00(v3, (u32)arg1, 2);
-                break;
+    for (i = 0; i < 3; i++) {
+        switch (i) {
+        case 0:
+            if (rev->rv.width != 0.0f) {
+                fn_80023B70(left, right, rev->rv.width * 0.5f, 1.0f - rev->rv.width * 0.5f);
             }
-            i++;
+            fn_80023D00(left, (u32)rev, 0);
+            break;
+        case 1:
+            fn_80023D00(right, (u32)rev, 1);
+            break;
+        case 2:
+            fn_80023D00(sur, (u32)rev, 2);
+            break;
         }
     }
 }
-#pragma opt_dead_assignments reset
-#pragma opt_common_subs reset
+
+void fn_800243C4(struct ReverbHiBuf *arg0, struct ReverbHiParam *arg1) {
+    if (!arg1->active) {
+        ReverbHICallback(arg0->left, arg0->right, arg0->surround, arg1);
+    }
+}
