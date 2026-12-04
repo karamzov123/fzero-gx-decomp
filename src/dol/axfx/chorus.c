@@ -350,10 +350,7 @@ u32 fn_80025440(AXFXChorus *arg0) {
     return 1;
 }
 
-#pragma opt_dead_assignments off
 void fn_80025504(AXFXChorusSrc *arg0, AXFXChorus *arg1) {
-    u32 v0;
-    s32 v1;
     u8 v5;
 
     u32 *v12;
@@ -363,14 +360,12 @@ void fn_80025504(AXFXChorusSrc *arg0, AXFXChorus *arg1) {
     u32 *v16;
     u32 *v17;
     u32 v11;
-    u32 v42;
     s32 v43;
 
-    v1 = arg1->currentLast + 1;
     v15 = arg0->unk_0;
     v16 = arg0->unk_4;
     v17 = arg0->unk_8;
-    v5 = v1 % 3;
+    v5 = (arg1->currentLast + 1) % 3;
     v12 = (u32 *)arg1->lastLeft[v5];
     v13 = (u32 *)arg1->lastRight[v5];
     v14 = (u32 *)arg1->lastSur[v5];
@@ -381,9 +376,7 @@ void fn_80025504(AXFXChorusSrc *arg0, AXFXChorus *arg1) {
     }
     arg1->unk_84 = ((arg1->unk_60 >> 16) + 1);
     arg1->unk_80 = ((arg1->unk_60 & 0xFFFF) << 16);
-    v42 = (arg1->unk_64 - 1);
-    arg1->unk_64 = v42;
-    if (v42 == 0) {
+    if (--arg1->unk_64 == 0) {
         arg1->unk_64 = arg1->unk_68;
         arg1->unk_60 = (-arg1->unk_60);
     }
@@ -420,4 +413,3 @@ void fn_80025504(AXFXChorusSrc *arg0, AXFXChorus *arg1) {
     arg1->unk_58 = arg1->unk_78;
     arg1->currentLast = v5;
 }
-#pragma opt_dead_assignments reset
