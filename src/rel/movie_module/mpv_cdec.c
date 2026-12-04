@@ -46,6 +46,7 @@ u8 pad_0[0xC];
 s16 unk_C;
 s16 unk_E;
 };
+/* WARNING: compiler-diff device, not original code: opt_propagation off (20 diff lines without it) and opt_lifetimes off (12) for fn_12_7870 (CLAUDE.md: retail keeps addi 0x1344; add unfolded). */
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 void fn_12_7870(u32 arg0, u32 arg1, struct fn_12_7870_Arg2 *arg2, struct fn_12_7870_Arg3 *arg3) {
@@ -235,6 +236,7 @@ void fn_12_7940(MovieDecoder_u1 *m, s32 n) {
 
 
 static inline f64 fn_12_7E58_array_read(f64 *array, s32 index) { return array[index]; }
+/* WARNING: compiler-diff device, not original code: opt_dead_assignments off (16 diff lines without it) and opt_common_subs off (2) for fn_12_7E58. */
 #pragma opt_dead_assignments off
 #pragma opt_common_subs off
 void fn_12_7E58(struct fn_12_7E58_a *arg0, struct fn_12_7E58_b *arg1, struct fn_12_7E58_c_u0 *arg2) { u32 st0;
@@ -577,6 +579,7 @@ typedef struct fn_12_873C_MovieModule {
 } fn_12_873C_MovieModule;
 
 
+/* WARNING: compiler-diff device, not original code: opt_propagation off for fn_12_873C and fn_12_879C (17 diff lines each region without it). */
 #pragma opt_propagation off
 void fn_12_873C(fn_12_873C_MovieModule *module) {
     u32 *field110 = &module->field_110;
@@ -635,6 +638,7 @@ typedef struct fn_12_87FC_MovieModule {
 } fn_12_87FC_MovieModule;
 
 
+/* WARNING: compiler-diff device, not original code: opt_dead_assignments off for fn_12_87FC (2 diff lines without it: mr r6,r31 scheduled before addi r30; 6 declaration/carrier variants tried). */
 #pragma opt_dead_assignments off
 void fn_12_87FC(fn_12_87FC_MovieModule *module) {
     u8 local[8];
