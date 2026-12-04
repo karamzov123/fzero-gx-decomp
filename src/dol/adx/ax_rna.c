@@ -559,17 +559,16 @@ struct fn_8005ADBC_Arg0 {
 };
 
 
-#pragma opt_propagation off
 void axrna_end_trans(unsigned long request_address) {
     struct fn_8005ADBC_Arg0 *arg0 = (struct fn_8005ADBC_Arg0 *)request_address;
     u32 value;
     u32 index_bits;
     u32 sign;
-    struct fn_8005ADBC_Entry *entry;
-    s32 slot;
     u32 slot4;
     u8 *pair;
+    struct fn_8005ADBC_Entry *entry;
     s32 *state;
+    s32 slot;
 
     value = arg0->unk_4;
     index_bits = value & 0x7FFFFFFF;
@@ -588,7 +587,6 @@ void axrna_end_trans(unsigned long request_address) {
         }
     }
 }
-#pragma opt_propagation reset
 
 /* --- dol/axrna_update_play.c --- */
 /* --- dol/axrna_update_play.c --- */
