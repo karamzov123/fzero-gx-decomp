@@ -781,7 +781,7 @@ extern u8 lbl_3_data_315C__fzgx_offset_0[];
 extern u8 lbl_3_data_3168__fzgx_offset_0[];
 extern u8 lbl_3_data_3174__fzgx_offset_0[];
 extern u8 lbl_3_data_3180__fzgx_offset_0[];
-u16 lbl_3_data_1A40 = 0xFFFF;
+s16 lbl_3_data_1A40 = -1;
 static union { u32 w[143]; u8 v[0x23C]; } fzgx_pool_init_fzgx_data_4 = {{  /* fzgx-allow: A1 retail data bytes and bindings */
     0x53617669, 0x6E672063, 0x75727265, 0x6E742063, 0x68616E67, 0x65732E0A, 0x20497320, 0x74686973,
     0x204F4B3F, 0x20000000, 0x0, 0x8CBB5B82, 0xB082F15D, 0x8DDD5B82, 0xB482A25D, 0x82CC95CF,
@@ -1854,7 +1854,7 @@ typedef struct {
     u8 pad_4[0x4];
     u32 unk_8;  // 4 loads, 2 stores
 } Obj_3_bss_7EDC0_E6F8;
-extern u16 lbl_3_data_1A40;
+extern s16 lbl_3_data_1A40;
 
 
 typedef struct { f32 x, y, z; } Vec;
@@ -4204,15 +4204,14 @@ void fn_3_1180C(void) {
         fn_1_4A00(0, 0xf, (void *)lbl_3_bss_7EDD8.unk_4);
     } else if (lbl_3_bss_7EDD8.unk_24 == 0) {
         fn_1_FDFF4();
-        /* WARNING: compiler-diff device, not original code: s16 view: the generated header declares lbl_3_data_1A40 u16, retail loads it with lha (header type debt) */
-        if ((*(s16 (*)[2])&lbl_3_data_1A40)[0] != -1) {
+        if (lbl_3_data_1A40 != -1) {
             fn_1_435C(lbl_3_bss_7EDD8.unk_4);
             fn_1_426C(lbl_3_bss_7EDD8.unk_A);
             lbl_3_bss_7EDD8.unk_A = -1;
-            lbl_1_bss_96A = (*(s16 (*)[2])&lbl_3_data_1A40)[0];
-            (*(s16 (*)[2])&lbl_3_data_1A40)[0] = -1;
+            lbl_1_bss_96A = lbl_3_data_1A40;
+            lbl_3_data_1A40 = -1;
         } else {
-            (*(s16 (*)[2])&lbl_3_data_1A40)[0] = 0x5f;
+            lbl_3_data_1A40 = 0x5f;
         }
     }
 }
@@ -4777,7 +4776,7 @@ static u8 fzgx_pool_lbl_3_bss_9F664[0x2C];
 static Camera2 lbl_3_bss_9F690;
 
 extern u32 lbl_3_rodata_288[60];
-extern u16 lbl_3_data_1A40;
+extern s16 lbl_3_data_1A40;
 extern u32 lbl_801A6410[];
 extern u32 lbl_801A66B4[];
 extern void fn_3_E6F8(void);

@@ -117,8 +117,8 @@ typedef struct {
 } Obj_3_bss_87040;
 extern Obj_3_bss_87040 lbl_3_bss_87040;
 
-// lbl_3_data_1A40: .data size 0x2, 3 refs from emb_paste_editor.c
-extern u16 lbl_3_data_1A40;
+// lbl_3_data_1A40: .data size 0x2, 5 refs from emb_paste_editor.c
+extern s16 lbl_3_data_1A40;
 
 // lbl_3_bss_A1768: .bss size 0x4, 3 refs from emb_paste_editor.c
 extern u32 lbl_3_bss_A1768;

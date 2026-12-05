@@ -96,8 +96,8 @@ typedef struct {
 #endif
 extern Obj_3_bss_7EDC0 lbl_3_bss_7EDC0;
 
-// lbl_3_data_1A40: .data size 0x2, 2 refs from emb_memcard.c (own data block)
-extern u16 lbl_3_data_1A40;
+// lbl_3_data_1A40: .data size 0x2, 0 refs from emb_memcard.c (own data block)
+extern s16 lbl_3_data_1A40;
 
 // lbl_3_data_246C: .data size 0x960, 2 refs from emb_memcard.c (own data block)
 typedef struct {
