@@ -4666,7 +4666,7 @@ void fn_10_E45C(void) {
 
 #define WAVE() lbl_8006D188((s32)(P(0x74) + (f32)(P(0x78) * (f32)(lbl_801A66A8 % 60)) / P(0x7c)))
 
-#define DRAW() fn_1_4F734((FontDrawPacket *)&packet)
+#define DRAW() fn_1_4F734(&packet)
 
 #define COLOR(i,o) packet.color[i] = (u8)(P(o) + (f32)(P(o) * WAVE()))
 
@@ -4681,7 +4681,7 @@ void fn_10_E600(void) {
     u8 *item;
     s32 selected;
     s16 kind;
-    fn_10_E600_PanelPacket packet;
+    FontDrawPacket packet;
     s16 index;
     u32 previous;
     u32 current;
@@ -4699,8 +4699,8 @@ void fn_10_E600(void) {
     fn_1_134AD4();
     fn_1_133DBC(1);
     fn_1_13B328(0x40800000,1);
-    packet = (*(const fn_10_E600_PanelPacket *)&lbl_1_rodata_26F8);
-    packet.id = 0x9f42;
+    packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    packet.image = 0x9f42;
     packet.x = P(0x128);
     packet.y = P(0x12c);
     packet.z = P(0x130);
@@ -4713,8 +4713,8 @@ void fn_10_E600(void) {
     }
     fn_1_50164(P(0x13c),P(0x140),P(0x44),P(0x44),&packet);
     DRAW();
-    packet = (*(const fn_10_E600_PanelPacket *)&lbl_1_rodata_26F8);
-    packet.id = 0x9f42;
+    packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    packet.image = 0x9f42;
     packet.x = P(0x144);
     packet.y = P(0x12c);
     packet.z = P(0x130);
@@ -4727,53 +4727,53 @@ void fn_10_E600(void) {
     }
     fn_1_50164(P(0x13c),P(0x140),P(0x44),P(0x44),&packet);
     DRAW();
-    packet = (*(const fn_10_E600_PanelPacket *)&lbl_1_rodata_26F8);
-    packet.id = 0x9f26;
+    packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    packet.image = 0x9f26;
     packet.x = P(0x148);
     packet.y = P(0x14c);
     packet.z = P(0x150);
-    packet.mode = 5;
+    packet.flags = 5;
     fn_1_50A90(&packet,30,30,220,240);
     packet.x = P(0x154);
-    packet.mode = 5;
+    packet.flags = 5;
     fn_1_50A90(&packet,30,30,220,240);
-    packet = (*(const fn_10_E600_PanelPacket *)&lbl_1_rodata_26F8);
-    packet.id = 0x9f1e;
+    packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    packet.image = 0x9f1e;
     packet.x = P(0x158);
     packet.y = P(0x15c);
     packet.z = P(0x150);
-    packet.mode = 5;
+    packet.flags = 5;
     DRAW();
     fn_1_495C8( (void *)(s32)(1));
     fn_1_4954C(P(0x44));
     fn_1_4955C(P(0x160),P(0x160));
     fn_1_496FC(P(0x164),P(0x168));
     fn_1_4AE0C(((const char *)fn_10_21C20(16,(s16)lbl_801A66B4)));
-    packet = (*(const fn_10_E600_PanelPacket *)&lbl_1_rodata_26F8);
-    packet.id = 0x9f0c;
+    packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    packet.image = 0x9f0c;
     packet.x = P(0x16c);
     packet.y = P(0x170);
     packet.z = P(0x174);
-    packet.mode = 5;
+    packet.flags = 5;
     DRAW();
-    packet = (*(const fn_10_E600_PanelPacket *)&lbl_1_rodata_26F8);
-    packet.id = 0x9f1f;
+    packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    packet.image = 0x9f1f;
     packet.x = P(0x178);
     packet.y = P(0x150);
     packet.z = P(0x174);
-    packet.mode = 5;
+    packet.flags = 5;
     DRAW();
     fn_1_495C8( (void *)(s32)(1));
     fn_1_4954C(P(0x44));
     fn_1_4955C(P(0x160),P(0x160));
     fn_1_496FC(P(0x17c),P(0x180));
     fn_1_4AE0C(((const char *)fn_10_21C20(17,(s16)lbl_801A66B4)));
-    packet = (*(const fn_10_E600_PanelPacket *)&lbl_1_rodata_26F8);
+    packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     packet.x = P(0x184);
     packet.y = P(0x188);
     packet.z = P(0x174);
-    packet.id = 0x9f0d;
-    packet.mode = 5;
+    packet.image = 0x9f0d;
+    packet.flags = 5;
     DRAW();
     if (lbl_10_bss_55688 != (current = ((fn_10_E600_SelState *)&lbl_1_bss_8B3A0)->selections[(s16)*((u8 *)&(*(fn_10_E600_SelState *)&(*((s16 *)&lbl_1_bss_8B3A0))) + 0x9e)])) {
         lbl_10_bss_55688 = current;
@@ -4788,12 +4788,12 @@ void fn_10_E600(void) {
         angle = (s32)(P(0x194) * lbl_8006D188((s32)((f32)(P(0x78) * (f32)(countdown % 20)) / P(0x190))));
     }
     fn_10_F050(0,angle);
-    packet = (*(const fn_10_E600_PanelPacket *)&lbl_1_rodata_26F8);
-    packet.id = 12;
+    packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    packet.image = 12;
     packet.x = P(0x58);
     packet.y = P(0x198);
     packet.z = P(0x174);
-    packet.mode = 10;
+    packet.flags = 10;
     fn_1_50164(P(0x19c),P(0x1a0),P(0x1a4),P(0x1a4),&packet);
     fn_1_49410();
     fn_1_495C8( (void *)(s32)(1));
