@@ -6566,13 +6566,9 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 /* WARNING: compiler-diff device, not original code */
 #pragma fp_contract off
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_common_subs off
-
 f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
     f64 tmp_call4;
     s32 v0;
-    f32 tmp___fmadds;
     f32 v1, v2, v3;
     s16 v4;
     void *v5;
@@ -6594,6 +6590,7 @@ f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
     Vec3 loc_14;
     Vec3 loc_8;
     f64 t3;
+    f32 y;
     v0 = (arg1->flags & 4);
     psvec_sub(&arg1->unk_14, &arg1->unk_20, &loc_2C);
     lbl_8006DAEC();
@@ -6605,11 +6602,10 @@ f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
     mathutil_mtxA_rotate_y((s16)(v4 / 2));
     v5 = &loc_2C;
     fn_8006E2B0(v5, (Vec3 *)v5);
+    y = loc_2C.y;
     v1 = loc_2C.x * loc_2C.x;
-    tmp___fmadds = __fmadds(loc_2C.y, loc_2C.y, v1);
-    v1 = tmp___fmadds;
-    tmp___fmadds = __fmadds(loc_2C.z, loc_2C.z, v1);
-    v1 = tmp___fmadds;
+    v1 = __fmadds(y, y, v1);
+    v1 = __fmadds(loc_2C.z, loc_2C.z, v1);
     tmp_call4 = lbl_8006D0B4(v1);
     t3 = 216.0 * tmp_call4;
     v6 = 0.0f;
@@ -6704,8 +6700,6 @@ f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
 /* fzgx:end fn_1_278B8 */
 
 /* fzgx:begin fn_1_27DE4 */
-#pragma opt_common_subs reset
-
 void fn_1_27DE4(CollisionObject_278B8 *obj)
 {
     Vec3 delta;
