@@ -12,7 +12,18 @@ typedef struct {
 extern Obj_1_bss_970 lbl_1_bss_970;
 extern u8 lbl_1_bss_9F8[];
 extern s32 lbl_3_bss_120;
-extern s16 lbl_3_bss_20[104];
+typedef struct {
+    u8 pad_0[0x20];
+    s16 count;
+    s16 values[10];
+} CustomizeList;
+typedef struct {
+    CustomizeList lists[3];
+    u8 pad_A2[0x22];
+    s16 scroll;
+    u8 pad_C6[0xA];
+} Obj_3_bss_20_Prolog;
+extern Obj_3_bss_20_Prolog lbl_3_bss_20;
 extern u8 lbl_3_bss_20860[0x1100];
 extern u8 lbl_3_bss_21960[10368];
 extern u8 lbl_3_bss_2437C[44];
@@ -6526,12 +6537,6 @@ void fn_3_7870(void) {
 /* fzgx:end fn_3_7870 */
 
 /* fzgx:begin fn_3_78C8 */
-typedef struct fn_3_78C8_CustomizeEntry {
-    u8 pad[0x20];
-    s16 count;
-    s16 values[0x0a];
-} fn_3_78C8_CustomizeEntry;
-
 extern void fn_80008BEC(void *, s32, u32);
 extern s32 fn_1_F8334(s32);
 extern s32 fn_1_14D6D8(s32);
@@ -6541,35 +6546,34 @@ extern s32 fn_1_F809C(s32);
 void fn_3_78C8(s32 enabled) {
     s32 i;
 
-    /* WARNING: compiler-diff device, not original code: views of lbl_3_bss_20 (prologue declares s16[104]; retail layout is the customize panel record) (type debt) */
-    fn_80008BEC((u8 *)(*(fn_3_78C8_CustomizeEntry (*)[3])&lbl_3_bss_20) + 0x20, 0, 0xa2);
+    fn_80008BEC((u8 *)lbl_3_bss_20.lists + 0x20, 0, sizeof(lbl_3_bss_20.lists));
     i = 0;
     while ((s16)i < 0x4b) {
         if (enabled != 0) {
             if (fn_1_F8334(i) != 0 &&
                 (fn_1_14D6D8(i) & 0x40000000) == 0) {
                 s16 index = fn_1_14F344(i);
-                fn_3_78C8_CustomizeEntry *entry = &(*(fn_3_78C8_CustomizeEntry (*)[3])&lbl_3_bss_20)[index];
+                CustomizeList *entry = &lbl_3_bss_20.lists[index];
 
                 entry->values[entry->count++] = i;
             }
         } else if (fn_1_F809C(i) != 0) {
             s16 index = fn_1_14F344(i);
-            fn_3_78C8_CustomizeEntry *entry = &(*(fn_3_78C8_CustomizeEntry (*)[3])&lbl_3_bss_20)[index];
+            CustomizeList *entry = &lbl_3_bss_20.lists[index];
 
             entry->values[entry->count++] = i;
         }
         i++;
     }
-    (*(fn_3_78C8_CustomizeEntry (*)[3])&lbl_3_bss_20)[0].values[(*(fn_3_78C8_CustomizeEntry (*)[3])&lbl_3_bss_20)[0].count] = -1;
-    (*(fn_3_78C8_CustomizeEntry (*)[3])&lbl_3_bss_20)[1].values[(*(fn_3_78C8_CustomizeEntry (*)[3])&lbl_3_bss_20)[1].count] = -1;
-    (*(fn_3_78C8_CustomizeEntry (*)[3])&lbl_3_bss_20)[2].values[(*(fn_3_78C8_CustomizeEntry (*)[3])&lbl_3_bss_20)[2].count] = -1;
+    lbl_3_bss_20.lists[0].values[lbl_3_bss_20.lists[0].count] = -1;
+    lbl_3_bss_20.lists[1].values[lbl_3_bss_20.lists[1].count] = -1;
+    lbl_3_bss_20.lists[2].values[lbl_3_bss_20.lists[2].count] = -1;
 }
 /* fzgx:end fn_3_78C8 */
 
 /* fzgx:begin fn_3_7A08 */
 void fn_3_7A08(s16 *arg0, s16 *arg1, int arg2) {
-    *arg0 = -lbl_3_bss_20[98];
+    *arg0 = -lbl_3_bss_20.scroll;
     *arg1 = *arg0 + arg2 - 1;
 }
 /* fzgx:end fn_3_7A08 */
