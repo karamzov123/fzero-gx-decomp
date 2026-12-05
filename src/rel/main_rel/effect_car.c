@@ -3277,18 +3277,7 @@ void fn_1_6ED40(struct fn_1_6ED40_Arg0 *arg0, void *arg1) {
   loc_8 = init;
  }
  lbl_8006DC6C(arg0->unk_B8);
- {
- f32 z;
- f32 y;
- f32 x;
- /* Volatile preserves the retail translation-column load order. */
- x=arg0->unk_3C;
- y=arg0->unk_40;
- z=arg0->unk_44;
- mathutilData->mtxA[0][3]=x;
- mathutilData->mtxA[1][3]=y;
- mathutilData->mtxA[2][3]=z;
- }
+ mathutil_mtxA_set_translate((Vec3 *)&arg0->unk_3C);
  lbl_8006E1B0( (Fn183D28Vec3 *)(&loc_8), (Fn183D28Vec3 *)(&loc_8));
  v2=1;
  while(v2) {
