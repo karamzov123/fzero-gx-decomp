@@ -830,7 +830,11 @@ void fn_12_13D0(u32 arg0, struct fn_12_13D0_Arg1 *arg1, u32 arg2) {
     fn_12_132C( (void *)(u32)(arg0), (void *)((u32)arg1), (void *)(u32)((arg2 + (loc_C[0] << 1))));
 }
 
-/* WARNING: compiler-diff device, not original code: file-level use_lmw_stmw on (retail prologues use stmw/lmw; 21 of 296 movie_module files carry it, so it may be the vendor build setting of these Sofdec objects, circumstantial); without it 1330 dump lines */
+/* Build setting, not a device: this unit is built with -use_lmw_stmw on, like every other C unit of movie_module
+ * (79 units). Retail evidence (2026-12-04, all movie_module objects): all 113 functions that save 5 or more GPRs use
+ * stmw/lmw and none saves them with individual stw or _savegpr; functions saving 1-4 GPRs use stw (MWCC's threshold
+ * under this flag). In this file: 8 stmw functions (5-7 registers) and 5 four-or-fewer register functions with stw.
+ * So the CRI Sofdec objects were built with lmw/stmw on. */
 
 /* --- rel/movie_module/fn_12_147C.c --- */
 struct Sig_fn_12_13D0_fn_12_13D0_Arg1 {
