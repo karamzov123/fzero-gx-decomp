@@ -43,16 +43,11 @@ u32 lbl_801A6E18;
 
 void fn_8008EB4C(s32 pi, s32 exi);
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off keeps chan and the loop
-   index unpropagated and the unused padding array reserves retail's 8 frame bytes. */
-#pragma opt_propagation off
 BOOL fn_8008E770(void *arg0, s32 arg1, u32 arg2, EXI2Callback arg3) {
     s32 chan = 2;
     BOOL old;
-    u32 data;
-    s32 i;
     vu32 *state;
-    u32 padding[2];
+
     old = OSDisableInterrupts();
     state = &lbl_801A6678->state;
     if ((*state & 3) || !(*state & 4)) {
@@ -66,9 +61,10 @@ BOOL fn_8008E770(void *arg0, s32 arg1, u32 arg2, EXI2Callback arg3) {
     }
     lbl_801A6678->state |= 2;
     if (arg2 != 0) {
-        i = 0;
+        u32 data;
+        int i;
         data = 0;
-        for (; i < arg1; i++) {
+        for (i = 0; i < arg1; i++) {
             data |= ((u8 *)arg0)[i] << ((3 - i) * 8);
         }
         __EXIRegs[14] = data;
@@ -79,7 +75,6 @@ BOOL fn_8008E770(void *arg0, s32 arg1, u32 arg2, EXI2Callback arg3) {
     OSRestoreInterrupts(old);
     return 1;
 }
-#pragma opt_propagation reset
 
 void fn_8008E9B4(void) {
     BOOL enabled;
@@ -268,149 +263,121 @@ u32 fn_8008EED8(void) {
 }
 
 
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off keeps the dead tail stores (status/rem/off after the loop) that shape allocation; without the pragma 56 diff lines, without only the tail stores 36 */
-#pragma opt_dead_assignments off
 s32 fn_8008EFE0(u8 *arg0, u32 arg1) {
-    u32 loc_20;
-    u32 loc_1C;
-    u32 loc_14[2];
-    s32 i;
-    s32 v1;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; plain u32 flag 48 diff lines */
-    struct { u32 value; } flag;
-    s32 rem;
+    u32 data;
+    u32 reply;
+    /* Never referenced: retail's frame still holds its 8-byte home (MWCC 1.2.5 keeps homes for
+     * unreferenced locals) above data, and it numbers the registers of the locals after it. */
     u32 last;
-    u32 off;
     u32 idx;
     u32 odd;
-    u32 size;
-    s32 n;
+    s32 rem;
+    u32 off;
     s32 status;
-    s32 v1_2;
+    u32 size;
+    s32 i;
+    s32 n;
     u32 count;
-    if ((s32)lbl_801A6E1C != 0) {
+
+    if (lbl_801A6E1C != 0) {
         status = 1;
     } else {
-        v1 = 0;
-        while (0 == v1) {
-            v1 = fn_8008EBF8(5);
+        BOOL selected = FALSE;
+        while (!selected) {
+            selected = fn_8008EBF8(5);
         }
-        status = v1;
-        if (v1 == 0) {
+        status = selected;
+        if (!selected) {
             printf("Can't select EXI2 port!\n");
             status = 0;
         } else {
+            u32 cmd;
+
             lbl_801A6E1C = 1;
-            loc_14[0] = 0;
-            fn_8008E770(loc_14, 2, EXI_WRITE, 0);
+            cmd = 0;
+            fn_8008E770(&cmd, 2, EXI_WRITE, 0);
             fn_8008E9B4();
-            fn_8008E770(&loc_1C, 2, EXI_READ, 0);
+            fn_8008E770(&reply, 2, EXI_READ, 0);
             fn_8008E9B4();
         }
     }
-    if (status == 0) return 1;
-    if (arg1 & 3) flag.value = 1;
-    else flag.value = 0;
-{
-    /* WARNING: compiler-diff device, not original code: lifter loop copies whose final values are stored into dead locals after the loop (kept by the pragma above); deleting the tail stores 36 diff lines */
-    s32 fzgx_loop_rem_1266;
-    u32 fzgx_loop_off_1266;
-    count = (arg1 >> 2) + flag.value;
+    if (status == 0) {
+        return 1;
+    }
+    count = (arg1 >> 2) + ((arg1 & 3) ? 1 : 0);
     odd = (arg1 & 3) + (arg1 & 1);
-    fzgx_loop_rem_1266 = (s32)arg1 % 4;
-    v1_2 = count - 1;
-    last = v1_2;
-    fzgx_loop_off_1266 = 0;
-    idx = 0;
-    while (fzgx_loop_off_1266 < arg1) {
-        if (idx < last) size = 4;
+    rem = (s32)arg1 % 4;
+    for (off = 0, idx = 0; off < arg1; idx++, off += 4) {
+        if (idx < count - 1) size = 4;
         else if (odd == 2) size = 2;
         else size = 4;
-        fn_8008E770(&loc_20, size, EXI_READ, 0);
+        fn_8008E770(&data, size, EXI_READ, 0);
         fn_8008E9B4();
-        if (arg1 - fzgx_loop_off_1266 >= 4) n = 4;
-        else n = fzgx_loop_rem_1266;
+        if (arg1 - off >= 4) n = 4;
+        else n = rem;
         for (i = 0; i < n; i++) {
-            (arg0 + fzgx_loop_off_1266)[i] = (loc_20 >> (8 * (3 - i)));
+            (arg0 + off)[i] = data >> ((3 - i) * 8);
         }
-        idx++;
-        fzgx_loop_off_1266 += 4;
     }
-    status = fzgx_loop_rem_1266;
-    rem = status;
-    off = fzgx_loop_off_1266;
-}
     fn_8008EC78();
     lbl_801A6E1C = 0;
     *lbl_801A6680 = 0;
     return 0;
 }
-#pragma opt_dead_assignments reset
 
-/* WARNING: compiler-diff device, not original code: opt_common_subs off around fn_8008F29C; without it 12 diff lines */
-#pragma opt_common_subs off
 s32 fn_8008F29C(u8 *arg0, u32 arg1) {
-    u8 *v0;
-    s32 v1;
-    s32 v8;
-    u32 v3;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; plain u32 v5 22 diff lines (32 with the pragma also removed) */
-    struct { u32 value; } v5;
-    u32 v6;
-    u32 v2;
-    u32 loc_28;
-    u32 loc_24;
-    u32 loc_18[3];
-    u32 loc_10[2];
-    v0 = arg0;
-    loc_28 = arg1;
-    v1 = 0;
-    while (!v1) {
-        v1 = fn_8008EBF8(5);
+    u32 length;
+    u32 reply;
+    u32 cmd[3];
+    u32 cmd2[2];
+    u32 idx;
+    u32 *p;
+    u32 count;
+    u32 size;
+    BOOL selected;
+
+    length = arg1;
+    p = (u32 *)arg0;
+    selected = FALSE;
+    while (!selected) {
+        selected = fn_8008EBF8(5);
     }
-    if (v1 == 0) return 1;
-    loc_18[0] = 0x80000000;
-    fn_8008E770(loc_18, 2, EXI_WRITE, 0);
-    fn_8008E9B4();
-    fn_8008E770(&loc_28, 4, EXI_WRITE, 0);
-    fn_8008E9B4();
-    {
-        u32 v9 = loc_28;
-        if ((v9 & 3) != 0) v2 = 1;
-        else v2 = 0;
-        v3 = (v9 >> 2) + v2;
+    if (!selected) {
+        return 1;
     }
-    v5.value = 0;
-    while (v5.value < v3) {
-        u8 *v7;
-        if (v5.value < v3 - 1) v6 = 4;
-        else if ((loc_28 & 3) + (loc_28 & 1) == 2) v6 = 2;
-        else v6 = 4;
-        v7 = v0;
-        v0 += 4;
-        fn_8008E770(v7, v6, EXI_WRITE, 0);
+    cmd[0] = 0x80000000;
+    fn_8008E770(cmd, 2, EXI_WRITE, 0);
+    fn_8008E9B4();
+    fn_8008E770(&length, 4, EXI_WRITE, 0);
+    fn_8008E9B4();
+    count = (length >> 2) + ((length & 3) ? 1 : 0);
+    for (idx = 0; idx < count; idx++) {
+        if (idx < count - 1) size = 4;
+        else if ((length & 3) + (length & 1) == 2) size = 2;
+        else size = 4;
+        fn_8008E770(p++, size, EXI_WRITE, 0);
         fn_8008E9B4();
-        v5.value++;
     }
     fn_8008EC78();
-    v8 = 0;
-    while (((0) == v8)) {
-        v8 = fn_8008EBF8(5);
+    selected = FALSE;
+    while (!selected) {
+        selected = fn_8008EBF8(5);
     }
-    if (((0) == v8)) return 1;
-    loc_10[0] = 0x10000;
-    fn_8008E770(loc_10, 2, EXI_WRITE, 0);
+    if (!selected) {
+        return 1;
+    }
+    cmd2[0] = 0x10000;
+    fn_8008E770(cmd2, 2, EXI_WRITE, 0);
     fn_8008E9B4();
-    fn_8008E770(&loc_24, 2, EXI_READ, 0);
+    fn_8008E770(&reply, 2, EXI_READ, 0);
     fn_8008E9B4();
     do {
-        fn_8008E770(&loc_24, 2, EXI_READ, 0);
-    fn_8008E9B4();
-    } while (((loc_24 >> 16) & 1) == 0);
+        fn_8008E770(&reply, 2, EXI_READ, 0);
+        fn_8008E9B4();
+    } while (((reply >> 16) & 1) == 0);
     fn_8008EC78();
     return 0;
 }
-#pragma opt_common_subs reset
 
 void fn_8008F44C(void) {
 }
