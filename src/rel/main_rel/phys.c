@@ -6762,7 +6762,6 @@ void fn_1_E5AD8(void *base, f32 value) {
 /* fzgx:end fn_1_E5AD8 */
 
 /* fzgx:begin fn_1_E5AE0 */
-#pragma opt_common_subs off
 void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
     u32 flag = ((lbl_1_rodata_6A98)[0]);
     E5AE0Vec o1;
@@ -6777,8 +6776,8 @@ void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
     fn_1_57714(6);
     stepx = w / a;
     stepz = h / b;
-    xpos = lbl_1_rodata_67B4[0] * -w;
-    zpos = lbl_1_rodata_67B4[0] * -h;
+    xpos = 0.5f * -w;
+    zpos = 0.5f * -h;
     cur = xpos;
     for (i = 0; i < a + 1; i++) {
         fn_80008BEC(&o1, (int)(void *)(0), 0xC);
@@ -6801,7 +6800,6 @@ void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
         zpos += stepz;
     }
 }
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_E5AE0 */
 
 /* fzgx:begin fn_1_E5CC4 noprologue */

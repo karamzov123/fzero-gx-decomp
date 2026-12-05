@@ -25303,7 +25303,8 @@
     "tu": "rel/main_rel/phys.c",
     "collapsed": true,
     "pool": {
-      "@321": "lbl_1_rodata_6800"
+      "@322": "lbl_1_rodata_67B4",
+      "@324": "lbl_1_rodata_6800"
     }
   },
   {
