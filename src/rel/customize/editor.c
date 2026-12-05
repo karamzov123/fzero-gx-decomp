@@ -3,6 +3,7 @@
 #include "rel/customize/globals.h"
 #include "rel/customize/editor.h"
 #include "font.h"
+#include "game/pad.h"
 
 typedef struct EditObj {
     u32 unk_0;
@@ -574,10 +575,12 @@ void fn_3_1683C(Arg0 *arg0, s16 off, s16 size) {
 }
 
 #define SPEED (lbl_3_bss_A23EC.unk_11)
-/* WARNING: compiler-diff device, not original code (volatile view of the pad port) */
-#define PORT (*(volatile u8 *)&lbl_3_bss_A23EC.unk_12)
-/* one bit of a controller's held-button word (0x14-byte pad records) */
-#define BUTTON(p, n) ((lbl_1_bss_9F8[p].unk_10 >> (n)) & 1)
+#define PORT (lbl_3_bss_A23EC.unk_12)
+/* one bit of a controller's held-button word (0x14-byte pad records).
+ * Accepted shortcut: PAD_BIT (the __rlwinm pad accessor of game/pad.h). Retail re-reads the port byte at each
+ * button test and keeps the pad field on the base (`addi 16; lhzx`); plain `(w >> n) & 1` tests merge the reads
+ * (the port needed a forced re-read), PAD_BIT matches with plain reads. */
+#define BUTTON(p, n) PAD_BIT(lbl_1_bss_9F8[p].unk_10, n)
 #define CLAMP_POS(v) ((v) < 1 ? 1 : ((v) > 62 ? 62 : (v)))
 
 void fn_3_169B8(void)
