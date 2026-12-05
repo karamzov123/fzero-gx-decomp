@@ -207,7 +207,7 @@ void fn_80020F88(struct fn_80020F88_Arg0 *arg0) {
     arg0->unk_0 = (u32)((u8 *)&lbl_8015E880 + (lbl_801A6AEC * 1920));
 }
 
-extern u32 lbl_801A6B08;
+extern u32 __AXClMode;
 extern void DCInvalidateRange(void *, u32);
 extern void DCFlushRangeNoSync(void *, u32);
 
@@ -228,7 +228,7 @@ void fn_80020FA4(void) {
     lbl_801A6ADC = (u32)(v1 + 5760);
 
     if (lbl_801A6AC0 != 0) {
-        if (lbl_801A6B08 == 2) {
+        if (__AXClMode == 2) {
             u8 *p = base + lbl_801A6AF0 * 1920;
             a[0] = p;
             a[1] = p + 0x280;
@@ -249,7 +249,7 @@ void fn_80020FA4(void) {
             DCFlushRangeNoSync(b[0], 0x780);
         }
     }
-    if (lbl_801A6AC4 != 0 && lbl_801A6B08 != 2) {
+    if (lbl_801A6AC4 != 0 && __AXClMode != 2) {
         u8 *p = base + lbl_801A6AF0 * 1920;
         p += 5760;
         c[0] = p;

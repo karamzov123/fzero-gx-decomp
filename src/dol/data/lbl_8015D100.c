@@ -8,7 +8,6 @@ extern u32 lbl_8015D100[32];
 extern u8 lbl_8015D180[128];
 extern u8 lbl_8015D200[5760];
 extern u32 lbl_8015E880[1440];
-extern u8 lbl_8015FF00[1536];
 
 /* Storage extent is known; element/field types are not recovered. */
 
@@ -21,8 +20,6 @@ extern u8 lbl_8015FF00[1536];
 /* Storage extent is known; element/field types are not recovered. */
 
 /* Storage extent is known; element/field types are not recovered. */
-
-__declspec(section ".data") u8 lbl_8015FF00[1536] __attribute__((aligned(8)));
 
 __declspec(section ".data") u32 lbl_8015E880[1440] __attribute__((aligned(8)));
 
