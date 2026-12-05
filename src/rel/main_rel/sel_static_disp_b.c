@@ -1808,6 +1808,8 @@ void fn_1_1421D8(u32 arg0, u32 arg1, u32 arg2) {
     f32 v0;
     s32 v3;
     u32 v2;
+ s32 x = arg0;
+ s32 y = arg1;
     f32 v4;
     s32 v7;
     f32 v10;
@@ -1911,11 +1913,10 @@ static const f32 lbl_1_rodata_93F4[1] = { 528.0f };
 /* fzgx:begin fn_1_14267C */
 #define lbl_1_rodata_26F8 (*(const FontDrawPacket *)&lbl_1_rodata_26F8)
 
-/* WARNING: compiler-diff device, not original code (carried from main) */
-#pragma opt_common_subs off
-
 void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
  u32 v2;
+ s32 x = arg0;
+ s32 y = arg1;
  s32 v3;
  s32 v5;
  s16 t3;
@@ -1933,7 +1934,7 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
  struct Sig_fn_80072270_fn_80072270_Arg0 loc_2C;
  u32 loc_18,loc_14,loc_10,loc_C;
  s32 level;
- loc_114.x=arg0; loc_114.y=arg1; loc_114.w0=192; loc_114.h0=278; loc_114.w1=180; loc_114.h1=270;
+ loc_114.x=x; loc_114.y=y; loc_114.w0=192; loc_114.h0=278; loc_114.w1=180; loc_114.h1=270;
  loc_114.list0=loc_1C; loc_114.count0=4; loc_114.list1=loc_88; loc_114.count1=6;
  fn_1_144A5C((void *)&loc_114);
  v2=fn_1_86900((s8)arg2);
@@ -1949,15 +1950,15 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
   Color_144F40 loc_8 = {0xC0, 0xC0, 0xC0, 0x00};
   fn_1_49514((u32 *)&loc_8);
  }
- fn_1_496FC((s32)(arg0+15),(s32)(arg1+16));
+ fn_1_496FC(x+15,y+16);
  fn_1_4954C(40.0f);
  fn_1_4AE0C("NAME:");
- fn_1_496FC((s32)(arg0+15),(s32)(arg1+32));
+ fn_1_496FC(x+15,y+32);
  v8=t3<<2;
  fn_1_4A0D8((char *)*(u32 *)((u8 *)&lbl_1_data_212A8.unk_0+v8));
- fn_1_496FC((s32)(arg0+15),(s32)(arg1+54));
+ fn_1_496FC(x+15,y+54);
  fn_1_4AE0C("MACHINE");
- fn_1_496FC((s32)(arg0+15),(s32)(arg1+70));
+ fn_1_496FC(x+15,y+70);
  fn_1_4962C();
  if(v5>40) {
   fn_1_8472C(*(Sig_fn_1_8472C_Fn18472CObject **)(v2+812));
@@ -1994,15 +1995,14 @@ void fn_1_14267C(u32 arg0, u32 arg1, u32 arg2) {
  }
  packet=lbl_1_rodata_26F8;
  packet.image=(s16)level|(*(u32 *)(lbl_1_data_1A2B4+v8)<<8);
- packet.x=(f32)(s32)(arg0+96);
- packet.y=(f32)(s32)(arg1+11);
+ packet.x=x+96;
+ packet.y=y+11;
  packet.z=10.0f;
  packet.alpha=1.0f;
  packet.flags=6;
  fn_1_4F734(&packet);
 }
 #undef lbl_1_rodata_26F8
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_14267C */
 
 /* fzgx:begin fn_1_142BDC */
