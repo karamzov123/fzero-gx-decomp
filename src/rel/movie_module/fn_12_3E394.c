@@ -1,5 +1,10 @@
 #include "types.h"
-/* WARNING: compiler-diff device, not original code: file-level use_lmw_stmw on (stmw/lmw prologues; 21 of 296 movie_module files carry it, possibly the vendor build setting, circumstantial) */
+/* Build setting, not a device: this unit is built with -use_lmw_stmw on, like every other C unit of movie_module
+ * (79 units). Retail evidence (2026-12-04, all movie_module objects): all 113 functions that save 5 or more GPRs use
+ * stmw/lmw and none saves them with individual stw or _savegpr; functions saving 1-4 GPRs use stw (MWCC's threshold
+ * under this flag). In this file no function saves a GPR (fn_12_3E500 saves FPRs only), so the
+ * flag does not change its code; it is kept as the module setting. So the CRI Sofdec objects were built with
+ * lmw/stmw on. */
 
 /* --- rel/movie_module/fn_12_3DBDC.c --- */
 /* --- rel/movie_module/fn_12_3DBDC.c --- */
