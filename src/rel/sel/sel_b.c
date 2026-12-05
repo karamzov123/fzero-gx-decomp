@@ -3780,7 +3780,7 @@ extern void fzgx_usep(const void *);
 extern s32 fzgx_s;
 extern u32 fzgx_u;
 extern void fn_10_200D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
-extern void fn_1_50190(fn_10_1EF04_Param *, f32, f32, f32, f32, f32, f32);
+extern void fn_1_50190(FontDrawPacket *, f32, f32, f32, f32, f32, f32);
 extern u8 lbl_10_data_5E34[];
 extern u8 lbl_10_data_60FC[];
 extern u8 lbl_10_data_6104[];
@@ -10222,7 +10222,7 @@ void fn_10_1EF04(const fn_10_1EF04_Arg *arg, f32 alpha) {
     f32 fade;
     f32 a;
     f32 w;
-    fn_10_1EF04_Param param;
+    FontDrawPacket param;
 
     width = 60.0f;
     fade = 1.0f;
@@ -10233,19 +10233,19 @@ void fn_10_1EF04(const fn_10_1EF04_Arg *arg, f32 alpha) {
         fade = ((((f32)arg->f1C / 10.0f) < (0.0f)) ? (0.0f) : ((((f32)arg->f1C / 10.0f) > (1.0f)) ? (1.0f) : ((f32)arg->f1C / 10.0f)));
     }
     if (arg->fC != NULL) {
-        param = (*((const fn_10_1EF04_Param *)&lbl_1_rodata_26F8));
-        param.kind = 0x9F0F;
+        param = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+        param.image = 0x9F0F;
         param.x = 320.0f + (f32)arg->x;
         param.y = (f32)arg->y;
         param.z = 5.0f + width;
-        param.f30 = 6;
+        param.flags = 6;
         if (arg->f20 == 1) {
-            param.rgb[0] = 0x80;
-            param.rgb[1] = 0x80;
-            param.rgb[2] = 0x80;
+            param.color_add[0] = 0x80;
+            param.color_add[1] = 0x80;
+            param.color_add[2] = 0x80;
         }
         w = (f32)arg->f8;
-        param.scale = a = fade * alpha;
+        param.alpha = a = fade * alpha;
         fn_1_50190(&param, 424.0f, w, 8.0f, 8.0f, 31.0f, 8.0f);
         fn_1_49410();
         fn_1_496FC(320.0f + (f32)arg->x, (f32)(arg->y + 6));
@@ -10275,14 +10275,14 @@ void fn_10_1EF04(const fn_10_1EF04_Arg *arg, f32 alpha) {
         fn_1_4954C(width - 5.0f);
         fn_1_4A0D8(arg->f10);
     } else {
-        param = (*((const fn_10_1EF04_Param *)&lbl_1_rodata_26F8));
+        param = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
         a = fade * alpha;
-        param.kind = 12;
+        param.image = 12;
         param.x = 320.0f + (f32)arg->x;
         param.y = (f32)arg->y;
         param.z = 5.0f + width;
-        param.f30 = 6;
-        param.scale = a;
+        param.flags = 6;
+        param.alpha = a;
         fn_1_50164(424.0f, 80.0f, 8.0f, 8.0f, &param);
         fn_10_200D8(arg->f14, arg->x + 0xB8, arg->y + 0x26, width, a);
         fn_1_49410();
