@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/hw_regs.h"
 #include "ppc_ops.h"
 extern s64 lbl_12_bss_1B778;
 extern s32 lbl_12_bss_1B770[4];
@@ -37,7 +38,7 @@ void fn_12_33604(s32 movie_id) {
         return;
     } else {
         zero = 0;
-        state[3] = (*(u32 *)0x800000F8) >> 2; /* fzgx-allow: A1,A2 unnamed OS memory */
+        state[3] = OS_TIMER_CLOCK;
         state[2] = zero;
     }
 }

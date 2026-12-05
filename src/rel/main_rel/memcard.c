@@ -14238,9 +14238,7 @@ void fn_1_C0510(Fn1C0510Obj *obj) {
     void *second;
 
     time = OSGetTime();
-    // fzgx-allow: A1 fixed SDK OS global
-    // fzgx-allow: A2 fixed SDK OS global
-    lbl_1_bss_7AB90[0] = __div2i(time, 0, (*(u32 *)0x800000F8) >> 2);  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
+    lbl_1_bss_7AB90[0] = __div2i(time, 0, OS_TIMER_CLOCK);
 
     if (obj->first != -1 && obj->second != -1) {
         first = (*(u8 (*)[])&lbl_1_bss_77380) + obj->first * 0x1800 + obj->second * 0x30;
