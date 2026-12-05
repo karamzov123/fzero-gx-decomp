@@ -639,29 +639,6 @@ typedef struct PanelPacket {
 } PanelPacket;
 /* fn_10_D5D4 */
 typedef struct {
-    u8 r, g, b, a;
-} fn_10_107D4_SelColor;
-/* fn_10_D5D4 */
-typedef struct {
-    u32 image;
-    f32 x, y, z;
-    f32 scale_x, scale_y;
-    f32 u0, v0, u1, v1;
-    s16 rotation_z, rotation_y;
-    f32 alpha;
-    u32 flags;
-    f32 depth;
-    fn_10_107D4_SelColor color;
-    fn_10_107D4_SelColor color_add;
-    u32 format;
-    u16 width, height;
-    void *pixels;
-    void *secondary;
-    void *vertex_callback;
-    u32 unk_54;
-} fn_10_107D4_SelFontPacket;
-/* fn_10_D5D4 */
-typedef struct {
     u32 unk_00;
     f32 unk_04;
     f32 unk_08;
@@ -2920,7 +2897,7 @@ extern void fn_10_18DD0(void);
 extern void fn_10_111E8(void);
 extern void fn_1_133DE0(void* arg0);
 extern void fn_10_139E4(void);
-extern void fn_1_508C4(fn_10_107D4_SelFontPacket *, f32, f32);
+extern void fn_1_508C4(FontDrawPacket *, f32, f32);
 extern u8 lbl_1_bss_8CA28;
 extern s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1);
 extern void fn_1_8D1C8(void *, void *, void *);
@@ -5372,22 +5349,22 @@ void fn_10_107D4(void) {
  pkt.image = 0x9D11;
  pkt.x = -106.0f;
  pkt.y = 318.0f;
- fn_1_508C4( (fn_10_107D4_SelFontPacket *)&pkt, 106.0f, 5.0f);
+ fn_1_508C4( &pkt, 106.0f, 5.0f);
  pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
  pkt.image = 0x9D11;
  pkt.x = -106.0f;
  pkt.y = 333.0f;
- fn_1_508C4( (fn_10_107D4_SelFontPacket *)&pkt, 106.0f, 5.0f);
+ fn_1_508C4( &pkt, 106.0f, 5.0f);
  pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
  pkt.image = 0x9D11;
  pkt.x = 640.0f;
  pkt.y = 318.0f;
- fn_1_508C4( (fn_10_107D4_SelFontPacket *)&pkt, 106.0f, 5.0f);
+ fn_1_508C4( &pkt, 106.0f, 5.0f);
  pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
  pkt.image = 0x9D11;
  pkt.x = 640.0f;
  pkt.y = 333.0f;
- fn_1_508C4( (fn_10_107D4_SelFontPacket *)&pkt, 106.0f, 5.0f);
+ fn_1_508C4( &pkt, 106.0f, 5.0f);
  pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
  pkt.image = 0x9D12;
  pkt.x = -87.0f;
