@@ -1128,7 +1128,7 @@ void fn_3_CE94(s16 arg3) {
             loc_14.y = (lbl_3_bss_7EDD8.unk_1C * 25 + 214);
             loc_14.z = 15.0f;
             *(f32 *)((u8 *)&loc_14 + 0x2C) = 0.5f;
-            /* WARNING: compiler-diff device, not original code: __rlwnm bit test with the rotate amount in a register (li; rlwnm.), no natural spelling known */
+            /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if ((PPC_RLWNM(lbl_3_bss_7EDD8.unk_C, 32 - (28), 31, 31))) {
                 loc_14.color[0] = (40.0f + (f32)(40.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
                 loc_14.color[1] = (80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
@@ -3171,7 +3171,7 @@ void fn_3_10260(void) {
         fn_1_A2D84(0xA9010100);
         fzgx_obj_lbl_3_bss_7EDD8.unk_C = 0x08000000;
         /* retail tests the flag with a register rotate, as fn_3_106FC does */
-        /* WARNING: compiler-diff device, not original code: __rlwnm bit test with the rotate amount in a register (li; rlwnm.), no natural spelling known */
+        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(fzgx_obj_lbl_3_bss_7EDCC->unk_390, 6, 31, 31)) {
             fn_3_12FD4(5, fzgx_obj_lbl_3_bss_7EDD8.unk_1C,
                        fzgx_obj_lbl_3_bss_7EDC0[fzgx_obj_lbl_3_bss_7EDD8.unk_46].unk_81A4[fzgx_obj_lbl_3_bss_7EDD8.unk_1C].unk_0,
@@ -3564,7 +3564,7 @@ void fn_3_106FC(void) {
     if ((((struct InputEntry *)(lbl_1_bss_9F8.unk_8))[q->unk_14].unk_0 >> 9) & 1) {
         fn_1_A2D84(0xA9010200);
         /* Retail tests the flag with a register rotate. */
-        /* WARNING: compiler-diff device, not original code: __rlwnm bit test with the rotate amount in a register (li; rlwnm.), no natural spelling known */
+        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (!PPC_RLWNM(lbl_3_bss_7EE40.unk_0, 2, 31, 31)) {
             lbl_3_bss_7EDD8.unk_C = 0x40000000;
         } else {
@@ -3863,7 +3863,7 @@ void fn_3_10CB8(void) {
 
     cur = &lbl_3_bss_7EE40.unk_20[STATE.unk_15];
     bak = &lbl_3_bss_87040.unk_20[STATE.unk_15];
-    /* WARNING: compiler-diff device, not original code: __rlwnm bit test with the rotate amount in a register (li; rlwnm.), no natural spelling known */
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     active = PPC_RLWNM(cur->unk_4, 1, 31, 31);
 
     if (PPC_RLWNM(STATE.unk_10, 8, 31, 31) && BLEND < 1.0f) {
@@ -4551,7 +4551,7 @@ void fn_3_11A38(void) {
     }
     rate += 0.1f;
 
-    /* WARNING: compiler-diff device, not original code: __rlwnm bit test with the rotate amount in a register (li; rlwnm.), no natural spelling known */
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(STATE.unk_C, 7, 31, 31)) {
         CAM.view.a.z = CLAMP(CAM.view.a.z + trigger * rate, 4.5f, 7.0f);
     } else if (PPC_RLWNM(STATE.unk_C, 8, 31, 31)) {
@@ -5557,7 +5557,7 @@ void fn_3_12FD4(u32 arg0, u32 arg1, u32 arg2, struct fn_3_12FD4_Arg3 *arg3, stru
     u32 v2;
     u32 v3;
     u32 v4;
-    /* WARNING: compiler-diff device, not original code: __rlwnm bit test with the rotate amount in a register (li; rlwnm.), no natural spelling known */
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(arg0, 6, 31, 31)) {
         v1 = ((arg2 & 0xFF) << 5);
         arg3->unk_0 = *(f32 *)((u8 *)&lbl_3_data_246C + v1);
