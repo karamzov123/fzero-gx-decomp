@@ -1089,10 +1089,9 @@ extern void fn_1_8636C(s32, void *);
 extern void lbl_8006DB74(void *);
 extern void lbl_8006DB30(void);
 
-#pragma opt_propagation off
 void fn_1_104730(int index, int use_matrix) {
     fn_1_104730_Consts *c = &lbl_1_rodata_78D0;
-    int id;
+    u32 id;
     fn_1_104730_Entry *entry;
     s32 mode;
     fn_1_104730_Vec pos;
@@ -1151,7 +1150,6 @@ void fn_1_104730(int index, int use_matrix) {
     entry->far_.z = pos.z + (f32)(entry->basis.dir.z * c->far_dir) + (f32)(entry->basis.up.z * c->far_up);
     fn_1_627C(id);
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_104730 */
 
 /* fzgx:begin fn_1_1049E0 */
