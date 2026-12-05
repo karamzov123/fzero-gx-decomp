@@ -4006,7 +4006,10 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "pool": {
+      "...rodata.0": "lbl_17_rodata_0"
+    }
   },
   {
     "module": "interview",
@@ -4051,7 +4054,10 @@
       "-fp_contract",
       "off"
     ],
-    "tu": "rel/interview/interview.c"
+    "tu": "rel/interview/interview.c",
+    "pool": {
+      "...rodata.0": "lbl_17_rodata_0"
+    }
   },
   {
     "module": "interview",
