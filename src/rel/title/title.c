@@ -196,10 +196,12 @@ struct fn_8_954_lbl_8_bss_0 {
 struct fn_8_954_lbl_1_bss_9C8 {
     u8 pad_0[0xA];
     s8 unk_A;
+    u8 pad_B;
 };
 struct fn_8_954_lbl_1_bss_9F8 {
     u8 pad_0[8];
     u16 unk_8;
+    u8 pad_A[0xA];
 };
 struct fn_8_954_lbl_1_bss_8B3A0 {
     u8 pad_0[0x94];
@@ -208,24 +210,19 @@ struct fn_8_954_lbl_1_bss_8B3A0 {
     u8 unk_9E;
 };
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
-static inline s32 check_input(struct fn_8_954_lbl_1_bss_9F8 *unused,
-                             struct fn_8_954_lbl_1_bss_9C8 *unused2, s32 unused3) {
-    struct fn_8_954_lbl_1_bss_9C8 *q;
-    struct fn_8_954_lbl_1_bss_9F8 *w;
-    s32 zero;
-    s32 result;
-    q = (struct fn_8_954_lbl_1_bss_9C8 *)lbl_1_bss_9C8;
-    w = (struct fn_8_954_lbl_1_bss_9F8 *)lbl_1_bss_9F8;
-    zero = 0;  /* WARNING: compiler-diff device, not original code (constant held in a local under opt_propagation off) */
-    if (q->unk_A == 0 && (w->unk_8 & 0x1000) != 0) {
-        result = 1;
-        (*(struct fn_8_954_lbl_1_bss_8B3A0 *)lbl_1_bss_8B3A0).unk_9E = zero;
-    } else {
-        result = 0;
+/* Looks for a Start press on the first `count` connected pads (lbl_1_bss_9C8 is the
+ * PADStatus table, lbl_1_bss_9F8 the processed pads) and records that port as the active
+ * player. The same loop is in title/_prolog.c (fn_8_4D8, fn_8_704). */
+static inline s32 check_input(struct fn_8_954_lbl_1_bss_9F8 *pad,
+                             struct fn_8_954_lbl_1_bss_9C8 *status, s32 count) {
+    s32 port;
+    for (port = 0; port < count; port++, status++, pad++) {
+        if (status->unk_A == 0 && (pad->unk_8 & 0x1000) != 0) {
+            (*(struct fn_8_954_lbl_1_bss_8B3A0 *)lbl_1_bss_8B3A0).unk_9E = port;
+            return 1;
+        }
     }
-    return result;
+    return 0;
 }
 
 void fn_8_954(void) {
@@ -240,7 +237,7 @@ void fn_8_954(void) {
                 if (p->unk_2 == 0) {
                     return;
                 }
-                if (check_input((struct fn_8_954_lbl_1_bss_9F8 *)lbl_1_bss_9F8, (struct fn_8_954_lbl_1_bss_9C8 *)lbl_1_bss_9C8, 0) == 0) {
+                if (check_input((struct fn_8_954_lbl_1_bss_9F8 *)lbl_1_bss_9F8, (struct fn_8_954_lbl_1_bss_9C8 *)lbl_1_bss_9C8, 1) == 0) {
                     return;
                 }
                 if (fn_1_4C10() == 0 || fn_1_4CAC() != 0) {
@@ -264,7 +261,6 @@ void fn_8_954(void) {
         lbl_801A66BA = 0;
     }
 }
-#pragma opt_propagation reset
 
 struct fn_8_AA8_lbl_8_bss_234 {
     u32 unk_0;
