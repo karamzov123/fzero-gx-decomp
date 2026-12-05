@@ -9963,25 +9963,16 @@ static inline void fn_1_21CFC_Position3f32(f32 x, f32 y, f32 z) {
     STCOLI_GX_WRITE_F32(z);
 }
 
-/* WARNING: compiler-diff device, not original code */
-extern const f32 lbl_1_rodata_6D0; /* the TU's own 0.0f literal, exported by the unit's pool map */
-
 void fn_1_21CFC(void *entity, Vec3 *scale, f32 t) {
-    f32 y;
-    f32 z;
     Vec3 points[16];
     Vec3 *point;
     s32 i;
     s32 angle;
 
     fn_1_18214((void *)entity, (void *)scale, (void *)NULL, t);
-    z = lbl_1_rodata_6D0;
     point = points;
     for (i = 0, angle = 0; i < 16; i++, angle += 0x1000) {
-        y = 0.5f * lbl_8006D188(angle + 0x4000);
-        point->x = 0.5f * lbl_8006D188(angle);
-        point->y = y;
-        point->z = z;
+        vec_set_xyz(point, 0.5f * lbl_8006D188(angle), 0.5f * lbl_8006D188(angle + 0x4000), 0.0f);
         point->x *= scale->x;
         point->y *= scale->y;
         lbl_8006E1B0( (Vec3 *)(point), (Vec3 *)(point));
