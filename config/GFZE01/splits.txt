@@ -299,7 +299,7 @@ dol/axfx/reverb_hi.c:
 	.text       start:0x80023684 end:0x800244C8 align:4
 
 dol/ax/AXSPB.c:
-	.text       start:0x80021FBC end:0x800224E4 align:4
+	.text       start:0x8002201C end:0x800224E4 align:4
 	.sbss       start:0x801A6B38 end:0x801A6B60 align:4
 
 dol/fn_800565F0.c:
@@ -361,7 +361,7 @@ dol/ax/AXAlloc.c:
 	.sbss       start:0x801A6AB8 end:0x801A6AC0 align:4
 
 dol/ax/AXAux.c:
-	.text       start:0x80020D58 end:0x8002123C align:4
+	.text       start:0x80020D58 end:0x800211F8 align:4
 	.sbss       start:0x801A6AC0 end:0x801A6AF8 align:4
 
 dol/axart/axartsound.c:
@@ -744,7 +744,7 @@ dol/gx/GXTev.c:
 	.text       start:0x80037014 end:0x800377F8 align:4
 
 dol/ax/AXOut.c:
-	.text       start:0x800218EC end:0x80021FBC align:4
+	.text       start:0x80021930 end:0x8002201C align:4
 	.sbss       start:0x801A6B10 end:0x801A6B30 align:4
 
 dol/adx/adx_errs.c:
@@ -1027,8 +1027,8 @@ dol/fstload.c:
 	.sdata      start:0x801A6490 end:0x801A64A0 align:8
 	.sbss       start:0x801A6910 end:0x801A6920 align:4
 
-dol/fn_8002123C.c:
-	.text       start:0x8002123C end:0x800218EC align:4
+dol/ax/AXCL.c:
+	.text       start:0x800211F8 end:0x80021930 align:4
 	.sbss       start:0x801A6B00 end:0x801A6B10 align:4
 
 dol/CARDGetSerialNo.c:

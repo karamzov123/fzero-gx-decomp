@@ -1320,7 +1320,7 @@
       "file": "AXAux.c",
       "text": [
         "80020D58",
-        "8002123C"
+        "800211F8"
       ],
       "functions": [
         "fn_80020D58",
@@ -1337,9 +1337,7 @@
         "fn_80020F88",
         "fn_80020FA4",
         "fn_800211E0",
-        "fn_800211EC",
-        "fn_800211F8",
-        "fn_80021200"
+        "fn_800211EC"
       ],
       "how": {
         "sdk-order": 17
@@ -1349,51 +1347,56 @@
     {
       "file": "AXCL.c",
       "text": [
-        "8002123C",
-        "800218EC"
+        "800211F8",
+        "80021930"
       ],
       "functions": [
-        "fn_8002123C"
+        "fn_800211F8",
+        "fn_80021200",
+        "fn_8002123C",
+        "fn_800218EC",
+        "fn_80021910",
+        "fn_80021914",
+        "fn_80021928"
       ],
       "how": {
-        "sdkimport": 1
+        "sdk-order": 1,
+        "data-evidence": 6
       },
-      "lib": "ax"
+      "lib": "ax",
+      "notes": "fn_800211F8 and fn_80021200 read and advance the command-list state in .sbss 0x801A6AF8..0x801A6B10 and the 0x600-byte double buffer at .bss 0x8015FF00; fn_800218EC/fn_80021910/fn_80021914/fn_80021928 initialise and read the same words. Order follows the SDK AXCL.c: cycles, address, next frame, init, quit, set/get mode."
     },
     {
       "file": "AXOut.c",
       "text": [
-        "800218EC",
-        "80021FBC"
+        "80021930",
+        "8002201C"
       ],
       "functions": [
-        "fn_800218EC",
-        "fn_80021910",
-        "fn_80021914",
-        "fn_80021928",
         "fn_80021930",
         "fn_80021AB8",
         "fn_80021B20",
         "fn_80021B2C",
         "cbForCancelAllSync",
         "fn_80021BB0",
-        "fn_80021C7C"
+        "fn_80021C7C",
+        "fn_80021FBC",
+        "fn_80022014"
       ],
       "how": {
-        "sdkimport": 1,
-        "sdk-order": 10
+        "sdk-order": 7,
+        "data-evidence": 2
       },
-      "lib": "ax"
+      "lib": "ax",
+      "notes": "fn_80021FBC cancels the DSP task at .bss 0x80160C80, sleeps on the thread queue at .sbss 0x801A6B30 and clears the frame callback at .sbss 0x801A6B20; fn_80022014 sets that callback. Both use only AXOut data, so AXOut.c ends at 0x8002201C."
     },
     {
       "file": "AXSPB.c",
       "text": [
-        "80021FBC",
+        "8002201C",
         "800224E4"
       ],
       "functions": [
-        "fn_80021FBC",
-        "fn_80022014",
         "fn_8002201C",
         "fn_80022028",
         "fn_80022420",
@@ -1403,7 +1406,8 @@
       "how": {
         "sdk-order": 7
       },
-      "lib": "ax"
+      "lib": "ax",
+      "notes": "Starts with fn_8002201C, which returns the studio block at .bss 0x80164D20 (SDK AXSPB.c begins with __AXGetStudio)."
     },
     {
       "file": "AXVPB.c",

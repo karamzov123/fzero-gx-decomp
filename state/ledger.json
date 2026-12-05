@@ -16324,7 +16324,7 @@
   {
    "symbol": "fn_800211F8",
    "module": "main",
-   "unit": "dol/ax/AXAux.c",
+   "unit": "dol/ax/AXCL.c",
    "addr": 2147619320,
    "size": 8,
    "status": "matched",
@@ -16341,7 +16341,7 @@
   {
    "symbol": "fn_80021200",
    "module": "main",
-   "unit": "dol/ax/AXAux.c",
+   "unit": "dol/ax/AXCL.c",
    "addr": 2147619328,
    "size": 60,
    "status": "matched",
@@ -16358,7 +16358,7 @@
   {
    "symbol": "fn_8002123C",
    "module": "main",
-   "unit": "dol/fn_8002123C.c",
+   "unit": "dol/ax/AXCL.c",
    "addr": 2147619388,
    "size": 1712,
    "status": "matched",
@@ -16375,7 +16375,7 @@
   {
    "symbol": "fn_800218EC",
    "module": "main",
-   "unit": "dol/ax/AXOut.c",
+   "unit": "dol/ax/AXCL.c",
    "addr": 2147621100,
    "size": 36,
    "status": "matched",
@@ -16392,7 +16392,7 @@
   {
    "symbol": "fn_80021910",
    "module": "main",
-   "unit": "dol/ax/AXOut.c",
+   "unit": "dol/ax/AXCL.c",
    "addr": 2147621136,
    "size": 4,
    "status": "matched",
@@ -16409,7 +16409,7 @@
   {
    "symbol": "fn_80021914",
    "module": "main",
-   "unit": "dol/ax/AXOut.c",
+   "unit": "dol/ax/AXCL.c",
    "addr": 2147621140,
    "size": 20,
    "status": "matched",
@@ -16426,7 +16426,7 @@
   {
    "symbol": "fn_80021928",
    "module": "main",
-   "unit": "dol/ax/AXOut.c",
+   "unit": "dol/ax/AXCL.c",
    "addr": 2147621160,
    "size": 8,
    "status": "matched",
@@ -16562,7 +16562,7 @@
   {
    "symbol": "fn_80021FBC",
    "module": "main",
-   "unit": "dol/ax/AXSPB.c",
+   "unit": "dol/ax/AXOut.c",
    "addr": 2147622844,
    "size": 88,
    "status": "matched",
@@ -16579,7 +16579,7 @@
   {
    "symbol": "fn_80022014",
    "module": "main",
-   "unit": "dol/ax/AXSPB.c",
+   "unit": "dol/ax/AXOut.c",
    "addr": 2147622932,
    "size": 8,
    "status": "matched",

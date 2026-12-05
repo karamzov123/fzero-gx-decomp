@@ -9125,9 +9125,7 @@
       "fn_80020F88",
       "fn_80020FA4",
       "fn_800211E0",
-      "fn_800211EC",
-      "fn_800211F8",
-      "fn_80021200"
+      "fn_800211EC"
     ],
     "status": "matching",
     "matching_for": [
@@ -9144,17 +9142,15 @@
     "module": "main",
     "source": "dol/ax/AXOut.c",
     "symbols": [
-      "fn_800218EC",
-      "fn_80021910",
-      "fn_80021914",
-      "fn_80021928",
       "fn_80021930",
       "fn_80021AB8",
       "fn_80021B20",
       "fn_80021B2C",
       "cbForCancelAllSync",
       "fn_80021BB0",
-      "fn_80021C7C"
+      "fn_80021C7C",
+      "fn_80021FBC",
+      "fn_80022014"
     ],
     "status": "matching",
     "matching_for": [
@@ -9191,8 +9187,6 @@
     "module": "main",
     "source": "dol/ax/AXSPB.c",
     "symbols": [
-      "fn_80021FBC",
-      "fn_80022014",
       "fn_8002201C",
       "fn_80022028",
       "fn_80022420",
@@ -12441,12 +12435,25 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8002123C.c",
+    "source": "dol/ax/AXCL.c",
     "symbols": [
-      "fn_8002123C"
+      "fn_800211F8",
+      "fn_80021200",
+      "fn_8002123C",
+      "fn_800218EC",
+      "fn_80021910",
+      "fn_80021914",
+      "fn_80021928"
     ],
     "status": "matching",
-    "mw_version": "GC/1.2.5n"
+    "matching_for": [
+      "GFZE01"
+    ],
+    "mw_version": "GC/1.2.5n",
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ]
   },
   {
     "module": "main",

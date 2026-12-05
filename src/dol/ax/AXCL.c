@@ -106,11 +106,31 @@ AXPB *fn_80022E5C(void);
 
 void DCFlushRange(void *address, unsigned long length);
 
+
+extern u32 lbl_801A6AF8;
 extern unsigned short *lbl_801A6AFC;
+extern u8 lbl_8015FF00[1536];
+
 
 unsigned long lbl_801A6B08;
 unsigned long lbl_801A6B04;
 unsigned long lbl_801A6B00;
+
+u32 fn_800211F8(void) {
+    return lbl_801A6B00;
+}
+
+u8 *fn_80021200(void) {
+    u32 index = lbl_801A6AF8;
+    u8 *base = lbl_8015FF00;
+    u8 *old = base;
+
+    lbl_801A6AF8 = index + 1;
+    old += index * 0x300;
+    lbl_801A6AF8 &= 1;
+    lbl_801A6AFC = (unsigned short *)(base + lbl_801A6AF8 * 0x300);
+    return old;
+}
 
 static inline void __AXWriteToCommandList(unsigned short data) {
     *lbl_801A6AFC = data;
@@ -218,4 +238,26 @@ void fn_8002123C(void *sbuffer, void *buffer) {
     __AXWriteToCommandList(0xF);
     lbl_801A6B00 += 2;
     DCFlushRange(command_list, 0x300);
+}
+
+void fn_800218EC(void) {
+    lbl_801A6B08 = 0;
+    lbl_801A6AF8 = 0;
+    lbl_801A6AFC = (unsigned short *)lbl_8015FF00;
+    lbl_801A6B04 = 1;
+}
+
+// fn_80021910: empty in retail (single blr).
+void fn_80021910(void) {
+}
+
+void fn_80021914(u32 arg0) {
+    if (lbl_801A6B08 == arg0) {
+        return;
+    }
+    lbl_801A6B08 = arg0;
+}
+
+u32 fn_80021928(void) {
+    return lbl_801A6B08;
 }

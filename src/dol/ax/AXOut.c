@@ -61,15 +61,10 @@ typedef struct {
     u32 unk7b4;
 } State;
 
-extern u32 lbl_8015FF00[];
 extern u8 lbl_80126240[7968];
 extern u32 lbl_80160500[480];
 extern u8 lbl_80160C80[16544];
 extern u16 lbl_801A64F0[4];
-extern u32 lbl_801A6AF8;
-extern u32 lbl_801A6AFC;
-extern u32 lbl_801A6B04;
-extern u32 lbl_801A6B08;
 /* AI/DSP interrupt callbacks read and update this AXOut state variable asynchronously. */
 /* AI/DSP interrupt callbacks read and update this AXOut state variable asynchronously. */
 /* AI/DSP interrupt callbacks read and update this AXOut state variable asynchronously. */
@@ -106,27 +101,6 @@ extern void DSPAddTask(void *);
 extern void DCFlushRange(void *, u32);
 extern s32 fn_8001DF00(u32);
 
-void fn_800218EC(void) {
-    lbl_801A6B08 = 0;
-    lbl_801A6AF8 = 0;
-    lbl_801A6AFC = (u32)&lbl_8015FF00;
-    lbl_801A6B04 = 1;
-}
-
-// fn_80021910: empty in retail (single blr).
-void fn_80021910(void) {
-}
-
-void fn_80021914(u32 arg0) {
-    if (lbl_801A6B08 == arg0) {
-        return;
-    }
-    lbl_801A6B08 = arg0;
-}
-
-u32 fn_80021928(void) {
-    return lbl_801A6B08;
-}
 
 void fn_80021930(u32 arg0) {
     fn_80021930_State *p;
@@ -263,3 +237,25 @@ void fn_80021C7C(void) {
     AIStartDMA();
 }
 #pragma opt_dead_assignments reset
+
+extern u32 AIStopDMA(void);
+extern u32 OSDisableInterrupts(void);
+extern u32 OSRestoreInterrupts(u32);
+extern u32 OSSleepThread(u32);
+extern u32 fn_80028E48(u32);
+
+void fn_80021FBC(void) {
+    u32 v0;
+    u32 t0;
+    t0 = OSDisableInterrupts();
+    lbl_801A6B20 = 0;
+    v0 = t0;
+    fn_80028E48((u32)&lbl_80160C80);
+    OSSleepThread((u32)&lbl_801A6B30);
+    AIStopDMA();
+    OSRestoreInterrupts(v0);
+}
+
+void fn_80022014(u32 arg0) {
+    lbl_801A6B20 = arg0;
+}
