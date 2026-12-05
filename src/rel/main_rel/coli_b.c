@@ -3660,12 +3660,6 @@ struct CalcOut {
 /* fn_1_2A694 */
 typedef struct O { u32 flags; s16 id; u8 p[0x46e]; u8 v474; u8 p2[0x23]; u32 field498; Sig_fn_1_2A694_N *field49c; u8 p3[0xec]; u32 field58c; } O;
 
-/* fn_1_2A694 */
-typedef struct R { u8 p[0x160]; u32 flags160; u8 p2[0x1c]; u32 v180; u32 v184; u32 v188; } R;
-
-/* fn_1_2A694 */
-typedef struct P { u32 x; u32 y; } P;
-
 /* fn_1_2A8D0 */
 typedef struct Sig_fn_1_2A694_O_2A8D0 { u32 flags; s16 id; u8 p[0x46e]; s8 v474; u8 p2[0x23]; u32 field498; Sig_fn_1_2A694_N *field49c; u8 p3[0xec]; u32 field58c; } Sig_fn_1_2A694_O_2A8D0;
 
@@ -8060,18 +8054,18 @@ void fn_1_2A678(Fn_1_2A678_Source *self, Fn_1_2A678_Dest *dest) {
 
 /* fzgx:begin fn_1_2A694 */
 int fn_1_2A694(O *self, void *arg1, Vec3 *swap, u32 mask, Vec3 *out0, Vec3 *out1) {
- Vec3 local; f32 work[4]; R *result; int status; int actor;
+ Vec3 local; f32 work[4]; ColiState *result; int status; int actor;
  if ((self->flags&2)==0) mask&=0xfffff8ff;
  { psvec_set(&local.x, *(const f32 *)(LC_BASE + 0x2C), *(const f32 *)(LC_BASE + 0x1C), *(const f32 *)(LC_BASE + 0xC)); } lbl_8006DAEC();
  status=((int)fn_1_15578((void *)&local,(void *)arg1,(void *)&work[0],(void *)&work[1],mask,(void *)&self->field49c->v9c,(s32)((void *)self->field49c->v98),(s32)swap,self->field498,(void *)self)); lbl_8006DB30();
  if(((0) != swap)){u32 t=*(u32 *)swap;*(u32 *)swap=*(((1) + ((u32 *)swap)));*(((1) + ((u32 *)swap)))=t;}
- if(status!=0){result=(R *)((void *)fn_1_14F04()); if(result->flags160==0x100){self->flags|=0x800;status=0;}else{
-  *(P *)out0=*(P *)&result->v180;*(u32 *)((u8 *)out0+8)=result->v188; *(P *)out1=*(P *)&local;*(u32 *)((u8 *)out1+8)=*(u32 *)&local.z;
-  if((result->flags160&0x600)!=0){actor=((int)fn_1_868C0(self->id));if((self->field58c&0x10)==0){if((s8)self->v474!=-1)fn_1_F7338((s8)self->v474,(void *)2,(void *)30);
+ if(status!=0){result=fn_1_14F04(); if(result->hits[4].flags==0x100){self->flags|=0x800;status=0;}else{
+  *out0=result->hits[4].correction; *out1=local;
+  if((result->hits[4].flags&0x600)!=0){actor=((int)fn_1_868C0(self->id));if((self->field58c&0x10)==0){if((s8)self->v474!=-1)fn_1_F7338((s8)self->v474,(void *)2,(void *)30);
    self->flags|=0x800;self->flags|=0x80;self->flags|=0x00800000;self->flags|=0x40000000;self->field58c|=0x10;
    *(f32 *)((u8 *)self+0x184)=0.0f;*(f32 *)((u8 *)self+0x224)=0.0f;
    *(f32 *)((u8 *)self+0x94)=0.0f;*(f32 *)((u8 *)self+0x98)=0.0f;*(f32 *)((u8 *)self+0x9c)=0.0f;*(f32 *)((u8 *)self+0xa0)=0.0f;*(f32 *)((u8 *)self+0xa4)=0.0f;*(f32 *)((u8 *)self+0xa8)=0.0f;*(f32 *)((u8 *)self+0x17c)=0.0f;
-   self->field58c&=~0x80;*(u32 *)(actor+0x390)&=~0x200000;*(u32 *)(actor+0x390)|=0x01000000;}} if((result->flags160&0x100)!=0)self->flags|=0x800;}}
+   self->field58c&=~0x80;*(u32 *)(actor+0x390)&=~0x200000;*(u32 *)(actor+0x390)|=0x01000000;}} if((result->hits[4].flags&0x100)!=0)self->flags|=0x800;}}
  if(status==0){f32 z=0.0f;out0->x=z;out0->y=z;out0->z=z;out1->x=z;out1->y=z;out1->z=z;} return status;
 }
 /* fzgx:end fn_1_2A694 */
@@ -8084,7 +8078,7 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
     u32 v1;
     u32 v3;
     int v2;
-    u8 * t4;
+    ColiState *t4;
     u8 * t5;
     Sig_fn_1_2A694_N *v0;
 
@@ -8116,24 +8110,24 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
     arg5[1] = 0;
     arg5[0] = 0;
     if (v2 != 0) {
-        t4 = (u8 *)fn_1_14F04();
-        if (*(u32 *)(t4 + 208) != 0) {
-            *(struct fn_1_2A8D0_Copy12 *)&arg4[0] = *(struct fn_1_2A8D0_Copy12 *)(t4 + 240);
-            arg5[0] = *(u32 *)(t4 + 264);
+        t4 = fn_1_14F04();
+        if (t4->hits[2].flags != 0) {
+            arg4[0] = t4->hits[2].correction;
+            arg5[0] = (u32)t4->hits[2].link;
             arg6[0] |= arg7;
         }
-        if (*(u32 *)(t4 + 136) != 0) {
-            *(struct fn_1_2A8D0_Copy12 *)&arg4[1] = *(struct fn_1_2A8D0_Copy12 *)(t4 + 168);
-            arg5[1] = *(u32 *)(t4 + 192);
+        if (t4->hits[1].flags != 0) {
+            arg4[1] = t4->hits[1].correction;
+            arg5[1] = (u32)t4->hits[1].link;
             arg6[1] |= arg7;
         }
-        v3 = *(u32 *)(t4 + 352);
+        v3 = t4->hits[4].flags;
         if (v3 != 0) {
             if (v3 & 0x100) {
                 arg0->flags |= 0x800;
                 v2 = 0;
             } else if (v3 & 0x600) {
-                *(struct fn_1_2A8D0_Copy12 *)&arg4[2] = *(struct fn_1_2A8D0_Copy12 *)(t4 + 384);
+                arg4[2] = t4->hits[4].correction;
                 t5 = fn_1_868C0(arg0->id);
                 if (!(arg0->field58c & 0x10)) {
                     if (arg0->v474 != -1) {
@@ -8158,13 +8152,13 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
                     *(u32 *)(t5 + 912) |= 0x1000000;
                 }
             } else {
-                *(struct fn_1_2A8D0_Copy12 *)&arg4[2] = *(struct fn_1_2A8D0_Copy12 *)(t4 + 384);
+                arg4[2] = t4->hits[4].correction;
             }
             arg6[2] |= arg7;
         }
-        if (*(u32 *)(t4 + 64) != 0) {
-            *(struct fn_1_2A8D0_Copy12 *)&arg4[3] = *(struct fn_1_2A8D0_Copy12 *)(t4 + 96);
-            arg5[3] = *(u32 *)(t4 + 120);
+        if (t4->hits[0].flags != 0) {
+            arg4[3] = t4->hits[0].correction;
+            arg5[3] = (u32)t4->hits[0].link;
             arg6[3] |= arg7;
         }
     }
