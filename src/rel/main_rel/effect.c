@@ -7325,7 +7325,7 @@ void fn_1_60734(Fn60734 *effect) {
 /* fzgx:begin fn_1_60880 */
 static inline f64 clampd(f64 x, f64 lo, f64 hi) { return (x < lo) ? lo : ((x > hi) ? hi : x); }
 
-/* WARNING: compiler-diff device, not original code: without it 11 words (reflect idiom) */
+/* WARNING: compiler-diff device, not original code: without it 2 words (epilogue: retail restores r29 after the LR word; the reflect itself no longer needs it) */
 #pragma opt_dead_assignments off
 
 void fn_1_60880(Avl60880Obj *obj) {
@@ -7335,9 +7335,7 @@ void fn_1_60880(Avl60880Obj *obj) {
     f32 vx;
     f32 vy;
     f32 vz;
-    f32 dot;
-    /* WARNING: compiler-diff device, not original code: one-field carrier (8 words without) */
-    struct { f32 value; } scale;
+    f32 scale;
     f32 lenSq;
     f32 len;
     f32 k;
@@ -7371,14 +7369,19 @@ void fn_1_60880(Avl60880Obj *obj) {
     len = lbl_8006D0B4(lenSq);
     drag = clampd((f64)(0.141 * len) - 0.7f, -0.7f, -0.03f);
 
-    dot = up.x * obj->vel.x;
-    dot += (up.y) * obj->vel.y;
-    vz = up.z;
-    dot += vz * obj->vel.z;
-    scale.value = (f32)drag * dot;
-    obj->vel.x += (f32)(up.x * scale.value);
-    obj->vel.y += (f32)((up.y) * scale.value);
-    obj->vel.z += (f32)(up.z * scale.value);
+    {
+        f32 up_x;
+        f32 dot;
+        dot = up_x = up.x;
+        dot *= obj->vel.x;
+        dot += up.y * obj->vel.y;
+        scale = up.z;
+        dot += scale * obj->vel.z;
+        scale = (f32)drag * dot;
+        obj->vel.x += (f32)(up_x * scale);
+    }
+    obj->vel.y += (f32)(up.y * scale);
+    obj->vel.z += (f32)(up.z * scale);
 
     obj->vel.x *= 0.96f;
     obj->vel.y *= 0.96f;
