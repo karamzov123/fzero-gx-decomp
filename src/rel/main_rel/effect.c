@@ -7284,9 +7284,6 @@ void fn_1_60734(Fn60734 *effect) {
 /* fzgx:begin fn_1_60880 */
 static inline f64 clampd(f64 x, f64 lo, f64 hi) { return (x < lo) ? lo : ((x > hi) ? hi : x); }
 
-/* WARNING: compiler-diff device, not original code: without it 2 words (epilogue: retail restores r29 after the LR word; the reflect itself no longer needs it) */
-#pragma opt_dead_assignments off
-
 void fn_1_60880(Avl60880Obj *obj) {
     Obj_1_data_1CC74_Target *grav = lbl_1_data_1CC74;
     Avl60880Vec up;
@@ -7359,12 +7356,10 @@ void fn_1_60880(Avl60880Obj *obj) {
     obj->spinY -= obj->spinY >> 5;
     obj->spinZ -= obj->spinZ >> 5;
 
-    obj->rotX += obj->spinX;
-    obj->rotY += obj->spinY;
-    obj->rotZ += obj->spinZ;
+    obj->rotX = obj->rotX + obj->spinX;
+    obj->rotY = obj->rotY + obj->spinY;
+    obj->rotZ = obj->rotZ + obj->spinZ;
 }
-
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_60880 */
 
 /* fzgx:begin fn_1_60B80 */
