@@ -6159,19 +6159,12 @@ static inline f32 length(Fn5D91CVec *v) {
     return lbl_8006D0B4(sum);
 }
 
-/* opt_dead_assignments off keeps z as its own value in the dot product, so up.z takes f4 as in retail
- * (the same pragma and z copy as the sibling fn_1_60880 in avline.c) */
-
-/* WARNING: compiler-diff device, not original code: without it 9 words (reflect idiom: vel.x and up.z swap f3/f4; retail colours up.z as a declared local) */
-#pragma opt_dead_assignments off
-
 void fn_1_5D91C(Fn5D91CObj *obj) {
     Fn5D91CVec pos;
     Fn5D91CVec vel;
     Fn5D91CVec up;
     f32 len;
     f32 spin;
-    f32 z;
 
     obj->unk_0 = 2;
     if (obj->unk_34 != 0) {
@@ -6190,12 +6183,17 @@ void fn_1_5D91C(Fn5D91CObj *obj) {
         up.z = 0.0f;
         lbl_8006E1C0(&up, &up);
         length(&obj->unk_48);
-        len = up.x * obj->unk_48.x;
-        len += up.y * obj->unk_48.y;
-        z = up.z;
-        len += z * obj->unk_48.z;
-        len = -0.03f * len;
-        obj->unk_48.x += (f32)(up.x * len);
+        {
+            f32 up_x;
+            f32 dot;
+            dot = up_x = up.x;
+            dot *= obj->unk_48.x;
+            dot += up.y * obj->unk_48.y;
+            len = up.z;
+            dot += len * obj->unk_48.z;
+            len = -0.03f * dot;
+            obj->unk_48.x += (f32)(up_x * len);
+        }
         obj->unk_48.y += (f32)(up.y * len);
         obj->unk_48.z += (f32)(up.z * len);
         obj->unk_48.x *= 0.96f;
@@ -6262,8 +6260,6 @@ void fn_1_5D91C(Fn5D91CObj *obj) {
         obj->unk_b4 *= 1.0f - 1.0f / (obj->unk_10 + 1);
     }
 }
-
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_5D91C */
 
 /* fzgx:begin fn_1_5DFA4 */
