@@ -3422,15 +3422,53 @@ static inline s16 fn_3_3F20_Move(s16 idx) {
     return d;
 }
 
-void fn_3_3F20(void) {
-    u32 flags;
-    s32 ready;
-    /* WARNING: compiler-diff device, not original code: one-field carrier keeps err a copy of the cursor helper's zero (retail li r30,0; mr r31,r30); plain s16 err 26 lines, a confirm helper 396 */
-    struct { s16 value; } err;
+static inline void fn_3_3F20_Select(void) {
+    s16 err;
     s16 d;
     s16 idx;
     s32 val;
     Obj_3_bss_F0 *pObj;
+
+    err = 0;
+    idx = lbl_3_bss_F0.unk_6;
+    d = fn_3_3F20_Move(idx);
+    pObj = &lbl_3_bss_F0;
+    val = pObj->unk_4 + d;
+    pObj->unk_4 = val > 2 ? 0 : val < 0 ? 2 : val;
+    if (PAD_BIT(lbl_1_bss_9F8[idx].unk_8, 8)) {
+        err = 1;
+        fn_1_A2D84(0xA9010100);
+    } else if (PAD_BIT(lbl_1_bss_9F8[idx].unk_8, 9)) {
+        fn_1_A2D84(0xA9010200);
+        err = -1;
+    }
+    if (err) {
+        fn_1_4A00(0, 15, lbl_3_bss_20850);
+        lbl_3_bss_243A8[0] = 0;
+    }
+    if (err == -1) {
+        lbl_3_bss_120 = 0x5e;
+    } else if (err == 1) {
+        switch (pObj->unk_4) {
+        case 0:
+            lbl_3_bss_120 = 0x5e;
+            break;
+        case 1:
+            lbl_3_bss_120 = 0x64;
+            break;
+        case 2:
+            lbl_3_bss_120 = 0x6e;
+            break;
+        default:
+            lbl_3_bss_120 = 0x5e;
+            break;
+        }
+    }
+}
+
+void fn_3_3F20(void) {
+    u32 flags;
+    s32 ready;
 
     if (lbl_3_bss_120 == -1) {
         fn_1_4C10();
@@ -3451,41 +3489,7 @@ void fn_3_3F20(void) {
             lbl_3_bss_120 = -1;
             lbl_1_bss_96A = value;
         } else {
-            err.value = 0;
-            idx = lbl_3_bss_F0.unk_6;
-            d = fn_3_3F20_Move(idx);
-            pObj = &lbl_3_bss_F0;
-            val = pObj->unk_4 + d;
-            pObj->unk_4 = val > 2 ? 0 : val < 0 ? 2 : val;
-            if (PAD_BIT(lbl_1_bss_9F8[idx].unk_8, 8)) {
-                err.value = 1;
-                fn_1_A2D84(0xA9010100);
-            } else if (PAD_BIT(lbl_1_bss_9F8[idx].unk_8, 9)) {
-                fn_1_A2D84(0xA9010200);
-                err.value = -1;
-            }
-            if (err.value) {
-                fn_1_4A00(0, 15, lbl_3_bss_20850);
-                lbl_3_bss_243A8[0] = 0;
-            }
-            if (err.value == -1) {
-                lbl_3_bss_120 = 0x5e;
-            } else if (err.value == 1) {
-                switch (pObj->unk_4) {
-                case 0:
-                    lbl_3_bss_120 = 0x5e;
-                    break;
-                case 1:
-                    lbl_3_bss_120 = 0x64;
-                    break;
-                case 2:
-                    lbl_3_bss_120 = 0x6e;
-                    break;
-                default:
-                    lbl_3_bss_120 = 0x5e;
-                    break;
-                }
-            }
+            fn_3_3F20_Select();
         }
     }
 }
