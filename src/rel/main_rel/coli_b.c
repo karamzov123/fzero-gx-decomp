@@ -8304,6 +8304,14 @@ static inline void hover_cross(const Vec3 *a, const Vec3 *b, Vec3 *out) {
     out->z = z;
 }
 
+static inline s32 coli_modulated_course(void) {
+    s32 modulated = 1;
+    if (fn_1_7B054() != 36 && fn_1_7B054() != 37) {
+        modulated = 0;
+    }
+    return modulated;
+}
+
 s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
     CornerQuads quads = {{{2, 1, 0, 3}, {2, 3, 1, 3}, {0, 2, 3, 2}, {3, 1, 0, 1}, {1, 0, 2, 0}}};
     u8 entry[4];
@@ -8312,8 +8320,7 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
     f32 len;
     f32 zero;
     f32 one;
-    /* WARNING: compiler-diff device, not original code */
-    struct { s32 value; } modulated;
+    s32 modulated;
     s32 result;
     s32 i;
     s32 strip_hits;
@@ -8329,10 +8336,7 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
     result = 0;
     no_static = 0;
     /* courses 36 and 37: the modulated roads */
-    modulated.value = 1;
-    if (fn_1_7B054() != 36 && fn_1_7B054() != 37) {
-        modulated.value = 0;
-    }
+    modulated = coli_modulated_course();
     probed = 0;
     airborne = 0;
     quad = NULL;
@@ -8342,7 +8346,7 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
         /* the pointer the modulated-road shape function reads */
         fn_1_14F04()->ctx = racer->unk_488[i];
         fn_1_2ABD4((void *)racer, (void *)c);
-        if (!(c->unk_0 & 2) || (modulated.value && !(c->unk_0 & 8) && racer->unk_1C8 > 0.0f)) {
+        if (!(c->unk_0 & 2) || (modulated && !(c->unk_0 & 8) && racer->unk_1C8 > 0.0f)) {
             area = fn_1_14F04();
             /* slot 4 of the query area holds no hit: the probe met no static collision */
             if (lbl_801A66CC->state.hits[4].flags == 0) {
@@ -8389,7 +8393,7 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
         quad = &quads.unk_0[3];
     } else if (airborne == 7) {
         quad = &quads.unk_0[4];
-    } else if (modulated.value) {
+    } else if (modulated) {
         if (probed == 15) {
             quad = &quads.unk_0[0];
         } else if (probed == 14) {
