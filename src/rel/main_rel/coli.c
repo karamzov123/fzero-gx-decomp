@@ -8921,23 +8921,22 @@ static inline BOOL fn_1_1FDB0_finite(f32 v) {
  return (*(u32 *)&v & 0x7f800000) != 0x7f800000;
 }
 
-static inline void fn_1_1FDB0_projection(f32 x, f32 y, f32 z, struct Vec *a, f32 *ax_out, f32 *ay_out, f32 *norm_out, f32 *dot_out) {
- /* WARNING: compiler-diff device, not original code */
- struct { f32 value; } norm, dot;
- f32 ax, ay;
- /* WARNING: compiler-diff device, not original code */
- ax = *(volatile f32 *)&a->x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
- dot.value = x*ax;
- norm.value = x*x;
- norm.value += y*y;
- norm.value += z*z;
+static inline void fn_1_1FDB0_projection(struct Vec *d, struct Vec *a, f32 *ax_out, f32 *ay_out, f32 *norm_out, f32 *dot_out) {
+ f32 norm, dot, x, y, z, ax, ay;
+ x = d->x;
+ y = d->y;
+ z = d->z;
+ dot = x * (ax = a->x);
+ norm = x*x;
+ norm += y*y;
+ norm += z*z;
  ay = a->y;
- dot.value += y*ay;
- dot.value += z*a->z;
+ dot += y*ay;
+ dot += z*a->z;
  *ax_out = ax;
  *ay_out = ay;
- *norm_out = norm.value;
- *dot_out = dot.value;
+ *norm_out = norm;
+ *dot_out = dot;
 }
 
 f32 fn_1_1FDB0(struct fn_1_1FDB0_Arg0 *arg0, struct fn_1_1FDB0_Arg1 *arg1, struct fn_1_1FDB0_Arg2 *arg2, struct fn_1_1FDB0_Arg3 *arg3) {
@@ -8946,7 +8945,7 @@ f32 fn_1_1FDB0(struct fn_1_1FDB0_Arg0 *arg0, struct fn_1_1FDB0_Arg1 *arg1, struc
  f32 l, m;
  psvec_sub(arg2,arg1,&d);
  psvec_sub(arg1,arg0,&a);
- fn_1_1FDB0_projection(d.x,d.y,d.z,&a,&ax,&ay,&norm,&dot);
+ fn_1_1FDB0_projection(&d,&a,&ax,&ay,&norm,&dot);
  t = -dot / norm;
  if (!fn_1_1FDB0_finite(t)) {
   *arg3 = *(struct fn_1_1FDB0_Arg3 *)arg1;
