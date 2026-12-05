@@ -2,6 +2,7 @@
 #include "dolphin/types.h"
 #include "dolphin/os/OSInterrupt.h"
 #include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 
 /* AMC EXI2: the debugger's EXI channel 2 link (an EXIBios copy for channel 2 plus the EXI2_* API). */
 
@@ -24,7 +25,6 @@ typedef struct EXI2Control {
 #define EXI_READ 0
 #define EXI_WRITE 1
 
-extern vu32 __EXIRegs[16] : FZGX_ADDR___EXIRegs;
 extern vu32 __PIRegs[16] : FZGX_ADDR___PIRegs;
 extern vu32 __SIRegs[16] : FZGX_ADDR___SIRegs;
 

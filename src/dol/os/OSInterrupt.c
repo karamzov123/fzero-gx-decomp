@@ -95,7 +95,6 @@ void __OSInterruptInit(void) {
 vu16 __MEMRegs[64] : FZGX_ADDR___MEMRegs;
 
 
-vu32 __EXIRegs[16] : FZGX_ADDR___EXIRegs;
 
 
 u32 SetInterruptMask(OSInterruptMask mask, OSInterruptMask current) {

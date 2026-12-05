@@ -1,5 +1,6 @@
 #include "types.h"
 #include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 #include <dolphin/types.h>
 
 
@@ -14,7 +15,6 @@ void fn_8008F8F0(void);
 BOOL fn_8008F92C(u32 *value);
 
 // Hardware or OS state can change asynchronously.
-volatile u32 __EXIRegs[] : FZGX_ADDR___EXIRegs;
 
 BOOL fn_8008FC3C(void *buffer, s32 bytecounter, u32 write);
 
@@ -90,7 +90,6 @@ BOOL fn_8008FB90(u32 *value);
 
 /* --- dol/fn_8008FC3C.c --- */
 /* --- dol/fn_8008FC3C.c --- */
-vu32 __EXIRegs[16] : FZGX_ADDR___EXIRegs;
 
 BOOL fn_8008FC3C(void *buf, s32 len, u32 type);
 

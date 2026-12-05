@@ -4,6 +4,7 @@
 #include <dolphin/os/OSRtc.h>
 #include <dolphin/types.h>
 #include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 #include <dolphin/os/OSTime.h>
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os.h>
@@ -45,7 +46,6 @@ void SetExiInterruptMask(s32 chan, EXIControl *exi) {
 }
 
 /* --- dol/EXIImm.c --- */
-vu32 __EXIRegs[16] : FZGX_ADDR___EXIRegs;
 
 BOOL EXIImm(s32 chan, void *buf, s32 len, u32 type, EXICallback callback) {
     EXIControl *exi = &Ecb[chan];
