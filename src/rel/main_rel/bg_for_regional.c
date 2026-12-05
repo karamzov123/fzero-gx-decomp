@@ -409,9 +409,6 @@ typedef struct fn_1_DE180_Obj {
 typedef Pool fn_1_DE180_Pool;
 
 
-/* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 270 disassembly lines (bg_for/fn_1_DDF80.c) */
-#pragma opt_common_subs off
-
 static inline void fn_1_DE180_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
     f32 ay = a->y;
     f32 az = a->z;
@@ -420,8 +417,8 @@ static inline void fn_1_DE180_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
     f32 bz = b->z;
     f32 ax = a->x;
     f32 x;
-    f32 z;
     f32 y;
+    f32 z;
     by = b->y;
     y = az * bx;
     y -= ax * bz;
@@ -458,7 +455,7 @@ static inline void fn_1_DE180_perp(const fn_1_DE180_Pool *pool, Vec3 *a, Vec3 *b
     Vec3 *n = out;
     fn_1_DE180_cross(a, b, out);
     fn_1_DE180_cross(out, b, out);
-    if (fn_1_DE180_dot(out, out) > pool->zero) {
+    if (len_sq((Vec *)out) > pool->zero) {
         lbl_8006D668( (Vec *)(Vec3 *)(n));
     }
 }
@@ -469,7 +466,7 @@ static inline BOOL fn_1_DE180_clamp(const fn_1_DE180_Pool *pool, Vec3 *v, f32 r)
         return FALSE;
     }
     p = v;
-    if (fn_1_DE180_dot(v, v) <= r * r) {
+    if (len_sq((Vec *)v) <= r * r) {
         fn_80008BEC(p, 0, sizeof(Vec3));
         return TRUE;
     }
@@ -523,7 +520,6 @@ void fn_1_DE180(fn_1_DE180_Obj *obj, Vec3 *dir, f32 radius) {
     psvec_scale(&obj->vel, damping, &obj->vel);
 }
 
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_DE180 */
 
 /* fzgx:begin fn_1_E1408 */
