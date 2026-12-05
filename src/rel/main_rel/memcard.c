@@ -14278,12 +14278,25 @@ static inline void SortEntries(McFile *entries, McName *names) {
     }
 }
 
+static inline void ClearEntries(McFile *entries) {
+    s32 i;
+
+    for (i = 0; i < 127; i++) {
+        if (entries[i].info != 0) {
+            fn_1_46B4((u32)lbl_801A6410, (u32)entries[i].info, "memcard.c", 0x2776);
+        }
+        entries[i].type = 0;
+        entries[i].name[0] = 0;
+        entries[i].size = 0;
+        entries[i].time = 0;
+        entries[i].info = 0;
+    }
+}
+
 void fn_1_C1394(McState *state) {
     McFile *src;
     McFile *dst;
-    /* WARNING: compiler-diff device, not original code */
-    struct { u32 value; } slot;
-    struct { u32 value; } card;
+    u32 card;
 
     if (state->unk_16 != -1 && state->unk_18 != -1) {
         src = &lbl_1_bss_77380[state->unk_16][state->unk_18];
@@ -14309,17 +14322,7 @@ void fn_1_C1394(McState *state) {
     if ((s32)lbl_1_bss_718B8 == 0) {
         OSReport("result_code: %d\n", lbl_1_bss_718B4);
         if (lbl_1_bss_718B4 == -123) {
-            card.value = state->unk_16;
-            for (slot.value = 0; (s32)slot.value < 127; slot.value++) {
-                if (lbl_1_bss_77380[card.value][slot.value].info != 0) {
-                    fn_1_46B4((u32)lbl_801A6410, (u32)lbl_1_bss_77380[card.value][slot.value].info, "memcard.c", 0x2776);
-                }
-                lbl_1_bss_77380[card.value][slot.value].type = 0;
-                lbl_1_bss_77380[card.value][slot.value].name[0] = 0;
-                lbl_1_bss_77380[card.value][slot.value].size = 0;
-                lbl_1_bss_77380[card.value][slot.value].time = 0;
-                lbl_1_bss_77380[card.value][slot.value].info = 0;
-            }
+            ClearEntries(lbl_1_bss_77380[state->unk_16]);
             state->unk_5 &= ~(1 << state->unk_16);
             if (state->unk_16 == 0) {
                 state->unk_1E = 0;
@@ -14345,16 +14348,14 @@ void fn_1_C1394(McState *state) {
         break;
     }
 
-    card.value = 0;
-    state->unk_3C = 0;
-    state->unk_3D = 0;
+    state->unk_3D = state->unk_3C = card = 0;
     if ((s32)state->unk_3C != 1) {
         fn_1_BB974(state);
         return;
     }
 
-    for (; (s32)card.value < 2; card.value++) {
-        SortEntries(lbl_1_bss_77380[card.value], lbl_1_bss_7A39C[card.value]);
+    for (; (s32)card < 2; card++) {
+        SortEntries(lbl_1_bss_77380[card], lbl_1_bss_7A39C[card]);
     }
 }
 #undef lbl_1_bss_7A39C
