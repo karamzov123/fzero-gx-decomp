@@ -3,6 +3,7 @@
 #include "dolphin/hw_regs.h"
 #include "mathutil_lc.h"
 #include "mathutil_mtxA_translate_col.h"
+#include "mathutil_vec_cross_prod.h"
 #include "psvec.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/motasglist.h"
@@ -36,11 +37,7 @@ extern void mathutil_mtxA_rotate_z(s32 angle);
 extern u32 strlen(const char *);
 extern f32 *lbl_801A6D00;
 
-typedef struct MotVec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} MotVec3;
+typedef Vec3 MotVec3;
 
 typedef struct MotQuat {
     f32 x;
@@ -1304,37 +1301,6 @@ s32 fn_1_442D8(void *arg0_, void *arg1_, u16 arg2, f32 arg3, s32 arg4) {
     return result;
 }
 
-static inline MotVec3 *mot_cross(MotVec3 *a, MotVec3 *b, MotVec3 *out) {
-    f32 ax;
-    f32 ay;
-    f32 az;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    f32 x;
-    f32 y;
-    f32 z;
-
-    ay = a->y;
-    bz = b->z;
-    az = a->z;
-    by = b->y;
-    bx = b->x;
-    ax = a->x;
-
-    x = ay * bz;
-    x -= az * by;
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-    return out;
-}
-
-#pragma opt_propagation off
 void fn_1_44884(MotVec3 *dir) {
     MotVec3 side;
     MotVec3 up;
@@ -1343,8 +1309,9 @@ void fn_1_44884(MotVec3 *dir) {
     pu->x = lbl_801A6D00[2];
     pu->y = lbl_801A6D00[6];
     pu->z = lbl_801A6D00[10];
-    lbl_8006D668(mot_cross(pu, dir, &side));
-    mot_cross(dir, &side, pu);
+    mathutil_vec_cross_prod(pu, dir, &side);
+    lbl_8006D668(&side);
+    mathutil_vec_cross_prod(dir, &side, pu);
     lbl_801A6D00[0] = dir->x;
     lbl_801A6D00[4] = dir->y;
     lbl_801A6D00[8] = dir->z;
@@ -1355,7 +1322,6 @@ void fn_1_44884(MotVec3 *dir) {
     lbl_801A6D00[6] = pu->y;
     lbl_801A6D00[10] = pu->z;
 }
-#pragma opt_propagation reset
 
 void fn_1_449A8(void *vector) {
     MotVec3 src;
