@@ -11246,13 +11246,13 @@ void fn_10_22998(u32 * arg0) {
     v1 = (v3 & 0xFFF) + ((((v3 >> 12) & 0xFF) * 1000) + (((v3 >> 20) & 0xFF) * 60000));
     }
     t0 = (0.15f) * lbl_8006D188((s16)(lbl_801A66A0 * 1092));
-    loc_1C = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8));
+    loc_1C = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_1C.image = (0x10000 - 28411);
     loc_1C.x = (38.0f);
     loc_1C.y = (222.0f);
     loc_1C.z = (0.101f);
     loc_1C.flags = 5;
-    fn_1_4F734((FontDrawPacket *)&loc_1C);
+    fn_1_4F734(&loc_1C);
     fn_1_49410();
     *(SelRGBA *)&loc_18 = c0;
     fn_1_49514((u32 *)&loc_18);
@@ -11348,7 +11348,7 @@ void fn_10_22998(u32 * arg0) {
         fn_1_4955C(((3e+01f) * (v16 / v12)) / (24.0f), (1.0833334f));
     }
     fn_1_4AE0C("%s", fn_1_15AC00());
-    loc_1C = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8));
+    loc_1C = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     t0 = (0.3f) + t0;
     loc_1C.image = 0x9104;
     loc_1C.x = (3.1e+02f);
@@ -11360,7 +11360,7 @@ void fn_10_22998(u32 * arg0) {
     loc_1C.color[2] = 255;
     loc_1C.alpha = t0;
     fn_1_4F734(&loc_1C);
-    loc_1C = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8));
+    loc_1C = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_1C.image = 0x9104;
     loc_1C.x = (3.1e+02f);
     loc_1C.y = (2.8e+02f);
@@ -11371,20 +11371,20 @@ void fn_10_22998(u32 * arg0) {
     loc_1C.color[2] = 255;
     loc_1C.alpha = t0;
     fn_1_4F734(&loc_1C);
-    loc_1C = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8));
+    loc_1C = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_1C.image = 0x9102;
     loc_1C.x = (336.0f);
     loc_1C.y = y;
     loc_1C.flags = 10;
     fn_1_4F734(&loc_1C);
-    loc_1C = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8));
+    loc_1C = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_1C.image = 0x9103;
     loc_1C.x = ((336.0f) + gauge_offset(v0)) - dx,
     loc_1C.y = y,
     loc_1C.flags = 10,
     loc_1C.z = loc_1C.z - (0.001f),
     fn_1_4F734(&loc_1C),
-    loc_1C = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8)),
+    loc_1C = *(const FontDrawPacket *)&lbl_1_rodata_26F8,
     loc_1C.image = 0x9106,
     fn_1_51564(0, 0, 64, 64, 6, 7),
     v28 = (s32)v2 < 0 ? 0 : ((s32)v2 <= 41 ? (s32)v2 : 41),
