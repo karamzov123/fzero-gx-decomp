@@ -871,7 +871,7 @@ extern void fn_1_10138();
 extern void fn_1_8840(void);
 extern int fn_1_45730(char *, Sig_fn_1_45730_LoadResult *);
 extern u32 fn_1_45B2C(Sig_fn_1_45730_LoadResult *);
-extern void fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, u32, u32);
+extern s32 fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, s32, u32);
 extern void fn_1_45850(Sig_fn_1_45730_LoadResult *);
 extern void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam);
 extern void fn_1_862D4(int index, Vec3 *out);
@@ -2780,7 +2780,7 @@ typedef struct {
 
 extern int fn_1_45730(char *, Sig_fn_1_45730_LoadResult *);
 extern u32 fn_1_45B2C(Sig_fn_1_45730_LoadResult *);
-extern void fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, u32, u32);
+extern s32 fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, s32, u32);
 extern void fn_1_45850(Sig_fn_1_45730_LoadResult *);
 
 #endif  // GAME_MAIN_REL_LIVE_CAMERA_TYPES_H
@@ -3424,7 +3424,7 @@ typedef struct {
 extern u32 fn_1_A1588(Sig_ADXT_Stop_ADXTHandle *, u32);
 extern int fn_1_45730(char *, Sig_fn_1_45730_LoadResult *);
 extern u32 fn_1_45B2C(Sig_fn_1_45730_LoadResult *);
-extern void fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, u32, u32);
+extern s32 fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, s32, u32);
 extern void fn_1_45850(Sig_fn_1_45730_LoadResult *);
 extern u32 fn_1_107B8(Sig_fn_1_101D0_Fn_1_101D0_State *);
 extern void fn_1_862D4(s16, Vec3 *);
@@ -5359,7 +5359,7 @@ typedef struct {
 extern u32 fn_1_A1588(Sig_ADXT_Stop_ADXTHandle *, u32);
 extern int fn_1_45730(char *, Sig_fn_1_45730_LoadResult *);
 extern u32 fn_1_45B2C(Sig_fn_1_45730_LoadResult *);
-extern void fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, u32, u32);
+extern s32 fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, s32, u32);
 extern void fn_1_45850(Sig_fn_1_45730_LoadResult *);
 extern u32 fn_1_107B8(Sig_fn_1_101D0_Fn_1_101D0_State *);
 extern void fn_1_862D4(s16, Vec3 *);
