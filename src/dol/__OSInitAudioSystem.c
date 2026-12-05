@@ -3,7 +3,7 @@
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSTime.h>
 #include <dolphin/types.h>
-#include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 
 
 /* --- dol/OSSetArenaLo.c --- */
@@ -23,7 +23,6 @@ u32 OSAllocFromArenaHi(u32 size, u32 alignment);
 /* --- dol/OSAudioSystem.c --- */
 void *memcpy(void *dest, const void *src, size_t n);
 
-vu16 __DSPRegs[32] : FZGX_ADDR___DSPRegs;
 
 /* DSP startup program copied to the audio initialization buffer. */
 u8 DSPInitCode[128] = {

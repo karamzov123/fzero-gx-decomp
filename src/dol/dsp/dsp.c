@@ -1,7 +1,7 @@
 #include "types.h"
 #include <types.h>
 #include <dolphin/types.h>
-#include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 #include <dolphin/dsp.h>
 #include <dolphin/os.h>
 #include <dolphin/os/OSContext.h>
@@ -9,14 +9,12 @@
 
 
 u32 DSPCheckMailToDSP(void) {
-    return ((*(u16 *)0xCC005000 >> 15) & 0x1);  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
+    return (__DSPRegs[0] >> 15) & 1;
 }
 
 u32 DSPCheckMailFromDSP(void) {
-    return ((*(u16 *)0xCC005004 >> 15) & 0x1);  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
+    return (__DSPRegs[2] >> 15) & 1;
 }
-
-vu16 __DSPRegs[32] : FZGX_ADDR___DSPRegs;
 
 u32 DSPReadMailFromDSP() {
     u16 reg1;
@@ -84,10 +82,6 @@ struct dspMessages lbl_8012A848 __attribute__((aligned(8))) = {
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
 void OSRegisterVersion(const char *version);
-
-// Hardware or OS state can change asynchronously.
-volatile u16
-    __DSPRegs[32] : FZGX_ADDR___DSPRegs; // fzgx-allow: S2 SDK asynchronous state
 
 extern DSPTaskInfo *lbl_801A6BBC;
 extern DSPTaskInfo *lbl_801A6BB8;

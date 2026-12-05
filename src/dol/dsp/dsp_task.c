@@ -4,7 +4,7 @@
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/types.h>
-#include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 
 u32 DSPCheckMailToDSP(void);
 
@@ -18,7 +18,6 @@ void __DSP_exec_task(DSPTaskInfo *, DSPTaskInfo *);
 
 void __DSP_remove_task(DSPTaskInfo *task);
 
-vu16 __DSPRegs[32] : FZGX_ADDR___DSPRegs;
 
 void __DSP_exec_task(DSPTaskInfo *curr, DSPTaskInfo *next);
 

@@ -1,5 +1,5 @@
 #include "types.h"
-#include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 
 
 /* --- dol/fn_80028DD0.c --- */
@@ -35,7 +35,6 @@ Fn80028E48Data *fn_80028E48(Fn80028E48Data *data);
 
 /* --- dol/fn_80028E88.c --- */
 /* Hardware state can change asynchronously. */
-volatile u16 __DSPRegs[32] : FZGX_ADDR___DSPRegs;
 
 typedef struct Fn80028E88Data {
     u32 field0;

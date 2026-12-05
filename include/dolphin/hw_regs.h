@@ -10,6 +10,15 @@
 /* GX write-gather FIFO address. */
 #define GX_FIFO_BASE 0xCC008000u
 
+/* Audio interface and DSP register banks, indexed in their native widths. */
+#ifdef __MWERKS__
+vu32 __AIRegs[8] : FZGX_ADDR___AIRegs;
+vu16 __DSPRegs[32] : FZGX_ADDR___DSPRegs;
+#else
+extern vu32 __AIRegs[8];
+extern vu16 __DSPRegs[32];
+#endif
+
 /* OS low-memory globals as MWCC absolute objects (`T name : address;`): a read compiles to
    `lis rX, 0x8000; lwz rY, off(rX)` with no symbol or relocation, and the object is named, so it
    only aliases itself. MWCC accepts an identical redeclaration, so sources that still declare one

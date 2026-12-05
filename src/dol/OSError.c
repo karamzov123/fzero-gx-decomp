@@ -5,7 +5,7 @@
 #include <dolphin/os/OSThread.h>
 #include <dolphin/os/OSTime.h>
 #include <dolphin/types.h>
-#include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 
 typedef struct __va_list_struct {
     char gpr;
@@ -35,7 +35,6 @@ s32 OSDisableScheduler();
 
 s32 OSEnableScheduler();
 
-vu16 __DSPRegs[32] : FZGX_ADDR___DSPRegs;
 
 vu32 __DIRegs[16] : FZGX_ADDR___DIRegs;
 
