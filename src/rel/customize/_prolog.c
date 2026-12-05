@@ -7960,44 +7960,43 @@ static inline void dialog_cursor(s16 ctrl, u8 *choice) {
     } while (0)
 
 /* Draws the dialog text MSG with the current save slot name. */
-#define DIALOG_DRAW(MSGTBL, BUF)                                                           \
-    do {                                                                                   \
-        color = lbl_3_rodata_44__fzgx_offset_4;                                            \
-        fn_1_53BD8(&color, lbl_3_rodata_0__fzgx_offset_4, lbl_3_rodata_0__fzgx_offset_8, lbl_3_rodata_44__fzgx_offset_8, lbl_3_rodata_44__fzgx_offset_C, lbl_3_rodata_44__fzgx_offset_10);                          \
-        msg = MSGTBL[lbl_801A66B4];                                                        \
-        fn_1_4AEC0(1);                                                                     \
-        fn_1_4AEB4(lbl_3_rodata_44__fzgx_offset_18);                                                                  \
-        fn_1_49410();                                                                      \
-        fn_1_4955C(lbl_3_rodata_44__fzgx_offset_38, lbl_3_rodata_44__fzgx_offset_38);                                                          \
-        fn_1_4954C(lbl_3_rodata_44__fzgx_offset_2C);                                                                 \
-        fn_1_495C8(9);                                                                     \
-        fn_1_496FC(lbl_3_rodata_0__fzgx_offset_4, lbl_3_rodata_44__fzgx_offset_98);                                                        \
-        fn_1_4966C(lbl_3_rodata_44__fzgx_offset_1C, lbl_3_rodata_44__fzgx_offset_20);                                                           \
-        if (lbl_801A66B4 != 5) {                                                           \
-            fn_1_495B0(0x80000000);                                                        \
-            fn_1_49590(lbl_3_rodata_0__fzgx_offset_14);                                                              \
-            fn_1_4966C(lbl_3_rodata_44__fzgx_offset_1C, lbl_3_rodata_44__fzgx_offset_24);                                                       \
-        }                                                                                  \
-        fn_3_BFC(BUF, msg, lbl_3_data_15CC, lbl_3_data_E80[lbl_3_bss_2437C][lbl_801A66B4]);        \
-        fn_3_BFC(BUF, BUF, lbl_3_data_15CC, lbl_3_data_E80[lbl_3_bss_2437C][lbl_801A66B4]);        \
-        fn_3_BFC(BUF, BUF, lbl_3_data_15CC, lbl_3_data_E80[lbl_3_bss_2437C][lbl_801A66B4]);        \
-        fn_1_4A0D8(BUF);                                                                   \
-        fn_1_4AEC0(0);                                                                     \
-        fn_1_4AEB4(lbl_3_rodata_44__fzgx_offset_0);                                                                  \
-        fn_3_E64(&lbl_3_bss_6DD74);                                                        \
-    } while (0)
+static inline void fn_3_8A90_DialogDraw(char **table, char *buf) {
+    Sig_fn_1_53BD8_Fn153BD8Color color;
+    char *msg;
+    color = lbl_3_rodata_44__fzgx_offset_4;
+    fn_1_53BD8(&color, lbl_3_rodata_0__fzgx_offset_4, lbl_3_rodata_0__fzgx_offset_8, lbl_3_rodata_44__fzgx_offset_8, lbl_3_rodata_44__fzgx_offset_C, lbl_3_rodata_44__fzgx_offset_10);
+    msg = table[lbl_801A66B4];
+    fn_1_4AEC0(1);
+    fn_1_4AEB4(lbl_3_rodata_44__fzgx_offset_18);
+    fn_1_49410();
+    fn_1_4955C(lbl_3_rodata_44__fzgx_offset_38, lbl_3_rodata_44__fzgx_offset_38);
+    fn_1_4954C(lbl_3_rodata_44__fzgx_offset_2C);
+    fn_1_495C8(9);
+    fn_1_496FC(lbl_3_rodata_0__fzgx_offset_4, lbl_3_rodata_44__fzgx_offset_98);
+    fn_1_4966C(lbl_3_rodata_44__fzgx_offset_1C, lbl_3_rodata_44__fzgx_offset_20);
+    if (lbl_801A66B4 != 5) {
+        fn_1_495B0(0x80000000);
+        fn_1_49590(lbl_3_rodata_0__fzgx_offset_14);
+        fn_1_4966C(lbl_3_rodata_44__fzgx_offset_1C, lbl_3_rodata_44__fzgx_offset_24);
+    }
+    fn_3_BFC(buf, msg, lbl_3_data_15CC, lbl_3_data_E80[lbl_3_bss_2437C][lbl_801A66B4]);
+    fn_3_BFC(buf, buf, lbl_3_data_15CC, lbl_3_data_E80[lbl_3_bss_2437C][lbl_801A66B4]);
+    fn_3_BFC(buf, buf, lbl_3_data_15CC, lbl_3_data_E80[lbl_3_bss_2437C][lbl_801A66B4]);
+    fn_1_4A0D8(buf);
+    fn_1_4AEC0(0);
+    fn_1_4AEB4(lbl_3_rodata_44__fzgx_offset_0);
+    fn_3_E64(&lbl_3_bss_6DD74);
+}
+#define DIALOG_DRAW(MSGTBL, BUF) fn_3_8A90_DialogDraw(MSGTBL, BUF)
 
 static inline s32 customize_save_differs(fn_3_8A90_Save *save) {
     return memcmp(&lbl_3_bss_243C0, save, sizeof(fn_3_8A90_Save)) != 0;
 }
 
-/* WARNING: compiler-diff device, not original code: opt_lifetimes off (12 diff lines without: r23/r24 swap) */
-#pragma opt_lifetimes off
 void fn_3_8A90(void) {
     fn_3_8A90_State *state;
     s16 idx = lbl_3_bss_F0.index;
     s16 ctrl = lbl_3_bss_F0.controller;
-    char *msg;
     s32 ready;
     s16 result;
 
@@ -8005,7 +8004,6 @@ void fn_3_8A90(void) {
 
     lbl_3_bss_7EC04 = 1;
     if (lbl_3_bss_18__fzgx_offset_2 != 0) {
-        Sig_fn_1_53BD8_Fn153BD8Color color;
         char buf[0x400];
 
         DIALOG_INPUT({
@@ -8023,7 +8021,6 @@ void fn_3_8A90(void) {
         });
         DIALOG_DRAW(lbl_3_data_160, buf);
     } else if (lbl_3_bss_18__fzgx_offset_3 != 0) {
-        Sig_fn_1_53BD8_Fn153BD8Color color;
         char buf[0x400];
 
         DIALOG_INPUT({
@@ -8043,7 +8040,6 @@ void fn_3_8A90(void) {
         });
         DIALOG_DRAW(lbl_3_data_228, buf);
     } else if (lbl_3_bss_18__fzgx_offset_4 != 0) {
-        Sig_fn_1_53BD8_Fn153BD8Color color;
         char buf[0x400];
 
         DIALOG_INPUT({
@@ -8162,7 +8158,6 @@ void fn_3_8A90(void) {
         }
     }
 }
-#pragma opt_lifetimes reset
 /* fzgx:end fn_3_8A90 */
 
 /* fzgx:begin fn_3_968C */
@@ -9782,39 +9777,38 @@ void fzgx_bss_order(void) {
 #define data_unk_35C lbl_3_data_35C
 
 /* Draws the dialog text MSG with the current selection's suffix. */
-#define DIALOG_DRAW(MSGTBL, BUF)                                                           \
-    do {                                                                                   \
-        color = lbl_3_rodata_44__fzgx_offset_4;                                                           \
-        fn_1_53BD8(&color, lbl_3_rodata_0__fzgx_offset_4, lbl_3_rodata_0__fzgx_offset_8, lbl_3_rodata_44__fzgx_offset_8, lbl_3_rodata_44__fzgx_offset_C, lbl_3_rodata_44__fzgx_offset_10); \
-        msg = data_##MSGTBL[lbl_801A66B4];                                                     \
-        fn_1_4AEC0(1);                                                                     \
-        fn_1_4AEB4(lbl_3_rodata_44__fzgx_offset_18);                                                       \
-        fn_1_49410();                                                                      \
-        fn_1_4955C(lbl_3_rodata_44__fzgx_offset_38, lbl_3_rodata_44__fzgx_offset_38);                                      \
-        fn_1_4954C(lbl_3_rodata_44__fzgx_offset_2C);                                                       \
-        fn_1_495C8(9);                                                                     \
-        fn_1_496FC(lbl_3_rodata_0__fzgx_offset_4, lbl_3_rodata_44__fzgx_offset_98);                                       \
-        fn_1_4966C(lbl_3_rodata_44__fzgx_offset_1C, lbl_3_rodata_44__fzgx_offset_20);                                      \
-        if (lbl_801A66B4 != 5) {                                                           \
-            fn_1_495B0(0x80000000);                                                        \
-            fn_1_49590(lbl_3_rodata_0__fzgx_offset_14);                                                   \
-            fn_1_4966C(lbl_3_rodata_44__fzgx_offset_1C, lbl_3_rodata_44__fzgx_offset_24);                                  \
-        }                                                                                  \
-        fn_3_BFC(BUF, msg, lbl_3_data_15CC, lbl_3_data_E80[lbl_3_bss_2437C][lbl_801A66B4]);        \
-        fn_3_BFC(BUF, BUF, lbl_3_data_15CC, lbl_3_data_E80[lbl_3_bss_2437C][lbl_801A66B4]);        \
-        fn_3_BFC(BUF, BUF, lbl_3_data_15CC, lbl_3_data_E80[lbl_3_bss_2437C][lbl_801A66B4]);        \
-        fn_1_4A0D8(BUF);                                                                   \
-        fn_1_4AEC0(0);                                                                     \
-        fn_1_4AEB4(lbl_3_rodata_44__fzgx_offset_0);                                                       \
-        fn_3_E64(&lbl_3_bss_6DD74);                                                        \
-    } while (0)
+static inline void fn_3_A12C_DialogDraw(char **table, char *buf) {
+    Sig_fn_1_53BD8_Fn153BD8Color color;
+    char *msg;
+    color = lbl_3_rodata_44__fzgx_offset_4;
+    fn_1_53BD8(&color, lbl_3_rodata_0__fzgx_offset_4, lbl_3_rodata_0__fzgx_offset_8, lbl_3_rodata_44__fzgx_offset_8, lbl_3_rodata_44__fzgx_offset_C, lbl_3_rodata_44__fzgx_offset_10);
+    msg = table[lbl_801A66B4];
+    fn_1_4AEC0(1);
+    fn_1_4AEB4(lbl_3_rodata_44__fzgx_offset_18);
+    fn_1_49410();
+    fn_1_4955C(lbl_3_rodata_44__fzgx_offset_38, lbl_3_rodata_44__fzgx_offset_38);
+    fn_1_4954C(lbl_3_rodata_44__fzgx_offset_2C);
+    fn_1_495C8(9);
+    fn_1_496FC(lbl_3_rodata_0__fzgx_offset_4, lbl_3_rodata_44__fzgx_offset_98);
+    fn_1_4966C(lbl_3_rodata_44__fzgx_offset_1C, lbl_3_rodata_44__fzgx_offset_20);
+    if (lbl_801A66B4 != 5) {
+        fn_1_495B0(0x80000000);
+        fn_1_49590(lbl_3_rodata_0__fzgx_offset_14);
+        fn_1_4966C(lbl_3_rodata_44__fzgx_offset_1C, lbl_3_rodata_44__fzgx_offset_24);
+    }
+    fn_3_BFC(buf, msg, lbl_3_data_15CC, lbl_3_data_E80[lbl_3_bss_2437C][lbl_801A66B4]);
+    fn_3_BFC(buf, buf, lbl_3_data_15CC, lbl_3_data_E80[lbl_3_bss_2437C][lbl_801A66B4]);
+    fn_3_BFC(buf, buf, lbl_3_data_15CC, lbl_3_data_E80[lbl_3_bss_2437C][lbl_801A66B4]);
+    fn_1_4A0D8(buf);
+    fn_1_4AEC0(0);
+    fn_1_4AEB4(lbl_3_rodata_44__fzgx_offset_0);
+    fn_3_E64(&lbl_3_bss_6DD74);
+}
+#define DIALOG_DRAW(MSGTBL, BUF) fn_3_A12C_DialogDraw(data_##MSGTBL, BUF)
 
-/* WARNING: compiler-diff device, not original code: opt_lifetimes off (12 diff lines without: r24/r25 swap) */
-#pragma opt_lifetimes off
 void fn_3_A12C(void) {
     s16 idx;
     s16 ctrl;
-    char *msg;
     s32 result;
     s32 ready;
     s32 differ;
@@ -9822,7 +9816,6 @@ void fn_3_A12C(void) {
     ctrl = lbl_3_bss_F0.controller;
 
     if (lbl_3_bss_18__fzgx_offset_2 != 0) {
-        Sig_fn_1_53BD8_Fn153BD8Color color;
         char buf[0x400];
 
         DIALOG_INPUT({
@@ -9841,7 +9834,6 @@ void fn_3_A12C(void) {
         });
         DIALOG_DRAW(unk_160, buf);
     } else if (lbl_3_bss_18__fzgx_offset_3 != 0) {
-        Sig_fn_1_53BD8_Fn153BD8Color color;
         char buf[0x400];
 
         DIALOG_INPUT({
@@ -9861,7 +9853,6 @@ void fn_3_A12C(void) {
         });
         DIALOG_DRAW(unk_2E4, buf);
     } else if (lbl_3_bss_18__fzgx_offset_4 != 0) {
-        Sig_fn_1_53BD8_Fn153BD8Color color;
         char buf[0x400];
 
         DIALOG_INPUT({
@@ -9961,7 +9952,6 @@ void fn_3_A12C(void) {
         }
     }
 }
-#pragma opt_lifetimes reset
 /* fzgx:end fn_3_A12C */
 
 /* fzgx:begin fn_3_AC4C */
