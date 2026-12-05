@@ -4030,10 +4030,7 @@ u16 lbl_1_bss_6F23C__fzgx_offset_4;
 u8 lbl_1_bss_6F23C__fzgx_offset_6;
 u8 fzgx_obj_lbl_1_bss_6F243;
 u32 lbl_1_bss_6F244__fzgx_offset_0[2];
-u16 lbl_1_bss_6F244__fzgx_offset_8;
-u8 lbl_1_bss_6F244__fzgx_offset_A;
-u16 lbl_1_bss_6F244__fzgx_offset_C;
-u32 lbl_1_bss_6F244__fzgx_offset_10[28];
+CounterPair lbl_1_bss_6F244__fzgx_offset_8[60];
 s8 lbl_1_bss_6F2C4;
 
 #pragma section code_type ".fzgxpool"
@@ -4074,15 +4071,10 @@ static void fn_1_A2FC8_fzgx_bss_layout(void) {
     s = fzgx_obj_lbl_1_bss_6F243;
     s = *(u8 *)&lbl_1_bss_6F244__fzgx_offset_0;
     s = *(u8 *)&lbl_1_bss_6F244__fzgx_offset_8;
-    s = lbl_1_bss_6F244__fzgx_offset_A;
-    s = *(u8 *)&lbl_1_bss_6F244__fzgx_offset_C;
-    s = *(u8 *)&lbl_1_bss_6F244__fzgx_offset_10;
     s = lbl_1_bss_6F2C4;
 }
 #pragma section code_type ".text"
 
-/* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 20 disassembly lines (sound/fn_1_A2FC8.c) */
-#pragma opt_common_subs off
 static inline f32 fn_1_A2FC8_clamp(f32 x, f32 hi, f32 lo)
 {
     return x < lo ? lo : (x > hi ? hi : x);
@@ -4115,7 +4107,7 @@ void fn_1_A2FC8(s32 arg0, f32 arg1, u32 unused2, u32 unused3, u32 unused4) {
         /* fzgx-allow: S1 no sound assigned: join the shared counter-update tail */
         goto tail;
     }
-    if (((CounterPair *)&lbl_1_bss_6F244__fzgx_offset_8)[id].unk_0 != 0) {
+    if (lbl_1_bss_6F244__fzgx_offset_8[id].unk_0 != 0) {
         /* fzgx-allow: S1 already counting: join the shared counter-update tail */
         goto tail;
     }
@@ -4146,18 +4138,12 @@ void fn_1_A2FC8(s32 arg0, f32 arg1, u32 unused2, u32 unused3, u32 unused4) {
 
 tail:
     /* fzgx-allow: S1 shared tail reached from three exits */
-    {
-        s32 k = id * 2;
-        s8 *p = (s8 *)&lbl_1_bss_6F244__fzgx_offset_8;
-
-        p[k] = ((*((k) + p)) + 1);
-        p[k + 1] = 0;
-        if (p[k] > 6) {
-            p[k] = 0;
-        }
+    lbl_1_bss_6F244__fzgx_offset_8[id].unk_0++;
+    lbl_1_bss_6F244__fzgx_offset_8[id].unk_1 = 0;
+    if (lbl_1_bss_6F244__fzgx_offset_8[id].unk_0 > 6) {
+        lbl_1_bss_6F244__fzgx_offset_8[id].unk_0 = 0;
     }
 }
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_A2FC8 */
 
 /* fzgx:begin fn_1_A31E4 */
