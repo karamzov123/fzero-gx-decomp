@@ -385,19 +385,6 @@ void fn_1_9EDE8(BackgroundQuad *arg0) {
     FIFO(1.0f);
 }
 
-typedef struct { f32 x, y, z, w; } Vec4;
-
-struct fn_1_9F164_Arg0 {
-    f32 unk_0;
-    f32 unk_4;
-    Vec4 unk_8[3];
-    u32 unk_38;
-    u32 unk_3C;
-};
-
-#include "dolphin/hw_regs.h"
-#define XF_PUT(v) (*(volatile f32 *)GX_FIFO_BASE = (f32)(v))  /* volatile: hardware port */
-
 extern s32 fn_1_54E34(void *, f32);
 extern void fn_800736C0();
 extern void fn_8003462C(u32, u32, u32);
@@ -406,81 +393,65 @@ extern void lbl_8006DFC4(void *);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
 extern void lbl_8006DB30(void);
 
-#pragma opt_propagation off
-void fn_1_9F164(struct fn_1_9F164_Arg0 *arg0, f32 arg1) {
-    u32 v0;
-    f32 v1;
-    f32 v5;
-    f32 v4;
-    f32 loc_3C[3];
-    f32 loc_30[3];
-    f32 loc_24[3];
-    f32 loc_18[3];
-    f32 loc_C[3];
-    u32 loc_8;
-    void * lab_t0;
-    loc_C[0] = arg0->unk_8[0].w;
-    loc_C[1] = arg0->unk_8[1].w;
-    loc_C[2] = arg0->unk_8[2].w;
-    v0 = arg0->unk_38;
-    if ((v0 & 0x2) != 0) {
-        v1 = arg0->unk_4;
+void fn_1_9F164(BackgroundQuad *quad) {
+    f32 pos[3];
+    f32 radius;
+    f32 v[4][3];
+    u32 color;
+    f32 neg;
+    f32 size;
+
+    pos[0] = quad->mtx[0][3];
+    pos[1] = quad->mtx[1][3];
+    pos[2] = quad->mtx[2][3];
+    if (quad->flags & 2) {
+        radius = quad->height;
     } else {
-        v1 = arg0->unk_0;
+        radius = quad->width;
     }
-    if ((v0 & 0x4) == 0 && fn_1_54E34(loc_C, v1) == 0) {
-        arg0->unk_38 |= 1;
+    if (!(quad->flags & 4) && fn_1_54E34(pos, radius) == 0) {
+        quad->flags |= 1;
     } else {
-        arg0->unk_38 &= ~1;
-        loc_8 = arg0->unk_3C;
-        fn_800736C0(0, &loc_8);
+        quad->flags &= ~1;
+        color = quad->color.word;
+        fn_800736C0(0, &color);
         fn_8003462C(0x90, 0, 8);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
         fn_8003462C(0x80, 0, 4);
-        v4 = arg0->unk_0;
-        v5 = -v4;
+        size = quad->width;
+        neg = -size;
         lbl_8006DAEC();
-        lbl_8006DFC4(&arg0->unk_8[0]);
-        lbl_8006E1D8((lab_t0 = loc_18), v5, v5, 0.0f);
-        lab_t0 = loc_24;
-        lbl_8006E1D8(lab_t0, v4, v5, 0.0f);
-        lab_t0 = loc_30;
-        lbl_8006E1D8(lab_t0, v4, v4, 0.0f);
-        lab_t0 = loc_3C;
-        lbl_8006E1D8(lab_t0, v5, v4, 0.0f);
+        lbl_8006DFC4(quad->mtx);
+        lbl_8006E1D8(v[0], neg, neg, 0.0f);
+        lbl_8006E1D8(v[1], size, neg, 0.0f);
+        lbl_8006E1D8(v[2], size, size, 0.0f);
+        lbl_8006E1D8(v[3], neg, size, 0.0f);
         lbl_8006DB30();
-        XF_PUT(loc_18[0]);
-        XF_PUT(loc_18[1]);
-        XF_PUT(loc_18[2]);
-        XF_PUT(0.0f);
-        XF_PUT(0.0f);
-        XF_PUT(loc_24[0]);
-        XF_PUT(loc_24[1]);
-        XF_PUT(loc_24[2]);
-        XF_PUT(1.0f);
-        XF_PUT(0.0f);
-        XF_PUT(loc_30[0]);
-        XF_PUT(loc_30[1]);
-        XF_PUT(loc_30[2]);
-        XF_PUT(1.0f);
-        XF_PUT(1.0f);
-        XF_PUT(loc_3C[0]);
-        XF_PUT(loc_3C[1]);
-        XF_PUT(loc_3C[2]);
-        XF_PUT(0.0f);
-        XF_PUT(1.0f);
+        GXPosition3f32(v[0][0], v[0][1], v[0][2]);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(v[1][0], v[1][1], v[1][2]);
+        GXTexCoord2f32(1.0f, 0.0f);
+        GXPosition3f32(v[2][0], v[2][1], v[2][2]);
+        GXTexCoord2f32(1.0f, 1.0f);
+        GXPosition3f32(v[3][0], v[3][1], v[3][2]);
+        GXTexCoord2f32(0.0f, 1.0f);
     }
 }
-#pragma opt_propagation reset
 
 #include "dolphin/gx.h"
 
