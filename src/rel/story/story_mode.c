@@ -1,5 +1,6 @@
 #include "types.h"
 #include "font.h"
+#include "game/pad.h"
 
 /* one scenario trigger: type 0..3 are conditions, 4 is an action, 5 ends the list */
 typedef struct StoryTrigger {
@@ -4306,7 +4307,6 @@ void fn_7_520(void) {
 /* fzgx:end fn_7_520 */
 
 /* fzgx:begin fn_7_72C */
-/* WARNING: compiler-diff device, not original code (carried from main: the pad reads index through the (*(StoryProgress **)&lbl_7_bss_10) view, which makes MWCC reload the pointer and keep the field base apart for the lhzx) */
 void fn_7_72C(void) {
     s32 delta = 0;
 
@@ -4363,11 +4363,11 @@ void fn_7_72C(void) {
     } else if (lbl_7_bss_4 == 0) {
         switch (lbl_7_bss_30) {
         case 1:
-            if (((lbl_1_bss_9F8[(*(StoryProgress **)&lbl_7_bss_10)->port].unk_10 >> 1) & 1) || ((lbl_1_bss_9F8[(*(StoryProgress **)&lbl_7_bss_10)->port].unk_12 >> 1) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_12, 1)) {
                 lbl_7_bss_34[1] = 15;
                 delta = 1;
                 lbl_7_bss_34[0] = 0;
-            } else if ((lbl_1_bss_9F8[lbl_7_bss_10->port].unk_10 & 1) || (lbl_1_bss_9F8[lbl_7_bss_10->port].unk_12 & 1)) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_12, 0)) {
                 lbl_7_bss_34[0] = 15;
                 delta = -1;
                 lbl_7_bss_34[1] = 0;
@@ -4386,7 +4386,7 @@ void fn_7_72C(void) {
                 fn_1_A2D84(0xA9010000);
             }
             lbl_7_bss_10->chapter += delta;
-            if (((lbl_1_bss_9F8[lbl_7_bss_10->port].buttons >> 8) & 1) && fn_1_F9CA0(0, lbl_7_bss_10->chapter) != 0) {
+            if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].buttons, 8) && fn_1_F9CA0(0, lbl_7_bss_10->chapter) != 0) {
                 if (lbl_7_bss_10->chapter > 0 && fn_1_F9CA0(1, lbl_7_bss_10->chapter) != 0) {
                     lbl_7_data_12E78 = 2;
                     lbl_7_bss_2C = -10;
@@ -4403,7 +4403,7 @@ void fn_7_72C(void) {
                     fn_1_A2D84(0xA9010100);
                     lbl_1_bss_6EAB4 |= 0x24;
                 }
-            } else if ((lbl_1_bss_9F8[lbl_7_bss_10->port].buttons >> 9) & 1) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].buttons, 9)) {
                 *(u32 *)(lbl_1_bss_8B3A0 + 0x94) = 0;
                 lbl_7_bss_4 = 0x20;
                 fn_1_4A00(0, 0x1E, lbl_7_bss_1C);
@@ -4413,18 +4413,18 @@ void fn_7_72C(void) {
             }
             break;
         case 2:
-            if ((((lbl_1_bss_9F8[(*(StoryProgress **)&lbl_7_bss_10)->port].unk_10 >> 1) & 1) || ((lbl_1_bss_9F8[(*(StoryProgress **)&lbl_7_bss_10)->port].unk_12 >> 1) & 1)) &&
+            if ((PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_12, 1)) &&
                 lbl_7_bss_10->difficulty < 2 && fn_1_F9CA0(lbl_7_bss_10->difficulty + 1, lbl_7_bss_10->chapter) != 0) {
                 lbl_7_bss_10->difficulty++;
                 lbl_7_bss_C = 0;
                 fn_1_A2D84(0xA9010000);
-            } else if (((lbl_1_bss_9F8[(*(StoryProgress **)&lbl_7_bss_10)->port].unk_10 & 1) || (lbl_1_bss_9F8[(*(StoryProgress **)&lbl_7_bss_10)->port].unk_12 & 1)) &&
+            } else if ((PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_12, 0)) &&
                        lbl_7_bss_10->difficulty > 0 && fn_1_F9CA0(lbl_7_bss_10->difficulty - 1, lbl_7_bss_10->chapter) != 0) {
                 lbl_7_bss_10->difficulty--;
                 lbl_7_bss_C = 0;
                 fn_1_A2D84(0xA9010000);
             }
-            if ((lbl_1_bss_9F8[lbl_7_bss_10->port].buttons >> 8) & 1) {
+            if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].buttons, 8)) {
                 lbl_7_bss_30 = 3;
                 lbl_7_bss_4 = 0x20;
                 lbl_7_bss_2C = -10;
@@ -4432,7 +4432,7 @@ void fn_7_72C(void) {
                 fn_1_A2D84(0xA9010100);
                 lbl_7_bss_C = 0;
                 lbl_1_bss_6EAB4 |= 0x24;
-            } else if ((lbl_1_bss_9F8[(*(StoryProgress **)&lbl_7_bss_10)->port].buttons >> 9) & 1) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].buttons, 9)) {
                 lbl_7_bss_2C = -10;
                 lbl_7_data_12E78 = 1;
                 fn_1_A2D84(0xA9010200);
@@ -5108,12 +5108,8 @@ s32 fn_7_2384(GameTask *task) {
 /* fzgx:end fn_7_2384 */
 
 /* fzgx:begin fn_7_23A8 */
-/* WARNING: compiler-diff device, not original code (carried from main: opt_propagation off keeps the pad table base + 8 apart from the index for the lhzx) */
-#pragma opt_propagation off
 s32 fn_7_23A8(void) {
     u8 *state = fn_1_40B14();
-    u8 *tbl;
-    u16 buttons;
 
     switch (state[0]) {
     case 1:
@@ -5123,9 +5119,8 @@ s32 fn_7_23A8(void) {
         state[0] = 2;
         return 4;
     case 2:
-        tbl = (u8 *)lbl_1_bss_9F8 + 8;
-        buttons = *(u16 *)(tbl + lbl_7_bss_10->port * 20);
-        if (((buttons >> 9) & 1) || ((buttons >> 8) & 1) || ((buttons >> 12) & 1)) {
+        if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].buttons, 9) || PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].buttons, 8) ||
+            PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].buttons, 12)) {
             state[0] = 3;
             lbl_7_bss_8 = 10;
         }
@@ -5141,8 +5136,6 @@ s32 fn_7_23A8(void) {
     }
     return 0;
 }
-
-#pragma opt_propagation reset
 /* fzgx:end fn_7_23A8 */
 
 /* fzgx:begin fn_7_24D8 */
