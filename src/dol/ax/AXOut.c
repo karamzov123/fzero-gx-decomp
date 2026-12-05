@@ -1,5 +1,6 @@
 #include "types.h"
 #include "dolphin/os/OSTime.h"
+#include "dolphin/os/OSThread.h"
 
 typedef struct DSPTaskInfo DSPTaskInfo;
 typedef void (*DSPCallback)(DSPTaskInfo *task);
@@ -55,6 +56,7 @@ extern u16 lbl_801A64F0[4];
 /* AI/DSP interrupt callbacks read and update this AXOut state variable asynchronously. */
 /* The DSP callback updates this flag asynchronously while the wait spins. */
 /* AI/DSP interrupt callbacks update this AXOut state variable asynchronously. */
+OSThreadQueue __AXOutThreadQueue;
 volatile u32 lbl_801A6B2C; /* fzgx-allow: S2 SDK asynchronous state */
 u32 lbl_801A6B28;
 volatile s32 lbl_801A6B24; /* fzgx-allow: S2 SDK asynchronous state */
@@ -62,7 +64,6 @@ u32 lbl_801A6B20;
 volatile OSTime lbl_801A6B18; /* fzgx-allow: S2 SDK asynchronous state */
 volatile u32 lbl_801A6B14; /* fzgx-allow: S2 SDK asynchronous state */
 volatile u32 lbl_801A6B10; /* fzgx-allow: S2 SDK asynchronous state */
-extern u8 lbl_801A6B30[8];
 
 extern OSTime OSGetTime(void);
 extern u32 DSPCheckMailToDSP(void);
@@ -78,8 +79,8 @@ extern u32 fn_8002123C(u32, u32);
 extern u32 fn_800224E4(void);
 extern u32 fn_800235D4(void);
 extern void fn_80028E88(void *);
-extern u32 OSWakeupThread(u32);
-extern void OSInitThreadQueue(void *);
+extern void OSWakeupThread(OSThreadQueue *queue);
+extern void OSInitThreadQueue(OSThreadQueue *queue);
 extern s32 fn_80028DD0(void);
 extern void DSPInit(void);
 extern void DSPAddTask(void *);
@@ -157,7 +158,7 @@ void fn_80021B2C(DSPTaskInfo *task) {
 
 void cbForCancelAllSync(void) {
     lbl_801A6B28 = 1;
-    OSWakeupThread((u32)&lbl_801A6B30);
+    OSWakeupThread(&__AXOutThreadQueue);
 }
 
 void fn_80021BB0(void) {
@@ -177,7 +178,7 @@ void fn_80021BB0(void) {
 
     lbl_801A6B24 = 0;
     lbl_801A6B28 = 0;
-    OSInitThreadQueue(lbl_801A6B30);
+    OSInitThreadQueue(&__AXOutThreadQueue);
     if (!fn_80028DD0()) {
         DSPInit();
     }
@@ -220,7 +221,7 @@ void fn_80021C7C(void) {
 extern u32 AIStopDMA(void);
 extern u32 OSDisableInterrupts(void);
 extern u32 OSRestoreInterrupts(u32);
-extern u32 OSSleepThread(u32);
+extern void OSSleepThread(OSThreadQueue *queue);
 extern u32 fn_80028E48(u32);
 
 void fn_80021FBC(void) {
@@ -230,7 +231,7 @@ void fn_80021FBC(void) {
     lbl_801A6B20 = 0;
     v0 = t0;
     fn_80028E48((u32)&task);
-    OSSleepThread((u32)&lbl_801A6B30);
+    OSSleepThread(&__AXOutThreadQueue);
     AIStopDMA();
     OSRestoreInterrupts(v0);
 }

@@ -27970,42 +27970,6 @@
     "unit_size": 8,
     "unit_start": 2149214688
   },
-  "main:lbl_801A6B30": {
-    "address": 2149215024,
-    "align": 16,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_801A6B30",
-        "path": "src/dol/cbForCancelAllSync.c"
-      },
-      {
-        "declaration": "u8 lbl_801A6B30[8]",
-        "path": "src/dol/fn_80021BB0.c"
-      },
-      {
-        "declaration": "u32 lbl_801A6B30",
-        "path": "src/dol/fn_80021FBC.c"
-      }
-    ],
-    "definition": "u8 lbl_801A6B30[8]",
-    "method": "opaque-bss-header-mismatch",
-    "module": "main",
-    "references": [
-      "cbForCancelAllSync",
-      "fn_80021BB0",
-      "fn_80021FBC"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-    "size": 8,
-    "source": "dol/data/lbl_801A6B30.c",
-    "symbol": "lbl_801A6B30",
-    "unit_align": 16,
-    "unit_size": 8,
-    "unit_start": 2149215024
-  },
   "main:lbl_801A6D30": {
     "address": 2149215536,
     "align": 16,
