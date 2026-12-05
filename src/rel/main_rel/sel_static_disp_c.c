@@ -2683,28 +2683,16 @@ typedef struct {
     fn_1_14B500_Record unk_D4[30];
 } fn_1_14B500_Setup;
 
-/* local view of one 0x38-byte entry of lbl_1_bss_8EF68 */
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u8 pad_8[0x10];
-    u16 unk_18;
-    u8 unk_1A;
-    u8 unk_1B;
-    u8 unk_1C;
-    u8 pad_1D[0x1B];
-} fn_1_14B500_Entry;
-
 
 void fn_1_14B500(void) {
     s32 i;
-    fn_1_14B500_Entry *e;
+    RankEntry *e;
     fn_1_14B500_Record *rec;
     s32 flag;
 
     /* copy the first 10 seats of the list at +0xE and fields of their records */
     for (i = 0; i < 10; i++) {
-        e = &((fn_1_14B500_Entry *)&lbl_1_bss_8EF68)[i];
+        e = &lbl_1_bss_8EF68.entries[i];
         e->unk_1A = ((fn_1_14B500_Setup *)&lbl_1_bss_3C30)->unk_E[i];
         rec = &((fn_1_14B500_Setup *)&lbl_1_bss_3C30)->unk_D4[e->unk_1A];
         e->unk_0 = rec->unk_24[((fn_1_14B500_Setup *)&lbl_1_bss_3C30)->unk_A7];

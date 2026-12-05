@@ -2522,3 +2522,13 @@ GC/1.3.2 objects before poolfix. Zero-only definitions and the pool rules are se
 probe still rejects ranking's BSS because a 0x230-byte compiler definition describes only part of the retail
 0x478-byte object. Title and customize also have shared external references or sections split across code
 owners; their current maps were retained instead of moving storage on the strength of a checksum alone.
+
+### Share the ranking BSS record with the results display
+
+`ranking.c` clears/copies ten 0x38-byte entries, `fn_1_14B500` writes those same entries, and
+`fn_1_144F40` reads the records with the same stride. They now use the same declaration as the native
+BSS definition at `lbl_1_bss_8EF68`. The remaining 0x248 bytes are still unrecovered storage, not inferred
+entries or known padding. This makes ranking's compiler declaration cover the full 0x478-byte symbol,
+removing the separate tail declaration and its primer access. The ownership probe now reaches external
+reference validation for ranking's BSS rather than rejecting its extent. No split moved: ranking still
+needs section-base handling for the neighboring BSS symbols and separate `.rodata` recovery at 0xD900.

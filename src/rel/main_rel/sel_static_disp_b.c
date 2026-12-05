@@ -540,21 +540,6 @@ typedef struct {
 /* fn_1_144F40 */
 typedef struct {
     u32 unk_0;
-    u32 unk_4;
-    u8 unk_8[0x10];
-    u16 unk_18;
-    u8 unk_1A;
-    u8 unk_1B;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 unk_1F;
-    u8 pad_20[0x18];
-} Entry;
-
-/* fn_1_144F40 */
-typedef struct {
-    u32 unk_0;
     u16 unk_4;
     u8 pad_6[2];
     u8 unk_8;
@@ -2757,7 +2742,6 @@ void fn_1_144EE8(void) {
 
 /* fzgx:begin fn_1_144F40 */
 #define lbl_1_bss_3C30 (*(Setup *)&lbl_1_bss_3C30)
-#define lbl_1_bss_8EF68 ((Entry *)&lbl_1_bss_8EF68)
 #define lbl_1_bss_960 (*(s16 *)&lbl_1_bss_960)
 #define lbl_1_rodata_26F8 (*(const FontDrawPacket *)&lbl_1_rodata_26F8)
 /* one results row: the layout fn_1_145C6C .. fn_1_1498B8 read */
@@ -2842,7 +2826,7 @@ void fn_1_144F40(s32 mode, u8 *arg1) {
     Row *row = &rowbuf;
     FontDrawPacket packet;
     s32 i;
-    Entry *e;
+    RankEntry *e;
     Record *rec;
     s32 idx;
     u32 left;
@@ -2909,9 +2893,9 @@ void fn_1_144F40(s32 mode, u8 *arg1) {
             if (!in_range(row, 9)) {
                 continue;
             }
-            e = &lbl_1_bss_8EF68[row->unk_20];
+            e = &lbl_1_bss_8EF68.entries[row->unk_20];
             row->unk_24 = e->unk_1B;
-            row->unk_28 = e->unk_8;
+            row->unk_28 = e->name;
             row->unk_30 = e->unk_0;
             row->unk_3C = e->unk_4;
             row->unk_40 = e->unk_18;
@@ -2999,7 +2983,6 @@ void fn_1_144F40(s32 mode, u8 *arg1) {
     fn_1_52088();
 }
 #undef lbl_1_bss_3C30
-#undef lbl_1_bss_8EF68
 #undef lbl_1_bss_960
 #undef lbl_1_rodata_26F8
 #undef MIN

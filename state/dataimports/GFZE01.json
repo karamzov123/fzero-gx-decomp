@@ -34383,37 +34383,6 @@
     "unit_size": 72,
     "unit_start": 585504
   },
-  "main_rel:lbl_1_bss_8EF68": {
-    "address": 585576,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "Obj_1_bss_8EF68 lbl_1_bss_8EF68",
-        "path": "include/rel/main_rel/sel_static_disp.h"
-      },
-      {
-        "declaration": "fn_1_14B500_Entry lbl_1_bss_8EF68[]",
-        "path": "src/rel/main_rel/sel_static_disp.c"
-      }
-    ],
-    "definition": "Obj_1_bss_8EF68 lbl_1_bss_8EF68",
-    "method": "declared-bss",
-    "module": "main_rel",
-    "references": [
-      "fn_1_144F40",
-      "fn_1_14B500"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 1144,
-    "sha256": "7f079a43b601f72ccb08113d0e16422786f18f27e3e2c01d88e1b24b3b239f12",
-    "size": 1144,
-    "source": "rel/main_rel/data/lbl_1_bss_8EF68.c",
-    "symbol": "lbl_1_bss_8EF68",
-    "unit_align": 8,
-    "unit_size": 1144,
-    "unit_start": 585576
-  },
   "main_rel:lbl_1_bss_8F3E0": {
     "address": 586720,
     "align": 32,
