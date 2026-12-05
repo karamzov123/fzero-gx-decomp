@@ -1745,10 +1745,10 @@ void fn_1_1375C0(u32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4) {
     {
         f32 first = panel_ratio(lbl_1_rodata_85F4, lbl_1_rodata_8B28 * (100 - value));
         f32 x = arg1;
-        struct { f32 value; } width;
-        width.value = p->w - lbl_1_rodata_8638;
+        f32 width;
+        width = p->w - lbl_1_rodata_8638;
         fzgx_live = p->x;
-        position = (first + (x + fzgx_live) + panel_ratio(lbl_1_rodata_85F4, width.value * value));
+        position = (first + (x + fzgx_live) + panel_ratio(lbl_1_rodata_85F4, width * value));
     }
     draw = *(PanelPacket *)lbl_1_rodata_26F8;
     draw.id = 0x9A0B;
