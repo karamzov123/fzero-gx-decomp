@@ -1465,13 +1465,6 @@ struct fn_10_15B20_lbl_1_bss_8B3A0 {
     s16 unk_90;
 };
 /* fn_10_1615C */
-typedef struct FontParams {
-    u8 unk_00[0x30];
-    u32 unk_30;
-    f32 unk_34;
-    u8 unk_38[0x58 - 0x38];
-} FontParams;
-/* fn_10_1615C */
 struct fn_10_1615C_Copy88 { u32 a[22]; };
 /* fn_10_1615C */
 typedef struct { u8 field_0; u8 field_1; u16 field_2; u8 field_4; u8 pad_5[3]; u8 field_8; u8 field_9; u16 field_a; u8 field_c[3]; u8 field_f; u8 field_10; u8 field_11; u8 field_12; u8 pad_13; u16 field_14; u8 pad_16[2]; u16 field_18; u8 pad_1a[6]; } Sig_fn_1_128E8C_FnData;
@@ -3699,7 +3692,7 @@ extern void fn_1_14108C(s16, s32, s32);
 extern void fn_1_141614(s16);
 extern void fn_1_141754(s32, s32);
 extern void fn_1_1418EC(s32, s32);
-extern s32 fn_1_4E724(FontParams *arg);
+extern s32 fn_1_4E724(FontDrawPacket *arg);
 extern void fn_1_494CC(u8);
 extern s32 fn_1_156218(u32,void *,void *,void *);
 extern void fn_1_128E8C(u32, fn_10_17E44_Sig_fn_1_128E8C_FnData *);
@@ -5469,7 +5462,7 @@ void fn_10_10E34(void) {
     xs[0] = (fn_1_A5DC4() ? 72 : 88) + 8;
     xs[1] = 640.0f - (fn_1_A5DC4() ? 72 : 88) - 8.0f;
     for (i = 0; i < 2; i++) {
-        packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
+        packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
         packet.image = 0x12;
         packet.x = xs[i];
         packet.y = 366.0f;
@@ -5484,7 +5477,7 @@ void fn_10_10E34(void) {
         fn_1_4F734(&packet);
         for (j = 0; j < 3; j++) {
             scale = (f32)(0.76f * j) + 0.76f * (lbl_801A66A0 % 60) / 60.0f;
-            packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
+            packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
             packet.image = 0x9A18;
             packet.x = xs[i];
             packet.y = 366.0f;
@@ -5513,34 +5506,34 @@ void fn_10_10E34(void) {
 
 
 static void sel_draw_radar_rings(void) {
-    SelTextParams params;
+    FontDrawPacket params;
     s32 i;
     f32 t;
     static const SelRGBA black = {0x00, 0x00, 0x00, 0xFF};
 
-    params = (*((SelTextParams *)&lbl_1_rodata_26F8));
-    params.kind = 0x12;
+    params = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    params.image = 0x12;
     params.x = 320.0f;
     params.y = 240.0f;
     params.scale_x *= 80.0f;
     params.scale_y *= 60.16f;
-    params.unk_C = 90.0f;
-    params.unk_30 = 10;
-    *(SelRGBA *)&params.color = black;
-    fn_1_4E724( (FontParams *)(SelTextParams *)(&params));
+    params.z = 90.0f;
+    params.flags = 10;
+    *(SelRGBA *)params.color = black;
+    fn_1_4E724(&params);
 
     for (i = 0; i < 3; i++) {
         t = (f32)(0.76f * i) + 0.76f * (lbl_801A66A0 % 60) / 60.0f;
-        params = (*((SelTextParams *)&lbl_1_rodata_26F8));
-        params.kind = 0x9A18;
+        params = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+        params.image = 0x9A18;
         params.x = 280.0f;
         params.y = 240.0f;
         params.scale_x *= 5.7f * t;
         params.scale_y *= 4.5f * t;
-        params.unk_2A = 0xEEE;
-        params.unk_30 = 10;
-        params.unk_2C = 0.707f;
-        fn_1_4E724( (FontParams *)(SelTextParams *)(&params));
+        params.rotation_y = 0xEEE;
+        params.flags = 10;
+        params.alpha = 0.707f;
+        fn_1_4E724(&params);
     }
 }
 /* fzgx:end fn_10_10E34 */
@@ -7304,7 +7297,7 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
         pkt.alpha = 0.8f;
         pkt.image = lbl_10_rodata_158[index];
     }
-    fn_1_4E724((FontParams *)&pkt);
+    fn_1_4E724(&pkt);
 
     color = bannerColor;
     y = 38;
@@ -7394,7 +7387,7 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
         pkt.x = y + 10;
         pkt.y = 139.0f;
         *(SelRGBA *)pkt.color = recordBoxColor;
-        fn_1_4E724((FontParams *)&pkt);
+        fn_1_4E724(&pkt);
 
         fn_1_156218(lbl_10_bss_5568C, record2, record1, record0);
         fn_1_49410();
@@ -7428,7 +7421,7 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
                 pkt.y = 220.0f;
                 pkt.flags = 7;
                 *(SelRGBA *)pkt.color = limitBoxColor;
-                fn_1_4E724((FontParams *)&pkt);
+                fn_1_4E724(&pkt);
 
                 fn_1_49410();
                 fn_1_495B0(0x80000000);
@@ -7450,7 +7443,7 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
         pkt.y = 102.0f;
         pkt.flags = 7;
         *(SelRGBA *)pkt.color = rankBoxColor;
-        fn_1_4E724((FontParams *)&pkt);
+        fn_1_4E724(&pkt);
 
         fn_1_49410();
         fn_1_495B0(0x80000000);
