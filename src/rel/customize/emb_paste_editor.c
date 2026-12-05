@@ -1129,14 +1129,14 @@ void fn_3_CE94(s16 arg3) {
             *(f32 *)((u8 *)&loc_14 + 0x2C) = 0.5f;
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if ((PPC_RLWNM(lbl_3_bss_7EDD8.unk_C, 32 - (28), 31, 31))) {
-                loc_14.color[0] = (40.0f + (f32)(40.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
-                loc_14.color[1] = (80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
-                loc_14.color[2] = (80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
+                loc_14.color.r = (40.0f + (f32)(40.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
+                loc_14.color.g = (80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
+                loc_14.color.b = (80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
                 loc_14.flags = 5;
             } else {
-                loc_14.color[0] = 80;
-                loc_14.color[1] = 160;
-                loc_14.color[2] = 160;
+                loc_14.color.r = 80;
+                loc_14.color.g = 160;
+                loc_14.color.b = 160;
                 loc_14.flags = 5;
             }
             fn_1_50164(274.0f, 20.0f, 0.0f, 0.0f, &loc_14);

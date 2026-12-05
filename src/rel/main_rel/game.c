@@ -17,9 +17,6 @@ typedef struct RaceBuf RaceBuf;
 typedef struct BurnerSlot BurnerSlot;
 typedef struct Racer Racer;
 
-typedef struct GXColor {
-    u8 r, g, b, a;
-} GXColor;
 
 /* Layouts of objects other TUs own (copied from the generated module headers) */
 typedef struct {
@@ -12263,7 +12260,7 @@ void fn_1_3DE80(void)
     {
         GXColor color = {0x00, 0x00, 0x00, 0x00};
 
-        *(GXColor *)packet.color = color;
+        packet.color = color;
     }
     packet.flags = 10;
     packet.alpha = FN_1_3DE80_CLAMP(0.25f * ((s32)lbl_1_bss_26C28 - 240) / 60.0f);
@@ -12279,7 +12276,7 @@ void fn_1_3DE80(void)
     {
         GXColor color = {0x50, 0x00, 0x00, 0x00};
 
-        *(GXColor *)packet.color = color;
+        packet.color = color;
     }
     packet.flags = 10;
     packet.alpha = FN_1_3DE80_CLAMP(0.25f * ((s32)lbl_1_bss_26C28 - 240) / 60.0f);

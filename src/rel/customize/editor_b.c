@@ -3,16 +3,10 @@
 #include "rel/customize/globals.h"
 #include "font.h"
 
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} Color;
 
 typedef struct {
-    Color prev;
-    Color cur;
+    GXColor prev;
+    GXColor cur;
     u32 unk_8;
     u8 unk_C;
     u8 unk_D;
@@ -63,10 +57,10 @@ extern void fn_1_495C8(u8);
 extern void fn_1_4955C(f32, f32);
 extern void fn_1_495B0(u32);
 void fn_3_17100(void);
-void fn_3_177AC(Color color);
+void fn_3_177AC(GXColor color);
 
 /* editor palette (own data block of the retail TU) */
-Color lbl_3_data_35C0[16] = {
+GXColor lbl_3_data_35C0[16] = {
     {0xED, 0x1C, 0x24, 0xFF}, {0xF7, 0x94, 0x1D, 0xFF}, {0xFF, 0xF2, 0x00, 0xFF}, {0x8D, 0xC6, 0x3F, 0xFF},
     {0x39, 0xB5, 0x4A, 0xFF}, {0x00, 0xAE, 0xEF, 0xFF}, {0x00, 0x54, 0xA6, 0xFF}, {0x66, 0x2D, 0x91, 0xFF},
     {0xEC, 0x00, 0x8C, 0xFF}, {0x9E, 0x0B, 0x0E, 0xFF}, {0x82, 0x7B, 0x00, 0xFF}, {0x00, 0x5E, 0x20, 0xFF},
@@ -130,7 +124,7 @@ void fn_3_17100(void) {
     if ((v0 + 4) < 16) {
     v12 = (v0 << 2);
     lbl_3_bss_A2410.unk_8 = 0x40000000;
-    lbl_3_bss_A2410.prev = *(Color *)((u8 *)&lbl_3_data_35C0 + v12);
+    lbl_3_bss_A2410.prev = *(GXColor *)((u8 *)&lbl_3_data_35C0 + v12);
     fn_1_A2D84(0xA9150600);
     lbl_3_bss_A2410.unk_C += 4;
     lbl_3_bss_A2410.unk_1C = 0.0f;
@@ -169,7 +163,7 @@ void fn_3_17100(void) {
     v0 = lbl_3_bss_A2410.unk_C;
     lbl_3_bss_A2410.unk_C = (v0 - 1);
     }
-    fn_3_177AC((Color){lbl_3_bss_A2410.unk_10, lbl_3_bss_A2410.unk_12, lbl_3_bss_A2410.unk_14, 255});
+    fn_3_177AC((GXColor){lbl_3_bss_A2410.unk_10, lbl_3_bss_A2410.unk_12, lbl_3_bss_A2410.unk_14, 255});
     }
     if (((lbl_1_bss_9F8[lbl_3_bss_A2410.unk_D].unk_12 >> 6) & 0x1) != 0) {
     v19 = lbl_3_bss_A2410.unk_C;
@@ -186,7 +180,7 @@ void fn_3_17100(void) {
     fn_3_177AC(lbl_3_data_35C0[lbl_3_bss_A2410.unk_C]);
     } else {
     lbl_3_bss_A2410.unk_8 = 0x80000000;
-    fn_3_177AC((Color){lbl_3_bss_A2410.unk_10, lbl_3_bss_A2410.unk_12, lbl_3_bss_A2410.unk_14, 255});
+    fn_3_177AC((GXColor){lbl_3_bss_A2410.unk_10, lbl_3_bss_A2410.unk_12, lbl_3_bss_A2410.unk_14, 255});
     }
     }
     v0 = (u32)&lbl_1_bss_9F8;
@@ -194,7 +188,7 @@ void fn_3_17100(void) {
     v0 = *(u16 *)(v0 + (lbl_3_bss_A2410.unk_D * 20));
     if (((v0 >> 4) & 0x1) != 0 || ((v0 >> 5) & 0x1) != 0) {
     v32 = (&lbl_3_bss_A2410.unk_10)[lbl_3_bss_A2410.unk_C];
-    fn_3_177AC((Color){lbl_3_bss_A2410.unk_10, lbl_3_bss_A2410.unk_12, lbl_3_bss_A2410.unk_14, 255});
+    fn_3_177AC((GXColor){lbl_3_bss_A2410.unk_10, lbl_3_bss_A2410.unk_12, lbl_3_bss_A2410.unk_14, 255});
     if (lbl_3_bss_A2410.unk_20 > 40) {
     v1 = (lbl_1_bss_BF0[lbl_3_bss_A2410.unk_D].unk_8);
     if (v1 < 0.0f) {
@@ -245,10 +239,10 @@ void fn_3_17100(void) {
     }
 }
 
-void fn_3_177AC(Color color) {
+void fn_3_177AC(GXColor color) {
     lbl_3_bss_A2410.cur = color;
     if (PPC_RLWNM(lbl_3_bss_A2410.unk_8, 3, 31, 31)) {
-        Color prev = {0, 0, 0, 255};
+        GXColor prev = {0, 0, 0, 255};
         prev.r = lbl_3_bss_A2410.unk_10;
         prev.g = lbl_3_bss_A2410.unk_12;
         prev.b = lbl_3_bss_A2410.unk_14;
@@ -259,7 +253,7 @@ void fn_3_177AC(Color color) {
     }
 }
 
-Color fn_3_17820(void) {
+GXColor fn_3_17820(void) {
     return lbl_3_bss_A2410.cur;
 }
 
@@ -300,10 +294,10 @@ void fn_3_17854(void) {
     pkt.x = 474.0f;
     pkt.y = 141.0f;
     pkt.z = 60.0f;
-    pkt.color[0] = 255;
-    pkt.color[1] = 242;
-    pkt.color[2] = 0;
-    pkt.color[3] = 255;
+    pkt.color.r = 255;
+    pkt.color.g = 242;
+    pkt.color.b = 0;
+    pkt.color.a = 255;
     pkt.alpha = CLAMP(EDITOR.unk_18 / 10.0f, 0.0f, 1.0f);
     pkt.flags = 5;
     fn_1_4F734(&pkt);
@@ -313,10 +307,10 @@ void fn_3_17854(void) {
     pkt.x = 474.0f;
     pkt.y = 294.0f;
     pkt.z = 60.0f;
-    pkt.color[0] = 255;
-    pkt.color[1] = 242;
-    pkt.color[2] = 0;
-    pkt.color[3] = 255;
+    pkt.color.r = 255;
+    pkt.color.g = 242;
+    pkt.color.b = 0;
+    pkt.color.a = 255;
     pkt.alpha = CLAMP(1.0f - EDITOR.unk_18 / 10.0f, 0.0f, 1.0f);
     pkt.flags = 5;
     fn_1_4F734(&pkt);
@@ -327,14 +321,14 @@ void fn_3_17854(void) {
     pkt.y = 91.0f;
     pkt.z = 40.0f;
     if (PPC_RLWNM(EDITOR.unk_8, 2, 31, 31) && !PPC_RLWNM(EDITOR.unk_8, 3, 31, 31)) {
-        pkt.color[0] = EDITOR.prev.r * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].r;
-        pkt.color[1] = EDITOR.prev.g * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].g;
-        pkt.color[2] = EDITOR.prev.b * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].b;
+        pkt.color.r = EDITOR.prev.r * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].r;
+        pkt.color.g = EDITOR.prev.g * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].g;
+        pkt.color.b = EDITOR.prev.b * (1.0f - EDITOR.unk_1C) + EDITOR.unk_1C * PALETTE[EDITOR.unk_C].b;
     } else if (EDITOR.unk_8 & 0xA0000000) {
-        pkt.color[0] = EDITOR.prev.r * (1.0f - EDITOR.unk_1C) + EDITOR.unk_10 * EDITOR.unk_1C;
-        pkt.color[1] = EDITOR.prev.g * (1.0f - EDITOR.unk_1C) + EDITOR.unk_12 * EDITOR.unk_1C;
-        pkt.color[2] = EDITOR.prev.b * (1.0f - EDITOR.unk_1C) + EDITOR.unk_14 * EDITOR.unk_1C;
-        pkt.color[3] = 255;
+        pkt.color.r = EDITOR.prev.r * (1.0f - EDITOR.unk_1C) + EDITOR.unk_10 * EDITOR.unk_1C;
+        pkt.color.g = EDITOR.prev.g * (1.0f - EDITOR.unk_1C) + EDITOR.unk_12 * EDITOR.unk_1C;
+        pkt.color.b = EDITOR.prev.b * (1.0f - EDITOR.unk_1C) + EDITOR.unk_14 * EDITOR.unk_1C;
+        pkt.color.a = 255;
     }
     pkt.flags = 5;
     fn_1_4F734(&pkt);
@@ -347,10 +341,10 @@ void fn_3_17854(void) {
     pkt.x = 565.0f;
     pkt.y = 152.0f;
     pkt.z = 50.0f;
-    pkt.color[0] = EDITOR.unk_10;
-    pkt.color[1] = EDITOR.unk_12;
-    pkt.color[2] = EDITOR.unk_14;
-    pkt.color[3] = 255;
+    pkt.color.r = EDITOR.unk_10;
+    pkt.color.g = EDITOR.unk_12;
+    pkt.color.b = EDITOR.unk_14;
+    pkt.color.a = 255;
     pkt.flags = 5;
     fn_1_4F734(&pkt);
     pkt.x = 585.0f;
@@ -403,7 +397,7 @@ void fn_3_17854(void) {
             pkt.scale_x = 3.0f;
             pkt.scale_y = 1.5f;
             pkt.flags = 5;
-            *(Color *)pkt.color = PALETTE[i * 4 + j];
+            pkt.color = PALETTE[i * 4 + j];
             fn_1_4F734(&pkt);
         }
     }
@@ -441,19 +435,19 @@ void fn_3_17854(void) {
             pkt.x = step * 4 + 482;
             switch (channel) {
             case 0:
-                pkt.color[0] = step << 3;
-                pkt.color[1] = EDITOR.unk_12;
-                pkt.color[2] = EDITOR.unk_14;
+                pkt.color.r = step << 3;
+                pkt.color.g = EDITOR.unk_12;
+                pkt.color.b = EDITOR.unk_14;
                 break;
             case 1:
-                pkt.color[0] = EDITOR.unk_10;
-                pkt.color[1] = step << 3;
-                pkt.color[2] = EDITOR.unk_14;
+                pkt.color.r = EDITOR.unk_10;
+                pkt.color.g = step << 3;
+                pkt.color.b = EDITOR.unk_14;
                 break;
             case 2:
-                pkt.color[0] = EDITOR.unk_10;
-                pkt.color[1] = EDITOR.unk_12;
-                pkt.color[2] = step << 3;
+                pkt.color.r = EDITOR.unk_10;
+                pkt.color.g = EDITOR.unk_12;
+                pkt.color.b = step << 3;
                 break;
             }
             fn_1_4F734(&pkt);

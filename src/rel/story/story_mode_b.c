@@ -3,12 +3,6 @@
 #include "game/pad.h"
 #include "font.h"
 
-typedef struct GXColor {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} GXColor;
 
 typedef struct Vec {
     f32 x;
@@ -333,7 +327,7 @@ void fn_7_44DC(void) {
             packet.flags = 5;
             packet.scale_x *= 640.0f / fn_1_48690(18);
             packet.scale_y *= 480.0f / fn_1_48690(18);
-            *(GXColor *)packet.color = lbl_7_bss_1970[i];
+            packet.color = lbl_7_bss_1970[i];
             packet.alpha = lbl_7_bss_197C[i];
             fn_1_4F734(&packet);
         }

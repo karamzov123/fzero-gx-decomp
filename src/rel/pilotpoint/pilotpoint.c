@@ -53,9 +53,6 @@ extern s16 fn_1_12C710(u32);
 extern void fn_1_9250C(void *);
 
 /* sprite tint, copied as one word into a packet's color */
-typedef struct PPColor {
-    u8 r, g, b, a;
-} PPColor;
 
 typedef struct PPVec {
     f32 x;
@@ -2394,8 +2391,8 @@ s32 fn_14_4460(void) {
 /* fzgx:begin fn_14_46D4 */
 void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     FontDrawPacket pkt;
-    PPColor white = {255, 255, 255, 255};
-    PPColor magenta = {255, 0, 255, 255};
+    GXColor white = {255, 255, 255, 255};
+    GXColor magenta = {255, 0, 255, 255};
 
     if (mode == 0) {
         pkt = lbl_1_rodata_26F8;
@@ -2404,7 +2401,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
         pkt.y = y - 43;
         pkt.z = z;
         pkt.image = 0x8403;
-        *(PPColor *)pkt.color = magenta;
+        pkt.color = magenta;
         fn_1_4F734(&pkt);
         pkt = lbl_1_rodata_26F8;
         pkt.flags = 0x5;
@@ -2412,14 +2409,14 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
         pkt.y = y - 43;
         pkt.z = z - 1;
         pkt.image = 0x8402;
-        *(PPColor *)pkt.color = white;
+        pkt.color = white;
         fn_1_4F734(&pkt);
         pkt.flags = 0x80007;
         pkt.x = x + 52;
         pkt.y = y - 43;
         pkt.z = z;
         pkt.image = 0x8403;
-        *(PPColor *)pkt.color = magenta;
+        pkt.color = magenta;
         fn_1_4F734(&pkt);
         pkt = lbl_1_rodata_26F8;
         pkt.flags = 0x80007;
@@ -2427,7 +2424,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
         pkt.y = y - 43;
         pkt.z = z - 1;
         pkt.image = 0x8402;
-        *(PPColor *)pkt.color = white;
+        pkt.color = white;
         fn_1_4F734(&pkt);
         pkt = lbl_1_rodata_26F8;
         pkt.flags = 0x10000D;
@@ -2435,7 +2432,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
         pkt.y = y + 43;
         pkt.z = z;
         pkt.image = 0x8403;
-        *(PPColor *)pkt.color = magenta;
+        pkt.color = magenta;
         fn_1_4F734(&pkt);
         pkt = lbl_1_rodata_26F8;
         pkt.flags = 0x10000D;
@@ -2443,7 +2440,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
         pkt.y = y + 43;
         pkt.z = z - 1;
         pkt.image = 0x8402;
-        *(PPColor *)pkt.color = white;
+        pkt.color = white;
         fn_1_4F734(&pkt);
         pkt = lbl_1_rodata_26F8;
         pkt.flags = 0x18000F;
@@ -2451,7 +2448,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
         pkt.y = y + 43;
         pkt.z = z;
         pkt.image = 0x8403;
-        *(PPColor *)pkt.color = magenta;
+        pkt.color = magenta;
         fn_1_4F734(&pkt);
         pkt = lbl_1_rodata_26F8;
         pkt.flags = 0x18000F;
@@ -2459,7 +2456,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
         pkt.y = y + 43;
         pkt.z = z - 1;
         pkt.image = 0x8402;
-        *(PPColor *)pkt.color = white;
+        pkt.color = white;
         fn_1_4F734(&pkt);
         return;
     }
@@ -2470,7 +2467,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.x = x - 111;
     pkt.y = y - 27;
     pkt.z = z;
-    *(PPColor *)pkt.color = magenta;
+    pkt.color = magenta;
     fn_1_4F734(&pkt);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8403;
@@ -2480,7 +2477,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.y = y - 27;
     pkt.z = z;
     pkt.scale_x *= 9.625f;
-    *(PPColor *)pkt.color = magenta;
+    pkt.color = magenta;
     fn_1_4F734(&pkt);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8402;
@@ -2490,7 +2487,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.y = y - 27;
     pkt.z = z - 1;
     pkt.scale_x *= 9.625f;
-    *(PPColor *)pkt.color = white;
+    pkt.color = white;
     fn_1_4F734(&pkt);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8402;
@@ -2499,7 +2496,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.x = x - 111;
     pkt.y = y - 27;
     pkt.z = z - 1;
-    *(PPColor *)pkt.color = white;
+    pkt.color = white;
     fn_1_4F734(&pkt);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8403;
@@ -2508,7 +2505,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.x = x + 111;
     pkt.y = y - 27;
     pkt.z = z;
-    *(PPColor *)pkt.color = magenta;
+    pkt.color = magenta;
     fn_1_4F734(&pkt);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8403;
@@ -2518,7 +2515,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.y = y - 27;
     pkt.z = z;
     pkt.scale_x *= 9.625f;
-    *(PPColor *)pkt.color = magenta;
+    pkt.color = magenta;
     fn_1_4F734(&pkt);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8402;
@@ -2528,7 +2525,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.y = y - 27;
     pkt.z = z - 1;
     pkt.scale_x *= 9.625f;
-    *(PPColor *)pkt.color = white;
+    pkt.color = white;
     fn_1_4F734(&pkt);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8402;
@@ -2537,7 +2534,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.x = x + 111;
     pkt.y = y - 27;
     pkt.z = z - 1;
-    *(PPColor *)pkt.color = white;
+    pkt.color = white;
     fn_1_4F734(&pkt);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8403;
@@ -2546,7 +2543,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.x = x - 111;
     pkt.y = y + 27;
     pkt.z = z;
-    *(PPColor *)pkt.color = magenta;
+    pkt.color = magenta;
     fn_1_4F734(&pkt);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8403;
@@ -2556,7 +2553,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.y = y + 27;
     pkt.z = z;
     pkt.scale_x *= 9.625f;
-    *(PPColor *)pkt.color = magenta;
+    pkt.color = magenta;
     fn_1_4F734(&pkt);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8402;
@@ -2566,7 +2563,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.y = y + 27;
     pkt.z = z - 1;
     pkt.scale_x *= 9.625f;
-    *(PPColor *)pkt.color = white;
+    pkt.color = white;
     fn_1_4F734(&pkt);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8402;
@@ -2575,7 +2572,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.x = x - 111;
     pkt.y = y + 27;
     pkt.z = z - 1;
-    *(PPColor *)pkt.color = white;
+    pkt.color = white;
     fn_1_4F734(&pkt);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8403;
@@ -2584,7 +2581,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.x = x + 111;
     pkt.y = y + 27;
     pkt.z = z;
-    *(PPColor *)pkt.color = magenta;
+    pkt.color = magenta;
     fn_1_4F734(&pkt);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8403;
@@ -2594,7 +2591,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.y = y + 27;
     pkt.z = z;
     pkt.scale_x *= 9.625f;
-    *(PPColor *)pkt.color = magenta;
+    pkt.color = magenta;
     fn_1_4F734(&pkt);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8402;
@@ -2604,7 +2601,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.y = y + 27;
     pkt.z = z - 1;
     pkt.scale_x *= 9.625f;
-    *(PPColor *)pkt.color = white;
+    pkt.color = white;
     fn_1_4F734(&pkt);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x8402;
@@ -2613,7 +2610,7 @@ void fn_14_46D4(s16 x, s16 y, s16 z, s32 mode) {
     pkt.x = x + 111;
     pkt.y = y + 27;
     pkt.z = z - 1;
-    *(PPColor *)pkt.color = white;
+    pkt.color = white;
     fn_1_4F734(&pkt);
 }
 /* fzgx:end fn_14_46D4 */
@@ -2789,12 +2786,12 @@ void fn_14_6044(s16 arg0, s16 arg1) {
         }
         flags = lbl_14_bss_110.unk_8[i].unk_4;
         {
-            PPColor white = {255, 255, 255, 255};
-            *(PPColor *)spr.color = white;
+            GXColor white = {255, 255, 255, 255};
+            spr.color = white;
         }
         if ((flags & 1) || !fn_14_6044_visible(flags)) {
-            PPColor gray = {63, 63, 63, 63};
-            *(PPColor *)spr.color = gray;
+            GXColor gray = {63, 63, 63, 63};
+            spr.color = gray;
         }
         if (lbl_14_bss_110.unk_8[i].unk_4 & 8) {
             savedY = spr.y;
@@ -2913,19 +2910,19 @@ void fn_14_6494(void) {
     fn_1_8D3F8(lbl_14_bss_9258, &s, fn_14_4460, 0);
 
     {
-    PPColor magenta = {0xFF, 0x00, 0xFF, 0xFF};
-    PPColor c = {0xFF, 0xFF, 0xFF, 0xFF};
+    GXColor magenta = {0xFF, 0x00, 0xFF, 0xFF};
+    GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
     s = lbl_1_rodata_26F8;
     s.image = 18;
     s.flags = 10;
     s.x = 321.0f;
     s.y = 356.0f;
     s.z = 51.0f;
-    *(PPColor *)s.color = magenta;
+    s.color = magenta;
     s.alpha = 0.3f;
     if ((lbl_14_bss_110.unk_0 & 0x20000000) && !fn_14_6494_expired()) {
         if (lbl_801A66A0 % 3 != 0) {
-            *(PPColor *)s.color = c;
+            s.color = c;
         }
         fn_1_50164(&s, 88.0f, 88.0f, 2.0f, 2.0f);
     } else if (lbl_14_bss_110.unk_8[lbl_14_bss_110.unk_4].unk_4 & 0x10) {
@@ -3282,19 +3279,19 @@ static void draw_card(void) {
     fn_1_8D3F8(lbl_14_bss_91F4, &s, fn_14_4008, 0);
 
     {
-    static const PPColor pink = {0xFF, 0x00, 0xFF, 0xFF};
-    PPColor c = {0xFF, 0xFF, 0xFF, 0xFF};
+    static const GXColor pink = {0xFF, 0x00, 0xFF, 0xFF};
+    GXColor c = {0xFF, 0xFF, 0xFF, 0xFF};
     s = lbl_1_rodata_26F8;
     s.image = 0x8404;
     s.flags = 10;
     s.x = 492.0f;
     s.y = 322.0f;
     s.z = 41.0f;
-    *(PPColor *)s.color = pink;
+    s.color = pink;
     s.alpha = 0.3f;
     if ((lbl_14_bss_110.unk_0 & 0x40000000) && !fn_14_6494_expired()) {
         if (lbl_801A66A0 % 3 != 0) {
-            *(PPColor *)s.color = c;
+            s.color = c;
         }
         fn_1_50164(&s, 238.0f, 156.0f, 8.0f, 8.0f);
     } else if (lbl_14_bss_110.unk_8[lbl_14_bss_110.unk_4].unk_4 & 8) {
@@ -4583,9 +4580,9 @@ void fn_14_B484(void) {
     pkt.y = 153.0f;
     pkt.z = 0.099f;
     pkt.flags = 11;
-    pkt.color[0] = 0;
-    pkt.color[1] = 0xFF;
-    pkt.color[2] = 0xFF;
+    pkt.color.r = 0;
+    pkt.color.g = 0xFF;
+    pkt.color.b = 0xFF;
     pkt.alpha = 0.3f + wave;
     fn_1_4F734(&pkt);
 
@@ -4595,9 +4592,9 @@ void fn_14_B484(void) {
     pkt.y = 153.0f;
     pkt.z = 0.099f;
     pkt.flags = 0x80009;
-    pkt.color[0] = 0;
-    pkt.color[1] = 0xFF;
-    pkt.color[2] = 0xFF;
+    pkt.color.r = 0;
+    pkt.color.g = 0xFF;
+    pkt.color.b = 0xFF;
     pkt.alpha = 0.3f + wave;
     fn_1_4F734(&pkt);
 

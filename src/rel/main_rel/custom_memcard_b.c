@@ -696,7 +696,7 @@ extern const f32 lbl_1_rodata_863C;
 extern const f32 lbl_1_rodata_8644;
 extern const f32 lbl_1_rodata_864C;
 extern const f32 lbl_1_rodata_8650;
-extern const u32 lbl_1_rodata_8654;
+extern const GXColor lbl_1_rodata_8654;
 extern const f32 lbl_1_rodata_8658;
 typedef struct {
     f32 unk_0;
@@ -856,7 +856,7 @@ void fn_1_132774(void *arg0) {
         packet.scale_x *= lbl_1_rodata_8680 / fn_1_48690(packet.image);
         packet.scale_y *= lbl_1_rodata_8684 / fn_1_486C4(packet.image);
         packet.z = lbl_1_rodata_8688;
-        *(u32 *)packet.color = lbl_1_rodata_8654;
+        packet.color = lbl_1_rodata_8654;
         packet.alpha = lbl_1_rodata_85F0;
         fn_1_4F734(&packet);
 

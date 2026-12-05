@@ -1632,9 +1632,9 @@ void fn_1_52270(FontDrawPacket * __restrict packet) {
     struct Color add;
     struct Color color;
 
-    color.r = packet->color[0];
-    color.g = packet->color[1];
-    color.b = packet->color[2];
+    color.r = packet->color.r;
+    color.g = packet->color.g;
+    color.b = packet->color.b;
     color.a = 255.0f * packet->alpha;
     add.r = packet->color_add[0];
     add.g = packet->color_add[1];

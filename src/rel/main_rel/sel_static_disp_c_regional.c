@@ -926,29 +926,8 @@ typedef struct CompareEntry {
     f32 value;
 } CompareEntry;
 
-typedef struct fn_1_14DEC8_FontVertex {
-f32 x, y, z;
-} fn_1_14DEC8_FontVertex;
 
-typedef struct fn_1_14DEC8_FontDrawPacket fn_1_14DEC8_FontDrawPacket;
 
-struct fn_1_14DEC8_FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-fn_1_14DEC8_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_1_14DEC8_FontDrawPacket* packet, fn_1_14DEC8_FontVertex* vertices);
-u32 unk_54;
-};
 
 typedef struct {
     u32 words[3];
@@ -1078,29 +1057,8 @@ typedef struct State151054 {
     f32 unk_2744;
 } State151054;
 
-typedef struct fn_1_14DEC8_2_FontVertex {
-f32 x, y, z;
-} fn_1_14DEC8_2_FontVertex;
 
-typedef struct fn_1_14DEC8_2_FontDrawPacket fn_1_14DEC8_2_FontDrawPacket;
 
-struct fn_1_14DEC8_2_FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-fn_1_14DEC8_2_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_1_14DEC8_2_FontDrawPacket* packet, fn_1_14DEC8_2_FontVertex* vertices);
-u32 unk_54;
-};
 
 typedef s32 (*Sig_fn_8007E96C_fn_8007E96C_Compare)(u32, u32);
 extern u16 lbl_1_bss_50EC[10];
@@ -1938,29 +1896,8 @@ typedef struct CompareEntry {
     f32 value;
 } CompareEntry;
 
-typedef struct fn_1_14DEC8_FontVertex {
-f32 x, y, z;
-} fn_1_14DEC8_FontVertex;
 
-typedef struct fn_1_14DEC8_FontDrawPacket fn_1_14DEC8_FontDrawPacket;
 
-struct fn_1_14DEC8_FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-fn_1_14DEC8_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_1_14DEC8_FontDrawPacket* packet, fn_1_14DEC8_FontVertex* vertices);
-u32 unk_54;
-};
 
 typedef struct {
     u32 words[3];
@@ -2090,29 +2027,8 @@ typedef struct State151054 {
     f32 unk_2744;
 } State151054;
 
-typedef struct fn_1_14DEC8_2_FontVertex {
-f32 x, y, z;
-} fn_1_14DEC8_2_FontVertex;
 
-typedef struct fn_1_14DEC8_2_FontDrawPacket fn_1_14DEC8_2_FontDrawPacket;
 
-struct fn_1_14DEC8_2_FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-fn_1_14DEC8_2_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_1_14DEC8_2_FontDrawPacket* packet, fn_1_14DEC8_2_FontVertex* vertices);
-u32 unk_54;
-};
 
 typedef s32 (*Sig_fn_8007E96C_fn_8007E96C_Compare)(u32, u32);
 extern u16 lbl_1_bss_50EC[10];

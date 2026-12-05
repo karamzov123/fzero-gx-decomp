@@ -337,29 +337,8 @@ struct fn_16_20F4_BF0 {
 };
 
 
-typedef struct fn_16_2560_FontVertex {
-f32 x, y, z;
-} fn_16_2560_FontVertex;
 
-typedef struct fn_16_2560_FontDrawPacket fn_16_2560_FontDrawPacket;
 
-struct fn_16_2560_FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-fn_16_2560_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_16_2560_FontDrawPacket* packet, fn_16_2560_FontVertex* vertices);
-u32 unk_54;
-};
 
 typedef struct Packet { u32 id; f32 x,y,z,s; u8 pad[24]; f32 v; u8 tail[40]; } Packet;
 
@@ -38174,6 +38153,7 @@ void fn_16_2528(void) {
 typedef signed char s8;
 typedef signed short s16;
 #include "types.h"
+#include "font.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -38206,34 +38186,6 @@ __declspec(section ".fzgxpool") static void fzgx_pool_prime2(void) {
 #pragma section code_type ".text"
 
 
-typedef struct FontDrawPacket FontDrawPacket;
-typedef struct FontVertex {
-f32 x, y, z;
-} FontVertex;
-struct FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-FontDrawPacket* secondary;
-void (*vertex_callback)(FontDrawPacket* packet, FontVertex* vertices);
-u32 unk_54;
-};
-void fn_1_4A0D8(const char* text);
-void fn_1_4AE0C(const char* format, ...);
-int fn_1_4F734(FontDrawPacket* packet);
-void fn_1_4EDAC(FontDrawPacket* packet, f32 width, f32 height);
-void fn_1_51678(FontDrawPacket* packet, u32 image, s16 x, s16 y, s16 width, s16 height);
-void fn_1_517EC(FontDrawPacket* packet, s16 x, s16 y, s16 width, s16 height,
-s16 texture_width, s16 texture_height);
 
 extern s32 fn_1_A5DC4(void);
 extern u16 fn_1_486C4();
@@ -39409,18 +39361,18 @@ __declspec(section ".fzgxpool") static void fzgx_pool_prime14(void) {
     s = 63.0f;
     s = 70.0f;
 }
-static const u32 color0[1] = {0x00FFFF00};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fzgx_pool_keep15(void) { const u32 *volatile cp; cp = color0; }  /* fzgx-allow: S2 pool primer sink */
-static const u32 color1[1] = {0x00FFFF00};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fzgx_pool_keep16(void) { const u32 *volatile cp; cp = color1; }  /* fzgx-allow: S2 pool primer sink */
-static const u32 color2[1] = {0x00FFFF00};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fzgx_pool_keep17(void) { const u32 *volatile cp; cp = color2; }  /* fzgx-allow: S2 pool primer sink */
-static const u32 color3[1] = {0x00FFFF00};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fzgx_pool_keep18(void) { const u32 *volatile cp; cp = color3; }  /* fzgx-allow: S2 pool primer sink */
+static const GXColor color0[1] = {{0x00, 0xFF, 0xFF, 0x00}};  /* fzgx-allow: A1 retail pool bytes */
+__declspec(section ".fzgxpool") static void fzgx_pool_keep15(void) { const GXColor *volatile cp; cp = color0; }  /* fzgx-allow: S2 pool primer sink */
+static const GXColor color1[1] = {{0x00, 0xFF, 0xFF, 0x00}};  /* fzgx-allow: A1 retail pool bytes */
+__declspec(section ".fzgxpool") static void fzgx_pool_keep16(void) { const GXColor *volatile cp; cp = color1; }  /* fzgx-allow: S2 pool primer sink */
+static const GXColor color2[1] = {{0x00, 0xFF, 0xFF, 0x00}};  /* fzgx-allow: A1 retail pool bytes */
+__declspec(section ".fzgxpool") static void fzgx_pool_keep17(void) { const GXColor *volatile cp; cp = color2; }  /* fzgx-allow: S2 pool primer sink */
+static const GXColor color3[1] = {{0x00, 0xFF, 0xFF, 0x00}};  /* fzgx-allow: A1 retail pool bytes */
+__declspec(section ".fzgxpool") static void fzgx_pool_keep18(void) { const GXColor *volatile cp; cp = color3; }  /* fzgx-allow: S2 pool primer sink */
 static const u32 color4[1] = {0x00FFFF00};  /* fzgx-allow: A1 retail pool bytes */
 __declspec(section ".fzgxpool") static void fzgx_pool_keep19(void) { const u32 *volatile cp; cp = color4; }  /* fzgx-allow: S2 pool primer sink */
-static const u32 color5[1] = {0x00FFFF00};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fzgx_pool_keep20(void) { const u32 *volatile cp; cp = color5; }  /* fzgx-allow: S2 pool primer sink */
+static const GXColor color5[1] = {{0x00, 0xFF, 0xFF, 0x00}};  /* fzgx-allow: A1 retail pool bytes */
+__declspec(section ".fzgxpool") static void fzgx_pool_keep20(void) { const GXColor *volatile cp; cp = color5; }  /* fzgx-allow: S2 pool primer sink */
 __declspec(section ".fzgxpool") static void fzgx_pool_prime21(void) {
     volatile f32 s; volatile f64 d;  /* fzgx-allow: S2 pool primer sinks */
     s = 320.0f;
@@ -39530,7 +39482,7 @@ void fn_16_4E90(void *context) {
         packet.y = 122.0f;
         packet.z = 200.0f;
         packet.flags = 0x10000A;
-        *(u32 *)packet.color = color0[0];
+        packet.color = color0[0];
         if (active && (flags & 0x60000000)) {
             sine = lbl_8006D188((182.04444885253906f * (180.0f * RATIO())));
             packet.scale_x *= 1.0f + (f32)(0.5f * sine);
@@ -39544,7 +39496,7 @@ void fn_16_4E90(void *context) {
         packet.y = 304.0f;
         packet.z = 200.0f;
         packet.flags = 10;
-        *(u32 *)packet.color = color1[0];
+        packet.color = color1[0];
         if ((state->flags & 0x80000000) && (state->flags & 0x60000000)) {
             sine = lbl_8006D188((182.04444885253906f * (180.0f * RATIO())));
             packet.scale_x *= 1.0f + (f32)(0.5f * sine);
@@ -39558,7 +39510,7 @@ void fn_16_4E90(void *context) {
         packet.y = 216.0f;
         packet.z = 200.0f;
         packet.flags = 0x8000A;
-        *(u32 *)packet.color = color2[0];
+        packet.color = color2[0];
         if ((state->flags & 0x80000000) && (state->flags & 0x60000000)) {
             sine = lbl_8006D188((182.04444885253906f * (180.0f * RATIO())));
             packet.scale_x *= 1.0f + (f32)(0.3f * sine);
@@ -39572,7 +39524,7 @@ void fn_16_4E90(void *context) {
         packet.y = 216.0f;
         packet.z = 200.0f;
         packet.flags = 10;
-        *(u32 *)packet.color = color3[0];
+        packet.color = color3[0];
         if ((state->flags & 0x80000000) && (state->flags & 0x60000000)) {
             sine = lbl_8006D188((182.04444885253906f * (180.0f * RATIO())));
             packet.scale_x *= 1.0f + (f32)(0.3f * sine);
@@ -39743,7 +39695,7 @@ void fn_16_4E90(void *context) {
     packet.x = 69.0f;
     packet.y = 95.0f;
     packet.z = 10.0f;
-    *(u32 *)packet.color = color5[0];
+    packet.color = color5[0];
     packet.scale_x = 504.0f / fn_1_48690(18);
     packet.scale_y = 2.0f / fn_1_486C4(packet.image);
     packet.alpha = 0.6f;

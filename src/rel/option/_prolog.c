@@ -15,9 +15,6 @@ struct fn_4_250_lbl_4_rodata_0 {
 };
 
 /* fn_4_2D4 */
-typedef struct fn_4_2D4_Color4 {
-    u8 c[4];
-} fn_4_2D4_Color4;
 
 /* fn_4_2D4 */
 typedef struct fn_4_2D4_OptionRow {
@@ -177,9 +174,6 @@ typedef unsigned short u16;
 typedef float f32;
 
 /* fn_4_18B8 */
-typedef struct {
-u8 r, g, b, a;
-} GXColor;
 
 /* fn_4_18B8 */
 typedef struct {
@@ -1230,7 +1224,7 @@ void fn_4_250(void) {
 static inline f64 fn_4_2D4_operand(f64 right, f64 left) { return left + right; }
 
 static void option_draw_cursor(f32 x, f32 y, f32 z, f32 w, f32 h, f32 scale) {
-    static const fn_4_2D4_Color4 color = {0x00, 0xD0, 0xD0, 0x00};
+    static const GXColor color = {0x00, 0xD0, 0xD0, 0x00};
     FontDrawPacket packet;
 
     packet = lbl_1_rodata_26F8;
@@ -1242,12 +1236,12 @@ static void option_draw_cursor(f32 x, f32 y, f32 z, f32 w, f32 h, f32 scale) {
     packet.scale_y = (h + 28.0 * scale) / 8.0;
     packet.flags = 10;
     packet.alpha = 0.3 * (1.0 + lbl_8006D188(((lbl_4_bss_2 << 10) + 0x4000)));
-    *(fn_4_2D4_Color4 *)packet.color = color;
+    packet.color = color;
     fn_1_4F734(&packet);
 }
 
 static void option_draw_cursor_dim(f32 x, f32 y, f32 z, f32 w, f32 h, f32 scale) {
-    static const fn_4_2D4_Color4 color = {0x00, 0xD0, 0xD0, 0x00};
+    static const GXColor color = {0x00, 0xD0, 0xD0, 0x00};
     FontDrawPacket packet;
 
     packet = lbl_1_rodata_26F8;
@@ -1259,12 +1253,12 @@ static void option_draw_cursor_dim(f32 x, f32 y, f32 z, f32 w, f32 h, f32 scale)
     packet.scale_y = (h + 28.0 * scale) / 8.0;
     packet.flags = 10;
     packet.alpha = 0.6f;
-    *(fn_4_2D4_Color4 *)packet.color = color;
+    packet.color = color;
     fn_1_4F734(&packet);
 }
 
 static void option_draw_mark(f32 x, f32 y, f32 z, f32 w) {
-    static const fn_4_2D4_Color4 color = {0xFF, 0x00, 0x00, 0x00};
+    static const GXColor color = {0xFF, 0x00, 0x00, 0x00};
     FontDrawPacket packet;
 
     packet = lbl_1_rodata_26F8;
@@ -1276,7 +1270,7 @@ static void option_draw_mark(f32 x, f32 y, f32 z, f32 w) {
     packet.scale_y = 3.5f;
     packet.flags = 9;
     packet.alpha = 0.3 * (1.0 + lbl_8006D188(((lbl_4_bss_2 << 10) + 0x4000)));
-    *(fn_4_2D4_Color4 *)packet.color = color;
+    packet.color = color;
     fn_1_4F734(&packet);
 }
 

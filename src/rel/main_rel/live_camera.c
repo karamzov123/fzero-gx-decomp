@@ -1776,9 +1776,6 @@ void fn_1_E174(f32 arg0) {
 /* fzgx:end fn_1_E174 */
 
 /* fzgx:begin fn_1_E688 */
-typedef struct {
-    u8 r, g, b, a;
-} Fn1E688Color;
 
 /* the retail TU's .data before the strings this function prints, so the strings land at their retail offsets */
 u8 fzgx_obj_lbl_1_data_43B8[0xC] = {1};
@@ -1873,7 +1870,7 @@ void fn_1_E688(f32 alpha) {
     }
     width = fn_1_4B068(text[2]);
     {
-        Fn1E688Color color = {0x00, 0x32, 0xFF, 0xFF};
+        GXColor color = {0x00, 0x32, 0xFF, 0xFF};
 
         width = (16.0f + width) / 2.0f;
         lbl_1_bss_1148__fzgx_offset_10 +=0.2f * (width - lbl_1_bss_1148__fzgx_offset_10);
@@ -1885,13 +1882,13 @@ void fn_1_E688(f32 alpha) {
     fn_1_4A0D8("[");
     /* retail has both branches, word for word, each with its own pooled colour */
     if (fn_1_A5DC4()) {
-        Fn1E688Color color = {0x00, 0x00, 0x00, 0xFF};
+        GXColor color = {0x00, 0x00, 0x00, 0xFF};
 
         packet = lbl_1_rodata_26F8;
         packet.image = 5;
         packet.x = 320.0f - lbl_1_bss_1160__fzgx_offset_C / 2.0f;
         packet.y = 62.0f;
-        *(Fn1E688Color *)packet.color = color;
+        packet.color = color;
         packet.scale_x *= lbl_1_bss_1160__fzgx_offset_10 / fn_1_48690(packet.image);
         packet.scale_y *= 32 / fn_1_486C4(packet.image);
         packet.alpha = alpha;
@@ -1902,13 +1899,13 @@ void fn_1_E688(f32 alpha) {
         packet.x = 320.0f + lbl_1_bss_1160__fzgx_offset_C / 2.0f;
         fn_1_4F734(&packet);
     } else {
-        Fn1E688Color color = {0x00, 0x00, 0x00, 0xFF};
+        GXColor color = {0x00, 0x00, 0x00, 0xFF};
 
         packet = lbl_1_rodata_26F8;
         packet.image = 5;
         packet.x = 320.0f - lbl_1_bss_1160__fzgx_offset_C / 2.0f;
         packet.y = 62.0f;
-        *(Fn1E688Color *)packet.color = color;
+        packet.color = color;
         packet.scale_x *= lbl_1_bss_1160__fzgx_offset_10 / fn_1_48690(packet.image);
         packet.scale_y *= 32 / fn_1_486C4(packet.image);
         packet.alpha = alpha;

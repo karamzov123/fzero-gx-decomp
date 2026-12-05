@@ -288,31 +288,10 @@ struct CB6D8Packet {
 struct fn_1_CBC24_Copy88 { u32 a[1]; f32 x, y, z; u32 rest[18]; };
 
 /* _prologue */
-typedef struct fn_1_D07E0_FontVertex {
-f32 x, y, z;
-} fn_1_D07E0_FontVertex;
 
 /* _prologue */
-typedef struct fn_1_D07E0_FontDrawPacket fn_1_D07E0_FontDrawPacket;
 
 /* _prologue */
-struct fn_1_D07E0_FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-fn_1_D07E0_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_1_D07E0_FontDrawPacket* packet, fn_1_D07E0_FontVertex* vertices);
-u32 unk_54;
-};
 
 /* _prologue */
 struct fn_1_CFCA4_lbl_1_rodata_5CD4 { f32 unk_0; };
@@ -346,85 +325,22 @@ typedef struct {
 } fn_1_C6F8C_Msg;
 
 /* _prologue */
-typedef struct fn_1_C742C_FontVertex {
-f32 x, y, z;
-} fn_1_C742C_FontVertex;
 
 /* _prologue */
-typedef struct fn_1_C742C_FontDrawPacket fn_1_C742C_FontDrawPacket;
 
 /* _prologue */
-struct fn_1_C742C_FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-fn_1_C742C_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_1_C742C_FontDrawPacket* packet, fn_1_C742C_FontVertex* vertices);
-u32 unk_54;
-};
 
 /* _prologue */
-typedef struct fn_1_C7CBC_FontVertex {
-f32 x, y, z;
-} fn_1_C7CBC_FontVertex;
 
 /* _prologue */
-typedef struct fn_1_C7CBC_FontDrawPacket fn_1_C7CBC_FontDrawPacket;
 
 /* _prologue */
-struct fn_1_C7CBC_FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-fn_1_C7CBC_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_1_C7CBC_FontDrawPacket* packet, fn_1_C7CBC_FontVertex* vertices);
-u32 unk_54;
-};
 
 /* _prologue */
-typedef struct fn_1_CD7BC_FontVertex {
-f32 x, y, z;
-} fn_1_CD7BC_FontVertex;
 
 /* _prologue */
-typedef struct fn_1_CD7BC_FontDrawPacket fn_1_CD7BC_FontDrawPacket;
 
 /* _prologue */
-struct fn_1_CD7BC_FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-fn_1_CD7BC_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_1_CD7BC_FontDrawPacket* packet, fn_1_CD7BC_FontVertex* vertices);
-u32 unk_54;
-};
 
 /* _prologue */
 typedef void (*fn_1_C742C_DrawFunc)(s32, s32, s32);
@@ -621,12 +537,6 @@ struct Sig_GXPeekZ_GXPeekZ_Arg2 {
 };
 
 /* _prologue */
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} GXColor;
 
 /* _prologue */
 typedef struct {
@@ -779,9 +689,6 @@ struct fn_1_C7874_Copy88 { u32 a[22]; };
 struct fn_1_C7AA0_Copy88 { u32 a[22]; };
 
 /* fn_1_C8DC0 */
-typedef struct Color {
-    u8 r, g, b, a;
-} Color;
 
 /* fn_1_CA2A4 */
 typedef struct {
@@ -1176,7 +1083,7 @@ extern void fn_1_520CC(void);
 extern void fn_1_527B4(void);
 extern u32 fn_1_52968(u32, u32, const char *, f32, ...);
 extern u8 fn_1_5348(void);
-extern void fn_1_53830(u32, f32, u8, volatile u8 *, volatile u8 *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
+extern void fn_1_53830(u32, f32, u8, volatile u8 *, volatile GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
 extern u32 fn_1_584AC(void);
 extern u32 fn_1_58C4(void);
 extern u32 fn_1_5910();
@@ -1804,7 +1711,7 @@ u32 v34;
 f32 v35;
 f32 v32;
 struct fn_1_C7CBC_Color { u8 r, g, b, a; } loc_8;
-fn_1_C7CBC_FontDrawPacket loc_C;
+FontDrawPacket loc_C;
 loc_8 = *(struct fn_1_C7CBC_Color *)&lbl_1_rodata_5C84;
 v0 = (0x10000 - 26839);
 if (arg3 != 0) {
@@ -1815,7 +1722,7 @@ if (arg3 != 0) {
 v1 = (0x10000 - 27591);
 }
 v2 = (0.3f * (8.0f * arg4));
-loc_C = *(fn_1_C7CBC_FontDrawPacket *)&lbl_1_rodata_26F8;
+loc_C = *(FontDrawPacket *)&lbl_1_rodata_26F8;
 v3 = (*(const f64 *)&lbl_1_rodata_5C00);
 v5 = (arg0 - v2);
 v6 = arg1;
@@ -1828,8 +1735,8 @@ loc_C.z = v8;
 loc_C.scale_x = (loc_C.scale_x * arg4);
 loc_C.scale_y = (loc_C.scale_y * arg5);
 loc_C.flags = 15;
-fn_1_4F734( (FontDrawPacket*)(fn_1_C7CBC_FontDrawPacket *)(&loc_C));
-loc_C = *(fn_1_C7CBC_FontDrawPacket *)&lbl_1_rodata_26F8;
+fn_1_4F734( (FontDrawPacket*)(FontDrawPacket *)(&loc_C));
+loc_C = *(FontDrawPacket *)&lbl_1_rodata_26F8;
 v9 = (arg2 + 1);
 v11 = (*(const f64 *)&lbl_1_rodata_5C00);
 v12 = v9;
@@ -1841,8 +1748,8 @@ loc_C.scale_x = (loc_C.scale_x * arg4);
 loc_C.scale_y = (loc_C.scale_y * arg5);
 loc_C.flags = 15;
 *(struct fn_1_C7CBC_Color *)((u8 *)&loc_C + 56) = loc_8;
-fn_1_4F734( (FontDrawPacket*)(fn_1_C7CBC_FontDrawPacket *)(&loc_C));
-loc_C = *(fn_1_C7CBC_FontDrawPacket *)&lbl_1_rodata_26F8;
+fn_1_4F734( (FontDrawPacket*)(FontDrawPacket *)(&loc_C));
+loc_C = *(FontDrawPacket *)&lbl_1_rodata_26F8;
 v13 = (*(const f64 *)&lbl_1_rodata_5C00);
 v15 = (arg0 + v2);
 loc_C.image = v0;
@@ -1853,8 +1760,8 @@ loc_C.z = v16;
 loc_C.scale_x = (loc_C.scale_x * arg4);
 loc_C.scale_y = (loc_C.scale_y * arg5);
 loc_C.flags = (0x80000 + 13);
-fn_1_4F734( (FontDrawPacket*)(fn_1_C7CBC_FontDrawPacket *)(&loc_C));
-loc_C = *(fn_1_C7CBC_FontDrawPacket *)&lbl_1_rodata_26F8;
+fn_1_4F734( (FontDrawPacket*)(FontDrawPacket *)(&loc_C));
+loc_C = *(FontDrawPacket *)&lbl_1_rodata_26F8;
 v18 = (*(const f64 *)&lbl_1_rodata_5C00);
 v19 = (0x80000 + 13);
 v20 = v9;
@@ -1866,8 +1773,8 @@ loc_C.scale_x = (loc_C.scale_x * arg4);
 loc_C.scale_y = (loc_C.scale_y * arg5);
 loc_C.flags = v19;
 *(struct fn_1_C7CBC_Color *)((u8 *)&loc_C + 56) = loc_8;
-fn_1_4F734( (FontDrawPacket*)(fn_1_C7CBC_FontDrawPacket *)(&loc_C));
-loc_C = *(fn_1_C7CBC_FontDrawPacket *)&lbl_1_rodata_26F8;
+fn_1_4F734( (FontDrawPacket*)(FontDrawPacket *)(&loc_C));
+loc_C = *(FontDrawPacket *)&lbl_1_rodata_26F8;
 v21 = (*(const f64 *)&lbl_1_rodata_5C00);
 v23 = (arg1 + v2);
 loc_C.image = v0;
@@ -1878,8 +1785,8 @@ loc_C.z = v24;
 loc_C.scale_x = (loc_C.scale_x * arg4);
 loc_C.scale_y = (loc_C.scale_y * arg5);
 loc_C.flags = (0x100000 + 7);
-fn_1_4F734( (FontDrawPacket*)(fn_1_C7CBC_FontDrawPacket *)(&loc_C));
-loc_C = *(fn_1_C7CBC_FontDrawPacket *)&lbl_1_rodata_26F8;
+fn_1_4F734( (FontDrawPacket*)(FontDrawPacket *)(&loc_C));
+loc_C = *(FontDrawPacket *)&lbl_1_rodata_26F8;
 v26 = (*(const f64 *)&lbl_1_rodata_5C00);
 v27 = (0x100000 + 7);
 v28 = v9;
@@ -1891,8 +1798,8 @@ loc_C.scale_x = (loc_C.scale_x * arg4);
 loc_C.scale_y = (loc_C.scale_y * arg5);
 loc_C.flags = v27;
 *(struct fn_1_C7CBC_Color *)((u8 *)&loc_C + 56) = loc_8;
-fn_1_4F734( (FontDrawPacket*)(fn_1_C7CBC_FontDrawPacket *)(&loc_C));
-loc_C = *(fn_1_C7CBC_FontDrawPacket *)&lbl_1_rodata_26F8;
+fn_1_4F734( (FontDrawPacket*)(FontDrawPacket *)(&loc_C));
+loc_C = *(FontDrawPacket *)&lbl_1_rodata_26F8;
 v30 = (*(const f64 *)&lbl_1_rodata_5C00);
 loc_C.image = v0;
 v31 = arg2;
@@ -1902,8 +1809,8 @@ loc_C.z = v31;
 loc_C.scale_x = (loc_C.scale_x * arg4);
 loc_C.scale_y = (loc_C.scale_y * arg5);
 loc_C.flags = (0x180000 + 5);
-fn_1_4F734( (FontDrawPacket*)(fn_1_C7CBC_FontDrawPacket *)(&loc_C));
-loc_C = *(fn_1_C7CBC_FontDrawPacket *)&lbl_1_rodata_26F8;
+fn_1_4F734( (FontDrawPacket*)(FontDrawPacket *)(&loc_C));
+loc_C = *(FontDrawPacket *)&lbl_1_rodata_26F8;
 v33 = (*(const f64 *)&lbl_1_rodata_5C00);
 v34 = (0x180000 + 5);
 v35 = v9;
@@ -1915,7 +1822,7 @@ loc_C.scale_x = (loc_C.scale_x * arg4);
 loc_C.scale_y = (loc_C.scale_y * arg5);
 loc_C.flags = v34;
 *(struct fn_1_C7CBC_Color *)((u8 *)&loc_C + 56) = loc_8;
-fn_1_4F734( (FontDrawPacket*)(fn_1_C7CBC_FontDrawPacket *)(&loc_C));
+fn_1_4F734( (FontDrawPacket*)(FontDrawPacket *)(&loc_C));
 }
 /* fzgx:end fn_1_C7CBC */
 
@@ -2020,7 +1927,7 @@ s16 fn_1_C8294(const EnemyCtrlEntry *entries, u8 count, s32 flag) {
             packet.z = i * 10 + 6;
             packet.scale_x *= entries[i].scale / fn_1_48690(img2);
             packet.scale_y *= entries[i].scale / fn_1_486C4(img2);
-            *(GXColor *)packet.color = lbl_1_rodata_5C90;
+            packet.color = lbl_1_rodata_5C90;
             packet.alpha = 0.75 + 0.25 * lbl_8006D188(65536.0f * (lbl_801A66A0 % 30) / 30.0f);
             packet.flags = 10;
             fn_1_4F734(&packet);
@@ -2058,7 +1965,7 @@ s16 fn_1_C8294(const EnemyCtrlEntry *entries, u8 count, s32 flag) {
         packet.flags = 10;
         if (active) {
             fade = 2.0f * (2.0f * entries[i].scale) / 255.0f;
-            fn_1_53830(60, 0.85f, 50, packet.color_add, packet.color);
+            fn_1_53830(60, 0.85f, 50, packet.color_add, &packet.color);
             fn_1_C7CBC(px, py, i * 10 + 5, flag, fade, fade);
         }
         fn_1_4F734(&packet);
@@ -2105,7 +2012,7 @@ static inline f32 enemy_clamp(f32 x, f32 lo, f32 hi) {
 }
 
 void fn_1_C8DC0(s32 arg0) {
-    Color add;
+    GXColor add;
     FontDrawPacket packet;
     u32 width;
     Actor *actor;
@@ -2172,10 +2079,10 @@ void fn_1_C8DC0(s32 arg0) {
         fn_1_51678(&packet, packet.image, 0, 0, value, fn_1_486C4(0x9416));
         packet.x = 484.0f;
         packet.y = 28.0f;
-        *(Color *)packet.color_add = add;
-        packet.color[0] = packet.color[0] * alpha;
-        packet.color[1] = packet.color[1] * alpha;
-        packet.color[2] = packet.color[2] * alpha;
+        *(GXColor *)packet.color_add = add;
+        packet.color.r = packet.color.r * alpha;
+        packet.color.g = packet.color.g * alpha;
+        packet.color.b = packet.color.b * alpha;
         packet.z = 38.0f;
         fn_1_51E60(&packet);
     }
@@ -2186,16 +2093,16 @@ void fn_1_C8DC0(s32 arg0) {
     packet.y = 28.0f;
     packet.scale_x *= full / fn_1_48690(packet.image);
     packet.scale_y *= 2.0f;
-    *(Color *)packet.color = *(const Color *)&lbl_1_rodata_5CF0;
-    sum = packet.color[0] + add.r;
-    packet.color[0] = (sum < 255) ? sum : 255;
-    sum = packet.color[1] + add.g;
-    packet.color[1] = (sum < 255) ? sum : 255;
-    sum = packet.color[2] + add.b;
-    packet.color[2] = (sum < 255) ? sum : 255;
-    packet.color[0] = packet.color[0] * alpha;
-    packet.color[1] = packet.color[1] * alpha;
-    packet.color[2] = packet.color[2] * alpha;
+    packet.color = *(const GXColor *)&lbl_1_rodata_5CF0;
+    sum = packet.color.r + add.r;
+    packet.color.r = (sum < 255) ? sum : 255;
+    sum = packet.color.g + add.g;
+    packet.color.g = (sum < 255) ? sum : 255;
+    sum = packet.color.b + add.b;
+    packet.color.b = (sum < 255) ? sum : 255;
+    packet.color.r = packet.color.r * alpha;
+    packet.color.g = packet.color.g * alpha;
+    packet.color.b = packet.color.b * alpha;
     packet.z = 40.0f;
     fn_1_51E60(&packet);
 
@@ -2247,7 +2154,7 @@ void fn_1_C8DC0(s32 arg0) {
 static const GXColor lbl_1_rodata_5D34 = {0xE6, 0, 0, 0xFF};
 
 void fn_1_C96A4(s32 arg0, s32 x, s32 y) {
-    Color add;
+    GXColor add;
     FontDrawPacket packet;
     u32 width;
     Actor *actor;
@@ -2320,10 +2227,10 @@ void fn_1_C96A4(s32 arg0, s32 x, s32 y) {
         fn_1_51678(&packet, packet.image, 0, 0, value, fn_1_486C4(0x9416));
         packet.x = x + 4;
         packet.y = y + 4;
-        *(Color *)packet.color_add = add;
-        packet.color[0] = packet.color[0] * alpha;
-        packet.color[1] = packet.color[1] * alpha;
-        packet.color[2] = packet.color[2] * alpha;
+        *(GXColor *)packet.color_add = add;
+        packet.color.r = packet.color.r * alpha;
+        packet.color.g = packet.color.g * alpha;
+        packet.color.b = packet.color.b * alpha;
         packet.z = 38.0f;
         packet.scale_y *= 12.0f / fn_1_486C4(packet.image);
         fn_1_4F734(&packet);
@@ -2335,16 +2242,16 @@ void fn_1_C96A4(s32 arg0, s32 x, s32 y) {
     packet.y = y + 4;
     packet.scale_x *= full / fn_1_48690(packet.image);
     packet.scale_y *= 12.0f / fn_1_486C4(packet.image);
-    *(Color *)packet.color = *(const Color *)&lbl_1_rodata_5D34;
-    sum = packet.color[0] + add.r;
-    packet.color[0] = (sum < 255) ? sum : 255;
-    sum = packet.color[1] + add.g;
-    packet.color[1] = (sum < 255) ? sum : 255;
-    sum = packet.color[2] + add.b;
-    packet.color[2] = (sum < 255) ? sum : 255;
-    packet.color[0] = packet.color[0] * alpha;
-    packet.color[1] = packet.color[1] * alpha;
-    packet.color[2] = packet.color[2] * alpha;
+    packet.color = *(const GXColor *)&lbl_1_rodata_5D34;
+    sum = packet.color.r + add.r;
+    packet.color.r = (sum < 255) ? sum : 255;
+    sum = packet.color.g + add.g;
+    packet.color.g = (sum < 255) ? sum : 255;
+    sum = packet.color.b + add.b;
+    packet.color.b = (sum < 255) ? sum : 255;
+    packet.color.r = packet.color.r * alpha;
+    packet.color.g = packet.color.g * alpha;
+    packet.color.b = packet.color.b * alpha;
     packet.z = 40.0f;
     fn_1_4F734(&packet);
 
@@ -3387,7 +3294,7 @@ step = 0.07692308f;
 *(f32 *)((u8 *)&pkt + 28) = (f32)i / count;
 *(f32 *)((u8 *)&pkt + 36) = (f32)(i + 1) / count;
 *(f32 *)((u8 *)&pkt + 20) *= step;
-fn_1_4F734( (FontDrawPacket*)(fn_1_CD7BC_FontDrawPacket*)((fn_1_CD7BC_FontDrawPacket *)&pkt));
+fn_1_4F734( (FontDrawPacket*)(FontDrawPacket*)((FontDrawPacket *)&pkt));
 }
 }
 }
@@ -3500,7 +3407,7 @@ void fn_1_CDC8C(void) {
         p1.x = 181.0f;
         p1.y = 36.0f;
         p1.flags = 9;
-        *(GXColor *)p1.color = lbl_1_rodata_5F20;
+        p1.color = lbl_1_rodata_5F20;
         fn_1_4F734(&p1);
 
         p1 = (*((const FontDrawPacket *)&lbl_1_rodata_26F8));
@@ -3509,14 +3416,14 @@ void fn_1_CDC8C(void) {
         p1.x = 197.0f;
         p1.y = 36.0f;
         p1.flags = 9;
-        *(GXColor *)p1.color = lbl_1_rodata_5F24;
+        p1.color = lbl_1_rodata_5F24;
         fn_1_4F734(&p1);
 
         p1 = (*((const FontDrawPacket *)&lbl_1_rodata_26F8));
         p1.image = 0xBA1E;
         p1.x = 168.0f;
         p1.y = 26.0f;
-        *(GXColor *)p1.color = lbl_1_rodata_5F28;
+        p1.color = lbl_1_rodata_5F28;
         fn_1_4F734(&p1);
         fn_1_52088();
     }
@@ -4379,14 +4286,14 @@ s32 v14;
 s32 v15;
 f32 v16;
 u32 v18;
-fn_1_D07E0_FontDrawPacket loc_20;
+FontDrawPacket loc_20;
 Sig_fn_8006F78C_Fn8006F78CData loc_14;
 Sig_fn_8006F78C_Fn8006F78CData loc_8;
 Fn183D28Vec3 *point;
 f32 phase;
 f32 t0;
 t0 = lbl_8006D21C((s32)(182.04445f * (0.5f * arg0)));
-loc_20 = (*((fn_1_D07E0_FontDrawPacket *)&lbl_1_rodata_26F8));
+loc_20 = (*((FontDrawPacket *)&lbl_1_rodata_26F8));
 loc_20.image = (0x10000 - 27611);
 fn_1_51564(0, 0, 16, 14, 2, 5);
 p_lbl_1_bss_3C30 = &(*((fn_1_D07E0_Obj_1_bss_3C30 *)&lbl_1_bss_3C30));
@@ -4405,7 +4312,7 @@ lbl_1_bss_7ACD0.unk_0++;
 v7 = 0;
 do {
 if ((p_lbl_1_bss_3C30->unk_1405 & (1 << v7)) != 0) {
-loc_20 = (*((fn_1_D07E0_FontDrawPacket *)&lbl_1_rodata_26F8));
+loc_20 = (*((FontDrawPacket *)&lbl_1_rodata_26F8));
 v9 = lbl_801A66A0 >> 5;
 v12 = v7 + (v5 - v9 % v5);
 loc_20.image = 0x9425;
@@ -4414,18 +4321,18 @@ loc_20.color_add[0] = 255.0f * v16;
 loc_20.color_add[1] = 255.0f * v16;
 loc_20.color_add[2] = 255.0f * v16;
 loc_20.color_add[3] = 0;
-loc_20.z = (((fn_1_D07E0_FontDrawPacket *)&lbl_1_rodata_26F8)->z - 0.05f) + (0.01f * (s32)(v12 % v5));
+loc_20.z = (((FontDrawPacket *)&lbl_1_rodata_26F8)->z - 0.05f) + (0.01f * (s32)(v12 % v5));
 fn_8006F78C((Fn183D28Vec3 *)((u8 *)&(*((fn_1_D07E0_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)) + v7 * 12 + 5128), &loc_14, t0);
 v16 = (arg1 + loc_14.value0);
 loc_20.flags = 10;
 loc_20.x = v16;
 loc_20.y = (arg2 + loc_14.value1);
 if (v7 == 4) {
-fn_1_5158C( (FontDrawPacket *)(fn_1_D07E0_FontDrawPacket *)(&loc_20), loc_20.image, 1, 4);
+fn_1_5158C( (FontDrawPacket *)(FontDrawPacket *)(&loc_20), loc_20.image, 1, 4);
 } else {
-fn_1_5158C( (FontDrawPacket *)(fn_1_D07E0_FontDrawPacket *)(&loc_20), loc_20.image, (v7 % 2), (v7 / 2));
+fn_1_5158C( (FontDrawPacket *)(FontDrawPacket *)(&loc_20), loc_20.image, (v7 % 2), (v7 / 2));
 }
-fn_1_4F734( (FontDrawPacket*)(fn_1_D07E0_FontDrawPacket *)(&loc_20));
+fn_1_4F734( (FontDrawPacket*)(FontDrawPacket *)(&loc_20));
 }
 v7++;
 } while (v7 < 5);
@@ -4437,27 +4344,27 @@ phase = ((lbl_801A66A0 - ((v18 * 60U) >> 1)) % ((((u32)fn_1_EB0B0()) * 60U) >> 1
 phase /= ((((u32)fn_1_EB0B0()) * 60U) >> 1);
 phase *= 0.01;
 fn_1_51564(0, 0, 8, 14, 4, 5);
-loc_20 = (*((fn_1_D07E0_FontDrawPacket *)&lbl_1_rodata_26F8));
+loc_20 = (*((FontDrawPacket *)&lbl_1_rodata_26F8));
 loc_20.image = (0x10000 - 27611);
-fn_1_5158C( (FontDrawPacket *)(fn_1_D07E0_FontDrawPacket *)(&loc_20), loc_20.image, 2, 2);
-loc_20.z = ((fn_1_D07E0_FontDrawPacket *)&lbl_1_rodata_26F8)->z - phase;
+fn_1_5158C( (FontDrawPacket *)(FontDrawPacket *)(&loc_20), loc_20.image, 2, 2);
+loc_20.z = ((FontDrawPacket *)&lbl_1_rodata_26F8)->z - phase;
 fn_8006F78C(point, &loc_8, t0);
 loc_20.x = (arg1 + loc_8.value0) - 4.0f;
 loc_20.y = arg2 + loc_8.value1;
 loc_20.flags = 10;
-fn_1_4F734( (FontDrawPacket*)(fn_1_D07E0_FontDrawPacket *)(&loc_20));
-loc_20 = (*((fn_1_D07E0_FontDrawPacket *)&lbl_1_rodata_26F8));
+fn_1_4F734( (FontDrawPacket*)(FontDrawPacket *)(&loc_20));
+loc_20 = (*((FontDrawPacket *)&lbl_1_rodata_26F8));
 v11 = v18 + 3;
 loc_20.image = (0x10000 - 27611);
 v14 = v11 & 3;
 v15 = (v11 >> 2) + 2;
-fn_1_5158C( (FontDrawPacket *)(fn_1_D07E0_FontDrawPacket *)(&loc_20), loc_20.image, v14, v15);
-loc_20.z = ((fn_1_D07E0_FontDrawPacket *)&lbl_1_rodata_26F8)->z - phase;
+fn_1_5158C( (FontDrawPacket *)(FontDrawPacket *)(&loc_20), loc_20.image, v14, v15);
+loc_20.z = ((FontDrawPacket *)&lbl_1_rodata_26F8)->z - phase;
 fn_8006F78C(point, &loc_8, t0);
 loc_20.x = 4.0f + (arg1 + loc_8.value0);
 loc_20.y = arg2 + loc_8.value1;
 loc_20.flags = 10;
-fn_1_4F734( (FontDrawPacket*)(fn_1_D07E0_FontDrawPacket *)(&loc_20));
+fn_1_4F734( (FontDrawPacket*)(FontDrawPacket *)(&loc_20));
 }
 v18++;
 }

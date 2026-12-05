@@ -443,7 +443,7 @@ void fn_8_DD64(NameEntryLine *line) {
         {
             NameEntryRGBA black = {0, 0, 0, 255};
             NameEntryRGBA white = {255, 255, 255, 255};
-            *(u32 *)packet.color = fn_800081C8(black, white, 1.0f);
+            *(u32 *)&packet.color = fn_800081C8(black, white, 1.0f);
         }
         fn_1_4F734(&packet);
         mark = strstr(mark + 2, "\x81\xe8");

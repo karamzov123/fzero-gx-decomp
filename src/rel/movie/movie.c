@@ -4,8 +4,6 @@
 
 /* main_rel and DOL interfaces used by the movie module */
 typedef struct GXTexObj { u32 dummy[8]; } GXTexObj;
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-typedef struct GXColorS10 { s16 r, g, b, a; } GXColorS10;
 
 typedef struct MoviePlayer MoviePlayer;
 typedef struct MoviePlayerVtbl {
@@ -1507,7 +1505,7 @@ void fn_5_2E00(void) {
         loc_78.image = 18;
         loc_78.scale_x *= width;
         loc_78.scale_y *= ((480.0f * (h * sScaleY)) / screenH) / 8.0f;
-        *(GXColor *)loc_78.color = (GXColor){0, 0, 0, 255};
+        loc_78.color = (GXColor){0, 0, 0, 255};
         fn_1_4E724(&loc_78);
         if (entry->type == 3) {
             loc_78 = TEMPLATE;
@@ -1527,9 +1525,9 @@ void fn_5_2E00(void) {
                 loc_78.color_add[0] = 160;
                 loc_78.color_add[1] = 128;
                 loc_78.color_add[2] = 80;
-                loc_78.color[0] = 160;
-                loc_78.color[1] = 160;
-                loc_78.color[2] = 160;
+                loc_78.color.r = 160;
+                loc_78.color.g = 160;
+                loc_78.color.b = 160;
                 fn_1_4E92C(&loc_78, 1, 320, 224, sCapture);
             }
         }
@@ -1640,7 +1638,7 @@ void fn_5_2E00(void) {
     loc_20.scale_y = ((480.0f * (sHeight * sScaleY)) / screenH) / 8.0f;
     loc_20.flags = 5;
     loc_20.image = 18;
-    *(GXColor *)loc_20.color = (GXColor){0, 0, 0, 0};
+    loc_20.color = (GXColor){0, 0, 0, 0};
     loc_20.alpha = 1.0f - sFade;
     fn_1_4E724(&loc_20);
     fn_1_520CC();

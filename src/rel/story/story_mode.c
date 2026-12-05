@@ -77,12 +77,6 @@ typedef struct Struct38460 {
     ModelSet *unk_18;
 } Struct38460;
 
-typedef struct GXColor {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} GXColor;
 
 /* movie playback parameters in main_rel (lbl_1_bss_58) */
 typedef struct MovieParams {
@@ -5222,7 +5216,7 @@ void fn_7_2538(void) {
         pkt2.scale_y *= 480.0f / fn_1_486C4(pkt2.image);
         pkt2.z = 220.0f;
         pkt2.flags = 10;
-        *(GXColor *)pkt2.color = black;
+        pkt2.color = black;
         pkt2.alpha = 0.3f;
         fn_1_4E724(&pkt2);
     }
@@ -5343,9 +5337,9 @@ void fn_7_2538(void) {
             pkt5.flags = 10;
             pkt5.alpha = 0.5f;
             pkt5.image = 0x10000 - 17892;
-            pkt5.color[0] = (40.0f + 40.0f * lbl_8006D188((16384.0f + 65536.0f * (lbl_7_bss_C % 60) / 60.0f)));
-            pkt5.color[1] = (80.0f + 80.0f * lbl_8006D188((16384.0f + 65536.0f * (lbl_7_bss_C % 60) / 60.0f)));
-            pkt5.color[2] = (80.0f + 80.0f * lbl_8006D188((16384.0f + 65536.0f * (lbl_7_bss_C % 60) / 60.0f)));
+            pkt5.color.r = (40.0f + 40.0f * lbl_8006D188((16384.0f + 65536.0f * (lbl_7_bss_C % 60) / 60.0f)));
+            pkt5.color.g = (80.0f + 80.0f * lbl_8006D188((16384.0f + 65536.0f * (lbl_7_bss_C % 60) / 60.0f)));
+            pkt5.color.b = (80.0f + 80.0f * lbl_8006D188((16384.0f + 65536.0f * (lbl_7_bss_C % 60) / 60.0f)));
             fn_1_50A90(&pkt5, 7, 7, 128, 24);
             if (chapter > 0) {
                 fn_1_49410();
@@ -5468,12 +5462,12 @@ void fn_7_33F0(void) {
     pkt.alpha = 0.5f;
     pkt.image = 0x10000 - 17892;
     wave = lbl_8006D188((65536.0f * (lbl_801A66A0 % 15) / 15.0f));
-    pkt.color[0] = (40.0f + 40.0f * wave);
+    pkt.color.r = (40.0f + 40.0f * wave);
     wave = lbl_8006D188((65536.0f * (lbl_801A66A0 % 15) / 15.0f));
-    pkt.color[1] = (80.0f + 80.0f * wave);
+    pkt.color.g = (80.0f + 80.0f * wave);
     wave = lbl_8006D188((65536.0f * (lbl_801A66A0 % 15) / 15.0f));
     pkt.flags = 10;
-    pkt.color[2] = (80.0f + 80.0f * wave);
+    pkt.color.b = (80.0f + 80.0f * wave);
     fn_1_50A90(&pkt, 7, 7, 474, 90);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x10000 - 17894;

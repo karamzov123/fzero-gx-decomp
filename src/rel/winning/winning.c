@@ -10,12 +10,6 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct GXColor {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} GXColor;
 
 /* one pad's button words: held, trigger and repeat */
 typedef struct PadInput {
@@ -1313,7 +1307,7 @@ void fn_15_11DC(void) {
             packet.image = 0x8C06;
             {
                 static const GXColor gold = {0xFF, 0xC8, 0x00, 0xFF};
-                *(GXColor *)packet.color = gold;
+                packet.color = gold;
             }
             if (lbl_15_bss_18 > timeline->results_start + 20) {
                 packet.scale_x = 3.0f * lbl_15_bss_60;

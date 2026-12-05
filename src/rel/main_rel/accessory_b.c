@@ -17,9 +17,6 @@ struct MtxSystem {
     f32 unk_2C;
 };
 
-typedef struct {
-    u8 r, g, b, a;
-} Color_12907C;
 
 typedef struct {
     u8 pad_0[0x104];
@@ -519,7 +516,7 @@ void fn_1_12907C(void) {
         packet.image = 0x9732;
     }
     if ((s32)packet.image != 0) {
-        static const Color_12907C color = {0xFF, 0x88, 0x33, 0x88};
+        static const GXColor color = {0xFF, 0x88, 0x33, 0x88};
         size = CLAMP(remap(-dist, 1.0504202f, -0.010504202f), 0.5f, 1.0f);
         size *= scale;
         packet.x = x;
@@ -528,7 +525,7 @@ void fn_1_12907C(void) {
         packet.rotation_z = angle / 2;
         packet.scale_x *= size;
         packet.scale_y *= size;
-        *(Color_12907C *)packet.color = color;
+        packet.color = color;
         packet.flags = 10;
         fn_1_4F734(&packet);
     }

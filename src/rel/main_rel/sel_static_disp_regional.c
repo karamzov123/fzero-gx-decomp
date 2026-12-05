@@ -435,29 +435,8 @@ struct Sig_fn_1_131B90_Obj {
     u32 field_50[1];
 };
 
-typedef struct fn_1_13A654_FontVertex {
-f32 x, y, z;
-} fn_1_13A654_FontVertex;
 
-typedef struct fn_1_13A654_FontDrawPacket fn_1_13A654_FontDrawPacket;
 
-struct fn_1_13A654_FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-fn_1_13A654_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_1_13A654_FontDrawPacket* packet, fn_1_13A654_FontVertex* vertices);
-u32 unk_54;
-};
 
 struct fn_1_13ABA8_lbl_1_rodata_8C14 {
     u32 unk_0; u32 unk_4; u32 unk_8; u32 unk_C; u32 unk_10; u32 unk_14;
@@ -475,7 +454,6 @@ struct fn_1_13B548_lbl_1_rodata_8C84 { u32 unk_0; };
 
 struct fn_1_13B548_lbl_1_rodata_8C88 { u32 unk_0; };
 
-typedef struct { u8 r, g, b, a; } fn_1_13C5EC_Color;
 
 typedef struct {
     u32 words[22];
@@ -953,8 +931,8 @@ extern u32 fn_1_40F34(void);
 extern s16 fn_1_12EF24(s16 row, s16 column);
 extern void fn_1_141A80(s16);
 extern f32 lbl_1_bss_8E3E0;
-extern fn_1_13C5EC_Color lbl_1_rodata_8D80;
-extern fn_1_13C5EC_Color lbl_1_rodata_8D84;
+extern GXColor lbl_1_rodata_8D80;
+extern GXColor lbl_1_rodata_8D84;
 extern u32 lbl_1_rodata_8DA0;
 extern u32 lbl_1_rodata_8DA4;
 extern u32 lbl_1_rodata_8DA8;
@@ -2166,8 +2144,8 @@ s32 fn_1_13B548(u32 arg0, s32 arg1, s32 arg2, u32 arg3) {
 #pragma opt_propagation off
 void fn_1_13C5EC(u8 arg0) {
     FontDrawPacket packet;
-    fn_1_13C5EC_Color hi;
-    fn_1_13C5EC_Color lo;
+    GXColor hi;
+    GXColor lo;
     s16 group;
     s16 sel;
     s32 y;
@@ -2290,8 +2268,8 @@ void fn_1_13C5EC(u8 arg0) {
         packet.image = 0xA100;
         fn_1_51564(0, 0, 0x48, 0x48, 7, 2);
         fn_1_5158C(&packet, packet.image, (icon - 1) % 7, (icon - 1) / 7);
-        *(fn_1_13C5EC_Color *)packet.color_add = hi;
-        *(fn_1_13C5EC_Color *)packet.color = lo;
+        *(GXColor *)packet.color_add = hi;
+        packet.color = lo;
         fn_1_4F734(&packet);
 
         packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
@@ -2299,7 +2277,7 @@ void fn_1_13C5EC(u8 arg0) {
         packet.x = y;
         packet.y = 366.0f;
         packet.z = 50.0f;
-        *(fn_1_13C5EC_Color *)packet.color_add = hi;
+        *(GXColor *)packet.color_add = hi;
         packet.flags = 10;
         fn_1_4F734(&packet);
 

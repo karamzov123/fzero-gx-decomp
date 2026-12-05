@@ -2,6 +2,7 @@
 #define FONT_H
 
 #include "types.h"
+#include "dolphin/gx/GXStruct.h"
 
 typedef struct FontDrawPacket FontDrawPacket;
 typedef struct FontVertex {
@@ -17,7 +18,8 @@ struct FontDrawPacket {
     f32 alpha;
     u32 flags;
     f32 depth;
-    u8 color[4], color_add[4];
+    GXColor color;
+    u8 color_add[4];
     u32 format;
     u16 width, height;
     void* pixels;

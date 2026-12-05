@@ -145785,9 +145785,6 @@ void fn_17_8E68(s16 arg0, s16 arg1) {
 #include "rel/interview/interview.h"
 #include "font.h"
 
-typedef struct {
-    u8 r, g, b, a;
-} fn_17_8F84_Color;
 
 extern void fn_1_49410(void);
 extern void fn_1_495B0(u32);
@@ -145902,8 +145899,8 @@ void fn_17_8F84(void) {
     packet.scale_x = 640 / fn_1_48690(packet.image);
     packet.scale_y = 150 / fn_1_486C4(packet.image);
     {
-        fn_17_8F84_Color color = {0x9B, 0x00, 0x00, 0xFF};
-        *(fn_17_8F84_Color *)packet.color = color;
+        GXColor color = {0x9B, 0x00, 0x00, 0xFF};
+        packet.color = color;
     }
     fn_1_4F734(&packet);
 
@@ -145914,8 +145911,8 @@ void fn_17_8F84(void) {
     packet.z = 4.0f;
     packet.flags = 5;
     {
-        fn_17_8F84_Color color = {0x6E, 0x00, 0x00, 0xFF};
-        *(fn_17_8F84_Color *)packet.color = color;
+        GXColor color = {0x6E, 0x00, 0x00, 0xFF};
+        packet.color = color;
     }
     fn_1_4F734(&packet);
 
@@ -145961,8 +145958,8 @@ void fn_17_8F84(void) {
     packet.scale_y = 3.0f;
     packet.flags = 5;
     {
-        fn_17_8F84_Color color = {0x6E, 0x00, 0x00, 0xFF};
-        *(fn_17_8F84_Color *)packet.color = color;
+        GXColor color = {0x6E, 0x00, 0x00, 0xFF};
+        packet.color = color;
     }
     fn_1_4F734(&packet);
 }

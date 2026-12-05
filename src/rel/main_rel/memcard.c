@@ -265,12 +265,6 @@ typedef union {
 } PPCWGPipe;
 
 /* fn_1_AA590 */
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} GXColor;
 
 /* fn_1_AA590 */
 typedef struct FnA7E60Object {
