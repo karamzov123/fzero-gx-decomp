@@ -9637,7 +9637,7 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
    As a local at any declaration position: 5 words, the counter and the hoisted &lbl_801A66B4 swap r21/r24) */
 void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0, s32 course_index) {
     char buf[256];
-    struct Sprite88 sp;
+    FontDrawPacket sp;
     /* WARNING: compiler-diff device, not original code (carried from main: union carrier for a; plain s32 a: 1044 words) */
     union { s32 value; s32 copy; } horizontal;
 #define a horizontal.value
@@ -9657,19 +9657,19 @@ s32 fzgx_loop_i_182804;
     a = panel_index % 2 == 0 ? 0x4E : 0x142;
     b = panel_index / 2 == 0 ? 0x45 : 0x10B;
 
-    sp = *(struct Sprite88 *)&(*((struct Sprite88 *)&lbl_1_rodata_26F8));
-    sp.unk_0 = 0x9E2B;
-    sp.unk_30 = 5;
+    sp = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    sp.image = 0x9E2B;
+    sp.flags = 5;
 
     if (arg0->unk_0 == (fn_1_D66B0() & 0xFF)) {
         SelectionColor color = {0, 0, 0, 0};
         ((u8 *)&color)[0] = (u8)(s32)((120.0) * PPC_FABS(lbl_8006D188((s16)(lbl_801A66A0 << 9))));
         ((u8 *)&color)[1] = (u8)(s32)((80.0) * PPC_FABS(lbl_8006D188((s16)(lbl_801A66A0 << 9))));
-        sp.unk_3C = *(u32 *)&color;
+        *(u32 *)sp.color_add = *(u32 *)&color;
     }
 
-    sp.unk_4 = (f32)a;
-    sp.unk_8 = (f32)b;
+    sp.x = (f32)a;
+    sp.y = (f32)b;
     fn_1_50164(240.0f, 142.0f, 8.0f, 8.0f, &sp);
 
     if (arg0->unk_14 == 0) {
@@ -9758,14 +9758,14 @@ s32 fzgx_loop_i_182804;
         fn_1_496FC((f32)(a + 0xEA), (f32)y);
         fn_1_495C8( (void *)(u32)(10));
 
-        sp = *(struct Sprite88 *)&(*((struct Sprite88 *)&lbl_1_rodata_26F8));
-        sp.unk_0 = 0x9500;
-        sp.unk_4 = (f32)(a + 0x71);
-        sp.unk_8 = (f32)y;
-        sp.unk_C = (0.0f);
-        sp.unk_30 = 10;
-        sp.unk_10 = (0.699999988f);
-        sp.unk_14 = (0.699999988f);
+        sp = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+        sp.image = 0x9500;
+        sp.x = (f32)(a + 0x71);
+        sp.y = (f32)y;
+        sp.z = (0.0f);
+        sp.flags = 10;
+        sp.scale_x = (0.699999988f);
+        sp.scale_y = (0.699999988f);
         fn_1_4CE48((110.0f), (Obj_1_bss_4B9CC *)"\x82\xC6\x82\xC4\x82\xE0\x82\xA0\x82\xF1\x82\xE7\x82\xC1\x82\xAB\x81[\x83\x89\x83" "C\x83Z\x83\x93\x83X");
         fn_1_53FE4(&sp, 0);
 
