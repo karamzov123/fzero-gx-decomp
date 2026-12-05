@@ -1307,8 +1307,15 @@ static inline s32 read_version_bits(struct fn_1_F4810_Arg0 *src, u32 *pos, s32 c
     return value;
 }
 
-/* WARNING: compiler-diff device, not original code (retail recomputes the buffer address inside the loop instead of hoisting it) */
-#pragma opt_loop_invariants off
+/* Three bytes of a read 0x81C0-byte record. The record arrives untyped, so MWCC recomputes its
+ * address after the read loop instead of hoisting it out of the outer loop (retail). */
+static inline void replay_copy_record_bytes(u8 *out, void *arg) {
+    u8 *buffer = arg;
+
+    out[0] = buffer[0x81a4];
+    out[1] = buffer[0x81ac];
+    out[2] = buffer[0x81b4];
+}
 
 void fn_1_F4810(struct fn_1_F4810_Arg0 *arg0, struct fn_1_F4810_Arg1 *arg1, u8 *arg2, struct fn_1_F4810_Arg3 *arg3, struct fn_1_F4810_Arg4 *arg4, struct fn_1_F4810_Arg5 *arg5, struct fn_1_F4810_Arg6 *arg6, u8 *arg7, u8 *arg8) {
     u32 pos = 8;
@@ -1344,9 +1351,7 @@ void fn_1_F4810(struct fn_1_F4810_Arg0 *arg0, struct fn_1_F4810_Arg1 *arg1, u8 *
                 for (j = 0; j < 0x81c0; j++) {
                     buffer[j] = read_bits(arg0, &pos, 8);
                 }
-                out[0] = buffer[0x81a4];
-                out[1] = buffer[0x81ac];
-                out[2] = buffer[0x81b4];
+                replay_copy_record_bytes(out, buffer);
             }
             out += 3;
             total++;
@@ -1356,5 +1361,4 @@ void fn_1_F4810(struct fn_1_F4810_Arg0 *arg0, struct fn_1_F4810_Arg1 *arg1, u8 *
     }
     arg3->unk_0 = total;
 }
-#pragma opt_loop_invariants reset
 
