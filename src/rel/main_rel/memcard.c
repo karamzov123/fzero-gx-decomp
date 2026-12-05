@@ -651,27 +651,6 @@ typedef struct DriverDesc {
     u32 unk_48;
 } DriverDesc;
 
-/* fn_1_AA590 */
-typedef struct Ent {
-    u8 a0; s8 a1; u8 b2; u8 b3; u8 b4; u8 b5; u8 b6; u8 b7;
-    s16 s8_; s16 sa; s32 c; u8 pad10[0x14];
-    s32 w24; u8 pad28[2]; u8 b2a; s8 b2b; s32 w2c0;
-    s32 w30; f32 f34; f32 f38; s32 w3c; s32 w40; u8 pad44[4];
-    s32 w48; s32 w4c; s32 w50; u8 pad54[0x4c];
-} Ent;
-
-/* fn_1_AA590 */
-typedef struct G {
-    u8 pad0[8];
-    Ent e[2];
-    s32 n148; s32 n14c;
-    Ent c;
-    u8 b1f0; u8 b1f1; u8 b1f2; u8 pad1f3;
-    s32 w1f4; u8 b1f8; u8 b1f9; u8 pad1fa[2];
-    s32 w1fc; void *p200;
-    u8 pad204[0x5c00 - 0x204];
-    s32 n5c00; s32 n5c04;
-} G;
 
 /* fn_1_AA6D8 */
 typedef struct DriverSub {
@@ -756,7 +735,7 @@ typedef struct DriverData {
 /* fn_1_AAB98 */
 typedef struct {
     u8 unk_0;
-    u8 pad_1;
+    u8 unk_1;
     s16 unk_2;
     s32 unk_4;
     u32 unk_8;
@@ -1623,7 +1602,7 @@ typedef struct CardSlotInfo {
 /* fn_1_AD264 */
 struct CardTask {
     u8 unk_00;
-    u8 unk_01;
+    s8 unk_01;
     u8 unk_02;
     u8 unk_03;
     u8 unk_04;
@@ -5870,8 +5849,8 @@ void fn_1_AD264(CardTask *a)
         break;
 
     case 3:
-        if ((s8)a->unk_01 == -127) {
-            a->unk_24->unk_04 = (s8)a->unk_01;
+        if (a->unk_01 == -127) {
+            a->unk_24->unk_04 = a->unk_01;
             a->unk_03 = 1;
             break;
         }
@@ -10272,7 +10251,6 @@ void fn_1_B5310(void) {
 #undef lbl_1_bss_718B2
 
 /* VIEWS */
-#define lbl_1_bss_716C8 (*(Obj_1_bss_716C8 *)&lbl_1_bss_716C8)
 /* a message table row: one string per language */
 
 /* FILE-SCOPE */ typedef const char *MsgRow[6];
@@ -10287,12 +10265,12 @@ void fn_1_B5654(void) {
     Color to = {0xA0, 0xA0, 0xA0, 0x00};
     Color color;
     Color pulse;
-    Obj_1_bss_716C8 *card;
+    fn_1_AAB98_Entry *card;
     char buf[0x400];
 
     color = fn_80007F70(from, to, 1.0f, lbl_1_bss_71808);
     /* lbl_1_bss_716C8 holds two 0xA0-byte records; the second is used unless the first's unk_4 is 11 */
-    card = lbl_1_bss_716C8.unk_4 == 5 ? &lbl_1_bss_716C8 : (Obj_1_bss_716C8 *)((u8 *)&lbl_1_bss_716C8 + 0xA0);
+    card = lbl_1_bss_716C8[0].unk_4 == 5 ? &lbl_1_bss_716C8[0] : &lbl_1_bss_716C8[1];
     fn_1_49410();
     fn_1_494DC(0x2A);
     fn_1_495C8(9);
@@ -10370,10 +10348,8 @@ void fn_1_B5654(void) {
     fn_1_49410();
 }
 
-#undef lbl_1_bss_716C8
 
 /* VIEWS */
-#define lbl_1_bss_716C8 (*(Obj_1_bss_716C8 *)&lbl_1_bss_716C8)
 /* a message table row: one string per language */
 
 /* FILE-SCOPE */ typedef const char *MsgRow[6];
@@ -10388,12 +10364,12 @@ void fn_1_B5A3C(void) {
     Color to = {0xA0, 0xA0, 0xA0, 0x00};
     Color color;
     Color pulse;
-    Obj_1_bss_716C8 *card;
+    fn_1_AAB98_Entry *card;
     char buf[0x400];
 
     color = fn_80007F70(from, to, 1.0f, lbl_1_bss_71808);
     /* lbl_1_bss_716C8 holds two 0xA0-byte records; the second is used unless the first's unk_4 is 11 */
-    card = lbl_1_bss_716C8.unk_4 == 11 ? &lbl_1_bss_716C8 : (Obj_1_bss_716C8 *)((u8 *)&lbl_1_bss_716C8 + 0xA0);
+    card = lbl_1_bss_716C8[0].unk_4 == 11 ? &lbl_1_bss_716C8[0] : &lbl_1_bss_716C8[1];
     fn_1_49410();
     fn_1_494DC(0x2A);
     fn_1_495C8(9);
@@ -10492,7 +10468,6 @@ void fn_1_B5F00(B5F00Source *source, B5F00Dest *dest) {
     value += increment;
     dest->valueC = value;
 }
-#undef lbl_1_bss_716C8
 
 /* VIEWS */
 #define lbl_1_bss_716C8 (*(MemcardSlot_B5F20 (*)[2])&lbl_1_bss_716C8)
@@ -11225,10 +11200,10 @@ fn_1_5428C(1.0f );
 u8 fn_1_B7C00(void) {
     u8 result = 0;
 
-    if (((Obj_1_bss_716C8 *)&lbl_1_bss_716C8)->unk_2 != 0xff) {
+    if (lbl_1_bss_716C8[0].unk_2 != 0xff) {
         result |= 1;
     }
-    if (((Obj_1_bss_716C8 *)&lbl_1_bss_716C8)->pad_A0[2] != 0xff) {
+    if (lbl_1_bss_716C8[1].unk_2 != 0xff) {
         result |= 2;
     }
     if (lbl_1_bss_71810[2] != 0xff) {
@@ -11262,8 +11237,6 @@ s32 fn_1_B7C6C(u32 arg0) {
 }
 
 /* VIEWS */
-#define lbl_1_bss_716C8 (*(Obj_1_bss_716C8 *)&lbl_1_bss_716C8)
-/* VIEWS */
 u8 fn_1_B7CD4(void) {
     return lbl_1_bss_718B8;
 }
@@ -11286,8 +11259,7 @@ void fn_1_B7CE4(s32 arg0, char *arg1) {
         OSCalendarTime ct;
         u8 buf[0x20];
 
-        strncpy(arg1, ((u8 *)&lbl_1_bss_716C8 +
-                ((s8)lbl_1_bss_7730A * 0xa0) + 0x54), 0x20);
+        strncpy(arg1, lbl_1_bss_716C8[(s8)lbl_1_bss_7730A].unk_54, 0x20);
         OSTicksToCalendarTime(OSGetTime(), &ct);
         sec = ((CalTime_1_B7CE4 *)&ct)->msec % 100;
         sprintf((char *)buf, "%02d/%02d/%02d ",
@@ -11303,20 +11275,20 @@ void fn_1_B7CE4(s32 arg0, char *arg1) {
 static u8 lbl_1_data_3CE68[4] = {0};
 
 void fn_1_B7E14(void *memory_card_state) {
-    strncpy(lbl_1_bss_716C8.pad_54, memory_card_state, 0x20);
+    strncpy(lbl_1_bss_716C8[0].unk_54, memory_card_state, 0x20);
 }
 
 // Return whether either tracked object has its active flag set.
 
 int fn_1_B7E48(void) {
     int result = 0;
-    Obj_1_bss_716C8_At24 *object = lbl_1_bss_716C8.unk_24;
+    fn_1_AAB98_Obj *object = lbl_1_bss_716C8[0].unk_24;
 
     if (object != 0 && (object->unk_8 & 0x200) != 0) {
         result = 1;
     }
 
-    object = *(Obj_1_bss_716C8_At24 **)(lbl_1_bss_716C8.pad_A0 + 0x24);
+    object = lbl_1_bss_716C8[1].unk_24;
     if (object != 0 && (object->unk_8 & 0x200) != 0) {
         result = 1;
     }
@@ -11326,7 +11298,6 @@ int fn_1_B7E48(void) {
 
 // Return whether the indexed memory-card entry is not in the unavailable state.
 
-#undef lbl_1_bss_716C8
 int fn_1_B7E98(int index) {
     return lbl_1_bss_716C8[index].unk_1 != -3;
 }
@@ -11369,14 +11340,14 @@ void fn_1_B7F24(void) {
 
 int fn_1_B7F58(s64 *time) {
     s8 index = lbl_1_bss_7730A;
-    Obj_1_bss_716C8 *entry;
+    fn_1_AAB98_Entry *entry;
 
     if (index == -1) {
         *time = 0;
         return 0;
     }
-    entry = (Obj_1_bss_716C8 *)((u8 *)&lbl_1_bss_716C8 + index * 0xa0);
-    if ((s32)entry->unk_50 == 0) {
+    entry = &lbl_1_bss_716C8[index];
+    if (entry->unk_50 == 0) {
         *time = 0;
         return 0;
     }
