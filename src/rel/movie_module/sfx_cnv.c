@@ -423,16 +423,7 @@ void fn_12_8E4(Fn12_8E4_Self *self, Fn12_8E4_Arg1 *arg1, s32 arg2, void *arg3) {
     }
 }
 
-#pragma opt_propagation off
-
-
-
-
-
-
-
 void fn_12_A5C(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3) {
-    s32 *fzgx_value;
     Fn12_A5C_3 var3;
     Fn12_A5C_2 var2;
     s32 product;
@@ -452,8 +443,16 @@ void fn_12_A5C(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3) {
     var3.f14 = param1->field_28;
     var3.f18 = 0;
 
-    local1 = param0->field_08 == 0 ? param1->field_08 : param0->field_08;
-    local2 = param0->field_0C == 0 ? param1->field_0C / 2 : param0->field_0C;
+    if (param0->field_08 == 0) {
+        local1 = param1->field_08;
+    } else {
+        local1 = param0->field_08;
+    }
+    if (param0->field_0C == 0) {
+        local2 = param1->field_0C / 2;
+    } else {
+        local2 = param0->field_0C;
+    }
 
     switch (type) {
     case 0x10:
@@ -492,8 +491,7 @@ void fn_12_A5C(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3) {
     case 0x20: {
         s32 flag = (param0->field_34 != 100);
         if (flag == 1) {
-            fzgx_value = &(param0->field_34);
-            *fzgx_value = 13;
+            param0->field_34 = 13;
             fn_12_3710(param0->field_20, param1->field_4C, param0->field_38);
         }
         fn_12_3DBE0(&var3, &var2, param0->field_38);
@@ -801,8 +799,6 @@ void fn_12_132C(void *arg0, void *arg1, void *arg2) {
         break;
     }
 }
-
-#pragma opt_propagation reset
 
 /* Dead-stripped CRI Sofdec SFX macroblock functions whose literals remain in retail .rodata 0x2F0..0x3E0 */
 void SFX_CnvFrmARGB8888Mb(void) {
