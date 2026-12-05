@@ -235,133 +235,47 @@ void fn_12_7940(MovieDecoder_u1 *m, s32 n) {
 
 
 
-static inline f64 fn_12_7E58_array_read(f64 *array, s32 index) { return array[index]; }
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off (16 diff lines without it) and opt_common_subs off (2) for fn_12_7E58. */
-#pragma opt_dead_assignments off
-#pragma opt_common_subs off
-void fn_12_7E58(struct fn_12_7E58_a *arg0, struct fn_12_7E58_b *arg1, struct fn_12_7E58_c_u0 *arg2) { u32 st0;
-    u32 st1;
-    u8 *d0;
-    u8 *q0;
-    u8 *q1;
-    f64 *w;
-    f64 *p;
-    f64 *s;
+/* Copies a decoded macroblock (six 8x8 blocks of 8-byte rows, read in order) to the frame: the two
+ * 8-row blocks at unk_0/unk_4, then the 16x16 area at unk_8 as left/right halves. */
+void fn_12_7E58(struct fn_12_7E58_a *arg0, struct fn_12_7E58_b *arg1, struct fn_12_7E58_c_u0 *arg2) {
+    u32 stride;
+    u8 *dst;
+    u8 *dst_right;
+    s32 i;
+    f64 *src;
+    f64 *src_right;
 
-    st0 = arg2->unk_C & ~7;
-
-    d0 = (u8 *)(arg2->unk_0 + arg1->unk_0);
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 0);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 1);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 2);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 3);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 4);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 5);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 6);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 7);
-
-    d0 = (u8 *)(arg2->unk_4 + arg1->unk_0);
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 8);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 9);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 10);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 11);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 12);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 13);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 14);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 15);
-
-    st1 = arg2->unk_E & ~7;
-
-    q0 = (u8 *)(arg2->unk_8 + arg1->unk_4);
-    q1 = q0 + 8;
-
-    w = arg0->w;
-    p = w + 3;
-    s = w + 11;
-
-    *(f64 *)q0 = fn_12_7E58_array_read(w, 0);
-    *(f64 *)q1 = fn_12_7E58_array_read(w, 8);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(w, 1);
-    *(f64 *)q1 = fn_12_7E58_array_read(w, 9);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(w, 2);
-    q0 += st1;
-    *(f64 *)q1 = fn_12_7E58_array_read(w, 10);
-    q1 += st1;
-
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 0);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 0);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 1);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 1);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 2);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 2);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 3);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 3);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 4);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 4);
-    q0 += st1;
-    q1 += st1;
-
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 13);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 13);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 14);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 14);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 15);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 15);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 16);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 16);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 17);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 17);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 18);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 18);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 19);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 19);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 20);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 20);
+    stride = arg2->unk_C & ~7;
+    dst = (u8 *)(arg2->unk_0 + arg1->unk_0);
+    src = arg0->v;
+    for (i = 0; i < 8; i++) {
+        *(f64 *)dst = *src++;
+        dst += stride;
+    }
+    dst = (u8 *)(arg2->unk_4 + arg1->unk_0);
+    for (i = 0; i < 8; i++) {
+        *(f64 *)dst = *src++;
+        dst += stride;
+    }
+    stride = arg2->unk_E & ~7;
+    dst = (u8 *)(arg2->unk_8 + arg1->unk_4);
+    dst_right = dst + 8;
+    src_right = src + 8;
+    for (i = 0; i < 8; i++) {
+        *(f64 *)dst = *src++;
+        *(f64 *)dst_right = *src_right++;
+        dst += stride;
+        dst_right += stride;
+    }
+    src += 8;
+    src_right += 8;
+    for (i = 0; i < 8; i++) {
+        *(f64 *)dst = *src++;
+        *(f64 *)dst_right = *src_right++;
+        dst += stride;
+        dst_right += stride;
+    }
 }
-
-#pragma opt_common_subs reset
-
-#pragma opt_dead_assignments reset
 
 /* --- rel/movie_module/fn_12_80BC.c --- */
 /* --- rel/movie_module/fn_12_80BC.c --- */
