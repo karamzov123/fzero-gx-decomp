@@ -10452,8 +10452,7 @@
       "lbl_80126240",
       "lbl_80128160",
       "lbl_80128180",
-      "lbl_80128190",
-      "lbl_80128990"
+      "lbl_80128190"
     ],
     "status": "matching",
     "matching_for": [
@@ -13680,10 +13679,7 @@
     "matching_for": [
       "GFZE01"
     ],
-    "mw_version": "GC/1.2.5n",
-    "pool": {
-      "...data.0": "lbl_80128990"
-    }
+    "mw_version": "GC/1.2.5n"
   },
   {
     "module": "main",

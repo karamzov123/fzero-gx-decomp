@@ -61,6 +61,7 @@ dol/fn_80025D00.c:
 
 dol/mix/mix.c:
 	.text       start:0x80025D5C end:0x8002805C
+	.data       start:0x80128990 end:0x80129550 align:8
 	.sbss       start:0x801A6B80 end:0x801A6B90 align:4
 
 dol/fn_80028F50.c:
@@ -1597,7 +1598,7 @@ dol/data/lbl_801A6FF0.c:
 	.sdata2     start:0x801A6FF0 end:0x801A6FF8 align:8
 
 dol/data/lbl_80124598.c:
-	.data       start:0x80124598 end:0x80129550 align:8
+	.data       start:0x80124598 end:0x80128990 align:8
 
 dol/data/lbl_8012AFB8.c:
 	.data       start:0x8012AFB8 end:0x8012B120 align:8
