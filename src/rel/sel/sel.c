@@ -642,20 +642,6 @@ typedef struct {
 
 /* fn_10_3A98 */
 typedef struct {
-    u8 pad[4];
-    u32 flags;
-} fn_10_3A98_SelSlot;
-
-/* fn_10_3A98 */
-typedef struct {
-    u8 pad[0x18];
-    s16 index_x;
-    s16 index_y;
-    fn_10_3A98_SelSlot slots[][19];
-} fn_10_3A98_SelState;
-
-/* fn_10_3A98 */
-typedef struct {
     u8 pad[0x94];
     u32 flags;
 } fn_10_3A98_GlobalState;
@@ -4323,11 +4309,8 @@ void fn_10_3954(void) {
 /* fzgx:end fn_10_3954 */
 
 /* fzgx:begin fn_10_3A98 */
-#pragma opt_propagation off
 
 void fn_10_3A98(void) {
-    fn_10_3A98_SelSlot (* fzgx_live)[19];
-    fn_10_3A98_SelState *sel = &(*(fn_10_3A98_SelState *)&(*((Obj_10_bss_0 *)&lbl_10_bss_0)));
     s16 slot_y;
     s16 slot_x;
     u32 state;
@@ -4341,13 +4324,10 @@ void fn_10_3A98(void) {
         return;
     }
 
-    fn_1_152970(&slot_y, &slot_x, 0x31, 0, (SelCell *)((fn_10_3A98_SelSlot *)&sel->slots[0][0]),
-                 sel->index_y, sel->index_x);
-    fzgx_live = sel->slots;
-    fzgx_live[slot_y][slot_x].flags &= ~0x40000000;
+    fn_1_152970(&slot_y, &slot_x, 0x31, 0, lbl_10_bss_1C[0], lbl_10_bss_1A, lbl_10_bss_18);
+    lbl_10_bss_1C[slot_y][slot_x].flags &= ~0x40000000;
 }
 
-#pragma opt_propagation reset
 /* fzgx:end fn_10_3A98 */
 
 /* fzgx:begin fn_10_3B44 */
