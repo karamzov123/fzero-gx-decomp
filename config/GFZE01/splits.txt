@@ -132,6 +132,7 @@ dol/SIBios.c:
 	.text       start:0x8001191C end:0x800132D4 align:4
 	.data       start:0x80123B50 end:0x80123C68 align:4
 	.bss        start:0x8015CA10 end:0x8015CC10 align:8
+	.sdata      start:0x801A6448 end:0x801A6460 align:8
 	.sbss       start:0x801A6810 end:0x801A6820 align:8
 
 dol/fn_8005A5BC.c:
@@ -865,6 +866,7 @@ dol/gx/GXInit.c:
 	.text       start:0x800307CC end:0x80031B50 align:4
 	.bss        start:0x80177BA0 end:0x80178098 align:4
 	.sbss       start:0x801A6BD8 end:0x801A6BF0 align:8
+	.sdata2     start:0x801A7058 end:0x801A7080 align:8
 
 dol/ahx/ahx_bits.c:
 	.text       start:0x8004FF68 end:0x80050698 align:4
@@ -1413,15 +1415,6 @@ dol/data/lbl_80094E80.c:
 dol/data/lbl_80094ED8.c:
 	.rodata     start:0x80094ED8 end:0x80094FB8 align:8
 
-dol/data/lbl_801A7060.c:
-	.sdata2     start:0x801A7060 end:0x801A7068 align:8
-
-dol/data/lbl_801A7068.c:
-	.sdata2     start:0x801A7068 end:0x801A7070 align:8
-
-dol/data/lbl_801A7070.c:
-	.sdata2     start:0x801A7070 end:0x801A7080 align:8
-
 dol/data/lbl_801A70B8.c:
 	.sdata2     start:0x801A70B8 end:0x801A70C8 align:8
 
@@ -1603,9 +1596,6 @@ dol/data/lbl_801A6FE8.c:
 dol/data/lbl_801A6FF0.c:
 	.sdata2     start:0x801A6FF0 end:0x801A6FF8 align:8
 
-dol/data/gx.c:
-	.sdata2     start:0x801A7058 end:0x801A7060 align:8
-
 dol/data/lbl_80124598.c:
 	.data       start:0x80124598 end:0x80129550 align:8
 
@@ -1653,7 +1643,10 @@ dol/data/FifoObj.c:
 	.bss        start:0x80178098 end:0x80178118 align:8
 
 dol/data/lbl_801A6438.c:
-	.sdata      start:0x801A6438 end:0x801A6470 align:8
+	.sdata      start:0x801A6438 end:0x801A6448 align:8
+
+dol/data/__EXIVersion.c:
+	.sdata      start:0x801A6460 end:0x801A6470 align:8
 
 dol/data/__DVDVersion.c:
 	.sdata      start:0x801A6478 end:0x801A6490 align:8

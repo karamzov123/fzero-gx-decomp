@@ -51,6 +51,7 @@ extern u32 __memReg;
 extern u32 __peReg;
 extern u32 __piReg;
 u8 gxData[1272];
+GXData *const gx = (GXData *)gxData;
 extern void GXInitFifoBase(struct __GXFifoObj *, u32, u32);
 extern void GXInitTexCacheRegion(GXTexRegion *, u8, u32, s32, u32, s32);
 extern void GXInitTlutRegion(GXTlutRegion *, u32, u32);

@@ -22,8 +22,7 @@ vu32 __SIRegs[64] : FZGX_ADDR___SIRegs;
 
 u32 lbl_801A6818;
 
-extern const char *__SIVersion;
-char lbl_80123B50[] = "<< Dolphin SDK - SI\trelease build: Sep  5 2002 05:33:08 (0x2301) >>";
+const char *__SIVersion = "<< Dolphin SDK - SI\trelease build: Sep  5 2002 05:33:08 (0x2301) >>";
 
 static SIControl Si = {
     -1, 0, 0, ((void *)0), ((void *)0),
