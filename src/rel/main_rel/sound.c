@@ -3419,7 +3419,7 @@ typedef struct {
 
 typedef struct {
     u8 pad_0[0x2];
-    s8 unk_2;
+    u8 unk_2;
     u8 pad_3[0x11];
 } fn_1_A266C_FadeEntry;
 
@@ -3651,9 +3651,7 @@ void fn_1_A266C(void) {
 
     if (fzgx_obj_lbl_1_bss_6EAC6) {
         for (i = 0; (s32)i < 4; i++) {
-            /* fzgx-allow: preserve the signed byte read before the narrowing subtraction. */
-            /* WARNING: compiler-diff device, not original code: volatile s8 read; a plain read changes 125 disassembly lines */
-            level = *(volatile s8 *)&fzgx_obj_lbl_1_bss_6F1E4[i].unk_2;
+            level = fzgx_obj_lbl_1_bss_6F1E4[i].unk_2;
             level -= 2;
             if (level < 0) {
                 level = 0;
