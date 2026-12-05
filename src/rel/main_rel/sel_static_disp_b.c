@@ -414,7 +414,6 @@ struct fn_1_14328C_lbl_1_bss_26B04 {
 };
 
 /* fn_1_143780 */
-struct fn_1_143780_lbl_801A66A4 { s32 unk_0; };
 
 /* fn_1_143780 */
 struct fn_1_143780_entry { u32 unk_0; f32 unk_4; u8 unk_8, unk_9; u16 unk_A; };
@@ -786,7 +785,6 @@ struct Results56 { u32 a[14]; };
 struct fn_1_1498B8_Copy88 { u32 a[22]; };
 
 /* fn_1_1492E0 */
-struct fn_1_1498B8_lbl_801A66A4 { u32 unk_0; };
 
 /* fn_1_149E2C */
 typedef struct fn_1_149E2C_Racer {
@@ -2371,7 +2369,7 @@ void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
     *(Color *)loc_94.color = loc_28;
     loc_94.scale_x *= 343.0f / fn_1_48690(18);
     loc_94.scale_y *= 30.0f / fn_1_486C4(loc_94.image);
-    frame = ((struct fn_1_143780_lbl_801A66A4 *)&lbl_801A66A4)->unk_0;
+    frame = lbl_801A66A4;
     scale = 65536.0f;
     rem = frame % 120;
     scale = (f32)(scale * rem);
@@ -3592,7 +3590,6 @@ void fn_1_147188(s32 mode, const fn_1_147188_Row *row) {
 /* fzgx:end fn_1_147188 */
 
 /* fzgx:begin fn_1_147508 */
-#define lbl_801A66A4 (*(s32 *)&lbl_801A66A4)
 /* WARNING: compiler-diff device, not original code (carried from main) */
 #pragma opt_propagation off
 
@@ -3685,7 +3682,7 @@ void fn_1_147508(s32 mode, fn_1_147508_Entry *entry) {
         color.a = 255;
         color.b = 255;
         color.r = 255;
-        color.g = 255.0f * ((1.0f - lbl_8006D188((s32)(65536.0f * (lbl_801A66A4 % 60) / 60.0f))) / 2.0f);
+        color.g = 255.0f * ((1.0f - lbl_8006D188((s32)(65536.0f * ((s32)lbl_801A66A4 % 60) / 60.0f))) / 2.0f);
         set_color_144F40(color);
     }
     if (lbl_1_bss_8E52C != 0) {
@@ -3700,7 +3697,6 @@ void fn_1_147508(s32 mode, fn_1_147508_Entry *entry) {
         fn_1_4A0D8(fn_1_14FEAC((void *)entry->unk_37, (void *)entry->unk_38, (void *)entry->unk_39, buf, 0));
     }
 }
-#undef lbl_801A66A4
 #undef IS_MODE_A
 #undef IS_MODE_B
 #undef IS_VALID_CHAR
@@ -3708,7 +3704,6 @@ void fn_1_147508(s32 mode, fn_1_147508_Entry *entry) {
 /* fzgx:end fn_1_147508 */
 
 /* fzgx:begin fn_1_147A04 */
-#define lbl_801A66B4 (*(s32 *)&lbl_801A66B4)
 static inline BOOL fn_1_147A04_range4(s32 mode) {
     BOOL r = TRUE;
     if (!((u32)(mode - 4) <= 1)) r = FALSE;
@@ -3832,12 +3827,12 @@ void fn_1_147A04(s32 arg0, const fn_1_147A04_Obj *arg1) {
             };
             if (arg1->unk_78 > 45.0f) {
                 v6 = lbl_1_bss_8E570;
-                sprintf(loc_A8, loc_1C[lbl_801A66B4], loc_48[v6 < 0 ? 0 : v6 > 3 ? 3 : v6][lbl_801A66B4]);
+                sprintf(loc_A8, loc_1C[(s32)lbl_801A66B4], loc_48[v6 < 0 ? 0 : v6 > 3 ? 3 : v6][(s32)lbl_801A66B4]);
             }
             fn_1_49410();
             fn_1_495B0(0x80000000);
             fn_1_49590(0.5f);
-            if (lbl_801A66B4 != 5) {
+            if ((s32)lbl_801A66B4 != 5) {
                 v16 = loc_A8;
                 v23 = (arg1->unk_68 + 158);
                 v24 = (arg1->unk_64 + 46);
@@ -3901,7 +3896,6 @@ void fn_1_147A04(s32 arg0, const fn_1_147A04_Obj *arg1) {
         }
     }
 }
-#undef lbl_801A66B4
 #undef MIN
 /* fzgx:end fn_1_147A04 */
 
@@ -4329,7 +4323,7 @@ void fn_1_1492E0(s32 arg0, void *arg1) {
 
 void fn_1_1498B8(s32 arg0, f32 arg6, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     struct fn_1_1498B8_Copy88 loc_8;
-    if (((struct fn_1_1498B8_lbl_801A66A4 *)&lbl_801A66A4)->unk_0 - lbl_1_bss_8E528 >= lbl_1_bss_8E554 && arg0 != 5) {
+    if (lbl_801A66A4 - lbl_1_bss_8E528 >= lbl_1_bss_8E554 && arg0 != 5) {
         if (arg6 < (lbl_1_bss_8E550 - arg1)) {
             loc_8 = *(struct fn_1_1498B8_Copy88 *)&lbl_1_rodata_26F8;
             loc_8.a[0] = 0x971C;
@@ -4341,7 +4335,7 @@ void fn_1_1498B8(s32 arg0, f32 arg6, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
                 *(f32 *)((u8 *)&loc_8 + 8) = (f32)(arg3 + v7);
             }
             *(f32 *)((u8 *)&loc_8 + 12) = 50.0f;
-            *(f32 *)((u8 *)&loc_8 + 44) = ((struct fn_1_1498B8_lbl_801A66A4 *)&lbl_801A66A4)->unk_0 % 60 > 30 ? 1.0f : 0.0f;
+            *(f32 *)((u8 *)&loc_8 + 44) = lbl_801A66A4 % 60 > 30 ? 1.0f : 0.0f;
             fn_1_4F734((void *)((FontDrawPacket *)&loc_8));
         }
         if (arg6 > 0.0f) {
@@ -4351,7 +4345,7 @@ void fn_1_1498B8(s32 arg0, f32 arg6, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
             *(f32 *)((u8 *)&loc_8 + 4) = 302.0f;
             *(f32 *)((u8 *)&loc_8 + 8) = (f32)(arg3 - 16 + arg4);
             *(f32 *)((u8 *)&loc_8 + 12) = 50.0f;
-            *(f32 *)((u8 *)&loc_8 + 44) = ((struct fn_1_1498B8_lbl_801A66A4 *)&lbl_801A66A4)->unk_0 % 60 > 30 ? 1.0f : 0.0f;
+            *(f32 *)((u8 *)&loc_8 + 44) = lbl_801A66A4 % 60 > 30 ? 1.0f : 0.0f;
             fn_1_4F734((void *)((FontDrawPacket *)&loc_8));
         }
     }
