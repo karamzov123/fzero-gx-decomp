@@ -3708,7 +3708,6 @@ extern void fn_1_4A0D8(const char *);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 
-#pragma opt_common_subs off
 typedef struct lbl_1_bss_8B3A0_t {
     struct fn_1_138E44_lbl_1_bss_8B3A0_0_E32 unk_0[1];
     u8 pad_20[0x12c];
@@ -3990,7 +3989,7 @@ void fn_1_138E44(s32 x, s32 y, s32 idx) {
     p.z = lbl_1_rodata_86D0;
     fn_1_4F734(&p);
 
-    fn_1_135D7C(x + 36, y + 18, 9, v, 0, idx, 0, lbl_1_rodata_8A50, lbl_1_rodata_8A50, lbl_1_rodata_87DC);
+    fn_1_135D7C(x + 36, y + 18, 9, v, 0, idx, 0, 0.87f, 0.87f, lbl_1_rodata_87DC);
     fn_1_136CC4(x + 16, y + 42, v, idx);
 
     fn_1_49410();
@@ -4012,7 +4011,6 @@ void fn_1_138E44(s32 x, s32 y, s32 idx) {
     fn_1_496FC(tx + 290, ty);
     fn_1_4A0D8((const char *)fzgx_pool_data_lbl_1_data_40F58_BC0);
 }
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_138E44 */
 
 /* fzgx:begin fn_1_13923C */

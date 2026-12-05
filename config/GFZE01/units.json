@@ -26530,8 +26530,9 @@
     ],
     "tu": "rel/main_rel/sel_static_disp.c",
     "pool": {
-      "@6": "lbl_1_rodata_8600",
-      "...data.0": "lbl_1_data_40F58"
+      "@11": "lbl_1_rodata_8600",
+      "...data.0": "lbl_1_data_40F58",
+      "@9": "lbl_1_rodata_8A50"
     }
   },
   {
