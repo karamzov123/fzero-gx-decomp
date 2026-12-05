@@ -4,6 +4,9 @@
 #include "ppc_lc.h"
 #include "rel/movie_module/mpv_state.h"
 
+u32 lbl_12_bss_528C[25] __attribute__((aligned(4)));
+MovieSelection lbl_12_bss_5280 __attribute__((aligned(32)));
+
 struct fn_12_CCC4_lbl_12_bss_528C {
     u8 pad_0[0x50];
     u32 unk_50;

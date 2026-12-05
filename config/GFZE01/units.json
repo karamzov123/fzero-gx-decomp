@@ -28848,18 +28848,6 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/data/lbl_12_bss_5280.c",
-    "symbols": [
-      "lbl_12_bss_5280",
-      "lbl_12_bss_528C"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "movie_module",
     "source": "rel/movie_module/mpv_umc.c",
     "symbols": [
       "fn_12_112D4",
