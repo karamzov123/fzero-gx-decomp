@@ -3214,27 +3214,6 @@ typedef struct {
 
 /* fn_1_27E34 */
 typedef struct {
-    u8 pad_0[0x7c];
-    u32 mask;
-} MgrEntry;
-
-/* fn_1_27E34 */
-typedef struct {
-    u8 pad_0[0x24];
-    u32 f_24;
-    u8 pad_28[0xe4];
-    u32 f_10c;
-    u32 f_110;
-    f32 f_114;
-    u32 f_118;
-    u8 pad_11c[0x400 - 0x11c];
-    MgrEntry probes[4];
-    u8 pad_600[0x100];
-    void *f_700;
-} Mgr_27E34;
-
-/* fn_1_27E34 */
-typedef struct {
     u32 flags;
     s16 f_4;
     u8 pad_6[0x1b6];
@@ -4180,11 +4159,8 @@ typedef struct {
     f32 height;
 } ColiVolume;
 
-/* The collision work area that lbl_801A66CC points to. */
+/* The collision state block of the work area (0x1B0 bytes in); fn_1_14F04 returns its address. */
 typedef struct {
-    u8 pad_0[0xD4];
-    Vec3 delta;
-    u8 pad_e0[0x1B0 - 0xE0];
     f32 radius;
     f32 unk_1B4;
     s32 count;
@@ -4205,6 +4181,14 @@ typedef struct {
     ColiProbe probes[4];
     ColiVolume volumes[4];
     fn_1_1C0D0_Ctx *ctx;
+} ColiState;
+
+/* The collision work area that lbl_801A66CC points to. */
+typedef struct {
+    u8 pad_0[0xD4];
+    Vec3 delta;
+    u8 pad_e0[0x1B0 - 0xE0];
+    ColiState state;
 } ColiWork;
 
 extern ColiWork *lbl_801A66CC;
@@ -4224,7 +4208,7 @@ void fn_1_14CB4(void);
 void fn_1_14D5C(char *arg0, int arg1);
 u32 fn_1_14DC4(void);
 void fn_1_14DE8(u32 index);
-u8 * fn_1_14F04(void);
+ColiState *fn_1_14F04(void);
 s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT, fn_1_14F18_Poly *poly, s32 count, u32 flags, f32 radius);
 s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius);
 s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *arg5, s32 arg6, s32 arg7, s32 arg8, Racer *racer);
@@ -4233,7 +4217,7 @@ s32 fn_1_16BA0(Vec3 *pos, f32 *ratio, s32 idx, s32 *sub, s32 strict);
 f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub);
 u32 fn_1_17098(void *arg0, u32 arg1, u32 v1, u32 arg3, u32 arg4, ColiContext *ctx, void *arg6);
 void fn_1_17920(s32 index, void *arg1, f32 t);
-s32 fn_1_17A9C(const f32 *arg0);
+s32 fn_1_17A9C(Vec3 *pos);
 int fn_1_17B5C(int a, int b, int count, f32 threshold);
 int fn_1_17C6C(int current, int next, int limit);
 void fn_1_17D5C(Node *node, u32 *acc);
@@ -6753,7 +6737,7 @@ s32 fn_1_27E34(Object *arg0)
     Vec3 out;
     Vec3 cur;
     f32 dist;
-    Mgr_27E34 *mgr;
+    ColiState *mgr;
     u32 mode;
     Object *obj = arg0;
     s32 ret;
@@ -6767,7 +6751,7 @@ s32 fn_1_27E34(Object *arg0)
         mode |= 0x200000;
     }
     obj->v_4fc = 0;
-    mgr = ((Mgr_27E34 *)fn_1_14F04());
+    mgr = fn_1_14F04();
     lbl_8006E1D8(&tmp, 0.0f, -2000.0f, 0.0f);
     psvec_set(&cur, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
     obj->v_1d4 = tmp;
@@ -6794,18 +6778,18 @@ s32 fn_1_27E34(Object *arg0)
         k = obj->g_494;
         ctx.b->m_3c &= k->b->m_3c;
         ctx.a->m_3c &= k->a->m_3c;
-        ((Mgr_27E34 *)fn_1_14F04())->f_700 = &ctx;
+        fn_1_14F04()->ctx = (fn_1_1C0D0_Ctx *)&ctx;
     }
 
     if (fn_1_2A500((void *)obj, (void *)&obj->v_1d4, (void *)&cur, (void *)&out, (void *)mode, (void *)&dist)) {
         dist = 20.0f + (dist - 2000.0f);
         if (dist <= 0.0f && !(obj->flags & 0x800)
-            && (mgr->f_118 & 0x1C00000) != 0 && (mode & 0x200000) != 0) {
-            if (!(mgr->f_118 & 0x800000) || fn_1_7B054() != 15) {
+            && (mgr->hits[3].flags & 0x1C00000) != 0 && (mode & 0x200000) != 0) {
+            if (!(mgr->hits[3].flags & 0x800000) || fn_1_7B054() != 15) {
                 dist = 1.1920928955078125e-07f;
             }
         }
-        obj->v_4fc = mgr->f_24;
+        obj->v_4fc = mgr->flags;
     } else {
         dist = 0.0f;
     }
@@ -6821,10 +6805,10 @@ s32 fn_1_27E34(Object *arg0)
         ret = 1;
         obj->v_1bc = out;
         obj->v_1c8 = dist;
-        obj->v_1cc = mgr->f_110;
-        obj->v_1d0 = mgr->f_114;
-        obj->v_21c = mgr->probes[mgr->f_10c].mask;
-        obj->v_61c = mgr->f_118;
+        obj->v_1cc = mgr->hits[3].unk_4;
+        obj->v_1d0 = mgr->hits[3].unk_8;
+        obj->v_21c = mgr->probes[mgr->hits[3].unk_0].mask;
+        obj->v_61c = mgr->hits[3].flags;
     }
     return ret;
 }
@@ -8136,7 +8120,7 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
     arg5[1] = 0;
     arg5[0] = 0;
     if (v2 != 0) {
-        t4 = fn_1_14F04();
+        t4 = (u8 *)fn_1_14F04();
         if (*(u32 *)(t4 + 208) != 0) {
             *(struct fn_1_2A8D0_Copy12 *)&arg4[0] = *(struct fn_1_2A8D0_Copy12 *)(t4 + 240);
             arg5[0] = *(u32 *)(t4 + 264);
@@ -8338,7 +8322,7 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
     u32 probed;
     CornerQuad *quad;
     u8 no_static;
-    u8 *area;
+    ColiState *area;
     u32 flags;
     u32 bit;
 
@@ -8356,19 +8340,19 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
     for (i = 0, c = racer->unk_244; i < 4; i++, c++) {
         entry[i] = 4;
         /* the pointer the modulated-road shape function reads */
-        *(void **)(fn_1_14F04() + 0x700) = racer->unk_488[i];
+        fn_1_14F04()->ctx = racer->unk_488[i];
         fn_1_2ABD4((void *)racer, (void *)c);
         if (!(c->unk_0 & 2) || (modulated.value && !(c->unk_0 & 8) && racer->unk_1C8 > 0.0f)) {
             area = fn_1_14F04();
             /* slot 4 of the query area holds no hit: the probe met no static collision */
-            if (lbl_801A66CC->hits[4].flags == 0) {
+            if (lbl_801A66CC->state.hits[4].flags == 0) {
                 no_static++;
             }
-            flags = *(u32 *)(area + 0x118);
+            flags = area->hits[3].flags;
             if (flags & 0xC00) {
                 strip_hits++;
             } else if (flags & 0x3E00000) {
-                entry[i] = *(u32 *)(area + 0x10C);
+                entry[i] = area->hits[3].unk_0;
             }
             bit = 1 << i;
             probed |= bit;
