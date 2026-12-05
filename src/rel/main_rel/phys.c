@@ -1039,13 +1039,15 @@ void fn_1_DD4DC(DDObj *obj) {
     lbl_8006DFE8(&matrix);
     {
         f32 sum;
+        f32 z;
         f32 y;
         f32 x;
         x = obj->v2C.x;
         y = obj->v2C.y;
+        z = obj->v2C.z;
         sum = x * x;
-        sum = __fmadds(y, y, sum);
-        sum = __fmadds(obj->v2C.z, obj->v2C.z, sum);
+        sum += y * y;
+        sum += z * z;
         magnitude = lbl_8006D0B4(sum);
     }
     if (!(PPC_FABS(magnitude) < *(f64 *)((u8 *)pool + 0x18))) {
@@ -1076,13 +1078,15 @@ void fn_1_DD4DC(DDObj *obj) {
     fn_1_56298(pool[8], pool[10], pool[8], pool[8]);
     {
         f32 sum;
+        f32 z;
         f32 y;
         f32 x;
         x = obj->v6C.x;
         y = obj->v6C.y;
+        z = obj->v6C.z;
         sum = x * x;
-        sum = __fmadds(y, y, sum);
-        sum = __fmadds(obj->v6C.z, obj->v6C.z, sum);
+        sum += y * y;
+        sum += z * z;
         magnitude = lbl_8006D0B4(sum);
     }
     if (!(PPC_FABS(magnitude) < *(f64 *)((u8 *)pool + 0x18))) {
