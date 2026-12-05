@@ -14,7 +14,6 @@ extern s16 lbl_1_bss_96A;
 extern void fn_1_A1360(void);
 extern void fn_1_A1364(void);
 extern u8 lbl_1_bss_8F420[8];
-extern f32 lbl_1_rodata_D8C8[18];
 extern void fn_80008BEC(void *dst, int value, int size);
 extern void fn_1_1568C4(void *);
 extern void fn_80008BA8(void *, void *, int);
@@ -699,7 +698,6 @@ typedef struct {
     u8 pad_88[0x18];
 } fn_1_15659C_RankingEntry;
 
-extern f32 lbl_1_rodata_D8C8[18];
 extern void fn_80008BEC(void *dst, int value, int size);
 
 // Clears both ranking entries to their default sentinel values.
@@ -1030,7 +1028,6 @@ typedef struct Sig_fn_8006B55C_Fn8006B55CData {
     u8 flags_pad[4]; Sig_fn_8006B55C_Fn8006B55CFlags flags; u8 _pad0[3];
     u16 value; u8 _pad1[0x44]; u8 payload[1];
 } Sig_fn_8006B55C_Fn8006B55CData;
-extern f32 lbl_1_rodata_D8C8[18];
 typedef struct {
     u32 flags; Sig_fn_8006B55C_Fn8006B55CData *data; u32 pad8; u32 handle;
     u8 pad10[0x28]; f32 value; f32 delta;
@@ -1039,7 +1036,7 @@ typedef struct {
 void fn_1_156C08(void *arg0_p) {
     Sig_fn_1_156C08_Entry *arg0 = (Sig_fn_1_156C08_Entry *)arg0_p;
     f32 v1; f32 v3; s32 v13; s32 v13_2; f32 v7; s32 negative; u32 *ph;
-    f32 *pool = lbl_1_rodata_D8C8;
+    const f32 *pool = lbl_1_rodata_D8C8;
     Sig_fn_8006B55C_Fn8006B55CData *data;
     u32 handle;
     struct { u8 a[36]; } loc_8;
@@ -1261,7 +1258,6 @@ void fn_1_156F54(RankingState *state) {
     }
 }
 
-extern f32 lbl_1_rodata_D8C8[18];
 extern s32 fn_8006B55C();
 extern s32 fn_8006B628();
 extern s32 fn_8006B6F8();
@@ -1301,7 +1297,7 @@ void fn_1_157070(State *state) {
     u8 *fzgx_value__;
     f32 fzgx_live;
     u16 *fzgx_value;
-    f32 *table = lbl_1_rodata_D8C8;
+    const f32 *table = lbl_1_rodata_D8C8;
     struct { u32 value; } success;
     Request_7070 request;
     f32 amount;
@@ -1359,7 +1355,7 @@ void fn_1_157070(State *state) {
 #pragma opt_common_subs reset
 
 extern const f32 lbl_1_rodata_D910;
-extern f32 lbl_1_rodata_D914[3];
+extern const f32 lbl_1_rodata_D914[3];
 
 extern s32 fn_8006B55C();
 extern s32 fn_8006B628();
@@ -1444,7 +1440,6 @@ void fn_1_157200(RankingState_7200 *state) {
 }
 #pragma opt_dead_assignments reset
 
-extern f32 lbl_1_rodata_D8C8[18];
 extern void fn_8006B7B4();
 extern s32 fn_8006B55C();
 extern s32 fn_8006B628();
@@ -1483,7 +1478,7 @@ typedef struct {
 #pragma opt_propagation off
 #pragma opt_common_subs off
 void fn_1_157358(fn_1_157358_RankingState *state) {
-    f32 *table = lbl_1_rodata_D8C8;
+    const f32 *table = lbl_1_rodata_D8C8;
     f32 value;
     Packet packet;
     s32 success;

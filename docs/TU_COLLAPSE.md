@@ -2532,3 +2532,11 @@ entries or known padding. This makes ranking's compiler declaration cover the fu
 removing the separate tail declaration and its primer access. The ownership probe now reaches external
 reference validation for ranking's BSS rather than rejecting its extent. No split moved: ranking still
 needs section-base handling for the neighboring BSS symbols and separate `.rodata` recovery at 0xD900.
+
+The ranking pool map needs five entries, not thirteen. Eight BSS aliases are redundant once the layout
+primer is discarded: removing them together leaves the complete linker-facing object unchanged. The
+section-base mappings, the first float mapping, and the two remaining named BSS bindings are still needed.
+The shared declaration of the D8C8 float table now agrees with its `const` definition. In `fn_1_157358`,
+two legacy array accesses use the D8C8 base to reach 700.0f and 150.0f in the adjacent D914 array. Direct
+references to D914 and immediate literals both change code generation; those accesses are not repaired by
+const-qualification alone.
