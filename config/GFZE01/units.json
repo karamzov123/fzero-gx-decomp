@@ -25722,7 +25722,7 @@
     "pool": {
       "...bss.0": "lbl_1_bss_8EF20",
       "...rodata.0": "lbl_1_rodata_D8C8",
-      "@461": "lbl_1_rodata_D8C8",
+      "@468": "lbl_1_rodata_D8C8",
       "lbl_1_bss_8F3FC": "lbl_1_bss_8F3FC",
       "lbl_1_bss_8F420": "lbl_1_bss_8F420"
     }
