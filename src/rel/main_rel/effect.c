@@ -2125,9 +2125,6 @@ struct fn_1_620C8_lbl_1_rodata_2950 {
     f32 unk_2C4;
 };
 
-/* fn_1_62360 */
-typedef union { f32 f32; u8 u8; } Fifo;
-
 /* fn_1_62794 */
 typedef struct { u32 dummy[8]; } TexObj62794;
 
@@ -8007,11 +8004,13 @@ void fn_1_620C8(void *arg0)
 /* fzgx:end fn_1_620C8 */
 
 /* fzgx:begin fn_1_62360 */
-/* GX write-gather pipe: a volatile hardware FIFO, as GXWGFifo in the SDK. */
-#define WGPIPE (*(volatile Fifo *)GX_FIFO_BASE)
+#include "dolphin/gx.h"
 
-static inline void color(u8 a) {
-WGPIPE.u8=0;WGPIPE.u8=0;WGPIPE.u8=0;WGPIPE.u8=a;
+static inline void GXColor4u8(const u8 r, const u8 g, const u8 b, const u8 a) {
+    GXWGFifo.u8 = r;
+    GXWGFifo.u8 = g;
+    GXWGFifo.u8 = b;
+    GXWGFifo.u8 = a;
 }
 
 void fn_1_62360(void *arg0) {
@@ -8042,36 +8041,35 @@ center=0.0f;
 for(i=0;i<=20;i++){
  inneralpha=((u8)center);
  lbl_8006D1B8((i*65536/20),&sc);
-WGPIPE.f32=center+(f32)(radius*sc.c);
+GXWGFifo.f32=center+(f32)(radius*sc.c);
 y1=center+(f32)(radius*sc.s);
 y2=center+(f32)(middle*sc.s);
-WGPIPE.f32=y1;
-WGPIPE.f32=0.0f;
-color(inneralpha);
-WGPIPE.f32=center+(f32)(middle*sc.c);
-WGPIPE.f32=y2;
-WGPIPE.f32=0.0f;
-color((alpha & 0xFF));
+GXWGFifo.f32=y1;
+GXWGFifo.f32=0.0f;
+GXColor4u8(0, 0, 0, inneralpha);
+GXWGFifo.f32=center+(f32)(middle*sc.c);
+GXWGFifo.f32=y2;
+GXWGFifo.f32=0.0f;
+GXColor4u8(0, 0, 0, (alpha & 0xFF));
 }
 fn_8003462C(0x98,0,42);
 center=0.0f;
 
 for(i=0;i<=20;i++){
 lbl_8006D1B8((i*65536/20),&sc);
-WGPIPE.f32=center+(f32)(middle*sc.c);
+GXWGFifo.f32=center+(f32)(middle*sc.c);
 y1=center+(f32)(middle*sc.s);
 y2=center+(f32)(outer*sc.s);
-WGPIPE.f32=y1;
-WGPIPE.f32=0.0f;
-color((alpha & 0xFF));
-WGPIPE.f32=center+(f32)(outer*sc.c);
-WGPIPE.f32=y2;
-WGPIPE.f32=0.0f;
-color((endalpha & 0xFF));
+GXWGFifo.f32=y1;
+GXWGFifo.f32=0.0f;
+GXColor4u8(0, 0, 0, (alpha & 0xFF));
+GXWGFifo.f32=center+(f32)(outer*sc.c);
+GXWGFifo.f32=y2;
+GXWGFifo.f32=0.0f;
+GXColor4u8(0, 0, 0, (endalpha & 0xFF));
 }
 fn_80074788(0);fn_80073898(0);fn_80073C6C(0);
 }
-#undef WGPIPE
 /* fzgx:end fn_1_62360 */
 
 /* fzgx:begin fn_1_62794 */
