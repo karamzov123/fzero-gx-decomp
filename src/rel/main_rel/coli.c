@@ -4044,8 +4044,6 @@ static inline s32 FZGX_NONFINITE(f32 f) {
     return (*(u32 *)&f & 0x7F800000) == 0x7F800000;
 }
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_common_subs off
 
 /* WARNING: compiler-diff device, not original code */
 #pragma opt_lifetimes off
@@ -4076,9 +4074,10 @@ s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT,
     if (denom > 0.0f && !(flags & 0x400000)) {
         return 0;
     }
-    planeDot = poly->n.x * pos->x;
-    planeDot = poly->n.y * pos->y + planeDot;
-    planeDot = poly->n.z * pos->z + planeDot;
+    n = &poly->n;
+    planeDot = n->x * pos->x;
+    planeDot = n->y * pos->y + planeDot;
+    planeDot = n->z * pos->z + planeDot;
     dist = planeDot + poly->d;
     tIn = dist / denom;
     if (1.0f < tIn || FZGX_NONFINITE(tIn)) {
@@ -4125,7 +4124,6 @@ s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT,
     *outT = 1.0f - tOut;
     return 1;
 }
-#pragma opt_common_subs reset
 #pragma opt_lifetimes reset
 /* fzgx:end fn_1_14F18 */
 
