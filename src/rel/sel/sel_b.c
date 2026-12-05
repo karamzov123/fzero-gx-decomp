@@ -1332,24 +1332,6 @@ typedef struct {
     SelTblEntry entries[4];
     u8 pad_84[0x10];
 } SelTbl;
-/* fn_10_139E4 */
-typedef signed short fn_10_139E4_s16;
-/* fn_10_139E4 */
-typedef signed long fn_10_139E4_s32;
-/* fn_10_139E4 */
-typedef unsigned char fn_10_139E4_u8;
-/* fn_10_139E4 */
-typedef unsigned short fn_10_139E4_u16;
-/* fn_10_139E4 */
-typedef unsigned long fn_10_139E4_u32;
-/* fn_10_139E4 */
-typedef float fn_10_139E4_f32;
-/* fn_10_139E4 */
-typedef struct fn_10_139E4_FontDrawPacket fn_10_139E4_FontDrawPacket;
-/* fn_10_139E4 */
-typedef struct fn_10_139E4_FontVertex {
-fn_10_139E4_f32 x, y, z;
-} fn_10_139E4_FontVertex;
 /* fn_10_13B24 */
 struct fn_10_13B24_entry {
     u8 pad_0[0xE];
@@ -2396,26 +2378,6 @@ typedef Sig_fn_8006F038_Vec3 fn_10_13128_SelVec;
 typedef struct {
     SelCell cells[19];
 } fn_10_13128_SelRow;
-/* fn_10_139E4 (renamed) */
-typedef struct fn_10_139E4_fn_10_139E4_FontDrawPacket fn_10_139E4_fn_10_139E4_FontDrawPacket;
-/* fn_10_139E4 (renamed) */
-struct fn_10_139E4_fn_10_139E4_FontDrawPacket {
-fn_10_139E4_u32 image;
-fn_10_139E4_f32 x, y, z;
-fn_10_139E4_f32 scale_x, scale_y;
-fn_10_139E4_f32 u0, v0, u1, v1;
-fn_10_139E4_s16 rotation_z, rotation_y;
-fn_10_139E4_f32 alpha;
-fn_10_139E4_u32 flags;
-fn_10_139E4_f32 depth;
-fn_10_139E4_u8 color[4], color_add[4];
-fn_10_139E4_u32 format;
-fn_10_139E4_u16 width, height;
-void* pixels;
-fn_10_139E4_fn_10_139E4_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_10_139E4_fn_10_139E4_FontDrawPacket* packet, fn_10_139E4_FontVertex* vertices);
-fn_10_139E4_u32 unk_54;
-};
 /* fn_10_17E44 (renamed) */
 typedef struct {
     u8 field_0;
@@ -6366,20 +6328,20 @@ s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1) {
 
 /* fzgx:begin fn_10_139E4 */
 void fn_10_139E4(void) {
-fn_10_139E4_fn_10_139E4_FontDrawPacket packet;
-fn_10_139E4_s32 i;
-fn_10_139E4_u16 id = 0x9D0B;
-for (i = 0; i < 4; i++) {
-fn_1_51564( (u16)(0), (u16)(0), (u16)(24), (u16)(20), (u16)(2), (u16)(2));
-packet = (*(fn_10_139E4_fn_10_139E4_FontDrawPacket *)&lbl_1_rodata_26F8);
-*(fn_10_139E4_u32 *)((fn_10_139E4_u8 *)&packet + 0) = id;
-*(fn_10_139E4_f32 *)((fn_10_139E4_u8 *)&packet + 4) = (fn_10_139E4_f32)(29 + i * 150);
-*(fn_10_139E4_f32 *)((fn_10_139E4_u8 *)&packet + 8) = 348.0f;
-*(fn_10_139E4_f32 *)((fn_10_139E4_u8 *)&packet + 12) = 2.0f;
-*(fn_10_139E4_u32 *)((fn_10_139E4_u8 *)&packet + 0x30) = 10;
-fn_1_5158C( (FontDrawPacket *)(fn_10_139E4_fn_10_139E4_FontDrawPacket *)(&packet), *(fn_10_139E4_u32 *)((fn_10_139E4_u8 *)&packet + 0), (fn_10_139E4_s16)(i % 2), (fn_10_139E4_s16)(i / 2));
-fn_1_4F734( (FontDrawPacket*)(fn_10_139E4_fn_10_139E4_FontDrawPacket*)(&packet));
-}
+    FontDrawPacket packet;
+    s32 i;
+    u16 id = 0x9D0B;
+    for (i = 0; i < 4; i++) {
+        fn_1_51564( (u16)(0), (u16)(0), (u16)(24), (u16)(20), (u16)(2), (u16)(2));
+        packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+        packet.image = id;
+        packet.x = (f32)(29 + i * 150);
+        packet.y = 348.0f;
+        packet.z = 2.0f;
+        packet.flags = 10;
+        fn_1_5158C(&packet, packet.image, (s16)(i % 2), (s16)(i / 2));
+        fn_1_4F734(&packet);
+    }
 }
 /* fzgx:end fn_10_139E4 */
 
