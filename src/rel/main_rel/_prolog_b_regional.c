@@ -627,7 +627,6 @@ void fn_1_41A8(void) {
 /* fzgx:end fn_1_41A8 */
 
 /* fzgx:begin fn_1_426C */
-#pragma opt_propagation off
 void fn_1_426C(u32 arg0) {
     fn_1_426C_Manager *mgr = (*((fn_1_426C_Manager * *)&lbl_1_bss_DAC));
     fn_1_426C_Node *node = &mgr->nodes[arg0];
@@ -647,7 +646,6 @@ void fn_1_426C(u32 arg0) {
     }
     fn_1_4374( (fn_1_4374_Node **)(fn_1_426C_Manager *)(mgr), (fn_1_4374_Node *)(fn_1_426C_Node *)(node));
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_426C */
 
 /* fzgx:begin fn_1_4404 */
