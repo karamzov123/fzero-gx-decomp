@@ -58,12 +58,14 @@ typedef struct {
     u8 unk_7C[0x40];
 } Cam;
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 8 disassembly lines in fn_1_1138C (the lbl_1_data_4754 base takes r0 instead of r4) */
-#pragma opt_propagation off
 static inline void fn_1_1138C_read_pointer(Cam *c, Obj_1_data_4754 *base, s32 index)
 {
     extern const f32 lbl_1_rodata_608[13];
-    Obj_1_data_4754 *entry = (Obj_1_data_4754 *)((u8 *)base + (index << 4));
+    u8 *row = (u8 *)base;
+    Obj_1_data_4754 *entry;
+
+    row += index << 4;
+    entry = (Obj_1_data_4754 *)row;
     c->unk_5C = entry->unk_C;
     c->unk_58 = lbl_1_rodata_608[0];
 }
@@ -100,7 +102,6 @@ void fn_1_1138C(Cam *c)
         fn_1_1138C_read_pointer(c, base, c->unk_4);
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_1138C */
 
 /* fzgx:begin fn_1_11C08 */
