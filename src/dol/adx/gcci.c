@@ -1,4 +1,5 @@
 #include <dolphin/dvd.h>
+#include <dolphin/hw_regs.h>
 
 #include "dol/gcci.h"
 
@@ -11,9 +12,7 @@
 #define DVD_STATE_END 0
 #define DVD_STATE_CANCELED 10
 
-// Hardware or OS state can change asynchronously.
-extern u32 __OSBusClock : 0x800000F8; /* fzgx-allow: A1 fixed cached-RAM bus-clock word; retail carries no reloc */
-#define OSTicksToMilliseconds(ticks) ((ticks) / ((__OSBusClock / 4) / 1000))
+#define OSTicksToMilliseconds(ticks) ((ticks) / (OS_TIMER_CLOCK / 1000))
 
 typedef enum GcCiStatus {
     GCCI_STATUS_IDLE = 0,

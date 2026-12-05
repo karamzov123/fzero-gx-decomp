@@ -1,9 +1,8 @@
 /* Frame loop: GP sync and time-out, frame-buffer swap and the common vertex formats. */
 #include "types.h"
+#include "dolphin/hw_regs.h"
 #include "dolphin/os/OSTime.h"
 #include "dol/av_vertex_format.h"
-
-extern u32 __OSBusClock : 0x800000F8; /* fzgx-allow: A1 fixed cached-RAM bus-clock word; retail carries no reloc */
 
 extern u32 lbl_801A6CE0;
 extern u32 lbl_801A6CE4;
@@ -125,10 +124,10 @@ s32 fn_8006FDEC(void) {
     t0 = OSGetTime();
 
     while (lbl_801A6CB4 == 0) {
-        if (OSGetTime() - t0 > (OSTime)(__OSBusClock >> 2)) {
+        if (OSGetTime() - t0 > (OSTime)OS_TIMER_CLOCK) {
             OSReport("\t[warning]\tGP WAIT Timeout... (sending object %d/%d)\n"
                  "\tlong interval object No.%d = %d micro sec.\n", lbl_801A6CC6, lbl_801A6CC4, lbl_801A6CBC,
-                     (lbl_801A6CC0 << 3) / ((__OSBusClock >> 2) / 125000));
+                     (lbl_801A6CC0 << 3) / (OS_TIMER_CLOCK / 125000));
             if (lbl_801A6CB0 != 0) {
                 lbl_801A6CB0();
             }

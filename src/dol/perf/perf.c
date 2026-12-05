@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dolphin/hw_regs.h"
 
 typedef struct PerfColor {
     u8 r, g, b, a;
@@ -553,7 +554,7 @@ void fn_8003E8CC(f32 arg0) {
     u32 v0;
     u32 period;
 
-    v0 = *(u32 *)0x800000F8;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
+    v0 = OS_BUS_CLOCK;
     period = (arg0 * ((v0 >> 2) / 1000));
     OSSetPeriodicAlarm(lbl_80178BF0, OSGetTime(), 0, period, fn_8003E344);
 }

@@ -1,5 +1,6 @@
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
+#include <dolphin/hw_regs.h>
 #include <dolphin/os/OSReset.h>
 #include <dolphin/os/OSTime.h>
 
@@ -239,7 +240,7 @@ void * GXInit(u32 arg0, u32 arg1, u32 arg2) {
     *(u32 *)v63 = *(u32 *)v63 & 0xFFFFFE7F;
     gx->dirtyState = 0;
     gx->dirtyVAT = 0;
-    v65 = *(u32 *)0x800000F8 / 500; /* fzgx-allow: A1,A2 __OSBusClock lowmem global */
+    v65 = OS_BUS_CLOCK / 500;
     __GXFlushTextureState();
     GX_FIFO_U8 = 97;
     GX_FIFO_U32 = (v65 >> 11) | 0x69000400;
