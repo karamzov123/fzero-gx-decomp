@@ -224,136 +224,72 @@ void fn_1_9EA94(BgSprite *sprite) {
     GXTexCoord2f32(0.0f, 1.0f);
 }
 
-typedef volatile const f32 OrderedFifoConst; /* Reload before each ordered FIFO write. */
-#include "dolphin/hw_regs.h"
-#include "types.h"
-#include "dolphin/types.h"
-
-extern u32 lbl_801A6D00;
-extern s32 fn_1_54E34(void *, f32);
-extern void fn_800724C8(void);
-extern void fn_8007245C(u32);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006D758(void);
-extern u32 GXLoadPosMtxImm(u32, u32);
-extern void lbl_8006DB30(void);
-extern void fn_800736C0();
-extern void fn_8003462C(u32, u32, u32);
 extern void lbl_8006DFC4(void *);
-extern void lbl_8006E1D8(void *, f32, f32, f32);
 
-
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
-
-#include "rel/main_rel/background.h"
-
-/* fzgx-allow: A1 GX FIFO write port; retail materialises it as lis 0xcc01/stfs -0x8000 */
-#define FIFO(v) (*(volatile f32 *)(GX_FIFO_BASE + 0x0) = (v)) /* Hardware access must remain ordered. */
-
-void fn_1_9EDE8(BackgroundQuad *arg0) {
-    Vec3 pos;
-    u32 z;
-    Vec3 vtx[4];
+void fn_1_9EDE8(BackgroundQuad *quad) {
+    f32 pos[3];
+    u32 color;
+    f32 v[4][3];
     f32 radius;
-    struct { f32 value; } neg;
+    f32 neg;
+    f32 size;
 
-    pos.x = arg0->mtx[0][3];
-    pos.y = arg0->mtx[1][3];
-    pos.z = arg0->mtx[2][3];
-    if (arg0->flags & 2) {
-        radius = arg0->height;
+    pos[0] = quad->mtx[0][3];
+    pos[1] = quad->mtx[1][3];
+    pos[2] = quad->mtx[2][3];
+    if (quad->flags & 2) {
+        radius = quad->height;
     } else {
-        radius = arg0->width;
+        radius = quad->width;
     }
-    if (!(arg0->flags & 4) && fn_1_54E34(&pos, radius) == 0) {
-        arg0->flags |= 1;
+    if (!(quad->flags & 4) && fn_1_54E34(pos, radius) == 0) {
+        quad->flags |= 1;
         return;
     }
-    arg0->flags &= ~1;
+    quad->flags &= ~1;
     fn_800724C8();
     fn_8007245C(0x2200);
     lbl_8006DAEC();
     lbl_8006D758();
     GXLoadPosMtxImm(lbl_801A6D00, 0);
     lbl_8006DB30();
-    z = arg0->color.word;
-    fn_800736C0(0, &z);
+    color = quad->color.word;
+    fn_800736C0(0, &color);
     fn_8003462C(0x90, 0, 8);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(0.0f);
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
     fn_8003462C(0x80, 0, 4);
-    radius = *(f32 *)arg0;
-    neg.value = -radius;
+    size = quad->width;
+    neg = -size;
     lbl_8006DAEC();
-    lbl_8006DFC4((void *)((u8 *)arg0 + 8));
-    lbl_8006E1D8((void *)&vtx[0], neg.value, neg.value, 0.0f);
-    lbl_8006E1D8((void *)&vtx[1], radius, neg.value, 0.0f);
-    lbl_8006E1D8((void *)&vtx[2], radius, radius, 0.0f);
-    lbl_8006E1D8((void *)&vtx[3], neg.value, radius, 0.0f);
+    lbl_8006DFC4(quad->mtx);
+    lbl_8006E1D8(v[0], neg, neg, 0.0f);
+    lbl_8006E1D8(v[1], size, neg, 0.0f);
+    lbl_8006E1D8(v[2], size, size, 0.0f);
+    lbl_8006E1D8(v[3], neg, size, 0.0f);
     lbl_8006DB30();
-    FIFO(vtx[0].x);
-    FIFO(vtx[0].y);
-    FIFO(vtx[0].z);
-    FIFO(0.0f);
-    FIFO(0.0f);
-    FIFO(vtx[1].x);
-    FIFO(vtx[1].y);
-    FIFO(vtx[1].z);
-    FIFO(1.0f);
-    FIFO(0.0f);
-    FIFO(vtx[2].x);
-    FIFO(vtx[2].y);
-    FIFO(vtx[2].z);
-    FIFO(1.0f);
-    FIFO(1.0f);
-    FIFO(vtx[3].x);
-    FIFO(vtx[3].y);
-    FIFO(vtx[3].z);
-    FIFO(0.0f);
-    FIFO(1.0f);
+    GXPosition3f32(v[0][0], v[0][1], v[0][2]);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(v[1][0], v[1][1], v[1][2]);
+    GXTexCoord2f32(1.0f, 0.0f);
+    GXPosition3f32(v[2][0], v[2][1], v[2][2]);
+    GXTexCoord2f32(1.0f, 1.0f);
+    GXPosition3f32(v[3][0], v[3][1], v[3][2]);
+    GXTexCoord2f32(0.0f, 1.0f);
 }
 
 extern s32 fn_1_54E34(void *, f32);
