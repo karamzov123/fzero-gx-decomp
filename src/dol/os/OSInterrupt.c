@@ -51,7 +51,6 @@ restore:
 /* --- dol/__OSInterruptInit.c --- */
 void *memset(void *dest, int value, size_t n);
 
-vu32 __PIRegs[12] : FZGX_ADDR___PIRegs;
 
 volatile OSTime __OSLastInterruptTime; /* fzgx-allow: S2 SDK asynchronous state */
 volatile __OSInterrupt __OSLastInterrupt; /* fzgx-allow: S2 SDK asynchronous state */

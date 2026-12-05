@@ -175,7 +175,6 @@ void fn_8008F838(u32 *arg0, u32 arg1) {
     OSRestoreInterrupts(enabled);
 }
 
-vu32 __PIRegs[16] : FZGX_ADDR___PIRegs;
 
 void fn_8008F8B0(s32 arg0, void *arg1) {
     __PIRegs[0] = 0x1000;

@@ -66,7 +66,6 @@ extern void __GXFlushTextureState(void);
 extern void __GXPEInit(void);
 extern void __GXSetTmemConfig(u32);
 extern vu32 __MEMRegs[];
-extern vu32 __PIRegs[];
 extern vu32 __CPRegs[];
 extern OSTime OSGetTime(void);
 

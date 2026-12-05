@@ -5,6 +5,7 @@
 #include <dolphin/os/OSTime.h>
 #include <dolphin/dvd.h>
 #include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 
 typedef void (*DVDLowCallback)(u32 intType);
 typedef struct DVDDriveInfo { u16 revisionLevel; u16 deviceCode; u32 releaseDate; u8 padding[24]; } DVDDriveInfo;
@@ -25,7 +26,6 @@ typedef struct DVDCommand {
 } DVDCommand;
 
 vu32 __DIRegs[16] : FZGX_ADDR___DIRegs;
-vu32 __PIRegs[12] : FZGX_ADDR___PIRegs;
 u32 __OSBusClock : FZGX_ADDR___OSBusClock;
 
 vu32 NextCommandNumber;

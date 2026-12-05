@@ -15,10 +15,12 @@
 vu32 __AIRegs[8] : FZGX_ADDR___AIRegs;
 vu16 __DSPRegs[32] : FZGX_ADDR___DSPRegs;
 vu32 __EXIRegs[16] : FZGX_ADDR___EXIRegs;
+vu32 __PIRegs[12] : FZGX_ADDR___PIRegs;
 #else
 extern vu32 __AIRegs[8];
 extern vu16 __DSPRegs[32];
 extern vu32 __EXIRegs[16];
+extern vu32 __PIRegs[12];
 #endif
 
 /* OS low-memory globals as MWCC absolute objects (`T name : address;`): a read compiles to

@@ -4,12 +4,12 @@
 #include <dolphin/os/OSTime.h>
 #include <dolphin/types.h>
 #include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 
 typedef void (*OSResetCallback)(void);
 
 u32 __OSBusClock : FZGX_ADDR___OSBusClock;
 
-vu32 __PIRegs[12] : FZGX_ADDR___PIRegs;
 
 OSTime lbl_801A67F0;
 OSTime lbl_801A67E8;
