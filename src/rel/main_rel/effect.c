@@ -9736,7 +9736,7 @@ void fn_1_662D4(void) {
 
 /* end game/main_rel/car_types.h */
 
-/* WARNING: compiler-diff device, not original code: private copy of fn_1_584AC (a call to it: 158 words) */
+/* WARNING: compiler-diff device, not original code: private copy of fn_1_584AC (a call to it: 158 words; effect_rand_step: 141, the third aux sample's conversion is scheduled above the aux.y store) */
 static inline u16 effect_rand(void) {
     lbl_1_data_1D628 = lbl_1_data_1D628 * 1103515245 + 12345;
     return (lbl_1_data_1D628 >> 16) & 0x7FFF;
@@ -9752,17 +9752,12 @@ static inline s32 effect_rand2(void) {
 #define effect_random2() ((f32)effect_rand2() / 32767.0f)
 
 
-static inline u32 effect_aux_jitter(Fn183D28Vec3 *v) {
+static inline void effect_aux_jitter(f32 *v) {
     f32 x, y;
-    u32 z;
     x = effect_random();
     y = effect_random();
-    v->x += (f32)(0.25f * (x - 0.5f));
-    /* Materialize the y component before the remaining RNG samples. */
-    /* WARNING: compiler-diff device, not original code: volatile store (141 words without) */
-    *(volatile f32 *)&v->y = v->y + (f32)(0.25f * (f32)(y - 0.5f));
-    z = effect_rand();
-    return z;
+    *v++ += (f32)(0.25f * (x - 0.5f));
+    *v += (f32)(0.25f * (y - 0.5f));
 }
 
 static inline f32 effect_size_random(u32 sample) {
@@ -9827,7 +9822,6 @@ void fn_1_662D8(Fn662D8Source *arg0) {
     f32 velocity_factor;
     f32 size_factor;
     f32 random_z, random_y, random_x;
-    f32 random_aux_z;
     Fn662D8Effect effect;
     struct { u32 a[12]; } loc_5C;
     Fn183D28Vec3 loc_50;
@@ -9974,12 +9968,11 @@ void fn_1_662D8(Fn662D8Source *arg0) {
     effect.aux.y = arg0->drift.y;
     effect.aux.z = arg0->drift.z;
     {
-        u32 sample = effect_aux_jitter(&effect.aux);
         /* WARNING: compiler-diff device, not original code: constant locals keep the x*1.0f and x*0.0f multiplies retail performs; literals fold (8 bytes short) */
         f32 one = 1.0f;
         f32 zero = 0.0f;
-        random_aux_z = effect_size_random(sample);
-        effect.aux.z += (f32)(0.25f * (random_aux_z - 0.5f));
+        effect_aux_jitter(&effect.aux.x);
+        effect.aux.z += (f32)(0.25f * (effect_random() - 0.5f));
         v9 = effect_size_random(effect_rand());
         size_factor = 0.8f + (f32)(0.2f * v9);
         effect.color_x = (255.0f * (0.5f * (1.0f + size_factor))) / 255.0f * one;
