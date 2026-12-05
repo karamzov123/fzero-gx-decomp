@@ -9554,8 +9554,7 @@ void fn_1_141754(s32 arg0, s32 arg1) {
 
 
 
-#pragma opt_loop_invariants off
-void fn_1_1418EC(u32 arg0, u32 arg1) {
+void fn_1_1418EC(s32 arg0, s32 arg1) {
 	struct S16 wid;
 	u32 ln[3];
 	struct fn_1_1418EC_Pkt pkt;
@@ -9563,6 +9562,7 @@ void fn_1_1418EC(u32 arg0, u32 arg1) {
 	s32 aoff = 0;
 	u32 i;
 	u32 a0 = arg0;
+	s32 a1 = arg1;
 	u32 id = 0xA10F;
 	s16 w;
 
@@ -9582,7 +9582,7 @@ void fn_1_1418EC(u32 arg0, u32 arg1) {
 		fn_1_51678((FontDrawPacket *)&pkt, pkt.index, aoff, 0,
 			((u16 *)&wid)[i], w);
 		pkt.x = (s32)((((a0) + (0x16)) + xoff));
-		pkt.y = (s32)(arg1 + 0x12);
+		pkt.y = a1 + 0x12;
 		pkt.z = lbl_1_rodata_8E9C;
 		pkt.flags = 10;
 		fn_1_4F734((FontDrawPacket *)&pkt);
@@ -9590,7 +9590,6 @@ void fn_1_1418EC(u32 arg0, u32 arg1) {
 		aoff += ((u16 *)&wid)[i];
 	}
 }
-#pragma opt_loop_invariants reset
 /* fzgx:end fn_1_1418EC */
 
 /* fzgx:begin fn_1_141A80 noprologue */
