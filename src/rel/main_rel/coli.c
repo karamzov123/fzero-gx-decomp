@@ -9622,9 +9622,6 @@ s32 fn_1_210A8(Vec3 *pos, f32 *out_t, s32 index, s32 mode, Vec3 *out_pos) {
 /* fzgx:end fn_1_210A8 */
 
 /* fzgx:begin fn_1_214C4 */
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
-
 s32 fn_1_214C4(f32 *out, s32 start, f32 x) {
     Obj_1_bss_3BE0_Target *tbl;
     s32 v;
@@ -9672,7 +9669,8 @@ s32 fn_1_214C4(f32 *out, s32 start, f32 x) {
         f32 hi;
         offset = (i & 1) * 4;
         v = *(s32 *)((u8 *)p + offset);
-        sum = v + n;
+        sum = v;
+        sum += n;
         idx = (start + sum) % n;
         if (i & 1) {
             *(s32 *)((u8 *)p + offset) = v - 1;
@@ -9716,7 +9714,6 @@ void fn_1_216C0(void *arg0, void *arg1, void *arg2) {
     local = 0;
     ((int)fn_1_16BA0((void *)arg0, (void *)arg1, (s32)arg2, (void *)((int *)(&local)), 0));
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_216C0 */
 
 /* fzgx:begin fn_1_216F0 */
