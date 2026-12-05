@@ -6815,8 +6815,6 @@ u8 lbl_1_data_41E44[0x9] = {0x92U, 0xB4U, 0x8FU, 0x64U, 0x97U, 0xCAU, 0x8BU, 0x8
 /* fzgx:end fn_1_13D02C */
 
 /* fzgx:begin fn_1_13D460 */
-static inline s32 fn_1_13D460_strip_position(s32 x, s32 y) { return x + y; }
-#pragma opt_propagation off
 void fn_1_13D460(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     FontDrawPacket setup;
     FontDrawPacket packet;
@@ -6852,7 +6850,7 @@ void fn_1_13D460(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     while (i < count / fn_1_48690(setup.image)) {
         packet = setup;
-        packet.x = (fn_1_13D460_strip_position(arg0, i * fn_1_48690(setup.image)) + 0xC);
+        packet.x = arg0 + 0xC + i * fn_1_48690(setup.image);
         lab_t5 = 4;
         lab_t2 = 0;
         fn_1_51678(&packet, setup.image, lab_t2, 4, 0x10, lab_t5);
@@ -6861,7 +6859,7 @@ void fn_1_13D460(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 
     packet = setup;
-    packet.x = (fn_1_13D460_strip_position(arg0, i * fn_1_48690(setup.image)) + 0xC);
+    packet.x = arg0 + 0xC + i * fn_1_48690(setup.image);
     lab_t5 = 4;
     lab_t2 = 0;
     fn_1_51678(&packet, setup.image, lab_t2, 4, ((total - 0xC) - packet.x), lab_t5);
@@ -6912,7 +6910,6 @@ void fn_1_13D460(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-#pragma opt_propagation reset
 /* fzgx:end fn_1_13D460 */
 
 /* fzgx:begin fn_1_13DA0C */
