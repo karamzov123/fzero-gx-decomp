@@ -431,18 +431,6 @@ static u32 fzgx_pool_data_lbl_8_data_0_410[3] = {  /* fzgx-allow: A1 retail data
 static u32 fzgx_pool_data_lbl_8_data_0_41C[6] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x4F564552, 0x20323030, 0x306B6D2F, 0x6820574F, 0x524C4421, 0x0
 };
-#pragma section code_type ".fzgxpool"
-static void fzgx_data_layout_lbl_8_data_0(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: keeps the retail .data objects in retail order */
-    s = *(u8 *)fzgx_pool_data_lbl_8_data_0;
-    s = *(u8 *)fzgx_pool_data_lbl_8_data_0_3D8;
-    s = *(u8 *)fzgx_pool_data_lbl_8_data_0_3E0;
-    s = *(u8 *)fzgx_pool_data_lbl_8_data_0_3EC;
-    s = *(u8 *)fzgx_pool_data_lbl_8_data_0_400;
-    s = *(u8 *)fzgx_pool_data_lbl_8_data_0_410;
-    s = *(u8 *)fzgx_pool_data_lbl_8_data_0_41C;
-}
-#pragma section code_type ".text"
 
 int fn_8_4D8(u32 *obj) {
     

@@ -2414,3 +2414,23 @@ Open:
 - `THPDec.c` is still nine units, five of them standalone assembly.
 - The MSL/TRK maps: `msghndlr.c` and `strtold.c` start on an unaligned range, and `ansi_fp.c`'s bytes differ.
 - The AXOut `.sbss` words 801A6B10..6B2C keep address names.
+
+## Layout primers: what the compiler still needs (2026-12-05)
+
+`.bss` layout rules, measured with probe compiles:
+
+- GC/1.3.2 to 2.7, globals and statics alike: objects the TU references come first, in TU-wide first-reference order
+  (code generation order, so operand evaluation order counts). Unreferenced objects follow in reverse declaration order.
+- GC/1.1 and 1.2.5n do the same for globals, but lay out `static` objects in declaration order. In those TUs, declaring
+  the objects `static` in retail order can replace a primer.
+
+All remaining primer files compile with GC/1.3.2 or later. There a primer is needed only when retail's first reference
+came from code the source does not have.
+
+Removal test: each `.fzgxpool` block was removed on its own and every unit of its file recompiled, comparing sections,
+relocations and symbols with `@N` names canonicalised. Then each file's passing removals were rechecked together.
+34 blocks in 18 files changed no object and are gone. `pool_renumber.py` re-keys the seven pool maps whose `@N` names
+shifted. The primers in `*_regional.c` files are not built for USA and were not tested.
+
+The ten DOL primers that stay are in `adx_bsc`, `adx_mgc`, `adx_sje`, `adx_tlk` (two), `ax_rna`, `gcci`, `mfci`, `svm`
+and `sasnd_core`. Each now carries a `WARNING: compiler-diff device` marker with the measured residual of removing it.

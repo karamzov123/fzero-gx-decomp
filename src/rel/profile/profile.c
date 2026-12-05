@@ -38355,16 +38355,6 @@ static u32 fzgx_pool_data_lbl_16_data_82DB0_674[2] = {  /* fzgx-allow: A1 retail
 static u32 fzgx_pool_data_lbl_16_data_82DB0_67C[1] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x81F40000
 };
-#pragma section code_type ".fzgxpool"
-static void fzgx_data_layout_lbl_16_data_82DB0(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: keeps the retail .data objects in retail order */
-    s = *(u8 *)fzgx_pool_data_lbl_16_data_82DB0;
-    s = *(u8 *)fzgx_pool_data_lbl_16_data_82F28;
-    s = *(u8 *)fzgx_pool_data_lbl_16_data_830C0;
-    s = *(u8 *)fzgx_pool_data_lbl_16_data_82DB0_674;
-    s = *(u8 *)fzgx_pool_data_lbl_16_data_82DB0_67C;
-}
-#pragma section code_type ".text"
 
 extern const Packet lbl_1_rodata_26F8;
 
@@ -40366,16 +40356,6 @@ static u32 fzgx_pool_data_lbl_16_data_82DB0_69C[2] = {  /* fzgx-allow: A1 retail
 static u32 fzgx_pool_data_lbl_16_data_82DB0_6A4[2] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x63307838, 0x33623200
 };
-#pragma section code_type ".fzgxpool"
-static void fn_16_6508_fzgx_data_layout_lbl_16_data_82DB0(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: keeps the retail .data objects in retail order */
-    s = *(u8 *)fn_16_6508_fzgx_pool_data_lbl_16_data_82DB0;
-    s = *(u8 *)fn_16_6508_fzgx_pool_data_lbl_16_data_82F28;
-    s = *(u8 *)fn_16_6508_fzgx_pool_data_lbl_16_data_830C0;
-    s = *(u8 *)fzgx_pool_data_lbl_16_data_82DB0_69C;
-    s = *(u8 *)fzgx_pool_data_lbl_16_data_82DB0_6A4;
-}
-#pragma section code_type ".text"
 
 static inline char * fn_16_6508_array_read(char * *array, s32 index) { return array[index]; }
 void fn_16_6508(void *context) {

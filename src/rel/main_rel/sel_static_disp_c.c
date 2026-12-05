@@ -4524,18 +4524,6 @@ u8 *lbl_1_data_4340C__fzgx_offset_4[130] = {0};
 u8 fzgx_pool_gap_43618[0x618] = {1};
 u8 *lbl_1_data_43C28__fzgx_offset_8[145] = {0};
 
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fn_1_14CEB8_fzgx_pool_data_prime(void) {
-    void *volatile p;  /* fzgx-allow: S2 pool primer sink */
-    p = fzgx_obj_lbl_1_data_42878;
-    p = fzgx_pool_gap_4287C;
-    p = fzgx_obj_lbl_1_data_42CC8;
-    p = fzgx_pool_gap_42D18;
-    p = lbl_1_data_4340C__fzgx_offset_4;
-    p = fzgx_pool_gap_43618;
-    p = lbl_1_data_43C28__fzgx_offset_8;
-}
-#pragma section code_type ".text"
 
 /* clears *flag unless the Shift-JIS character at s is the full-width form of the ASCII character c */
 static inline void filter_ascii(u8 *flag, const char *s, u8 c) {
@@ -9377,17 +9365,6 @@ static u32 fzgx_pool_data_lbl_1_data_43E78_24E0[28] = {  /* fzgx-allow: A1 retai
     0x2025730A, 0x0, 0x505B2564, 0x5D20496E, 0x76616C69, 0x64202E2E, 0x2E0A0000, 0x25336420,
     0x0, 0x2533640A, 0x0, 0x0
 };
-#pragma section code_type ".fzgxpool"
-static void fzgx_data_layout_lbl_1_data_43E78(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: keeps the retail .data objects in retail order */
-    s = *(u8 *)fzgx_pool_data_lbl_1_data_43E78;
-    s = *(u8 *)fzgx_pool_data_lbl_1_data_43E78_9A0;
-    s = *(u8 *)fzgx_pool_data_lbl_1_data_44F58;
-    s = *(u8 *)fzgx_pool_data_lbl_1_data_462A0;
-    s = *(u8 *)fzgx_pool_data_lbl_1_data_462A4;
-    s = *(u8 *)fzgx_pool_data_lbl_1_data_43E78_24E0;
-}
-#pragma section code_type ".text"
 
 char *fn_1_14FEAC(s16 arg0, s16 arg1, s16 arg2, char *out, s16 arg4) {
     s16 i;

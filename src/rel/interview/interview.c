@@ -16901,21 +16901,6 @@ static u32 fzgx_pool_data_lbl_17_data_0_64070[12] = {  /* fzgx-allow: A1 retail 
     0x526F6244, 0x69737043, 0x6C697000, 0x526F6245, 0x78656300, 0x73705F77, 0x696E6E65, 0x72735F73,
     0x65740000, 0x57494E5F, 0x57414954, 0x0
 };
-#pragma section code_type ".fzgxpool"
-static void fn_17_3A28_fzgx_data_layout_lbl_17_data_0(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: keeps the retail .data objects in retail order */
-    s = *(u8 *)fn_17_3A28_fzgx_pool_data_lbl_17_data_0;
-    s = *(u8 *)fn_17_3A28_fzgx_pool_data_lbl_17_data_0_62C34;
-    s = *(u8 *)fn_17_3A28_fzgx_pool_data_lbl_17_data_62CDC;
-    s = *(u8 *)fzgx_pool_data_lbl_17_data_6309C;
-    s = *(u8 *)fzgx_pool_data_lbl_17_data_630A8;
-    s = *(u8 *)fzgx_pool_data_lbl_17_data_0_630C0;
-    s = *(u8 *)fzgx_pool_data_lbl_17_data_0_630C4;
-    s = *(u8 *)fzgx_pool_data_lbl_17_data_63E50;
-    s = *(u8 *)fzgx_pool_data_lbl_17_data_0_64060;
-    s = *(u8 *)fzgx_pool_data_lbl_17_data_0_64070;
-}
-#pragma section code_type ".text"
 
 void fn_17_3A28(s32 a, s16 b, s16 c) {
     u32 mask;
@@ -114705,20 +114690,6 @@ static const u32 fzgx_pool_rodata_lbl_17_rodata_0_218[17] = {  /* fzgx-allow: A1
     0x432F0000, 0x3F333333, 0x42140000, 0xC2C80000, 0x3B449BA6, 0x40133333, 0xC1A90A3D, 0xBFE66666,
     0xC0800000  /* fzgx-allow: A1 retail data bytes */
 };
-#pragma section code_type ".fzgxpool"
-static void fzgx_data_layout_lbl_17_rodata_0(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: keeps the retail .data objects in retail order */
-    s = *(u8 *)fzgx_pool_rodata_lbl_17_rodata_0;
-    s = *(u8 *)fzgx_pool_rodata_lbl_17_rodata_3C;
-    s = *(u8 *)fzgx_pool_rodata_lbl_17_rodata_40;
-    s = *(u8 *)fzgx_pool_rodata_lbl_17_rodata_0_9C;
-    s = *(u8 *)fzgx_pool_rodata_lbl_17_rodata_0_C0;
-    s = *(u8 *)fzgx_pool_rodata_lbl_17_rodata_D4;
-    s = *(u8 *)fzgx_pool_rodata_lbl_17_rodata_0_194;
-    s = *(u8 *)fzgx_pool_rodata_lbl_17_rodata_1B8;
-    s = *(u8 *)fzgx_pool_rodata_lbl_17_rodata_0_218;
-}
-#pragma section code_type ".text"
 extern char *lbl_1_data_20D1C[];
 extern IvCamera *camera_get_state_object(void);
 extern s16 fn_1_12C930(s16);
@@ -143663,18 +143634,6 @@ static u32 fzgx_pool_data_jumptable_17_data_6419C[172] = {  /* fzgx-allow: A1 re
 static u32 fzgx_pool_data_lbl_17_data_0_6444C[3] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x696E745F, 0x636F6D32, 0x5F256400
 };
-#pragma section code_type ".fzgxpool"
-static void fn_17_6C30_fzgx_data_layout_lbl_17_data_0(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: keeps the retail .data objects in retail order */
-    s = *(u8 *)fn_17_6C30_fzgx_pool_data_lbl_17_data_0;
-    s = *(u8 *)fn_17_6C30_fzgx_pool_data_lbl_17_data_0_62C34;
-    s = *(u8 *)fn_17_6C30_fzgx_pool_data_lbl_17_data_62CDC;
-    s = *(u8 *)fzgx_pool_data_lbl_17_data_0_64164;
-    s = *(u8 *)fzgx_pool_data_lbl_17_data_0_64170;
-    s = *(u8 *)fzgx_pool_data_jumptable_17_data_6419C;
-    s = *(u8 *)fzgx_pool_data_lbl_17_data_0_6444C;
-}
-#pragma section code_type ".text"
 
 void fn_17_6C30(fn_17_6C30_InterviewEntry *entry) {
     char buf[128];

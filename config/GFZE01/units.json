@@ -3896,7 +3896,7 @@
       "@90": "lbl_3_rodata_768+0x3C8",
       "@95": "lbl_3_rodata_768+0x3CC",
       "@100": "lbl_3_rodata_768+0x3D0",
-      "@105": "lbl_3_rodata_768+0x3D4"
+      "@155": "lbl_3_rodata_768+0x3D4"
     },
     "collapsed": true,
     "extra_cflags": [
@@ -5685,9 +5685,9 @@
     ],
     "tu": "rel/interview/interview.c",
     "pool": {
-      "@176": "lbl_17_rodata_68",
-      "@172": "lbl_17_rodata_214",
-      "@173": "lbl_17_rodata_1C",
+      "@172": "lbl_17_rodata_68",
+      "@168": "lbl_17_rodata_214",
+      "@169": "lbl_17_rodata_1C",
       "...bss.0": "lbl_17_bss_0",
       "lbl_17_bss_0": "lbl_17_bss_0",
       "lbl_17_bss_1": "lbl_17_bss_1",
@@ -17785,7 +17785,7 @@
       "@106": "lbl_1_rodata_DEDC",
       "@108": "lbl_1_rodata_DEE4",
       "@107": "lbl_1_rodata_DEE0",
-      "@118": "lbl_1_data_4C9B0"
+      "@179": "lbl_1_data_4C9B0"
     }
   },
   {
@@ -18239,8 +18239,8 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/background.c",
     "pool": {
-      "@27": "lbl_1_rodata_4208",
-      "@26": "lbl_1_rodata_4200",
+      "@52": "lbl_1_rodata_4208",
+      "@50": "lbl_1_rodata_4200",
       "...data.0": "lbl_1_data_2A0C0",
       "fzgx_obj_lbl_1_data_2A0C0": "lbl_1_data_2A0C0",
       "fzgx_obj_lbl_1_data_2A7E0": "lbl_1_data_2A7E0",
@@ -18588,7 +18588,7 @@
     "tu": "rel/main_rel/camera_b.c",
     "pool": {
       "...rodata.0": "lbl_1_rodata_200",
-      "@485": "lbl_1_rodata_388",
+      "@481": "lbl_1_rodata_388",
       "mathutil_mtxA_rotate_x__fzgx_offset_C": "mathutil_mtxA_rotate_x+0xC",
       "fzgx_pool_rodata_lbl_1_rodata_200": "lbl_1_rodata_200"
     }
@@ -26103,8 +26103,8 @@
     "pool": {
       "lbl_1_bss_7C85C__fzgx_offset_71": "lbl_1_bss_7C85C+0x71",
       "...bss.0": "lbl_1_bss_7B180",
-      "@59": "lbl_1_data_3E894",
-      "@60": "lbl_1_data_3E89C"
+      "@75": "lbl_1_data_3E894",
+      "@76": "lbl_1_data_3E89C"
     }
   },
   {
@@ -28817,7 +28817,7 @@
     ],
     "tu": "rel/main_rel/sel_static_disp.c",
     "pool": {
-      "@10": "lbl_1_rodata_8600",
+      "@6": "lbl_1_rodata_8600",
       "...data.0": "lbl_1_data_40F58"
     }
   },

@@ -1911,15 +1911,6 @@ static const Vec pool_b2 = {0.0f,2.5f,-15.0f};
 static const Rot pool_rot2 = {0,0,0};
 static const Vec pool_a3 = {0.0f,5.0f,-15.0f};
 static const Vec pool_b3 = {0.0f,2.5f,-15.0f};
-/* Volatile sinks preserve the shared retail literal-pool order. */
-#pragma section code_type ".fzgxpool"
-void fzgx_pool_primer_3(volatile f32 *f, volatile f64 *d) { /* fzgx-allow: S2 preserve retail literal-pool order */
-    f[0] = 55.0000000f;
-    f[1] = 90000.0000f;
-    f[2] = 95.0000000f;
-    f[3] = 17.0000000f;
-}
-#pragma section code_type ".text"
 
 #define MEM(T,p,o) (*(T *)((u8 *)(p) + (o)))
 #define F(o) MEM(f32,pool,o)
@@ -2262,23 +2253,6 @@ static inline Obj_3_bss_7EE40 *fn_3_F044_slot(u32 index) {
 }
 #define SLOT() fn_3_F044_slot(lbl_3_bss_7EDD8.unk_15)
 
-#pragma section code_type ".fzgxpool"
-void fzgx_pool_primer_4(volatile f32 *f, volatile f64 *d) { /* volatile: sinks keep the retail literal-pool order */
-    f[4] = 354.000000f;
-    f[5] = 310.000000f;
-    f[6] = 365.000000f;
-    f[7] = 143.000000f;
-    f[8] = 19.2999001f;
-    f[9] = 0.00999999978f;
-    f[10] = 0.750000000f;
-    f[11] = 351.000000f;
-    f[12] = 387.000000f;
-    f[13] = 0.600000024f;
-    f[14] = 0.699999988f;
-    f[15] = 348.000000f;
-    f[16] = 384.000000f;
-}
-#pragma section code_type ".text"
 void fn_3_F044(void) {
     u8 *p_lbl_3_rodata_288;
     s16 v0;
@@ -4500,11 +4474,6 @@ void fzgx_pool_primer_1A0(f32 *o) {
 static const union { u32 w[4]; const u32 v[4]; } fzgx_pool_init_fzgx_pool_table_1C8 = {{  /* fzgx-allow: A1 retail data bytes and bindings */
     0x3EB33333, 0x3A03126F, 0x3B03126F, 0x3BA3D70A
 }};
-#pragma section code_type ".fzgxpool"
-void fzgx_pool_primer_1C8(f32 *o) {
-    fzgx_touch((void *)fzgx_pool_init_fzgx_pool_table_1C8.v);
-}
-#pragma section code_type ".text"
 
 
 #define STATE lbl_3_bss_7EDD8

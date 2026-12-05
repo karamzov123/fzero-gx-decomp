@@ -90,6 +90,10 @@ static const char sGcCiSizeNullName[44] = "E0092901:fname is null.(gcCiGetFileSi
 static const char sGcCiSizeOpenFailed[48] = "E0040201:can't open a file.(gcCiGetFileSize)";
 static const char sGcCiSizeCloseFailed[48] = "E0040202:can't close a file.(gcCiGetFileSize)";
 
+/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) orders .bss
+ * (GC/1.3.2 lays out .bss by TU-wide first reference). Without it 3 .bss objects move and 38 .text words differ.
+ * Honest form: the code that first referenced them, which this TU does not have.
+ */
 #pragma section code_type ".fzgxpool"
 static void fzgx_bss_layout(void) {
     volatile u8 s; // fzgx-allow: S2 BSS primer ordering

@@ -852,20 +852,6 @@ static u32 fzgx_pool_data_lbl_3_data_3618_718[3] = {  /* fzgx-allow: A1 retail d
 static u32 fzgx_pool_data_lbl_3_data_3618_724[5] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x25732573, 0x25732020, 0x20257325, 0x7325730A, 0x0
 };
-#pragma section code_type ".fzgxpool"
-static void fzgx_data_layout_lbl_3_data_3618(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: keeps the retail .data objects in retail order */
-    s = *(u8 *)fzgx_pool_data_lbl_3_data_3618;
-    s = *(u8 *)fzgx_pool_data_lbl_3_data_3738;
-    s = *(u8 *)fzgx_pool_data_lbl_3_data_3618_424;
-    s = *(u8 *)fzgx_pool_data_lbl_3_data_3618_684;
-    s = *(u8 *)fzgx_pool_data_lbl_3_data_3D14;
-    s = *(u8 *)fzgx_pool_data_lbl_3_data_3618_708;
-    s = *(u8 *)fzgx_pool_data_lbl_3_data_3618_70C;
-    s = *(u8 *)fzgx_pool_data_lbl_3_data_3618_718;
-    s = *(u8 *)fzgx_pool_data_lbl_3_data_3618_724;
-}
-#pragma section code_type ".text"
 
 static inline int clamp(int v, int max) { return v < 0 ? 0 : v > max ? max : v; }
 static inline void fade_set(u16 *value, int updated) { *value = clamp(updated, 40); }

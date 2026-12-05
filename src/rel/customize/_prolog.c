@@ -2096,16 +2096,6 @@ static const f32 fzgx_rodata_E0 = 280.0f;
 static const f32 fzgx_rodata_E4 = 260.0f;
 static const f32 fzgx_rodata_E8 = 210.0f;
 
-#pragma section code_type ".fzgxpool"
-static void fzgx_rodata_layout_f(void) {
-    volatile f32 s;  /* fzgx-allow: S2 layout primer sink: keeps the retail pool words in retail order */
-    s = *(const f32 *)&fzgx_rodata_BC[0];
-    s = fzgx_rodata_DC;
-    s = fzgx_rodata_E0;
-    s = fzgx_rodata_E4;
-    s = fzgx_rodata_E8;
-}
-#pragma section code_type ".text"
 
 /* the retail TU's .bss objects this function uses, at their retail offsets, so MWCC addresses them off one
  * section base (the save state at +0x2437C becomes `addis r31, base, 2`); the fzgx_pool_gap_ objects span

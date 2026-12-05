@@ -92,12 +92,6 @@ static void fzgx_bss_layout(void) {
 #pragma section code_type ".text"
 
 extern void OSReport(const char *, ...);
-#pragma section code_type ".fzgxpool"
-static void fzgx_string_layout(void) {
-    /* fzgx-allow: S2 layout primer: MWCC emits string literals in first-use order; the section is dropped at integration */
-    
-}
-#pragma section code_type ".text"
 
 typedef struct { f32 x, y, z; } FaceInit;
 

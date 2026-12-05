@@ -146,6 +146,10 @@ AdxSjeHandle lbl_8017BF78[ADXSJE_MAX_HANDLES];
 #define adxsje_iirflt_obj lbl_8017BEB8
 #define adxsje_obj lbl_8017BF78
 
+/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) orders .bss
+ * (GC/1.3.2 lays out .bss by TU-wide first reference). Without it 4 .bss objects move and 5 .text words differ.
+ * Honest form: the code that first referenced them, which this TU does not have.
+ */
 #pragma section code_type ".fzgxpool"
 static void fzgx_bss_layout(void) {
     volatile u8 s; /* fzgx-allow: S2 BSS primer ordering */

@@ -261,6 +261,11 @@ extern int ADX_DecodeInfoExLoop(s8 *input, s32 length, s32 *insert_samples, s16 
                                 s32 *end_sample, s32 *end_offset);
 extern s32 fn_8004683C(s8 *input, s32 length, s32 *ainf_length, u8 *ainf, s16 *volume, s16 *pan);
 
+/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) orders .bss: under
+ * GC/1.3.2 .bss follows TU-wide first reference, and the retail order is not the order of the code in this file.
+ * Without it 6 .bss objects move and 9 .text words differ. Honest form: the code that first referenced them
+ * (absent from the TU, presumably linker-stripped).
+ */
 #pragma section code_type ".fzgxpool"
 static void fzgx_bss_layout(void) {
     volatile u8 s; // fzgx-allow: S2 BSS primer ordering
