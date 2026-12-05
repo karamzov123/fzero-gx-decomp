@@ -6769,14 +6769,6 @@
       "signed",
       "-common",
       "off"
-    ],
-    "pool": {
-      "__OSFpscrEnableBits": "lbl_801A6430",
-      "@73": "@76"
-    },
-    "own": [
-      "@76",
-      "lbl_801A6430"
     ]
   },
   {
@@ -6950,12 +6942,6 @@
       "0",
       "-sdata2",
       "0"
-    ],
-    "pool": {
-      "@8": "@80"
-    },
-    "own": [
-      "@80"
     ]
   },
   {
@@ -13814,15 +13800,7 @@
       "-str",
       "reuse,readonly"
     ],
-    "collapsed": true,
-    "pool": {
-      "@5": "@62",
-      "@37": "@154"
-    },
-    "own": [
-      "@62",
-      "@154"
-    ]
+    "collapsed": true
   },
   {
     "module": "main",
