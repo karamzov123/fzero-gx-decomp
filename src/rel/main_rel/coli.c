@@ -5202,10 +5202,10 @@ f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub) {
 
 /* FILE-SCOPE */ typedef void (*ColiDispatch)(void *, u32, u32, struct Sig_fn_1_18B40_fn_1_18B40_Obj *, f32, struct Sig_fn_1_18B40_fn_1_18B40_Vec *, ColiContext *, void *, s32);
 
-/* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-static inline u32 coli_bit(u32 flags, s32 bit) {
-    return PPC_RLWNM(flags, (bit + 1) & 31, 31, 31);
-}
+/* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). A macro like
+ * coli_b.c's BIT: a constant bit folds in the front end, as fn_1_17098's coli_bit(v1, 0) needs; as an
+ * inline function the folded amount is created after inlining and takes r0 (7 words). */
+#define coli_bit(flags, bit) PPC_RLWNM((flags), ((bit) + 1) & 31, 31, 31)
 
 static inline void coli_dispatch(void *arg0, u32 arg1, u32 flags, struct Sig_fn_1_18B40_fn_1_18B40_Obj *obj, struct Sig_fn_1_18B40_fn_1_18B40_Vec *vector, ColiContext *ctx, void *arg6, s32 index, f32 t) {
     ((f32 *)vector)[0] = 1.0f;
@@ -5263,8 +5263,7 @@ u32 fn_1_17098(void *arg0, u32 arg1, u32 v1, u32 arg3, u32 arg4, ColiContext *ct
     if (arg6 != 0) *(u32 *)arg6 = 0;
     v0 = coli_selective(v1);
     if (v0 != 0) {
-        /* WARNING: compiler-diff device, not original code: li/rlwnm with a constant amount; coli_bit(v1, 0) swaps r0/r3 (7 words) */
-        u32 bit = PPC_RLWNM(v1, 1, 31, 31) != 0;
+        u32 bit = coli_bit(v1, 0) != 0;
         v1 |= 0x80000000U >> bit;
     }
     if ((s32)arg4 > 1) {
