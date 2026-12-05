@@ -338,7 +338,6 @@ void fn_1_3CC4(void) {
 
 
 
-#pragma opt_propagation off
 static inline void fn_1_3CF0_init_fixed(struct fn_1_3CF0_Mgr *mgr, struct fn_1_3CF0_Node *nodes, struct fn_1_3CF0_lbl_1_data_2B80 *data, u32 j) {
     struct fn_1_3CF0_Node *fixed_e;
     for (fixed_e = nodes; j < 32; j++, fixed_e++) {
@@ -355,10 +354,8 @@ static inline void fn_1_3CF0_init_fixed(struct fn_1_3CF0_Mgr *mgr, struct fn_1_3
 }
 void fn_1_3CF0(struct fn_1_3CF0_Mgr *buf, u32 count) {
     struct fn_1_3CF0_lbl_1_data_2B80 *data = &lbl_1_data_2B80;
-    struct fn_1_3CF0_Node *fixed_e;
     struct fn_1_3CF0_Node *e;
     struct fn_1_3CF0_Mgr *mgr;
-    u32 j;
     struct fn_1_3CF0_Node *prev;
     struct fn_1_3CF0_Node *nodes;
     u32 i;
@@ -366,8 +363,8 @@ void fn_1_3CF0(struct fn_1_3CF0_Mgr *buf, u32 count) {
     if (count == 0) {
         OSReport(data->message);
     }
-    (*((struct fn_1_3CF0_Mgr * *)&lbl_1_bss_DAC)) = buf;
-    mgr = buf;
+    lbl_1_bss_DAC = buf;
+    mgr = lbl_1_bss_DAC;
     buf->unk_8 = 0;
     nodes = buf->nodes;
     if (count == 0) {
@@ -375,7 +372,6 @@ void fn_1_3CF0(struct fn_1_3CF0_Mgr *buf, u32 count) {
     } else {
         buf->free_list = &nodes[32];
     }
-    buf++;
     mgr->fixed = nodes;
     mgr->count = count;
     mgr->unk_10 = 0;
