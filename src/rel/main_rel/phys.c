@@ -1734,61 +1734,8 @@ __declspec(section ".fzgxpool") void fzgx_pool_primer3(void) {
 
 #pragma section RX ".text"
 
-/* the vector helpers of fn_1_DDF80 / fn_1_DE180 in this TU, under the same
- * propagation setting; fn_1_DDF80_cross writes its result through an f32 pointer so a
- * local result stays in memory */
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 108 disassembly lines (bg_for/fn_1_DE4B0.c) */
-#pragma opt_propagation off
 
-static inline void DE4B0_cross(DE4B0Vec *a, DE4B0Vec *b, DE4B0Vec *out) {
-    f32 ax;
-    f32 ay;
-    f32 az;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 *dst = (f32 *)out;
-
-    ay = a->y;
-    bz = b->z;
-    az = a->z;
-    bx = b->x;
-    by = b->y;
-    ax = a->x;
-
-    x = ay * bz;
-    x -= az * by;
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = z;
-}
-
-static inline f32 DE4B0_dot(DE4B0Vec *a, DE4B0Vec *b) {
-    f32 result;
-    f32 ay;
-    f32 az;
-    f32 ax;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    ax = a->x;
-    bx = b->x;
-    ay = a->y;
-    by = b->y;
-    az = a->z;
-    bz = b->z;
-    result = ax * bx;
-    result += ay * by;
-    result += az * bz;
-    return result;
-}
+#include "mathutil_vec_cross_prod.h"
 
 /* a helper of its own gives the -1.0 and the final scale retail's register order (as in fn_1_DDF80) */
 static inline void DE4B0_flip(DE4B0Vec *v) {
@@ -1864,19 +1811,19 @@ void fn_1_DE4B0(DE4B0Obj *obj, DE4B0Vec *dir) {
             lbl_8006E1C0(&obj->vel, velDir);
             lbl_8006E1C0(&up, &up);
             lbl_8006D668( (void *)((fn_1_DDF80_Vec *)(Vec3 *)(&up)));
-            DE4B0_cross(velDir, dir, side);
-            DE4B0_cross(side, dir, normal);
-            d = -DE4B0_dot(normal, base);
-            if (DE4B0_sign((d + DE4B0_dot(normal, top)) * (d + DE4B0_dot(normal, &obj->pos))) > 0) {
+            mathutil_vec_cross_prod(velDir, dir, side);
+            mathutil_vec_cross_prod(side, dir, normal);
+            d = -mathutil_vec_dot_prod(normal, base);
+            if (DE4B0_sign((d + mathutil_vec_dot_prod(normal, top)) * (d + mathutil_vec_dot_prod(normal, &obj->pos))) > 0) {
                 same = 1;
             }
             if (same == 1) {
                 fn_80008BA8(&out, &up, sizeof(DE4B0Vec));
             } else {
-                DE4B0_cross(side, &up, &out);
+                mathutil_vec_cross_prod(side, &up, &out);
                 lbl_8006D668( (void *)((fn_1_DDF80_Vec *)(Vec3 *)(&out)));
             }
-            if (DE4B0_dot(dir, &out) < 0.0f) {
+            if (mathutil_vec_dot_prod(dir, &out) < 0.0f) {
                 DE4B0_flip(&out);
             }
             fn_8006E978( (f32 *)(DE4B0Quat *)(&quat), (Vec3 *)(DE4B0Vec *)(&out), (Vec3 *)(DE4B0Vec *)(dir));
@@ -1891,7 +1838,6 @@ void fn_1_DE4B0(DE4B0Obj *obj, DE4B0Vec *dir) {
     }
 }
 
-#pragma opt_propagation reset
 /* fzgx:end fn_1_DE4B0 */
 
 /* fzgx:begin fn_1_DE9C4 noprologue */
