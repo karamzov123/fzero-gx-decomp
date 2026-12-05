@@ -38077,8 +38077,6 @@ struct fn_16_23A8_lbl_1_bss_8B614 {
 };
 
 
-/* WARNING: compiler-diff device, not original code: 10 diff lines without it (lbl_16_bss_21C address/value registers swap) */
-#pragma opt_common_subs off
 void fn_16_23A8(void) {
     u32 v0;
     s32 r;
@@ -38098,9 +38096,10 @@ void fn_16_23A8(void) {
         }
     }
     if (!r) {
-        if ((s32)lbl_16_bss_21C != -1) {
-            u32 t = lbl_16_bss_21C;
-            lbl_16_bss_21C = -1;
+        u32 *p = &lbl_16_bss_21C;
+        if ((s32)*p != -1) {
+            u32 t = *p;
+            *p = -1;
             lbl_1_bss_96A = t;
         } else {
             r = fn_16_24FC();
