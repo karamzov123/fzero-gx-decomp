@@ -3015,14 +3015,11 @@ void fn_1_FCB0(arg0, arg1)
 fn_1_FCB0_Sig_fn_1_101D0_Fn_1_101D0_State * arg0;
 f32 arg1;
 {
-    /* WARNING: compiler-diff device, not original code: s16 increment carrier; arg0->unk_6 = v30 + 1 changes 346 disassembly lines */
-    s16 fzgx_value;
     u8 v0;
     f64 v1;
     u32 v3;
     s16 v9;
     s16 v29;
-    s16 v30;
     u32 v28;
     s32 v_div;
     v0 = (arg0->pad_0)[0];
@@ -3106,10 +3103,7 @@ f32 arg1;
             if ((fn_1_864E8(arg0->unk_6) & v28) != 0) {
                 v29 = arg0->unk_6;
                 do {
-                    v30 = arg0->unk_6;
-                    fzgx_value = v30;
-                    fzgx_value += 1;
-                    arg0->unk_6 = fzgx_value;
+                    arg0->unk_6++;
                     if (arg0->unk_6 >= (s8)fn_1_86624()) {
                         arg0->unk_6 = 0;
                     }
