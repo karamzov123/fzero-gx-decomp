@@ -5961,14 +5961,11 @@ u8 lbl_1_bss_38218[0x238];
  * and every function with two pool bases has them in the wrong registers.
  * The retail linker removed that function, so its body is not known. An `if (0)` print, an empty inline stub with
  * fixed arguments and a bare string statement emit no string. Only a real call keeps the strings. */
-static inline void game_debug_printf(char *format, ...) {
-}
-
 static void game_debug_scenario(s32 cup) {
-    game_debug_printf("Clear Scenario8\n");
-    game_debug_printf("Not get Scenario9 yet\n");
-    game_debug_printf("Not Cleared cup %d\n", cup);
-    game_debug_printf("get scenario 9\n");
+    OSReport("Clear Scenario8\n");
+    OSReport("Not get Scenario9 yet\n");
+    OSReport("Not Cleared cup %d\n", cup);
+    OSReport("get scenario 9\n");
 }
 
 void fn_1_2C768(u32 *arg0) {
