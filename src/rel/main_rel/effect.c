@@ -5351,9 +5351,8 @@ void fn_1_5B578(Obj_1_5B578_T *p)
     f32 vx;
     f32 vy;
     f32 vz;
-    /* volatile: the update calls leave this vector in its frame slot */
-    /* WARNING: compiler-diff device, not original code: retail reads three stack words no code writes; a plain local is an undefined register value */
-    volatile Vec_1_5B578_T v;
+    Vec_1_5B578_T v; /* never written: retail reads the frame words as the calls above left them */
+    Vec_1_5B578_T *pv = &v;
     Obj_1_5B578_Entity_T *entity;
     u32 debug[12];
 
@@ -5367,9 +5366,9 @@ void fn_1_5B578(Obj_1_5B578_T *p)
     lbl_8006D7B0();
     d = p->unk_28 / entity->unk_14;
     lbl_8006E14C(d * t);
-    vx = v.x;
-    vy = v.y;
-    vz = v.z;
+    vx = pv->x;
+    vy = pv->y;
+    vz = pv->z;
     acc = vx * vx;
     acc += vy * vy;
     acc += vz * vz;
