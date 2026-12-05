@@ -8581,8 +8581,8 @@ void fn_10_1A458(void) {
     s16 a;
     s16 b;
     s16 j;
-    Pkt pkt;
-    Pkt pkt2;
+    FontDrawPacket pkt;
+    FontDrawPacket pkt2;
     s32 n; /* views used so far */
 
     if (lbl_1_bss_8B3A0.unk_94 & 0x100) {
@@ -8599,15 +8599,15 @@ void fn_10_1A458(void) {
                 }
                 fn_10_0(&a, &b, id, 0);
                 if (!(lbl_10_bss_1C[b][a].unk_4 & 0x80000000)) {
-                    pkt = (*(const Pkt *)&lbl_1_rodata_26F8);
-                    pkt.f4 = (f32)(s32)(r * 0x96 + 0x17);
-                    pkt.f8 = 397.0f;
-                    pkt.fc = 90.0f;
-                    pkt.f30 = 9;
-                    pkt.f0 = 0xA000;
+                    pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+                    pkt.x = (f32)(s32)(r * 0x96 + 0x17);
+                    pkt.y = 397.0f;
+                    pkt.z = 90.0f;
+                    pkt.flags = 9;
+                    pkt.image = 0xA000;
                     fn_1_51564(0, 0, 0x78, 0x78, 6, 7);
-                    fn_1_5158C( (FontDrawPacket *)(void *)(&pkt), pkt.f0, v % 6, v / 6);
-                    fn_1_4F734( (FontDrawPacket*)(void *)(&pkt));
+                    fn_1_5158C(&pkt, pkt.image, v % 6, v / 6);
+                    fn_1_4F734(&pkt);
                 }
             }
         }
@@ -8619,14 +8619,14 @@ void fn_10_1A458(void) {
             id = lbl_1_bss_8B3A0.unk_C[j].unk_2;
             r = fn_1_141F94(j);
             if (id != -1 && lbl_10_bss_5560C[j].kind == 4 && id < 0x36) {
-                pkt2 = (*(const Pkt *)&lbl_1_rodata_26F8);
-                pkt2.f4 = (f32)(s32)(r * 0x96 + 0x5f);
-                pkt2.f8 = 397.0f;
-                pkt2.fc = 90.0f;
-                pkt2.f30 = 10;
+                pkt2 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+                pkt2.x = (f32)(s32)(r * 0x96 + 0x5f);
+                pkt2.y = 397.0f;
+                pkt2.z = 90.0f;
+                pkt2.flags = 10;
                 if (lbl_1_bss_8CA28 != 0) {
-                    pkt2.f10 *= 2.0f;
-                    pkt2.f14 *= 2.0f;
+                    pkt2.scale_x *= 2.0f;
+                    pkt2.scale_y *= 2.0f;
                 }
                 fn_1_8CED0(&((fn_10_1A458_View *)&lbl_10_bss_5197C)[n], 0x91, 0x72);
                 ((fn_10_1A458_View *)&lbl_10_bss_5197C)[n].unk_44 = 30.0f;
