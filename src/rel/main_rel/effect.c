@@ -9754,6 +9754,10 @@ static inline void effect_aux_jitter(f32 *v) {
     *v += (f32)(0.25f * (y - 0.5f));
 }
 
+static inline f32 effect_scale(f32 v, f32 k) {
+    return v * k;
+}
+
 static inline f32 effect_size_random(u32 sample) {
     f32 z = sample / 32767.0f;
     return z;
@@ -9962,17 +9966,14 @@ void fn_1_662D8(Fn662D8Source *arg0) {
     effect.aux.y = arg0->drift.y;
     effect.aux.z = arg0->drift.z;
     {
-        /* WARNING: compiler-diff device, not original code: constant locals keep the x*1.0f and x*0.0f multiplies retail performs; literals fold (8 bytes short) */
-        f32 one = 1.0f;
-        f32 zero = 0.0f;
         effect_aux_jitter(&effect.aux.x);
         effect.aux.z += (f32)(0.25f * (effect_random() - 0.5f));
         v9 = effect_size_random(effect_rand());
         size_factor = 0.8f + (f32)(0.2f * v9);
-        effect.color_x = (255.0f * (0.5f * (1.0f + size_factor))) / 255.0f * one;
+        effect.color_x = effect_scale((255.0f * (0.5f * (1.0f + size_factor))) / 255.0f, 1.0f);
         size_factor = (85.0f * size_factor) / 255.0f;
         effect.color_y = size_factor;
-        effect.color_z = size_factor * zero;
+        effect.color_z = effect_scale(size_factor, 0.0f);
     }
 
     {
