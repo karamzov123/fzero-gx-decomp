@@ -189,38 +189,28 @@ u32 __OSCoreClock : (0x80000000 + 0xFC);
 /* fzgx-allow: A1 SDK absolute-addressed GX write-gather pipe */
 volatile PerfWGPipe __GXWGFifo : FZGX_ADDR_GXFIFO;
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off around fn_8003E9EC; without it the object differs over 5944 dump lines (frame 40 -> 56, scheduling of the clock divisions) */
-#pragma opt_propagation off
 void fn_8003E9EC(u32 arg0) {
-    /* WARNING: compiler-diff device, not original code: store carrier for p->unk_2C; a direct member store 28 diff lines */
-    f32 *fzgx_value;
-    f32 v;
-    PerfLines *p;
     u32 counter;
 
-    p = &lbl_8012B658;
     PSMTXIdentity(&lbl_80178C18);
     counter = lbl_801A6C54;
     lbl_801A6C74 = (void (*)(void))arg0;
     lbl_801A6C60 = __OSCoreClock / 60 * 3;
     lbl_801A6C64 = ((counter + 1) * 7);
     lbl_801A6C68 = __OSBusClock / 120;
-    v = lbl_801A6C64;
-    p->unk_5C = v;
-    p->unk_4C = v;
-    p->unk_3C = v;
-    p->unk_34 = v;
-    fzgx_value = &p->unk_2C;
-    *fzgx_value = v;
-    p->unk_C = v;
-    p->unk_38 = (616.0f);
-    p->unk_28 = (616.0f);
-    p->unk_20 = (616.0f);
-    p->unk_18 = (616.0f);
-    p->unk_84 = ((counter + 2) * 19);
-    p->unk_8C = p->unk_84;
+    lbl_8012B658.unk_5C = lbl_801A6C64;
+    lbl_8012B658.unk_4C = lbl_801A6C64;
+    lbl_8012B658.unk_3C = lbl_801A6C64;
+    lbl_8012B658.unk_34 = lbl_801A6C64;
+    lbl_8012B658.unk_2C = lbl_801A6C64;
+    lbl_8012B658.unk_C = lbl_801A6C64;
+    lbl_8012B658.unk_38 = 616.0f;
+    lbl_8012B658.unk_28 = 616.0f;
+    lbl_8012B658.unk_20 = 616.0f;
+    lbl_8012B658.unk_18 = 616.0f;
+    lbl_8012B658.unk_84 = ((counter + 2) * 19);
+    lbl_8012B658.unk_8C = lbl_8012B658.unk_84;
 }
-#pragma opt_propagation reset
 
 /* WARNING: compiler-diff device, not original code: opt_propagation / opt_common_subs / opt_lifetimes off from fn_8003EAE4 through fn_8003EC44 (lifetimes) and the rest of the drawing functions (propagation, common_subs); removing the three opening pragmas 246 diff lines */
 #pragma opt_propagation off
