@@ -1280,8 +1280,6 @@ struct fn_1_F4810_Arg4 { u8 unk_0; };
 struct fn_1_F4810_Arg5 { u8 unk_0; };
 struct fn_1_F4810_Arg6 { u8 unk_0; };
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
 static inline s32 read_bits(struct fn_1_F4810_Arg0 *src, u32 *pos, s32 count) {
     s32 value = 0;
     while (count > 0) {
@@ -1295,10 +1293,12 @@ static inline s32 read_bits(struct fn_1_F4810_Arg0 *src, u32 *pos, s32 count) {
 
 static inline s32 read_version_bits(struct fn_1_F4810_Arg0 *src, u32 *pos, s32 count) {
     s32 i;
-    s32 n = count;
-    s32 value = 0;
-    count = count;  /* WARNING: compiler-diff device, not original code (self-assignment) */
-    for (i = 0; i < 7; i++) {
+    s32 n;
+    s32 value;
+
+    n = i = count;
+    value = 0;
+    for (; i > 0; i--) {
         if (src->unk_0[*pos >> 3] & (1 << (*pos & 7)))
             value |= 1 << (n - 1);
         n--;
@@ -1357,5 +1357,4 @@ void fn_1_F4810(struct fn_1_F4810_Arg0 *arg0, struct fn_1_F4810_Arg1 *arg1, u8 *
     arg3->unk_0 = total;
 }
 #pragma opt_loop_invariants reset
-#pragma opt_propagation reset
 
