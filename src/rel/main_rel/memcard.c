@@ -10832,34 +10832,6 @@ return c;
 
 #define SLOT_TEXT_B (((CardSlotStrings_1_B6B28 *)((char **)lbl_1_data_3B74C + lbl_801A66B4))->slot_b)
 
-static inline Color card_tint_4(u32 rgb) {
-    ((Color *)&rgb)->a = 0xff;
-    return *(Color *)&rgb;
-}
-
-#define draw_tint_4(rgb, scale) fn_1_4D274(card_tint_4(rgb), scale)
-
-static inline Color card_tint_3(u32 rgb) {
-    ((Color *)&rgb)->a = 0xff;
-    return *(Color *)&rgb;
-}
-
-#define draw_tint_3(rgb, scale) fn_1_4D274(card_tint_3(rgb), scale)
-
-static inline Color card_tint_2(u32 rgb) {
-    ((Color *)&rgb)->a = 0xff;
-    return *(Color *)&rgb;
-}
-
-#define draw_tint_2(rgb, scale) fn_1_4D274(card_tint_2(rgb), scale)
-
-static inline Color card_tint_1(u32 rgb) {
-    ((Color *)&rgb)->a = 0xff;
-    return *(Color *)&rgb;
-}
-
-#define draw_tint_1(rgb, scale) fn_1_4D274(card_tint_1(rgb), scale)
-
 static inline const char *card_slot_a(void) {
     return (const char *)lbl_1_data_3B74C[0x25][lbl_801A66B4];
 }
@@ -10880,37 +10852,14 @@ static inline const char *card_slot_b(void) {
 
 #define draw_tint(rgb, scale) fn_1_4D274(tint_color(rgb), scale)
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_lifetimes off
-
-/* WARNING: compiler-diff device, not original code */
-static inline Color tint_level4(Color c) {
-    c.a = 0xff;
-    return c;
+/* Nonzero when an inserted card can show its message (fn_1_B6B28 checks it before each text block). */
+static inline s32 memcard_ready(fn_1_AAB98_Entry *cards) {
+    s32 ready = 0;
+    u8 avail = fn_1_B7C00();
+    if (avail & 1) { if (lbl_1_bss_716C8[0].unk_2 == 2) { if (!(cards[0].unk_2A & 8) && !(cards[0].unk_2A & 4)) { ready |= 1; } } else if (!(cards[0].unk_2A & 4)) { ready |= 1; } }
+    if (avail & 2) { if (lbl_1_bss_716C8[1].unk_2 == 2) { if (!(cards[1].unk_2A & 8) && !(cards[1].unk_2A & 4)) { ready |= 1; } } else if (!(cards[1].unk_2A & 4)) { ready |= 1; } }
+    return ready;
 }
-
-static inline Color tint_level3(Color rgb) { return tint_level4(rgb); }
-
-static inline Color tint_level2(Color rgb) { return tint_level3(rgb); }
-
-static inline Color tint_level1(Color rgb) { return tint_level2(rgb); }
-
-#undef draw_tint_1
-
-#undef draw_tint_2
-
-#undef draw_tint_3
-
-#undef draw_tint_4
-
-#define draw_tint_1(rgb, scale) fn_1_4D274(tint_level1(rgb), scale)
-
-#define draw_tint_2(rgb, scale) fn_1_4D274(tint_level2(rgb), scale)
-
-#define draw_tint_3(rgb, scale) fn_1_4D274(tint_level3(rgb), scale)
-
-#define draw_tint_4(rgb, scale) fn_1_4D274(tint_level4(rgb), scale)
-
 void fn_1_B6B28(void) {
 static const Color white_0 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E70 */
 static const Color white_1 = {0xFF, 0xFF, 0xFF, 0x00}; /* .rodata 4E74 */
@@ -10941,7 +10890,6 @@ f32 t;
 u8 idx;
 s32 ready;
 u32 status0, status1;
-Color tint4, tint3, tint2, tint1;
 if (lbl_1_bss_960 == 9) {
 if (fn_1_B7C00() != 0) {
 fn_1_4FD64();
@@ -10978,8 +10926,8 @@ fn_1_54278(0, 0);
 fn_1_5428C(1.0f );
 return;
 }
-lbl_1_bss_7731C = ready = 0;
-avail = fn_1_B7C00(); if (avail & 1) { if (lbl_1_bss_716C8[0].unk_2 == 2) { if (!(lbl_1_bss_716C8[0].unk_2A & 8) && !(lbl_1_bss_716C8[0].unk_2A & 4)) { ready |= 1; } } else if (!(lbl_1_bss_716C8[0].unk_2A & 4)) { ready |= 1; } } if (avail & 2) { if (lbl_1_bss_716C8[1].unk_2 == 2) { if (!(lbl_1_bss_716C8[1].unk_2A & 8) && !(lbl_1_bss_716C8[1].unk_2A & 4)) { ready |= 1; } } else if (!(lbl_1_bss_716C8[1].unk_2A & 4)) { ready |= 1; } } ;
+lbl_1_bss_7731C = 0;
+ready = memcard_ready(lbl_1_bss_716C8);
 if (ready != 0) {
 fn_1_49410(); fn_1_494DC(0x2a); fn_1_495C8(9); fn_1_49514((white_1)); fn_1_4954C(0.0000001f); fn_1_49614(); fn_1_4955C(0.8f, 0.8f); fn_1_4966C(-1.0f, 8.0f); if (lbl_801A66B4 != 5) { fn_1_495B0(0x80000000); fn_1_49590(0.5f); fn_1_4966C(-1.0f, 4.0f); } ;
 flag = 0;
@@ -11045,20 +10993,18 @@ buf[0] = 0;
 cards = lbl_1_bss_716C8 ;
 if ((status0 = cards[0].unk_4) == 5 || (status1 = cards[1].unk_4) == 5) {
 if ((lbl_1_bss_77320) <= 10) { if ((lbl_1_bss_77320) == 0) { fn_1_A2DC4(0xA9010600); } t = (f32)(lbl_1_bss_77320) / 10.0f; fn_1_54278((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); fn_1_5428C(t * t); } else { fn_1_54278(0, 0); fn_1_5428C(1.0f); } (lbl_1_bss_77320)++ ;
-ready = 0;
-avail = fn_1_B7C00(); if (avail & 1) { if (lbl_1_bss_716C8[0].unk_2 == 2) { if (!(lbl_1_bss_716C8[0].unk_2A & 8) && !(lbl_1_bss_716C8[0].unk_2A & 4)) { ready |= 1; } } else if (!(lbl_1_bss_716C8[0].unk_2A & 4)) { ready |= 1; } } if (avail & 2) { if (lbl_1_bss_716C8[1].unk_2 == 2) { if (!(lbl_1_bss_716C8[1].unk_2A & 8) && !(lbl_1_bss_716C8[1].unk_2A & 4)) { ready |= 1; } } else if (!(lbl_1_bss_716C8[1].unk_2A & 4)) { ready |= 1; } } ;
+ready = memcard_ready(lbl_1_bss_716C8);
 if (ready != 0) {
 fn_1_496FC(320.0f , 120.0f );
 fn_1_4A0D8((void *)buf);
 }
-fn_1_B5654(); draw_tint_1(white_2, 40.0f); fn_1_54278(0, 0); fn_1_5428C(1.0f) ;
+fn_1_B5654(); color = white_2; color.a = 0xff; fn_1_4D274(color, 40.0f); fn_1_54278(0, 0); fn_1_5428C(1.0f) ;
 return;
 }
 lbl_1_bss_77320 = 0;
 if (status0 == 0xb || status1 == 0xb) {
 if ((lbl_1_bss_77324) <= 10) { if ((lbl_1_bss_77324) == 0) { fn_1_A2DC4(0xA9010600); } t = (f32)(lbl_1_bss_77324) / 10.0f; fn_1_54278((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); fn_1_5428C(t * t); } else { fn_1_54278(0, 0); fn_1_5428C(1.0f); } (lbl_1_bss_77324)++ ;
-ready = 0;
-avail = fn_1_B7C00(); if (avail & 1) { if (lbl_1_bss_716C8[0].unk_2 == 2) { if (!(lbl_1_bss_716C8[0].unk_2A & 8) && !(lbl_1_bss_716C8[0].unk_2A & 4)) { ready |= 1; } } else if (!(lbl_1_bss_716C8[0].unk_2A & 4)) { ready |= 1; } } if (avail & 2) { if (lbl_1_bss_716C8[1].unk_2 == 2) { if (!(lbl_1_bss_716C8[1].unk_2A & 8) && !(lbl_1_bss_716C8[1].unk_2A & 4)) { ready |= 1; } } else if (!(lbl_1_bss_716C8[1].unk_2A & 4)) { ready |= 1; } } ;
+ready = memcard_ready(lbl_1_bss_716C8);
 if (ready != 0) {
 fn_1_AAB98_Entry *cur = (cards[0].unk_4 == 0xb) ? &lbl_1_bss_716C8 [0] : &lbl_1_bss_716C8 [1];
 if (cur->unk_24->unk_0 == 4) {
@@ -11073,19 +11019,18 @@ fn_1_496FC(320.0f , 120.0f );
 fn_1_4A0D8((void *)buf);
 }
 }
-fn_1_B5A3C(); draw_tint_2(white_3, 40.0f); fn_1_54278(0, 0); fn_1_5428C(1.0f) ;
+fn_1_B5A3C(); color = white_3; color.a = 0xff; fn_1_4D274(color, 40.0f); fn_1_54278(0, 0); fn_1_5428C(1.0f) ;
 return;
 }
 lbl_1_bss_77324 = 0;
 if ((cards[0].unk_2A | cards[1].unk_2A) & 2) {
 if ((lbl_1_bss_77328[0]) <= 10) { if ((lbl_1_bss_77328[0]) == 0) { fn_1_A2DC4(0xA9010600); } t = (f32)(lbl_1_bss_77328[0]) / 10.0f; fn_1_54278((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); fn_1_5428C(t * t); } else { fn_1_54278(0, 0); fn_1_5428C(1.0f); } (lbl_1_bss_77328[0])++ ;
-ready = 0;
-avail = fn_1_B7C00(); if (avail & 1) { if (lbl_1_bss_716C8[0].unk_2 == 2) { if (!(cards[0].unk_2A & 8) && !(cards[0].unk_2A & 4)) { ready |= 1; } } else if (!(cards[0].unk_2A & 4)) { ready |= 1; } } if (avail & 2) { if (lbl_1_bss_716C8[1].unk_2 == 2) { if (!(cards[1].unk_2A & 8) && !(cards[1].unk_2A & 4)) { ready |= 1; } } else if (!(cards[1].unk_2A & 4)) { ready |= 1; } } ;
+ready = memcard_ready(cards);
 if (ready != 0) {
 fn_1_496FC(320.0f , 120.0f );
 fn_1_4A0D8((void *)buf);
 }
-fn_1_B5F20(); draw_tint_3(white_4, 40.0f); fn_1_54278(0, 0); fn_1_5428C(1.0f) ;
+fn_1_B5F20(); color = white_4; color.a = 0xff; fn_1_4D274(color, 40.0f); fn_1_54278(0, 0); fn_1_5428C(1.0f) ;
 return;
 }
 lbl_1_bss_77328[0] = 0;
@@ -11118,8 +11063,7 @@ lbl_1_data_3C1E4 = 0;
 lbl_1_bss_772C0 [0] = ids[0];
 lbl_1_bss_772C0 [1] = ids[1];
 if ((lbl_1_data_3C1E4) <= 10) { if ((lbl_1_data_3C1E4) == 0) { fn_1_A2DC4(0xA9010600); } t = (f32)(lbl_1_data_3C1E4) / 10.0f; fn_1_54278((s32)(320.0f * (1.0f - t) * (1.0f - t)), 0); fn_1_5428C(t * t); } else { fn_1_54278(0, 0); fn_1_5428C(1.0f); } (lbl_1_data_3C1E4)++ ;
-ready = 0;
-avail = fn_1_B7C00(); if (avail & 1) { if (lbl_1_bss_716C8[0].unk_2 == 2) { if (!(cards[0].unk_2A & 8) && !(cards[0].unk_2A & 4)) { ready |= 1; } } else if (!(cards[0].unk_2A & 4)) { ready |= 1; } } if (avail & 2) { if (lbl_1_bss_716C8[1].unk_2 == 2) { if (!(cards[1].unk_2A & 8) && !(cards[1].unk_2A & 4)) { ready |= 1; } } else if (!(cards[1].unk_2A & 4)) { ready |= 1; } } ;
+ready = memcard_ready(cards);
 if (ready != 0) {
 fn_1_496FC(320.0f , 120.0f );
 fn_1_4A0D8((void *)buf);
@@ -11188,14 +11132,12 @@ fn_1_4A0D8((void *)(((StrRow_1_B6B28 *)(((u8 *)lbl_1_data_3B74C))) [subs[1]][lbl
 }
 fn_1_49410();
 }
-draw_tint_4(white_6 , 40.0f );
+color = white_6; color.a = 0xff; fn_1_4D274(color, 40.0f);
 fn_1_4AEC0(0);
 fn_1_4AEB4(0.0f );
 fn_1_54278(0, 0);
 fn_1_5428C(1.0f );
 }
-
-#pragma opt_lifetimes reset
 
 u8 fn_1_B7C00(void) {
     u8 result = 0;
