@@ -9850,6 +9850,7 @@ void fn_1_21950(u32 arg0, f32 left, f32 right) {
     }
     lbl_8006DB30();
 }
+#undef GX_FIFO
 /* fzgx:end fn_1_21950 */
 
 /* fzgx:begin fn_1_21BE4 */
@@ -9903,15 +9904,7 @@ void fn_1_21CA0(Fn_1_21BE4 *self, void *arg) {
 
 /* 0.5f */
 
-/* fzgx-allow: A1 GX FIFO write port; retail materialises it as lis 0xcc01/stfs -0x8000 */
-
-#define STCOLI_GX_WRITE_F32(v) (*(volatile f32 *)(GX_FIFO_BASE + 0x0) = (v)) /* Hardware access must remain ordered. */
-
-static inline void fn_1_21CFC_Position3f32(f32 x, f32 y, f32 z) {
-    STCOLI_GX_WRITE_F32(x);
-    STCOLI_GX_WRITE_F32(y);
-    STCOLI_GX_WRITE_F32(z);
-}
+#include "dolphin/GXVert.h"
 
 void fn_1_21CFC(void *entity, Vec3 *scale, f32 t) {
     Vec3 points[16];
@@ -9934,16 +9927,12 @@ void fn_1_21CFC(void *entity, Vec3 *scale, f32 t) {
     point = points;
     fn_8003462C(0xB0, 0, 17);
     for (i = 0; i < 16; i++) {
-        fn_1_21CFC_Position3f32(point->x, point->y, point->z);
+        GXPosition3f32(point->x, point->y, point->z);
         point++;
     }
-    STCOLI_GX_WRITE_F32(points[0].x);
-    STCOLI_GX_WRITE_F32(points[0].y);
-    STCOLI_GX_WRITE_F32(points[0].z);
+    GXPosition3f32(points[0].x, points[0].y, points[0].z);
     lbl_8006DB30();
 }
-#undef GX_FIFO
-#undef STCOLI_GX_WRITE_F32
 /* fzgx:end fn_1_21CFC */
 
 /* fzgx:begin fn_1_21F18 */
@@ -9957,14 +9946,7 @@ void fn_1_21CFC(void *entity, Vec3 *scale, f32 t) {
 
 /* end game/main_rel/car_test_types.h */
 
-/* GX write-gather pipe: every store must reach the FIFO, hence volatile. */
-#define GX_WRITE_F32(v) (*(volatile f32 *)GX_FIFO_BASE = (v))
-
-static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
-    GX_WRITE_F32(x);
-    GX_WRITE_F32(y);
-    GX_WRITE_F32(z);
-}
+#include "dolphin/GXVert.h"
 
 /* WARNING: compiler-diff device, not original code. Without it the second lbl_8006E1B0 call
  * reuses the first call's &v as a CSE value and sets r4 before r3 (2 words). */
@@ -9997,9 +9979,7 @@ void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
         GXPosition3f32(p->x, p->y, p->z);
         p++;
     }
-    GX_WRITE_F32(pts[0].x);
-    GX_WRITE_F32(pts[0].y);
-    GX_WRITE_F32(pts[0].z);
+    GXPosition3f32(pts[0].x, pts[0].y, pts[0].z);
     lbl_8006DB30();
 
     if (entity->mode == 1) {
@@ -10021,19 +10001,14 @@ void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
         lbl_8006DCA4();
         fn_80072558();
         fn_8003462C(0xb0, 0, 2);
-        GX_WRITE_F32(pts[0].x);
-        GX_WRITE_F32(pts[0].y);
-        GX_WRITE_F32(pts[0].z);
-        GX_WRITE_F32(pts[1].x);
-        GX_WRITE_F32(pts[1].y);
-        GX_WRITE_F32(pts[1].z);
+        GXPosition3f32(pts[0].x, pts[0].y, pts[0].z);
+        GXPosition3f32(pts[1].x, pts[1].y, pts[1].z);
         lbl_8006DB30();
     }
 }
 #pragma opt_common_subs reset
 
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
-#undef GX_WRITE_F32
 /* fzgx:end fn_1_21F18 */
 
 /* fzgx:begin fn_1_2221C */
@@ -10047,15 +10022,7 @@ void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
 
 /* end game/main_rel/car_test_types.h */
 
-/* GX write-gather FIFO: the compiler is free to reorder these stores */
-
-#define GX_FIFO_F32 (*(f32 *)GX_FIFO_BASE)
-
-static inline void fn_1_2221C_pos3(f32 x, f32 y, f32 z) {
-    GX_FIFO_F32 = x;
-    GX_FIFO_F32 = y;
-    GX_FIFO_F32 = z;
-}
+#include "dolphin/GXVert.h"
 
 void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
     Vec3 *q;
@@ -10108,16 +10075,13 @@ void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
     p = buf;
     fn_8003462C(0xB0, 0, 19);
     for (i = 0; i < 18; i++) {
-        fn_1_2221C_pos3(p->x, p->y, p->z);
+        GXPosition3f32(p->x, p->y, p->z);
         p++;
     }
-    GX_FIFO_F32 = buf[0].x;
-    GX_FIFO_F32 = buf[0].y;
-    GX_FIFO_F32 = buf[0].z;
+    GXPosition3f32(buf[0].x, buf[0].y, buf[0].z);
     lbl_8006DB30();
 }
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
-#undef GX_FIFO_F32
 /* fzgx:end fn_1_2221C */
 
 /* fzgx:begin fn_1_224F8 */
