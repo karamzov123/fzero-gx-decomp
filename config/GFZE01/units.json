@@ -1257,7 +1257,7 @@
   },
   {
     "module": "customize",
-    "source": "rel/customize/customize/fn_3_ACF4.c",
+    "source": "rel/customize/customize.c",
     "symbols": [
       "fn_3_ACF4",
       "fn_3_AE74",
@@ -1276,8 +1276,6 @@
     ],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
-    "tu": "rel/customize/customize.c",
-    "collapsed": true,
     "pool": {
       "...data.0": "lbl_3_data_0",
       "fzgx_pool_init_fzgx_obj_lbl_3_data_0": "lbl_3_data_0",
@@ -27735,7 +27733,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/ranking/fn_1_1554D0.c",
+    "source": "rel/main_rel/ranking.c",
     "symbols": [
       "fn_1_1554D0",
       "fn_1_15555C",
@@ -27794,8 +27792,6 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "tu": "rel/main_rel/ranking.c",
-    "collapsed": true,
     "pool": {
       "...bss.0": "lbl_1_bss_8EF20",
       "...rodata.0": "lbl_1_rodata_D8C8",
@@ -33320,7 +33316,7 @@
   },
   {
     "module": "title",
-    "source": "rel/title/_prolog/fn_8_0.c",
+    "source": "rel/title/_prolog.c",
     "symbols": [
       "fn_8_0",
       "fn_8_4D8",
@@ -33335,12 +33331,10 @@
     ],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
-    "tu": "rel/title/_prolog.c",
     "pool": {
       "...rodata.0": "lbl_8_rodata_0",
       "...data.0": "lbl_8_data_0"
-    },
-    "collapsed": true
+    }
   },
   {
     "module": "title",
@@ -34885,7 +34879,7 @@
   },
   {
     "module": "title",
-    "source": "rel/title/title/_prolog.c",
+    "source": "rel/title/title.c",
     "symbols": [
       "_prolog",
       "fn_8_954",
@@ -34947,8 +34941,6 @@
     ],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
-    "tu": "rel/title/title.c",
-    "collapsed": true,
     "pool": {
       "@119": "lbl_8_rodata_C",
       "...rodata.0": "lbl_8_rodata_0",

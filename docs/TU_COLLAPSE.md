@@ -2506,3 +2506,19 @@ are unchanged, including two existing symbol-comparison residuals per region. Al
 checks passed and lint had zero findings. This removes ten generated inputs, not ten split boundaries or any
 pool mappings. Four other single-object containers (`customize.c`, `ranking.c`, and the title REL's `title.c`
 and `_prolog.c`) still use pool remaps and were not changed.
+
+### Last four single-object REL containers build directly, with their pool maps retained
+
+At base `54cbcf0b6`, the USA build takes `customize/customize.c` (10 functions), `main_rel/ranking.c` (51),
+`title/_prolog.c` (6), and `title/title.c` (53) directly. They were already single objects; the split ranges,
+regional fallback and all pool maps are unchanged. Removed 120 block wrappers and updated 118 existing ledger
+rows; the two title loader entrypoints do not have ledger rows. The production MWCC and extracted DTK objects
+retain identical allocated sections, definitions and relocations, apart from file-name metadata. Fresh retail
+objdiff reports all 120 functions at 100%.
+
+In `title/title.c`, 553 nonempty writable string definitions no longer force `.data` or surround it with
+`explicit_zero_data` pragmas. Keep the existing alignment: the ordinary initialized arrays emit identical raw
+GC/1.3.2 objects before poolfix. Zero-only definitions and the pool rules are separate work. The ownership
+probe still rejects ranking's BSS because a 0x230-byte compiler definition describes only part of the retail
+0x478-byte object. Title and customize also have shared external references or sections split across code
+owners; their current maps were retained instead of moving storage on the strength of a checksum alone.

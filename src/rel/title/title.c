@@ -134,7 +134,6 @@ extern u32 fn_1_F453C();
 extern void * strcpy();
 extern void fn_8_784();
 
-/* fzgx:begin _prolog */
 extern void fn_8_954(void);
 
 struct _prolog_lbl_8_bss_0 {
@@ -184,9 +183,7 @@ void _prolog(void) {
     p_lbl_8_bss_0->unk_23D = 0;
     fn_1_A8F78();
 }
-/* fzgx:end _prolog */
 
-/* fzgx:begin fn_8_954 */
 struct fn_8_954_lbl_8_bss_0 {
     u8 pad_0[1];
     u8 unk_1;
@@ -268,9 +265,7 @@ void fn_8_954(void) {
     }
 }
 #pragma opt_propagation reset
-/* fzgx:end fn_8_954 */
 
-/* fzgx:begin fn_8_AA8 */
 struct fn_8_AA8_lbl_8_bss_234 {
     u32 unk_0;
 };
@@ -286,9 +281,7 @@ void fn_8_AA8(void) {
     t3 = fn_1_435C((*(struct fn_8_AA8_lbl_8_bss_238 *)&lbl_8_bss_238).unk_0);
     fn_1_407C(t3);
 }
-/* fzgx:end fn_8_AA8 */
 
-/* fzgx:begin _epilog */
 extern u8 lbl_801A66B9;
 
 extern void fn_1_4FEC(void);
@@ -311,9 +304,7 @@ void _epilog(void) {
     fn_1_41A8();
     fn_1_47A60(lbl_1_bss_960);
 }
-/* fzgx:end _epilog */
 
-/* fzgx:begin fn_8_B7C */
 typedef u32 (*fn_8_B7C_Fn0)(void);
 struct fn_8_B7C_lbl_8_data_318_0_E16 {
     u8 pad_0[0x4];
@@ -336,27 +327,19 @@ void fn_8_B7C(void) {
     lbl_1_bss_7168C = p->unk_C;
     ((fn_8_B7C_Fn0)p->unk_4)();
 }
-/* fzgx:end fn_8_B7C */
 
-/* fzgx:begin fn_8_BD8 */
 // fn_8_BD8: empty in retail (single blr).
 void fn_8_BD8(void) {
 }
-/* fzgx:end fn_8_BD8 */
 
-/* fzgx:begin fn_8_BDC */
 // fn_8_BDC: empty in retail (single blr).
 void fn_8_BDC(void) {
 }
-/* fzgx:end fn_8_BDC */
 
-/* fzgx:begin fn_8_BE0 */
 // fn_8_BE0: empty in retail (single blr).
 void fn_8_BE0(void) {
 }
-/* fzgx:end fn_8_BE0 */
 
-/* fzgx:begin fn_8_BE4 */
 typedef struct TitleColor {
     u8 r, g, b, a;
 } TitleColor;
@@ -436,273 +419,183 @@ extern char lbl_8_data_1F8[6];
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_0[4] __attribute__((aligned(8))) = "NON";
-#pragma explicit_zero_data reset
+char lbl_8_data_0[4] __attribute__((aligned(8))) = "NON";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4[12] __attribute__((aligned(4))) = "MASTER RECV";
-#pragma explicit_zero_data reset
+char lbl_8_data_4[12] __attribute__((aligned(4))) = "MASTER RECV";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_10[12] __attribute__((aligned(8))) = "MASTER SEND";
-#pragma explicit_zero_data reset
+char lbl_8_data_10[12] __attribute__((aligned(8))) = "MASTER SEND";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1C[11] __attribute__((aligned(4))) = "SLAVE SEND";
-#pragma explicit_zero_data reset
+char lbl_8_data_1C[11] __attribute__((aligned(4))) = "SLAVE SEND";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_28[11] __attribute__((aligned(8))) = "SLAVE RECV";
-#pragma explicit_zero_data reset
+char lbl_8_data_28[11] __attribute__((aligned(8))) = "SLAVE RECV";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_34[5] __attribute__((aligned(4))) = "INIT";
-#pragma explicit_zero_data reset
+char lbl_8_data_34[5] __attribute__((aligned(4))) = "INIT";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3C[5] __attribute__((aligned(4))) = "TEST";
-#pragma explicit_zero_data reset
+char lbl_8_data_3C[5] __attribute__((aligned(4))) = "TEST";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_44[8] __attribute__((aligned(4))) = "TESTEND";
-#pragma explicit_zero_data reset
+char lbl_8_data_44[8] __attribute__((aligned(4))) = "TESTEND";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4C[6] __attribute__((aligned(4))) = "SETUP";
-#pragma explicit_zero_data reset
+char lbl_8_data_4C[6] __attribute__((aligned(4))) = "SETUP";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_54[11] __attribute__((aligned(4))) = "SETUP_DONE";
-#pragma explicit_zero_data reset
+char lbl_8_data_54[11] __attribute__((aligned(4))) = "SETUP_DONE";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_60[14] __attribute__((aligned(8))) = "SETUP_COUNTER";
-#pragma explicit_zero_data reset
+char lbl_8_data_60[14] __attribute__((aligned(8))) = "SETUP_COUNTER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_70[15] __attribute__((aligned(8))) = "SETUP_CNT_DONE";
-#pragma explicit_zero_data reset
+char lbl_8_data_70[15] __attribute__((aligned(8))) = "SETUP_CNT_DONE";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_80[7] __attribute__((aligned(8))) = "UNLINK";
-#pragma explicit_zero_data reset
+char lbl_8_data_80[7] __attribute__((aligned(8))) = "UNLINK";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_88[5] __attribute__((aligned(8))) = "COIN";
-#pragma explicit_zero_data reset
+char lbl_8_data_88[5] __attribute__((aligned(8))) = "COIN";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_90[11] __attribute__((aligned(8))) = "ENTRY_WAIT";
-#pragma explicit_zero_data reset
+char lbl_8_data_90[11] __attribute__((aligned(8))) = "ENTRY_WAIT";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_9C[11] __attribute__((aligned(4))) = "CHALLENGER";
-#pragma explicit_zero_data reset
+char lbl_8_data_9C[11] __attribute__((aligned(4))) = "CHALLENGER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_A8[14] __attribute__((aligned(8))) = "CHALLENGER_OK";
-#pragma explicit_zero_data reset
+char lbl_8_data_A8[14] __attribute__((aligned(8))) = "CHALLENGER_OK";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_B8[6] __attribute__((aligned(8))) = "ENTRY";
-#pragma explicit_zero_data reset
+char lbl_8_data_B8[6] __attribute__((aligned(8))) = "ENTRY";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_C0[9] __attribute__((aligned(8))) = "ENTRY_OK";
-#pragma explicit_zero_data reset
+char lbl_8_data_C0[9] __attribute__((aligned(8))) = "ENTRY_OK";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_CC[12] __attribute__((aligned(4))) = "SINGLECHECK";
-#pragma explicit_zero_data reset
+char lbl_8_data_CC[12] __attribute__((aligned(4))) = "SINGLECHECK";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_D8[15] __attribute__((aligned(8))) = "SINGLECHECK_OK";
-#pragma explicit_zero_data reset
+char lbl_8_data_D8[15] __attribute__((aligned(8))) = "SINGLECHECK_OK";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_E8[7] __attribute__((aligned(8))) = "COURSE";
-#pragma explicit_zero_data reset
+char lbl_8_data_E8[7] __attribute__((aligned(8))) = "COURSE";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_F0[10] __attribute__((aligned(8))) = "COURSE_OK";
-#pragma explicit_zero_data reset
+char lbl_8_data_F0[10] __attribute__((aligned(8))) = "COURSE_OK";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_FC[12] __attribute__((aligned(4))) = "COURSE_DATA";
-#pragma explicit_zero_data reset
+char lbl_8_data_FC[12] __attribute__((aligned(4))) = "COURSE_DATA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_108[15] __attribute__((aligned(8))) = "COURSE_DATA_OK";
-#pragma explicit_zero_data reset
+char lbl_8_data_108[15] __attribute__((aligned(8))) = "COURSE_DATA_OK";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_118[8] __attribute__((aligned(8))) = "MACHINE";
-#pragma explicit_zero_data reset
+char lbl_8_data_118[8] __attribute__((aligned(8))) = "MACHINE";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_120[11] __attribute__((aligned(8))) = "MACHINE_OK";
-#pragma explicit_zero_data reset
+char lbl_8_data_120[11] __attribute__((aligned(8))) = "MACHINE_OK";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_12C[7] __attribute__((aligned(4))) = "CONFIG";
-#pragma explicit_zero_data reset
+char lbl_8_data_12C[7] __attribute__((aligned(4))) = "CONFIG";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_134[10] __attribute__((aligned(4))) = "CONFIG_OK";
-#pragma explicit_zero_data reset
+char lbl_8_data_134[10] __attribute__((aligned(4))) = "CONFIG_OK";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_140[14] __attribute__((aligned(8))) = "COUNTERADJUST";
-#pragma explicit_zero_data reset
+char lbl_8_data_140[14] __attribute__((aligned(8))) = "COUNTERADJUST";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_150[9] __attribute__((aligned(8))) = "LINKWAIT";
-#pragma explicit_zero_data reset
+char lbl_8_data_150[9] __attribute__((aligned(8))) = "LINKWAIT";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_15C[11] __attribute__((aligned(4))) = "LINKWAITOK";
-#pragma explicit_zero_data reset
+char lbl_8_data_15C[11] __attribute__((aligned(4))) = "LINKWAITOK";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_168[8] __attribute__((aligned(8))) = "LINKSEL";
-#pragma explicit_zero_data reset
+char lbl_8_data_168[8] __attribute__((aligned(8))) = "LINKSEL";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_170[18] __attribute__((aligned(8))) = "LINKDELIVERYSTART";
-#pragma explicit_zero_data reset
+char lbl_8_data_170[18] __attribute__((aligned(8))) = "LINKDELIVERYSTART";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_184[13] __attribute__((aligned(4))) = "LINKDELIVERY";
-#pragma explicit_zero_data reset
+char lbl_8_data_184[13] __attribute__((aligned(4))) = "LINKDELIVERY";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_194[15] __attribute__((aligned(4))) = "LINKDELIVERYOK";
-#pragma explicit_zero_data reset
+char lbl_8_data_194[15] __attribute__((aligned(4))) = "LINKDELIVERYOK";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1A4[10] __attribute__((aligned(4))) = "LINKSELOK";
-#pragma explicit_zero_data reset
+char lbl_8_data_1A4[10] __attribute__((aligned(4))) = "LINKSELOK";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1B0[11] __attribute__((aligned(8))) = "COURSEVIEW";
-#pragma explicit_zero_data reset
+char lbl_8_data_1B0[11] __attribute__((aligned(8))) = "COURSEVIEW";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1BC[14] __attribute__((aligned(4))) = "COURSEVIEW_OK";
-#pragma explicit_zero_data reset
+char lbl_8_data_1BC[14] __attribute__((aligned(4))) = "COURSEVIEW_OK";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1CC[8] __attribute__((aligned(4))) = "LINKREQ";
-#pragma explicit_zero_data reset
+char lbl_8_data_1CC[8] __attribute__((aligned(4))) = "LINKREQ";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1D4[12] __attribute__((aligned(4))) = "LINKSTANDBY";
-#pragma explicit_zero_data reset
+char lbl_8_data_1D4[12] __attribute__((aligned(4))) = "LINKSTANDBY";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1E0[7] __attribute__((aligned(8))) = "LINKOK";
-#pragma explicit_zero_data reset
+char lbl_8_data_1E0[7] __attribute__((aligned(8))) = "LINKOK";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1E8[5] __attribute__((aligned(8))) = "LINK";
-#pragma explicit_zero_data reset
+char lbl_8_data_1E8[5] __attribute__((aligned(8))) = "LINK";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1F0[6] __attribute__((aligned(8))) = "PAUSE";
-#pragma explicit_zero_data reset
+char lbl_8_data_1F0[6] __attribute__((aligned(8))) = "PAUSE";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1F8[6] __attribute__((aligned(8))) = "ERROR";
-#pragma explicit_zero_data reset
+char lbl_8_data_1F8[6] __attribute__((aligned(8))) = "ERROR";
 extern char lbl_8_data_2B4[5];
 extern char lbl_8_data_2BC[8];
 extern char lbl_8_data_2C4[6];
@@ -809,79 +702,55 @@ __declspec(section ".data") Data_lbl_8_data_200 lbl_8_data_200 __attribute__((al
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2B4[5] __attribute__((aligned(4))) = "prog";
-#pragma explicit_zero_data reset
+char lbl_8_data_2B4[5] __attribute__((aligned(4))) = "prog";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2BC[8] __attribute__((aligned(4))) = "memcard";
-#pragma explicit_zero_data reset
+char lbl_8_data_2BC[8] __attribute__((aligned(4))) = "memcard";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2C4[6] __attribute__((aligned(4))) = "title";
-#pragma explicit_zero_data reset
+char lbl_8_data_2C4[6] __attribute__((aligned(4))) = "title";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2CC[5] __attribute__((aligned(4))) = "demo";
-#pragma explicit_zero_data reset
+char lbl_8_data_2CC[5] __attribute__((aligned(4))) = "demo";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2D4[5] __attribute__((aligned(4))) = "menu";
-#pragma explicit_zero_data reset
+char lbl_8_data_2D4[5] __attribute__((aligned(4))) = "menu";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2DC[5] __attribute__((aligned(4))) = "logo";
-#pragma explicit_zero_data reset
+char lbl_8_data_2DC[5] __attribute__((aligned(4))) = "logo";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2E4[8] __attribute__((aligned(4))) = "warning";
-#pragma explicit_zero_data reset
+char lbl_8_data_2E4[8] __attribute__((aligned(4))) = "warning";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2EC[10] __attribute__((aligned(4))) = "operation";
-#pragma explicit_zero_data reset
+char lbl_8_data_2EC[10] __attribute__((aligned(4))) = "operation";
 extern char lbl_8_data_2F8[7];
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2F8[7] __attribute__((aligned(8))) = "rating";
-#pragma explicit_zero_data reset
+char lbl_8_data_2F8[7] __attribute__((aligned(8))) = "rating";
 extern char lbl_8_data_300[5];
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_300[5] __attribute__((aligned(8))) = "card";
-#pragma explicit_zero_data reset
+char lbl_8_data_300[5] __attribute__((aligned(8))) = "card";
 extern char lbl_8_data_308[8];
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_308[8] __attribute__((aligned(8))) = "ranking";
-#pragma explicit_zero_data reset
+char lbl_8_data_308[8] __attribute__((aligned(8))) = "ranking";
 extern char lbl_8_data_310[6];
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_310[6] __attribute__((aligned(8))) = "movie";
-#pragma explicit_zero_data reset
+char lbl_8_data_310[6] __attribute__((aligned(8))) = "movie";
 extern u8 lbl_8_data_434[0x44];
 
 
@@ -2111,27 +1980,19 @@ __declspec(section ".data") char lbl_8_data_778[77] __attribute__((aligned(8))) 
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_7C8[11] __attribute__((aligned(8))) = "NOCARD GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_7C8[11] __attribute__((aligned(8))) = "NOCARD GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_7D4[11] __attribute__((aligned(4))) = "NOCARD FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_7D4[11] __attribute__((aligned(4))) = "NOCARD FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_7E0[11] __attribute__((aligned(8))) = "NOCARD SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_7E0[11] __attribute__((aligned(8))) = "NOCARD SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_7EC[11] __attribute__((aligned(4))) = "NOCARD ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_7EC[11] __attribute__((aligned(4))) = "NOCARD ITA";
 
 
 
@@ -2150,27 +2011,19 @@ __declspec(section ".data") char lbl_8_data_864[66] __attribute__((aligned(4))) 
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_8A8[16] __attribute__((aligned(8))) = "WRONGDEVICE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_8A8[16] __attribute__((aligned(8))) = "WRONGDEVICE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_8B8[16] __attribute__((aligned(8))) = "WRONGDEVICE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_8B8[16] __attribute__((aligned(8))) = "WRONGDEVICE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_8C8[16] __attribute__((aligned(8))) = "WRONGDEVICE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_8C8[16] __attribute__((aligned(8))) = "WRONGDEVICE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_8D8[16] __attribute__((aligned(8))) = "WRONGDEVICE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_8D8[16] __attribute__((aligned(8))) = "WRONGDEVICE ITA";
 
 
 
@@ -2190,27 +2043,19 @@ __declspec(section ".data") char lbl_8_data_948[111] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_9B8[10] __attribute__((aligned(8))) = "FATAL GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_9B8[10] __attribute__((aligned(8))) = "FATAL GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_9C4[10] __attribute__((aligned(4))) = "FATAL FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_9C4[10] __attribute__((aligned(4))) = "FATAL FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_9D0[10] __attribute__((aligned(8))) = "FATAL SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_9D0[10] __attribute__((aligned(8))) = "FATAL SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_9DC[10] __attribute__((aligned(4))) = "FATAL ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_9DC[10] __attribute__((aligned(4))) = "FATAL ITA";
 
 
 
@@ -2233,27 +2078,19 @@ __declspec(section ".data") char lbl_8_data_AD0[88] __attribute__((aligned(8))) 
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_B28[12] __attribute__((aligned(8))) = "VERSION GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_B28[12] __attribute__((aligned(8))) = "VERSION GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_B34[12] __attribute__((aligned(4))) = "VERSION FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_B34[12] __attribute__((aligned(4))) = "VERSION FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_B40[12] __attribute__((aligned(8))) = "VERSION SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_B40[12] __attribute__((aligned(8))) = "VERSION SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_B4C[12] __attribute__((aligned(4))) = "VERSION ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_B4C[12] __attribute__((aligned(4))) = "VERSION ITA";
 
 
 
@@ -2272,27 +2109,19 @@ __declspec(section ".data") char lbl_8_data_BC0[52] __attribute__((aligned(8))) 
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_BF4[23] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_BF4[23] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_C0C[23] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_C0C[23] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_C24[23] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_C24[23] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_C3C[23] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_C3C[23] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY ITA";
 
 
 
@@ -2309,27 +2138,19 @@ __declspec(section ".data") char lbl_8_data_C7C[48] __attribute__((aligned(4))) 
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_CAC[23] __attribute__((aligned(4))) = "CAPTION_SAVE_RETRY GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_CAC[23] __attribute__((aligned(4))) = "CAPTION_SAVE_RETRY GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_CC4[23] __attribute__((aligned(4))) = "CAPTION_SAVE_RETRY FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_CC4[23] __attribute__((aligned(4))) = "CAPTION_SAVE_RETRY FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_CDC[23] __attribute__((aligned(4))) = "CAPTION_SAVE_RETRY SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_CDC[23] __attribute__((aligned(4))) = "CAPTION_SAVE_RETRY SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_CF4[23] __attribute__((aligned(4))) = "CAPTION_SAVE_RETRY ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_CF4[23] __attribute__((aligned(4))) = "CAPTION_SAVE_RETRY ITA";
 
 
 
@@ -2346,27 +2167,19 @@ __declspec(section ".data") char lbl_8_data_D34[48] __attribute__((aligned(4))) 
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_D64[23] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_D64[23] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_D7C[23] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_D7C[23] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_D94[23] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_D94[23] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_DAC[23] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_DAC[23] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY ITA";
 
 
 
@@ -2383,27 +2196,19 @@ __declspec(section ".data") char lbl_8_data_DF4[48] __attribute__((aligned(4))) 
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_E24[25] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_E24[25] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_E40[25] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_E40[25] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_E5C[25] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_E5C[25] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_E78[25] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_E78[25] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY ITA";
 
 
 
@@ -2420,27 +2225,19 @@ __declspec(section ".data") char lbl_8_data_EBC[52] __attribute__((aligned(4))) 
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_EF0[25] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_EF0[25] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_F0C[25] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_F0C[25] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_F28[25] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_F28[25] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_F44[25] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_F44[25] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY ITA";
 
 
 
@@ -2458,27 +2255,19 @@ __declspec(section ".data") char lbl_8_data_F8C[68] __attribute__((aligned(4))) 
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_FD0[30] __attribute__((aligned(8))) = "CAPTION_LOAD_RETRY_CHOICE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_FD0[30] __attribute__((aligned(8))) = "CAPTION_LOAD_RETRY_CHOICE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_FF0[30] __attribute__((aligned(8))) = "CAPTION_LOAD_RETRY_CHOICE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_FF0[30] __attribute__((aligned(8))) = "CAPTION_LOAD_RETRY_CHOICE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1010[30] __attribute__((aligned(8))) = "CAPTION_LOAD_RETRY_CHOICE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1010[30] __attribute__((aligned(8))) = "CAPTION_LOAD_RETRY_CHOICE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1030[30] __attribute__((aligned(8))) = "CAPTION_LOAD_RETRY_CHOICE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1030[30] __attribute__((aligned(8))) = "CAPTION_LOAD_RETRY_CHOICE ITA";
 
 
 
@@ -2497,27 +2286,19 @@ __declspec(section ".data") char lbl_8_data_1094[68] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_10D8[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_CHOICE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_10D8[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_CHOICE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_10F8[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_CHOICE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_10F8[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_CHOICE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1118[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_CHOICE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1118[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_CHOICE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1138[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_CHOICE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1138[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_CHOICE ITA";
 
 
 
@@ -2535,27 +2316,19 @@ __declspec(section ".data") char lbl_8_data_119C[48] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_11CC[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_CHOICE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_11CC[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_CHOICE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_11EC[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_CHOICE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_11EC[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_CHOICE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_120C[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_CHOICE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_120C[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_CHOICE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_122C[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_CHOICE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_122C[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_CHOICE ITA";
 
 
 
@@ -2573,27 +2346,19 @@ __declspec(section ".data") char lbl_8_data_127C[68] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_12C0[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_12C0[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_12E0[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_12E0[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1300[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1300[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1320[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1320[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE ITA";
 
 
 
@@ -2612,27 +2377,19 @@ __declspec(section ".data") char lbl_8_data_1384[68] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_13C8[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_13C8[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_13E8[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_13E8[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1408[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1408[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1428[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1428[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_CHOICE ITA";
 
 
 
@@ -2650,27 +2407,19 @@ __declspec(section ".data") char lbl_8_data_148C[32] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_14AC[14] __attribute__((aligned(4))) = "CAPTION_A GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_14AC[14] __attribute__((aligned(4))) = "CAPTION_A GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_14BC[14] __attribute__((aligned(4))) = "CAPTION_A FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_14BC[14] __attribute__((aligned(4))) = "CAPTION_A FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_14CC[14] __attribute__((aligned(4))) = "CAPTION_A SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_14CC[14] __attribute__((aligned(4))) = "CAPTION_A SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_14DC[14] __attribute__((aligned(4))) = "CAPTION_A ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_14DC[14] __attribute__((aligned(4))) = "CAPTION_A ITA";
 
 
 
@@ -2687,27 +2436,19 @@ __declspec(section ".data") char lbl_8_data_1508[20] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_151C[14] __attribute__((aligned(4))) = "CAPTION_A GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_151C[14] __attribute__((aligned(4))) = "CAPTION_A GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_152C[14] __attribute__((aligned(4))) = "CAPTION_A FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_152C[14] __attribute__((aligned(4))) = "CAPTION_A FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_153C[14] __attribute__((aligned(4))) = "CAPTION_A SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_153C[14] __attribute__((aligned(4))) = "CAPTION_A SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_154C[14] __attribute__((aligned(4))) = "CAPTION_A ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_154C[14] __attribute__((aligned(4))) = "CAPTION_A ITA";
 
 
 
@@ -2723,27 +2464,19 @@ __declspec(section ".data") char lbl_8_data_156C[52] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_15A0[24] __attribute__((aligned(8))) = "CAPTION_LOAD_CHOICE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_15A0[24] __attribute__((aligned(8))) = "CAPTION_LOAD_CHOICE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_15B8[24] __attribute__((aligned(8))) = "CAPTION_LOAD_CHOICE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_15B8[24] __attribute__((aligned(8))) = "CAPTION_LOAD_CHOICE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_15D0[24] __attribute__((aligned(8))) = "CAPTION_LOAD_CHOICE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_15D0[24] __attribute__((aligned(8))) = "CAPTION_LOAD_CHOICE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_15E8[24] __attribute__((aligned(8))) = "CAPTION_LOAD_CHOICE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_15E8[24] __attribute__((aligned(8))) = "CAPTION_LOAD_CHOICE ITA";
 
 
 
@@ -2760,27 +2493,19 @@ __declspec(section ".data") char lbl_8_data_1634[52] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1668[24] __attribute__((aligned(8))) = "CAPTION_SAVE_CHOICE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_1668[24] __attribute__((aligned(8))) = "CAPTION_SAVE_CHOICE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1680[24] __attribute__((aligned(8))) = "CAPTION_SAVE_CHOICE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1680[24] __attribute__((aligned(8))) = "CAPTION_SAVE_CHOICE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1698[24] __attribute__((aligned(8))) = "CAPTION_SAVE_CHOICE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1698[24] __attribute__((aligned(8))) = "CAPTION_SAVE_CHOICE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_16B0[24] __attribute__((aligned(8))) = "CAPTION_SAVE_CHOICE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_16B0[24] __attribute__((aligned(8))) = "CAPTION_SAVE_CHOICE ITA";
 
 
 
@@ -2797,27 +2522,19 @@ __declspec(section ".data") char lbl_8_data_16FC[32] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_171C[24] __attribute__((aligned(4))) = "CAPTION_LIST_CHOICE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_171C[24] __attribute__((aligned(4))) = "CAPTION_LIST_CHOICE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1734[24] __attribute__((aligned(4))) = "CAPTION_LIST_CHOICE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1734[24] __attribute__((aligned(4))) = "CAPTION_LIST_CHOICE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_174C[24] __attribute__((aligned(4))) = "CAPTION_LIST_CHOICE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_174C[24] __attribute__((aligned(4))) = "CAPTION_LIST_CHOICE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1764[24] __attribute__((aligned(4))) = "CAPTION_LIST_CHOICE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1764[24] __attribute__((aligned(4))) = "CAPTION_LIST_CHOICE ITA";
 
 
 
@@ -2834,27 +2551,19 @@ __declspec(section ".data") char lbl_8_data_17A0[52] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_17D4[26] __attribute__((aligned(4))) = "CAPTION_DELETE_CHOICE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_17D4[26] __attribute__((aligned(4))) = "CAPTION_DELETE_CHOICE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_17F0[26] __attribute__((aligned(8))) = "CAPTION_DELETE_CHOICE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_17F0[26] __attribute__((aligned(8))) = "CAPTION_DELETE_CHOICE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_180C[26] __attribute__((aligned(4))) = "CAPTION_DELETE_CHOICE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_180C[26] __attribute__((aligned(4))) = "CAPTION_DELETE_CHOICE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1828[26] __attribute__((aligned(8))) = "CAPTION_DELETE_CHOICE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1828[26] __attribute__((aligned(8))) = "CAPTION_DELETE_CHOICE ITA";
 
 
 
@@ -2871,27 +2580,19 @@ __declspec(section ".data") char lbl_8_data_1874[56] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_18AC[26] __attribute__((aligned(4))) = "CAPTION_DELETE_CHOICE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_18AC[26] __attribute__((aligned(4))) = "CAPTION_DELETE_CHOICE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_18C8[26] __attribute__((aligned(8))) = "CAPTION_DELETE_CHOICE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_18C8[26] __attribute__((aligned(8))) = "CAPTION_DELETE_CHOICE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_18E4[26] __attribute__((aligned(4))) = "CAPTION_DELETE_CHOICE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_18E4[26] __attribute__((aligned(4))) = "CAPTION_DELETE_CHOICE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1900[26] __attribute__((aligned(8))) = "CAPTION_DELETE_CHOICE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1900[26] __attribute__((aligned(8))) = "CAPTION_DELETE_CHOICE ITA";
 
 
 
@@ -2909,27 +2610,19 @@ __declspec(section ".data") char lbl_8_data_1954[64] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1994[30] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY_FORMAT GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_1994[30] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY_FORMAT GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_19B4[30] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY_FORMAT FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_19B4[30] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY_FORMAT FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_19D4[30] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY_FORMAT SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_19D4[30] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY_FORMAT SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_19F4[30] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY_FORMAT ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_19F4[30] __attribute__((aligned(4))) = "CAPTION_LOAD_RETRY_FORMAT ITA";
 
 
 
@@ -2947,27 +2640,19 @@ __declspec(section ".data") char lbl_8_data_1A54[60] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1A90[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_FORMAT GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_1A90[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_FORMAT GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1AB0[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_FORMAT FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1AB0[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_FORMAT FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1AD0[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_FORMAT SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1AD0[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_FORMAT SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1AF0[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_FORMAT ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1AF0[30] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY_FORMAT ITA";
 
 
 
@@ -2985,27 +2670,19 @@ __declspec(section ".data") char lbl_8_data_1B50[60] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1B8C[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_FORMAT GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_1B8C[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_FORMAT GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1BAC[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_FORMAT FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1BAC[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_FORMAT FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1BCC[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_FORMAT SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1BCC[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_FORMAT SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1BEC[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_FORMAT ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1BEC[30] __attribute__((aligned(4))) = "CAPTION_LIST_RETRY_FORMAT ITA";
 
 
 
@@ -3024,27 +2701,19 @@ __declspec(section ".data") char lbl_8_data_1C50[64] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1C90[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_FORMAT GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_1C90[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_FORMAT GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1CB0[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_FORMAT FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1CB0[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_FORMAT FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1CD0[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_FORMAT SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1CD0[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_FORMAT SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1CF0[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_FORMAT ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1CF0[32] __attribute__((aligned(8))) = "CAPTION_DELETE_RETRY_FORMAT ITA";
 
 
 
@@ -3062,27 +2731,19 @@ __declspec(section ".data") char lbl_8_data_1D4C[64] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1D8C[32] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY_FORMAT GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_1D8C[32] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY_FORMAT GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1DAC[32] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY_FORMAT FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1DAC[32] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY_FORMAT FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1DCC[32] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY_FORMAT SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1DCC[32] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY_FORMAT SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1DEC[32] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY_FORMAT ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1DEC[32] __attribute__((aligned(4))) = "CAPTION_DELETE_RETRY_FORMAT ITA";
 
 
 
@@ -3100,27 +2761,19 @@ __declspec(section ".data") char lbl_8_data_1E4C[44] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1E78[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_1E78[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1E90[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1E90[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1EA8[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1EA8[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1EC0[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1EC0[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY ITA";
 
 
 
@@ -3138,27 +2791,19 @@ __declspec(section ".data") char lbl_8_data_1F04[92] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1F60[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_1F60[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1F78[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1F78[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1F90[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1F90[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_1FA8[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_1FA8[23] __attribute__((aligned(8))) = "CAPTION_SAVE_RETRY ITA";
 
 
 
@@ -3171,33 +2816,23 @@ __declspec(section ".data") char lbl_8_data_1FC0[108] __attribute__((aligned(8))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_202C[48] __attribute__((aligned(4))) = "Choose the Slot with the Memory Card inserted. ";
-#pragma explicit_zero_data reset
+char lbl_8_data_202C[48] __attribute__((aligned(4))) = "Choose the Slot with the Memory Card inserted. ";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_205C[16] __attribute__((aligned(4))) = "CHOICE_SLOT GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_205C[16] __attribute__((aligned(4))) = "CHOICE_SLOT GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_206C[16] __attribute__((aligned(4))) = "CHOICE_SLOT FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_206C[16] __attribute__((aligned(4))) = "CHOICE_SLOT FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_207C[16] __attribute__((aligned(4))) = "CHOICE_SLOT SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_207C[16] __attribute__((aligned(4))) = "CHOICE_SLOT SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_208C[16] __attribute__((aligned(4))) = "CHOICE_SLOT ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_208C[16] __attribute__((aligned(4))) = "CHOICE_SLOT ITA";
 
 
 
@@ -3215,27 +2850,19 @@ __declspec(section ".data") char lbl_8_data_20D4[84] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2128[19] __attribute__((aligned(8))) = "CAPTION_CHOICE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_2128[19] __attribute__((aligned(8))) = "CAPTION_CHOICE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_213C[19] __attribute__((aligned(4))) = "CAPTION_CHOICE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_213C[19] __attribute__((aligned(4))) = "CAPTION_CHOICE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2150[19] __attribute__((aligned(8))) = "CAPTION_CHOICE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2150[19] __attribute__((aligned(8))) = "CAPTION_CHOICE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2164[19] __attribute__((aligned(4))) = "CAPTION_CHOICE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2164[19] __attribute__((aligned(4))) = "CAPTION_CHOICE ITA";
 
 
 
@@ -3253,27 +2880,19 @@ __declspec(section ".data") char lbl_8_data_21C0[66] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2204[16] __attribute__((aligned(4))) = "NOSAVE_EXIT GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_2204[16] __attribute__((aligned(4))) = "NOSAVE_EXIT GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2214[16] __attribute__((aligned(4))) = "NOSAVE_EXIT FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2214[16] __attribute__((aligned(4))) = "NOSAVE_EXIT FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2224[16] __attribute__((aligned(4))) = "NOSAVE_EXIT SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2224[16] __attribute__((aligned(4))) = "NOSAVE_EXIT SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2234[16] __attribute__((aligned(4))) = "NOSAVE_EXIT ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2234[16] __attribute__((aligned(4))) = "NOSAVE_EXIT ITA";
 
 
 
@@ -3291,27 +2910,19 @@ __declspec(section ".data") char lbl_8_data_2288[55] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_22C0[17] __attribute__((aligned(8))) = "WRONG_SECTOR GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_22C0[17] __attribute__((aligned(8))) = "WRONG_SECTOR GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_22D4[17] __attribute__((aligned(4))) = "WRONG_SECTOR FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_22D4[17] __attribute__((aligned(4))) = "WRONG_SECTOR FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_22E8[17] __attribute__((aligned(8))) = "WRONG_SECTOR SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_22E8[17] __attribute__((aligned(8))) = "WRONG_SECTOR SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_22FC[17] __attribute__((aligned(4))) = "WRONG_SECTOR ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_22FC[17] __attribute__((aligned(4))) = "WRONG_SECTOR ITA";
 
 
 
@@ -3329,27 +2940,19 @@ __declspec(section ".data") char lbl_8_data_2354[55] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_238C[15] __attribute__((aligned(4))) = "WRONG_CARD GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_238C[15] __attribute__((aligned(4))) = "WRONG_CARD GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_239C[15] __attribute__((aligned(4))) = "WRONG_CARD FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_239C[15] __attribute__((aligned(4))) = "WRONG_CARD FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_23AC[15] __attribute__((aligned(4))) = "WRONG_CARD SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_23AC[15] __attribute__((aligned(4))) = "WRONG_CARD SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_23BC[15] __attribute__((aligned(4))) = "WRONG_CARD ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_23BC[15] __attribute__((aligned(4))) = "WRONG_CARD ITA";
 
 
 
@@ -3368,27 +2971,19 @@ __declspec(section ".data") char lbl_8_data_2410[94] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2470[13] __attribute__((aligned(8))) = "ENCODING GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_2470[13] __attribute__((aligned(8))) = "ENCODING GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2480[13] __attribute__((aligned(8))) = "ENCODING FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2480[13] __attribute__((aligned(8))) = "ENCODING FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2490[13] __attribute__((aligned(8))) = "ENCODING SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2490[13] __attribute__((aligned(8))) = "ENCODING SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_24A0[13] __attribute__((aligned(8))) = "ENCODING ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_24A0[13] __attribute__((aligned(8))) = "ENCODING ITA";
 
 
 
@@ -3406,27 +3001,19 @@ __declspec(section ".data") char lbl_8_data_2508[60] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2544[13] __attribute__((aligned(4))) = "ENCODING GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_2544[13] __attribute__((aligned(4))) = "ENCODING GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2554[13] __attribute__((aligned(4))) = "ENCODING FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2554[13] __attribute__((aligned(4))) = "ENCODING FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2564[13] __attribute__((aligned(4))) = "ENCODING SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2564[13] __attribute__((aligned(4))) = "ENCODING SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2574[13] __attribute__((aligned(4))) = "ENCODING ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2574[13] __attribute__((aligned(4))) = "ENCODING ITA";
 
 
 
@@ -3445,27 +3032,19 @@ __declspec(section ".data") char lbl_8_data_25DC[94] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_263C[17] __attribute__((aligned(4))) = "FORMAT_QUERY GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_263C[17] __attribute__((aligned(4))) = "FORMAT_QUERY GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2650[17] __attribute__((aligned(8))) = "FORMAT_QUERY FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2650[17] __attribute__((aligned(8))) = "FORMAT_QUERY FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2664[17] __attribute__((aligned(4))) = "FORMAT_QUERY SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2664[17] __attribute__((aligned(4))) = "FORMAT_QUERY SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2678[17] __attribute__((aligned(8))) = "FORMAT_QUERY ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2678[17] __attribute__((aligned(8))) = "FORMAT_QUERY ITA";
 
 
 
@@ -3484,27 +3063,19 @@ __declspec(section ".data") char lbl_8_data_26F8[38] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2720[18] __attribute__((aligned(8))) = "FORMAT_QUERY2 GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_2720[18] __attribute__((aligned(8))) = "FORMAT_QUERY2 GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2734[18] __attribute__((aligned(4))) = "FORMAT_QUERY2 FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2734[18] __attribute__((aligned(4))) = "FORMAT_QUERY2 FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2748[18] __attribute__((aligned(8))) = "FORMAT_QUERY2 SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2748[18] __attribute__((aligned(8))) = "FORMAT_QUERY2 SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_275C[18] __attribute__((aligned(4))) = "FORMAT_QUERY2 ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_275C[18] __attribute__((aligned(4))) = "FORMAT_QUERY2 ITA";
 
 
 
@@ -3515,33 +3086,23 @@ __declspec(section ".data") char lbl_8_data_2770[60] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_27AC[7] __attribute__((aligned(4))) = "Slot A";
-#pragma explicit_zero_data reset
+char lbl_8_data_27AC[7] __attribute__((aligned(4))) = "Slot A";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_27B4[11] __attribute__((aligned(4))) = "SLOT_A GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_27B4[11] __attribute__((aligned(4))) = "SLOT_A GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_27C0[11] __attribute__((aligned(8))) = "SLOT_A FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_27C0[11] __attribute__((aligned(8))) = "SLOT_A FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_27CC[11] __attribute__((aligned(4))) = "SLOT_A SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_27CC[11] __attribute__((aligned(4))) = "SLOT_A SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_27D8[11] __attribute__((aligned(8))) = "SLOT_A ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_27D8[11] __attribute__((aligned(8))) = "SLOT_A ITA";
 
 
 
@@ -3551,33 +3112,23 @@ __declspec(section ".data") char lbl_8_data_27E4[12] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_27F0[7] __attribute__((aligned(8))) = "Slot B";
-#pragma explicit_zero_data reset
+char lbl_8_data_27F0[7] __attribute__((aligned(8))) = "Slot B";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_27F8[11] __attribute__((aligned(8))) = "SLOT_B GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_27F8[11] __attribute__((aligned(8))) = "SLOT_B GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2804[11] __attribute__((aligned(4))) = "SLOT_B FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2804[11] __attribute__((aligned(4))) = "SLOT_B FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2810[11] __attribute__((aligned(8))) = "SLOT_B SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2810[11] __attribute__((aligned(8))) = "SLOT_B SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_281C[11] __attribute__((aligned(4))) = "SLOT_B ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_281C[11] __attribute__((aligned(4))) = "SLOT_B ITA";
 
 
 
@@ -3587,33 +3138,23 @@ __declspec(section ".data") char lbl_8_data_2828[12] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2834[4] __attribute__((aligned(4))) = "YES";
-#pragma explicit_zero_data reset
+char lbl_8_data_2834[4] __attribute__((aligned(4))) = "YES";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2838[8] __attribute__((aligned(8))) = "HAI GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_2838[8] __attribute__((aligned(8))) = "HAI GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2840[8] __attribute__((aligned(8))) = "HAI FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2840[8] __attribute__((aligned(8))) = "HAI FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2848[8] __attribute__((aligned(8))) = "HAI SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2848[8] __attribute__((aligned(8))) = "HAI SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2850[8] __attribute__((aligned(8))) = "HAI ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2850[8] __attribute__((aligned(8))) = "HAI ITA";
 
 
 
@@ -3623,33 +3164,23 @@ __declspec(section ".data") char lbl_8_data_2858[8] __attribute__((aligned(8))) 
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2860[3] __attribute__((aligned(8))) = "NO";
-#pragma explicit_zero_data reset
+char lbl_8_data_2860[3] __attribute__((aligned(8))) = "NO";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2864[8] __attribute__((aligned(4))) = "IIE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_2864[8] __attribute__((aligned(4))) = "IIE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_286C[8] __attribute__((aligned(4))) = "IIE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_286C[8] __attribute__((aligned(4))) = "IIE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2874[8] __attribute__((aligned(4))) = "IIE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2874[8] __attribute__((aligned(4))) = "IIE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_287C[8] __attribute__((aligned(4))) = "IIE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_287C[8] __attribute__((aligned(4))) = "IIE ITA";
 
 
 
@@ -3665,27 +3196,19 @@ __declspec(section ".data") char lbl_8_data_288C[58] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_28C8[18] __attribute__((aligned(8))) = "FORMAT_CANCEL GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_28C8[18] __attribute__((aligned(8))) = "FORMAT_CANCEL GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_28DC[18] __attribute__((aligned(4))) = "FORMAT_CANCEL FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_28DC[18] __attribute__((aligned(4))) = "FORMAT_CANCEL FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_28F0[18] __attribute__((aligned(8))) = "FORMAT_CANCEL SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_28F0[18] __attribute__((aligned(8))) = "FORMAT_CANCEL SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2904[18] __attribute__((aligned(4))) = "FORMAT_CANCEL ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2904[18] __attribute__((aligned(4))) = "FORMAT_CANCEL ITA";
 
 
 
@@ -3706,27 +3229,19 @@ __declspec(section ".data") char lbl_8_data_2958[400] __attribute__((aligned(8))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2AE8[10] __attribute__((aligned(8))) = "NOENT GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_2AE8[10] __attribute__((aligned(8))) = "NOENT GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2AF4[10] __attribute__((aligned(4))) = "NOENT FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2AF4[10] __attribute__((aligned(4))) = "NOENT FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2B00[10] __attribute__((aligned(8))) = "NOENT SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2B00[10] __attribute__((aligned(8))) = "NOENT SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2B0C[10] __attribute__((aligned(4))) = "NOENT ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2B0C[10] __attribute__((aligned(4))) = "NOENT ITA";
 
 
 
@@ -3762,27 +3277,19 @@ __declspec(section ".data") char lbl_8_data_2D68[228] __attribute__((aligned(8))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2E4C[10] __attribute__((aligned(4))) = "NOENT GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_2E4C[10] __attribute__((aligned(4))) = "NOENT GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2E58[10] __attribute__((aligned(8))) = "NOENT FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2E58[10] __attribute__((aligned(8))) = "NOENT FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2E64[10] __attribute__((aligned(4))) = "NOENT SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2E64[10] __attribute__((aligned(4))) = "NOENT SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_2E70[10] __attribute__((aligned(8))) = "NOENT ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_2E70[10] __attribute__((aligned(8))) = "NOENT ITA";
 
 
 
@@ -3813,27 +3320,19 @@ __declspec(section ".data") char lbl_8_data_2FD8[400] __attribute__((aligned(8))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3168[13] __attribute__((aligned(8))) = "INSSPACE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_3168[13] __attribute__((aligned(8))) = "INSSPACE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3178[13] __attribute__((aligned(8))) = "INSSPACE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3178[13] __attribute__((aligned(8))) = "INSSPACE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3188[13] __attribute__((aligned(8))) = "INSSPACE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3188[13] __attribute__((aligned(8))) = "INSSPACE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3198[13] __attribute__((aligned(8))) = "INSSPACE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3198[13] __attribute__((aligned(8))) = "INSSPACE ITA";
 
 
 
@@ -3869,27 +3368,19 @@ __declspec(section ".data") char lbl_8_data_33F8[227] __attribute__((aligned(8))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_34DC[20] __attribute__((aligned(4))) = "INSSPACE_REPLAY GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_34DC[20] __attribute__((aligned(4))) = "INSSPACE_REPLAY GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_34F0[20] __attribute__((aligned(8))) = "INSSPACE_REPLAY FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_34F0[20] __attribute__((aligned(8))) = "INSSPACE_REPLAY FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3504[20] __attribute__((aligned(4))) = "INSSPACE_REPLAY SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3504[20] __attribute__((aligned(4))) = "INSSPACE_REPLAY SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3518[20] __attribute__((aligned(8))) = "INSSPACE_REPLAY ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3518[20] __attribute__((aligned(8))) = "INSSPACE_REPLAY ITA";
 
 
 
@@ -3916,27 +3407,19 @@ __declspec(section ".data") char lbl_8_data_3688[82] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_36DC[20] __attribute__((aligned(4))) = "OVERWRITE_QUERY GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_36DC[20] __attribute__((aligned(4))) = "OVERWRITE_QUERY GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_36F0[20] __attribute__((aligned(8))) = "OVERWRITE_QUERY FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_36F0[20] __attribute__((aligned(8))) = "OVERWRITE_QUERY FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3704[20] __attribute__((aligned(4))) = "OVERWRITE_QUERY SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3704[20] __attribute__((aligned(4))) = "OVERWRITE_QUERY SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3718[20] __attribute__((aligned(8))) = "OVERWRITE_QUERY ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3718[20] __attribute__((aligned(8))) = "OVERWRITE_QUERY ITA";
 
 
 
@@ -3955,27 +3438,19 @@ __declspec(section ".data") char lbl_8_data_378C[38] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_37B4[21] __attribute__((aligned(4))) = "OVERWRITE_CANCEL GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_37B4[21] __attribute__((aligned(4))) = "OVERWRITE_CANCEL GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_37CC[21] __attribute__((aligned(4))) = "OVERWRITE_CANCEL FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_37CC[21] __attribute__((aligned(4))) = "OVERWRITE_CANCEL FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_37E4[21] __attribute__((aligned(4))) = "OVERWRITE_CANCEL SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_37E4[21] __attribute__((aligned(4))) = "OVERWRITE_CANCEL SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_37FC[21] __attribute__((aligned(4))) = "OVERWRITE_CANCEL ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_37FC[21] __attribute__((aligned(4))) = "OVERWRITE_CANCEL ITA";
 
 
 
@@ -3992,27 +3467,19 @@ __declspec(section ".data") char lbl_8_data_3850[49] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3884[13] __attribute__((aligned(4))) = "SAVE_END GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_3884[13] __attribute__((aligned(4))) = "SAVE_END GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3894[13] __attribute__((aligned(4))) = "SAVE_END FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3894[13] __attribute__((aligned(4))) = "SAVE_END FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_38A4[13] __attribute__((aligned(4))) = "SAVE_END SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_38A4[13] __attribute__((aligned(4))) = "SAVE_END SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_38B4[13] __attribute__((aligned(4))) = "SAVE_END ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_38B4[13] __attribute__((aligned(4))) = "SAVE_END ITA";
 
 
 
@@ -4023,33 +3490,23 @@ __declspec(section ".data") char lbl_8_data_38C4[64] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3904[21] __attribute__((aligned(4))) = "Free blocks in SLOT:";
-#pragma explicit_zero_data reset
+char lbl_8_data_3904[21] __attribute__((aligned(4))) = "Free blocks in SLOT:";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_391C[18] __attribute__((aligned(4))) = "REMAIN_BLOCKS GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_391C[18] __attribute__((aligned(4))) = "REMAIN_BLOCKS GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3930[18] __attribute__((aligned(8))) = "REMAIN_BLOCKS FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3930[18] __attribute__((aligned(8))) = "REMAIN_BLOCKS FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3944[18] __attribute__((aligned(4))) = "REMAIN_BLOCKS SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3944[18] __attribute__((aligned(4))) = "REMAIN_BLOCKS SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3958[18] __attribute__((aligned(8))) = "REMAIN_BLOCKS ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3958[18] __attribute__((aligned(8))) = "REMAIN_BLOCKS ITA";
 
 
 
@@ -4059,33 +3516,23 @@ __declspec(section ".data") char lbl_8_data_396C[28] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3988[8] __attribute__((aligned(8))) = "Blocks:";
-#pragma explicit_zero_data reset
+char lbl_8_data_3988[8] __attribute__((aligned(8))) = "Blocks:";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3990[11] __attribute__((aligned(8))) = "BLOCKS GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_3990[11] __attribute__((aligned(8))) = "BLOCKS GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_399C[11] __attribute__((aligned(4))) = "BLOCKS FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_399C[11] __attribute__((aligned(4))) = "BLOCKS FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_39A8[11] __attribute__((aligned(8))) = "BLOCKS SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_39A8[11] __attribute__((aligned(8))) = "BLOCKS SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_39B4[11] __attribute__((aligned(4))) = "BLOCKS ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_39B4[11] __attribute__((aligned(4))) = "BLOCKS ITA";
 
 
 
@@ -4101,27 +3548,19 @@ __declspec(section ".data") char lbl_8_data_39CC[55] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3A04[16] __attribute__((aligned(4))) = "NOLOAD_EXIT GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_3A04[16] __attribute__((aligned(4))) = "NOLOAD_EXIT GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3A14[16] __attribute__((aligned(4))) = "NOLOAD_EXIT FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3A14[16] __attribute__((aligned(4))) = "NOLOAD_EXIT FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3A24[16] __attribute__((aligned(4))) = "NOLOAD_EXIT SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3A24[16] __attribute__((aligned(4))) = "NOLOAD_EXIT SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3A34[16] __attribute__((aligned(4))) = "NOLOAD_EXIT ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3A34[16] __attribute__((aligned(4))) = "NOLOAD_EXIT ITA";
 
 
 
@@ -4133,33 +3572,23 @@ __declspec(section ".data") char lbl_8_data_3A44[68] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3A88[44] __attribute__((aligned(8))) = "The Memory Card in SLOT has been formatted.";
-#pragma explicit_zero_data reset
+char lbl_8_data_3A88[44] __attribute__((aligned(8))) = "The Memory Card in SLOT has been formatted.";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3AB4[15] __attribute__((aligned(4))) = "FORMAT_END GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_3AB4[15] __attribute__((aligned(4))) = "FORMAT_END GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3AC4[15] __attribute__((aligned(4))) = "FORMAT_END FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3AC4[15] __attribute__((aligned(4))) = "FORMAT_END FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3AD4[15] __attribute__((aligned(4))) = "FORMAT_END SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3AD4[15] __attribute__((aligned(4))) = "FORMAT_END SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3AE4[15] __attribute__((aligned(4))) = "FORMAT_END ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3AE4[15] __attribute__((aligned(4))) = "FORMAT_END ITA";
 
 
 
@@ -4176,27 +3605,19 @@ __declspec(section ".data") char lbl_8_data_3B2C[61] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3B6C[13] __attribute__((aligned(4))) = "LOAD_END GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_3B6C[13] __attribute__((aligned(4))) = "LOAD_END GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3B7C[13] __attribute__((aligned(4))) = "LOAD_END FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3B7C[13] __attribute__((aligned(4))) = "LOAD_END FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3B8C[13] __attribute__((aligned(4))) = "LOAD_END SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3B8C[13] __attribute__((aligned(4))) = "LOAD_END SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3B9C[13] __attribute__((aligned(4))) = "LOAD_END ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3B9C[13] __attribute__((aligned(4))) = "LOAD_END ITA";
 
 
 
@@ -4214,27 +3635,19 @@ __declspec(section ".data") char lbl_8_data_3BF0[85] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3C48[16] __attribute__((aligned(8))) = "DATA_BROKEN GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_3C48[16] __attribute__((aligned(8))) = "DATA_BROKEN GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3C58[16] __attribute__((aligned(8))) = "DATA_BROKEN FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3C58[16] __attribute__((aligned(8))) = "DATA_BROKEN FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3C68[16] __attribute__((aligned(8))) = "DATA_BROKEN SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3C68[16] __attribute__((aligned(8))) = "DATA_BROKEN SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3C78[16] __attribute__((aligned(8))) = "DATA_BROKEN ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3C78[16] __attribute__((aligned(8))) = "DATA_BROKEN ITA";
 
 
 
@@ -4252,27 +3665,19 @@ __declspec(section ".data") char lbl_8_data_3CCC[70] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3D14[11] __attribute__((aligned(4))) = "DETACH GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_3D14[11] __attribute__((aligned(4))) = "DETACH GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3D20[11] __attribute__((aligned(8))) = "DETACH FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3D20[11] __attribute__((aligned(8))) = "DETACH FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3D2C[11] __attribute__((aligned(4))) = "DETACH SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3D2C[11] __attribute__((aligned(4))) = "DETACH SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3D38[11] __attribute__((aligned(8))) = "DETACH ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3D38[11] __attribute__((aligned(8))) = "DETACH ITA";
 
 
 
@@ -4290,27 +3695,19 @@ __declspec(section ".data") char lbl_8_data_3D98[51] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3DCC[11] __attribute__((aligned(4))) = "NOFILE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_3DCC[11] __attribute__((aligned(4))) = "NOFILE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3DD8[11] __attribute__((aligned(8))) = "NOFILE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3DD8[11] __attribute__((aligned(8))) = "NOFILE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3DE4[11] __attribute__((aligned(4))) = "NOFILE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3DE4[11] __attribute__((aligned(4))) = "NOFILE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3DF0[11] __attribute__((aligned(8))) = "NOFILE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3DF0[11] __attribute__((aligned(8))) = "NOFILE ITA";
 
 
 
@@ -4327,27 +3724,19 @@ __declspec(section ".data") char lbl_8_data_3E30[53] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3E68[11] __attribute__((aligned(8))) = "NOFILE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_3E68[11] __attribute__((aligned(8))) = "NOFILE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3E74[11] __attribute__((aligned(4))) = "NOFILE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3E74[11] __attribute__((aligned(4))) = "NOFILE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3E80[11] __attribute__((aligned(8))) = "NOFILE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3E80[11] __attribute__((aligned(8))) = "NOFILE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3E8C[11] __attribute__((aligned(4))) = "NOFILE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3E8C[11] __attribute__((aligned(4))) = "NOFILE ITA";
 
 
 
@@ -4364,27 +3753,19 @@ __declspec(section ".data") char lbl_8_data_3ECC[52] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3F00[11] __attribute__((aligned(8))) = "NOFILE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_3F00[11] __attribute__((aligned(8))) = "NOFILE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3F0C[11] __attribute__((aligned(4))) = "NOFILE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3F0C[11] __attribute__((aligned(4))) = "NOFILE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3F18[11] __attribute__((aligned(8))) = "NOFILE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3F18[11] __attribute__((aligned(8))) = "NOFILE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3F24[11] __attribute__((aligned(4))) = "NOFILE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3F24[11] __attribute__((aligned(4))) = "NOFILE ITA";
 
 
 
@@ -4401,27 +3782,19 @@ __declspec(section ".data") char lbl_8_data_3F64[53] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3F9C[11] __attribute__((aligned(4))) = "NOFILE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_3F9C[11] __attribute__((aligned(4))) = "NOFILE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3FA8[11] __attribute__((aligned(8))) = "NOFILE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3FA8[11] __attribute__((aligned(8))) = "NOFILE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3FB4[11] __attribute__((aligned(4))) = "NOFILE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3FB4[11] __attribute__((aligned(4))) = "NOFILE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_3FC0[11] __attribute__((aligned(8))) = "NOFILE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_3FC0[11] __attribute__((aligned(8))) = "NOFILE ITA";
 
 
 
@@ -4438,27 +3811,19 @@ __declspec(section ".data") char lbl_8_data_4000[57] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_403C[16] __attribute__((aligned(4))) = "NOLIST_EXIT GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_403C[16] __attribute__((aligned(4))) = "NOLIST_EXIT GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_404C[16] __attribute__((aligned(4))) = "NOLIST_EXIT FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_404C[16] __attribute__((aligned(4))) = "NOLIST_EXIT FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_405C[16] __attribute__((aligned(4))) = "NOLIST_EXIT SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_405C[16] __attribute__((aligned(4))) = "NOLIST_EXIT SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_406C[16] __attribute__((aligned(4))) = "NOLIST_EXIT ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_406C[16] __attribute__((aligned(4))) = "NOLIST_EXIT ITA";
 
 
 
@@ -4475,27 +3840,19 @@ __declspec(section ".data") char lbl_8_data_40A4[46] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_40D4[18] __attribute__((aligned(4))) = "LIST_NO_EXIST GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_40D4[18] __attribute__((aligned(4))) = "LIST_NO_EXIST GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_40E8[18] __attribute__((aligned(8))) = "LIST_NO_EXIST FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_40E8[18] __attribute__((aligned(8))) = "LIST_NO_EXIST FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_40FC[18] __attribute__((aligned(4))) = "LIST_NO_EXIST SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_40FC[18] __attribute__((aligned(4))) = "LIST_NO_EXIST SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4110[18] __attribute__((aligned(8))) = "LIST_NO_EXIST ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4110[18] __attribute__((aligned(8))) = "LIST_NO_EXIST ITA";
 
 
 
@@ -4513,27 +3870,19 @@ __declspec(section ".data") char lbl_8_data_4160[58] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_419C[13] __attribute__((aligned(4))) = "LIST_END GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_419C[13] __attribute__((aligned(4))) = "LIST_END GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_41AC[13] __attribute__((aligned(4))) = "LIST_END FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_41AC[13] __attribute__((aligned(4))) = "LIST_END FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_41BC[13] __attribute__((aligned(4))) = "LIST_END SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_41BC[13] __attribute__((aligned(4))) = "LIST_END SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_41CC[13] __attribute__((aligned(4))) = "LIST_END ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_41CC[13] __attribute__((aligned(4))) = "LIST_END ITA";
 
 
 
@@ -4544,33 +3893,23 @@ __declspec(section ".data") char lbl_8_data_41DC[60] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4218[39] __attribute__((aligned(8))) = "Done checking the Memory Card in SLOT.";
-#pragma explicit_zero_data reset
+char lbl_8_data_4218[39] __attribute__((aligned(8))) = "Done checking the Memory Card in SLOT.";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4240[14] __attribute__((aligned(8))) = "CHECK_END GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4240[14] __attribute__((aligned(8))) = "CHECK_END GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4250[14] __attribute__((aligned(8))) = "CHECK_END FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4250[14] __attribute__((aligned(8))) = "CHECK_END FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4260[14] __attribute__((aligned(8))) = "CHECK_END SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4260[14] __attribute__((aligned(8))) = "CHECK_END SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4270[14] __attribute__((aligned(8))) = "CHECK_END ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4270[14] __attribute__((aligned(8))) = "CHECK_END ITA";
 
 
 
@@ -4588,27 +3927,19 @@ __declspec(section ".data") char lbl_8_data_42C4[61] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4304[15] __attribute__((aligned(4))) = "NODEL_EXIT GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4304[15] __attribute__((aligned(4))) = "NODEL_EXIT GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4314[15] __attribute__((aligned(4))) = "NODEL_EXIT FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4314[15] __attribute__((aligned(4))) = "NODEL_EXIT FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4324[15] __attribute__((aligned(4))) = "NODEL_EXIT SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4324[15] __attribute__((aligned(4))) = "NODEL_EXIT SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4334[15] __attribute__((aligned(4))) = "NODEL_EXIT ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4334[15] __attribute__((aligned(4))) = "NODEL_EXIT ITA";
 
 
 
@@ -4619,33 +3950,23 @@ __declspec(section ".data") char lbl_8_data_4344[64] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4384[53] __attribute__((aligned(4))) = "1 FILE Data was erased from the Memory Card in SLOT.";
-#pragma explicit_zero_data reset
+char lbl_8_data_4384[53] __attribute__((aligned(4))) = "1 FILE Data was erased from the Memory Card in SLOT.";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_43BC[15] __attribute__((aligned(4))) = "DELETE_END GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_43BC[15] __attribute__((aligned(4))) = "DELETE_END GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_43CC[15] __attribute__((aligned(4))) = "DELETE_END FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_43CC[15] __attribute__((aligned(4))) = "DELETE_END FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_43DC[15] __attribute__((aligned(4))) = "DELETE_END SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_43DC[15] __attribute__((aligned(4))) = "DELETE_END SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_43EC[15] __attribute__((aligned(4))) = "DELETE_END ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_43EC[15] __attribute__((aligned(4))) = "DELETE_END ITA";
 
 
 
@@ -4656,147 +3977,99 @@ __declspec(section ".data") char lbl_8_data_43FC[40] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4424[15] __attribute__((aligned(4))) = "NOW FORMATTING";
-#pragma explicit_zero_data reset
+char lbl_8_data_4424[15] __attribute__((aligned(4))) = "NOW FORMATTING";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4434[15] __attribute__((aligned(4))) = "FORMAT_NOW GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4434[15] __attribute__((aligned(4))) = "FORMAT_NOW GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4444[15] __attribute__((aligned(4))) = "FORMAT_NOW FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4444[15] __attribute__((aligned(4))) = "FORMAT_NOW FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4454[15] __attribute__((aligned(4))) = "FORMAT_NOW SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4454[15] __attribute__((aligned(4))) = "FORMAT_NOW SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4464[15] __attribute__((aligned(4))) = "FORMAT_NOW ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4464[15] __attribute__((aligned(4))) = "FORMAT_NOW ITA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4474[15] __attribute__((aligned(4))) = "NOW FORMATTING";
-#pragma explicit_zero_data reset
+char lbl_8_data_4474[15] __attribute__((aligned(4))) = "NOW FORMATTING";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4484[11] __attribute__((aligned(4))) = "NOW SAVING";
-#pragma explicit_zero_data reset
+char lbl_8_data_4484[11] __attribute__((aligned(4))) = "NOW SAVING";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4490[13] __attribute__((aligned(8))) = "SAVE_NOW GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4490[13] __attribute__((aligned(8))) = "SAVE_NOW GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_44A0[13] __attribute__((aligned(8))) = "SAVE_NOW FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_44A0[13] __attribute__((aligned(8))) = "SAVE_NOW FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_44B0[13] __attribute__((aligned(8))) = "SAVE_NOW SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_44B0[13] __attribute__((aligned(8))) = "SAVE_NOW SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_44C0[13] __attribute__((aligned(8))) = "SAVE_NOW ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_44C0[13] __attribute__((aligned(8))) = "SAVE_NOW ITA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_44D0[11] __attribute__((aligned(8))) = "NOW SAVING";
-#pragma explicit_zero_data reset
+char lbl_8_data_44D0[11] __attribute__((aligned(8))) = "NOW SAVING";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_44DC[16] __attribute__((aligned(4))) = "NOW MAKING LIST";
-#pragma explicit_zero_data reset
+char lbl_8_data_44DC[16] __attribute__((aligned(4))) = "NOW MAKING LIST";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_44EC[13] __attribute__((aligned(4))) = "LIST_NOW GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_44EC[13] __attribute__((aligned(4))) = "LIST_NOW GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_44FC[13] __attribute__((aligned(4))) = "LIST_NOW FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_44FC[13] __attribute__((aligned(4))) = "LIST_NOW FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_450C[13] __attribute__((aligned(4))) = "LIST_NOW SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_450C[13] __attribute__((aligned(4))) = "LIST_NOW SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_451C[13] __attribute__((aligned(4))) = "LIST_NOW ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_451C[13] __attribute__((aligned(4))) = "LIST_NOW ITA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_452C[16] __attribute__((aligned(4))) = "NOW MAKING LIST";
-#pragma explicit_zero_data reset
+char lbl_8_data_452C[16] __attribute__((aligned(4))) = "NOW MAKING LIST";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_453C[13] __attribute__((aligned(4))) = "NOW CHECKING";
-#pragma explicit_zero_data reset
+char lbl_8_data_453C[13] __attribute__((aligned(4))) = "NOW CHECKING";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_454C[13] __attribute__((aligned(4))) = "LIST_NOW GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_454C[13] __attribute__((aligned(4))) = "LIST_NOW GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_455C[13] __attribute__((aligned(4))) = "LIST_NOW FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_455C[13] __attribute__((aligned(4))) = "LIST_NOW FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_456C[13] __attribute__((aligned(4))) = "LIST_NOW SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_456C[13] __attribute__((aligned(4))) = "LIST_NOW SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_457C[13] __attribute__((aligned(4))) = "LIST_NOW ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_457C[13] __attribute__((aligned(4))) = "LIST_NOW ITA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_458C[13] __attribute__((aligned(4))) = "NOW CHECKING";
-#pragma explicit_zero_data reset
+char lbl_8_data_458C[13] __attribute__((aligned(4))) = "NOW CHECKING";
 
 
 
@@ -4806,27 +4079,19 @@ __declspec(section ".data") char lbl_8_data_459C[81] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_45F0[11] __attribute__((aligned(8))) = "ACCESS GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_45F0[11] __attribute__((aligned(8))) = "ACCESS GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_45FC[11] __attribute__((aligned(4))) = "ACCESS FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_45FC[11] __attribute__((aligned(4))) = "ACCESS FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4608[11] __attribute__((aligned(8))) = "ACCESS SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4608[11] __attribute__((aligned(8))) = "ACCESS SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4614[11] __attribute__((aligned(4))) = "ACCESS ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4614[11] __attribute__((aligned(4))) = "ACCESS ITA";
 
 
 
@@ -4845,27 +4110,19 @@ __declspec(section ".data") char lbl_8_data_4688[81] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_46DC[11] __attribute__((aligned(4))) = "ACCESS GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_46DC[11] __attribute__((aligned(4))) = "ACCESS GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_46E8[11] __attribute__((aligned(8))) = "ACCESS FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_46E8[11] __attribute__((aligned(8))) = "ACCESS FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_46F4[11] __attribute__((aligned(4))) = "ACCESS SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_46F4[11] __attribute__((aligned(4))) = "ACCESS SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4700[11] __attribute__((aligned(8))) = "ACCESS ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4700[11] __attribute__((aligned(8))) = "ACCESS ITA";
 
 
 
@@ -4884,27 +4141,19 @@ __declspec(section ".data") char lbl_8_data_4774[44] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_47A0[15] __attribute__((aligned(8))) = "SAVE_QUERY GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_47A0[15] __attribute__((aligned(8))) = "SAVE_QUERY GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_47B0[15] __attribute__((aligned(8))) = "SAVE_QUERY FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_47B0[15] __attribute__((aligned(8))) = "SAVE_QUERY FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_47C0[15] __attribute__((aligned(8))) = "SAVE_QUERY SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_47C0[15] __attribute__((aligned(8))) = "SAVE_QUERY SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_47D0[15] __attribute__((aligned(8))) = "SAVE_QUERY ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_47D0[15] __attribute__((aligned(8))) = "SAVE_QUERY ITA";
 
 
 
@@ -4921,27 +4170,19 @@ __declspec(section ".data") char lbl_8_data_480C[48] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_483C[16] __attribute__((aligned(4))) = "CANNOT_SAVE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_483C[16] __attribute__((aligned(4))) = "CANNOT_SAVE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_484C[16] __attribute__((aligned(4))) = "CANNOT_SAVE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_484C[16] __attribute__((aligned(4))) = "CANNOT_SAVE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_485C[16] __attribute__((aligned(4))) = "CANNOT_SAVE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_485C[16] __attribute__((aligned(4))) = "CANNOT_SAVE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_486C[16] __attribute__((aligned(4))) = "CANNOT_SAVE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_486C[16] __attribute__((aligned(4))) = "CANNOT_SAVE ITA";
 
 
 
@@ -4959,27 +4200,19 @@ __declspec(section ".data") char lbl_8_data_48B0[152] __attribute__((aligned(8))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4948[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4948[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4960[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4960[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4978[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4978[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4990[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4990[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD ITA";
 
 
 
@@ -4999,27 +4232,19 @@ __declspec(section ".data") char lbl_8_data_4A34[66] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4A78[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4A78[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4A90[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4A90[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4AA8[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4AA8[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4AC0[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4AC0[23] __attribute__((aligned(8))) = "CANNOT_SAVE_NOCARD ITA";
 
 
 
@@ -5038,27 +4263,19 @@ __declspec(section ".data") char lbl_8_data_4B28[116] __attribute__((aligned(8))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4B9C[4] __attribute__((aligned(4))) = "GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4B9C[4] __attribute__((aligned(4))) = "GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4BA0[4] __attribute__((aligned(8))) = "FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4BA0[4] __attribute__((aligned(8))) = "FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4BA4[4] __attribute__((aligned(4))) = "SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4BA4[4] __attribute__((aligned(4))) = "SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4BA8[4] __attribute__((aligned(8))) = "ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4BA8[4] __attribute__((aligned(8))) = "ITA";
 
 
 
@@ -5081,27 +4298,19 @@ __declspec(section ".data") char lbl_8_data_4C68[117] __attribute__((aligned(8))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4CE0[4] __attribute__((aligned(8))) = "GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4CE0[4] __attribute__((aligned(8))) = "GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4CE4[4] __attribute__((aligned(4))) = "FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4CE4[4] __attribute__((aligned(4))) = "FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4CE8[4] __attribute__((aligned(8))) = "SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4CE8[4] __attribute__((aligned(8))) = "SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4CEC[4] __attribute__((aligned(4))) = "ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4CEC[4] __attribute__((aligned(4))) = "ITA";
 
 
 
@@ -5114,33 +4323,23 @@ __declspec(section ".data") char lbl_8_data_4CF0[92] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4D4C[5] __attribute__((aligned(4))) = "Data";
-#pragma explicit_zero_data reset
+char lbl_8_data_4D4C[5] __attribute__((aligned(4))) = "Data";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4D54[9] __attribute__((aligned(4))) = "File GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4D54[9] __attribute__((aligned(4))) = "File GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4D60[9] __attribute__((aligned(8))) = "File FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4D60[9] __attribute__((aligned(8))) = "File FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4D6C[9] __attribute__((aligned(4))) = "File SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4D6C[9] __attribute__((aligned(4))) = "File SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4D78[9] __attribute__((aligned(8))) = "File ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4D78[9] __attribute__((aligned(8))) = "File ITA";
 
 
 
@@ -5150,33 +4349,23 @@ __declspec(section ".data") char lbl_8_data_4D84[8] __attribute__((aligned(4))) 
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4D8C[5] __attribute__((aligned(4))) = "Game";
-#pragma explicit_zero_data reset
+char lbl_8_data_4D8C[5] __attribute__((aligned(4))) = "Game";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4D94[11] __attribute__((aligned(4))) = "System GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4D94[11] __attribute__((aligned(4))) = "System GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4DA0[11] __attribute__((aligned(8))) = "System FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4DA0[11] __attribute__((aligned(8))) = "System FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4DAC[11] __attribute__((aligned(4))) = "System SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4DAC[11] __attribute__((aligned(4))) = "System SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4DB8[11] __attribute__((aligned(8))) = "System ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4DB8[11] __attribute__((aligned(8))) = "System ITA";
 
 
 
@@ -5186,33 +4375,23 @@ __declspec(section ".data") char lbl_8_data_4DC4[8] __attribute__((aligned(4))) 
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4DCC[6] __attribute__((aligned(4))) = "Debug";
-#pragma explicit_zero_data reset
+char lbl_8_data_4DCC[6] __attribute__((aligned(4))) = "Debug";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4DD4[10] __attribute__((aligned(4))) = "Debug GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4DD4[10] __attribute__((aligned(4))) = "Debug GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4DE0[10] __attribute__((aligned(8))) = "Debug FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4DE0[10] __attribute__((aligned(8))) = "Debug FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4DEC[10] __attribute__((aligned(4))) = "Debug SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4DEC[10] __attribute__((aligned(4))) = "Debug SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4DF8[10] __attribute__((aligned(8))) = "Debug ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4DF8[10] __attribute__((aligned(8))) = "Debug ITA";
 
 
 
@@ -5222,33 +4401,23 @@ __declspec(section ".data") char lbl_8_data_4E04[12] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4E10[7] __attribute__((aligned(8))) = "Replay";
-#pragma explicit_zero_data reset
+char lbl_8_data_4E10[7] __attribute__((aligned(8))) = "Replay";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4E18[11] __attribute__((aligned(8))) = "Replay GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4E18[11] __attribute__((aligned(8))) = "Replay GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4E24[11] __attribute__((aligned(4))) = "Replay FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4E24[11] __attribute__((aligned(4))) = "Replay FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4E30[11] __attribute__((aligned(8))) = "Replay SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4E30[11] __attribute__((aligned(8))) = "Replay SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4E3C[11] __attribute__((aligned(4))) = "Replay ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4E3C[11] __attribute__((aligned(4))) = "Replay ITA";
 
 
 
@@ -5258,33 +4427,23 @@ __declspec(section ".data") char lbl_8_data_4E48[12] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4E54[7] __attribute__((aligned(4))) = "Emblem";
-#pragma explicit_zero_data reset
+char lbl_8_data_4E54[7] __attribute__((aligned(4))) = "Emblem";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4E5C[11] __attribute__((aligned(4))) = "Emblem GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4E5C[11] __attribute__((aligned(4))) = "Emblem GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4E68[11] __attribute__((aligned(8))) = "Emblem FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4E68[11] __attribute__((aligned(8))) = "Emblem FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4E74[11] __attribute__((aligned(4))) = "Emblem SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4E74[11] __attribute__((aligned(4))) = "Emblem SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4E80[11] __attribute__((aligned(8))) = "Emblem ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4E80[11] __attribute__((aligned(8))) = "Emblem ITA";
 
 
 
@@ -5294,33 +4453,23 @@ __declspec(section ".data") char lbl_8_data_4E8C[12] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4E98[6] __attribute__((aligned(8))) = "Ghost";
-#pragma explicit_zero_data reset
+char lbl_8_data_4E98[6] __attribute__((aligned(8))) = "Ghost";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4EA0[10] __attribute__((aligned(8))) = "Ghost GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4EA0[10] __attribute__((aligned(8))) = "Ghost GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4EAC[10] __attribute__((aligned(4))) = "Ghost FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4EAC[10] __attribute__((aligned(4))) = "Ghost FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4EB8[10] __attribute__((aligned(8))) = "Ghost SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4EB8[10] __attribute__((aligned(8))) = "Ghost SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4EC4[10] __attribute__((aligned(4))) = "Ghost ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4EC4[10] __attribute__((aligned(4))) = "Ghost ITA";
 
 
 
@@ -5330,33 +4479,23 @@ __declspec(section ".data") char lbl_8_data_4ED0[12] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4EDC[7] __attribute__((aligned(4))) = "Garage";
-#pragma explicit_zero_data reset
+char lbl_8_data_4EDC[7] __attribute__((aligned(4))) = "Garage";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4EE4[11] __attribute__((aligned(4))) = "Custom GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4EE4[11] __attribute__((aligned(4))) = "Custom GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4EF0[11] __attribute__((aligned(8))) = "Custom FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4EF0[11] __attribute__((aligned(8))) = "Custom FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4EFC[11] __attribute__((aligned(4))) = "Custom SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4EFC[11] __attribute__((aligned(4))) = "Custom SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4F08[11] __attribute__((aligned(8))) = "Custom ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4F08[11] __attribute__((aligned(8))) = "Custom ITA";
 
 
 
@@ -5366,33 +4505,23 @@ __declspec(section ".data") char lbl_8_data_4F14[12] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4F20[5] __attribute__((aligned(8))) = "Game";
-#pragma explicit_zero_data reset
+char lbl_8_data_4F20[5] __attribute__((aligned(8))) = "Game";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4F28[9] __attribute__((aligned(8))) = "Game GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_4F28[9] __attribute__((aligned(8))) = "Game GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4F34[9] __attribute__((aligned(4))) = "Game FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4F34[9] __attribute__((aligned(4))) = "Game FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4F40[9] __attribute__((aligned(8))) = "Game SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4F40[9] __attribute__((aligned(8))) = "Game SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_4F4C[9] __attribute__((aligned(4))) = "Game ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_4F4C[9] __attribute__((aligned(4))) = "Game ITA";
 
 
 
@@ -5411,27 +4540,19 @@ __declspec(section ".data") char lbl_8_data_4F60[323] __attribute__((aligned(8))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_50A4[4] __attribute__((aligned(4))) = "GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_50A4[4] __attribute__((aligned(4))) = "GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_50A8[4] __attribute__((aligned(8))) = "FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_50A8[4] __attribute__((aligned(8))) = "FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_50AC[4] __attribute__((aligned(4))) = "SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_50AC[4] __attribute__((aligned(4))) = "SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_50B0[4] __attribute__((aligned(8))) = "ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_50B0[4] __attribute__((aligned(8))) = "ITA";
 
 
 
@@ -5453,33 +4574,23 @@ __declspec(section ".data") char lbl_8_data_50B4[368] __attribute__((aligned(4))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5224[67] __attribute__((aligned(4))) = "/bcffa0a0/1/bcffffff/ File and /bcffa0a0/        /bcffffff/ Blocks";
-#pragma explicit_zero_data reset
+char lbl_8_data_5224[67] __attribute__((aligned(4))) = "/bcffa0a0/1/bcffffff/ File and /bcffa0a0/        /bcffffff/ Blocks";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5268[4] __attribute__((aligned(8))) = "GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5268[4] __attribute__((aligned(8))) = "GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_526C[4] __attribute__((aligned(4))) = "FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_526C[4] __attribute__((aligned(4))) = "FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5270[4] __attribute__((aligned(8))) = "SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5270[4] __attribute__((aligned(8))) = "SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5274[4] __attribute__((aligned(4))) = "ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5274[4] __attribute__((aligned(4))) = "ITA";
 
 
 
@@ -5496,27 +4607,19 @@ __declspec(section ".data") char lbl_8_data_52BC[68] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5300[4] __attribute__((aligned(8))) = "GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5300[4] __attribute__((aligned(8))) = "GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5304[4] __attribute__((aligned(4))) = "FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5304[4] __attribute__((aligned(4))) = "FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5308[4] __attribute__((aligned(8))) = "SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5308[4] __attribute__((aligned(8))) = "SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_530C[4] __attribute__((aligned(4))) = "ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_530C[4] __attribute__((aligned(4))) = "ITA";
 
 
 
@@ -5533,27 +4636,19 @@ __declspec(section ".data") char lbl_8_data_5358[53] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5390[4] __attribute__((aligned(8))) = "GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5390[4] __attribute__((aligned(8))) = "GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5394[4] __attribute__((aligned(4))) = "FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5394[4] __attribute__((aligned(4))) = "FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5398[4] __attribute__((aligned(8))) = "SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5398[4] __attribute__((aligned(8))) = "SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_539C[4] __attribute__((aligned(4))) = "ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_539C[4] __attribute__((aligned(4))) = "ITA";
 
 
 
@@ -5566,33 +4661,23 @@ __declspec(section ".data") char lbl_8_data_53A0[88] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_53F8[5] __attribute__((aligned(8))) = "SAVE";
-#pragma explicit_zero_data reset
+char lbl_8_data_53F8[5] __attribute__((aligned(8))) = "SAVE";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5400[4] __attribute__((aligned(8))) = "GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5400[4] __attribute__((aligned(8))) = "GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5404[4] __attribute__((aligned(4))) = "FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5404[4] __attribute__((aligned(4))) = "FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5408[4] __attribute__((aligned(8))) = "SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5408[4] __attribute__((aligned(8))) = "SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_540C[4] __attribute__((aligned(4))) = "ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_540C[4] __attribute__((aligned(4))) = "ITA";
 
 
 
@@ -5602,33 +4687,23 @@ __declspec(section ".data") char lbl_8_data_5410[8] __attribute__((aligned(8))) 
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5418[5] __attribute__((aligned(8))) = "LOAD";
-#pragma explicit_zero_data reset
+char lbl_8_data_5418[5] __attribute__((aligned(8))) = "LOAD";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5420[4] __attribute__((aligned(8))) = "GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5420[4] __attribute__((aligned(8))) = "GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5424[4] __attribute__((aligned(4))) = "FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5424[4] __attribute__((aligned(4))) = "FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5428[4] __attribute__((aligned(8))) = "SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5428[4] __attribute__((aligned(8))) = "SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_542C[4] __attribute__((aligned(4))) = "ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_542C[4] __attribute__((aligned(4))) = "ITA";
 
 
 
@@ -5638,33 +4713,23 @@ __declspec(section ".data") char lbl_8_data_5430[8] __attribute__((aligned(8))) 
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5438[5] __attribute__((aligned(8))) = "COPY";
-#pragma explicit_zero_data reset
+char lbl_8_data_5438[5] __attribute__((aligned(8))) = "COPY";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5440[4] __attribute__((aligned(8))) = "GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5440[4] __attribute__((aligned(8))) = "GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5444[4] __attribute__((aligned(4))) = "FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5444[4] __attribute__((aligned(4))) = "FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5448[4] __attribute__((aligned(8))) = "SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5448[4] __attribute__((aligned(8))) = "SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_544C[4] __attribute__((aligned(4))) = "ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_544C[4] __attribute__((aligned(4))) = "ITA";
 
 
 
@@ -5674,33 +4739,23 @@ __declspec(section ".data") char lbl_8_data_5450[8] __attribute__((aligned(8))) 
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5458[6] __attribute__((aligned(8))) = "ERASE";
-#pragma explicit_zero_data reset
+char lbl_8_data_5458[6] __attribute__((aligned(8))) = "ERASE";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5460[4] __attribute__((aligned(8))) = "GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5460[4] __attribute__((aligned(8))) = "GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5464[4] __attribute__((aligned(4))) = "FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5464[4] __attribute__((aligned(4))) = "FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5468[4] __attribute__((aligned(8))) = "SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5468[4] __attribute__((aligned(8))) = "SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_546C[4] __attribute__((aligned(4))) = "ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_546C[4] __attribute__((aligned(4))) = "ITA";
 
 
 
@@ -5716,27 +4771,19 @@ __declspec(section ".data") char lbl_8_data_5478[52] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_54AC[4] __attribute__((aligned(4))) = "GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_54AC[4] __attribute__((aligned(4))) = "GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_54B0[4] __attribute__((aligned(8))) = "FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_54B0[4] __attribute__((aligned(8))) = "FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_54B4[4] __attribute__((aligned(4))) = "SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_54B4[4] __attribute__((aligned(4))) = "SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_54B8[4] __attribute__((aligned(8))) = "ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_54B8[4] __attribute__((aligned(8))) = "ITA";
 
 
 
@@ -5748,33 +4795,23 @@ __declspec(section ".data") char lbl_8_data_54BC[84] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5510[83] __attribute__((aligned(8))) = "Accessing the Memory Card in Slot A. Do not touch the Memory Card or POWER Button.";
-#pragma explicit_zero_data reset
+char lbl_8_data_5510[83] __attribute__((aligned(8))) = "Accessing the Memory Card in Slot A. Do not touch the Memory Card or POWER Button.";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5564[4] __attribute__((aligned(4))) = "GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5564[4] __attribute__((aligned(4))) = "GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5568[4] __attribute__((aligned(8))) = "FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5568[4] __attribute__((aligned(8))) = "FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_556C[4] __attribute__((aligned(4))) = "SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_556C[4] __attribute__((aligned(4))) = "SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5570[4] __attribute__((aligned(8))) = "ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5570[4] __attribute__((aligned(8))) = "ITA";
 
 
 
@@ -5786,33 +4823,23 @@ __declspec(section ".data") char lbl_8_data_5574[76] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_55C0[7] __attribute__((aligned(8))) = "Saving";
-#pragma explicit_zero_data reset
+char lbl_8_data_55C0[7] __attribute__((aligned(8))) = "Saving";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_55C8[4] __attribute__((aligned(8))) = "GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_55C8[4] __attribute__((aligned(8))) = "GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_55CC[4] __attribute__((aligned(4))) = "FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_55CC[4] __attribute__((aligned(4))) = "FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_55D0[4] __attribute__((aligned(8))) = "SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_55D0[4] __attribute__((aligned(8))) = "SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_55D4[4] __attribute__((aligned(4))) = "ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_55D4[4] __attribute__((aligned(4))) = "ITA";
 
 
 
@@ -5828,27 +4855,19 @@ __declspec(section ".data") char lbl_8_data_55E4[64] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5624[18] __attribute__((aligned(4))) = "LIST_NO_EXIST GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5624[18] __attribute__((aligned(4))) = "LIST_NO_EXIST GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5638[18] __attribute__((aligned(8))) = "LIST_NO_EXIST FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5638[18] __attribute__((aligned(8))) = "LIST_NO_EXIST FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_564C[18] __attribute__((aligned(4))) = "LIST_NO_EXIST SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_564C[18] __attribute__((aligned(4))) = "LIST_NO_EXIST SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5660[18] __attribute__((aligned(8))) = "LIST_NO_EXIST ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5660[18] __attribute__((aligned(8))) = "LIST_NO_EXIST ITA";
 
 
 
@@ -5872,27 +4891,19 @@ __declspec(section ".data") char lbl_8_data_5750[121] __attribute__((aligned(8))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_57CC[13] __attribute__((aligned(4))) = "LIST_END GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_57CC[13] __attribute__((aligned(4))) = "LIST_END GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_57DC[13] __attribute__((aligned(4))) = "LIST_END FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_57DC[13] __attribute__((aligned(4))) = "LIST_END FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_57EC[13] __attribute__((aligned(4))) = "LIST_END SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_57EC[13] __attribute__((aligned(4))) = "LIST_END SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_57FC[13] __attribute__((aligned(4))) = "LIST_END ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_57FC[13] __attribute__((aligned(4))) = "LIST_END ITA";
 
 
 
@@ -5916,27 +4927,19 @@ __declspec(section ".data") char lbl_8_data_58EC[111] __attribute__((aligned(4))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_595C[18] __attribute__((aligned(4))) = "LIST_NO_EXIST GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_595C[18] __attribute__((aligned(4))) = "LIST_NO_EXIST GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5970[18] __attribute__((aligned(8))) = "LIST_NO_EXIST FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5970[18] __attribute__((aligned(8))) = "LIST_NO_EXIST FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5984[18] __attribute__((aligned(4))) = "LIST_NO_EXIST SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5984[18] __attribute__((aligned(4))) = "LIST_NO_EXIST SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5998[18] __attribute__((aligned(8))) = "LIST_NO_EXIST ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5998[18] __attribute__((aligned(8))) = "LIST_NO_EXIST ITA";
 
 
 
@@ -5955,27 +4958,19 @@ __declspec(section ".data") char lbl_8_data_59B0[166] __attribute__((aligned(8))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5A58[13] __attribute__((aligned(8))) = "LIST_END GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5A58[13] __attribute__((aligned(8))) = "LIST_END GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5A68[13] __attribute__((aligned(8))) = "LIST_END FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5A68[13] __attribute__((aligned(8))) = "LIST_END FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5A78[13] __attribute__((aligned(8))) = "LIST_END SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5A78[13] __attribute__((aligned(8))) = "LIST_END SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5A88[13] __attribute__((aligned(8))) = "LIST_END ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5A88[13] __attribute__((aligned(8))) = "LIST_END ITA";
 
 
 
@@ -5994,27 +4989,19 @@ __declspec(section ".data") char lbl_8_data_5A9C[168] __attribute__((aligned(4))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5B44[13] __attribute__((aligned(4))) = "LIST_END GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5B44[13] __attribute__((aligned(4))) = "LIST_END GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5B54[13] __attribute__((aligned(4))) = "LIST_END FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5B54[13] __attribute__((aligned(4))) = "LIST_END FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5B64[13] __attribute__((aligned(4))) = "LIST_END SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5B64[13] __attribute__((aligned(4))) = "LIST_END SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5B74[13] __attribute__((aligned(4))) = "LIST_END ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5B74[13] __attribute__((aligned(4))) = "LIST_END ITA";
 
 
 
@@ -6036,27 +5023,19 @@ __declspec(section ".data") char lbl_8_data_5C3C[38] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5C64[13] __attribute__((aligned(4))) = "LIST_END GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5C64[13] __attribute__((aligned(4))) = "LIST_END GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5C74[13] __attribute__((aligned(4))) = "LIST_END FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5C74[13] __attribute__((aligned(4))) = "LIST_END FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5C84[13] __attribute__((aligned(4))) = "LIST_END SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5C84[13] __attribute__((aligned(4))) = "LIST_END SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5C94[13] __attribute__((aligned(4))) = "LIST_END ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5C94[13] __attribute__((aligned(4))) = "LIST_END ITA";
 
 
 
@@ -6073,27 +5052,19 @@ __declspec(section ".data") char lbl_8_data_5CD4[70] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5D1C[13] __attribute__((aligned(4))) = "LIST_END GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5D1C[13] __attribute__((aligned(4))) = "LIST_END GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5D2C[13] __attribute__((aligned(4))) = "LIST_END FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5D2C[13] __attribute__((aligned(4))) = "LIST_END FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5D3C[13] __attribute__((aligned(4))) = "LIST_END SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5D3C[13] __attribute__((aligned(4))) = "LIST_END SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5D4C[13] __attribute__((aligned(4))) = "LIST_END ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5D4C[13] __attribute__((aligned(4))) = "LIST_END ITA";
 
 
 
@@ -6112,27 +5083,19 @@ __declspec(section ".data") char lbl_8_data_5DC4[53] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5DFC[13] __attribute__((aligned(4))) = "LIST_END GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5DFC[13] __attribute__((aligned(4))) = "LIST_END GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5E0C[13] __attribute__((aligned(4))) = "LIST_END FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5E0C[13] __attribute__((aligned(4))) = "LIST_END FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5E1C[13] __attribute__((aligned(4))) = "LIST_END SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5E1C[13] __attribute__((aligned(4))) = "LIST_END SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5E2C[13] __attribute__((aligned(4))) = "LIST_END ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5E2C[13] __attribute__((aligned(4))) = "LIST_END ITA";
 
 
 
@@ -6150,27 +5113,19 @@ __declspec(section ".data") char lbl_8_data_5E84[42] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5EB0[20] __attribute__((aligned(8))) = "OVERWRITE_QUERY GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5EB0[20] __attribute__((aligned(8))) = "OVERWRITE_QUERY GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5EC4[20] __attribute__((aligned(4))) = "OVERWRITE_QUERY FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5EC4[20] __attribute__((aligned(4))) = "OVERWRITE_QUERY FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5ED8[20] __attribute__((aligned(8))) = "OVERWRITE_QUERY SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5ED8[20] __attribute__((aligned(8))) = "OVERWRITE_QUERY SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5EEC[20] __attribute__((aligned(4))) = "OVERWRITE_QUERY ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5EEC[20] __attribute__((aligned(4))) = "OVERWRITE_QUERY ITA";
 
 
 
@@ -6181,33 +5136,23 @@ __declspec(section ".data") char lbl_8_data_5F00[48] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5F30[18] __attribute__((aligned(8))) = "Create a New File";
-#pragma explicit_zero_data reset
+char lbl_8_data_5F30[18] __attribute__((aligned(8))) = "Create a New File";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5F44[15] __attribute__((aligned(4))) = "NEW_CREATE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5F44[15] __attribute__((aligned(4))) = "NEW_CREATE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5F54[15] __attribute__((aligned(4))) = "NEW_CREATE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5F54[15] __attribute__((aligned(4))) = "NEW_CREATE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5F64[15] __attribute__((aligned(4))) = "NEW_CREATE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5F64[15] __attribute__((aligned(4))) = "NEW_CREATE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5F74[15] __attribute__((aligned(4))) = "NEW_CREATE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5F74[15] __attribute__((aligned(4))) = "NEW_CREATE ITA";
 
 
 
@@ -6217,33 +5162,23 @@ __declspec(section ".data") char lbl_8_data_5F84[12] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5F90[19] __attribute__((aligned(8))) = "Create a new file.";
-#pragma explicit_zero_data reset
+char lbl_8_data_5F90[19] __attribute__((aligned(8))) = "Create a new file.";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5FA4[18] __attribute__((aligned(4))) = "NEW_CREATE_DO GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_5FA4[18] __attribute__((aligned(4))) = "NEW_CREATE_DO GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5FB8[18] __attribute__((aligned(8))) = "NEW_CREATE_DO FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5FB8[18] __attribute__((aligned(8))) = "NEW_CREATE_DO FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5FCC[18] __attribute__((aligned(4))) = "NEW_CREATE_DO SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5FCC[18] __attribute__((aligned(4))) = "NEW_CREATE_DO SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_5FE0[18] __attribute__((aligned(8))) = "NEW_CREATE_DO ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_5FE0[18] __attribute__((aligned(8))) = "NEW_CREATE_DO ITA";
 
 
 
@@ -6254,33 +5189,23 @@ __declspec(section ".data") char lbl_8_data_5FF4[32] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_6014[26] __attribute__((aligned(4))) = "Cannot create a new file.";
-#pragma explicit_zero_data reset
+char lbl_8_data_6014[26] __attribute__((aligned(4))) = "Cannot create a new file.";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_6030[20] __attribute__((aligned(8))) = "NEW_CREATE_DONT GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_6030[20] __attribute__((aligned(8))) = "NEW_CREATE_DONT GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_6044[20] __attribute__((aligned(4))) = "NEW_CREATE_DONT FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_6044[20] __attribute__((aligned(4))) = "NEW_CREATE_DONT FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_6058[20] __attribute__((aligned(8))) = "NEW_CREATE_DONT SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_6058[20] __attribute__((aligned(8))) = "NEW_CREATE_DONT SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_606C[20] __attribute__((aligned(4))) = "NEW_CREATE_DONT ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_606C[20] __attribute__((aligned(4))) = "NEW_CREATE_DONT ITA";
 
 
 
@@ -6291,33 +5216,23 @@ __declspec(section ".data") char lbl_8_data_6080[36] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_60A4[32] __attribute__((aligned(4))) = "%d block(s) of space available.";
-#pragma explicit_zero_data reset
+char lbl_8_data_60A4[32] __attribute__((aligned(4))) = "%d block(s) of space available.";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_60C4[15] __attribute__((aligned(4))) = "FREE_SPACE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_60C4[15] __attribute__((aligned(4))) = "FREE_SPACE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_60D4[15] __attribute__((aligned(4))) = "FREE_SPACE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_60D4[15] __attribute__((aligned(4))) = "FREE_SPACE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_60E4[15] __attribute__((aligned(4))) = "FREE_SPACE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_60E4[15] __attribute__((aligned(4))) = "FREE_SPACE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_60F4[15] __attribute__((aligned(4))) = "FREE_SPACE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_60F4[15] __attribute__((aligned(4))) = "FREE_SPACE ITA";
 
 
 
@@ -6327,33 +5242,23 @@ __declspec(section ".data") char lbl_8_data_6104[20] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_6118[49] __attribute__((aligned(8))) = "%d block(s) needed. (%d free block(s) available)";
-#pragma explicit_zero_data reset
+char lbl_8_data_6118[49] __attribute__((aligned(8))) = "%d block(s) needed. (%d free block(s) available)";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_614C[20] __attribute__((aligned(4))) = "FREE_NEED_SPACE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_614C[20] __attribute__((aligned(4))) = "FREE_NEED_SPACE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_6160[20] __attribute__((aligned(8))) = "FREE_NEED_SPACE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_6160[20] __attribute__((aligned(8))) = "FREE_NEED_SPACE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_6174[20] __attribute__((aligned(4))) = "FREE_NEED_SPACE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_6174[20] __attribute__((aligned(4))) = "FREE_NEED_SPACE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_6188[20] __attribute__((aligned(8))) = "FREE_NEED_SPACE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_6188[20] __attribute__((aligned(8))) = "FREE_NEED_SPACE ITA";
 
 
 
@@ -6363,33 +5268,23 @@ __declspec(section ".data") char lbl_8_data_619C[36] __attribute__((aligned(4)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_61C0[13] __attribute__((aligned(8))) = "Corrupt File";
-#pragma explicit_zero_data reset
+char lbl_8_data_61C0[13] __attribute__((aligned(8))) = "Corrupt File";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_61D0[16] __attribute__((aligned(8))) = "BROKEN_FILE GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_61D0[16] __attribute__((aligned(8))) = "BROKEN_FILE GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_61E0[16] __attribute__((aligned(8))) = "BROKEN_FILE FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_61E0[16] __attribute__((aligned(8))) = "BROKEN_FILE FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_61F0[16] __attribute__((aligned(8))) = "BROKEN_FILE SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_61F0[16] __attribute__((aligned(8))) = "BROKEN_FILE SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_6200[16] __attribute__((aligned(8))) = "BROKEN_FILE ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_6200[16] __attribute__((aligned(8))) = "BROKEN_FILE ITA";
 
 
 
@@ -6399,33 +5294,23 @@ __declspec(section ".data") char lbl_8_data_6210[16] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_6220[44] __attribute__((aligned(8))) = "This file is corrupted and must be deleted.";
-#pragma explicit_zero_data reset
+char lbl_8_data_6220[44] __attribute__((aligned(8))) = "This file is corrupted and must be deleted.";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_624C[20] __attribute__((aligned(4))) = "BROKEN_FILE_DEL GER";
-#pragma explicit_zero_data reset
+char lbl_8_data_624C[20] __attribute__((aligned(4))) = "BROKEN_FILE_DEL GER";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_6260[20] __attribute__((aligned(8))) = "BROKEN_FILE_DEL FRA";
-#pragma explicit_zero_data reset
+char lbl_8_data_6260[20] __attribute__((aligned(8))) = "BROKEN_FILE_DEL FRA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_6274[20] __attribute__((aligned(4))) = "BROKEN_FILE_DEL SPA";
-#pragma explicit_zero_data reset
+char lbl_8_data_6274[20] __attribute__((aligned(4))) = "BROKEN_FILE_DEL SPA";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_6288[20] __attribute__((aligned(8))) = "BROKEN_FILE_DEL ITA";
-#pragma explicit_zero_data reset
+char lbl_8_data_6288[20] __attribute__((aligned(8))) = "BROKEN_FILE_DEL ITA";
 
 
 
@@ -7179,9 +6064,7 @@ __declspec(section ".data") u8 *lbl_8_data_6EC4[6] __attribute__((aligned(4))) =
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_6EDC[29] __attribute__((aligned(4))) = "The game could not be saved.";
-#pragma explicit_zero_data reset
+char lbl_8_data_6EDC[29] __attribute__((aligned(4))) = "The game could not be saved.";
 
 
 
@@ -7284,9 +6167,7 @@ __declspec(section ".data") u8 *lbl_8_data_7318[6] __attribute__((aligned(4))) =
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_7330[42] __attribute__((aligned(8))) = "Please insert a Memory Card into Slot A. ";
-#pragma explicit_zero_data reset
+char lbl_8_data_7330[42] __attribute__((aligned(8))) = "Please insert a Memory Card into Slot A. ";
 
 
 
@@ -7555,9 +6436,7 @@ __declspec(section ".data") u8 *lbl_8_data_7AB0[6] __attribute__((aligned(4))) =
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_7AC8[40] __attribute__((aligned(8))) = "The Memory Card process was cancelled. ";
-#pragma explicit_zero_data reset
+char lbl_8_data_7AC8[40] __attribute__((aligned(8))) = "The Memory Card process was cancelled. ";
 
 
 
@@ -7774,9 +6653,7 @@ static void fzgx_bss_layout(void) {
     s = *(u8 *)&fzgx_obj_lbl_8_bss_2C0;
 }
 #pragma section code_type ".text"
-/* fzgx:end fn_8_BE4 */
 
-/* fzgx:begin fn_8_EC4 */
 typedef struct fn_8_EC4_TitleEntry {
     s32 image;
     u8 flags;
@@ -7956,9 +6833,7 @@ __declspec(section ".fzgxpool") static void fzgx_pool_prime9(void) {
     s = 150.0f;
 }
 #pragma section code_type ".text"
-/* fzgx:end fn_8_EC4 */
 
-/* fzgx:begin fn_8_1304 */
 extern u8 lbl_8_bss_238__fzgx_offset_9;
 extern u8 lbl_8_bss_2;
 
@@ -7970,9 +6845,7 @@ void fn_8_1304(void) {
     t1 = fn_1_48140(142);
     fn_1_A1364(t1);
 }
-/* fzgx:end fn_8_1304 */
 
-/* fzgx:begin fn_8_1344 */
 struct fn_8_1344_lbl_8_bss_4 {
     f32 unk_0;
 };
@@ -7986,9 +6859,7 @@ void fn_8_1344(void) {
     fn_1_47F74(1);
     fn_1_47F74(3);
 }
-/* fzgx:end fn_8_1344 */
 
-/* fzgx:begin fn_8_1394 */
 struct fn_8_1394_Copy88 { u32 a[22]; };
 struct fn_8_1394_lbl_8_bss_0 {
     u8 unk_0;
@@ -8331,33 +7202,23 @@ u32 fn_8_1394(void) {
     }
     return v45;
 }
-/* fzgx:end fn_8_1394 */
 
-/* fzgx:begin fn_8_1C08 */
 // fn_8_1C08: empty in retail (single blr).
 void fn_8_1C08(void) {
 }
-/* fzgx:end fn_8_1C08 */
 
-/* fzgx:begin fn_8_1C0C */
 // fn_8_1C0C: empty in retail (single blr).
 void fn_8_1C0C(void) {
 }
-/* fzgx:end fn_8_1C0C */
 
-/* fzgx:begin fn_8_1C10 */
 // fn_8_1C10: empty in retail (single blr).
 void fn_8_1C10(void) {
 }
-/* fzgx:end fn_8_1C10 */
 
-/* fzgx:begin fn_8_1C14 */
 // fn_8_1C14: empty in retail (single blr).
 void fn_8_1C14(void) {
 }
-/* fzgx:end fn_8_1C14 */
 
-/* fzgx:begin fn_8_1C18 */
 struct fn_8_1C18_lbl_8_bss_0 {
     u8 pad_0[0x2];
     u8 unk_2;
@@ -8385,9 +7246,7 @@ void fn_8_1C18(void) {
     fn_1_9A958(p_lbl_8_bss_0->unk_224, 0);
     p_lbl_8_bss_0->unk_2 = 1;
 }
-/* fzgx:end fn_8_1C18 */
 
-/* fzgx:begin fn_8_1C90 */
 struct fn_8_1C90_Copy88 { u32 a[22]; };
 struct fn_8_1C90_lbl_8_rodata_0 {
     f32 unk_0;
@@ -8508,17 +7367,13 @@ void fn_8_1C90(void) {
         }
     }
 }
-/* fzgx:end fn_8_1C90 */
 
-/* fzgx:begin fn_8_1F64 */
 extern u8 lbl_8_bss_2;
 
 void fn_8_1F64(void) {
     lbl_8_bss_2 = 0;
 }
-/* fzgx:end fn_8_1F64 */
 
-/* fzgx:begin fn_8_1F74 */
 extern u8 lbl_801A66B8;
 
 void fn_8_1F74(void) {
@@ -8527,9 +7382,7 @@ void fn_8_1F74(void) {
     fn_1_A5EFC();
     }
 }
-/* fzgx:end fn_8_1F74 */
 
-/* fzgx:begin fn_8_1FB0 */
 extern u8 lbl_801A66B8;
 extern u8 lbl_801A66B9;
 
@@ -8585,15 +7438,11 @@ f32 fn_8_1FB0(f32 arg0) {
         lbl_801A66B8 = 1;
     }
 }
-/* fzgx:end fn_8_1FB0 */
 
-/* fzgx:begin fn_8_2120 */
 // fn_8_2120: empty in retail (single blr).
 void fn_8_2120(void) {
 }
-/* fzgx:end fn_8_2120 */
 
-/* fzgx:begin fn_8_2124 */
 extern void fn_1_49410(void);
 extern void fn_1_4D494(void);
 extern void fn_1_4AE0C(const char *, ...);
@@ -8638,9 +7487,7 @@ void fn_8_2124(u32 arg0, u8 *arg1, f32 arg2) {
         fn_1_4D4C8(blend, arg2, 10.0f);
     }
 }
-/* fzgx:end fn_8_2124 */
 
-/* fzgx:begin fn_8_23AC */
 extern void fn_1_49410(void);
 extern void fn_1_4AE0C(const char *, ...);
 extern void fn_1_4D494(void);
@@ -8685,9 +7532,7 @@ void fn_8_23AC(void *arg0, f32 arg1) {
         fn_1_4D4C8(blend, arg1, 10.0f);
     }
 }
-/* fzgx:end fn_8_23AC */
 
-/* fzgx:begin fn_8_25F8 */
 #pragma section code_type ".fzgxpool"
 static const u32 fzgx_pool_tail13C[1] = {0xFFFFFFFF};  /* fzgx-allow: A1 retail pool bytes */
 __declspec(section ".fzgxpool") static void fzgx_pool_keep12(void) { const u32 *volatile cp; cp = fzgx_pool_tail13C; }  /* fzgx-allow: S2 pool primer sink */
@@ -8728,9 +7573,7 @@ void fn_8_25F8(void) {
     p_lbl_8_bss_0->unk_248 = 255;
     p_lbl_8_bss_0->unk_24C = 0;
 }
-/* fzgx:end fn_8_25F8 */
 
-/* fzgx:begin fn_8_2660 */
 typedef signed char fn_8_2660_s8;
 typedef signed short fn_8_2660_s16;
 typedef signed long fn_8_2660_s32;
@@ -9563,15 +8406,11 @@ char lbl_8_data_7E20[] = "0123456789";
 char lbl_8_data_7E2C[] = "movie/story00";
 char lbl_8_data_7E3C[] = "movie/story01A";
 char lbl_8_data_7E4C[] = "end";
-/* fzgx:end fn_8_2660 */
 
-/* fzgx:begin fn_8_4E8C */
 // fn_8_4E8C: empty in retail (single blr).
 void fn_8_4E8C(void) {
 }
-/* fzgx:end fn_8_4E8C */
 
-/* fzgx:begin fn_8_4E90 */
 extern u32 fn_8_68D8(void);
 
 
@@ -9615,9 +8454,7 @@ void fn_8_4E90(void) {
     p_lbl_8_bss_0->unk_288 = t6;
     }
 }
-/* fzgx:end fn_8_4E90 */
 
-/* fzgx:begin fn_8_4F64 */
 void fn_8_4F64(void) {
 struct TitleState *state = (struct TitleState *) &lbl_8_bss_0;
 struct TitleRodata *rodata = (struct TitleRodata *) &lbl_8_rodata_0;
@@ -9669,9 +8506,7 @@ fn_1_4F734((FontDrawPacket *) &loc_8);
 fn_1_52088();
 fn_8_68F4();
 }
-/* fzgx:end fn_8_4F64 */
 
-/* fzgx:begin fn_8_516C */
 struct fn_8_516C_lbl_8_bss_0 {
     u8 pad_0[0x8];
     u32 unk_8;
@@ -9708,27 +8543,19 @@ void fn_8_516C(void) {
     fn_8_69D8(v0, &(*(struct fn_8_516C_lbl_1_bss_7C850 *)&lbl_1_bss_7C850));
     }
 }
-/* fzgx:end fn_8_516C */
 
-/* fzgx:begin fn_8_520C */
 // fn_8_520C: empty in retail (single blr).
 void fn_8_520C(void) {
 }
-/* fzgx:end fn_8_520C */
 
-/* fzgx:begin fn_8_5210 */
 // fn_8_5210: empty in retail (single blr).
 void fn_8_5210(void) {
 }
-/* fzgx:end fn_8_5210 */
 
-/* fzgx:begin fn_8_5214 */
 // fn_8_5214: empty in retail (single blr).
 void fn_8_5214(void) {
 }
-/* fzgx:end fn_8_5214 */
 
-/* fzgx:begin fn_8_5218 */
 extern void fn_8_6A50(void);
 extern void fn_8_C038(void);
 extern void fn_1_7BAF8(void);
@@ -9773,9 +8600,7 @@ void fn_8_5218(void) {
         state->unk28c = (void *)fn_1_3F8C(&data->unk0[0x7ce8], fn_8_C038, 0, 0x1c);
     }
 }
-/* fzgx:end fn_8_5218 */
 
-/* fzgx:begin fn_8_530C */
 void fn_8_530C(void) {
     struct TitleState *state = (struct TitleState *) &lbl_8_bss_0;
     struct TitleRodata *rodata = (struct TitleRodata *) &lbl_8_rodata_0;
@@ -9826,9 +8651,7 @@ void fn_8_530C(void) {
     fn_1_52088();
     fn_8_6A70();
 }
-/* fzgx:end fn_8_530C */
 
-/* fzgx:begin fn_8_5514 */
 struct fn_8_5514_lbl_8_bss_0 {
     u8 pad_0[0x8];
     u32 unk_8;
@@ -9870,9 +8693,7 @@ void fn_8_5514(void) {
     fn_8_6C50(v0, &(*(struct fn_8_5514_lbl_1_bss_7C850 *)&lbl_1_bss_7C850));
     }
 }
-/* fzgx:end fn_8_5514 */
 
-/* fzgx:begin fn_8_55CC */
 extern u8 lbl_8_bss_238__fzgx_offset_5;
 extern u8 lbl_8_bss_238__fzgx_offset_A;
 
@@ -9882,9 +8703,7 @@ void fn_8_55CC(void) {
     fn_8_D024();
     }
 }
-/* fzgx:end fn_8_55CC */
 
-/* fzgx:begin fn_8_5608 */
 void fn_8_5608(void) {
     struct TitleState *state = (struct TitleState *)&lbl_8_bss_0;
     struct TitleRodata *rodata = (struct TitleRodata *)&lbl_8_rodata_0;
@@ -9936,9 +8755,7 @@ void fn_8_5608(void) {
     fn_1_52088();
     fn_8_D034();
 }
-/* fzgx:end fn_8_5608 */
 
-/* fzgx:begin fn_8_5810 */
 extern u8 lbl_8_bss_238__fzgx_offset_5;
 
 void fn_8_5810(void) {
@@ -9946,9 +8763,7 @@ void fn_8_5810(void) {
     fn_8_D5F4();
     }
 }
-/* fzgx:end fn_8_5810 */
 
-/* fzgx:begin fn_8_5840 */
 /*
  * title.c's .data section up to the code tables: the function addresses the
  * tables off the TU's section base (lbl_8_data_0), so they are defined here in
@@ -9973,9 +8788,7 @@ u8 *fn_8_5840(u8 *key) {
     FIND_CODE(key, lbl_8_data_7DAC, 22, lbl_8_data_7E20)
     return 0;
 }
-/* fzgx:end fn_8_5840 */
 
-/* fzgx:begin fn_8_5B44 */
 #include "rel/title/title.h"
 
 typedef struct {
@@ -10034,21 +8847,15 @@ void fn_8_5B44(void) {
     ((TitleDisplayState *)&lbl_1_bss_58)->unk_17 = 0;
     lbl_1_bss_968 = 8;
 }
-/* fzgx:end fn_8_5B44 */
 
-/* fzgx:begin fn_8_5C4C */
 // fn_8_5C4C: empty in retail (single blr).
 void fn_8_5C4C(void) {
 }
-/* fzgx:end fn_8_5C4C */
 
-/* fzgx:begin fn_8_5C50 */
 // fn_8_5C50: empty in retail (single blr).
 void fn_8_5C50(void) {
 }
-/* fzgx:end fn_8_5C50 */
 
-/* fzgx:begin fn_8_5C54 */
 #include "rel/title/title.h"
 
 struct fn_8_5C54_Sig_fn_1_F453C_fn_1_F453C_Arg0 {
@@ -10173,9 +8980,7 @@ void fn_8_5C54(s32 arg0) {
         fn_1_3F02C(fn_8_67B0);
     }
 }
-/* fzgx:end fn_8_5C54 */
 
-/* fzgx:begin fn_8_5FD4 */
 #include "rel/title/title.h"
 
 struct fn_8_5FD4_Sig_fn_1_F453C_fn_1_F453C_Arg0 { u8 unk_0[1]; };
@@ -10279,37 +9084,27 @@ void fn_8_5FD4(void) {
     fn_1_F4794((*(struct fn_8_5FD4_lbl_1_bss_7EFD8 *)&lbl_1_bss_7EFD8).unk_40->recCount);
     (*(struct fn_8_5FD4_lbl_1_bss_7EFD8 *)&lbl_1_bss_7EFD8).unk_40->recCount = 0;
 }
-/* fzgx:end fn_8_5FD4 */
 
-/* fzgx:begin fn_8_6558 */
 // fn_8_6558: returns a constant.
 int fn_8_6558(void) {
     return 0;
 }
-/* fzgx:end fn_8_6558 */
 
-/* fzgx:begin fn_8_6560 */
 // fn_8_6560: returns a constant.
 int fn_8_6560(void) {
     return 0;
 }
-/* fzgx:end fn_8_6560 */
 
-/* fzgx:begin fn_8_6568 */
 // fn_8_6568: returns a constant.
 int fn_8_6568(void) {
     return 2;
 }
-/* fzgx:end fn_8_6568 */
 
-/* fzgx:begin fn_8_6570 */
 s32 fn_8_6570(void) {
     fn_1_D0790();
     return 0;
 }
-/* fzgx:end fn_8_6570 */
 
-/* fzgx:begin fn_8_6594 */
 extern u32 fn_1_3F8C0(void);
 extern u32 fn_80008E84(u32);
 extern u32 lbl_8_bss_2B4;
@@ -10331,9 +9126,7 @@ void fn_8_6594(u32 arg0) {
     fn_1_47F74(148);
     fn_80008E84(t2);
 }
-/* fzgx:end fn_8_6594 */
 
-/* fzgx:begin fn_8_663C */
 struct fn_8_663C_Arg0 {
     u32 unk_0;
     u8 pad_4[0xA4];
@@ -10399,9 +9192,7 @@ void fn_8_663C(struct fn_8_663C_Arg0 *arg0) {
     fn_80006E10((u32)(p_lbl_8_data_7E50 + 3232));
     fn_80008E84(t2);
 }
-/* fzgx:end fn_8_663C */
 
-/* fzgx:begin fn_8_67B0 */
 extern u32 fn_1_3F8C0(void);
 extern u32 fn_80008E84(u32);
 
@@ -10425,7 +9216,4 @@ __declspec(section ".data") u32 lbl_8_data_7E50 __attribute__((aligned(8))) = 0x
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_8_data_7E54[12] __attribute__((aligned(4))) = "MASTER RECV";
-#pragma explicit_zero_data reset
-/* fzgx:end fn_8_67B0 */
+char lbl_8_data_7E54[12] __attribute__((aligned(4))) = "MASTER RECV";

@@ -230,7 +230,6 @@ extern void fn_1_BC310(void *);
 extern s8 fn_1_BA144(u32 *);
 extern void fn_1_C0510(u32 *arg0);
 
-/* fzgx:begin fn_3_ACF4 */
 #include "types.h"
 
 typedef struct {
@@ -294,9 +293,7 @@ void fn_3_ACF4(void) {
     lbl_3_bss_7EBA4 = 0;
     lbl_3_bss_7EBA8 = 0;
 }
-/* fzgx:end fn_3_ACF4 */
 
-/* fzgx:begin fn_3_AE74 */
 typedef struct {
     s16 id;
     u8 pad_2[0x2];
@@ -732,9 +729,7 @@ void fn_3_AE74(void) {
     fn_1_47F74(0xA3);
     fzgx_obj_lbl_3_bss_C[0] = 0;
 }
-/* fzgx:end fn_3_AE74 */
 
-/* fzgx:begin fn_3_B270 */
 #include "types.h"
 #include "game/pad.h"
 
@@ -872,9 +867,7 @@ s16 fn_3_B270(void) {
     }
     return 0;
 }
-/* fzgx:end fn_3_B270 */
 
-/* fzgx:begin fn_3_B5FC */
 void fn_3_B5FC(void) {
     u32 flags;
     s32 ready;
@@ -906,9 +899,7 @@ void fn_3_B5FC(void) {
         }
     }
 }
-/* fzgx:end fn_3_B5FC */
 
-/* fzgx:begin fn_3_B6E4 */
 #include "types.h"
 
 typedef struct Sig_fn_1_A7728_FnA7728Resource {
@@ -1036,9 +1027,7 @@ void fn_3_B6E4(void) {
     fn_1_48140(73);
     fn_1_48140(163);
 }
-/* fzgx:end fn_3_B6E4 */
 
-/* fzgx:begin fn_3_B984 */
 #include "types.h"
 
 extern void fn_80008BEC(void *, s32, s32);
@@ -1068,9 +1057,7 @@ void fn_3_B984(void *entries, u8 *table) {
         }
     }
 }
-/* fzgx:end fn_3_B984 */
 
-/* fzgx:begin fn_3_BA74 */
 
 extern u8 lbl_3_bss_6DE20[64832];
 extern void *fn_1_45D0(u32, u32, void *, u32);
@@ -1157,9 +1144,7 @@ void fn_3_BA74(void)
     fn_1_FD844(base, ctx);
 }
 #pragma opt_common_subs reset
-/* fzgx:end fn_3_BA74 */
 
-/* fzgx:begin fn_3_BC60 */
 #include "types.h"
 
 extern u32 lbl_3_bss_7EBA8;
@@ -1184,9 +1169,7 @@ void fn_3_BC60(void) {
     lbl_3_bss_7EBA4 = 0;
     lbl_3_bss_7EBA8 = 0;
 }
-/* fzgx:end fn_3_BC60 */
 
-/* fzgx:begin fn_3_BD00 */
 #include "types.h"
 
 
@@ -1199,9 +1182,7 @@ void fn_3_BD00(s16 arg0, s16 arg1, s16 arg2, u32 arg3) {
     *(s16 *)&(*(u16 (*)[24])&lbl_3_bss_F0)[21] = arg1;
     *(s16 *)&(*(u16 (*)[24])&lbl_3_bss_F0)[22] = arg2;
 }
-/* fzgx:end fn_3_BD00 */
 
-/* fzgx:begin fn_3_BD30 */
 #include "types.h"
 
 
@@ -1227,4 +1208,3 @@ void fn_3_BD30(void) {
     }
     *(u32 *)&(*(u16 (*)[24])&lbl_3_bss_F0)[18] = 0;
 }
-/* fzgx:end fn_3_BD30 */

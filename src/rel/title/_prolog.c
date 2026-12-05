@@ -192,7 +192,6 @@ extern void lbl_8006E15C(f32, f32, f32);
 extern u8 lbl_8_bss_C;
 extern u8 lbl_8_bss_20[];
 
-/* fzgx:begin fn_8_0 */
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fzgx_pool_prime1(void) {
     volatile f32 s;  /* fzgx-allow: S2 pool primer sinks */
@@ -357,9 +356,7 @@ void fn_8_0(void)
 }
 
 #pragma opt_loop_invariants reset
-/* fzgx:end fn_8_0 */
 
-/* fzgx:begin fn_8_4D8 */
 
 
 typedef struct {
@@ -502,17 +499,13 @@ int fn_8_4D8(u32 *obj) {
     }
     return 0;
 }
-/* fzgx:end fn_8_4D8 */
 
-/* fzgx:begin fn_8_6FC */
 // fn_8_6FC: returns a constant.
 int fn_8_6FC(void) {
     return 0;
 }
-/* fzgx:end fn_8_6FC */
 
 
-/* fzgx:begin fn_8_704 */
 
 struct fn_8_704_lbl_1_bss_9C8 {
     u8 pad_0[2];
@@ -543,17 +536,13 @@ int fn_8_704(void) {
     return 6;
 }
 
-/* fzgx:end fn_8_704 */
 
-/* fzgx:begin fn_8_754 */
 s32 fn_8_754(void) {
     lbl_8_bss_230 = 0;
     fn_1_D0790();
     return 0;
 }
-/* fzgx:end fn_8_754 */
 
-/* fzgx:begin fn_8_784 */
 
 
 void fn_8_784(u32 arg0) {
@@ -567,4 +556,3 @@ void fn_8_784(u32 arg0) {
     *(u32 *)((u8 *)arg0 + 0) = ((*(u32 *)((u8 *)arg0 + 0) | 0x8200000) | 33033);
     fn_1_A1588( (void *)(*(u32 *)(lbl_1_bss_6EAD0.unk_0)), 1);
 }
-/* fzgx:end fn_8_784 */

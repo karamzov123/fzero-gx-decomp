@@ -322,7 +322,7 @@ rel/main_rel/rep_memcard.c:
 	.data       start:0x00049A18 end:0x00049B08 align:8
 	.bss        start:0x0008ED90 end:0x0008EF20 align:8
 
-rel/main_rel/ranking/fn_1_1554D0.c:
+rel/main_rel/ranking.c:
 	.text       start:0x001554D0 end:0x001577D0 align:4
 
 rel/main_rel/ranking_c.c:

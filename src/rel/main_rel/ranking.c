@@ -31,7 +31,6 @@ extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
 extern s32 fn_1_156218(u32 arg, void *out0, void *out1, void *out2);
 extern u32 lbl_1_bss_8F3FC[9];
 
-/* fzgx:begin fn_1_1554D0 */
 // Rebuild the ranking object when the previous one has been consumed.
 void fn_1_1554D0(void) {
     Obj_1_bss_8EF20_At0 *obj = lbl_1_bss_8EF20.unk_0;
@@ -46,9 +45,7 @@ void fn_1_1554D0(void) {
             fn_1_4630(lbl_801A6410[0], 0x230, lbl_1_data_49B08, 0xD55);
     }
 }
-/* fzgx:end fn_1_1554D0 */
 
-/* fzgx:begin fn_1_15555C */
 void fn_1_15555C(void) {
     Obj_1_bss_8EF20_At0 *obj = lbl_1_bss_8EF20.unk_0;
     if (obj != 0) {
@@ -56,9 +53,7 @@ void fn_1_15555C(void) {
         lbl_1_bss_8EF20.unk_0 = 0;
     }
 }
-/* fzgx:end fn_1_15555C */
 
-/* fzgx:begin fn_1_1555B0 */
 s32 fn_1_1555B0(s32 value) {
     u8 *state = (u8 *)&lbl_1_bss_8EF20;
     s16 index_0;
@@ -89,9 +84,7 @@ s32 fn_1_1555B0(s32 value) {
 
     return 1;
 }
-/* fzgx:end fn_1_1555B0 */
 
-/* fzgx:begin fn_1_1556B4 */
 extern void fn_1_12EF80(s16 value, s16 *out_0, s16 *out_1);
 extern void fn_1_3EF14(void *);
 extern char *strncpy(char *, const char *, size_t);
@@ -387,33 +380,23 @@ void fn_1_1556B4(u8 arg0, u8 arg1) {
     }
 }
 #pragma opt_loop_invariants reset
-/* fzgx:end fn_1_1556B4 */
 
-/* fzgx:begin fn_1_155F7C */
 u32 fn_1_155F7C(void) {
     return lbl_1_bss_8F3E0;
 }
-/* fzgx:end fn_1_155F7C */
 
-/* fzgx:begin fn_1_155F8C */
 u32 fn_1_155F8C(void) {
     return lbl_1_bss_8F3E4.unk_0;
 }
-/* fzgx:end fn_1_155F8C */
 
-/* fzgx:begin fn_1_155F9C */
 void fn_1_155F9C(u32 value) {
     lbl_1_bss_8F3E0 = value;
 }
-/* fzgx:end fn_1_155F9C */
 
-/* fzgx:begin fn_1_155FA8 */
 void fn_1_155FA8(u32 value) {
     lbl_1_bss_8F3E4.unk_0 = value;
 }
-/* fzgx:end fn_1_155FA8 */
 
-/* fzgx:begin fn_1_155FB4 */
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -527,9 +510,7 @@ break;
 }
 }
 #pragma opt_loop_invariants reset
-/* fzgx:end fn_1_155FB4 */
 
-/* fzgx:begin fn_1_156198 */
 u32 *fn_1_156198(u32 arg0) {
     u32 *v0;
     u32 v1;
@@ -565,9 +546,7 @@ u32 *fn_1_156198(u32 arg0) {
     }
     return v0;
 }
-/* fzgx:end fn_1_156198 */
 
-/* fzgx:begin fn_1_156218 */
 typedef struct {
     u32 words[8];
 } fn_1_156218_RankingRecord;
@@ -602,9 +581,7 @@ s32 fn_1_156218(u32 id, void *out0, void *out1, void *out2)
     value->value = *(u16 *)((u8 *)&lbl_1_bss_7F0C0.unk_258 + index * 0x180);
     return 0;
 }
-/* fzgx:end fn_1_156218 */
 
-/* fzgx:begin fn_1_1563E8 */
 u16 fn_1_1563E8(u8 *data, s32 len) {
     u16 table[256];
     u32 i;
@@ -626,9 +603,7 @@ u16 fn_1_1563E8(u8 *data, s32 len) {
 
     return (crc ^ 0xFFFF) & 0xFFFF;
 }
-/* fzgx:end fn_1_1563E8 */
 
-/* fzgx:begin fn_1_1564D0 */
 void fn_1_1564D0(void) {
     fn_1_451C();
     fn_1_A1340();
@@ -636,117 +611,79 @@ void fn_1_1564D0(void) {
         lbl_1_bss_96A = 0x7d;
     }
 }
-/* fzgx:end fn_1_1564D0 */
 
-/* fzgx:begin fn_1_156510 */
 void fn_1_156510(void) {
     fn_1_A1360();
 }
-/* fzgx:end fn_1_156510 */
 
-/* fzgx:begin fn_1_156530 */
 // fn_1_156530: empty in retail (single blr).
 void fn_1_156530(void) {
 }
-/* fzgx:end fn_1_156530 */
 
-/* fzgx:begin fn_1_156534 */
 void fn_1_156534(void) {
     fn_1_A1364();
 }
-/* fzgx:end fn_1_156534 */
 
-/* fzgx:begin fn_1_156554 */
 // fn_1_156554: empty in retail (single blr).
 void fn_1_156554(void) {
 }
-/* fzgx:end fn_1_156554 */
 
-/* fzgx:begin fn_1_156558 */
 // fn_1_156558: empty in retail (single blr).
 void fn_1_156558(void) {
 }
-/* fzgx:end fn_1_156558 */
 
-/* fzgx:begin fn_1_15655C */
 // fn_1_15655C: empty in retail (single blr).
 void fn_1_15655C(void) {
 }
-/* fzgx:end fn_1_15655C */
 
-/* fzgx:begin fn_1_156560 */
 // fn_1_156560: empty in retail (single blr).
 void fn_1_156560(void) {
 }
-/* fzgx:end fn_1_156560 */
 
-/* fzgx:begin fn_1_156564 */
 // fn_1_156564: empty in retail (single blr).
 void fn_1_156564(void) {
 }
-/* fzgx:end fn_1_156564 */
 
-/* fzgx:begin fn_1_156568 */
 // fn_1_156568: empty in retail (single blr).
 void fn_1_156568(void) {
 }
-/* fzgx:end fn_1_156568 */
 
-/* fzgx:begin fn_1_15656C */
 void fn_1_15656C(void) {
     lbl_1_bss_8F420[0] = 0;
 }
-/* fzgx:end fn_1_15656C */
 
-/* fzgx:begin fn_1_15657C */
 // fn_1_15657C: empty in retail (single blr).
 void fn_1_15657C(void) {
 }
-/* fzgx:end fn_1_15657C */
 
-/* fzgx:begin fn_1_156580 */
 // fn_1_156580: empty in retail (single blr).
 void fn_1_156580(void) {
 }
-/* fzgx:end fn_1_156580 */
 
-/* fzgx:begin fn_1_156584 */
 // fn_1_156584: empty in retail (single blr).
 void fn_1_156584(void) {
 }
-/* fzgx:end fn_1_156584 */
 
-/* fzgx:begin fn_1_156588 */
 // fn_1_156588: empty in retail (single blr).
 void fn_1_156588(void) {
 }
-/* fzgx:end fn_1_156588 */
 
-/* fzgx:begin fn_1_15658C */
 // fn_1_15658C: empty in retail (single blr).
 void fn_1_15658C(void) {
 }
-/* fzgx:end fn_1_15658C */
 
-/* fzgx:begin fn_1_156590 */
 // fn_1_156590: empty in retail (single blr).
 void fn_1_156590(void) {
 }
-/* fzgx:end fn_1_156590 */
 
-/* fzgx:begin fn_1_156594 */
 // fn_1_156594: empty in retail (single blr).
 void fn_1_156594(void) {
 }
-/* fzgx:end fn_1_156594 */
 
-/* fzgx:begin fn_1_156598 */
 // fn_1_156598: empty in retail (single blr).
 void fn_1_156598(void) {
 }
-/* fzgx:end fn_1_156598 */
 
-/* fzgx:begin fn_1_15659C */
 typedef struct {
     u32 unk_0;
     u32 unk_4;
@@ -823,9 +760,7 @@ void fn_1_15659C(void) {
         obj++;
     }
 }
-/* fzgx:end fn_1_15659C */
 
-/* fzgx:begin fn_1_15665C */
 typedef Obj_1_bss_8F428 RankingEntry;
 
 // Initializes one ranking entry and registers it with the ranking system.
@@ -849,16 +784,12 @@ void fn_1_15665C(void *owner, s32 index) {
     entry->unk_34 = lbl_1_rodata_D8C8[0];
     fn_1_1568C4(entry);
 }
-/* fzgx:end fn_1_15665C */
 
-/* fzgx:begin fn_1_1566F8 */
 // Updates the indexed ranking entry's value through the shared ranking helper.
 void fn_1_1566F8(s32 index, void *arg) {
     fn_80008BA8(&lbl_1_bss_8F428.unk_34 + index * 0x14, arg, 0x1c);
 }
-/* fzgx:end fn_1_1566F8 */
 
-/* fzgx:begin fn_1_156730 */
 // Clears the indexed ranking entry's status and score markers.
 void fn_1_156730(s32 index) {
     u32 *entry = &lbl_1_bss_8F428.unk_0 + index * 0x14;
@@ -866,9 +797,7 @@ void fn_1_156730(s32 index) {
     entry[0] = 0;
     entry[1] = -1;
 }
-/* fzgx:end fn_1_156730 */
 
-/* fzgx:begin fn_1_156754 */
 // Processes the indexed ranking entry unless its status marks it as unused.
 void fn_1_156754(s32 index) {
     u32 *entry = &lbl_1_bss_8F428.unk_0 + index * 0x14;
@@ -878,9 +807,7 @@ void fn_1_156754(s32 index) {
         fn_1_1568C4(entry);
     }
 }
-/* fzgx:end fn_1_156754 */
 
-/* fzgx:begin fn_1_1567A8 */
 extern void fn_1_1569A0(void *);
 extern void fn_1_156B18(void *);
 
@@ -935,9 +862,7 @@ void fn_1_1567A8(s32 index) {
         fn_1_157598(entry);
     }
 }
-/* fzgx:end fn_1_1567A8 */
 
-/* fzgx:begin fn_1_156884 */
 // Refreshes an entry when its ranking value is not the invalid sentinel.
 void fn_1_156884(s32 index) {
     Obj_1_bss_8F428 *entry;
@@ -949,9 +874,7 @@ void fn_1_156884(s32 index) {
         fn_1_1574E0(entry, value);
     }
 }
-/* fzgx:end fn_1_156884 */
 
-/* fzgx:begin fn_1_1568C4 */
 typedef struct {
     u32 flags;
     u32 value;
@@ -1013,9 +936,7 @@ void fn_1_1568C4(void *arg) {
     }
 }
 #pragma opt_propagation reset
-/* fzgx:end fn_1_1568C4 */
 
-/* fzgx:begin fn_1_1569A0 */
 typedef struct {
     u32 flags;
     u8 _pad04[4];
@@ -1029,9 +950,7 @@ void fn_1_1569A0(void *arg) {
         state->flags &= ~1;
     }
 }
-/* fzgx:end fn_1_1569A0 */
 
-/* fzgx:begin fn_1_1569E8 */
 typedef struct {
     u32 flags;
     u8 _pad04[8];
@@ -1084,9 +1003,7 @@ void fn_1_1569E8(void *entry) {
         state->flags &= ~0x100;
     }
 }
-/* fzgx:end fn_1_1569E8 */
 
-/* fzgx:begin fn_1_156B18 */
 typedef struct {
     u32 flags;
     u8 _pad04[8];
@@ -1126,9 +1043,7 @@ void fn_1_156B18(void *arg) {
     }
     state->flags &= ~0x10;
 }
-/* fzgx:end fn_1_156B18 */
 
-/* fzgx:begin fn_1_156C08 */
 typedef struct Sig_fn_8006B55C_Fn8006B55CFlags { u8 flag7:1; u8 flag6:1; u8 rest:6; } Sig_fn_8006B55C_Fn8006B55CFlags;
 typedef struct Sig_fn_8006B55C_Fn8006B55CData {
     u8 flags_pad[4]; Sig_fn_8006B55C_Fn8006B55CFlags flags; u8 _pad0[3];
@@ -1187,9 +1102,7 @@ void fn_1_156C08(void *arg0_p) {
     }
 }
 #pragma opt_propagation reset
-/* fzgx:end fn_1_156C08 */
 
-/* fzgx:begin fn_1_156D9C */
 typedef struct {
     s32 unk_00;
     u32 unk_04;
@@ -1290,9 +1203,7 @@ void fn_1_156D9C(void *slot_p)
 
 
 #pragma opt_dead_assignments reset
-/* fzgx:end fn_1_156D9C */
 
-/* fzgx:begin fn_1_156F54 */
 typedef struct {
     u32 flags;
     u32 resource;
@@ -1368,9 +1279,7 @@ void fn_1_156F54(RankingState *state) {
         }
     }
 }
-/* fzgx:end fn_1_156F54 */
 
-/* fzgx:begin fn_1_157070 */
 extern f32 lbl_1_rodata_D8C8[18];
 extern s32 fn_8006B55C();
 extern s32 fn_8006B628();
@@ -1467,9 +1376,7 @@ void fn_1_157070(State *state) {
 }
 
 #pragma opt_common_subs reset
-/* fzgx:end fn_1_157070 */
 
-/* fzgx:begin fn_1_157200 */
 extern const f32 lbl_1_rodata_D910;
 extern f32 lbl_1_rodata_D914[3];
 
@@ -1555,9 +1462,7 @@ void fn_1_157200(RankingState_7200 *state) {
     }
 }
 #pragma opt_dead_assignments reset
-/* fzgx:end fn_1_157200 */
 
-/* fzgx:begin fn_1_157358 */
 extern f32 lbl_1_rodata_D8C8[18];
 extern void fn_8006B7B4();
 extern s32 fn_8006B55C();
@@ -1661,9 +1566,7 @@ void fn_1_157358(fn_1_157358_RankingState *state) {
 #pragma opt_common_subs reset
 
 #pragma opt_propagation reset
-/* fzgx:end fn_1_157358 */
 
-/* fzgx:begin fn_1_1574E0 */
 #include "types.h"
 
 extern s32 fn_8006B55C();
@@ -1727,9 +1630,7 @@ void fn_1_1574E0(fn_1_1574E0_RankingState *state) {
 
     fn_8006B6F8(state->value);
 }
-/* fzgx:end fn_1_1574E0 */
 
-/* fzgx:begin fn_1_157598 */
 extern s32 fn_8006B55C();
 extern s32 fn_8006B628();
 extern s32 fn_8006B6F8();
@@ -1812,9 +1713,7 @@ void fn_1_157598(fn_1_157598_RankingState *state) {
     }
 }
 #pragma opt_dead_assignments reset
-/* fzgx:end fn_1_157598 */
 
-/* fzgx:begin fn_1_1576B4 */
 extern s32 fn_8006B55C();
 extern s32 fn_8006B628();
 extern s32 fn_8006B6F8();
@@ -1888,4 +1787,3 @@ void fn_1_1576B4(RankingState_76B4 *state) {
     }
 }
 #pragma opt_propagation reset
-/* fzgx:end fn_1_1576B4 */
