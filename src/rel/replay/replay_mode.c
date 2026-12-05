@@ -215,9 +215,6 @@ u32 lbl_13_bss_4C;
 s32 lbl_13_bss_50;
 u8 lbl_13_bss_54[10];
 
-/* WARNING: compiler-diff device, not original code: #pragma opt_dead_assignments off (as main has it).
-   Without it the racer index idx becomes a compiler temporary and takes r31. */
-#pragma opt_dead_assignments off
 void fn_13_0(void) {
     u8 idx;
     u32 count;
@@ -260,8 +257,7 @@ void fn_13_0(void) {
             if (ver < 2) {
                 lbl_1_bss_26B80[i].unk_3 = fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 7);
             }
-            idx = n;
-            locC[idx] = lbl_1_bss_26B80[i].unk_1;
+            locC[idx = n] = lbl_1_bss_26B80[i].unk_1;
             loc8[idx] = lbl_1_bss_26B80[i].unk_2;
             if ((u8)fn_1_F453C(lbl_13_bss_0, &lbl_13_bss_4, 1) != 0) {
                 for (j = 0; j < 0x81C0; j++) {
@@ -310,7 +306,6 @@ void fn_13_0(void) {
     }
     fn_1_3FCB0(0x800000);
 }
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_13_0 */
 
 /* fzgx:begin fn_13_3FC */
