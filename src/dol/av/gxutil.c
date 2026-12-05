@@ -465,42 +465,31 @@ asm void fn_80072558(void) {
     blr
 }
 
-/* WARNING: compiler-diff device, not original code: without opt_dead_assignments off fn_800725DC and fn_80072614 differ by 5 instructions (lis of the FIFO is hoisted above the early return in retail); GXWGFifo stores, fifo assigned first or at its declaration all give 5 */
-#pragma opt_dead_assignments off
 void fn_800725DC(GXStateColor color) {
-    u32 value;
-    u32 fifo;
-    AvDispState *p;
+    u32 value = *(u32 *)&color;
+    volatile PPCWGPipe *fifo = &GXWGFifo; /* volatile: hardware port */
 
-    p = &lbl_8019E250;
-    value = *(u32 *)&color;
-    fifo = GX_FIFO_BASE;
-    if (*(u32 *)&p->unk_30 == value) {
+    if (*(u32 *)&lbl_8019E250.unk_30 == value) {
         return;
     }
-    *(u32 *)&p->unk_30 = value;
-    *(volatile u8 *)fifo = 16; /* Hardware access must remain ordered. */
-    *(volatile u32 *)fifo = 0x100C; /* Hardware access must remain ordered. */
-    *(volatile u32 *)fifo = value; /* Hardware access must remain ordered. */
+    *(u32 *)&lbl_8019E250.unk_30 = value;
+    fifo->u8 = 0x10;
+    fifo->u32 = 0x100C;
+    fifo->u32 = value;
 }
 
 void fn_80072614(GXStateColor color) {
-    u32 value;
-    u32 fifo;
-    AvDispState *p;
+    u32 value = *(u32 *)&color;
+    volatile PPCWGPipe *fifo = &GXWGFifo; /* volatile: hardware port */
 
-    p = &lbl_8019E250;
-    value = *(u32 *)&color;
-    fifo = GX_FIFO_BASE;
-    if (*(u32 *)&p->unk_34 == value) {
+    if (*(u32 *)&lbl_8019E250.unk_34 == value) {
         return;
     }
-    *(u32 *)&p->unk_34 = value;
-    *(volatile u8 *)fifo = 16; /* Hardware access must remain ordered. */
-    *(volatile u32 *)fifo = 0x100A; /* Hardware access must remain ordered. */
-    *(volatile u32 *)fifo = value; /* Hardware access must remain ordered. */
+    *(u32 *)&lbl_8019E250.unk_34 = value;
+    fifo->u8 = 0x10;
+    fifo->u32 = 0x100A;
+    fifo->u32 = value;
 }
-#pragma opt_dead_assignments reset
 
 void fn_8007264C(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits) {
     AvVertexAttrFormat *entry = lbl_8019E308[format];
