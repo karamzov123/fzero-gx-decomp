@@ -126,9 +126,7 @@ static inline void *adxsje_memcpy16(void *d, const void *s, u16 n) { return memc
 extern u32 fn_80046718(void);
 extern u32 fn_80046738(void);
 extern s32 fn_80046768(s32 a, s32 b, s32 c, s32 d);
-struct fn_80048340_data;
-struct fn_80048340_stream;
-s32 fn_80048340(struct fn_80048340_data *, struct fn_80048340_stream *);
+s32 fn_80048340(AdxSjeHandle *, SJ *);
 s32 fn_80049728(AdxSjeHandle *);
 s32 fn_80049958(AdxSjeHandle *);
 struct fn_80049BF4_Arg0;
@@ -220,7 +218,7 @@ static inline void adxsje_header_exec(AdxSjeHandle *encoder) {
         encoder->previous0[channel] = encoder->initial_previous0[channel];
         encoder->previous1[channel] = encoder->initial_previous1[channel];
     }
-    header_size = fn_80048340((struct fn_80048340_data *)encoder, (struct fn_80048340_stream *)output);
+    header_size = fn_80048340(encoder, output);
     if (header_size == 0) {
         return;
     }
@@ -472,321 +470,164 @@ void fn_800482FC(void) {
     memset(lbl_8017BF78, 0, 6016);
 }
 
-struct fn_80048340_block {
-    /* volatile: destination pointer must be re-read on each stream copy */
-    void *volatile ptr; /* volatile: staged destination pointer survives the callbacks */
-    u32 size;
-};
-
-struct fn_80048340_stream {
-    u32 vtable;
-};
-
-struct fn_80048340_data {
-    u8 pad_00[0x48];
-    s32 unk_48;
-    s32 unk_4c;
-    s32 unk_50;
-    s32 unk_54;
-    s32 unk_58;
-    s32 unk_5c;
-    s32 unk_60;
-    s32 unk_64;
-    s32 unk_68;
-    s32 unk_6c;
-    s32 unk_70;
-    s32 unk_74;
-    s32 unk_78;
-    s32 unk_7c;
-    u8 pad_80[0x248];
-    s16 unk_2c8;
-    s16 unk_2ca;
-    s16 unk_2cc;
-    s16 unk_2ce;
-    s16 unk_2d0;
-    u8 pad_2d2[0x4];
-    s8 unk_2d6;
-    u8 unk_2d7[0x10];
-    s16 unk_2e8;
-    s16 unk_2ea;
-    s16 unk_2ec;
-};
-
-typedef u32 (*fn_80048340_FnA)(struct fn_80048340_stream *, u32, u32,
-                               struct fn_80048340_block *);
-typedef u32 (*fn_80048340_FnB)(struct fn_80048340_stream *, u32,
-                               struct fn_80048340_block *);
-typedef u32 (*fn_80048340_FnC)(struct fn_80048340_stream *, u32,
-                               struct fn_80048340_block *);
-
 extern u32 lbl_8012B8FC[];
 extern size_t strlen(const char *);
 
-static inline s32 fn_80048340_put8(struct fn_80048340_stream *arg1,
-                                   const u8 *p) {
-    struct fn_80048340_block blk;
+static inline s32 adxsje_write68(void *source, s32 element_size, s32 count, SJ *output) {
+    s32 index;
+    s32 byte_count;
+    const s32 *source32;
+    s32 *destination32;
+    const s16 *source16;
+    s16 *destination16;
+    SJCK chunk;
 
-    (*(fn_80048340_FnA *)(arg1->vtable + 24))(arg1, 0, 1, &blk);
-    if ((s32)blk.size < 1) {
-        (*(fn_80048340_FnB *)(arg1->vtable + 28))(arg1, 0, &blk);
+    byte_count = element_size * count;
+    output->interface->get_chunk(output, 0, byte_count, &chunk);
+    if (chunk.len < byte_count) {
+        output->interface->unget_chunk(output, 0, &chunk);
         return 0;
     }
-    memcpy(blk.ptr, p, 1);
-    (*(fn_80048340_FnC *)(arg1->vtable + 32))(arg1, 1, &blk);
-    return 1;
-}
-
-static inline s32 fn_80048340_put16(struct fn_80048340_stream *arg1,
-                                    const void *p) {
-    struct fn_80048340_block blk;
-    s16 *dst;
-
-    (*(fn_80048340_FnA *)(arg1->vtable + 24))(arg1, 0, 2, &blk);
-    if ((s32)blk.size < 2) {
-        (*(fn_80048340_FnB *)(arg1->vtable + 28))(arg1, 0, &blk);
-        return 0;
-    }
-    dst = blk.ptr;
-    *dst = *(const s16 *)p;
-    (*(fn_80048340_FnC *)(arg1->vtable + 32))(arg1, 1, &blk);
-    return 1;
-}
-
-static inline s32 fn_80048340_put16n(struct fn_80048340_stream *arg1,
-                                     const u16 *p) {
-    struct fn_80048340_block blk;
-    s16 *dst;
-
-    (*(fn_80048340_FnA *)(arg1->vtable + 24))(arg1, 0, 2, &blk);
-    if ((s32)blk.size < 2) {
-        (*(fn_80048340_FnB *)(arg1->vtable + 28))(arg1, 0, &blk);
-        return 0;
-    }
-    dst = blk.ptr;
-    *dst = *(const s16 *)p;
-    (*(fn_80048340_FnC *)(arg1->vtable + 32))(arg1, 1, &blk);
-    return 1;
-}
-
-static inline s32 fn_80048340_put32(struct fn_80048340_stream *arg1,
-                                    const volatile s32 *p) { /* volatile: staged source slot */
-    struct fn_80048340_block blk;
-    s32 *dst;
-
-    (*(fn_80048340_FnA *)(arg1->vtable + 24))(arg1, 0, 4, &blk);
-    if ((s32)blk.size < 4) {
-        (*(fn_80048340_FnB *)(arg1->vtable + 28))(arg1, 0, &blk);
-        return 0;
-    }
-    dst = blk.ptr;
-    *dst = *p;
-    (*(fn_80048340_FnC *)(arg1->vtable + 32))(arg1, 1, &blk);
-    return 1;
-}
-
-static inline s32 fn_80048340_putBytes(struct fn_80048340_stream *arg1,
-                                       const void *src, u32 n) {
-    struct fn_80048340_block blk;
-
-    (*(fn_80048340_FnA *)(arg1->vtable + 24))(arg1, 0, n, &blk);
-    if ((s32)blk.size < (s32)n) {
-        (*(fn_80048340_FnB *)(28 + arg1->vtable))(arg1, 0, &blk);
-        return 0;
-    }
-    adxsje_memcpy16(blk.ptr, src, n);
-    (*(fn_80048340_FnC *)(arg1->vtable + 32))(arg1, 1, &blk);
-    return n;
-}
-
-s32 fn_80048340(struct fn_80048340_data *arg0, struct fn_80048340_stream *arg1) {
-    s32 len;
-    s32 size;
-    s32 count;
-    s32 i;
-    s32 pad;
-    /* WARNING: compiler-diff device, not original code: the remaining volatile
-     * block pointer, word-writer reads and word staging retain retail's stack
-     * allocation and access ordering. Ordinary halfword staging and writer reads
-     * match without qualifiers. Removing the block-pointer qualification still
-     * leaves 48 aligned word errors; removing word staging/read qualification
-     * leaves 279 (shared repair-engine measurements, not positional counts). */
-    u8 b;
-    u16 v1;
-    u16 v;
-    volatile s32 d; /* volatile: staged slot survives the stream callbacks */
-    u16 vi;
-
-    len = strlen((const char *)(lbl_8012B8FC)[0]);
-{
-    struct fn_80048340_block blk;
-    (*(fn_80048340_FnA *)(arg1->vtable + 24))(arg1, 0, 0x7fffffff, &blk);
-    size = blk.size;
-    (*(fn_80048340_FnB *)(((28) + arg1->vtable)))(arg1, 0, &blk);
-}
-    if (size < arg0->unk_48 + 4) {
-        return 0;
-    }
-    v1 = 0x8000;
-    if (fn_80048340_put16(arg1, &v1) != 1) {
-        goto fail; /* error: single shared failure exit */
-    }
-    vi = arg0->unk_48;
-    if (fn_80048340_put16(arg1, &vi) != 1) {
-        goto fail; /* error: single shared failure exit */
-    }
-    b = arg0->unk_4c;
-    if (fn_80048340_put8(arg1, &b) != 1) {
-        goto fail; /* error: single shared failure exit */
-    }
-    b = arg0->unk_50;
-    if (fn_80048340_put8(arg1, &b) != 1) {
-        goto fail; /* error: single shared failure exit */
-    }
-    b = arg0->unk_54;
-    if (fn_80048340_put8(arg1, &b) != 1) {
-        goto fail; /* error: single shared failure exit */
-    }
-    b = arg0->unk_58;
-    if (fn_80048340_put8(arg1, &b) != 1) {
-        goto fail; /* error: single shared failure exit */
-    }
-    d = arg0->unk_5c;
-    if (fn_80048340_put32(arg1, &d) != 1) {
-        goto fail; /* error: single shared failure exit */
-    }
-    d = arg0->unk_60;
-    if (fn_80048340_put32(arg1, &d) != 1) {
-        goto fail; /* error: single shared failure exit */
-    }
-    v = arg0->unk_64;
-    if (fn_80048340_put16(arg1, &v) != 1) {
-        goto fail; /* error: single shared failure exit */
-    }
-    b = 4;
-    if (fn_80048340_put8(arg1, &b) != 1) {
-        goto fail; /* error: single shared failure exit */
-    }
-    if (arg0->unk_2d0 == 0) {
-        b = 0;
+    if (element_size == 4) {
+        destination32 = (s32 *)chunk.data;
+        source32 = source;
+        for (index = 0; index < count; index++) {
+            *destination32++ = *source32++;
+        }
+    } else if (element_size == 2) {
+        destination16 = (s16 *)chunk.data;
+        source16 = source;
+        for (index = 0; index < count; index++) {
+            *destination16++ = *source16++;
+        }
+    } else if (element_size == 1) {
+        memcpy(chunk.data, source, (u16)count);
     } else {
-        b = 8;
+        for (;;) {
+        }
     }
-    if (fn_80048340_put8(arg1, &b) != 1) {
+    output->interface->put_chunk(output, 1, &chunk);
+    return count;
+}
+
+s32 fn_80048340(AdxSjeHandle *encoder, SJ *output) {
+    s32 signature_length;
+    s32 written;
+    s32 limit;
+    s32 value32;
+    u16 signature;
+    s16 value16;
+    s16 header;
+    s8 value8;
+    s32 index;
+    SJCK chunk;
+
+    signature_length = strlen((const char *)lbl_8012B8FC[0]);
+    output->interface->get_chunk(output, 0, 0x7FFFFFFF, &chunk);
+    limit = chunk.len;
+    output->interface->unget_chunk(output, 0, &chunk);
+    if (limit < encoder->header_length + 4) {
+        return 0;
+    }
+
+    signature = 0x8000;
+    if (adxsje_write68(&signature, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    header = encoder->header_length;
+    if (adxsje_write68(&header, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    value8 = encoder->encoding_type;
+    if (adxsje_write68(&value8, 1, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    value8 = encoder->block_size;
+    if (adxsje_write68(&value8, 1, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    value8 = encoder->bits_per_sample;
+    if (adxsje_write68(&value8, 1, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    value8 = encoder->channel_count;
+    if (adxsje_write68(&value8, 1, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    value32 = encoder->sample_rate;
+    if (adxsje_write68(&value32, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    value32 = encoder->total_samples;
+    if (adxsje_write68(&value32, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    value16 = encoder->cutoff_frequency;
+    if (adxsje_write68(&value16, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    value8 = 4;
+    if (adxsje_write68(&value8, 1, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    if (encoder->random_seed == 0) {
+        value8 = 0;
+    } else {
+        value8 = 8;
+    }
+    if (adxsje_write68(&value8, 1, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    value32 = 0;
+    if (adxsje_write68(&value32, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    value16 = encoder->initial_previous0[0];
+    if (adxsje_write68(&value16, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    value16 = encoder->initial_previous1[0];
+    if (adxsje_write68(&value16, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    value16 = encoder->initial_previous0[1];
+    if (adxsje_write68(&value16, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+    value16 = encoder->initial_previous1[1];
+    if (adxsje_write68(&value16, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+
+    written = 0x1C;
+    if (encoder->loop_count > 0) {
+        value16 = encoder->alignment_samples;
+        if (adxsje_write68(&value16, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+        value16 = encoder->loop_count;
+        if (adxsje_write68(&value16, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+        index = 0;
+        written = 0x20;
+        for (; index < encoder->loop_count; index++) {
+            value16 = index;
+            if (adxsje_write68(&value16, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+            value16 = 1;
+            if (adxsje_write68(&value16, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+            value32 = encoder->loop_start_sample;
+            if (adxsje_write68(&value32, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+            value32 = encoder->loop_start_offset;
+            if (adxsje_write68(&value32, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+            value32 = encoder->loop_end_sample;
+            if (adxsje_write68(&value32, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+            value32 = encoder->loop_end_offset;
+            if (adxsje_write68(&value32, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+            written += 0x14;
+        }
+    }
+
+    if (encoder->ainf_enabled == 1) {
+        if (encoder->loop_count == 0) {
+            value32 = 0;
+            if (adxsje_write68(&value32, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+            written += 4;
+        }
+        value32 = 0x41494E46;
+        if (adxsje_write68(&value32, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+        value32 = 0x18;
+        if (adxsje_write68(&value32, 4, 1, output) != 1) goto fail; /* error: single shared failure exit */
+        if (adxsje_write68(encoder->ainf, 1, sizeof(encoder->ainf), output) != sizeof(encoder->ainf)) goto fail; /* error: single shared failure exit */
+        value16 = encoder->ainf_front;
+        if (adxsje_write68(&value16, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+        value16 = 0;
+        if (adxsje_write68(&value16, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+        value16 = encoder->ainf_center;
+        if (adxsje_write68(&value16, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+        value16 = encoder->ainf_surround;
+        if (adxsje_write68(&value16, 2, 1, output) != 1) goto fail; /* error: single shared failure exit */
+        written += 0x20;
+    }
+
+    value8 = 0;
+    limit = encoder->header_length - signature_length;
+    while (written < limit) {
+        if (adxsje_write68(&value8, 1, 1, output) != 1) {
+            goto fail; /* error: single shared failure exit */
+        }
+        written++;
+    }
+    if (adxsje_write68((void *)lbl_8012B8FC[0], 1, signature_length, output) != signature_length) {
         goto fail; /* error: single shared failure exit */
     }
-    d = 0;
-    if (fn_80048340_put32(arg1, &d) != 1) {
-        goto fail; /* error: single shared failure exit */
-    }
-    v = arg0->unk_2c8;
-    if (fn_80048340_put16(arg1, &v) != 1) {
-        goto fail; /* error: single shared failure exit */
-    }
-    v = arg0->unk_2cc;
-    if (fn_80048340_put16(arg1, &v) != 1) {
-        goto fail; /* error: single shared failure exit */
-    }
-    v = arg0->unk_2ca;
-    if (fn_80048340_put16(arg1, &v) != 1) {
-        goto fail; /* error: single shared failure exit */
-    }
-    v = arg0->unk_2ce;
-    if (fn_80048340_put16(arg1, &v) != 1) {
-        goto fail; /* error: single shared failure exit */
-    }
-    count = 0x1c;
-    if (arg0->unk_6c > 0) {
-        v = arg0->unk_68;
-        if (fn_80048340_put16(arg1, &v) != 1) {
-            goto fail; /* error: single shared failure exit */
-        }
-        v = arg0->unk_6c;
-        if (fn_80048340_put16(arg1, &v) != 1) {
-            goto fail; /* error: single shared failure exit */
-        }
-        i = 0;
-        count = 0x20;
-        while (i < arg0->unk_6c) {
-            v = i;
-            if (fn_80048340_put16n(arg1, &v) != 1) {
-                goto fail; /* error: single shared failure exit */
-            }
-            v = 1;
-            if (fn_80048340_put16(arg1, &v) != 1) {
-                goto fail; /* error: single shared failure exit */
-            }
-            d = arg0->unk_70;
-            if (fn_80048340_put32(arg1, &d) != 1) {
-                goto fail; /* error: single shared failure exit */
-            }
-            d = arg0->unk_74;
-            if (fn_80048340_put32(arg1, &d) != 1) {
-                goto fail; /* error: single shared failure exit */
-            }
-            d = arg0->unk_78;
-            if (fn_80048340_put32(arg1, &d) != 1) {
-                goto fail; /* error: single shared failure exit */
-            }
-            d = arg0->unk_7c;
-            if (fn_80048340_put32(arg1, &d) != 1) {
-                goto fail; /* error: single shared failure exit */
-            }
-            count += 0x14;
-            i++;
-        }
-    }
-    if (arg0->unk_2d6 == 1) {
-        if (arg0->unk_6c == 0) {
-            d = 0;
-            if (fn_80048340_put32(arg1, &d) != 1) {
-                goto fail; /* error: single shared failure exit */
-            }
-            count += 4;
-        }
-        d = 0x41494E46;
-        if (fn_80048340_put32(arg1, &d) != 1) {
-            goto fail; /* error: single shared failure exit */
-        }
-        d = 0x18;
-        if (fn_80048340_put32(arg1, &d) != 1) {
-            goto fail; /* error: single shared failure exit */
-        }
-        if (fn_80048340_putBytes(arg1, arg0->unk_2d7, sizeof(arg0->unk_2d7)) !=
-            sizeof(arg0->unk_2d7)) {
-            goto fail; /* error: single shared failure exit */
-        }
-        v = arg0->unk_2e8;
-        if (fn_80048340_put16(arg1, &v) != 1) {
-            goto fail; /* error: single shared failure exit */
-        }
-        v = 0;
-        if (fn_80048340_put16(arg1, &v) != 1) {
-            goto fail; /* error: single shared failure exit */
-        }
-        v = arg0->unk_2ea;
-        if (fn_80048340_put16(arg1, &v) != 1) {
-            goto fail; /* error: single shared failure exit */
-        }
-        v = arg0->unk_2ec;
-        if (fn_80048340_put16(arg1, &v) != 1) {
-            goto fail; /* error: single shared failure exit */
-        }
-        count += 0x20;
-    }
-    b = 0;
-    pad = arg0->unk_48 - len;
-    while (count < pad) {
-        if (fn_80048340_put8(arg1, &b) != 1) {
-            goto fail; /* error: single shared failure exit */
-        }
-        count++;
-    }
-    if (fn_80048340_putBytes(arg1, (const void *)(lbl_8012B8FC)[0],
-                             len) != len) {
-        goto fail; /* error: single shared failure exit */
-    }
-    count += len;
-    return count + 4;
+    written += signature_length;
+    return written + 4;
+
 fail:
     /* every field write funnels into this single shared failure exit */
     return 0;
