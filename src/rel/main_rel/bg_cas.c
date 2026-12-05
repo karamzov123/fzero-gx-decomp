@@ -289,9 +289,6 @@ typedef struct {
     u32 image;
 } DrawList;
 
-/* WARNING: compiler-diff device, not original code */
-/* Preserve the retail multiply operand order after inlining. */
-static inline f32 fn_1_FAB40_operand(f32 right, f32 left) { return left * right; }
 /* The early return exits both visibility loops without an extra branch. */
 static inline void visibility(u8 *selected, DrawList *list, Vec3 *pos) {
     s32 count;
@@ -397,9 +394,9 @@ void fn_1_FAB40(void) {
                     vertices[1] = points[indices[k * 16 + 1]];
                     vertices[2] = points[indices[k * 16 + 2]];
                     vertices[3] = points[indices[k * 16 + 3]];
-                    center.x = fn_1_FAB40_operand(0.5f, vertices[0].x + vertices[2].x);
-                    center.y = fn_1_FAB40_operand(0.5f, vertices[0].y + vertices[2].y);
-                    center.z = fn_1_FAB40_operand(0.5f, vertices[0].z + vertices[2].z);
+                    center.x = (vertices[0].x + vertices[2].x) / 2.0f;
+                    center.y = (vertices[0].y + vertices[2].y) / 2.0f;
+                    center.z = (vertices[0].z + vertices[2].z) / 2.0f;
                     fn_8006F900(&center, &transformed, fn_1_A71AC());
                     lbl_8006DAEC();
                     lbl_8006D7F4(50.0 * -transformed.value0,
