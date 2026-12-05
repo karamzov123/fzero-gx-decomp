@@ -6512,8 +6512,6 @@ __declspec(section ".fzgxpool") static void fzgx_pool_prime_4A0(void) {
     s = 1e-06f;
 }
 #pragma section code_type ".text"
-#define packet14 (*(FontDrawPacket *)&loc_14)
-
 #define pool32(off) ((off)==0x44 ? 1.0f : (off)==0x48 ? 0.5f : (off)==0x4C ? 0.0f : \
 (off)==0x54 ? 0.4f : (off)==0x74 ? 16384.0f : (off)==0x78 ? 65536.0f : \
 (off)==0x7C ? 60.0f : (off)==0x134 ? 40.0f : (off)==0x138 ? 80.0f : \
@@ -6602,7 +6600,7 @@ void fn_10_13ECC(void) {
     loc_8[5] = loc_8[6] = (u8)(f32)(pool32(0x258) - v8);
     v12 = 0;
     while ((s16)v12 < 6) {
-        loc_6C = *(FontDrawPacket *)(*(u8 (*)[])&lbl_1_rodata_26F8);
+        loc_6C = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
         v13 = (s16)v12;
         loc_6C.image = 0xA10A;
         loc_6C.x = (f32)(v13 % 2 * 192 + 225);
@@ -6614,7 +6612,7 @@ void fn_10_13ECC(void) {
     }
     v18 = 0;
     while ((s16)v18 < 6) {
-        loc_6C = *(FontDrawPacket *)(*(u8 (*)[])&lbl_1_rodata_26F8);
+        loc_6C = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
         v19 = (s16)v18;
         loc_6C.image = 0xA10A;
         loc_6C.x = (f32)(v19 / 2 * 242 + 78);
@@ -6642,35 +6640,35 @@ void fn_10_13ECC(void) {
         if ((s16)v26 != 9U) {
             v35 = (s16)((s16)v26 % 3 * 192 + 128);
             v36 = (s16)((s16)v26 / 3 * 106 + 132);
-            loc_14 = *(FontDrawPacket *)(*(u8 (*)[])&lbl_1_rodata_26F8);
-            packet14.image = 0xA109;
-            packet14.flags = 10;
-            packet14.x = (f32)v35;
-            packet14.y = (f32)v36;
-            packet14.z = pool32(0x29C);
+            loc_14 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+            loc_14.image = 0xA109;
+            loc_14.flags = 10;
+            loc_14.x = (f32)v35;
+            loc_14.y = (f32)v36;
+            loc_14.z = pool32(0x29C);
             fn_1_50164(pool32(0x548), pool32(0x54C), pool32(0x4A0), pool32(0x3C0), &loc_14);
-            loc_14 = *(FontDrawPacket *)(*(u8 (*)[])&lbl_1_rodata_26F8);
-            packet14.image = 0xA109;
-            packet14.flags = 6;
-            packet14.x = (f32)v35;
-            packet14.y = (f32)v36 - pool32(0x388);
-            packet14.z = pool32(0x550);
-            fn_1_51678(&packet14, 0xA109, 68, 0, 8, 28);
-            fn_1_4F734(&packet14);
-            loc_14 = *(FontDrawPacket *)(*(u8 (*)[])&lbl_1_rodata_26F8);
-            packet14.image = 0xA109;
-            packet14.flags = 14;
-            packet14.x = (f32)v35;
+            loc_14 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+            loc_14.image = 0xA109;
+            loc_14.flags = 6;
+            loc_14.x = (f32)v35;
+            loc_14.y = (f32)v36 - pool32(0x388);
+            loc_14.z = pool32(0x550);
+            fn_1_51678(&loc_14, 0xA109, 68, 0, 8, 28);
+            fn_1_4F734(&loc_14);
+            loc_14 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+            loc_14.image = 0xA109;
+            loc_14.flags = 14;
+            loc_14.x = (f32)v35;
             v6 = (f32)v36;
             v7 = pool32(0x388);
             v7 = v6 + v7;
-            packet14.y = v7;
-            packet14.z = pool32(0x550);
-            fn_1_51678(&packet14, 0xA109, 68, 64, 8, 28);
-            fn_1_4F734(&packet14);
+            loc_14.y = v7;
+            loc_14.z = pool32(0x550);
+            fn_1_51678(&loc_14, 0xA109, 68, 64, 8, 28);
+            fn_1_4F734(&loc_14);
             fn_1_51564(0, 0, 40, 64, 4, 2);
 
-            loc_6C = *(FontDrawPacket *)(*(u8 (*)[])&lbl_1_rodata_26F8);
+            loc_6C = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
             /* The selected table entry is shared by all of this item's draws. */
 #define v27 ((struct fn_10_13ECC_Entry *)&loc_C4 + (s16)v26)
             loc_6C.image = 0xA108;
@@ -6681,7 +6679,7 @@ void fn_10_13ECC(void) {
             fn_1_5158C(&loc_6C, 0xA108, (s16)(v27->unk_C % 4), (s16)(v27->unk_C / 4));
             fn_1_4F734(&loc_6C);
 
-            loc_6C = *(FontDrawPacket *)(*(u8 (*)[])&lbl_1_rodata_26F8);
+            loc_6C = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
             v57 = (s16)v25;
             v58 = v36;
             v58 = v58 + v57;
@@ -6696,7 +6694,7 @@ void fn_10_13ECC(void) {
 
             {
                 u32 shadow_x;
-                loc_6C = *(FontDrawPacket *)(*(u8 (*)[])&lbl_1_rodata_26F8);
+                loc_6C = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
                 v11 = (u32)v57 + (v36 + 3);
                 shadow_x = v35 + 3;
                 loc_6C.image = v27->unk_4;
@@ -6709,7 +6707,7 @@ void fn_10_13ECC(void) {
                 fn_1_4F734(&loc_6C);
             }
 
-            loc_6C = *(FontDrawPacket *)(*(u8 (*)[])&lbl_1_rodata_26F8);
+            loc_6C = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
             loc_6C.image = v27->unk_8;
             loc_6C.x = (f32)v35;
             loc_6C.y = (f32)v58;
@@ -6750,7 +6748,7 @@ void fn_10_13ECC(void) {
                     (s16)v76 * 24 + (*(struct fn_10_13ECC_lbl_801A66B4 *)&lbl_801A66B4).unk_0 * 4));
             }
 
-            loc_6C = *(FontDrawPacket *)(*(u8 (*)[])&lbl_1_rodata_26F8);
+            loc_6C = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
             loc_6C.image = 18;
             loc_6C.x = (f32)v35;
             loc_6C.y = (f32)v36;
@@ -6792,7 +6790,6 @@ void fn_10_13ECC(void) {
         v24++;
     }
 }
-#undef packet14
 #undef pool32
 #undef poolu32
 #undef fn_10_13ECC_SetPosition
