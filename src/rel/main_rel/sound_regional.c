@@ -333,9 +333,7 @@ extern u32 lbl_1_bss_6EA98;
 extern s32 fn_1_3F864(void);
 extern u32 fn_1_864E8(s32 arg0);
 extern void fn_80067898(u32 arg0);
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 12 disassembly lines (sound/fn_1_A358C.c) */
-#pragma opt_propagation off
-void fn_1_A358C(s32 arg0) {
+void fn_1_A358C(u32 arg0) {
     u8* base = (u8*)&lbl_1_bss_6EA98;
     u8* entry;
     u32* flags;
