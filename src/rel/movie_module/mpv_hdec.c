@@ -1553,15 +1553,11 @@ s32 fn_12_B9E8(struct fn_12_B9E8_Arg0 *arg0, void *arg1) {
         current <<= (n);                                        \
     }
 
-/* as in fn_12_B598, the end-of-header byte count needs the explicit temporaries kept */
-#pragma opt_propagation off
 int fn_12_BBC0(fn_12_BBC0_MPVContext *context, SJ *stream) {
     SJCK remainder;
     s32 width;
     s32 i;
     s32 j;
-    u8 *data;
-    s32 whole;
     u32 flag;
     u32 next;
     s32 shift;
@@ -1643,16 +1639,11 @@ int fn_12_BBC0(fn_12_BBC0_MPVContext *context, SJ *stream) {
     }
 
     context->unk_12d0 = shift & 7;
-    data = context->unk_12c8.data;
-    whole = shift - context->unk_12d0;
-    p = (u32 *)((u32)p + ((whole + 7) >> 3));
-    fn_800589BC( (MovieBits *)(const SJCK *)(&context->unk_12c8), ((u32)p - 8) - (u32)data, (MovieBits *)(SJCK *)(&context->unk_12c8), (void *)(SJCK *)(&remainder));
+    fn_800589BC( (MovieBits *)(const SJCK *)(&context->unk_12c8), ((const u8 *)(p - 2) + ((shift - context->unk_12d0 + 7) >> 3)) - context->unk_12c8.data, (MovieBits *)(SJCK *)(&context->unk_12c8), (void *)(SJCK *)(&remainder));
     stream->interface->put_chunk(stream, 0, &context->unk_12c8);
     stream->interface->unget_chunk(stream, 1, &remainder);
     return 0;
 }
-
-#pragma opt_propagation reset
 
 /* --- rel/movie_module/fn_12_C218.c --- */
 typedef struct MovieArgs {
