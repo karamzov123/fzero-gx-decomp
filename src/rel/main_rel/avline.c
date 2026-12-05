@@ -1,5 +1,6 @@
 #include "types.h"
 #include "dolphin/gx.h"
+#include "dolphin/GXVert.h"
 
 typedef struct {
     u8 r;
@@ -84,19 +85,6 @@ void fn_1_57E84(AvLineDraw *draw);
 AvLineState lbl_1_data_1C670 = {6, 0, 1, 0, 0, 0, 0};
 AvLine *lbl_1_bss_6C840;
 u16 lbl_1_bss_6C844;
-
-static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
-}
-
-static inline void GXColor4u8(const u8 r, const u8 g, const u8 b, const u8 a) {
-    GXWGFifo.u8 = r;
-    GXWGFifo.u8 = g;
-    GXWGFifo.u8 = b;
-    GXWGFifo.u8 = a;
-}
 
 // Updates the shadow-map enable flag.
 void fn_1_57714(u8 zMode) {
