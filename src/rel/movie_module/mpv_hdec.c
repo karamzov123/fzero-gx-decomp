@@ -1156,45 +1156,43 @@ int fn_12_B254(MPVContext_u1 *context, const u8 *data, int length) {
 
 
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 int fn_12_B3E0(fn_12_B3E0_MPVContext_u0 *context, const u8 *data, int length) {
-    fn_12_B3E0_SJ_u0 *user_sj;
-    fn_12_B3E0_SJCK first;
-    fn_12_B3E0_SJCK second;
     int delimiter_result;
     int sequence_result;
     int index;
-    int delimiter_offset;
-    int scan_index;
+    int copy_size;
+    fn_12_B3E0_SJ_u0 *user_sj;
+    fn_12_B3E0_SJCK first;
+    fn_12_B3E0_SJCK second;
     int picture_copy_size;
+    int delimiter_offset;
     sequence_result = 0;
     delimiter_result = 0;
-    delimiter_offset = length - 3;
-    scan_index = 4;
+    delimiter_offset = 4;
     index = context->fields.view_user_data_index.user_data_index;
-    while (scan_index < delimiter_offset) {
-        if (((int)fn_12_A2C4( (const u8 *)(const unsigned char *)(data + scan_index))) != 0) {
+    while (delimiter_offset < length - 3) {
+        if ((int)fn_12_A2C4(data + delimiter_offset) != 0) {
             break;
         }
-        scan_index++;
+        delimiter_offset++;
     }
-    if (scan_index == length - 3) {
+    if (delimiter_offset == length - 3) {
         delimiter_result = -1;
     }
-    delimiter_offset = scan_index;
+    copy_size = delimiter_offset;
     if (index == 1) {
-        sequence_result = fn_12_B254( (MPVContext_u1 *)(fn_12_B3E0_MPVContext_u0 *)(context), data, scan_index);
+        sequence_result = fn_12_B254( (MPVContext_u1 *)(fn_12_B3E0_MPVContext_u0 *)(context), data, delimiter_offset);
     }
     user_sj = ((index)[context->fields.view_user_streams.user_streams]).fields.view_stream.stream;
     if (user_sj != 0) {
         (user_sj->fields.view_interface.interface)->fields.view_get_chunk.get_chunk(
-            user_sj, 0, delimiter_offset, &first);
+            user_sj, 0, copy_size, &first);
         memcpy(first.fields.view_data.data, data, first.fields.view_len.len);
         (user_sj->fields.view_interface.interface)->fields.view_put_chunk.put_chunk(user_sj, 1,
                                                                                   &first);
-        if (first.fields.view_len.len < delimiter_offset) {
+        if (first.fields.view_len.len < copy_size) {
             (user_sj->fields.view_interface.interface)->fields.view_get_chunk.get_chunk(
-                user_sj, 0, delimiter_offset - first.fields.view_len.len, &second);
+                user_sj, 0, copy_size - first.fields.view_len.len, &second);
             memcpy(second.fields.view_data.data, data + first.fields.view_len.len,
                    second.fields.view_len.len);
             (user_sj->fields.view_interface.interface)->fields.view_put_chunk.put_chunk(user_sj, 1,
@@ -1212,8 +1210,8 @@ int fn_12_B3E0(fn_12_B3E0_MPVContext_u0 *context, const u8 *data, int length) {
         context->fields.view_picture_user.picture_user.fields.view_buffer.buffer != 0) {
         picture_copy_size =
             context->fields.view_picture_user.picture_user.fields.view_capacity.capacity;
-        if (delimiter_offset < picture_copy_size) {
-            picture_copy_size = delimiter_offset;
+        if (copy_size < picture_copy_size) {
+            picture_copy_size = copy_size;
         }
         context->fields.view_picture_user.picture_user.fields.view_size.size = picture_copy_size;
         memcpy((context->fields.view_picture_user.picture_user.fields.view_buffer.buffer), data,
@@ -1225,7 +1223,6 @@ int fn_12_B3E0(fn_12_B3E0_MPVContext_u0 *context, const u8 *data, int length) {
     return delimiter_result;
 }
 
-#pragma opt_lifetimes reset
 #pragma opt_propagation reset
 
 
