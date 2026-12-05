@@ -475,15 +475,13 @@ typedef void (*EditorHandler)(EditorObj *);
 /* entry is within [lo, hi] (unsigned byte range test) */
 #define ENTRY_IN(e, lo, hi) ((u8)((e) - (lo)) <= (hi) - (lo))
 
-#pragma opt_propagation off
+#include "game/pad.h"
 
 void fn_3_18614(void) {
     EditorObj *obj;
     EditorState *st;
     s32 mode;
     u8 entry;
-    u16 buttons;
-    u16 *trig;
 
     obj = (EditorObj *)fn_3_14074();
     mode = fn_3_19C94();
@@ -505,9 +503,10 @@ void fn_3_18614(void) {
         break;
     }
 
-    trig = &lbl_1_bss_9F8[0].unk_8;
-    buttons = trig[((EditorState *)&lbl_3_bss_A2438)->unk_0 * 10];
-    if (BIT(buttons, 8)) {
+    /* Accepted shortcut: PAD_BIT (game/pad.h __rlwinm pad accessor). Retail reads the trigger word once as
+     * `addi 8; lhzx` for both tests; a held local, a per-test plain read or the (&pad[0].unk_8)[port * 10] form all
+     * fold to `add; lhz 8` (they needed opt_propagation off), per-test PAD_BIT matches. */
+    if (PAD_BIT(lbl_1_bss_9F8[((EditorState *)&lbl_3_bss_A2438)->unk_0].unk_8, 8)) {
         fn_1_A2D84(0xA9150400);
         entry = (((MenuEntry *)&lbl_3_data_3618))[((EditorState *)&lbl_3_bss_A2438)->unk_F].unk_0;
         ((EditorState *)&lbl_3_bss_A2438)->unk_E = entry;
@@ -525,7 +524,7 @@ void fn_3_18614(void) {
             fn_3_19CB8();
             fn_3_1560C();
         }
-    } else if (BIT(buttons, 9)) {
+    } else if (PAD_BIT(lbl_1_bss_9F8[((EditorState *)&lbl_3_bss_A2438)->unk_0].unk_8, 9)) {
         fn_1_A2D84(0xA9150500);
         fn_3_19CCC();
         ((EditorState *)&lbl_3_bss_A2438)->unk_8 |= 0x40000000;
@@ -564,7 +563,6 @@ void fn_3_18614(void) {
     }
 }
 
-#pragma opt_propagation reset
 /* fzgx:end fn_3_18614 */
 
 /* fzgx:begin fn_3_18960 noprologue */
