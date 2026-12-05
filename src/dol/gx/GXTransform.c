@@ -55,7 +55,6 @@ void GXSetProjection(const Mtx44 proj, GXProjectionType type) {
     gx->bpSentNot = ((GXBool)1);
 }
 
-#define GX_FIFO_ADDR ((volatile void*)0xCC008000) // fzgx-allow: A1 hardware FIFO register  /* fzgx-allow: A2 unnamed OS/hardware memory */
 
 extern u32 __cvt_fp2unsigned(f32);
 
@@ -71,15 +70,15 @@ void GXSetProjectionv(f32* values) {
     context->projMtx[4] = values[5];
     context->projMtx[5] = values[6];
 
-    *(volatile u8*)GX_FIFO_ADDR = 0x10;  /* fzgx-allow: S2 memory-mapped register */
-    *(volatile u32*)GX_FIFO_ADDR = 0x00061020;  /* fzgx-allow: S2 memory-mapped register */
-    *(volatile f32*)GX_FIFO_ADDR = context->projMtx[0];  /* fzgx-allow: S2 memory-mapped register */
-    *(volatile f32*)GX_FIFO_ADDR = context->projMtx[1];  /* fzgx-allow: S2 memory-mapped register */
-    *(volatile f32*)GX_FIFO_ADDR = context->projMtx[2];  /* fzgx-allow: S2 memory-mapped register */
-    *(volatile f32*)GX_FIFO_ADDR = context->projMtx[3];  /* fzgx-allow: S2 memory-mapped register */
-    *(volatile f32*)GX_FIFO_ADDR = context->projMtx[4];  /* fzgx-allow: S2 memory-mapped register */
-    *(volatile f32*)GX_FIFO_ADDR = context->projMtx[5];  /* fzgx-allow: S2 memory-mapped register */
-    *(volatile u32*)GX_FIFO_ADDR = context->projType;  /* fzgx-allow: S2 memory-mapped register */
+    GXWGFifo.u8 = 0x10;
+    GXWGFifo.u32 = 0x00061020;
+    GXWGFifo.f32 = context->projMtx[0];
+    GXWGFifo.f32 = context->projMtx[1];
+    GXWGFifo.f32 = context->projMtx[2];
+    GXWGFifo.f32 = context->projMtx[3];
+    GXWGFifo.f32 = context->projMtx[4];
+    GXWGFifo.f32 = context->projMtx[5];
+    GXWGFifo.u32 = context->projType;
     context->bpSentNot = 1;
 }
 

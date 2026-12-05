@@ -5,9 +5,6 @@
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
 
-// The write-gather pipe is a memory-mapped hardware register.
-#define GX_FIFO_U8 (*(volatile u8 *)0xCC008000u) // fzgx-allow: A2 hardware register
-#define GX_FIFO_U32 (*(volatile u32 *)0xCC008000u) // fzgx-allow: A2 hardware register
 
 void fn_80035960(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, s32 arg6);
 
