@@ -4238,18 +4238,11 @@ void fn_3_118BC(void) {
 /* fzgx:end fn_3_118BC */
 
 /* fzgx:begin fn_3_11930 */
-struct fn_3_11930_PasteEntry {
-    u8 pad[0x2c];
-    int active;
-};
-
 int fn_3_11930(void) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
-        /* WARNING: compiler-diff device, not original code: pointer view of lbl_3_bss_7EDD8+0x2C as an array (header has four separate u32 fields; type debt) */
-        struct fn_3_11930_PasteEntry *entry = (struct fn_3_11930_PasteEntry *)(((u8 *)(*(u16 (*)[52])&lbl_3_bss_7EDD8)) + i * 4);
-        if (entry->active != 0) {
+        if (lbl_3_bss_7EDD8.unk_2C[i] != 0) {
             return 1;
         }
     }
@@ -4259,10 +4252,10 @@ int fn_3_11930(void) {
 
 /* fzgx:begin fn_3_11974 */
 void fn_3_11974(void) {
-    lbl_3_bss_7EDD8.unk_2C = 0;
-    lbl_3_bss_7EDD8.unk_30 = 0;
-    lbl_3_bss_7EDD8.unk_34 = 0;
-    lbl_3_bss_7EDD8.unk_38 = 0;
+    lbl_3_bss_7EDD8.unk_2C[0] = 0;
+    lbl_3_bss_7EDD8.unk_2C[1] = 0;
+    lbl_3_bss_7EDD8.unk_2C[2] = 0;
+    lbl_3_bss_7EDD8.unk_2C[3] = 0;
 }
 /* fzgx:end fn_3_11974 */
 

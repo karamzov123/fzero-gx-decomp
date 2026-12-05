@@ -32,11 +32,11 @@ typedef struct {
 #endif
 extern Obj_3_bss_7EE40 lbl_3_bss_7EE40;
 
-// lbl_3_bss_7EDD8: .bss size 0x68, 5 refs from emb_memcard.c
+// lbl_3_bss_7EDD8: .bss size 0x68, 0 refs from emb_memcard.c
 #ifndef FZGX_TYPEDEF_Obj_3_bss_7EDD8
 #define FZGX_TYPEDEF_Obj_3_bss_7EDD8
 typedef struct {
-    u32 unk_0;  // 0 loads, 1 stores
+    u32 unk_0;  // 0 loads, 2 stores
     u32 unk_4;  // 2 loads, 1 stores
     u8 pad_8[0x2];
     s16 unk_A;  // 1 loads, 1 stores
@@ -56,10 +56,7 @@ typedef struct {
     s16 unk_26;  // 3 loads, 2 stores
     s16 unk_28;  // 2 loads, 2 stores
     u16 unk_2A;  // 1 loads, 0 stores
-    u32 unk_2C;  // 0 loads, 3 stores
-    u32 unk_30;  // 0 loads, 1 stores
-    u32 unk_34;  // 0 loads, 1 stores
-    u32 unk_38;  // 0 loads, 1 stores
+    s32 unk_2C[4];  // 0 loads, 3 stores
     u8 unk_3C;  // 12 loads, 2 stores
     u8 pad_3D[0x9];
     u8 unk_46;  // 2 loads, 1 stores

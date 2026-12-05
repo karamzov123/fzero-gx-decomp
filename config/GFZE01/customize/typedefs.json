@@ -6,5 +6,10 @@
  },
  "lbl_3_data_1A40": {
   "type": "s16"
+ },
+ "lbl_3_bss_7EDD8": {
+  "fields": {
+   "2C": "s32[4]"
+  }
  }
 }
