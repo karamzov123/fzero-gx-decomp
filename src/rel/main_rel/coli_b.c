@@ -1009,11 +1009,20 @@ typedef struct Fn_1_2A678_Dest {
     Fn_1_2A678_Values values;
 } Fn_1_2A678_Dest;
 
-/* fn_1_17098 */
-typedef struct Part {
-    u32 flags;
-    u8 pad_4[0x5c - 0x4];
-} Part;
+/* One hover corner: 4 x 0x5C at machine +0x244 (Body.parts, HoverMachine.unk_244) */
+typedef struct HoverCorner {
+    u32 flags;          /* 0x00 ground/air state (0x2 in contact) */
+    u8 pad_4[0x4];
+    Vec3 unk_8;         /* 0x08 */
+    Vec3 unk_14;        /* 0x14 */
+    Vec3 unk_20;       /* 0x20 world position, current */
+    Vec3 unk_2C;   /* 0x2C track normal 1 */
+    Vec3 unk_38;   /* 0x38 track normal 2 */
+    f32 unk_44;          /* 0x44 slope / compression */
+    u8 pad_48[0x4];
+    Vec3 unk_4C;     /* 0x4C suspension force (machine frame) */
+    f32 unk_58;      /* 0x58 suspension magnitude */
+} HoverCorner;
 
 /* fn_1_17098 */
 typedef struct Body {
@@ -1052,7 +1061,7 @@ typedef struct Body {
     u8 pad_208[0x10];
     u32 f218;
     u8 pad_21C[0x28];
-    Part parts[4];       /* 0x244 */
+    HoverCorner parts[4]; /* 0x244 */
     u8 pad_3B4[0xC8];
     u32 f47C;
     u8 pad_480[0x1];
@@ -3700,19 +3709,6 @@ typedef struct fn_1_2ABD4_Node {
 } fn_1_2ABD4_Node;
 
 /* fn_1_2AF0C */
-typedef struct HoverCorner {
-    u32 unk_0;          /* 0x00 ground/air state (0x2 in contact) */
-    u8 pad_4[0x1C];
-    Vec3 unk_20;       /* 0x20 world position, current */
-    Vec3 unk_2C;   /* 0x2C track normal 1 */
-    Vec3 unk_38;   /* 0x38 track normal 2 */
-    f32 unk_44;          /* 0x44 slope / compression */
-    u8 pad_48[0x4];
-    Vec3 unk_4C;     /* 0x4C suspension force (machine frame) */
-    f32 unk_58;      /* 0x58 suspension magnitude */
-} HoverCorner;
-
-/* fn_1_2AF0C */
 typedef struct HoverMachine {
     u8 pad_0[0x1C8];
     f32 unk_1C8;
@@ -4286,7 +4282,7 @@ void fn_1_25870(Fn_1_25870 *self);
 s32 fn_1_25A14(fn_1_25A14_Machine *m);
 void fn_1_266A8(CollisionObject *obj);
 f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3);
-f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2);
+f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2);
 void fn_1_27DE4(CollisionObject_278B8 *obj);
 s32 fn_1_27E34(Object *arg0);
 void fn_1_28184(Racer28184 *r);
@@ -6579,7 +6575,7 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 /* WARNING: compiler-diff device, not original code */
 #pragma opt_common_subs off
 
-f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
+f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
     f64 tmp_call4;
     s32 v0;
     f32 tmp___fmadds;
@@ -6604,8 +6600,8 @@ f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
     Vec3 loc_14;
     Vec3 loc_8;
     f64 t3;
-    v0 = (*(u32 *)(arg1) & 4);
-    psvec_sub((u8 *)arg1 + 20, (u8 *)arg1 + 32, &loc_2C);
+    v0 = (arg1->flags & 4);
+    psvec_sub(&arg1->unk_14, &arg1->unk_20, &loc_2C);
     lbl_8006DAEC();
     v1 = (*(f32 *)(arg0 + 508) * *(f32 *)(arg0 + 32));
     v2 = 182.04444885253906f;
@@ -6629,7 +6625,7 @@ f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
     v7 = (t3 / 1000.0);
     v11 = loc_2C.x;
     v8 = 0;
-    if (v0 == 0 && (*(u32 *)arg1 & 0x10) != 0) v8 = 1;
+    if (v0 == 0 && (arg1->flags & 0x10) != 0) v8 = 1;
     v9 = v6;
     if (v8 != 0 || *(u8 *)(arg0 + 1142) != 0) {
         v9 = 20.0f;
@@ -6646,16 +6642,16 @@ f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
                 v9 = *(f32 *)(arg0 + 40);
         }
     }
-    if (PPC_FABS(v11) < *(f32 *)(arg0 + 40)) *(u32 *)arg1 &= ~0x10;
+    if (PPC_FABS(v11) < *(f32 *)(arg0 + 40)) arg1->flags &= ~0x10;
     unk_1 = 1;
     if (v0 == 0 && !(PPC_FABS(*(f32 *)(arg0 + 508)) > (f64)0.7f)) unk_1 = 0;
     if (PPC_FABS(v11) > v9 && unk_1 != 0) {
-        *(u32 *)arg1 |= 4;
+        arg1->flags |= 4;
         if (v11 < 0.0f) v9 = -v9;
         v11 = v9;
     } else {
         if (PPC_FABS(v11) < 1.1920928955078125e-7) v11 = 0.0f;
-        *(u32 *)arg1 &= ~4;
+        arg1->flags &= ~4;
     }
     v13 = *(u32 *)arg0;
     if ((v13 & 0x03820000) != 0) v11 = 0.0f;
@@ -6670,7 +6666,7 @@ f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
         v19 = *(f32 *)(arg0 + 16);
         v31 = v11 * *(f32 *)(arg0 + 8);
         if (v19 < 0.1f && *(u8 *)(arg0 + 1142) == 0) {
-            v21 = *(u32 *)arg1;
+            v21 = arg1->flags;
             if ((v21 & 2) == 0 && (v13 & 0x40) == 0) {
                 v22 = 0.2f;
                 v23 = 1.0f;
@@ -6695,15 +6691,15 @@ f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
         else if ((v29 >> 29) & 1) v31 *= 2.0f;
         psvec_scale(&loc_14, v31, &loc_14);
         lbl_8006E1C0(&loc_14, &loc_20);
-        psvec_add(&loc_20, (u8 *)arg1 + 76, (u8 *)arg1 + 76);
-        if ((*(u32 *)arg1 & 4) != 0) v31 *= 0.6f;
+        psvec_add(&loc_20, &arg1->unk_4C, &arg1->unk_4C);
+        if ((arg1->flags & 4) != 0) v31 *= 0.6f;
         *(f32 *)((u8 *)arg0 + 1408) += v31;
     }
     lbl_8006DB30();
-    loc_8 = *(Vec3 *)((u8 *)arg1 + 76);
+    loc_8 = arg1->unk_4C;
     psvec_add(&loc_8, (u8 *)arg0 + 148, (u8 *)arg0 + 148);
     if (*(u8 *)(arg0 + 534) < 6)
-        fn_1_29044((void *)arg0, (void *)((u8 *)arg1 + 8), (void *)((u8 *)arg1 + 76));
+        fn_1_29044((void *)arg0, (void *)&arg1->unk_8, (void *)&arg1->unk_4C);
     v35 = &loc_8;
     fn_8006E2B0(v35, (Vec3 *)v35);
     if (v0 != 0 && (*(u32 *)arg0 & 0x02000000) == 0) arg2 *= *(f32 *)(arg0 + 36);
@@ -7096,7 +7092,7 @@ void fn_1_289B4(Body *p, u32 *out, void *arg2) {
     s32 i;
     s32 pending;
     u8 *base;
-    Part *part;
+    HoverCorner *part;
     u8 *base2;
     u8 *q;
     s32 allGrounded;
@@ -7136,8 +7132,8 @@ void fn_1_289B4(Body *p, u32 *out, void *arg2) {
 
     base = (u8 *)p;
     for (i = 0; i < 4; i++) {
-        part = (Part *)(base + 0x244);
-        fn_1_2A638( (Body *)(p), (Fn_1_2A638 *)(Part *)(part));
+        part = (HoverCorner *)(base + 0x244);
+        fn_1_2A638( (Body *)(p), (Fn_1_2A638 *)(HoverCorner *)(part));
         if (part->flags & 4) {
             p->parts[0].flags |= 4;
             p->parts[1].flags |= 4;
@@ -7160,7 +7156,7 @@ void fn_1_289B4(Body *p, u32 *out, void *arg2) {
     q = (u8 *)p;
     allGrounded = 1;
     for (j = 0; j < 4; j++) {
-        if (!(((Part *)(base2 + 0x244))->flags & 2)) {
+        if (!(((HoverCorner *)(base2 + 0x244))->flags & 2)) {
             allGrounded = 0;
         }
         fn_1_2A678( (Fn_1_2A678_Source *)(Body *)(p), (Fn_1_2A678_Dest *)(q + 0x3B4));
@@ -8346,7 +8342,7 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
         /* the pointer the modulated-road shape function reads */
         fn_1_14F04()->ctx = racer->unk_488[i];
         fn_1_2ABD4((void *)racer, (void *)c);
-        if (!(c->unk_0 & 2) || (modulated && !(c->unk_0 & 8) && racer->unk_1C8 > 0.0f)) {
+        if (!(c->flags & 2) || (modulated && !(c->flags & 8) && racer->unk_1C8 > 0.0f)) {
             area = fn_1_14F04();
             /* slot 4 of the query area holds no hit: the probe met no static collision */
             if (lbl_801A66CC->state.hits[4].flags == 0) {
@@ -8360,7 +8356,7 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
             }
             bit = 1 << i;
             probed |= bit;
-            if (!(c->unk_0 & 2)) {
+            if (!(c->flags & 2)) {
                 airborne |= bit;
             }
         }
@@ -8372,7 +8368,7 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
         one = 1.0f;
         for (i = 0; i < 4; i++) {
             c = &racer->unk_244[i];
-            c->unk_0 |= 0xA;
+            c->flags |= 0xA;
             c->unk_58 = zero;
             c->unk_44 = zero;
             vec_set_xyz(&c->unk_2C, zero, one, zero);
@@ -8416,7 +8412,7 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
                 result = 1;
                 c->unk_38 = up;
                 *normal = c->unk_38;
-                if (!(c->unk_0 & 8)) {
+                if (!(c->flags & 8)) {
                     c->unk_2C = up;
                     psvec_scale(&c->unk_2C, c->unk_58, &c->unk_4C);
                 }
