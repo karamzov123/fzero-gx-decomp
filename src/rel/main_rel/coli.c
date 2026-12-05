@@ -8,6 +8,7 @@
 #include "mathutil_mtxA_translate_col.h"
 #include "mathutil_vec_dot_prod.h"
 #include "psvec_set_xyz.h"
+#include "mathutil_vec_distance_sq.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "fpscr_floorf.h"
 #include "rel/main_rel/camera.h"
@@ -3833,11 +3834,8 @@ typedef struct {
     f32 height;
 } ColiVolume;
 
-/* The collision work area that lbl_801A66CC points to. */
+/* The collision state block of the work area (0x1B0 bytes in); fn_1_14F04 returns its address. */
 typedef struct {
-    u8 pad_0[0xD4];
-    Vec3 delta;
-    u8 pad_e0[0x1B0 - 0xE0];
     f32 radius;
     f32 unk_1B4;
     s32 count;
@@ -3858,6 +3856,14 @@ typedef struct {
     ColiProbe probes[4];
     ColiVolume volumes[4];
     fn_1_1C0D0_Ctx *ctx;
+} ColiState;
+
+/* The collision work area that lbl_801A66CC points to. */
+typedef struct {
+    u8 pad_0[0xD4];
+    Vec3 delta;
+    u8 pad_e0[0x1B0 - 0xE0];
+    ColiState state;
 } ColiWork;
 
 extern ColiWork *lbl_801A66CC;
@@ -3879,7 +3885,7 @@ void fn_1_14CB4(void);
 void fn_1_14D5C(char *arg0, int arg1);
 u32 fn_1_14DC4(void);
 void fn_1_14DE8(u32 index);
-u8 * fn_1_14F04(void);
+ColiState *fn_1_14F04(void);
 s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT, fn_1_14F18_Poly *poly, s32 count, u32 flags, f32 radius);
 s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius);
 s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *arg5, s32 arg6, s32 arg7, s32 arg8, Racer *racer);
@@ -3888,7 +3894,7 @@ s32 fn_1_16BA0(Vec3 *pos, f32 *ratio, s32 idx, s32 *sub, s32 strict);
 f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub);
 u32 fn_1_17098(void *arg0, u32 arg1, u32 v1, u32 arg3, u32 arg4, ColiContext *ctx, void *arg6);
 void fn_1_17920(s32 index, f32 t, void *arg1);
-s32 fn_1_17A9C(const f32 *arg0);
+s32 fn_1_17A9C(Vec3 *pos);
 int fn_1_17B5C(int a, int b, int count, f32 threshold);
 int fn_1_17C6C(int current, int next, int limit);
 void fn_1_17D5C(Node *node, u32 *acc);
@@ -4022,8 +4028,8 @@ ColiDrawFn lbl_1_data_55CC[33] = {
 };
 
 /* fzgx:begin fn_1_14F04 */
-u8 * fn_1_14F04(void) {
-    return (u8 *)&lbl_801A66CC->radius;
+ColiState *fn_1_14F04(void) {
+    return &lbl_801A66CC->state;
 }
 /* fzgx:end fn_1_14F04 */
 
@@ -4407,29 +4413,29 @@ s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *
     f32 len;
     ColiContact *h;
 
-    w = &lbl_801A66CC->hits[4];
+    w = &lbl_801A66CC->state.hits[4];
     hitPos = &w->point;
     hitNrm = &w->normal;
     best = -1;
     vis = fn_1_9D260();
-    lbl_801A66CC->unk_1C8 = 0;
-    lbl_801A66CC->total = 0;
-    lbl_801A66CC->num_volumes = 0;
-    lbl_801A66CC->flags = 0;
-    lbl_801A66CC->probes[0].mask = 0;
-    lbl_801A66CC->num_contacts = 0;
-    hit_reset(&lbl_801A66CC->hits[0]);
-    hit_reset(&lbl_801A66CC->hits[1]);
-    hit_reset(&lbl_801A66CC->hits[2]);
-    hit_reset(&lbl_801A66CC->hits[3]);
-    hit_reset(&lbl_801A66CC->hits[4]);
+    lbl_801A66CC->state.unk_1C8 = 0;
+    lbl_801A66CC->state.total = 0;
+    lbl_801A66CC->state.num_volumes = 0;
+    lbl_801A66CC->state.flags = 0;
+    lbl_801A66CC->state.probes[0].mask = 0;
+    lbl_801A66CC->state.num_contacts = 0;
+    hit_reset(&lbl_801A66CC->state.hits[0]);
+    hit_reset(&lbl_801A66CC->state.hits[1]);
+    hit_reset(&lbl_801A66CC->state.hits[2]);
+    hit_reset(&lbl_801A66CC->state.hits[3]);
+    hit_reset(&lbl_801A66CC->state.hits[4]);
     if (racer) {
-        lbl_801A66CC->radius = racer->radius;
-        lbl_801A66CC->unk_1B4 = racer->unk588;
+        lbl_801A66CC->state.radius = racer->radius;
+        lbl_801A66CC->state.unk_1B4 = racer->unk588;
     } else {
-        lbl_801A66CC->radius = 2.0f;
-        lbl_801A66CC->unk_1B4 = 0.0f;
-        lbl_801A66CC->ctx = 0;
+        lbl_801A66CC->state.radius = 2.0f;
+        lbl_801A66CC->state.unk_1B4 = 0.0f;
+        lbl_801A66CC->state.ctx = 0;
     }
     w->t = 10.0f;
     p0 = *arg0;
@@ -4488,7 +4494,7 @@ s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *
                                             poly = (u8 *)cell->polys58 + *p * 0x58;
                                         }
                                         if ((1 << bit) & 0x700) {
-                                            if (!fn_1_14F18((void *)&a, (void *)&b, (void *)&d, (void *)&t, (void *)poly, type, flags, lbl_801A66CC->radius)) {
+                                            if (!fn_1_14F18((void *)&a, (void *)&b, (void *)&d, (void *)&t, (void *)poly, type, flags, lbl_801A66CC->state.radius)) {
                                                 continue;
                                             }
                                         } else if (!ray_poly(&a, &d, poly, type, &t)) {
@@ -4572,7 +4578,7 @@ s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *
                 }
                 m = obj->scale.x < obj->scale.y ? obj->scale.x : obj->scale.y;
                 m = obj->scale.z < m ? obj->scale.z : m;
-                radius = lbl_801A66CC->radius / m;
+                radius = lbl_801A66CC->state.radius / m;
                 lbl_8006DAEC();
                 lbl_8006DD7C();
                 lbl_8006E1B0(&p0, &a);
@@ -4593,7 +4599,7 @@ s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *
                 if (sq > model->radius * model->radius) {
                     continue;
                 }
-                radius = lbl_801A66CC->radius;
+                radius = lbl_801A66CC->state.radius;
                 fn_8006E250(pp0, pa);
             }
             lbl_8006DAEC();
@@ -4672,19 +4678,19 @@ s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *
         } else {
             len = lbl_8006D0B4(dot3(&lbl_801A66CC->delta, &lbl_801A66CC->delta));
         }
-        psvec_scale(hitNrm, len, &lbl_801A66CC->hits[4].correction);
+        psvec_scale(hitNrm, len, &lbl_801A66CC->state.hits[4].correction);
     }
-    if (lbl_801A66CC->hits[3].flags || lbl_801A66CC->hits[4].flags || lbl_801A66CC->hits[0].flags) {
+    if (lbl_801A66CC->state.hits[3].flags || lbl_801A66CC->state.hits[4].flags || lbl_801A66CC->state.hits[0].flags) {
         ColiWork *w2 = lbl_801A66CC;
-        if (!w2->hits[3].flags) {
-            h = &w2->hits[4];
-        } else if (!w2->hits[4].flags) {
-            h = &w2->hits[3];
-        } else if (w2->hits[3].t < w2->hits[4].t) {
-            h = &w2->hits[3];
-            w2->hits[4].flags = 0;
+        if (!w2->state.hits[3].flags) {
+            h = &w2->state.hits[4];
+        } else if (!w2->state.hits[4].flags) {
+            h = &w2->state.hits[3];
+        } else if (w2->state.hits[3].t < w2->state.hits[4].t) {
+            h = &w2->state.hits[3];
+            w2->state.hits[4].flags = 0;
         } else {
-            h = &w2->hits[4];
+            h = &w2->state.hits[4];
         }
         *arg0 = h->point;
         *outNrm = h->normal;
@@ -5280,11 +5286,11 @@ u32 fn_1_17098(void *arg0, u32 arg1, u32 v1, u32 arg3, u32 arg4, ColiContext *ct
     if ((s32)arg4 > 1) {
         last = arg4 - 1;
         first = 1;
-        lbl_801A66CC->count = last;
+        lbl_801A66CC->state.count = last;
     } else {
         first = 0;
         last = 0;
-        lbl_801A66CC->count = 1;
+        lbl_801A66CC->state.count = 1;
     }
     for (i = first; i <= last; i++) {
         item = i;
@@ -5328,22 +5334,22 @@ u32 fn_1_17098(void *arg0, u32 arg1, u32 v1, u32 arg3, u32 arg4, ColiContext *ct
         t = range->a + (f32)(time * (range->b - range->a));
         if (currentItem != 0 && obj->unk_4C != 0 && obj->unk_4C != currentItem) continue;
         if (obj->flags & 2) continue;
-        lbl_801A66CC->index = currentItem;
-        lbl_801A66CC->segment = index;
-        lbl_801A66CC->time = time;
+        lbl_801A66CC->state.index = currentItem;
+        lbl_801A66CC->state.segment = index;
+        lbl_801A66CC->state.time = time;
         result = 0;
         if (range[item].enabledA && range[item].enabledB) result = 1;
-        lbl_801A66CC->enabled = result;
-        if (ctx && lbl_801A66CC->count == *ctx->other) {
+        lbl_801A66CC->state.enabled = result;
+        if (ctx && lbl_801A66CC->state.count == *ctx->other) {
             if (fn_1_7B054() == 0x18) {
                 if ((index >= 2 && index <= 0x1c) ||
                     (index >= 0x1f && index <= 0x33) ||
                     (index >= 0x3a && index <= 0xa3) ||
                     (index >= 0xa7 && index <= 0xb7)) {
-                    lbl_801A66CC->enabled = 0;
+                    lbl_801A66CC->state.enabled = 0;
                 }
             } else if (fn_1_7B054() != 8) {
-                lbl_801A66CC->enabled = 0;
+                lbl_801A66CC->state.enabled = 0;
             }
         }
         lbl_8006D758();
@@ -5353,9 +5359,9 @@ u32 fn_1_17098(void *arg0, u32 arg1, u32 v1, u32 arg3, u32 arg4, ColiContext *ct
             coli_dispatch(arg0, arg1, v1, obj, output, ctx, arg6, index, t);
         }
         fn_1_18B40(arg0, (void *)arg1, v1, (void *)obj, (void *)((struct Sig_fn_1_18B40_fn_1_18B40_Vec *)vector), item, ctx, arg6, t, index);
-        lbl_801A66CC->total++;
+        lbl_801A66CC->state.total++;
     }
-    lbl_801A66CC->total += missed;
+    lbl_801A66CC->state.total += missed;
     if (ctx) {
         if (ctx->result->any) {
             for (i = 0; i < ctx->result->count; i++) {
@@ -5370,25 +5376,25 @@ u32 fn_1_17098(void *arg0, u32 arg1, u32 v1, u32 arg3, u32 arg4, ColiContext *ct
         }
     }
     best = 0;
-    rec = lbl_801A66CC->contacts;
-    for (i = 0; i < lbl_801A66CC->num_contacts; i++, rec++) {
+    rec = lbl_801A66CC->state.contacts;
+    for (i = 0; i < lbl_801A66CC->state.num_contacts; i++, rec++) {
         if (rec->flags && (!best || rec->t < best->t)) best = rec;
     }
     if (best) {
-        lbl_801A66CC->hits[2] = *best;
+        lbl_801A66CC->state.hits[2] = *best;
         if (ctx) {
-            rec = lbl_801A66CC->contacts;
-            for (i = 0; i < lbl_801A66CC->num_contacts; i++, rec++) {
+            rec = lbl_801A66CC->state.contacts;
+            for (i = 0; i < lbl_801A66CC->state.num_contacts; i++, rec++) {
                 if (rec->flags && rec != best) {
-                    ctx->result->masks[lbl_801A66CC->contact_ids[i]] &= 0xFFFFFFF;
+                    ctx->result->masks[lbl_801A66CC->state.contact_ids[i]] &= 0xFFFFFFF;
                 }
             }
         }
     }
     result = 0;
     if ((v1 & 5) == 5) {
-        if (lbl_801A66CC->hits[1].flags || lbl_801A66CC->hits[2].flags) {
-            rec = &lbl_801A66CC->hits[1];
+        if (lbl_801A66CC->state.hits[1].flags || lbl_801A66CC->state.hits[2].flags) {
+            rec = &lbl_801A66CC->state.hits[1];
             i = 0;
             if (!rec->flags) {
                 i = 1;
@@ -5402,14 +5408,14 @@ u32 fn_1_17098(void *arg0, u32 arg1, u32 v1, u32 arg3, u32 arg4, ColiContext *ct
             for (; i < 2; i++, rec++) {
                 if (rec->flags && rec->t < best->t) best = rec;
             }
-            lbl_801A66CC->hits[3] = *best;
+            lbl_801A66CC->state.hits[3] = *best;
             result = 1;
         }
-    } else if ((v1 & 1) && lbl_801A66CC->hits[1].flags) {
-        lbl_801A66CC->hits[3] = lbl_801A66CC->hits[1];
+    } else if ((v1 & 1) && lbl_801A66CC->state.hits[1].flags) {
+        lbl_801A66CC->state.hits[3] = lbl_801A66CC->state.hits[1];
         result = 1;
-    } else if ((v1 & 4) && lbl_801A66CC->hits[2].flags) {
-        lbl_801A66CC->hits[3] = lbl_801A66CC->hits[2];
+    } else if ((v1 & 4) && lbl_801A66CC->state.hits[2].flags) {
+        lbl_801A66CC->state.hits[3] = lbl_801A66CC->state.hits[2];
         result = 1;
     }
     return result;
@@ -5438,81 +5444,55 @@ void fn_1_17920(s32 index, f32 t, void *arg1) {
     rec = table[index].unk_4;
     node = table[index].unk_8;
     pos = rec->unk_0 + (f32)(t * (rec->unk_4 - rec->unk_0));
-    lbl_801A66CC->unk_1C8 = 0;
-    lbl_801A66CC->total = 0;
-    lbl_801A66CC->num_volumes = 0;
-    lbl_801A66CC->flags = 0;
-    lbl_801A66CC->probes[0].mask = 0;
-    lbl_801A66CC->num_contacts = 0;
+    lbl_801A66CC->state.unk_1C8 = 0;
+    lbl_801A66CC->state.total = 0;
+    lbl_801A66CC->state.num_volumes = 0;
+    lbl_801A66CC->state.flags = 0;
+    lbl_801A66CC->state.probes[0].mask = 0;
+    lbl_801A66CC->state.num_contacts = 0;
     for (i = 0; i < 5; i++) {
-        ColiContact *r = &lbl_801A66CC->hits[i];
+        ColiContact *r = &lbl_801A66CC->state.hits[i];
         r->flags = 0;
         r->t = -1.0f;
     }
-    lbl_801A66CC->radius = 2.0f;
-    lbl_801A66CC->unk_1B4 = 0.0f;
+    lbl_801A66CC->state.radius = 2.0f;
+    lbl_801A66CC->state.unk_1B4 = 0.0f;
     lbl_8006D758();
     /* filled through a pointer: retail computes &scale before the call's other arguments */
     p = &scale.x;
     for (i = 0; i < 3; i++) {
         p[i] = 1.0f;
     }
-    lbl_801A66CC->index = 1;
+    lbl_801A66CC->state.index = 1;
     fn_1_1902C((void *)node, (void *)&scale, (void *)arg1, pos);
-    lbl_801A66CC->total++;
-    lbl_801A66CC->count = lbl_801A66CC->total > 1 ? lbl_801A66CC->total - 1 : lbl_801A66CC->total;
+    lbl_801A66CC->state.total++;
+    lbl_801A66CC->state.count = lbl_801A66CC->state.total > 1 ? lbl_801A66CC->state.total - 1 : lbl_801A66CC->state.total;
 }
 /* fzgx:end fn_1_17920 */
 
 /* fzgx:begin fn_1_17A9C */
-static inline f32 vec_dist(const f32 *a, const f32 *b)
+s32 fn_1_17A9C(Vec3 *pos)
 {
-    f32 dx = a[0];
-    f32 dy;
-    f32 dz;
-    dx -= b[0];
-    dy = a[1];
-    dy -= b[1];
-    dz = a[2];
-    dz -= b[2];
-    dx = dx * dx;
-    dx = dx + dy * dy;
-    dx = dx + dz * dz;
-    return dx;
-}
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_common_subs off
-
-s32 fn_1_17A9C(const f32 *arg0)
-{
-    s32 n;
-    ColiWork *obj = lbl_801A66CC;
-    u8 *cur;
+    ColiState *obj = &lbl_801A66CC->state;
     s32 best;
     f32 bd, d;
     s32 i;
 
-    n = obj->total;
-    if (n <= 1) {
+    if (obj->total <= 1) {
         best = 0;
     } else {
-        bd = vec_dist(arg0, &obj->probes[1].v0.x);
+        bd = mathutil_vec_distance_sq(pos, &obj->probes[1].v0);
         best = 1;
-        cur = (u8 *)obj + 0x2b0;
-        for (i = 2; i < n; i++) {
-            d = vec_dist(arg0, (const f32 *)(cur + 0x444));
+        for (i = 2; i < obj->total; i++) {
+            d = mathutil_vec_distance_sq(pos, &obj->probes[i].v0);
             if (bd > d) {
                 best = i;
                 bd = d;
             }
-            cur += 0x80;
         }
     }
     return best;
 }
-
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_17A9C */
 
 /* fzgx:begin fn_1_17B5C */
@@ -6056,18 +6036,18 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
     f32 px;
 
     if ((arg0 & 0x800000) != 0) {
-        q = &lbl_801A66CC->probes[lbl_801A66CC->total];
+        q = &lbl_801A66CC->state.probes[lbl_801A66CC->state.total];
     } else {
         q = NULL;
     }
     p = q;
     mask = a->f00 & 0x07E00C01;
-    lbl_801A66CC->unk_1C8 |= mask;
+    lbl_801A66CC->state.unk_1C8 |= mask;
     if ((a->f00 & 0x4000000) != 0) {
         ColiWork *m = lbl_801A66CC;
-        if (m->index == 1 || (m->index > 1 && m->total == 0)) {
-            if (m->total < 3) {
-                m->total = m->total + 1;
+        if (m->state.index == 1 || (m->state.index > 1 && m->state.total == 0)) {
+            if (m->state.total < 3) {
+                m->state.total = m->state.total + 1;
                 if (p != 0) {
                     p[1].mask = 0;
                     p++;
@@ -6108,8 +6088,8 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
         ay = tmp___fabs;
         px = bx * sm;
 }
-        lbl_801A66CC->unk_1DC = ax;
-        lbl_801A66CC->unk_1E0 = ay;
+        lbl_801A66CC->state.unk_1DC = ax;
+        lbl_801A66CC->state.unk_1E0 = ay;
         if (p != 0) {
             p->ax = ax;
             p->ay = ay;
@@ -6246,7 +6226,7 @@ static inline int fn_1_192E8_allowed(struct fn_1_192E8_Context *ctx,
     if (count <= index) return 0;
     if (!coli_bit(flags, side)) return 0;
     mask = 0x03E00000;
-    if (lbl_801A66CC->count == count) mask |= 0xC00;
+    if (lbl_801A66CC->state.count == count) mask |= 0xC00;
     needed = wall->unk_0 & mask;
     other = ctx->table->ids[index];
     if (needed == (needed & flags)) {
@@ -6255,28 +6235,28 @@ static inline int fn_1_192E8_allowed(struct fn_1_192E8_Context *ctx,
         }
         if (fn_1_7B054() == 0x10) {
             if (id >= 0x5F && id <= 0x79 && !(other >= 0x5F && other <= 0x79)) {
-                mode = lbl_801A66CC->index;
+                mode = lbl_801A66CC->state.index;
                 if ((mode == 1 && side == 0) || (mode == 2 && side == 1)) return 0;
             }
             return 1;
         } else if (fn_1_7B054() == 0x1C) {
             if (id >= 0x74 && id <= 0x90) {
                 if (other < 0x74) {
-                    mode = lbl_801A66CC->index;
+                    mode = lbl_801A66CC->state.index;
                     if ((mode == 1 && side == 1) || (mode == 2 && side == 0)) return 0;
                 }
                 if (other > 0x90) {
-                    mode = lbl_801A66CC->index;
+                    mode = lbl_801A66CC->state.index;
                     if ((mode == 1 && side == 0) || (mode == 2 && side == 1)) return 0;
                 }
                 return 1;
             } else if (id >= 0xA8 && id <= 0xC6) {
                 if (other < 0xA8) {
-                    mode = lbl_801A66CC->index;
+                    mode = lbl_801A66CC->state.index;
                     if ((mode == 1 && side == 0) || (mode == 2 && side == 1)) return 0;
                 }
                 if (other > 0xC6) {
-                    mode = lbl_801A66CC->index;
+                    mode = lbl_801A66CC->state.index;
                     if ((mode == 1 && side == 1) || (mode == 2 && side == 0)) return 0;
                 }
                 return 1;
@@ -6365,13 +6345,13 @@ int fn_1_192E8(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2, Vec3 *arg3,
     if (hit) {
         lbl_8006E1D8(&position, *arg5 * (0.5f * -arg8),
             0.0f, 0.0f);
-        if (lbl_801A66CC->num_volumes > 0) {
+        if (lbl_801A66CC->state.num_volumes > 0) {
             lbl_8006DAEC();
             half = 0.5f;
-            for (i = 0; i < lbl_801A66CC->num_volumes; i++) {
-                lbl_8006DBAC((void *)&lbl_801A66CC->volumes[i].mtx);
-                width = half * lbl_801A66CC->volumes[i].scale.x;
-                height = lbl_801A66CC->volumes[i].height;
+            for (i = 0; i < lbl_801A66CC->state.num_volumes; i++) {
+                lbl_8006DBAC((void *)&lbl_801A66CC->state.volumes[i].mtx);
+                width = half * lbl_801A66CC->state.volumes[i].scale.x;
+                height = lbl_801A66CC->state.volumes[i].height;
                 lbl_8006E1B0((void *)((Vec3 *)&position), (void *)((Vec3 *)&lbl_801A66CC->delta));
                 if (fabsf(lbl_801A66CC->delta.x) <= width - 0.1f &&
                     fabsf(lbl_801A66CC->delta.y) <= height) {
@@ -6394,11 +6374,11 @@ int fn_1_192E8(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2, Vec3 *arg3,
         }
         if (hit) {
             f32 zero;
-            contact = &lbl_801A66CC->contacts[lbl_801A66CC->num_contacts];
+            contact = &lbl_801A66CC->state.contacts[lbl_801A66CC->state.num_contacts];
             contact->flags = 0;
             contact->t = -1.0f;
             zero = 0.0f;
-            index_ptr = &lbl_801A66CC->contact_ids[lbl_801A66CC->num_contacts++];
+            index_ptr = &lbl_801A66CC->state.contact_ids[lbl_801A66CC->state.num_contacts++];
             contact->position = position;
             psvec_sub_scale_add(arg0, arg1, t, &position, &contact->point);
             contact->normal = normal;
@@ -6413,9 +6393,9 @@ int fn_1_192E8(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2, Vec3 *arg3,
             }
             contact->t = t;
             contact->flags = v3;
-            contact->unk_0 = lbl_801A66CC->index;
-            contact->unk_4 = lbl_801A66CC->segment;
-            contact->unk_8 = lbl_801A66CC->time;
+            contact->unk_0 = lbl_801A66CC->state.index;
+            contact->unk_4 = lbl_801A66CC->state.segment;
+            contact->unk_8 = lbl_801A66CC->state.time;
             contact->link = arg6 != 0 ? &arg6->node->links[arg6->node->index] : 0;
             *index_ptr = arg6 != 0 ? arg6->node->index : 0;
         }
@@ -6450,7 +6430,7 @@ static inline int fn_1_19AE0_match(Ctx *ctx, Seg *seg, s32 id)
     count = ctx->unk_4->unk_0;
     flags = ctx->unk_4->unk_3C[index];
     if (count <= index || !coli_bit(flags, 2)) {
-        if (lbl_801A66CC->enabled == 0) return 0;
+        if (lbl_801A66CC->state.enabled == 0) return 0;
         for (index = 0; index < count; index++) {
             flags = ctx->unk_4->unk_3C[index];
             if (coli_bit(flags, 2)) break;
@@ -6483,7 +6463,7 @@ static inline int fn_1_19AE0_allowed(Ctx *ctx, Seg *seg, s32 id)
     if (count <= index) return 0;
     if (!coli_bit(flags, 29)) return 0;
     mask = 0x03E00000;
-    if (lbl_801A66CC->count == count) mask |= 0xC00;
+    if (lbl_801A66CC->state.count == count) mask |= 0xC00;
     needed = seg->unk_0 & mask;
     other = ctx->unk_4->unk_4C[index];
     if (needed == (needed & flags)) {
@@ -6560,22 +6540,22 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
     if (ctx != NULL && fn_1_7B054() != 8) has_ctx = 1;
     lbl_8006DAEC();
     lbl_8006DF44();
-    vol = &lbl_801A66CC->volumes[lbl_801A66CC->num_volumes];
+    vol = &lbl_801A66CC->state.volumes[lbl_801A66CC->state.num_volumes];
     vol->height = seg->unk_40 > seg->unk_3C ? seg->unk_40 : seg->unk_3C;
     vol->scale = *scale;
     lbl_8006DB74(vol);
     lbl_8006E1B0((void *)arg0, (void *)&p0);
-    if (lbl_801A66CC->num_contacts > 0) {
+    if (lbl_801A66CC->state.num_contacts > 0) {
         half = 0.5f * scale->x;
-        c = lbl_801A66CC->contacts;
-        for (i = 0; i < lbl_801A66CC->num_contacts; i++, c++) {
+        c = lbl_801A66CC->state.contacts;
+        for (i = 0; i < lbl_801A66CC->state.num_contacts; i++, c++) {
             if (c->flags != 0) {
                 lbl_8006E1B0((void *)&c->position, (void *)&lbl_801A66CC->delta);
                 if (__fabsf(lbl_801A66CC->delta.x) <= half - 0.1f) {
                     y = __fabsf(lbl_801A66CC->delta.y);
                     if (y <= seg->unk_40 || y <= seg->unk_3C) {
                         if (ctx != NULL) {
-                            ctx->unk_0->unk_3C[lbl_801A66CC->contact_ids[i]] &= 0x3FFF3FFF;
+                            ctx->unk_0->unk_3C[lbl_801A66CC->state.contact_ids[i]] &= 0x3FFF3FFF;
                             if (c->flags & 0xC00) ctx->unk_0->unk_8 = 1;
                         }
                         c->flags = 0;
@@ -6590,19 +6570,19 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
     lbl_8006DB30();
     left = arg2 & 4;
     right = left;
-    up = &lbl_801A66CC->hits[1];
-    down = &lbl_801A66CC->hits[0];
+    up = &lbl_801A66CC->state.hits[1];
+    down = &lbl_801A66CC->state.hits[0];
     if (ctx != NULL) {
         u32 flags = ctx->unk_4->unk_18;
         if (flags & 0x8000) left = 0;
         if (flags & 0x4000) right = 0;
     }
     if (!(seg->unk_0 & 0x400) && !(seg->unk_0 & 0x800)) {
-        w = 0.5f + lbl_801A66CC->unk_1B4 / scale->x;
+        w = 0.5f + lbl_801A66CC->state.unk_1B4 / scale->x;
         if ((-w > p1.x && -w > p0.x) || (w < p1.x && w < p0.x)) rail = 0;
-        if (lbl_801A66CC->count > 1 && p0.y > 5.0f && p1.y > 5.0f) rail &= ~0x20000000;
+        if (lbl_801A66CC->state.count > 1 && p0.y > 5.0f && p1.y > 5.0f) rail &= ~0x20000000;
     }
-    if (fn_1_7B054() == 3 && lbl_801A66CC->segment >= 0x7C && lbl_801A66CC->segment <= 0x8B &&
+    if (fn_1_7B054() == 3 && lbl_801A66CC->state.segment >= 0x7C && lbl_801A66CC->state.segment <= 0x8B &&
         p0.y > 50.0f && p1.y > 50.0f) {
         rail &= ~0x20000000;
     }
@@ -6690,9 +6670,9 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
             }
             c->t = t;
             c->flags = 0x02000000;
-            c->unk_0 = lbl_801A66CC->index;
-            c->unk_4 = lbl_801A66CC->segment;
-            c->unk_8 = lbl_801A66CC->time;
+            c->unk_0 = lbl_801A66CC->state.index;
+            c->unk_4 = lbl_801A66CC->state.segment;
+            c->unk_8 = lbl_801A66CC->state.time;
             c->link = ctx != NULL ? &ctx->unk_0->unk_3C[ctx->unk_0->unk_0] : NULL;
         } else {
             hit = 0;
@@ -6768,17 +6748,17 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
         if (!(rail >> 31) && p0.x <= 0.0f) fn_1_1ACC0((void *)arg0, (void *)arg1, (void *)seg, (void *)scale, p0.x);
     }
     if (((rail | hit) & 0xE0000000) == 0xE0000000 && (arg2 & 0x01000004) == 0x01000004 &&
-        lbl_801A66CC->segment == 0x6B && fn_1_7B054() == 1) {
+        lbl_801A66CC->state.segment == 0x6B && fn_1_7B054() == 1) {
         v = ((PlaneOwner *)lbl_1_bss_3BE0->unk_C)->unk_508->unk_18;
         v.x -= 0.5f;
         if (arg0->x >= v.x) {
             t2 = (arg1->x - v.x) / (arg1->x - arg0->x);
             if (!fn_1_19AE0_finite(t2)) t2 = 0.0f;
             if (__fabsf(arg1->y + (f32)(t2 * (arg0->y - arg1->y)) - v.y) <= seg->unk_40) {
-                c = &lbl_801A66CC->contacts[lbl_801A66CC->num_contacts];
+                c = &lbl_801A66CC->state.contacts[lbl_801A66CC->state.num_contacts];
                 c->flags = 0;
                 c->t = -1.0f;
-                lbl_801A66CC->num_contacts++;
+                lbl_801A66CC->state.num_contacts++;
                 c->position = v;
                 psvec_sub_scale_add(arg0, arg1, t2, &delta2, &c->point);
                 vec_set_xyz(&c->normal, -1.0f, 0.0f, 0.0f);
@@ -6790,14 +6770,14 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
                 }
                 c->t = t2;
                 c->flags = 0x400;
-                c->unk_0 = lbl_801A66CC->index;
-                c->unk_4 = lbl_801A66CC->segment;
-                c->unk_8 = lbl_801A66CC->time;
+                c->unk_0 = lbl_801A66CC->state.index;
+                c->unk_4 = lbl_801A66CC->state.segment;
+                c->unk_8 = lbl_801A66CC->state.time;
                 c->link = ctx != NULL ? &ctx->unk_0->unk_3C[ctx->unk_0->unk_0] : NULL;
             }
         }
     }
-    if (lbl_801A66CC->num_volumes < 3) lbl_801A66CC->num_volumes++;
+    if (lbl_801A66CC->state.num_volumes < 3) lbl_801A66CC->state.num_volumes++;
     if (ctx != NULL) {
         u32 hit2 = hit & ~0x02000000;
         u32 seen2 = seen & ~0x02000000;
@@ -6852,7 +6832,7 @@ static inline void fn_1_1ACC0_axis_y(Vec3 *out, f32 scale)
 
 void fn_1_1ACC0(Vec3 *arg0, Vec3 *arg1, fn_1_1ACC0_Seg *arg2, f32 *arg3, f32 arg4)
 {
-    ColiContact *c = &lbl_801A66CC->hits[4];
+    ColiContact *c = &lbl_801A66CC->state.hits[4];
     s32 up = arg4 > 0.0f;
     f32 height = arg0->y - lbl_801A6D00[7];
     Vec3 a;
@@ -6884,9 +6864,9 @@ void fn_1_1ACC0(Vec3 *arg0, Vec3 *arg1, fn_1_1ACC0_Seg *arg2, f32 *arg3, f32 arg
         vec_set_xyz(&c->correction, 0.0f, 0.0f, 0.0f);
         c->t = 0.0f;
         c->flags |= 0x100;
-        c->unk_0 = lbl_801A66CC->index;
-        c->unk_4 = lbl_801A66CC->segment;
-        c->unk_8 = lbl_801A66CC->time;
+        c->unk_0 = lbl_801A66CC->state.index;
+        c->unk_4 = lbl_801A66CC->state.segment;
+        c->unk_8 = lbl_801A66CC->state.time;
         c->link = NULL;
     }
     if (0.0f >= a.y) {
@@ -6920,9 +6900,9 @@ void fn_1_1ACC0(Vec3 *arg0, Vec3 *arg1, fn_1_1ACC0_Seg *arg2, f32 *arg3, f32 arg
             flags = 0x400;
         }
         c->flags = flags;
-        c->unk_0 = lbl_801A66CC->index;
-        c->unk_4 = lbl_801A66CC->segment;
-        c->unk_8 = lbl_801A66CC->time;
+        c->unk_0 = lbl_801A66CC->state.index;
+        c->unk_4 = lbl_801A66CC->state.segment;
+        c->unk_8 = lbl_801A66CC->state.time;
         c->link = NULL;
     }
     lbl_8006DB30();
@@ -6977,7 +6957,7 @@ width = 2.5f + (f32)(0.5f * t);
 fn_8006E250(pos, (void *)&local);
 if (-5.0f < local.y && local.y < 10.0f) {
 if (-width < local.x && local.x < width) {
-lbl_801A66CC->flags |= entity->flags & 0x1E0000;
+lbl_801A66CC->state.flags |= entity->flags & 0x1E0000;
 }
 }
 }
@@ -7010,7 +6990,7 @@ static inline int fn_1_1B2A4_match(Ctx *ctx, Seg_1B2A4 *seg, s32 id)
     count = ctx->unk_4->unk_0;
     flags = ctx->unk_4->unk_3C[index];
     if (count <= index || !coli_bit(flags, 2)) {
-        if (lbl_801A66CC->enabled == 0) return 0;
+        if (lbl_801A66CC->state.enabled == 0) return 0;
         for (index = 0; index < count; index++) {
             flags = ctx->unk_4->unk_3C[index];
             if (coli_bit(flags, 2)) break;
@@ -7043,7 +7023,7 @@ static inline int fn_1_1B2A4_allowed(Ctx *ctx, Seg_1B2A4 *seg, s32 id)
     if (count <= index) return 0;
     if (!coli_bit(flags, 29)) return 0;
     mask = 0x03E00000;
-    if (lbl_801A66CC->count == count) mask |= 0xC00;
+    if (lbl_801A66CC->state.count == count) mask |= 0xC00;
     needed = seg->unk_0 & mask;
     other = ctx->unk_4->unk_4C[index];
     if (needed == (needed & flags)) {
@@ -7137,24 +7117,24 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
     has_ctx = ctx != NULL;
     lbl_8006DAEC();
     lbl_8006DF44();
-    vol = &lbl_801A66CC->volumes[lbl_801A66CC->num_volumes];
+    vol = &lbl_801A66CC->state.volumes[lbl_801A66CC->state.num_volumes];
     vol->height = seg->unk_40 > seg->unk_3C ? seg->unk_40 : seg->unk_3C;
     vol->scale = *scale;
     lbl_8006DB74(vol);
     lbl_8006E1B0((void *)arg0, (void *)&p0);
-    if (lbl_801A66CC->num_contacts > 0) {
+    if (lbl_801A66CC->state.num_contacts > 0) {
         ColiContact *c;
 
         half = 0.5f * scale->x;
-        c = lbl_801A66CC->contacts;
-        for (i = 0; i < lbl_801A66CC->num_contacts; i++, c++) {
+        c = lbl_801A66CC->state.contacts;
+        for (i = 0; i < lbl_801A66CC->state.num_contacts; i++, c++) {
             if (c->flags != 0) {
                 lbl_8006E1B0((void *)&c->position, (void *)&lbl_801A66CC->delta);
                 if (__fabsf(lbl_801A66CC->delta.x) <= half - 0.1f) {
                     y = __fabsf(lbl_801A66CC->delta.y);
                     if (y <= seg->unk_40 || y <= seg->unk_3C) {
                         if (ctx != NULL) {
-                            ctx->unk_0->unk_3C[lbl_801A66CC->contact_ids[i]] &= 0x3FFF3FFF;
+                            ctx->unk_0->unk_3C[lbl_801A66CC->state.contact_ids[i]] &= 0x3FFF3FFF;
                             if (c->flags & 0xC00) ctx->unk_0->unk_8 = 1;
                         }
                         c->flags = 0;
@@ -7188,8 +7168,8 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
     h *= scale->y;
     left = arg2 & 4;
     right = left;
-    up = &lbl_801A66CC->hits[1];
-    down = &lbl_801A66CC->hits[0];
+    up = &lbl_801A66CC->state.hits[1];
+    down = &lbl_801A66CC->state.hits[0];
     if (ctx != NULL) {
         u32 flags = ctx->unk_4->unk_18;
         if (flags & 0x8000) left = 0;
@@ -7283,9 +7263,9 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
             }
             c->t = t;
             c->flags = 0x200000;
-            c->unk_0 = lbl_801A66CC->index;
-            c->unk_4 = lbl_801A66CC->segment;
-            c->unk_8 = lbl_801A66CC->time;
+            c->unk_0 = lbl_801A66CC->state.index;
+            c->unk_4 = lbl_801A66CC->state.segment;
+            c->unk_8 = lbl_801A66CC->state.time;
             c->link = ctx != NULL ? &ctx->unk_0->unk_3C[ctx->unk_0->unk_0] : NULL;
         } else {
             hit = 0;
@@ -7330,7 +7310,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
             }
         }
     }
-    if (lbl_801A66CC->num_volumes < 3) lbl_801A66CC->num_volumes++;
+    if (lbl_801A66CC->state.num_volumes < 3) lbl_801A66CC->state.num_volumes++;
     if (ctx != NULL) {
         u32 hit2 = hit & ~0x02000000;
         u32 seen2 = seen & ~0x02000000;
@@ -7438,7 +7418,7 @@ static inline int fn_1_1C0D0_pick(fn_1_1C0D0_Ctx *ctx, fn_1_1C0D0_Wall *wall, in
     count = ctx->unk_4->unk_0;
     flags = ctx->unk_4->unk_3C[index];
     if (count <= index || !coli_bit(flags, 2)) {
-        if (lbl_801A66CC->enabled == 0) {
+        if (lbl_801A66CC->state.enabled == 0) {
             return 0;
         }
         for (index = 0; index < count; index++) {
@@ -7486,7 +7466,7 @@ static inline int fn_1_1C0D0_allowed(fn_1_1C0D0_Ctx *ctx, fn_1_1C0D0_Wall *wall,
         return 0;
     }
     mask = 0x03E00000;
-    if (lbl_801A66CC->count == count) {
+    if (lbl_801A66CC->state.count == count) {
         mask |= 0xC00;
     }
     needed = wall->unk_0 & mask;
@@ -7589,7 +7569,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
     u32 seen_rest;
 
     use_own = 0;
-    if (lbl_801A66CC->ctx != NULL && (flags & 0x01800000) == 0) {
+    if (lbl_801A66CC->state.ctx != NULL && (flags & 0x01800000) == 0) {
         use_own = 1;
     }
     mask = 0xE0000000;
@@ -7607,9 +7587,9 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
     mgr = lbl_801A66CC;
     done_left = 0;
     angle_left = 0;
-    contact1 = &mgr->hits[1];
+    contact1 = &mgr->state.hits[1];
     angle_right = 0;
-    contact0 = &mgr->hits[0];
+    contact0 = &mgr->state.hits[0];
     fn_1_1C0D0_project(a, b, &pa, &pb, scale);
 
     left = (flags & 4) && (wall->unk_0 & 0x400);
@@ -7647,7 +7627,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         mask &= ~0x20000000;
     }
 
-    ok = fn_1_1C0D0_pick(use_own ? lbl_801A66CC->ctx : ctx, wall, id);
+    ok = fn_1_1C0D0_pick(use_own ? lbl_801A66CC->state.ctx : ctx, wall, id);
 
     if (!((-0.5f > pb.x && -0.5f > pa.x) || (0.5f < pb.x && 0.5f < pa.x))) {
         t = (pb.y - h) / (pb.y - pa.y);
@@ -7708,8 +7688,8 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
                ((p.x > 0.0f && right && coli_bit(ctx->unk_4->unk_3C[ctx->unk_0->unk_0], 1)) ||
                 (p.x <= 0.0f && left && coli_bit(ctx->unk_4->unk_3C[ctx->unk_0->unk_0], 0)))) ||
               (use_own &&
-               ((p.x > 0.0f && right && coli_bit(lbl_801A66CC->ctx->unk_0->unk_3C[0], 1)) ||
-                (p.x <= 0.0f && left && coli_bit(lbl_801A66CC->ctx->unk_0->unk_3C[0], 0))))))) {
+               ((p.x > 0.0f && right && coli_bit(lbl_801A66CC->state.ctx->unk_0->unk_3C[0], 1)) ||
+                (p.x <= 0.0f && left && coli_bit(lbl_801A66CC->state.ctx->unk_0->unk_3C[0], 0))))))) {
             psvec_sub_scale_add(a, b, t, &d, &contact->point);
             if (!inside) {
                 lbl_8006DAEC();
@@ -7757,9 +7737,9 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
             }
             contact->t = t;
             contact->flags = 0x200000;
-            contact->unk_0 = lbl_801A66CC->index;
-            contact->unk_4 = lbl_801A66CC->segment;
-            contact->unk_8 = lbl_801A66CC->time;
+            contact->unk_0 = lbl_801A66CC->state.index;
+            contact->unk_4 = lbl_801A66CC->state.segment;
+            contact->unk_8 = lbl_801A66CC->state.time;
             contact->link = ctx != NULL ? &ctx->unk_0->unk_3C[ctx->unk_0->unk_0] : NULL;
             if (use_own) {
                 right = 0;
@@ -7895,35 +7875,35 @@ static inline int allowed(CollCtx *ctx, Segment *seg, s32 id, int side)
     if (count <= index) return 0;
     if (!coli_bit(flags, side)) return 0;
     mask = 0x03E00000;
-    if (lbl_801A66CC->count == count) mask |= 0xC00;
+    if (lbl_801A66CC->state.count == count) mask |= 0xC00;
     needed = seg->unk_0 & mask;
     other = ctx->unk_4->unk_4C[index];
     if (needed == (needed & flags) &&
         (ctx->unk_4->unk_1C[index] == seg || fn_1_17B5C(other, id, lbl_1_bss_3BE0->unk_8, 200.0f))) {
         if (fn_1_7B054() == 0x10) {
             if (id >= 0x5F && id <= 0x79 && !(other >= 0x5F && other <= 0x79)) {
-                mode = lbl_801A66CC->index;
+                mode = lbl_801A66CC->state.index;
                 if ((mode == 1 && side == 0) || (mode == 2 && side == 1)) return 0;
             }
             return 1;
         } else if (fn_1_7B054() == 0x1C) {
             if (id >= 0x74 && id <= 0x90) {
                 if (other < 0x74) {
-                    mode = lbl_801A66CC->index;
+                    mode = lbl_801A66CC->state.index;
                     if ((mode == 1 && side == 1) || (mode == 2 && side == 0)) return 0;
                 }
                 if (other > 0x90) {
-                    mode = lbl_801A66CC->index;
+                    mode = lbl_801A66CC->state.index;
                     if ((mode == 1 && side == 0) || (mode == 2 && side == 1)) return 0;
                 }
                 return 1;
             } else if (id >= 0xA8 && id <= 0xC6) {
                 if (other < 0xA8) {
-                    mode = lbl_801A66CC->index;
+                    mode = lbl_801A66CC->state.index;
                     if ((mode == 1 && side == 0) || (mode == 2 && side == 1)) return 0;
                 }
                 if (other > 0xC6) {
-                    mode = lbl_801A66CC->index;
+                    mode = lbl_801A66CC->state.index;
                     if ((mode == 1 && side == 1) || (mode == 2 && side == 0)) return 0;
                 }
                 return 1;
@@ -8008,8 +7988,8 @@ void fn_1_1D0CC(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *arg3, Vec3 *arg4, Col
     v0.x /= arg4->x;
     v0.y /= arg4->y;
     lbl_8006DB30();
-    second = &lbl_801A66CC->hits[1];
-    contact = &lbl_801A66CC->hits[0];
+    second = &lbl_801A66CC->state.hits[1];
+    contact = &lbl_801A66CC->state.hits[0];
     sign = bit0 ? 1.0f : -1.0f;
     psvec_sub(&v0, &v1, &d);
     inside = !(sign * ((v0.x * v0.x) + (v0.y * v0.y) - 0.25f) >= 0.0f);
@@ -8094,28 +8074,28 @@ void fn_1_1D0CC(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *arg3, Vec3 *arg4, Col
         }
         contact->t = t;
         contact->flags = bit0 ? 0x01000001 : 0x01000000;
-        contact->unk_0 = lbl_801A66CC->index;
-        contact->unk_4 = lbl_801A66CC->segment;
-        contact->unk_8 = lbl_801A66CC->time;
+        contact->unk_0 = lbl_801A66CC->state.index;
+        contact->unk_4 = lbl_801A66CC->state.segment;
+        contact->unk_8 = lbl_801A66CC->state.time;
         contact->link = arg5 != 0 ? &arg5->unk_0->unk_3C[arg5->unk_0->unk_0] : 0;
     }
     if (found != 0 && bit21 != 0) {
         course = fn_1_7B054();
         if (course == 0x21) {
-            if ((lbl_801A66CC->segment >= 20 && lbl_801A66CC->segment <= 21) || (lbl_801A66CC->segment == 19 && 0.8f <= lbl_801A66CC->time) || (lbl_801A66CC->segment == 22 && 0.32f >= lbl_801A66CC->time)) {
+            if ((lbl_801A66CC->state.segment >= 20 && lbl_801A66CC->state.segment <= 21) || (lbl_801A66CC->state.segment == 19 && 0.8f <= lbl_801A66CC->state.time) || (lbl_801A66CC->state.segment == 22 && 0.32f >= lbl_801A66CC->state.time)) {
                 angle = lbl_8006D24C(v1.y, v1.x);
-                if (angle >= 0x1800 && angle <= 0x6800) lbl_801A66CC->flags = 0x100000;
+                if (angle >= 0x1800 && angle <= 0x6800) lbl_801A66CC->state.flags = 0x100000;
             } else {
                 m = lbl_801A66CC;
-                if (lbl_801A66CC->index == 2 && ((lbl_801A66CC->segment >= 38 && m->segment <= 39) || (lbl_801A66CC->segment == 40 && 0.877f >= lbl_801A66CC->time))) {
+                if (lbl_801A66CC->state.index == 2 && ((lbl_801A66CC->state.segment >= 38 && m->state.segment <= 39) || (lbl_801A66CC->state.segment == 40 && 0.877f >= lbl_801A66CC->state.time))) {
                 angle = lbl_8006D24C(v1.y, v1.x);
-                if (angle >= 0x1800 && angle <= 0x6800) lbl_801A66CC->flags = 0x100000;
+                if (angle >= 0x1800 && angle <= 0x6800) lbl_801A66CC->state.flags = 0x100000;
                 }
             }
         } else if (course == 0x23) {
-            if (lbl_801A66CC->segment >= 91 && lbl_801A66CC->segment <= 102) {
+            if (lbl_801A66CC->state.segment >= 91 && lbl_801A66CC->state.segment <= 102) {
                 u16 uangle = lbl_8006D24C(v1.y, v1.x);
-                if (uangle >= 0x6000 && uangle <= 0xA000) lbl_801A66CC->flags = 0x100000;
+                if (uangle >= 0x6000 && uangle <= 0xA000) lbl_801A66CC->state.flags = 0x100000;
             }
         }
     }
@@ -8181,35 +8161,35 @@ static inline int fn_1_1DCD8_allowed(CollCtx *ctx, Segment_1DCD8 *seg, s32 id, i
     if (count <= index) return 0;
     if (!coli_bit(flags, side)) return 0;
     mask = 0x03E00000;
-    if (lbl_801A66CC->count == count) mask |= 0xC00;
+    if (lbl_801A66CC->state.count == count) mask |= 0xC00;
     needed = seg->unk_0 & mask;
     other = ctx->unk_4->unk_4C[index];
     if (needed == (needed & flags) &&
         (ctx->unk_4->unk_1C[index] == seg || fn_1_17B5C(other, id, lbl_1_bss_3BE0->unk_8, 200.0f))) {
         if (fn_1_7B054() == 0x10) {
             if (id >= 0x5F && id <= 0x79 && !(other >= 0x5F && other <= 0x79)) {
-                mode = lbl_801A66CC->index;
+                mode = lbl_801A66CC->state.index;
                 if ((mode == 1 && side == 0) || (mode == 2 && side == 1)) return 0;
             }
             return 1;
         } else if (fn_1_7B054() == 0x1C) {
             if (id >= 0x74 && id <= 0x90) {
                 if (other < 0x74) {
-                    mode = lbl_801A66CC->index;
+                    mode = lbl_801A66CC->state.index;
                     if ((mode == 1 && side == 1) || (mode == 2 && side == 0)) return 0;
                 }
                 if (other > 0x90) {
-                    mode = lbl_801A66CC->index;
+                    mode = lbl_801A66CC->state.index;
                     if ((mode == 1 && side == 0) || (mode == 2 && side == 1)) return 0;
                 }
                 return 1;
             } else if (id >= 0xA8 && id <= 0xC6) {
                 if (other < 0xA8) {
-                    mode = lbl_801A66CC->index;
+                    mode = lbl_801A66CC->state.index;
                     if ((mode == 1 && side == 0) || (mode == 2 && side == 1)) return 0;
                 }
                 if (other > 0xC6) {
-                    mode = lbl_801A66CC->index;
+                    mode = lbl_801A66CC->state.index;
                     if ((mode == 1 && side == 1) || (mode == 2 && side == 0)) return 0;
                 }
                 return 1;
@@ -8314,15 +8294,15 @@ void fn_1_1DCD8(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment_1DCD8 *arg3, Vec3 *arg
     v0.x /= arg4->x;
     v0.y /= arg4->y;
     lbl_8006DB30();
-    second = &lbl_801A66CC->hits[1];
-    contact = &lbl_801A66CC->hits[0];
+    second = &lbl_801A66CC->state.hits[1];
+    contact = &lbl_801A66CC->state.hits[0];
     sign = closed ? 1.0f : -1.0f;
     psvec_sub(&v0, &v1, &d);
     inside = !(sign * (fn_1_1DCD8_dot2(&v0, &v0) - 0.25f) >= 0.0f);
     if (inside) edge = 0;
     ok[0] = fn_1_1DCD8_allowed(arg5, arg3, arg7, 2);
     if (flat) {
-        radius = 0.5f + (10.0f * (lbl_801A66CC->unk_1B4 / arg4->x)) * (0.1f - arg4->y / arg4->x);
+        radius = 0.5f + (10.0f * (lbl_801A66CC->state.unk_1B4 / arg4->x)) * (0.1f - arg4->y / arg4->x);
         if (arg2 & 0x80000) {
             lbl_8006D5A4(&v0_world, &v1_world, &q, 0.5f);
         } else if (arg2 & 0x40000) {
@@ -8468,9 +8448,9 @@ void fn_1_1DCD8(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment_1DCD8 *arg3, Vec3 *arg
         }
         target->t = t;
         target->flags = closed ? 0x00800001 : 0x00800000;
-        target->unk_0 = lbl_801A66CC->index;
-        target->unk_4 = lbl_801A66CC->segment;
-        target->unk_8 = lbl_801A66CC->time;
+        target->unk_0 = lbl_801A66CC->state.index;
+        target->unk_4 = lbl_801A66CC->state.segment;
+        target->unk_8 = lbl_801A66CC->state.time;
         target->link = arg5 != 0 ? &arg5->unk_0->unk_3C[arg5->unk_0->unk_0] : 0;
     }
     if (arg5 != 0) {
@@ -8567,35 +8547,35 @@ static inline int fn_1_1EBD4_allowed(Ctx *ctx, Segment *seg, int id, int side)
     if (count <= index) return 0;
     if (!coli_bit(flags, side)) return 0;
     mask = 0x03E00000;
-    if (lbl_801A66CC->count == count) mask |= 0xC00;
+    if (lbl_801A66CC->state.count == count) mask |= 0xC00;
     other = ctx->unk_4->unk_4C[index];
     needed = seg->unk_0 & mask;
     if (needed == (needed & flags)) {
         if (ctx->unk_4->unk_1C[index] == seg || fn_1_17B5C(other, id, lbl_1_bss_3BE0->unk_8, 200.0f)) {
             if (fn_1_7B054() == 0x10) {
                 if (id >= 0x5F && id <= 0x79 && !(other >= 0x5F && other <= 0x79)) {
-                    mode = lbl_801A66CC->index;
+                    mode = lbl_801A66CC->state.index;
                     if ((mode == 1 && side == 0) || (mode == 2 && side == 1)) return 0;
                 }
                 return 1;
             } else if (fn_1_7B054() == 0x1C) {
                 if (id >= 0x74 && id <= 0x90) {
                     if (other < 0x74) {
-                        mode = lbl_801A66CC->index;
+                        mode = lbl_801A66CC->state.index;
                         if ((mode == 1 && side == 1) || (mode == 2 && side == 0)) return 0;
                     }
                     if (other > 0x90) {
-                        mode = lbl_801A66CC->index;
+                        mode = lbl_801A66CC->state.index;
                         if ((mode == 1 && side == 0) || (mode == 2 && side == 1)) return 0;
                     }
                     return 1;
                 } else if (id >= 0xA8 && id <= 0xC6) {
                     if (other < 0xA8) {
-                        mode = lbl_801A66CC->index;
+                        mode = lbl_801A66CC->state.index;
                         if ((mode == 1 && side == 0) || (mode == 2 && side == 1)) return 0;
                     }
                     if (other > 0xC6) {
-                        mode = lbl_801A66CC->index;
+                        mode = lbl_801A66CC->state.index;
                         if ((mode == 1 && side == 1) || (mode == 2 && side == 0)) return 0;
                     }
                     return 1;
@@ -8610,13 +8590,13 @@ static inline int fn_1_1EBD4_allowed(Ctx *ctx, Segment *seg, int id, int side)
 
 static inline void fn_1_1EBD4_slip(ColiWork *g)
 {
-    s32 n = g->segment;
+    s32 n = g->state.segment;
     if ((n >= 0x1E && n <= 0x45) ||
-        (n == 0x5C && 0.5f <= g->time) ||
-        (n >= 0x5D && g->segment <= 0x60) ||
-        (n == 0x61 && 0.5f >= g->time) ||
-        (n >= 0x78 && g->segment <= 0x8B)) {
-        g->flags = 0x80000;
+        (n == 0x5C && 0.5f <= g->state.time) ||
+        (n >= 0x5D && g->state.segment <= 0x60) ||
+        (n == 0x61 && 0.5f >= g->state.time) ||
+        (n >= 0x78 && g->state.segment <= 0x8B)) {
+        g->state.flags = 0x80000;
     }
 }
 
@@ -8681,10 +8661,10 @@ void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx
     quarter = 0.25f;
     near = arg2 & 0x02000000;
     zero = 0.0f;
-    radius = lbl_801A66CC->unk_1DC;
-    width = lbl_801A66CC->unk_1E0;
+    radius = lbl_801A66CC->state.unk_1DC;
+    width = lbl_801A66CC->state.unk_1E0;
     for (side = 0; side <= 1; side++) {
-        c = &lbl_801A66CC->hits[1];
+        c = &lbl_801A66CC->state.hits[1];
         found = 0;
         lbl_8006DAEC();
         off = radius * (side == 0 ? 0.5f : -0.5f);
@@ -8750,9 +8730,9 @@ void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx
             }
             c->t = t;
             c->flags = kind;
-            c->unk_0 = lbl_801A66CC->index;
-            c->unk_4 = lbl_801A66CC->segment;
-            c->unk_8 = lbl_801A66CC->time;
+            c->unk_0 = lbl_801A66CC->state.index;
+            c->unk_4 = lbl_801A66CC->state.segment;
+            c->unk_8 = lbl_801A66CC->state.time;
             c->link = ctx != NULL ? &ctx->unk_0->unk_3C[ctx->unk_0->unk_0] : NULL;
             hits |= 0x80000000 >> side;
         }
@@ -8762,7 +8742,7 @@ void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx
     zero = 0.0f;
     down = -0.5f * width;
     for (side2 = 2; side2 <= 3; side2++) {
-        c = &lbl_801A66CC->hits[1];
+        c = &lbl_801A66CC->state.hits[1];
         found2 = 0;
         lbl_8006DAEC();
         if (side2 == 3) mathutil_mtxA_rotate_z(COLI_DEG_TO_S16(180.0f));
@@ -8812,9 +8792,9 @@ void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx
                 }
                 c->t = t2;
                 c->flags = kind;
-                c->unk_0 = lbl_801A66CC->index;
-                c->unk_4 = lbl_801A66CC->segment;
-                c->unk_8 = lbl_801A66CC->time;
+                c->unk_0 = lbl_801A66CC->state.index;
+                c->unk_4 = lbl_801A66CC->state.segment;
+                c->unk_8 = lbl_801A66CC->state.time;
                 c->link = ctx != NULL ? &ctx->unk_0->unk_3C[ctx->unk_0->unk_0] : NULL;
                 hits |= 0x80000000 >> side2;
             }
