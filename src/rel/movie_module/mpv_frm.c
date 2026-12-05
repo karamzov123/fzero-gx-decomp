@@ -7,18 +7,12 @@ extern s32 fn_12_A660(void *movie, s32 code);
 extern int MPV_GoNextDelimSj(SJ *sj);
 extern int MPV_MoveChunk(SJ *sj, int count, int size);
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off for fn_12_A7B0 (16 diff lines without it). */
-#pragma opt_propagation off
 void fn_12_A7B0(void *movie, SJ *sj) {
-    s32 tmp_fn_12_A660;
-    void *movie_local = movie;
+    struct MPVContext_u1 *mpv = movie;
     u32 state;
-    s32 lab_t1;
 
-    if (fn_12_CAB4(movie_local)) {
-        lab_t1 = 0xFF03020A;
-        tmp_fn_12_A660 = fn_12_A660(0, lab_t1);
-        tmp_fn_12_A660;
+    if (fn_12_CAB4(mpv)) {
+        fn_12_A660(0, 0xFF03020A);
         return;
     }
 
@@ -38,11 +32,8 @@ void fn_12_A7B0(void *movie, SJ *sj) {
         }
     }
 
-    lab_t1 = state;
-    tmp_fn_12_A660 = fn_12_A660(movie_local, lab_t1);
-    tmp_fn_12_A660;
+    fn_12_A660(mpv, state);
 }
-#pragma opt_propagation reset
 
 /* --- rel/movie_module/fn_12_A858.c --- */
 typedef struct SJ_u1 SJ_u1;
