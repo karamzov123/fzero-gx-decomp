@@ -3,6 +3,7 @@
 #include "psvec.h"
 #include "dolphin/hw_regs.h"
 #include "dolphin/gx.h"
+#include "dolphin/GXVert.h"
 #include "game/vec3.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_vec_cross_prod.h"
@@ -422,17 +423,6 @@ void fn_1_56D4C(ShadowMap *entry) {
     if (target->flags & 0x8000) {
         entry->alpha = 1.0f;
     }
-}
-
-static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
-}
-
-static inline void GXTexCoord2f32(f32 s, f32 t) {
-    GXWGFifo.f32 = s;
-    GXWGFifo.f32 = t;
 }
 
 void fn_1_571E8(ShadowQuad *quad) {
