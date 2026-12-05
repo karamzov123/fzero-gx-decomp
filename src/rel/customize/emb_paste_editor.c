@@ -1068,9 +1068,8 @@ void fn_3_CE94(s16 arg3) {
     char buffer[256];
     u32 color0, color1, color2;
 
-    /* WARNING: compiler-diff device, not original code: one-field carrier keeps x0 a variable (22 diff lines without) */
-    struct { s32 value; } x0;
     s32 y0, y1, y2;
+    s32 x0;
     s32 x1;
     u8 *slot;
     s32 t0;
@@ -1158,13 +1157,13 @@ void fn_3_CE94(s16 arg3) {
             dy0 = 0;
             fn_1_4955C(0.5f, 0.5f);
         }
-        x0.value = v0 + 40;
+        x0 = v0 + 40;
         y0 = dy0;
-        fn_1_496FC(x0.value, (y0 + 219));
+        fn_1_496FC(x0, (y0 + 219));
         fn_1_4AE0C(fzgx_format, fzgx_text_240[lbl_801A66B4]);
-        fn_1_496FC(x0.value, (y0 + 244));
+        fn_1_496FC(x0, (y0 + 244));
         fn_1_4AE0C(fzgx_format, fzgx_text_27C[lbl_801A66B4]);
-        fn_1_496FC(x0.value, (y0 + 269));
+        fn_1_496FC(x0, (y0 + 269));
         fn_1_4AE0C(fzgx_format, fzgx_text_2B8[lbl_801A66B4]);
         if (lbl_801A66B4 != 5) fn_1_4955C(0.5416666865348816f, 0.5416666865348816f);
         else fn_1_4955C(0.4583333432674408f, 0.4583333432674408f);
@@ -1633,13 +1632,10 @@ void fn_3_D9A0(void) {
             loc_8.scale_x = (0.921875f * n) / d;
         }
         {
-            /* WARNING: compiler-diff device, not original code: one-field carrier keeps the numerator a variable (18 diff lines without) */
-            struct { s32 value; } numerator;
-            numerator.value = fade - v67;
-            cn = clamp15(numerator.value);
+            cn = clamp15(fade - v67);
             d = 15 - v67;
             cd = clamp15(d);
-            v40 = (numerator.value * (s32)v66) / (f32)d;
+            v40 = ((fade - v67) * (s32)v66) / (f32)d;
             loc_8.scale_y = (0.9375f * cn) / cd;
             *(u16 *)((u8 *)&loc_8 + 0x28) = (u16)v40;
         }
@@ -2872,7 +2868,18 @@ typedef struct {
     f32 unk_1C4;
 } EditorConsts;
 
-extern struct InputState lbl_1_bss_9F8;
+#include "game/pad.h"
+
+/* lbl_1_bss_9F8: one 0x14-byte button record per pad */
+struct fn_3_FD30_Pad {
+    u16 unk_0;
+    u8 pad_2[0x6];
+    u16 unk_8;
+    u8 pad_A[0x6];
+    u16 unk_10;
+    u16 unk_12;
+};
+extern struct fn_3_FD30_Pad lbl_1_bss_9F8[4];
 extern PasteSlot lbl_3_bss_7EE40;
 extern u32 lbl_3_rodata_288[60];
 
@@ -2945,30 +2952,23 @@ static inline void initialize_entry(PasteSlot *slot, EditorSave *state, u8 *char
 }
 
 void fn_3_FD30(void) {
-    /* WARNING: compiler-diff device, not original code: one-field carrier for the editor state pointer (60 diff lines without) */
-    struct { EditorSave *value; } pw;
-#define p pw.value
     const EditorConsts *c;
     u32 sel;
     s32 next;
     u32 idx;
     s16 i;
     s16 count;
-    /* WARNING: compiler-diff device, not original code: one-field carrier for the stepped input pointer */
-    struct { struct InputState *base; } input;
 
     c = (const EditorConsts *)lbl_3_rodata_288;
-    p = &lbl_3_bss_7EDD8;
     lbl_3_bss_9F665__fzgx_offset_3 += (0.00999999978f);
 
-    if ((lbl_1_bss_9F8.unk_8[p->unk_14].unk_0 >> 4) & 1) {
-        p->unk_10 = p->unk_C;
-        p->unk_C = 0x1000000;
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 4)) {
+        lbl_3_bss_7EDD8.unk_10 = lbl_3_bss_7EDD8.unk_C;
+        lbl_3_bss_7EDD8.unk_C = 0x1000000;
         lbl_3_bss_9F665__fzgx_offset_7 = lbl_3_bss_9F640;
     }
 
-    input.base = &lbl_1_bss_9F8;
-    if ((input.base->unk_12[p->unk_14].unk_0 & 1) || ((input.base = (struct InputState *)((u8 *)input.base + p->unk_14 * sizeof(struct InputEntry))), (input.base->unk_10[0].unk_0 & 1))) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_10, 0)) {
         sel = (u8)(lbl_3_bss_7EDD8.unk_15);
         next = sel - 1;
         lbl_3_bss_7EDD8.unk_15 = CLAMP(next, 0, 3);
@@ -2978,7 +2978,7 @@ void fn_3_FD30(void) {
         }
     }
 
-    if (((lbl_1_bss_9F8.unk_12[p->unk_14].unk_0 >> 1) & 1) || ((lbl_1_bss_9F8.unk_10[p->unk_14].unk_0 >> 1) & 1)) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_10, 1)) {
         sel = (u8)(lbl_3_bss_7EDD8.unk_15);
         next = sel + 1;
         lbl_3_bss_7EDD8.unk_15 = CLAMP(next, 0, 3);
@@ -2988,24 +2988,13 @@ void fn_3_FD30(void) {
         }
     }
 
-    {
-        struct { f32 result; f32 value; } blend;
-        blend.value = lbl_3_bss_9F665__fzgx_offset_3;
-        if (blend.value < (0.0f)) {
-            blend.result = (0.0f);
-        } else if (blend.value > (1.0f)) {
-            blend.result = (1.0f);
-        } else {
-            blend.result = blend.value;
-        }
-        lbl_3_bss_9F665__fzgx_offset_3 = blend.result;
-    }
+    lbl_3_bss_9F665__fzgx_offset_3 = CLAMP(lbl_3_bss_9F665__fzgx_offset_3, 0.0f, 1.0f);
 
     if (lbl_3_bss_7EE40.e[lbl_3_bss_7EDD8.unk_15].flags & 0x80000000) {
         lbl_3_bss_7EDD8.unk_1C = lbl_3_bss_7EE40.e[lbl_3_bss_7EDD8.unk_15].unk_0;
     }
 
-    if ((lbl_1_bss_9F8.unk_8[p->unk_14].unk_0 >> 8) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8)) {
         fn_1_A2D84(0xA9010100);
         fn_80008BEC(&lbl_3_bss_87040, 0, 0x8180);
         idx = lbl_3_bss_7EDD8.unk_15;
@@ -3024,14 +3013,14 @@ void fn_3_FD30(void) {
         }
     }
 
-    if (((lbl_1_bss_9F8.unk_8[p->unk_14].unk_0 >> 11) & 1) && fn_3_11930() != 0) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 11) && fn_3_11930() != 0) {
         fn_1_A2D84(0xA9010200);
         lbl_3_bss_7EDD8.unk_C = 0x400000;
         lbl_3_bss_9F690__fzgx_offset_24 = 1;
         lbl_3_bss_7EDCC__fzgx_offset_A = 1;
     }
 
-    if ((lbl_1_bss_9F8.unk_8[p->unk_14].unk_0 >> 9) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 9)) {
         fn_1_A2D84(0xA9010200);
         lbl_3_bss_7EDD8.unk_C = 0x400000;
         lbl_3_bss_9F690__fzgx_offset_24 = 1;
@@ -3042,7 +3031,7 @@ void fn_3_FD30(void) {
         }
     }
 
-    if ((lbl_1_bss_9F8.unk_8[p->unk_14].unk_0 >> 10) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 10)) {
         if (lbl_3_bss_7EE40.e[lbl_3_bss_7EDD8.unk_15].flags & 0x80000000) {
             if ((lbl_3_bss_7EDD8.unk_10 & 0x20000000) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
                 lbl_3_bss_7EE40.unk_7 = count_used(&lbl_3_bss_7EE40);
@@ -3194,51 +3183,45 @@ void fn_3_10260(void) {
 #include "types.h"
 #include "rel/customize/emb_paste_editor.h"
 
-struct InputEntry { u16 unk_0; u8 pad_2[0x12]; };
-struct InputState {
- union {
-  struct { u8 pad8[8]; struct InputEntry unk_8[1]; };
-  struct { u8 pad10[0x10]; struct InputEntry unk_10[1]; };
-  struct { u8 pad12[0x12]; struct InputEntry unk_12[1]; };
- };
+#include "game/pad.h"
+
+/* lbl_1_bss_9F8: one 0x14-byte button record per pad */
+struct fn_3_104C4_Pad {
+ u16 unk_0;
+ u8 pad_2[0x6];
+ u16 unk_8;
+ u8 pad_A[0x6];
+ u16 unk_10;
+ u16 unk_12;
 };
-extern struct InputState lbl_1_bss_9F8;
+extern struct fn_3_104C4_Pad lbl_1_bss_9F8[4];
 extern void fn_1_A2D84(u32);
 extern void fn_80008BEC(void *, int, u32);
-/* WARNING: compiler-diff device, not original code: opt_pointer_analysis on (base-register order differs without: 6 diff lines) */
-#pragma opt_pointer_analysis on
 static inline void finish(Obj_3_bss_7EDD8 *q, u32 state) {
  q->unk_10 = q->unk_C;
  q->unk_C = state;
  lbl_3_bss_7EDD8.unk_18 = 0;
 }
 void fn_3_104C4(void) {
- Obj_3_bss_7EDD8 *p;
- u16 v;
  u32 index;
  u8 *slot;
  u32 state;
- p = (Obj_3_bss_7EDD8 *)&lbl_3_bss_7EDD8;
- if ((((struct InputEntry *)(lbl_1_bss_9F8.unk_12))[index = p->unk_14].unk_0 & 1) ||
-     (lbl_1_bss_9F8.unk_10[index].unk_0 & 1)) {
+ if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_10, 0)) {
   if ((s32)lbl_3_bss_7EDD8.unk_18 == 0) fn_1_A2D84(0xA9010000);
   lbl_3_bss_7EDD8.unk_18 = 1;
  }
- if (((((struct InputEntry *)(lbl_1_bss_9F8.unk_12))[index = p->unk_14].unk_0 >> 1) & 1) ||
-     ((lbl_1_bss_9F8.unk_10[index].unk_0 >> 1) & 1)) {
+ if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_10, 1)) {
   if ((s32)lbl_3_bss_7EDD8.unk_18 == 1) fn_1_A2D84(0xA9010000);
   lbl_3_bss_7EDD8.unk_18 = 0;
  }
- v = lbl_1_bss_9F8.unk_8[p->unk_14].unk_0;
- if (((v >> 9) & 1) || (((v >> 8) & 1) && (s32)lbl_3_bss_7EDD8.unk_18 == 0)) {
-  /* WARNING: compiler-diff device, not original code: volatile reload of the input selector (165 diff lines without, with or without PAD_BIT) */
-  if ((lbl_1_bss_9F8.unk_8[*(volatile u8 *)&p->unk_14].unk_0 >> 8) & 1) /* Retail reloads the input selector. */
+ if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 9) || (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8) && (s32)lbl_3_bss_7EDD8.unk_18 == 0)) {
+  if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8))
    fn_1_A2D84(0xA9010100);
   else fn_1_A2D84(0xA9010200);
   lbl_3_bss_7EDD8.unk_18 = 0;
   lbl_3_bss_7EDD8.unk_C = 0x40000000;
  }
- if (((lbl_1_bss_9F8.unk_8[p->unk_14].unk_0 >> 8) & 1) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
+ if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
   fn_1_A2D84(0xA9010100);
   slot = (u8 *)&lbl_3_bss_7EE40;
   index = lbl_3_bss_7EDD8.unk_15;
@@ -3250,7 +3233,6 @@ void fn_3_104C4(void) {
   finish(&lbl_3_bss_7EDD8, 0x40000000);
  }
 }
-#pragma opt_pointer_analysis reset
 /* fzgx:end fn_3_104C4 */
 
 /* fzgx:begin fn_3_106FC noprologue */
@@ -3577,14 +3559,16 @@ void fn_3_106FC(void) {
 
 /* fzgx:begin fn_3_10B68 noprologue */
 #include "types.h"
+#include "game/pad.h"
 
-struct fn_3_10B68_lbl_1_bss_9F8_12_E20 {
+/* lbl_1_bss_9F8: one 0x14-byte button record per pad */
+struct fn_3_10B68_Pad {
     u16 unk_0;
-    u8 pad_2[0x12];
-};
-struct fn_3_10B68_lbl_1_bss_9F8_8_E20 {
-    u16 unk_0;
-    u8 pad_2[0x12];
+    u8 pad_2[0x6];
+    u16 unk_8;
+    u8 pad_A[0x6];
+    u16 unk_10;
+    u16 unk_12;
 };
 struct fn_3_10B68_lbl_3_bss_7EDD8 {
     u8 pad_0[0x14];
@@ -3592,49 +3576,34 @@ struct fn_3_10B68_lbl_3_bss_7EDD8 {
     u8 unk_15;
     u8 pad_16[0x2];
     u32 unk_18;
-};
-struct fn_3_10B68_lbl_1_bss_9F8 {
-    union {
-        struct { u8 pad_view_unk_8[0x8]; struct fn_3_10B68_lbl_1_bss_9F8_8_E20 unk_8[1]; };
-        struct { u8 pad_view_unk_12[0x12]; struct fn_3_10B68_lbl_1_bss_9F8_12_E20 unk_12[1]; };
-    };
+    u8 pad_1C[0x10];
+    u32 unk_2C[4];
 };
 
-extern struct fn_3_10B68_lbl_1_bss_9F8 lbl_1_bss_9F8;
+extern struct fn_3_10B68_Pad lbl_1_bss_9F8[4];
 extern struct fn_3_10B68_lbl_3_bss_7EDD8 lbl_3_bss_7EDD8;
 extern void fn_1_A2D84(u32);
 
-/* WARNING: compiler-diff device, not original code: opt_pointer_analysis on (base-register order differs without: 6 diff lines) */
-#pragma opt_pointer_analysis on
 void fn_3_10B68(void) {
-    struct fn_3_10B68_lbl_3_bss_7EDD8 *p_lbl_3_bss_7EDD8;
-    u16 v0;
-    void * v1;
-    p_lbl_3_bss_7EDD8 = (struct fn_3_10B68_lbl_3_bss_7EDD8 *)&lbl_3_bss_7EDD8;
-    if ((((struct fn_3_10B68_lbl_1_bss_9F8_12_E20 *)(lbl_1_bss_9F8.unk_12))[p_lbl_3_bss_7EDD8->unk_14].unk_0 & 0x1) != 0) {
-    p_lbl_3_bss_7EDD8->unk_18 = 1;
-    fn_1_A2D84(0xA9010000);
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 0)) {
+        lbl_3_bss_7EDD8.unk_18 = 1;
+        fn_1_A2D84(0xA9010000);
     }
-    if (((((struct fn_3_10B68_lbl_1_bss_9F8_12_E20 *)(lbl_1_bss_9F8.unk_12))[p_lbl_3_bss_7EDD8->unk_14].unk_0 >> 1) & 0x1) != 0) {
-    lbl_3_bss_7EDD8.unk_18 = 0;
-    fn_1_A2D84(0xA9010000);
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 1)) {
+        lbl_3_bss_7EDD8.unk_18 = 0;
+        fn_1_A2D84(0xA9010000);
     }
-    v0 = lbl_1_bss_9F8.unk_8[p_lbl_3_bss_7EDD8->unk_14].unk_0;
-    if (((v0 >> 9) & 0x1) != 0 || (((v0 >> 8) & 0x1) != 0 && (s32)lbl_3_bss_7EDD8.unk_18 == 0)) {
-    if (((lbl_1_bss_9F8.unk_8[(*(u8 *)&p_lbl_3_bss_7EDD8->unk_14)].unk_0 >> 8) & 0x1) != 0) {
-    fn_1_A2D84((0xA9010000 + 256));
-    } else {
-    fn_1_A2D84((0xA9010000 + 512));
-    }
-    v1 = (((u8 *)&lbl_3_bss_7EDD8 + (lbl_3_bss_7EDD8.unk_15 << 2)));
-    *(u32 *)((u8 *)v1 + 44) = 0;
-    } else {
-    if ((((*(((*(u8 *)&p_lbl_3_bss_7EDD8->unk_14)) + lbl_1_bss_9F8.unk_8)).unk_0 >> 8) & 0x1) != 0 && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
-    fn_1_A2D84((0xA9010000 + 256));
-    }
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 9) || (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8) && (s32)lbl_3_bss_7EDD8.unk_18 == 0)) {
+        if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8)) {
+            fn_1_A2D84(0xA9010100);
+        } else {
+            fn_1_A2D84(0xA9010200);
+        }
+        lbl_3_bss_7EDD8.unk_2C[lbl_3_bss_7EDD8.unk_15] = 0;
+    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
+        fn_1_A2D84(0xA9010100);
     }
 }
-#pragma opt_pointer_analysis reset
 /* fzgx:end fn_3_10B68 */
 
 /* fzgx:begin fn_3_10CB8 noprologue */
@@ -4112,11 +4081,23 @@ static void fzgx_data_layout_lbl_3_data_1A40(void) {
 
 #define SLOT_SIZE sizeof(PasteSlot)
 
+static inline s16 fn_3_113AC_CountUsed(PasteSlot *slot) {
+    s16 count;
+    s16 i;
+
+    count = 0;
+    for (i = 0; i < 4; i++) {
+        if (slot->unk_20[i].unk_4 & 0x80000000) {
+            count++;
+        }
+    }
+    return count;
+}
+
+
 void fn_3_113AC(void) {
     s32 idx;
-    /* WARNING: compiler-diff device, not original code: one-field carriers for count/i (12 diff lines without) */
-    struct { s16 value; } count;
-    struct { s16 value; } i;
+    s16 count;
     u8 j;
     u16 v;
     u16 *btn;
@@ -4186,14 +4167,9 @@ void fn_3_113AC(void) {
         }
     } else if (lbl_3_bss_7EDCC__fzgx_offset_8 == 0) {
         fn_80008BA8(&lbl_3_bss_87040, &lbl_3_bss_7EDC0.unk_0[lbl_3_bss_7EDD8.unk_46], SLOT_SIZE);
-        count.value = 0;
-        for (i.value = count.value; i.value < 4; i.value++) {
-            if (lbl_3_bss_7EE40.unk_20[i.value].unk_4 & 0x80000000) {
-                count.value++;
-            }
-        }
-        lbl_3_bss_7EDC0.unk_0[lbl_3_bss_7EDD8.unk_46].unk_7 = count.value;
-        lbl_3_bss_7EE40.unk_7 = count.value;
+        count = fn_3_113AC_CountUsed(&lbl_3_bss_7EE40);
+        lbl_3_bss_7EDC0.unk_0[lbl_3_bss_7EDD8.unk_46].unk_7 = count;
+        lbl_3_bss_7EE40.unk_7 = count;
         for (j = 0; j < 4; j++) {
             fn_80008BA8(&lbl_3_bss_7EDC0.unk_0[lbl_3_bss_7EDD8.unk_46].unk_20[j], &lbl_3_bss_7EE40.unk_20[j],
                         sizeof(PasteEntry));
@@ -4246,23 +4222,20 @@ void fn_3_1180C(void) {
 
 
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off keeps the addi+lhzx pad read (6-16 diff lines for every pragma-free spelling tried) */
-#pragma opt_propagation off
+#include "game/pad.h"
+
 void fn_3_118BC(void) {
     u16 *p;
-    u32 v;
 
     fn_3_11A38();
-    p = (((u16 *)&lbl_1_bss_9F8));
-    p += 4;
-    v = (p)[lbl_3_bss_7EDD8.unk_14 * 10];
-    if (((v >> 4) & 1) || ((v >> 9) & 1)) {
+    /* lbl_1_bss_9F8 is four 0x14-byte pad records; step over the button words (10 u16 per record). */
+    p = &lbl_1_bss_9F8.unk_8;
+    if (PAD_BIT(p[lbl_3_bss_7EDD8.unk_14 * 10], 4) || PAD_BIT(p[lbl_3_bss_7EDD8.unk_14 * 10], 9)) {
         fn_1_A2D84(0xa9010200);
         lbl_3_bss_7EDD8.unk_C = lbl_3_bss_7EDD8.unk_10;
         lbl_3_bss_7EDD8.unk_10 = 0x1000000;
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_3_118BC */
 
 /* fzgx:begin fn_3_11930 */
