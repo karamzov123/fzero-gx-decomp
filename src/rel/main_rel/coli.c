@@ -8899,12 +8899,22 @@ u32 fn_1_1FC98(void *pos, u32 mask) {
 
 /* fzgx:begin fn_1_1FDB0 */
 static inline f32 fn_1_1FDB0_squared_length(f32 x, f32 y, f32 z) {
- /* WARNING: compiler-diff device, not original code */
- struct { f32 value; } result;
- result.value = x*x;
- result.value += y*y;
- result.value += z*z;
- return result.value;
+ f32 result;
+ result = x*x;
+ result += y*y;
+ result += z*z;
+ return result;
+}
+
+static inline f32 fn_1_1FDB0_len_sq(struct Vec *v) {
+ f32 r, x, y, z;
+ x = v->x;
+ y = v->y;
+ z = v->z;
+ r = x*x;
+ r += y*y;
+ r += z*z;
+ return r;
 }
 
 static inline BOOL fn_1_1FDB0_finite(f32 v) {
@@ -8946,11 +8956,11 @@ f32 fn_1_1FDB0(struct fn_1_1FDB0_Arg0 *arg0, struct fn_1_1FDB0_Arg1 *arg1, struc
   psvec_scale(&d,t,&lbl_801A66CC->delta);
   psvec_add(&a,&lbl_801A66CC->delta,&a);
   psvec_add(arg1,&lbl_801A66CC->delta,arg3);
-  return lbl_8006D0B4(fn_1_1FDB0_squared_length(a.x,a.y,a.z));
+  return lbl_8006D0B4(fn_1_1FDB0_len_sq(&a));
  }
  psvec_sub(arg2,arg0,&b);
- l=fn_1_1FDB0_squared_length(a.x,a.y,a.z);
- m=fn_1_1FDB0_squared_length(b.x,b.y,b.z);
+ l=fn_1_1FDB0_len_sq(&a);
+ m=fn_1_1FDB0_len_sq(&b);
  if (l<m) {
   *arg3=*(struct fn_1_1FDB0_Arg3 *)arg1;
   return lbl_8006D0B4(l);
