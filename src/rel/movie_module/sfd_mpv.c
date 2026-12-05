@@ -3980,131 +3980,131 @@ int fn_12_27478(b_fn_12_27478_SfdHandle *handle, b_fn_12_27478_SJ *stream) {
 }
 
 /* --- rel/movie_module/fn_12_27224.c --- */
-typedef struct b_fn_12_27224_Sig_fn_12_2AB68_MovieEntry {
-    int used;
-    u8 pad[0x74];
-} b_fn_12_27224_Sig_fn_12_2AB68_MovieEntry;
+/* Picture parameters of one decoded frame (copied with it). */
+typedef struct MpvFramePicture {
+    s32 width;
+    s32 height;
+    u8 pad_08[0x10];
+    s32 picture_type;
+    u8 pad_1C[0x34];
+} MpvFramePicture;
 
-typedef struct b_fn_12_27224_Sig_fn_12_2AB68_MovieList {
-    u8 pad[0x134];
-    int count;
-    b_fn_12_27224_Sig_fn_12_2AB68_MovieEntry entries[1];
-} b_fn_12_27224_Sig_fn_12_2AB68_MovieList;
-
-typedef struct b_fn_12_27224_Sig_fn_12_2AB68_MovieObject {
-    u8 pad[0x1b30];
-    b_fn_12_27224_Sig_fn_12_2AB68_MovieList *list;
-} b_fn_12_27224_Sig_fn_12_2AB68_MovieObject;
-
-struct b_fn_12_27224_Sig_fn_12_2AAD4_fn_12_2AAD4_Arg0 {
+/* One frame buffer of the frame pool. */
+typedef struct MpvFrameBuffer {
     u32 unk_0;
-};
+    u8 *pixels;
+    u8 pad_08[0x20];
+    MpvFramePicture picture;
+} MpvFrameBuffer;
 
-struct b_fn_12_27224_fn_12_27224_Arg0 {
-    u8 pad_0[0x1B30];
-    u32 list_1b30;
-};
+/* Plane pointers of one picture: chroma first, then the luma base and the two pitches. */
+typedef struct MpvPlanes {
+    u8 *cb;
+    u8 *cr;
+    u8 *y;
+    s16 chroma_pitch;
+    s16 luma_pitch;
+} MpvPlanes;
 
-struct b_fn_12_27224_fn_12_27224_Copy16 { u32 a[4]; };
-struct b_fn_12_27224_fn_12_27224_Copy80 { u32 a[20]; };
+/* Output of fn_12_27224: the picture to decode into and its reference. */
+typedef struct MpvDecodeTarget {
+    MpvPlanes current;
+    MpvPlanes reference;
+    u8 *pixels;
+    MpvFramePicture *picture;
+    u32 unk_28;
+    u32 unk_2C;
+} MpvDecodeTarget;
 
+typedef struct MpvFramePool {
+    u8 pad_000[0x100];
+    u32 current;
+    u32 reference;
+    MpvPlanes planes[2];
+    MpvFrameBuffer *forward;
+    MpvFrameBuffer *backward;
+    MpvFrameBuffer *fixed;
+} MpvFramePool;
 
-#pragma opt_common_subs off
-static inline u32 fn_12_27224_operand(u32 right, u32 left) { return left * right; }
-s32 fn_12_27224(struct b_fn_12_27224_fn_12_27224_Arg0 *arg0, u32 arg1, u32 arg2, u32 arg3) {
-    u32 list_bits;
-    u32 entry_130;
-    u32 self_bits;
-    void *copy_dst;
-    u32 row_half;
-    s32 w_in;
-    s32 h_in;
-    s32 w_tiles;
-    s32 w_align16;
-    s32 h_align32;
-    s32 h_tiles;
-    s32 h_align16;
-    s32 offset_cur;
-    s32 offset_half;
-    u32 table;
-    u32 row_cur;
-    b_fn_12_27224_Sig_fn_12_2AB68_MovieEntry * t0;
+typedef struct MpvDecodeHandle {
+    u8 pad_000[0x38];
+    s32 output_format;
+    u8 pad_03C[0x970 - 0x3C];
+    s32 no_frame;
+    u8 pad_974[0x1B30 - 0x974];
+    MpvFramePool *pool;
+} MpvDecodeHandle;
 
-    list_bits = arg0->list_1b30;
-    entry_130 = *(u32 *)((u8 *)list_bits + 304);
-    self_bits = (u32)arg0;
+/* Row pitch of a plane: the width rounded up to a multiple of 32 bytes. */
+static inline s32 mpv_pitch(s32 width) { return (width + 31) / 32 << 5; }
 
-    if (0 != entry_130) {
-        *(u32 *)((u8 *)arg3 + 0) = entry_130;
+s32 fn_12_27224(MpvDecodeHandle *handle, MpvFramePicture *picture, MpvDecodeTarget *target, MpvFrameBuffer **frame) {
+    MpvFramePool *pool;
+    MpvPlanes *planes;
+    s32 chroma_pitch;
+    s32 luma_pitch;
+    s32 width_mb;
+    s32 height_mb;
+    s32 width;
+    s32 height;
+    s32 luma_size;
+    s32 chroma_size;
+
+    pool = handle->pool;
+    if (pool->fixed != NULL) {
+        *frame = pool->fixed;
     } else {
-        t0 = (b_fn_12_27224_Sig_fn_12_2AB68_MovieEntry *)(fn_12_2AB68((b_fn_12_27224_Sig_fn_12_2AB68_MovieObject *)self_bits));
-        self_bits = (u32)(t0);
-        *(u32 *)((u8 *)arg3 + 0) = (u32)(self_bits);
-
-        if (*(u32 *)((u8 *)arg3 + 0) == 0) {
-            *(u32 *)((u8 *)(u32)arg0 + 2416) = 1;
+        *frame = fn_12_2AB68(handle);
+        if (*frame == NULL) {
+            handle->no_frame = 1;
             return -1;
         }
     }
-
-    copy_dst = (void *)(((u8 *)*(u32 *)((u8 *)arg3 + 0) + 40));
-    *(struct b_fn_12_27224_fn_12_27224_Copy80 *)copy_dst = *(struct b_fn_12_27224_fn_12_27224_Copy80 *)arg1;
-
-    if (*(s32 *)((u8 *)(u32)arg0 + 56) == 3) {
-        if ((s32)*(u32 *)((u8 *)arg1 + 24) == 1 || (s32)*(u32 *)((u8 *)arg1 + 24) == 2) {
-            if (*(u32 *)((u8 *)list_bits + 304) == 0) {
-                fn_12_2AAD4((struct b_fn_12_27224_Sig_fn_12_2AAD4_fn_12_2AAD4_Arg0 *)*(u32 *)((u8 *)list_bits + 296));
-                *(u32 *)((u8 *)list_bits + 296) = *(u32 *)((u8 *)list_bits + 300);
-                *(u32 *)((u8 *)list_bits + 300) = *(u32 *)((u8 *)arg3 + 0);
+    (*frame)->picture = *picture;
+    if (handle->output_format == 3) {
+        if (picture->picture_type == 1 || picture->picture_type == 2) {
+            if (pool->fixed == NULL) {
+                fn_12_2AAD4(pool->forward);
+                pool->forward = pool->backward;
+                pool->backward = *frame;
             }
         }
-
-        w_in = (s32)*(u32 *)((u8 *)arg1 + 0);
-        h_in = (s32)*(u32 *)((u8 *)arg1 + 4);
-        w_tiles = (w_in + 15) / 16;
-        w_align16 = w_tiles << 4;
-{
-        u32 w_align32;
-        self_bits = ((w_align16 + 31) / 32) << 5;
-        w_align32 = self_bits;
-        *(s16 *)((u8 *)arg2 + 14) = w_align32;
-        h_align32 = (((((w_tiles >> 27) & 0x1) + w_align16) >> 1) + 31) / 32 << 5;
-        h_tiles = (h_in + 15) / 16;
-        *(s16 *)((u8 *)arg2 + 12) = h_align32;
-        h_align16 = h_tiles << 4;
-        offset_cur = (h_align16 * w_align32);
-        *(u32 *)(((8) + ((u8 *)arg2))) = *(u32 *)((u8 *)*(u32 *)((u8 *)list_bits + 296) + 4);
-        *(u32 *)((u8 *)arg2 + 0) = (*(u32 *)(((8) + ((u8 *)arg2))) + offset_cur);
-        offset_half = fn_12_27224_operand(h_align32, ((((h_tiles >> 27) & 0x1) + h_align16) >> 1));
-        *(u32 *)((u8 *)arg2 + 4) = (*(u32 *)((u8 *)arg2 + 0) + offset_half);
-        *(s16 *)((u8 *)arg2 + 30) = w_align32;
-        *(s16 *)((u8 *)arg2 + 28) = h_align32;
-        *(u32 *)((u8 *)arg2 + 24) = *(u32 *)((u8 *)*(u32 *)((u8 *)list_bits + 300) + 4);
-        *(u32 *)((u8 *)arg2 + 16) = (*(u32 *)((u8 *)arg2 + 24) + offset_cur);
-        *(u32 *)((u8 *)arg2 + 20) = (*(u32 *)((u8 *)arg2 + 16) + offset_half);
-}
+        width = picture->width;
+        height = picture->height;
+        width_mb = (width + 15) / 16;
+        width = width_mb << 4;
+        luma_pitch = mpv_pitch(width);
+        target->current.luma_pitch = luma_pitch;
+        chroma_pitch = mpv_pitch(width / 2);
+        height_mb = (height + 15) / 16;
+        target->current.chroma_pitch = chroma_pitch;
+        height = height_mb << 4;
+        luma_size = height * luma_pitch;
+        target->current.y = pool->forward->pixels;
+        target->current.cb = target->current.y + luma_size;
+        chroma_size = height / 2 * chroma_pitch;
+        target->current.cr = target->current.cb + chroma_size;
+        target->reference.luma_pitch = luma_pitch;
+        target->reference.chroma_pitch = chroma_pitch;
+        target->reference.y = pool->backward->pixels;
+        target->reference.cb = target->reference.y + luma_size;
+        target->reference.cr = target->reference.cb + chroma_size;
     } else {
-        if ((s32)*(u32 *)((u8 *)arg1 + 24) == 1 || (s32)*(u32 *)((u8 *)arg1 + 24) == 2) {
-            *(u32 *)((u8 *)list_bits + 256) = (*(u32 *)((u8 *)list_bits + 256) ^ 1);
-            *(u32 *)((u8 *)list_bits + 260) = (*(u32 *)((u8 *)list_bits + 260) ^ 1);
+        if (picture->picture_type == 1 || picture->picture_type == 2) {
+            pool->current ^= 1;
+            pool->reference ^= 1;
         }
-
-        table = (264 + list_bits);
-        row_cur = (table + (*(u32 *)((u8 *)list_bits + 256) << 4));
-        *(struct b_fn_12_27224_fn_12_27224_Copy16 *)arg2 = *(struct b_fn_12_27224_fn_12_27224_Copy16 *)row_cur;
-        row_half = (table + (*(u32 *)((u8 *)list_bits + 260) << 4));
-        *(struct b_fn_12_27224_fn_12_27224_Copy16 *)((u8 *)arg2 + 16) = *(struct b_fn_12_27224_fn_12_27224_Copy16 *)row_half;
+        planes = pool->planes;
+        target->current = planes[pool->current];
+        target->reference = planes[pool->reference];
     }
-
-    *(u32 *)((u8 *)arg2 + 32) = *(u32 *)((u8 *)*(u32 *)((u8 *)arg3 + 0) + 4);
-    *(u32 *)((u8 *)arg2 + 36) = (*(u32 *)((u8 *)arg3 + 0) + 40);
-    *(u32 *)((u8 *)arg2 + 40) = 0;
-    *(u32 *)((u8 *)arg2 + 44) = 0;
-    *(u32 *)((u8 *)(u32)arg0 + 2416) = 0;
+    target->pixels = (*frame)->pixels;
+    target->picture = &(*frame)->picture;
+    target->unk_28 = 0;
+    target->unk_2C = 0;
+    handle->no_frame = 0;
     return 0;
 }
-
-#pragma opt_common_subs reset
 
 /* --- rel/movie_module/fn_12_270AC.c --- */
 typedef struct b_fn_12_270AC_MovieObject {
