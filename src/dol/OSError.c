@@ -36,7 +36,7 @@ s32 OSDisableScheduler();
 s32 OSEnableScheduler();
 
 
-vu32 __DIRegs[16] : FZGX_ADDR___DIRegs;
+
 
 OSThreadQueue __OSActiveThreadQueue : FZGX_ADDR___OSActiveThreadQueue;
 

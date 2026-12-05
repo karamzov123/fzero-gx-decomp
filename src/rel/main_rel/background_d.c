@@ -325,7 +325,7 @@ extern void fn_8003462C(u32, u32, u32);
 extern void lbl_8006DFC4(void *);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
 
-extern vu32 __DIRegs[];
+
 
 typedef struct {
     f32 x;

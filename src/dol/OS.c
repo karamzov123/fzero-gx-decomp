@@ -99,12 +99,8 @@ void ICFlashInvalidate(void);
 
 void __OSUnhandledException(__OSException exception, OSContext *context, u32 dsisr, u32 dar);
 
-struct DIRegs {
-    u8 _pad0[0x24];
-    volatile u32 config;  /* fzgx-allow: S2 memory-mapped register */
-};
-
-extern struct DIRegs __DIRegs;
+/* Preserve __OSGetDIConfig's linker relocation to the DI bank. */
+extern vu32 __DIRegs[16];
 
 extern unsigned char OSDataPool[];
 
@@ -597,7 +593,7 @@ void __OSPSInit(void) {
 }
 
 u32 __OSGetDIConfig(void) {
-    return __DIRegs.config & 0xff;
+    return __DIRegs[9] & 0xff;
 }
 
 void OSRegisterVersion(const char *id) { OSReport("%s\n", id); }

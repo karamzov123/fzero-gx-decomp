@@ -25,7 +25,7 @@ typedef struct DVDCommand {
     DVDLowCallback callback;
 } DVDCommand;
 
-vu32 __DIRegs[16] : FZGX_ADDR___DIRegs;
+
 u32 __OSBusClock : FZGX_ADDR___OSBusClock;
 
 vu32 NextCommandNumber;

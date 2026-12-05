@@ -13,6 +13,7 @@
 /* MMIO register banks, indexed in their native widths. */
 #ifdef __MWERKS__
 vu32 __AIRegs[8] : FZGX_ADDR___AIRegs;
+vu32 __DIRegs[16] : FZGX_ADDR___DIRegs;
 vu16 __DSPRegs[32] : FZGX_ADDR___DSPRegs;
 vu32 __EXIRegs[16] : FZGX_ADDR___EXIRegs;
 vu16 __MEMRegs[64] : FZGX_ADDR___MEMRegs;
@@ -21,6 +22,7 @@ vu32 __SIRegs[64] : FZGX_ADDR___SIRegs;
 vu16 __VIRegs[59] : FZGX_ADDR___VIRegs;
 #else
 extern vu32 __AIRegs[8];
+extern vu32 __DIRegs[16];
 extern vu16 __DSPRegs[32];
 extern vu32 __EXIRegs[16];
 extern vu16 __MEMRegs[64];

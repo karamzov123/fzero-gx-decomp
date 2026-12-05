@@ -6,6 +6,7 @@
 #include <dolphin/os/OSTime.h>
 #include <dolphin/dvd.h>
 #include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 
 typedef volatile s32 vs32; /* fzgx-allow: S2 SDK asynchronous state */
 typedef void (*DVDLowCallback)(u32 intType);
@@ -28,9 +29,8 @@ typedef struct OSBootInfo {
     u32 FSTMaxLength;
 } OSBootInfo;
 
-vu32 __DIRegs[16] : FZGX_ADDR___DIRegs;
-extern volatile struct { u32 reg[16]; } __DVDRegs; /* fzgx-allow: S2 hardware register */
-u32 __OSBusClock : FZGX_ADDR___OSBusClock;
+/* The error path uses the linker-backed alias of the DI register bank. */
+extern vu32 __DVDRegs[16];
 
 extern volatile BOOL lbl_801A68C8; /* fzgx-allow: S2 SDK asynchronous state */
 extern volatile BOOL lbl_801A68CC; /* fzgx-allow: S2 SDK asynchronous state */
@@ -426,7 +426,7 @@ void cbForUnrecoveredErrorRetry(u32 state) {
             __DVDStoreErrorCode(0x01234567);
             DVDLowStopMotor(cbForStateError);
         } else {
-            __DVDStoreErrorCode(__DVDRegs.reg[8]);
+            __DVDStoreErrorCode(__DVDRegs[8]);
             DVDLowStopMotor(cbForStateError);
         }
     }

@@ -2,6 +2,7 @@
 #include <dolphin/os/OSThread.h>
 #include <dolphin/dvd.h>
 #include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 
 typedef unsigned int uint;
 
@@ -17,7 +18,7 @@ struct FSTEntry {
     uint nextEntryOrLength;
 };
 
-vu32 __DIRegs[16] : FZGX_ADDR___DIRegs;
+
 
 extern OSThreadQueue __DVDThreadQueue;
 extern u32 lbl_801A68B4;
