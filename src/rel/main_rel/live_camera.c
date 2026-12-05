@@ -3733,7 +3733,9 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
     Vec3 *ball;
     u32 i;
     Vec3 *b;
-    /* WARNING: compiler-diff device, not original code: one-field counter; a plain u32 changes 8 disassembly lines */
+    /* WARNING: compiler-diff device, not original code: one-field counter; a plain u32 changes 4 disassembly lines (retail sets the
+     * second loop's counter from n's zero, `li r7,0; mr r4,r7`; with a plain n the zero folds into `li r4,0` through every copy,
+     * chained or signedness-changing form) */
     struct { u32 value; } n;
     s32 best;
     s32 *p;
@@ -3741,7 +3743,8 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
     f32 dy;
     s32 changed;
     f32 dx;
-    /* WARNING: compiler-diff device, not original code: one-field flag; a plain u8 changes 16 disassembly lines */
+    /* WARNING: compiler-diff device, not original code: one-field flag; a plain u8 changes 12 disassembly lines (none and the
+     * counter swap r3/r4; every declaration position, s32 and BOOL: 12-16) */
     struct { u8 value; } none;
     f32 d;
     f32 bestd;
