@@ -4207,7 +4207,7 @@ void fn_1_181CC(int a, int b, int c);
 void fn_1_181F0(int a, int b, int c);
 void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t);
 void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d);
-void fn_1_18B40(void * arg0, void * arg1, u32 arg2, struct fn_1_18B40_Obj *arg3, struct fn_1_18B40_Vec *arg4, int arg5, void * arg6, void * arg7, f32 arg8, u32 arg9);
+void fn_1_18B40(void * arg0, void * arg1, u32 arg2, struct fn_1_18B40_Obj *arg3, struct fn_1_18B40_Vec *arg4, int arg5, void * arg6, void * arg7, f32 arg8, s32 arg9);
 void fn_1_18F28(Fn118F28Object *obj, int *args, int arg2, float value);
 void fn_1_18FFC(int a, int b, int c, int d, int e, int f, int g);
 void fn_1_1902C(StcoliNode *root, StcoliVec *vec, void *arg3, f32 value);

@@ -3890,7 +3890,7 @@ void fn_1_181CC(int a, int b, int c);
 void fn_1_181F0(int a, int b, int c);
 void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t);
 void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d);
-void fn_1_18B40(void * arg0, void * arg1, u32 arg2, struct fn_1_18B40_Obj *arg3, struct fn_1_18B40_Vec *arg4, int arg5, void * arg6, void * arg7, f32 arg8, u32 arg9);
+void fn_1_18B40(void * arg0, void * arg1, u32 arg2, struct fn_1_18B40_Obj *arg3, struct fn_1_18B40_Vec *arg4, int arg5, void * arg6, void * arg7, f32 arg8, s32 arg9);
 void fn_1_18F28(StcoliNode *node, StcoliVec *vec, void *arg3, f32 value);
 void fn_1_18FFC(Vec3 *arg0, Vec3 *arg1, u32 arg2, void *arg3, Vec3 *arg4, void *arg5, void *arg6, s32 arg7, f32 arg8);
 void fn_1_1902C(StcoliNode *root, StcoliVec *vec, void *arg3, f32 value);
@@ -6105,11 +6105,7 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
 /* fzgx:end fn_1_18784 */
 
 /* fzgx:begin fn_1_18B40 */
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_loop_invariants off
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_common_subs off
-void fn_1_18B40(void * arg0, void * arg1, u32 arg2, struct fn_1_18B40_Obj *arg3, struct fn_1_18B40_Vec *arg4, int arg5, void * arg6, void * arg7, f32 arg8, u32 arg9) {
+void fn_1_18B40(void * arg0, void * arg1, u32 arg2, struct fn_1_18B40_Obj *arg3, struct fn_1_18B40_Vec *arg4, int arg5, void * arg6, void * arg7, f32 arg8, s32 arg9) {
     struct fn_1_18B40_Vec saved;
     int i;
     struct fn_1_18B40_Obj *entry;
@@ -6134,8 +6130,6 @@ void fn_1_18B40(void * arg0, void * arg1, u32 arg2, struct fn_1_18B40_Obj *arg3,
         lbl_8006DB30();
     }
 }
-#pragma opt_common_subs reset
-#pragma opt_loop_invariants reset
 /* fzgx:end fn_1_18B40 */
 
 /* fzgx:begin fn_1_18F28 */
