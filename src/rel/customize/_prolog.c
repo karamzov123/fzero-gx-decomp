@@ -3406,12 +3406,28 @@ extern s32 fn_1_4C10(void);
 extern void fn_1_4A00(s32, s32, u32);
 extern void fn_1_A2D84(u32);
 
+static inline s16 fn_3_3F20_Move(s16 idx) {
+    s16 d = 0;
+
+    if (PAD_BIT(lbl_1_bss_9F8[idx].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[idx].unk_12, 0)) {
+        d--;
+        fn_1_A2D84(0xA9010000);
+        lbl_801A66A8 = 0;
+    }
+    if (PAD_BIT(lbl_1_bss_9F8[idx].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[idx].unk_12, 1)) {
+        d++;
+        fn_1_A2D84(0xA9010000);
+        lbl_801A66A8 = 0;
+    }
+    return d;
+}
+
 void fn_3_3F20(void) {
     u32 flags;
     s32 ready;
-    /* WARNING: compiler-diff device, not original code: one-field carriers keep the shared zero a copy (li r30,0; mr r31,r30); plain locals and err = errCount = 0 both propagate */
+    /* WARNING: compiler-diff device, not original code: one-field carrier keeps err a copy of the cursor helper's zero (retail li r30,0; mr r31,r30); plain s16 err 26 lines, a confirm helper 396 */
     struct { s16 value; } err;
-    struct { s16 value; } errCount;
+    s16 d;
     s16 idx;
     s32 val;
     Obj_3_bss_F0 *pObj;
@@ -3436,20 +3452,10 @@ void fn_3_3F20(void) {
             lbl_1_bss_96A = value;
         } else {
             err.value = 0;
-            errCount.value = 0;
             idx = lbl_3_bss_F0.unk_6;
-            if (PAD_BIT(lbl_1_bss_9F8[idx].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[idx].unk_12, 0)) {
-                errCount.value--;
-                fn_1_A2D84(0xA9010000);
-                lbl_801A66A8 = 0;
-            }
-            if (PAD_BIT(lbl_1_bss_9F8[idx].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[idx].unk_12, 1)) {
-                errCount.value++;
-                fn_1_A2D84(0xA9010000);
-                lbl_801A66A8 = 0;
-            }
+            d = fn_3_3F20_Move(idx);
             pObj = &lbl_3_bss_F0;
-            val = pObj->unk_4 + errCount.value;
+            val = pObj->unk_4 + d;
             pObj->unk_4 = val > 2 ? 0 : val < 0 ? 2 : val;
             if (PAD_BIT(lbl_1_bss_9F8[idx].unk_8, 8)) {
                 err.value = 1;
@@ -5015,22 +5021,20 @@ extern void fn_1_80C18(u8 *, u8 *, s8);
 void fn_3_5F28(u32 arg0) {
     s32 shift;
     struct Data *p_data;
-    /* WARNING: compiler-diff device, not original code: one-field carrier keeps the entry pointer a variable (312 diff lines without) */
-    struct { struct fn_3_5F28_Entry *value; } p_entry;
+    struct fn_3_5F28_Entry *entries;
     s16 i;
 
     p_data = (struct Data *)&lbl_3_data_0;
-    p_entry.value = (struct fn_3_5F28_Entry *)lbl_3_bss_7DB60;
+    entries = (struct fn_3_5F28_Entry *)lbl_3_bss_7DB60;
     i = 0;
     while (i < 41) {
-        fn_1_80058(i, (u8 *)p_entry.value);
-        p_entry.value->unk_0 = i;
-        i++;
+        fn_1_80058(i, (u8 *)&entries[i]);
+        entries[i].unk_0 = i;
         shift = p_data->unk_11D0;
-        p_entry.value->unk_8 = 0;
-        p_entry.value->unk_8 |= 0x10;
-        p_entry.value->unk_4 = 1 << shift;
-        p_entry.value = (struct fn_3_5F28_Entry *)((u8 *)p_entry.value + 0x20);
+        entries[i].unk_8 = 0;
+        entries[i].unk_8 |= 0x10;
+        entries[i].unk_4 = 1 << shift;
+        i++;
     }
 
     p_data->unk_11D4 = fn_1_12A32C(((u8 *)p_data + 0x1164));
@@ -5929,8 +5933,6 @@ static void fzgx_bss_layout(void) {
 }
 #pragma section code_type ".text"
 
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off (12 diff lines without: base register order) */
-#pragma opt_dead_assignments off
 static inline void fn_3_6E14_each(void) {
     s16 i;
     for (i = 0; i < 0x29; i++) {
@@ -5939,9 +5941,9 @@ static inline void fn_3_6E14_each(void) {
 }
 
 void fn_3_6E14(void) {
-    u8 *arr = (u8 *)lbl_3_bss_7E084;
+    s16 *arr = (s16 *)lbl_3_bss_7E084;
 
-    if (*(s16 *)(arr + ((struct Obj3_Idx *)(&fzgx_obj_lbl_3_bss_20.fzgx_byte_20))->idx * 10 + 2) == 1) {
+    if (arr[((struct Obj3_Idx *)(&fzgx_obj_lbl_3_bss_20.fzgx_byte_20))->idx * 5 + 1] == 1) {
         fn_1_7B4C0();
     }
 
@@ -5978,7 +5980,6 @@ void fn_3_6E14(void) {
 
     fn_1_48140(0xa3);
 }
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_3_6E14 */
 
 /* fzgx:begin fn_3_6F90 */
@@ -5990,20 +5991,14 @@ extern s16 fn_1_14F014(void);
 
 void fn_3_6F90(void) {
     s16 values[6];
-    /* WARNING: compiler-diff device, not original code: one-field carrier keeps the entry pointer a variable (63 diff lines without) */
-    struct { s16 * value; } entry;
     s16 i;
     s32 k;
 
     fn_80008BEC(values, 0, 6);
-    entry.value = lbl_3_bss_6D8C0;
-    i = 0;
-    while (i < fn_1_14F014()) {
-        k = ((entry.value)[1]);
-        fn_80008BA8((lbl_3_bss_7E240) + k * 0x190 + ((values)[k]) * 0x10, entry.value, 0x10);
+    for (i = 0; i < fn_1_14F014(); i++) {
+        k = lbl_3_bss_6D8C0[i * 8 + 1];
+        fn_80008BA8(lbl_3_bss_7E240 + k * 0x190 + values[k] * 0x10, &lbl_3_bss_6D8C0[i * 8], 0x10);
         values[k]++;
-        entry.value += 8;
-        i++;
     }
 }
 /* fzgx:end fn_3_6F90 */
