@@ -5308,7 +5308,7 @@
       "on,noauto"
     ],
     "pool": {
-      "@351": "lbl_800927D0",
+      "@360": "lbl_800927D0",
       "...rodata.0": "lbl_80092790",
       "lbl_800927BC": "lbl_800927BC",
       "lbl_800927C4__fzgx_offset_4": "lbl_800927C4+0x4"
