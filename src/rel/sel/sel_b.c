@@ -2048,8 +2048,6 @@ typedef struct {
     u32 f40; u8 pad44[8]; u32 f4C;
 } Sig_fn_10_1E6F4_Obj;
 /* fn_10_1E9CC */
-struct fn_10_1E9CC_Copy88 { u32 a[22]; };
-/* fn_10_1E9CC */
 typedef struct { u8 r, g, b, a; } fn_10_1E9CC_Color;
 /* fn_10_1EF04 */
 typedef struct {
@@ -10170,18 +10168,15 @@ s32 fn_10_1E6F4(s32 arg0, Obj *arg1) {
 static const u32 fzgx_pool_table_111C[37] = {0x00000000, 0x606060FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0x43A20000, 0x43EC8000, 0x439B8000, 0x43990000, 0x439C0000, 0x43CE0000, 0x43D10000, 0x43988000, 0x43C58000, 0x43C90000};  /* fzgx-allow: A1 retail pool bytes */
 __declspec(section ".fzgxpool") static void fzgx_pool_keep_111C(void) { const u32 *volatile cp; cp = fzgx_pool_table_111C; }  /* fzgx-allow: S2 pool primer sink */
 #pragma section code_type ".text"
-#define F(i) (((f32 *)&loc_5C)[i])
 
 #define FZ_CLAMP01(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
 
 void fn_10_1E9CC(s32 arg0, u32 arg1, s32 arg2, f32 arg3) {
-    f32 fzgx_live;
-    f32 fzgx_live_;
  s32 v2;
  s32 tmp_call3;
  f32 v1,v4,v20,v22,v17,v18;
  f32 h, w;
- struct fn_10_1E9CC_Copy88 loc_5C;
+ FontDrawPacket pkt;
  struct LocalObj { u32 a[20]; } storage;
  struct LocalObj *pObj = &storage;
 #define loc_C (*pObj)
@@ -10194,21 +10189,21 @@ void fn_10_1E9CC(s32 arg0, u32 arg1, s32 arg2, f32 arg3) {
    v2=(s32)(-640.0f*(f32)(s32)arg1/10.0f);
  } else v2=0;
  v4=320.0f+(f32)v2;
- loc_5C=(*(struct fn_10_1E9CC_Copy88 *)&lbl_1_rodata_26F8);
- loc_5C.a[0]=0x9F26;
- F(1)=v4; F(2)=67.0f; F(3)=80.0f;
- F(11)*=arg3; loc_5C.a[12]=6;
+ pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+ pkt.image=0x9F26;
+ pkt.x=v4; pkt.y=67.0f; pkt.z=80.0f;
+ pkt.alpha*=arg3; pkt.flags=6;
  w = 500.0f; h = 275.0f;
- fn_1_50A90(&loc_5C,30,30,(s32)w,(s32)h);
- loc_5C=(*(struct fn_10_1E9CC_Copy88 *)&lbl_1_rodata_26F8);
- loc_5C.a[0]=18;
- F(1)=v4; F(2)=67.0f; F(3)=90.0f;
- F(4)*=494.0f/(f32)(u32)fn_1_48690(18);
- F(5)*=269.0f/(f32)fn_1_486C4(loc_5C.a[0]);
- F(11)=0.5f*arg3;
- ((u8 *)&loc_5C)[56]=40; ((u8 *)&loc_5C)[57]=80; ((u8 *)&loc_5C)[58]=80;
- loc_5C.a[12]=6;
- fn_1_4F734((FontDrawPacket *)&loc_5C);
+ fn_1_50A90(&pkt,30,30,(s32)w,(s32)h);
+ pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+ pkt.image=18;
+ pkt.x=v4; pkt.y=67.0f; pkt.z=90.0f;
+ pkt.scale_x*=494.0f/(f32)(u32)fn_1_48690(18);
+ pkt.scale_y*=269.0f/(f32)fn_1_486C4(pkt.image);
+ pkt.alpha=0.5f*arg3;
+ pkt.color[0]=40; pkt.color[1]=80; pkt.color[2]=80;
+ pkt.flags=6;
+ fn_1_4F734(&pkt);
  if (loc_C.a[1]) {
  fn_1_49410(); fn_1_496FC(v4,90.0f);
  fn_1_495C8((void *)1); fn_1_495B0(0x80000000);
@@ -10247,7 +10242,6 @@ void fn_10_1E9CC(s32 arg0, u32 arg1, s32 arg2, f32 arg3) {
  loc_C.a[12]=160; loc_C.a[17]=214; fn_10_1EF04( (fn_10_1EF04_Arg * __restrict)(void *)(&loc_C.a[11]),arg3);
  }
 }
-#undef F
 #undef FZ_CLAMP01
 #undef loc_C
 /* fzgx:end fn_10_1E9CC */
