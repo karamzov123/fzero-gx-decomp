@@ -3741,8 +3741,8 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
     u32 nrec;
     u32 nball;
     Vec3 *ball;
-    /* WARNING: compiler-diff device, not original code: one-field loop counter; a plain u32 changes 16 disassembly lines */
-    struct { u32 value; } i;
+    u32 i;
+    Vec3 *b;
     /* WARNING: compiler-diff device, not original code: one-field counter; a plain u32 changes 8 disassembly lines */
     struct { u32 value; } n;
     s32 best;
@@ -3783,10 +3783,10 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
         bestd = dx * dx;
         bestd += dy * dy;
         bestd += dz * dz;
-        for (i.value = 1; i.value < nball; i.value++) {
-            dz = ball[i.value].z;
-            dy = ball[i.value].y;
-            dx = ball[i.value].x;
+        for (i = 1, b = &ball[1]; i < nball; b++, i++) {
+            dz = b->z;
+            dy = b->y;
+            dx = b->x;
             dz -= pos.z;
             dy -= pos.y;
             dx -= pos.x;
@@ -3795,7 +3795,7 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
             d += dz * dz;
             if (!(bestd < d)) {
                 bestd = d;
-                best = i.value;
+                best = i;
             }
         }
         changed = 0;
@@ -3808,9 +3808,9 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
             n.value = 0;
             p = list;
             none.value = 1;
-            for (i.value = 0; i.value < nrec; r++, i.value++) {
+            for (i = 0; i < nrec; r++, i++) {
                 if (best == r->unk_0) {
-                    *p = i.value;
+                    *p = i;
                     none.value = 0;
                     p++;
                     n.value++;
@@ -4011,6 +4011,11 @@ __declspec(section ".fzgxpool") static void fn_1_10AF0_fzgx_pool_prime9(void) {
 }
 #pragma section code_type ".text"
 
+static inline void fn_1_10AF0_approach(Vec3 *cur, Vec3 *target, f32 t) {
+    cur->x = cur->x + (f32)(t * (0.01f * (target->x - cur->x)));
+    cur->y = cur->y + (f32)(t * (0.01f * (target->y - cur->y)));
+    cur->z = cur->z + (f32)(t * (0.01f * (target->z - cur->z)));
+}
 void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
     f32 dz;
     s32 j;
@@ -4021,9 +4026,9 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
     u32 nrec;
     u32 nball;
     Vec3 *ball;
-    /* WARNING: compiler-diff device, not original code: one-field loop counter; a plain u32 changes 16 disassembly lines */
-    struct { u32 value; } i;
-    /* WARNING: compiler-diff device, not original code: one-field counter; a plain u32 changes 8 disassembly lines */
+    u32 i;
+    Vec3 *b;
+    /* WARNING: compiler-diff device, not original code: one-field counter; a plain u32 changes 4 disassembly lines (retail sets the second loop's i from n's zero: li r7,0; mr r4,r7; k = n, chained and statement-order forms all load li 0) */
     struct { u32 value; } n;
     s32 best;
     s32 *p;
@@ -4035,8 +4040,6 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
     struct { u8 value; } none;
     f32 d;
     f32 bestd;
-    /* WARNING: compiler-diff device, not original code: one-field f32 carrier; a plain f32 changes 20 disassembly lines */
-    struct { f32 value; } frames;
     u16 point;
     s32 list[20];
     Vec3 target;
@@ -4093,10 +4096,10 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
         bestd = dx * dx;
         bestd += dy * dy;
         bestd += dz * dz;
-        for (i.value = 1; i.value < nball; i.value++) {
-            dz = ball[i.value].z;
-            dy = ball[i.value].y;
-            dx = ball[i.value].x;
+        for (i = 1, b = &ball[1]; i < nball; b++, i++) {
+            dz = b->z;
+            dy = b->y;
+            dx = b->x;
             dz -= pos.z;
             dy -= pos.y;
             dx -= pos.x;
@@ -4105,7 +4108,7 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
             d += dz * dz;
             if (!(bestd < d)) {
                 bestd = d;
-                best = i.value;
+                best = i;
             }
         }
         changed = 0;
@@ -4117,9 +4120,9 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
             n.value = 0;
             p = list;
             none.value = 1;
-            for (i.value = 0; i.value < nrec; r++, i.value++) {
+            for (i = 0; i < nrec; r++, i++) {
                 if (best == r->unk_0) {
-                    *p = i.value;
+                    *p = i;
                     none.value = 0;
                     p++;
                     n.value++;
@@ -4199,10 +4202,7 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
             fzgx_obj_lbl_1_bss_17D0.unk_0 += fzgx_obj_lbl_1_bss_17D0.unk_10;
             lbl_8006D5A4(&rec->unk_4, &rec->unk_10, &cam->unk_1C, fzgx_obj_lbl_1_bss_17D0.unk_0);
         } else {
-            frames.value = fzgx_obj_lbl_1_data_4484.unk_0;
-            cam->unk_1C.x = cam->unk_1C.x + (f32)(frames.value * (0.01f * (rec->unk_10.x - cam->unk_1C.x)));
-            cam->unk_1C.y = cam->unk_1C.y + (f32)(frames.value * (0.01f * (rec->unk_10.y - cam->unk_1C.y)));
-            cam->unk_1C.z = cam->unk_1C.z + (f32)(frames.value * (0.01f * (rec->unk_10.z - cam->unk_1C.z)));
+            fn_1_10AF0_approach(&cam->unk_1C, &rec->unk_10, fzgx_obj_lbl_1_data_4484.unk_0);
         }
         cam->unk_4C = target;
         dz = cam->unk_1C.z;
