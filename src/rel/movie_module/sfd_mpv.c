@@ -3645,9 +3645,12 @@ static inline int check_input(b_fn_12_27884_MovieModule *movie, int *input, int 
     if (0 != result) I(movie, 0x95c)++;
     return result;
 }
-static inline int check_state(b_fn_12_27884_MovieModule *movie, int mode) {
+static inline int pic_state(b_fn_12_27884_MovieModule *movie) {
     void *work = (void *)movie->unk_1B30;
-    int state = I(work, 0x74);
+    return I(work, 0x74);
+}
+static inline int check_state(b_fn_12_27884_MovieModule *movie, int mode) {
+    int state = pic_state(movie);
     int result = 0;
     switch (state) {
     case 2:
@@ -3708,7 +3711,6 @@ static inline void update_pic_stat(b_fn_12_27884_MovieModule *movie, void *v0, i
     I(work, 0x74) = state;
 }
 
-#pragma opt_propagation off
 int fn_12_27884(b_fn_12_27884_MovieModule *arg0, int *arg1) {
     void *v0;
     int v4;
@@ -3727,7 +3729,6 @@ int fn_12_27884(b_fn_12_27884_MovieModule *arg0, int *arg1) {
     update_pic_stat(arg0, v0, v4);
     return v4;
 }
-#pragma opt_propagation reset
 
 /* --- rel/movie_module/fn_12_27478.c --- */
 /* sfmpv_DecodeFrm (sfd_mpv.c, CRI Sofdec), GX layout */
