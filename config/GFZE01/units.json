@@ -28238,7 +28238,9 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/sound.c",
     "pool": {
-      "@44": "lbl_1_rodata_42F0",
+      "@46": "lbl_1_rodata_42F0",
+      "@43": "lbl_1_rodata_4470",
+      "@44": "lbl_1_rodata_4474",
       "...bss.0": "lbl_1_bss_6EA98"
     }
   },
