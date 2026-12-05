@@ -673,14 +673,14 @@ void fn_3_AE74(void) {
     }
     fn_1_4A00(1, 15, fzgx_obj_lbl_3_bss_20850);
     fzgx_obj_lbl_3_bss_243A8[0] = 0;
-    fn_1_152510(fzgx_pool_init_fzgx_obj_lbl_3_data_0.v, 42, (*(u8 (*)[])&lbl_3_bss_2C584), 7, 7);
+    fn_1_152510(fzgx_pool_init_fzgx_obj_lbl_3_data_0.v, 42, lbl_3_bss_2C584, 7, 7);
     lbl_1_bss_8B3A0.unk_9E = saved;
     fzgx_obj_lbl_3_bss_20.unk_C4 = 0;
     if (fzgx_pool_init_fzgx_obj_lbl_3_data_C4.v[0] == -1) {
         fzgx_pool_init_fzgx_obj_lbl_3_data_C4.v[0] = 1;
     } else {
         do {
-            fn_1_152970(&a, &b, fzgx_pool_init_fzgx_obj_lbl_3_data_C4.v[0], 0, (*(u8 (*)[])&lbl_3_bss_2C584), 7, 7);
+            fn_1_152970(&a, &b, fzgx_pool_init_fzgx_obj_lbl_3_data_C4.v[0], 0, lbl_3_bss_2C584, 7, 7);
             lo = -fzgx_obj_lbl_3_bss_20.unk_C4;
             hi = lo + 2;
             if (a < lo || a > hi) {
@@ -927,15 +927,6 @@ struct fn_3_B6E4_lbl_3_data_11D4 {
 struct fn_3_B6E4_lbl_3_bss_20854 {
     u32 unk_0;
 };
-struct fn_3_B6E4_lbl_1_bss_6D82C {
-    u32 unk_0;
-};
-struct fn_3_B6E4_lbl_3_data_B8 {
-    u32 unk_0;
-};
-struct fn_3_B6E4_lbl_3_bss_20850 {
-    u32 unk_0;
-};
 
 
 
@@ -960,7 +951,7 @@ extern void fn_80071718(u32);
 static inline void fn_3_B6E4_each(void) {
     s16 i;
     for (i = 0; i < 41; i++) {
-        fn_1_7F934((Sig_fn_1_A7728_FnA7728Object *)(((struct fn_3_B6E4_lbl_3_bss_20854 *)&lbl_3_bss_20854)->unk_0 + i * 1088));
+        fn_1_7F934((Sig_fn_1_A7728_FnA7728Object *)(lbl_3_bss_20854.unk_0 + i * 1088));
     }
 }
 
@@ -977,10 +968,10 @@ void fn_3_B6E4(void) {
     fn_1_12A2B8(0);
     }
     fn_3_B6E4_each();
-    v2 = (*(struct fn_3_B6E4_lbl_1_bss_6D82C *)&lbl_1_bss_6D82C).unk_0;
+    v2 = lbl_1_bss_6D82C;
     if (v2 != 0) {
     fn_80071718(v2);
-    (*(struct fn_3_B6E4_lbl_1_bss_6D82C *)&lbl_1_bss_6D82C).unk_0 = 0;
+    lbl_1_bss_6D82C = 0;
     }
     v3 = lbl_3_data_11D4.unk_0;
     if ((s32)v3 != -1) {
@@ -988,10 +979,10 @@ void fn_3_B6E4(void) {
     }
     lbl_3_data_11D4.unk_0 = -1;
     fn_1_12A2B8(0);
-    if ((s32)(*(struct fn_3_B6E4_lbl_3_data_B8 *)&lbl_3_data_B8).unk_0 != -1) {
-    fn_1_435C((*(struct fn_3_B6E4_lbl_3_bss_20850 *)&lbl_3_bss_20850).unk_0);
-    fn_1_426C((*(struct fn_3_B6E4_lbl_3_data_B8 *)&lbl_3_data_B8).unk_0);
-    (*(struct fn_3_B6E4_lbl_3_data_B8 *)&lbl_3_data_B8).unk_0 = -1;
+    if ((s32)lbl_3_data_B8 != -1) {
+    fn_1_435C(lbl_3_bss_20850);
+    fn_1_426C(lbl_3_data_B8);
+    lbl_3_data_B8 = -1;
     }
     fn_1_48140(74);
     fn_1_48140(84);
