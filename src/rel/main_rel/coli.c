@@ -8820,40 +8820,37 @@ void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx
 /* fzgx:begin fn_1_1FB80 */
 /* 0x24-byte trigger volume entry */
 
-u32 fn_1_1FB80(void *pos, u32 mask) {
-    /* WARNING: compiler-diff device, not original code */
-    struct { u32 value; } result;
-    struct { s32 value; } i;
-    struct { s32 value; } count;
-    struct { ColiVolume_fn_1_1FB80 *value; } vol;
+static inline u32 coli_volume_hits(void *pos, u32 mask, ColiVolume_fn_1_1FB80 *vol, s32 count) {
+    s32 i;
+    u32 result;
     Vec3 local;
 
-    result.value = 0;
-    i.value = 0;
-    vol.value = 0;
-    count.value = lbl_1_bss_3BE0->unk_9C;
-    vol.value = (ColiVolume_fn_1_1FB80 *)lbl_1_bss_3BE0->unk_A0;
-    for (; i.value < count.value; i.value++, vol.value++) {
-        if (vol.value->flags & mask) {
-            lbl_8006D7DC(vol.value);
-            if (vol.value->rot_z) {
-                mathutil_mtxA_rotate_z(vol.value->rot_z);
+    result = 0;
+    for (i = 0; i < count; i++, vol++) {
+        if (vol->flags & mask) {
+            lbl_8006D7DC(vol);
+            if (vol->rot_z) {
+                mathutil_mtxA_rotate_z(vol->rot_z);
             }
-            if (vol.value->rot_y) {
-                mathutil_mtxA_rotate_y(vol.value->rot_y);
+            if (vol->rot_y) {
+                mathutil_mtxA_rotate_y(vol->rot_y);
             }
-            if (vol.value->rot_x) {
-                mathutil_mtxA_rotate_x(vol.value->rot_x);
+            if (vol->rot_x) {
+                mathutil_mtxA_rotate_x(vol->rot_x);
             }
-            fn_8006E250((void *)pos, (void *)&local);
-            if (PPC_FABS(local.x) <= 5.0f * vol.value->size_x
-             && PPC_FABS(local.y) <= 5.0f * vol.value->size_y
-             && PPC_FABS(local.z) <= 5.0f * vol.value->size_z) {
-                result.value |= vol.value->flags;
+            fn_8006E250(pos, &local);
+            if (PPC_FABS(local.x) <= 5.0f * vol->size_x
+             && PPC_FABS(local.y) <= 5.0f * vol->size_y
+             && PPC_FABS(local.z) <= 5.0f * vol->size_z) {
+                result |= vol->flags;
             }
         }
     }
-    return result.value;
+    return result;
+}
+
+u32 fn_1_1FB80(void *pos, u32 mask) {
+    return coli_volume_hits(pos, mask, (ColiVolume_fn_1_1FB80 *)lbl_1_bss_3BE0->unk_A0, lbl_1_bss_3BE0->unk_9C);
 }
 /* fzgx:end fn_1_1FB80 */
 
@@ -8861,39 +8858,7 @@ u32 fn_1_1FB80(void *pos, u32 mask) {
 /* 0x24-byte trigger volume entry */
 
 u32 fn_1_1FC98(void *pos, u32 mask) {
-    /* WARNING: compiler-diff device, not original code */
-    struct { u32 value; } result;
-    struct { s32 value; } i;
-    struct { s32 value; } count;
-    struct { ColiVolume_fn_1_1FB80 *value; } vol;
-    Vec3 local;
-
-    result.value = 0;
-    i.value = 0;
-    vol.value = 0;
-    count.value = lbl_1_bss_3BE0->unk_94;
-    vol.value = (ColiVolume_fn_1_1FB80 *)lbl_1_bss_3BE0->unk_98;
-    for (; i.value < count.value; i.value++, vol.value++) {
-        if (vol.value->flags & mask) {
-            lbl_8006D7DC(vol.value);
-            if (vol.value->rot_z) {
-                mathutil_mtxA_rotate_z(vol.value->rot_z);
-            }
-            if (vol.value->rot_y) {
-                mathutil_mtxA_rotate_y(vol.value->rot_y);
-            }
-            if (vol.value->rot_x) {
-                mathutil_mtxA_rotate_x(vol.value->rot_x);
-            }
-            fn_8006E250((void *)pos, (void *)&local);
-            if (PPC_FABS(local.x) <= 5.0f * vol.value->size_x
-             && PPC_FABS(local.y) <= 5.0f * vol.value->size_y
-             && PPC_FABS(local.z) <= 5.0f * vol.value->size_z) {
-                result.value |= vol.value->flags;
-            }
-        }
-    }
-    return result.value;
+    return coli_volume_hits(pos, mask, (ColiVolume_fn_1_1FB80 *)lbl_1_bss_3BE0->unk_98, lbl_1_bss_3BE0->unk_94);
 }
 /* fzgx:end fn_1_1FC98 */
 
