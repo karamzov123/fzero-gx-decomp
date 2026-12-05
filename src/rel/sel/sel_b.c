@@ -4280,12 +4280,7 @@ void fn_10_D044(void) {
 /* fzgx:end fn_10_D044 */
 
 /* fzgx:begin fn_10_D5D4 */
-/* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
- * Pool 0x98..0xA4: a table that nothing reads. */
-#pragma section code_type ".fzgxpool"
-static const u32 fzgx_pool_table_98[4] = {0x00110012, 0x00130014, 0x00150012, 0x00130014};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fzgx_pool_keep_98(void) { const u32 *volatile cp; cp = fzgx_pool_table_98; }  /* fzgx-allow: S2 pool primer sink */
-#pragma section code_type ".text"
+
 #define SOFDEC_ADXT_H
 
 #define LAYOUT_CHECK_H
@@ -4316,6 +4311,8 @@ static inline s32 SelLastRowVisible(void) {
 
 
 void fn_10_D5D4(void) {
+    /* Unused initialized local: retail keeps its initializer (.rodata 0x98..0xA8, the values of fn_10_E034's options). */
+    s16 options[8] = {0x11, 0x12, 0x13, 0x14, 0x15, 0x12, 0x13, 0x14};
     FontDrawPacket packet;
     f32 alpha_small;
     f32 alpha_half;
@@ -4492,13 +4489,9 @@ void fn_10_DAF8(void) {
 /* fzgx:end fn_10_DAF8 */
 
 /* fzgx:begin fn_10_E034 */
-/* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
- * Pool 0xB8..0xCC: a table that nothing reads. */
-#pragma section code_type ".fzgxpool"
-static const u32 fzgx_pool_table_B8[6] = {0x00010002, 0x00030004, 0x00050006, 0x00070008, 0x0009000A, 0x000B000C};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fzgx_pool_keep_B8(void) { const u32 *volatile cp; cp = fzgx_pool_table_B8; }  /* fzgx-allow: S2 pool primer sink */
-#pragma section code_type ".text"
 void fn_10_E034(Panel *arg) {
+    /* Unused initialized local: retail keeps its initializer (.rodata 0xB8..0xD0, the values of the cup name table). */
+    s16 cupNames[12] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
     s16 page = *(s16 *)(arg->items + (s16)(lbl_1_bss_962 - 14) * 0x94 + 0x14);
     s16 options[8] = {0x11, 0x12, 0x13, 0x14, 0x15, 0x12, 0x13, 0x14};
     char buf[32];
