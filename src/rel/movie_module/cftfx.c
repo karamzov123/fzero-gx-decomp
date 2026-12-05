@@ -57,36 +57,27 @@ extern void cnvStaticYcc420plnToA256V(const CFTYcc420Planar *source, const CFTAr
 extern void fn_12_3E09C(const void *, void *, s32, s32);
 void fn_12_339B4(void *buffer, int width, int height, MwsYccPlane *output);
 
-/* fzgx:begin fn_12_3D730 */
 /* --- rel/movie_module/fn_12_3D730.c --- */
 /* --- rel/movie_module/fn_12_3D730.c --- */
 // fn_12_3D730: empty in retail (single blr).
 void fn_12_3D730(void) {
 }
-/* fzgx:end fn_12_3D730 */
 
-/* fzgx:begin fn_12_3D734 */
 /* --- rel/movie_module/fn_12_3D734.c --- */
 // fn_12_3D734: empty in retail (single blr).
 void fn_12_3D734(void) {
 }
-/* fzgx:end fn_12_3D734 */
 
-/* fzgx:begin fn_12_3D738 */
 /* --- rel/movie_module/fn_12_3D738.c --- */
 // fn_12_3D738: empty in retail (single blr).
 void fn_12_3D738(void) {
 }
-/* fzgx:end fn_12_3D738 */
 
-/* fzgx:begin fn_12_3D73C */
 /* --- rel/movie_module/fn_12_3D73C.c --- */
 // fn_12_3D73C: empty in retail (single blr).
 void fn_12_3D73C(void) {
 }
-/* fzgx:end fn_12_3D73C */
 
-/* fzgx:begin fn_12_3D740 */
 /* --- rel/movie_module/fn_12_3D740.c --- */
 /* CFT_MakeArgb8888ColAdjTbl, from the CC0 MK Deception decomp (cftfx.c) */
 
@@ -148,9 +139,7 @@ void fn_12_3D740(void* buffer)
         cft_ptr_cr_rgb[(index << 2) + 3] = cft_yuv_rgb_coeff[2][2] * ((float)cft_conv_v_itbl[index] - 128.0f);
     }
 }
-/* fzgx:end fn_12_3D740 */
 
-/* fzgx:begin fn_12_3D968 */
 /* --- rel/movie_module/fn_12_3D968.c --- */
 /* CFT_MakeYcc422ColAdjTbl, from the CC0 MK Deception decomp (cftfx.c) */
 
@@ -207,9 +196,7 @@ void fn_12_3D968(void* table)
         chroma_low[index] = converted;
     }
 }
-/* fzgx:end fn_12_3D968 */
 
-/* fzgx:begin fn_12_3DBDC */
 /* --- rel/movie_module/fn_12_3DBDC.c --- */
 /* WARNING: compiler-diff device, not original code: file-level use_lmw_stmw on (stmw/lmw prologues; 21 of 296 movie_module files carry it, possibly the vendor build setting, circumstantial) */
 
@@ -218,9 +205,7 @@ void fn_12_3D968(void* table)
 // fn_12_3DBDC: empty in retail (single blr).
 void fn_12_3DBDC(void) {
 }
-/* fzgx:end fn_12_3DBDC */
 
-/* fzgx:begin fn_12_3DBE0 */
 /* --- rel/movie_module/fn_12_3DBE0.c --- */
 typedef struct MovieSrc {
     u32 *data;
@@ -328,16 +313,12 @@ void fn_12_3DBE0(MovieSrc *source, MovieDst *dest, u32 *palette) {
         src = x + stride4.value;
     }
 }
-/* fzgx:end fn_12_3DBE0 */
 
-/* fzgx:begin fn_12_3DCEC */
 /* --- rel/movie_module/fn_12_3DCEC.c --- */
 // fn_12_3DCEC: empty in retail (single blr).
 void fn_12_3DCEC(void) {
 }
-/* fzgx:end fn_12_3DCEC */
 
-/* fzgx:begin fn_12_3DCF0 */
 /* --- rel/movie_module/fn_12_3DCF0.c --- */
 /* --- rel/movie_module/fn_12_3DCF0.c --- */
 /* fn_12_3DCF0, from the CC0 MK Deception decomp (cftfx.c) */
@@ -404,9 +385,7 @@ u32 fn_12_3DCF0(const CFTYcc420Planar *source, const CFTArgb8888Output *destinat
     }
     return (u32)y_skip;
 }
-/* fzgx:end fn_12_3DCF0 */
 
-/* fzgx:begin fn_12_3DF08 */
 /* --- rel/movie_module/fn_12_3DF08.c --- */
 /* fn_12_3DF08, from the CC0 MK Deception decomp (cftfx.c) */
 
@@ -457,9 +436,7 @@ void fn_12_3DF08(const CFTYcc420Planar *source, const CFTArgb8888Output *destina
         output += output_skip;
     }
 }
-/* fzgx:end fn_12_3DF08 */
 
-/* fzgx:begin fn_12_3E09C */
 /* --- rel/movie_module/fn_12_3E09C.c --- */
 
 
@@ -571,4 +548,3 @@ void fn_12_3E09C(const void *source, void *destination, s32 width, s32 height) {
 
 
 /* --- rel/movie_module/fn_12_3E688.c --- */
-/* fzgx:end fn_12_3E09C */

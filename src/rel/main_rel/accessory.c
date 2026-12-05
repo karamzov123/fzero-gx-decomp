@@ -4457,13 +4457,10 @@ static u32 lbl_1_bss_88B4C;
 static Vec3 lbl_1_bss_88B50[256];
 static Vec3 lbl_1_bss_89750;
 
-/* fzgx:begin fn_1_107900 */
 void fn_1_107900(void) {
     fn_80008BEC(&lbl_1_bss_86ED0, 0, 0x1c70);
 }
-/* fzgx:end fn_1_107900 */
 
-/* fzgx:begin fn_1_107930 */
 #pragma opt_lifetimes off
 
 void fn_1_107930(fn_1_107930_Object *arg) {
@@ -4572,9 +4569,7 @@ void fn_1_107930(fn_1_107930_Object *arg) {
         lbl_1_bss_88B40 = zero;
     }
 }
-/* fzgx:end fn_1_107930 */
 
-/* fzgx:begin fn_1_107C4C */
 #pragma opt_lifetimes reset
 
 void fn_1_107C4C(void *arg) {
@@ -4582,9 +4577,7 @@ void fn_1_107C4C(void *arg) {
         fn_1_1088B8(arg);
     }
 }
-/* fzgx:end fn_1_107C4C */
 
-/* fzgx:begin fn_1_107C74 */
 static const Vec3 fn_1_107C74_zero = {0.0f, 0.0f, 0.0f};
 
 void fn_1_107C74(BgOwner *owner) {
@@ -4653,9 +4646,7 @@ void fn_1_107C74(BgOwner *owner) {
         }
     }
 }
-/* fzgx:end fn_1_107C74 */
 
-/* fzgx:begin fn_1_107E90 */
 // Initialize each background entry selected by the context.
 
 void fn_1_107E90(Fn107E90Context *context) {
@@ -4675,21 +4666,15 @@ void fn_1_107E90(Fn107E90Context *context) {
         lbl_8006E1B0((void *)(entries + 0x28), (void *)(entries + 0x10));
     }
 }
-/* fzgx:end fn_1_107E90 */
 
-/* fzgx:begin fn_1_107F2C */
 void fn_1_107F2C(void *arg0) {
     fn_1_107F74((void *)arg0, 0);
 }
-/* fzgx:end fn_1_107F2C */
 
-/* fzgx:begin fn_1_107F50 */
 void fn_1_107F50(void *arg0) {
     fn_1_107F74((void *)arg0, 1);
 }
-/* fzgx:end fn_1_107F50 */
 
-/* fzgx:begin fn_1_107F74 */
 /* VIEWS */
 #define lbl_1_bss_86ED0 (*(Obj_1_bss_86ED0_L *)&lbl_1_bss_86ED0)
 /* begin rel/main_rel/globals.h (deltawave784/fzgx@7d73e43f (CC0)) */
@@ -4770,9 +4755,7 @@ void fn_1_107F74(BgObj *obj, int flag) {
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_BG_COMMON_H
 #undef FZGX_TYPES_LBL_1_BSS_86ED0
-/* fzgx:end fn_1_107F74 */
 
-/* fzgx:begin fn_1_108128 */
 static inline void fn_1_108128_cross(Vec3 *a, Vec3 *b, Vec3 *axb) {
     f32 ax = a->x, ay = a->y, az = a->z;
     f32 bx = *(volatile f32 *)&b->x, by = b->y, bz = b->z;  /* fzgx-allow: S2 volatile view keeps the verified load order */
@@ -4838,9 +4821,7 @@ void fn_1_108128(Fn108128Context *context, u32 stride) {
     }
 #undef FACE_NORMAL
 }
-/* fzgx:end fn_1_108128 */
 
-/* fzgx:begin fn_1_10846C */
 /* VIEWS */
 #define lbl_801A6410 (*(void * *)&lbl_801A6410)
 #define REL_MAIN_REL_GLOBALS_H
@@ -4968,9 +4949,7 @@ void fn_1_10846C(Obj10846C *obj) {
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef REL_MAIN_REL_CLOTH_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-/* fzgx:end fn_1_10846C */
 
-/* fzgx:begin fn_1_108870 */
 Sig_fn_1_108870_fn_1_108870_AccessoryEntry *fn_1_108870(void) {
     u32 i;
 
@@ -4981,9 +4960,7 @@ Sig_fn_1_108870_fn_1_108870_AccessoryEntry *fn_1_108870(void) {
     }
     return 0;
 }
-/* fzgx:end fn_1_108870 */
 
-/* fzgx:begin fn_1_1088B8 */
 void fn_1_1088B8(void *arg) {
     u32 i;
 
@@ -4994,9 +4971,7 @@ void fn_1_1088B8(void *arg) {
         }
     }
 }
-/* fzgx:end fn_1_1088B8 */
 
-/* fzgx:begin fn_1_108920 */
 /* VIEWS */
 #define lbl_801A6410 (*(struct fn_1_108920_lbl_801A6410 *)&lbl_801A6410)
 void fn_1_108920(u32 accessory) {
@@ -5051,9 +5026,7 @@ void fn_1_108920(u32 accessory) {
     fn_80008BEC((void *)accessory, 0, 104);
 }
 #undef lbl_801A6410
-/* fzgx:end fn_1_108920 */
 
-/* fzgx:begin fn_1_108A90 */
 void fn_1_108A90(fn_1_108A90_Self *self, s32 idx, f32 radius, f32 cx, f32 cy, f32 cz) {
     fn_1_108A90_Self *s = self;
     f32 r = radius;
@@ -5096,9 +5069,7 @@ void fn_1_108A90(fn_1_108A90_Self *self, s32 idx, f32 radius, f32 cx, f32 cy, f3
         e = (fn_1_108A90_Entry *)((u8 *)e + 0x44);
     }
 }
-/* fzgx:end fn_1_108A90 */
 
-/* fzgx:begin fn_1_108BD0 */
 void fn_1_108BD0(Fn1108BD0_Object *object, s32 joint_index, f32 margin, f32 x, f32 y, f32 z) {
     s32 joint = joint_index;
     Fn1108BD0_Object *obj = object;
@@ -5178,9 +5149,7 @@ void fn_1_108BD0(Fn1108BD0_Object *object, s32 joint_index, f32 margin, f32 x, f
         }
     }
 }
-/* fzgx:end fn_1_108BD0 */
 
-/* fzgx:begin fn_1_108EEC */
 void fn_1_108EEC(fn_1_108EEC_Arg *arg0, s32 arg5, s32 arg6, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
     f32 fzgx_live;
     u8 *p;
@@ -5256,9 +5225,7 @@ void fn_1_108EEC(fn_1_108EEC_Arg *arg0, s32 arg5, s32 arg6, f32 arg1, f32 arg2, 
         n++;
     }
 }
-/* fzgx:end fn_1_108EEC */
 
-/* fzgx:begin fn_1_109114 */
 void fn_1_109114(fn_1_109114_AccessoryObject *self) {
     void *base;
     u16 *item;
@@ -5283,9 +5250,7 @@ void fn_1_109114(fn_1_109114_AccessoryObject *self) {
         entry += 0x44;
     }
 }
-/* fzgx:end fn_1_109114 */
 
-/* fzgx:begin fn_1_1091D4 */
 /* Gravity step of a rope node: half a step on the position, a full step on the velocity. Plain static: the
    module's -inline auto inlines it at every call and the link drops the out-of-line copy. */
 static void accessory_node_fall(Vec3 *pos, Vec3 *vel) {
@@ -5470,9 +5435,7 @@ void fn_1_1091D4(u32 arg0) {
 
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-/* fzgx:end fn_1_1091D4 */
 
-/* fzgx:begin fn_1_10976C */
 #define ROPE_BASE(w) ((w)->owner->model->base + lbl_1_data_3FFBC[(w)->index] * 0x18c)
 
 static inline void rope_save_pos(RopeWork *w) {
@@ -5804,9 +5767,7 @@ void fn_1_10976C(RopeWork *arg0) {
     }
 }
 #undef ROPE_BASE
-/* fzgx:end fn_1_10976C */
 
-/* fzgx:begin fn_1_10A43C */
 void fn_1_10A43C(AccessoryObject *self) {
     int i;
     int j;
@@ -5859,9 +5820,7 @@ void fn_1_10A43C(AccessoryObject *self) {
         }
     }
 }
-/* fzgx:end fn_1_10A43C */
 
-/* fzgx:begin fn_1_10A6A0 */
 static inline void fn_1_10A6A0_reset_parts(fn_1_10A6A0_Object *self)
 {
     s32 i;
@@ -5942,9 +5901,7 @@ void fn_1_10A6A0(fn_1_10A6A0_Object *self)
                 lbl_1_data_3FFBC[self->unk_8] * 0x18c + 0x88);
     fn_1_10A6A0_attach_parts(self, tbl);
 }
-/* fzgx:end fn_1_10A6A0 */
 
-/* fzgx:begin fn_1_10A8D0 */
 /* VIEWS */
 void fn_1_10A8D0(Graph_10A8D0 *g) {
 
@@ -6070,9 +6027,7 @@ void fn_1_10A8D0(Graph_10A8D0 *g) {
         p->value -= 0.25f;
     }
 }
-/* fzgx:end fn_1_10A8D0 */
 
-/* fzgx:begin fn_1_10AD18 */
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
@@ -6262,9 +6217,7 @@ void fn_1_10AD18(Work *arg0) {
 #undef INDEX
 #undef dif
 #undef delta
-/* fzgx:end fn_1_10AD18 */
 
-/* fzgx:begin fn_1_10B344 */
 void fn_1_10B344(Doc *obj) {
     u32 i;
     u32 j;
@@ -6327,9 +6280,7 @@ void fn_1_10B344(Doc *obj) {
         }
     }
 }
-/* fzgx:end fn_1_10B344 */
 
-/* fzgx:begin fn_1_10B5A8 */
 static inline void fn_1_10B5A8_reset_parts(fn_1_10B5A8_Object *self)
 {
     s32 i;
@@ -6410,9 +6361,7 @@ void fn_1_10B5A8(fn_1_10B5A8_Object *self)
                 lbl_1_data_3FFBC[self->unk_8] * 0x18c + 0x88);
     fn_1_10B5A8_attach_parts(self, tbl);
 }
-/* fzgx:end fn_1_10B5A8 */
 
-/* fzgx:begin fn_1_10B7D8 */
 // Initializes accessory data only when an accessory object is present.
 
 void fn_1_10B7D8(void *accessory) {
@@ -6420,9 +6369,7 @@ void fn_1_10B7D8(void *accessory) {
         fn_1_10846C((void *)accessory);
     }
 }
-/* fzgx:end fn_1_10B7D8 */
 
-/* fzgx:begin fn_1_10B800 */
 void fn_1_10B800(struct Accessory *acc) {
     Vec3 c1 = {-1.0f, 0.0f, 0.0f};
     Vec3 c2 = {1.0f, 0.0f, 0.0f};
@@ -6482,9 +6429,7 @@ void fn_1_10B800(struct Accessory *acc) {
         }
     }
 }
-/* fzgx:end fn_1_10B800 */
 
-/* fzgx:begin fn_1_10BA00 */
 /* begin game/main_rel/accessory_types.h (deltawave784/fzgx@13b0aeca (CC0)) */
 
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
@@ -6587,9 +6532,7 @@ void fn_1_10BA00(Obj10BA00 *obj) {
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
 #undef LINK
-/* fzgx:end fn_1_10BA00 */
 
-/* fzgx:begin fn_1_10BE3C */
 /* VIEWS */
 #define lbl_1_bss_88B50 (*(u8 (*)[0xC00])&lbl_1_bss_88B50)
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -6777,9 +6720,7 @@ void fn_1_10BE3C(Work_10BE3C *arg0) {
 #undef INDEX
 #undef dif
 #undef delta
-/* fzgx:end fn_1_10BE3C */
 
-/* fzgx:begin fn_1_10C4E4 */
 /* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
 
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
@@ -6890,9 +6831,7 @@ void fn_1_10C4E4(Graph10C4E4 *g) {
 }
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-/* fzgx:end fn_1_10C4E4 */
 
-/* fzgx:begin fn_1_10C7B4 */
 void fn_1_10C7B4(fn_1_10C7B4_AccessoryObject *self) {
     if (self != 0) {
         if (self->unk_10 != 0) {
@@ -6965,9 +6904,7 @@ void fn_1_10C7B4(fn_1_10C7B4_AccessoryObject *self) {
         }
     }
 }
-/* fzgx:end fn_1_10C7B4 */
 
-/* fzgx:begin fn_1_10C9B0 */
 void fn_1_10C9B0(Fn10C9B0List *list) {
     u32 i;
     Fn10C9B0Entry *a;
@@ -7028,9 +6965,7 @@ void fn_1_10C9B0(Fn10C9B0List *list) {
     }
     list->entries[groups * 3].unk_40 = -1.0f;
 }
-/* fzgx:end fn_1_10C9B0 */
 
-/* fzgx:begin fn_1_10CC38 */
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
@@ -7201,9 +7136,7 @@ void fn_1_10CC38(Rope *arg0) {
 #undef SETMAT
 #undef TRANS
 #undef base
-/* fzgx:end fn_1_10CC38 */
 
-/* fzgx:begin fn_1_10D2F0 */
 /* VIEWS */
 void fn_1_10D2F0(Ctx *arg0) {
     u32 i, j, k, pairs, q;
@@ -7333,9 +7266,7 @@ void fn_1_10D2F0(Ctx *arg0) {
     }
     }
 }
-/* fzgx:end fn_1_10D2F0 */
 
-/* fzgx:begin fn_1_10D7D4 */
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
@@ -7501,9 +7432,7 @@ void fn_1_10D7D4(Work_10D7D4 *arg0) {
 #undef INDEX
 #undef dif
 #undef delta
-/* fzgx:end fn_1_10D7D4 */
 
-/* fzgx:begin fn_1_10DDE4 */
 /* VIEWS */
 void fn_1_10DDE4(Rope_10DDE4 *rope) {
     u32 i;
@@ -7619,9 +7548,7 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
         k++;
     }
 }
-/* fzgx:end fn_1_10DDE4 */
 
-/* fzgx:begin fn_1_10E3B4 */
 #pragma opt_propagation off
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
@@ -7932,9 +7859,7 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
 #undef INDEX
 #undef LINKFIX
 #pragma opt_propagation reset
-/* fzgx:end fn_1_10E3B4 */
 
-/* fzgx:begin fn_1_110008 */
 /* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
 
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
@@ -8063,9 +7988,7 @@ void fn_1_110008(fn_1_10D2F0_Obj *obj) {
 }
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-/* fzgx:end fn_1_110008 */
 
-/* fzgx:begin fn_1_110478 */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -8351,9 +8274,7 @@ void fn_1_110478(Work_110478 *arg0) {
 #undef LINKFIX
 #pragma opt_propagation reset
 #undef delta
-/* fzgx:end fn_1_110478 */
 
-/* fzgx:begin fn_1_111510 */
 /* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
 
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
@@ -8482,9 +8403,7 @@ void fn_1_111510(fn_1_10D2F0_Obj *obj) {
 }
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-/* fzgx:end fn_1_111510 */
 
-/* fzgx:begin fn_1_111980 */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -8779,9 +8698,7 @@ void fn_1_111980(Work_111980 *arg0) {
 #undef LINKFIX
 #pragma opt_propagation reset
 #undef delta
-/* fzgx:end fn_1_111980 */
 
-/* fzgx:begin fn_1_112F40 */
 /* VIEWS */
 #define lbl_1_bss_38458 (*(Obj_1_bss_38458_Target_L * *)&lbl_1_bss_38458)
 #define lbl_1_bss_38460 (*(Obj_1_bss_38460_L *)&lbl_1_bss_38460)
@@ -9212,9 +9129,7 @@ void fn_1_112F40(fn_1_10D2F0_Obj *obj) {
 #undef GAME_MAIN_REL_SHARED_TYPES_H
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef REL_MAIN_REL_CAR_TEST_H
-/* fzgx:end fn_1_112F40 */
 
-/* fzgx:begin fn_1_1132E4 */
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
@@ -9374,9 +9289,7 @@ void fn_1_1132E4(Work_1132E4 *arg0) {
 #undef INDEX
 #undef dif
 #undef delta
-/* fzgx:end fn_1_1132E4 */
 
-/* fzgx:begin fn_1_1137E4 */
 /* VIEWS */
 void fn_1_1137E4(Rope_1137E4 *rope) {
     u32 i;
@@ -9472,9 +9385,7 @@ void fn_1_1137E4(Rope_1137E4 *rope) {
         k++;
     }
 }
-/* fzgx:end fn_1_1137E4 */
 
-/* fzgx:begin fn_1_113C58 */
 /* VIEWS */
 #define lbl_801A6410 ((u32 *)&lbl_801A6410)
 #define REL_MAIN_REL_ACCESSORY_H
@@ -9780,9 +9691,7 @@ void fn_1_113C58(AccessoryObjectLocal *arg0) {
 #undef F
 #undef D
 #undef LIMIT
-/* fzgx:end fn_1_113C58 */
 
-/* fzgx:begin fn_1_1145C8 */
 /* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
 
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
@@ -9891,9 +9800,7 @@ void fn_1_1145C8(Accessory1145C8 *obj) {
 }
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-/* fzgx:end fn_1_1145C8 */
 
-/* fzgx:begin fn_1_11492C */
 static inline s32 fn_1_11492C_irand(void) {
  lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
  return (lbl_801A63C0 >> 16) & 0x7FFF;
@@ -10104,9 +10011,7 @@ void fn_1_11492C(Work_11492C *arg0) {
   fn_1_109114((void *)arg0);
  }
 }
-/* fzgx:end fn_1_11492C */
 
-/* fzgx:begin fn_1_1154D0 */
 void fn_1_1154D0(Fn1154D0Object *obj) {
     f32 inactive_value;
     f32 active_value;
@@ -10131,9 +10036,7 @@ void fn_1_1154D0(Fn1154D0Object *obj) {
         }
     }
 }
-/* fzgx:end fn_1_1154D0 */
 
-/* fzgx:begin fn_1_115560 */
 /* VIEWS */
 static inline void integrate(Particle_115560 *p) {
 p->old=p->pos;
@@ -10219,9 +10122,7 @@ for(j=0;j<p->count;j++) fn_8006E250(&p->pos,vertices+(p->links[j]<<6));
 }
 }
 }
-/* fzgx:end fn_1_115560 */
 
-/* fzgx:begin fn_1_115B58 */
 void fn_1_115B58(Fn1154D0Object *obj) {
     f32 inactive_value;
     f32 active_value;
@@ -10246,9 +10147,7 @@ void fn_1_115B58(Fn1154D0Object *obj) {
         }
     }
 }
-/* fzgx:end fn_1_115B58 */
 
-/* fzgx:begin fn_1_115BE8 */
 /* FILE-SCOPE */ typedef f32 Mtx_115B58[3][4];
 
 /* fn_1_109114 (accessory.c), which retail inlines here. */
@@ -10443,9 +10342,7 @@ void fn_1_115BE8(Work_115B58 *arg0) {
   fn_1_115BE8_skin((fn_1_115BE8_AccessoryObject *)arg0);
  }
 }
-/* fzgx:end fn_1_115BE8 */
 
-/* fzgx:begin fn_1_1166EC */
 void fn_1_1166EC(Fn1154D0Object *obj) {
     f32 inactive_value;
     f32 active_value;
@@ -10470,9 +10367,7 @@ void fn_1_1166EC(Fn1154D0Object *obj) {
         }
     }
 }
-/* fzgx:end fn_1_1166EC */
 
-/* fzgx:begin fn_1_11677C */
 /* VIEWS */
 #define lbl_1_bss_89750 (*(Obj_1_bss_89750_L *)&lbl_1_bss_89750)
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -10814,9 +10709,7 @@ void fn_1_11677C(void *arg0) {
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_CAR_TEST_H
 #undef REL_MAIN_REL_ACCESSORY_H
-/* fzgx:end fn_1_11677C */
 
-/* fzgx:begin fn_1_1171B8 */
 void fn_1_1171B8(Obj_1171B8 *obj) {
     Elem_1171B8 *a3;
     u32 i;
@@ -10875,9 +10768,7 @@ void fn_1_1171B8(Obj_1171B8 *obj) {
         obj->unk_24[per * n].unk_40 = -1.0f;
     }
 }
-/* fzgx:end fn_1_1171B8 */
 
-/* fzgx:begin fn_1_117424 */
 /* the node and rope layouts of fn_1_1188CC, which runs the same node loops */
 
 #define ROPE_MODELS(r) ((r)->owner->list->models)
@@ -11010,9 +10901,7 @@ void fn_1_117424(Rope_117424 *rope) {
 }
 #undef ROPE_MODELS
 #undef ROPE_INDEX
-/* fzgx:end fn_1_117424 */
 
-/* fzgx:begin fn_1_1177C4 */
 /* VIEWS */
 #define lbl_801A6410 ((void * *)&lbl_801A6410)
 /* fzgx-allow: S2 pool primer sink */
@@ -11136,9 +11025,7 @@ void fn_1_1177C4(Rope_1177C4 *rope) {
     }
 }
 #undef lbl_801A6410
-/* fzgx:end fn_1_1177C4 */
 
-/* fzgx:begin fn_1_117D5C */
 #define ROPE_MODELS(r) ((r)->owner->list->models)
 
 #define ROPE_INDEX(r) (lbl_1_data_3FFBC[(r)->kind])
@@ -11373,9 +11260,7 @@ void fn_1_117D5C(Rope_117D5C *rope) {
 }
 #undef ROPE_MODELS
 #undef ROPE_INDEX
-/* fzgx:end fn_1_117D5C */
 
-/* fzgx:begin fn_1_1185B4 */
 void fn_1_1185B4(Obj1185B4 *obj) {
 
     u32 i;
@@ -11443,9 +11328,7 @@ void fn_1_1185B4(Obj1185B4 *obj) {
         obj->unk_24[n * 4].unk_40 = -1.0f;
     }
 }
-/* fzgx:end fn_1_1185B4 */
 
-/* fzgx:begin fn_1_1188CC */
 /* VIEWS */
 /* begin game/vec3.h (deltawave784/windows-and-types@cf9407c75) */
 
@@ -11606,9 +11489,7 @@ void fn_1_1188CC(Rope_1188CC *rope) {
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef ROPE_MODELS
 #undef ROPE_INDEX
-/* fzgx:end fn_1_1188CC */
 
-/* fzgx:begin fn_1_118D90 */
 /* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
 
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
@@ -11855,9 +11736,7 @@ void fn_1_118D90(u32 arg0, f32 arg1) {
 #undef v25
 #undef v24
 #undef v4
-/* fzgx:end fn_1_118D90 */
 
-/* fzgx:begin fn_1_1192D0 */
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
@@ -12090,9 +11969,7 @@ void fn_1_1192D0(Work_1192D0 *arg0) {
 #undef INDEX
 #undef SPHERE
 #undef delta
-/* fzgx:end fn_1_1192D0 */
 
-/* fzgx:begin fn_1_11A158 */
 /* VIEWS */
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
 
@@ -12229,9 +12106,7 @@ void fn_1_11A158(fn_1_10D2F0_Obj *obj) {
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef REL_MAIN_REL_CLOTH_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-/* fzgx:end fn_1_11A158 */
 
-/* fzgx:begin fn_1_11A774 */
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
@@ -12443,9 +12318,7 @@ void fn_1_11A774(Work_11A774 *arg0) {
 #undef SPHERE
 #undef LINKFIX
 #undef delta
-/* fzgx:end fn_1_11A774 */
 
-/* fzgx:begin fn_1_11B4E4 */
 /* VIEWS */
 #define lbl_801A6410 (*(void * *)&lbl_801A6410)
 void fn_1_11B4E4(Obj11B4E4 *obj) {
@@ -12568,9 +12441,7 @@ void fn_1_11B4E4(Obj11B4E4 *obj) {
     }
 }
 #undef lbl_801A6410
-/* fzgx:end fn_1_11B4E4 */
 
-/* fzgx:begin fn_1_11B958 */
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
@@ -12761,9 +12632,7 @@ void fn_1_11B958(Work_11B958 *arg0) {
 #undef dif
 #undef delta
 #undef SS
-/* fzgx:end fn_1_11B958 */
 
-/* fzgx:begin fn_1_11BFCC */
 /* VIEWS */
 #define lbl_801A6410 (*(struct { u32 unk_0; } *)&lbl_801A6410)
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
@@ -12898,9 +12767,7 @@ void fn_1_11BFCC(Obj11BFCC *obj) {
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef REL_MAIN_REL_CLOTH_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-/* fzgx:end fn_1_11BFCC */
 
-/* fzgx:begin fn_1_11C440 */
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
@@ -13091,9 +12958,7 @@ void fn_1_11C440(Work_11C440 *arg0) {
 #undef dif
 #undef delta
 #undef SS
-/* fzgx:end fn_1_11C440 */
 
-/* fzgx:begin fn_1_11CAB4 */
 static inline void nodeset_vec_sub(Vec3 *a, Vec3 *b, Vec3 *out) {
     out->x = a->x - b->x;
     out->y = a->y - b->y;
@@ -13173,9 +13038,7 @@ void fn_1_11CAB4(NodeSet *set) {
         }
     }
 }
-/* fzgx:end fn_1_11CAB4 */
 
-/* fzgx:begin fn_1_11CD3C */
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
@@ -13317,9 +13180,7 @@ void fn_1_11CD3C(Work_11CD3C *arg0) {
 #undef INDEX
 #undef dif
 #undef KK
-/* fzgx:end fn_1_11CD3C */
 
-/* fzgx:begin fn_1_11D1FC */
 /* VIEWS */
 #define lbl_801A6410 (*(void * *)&lbl_801A6410)
 void fn_1_11D1FC(Obj_11D1FC *obj) {
@@ -13573,9 +13434,7 @@ void fn_1_11D1FC(Obj_11D1FC *obj) {
     obj->links[15].length = fn_1_1289BC((void *)&nodes[11], (void *)&nodes[12]);
 }
 #undef lbl_801A6410
-/* fzgx:end fn_1_11D1FC */
 
-/* fzgx:begin fn_1_11DE2C */
 /* VIEWS */
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
@@ -13806,9 +13665,7 @@ void fn_1_11DE2C(Work_11DE2C *arg0) {
 #undef SPHERE
 #undef OFFSET
 #undef delta
-/* fzgx:end fn_1_11DE2C */
 
-/* fzgx:begin fn_1_11ED0C */
 /* begin game/main_rel/accessory_types.h (deltawave784/fzgx, CC0) */
 
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
@@ -13950,9 +13807,7 @@ void fn_1_11ED0C(fn_1_10D2F0_Obj *obj) {
 }
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-/* fzgx:end fn_1_11ED0C */
 
-/* fzgx:begin fn_1_11F250 */
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
@@ -14210,9 +14065,7 @@ void fn_1_11F250(Work_11F250 *arg0) {
 #undef SPHERE
 #undef LINKFIX
 #undef delta
-/* fzgx:end fn_1_11F250 */
 
-/* fzgx:begin fn_1_1201E4 */
 void fn_1_1201E4(Rope_10DDE4 *rope) {
     u32 i;
     u32 m;
@@ -14332,9 +14185,7 @@ void fn_1_1201E4(Rope_10DDE4 *rope) {
         k++;
     }
 }
-/* fzgx:end fn_1_1201E4 */
 
-/* fzgx:begin fn_1_120804 */
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
 static inline f32 fn_1_120804_rand(void) {
@@ -14633,9 +14484,7 @@ void fn_1_120804(AccWork *arg0) {
 #undef INDEX
 #undef LINKFIX
 #undef SPHERE
-/* fzgx:end fn_1_120804 */
 
-/* fzgx:begin fn_1_122348 */
 void fn_1_122348(Obj122348 *obj) {
     Group122348 *h;
     u32 j;
@@ -14730,9 +14579,7 @@ void fn_1_122348(Obj122348 *obj) {
         start += n;
     }
 }
-/* fzgx:end fn_1_122348 */
 
-/* fzgx:begin fn_1_12277C */
 static inline void fn_1_12277C_reset_parts(fn_1_12277C_Object *self)
 {
     s32 i;
@@ -14804,9 +14651,7 @@ void fn_1_12277C(fn_1_12277C_Object *self)
                 lbl_1_data_3FFBC[self->unk_8] * 0x18c + 0x88);
     fn_1_12277C_attach_parts(self, tbl);
 }
-/* fzgx:end fn_1_12277C */
 
-/* fzgx:begin fn_1_12295C */
 void fn_1_12295C(Rope_10DDE4 *rope) {
     u32 i;
     u32 m;
@@ -14937,9 +14782,7 @@ void fn_1_12295C(Rope_10DDE4 *rope) {
         k++;
     }
 }
-/* fzgx:end fn_1_12295C */
 
-/* fzgx:begin fn_1_123050 */
 /* VIEWS */
 #define REL_MAIN_REL_ACCESSORY_H
 
@@ -15225,9 +15068,7 @@ void fn_1_123050(SimRope *r) {
 #undef BONE
 #undef MODELROOT
 #undef BONEID
-/* fzgx:end fn_1_123050 */
 
-/* fzgx:begin fn_1_1244F0 */
 /* VIEWS */
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
 
@@ -15375,9 +15216,7 @@ void fn_1_1244F0(Obj1244F0 *obj) {
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef REL_MAIN_REL_CLOTH_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-/* fzgx:end fn_1_1244F0 */
 
-/* fzgx:begin fn_1_124AD4 */
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
@@ -15543,9 +15382,7 @@ void fn_1_124AD4(Work_124AD4 *arg0) {
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
 #undef delta
-/* fzgx:end fn_1_124AD4 */
 
-/* fzgx:begin fn_1_1250D0 */
 /* VIEWS */
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
 
@@ -15682,9 +15519,7 @@ void fn_1_1250D0(fn_1_10D2F0_Obj *obj) {
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef REL_MAIN_REL_CLOTH_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-/* fzgx:end fn_1_1250D0 */
 
-/* fzgx:begin fn_1_1256EC */
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
@@ -15850,9 +15685,7 @@ void fn_1_1256EC(Work_1256EC *arg0) {
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
 #undef delta
-/* fzgx:end fn_1_1256EC */
 
-/* fzgx:begin fn_1_125CE8 */
 void fn_1_125CE8(fn_1_125CE8_AccessoryData *data) {
     u32 i;
     fn_1_125CE8_AccessoryEntry *entry;
@@ -15908,9 +15741,7 @@ void fn_1_125CE8(fn_1_125CE8_AccessoryData *data) {
         }
     }
 }
-/* fzgx:end fn_1_125CE8 */
 
-/* fzgx:begin fn_1_125DF0 */
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
@@ -16044,9 +15875,7 @@ void fn_1_125DF0(Work_125DF0 *arg0) {
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef INDEX
 #undef dif
-/* fzgx:end fn_1_125DF0 */
 
-/* fzgx:begin fn_1_1262A4 */
 /* VIEWS */
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
 
@@ -16195,9 +16024,7 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef REL_MAIN_REL_CLOTH_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
-/* fzgx:end fn_1_1262A4 */
 
-/* fzgx:begin fn_1_126774 */
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
@@ -16388,9 +16215,7 @@ void fn_1_126774(Work_126774 *arg0) {
 #undef dif
 #undef delta
 #undef SS
-/* fzgx:end fn_1_126774 */
 
-/* fzgx:begin fn_1_126DE8 */
 /* VIEWS */
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
 
@@ -16510,9 +16335,7 @@ void fn_1_126DE8(Sig_fn_1_10846C_Obj10846C_126DE8 *obj) {
 #undef REL_MAIN_REL_CLOTH_H
 #undef GAME_MAIN_REL_SHARED_TYPES_H
 #undef nn
-/* fzgx:end fn_1_126DE8 */
 
-/* fzgx:begin fn_1_12744C */
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
@@ -16697,9 +16520,7 @@ void fn_1_12744C(Work_12744C *arg0) {
 #undef INDEX
 #undef SPHERE
 #undef delta
-/* fzgx:end fn_1_12744C */
 
-/* fzgx:begin fn_1_127FB8 */
 /* VIEWS */
 #define lbl_1_bss_88B40 (*(Vec3 *)&lbl_1_bss_88B40)
 void fn_1_127FB8(Fn127FB8Object *obj) {
@@ -16725,9 +16546,7 @@ void fn_1_127FB8(Fn127FB8Object *obj) {
         }
     }
 }
-/* fzgx:end fn_1_127FB8 */
 
-/* fzgx:begin fn_1_128038 */
 void fn_1_128038(fn_1_128038_AccessoryObject *self) {
     u8 mtx[0x30];
 
@@ -16868,9 +16687,7 @@ void fn_1_128038(fn_1_128038_AccessoryObject *self) {
         }
     }
 }
-/* fzgx:end fn_1_128038 */
 
-/* fzgx:begin fn_1_1286F4 */
 void fn_1_1286F4(Vec3 *out) {
     if ((lbl_801A66A0 & 0xF) == 0) {
         u32 c;
@@ -16903,9 +16720,7 @@ void fn_1_1286F4(Vec3 *out) {
     *out = lbl_1_bss_88B40;
 }
 #undef lbl_1_bss_88B40
-/* fzgx:end fn_1_1286F4 */
 
-/* fzgx:begin fn_1_128884 */
 /* VIEWS */
 #define lbl_801A6410 (*(void * *)&lbl_801A6410)
 void fn_1_128884(void *arg0, void *arg1, int type) {
@@ -16937,9 +16752,7 @@ void fn_1_128884(void *arg0, void *arg1, int type) {
         break;
     }
 }
-/* fzgx:end fn_1_128884 */
 
-/* fzgx:begin fn_1_1289BC */
 f32 fn_1_1289BC(const Point1024C4 *a, const Point1024C4 *b) {
     f32 dz = a->v[2] - b->v[2];
     f32 dy = a->v[1] - b->v[1];
@@ -16949,9 +16762,7 @@ f32 fn_1_1289BC(const Point1024C4 *a, const Point1024C4 *b) {
     result += dz * dz;
     return result;
 }
-/* fzgx:end fn_1_1289BC */
 
-/* fzgx:begin fn_1_1289F0 */
 #pragma opt_common_subs off
 
 f32 fn_1_1289F0(Vec3 *a, Vec3 *b, Vec3 *c) {
@@ -16968,9 +16779,7 @@ f32 fn_1_1289F0(Vec3 *a, Vec3 *b, Vec3 *c) {
     length = lbl_8006D0B4(cosine);
     return length * lbl_8006D0B4(1.0f - (f32)(ab.x * ab.x));
 }
-/* fzgx:end fn_1_1289F0 */
 
-/* fzgx:begin fn_1_128AAC */
 #pragma opt_common_subs reset
 
 f32 fn_1_128AAC(s32 exponent, f32 value) {
@@ -16993,9 +16802,7 @@ f32 fn_1_128AAC(s32 exponent, f32 value) {
     }
     return 1.0f / result;
 }
-/* fzgx:end fn_1_128AAC */
 
-/* fzgx:begin fn_1_128B00 */
 s32 fn_1_128B00(s16 value) {
     switch (value) {
     case 0:
@@ -17008,9 +16815,7 @@ s32 fn_1_128B00(s16 value) {
         return fn_1_14D670();
     }
 }
-/* fzgx:end fn_1_128B00 */
 
-/* fzgx:begin fn_1_128B60 */
 static inline s32 next_rand(void) {
     lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33cb;
     return (lbl_801A63C0 >> 16) & 0x7fff;
@@ -17041,9 +16846,7 @@ void fn_1_128B60(u8 *a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4, u8 *a5, u8 *a6, u8 *a7,
     *a9 = next_rand() % 20;
 }
 #undef lbl_801A6410
-/* fzgx:end fn_1_128B60 */
 
-/* fzgx:begin fn_1_128DD8 */
 /* .data 405C0: the six values fn_1_128DD8 looks up */
 static u8 lbl_1_data_405C0[6] = {0x24, 0x1F, 0x20, 0x21, 0x22, 0x23};
 
@@ -17064,9 +16867,7 @@ u8 fn_1_128DD8(u8 value) {
 
     return index;
 }
-/* fzgx:end fn_1_128DD8 */
 
-/* fzgx:begin fn_1_128E10 */
 u8 fn_1_128E10(u8 value) {
     u8 table[15] = {0x31, 0x06, 0x02, 0x05, 0x04, 0x28, 0x24, 0x27, 0x20, 0x23, 0x21, 0x25, 0x22, 0x26, 0x1F};
     u8 i;
@@ -17085,9 +16886,7 @@ u8 fn_1_128E10(u8 value) {
     }
     return i;
 }
-/* fzgx:end fn_1_128E10 */
 
-/* fzgx:begin fn_1_128E8C */
 void fn_1_128E8C(u32 unused, FnData *data) {
     data->field_0 = 1;
     data->field_1 = 2;
@@ -17103,4 +16902,3 @@ void fn_1_128E8C(u32 unused, FnData *data) {
     data->field_10 = 4;
     data->field_18 = 982;
 }
-/* fzgx:end fn_1_128E8C */

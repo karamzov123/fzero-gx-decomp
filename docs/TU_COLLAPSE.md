@@ -2488,3 +2488,21 @@ Both IDCT routines are registered as `inline-block` spans in `config/original_as
 `asm-function`. Source forms: `standalone-assembly` 12 -> 8, `mixed` 5 -> 7. The unit is `matching_for: ["GFZE01"]`
 like the four `.s` units it absorbs. Japan and PAL retain the previous `THPDec_hdr.c` and `THPDec_mcu.c`
 source units through `regional_fragments.json`, without changing their other THP selections.
+
+### Ten single-object REL containers build directly
+
+At base `e2c699833`, the USA build now takes seven `main_rel` sources directly: `memcard.c` (170 functions),
+`accessory.c` (101), `font.c` (76), `ranking_d.c` (27), `alloc.c` (16), `motasglist.c` (11), and `stcoli.c` (7).
+Three Sofdec sources in `movie_module` also build directly: `cftfx.c` (12), `sfx_lib.c` (8), and `dct_ver.c` (1).
+Japan and PAL keep the prior source coverage for `motasglist.c` and the three Sofdec units. The other six were
+and remain USA-only. Removed 429 block wrappers; split ranges, compiler profiles, and data ownership are unchanged.
+The ledger edit updates only the 429 registered functions' source paths.
+
+For all 18 source-built regional objects, the direct Ninja edges point at tracked C. The MWCC objects match the
+previous objects in allocated section payloads and extents, alignment, symbols, and relocations, allowing the
+changed ELF file name and non-runtime table offsets. The fresh DTK extracts preserve those same properties
+against the old extracts. Retail objdiff compared 429 USA functions and 32 each in Japan and PAL: raw scores
+are unchanged, including two existing symbol-comparison residuals per region. All 48 independent DTK checksum
+checks passed and lint had zero findings. This removes ten generated inputs, not ten split boundaries or any
+pool mappings. Four other single-object containers (`customize.c`, `ranking.c`, and the title REL's `title.c`
+and `_prolog.c`) still use pool remaps and were not changed.

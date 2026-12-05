@@ -39,7 +39,6 @@ extern u16 fn_1_3F8C();
 
 static char lbl_1_data_2CD0[] = "alloc.c";
 
-/* fzgx:begin fn_1_4928 */
 typedef struct {
     u32 unk_00;
     u32 unk_04;
@@ -73,15 +72,11 @@ void fn_1_4928(void) {
         entry++;
     }
 }
-/* fzgx:end fn_1_4928 */
 
-/* fzgx:begin fn_1_49F0 */
 void fn_1_49F0(u32 *value) {
     lbl_1_data_2CD8 = *value;
 }
-/* fzgx:end fn_1_49F0 */
 
-/* fzgx:begin fn_1_4A00 */
 void fn_1_4A00(s32 enabled, u8 mode, void *value) {
     Obj_1_data_2CDC *data = &lbl_1_data_2CDC;
     void *allocated;
@@ -125,9 +120,7 @@ void fn_1_4A00(s32 enabled, u8 mode, void *value) {
     fn_1_4010(data->unk_6, fn_1_4DE0);
     fn_1_435C((u32)allocated);
 }
-/* fzgx:end fn_1_4A00 */
 
-/* fzgx:begin fn_1_4BB0 */
 void fn_1_4BB0(void) {
     if (lbl_1_data_2CDC.unk_3 & 1) {
         u32 value = fn_1_435C(lbl_1_data_2CDC.unk_C);
@@ -135,16 +128,12 @@ void fn_1_4BB0(void) {
         fn_1_435C(value);
     }
 }
-/* fzgx:end fn_1_4BB0 */
 
-/* fzgx:begin fn_1_4C10 */
 int fn_1_4C10(void) {
     u8 value = lbl_1_data_2CDC.unk_3;
     return value & 1;
 }
-/* fzgx:end fn_1_4C10 */
 
-/* fzgx:begin fn_1_4C24 */
 f32 fn_1_4C24(void) {
     f32 ratio;
 
@@ -161,21 +150,15 @@ f32 fn_1_4C24(void) {
     }
     return ratio;
 }
-/* fzgx:end fn_1_4C24 */
 
-/* fzgx:begin fn_1_4CAC */
 u32 fn_1_4CAC(void) {
     return (lbl_1_data_2CDC.unk_3 >> 1) & 1;
 }
-/* fzgx:end fn_1_4CAC */
 
-/* fzgx:begin fn_1_4CC0 */
 void fn_1_4CC0(void) {
     lbl_1_data_2CDC.unk_3 &= 0xfe;
 }
-/* fzgx:end fn_1_4CC0 */
 
-/* fzgx:begin fn_1_4CD8 */
 struct fn_1_4CD8_lbl_1_data_2CDC {
     u8 pad_0[0x8];
     u32 unk_8;
@@ -189,9 +172,7 @@ void fn_1_4CD8(void) {
     *fzgx_value = lbl_1_data_2CD8;
 }
 #pragma opt_dead_assignments reset
-/* fzgx:end fn_1_4CD8 */
 
-/* fzgx:begin fn_1_4D14 */
 f32 fn_1_4D14(Obj_1_data_2CDC *obj) {
     f32 value3;
     u8 value;
@@ -218,9 +199,7 @@ f32 fn_1_4D14(Obj_1_data_2CDC *obj) {
     }
     return value1;
 }
-/* fzgx:end fn_1_4D14 */
 
-/* fzgx:begin fn_1_4DE0 */
 #pragma opt_dead_assignments off
 void fn_1_4DE0(Obj_1_data_2CDC *obj, u32 arg1) {
     if (arg1 == 1) {
@@ -237,9 +216,7 @@ void fn_1_4DE0(Obj_1_data_2CDC *obj, u32 arg1) {
     }
 }
 #pragma opt_dead_assignments reset
-/* fzgx:end fn_1_4DE0 */
 
-/* fzgx:begin fn_1_4E60 */
 #pragma opt_dead_assignments off
 void fn_1_4E60(Obj_1_data_2CDC *obj) {
     f32 base;
@@ -288,15 +265,11 @@ void fn_1_4E60(Obj_1_data_2CDC *obj) {
     }
 }
 #pragma opt_dead_assignments reset
-/* fzgx:end fn_1_4E60 */
 
-/* fzgx:begin fn_1_4FEC */
 void fn_1_4FEC(void) {
     lbl_1_bss_F58 = 0;
 }
-/* fzgx:end fn_1_4FEC */
 
-/* fzgx:begin fn_1_4FFC */
 void fn_1_4FFC(void) {
     u8 value[0x14ac];
     u32 result;
@@ -319,9 +292,7 @@ void fn_1_4FFC(void) {
         }
     }
 }
-/* fzgx:end fn_1_4FFC */
 
-/* fzgx:begin fn_1_509C */
 // Initialize the allocation state and report whether initialization succeeded.
 s32 fn_1_509C(void) {
     lbl_1_bss_7AC40 = lbl_1_bss_F58;
@@ -332,11 +303,8 @@ s32 fn_1_509C(void) {
     lbl_1_bss_7AC20.unk_0 = lbl_1_bss_7AC40;
     return 1;
 }
-/* fzgx:end fn_1_509C */
 
-/* fzgx:begin fn_1_5104 */
 void fn_1_5104(void) {
     lbl_1_bss_F58 = lbl_1_bss_7AC40;
     lbl_1_bss_7AC20.unk_0 = lbl_1_bss_7AC40;
 }
-/* fzgx:end fn_1_5104 */

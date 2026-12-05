@@ -656,7 +656,6 @@ char *lbl_1_data_1BCAC[6] = {
 };
 s32 lbl_1_data_1BCC4 = 1;
 
-/* fzgx:begin fn_1_487EC */
 /* sprite corner offsets per shape (row 0 and 1: none), .rodata FD0 */
 static const f32 lbl_1_rodata_FD0[6][8] = {
     {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
@@ -714,9 +713,7 @@ void fn_1_487EC(void) {
         }
     }
 }
-/* fzgx:end fn_1_487EC */
 
-/* fzgx:begin fn_1_48A0C */
 int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad) {
     s16 *slots;
     FontInfo *table;
@@ -773,9 +770,7 @@ int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad) {
     }
     return 1;
 }
-/* fzgx:end fn_1_48A0C */
 
-/* fzgx:begin fn_1_48C28 */
 void fn_1_48C28(int index) {
     s32 j;
     u16 *scan;
@@ -816,9 +811,7 @@ void fn_1_48C28(int index) {
         scan = scan + 1;
     }
 }
-/* fzgx:end fn_1_48C28 */
 
-/* fzgx:begin fn_1_48D80 */
 /* Unreferenced in retail (no relocation reaches it): the printable ASCII set, .data 1BCF4 */
 char lbl_1_data_1BCF4[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
 
@@ -1002,9 +995,7 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
     }
 }
 #undef GX_FIFO_F32
-/* fzgx:end fn_1_48D80 */
 
-/* fzgx:begin fn_1_492F0 */
 void fn_1_492F0(ShapeParams *arg, f32 out[4][3])
 {
     f32 width = 1.0f + arg->width;
@@ -1022,9 +1013,7 @@ void fn_1_492F0(ShapeParams *arg, f32 out[4][3])
         out[3][1] += 0.5 * row[7] * height;
     }
 }
-/* fzgx:end fn_1_492F0 */
 
-/* fzgx:begin fn_1_49410 */
 static const FontColor lbl_1_rodata_10E8 = {0xFF, 0xFF, 0xFF, 0xFF};
 static const FontColor lbl_1_rodata_10EC = {0x00, 0x00, 0x00, 0x00};
 
@@ -1059,46 +1048,32 @@ void fn_1_49410(void) {
     lbl_1_bss_4B9CC.unk_4E = 480;
     lbl_1_bss_4B9CC.unk_58 = 5;
 }
-/* fzgx:end fn_1_49410 */
 
-/* fzgx:begin fn_1_494CC */
 void fn_1_494CC(u8 value) {
     lbl_1_bss_4B9CC.unk_44 = value;
 }
-/* fzgx:end fn_1_494CC */
 
-/* fzgx:begin fn_1_494DC */
 void fn_1_494DC(s16 index) {
     lbl_1_bss_4B9CC.font = index;
     fn_1_4955C(1.0f, 1.0f);
 }
-/* fzgx:end fn_1_494DC */
 
-/* fzgx:begin fn_1_49514 */
 void fn_1_49514(const FontColor *value) {
     lbl_1_bss_4B9CC.color = *value;
 }
-/* fzgx:end fn_1_49514 */
 
-/* fzgx:begin fn_1_49528 */
 void fn_1_49528(const FontColor *value) {
     lbl_1_bss_4B9CC.color_add = *value;
 }
-/* fzgx:end fn_1_49528 */
 
-/* fzgx:begin fn_1_4953C */
 void fn_1_4953C(s16 value) {
     lbl_1_bss_4B9CC.rotation = value;
 }
-/* fzgx:end fn_1_4953C */
 
-/* fzgx:begin fn_1_4954C */
 void fn_1_4954C(f32 value) {
     lbl_1_bss_4B9CC.z = value;
 }
-/* fzgx:end fn_1_4954C */
 
-/* fzgx:begin fn_1_4955C */
 void fn_1_4955C(f32 value1, f32 value2) {
     FontInfo *font = &lbl_1_data_1AEA8[lbl_1_bss_4B9CC.font];
 
@@ -1106,81 +1081,57 @@ void fn_1_4955C(f32 value1, f32 value2) {
     lbl_1_bss_4B9CC.scale_x = value1 * font->scale;
     lbl_1_bss_4B9CC.scale_y = value2 * font->scale;
 }
-/* fzgx:end fn_1_4955C */
 
-/* fzgx:begin fn_1_49590 */
 void fn_1_49590(f32 value) {
     lbl_1_bss_4B9CC.space_scale = value;
 }
-/* fzgx:end fn_1_49590 */
 
-/* fzgx:begin fn_1_495A0 */
 void fn_1_495A0(f32 value) {
     lbl_1_bss_4B9CC.alpha = value;
 }
-/* fzgx:end fn_1_495A0 */
 
-/* fzgx:begin fn_1_495B0 */
 void fn_1_495B0(u32 value) {
     lbl_1_bss_4B9CC.flags |= value;
 }
-/* fzgx:end fn_1_495B0 */
 
-/* fzgx:begin fn_1_495C8 */
 void fn_1_495C8(u8 value) {
     // Update the current font state flag.
     lbl_1_bss_4B9CC.align = value;
 }
-/* fzgx:end fn_1_495C8 */
 
-/* fzgx:begin fn_1_495D8 */
 void fn_1_495D8(u16 value1, u16 value2, f32 value3) {
     lbl_1_bss_4B9CC.shadow_x = value1;
     lbl_1_bss_4B9CC.flags |= 0x40000000;
     lbl_1_bss_4B9CC.shadow_y = value2;
     lbl_1_bss_4B9CC.shadow_alpha = value3;
 }
-/* fzgx:end fn_1_495D8 */
 
-/* fzgx:begin fn_1_495FC */
 void fn_1_495FC(void) {
     lbl_1_bss_4B9CC.flags |= 0x40000000;
 }
-/* fzgx:end fn_1_495FC */
 
-/* fzgx:begin fn_1_49614 */
 void fn_1_49614(void) {
     lbl_1_bss_4B9CC.flags &= 0xBFFFFFFF;
 }
-/* fzgx:end fn_1_49614 */
 
-/* fzgx:begin fn_1_4962C */
 void fn_1_4962C(void) {
     lbl_1_bss_4B9CC.flags |= 0x20000000;
 }
-/* fzgx:end fn_1_4962C */
 
-/* fzgx:begin fn_1_49644 */
 void fn_1_49644(void) {
     lbl_1_bss_4B9CC.flags &= 0xDFFFFFFF;
 }
-/* fzgx:end fn_1_49644 */
 
-/* fzgx:begin fn_1_4965C */
 void fn_1_4965C(u8 value) {
     lbl_1_bss_4B9CC.page = value;
 }
-/* fzgx:end fn_1_4965C */
 
-/* fzgx:begin fn_1_4966C */
 void fn_1_4966C(f32 value1, f32 value2) {
     // Store the two font scale values used by the renderer.
     lbl_1_bss_4B9CC.spacing = value1;
     lbl_1_bss_4B9CC.line_spacing = value2;
 }
-/* fzgx:end fn_1_4966C */
 
-/* fzgx:begin fn_1_49680 */
 // Scale the active font entry's byte dimensions into the shared bounds.
 
 void fn_1_49680(f32 value1, f32 value2) {
@@ -1197,9 +1148,7 @@ void fn_1_49680(f32 value1, f32 value2) {
     lbl_1_bss_4B9CC.home_x = result1;
     lbl_1_bss_4B9CC.y = result2;
 }
-/* fzgx:end fn_1_49680 */
 
-/* fzgx:begin fn_1_496FC */
 // Store the two font coordinates in the shared state.
 
 void fn_1_496FC(f32 value1, f32 value2) {
@@ -1207,58 +1156,42 @@ void fn_1_496FC(f32 value1, f32 value2) {
     lbl_1_bss_4B9CC.home_x = value1;
     lbl_1_bss_4B9CC.y = value2;
 }
-/* fzgx:end fn_1_496FC */
 
-/* fzgx:begin fn_1_49714 */
 void fn_1_49714(f32 value1, f32 value2, f32 value3) {
     lbl_1_bss_4B9CC.home_x = value3;
     lbl_1_bss_4B9CC.x = value1;
     lbl_1_bss_4B9CC.y = value2;
 }
-/* fzgx:end fn_1_49714 */
 
-/* fzgx:begin fn_1_49728 */
 void fn_1_49728(u8 value) {
     lbl_1_bss_4B9CC.unk_45 = value;
 }
-/* fzgx:end fn_1_49728 */
 
-/* fzgx:begin fn_1_49738 */
 // Store the supplied value in the font state used by subsequent rendering.
 
 void fn_1_49738(u32 value) {
     lbl_1_bss_4B9CC.unk_54 = value;
 }
-/* fzgx:end fn_1_49738 */
 
-/* fzgx:begin fn_1_49748 */
 void fn_1_49748(f32 value) {
     lbl_1_bss_4B9CC.unk_50 = value;
 }
-/* fzgx:end fn_1_49748 */
 
-/* fzgx:begin fn_1_49758 */
 void fn_1_49758(u8 value) {
     lbl_1_bss_4B9CC.unk_46 = value;
 }
-/* fzgx:end fn_1_49758 */
 
-/* fzgx:begin fn_1_49768 */
 void fn_1_49768(u8 value) {
     lbl_1_bss_4B9CC.unk_47 = value;
 }
-/* fzgx:end fn_1_49768 */
 
-/* fzgx:begin fn_1_49778 */
 void fn_1_49778(s16 value1, s16 value2, s16 value3, s16 value4) {
     lbl_1_bss_4B9CC.unk_48 = value1;
     lbl_1_bss_4B9CC.unk_4A = value2;
     lbl_1_bss_4B9CC.unk_4C = value3;
     lbl_1_bss_4B9CC.unk_4E = value4;
 }
-/* fzgx:end fn_1_49778 */
 
-/* fzgx:begin fn_1_49794 */
 u32 fn_1_49794(u32 c) {
     if ((u16)c >= 'A' && (u16)c <= 'Z') {
         return c + 0x821F;
@@ -1345,9 +1278,7 @@ u32 fn_1_49794(u32 c) {
 
     return c;
 }
-/* fzgx:end fn_1_49794 */
 
-/* fzgx:begin fn_1_499BC */
 s32 fn_1_499BC(const u8 *value) {
     s32 result;
     s32 i;
@@ -1422,9 +1353,7 @@ s32 fn_1_499BC(const u8 *value) {
     }
     return result;
 }
-/* fzgx:end fn_1_499BC */
 
-/* fzgx:begin fn_1_49B70 */
 s32 fn_1_49B70(u8 *arg0, FontState *arg1) {
     u32 flags;
     u32 c1;
@@ -1555,9 +1484,7 @@ s32 fn_1_49B70(u8 *arg0, FontState *arg1) {
     }
     return ret;
 }
-/* fzgx:end fn_1_49B70 */
 
-/* fzgx:begin fn_1_49F08 */
 /* WARNING: compiler-diff device, not original code. Stripped placeholder for literal order; a bulk explicit-data replacement failed the retail hash. */
 /* Its only trace is the signed int-to-float constant .rodata 10F8, emitted before fn_1_49F08's tables. */
 static f32 font_int_to_float(s32 value) {
@@ -1781,9 +1708,7 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
     }
     return adv;
 }
-/* fzgx:end fn_1_49F08 */
 
-/* fzgx:begin fn_1_4A0D8 */
 /* WARNING: compiler-diff device, not original code. Stripped placeholder for literal order; a bulk explicit-data replacement failed the retail hash. */
 /* Named by its error string (.data 1C39C); the search is the glyph lookup fn_1_4A0D8 open-codes. */
 static s32 get_tex_id(FontInfo *font, u16 ch) {
@@ -2082,9 +2007,7 @@ void fn_1_4A0D8(const char *s) {
         break;
     }
 }
-/* fzgx:end fn_1_4A0D8 */
 
-/* fzgx:begin fn_1_4AC20 */
 void fn_1_4AC20(FontPacket *value) {
     FontPacket local = *value;
     int x_ok;
@@ -2123,9 +2046,7 @@ void fn_1_4AC20(FontPacket *value) {
         fn_1_4E724( (FontParams *)(&local));
     }
 }
-/* fzgx:end fn_1_4AC20 */
 
-/* fzgx:begin fn_1_4AE0C */
 void fn_1_4AE0C(const char* format, ...) {
     char buffer[512];
     __va_list args;
@@ -2133,15 +2054,11 @@ void fn_1_4AE0C(const char* format, ...) {
     fn_8008077C(buffer, format, args);
     fn_1_4A0D8(buffer);
 }
-/* fzgx:end fn_1_4AE0C */
 
-/* fzgx:begin fn_1_4AEB4 */
 void fn_1_4AEB4(f32 value) {
     lbl_1_bss_3E05C = value;
 }
-/* fzgx:end fn_1_4AEB4 */
 
-/* fzgx:begin fn_1_4AEC0 */
 u32 fn_1_4AEC0(u32 value) {
     u32 previous = lbl_1_bss_3E058;
 
@@ -2150,9 +2067,7 @@ u32 fn_1_4AEC0(u32 value) {
 
     return previous;
 }
-/* fzgx:end fn_1_4AEC0 */
 
-/* fzgx:begin fn_1_4AEE8 */
 u32 fn_1_4AEE8(u32 value) {
     u32 previous = lbl_1_data_1BCC4;
 
@@ -2161,9 +2076,7 @@ u32 fn_1_4AEE8(u32 value) {
 
     return previous;
 }
-/* fzgx:end fn_1_4AEE8 */
 
-/* fzgx:begin fn_1_4AF10 */
 void fn_1_4AF10(const char *text) {
     u32 v0;
     v0 = lbl_1_bss_3E058;
@@ -2172,9 +2085,7 @@ void fn_1_4AF10(const char *text) {
     fn_1_4A0D8(text);
     lbl_1_bss_3E058 = v0;
 }
-/* fzgx:end fn_1_4AF10 */
 
-/* fzgx:begin fn_1_4AF64 */
 void fn_1_4AF64(const char *format, ...) {
     __va_list args;
     char buffer[512];
@@ -2188,21 +2099,15 @@ void fn_1_4AF64(const char *format, ...) {
     fn_1_4A0D8(buffer);
     lbl_1_bss_3E058 = previous;
 }
-/* fzgx:end fn_1_4AF64 */
 
-/* fzgx:begin fn_1_4B040 */
 f32 fn_1_4B040(const char *text) {
     return fn_1_4B1D4(0, text);
 }
-/* fzgx:end fn_1_4B040 */
 
-/* fzgx:begin fn_1_4B068 */
 f32 fn_1_4B068(const char *text) {
     return fn_1_4B1D4(1, text);
 }
-/* fzgx:end fn_1_4B068 */
 
-/* fzgx:begin fn_1_4B090 */
 f32 fn_1_4B090(const char *text) {
     s32 count;
     s32 index;
@@ -2223,21 +2128,15 @@ f32 fn_1_4B090(const char *text) {
     b = lbl_1_bss_4B9CC.line_spacing * count;
     return a + b;
 }
-/* fzgx:end fn_1_4B090 */
 
-/* fzgx:begin fn_1_4B16C */
 s32 fn_1_4B16C(const char *text) {
     return fn_1_4B1D4(2, text);
 }
-/* fzgx:end fn_1_4B16C */
 
-/* fzgx:begin fn_1_4B1A0 */
 s32 fn_1_4B1A0(const char *text) {
     return fn_1_4B1D4(3, text);
 }
-/* fzgx:end fn_1_4B1A0 */
 
-/* fzgx:begin fn_1_4B1D4 */
 f32 fn_1_4B1D4(s32 mode, const char *str) {
     FontState * p;
     s32 i;
@@ -2423,9 +2322,7 @@ f32 fn_1_4B1D4(s32 mode, const char *str) {
         return -1.0f;
     }
 }
-/* fzgx:end fn_1_4B1D4 */
 
-/* fzgx:begin fn_1_4B6D4 */
 /* grow the clip box lbl_1_bss_4BA30 to the glyph cell (vertex pass of fn_1_4A0D8) */
 void fn_1_4B6D4(const FontPacket *pkt, const FontState *state, const FontInfo *font, f32 advance) {
     if (pkt->x < lbl_1_bss_4BA30.unk_4) {
@@ -2441,9 +2338,7 @@ void fn_1_4B6D4(const FontPacket *pkt, const FontState *state, const FontInfo *f
         lbl_1_bss_4BA30.unk_10 = pkt->y + font->height * state->scale_y;
     }
 }
-/* fzgx:end fn_1_4B6D4 */
 
-/* fzgx:begin fn_1_4B788 */
 /* the same for the second box lbl_1_bss_4BA44 */
 void fn_1_4B788(const FontPacket *pkt, const FontState *state, const FontInfo *font, f32 advance) {
     if (pkt->x < lbl_1_bss_4BA44.unk_4) {
@@ -2459,9 +2354,7 @@ void fn_1_4B788(const FontPacket *pkt, const FontState *state, const FontInfo *f
         lbl_1_bss_4BA44.unk_10 = pkt->y + font->height * state->scale_y;
     }
 }
-/* fzgx:end fn_1_4B788 */
 
-/* fzgx:begin fn_1_4B83C */
 void fn_1_4B83C(void *arg0, void *arg1, u32 arg2, const char *arg3) {
     u32 length;
     s32 converted;
@@ -2470,21 +2363,15 @@ void fn_1_4B83C(void *arg0, void *arg1, u32 arg2, const char *arg3) {
     converted = fn_1_4B1D4(3, (void *)((u8 *)(arg2 + length)));
     sprintf(arg0, arg1, length + converted);
 }
-/* fzgx:end fn_1_4B83C */
 
-/* fzgx:begin fn_1_4B8BC */
 void fn_1_4B8BC(void) {
     lbl_1_bss_4BA58 = 0;
 }
-/* fzgx:end fn_1_4B8BC */
 
-/* fzgx:begin fn_1_4B8CC */
 void fn_1_4B8CC(void) {
     lbl_1_bss_4BA5C = 0;
 }
-/* fzgx:end fn_1_4B8CC */
 
-/* fzgx:begin fn_1_4B8DC */
 void fn_1_4B8DC(void)
 {
     u32 size;
@@ -2525,9 +2412,7 @@ void fn_1_4B8DC(void)
     fn_800206FC(q);
     OSSetArenaHi(arenaHi);
 }
-/* fzgx:end fn_1_4B8DC */
 
-/* fzgx:begin fn_1_4BA24 */
 void fn_1_4BA24(u8 arg0, s32 arg1, void *arg2)
 {
     u32 saved;
@@ -2559,9 +2444,7 @@ void fn_1_4BA24(u8 arg0, s32 arg1, void *arg2)
 
     fn_800206FC(saved);
 }
-/* fzgx:end fn_1_4BA24 */
 
-/* fzgx:begin fn_1_4BB5C */
 /* one 0x38-byte record of the lbl_1_data_1AEA8 font table */
 
 /* for every font with unk_0 == -1: clear each character slot whose lbl_1_bss_3F60C entry is not -1,
@@ -2623,16 +2506,12 @@ void fn_1_4BB5C(void) {
         fn_1_47F74((prev->image >> 8) & 0xFFFF);
     }
 }
-/* fzgx:end fn_1_4BB5C */
 
-/* fzgx:begin fn_1_4BD48 */
 // fn_1_4BD48: empty in retail (single blr).
 
 void fn_1_4BD48(void) {
 }
-/* fzgx:end fn_1_4BD48 */
 
-/* fzgx:begin fn_1_4BD4C */
 void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2) {
     u16 *p_d58;
     s32 page_size;
@@ -2760,9 +2639,7 @@ void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2) {
 
     fn_1_4C16C();
 }
-/* fzgx:end fn_1_4BD4C */
 
-/* fzgx:begin fn_1_4C16C */
 /* clip box reset, inlined in fn_1_4C16C, fn_1_4D0A0 and fn_1_4D494 */
 static void font_clip_reset(FontToggle *clip) {
     clip->enabled = 1;
@@ -2962,9 +2839,7 @@ void fn_1_4C16C(void) {
         fn_1_4AE0C("%X", viewer->cursor);
     }
 }
-/* fzgx:end fn_1_4C16C */
 
-/* fzgx:begin fn_1_4CDE4 */
 /* Convert the selected font entry's byte metrics to floating-point coordinates. */
 
 void fn_1_4CDE4(f32 *x, f32 *y) {
@@ -2976,9 +2851,7 @@ void fn_1_4CDE4(f32 *x, f32 *y) {
     *x = (f32)(u32)entry->width;
     *y = (f32)(u32)entry->height;
 }
-/* fzgx:end fn_1_4CDE4 */
 
-/* fzgx:begin fn_1_4CE48 */
 void fn_1_4CE48(f32 limit, const char *text) {
     f32 saved;
     f32 first;
@@ -2998,9 +2871,7 @@ void fn_1_4CE48(f32 limit, const char *text) {
     fn_1_4A0D8(text);
     lbl_1_bss_4B9CC.scale_x = saved;
 }
-/* fzgx:end fn_1_4CE48 */
 
-/* fzgx:begin fn_1_4CF3C */
 void fn_1_4CF3C(const char *format, f32 x, ...) {
     FontState *p_lbl_1_bss_4B9CC;
     char buffer[512];
@@ -3027,15 +2898,11 @@ void fn_1_4CF3C(const char *format, f32 x, ...) {
     fn_1_4A0D8(buffer);
     p_lbl_1_bss_4B9CC->scale_x = saved;
 }
-/* fzgx:end fn_1_4CF3C */
 
-/* fzgx:begin fn_1_4D0A0 */
 void fn_1_4D0A0(void) {
     font_clip_reset(&lbl_1_bss_4BA30);
 }
-/* fzgx:end fn_1_4D0A0 */
 
-/* fzgx:begin fn_1_4D0D4 */
 /* WARNING: compiler-diff device, not original code. Carried from main (an extern non-const f32 view of .rodata
  * 26B8): retail loads 0.1f after the colour copy, as a non-const object load. Measured honest spellings that
  * schedule it first: literal, const / static const / extern const object, const array, local, inline helper,
@@ -3046,9 +2913,7 @@ void fn_1_4D0D4(FontColor *color, f32 value) {
     FontColor c = *color;
     fn_1_4D10C(&c, lbl_1_rodata_26B8, value);
 }
-/* fzgx:end fn_1_4D0D4 */
 
-/* fzgx:begin fn_1_4D10C */
 void fn_1_4D10C(FontColor *color, f32 p1, f32 p2) {
     s32 w, h, cx, cy;
     if (lbl_1_bss_4BA30.enabled != 0) {
@@ -3071,17 +2936,13 @@ void fn_1_4D10C(FontColor *color, f32 p1, f32 p2) {
         fn_1_53B14(color, cx, cy, w + p2, h + p2, p1);
     }
 }
-/* fzgx:end fn_1_4D10C */
 
-/* fzgx:begin fn_1_4D274 */
 void fn_1_4D274(FontColor *color, f32 value) {
     FontColor c = *color;
     /* WARNING: compiler-diff device, not original code (see lbl_1_rodata_26B8 before fn_1_4D0D4) */
     fn_1_4D2AC(c, lbl_1_rodata_26B8, value);
 }
-/* fzgx:end fn_1_4D274 */
 
-/* fzgx:begin fn_1_4D2AC */
 void fn_1_4D2AC(FontColor arg0, f32 arg1, f32 arg2) {
     f32 left, bottom, top, right;
     s32 x, y;
@@ -3115,15 +2976,11 @@ void fn_1_4D2AC(FontColor arg0, f32 arg1, f32 arg2) {
         fn_1_50164(width+arg2, height+arg2, 13.0f, 26.0f, &draw);
     }
 }
-/* fzgx:end fn_1_4D2AC */
 
-/* fzgx:begin fn_1_4D494 */
 void fn_1_4D494(void) {
     font_clip_reset(&lbl_1_bss_4BA44);
 }
-/* fzgx:end fn_1_4D494 */
 
-/* fzgx:begin fn_1_4D4C8 */
 void fn_1_4D4C8(FontColor *color, f32 z, f32 ofs) {
     FontPacket s;
     FontColor c;
@@ -3177,9 +3034,7 @@ void fn_1_4D4C8(FontColor *color, f32 z, f32 ofs) {
     s.alpha *= 0.8f;
     fn_1_50164(16.0f + x, 8.0f + y, 2.0f, 2.0f, &s);
 }
-/* fzgx:end fn_1_4D4C8 */
 
-/* fzgx:begin fn_1_4D784 */
 /* both characters are alphanumeric or one of - " ' ( ) */
 
 static inline s32 fn_1_4D784_isJoined(u8 a, u8 b) {
@@ -3299,9 +3154,7 @@ u8 *fn_1_4D784(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, con
     out[1] = 0;
     return out;
 }
-/* fzgx:end fn_1_4D784 */
 
-/* fzgx:begin fn_1_4DC20 */
 /* the saved-state flag, inlined in fn_1_4DC20 and fn_1_4DC6C. Evidence is the .bss order only: 4BB3C precedes
  * 4BB40, and .bss is laid out in first-access order, so a function writing 4BB3C precedes fn_1_4DC20 in the file
  * (a static helper, stripped after inlining; strip_allow entry). */
@@ -3313,16 +3166,12 @@ void fn_1_4DC20(void) {
     lbl_1_bss_4BB40 = lbl_1_bss_4B9CC;
     font_set_saved(1);
 }
-/* fzgx:end fn_1_4DC20 */
 
-/* fzgx:begin fn_1_4DC6C */
 void fn_1_4DC6C(void) {
     lbl_1_bss_4B9CC = lbl_1_bss_4BB40;
     font_set_saved(0);
 }
-/* fzgx:end fn_1_4DC6C */
 
-/* fzgx:begin fn_1_4DCB8 */
 // Replaces the stored font state value and returns its previous value.
 
 u32 fn_1_4DCB8(u32 value) {
@@ -3342,4 +3191,3 @@ static void font_test(void) {
     fn_1_4955C(0.09f, 0.095f);
     fn_1_4AE0C("%s", "It's Font\nTest.");
 }
-/* fzgx:end fn_1_4DCB8 */

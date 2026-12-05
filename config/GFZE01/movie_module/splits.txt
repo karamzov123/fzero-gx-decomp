@@ -39,7 +39,7 @@ rel/movie_module/mpv_umc.c:
 rel/movie_module/SFTMR_AddTsum.c:
 	.text       start:0x0002FD9C end:0x0002FE60 align:4
 
-rel/movie_module/cftfx/fn_12_3D730.c:
+rel/movie_module/cftfx.c:
 	.text       start:0x0003D730 end:0x0003E394 align:4
 	.rodata     start:0x00002E78 end:0x00002E98 align:8
 	.bss        start:0x0001E088 end:0x0001E3DC align:8
@@ -189,7 +189,7 @@ rel/movie_module/data/lbl_12_bss_1B770.c:
 rel/movie_module/data/lbl_12_bss_1B778.c:
 	.bss        start:0x0001B778 end:0x0001B780 align:8
 
-rel/movie_module/sfx_lib/fn_12_307C.c:
+rel/movie_module/sfx_lib.c:
 	.text       start:0x0000307C end:0x000034A8 align:4
 	.rodata     start:0x00000448 end:0x000004E8 align:8
 	.bss        start:0x00000008 end:0x000004C0 align:8
@@ -203,7 +203,7 @@ rel/movie_module/sfx_zmv.c:
 	.rodata     start:0x000004E8 end:0x00000590 align:8
 	.bss        start:0x00000568 end:0x00000798 align:8
 
-rel/movie_module/dct_ver/fn_12_4E14.c:
+rel/movie_module/dct_ver.c:
 	.text       start:0x00004E14 end:0x00004E28 align:4
 	.rodata     start:0x000005B8 end:0x00000610 align:8
 	.bss        start:0x00000BA0 end:0x00000BA8 align:8

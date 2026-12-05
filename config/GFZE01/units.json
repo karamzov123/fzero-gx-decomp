@@ -15661,7 +15661,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/alloc/fn_1_4928.c",
+    "source": "rel/main_rel/alloc.c",
     "symbols": [
       "fn_1_4928",
       "fn_1_49F0",
@@ -15685,9 +15685,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/alloc.c",
-    "collapsed": true
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -16808,7 +16806,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/accessory/fn_1_107900.c",
+    "source": "rel/main_rel/accessory.c",
     "symbols": [
       "fn_1_107900",
       "fn_1_107930",
@@ -16917,8 +16915,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/accessory.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -17706,7 +17703,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/font/fn_1_487EC.c",
+    "source": "rel/main_rel/font.c",
     "symbols": [
       "fn_1_487EC",
       "fn_1_48A0C",
@@ -17793,8 +17790,7 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ],
-    "tu": "rel/main_rel/font.c"
+    ]
   },
   {
     "module": "main_rel",
@@ -20172,7 +20168,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/memcard/fn_1_AA590.c",
+    "source": "rel/main_rel/memcard.c",
     "symbols": [
       "fn_1_AA590",
       "fn_1_AA6D8",
@@ -20350,8 +20346,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/memcard.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -26864,7 +26859,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/motasglist/fn_1_41518.c",
+    "source": "rel/main_rel/motasglist.c",
     "symbols": [
       "fn_1_41518",
       "fn_1_41850",
@@ -26880,8 +26875,7 @@
     ],
     "status": "matching",
     "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/motasglist.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -27861,7 +27855,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/ranking_d/fn_1_159440.c",
+    "source": "rel/main_rel/ranking_d.c",
     "symbols": [
       "fn_1_159440",
       "fn_1_159478",
@@ -27896,8 +27890,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/ranking_d.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -31113,7 +31106,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/stcoli/fn_1_1384C.c",
+    "source": "rel/main_rel/stcoli.c",
     "symbols": [
       "fn_1_1384C",
       "fn_1_13A28",
@@ -31128,8 +31121,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/stcoli.c"
+    "extra_cflags": []
   },
   {
     "module": "movie",
@@ -31701,7 +31693,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/cftfx/fn_12_3D730.c",
+    "source": "rel/movie_module/cftfx.c",
     "symbols": [
       "fn_12_3D730",
       "fn_12_3D734",
@@ -31718,8 +31710,6 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "collapsed": true,
-    "tu": "rel/movie_module/cftfx.c",
     "extra_cflags": [
       "-use_lmw_stmw",
       "on"
@@ -35183,9 +35173,7 @@
       "-str",
       "reuse,readonly"
     ],
-    "collapsed": true,
-    "tu": "rel/movie_module/sfx_lib.c",
-    "source": "rel/movie_module/sfx_lib/fn_12_307C.c",
+    "source": "rel/movie_module/sfx_lib.c",
     "symbols": [
       "fn_12_307C",
       "fn_12_308C",
@@ -35256,9 +35244,7 @@
       "-str",
       "reuse,readonly"
     ],
-    "collapsed": true,
-    "tu": "rel/movie_module/dct_ver.c",
-    "source": "rel/movie_module/dct_ver/fn_12_4E14.c",
+    "source": "rel/movie_module/dct_ver.c",
     "symbols": [
       "fn_12_4E14"
     ]

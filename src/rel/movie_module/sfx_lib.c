@@ -21,19 +21,14 @@ s32 lbl_12_bss_C = 0;
 SFXLibraryWork lbl_12_bss_10;
 const char *lbl_12_bss_4B8;
 
-/* fzgx:begin fn_12_307C */
 s32 fn_12_307C(void) {
     return lbl_12_bss_C;
 }
-/* fzgx:end fn_12_307C */
 
-/* fzgx:begin fn_12_308C */
 s32 fn_12_308C(void) {
     return lbl_12_bss_10.ccir_fx;
 }
-/* fzgx:end fn_12_308C */
 
-/* fzgx:begin fn_12_309C */
 void fn_12_309C(SFXHandle *handle, void *frame, const char *message) {
     SFXErrorCallback callback = lbl_12_bss_10.error_callback;
     void *object = lbl_12_bss_10.error_object;
@@ -43,9 +38,7 @@ void fn_12_309C(SFXHandle *handle, void *frame, const char *message) {
         callback(object, message);
     }
 }
-/* fzgx:end fn_12_309C */
 
-/* fzgx:begin fn_12_30E8 */
 void fn_12_30E8(SFXHandle *handle) {
     if (handle != 0) {
         SFXZObject *depth = handle->depth;
@@ -57,9 +50,7 @@ void fn_12_30E8(SFXHandle *handle) {
         lbl_12_bss_10.active_count--;
     }
 }
-/* fzgx:end fn_12_30E8 */
 
-/* fzgx:begin fn_12_3148 */
 static inline SFXHandle *sfx_FindFreeHandle(void) {
     SFXHandle *handle = lbl_12_bss_10.handles;
     s32 i;
@@ -120,16 +111,12 @@ SFXHandle *fn_12_3148(void *buffer, s32 buffer_size) {
     lbl_12_bss_10.active_count++;
     return handle;
 }
-/* fzgx:end fn_12_3148 */
 
-/* fzgx:begin fn_12_33BC */
 void fn_12_33BC(SFXErrorCallback callback, void *object) {
     lbl_12_bss_10.error_callback = callback;
     lbl_12_bss_10.error_object = object;
 }
-/* fzgx:end fn_12_33BC */
 
-/* fzgx:begin fn_12_33D0 */
 void fn_12_33D0(void) {
     if (lbl_12_bss_8 > 0) {
         fn_12_4934();
@@ -138,9 +125,7 @@ void fn_12_33D0(void) {
         lbl_12_bss_8--;
     }
 }
-/* fzgx:end fn_12_33D0 */
 
-/* fzgx:begin fn_12_341C */
 void fn_12_341C(void) {
     if (lbl_12_bss_8 < 1) {
         lbl_12_bss_4B8 = lbl_12_rodata_448;
@@ -155,4 +140,3 @@ void fn_12_341C(void) {
         lbl_12_bss_8++;
     }
 }
-/* fzgx:end fn_12_341C */

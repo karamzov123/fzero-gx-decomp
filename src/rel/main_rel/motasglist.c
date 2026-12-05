@@ -79,7 +79,6 @@ extern struct Pool lbl_801A6410;
 u8 lbl_1_data_6710[0x10] = {0};
 extern void *fn_1_45D0(u32 heap, u32 size, char *file, int line);
 
-/* fzgx:begin fn_1_41518 */
 Out *fn_1_41518(In *p) {
     Out *out = (Out *)fn_1_45D0(lbl_801A6410.unk_0, 0x60, "motasglist.c", 0x63);
     In *arg0 = p;
@@ -156,9 +155,7 @@ Out *fn_1_41518(In *p) {
     }
     return out;
 }
-/* fzgx:end fn_1_41518 */
 
-/* fzgx:begin fn_1_41850 */
 struct fn_1_41850_Arg0 {
     u8 pad_0[0x2];
     u16 unk_2;
@@ -260,9 +257,7 @@ void fn_1_41850(void *arg0, s32 arg_sp0) {
     }
     fn_1_46B4(lbl_801A6410.unk_0, arg0, "motasglist.c", (0x138));
 }
-/* fzgx:end fn_1_41850 */
 
-/* fzgx:begin fn_1_41B18 */
 typedef struct Node_41B18 Node_41B18;
 struct Node_41B18 {
     u8 pad[0x30];
@@ -292,9 +287,7 @@ void *fn_1_41B18(Object *obj, s32 track, s32 index) {
     }
     return node;
 }
-/* fzgx:end fn_1_41B18 */
 
-/* fzgx:begin fn_1_41BDC */
 typedef struct fn_1_41BDC_MotasglistData {
     u8 pad_00[0x26];
     u8 count;
@@ -317,9 +310,7 @@ void *fn_1_41BDC(fn_1_41BDC_MotasglistData *data, s32 index) {
 
     return (u8 *)data->fallback + (index - data->fallback_base) * 0xc;
 }
-/* fzgx:end fn_1_41BDC */
 
-/* fzgx:begin fn_1_41C18 */
 #include "types.h"
 #include "rel/main_rel/motasglist.h"
 
@@ -363,9 +354,7 @@ void fn_1_41C18(MotaList *arg0, u32 arg1) {
         }
     }
 }
-/* fzgx:end fn_1_41C18 */
 
-/* fzgx:begin fn_1_41CB8 */
 typedef struct Fn41CB8Node {
     u8 pad0[0x30];
     struct Fn41CB8Node *next;
@@ -453,9 +442,7 @@ void fn_1_41CB8(Fn41CB8Data *data) {
         i++;
     }
 }
-/* fzgx:end fn_1_41CB8 */
 
-/* fzgx:begin fn_1_41E34 */
 typedef struct MotasglistEntry {
     u16 value;
     u16 frame;
@@ -509,9 +496,7 @@ void fn_1_41E34(fn_1_41E34_MotasglistData *data, u32 index, MotasglistResult *re
     }
     result->third = entry_b->value;
 }
-/* fzgx:end fn_1_41E34 */
 
-/* fzgx:begin fn_1_41F58 */
 typedef u16 (*Fn41F58Callback)(void *arg, void *entry);
 
 typedef struct Fn41F58Entry {
@@ -552,9 +537,7 @@ void fn_1_41F58(Fn41F58Data *data, int type, Fn41F58Callback callback, void *arg
         }
     }
 }
-/* fzgx:end fn_1_41F58 */
 
-/* fzgx:begin fn_1_42044 */
 typedef struct Fn42044Key {
     u16 unk_0;
     u16 frame;
@@ -703,9 +686,7 @@ Fn42044Key *fn_1_42044(Fn42044Data *data, s32 track) {
     }
     return NULL;
 }
-/* fzgx:end fn_1_42044 */
 
-/* fzgx:begin fn_1_42254 */
 typedef struct Fn42254Key {
     u16 unk_0;
     u16 frame;
@@ -851,13 +832,10 @@ Fn42254Key *fn_1_42254(Fn42254Data *data, s32 track) {
     }
     return NULL;
 }
-/* fzgx:end fn_1_42254 */
 
-/* fzgx:begin fn_1_42458 */
 void fn_1_42458(SigData *dst, const SigData *src) {
     dst->value0 = src->value0;
     dst->value8 = src->value8;
     dst->value2 = src->value2;
     dst->value4 = src->value4;
 }
-/* fzgx:end fn_1_42458 */

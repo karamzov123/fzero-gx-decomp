@@ -319,7 +319,6 @@ ColiRuntime *lbl_1_bss_3BE4;
 
 static s8 stcoli_debug_course = -1;
 
-/* fzgx:begin fn_1_1384C */
 static inline Fn1_1384C_Found *fn_1_1384C_find(ColiElem *elem, Fn1_1384C_List **list) {
     u32 boff;
     u8 *str;
@@ -380,9 +379,7 @@ void fn_1_1384C(Fn1_1384C_List **arg0) {
         }
     }
 }
-/* fzgx:end fn_1_1384C */
 
-/* fzgx:begin fn_1_13A28 */
 void fn_1_13A28(Fn1_13A28 *arg0, s32 arg1) {
     Fn1_13A28 *child;
 
@@ -434,9 +431,7 @@ void fn_1_13A28(Fn1_13A28 *arg0, s32 arg1) {
         }
     }
 }
-/* fzgx:end fn_1_13A28 */
 
-/* fzgx:begin fn_1_13B98 */
 #define OFFSET_TO_PTR(base, offset) (void *)((u32)(offset) + (u32)(base))
 
 static inline void adjust_anim_ptrs(ColiAnim **pAnim, ColiHeader *base) {
@@ -745,9 +740,7 @@ void fn_1_13B98(s32 course, s32 initModels) {
 }
 #undef OFFSET_TO_PTR
 #undef RELOC
-/* fzgx:end fn_1_13B98 */
 
-/* fzgx:begin fn_1_14CB4 */
 void fn_1_14CB4(void) {
     if (lbl_1_bss_3BE0 != NULL) {
         if (lbl_1_bss_3BE0->sub54 != NULL) {
@@ -760,9 +753,7 @@ void fn_1_14CB4(void) {
         lbl_1_bss_3BE0 = NULL;
     }
 }
-/* fzgx:end fn_1_14CB4 */
 
-/* fzgx:begin fn_1_14D5C */
 void fn_1_14D5C(char *arg0, int arg1) {
     char buffer[32];
 
@@ -773,18 +764,14 @@ void fn_1_14D5C(char *arg0, int arg1) {
         fn_1_465D0(buffer, 1);
     }
 }
-/* fzgx:end fn_1_14D5C */
 
-/* fzgx:begin fn_1_14DC4 */
 u32 fn_1_14DC4(void) {
     if (lbl_1_bss_3BE0 != 0) {
         return (u32)lbl_1_bss_3BE0->unk_14;
     }
     return 0;
 }
-/* fzgx:end fn_1_14DC4 */
 
-/* fzgx:begin fn_1_14DE8 */
 typedef struct StcoliEntry {
     s32 unk_0;
     s32 unk_4;
@@ -899,4 +886,3 @@ void fn_1_14DE8(u32 index) {
 }
 #pragma opt_propagation reset
 #pragma opt_loop_invariants reset
-/* fzgx:end fn_1_14DE8 */

@@ -23,7 +23,6 @@ extern u8 lbl_1_bss_8F588[0x2F0];
 
 __declspec(section ".data") u8 lbl_1_bss_8F588[0x2F0] __attribute__((aligned(8)));
 
-/* fzgx:begin fn_1_159440 */
 // Preserve the current ranking entry before refreshing its state.
 void fn_1_159440(int index, int flag) {
     RankingArchive *entry;
@@ -32,9 +31,7 @@ void fn_1_159440(int index, int flag) {
     entry->unk_34 = entry->unk_30;
     fn_1_1594AC(index, flag);
 }
-/* fzgx:end fn_1_159440 */
 
-/* fzgx:begin fn_1_159478 */
 void fn_1_159478(int index, int unused, int value) {
     RankingArchive *entry;
 
@@ -42,9 +39,7 @@ void fn_1_159478(int index, int unused, int value) {
     entry->unk_34 = value;
     fn_1_1594AC(index, unused);
 }
-/* fzgx:end fn_1_159478 */
 
-/* fzgx:begin fn_1_1594AC */
 void fn_1_1594AC(int index, int flag) {
     RankingArchive *entry;
     s16 value;
@@ -75,9 +70,7 @@ void fn_1_1594AC(int index, int flag) {
     entry->tail = 0;
     entry->unk_38 = flag;
 }
-/* fzgx:end fn_1_1594AC */
 
-/* fzgx:begin fn_1_159588 */
 int fn_1_159588(int arg) {
     s16 index;
     s16 count;
@@ -112,9 +105,7 @@ int fn_1_159588(int arg) {
     }
     return 1;
 }
-/* fzgx:end fn_1_159588 */
 
-/* fzgx:begin fn_1_1596DC */
 #include "rel/main_rel/bitmap_resource.h"
 
 extern int lbl_801A66B4;
@@ -149,9 +140,7 @@ void fn_1_1596DC(int index) {
         }
     }
 }
-/* fzgx:end fn_1_1596DC */
 
-/* fzgx:begin fn_1_159804 */
 s16 fn_1_159804(s16 value, RankingArchive *entry) {
     s16 start = entry->head;
     int count = 0;
@@ -181,9 +170,7 @@ s16 fn_1_159804(s16 value, RankingArchive *entry) {
     entry->queue[entry->tail] = value;
     return start;
 }
-/* fzgx:end fn_1_159804 */
 
-/* fzgx:begin fn_1_1598C4 */
 struct fn_1_1598C4_lbl_1_bss_8F878 {
     u8 pad_0[0x34];
     u32 unk_34;
@@ -239,9 +226,7 @@ void fn_1_1598C4(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6,
         ((struct fn_1_1598C4_lbl_1_bss_8F878 *)&lbl_1_bss_8F878)->unk_3C = 0;
     }
 }
-/* fzgx:end fn_1_1598C4 */
 
-/* fzgx:begin fn_1_159AE0 */
 extern u32 lbl_801A63C0;
 extern u8 fn_1_128E10(u8);
 
@@ -390,16 +375,12 @@ void fn_1_159AE0(void) {
         lbl_1_bss_8F878.unk_4D = 0;
     }
 }
-/* fzgx:end fn_1_159AE0 */
 
-/* fzgx:begin fn_1_15AC00 */
 // Return the address of the ranking state byte at offset 0x3f.
 u8 *fn_1_15AC00(void) {
     return &lbl_1_bss_8F878.unk_3F;
 }
-/* fzgx:end fn_1_15AC00 */
 
-/* fzgx:begin fn_1_15AC10 */
 extern u32 fn_1_B7FC8(void);
 extern u32 fn_8003D4C0(void);
 extern u8 lbl_1_bss_718E0[23016];
@@ -491,42 +472,30 @@ u64 fn_1_15AC10(void) {
     lbl_1_bss_8F878.unk_30 = 0;
     return v21;
 }
-/* fzgx:end fn_1_15AC10 */
 
-/* fzgx:begin fn_1_15B3E8 */
 // Return the current ranking state byte.
 u8 fn_1_15B3E8(void) {
     return lbl_1_bss_8F878.unk_3A;
 }
-/* fzgx:end fn_1_15B3E8 */
 
-/* fzgx:begin fn_1_15B3F8 */
 // Return the ranking state byte at offset 0x3b.
 u8 fn_1_15B3F8(void) {
     return lbl_1_bss_8F878.unk_3B;
 }
-/* fzgx:end fn_1_15B3F8 */
 
-/* fzgx:begin fn_1_15B408 */
 // Returns the current ranking state.
 u8 fn_1_15B408(void) {
     return lbl_1_bss_8F878.unk_3C;
 }
-/* fzgx:end fn_1_15B408 */
 
-/* fzgx:begin fn_1_15B418 */
 u8 *fn_1_15B418(void) {
     return &lbl_1_bss_8F878.unk_18;
 }
-/* fzgx:end fn_1_15B418 */
 
-/* fzgx:begin fn_1_15B428 */
 // fn_1_15B428: empty in retail (single blr).
 void fn_1_15B428(void) {
 }
-/* fzgx:end fn_1_15B428 */
 
-/* fzgx:begin fn_1_15B42C */
 typedef struct {
     u32 unk_0;
     u32 unk_4;
@@ -549,39 +518,27 @@ void fn_1_15B42C(void) {
     fn_1_9A508();
     obj->unk_0 = -1;
 }
-/* fzgx:end fn_1_15B42C */
 
-/* fzgx:begin fn_1_15B4F8 */
 // fn_1_15B4F8: empty in retail (single blr).
 void fn_1_15B4F8(void) {
 }
-/* fzgx:end fn_1_15B4F8 */
 
-/* fzgx:begin fn_1_15B4FC */
 void fn_1_15B4FC(void) {
     fn_1_9AD54();
 }
-/* fzgx:end fn_1_15B4FC */
 
-/* fzgx:begin fn_1_15B51C */
 // fn_1_15B51C: empty in retail (single blr).
 void fn_1_15B51C(void) {
 }
-/* fzgx:end fn_1_15B51C */
 
-/* fzgx:begin fn_1_15B520 */
 void fn_1_15B520(void) {
     fn_1_9AD88();
 }
-/* fzgx:end fn_1_15B520 */
 
-/* fzgx:begin fn_1_15B540 */
 // fn_1_15B540: empty in retail (single blr).
 void fn_1_15B540(void) {
 }
-/* fzgx:end fn_1_15B540 */
 
-/* fzgx:begin fn_1_15B544 */
 typedef struct {
     u32 flags;
     u8 pad_04[0x3c];
@@ -600,9 +557,7 @@ void fn_1_15B544(void) {
         entry = (fn_1_15B544_RankingEntry *)((u8 *)entry + 0x40);
     }
 }
-/* fzgx:end fn_1_15B544 */
 
-/* fzgx:begin fn_1_15B588 */
 // Clears the high bit of each ranking entry flag.
 void fn_1_15B588(void) {
     u8 *entry;
@@ -620,9 +575,7 @@ void fn_1_15B588(void) {
         *value &= 0x7fffffff;
     }
 }
-/* fzgx:end fn_1_15B588 */
 
-/* fzgx:begin fn_1_15B5CC */
 void fn_1_15B5CC(void) {
     u8 *entry;
     s16 i;
@@ -639,9 +592,7 @@ void fn_1_15B5CC(void) {
         *value &= 0x7fffffff;
     }
 }
-/* fzgx:end fn_1_15B5CC */
 
-/* fzgx:begin fn_1_15B610 */
 void fn_1_15B610(void) {
     u8 *entry;
     s16 i;
@@ -658,9 +609,7 @@ void fn_1_15B610(void) {
         *value |= 0x80000000u;
     }
 }
-/* fzgx:end fn_1_15B610 */
 
-/* fzgx:begin fn_1_15B654 */
 void fn_1_15B654(void) {
     u8 *entry;
     s16 i;
@@ -677,9 +626,7 @@ void fn_1_15B654(void) {
         *value |= 0x80000000u;
     }
 }
-/* fzgx:end fn_1_15B654 */
 
-/* fzgx:begin fn_1_15B698 */
 u32 fn_1_15B698(s32 kind, u32 *value) {
     Obj_1_data_2A7E0_At3C *obj;
 
@@ -711,4 +658,3 @@ extern Obj_1_bss_8F878 lbl_1_bss_8F878;
 
 
 __declspec(section ".data") Obj_1_bss_8F878 lbl_1_bss_8F878 __attribute__((aligned(8)));
-/* fzgx:end fn_1_15B698 */
