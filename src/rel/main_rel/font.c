@@ -389,9 +389,9 @@ void fn_1_4CDE4(f32 *x, f32 *y);
 void fn_1_4CE48(f32 limit, const char *text);
 void fn_1_4CF3C(const char *format, f32 x, ...);
 void fn_1_4D0A0(void);
-void fn_1_4D0D4(FontColor *color, f32 value);
+void fn_1_4D0D4(FontColor color, f32 value);
 void fn_1_4D10C(FontColor *color, f32 p1, f32 p2);
-void fn_1_4D274(FontColor *color, f32 value);
+void fn_1_4D274(FontColor color, f32 value);
 void fn_1_4D2AC(FontColor arg0, f32 arg1, f32 arg2);
 void fn_1_4D494(void);
 void fn_1_4D4C8(FontColor *color, f32 z, f32 ofs);
@@ -2903,15 +2903,9 @@ void fn_1_4D0A0(void) {
     font_clip_reset(&lbl_1_bss_4BA30);
 }
 
-/* WARNING: compiler-diff device, not original code. Carried from main (an extern non-const f32 view of .rodata
- * 26B8): retail loads 0.1f after the colour copy, as a non-const object load. Measured honest spellings that
- * schedule it first: literal, const / static const / extern const object, const array, local, inline helper,
- * by-value copy, forced memory read. A non-const object closes both functions; the section keeps it at .rodata 26B8. */
-__declspec(section ".rodata") f32 lbl_1_rodata_26B8 = 0.1f;
-
-void fn_1_4D0D4(FontColor *color, f32 value) {
-    FontColor c = *color;
-    fn_1_4D10C(&c, lbl_1_rodata_26B8, value);
+void fn_1_4D0D4(FontColor color, f32 value) {
+    FontColor c = color;
+    fn_1_4D10C(&c, 0.1f, value);
 }
 
 void fn_1_4D10C(FontColor *color, f32 p1, f32 p2) {
@@ -2937,10 +2931,8 @@ void fn_1_4D10C(FontColor *color, f32 p1, f32 p2) {
     }
 }
 
-void fn_1_4D274(FontColor *color, f32 value) {
-    FontColor c = *color;
-    /* WARNING: compiler-diff device, not original code (see lbl_1_rodata_26B8 before fn_1_4D0D4) */
-    fn_1_4D2AC(c, lbl_1_rodata_26B8, value);
+void fn_1_4D274(FontColor color, f32 value) {
+    fn_1_4D2AC(color, 0.1f, value);
 }
 
 void fn_1_4D2AC(FontColor arg0, f32 arg1, f32 arg2) {
