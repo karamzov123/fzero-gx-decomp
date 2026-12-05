@@ -54,8 +54,19 @@ extern void mathutil_mtxA_rotate_z(s32);
 extern void lbl_8006E0A4(void *);
 extern u32 lbl_8006D7B0(void);
 
-/* GX write-gather FIFO: every store is a hardware write, so it must not be merged or dropped. */
-#define BG_FIFO (*(volatile f32 *)GX_FIFO_BASE)
+#include "dolphin/gx.h"
+
+/* GXVert.h vertex writes: each attribute goes to the write-gather pipe in order. */
+static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y;
+    GXWGFifo.f32 = z;
+}
+
+static inline void GXTexCoord2f32(const f32 s, const f32 t) {
+    GXWGFifo.f32 = s;
+    GXWGFifo.f32 = t;
+}
 
 void fn_1_9E608(s32 count, BgSprite *list) {
     BgSprite *sprites;
@@ -112,11 +123,8 @@ void fn_1_9E608(s32 count, BgSprite *list) {
         remaining--;
         sprites++;
         for (i = 0; i < 8; i++) {
-            BG_FIFO = 0.0f;
-            BG_FIFO = 0.0f;
-            BG_FIFO = 0.0f;
-            BG_FIFO = 0.0f;
-            BG_FIFO = 0.0f;
+            GXPosition3f32(0.0f, 0.0f, 0.0f);
+            GXTexCoord2f32(0.0f, 0.0f);
         }
         n = 1;
         while (remaining > 0) {
@@ -150,46 +158,20 @@ void fn_1_9E608(s32 count, BgSprite *list) {
                 lbl_8006E1D8(v[3], neg, size, 0.0f);
                 lbl_8006DB30();
                 n--;
-                BG_FIFO = v[0][0];
-                BG_FIFO = v[0][1];
-                BG_FIFO = v[0][2];
-                BG_FIFO = 0.0f;
-                BG_FIFO = 0.0f;
-                BG_FIFO = v[1][0];
-                BG_FIFO = v[1][1];
-                BG_FIFO = v[1][2];
-                BG_FIFO = 1.0f;
-                BG_FIFO = 0.0f;
-                BG_FIFO = v[2][0];
-                BG_FIFO = v[2][1];
-                BG_FIFO = v[2][2];
-                BG_FIFO = 1.0f;
-                BG_FIFO = 1.0f;
-                BG_FIFO = v[3][0];
-                BG_FIFO = v[3][1];
-                BG_FIFO = v[3][2];
-                BG_FIFO = 0.0f;
-                BG_FIFO = 1.0f;
+                GXPosition3f32(v[0][0], v[0][1], v[0][2]);
+                GXTexCoord2f32(0.0f, 0.0f);
+                GXPosition3f32(v[1][0], v[1][1], v[1][2]);
+                GXTexCoord2f32(1.0f, 0.0f);
+                GXPosition3f32(v[2][0], v[2][1], v[2][2]);
+                GXTexCoord2f32(1.0f, 1.0f);
+                GXPosition3f32(v[3][0], v[3][1], v[3][2]);
+                GXTexCoord2f32(0.0f, 1.0f);
             }
             sprites++;
         }
         remaining--;
         sprites = last + 1;
     }
-}
-
-#include "dolphin/gx.h"
-
-/* GXVert.h vertex writes: each attribute goes to the write-gather pipe in order. */
-static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
-}
-
-static inline void GXTexCoord2f32(const f32 s, const f32 t) {
-    GXWGFifo.f32 = s;
-    GXWGFifo.f32 = t;
 }
 
 extern void lbl_8006E0A4(void *);
