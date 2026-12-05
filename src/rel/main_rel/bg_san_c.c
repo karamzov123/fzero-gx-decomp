@@ -58,6 +58,7 @@ void fn_1_DADA8(void) {
     v1++;
     }
 }
+#pragma opt_lifetimes reset
 
 extern u32 fn_1_58C4();
 extern s32 fn_1_5948();
@@ -614,10 +615,6 @@ typedef struct Sig_fn_1_DB9B0_DB53CObj {
 
 typedef struct DB9B0Point { Vec3 pos; f32 t; } DB9B0Point;
 typedef struct DB9B0Trail { s16 head; u8 pad_2[6]; DB9B0Point a[128]; DB9B0Point b[128]; } DB9B0Trail;
-typedef union DB9B0Pipe { f32 f; u8 b; } DB9B0Pipe;
-// Graphics FIFO accesses are volatile hardware writes.
-#define wgPipe (*(volatile DB9B0Pipe *)&GXWGFifo)
-#define DB9B0_PIPE_F wgPipe.f
 
 /* Prime the module's shared literal pool in retail order. */
 static inline void DB9B0_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
@@ -633,17 +630,12 @@ static inline void DB9B0_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
 }
 
 static inline void DB9B0_position_yzx(f32 y, f32 z, f32 x) {
-    wgPipe.f = x; wgPipe.f = y; wgPipe.f = z;
+    GXWGFifo.f32 = x; GXWGFifo.f32 = y; GXWGFifo.f32 = z;
 }
 static inline void DB9B0_position(f64 x, f32 y, f32 z) {
-    wgPipe.f = x; wgPipe.f = y; wgPipe.f = z;
+    GXWGFifo.f32 = x; GXWGFifo.f32 = y; GXWGFifo.f32 = z;
 }
-static inline void DB9B0_color(u8 r, u8 g, u8 b, u8 a) {
-    wgPipe.b = r; wgPipe.b = g; wgPipe.b = b; wgPipe.b = a;
-}
-static inline void DB9B0_tex(f32 s, f32 t) {
-    wgPipe.f = s; wgPipe.f = t;
-}
+#include "dolphin/GXVert.h"
 
 #pragma opt_lifetimes off
 void fn_1_DB9B0(void *arg0) {
@@ -688,14 +680,14 @@ void fn_1_DB9B0(void *arg0) {
                 }
                 v34 = ((u8)v34 * *(f32 *)((u8 *)arg0 + 20));
                 {
-                f32 positionX = ((volatile DB9B0Point *)v25)->pos.x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
+                f32 positionX = v25->pos.x;
                 f32 offsetX = loc_5C.x;
                 DB9B0_position_yzx(v25->pos.y + loc_5C.y, v25->pos.z + loc_5C.z, positionX + offsetX);
-                DB9B0_color(255, 255, 255, v34);
-                DB9B0_tex(0.0f, v25->t);
+                GXColor4u8(255, 255, 255, v34);
+                GXTexCoord2f32(0.0f, v25->t);
                 DB9B0_position_yzx(v25->pos.y - loc_5C.y, v25->pos.z - loc_5C.z, v25->pos.x - offsetX);
-                DB9B0_color(255, 255, 255, v34);
-                DB9B0_tex(1.0f, v25->t);
+                GXColor4u8(255, 255, 255, v34);
+                GXTexCoord2f32(1.0f, v25->t);
                 }
             }
             }
@@ -726,22 +718,21 @@ void fn_1_DB9B0(void *arg0) {
                     v63 = ((u8)v63 * ((*(s32 *)((u8 *)arg0 + 16) - 128) / 120.0f));
                 }
                 {
-                    f32 baseX = ((volatile DB9B0Point *)v52)->pos.x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
+                    f32 baseX = v52->pos.x;
                     f32 offsetX = loc_14.x;
                     f32 positionX = baseX + offsetX;
                     DB9B0_position(positionX, v52->pos.y + loc_14.y, v52->pos.z + loc_14.z);
-                    DB9B0_color(255, 255, 255, v63);
-                    DB9B0_tex(0.0f, v52->t);
+                    GXColor4u8(255, 255, 255, v63);
+                    GXTexCoord2f32(0.0f, v52->t);
                     DB9B0_position(v52->pos.x - offsetX, v52->pos.y - loc_14.y, v52->pos.z - loc_14.z);
-                    DB9B0_color(255, 255, 255, v63);
-                    DB9B0_tex(1.0f, v52->t);
+                    GXColor4u8(255, 255, 255, v63);
+                    GXTexCoord2f32(1.0f, v52->t);
                 }
             }
             }
         }
     }
 }
-#pragma opt_lifetimes reset
 
 extern u32 fn_1_58C4();
 extern void fn_1_681C(u8, void *);
