@@ -5,10 +5,6 @@
 extern u8 lbl_8015D0B0[16];
 extern u8 lbl_8015D0C0[64];
 extern u8 lbl_80164D20[64];
-extern u16 lbl_80164D60[35328];
-extern u8 lbl_80176160[6144];
-extern Obj_80177960 lbl_80177960;
-extern u8 lbl_80177B80[32];
 
 /* Storage extent is known; element/field types are not recovered. */
 
@@ -21,14 +17,6 @@ extern u8 lbl_80177B80[32];
 /* Storage extent is known; element/field types are not recovered. */
 
 /* Storage extent is known; element/field types are not recovered. */
-
-__declspec(section ".data") u8 lbl_80177B80[32] __attribute__((aligned(8)));
-
-__declspec(section ".data") Obj_80177960 lbl_80177960 __attribute__((aligned(8)));
-
-__declspec(section ".data") u8 lbl_80176160[6144] __attribute__((aligned(8)));
-
-__declspec(section ".data") u16 lbl_80164D60[35328] __attribute__((aligned(8)));
 
 __declspec(section ".data") u8 lbl_80164D20[64] __attribute__((aligned(32)));
 

@@ -53,6 +53,7 @@ dol/dvd/dvderror.c:
 
 dol/ax/AXVPB.c:
 	.text       start:0x800224E4 end:0x800235D4 align:4
+	.bss        start:0x80164D60 end:0x80176160 align:8
 	.sbss       start:0x801A6B60 end:0x801A6B70 align:4
 	.sdata2     start:0x801A6F78 end:0x801A6F80 align:8
 
@@ -1256,7 +1257,10 @@ dol/data/lbl_8015D100.c:
 	.bss        start:0x8015D100 end:0x8015FF00 align:8
 
 dol/data/lbl_80164D20.c:
-	.bss        start:0x80164D20 end:0x80177BA0 align:32
+	.bss        start:0x80164D20 end:0x80164D60 align:32
+
+dol/data/lbl_80176160.c:
+	.bss        start:0x80176160 end:0x80177BA0 align:32
 
 dol/data/gTRKCPUState.c:
 	.bss        start:0x801A5160 end:0x801A5590 align:8

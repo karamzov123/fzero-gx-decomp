@@ -9231,14 +9231,7 @@
       "-inline",
       "on,noauto"
     ],
-    "collapsed": true,
-    "pool": {
-      "fzgx_obj_lbl_80164D60": "lbl_80164D60",
-      "fzgx_obj_lbl_80164D60__fzgx_offset_3B00": "lbl_80164D60+0x3B00",
-      "fzgx_obj_lbl_80164D60__fzgx_offset_4B00": "lbl_80164D60+0x4B00",
-      "fzgx_obj_lbl_80164D60__fzgx_offset_8B00": "lbl_80164D60+0x8B00",
-      "...bss.0": "lbl_80164D60"
-    }
+    "collapsed": true
   },
   {
     "module": "main",
@@ -10687,8 +10680,20 @@
     "module": "main",
     "source": "dol/data/lbl_80164D20.c",
     "symbols": [
-      "lbl_80164D20",
-      "lbl_80164D60",
+      "lbl_80164D20"
+    ],
+    "status": "matching",
+    "matching_for": [
+      "GFZE01"
+    ],
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "main",
+    "source": "dol/data/lbl_80176160.c",
+    "symbols": [
       "lbl_80176160",
       "lbl_80177960",
       "lbl_80177B80"
