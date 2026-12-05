@@ -2362,3 +2362,54 @@ Open:
 - Names: the two packet statics are `sPacketActive`/`sPacket`; the other new statics keep address names.
 - `tus.json` data ranges for `light.c` and `car_test` also disagree with `splits.txt` (`light.c` `.data` starts 0x1E558);
   this change does not correct them.
+
+## DOL SDK data ownership: AX recut, mix tables, SI/GX small data (2026-12-05)
+
+Name-only pool maps. `OSError.c`, `TRK_main.c` and `nubinit.c` remapped literals inside sections they already own
+(`@73` to `@76` and similar). `symbols.txt` now uses the names the TU emits, so the remap is gone.
+`lbl_801A6430` is `__OSFpscrEnableBits`.
+
+The AX map was positional (`sdk-order`). Data use moves three of its boundaries:
+
+| File | `.text` | Evidence |
+| --- | --- | --- |
+| `AXCL.c` | 800211F8..80021930 | `fn_800211F8`/`fn_80021200` (were AXAux) and `fn_800218EC`..`fn_80021928` (were AXOut) use only the command-list words at `.sbss` 801A6AF8..6B10 and the `.bss` buffer at 8015FF00. Their order is the SDK's AXCL.c order. |
+| `AXOut.c` | 80021930..8002201C | `fn_80021FBC` (was AXSPB) cancels AXOut's DSP task, sleeps on its thread queue and clears its frame callback. `fn_80022014` sets that callback. |
+| `AXSPB.c` | 8002201C..800224E4 | Starts with `__AXGetStudio` (`fn_8002201C`). |
+
+Each file reproduces its retail `.text` word for word (relocations masked) under the AX library's existing flags.
+
+Ownership:
+
+- `AXCL.c` owns `__AXCommandList` and the five `.sbss` words; `__AXClMode` is global because AXAux reads it.
+- `AXOut.c` owns `__AXOutBuffer`, `__AXOutSBuffer`, `task`, `__AXDramImage`, the `AXPROFILE` record and
+  `__AXOutThreadQueue`.
+- `AXVPB.c` owns `__AXPB`, `__AXITD`, `__AXUpdates` and `__AXVPB`, without its layout primer.
+- `mix.c` owns `__MIXPanTable`, `__MIX_DPL2_front`, `__MIX_DPL2_rear` and `__MIXAIVolumeTable`. Its lookups index the
+  tables, not byte offsets off `lbl_80128990`.
+- `SIBios.c` defines `__SIVersion` as the SDK does and owns `.sdata` 801A6448..6460.
+- `GXInit.c` defines `gx` and owns `.sdata2` 801A7058..7080.
+
+Laws measured here (GC/1.2.5n):
+
+- `static` `.bss`/`.sbss` objects are laid out in declaration order; globals in `.sbss` come out in reverse. Four static
+  tables declared in retail order reproduce AXVPB's layout, so the `.fzgxpool` primer that forced the order is not needed.
+  Primers that order `.bss` objects that no other TU names are candidates for the same change.
+- A TU whose compiled `.bss` ends short of the next object leaves a gap. The next unit then needs its first object's real
+  alignment: the AX studio block at 80164D20 is 32-byte aligned. An oversized import symbol used to hide this.
+
+Tooling: `tu_own_data.py` cuts a range out of the middle of an import unit (it used to trim only the head or the tail).
+
+Closures (`scope_metrics`, `88144bb69` -> this batch): `pool_remapped_units` 380 -> 372, `data_units` 489 -> 486,
+`primer_files` 50 -> 49, `scaffolding_names` 4408 -> 4402.
+
+Verification: `GFZE01` builds 16/16 after every step and `fzgx lint` reports 0 findings. PAL and Japan were not built (no
+disc). Every touched unit is `matching_for: ["GFZE01"]` except `nubinit.c`, whose region symbol names were changed the
+same way.
+
+Open:
+
+- `GXDraw`, `GXTransform` and `GXTexture` keep their pool maps (see 2026-11-30).
+- `THPDec.c` is still nine units, five of them standalone assembly.
+- The MSL/TRK maps: `msghndlr.c` and `strtold.c` start on an unaligned range, and `ansi_fp.c`'s bytes differ.
+- The AXOut `.sbss` words 801A6B10..6B2C keep address names.
