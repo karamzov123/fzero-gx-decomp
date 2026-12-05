@@ -5843,7 +5843,7 @@ static inline void init_draw_metadata(struct Draw5CA *d) { *(volatile u8 *)&d->a
 
 #define COLORS(R) { d.r=(u8)CLAMP255(1.5*(u32)(R)); d.g=(u8)CLAMP255(1.5*(u32)d.g); d.b=(u8)CLAMP255(1.5*(u32)d.b); }
 
-/* WARNING: compiler-diff device, not original code: without it 32 words */
+/* WARNING: compiler-diff device, not original code: without it 5 words (draw_max: the product and d.width swap f0/f1; operand, helper-body and forwarding-blocker spellings all give the same 5) */
 #pragma opt_propagation off
 
 void fn_1_5CA00(struct fn_1_5CA00_Arg0 *arg0) {
@@ -5888,21 +5888,10 @@ void fn_1_5CA00(struct fn_1_5CA00_Arg0 *arg0) {
  diff.x=loc_3C.x-loc_30.x; diff.y=loc_3C.y-loc_30.y;
  if(zero==diff.x && zero==diff.y) {load_car_matrix(arg0);lbl_8006D7B0();}
  else {
- f32 x0,x1,z1,y0,z0,y1,sx,sy,mx,sz,factor,dx,dz,dy,sq;
- /* Reload the endpoint snapshot after the degenerate-transform branch. */
- x1=*(f32 *)&loc_3C.x; x0=*(f32 *)&loc_30.x;
- /* WARNING: compiler-diff device, not original code: volatile views order the endpoint loads (78 words without) */
- y1=*(volatile f32 *)&loc_3C.y; y0=*(volatile f32 *)&loc_30.y;  /* fzgx-allow: S2 volatile view keeps the verified load order */
- dx=x1-x0; sx=x1+x0;
- z1=loc_3C.z; z0=loc_30.z;
- dy=y1-y0; sq=dx*dx;
- dz=z1-z0; sy=y1+y0;
- factor=0.5f;
- sz=z1+z0;
- sq=sq+dy*dy;
- mx=factor*sx;mid.x=mx;mid.y=factor*sy;mid.z=factor*sz;
- sq=sq+dz*dz;
- length=0.9*lbl_8006D0B4(sq);
+ mid.x=0.5f*(loc_3C.x+loc_30.x);
+ mid.y=0.5f*(loc_3C.y+loc_30.y);
+ mid.z=0.5f*(loc_3C.z+loc_30.z);
+ length=0.9*lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&loc_3C,(Vec3 *)&loc_30));
  fn_8006EDBC(&loc_3C,&loc_30,&ax,&ay);
  lbl_8006D7DC(&mid);mathutil_mtxA_rotate_y(ay);mathutil_mtxA_rotate_x(ax);
  lbl_8006E15C(1.0f,1.0f,length/scale);
