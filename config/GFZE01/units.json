@@ -30086,7 +30086,7 @@
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
     "pool": {
-      "@68": "lbl_16_rodata_48",
+      "@74": "lbl_16_rodata_48",
       "...data.0": "lbl_16_data_0",
       "fzgx_pool_data_lbl_16_data_0": "lbl_16_data_0",
       "...bss.0": "lbl_16_bss_0",

@@ -37391,13 +37391,22 @@ static void fzgx_bss_layout(void) {
 }
 #pragma section code_type ".text"
 
+static inline void profile_start_cars(s16 index, struct State *s2, int name) {
+    s16 i;
+
+    for (i = 0; i < (s16)fn_1_12CB04(index); i++) {
+        fn_1_8F198(&lbl_1_bss_8B614.cars[i], fn_1_12CCB0(index, i), s2->arg5C, s2->arg60);
+        fn_1_933D8(&lbl_1_bss_8B614.cars[i], &lbl_1_bss_8B614.cars[i].slot, name);
+        fn_1_435C(lbl_16_bss_14C);
+        ((s32 *)(((u8 *)fzgx_pool_data_lbl_16_data_0_82B08)))[i] = fn_1_3F8C((const char *)fzgx_pool_data_lbl_16_data_0_82D34, fn_1_8F62C, &lbl_1_bss_8B614.cars[i], 8);
+    }
+}
+
 void fn_16_14D4(void) {
     struct State *state;
     s16 index;
     struct State *s2;
     s32 busy;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; plain s16 swaps callee-saved r22-r24 (and renumbers the literal pool) */
-    struct { s16 v; } ctr; /* loop counter held in a one-member struct */
     int name;
     s16 res;
 
@@ -37415,12 +37424,7 @@ void fn_16_14D4(void) {
         fn_1_933D8(car, &lbl_1_bss_8B614.car0.slot, name);
         fn_1_435C(lbl_16_bss_14C);
         *(s32 *)(((u8 *)fzgx_pool_data_lbl_16_data_0_82B04)) = fn_1_3F8C((const char *)fzgx_pool_data_lbl_16_data_0_82D34, fn_1_8F62C, car, 8);
-        for (ctr.v = 0; ctr.v < (s16)fn_1_12CB04(index); ctr.v++) {
-            fn_1_8F198(&lbl_1_bss_8B614.cars[ctr.v], fn_1_12CCB0(index, ctr.v), s2->arg5C, s2->arg60);
-            fn_1_933D8(&lbl_1_bss_8B614.cars[ctr.v], &lbl_1_bss_8B614.cars[ctr.v].slot, name);
-            fn_1_435C(lbl_16_bss_14C);
-            ((s32 *)(((u8 *)fzgx_pool_data_lbl_16_data_0_82B08)))[ctr.v] = fn_1_3F8C((const char *)fzgx_pool_data_lbl_16_data_0_82D34, fn_1_8F62C, &lbl_1_bss_8B614.cars[ctr.v], 8);
-        }
+        profile_start_cars(index, s2, name);
         state->mode = 4;
         lbl_1_bss_8B614.flags = 0;
         lbl_1_bss_8B614.flags |= 0x80000000;
