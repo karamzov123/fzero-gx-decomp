@@ -9161,10 +9161,7 @@
       "-opt",
       "nodeadstore"
     ],
-    "collapsed": true,
-    "pool": {
-      "...bss.0": "lbl_80160500"
-    }
+    "collapsed": true
   },
   {
     "module": "main",
@@ -10677,9 +10674,20 @@
       "lbl_8015D180",
       "lbl_8015D200",
       "lbl_8015E880",
-      "lbl_8015FF00",
-      "lbl_80160500",
-      "lbl_80160C80",
+      "lbl_8015FF00"
+    ],
+    "status": "matching",
+    "matching_for": [
+      "GFZE01"
+    ],
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "main",
+    "source": "dol/data/lbl_80164D20.c",
+    "symbols": [
       "lbl_80164D20",
       "lbl_80164D60",
       "lbl_80176160",

@@ -5,9 +5,11 @@
 
 The unit's compiled SECTION must equal the retail bytes at LO..HI outside relocated words (trailing
 alignment excepted).
-Data-import units inside the range are deleted, a unit ending inside it or starting at LO is trimmed, the range
-joins the unit's split and pool bindings into it are dropped. Run gate.sh afterwards: the link
-hash in every region is the proof.
+Data-import units inside the range are deleted, a unit ending inside it or starting at LO is trimmed, a unit
+holding the range in its middle is cut in two (the tail takes the name of its first symbol), the range
+joins the unit's split and pool bindings into it are dropped. A tail that starts after padding the TU does
+not emit (its first object is more aligned than the split says) needs that alignment in its definition and
+split. Run gate.sh afterwards: the link hash in every region is the proof.
 """
 import json, pathlib, re, struct, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
@@ -118,6 +120,34 @@ def main():
         align = compiled_align
     lines.append(f'\t{sec:<11} start:0x{lo:08X} end:0x{hi:08X} align:{align}\n')
     for u, a, b in trim:
+        if a < lo and hi < b:           # the range is inside the unit: keep the head, the tail becomes its own unit
+            src = pathlib.Path('src', u['source']); body = src.read_text()
+            after = [n for n in u['symbols'] if n in syms and syms[n] >= hi]
+            if not after:
+                raise SystemExit(f'{u["source"]}: no symbol starts the tail at 0x{hi:X}')
+            head, tail = body, body
+            for n in u['symbols']:
+                if n in inside or n in after:
+                    head = drop_definition(head, n)
+                if n not in after:
+                    tail = drop_definition(tail, n)
+            for n in [n for n in u['symbols'] if n in inside]:
+                imports.pop(f'main:{n}', None)
+            dest = f'dol/data/{after[0]}.c'
+            src.write_text(head); pathlib.Path('src', dest).write_text(tail)
+            u['symbols'] = [n for n in u['symbols'] if n not in inside and n not in after]
+            unit_block = re.search(rf'^{re.escape(u["source"])}:\n((?:\t.*\n)*)', text, re.M)
+            align = int(re.search(rf'\t{re.escape(sec)}\s+start:0x\w+ end:0x\w+ align:(\d+)', unit_block[1])[1])
+            text = re.sub(rf'(^{re.escape(u["source"])}:\n(?:\t.*\n)*?\t{re.escape(sec)}\s+start:0x\w+ end:0x)\w+', rf'\g<1>{lo:08X}', text, flags=re.M)
+            text = text[:unit_block.end()] + f'\n{dest}:\n\t{sec:<11} start:0x{hi:08X} end:0x{b:08X} align:{min(align, hi & -hi)}\n' + text[unit_block.end():]
+            units.insert(units.index(u) + 1, {**u, 'source': dest, 'symbols': after})
+            for n in u['symbols']:
+                if f'main:{n}' in imports:
+                    imports[f'main:{n}'].update(unit_size=lo - a, section_size=lo - a)
+            for n in after:
+                if f'main:{n}' in imports:
+                    imports[f'main:{n}'].update(source=dest, unit_start=hi, unit_size=b - hi, section_size=b - hi)
+            continue
         if a == lo and hi < b:          # the unit keeps its tail, under the name of its new first symbol
             src = pathlib.Path('src', u['source']); body = src.read_text()
             for n in [n for n in u['symbols'] if n in inside]:
