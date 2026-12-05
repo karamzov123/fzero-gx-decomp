@@ -6682,28 +6682,12 @@ u32 mask13c;
 /* fzgx:begin fn_1_E594C */
 struct fn_1_E594C_Arg0 {
     u8 pad_0[0x138];
-    u32 unk_138;
-    u32 unk_13C;
+    u64 flags;
 };
 
-#pragma opt_propagation off
-#pragma peephole off
-void fn_1_E594C(struct fn_1_E594C_Arg0 *arg0, u32 arg1, u32 arg2, u32 arg3) {
-    s32 inv2;
-    u32 value138;
-    s32 inv3;
-    u32 value13c;
-
-    value13c = arg0->unk_13C;
-    inv3 = ~arg3;
-    value138 = arg0->unk_138;
-    inv2 = ~arg2;
-    arg0->unk_13C = ((value13c) & inv3);
-    arg0->unk_138 = ((value138) & inv2);
+void fn_1_E594C(struct fn_1_E594C_Arg0 *obj, u64 mask) {
+    obj->flags &= ~mask;
 }
-#pragma peephole reset
-
-#pragma opt_propagation reset
 /* fzgx:end fn_1_E594C */
 
 /* fzgx:begin fn_1_E5970 */
