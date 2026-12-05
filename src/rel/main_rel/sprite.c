@@ -488,7 +488,7 @@ void fn_1_53B14(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 void fn_1_53BD8(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 void fn_1_53C9C(u8 *color, const char *id, f32 x, f32 y, f32 z, f32 s, f32 t);
 void fn_1_53E40(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 w, f32 h);
-void fn_1_53FE4(Fn53Obj *arg, u8 idx);
+void fn_1_53FE4(void *arg, u8 idx);
 char *fn_1_5415C(u32 number, s32 column);
 char *fn_1_5417C(u32 number);
 char *fn_1_541A8(u32 number, s32 column);
@@ -2514,13 +2514,8 @@ void fn_1_53E40(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 w, f32 h)
 /* fzgx:end fn_1_53E40 */
 
 /* fzgx:begin fn_1_53FE4 */
-/* WARNING: compiler-diff device, not original code (carried from main: 22 words in fn_1_53FE4 without it).
-   Retail is the auto-inlined call fn_1_51678(packet, packet->image, x, y, 20, 20): that natural form is
-   instruction-identical but 21 words off (packet/image and inv_width/inv_height registers swapped; the
-   declaration orders that fix the inlined copy break fn_1_51678 itself). */
-#pragma opt_propagation off
-
-void fn_1_53FE4(Fn53Obj *arg, u8 idx) {
+/* The packet arrives untyped and is copied into a typed local. */
+void fn_1_53FE4(void *arg, u8 idx) {
     u32 p;
     s16 h;
     s16 w;
@@ -2546,7 +2541,6 @@ void fn_1_53FE4(Fn53Obj *arg, u8 idx) {
     fn_1_4F734((void *)((FontDrawPacket *)obj));
 }
 
-#pragma opt_propagation reset
 /* fzgx:end fn_1_53FE4 */
 
 /* fzgx:begin fn_1_5415C */
