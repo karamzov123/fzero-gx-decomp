@@ -2,6 +2,7 @@
 #include "ppc_ops.h"
 #include "sofdec/mpvabdec.h"
 #include "ppc_lc.h"
+#include "rel/movie_module/mpv_state.h"
 
 struct fn_12_CCC4_lbl_12_bss_528C {
     u8 pad_0[0x50];
@@ -32,9 +33,7 @@ typedef struct MovieObject {
     u8 pad_018c[4];
     MovieCallback callbacks[1];
 } MovieObject;
-extern u32 lbl_12_bss_5280;
 extern void fn_12_CBC4(void);
-extern u32 lbl_12_bss_528C[25];
 extern s32 fn_12_A660(s32, s32);
 extern void fn_12_20178();
 extern struct fn_12_CCC4_lbl_12_bss_527C lbl_12_bss_527C;
@@ -62,7 +61,7 @@ extern void fn_12_20184(void);
 s32 fn_12_CAB4(u32 arg0) {
     u32 v0;
     u32 v1;
-    lbl_12_bss_5280 = arg0;
+    lbl_12_bss_5280.movie = arg0;
     v0 = arg0;
     if (arg0 == 0) {
     v0 = -1;
@@ -108,7 +107,7 @@ s32 fn_12_CAE4(MovieObject *movie, s32 index, MovieCallback callback) {
         }
         callbacks = (MovieCallback *)lbl_12_bss_528C;
     } else {
-        (((u32 *)&lbl_12_bss_5280))[0] = (u32)movie;
+        lbl_12_bss_5280.movie = (u32)movie;
         if (movie == 0) {
             result = -1;
         } else if (movie->state != 2) {
@@ -139,7 +138,7 @@ s32 fn_12_CBC8(u32 arg0) {
     u32 movie;
 
     movie = arg0;
-    (((u32 *)&lbl_12_bss_5280))[0] = movie;
+    lbl_12_bss_5280.movie = movie;
     if (movie == 0) {
         t0 = -1;
     } else if (*(s32 *)((u8 *)movie + 392) != 2) {
