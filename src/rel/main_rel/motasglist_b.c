@@ -2,6 +2,7 @@
 #include "msl/math.h"
 #include "dolphin/hw_regs.h"
 #include "mathutil_lc.h"
+#include "mathutil_mtxA_set_translate.h"
 #include "mathutil_mtxA_translate_col.h"
 #include "mathutil_vec_cross_prod.h"
 #include "psvec.h"
@@ -1349,36 +1350,6 @@ void fn_1_449A8(void *vector) {
     mathutilData->mtxA[2][3] = v.z;
 }
 
-static inline MotVec3 *fn_1_44A74_cross(MotVec3 *a, MotVec3 *b, MotVec3 *out) {
-    f32 ax;
-    f32 ay;
-    f32 az;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    f32 x;
-    f32 y;
-    f32 z;
-
-    ay = a->y;
-    az = a->z;
-    ax = a->x;
-    bz = b->z;
-    bx = b->x;
-    by = b->y;
-
-    x = ay * bz;
-    x -= az * by;
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-    return out;
-}
-
 /* fn_1_44884, which MWCC inlines here */
 static inline void fn_1_44884_inlined(MotVec3 *dir) {
     MotVec3 side;
@@ -1388,8 +1359,9 @@ static inline void fn_1_44884_inlined(MotVec3 *dir) {
     pu->x = lbl_801A6D00[2];
     pu->y = lbl_801A6D00[6];
     pu->z = lbl_801A6D00[10];
-    lbl_8006D668(fn_1_44A74_cross(pu, dir, &side));
-    fn_1_44A74_cross(dir, &side, pu);
+    mathutil_vec_cross_prod(pu, dir, &side);
+    lbl_8006D668(&side);
+    mathutil_vec_cross_prod(dir, &side, pu);
     lbl_801A6D00[0] = dir->x;
     lbl_801A6D00[4] = dir->y;
     lbl_801A6D00[8] = dir->z;
@@ -1401,20 +1373,6 @@ static inline void fn_1_44884_inlined(MotVec3 *dir) {
     lbl_801A6D00[10] = pu->z;
 }
 
-/* sets the translation of the locked-cache matrix A */
-static inline void set_translate(MotVec3 *v) {
-    f32 *m = MTXA;
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-
-    m[3] = x;
-    m[7] = y;
-    m[11] = z;
-}
-
-/* retail keeps fn_1_44884's reloads and argument setup in its three inlined copies, as fn_1_44884 does */
-#pragma opt_propagation off
 /* retail translates mtxA in place (each fmadds result in its LC column register) */
 void fn_1_44A74(void *object_, void *entry_) {
     Obj44A74 *object = (Obj44A74 *)object_;
@@ -1490,7 +1448,7 @@ void fn_1_44A74(void *object_, void *entry_) {
         w.z = entry->unk_88[2][3] - p.z;
         lbl_8006D668(&w);
         fn_1_44884_inlined(&w);
-        set_translate(pp);
+        mathutil_mtxA_set_translate(pp);
         lbl_8006DB74(chain[0]->unk_88);
     } else {
         lbl_8006DB74(chain[0]->unk_88);
@@ -1502,4 +1460,3 @@ void fn_1_44A74(void *object_, void *entry_) {
     }
     lbl_8006DB74(entry->unk_88);
 }
-#pragma opt_propagation reset
