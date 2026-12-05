@@ -5,16 +5,10 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/screen_effect.h"
 #include "dolphin/hw_regs.h"
+#include "dolphin/GXVert.h"
 
 
 
-
-typedef union {
-    u8 u8;
-    u16 u16;
-    u32 u32;
-    f32 f32;
-} WGPipe;
 
 typedef struct {
     f32 x, y, z;
@@ -1443,16 +1437,6 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
 }
 u8 lbl_1_data_1DB9C[] = "Error!: draw_quad   (s,t) is wrong\n";
 
-volatile WGPipe GXWGFifo : GX_FIFO_BASE; /* volatile: hardware port */
-static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
-}
-static inline void GXTexCoord2f32(const f32 s, const f32 t) {
-    GXWGFifo.f32 = s;
-    GXWGFifo.f32 = t;
-}
 static inline BOOL fn_1_75D84_in_unit(f32 v) {
     if (v > 1.0f) {
         return FALSE;
@@ -2218,12 +2202,6 @@ void fn_1_77B80(Sig_GXInitTexObjLOD_GXTexObj *obj) {
                     Sig_GXInitTexObjLOD_GX_ANISO_1);
 }
 
-static inline void GXColor4u8(const u8 r, const u8 g, const u8 b, const u8 a) {
-    GXWGFifo.u8 = r;
-    GXWGFifo.u8 = g;
-    GXWGFifo.u8 = b;
-    GXWGFifo.u8 = a;
-}
 static inline BOOL fn_1_77C5C_in_unit(f32 v) {
     if (v > 1.0f) {
         return FALSE;
