@@ -2362,3 +2362,26 @@ Open:
 - Names: the two packet statics are `sPacketActive`/`sPacket`; the other new statics keep address names.
 - `tus.json` data ranges for `light.c` and `car_test` also disagree with `splits.txt` (`light.c` `.data` starts 0x1E558);
   this change does not correct them.
+
+### THPDec is three TUs, and GC/1.2.5n asm functions leak `peephole off` (2026-12-05)
+
+Measured with probe compiles: under GC/1.2.5 and 1.2.5n, a CodeWarrior `asm` function (static or not, with or without
+`nofralloc`/`fralloc`) leaves the peephole optimizer off for every later function in the file. GC/1.3 and later do not.
+A C function containing an `asm { }` block does not leak. Retail SDK code was built with the leak: `OS.c`'s C after
+`__OSFPRInit` changes if peephole is forced back on.
+
+The positional map had one `THPDec.c` for 0x80039C40..0x8003D4E0. The evidence splits it:
+
+- `THPDec.c` 80039C40..8003BE1C: one `.sdata2` pool 801A7178..71B8. MWCC aligns every `.sdata2` section to 8, so the
+  MCU literals at 801A7194 and the colour constants at 801A71A4 continue this TU's pool and do not start new ones. The
+  retail MCU code after the IDCT routines is peephole-optimised, so `fn_8003AB08`/`fn_8003B010` were C functions with
+  inline asm blocks (MWCC frames, as the assembly-origin audit says) and not `asm` functions.
+- `THPDecDraw.c` 8003BE1C..8003D42C: the draw code follows the frameless asm leaves `fn_8003BCE4`/`fn_8003BD78`, yet it
+  is peephole-optimised, so it is a separate TU. It was already one unit.
+- `THPBits.c` 8003D42C..8003D4E0: the bit reader `fn_8003D42C` matches only at `-O2`, and its neighbours match at
+  `-O4,p`. It is followed by the ECID read `fn_8003D4C0`. No data decides whether the two share a file.
+
+Both new file names are placeholders. Collapsing `THPDec.c` needs the two IDCT routines rebuilt as C with inline asm
+blocks. As whole `asm` functions they make the following MCU code fail to match (peephole leak). A trial TU of all four
+C files and the asm routines, with one `THPDecoder` type replacing the `ThpDec`/`JpegDec`/`ThpRoot` views, otherwise
+compiled and matched the header parser. The type and its offsets are recorded in this entry's commit message.
