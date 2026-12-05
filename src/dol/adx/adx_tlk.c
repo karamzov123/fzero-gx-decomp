@@ -193,6 +193,10 @@ void fn_8004CAC8(ADXTHandle *arg0);
 #pragma readonly_strings on
 #pragma section sconst_type ".rodata" ".rodata" data_mode=far_abs
 
+/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) orders .bss
+ * (GC/1.3.2 lays out .bss by TU-wide first reference). Without it 10 .bss objects move and 31 .text words differ.
+ * Honest form: the code that first referenced them, which this TU does not have.
+ */
 #pragma section code_type ".fzgxpool"
 static void fzgx_bss_layout(void) {
     volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
@@ -209,6 +213,10 @@ static void fzgx_bss_layout(void) {
 }
 #pragma section code_type ".text"
 
+/* WARNING: compiler-diff device, not original code: these two .fzgxpool primers (discarded at link)
+ * fix the order of the string/literal pool in .rodata (MWCC emits it in first-use order). Without them 383 .rodata
+ * and 10 .text words differ. Honest form: the code that used those strings first, which this TU does not have.
+ */
 #pragma section RX ".fzgxpool"
 __declspec(section ".fzgxpool") void fzgx_pool_primer(void) {
     fzgx_sink("E02080860 ADXT_SetKeyString: parameter error");

@@ -123,6 +123,10 @@ void fn_80068EB4(void);
 void fn_800692A4(u32 arg0);
 void fn_8006953C(u32 cmd);
 
+/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) orders .bss
+ * (GC/1.3.2 lays out .bss by TU-wide first reference). Without it 11 .bss objects move and 8 .text words differ.
+ * Honest form: the code that first referenced them, which this TU does not have.
+ */
 #pragma section code_type ".fzgxpool"
 static void fzgx_bss_layout(void) {
     volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */

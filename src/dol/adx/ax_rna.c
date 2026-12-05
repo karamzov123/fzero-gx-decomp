@@ -363,6 +363,10 @@ int axrna_update_hist[32];
 u8 lbl_80190D0C[0x103E];
 AXRNAHandle axrna_obj[16];
 
+/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) orders .bss
+ * (GC/1.3.2 lays out .bss by TU-wide first reference). Without it 8 .bss objects move and 6 .text words differ.
+ * Honest form: the code that first referenced them, which this TU does not have.
+ */
 #pragma section code_type ".fzgxpool"
 static void fzgx_bss_layout(void) {
     volatile u8 s; // fzgx-allow: S2 BSS primer ordering

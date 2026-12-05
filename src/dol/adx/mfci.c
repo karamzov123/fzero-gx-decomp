@@ -41,6 +41,10 @@ char *strcpy(char *dst, const char *src);
 u32 fn_80059B44(void);
 void fn_80059AE0(void);
 
+/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) fixes the .bss order
+ * and the .rodata string order (both first-use order under GC/1.3.2). Without it 152 .rodata and 68 .text words
+ * differ. Honest form: the code that used them first, which this TU does not have.
+ */
 #pragma section code_type ".fzgxpool"
 static const void *fzgx_pool_layout(int x) {
     volatile u8 s; // fzgx-allow: S2 BSS primer ordering
