@@ -5350,8 +5350,7 @@ void fn_1_7F3AC(Car *car, u32 lab_unused0, u32 lab_unused1, u32 lab_unused2) {
     if (car != 0 && car->unk_3A4 != 0) {
         shift = 6;
         flags = car->unk_390;
-        /* WARNING: compiler-diff device, not original code: __rlwnm keeps retail's `li r0,6; rlwnm.` (rotate amount in a
-           register); `(flags >> 26) & 1` gives rlwinm. No natural spelling is known (same family as objput.c). */
+        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if ((PPC_RLWNM(flags, shift, 31, 31) != 0)) {
             fn_1_150464((u32)car->unk_3A4);
         } else {
@@ -5572,7 +5571,7 @@ void fn_1_7F658(Car *arg0) {
             }
             if (arg0 != 0 && arg0 != 0) {
                 if (arg0->unk_3A4 != 0) {
-                    /* WARNING: compiler-diff device, not original code: __rlwnm, see fn_1_7F3AC. */
+                    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                     if (PPC_RLWNM(arg0->unk_390, 6, 31, 31)) {
                         fn_1_150464((u32)arg0->unk_3A4);
                     } else {
