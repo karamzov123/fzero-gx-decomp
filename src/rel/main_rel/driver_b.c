@@ -1,5 +1,6 @@
 #include "types.h"
 #include "dolphin/hw_regs.h"
+#include "dolphin/GXVert.h"
 
 typedef struct {
     u8 r;
@@ -15,11 +16,6 @@ typedef struct Vec {
     f32 y;
     f32 z;
 } Vec;
-
-typedef union {
-    u8 u8;
-    f32 f32;
-} PPCWGPipe;
 
 /* 2D debug drawing state: drawing is on, and the projection saved by fn_1_A9868 */
 typedef struct DebugDraw {
@@ -60,22 +56,6 @@ extern void fn_8003462C(u32 arg0, u32 arg1, u32 arg2);
 void fn_1_A9FFC(s16 x, s16 y, s16 w, s16 h, GXColor color);
 
 DebugDraw lbl_1_bss_71690;
-
-volatile PPCWGPipe GXWGFifo : GX_FIFO_BASE; /* volatile: hardware port */
-
-/* The SDK's const-parameter vertex writers; GC/2.5 keeps the by-value color in registers across them. */
-static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
-}
-
-static inline void GXColor4u8(const u8 r, const u8 g, const u8 b, const u8 a) {
-    GXWGFifo.u8 = r;
-    GXWGFifo.u8 = g;
-    GXWGFifo.u8 = b;
-    GXWGFifo.u8 = a;
-}
 
 void fn_1_A9868(void) {
     Mtx44 proj;
