@@ -38,34 +38,22 @@ __declspec(section ".data") u8 lbl_1_data_3F188[0xC] __attribute__((aligned(8)))
 #pragma explicit_zero_data reset
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3F194[5] __attribute__((aligned(4))) = "JUMP";
-#pragma explicit_zero_data reset
+char lbl_1_data_3F194[5] __attribute__((aligned(4))) = "JUMP";
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3F19C[9] __attribute__((aligned(4))) = "ENEMYHIT";
-#pragma explicit_zero_data reset
+char lbl_1_data_3F19C[9] __attribute__((aligned(4))) = "ENEMYHIT";
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3F1A8[8] __attribute__((aligned(8))) = "WALLHIT";
-#pragma explicit_zero_data reset
+char lbl_1_data_3F1A8[8] __attribute__((aligned(8))) = "WALLHIT";
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3F1B0[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
-#pragma explicit_zero_data reset
+char lbl_1_data_3F1B0[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3F1BC[6] __attribute__((aligned(4))) = "START";
-#pragma explicit_zero_data reset
+char lbl_1_data_3F1BC[6] __attribute__((aligned(4))) = "START";
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3F1C4[5] __attribute__((aligned(4))) = "GOAL";
-#pragma explicit_zero_data reset
+char lbl_1_data_3F1C4[5] __attribute__((aligned(4))) = "GOAL";
 
 
 #pragma explicit_zero_data on
@@ -85,39 +73,25 @@ __declspec(section ".data") Data_lbl_1_data_3F1CC lbl_1_data_3F1CC __attribute__
 #pragma explicit_zero_data reset
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3F1F8[7] __attribute__((aligned(8))) = "_NOISE";
-#pragma explicit_zero_data reset
+char lbl_1_data_3F1F8[7] __attribute__((aligned(8))) = "_NOISE";
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3F200[11] __attribute__((aligned(8))) = "GATEWAKU01";
-#pragma explicit_zero_data reset
+char lbl_1_data_3F200[11] __attribute__((aligned(8))) = "GATEWAKU01";
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3F20C[11] __attribute__((aligned(4))) = "GATEWAKU02";
-#pragma explicit_zero_data reset
+char lbl_1_data_3F20C[11] __attribute__((aligned(4))) = "GATEWAKU02";
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3F218[12] __attribute__((aligned(8))) = "GATEPANEL01";
-#pragma explicit_zero_data reset
+char lbl_1_data_3F218[12] __attribute__((aligned(8))) = "GATEPANEL01";
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3F224[12] __attribute__((aligned(4))) = "GATEPANEL02";
-#pragma explicit_zero_data reset
+char lbl_1_data_3F224[12] __attribute__((aligned(4))) = "GATEPANEL02";
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3F230[5] __attribute__((aligned(8))) = "FLAG";
-#pragma explicit_zero_data reset
+char lbl_1_data_3F230[5] __attribute__((aligned(8))) = "FLAG";
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3F238[12] __attribute__((aligned(8))) = "REPAIRPOINT";
-#pragma explicit_zero_data reset
+char lbl_1_data_3F238[12] __attribute__((aligned(8))) = "REPAIRPOINT";
 
 
 #pragma explicit_zero_data on
@@ -241,9 +215,7 @@ __declspec(section ".data") ClothBoxVertex lbl_1_data_3F2EC[8] __attribute__((al
 #pragma explicit_zero_data reset
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3F34C[12] __attribute__((aligned(4))) = "bg_common.c";
-#pragma explicit_zero_data reset
+char lbl_1_data_3F34C[12] __attribute__((aligned(4))) = "bg_common.c";
 
 
 #pragma explicit_zero_data on

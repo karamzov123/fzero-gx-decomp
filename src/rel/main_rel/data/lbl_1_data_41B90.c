@@ -44,63 +44,43 @@ __declspec(section ".data") char lbl_1_data_41BB4[12] __attribute__((aligned(4))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_41BC0[53] __attribute__((aligned(8))) = "Relax and pick up all of the capsules on the course!";
-#pragma explicit_zero_data reset
+char lbl_1_data_41BC0[53] __attribute__((aligned(8))) = "Relax and pick up all of the capsules on the course!";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_41BF8[66] __attribute__((aligned(8))) = "Dodge the boulders falling in your path! Use your booster wisely!";
-#pragma explicit_zero_data reset
+char lbl_1_data_41BF8[66] __attribute__((aligned(8))) = "Dodge the boulders falling in your path! Use your booster wisely!";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_41C3C[45] __attribute__((aligned(4))) = "Make the most of the jumps along your route!";
-#pragma explicit_zero_data reset
+char lbl_1_data_41C3C[45] __attribute__((aligned(4))) = "Make the most of the jumps along your route!";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_41C6C[56] __attribute__((aligned(4))) = "Restore your energy by making the rival machines crash!";
-#pragma explicit_zero_data reset
+char lbl_1_data_41C6C[56] __attribute__((aligned(4))) = "Restore your energy by making the rival machines crash!";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_41CA4[66] __attribute__((aligned(4))) = "Get the energy tanks along the course to slightly restore energy!";
-#pragma explicit_zero_data reset
+char lbl_1_data_41CA4[66] __attribute__((aligned(4))) = "Get the energy tanks along the course to slightly restore energy!";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_41CE8[62] __attribute__((aligned(8))) = "If you use the Drift Turn effectively, your speed won't drop!";
-#pragma explicit_zero_data reset
+char lbl_1_data_41CE8[62] __attribute__((aligned(8))) = "If you use the Drift Turn effectively, your speed won't drop!";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_41D28[66] __attribute__((aligned(8))) = "Make sure you get the most out of the Pit Areas along the course!";
-#pragma explicit_zero_data reset
+char lbl_1_data_41D28[66] __attribute__((aligned(8))) = "Make sure you get the most out of the Pit Areas along the course!";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_41D6C[56] __attribute__((aligned(4))) = "Avoid Deathborn's attacks while dodging the land mines!";
-#pragma explicit_zero_data reset
+char lbl_1_data_41D6C[56] __attribute__((aligned(4))) = "Avoid Deathborn's attacks while dodging the land mines!";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_41DA4[61] __attribute__((aligned(4))) = "There's no guardrail! Use your Slide and Drift Turns wisely!";
-#pragma explicit_zero_data reset
+char lbl_1_data_41DA4[61] __attribute__((aligned(4))) = "There's no guardrail! Use your Slide and Drift Turns wisely!";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_41DE4[3] __attribute__((aligned(4))) = "%s";
-#pragma explicit_zero_data reset
+char lbl_1_data_41DE4[3] __attribute__((aligned(4))) = "%s";
 
 
 
@@ -110,6 +90,4 @@ __declspec(section ".data") f32 lbl_1_data_41DE8 __attribute__((aligned(4))) = 1
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_41DEC[4] __attribute__((aligned(4))) = "%1d";
-#pragma explicit_zero_data reset
+char lbl_1_data_41DEC[4] __attribute__((aligned(4))) = "%1d";

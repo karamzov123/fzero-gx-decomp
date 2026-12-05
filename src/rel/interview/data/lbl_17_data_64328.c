@@ -46,9 +46,7 @@ __declspec(section ".data") u8 lbl_17_data_6445C[0x8C] __attribute__((aligned(4)
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_644E8[16] __attribute__((aligned(8))) = "%d/%d AM%d:%02d";
-#pragma explicit_zero_data reset
+char lbl_17_data_644E8[16] __attribute__((aligned(8))) = "%d/%d AM%d:%02d";
 
 
 

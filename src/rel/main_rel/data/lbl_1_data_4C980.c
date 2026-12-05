@@ -8,24 +8,16 @@ extern char lbl_1_data_4C9B0[17];
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4C980[17] __attribute__((aligned(8))) = "count_down_event";
-#pragma explicit_zero_data reset
+char lbl_1_data_4C980[17] __attribute__((aligned(8))) = "count_down_event";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4C994[12] __attribute__((aligned(4))) = "ex_time_cnt";
-#pragma explicit_zero_data reset
+char lbl_1_data_4C994[12] __attribute__((aligned(4))) = "ex_time_cnt";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4C9A0[15] __attribute__((aligned(8))) = "%02d<%02d=%03d";
-#pragma explicit_zero_data reset
+char lbl_1_data_4C9A0[15] __attribute__((aligned(8))) = "%02d<%02d=%03d";
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4C9B0[17] __attribute__((aligned(8))) = "%c%02d<%02d=%03d";
-#pragma explicit_zero_data reset
+char lbl_1_data_4C9B0[17] __attribute__((aligned(8))) = "%c%02d<%02d=%03d";

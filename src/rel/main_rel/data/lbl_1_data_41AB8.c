@@ -20,9 +20,7 @@ __declspec(section ".data") char lbl_1_data_41AC0[5] __attribute__((aligned(8)))
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_41AC8[4] __attribute__((aligned(8))) = "%4d";
-#pragma explicit_zero_data reset
+char lbl_1_data_41AC8[4] __attribute__((aligned(8))) = "%4d";
 
 
 
