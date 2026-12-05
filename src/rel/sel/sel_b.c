@@ -7185,7 +7185,7 @@ void fn_10_15B20(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *input, u32 arg1) {
     v18 = (*((struct fn_10_15B20_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)).unk_90;
     }
     v19 = lbl_1_data_2B144[lbl_1_data_2B0D4[(s16)v18]];
-    loc_14 = (*((FontDrawPacket *)&lbl_1_rodata_26F8));
+    loc_14 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     if (fn_10_160BC(v18) != 0) {
     loc_14.image = (0x10000 - 24320);
     fn_1_51564(0, 0, 72, 72, 7, 2);
@@ -7198,29 +7198,29 @@ void fn_10_15B20(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *input, u32 arg1) {
     loc_14.z = (6e+01f);
     loc_14.flags = 10;
     if (v13 != 0) {
-    *(SelRGBA *)((u8 *)&loc_14 + 60) = color;
+    *(SelRGBA *)loc_14.color_add = color;
     }
-    fn_1_4F734((FontDrawPacket *)&loc_14);
-    loc_14 = (*((FontDrawPacket *)&lbl_1_rodata_26F8));
+    fn_1_4F734(&loc_14);
+    loc_14 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_14.image = 0xA10E;
     loc_14.y = (366.0f);
     loc_14.x = (f32)(s32)v11;
     loc_14.z = (5e+01f);
     loc_14.flags = 10;
     if (v13 != 0) {
-    *(SelRGBA *)((u8 *)&loc_14 + 60) = color;
+    *(SelRGBA *)loc_14.color_add = color;
     }
-    fn_1_4F734((FontDrawPacket *)&loc_14);
-    loc_14 = (*((FontDrawPacket *)&lbl_1_rodata_26F8));
+    fn_1_4F734(&loc_14);
+    loc_14 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_14.image = 0xA12F;
     loc_14.y = (366.0f);
     loc_14.x = (f32)(s32)v11;
     loc_14.z = (4e+01f);
     loc_14.flags = 10;
     if (v13 != 0) {
-    *(SelRGBA *)((u8 *)&loc_14 + 60) = color;
+    *(SelRGBA *)loc_14.color_add = color;
     }
-    fn_1_4F734((FontDrawPacket *)&loc_14);
+    fn_1_4F734(&loc_14);
     }
     if (selected != -1) {
         v27 = (selected * 82) + (v4 + 77);
