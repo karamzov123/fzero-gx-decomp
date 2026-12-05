@@ -7814,11 +7814,12 @@ static inline u32 fn_1_30054_rand(void)
     return (lbl_801A63C0 >> 16) & 0x7fff;
 }
 
-/* WARNING: compiler-diff device, not original code (carried from main): the no-op view `((BurnerWork *)&lbl_1_bss_8B5F4)`.
-   Without it MWCC keeps &lbl_1_bss_8B5F4 in r27 across the call (4 words off); retail builds the address again. */
-static inline void fn_1_30054_prepare(void)
+/* The work block arrives as a void pointer. With a typed `&lbl_1_bss_8B5F4` argument, MWCC keeps the address in r27
+   across the call; retail builds it again. */
+static inline void fn_1_30054_prepare(void *arg)
 {
-    fn_1_46A8C(((BurnerWork *)&lbl_1_bss_8B5F4)->unk_4);
+    BurnerWork *work = arg;
+    fn_1_46A8C(work->unk_4);
 }
 
 void fn_1_30054(void)
@@ -7844,7 +7845,7 @@ void fn_1_30054(void)
     lbl_1_bss_25CC4 = fn_1_3F8C("BackGroundDisp", fn_1_9A7BC, NULL, 0xa);
 
     if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12) {
-        fn_1_30054_prepare();
+        fn_1_30054_prepare(&lbl_1_bss_8B5F4);
         lbl_1_bss_8B5F4.unk_10 = lbl_1_bss_8B5F4.unk_4;
         fn_1_3F75C();
         if (lbl_1_bss_25CC8 != 0 && lbl_1_data_5B7C != 2) {
