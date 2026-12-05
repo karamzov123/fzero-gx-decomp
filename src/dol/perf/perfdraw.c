@@ -487,30 +487,15 @@ void fn_8003F834(void) {
 }
 
 static inline void position(f32 x, f32 y, f32 z) {
-    register volatile PerfWGPipe *fifo = &__GXWGFifo; /* write-gather pipe: every store is a vertex component */
-    fifo->F32 = x;
-    fifo->F32 = y;
-    fifo->F32 = z;
+    __GXWGFifo.F32 = x;
+    __GXWGFifo.F32 = y;
+    __GXWGFifo.F32 = z;
 }
 
-static inline void loadPositionMatrix(void *mtx, u32 index) {
-    /* WARNING: compiler-diff device, not original code: stored-only carrier reserving 48 retail frame bytes in fn_8003FF88 (one Mtx); removing it 608 diff lines (frame offsets) */
-    struct { void *matrix; u32 reserved[9]; } setup;
-    setup.matrix = mtx;
-    GXLoadPosMtxImm(mtx, index);
-}
-
-static inline f32 scaleTicks(u32 step, u32 n) {
-    return 616.0f * ((n * step) / (f32)lbl_801A6C60);
-}
-
-#define SCALE(n) (616.0f * ((f32)(u32)(n) / (f32)lbl_801A6C60))
 #define DATA(n) (*(f32 *)(p_lbl_8012B658 + (n)))
 
 void fn_8003FF88(void) {
     u8 *p_lbl_8012B658;
-    u32 v0;
-    u32 v2;
     PerfRecord *records;
     PerfRecord *record;
     PerfDescriptor *desc;
@@ -518,8 +503,8 @@ void fn_8003FF88(void) {
     u32 j;
     u32 id;
     u32 y;
-    u32 step;
     u32 delta;
+    u32 e;
     f32 total;
     f32 height;
     f32 x;
@@ -532,8 +517,8 @@ void fn_8003FF88(void) {
         }
         lbl_801A6C60 = (__OSCoreClock / 60) * lbl_801A6590;
         lbl_801A6594 = 616.0f / lbl_801A6590;
-        total = SCALE(lbl_801A6C4C[lbl_801A6C44].ticks);
-        loadPositionMatrix(&lbl_80178C18, 0);
+        total = fn_8003EC44_Coord(lbl_801A6C4C[lbl_801A6C44].ticks);
+        GXLoadPosMtxImm(&lbl_80178C18, 0);
         fn_80035828(4, lbl_801A6598);
         fn_8003462C(0x80, 0, 4);
         position(0.0f, 0.0f, -1.0f);
@@ -554,7 +539,7 @@ void fn_8003FF88(void) {
         if (lbl_801A6590 > 1) {
             fn_8003462C(0xA8, 0, (u16)((lbl_801A6590 - 1) * 2));
             for (j = 1; j < lbl_801A6590; j++) {
-                x = scaleTicks(__OSCoreClock / 60, j);
+                x = fn_8003EC44_Coord(j * (__OSCoreClock / 60));
                 position(x, DATA(0x44), -1.0f);
                 position(x, DATA(0x4C), -1.0f);
             }
@@ -567,7 +552,7 @@ void fn_8003FF88(void) {
         fn_80035828(4, lbl_801A65A8);
         fn_8003462C(0xA8, 0, 2);
         position(0.0f, 0.0f, -1.0f);
-        position(SCALE(lbl_801A6C4C[lbl_801A6C44].other), 0.0f, -1.0f);
+        position(fn_8003EC44_Coord(lbl_801A6C4C[lbl_801A6C44].other), 0.0f, -1.0f);
         if ((s32)lbl_801A65F4 != 0) {
             height = 7.0f + lbl_801A6C64;
             fn_80035828(4, lbl_801A65B0);
@@ -623,14 +608,15 @@ void fn_8003FF88(void) {
                     GXSetLineWidth(32, 0);
                     fn_8003462C(0xA8, 0, 2);
                     y = (id + 1) * 7;
-                    position(SCALE(record->start), y, -1.0f);
-                    position(SCALE(record->end), y, -1.0f);
+                    position(fn_8003EC44_Coord(record->start), y, -1.0f);
+                    position(fn_8003EC44_Coord(record->end), y, -1.0f);
                     delta = record->cacheMisses[3] - record->cacheMisses[2];
                     if (delta != 0) {
-                        x = SCALE(delta + record->start);
+                        e = delta + record->start;
+                        x = fn_8003EC44_Coord(e);
                         fn_80035828(4, lbl_801A65A8);
                         fn_8003462C(0xA8, 0, 2);
-                        position(SCALE(record->start), y, -1.0f);
+                        position(fn_8003EC44_Coord(record->start), y, -1.0f);
                         position(x, y, -1.0f);
                     }
                     if (record->value10 != 0) {
@@ -638,30 +624,30 @@ void fn_8003FF88(void) {
                             fn_80035828(4, lbl_801A65A4);
                             GXSetLineWidth(32, 0);
                             fn_8003462C(0xA8, 0, 2);
-                            position(SCALE(record->valueC), lbl_801A6C64, -1.0f);
-                            position(SCALE(record->value10), lbl_801A6C64, -1.0f);
+                            position(fn_8003EC44_Coord(record->valueC), lbl_801A6C64, -1.0f);
+                            position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
                             fn_8003EC44(record);
                             fn_80035828(4, lbl_801A65AC);
                             GXSetLineWidth(6, 0);
                             fn_8003462C(0xA8, 0, 4);
-                            position(SCALE(record->valueC), lbl_801A6C64, -1.0f);
-                            position(SCALE(record->start), y, -1.0f);
-                            position(SCALE(record->value10), lbl_801A6C64, -1.0f);
-                            position(SCALE(record->end), y, -1.0f);
+                            position(fn_8003EC44_Coord(record->valueC), lbl_801A6C64, -1.0f);
+                            position(fn_8003EC44_Coord(record->start), y, -1.0f);
+                            position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
+                            position(fn_8003EC44_Coord(record->end), y, -1.0f);
                         } else {
                             fn_80035828(4, lbl_801A65A4);
                             GXSetLineWidth(32, 0);
                             fn_8003462C(0xA8, 0, 2);
-                            position(SCALE(record->value1C), lbl_801A6C64, -1.0f);
-                            position(SCALE(record->value10), lbl_801A6C64, -1.0f);
+                            position(fn_8003EC44_Coord(record->value1C), lbl_801A6C64, -1.0f);
+                            position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
                             fn_8003EC44(record);
                             fn_80035828(4, lbl_801A65AC);
                             GXSetLineWidth(6, 0);
                             fn_8003462C(0xA8, 0, 4);
-                            position(SCALE(record->value1C), lbl_801A6C64, -1.0f);
-                            position(SCALE(record->value18), y, -1.0f);
-                            position(SCALE(record->value10), lbl_801A6C64, -1.0f);
-                            position(SCALE(record->end), y, -1.0f);
+                            position(fn_8003EC44_Coord(record->value1C), lbl_801A6C64, -1.0f);
+                            position(fn_8003EC44_Coord(record->value18), y, -1.0f);
+                            position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
+                            position(fn_8003EC44_Coord(record->end), y, -1.0f);
                         }
                     }
                     break;
@@ -670,14 +656,15 @@ void fn_8003FF88(void) {
                     GXSetLineWidth(32, 0);
                     fn_8003462C(0xA8, 0, 2);
                     y = (id + 1) * 7;
-                    position(SCALE(record->start), y, -1.0f);
-                    position(SCALE(record->end), y, -1.0f);
+                    position(fn_8003EC44_Coord(record->start), y, -1.0f);
+                    position(fn_8003EC44_Coord(record->end), y, -1.0f);
                     delta = record->cacheMisses[3] - record->cacheMisses[2];
                     if (delta != 0) {
-                        x = SCALE(delta + record->start);
+                        e = delta + record->start;
+                        x = fn_8003EC44_Coord(e);
                         fn_80035828(4, lbl_801A65A8);
                         fn_8003462C(0xA8, 0, 2);
-                        position(SCALE(record->start), y, -1.0f);
+                        position(fn_8003EC44_Coord(record->start), y, -1.0f);
                         position(x, y, -1.0f);
                     }
                     break;
@@ -686,15 +673,15 @@ void fn_8003FF88(void) {
                         fn_80035828(4, lbl_801A65A4);
                         GXSetLineWidth(32, 0);
                         fn_8003462C(0xA8, 0, 2);
-                        position(SCALE(record->valueC), lbl_801A6C64, -1.0f);
-                        position(SCALE(record->value10), lbl_801A6C64, -1.0f);
+                        position(fn_8003EC44_Coord(record->valueC), lbl_801A6C64, -1.0f);
+                        position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
                         fn_8003EC44(record);
                     } else {
                         fn_80035828(4, lbl_801A65A4);
                         GXSetLineWidth(32, 0);
                         fn_8003462C(0xA8, 0, 2);
-                        position(SCALE(record->value1C), lbl_801A6C64, -1.0f);
-                        position(SCALE(record->value10), lbl_801A6C64, -1.0f);
+                        position(fn_8003EC44_Coord(record->value1C), lbl_801A6C64, -1.0f);
+                        position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
                         fn_8003EC44(record);
                     }
                     break;
