@@ -1226,6 +1226,7 @@ int fn_12_B3E0(fn_12_B3E0_MPVContext_u0 *context, const u8 *data, int length) {
 }
 
 #pragma opt_lifetimes reset
+#pragma opt_propagation reset
 
 
 
@@ -1273,11 +1274,9 @@ s32 fn_12_B598(MovieState *ctx, fn_12_B598_MovieObject_u1 *movie) {
     u32 *p;
     u32 value;
     s32 type;
+    s32 f_code;
     s32 ne;
     s32 mode;
-    u32 base;
-    s32 whole;
-    u8 *end;
 
     ctx->state = 3;
     movie->vtable->method_0018(movie, 1, 0x7fffffff, &ctx->bits);
@@ -1300,20 +1299,18 @@ s32 fn_12_B598(MovieState *ctx, fn_12_B598_MovieObject_u1 *movie) {
     if (type == 2 || type == 3) {
         ctx->unk2c0 = current >> 31;
         SKIP_BIT()
-        GET_BITS(3, value)
-        value -= 1;
-        ctx->unk2c4 = value;
-        ctx->unk2c8 = 27 - value;
-        ctx->unk2cc = 1 << value;
+        GET_BITS(3, f_code)
+        ctx->unk2c4 = --f_code;
+        ctx->unk2c8 = 27 - f_code;
+        ctx->unk2cc = 1 << f_code;
     }
     if (type == 3) {
         ctx->unk2e4 = current >> 31;
         SKIP_BIT()
-        GET_BITS(3, value)
-        value -= 1;
-        ctx->unk2e8 = value;
-        ctx->unk2ec = 27 - value;
-        ctx->unk2f0 = 1 << value;
+        GET_BITS(3, f_code)
+        ctx->unk2e8 = --f_code;
+        ctx->unk2ec = 27 - f_code;
+        ctx->unk2f0 = 1 << f_code;
     }
 
     ne = ctx->unk1a8 != 3;
@@ -1346,23 +1343,17 @@ s32 fn_12_B598(MovieState *ctx, fn_12_B598_MovieObject_u1 *movie) {
         } else {
             current <<= 9;
         }
-        end = (u8 *)p + ((shift + 7) >> 3);
-        if (ctx->bits.limit <= (s32)(end - 8 - (u8 *)ctx->bits.address)) {
+        if (ctx->bits.limit <= (s32)(((u8 *)(p - 2) + ((shift + 7) >> 3)) - (u8 *)ctx->bits.address)) {
             return -3;
         }
     }
 
     ctx->bits.bit = shift & 7;
-    base = ctx->bits.address;
-    whole = shift - ctx->bits.bit;
-    p = (u32 *)((u8 *)p + ((whole + 7) >> 3));
-    p = (u32 *)((u8 *)p - 8 - (u8 *)base);
-    fn_800589BC(&ctx->bits, (s32)p, &ctx->bits, &result);
+    fn_800589BC(&ctx->bits, ((u8 *)(p - 2) + ((shift - ctx->bits.bit + 7) >> 3)) - (u8 *)ctx->bits.address, &ctx->bits, &result);
     movie->vtable->method_0020(movie, 0, &ctx->bits);
     movie->vtable->method_001c(movie, 1, &result);
     return 0;
 }
-#pragma opt_propagation reset
 
 typedef u32 (*fn_12_B9E8_Fn0)(void *, u32, u32, void *);
 typedef u32 (*fn_12_B9E8_Fn1)(void *, u32, void *);
