@@ -10137,21 +10137,13 @@ static inline void fn_1_2221C_pos3(f32 x, f32 y, f32 z) {
     GX_FIFO_F32 = z;
 }
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
-
 void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
     Vec3 *q;
     Vec3 *b;
     Vec3 *p;
-    f32 zero;
     f32 width;
-    f32 half;
-    f32 y;
     f32 radius;
     f32 value;
-    f32 x;
-    s32 output_i;
     s32 i;
     s32 j;
     fn_1_2221C_Anim *anim;
@@ -10172,8 +10164,6 @@ void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
     }
     radius = PPC_FABS(value * scale->y);
 
-    zero = 0.0f;
-    half = 0.5f;
     b = buf;
     for (i = 0; i < 2; i++) {
         lbl_8006DAEC();
@@ -10181,11 +10171,7 @@ void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
         angle = (i == 0) ? 0 : 0x8000;
         q = b;
         for (j = 0; j <= 8; j++) {
-            y = half * lbl_8006D188(angle + 0x4000);
-            x = half * lbl_8006D188(angle);
-            q->x = x;
-            q->y = y;
-            q->z = zero;
+            vec_set_xyz(q, 0.5f * lbl_8006D188(angle), 0.5f * lbl_8006D188(angle + 0x4000), 0.0f);
             q->x *= radius;
             q->y *= radius;
             lbl_8006E1B0((void *)q, (void *)q);
@@ -10201,19 +10187,9 @@ void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
     fn_80072558();
     p = buf;
     fn_8003462C(0xB0, 0, 19);
-    output_i = 0;
-    if (output_i < 18) {
-    for (output_i = 0; output_i < 18; output_i += 6) {
-        fn_1_2221C_pos3(p[0].x, p[0].y, p[0].z);
-#define WRITE_NEXT(k) { f32 vx; f32 vz; f32 vy; vz = p[k].z; vy = p[k].y; vx = p[k].x; GX_FIFO_F32 = vx; GX_FIFO_F32 = vy; GX_FIFO_F32 = vz; }
-        WRITE_NEXT(1);
-        WRITE_NEXT(2);
-        WRITE_NEXT(3);
-        WRITE_NEXT(4);
-        WRITE_NEXT(5);
-#undef WRITE_NEXT
-        p += 6;
-    }
+    for (i = 0; i < 18; i++) {
+        fn_1_2221C_pos3(p->x, p->y, p->z);
+        p++;
     }
     GX_FIFO_F32 = buf[0].x;
     GX_FIFO_F32 = buf[0].y;
@@ -10222,7 +10198,6 @@ void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
 }
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef GX_FIFO_F32
-#pragma opt_propagation reset
 /* fzgx:end fn_1_2221C */
 
 /* fzgx:begin fn_1_224F8 */
