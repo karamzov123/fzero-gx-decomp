@@ -826,15 +826,18 @@ extern void fn_1_4CD8(void);
 extern void fn_8006CDFC(u32 *);
 extern void fn_1_4060(void);
 
+// Camera mode byte, read as the signed mode number.
+static inline s8 camera_mode(Obj_1_bss_F68_Target *camera) {
+    return camera->unk_48;
+}
 
-#pragma opt_common_subs off
 void fn_1_627C(void) {
     f32 width;
     f32 height;
     s8 signedMode;
     Obj_1_bss_F68_Target *obj = lbl_1_bss_F68;
     u8 mode = obj->unk_48;
-    signedMode = mode;
+    signedMode = camera_mode(obj);
     if (signedMode == 11 || (obj->unk_0 & 0x80000000) || (s8)mode == 0 || signedMode == 9) {
         return;
     }
@@ -843,7 +846,6 @@ void fn_1_627C(void) {
     fn_80038EEC(0.0f, 0.0f, width, height, 0.0f, 1.0f);
     fn_80074188(0, 0, width, height);
 }
-#pragma opt_common_subs reset
 
 void fn_1_6394(void) {
     fn_1_DA6C(live_camera);
