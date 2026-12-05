@@ -2444,7 +2444,7 @@
     ],
     "status": "matching",
     "pool": {
-      "@22": "lbl_1_rodata_540"
+      "@31": "lbl_1_rodata_540"
     },
     "tu": "rel/main_rel/live_camera_regional.c",
     "matching_for": [
@@ -2940,8 +2940,8 @@
     "mw_version": null,
     "extra_cflags": [],
     "pool": {
-      "@20": "lbl_1_rodata_540",
-      "@18": "lbl_1_rodata_604"
+      "@36": "lbl_1_rodata_540",
+      "@34": "lbl_1_rodata_604"
     },
     "tu": "rel/main_rel/live_camera_regional.c",
     "matching_for": [

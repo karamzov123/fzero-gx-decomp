@@ -34,6 +34,7 @@ extern int sprintf(char *, const char *, ...);
 
 /* fzgx:begin fn_1_1138C */
 #include "mathutil_lc.h"
+#include "mathutil_mtxA_set_translate.h"
 typedef struct { f32 x, y, z; } V3;
 extern const f64 lbl_1_rodata_540;
 extern void fn_1_862D4(int, V3 *);
@@ -57,7 +58,7 @@ typedef struct {
     u8 unk_7C[0x40];
 } Cam;
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 22 disassembly lines (live_camera/fn_1_1138C.c) */
+/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 8 disassembly lines in fn_1_1138C (the lbl_1_data_4754 base takes r0 instead of r4) */
 #pragma opt_propagation off
 static inline void fn_1_1138C_read_pointer(Cam *c, Obj_1_data_4754 *base, s32 index)
 {
@@ -86,18 +87,7 @@ void fn_1_1138C(Cam *c)
     fn_1_8636C(c->unk_6, c->unk_7C);
     fn_1_862D4(c->unk_6, &a);
     lbl_8006DC6C(c->unk_7C);
-    {
-        f32 az;
-        f32 ay;
-        f32 ax;
-        /* Read the translation column before updating locked cache. */
-        ax = a.x;
-        ay = a.y;
-        az = a.z;
-        mathutilData->mtxA[0][3] = ax;
-        mathutilData->mtxA[1][3] = ay;
-        mathutilData->mtxA[2][3] = az;
-    }
+    mathutil_mtxA_set_translate((Vec3 *)(void *)&a);
     lbl_8006E1B0((u8 *)&lbl_1_data_4754 + c->unk_4 * 16, c->unk_1C);
     c->unk_4C = a;
     fn_1_862A8(c->unk_6, &b);
@@ -110,6 +100,7 @@ void fn_1_1138C(Cam *c)
         fn_1_1138C_read_pointer(c, base, c->unk_4);
     }
 }
+#pragma opt_propagation reset
 /* fzgx:end fn_1_1138C */
 
 /* fzgx:begin fn_1_11C08 */
@@ -210,7 +201,6 @@ extern void fn_1_862D4(s16, void *);
 extern void fn_1_8636C(s16, void *);
 extern void fn_1_862A8(s16, void *);
 extern const f64 lbl_1_rodata_540;
-extern const f32 lbl_1_rodata_604;
 extern void *fn_1_20A5C(void *, void *);
 extern void fn_1_15578(void *, void *, void *, void *, s32, void *, s32, s32, s32, s32);
 extern void lbl_8006DC6C(void *);
@@ -234,13 +224,14 @@ typedef struct LiveCam {
     Vec3f unk_70;
 } LiveCam;
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 50 disassembly lines (live_camera/fn_1_11544.c) */
-#pragma opt_propagation off
+#include "mathutil_mtxA_set_translate.h"
+static inline void fn_1_11544_approach(Vec3f *cur, Vec3f *target, f32 t) {
+    cur->x = cur->x + t * (0.05f * (target->x - cur->x));
+    cur->y = cur->y + t * (0.05f * (target->y - cur->y));
+    cur->z = cur->z + t * (0.05f * (target->z - cur->z));
+}
+
 void fn_1_11544(LiveCam *cam) {
-    /* WARNING: compiler-diff device, not original code: x copy carriers; reading cam->unk_70.x directly changes 30 disassembly lines */
-    f32 fzgx_live_;
-    /* WARNING: compiler-diff device, not original code: x copy carriers; reading cam->unk_70.x directly changes 30 disassembly lines */
-    f32 fzgx_live;
     Vec3f sp_3c;
     f32 sp_48[3][4];
     Vec3f sp_30;
@@ -248,20 +239,6 @@ void fn_1_11544(LiveCam *cam) {
     Vec3f sp_18;
     void *sp_14;
     u32 sp_10;
-    f32 rate;
-    f32 factor;
-    /* WARNING: compiler-diff device, not original code: y/z copy carriers; reading cam->unk_70.y/z directly changes 30 disassembly lines */
-    f32 fzgx_y_;
-    /* WARNING: compiler-diff device, not original code: y/z copy carriers; reading cam->unk_70.y/z directly changes 30 disassembly lines */
-    f32 fzgx_y;
-    /* WARNING: compiler-diff device, not original code: y/z copy carriers; reading cam->unk_70.y/z directly changes 30 disassembly lines */
-    f32 fzgx_z_;
-    /* WARNING: compiler-diff device, not original code: y/z copy carriers; reading cam->unk_70.y/z directly changes 30 disassembly lines */
-    f32 fzgx_z;
-    f32 z;
-    f32 y;
-    f32 x;
-    f32 *const lc = &mathutilData->mtxA[0][0];
 
     if (cam->unk_0 == 3 && fn_1_40BB4() == 0) {
         if ((lbl_1_bss_9F8.unk_A >> 1) & 1) {
@@ -283,32 +260,13 @@ void fn_1_11544(LiveCam *cam) {
     fn_1_862A8(cam->unk_6, &sp_30);
     lbl_8006DC6C(sp_48);
 
-    x = sp_3c.x;
-    y = sp_3c.y;
-    z = sp_3c.z;
-    lc[3] = x;
-    lc[7] = y;
-    lc[11] = z;
+    mathutil_mtxA_set_translate((Vec3 *)(void *)&sp_3c);
     lbl_8006E1B0((u8 *)&lbl_1_data_4754 + cam->unk_4 * 16, cam->unk_1c);
 
     cam->unk_4c = sp_3c;
 
 
-    factor = lbl_1_data_4484.unk_0;
-    rate = (0.0500000007f);
-
-    fzgx_live_ = cam->unk_70.x;
-    fzgx_live = fzgx_live_;
-    cam->unk_70.x += ((((sp_30.x - fzgx_live)) * ((0.0500000007f))) * factor);
-
-    fzgx_y_ = cam->unk_70.y;
-    fzgx_y = fzgx_y_;
-    cam->unk_70.y += ((sp_30.y - fzgx_y) * (0.0500000007f)) * factor;
-
-    fzgx_z_ = cam->unk_70.z;
-    fzgx_z = fzgx_z_;
-    cam->unk_70.z += ((sp_30.z - fzgx_z) * (0.0500000007f)) * factor;
-
+    fn_1_11544_approach(&cam->unk_70, &sp_30, lbl_1_data_4484.unk_0);
     lbl_8006DAEC();
     sp_14 = fn_1_20A5C(cam->unk_1c, &sp_10);
     sp_24 = cam->unk_4c;
@@ -317,7 +275,6 @@ void fn_1_11544(LiveCam *cam) {
 }
 
 
-#pragma opt_propagation reset
 /* fzgx:end fn_1_11544 */
 
 /* fzgx:begin fn_1_11E98 noprologue */
