@@ -9170,30 +9170,30 @@ void fn_10_1BCD0(void) {
     static const SelRGBA c2 = {0x16, 0x18, 0x46, 0xFF};
     static const SelRGBA c3 = {0x16, 0x18, 0x46, 0xFF};
     /* frame */
-    loc_8 = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8));
+    loc_8 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     v0 = (0.0f);
     loc_8.image = (0x10000 - 26107);
     loc_8.x = v0;
     loc_8.y = v0;
     loc_8.z = (1e+02f);
-    fn_1_4F734((FontDrawPacket *)&loc_8);
-    loc_8 = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8));
+    fn_1_4F734(&loc_8);
+    loc_8 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     v1 = (3.2e+02f);
     v2 = (0.0f);
     loc_8.image = (0x10000 - 26107);
     loc_8.x = v1;
     loc_8.y = v2;
     loc_8.z = (1.2e+02f);
-    fn_1_4F734((FontDrawPacket *)&loc_8);
-    loc_8 = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8));
+    fn_1_4F734(&loc_8);
+    loc_8 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     v3 = (0.0f);
     v4 = (436.0f);
     loc_8.image = (0x10000 - 26111);
     loc_8.x = v3;
     loc_8.y = v4;
     loc_8.z = (3e+02f);
-    fn_1_4F734((FontDrawPacket *)&loc_8);
-    loc_8 = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8));
+    fn_1_4F734(&loc_8);
+    loc_8 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     v5 = (3.2e+02f);
     v6 = (44.0f);
     v7 = (4e+02f);
@@ -9204,10 +9204,10 @@ void fn_10_1BCD0(void) {
     loc_8.y = v6;
     loc_8.z = v7;
     loc_8.flags = v9;
-    *(SelRGBA *)((u8 *)&loc_8 + 56) = c0;
+    *(SelRGBA *)loc_8.color = c0;
     loc_8.alpha = (0.5f);
-    fn_1_4F734((FontDrawPacket *)&loc_8);
-    loc_8 = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8));
+    fn_1_4F734(&loc_8);
+    loc_8 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     v10 = (3.2e+02f);
     v11 = (44.0f);
     v12 = (0x10000 - 26085);
@@ -9217,10 +9217,10 @@ void fn_10_1BCD0(void) {
     loc_8.y = v11;
     loc_8.z = v13;
     loc_8.flags = 0x180000;
-    *(SelRGBA *)((u8 *)&loc_8 + 56) = c1;
+    *(SelRGBA *)loc_8.color = c1;
     loc_8.alpha = (0.5f);
-    fn_1_4F734((FontDrawPacket *)&loc_8);
-    loc_8 = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8));
+    fn_1_4F734(&loc_8);
+    loc_8 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     v14 = (3.2e+02f);
     v15 = (388.0f);
     v16 = (0x10000 - 26085);
@@ -9230,10 +9230,10 @@ void fn_10_1BCD0(void) {
     loc_8.y = v15;
     loc_8.z = v17;
     loc_8.flags = 7;
-    *(SelRGBA *)((u8 *)&loc_8 + 56) = c2;
+    *(SelRGBA *)loc_8.color = c2;
     loc_8.alpha = (0.5f);
-    fn_1_4F734((FontDrawPacket *)&loc_8);
-    loc_8 = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8));
+    fn_1_4F734(&loc_8);
+    loc_8 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     v18 = (3.2e+02f);
     v19 = (388.0f);
     v20 = (0x10000 - 26085);
@@ -9243,9 +9243,9 @@ void fn_10_1BCD0(void) {
     loc_8.y = v19;
     loc_8.z = v21;
     loc_8.flags = 0x80000;
-    *(SelRGBA *)((u8 *)&loc_8 + 56) = c3;
+    *(SelRGBA *)loc_8.color = c3;
     loc_8.alpha = (0.5f);
-    fn_1_4F734((FontDrawPacket *)&loc_8);
+    fn_1_4F734(&loc_8);
 }
 /* fzgx:end fn_10_1BCD0 */
 
