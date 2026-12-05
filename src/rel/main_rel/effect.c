@@ -5829,7 +5829,7 @@ static inline void load_car_matrix(struct fn_1_5CA00_Arg0 *car) {
  lbl_8006E0A4(&car->unk_3C);
 }
 
-static inline f32 draw_max(f32 a, f32 b) { if(a>b) return a; return b; }
+static inline f32 draw_max(f32 a, f32 b) { a = (a > b) ? a : b; return a; }
 
 /* Keep the metadata commit after the alpha write, but allow its read to hoist. */
 /* WARNING: compiler-diff device, not original code: volatile stores order the metadata writes (2 words without) */
@@ -5838,9 +5838,6 @@ static inline void init_draw_metadata(struct Draw5CA *d) { *(volatile u8 *)&d->a
 #define CLAMP255(v) ((v) < 0.0 ? 0.0 : (v) > 255.0 ? 255.0 : (v))
 
 #define COLORS(R) { d.r=(u8)CLAMP255(1.5*(u32)(R)); d.g=(u8)CLAMP255(1.5*(u32)d.g); d.b=(u8)CLAMP255(1.5*(u32)d.b); }
-
-/* WARNING: compiler-diff device, not original code: without it 5 words (draw_max: the product and d.width swap f0/f1; operand, helper-body and forwarding-blocker spellings all give the same 5) */
-#pragma opt_propagation off
 
 void fn_1_5CA00(struct fn_1_5CA00_Arg0 *arg0) {
  u32 model;
@@ -5852,7 +5849,7 @@ void fn_1_5CA00(struct fn_1_5CA00_Arg0 *arg0) {
  Fn183D28Vec3 loc_3C,loc_30,mid,diff;
  Triple loc_C;
  s16 ax,ay;
- f32 z,y,x,t,width;
+ f32 z,y,x,t;
  s32 red;
  fn_1_862D4(arg0->unk_18,&loc_C);
  model=*(u32 *)((u8 *)arg0+52);
@@ -5895,14 +5892,11 @@ void fn_1_5CA00(struct fn_1_5CA00_Arg0 *arg0) {
  fn_8006E294(&diff);mathutil_mtxA_rotate_y(lbl_8006D24C(diff.x,diff.z));
  }
  lbl_8006DB74(draw_mtx);
- t=length*half;
- width=d.width;
- d.height=draw_max(t,width);
+ d.height=draw_max(length*half,d.width);
  fn_1_9F914(&d,(void *)model);
  }
 }
 
-#pragma opt_propagation reset
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef GAME_MAIN_REL_CAR_TYPES_H
 #undef GAME_VEC3_H
