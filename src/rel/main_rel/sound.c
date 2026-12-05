@@ -2524,10 +2524,8 @@ static inline void play(u8 track) {
         S_FLAGS = flags & ~4;
         if (flags & 1) S_VOLUME[0] = ((s16 *)&lbl_1_data_2D93C)[track];
         else {
-            f32 fade = lbl_1_rodata_42E0;
-            f32 volume = ((s16 *)&lbl_1_data_2D93C)[track];
-            S_FADE0 = fade;
-            S_TARGET0 = volume;
+            S_FADE0 = lbl_1_rodata_42E0;
+            S_TARGET0 = ((s16 *)&lbl_1_data_2D93C)[track];
         }
     }
     if (h == handles[1]) {
@@ -2536,10 +2534,8 @@ static inline void play(u8 track) {
         if (flags & 2) {
             S_VOLUME[1] = ((s16 *)&lbl_1_data_2D93C)[track];
         } else {
-            f32 fade = lbl_1_rodata_42E4;
-            f32 volume = ((s16 *)&lbl_1_data_2D93C)[track];
-            S_FADE1 = fade;
-            S_TARGET1 = volume;
+            S_FADE1 = lbl_1_rodata_42E4;
+            S_TARGET1 = ((s16 *)&lbl_1_data_2D93C)[track];
         }
     }
     index = track;
@@ -2554,8 +2550,6 @@ static inline void play(u8 track) {
     }
     S_TRACK = track;
 }
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off; removal changes 112 disassembly lines (sound/fn_1_A1DCC.c) */
-#pragma opt_dead_assignments off
 void fn_1_A1DCC(u8 arg0) {
     s8 track;
     /* All guards share the retail epilogue. */
@@ -2575,7 +2569,6 @@ end:
     return;
 }
 
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_A1DCC */
 
 /* fzgx:begin fn_1_A2210 noprologue */
