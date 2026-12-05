@@ -20323,8 +20323,6 @@ __declspec(section ".fzgxpool") void fzgx_pool_primer(volatile f32 *o, volatile 
 #pragma opt_common_subs off
 /* WARNING: compiler-diff device, not original code: 245 diff lines without it */
 #pragma opt_propagation off
-/* WARNING: compiler-diff device, not original code: argument-order helper; the direct fn_800713E0 call gives 132 diff lines */
-static inline void fn_16_1038_call_fn_800713E0(u32 a1, void * a0) { fn_800713E0(a0, a1); }
 void fn_16_1038(void) {
     s16 index2;
     struct StateRef state7;
@@ -20424,7 +20422,9 @@ void fn_16_1038(void) {
         s32 off = state2.p->index * 0x440;
         u8 *objects = lbl_16_bss_220 + 0x338;
         s32 slot = state7.p->slot;
-        fn_16_1038_call_fn_800713E0(((struct Entry *)(lbl_16_bss_220 + off))->items[second->selection], *(void **)(objects + off + slot * 12));
+        void *model = *(void **)(objects + off + slot * 12);
+        u32 item = ((struct Entry *)(lbl_16_bss_220 + off))->items[second->selection];
+        fn_800713E0(model, item);
         fn_1_8019C(*(void **)(objects + state2.p->index * 0x440 + state7.p->slot * 12));
     }
     {
@@ -37860,6 +37860,7 @@ lbl_1_bss_8B614.unk_2C=0;
 
 /* fzgx:begin fn_16_1F1C noprologue */
 #pragma opt_propagation reset
+#pragma opt_common_subs reset
 /* --- rel/profile/fn_16_1F1C.c --- */
 
 struct fn_16_1F1C_lbl_1_bss_8B614 {
@@ -37875,7 +37876,6 @@ struct fn_16_1F1C_lbl_1_bss_8B614 {
 extern s16 lbl_1_bss_96A;
 extern int fn_1_4C10(void);
 
-/* WARNING: compiler-diff device, not original code: fn_16_1F1C compiles under fn_16_1D18's opt_common_subs off (10 diff lines without: lbl_16_bss_21C address/value registers swap) */
 void fn_16_1F1C(void) {
     struct fn_16_1F1C_lbl_1_bss_8B614 *p;
     s32 v;
@@ -37896,9 +37896,10 @@ void fn_16_1F1C(void) {
         b = 0;
     }
     if (b == 0) {
-        if ((s32)lbl_16_bss_21C != -1) {
-            v2 = lbl_16_bss_21C;
-            lbl_16_bss_21C = -1;
+        u32 *slot = &lbl_16_bss_21C;
+        if ((s32)*slot != -1) {
+            v2 = *slot;
+            *slot = -1;
             lbl_1_bss_96A = v2;
         } else {
             v = fn_16_20F4();
@@ -37921,7 +37922,6 @@ void fn_16_1F1C(void) {
 /* fzgx:end fn_16_1F1C */
 
 /* fzgx:begin fn_16_2054 noprologue */
-#pragma opt_common_subs reset
 
 
 /* --- rel/profile/fn_16_2054.c --- */
@@ -38359,10 +38359,8 @@ static u32 fzgx_pool_data_lbl_16_data_82DB0_67C[1] = {  /* fzgx-allow: A1 retail
 extern const Packet lbl_1_rodata_26F8;
 
 static const f32 prime1=20.0f, prime2=10.0f, prime3=0.6f, prime4=456.0f, prime5=0.125f, prime6=5.0f, prime7=1.4444444f, prime8=1.0f, prime9=46.0f, prime10=52.0f, prime11=0.5f, prime12=71.0f, prime13=22.0f, prime14=98.0f, prime15=93.388237f, prime16=0.76862746f;
-/* WARNING: compiler-diff device, not original code: identity helper; inline array reads give 164 diff lines */
-static inline char * fn_16_2560_array_read(char * *array, s32 index) { return array[index]; }
-/* WARNING: compiler-diff device, not original code: 164 diff lines without it (callee-saved order); an if/else init form gives 933 */
-#pragma opt_dead_assignments off
+/* The name of the car with the given id in a per-car name table. */
+static inline char *profile_car_name(char **table, s16 car) { return table[fn_1_12C930(car)]; }
 void fn_16_2560(s16 input) {
 s16 a=0;
 s16 b=0;
@@ -38394,11 +38392,11 @@ fn_1_496FC((24-a),((9)==1?20.0f:(9)==2?10.0f:(9)==3?0.6f:(9)==4?456.0f:(9)==5?0.
 state=&lbl_1_bss_8B614;
 if(state->mode!=5) fn_1_496FC((24-a),((10)==1?20.0f:(10)==2?10.0f:(10)==3?0.6f:(10)==4?456.0f:(10)==5?0.125f:(10)==6?5.0f:(10)==7?1.4444444f:(10)==8?1.0f:(10)==9?46.0f:(10)==10?52.0f:(10)==11?0.5f:(10)==12?71.0f:(10)==13?22.0f:(10)==14?98.0f:(10)==15?93.388237f:0.76862746f) );
 if(arg==9) fn_1_49644();
-fn_1_4AE0C(fn_16_2560_array_read(lbl_1_data_212A8, fn_1_12C930(arg)));
+fn_1_4AE0C(profile_car_name(lbl_1_data_212A8, arg));
 if(state->mode==5) {
 fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2);
 fn_1_4955C(((11)==1?20.0f:(11)==2?10.0f:(11)==3?0.6f:(11)==4?456.0f:(11)==5?0.125f:(11)==6?5.0f:(11)==7?1.4444444f:(11)==8?1.0f:(11)==9?46.0f:(11)==10?52.0f:(11)==11?0.5f:(11)==12?71.0f:(11)==13?22.0f:(11)==14?98.0f:(11)==15?93.388237f:0.76862746f) ,((11)==1?20.0f:(11)==2?10.0f:(11)==3?0.6f:(11)==4?456.0f:(11)==5?0.125f:(11)==6?5.0f:(11)==7?1.4444444f:(11)==8?1.0f:(11)==9?46.0f:(11)==10?52.0f:(11)==11?0.5f:(11)==12?71.0f:(11)==13?22.0f:(11)==14?98.0f:(11)==15?93.388237f:0.76862746f) ); fn_1_495A0(((8)==1?20.0f:(8)==2?10.0f:(8)==3?0.6f:(8)==4?456.0f:(8)==5?0.125f:(8)==6?5.0f:(8)==7?1.4444444f:(8)==8?1.0f:(8)==9?46.0f:(8)==10?52.0f:(8)==11?0.5f:(8)==12?71.0f:(8)==13?22.0f:(8)==14?98.0f:(8)==15?93.388237f:0.76862746f) ); fn_1_496FC((24-a),((12)==1?20.0f:(12)==2?10.0f:(12)==3?0.6f:(12)==4?456.0f:(12)==5?0.125f:(12)==6?5.0f:(12)==7?1.4444444f:(12)==8?1.0f:(12)==9?46.0f:(12)==10?52.0f:(12)==11?0.5f:(12)==12?71.0f:(12)==13?22.0f:(12)==14?98.0f:(12)==15?93.388237f:0.76862746f) );
-fn_1_4AE0C(fn_16_2560_array_read(lbl_1_data_21078, fn_1_12C930(arg)));
+fn_1_4AE0C(profile_car_name(lbl_1_data_21078, arg));
 }
 fn_1_49410(); fn_1_494DC(5); fn_1_495B0(0x80000000);
 fn_1_49738(fn_1_52250); fn_1_49748(((6)==1?20.0f:(6)==2?10.0f:(6)==3?0.6f:(6)==4?456.0f:(6)==5?0.125f:(6)==6?5.0f:(6)==7?1.4444444f:(6)==8?1.0f:(6)==9?46.0f:(6)==10?52.0f:(6)==11?0.5f:(6)==12?71.0f:(6)==13?22.0f:(6)==14?98.0f:(6)==15?93.388237f:0.76862746f) ); fn_1_4955C(((8)==1?20.0f:(8)==2?10.0f:(8)==3?0.6f:(8)==4?456.0f:(8)==5?0.125f:(8)==6?5.0f:(8)==7?1.4444444f:(8)==8?1.0f:(8)==9?46.0f:(8)==10?52.0f:(8)==11?0.5f:(8)==12?71.0f:(8)==13?22.0f:(8)==14?98.0f:(8)==15?93.388237f:0.76862746f) ,((8)==1?20.0f:(8)==2?10.0f:(8)==3?0.6f:(8)==4?456.0f:(8)==5?0.125f:(8)==6?5.0f:(8)==7?1.4444444f:(8)==8?1.0f:(8)==9?46.0f:(8)==10?52.0f:(8)==11?0.5f:(8)==12?71.0f:(8)==13?22.0f:(8)==14?98.0f:(8)==15?93.388237f:0.76862746f) );
@@ -38412,18 +38410,17 @@ x=a+624;
 fn_1_496FC(x,((14)==1?20.0f:(14)==2?10.0f:(14)==3?0.6f:(14)==4?456.0f:(14)==5?0.125f:(14)==6?5.0f:(14)==7?1.4444444f:(14)==8?1.0f:(14)==9?46.0f:(14)==10?52.0f:(14)==11?0.5f:(14)==12?71.0f:(14)==13?22.0f:(14)==14?98.0f:(14)==15?93.388237f:0.76862746f) ); fn_1_495C8(2);
 switch(state->mode) {
 case 5:
-fn_1_4AE0C(fn_16_2560_array_read(lbl_1_data_21078, fn_1_12C930(arg)));
-fn_1_496FC(x-fn_1_4B068(fn_16_2560_array_read(lbl_1_data_21078, fn_1_12C930(arg))),((15)==1?20.0f:(15)==2?10.0f:(15)==3?0.6f:(15)==4?456.0f:(15)==5?0.125f:(15)==6?5.0f:(15)==7?1.4444444f:(15)==8?1.0f:(15)==9?46.0f:(15)==10?52.0f:(15)==11?0.5f:(15)==12?71.0f:(15)==13?22.0f:(15)==14?98.0f:(15)==15?93.388237f:0.76862746f) );
+fn_1_4AE0C(profile_car_name(lbl_1_data_21078, arg));
+fn_1_496FC(x-fn_1_4B068(profile_car_name(lbl_1_data_21078, arg)),((15)==1?20.0f:(15)==2?10.0f:(15)==3?0.6f:(15)==4?456.0f:(15)==5?0.125f:(15)==6?5.0f:(15)==7?1.4444444f:(15)==8?1.0f:(15)==9?46.0f:(15)==10?52.0f:(15)==11?0.5f:(15)==12?71.0f:(15)==13?22.0f:(15)==14?98.0f:(15)==15?93.388237f:0.76862746f) );
 break;
 case 0:
 default:
-fn_1_4AE0C(fn_16_2560_array_read(lbl_1_data_212A8, fn_1_12C930(arg)));
-fn_1_496FC(x-fn_1_4B068(fn_16_2560_array_read(lbl_1_data_212A8, fn_1_12C930(arg))),((15)==1?20.0f:(15)==2?10.0f:(15)==3?0.6f:(15)==4?456.0f:(15)==5?0.125f:(15)==6?5.0f:(15)==7?1.4444444f:(15)==8?1.0f:(15)==9?46.0f:(15)==10?52.0f:(15)==11?0.5f:(15)==12?71.0f:(15)==13?22.0f:(15)==14?98.0f:(15)==15?93.388237f:0.76862746f) );
+fn_1_4AE0C(profile_car_name(lbl_1_data_212A8, arg));
+fn_1_496FC(x-fn_1_4B068(profile_car_name(lbl_1_data_212A8, arg)),((15)==1?20.0f:(15)==2?10.0f:(15)==3?0.6f:(15)==4?456.0f:(15)==5?0.125f:(15)==6?5.0f:(15)==7?1.4444444f:(15)==8?1.0f:(15)==9?46.0f:(15)==10?52.0f:(15)==11?0.5f:(15)==12?71.0f:(15)==13?22.0f:(15)==14?98.0f:(15)==15?93.388237f:0.76862746f) );
 break;
 }
 fn_1_4955C(((16)==1?20.0f:(16)==2?10.0f:(16)==3?0.6f:(16)==4?456.0f:(16)==5?0.125f:(16)==6?5.0f:(16)==7?1.4444444f:(16)==8?1.0f:(16)==9?46.0f:(16)==10?52.0f:(16)==11?0.5f:(16)==12?71.0f:(16)==13?22.0f:(16)==14?98.0f:(16)==15?93.388237f:0.76862746f) ,((16)==1?20.0f:(16)==2?10.0f:(16)==3?0.6f:(16)==4?456.0f:(16)==5?0.125f:(16)==6?5.0f:(16)==7?1.4444444f:(16)==8?1.0f:(16)==9?46.0f:(16)==10?52.0f:(16)==11?0.5f:(16)==12?71.0f:(16)==13?22.0f:(16)==14?98.0f:(16)==15?93.388237f:0.76862746f) ); fn_1_4A0D8(((char *)fzgx_pool_data_lbl_16_data_82DB0_67C));
 }
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_16_2560 */
 
 /* fzgx:begin fn_16_2B68 noprologue */
@@ -40090,30 +40087,30 @@ __declspec(section ".fzgxpool") static void fn_16_61D4_fzgx_pool_prime18(void) {
 
 
 
-/* WARNING: compiler-diff device, not original code: operand-order helper; both direct product spellings give 6 diff lines */
-static inline f32 fn_16_61D4_operand(f32 right, f32 left) { return left * right; }
+/* Clamps x to 0..1. */
+static inline f32 profile_clamp01(f32 x) {
+    if (x < 0.0f) {
+        return 0.0f;
+    } else if (x > 1.0f) {
+        return 1.0f;
+    }
+    return x;
+}
 
 void fn_16_61D4(void) {
     ProfilePacket pkt;
     f32 t;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; plain f32 gives 448 diff lines */
-    struct { f32 value; } val;
+    f32 val;
 
     if ((lbl_1_bss_8B614.unk_4c & /* fzgx-allow: A1 flag bit test */ 0x80000000) != 0
         && (lbl_1_bss_8B614.unk_4c & 0x04000000) != 0) {
-        t = lbl_1_bss_8B614.unk_52 / fn_16_61D4_operand(0.5f, lbl_1_bss_8B614.unk_54);
-        if (t < 0.0f) {
-            val.value = 0.0f;
-        } else if (t > 1.0f) {
-            val.value = 1.0f;
-        } else {
-            val.value = t;
-        }
+        t = lbl_1_bss_8B614.unk_52 / (lbl_1_bss_8B614.unk_54 / 2.0f);
+        val = profile_clamp01(t);
         pkt = (*((const ProfilePacket *)&lbl_1_rodata_26F8));
         pkt.unk_04 = 440.0f;
         pkt.unk_08 = 484.0f;
         pkt.unk_0c = 3.0f;
-        pkt.unk_2c = val.value;
+        pkt.unk_2c = val;
         pkt.unk_30 = 14;
         fn_1_8D3F8(&lbl_16_bss_154[25], &pkt, (void *)(s32 (*)(u32))(fn_16_607C), &lbl_1_bss_8B614);
         pkt = (*((const ProfilePacket *)&lbl_1_rodata_26F8));
@@ -40122,7 +40119,7 @@ void fn_16_61D4(void) {
         pkt.unk_04 = 440.0f;
         pkt.unk_08 = 456.0f;
         pkt.unk_0c = 2.0f;
-        pkt.unk_2c = 1.0f - val.value;
+        pkt.unk_2c = 1.0f - val;
         pkt.unk_30 = 14;
         pkt.unk_10 *= 1.6f;
         pkt.unk_14 *= 1.6f;
