@@ -9795,7 +9795,6 @@ u32 fn_1_F1588(void) {
 /* fzgx:begin fn_1_F1650 noprologue */
 #include "types.h"
 
-#pragma opt_common_subs off
 f32 fn_1_F1650(const u32 *value) {
     s32 i;
     u32 bits = value[0];
@@ -9813,14 +9812,14 @@ f32 fn_1_F1650(const u32 *value) {
 
     {
     f32 fraction = lbl_1_rodata_6BD0;
-    f32 place = lbl_1_rodata_6BBC;
+    f32 place = 0.5f;
     u32 mantissa = bits & 0x7fff;
 
     for (i = 0; i < 15; i++) {
         if (mantissa & (1 << (14 - i))) {
             fraction += place;
         }
-        place *= lbl_1_rodata_6BBC;
+        place *= 0.5f;
     }
 
     fraction *= fn_80088598(lbl_1_rodata_6D48, (s32)exponent);
@@ -9832,7 +9831,6 @@ f32 fn_1_F1650(const u32 *value) {
     return fraction;
     }
 }
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_F1650 */
 
 /* fzgx:begin fn_1_F17B4 noprologue */
