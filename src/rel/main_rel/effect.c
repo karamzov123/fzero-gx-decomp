@@ -3890,13 +3890,9 @@ s32 lbl_1_bss_6C86C;
 s32 lbl_1_bss_6C870;
 
 
-/* Inlined form of fn_1_584AC. */
-/* WARNING: compiler-diff device, not original code: private copy of fn_1_584AC; the TU body form that the other callers need gives 3 words here */
-static inline u32 effect_rnd(void) {
-    u32 r = lbl_1_data_1D628 * 0x41C64E6D + 0x3039;
-    lbl_1_data_1D628 = r;
-    r = (r >> 16) & 0x7FFF;
-    return r;
+/* One step of the shared linear congruential generator: 15 random bits (the inlined form of fn_1_584AC). */
+static inline u16 effect_rand_step(void) {
+    return ((lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 0x3039) >> 16) & 0x7FFF;
 }
 
 /* x*x + y*y + z*z (retail: fmuls, fmadds, fmadds). */
@@ -5331,7 +5327,7 @@ void fn_1_5B450(Fn1_5B450Object *arg0) {
     fn_1_8645C(arg0->unk_18, lbl_801A6D00);
     lbl_8006E1B0((u8 *)arg0 + 0x94, (u8 *)arg0 + 0x3c);
 
-    arg0->unk_58 += effect_rnd();
+    arg0->unk_58 += effect_rand_step();
     arg0->unk_2c *= 0.95f;
     arg0->unk_28 += arg0->unk_2c;
 
@@ -6603,15 +6599,6 @@ static Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey lbl_1_data_1D7F8[2] = {{2, 0.0f, 0.0f,
 
 static inline f32 Fn5EB98Length(const f32 *v) { f32 z=v[2], x=v[0], y=v[1]; f32 len=x*x; len=y*y+len; len=z*z+len; return lbl_8006D0B4(len); }
 
-/* LCG step; the updated seed is read back from the global (forwarded by the
- * compiler): a named helper local here changes the loop's register numbering */
-
-/* WARNING: compiler-diff device, not original code: private copy of fn_1_584AC (a call to it: 146 words) */
-static inline f32 Fn5EB98Rand(void) {
-    lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 12345;
-    return ((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f;
-}
-
 void fn_1_5EB98(struct fn_1_5EB98_Arg0 *arg0, u32 arg1, u32 arg2) {
 u32 v0;
 s32 v44;
@@ -6649,7 +6636,7 @@ v5 = loc_30.z-loc_3C.z;
 loc_24[0]=v3; loc_24[1]=v4; loc_24[2]=v5;
 t2=v3*v3; t2=v4*v4+t2; t2=v5*v5+t2; t2=lbl_8006D0B4(t2);
 v14=((*(f32 *)((v0)+(180))) *(0.45f*(*(f32 *)((v0)+(180))) ))*
-(0.2f+(f32)(0.8f*Fn5EB98Rand() ));
+(0.2f+(f32)(0.8f*(effect_rand_step() / 32767.0f)));
 if(v14>1.0f) {
 colorR=255.0f*(*(f32 *)((v0)+(28))) ;
 colorG=255.0f*(*(f32 *)((v0)+(32))) ;
@@ -6693,10 +6680,9 @@ t5=fn_1_9E14C(2,(Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7D0))
 t6=fn_1_9E14C(2,(Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7F8)),v42);
 if((*(u16 *)((v0)+(178))) ==1) v43=v31;
 else v43=0.25f;
-v48 = Fn5EB98Rand();
-v48 -= 0.5f;
-v49=Fn5EB98Rand() -0.5f;
-v50=Fn5EB98Rand() -0.5f;
+v48 = effect_rand_step() / 32767.0f - 0.5f;
+v49 = effect_rand_step() / 32767.0f - 0.5f;
+v50 = effect_rand_step() / 32767.0f - 0.5f;
 vout->pos.x=t4+(f32)(v43*v48);
 vout->pos.y=t5+(f32)(v43*v49);
 vout->pos.z=t6+(f32)(v43*v50);
@@ -7063,22 +7049,16 @@ void fn_1_5FFAC(void) {
 /* fzgx:end fn_1_5FFAC */
 
 /* fzgx:begin fn_1_5FFB0 */
-/* WARNING: compiler-diff device, not original code: private copy of fn_1_584AC (a call to it: 28 words) */
-static inline u16 urand(void) {
-    lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 12345;
-    return (lbl_1_data_1D628 >> 16) & 0x7FFF;
-}
-
 /* WARNING: compiler-diff device, not original code: without it the 8 converts as 8.0f (size 0x1a0 for 0x1c0) */
 #pragma opt_propagation off
 
 void fn_1_5FFB0(struct fn_1_5FFB0_p *p) {
     lbl_1_bss_6C86C = 30;
     lbl_1_bss_6C870 = 8;
-    p->unk_14 = (lbl_1_bss_6C870 * (0.8f + (f32)(0.5f * (urand() / 32767.0f))));
-    p->unk_10 = p->unk_14 + (f32)(lbl_1_bss_6C86C * (0.8f + (f32)(0.2f * (urand() / 32767.0f))));
+    p->unk_14 = (lbl_1_bss_6C870 * (0.8f + (f32)(0.5f * (effect_rand_step() / 32767.0f))));
+    p->unk_10 = p->unk_14 + (f32)(lbl_1_bss_6C86C * (0.8f + (f32)(0.2f * (effect_rand_step() / 32767.0f))));
     p->unk_38 = fn_1_45D0(lbl_801A6410, 0xA0, "effect.c", 0x1254);
-    p->unk_54 = urand() % 4;
+    p->unk_54 = effect_rand_step() % 4;
 }
 
 #pragma opt_propagation reset
@@ -9437,13 +9417,6 @@ static inline void advance_particle654B0(Particle654B0 *p)
 
 }
 
-/* WARNING: compiler-diff device, not original code: private copy of fn_1_584AC (a call to it: 90 words) */
-static inline u32 random_bits654B0(void)
-{
-    /* fzgx-allow: shared generator accesses retain their ordering. */
-    return ((lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 12345) >> 16) & 0x7FFFu;
-}
-
 static inline f32 random_float654B0(f32 bits)
 {
     return bits / 32767.0f;
@@ -9455,7 +9428,7 @@ void fn_1_654B0(Particle654B0 *p)
     f32 fade;
 
     advance_particle654B0(p);
-    v = 0.8f + (f32)(0.2f * random_float654B0(random_bits654B0()));
+    v = 0.8f + (f32)(0.2f * random_float654B0(effect_rand_step()));
     p->r = 255.0f * (0.5f * (1.0f + v)) / 255.0f;
     p->g = 136.0f * v / 255.0f;
     p->b = 0.0f;
