@@ -7630,9 +7630,6 @@ void fn_1_611EC(struct FxParam *p, u32 unused1, u32 unused2, u32 unused3)
 /* fzgx:end fn_1_611EC */
 
 /* fzgx:begin fn_1_61370 */
-/* WARNING: compiler-diff device, not original code: without it 9 words (reflect idiom: f4/f5 swap) */
-#pragma opt_propagation off
-
 void fn_1_61370(fn_1_61370_Obj *p) {
 
     Obj_1_data_1CC74_Target *target = lbl_1_data_1CC74;
@@ -7657,14 +7654,13 @@ void fn_1_61370(fn_1_61370_Obj *p) {
 
     /* reflect the velocity off the rotated up axis */
     {
-        f32 up_z;
         f32 up_x;
         f32 dot;
-        up_x = up.x;
-        dot = up_x * p->vel.x;
+        dot = up_x = up.x;
+        dot *= p->vel.x;
         dot += up.y * p->vel.y;
-        up_z = up.z;
-        dot += up_z * p->vel.z;
+        s = up.z;
+        dot += s * p->vel.z;
         s = -0.9f * dot;
         p->vel.x += (f32)(up_x * s);
     }
@@ -7701,8 +7697,6 @@ void fn_1_61370(fn_1_61370_Obj *p) {
         p->unk_AC++;
     }
 }
-
-#pragma opt_propagation reset
 /* fzgx:end fn_1_61370 */
 
 /* fzgx:begin fn_1_61640 */
