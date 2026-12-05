@@ -3715,7 +3715,7 @@ extern void fn_1_52250(struct Sig_fn_1_52250_fn_1_52250_Arg0 *, struct Sig_fn_1_
 extern u16 fn_1_A5D9C(void);
 extern u32 fn_1_8D3F8(void *, void *, void *, void *);
 extern void fn_1_131B90(void);
-extern void fn_10_19290(void);
+extern void fn_10_19290(const FontDrawPacket *packet, FontVertex *vertices);
 extern void fn_1_131C08(void);
 extern const s16 lbl_1_rodata_8558[];
 extern u8 lbl_10_data_5E34__fzgx_offset_0[];
@@ -8092,7 +8092,7 @@ void fn_10_18C54(s32 x, s32 y, f32 t, s32 flag) {
 
 /* fzgx:begin fn_10_18DD0 */
 void fn_10_18DD0(void) {
-    SelDesc desc;
+    FontDrawPacket desc;
     SelParam param;
     s16 col;
     s16 row;
@@ -8116,7 +8116,7 @@ void fn_10_18DD0(void) {
         return;
     }
 
-    desc = (*((const SelDesc *)&lbl_1_rodata_26F8));
+    desc = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     desc.x = (s32)(fn_1_A5DC4() ? 72 : 88);
     kind = lbl_1_bss_8B3A0.unk_C[param.id].unk_2;
     desc.y = 366.0f;
@@ -8126,12 +8126,12 @@ void fn_10_18DD0(void) {
     if (kind == 39) {
         desc.y += 10.0f;
     }
-    desc.unk_C = 60.0f;
+    desc.z = 60.0f;
     desc.flags = 0x400000A;
-    desc.callback = fn_10_19290;
+    desc.vertex_callback = fn_10_19290;
     if (lbl_1_bss_8CA28 != 0) {
-        desc.sx *= 2.0f;
-        desc.sy *= 2.0f;
+        desc.scale_x *= 2.0f;
+        desc.scale_y *= 2.0f;
     }
 
     fn_1_8CED0( (void *)((Sig_fn_1_8CED0_Fn8CED0Window *)&lbl_10_bss_517EC), fn_1_A5D88() >> 1, fn_1_A5D9C() >> 1);
@@ -8147,7 +8147,7 @@ void fn_10_19040(void) {
     s16 kind;
     s16 a;
     s16 b;
-    SelCarInit init;
+    FontDrawPacket init;
     SelCarDesc desc;
 
     desc.unk_38 = 0.5f;
@@ -8163,17 +8163,17 @@ void fn_10_19040(void) {
     desc.idx = ((Sel8B3A0 *)&lbl_1_bss_8B3A0)->unk_9E;
     desc.unk_64 = (u8)fn_1_D66B0();
     kind = lbl_1_bss_8B3A0.unk_C[desc.idx].unk_2;
-    init = *(const SelCarInit *)&lbl_1_rodata_26F8;
-    init.unk_04 = 320.0f;
-    init.unk_08 = (f32)(kind < 41 ? lbl_1_rodata_8558[kind] + 0xCD : 0xCD);
-    init.unk_30 = 0x400000A;
-    init.unk_50 = fn_10_19290;
-    init.unk_0C = 89.0f;
+    init = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    init.x = 320.0f;
+    init.y = (f32)(kind < 41 ? lbl_1_rodata_8558[kind] + 0xCD : 0xCD);
+    init.flags = 0x400000A;
+    init.vertex_callback = fn_10_19290;
+    init.z = 89.0f;
     if (lbl_1_bss_8CA28 != 0) {
-        init.unk_10 *= 2.0f;
-        init.unk_14 *= 2.0f;
+        init.scale_x *= 2.0f;
+        init.scale_y *= 2.0f;
     }
-    init.unk_10 *= (init.unk_14 *= 0.627451f);
+    init.scale_x *= (init.scale_y *= 0.627451f);
     fn_1_8CED0(&lbl_10_bss_517EC, 640, 400);
     lbl_10_bss_517EC.unk_44 = 30.0f;
     fn_10_0(&a, &b, kind, 0);
@@ -8183,7 +8183,7 @@ void fn_10_19040(void) {
 /* fzgx:end fn_10_19040 */
 
 /* fzgx:begin fn_10_19290 */
-void fn_10_19290(void) {
+void fn_10_19290(const FontDrawPacket *packet, FontVertex *vertices) {
     struct {
         u32 a;
         u8 b[4];
