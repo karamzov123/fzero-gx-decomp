@@ -389,20 +389,13 @@ extern void fn_12_33698(u32 saved[8]);
 
 extern void fn_12_33664(u32 saved[8]);
 
-/* WARNING: compiler-diff device, not original code: peephole off for fn_12_A858 (2 diff lines without it: mr r31,r3 scheduled earlier). */
-#pragma peephole off
-int fn_12_A858(SJ_u1 *context_arg, MPVFrameBuffers *stream_arg, MPVContext_u1 *buffers_arg) {
+int fn_12_A858(void *movie, SJ_u1 *stream, MPVFrameBuffers *buffers) {
+    MPVContext_u1 *context = movie;
     u32 saved_gqr[8];
     int result;
-    register MPVContext_u1 *context;
     int initial_decoded;
     int initial_skipped;
-    register MPVFrameBuffers *buffers;
-    register SJ_u1 *stream;
 
-    stream = (SJ_u1 *)stream_arg;
-    buffers = (MPVFrameBuffers *)buffers_arg;
-    context = (MPVContext_u1 *)context_arg;
     if (fn_12_CAB4(context) != 0) {
         return fn_12_A660(0, 0xFF030209);
     }
@@ -428,7 +421,6 @@ int fn_12_A858(SJ_u1 *context_arg, MPVFrameBuffers *stream_arg, MPVContext_u1 *b
     fn_12_33664(saved_gqr);
     return result;
 }
-#pragma peephole reset
 
 /* --- rel/movie_module/fn_12_A9C0.c --- */
 /* --- rel/movie_module/fn_12_A9C0.c --- */
