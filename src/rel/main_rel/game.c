@@ -367,12 +367,7 @@ struct fn_1_2B478_lbl_801A6D00 {
     u32 unk_0;
 };
 
-/* _prologue */
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
+#include "game/vec3.h"
 
 /* _prologue */
 typedef struct {
@@ -12995,18 +12990,9 @@ void fn_1_3F8D0(void) {
 /* fzgx:end fn_1_3F8D0 */
 
 /* fzgx:begin fn_1_3F8EC */
-/* fn_1_3F8EC: block-private types (p0b) */
-typedef struct {
-    f32 x, y, z;
-} Vec3_3F8EC;
-
-/* WARNING: compiler-diff device, not original code (carried from main): `#pragma opt_propagation off` and the
-   pointer local `fzgx_value`. Retail loads the three matrix floats in the order 8, 0x18, 0x28 and builds &vec (r3)
-   before them; without the pair the first load is forwarded into its product (14 words, v/3F8EC_n1..n10.c). */
-#pragma opt_propagation off
+#include "mathutil_mtxA_z_axis_scaled.h"
 
 void fn_1_3F8EC(f32 arg0) {
-    f32 *fzgx_value;
     s16 e;
     ObjA *a;
     u32 id;
@@ -13016,9 +13002,7 @@ void fn_1_3F8EC(f32 arg0) {
     s32 d;
     s16 xa;
     s16 ya;
-    Vec3_3F8EC vec;
-    f32 q2;
-    f32 q1;
+    Vec3 vec;
 
     if (camera_get_flags() == 0 && (s16)camera_get_status() == 1 && lbl_1_bss_3C2A < 42) {
         id = fn_1_5910();
@@ -13029,17 +13013,7 @@ void fn_1_3F8EC(f32 arg0) {
                 b = (ObjB *)fn_1_8627C(e);
                 if (b != 0) {
                     lbl_8006DBAC(&a->unk_ec);
-                    fzgx_value = &vec.x;
-                    {
-                        f32 sc = (-1.0f);
-                        /* Read the transformed matrix's Z column from Gekko locked cache. */
-                        f32 q0 = *(f32 *)(LC_BASE + 0x8);
-                        q1 = *(f32 *)(LC_BASE + 0x18);
-                        q2 = *(f32 *)(LC_BASE + 0x28);
-                        *fzgx_value = q0 * sc;
-                        vec.y = q1 * sc;
-                        vec.z = q2 * sc;
-                    }
+                    mathutil_mtxA_z_axis_scaled(&vec, -1.0f);
                     if (a->unk_214 == 0 &&
                         lbl_8006D6FC(&vec, &b->unk_50) < 0.5) {
                         if (lbl_1_bss_38204[id] < 110) {
@@ -13086,7 +13060,6 @@ void fn_1_3F8EC(f32 arg0) {
     }
 }
 
-#pragma opt_propagation reset
 /* fzgx:end fn_1_3F8EC */
 
 /* fzgx:begin fn_1_3FBF4 */
