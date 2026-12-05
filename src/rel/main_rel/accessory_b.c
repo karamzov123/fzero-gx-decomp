@@ -721,15 +721,12 @@ void fn_1_12A080(void) {
 
 
 
-#pragma opt_propagation off
 
 
 void fn_1_12A0E0(DisplayData *arg0)
 {
     f32 z;
     f32 scale;
-    f32 x;
-    f32 y;
     f32 depth;
     f32 size;
     Sig_fn_8006F78C_Fn8006F78CData_12907C vec;
@@ -744,10 +741,8 @@ void fn_1_12A0E0(DisplayData *arg0)
         fn_1_49514((void *)color);
     }
     z = *(f32 *)(LC_BASE + 0x2C);
-    x = *(f32 *)(LC_BASE + 0xC);
-    y = *(f32 *)(LC_BASE + 0x1C);
     depth = -90000.1 - 9000.0 / z;
-    psvec_set(&vec, z, y, x);
+    psvec_set(&vec, z, *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0xC));
     fn_1_4954C(-depth);
     fn_8006F78C(&vec, (void *)&vec, scale);
     fn_1_496FC(vec.value0, vec.value1);
@@ -766,7 +761,6 @@ void fn_1_12A0E0(DisplayData *arg0)
 }
 
 
-#pragma opt_propagation reset
 #undef CLAMP
 
 s8 fn_1_12A24C(s8 arg) {
