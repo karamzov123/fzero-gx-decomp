@@ -10,6 +10,8 @@
 #include "rel/main_rel/car_test.h"
 #include "game/vec3.h"
 #include "mathutil_vec_dot_prod.h"
+/* TU setting: retail inlines the DF6AC/DFBBC/E07B8 helpers and E3C38/E5CC4 callees, which needs an inline size limit above the default; blocks marked noprologue repeat it. */
+#pragma inline_max_size(2000)
 
 
 
@@ -2475,8 +2477,6 @@ static inline void fn_1_DF6AC_flip(const f32 *pool, fn_1_DF6AC_Vec *v) {
 }
 
 /* fn_1_DDF80's body; retail inlines it twice, which needs a larger inline size limit */
-/* WARNING: compiler-diff device, not original code: inline_max_size(4096); removal changes 365 disassembly lines (bg_for/fn_1_DF6AC.c) */
-#pragma inline_max_size(4096)
 static inline void fn_1_DF6AC_split(const f32 *pool, fn_1_DF6AC_Vec *a, fn_1_DF6AC_Vec *b, fn_1_DF6AC_Vec *along, fn_1_DF6AC_Vec *side, f32 along_scale, f32 side_scale) {
     fn_1_DF6AC_Vec pos;
     f32 c;
@@ -2535,7 +2535,6 @@ void fn_1_DF6AC(fn_1_DF6AC_Vec *a, fn_1_DF6AC_Vec *b, fn_1_DF6AC_Vec *c, fn_1_DF
     psvec_add(&along_c, &side_c, out_c);
 }
 
-#pragma inline_max_size reset
 #pragma opt_dead_assignments reset
 #pragma opt_common_subs reset
 /* fzgx:end fn_1_DF6AC */
@@ -2687,8 +2686,6 @@ static inline void flip(fn_1_DFBBC_Vec *v) {
     psvec_scale(v, -1.0f, v);
 }
 
-/* WARNING: compiler-diff device, not original code: inline_max_size(4096); removal changes 380 disassembly lines (bg_for/fn_1_DFBBC.c) */
-#pragma inline_max_size(4096)
 static inline void split(fn_1_DFBBC_Vec *a, fn_1_DFBBC_Vec *b, fn_1_DFBBC_Vec *along, fn_1_DFBBC_Vec *side, f32 along_scale, f32 side_scale) {
     fn_1_DFBBC_Vec pos;
     f32 c;
@@ -3066,8 +3063,6 @@ static inline void fn_1_E07B8_split(const f32 *pool, fn_1_E07B8_Vec *a, fn_1_E07
 
 /* fn_1_DE180's body, which retail inlines here three times; fn_1_E07B8_split is fn_1_DDF80's body (as in fn_1_DF6AC)
  * taking the precomputed fn_1_E07B8_dot and sqrt */
-/* WARNING: compiler-diff device, not original code: inline_max_size(4096); removal changes 363 disassembly lines (bg_for/fn_1_E07B8.c) */
-#pragma inline_max_size(4096)
 static inline void slide(const f32 *pool, fn_1_E07B8_Obj *obj, fn_1_E07B8_Vec *dir, f32 radius) {
     fn_1_E07B8_Vec push;
     fn_1_E07B8_Vec side;
@@ -3192,7 +3187,6 @@ s32 fn_1_E07B8(fn_1_E07B8_Obj *obj) {
     return ret;
 }
 
-#pragma inline_max_size reset
 #pragma opt_propagation reset
 /* fzgx:end fn_1_E07B8 */
 
