@@ -2240,16 +2240,6 @@ typedef struct {
     StcoliCurveOwner *owner;
 } StcoliDrawEntity;
 
-/* fn_1_21F18 */
-typedef struct {
-    u8 pad_0[0x8];
-    f32 zero;
-    u8 pad_C[0x14];
-    f32 half;
-    u8 pad_24[0x10];
-    f32 neg_half;
-} StcoliPool6C8_21F18;
-
 /* fn_1_2221C */
 typedef struct {
     s32 type;

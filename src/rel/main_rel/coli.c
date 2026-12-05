@@ -9862,8 +9862,6 @@ void fn_1_21950(u32 arg0, f32 left, f32 right) {
 /* fzgx:end fn_1_21950 */
 
 /* fzgx:begin fn_1_21BE4 */
-#pragma opt_propagation reset
-
 void fn_1_21BE4(Fn_1_21BE4 *self, void *arg, f32 t) {
     f32 value2;
     f32 value1;
