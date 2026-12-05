@@ -296,44 +296,25 @@ u32 fn_80006354(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     return *(u32 *)(arg0 + 52);
 }
 
-void fn_800063AC(u32 arg0, u32 arg1, u32 arg2) {
-    /* WARNING: compiler-diff device, not original code: locals struct with #define aliases is a carrier: plain locals give 27 instructions of diff in fn_800063AC and 2 in fn_8000659C (with or without opt_propagation) */
-    struct {
-        u32 arena;
-        s32 stringIndex;
-        char **strings;
-        s32 groupIndex;
-        StringGroup *group;
-        void *font;
-        u8 *start;
-        FontGlyph *glyph;
-        s32 count;
-        u8 *text;
-    } locals;
-#define arena locals.arena
-#define stringIndex locals.stringIndex
-#define strings locals.strings
-#define groupIndex locals.groupIndex
-#define group locals.group
-#define font locals.font
-#define start locals.start
-#define glyph locals.glyph
-#define count locals.count
-#define text locals.text
-    u32 width;
-    s32 i;
-    u32 code;
+/* Builds the glyph cache for every string group. Written as a static helper:
+ * its locals are inline-scope objects, which coalesce the allocation results
+ * the way retail does (as plain locals of fn_800063AC they leave two copies). */
+static inline void InitFontCache(void) {
     void *temp;
-    arena = 0;
-    stringIndex = 0;
-    strings = 0;
-    groupIndex = 0;
-    group = 0;
-    font = 0;
-    start = 0;
-    glyph = 0;
-    count = 0;
-    text = 0;
+    u32 code;
+    s32 i;
+    u32 width;
+    u8 *text;
+    s32 count;
+    FontGlyph *glyph;
+    u8 *start;
+    void *font;
+    StringGroup *group;
+    s32 groupIndex;
+    char **strings;
+    s32 stringIndex;
+    u32 arena;
+
     if ((OSGetFontEncode() & 0xFFFF) == 1) {
         lbl_801A66F4 = lbl_8012205C;
         lbl_801A66F0 = 6;
@@ -365,7 +346,7 @@ void fn_800063AC(u32 arg0, u32 arg1, u32 arg2) {
                     text++;
                 }
                 if (code == 32) continue;
-                { FontGlyph *base = lbl_8015B940; glyph = base; }
+                glyph = lbl_8015B940;
                 for (i = 0; i < count; i++, glyph++) {
                     if (glyph->code == code) break;
                 }
@@ -383,16 +364,10 @@ void fn_800063AC(u32 arg0, u32 arg1, u32 arg2) {
     OSSetArenaHi(arena);
     fn_80006914(fn_8000691C);
     fn_80006AEC(0);
-#undef arena
-#undef stringIndex
-#undef strings
-#undef groupIndex
-#undef group
-#undef font
-#undef start
-#undef glyph
-#undef count
-#undef text
+}
+
+void fn_800063AC(u32 arg0, u32 arg1, u32 arg2) {
+    InitFontCache();
 }
 
 static inline u32 is_wide(u8 *str) {
