@@ -1251,17 +1251,12 @@ typedef struct {
 
 #pragma opt_common_subs off
 void fn_1_157070(State *state) {
-    u8 *fzgx_value__;
-    f32 fzgx_live;
-    u16 *fzgx_value;
     const f32 *table = lbl_1_rodata_D8C8;
-    struct { u32 value; } success;
     Request_7070 request;
     f32 amount;
 
     if (state->flags4c & 4) {
-        fzgx_live = state->value34;
-        amount = -state->value48 / fzgx_live;
+        amount = -state->value48 / state->value34;
         amount = (amount - table[14]) / table[15];
         if (amount > table[11]) {
             amount = table[11];
@@ -1269,16 +1264,13 @@ void fn_1_157070(State *state) {
             amount = table[0];
         }
 
-        success.value = 0;
         request.unk0 = 2;
         request.unk4 = (s32)(table[16] * amount) + 300;
-        (request.unk8 = (0));
-        fzgx_value__ = &request.unkc;
-        *fzgx_value__ = (u8)((s32)(table[17] * amount) + 80);
+        request.unk8 = 0;
+        request.unkc = (s32)(table[17] * amount) + 80;
         request.unke = 90;
         request.unk10 = 100;
-        fzgx_value = &request.unk12;
-        *fzgx_value = 0;
+        request.unk12 = 0;
         request.unk14 = 0;
         request.unk18 = 5;
         request.unk1c = 200;
@@ -1286,19 +1278,7 @@ void fn_1_157070(State *state) {
         request.unk21 = 0;
 
         if (!(state->flags & 4)) {
-            u32 h = state->handle10;
-            u32 v = state->value04;
-
-            if (h + 0x10000 == 0xffff) {
-                if (fn_8006B55C(v, &state->handle10, &request) >= 0) {
-                    success.value = 1;
-                }
-            } else {
-                if (fn_8006B628(h, &request) >= 0) {
-                    success.value = 1;
-                }
-            }
-            if ((s32)success.value != 0 && !(state->flags & 4)) {
+            if (ranking_open_request(&state->handle10, (void *)state->value04, &request) && !(state->flags & 4)) {
                 if (fn_8006B6F8(state->handle10) >= 0) {
                     state->flags |= 4;
                 }
