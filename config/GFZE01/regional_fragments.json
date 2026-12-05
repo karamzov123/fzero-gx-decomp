@@ -2247,9 +2247,10 @@
       "off"
     ],
     "pool": {
-      "@30": "lbl_1_rodata_8600",
-      "@35": "lbl_1_rodata_8608",
-      "@28": "lbl_1_rodata_85F0"
+      "@40": "lbl_1_rodata_8600",
+      "@45": "lbl_1_rodata_8608",
+      "@37": "lbl_1_rodata_85F0",
+      "@38": "lbl_1_rodata_85F4"
     },
     "tu": "rel/main_rel/sel_static_disp_regional.c",
     "matching_for": [
