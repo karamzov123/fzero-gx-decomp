@@ -67,15 +67,18 @@ static inline void fn_1_1138C_read_pointer(Cam *c, Obj_1_data_4754 *base, s32 in
     c->unk_5C = entry->unk_C;
     c->unk_58 = lbl_1_rodata_608[0];
 }
+static inline void fn_1_1138C_approach(V3 *cur, V3 *target, f32 t) {
+    extern const f32 lbl_1_rodata_604;
+    cur->x = cur->x + (f32)(t * (lbl_1_rodata_604 * (target->x - cur->x)));
+    cur->y = cur->y + (f32)(t * (lbl_1_rodata_604 * (target->y - cur->y)));
+    cur->z = cur->z + (f32)(t * (lbl_1_rodata_604 * (target->z - cur->z)));
+}
 void fn_1_1138C(Cam *c)
 {
     V3 b;
     V3 a;
     u32 r;
     u32 state;
-    /* WARNING: compiler-diff device, not original code: one-field f32 carrier; a plain f32 changes 20 disassembly lines */
-    struct { f32 value; } t;
-    extern const f32 lbl_1_rodata_604;
 
     if (c->type == 5 || c->type <= 1 || c->type == 2) {
         state = (lbl_801A63C0) * 0x676a4b6b + 0x33cb;
@@ -91,10 +94,7 @@ void fn_1_1138C(Cam *c)
     lbl_8006E1B0((u8 *)&lbl_1_data_4754 + c->unk_4 * 16, c->unk_1C);
     c->unk_4C = a;
     fn_1_862A8(c->unk_6, &b);
-    t.value = lbl_1_data_4484.unk_0;
-    c->unk_70 = c->unk_70 + (f32)(t.value * (lbl_1_rodata_604 * (b.x - c->unk_70)));
-    c->unk_74 = c->unk_74 + (f32)(t.value * (lbl_1_rodata_604 * (b.y - c->unk_74)));
-    c->unk_78 = c->unk_78 + (f32)(t.value * (lbl_1_rodata_604 * (b.z - c->unk_78)));
+    fn_1_1138C_approach((V3 *)&c->unk_70, &b, lbl_1_data_4484.unk_0);
     {
         Obj_1_data_4754 *base = &lbl_1_data_4754;
         fn_1_1138C_read_pointer(c, base, c->unk_4);
