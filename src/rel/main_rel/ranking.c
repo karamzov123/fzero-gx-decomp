@@ -1269,9 +1269,6 @@ void fn_1_157070(State *state) {
 }
 
 
-extern const f32 lbl_1_rodata_D910;
-extern const f32 lbl_1_rodata_D914[3];
-
 extern s32 fn_8006B55C();
 extern s32 fn_8006B628();
 extern s32 fn_8006B6F8();
@@ -1311,9 +1308,9 @@ void fn_1_157200(RankingState_7200 *state) {
         request.value0c = 330;
         request.value10 = 0;
         request.value14 = 240;
-        if (state->value > lbl_1_rodata_D910) {
+        if (state->value > 5.0f) {
             request.value16 = 90;
-        } else if (state->value < ((lbl_1_rodata_D914)[0])) {
+        } else if (state->value < -5.0f) {
             request.value16 = 270;
         } else {
             request.value16 = 0;
@@ -1373,18 +1370,16 @@ typedef struct {
     u8 value21;
 } Packet;
 
-#pragma opt_common_subs off
 void fn_1_157358(fn_1_157358_RankingState *state) {
-    const f32 *table = lbl_1_rodata_D8C8;
     f32 value;
     Packet packet;
 
     if (state->enabled4c & 0x20) {
-        value = state->value40 / table[20];
-        if (value > table[11]) {
-            value = table[11];
+        value = state->value40 / 700.0f;
+        if (value > 1.0f) {
+            value = 1.0f;
         }
-        value *= table[21];
+        value *= 150.0f;
 
         if (state->flags & 0x40) {
             u8 converted = value;
@@ -1421,7 +1416,6 @@ void fn_1_157358(fn_1_157358_RankingState *state) {
         }
     }
 }
-#pragma opt_common_subs reset
 
 #include "types.h"
 
