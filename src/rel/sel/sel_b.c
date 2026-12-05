@@ -5444,14 +5444,14 @@ void fn_10_10D2C(void) {
 
 /* fzgx:begin fn_10_10DB0 */
 void fn_10_10DB0(void) {
-    SelFontPacket local = (*((SelFontPacket *)&lbl_1_rodata_26F8));
+    FontDrawPacket local = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
 
-    local.unk_00 = 0x9A16;
-    local.unk_04 = (167.0f);
-    local.unk_08 = (38.0f);
-    local.unk_0C = (9e+01f);
-    local.unk_30 = 0xA;
-    fn_1_4F734( (FontDrawPacket*)(SelFontPacket *)(&local));
+    local.image = 0x9A16;
+    local.x = (167.0f);
+    local.y = (38.0f);
+    local.z = (9e+01f);
+    local.flags = 0xA;
+    fn_1_4F734(&local);
 }
 /* fzgx:end fn_10_10DB0 */
 
