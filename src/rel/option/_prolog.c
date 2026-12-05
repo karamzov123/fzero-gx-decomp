@@ -1746,13 +1746,49 @@ void fn_4_EF8(s32 port) {
     }
 }
 
-/* GX write-gather FIFO: every store is a hardware write */
-#define GX_FIFO_F32 (*(volatile f32 *)GX_FIFO_BASE)
+/* begin dolphin/gx.h (deltawave784/fzgx, CC0) */
+
+#define DOLPHIN_GX_H
+
+/* The GX write-gather pipe: one memory-mapped port at GX_FIFO_BASE (dolphin/hw_regs.h), written through
+   the member whose width the command needs. Declared as an MWCC absolute object: every store is
+   emitted in order, addressed by literal (`lis rX, 0xCC01; stb rY, -0x8000(rX)`) with no
+   relocation, and the named object cannot alias the `gx` context, which keeps retail's schedule.
+   Proven by GXSetViewportJitter (fn_80038DE8) and GXSetFog (fn_800377F8). */
+
+/* FILE-SCOPE */ volatile PPCWGPipe GXWGFifo : GX_FIFO_BASE;
+
+/* volatile: hardware port */
+
+#define GX_WRITE_U8(v) (GXWGFifo.u8 = (u8)(v))
+
+#define GX_WRITE_U16(v) (GXWGFifo.u16 = (u16)(v))
+
+#define GX_WRITE_U32(v) (GXWGFifo.u32 = (u32)(v))
+
+#define GX_WRITE_F32(v) (GXWGFifo.f32 = (f32)(v))
+
+/* BP (raster) register write: command byte 0x61 followed by the register word. */
+
+#define GX_WRITE_RAS_REG(value)  \
+    do {                         \
+        GXWGFifo.u8 = 0x61;      \
+        GXWGFifo.u32 = (value);  \
+    } while (0)
+
+/* XF register write: command byte 0x10, then (count - 1) << 16 | address, then the data words. */
+
+#define GX_WRITE_XF_REG_HDR(addr, count) \
+    do {                                  \
+        GXWGFifo.u8 = 0x10;               \
+        GXWGFifo.u32 = (((count) - 1) << 16) | (addr); \
+    } while (0)
+
 
 #define POS3(px, py, pz) \
-    GX_FIFO_F32 = (px);  \
-    GX_FIFO_F32 = (py);  \
-    GX_FIFO_F32 = (pz)
+    GXWGFifo.f32 = (px);  \
+    GXWGFifo.f32 = (py);  \
+    GXWGFifo.f32 = (pz)
 
 /* Sets up the 2D projection; widescreen stretches the width by 4/3. */
 static void option_begin_2d(void) {
@@ -1907,44 +1943,6 @@ static void option_print_stick(s32 left, s32 vx, s32 vy) {
     fn_1_4AE0C("Y:%4d", vy);
 }
 
-/* begin dolphin/gx.h (deltawave784/fzgx, CC0) */
-
-#define DOLPHIN_GX_H
-
-/* The GX write-gather pipe: one memory-mapped port at GX_FIFO_BASE (dolphin/hw_regs.h), written through
-   the member whose width the command needs. Declared as an MWCC absolute object: every store is
-   emitted in order, addressed by literal (`lis rX, 0xCC01; stb rY, -0x8000(rX)`) with no
-   relocation, and the named object cannot alias the `gx` context, which keeps retail's schedule.
-   Proven by GXSetViewportJitter (fn_80038DE8) and GXSetFog (fn_800377F8). */
-
-/* FILE-SCOPE */ volatile PPCWGPipe GXWGFifo : GX_FIFO_BASE;
-
-/* volatile: hardware port */
-
-#define GX_WRITE_U8(v) (GXWGFifo.u8 = (u8)(v))
-
-#define GX_WRITE_U16(v) (GXWGFifo.u16 = (u16)(v))
-
-#define GX_WRITE_U32(v) (GXWGFifo.u32 = (u32)(v))
-
-#define GX_WRITE_F32(v) (GXWGFifo.f32 = (f32)(v))
-
-/* BP (raster) register write: command byte 0x61 followed by the register word. */
-
-#define GX_WRITE_RAS_REG(value)  \
-    do {                         \
-        GXWGFifo.u8 = 0x61;      \
-        GXWGFifo.u32 = (value);  \
-    } while (0)
-
-/* XF register write: command byte 0x10, then (count - 1) << 16 | address, then the data words. */
-
-#define GX_WRITE_XF_REG_HDR(addr, count) \
-    do {                                  \
-        GXWGFifo.u8 = 0x10;               \
-        GXWGFifo.u32 = (((count) - 1) << 16) | (addr); \
-    } while (0)
-
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
 static inline void set_color(GXColor c) {
@@ -1959,13 +1957,13 @@ static inline void draw_fan(GXColor c, f32 *xs, f32 *ys, f32 z) {
     fn_8003462C(0xA0, 7, 10);
     cx = 160.0f;
     cy = 210.0f;
-    GX_FIFO_F32 = cx;
-    GX_FIFO_F32 = cy;
-    GX_FIFO_F32 = z;
+    GXWGFifo.f32 = cx;
+    GXWGFifo.f32 = cy;
+    GXWGFifo.f32 = z;
     for (j = 0; j != 9; j++) {
-        GX_FIFO_F32 = cx + 1.4f * xs[j % 8];
-        GX_FIFO_F32 = cy - 1.1f * ys[j % 8];
-        GX_FIFO_F32 = z;
+        GXWGFifo.f32 = cx + 1.4f * xs[j % 8];
+        GXWGFifo.f32 = cy - 1.1f * ys[j % 8];
+        GXWGFifo.f32 = z;
     }
 }
 
@@ -2041,12 +2039,12 @@ void fn_4_18B8(void) {
         set_color(c0);
         fn_800746A8(6, 0);
         fn_8003462C(0xA8, 7, 2);
-        GX_FIFO_F32 = 160.0f + 1.4f * x0;
-        GX_FIFO_F32 = 210.0f - 1.1f * y0;
-        GX_FIFO_F32 = -0.04f;
-        GX_FIFO_F32 = 160.0f + 1.4f * x1;
-        GX_FIFO_F32 = 210.0f - 1.1f * y1;
-        GX_FIFO_F32 = -0.04f;
+        GXWGFifo.f32 = 160.0f + 1.4f * x0;
+        GXWGFifo.f32 = 210.0f - 1.1f * y0;
+        GXWGFifo.f32 = -0.04f;
+        GXWGFifo.f32 = 160.0f + 1.4f * x1;
+        GXWGFifo.f32 = 210.0f - 1.1f * y1;
+        GXWGFifo.f32 = -0.04f;
         rawx[i] = x0;
         rawy[i] = y0;
         normx[i] = x0 / 100.0f * maxx;
@@ -2068,44 +2066,6 @@ void fn_4_18B8(void) {
 
     option_end_2d();
 }
-
-/* begin dolphin/gx.h (deltawave784/fzgx, CC0) */
-
-#define DOLPHIN_GX_H
-
-/* The GX write-gather pipe: one memory-mapped port at GX_FIFO_BASE (dolphin/hw_regs.h), written through
-   the member whose width the command needs. Declared as an MWCC absolute object: every store is
-   emitted in order, addressed by literal (`lis rX, 0xCC01; stb rY, -0x8000(rX)`) with no
-   relocation, and the named object cannot alias the `gx` context, which keeps retail's schedule.
-   Proven by GXSetViewportJitter (fn_80038DE8) and GXSetFog (fn_800377F8). */
-
-/* FILE-SCOPE */ volatile PPCWGPipe GXWGFifo : GX_FIFO_BASE;
-
-/* volatile: hardware port */
-
-#define GX_WRITE_U8(v) (GXWGFifo.u8 = (u8)(v))
-
-#define GX_WRITE_U16(v) (GXWGFifo.u16 = (u16)(v))
-
-#define GX_WRITE_U32(v) (GXWGFifo.u32 = (u32)(v))
-
-#define GX_WRITE_F32(v) (GXWGFifo.f32 = (f32)(v))
-
-/* BP (raster) register write: command byte 0x61 followed by the register word. */
-
-#define GX_WRITE_RAS_REG(value)  \
-    do {                         \
-        GXWGFifo.u8 = 0x61;      \
-        GXWGFifo.u32 = (value);  \
-    } while (0)
-
-/* XF register write: command byte 0x10, then (count - 1) << 16 | address, then the data words. */
-
-#define GX_WRITE_XF_REG_HDR(addr, count) \
-    do {                                  \
-        GXWGFifo.u8 = 0x10;               \
-        GXWGFifo.u32 = (((count) - 1) << 16) | (addr); \
-    } while (0)
 
 /* GX write-gather pipe: every store is a FIFO push, so it must stay volatile. */
 
@@ -2212,9 +2172,6 @@ fn_1_4AE0C("%4d", value);
 
 #pragma opt_lifetimes reset
 
-/* GX write-gather pipe: every store is a FIFO push, so it must stay volatile. */
-#define GX_FIFO_F32 (*(volatile f32 *)GX_FIFO_BASE)
-
 /* WARNING: compiler-diff device, not original code. Reason: retail .rodata 0x194-0x19C holds
    64.0f, 280.0f, 576.0f (the bar panel of fn_4_28FC) before fn_4_2700's 2.0f. No helper shape
    that places them there was found (lane O). The out-of-line copy is stripped at link. */
@@ -2242,51 +2199,51 @@ void fn_4_2700(u16 depth, GXColor outline, GXColor fill, f32 width, f32 height) 
     bottom = 320.0f;
     left = bottom - width;
     right = bottom + height;
-    GX_FIFO_F32 = left;
-    GX_FIFO_F32 = top;
+    GXWGFifo.f32 = left;
+    GXWGFifo.f32 = top;
     z = -0.01f * depth;
     zFill = z - 0.001f;
-    GX_FIFO_F32 = zFill;
-    GX_FIFO_F32 = right;
-    GX_FIFO_F32 = top;
-    GX_FIFO_F32 = zFill;
-    GX_FIFO_F32 = right;
-    GX_FIFO_F32 = bottom;
-    GX_FIFO_F32 = zFill;
-    GX_FIFO_F32 = left;
-    GX_FIFO_F32 = bottom;
-    GX_FIFO_F32 = zFill;
+    GXWGFifo.f32 = zFill;
+    GXWGFifo.f32 = right;
+    GXWGFifo.f32 = top;
+    GXWGFifo.f32 = zFill;
+    GXWGFifo.f32 = right;
+    GXWGFifo.f32 = bottom;
+    GXWGFifo.f32 = zFill;
+    GXWGFifo.f32 = left;
+    GXWGFifo.f32 = bottom;
+    GXWGFifo.f32 = zFill;
 
     fn_800371F8(1, outline);
     fn_800746A8(10, 0);
     fn_8003462C(0xA8, 7, 2);
-    GX_FIFO_F32 = left;
-    GX_FIFO_F32 = top;
-    GX_FIFO_F32 = z;
-    GX_FIFO_F32 = right;
-    GX_FIFO_F32 = top;
-    GX_FIFO_F32 = z;
+    GXWGFifo.f32 = left;
+    GXWGFifo.f32 = top;
+    GXWGFifo.f32 = z;
+    GXWGFifo.f32 = right;
+    GXWGFifo.f32 = top;
+    GXWGFifo.f32 = z;
     fn_8003462C(0xA8, 7, 2);
-    GX_FIFO_F32 = right;
-    GX_FIFO_F32 = top;
-    GX_FIFO_F32 = z;
-    GX_FIFO_F32 = right;
-    GX_FIFO_F32 = bottom;
-    GX_FIFO_F32 = z;
+    GXWGFifo.f32 = right;
+    GXWGFifo.f32 = top;
+    GXWGFifo.f32 = z;
+    GXWGFifo.f32 = right;
+    GXWGFifo.f32 = bottom;
+    GXWGFifo.f32 = z;
     fn_8003462C(0xA8, 7, 2);
-    GX_FIFO_F32 = right;
-    GX_FIFO_F32 = bottom;
-    GX_FIFO_F32 = z;
-    GX_FIFO_F32 = left;
-    GX_FIFO_F32 = bottom;
-    GX_FIFO_F32 = z;
+    GXWGFifo.f32 = right;
+    GXWGFifo.f32 = bottom;
+    GXWGFifo.f32 = z;
+    GXWGFifo.f32 = left;
+    GXWGFifo.f32 = bottom;
+    GXWGFifo.f32 = z;
     fn_8003462C(0xA8, 7, 2);
-    GX_FIFO_F32 = left;
-    GX_FIFO_F32 = bottom;
-    GX_FIFO_F32 = z;
-    GX_FIFO_F32 = left;
-    GX_FIFO_F32 = top;
-    GX_FIFO_F32 = z;
+    GXWGFifo.f32 = left;
+    GXWGFifo.f32 = bottom;
+    GXWGFifo.f32 = z;
+    GXWGFifo.f32 = left;
+    GXWGFifo.f32 = top;
+    GXWGFifo.f32 = z;
 }
 
 /* Tip of a bar marker: above or below the bar at 300, pointing at the bar. */
@@ -2323,39 +2280,39 @@ static inline void bar_marker(f32 pos, s32 below, GXColor fill, GXColor line) {
     }
     fn_800371F8(1, fill);
     fn_8003462C(0x90, 7, 3);
-    GX_FIFO_F32 = x - d;
-    GX_FIFO_F32 = y - d;
-    GX_FIFO_F32 = -0.031f;
-    GX_FIFO_F32 = x + d;
-    GX_FIFO_F32 = y - d;
-    GX_FIFO_F32 = -0.031f;
-    GX_FIFO_F32 = x;
-    GX_FIFO_F32 = y + d;
-    GX_FIFO_F32 = -0.031f;
+    GXWGFifo.f32 = x - d;
+    GXWGFifo.f32 = y - d;
+    GXWGFifo.f32 = -0.031f;
+    GXWGFifo.f32 = x + d;
+    GXWGFifo.f32 = y - d;
+    GXWGFifo.f32 = -0.031f;
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y + d;
+    GXWGFifo.f32 = -0.031f;
 
     fn_800371F8(1, line);
     fn_800746A8(10, 0);
     fn_8003462C(0xA8, 7, 2);
-    GX_FIFO_F32 = x - d;
-    GX_FIFO_F32 = y - d;
-    GX_FIFO_F32 = -0.03f;
-    GX_FIFO_F32 = x + d;
-    GX_FIFO_F32 = y - d;
-    GX_FIFO_F32 = -0.03f;
+    GXWGFifo.f32 = x - d;
+    GXWGFifo.f32 = y - d;
+    GXWGFifo.f32 = -0.03f;
+    GXWGFifo.f32 = x + d;
+    GXWGFifo.f32 = y - d;
+    GXWGFifo.f32 = -0.03f;
     fn_8003462C(0xA8, 7, 2);
-    GX_FIFO_F32 = x + d;
-    GX_FIFO_F32 = y - d;
-    GX_FIFO_F32 = -0.03f;
-    GX_FIFO_F32 = x;
-    GX_FIFO_F32 = y + d;
-    GX_FIFO_F32 = -0.03f;
+    GXWGFifo.f32 = x + d;
+    GXWGFifo.f32 = y - d;
+    GXWGFifo.f32 = -0.03f;
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y + d;
+    GXWGFifo.f32 = -0.03f;
     fn_8003462C(0xA8, 7, 2);
-    GX_FIFO_F32 = x;
-    GX_FIFO_F32 = y + d;
-    GX_FIFO_F32 = -0.03f;
-    GX_FIFO_F32 = x - d;
-    GX_FIFO_F32 = y - d;
-    GX_FIFO_F32 = -0.03f;
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y + d;
+    GXWGFifo.f32 = -0.03f;
+    GXWGFifo.f32 = x - d;
+    GXWGFifo.f32 = y - d;
+    GXWGFifo.f32 = -0.03f;
 }
 
 static inline void bar_marker2(f32 pos, s32 below, GXColor fill, GXColor line) {
@@ -2365,87 +2322,87 @@ static inline void bar_marker2(f32 pos, s32 below, GXColor fill, GXColor line) {
     option_marker_pos(pos, below, &x, &y, &d);
     fn_800371F8(1, fill);
     fn_8003462C(0x90, 7, 3);
-    GX_FIFO_F32 = x - d;
-    GX_FIFO_F32 = y - d;
-    GX_FIFO_F32 = -0.031f;
-    GX_FIFO_F32 = x + d;
-    GX_FIFO_F32 = y - d;
-    GX_FIFO_F32 = -0.031f;
-    GX_FIFO_F32 = x;
-    GX_FIFO_F32 = y + d;
-    GX_FIFO_F32 = -0.031f;
+    GXWGFifo.f32 = x - d;
+    GXWGFifo.f32 = y - d;
+    GXWGFifo.f32 = -0.031f;
+    GXWGFifo.f32 = x + d;
+    GXWGFifo.f32 = y - d;
+    GXWGFifo.f32 = -0.031f;
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y + d;
+    GXWGFifo.f32 = -0.031f;
 
     fn_800371F8(1, line);
     fn_800746A8(10, 0);
     fn_8003462C(0xA8, 7, 2);
-    GX_FIFO_F32 = x - d;
-    GX_FIFO_F32 = y - d;
-    GX_FIFO_F32 = -0.03f;
-    GX_FIFO_F32 = x + d;
-    GX_FIFO_F32 = y - d;
-    GX_FIFO_F32 = -0.03f;
+    GXWGFifo.f32 = x - d;
+    GXWGFifo.f32 = y - d;
+    GXWGFifo.f32 = -0.03f;
+    GXWGFifo.f32 = x + d;
+    GXWGFifo.f32 = y - d;
+    GXWGFifo.f32 = -0.03f;
     fn_8003462C(0xA8, 7, 2);
-    GX_FIFO_F32 = x + d;
-    GX_FIFO_F32 = y - d;
-    GX_FIFO_F32 = -0.03f;
-    GX_FIFO_F32 = x;
-    GX_FIFO_F32 = y + d;
-    GX_FIFO_F32 = -0.03f;
+    GXWGFifo.f32 = x + d;
+    GXWGFifo.f32 = y - d;
+    GXWGFifo.f32 = -0.03f;
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y + d;
+    GXWGFifo.f32 = -0.03f;
     fn_8003462C(0xA8, 7, 2);
-    GX_FIFO_F32 = x;
-    GX_FIFO_F32 = y + d;
-    GX_FIFO_F32 = -0.03f;
-    GX_FIFO_F32 = x - d;
-    GX_FIFO_F32 = y - d;
-    GX_FIFO_F32 = -0.03f;
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y + d;
+    GXWGFifo.f32 = -0.03f;
+    GXWGFifo.f32 = x - d;
+    GXWGFifo.f32 = y - d;
+    GXWGFifo.f32 = -0.03f;
 }
 
 static inline void bar_panel(f32 x0, f32 y0, f32 x1, f32 y1, GXColor fill, GXColor line) {
     fn_800371F8(1, fill);
     fn_8003462C(0x80, 7, 4);
-    GX_FIFO_F32 = x0;
-    GX_FIFO_F32 = y0;
-    GX_FIFO_F32 = -0.06f;
-    GX_FIFO_F32 = x1;
-    GX_FIFO_F32 = y0;
-    GX_FIFO_F32 = -0.06f;
-    GX_FIFO_F32 = x1;
-    GX_FIFO_F32 = y1;
-    GX_FIFO_F32 = -0.06f;
-    GX_FIFO_F32 = x0;
-    GX_FIFO_F32 = y1;
-    GX_FIFO_F32 = -0.06f;
+    GXWGFifo.f32 = x0;
+    GXWGFifo.f32 = y0;
+    GXWGFifo.f32 = -0.06f;
+    GXWGFifo.f32 = x1;
+    GXWGFifo.f32 = y0;
+    GXWGFifo.f32 = -0.06f;
+    GXWGFifo.f32 = x1;
+    GXWGFifo.f32 = y1;
+    GXWGFifo.f32 = -0.06f;
+    GXWGFifo.f32 = x0;
+    GXWGFifo.f32 = y1;
+    GXWGFifo.f32 = -0.06f;
 
     fn_800371F8(1, line);
     fn_800746A8(10, 0);
     fn_8003462C(0xA8, 7, 2);
-    GX_FIFO_F32 = x0;
-    GX_FIFO_F32 = y0;
-    GX_FIFO_F32 = -0.01f;
-    GX_FIFO_F32 = x1;
-    GX_FIFO_F32 = y0;
-    GX_FIFO_F32 = -0.01f;
+    GXWGFifo.f32 = x0;
+    GXWGFifo.f32 = y0;
+    GXWGFifo.f32 = -0.01f;
+    GXWGFifo.f32 = x1;
+    GXWGFifo.f32 = y0;
+    GXWGFifo.f32 = -0.01f;
     fn_8003462C(0xA8, 7, 2);
-    GX_FIFO_F32 = x1;
-    GX_FIFO_F32 = y0;
-    GX_FIFO_F32 = -0.01f;
-    GX_FIFO_F32 = x1;
-    GX_FIFO_F32 = y1;
-    GX_FIFO_F32 = -0.01f;
+    GXWGFifo.f32 = x1;
+    GXWGFifo.f32 = y0;
+    GXWGFifo.f32 = -0.01f;
+    GXWGFifo.f32 = x1;
+    GXWGFifo.f32 = y1;
+    GXWGFifo.f32 = -0.01f;
     fn_8003462C(0xA8, 7, 2);
-    GX_FIFO_F32 = x1;
-    GX_FIFO_F32 = y1;
-    GX_FIFO_F32 = -0.01f;
-    GX_FIFO_F32 = x0;
-    GX_FIFO_F32 = y1;
-    GX_FIFO_F32 = -0.01f;
+    GXWGFifo.f32 = x1;
+    GXWGFifo.f32 = y1;
+    GXWGFifo.f32 = -0.01f;
+    GXWGFifo.f32 = x0;
+    GXWGFifo.f32 = y1;
+    GXWGFifo.f32 = -0.01f;
     fn_8003462C(0xA8, 7, 2);
-    GX_FIFO_F32 = x0;
-    GX_FIFO_F32 = y1;
-    GX_FIFO_F32 = -0.01f;
-    GX_FIFO_F32 = x0;
-    GX_FIFO_F32 = y0;
-    GX_FIFO_F32 = -0.01f;
+    GXWGFifo.f32 = x0;
+    GXWGFifo.f32 = y1;
+    GXWGFifo.f32 = -0.01f;
+    GXWGFifo.f32 = x0;
+    GXWGFifo.f32 = y0;
+    GXWGFifo.f32 = -0.01f;
 
 }
 
