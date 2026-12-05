@@ -1428,12 +1428,11 @@ typedef struct MovieHdrView {
 } MovieHdrView;
 
 
-#pragma opt_lifetimes off
 s32 fn_12_B9E8(struct fn_12_B9E8_Arg0 *arg0, void *arg1) {
+    u32 v4;
     u32 v5;
     u32 v0;
     u32 v2;
-    struct { u32 value; } v4;
     s32 v3;
     u32 v8;
     u32 v6;
@@ -1459,23 +1458,24 @@ s32 fn_12_B9E8(struct fn_12_B9E8_Arg0 *arg0, void *arg1) {
     if (v3 != 0) {
     v2 = (v2 << v3);
     }
-    v4.value = *(u32 *)((u8 *)v1 + 0);
+    v4 = *(u32 *)((u8 *)v1 + 0);
     v1 = v1 + 4;
+    v5 = v2;
     if (v3 >= 7) {
     v3 -= 7;
     if (v3 != 0) {
-    v5 = (v2 | ((u32)v4.value >> (25 - v3)));
+    v5 |= ((u32)v4 >> (25 - v3));
     v6 = ((u32)v5 >> 7);
-    v5 = ((u32)v4.value << v3);
+    v5 = ((u32)v4 << v3);
     } else {
-    v6 = ((u32)v2 >> 7);
-    v5 = v4.value;
+    v6 = ((u32)v5 >> 7);
+    v5 = v4;
     }
-    v4.value = *(u32 *)((u8 *)v1 + 0);
+    v4 = *(u32 *)((u8 *)v1 + 0);
     v1 = v1 + 4;
     } else {
-    v6 = ((u32)v2 >> 7);
-    v5 = (v2 << 25);
+    v6 = ((u32)v5 >> 7);
+    v5 <<= 25;
     v3 += 25;
     }
     *(u32 *)((u8 *)(u32)arg0 + 508) = (v6 & 0x3F);
@@ -1485,7 +1485,7 @@ s32 fn_12_B9E8(struct fn_12_B9E8_Arg0 *arg0, void *arg1) {
     *(u32 *)((u8 *)(u32)arg0 + 492) = ((u32)v6 >> 24);
     *(u32 *)((u8 *)(u32)arg0 + 644) = ((u32)v5 >> 31);
     if (v3 == 31) {
-    v5 = v4.value;
+    v5 = v4;
     v3 = 0;
     v1 = v1 + 4;
     } else {
@@ -1512,7 +1512,6 @@ s32 fn_12_B9E8(struct fn_12_B9E8_Arg0 *arg0, void *arg1) {
     ((fn_12_B9E8_Fn2)*(u32 *)((u8 *)v11 + 28))(arg1, 1, &loc_8);
     return 0;
 }
-#pragma opt_lifetimes reset
 
 /* --- rel/movie_module/fn_12_BBC0.c --- */
 /* read n bits (n < 32) from the cached big-endian bit window */
