@@ -4712,10 +4712,8 @@ s32 fn_1_163BC(Vec3 *arg0, Vec3 *arg1, s32 mask, s32 arg3) {
     Xform2 *xf;
     s32 scaled;
     f32 m;
-    /* WARNING: compiler-diff device, not original code: lab_t0/lab_t0_ carry the fn_8006E250 arguments
-     * (109 words with `fn_8006E250(&pos, &a)`) */
-    void * lab_t0;
-    void * lab_t0_;
+    Vec3 *dst;
+    Vec3 *src;
     f32 dy;
     f32 dx;
     f32 dz;
@@ -4732,7 +4730,9 @@ s32 fn_1_163BC(Vec3 *arg0, Vec3 *arg1, s32 mask, s32 arg3) {
     pos = *arg0;
     /* WARNING: compiler-diff device, not original code. Dead load that register allocation
      * deletes; it shifts the pre-RA schedule so the lbl_1_bss_3BE0 reload lands after the
-     * pos stores, as in retail. Honest form (no load) misses by 10 rows in the prologue. */
+     * pos stores, as in retail. Honest form (no load) misses by 10 rows in the prologue
+     * (retail stores pos.x from r4 before reusing r4 for the reload; ours takes r5). It also
+     * matches placed before `pos = *arg0`; as the declaration's initializer it is 167 words. */
     m = 1.0f;
     cell = ((ColiCourse *)lbl_1_bss_3BE0)->cells;
     for (i = 0; i < ((ColiCourse *)lbl_1_bss_3BE0)->ncells; i++, cell++) {
@@ -4848,21 +4848,21 @@ s32 fn_1_163BC(Vec3 *arg0, Vec3 *arg1, s32 mask, s32 arg3) {
                 lbl_8006E1B0(&pos, &a);
                 lbl_8006DB30();
             } else {
-                lab_t0_ = &pos;
-                lab_t0 = &a;
-                dx = a.x;
-                dx -= pos.x;
-                dy = a.y;
-                dy -= pos.y;
-                dz = a.z;
-                dz -= pos.z;
+                src = &pos;
+                dst = &a;
+                dx = dst->x;
+                dx -= src->x;
+                dy = dst->y;
+                dy -= src->y;
+                dz = dst->z;
+                dz -= src->z;
                 sq = dx * dx;
                 sq += dy * dy;
                 sq += dz * dz;
                 if (sq > (model->radius) * model->radius) {
                     continue;
                 }
-                fn_8006E250(lab_t0_, lab_t0);
+                fn_8006E250(src, dst);
             }
             lbl_8006DAEC();
             scaled = 1.0f != xf->scale.x || 1.0f != xf->scale.y || 1.0f != xf->scale.z;
