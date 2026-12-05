@@ -3321,7 +3321,14 @@ static inline s16 getCount(s16 id) {
     }
 }
 
-#pragma opt_lifetimes off
+static inline void releaseObjects(u8 *strings, Object *objs, s16 n, s32 tracked) {
+    s16 j;
+
+    for (j = 0; j < n; j++) {
+        releaseObject(strings, &objs[j], tracked);
+    }
+}
+
 void fn_1_12DAEC(Object *objs, Object *subObjs, u32 arg2, void *owner, s32 *handles, s32 *subHandles, s32 tracked) {
     struct { Slot *value; } slot;
     s32 *handle;
@@ -3330,9 +3337,8 @@ void fn_1_12DAEC(Object *objs, Object *subObjs, u32 arg2, void *owner, s32 *hand
     Object *subObj;
     s16 i;
     u8 *strings;
-    struct { Object *value; } obj;
     s16 n_2;
-    struct { s16 value; } j;
+    s16 j;
     s16 id;
     s16 n;
     s32 *h;
@@ -3351,17 +3357,13 @@ void fn_1_12DAEC(Object *objs, Object *subObjs, u32 arg2, void *owner, s32 *hand
 
             n = getCount(id);
             h = subHandle;
-            for (j.value = 0; j.value < n; j.value++) {
+            for (j = 0; j < n; j++) {
                 releaseHandle(owner, h);
                 h++;
             }
 
             n_2 = getCount(id);
-            obj.value = subObj;
-            for (j.value = 0; j.value < n_2; j.value++) {
-                releaseObject(strings, obj.value, tracked);
-                obj.value++;
-            }
+            releaseObjects(strings, subObj, n_2, tracked);
         }
         slot.value++;
         handle++;
@@ -3371,7 +3373,6 @@ void fn_1_12DAEC(Object *objs, Object *subObjs, u32 arg2, void *owner, s32 *hand
     }
 }
 
-#pragma opt_lifetimes reset
 /* fzgx:end fn_1_12DAEC */
 
 /* fzgx:begin fn_1_12E0B8 */
