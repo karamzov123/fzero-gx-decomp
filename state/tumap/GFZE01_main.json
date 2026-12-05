@@ -7,7 +7,7 @@
     "assigned": 2230,
     "bytes": 567556,
     "assigned_bytes": 567556,
-    "tus": 259,
+    "tus": 270,
     "conflicts": 0,
     "string_anchored": 13
   },
@@ -2504,7 +2504,7 @@
       "file": "THPDec.c",
       "text": [
         "80039C40",
-        "8003D4E0"
+        "8003BE1C"
       ],
       "functions": [
         "fn_80039C40",
@@ -2524,19 +2524,49 @@
         "fn_8003B9AC",
         "fn_8003BB30",
         "fn_8003BCE4",
-        "fn_8003BD78",
+        "fn_8003BD78"
+      ],
+      "how": {
+        "data-evidence": 18
+      },
+      "lib": "thp",
+      "notes": "One .sdata2 pool 0x801A7178..0x801A71B8: the header parser's 2^52 constant, the IDCT constants (fn_8003AB08/fn_8003B010), the MCU literals from 0x801A7194 and the colour-conversion constants from 0x801A71A4. MWCC aligns every .sdata2 section to 8, so the two 4-aligned starts continue this TU's pool. The MCU code reads the zigzag table in the header parser's .rodata. Under GC/1.2.5n a CodeWarrior asm function turns peephole off for the rest of the file, but the retail MCU code is peephole-optimised, so fn_8003AB08/fn_8003B010 are C functions with inline asm blocks (their prologues are MWCC frames); the frameless fn_8003BCE4/fn_8003BD78 end the TU."
+    },
+    {
+      "file": "THPDecDraw.c",
+      "text": [
+        "8003BE1C",
+        "8003D42C"
+      ],
+      "functions": [
         "fn_8003BE1C",
         "fn_8003C1A4",
         "fn_8003C6D0",
         "fn_8003CBB0",
-        "fn_8003CE74",
+        "fn_8003CE74"
+      ],
+      "how": {
+        "data-evidence": 5
+      },
+      "lib": "thp",
+      "notes": "Follows the asm leaves fn_8003BCE4/fn_8003BD78 yet is peephole-optimised, so it is not in their TU (GC/1.2.5n leaks peephole off after an asm function). No .sdata2; .bss 0x801789C0..0x80178BF0 after THPDec.c's IDCT workspace at 0x801788C0. The file name is a placeholder."
+    },
+    {
+      "file": "THPBits.c",
+      "text": [
+        "8003D42C",
+        "8003D4E0"
+      ],
+      "functions": [
         "fn_8003D42C",
         "fn_8003D4C0"
       ],
       "how": {
-        "sdk-order": 25
+        "data-evidence": 1,
+        "sdk-order": 1
       },
-      "lib": "thp"
+      "lib": "thp",
+      "notes": "fn_8003D42C, the bit reader of the MCU decoder, matches only at -O2 while THPDec.c and THPDecDraw.c match at -O4,p, so it is another TU. fn_8003D4C0 (ECID read, asm) follows; no data decides whether it shares that TU. The file name is a placeholder."
     },
     {
       "file": "perf.c",

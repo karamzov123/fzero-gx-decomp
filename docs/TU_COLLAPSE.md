@@ -2434,3 +2434,57 @@ shifted. The primers in `*_regional.c` files are not built for USA and were not 
 
 The ten DOL primers that stay are in `adx_bsc`, `adx_mgc`, `adx_sje`, `adx_tlk` (two), `ax_rna`, `gcci`, `mfci`, `svm`
 and `sasnd_core`. Each now carries a `WARNING: compiler-diff device` marker with the measured residual of removing it.
+
+### THPDec is three TUs, and GC/1.2.5n asm functions leak `peephole off` (2026-12-05)
+
+Measured with probe compiles: under GC/1.2.5 and 1.2.5n, a CodeWarrior `asm` function (static or not, with or without
+`nofralloc`/`fralloc`) leaves the peephole optimizer off for every later function in the file. GC/1.3 and later do not.
+A C function containing an `asm { }` block does not leak. Retail SDK code was built with the leak: `OS.c`'s C after
+`__OSFPRInit` changes if peephole is forced back on.
+
+The positional map had one `THPDec.c` for 0x80039C40..0x8003D4E0. The evidence splits it:
+
+- `THPDec.c` 80039C40..8003BE1C: one `.sdata2` pool 801A7178..71B8. MWCC aligns every `.sdata2` section to 8, so the
+  MCU literals at 801A7194 and the colour constants at 801A71A4 continue this TU's pool and do not start new ones. The
+  retail MCU code after the IDCT routines is peephole-optimised, so `fn_8003AB08`/`fn_8003B010` were C functions with
+  inline asm blocks (MWCC frames, as the assembly-origin audit says) and not `asm` functions.
+- `THPDecDraw.c` 8003BE1C..8003D42C: the draw code follows the frameless asm leaves `fn_8003BCE4`/`fn_8003BD78`, yet it
+  is peephole-optimised, so it is a separate TU. It was already one unit.
+- `THPBits.c` 8003D42C..8003D4E0: the bit reader `fn_8003D42C` matches only at `-O2`, and its neighbours match at
+  `-O4,p`. It is followed by the ECID read `fn_8003D4C0`. No data decides whether the two share a file.
+
+Both new file names are placeholders. Collapsing `THPDec.c` needs the two IDCT routines rebuilt as C with inline asm
+blocks. As whole `asm` functions they make the following MCU code fail to match (peephole leak). A trial TU of all four
+C files and the asm routines, with one `THPDecoder` type replacing the `ThpDec`/`JpegDec`/`ThpRoot` views, otherwise
+compiled and matched the header parser. The type and its offsets are recorded in this entry's commit message.
+
+### `THPDec.c` builds whole (2026-12-05)
+
+`src/dol/thp/THPDec.c` is one unit for 0x80039C40..0x8003BE1C. It owns `.rodata` 8008FF50..8008FFE0 and `.sdata2`
+801A7178..801A71B8, and every word of all three sections equals retail. It replaces two C units, four standalone `.s`
+units and six `.sdata2` import units. One `THPDecoder` type replaces the `ThpDec`/`JpegDec` views.
+
+- `fn_8003AB08` and `fn_8003B010` (the two 2D IDCT routines) are C functions with paired-single inline `asm` blocks.
+  The C carries the frame, the MCU/component/block loops and the restart-marker handling. The asm blocks hold the two
+  IDCT passes (GQR5/GQR6 `psq_l`, `psq_stu`/`psq_stux`), and `for` loops around them give the `mtctr`/`bdnz`.
+  `fn_8003B010` is the software-pipelined variant: its pass-1 block runs its own counted loops.
+- `fn_8003BCE4`/`fn_8003BD78` stay CodeWarrior `asm` functions. They are the last code in the file, so the GC/1.2.5n
+  peephole leak reaches no C.
+- The MCU literals (16.5f, 0.878f) are now plain literals, and the YCbCr constants are `static const` objects read by
+  the asm leaves. They come out at the retail pool offsets.
+
+Allocation laws measured on the way (GC/1.2.5n, with inline asm):
+
+- A `register` variable named in an asm block is a normal allocator web. Declaration order, block scope and which
+  values share a variable fix its callee-saved register, as for C locals. Retail reuses one register for the
+  pass-1 scratch word and the output stride (`t3`/`stride` are one variable).
+- Naming the FPRs that an asm block clobbers (`f10`..`f13` in `fn_8003B010`) changes the coloring of the C
+  `register f32` constants. Without names they rotate by one. With the scratch registers declared as variables, the
+  constants take f27..f31 in reverse declaration order, the same order as in `fn_8003AB08`.
+- An epilogue `mtlr` before or after the FPR restores was the only difference between GC/1.2.5n and GC/1.2.5/1.1 here.
+  It confirms the 1.2.5n profile.
+
+Both IDCT routines are registered as `inline-block` spans in `config/original_assembly.json`, and the leaves as
+`asm-function`. Source forms: `standalone-assembly` 12 -> 8, `mixed` 5 -> 7. The unit is `matching_for: ["GFZE01"]`
+like the four `.s` units it absorbs. THPDec_hdr/_mcu used to build for every region; Japan and PAL now keep retail code
+for the range until they can be verified (no disc here).

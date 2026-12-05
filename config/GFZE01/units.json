@@ -11746,96 +11746,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_801A7180.c",
-    "symbols": [
-      "lbl_801A7180",
-      "lbl_801A7184"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A7188.c",
-    "symbols": [
-      "lbl_801A7188",
-      "lbl_801A718C"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A7190.c",
-    "symbols": [
-      "lbl_801A7190",
-      "lbl_801A7194"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A71A0.c",
-    "symbols": [
-      "lbl_801A71A0",
-      "lbl_801A71A4"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A71A8.c",
-    "symbols": [
-      "lbl_801A71A8",
-      "lbl_801A71AC"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A71B0.c",
-    "symbols": [
-      "lbl_801A71B0",
-      "lbl_801A71B4"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/lbl_801A71B8.c",
     "symbols": [
       "lbl_801A71B8"
@@ -12466,59 +12376,37 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8003AB08.c",
+    "source": "dol/thp/THPDec.c",
     "symbols": [
-      "fn_8003AB08"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": null,
-    "extra_cflags": [],
-    "asm": true
-  },
-  {
-    "module": "main",
-    "source": "dol/fn_8003B010.c",
-    "symbols": [
-      "fn_8003B010"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": null,
-    "extra_cflags": [],
-    "asm": true
-  },
-  {
-    "module": "main",
-    "source": "dol/fn_8003BCE4.c",
-    "symbols": [
-      "fn_8003BCE4"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": null,
-    "extra_cflags": [],
-    "asm": true
-  },
-  {
-    "module": "main",
-    "source": "dol/fn_8003BD78.c",
-    "symbols": [
+      "fn_80039C40",
+      "fn_80039E48",
+      "fn_8003A1CC",
+      "fn_8003A3D4",
+      "fn_8003A4E8",
+      "fn_8003A680",
+      "fn_8003A760",
+      "fn_8003A91C",
+      "fn_8003AB08",
+      "fn_8003B010",
+      "fn_8003B63C",
+      "fn_8003B798",
+      "fn_8003B8A8",
+      "fn_8003B930",
+      "fn_8003B9AC",
+      "fn_8003BB30",
+      "fn_8003BCE4",
       "fn_8003BD78"
     ],
     "status": "matching",
     "matching_for": [
       "GFZE01"
     ],
-    "mw_version": null,
-    "extra_cflags": [],
-    "asm": true
+    "mw_version": "GC/1.2.5n",
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
+    "collapsed": true
   },
   {
     "module": "main",
@@ -14917,46 +14805,6 @@
       "fn_8003C6D0",
       "fn_8003CBB0",
       "fn_8003CE74"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.2.5n",
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
-    "collapsed": true
-  },
-  {
-    "module": "main",
-    "source": "dol/thp/THPDec_hdr.c",
-    "symbols": [
-      "fn_80039C40",
-      "fn_80039E48",
-      "fn_8003A1CC",
-      "fn_8003A3D4",
-      "fn_8003A4E8",
-      "fn_8003A680",
-      "fn_8003A760",
-      "fn_8003A91C"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.2.5n",
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
-    "collapsed": true
-  },
-  {
-    "module": "main",
-    "source": "dol/thp/THPDec_mcu.c",
-    "symbols": [
-      "fn_8003B63C",
-      "fn_8003B798",
-      "fn_8003B8A8",
-      "fn_8003B930",
-      "fn_8003B9AC",
-      "fn_8003BB30"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",

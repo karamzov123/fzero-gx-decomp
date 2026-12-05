@@ -1182,5 +1182,43 @@
       "sha256": "058ec057249fdd461494f11a9f89f977866c11720b7f1838d88da20877c4e1c1",
       "evidence": "Evidenced original assembly (docs/findings/gfze01-assembly-origin-audit.md#movie-gqr): frameless li/oris/mtspr GQR4/GQR3/GQR5 leaf; MWCC has no mtspr intrinsic and materializes constants lis/ori, not li/oris. It was a standalone .s unit that split mpv_umc.c between fn_12_124A0 and fn_12_1258C; the 40 bytes are unchanged."
     }
+  ],
+  "src/dol/thp/THPDec.c": [
+    {
+      "symbol": "fn_8003AB08",
+      "form": "inline-block",
+      "sha256": "39d9b2f0ea5322627725c19ffa87b7198eccc55f579f4c6fc3fe9a798009bd9d",
+      "evidence": "Retail 0x8003AB08..0x8003B010, THP 2D IDCT: an MWCC frame (mflr; lis/addi of the workspace; stw r0; stwu -0x58; stfd f27..f31; stmw r25), C loops over MCUs, components and blocks with clrlwi u8 counters, and two paired-single passes (psq_l with GQR5/GQR6 dequantisation, ps_madd/ps_msub butterflies, psq_stu/psq_stux) that MWCC cannot emit from C. The passes are inline asm blocks inside the C function, not an asm function: under GC/1.2.5n an asm function turns peephole off for the rest of the TU, and the retail MCU code that follows is peephole-optimised (docs/TU_COLLAPSE.md, THPDec). The whole function reproduces retail word for word."
+    },
+    {
+      "symbol": "fn_8003AB08",
+      "form": "inline-block",
+      "sha256": "5a9b380c199c45a4bc1e1ac127bdf6bb97dda6f5056ca43e3b8ccd35b0e8f02a",
+      "evidence": "Retail 0x8003AB08..0x8003B010, THP 2D IDCT: an MWCC frame (mflr; lis/addi of the workspace; stw r0; stwu -0x58; stfd f27..f31; stmw r25), C loops over MCUs, components and blocks with clrlwi u8 counters, and two paired-single passes (psq_l with GQR5/GQR6 dequantisation, ps_madd/ps_msub butterflies, psq_stu/psq_stux) that MWCC cannot emit from C. The passes are inline asm blocks inside the C function, not an asm function: under GC/1.2.5n an asm function turns peephole off for the rest of the TU, and the retail MCU code that follows is peephole-optimised (docs/TU_COLLAPSE.md, THPDec). The whole function reproduces retail word for word."
+    },
+    {
+      "symbol": "fn_8003B010",
+      "form": "inline-block",
+      "sha256": "90e47be36789325145a404154a14293063c4864f8b2cf69f354f7d3413720a31",
+      "evidence": "Retail 0x8003B010..0x8003B63C, the software-pipelined THP 2D IDCT (loads the next row while finishing the current one; ctr loops of 8 and 3+1): MWCC frame (stwu -0x60; stfd f27..f31; stmw r23) and C control flow around two paired-single inline asm blocks, for the same reasons as fn_8003AB08. Reproduces retail word for word."
+    },
+    {
+      "symbol": "fn_8003B010",
+      "form": "inline-block",
+      "sha256": "1b5125d7d43330ed11f2651886f0d0d518407a648ebb0f82a257273295426ada",
+      "evidence": "Retail 0x8003B010..0x8003B63C, the software-pipelined THP 2D IDCT (loads the next row while finishing the current one; ctr loops of 8 and 3+1): MWCC frame (stwu -0x60; stfd f27..f31; stmw r23) and C control flow around two paired-single inline asm blocks, for the same reasons as fn_8003AB08. Reproduces retail word for word."
+    },
+    {
+      "symbol": "fn_8003BCE4",
+      "form": "asm-function",
+      "sha256": "b22e560a197ef06825d2f9f11a28937f4df4f1a6aa7ada4ca85874880cb1fb98",
+      "evidence": "Retail 0x8003BCE4..0x8003BD78, frameless YCbCr-to-RGB leaf: psq_l with GQR2 quantisation, ps_sub/ps_madd and paired-single stores over r3..r7 with no frame; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#hvqm4-ps). It is the last code of the TU, so the GC/1.2.5n peephole leak reaches no C."
+    },
+    {
+      "symbol": "fn_8003BD78",
+      "form": "asm-function",
+      "sha256": "5a16839bbd68f04778689e7aa4d4921dd030d9f37a6beffb4cf5b72161e3d6a4",
+      "evidence": "Retail 0x8003BD78..0x8003BE1C, the alpha variant of fn_8003BCE4 (same frameless paired-single shape); previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#hvqm4-ps)."
+    }
   ]
 }

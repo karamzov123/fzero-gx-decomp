@@ -1052,23 +1052,6 @@ dol/runtime/runtime.c:
 	.text       start:0x80079764 end:0x80079EF0 align:4
 	.rodata     start:0x80094E30 end:0x80094E48 align:4
 
-dol/fn_8003AB08.c:
-	.text       start:0x8003AB08 end:0x8003B010 align:4
-
-dol/fn_8003B010.c:
-	.text       start:0x8003B010 end:0x8003B63C align:4
-
-dol/fn_8003BCE4.c:
-	.text       start:0x8003BCE4 end:0x8003BD78 align:4
-
-dol/fn_8003BD78.c:
-	.text       start:0x8003BD78 end:0x8003BE1C align:4
-
-dol/thp/THPDec_hdr.c:
-	.text       start:0x80039C40 end:0x8003AB08 align:4
-	.rodata     start:0x8008FF50 end:0x8008FFE0 align:16
-	.sdata2     start:0x801A7178 end:0x801A7180 align:8
-
 dol/gx/GXPixel.c:
 	.text       start:0x800377F8 end:0x80037E30 align:4
 	.sdata2     start:0x801A70F8 end:0x801A7130 align:8
@@ -1158,10 +1141,6 @@ dol/ahx/ahx_decode.c:
 	.text       start:0x80050698 end:0x80051CC0 align:4
 	.rodata     start:0x800912F0 end:0x80091300 align:4
 	.bss        start:0x80187330 end:0x80187370 align:4
-
-dol/thp/THPDec_mcu.c:
-	.text       start:0x8003B63C end:0x8003BCE4 align:4
-	.sdata2     start:0x801A7198 end:0x801A71A0 align:8
 
 dol/gx/GXDraw.c:
 	.text       start:0x80037E30 end:0x80038878 align:4
@@ -1464,24 +1443,6 @@ dol/data/lbl_801A7160.c:
 dol/data/lbl_801A7170.c:
 	.sdata2     start:0x801A7170 end:0x801A7178 align:8
 
-dol/data/lbl_801A7180.c:
-	.sdata2     start:0x801A7180 end:0x801A7188 align:8
-
-dol/data/lbl_801A7188.c:
-	.sdata2     start:0x801A7188 end:0x801A7190 align:8
-
-dol/data/lbl_801A7190.c:
-	.sdata2     start:0x801A7190 end:0x801A7198 align:8
-
-dol/data/lbl_801A71A0.c:
-	.sdata2     start:0x801A71A0 end:0x801A71A8 align:8
-
-dol/data/lbl_801A71A8.c:
-	.sdata2     start:0x801A71A8 end:0x801A71B0 align:8
-
-dol/data/lbl_801A71B0.c:
-	.sdata2     start:0x801A71B0 end:0x801A71B8 align:8
-
 dol/data/lbl_801A71B8.c:
 	.sdata2     start:0x801A71B8 end:0x801A71C0 align:8
 
@@ -1684,3 +1645,8 @@ dol/data/lbl_8015CEB0.c:
 
 dol/data/lbl_80188870.c:
 	.bss        start:0x80188870 end:0x80188970 align:8
+
+dol/thp/THPDec.c:
+	.text       start:0x80039C40 end:0x8003BE1C align:4
+	.rodata     start:0x8008FF50 end:0x8008FFE0 align:16
+	.sdata2     start:0x801A7178 end:0x801A71B8 align:8
