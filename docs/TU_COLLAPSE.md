@@ -2392,9 +2392,10 @@ Ownership:
 
 Laws measured here (GC/1.2.5n):
 
-- `static` `.bss`/`.sbss` objects are laid out in declaration order; globals in `.sbss` come out in reverse. Four static
-  tables declared in retail order reproduce AXVPB's layout, so the `.fzgxpool` primer that forced the order is not needed.
-  Primers that order `.bss` objects that no other TU names are candidates for the same change.
+- Under GC/1.1 and 1.2.5n, `static` `.bss`/`.sbss` objects are laid out in declaration order; referenced globals come
+  first in TU-wide first-reference order. Four static tables declared in retail order reproduce AXVPB's layout, so the
+  `.fzgxpool` primer that forced the order is not needed. GC/1.3.2 and later place statics like globals, so this lever
+  does not exist there.
 - A TU whose compiled `.bss` ends short of the next object leaves a gap. The next unit then needs its first object's real
   alignment: the AX studio block at 80164D20 is 32-byte aligned. An oversized import symbol used to hide this.
 
