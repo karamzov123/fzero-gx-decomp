@@ -2,6 +2,7 @@
 #define DOLPHIN_GX_GXPRIV_H
 /* Private GX types shared by the GX library translation units (SDK layout). */
 #include <types.h>
+#include "dolphin/gx/GXStruct.h"
 
 typedef u8 GXBool;
 
@@ -816,13 +817,6 @@ typedef enum _GXXFRegs {
     GX_XF_REG_DUALTEX6 = 0x1056,
     GX_XF_REG_DUALTEX7 = 0x1057,
 } GXXFRegs;
-
-typedef struct _GXColor {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} GXColor;
 
 typedef enum _GXCopyMode {
     GX_COPY_PROGRESSIVE,

@@ -123,10 +123,6 @@ void fn_800371F8(s32 id, GXColor color) {
     gx->bpSentNot = 0;
 }
 
-typedef struct GXColorS10 {
-    s16 r, g, b, a;
-} GXColorS10;
-
 void fn_8003726C(s32 id, GXColorS10 color) {
     u32 reg_ra = 0;
     u32 reg_bg = 0;
