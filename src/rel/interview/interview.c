@@ -110046,25 +110046,15 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5EAF4[11] __attribut
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5EE90[18] __attribute__((aligned(8))) = "Select a Question";
-#pragma explicit_zero_data reset
+char lbl_17_data_5EE90[18] __attribute__((aligned(8))) = "Select a Question";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5EEA4[12] __attribute__((aligned(4))) = "Select(GER)";
-#pragma explicit_zero_data reset
+char lbl_17_data_5EEA4[12] __attribute__((aligned(4))) = "Select(GER)";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5EEB0[12] __attribute__((aligned(8))) = "Select(FRA)";
-#pragma explicit_zero_data reset
+char lbl_17_data_5EEB0[12] __attribute__((aligned(8))) = "Select(FRA)";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5EEBC[12] __attribute__((aligned(4))) = "Select(SPA)";
-#pragma explicit_zero_data reset
+char lbl_17_data_5EEBC[12] __attribute__((aligned(4))) = "Select(SPA)";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5EEC8[12] __attribute__((aligned(8))) = "Select(ITA)";
-#pragma explicit_zero_data reset
+char lbl_17_data_5EEC8[12] __attribute__((aligned(8))) = "Select(ITA)";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") Data_lbl_17_data_5EED4 lbl_17_data_5EED4 __attribute__((aligned(4))) = {
@@ -110083,25 +110073,15 @@ __declspec(section ".data") Data_lbl_17_data_5EED4 lbl_17_data_5EED4 __attribute
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5EF04[35] __attribute__((aligned(4))) = "is the F-ZERO Grand Prix Champion!";
-#pragma explicit_zero_data reset
+char lbl_17_data_5EF04[35] __attribute__((aligned(4))) = "is the F-ZERO Grand Prix Champion!";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5EF28[14] __attribute__((aligned(8))) = "Champion(GER)";
-#pragma explicit_zero_data reset
+char lbl_17_data_5EF28[14] __attribute__((aligned(8))) = "Champion(GER)";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5EF38[14] __attribute__((aligned(8))) = "Champion(FRA)";
-#pragma explicit_zero_data reset
+char lbl_17_data_5EF38[14] __attribute__((aligned(8))) = "Champion(FRA)";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5EF48[14] __attribute__((aligned(8))) = "Champion(SPA)";
-#pragma explicit_zero_data reset
+char lbl_17_data_5EF48[14] __attribute__((aligned(8))) = "Champion(SPA)";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5EF58[14] __attribute__((aligned(8))) = "Champion(ITA)";
-#pragma explicit_zero_data reset
+char lbl_17_data_5EF58[14] __attribute__((aligned(8))) = "Champion(ITA)";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") Data_lbl_17_data_5EF68 lbl_17_data_5EF68 __attribute__((aligned(8))) = {
@@ -110148,21 +110128,13 @@ __declspec(section ".data") char lbl_17_data_5F0D4[96] __attribute__((aligned(4)
 __declspec(section ".data") char lbl_17_data_5F134[76] __attribute__((aligned(4))) = "\201EThe number of spectators at this F-ZERO Grand Prix exceeds 200,000,000!\000\000";
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F180[4] __attribute__((aligned(8))) = "GER";
-#pragma explicit_zero_data reset
+char lbl_17_data_5F180[4] __attribute__((aligned(8))) = "GER";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F184[4] __attribute__((aligned(4))) = "FRA";
-#pragma explicit_zero_data reset
+char lbl_17_data_5F184[4] __attribute__((aligned(4))) = "FRA";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F188[4] __attribute__((aligned(8))) = "SPA";
-#pragma explicit_zero_data reset
+char lbl_17_data_5F188[4] __attribute__((aligned(8))) = "SPA";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F18C[4] __attribute__((aligned(4))) = "ITA";
-#pragma explicit_zero_data reset
+char lbl_17_data_5F18C[4] __attribute__((aligned(4))) = "ITA";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_17_data_5F190[48] __attribute__((aligned(8))) = "\201EMUTE CITY\221S\210\346\202\305\201uF-ZERO\203J\201[\203j\203o\203\213\201v\202\252\212J\215"
@@ -113145,25 +113117,15 @@ __declspec(section ".data") Data_lbl_17_data_62768 lbl_17_data_62768 __attribute
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_627B8[18] __attribute__((aligned(8))) = "CONGRATULATIONS!!";
-#pragma explicit_zero_data reset
+char lbl_17_data_627B8[18] __attribute__((aligned(8))) = "CONGRATULATIONS!!";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_627CC[23] __attribute__((aligned(4))) = "CONGRATULATIONS!!(GER)";
-#pragma explicit_zero_data reset
+char lbl_17_data_627CC[23] __attribute__((aligned(4))) = "CONGRATULATIONS!!(GER)";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_627E4[23] __attribute__((aligned(4))) = "CONGRATULATIONS!!(FRA)";
-#pragma explicit_zero_data reset
+char lbl_17_data_627E4[23] __attribute__((aligned(4))) = "CONGRATULATIONS!!(FRA)";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_627FC[23] __attribute__((aligned(4))) = "CONGRATULATIONS!!(SPA)";
-#pragma explicit_zero_data reset
+char lbl_17_data_627FC[23] __attribute__((aligned(4))) = "CONGRATULATIONS!!(SPA)";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62814[23] __attribute__((aligned(4))) = "CONGRATULATIONS!!(ITA)";
-#pragma explicit_zero_data reset
+char lbl_17_data_62814[23] __attribute__((aligned(4))) = "CONGRATULATIONS!!(ITA)";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") Data_lbl_17_data_6282C lbl_17_data_6282C __attribute__((aligned(4))) = {
@@ -113176,25 +113138,15 @@ __declspec(section ".data") Data_lbl_17_data_6282C lbl_17_data_6282C __attribute
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62844[8] __attribute__((aligned(4))) = "YOU GOT";
-#pragma explicit_zero_data reset
+char lbl_17_data_62844[8] __attribute__((aligned(4))) = "YOU GOT";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_6284C[13] __attribute__((aligned(4))) = "YOU GOT(GER)";
-#pragma explicit_zero_data reset
+char lbl_17_data_6284C[13] __attribute__((aligned(4))) = "YOU GOT(GER)";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_6285C[13] __attribute__((aligned(4))) = "YOU GOT(FRA)";
-#pragma explicit_zero_data reset
+char lbl_17_data_6285C[13] __attribute__((aligned(4))) = "YOU GOT(FRA)";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_6286C[13] __attribute__((aligned(4))) = "YOU GOT(SPA)";
-#pragma explicit_zero_data reset
+char lbl_17_data_6286C[13] __attribute__((aligned(4))) = "YOU GOT(SPA)";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_6287C[13] __attribute__((aligned(4))) = "YOU GOT(ITA)";
-#pragma explicit_zero_data reset
+char lbl_17_data_6287C[13] __attribute__((aligned(4))) = "YOU GOT(ITA)";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") Data_lbl_17_data_6288C lbl_17_data_6288C __attribute__((aligned(4))) = {
@@ -113207,36 +113159,24 @@ __declspec(section ".data") Data_lbl_17_data_6288C lbl_17_data_6288C __attribute
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_628A4[8] __attribute__((aligned(4))) = "ALL CUP";
-#pragma explicit_zero_data reset
+char lbl_17_data_628A4[8] __attribute__((aligned(4))) = "ALL CUP";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_628AC[9] __attribute__((aligned(4))) = "RUBY CUP";
-#pragma explicit_zero_data reset
+char lbl_17_data_628AC[9] __attribute__((aligned(4))) = "RUBY CUP";
 
 extern char lbl_17_data_628B8[13];
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_628B8[13] __attribute__((aligned(8))) = "SAPPHIRE CUP";
-#pragma explicit_zero_data reset
+char lbl_17_data_628B8[13] __attribute__((aligned(8))) = "SAPPHIRE CUP";
 
 extern char lbl_17_data_628C8[12];
 extern char lbl_17_data_628D4[12];
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_628C8[12] __attribute__((aligned(8))) = "EMERALD CUP";
-#pragma explicit_zero_data reset
+char lbl_17_data_628C8[12] __attribute__((aligned(8))) = "EMERALD CUP";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_628D4[12] __attribute__((aligned(4))) = "DIAMOND CUP";
-#pragma explicit_zero_data reset
+char lbl_17_data_628D4[12] __attribute__((aligned(4))) = "DIAMOND CUP";
 
 extern char lbl_17_data_628E0[7];
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_628E0[7] __attribute__((aligned(8))) = "AX CUP";
-#pragma explicit_zero_data reset
+char lbl_17_data_628E0[7] __attribute__((aligned(8))) = "AX CUP";
 
 extern char lbl_17_data_5F180[];
 extern char lbl_17_data_5F184[];
@@ -113294,21 +113234,13 @@ extern char lbl_17_data_62988[15];
 extern char lbl_17_data_62998[13];
 extern char lbl_17_data_629A8[13];
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62978[13] __attribute__((aligned(8))) = "NOVICE CLASS";
-#pragma explicit_zero_data reset
+char lbl_17_data_62978[13] __attribute__((aligned(8))) = "NOVICE CLASS";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62988[15] __attribute__((aligned(8))) = "STANDARD CLASS";
-#pragma explicit_zero_data reset
+char lbl_17_data_62988[15] __attribute__((aligned(8))) = "STANDARD CLASS";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62998[13] __attribute__((aligned(8))) = "EXPERT CLASS";
-#pragma explicit_zero_data reset
+char lbl_17_data_62998[13] __attribute__((aligned(8))) = "EXPERT CLASS";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_629A8[13] __attribute__((aligned(8))) = "MASTER CLASS";
-#pragma explicit_zero_data reset
+char lbl_17_data_629A8[13] __attribute__((aligned(8))) = "MASTER CLASS";
 
 extern char lbl_17_data_5F180[];
 extern char lbl_17_data_5F184[];
@@ -113352,17 +113284,11 @@ extern char lbl_17_data_62A20[5];
 extern char lbl_17_data_62A28[5];
 extern char lbl_17_data_62A30[7];
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62A18[6] __attribute__((aligned(8))) = "BLACK";
-#pragma explicit_zero_data reset
+char lbl_17_data_62A18[6] __attribute__((aligned(8))) = "BLACK";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62A20[5] __attribute__((aligned(8))) = "GRAY";
-#pragma explicit_zero_data reset
+char lbl_17_data_62A20[5] __attribute__((aligned(8))) = "GRAY";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62A28[5] __attribute__((aligned(8))) = "BLUE";
-#pragma explicit_zero_data reset
+char lbl_17_data_62A28[5] __attribute__((aligned(8))) = "BLUE";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_17_data_62A30[7] __attribute__((aligned(8))) = "WHITE\077";
@@ -113390,29 +113316,17 @@ __declspec(section ".data") u8 lbl_17_data_62A48[660] __attribute__((aligned(8))
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62CDC[8] __attribute__((aligned(4))) = "ENGLISH";
-#pragma explicit_zero_data reset
+char lbl_17_data_62CDC[8] __attribute__((aligned(4))) = "ENGLISH";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62CE4[7] __attribute__((aligned(4))) = "GERMAN";
-#pragma explicit_zero_data reset
+char lbl_17_data_62CE4[7] __attribute__((aligned(4))) = "GERMAN";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62CEC[7] __attribute__((aligned(4))) = "FRENCH";
-#pragma explicit_zero_data reset
+char lbl_17_data_62CEC[7] __attribute__((aligned(4))) = "FRENCH";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62CF4[8] __attribute__((aligned(4))) = "SPANISH";
-#pragma explicit_zero_data reset
+char lbl_17_data_62CF4[8] __attribute__((aligned(4))) = "SPANISH";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62CFC[8] __attribute__((aligned(4))) = "ITALIAN";
-#pragma explicit_zero_data reset
+char lbl_17_data_62CFC[8] __attribute__((aligned(4))) = "ITALIAN";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62D04[9] __attribute__((aligned(4))) = "JAPANESE";
-#pragma explicit_zero_data reset
+char lbl_17_data_62D04[9] __attribute__((aligned(4))) = "JAPANESE";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") Data_lbl_17_data_62D10 lbl_17_data_62D10 __attribute__((aligned(8))) = {
@@ -113644,21 +113558,13 @@ __declspec(section ".data") Obj_17_data_63058 lbl_17_data_63058 __attribute__((a
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_6309C[9] __attribute__((aligned(4))) = "INT_WAIT";
-#pragma explicit_zero_data reset
+char lbl_17_data_6309C[9] __attribute__((aligned(4))) = "INT_WAIT";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_630A8[8] __attribute__((aligned(8))) = "WIN_2ND";
-#pragma explicit_zero_data reset
+char lbl_17_data_630A8[8] __attribute__((aligned(8))) = "WIN_2ND";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_630B0[8] __attribute__((aligned(8))) = "WIN_3RD";
-#pragma explicit_zero_data reset
+char lbl_17_data_630B0[8] __attribute__((aligned(8))) = "WIN_3RD";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_630B8[8] __attribute__((aligned(8))) = "WIN_4TH";
-#pragma explicit_zero_data reset
+char lbl_17_data_630B8[8] __attribute__((aligned(8))) = "WIN_4TH";
 
 extern char lbl_17_data_6309C[];
 extern char lbl_17_data_630A8[];
@@ -113690,69 +113596,37 @@ extern char lbl_17_data_63138[7];
 extern char lbl_17_data_63140[7];
 extern char lbl_17_data_63148[7];
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_630D0[7] __attribute__((aligned(8))) = "INT_01";
-#pragma explicit_zero_data reset
+char lbl_17_data_630D0[7] __attribute__((aligned(8))) = "INT_01";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_630D8[7] __attribute__((aligned(8))) = "INT_02";
-#pragma explicit_zero_data reset
+char lbl_17_data_630D8[7] __attribute__((aligned(8))) = "INT_02";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_630E0[7] __attribute__((aligned(8))) = "INT_03";
-#pragma explicit_zero_data reset
+char lbl_17_data_630E0[7] __attribute__((aligned(8))) = "INT_03";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_630E8[7] __attribute__((aligned(8))) = "INT_04";
-#pragma explicit_zero_data reset
+char lbl_17_data_630E8[7] __attribute__((aligned(8))) = "INT_04";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_630F0[7] __attribute__((aligned(8))) = "INT_05";
-#pragma explicit_zero_data reset
+char lbl_17_data_630F0[7] __attribute__((aligned(8))) = "INT_05";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_630F8[7] __attribute__((aligned(8))) = "INT_06";
-#pragma explicit_zero_data reset
+char lbl_17_data_630F8[7] __attribute__((aligned(8))) = "INT_06";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_63100[7] __attribute__((aligned(8))) = "INT_07";
-#pragma explicit_zero_data reset
+char lbl_17_data_63100[7] __attribute__((aligned(8))) = "INT_07";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_63108[7] __attribute__((aligned(8))) = "INT_08";
-#pragma explicit_zero_data reset
+char lbl_17_data_63108[7] __attribute__((aligned(8))) = "INT_08";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_63110[7] __attribute__((aligned(8))) = "INT_09";
-#pragma explicit_zero_data reset
+char lbl_17_data_63110[7] __attribute__((aligned(8))) = "INT_09";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_63118[7] __attribute__((aligned(8))) = "INT_10";
-#pragma explicit_zero_data reset
+char lbl_17_data_63118[7] __attribute__((aligned(8))) = "INT_10";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_63120[7] __attribute__((aligned(8))) = "INT_11";
-#pragma explicit_zero_data reset
+char lbl_17_data_63120[7] __attribute__((aligned(8))) = "INT_11";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_63128[7] __attribute__((aligned(8))) = "INT_12";
-#pragma explicit_zero_data reset
+char lbl_17_data_63128[7] __attribute__((aligned(8))) = "INT_12";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_63130[7] __attribute__((aligned(8))) = "INT_13";
-#pragma explicit_zero_data reset
+char lbl_17_data_63130[7] __attribute__((aligned(8))) = "INT_13";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_63138[7] __attribute__((aligned(8))) = "INT_14";
-#pragma explicit_zero_data reset
+char lbl_17_data_63138[7] __attribute__((aligned(8))) = "INT_14";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_63140[7] __attribute__((aligned(8))) = "INT_15";
-#pragma explicit_zero_data reset
+char lbl_17_data_63140[7] __attribute__((aligned(8))) = "INT_15";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_63148[7] __attribute__((aligned(8))) = "INT_16";
-#pragma explicit_zero_data reset
+char lbl_17_data_63148[7] __attribute__((aligned(8))) = "INT_16";
 
 extern char lbl_17_data_630D0[];
 extern char lbl_17_data_630D8[];
@@ -114490,13 +114364,9 @@ __declspec(section ".data") Obj_17_data_63D20 lbl_17_data_63D20 __attribute__((a
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_63E1C[5] __attribute__((aligned(4))) = "menu";
-#pragma explicit_zero_data reset
+char lbl_17_data_63E1C[5] __attribute__((aligned(4))) = "menu";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_63E24[10] __attribute__((aligned(4))) = "interview";
-#pragma explicit_zero_data reset
+char lbl_17_data_63E24[10] __attribute__((aligned(4))) = "interview";
 
 extern u8 lbl_17_data_63E50[0x250];
 extern u8 lbl_17_data_640A0[0xB0];

@@ -1401,9 +1401,7 @@ extern u8 lbl_1_data_27E14[12];
 
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_27E08[9] __attribute__((aligned(8))) = "burner.c";
-#pragma explicit_zero_data reset
+char lbl_1_data_27E08[9] __attribute__((aligned(8))) = "burner.c";
 
 
 
