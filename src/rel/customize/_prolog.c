@@ -30,7 +30,7 @@ extern s32 lbl_3_data_11D8;
 extern char lbl_3_data_15CC[5];
 extern s32 lbl_3_data_B8;
 extern const char * lbl_3_data_E80[12];
-extern u8 lbl_3_rodata_1A4[0xa4];
+
 extern u8 lbl_3_rodata_F8[0xa4];
 extern u32 lbl_801A6410;
 extern s32 lbl_801A66B4;
@@ -4785,6 +4785,7 @@ extern void fn_1_48140(s32);
 extern void fn_1_7F3AC(void *);
 
 struct fn_3_5A50_InitData { u32 words[41]; };
+extern struct fn_3_5A50_InitData lbl_3_rodata_1A4;
 struct fn_3_5A50_Entry { u8 pad_390[0x390]; u32 flags; u8 pad_394[0x10]; u32 ready; u8 pad_3a8[0x98]; };
 struct Meta { u32 value; u8 pad[0x81bc]; };
 
@@ -4799,8 +4800,7 @@ void fn_3_5A50(void) {
     s16 i;
     struct fn_3_5A50_InitData init;
     for (i = 0; i < 4; i++) fn_3_5E88(i);
-    /* WARNING: compiler-diff device, not original code: struct view of lbl_3_rodata_1A4 (the prologue declares it u8[0xa4]; retail copies it as a 41-word table) */
-    init = (*(struct fn_3_5A50_InitData *)&lbl_3_rodata_1A4);
+    init = lbl_3_rodata_1A4;
     for (i = 0; i < 0x29U; i++) {
         if (lbl_3_bss_2C70C[i] != 0) fn_1_48140(init.words[i]);
     }
