@@ -4345,9 +4345,7 @@ void fn_1_A33F0(s32 arg0, f32 arg1) {
 
 
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 12 disassembly lines (sound/fn_1_A358C.c) */
-#pragma opt_propagation off
-void fn_1_A358C(s32 arg0) {
+void fn_1_A358C(u32 arg0) {
     u8* base = (u8*)&lbl_1_bss_6EA98;
     u8* entry;
     u32* flags;
@@ -4430,17 +4428,16 @@ static void fn_1_A3654_fzgx_bss_layout(void) {
 
 #define ABS(v) PPC_ABS(v)
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 36 disassembly lines (sound/fn_1_A3654.c) */
-void fn_1_A3654(void *player, u32 id) {
+void fn_1_A3654(u32 player, u32 id) {
     f32 speed;
     u32 flags;
     u32 flags2;
     SoundCar *obj;
-    void *car = player;
+    s32 car = player;
 
-    speed = fn_1_8652C(car);
-    flags = fn_1_864E8( (s32)(void *)(car));
-    flags2 = fn_1_864FC( (u32)(void *)(car));
+    speed = fn_1_8652C((void *)car);
+    flags = fn_1_864E8(car);
+    flags2 = fn_1_864FC(car);
 
     if (fzgx_pool_lbl_1_bss_6F1E4[id].active != 0) {
         if ((flags & 0x8) && !(lbl_1_bss_6F2C8[id] & 0x8)) {
@@ -4466,7 +4463,7 @@ void fn_1_A3654(void *player, u32 id) {
             PLAY_SE(0xA9091600);
         }
 
-        obj = ((SoundCar *)fn_1_86254( (int)(void *)(car)));
+        obj = ((SoundCar *)fn_1_86254(car));
         if (ABS((s32)obj->unk_4B0) >= 100 && fzgx_pool_lbl_1_bss_6F32C[id] == 0 && speed > 100.0f) {
             PLAY_SE(0xA9091B00);
             fzgx_pool_lbl_1_bss_6F32C[id] = obj->unk_4B0;
