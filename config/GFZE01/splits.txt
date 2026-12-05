@@ -53,6 +53,7 @@ dol/dvd/dvderror.c:
 
 dol/ax/AXVPB.c:
 	.text       start:0x800224E4 end:0x800235D4 align:4
+	.bss        start:0x80164D60 end:0x80176160 align:8
 	.sbss       start:0x801A6B60 end:0x801A6B70 align:4
 	.sdata2     start:0x801A6F78 end:0x801A6F80 align:8
 
@@ -61,6 +62,7 @@ dol/fn_80025D00.c:
 
 dol/mix/mix.c:
 	.text       start:0x80025D5C end:0x8002805C
+	.data       start:0x80128990 end:0x80129550 align:8
 	.sbss       start:0x801A6B80 end:0x801A6B90 align:4
 
 dol/fn_80028F50.c:
@@ -132,6 +134,7 @@ dol/SIBios.c:
 	.text       start:0x8001191C end:0x800132D4 align:4
 	.data       start:0x80123B50 end:0x80123C68 align:4
 	.bss        start:0x8015CA10 end:0x8015CC10 align:8
+	.sdata      start:0x801A6448 end:0x801A6460 align:8
 	.sbss       start:0x801A6810 end:0x801A6820 align:8
 
 dol/fn_8005A5BC.c:
@@ -297,7 +300,7 @@ dol/axfx/reverb_hi.c:
 	.text       start:0x80023684 end:0x800244C8 align:4
 
 dol/ax/AXSPB.c:
-	.text       start:0x80021FBC end:0x800224E4 align:4
+	.text       start:0x8002201C end:0x800224E4 align:4
 	.sbss       start:0x801A6B38 end:0x801A6B60 align:4
 
 dol/fn_800565F0.c:
@@ -359,7 +362,7 @@ dol/ax/AXAlloc.c:
 	.sbss       start:0x801A6AB8 end:0x801A6AC0 align:4
 
 dol/ax/AXAux.c:
-	.text       start:0x80020D58 end:0x8002123C align:4
+	.text       start:0x80020D58 end:0x800211F8 align:4
 	.sbss       start:0x801A6AC0 end:0x801A6AF8 align:4
 
 dol/axart/axartsound.c:
@@ -742,8 +745,9 @@ dol/gx/GXTev.c:
 	.text       start:0x80037014 end:0x800377F8 align:4
 
 dol/ax/AXOut.c:
-	.text       start:0x800218EC end:0x80021FBC align:4
-	.sbss       start:0x801A6B10 end:0x801A6B30 align:4
+	.text       start:0x80021930 end:0x8002201C align:4
+	.bss        start:0x80160500 end:0x80164D20 align:8
+	.sbss       start:0x801A6B10 end:0x801A6B38 align:8
 
 dol/adx/adx_errs.c:
 	.text       start:0x80046F88 end:0x80047608 align:4
@@ -865,6 +869,7 @@ dol/gx/GXInit.c:
 	.text       start:0x800307CC end:0x80031B50 align:4
 	.bss        start:0x80177BA0 end:0x80178098 align:4
 	.sbss       start:0x801A6BD8 end:0x801A6BF0 align:8
+	.sdata2     start:0x801A7058 end:0x801A7080 align:8
 
 dol/ahx/ahx_bits.c:
 	.text       start:0x8004FF68 end:0x80050698 align:4
@@ -1024,9 +1029,10 @@ dol/fstload.c:
 	.sdata      start:0x801A6490 end:0x801A64A0 align:8
 	.sbss       start:0x801A6910 end:0x801A6920 align:4
 
-dol/fn_8002123C.c:
-	.text       start:0x8002123C end:0x800218EC align:4
-	.sbss       start:0x801A6B00 end:0x801A6B10 align:4
+dol/ax/AXCL.c:
+	.text       start:0x800211F8 end:0x80021930 align:4
+	.bss        start:0x8015FF00 end:0x80160500 align:8
+	.sbss       start:0x801A6AF8 end:0x801A6B10 align:8
 
 dol/CARDGetSerialNo.c:
 	.text       start:0x80030690 end:0x800307CC align:4
@@ -1248,7 +1254,13 @@ dol/data/lbl_80095910.c:
 	.rodata     start:0x80095910 end:0x80095A78 align:16
 
 dol/data/lbl_8015D100.c:
-	.bss        start:0x8015D100 end:0x80177BA0 align:8
+	.bss        start:0x8015D100 end:0x8015FF00 align:8
+
+dol/data/lbl_80164D20.c:
+	.bss        start:0x80164D20 end:0x80164D60 align:32
+
+dol/data/lbl_80176160.c:
+	.bss        start:0x80176160 end:0x80177BA0 align:32
 
 dol/data/gTRKCPUState.c:
 	.bss        start:0x801A5160 end:0x801A5590 align:8
@@ -1412,15 +1424,6 @@ dol/data/lbl_80094E80.c:
 
 dol/data/lbl_80094ED8.c:
 	.rodata     start:0x80094ED8 end:0x80094FB8 align:8
-
-dol/data/lbl_801A7060.c:
-	.sdata2     start:0x801A7060 end:0x801A7068 align:8
-
-dol/data/lbl_801A7068.c:
-	.sdata2     start:0x801A7068 end:0x801A7070 align:8
-
-dol/data/lbl_801A7070.c:
-	.sdata2     start:0x801A7070 end:0x801A7080 align:8
 
 dol/data/lbl_801A70B8.c:
 	.sdata2     start:0x801A70B8 end:0x801A70C8 align:8
@@ -1603,11 +1606,8 @@ dol/data/lbl_801A6FE8.c:
 dol/data/lbl_801A6FF0.c:
 	.sdata2     start:0x801A6FF0 end:0x801A6FF8 align:8
 
-dol/data/gx.c:
-	.sdata2     start:0x801A7058 end:0x801A7060 align:8
-
 dol/data/lbl_80124598.c:
-	.data       start:0x80124598 end:0x80129550 align:8
+	.data       start:0x80124598 end:0x80128990 align:8
 
 dol/data/lbl_8012AFB8.c:
 	.data       start:0x8012AFB8 end:0x8012B120 align:8
@@ -1653,7 +1653,10 @@ dol/data/FifoObj.c:
 	.bss        start:0x80178098 end:0x80178118 align:8
 
 dol/data/lbl_801A6438.c:
-	.sdata      start:0x801A6438 end:0x801A6470 align:8
+	.sdata      start:0x801A6438 end:0x801A6448 align:8
+
+dol/data/__EXIVersion.c:
+	.sdata      start:0x801A6460 end:0x801A6470 align:8
 
 dol/data/__DVDVersion.c:
 	.sdata      start:0x801A6478 end:0x801A6490 align:8
@@ -1666,12 +1669,6 @@ dol/data/__DVDThreadQueue.c:
 
 dol/data/lbl_801A69E0.c:
 	.sbss       start:0x801A69E0 end:0x801A69E8 align:32
-
-dol/data/lbl_801A6AF8.c:
-	.sbss       start:0x801A6AF8 end:0x801A6B00 align:8
-
-dol/data/lbl_801A6B30.c:
-	.sbss       start:0x801A6B30 end:0x801A6B38 align:16
 
 dol/data/__piReg.c:
 	.sbss       start:0x801A6BC8 end:0x801A6BD0 align:8

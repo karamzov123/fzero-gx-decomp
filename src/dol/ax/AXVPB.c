@@ -3,7 +3,61 @@
 
 extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL);
-extern u32 lbl_80164D60[];
+/* one 0xEC-byte parameter block (AXPB) of __AXPB */
+struct fn_80022EA4_Block {
+    u16 unk_0;
+    u16 unk_2;
+    u16 unk_4;
+    u16 unk_6;
+    u8 pad_8[0x30];
+    u16 unk_38;
+    u16 unk_3A;
+    u8 pad_3C[0x12];
+    u16 unk_4E;
+    u16 unk_50;
+    u8 pad_52[0x9A];
+};
+
+/* one 0x224-byte voice (AXVPB) of __AXVPB */
+struct fn_80022EA4_Entry {
+    u8 pad_0[0xC];
+    u32 unk_C;
+    u8 pad_10[0x8];
+    u32 unk_18;
+    u32 unk_1C;
+    u8 pad_20[0x4];
+    u32 unk_24;
+    u32 unk_28;
+    u8 pad_2C[0x4];
+    void *unk_30;
+    u8 unk_34[0x100];
+    void *unk_134;
+    u16 unk_138;
+    u16 unk_13A;
+    u16 unk_13C;
+    u16 unk_13E;
+    u8 pad_140[0x6];
+    u16 unk_146;
+    u8 pad_148[0x26];
+    u16 unk_16E;
+    u16 unk_170;
+    u16 unk_172;
+    u8 pad_174[0x8];
+    u16 unk_17C;
+    u16 unk_17E;
+    u16 unk_180;
+    u16 unk_182;
+    u16 unk_184;
+    u16 unk_186;
+    u16 unk_188;
+    u8 pad_18A[0x9A];
+};
+
+static struct fn_80022EA4_Block __AXPB[0x40];
+static u8 __AXITD[0x40][0x40];
+static u8 __AXUpdates[0x40][0x100];
+static struct fn_80022EA4_Entry __AXVPB[0x40];
+
 u32 lbl_801A6B68;
 u32 lbl_801A6B64;
 u32 lbl_801A6B60;
@@ -45,7 +99,7 @@ void fn_800224EC(struct fn_800224EC_Arg0 *arg0) {
     u32 v20;
     u32 v22;
 
-    base = (u8 *)lbl_80164D60;
+    base = (u8 *)__AXPB;
     lbl_801A6B68++;
     v0 = (u32)arg0 + 312;
     v2 = base + arg0->unk_18 * 236;
@@ -310,7 +364,7 @@ void fn_80022BF4(u32 arg0) {
     struct Table54 *pb;
     struct Table14 *pc;
 
-    base.value = (u8 *)&lbl_80164D60;
+    base.value = (u8 *)__AXPB;
     tbl = (u8 *)&lbl_80124710;
     lbl_801A6B68 = 0;
     DCInvalidateRange(base.value, 0x3b00);
@@ -385,7 +439,7 @@ void fn_80022BF4(u32 arg0) {
 #pragma opt_lifetimes reset
 
 u32 fn_80022E5C(void) {
-    return (u32)&lbl_80164D60;
+    return (u32)__AXPB;
 }
 
 struct fn_80022E68_Arg0 {
@@ -422,72 +476,6 @@ void fn_80022E68(struct fn_80022E68_Arg0 *arg0) {
     arg0->unk_17C = 0;
 }
 
-/* one 0xEC-byte entry of the table at lbl_80164D60 */
-struct fn_80022EA4_Block {
-    u16 unk_0;
-    u16 unk_2;
-    u16 unk_4;
-    u16 unk_6;
-    u8 pad_8[0x30];
-    u16 unk_38;
-    u16 unk_3A;
-    u8 pad_3C[0x12];
-    u16 unk_4E;
-    u16 unk_50;
-    u8 pad_52[0x9A];
-};
-
-/* one 0x224-byte entry of the table at lbl_80164D60+0x8B00 */
-struct fn_80022EA4_Entry {
-    u8 pad_0[0xC];
-    u32 unk_C;
-    u8 pad_10[0x8];
-    u32 unk_18;
-    u32 unk_1C;
-    u8 pad_20[0x4];
-    u32 unk_24;
-    u32 unk_28;
-    u8 pad_2C[0x4];
-    void *unk_30;
-    u8 unk_34[0x100];
-    void *unk_134;
-    u16 unk_138;
-    u16 unk_13A;
-    u16 unk_13C;
-    u16 unk_13E;
-    u8 pad_140[0x6];
-    u16 unk_146;
-    u8 pad_148[0x26];
-    u16 unk_16E;
-    u16 unk_170;
-    u16 unk_172;
-    u8 pad_174[0x8];
-    u16 unk_17C;
-    u16 unk_17E;
-    u16 unk_180;
-    u16 unk_182;
-    u16 unk_184;
-    u16 unk_186;
-    u16 unk_188;
-    u8 pad_18A[0x9A];
-};
-
-/* lbl_80164D60 is four tables that the retail TU defined, so MWCC addresses them off one section base:
- * 0x40 blocks of 0xEC bytes, 0x40 buffers of 0x40 and of 0x100 bytes, then 0x40 entries of 0x224 bytes */
-struct fn_80022EA4_Block fzgx_obj_lbl_80164D60[0x40];
-u8 fzgx_obj_lbl_80164D60__fzgx_offset_3B00[0x40][0x40];
-u8 fzgx_obj_lbl_80164D60__fzgx_offset_4B00[0x40][0x100];
-struct fn_80022EA4_Entry fzgx_obj_lbl_80164D60__fzgx_offset_8B00[0x40];
-
-#pragma section code_type ".fzgxpool"
-static void layout____bss_0(void) {
-    volatile unsigned char sink; // fzgx-allow: S2 discarded layout primer
-    sink = *(unsigned char *)&fzgx_obj_lbl_80164D60;
-    sink = *(unsigned char *)&fzgx_obj_lbl_80164D60__fzgx_offset_3B00;
-    sink = *(unsigned char *)&fzgx_obj_lbl_80164D60__fzgx_offset_4B00;
-    sink = *(unsigned char *)&fzgx_obj_lbl_80164D60__fzgx_offset_8B00;
-}
-#pragma section code_type ".text"
 
 extern void fn_800209DC(struct fn_80022EA4_Entry *entry);
 /* fn_80022E68, which retail inlines here */
@@ -517,21 +505,21 @@ void fn_80022EA4(void) {
     lbl_801A6B64 = 0;
 
     /* a signed index gives retail's eight-store unrolled loops */
-    for (j = 0; j < sizeof(fzgx_obj_lbl_80164D60) / 4; j++) {
-        ((u32 *)fzgx_obj_lbl_80164D60)[j] = 0;
+    for (j = 0; j < sizeof(__AXPB) / 4; j++) {
+        ((u32 *)__AXPB)[j] = 0;
     }
-    for (j = 0; j < sizeof(fzgx_obj_lbl_80164D60__fzgx_offset_3B00) / 4; j++) {
-        ((u32 *)fzgx_obj_lbl_80164D60__fzgx_offset_3B00)[j] = 0;
+    for (j = 0; j < sizeof(__AXITD) / 4; j++) {
+        ((u32 *)__AXITD)[j] = 0;
     }
-    for (j = 0; j < sizeof(fzgx_obj_lbl_80164D60__fzgx_offset_8B00) / 4; j++) {
-        ((u32 *)fzgx_obj_lbl_80164D60__fzgx_offset_8B00)[j] = 0;
+    for (j = 0; j < sizeof(__AXVPB) / 4; j++) {
+        ((u32 *)__AXVPB)[j] = 0;
     }
 
     for (i = 0; i < 0x40; i++) {
-        block = &fzgx_obj_lbl_80164D60[i];
-        buf40 = fzgx_obj_lbl_80164D60__fzgx_offset_3B00[i];
-        buf100 = fzgx_obj_lbl_80164D60__fzgx_offset_4B00[i];
-        entry = &fzgx_obj_lbl_80164D60__fzgx_offset_8B00[i];
+        block = &__AXPB[i];
+        buf40 = __AXITD[i];
+        buf100 = __AXUpdates[i];
+        entry = &__AXVPB[i];
 
         entry->unk_18 = i;
         entry->unk_30 = entry->unk_34;
@@ -562,7 +550,7 @@ void fn_80022EA4(void) {
         entry->unk_C = 1;
         fn_800209DC(entry);
     }
-    DCFlushRange(fzgx_obj_lbl_80164D60, sizeof(fzgx_obj_lbl_80164D60));
+    DCFlushRange(__AXPB, sizeof(__AXPB));
 }
 
 // fn_800230A0: empty in retail (single blr).

@@ -33,7 +33,7 @@ extern u8 _stack_addr[];
 extern u8 _stack_end[];
 extern struct SDK_OSThread____bss_0 RunQueue;
 extern OSErrorHandler __OSErrorTable[17];
-extern u32 lbl_801A6430;
+extern u32 __OSFpscrEnableBits;
 
 OSThread *__OSCurrentThread : FZGX_ADDR___OSCurrentThread;
 OSThreadQueue __OSActiveThreadQueue : FZGX_ADDR___OSActiveThreadQueue;
@@ -423,7 +423,7 @@ BOOL OSCreateThread(OSThread *thread, OSThreadStartFunction func, void *param, v
     if (__OSErrorTable[16] != 0) {
         thread->context.srr1 |= 0x900;
         thread->context.state |= 0x01u;
-        thread->context.fpscr = (lbl_801A6430 & 0xF8) | 0x4;
+        thread->context.fpscr = (__OSFpscrEnableBits & 0xF8) | 0x4;
         for (i = 0; i < 32; i++) {
             *(u64 *)&thread->context.fpr[i] = -1;
             *(u64 *)&thread->context.psf[i] = -1;

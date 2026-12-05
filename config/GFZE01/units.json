@@ -6769,14 +6769,6 @@
       "signed",
       "-common",
       "off"
-    ],
-    "pool": {
-      "__OSFpscrEnableBits": "lbl_801A6430",
-      "@73": "@76"
-    },
-    "own": [
-      "@76",
-      "lbl_801A6430"
     ]
   },
   {
@@ -6825,14 +6817,6 @@
       "signed",
       "-common",
       "off"
-    ],
-    "pool": {
-      "@432": "lbl_801A644C",
-      "@443": "lbl_801A6454"
-    },
-    "own": [
-      "cmdTypeAndStatus$371",
-      "lbl_801A6810"
     ]
   },
   {
@@ -6950,12 +6934,6 @@
       "0",
       "-sdata2",
       "0"
-    ],
-    "pool": {
-      "@8": "@80"
-    },
-    "own": [
-      "@80"
     ]
   },
   {
@@ -9147,9 +9125,7 @@
       "fn_80020F88",
       "fn_80020FA4",
       "fn_800211E0",
-      "fn_800211EC",
-      "fn_800211F8",
-      "fn_80021200"
+      "fn_800211EC"
     ],
     "status": "matching",
     "matching_for": [
@@ -9166,17 +9142,15 @@
     "module": "main",
     "source": "dol/ax/AXOut.c",
     "symbols": [
-      "fn_800218EC",
-      "fn_80021910",
-      "fn_80021914",
-      "fn_80021928",
       "fn_80021930",
       "fn_80021AB8",
       "fn_80021B20",
       "fn_80021B2C",
       "cbForCancelAllSync",
       "fn_80021BB0",
-      "fn_80021C7C"
+      "fn_80021C7C",
+      "fn_80021FBC",
+      "fn_80022014"
     ],
     "status": "matching",
     "matching_for": [
@@ -9187,10 +9161,7 @@
       "-opt",
       "nodeadstore"
     ],
-    "collapsed": true,
-    "pool": {
-      "...bss.0": "lbl_80160500"
-    }
+    "collapsed": true
   },
   {
     "module": "main",
@@ -9213,8 +9184,6 @@
     "module": "main",
     "source": "dol/ax/AXSPB.c",
     "symbols": [
-      "fn_80021FBC",
-      "fn_80022014",
       "fn_8002201C",
       "fn_80022028",
       "fn_80022420",
@@ -9262,14 +9231,7 @@
       "-inline",
       "on,noauto"
     ],
-    "collapsed": true,
-    "pool": {
-      "fzgx_obj_lbl_80164D60": "lbl_80164D60",
-      "fzgx_obj_lbl_80164D60__fzgx_offset_3B00": "lbl_80164D60+0x3B00",
-      "fzgx_obj_lbl_80164D60__fzgx_offset_4B00": "lbl_80164D60+0x4B00",
-      "fzgx_obj_lbl_80164D60__fzgx_offset_8B00": "lbl_80164D60+0x8B00",
-      "...bss.0": "lbl_80164D60"
-    }
+    "collapsed": true
   },
   {
     "module": "main",
@@ -9880,21 +9842,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/gx.c",
-    "symbols": [
-      "gx",
-      "lbl_801A705C"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/lbl_8008FF40.c",
     "symbols": [
       "lbl_8008FF40"
@@ -10489,8 +10436,7 @@
       "lbl_80126240",
       "lbl_80128160",
       "lbl_80128180",
-      "lbl_80128190",
-      "lbl_80128990"
+      "lbl_80128190"
     ],
     "status": "matching",
     "matching_for": [
@@ -10720,12 +10666,34 @@
       "lbl_8015D100",
       "lbl_8015D180",
       "lbl_8015D200",
-      "lbl_8015E880",
-      "lbl_8015FF00",
-      "lbl_80160500",
-      "lbl_80160C80",
-      "lbl_80164D20",
-      "lbl_80164D60",
+      "lbl_8015E880"
+    ],
+    "status": "matching",
+    "matching_for": [
+      "GFZE01"
+    ],
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "main",
+    "source": "dol/data/lbl_80164D20.c",
+    "symbols": [
+      "lbl_80164D20"
+    ],
+    "status": "matching",
+    "matching_for": [
+      "GFZE01"
+    ],
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "main",
+    "source": "dol/data/lbl_80176160.c",
+    "symbols": [
       "lbl_80176160",
       "lbl_80177960",
       "lbl_80177B80"
@@ -11052,10 +11020,20 @@
     "source": "dol/data/lbl_801A6438.c",
     "symbols": [
       "lbl_801A6438",
-      "SwitchThreadCallback",
-      "__SIVersion",
-      "lbl_801A644C",
-      "lbl_801A6454",
+      "SwitchThreadCallback"
+    ],
+    "status": "matching",
+    "matching_for": [
+      "GFZE01"
+    ],
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "main",
+    "source": "dol/data/__EXIVersion.c",
+    "symbols": [
       "__EXIVersion",
       "lbl_801A6468"
     ],
@@ -11300,35 +11278,6 @@
     "symbols": [
       "lbl_801A69E0",
       "lbl_801A69E4"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A6AF8.c",
-    "symbols": [
-      "lbl_801A6AF8",
-      "lbl_801A6AFC"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A6B30.c",
-    "symbols": [
-      "lbl_801A6B30"
     ],
     "status": "matching",
     "matching_for": [
@@ -11594,51 +11543,6 @@
     "source": "dol/data/lbl_801A6FF0.c",
     "symbols": [
       "lbl_801A6FF0"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A7060.c",
-    "symbols": [
-      "lbl_801A7060",
-      "lbl_801A7064"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A7068.c",
-    "symbols": [
-      "lbl_801A7068",
-      "lbl_801A706C"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A7070.c",
-    "symbols": [
-      "lbl_801A7070",
-      "lbl_801A7078"
     ],
     "status": "matching",
     "matching_for": [
@@ -12514,12 +12418,25 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8002123C.c",
+    "source": "dol/ax/AXCL.c",
     "symbols": [
-      "fn_8002123C"
+      "fn_800211F8",
+      "fn_80021200",
+      "fn_8002123C",
+      "fn_800218EC",
+      "fn_80021910",
+      "fn_80021914",
+      "fn_80021928"
     ],
     "status": "matching",
-    "mw_version": "GC/1.2.5n"
+    "matching_for": [
+      "GFZE01"
+    ],
+    "mw_version": "GC/1.2.5n",
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ]
   },
   {
     "module": "main",
@@ -13368,24 +13285,9 @@
     ],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
-    "pool": {
-      "@118": "lbl_801A705C",
-      "@119": "lbl_801A7060",
-      "@120": "lbl_801A7064",
-      "@181": "lbl_801A7068",
-      "@182": "lbl_801A706C",
-      "@183": "lbl_801A7070",
-      "@185": "lbl_801A7078"
-    },
     "status": "matching",
     "matching_for": [
       "GFZE01"
-    ],
-    "own": [
-      "lbl_801A6BD8",
-      "lbl_801A6BE0",
-      "lbl_801A6BE8",
-      "resetFuncRegistered$63"
     ]
   },
   {
@@ -13767,10 +13669,7 @@
     "matching_for": [
       "GFZE01"
     ],
-    "mw_version": "GC/1.2.5n",
-    "pool": {
-      "...data.0": "lbl_80128990"
-    }
+    "mw_version": "GC/1.2.5n"
   },
   {
     "module": "main",
@@ -13814,15 +13713,7 @@
       "-str",
       "reuse,readonly"
     ],
-    "collapsed": true,
-    "pool": {
-      "@5": "@62",
-      "@37": "@154"
-    },
-    "own": [
-      "@62",
-      "@154"
-    ]
+    "collapsed": true
   },
   {
     "module": "main",
