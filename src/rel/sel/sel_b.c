@@ -8695,7 +8695,7 @@ void fn_10_1A8B0(s16 x, s16 y) {
     s32 player;
     f32 t;
     f32 k;
-    fn_10_1A8B0_SelSprite sprite;
+    FontDrawPacket sprite;
     u32 color;
     f32 r;
     static const SelRGBA yellow = {0xFF, 0xFF, 0xFF, 0x00};
@@ -8752,16 +8752,16 @@ void fn_10_1A8B0(s16 x, s16 y) {
 
     if (fn_10_C258( (SelContext *)((Sig_fn_10_C258_SelContext *)&(*((SelInfo *)&lbl_1_bss_8B3A0))), lbl_1_bss_962) < 2) {
         fn_1_49410();
-        sprite = (*((const fn_10_1A8B0_SelSprite *)&lbl_1_rodata_26F8));
+        sprite = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
         t = 1.0f;
         sprite.x = x;
         sprite.y = y;
         sprite.z = 2.0f;
         sprite.flags = 10;
-        sprite.kind = 2;
+        sprite.image = 2;
         sprite.alpha = b;
         k = 36.0f + 12.0f * (f32)(30.0f * a);
-        fn_1_50A90( (void *)(fn_10_1A8B0_SelSprite *)(&sprite), 0x12, 0x2d,
+        fn_1_50A90(&sprite, 0x12, 0x2d,
                    (s32)(k * t),
                    (s32)(45.0f + 21.0f * (f32)(4.0f * a)));
         fn_1_495C8( (void *)(s32)(1));
