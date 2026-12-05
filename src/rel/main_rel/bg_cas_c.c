@@ -601,7 +601,7 @@ void fn_1_FD388(CasTex *arg0, f32 arg1) {
     fn_1_FD3A8(arg0, arg1);
 }
 
-#define FIFO(x) (*(volatile f32 *)GX_FIFO_BASE = (x)) /* volatile: hardware port */
+#include "dolphin/GXVert.h"
 
 static inline void cas_up_vector(CasVec *up) {
     CasVec v = {0.0f, 1.0f, 0.0f};
@@ -660,10 +660,14 @@ void fn_1_FD3A8(CasTex *arg0, f32 arg1) {
     fn_8003462C(128, 0, 4);
     {
         f32 a = v9 * v4; f32 c = v9 * v6; f32 d = v9 * v3; f32 b = v9 * v5;
-        FIFO(a); FIFO(b); FIFO(0.0f); FIFO(0.0f); FIFO(0.0f);
-        FIFO(a); FIFO(c); FIFO(0.0f); FIFO(0.0f); FIFO(1.0f);
-        FIFO(d); FIFO(c); FIFO(0.0f); FIFO(1.0f); FIFO(1.0f);
-        FIFO(d); FIFO(b); FIFO(0.0f); FIFO(1.0f); FIFO(0.0f);
+        GXPosition3f32(a, b, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(a, c, 0.0f);
+        GXTexCoord2f32(0.0f, 1.0f);
+        GXPosition3f32(d, c, 0.0f);
+        GXTexCoord2f32(1.0f, 1.0f);
+        GXPosition3f32(d, b, 0.0f);
+        GXTexCoord2f32(1.0f, 0.0f);
     }
 }
 
