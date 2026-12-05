@@ -9420,14 +9420,14 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
     v0 = arg0->unk_0;
 
     v0 = v0 * 53 + 74;
-    loc_54 = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8));
+    loc_54 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_54.image = 0x9E2B;
     loc_54.flags = 5;
     if ((s32)arg0->unk_0 == (s32)((u32)fn_1_D66B0() & 0xFF)) {
         *(SelRGBA *)&loc_50 = color0;
         *(u8 *)((u8 *)&loc_50 + 0) = (u8)(s32)((120.0) * PPC_FABS(((f64)lbl_8006D188((s16)(lbl_801A66A0 << 9)))));
         *(u8 *)((u8 *)&loc_50 + 1) = (u8)(s32)((80.0) * PPC_FABS(((f64)lbl_8006D188((s16)(lbl_801A66A0 << 9)))));
-        *(u32 *)((u8 *)&loc_54 + 60) = loc_50;
+        *(u32 *)loc_54.color_add = loc_50;
     }
     loc_54.x = (356.0f);
     loc_54.y = (f32)v0;
@@ -9459,7 +9459,7 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
     fn_1_49590((0.300000012f));
     fn_1_495B0(0x80000000);
     v12 = v0 + 12;
-    loc_54 = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8));
+    loc_54 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_54.image = 0x9E14;
     loc_54.flags = 10;
     f1 = (0.5f);
@@ -9479,7 +9479,7 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
     *(SelRGBA *)&loc_48 = color2;
     fn_1_49514(&loc_48);
     fn_1_4CE48((62.0f), (Obj_1_bss_4B9CC *)"\x82\xD9\x82\xE8\x82\xB1\x82\xB5 \x83m\x83\x8A\x82\xB1");
-    loc_54 = *(FontDrawPacket *)&(*((u32 *)&lbl_1_rodata_26F8));
+    loc_54 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_54.image = 0x9500;
     loc_54.x = (426.0f);
     loc_54.y = (f32)v12;
