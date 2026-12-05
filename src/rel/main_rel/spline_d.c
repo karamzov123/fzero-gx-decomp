@@ -379,21 +379,24 @@ s32 fn_1_F7EDC(s16 value) {
     return (mask & result) != 0;
 }
 
+static inline s32 spline_test(u64 mask, u64 bit) {
+    s32 result = 0;
+
+    if (mask & bit) {
+        result = 1;
+    }
+    return result;
+}
+
 void fn_1_F7F48(s16 value) {
     Obj_1_bss_7F0C0 *p;
     u64 mask;
     u64 bit;
-    /* WARNING: compiler-diff device, not original code: one-field flag; a plain s32 changes 337 disassembly lines */
-    struct { s32 value; } cond;
 
     bit = (u64)1 << value;
     p = (Obj_1_bss_7F0C0 *)&lbl_1_bss_7F0C0;
     mask = p->unk_0 | p->unk_18;
-    cond.value = 0;
-    if (mask & bit) {
-        cond.value = 1;
-    }
-    if (((0) == cond.value)) {
+    if (spline_test(mask, bit) == 0) {
         if ((fn_1_8D5F0(value) & 0x20000000) == 0) {
             lbl_1_bss_7F0C0.unk_48 |= bit;
         }
@@ -1262,8 +1265,6 @@ static char *lbl_1_data_3EEA4[10] = {
 };
 #endif
 
-/* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 312 disassembly lines (spline/fn_1_FA1D8.c) */
-#pragma opt_common_subs off
 void fn_1_FA1D8(u32 arg0, u32 arg1, SplineTimeTable *table) {
     s32 i;
     s32 k;
@@ -1274,10 +1275,8 @@ void fn_1_FA1D8(u32 arg0, u32 arg1, SplineTimeTable *table) {
     u32 sec1;
 
     packed = fn_1_F2740(arg0, arg1);
-    min0 = (packed >> 20) & 0xFF;
-    sec0 = (packed >> 12) & 0xFF;
-    min1 = min0;
-    sec1 = sec0;
+    min1 = min0 = (packed >> 20) & 0xFF;
+    sec1 = sec0 = (packed >> 12) & 0xFF;
     min0 *= 4;
     sec0 *= 4;
     min1 *= 1.5;
@@ -1344,7 +1343,6 @@ void fn_1_FA1D8(u32 arg0, u32 arg1, SplineTimeTable *table) {
         }
     }
 }
-#pragma opt_common_subs reset
 // Store the value when initialization permits the update.
 void fn_1_FA450(u8 value) {
     u8 local[0x14c0];
