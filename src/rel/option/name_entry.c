@@ -251,8 +251,7 @@ return;
 }
 n2 = (p->unk_C + 1) & 0x1F;
 t = lbl_4_bss_5680->unk_20;
-/* WARNING: compiler-diff device, not original code (__rlwnm intrinsic: retail tests the bit with one rlwnm;
-   `t & (0x80000000U >> p->unk_C)` is 7 words, `(t >> (31 - p->unk_C)) & 1` 8) */
+/* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
 if (PPC_RLWNM(t, n2, 31, 31) != 0) {
 if (p->unk_0 != 1 || p->unk_1 != 0x18) {
 p->unk_0 = 4;
