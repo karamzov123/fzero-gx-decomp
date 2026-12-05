@@ -3724,8 +3724,6 @@ __declspec(section ".fzgxpool") static void fzgx_bss_prime(void) {
 #pragma section code_type ".text"
 
 
-/* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 381 disassembly lines (live_camera/fn_1_107B8.c) */
-#pragma opt_common_subs off
 void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
     f32 dz;
     const struct fn_1_107B8_lbl_1_rodata_4E0 *ro;
@@ -3755,8 +3753,7 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
 
     ro = &lbl_1_rodata_4E0;
     lbl_1_data_4484__fzgx_offset_6C = 1;
-    r = lbl_1_bss_17C4__fzgx_offset_4;
-    rec = &r[cam->unk_4];
+    rec = &(r = lbl_1_bss_17C4__fzgx_offset_4)[cam->unk_4];
     mode = cam->unk_0;
     if (mode == 5 || mode <= 1 || mode == 2) {
         nrec = lbl_1_data_44F4__fzgx_offset_4;
@@ -3862,7 +3859,6 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
     }
 }
 
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_107B8 */
 
 /* fzgx:begin fn_1_10AF0 */
