@@ -59,4 +59,14 @@ extern Obj_3_data_0 lbl_3_data_0;
 // lbl_3_bss_20850: .bss size 0x4, referenced by 22 functions, shape {'object': 29}
 extern u32 lbl_3_bss_20850;
 
+// lbl_3_bss_20854: .bss size 0xC, referenced by 6 functions, shape {'object': 15}
+#ifndef FZGX_TYPEDEF_Obj_3_bss_20854
+#define FZGX_TYPEDEF_Obj_3_bss_20854
+typedef struct {
+    struct Slot *unk_0;  // 15 loads, 0 stores
+    u8 pad_4[0x8];
+} Obj_3_bss_20854;
+#endif
+extern Obj_3_bss_20854 lbl_3_bss_20854;
+
 #endif  // REL_CUSTOMIZE_GLOBALS_H

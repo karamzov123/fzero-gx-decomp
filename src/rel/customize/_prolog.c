@@ -13,7 +13,6 @@ extern Obj_1_bss_970 lbl_1_bss_970;
 extern u8 lbl_1_bss_9F8[];
 extern s32 lbl_3_bss_120;
 extern s16 lbl_3_bss_20[104];
-extern u32 lbl_3_bss_20854[3];
 extern u8 lbl_3_bss_20860[0x1100];
 extern u8 lbl_3_bss_21960[10368];
 extern u8 lbl_3_bss_2437C[44];
@@ -5002,10 +5001,6 @@ struct Data {
     u32 unk_11D4;
 };
 
-struct Base {
-    struct Slot *unk_0;
-};
-
 struct Slot {
     u8 pad_0[0x324];
     u32 unk_324;
@@ -5044,13 +5039,12 @@ void fn_3_5F28(u32 arg0) {
 
     p_data->unk_11D4 = fn_1_12A32C(((u8 *)p_data + 0x1164));
     fn_1_12A2B8(1);
-    /* WARNING: compiler-diff device, not original code: view of lbl_3_bss_20854 (prologue declares u8[]); a u32[3] declaration changes the unrolled store loop */
-    fn_1_80C18((u8 *)(*(struct Base *)&lbl_3_bss_20854).unk_0, lbl_3_bss_7DB60, 41);
+    fn_1_80C18((u8 *)lbl_3_bss_20854.unk_0, lbl_3_bss_7DB60, 41);
     fn_1_12A2B8(0);
 
     i = 0;
     while (i < 41) {
-        (*(struct Base *)&lbl_3_bss_20854).unk_0[i].unk_324 = p_data->unk_11D4;
+        lbl_3_bss_20854.unk_0[i].unk_324 = p_data->unk_11D4;
         i++;
     }
 }
@@ -5084,7 +5078,7 @@ void fn_3_60C8(void) {
     v1 = 0;
     v2 = 0;
     while ((s16)v1 < 41) {
-    fn_1_7F934((void *)(lbl_3_bss_20854[0] + v2));
+    fn_1_7F934((void *)((u8 *)lbl_3_bss_20854.unk_0 + v2));
     v2 += 1088;
     v1++;
 }
@@ -5899,11 +5893,6 @@ typedef struct lbl_3_bss_20_t {
     u8 pad_1[0xcf];
 } lbl_3_bss_20_t;
 
-typedef struct lbl_3_bss_20854_t {
-    u32 base;
-    u8 pad_4[0x8];
-} lbl_3_bss_20854_t;
-
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 u32 fzgx_obj_lbl_3_bss_0[2];
 s32 lbl_3_bss_8;
@@ -5917,7 +5906,7 @@ s16 lbl_3_bss_20844;
 u32 lbl_3_bss_20848;
 u32 lbl_3_bss_2084C;
 u32 lbl_3_bss_20850;
-lbl_3_bss_20854_t lbl_3_bss_20854;
+Obj_3_bss_20854 lbl_3_bss_20854;
 
 #pragma section code_type ".fzgxpool"
 static void fzgx_bss_layout(void) {
@@ -5941,7 +5930,7 @@ static void fzgx_bss_layout(void) {
 static inline void fn_3_6E14_each(void) {
     s16 i;
     for (i = 0; i < 0x29; i++) {
-        fn_1_7F934((void *)(lbl_3_bss_20854.base + i * 0x440));
+        fn_1_7F934((void *)((u8 *)lbl_3_bss_20854.unk_0 + i * 0x440));
     }
 }
 

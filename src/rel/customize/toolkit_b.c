@@ -2930,7 +2930,7 @@ s32 fn_3_1EFE4(void) {
             mathutil_mtxA_rotate_y((s32)(v43 * (v41 % 360)));
             fn_80072558();
             part = fn_1_F22E4(*(s16 *)((u8 *)v0 + 8));
-            v44 = lbl_3_bss_20854.unk_0 + part * 1088;
+            v44 = (u32)lbl_3_bss_20854.unk_0 + part * 1088;
             if (part < 0 || part > 40)
                 v44 = 0;
             if (v44 == 0)
@@ -4495,7 +4495,7 @@ lbl_8006E14C(0.6000000238418579f);
 lbl_8006DB74(loc_54);
 lbl_8006DFE8(loc_54);
 fn_80072558();
-v28=lbl_3_bss_20854.unk_0+v17*0x440;
+v28=(u32)lbl_3_bss_20854.unk_0+v17*0x440;
 if(v28==0) return 0;
 if(v20==1) {
 v18=0.6274510025978088f;
@@ -5159,7 +5159,7 @@ lbl_8006E14C(0.6000000238418579f);
 lbl_8006DB74(loc_54);
 lbl_8006DFE8(loc_54);
 fn_80072558();
-v28=lbl_3_bss_20854.unk_0+v17*0x440;
+v28=(u32)lbl_3_bss_20854.unk_0+v17*0x440;
 if(v28==0) return 0;
 v18=1.0f;
 fn_1_870BC(v28,1,(Sig_fn_1_87610_Fn187610Data*)v28,0,4,v18);

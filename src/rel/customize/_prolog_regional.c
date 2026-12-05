@@ -9,7 +9,6 @@ extern s32 lbl_1_bss_970;
 extern u8 lbl_1_bss_9F8[];
 extern s32 lbl_3_bss_120;
 extern s16 lbl_3_bss_20[104];
-extern u8 lbl_3_bss_20854[0xc];
 extern u8 lbl_3_bss_20860[0x1100];
 extern u8 lbl_3_bss_21960[10368];
 extern u8 lbl_3_bss_2437C[44];

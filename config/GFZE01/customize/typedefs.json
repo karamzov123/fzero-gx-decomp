@@ -11,5 +11,10 @@
   "fields": {
    "2C": "s32[4]"
   }
+ },
+ "lbl_3_bss_20854": {
+  "fields": {
+   "0": "struct Slot *"
+  }
  }
 }

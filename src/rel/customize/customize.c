@@ -924,14 +924,10 @@ struct Sig_fn_80071718_fn_80071718_Arg0 {
 struct fn_3_B6E4_lbl_3_data_11D4 {
     u32 unk_0;
 };
-struct fn_3_B6E4_lbl_3_bss_20854 {
-    u32 unk_0;
-};
 
 
 
 
-extern struct fn_3_B6E4_lbl_3_bss_20854 lbl_3_bss_20854;
 extern struct fn_3_B6E4_lbl_3_data_11D4 lbl_3_data_11D4;
 
 
@@ -951,7 +947,7 @@ extern void fn_80071718(u32);
 static inline void fn_3_B6E4_each(void) {
     s16 i;
     for (i = 0; i < 41; i++) {
-        fn_1_7F934((Sig_fn_1_A7728_FnA7728Object *)(lbl_3_bss_20854.unk_0 + i * 1088));
+        fn_1_7F934((Sig_fn_1_A7728_FnA7728Object *)((u8 *)lbl_3_bss_20854.unk_0 + i * 1088));
     }
 }
 
