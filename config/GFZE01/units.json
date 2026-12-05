@@ -26487,9 +26487,10 @@
       "off"
     ],
     "pool": {
-      "@74": "lbl_1_rodata_8600",
-      "@79": "lbl_1_rodata_8608",
-      "@72": "lbl_1_rodata_85F0"
+      "@84": "lbl_1_rodata_8600",
+      "@89": "lbl_1_rodata_8608",
+      "@81": "lbl_1_rodata_85F0",
+      "@82": "lbl_1_rodata_85F4"
     },
     "mw_version": null
   },
