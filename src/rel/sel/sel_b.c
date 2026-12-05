@@ -8310,39 +8310,39 @@ void fn_10_1973C(void) {
     s8 *tab;
     Obj_5197C *p;
     s16 idx;
-    Car car;
-    Packet pkt;
+    FontDrawPacket car;
+    FontDrawPacket pkt;
 
     idx = ((Obj_8B3A0 *)&lbl_1_bss_8B3A0)->unk_9e;
 
-    pkt = *(Packet *)(*(u32 (*)[])&lbl_1_rodata_26F8);
-    pkt.w[0] = 0x9E1F;
+    pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    pkt.image = 0x9E1F;
     fn_1_51914(&pkt);
 
-    car = *(Car *)(*(u32 (*)[])&lbl_1_rodata_26F8);
+    car = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     tab = &lbl_10_bss_5560C[0].kind;
-    car.pos[1] = 586.0f;
-    car.pos[2] = 172.0f;
-    car.pos[3] = 400.0f;
-    car.field_54 = (f32)(tab[idx * 0x14] == 4);
-    car.field_30 = 0x500000B;
-    car.field_50 = (u32)fn_10_12E34;
-    car.field_2c = 0.7f;
+    car.x = 586.0f;
+    car.y = 172.0f;
+    car.z = 400.0f;
+    *(f32 *)&car.unk_54 = (f32)(tab[idx * 0x14] == 4);
+    car.flags = 0x500000B;
+    car.vertex_callback = fn_10_12E34;
+    car.alpha = 0.7f;
     fn_1_51990(&car);
 
     p = &(*(Obj_5197C *)&lbl_10_bss_5197C);
     if (tab[idx * 0x14] == 4) {
-        fn_1_8CED0(p, fn_1_48690(pkt.w[0]), fn_1_486C4(pkt.w[0]));
+        fn_1_8CED0(p, fn_1_48690(pkt.image), fn_1_486C4(pkt.image));
         p->unk_44 = 30.0f;
         fn_1_8D1C8(p, (cb_t)fn_10_19C90, (void *)&idx);
     }
 
     if (lbl_1_bss_8CA28) {
-        car.pos[4] *= 2.0f;
-        car.pos[5] *= 2.0f;
+        car.scale_x *= 2.0f;
+        car.scale_y *= 2.0f;
     }
 
-    fn_1_4FC50( (FontDrawPacket *)(void *)(&car), p->unk_34, p->unk_30, p->unk_32, p->unk_60);
+    fn_1_4FC50(&car, p->unk_34, p->unk_30, p->unk_32, p->unk_60);
 }
 /* fzgx:end fn_10_1973C */
 
