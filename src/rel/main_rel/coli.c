@@ -926,11 +926,20 @@ typedef struct Fn_1_2A678_Dest {
     Fn_1_2A678_Values values;
 } Fn_1_2A678_Dest;
 
-/* fn_1_17098 */
-typedef struct Part {
-    u32 flags;
-    u8 pad_4[0x5c - 0x4];
-} Part;
+/* One hover corner: 4 x 0x5C at machine +0x244 (Body.parts, HoverMachine.unk_244) */
+typedef struct HoverCorner {
+    u32 flags;          /* 0x00 ground/air state (0x2 in contact) */
+    u8 pad_4[0x4];
+    Vec3 unk_8;         /* 0x08 */
+    Vec3 unk_14;        /* 0x14 */
+    Vec3 unk_20;       /* 0x20 world position, current */
+    Vec3 unk_2C;   /* 0x2C track normal 1 */
+    Vec3 unk_38;   /* 0x38 track normal 2 */
+    f32 unk_44;          /* 0x44 slope / compression */
+    u8 pad_48[0x4];
+    Vec3 unk_4C;     /* 0x4C suspension force (machine frame) */
+    f32 unk_58;      /* 0x58 suspension magnitude */
+} HoverCorner;
 
 /* fn_1_17098 */
 typedef struct Body {
@@ -969,7 +978,7 @@ typedef struct Body {
     u8 pad_208[0x10];
     u32 f218;
     u8 pad_21C[0x28];
-    Part parts[4];       /* 0x244 */
+    HoverCorner parts[4]; /* 0x244 */
     u8 pad_3B4[0xC8];
     u32 f47C;
     u8 pad_480[0x1];
@@ -3357,19 +3366,6 @@ typedef struct fn_1_2ABD4_Node {
     u32 v98;
     u32 v9c;
 } fn_1_2ABD4_Node;
-
-/* fn_1_2AF0C */
-typedef struct HoverCorner {
-    u32 unk_0;          /* 0x00 ground/air state (0x2 in contact) */
-    u8 pad_4[0x1C];
-    Vec3 unk_20;       /* 0x20 world position, current */
-    Vec3 unk_2C;   /* 0x2C track normal 1 */
-    Vec3 unk_38;   /* 0x38 track normal 2 */
-    f32 unk_44;          /* 0x44 slope / compression */
-    u8 pad_48[0x4];
-    Vec3 unk_4C;     /* 0x4C suspension force (machine frame) */
-    f32 unk_58;      /* 0x58 suspension magnitude */
-} HoverCorner;
 
 /* fn_1_2AF0C */
 typedef struct HoverMachine {
