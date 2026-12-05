@@ -2801,13 +2801,11 @@ extern u32 lbl_801A6410;
  * allocation; keep MWCC from hoisting it into a saved register. */
 /* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 322 disassembly lines (live_camera/fn_1_F6A8.c) */
 #pragma opt_common_subs off
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 14 disassembly lines (live_camera/fn_1_F6A8.c) */
-#pragma opt_propagation off
 /* Load the three live-camera data files into freshly allocated buffers. */
 void fn_1_F6A8(void) {
     Obj_1_data_43B8 *dat = (Obj_1_data_43B8 *)&lbl_1_data_43B8;
     Obj_1_bss_1148 *st = (Obj_1_bss_1148 *)&lbl_1_bss_1148;
-    u32 size;
+    s32 size;
     s32 mode;
     u32 n;
     char path[128];
@@ -2863,7 +2861,7 @@ void fn_1_F6A8(void) {
     dat->unk_13C = fn_1_45B2C(&file) / 84;
     n = ALIGN32(fn_1_45B2C(&file));
     size = n;
-    st->unk_67C = fn_1_4630(lbl_801A6410, n, (const char *)dat + 0x68, 0x58D);
+    st->unk_67C = fn_1_4630(lbl_801A6410, size, (const char *)dat + 0x68, 0x58D);
     fn_1_458A0(&file, (void *)st->unk_67C, size, 0);
     fn_1_45850(&file);
 
@@ -2878,8 +2876,8 @@ void fn_1_F6A8(void) {
         fn_1_45730(path, &file);
     }
     dat->unk_140 = fn_1_45B2C(&file) / 40;
-    mode = ALIGN32(fn_1_45B2C(&file));
-    size = mode;
+    n = ALIGN32(fn_1_45B2C(&file));
+    size = n;
     st->unk_680 = fn_1_4630(lbl_801A6410, size, (const char *)dat + 0x68, 0x5A5);
     fn_1_458A0(&file, (void *)st->unk_680, size, 0);
     fn_1_45850(&file);
