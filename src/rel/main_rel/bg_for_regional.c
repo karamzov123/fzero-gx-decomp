@@ -680,6 +680,7 @@ s32 fn_1_E1408(E1408Object *a, E1408Object *b) {
     b->other = a;
     return 1;
 }
+#pragma opt_lifetimes reset
 /* fzgx:end fn_1_E1408 */
 
 /* fzgx:begin fn_1_E1934 */
