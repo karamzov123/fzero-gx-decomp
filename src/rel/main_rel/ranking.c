@@ -204,7 +204,6 @@ static inline s32 clamp10(s32 n) {
     return n < 0 ? 0 : (n > 10 ? 10 : n);
 }
 
-#pragma opt_loop_invariants off
 static inline void fn_1_1556B4_loop10(s32 count, u8 arg0, RankEntry *dst) {
     s32 i;
         for (i = clamp10(count); i < 10; i++) {
@@ -242,6 +241,7 @@ void fn_1_1556B4(u8 arg0, u8 arg1) {
     RankEntry *list;
     u32 y;
     s32 j;
+    RankRecord *r;
 
     if (fzgx_obj_lbl_1_bss_8EF20 == 0) {
         return;
@@ -374,11 +374,12 @@ void fn_1_1556B4(u8 arg0, u8 arg1) {
     lbl_1_bss_8F3E4__fzgx_offset_0 = -1;
     fn_1_3EF14(&buf);
     if (buf.flags & 0x1000) {
+        r = &buf.e;
         e = fzgx_obj_lbl_1_bss_8EF20;
         for (i = 9; i >= 0; i--) {
-            if (buf.e.unk_0 == e[i].unk_0 && buf.e.unk_18 == e[i].unk_18 && buf.e.unk_1A == e[i].unk_1A
-                && buf.e.unk_1B == e[i].unk_1B && buf.e.unk_1C == e[i].unk_1C && buf.e.unk_1D == e[i].unk_1D
-                && buf.e.unk_1E == e[i].unk_1E && buf.e.unk_1F == e[i].unk_1F) {
+            if (r->unk_0 == e[i].unk_0 && r->unk_18 == e[i].unk_18 && r->unk_1A == e[i].unk_1A
+                && r->unk_1B == e[i].unk_1B && r->unk_1C == e[i].unk_1C && r->unk_1D == e[i].unk_1D
+                && r->unk_1E == e[i].unk_1E && r->unk_1F == e[i].unk_1F) {
                 lbl_1_bss_8F3E4__fzgx_offset_0 = i;
                 fzgx_obj_lbl_1_bss_8F3E0 = 1;
                 break;
@@ -386,7 +387,6 @@ void fn_1_1556B4(u8 arg0, u8 arg1) {
         }
     }
 }
-#pragma opt_loop_invariants reset
 /* fzgx:end fn_1_1556B4 */
 
 /* fzgx:begin fn_1_155F7C */
@@ -462,71 +462,38 @@ u8 pad_44[0x4];
 
 extern void fn_1_3EF14(void *);
 extern char *strncpy(char *, const char *, size_t);
-typedef struct {
-u32 unk_0;
-u8 pad_4[0x1440];
-u32 unk_1444;
-u8 pad_1448[0x14];
-u16 unk_145C;
-u8 unk_145E;
-u8 unk_145F;
-u8 unk_1460;
-u8 unk_1461;
-u8 unk_1462;
-u8 unk_1463;
-u8 pad_1464[0x5C];
-} Rec_155FB4;
-typedef struct {
-u32 unk_0;
-u8 pad_4[0x14];
-u16 unk_18;
-u8 unk_1A;
-u8 pad_1B[5];
-u8 pad_20[0x18];
-} Entry_155FB4;
-/* the record fields compared after the loop-invariant id are re-read every pass */
-
-#pragma opt_loop_invariants off
 void fn_1_155FB4(char *arg) {
-Rec_155FB4 rec;
+    RankBuf buf;
+    RankRecord *r;
+    RankEntry *list;
+    s32 i;
 
-Entry_155FB4 *a;
-Entry_155FB4 *p;
-s32 i;
-    size_t lab_t2;
-lab_t2 = 0x10;
-strncpy(lbl_1_bss_8F3E4__fzgx_offset_4, arg, lab_t2);
-lbl_1_bss_8F3E4__fzgx_offset_4[0x10] = 0;
-fn_1_3EF14(&rec);
-if (rec.unk_0 & 0x1000) {
-a = (Entry_155FB4 *)fzgx_obj_lbl_1_bss_8EF20;
-for (i = 9; i >= 0; i--) {
-/* record fields other than the loop-invariant id are re-read on every pass: retail reloads them inside the loop */
-#define VRF(f) (((Rec_155FB4 *)&rec)->f)
-if ((a)[i].unk_0 == rec.unk_1444 && a[i].unk_18 == VRF(unk_145C)
-&& a[i].unk_1A == VRF(unk_145E) && a[i].pad_1B[0] == VRF(unk_145F)
-&& a[i].pad_1B[1] == VRF(unk_1460) && a[i].pad_1B[2] == VRF(unk_1461)
-&& a[i].pad_1B[3] == VRF(unk_1462) && a[i].pad_1B[4] == VRF(unk_1463) ) {
-strncpy((char *)&a[i].pad_4[4], arg, 0x10);
-break;
+    strncpy(lbl_1_bss_8F3E4__fzgx_offset_4, arg, 0x10);
+    lbl_1_bss_8F3E4__fzgx_offset_4[0x10] = 0;
+    fn_1_3EF14(&buf);
+    if (buf.flags & 0x1000) {
+        r = &buf.e;
+        list = fzgx_obj_lbl_1_bss_8EF20;
+        for (i = 9; i >= 0; i--) {
+            if (list[i].unk_0 == r->unk_0 && list[i].unk_18 == r->unk_18 && list[i].unk_1A == r->unk_1A
+                && list[i].unk_1B == r->unk_1B && list[i].unk_1C == r->unk_1C && list[i].unk_1D == r->unk_1D
+                && list[i].unk_1E == r->unk_1E && list[i].unk_1F == r->unk_1F) {
+                strncpy(list[i].name, arg, 0x10);
+                break;
+            }
+        }
+        for (i = 9; i >= 0; i--) {
+            if (fzgx_obj_lbl_1_bss_8EF68[i].unk_0 == r->unk_0 && fzgx_obj_lbl_1_bss_8EF68[i].unk_18 == r->unk_18
+                && fzgx_obj_lbl_1_bss_8EF68[i].unk_1A == r->unk_1A
+                && fzgx_obj_lbl_1_bss_8EF68[i].unk_1B == r->unk_1B && fzgx_obj_lbl_1_bss_8EF68[i].unk_1C == r->unk_1C
+                && fzgx_obj_lbl_1_bss_8EF68[i].unk_1D == r->unk_1D
+                && fzgx_obj_lbl_1_bss_8EF68[i].unk_1E == r->unk_1E && fzgx_obj_lbl_1_bss_8EF68[i].unk_1F == r->unk_1F) {
+                strncpy(fzgx_obj_lbl_1_bss_8EF68[i].name, arg, 0x10);
+                break;
+            }
+        }
+    }
 }
-}
-p = ((Entry_155FB4 *)(&fzgx_obj_lbl_1_bss_8EF68)) ;
-for (i = 9; i >= 0; i--) {
-if (((Entry_155FB4 *)(&fzgx_obj_lbl_1_bss_8EF68)) [i].unk_0 == rec.unk_1444 && ((Entry_155FB4 *)(&fzgx_obj_lbl_1_bss_8EF68)) [i].unk_18 == VRF(unk_145C)
-&& ((Entry_155FB4 *)(&fzgx_obj_lbl_1_bss_8EF68)) [i].unk_1A == VRF(unk_145E)
-&& ((Entry_155FB4 *)(&fzgx_obj_lbl_1_bss_8EF68)) [i].pad_1B[0] == VRF(unk_145F)
-&& ((Entry_155FB4 *)(&fzgx_obj_lbl_1_bss_8EF68)) [i].pad_1B[1] == VRF(unk_1460)
-&& ((Entry_155FB4 *)(&fzgx_obj_lbl_1_bss_8EF68)) [i].pad_1B[2] == VRF(unk_1461)
-&& ((Entry_155FB4 *)(&fzgx_obj_lbl_1_bss_8EF68)) [i].pad_1B[3] == VRF(unk_1462)
-&& ((Entry_155FB4 *)(&fzgx_obj_lbl_1_bss_8EF68)) [i].pad_1B[4] == VRF(unk_1463) ) {
-strncpy((char *)&((Entry_155FB4 *)(&fzgx_obj_lbl_1_bss_8EF68)) [i].pad_4[4], arg, 0x10);
-break;
-}
-}
-}
-}
-#pragma opt_loop_invariants reset
 /* fzgx:end fn_1_155FB4 */
 
 /* fzgx:begin fn_1_156198 */

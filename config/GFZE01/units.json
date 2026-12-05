@@ -28066,7 +28066,7 @@
     "pool": {
       "...bss.0": "lbl_1_bss_8EF20",
       "...rodata.0": "lbl_1_rodata_D8C8",
-      "@461": "lbl_1_rodata_D8C8",
+      "@468": "lbl_1_rodata_D8C8",
       "fzgx_obj_lbl_1_bss_8EF20": "lbl_1_bss_8EF20",
       "fzgx_obj_lbl_1_bss_8EF68": "lbl_1_bss_8EF68",
       "fzgx_obj_lbl_1_bss_8F3E0": "lbl_1_bss_8F3E0",
