@@ -800,97 +800,90 @@ void fn_12_8F80(MPVContext *context, fn_12_8F80_2_SJ *stream) {
 
 
 
-/* WARNING: compiler-diff device, not original code: opt_lifetimes off for fn_12_9594 (11 diff lines without it: the (s8) token keeps its own register and is copied into index; 7 spellings of token/index/shift tried, and a natural rewrite with named delta/residual/adjust locals: 78-89 lines, since retail keeps one register per variable across r29-r31 and reuses nb's r11 for the adjust). */
-#pragma opt_lifetimes off
+/* mpvdec_MotionSub, from the CC0 MK Deception reconstruction (mpv_dec.c); no pragma. */
 s32 fn_12_9594(MovieBits *state, MovieCode *code, s32 *out, s32 *base) {
-    u32 bits;
-    s32 count;
-    u32 word;
-    u32 *ptr;
-    s32 ret;
-    s32 value;
-    s32 index;
-    s32 shift;
-    s32 nb;
-    ret = 0;
-    bits = state->field_0;
-    count = state->field_8;
-    word = state->field_4;
-    ptr = (state->field_c);
-    nb = code->field_4;
-{
-    s32 sg;
-    sg = code->field_8;
-    index = bits >> 21;
-    if (count > 21)
-        index |= word >> (53 - count);
+    u32 bits = state->field_0;
+    s32 bit_offset = state->field_8;
+    u32 next_bits = state->field_4;
+    u32 *words = state->field_c;
+    u32 peek = bits >> 21;
+    s32 motion_code;
+    s32 entry;
+    u8 code_length;
+    u32 residual;
+    s32 delta;
+    s32 scaled_code;
+    s32 result = 0;
+    s32 r_size = code->field_4;
+    s32 shift = code->field_8;
 
-    if (((u32)index >> 7) == 0)
-        value = *(s16 *)(*(u32 *)&lbl_12_bss_6924 + ((u32)index << 1));
-    else
-        value = *(s16 *)(*(u32 *)&lbl_12_bss_6920 + (((u32)index >> 6) << 1));
-
-{
-    s32 token;
-    token = (s8)value;
-    index = token;
-    if (token == 0x7f) {
-        ret = -1;
+    if (bit_offset > 21) {
+        peek |= next_bits >> (53 - bit_offset);
+    }
+    if ((peek >> 7) == 0) {
+        entry = *(s16 *)(*(u32 *)&lbl_12_bss_6924 + (peek << 1));
     } else {
-        shift = (u16)value >> 8;
-        count += shift;
-        if (count >= 0x20) {
-            count -= 0x20;
-            bits = word << count;
-            word = *ptr++;
+        entry = *(s16 *)(*(u32 *)&lbl_12_bss_6920 + ((peek >> 6) << 1));
+    }
+
+    motion_code = (s8)entry;
+    if (motion_code == 0x7F) {
+        result = -1;
+    } else {
+        code_length = (entry >> 8) & 0xFF;
+        bit_offset += code_length;
+        if (bit_offset >= 32) {
+            bit_offset -= 32;
+            bits = next_bits << bit_offset;
+            next_bits = *words++;
         } else {
-            bits <<= shift;
+            bits <<= code_length;
         }
-        if (index == 0) {
+
+        if (motion_code == 0) {
             *out = *base;
         } else {
-            if (nb != 0) {
-                if (count >= 0x20 - nb) {
-                    count -= 0x20 - nb;
-                    if (count != 0) {
-                        bits |= word >> (nb - count);
-                        value = bits >> (0x20 - nb);
-                        bits = word << count;
+            if (r_size != 0) {
+                s32 residual_shift = 32 - r_size;
+                if (bit_offset >= residual_shift) {
+                    bit_offset -= residual_shift;
+                    if (bit_offset != 0) {
+                        bits |= next_bits >> (r_size - bit_offset);
+                        residual = bits >> residual_shift;
+                        bits = next_bits << bit_offset;
                     } else {
-                        value = bits >> (0x20 - nb);
-                        bits = word;
+                        residual = bits >> residual_shift;
+                        bits = next_bits;
                     }
-                    shift = *ptr++;
-                    word = shift;
+                    next_bits = *words++;
                 } else {
-                    value = bits >> (0x20 - nb);
-                    count += nb;
-                    bits <<= nb;
+                    residual = bits >> residual_shift;
+                    bit_offset += r_size;
+                    bits <<= r_size;
                 }
-                token = code->field_c - 1 - value;
-                index <<= nb;
-                if (index > 0)
-                    index -= token;
-                else
-                    index += token;
+                delta = (code->field_c - 1) - residual;
+                scaled_code = (s32)((u32)motion_code << r_size);
+                if (scaled_code > 0) {
+                    motion_code = scaled_code - delta;
+                } else {
+                    motion_code = scaled_code + delta;
+                }
             }
-            index += *base;
-            *out = (index << sg) >> sg;
+            motion_code += *base;
+            *out = (s32)((u32)motion_code << shift) >> shift;
             *base = *out;
         }
-        if (code->field_0 != 0)
-            *out <<= 1;
+        if (code->field_0 != 0) {
+            *out *= 2;
+        }
     }
-}
-    }
-    state->field_0 = bits;
-    state->field_4 = word;
-    state->field_8 = count;
-    state->field_c = ptr;
-    return ret;
-}
 
-#pragma opt_lifetimes reset
+    state->field_0 = bits;
+    state->field_4 = next_bits;
+    state->field_8 = bit_offset;
+    state->field_c = words;
+    return result;
+}
 
 /* --- rel/movie_module/fn_12_9730.c --- */
 /* --- rel/movie_module/fn_12_9730.c --- */
