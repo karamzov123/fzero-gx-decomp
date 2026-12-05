@@ -7990,7 +7990,7 @@ void fn_10_19308(void) {
         fn_10_0(&col, &row, lbl_1_bss_8B3A0.unk_C[player].unk_2, 0);
         if (!(lbl_10_bss_1C[row][col].unk_4 & 0x80000000)) {
             /* card icon */
-            pkt = (*((const FontDrawPacket *)&lbl_1_rodata_26F8));
+            pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
             pkt.image = 0x9C04;
             q = v / 6;
             r = v % 6;
@@ -7998,10 +7998,10 @@ void fn_10_19308(void) {
             pkt.y = 0.0078431377f + (f32)q / 7.0f;
             pkt.scale_x *= 0.14901961f;
             pkt.scale_y *= 0.14117648f;
-            fn_1_51914( (void *)(FontDrawPacket *)(&pkt));
+            fn_1_51914(&pkt);
 
             /* label */
-            pkt2 = (*((const FontDrawPacket *)&lbl_1_rodata_26F8));
+            pkt2 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
             pkt2.image = 0xA000;
             w = fn_1_A5DC4() ? 0x48 : 0x58;
             pkt2.x = 640.0f - (f32)w;
@@ -8014,12 +8014,12 @@ void fn_10_19308(void) {
             flag = (lbl_801A66A0 - lbl_1_bss_8B3A0.unk_E0[player] > 30 ||
                     (lbl_1_bss_8B3A0.unk_F0[player] != 0 && (s32)lbl_1_bss_8B3A0.unk_110[player] != 0)) ? 1 : 0;
             *(f32 *)&pkt2.unk_54 = (f32)flag;
-            fn_1_51990( (void *)(FontDrawPacket *)(&pkt2));
+            fn_1_51990(&pkt2);
             fn_1_4F734(&pkt2);
         }
     } else {
         sel = lbl_1_bss_8B3A0.unk_9E;
-        pkt3 = (*((const FontDrawPacket *)&lbl_1_rodata_26F8));
+        pkt3 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
         pkt3.x = SEL_LABEL_X();
         pkt3.y = 366.0f;
         pkt3.z = 85.0f;
