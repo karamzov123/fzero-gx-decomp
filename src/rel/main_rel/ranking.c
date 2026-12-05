@@ -1230,25 +1230,23 @@ typedef struct {
     u8 unk21;
 } Request_7070;
 
-#pragma opt_common_subs off
 void fn_1_157070(State *state) {
-    const f32 *table = lbl_1_rodata_D8C8;
     Request_7070 request;
     f32 amount;
 
     if (state->flags4c & 4) {
         amount = -state->value48 / state->value34;
-        amount = (amount - table[14]) / table[15];
-        if (amount > table[11]) {
-            amount = table[11];
-        } else if (amount < table[0]) {
-            amount = table[0];
+        amount = (amount - 2.0f) / 2.8000002f;
+        if (amount > 1.0f) {
+            amount = 1.0f;
+        } else if (amount < 0.0f) {
+            amount = 0.0f;
         }
 
         request.unk0 = 2;
-        request.unk4 = (s32)(table[16] * amount) + 300;
+        request.unk4 = (s32)(600.0f * amount) + 300;
         request.unk8 = 0;
-        request.unkc = (s32)(table[17] * amount) + 80;
+        request.unkc = (s32)(140.0f * amount) + 80;
         request.unke = 90;
         request.unk10 = 100;
         request.unk12 = 0;
@@ -1270,7 +1268,6 @@ void fn_1_157070(State *state) {
     }
 }
 
-#pragma opt_common_subs reset
 
 extern const f32 lbl_1_rodata_D910;
 extern const f32 lbl_1_rodata_D914[3];
