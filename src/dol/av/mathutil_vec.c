@@ -2,6 +2,8 @@
 #include "ppc_intrinsics.h"
 #include "mathutil_lc.h"
 #include "game/vec3.h"
+#include "mathutil_mtxA_z_axis_scaled.h"
+#include "mathutil_vec_cross_prod.h"
 
 /* Direction/angle, look-at and projection helpers of the engine math library. A separate retail file
  * from mathutil.c and the quaternion routines: its literal pool (the third of three in .sdata2)
@@ -202,31 +204,6 @@ void fn_8006F120(Vec3 *arg0, Vec3 *arg1) {
     lbl_8006E0C8(arg0);
 }
 
-static inline void mathutil_cross3(Vec3 *a, Vec3 *b, Vec3 *out) {
-    f32 ax;
-    f32 ay = a->y;
-    f32 az = a->z;
-    f32 bx = b->x;
-    f32 bz = b->z;
-    f32 by = b->y;
-    f32 x;
-    f32 y;
-    f32 z;
-
-    ax = a->x;
-    x = ay * bz;
-    x -= az * by;
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
-/* WARNING: compiler-diff device, not original code: without opt_propagation off fn_8006F1F0 differs by 20 instructions */
-#pragma opt_propagation off
 void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2) {
     Vec3 w;
     Vec3 u;
@@ -240,12 +217,12 @@ void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2) {
         lbl_8006D7DC(arg0);
         return;
     }
-    mathutil_cross3(arg1, &v, &w);
+    mathutil_vec_cross_prod(arg1, &v, &w);
     if (0.0f == lbl_8006D668(&w)) {
         lbl_8006D7DC(arg0);
         return;
     }
-    mathutil_cross3(&v, &w, &u);
+    mathutil_vec_cross_prod(&v, &w, &u);
     if (0.0f == lbl_8006D668(&u)) {
         lbl_8006D7DC(arg0);
         return;
@@ -265,34 +242,16 @@ void fn_8006F1F0(Vec3 *arg0, Vec3 *arg1, Vec3 *arg2) {
     p->unk_2C = arg0->z;
     lbl_8006DF44();
 }
-#pragma opt_propagation reset
 
 u16 fn_8006F394(void) {
-    /* WARNING: compiler-diff device, not original code: volatile keeps the three stack stores of v that retail performs (v is never read); plain Vec3 drops them (13 instructions differ), also when the call reads v.x / v.z (13, 14) */
-    volatile Vec3 v;
-    f32 a;
-    f32 b;
-    f32 c;
-    f32 scale;
+    Vec3 v;
 
-    scale = 1.0f;
-    a = mathutilDataV->mtxA[0][2] * scale;
-    c = mathutilDataV->mtxA[2][2] * scale;
-    b = mathutilDataV->mtxA[1][2] * scale;
-    v.x = a;
-    v.y = b;
-    v.z = c;
-    return lbl_8006D24C(a, c);
+    mathutil_mtxA_z_axis_scaled(&v, 1.0f);
+    return lbl_8006D24C(v.x, v.z);
 }
 
-/* WARNING: compiler-diff device, not original code: without opt_propagation off fn_8006F3E4 differs by 3 instructions (one stfs of vec scheduled later); reordering the pos/dir stores, folding the loads or a scale local give 16 / 8 / 6 */
-#pragma opt_propagation off
 void fn_8006F3E4(s16 *arg0, s16 *arg1, s16 *arg2) {
-    f32 neg;
     f32 sum;
-    f32 mz;
-    f32 my;
-    f32 mx;
     VecPair vec;
     f32 z;
     f32 x;
@@ -303,14 +262,7 @@ void fn_8006F3E4(s16 *arg0, s16 *arg1, s16 *arg2) {
     vec.pos.y = 1.0f;
     vec.pos.z = 0.0f;
 
-    neg = -1.0f;
-    mx = mathutilData->mtxA[0][2];
-    my = mathutilData->mtxA[1][2];
-    mz = mathutilData->mtxA[2][2];
-
-    vec.dir.x = mx * neg;
-    vec.dir.y = my * neg;
-    vec.dir.z = mz * neg;
+    mathutil_mtxA_z_axis_scaled(&vec.dir, -1.0f);
 
     lbl_8006E1C0(&vec, &vec);
 
@@ -329,11 +281,12 @@ void fn_8006F3E4(s16 *arg0, s16 *arg1, s16 *arg2) {
 
     lbl_8006DB30();
 }
-#pragma opt_propagation reset
 
-/* WARNING: compiler-diff device, not original code: without opt_common_subs off fn_8006F4E0 differs by 27 instructions */
+/* WARNING: compiler-diff device, not original code: without opt_common_subs off fn_8006F4E0 differs by 31 diff rows
+ * (8 with separate up/dir locals); the z-axis read is the asm kernel, the residue is the squared-length block */
 #pragma opt_common_subs off
-/* WARNING: compiler-diff device, not original code: without opt_dead_assignments off fn_8006F4E0 differs by 10 instructions (the 0.0f/1.0f literal family, see MWCC_IDIOMS dead ends) */
+/* WARNING: compiler-diff device, not original code: without opt_dead_assignments off fn_8006F4E0 differs by 8 diff rows
+ * (the 0.0f/1.0f literal family and the squared-length fusion, see MWCC_IDIOMS dead ends) */
 #pragma opt_dead_assignments off
 void fn_8006F4E0(s16 *arg0) {
     DirUp v;
@@ -341,16 +294,7 @@ void fn_8006F4E0(s16 *arg0) {
     v.up.x = 0.0f;
     v.up.y = 1.0f;
     v.up.z = 0.0f;
-    {
-        f32 a, b, c;
-        f32 scale = -1.0f;
-        a = mathutilData->mtxA[0][2] * scale;
-        b = mathutilData->mtxA[1][2] * scale;
-        c = mathutilData->mtxA[2][2] * scale;
-        v.dir.x = a;
-        v.dir.y = b;
-        v.dir.z = c;
-    }
+    mathutil_mtxA_z_axis_scaled(&v.dir, -1.0f);
     lbl_8006E1C0(&v.up, &v.up);
     {
         f32 z;
