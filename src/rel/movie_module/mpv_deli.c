@@ -3,11 +3,9 @@
 /* --- rel/movie_module/fn_12_A0D8.c --- */
 u32 fn_12_A2C4(const u8 *data);
 
-/* WARNING: compiler-diff device, not original code: opt_common_subs off for fn_12_A0D8 (30 diff lines without it: c and state swap r3/r4 against r0/r3; s8 c and declaration orders tried). */
-#pragma opt_common_subs off
 u8 *fn_12_A0D8(u8 *data, s32 size, u32 mask) {
     u8 *end = data + size;
-    u8 c;
+    int c;
     s32 state = 0;
 
     while (data < end) {
@@ -44,7 +42,6 @@ u8 *fn_12_A0D8(u8 *data, s32 size, u32 mask) {
     }
     return 0;
 }
-#pragma opt_common_subs reset
 
 /* --- rel/movie_module/fn_12_A1C4.c --- */
 char *fn_12_A1C4(char *text, s32 length, u32 mask) {
