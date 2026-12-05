@@ -235,12 +235,12 @@ dol/ahx/ahx_synthobj.c:
 
 dol/ahx/ahx_player.c:
 	.text       start:0x80053EA0 end:0x8005466C align:4
-	.rodata     start:0x80091358 end:0x8009138C align:4
+	.rodata     start:0x80091358 end:0x80091390 align:4
 
 dol/render/render_clear.c:
 	.text       start:0x80007A44 end:0x80007CDC align:4
 	.sdata      start:0x801A6408 end:0x801A6410 align:8
-	.sbss       start:0x801A6728 end:0x801A672C align:4
+	.sbss       start:0x801A6728 end:0x801A6730 align:4
 	.sdata2     start:0x801A6F00 end:0x801A6F0C align:8
 
 dol/adx/adx_bwav.c:
@@ -604,7 +604,7 @@ dol/runtime/string.c:
 dol/OSError.c:
 	.text       start:0x8000C41C end:0x8000CAC8 align:4
 	.data       start:0x80122C30 end:0x80122F50 align:8
-	.bss        start:0x8015BF50 end:0x8015BF94 align:4
+	.bss        start:0x8015BF50 end:0x8015BFA0 align:4
 	.sdata      start:0x801A6430 end:0x801A6438 align:8
 
 dol/__mem.c:
@@ -964,7 +964,7 @@ dol/sasnd/sasnd_core.c:
 	.text       start:0x800658B4 end:0x80069B10 align:4
 	.rodata     start:0x80092BD8 end:0x80094E10 align:4
 	.bss        start:0x801932A8 end:0x80199670 align:4
-	.sbss       start:0x801A6C78 end:0x801A6C84 align:4
+	.sbss       start:0x801A6C78 end:0x801A6C88 align:4
 	.sdata2     start:0x801A7328 end:0x801A7350 align:8
 
 dol/runtime/strtold.c:
