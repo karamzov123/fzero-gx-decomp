@@ -8995,9 +8995,15 @@ static const u32 fzgx_pool_rodata_lbl_1_rodata_6780_3A0[16] = {  /* fzgx-allow: 
 #define fzgx_pool_rodata_lbl_1_rodata_6780_3A0 (pool+0x3a0)
 static inline f32 E8938_lensq(E8938Vec *v) {
 f32 mag;
-mag=v->x*v->x;
-mag=__fmadds(v->y,v->y,mag);
-mag=__fmadds(v->z,v->z,mag);
+f32 x;
+f32 y;
+f32 z;
+x=v->x;
+y=v->y;
+z=v->z;
+mag=x*x;
+mag+=y*y;
+mag+=z*z;
 return mag;
 }
 static inline s32 E8938_overlap(E8938Phys *a, E8938Phys *b, u8 *pool) {
@@ -9102,16 +9108,7 @@ fn_1_681C(v2->field475, (u32 *)(void *)(&delta));
 psvec_sub(&p->pos,&delta,&delta);
 delta.y=(*(f32 *)(((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780_20))) ;
 mathutil_mtxA_rotate_x(0x4000);
-{
-f32 x, z, y, mag;
-x=delta.x;
-y=delta.y;
-mag=x*x;
-mag=__fmadds(y,y,mag);
-z=delta.z;
-mag=__fmadds(z,z,mag);
-f=mag;
-}
+f=E8938_lensq(&delta);
 if(((*(f32 *)(((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780_D0))) +size)*((*(f32 *)(((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780_D0))) +size)>=f) {
 if(*(s16 *)((u8 *)game_camera_get()+0xa4)==0) continue;
 fn_80008BA8(&facing,&v2->field1bc,12);
