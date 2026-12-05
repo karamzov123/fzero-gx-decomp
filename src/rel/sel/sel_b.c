@@ -9707,9 +9707,6 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
 /* fzgx:end fn_10_1C2D8 */
 
 /* fzgx:begin fn_10_1D314 */
-/* WARNING: compiler-diff device, not original code (carried from main: opt_common_subs off; measured 2026-11-21 under GC/2.5 in the one unit: 516 words without it, 0 with it) */
-#pragma opt_common_subs off
-
 /* WARNING: compiler-diff device, not original code (carried from main: the first loop counter course_index is a
    second parameter. The caller passes one argument, so _head.c declares fn_10_1D314 without a prototype.
    As a local at any declaration position: 5 words, the counter and the hoisted &lbl_801A66B4 swap r21/r24) */
@@ -9720,8 +9717,6 @@ void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0, s32 course_index) {
     union { s32 value; s32 copy; } horizontal;
 #define a horizontal.value
     s32 b;
-    /* WARNING: compiler-diff device, not original code (carried from main: one-field carrier attribute_index; plain u32: 6 words) */
-    struct { u32 value; } attribute_index;
     s32 y;
     s32 yb;
     f32 dy;
@@ -9915,22 +9910,22 @@ for (fzgx_loop_i_177468 = 0; fzgx_loop_i_177468 < 6; fzgx_loop_i_177468++) {
             fn_1_496FC((f32)(n - 6), (f32)y);
             fn_1_4CF3C("%s", (59.0f),lbl_10_data_63D0[lbl_801A66B4]);
             dy = (14.0f);
-            yb = (s32)((f32)y + dy);
+            yb = y;
+            yb += dy;
             {
 for (fzgx_loop_i_179376 = 0; fzgx_loop_i_179376 < 6; fzgx_loop_i_179376++) {
                 fn_1_496FC((f32)n, (f32)yb);
-                attribute_index.value = fzgx_loop_i_179376 + (size_t)&((struct fn_10_1D314_Arg0 *)0)->unk_3C;
-                if (((u8 *)arg0)[attribute_index.value] == 0) {
-                    sprintf(buf,"---", ((u8 *)arg0)[attribute_index.value]);
+                if (arg0->unk_3C[fzgx_loop_i_179376] == 0) {
+                    sprintf(buf,"---", arg0->unk_3C[fzgx_loop_i_179376]);
                 } else {
-                    sprintf(buf,"%2d", ((u8 *)arg0)[attribute_index.value]);
+                    sprintf(buf,"%2d", arg0->unk_3C[fzgx_loop_i_179376]);
                 }
                 fn_1_495C8( (void *)(u32)(8));
                 { SelectionColor s34 = {160, 255, 0, 255};
                   fn_1_49514((u32 *)&s34); }
                 { SelectionColor s30 = {255, 255, 255, 0};
                   fn_1_49514((u32 *)&s30); }
-                fn_1_4CF3C("%s%s", (24.0f), buf, fn_1_5417C(((u8 *)arg0)[attribute_index.value]));
+                fn_1_4CF3C("%s%s", (24.0f), buf, fn_1_5417C(arg0->unk_3C[fzgx_loop_i_179376]));
                 { SelectionColor s2C = {160, 255, 0, 255};
                   fn_1_49514((u32 *)&s2C); }
                 fn_1_4CF3C("%s", (28.0f),lbl_10_data_64C0[lbl_801A66B4]);
@@ -9978,23 +9973,22 @@ for (fzgx_loop_i_182804 = 0; fzgx_loop_i_182804 < 6; fzgx_loop_i_182804++) {
             fn_1_4CF3C("%s", (66.0f),lbl_10_data_63D0[lbl_801A66B4]);
             fn_1_49590((1.0f));
             dy = (14.0f);
-            yb = (s32)((f32)yb + dy);
+            yb += dy;
             {
 for (fzgx_loop_i_182804 = 0; fzgx_loop_i_182804 < 6; fzgx_loop_i_182804++) {
                 fn_1_496FC((f32)(a + 0xAE), (f32)yb);
                 a = x;
-                attribute_index.value = fzgx_loop_i_182804 + (size_t)&((struct fn_10_1D314_Arg0 *)0)->unk_3C;
-                if (((u8 *)arg0)[attribute_index.value] == 0) {
-                    sprintf(buf,"---", ((u8 *)arg0)[attribute_index.value]);
+                if (arg0->unk_3C[fzgx_loop_i_182804] == 0) {
+                    sprintf(buf,"---", arg0->unk_3C[fzgx_loop_i_182804]);
                 } else {
-                    sprintf(buf,"%2d", ((u8 *)arg0)[attribute_index.value]);
+                    sprintf(buf,"%2d", arg0->unk_3C[fzgx_loop_i_182804]);
                 }
                 fn_1_495C8( (void *)(u32)(8));
                 { SelectionColor s10 = {160, 255, 0, 255};
                   fn_1_49514((u32 *)&s10); }
                 { SelectionColor sC = {255, 255, 255, 0};
                   fn_1_49514((u32 *)&sC); }
-                fn_1_4CF3C("%s%s", (24.0f), buf, fn_1_5417C(((u8 *)arg0)[attribute_index.value]));
+                fn_1_4CF3C("%s%s", (24.0f), buf, fn_1_5417C(arg0->unk_3C[fzgx_loop_i_182804]));
                 { SelectionColor s8 = {160, 255, 0, 255};
                   fn_1_49514((u32 *)&s8); }
                 fn_1_4CF3C("%s", (28.0f),lbl_10_data_64C0[lbl_801A66B4]);
@@ -10004,8 +9998,6 @@ for (fzgx_loop_i_182804 = 0; fzgx_loop_i_182804 < 6; fzgx_loop_i_182804++) {
         }
     }
 }
-
-#pragma opt_common_subs reset
 #undef a
 /* fzgx:end fn_10_1D314 */
 
