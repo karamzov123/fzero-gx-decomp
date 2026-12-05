@@ -3809,8 +3809,6 @@ static void fzgx_bss_layout(void) {
 }
 #pragma section code_type ".text"
 
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off; removal changes 119 disassembly lines (sound/fn_1_A2A70.c) */
-#pragma opt_dead_assignments off
 void fn_1_A2A70(u32 arg0, s32 arg1) {
     s32 v0_2;
     f32 v1;
@@ -3841,7 +3839,8 @@ void fn_1_A2A70(u32 arg0, s32 arg1) {
             lbl_1_bss_6EAB4__fzgx_offset_C = v1 / arg1;
             if (arg0 & 0x40) {
                 v0 = (s32)(fn_8004BED0(((void **)fzgx_obj_lbl_1_bss_6EAD0)[1]) + 600) / arg1;
-                loc_8 = (lbl_1_bss_6EAB4__fzgx_offset_C = v0);
+                lbl_1_bss_6EAB4__fzgx_offset_C = v0;
+                loc_8 = lbl_1_bss_6EAB4__fzgx_offset_C;
                 lbl_1_bss_6EAB4__fzgx_offset_C = loc_8;
                 if (lbl_1_bss_6EAB4__fzgx_offset_C < 1.0f) {
                     lbl_1_bss_6EAB4__fzgx_offset_C = 1.0f;
@@ -3862,7 +3861,6 @@ void fn_1_A2A70(u32 arg0, s32 arg1) {
             lbl_1_bss_6EAB4__fzgx_offset_C = 1.0f;
     }
 }
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_A2A70 */
 
 /* fzgx:begin fn_1_A2D84 */
