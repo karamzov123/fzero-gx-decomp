@@ -2383,8 +2383,6 @@ u8 lbl_1_bss_6F31A__fzgx_offset_E;
 #define S_TARGET0 lbl_1_bss_6F31A__fzgx_offset_6
 #define S_TARGET1 lbl_1_bss_6F31A__fzgx_offset_A
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 299 disassembly lines (sound/fn_1_A1964.c) */
-#pragma opt_propagation off
 
 static inline void setup(s32 h, u32 *handles, u8 id) {
  u32 flags;
@@ -2392,14 +2390,14 @@ static inline void setup(s32 h, u32 *handles, u8 id) {
   flags = S_FLAGS; S_FLAGS = flags & ~4;
   if (flags & 1) S_VOLUME[0] = ((s16 *)&lbl_1_data_2D93C)[id];
   else {
-   { f32 speed = lbl_1_rodata_42E0; f32 converted = ((s16 *)&lbl_1_data_2D93C)[id]; S_FADE0 = speed; S_TARGET0 = converted; }
+   S_FADE0 = lbl_1_rodata_42E0; S_TARGET0 = ((s16 *)&lbl_1_data_2D93C)[id];
   }
  }
  if (h == handles[1]) {
   flags = S_FLAGS; S_FLAGS = flags & ~8;
   if (flags & 2) S_VOLUME[1] = ((s16 *)&lbl_1_data_2D93C)[id];
   else {
-   { f32 speed = lbl_1_rodata_42E4; f32 converted = ((s16 *)&lbl_1_data_2D93C)[id]; S_FADE1 = speed; S_TARGET1 = converted; }
+   S_FADE1 = lbl_1_rodata_42E4; S_TARGET1 = ((s16 *)&lbl_1_data_2D93C)[id];
   }
  }
  fn_8004D18C( (void *)((ADXTHandle *)(u32)(h)), (char *)(u32)(((u32 *)&lbl_1_data_2D7B8)[id]));
@@ -2426,7 +2424,6 @@ void fn_1_A1964(u8 arg) {
   if (!S_DISABLED && h != 0 && h != -1) setup(h, handles, id);
  }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_A1964 */
 
 /* fzgx:begin fn_1_A1CE8 */
