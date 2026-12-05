@@ -655,55 +655,37 @@ void fn_3_169B8(void)
 #undef BUTTON
 #undef CLAMP_POS
 
-/* WARNING: compiler-diff device, not original code (opt_common_subs off for this function only) */
-#pragma opt_common_subs off
 void fn_3_16E14(s16 x, s16 y) {
-	u32 mode;
-	s32 width;
-	s32 hi;
+	u16 width;
 	DrawPacket pkt;
-	s32 lo;
-	s32 count;
-	u32 i;
-	u32 n;
-	u8 c;
+	u8 count;
+	u8 i;
 	static const Col4 white = {0xFFFFFFFF};
 
-	count = (0x100 / (u16)(0x40 / lbl_3_bss_A23EC.unk_11) - 1) & 0xFF;
-	width = (u16)(0x40 / lbl_3_bss_A23EC.unk_11);
+	width = 0x40 / lbl_3_bss_A23EC.unk_11;
+	count = 0x100 / width - 1;
 	pkt = *(DrawPacket *)lbl_1_rodata_26F8;
 	pkt.unk_0 = 0xC;
-	mode = 5;
-	pkt.unk_30 = mode;
-	lo = (count >> 1) & 0x7F;
-	hi = lo + 5;
+	pkt.unk_30 = 5;
 	pkt.unk_C = 28.0f;
 	pkt.unk_3C = white.c;
-	{
-    s32 k;
-for (k = 0; (u8)k < (u8)count; k++) {
-		c = k;
-
-		n = ((u8)k + 1) * width;
-		pkt.unk_4 = (s32)(n + 191);
+	for (i = 0; i < count; i++) {
+		pkt.unk_4 = (s32)((i + 1) * width + 191);
 		pkt.unk_8 = 105.0f;
 		pkt.unk_10 = 0.06f;
 		pkt.unk_14 = 10.68f;
 		fn_1_4F734((FontDrawPacket *)&pkt);
 		pkt.unk_4 = 192.0f;
-		pkt.unk_8 = (s32)(n + 104);
+		pkt.unk_8 = (s32)((i + 1) * width + 104);
 		pkt.unk_10 = 10.68f;
-		if (c >= lo && c < hi) {
+		if (i >= count >> 1 && i < (count >> 1) + 5) {
 			pkt.unk_14 = 0.04f;
 		} else {
 			pkt.unk_14 = 0.06f;
 		}
 		fn_1_4F734((FontDrawPacket *)&pkt);
 	}
-    i = k;
 }
-}
-#pragma opt_common_subs reset
 
 void fn_3_16FD0(void *arg0) {
     BorderColor color = {0, 0, 0, 0};
