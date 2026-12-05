@@ -22,7 +22,8 @@ version's symbols.txt, so they do not hold a USA name in place.
 The built object is the truth only because the link already matches retail (`ninja` must end
 with all 16 hashes OK before and after). A section is left alone, and reported, when its built
 size exceeds retail (the TU still emits bytes the link strips) or when a name to drop is
-referenced by any source file other than the unit's own.
+referenced by any source file other than the unit's own. An extern inline function's weak static
+constants (msl/math.h's sqrtf) do not count: the link keeps one copy, so they are left out.
 """
 import argparse, collections, json, pathlib, re, subprocess, sys
 
@@ -54,6 +55,27 @@ def symtab(path):
             continue
         secs[sec][int(off, 16)].append((int(size, 16), name, bind == 'l'))
     return secs, sizes
+
+
+def drop_weak_statics(secs, sizes):
+    """Remove an extern inline function's static constants (`_half$localstatic3$sqrtf`) from a
+    built object. MWCC emits them as weak objects at the start of the section in every file that
+    includes the header (msl/math.h), and the link keeps at most one copy, so the retail target
+    section never holds them. objdiff pairs the target's symbols and ignores the extra ones; the
+    rest of the section is described at its offset after them."""
+    for sec, offs in secs.items():
+        weak = sorted((o, e) for o, es in offs.items() for e in es if '$localstatic' in e[1])
+        if not weak:
+            continue
+        w = 0
+        for o, (z, _, _) in weak:
+            if o != w:
+                break
+            w += z
+        else:
+            secs[sec] = collections.defaultdict(list, {o - w: [e for e in es if '$localstatic' not in e[1]]
+                                                       for o, es in offs.items() if o >= w})
+            sizes[sec] -= w
 
 
 def symbols_path(module):
@@ -128,8 +150,8 @@ def mirror(rlines, sec, old, new):
 
     configure.py places a region's copy of a split range by the USA names it shares with the
     region, which must all move by one delta. If the USA edit keeps such a name, the region
-    needs nothing. Otherwise the region must hold exactly the old USA lines, moved by one
-    delta, and takes the new lines moved by the same delta."""
+    needs nothing. Otherwise the region must hold only old USA lines, moved by one delta (its
+    symbols.txt may omit some), and takes the new lines moved by the same delta."""
     ent = entries(rlines, sec)
     parse = lambda ls: [(LINE.match(l)[1], int(LINE.match(l)[3], 16), l) for l in ls]
     o, n = parse(old), parse(new)
@@ -142,14 +164,13 @@ def mirror(rlines, sec, old, new):
         return rlines, None
     lo, hi = min(a for _, a, _ in o), max(a for _, a, _ in o)
     have = sorted((v[2], nm, v[0]) for nm, v in ent.items() if lo + d <= v[0] <= hi + d)
-    if [(nm, a) for _, nm, a in have] != [(nm, a + d) for nm, a, _ in o]:
+    if not set((nm, a) for _, nm, a in have) <= set((nm, a + d) for nm, a, _ in o):
         return None, 'region objects differ from USA'
     shifted = lambda l, a: re.sub(r':0x[0-9A-Fa-f]+;', f':0x{a + d:08X};', l, count=1)
-    idx = [h[0] for h in have]
-    if idx != list(range(idx[0], idx[0] + len(idx))):
-        return None, 'region lines not contiguous'
-    out = list(rlines)
-    out[idx[0]:idx[-1] + 1] = [shifted(l, a) for _, a, l in n]
+    idx = sorted(h[0] for h in have)
+    drop = set(idx[1:])
+    out = [l for i, l in enumerate(rlines) if i not in drop]
+    out[idx[0]:idx[0] + 1] = [shifted(l, a) for _, a, l in n]
     return out, None
 
 
@@ -175,6 +196,7 @@ def main():
         if not bad:
             continue
         T, tsz = symtab(c['target_path']); Bs, bsz = symtab(c['base_path'])
+        drop_weak_statics(Bs, bsz)
         src = (c.get('metadata') or {}).get('source_path') or ''
         own = {src} if src else set()
         sp = symbols_path(mod)
