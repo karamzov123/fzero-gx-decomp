@@ -11349,7 +11349,6 @@ s32 fn_1_B7EF8(void) {
 }
 
 /* VIEWS */
-#define lbl_1_bss_7730A (*(u8 *)&lbl_1_bss_7730A)
 u32 fn_1_B7F08(void) {
     return lbl_1_bss_718B4 != 0;
 }
@@ -11365,7 +11364,7 @@ void fn_1_B7F24(void) {
     reset_state.unk_48 = 0;
     reset_state.unk_EC = 0;
     reset_state.unk_E8 = 0;
-    *(s8 *)&lbl_1_bss_7730A = -1;
+    lbl_1_bss_7730A = -1;
 }
 
 int fn_1_B7F58(s64 *time) {
@@ -11440,7 +11439,6 @@ void fn_1_B80F0(s32 index) {
     }
 }
 #undef reset_state
-#undef lbl_1_bss_7730A
 
 /* VIEWS */
 static inline s32 wait_card(s32 card, void *work, void *entry) {
