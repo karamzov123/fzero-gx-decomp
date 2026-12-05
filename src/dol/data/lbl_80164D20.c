@@ -19,4 +19,3 @@ extern u8 lbl_80164D20[64];
 /* Storage extent is known; element/field types are not recovered. */
 
 __declspec(section ".data") u8 lbl_80164D20[64] __attribute__((aligned(32)));
-

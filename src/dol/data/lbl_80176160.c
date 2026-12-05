@@ -25,4 +25,3 @@ __declspec(section ".data") u8 lbl_80177B80[32] __attribute__((aligned(8)));
 __declspec(section ".data") Obj_80177960 lbl_80177960 __attribute__((aligned(8)));
 
 __declspec(section ".data") u8 lbl_80176160[6144] __attribute__((aligned(8)));
-

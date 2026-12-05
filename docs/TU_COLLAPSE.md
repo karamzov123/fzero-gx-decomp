@@ -2486,5 +2486,5 @@ Allocation laws measured on the way (GC/1.2.5n, with inline asm):
 
 Both IDCT routines are registered as `inline-block` spans in `config/original_assembly.json`, and the leaves as
 `asm-function`. Source forms: `standalone-assembly` 12 -> 8, `mixed` 5 -> 7. The unit is `matching_for: ["GFZE01"]`
-like the four `.s` units it absorbs. THPDec_hdr/_mcu used to build for every region; Japan and PAL now keep retail code
-for the range until they can be verified (no disc here).
+like the four `.s` units it absorbs. Japan and PAL retain the previous `THPDec_hdr.c` and `THPDec_mcu.c`
+source units through `regional_fragments.json`, without changing their other THP selections.
