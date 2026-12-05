@@ -4451,19 +4451,6 @@ typedef struct {
     f32 unk_2d8;
 } PoolObj;
 
-/* fn_1_3FCF8 */
-struct fn_1_3FCF8_lbl_1_bss_3C30 {
-    u8 pad_0[0x1478];
-    u16 unk_1478;
-    u16 unk_147A;
-    u16 unk_147C;
-    u16 unk_147E;
-    u32 unk_1480;
-    u32 unk_1484;
-    u32 unk_1488;
-    u32 unk_148C;
-};
-
 /* fn_1_402D4 */
 typedef struct {
     u8 pad_0[8];
@@ -13213,15 +13200,15 @@ u32 fn_1_3FCF8(void) {
     u8 *p;
     u32 v1;
     u32 t0;
-    (*(struct fn_1_3FCF8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30).unk_1480 = 0;
-    (*(struct fn_1_3FCF8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30).unk_1478 = 0;
-    (*(struct fn_1_3FCF8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30).unk_1484 = 0;
-    (*(struct fn_1_3FCF8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30).unk_147A = 0;
-    (*(struct fn_1_3FCF8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30).unk_1488 = 0;
-    (*(struct fn_1_3FCF8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30).unk_147C = 0;
-    (*(struct fn_1_3FCF8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30).unk_148C = 0;
-    (*(struct fn_1_3FCF8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30).unk_147E = 0;
-    p = (u8 *)&(*(struct fn_1_3FCF8_lbl_1_bss_3C30 *)&lbl_1_bss_3C30);
+    lbl_1_bss_3C30.unk_1480[0] = 0;
+    lbl_1_bss_3C30.unk_1478[0] = 0;
+    lbl_1_bss_3C30.unk_1480[1] = 0;
+    lbl_1_bss_3C30.unk_1478[1] = 0;
+    lbl_1_bss_3C30.unk_1480[2] = 0;
+    lbl_1_bss_3C30.unk_1478[2] = 0;
+    lbl_1_bss_3C30.unk_1480[3] = 0;
+    lbl_1_bss_3C30.unk_1478[3] = 0;
+    p = (u8 *)&lbl_1_bss_3C30;
     for (v0 = 5; v0 != 0; v0--) {
     *(u8 *)(p + 343) = 0;
     *(u8 *)(p + 220) = 0;
