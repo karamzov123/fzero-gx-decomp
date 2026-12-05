@@ -980,8 +980,6 @@ static inline f32 clamp694A4(f32 x, f32 lo, f32 hi) {
 #pragma fp_contract off
 /* WARNING: compiler-diff device, not original code: opt_lifetimes off; removal changes 46 disassembly lines (effect_car/fn_1_680F8.c) */
 #pragma opt_lifetimes off
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 18 disassembly lines (effect_car/fn_1_680F8.c) */
-#pragma opt_propagation off
 void fn_1_694A4(s32 id, Vec694A4 *pos, Vec694A4 *up, f32 scale) {
     static const Vec694A4 zero = { 0.0f, 0.0f, 0.0f };
     Effect694A4 effect;
@@ -1042,12 +1040,9 @@ void fn_1_694A4(s32 id, Vec694A4 *pos, Vec694A4 *up, f32 scale) {
         tx = effect.tangent.x;
         ty = effect.tangent.y;
         tz = effect.tangent.z;
-        nx = normal.x;
-        ny = normal.y;
-        nz = normal.z;
-        d = tx * nx;
-        d = __fmadds(ty, ny, d);
-        d = __fmadds(tz, nz, d);
+        d = tx * (nx = normal.x);
+        d = __fmadds(ty, ny = normal.y, d);
+        d = __fmadds(tz, nz = normal.z, d);
         d = 23.0f - d;
         effect.tangent.x = tx + d * nx;
         effect.tangent.y = ty + d * ny;
@@ -1102,7 +1097,6 @@ void fn_1_694A4(s32 id, Vec694A4 *pos, Vec694A4 *up, f32 scale) {
     }
 }
 #pragma opt_lifetimes reset
-#pragma opt_propagation reset
 #pragma fp_contract reset
 typedef struct fn_1_69BBC_EffectCar {
     u8 pad_00[0x1a];
