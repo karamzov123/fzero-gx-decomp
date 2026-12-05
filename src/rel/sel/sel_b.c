@@ -4934,7 +4934,7 @@ void fn_10_F57C(void) {
     s32 ready;
     s32 flag;
     u8 *state2;
-    struct Copy88 draw;
+    FontDrawPacket draw;
     mode = fn_10_C258( (SelContext *)((fn_10_F57C_Sig_fn_10_C258_SelContext *)&(*(fn_10_F57C_SelState *)&(*((s16 *)&lbl_1_bss_8B3A0)))), (s32)lbl_1_bss_962);
     ready = 0;
     fn_1_134AD4();
@@ -4946,14 +4946,14 @@ void fn_10_F57C(void) {
     if (state->flags & 0x40000000) {
         count = lbl_10_bss_5174E;
         if (count != 0 && (f64)count < (90.0)) {
-            draw = (*(struct Copy88 *)&lbl_1_rodata_26F8);
+            draw = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
             font_index = lbl_1_data_2B0D4[lbl_10_bss_5568C];
-            *(u32 *)draw.b = lbl_10_rodata_158[lbl_1_data_2B144[font_index]];
+            draw.image = lbl_10_rodata_158[lbl_1_data_2B144[font_index]];
             if ((f64)count > (67.5)) {
-                *(f32 *)(draw.b + 44) = (f32)((22.5) - (f64)count) / (22.5f);
+                draw.alpha = (f32)((22.5) - (f64)count) / (22.5f);
             }
-            *(f32 *)(draw.b + 12) = (0.00999999978f);
-            fn_1_4F734((FontDrawPacket *)&draw);
+            draw.z = (0.00999999978f);
+            fn_1_4F734(&draw);
             fn_1_49410();
             fn_1_494DC(8);
             fn_1_49738( (void *)(s32 *)(&fn_1_5233C));
