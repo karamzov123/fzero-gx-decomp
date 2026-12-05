@@ -55,18 +55,7 @@ extern void lbl_8006E0A4(void *);
 extern u32 lbl_8006D7B0(void);
 
 #include "dolphin/gx.h"
-
-/* GXVert.h vertex writes: each attribute goes to the write-gather pipe in order. */
-static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
-}
-
-static inline void GXTexCoord2f32(const f32 s, const f32 t) {
-    GXWGFifo.f32 = s;
-    GXWGFifo.f32 = t;
-}
+#include "dolphin/GXVert.h"
 
 void fn_1_9E608(s32 count, BgSprite *list) {
     BgSprite *sprites;
