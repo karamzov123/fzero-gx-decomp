@@ -70,7 +70,7 @@ extern s16 lbl_1_bss_960;
 extern s32 lbl_801A66B4;
 extern u32 lbl_801A66A0;
 extern u32 lbl_801A6410;
-extern u8 lbl_1_rodata_26F8[];
+extern const FontDrawPacket lbl_1_rodata_26F8;
 extern u8 lbl_1_bss_9F8[];
 extern u8 lbl_1_bss_A48[];
 extern u32 lbl_1_data_418D4[];
@@ -108,7 +108,7 @@ extern void fn_1_4A0D8(const char *);
 extern f32 lbl_8006D188(s16);
 extern u32 fn_800793D4(void *, s32, u32);
 extern u32 strcpy(void *, const void *);
-extern u8 *strstr(u8 *, const u8 *);
+extern char *strstr(const char *, const char *);
 extern char *strncat(char *, const char *, size_t);
 extern void *memset(void *, int, u32);
 extern char *strncpy(char *, const char *, size_t);
@@ -329,7 +329,7 @@ fn_1_496FC(p->unk_4, p->unk_6);
 f64 scale_d = 1.6666666666666667 * (1.0 + 0.5 * f);
 fn_1_4955C(scale_d, scale_d);
 }
-loc_20 = *(FontDrawPacket *)lbl_1_rodata_26F8;
+loc_20 = lbl_1_rodata_26F8;
 loc_20.image = 0x8F09;
 loc_20.x = p->unk_4;
 loc_20.y = p->unk_6;
@@ -378,7 +378,17 @@ p->unk_1--;
 /* fzgx:begin fn_4_B528 */
 typedef MenuColor Sig_fn_800081C8_Color;
 extern u32 fn_800081C8(Sig_fn_800081C8_Color, Sig_fn_800081C8_Color, f32);
-extern u32 lbl_801A63D0;
+extern char *lbl_801A63D0;
+
+/* One line of letters on the screen (one per character page), created in fn_4_D1A8. */
+typedef struct NameEntryLine {
+    u8 page;
+    s8 offset_x;
+    u8 cursor;
+    u8 pad_3;
+    u16 y;
+    f32 scale;
+} NameEntryLine;
 
 /* The glyph size of each column of the name line. */
 static f32 name_entry_glyph_size(s32 index) {
@@ -392,292 +402,150 @@ static f32 name_entry_glyph_size(s32 index) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code (opt_common_subs, opt_lifetimes and opt_loop_invariants off, as sel fn_10_23990;
-   without opt_common_subs 371 words, opt_lifetimes 32, opt_loop_invariants 253. The lifter-style
-   `{ s32 __reg_value_v2 = ...; v2 = __reg_value_v2; }` block copies are carriers too: each one
-   written as a plain `v2 = ...;` costs 2 to 24 words) */
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
-#pragma opt_loop_invariants off
-void fn_4_B528(u32 arg0) {
-u8 *p_lbl_1_rodata_26F8;
-u32 v0;
-s32 v1;
-s32 v2;
-s32 state_value;
-s32 cursor_next;
-s32 v3;
-u32 v4;
-f32 v5;
-f64 v6;
-f32 v7;
-struct OptionNameEntry { u16 cursor, length; char *chars; u8 pad[12]; } *v8;
-u32 v9;
-s32 v10;
-u32 v12;
-u32 v13;
-u32 v14;
-s32 v15;
-f32 v16;
-u16 v17;
-f64 v18;
-u32 v19;
-u8 * v20;
-u32 v21;
-u32 v22;
-f64 v23;
-f32 v24;
-f64 v25;
-f32 v26;
-f32 v27;
-struct { u32 a[22]; } loc_18;
-Sig_fn_800081C8_Color loc_14;
-Sig_fn_800081C8_Color loc_10;
-Sig_fn_800081C8_Color loc_C;
-u32 loc_8;
+/* Draws one line of the letter strip: 21 letters centred on the page's cursor. */
+void fn_4_B528(NameEntryLine *line) {
+    NameEntryPage *page;
+    char *text;
+    s32 target_y;
+    char *mark;
+    s32 end;
+    s32 diff;
+    s32 offset;
+    s32 sign;
+    f64 step;
+    f32 size;
+    char *left;
+    char *right;
+    MenuColor color;
+    FontDrawPacket packet;
 
-fn_800793D4((void *)lbl_801A63D0, 0, 1024);
-v0 = lbl_801A63D0;
-if (lbl_4_bss_5684 != 0) {
-v2 = arg0;
-v1 = lbl_801A6410;
-v3 = (s32)"name_entry.c";
-v4 = 465;
-fn_1_46B4(v1, v2, (const char *)v3, v4);
-v1 = fn_1_4060();
-} else {
-fn_1_49410();
-v1 = 42;
-fn_1_494DC(v1);
-v1 = 9;
-fn_1_495C8(v1);
-fn_1_4966C(12.0f, 0.0f);
-v1 = lbl_4_bss_5680->unk_3C;
-v8 = (struct OptionNameEntry *)v1 + *(u8 *)arg0;
-v19 = v8->cursor;
-v3 = (v19 - 10);
-v1 = (v19 + 11);
-if (v3 >= 0 && (s32)(v19 + 11) <= v8->length) {
-v2 = ((u32)v8->chars);
-v1 = v0;
-v9 = (v3 << 1);
-v3 = 42;
-{ s32 __reg_value_v2 = (v2 + v9); v2 = __reg_value_v2; }
-v1 = (u32)strncpy((char *)v1, (const char *)v2, v3);
-} else if (v19 < 10) {
-v10 = v19 - 10;
-v10 = v8->length + v10;
-if (v10 < 0) {
-v2 = ((u32)v8->chars);
-v1 = v0;
-{ s32 __reg_value_v2 = (v2 + (v19 << 1)); v2 = __reg_value_v2; }
-v1 = strcpy((void *)v1, (const void *)v2);
-{ s32 __reg_value_v2 = (u32)v8->chars; v2 = __reg_value_v2; }
-v1 = v0;
-v1 = (u32)strcat((char *)v1, (const char *)v2);
-{ s32 __reg_value_v2 = (u32)v8->chars; v2 = __reg_value_v2; }
-v1 = v0;
-v3 = ((v10 + 10) << 1);
-v1 = (u32)strncat((char *)v1, (const char *)v2, v3);
-} else {
-v2 = ((u32)v8->chars);
-v1 = v0;
-{ s32 __reg_value_v2 = (v2 + (v10 << 1)); v2 = __reg_value_v2; }
-v1 = strcpy((void *)v1, (const void *)v2);
-v1 = v8->cursor;
-v10 = (v1 + 11);
-if (v10 > v8->length) {
-v2 = ((u32)v8->chars);
-v1 = v0;
-v1 = (u32)strcat((char *)v1, (const char *)v2);
-v1 = v0;
-{ s32 __reg_value_v2 = (u32)v8->chars; v2 = __reg_value_v2; }
-v3 = ((v10 - v8->length) << 1);
-v1 = (u32)strncat((char *)v1, (const char *)v2, v3);
-} else {
-v2 = ((u32)v8->chars);
-v1 = v0;
-v3 = (v10 << 1);
-v1 = (u32)strncat((char *)v1, (const char *)v2, v3);
+    fn_800793D4(lbl_801A63D0, 0, 1024);
+    text = lbl_801A63D0;
+    if (lbl_4_bss_5684 != 0) {
+        fn_1_46B4(lbl_801A6410, (u32)line, "name_entry.c", 465);
+        fn_1_4060();
+        return;
+    }
+    fn_1_49410();
+    fn_1_494DC(42);
+    fn_1_495C8(9);
+    fn_1_4966C(12.0f, 0.0f);
+    page = &((NameEntryPage *)lbl_4_bss_5680->unk_3C)[line->page];
+    if (page->cursor - 10 >= 0 && page->cursor + 11 <= page->count) {
+        strncpy(text, page->rows[0] + (page->cursor - 10) * 2, 42);
+    } else if (page->cursor < 10) {
+        end = page->count + page->cursor - 10;
+        if (end < 0) {
+            strcpy(text, page->rows[0] + page->cursor * 2);
+            strcat(text, page->rows[0]);
+            strncat(text, page->rows[0], (end + 10) * 2);
+        } else {
+            strcpy(text, page->rows[0] + end * 2);
+            end = page->cursor + 11;
+            if (end > page->count) {
+                strcat(text, page->rows[0]);
+                strncat(text, page->rows[0], (end - page->count) * 2);
+            } else {
+                strncat(text, page->rows[0], end * 2);
+            }
+        }
+    } else {
+        strcpy(text, page->rows[0] + (page->cursor - 10) * 2);
+        strncat(text, page->rows[0], (page->cursor + 11 - page->count) * 2);
+    }
+    if (line->page == lbl_4_bss_5680->unk_D) {
+        left = lbl_801A63D0 + 44;
+        right = lbl_801A63D0 + 88;
+        strncpy(left, text + 6, 14);
+        strncpy(right, text + 22, 14);
+        sprintf(text, "%s\201@\201@\201@%s", left, right);
+    }
+    diff = line->page - lbl_4_bss_5680->unk_D;
+    if (diff < 0) {
+        diff += 4;
+    }
+    switch (diff) {
+    case 0: {
+        MenuColor white = {255, 255, 255, 0};
+        target_y = 178;
+        size = name_entry_glyph_size(0);
+        color = white;
+        break;
+    }
+    case 1: {
+        MenuColor cyan = {0, 255, 255, 0};
+        target_y = 276;
+        size = name_entry_glyph_size(1);
+        color = cyan;
+        break;
+    }
+    case 2: {
+        MenuColor cyan = {0, 255, 255, 0};
+        target_y = 313;
+        size = name_entry_glyph_size(2);
+        color = cyan;
+        break;
+    }
+    case 3: {
+        MenuColor cyan = {0, 255, 255, 0};
+        target_y = 84;
+        size = name_entry_glyph_size(1);
+        color = cyan;
+        break;
+    }
+    }
+    diff = target_y - line->y;
+    step = 0.2 * diff;
+    if ((s32)step != 0) {
+        line->y = line->y + step;
+    } else {
+        line->y += fn_4_ADF4_sign(diff);
+    }
+    line->scale += 0.2 * (size - line->scale);
+    if (line->cursor + 1 == page->cursor || line->cursor - 1 > page->cursor) {
+        line->offset_x = 36;
+    } else if (line->cursor - 1 == page->cursor || line->cursor + 1 < page->cursor) {
+        line->offset_x = -36;
+    }
+    diff = -line->offset_x;
+    step = 0.2 * diff;
+    if ((s32)step != 0) {
+        line->offset_x = line->offset_x + step;
+    } else {
+        line->offset_x += fn_4_ADF4_sign(diff);
+    }
+    line->cursor = page->cursor;
+    mark = strstr(text, "\201\350");
+    while (mark != NULL) {
+        offset = (mark - text) / 2 - (strlen(text) - 1) / 4;
+        packet = lbl_1_rodata_26F8;
+        packet.image = 0x8F0E;
+        packet.x = (f32)(line->offset_x + 320) + (f32)offset * line->scale;
+        if (__abs(offset) > 0) {
+            sign = 1;
+            if (offset < 0) {
+                sign = -1;
+            }
+            packet.x += 12.0 * (sign * __abs(offset));
+        }
+        packet.y = line->y;
+        packet.z = 10.1f;
+        packet.flags = 10;
+        packet.scale_x = packet.scale_y = line->scale / 24.0;
+        {
+            MenuColor black = {0, 0, 0, 255};
+            MenuColor white = {255, 255, 255, 255};
+            packet.color.word = fn_800081C8(black, white, 1.0f);
+        }
+        fn_1_4F734(&packet);
+        mark = strstr(mark + 2, "\201\350");
+    }
+    fn_1_496FC(line->offset_x + 320, line->y);
+    fn_1_4955C(line->scale / 24.0, line->scale / 24.0);
+    fn_1_49514(color);
+    fn_1_4954C(10.0f);
+    fn_1_4A0D8(text);
 }
-}
-} else {
-v2 = ((u32)v8->chars);
-v1 = v0;
-{ s32 __reg_value_v2 = (v2 + (v3 << 1)); v2 = __reg_value_v2; }
-v1 = strcpy((void *)v1, (const void *)v2);
-{ s32 __reg_value_v2 = v8->cursor; v2 = __reg_value_v2; }
-v1 = v0;
-v3 = v8->length;
-v12 = (v2 + 11);
-{ s32 __reg_value_v2 = (u32)v8->chars; v2 = __reg_value_v2; }
-v3 = ((v12 - v3) << 1);
-v1 = (u32)strncat((char *)v1, (const char *)v2, v3);
-}
-v2 = (*(u8 *)(arg0));
-v1 = (u32)lbl_4_bss_5680;
-if ((u32)v2 == *(u8 *)(v1 + 13)) {
-u32 b14;
-v2 = ((v0 + 6));
-v1 = lbl_801A63D0;
-v3 = 14;
-v10 = (v1 + 44);
-b14 = (v1 + 88);
-v1 = v10;
-v1 = (u32)strncpy((char *)v1, (const char *)v2, v3);
-v1 = b14;
-{ s32 __reg_value_v2 = (v0 + 22); v2 = __reg_value_v2; }
-v3 = 14;
-v1 = (u32)strncpy((char *)v1, (const char *)v2, v3);
-v1 = v0;
-v3 = v10;
-v4 = b14;
-{ s32 __reg_value_v2 = (s32)"%s\201@\201@\201@%s"; v2 = __reg_value_v2; }
-v1 = sprintf((char *)v1, (const char *)v2, v3, v4);
-}
-v1 = (u32)lbl_4_bss_5680;
-v1 = *(u8 *)(v1 + 13);
-v1 = (*(u8 *)(arg0) - v1);
-if (v1 < 0) {
-v1 += 4;
-}
-switch (v1) {
-case 0:
-v15 = 178;
-v16 = name_entry_glyph_size(0);
-{ Sig_fn_800081C8_Color color0 = {255, 255, 255, 0}; loc_14 = color0; }
-break;
-case 1:
-v15 = 276;
-v16 = name_entry_glyph_size(1);
-{ Sig_fn_800081C8_Color color1 = {0, 255, 255, 0}; loc_14 = color1; }
-break;
-case 2:
-v15 = 313;
-v16 = name_entry_glyph_size(2);
-{ Sig_fn_800081C8_Color color2 = {0, 255, 255, 0}; loc_14 = color2; }
-break;
-case 3:
-v15 = 84;
-v16 = name_entry_glyph_size(1);
-{ Sig_fn_800081C8_Color color3 = {0, 255, 255, 0}; loc_14 = color3; }
-}
-state_value = *(u16 *)(arg0 + 4);
-v3 = v15 - state_value;
-v6 = 0.2 * v3;
-if ((s32)v6 != 0) {
-*(u16 *)((u8 *)arg0 + 4) = (s32)((f64)(u32)state_value + v6);
-} else {
-if (v3 < 0) {
-v1 = -1;
-} else {
-v1 = v3 > 0;
-}
-*(u16 *)((u8 *)arg0 + 4) += v1;
-}
-v7 = *(f32 *)(arg0 + 8);
-v6 = 0.2;
-*(f32 *)((u8 *)arg0 + 8) = v7 + v6 * (v16 - v7);
-v1 = *(u8 *)(arg0 + 2);
-v13 = v8->cursor;
-state_value = v1 + 1;
-if (state_value == (s32)v13 || --v1 > (s32)v13) {
-*(u8 *)((u8 *)arg0 + 1) = 36;
-} else if (v1 == (s32)v13 || state_value < (s32)v13) {
-*(s8 *)((u8 *)arg0 + 1) = -36;
-}
-v2 = (s8)*(u8 *)(arg0 + 1);
-v3 = -v2;
-v6 = 0.2 * v3;
-if ((s32)v6 != 0) {
-*(u8 *)((u8 *)arg0 + 1) = (s32)((f64)v2 + v6);
-} else {
-if (v3 < 0) {
-v1 = -1;
-} else {
-v1 = v3 > 0;
-}
-*(u8 *)((u8 *)arg0 + 1) += v1;
-}
-v1 = v0;
-v2 = (s32)"\201\350";
-*(u8 *)((u8 *)arg0 + 2) = v8->cursor;
-v1 = (u32)strstr((u8 *)v1, (const u8 *)v2);
-p_lbl_1_rodata_26F8 = lbl_1_rodata_26F8;
-v15 = 0x10000 - 28914;
-v20 = (u8 *)v1;
-v24 = 10.1f;
-v25 = 24.0;
-while (v20 != 0) {
-v1 = strlen((const char *)v0);
-state_value = v20 - (u8 *)v0;
-v3 = v1 - 1;
-v1 = (u32)state_value >> 31;
-v1 = v1 + state_value;
-state_value = (u32)v3 >> 2;
-v1 >>= 1;
-v3 = (u32)&loc_14;
-v2 = v1 - state_value;
-state_value = (u32)p_lbl_1_rodata_26F8 - 4;
-for (v21 = 11; v21 != 0; v21--) {
-v1 = *(u32 *)(state_value + 4);
-v22 = *(u32 *)(state_value + 8);
-state_value += 8;
-*(u32 *)((u8 *)v3 + 4) = v1;
-*(u32 *)((u8 *)v3 + 8) = v22;
-v3 += 8;
-}
-loc_18.a[0] = v15;
-v3 = *(u8 *)(arg0 + 1);
-v1 = (s8)v3;
-v26 = v2 * *(f32 *)(arg0 + 8);
-v5 = (v1 + 320);
-*(f32 *)((u8 *)&loc_18 + 4) = v5 + v26;
-if (PPC_ABS(v2) > 0) {
-v3 = 1;
-if (v2 < 0) v3 = -1;
-state_value = v2 >> 31;
-v1 = state_value ^ v2;
-v1 -= state_value;
-v6 = 12.0;
-v7 = *(f32 *)((u8 *)&loc_18 + 4);
-*(f32 *)((u8 *)&loc_18 + 4) = v7 + v6 * (v3 * v1);
-}
-*(f32 *)((u8 *)&loc_18 + 8) = (f32)(u32)*(u16 *)((u8 *)arg0 + 4);
-*(f32 *)((u8 *)&loc_18 + 12) = v24;
-loc_18.a[12] = 10;
-v5 = 1.0f;
-v27 = *(f32 *)(arg0 + 8) / v25;
-*(f32 *)((u8 *)&loc_18 + 20) = v27;
-*(f32 *)((u8 *)&loc_18 + 16) = v27;
-{
-Sig_fn_800081C8_Color black = {0, 0, 0, 255};
-Sig_fn_800081C8_Color white = {255, 255, 255, 255};
-loc_10 = black;
-loc_C = white;
-v1 = fn_800081C8(loc_10, loc_C, v5);
-}
-loc_18.a[14] = v1;
-fn_1_4F734((FontDrawPacket *)&loc_18);
-v20 = strstr(v20 + 2, (const u8 *)"\201\350");
-}
-v2 = (s8)*(u8 *)(arg0 + 1);
-v2 += 320;
-v5 = v2;
-v6 = (f32)(u32)*(u16 *)(arg0 + 4);
-fn_1_496FC(v5, v6);
-v18 = *(f32 *)(arg0 + 8) / 24.0;
-fn_1_4955C(v18, v18);
-{
-fn_1_49514(loc_14);
-}
-fn_1_4954C(10.0f);
-fn_1_4A0D8((const char *)v0);
-}
-}
-#pragma opt_loop_invariants reset
-#pragma opt_lifetimes reset
-#pragma opt_common_subs reset
 /* fzgx:end fn_4_B528 */
 
 /* fzgx:begin fn_4_BC04 */
@@ -1024,7 +892,7 @@ void fn_4_C768(void) {
         }
         fn_1_134AD4();
         if (lbl_1_bss_960 != 3) {
-            packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+            packet = lbl_1_rodata_26F8;
             packet.image = 0x8F0C;
             packet.x = (167.0f);
             packet.y = (38.0f);
@@ -1042,7 +910,7 @@ void fn_4_C768(void) {
             fn_1_1380F0((void *)lbl_1_data_418D4[lbl_801A66B4]);
         }
         fn_1_13ABA8(0x18000000U);
-        packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+        packet = lbl_1_rodata_26F8;
         packet.image = 0x8F0A;
         packet.x = (0.0f);
         packet.y = (68.0f);
@@ -1051,7 +919,7 @@ void fn_4_C768(void) {
         packet.x = (320.0f);
         packet.flags |= 0x80000;
         fn_1_4F734((FontDrawPacket *)&packet);
-        packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+        packet = lbl_1_rodata_26F8;
         packet.image = 0x8F08;
         packet.x = (140.0f);
         packet.y = (98.0f);
@@ -1060,21 +928,21 @@ void fn_4_C768(void) {
         packet.x = (320.0f);
         packet.flags |= 0x80000;
         fn_1_4F734((FontDrawPacket *)&packet);
-        packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+        packet = lbl_1_rodata_26F8;
         packet.image = 0x8F05;
         packet.x = (320.0f);
         packet.y = (178.0f);
         packet.z = (0.180000007f);
         packet.flags = 0xA;
         fn_1_4F734((FontDrawPacket *)&packet);
-        packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+        packet = lbl_1_rodata_26F8;
         packet.image = 0x8F06;
         packet.x = (320.0f);
         packet.y = (178.0f);
         packet.z = (0.170000002f);
         packet.flags = 0xA;
         fn_1_4F734((FontDrawPacket *)&packet);
-        packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+        packet = lbl_1_rodata_26F8;
         packet.image = 0x8F0B;
         empty_index = 0;
         char_index = 0x62;
@@ -1086,7 +954,7 @@ void fn_4_C768(void) {
             empty_index += 1;
             char_index += 0x38;
         } while (empty_index < 8);
-        packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+        packet = lbl_1_rodata_26F8;
         packet.image = 0x8F07;
         packet.x = (320.0f);
         packet.y = (178.0f);
@@ -1098,7 +966,7 @@ void fn_4_C768(void) {
             packet.scale_x = pulse_scale;
         }
         fn_1_4F734((FontDrawPacket *)&packet);
-        packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+        packet = lbl_1_rodata_26F8;
         packet.x = (320.0f);
         packet.z = (0.140000001f);
         packet.flags = 0xA;
@@ -1130,7 +998,7 @@ void fn_4_C768(void) {
             packet.scale_x = temp_f0_2;
         }
         fn_1_4F734((FontDrawPacket *)&packet);
-        packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+        packet = lbl_1_rodata_26F8;
         packet.y = (180.0f);
         packet.z = (0.140000001f);
         packet.x = (250.0f);
@@ -1163,7 +1031,7 @@ void fn_4_C768(void) {
         }
         fn_1_4F734((FontDrawPacket *)&packet);
         if (lbl_4_bss_5680->unk_E != 7 || lbl_4_bss_5680->unk_36 == 0) {
-            packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+            packet = lbl_1_rodata_26F8;
             packet.y = (378.0f);
             packet.image = 0x8F09;
             packet.z = (0.129999995f);
@@ -1184,7 +1052,7 @@ void fn_4_C768(void) {
             /* WARNING: compiler-diff device, not original code (packet copy through a word view:
                the cast store ends the cached lbl_4_bss_5680 load; a plain FontDrawPacket copy is 141 words) */
             *(struct NameEntryPacketWords *)&packet =
-                *(struct NameEntryPacketWords *)lbl_1_rodata_26F8;
+                *(const struct NameEntryPacketWords *)&lbl_1_rodata_26F8;
             packet.image = 0x8F00;
             packet.x = (lbl_4_bss_5680->unk_12);
             packet.y = (346.0f);
@@ -1217,7 +1085,7 @@ void fn_4_C768(void) {
             fn_1_4955C(t, t);
         }
         fn_1_4A0D8((const char *)buf);
-        packet = *(FontDrawPacket *)lbl_1_rodata_26F8;
+        packet = lbl_1_rodata_26F8;
         packet.image = 0x8F03;
         packet.x = (118.0f);
         packet.y = (118.0f);
