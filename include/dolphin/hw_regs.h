@@ -15,13 +15,17 @@
 vu32 __AIRegs[8] : FZGX_ADDR___AIRegs;
 vu16 __DSPRegs[32] : FZGX_ADDR___DSPRegs;
 vu32 __EXIRegs[16] : FZGX_ADDR___EXIRegs;
+vu16 __MEMRegs[64] : FZGX_ADDR___MEMRegs;
 vu32 __PIRegs[12] : FZGX_ADDR___PIRegs;
+vu32 __SIRegs[64] : FZGX_ADDR___SIRegs;
 vu16 __VIRegs[59] : FZGX_ADDR___VIRegs;
 #else
 extern vu32 __AIRegs[8];
 extern vu16 __DSPRegs[32];
 extern vu32 __EXIRegs[16];
+extern vu16 __MEMRegs[64];
 extern vu32 __PIRegs[12];
+extern vu32 __SIRegs[64];
 extern vu16 __VIRegs[59];
 #endif
 

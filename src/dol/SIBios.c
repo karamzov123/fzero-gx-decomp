@@ -8,6 +8,7 @@
 #include <dolphin/si.h>
 #include <dolphin/types.h>
 #include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 
 u32 VIGetCurrentLine(void);
 void OSRegisterVersion(const char *id);
@@ -15,10 +16,6 @@ __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterr
 void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
 void OSCancelAlarm(OSAlarm *alarm);
 void SISetSamplingRate(u32 msec);
-
-u32 __OSBusClock : FZGX_ADDR___OSBusClock;
-
-vu32 __SIRegs[64] : FZGX_ADDR___SIRegs;
 
 u32 lbl_801A6818;
 

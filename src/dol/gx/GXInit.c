@@ -65,7 +65,6 @@ extern void PPCMtwpar(u32);
 extern void __GXFlushTextureState(void);
 extern void __GXPEInit(void);
 extern void __GXSetTmemConfig(u32);
-extern vu32 __MEMRegs[];
 extern vu32 __CPRegs[];
 extern OSTime OSGetTime(void);
 
@@ -186,7 +185,7 @@ void * GXInit(u32 arg0, u32 arg1, u32 arg2) {
     __piReg = 0xCC003000; /* fzgx-allow: A1,A2 OSPhysicalToUncached(0x0C003000) */
     __cpReg = (volatile u16 *)0xCC000000; /* fzgx-allow: A1,A2 OSPhysicalToUncached(0x0C000000) */
     __peReg = 0xCC001000; /* fzgx-allow: A1,A2 OSPhysicalToUncached(0x0C001000) */
-    __memReg = 0xCC004000; /* fzgx-allow: A1,A2 OSPhysicalToUncached(0x0C004000) */
+    __memReg = FZGX_ADDR___MEMRegs;
     __GXFifoInit();
     GXInitFifoBase((struct __GXFifoObj *)(p_gxData_80177BA0 + 1272), arg0, arg1);
     GXSetCPUFifo((u32)p_gxData_80177BA0 + 1272);

@@ -25,8 +25,6 @@ typedef struct EXI2Control {
 #define EXI_READ 0
 #define EXI_WRITE 1
 
-extern vu32 __SIRegs[16] : FZGX_ADDR___SIRegs;
-
 extern OSInterruptMask __OSMaskInterrupts(OSInterruptMask mask);
 extern OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask mask);
 extern void *__OSSetInterruptHandler(s16 interrupt, void *handler);

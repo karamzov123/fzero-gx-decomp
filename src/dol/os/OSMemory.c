@@ -7,6 +7,7 @@
 #include <dolphin/base/PPCArch.h>
 #include <dolphin/os/OSError.h>
 #include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 #include "types.h"
 
 u32 OSGetPhysicalMemSize(void) {
@@ -16,8 +17,6 @@ u32 OSGetPhysicalMemSize(void) {
 u32 OSGetConsoleSimulatedMemSize(void) {
     return *(u32 *)FZGX_ADDR___OSSimulatedMemSize;
 }
-
-vu16 __MEMRegs[64] : FZGX_ADDR___MEMRegs;
 
 BOOL OnReset(BOOL final) {
     if (final != 0) {

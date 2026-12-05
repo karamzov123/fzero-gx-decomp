@@ -91,7 +91,7 @@ void __OSInterruptInit(void) {
 }
 
 /* --- dol/SetInterruptMask.c --- */
-vu16 __MEMRegs[64] : FZGX_ADDR___MEMRegs;
+
 
 
 
