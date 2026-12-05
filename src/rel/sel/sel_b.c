@@ -5237,8 +5237,8 @@ void fn_10_10E34(void) {
                     (((SelBlinkState *)&lbl_1_bss_8B3A0)->unk_F0[(s16)player] != 0 && ((SelBlinkState *)&lbl_1_bss_8B3A0)->unk_110[(s16)player] != 0)) {
                     blink = 1;
                 }
-                *(f32 *)&packet.unk_54 = blink != 0;
-                if (!*(f32 *)&packet.unk_54) {
+                packet.unk_54 = blink != 0;
+                if (!packet.unk_54) {
                     packet.flags |= 0x4000000;
                     packet.vertex_callback = fn_10_12E34;
                 }
@@ -5835,7 +5835,7 @@ void fn_10_12E34(const FontDrawPacket *packet, FontVertex *vertices) {
         texel = ((n + 0x80) << 8) | 0x80;
         for (j = 0; j < 4; j++) {
             /* retail reads packet+0x54 as a float (lfs), though font.h types it u32 */
-            if ((s32)*(f32 *)&packet->unk_54 != 0) {
+            if ((s32)packet->unk_54 != 0) {
                 if (PPC_ABS((s32)((lbl_801A66A0 >> 1) & 0x7F) - i) < 2) {
                     lbl_10_bss_556C0[i * 4 + j] = texel;
                 } else {
@@ -8011,7 +8011,7 @@ void fn_10_19308(void) {
             pkt2.vertex_callback = fn_10_12E34;
             flag = (lbl_801A66A0 - lbl_1_bss_8B3A0.unk_E0[player] > 30 ||
                     (lbl_1_bss_8B3A0.unk_F0[player] != 0 && (s32)lbl_1_bss_8B3A0.unk_110[player] != 0)) ? 1 : 0;
-            *(f32 *)&pkt2.unk_54 = (f32)flag;
+            pkt2.unk_54 = (f32)flag;
             fn_1_51990(&pkt2);
             fn_1_4F734(&pkt2);
         }
@@ -8022,7 +8022,7 @@ void fn_10_19308(void) {
         pkt3.y = 366.0f;
         pkt3.z = 85.0f;
         kind = lbl_10_bss_5560C[sel].kind;
-        *(f32 *)&pkt3.unk_54 = (f32)(kind == 4);
+        pkt3.unk_54 = (f32)(kind == 4);
         pkt3.flags = 0x0400000A;
         pkt3.vertex_callback = fn_10_12E34;
         view = &(*((SelView *)&lbl_10_bss_5197C));
@@ -8062,7 +8062,7 @@ void fn_10_1973C(void) {
     car.x = 586.0f;
     car.y = 172.0f;
     car.z = 400.0f;
-    *(f32 *)&car.unk_54 = (f32)(tab[idx * 0x14] == 4);
+    car.unk_54 = (f32)(tab[idx * 0x14] == 4);
     car.flags = 0x500000B;
     car.vertex_callback = fn_10_12E34;
     car.alpha = 0.7f;
@@ -8210,7 +8210,7 @@ s32 fn_10_19C90(s16 *id) {
 
 /* fzgx:begin fn_10_19EC8 */
 void fn_10_19EC8(const FontDrawPacket *packet, FontVertex *vertices) {
-    SelRect *rect = &lbl_10_bss_55AE4[(s16)*(f32 *)&packet->unk_54];
+    SelRect *rect = &lbl_10_bss_55AE4[(s16)packet->unk_54];
 
     fn_80074188(rect->x, rect->y, rect->w, rect->h);
 }
@@ -8218,7 +8218,7 @@ void fn_10_19EC8(const FontDrawPacket *packet, FontVertex *vertices) {
 
 /* fzgx:begin fn_10_19F1C */
 void fn_10_19F1C(const FontDrawPacket *packet, FontVertex *vertices) {
-    SelRect *rect = &lbl_10_bss_55B04[(s16)*(f32 *)&packet->unk_54];
+    SelRect *rect = &lbl_10_bss_55B04[(s16)packet->unk_54];
 
     fn_80074188(rect->x, rect->y, rect->w, rect->h);
 }
@@ -8243,7 +8243,7 @@ static void sel_draw_wide_bar(u8 player, f32 t, s16 x, f32 y) {
     packet.z = 5.0f;
     packet.flags = 0x4000005;
     packet.vertex_callback = fn_10_19EC8;
-    *(f32 *)&packet.unk_54 = (f32)player;
+    packet.unk_54 = (f32)player;
     fn_1_4F734(&packet);
     packet = *(FontDrawPacket *)&lbl_1_rodata_26F8;
     packet.image = 0x9D0E;
@@ -8252,7 +8252,7 @@ static void sel_draw_wide_bar(u8 player, f32 t, s16 x, f32 y) {
     packet.z = 5.0f;
     packet.flags = 0x4000007;
     packet.vertex_callback = fn_10_19EC8;
-    *(f32 *)&packet.unk_54 = (f32)player;
+    packet.unk_54 = (f32)player;
     fn_1_4F734(&packet);
 }
 
@@ -8274,7 +8274,7 @@ static void sel_draw_narrow_bar(u8 player, f32 t, s16 x, f32 y) {
     packet.z = 1.0f;
     packet.flags = 0x4000005;
     packet.vertex_callback = fn_10_19F1C;
-    *(f32 *)&packet.unk_54 = (f32)player;
+    packet.unk_54 = (f32)player;
     fn_1_4F734(&packet);
     packet.image = 0x9D07;
     packet.x = (f32)(x + 28) + slide;
@@ -8282,7 +8282,7 @@ static void sel_draw_narrow_bar(u8 player, f32 t, s16 x, f32 y) {
     packet.z = 1.0f;
     packet.flags = 0x4000007;
     packet.vertex_callback = fn_10_19F1C;
-    *(f32 *)&packet.unk_54 = (f32)player;
+    packet.unk_54 = (f32)player;
     fn_1_4F734(&packet);
 }
 
@@ -10635,7 +10635,7 @@ void fn_10_21C44(s32 value) {
     *(SelRGBA *)packet.color = cyan;
     packet.flags = 0x4000000;
     packet.vertex_callback = fn_10_12E34;
-    *(f32 *)&packet.unk_54 = 1.0f;
+    packet.unk_54 = 1.0f;
     fn_1_4F734(&packet);
 }
 /* fzgx:end fn_10_21C44 */

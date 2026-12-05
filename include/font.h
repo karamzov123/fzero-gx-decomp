@@ -23,7 +23,7 @@ struct FontDrawPacket {
     void* pixels;
     FontDrawPacket* secondary;
     void (*vertex_callback)(const FontDrawPacket* packet, FontVertex* vertices);
-    u32 unk_54;
+    f32 unk_54;
 };
 
 void fn_1_4A0D8(const char* text);
