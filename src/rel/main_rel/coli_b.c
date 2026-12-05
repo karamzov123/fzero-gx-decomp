@@ -5848,9 +5848,6 @@ static inline void fn_1_25A14_add_bounds(Vec3 *v, Vec3 *lo, Vec3 *hi)
     MINMAX(*lo, *hi, z)
 }
 
-/* WARNING: compiler-diff device, not original code */
-extern const f32 lbl_1_rodata_84C; /* the TU's own 0.0f literal, exported by the unit's pool map */
-
 s32 fn_1_25A14(fn_1_25A14_Machine *m)
 {
     Vec3 vecs[4][4];
@@ -6017,16 +6014,8 @@ s32 fn_1_25A14(fn_1_25A14_Machine *m)
     for (i = 0; i < 4; i++) {
         psvec_add(&vecs[i][0], &vecs[i][2], &m->unk_3B4[i].unk_24);
     }
-    {
-        f32 zero = lbl_1_rodata_84C;
-
-        m->unk_198.x = zero;
-        m->unk_198.y = zero;
-        m->unk_198.z = zero;
-        m->unk_1A4.x = zero;
-        m->unk_1A4.y = zero;
-        m->unk_1A4.z = zero;
-    }
+    vec_set_xyz(&m->unk_198, 0.0f, 0.0f, 0.0f);
+    vec_set_xyz(&m->unk_1A4, 0.0f, 0.0f, 0.0f);
     if (hit || masks[0] || masks[1] || masks[2]) {
         lbl_8006DAEC();
         lbl_8006DF44();
@@ -8475,27 +8464,8 @@ static inline f32 fn_1_2B524_add(f32 a, f32 b) {
     return a + b;
 }
 
-static inline void fn_1_2B524_cross(const Vec3 *a, const Vec3 *b, Vec3 *out) {
-    f32 ax, ay, az, bx, bz, by;
-    f32 x, y, z;
-    ax = a->x;
-    ay = a->y;
-    az = a->z;
-    bx = b->x;
-    bz = b->z;
-    by = b->y;
-    x = ay * bz;
-    x = x - az * by;
-    y = (f32)(az * bx) - ax * bz;
-    z = (f32)(ax * by) - ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
 
 void fn_1_2B524(Fn2B524_Self *self) {
-    /* WARNING: compiler-diff device, not original code */
-    f32 *z_ptr;
     u32 h;
     u32 a, b;
     f32 fb, fa;
@@ -8520,10 +8490,9 @@ void fn_1_2B524(Fn2B524_Self *self) {
     mtx[1] = 0.016203703703703703 * self->ang;
     mtx[2] = 0.0f;
     v.y = 0.0f;
-    z_ptr = &v.z;
-    *z_ptr = fb;
+    v.z = fb;
     fn_8006E2B0(mtx, (void *)&w);
-    fn_1_2B524_cross(&v, &w, &r);
+    mathutil_vec_cross_prod(&v, &w, &r);
     psvec_add(&self->vel.x, &r.x, &self->vel.x);
 }
 /* fzgx:end fn_1_2B524 */
@@ -8758,9 +8727,6 @@ static inline int fn_1_2BD30_nonfinite(f32 x) {
 }
 
 
-/* WARNING: compiler-diff device, not original code: obj->velZ through an inline under
- * opt_dead_assignments off (6 words with the plain read) */
-static inline f32 fn_1_2BD30_read_pointer(StcoliObj2BD30 * owner) { return owner->velZ; }
 
 
 f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
@@ -8769,6 +8735,7 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
     f32 ax, ay, az;
     f32 vx, vy, vz;
     f32 lengthSquared;
+    f32 z, y, x;
 
     lbl_8006DAEC();
     lbl_8006DBAC((void *)&obj->rot);
@@ -8813,13 +8780,13 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
     }
     lbl_8006D668(&out->axis);
 
-    vx = obj->velX;
-    if (fn_1_2BD30_nonfinite(vx) || fn_1_2BD30_nonfinite(vy = obj->velY) || fn_1_2BD30_nonfinite(vz = fn_1_2BD30_read_pointer(obj))) {
+    x = obj->velX;
+    if (fn_1_2BD30_nonfinite(x) || fn_1_2BD30_nonfinite(y = obj->velY) || fn_1_2BD30_nonfinite(z = obj->velZ)) {
         out->speed = 0.0f;
     } else {
-        lengthSquared = (vx * vx);
-        lengthSquared += vy * vy;
-        lengthSquared += vz * vz;
+        lengthSquared = (x * x);
+        lengthSquared += y * y;
+        lengthSquared += z * z;
         out->speed = lbl_8006D0B4(lengthSquared) / obj->scale;
     }
     lbl_8006E1C0(&out->axis, &out->axis);
