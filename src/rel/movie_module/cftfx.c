@@ -156,15 +156,6 @@ void fn_12_3D740(void* buffer)
 
 #define cft_rgb_yuv_ccir601 lbl_12_data_EC4
 
-#pragma section code_type ".fzgxpool"
-static void fzgx_pool_layout(void) {
-    volatile float s; /* fzgx-allow: S2 pool primer sink: MWCC lays out the TU literal pool in first-use order */
-    volatile unsigned char c; /* fzgx-allow: S2 pool primer source */
-    s = 255.0f;
-    s = 128.0f;
-    s = (float)c;
-}
-#pragma section code_type ".text"
 
 #define CFT_CLIP255(value)    \
     if ((value) < 0.0f) {     \

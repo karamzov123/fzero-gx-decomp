@@ -5966,15 +5966,6 @@ static u32 fzgx_pool_data_lbl_3_data_3D50_E38[2] = {  /* fzgx-allow: A1 retail d
     0x28257329, 0x0
 };
 #define fzgx_pool_data_lbl_3_data_3D50_E40 "%4dkg"
-#pragma section code_type ".fzgxpool"
-static void fzgx_data_layout_lbl_3_data_3D50(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: keeps the retail .data objects in retail order */
-    s = *(u8 *)fzgx_pool_data_lbl_3_data_3D50;
-    s = *(u8 *)fzgx_pool_data_lbl_3_data_4B84;
-    s = *(u8 *)fzgx_pool_data_lbl_3_data_3D50_E38;
-    s = *(u8 *)fzgx_pool_data_lbl_3_data_3D50_E40;
-}
-#pragma section code_type ".text"
 
 void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
     s16 v40;
@@ -6629,9 +6620,6 @@ f32 fzgx_fn_3_225F8_prime390(void) { return 286.0f; }
 #pragma section code_type ".text"
 #pragma section code_type ".fzgxpool"
 f32 fzgx_fn_3_225F8_prime394(void) { return 153.0f; }
-#pragma section code_type ".text"
-#pragma section code_type ".fzgxpool"
-f32 fzgx_fn_3_225F8_prime398(void) { return 277.0f; }
 #pragma section code_type ".text"
 #pragma opt_common_subs off
 void fn_3_225F8(s32 arg0, s32 arg1, s32 arg2) {
@@ -8507,9 +8495,6 @@ f32 fzgx_pool_primer_3cc(void) { return -2.0f; }
 #pragma section code_type ".text"
 #pragma section code_type ".fzgxpool"
 f32 fzgx_pool_primer_3d0(void) { return 15.0f; }
-#pragma section code_type ".text"
-#pragma section code_type ".fzgxpool"
-f32 fzgx_pool_primer_3d4(void) { return 0.4166666567325592f; }
 #pragma section code_type ".text"
 
 

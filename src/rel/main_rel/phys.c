@@ -9026,21 +9026,6 @@ static const u32 fzgx_pool_rodata_lbl_1_rodata_6780_3A0[16] = {  /* fzgx-allow: 
     0xC0000000, 0x43330000, 0x425C0000, 0x47AFC800, 0x0, 0x0, 0x3F800000, 0xFF0000,  /* fzgx-allow: A1 retail data bytes */
     0xFF0000, 0xFF0000, 0xFF0000, 0xFF0000, 0xFF0000, 0x43480000, 0xFFFF0000, 0x0
 };
-#pragma section code_type ".fzgxpool"
-static void fzgx_data_layout_lbl_1_rodata_6780(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: keeps the retail .data objects in retail order */
-    s = *(u8 *)fzgx_pool_rodata_lbl_1_rodata_6780;
-    s = *(u8 *)fzgx_pool_rodata_lbl_1_rodata_6780_20;
-    s = *(u8 *)fzgx_pool_rodata_lbl_1_rodata_67A8;
-    s = *(u8 *)fzgx_pool_rodata_lbl_1_rodata_67B4;
-    s = *(u8 *)fzgx_pool_rodata_lbl_1_rodata_6780_D0;
-    s = *(u8 *)fzgx_pool_rodata_lbl_1_rodata_6994;
-    s = *(u8 *)fzgx_pool_rodata_lbl_1_rodata_6780_384;
-    s = *(u8 *)fzgx_pool_rodata_lbl_1_rodata_6780_390;
-    s = *(u8 *)fzgx_pool_rodata_lbl_1_rodata_6780_39C;
-    s = *(u8 *)fzgx_pool_rodata_lbl_1_rodata_6780_3A0;
-}
-#pragma section code_type ".text"
 #endif
 #define fzgx_pool_rodata_lbl_1_rodata_6780 (pool)
 #define fzgx_pool_rodata_lbl_1_rodata_6780_20 (pool+0x20)

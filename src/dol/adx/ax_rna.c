@@ -931,14 +931,6 @@ static const char *const lbl_800927C4__fzgx_offset_4[] = {
 
 void *memset(void *dst, int c, unsigned long n);
 
-#pragma section code_type ".fzgxpool"
-static const void *fzgx_rodata_layout(int x) {
-    if (x == 0) return lbl_800927BC;
-    if (x == 1) return lbl_800927C4__fzgx_offset_4;
-    if (x == 2) return "E1070309:Illigal parameter(sw).\n";
-    return 0;
-}
-#pragma section code_type ".text"
 
 static inline int axrna_get_transfer_switch_u2(AXRNAHandle_u2 *handle) {
     if (handle == 0) {

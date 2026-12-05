@@ -2217,12 +2217,6 @@ static inline u32 time_difference(u32 a, u32 b) {
     if (bv > av) diff = bv - av;
     return ((diff / 60000) << 20) | (((diff / 1000) % 60) << 12) | (diff % 1000);
 }
-#pragma section code_type ".fzgxpool"
-static void fzgx_string_layout(void) {
-    /* fzgx-allow: S2 layout primer: MWCC emits string literals in first-use order; the section is dropped at integration */
-    OSReport("%c%02d<%02d=%03d");
-}
-#pragma section code_type ".text"
 
 void fn_1_15EC40(struct fn_1_15EC40_Arg0 *arg0) {
     s32 positive;
