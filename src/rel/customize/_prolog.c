@@ -31,7 +31,7 @@ extern char lbl_3_data_15CC[5];
 extern s32 lbl_3_data_B8;
 extern const char * lbl_3_data_E80[12];
 
-extern u8 lbl_3_rodata_F8[0xa4];
+
 extern u32 lbl_801A6410;
 extern s32 lbl_801A66B4;
 extern void fn_3_8F8(void);
@@ -4040,6 +4040,7 @@ typedef struct {
 } Dst;
 
 typedef struct { u32 w[41]; } Copy164;
+extern Copy164 lbl_3_rodata_F8;
 extern void fn_3_5D84(s32);
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_47F74(s32);
@@ -4066,7 +4067,7 @@ void fn_3_4C58(void) {
 
     for (j = 0; (s16)j < 4; j++) {
         /* WARNING: compiler-diff device, not original code: volatile copy and flags read keep the flags load after the table copy (scheduler moves it otherwise) */
-        volatile Copy164 loc = (*(Copy164 *)&lbl_3_rodata_F8); /* Complete the table copy before selecting an entry. */
+        volatile Copy164 loc = lbl_3_rodata_F8; /* Complete the table copy before selecting an entry. */
         Obj_3_bss_140 *m = (Obj_3_bss_140 *)((u8 *)&lbl_3_bss_140 + ((0x81c0) * j));
         u32 flags = *(volatile u32 *)&m->unk_0; /* Read after the initialization copy. */
         if ((flags & 0x80000000) != 0 && (flags & 0x40000000) == 0) {
