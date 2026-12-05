@@ -6155,13 +6155,7 @@ void fn_1_5D918(void) {
 /* fzgx:begin fn_1_5D91C */
 #include "mathutil_lc.h"
 static inline void set_translation(Fn5D91CObj *obj) {
-    f32 x, y, z;
-    x = obj->unk_94;
-    y = obj->unk_98;
-    z = obj->unk_9c;
-    mathutilData->mtxA[0][3] = x;
-    mathutilData->mtxA[1][3] = y;
-    mathutilData->mtxA[2][3] = z;
+    mathutil_mtxA_set_translate((Vec3 *)&obj->unk_94);
 }
 
 static inline f32 length(Fn5D91CVec *v) {
@@ -6178,7 +6172,7 @@ static inline f32 length(Fn5D91CVec *v) {
 /* opt_dead_assignments off keeps z as its own value in the dot product, so up.z takes f4 as in retail
  * (the same pragma and z copy as the sibling fn_1_60880 in avline.c) */
 
-/* WARNING: compiler-diff device, not original code: without it 21 words (reflect idiom) */
+/* WARNING: compiler-diff device, not original code: without it 9 words (reflect idiom: vel.x and up.z swap f3/f4; retail colours up.z as a declared local) */
 #pragma opt_dead_assignments off
 
 void fn_1_5D91C(Fn5D91CObj *obj) {
