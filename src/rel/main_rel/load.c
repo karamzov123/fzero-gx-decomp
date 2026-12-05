@@ -767,8 +767,7 @@ static void fzgx_bss_layout(void) {
 }
 #pragma section code_type ".text"
 
-#pragma opt_propagation off
-u32 fn_1_45964(struct S45964 *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4) {
+u32 fn_1_45964(struct S45964 *arg0, void *arg1, s32 arg2, u32 arg3, u32 arg4) {
     u32 i;
     u32 indexBytes;
     u8 n;
@@ -795,7 +794,6 @@ u32 fn_1_45964(struct S45964 *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4) {
         return fn_80006DAC((u8 *)arg0 + 4, arg1, arg2, offset, fn_1_45A58, fn_1_45A58, 0);
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_45964 */
 
 /* fzgx:begin fn_1_45A58 noprologue */
