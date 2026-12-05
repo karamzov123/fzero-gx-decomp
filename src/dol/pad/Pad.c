@@ -53,8 +53,8 @@ u8 __gUnknown800030E3 : FZGX_ADDR___gUnknown800030E3;
 u16 __OSWirelessPadFixMode : FZGX_ADDR___OSWirelessPadFixMode;
 
 static u32 lbl_8015D0B0[4];
-static PADStatus lbl_8015D0C0__fzgx_offset_0[4];
-static u32 lbl_8015D0C0__fzgx_offset_30[4];
+static PADStatus lbl_8015D0C0[4];
+static u32 lbl_8015D0F0[4];
 
 void *memset(void *dst, int val, unsigned long size);
 void OSRegisterVersion(const char *id);
@@ -119,7 +119,7 @@ static inline void DoReset(void) {
     }
     chanBit = 0x80000000 >> lbl_801A64B4;
     lbl_801A6980 &= ~chanBit;
-    memset(&lbl_8015D0C0__fzgx_offset_0[lbl_801A64B4], 0, sizeof(PADStatus));
+    memset(&lbl_8015D0C0[lbl_801A64B4], 0, sizeof(PADStatus));
     SIGetTypeAsync(lbl_801A64B4, PADTypeAndStatusCallback);
 }
 
@@ -131,7 +131,7 @@ static inline BOOL PADSync(void) {
 void UpdateOrigin(s32 chan) {
     PADStatus *origin;
     u32 chanBit = 0x80000000 >> chan;
-    origin = &lbl_8015D0C0__fzgx_offset_0[chan];
+    origin = &lbl_8015D0C0[chan];
     switch (lbl_801A64BC & 0x00000700u) {
     case 0x00000000u:
     case 0x00000500u:
@@ -222,18 +222,18 @@ void PADTypeAndStatusCallback(s32 chan, u32 type) {
     }
     if (!(type & 0x80000000) || (type & 0x04000000)) {
         if (recalibrate) {
-            rc = SITransfer(lbl_801A64B4, &lbl_801A64CC, 3, &lbl_8015D0C0__fzgx_offset_0[lbl_801A64B4], 10, PADOriginCallback,
+            rc = SITransfer(lbl_801A64B4, &lbl_801A64CC, 3, &lbl_8015D0C0[lbl_801A64B4], 10, PADOriginCallback,
                             0);
         } else {
-            rc = SITransfer(lbl_801A64B4, &lbl_801A64C8, 1, &lbl_8015D0C0__fzgx_offset_0[lbl_801A64B4], 10, PADOriginCallback,
+            rc = SITransfer(lbl_801A64B4, &lbl_801A64C8, 1, &lbl_8015D0C0[lbl_801A64B4], 10, PADOriginCallback,
                             0);
         }
     } else if ((type & 0x00100000) && (type & 0x00080000) == 0x00000000 && !(type & 0x00040000)) {
         if (type & 0x40000000) {
-            rc = SITransfer(lbl_801A64B4, &lbl_801A64C8, 1, &lbl_8015D0C0__fzgx_offset_0[lbl_801A64B4], 10, PADOriginCallback,
+            rc = SITransfer(lbl_801A64B4, &lbl_801A64C8, 1, &lbl_8015D0C0[lbl_801A64B4], 10, PADOriginCallback,
                             0);
         } else {
-            rc = SITransfer(lbl_801A64B4, &lbl_8015D0C0__fzgx_offset_30[lbl_801A64B4], 3, &lbl_8015D0C0__fzgx_offset_0[lbl_801A64B4],
+            rc = SITransfer(lbl_801A64B4, &lbl_8015D0F0[lbl_801A64B4], 3, &lbl_8015D0C0[lbl_801A64B4],
                             8, PADProbeCallback, 0);
         }
     }
@@ -256,7 +256,7 @@ void PADReceiveCheckCallback(s32 chan, u32 type) {
         if (!(error & (0x0001 | 0x0002 | 0x0008 | 0x0004)) && (type & 0x80000000) &&
             (type & 0x00100000) && (type & 0x40000000) && !(type & 0x04000000) &&
             (type & 0x00080000) == 0x00000000 && !(type & 0x00040000)) {
-            SITransfer(chan, &lbl_801A64C8, 1, &lbl_8015D0C0__fzgx_offset_0[chan], 10, PADOriginUpdateCallback, 0);
+            SITransfer(chan, &lbl_801A64C8, 1, &lbl_8015D0C0[chan], 10, PADOriginUpdateCallback, 0);
         } else {
             PADDisable(chan);
         }
@@ -321,7 +321,7 @@ BOOL PADInit() {
         lbl_801A6984 = 0x80000000 | 0x40000000 | 0x20000000 | 0x10000000;
     }
     for (chan = 0; chan < 4; ++chan) {
-        lbl_8015D0C0__fzgx_offset_30[chan] =
+        lbl_8015D0F0[chan] =
             (0x4D << 24) | (chan << 22) | ((__OSWirelessPadFixMode & 0x3fffu) << 8);
     }
     SIRefreshSamplingRate();
@@ -386,7 +386,7 @@ u32 PADRead(PADStatus *status) {
                     if (status->button & 0x2000) {
                         status->err = -3;
                         memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
-                        SITransfer(chan, &lbl_801A64C8, 1, &lbl_8015D0C0__fzgx_offset_0[chan], 10,
+                        SITransfer(chan, &lbl_801A64C8, 1, &lbl_8015D0C0[chan], 10,
                                    PADOriginUpdateCallback, 0);
                     } else {
                         status->err = 0;
@@ -595,7 +595,7 @@ void SPEC2_MakeStatus(s32 chan, PADStatus *status, u32 data[2]) {
     status->stickY -= 128;
     status->substickX -= 128;
     status->substickY -= 128;
-    origin = &lbl_8015D0C0__fzgx_offset_0[chan];
+    origin = &lbl_8015D0C0[chan];
     status->stickX = ClampS8(status->stickX, origin->stickX);
     status->stickY = ClampS8(status->stickY, origin->stickY);
     status->substickX = ClampS8(status->substickX, origin->substickX);
