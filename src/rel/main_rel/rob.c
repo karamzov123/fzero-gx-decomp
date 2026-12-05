@@ -3486,12 +3486,17 @@ struct fn_1_900C4_lbl_1_data_27920 {
     u32 unk_0;
 };
 
-/* fn_1_9012C */
+/* fn_1_9012C, fn_1_913FC */
+typedef struct {
+    s32 unk_0;
+} Fn9012CResource;
+
+/* fn_1_9012C, fn_1_913FC */
 typedef struct Fn9012CPart {
     u16 unk_0;
     u8 pad_2[0x6];
     void *unk_8;
-    fn_1_95238_lbl_801A6D00 *unk_C;
+    Fn9012CResource *unk_C;
     u8 pad_10[0xC];
     s32 unk_1C;
 } Fn9012CPart;
@@ -3514,12 +3519,7 @@ typedef struct Fn9012CCar {
     u8 pad_B4[0x30];
     u32 unk_E4[5];
     u32 unk_F8[5][4];
-    Fn9012CPart unk_148;
-    Fn9012CPart unk_168;
-    Fn9012CPart unk_188;
-    Fn9012CPart unk_1A8;
-    Fn9012CPart unk_1C8;
-    Fn9012CPart unk_1E8;
+    Fn9012CPart unk_148[6];
     Fn9012CPart unk_208[20];
 } Fn9012CCar;
 
@@ -3548,44 +3548,6 @@ typedef struct Fn9012CFaceSet {
     char *lip[5];
     struct Fn9012CFaceSet *self;
 } Fn9012CFaceSet;
-
-/* fn_1_913FC */
-typedef struct {
-    s32 unk_0;
-} Fn1913FCResource;
-
-/* fn_1_913FC */
-typedef struct {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    void *unk_8;
-    Fn1913FCResource *unk_C;
-    u8 pad_10[0x10];
-} Fn1913FCSlot;
-
-/* fn_1_913FC */
-typedef struct {
-    s32 unk_0;
-    s32 unk_4[5];
-    u8 pad_18[0x4];
-    void *unk_1C;
-    u8 pad_20[0x68];
-    s32 unk_88;
-    s32 unk_8C;
-    u8 pad_90[0x8];
-    u8 unk_98;
-    u8 pad_99[0x3];
-    u32 unk_9C;
-    u8 pad_A0[0x8];
-    f32 unk_A8;
-    f32 unk_AC;
-    f32 unk_B0;
-    u8 pad_B4[0x30];
-    void *unk_E4[5];
-    void *unk_F8[5][4];
-    Fn1913FCSlot unk_148[6];
-    Fn1913FCSlot unk_208[20];
-} Fn1913FCCar;
 
 /* fn_1_913FC */
 typedef struct {
@@ -5053,7 +5015,7 @@ void fn_1_8FE74(Fn8FE74Obj *arg0, Fn8FE74Entry *arg1, s32 arg2);
 u32 fn_1_900B4(void);
 void fn_1_900C4(void);
 void fn_1_9012C(Fn9012CCar *car);
-void fn_1_913FC(Fn1913FCCar *car);
+void fn_1_913FC(Fn9012CCar *car);
 void fn_1_924CC(void);
 void fn_1_9250C(void *arg0);
 void fn_1_92530(void *arg0);
@@ -6693,9 +6655,12 @@ void fn_1_900C4(void) {
 /* fzgx:begin fn_1_9012C */
 /* fn_1_8F494, inlined */
 
-/* WARNING: compiler-diff device, not original code: static inline copy of fn_1_8F494 (retail inlines it here and in
- * fn_1_913FC). Calling fn_1_8F494 is not auto-inlined (434 words); declaring it `inline` drops its out-of-line copy. */
-static inline void fn_1_9012C_inline_8F494(Fn9012CCar *obj) {
+/* WARNING: compiler-diff device, not original code: static inline copy of fn_1_8F494, shared by fn_1_9012C and
+ * fn_1_913FC (retail inlines it in both). Calling fn_1_8F494 is not auto-inlined (434 words); declaring it `inline`
+ * drops its out-of-line copy; making fn_1_8F494 a wrapper of this helper loses its `mr r4,r27` entry copy. Both
+ * callers must pass the parameter's own type: any pointer conversion at the call (cast or void *) turns the
+ * `obj->unk_4[i]` load into `addi r0,r3,4; lwzx` (3 words). */
+static inline void fn_1_8F494_inline(Fn9012CCar *obj) {
     s32 *entry;
     s32 i;
     s32 *entry2;
@@ -6785,7 +6750,7 @@ void fn_1_9012C(Fn9012CCar *car) {
     if (lbl_1_data_27924 != 0) {
         lines = 0x22;
     }
-    if (car->unk_1C8.unk_8 != NULL && car->unk_1C8.unk_C != NULL && ((lbl_1_bss_9F8.unk_8 >> 10) & 1)) {
+    if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL && ((lbl_1_bss_9F8.unk_8 >> 10) & 1)) {
         strcpy((void *)buf, (void *)lbl_1_data_26D50);
         if (car->unk_88 != 0x2C) {
             sprintf(buf, "%s_%d", lbl_1_data_20D1C[lbl_1_bss_6E964 % 45], lbl_1_bss_6E974 % 16 + 1);
@@ -6824,29 +6789,29 @@ void fn_1_9012C(Fn9012CCar *car) {
             dir = 0;
             break;
         case 7:
-            if (car->unk_168.unk_8 != NULL && car->unk_168.unk_C != NULL) {
+            if (car->unk_148[1].unk_8 != NULL && car->unk_148[1].unk_C != NULL) {
                 dir = 0;
             }
             break;
         case 8:
-            if (car->unk_188.unk_8 != NULL && car->unk_188.unk_C != NULL) {
+            if (car->unk_148[2].unk_8 != NULL && car->unk_148[2].unk_C != NULL) {
                 dir = 0;
             }
             break;
         case 9:
-            if (car->unk_1A8.unk_8 != NULL && car->unk_1A8.unk_C != NULL) {
+            if (car->unk_148[3].unk_8 != NULL && car->unk_148[3].unk_C != NULL) {
                 dir = 0;
             }
             break;
         case 10:
-            if (car->unk_1E8.unk_8 != NULL && car->unk_1E8.unk_C != NULL) {
+            if (car->unk_148[5].unk_8 != NULL && car->unk_148[5].unk_C != NULL) {
                 dir = 0;
             }
             break;
         case 11:
         case 12:
         case 13:
-            if (car->unk_1C8.unk_8 != NULL && car->unk_1C8.unk_C != NULL) {
+            if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL) {
                 dir = 0;
             }
             break;
@@ -6903,10 +6868,10 @@ void fn_1_9012C(Fn9012CCar *car) {
             break;
         case 6:
             {
-                s32 count = (u16)car->unk_148.unk_C->unk_0;
+                s32 count = (u16)car->unk_148[0].unk_C->unk_0;
                 s32 id;
 
-                part = &car->unk_148;
+                part = &car->unk_148[0];
                 id = part->unk_0 + step;
                 id = (id + count) % count;
                 if (part->unk_0 != id) {
@@ -6915,31 +6880,31 @@ void fn_1_9012C(Fn9012CCar *car) {
             }
             break;
         case 7:
-            part = &car->unk_168;
+            part = &car->unk_148[1];
             if (part->unk_8 != NULL && part->unk_C != NULL && fn_1_9012C_cycle(car, part, step)) {
                 part->unk_1C = 1;
             }
             break;
         case 8:
-            part = &car->unk_188;
+            part = &car->unk_148[2];
             if (part->unk_8 != NULL && part->unk_C != NULL && fn_1_9012C_cycle(car, part, step)) {
                 part->unk_1C = 1;
             }
             break;
         case 9:
-            part = &car->unk_1A8;
+            part = &car->unk_148[3];
             if (part->unk_8 != NULL && part->unk_C != NULL && fn_1_9012C_cycle(car, part, step)) {
                 part->unk_1C = 1;
             }
             break;
         case 10:
-            part = &car->unk_1E8;
+            part = &car->unk_148[5];
             if (part->unk_8 != NULL && part->unk_C != NULL && fn_1_9012C_cycle(car, part, step)) {
                 part->unk_1C = 1;
             }
             break;
         case 11:
-            part = &car->unk_1C8;
+            part = &car->unk_148[4];
             if (part->unk_8 != NULL && part->unk_C != NULL && fn_1_9012C_cycle(car, part, step)) {
                 part->unk_1C = 1;
             }
@@ -6995,23 +6960,23 @@ void fn_1_9012C(Fn9012CCar *car) {
             ids[i] = 0;
         }
         if (same) {
-            if (car->unk_148.unk_8 != NULL && car->unk_148.unk_C != NULL) {
-                id148 = car->unk_148.unk_0;
+            if (car->unk_148[0].unk_8 != NULL && car->unk_148[0].unk_C != NULL) {
+                id148 = car->unk_148[0].unk_0;
             }
-            if (car->unk_168.unk_8 != NULL && car->unk_168.unk_C != NULL) {
-                id168 = car->unk_168.unk_0;
+            if (car->unk_148[1].unk_8 != NULL && car->unk_148[1].unk_C != NULL) {
+                id168 = car->unk_148[1].unk_0;
             }
-            if (car->unk_188.unk_8 != NULL && car->unk_188.unk_C != NULL) {
-                id188 = car->unk_188.unk_0;
+            if (car->unk_148[2].unk_8 != NULL && car->unk_148[2].unk_C != NULL) {
+                id188 = car->unk_148[2].unk_0;
             }
-            if (car->unk_1A8.unk_8 != NULL && car->unk_1A8.unk_C != NULL) {
-                id1A8 = car->unk_1A8.unk_0;
+            if (car->unk_148[3].unk_8 != NULL && car->unk_148[3].unk_C != NULL) {
+                id1A8 = car->unk_148[3].unk_0;
             }
-            if (car->unk_1C8.unk_8 != NULL && car->unk_1C8.unk_C != NULL) {
-                id1C8 = car->unk_1C8.unk_0;
+            if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL) {
+                id1C8 = car->unk_148[4].unk_0;
             }
-            if (car->unk_1E8.unk_8 != NULL && car->unk_1E8.unk_C != NULL) {
-                id1E8 = car->unk_1E8.unk_0;
+            if (car->unk_148[5].unk_8 != NULL && car->unk_148[5].unk_C != NULL) {
+                id1E8 = car->unk_148[5].unk_0;
             }
             for (i = 0; i < 20; i++) {
                 if (car->unk_208[i].unk_8 != NULL && car->unk_208[i].unk_C != NULL) {
@@ -7019,26 +6984,26 @@ void fn_1_9012C(Fn9012CCar *car) {
                 }
             }
         }
-        fn_1_9012C_inline_8F494(car);
+        fn_1_8F494_inline(car);
         fn_1_8F198((void *)car, lbl_1_bss_6E964, 0xF8000000, 0xF0000000);
         if (same) {
-            if (car->unk_148.unk_8 != NULL && car->unk_148.unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_148, id148);
+            if (car->unk_148[0].unk_8 != NULL && car->unk_148[0].unk_C != NULL) {
+                fn_1_933D8((void *)car, (void *)&car->unk_148[0], id148);
             }
-            if (car->unk_168.unk_8 != NULL && car->unk_168.unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_168, id168);
+            if (car->unk_148[1].unk_8 != NULL && car->unk_148[1].unk_C != NULL) {
+                fn_1_933D8((void *)car, (void *)&car->unk_148[1], id168);
             }
-            if (car->unk_188.unk_8 != NULL && car->unk_188.unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_188, id188);
+            if (car->unk_148[2].unk_8 != NULL && car->unk_148[2].unk_C != NULL) {
+                fn_1_933D8((void *)car, (void *)&car->unk_148[2], id188);
             }
-            if (car->unk_1A8.unk_8 != NULL && car->unk_1A8.unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_1A8, id1A8);
+            if (car->unk_148[3].unk_8 != NULL && car->unk_148[3].unk_C != NULL) {
+                fn_1_933D8((void *)car, (void *)&car->unk_148[3], id1A8);
             }
-            if (car->unk_1C8.unk_8 != NULL && car->unk_1C8.unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_1C8, id1C8);
+            if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL) {
+                fn_1_933D8((void *)car, (void *)&car->unk_148[4], id1C8);
             }
-            if (car->unk_1E8.unk_8 != NULL && car->unk_1E8.unk_C != NULL) {
-                fn_1_933D8((void *)car, (void *)&car->unk_1E8, id1E8);
+            if (car->unk_148[5].unk_8 != NULL && car->unk_148[5].unk_C != NULL) {
+                fn_1_933D8((void *)car, (void *)&car->unk_148[5], id1E8);
             }
             for (i = 0; i < 20; i++) {
                 if (car->unk_208[i].unk_8 != NULL && car->unk_208[i].unk_C != NULL) {
@@ -7080,13 +7045,13 @@ void fn_1_9012C(Fn9012CCar *car) {
     fn_1_A8DD4(lbl_1_bss_6E960 == 5 ? ">" : " ");
     fn_1_A8DD4("perspect  : [%4.1f]\n", cam->unk_1C);
     if (lbl_1_data_27924 != 0) {
-        fn_1_8FE74((void *)car, (void *)&car->unk_148, lbl_1_bss_6E960 == 6);
-        fn_1_8FE74((void *)car, (void *)&car->unk_168, lbl_1_bss_6E960 == 7);
-        fn_1_8FE74((void *)car, (void *)&car->unk_188, lbl_1_bss_6E960 == 8);
-        fn_1_8FE74((void *)car, (void *)&car->unk_1A8, lbl_1_bss_6E960 == 9);
-        fn_1_8FE74((void *)car, (void *)&car->unk_1E8, lbl_1_bss_6E960 == 10);
-        fn_1_8FE74((void *)car, (void *)&car->unk_1C8, lbl_1_bss_6E960 == 11);
-        if (car->unk_1C8.unk_8 != NULL && car->unk_1C8.unk_C != NULL) {
+        fn_1_8FE74((void *)car, (void *)&car->unk_148[0], lbl_1_bss_6E960 == 6);
+        fn_1_8FE74((void *)car, (void *)&car->unk_148[1], lbl_1_bss_6E960 == 7);
+        fn_1_8FE74((void *)car, (void *)&car->unk_148[2], lbl_1_bss_6E960 == 8);
+        fn_1_8FE74((void *)car, (void *)&car->unk_148[3], lbl_1_bss_6E960 == 9);
+        fn_1_8FE74((void *)car, (void *)&car->unk_148[5], lbl_1_bss_6E960 == 10);
+        fn_1_8FE74((void *)car, (void *)&car->unk_148[4], lbl_1_bss_6E960 == 11);
+        if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL) {
             fn_1_A8DD4(lbl_1_bss_6E960 == 12 ? ">" : " ");
             if (car->unk_88 == 0x2C) {
                 fn_1_A8DD4("[%s] \n", lbl_1_data_26F94[lbl_1_bss_6E974]);
@@ -7113,54 +7078,7 @@ void fn_1_9012C(Fn9012CCar *car) {
 /* fzgx:end fn_1_9012C */
 
 /* fzgx:begin fn_1_913FC */
-/* WARNING: compiler-diff device, not original code: static inline copy of fn_1_8F494 (retail inlines it here and in
- * fn_1_9012C). Calling fn_1_8F494 is not auto-inlined (434 words); declaring it `inline` drops its out-of-line copy. */
-static inline void fn_1_913FC_unload(Fn1913FCCar *car) {
-    s32 handle;
-    u32 i;
-    s32 j;
-    u32 k;
-
-    handle = -1;
-    for (k = 0; k < 5; k++) {
-        if (car->unk_4[k] != -1) {
-            handle = car->unk_4[k];
-            break;
-        }
-    }
-    if (handle != -1) {
-        fn_1_12A2B8(1);
-        fn_1_12A2D0(handle);
-    } else {
-        fn_1_12A2B8(0);
-    }
-    fn_1_9724C(car);
-    fn_1_107C4C(car);
-    fn_1_966A0((void *)car);
-    fn_1_95EF0((void *)car);
-    fn_1_961F0((void *)&car->unk_148[0]);
-    fn_1_961F0((void *)&car->unk_148[1]);
-    fn_1_961F0((void *)&car->unk_148[3]);
-    fn_1_961F0((void *)&car->unk_148[4]);
-    fn_1_961F0((void *)&car->unk_148[5]);
-    for (i = 0; i < 20; i++) {
-        fn_1_961F0((void *)&car->unk_208[i]);
-    }
-    fn_1_968FC((void *)car);
-    GXInvalidateTexAll();
-    for (j = 0; j < 5; j++) {
-        if (car->unk_4[j] != -1) {
-            fn_1_12A734(car->unk_4[j]);
-            car->unk_4[j] = -1;
-        }
-    }
-    if (handle != -1) {
-        fn_1_12A2B8(0);
-    }
-    car->unk_0 = 0;
-}
-
-void fn_1_913FC(Fn1913FCCar *car) {
+void fn_1_913FC(Fn9012CCar *car) {
     char buf[0x40];
     u16 ids[20];
     Fn1913FCMotion motion0;
@@ -7322,9 +7240,7 @@ void fn_1_913FC(Fn1913FCCar *car) {
                 }
             }
         }
-        if (car->unk_0 != 0) {
-            fn_1_913FC_unload(car);
-        }
+        fn_1_8F494_inline(car);
         fn_1_8F198((void *)car, lbl_1_bss_6E964, 0xF8000000, 0xF0000000);
         if (keep) {
             if (car->unk_148[0].unk_8 != NULL && car->unk_148[0].unk_C != NULL) {
@@ -7476,9 +7392,9 @@ void fn_1_913FC(Fn1913FCCar *car) {
     }
     fn_1_8F62C((void *)car);
     fn_1_956B8((void *)lbl_1_data_27920);
-    car->unk_A8 = 0.0f;
-    car->unk_AC = 0.0f;
-    car->unk_B0 = 0.0f;
+    car->unk_A8.x = 0.0f;
+    car->unk_A8.y = 0.0f;
+    car->unk_A8.z = 0.0f;
     if (PAD_BIT(lbl_1_bss_D58.unk_0, 11)) {
         fn_1_96F20((void *)car);
     }
