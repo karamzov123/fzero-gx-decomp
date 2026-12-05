@@ -3327,7 +3327,6 @@ static inline s32 is_busy(void) {
 }
 
 void fn_10_1544(void) {
-    s16 fzgx_value;
     s16 delta;
     s16 i;
     s16 i2;
@@ -3336,8 +3335,6 @@ void fn_10_1544(void) {
     s16 row;
     s32 v;
     s32 tmp_ra1;
-    s32 tmp_ra3;
-    SelState * lab_t0;
 
     row = fn_10_C258( (fn_10_C258_SelContext *)&lbl_1_bss_8B3A0, lbl_1_bss_962);
     if (lbl_10_bss_14 == -1) {
@@ -3367,8 +3364,7 @@ void fn_10_1544(void) {
                 fn_10_A634( (SelState *)(menu));
                 SCAN_PLAYERS(i, 2);
                 if (delta > 0) {
-                    lab_t0 = &lbl_1_bss_8B3A0;
-                    fn_10_C274( (fn_10_C274_SelObject *)(SelState *)(lab_t0), lbl_1_bss_962);
+                    fn_10_C274( (fn_10_C274_SelObject *)&lbl_1_bss_8B3A0, lbl_1_bss_962);
                     fn_1_A2D84(0xA9010100);
                 }
                 if (delta < 0 && MAY_CANCEL()) {
@@ -3380,8 +3376,7 @@ void fn_10_1544(void) {
                 fn_10_A25C( (SelObjA25C *)(SelState *)(menu));
                 SCAN_PLAYERS(i, 3);
                 if (delta > 0) {
-                    lab_t0 = &lbl_1_bss_8B3A0;
-                    fn_10_C274( (fn_10_C274_SelObject *)(SelState *)(lab_t0), lbl_1_bss_962);
+                    fn_10_C274( (fn_10_C274_SelObject *)&lbl_1_bss_8B3A0, lbl_1_bss_962);
                     fn_1_A2D84(0xA9010100);
                 }
                 if (delta < 0 && MAY_CANCEL()) {
@@ -3446,21 +3441,17 @@ void fn_10_1544(void) {
     case 2:
         switch (row) {
         case 0:
-            fzgx_value = fn_10_A0E8( (SelState *)(SelState *)(menu));
-            lab_t0 = &lbl_1_bss_8B3A0;
-            lab_t0->unk_92 = fzgx_value;
+            lbl_1_bss_8B3A0.unk_92 = fn_10_A0E8(menu);
             SCAN_PLAYERS(i3, 3);
             if (delta > 0) {
-                tmp_ra3 = lab_t0->unk_92;
-                if (tmp_ra3 == 1) {
+                if (lbl_1_bss_8B3A0.unk_92 == 1) {
                     lbl_1_bss_8B3A0.unk_94 |= 4;
                 }
                 confirm();
                 lbl_1_bss_8B3A0.unk_129 = 0;
             }
             if (delta < 0 && MAY_CANCEL_G()) {
-                fzgx_value = -1;
-                lbl_1_bss_8B3A0.unk_0 = fzgx_value;
+                lbl_1_bss_8B3A0.unk_0 = -1;
                 fn_1_A2D84(0xA9010200);
                 fn_10_CFAC(1, 0, 0x1E, 0x11);
             }
@@ -4448,8 +4439,6 @@ int skip;
 s32 next;
 s16 status;
 u32 mask;
-    u8 lab_t1;
-s32 tmp_ra6;
 
 
 if (lbl_10_bss_14 == -1) {
@@ -4553,14 +4542,12 @@ if (((GameState *)&lbl_1_bss_8B3A0)->unk_0 == 1) {
 lbl_1_bss_6EAB4 |= 0x24;
 }
 } else if (status == -1) {
-tmp_ra6 = gs->unk_94;
-if (tmp_ra6 & 0x2000000) {
+if (gs->unk_94 & 0x2000000) {
 gs->unk_94 |= 0x4000000;
 }
 lbl_10_bss_14 = (15);
 selector = lbl_10_bss_4938C ;
-lab_t1 = selector;
-fn_1_4A00(0, lab_t1, (lbl_10_bss_49388));
+fn_1_4A00(0, selector, (lbl_10_bss_49388));
 lbl_10_bss_51744 = (0);
 fn_1_12F17C();
 } else if (status == 2) {
