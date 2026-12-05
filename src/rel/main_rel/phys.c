@@ -2954,8 +2954,6 @@ typedef struct {
 } Entry;
 
 
-/* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 30 disassembly lines (bg_for/fn_1_E07B8.c) */
-#pragma opt_common_subs off
 /* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 122 disassembly lines (bg_for/fn_1_E07B8.c) */
 #pragma opt_propagation off
 
@@ -3008,11 +3006,25 @@ static inline f32 fn_1_E07B8_dot(fn_1_E07B8_Vec *a, fn_1_E07B8_Vec *b) {
     return result;
 }
 
+static inline f32 fn_1_E07B8_len_sq(fn_1_E07B8_Vec *v) {
+    f32 result;
+    f32 x;
+    f32 y;
+    f32 z;
+    x = v->x;
+    y = v->y;
+    z = v->z;
+    result = x * x;
+    result += y * y;
+    result += z * z;
+    return result;
+}
+
 static inline void fn_1_E07B8_perp(const f32 *pool, fn_1_E07B8_Vec *a, fn_1_E07B8_Vec *b, fn_1_E07B8_Vec *out) {
     fn_1_E07B8_Vec *n = out;
     fn_1_E07B8_cross(a, b, out);
     fn_1_E07B8_cross(out, b, out);
-    if (fn_1_E07B8_dot(out, out) > pool[8]) {
+    if (fn_1_E07B8_len_sq(out) > pool[8]) {
         lbl_8006D668( (void *)(fn_1_E07B8_Vec *)(n));
     }
 }
@@ -3023,7 +3035,7 @@ static inline BOOL clamp(const f32 *pool, fn_1_E07B8_Vec *v, f32 r) {
         return FALSE;
     }
     p = v;
-    if (fn_1_E07B8_dot(v, v) <= r * r) {
+    if (fn_1_E07B8_len_sq(v) <= r * r) {
         fn_80008BEC(p, 0, sizeof(fn_1_E07B8_Vec));
         return TRUE;
     }
@@ -3178,7 +3190,6 @@ s32 fn_1_E07B8(fn_1_E07B8_Obj *obj) {
 
 #pragma inline_max_size reset
 #pragma opt_propagation reset
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_E07B8 */
 
 /* fzgx:begin fn_1_E1408 */
