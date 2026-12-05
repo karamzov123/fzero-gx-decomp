@@ -626,7 +626,6 @@ void fn_1_FD3A8(CasTex *arg0, f32 arg1) {
     f32 v6;
     CasMtx loc_78, loc_48, loc_18;
     CasColor loc_10[2];
-    void *lab_t1;
 
     v0 = arg0->unk_40;
     v1 = arg0->unk_44;
@@ -649,7 +648,7 @@ void fn_1_FD3A8(CasTex *arg0, f32 arg1) {
         CasColor grey = {0x80, 0x80, 0x80, 0x80};
         loc_10[0] = grey;
     }
-    fn_80074788(1); fn_800747D0(4, 0, 0, 0, 0, 2, 2); loc_10[1] = loc_10[0]; lab_t1 = &loc_10[1]; fn_800371F8(1, lab_t1);
+    fn_80074788(1); fn_800747D0(4, 0, 0, 0, 0, 2, 2); loc_10[1] = loc_10[0]; fn_800371F8(1, &loc_10[1]);
     fn_80074918(1, 7, 0); fn_800728A8(1, 4, 5, 0); fn_800720B0(0); fn_80072864(2);
     fn_80073778(lbl_1_data_3EFA8[0]->texobj2, 0);
     GXLoadTexMtxImm(lbl_801A6D00, 30, 0);
