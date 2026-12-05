@@ -10341,10 +10341,6 @@ void fn_10_1F3B8(s32 a, s32 b, s32 c) {
 /* fzgx:end fn_10_1F3B8 */
 
 /* fzgx:begin fn_10_1F688 */
-#define PF(p, o) (*(f32 *)((u8 *)&(p) + (o)))
-
-#define PB(p, o) ((p).color[(o) - 56])
-
 static inline u32 fn_10_1F688_texture(s32 base, s32 side) {
     return side == 0 ? base + 1 : base;
 }
@@ -10357,52 +10353,52 @@ void fn_10_1F688(u32 arg0, u32 arg1, f32 arg2) {
     f32 width;
     f32 textPadding;
     s32 tex;
-    struct fn_10_1F688_Copy88 packet;
-    struct fn_10_1F688_Copy88 base;
+    FontDrawPacket packet;
+    FontDrawPacket base;
     f32 xs[2] = {165.0f, 475.0f};
     char text[16];
     v0 = 240.0f;
     textureWidthFloat = 220.0f;
     for (side = 0; side < 2; side++) {
-        base = *(struct fn_10_1F688_Copy88 *)&lbl_1_rodata_26F8;
-        PF(base, 44) = arg2;
-        PF(base, 4) = (f32)(s32)arg0 + xs[side];
+        base = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+        base.alpha = arg2;
+        base.x = (f32)(s32)arg0 + xs[side];
         packet = base;
-        packet.a[0] = 0x9f26;
-        PF(packet, 8) = 86.0f;
-        PF(packet, 12) = 80.0f;
-        packet.a[12] = 6;
+        packet.image = 0x9f26;
+        packet.y = 86.0f;
+        packet.z = 80.0f;
+        packet.flags = 6;
         fn_1_50A90(&packet, 30, 30, (s32)textureWidthFloat, (s32)v0);
         packet = base;
-        packet.a[0] = 18;
-        PF(packet, 8) = 92.0f;
-        PF(packet, 12) = 90.0f;
-        PF(packet, 16) *= 214.0f / (f32)fn_1_48690(18);
-        PF(packet, 20) *= 230.0f / (f32)fn_1_486C4(packet.a[0]);
-        PF(packet, 44) *= 0.5f;
+        packet.image = 18;
+        packet.y = 92.0f;
+        packet.z = 90.0f;
+        packet.scale_x *= 214.0f / (f32)fn_1_48690(18);
+        packet.scale_y *= 230.0f / (f32)fn_1_486C4(packet.image);
+        packet.alpha *= 0.5f;
         if ((((s32)arg1 & (1 << 30)) != 0 && side == 1) || (((s32)arg1 & (1 << 30)) == 0 && side == 0)) {
             if (((s32)arg1 & (1 << 29)) != 0) {
-                PB(packet, 56) = 80;
-                PB(packet, 57) = 160;
-                PB(packet, 58) = 160;
+                packet.color[0] = 80;
+                packet.color[1] = 160;
+                packet.color[2] = 160;
             } else {
-                PB(packet, 56) = 40.0f + (f32)(40.0f * lbl_8006D188((s32)((65536.0f * (f32)(lbl_801A66A0 % 60)) / 60.0f)));
-                PB(packet, 57) = 80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (f32)(lbl_801A66A0 % 60)) / 60.0f)));
-                PB(packet, 58) = 80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (f32)(lbl_801A66A0 % 60)) / 60.0f)));
+                packet.color[0] = 40.0f + (f32)(40.0f * lbl_8006D188((s32)((65536.0f * (f32)(lbl_801A66A0 % 60)) / 60.0f)));
+                packet.color[1] = 80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (f32)(lbl_801A66A0 % 60)) / 60.0f)));
+                packet.color[2] = 80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (f32)(lbl_801A66A0 % 60)) / 60.0f)));
             }
         } else {
-            PB(packet, 56) = 0;
-            PB(packet, 57) = 0;
-            PB(packet, 58) = 0;
+            packet.color[0] = 0;
+            packet.color[1] = 0;
+            packet.color[2] = 0;
         }
-        packet.a[12] = 6;
-        fn_1_4F734((FontDrawPacket *)&packet);
+        packet.flags = 6;
+        fn_1_4F734(&packet);
         packet = base;
-        packet.a[0] = fn_10_1F688_texture(0x9f1b, side);
-        PF(packet, 8) = 110.0f;
-        PF(packet, 12) = 67.0f;
-        packet.a[12] = 6;
-        fn_1_4F734((FontDrawPacket *)&packet);
+        packet.image = fn_10_1F688_texture(0x9f1b, side);
+        packet.y = 110.0f;
+        packet.z = 67.0f;
+        packet.flags = 6;
+        fn_1_4F734(&packet);
         {
         s32 loc_20[6] = {5, 0, 0, 0, 0, 0};
         packet = base;
@@ -10411,24 +10407,24 @@ void fn_10_1F688(u32 arg0, u32 arg1, f32 arg2) {
         } else {
             tex = (side == 0) ? 0x9f12 : 0x9f13;
         }
-        packet.a[0] = tex;
-        PF(packet, 8) = 188.0f + (f32)loc_20[lbl_801A66B4];
-        PF(packet, 12) = 67.0f;
-        packet.a[12] = 10;
-        fn_1_4F734((FontDrawPacket *)&packet);
+        packet.image = tex;
+        packet.y = 188.0f + (f32)loc_20[lbl_801A66B4];
+        packet.z = 67.0f;
+        packet.flags = 10;
+        fn_1_4F734(&packet);
         packet = base;
-        packet.a[0] = 0x9F19;
-        PF(packet, 8) = 260.0f;
-        PF(packet, 12) = 70.0f;
-        packet.a[12] = 10;
-        fn_1_4F734((FontDrawPacket *)&packet);
+        packet.image = 0x9F19;
+        packet.y = 260.0f;
+        packet.z = 70.0f;
+        packet.flags = 10;
+        fn_1_4F734(&packet);
         if (side == 0) {
             packet = base;
-            packet.a[0] = 0x9f07;
-            PF(packet, 8) = 260.0f;
-            PF(packet, 12) = 68.0f;
-            packet.a[12] = 10;
-            fn_1_4F734((FontDrawPacket *)&packet);
+            packet.image = 0x9f07;
+            packet.y = 260.0f;
+            packet.z = 68.0f;
+            packet.flags = 10;
+            fn_1_4F734(&packet);
         }
         if (side == 1 && (((s32)arg1 & (1 << 28)) != 0 || ((s32)arg1 & (1 << 27)) != 0)) {
             sprintf(text, "%d", 0);
@@ -10438,20 +10434,20 @@ void fn_10_1F688(u32 arg0, u32 arg1, f32 arg2) {
             width = fn_1_4B068(text);
             textTextureWidth_f = (f32)(u16)fn_1_48690(0x9f09);
             textPadding = 6.0f;
-            fn_1_496FC(PF(base, 4) - (width = (textTextureWidth_f + (width + textPadding)) / 2.0f), 248.0f);
-            fn_1_495A0(PF(base, 44));
+            fn_1_496FC(base.x - (width = (textTextureWidth_f + (width + textPadding)) / 2.0f), 248.0f);
+            fn_1_495A0(base.alpha);
             fn_1_4A0D8(text);
             packet = base;
-            PF(packet, 4) += width;
-            packet.a[0] = 0x9f09;
-            PF(packet, 8) = 248.0f;
-            PF(packet, 12) = 68.0f;
-            PF(packet, 44) = arg2;
-            packet.a[12] |= 7;
-            fn_1_4F734((FontDrawPacket *)&packet);
+            packet.x += width;
+            packet.image = 0x9f09;
+            packet.y = 248.0f;
+            packet.z = 68.0f;
+            packet.alpha = arg2;
+            packet.flags |= 7;
+            fn_1_4F734(&packet);
             fn_1_49410();
             fn_1_495B0(0x80000000);
-            fn_1_496FC(PF(base, 4), 274.0f);
+            fn_1_496FC(base.x, 274.0f);
             fn_1_495C8((void *)1);
             fn_1_4955C(0.5416666865348816f, 0.5416666865348816f);
             fn_1_49590(0.5f);
@@ -10467,8 +10463,6 @@ void fn_10_1F688(u32 arg0, u32 arg1, f32 arg2) {
         }
     }
 }
-#undef PF
-#undef PB
 /* fzgx:end fn_10_1F688 */
 
 /* fzgx:begin fn_10_1FEF4 */
