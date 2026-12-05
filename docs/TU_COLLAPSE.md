@@ -2551,3 +2551,11 @@ defined symbols, and relocation tuples relative to the production object. Keep e
 The final 60 maps remove 2,727 entries. All 60 rebuilt objects preserve the same signature, and retail
 objdiff scores are unchanged across 95 functions. No source, split, or compilation rule changed. This
 exposes the bindings that still matter; it does not eliminate the post-compile remapping step.
+
+At base `4c5172343`, a bounded probe removed each candidate's complete private `.fzgxpool` helper
+and compared the resulting stock MWCC object after the existing pool map was applied. The isolated
+BSS primer for `fn_1_14A9D0` was redundant: without it, the production `fn_1_14A9CC` unit preserves
+its section bytes, definitions and relocation tuples. Keep the two live remaps in that unit. Only one
+of 160 tested spans passed this proof, so do not repeat the broad removal sweep. Three separate
+single-interior-binding probes (`fn_3_F984`, `fn_1_EB0B0`, `fn_1_EF978`) emitted different code or
+relocations when rewritten as direct array/member accesses; those bindings are unchanged.

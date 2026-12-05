@@ -1276,18 +1276,6 @@ u32 fzgx_obj_lbl_1_bss_AA0[84];
 u32 lbl_1_bss_BF0[32];
 u32 fzgx_obj_lbl_1_bss_C70[20];
 
-#pragma section code_type ".fzgxpool"
-static void fn_1_14A9D0_fzgx_bss_layout(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_9F8;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_A48;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_A88;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_AA0;
-    s = *(u8 *)&lbl_1_bss_BF0;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_C70;
-}
-#pragma section code_type ".text"
-
 #pragma opt_dead_assignments off
 void fn_1_14A9D0(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
 u8 arg0;
