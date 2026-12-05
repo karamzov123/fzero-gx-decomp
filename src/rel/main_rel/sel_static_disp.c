@@ -4308,7 +4308,6 @@ extern void fn_1_8CED0(void *, s32, s32);
 extern void fn_1_131C08(void);
 extern void fn_1_8D3F8(void *, Sp8 *, void (*)(void), void *);
 
-#pragma opt_common_subs off
 void fn_1_139AEC(Arg0Struct *arg0) {
     Sp8 sp8 = lbl_1_rodata_26F8;
     s32 var_r31;
@@ -4340,8 +4339,8 @@ void fn_1_139AEC(Arg0Struct *arg0) {
 
     sp8.unk_10 *= lbl_1_rodata_8664;
     sp8.unk_14 *= lbl_1_rodata_8BAC;
-    sp8.unk_10 *= lbl_1_rodata_8BB0;
-    sp8.unk_14 *= lbl_1_rodata_8BB0;
+    sp8.unk_10 *= 1.2f;
+    sp8.unk_14 *= 1.2f;
     sp8.unk_8 = lbl_1_rodata_8BB4;
 
     i = 0;
@@ -4364,7 +4363,6 @@ void fn_1_139AEC(Arg0Struct *arg0) {
         var_r29++;
     }
 }
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_139AEC */
 
 /* fzgx:begin fn_1_139D60 */
