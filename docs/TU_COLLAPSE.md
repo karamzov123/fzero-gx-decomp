@@ -2540,3 +2540,14 @@ The shared declaration of the D8C8 float table now agrees with its `const` defin
 two legacy array accesses use the D8C8 base to reach 700.0f and 150.0f in the adjacent D914 array. Direct
 references to D914 and immediate literals both change code generation; those accesses are not repaired by
 const-qualification alone.
+
+### Prune redundant bindings from 60 USA pool maps
+
+At base `af046cc5e`, take the 60 largest USA-only maps with at least four entries, excluding regional
+overrides and units that own or export literal symbols. Recompile each existing production input under
+its exact Ninja profile. Starting with the complete map, drop one entry at a time only when poolfix
+still clears its private sections, adds no skipped bindings, and preserves section payloads and extents,
+defined symbols, and relocation tuples relative to the production object. Keep each map nonempty.
+The final 60 maps remove 2,727 entries. All 60 rebuilt objects preserve the same signature, and retail
+objdiff scores are unchanged across 95 functions. No source, split, or compilation rule changed. This
+exposes the bindings that still matter; it does not eliminate the post-compile remapping step.
