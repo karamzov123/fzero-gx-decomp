@@ -1066,37 +1066,30 @@ struct fn_1_681C_Other {
     struct fn_1_681C_Copy12 unk_1C;
 };
 
-struct fn_1_681C_Globals {
-    u32 state;
+
+
+
+void fn_1_681C(u8 index, u32 *output) {
     struct fn_1_681C_Entry *entries;
-    struct fn_1_681C_Other *other;
-};
-
-
-
-#pragma peephole off
-void fn_1_681C(u32 index, u32 *output) {
-    struct fn_1_681C_Globals *globals = &(*(struct fn_1_681C_Globals *)&lbl_1_bss_F68);
-    u32 state = globals->state;
     s8 mode;
 
-    if (state == 0) {
+    if (lbl_1_bss_F68 == 0) {
         return;
     }
 
-    mode = *(s8 *)(state + 0x48);
+    mode = lbl_1_bss_F68->unk_48;
 
     switch (mode) {
     case 9:
     case 10:
-        *(struct fn_1_681C_Copy12 *)output = globals->other->unk_1C;
+        *(struct fn_1_681C_Copy12 *)output = ((struct fn_1_681C_Other *)live_camera)->unk_1C;
         return;
     default:
-        *(struct fn_1_681C_Copy12 *)output = globals->entries[index & 0xff].unk_10;
+        entries = (struct fn_1_681C_Entry *)game_camera_entries;
+        *(struct fn_1_681C_Copy12 *)output = entries[index].unk_10;
         return;
     }
 }
-#pragma peephole reset
 
 
 struct fn_1_6898_Copy12 {
@@ -1116,37 +1109,30 @@ struct fn_1_6898_Other {
     struct fn_1_6898_Copy12 unk_28;
 };
 
-struct fn_1_6898_Globals {
-    u32 state;
+
+
+
+void fn_1_6898(u8 index, u32 *output) {
     struct fn_1_6898_Entry *entries;
-    struct fn_1_6898_Other *other;
-};
-
-
-
-#pragma peephole off
-void fn_1_6898(u32 index, u32 *output) {
-    struct fn_1_6898_Globals *globals = &(*(struct fn_1_6898_Globals *)&lbl_1_bss_F68);
-    u32 state = globals->state;
     s8 mode;
 
-    if (state == 0) {
+    if (lbl_1_bss_F68 == 0) {
         return;
     }
 
-    mode = *(s8 *)(state + 0x48);
+    mode = lbl_1_bss_F68->unk_48;
 
     switch (mode) {
     case 9:
     case 10:
-        *(struct fn_1_6898_Copy12 *)output = globals->other->unk_28;
+        *(struct fn_1_6898_Copy12 *)output = ((struct fn_1_6898_Other *)live_camera)->unk_28;
         return;
     default:
-        *(struct fn_1_6898_Copy12 *)output = globals->entries[index & 0xff].unk_1C;
+        entries = (struct fn_1_6898_Entry *)game_camera_entries;
+        *(struct fn_1_6898_Copy12 *)output = entries[index].unk_1C;
         return;
     }
 }
-#pragma peephole reset
 
 
 struct fn_1_6914_Copy12 {
@@ -1166,37 +1152,30 @@ struct fn_1_6914_Other {
     struct fn_1_6914_Copy12 unk_4C;
 };
 
-struct fn_1_6914_Globals {
-    u32 state;
+
+
+
+void fn_1_6914(u8 index, u32 *output) {
     struct fn_1_6914_Entry *entries;
-    struct fn_1_6914_Other *other;
-};
-
-
-
-#pragma peephole off
-void fn_1_6914(u32 index, u32 *output) {
-    struct fn_1_6914_Globals *globals = &(*(struct fn_1_6914_Globals *)&lbl_1_bss_F68);
-    u32 state = globals->state;
     s8 mode;
 
-    if (state == 0) {
+    if (lbl_1_bss_F68 == 0) {
         return;
     }
 
-    mode = *(s8 *)(state + 0x48);
+    mode = lbl_1_bss_F68->unk_48;
 
     switch (mode) {
     case 9:
     case 10:
-        *(struct fn_1_6914_Copy12 *)output = globals->other->unk_4C;
+        *(struct fn_1_6914_Copy12 *)output = ((struct fn_1_6914_Other *)live_camera)->unk_4C;
         return;
     default:
-        *(struct fn_1_6914_Copy12 *)output = globals->entries[index & 0xff].unk_28;
+        entries = (struct fn_1_6914_Entry *)game_camera_entries;
+        *(struct fn_1_6914_Copy12 *)output = entries[index].unk_28;
         return;
     }
 }
-#pragma peephole reset
 
 
 struct fn_1_6990_Copy12 {
@@ -1216,37 +1195,30 @@ struct fn_1_6990_Other {
     struct fn_1_6990_Copy12 unk_70;
 };
 
-struct fn_1_6990_Globals {
-    u32 state;
+
+
+
+void fn_1_6990(u8 index, u32 *output) {
     struct fn_1_6990_Entry *entries;
-    struct fn_1_6990_Other *other;
-};
-
-
-
-#pragma peephole off
-void fn_1_6990(u32 index, u32 *output) {
-    struct fn_1_6990_Globals *globals = &(*(struct fn_1_6990_Globals *)&lbl_1_bss_F68);
-    u32 state = globals->state;
     s8 mode;
 
-    if (state == 0) {
+    if (lbl_1_bss_F68 == 0) {
         return;
     }
 
-    mode = *(s8 *)(state + 0x48);
+    mode = lbl_1_bss_F68->unk_48;
 
     switch (mode) {
     case 9:
     case 10:
-        *(struct fn_1_6990_Copy12 *)output = globals->other->unk_70;
+        *(struct fn_1_6990_Copy12 *)output = ((struct fn_1_6990_Other *)live_camera)->unk_70;
         return;
     default:
-        *(struct fn_1_6990_Copy12 *)output = globals->entries[index & 0xff].unk_64;
+        entries = (struct fn_1_6990_Entry *)game_camera_entries;
+        *(struct fn_1_6990_Copy12 *)output = entries[index].unk_64;
         return;
     }
 }
-#pragma peephole reset
 
 typedef struct {
     Obj_1_bss_F68_Target *state;
@@ -1450,7 +1422,6 @@ typedef struct {
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
-#pragma opt_dead_assignments off
 u32 fn_1_6D2C(u32 index) {
     
     Obj_1_bss_F68_Target *obj;
@@ -1478,13 +1449,12 @@ case 9: case 10: {
 } break;
 default: {
 
-        row = (u8 *)game_camera_entries + index * 0x1FC;
-        return ((row)[4]);
+        row = (u8 *)game_camera_entries;
+        return row[index * 0x1FC + 4];
     
 } break;
 }
 }
-#pragma opt_dead_assignments reset
 
 
 
@@ -1505,37 +1475,31 @@ typedef struct {
     u32 unk_C;
 } F6DD0Other;
 
-typedef struct {
-    Obj_1_bss_F68_Target *state;
-    u8 *entries;
-    F6DD0Other *other;
-} F6DD0Bss;
-
 /* volatile: retail preserves the flag-byte read and write even with a zero mask. */
 static inline void F6DD0SetFlag(volatile F6DD0Entry *e, u8 flag) {
     e->unk_4 = e->unk_4 | flag;
 }
 
 void fn_1_6DD0(u8 index) {
-    F6DD0Bss *bss = (F6DD0Bss *)&lbl_1_bss_F68;
+    
     s8 mode;
 
     lbl_8006DD14((u8 *)lbl_801A6D00 + 0x30, lbl_801A66CC);
-    if (bss->state == 0) {
+    if (lbl_1_bss_F68 == 0) {
         OSPanic("camera.c", 0x564, "CMN is NULL in camera.c");
     }
-    if ((bss->state->unk_0 & ((u32)1 << 31)) != 0) {
+    if ((lbl_1_bss_F68->unk_0 & ((u32)1 << 31)) != 0) {
         *(u32 *)camera_get_state_object() |= ((u32)1 << 31);
     }
-    mode = bss->state->unk_48;
+    mode = lbl_1_bss_F68->unk_48;
     switch (mode) {
     case 9:
     case 10:
-        bss->other->unk_C |= ((u32)1 << 31);
+        ((F6DD0Other *)live_camera)->unk_C |= ((u32)1 << 31);
         break;
     default: {
         /* volatile: retail preserves this byte read/modify/write for a zero mask. */
-        F6DD0SetFlag((F6DD0Entry *)(bss->entries + index * 0x1FC), 0);
+        F6DD0SetFlag((F6DD0Entry *)((u8 *)game_camera_entries + index * 0x1FC), 0);
         break;
     }
     }
@@ -1709,24 +1673,19 @@ s16 camera_get_entry_field_0xa4(u32 index) {
     return game_camera_entries[(u8)index].unk_A4;
 }
 
-typedef struct {
-    Obj_1_bss_F68_Target *state;
-    u8 *table_1;
-    u8 *table_2;
-} Fn1_727C_Globals;
 
 
 
 void fn_1_727C(void) {
     u32 camera_index;
-    Fn1_727C_Globals *globals;
+    
     s8 status;
     u8 index;
 
-    globals = (Fn1_727C_Globals *)&lbl_1_bss_F68;
+    
     index = fn_1_86624();
-    camera_index = globals->state->unk_4A;
-    if (!(globals->state != 0 && index != 0 && (lbl_1_bss_6EAB4.unk_0 & 0x20) == 0
+    camera_index = lbl_1_bss_F68->unk_4A;
+    if (!(lbl_1_bss_F68 != 0 && index != 0 && (lbl_1_bss_6EAB4.unk_0 & 0x20) == 0
         && fn_1_3F864() != 0 && fn_1_4C10() == 0 && lbl_1_bss_6F244[0] != 0
         && lbl_1_bss_6EAC6 != 0)) {
         return;
@@ -1739,14 +1698,14 @@ void fn_1_727C(void) {
         }
         return;
     ok:
-        status = globals->state->unk_48;
+        status = lbl_1_bss_F68->unk_48;
         switch (status) {
         case 0: case 1: case 2: case 3: case 4:
         case 5: case 6: case 7: case 8: case 10:
-            fn_1_739C( (Vec *)(void *)(globals->table_1 + camera_index * 0x1fc + 0x10), index, 4);
+            fn_1_739C( (Vec *)(void *)((u8 *)game_camera_entries + camera_index * 0x1fc + 0x10), index, 4);
             break;
         case 9:
-            fn_1_739C( (Vec *)(void *)(globals->table_2 + 0x1c), index, 4);
+            fn_1_739C( (Vec *)(void *)((u8 *)live_camera + 0x1c), index, 4);
             break;
         }
     }
