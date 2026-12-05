@@ -346,18 +346,18 @@ def array_shapes(names: Dict[str, Dict], symbol: str, tname: str, info: Dict[str
 
 
 CTYPE_WIDTH = {"u8": 1, "s8": 1, "char": 1, "u16": 2, "s16": 2, "u32": 4, "s32": 4, "f32": 4, "u64": 8, "s64": 8, "f64": 8,
-               "Vec3": 12, "GXColor": 4}  # Vec3: game/vec3.h, GXColor: dolphin/gx/GXPriv.h, included by a header that declares one
+               "Vec3": 12, "GXColor": 4}  # Vec3: game/vec3.h, GXColor: dolphin/gx/GXStruct.h, included by a header that declares one
 
 
 def _include_shared_types(out: List[str]) -> List[str]:
     """A header whose declared field types name Vec3 includes game/vec3.h after its globals include;
-    one that declares a GXColor field or symbol includes dolphin/gx/GXPriv.h."""
+    one that declares a GXColor field or symbol includes dolphin/gx/GXStruct.h."""
     if any(re.search(r"^\s*Vec3 unk_", text, re.M) for text in out) and '#include "game/vec3.h"' not in out:
         at = next(i for i, line in enumerate(out) if line.startswith('#include "types.h"'))
         out.insert(at + 1, '#include "game/vec3.h"')
-    if any(re.search(r"^\s*(?:extern )?GXColor \w", text, re.M) for text in out) and '#include "dolphin/gx/GXPriv.h"' not in out:
+    if any(re.search(r"^\s*(?:extern )?GXColor \w", text, re.M) for text in out) and '#include "dolphin/gx/GXStruct.h"' not in out:
         at = next(i for i, line in enumerate(out) if line.startswith('#include "types.h"'))
-        out.insert(at + 1, '#include "dolphin/gx/GXPriv.h"')
+        out.insert(at + 1, '#include "dolphin/gx/GXStruct.h"')
     return out
 
 
