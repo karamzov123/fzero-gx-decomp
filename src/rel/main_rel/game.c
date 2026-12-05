@@ -5679,16 +5679,6 @@ extern Obj_1_bss_D58 lbl_1_bss_D58;
 extern u8 lbl_1_data_2B144[0x18];
 extern u32 lbl_1_data_3D544[4];
 
-/* WARNING: compiler-diff device, not original code (carried from main). port is scaled in place, so MWCC indexes
-   from the field's address (addi; lhzx) as retail does. With a plain lbl_1_bss_9F8[lbl_1_bss_3C20].field read
-   fn_1_2C97C is 124 words off and fn_1_2EE3C 212 words off. */
-static inline u16 pad_word(u16 *field, s32 port) {
-    port *= sizeof(PadButtons) / sizeof(u16);
-    field += port;
-    return *field;
-}
-#define PAD(field) pad_word(&lbl_1_bss_9F8[0].field, lbl_1_bss_3C20)
-
 extern u8 lbl_1_data_644B;
 
 /* TU A .rodata starts with this constant (BD8). fn_1_2C97C and fn_1_3A330 copy it. */
@@ -6068,24 +6058,22 @@ s8 lbl_1_bss_5104 = 0;
 s32 fn_1_2C97C(void) {
     s32 cancel;
     s32 confirm;
-    u16 pressed;
     s16 i;
 
     if (fn_1_4C10() != 0) {
         return 4;
     }
     if (lbl_1_bss_5108.flags & 1) {
-        if ((PAD(unk_10) & 1) || (PAD(unk_12) & 1)) {
+        if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_12, 0)) {
             lbl_1_bss_5108.enabled = 0;
-        } else if (((PAD(unk_10) >> 1) & 1) || ((PAD(unk_12) >> 1) & 1)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_12, 1)) {
             lbl_1_bss_5108.enabled = 1;
         } else {
-            pressed = PAD(unk_8);
             cancel = 0;
             confirm = 0;
-            if (((pressed >> 9) & 1) || ((pressed >> 12) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_8, 9) || PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_8, 12)) {
                 cancel = 1;
-            } else if ((pressed >> 8) & 1) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_8, 8)) {
                 if (lbl_1_bss_5108.enabled == 0) {
                     confirm = 1;
                 } else {
@@ -7316,7 +7304,7 @@ s32 fn_1_2EE3C(void) {
         }
     }
 
-    if (((PAD(unk_10) >> 3) & 1) || ((PAD(unk_12) >> 3) & 1)) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_10, 3) || PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_12, 3)) {
         for (i = 13; i != 0; i--) {
             item = (lbl_1_bss_5104 + i) % 14;
             if (lbl_1_bss_25BE6 & (1 << item)) {
@@ -7325,7 +7313,7 @@ s32 fn_1_2EE3C(void) {
             }
         }
         fn_1_A2DC4(0xA9011300);
-    } else if (((PAD(unk_10) >> 2) & 1) || ((PAD(unk_12) >> 2) & 1)) {
+    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_10, 2) || PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_12, 2)) {
         for (i = 1; i < 14; i++) {
             item = (lbl_1_bss_5104 + i) % 14;
             if (lbl_1_bss_25BE6 & (1 << item)) {
@@ -7336,7 +7324,7 @@ s32 fn_1_2EE3C(void) {
         fn_1_A2DC4(0xA9011300);
     }
 
-    if (((PAD(unk_8) >> 8) & 1) && !(lbl_1_bss_25BE8 & (1 << lbl_1_bss_5104))) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_8, 8) && !(lbl_1_bss_25BE8 & (1 << lbl_1_bss_5104))) {
         lbl_1_bss_25BEC = 1 << lbl_1_bss_5104;
         decided = 1;
         if (lbl_1_bss_25BEC == 1) {
@@ -7383,9 +7371,7 @@ s32 fn_1_2EE3C(void) {
             break;
         }
     } else {
-        /* WARNING: compiler-diff device, not original code (carried from main): `*(u8 *)&lbl_1_bss_3C20` on a u8.
-           Retail loads the port again here; with PAD(unk_8) MWCC reuses the load above (49 words off). */
-        held = pad_word(&lbl_1_bss_9F8[0].unk_8, *(u8 *)&lbl_1_bss_3C20);
+        held = lbl_1_bss_9F8[lbl_1_bss_3C20].unk_8;
         if ((((held >> 9) & 1) || ((held >> 12) & 1)) && (lbl_1_bss_25BE6 & 1)) {
             lbl_1_bss_25BEC = 1;
             decided = 1;
@@ -7624,20 +7610,20 @@ static inline s32 fn_1_2FAA0_input(void) {
     s32 decided;
 
     decided = 0;
-    if ((pad_word(&lbl_1_bss_9F8[0].unk_10, lbl_1_bss_3C20) & 1) ||
-        (pad_word(&lbl_1_bss_9F8[0].unk_12, lbl_1_bss_3C20) & 1)) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_10, 0) ||
+        PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_12, 0)) {
         if (lbl_1_bss_25C38 == 1) {
             fn_1_A2DC4(0xA9011300);
         }
         lbl_1_bss_25C38 = 0;
-    } else if (((pad_word(&lbl_1_bss_9F8[0].unk_10, lbl_1_bss_3C20) >> 1) & 1) ||
-               ((pad_word(&lbl_1_bss_9F8[0].unk_12, lbl_1_bss_3C20) >> 1) & 1)) {
+    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_10, 1) ||
+               PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_12, 1)) {
         if (lbl_1_bss_25C38 == 0) {
             fn_1_A2DC4(0xA9011300);
         }
         lbl_1_bss_25C38 = 1;
     }
-    if ((pad_word(&lbl_1_bss_9F8[0].unk_8, lbl_1_bss_3C20) >> 8) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_8, 8)) {
         if (lbl_1_bss_25C38 == 0) {
             decided = 1;
             lbl_1_bss_25BEC = 1 << lbl_1_bss_5104;
@@ -7646,8 +7632,8 @@ static inline s32 fn_1_2FAA0_input(void) {
             lbl_1_bss_25BF4 = 0;
             fn_1_A2DC4(0xA9011000);
         }
-    } else if (((pad_word(&lbl_1_bss_9F8[0].unk_8, lbl_1_bss_3C20) >> 9) & 1) ||
-               ((pad_word(&lbl_1_bss_9F8[0].unk_8, lbl_1_bss_3C20) >> 12) & 1)) {
+    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_8, 9) ||
+               PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_3C20].unk_8, 12)) {
         lbl_1_bss_25BF4 = 0;
         fn_1_A2DC4(0xA9011000);
     }
@@ -11108,7 +11094,6 @@ void fn_1_391F0(void)
     s32 skip;
     u32 idle;
     s32 pressed;
-    u16 buttons;
 
     if (lbl_1_bss_6F31A != 0) {
         done = 1;
@@ -11163,8 +11148,7 @@ void fn_1_391F0(void)
         pressed = 1;
     }
     if (pressed) {
-        buttons = pad_word(&lbl_1_bss_9F8[0].unk_8, lbl_1_bss_25E98[0]);
-        if (((buttons >> 8) & 1) || ((buttons >> 12) & 1)) {
+        if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98[0]].unk_8, 8) || PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98[0]].unk_8, 12)) {
             if (lbl_1_bss_26C28 > 30) {
                 lbl_1_bss_26C28 = 30;
             }
