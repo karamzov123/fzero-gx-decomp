@@ -122,6 +122,4 @@ __declspec(section ".data") Data_lbl_3_data_3234 lbl_3_data_3234 __attribute__((
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_3_data_32DC[19] __attribute__((aligned(4))) = "emb_paste_editor.c";
-#pragma explicit_zero_data reset
+char lbl_3_data_32DC[19] __attribute__((aligned(4))) = "emb_paste_editor.c";

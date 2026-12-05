@@ -2,6 +2,4 @@
 #include "types.h"
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4420[14] __attribute__((aligned(8))) = "live_camera.c";
-#pragma explicit_zero_data reset
+char lbl_1_data_4420[14] __attribute__((aligned(8))) = "live_camera.c";

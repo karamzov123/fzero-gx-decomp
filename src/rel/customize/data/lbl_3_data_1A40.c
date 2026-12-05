@@ -315,17 +315,13 @@ __declspec(section ".data") Obj_3_data_246C lbl_3_data_246C __attribute__((align
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_3_data_2DCC[18] __attribute__((aligned(4))) = "Loading Emblem...";
-#pragma explicit_zero_data reset
+char lbl_3_data_2DCC[18] __attribute__((aligned(4))) = "Loading Emblem...";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_3_data_2DE0[28] __attribute__((aligned(8))) = "\203G\203\223\203u\203\214\203\200\202\360\203\215\201[\203h\222\206\202\305\202\267\201B\000";
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_3_data_2DFC[40] __attribute__((aligned(4))) = "Select a Place to Register the Emblem. ";
-#pragma explicit_zero_data reset
+char lbl_3_data_2DFC[40] __attribute__((aligned(4))) = "Select a Place to Register the Emblem. ";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_3_data_2E24[48] __attribute__((aligned(4))) = "\203G\203\223\203u\203\214\203\200\202\360\223o\230^\202\267\202\351\217\352\217\212\202\360\221"
@@ -341,17 +337,13 @@ __declspec(section ".data") char lbl_3_data_2E64[28] __attribute__((aligned(4)))
     "\000";
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_3_data_2E80[15] __attribute__((aligned(8))) = "Select Parts. ";
-#pragma explicit_zero_data reset
+char lbl_3_data_2E80[15] __attribute__((aligned(8))) = "Select Parts. ";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_3_data_2E90[28] __attribute__((aligned(8))) = "\203p\201[\203c\202\360\221I\221\360\202\265\202\304\202\255\202\276\202\263\202\242\201B\000";
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_3_data_2EAC[19] __attribute__((aligned(4))) = "Select an Emblem. ";
-#pragma explicit_zero_data reset
+char lbl_3_data_2EAC[19] __attribute__((aligned(4))) = "Select an Emblem. ";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_3_data_2EC0[32] __attribute__((aligned(8))) = "\203G\203\223\203u\203\214\203\200\202\360\221I\221\360\202\265\202\304\202\255\202\276\202\263"
@@ -362,25 +354,19 @@ __declspec(section ".data") char lbl_3_data_2EC0[32] __attribute__((aligned(8)))
 __declspec(section ".data") char lbl_3_data_2EE0[20] __attribute__((aligned(8))) = "\217\343\217\221\202\253\212m\224F\222\206\202\305\202\267\201B\000";
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_3_data_2EF4[15] __attribute__((aligned(4))) = "Apply Emblem. ";
-#pragma explicit_zero_data reset
+char lbl_3_data_2EF4[15] __attribute__((aligned(4))) = "Apply Emblem. ";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_3_data_2F04[28] __attribute__((aligned(4))) = "\203G\203\223\203u\203\214\203\200\202\360\223\\\202\350\225t\202\257\202\334\202\267\201B\000";
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_3_data_2F20[25] __attribute__((aligned(8))) = "Completing processing...";
-#pragma explicit_zero_data reset
+char lbl_3_data_2F20[25] __attribute__((aligned(8))) = "Completing processing...";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_3_data_2F3C[20] __attribute__((aligned(4))) = "\217I\227\271\217\210\227\235\222\206\202\305\202\267\201B\000\000\000";
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_3_data_2F50[19] __attribute__((aligned(8))) = "Confirming save...";
-#pragma explicit_zero_data reset
+char lbl_3_data_2F50[19] __attribute__((aligned(8))) = "Confirming save...";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_3_data_2F64[20] __attribute__((aligned(4))) = "\203Z\201[\203u\212m\224F\222\206\202\305\202\267\201B\000";

@@ -2,9 +2,7 @@
 #include "types.h"
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3DDA8[12] __attribute__((aligned(8))) = "FavpwrsnftT";
-#pragma explicit_zero_data reset
+char lbl_1_data_3DDA8[12] __attribute__((aligned(8))) = "FavpwrsnftT";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") u8 lbl_1_data_3DDB4[0x88] __attribute__((aligned(4))) = {
@@ -12,6 +10,4 @@ __declspec(section ".data") u8 lbl_1_data_3DDB4[0x88] __attribute__((aligned(4))
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3DE3C[4] __attribute__((aligned(4))) = "IWA";
-#pragma explicit_zero_data reset
+char lbl_1_data_3DE3C[4] __attribute__((aligned(4))) = "IWA";

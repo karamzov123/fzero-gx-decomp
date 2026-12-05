@@ -40,13 +40,9 @@ __declspec(section ".data") Obj_1_data_2CCBC lbl_1_data_2CCBC __attribute__((ali
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_2CD20[10] __attribute__((aligned(8))) = "ptclput.c";
-#pragma explicit_zero_data reset
+char lbl_1_data_2CD20[10] __attribute__((aligned(8))) = "ptclput.c";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_2CD30[24] __attribute__((aligned(8))) = "/snd/adx_bgm/adv_ac.adx";
-#pragma explicit_zero_data reset
+char lbl_1_data_2CD30[24] __attribute__((aligned(8))) = "/snd/adx_bgm/adv_ac.adx";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") const char *lbl_1_data_2D7B8[0x61] __attribute__((aligned(8))) = {
@@ -1108,14 +1104,8 @@ __declspec(section ".data") Data_lbl_1_data_32FD0 lbl_1_data_32FD0 __attribute__
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_33E9C[25] __attribute__((aligned(4))) = "/snd/normal_se/PACK0.bin";
-#pragma explicit_zero_data reset
+char lbl_1_data_33E9C[25] __attribute__((aligned(4))) = "/snd/normal_se/PACK0.bin";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_33EB8[25] __attribute__((aligned(8))) = "/snd/normal_se/PACK1.bin";
-#pragma explicit_zero_data reset
+char lbl_1_data_33EB8[25] __attribute__((aligned(8))) = "/snd/normal_se/PACK1.bin";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_33ED4[25] __attribute__((aligned(4))) = "/snd/normal_se/PACK2.bin";
-#pragma explicit_zero_data reset
+char lbl_1_data_33ED4[25] __attribute__((aligned(4))) = "/snd/normal_se/PACK2.bin";

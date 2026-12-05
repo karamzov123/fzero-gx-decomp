@@ -17,7 +17,13 @@ import devprobe as d, objsig
 from fzgx.project import dump_units
 
 UNITS, IMPORTS = 'config/GFZE01/units.json', 'state/dataimports/GFZE01.json'
-BLOCK = re.compile(r'#pragma explicit_zero_data on\n__declspec\(section "\.data"\) (.*?)#pragma explicit_zero_data reset\n', re.S)
+NATIVE_STRING = r'char \w+\[\d*\] __attribute__\(\(aligned\(\d+\)\)\) = "[^"\\\n]+";\n'
+BLOCK = re.compile(
+    r'^#pragma explicit_zero_data on\n__declspec\(section "\.data"\) '
+    r'(?P<forced>.*?)^#pragma explicit_zero_data reset\n'
+    rf'|^(?P<native>{NATIVE_STRING})',
+    re.M | re.S,
+)
 DEF = re.compile(r'(?P<decl>.*?\b(?P<name>\w+)(?P<dims>(?:\[[^\]]*\])*)) __attribute__\(\(aligned\((?P<align>\d+)\)\)\)(?: = (?P<init>.*))?;\s*$', re.S)
 PTR = re.compile(r'(?:\(u8 \*\)&|(?<![\w&]))([A-Za-z_]\w*_\w+)\b(?!\s*[\w\[.+(])')
 ESC = re.compile(r'\\(?:x[0-9A-Fa-f]{2}|[0-7]{1,3}|.)', re.S)
@@ -122,7 +128,10 @@ def emit(objs, lits, pre):
         if o.name in lits:
             continue
         text = o.text if o.init is None else o.text[:o.text.index(' = ')] + PTR.sub(lambda m: ('(u8 *)' if m[0] != m[1] else '') + re.sub(r'\s*\n\s*', ' ', by[m[1]].init) if m[1] in lits else m[0], o.text[o.text.index(' = '):])
-        body.append('#pragma explicit_zero_data on\n__declspec(section ".data") ' + text + '#pragma explicit_zero_data reset\n')
+        if re.fullmatch(NATIVE_STRING, text):
+            body.append(text)
+        else:
+            body.append('#pragma explicit_zero_data on\n__declspec(section ".data") ' + text + '#pragma explicit_zero_data reset\n')
     return pre(lits) + '\n' + '\n'.join(body)
 
 
@@ -191,7 +200,7 @@ def main():
         try:
             for s in srcs:
                 text = pathlib.Path('src', s).read_text()
-                found = [Obj(s, m[1], syms) for m in BLOCK.finditer(text)]
+                found = [Obj(s, m['forced'] or m['native'], syms) for m in BLOCK.finditer(text)]
                 rest = BLOCK.sub('', text)
                 for line in rest.splitlines():
                     if line.startswith('#include'):

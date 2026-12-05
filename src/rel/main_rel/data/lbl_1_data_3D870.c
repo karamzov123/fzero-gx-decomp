@@ -78,6 +78,4 @@ __declspec(section ".data") u8 lbl_1_data_3DB00[0x2C] __attribute__((aligned(8))
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3DB2C[18] __attribute__((aligned(4))) = "Not Player CarId!";
-#pragma explicit_zero_data reset
+char lbl_1_data_3DB2C[18] __attribute__((aligned(4))) = "Not Player CarId!";

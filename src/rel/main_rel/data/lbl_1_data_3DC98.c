@@ -3,9 +3,7 @@
 #include "rel/main_rel/data/lbl_1_data_3DCC8.h"
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3DC98[6] __attribute__((aligned(8))) = "PYLON";
-#pragma explicit_zero_data reset
+char lbl_1_data_3DC98[6] __attribute__((aligned(8))) = "PYLON";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") Data_lbl_1_data_3DCC8 lbl_1_data_3DCC8 __attribute__((aligned(8))) = {

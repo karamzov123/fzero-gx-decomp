@@ -32,6 +32,4 @@ __declspec(section ".data") char lbl_1_data_418EC[51] __attribute__((aligned(4))
 __declspec(section ".data") char lbl_1_data_41920[3] __attribute__((aligned(8))) = "*\n";
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_41924[3] __attribute__((aligned(4))) = "%d";
-#pragma explicit_zero_data reset
+char lbl_1_data_41924[3] __attribute__((aligned(4))) = "%d";

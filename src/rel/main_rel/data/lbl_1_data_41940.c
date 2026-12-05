@@ -34,9 +34,7 @@ __declspec(section ".data") char lbl_1_data_419B8[20] __attribute__((aligned(8))
 __declspec(section ".data") char lbl_1_data_419CC[20] __attribute__((aligned(4))) = "\202R\202Q\213\211\203\211\203C\203Z\203\223\203X\000\000\000";
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_419E0[18] __attribute__((aligned(8))) = "sel_static_disp.c";
-#pragma explicit_zero_data reset
+char lbl_1_data_419E0[18] __attribute__((aligned(8))) = "sel_static_disp.c";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_1_data_419F4[27] __attribute__((aligned(4))) = "Error!:sels_disp_tatebou \n";

@@ -1997,13 +1997,9 @@ __declspec(section ".data") char lbl_16_data_82D3C[92] __attribute__((aligned(4)
     "\000\000MachineProfileDisp\000";
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_16_data_82D98[17] __attribute__((aligned(8))) = "MovieProfileDisp";
-#pragma explicit_zero_data reset
+char lbl_16_data_82D98[17] __attribute__((aligned(8))) = "MovieProfileDisp";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_16_data_82DB0[4] __attribute__((aligned(8))) = "NO.";
-#pragma explicit_zero_data reset
+char lbl_16_data_82DB0[4] __attribute__((aligned(8))) = "NO.";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") u8 lbl_16_data_82DB4[4] __attribute__((aligned(4))) = {

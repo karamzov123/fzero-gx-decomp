@@ -54,29 +54,17 @@ __declspec(section ".data") Obj_1_data_44F4 lbl_1_data_44F4 __attribute__((align
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4508[12] __attribute__((aligned(8))) = "AUTO CAMERA";
-#pragma explicit_zero_data reset
+char lbl_1_data_4508[12] __attribute__((aligned(8))) = "AUTO CAMERA";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4514[14] __attribute__((aligned(4))) = "COURSE CAMERA";
-#pragma explicit_zero_data reset
+char lbl_1_data_4514[14] __attribute__((aligned(4))) = "COURSE CAMERA";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4524[11] __attribute__((aligned(4))) = "CAR CAMERA";
-#pragma explicit_zero_data reset
+char lbl_1_data_4524[11] __attribute__((aligned(4))) = "CAR CAMERA";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4530[14] __attribute__((aligned(8))) = "SELECT CAMERA";
-#pragma explicit_zero_data reset
+char lbl_1_data_4530[14] __attribute__((aligned(8))) = "SELECT CAMERA";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4540[17] __attribute__((aligned(8))) = "LIVECAM MODE MAX";
-#pragma explicit_zero_data reset
+char lbl_1_data_4540[17] __attribute__((aligned(8))) = "LIVECAM MODE MAX";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4554[18] __attribute__((aligned(4))) = "OLD RANDOM CAMERA";
-#pragma explicit_zero_data reset
+char lbl_1_data_4554[18] __attribute__((aligned(4))) = "OLD RANDOM CAMERA";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") Data_lbl_1_data_4568 lbl_1_data_4568 __attribute__((aligned(8))) = {

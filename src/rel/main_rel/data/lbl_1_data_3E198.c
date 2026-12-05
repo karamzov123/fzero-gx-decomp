@@ -42,21 +42,13 @@ extern void fn_1_EFA8C(void);
 extern void ghost_reset(void);
 extern void fn_1_F0168(void);
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3E198[2] __attribute__((aligned(8))) = "e";
-#pragma explicit_zero_data reset
+char lbl_1_data_3E198[2] __attribute__((aligned(8))) = "e";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3E19C[2] __attribute__((aligned(4))) = "m";
-#pragma explicit_zero_data reset
+char lbl_1_data_3E19C[2] __attribute__((aligned(4))) = "m";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3E1A0[2] __attribute__((aligned(8))) = "u";
-#pragma explicit_zero_data reset
+char lbl_1_data_3E1A0[2] __attribute__((aligned(8))) = "u";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3E1A4[3] __attribute__((aligned(4))) = "mu";
-#pragma explicit_zero_data reset
+char lbl_1_data_3E1A4[3] __attribute__((aligned(4))) = "mu";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") u8 lbl_1_data_3E1A8[432] __attribute__((aligned(8))) = {
@@ -130,9 +122,7 @@ __declspec(section ".data") Data_lbl_1_data_3E434 lbl_1_data_3E434 __attribute__
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3E478[17] __attribute__((aligned(8))) = "Original Machine";
-#pragma explicit_zero_data reset
+char lbl_1_data_3E478[17] __attribute__((aligned(8))) = "Original Machine";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") u8 lbl_1_data_3E48C[4] __attribute__((aligned(4))) = {
@@ -156,9 +146,7 @@ __declspec(section ".data") Data_lbl_1_data_3E490 lbl_1_data_3E490 __attribute__
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3E4BC[12] __attribute__((aligned(4))) = "Staff Ghost";
-#pragma explicit_zero_data reset
+char lbl_1_data_3E4BC[12] __attribute__((aligned(4))) = "Staff Ghost";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") Data_lbl_1_data_3E4C8 lbl_1_data_3E4C8 __attribute__((aligned(8))) = {
@@ -237,13 +225,9 @@ __declspec(section ".data") u8 lbl_1_data_3E73C[0x158] __attribute__((aligned(4)
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3E894[6] __attribute__((aligned(4))) = "STAFF";
-#pragma explicit_zero_data reset
+char lbl_1_data_3E894[6] __attribute__((aligned(4))) = "STAFF";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_3E89C[4] __attribute__((aligned(4))) = "G%d";
-#pragma explicit_zero_data reset
+char lbl_1_data_3E89C[4] __attribute__((aligned(4))) = "G%d";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_1_data_3E8A0[33] __attribute__((aligned(8))) = "cid: %d  rid: %d  array_num: %d\n";

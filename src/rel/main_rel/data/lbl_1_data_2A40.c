@@ -79,29 +79,17 @@ __declspec(section ".data") u8 lbl_1_data_2A40[12] __attribute__((aligned(8))) =
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_2A4C[5] __attribute__((aligned(4))) = "JUMP";
-#pragma explicit_zero_data reset
+char lbl_1_data_2A4C[5] __attribute__((aligned(4))) = "JUMP";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_2A54[9] __attribute__((aligned(4))) = "ENEMYHIT";
-#pragma explicit_zero_data reset
+char lbl_1_data_2A54[9] __attribute__((aligned(4))) = "ENEMYHIT";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_2A60[8] __attribute__((aligned(8))) = "WALLHIT";
-#pragma explicit_zero_data reset
+char lbl_1_data_2A60[8] __attribute__((aligned(8))) = "WALLHIT";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_2A68[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
-#pragma explicit_zero_data reset
+char lbl_1_data_2A68[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_2A74[6] __attribute__((aligned(4))) = "START";
-#pragma explicit_zero_data reset
+char lbl_1_data_2A74[6] __attribute__((aligned(4))) = "START";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_2A7C[5] __attribute__((aligned(4))) = "GOAL";
-#pragma explicit_zero_data reset
+char lbl_1_data_2A7C[5] __attribute__((aligned(4))) = "GOAL";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") Data_lbl_1_data_2A88 lbl_1_data_2A88 __attribute__((aligned(8))) = {
@@ -239,10 +227,6 @@ __declspec(section ".data") u32 lbl_1_data_2C70 __attribute__((aligned(8))) = 0x
 __declspec(section ".data") char lbl_1_data_2C74[38] __attribute__((aligned(4))) = "Alloc: warning : allocate size is 0.\n";
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_2C9C[20] __attribute__((aligned(4))) = "Cannot free memory.";
-#pragma explicit_zero_data reset
+char lbl_1_data_2C9C[20] __attribute__((aligned(4))) = "Cannot free memory.";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_2CB0[31] __attribute__((aligned(8))) = "Not enought [free delay elem].";
-#pragma explicit_zero_data reset
+char lbl_1_data_2CB0[31] __attribute__((aligned(8))) = "Not enought [free delay elem].";

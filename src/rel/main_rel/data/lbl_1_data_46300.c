@@ -2,25 +2,19 @@
 #include "types.h"
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46300[5] __attribute__((aligned(8))) = "Body";
-#pragma explicit_zero_data reset
+char lbl_1_data_46300[5] __attribute__((aligned(8))) = "Body";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_1_data_46308[8] __attribute__((aligned(8))) = "\203{\203f\203B\000";
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46310[8] __attribute__((aligned(8))) = "CockPit";
-#pragma explicit_zero_data reset
+char lbl_1_data_46310[8] __attribute__((aligned(8))) = "CockPit";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_1_data_46318[16] __attribute__((aligned(8))) = "\203R\203b\203N\203s\203b\203g\000\000\000";
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_46328[6] __attribute__((aligned(8))) = "Boost";
-#pragma explicit_zero_data reset
+char lbl_1_data_46328[6] __attribute__((aligned(8))) = "Boost";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_1_data_46330[28] __attribute__((aligned(8))) = "\203u\201[\203X\203g\000\000\000\000parts_%s.tpl\000\000\000";

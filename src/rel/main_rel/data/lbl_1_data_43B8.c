@@ -9,33 +9,19 @@ __declspec(section ".data") u8 lbl_1_data_43B8[0xC] __attribute__((aligned(8))) 
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_43C4[5] __attribute__((aligned(4))) = "JUMP";
-#pragma explicit_zero_data reset
+char lbl_1_data_43C4[5] __attribute__((aligned(4))) = "JUMP";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_43CC[9] __attribute__((aligned(4))) = "ENEMYHIT";
-#pragma explicit_zero_data reset
+char lbl_1_data_43CC[9] __attribute__((aligned(4))) = "ENEMYHIT";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_43D8[8] __attribute__((aligned(8))) = "WALLHIT";
-#pragma explicit_zero_data reset
+char lbl_1_data_43D8[8] __attribute__((aligned(8))) = "WALLHIT";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_43E0[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
-#pragma explicit_zero_data reset
+char lbl_1_data_43E0[11] __attribute__((aligned(8))) = "SIDEBYSIDE";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_43EC[6] __attribute__((aligned(4))) = "START";
-#pragma explicit_zero_data reset
+char lbl_1_data_43EC[6] __attribute__((aligned(4))) = "START";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_43F4[5] __attribute__((aligned(4))) = "GOAL";
-#pragma explicit_zero_data reset
+char lbl_1_data_43F4[5] __attribute__((aligned(4))) = "GOAL";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_43FC[4] __attribute__((aligned(4))) = "LAP";
-#pragma explicit_zero_data reset
+char lbl_1_data_43FC[4] __attribute__((aligned(4))) = "LAP";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") Data_lbl_1_data_4400 lbl_1_data_4400 __attribute__((aligned(8))) = {

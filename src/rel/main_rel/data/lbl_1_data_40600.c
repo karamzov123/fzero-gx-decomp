@@ -26,17 +26,11 @@ __declspec(section ".data") u8 lbl_1_data_40614[0x10C] __attribute__((aligned(4)
 __declspec(section ".data") char lbl_1_data_40720[0x30] __attribute__((aligned(8))) = "ArchiveFreeARC: Current work is already freed.\n";
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_40750[26] __attribute__((aligned(8))) = "alloc_read : Can't open3.";
-#pragma explicit_zero_data reset
+char lbl_1_data_40750[26] __attribute__((aligned(8))) = "alloc_read : Can't open3.";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_4076C[40] __attribute__((aligned(4))) = "archive_open_start_addr: Can't ARCOpen.";
-#pragma explicit_zero_data reset
+char lbl_1_data_4076C[40] __attribute__((aligned(4))) = "archive_open_start_addr: Can't ARCOpen.";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_40798[9] __attribute__((aligned(8))) = "SEL_WAIT";
-#pragma explicit_zero_data reset
+char lbl_1_data_40798[9] __attribute__((aligned(8))) = "SEL_WAIT";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") Data_lbl_1_data_407BC lbl_1_data_407BC __attribute__((aligned(4))) = {

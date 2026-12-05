@@ -5,9 +5,7 @@
 #include "rel/customize/data/lbl_3_data_4648.h"
 
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_3_data_3780[5] __attribute__((aligned(8))) = "Draw";
-#pragma explicit_zero_data reset
+char lbl_3_data_3780[5] __attribute__((aligned(8))) = "Draw";
 
 #pragma explicit_zero_data on
 __declspec(section ".data") u8 lbl_3_data_3788[4] __attribute__((aligned(8))) = {

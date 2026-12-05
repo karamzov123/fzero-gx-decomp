@@ -395,6 +395,4 @@ __declspec(section ".data") u8 lbl_1_data_1A2B4[0xB0] __attribute__((aligned(4))
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_1_data_1A364[4] __attribute__((aligned(4))) = ".lz";
-#pragma explicit_zero_data reset
+char lbl_1_data_1A364[4] __attribute__((aligned(4))) = ".lz";
