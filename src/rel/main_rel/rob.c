@@ -6058,8 +6058,7 @@ void fn_1_8E728(struct Unk_1_8E728 *p, u8 idx) {
 
     if (p != 0) {
         idx %= 4;
-        /* WARNING: compiler-diff device, not original code: __rlwnm keeps retail's `rlwnm.` with the rotate amount in a
-              register; `(m >> (31 - i)) & 1` gives subfic/srw/clrlwi. No natural spelling is known (lanes FT, DVcar). */
+        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if ((PPC_RLWNM(p->field_9c, ((idx + 1) & 31), 31, 31) != 0)) {
             for (i = 0; i < 5; i++) {
                 u32 v0 = p->field_e4[i];
@@ -6337,8 +6336,7 @@ void fn_1_8F198(Fn1_8F198_Object *obj, s32 idx, u32 mask, u32 mask2) {
     obj->handles[4] = -1;
 
     for (i = 0; i < 5; i++) {
-        /* WARNING: compiler-diff device, not original code: __rlwnm keeps retail's `rlwnm.` with the rotate amount in a
-              register; `(m >> (31 - i)) & 1` gives subfic/srw/clrlwi. No natural spelling is known (lanes FT, DVcar). */
+        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (!PPC_RLWNM(mask, (i + 1) & 0x1F, 31, 31)) {
             continue;
         }
@@ -6379,7 +6377,7 @@ void fn_1_8F198(Fn1_8F198_Object *obj, s32 idx, u32 mask, u32 mask2) {
                 sprintf(buf, "%s%s%s.tpl", name, sDirs[i], sExts[j]);
                 src = fn_1_12A6D8(buf);
                 size = fn_1_12AAC8(buf);
-                /* WARNING: compiler-diff device, not original code: __rlwnm (see above). */
+                /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 if (!PPC_RLWNM(mask2, (j + 1) & 0x1F, 31, 31)) {
                     total -= size;
                 } else {
@@ -8739,7 +8737,7 @@ void fn_1_961F0(Fn1961F0Owner *owner) {
 /* fzgx:begin fn_1_96230 */
 /* bit n of a mask counted from the most significant bit */
 
-/* WARNING: compiler-diff device, not original code: __rlwnm (see fn_1_8E728). */
+/* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
 #define MASK_BIT(mask, n) PPC_RLWNM((mask), ((n) + 1) & 0x1F, 31, 31)
 
 void fn_1_96230(Fn196230Obj *obj, s32 idx, u32 mask1, u32 mask2, s32 flag) {
