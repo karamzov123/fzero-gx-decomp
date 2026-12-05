@@ -1612,8 +1612,6 @@ typedef struct SelInfo {
     u32 startTime[4];
 } SelInfo;
 /* fn_10_1AD5C */
-typedef struct { u32 flags; f32 x,y,z,sx,sy; u8 pad18[0x18]; u32 mode; u8 pad34[0x24]; } Desc;
-/* fn_10_1AD5C */
 typedef struct { u16 id; u16 pad2; void *a,*b; u32 padc; void *c; u8 pad14[0x24]; f32 a38,a3c,a40,a44,a48,a4c; u8 pad50[0x14]; u16 flag; u16 pad66; } Config;
 /* fn_10_1AD5C */
 struct fn_10_1BFC4_arg2 {
@@ -3919,7 +3917,7 @@ void fn_10_D044(void) {
     v27 = 0;
     v30 = 0x43300000;
     while ((s16)v27 < 3) {
-    loc_8 = *(FontDrawPacket *)(*(u8 (*)[])&lbl_1_rodata_26F8);
+    loc_8 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_8.image = v18;
     loc_8.flags = 10;
     loc_8.x = v15;
@@ -3930,8 +3928,8 @@ void fn_10_D044(void) {
     if ((s32)(v34 = ((s16)v27 + 1)) > (s32)((s16)fn_10_91E8() - 1)) {
     loc_8.alpha = v13;
     }
-    fn_1_4F734((FontDrawPacket *)&loc_8);
-    loc_8 = *(FontDrawPacket *)(*(u8 (*)[])&lbl_1_rodata_26F8);
+    fn_1_4F734(&loc_8);
+    loc_8 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_8.image = v18;
     loc_8.flags = 10;
     loc_8.x = v20;
@@ -3946,8 +3944,8 @@ void fn_10_D044(void) {
     if ((s32)v34 > (s32)((s16)t6 - 1)) {
     loc_8.alpha = v13;
     }
-    fn_1_4F734((FontDrawPacket *)&loc_8);
-    loc_8 = *(FontDrawPacket *)(*(u8 (*)[])&lbl_1_rodata_26F8);
+    fn_1_4F734(&loc_8);
+    loc_8 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_8.image = v26;
     loc_8.flags = 10;
     loc_8.x = v15;
@@ -3958,10 +3956,10 @@ void fn_10_D044(void) {
     }
     loc_8.alpha = v16;
     fn_1_51678(&loc_8, loc_8.image, 0, (s16)(v27 * 40), (s16)fn_1_48690(loc_8.image), 40);
-    fn_1_4F734((FontDrawPacket *)&loc_8);
+    fn_1_4F734(&loc_8);
     v35 = *(s16 *)((u8 *)p_lbl_1_bss_8B3A0 + 4);
     if ((s32)v34 == (s32)(*(s16 *)((u8 *)p_lbl_1_bss_8B3A0 + 4) - 1)) {
-    loc_8 = *(FontDrawPacket *)(*(u8 (*)[])&lbl_1_rodata_26F8);
+    loc_8 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_8.image = 0xA127;
     loc_8.flags = 10;
     loc_8.x = 320.0f;
