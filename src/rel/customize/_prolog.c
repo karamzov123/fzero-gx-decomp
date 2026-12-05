@@ -3,7 +3,7 @@
 #include "rel/customize/globals.h"
 extern u32 lbl_1_bss_6D82C;
 extern u32 lbl_1_bss_6EAD0;
-extern u8 lbl_1_bss_7F0C0[0x5360];
+
 extern s16 lbl_1_bss_96A;
 typedef struct {
     s32 unk_0;
@@ -273,7 +273,8 @@ typedef struct {
 typedef struct {
     u8 pad_0[0x48F8];
     u32 unk_48F8;
-} PrologRecords;
+} Obj_1_bss_7F0C0;
+extern Obj_1_bss_7F0C0 lbl_1_bss_7F0C0;
 
 
 extern void fn_3_844(void);
@@ -437,8 +438,7 @@ void _prolog(void) {
     fzgx_obj_lbl_3_bss_F0.unk_6 = 0;
     fzgx_obj_lbl_3_bss_F0.unk_8 = 0;
     fzgx_obj_lbl_3_bss_F0.unk_A = lbl_801A66B4;
-    /* WARNING: compiler-diff device, not original code: view of a main_rel object declared u8[] here (type debt) */
-    count = (*(PrologRecords *)&lbl_1_bss_7F0C0).unk_48F8;
+    count = lbl_1_bss_7F0C0.unk_48F8;
     lbl_3_bss_24370__fzgx_offset_0 = (count > 99999) ? 99999 : count;
     fn_1_465D0(lbl_3_data_1134__fzgx_offset_30, 2);
     fn_1_465D0(lbl_3_data_1134__fzgx_offset_4C, 2);
