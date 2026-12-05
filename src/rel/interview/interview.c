@@ -144933,12 +144933,13 @@ typedef struct {
     u32 word40[7];
 } fn_17_849C_InterviewParams;
 
+static inline f32 fn_17_849C_Clamp(f32 v, f32 lo, f32 hi) {
+    return (v < lo) ? lo : ((v > hi) ? hi : v);
+}
+
 /* WARNING: compiler-diff device, not original code: without it 40 diff lines */
 #pragma opt_dead_assignments off
 void fn_17_849C(f32 value) {
-    /* WARNING: compiler-diff device, not original code: clamp result carriers fzgx_value_/fzgx_value; storing the clamp directly: 16 lines each */
-    f32 fzgx_value_;
-    f32 fzgx_value;
     f32 k_2;
     Obj_17_data_63058 *data;
     s32 *counter;
@@ -144973,8 +144974,7 @@ void fn_17_849C(f32 value) {
         params.float18 = t;
         if (params.float14 > k) {
             v = k - ((k * ((0)[lbl_17_bss_354])) - k);
-            fzgx_value = (v < 0.0f) ? 0.0f : ((v > k) ? k : v);
-            params.float18 = fzgx_value;
+            params.float18 = fn_17_849C_Clamp(v, 0.0f, k);
         }
     } else {
         params.float14 = 0.0f;
@@ -144993,8 +144993,7 @@ void fn_17_849C(f32 value) {
         params.float18 = t;
         if (params.float14 > k_2) {
             v_2 = k_2 - ((k_2 * ((0)[lbl_17_bss_354])) - k_2);
-            fzgx_value_ = (v_2 < 0.0f) ? 0.0f : ((v_2 > k_2) ? k_2 : v_2);
-            params.float18 = fzgx_value_;
+            params.float18 = fn_17_849C_Clamp(v_2, 0.0f, k_2);
         }
     } else {
         params.float14 = 0.0f;
