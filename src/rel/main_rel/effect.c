@@ -7039,19 +7039,17 @@ void fn_1_5FFAC(void) {
 /* fzgx:end fn_1_5FFAC */
 
 /* fzgx:begin fn_1_5FFB0 */
-/* WARNING: compiler-diff device, not original code: without it the 8 converts as 8.0f (size 0x1a0 for 0x1c0) */
-#pragma opt_propagation off
-
 void fn_1_5FFB0(struct fn_1_5FFB0_p *p) {
+    s32 n;
+
     lbl_1_bss_6C86C = 30;
-    lbl_1_bss_6C870 = 8;
-    p->unk_14 = (lbl_1_bss_6C870 * (0.8f + (f32)(0.5f * (effect_rand_step() / 32767.0f))));
+    n = lbl_1_bss_6C870 = 8;
+    p->unk_14 = (n * (0.8f + (f32)(0.5f * (effect_rand_step() / 32767.0f))));
     p->unk_10 = p->unk_14 + (f32)(lbl_1_bss_6C86C * (0.8f + (f32)(0.2f * (effect_rand_step() / 32767.0f))));
     p->unk_38 = fn_1_45D0(lbl_801A6410, 0xA0, "effect.c", 0x1254);
     p->unk_54 = effect_rand_step() % 4;
 }
 
-#pragma opt_propagation reset
 /* fzgx:end fn_1_5FFB0 */
 
 /* fzgx:begin fn_1_60170 */
