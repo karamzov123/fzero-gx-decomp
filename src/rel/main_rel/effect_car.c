@@ -2957,8 +2957,6 @@ static void effect_car_stripped_4(f32 *f) {
     f[0] = v[0] + v[1] + v[2] + v[3] + v[4];
 }
 
-/* WARNING: compiler-diff device, not original code: opt_loop_invariants off; removal changes 366 disassembly lines (effect_car/fn_1_6E62C.c) */
-#pragma opt_loop_invariants off
 void fn_1_6E62C(arg0, arg1, arg2)
 u32 arg0;
 void * arg1;
@@ -3019,7 +3017,7 @@ f32 arg2;
     u32 loc_8;
     s32 t1;
     s16 t2;
-    u8 * t3;
+
     f32 t4;
     u32 t5;
     u32 t6;
@@ -3031,7 +3029,7 @@ f32 arg2;
     u32 t13;
     u32 t14;
     u32 t15;
-    s16 t16;
+
     lbl_8006DD14( (void *)((arg0 + 184)), &loc_20);
     v0 = *(u32 *)(arg0 + 56);
     loc_50.owner = 0;
@@ -3061,9 +3059,7 @@ f32 arg2;
     v5 = v25;
     }
     if (loc_50.owner == 0) {
-    v1 = (u32)&loc_50;
-    t3 = (memset( (void *)(v1), 0, 232));
-    v1 = (s32)(t3);
+    memset(&loc_50, 0, 232);
     v26 = *(s16 *)((u8 *)arg0 + 24);
     loc_50.id = v26;
     loc_50.kind = 24;
@@ -3223,7 +3219,6 @@ f32 arg2;
     t15 = fn_1_584AC();
     v1 = t15;
     v59 = (v1 & 0xFFFF);
-    v1 = (u32)&loc_50;
     v47 = v59;
     v47 = (f32)((v47 / 32767.0f));
     v47 = ((0.5f * v47));
@@ -3232,8 +3227,7 @@ f32 arg2;
     loc_50.color.x = v47;
     loc_50.color.y = v47;
     loc_50.color.z = v47;
-    t16 = fn_1_58F50((const void *)v1);
-    v1 = t16;
+    fn_1_58F50(&loc_50);
     v47 = 2.0f;
     v9 = (v9 - v47);
     v47 = 0.0f;
@@ -3496,7 +3490,6 @@ void fn_1_6F8D0(void *arg0, void *arg1) {
         fn_1_6F90C( (struct fn_1_6F90C_EffectCar *)(arg0), arg1);
     }
 }
-#pragma opt_loop_invariants reset
 #define EFFECT_RAND() \
     (lbl_801A63C0 = (lbl_801A63C0) * 0x676A4B6B + 0x33CB, (s32)((lbl_801A63C0 >> 16) & 0x7FFF))
 
