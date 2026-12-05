@@ -2385,3 +2385,34 @@ Both new file names are placeholders. Collapsing `THPDec.c` needs the two IDCT r
 blocks. As whole `asm` functions they make the following MCU code fail to match (peephole leak). A trial TU of all four
 C files and the asm routines, with one `THPDecoder` type replacing the `ThpDec`/`JpegDec`/`ThpRoot` views, otherwise
 compiled and matched the header parser. The type and its offsets are recorded in this entry's commit message.
+
+### `THPDec.c` builds whole (2026-12-05)
+
+`src/dol/thp/THPDec.c` is one unit for 0x80039C40..0x8003BE1C. It owns `.rodata` 8008FF50..8008FFE0 and `.sdata2`
+801A7178..801A71B8, and every word of all three sections equals retail. It replaces two C units, four standalone `.s`
+units and six `.sdata2` import units. One `THPDecoder` type replaces the `ThpDec`/`JpegDec` views.
+
+- `fn_8003AB08` and `fn_8003B010` (the two 2D IDCT routines) are C functions with paired-single inline `asm` blocks.
+  The C carries the frame, the MCU/component/block loops and the restart-marker handling. The asm blocks hold the two
+  IDCT passes (GQR5/GQR6 `psq_l`, `psq_stu`/`psq_stux`), and `for` loops around them give the `mtctr`/`bdnz`.
+  `fn_8003B010` is the software-pipelined variant: its pass-1 block runs its own counted loops.
+- `fn_8003BCE4`/`fn_8003BD78` stay CodeWarrior `asm` functions. They are the last code in the file, so the GC/1.2.5n
+  peephole leak reaches no C.
+- The MCU literals (16.5f, 0.878f) are now plain literals, and the YCbCr constants are `static const` objects read by
+  the asm leaves. They come out at the retail pool offsets.
+
+Allocation laws measured on the way (GC/1.2.5n, with inline asm):
+
+- A `register` variable named in an asm block is a normal allocator web. Declaration order, block scope and which
+  values share a variable fix its callee-saved register, as for C locals. Retail reuses one register for the
+  pass-1 scratch word and the output stride (`t3`/`stride` are one variable).
+- Naming the FPRs that an asm block clobbers (`f10`..`f13` in `fn_8003B010`) changes the coloring of the C
+  `register f32` constants. Without names they rotate by one. With the scratch registers declared as variables, the
+  constants take f27..f31 in reverse declaration order, the same order as in `fn_8003AB08`.
+- An epilogue `mtlr` before or after the FPR restores was the only difference between GC/1.2.5n and GC/1.2.5/1.1 here.
+  It confirms the 1.2.5n profile.
+
+Both IDCT routines are registered as `inline-block` spans in `config/original_assembly.json`, and the leaves as
+`asm-function`. Source forms: `standalone-assembly` 12 -> 8, `mixed` 5 -> 7. The unit is `matching_for: ["GFZE01"]`
+like the four `.s` units it absorbs. THPDec_hdr/_mcu used to build for every region; Japan and PAL now keep retail code
+for the range until they can be verified (no disc here).

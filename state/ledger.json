@@ -23192,7 +23192,7 @@
   {
    "symbol": "fn_80039C40",
    "module": "main",
-   "unit": "dol/thp/THPDec_hdr.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147720256,
    "size": 520,
    "status": "matched",
@@ -23209,7 +23209,7 @@
   {
    "symbol": "fn_80039E48",
    "module": "main",
-   "unit": "dol/thp/THPDec_hdr.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147720776,
    "size": 900,
    "status": "matched",
@@ -23226,7 +23226,7 @@
   {
    "symbol": "fn_8003A1CC",
    "module": "main",
-   "unit": "dol/thp/THPDec_hdr.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147721676,
    "size": 520,
    "status": "matched",
@@ -23243,7 +23243,7 @@
   {
    "symbol": "fn_8003A3D4",
    "module": "main",
-   "unit": "dol/thp/THPDec_hdr.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147722196,
    "size": 276,
    "status": "matched",
@@ -23260,7 +23260,7 @@
   {
    "symbol": "fn_8003A4E8",
    "module": "main",
-   "unit": "dol/thp/THPDec_hdr.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147722472,
    "size": 408,
    "status": "matched",
@@ -23277,7 +23277,7 @@
   {
    "symbol": "fn_8003A680",
    "module": "main",
-   "unit": "dol/thp/THPDec_hdr.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147722880,
    "size": 224,
    "status": "matched",
@@ -23294,7 +23294,7 @@
   {
    "symbol": "fn_8003A760",
    "module": "main",
-   "unit": "dol/thp/THPDec_hdr.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147723104,
    "size": 444,
    "status": "matched",
@@ -23311,7 +23311,7 @@
   {
    "symbol": "fn_8003A91C",
    "module": "main",
-   "unit": "dol/thp/THPDec_hdr.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147723548,
    "size": 492,
    "status": "matched",
@@ -23328,10 +23328,10 @@
   {
    "symbol": "fn_8003AB08",
    "module": "main",
-   "unit": "dol/fn_8003AB08.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147724040,
    "size": 1288,
-   "status": "asm",
+   "status": "matched",
    "attempts": 2,
    "best_percent": 100.0,
    "claimed_by": null,
@@ -23345,10 +23345,10 @@
   {
    "symbol": "fn_8003B010",
    "module": "main",
-   "unit": "dol/fn_8003B010.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147725328,
    "size": 1580,
-   "status": "asm",
+   "status": "matched",
    "attempts": 2,
    "best_percent": 100.0,
    "claimed_by": null,
@@ -23362,7 +23362,7 @@
   {
    "symbol": "fn_8003B63C",
    "module": "main",
-   "unit": "dol/thp/THPDec_mcu.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147726908,
    "size": 348,
    "status": "matched",
@@ -23379,7 +23379,7 @@
   {
    "symbol": "fn_8003B798",
    "module": "main",
-   "unit": "dol/thp/THPDec_mcu.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147727256,
    "size": 272,
    "status": "matched",
@@ -23396,7 +23396,7 @@
   {
    "symbol": "fn_8003B8A8",
    "module": "main",
-   "unit": "dol/thp/THPDec_mcu.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147727528,
    "size": 136,
    "status": "matched",
@@ -23413,7 +23413,7 @@
   {
    "symbol": "fn_8003B930",
    "module": "main",
-   "unit": "dol/thp/THPDec_mcu.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147727664,
    "size": 124,
    "status": "matched",
@@ -23430,7 +23430,7 @@
   {
    "symbol": "fn_8003B9AC",
    "module": "main",
-   "unit": "dol/thp/THPDec_mcu.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147727788,
    "size": 388,
    "status": "matched",
@@ -23447,7 +23447,7 @@
   {
    "symbol": "fn_8003BB30",
    "module": "main",
-   "unit": "dol/thp/THPDec_mcu.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147728176,
    "size": 436,
    "status": "matched",
@@ -23464,7 +23464,7 @@
   {
    "symbol": "fn_8003BCE4",
    "module": "main",
-   "unit": "dol/fn_8003BCE4.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147728612,
    "size": 148,
    "status": "asm",
@@ -23481,7 +23481,7 @@
   {
    "symbol": "fn_8003BD78",
    "module": "main",
-   "unit": "dol/fn_8003BD78.c",
+   "unit": "dol/thp/THPDec.c",
    "addr": 2147728760,
    "size": 164,
    "status": "asm",
