@@ -91,7 +91,7 @@ extern s32 fn_8001DF00(u32);
 void fn_80021930(u32 arg0) {
     u8 *ptr;
     u8 *dst;
-    u32 v;
+    u8 *src;
     u32 i;
 
     __AXLocalProfile.axFrameStart = OSGetTime();
@@ -114,17 +114,20 @@ void fn_80021930(u32 arg0) {
     }
     __AXLocalProfile.userCallbackEnd = OSGetTime();
     fn_8002123C((u32)__AXOutSBuffer, (u32)__AXOutBuffer[lbl_801A6B10]);
-    v = lbl_801A6B10;
-    lbl_801A6B10 = v + 1;
+    lbl_801A6B10 = lbl_801A6B10 + 1;
     lbl_801A6B10 &= 1;
     AIInitDMA((u32)__AXOutBuffer[lbl_801A6B10], sizeof(__AXOutBuffer[0]));
     __AXLocalProfile.axFrameEnd = OSGetTime();
     __AXLocalProfile.axNumVoices = fn_800224E4();
     dst = (u8 *)fn_800235D4();
     if (dst != 0) {
-        u8 *s = (u8 *)&__AXLocalProfile;
-        for (i = 0; i < sizeof(AXPROFILE); i++) {
-            *dst++ = *s++;
+        i = sizeof(AXPROFILE);
+        src = (u8 *)&__AXLocalProfile;
+        while (i != 0) {
+            *dst = *src;
+            dst++;
+            src++;
+            i--;
         }
     }
 }
@@ -188,24 +191,25 @@ void fn_80021BB0(void) {
 }
 
 
-/* WARNING: compiler-diff device, not original code: this unit builds with -opt nodeadstore (config/GFZE01/units.json) and this pragma turns dead-store elimination back on for fn_80021C7C only. Without the pragma fn_80021C7C frame 32 -> 16 (10 diff lines); without both the flag and the pragma fn_80021930 frame 24 -> 32 (14 diff lines; ++ on the frame counter instead of the v copy is the same) */
-#pragma opt_dead_assignments on
 void fn_80021C7C(void) {
-    u32 i;
-    u32 *p;
-
     lbl_801A6B10 = 0;
     lbl_801A6B2C = 0;
-    p = (u32 *)__AXOutBuffer;
-    for (i = 0; i < 320; i++) {
-        *p = 0;
-        p++;
+    {
+        u32 *p = (u32 *)__AXOutBuffer;
+        int i;
+        for (i = 0; i < 320; i++) {
+            *p = 0;
+            p++;
+        }
     }
     DCFlushRange(__AXOutBuffer, sizeof(__AXOutBuffer));
-    p = __AXOutSBuffer;
-    for (i = 0; i < 160; i++) {
-        *p = 0;
-        p++;
+    {
+        u32 *p = __AXOutSBuffer;
+        int i;
+        for (i = 0; i < 160; i++) {
+            *p = 0;
+            p++;
+        }
     }
     DCFlushRange(__AXOutSBuffer, sizeof(__AXOutSBuffer));
     fn_80021BB0();
@@ -216,7 +220,6 @@ void fn_80021C7C(void) {
     AIInitDMA((u32)__AXOutBuffer[lbl_801A6B10], sizeof(__AXOutBuffer[0]));
     AIStartDMA();
 }
-#pragma opt_dead_assignments reset
 
 extern u32 AIStopDMA(void);
 extern u32 OSDisableInterrupts(void);
