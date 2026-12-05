@@ -1009,11 +1009,25 @@ static inline int ranking_open_request(u32 *handle, void *owner, void *request) 
     return success;
 }
 
+typedef struct {
+    u8 type;
+    u8 _pad01[3];
+    s32 value04;
+    s32 value08;
+    u16 width;
+    u16 height;
+    s32 value10;
+    s32 value14;
+    u8 value18;
+    u8 value19;
+    u8 _pad1a[10];
+} Request_6C08;
+
 void fn_1_156C08(void *arg0_p) {
     Sig_fn_1_156C08_Entry *arg0 = (Sig_fn_1_156C08_Entry *)arg0_p;
     f32 v1; f32 v3; s32 v13_2; f32 v7; s32 negative;
     const f32 *pool = lbl_1_rodata_D8C8;
-    struct { u8 a[36]; } loc_8;
+    Request_6C08 loc_8;
     v1 = -1.899999976158142f;
     (void)v1; (void)v1;
     v1 = (f32)(v1 * arg0->delta);
@@ -1030,15 +1044,15 @@ void fn_1_156C08(void *arg0_p) {
         }
     }
     if (negative) v7 = -v7;
-    loc_8.a[0] = 0;
-    *(u32 *)((u8 *)&loc_8 + 4) = -1;
-    *(u32 *)((u8 *)&loc_8 + 8) = 0;
-    *(u16 *)((u8 *)&loc_8 + 12) = (s32)v7;
-    *(u16 *)((u8 *)&loc_8 + 14) = 90;
-    *(u32 *)((u8 *)&loc_8 + 16) = 0;
-    *(u32 *)((u8 *)&loc_8 + 20) = 0;
-    loc_8.a[24] = 0;
-    loc_8.a[25] = 190;
+    loc_8.type = 0;
+    loc_8.value04 = -1;
+    loc_8.value08 = 0;
+    loc_8.width = (s32)v7;
+    loc_8.height = 90;
+    loc_8.value10 = 0;
+    loc_8.value14 = 0;
+    loc_8.value18 = 0;
+    loc_8.value19 = 190;
     if (ranking_open_request(&arg0->handle, arg0->data, &loc_8) && (arg0->flags & 2) == 0) {
         if (fn_8006B6F8(arg0->handle) >= 0) arg0->flags |= 2;
     }
