@@ -317,18 +317,20 @@ def _fold(fields: Dict[int, Dict], lo: int, size: int, count: int) -> Dict[int, 
     return elem
 
 
-def array_shapes(names: Dict[str, Dict], symbol: str, tname: str, info: Dict[str, object]):
+def array_shapes(names: Dict[str, Dict], symbol: str, tname: str, info: Dict[str, object], ptr_types=None):
     """Array shapes recorded in typedefs.json, which the access analysis cannot recover (it folds
     every index into a field offset). `"array": {"size": S, "dims": [..]}` declares the symbol itself
     an array of S-byte records; `"arrays": {"<hex offset>": {"size": S, "dims": [..]}}` declares member
-    arrays. Returns (element typedef texts, fields with the member arrays, symbol dims or None)."""
+    arrays. Returns (element typedef texts, fields with the member arrays, symbol dims or None).
+    ptr_types (offset -> pointee typedef) types the pointer fields of a symbol-array element."""
     from math import prod
     spec = names.get(symbol) or {}
     fields = info["fields"]
     if spec.get("array"):
         a = spec["array"]
         elem = field_types(names, symbol, _fold(fields, 0, a["size"], prod(a["dims"])))  # "fields": element offsets
-        return [typedef(info, tname, elem, None, a["size"])], {}, a["dims"]
+        ptrs = {o: t for o, t in (ptr_types or {}).items() if o < a["size"]}
+        return [typedef(info, tname, elem, ptrs, a["size"])], {}, a["dims"]
     pre: List[str] = []
     for key, a in sorted((spec.get("arrays") or {}).items(), key=lambda kv: int(kv[0], 16)):
         lo, n = int(key, 16), prod(a["dims"])
@@ -506,7 +508,7 @@ def header(p: Project, module: str, min_refs: int = 20, sections=(".data", ".bss
                     out.append(f"// object reached through {name}.unk_{poff:X}")
                     out.append(typedef(info, pt, fl))
                     ptr_types[poff] = pt
-            pre, fields, dims = array_shapes(names, name, tname, info)
+            pre, fields, dims = array_shapes(names, name, tname, info, ptr_types)
             fields = field_types(names, name, fields)
             out.extend(pre)
             if dims:
@@ -678,7 +680,7 @@ def tu_header(p: Project, module: str, tu: str, min_refs: int = 2, force: Tuple[
                     pt = _tname(names, name, f"at_{poff:X}", f"{tname}_At{poff:X}")
                     out.append(typedef(info, pt, fl))
                     ptr_types[poff] = pt
-            pre, fields, dims = array_shapes(names, name, tname, info)
+            pre, fields, dims = array_shapes(names, name, tname, info, ptr_types)
             fields = field_types(names, name, fields)
             out.extend(pre)
             if dims:
