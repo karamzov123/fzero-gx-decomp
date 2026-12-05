@@ -8004,14 +8004,7 @@ void fn_1_620C8(void *arg0)
 /* fzgx:end fn_1_620C8 */
 
 /* fzgx:begin fn_1_62360 */
-#include "dolphin/gx.h"
-
-static inline void GXColor4u8(const u8 r, const u8 g, const u8 b, const u8 a) {
-    GXWGFifo.u8 = r;
-    GXWGFifo.u8 = g;
-    GXWGFifo.u8 = b;
-    GXWGFifo.u8 = a;
-}
+#include "dolphin/GXVert.h"
 
 void fn_1_62360(void *arg0) {
     s32 inneralpha;
