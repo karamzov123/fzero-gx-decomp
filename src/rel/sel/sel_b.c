@@ -1012,12 +1012,6 @@ struct fn_10_F050_lbl_10_rodata_158 {
     f32 unk_1CC;
     f32 unk_1D0;
 };
-/* fn_10_F050 */
-struct fn_10_F050_lbl_801A66A0 {
-    u32 unk_0;
-};
-/* fn_10_F050 */
-struct fn_10_F050_FzgxCopy_88 { u32 words[22]; };
 /* fn_10_F57C */
 typedef struct fn_10_F57C_SelState {
     s16 unk_0;
@@ -4861,67 +4855,52 @@ void fn_10_E600(void) {
 
 /* fzgx:begin fn_10_F050 */
 void fn_10_F050(s32 arg0, s32 arg1) {
-    u32 * fzgx_live_;
-    u32 * fzgx_live;
-    struct fn_10_F050_FzgxCopy_88 loc_8;
-    s32 sp4;
-    s32 fzgx_loop_var_r22_4659;
-    s32 temp_r20;
-    s32 var_r21;
-    s32 var_r22;
-    f32 temp_f31;
+    FontDrawPacket pkt;
+    s32 phase;
+    s32 i;
+    s32 count;
+    f32 top;
 
-    loc_8 = *(const struct fn_10_F050_FzgxCopy_88 *)(*(const u8 (*)[])&lbl_1_rodata_26F8);
-    (*(f32 *)((u8 *)(&loc_8) + 4)) = (320.0f) + (f32) arg0;
-    (*(f32 *)((u8 *)(&loc_8) + 8)) = (211.0f);
-    fzgx_live = loc_8.words;
-    fzgx_live[0] = 0x9F17;
-    (*(s16 *)((u8 *)(&loc_8) + 40)) = arg1;
-    fzgx_live = loc_8.words;
-    fzgx_live[0xC] = 0xA;
-    fn_1_4F734((FontDrawPacket *)((FontDrawPacket *) &loc_8));
-{
-    s32 fzgx_loop_temp_r20_4659;
-    fzgx_loop_temp_r20_4659 = (fn_1_486C4((u32)(0x9F2CU)) >> 3U) & 0x1FFF;
-    temp_f31 = (161.0f);
-    var_r21 = 0;
-    fzgx_loop_var_r22_4659 = 0;
-    while (var_r21 < fzgx_loop_temp_r20_4659) {
-        loc_8 = *(const struct fn_10_F050_FzgxCopy_88 *)(*(const u8 (*)[])&lbl_1_rodata_26F8);
-        fzgx_live = loc_8.words;
-        fzgx_live[0] = 0x9F2C;
-        fzgx_live = loc_8.words;
-        fn_1_51678((FontDrawPacket *)((FontDrawPacket *) &loc_8), (u32)(fzgx_live[0]), (s16)(0), (s16)((s16) (((f32) var_r21 * (f32) fn_1_486C4((u32)(0x9F2CU))) / (f32) fzgx_loop_temp_r20_4659)), (s16)(((s16)(fn_1_48690((u32)(0x9F2CU))))), (s16)(((s16)((f32) fn_1_486C4((u32)(0x9F2CU)) / (f32) fzgx_loop_temp_r20_4659))));
-        (*(f32 *)((u8 *)(&loc_8) + 4)) = (f32) (arg0 + 0x11C);
-        (*(f32 *)((u8 *)(&loc_8) + 8)) = temp_f31 + (((f32) var_r21 * (f32) fn_1_486C4((u32)(0x9F2CU))) / (f32) fzgx_loop_temp_r20_4659);
-        if ((u32) ((*(struct fn_10_F050_lbl_801A66A0 *)&lbl_801A66A0).unk_0 % 120) < 0x3CU) {
-            (*(s8 *)(((57) + ((u8 *)(&loc_8))))) = (s8) ((192.0f) * ((1.0f) + lbl_8006D188((u32)((u32) (s32) (((65536.0f) * (f32) (((*(struct fn_10_F050_lbl_801A66A0 *)&lbl_801A66A0).unk_0 + fzgx_loop_var_r22_4659) % 60)) / (60.0f))))) / 2.0f);
+    pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    pkt.x = 320.0f + (f32)arg0;
+    pkt.y = 211.0f;
+    pkt.image = 0x9F17;
+    pkt.rotation_z = arg1;
+    pkt.flags = 0xA;
+    fn_1_4F734(&pkt);
+    count = (fn_1_486C4(0x9F2C) >> 3) & 0x1FFF;
+    top = 161.0f;
+    i = 0;
+    phase = 0;
+    while (i < count) {
+        pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+        pkt.image = 0x9F2C;
+        fn_1_51678(&pkt, pkt.image, 0, (s16)(((f32)i * (f32)fn_1_486C4(0x9F2C)) / (f32)count),
+                   (s16)fn_1_48690(0x9F2C), (s16)((f32)fn_1_486C4(0x9F2C) / (f32)count));
+        pkt.x = (f32)(arg0 + 0x11C);
+        pkt.y = top + ((f32)i * (f32)fn_1_486C4(0x9F2C)) / (f32)count;
+        if (lbl_801A66A0 % 120 < 60) {
+            pkt.color[1] = (s8)(192.0f * (1.0f + lbl_8006D188((s32)(65536.0f * (f32)((lbl_801A66A0 + phase) % 60) / 60.0f))) / 2.0f);
         } else {
-            (*(s8 *)((u8 *)(&loc_8) + 57)) = 0;
+            pkt.color[1] = 0;
         }
-        fn_1_4F734((FontDrawPacket *)((FontDrawPacket *) &loc_8));
-        loc_8 = *(const struct fn_10_F050_FzgxCopy_88 *)(*(const u8 (*)[])&lbl_1_rodata_26F8);
-        fzgx_live_ = loc_8.words;
-        fzgx_live = fzgx_live_;
-        fzgx_live[0] = 0x9F2C;
-        fzgx_live = loc_8.words;
-        fn_1_51678((FontDrawPacket *)((FontDrawPacket *) &loc_8), (u32)(fzgx_live[0]), (s16)(0), (s16)((s16) (((f32) var_r21 * (f32) fn_1_486C4((u32)(0x9F2CU))) / (f32) fzgx_loop_temp_r20_4659)), (s16)(((s16)(fn_1_48690((u32)(0x9F2CU))))), (s16)(((s16)((f32) fn_1_486C4((u32)(0x9F2CU)) / (f32) fzgx_loop_temp_r20_4659))));
-        (*(f32 *)((u8 *)(&loc_8) + 4)) = (f32) (arg0 + 0x144);
-        (*(f32 *)((u8 *)(&loc_8) + 8)) = temp_f31 + (((f32) var_r21 * (f32) fn_1_486C4((u32)(0x9F2CU))) / (f32) fzgx_loop_temp_r20_4659);
-        if ((u32) ((*(struct fn_10_F050_lbl_801A66A0 *)&lbl_801A66A0).unk_0 % 120) >= 0x3CU) {
-            (*(s8 *)((u8 *)(&loc_8) + 57)) = (s8) ((192.0f) * ((1.0f) + lbl_8006D188((u32)((u32) (s32) (((65536.0f) * (f32) (((*(struct fn_10_F050_lbl_801A66A0 *)&lbl_801A66A0).unk_0 + fzgx_loop_var_r22_4659) % 60)) / (60.0f))))) / 2.0f);
+        fn_1_4F734(&pkt);
+        pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+        pkt.image = 0x9F2C;
+        fn_1_51678(&pkt, pkt.image, 0, (s16)(((f32)i * (f32)fn_1_486C4(0x9F2C)) / (f32)count),
+                   (s16)fn_1_48690(0x9F2C), (s16)((f32)fn_1_486C4(0x9F2C) / (f32)count));
+        pkt.x = (f32)(arg0 + 0x144);
+        pkt.y = top + ((f32)i * (f32)fn_1_486C4(0x9F2C)) / (f32)count;
+        if (lbl_801A66A0 % 120 >= 60) {
+            pkt.color[1] = (s8)(192.0f * (1.0f + lbl_8006D188((s32)(65536.0f * (f32)((lbl_801A66A0 + phase) % 60) / 60.0f))) / 2.0f);
         } else {
-            (*(s8 *)((u8 *)(&loc_8) + 57)) = 0;
+            pkt.color[1] = 0;
         }
-        fzgx_live = loc_8.words;
-        fzgx_live[0xC] = 0x80000;
-        fn_1_4F734((FontDrawPacket *)((FontDrawPacket *) &loc_8));
-        fzgx_loop_var_r22_4659 -= 5;
-        var_r21 += 1;
-            }
-    temp_r20 = fzgx_loop_temp_r20_4659;
-    var_r22 = fzgx_loop_var_r22_4659;
-}
+        pkt.flags = 0x80000;
+        fn_1_4F734(&pkt);
+        phase -= 5;
+        i += 1;
+    }
 }
 /* fzgx:end fn_10_F050 */
 
