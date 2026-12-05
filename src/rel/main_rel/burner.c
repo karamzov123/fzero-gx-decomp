@@ -64,7 +64,24 @@ typedef struct BurnerObj {
     struct BurnerObj *prev;
     struct BurnerObj *next;
     s32 type;
-    u8 body[0x4A0];
+    Vec3 pos;           /* 0x0C: local position */
+    Vec3 dir;           /* 0x18: local direction */
+    f32 unk_24;
+    Vec3 color;         /* 0x28: normal colour */
+    Vec3 boostColor;    /* 0x34: boost colour */
+    u32 state;          /* 0x40: 0 normal, 1 boost, 2 burst */
+    s32 frame;
+    u8 *owner;          /* 0x48 */
+    Vec3 worldDir;
+    Vec3 worldPos;
+    Vec3 vel;
+    s16 angle;
+    f32 scale;          /* 0x74 */
+    u8 unk_78[0x3F0];
+    Vec3 curColor;      /* 0x468 */
+    f32 mtx[3][4];      /* 0x474 */
+    f32 unk_4A4;
+    s32 burstTimer;     /* 0x4A8 */
 } BurnerObj;
 
 typedef struct {
@@ -489,9 +506,7 @@ typedef struct BurnerFxEntry {
     u8 pad_a0[0x48];
 } BurnerFxEntry;
 
-/* WARNING: compiler-diff device, not original code. */
-#pragma opt_common_subs off
-void fn_1_988DC(void *arg0) {
+void fn_1_988DC(BurnerObj *obj) {
     BurnerFxEntry entry;
     Vec3 newPos;
     Vec3 delta;
@@ -505,76 +520,69 @@ void fn_1_988DC(void *arg0) {
     s32 cnt;
     s32 cur;
     s32 prev;
-    s32 tmp;
     u32 flags;
     s32 c8;
     s32 c100;
     s32 c20;
     s32 i;
-    void *obj;
+    void *obj1;
     void *obj2;
     s16 id;
     f32 old;
     f32 v;
 
-    p = *(u8 **)((u8 *)arg0 + 72);
+    p = obj->owner;
     i = 0;
     flags = *(u32 *)p;
     c8 = flags & 0x80000;
-    tmp = *(s32 *)((u8 *)arg0 + 88);
+    prevPos = obj->worldPos;
     c20 = flags & 0x20;
     c100 = flags & 0x100000;
-    *(s32 *)&prevPos.x = tmp;
-    tmp = *(s32 *)((u8 *)arg0 + 92);
-    *(s32 *)&prevPos.y = tmp;
-    tmp = *(s32 *)((u8 *)arg0 + 96);
-    *(s32 *)&prevPos.z = tmp;
     if (c8 != 0) {
-        *(s32 *)((u8 *)arg0 + 1192) = 0x1e;
+        obj->burstTimer = 0x1e;
     }
     if (c100 != 0) {
-        *(s32 *)((u8 *)arg0 + 1192) = 0x3c;
+        obj->burstTimer = 0x3c;
     }
-    prev = *(s32 *)((u8 *)arg0 + 1192);
+    prev = obj->burstTimer;
     if (prev != 0) {
         i = 1;
-        *(s32 *)((u8 *)arg0 + 1192) = prev - 1;
+        obj->burstTimer = prev - 1;
     }
-    cnt = *(s32 *)((u8 *)arg0 + 1192);
+    cnt = obj->burstTimer;
     cnt = cnt * cnt;
-    tmp = *(s32 *)((u8 *)arg0 + 68);
-    *(s32 *)((u8 *)arg0 + 68) = tmp + 1;
-    cur = *(s32 *)((u8 *)arg0 + 64);
+    obj->frame++;
+    cur = obj->state;
     ratio = cnt / 900.0f;
     switch (cur) {
     case 0:
         if (c20 != 0) {
-            *(s32 *)((u8 *)arg0 + 64) = 1;
-            *(f32 *)((u8 *)arg0 + 116) *= 2.0f;
-            if (*(f32 *)((u8 *)arg0 + 116) > 10.0f) {
-                *(f32 *)((u8 *)arg0 + 116) = 10.0f;
+            obj->state = 1;
+            obj->scale *= 2.0f;
+            if (obj->scale > 10.0f) {
+                obj->scale = 10.0f;
             }
         }
         if (c100 != 0) {
-            *(s32 *)((u8 *)arg0 + 64) = 2;
+            obj->state = 2;
         }
         if (i == 0) {
             break;
         }
-        if (*(u32 *)((u8 *)arg0 + 64) == 2) {
+        if (obj->state == 2) {
             scale = 0.8 * ratio;
-            old = *(f32 *)((u8 *)arg0 + 116);
+            old = obj->scale;
             v = (old * (1.0 + scale));
-            *(f32 *)((u8 *)arg0 + 116) = v;
+            obj->scale = v;
         } else {
             scale = 0.1 * ratio;
-            old = *(f32 *)((u8 *)arg0 + 116);
+            old = obj->scale;
             v = (old * (1.0 + scale));
-            *(f32 *)((u8 *)arg0 + 116) = v;
+            obj->scale = v;
         }
-        v = *(f32 *)((u8 *)arg0 + 116);
+        v = obj->scale;
         if (v > 10.0f) {
-            *(f32 *)((u8 *)arg0 + 116) = 10.0f;
+            obj->scale = 10.0f;
         }
         if ((c8 | c100) == 0) {
             break;
@@ -590,38 +598,38 @@ void fn_1_988DC(void *arg0) {
         id = *(s16 *)(p + 4);
         entry.unk_18 = id;
         fn_1_8645C(id, lbl_801A6D00);
-        lbl_8006E1B0((u8 *)arg0 + 0xc, (u8 *)&entry + 0x3c);
-        entry.unk_94 = *(Vec3 *)((u8 *)arg0 + 0xc);
-        entry.unk_1c = 0.003921568859368563f * *(f32 *)((u8 *)arg0 + 40);
-        entry.unk_20 = 0.003921568859368563f * *(f32 *)((u8 *)arg0 + 44);
-        entry.unk_24 = 0.003921568859368563f * *(f32 *)((u8 *)arg0 + 48);
+        lbl_8006E1B0(&obj->pos, (u8 *)&entry + 0x3c);
+        entry.unk_94 = obj->pos;
+        entry.unk_1c = 0.003921568859368563f * obj->color.x;
+        entry.unk_20 = 0.003921568859368563f * obj->color.y;
+        entry.unk_24 = 0.003921568859368563f * obj->color.z;
         fn_1_58E3C(&entry);
         break;
     case 2:
         if (i == 0) {
-            *(s32 *)((u8 *)arg0 + 64) = 0;
+            obj->state = 0;
         }
         break;
     case 1:
         if (c20 == 0) {
-            *(s32 *)((u8 *)arg0 + 64) = 0;
+            obj->state = 0;
         }
         break;
     }
     lbl_8006DBAC(p + 0x14c);
     if (*(s16 *)(p + 6) > 0x28) {
-        obj = fn_1_868C0((s8)*(s16 *)(p + 4));
-        if (obj != NULL) {
-            if (*(u32 *)((u8 *)obj + 928) != 0) {
-                lbl_8006E0A4(fn_1_14DDF4(*(u32 *)((u8 *)obj + 928)));
+        obj1 = fn_1_868C0((s8)*(s16 *)(p + 4));
+        if (obj1 != NULL) {
+            if (*(u32 *)((u8 *)obj1 + 928) != 0) {
+                lbl_8006E0A4(fn_1_14DDF4(*(u32 *)((u8 *)obj1 + 928)));
             }
         }
     }
-    lbl_8006E1B0((u8 *)arg0 + 0xc, &newPos);
+    lbl_8006E1B0(&obj->pos, &newPos);
     delta.x = newPos.x - prevPos.x;
     delta.y = newPos.y - prevPos.y;
     delta.z = newPos.z - prevPos.z;
-    lbl_8006E1C0((u8 *)arg0 + 0x18, &mtx);
+    lbl_8006E1C0(&obj->dir, &mtx);
     lbl_8006D668(&mtx);
 {
     f32 var_f4;
@@ -638,7 +646,7 @@ void fn_1_988DC(void *arg0) {
         var_f4 *= 2.0f;
     }
     if (i != 0) {
-        if (*(u32 *)((u8 *)arg0 + 64) == 2) {
+        if (obj->state == 2) {
             scale = 0.8 * ratio;
             var_f4 = (var_f4 * (1.0 + scale));
         } else {
@@ -646,44 +654,43 @@ void fn_1_988DC(void *arg0) {
             var_f4 = (var_f4 * (1.0 + scale));
         }
     }
-    old = *(f32 *)((u8 *)arg0 + 116);
+    old = obj->scale;
     v = 0.15f * (var_f4 - old);
 }
-    *(f32 *)((u8 *)arg0 + 116) = old + v;
-    v = *(f32 *)((u8 *)arg0 + 116);
+    obj->scale = old + v;
+    v = obj->scale;
     if (v > 10.0f) {
-        *(f32 *)((u8 *)arg0 + 116) = 10.0f;
+        obj->scale = 10.0f;
     }
-    *(s16 *)((u8 *)arg0 + 112) = (u16)fn_1_584AC() - 0x8000;
+    obj->angle = (u16)fn_1_584AC() - 0x8000;
     if ((c20 != 0) || (i != 0)) {
-        tgt = *(Vec3 *)((u8 *)arg0 + 52);
+        tgt = obj->boostColor;
     } else {
-        tgt = *(Vec3 *)((u8 *)arg0 + 40);
+        tgt = obj->color;
     }
-    old = *(f32 *)((u8 *)arg0 + 1128);
+    old = obj->curColor.x;
     v = 0.1f * (tgt.x - old);
-    *(f32 *)((u8 *)arg0 + 1128) = old + v;
-    old = *(f32 *)((u8 *)arg0 + 1132);
+    obj->curColor.x = old + v;
+    old = obj->curColor.y;
     v = 0.11f * (tgt.y - old);
-    *(f32 *)((u8 *)arg0 + 1132) = old + v;
-    old = *(f32 *)((u8 *)arg0 + 1136);
+    obj->curColor.y = old + v;
+    old = obj->curColor.z;
     v = 0.12f * (tgt.z - old);
-    *(f32 *)((u8 *)arg0 + 1136) = old + v;
-    *(Vec3 *)((u8 *)arg0 + 88) = newPos;
-    *(Vec3 *)((u8 *)arg0 + 100) = delta;
-    *(Vec3 *)((u8 *)arg0 + 76) = mtx;
+    obj->curColor.z = old + v;
+    obj->worldPos = newPos;
+    obj->vel = delta;
+    obj->worldDir = mtx;
     if (*(s16 *)(p + 6) > 0x28) {
         obj2 = fn_1_868C0((s8)*(s16 *)(p + 4));
         if ((obj2 != NULL) && (*(u32 *)((u8 *)obj2 + 928) != 0)) {
             lbl_8006DBAC(p + 0x14c);
             lbl_8006E0A4(fn_1_14DDF4(*(u32 *)((u8 *)obj2 + 928)));
-            lbl_8006DB74((u8 *)arg0 + 0x474);
+            lbl_8006DB74(obj->mtx);
         }
     } else {
-        lbl_8006DD14(p + 0x14c, (u8 *)arg0 + 0x474);
+        lbl_8006DD14(p + 0x14c, obj->mtx);
     }
 }
-#pragma opt_common_subs reset
 
 /* begin game/main_rel/burner_types.h (deltawave784/fzgx, CC0) */
 #ifndef GAME_MAIN_REL_BURNER_TYPES_H
