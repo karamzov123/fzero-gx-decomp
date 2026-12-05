@@ -7122,8 +7122,6 @@ static inline f32 beam_vec_length(BeamVec *v)
 
 static inline f32 beam_orient(BeamEffect *effect, BeamVec *startArg, BeamVec *endArg)
 {
-    /* WARNING: compiler-diff device, not original code: carrier (best natural beam_orient: 14 words) */
-    f32 fzgx_value;
     BeamVec mid;
     BeamVec start;
     BeamVec end;
@@ -7131,45 +7129,15 @@ static inline f32 beam_orient(BeamEffect *effect, BeamVec *startArg, BeamVec *en
     s16 rotX;
     s16 rotY;
     f32 len;
-    f32 dy;
-    f32 dz;
-    /* WARNING: compiler-diff device, not original code: carrier reused for dx and 0.5f (best natural: 14 words) */
-    f32 fzgx_live;
-    f32 sumZ;
-    f32 sumX;
-    f32 endY;
-    f32 startY;
-    f32 endZ;
-    f32 endX;
-    f32 startX;
-    f32 startZ;
 
     end = *endArg;
     start = *startArg;
     lbl_8006DCA4();
     fn_8006F3E4(&rotX, &rotY, &rotZ);
-    endX = end.x;
-    startX = start.x;
-    endY = end.y;
-    startY = start.y;
-    endZ = end.z;
-    startZ = start.z;
-    sumX = endX;
-    sumX += startX;
-    fzgx_live = endX - startX;
-    dy = endY - startY;
-    dz = endZ - startZ;
-    startY = endY + startY;
-    sumZ = endZ + startZ;
-    len = fzgx_live * fzgx_live;
-    len += dy * dy;
-    len += dz * dz;
-    fzgx_live = 0.5f;
-    fzgx_value = fzgx_live * sumX;
-    mid.x = fzgx_value;
-    mid.y = fzgx_live * startY;
-    mid.z = fzgx_live * sumZ;
-    len = lbl_8006D0B4(len);
+    mid.x = 0.5f * (end.x + start.x);
+    mid.y = 0.5f * (end.y + start.y);
+    mid.z = 0.5f * (end.z + start.z);
+    len = lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&end, (Vec3 *)&start));
     lbl_8006D9D8(&mid);
     mathutil_mtxA_rotate_y((s16)-rotX);
     mathutil_mtxA_rotate_z((s16)((s32)(4096.0f * effect->angle) - 0x1000));
@@ -7185,11 +7153,7 @@ static inline void *beam_model(const char *name)
     return *res;
 }
 
-/* WARNING: compiler-diff device, not original code: without it +8 bytes */
-#pragma opt_dead_assignments off
 
-/* WARNING: compiler-diff device, not original code: without it 18 words */
-#pragma opt_lifetimes off
 
 void fn_1_6028C(BeamEffect *effect)
 {
@@ -7283,10 +7247,8 @@ void fn_1_6028C(BeamEffect *effect)
     fn_1_56000(1, 3, 1);
 }
 
-#pragma opt_dead_assignments reset
 #undef GAME_MAIN_REL_CAMERA_TYPES_H
 #undef GAME_VEC3_H
-#pragma opt_lifetimes reset
 /* fzgx:end fn_1_6028C */
 
 /* fzgx:begin fn_1_60734 */
