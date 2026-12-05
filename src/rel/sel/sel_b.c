@@ -8783,8 +8783,8 @@ void fn_10_1A8B0(s16 x, s16 y) {
 /* fzgx:begin fn_10_1AD5C */
 void fn_10_1AD5C(void) {
     Config config;
-    Desc desc;
-    Desc last;
+    FontDrawPacket desc;
+    FontDrawPacket last;
     s16 id;
     s16 car;
     fn_10_1AD5C_State *state;
@@ -8799,14 +8799,14 @@ void fn_10_1AD5C(void) {
     if (((fn_10_1AD5C_State *)&lbl_1_bss_8B3A0)->flags & 0x80000000) {
         return;
     }
-    desc = *(const Desc *)&lbl_1_rodata_26F8;
+    desc = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     desc.x = 320.0f;
     desc.y = 205.0f;
     desc.z = 256.0f;
-    desc.mode = 10;
+    desc.flags = 10;
     if (lbl_1_bss_8CA28) {
-        desc.sx *= 2.0f;
-        desc.sy *= 2.0f;
+        desc.scale_x *= 2.0f;
+        desc.scale_y *= 2.0f;
     }
     config.a38 = 0.5f;
     config.a3c = -4.5f;
@@ -8816,14 +8816,14 @@ void fn_10_1AD5C(void) {
     config.a4c = 0.0f;
     config.flag = (u8)fn_1_D66B0();
     fn_1_8D3F8(&lbl_10_bss_517EC, &desc, fn_1_131C08, &config);
-    desc = *(const Desc *)&lbl_1_rodata_26F8;
+    desc = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     desc.x = 442.0f;
     desc.y = 200.0f;
     desc.z = 10.0f;
-    desc.mode = 10;
+    desc.flags = 10;
     if (lbl_1_bss_8CA28) {
-        desc.sx *= 2.0f;
-        desc.sy *= 2.0f;
+        desc.scale_x *= 2.0f;
+        desc.scale_y *= 2.0f;
     }
     config.a38 = 0.0f;
     config.a3c = 0.5f;
@@ -8875,12 +8875,12 @@ void fn_10_1AD5C(void) {
         fn_10_1BFC4(24, 271, &table[9][lbl_801A66B4], 12345);
         fn_10_1BFC4(24, 305, &table[10][lbl_801A66B4], 9999);
     }
-    last = *(const Desc *)&lbl_1_rodata_26F8;
+    last = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     last.x = 41.0f;
     last.y = 217.0f;
     last.z = 9.0f;
-    last.mode = 10;
-    last.flags = 0x9500;
+    last.flags = 10;
+    last.image = 0x9500;
     fn_1_53FE4(&last, 0);
 }
 /* fzgx:end fn_10_1AD5C */
