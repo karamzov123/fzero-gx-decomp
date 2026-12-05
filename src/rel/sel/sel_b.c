@@ -10523,71 +10523,69 @@ void fn_10_1FEF4(s32 arg0, s32 arg1, s32 arg2) {
 /* fzgx:end fn_10_1FEF4 */
 
 /* fzgx:begin fn_10_200D8 */
-#define PF(p,n) ((p).f[n])
-
 #define K(o) ((o)==0x44 ? 1.0f : (o)==0x48 ? 0.5f : (o)==0x58 ? 320.0f : (o)==0x78 ? 65536.0f : (o)==0x110 ? 0.7f : (o)==0x254 ? 2.0f : (o)==0x30C ? 12.0f : (o)==0x390 ? 120.0f : (o)==0x3A0 ? 34.0f : (o)==0x65C ? 32.0f : (o)==0x814 ? 89.0f : (o)==0x1268 ? -28.0f : (o)==0x126C ? 390.0f : (o)==0x1270 ? -2.0f : -18.0f)
 
-#define DRAW() fn_1_4F734((FontDrawPacket *)&packet)
+#define DRAW() fn_1_4F734(&packet)
 
 #define COPY() (packet = base)
 
 #define GRID() fn_1_51564(0, 0, 48, 48, 5, 1)
 
-#define CELL(x,y) fn_1_5158C((FontDrawPacket *)&packet, packet.a[0], x, y)
+#define CELL(col,row) fn_1_5158C(&packet, packet.image, col, row)
 
-#define ICON(x) COPY(); packet.a[0] = 0x9F14; GRID(); CELL(x,0); packet.a[12] = 10; DRAW()
+#define ICON(col) COPY(); packet.image = 0x9F14; GRID(); CELL(col,0); packet.flags = 10; DRAW()
 
-#define BLINK(x) if (lbl_801A66A0 % 60 > 30) { COPY(); packet.a[0] = 0x9F15; fn_1_51564(0,0,18,16,2,1); CELL(x,0); PF(packet,1) += K(0x1274); PF(packet,2) += K(0x254); PF(packet,3) += K(0x1270); DRAW(); }
+#define BLINK(col) if (lbl_801A66A0 % 60 > 30) { COPY(); packet.image = 0x9F15; fn_1_51564(0,0,18,16,2,1); CELL(col,0); packet.x += K(0x1274); packet.y += K(0x254); packet.z += K(0x1270); DRAW(); }
 
-#define PULSE() COPY(); packet.a[0] = 0x9F02; PF(packet,11) *= K(0x48) + (f32)((f32)(K(0x48) * (K(0x44) + lbl_8006D188((s32)(K(0x78) * (f32)(lbl_801A66A0 % 120) / K(0x390))))) / 2.0f); packet.a[12] = 10; DRAW()
+#define PULSE() COPY(); packet.image = 0x9F02; packet.alpha *= K(0x48) + (f32)((f32)(K(0x48) * (K(0x44) + lbl_8006D188((s32)(K(0x78) * (f32)(lbl_801A66A0 % 120) / K(0x390))))) / 2.0f); packet.flags = 10; DRAW()
 
-#define SMALL() PF(packet,4) *= K(0x110); PF(packet,5) *= K(0x110); packet.a[0] = 0x9F07; PF(packet,3) += K(0x1270); DRAW()
+#define SMALL() packet.scale_x *= K(0x110); packet.scale_y *= K(0x110); packet.image = 0x9F07; packet.z += K(0x1270); DRAW()
 
 void fn_10_200D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
-    struct fn_10_200D8_Copy88 packet;
-    struct fn_10_200D8_Copy88 base;
+    FontDrawPacket packet;
+    FontDrawPacket base;
 
-    base = (*((struct fn_10_200D8_Copy88 *)&lbl_1_rodata_26F8));
-    PF(base,1) = (f32)arg1;
-    PF(base,2) = (f32)arg2;
-    PF(base,3) = (f32)arg3;
-    PF(base,11) = arg4;
+    base = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+    base.x = (f32)arg1;
+    base.y = (f32)arg2;
+    base.z = (f32)arg3;
+    base.alpha = arg4;
     switch (arg0) {
     case 1: case 3: case 4: case 6:
         COPY();
-        packet.a[0] = 0x9F18;
-        PF(packet,1) += K(0x1268);
-        packet.a[12] = 10;
+        packet.image = 0x9F18;
+        packet.x += K(0x1268);
+        packet.flags = 10;
         DRAW();
         PULSE();
         COPY();
-        packet.a[0] = 0x9F14;
+        packet.image = 0x9F14;
         GRID();
         if (arg0 == 1) { CELL(0,0); }
         else if (arg0 == 3) { CELL(0,2); }
         else if (arg0 == 4 || arg0 == 6) { CELL(0,0); }
-        packet.a[12] = 10;
-        PF(packet,1) += K(0x3A0);
+        packet.flags = 10;
+        packet.x += K(0x3A0);
         DRAW();
         if (arg0 == 6) {
             struct fn_10_200D8_Offsets offsets = { {-10, 0, 0, 0, 0, 0} };
             COPY();
-            packet.a[0] = 0x9F08;
-            PF(packet,1) += K(0x814);
-            PF(packet,1) += (f32)offsets.a[lbl_801A66B4];
-            packet.a[12] = 9;
+            packet.image = 0x9F08;
+            packet.x += K(0x814);
+            packet.x += (f32)offsets.a[lbl_801A66B4];
+            packet.flags = 9;
             DRAW();
             fn_1_49410();
             fn_1_495B0(0x80000000);
             fn_1_49590(K(0x48));
             fn_1_495A0(arg4);
-            fn_1_4954C(PF(packet,3));
+            fn_1_4954C(packet.z);
             fn_1_49738(fn_1_5233C);
             fn_1_49748(K(0x44));
             if (lbl_801A66B4 == 5) {
-                fn_1_496FC(K(0x58) + (f32)(arg1 - 179), K(0x65C) + PF(packet,2));
+                fn_1_496FC(K(0x58) + (f32)(arg1 - 179), K(0x65C) + packet.y);
             } else {
-                fn_1_496FC(K(0x58) + (f32)(arg1 - 179), K(0x65C) + PF(packet,2) - K(0x30C));
+                fn_1_496FC(K(0x58) + (f32)(arg1 - 179), K(0x65C) + packet.y - K(0x30C));
             }
             fn_1_495C8( (void *)(u32)(1));
             fn_1_4955C(K(0x48), K(0x48));
@@ -10596,27 +10594,27 @@ void fn_10_200D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
         break;
     case 2: case 5: case 7:
         COPY();
-        packet.a[0] = 0x9F18;
-        PF(packet,1) += K(0x1268);
-        packet.a[12] = 10;
+        packet.image = 0x9F18;
+        packet.x += K(0x1268);
+        packet.flags = 10;
         DRAW();
         SMALL();
         PULSE();
         COPY();
-        packet.a[0] = 0x9F14;
+        packet.image = 0x9F14;
         GRID();
         if (arg0 == 2) { CELL(0,0); }
         else if (arg0 == 5 || arg0 == 7) { CELL(2,0); }
-        packet.a[12] = 10;
-        PF(packet,1) += K(0x3A0);
+        packet.flags = 10;
+        packet.x += K(0x3A0);
         DRAW();
         if (arg0 == 7) {
             struct fn_10_200D8_Offsets offsets = { {-10, 0, 0, 0, 0, 0} };
             COPY();
-            packet.a[0] = 0x9F00;
-            PF(packet,1) += K(0x814);
-            PF(packet,1) += (f32)offsets.a[lbl_801A66B4];
-            packet.a[12] = 9;
+            packet.image = 0x9F00;
+            packet.x += K(0x814);
+            packet.x += (f32)offsets.a[lbl_801A66B4];
+            packet.flags = 9;
             DRAW();
         }
         break;
@@ -10630,15 +10628,15 @@ void fn_10_200D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     case 15: { ICON(0); break; }
     case 16: { ICON(4); break; }
     case 17:
-        COPY(); packet.a[0] = 0x9F18; packet.a[12] = 10; DRAW();
+        COPY(); packet.image = 0x9F18; packet.flags = 10; DRAW();
         SMALL();
         break;
     case 18:
-        COPY(); packet.a[0] = 0x9F1A; packet.a[12] = 10; DRAW();
-        PF(packet,4) *= K(0x110);
-        PF(packet,5) *= K(0x110);
-        packet.a[0] = 0x9F07;
-        PF(packet,3) = (f32)(arg3 - 2);
+        COPY(); packet.image = 0x9F1A; packet.flags = 10; DRAW();
+        packet.scale_x *= K(0x110);
+        packet.scale_y *= K(0x110);
+        packet.image = 0x9F07;
+        packet.z = (f32)(arg3 - 2);
         DRAW();
         break;
     case 19: { ICON(3); break; }
@@ -10647,7 +10645,6 @@ void fn_10_200D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
 
 /* Unknown retail object: no function of this TU reads it */
 char lbl_10_data_684C[] = "\x82\xC6\x82\xAB\x82\xA6\x82\xBE\x82\xB1\x82\xA4\x82\xB6\x82\xBE  99:59:999";
-#undef PF
 #undef K
 #undef DRAW
 #undef COPY
