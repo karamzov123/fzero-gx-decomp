@@ -7621,23 +7621,20 @@ sel_move_cursor(cursor, 0);
 
 /* fzgx:begin fn_10_AE14 */
 #include "game/pad.h"
-/* WARNING: compiler-diff device, not original code. Byte-offset view of lbl_1_bss_9F8 (carried from main): the
- * generated header types it as one 0x14 record, retail has four. */
-#define PADW(p, o) (*(u16 *)((p) + (o)))
 
 #define WRAP(v, max) ((v) > (max) ? 0 : (v) < 0 ? (max) : (v))
 
 
 
-static inline s16 fn_10_AE14_option_input(u8 *ctrls, u8 *pads) {
+static inline s16 fn_10_AE14_option_input(u8 *ctrls, SelInput *pads) {
     s16 i;
     u32 rep;
     s16 vdir = 0;
-    for (i = 0; i < 4; ctrls += 12, pads += 20, i++) {
+    for (i = 0; i < 4; ctrls += 12, pads++, i++) {
         if (ctrls[10] != -1 && PPC_RLWNM(((fn_10_AE14_Sel *)&lbl_1_bss_8B3A0.unk_0)->players, (i + 1) & 31, 31, 31)) {
-            if ((PADW(pads, 18) >> 8) & 1) vdir--;
-            if ((PADW(pads, 18) >> 9) & 1) vdir++;
-            rep = PADW(pads, 18);
+            if ((pads->unk_12 >> 8) & 1) vdir--;
+            if ((pads->unk_12 >> 9) & 1) vdir++;
+            rep = pads->unk_12;
             if ((rep >> 9) & 1) fn_1_12F128(i);
             else if ((rep >> 8) & 1) fn_1_12F128(i);
         }
@@ -7709,10 +7706,10 @@ void fn_10_AE14(fn_10_AE14_Cursor *cursor) {
     dir = 0;
     for (i.value = 0; i.value < 4; i.value++) {
         if ((s8)(*(u8 (*)[])&lbl_1_bss_9C8)[i.value * 12 + 10] != -1 && PPC_RLWNM(((fn_10_AE14_Sel *)&lbl_1_bss_8B3A0.unk_0)->players, (i.value + 1) & 31, 31, 31)) {
-            if (PAD_BIT(PADW((*(u8 (*)[])&lbl_1_bss_9F8) + i.value * 20, 16), 0) || PAD_BIT(PADW((*(u8 (*)[])&lbl_1_bss_9F8) + i.value * 20, 18), 0)) dir--;
-            if (PAD_BIT(PADW((*(u8 (*)[])&lbl_1_bss_9F8) + i.value * 20, 16), 1) || PAD_BIT(PADW((*(u8 (*)[])&lbl_1_bss_9F8) + i.value * 20, 18), 1)) dir++;
-            if (PAD_BIT(PADW((*(u8 (*)[])&lbl_1_bss_9F8) + i.value * 20, 16), 1) || PAD_BIT(PADW((*(u8 (*)[])&lbl_1_bss_9F8) + i.value * 20, 18), 1)) fn_1_12F128(i.value);
-            else if (PAD_BIT(PADW((*(u8 (*)[])&lbl_1_bss_9F8) + i.value * 20, 16), 0) || PAD_BIT(PADW((*(u8 (*)[])&lbl_1_bss_9F8) + i.value * 20, 18), 0)) fn_1_12F128(i.value);
+            if (PAD_BIT(lbl_1_bss_9F8[i.value].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[i.value].unk_12, 0)) dir--;
+            if (PAD_BIT(lbl_1_bss_9F8[i.value].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[i.value].unk_12, 1)) dir++;
+            if (PAD_BIT(lbl_1_bss_9F8[i.value].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[i.value].unk_12, 1)) fn_1_12F128(i.value);
+            else if (PAD_BIT(lbl_1_bss_9F8[i.value].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[i.value].unk_12, 0)) fn_1_12F128(i.value);
         }
     }
     if (((fn_10_AE14_Sel *)&lbl_1_bss_8B3A0.unk_0)->mode == 1) {
@@ -7725,10 +7722,10 @@ void fn_10_AE14(fn_10_AE14_Cursor *cursor) {
         s16 j;
         for (j = 0; j < 4; j++) {
             if ((s8)(*(u8 (*)[])&lbl_1_bss_9C8)[j * 12 + 10] != -1 && PPC_RLWNM(((fn_10_AE14_Sel *)&lbl_1_bss_8B3A0.unk_0)->players, (j + 1) & 31, 31, 31)) {
-                if (PAD_BIT(PADW((*(u8 (*)[])&lbl_1_bss_9F8) + j * 20, 18), 8)) vdir--;
-                if (PAD_BIT(PADW((*(u8 (*)[])&lbl_1_bss_9F8) + j * 20, 18), 9)) vdir++;
-                if (PAD_BIT(PADW((*(u8 (*)[])&lbl_1_bss_9F8) + j * 20, 18), 9)) fn_1_12F128(j);
-                else if (PAD_BIT(PADW((*(u8 (*)[])&lbl_1_bss_9F8) + j * 20, 18), 8)) fn_1_12F128(j);
+                if (PAD_BIT(lbl_1_bss_9F8[j].unk_12, 8)) vdir--;
+                if (PAD_BIT(lbl_1_bss_9F8[j].unk_12, 9)) vdir++;
+                if (PAD_BIT(lbl_1_bss_9F8[j].unk_12, 9)) fn_1_12F128(j);
+                else if (PAD_BIT(lbl_1_bss_9F8[j].unk_12, 8)) fn_1_12F128(j);
             }
         }
         if (vdir != 0) {
