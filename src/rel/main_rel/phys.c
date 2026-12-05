@@ -897,8 +897,8 @@ static inline void draw_vec(DCFA4Vec *v, s16 *angles, u8 *pool) {
     y = v->y;
     len = x*x;
     z = v->z;
-    len = __fmadds(y, y, len);
-    len = __fmadds(z, z, len);
+    len += y * y;
+    len += z * z;
     len = lbl_8006D0B4(len);
     if (!(PPC_FABS(len) < *(f64 *)(pool + 0x18))) {
         fn_8006EE70(v, angles);
