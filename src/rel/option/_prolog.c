@@ -2852,7 +2852,7 @@ void fn_4_40C4(u32 arg0, char *arg1) {
 
         y = 280 + (i * 2 - 3) * 24;
         fn_1_496FC(320.0f, y);
-        /* WARNING: compiler-diff device, not original code: variable-amount bit test: (x >> n) & 1 gives rlwinm (267 diff lines; known dead end, see MWCC_IDIOMS) */
+        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(lbl_4_bss_BA, (32 - i) & 31, 31, 31)) {
             text = lbl_4_data_8E0[lbl_801A66B4];
         } else {
@@ -2881,7 +2881,7 @@ void fn_4_40C4(u32 arg0, char *arg1) {
     }
     if (lbl_4_bss_BB == 1) {
         option_draw_cursor_dim(320.0f, (arg0 * 2 - 3) * 24 + 280, 0.15f, max, 0.0f, 1.0f);
-        /* WARNING: compiler-diff device, not original code: variable-amount bit test: (x >> n) & 1 gives rlwinm (267 diff lines; known dead end, see MWCC_IDIOMS) */
+        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(lbl_4_bss_BA, (32 - arg0) & 31, 31, 31)) {
             scale = 2.0f;
         } else {
@@ -2991,7 +2991,7 @@ void fn_4_4834(void) {
             fn_1_A2D84(0xA9010000);
         } else if (PAD_BIT(lbl_1_bss_9F8[0].rep, 0) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 0)) {
             fn_1_A2D84(0xA9010000);
-            /* WARNING: compiler-diff device, not original code: variable-amount bit test: (x >> n) & 1 gives rlwinm (223 diff lines; known dead end, see MWCC_IDIOMS) */
+            /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             flag = !PPC_RLWNM(lbl_4_bss_BA, (32 - lbl_4_bss_BD) & 31, 31, 31);
             lbl_4_bss_BA = (lbl_4_bss_BA |
                 (0x80000000u >> (31 - lbl_4_bss_BD)));
@@ -4157,12 +4157,12 @@ void fn_4_6720(void) {
             if (lbl_4_bss_11A < 4) {
                 do {
                     bit = bit == 0 ? 15 : bit - 1;
-                /* WARNING: compiler-diff device, not original code: variable-amount bit test: (x >> n) & 1 gives rlwinm (192 diff lines; known dead end, see MWCC_IDIOMS) */
+                /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 } while (!(PPC_RLWNM(lbl_4_data_1520[idx], (32 - bit) & 31, 31, 31)));
             } else {
                 do {
                     bit = bit == 0 ? 31 : bit - 1;
-                /* WARNING: compiler-diff device, not original code: variable-amount bit test: (x >> n) & 1 gives rlwinm (192 diff lines on the matching 1520 loops; known dead end, see MWCC_IDIOMS) */
+                /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 } while (!(PPC_RLWNM(lbl_4_data_1528[idx], (32 - bit) & 31, 31, 31)));
             }
             opt_cfg_set_bit(lbl_4_bss_C4, type, lbl_4_bss_11A, bit);
@@ -4176,7 +4176,7 @@ void fn_4_6720(void) {
                     } else {
                         bit++;
                     }
-                /* WARNING: compiler-diff device, not original code: variable-amount bit test: (x >> n) & 1 gives rlwinm (192 diff lines; known dead end, see MWCC_IDIOMS) */
+                /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 } while (!(PPC_RLWNM(lbl_4_data_1520[idx], (32 - bit) & 31, 31, 31)));
             } else {
                 do {
@@ -4185,7 +4185,7 @@ void fn_4_6720(void) {
                     } else {
                         bit++;
                     }
-                /* WARNING: compiler-diff device, not original code: variable-amount bit test: (x >> n) & 1 gives rlwinm (192 diff lines on the matching 1520 loops; known dead end, see MWCC_IDIOMS) */
+                /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
                 } while (!(PPC_RLWNM(lbl_4_data_1528[idx], (32 - bit) & 31, 31, 31)));
             }
             opt_cfg_set_bit(lbl_4_bss_C4, type, lbl_4_bss_11A, bit);
