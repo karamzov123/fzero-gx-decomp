@@ -1874,16 +1874,6 @@ typedef struct {
     StcoliCurveOwner *owner;
 } StcoliDrawEntity;
 
-/* fn_1_21F18 */
-typedef struct {
-    u8 pad_0[0x8];
-    f32 zero;
-    u8 pad_C[0x14];
-    f32 half;
-    u8 pad_24[0x10];
-    f32 neg_half;
-} StcoliPool6C8_21F18;
-
 /* fn_1_2221C */
 typedef struct {
     s32 type;
@@ -10016,36 +10006,25 @@ static inline void GXPosition3f32(f32 x, f32 y, f32 z) {
     GX_WRITE_F32(z);
 }
 
-/* WARNING: compiler-diff device, not original code */
-extern f32 lbl_1_rodata_6C8[2]; /* the TU's own literal pool, exported by the unit's pool map */
-/* WARNING: compiler-diff device, not original code */
+/* WARNING: compiler-diff device, not original code. Without it the second lbl_8006E1B0 call
+ * reuses the first call's &v as a CSE value and sets r4 before r3 (2 words). */
 #pragma opt_common_subs off
 void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
-    StcoliPool6C8_21F18 *pool;
     Vec3 v;
     Vec3 pts[16];
     Vec3 *p;
     s32 i;
     s32 angle;
-    f32 half;
-    f32 c;
-    f32 zero;
     f32 t;
     StcoliCurveOwner *owner;
     StcoliCurveSrc *src;
 
-    pool = (StcoliPool6C8_21F18 *)lbl_1_rodata_6C8;
     fn_1_18214((void *)entity, (void *)scale, (void *)NULL, time);
-    zero = pool->zero;
-    half = pool->half;
     p = pts;
     for (i = 0, angle = 0; i < 16; i++, angle += 0x1000) {
-        c = half * lbl_8006D188((angle + 0x4000));
-        p->x = half * lbl_8006D188(angle);
-        p->y = c;
-        p->z = zero;
-        p->x *= ((scale)[0]);
-        p->y *= ((scale)[1]);
+        vec_set_xyz(p, 0.5f * lbl_8006D188(angle), 0.5f * lbl_8006D188(angle + 0x4000), 0.0f);
+        p->x *= scale[0];
+        p->y *= scale[1];
         lbl_8006E1B0((void *)p, (void *)p);
         p++;
     }
@@ -10071,20 +10050,10 @@ void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
         } else {
             t = owner->value;
         }
-        {
-            /* WARNING: compiler-diff device, not original code */
-            volatile StcoliPool6C8_21F18 *components = pool;
-            f32 n = components->neg_half;
-            f32 z = components->zero;
-            f32 x;
-            f32 y = n + t;
-            x = components->half;
-            v.z = z;
-            v.x = x;
-            v.y = y;
-            v.x = x * ((scale)[0]);
-            v.y = y * ((scale)[1]);
-        }
+        t = -0.5f + t;
+        vec_set_xyz(&v, 0.5f, t, 0.0f);
+        v.x *= scale[0];
+        v.y *= scale[1];
         lbl_8006E1B0((void *)&v, &pts[0]);
         v.x = -v.x;
         lbl_8006E1B0((void *)&v, &pts[1]);
