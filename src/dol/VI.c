@@ -186,7 +186,6 @@ typedef struct HorVer_s {
 
 #define IS_LOWER_16MB(x) ((x) < 16 * 1024 * 1024)
 
-vu16 __VIRegs[59] : FZGX_ADDR___VIRegs;
 
 extern int __cntlzw(unsigned int);
 

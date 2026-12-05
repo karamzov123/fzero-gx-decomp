@@ -1,6 +1,7 @@
 #include <dolphin/os.h>
 #include <dolphin/types.h>
 #include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 
 typedef enum {
     OS_FONT_ENCODE_ANSI,
@@ -37,9 +38,6 @@ typedef struct OSFontHeader {
     u8 c2;
     u8 c3;
 } OSFontHeader;
-
-volatile int __OSTVMode : FZGX_ADDR___OSTVMode; /* fzgx-allow: S2 SDK asynchronous state */
-vu16 __VIRegs[59] : FZGX_ADDR___VIRegs;
 
 extern u16 lbl_801A6438;
 u16 lbl_80122F50[192] = {

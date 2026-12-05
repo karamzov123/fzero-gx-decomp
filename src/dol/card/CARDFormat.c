@@ -1,5 +1,6 @@
 #include <dolphin/card/CARDPriv.h>
 #include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 
 
 /* --- dol/CARDUnmount.c --- */
@@ -76,7 +77,6 @@ OSSram *__OSLockSram();
 OSSramEx *__OSLockSramEx();
 void FormatCallback(s32 chan, s32 result);
 
-vu16 __VIRegs[59] : FZGX_ADDR___VIRegs;
 
 s32 __CARDFormatRegionAsync(s32 chan, u16 encode, CARDCallback callback) {
     CARDControl *card;

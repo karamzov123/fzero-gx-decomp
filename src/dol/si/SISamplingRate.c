@@ -3,6 +3,7 @@
 #include <dolphin/si.h>
 #include <dolphin/types.h>
 #include "sdk_addresses.h"
+#include "dolphin/hw_regs.h"
 #pragma dont_inline on
 
 typedef struct XY {
@@ -14,7 +15,6 @@ u32 VIGetTvFormat();
 
 void OSReport(const char *msg, ...);
 
-vu16 __VIRegs[59] : FZGX_ADDR___VIRegs;
 
 static XY fzgx_pool_XYNTSC[12] = {
     {263 - 17, 2}, {15, 18}, {30, 9}, {44, 6},  {52, 5},  {65, 4},

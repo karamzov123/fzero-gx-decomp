@@ -87,14 +87,13 @@ start:
 }
 
 
-// The VI reset register is a hardware MMIO halfword.
-extern volatile u32 __VIRegs[];
+/* Keep the reset path's linker relocation rather than the absolute declaration in hw_regs.h. */
+extern vu16 __VIRegs[59];
 extern void ICFlashInvalidate(void);
 
 void __OSDoHotReset(s32 reset_code) {
     OSDisableInterrupts();
-    // Volatile prevents the compiler from removing the MMIO reset write.
-    ((volatile u16 *)__VIRegs)[1] = 0;
+    __VIRegs[1] = 0;
     ICFlashInvalidate();
     Reset(reset_code << 3);
 }
@@ -171,7 +170,7 @@ void OSResetSystem(int arg0, u32 arg1, int arg2) {
     LCDisable();
     if (arg0 == 1) {
         OSDisableInterrupts();
-        ((vu16 *)__VIRegs)[1] = 0;
+        __VIRegs[1] = 0;
         ICFlashInvalidate();
         Reset(arg1 << 3);
     } else if (arg0 == 0) {
