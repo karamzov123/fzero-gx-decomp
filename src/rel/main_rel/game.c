@@ -5491,7 +5491,7 @@ GameRaceRecord *fn_1_3F0D8(u32 index, f32 *value, u8 *flag);
 u8 fn_1_3F114(void);
 u8 fn_1_3F13C(void);
 s32 fn_1_3F164(void);
-u32 fn_1_3F1AC(u32 arg0);
+u32 fn_1_3F1AC(void);
 s32 fn_1_3F1D4(void);
 u8 fn_1_3F1F8(void);
 u8 fn_1_3F23C(u32 index);
@@ -12631,7 +12631,7 @@ s32 fn_1_3F164(void) {
 /* fzgx:end fn_1_3F164 */
 
 /* fzgx:begin fn_1_3F1AC */
-u32 fn_1_3F1AC(u32 arg0) {
+u32 fn_1_3F1AC(void) {
     if (lbl_1_bss_3C12 == 0) {
         return 0;
     }
