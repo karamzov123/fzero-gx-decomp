@@ -328,41 +328,43 @@ int fn_8004F55C(const signed char *input, int num_blocks, short *output, short d
     int i;
     int older;
     int previous;
+    int code;
+    int key;
     short gain;
-    int increment;
+    int packed;
+    int decoded;
+    int quantized;
     int escaped;
+    int increment;
 
     /* WARNING: compiler-diff device, not original code: random_increment is copied into a local because
      * the address compare below makes the parameter itself address-taken; the copy keeps its load in the
-     * entry block. gain is declared here, before the copy, rather than in the block loop, so that MWCC
-     * numbers gain above the copy and colours them r31/r30 as retail does. The honest form uses
-     * random_increment directly and declares gain in the block loop. Measured 2026-11-26: the honest form
-     * (no copy, gain in the loop, no pragma, no compare) is 8 diff lines, all from the random_increment
-     * load scheduled ahead of the table address (lha 42(r1) before addi/li); the same under GC/1.3.2r,
-     * 2.0, 2.5 and 2.6, 32 under 1.3, 210 under 1.2.5n. A plain local copy, the operands swapped or the
-     * delay loads swapped give 8-12. */
+     * entry block. The rest of the body is MK Deception's ADX_DecodeMono4 (CC0, adx_dcd5.c) line for line,
+     * including its locals (gain no longer has to be declared before the copy). The honest
+     * form (no copy, no compare, no pragma) is 2 diff lines (measured 2026-12-05, GC/1.3.2): the
+     * random_increment load `lha r30,42(r1)` is scheduled before `addi r28` instead of after `li r10,0`;
+     * the same under GC/1.3 and GC/2.5, and every other compiler (1.1, 1.2.5, 1.2.5e) is far off. */
     increment = random_increment;
     previous = delay[0];
     older = delay[1];
     for (block = 0; block < num_blocks; block++) {
-        short code = *(const short *)input;
-
+        code = *(const short *)input;
         if (code & 0x8000) return block;
-        gain = ((code ^ *random_state) & 0x1fff) + 1;
-        *random_state = increment + *random_state * random_multiplier;
-        *random_state &= 0x7fff;
+        key = *random_state;
+        gain = ((code ^ key) & 0x1fff) + 1;
+        key = increment + key * random_multiplier;
+        *random_state = key;
+        *random_state = *random_state & 0x7fff;
         input += 2;
         for (i = 0; i < 16; i++) {
-            int packed = *input;
-            int decoded;
-
+            packed = input[0];
             input++;
             decoded = (packed >> 4) * gain +
                 ((coefficient0 * previous + coefficient1 * older) >> 12);
             CLAMP_SAMPLE(decoded);
+            quantized = lbl_800911E0[packed & 15];
             output[0] = decoded;
-            packed = lbl_800911E0[packed & 15];
-            previous = packed * gain +
+            previous = quantized * gain +
                 ((coefficient0 * decoded + coefficient1 * previous) >> 12);
             CLAMP_SAMPLE(previous);
             output[1] = previous;
