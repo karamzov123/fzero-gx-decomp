@@ -42,13 +42,15 @@ class Rel:
             if i in SECNAMES and size and SECNAMES[i] != '.bss':
                 self.secs[i] = (off & ~3, size)
         self.d = d
+        self.id = v[0]
         self.relocs = {i: {} for i in self.secs}
+        self.full = {i: {} for i in self.secs}   # section -> byte offset -> (type, module, section, addend)
         for k in range(v[11] // 8):
-            _, p = struct.unpack('>II', d[v[10] + 8 * k:v[10] + 8 * k + 8])
+            mod, p = struct.unpack('>II', d[v[10] + 8 * k:v[10] + 8 * k + 8])
             sec = 0
             off = 0
             while True:
-                o, t, s, _a = struct.unpack('>HBBI', d[p:p + 8])
+                o, t, s, addend = struct.unpack('>HBBI', d[p:p + 8])
                 p += 8
                 if t == 203:
                     break
@@ -58,6 +60,14 @@ class Rel:
                 off += o
                 if sec in self.relocs and t not in (200, 201):
                     self.relocs[sec][off >> 2] = (t, s)
+                    self.full[sec][off] = (t, mod, s, addend)
+
+    def sec_index(self, name):
+        return next(i for i, n in SECNAMES.items() if n == name)
+
+    def word(self, name, off):
+        o, _ = self.secs[self.sec_index(name)]
+        return struct.unpack('>I', self.d[o + off:o + off + 4])[0]
 
     def tokens(self, name):
         i = next(i for i, n in SECNAMES.items() if n == name)
@@ -139,11 +149,92 @@ def place_bss(objs, anchors):
     return placed
 
 
+def sext(v, bits):
+    return v - (1 << bits) if v >> (bits - 1) else v
+
+
+def name_pairs(urel, rrel, text, blocks_by_sec):
+    """{(usa_section, usa_addr): (region_section, region_addr)} for the same-module targets the
+    ranges point at, read from relocations and plain branches at corresponding sites.
+
+    A call or table entry that leaves the unit names an object the region symbols.txt may only
+    know by its dtk auto name; the unit's object refers to it by the USA name. The USA size is
+    not copied: the callee can differ in size in the region (it does for fn_1_103B0 in GFZJ01)."""
+    out, conflicts = {}, 0
+
+    def add(u, r):
+        nonlocal conflicts
+        if out.setdefault(u, r) != r:
+            conflicts += 1
+
+    mod = urel.id
+    if text:
+        lo, hi, dt = text
+        ufull, rfull = urel.full[1], rrel.full[1]
+        for s in range(lo, hi, 4):
+            r = s + dt
+            ur = [(o, ufull[o]) for o in range(s, s + 4) if o in ufull]
+            rr = [(o, rfull[o]) for o in range(r, r + 4) if o in rfull]
+            if ur or rr:
+                for (_, x), (_, y) in zip(ur, rr):
+                    if x[0] == y[0] and x[1] == y[1] == mod:
+                        add((SECNAMES[x[2]], x[3]), (SECNAMES[y[2]], y[3]))
+                continue
+            uw, rw = urel.word('.text', s), rrel.word('.text', r)
+            if uw >> 26 == 18 and rw >> 26 == 18 and not uw & 2 and not rw & 2:
+                t, t2 = s + sext(uw & 0x03FFFFFC, 26), r + sext(rw & 0x03FFFFFC, 26)
+                if not lo <= t < hi:
+                    add(('.text', t), ('.text', t2))
+    for sec, blocks in blocks_by_sec.items():
+        i = urel.sec_index(sec)
+        for off, x in urel.full[i].items():
+            blk = next((b for b in blocks if b[0] <= off < b[1]), None)
+            if blk is None:
+                continue
+            y = rrel.full[i].get(off + blk[2])
+            if y and x[0] == y[0] and x[1] == y[1] == mod:
+                add((SECNAMES[x[2]], x[3]), (SECNAMES[y[2]], y[3]))
+    return out, conflicts
+
+
+def plan_names(pairs, uents, rents, rlines):
+    """Edits that give each region target the USA name of the object at the paired USA address."""
+    u_at = {}
+    for n, e in uents.items():
+        if not n.startswith('gap_'):
+            u_at.setdefault((e[0], e[1]), n)
+    r_at = {}
+    for n, e in rents.items():
+        r_at.setdefault((e[0], e[1]), n)
+    ops, stats = [], dict(ok=0, rename=0, insert=0, conflict=0, interior=0)
+    for (usec, uaddr), (rsec, raddr) in sorted(pairs.items()):
+        name = u_at.get((usec, uaddr))
+        if name is None:
+            stats['interior'] += 1
+            continue
+        if name in rents:
+            if rents[name][0] == rsec and rents[name][1] == raddr:
+                stats['ok'] += 1
+            else:
+                print(f'CONFLICT {name}: region symbols.txt has {rents[name][1]:X}, pairing gives {raddr:X}')
+                stats['conflict'] += 1
+            continue
+        other = r_at.get((rsec, raddr))
+        if other is not None:
+            ops.append(('rename', other, name, rsec, raddr))
+            stats['rename'] += 1
+        else:
+            ops.append(('insert', None, name, rsec, raddr))
+            stats['insert'] += 1
+    return ops, stats
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--version', required=True, choices=['GFZJ01', 'GFZP01'])
     ap.add_argument('--module', default='main_rel')
     ap.add_argument('--range', action='append', required=True, help='SECTION:LO-HI (USA hex addresses)')
+    ap.add_argument('--text', help='LO-HI of the unit\'s USA .text: also name what its code and tables point at')
     ap.add_argument('--apply', action='store_true')
     a = ap.parse_args()
     cfgdir = lambda v: pathlib.Path('config', v) / ('' if a.module == 'main' else a.module)
@@ -152,7 +243,7 @@ def main():
     rlines, rents = parse(rpath)
     urel = Rel(f'orig/{USA}/files/enemy_line/main.rel')
     rrel = Rel(f'orig/{a.version}/files/enemy_line/main.rel')
-    edits, bad = [], False
+    edits, bad, blocks_by_sec = [], False, {}
     for spec in a.range:
         sec, rng = spec.split(':')
         lo, hi = (int(x, 16) for x in rng.split('-'))
@@ -163,6 +254,7 @@ def main():
             placed = place_bss(objs, anchors)
         else:
             blocks = word_map(urel, rrel, sec, lo, hi)
+            blocks_by_sec.setdefault(sec, []).extend(blocks)
             placed = place_content(objs, blocks, anchors, urel.tokens(sec))
         kinds = {}
         for n, addr, size in objs:
@@ -184,6 +276,18 @@ def main():
         if x[0] == y[0] and x[2] > y[1]:
             print(f'OVERLAP {x[3]} {x[1]:X}-{x[2]:X} / {y[3]} {y[1]:X}')
             bad = True
+    ops = []
+    if a.text:
+        tlo, thi = (int(x, 16) for x in a.text.split('-'))
+        deltas = {rents[n][1] - e[1] for n, e in uents.items()
+                  if e[0] == '.text' and tlo <= e[1] < thi and n in rents and rents[n][0] == '.text'}
+        if len(deltas) != 1:
+            print(f'the unit\'s .text does not move by one delta: {sorted(deltas)}')
+            return 1
+        pairs, clash = name_pairs(urel, rrel, (tlo, thi, deltas.pop()), blocks_by_sec)
+        ops, stats = plan_names(pairs, uents, rents, rlines)
+        print(f'{a.version} names: {len(pairs)} targets, {clash} paired twice differently, {stats}')
+        bad = bad or clash or stats['conflict']
     if not a.apply or bad:
         if a.apply:
             print('not applied: fix the reports above')
@@ -210,8 +314,21 @@ def main():
         if pos is None:
             pos = next(i for i, l in enumerate(out) if (m := LINE.match(l)) and m[2] == sec)
         out.insert(pos, text)
+    for kind, old, name, sec, addr in ops:
+        if kind == 'rename':
+            i = next(i for i, l in enumerate(out) if (m := LINE.match(l)) and m[1] == old)
+            out[i] = out[i].replace(old + ' = ', name + ' = ', 1)
+        else:
+            text = f'{name} = {sec}:0x{addr:08X};' + re.sub(r'\s*size:0x\w+', '', uents[name][4])
+            pos, best = None, -1
+            for i, l in enumerate(out):
+                m = LINE.match(l)
+                if m and m[2] == sec and best < int(m[3], 16) < addr:
+                    pos, best = i + 1, int(m[3], 16)
+            out.insert(pos if pos is not None else len(out), text)
     rpath.write_text('\n'.join(out))
-    print(f'{a.version}: {len(done)} lines updated, {len(byname) - len(done)} inserted')
+    print(f'{a.version}: {len(done)} lines updated, {len(byname) - len(done)} inserted, '
+          f'{len(ops)} names fixed')
     return 0
 
 
