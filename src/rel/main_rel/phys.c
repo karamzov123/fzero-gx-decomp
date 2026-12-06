@@ -2680,6 +2680,7 @@ typedef struct {
 } E1408Pool;
 
 
+#include "mathutil.h"
 /* Earliest time t at which two moving spheres of combined radius r touch. */
 /* WARNING: compiler-diff device, not original code: opt_lifetimes off; removal changes 38 disassembly lines (bg_for/fn_1_E1408.c) */
 #pragma opt_lifetimes off
@@ -2705,11 +2706,8 @@ static inline s32 E1408_sweep(const E1408Pool *pool, Vec3 *dp, Vec3 *dv, f32 r, 
     {
         f32 v = dv->y;
         f32 w = dv->z;
-        /* WARNING: compiler-diff device, not original code: volatile first load; a plain dv->x changes 12 disassembly lines */
-        u = *(f32 *)&dv->x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
-        length = u * u;
-        length += v * v;
-        length += w * w;
+        u = dv->x;
+        length = mathutil_sum_of_sq_3(u, v, w);
         B = u * x;
         B += v * y;
         B += w * z;
