@@ -1280,6 +1280,29 @@ Retail `.rodata`, `.data`, and `.bss` ownership resolves the `alloc.c` / `alloc_
 
 
 
+#### Allocator data follow-up
+
+The current USA `alloc.c` split already owned `.data 0x2CD0..0x2CD8`.
+Its code references the following color, fade-control record and `fade_ctrl`
+name, so those three typed objects (`0x2CD8..0x2CF6`) are now defined naturally
+in that TU. The split extends through the two zero alignment bytes to `0x2CF8`.
+The debug-label strings and pointer tables from `0x2CF8..0x32A8` remain a
+separate data unit: their original ownership has not been proven. Its source
+was renamed for the new boundary, and its two import records retain their
+payload and relocations with updated unit metadata. The three absorbed import
+records were retired.
+
+USA GC/2.5 emits all three moved symbols at their retail offsets and sizes;
+the 2,044 `.text` bytes match exactly. The compiled allocator data matches the
+first 38 of the retail split's 40 bytes, with the final two zero bytes supplied
+by link padding. Objdiff marks one instruction in `fn_1_4C24` as 99.85% due
+to an `R_PPC_NONE` annotation naming a four-byte local at `.rodata+8` instead
+of the retail eight-byte symbol at `.rodata+4` plus 4; the encoded instruction
+and effective referenced offset agree. The remaining imported data section
+matches all 1,456 retail bytes and has 64 relocations on each side. The USA
+source unit is selected; Japan and PAL retain their prior retail coverage.
+All three regional builds and 16 linked hashes per region pass; lint is clean.
+
 ### `camera_b.c`: data boundaries corrected; the whole file matches 11 of 13 functions (2026-12-02)
 
 **Boundaries.** Retail `.data` relocations fix where the three camera files meet:
@@ -1766,6 +1789,141 @@ Uncertain:
 - The phys TU's end at `fn_1_E9680` rests on ghost.c's `.data` references and the 0x6B60 pool, not on a filename string.
 - Whether `phys.c` is the original name of the whole 82-function file is not proven. `"phys.c"` sits at `.data 0x3DDB4`, after `fn_1_E1A00`'s table.
 - The `phys.c` collapse itself (28 units, 21 pool maps) remains open.
+
+Follow-up declaration cleanup: `fn_1_DD890` reads `lbl_801A66A0` as the same
+`u32` object already declared by the TU prologue. The USA symbol map records a
+four-byte object; removing the duplicate one-word struct view and using the
+scalar directly preserves all linked hashes. The prologue and block also agree
+that `lbl_8006DFE8` reads its input: its DOL assembly copies the argument to
+`r4` and loads through it. These changes clear the first two whole-file
+declaration conflicts, without removing a `noprologue` block or changing a
+unit boundary. The formatting callbacks passed to `fn_1_E50F0`, `fn_1_E5164`
+and `fn_1_E4A38` now share a typed variadic signature: `fn_1_E5164` compares
+the callback with the declared formatting functions, and `fn_1_E4A38` calls it
+with string data. This also removes the object-to-function pointer conversion.
+`fn_1_DD890` no longer takes the spurious float argument: the value assigned
+from it was overwritten before every use, and its callers pass only an object.
+The three region builds and hashes remain unchanged. The next whole-file
+conflict is the declaration of `fn_1_9E14C`: its definition in `background_c.c`
+takes count, key pointer, then time, whereas a phys prologue declaration puts
+time first. Reordering the six prologue-based calls to match the definition
+compiled but changed the USA REL hash; that experiment was reverted. Objdiff
+reported a 96.49% match for `fn_1_E2DCC`: six identical `lfs f1, 0x20(r29)`
+loads moved from before the corresponding integer argument loads to after
+them. A second variant using a local zero-valued time produced a 94.38% `.text`
+match and was also reverted. A byte-matching portable reconstruction of those
+calls remains open; changing the interface must not rely on a compiler-diff
+device to force the load order.
+
+The shared declarations now allow `fn_1_DD890` to compile under the phys TU
+prologue, retiring its `noprologue` isolation. The generated USA unit retains
+its GC/1.3.2 profile and matches after rekeying five compiler-local literal
+bindings by their measured section locations; the underlying pool targets
+are unchanged. Japan and PAL use their prior retail coverage for this unit.
+This is one fewer isolated block, not a build-unit or pool-map retirement.
+All three regional builds and their sixteen linked hashes pass, with zero lint
+findings.
+
+### Customize prologue reconciliation
+
+Ten already-matched blocks now use their existing TU prologues instead of
+independent `noprologue` declarations: `fn_3_5070`, `fn_3_5500`, `fn_3_6270`,
+`fn_3_6AC4`, and `fn_3_7360` in `_prolog.c`; `fn_3_1C278`, `fn_3_1C8D0`,
+and `fn_3_29508` in `toolkit_b.c`; and `fn_3_104C4` and `fn_3_10B68` in
+`emb_paste_editor.c`. Their production compiler profiles and ownership are
+unchanged. The USA compiler-object comparisons retain all ten retail matches;
+the two editor blocks also match the Japan and PAL retail objects. The other
+eight units remain USA-only. Five compiler-local pool keys in `fn_3_29508`
+were rekeyed by measured object location, without changing their targets.
+All three regional linked builds and sixteen hashes pass, with zero lint
+findings. No build units, pool mappings, or data imports were retired.
+
+### Title operation declaration reconciliation
+
+`fn_8_6A70` now uses the existing scalar view of `lbl_801A63C0` rather
+than a one-field struct. The USA symbol map describes the object as four
+bytes; the generated function matches retail in all three regions. This
+clears the first whole-file redeclaration conflict in `title/operation.c`,
+but does not collapse a unit. Five unused `fn_1_48140` declarations that
+disagreed with its `void fn_1_48140(int)` definition in `main_rel/bitmap.c`
+were then removed. The five affected USA functions still match retail in
+objdiff. Five unused declarations of `fn_8_69D8` that conflicted with its
+`void fn_8_69D8(void)` definition were removed from the same blocks, followed
+by five unused conflicting declarations of `fn_8_6C50`. The same USA blocks
+again match their retail objects. The next whole-file conflict is a duplicated
+`fzgx_pool_prime1` scaffolding definition, not a recovered game interface. Its
+elimination needs literal-pool and object evidence; no unit was merged.
+
+### SDK declaration pruning
+
+Pruned 111 unused declarations and helpers from twelve standalone CARD and
+DVD sources. `decl_prune.py` compiled each original and candidate with the
+unit's production settings for its supported regions and compared sections,
+relocations and defined symbols before accepting the change. The three linked
+regional builds and sixteen hashes pass; lint reports zero findings. This is
+declaration cleanup, not a claimed TU merge or a new retail function match.
+The pruner now attaches same-line comments to their declarations, preserving
+lint annotations on surviving SDK asynchronous state instead of moving them
+to the previous declaration or dropping them.
+
+### EXI2 control-pointer type
+
+`lbl_801A6678` is now a native pointer to `EXI2Control`, shared between its
+definition and the EXI2 consumer rather than represented by an eight-byte
+one-pointer-plus-zero synthetic record. The generated USA object contains a
+four-byte `.sdata` symbol and an `R_PPC_ADDR32` relocation to `lbl_801A6398`;
+the existing eight-byte split retains its four-byte zero tail. Production
+object relocation scans in all three regions found twelve direct references
+per region, all from `exi2.c` and all at addend zero. The 17 functions in
+that object match their regional retail objects; all three regional builds,
+sixteen hashes per region, and lint pass. The obsolete regeneration record
+was removed so a future import replay cannot replace the typed pointer. The
+data definition is compiled for USA only; Japan and PAL retain their retail
+data. The data split and its original TU ownership remain unresolved; this
+is type recovery, not a data-unit retirement.
+
+The adjacent `lbl_801A6680` is likewise a native byte pointer, initialized to
+`lbl_801A6E18`, instead of a synthetic pointer-plus-zero record. Its consumer
+reads and writes a byte through that pointer. The target is now declared as a
+byte in `exi2.c` rather than relying on a byte view of a `u32`; MWCC retains
+the following `.sbss` symbols at offsets 4 and 8 in all regions. The USA data
+object contains a four-byte `.sdata` symbol with an `R_PPC_ADDR32` relocation
+to `lbl_801A6E18`; its eight-byte split still reserves the zero tail. Production
+relocation scans find five addend-zero references to the pointer in the EXI2
+object in each region. All 17 EXI2 functions match each regional retail object,
+all three regional builds and their sixteen hashes pass, and lint reports zero
+findings. USA builds the pointer definition; Japan and PAL retain retail data.
+The old regeneration record was removed, but the data split remains separate.
+
+An ownership probe appended both native definitions after the EXI2 functions
+under the USA GC/1.2.5 production profile. The unannotated definitions preserved
+the complete `.text` bytes and text relocation tuples, but MWCC placed the
+second pointer at `.sdata+4`; retail requires `.sdata+8`. Explicitly aligning
+both pointers to eight bytes yielded offsets 0 and 8 with the expected two
+relocations and still preserved the code, but the available retail evidence
+does not establish that alignment as original source rather than split-induced
+placement. The probe was not landed; both data units and their measured split
+boundaries remain in place, and the regional retail data fallbacks are intact.
+
+### Movie data-import provenance reconciliation
+
+Two saved import records named standalone sources that no longer exist:
+`lbl_12_bss_4E40` is defined as a typed 32-byte callback table by
+`mpv_cdec.c`, and `lbl_12_bss_BA0` is defined as a four-byte pointer by
+`dct_ver.c`. Their existing USA splits belong to those code units, and each
+regional production object defines the corresponding symbol. Removed only the
+two obsolete regeneration records; this does not transfer data, create new
+function matches, or retire units. The neighboring `lbl_12_bss_4E78` import
+and its related records are unchanged.
+
+The same audit found three saved rumble imports still pointing to the removed
+`rel/main_rel/data/lbl_1_bss_7F028.c`: `lbl_1_bss_7F02C`, `lbl_1_bss_7F03C`,
+and `lbl_1_bss_7F04C`. The existing USA `rumble.c` object defines them at
+`.bss` offsets 4, 20 and 36 with sizes 16, 16 and 4 respectively, within its
+already-owned `0x7F028..0x7F050` split. All eight USA functions match the
+retail object; Japan and PAL retain retail coverage for this unit. Removed the
+three obsolete import records only; no data or build unit moved in this batch.
+All three regional builds and sixteen hashes pass, with zero lint findings.
 
 ### `spline.c` was three TUs: `spline.c`, `spline_b.c`, `spline_c.c`
 

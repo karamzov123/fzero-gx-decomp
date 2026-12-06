@@ -498,7 +498,7 @@ const f64 fzgx_pool_fzgx_camera_half[1] = {0.5};
 /* look point: matrix A applied to (0, 0, -10) */
 #define camera_update_look(cam) { \
     /* Read the scale before the locked-cache matrix column. */ \
-    dist = *(volatile f32 *)fzgx_pool_fzgx_camera_distance; \
+    dist = *(f32 *)fzgx_pool_fzgx_camera_distance; \
     /* Preserve locked-cache matrix access order. */ \
     x = mathutilDataV->mtxA[0][2]; \
     x = x * dist + mathutilData->mtxA[0][3]; \
@@ -697,7 +697,7 @@ void fn_1_8D08(fn_1_8D08_Camera *cam, f32 arg1) {
         {
             f32 look_z;
             /* Read the scale before the locked-cache matrix column. */
-            dist = *(volatile f32 *)fzgx_pool_fzgx_camera_distance;
+            dist = *(f32 *)fzgx_pool_fzgx_camera_distance;
             /* Preserve locked-cache matrix access order. */
             x = mathutilDataV->mtxA[0][2];
             x = x * dist + mathutilData->mtxA[0][3];
@@ -1152,11 +1152,11 @@ v->z = z;
 }
 static inline void trans90(V90 *v) {
 struct { u32 value; } fzgx_lc;
-f32 x = *(f32 *)&v->x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
+f32 x = *(f32 *)&v->x;
 f32 y = v->y;
 f32 z = v->z;
 fzgx_lc.value = LC_BASE;
-((f32 *)fzgx_lc.value)[3] = x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
+((f32 *)fzgx_lc.value)[3] = x;
 ((volatile f32 *)fzgx_lc.value)[7] = y;  /* fzgx-allow: S2 volatile view keeps the verified load order */
 ((volatile f32 *)fzgx_lc.value)[11] = z;  /* fzgx-allow: S2 volatile view keeps the verified load order */
 }

@@ -534,7 +534,7 @@ extern f32 lbl_1_rodata_49C;
 extern f32 lbl_1_bss_10C0[6];
 
 // Marks the camera state active, accumulates a position delta, and tracks the highest value.
-void live_camera_set_shake(s32 value, const f32 *delta) {
+void live_camera_set_shake(s32 value, f32 *delta) {
     LiveCamera *state;
 
     if (live_camera == 0) {
@@ -640,7 +640,7 @@ extern f32 lbl_1_bss_10C0[6];
 extern GameCameraEntry *game_camera_entries;  // array of 0x1FC-byte records
 
 // Updates the selected camera state with a movement delta and tracks its highest value.
-void game_camera_set_shake(s16 index, s16 mode, s32 value, const f32 *delta) {
+void game_camera_set_shake(s16 index, s16 mode, s32 value, f32 *delta) {
     GameCameraEntry *camera;
 
     if (index < 0) {

@@ -56,7 +56,11 @@ def items(text):
                         and '=' not in head.split('{')[0]:
                     out.append((start, i + 1, 'fn')); start = i + 1
         elif c == ';' and depth == 0:
-            out.append((start, i + 1, 'decl')); start = i + 1
+            end = i + 1
+            comment = re.match(r'[ \t]*(?://[^\n]*|/\*[^\n]*?\*/)', text[end:])
+            if comment:
+                end += comment.end()
+            out.append((start, end, 'decl')); start = end; i = end - 1
         i += 1
     if text[start:].strip():
         out.append((start, n, 'tail'))

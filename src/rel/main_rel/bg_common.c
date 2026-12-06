@@ -1943,11 +1943,7 @@ void fn_1_105AB8(u8 *base, s32 value) {
 /* fzgx:begin fn_1_105BD8 */
 #include "psvec.h"
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
+#include "game/vec3.h"
 
 extern void fn_1_681C(u8);
 extern void fn_1_6914(u8, u32 *);
@@ -2141,11 +2137,7 @@ void fn_1_105CC8(Fn106084Entry *entry, Fn106084Slot *p, Color col, Color col2, f
 /* fzgx:begin fn_1_106084 */
 #include "psvec.h"
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
+#include "game/vec3.h"
 
 typedef struct {
     Vec3 unk_0;
@@ -2255,19 +2247,10 @@ static inline f32 dist_sq(Vec3 *a, Vec3 *b) {
     return dx;
 }
 
-/* the cross product of bg_common.c fn_1_108128, copied verbatim */
+/* the cross product, the engine mathutil kernel retail inlines here */
+#include "mathutil_vec_cross_prod.h"
 static inline void cross(Vec3 *a, Vec3 *b, Vec3 *axb) {
-    f32 ax = a->x, ay = a->y, az = a->z;
-    f32 bx = *(f32 *)&b->x, by = b->y, bz = b->z;  /* fzgx-allow: S2 volatile view keeps the verified load order */
-    f32 nx = ay * bz;
-    f32 ny = az * bx;
-    f32 nz = ax * by;
-    nx -= az * by;
-    ny -= ax * bz;
-    nz -= ay * bx;
-    axb->x = nx;
-    axb->y = ny;
-    axb->z = nz;
+    mathutil_vec_cross_prod(a, b, axb);
 }
 
 /* the body of fn_1_105BD8, which retail inlines here */
