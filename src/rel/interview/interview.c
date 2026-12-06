@@ -114554,7 +114554,7 @@ void fn_17_50F0(void) {
     if (lbl_17_bss_FA__fzgx_offset_4A > -1) {
         lbl_17_bss_FA__fzgx_offset_4A--;
     }
-    if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+    if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
         ADXT_Stop((void *)lbl_1_bss_6EAD0->second);
         switch (lbl_17_bss_FA__fzgx_offset_3A - 2) {
         case 2:
@@ -114618,7 +114618,7 @@ void fn_17_50F0(void) {
             break;
         }
     }
-    if ((lbl_1_bss_9F8.unk_8 >> 9) & 1) {
+    if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
         fn_17_71C0(&lbl_17_bss_60);
     }
     if (lbl_17_bss_FA__fzgx_offset_4A == 0) {

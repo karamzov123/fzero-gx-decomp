@@ -105,6 +105,8 @@ void fn_1_1138C(Cam *c)
 /* fzgx:end fn_1_1138C */
 
 /* fzgx:begin fn_1_11C08 */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 #include "dolphin/hw_regs.h"
 
 typedef struct {
@@ -158,10 +160,10 @@ void fn_1_11C08(fn_1_11C08_Camera *cam) {
     u32 buf;
 
     if (cam->unk_0 == 3 && fn_1_40BB4() == 0) {
-        if ((lbl_1_bss_9F8.unk_A >> 1) & 1) {
+        if ((lbl_1_bss_9F8[0].pressed.analog >> 1) & 1) {
             cam->unk_14++;
         }
-        if (lbl_1_bss_9F8.unk_A & 1) {
+        if (lbl_1_bss_9F8[0].pressed.analog & 1) {
             cam->unk_14--;
         }
         if (cam->unk_14 > 8) {
@@ -192,6 +194,8 @@ void fn_1_11C08(fn_1_11C08_Camera *cam) {
 /* fzgx:end fn_1_11C08 */
 
 /* fzgx:begin fn_1_11544 */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 #include "mathutil_lc.h"
 /* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 89 disassembly lines (live_camera/fn_1_11544.c) */
 #pragma fp_contract off
@@ -242,10 +246,10 @@ void fn_1_11544(LiveCam *cam) {
     u32 sp_10;
 
     if (cam->unk_0 == 3 && fn_1_40BB4() == 0) {
-        if ((lbl_1_bss_9F8.unk_A >> 1) & 1) {
+        if ((lbl_1_bss_9F8[0].pressed.analog >> 1) & 1) {
             cam->unk_14++;
         }
-        if (lbl_1_bss_9F8.unk_A & 1) {
+        if (lbl_1_bss_9F8[0].pressed.analog & 1) {
             cam->unk_14--;
         }
         if (cam->unk_14 > 5) {

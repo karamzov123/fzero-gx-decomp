@@ -4228,7 +4228,7 @@ void fn_3_118BC(void) {
 
     fn_3_11A38();
     /* lbl_1_bss_9F8 is four 0x14-byte pad records; step over the button words (10 u16 per record). */
-    p = &lbl_1_bss_9F8.unk_8;
+    p = &lbl_1_bss_9F8[0].pressed.buttons;
     if (PAD_BIT(p[lbl_3_bss_7EDD8.unk_14 * 10], 4) || PAD_BIT(p[lbl_3_bss_7EDD8.unk_14 * 10], 9)) {
         fn_1_A2D84(0xa9010200);
         lbl_3_bss_7EDD8.unk_C = lbl_3_bss_7EDD8.unk_10;

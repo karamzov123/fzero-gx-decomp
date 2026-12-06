@@ -4413,7 +4413,7 @@ void fn_1_AA6D8(u8 kind, u8 slot, DriverParam *param) {
 /* VIEWS */
 #define lbl_1_bss_718B2 (*(u8 *)&lbl_1_bss_718B2)
 static inline int fn_1_AAB98_confirm(void) {
-    if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+    if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
         fn_1_A2DC4(0xA9011100);
         return 1;
     }
@@ -4497,7 +4497,7 @@ static inline void fn_1_AAB98_commit(void) {
 void fn_1_AAB98(void) {
     u8 idx;
     int active;
-    Obj_1_bss_9F8 *input;
+    GamePad *input;
 
     idx = lbl_1_bss_718B1;
     active = 0;
@@ -4513,11 +4513,11 @@ void fn_1_AAB98(void) {
         lbl_1_bss_77308 = 1;
         lbl_1_bss_718B2 = 0;
     } else if (lbl_1_bss_77308 == 0) {
-        input = &lbl_1_bss_9F8;
-        if (((input->unk_10 & 1) || (input->unk_12 & 1)) && lbl_1_bss_718B2 == 1) {
+        input = &lbl_1_bss_9F8[0];
+        if (((input->repeat.buttons & 1) || (input->repeat.analog & 1)) && lbl_1_bss_718B2 == 1) {
             fn_1_A2DC4(0xA9011300);
             lbl_1_bss_718B2 = 0;
-        } else if ((((input->unk_10 >> 1) & 1) || ((lbl_1_bss_9F8.unk_12 >> 1) & 1)) &&
+        } else if ((((input->repeat.buttons >> 1) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 1) & 1)) &&
                    lbl_1_bss_718B2 == 0) {
             fn_1_A2DC4(0xA9011300);
             lbl_1_bss_718B2 = 1;
@@ -4847,20 +4847,20 @@ void fn_1_AB64C(MemcardArg *arg) {
 
     if ((arg->unk_2A & 1) == 0) {
         state = (MemcardState *)arg->unk_24;
-        if ((PAD_BIT(lbl_1_bss_9F8.unk_10, 0) != 0 ||
-             PAD_BIT(lbl_1_bss_9F8.unk_12, 0) != 0) &&
+        if ((PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 0) != 0 ||
+             PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 0) != 0) &&
             state->unk_1 == 1) {
             fn_1_A2DC4(DATA_A9011300);
             state->unk_1 = 0;
         /* Volatile prevents the compiler from reusing the first status read. */
-        } else if ((PAD_BIT(lbl_1_bss_9F8.unk_10, 1) != 0 ||
-                    PAD_BIT(lbl_1_bss_9F8.unk_12, 1) != 0) &&
+        } else if ((PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 1) != 0 ||
+                    PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 1) != 0) &&
                    state->unk_1 == 0) {
             fn_1_A2DC4(DATA_A9011300);
             state->unk_1 = 1;
         }
 
-        if (PAD_BIT(lbl_1_bss_9F8.unk_8, 8) != 0) {
+        if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) != 0) {
             fn_1_A2DC4(DATA_A9011100);
             value = 1;
         } else {
@@ -5009,19 +5009,19 @@ MemcardState *state;
 s32 value;
 if ((arg->unk_2A & 1) == 0) {
 state = (MemcardState *)arg->unk_24;
-if (((((Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8)->unk_10 & 1) != 0 ||
-(((Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8)->unk_12 & 1) != 0) &&
+if (((((Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8[0])->unk_10 & 1) != 0 ||
+(((Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8[0])->unk_12 & 1) != 0) &&
 state->unk_1 == 1) {
 fn_1_A2DC4(0xA9011300 );
 state->unk_1 = 0;
 /* Volatile prevents the compiler from reusing the first status read. */
-} else if ((((*((u16 *)&((Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8)->unk_10) >> 1) & 1) != 0 ||
-((((Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8)->unk_12 >> 1) & 1) != 0) &&
+} else if ((((*((u16 *)&((Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8[0])->unk_10) >> 1) & 1) != 0 ||
+((((Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8[0])->unk_12 >> 1) & 1) != 0) &&
 state->unk_1 == 0) {
 fn_1_A2DC4(0xA9011300 );
 state->unk_1 = 1;
 }
-if (((((Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8)->unk_8 >> 8) & 1) != 0) {
+if (((((Obj_1_bss_9F8_fn_1_ABB4C *)&lbl_1_bss_9F8[0])->unk_8 >> 8) & 1) != 0) {
 fn_1_A2DC4(0xA9011100 );
 value = 1;
 } else {
@@ -5769,7 +5769,7 @@ void fn_1_AD264(CardTask *a)
         a->unk_24->unk_08 &= ~0x200;
         if (a->unk_24->unk_08 & 0x8000) {
             a->unk_03 = 2;
-        } else if (PAD_BIT(lbl_1_bss_9F8.unk_8, 8) && (a->unk_24->unk_08 & 0x800)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) && (a->unk_24->unk_08 & 0x800)) {
             a->unk_03 = 12;
             a->unk_24->unk_08 &= ~0x800;
             a->unk_24->unk_08 &= ~2;
@@ -5777,9 +5777,9 @@ void fn_1_AD264(CardTask *a)
             a->unk_2A &= ~4;
             a->unk_08 = -1;
             a->unk_0A = -1;
-        } else if (PAD_BIT(lbl_1_bss_9F8.unk_8, 8)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
             a->unk_03 = 2;
-        } else if (PAD_BIT(lbl_1_bss_9F8.unk_8, 11) && !((*(CardMgr **)&a->unk_24)->unk_08 & 2)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11) && !((*(CardMgr **)&a->unk_24)->unk_08 & 2)) {
             if (a->unk_0C != 0) {
                 while (CARDUnmount(a->unk_00) == -1) {
                 }
@@ -5821,7 +5821,7 @@ void fn_1_AD264(CardTask *a)
                     lbl_1_bss_718B1 = 1;
                 }
             }
-        } else if (PAD_BIT(lbl_1_bss_9F8.unk_8, 10) && (a->unk_24->unk_08 & 0x400)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 10) && (a->unk_24->unk_08 & 0x400)) {
             a->unk_03 = 5;
             a->unk_24->unk_08 &= ~0x400;
             a->unk_24->unk_08 |= 0x200;
@@ -5837,7 +5837,7 @@ void fn_1_AD264(CardTask *a)
             a->unk_02 = 0xFE;
             break;
         }
-        if (PAD_BIT(lbl_1_bss_9F8.unk_8, 8)) {
+        if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
             a->unk_02 = 0xFE;
         }
         break;
@@ -6546,7 +6546,7 @@ void fn_1_AD264(CardTask *a)
             a->unk_2A &= ~4;
             lbl_1_bss_772C8[0] = 0;
             lbl_1_bss_718B8 = 1;
-        } else if (PAD_BIT(lbl_1_bss_9F8.unk_8, 8)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
             lbl_1_bss_718B4 = a->unk_24->unk_04;
             fn_1_46B4(lbl_801A6410, (u32)(*(CardMgr * *)&a->unk_24), ("memcard.c"), 1004);
             a->unk_24 = 0;
@@ -6630,8 +6630,8 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
                 if (arg0->unk_24->unk_8 & 0x8000) {
                     arg0->unk_3 = 0x15;
                 } else {
-                    Obj_1_bss_9F8 *dvd = &lbl_1_bss_9F8;
-                    if (((dvd->unk_8 >> 8) & 1) && (arg0->unk_24->unk_8 & 0x800)) {
+                    GamePad *dvd = &lbl_1_bss_9F8[0];
+                    if (((dvd->pressed.buttons >> 8) & 1) && (arg0->unk_24->unk_8 & 0x800)) {
                         arg0->unk_3 = 0xC;
                         arg0->unk_24->unk_8 &= ~0x800;
                         arg0->unk_24->unk_8 &= ~0x2;
@@ -6639,12 +6639,12 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
                         arg0->unk_2A &= ~0x4;
                         arg0->unk_8 = -1;
                         arg0->unk_A = -1;
-                    } else if ((dvd->unk_8 >> 8) & 1) {
-                        if ((dvd->unk_8 >> 8) & 1)
+                    } else if ((dvd->pressed.buttons >> 8) & 1) {
+                        if ((dvd->pressed.buttons >> 8) & 1)
                             arg0->unk_3 = 0x15;
                         else
                             arg0->unk_3 = 0x20;
-                    } else if (((dvd->unk_8 >> 11) & 1) && (arg0->unk_24->unk_8 & 2) == 0) {
+                    } else if (((dvd->pressed.buttons >> 11) & 1) && (arg0->unk_24->unk_8 & 2) == 0) {
                         if (arg0->unk_5 == 3 && arg0->unk_C != 0) {
                             do {
                                 res = CARDUnmount(arg0->unk_0);
@@ -6667,7 +6667,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
                         arg0->unk_8 = -1;
                         arg0->unk_A = -1;
                         arg0->unk_2A &= ~0x4;
-                    } else if (((dvd->unk_8 >> 10) & 1) && (arg0->unk_24->unk_8 & 0x400)) {
+                    } else if (((dvd->pressed.buttons >> 10) & 1) && (arg0->unk_24->unk_8 & 0x400)) {
                         arg0->unk_3 = 5;
                         arg0->unk_24->unk_8 &= ~0x400;
                         arg0->unk_24->unk_8 |= 0x200;
@@ -6681,7 +6681,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
             case 21:
                 if (arg0->unk_24->unk_8 & 0x8000)
                     arg0->unk_2 = 0xFE;
-                else if ((lbl_1_bss_9F8.unk_8 >> 8) & 1)
+                else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1)
                     arg0->unk_2 = 0xFE;
                 break;
 
@@ -6823,7 +6823,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
             }
 
             case 22:
-                if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+                if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
                     arg0->unk_3 = 0x15;
                     arg0->unk_24->unk_4 = -0x79;
                 }
@@ -7117,10 +7117,10 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
                 if (arg0->unk_24->unk_8 & 0x8000) {
                     arg0->unk_3 = 2;
                 } else {
-                    Obj_1_bss_9F8 *dvd = &lbl_1_bss_9F8;
-                    if ((dvd->unk_8 >> 8) & 1) {
+                    GamePad *dvd = &lbl_1_bss_9F8[0];
+                    if ((dvd->pressed.buttons >> 8) & 1) {
                         arg0->unk_3 = 2;
-                    } else if (((dvd->unk_8 >> 11) & 1) && (arg0->unk_24->unk_8 & 2) == 0) {
+                    } else if (((dvd->pressed.buttons >> 11) & 1) && (arg0->unk_24->unk_8 & 2) == 0) {
                         if (arg0->unk_5 == 3 && arg0->unk_C != 0) {
                             do {
                                 res = CARDUnmount(arg0->unk_0);
@@ -7143,7 +7143,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
                         arg0->unk_8 = -1;
                         arg0->unk_A = -1;
                         arg0->unk_2A &= ~0x4;
-                    } else if (((dvd->unk_8 >> 10) & 1) && (arg0->unk_24->unk_8 & 0x400)) {
+                    } else if (((dvd->pressed.buttons >> 10) & 1) && (arg0->unk_24->unk_8 & 0x400)) {
                         arg0->unk_3 = 5;
                         arg0->unk_24->unk_8 &= ~0x400;
                         arg0->unk_24->unk_8 |= 0x200;
@@ -7157,7 +7157,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
             case 2:
                 if (arg0->unk_24->unk_8 & 0x8000)
                     arg0->unk_2 = 0xFE;
-                else if ((lbl_1_bss_9F8.unk_8 >> 8) & 1)
+                else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1)
                     arg0->unk_2 = 0xFE;
                 break;
 
@@ -7432,7 +7432,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
                     arg0->unk_2A &= ~0x4;
                     lbl_1_bss_772C8[0] = 0;
                     lbl_1_bss_718B8 = 1;
-                } else if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+                } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
                     lbl_1_bss_718B4 = arg0->unk_24->unk_4;
                     fn_1_46B4((u32)lbl_801A6410, (u32)arg0->unk_24, "memcard.c", 1004);
                     arg0->unk_24 = 0;
@@ -7490,7 +7490,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
         }
         if (arg0->unk_24->unk_8 & 0x8000) {
             arg0->unk_3 = 0x15;
-        } else if (PAD_BIT(lbl_1_bss_9F8.unk_8, 8) && (arg0->unk_24->unk_8 & 0x800)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) && (arg0->unk_24->unk_8 & 0x800)) {
             arg0->unk_3 = 0xc;
             arg0->unk_24->unk_8 &= ~0x800;
             arg0->unk_24->unk_8 &= ~2;
@@ -7506,7 +7506,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
             } else if (((B03CC_Work *)*(void **)((u8 *)arg0 + 0x24))->unk_4 == -13) {
                 arg0->unk_a = 0x16;
                 arg0->unk_24->unk_8 &= ~2;
-                if (PAD_BIT(lbl_1_bss_9F8.unk_8, 11)) {
+                if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11)) {
                     if (arg0->unk_5 == 3 && arg0->unk_C != 0) {
                         B03CC_Work *wA;
                         while (CARDUnmount(arg0->unk_0) == -1) {
@@ -7534,29 +7534,29 @@ void fn_1_B03CC(B03CC_State *arg0) {
                         lbl_1_bss_718B1 = 1;
                     }
                 }
-                if ((PAD_BIT(lbl_1_bss_9F8.unk_8, 10)) && (arg0->unk_24->unk_8 & 0x400)) {
+                if ((PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 10)) && (arg0->unk_24->unk_8 & 0x400)) {
                     arg0->unk_3 = 5;
                     arg0->unk_24->unk_8 &= ~0x400;
                     arg0->unk_24->unk_8 |= 0x200;
                     arg0->unk_2A &= ~4;
                     arg0->unk_2A |= 0x10;
                 }
-                if (PAD_BIT(lbl_1_bss_9F8.unk_8, 8)) {
+                if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
                     arg0->unk_3 = 0x15;
                 }
             } else {
                 arg0->unk_a = 0xe;
-                if (PAD_BIT(lbl_1_bss_9F8.unk_8, 8)) {
+                if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
                     arg0->unk_3 = 0x15;
                 }
             }
-        } else if (PAD_BIT(lbl_1_bss_9F8.unk_8, 8)) {
-            if (PAD_BIT(lbl_1_bss_9F8.unk_8, 8)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
                 arg0->unk_3 = 0x15;
             } else {
                 arg0->unk_3 = 0x20;
             }
-        } else if ((PAD_BIT(lbl_1_bss_9F8.unk_8, 11)) && (((B03CC_Work *)*(void **)((u8 *)arg0 + 0x24))->unk_8 & 2) == 0) {
+        } else if ((PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11)) && (((B03CC_Work *)*(void **)((u8 *)arg0 + 0x24))->unk_8 & 2) == 0) {
             if (arg0->unk_5 == 3 && arg0->unk_C != 0) {
                 B03CC_Work *wB;
                 while (CARDUnmount(arg0->unk_0) == -1) {
@@ -7583,7 +7583,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
             } else if ((u8 *)arg0 == slot0 + 0xa0) {
                 lbl_1_bss_718B1 = 1;
             }
-        } else if ((PAD_BIT(lbl_1_bss_9F8.unk_8, 10)) && (((B03CC_Work *)*(void **)((u8 *)arg0 + 0x24))->unk_8 & 0x400)) {
+        } else if ((PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 10)) && (((B03CC_Work *)*(void **)((u8 *)arg0 + 0x24))->unk_8 & 0x400)) {
             arg0->unk_3 = 5;
             ((B03CC_Work *)*(void **)((u8 *)arg0 + 0x24))->unk_8 &= ~0x400;
             ((B03CC_Work *)*(void **)((u8 *)arg0 + 0x24))->unk_8 |= 0x200;
@@ -7607,7 +7607,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
         }
         if (arg0->unk_24->unk_8 & 0x8000) {
             arg0->unk_2 = 0xfe;
-        } else if (PAD_BIT(lbl_1_bss_9F8.unk_8, 8)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
             arg0->unk_2 = 0xfe;
         }
         break;
@@ -7771,7 +7771,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
             if (flag != 0) {
                 arg0->unk_3 = 0x20;
             }
-        } else if (PAD_BIT(lbl_1_bss_9F8.unk_8, 8)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
             arg0->unk_3 = 0x15;
         }
         arg0->unk_24->unk_4 = -121;
@@ -8116,7 +8116,7 @@ void fn_1_B03CC(B03CC_State *arg0) {
                 lbl_1_bss_772C8[0] = 0;
                 lbl_1_bss_718B8 = 1;
             }
-        } else if (PAD_BIT(lbl_1_bss_9F8.unk_8, 8)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
             lbl_1_bss_718B4 = arg0->unk_24->unk_4;
             fn_1_46B4((u32)lbl_801A6410, (u32)(arg0->unk_24), "memcard.c", 0x3ec);
             arg0->unk_24 = 0;
@@ -8173,14 +8173,14 @@ void fn_1_B171C(void *arg0) {
  break;
  case 1: {
  u32 flags;
- Obj_1_bss_9F8 *input;
+ GamePad *input;
  p->unk_24->unk_8 &= ~0x200;
  flags = p->unk_24->unk_8;
  if (flags & 0x8000) p->unk_3 = 27;
  else {
- input = &lbl_1_bss_9F8;
- if ((input->unk_8 >> 8) & 1) p->unk_3 = 27;
- else if (((input->unk_8 >> 11) & 1) && !(flags & 2)) {
+ input = &lbl_1_bss_9F8[0];
+ if ((input->pressed.buttons >> 8) & 1) p->unk_3 = 27;
+ else if (((input->pressed.buttons >> 11) & 1) && !(flags & 2)) {
  if (p->unk_5 == 3 && p->unk_C != 0) {
  do {} while (CARDUnmount(p->unk_0) == -1);
  fn_1_46B4(lbl_801A6410, (u32)p->unk_C, "memcard.c", 0x152E);
@@ -8191,7 +8191,7 @@ void fn_1_B171C(void *arg0) {
  else p->unk_3 = p->unk_5;
  p->unk_8 = -1; p->unk_A = -1; p->unk_2A &= ~4;
  /* The alternate action resamples the live input rather than using the earlier snapshot. */
- } else if ((((Obj_1_bss_9F8 *)input)->unk_8 >> 10) & 1) {
+ } else if ((((GamePad *)input)->pressed.buttons >> 10) & 1) {
  /* Fetch the current card-state pointer when processing the newly sampled action. */
  if (((CardContext *)p)->unk_24->unk_8 & 0x400) {
  p->unk_3 = 5; p->unk_24->unk_8 &= ~0x400; p->unk_24->unk_8 |= 0x200;
@@ -8204,7 +8204,7 @@ void fn_1_B171C(void *arg0) {
  }
  case 27:
  if (p->unk_24->unk_8 & 0x8000) p->unk_2 = 254;
- else if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) p->unk_2 = 254;
+ else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) p->unk_2 = 254;
  break;
  case 3:
  if (p->unk_1 == -127) {
@@ -8264,7 +8264,7 @@ void fn_1_B171C(void *arg0) {
  }
  break;
  case 22:
- if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) { p->unk_3 = 27; p->unk_24->unk_4 = -121; }
+ if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) { p->unk_3 = 27; p->unk_24->unk_4 = -121; }
  break;
  case 7:
  switch (p->unk_24->unk_4) {
@@ -8369,7 +8369,7 @@ void fn_1_B171C(void *arg0) {
  fn_1_46B4(lbl_801A6410, (u32)p->unk_24, "memcard.c", 0x3EC);
  reset_context(p);
  }
- } else if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+ } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
  lbl_1_bss_718B4 = p->unk_24->unk_4;
  fn_1_46B4(lbl_801A6410, (u32)p->unk_24, "memcard.c", 0x3EC);
  reset_context(p);
@@ -8495,8 +8495,8 @@ void fn_1_B277C(UnkCtx_1_B277C *ctx) {
             if ((w->unk_08 & 0x8000) != 0) {
                 ctx->unk_03 = 0x1b;
             } else {
-                Obj_1_bss_9F8 *s9 = &lbl_1_bss_9F8;
-                u32 t9 = (u16)(s9->unk_8);
+                GamePad *s9 = &lbl_1_bss_9F8[0];
+                u32 t9 = (u16)(s9->pressed.buttons);
                 if ((PAD_BIT(t9, 8)) != 0) {
                 ctx->unk_03 = 0x1b;
             } else if ((PAD_BIT(t9, 11)) != 0 && (w->unk_08 & 2) == 0) {
@@ -8528,7 +8528,7 @@ void fn_1_B277C(UnkCtx_1_B277C *ctx) {
                 } else if ((void *)ctx == &lbl_1_bss_716C8[1]) {
                     lbl_1_bss_718B1 = 1;
                 }
-            } else if (((s9->unk_8 >> 10) & 1) != 0) {
+            } else if (((s9->pressed.buttons >> 10) & 1) != 0) {
                 UnkWork_1_B277C *w3 = ctx->unk_24;
                 if ((w3->unk_08 & 0x400) != 0) {
                     ctx->unk_03 = 5;
@@ -8698,7 +8698,7 @@ void fn_1_B277C(UnkCtx_1_B277C *ctx) {
                 if (flag != 0) {
                     ctx->unk_03 = 0x1b;
                 }
-            } else if (((lbl_1_bss_9F8.unk_8 >> 8) & 1) != 0) {
+            } else if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) != 0) {
                 ctx->unk_03 = 0x1b;
             }
             ctx->unk_24->unk_04 = -0x79;
@@ -9093,7 +9093,7 @@ rec = ctx->unk_24->unk_DC + ctx->unk_2D * 0x30 - 0x30;
                     lbl_1_bss_772C8[0] = 0;
                     lbl_1_bss_718B8 = 1;
                 }
-            } else if (((lbl_1_bss_9F8.unk_8 >> 8) & 1) != 0) {
+            } else if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) != 0) {
                 lbl_1_bss_718B4 = ctx->unk_24->unk_04;
                 fn_1_46B4(lbl_801A6410, (u32)(*(UnkWork_1_B277C * *)&ctx->unk_24), "memcard.c", 0x3ec);
                 ctx->unk_24 = 0;
@@ -9129,7 +9129,7 @@ void fn_1_B38F4(int unused, void *ptr) {
 /* VIEWS */
 /* VIEWS */
 void fn_1_B3900(u8 *arg0) {
-    Obj_1_bss_9F8 *global;
+    GamePad *global;
     u8 *state;
     u32 f;
 
@@ -9152,10 +9152,10 @@ void fn_1_B3900(u8 *arg0) {
         if (f & 0x8000) {
             arg0[3] = 0x1E;
         } else {
-            global = (Obj_1_bss_9F8 *)(u32)&lbl_1_bss_9F8;
-            if (((u16)global->unk_8 >> 8) & 1) {
+            global = (GamePad *)(u32)&lbl_1_bss_9F8[0];
+            if (((u16)global->pressed.buttons >> 8) & 1) {
                 arg0[3] = 0x1E;
-        } else if ((((u16)global->unk_8 >> 11) & 1) && !(f & 2)) {
+        } else if ((((u16)global->pressed.buttons >> 11) & 1) && !(f & 2)) {
             if (((arg0)[5]) == 3 && *(u32 *)(arg0 + 0xC) != 0) {
                 while (CARDUnmount(((arg0)[0])) == -1) {
                 }
@@ -9182,7 +9182,7 @@ void fn_1_B3900(u8 *arg0) {
                 lbl_1_bss_718B1 = 1;
             }
             }
-        } else if (((((Obj_1_bss_9F8 *)(u32)&lbl_1_bss_9F8)->unk_8 >> 10) & 1) && (*(u32 *)((state = (u8 *)*(u32 *)(arg0 + 0x24)) + 8) & 0x400)) {
+        } else if (((((GamePad *)(u32)&lbl_1_bss_9F8[0])->pressed.buttons >> 10) & 1) && (*(u32 *)((state = (u8 *)*(u32 *)(arg0 + 0x24)) + 8) & 0x400)) {
             arg0[3] = 5;
             *(u32 *)(*(u8 **)(arg0 + 0x24) + 8) &= ~0x400;
             *(u32 *)(*(u8 **)(arg0 + 0x24) + 8) |= 0x200;
@@ -9197,7 +9197,7 @@ void fn_1_B3900(u8 *arg0) {
     case 0x1E:
         if (*(u32 *)(*(u8 **)(arg0 + 0x24) + 8) & 0x8000) {
             arg0[2] = 0xFE;
-        } else if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+        } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
             arg0[2] = 0xFE;
         }
         break;
@@ -9393,7 +9393,7 @@ void fn_1_B3900(u8 *arg0) {
         break;
 
     case 0x1D:
-        if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+        if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
             lbl_1_bss_718B4 = *(u32 *)(*(u8 **)(arg0 + 0x24) + 4);
             fn_1_46B4(lbl_801A6410, *(u32 *)(arg0 + 0x24), "memcard.c", 0x3EC);
             *(u32 *)(arg0 + 0x24) = 0;
@@ -9451,9 +9451,9 @@ void fn_1_B40C0(void *arg0)
             if ((done = s->unk_24->unk_8) & 0x8000) {
                 s->unk_3 = 27;
             /* Sample controller input independently of work-state writes. */
-            } else if (((((B40InputBits *)&lbl_1_bss_9F8.unk_8)->a.value >> 8) & 1)) {
+            } else if (((((B40InputBits *)&lbl_1_bss_9F8[0].pressed.buttons)->a.value >> 8) & 1)) {
                 s->unk_3 = 27;
-            } else if (((((B40InputBits *)&lbl_1_bss_9F8.unk_8)->b.value >> 11) & 1) && !(done & 2)) {
+            } else if (((((B40InputBits *)&lbl_1_bss_9F8[0].pressed.buttons)->b.value >> 11) & 1) && !(done & 2)) {
                 if (s->unk_5 == 3 && s->unk_C != 0) {
                     while (CARDUnmount(s->unk_0) == -1) {}
                     fn_1_46B4(lbl_801A6410, s->unk_C, "memcard.c", 0x1bd0);
@@ -9471,7 +9471,7 @@ void fn_1_B40C0(void *arg0)
                 s->unk_A = -1;
                 s->unk_2A &= ~4;
             /* Sample the input and work pointer again for the format action. */
-            } else if ((((((B40InputBits *)&lbl_1_bss_9F8.unk_8)->c.value >> 10) & 1)) && ((*(B40Work **)&s->unk_24)->unk_8 & 0x400)) {
+            } else if ((((((B40InputBits *)&lbl_1_bss_9F8[0].pressed.buttons)->c.value >> 10) & 1)) && ((*(B40Work **)&s->unk_24)->unk_8 & 0x400)) {
                 s->unk_3 = 5;
                 s->unk_24->unk_8 &= ~0x400;
                 s->unk_24->unk_8 |= 0x200;
@@ -9483,7 +9483,7 @@ void fn_1_B40C0(void *arg0)
         case 27:
             if (s->unk_24->unk_8 & 0x8000) {
                 s->unk_2 = 254;
-            } else if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+            } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
                 s->unk_2 = 254;
             }
             break;
@@ -9588,7 +9588,7 @@ void fn_1_B40C0(void *arg0)
             }
             break;
         case 22:
-            if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+            if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
                 s->unk_3 = 27;
                 s->unk_24->unk_4 = -121;
             }
@@ -9684,7 +9684,7 @@ void fn_1_B40C0(void *arg0)
                     lbl_1_bss_772C8[0] = 0;
                     lbl_1_bss_718B8 = 1;
                 }
-            } else if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+            } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
                 lbl_1_bss_718B4 = s->unk_24->unk_4;
                 fn_1_46B4(lbl_801A6410, (u32)s->unk_24, "memcard.c", 0x3ec);
                 s->unk_24 = 0;
@@ -9821,7 +9821,7 @@ void fn_1_B4AC0(void) {
     v8 = *(u16 *)(v7 + 10) & 0xF;
     } else {
     v12 = v22 * 20;
-    v7 = (u32)&lbl_1_bss_9F8;
+    v7 = (u32)&lbl_1_bss_9F8[0];
     v22 = (v7 + 8);
     v22 = *(u16 *)(v22 + v12);
     v7 = (v7 + v12);
@@ -11747,7 +11747,7 @@ if (lbl_1_bss_77338) {
 old = (*(s32 *)(&lbl_1_bss_77334)) ;
 (*(s32 *)(&lbl_1_bss_77334)) = old + 1;
 if (old >= 15) (*(s32 *)(&lbl_1_bss_77334)) = 15;
-if (((lbl_1_bss_9F8.unk_8 >> 8) & 1) && (*(s32 *)(&lbl_1_bss_77334)) >= 15)
+if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) && (*(s32 *)(&lbl_1_bss_77334)) >= 15)
 lbl_1_bss_77338 = 0;
 } else {
 old = (*(s32 *)(&lbl_1_bss_77334)) ;
@@ -12281,13 +12281,13 @@ if (lbl_1_bss_77380[1][i].size) st->unk_30[1]++;
 }
 st->unk_30[0]++;
 st->unk_30[1]++;
-if (((lbl_1_bss_9F8.unk_10 >> 3) & 1) || ((lbl_1_bss_9F8.unk_12 >> 3) & 1)) { st->unk_18--; fn_1_A2DC4(0xA9011300); }
-if (((lbl_1_bss_9F8.unk_10 >> 2) & 1) || ((lbl_1_bss_9F8.unk_12 >> 2) & 1)) { st->unk_18++; fn_1_A2DC4(0xA9011300); }
-if ((lbl_1_bss_9F8.unk_10 & 1) || (lbl_1_bss_9F8.unk_12 & 1)) { st->unk_16 = 0; fn_1_A2DC4(0xA9011300); }
-if (((lbl_1_bss_9F8.unk_10 >> 1) & 1) || ((lbl_1_bss_9F8.unk_12 >> 1) & 1)) { st->unk_16 = 1; fn_1_A2DC4(0xA9011300); }
+if (((lbl_1_bss_9F8[0].repeat.buttons >> 3) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 3) & 1)) { st->unk_18--; fn_1_A2DC4(0xA9011300); }
+if (((lbl_1_bss_9F8[0].repeat.buttons >> 2) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 2) & 1)) { st->unk_18++; fn_1_A2DC4(0xA9011300); }
+if ((lbl_1_bss_9F8[0].repeat.buttons & 1) || (lbl_1_bss_9F8[0].repeat.analog & 1)) { st->unk_16 = 0; fn_1_A2DC4(0xA9011300); }
+if (((lbl_1_bss_9F8[0].repeat.buttons >> 1) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 1) & 1)) { st->unk_16 = 1; fn_1_A2DC4(0xA9011300); }
 n = st->unk_30[st->unk_16];
 st->unk_18 = (st->unk_18 + n) % n;
-count = lbl_1_bss_9F8.unk_8;
+count = lbl_1_bss_9F8[0].pressed.buttons;
 if (PAD_BIT(count, 9)) { fn_1_A2DC4(0xA9011000); return 1; }
 if (BA_enabled_state(st->unk_16, st->unk_5) && PAD_BIT(count, 8)) {
 if (st->unk_30[st->unk_16] - 1 != st->unk_18 || (st->unk_4 & 1)) {
@@ -12308,8 +12308,8 @@ if (st->unk_4 & 0x10) st->unk_22 = 5;
 else return 0;
 break;
 }
-if (((lbl_1_bss_9F8.unk_10 >> 3) & 1) || ((lbl_1_bss_9F8.unk_12 >> 3) & 1)) { st->unk_34--; fn_1_A2DC4(0xA9011300); }
-if (((lbl_1_bss_9F8.unk_10 >> 2) & 1) || ((lbl_1_bss_9F8.unk_12 >> 2) & 1)) { st->unk_34++; fn_1_A2DC4(0xA9011300); }
+if (((lbl_1_bss_9F8[0].repeat.buttons >> 3) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 3) & 1)) { st->unk_34--; fn_1_A2DC4(0xA9011300); }
+if (((lbl_1_bss_9F8[0].repeat.buttons >> 2) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 2) & 1)) { st->unk_34++; fn_1_A2DC4(0xA9011300); }
 if (st->unk_34 < 0) st->unk_34 = 0;
 if (st->unk_34 > count - 1) st->unk_34 = count - 1;
 rank = 0;
@@ -12324,7 +12324,7 @@ st->unk_30[st->unk_16] - 1 != st->unk_18) st->unk_14 = 8;
 if (st->unk_30[st->unk_16] - 1 == st->unk_18) st->unk_14 = 1;
 if (lbl_1_bss_77380[st->unk_16][st->unk_18].used != 0 &&
 st->unk_18 < st->unk_30[st->unk_16] - 1) st->unk_14 = 8;
-if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
 fn_1_A2DC4(0xA9011100);
 st->unk_1A = st->unk_16;
 st->unk_1C = st->unk_18;
@@ -12333,29 +12333,29 @@ else if (st->unk_14 == 8) {
 st->unk_22 = 7;
 lbl_1_bss_7AB8C = 1;
 } else return 0;
-} else if ((lbl_1_bss_9F8.unk_8 >> 9) & 1) {
+} else if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
 fn_1_A2DC4(0xA9011000);
 st->unk_22 = 4;
 }
 break;
 }
 case 7:
-if ((lbl_1_bss_9F8.unk_10 & 1) || (lbl_1_bss_9F8.unk_12 & 1)) { lbl_1_bss_7AB8C = 0; fn_1_A2DC4(0xA9011300); }
-if (((lbl_1_bss_9F8.unk_10 >> 1) & 1) || ((lbl_1_bss_9F8.unk_12 >> 1) & 1)) { lbl_1_bss_7AB8C = 1; fn_1_A2DC4(0xA9011300); }
-if ((lbl_1_bss_9F8.unk_8 >> 9) & 1) *(u8 *)(&lbl_1_bss_7AB8C) = 1;
-if (((lbl_1_bss_9F8.unk_8 >> 8) & 1) || ((lbl_1_bss_9F8.unk_8 >> 9) & 1)) {
+if ((lbl_1_bss_9F8[0].repeat.buttons & 1) || (lbl_1_bss_9F8[0].repeat.analog & 1)) { lbl_1_bss_7AB8C = 0; fn_1_A2DC4(0xA9011300); }
+if (((lbl_1_bss_9F8[0].repeat.buttons >> 1) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 1) & 1)) { lbl_1_bss_7AB8C = 1; fn_1_A2DC4(0xA9011300); }
+if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) *(u8 *)(&lbl_1_bss_7AB8C) = 1;
+if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) || ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1)) {
 if (lbl_1_bss_7AB8C == 0) { fn_1_A2DC4(0xA9011100); return 0; }
 fn_1_A2DC4(0xA9011000);
 st->unk_22 = 6;
 }
 break;
 case 5:
-if ((lbl_1_bss_9F8.unk_10 & 1) || (lbl_1_bss_9F8.unk_12 & 1)) { st->unk_16 = 0; fn_1_A2DC4(0xA9011300); }
-if (((lbl_1_bss_9F8.unk_10 >> 1) & 1) || ((lbl_1_bss_9F8.unk_12 >> 1) & 1)) { st->unk_16 = 1; fn_1_A2DC4(0xA9011300); }
+if ((lbl_1_bss_9F8[0].repeat.buttons & 1) || (lbl_1_bss_9F8[0].repeat.analog & 1)) { st->unk_16 = 0; fn_1_A2DC4(0xA9011300); }
+if (((lbl_1_bss_9F8[0].repeat.buttons >> 1) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 1) & 1)) { st->unk_16 = 1; fn_1_A2DC4(0xA9011300); }
 st->unk_18 = st->unk_30[st->unk_16] - 1;
-if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
 if (st->unk_16 != st->unk_1A || st->unk_18 != st->unk_1C) { fn_1_A2DC4(0xA9011100); return 0; }
-} else if ((lbl_1_bss_9F8.unk_8 >> 9) & 1) {
+} else if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
 fn_1_A2DC4(0xA9011000);
 st->unk_16 = st->unk_1A;
 st->unk_18 = st->unk_1C;
@@ -12365,8 +12365,8 @@ st->unk_22 = 4;
 }
 break;
 case 8:
-if (((lbl_1_bss_9F8.unk_10 >> 3) & 1) || ((lbl_1_bss_9F8.unk_12 >> 3) & 1)) st->unk_34--;
-if (((lbl_1_bss_9F8.unk_10 >> 2) & 1) || ((lbl_1_bss_9F8.unk_12 >> 2) & 1)) st->unk_34++;
+if (((lbl_1_bss_9F8[0].repeat.buttons >> 3) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 3) & 1)) st->unk_34--;
+if (((lbl_1_bss_9F8[0].repeat.buttons >> 2) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 2) & 1)) st->unk_34++;
 if (st->unk_34 < 0) st->unk_34 = 0;
 if (st->unk_34 > 1) st->unk_34 = 1;
 break;
@@ -14727,9 +14727,9 @@ s32 fn_1_C24A4(void) {
         }
         fn_1_4AEC0(0);
         fn_1_4AEB4(0.0f);
-        if (lbl_1_bss_716C8[0].unk_1 != -3 && ((lbl_1_bss_9F8.unk_8 >> 8) & 1)) {
+        if (lbl_1_bss_716C8[0].unk_1 != -3 && ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1)) {
             lbl_1_bss_7ABC4 = 0;
-        } else if ((lbl_1_bss_9F8.unk_8 >> 9) & 1) {
+        } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
             lbl_1_bss_7ABC4 = 0;
             lbl_1_bss_718B4 = -125;
             lbl_1_bss_7ABCC[0] = 1;

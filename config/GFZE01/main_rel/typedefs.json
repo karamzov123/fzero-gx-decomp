@@ -106,5 +106,8 @@
   "fields": {
    "8": "GXColor"
   }
+ },
+ "lbl_1_bss_9F8": {
+  "type": "GamePad[4]"
  }
 }
