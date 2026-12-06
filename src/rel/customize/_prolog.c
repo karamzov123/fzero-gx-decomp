@@ -2249,7 +2249,7 @@ void fn_3_15A0(void) {
             customize_save_text(lbl_3_data_8E0[lbl_801A66B4], fzgx_rodata_DC);
             fn_3_10A4(&save_slot);
             customize_save_move(controller, &save_slot);
-            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);  /* fzgx-allow: S2 volatile view keeps the verified load order */
+            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);
             if (((*(pressed += 4) >> 8) & 1)) {
                 fn_1_A2D84(0xA9000000 | (0x11100));
                 save_result = fn_1_B800C(save_slot);
@@ -2306,7 +2306,7 @@ void fn_3_15A0(void) {
             customize_save_text(lbl_3_data_9B8[lbl_801A66B4], fzgx_rodata_8);
             fn_3_E64(&save_choice);
             customize_save_move(controller, &save_choice);
-            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);  /* fzgx-allow: S2 volatile view keeps the verified load order */
+            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);
             if (((*(pressed += 4) >> 8) & 1)) {
                 if (save_choice == 0) {
                     fn_1_A2D84(0xA9000000 | (0x11100));
@@ -2415,7 +2415,7 @@ void fn_3_15A0(void) {
             customize_save_text(lbl_3_data_C8C[lbl_801A66B4], fzgx_rodata_8);
             fn_3_E64(&save_choice);
             customize_save_move(controller, &save_choice);
-            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);  /* fzgx-allow: S2 volatile view keeps the verified load order */
+            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);
             if (((*(pressed += 4) >> 8) & 1)) {
                 if (save_choice == 0) {
                     fn_1_A2D84(0xA9000000 | (0x11100));
@@ -2468,7 +2468,7 @@ void fn_3_15A0(void) {
             customize_save_text(lbl_3_data_9B8[lbl_801A66B4], fzgx_rodata_8);
             fn_3_E64(&save_choice);
             customize_save_move(controller, &save_choice);
-            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);  /* fzgx-allow: S2 volatile view keeps the verified load order */
+            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);
             if (((*(pressed += 4) >> 8) & 1)) {
                 if (save_choice == 0) {
                     fn_1_A2D84(0xA9000000 | (0x11100));
@@ -2501,7 +2501,7 @@ void fn_3_15A0(void) {
             customize_save_panel();
             fn_3_CB4(lbl_3_data_7BC[lbl_801A66B4]);
             customize_save_text(lbl_3_data_D38[lbl_801A66B4], fzgx_rodata_E4);
-            pressed = (u16 *)lbl_1_bss_9F8;  /* fzgx-allow: S2 volatile view keeps the verified load order */
+            pressed = (u16 *)lbl_1_bss_9F8;
             pressed += controller * (sizeof(GamePad) / sizeof(u16));
             if (((*(pressed += 4) >> 8) & 1)) {
                 fn_1_A2D84(0xA9000000 | (0x11100));
@@ -2525,7 +2525,7 @@ void fn_3_15A0(void) {
             customize_save_panel();
             customize_save_text(lbl_3_data_AC0[lbl_801A66B4], fzgx_rodata_E8);
             customize_save_text(lbl_3_data_DF8[lbl_801A66B4], fzgx_rodata_4);
-            pressed = (u16 *)lbl_1_bss_9F8;  /* fzgx-allow: S2 volatile view keeps the verified load order */
+            pressed = (u16 *)lbl_1_bss_9F8;
             pressed += controller * (sizeof(GamePad) / sizeof(u16));
             if (((*(pressed += 4) >> 8) & 1)) {
                 fn_1_A2D84(0xA9000000 | (0x11100));
