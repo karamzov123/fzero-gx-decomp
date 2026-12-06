@@ -1657,16 +1657,16 @@ void fn_1_144F40(s32 mode, u8 *arg1);
 BOOL fn_1_145B58(s32 arg0, s32 *arg1);
 void fn_1_145C6C(s32 mode, Row_145C6C *row);
 void fn_1_1461C8(s32 mode, u32 index);
-void fn_1_146550(s32 mode, fn_1_146550_Row *__restrict row);
+void fn_1_146550(s32 mode, const fn_1_146550_Row *row);
 void fn_1_146B5C(s32 unused, u8 *arg1);
-void fn_1_146C88(s32 mode, fn_1_146C88_Obj *__restrict obj);
+void fn_1_146C88(s32 mode, const fn_1_146C88_Obj *obj);
 void fn_1_147188(s32 mode, const fn_1_147188_Row *row);
 void fn_1_147508(s32 mode, fn_1_147508_Entry *entry);
 void fn_1_147A04(s32 arg0, const fn_1_147A04_Obj *arg1);
 void fn_1_148444(s32 mode, fn_1_148444_Obj *obj);
 void fn_1_148738(s32 mode, const fn_1_148738_Row *row);
 void fn_1_148950(s32 mode, const fn_1_148950_Row *row);
-void fn_1_1490FC(s32 mode, fn_1_1490FC_Row *__restrict row);
+void fn_1_1490FC(s32 mode, const fn_1_1490FC_Row *row);
 void fn_1_1492E0(s32 arg0, void *arg1);
 void fn_1_1498B8(s32 arg0, f32 arg6, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void fn_1_149B24(const FontDrawPacket *packet, FontVertex *vertices);
@@ -3237,7 +3237,7 @@ static inline BOOL fn_1_146550_isC(s32 mode) {
 /* WARNING: compiler-diff device, not original code (carried from main) */
 #pragma opt_lifetimes off
 
-void fn_1_146550(s32 mode, fn_1_146550_Row *__restrict row) {
+void fn_1_146550(s32 mode, const fn_1_146550_Row *row) {
     FontDrawPacket packet;
     FontDrawPacket sub;
     s32 j;
@@ -3408,7 +3408,7 @@ static inline BOOL fn_1_146C88_isB(s32 mode) {
     return r;
 }
 
-void fn_1_146C88(s32 mode, fn_1_146C88_Obj *__restrict obj) {
+void fn_1_146C88(s32 mode, const fn_1_146C88_Obj *obj) {
     s32 x;
     s32 y;
     u8 idx;
@@ -4171,9 +4171,9 @@ void fn_1_148950(s32 mode, const fn_1_148950_Row *row) {
 
 /* fzgx:begin fn_1_1490FC */
 /* GC/2.5: retail loads row->unk_74 between `mflr` and the LR save, which 1.3.2 never schedules; 2.5 does for
- * a __restrict parameter */
+ * a const parameter */
 
-void fn_1_1490FC(s32 mode, fn_1_1490FC_Row *__restrict row) {
+void fn_1_1490FC(s32 mode, const fn_1_1490FC_Row *row) {
     s32 n;
     s32 x = row->unk_74 + 0x21D;
     s32 y = row->unk_64 - 4;

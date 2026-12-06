@@ -850,9 +850,9 @@ typedef struct {
 extern f32 lbl_1_bss_8FD68[4][4];
 extern u32 fn_80074188(u32, u32, u32, u32);
 
-/* GC/2.5 with __restrict, like the same callback shape in sel (fn_10_19EC8, fn_10_19F1C): retail loads +0x54
- * before saving LR, which GC/1.3.2 never schedules for a load through a parameter */
-void fn_1_15C4EC(fn_1_15C4EC_Arg *__restrict arg0) {
+/* the packet is only read: through a const pointer the GC/2.5 scheduler hoists the +0x54 load above the
+ * saved-LR store, as retail does */
+void fn_1_15C4EC(const fn_1_15C4EC_Arg *arg0) {
     s32 index = arg0->unk_54;
 
     fn_80074188(lbl_1_bss_8FD68[index][0], lbl_1_bss_8FD68[index][1], lbl_1_bss_8FD68[index][2],

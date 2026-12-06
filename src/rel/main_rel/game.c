@@ -5004,7 +5004,6 @@ extern void fn_1_7BA48(void);
 extern void fn_1_7BAF8(void);
 extern void fn_1_7E9C4(void);
 extern void fn_1_7EAE8(void);
-extern void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2);
 extern void* fn_1_7F518(s16 car_type, void* car, s32 initialize);
 extern char *fn_1_7F58C(s16, void *, u8, s32);
 extern void fn_1_8001C(void);
@@ -6450,6 +6449,7 @@ void fn_1_2D038(void) {
 /* fzgx:end fn_1_2D038 */
 
 /* fzgx:begin fn_1_2D524 */
+#include "rel/main_rel/car_name.h"
 void fn_1_2D524(Obj5138 *arg0) {
     u8 v0;
     u16 v8;

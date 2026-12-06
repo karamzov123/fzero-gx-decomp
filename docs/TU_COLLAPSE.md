@@ -2559,3 +2559,184 @@ its section bytes, definitions and relocation tuples. Keep the two live remaps i
 of 160 tested spans passed this proof, so do not repeat the broad removal sweep. Three separate
 single-interior-binding probes (`fn_3_F984`, `fn_1_EB0B0`, `fn_1_EF978`) emitted different code or
 relocations when rewritten as direct array/member accesses; those bindings are unchanged.
+
+### Six contiguous REL groups after PR #467
+
+At `71eb80a09`, the new device removals were already on `main`. The remaining
+large fragmented containers were screened with `tools/consolidate/relmerge.py`
+against their linked MWCC objects. The table records retained merges; ranges are
+USA `.text` offsets from the existing retail splits, not new filename evidence.
+
+| Container | Retail range | Functions | MWCC |
+| --- | --- | ---: | --- |
+| `main_rel/phys.c` | `0xDFBBC..0xE1A00` | 4 | GC/1.3.2 |
+| `main_rel/phys.c` | `0xE3778..0xE3C38` | 3 | GC/1.3.2 |
+| `main_rel/ghost.c` | `0xEA314..0xEB0D8` | 4 | GC/1.3.2 |
+| `profile/profile.c` | `0x0..0x1038` | 13 | GC/1.3.2 |
+| `interview/interview.c` | `0xC9C..0x1794` | 2 | GC/1.3.2, `-fp_contract off` |
+| `main_rel/sel_static_disp_c.c` | `0x14E2DC..0x14ED00` | 12 | GC/2.0, `-fp_contract off` |
+
+Each pair now builds as one object. The `phys` groups retain the live
+`lbl_1_rodata_6780` section-base binding; a wider merge starting at `0xDF6AC`
+changed the relocation layout and was not applied. The selection-display merge
+needs no pool remap in USA. Japan and PAL still build `fn_1_14EBF8` separately
+from the same tracked block under their original compiler profiles; neither
+region lost existing source coverage. No retail data ownership moved, and the
+five containers are not yet single TUs.
+
+Fresh retail objdiff checks match 38/38 affected source-built functions in USA
+(22,044 bytes), 6/6 in Japan, and 4/4 in PAL. The before/after source-built symbol
+sets are unchanged, and Ninja links the measured MWCC objects in each region.
+All three full builds passed 16/16 independent DTK hashes each; lint reported
+zero findings. USA code units fell from 966 to 960, and the affected pool maps
+have 90 fewer keys; this is not 90 retired remapping rules or new function matches.
+
+### Customize toolkit renderer declarations
+
+The 67,188-byte `customize/toolkit_b.c` container had 34 compiled objects at
+`3304db7da`. A whole-container MWCC probe exposed conflicting declarations of
+`fn_1_46B4`, `fn_3_149AC`, and other unused externs. Remove only declarations
+unused in their own blocks, and share the identical packet/color records rather
+than giving the combined compiler input two definitions of each type. Use the
+existing `void` definition of `fn_3_1C8D0` for its three callers: retail passes
+the same arguments and none of the calls consumes a return value. Do not
+change `toolkit.c`'s separate `fn_3_19F7C` thunk: its retail instructions forward
+incoming registers to `fn_3_149AC` without setting up a new argument list.
+
+Merge the contiguous `.text` range `0x2C164..0x2C73C` under GC/1.3.2 with
+`-fp_contract off`, retaining the two live pool bindings. The other compiled
+objects preserve their section payloads, symbol definitions and relocations.
+Fresh retail objdiff reports 41/41 USA toolkit functions and the same source
+coverage in Japan (2/2) and PAL (1/1). All three builds pass 16/16 independent
+DTK hashes and lint reports zero findings.
+
+The whole-container compile is still blocked by conflicting integer and pointer
+declarations of `fn_3_2B750`. The definition indexes six entries per message in
+`lbl_3_data_4648`, whose owner has 330 initialized pointers. The next source
+repair should reconcile that table and its consumers, not cast one prototype
+to match another. A 203-window recheck after declaration cleanup found no
+additional confirmed adjacent-group merge.
+
+At `7e05efeb2`, all three message-table consumers were reconciled with the
+definition in `lbl_3_data_3780.c`. The retail `fn_3_2B750` uses a 24-byte row
+stride and indexes a pointer within that row. A flat pointer array folded both
+indices together and mismatched this function; the `CustomizeMessage` record
+with six pointers reproduces both operations without a byte view. The table
+keeps its original split, alignment, pointer order and relocation bindings.
+`fn_3_2B750` and its callers use the shared pointer-returning interface.
+
+The production data object's allocated payload, definitions and 468 relocation
+tuples are unchanged. All 81 USA functions across the toolkit containers match
+their retail objects; retail hashes and lint pass across all three regions.
+The full `toolkit_b.c` input now reaches `fn_1_49738`, where callback, object
+pointer and integer declarations coexist. Its actual font-state consumer must
+be reconciled before further whole-container merging.
+
+### Selection display and live camera adjacent groups
+
+At `b59b89ca2`, three more independently verified pairs from the contiguous
+range screen merged under their existing flags. `sel_static_disp.c` combines
+`0x1363F0..0x1368A0` and `0x14083C..0x14108C` in all three versions;
+`live_camera.c` combines `0xF3D0..0xFA84` in USA. Each pair retains its live
+pool bindings. Retail objdiff confirms all six affected USA functions
+(5,044 bytes) and the same four functions as before in Japan and PAL
+(3,328 bytes per region). All three 16-target hash sets and lint pass.
+
+### Shared THP bit-reader interface
+
+At `ca231d238`, register-flow inspection of retail `fn_8003D42C` shows that
+`r3` is the only incoming argument: the first instruction defines `r4`, and
+each path defines `r5` before using it. The bit reader now takes the same
+`THPDecoder *` used by THPDec and walks its byte cursor as a pointer. Both the
+USA decoder and the Japan/PAL MCU builds use the shared declaration, without
+passing the decoder as an integer or relying on an unprototyped call.
+
+Old and new production object signatures are identical (19 retail functions
+in USA and seven each in Japan/PAL), and all retail hashes pass. Independent
+GC/1.2.5n probes leave the peephole and propagation pragmas in place: removing
+either changes code. The DOL map's last multi-object entry still groups the
+reader provisionally with the separate ECID register-read leaf. Their contrasting
+use (THP decode versus ranking) does not by itself prove a retail TU boundary;
+no split or assembly approval changed here.
+
+### Font vertex callback: typed storage and sprite producers
+
+At `cd9471d4a`, `fn_1_49738` stores the supplied callback in font state at
+`+0x54`. The font renderer copies it to the draw packet, and the sprite
+renderer invokes it with the packet and its vertices. Use the existing public
+packet/vertex types to express that path, including the rotated-text callback
+array and its top-layer callback. Those callbacks can read the packet's
+existing `unk_54` field directly instead of indexing a byte view. Japan/PAL
+retain their existing source-built setter with the same callback type.
+
+Retail objdiff verifies 11 affected USA functions and two each in Japan and
+PAL. All 48 retail hashes pass with unchanged source registrations. This is
+the typed setter and one caller cohort, not a global interface migration:
+Customize still needs the shape of the viewport-only `fn_3_2406C` callback,
+the shadow forwarding callback, and its renderer arguments reconciled before
+its whole-container compile can advance.
+
+At `1479576fd`, the Customize viewport, clipping, and shadow-forwarding
+callbacks adopted the recovered packet/vertex type, along with the renderer
+arguments and selection-display helper that forward them to the font setter.
+The viewport callbacks ignore both inputs. The shadow path forwards both in
+order. The Japan shadow object's compiler-local literal moved from `@66` to
+`@67`; its relocation still targets `lbl_1_rodata_2750`, and the hash and retail
+object checks verify the updated binding.
+
+The affected source registrations are unchanged. Retail comparisons across
+the touched containers pass for 171 USA, 42 Japan, and 16 PAL functions, all
+48 target hashes pass, and lint is clean. A fresh combined `toolkit_b.c` MWCC
+probe now reaches conflicting `fn_1_49514` declarations instead of the callback
+setter. No new consolidation was admitted by this probe.
+
+At `530b08816`, Customize adopted the USA font renderer's shared `FontColor`
+and `fn_1_49514` signature. Existing packed pool words are accessed through
+their RGBA representation without changing their loads or pool bindings;
+literal RGBA colors no longer need integer-pointer casts. All 39 checked
+baseline object signatures are unchanged, the retail comparisons and all
+48 target hashes pass, and lint is clean. The combined `toolkit_b.c` probe
+now reaches the selection-display name formatter `fn_1_14EE00`: its current
+definition returns the output buffer as an integer, but callers also declare
+it as a string pointer. The whole-container split remains unchanged.
+
+At `75ca82b04`, recover the shared string-buffer contracts of `fn_1_14EE00`
+and its sibling `fn_1_14EEC4`: both copy a selected name and return the
+caller's buffer. Customize, Pilotpoint, and Profile now use those signatures.
+Both USA formatters and the shared Japan/PAL `fn_1_14EEC4` match retail.
+All 48 target hashes and lint pass, with no source registration changes.
+The next whole-container diagnostic is `fn_1_14EF40`. Its callers pass
+numeric indices, but the definition used pointer placeholders. A straight
+32-bit integer signature changed the USA caller's code; a 16-bit signature
+changed the callee as well. Neither experiment was retained.
+
+At `a1f3fa2a5`, inspect the whole `fn_1_14EF40` call chain before widening
+or narrowing types. The retail caller passes the three register values
+unchanged, and the callee forwards them without extending them. Giving both
+`fn_1_14EF40` and its immediate lookup `fn_1_14E9E4` a signed halfword
+parameter preserves `fn_1_14EF40`; the lookup then gains an extra `extsh`
+before `fn_1_14F608` unless that downstream interface also changes. Leave
+the live ABI untouched until that downstream implementation can match.
+
+The whole-file compiler collision was due to an unused pointer declaration
+in the Customize prologue, not its live call. Remove that declaration and a
+second unused declaration. Both Customize draw paths now use the shared
+`FontDrawPacket`, replacing their duplicate packet types and reconciling
+the `fn_1_51914`, `fn_1_5158C`, and `fn_1_51990` declarations. All 39
+compared production objects, regional source coverage, and 48 hashes are
+preserved. The full-file probe now reaches conflicting `fn_1_7F49C`
+declarations; no object split changed.
+
+At `cfa11a6b2`, the localized machine-name lookup `fn_1_7F49C` adopted a
+shared character-buffer signature in its owner and the compatible caller
+cohort. It copies the selected name and returns the same destination pointer.
+The existing word-aligned scratch buffers in Profile and Winning retain their
+layout. Callers with separately reconstructed integer ABI views were not
+migrated in this batch. Customize also uses the existing `MachineParameterRecord`
+data owner rather than defining a duplicate partial record at the same symbol.
+
+All 48 retail hashes and lint pass. The machine-name implementation matches
+retail, the 39 compared production objects are identical, and regional source
+registrations are unchanged. The whole-container probe gets past both the
+machine-name declaration and duplicate machine-parameter record; it now stops
+at the duplicate `fn_3_1D338_sprite` tag.

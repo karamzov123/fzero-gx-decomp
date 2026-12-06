@@ -4320,7 +4320,6 @@ void fn_1_7F230(void *arg0, u32 arg1, f32 arg2);
 void *fn_1_7F254(void *arg0, s16 arg1);
 void fn_1_7F3AC(Car *car, u32 lab_unused0, u32 lab_unused1, u32 lab_unused2);
 u32 fn_1_7F428(u32 arg0);
-void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2);
 void* fn_1_7F518(s16 car_type, void* car, s32 initialize);
 void *fn_1_7F58C(s16 car_type, void *car, u8 suffix, s32 initialize);
 void fn_1_7F658(Car *arg0);
@@ -5384,7 +5383,8 @@ u32 fn_1_7F428(u32 arg0) {
 /* fzgx:end fn_1_7F428 */
 
 /* fzgx:begin fn_1_7F49C */
-void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2) {
+#include "rel/main_rel/car_name.h"
+char *fn_1_7F49C(s16 arg0, s16 arg1, char *arg2) {
     char *local[41][6] = {
         {(char *)lbl_1_data_1FFFC, (char *)lbl_1_data_1FFFC, (char *)lbl_1_data_1FFFC, (char *)lbl_1_data_1FFFC, (char *)lbl_1_data_1FFFC, (char *)lbl_1_data_20008},
         {(char *)lbl_1_data_20018, (char *)lbl_1_data_20018, (char *)lbl_1_data_20018, (char *)lbl_1_data_20018, (char *)lbl_1_data_20018, (char *)lbl_1_data_20024},
@@ -5428,7 +5428,7 @@ void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2) {
         {(char *)lbl_1_data_204E4, (char *)lbl_1_data_204E4, (char *)lbl_1_data_204E4, (char *)lbl_1_data_204E4, (char *)lbl_1_data_204E4, (char *)lbl_1_data_204F4},
         {(char *)lbl_1_data_20508, (char *)lbl_1_data_20508, (char *)lbl_1_data_20508, (char *)lbl_1_data_20508, (char *)lbl_1_data_20508, (char *)lbl_1_data_20518}
     };
-    strcpy( (void *)arg2, local[arg0][arg1]);
+    strcpy(arg2, local[arg0][arg1]);
     return arg2;
 }
 /* fzgx:end fn_1_7F49C */

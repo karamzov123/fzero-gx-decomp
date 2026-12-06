@@ -13,6 +13,11 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
+// Three-s16 vector (angles, packed positions).
+typedef struct S16Vec3 {
+    s16 x, y, z;
+} S16Vec3;
+
 typedef struct Vec3f {
     f32 x, y, z;
 } Vec3f;

@@ -76,7 +76,7 @@ typedef struct StoryPlayer {
     s32 unk_118;
 } StoryPlayer;
 
-/* view of StoryInput starting at its button word */
+/* view of the GamePad word pairs starting at its button word */
 typedef struct StoryButtons {
     u16 unk_0;
     u8 pad_2[0x12];
@@ -87,14 +87,8 @@ typedef struct StoryPlayerList {
     StoryPlayer *unk_2C[4];
 } StoryPlayerList;
 
-typedef struct StoryInput {
-    u8 pad_0[8];
-    u16 buttons;
-    u8 pad_A[0xA];
-} StoryInput;
-
 extern FontDrawPacket lbl_1_rodata_26F8;
-extern StoryInput lbl_1_bss_9F8[];
+extern GamePad lbl_1_bss_9F8[4];
 
 extern void OSReport(const char *, ...);
 extern u16 fn_1_48690(u32);
@@ -576,18 +570,18 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
     case 14:
         switch (trigger->unk_4) {
         case 0: {
-            StoryButtons *buttonBase = (StoryButtons *)&lbl_1_bss_9F8[0].buttons;
+            StoryButtons *buttonBase = (StoryButtons *)&lbl_1_bss_9F8[0].pressed.buttons;
             u16 buttons = buttonBase[lbl_7_bss_1995].unk_0;
             v1 = storyButtonEither(buttons);
             break;
         }
         case 1: {
-            u32 pressed = PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_1995].buttons, 8);
+            u32 pressed = PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_1995].pressed.buttons, 8);
             v1 = pressed;
             break;
         }
         case 2: {
-            u32 pressed = PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_1995].buttons, 9);
+            u32 pressed = PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_1995].pressed.buttons, 9);
             v1 = pressed;
             break;
         }
@@ -613,6 +607,7 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
     return v1;
 }
 #pragma opt_propagation reset
+
 
 s32 fn_7_4E28(s32 op, s32 a, s32 b) {
     s32 result = 0;

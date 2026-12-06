@@ -454,8 +454,8 @@ void fn_1_FB0B4(Obj_1_bss_84428 *data) {
     lbl_1_bss_84428.unk_A = 0;
     lbl_1_bss_84428.unk_C = 30;
 
-    fn_80008BA8((u8 *)&lbl_1_bss_84428 + 0x10, &first, 0xc);
-    fn_80008BA8((u8 *)&lbl_1_bss_84428 + 0x1c, &second, 0xc);
+    fn_80008BA8(&lbl_1_bss_84428.unk_10, &first, 0xc);
+    fn_80008BA8(&lbl_1_bss_84428.unk_1C, &second, 0xc);
 }
 
 // Set the destination value to one.
@@ -543,13 +543,13 @@ static void spline_set_spawn_pos(SplineObj *obj3, SplineVec *out, SplineVec *tmp
 
     /* position: box center offset by a random point of the box */
     psvec_scale(&lbl_1_bss_84428.unk_1C, -0.5f, tmp);
-    dx = lbl_1_bss_84428.unk_1C * (spline_rand() / 32767.0f);
-    dy = lbl_1_bss_84428.unk_20 * (spline_rand() / 32767.0f);
-    dz = lbl_1_bss_84428.unk_24 * (spline_rand() / 32767.0f);
+    dx = lbl_1_bss_84428.unk_1C.x * (spline_rand() / 32767.0f);
+    dy = lbl_1_bss_84428.unk_1C.y * (spline_rand() / 32767.0f);
+    dz = lbl_1_bss_84428.unk_1C.z * (spline_rand() / 32767.0f);
     tmp->x += dx;
     tmp->y += dy;
     tmp->z += dz;
-    psvec_add((u8 *)&lbl_1_bss_84428 + 0x10, tmp, out);
+    psvec_add(&lbl_1_bss_84428.unk_10, tmp, out);
     fn_1_E5988(obj3, out);
 }
 

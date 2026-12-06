@@ -9907,11 +9907,11 @@ void fn_10_1E9CC(s32 arg0, u32 arg1, s32 arg2, f32 arg3) {
  loc_C.a[12]=(s32)(232.0f-67.0f*(1.0f-c));
  loc_C.a[17]=(s32)(286.0f-67.0f*(1.0f-c));
  }
- fn_10_1EF04( (fn_10_1EF04_Arg * __restrict)(void *)(&loc_C.a[2]),arg3); fn_10_1EF04( (fn_10_1EF04_Arg * __restrict)(void *)(&loc_C.a[11]),arg3);
+ fn_10_1EF04( (fn_10_1EF04_Arg *)(void *)(&loc_C.a[2]),arg3); fn_10_1EF04( (fn_10_1EF04_Arg *)(void *)(&loc_C.a[11]),arg3);
  } else if (loc_C.a[6]) {
- loc_C.a[3]=175; fn_10_1EF04( (fn_10_1EF04_Arg * __restrict)(void *)(&loc_C.a[2]),arg3);
+ loc_C.a[3]=175; fn_10_1EF04( (fn_10_1EF04_Arg *)(void *)(&loc_C.a[2]),arg3);
  } else if (loc_C.a[15]) {
- loc_C.a[12]=160; loc_C.a[17]=214; fn_10_1EF04( (fn_10_1EF04_Arg * __restrict)(void *)(&loc_C.a[11]),arg3);
+ loc_C.a[12]=160; loc_C.a[17]=214; fn_10_1EF04( (fn_10_1EF04_Arg *)(void *)(&loc_C.a[11]),arg3);
  }
 }
 #undef FZ_CLAMP01
