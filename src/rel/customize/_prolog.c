@@ -4054,10 +4054,9 @@ void fn_3_4C58(void) {
     fn_80008BEC(lbl_3_bss_2C70C, 0, 0xa4);
 
     for (j = 0; (s16)j < 4; j++) {
-        /* WARNING: compiler-diff device, not original code: volatile copy and flags read keep the flags load after the table copy (scheduler moves it otherwise) */
-        volatile Copy164 loc = lbl_3_rodata_F8; /* Complete the table copy before selecting an entry. */
+        Copy164 loc = lbl_3_rodata_F8;
         Obj_3_bss_140_Elem0 *m = &lbl_3_bss_140.unk_0[j];
-        u32 flags = *(volatile u32 *)&m->unk_0; /* Read after the initialization copy. */
+        u32 flags = m->unk_0;
         if ((flags & 0x80000000) != 0 && (flags & 0x40000000) == 0) {
             if (lbl_3_bss_2C70C[m->unk_81A0] == 0) {
                 fn_1_47F74(loc.w[m->unk_81A0]);
@@ -6894,9 +6893,7 @@ void fn_3_7E5C(void) {
     ((u8 *)&lbl_3_bss_140)[off + 8] = 3;
     fzgx_obj_lbl_3_bss_20.unk_C2 = find_part();
     fzgx_obj_lbl_3_bss_20.unk_C4 = 0;
-    /* the selection is read anew at each test, as in fn_3_83CC */
-    /* WARNING: compiler-diff device, not original code: volatile reload of the selection count each iteration (natural loop keeps it in a register) */
-    for (i = 0; i < (count = *(volatile s16 *)&fzgx_obj_lbl_3_bss_20.unk_C2); i++) {
+    for (i = 0; i < (count = fzgx_obj_lbl_3_bss_20.unk_C2); i++) {
         if (count > (s16)((s16)-fzgx_obj_lbl_3_bss_20.unk_C4 + 5)) {
             fzgx_obj_lbl_3_bss_20.unk_C4--;
         }
@@ -7088,10 +7085,8 @@ s32 fn_3_83CC(void)
             if (tabStep) {
                 s32 count;
                 lbl_3_bss_20.index = find_part(&lbl_3_bss_20);
-                /* Re-observe the index when advancing the scroll window. */
                 for (lbl_3_bss_20.scroll = i = 0;
-                     /* WARNING: compiler-diff device, not original code: volatile reload of the selection index each iteration (natural loop keeps it in a register) */
-                     i < (count = *(volatile s16 *)&lbl_3_bss_20.index); i++) { /* Reload shared UI selection. */
+                     i < (count = lbl_3_bss_20.index); i++) {
                     if (count > (s16)((s16)-lbl_3_bss_20.scroll + 5))
                         lbl_3_bss_20.scroll--;
                 }
