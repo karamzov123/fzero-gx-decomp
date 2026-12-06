@@ -2980,3 +2980,14 @@ This unlocked four verified `GC/1.3.2` consolidations, reducing
 Japan and PAL regional fragments for `fn_3_6D2C.c` and `fn_3_6F90.c` were
 preserved in `config/GFZE01/regional_fragments.json`. All three regional builds
 (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings) pass.
+
+### Route remaining REL `__abs` intrinsics through `PPC_ABS`
+
+At `c9d56d364`, replaced the last six direct `__abs(offset)` compiler intrinsic
+calls in REL source (`src/rel/option/name_entry.c`, `src/rel/sel/name_entry.c`,
+and `src/rel/title/name_entry.c`) with the existing `PPC_ABS(offset)` wrapper in
+`include/ppc_intrinsics.h`. Under `__MWERKS__`, `PPC_ABS` expands identically to
+`__abs`; all three compiled objects are byte-identical to baseline, leaving zero
+direct CodeWarrior intrinsic calls in REL code (the two remaining regex matches
+in `scope_metrics.py` are inside comments). All three regional builds (GFZP01,
+GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings) pass.
