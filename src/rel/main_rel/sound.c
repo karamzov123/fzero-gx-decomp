@@ -332,7 +332,7 @@ extern f32 fn_1_8652C(void *);
 extern void fn_1_14E9E4(int arg0, void *arg1);
 extern u32 lbl_1_rodata_451C[5];
 extern u32 lbl_1_rodata_4478[41];
-extern void *fn_1_86254(int index);
+extern void *fn_1_86254(s32 index);
 extern void fn_1_A4DF4(void);
 extern s32 fn_800672E4(u32 arg0, s32 arg1);
 extern const f32 lbl_1_rodata_446C;
@@ -2929,11 +2929,11 @@ typedef struct {
     s32 field_110;
 } FnA4BC8State;
 
-void fn_1_A4BC8(void *arg0, void *arg1, FnA4BC8State *state) {
+void fn_1_A4BC8(u32 arg0, u8 arg1, FnA4BC8State *state) {
     u32 flags;
 
-    flags = fn_1_864E8((u32)arg0);
-    fn_1_86254((u32)arg0);
+    flags = fn_1_864E8(arg0);
+    fn_1_86254(arg0);
 
     if (!(flags & 0x00010880)) {
         if (state->field_10C && state->field_110 &&
