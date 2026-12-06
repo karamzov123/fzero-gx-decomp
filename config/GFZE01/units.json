@@ -15387,11 +15387,11 @@
     "tu": "rel/main_rel/phys.c",
     "pool": {
       "...rodata.0": "lbl_1_rodata_6780",
-      "@11": "lbl_1_rodata_6780+0x20",
-      "@13": "lbl_1_rodata_67A8",
-      "@16": "lbl_1_rodata_67B4",
-      "@10": "lbl_1_rodata_6780+0x18",
-      "@12": "lbl_1_rodata_6780+0x24"
+      "@32": "lbl_1_rodata_6780+0x20",
+      "@34": "lbl_1_rodata_67A8",
+      "@37": "lbl_1_rodata_67B4",
+      "@31": "lbl_1_rodata_6780+0x18",
+      "@33": "lbl_1_rodata_6780+0x24"
     }
   },
   {

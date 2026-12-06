@@ -1789,6 +1789,15 @@ second variant using a local zero-valued time produced a 94.38% `.text` match
 for `fn_1_E2DCC` in objdiff and was also reverted. A byte-matching portable
 reconstruction of those calls remains open.
 
+The shared declarations now allow `fn_1_DD890` to compile under the phys TU
+prologue, retiring its `noprologue` isolation. The generated USA unit retains
+its GC/1.3.2 profile and matches after rekeying five compiler-local literal
+bindings by their measured section locations; the underlying pool targets
+are unchanged. Japan and PAL use their prior retail coverage for this unit.
+This is one fewer isolated block, not a build-unit or pool-map retirement.
+All three regional builds and their sixteen linked hashes pass, with zero lint
+findings.
+
 ### `spline.c` was three TUs: `spline.c`, `spline_b.c`, `spline_c.c`
 
 The 133-function mapping `fn_1_F4F08`..`fn_1_FA69C` is now three files. `fn_1_F4E3C`, previously listed under `replay.c` in `tus.json` though already linked in a spline unit, joins `spline.c`.

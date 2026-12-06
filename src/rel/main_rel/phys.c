@@ -690,16 +690,7 @@ void fn_1_DD4DC(PhysObj *obj) {
 }
 /* fzgx:end fn_1_DD4DC */
 
-/* fzgx:begin fn_1_DD890 noprologue */
-#include "ppc_intrinsics.h"
-#include "mathutil_lc.h"
-#include "types.h"
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/car_test.h"
-#include "types.h"
-#include "rel/main_rel/bg_for.h"
-
+/* fzgx:begin fn_1_DD890 */
 /* begin game/vec3.h (deltawave784/fzgx, CC0) */
 #ifndef GAME_VEC3_H
 #define GAME_VEC3_H
@@ -709,15 +700,9 @@ void fn_1_DD4DC(PhysObj *obj) {
 // stcoli). Hand-owned (librarian).
 
 
-typedef struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
 
-typedef struct Vec3f {
-    f32 x, y, z;
-} Vec3f;
+
+
 
 #endif  // GAME_VEC3_H
 
@@ -725,32 +710,8 @@ typedef struct Vec3f {
 
 
 
-extern void fn_1_56298(f32, f32, f32, f32);
-extern f32 fn_1_E5734(PhysObj *);
 
-extern u32 lbl_801A66A0;
 
-extern void lbl_8006DFE8(const void *);
-extern void lbl_8006DBAC(void *);
-extern void lbl_8006DB74(void *);
-extern void fn_1_9BBE4(void *, u32, u32, Vec3 *);
-extern void mathutil_mtxA_rotate_y(s32);
-extern void mathutil_mtxA_rotate_x(s32);
-extern void mathutil_mtxA_rotate_z(s32);
-extern s32 fn_1_54F5C(void *, f32, f32);
-extern void fn_80072558(void);
-extern void fn_1_55FF0(f32);
-extern void fn_1_553C4(void *, void *);
-extern void fn_1_556B8(void *);
-extern void lbl_8006E15C(f32, f32, f32);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006D784(void *);
-extern f32 lbl_8006D0B4(f32);
-extern void fn_8006EE70(const Vec3 *, s16 *);
-extern void fn_1_A8DD4(const char *, ...);
-extern void fn_1_E50F0(void *, void (*)(const char *, ...));
-extern void fn_1_E5164(void *, void (*)(const char *, ...));
-extern void fn_1_E52F8(void *, void (*)(const char *, ...));
 
 #define FLAGS (*(u64 *)((u8 *)arg0 + 0x138))
 #define F(off) (*(f32 *)((u8 *)arg0 + (off)))
