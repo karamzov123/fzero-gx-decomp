@@ -4372,7 +4372,7 @@ s32 fn_3_5070(void) {
         }
         /* Read the active menu state after polling input. */
         {
-            s32 state = *(s16 *)&menu.p->unk_C;
+            s32 state = (s16)menu.p->unk_C;
             values.p[state] = stepMenuValue(values.p[state], dir, lo, hi);
         }
         if (old != values.p[menu.p->unk_C]) {

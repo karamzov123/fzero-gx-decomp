@@ -37937,7 +37937,7 @@ void fn_16_2054(void) {
         fn_1_426C(lbl_16_data_82B00.display);
         lbl_16_data_82B00.display = -1;
     }
-    fn_1_48140((*(s32 *)&((&lbl_16_data_82B54)[lbl_1_bss_8B614.unk_C])));
+    fn_1_48140((s32)((&lbl_16_data_82B54)[lbl_1_bss_8B614.unk_C]).unk_0[0]);
     temp_r4 = &lbl_16_bss_220[lbl_1_bss_8B614.unk_C];
     fn_1_80F1C(((s16) temp_r4->unk_324), temp_r4);
 }
