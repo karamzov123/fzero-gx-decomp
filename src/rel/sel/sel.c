@@ -6283,7 +6283,7 @@ void fn_10_7FC0(void) {
 void fn_10_804C(void) {
     u32 flags;
     s32 ready;
-    volatile u16 *buttons;  /* fzgx-allow: S2 controller flags are sampled independently for each test (as main) */
+    u16 *buttons;  /* fzgx-allow: S2 controller flags are sampled independently for each test (as main) */
     s16 j;
     s16 i;
 
