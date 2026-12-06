@@ -3056,3 +3056,15 @@ At `49a509121`, unified `src/rel/main_rel/camera_b.c` prologue declarations
 fragments for `fn_1_A888.c` and `fn_1_ABAC.c` in
 `config/GFZE01/regional_fragments.json`. All three regional builds (GFZP01,
 GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings) pass.
+
+### `ahx_synthobj.c` and `adx_errs.c` own their native `.bss` buffers
+
+At `7da7ffe50`, moved `lbl_80187380` (`AhxSynth *[16]`) and `lbl_801873C0`
+(`u32[6]`) directly into `src/dol/ahx/ahx_synthobj.c` (`.bss 0x80187380..0x801873D8`)
+and `lbl_8017B038` (`signed char[288]`) into `src/dol/adx/adx_errs.c`
+(`.bss 0x8017B038..0x8017B158`), retiring `dol/data/lbl_80187380.c`,
+`dol/data/lbl_801873C0.c`, `dol/data/lbl_8017B038.c`, and their
+`state/dataimports/GFZE01.json` records, and recording matching symbol sizes in
+`config/GFZJ01/symbols.txt` and `config/GFZP01/symbols.txt`. All three regional
+builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings)
+pass.
