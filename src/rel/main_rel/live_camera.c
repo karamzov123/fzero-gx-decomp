@@ -834,7 +834,7 @@ typedef struct {
 extern void *fn_1_86254(int index);
 extern s8 fn_1_86624(void);
 extern void fn_1_8A0C(s16 index);
-extern void fn_1_56B8(void);
+extern u32 fn_1_56B8(void);
 extern u32 fn_1_864E8(int index);
 extern void camera_set_selected_value(u8 value);
 extern void camera_set_result(s16 value);
@@ -845,10 +845,10 @@ extern s32 fn_1_F7BE4(s16 arg0);
 extern u8 fn_1_F8CF0(s32 shift);
 extern const struct fn_1_107B8_lbl_1_rodata_4E0 lbl_1_rodata_4E0;
 extern char *lbl_1_data_212A8[45];
-extern void fn_1_A1588(void *h, u8 track);
-extern void fn_1_A1964(u8 arg);
-extern void fn_1_A1CE8(u32 arg0);
-extern u32 fn_1_F2F34(void);
+extern u32 fn_1_A1588(void *h, u32 track);
+extern u32 fn_1_A1964(u32 arg);
+extern u32 fn_1_A1CE8(u32 arg0);
+extern s32 fn_1_F2F34(void);
 extern s32 fn_1_40BB4(void);
 extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_49410(void);
@@ -874,7 +874,7 @@ extern u32 fn_1_45B2C(Sig_fn_1_45730_LoadResult *);
 extern s32 fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, s32, u32);
 extern void fn_1_45850(Sig_fn_1_45730_LoadResult *);
 extern void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam);
-extern void fn_1_862D4(int index, Vec3 *out);
+extern void fn_1_862D4(int index, void *out);
 extern void fn_1_15578(void *, fn_1_11544_LiveCamVec *, void *, void *, u32, void *, u32, u32, u32, u32);
 extern void fn_8006E2B0(void *, Vec3 *);
 extern u8 fn_1_A5848(void);
@@ -922,18 +922,18 @@ extern u32 lbl_1_bss_F5C;
 extern const f64 lbl_1_rodata_580;
 extern const f64 lbl_1_rodata_588;
 extern const f64 lbl_1_rodata_558[5];
-extern u32 fn_80008E30(u32);
+extern s32 fn_80008E30(u32);
 extern u32 lbl_801A63C0;
-extern s8 fn_1_5370(s8 arg0, s32 arg1);
+extern void fn_1_5370(s32 arg0, s16 arg1);
 extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
 extern void fn_1_8636C(int index, void *arg);
-extern void fn_1_862A8(int, V3 *);
+extern void fn_1_862A8(int index, void *out);
 extern void lbl_8006DC6C(void *);
 extern void lbl_8006E1B0(void *, void *);
 extern void lbl_8006DAEC(void);
 extern void lbl_8006DB30(void);
 extern s32 fn_1_20A5C(Vec3 *pos, f32 *out_t);
-extern int fn_1_4C10(void);
+extern s32 fn_1_4C10(void);
 extern u32 fn_1_F45A4(void);
 extern u32 fn_1_F4594(void);
 extern void fn_1_6DD0(u8 index);
@@ -972,8 +972,8 @@ extern u8 fn_1_1350C(void *arg0, u8 *arg1);
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/live_camera.h"
 
-extern void OSPanic(u8 *file, int line, u8 *message, ...);
-extern u32 fn_80008E30(u32);
+extern void OSPanic(const char *file, int line, const char *msg, ...);
+extern s32 fn_80008E30(u32);
 extern u8 lbl_1_bss_17B4[12];
 extern void strcpy(Obj_1_bss_3B30 *, void *);
 extern u32 *fn_1_1304C(Obj_1_bss_3B30 *, u32);
@@ -981,7 +981,7 @@ extern u8 lbl_1_bss_1810[8984];
 extern void fn_8000659C(void);
 extern u32 OSIsThreadTerminated(u8 *);
 
-extern void fn_1_6DD0(void *);
+extern void fn_1_6DD0(u8 index);
 extern u32 *fn_1_1289C(u32 *);
 extern s32 fn_1_4C10(void);
 extern s32 fn_1_40BB4(void);
@@ -990,12 +990,12 @@ extern u32 fn_1_F45A4(void);
 extern u32 fn_1_F4594(void);
 extern f32 lbl_1_rodata_4E0[5];
 extern f32 lbl_1_bss_1160[403];
-extern void fn_1_5370(s32, s16);
+extern void fn_1_5370(s32 arg0, s16 arg1);
 extern f32 lbl_1_rodata_4F4[19];
 extern const f64 lbl_1_rodata_548[2];
 extern u32 lbl_801A63C0;
-extern void fn_1_8636C(s16, void *);
-extern void fn_1_862A8(s16, void *);
+extern void fn_1_8636C(int index, void *arg);
+extern void fn_1_862A8(int index, void *out);
 extern void lbl_8006DC6C(void *);
 extern void lbl_8006E1B0(void *, void *);
 extern s32 lbl_8006D24C(f32, f32);
@@ -1003,7 +1003,7 @@ extern int sprintf(char *, const char *, ...);
 
 // Reports the camera source location and message used by this routine.
 void fn_1_DA34(void) {
-    OSPanic(lbl_1_data_4420, 0x34, lbl_1_data_4430);
+    OSPanic((const char *)lbl_1_data_4420, 0x34, (const char *)lbl_1_data_4430);
 }
 /* fzgx:end fn_1_DA34 */
 
@@ -1501,10 +1501,10 @@ extern struct fn_1_E174_lbl_1_bss_1148 lbl_1_bss_1148;
 extern GamePad lbl_1_bss_9F8[4];
 extern struct fn_1_E174_lbl_1_data_43B8 lbl_1_data_43B8;
 extern struct fn_1_E174_lbl_1_rodata_4E0 lbl_1_rodata_4E0;
-extern u32 fn_1_A1588(Sig_ADXT_Stop_ADXTHandle *, u32);
-extern u32 fn_1_A1964(u32);
-extern u32 fn_1_A1CE8(u32);
-extern u32 fn_1_F2F34(void);
+extern u32 fn_1_A1588(void *h, u32 track);
+extern u32 fn_1_A1964(u32 arg);
+extern u32 fn_1_A1CE8(u32 arg0);
+extern s32 fn_1_F2F34(void);
 extern u32 lbl_1_bss_6EAD0;
 extern s32 fn_1_40BB4(void);
 extern u8 lbl_1_bss_6F243;
@@ -2063,9 +2063,9 @@ extern s16 fn_1_7B054(void);
 extern s16 lbl_1_bss_960;
 extern struct fn_1_EBE4_lbl_1_bss_1148 lbl_1_bss_1148;
 extern struct fn_1_EBE4_lbl_1_data_43B8 lbl_1_data_43B8;
-extern u32 fn_1_A1588(Sig_ADXT_Stop_ADXTHandle *, u32);
-extern u32 fn_1_A1CE8(u32);
-extern u32 fn_1_F2F34(void);
+extern u32 fn_1_A1588(void *h, u32 track);
+extern u32 fn_1_A1CE8(u32 arg0);
+extern s32 fn_1_F2F34(void);
 extern u32 lbl_1_bss_6EAD0;
 extern u8 lbl_1_bss_6F243;
 extern void fn_1_10138(void *);
@@ -2175,7 +2175,7 @@ typedef void (*Fn1EE04Handler)(Fn1EE04Context *, void *);
 void fn_1_EE04(Fn1EE04Context *context) {
     ((Fn1EE04Handler *)&lbl_1_data_4440)[context->state](
         context, &lbl_1_data_4440);
-    fn_1_6DD0( (u8)(void *)(0));
+    fn_1_6DD0(0);
 }
 /* fzgx:end fn_1_EE04 */
 
@@ -2389,13 +2389,13 @@ mode_done:
         update_mode(arg0, p_lbl_1_rodata_4E0);
         arg0->unk_2 = arg0->unk_12;
         ((Fn1EE44Handler *)((u8 *)p_lbl_1_data_43B8 + 0x88))[arg0->unk_2](arg0, (u8 *)p_lbl_1_data_43B8 + 0x88);
-        fn_1_6DD0( (u8)(void *)(0));
+        fn_1_6DD0(0);
     }
     if (arg0->unk_4 != arg0->unk_14) {
         update_mode(arg0, p_lbl_1_rodata_4E0);
         arg0->unk_4 = arg0->unk_14;
         ((Fn1EE44Handler *)((u8 *)p_lbl_1_data_43B8 + 0x88))[arg0->unk_2](arg0, (u8 *)p_lbl_1_data_43B8 + 0x88);
-        fn_1_6DD0( (u8)(void *)(0));
+        fn_1_6DD0(0);
     }
     if (arg0->unk_2 == 5 || arg0->unk_2 == -1)
         arg0->unk_6 = -1;
@@ -2795,7 +2795,7 @@ extern s16 fn_1_7B054(void);
 
 extern u8 fn_1_3F1F8(void);
 extern u32 fn_1_4630();
-extern void fn_80006E10(u32 arg0);
+extern void fn_80006E10(const char *path);
 extern int sprintf(char *s, const char *format, ...);
 extern u32 lbl_801A6410;
 
@@ -2819,7 +2819,7 @@ void fn_1_F6A8(void) {
         return;
     }
 
-    fn_80006E10( (u32)((const char *)dat + 0x280));
+    fn_80006E10((const char *)dat + 0x280);
     dat->unk_13C = 0;
     st->unk_67C = 0;
     dat->unk_140 = 0;
@@ -2870,7 +2870,7 @@ void fn_1_F6A8(void) {
     fn_1_45850(&file);
 
     if (fn_1_7B054() == 50) {
-        fn_80006E10( (u32)((const char *)dat + 0x350));
+        fn_80006E10((const char *)dat + 0x350);
         return;
     }
 
@@ -2898,7 +2898,7 @@ void fn_1_F6A8(void) {
     fn_1_458A0(&file, (void *)st->unk_684, size, 0);
     fn_1_45850(&file);
 
-    fn_80006E10( (u32)((const char *)dat + 0x350));
+    fn_80006E10((const char *)dat + 0x350);
 }
 #pragma opt_common_subs reset
 /* fzgx:end fn_1_F6A8 */
@@ -3421,13 +3421,13 @@ typedef struct {
     f32 m[3][4];
 } LiveCamMtx;
 
-extern u32 fn_1_A1588(Sig_ADXT_Stop_ADXTHandle *, u32);
+extern u32 fn_1_A1588(void *h, u32 track);
 extern int fn_1_45730(char *, Sig_fn_1_45730_LoadResult *);
 extern u32 fn_1_45B2C(Sig_fn_1_45730_LoadResult *);
 extern s32 fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, s32, u32);
 extern void fn_1_45850(Sig_fn_1_45730_LoadResult *);
 extern u32 fn_1_107B8(Sig_fn_1_101D0_Fn_1_101D0_State *);
-extern void fn_1_862D4(s16, Vec3 *);
+extern void fn_1_862D4(int index, void *out);
 extern void fn_1_15578(void *, fn_1_11544_LiveCamVec *, void *, void *, u32, void *, u32, u32, u32, u32);
 extern void fn_8006E2B0(void *, Vec3 *);
 
@@ -3438,11 +3438,11 @@ extern void fn_8006E2B0(void *, Vec3 *);
 extern s16 fn_1_7B054(void);
 extern void fn_1_10138();
 extern void fn_1_8840(void);
-extern u32 fn_1_A1CE8(u32);
+extern u32 fn_1_A1CE8(u32 arg0);
 extern s32 fn_1_F2F34(void);
 extern u8 fn_1_3F1F8(void);
 extern u32 fn_1_4630();
-extern void fn_80006E10(u32 arg0);
+extern void fn_80006E10(const char *path);
 extern int sprintf(char *s, const char *format, ...);
 extern u32 lbl_801A6410;
 extern const f64 lbl_1_rodata_580;
@@ -3451,30 +3451,30 @@ extern u32 lbl_1_bss_F5C;
 extern s32 camera_get_state(void);
 extern u32 lbl_801A63C0;
 extern u32 fn_1_864E8(int index);
-extern u8 fn_1_86624(void);
+extern s8 fn_1_86624(void);
 extern void camera_set_result(s16 value);
 extern void camera_set_selected_value(u8 value);
-extern void fn_1_5370(s32, s16);
+extern void fn_1_5370(s32 arg0, s16 arg1);
 extern s32 fn_80008E30(u32);
 extern s32 fn_1_40BB4(void);
 extern void *lbl_8006D5A4(void *, void *, void *, f32);
 extern void fn_1_8636C(int index, void *arg);
-extern void fn_1_862A8(s16, void *);
+extern void fn_1_862A8(int index, void *out);
 extern void lbl_8006DC6C(void *);
 extern void lbl_8006E1B0(void *, void *);
 extern void lbl_8006DAEC(void);
 extern void lbl_8006DB30(void);
 extern u32 fn_1_20A5C(void *, void *);
-extern int fn_1_4C10(void);
+extern s32 fn_1_4C10(void);
 extern u32 fn_1_F45A4(void);
 extern u32 fn_1_F4594(void);
 extern void *fn_1_86254(int index);
-extern void fn_1_6DD0(void *);
+extern void fn_1_6DD0(u8 index);
 extern void fn_1_8A0C(s16 index);
 extern u32 fn_1_56B8(void);
 extern f32 lbl_1_rodata_4E0[];
 extern f32 lbl_1_bss_1160[403];
-extern u32 fn_1_A1964(u32);
+extern u32 fn_1_A1964(u32 arg);
 extern void fn_1_A2D84(u32 arg0);
 extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
@@ -4396,10 +4396,10 @@ extern f32 lbl_1_bss_17F0;
 extern f32 lbl_1_bss_17F4;
 extern u32 lbl_801A63C0;
 extern Entry lbl_1_data_47B4[];
-extern void fn_1_862A8(int, V3 *);
-extern void fn_1_8636C(int, void *);
-extern void fn_1_862D4(int, void *);
-extern void fn_1_8645C(int, void *);
+extern void fn_1_862A8(int index, void *out);
+extern void fn_1_8636C(int index, void *arg);
+extern void fn_1_862D4(int index, void *out);
+extern void fn_1_8645C(int index, void *arg);
 extern void lbl_8006DBAC(void *);
 extern void lbl_8006E1B0(void *, void *);
 
@@ -4490,9 +4490,9 @@ extern GamePad lbl_1_bss_9F8[4];
 extern LcEntry lbl_1_data_47B4[];
 
 extern s32 fn_1_40BB4(void);
-extern void fn_1_862D4(int, void *);
-extern void fn_1_8645C(int, void *);
-extern void fn_1_8636C(int, void *);
+extern void fn_1_862D4(int index, void *out);
+extern void fn_1_8645C(int index, void *arg);
+extern void fn_1_8636C(int index, void *arg);
 extern u32 fn_1_20A5C(void *, void *);
 extern void fn_1_15578(void *, LcVec *, void *, void *, u32, void *, u32, u32, u32, u32);
 extern void lbl_8006DBAC(void *);
@@ -4986,8 +4986,8 @@ void fn_1_1212C(Lc1212C *cam) {
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/live_camera.h"
 
-extern void OSPanic(u8 *file, int line, u8 *message, ...);
-extern u32 fn_80008E30(u32);
+extern void OSPanic(const char *file, int line, const char *msg, ...);
+extern s32 fn_80008E30(u32);
 extern u8 lbl_1_bss_17B4[12];
 extern void strcpy(Obj_1_bss_3B30 *, void *);
 extern u32 *fn_1_1304C(Obj_1_bss_3B30 *, u32);
@@ -4995,7 +4995,7 @@ extern u8 lbl_1_bss_1810[8984];
 extern void fn_8000659C(void);
 extern u32 OSIsThreadTerminated(u8 *);
 
-extern void fn_1_6DD0(void *);
+extern void fn_1_6DD0(u8 index);
 extern u32 *fn_1_1289C(u32 *);
 extern s32 fn_1_4C10(void);
 extern s32 fn_1_40BB4(void);
@@ -5004,19 +5004,19 @@ extern u32 fn_1_F45A4(void);
 extern u32 fn_1_F4594(void);
 extern f32 lbl_1_rodata_4E0[5];
 extern f32 lbl_1_bss_1160[403];
-extern void fn_1_5370(s32, s16);
+extern void fn_1_5370(s32 arg0, s16 arg1);
 extern f32 lbl_1_rodata_4F4[19];
 extern const f64 lbl_1_rodata_548[2];
 extern u32 lbl_801A63C0;
-extern void fn_1_8636C(s16, void *);
-extern void fn_1_862A8(s16, void *);
+extern void fn_1_8636C(int index, void *arg);
+extern void fn_1_862A8(int index, void *out);
 extern void lbl_8006DC6C(void *);
 extern void lbl_8006E1B0(void *, void *);
 extern s32 lbl_8006D24C(f32, f32);
 extern int sprintf(char *, const char *, ...);
 
-extern void OSPanic(u8 *file, int line, u8 *message, ...);
-extern u32 fn_80008E30(u32);
+extern void OSPanic(const char *file, int line, const char *msg, ...);
+extern s32 fn_80008E30(u32);
 extern u8 lbl_1_bss_17B4[12];
 extern void strcpy(Obj_1_bss_3B30 *, void *);
 extern u32 *fn_1_1304C(Obj_1_bss_3B30 *, u32);
@@ -5024,7 +5024,7 @@ extern u8 lbl_1_bss_1810[8984];
 extern void fn_8000659C(void);
 extern u32 OSIsThreadTerminated(u8 *);
 
-extern void fn_1_6DD0(void *);
+extern void fn_1_6DD0(u8 index);
 extern u32 *fn_1_1289C(u32 *);
 
 // Prints the live-camera status text for the current camera event.
@@ -5360,13 +5360,13 @@ typedef struct {
     f32 m[3][4];
 } LiveCamMtx;
 
-extern u32 fn_1_A1588(Sig_ADXT_Stop_ADXTHandle *, u32);
+extern u32 fn_1_A1588(void *h, u32 track);
 extern int fn_1_45730(char *, Sig_fn_1_45730_LoadResult *);
 extern u32 fn_1_45B2C(Sig_fn_1_45730_LoadResult *);
 extern s32 fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, s32, u32);
 extern void fn_1_45850(Sig_fn_1_45730_LoadResult *);
 extern u32 fn_1_107B8(Sig_fn_1_101D0_Fn_1_101D0_State *);
-extern void fn_1_862D4(s16, Vec3 *);
+extern void fn_1_862D4(int index, void *out);
 extern void fn_1_15578(void *, fn_1_11544_LiveCamVec *, void *, void *, u32, void *, u32, u32, u32, u32);
 extern void fn_8006E2B0(void *, Vec3 *);
 
