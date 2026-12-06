@@ -28574,19 +28574,6 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/data/lbl_12_data_E98.c",
-    "symbols": [
-      "lbl_12_data_E98",
-      "lbl_12_data_EA0",
-      "lbl_12_data_EC4"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "movie_module",
     "source": "rel/movie_module/data/lbl_12_rodata_0.c",
     "symbols": [
       "lbl_12_rodata_0",

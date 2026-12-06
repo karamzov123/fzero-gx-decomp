@@ -2991,3 +2991,18 @@ and `src/rel/title/name_entry.c`) with the existing `PPC_ABS(offset)` wrapper in
 direct CodeWarrior intrinsic calls in REL code (the two remaining regex matches
 in `scope_metrics.py` are inside comments). All three regional builds (GFZP01,
 GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings) pass.
+
+### `fn_12_3D624.c` and `cftfx.c` own their native CFT `.data` objects
+
+At `e6f80aa75`, retired the standalone data-import unit
+`rel/movie_module/data/lbl_12_data_E98.c` (`.data 0xE98..0xEE8`, three symbols,
+three `explicit_zero_data` pragma pairs, and its generated header) by moving
+each definition into its sole consumer TU with native C types:
+
+- `src/rel/movie_module/fn_12_3D624.c`: owns `lbl_12_data_E98` (`.data 0xE98..0xEA0`, pointer to `lbl_12_rodata_2E10` + null word)
+- `src/rel/movie_module/cftfx.c`: owns `lbl_12_data_EA0` and `lbl_12_data_EC4` (`.data 0xEA0..0xEE8`, both `CFTMtx3D` color-conversion matrices)
+
+Removed the retired `movie_module:lbl_12_data_{E98,EA0,EC4}` records from
+`state/dataimports/GFZE01.json`. Both TUs emit exact `.text` and `.data`
+against retail; all three regional builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes
+each) and `fzgx lint` (0 findings) pass.
