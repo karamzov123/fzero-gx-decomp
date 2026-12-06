@@ -8,13 +8,30 @@
 #include "font.h"
 extern f32 lbl_17_rodata_0[6];
 extern const f32 lbl_17_rodata_1C;
-extern u8 lbl_1_bss_5138[0x104];
+typedef struct {
+    u8 pad0[0xE0];
+    u8 unk_E0;
+    u8 unk_E1;
+    u8 unk_E2;
+    u8 pad_E3[0x21];
+} InterviewTimer;
+extern InterviewTimer lbl_1_bss_5138;
 extern u32 lbl_1_bss_6D82C;
 extern u32 lbl_1_bss_6EAB4;
 extern void *lbl_1_bss_6EAD0;
 extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_96A;
-extern u8 lbl_1_bss_9F8[0x50];
+typedef struct {
+    u16 unk_0;
+    u16 unk_2;
+    u8 pad_4[0x4];
+    u16 unk_8;
+    u16 unk_A;
+    u8 pad_C[0x4];
+    u16 unk_10;
+    u16 unk_12;
+} InterviewPadInput;
+extern InterviewPadInput lbl_1_bss_9F8[4];
 typedef struct {
     u16 unk_0;
     u16 unk_2;
@@ -867,7 +884,7 @@ void fn_17_C9C(void) {
 }
 /* fzgx:end fn_17_C9C */
 
-/* fzgx:begin fn_17_DB4 noprologue */
+/* fzgx:begin fn_17_DB4 */
 #include "game/pad.h"
 #include "types.h"
 
@@ -881,23 +898,7 @@ typedef struct {
     u8 unk_E;
 } fn_17_DB4_Mode;
 
-/* local view of a button record: .bss 0x9F8 per port, .bss 0xD58 all ports */
-typedef struct {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    u16 unk_8;
-    u8 pad_A[0x6];
-    u16 unk_10;
-    u16 unk_12;
-} fn_17_DB4_Buttons;
 
-/* local view of lbl_1_bss_5138 */
-typedef struct {
-    u8 pad_0[0xE0];
-    u8 unk_E0;
-    u8 unk_E1;
-    u8 unk_E2;
-} fn_17_DB4_Timer;
 
 /* the retail TU's .data up to this function's strings, so MWCC addresses it off one section base; the
  * fzgx_pool_ objects stand at their retail offsets for the tables and strings this function reads and the data in
@@ -1009,10 +1010,7 @@ __declspec(section ".fzgxpool") static void fzgx_bss_prime(void) {
 }
 #pragma section code_type ".text"
 
-extern fn_17_DB4_Timer lbl_1_bss_5138;
 extern u8 lbl_1_bss_25E98;
-extern fn_17_DB4_Buttons lbl_1_bss_9F8[];
-extern fn_17_DB4_Buttons lbl_1_bss_D58;
 extern char *lbl_1_data_20B14[];
 extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_96A;
@@ -1045,7 +1043,7 @@ static inline s16 fn_17_DB4_entry(s32 kind, s16 row, s16 col, s16 i) {
 void fn_17_DB4(void) {
     char buf[0x20];
     fn_17_DB4_Mode *mode;
-    fn_17_DB4_Buttons *buttons;
+    InterviewPadStatus *buttons;
     s16 i;
     s16 dir;
     char *name;
@@ -1543,7 +1541,7 @@ void fn_17_1798(void) {
 }
 /* fzgx:end fn_17_1798 */
 
-/* fzgx:begin fn_17_1DA4 noprologue */
+/* fzgx:begin fn_17_1DA4 */
 #include "game/pad.h"
 #include "types.h"
 
@@ -1568,14 +1566,6 @@ typedef struct {
     void *unk_14;
 } fn_17_1DA4_Group;
 
-/* local view of one 0x14-byte entry of lbl_1_bss_9F8 */
-typedef struct {
-    u8 pad_0[0x8];
-    u16 unk_8;
-    u8 pad_A[0x6];
-    u16 unk_10;
-    u16 unk_12;
-} fn_17_1DA4_Input;
 
 /* the retail TU's .data up to this function's tables, so MWCC addresses it off one section base; the
  * fzgx_pool_ objects stand at their retail offsets for the tables this function reads and the data in between
@@ -1669,7 +1659,6 @@ static const u32 fzgx_pool_rodata_24[8] = {0x3DCCCCCD, 0x47AFC800, 0x00FF00FF, 0
 __declspec(section ".fzgxpool") static void fzgx_pool_keep_24(void) { const u32 *volatile cp; cp = fzgx_pool_rodata_24; }  /* fzgx-allow: S2 pool primer sink */
 #pragma section code_type ".text"
 
-extern fn_17_1DA4_Input lbl_1_bss_9F8[];
 extern u8 lbl_1_bss_25E98;
 
 extern void fn_17_7098(fn_17_1DA4_Group *);
@@ -2249,7 +2238,7 @@ void fn_17_2938(void) {
 }
 /* fzgx:end fn_17_2938 */
 
-/* fzgx:begin fn_17_2B9C noprologue */
+/* fzgx:begin fn_17_2B9C */
 #include "types.h"
 
 #include "rel/interview/interview.h"
@@ -2264,20 +2253,7 @@ typedef struct InterviewControl {
     u8 pad5C[0xCC];
     u8 unk_128;
 } InterviewControl;
-typedef struct InterviewInput {
-    u8 pad0[8];
-    u16 unk_8;
-    u8 padA[10];
-} InterviewInput;
-typedef struct InterviewTimer {
-    u8 pad0[0xE0];
-    u8 unk_E0;
-    u8 unk_E1;
-    u8 unk_E2;
-} InterviewTimer;
-extern InterviewInput lbl_1_bss_9F8[];
 extern u8 lbl_1_bss_25E98;
-extern InterviewTimer lbl_1_bss_5138;
 extern void fn_17_1798(void);
 extern void fn_17_9F8(void);
 extern u8 fn_1_B7C00(void);
@@ -144688,7 +144664,7 @@ void fn_17_802C(void) {
     v22 = pb->unk_20;
     v23 = pd->unk_38;
     if (v22 >= v23 && pb->unk_F9 != 0) {
-        v24 = lbl_1_bss_5138[0xE2];
+        v24 = lbl_1_bss_5138.unk_E2;
         if (v22 >= pd->unk_3C) {
             pb->unk_FB = 0;
         } else {
@@ -144708,7 +144684,7 @@ void fn_17_802C(void) {
     v32 = pd->unk_38;
     v33 = 0;
     if (v31 >= v32 && pb->unk_FA != 0 && pb->unk_F9 == 0) {
-        v36 = lbl_1_bss_5138[0xE2];
+        v36 = lbl_1_bss_5138.unk_E2;
         if (v31 >= (s32)lbl_17_data_63058.unk_3C) {
             pb->unk_FB = 0;
         } else {
