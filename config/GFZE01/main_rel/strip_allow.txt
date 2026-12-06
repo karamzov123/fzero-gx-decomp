@@ -86,3 +86,5 @@ bg_cas_c_stripped_0  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code 
 bg_cas_c_stripped_1  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 bg_cas_c_stripped_2  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 spline_d_stripped_0  # spline_d.c, WARNING: compiler-diff device. Stub for a debug dump retail stripped; creates the unread .data format strings 0x3E910..0x3E9B0 in retail order. Retail has no copy
+phys_vec_flip  # phys.c, inlined at the -1.0f sites of DDF80..E1A00; defined first because retail pools -1.0f at the TU start
+unit_sign  # phys.c, inlined in fn_1_DEDC4; defined first because retail pools its limits at the TU start

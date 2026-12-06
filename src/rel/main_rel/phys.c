@@ -412,16 +412,29 @@ extern void *game_camera_get(void);
 
 
 /* fzgx:begin fn_1_DCFA4 */
+/* Plain static helpers defined ahead of every function of the TU: MWCC pools their literals (-1.0f and the
+ * unit_sign limits) at the definition, which is where retail has them (pool 0x0..0x13). The calls are inlined and
+ * the out-of-line copies are dead-stripped at link (strip_allow.txt). */
+static void phys_vec_flip(Vec3 *v) {
+    psvec_scale(v, -1.0f, v);
+}
+
+/* 1 if c is +1, -1 if it is -1 (within one ulp), else 0 */
+static s16 unit_sign(f32 c) {
+    if (0.9999998807907104f <= c && 1.0000001192092896f >= c) {
+        return 1;
+    }
+    if (-1.0000001192092896f <= c && -0.9999998807907104f >= c) {
+        return -1;
+    }
+    return 0;
+}
+
 /* WARNING: compiler-diff device, not original code: pool primer. fn_1_DCFA4 and fn_1_DD4DC read the pool through
- * lbl_1_rodata_6780, so nothing in the TU creates retail's first 0x6C0 pool bytes in order; this primer lays them out
+ * lbl_1_rodata_6780, so nothing in the TU creates retail's pool from 0x18 to 0x4C in order; this primer lays them out
  * (the later functions' own literals then land on retail's offsets). */
 #pragma section code_type ".fzgxpool"
 static void fzgx_phys_pool_primer(volatile f32 *f, volatile f64 *d) {  /* fzgx-allow: S2 pool primer sink */
-    *f = -1.0f;
-    *f = 0.99999988079071044921875f;
-    *f = 1.00000011920928955078125f;
-    *f = -1.00000011920928955078125f;
-    *f = -0.99999988079071044921875f;
     *d = 1.1920928955078125e-07;
     *f = 0.0f;
     *f = 5.0f;
@@ -1371,26 +1384,11 @@ static inline f32 plane_dist(Vec3 *p, Vec3 *point, Vec3 *normal) {
     return mathutil_vec_dot_prod(&d, normal);
 }
 
-/* 1 if c is +1, -1 if it is -1 (within one ulp), else 0 */
-static inline s16 unit_sign(f32 c) {
-    if (0.9999998807907104f <= c && 1.0000001192092896f >= c) {
-        return 1;
-    }
-    if (-1.0000001192092896f <= c && -0.9999998807907104f >= c) {
-        return -1;
-    }
-    return 0;
-}
-
 static inline f32 xz_sq(Vec3 *v) {
     f32 r;
     r = v->x * v->x;
     r += v->z * v->z;
     return r;
-}
-
-static inline void fn_1_DEDC4_flip(Vec3 *v) {
-    psvec_scale(v, -1.0f, v);
 }
 
 s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit, Vec3 *out, f32 radius) {
@@ -1472,7 +1470,7 @@ s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit
         lbl_8006D668( (void *)((Vec3 *)(&nrm)));
         psvec_scale(&nrm, radius, out);
         if (d * ((f32)(nrm.x * out->x) + (f32)(nrm.z * out->z) - d) > 0.0f) {
-            fn_1_DEDC4_flip(out);
+            phys_vec_flip(out);
         }
         lbl_8006E1C0( (void *)(Vec3 *)(out), (void *)(Vec3 *)(&pos));
         psvec_scale(normal, 0.0001f * plane_dist(&pos, point, normal), hit);
@@ -1485,10 +1483,10 @@ s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit
         psvec_scale(&nrm, radius, out);
         if (reach <= radius) {
             if (cross_d * ((f32)(nrm.x * out->x) + (f32)(nrm.z * out->z) - cross_d) <= 0.0f) {
-                fn_1_DEDC4_flip(out);
+                phys_vec_flip(out);
             }
         } else {
-            fn_1_DEDC4_flip(out);
+            phys_vec_flip(out);
         }
         lbl_8006E1C0( (void *)(Vec3 *)(out), (void *)(Vec3 *)(&pos));
         psvec_scale(normal, 0.0001f * plane_dist(&pos, point, normal), hit);
