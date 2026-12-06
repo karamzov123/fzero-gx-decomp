@@ -272,7 +272,7 @@ extern void fn_1_1596DC(int index);
 extern void fn_1_484CC(s32 index);
 extern void fn_1_12EF80(s16 value, s16 *row, s16 *column);
 extern void fn_1_9C724(void);
-extern void fn_1_DD890();
+extern void fn_1_DD890(PhysObj *arg0, f32 arg1);
 extern void fn_1_9CC40(void);
 extern const LocalStruct lbl_1_rodata_26F8;
 extern s8 fn_1_A5DC4(void);
@@ -733,17 +733,11 @@ typedef struct Vec3f {
 
 
 
-struct fn_1_DD890_lbl_801A66A0 {
-    u32 unk_0;
-};
 
 extern void fn_1_56298(f32, f32, f32, f32);
 extern f32 fn_1_E5734(PhysObj *);
 
-extern struct fn_1_DD890_lbl_801A66A0 lbl_801A66A0[1];
-#define lbl_801A66A0 (lbl_801A66A0[0])
 
-extern void lbl_8006DFE8(const void *);
 extern void lbl_8006DBAC(void *);
 extern void lbl_8006DB74(void *);
 extern void fn_1_9BBE4(void *, u32, u32, Vec3 *);
@@ -761,8 +755,6 @@ extern void lbl_8006D784(void *);
 extern f32 lbl_8006D0B4(f32);
 extern void fn_8006EE70(const Vec3 *, s16 *);
 extern void fn_1_A8DD4(const char *, ...);
-extern void fn_1_E50F0(void *, void (*)(const char *, ...));
-extern void fn_1_E5164(void *, void (*)(const char *, ...));
 extern void fn_1_E52F8(void *, void (*)(const char *, ...));
 
 #define FLAGS (*(u64 *)((u8 *)arg0 + 0x138))
@@ -1393,10 +1385,7 @@ __declspec(section ".fzgxpool") static void fzgx_pool_prime7(void) {
 }
 #pragma section code_type ".text"
 
-extern f32 fn_1_9E14C(u32, void *, f32);
 extern f32 fn_1_9E194(u32, void *, f32);
-extern u32 fn_1_A5594(u32, void *);
-extern void lbl_8006D7DC(const void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_z(s32);
@@ -1424,10 +1413,10 @@ void fn_1_DE9C4(PhysObj *arg0) {
     mathutil_mtxA_rotate_z((182.04444885253906f * arg0->unk_168->z));
     mathutil_mtxA_rotate_y((182.04444885253906f * arg0->unk_168->y));
     mathutil_mtxA_rotate_x((182.04444885253906f * arg0->unk_168->x));
-    lbl_8006E0B4(fn_1_9E14C(v2[6], (void *)v2[7], v4), fn_1_9E14C(v2[8], (void *)v2[9], v4), fn_1_9E14C(v2[10], (void *)v2[11], v4));
-    mathutil_mtxA_rotate_z((182.04444885253906f * fn_1_9E14C(v2[4], (void *)v2[5], v4)));
-    mathutil_mtxA_rotate_y((182.04444885253906f * fn_1_9E14C(v2[2], (void *)v2[3], v4)));
-    mathutil_mtxA_rotate_x((182.04444885253906f * fn_1_9E14C(v2[0], (void *)v2[1], v4)));
+    lbl_8006E0B4(fn_1_9E14C(v4, v2[6], v2[7]), fn_1_9E14C(v4, v2[8], v2[9]), fn_1_9E14C(v4, v2[10], v2[11]));
+    mathutil_mtxA_rotate_z((182.04444885253906f * fn_1_9E14C(v4, v2[4], v2[5])));
+    mathutil_mtxA_rotate_y((182.04444885253906f * fn_1_9E14C(v4, v2[2], v2[3])));
+    mathutil_mtxA_rotate_x((182.04444885253906f * fn_1_9E14C(v4, v2[0], v2[1])));
     psvec_set(&arg0->unk_54, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     fn_8006F6A8(&loc_8);
     arg0->unk_78.x = 9.58738019107841e-05f * loc_8.angle_y;
@@ -1677,7 +1666,6 @@ extern void fn_1_A7024(f32, f32, f32, f32);
 extern void lbl_8006DB74(void *);
 extern void lbl_8006DCDC(void);
 extern void lbl_8006DB30(void);
-extern void fn_1_E1408(void *, void *);
 
 #include "psvec.h"
 
@@ -1688,18 +1676,13 @@ typedef struct DF2A4Mtx { f32 m[3][4]; } DF2A4Mtx;
 
 extern const f32 lbl_1_rodata_6780[];
 extern void lbl_8006DBAC(void *);
-extern void fn_8006E2B0(void *, void *);
-extern f32 lbl_8006D534(void *, void *);
-extern void lbl_8006D5F0(void *, void *, f32);
 extern void fn_8006E250(void *, void *);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void lbl_8006E0A4(void *);
 extern void lbl_8006DB74(void *);
 extern void lbl_8006DC34(void *);
-extern void lbl_8006D7DC(const void *);
 extern void lbl_8006DFC4(void *);
 extern void lbl_8006D758(void);
-extern s32 fn_1_DEDC4(void *, void *, void *, Vec3 *, Vec3 *, Vec3 *, Vec3 *, f32);
 
 static inline void vec_dot(Vec3 *a, Vec3 *b, f32 *dot) {
     f32 result;

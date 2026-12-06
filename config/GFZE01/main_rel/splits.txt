@@ -718,9 +718,6 @@ rel/main_rel/bg_aur.c:
 	.rodata     start:0x0000CF40 end:0x0000D048 align:8
 	.data       start:0x000463C8 end:0x00046408 align:8
 
-rel/main_rel/phys/fn_1_DE9C4.c:
-	.text       start:0x000DE9C4 end:0x000DEDC4 align:4
-
 rel/main_rel/sel_static_disp_c/fn_1_14A028.c:
 	.text       start:0x0014A028 end:0x0014A17C align:4
 
@@ -753,10 +750,6 @@ rel/main_rel/data/lbl_1_bss_7ED58.c:
 
 rel/main_rel/data/lbl_1_bss_8FD60.c:
 	.bss        start:0x0008FD60 end:0x0008FD68 align:32
-
-rel/main_rel/phys/fn_1_E1A00.c:
-	.text       start:0x000E1A00 end:0x000E1C10 align:4
-	.data       start:0x0003DCE0 end:0x0003DDA8 align:8
 
 rel/main_rel/sound/fn_1_A2A70.c:
 	.text       start:0x000A2A70 end:0x000A2D84 align:4
@@ -940,9 +933,6 @@ rel/main_rel/background_b.c:
 rel/main_rel/sound/fn_1_A266C.c:
 	.text       start:0x000A266C end:0x000A2A70 align:4
 
-rel/main_rel/phys/fn_1_DD890.c:
-	.text       start:0x000DD890 end:0x000DDF80 align:4
-
 rel/main_rel/spline_c.c:
 	.text       start:0x000F75D8 end:0x000F7A20 align:4
 	.rodata     start:0x00006E20 end:0x00006E38 align:8
@@ -1082,9 +1072,6 @@ rel/main_rel/bg_win/fn_1_15C4EC.c:
 
 rel/main_rel/load/fn_1_46EE8.c:
 	.text       start:0x00046EE8 end:0x0004706C align:4
-
-rel/main_rel/phys/fn_1_DDF80.c:
-	.text       start:0x000DDF80 end:0x000DE9C4 align:4
 
 rel/main_rel/ghost/fn_1_EF5E0.c:
 	.text       start:0x000EF5E0 end:0x000EF768 align:4
@@ -1453,17 +1440,11 @@ rel/main_rel/sel_static_disp_c/fn_1_14C35C.c:
 rel/main_rel/background/fn_1_9D420.c:
 	.text       start:0x0009D420 end:0x0009D77C align:4
 
-rel/main_rel/phys/fn_1_DF6AC.c:
-	.text       start:0x000DF6AC end:0x000DFBBC align:4
-
 rel/main_rel/_prolog_b/fn_1_3308.c:
 	.text       start:0x00003308 end:0x00003920 align:4
 
 rel/main_rel/background/fn_1_9C724.c:
 	.text       start:0x0009C724 end:0x0009CC40 align:4
-
-rel/main_rel/phys/fn_1_DF2A4.c:
-	.text       start:0x000DF2A4 end:0x000DF6AC align:4
 
 rel/main_rel/camera_b/fn_1_90E0.c:
 	.text       start:0x000090E0 end:0x0000A888 align:4
@@ -1474,9 +1455,6 @@ rel/main_rel/_prolog_b/fn_1_21E4.c:
 
 rel/main_rel/phys/fn_1_E5CC4.c:
 	.text       start:0x000E5CC4 end:0x000E733C align:4
-
-rel/main_rel/phys/fn_1_DFBBC.c:
-	.text       start:0x000DFBBC end:0x000E1A00 align:4
 
 rel/main_rel/sel_static_disp/fn_1_139440.c:
 	.text       start:0x00139440 end:0x00139A3C align:4
@@ -1495,9 +1473,6 @@ rel/main_rel/sel_static_disp/fn_1_13EF64.c:
 
 rel/main_rel/live_camera/fn_1_10AF0.c:
 	.text       start:0x00010AF0 end:0x00011748 align:4
-
-rel/main_rel/phys/fn_1_DEDC4.c:
-	.text       start:0x000DEDC4 end:0x000DF2A4 align:4
 
 rel/main_rel/background/fn_1_9A1E8.c:
 	.text       start:0x0009A1E8 end:0x0009A508 align:4
@@ -1651,7 +1626,8 @@ rel/main_rel/bg_for.c:
 	.bss        start:0x0007ADE8 end:0x0007AE88 align:8
 
 rel/main_rel/phys/fn_1_DCFA4.c:
-	.text       start:0x000DCFA4 end:0x000DD890 align:4
+	.text       start:0x000DCFA4 end:0x000E1C10 align:4
+	.data       start:0x0003DCE0 end:0x0003DDA8 align:8
 
 rel/main_rel/data/lbl_1_bss_7AE88.c:
 	.bss        start:0x0007AE88 end:0x0007AEB8 align:8
