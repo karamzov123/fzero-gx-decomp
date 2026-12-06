@@ -357,6 +357,9 @@ def _include_shared_types(out: List[str]) -> List[str]:
     if any(re.search(r"^\s*Vec3 unk_", text, re.M) for text in out) and '#include "game/vec3.h"' not in out:
         at = next(i for i, line in enumerate(out) if line.startswith('#include "types.h"'))
         out.insert(at + 1, '#include "game/vec3.h"')
+    if any(re.search(r"^\s*extern GamePad \w", text, re.M) for text in out) and '#include "game/pad.h"' not in out:
+        at = next(i for i, line in enumerate(out) if line.startswith('#include "types.h"'))
+        out.insert(at + 1, '#include "game/pad.h"')
     if any(re.search(r"^\s*(?:extern )?GXColor \w", text, re.M) for text in out) and '#include "dolphin/gx/GXStruct.h"' not in out:
         at = next(i for i, line in enumerate(out) if line.startswith('#include "types.h"'))
         out.insert(at + 1, '#include "dolphin/gx/GXStruct.h"')
