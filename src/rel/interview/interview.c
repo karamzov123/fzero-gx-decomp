@@ -2,6 +2,9 @@
 #include "ppc_intrinsics.h"
 #include "rel/interview/globals.h"
 #include "rel/interview/interview.h"
+#include "rel/main_rel/heap.h"
+#include "rel/main_rel/task_manager.h"
+#include "font.h"
 extern f32 lbl_17_rodata_0[6];
 extern const f32 lbl_17_rodata_1C;
 extern u8 lbl_1_bss_5138[0x104];
@@ -129,6 +132,7 @@ extern void fn_1_49778(s32, s32, s32, s32);
 extern void fn_1_49768(s32);
 
 /* fzgx:begin _prolog noprologue */
+#include "rel/main_rel/heap.h"
 #include "types.h"
 
 typedef struct {
@@ -188,7 +192,6 @@ extern u32 lbl_1_bss_71684;
 extern void fn_17_23C(void);
 extern void fn_17_2B4(void);
 extern void fn_17_394(void);
-extern s32 fn_1_45D0(u32, u32, u32, u32);
 extern u32 fn_1_3CF0(u32, u32);
 extern void fn_1_47F74(s32);
 extern void fn_80008BEC(void *, int, u32);
@@ -211,8 +214,8 @@ void _prolog(void) {
     bss = &lbl_17_bss_0;
     state = &lbl_1_bss_525C;
     bss->unk_10 = (u32)state;
-    bss->unk_14 = fn_1_45D0(lbl_801A6410.unk_0, 0x173C, (u32)lbl_17_data_63E50, 0x240);
-    bss->unk_18 = fn_1_45D0(lbl_801A6410.unk_0, 0x173C, (u32)lbl_17_data_63E50, 0x241);
+    bss->unk_14 = (u32)fn_1_45D0(lbl_801A6410.unk_0, 0x173C, (const char *)lbl_17_data_63E50, 0x240);
+    bss->unk_18 = (u32)fn_1_45D0(lbl_801A6410.unk_0, 0x173C, (const char *)lbl_17_data_63E50, 0x241);
     fn_1_3CF0(bss->unk_14, 0x80);
     fn_1_3CF0(bss->unk_18, 0x80);
     fn_1_47F74(0x8C);
@@ -257,16 +260,15 @@ extern const f32 lbl_17_rodata_20;
 
 extern void fn_8006CE1C(f32 value);
 extern void fn_1_48140(int value);
-extern void fn_1_435C(u32 value);
 extern void fn_1_41A8(void);
 
 void _epilog(void) {
     fn_8006CE1C(lbl_17_rodata_20);
     fn_1_48140(140);
     fn_1_48140(161);
-    fn_1_435C(lbl_17_bss_14);
+    fn_1_435C((void *)lbl_17_bss_14);
     fn_1_41A8();
-    fn_1_435C(lbl_17_bss_18);
+    fn_1_435C((void *)lbl_17_bss_18);
     fn_1_41A8();
 }
 /* fzgx:end _epilog */
@@ -290,7 +292,6 @@ void fn_17_23C(void) {
 /* fzgx:end fn_17_23C */
 
 /* fzgx:begin fn_17_2B4 */
-extern void fn_1_435C(u32 arg);
 extern void *camera_get_state_object(void);
 
 typedef struct CameraState {
@@ -308,7 +309,7 @@ void fn_17_2B4(void) {
 
     /* WARNING: compiler-diff device, not original code: view keeps the rodata address in r30; plain lbl_17_rodata_0 rematerializes it (78 lines) */
     constants = (f32 *)(*(u8 (*)[])&lbl_17_rodata_0);
-    fn_1_435C(lbl_17_bss_14);
+    fn_1_435C((void *)lbl_17_bss_14);
     fn_1_407C();
     fn_1_3CC4();
     lbl_8006DD14((u8 *)lbl_801A6D00 + 0x30, lbl_801A66CC);
@@ -322,7 +323,7 @@ void fn_17_2B4(void) {
     fn_1_549F4((u8 *)state + 4, &local, state_value, angle.value, constants[8], constants[8]);
     angle.value = fn_1_A6FE8();
     fn_1_A7024(state_value, angle.value, constants[9], constants[10]);
-    fn_1_435C(lbl_17_bss_18);
+    fn_1_435C((void *)lbl_17_bss_18);
     fn_1_407C();
 }
 /* fzgx:end fn_17_2B4 */
@@ -2165,7 +2166,6 @@ __declspec(section ".fzgxpool") static void fn_17_2938_fzgx_bss_prime(void) {
 extern void fn_17_2D5C(u32, u32);
 extern void fn_1_4A00(s32, s32, u32);
 extern void fn_1_154F1C(void);
-extern void fn_1_46B4(u32, void *, const char *, int);
 extern u32 fn_17_72C0(u32);
 extern void fn_1_154FC0(void);
 extern void fn_1_154FA8(void);
@@ -2231,7 +2231,7 @@ void fn_17_2938(void) {
         }
         fn_1_154F1C();
         if (fzgx_obj_lbl_17_bss_60.unk_10 != NULL) {
-            fn_1_46B4(lbl_801A6410, fzgx_obj_lbl_17_bss_60.unk_10, "interview.c", 1337);
+            fn_1_46B4(lbl_801A6410, (void *)fzgx_obj_lbl_17_bss_60.unk_10, (const char *)("interview.c"), 1337);
         }
         fzgx_obj_lbl_17_bss_60.unk_8 = mode->unk_4;
         p = (void *)fn_17_72C0(fzgx_obj_lbl_17_bss_60.unk_8);
@@ -2460,8 +2460,6 @@ extern void fn_1_41048(void);
 extern u32 fn_17_3C5C(void);
 extern u32 fn_17_424C(void);
 extern u32 fn_1_7BA08(u32,u32,u32);
-extern s32 fn_1_45D0(u32,void *,void *,u32);
-extern void fn_1_435C(u32);
 extern s32 fn_1_3F8C(void *,void *,u32,u32);
 extern u32 fn_1_7BA48(u32);
 extern void fn_1_7BAF8(void);
@@ -2509,10 +2507,10 @@ void fn_17_2D5C(u32 arg0, u32 arg1) {
     fzgx_obj_lbl_17_bss_150 = arg1;
     fn_17_3C5C();
     fn_17_424C();
-    fzgx_obj_lbl_17_bss_C = fn_1_45D0(lbl_801A6410, (void *)fn_1_7BA08(0x20, 0x20, 0x40), data + 0x3E50, 0x758);
-    fn_1_435C(arg0);
+    fzgx_obj_lbl_17_bss_C = (u32)fn_1_45D0(lbl_801A6410, (s32)fn_1_7BA08(0x20, 0x20, 0x40), (const char *)(data + 0x3E50), 0x758);
+    fn_1_435C((void *)arg0);
     fn_1_3F8C(data + 0x4004, fn_17_3090, 0, 5);
-    fn_1_435C(arg1);
+    fn_1_435C((void *)arg1);
     fn_1_7BA48(fzgx_obj_lbl_17_bss_C);
     fn_1_3F8C(data + 0x4014, fn_1_7BAF8, fzgx_obj_lbl_17_bss_C, 3);
     fn_1_3F8C(data + 0x4020, fn_17_71DC, 0, 5);
@@ -2869,8 +2867,6 @@ extern void fn_17_4FE0(void);
 extern u32 lbl_17_bss_C;
 
 
-extern void fn_1_46B4(u32, u32, void *, u32);
-extern void fn_1_435C(void *);
 extern void fn_1_41A8(void);
 extern void fn_1_410A0(void);
 extern void fn_17_602C(void);
@@ -2886,13 +2882,13 @@ void fn_17_3270(void *arg0, void *arg1) {
     fn_17_4FE0();
 
     if (lbl_17_bss_C != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_17_bss_C, lbl_17_data_63E50, 0x81d);
+        fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_C, (const char *)lbl_17_data_63E50, 0x81d);
         lbl_17_bss_C = 0;
     }
 
-    fn_1_435C(arg0);
+    fn_1_435C((void *)arg0);
     fn_1_41A8();
-    fn_1_435C(arg1);
+    fn_1_435C((void *)arg1);
     fn_1_41A8();
     fn_1_410A0();
     fn_17_602C();
@@ -3238,7 +3234,6 @@ extern void fn_1_934CC(u8 *, u8 *, void *);
 extern void fn_1_12A2B8(u32);
 extern s16 fn_1_97F1C(u8 *, s32);
 extern void fn_1_8E728(u8 *, u8);
-extern void *fn_1_435C(void *);
 extern void fn_1_92530(void);
 extern s32 fn_1_3F8C(void *, void (*)(void), u8 *, u32);
 
@@ -16969,7 +16964,7 @@ void fn_17_3A28(s32 a, s16 b, s16 c) {
         obj[0x98] = level;
     }
 
-    fn_1_435C(lbl_17_bss_150__fzgx_offset_0);
+    fn_1_435C((void *)lbl_17_bss_150__fzgx_offset_0);
     fn_1_3F8C(((u8 *)fzgx_pool_data_lbl_17_data_0_64070), fn_1_92530, obj, 10);
 }
 /* fzgx:end fn_17_3A28 */
@@ -17173,7 +17168,6 @@ void fn_17_3E08(void) {
 /* fzgx:begin fn_17_416C */
 extern u32 lbl_17_bss_34[8];
 
-extern void fn_1_46B4(u32 arg0, void *arg1, u8 *arg2, s32 arg3);
 
 void fn_17_416C(void) {
     s32 i;
@@ -17183,7 +17177,7 @@ void fn_17_416C(void) {
         lbl_17_bss_34[i] = (u32)-1;
         if (lbl_17_bss_D8.unk_0[i] != 0) {
             fn_1_8F494(lbl_17_bss_D8.unk_0[i]);
-            fn_1_46B4(lbl_801A6410, lbl_17_bss_D8.unk_0[i], lbl_17_data_63E50, 0x9e8);
+            fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_D8.unk_0[i], (const char *)lbl_17_data_63E50, 0x9e8);
             lbl_17_bss_D8.unk_0[i] = 0;
         }
     }
@@ -17322,7 +17316,6 @@ extern u32 lbl_801A63C0;
 extern void *fn_1_4630(u32, u32, const char *, s32);
 extern void fn_1_8F198(void *, s32, u32, u32);
 extern void fn_1_934CC(void *, void *, const char *);
-extern u32 fn_1_435C(u32);
 extern s32 fn_1_3F8C(const char *, void (*)(void *), void *, s32);
 extern void fn_17_4214(void *);
 extern void fn_1_8E728(void *, u8);
@@ -17374,7 +17367,7 @@ void fn_17_424C(void) {
         fn_1_8F198(obj, 4, 0x40000000, mask);
         obj->unk_8C = 1;
         fn_1_934CC(obj, obj->unk_148, fzgx_pool_data_6309C);
-        fn_1_435C(fzgx_obj_lbl_17_bss_14C);
+        fn_1_435C((void *)fzgx_obj_lbl_17_bss_14C);
         fn_1_3F8C("RobExec", fn_1_8F62C, obj, 10);
         fn_1_3F8C("sp_winners_set", fn_17_4214, obj, 11);
         break;
@@ -17382,7 +17375,7 @@ void fn_17_424C(void) {
         fn_1_8F45C(obj, 8, 0x10000000, mask);
         obj->unk_8C = 3;
         fn_1_934CC(obj, obj->unk_148, "WIN_WAIT");
-        fn_1_435C(fzgx_obj_lbl_17_bss_14C);
+        fn_1_435C((void *)fzgx_obj_lbl_17_bss_14C);
         fn_1_3F8C("RobExec", fn_1_8F62C, obj, 10);
         break;
     }
@@ -17633,13 +17626,12 @@ void fn_17_456C(void) {
 /* fzgx:begin fn_17_4858 */
 extern u32 lbl_17_bss_198[95];
 
-extern void fn_1_46B4(u32 arg0, u32 arg1, void *arg2, s32 arg3);
 
 void fn_17_4858(void) {
     if ((lbl_17_bss_58 & 0x00400000) != 0 &&
         lbl_17_bss_198[0] != 0) {
         fn_1_8F494((void *)lbl_17_bss_198[0]);
-        fn_1_46B4(lbl_801A6410, lbl_17_bss_198[0], lbl_17_data_63E50, 0xae9);
+        fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_198[0], (const char *)lbl_17_data_63E50, 0xae9);
         lbl_17_bss_198[0] = 0;
     }
 }
@@ -17650,17 +17642,16 @@ extern u32 lbl_17_bss_14C;
 
 extern u32 lbl_17_bss_150[4];
 
-extern void fn_1_435C(u32);
 extern void fn_1_3F8C(void *, void (*)(void), int, int);
 
 void fn_17_48D0(void) {
     /* WARNING: compiler-diff device, not original code: strings addressed off the .data base (lbl_17_data_0 is the first object); needs the TU string objects */
     u8 *base = (*(u8 (*)[420])&lbl_17_data_0) + 0x60000;
 
-    fn_1_435C(lbl_17_bss_14C);
+    fn_1_435C((void *)lbl_17_bss_14C);
     fn_1_3F8C(base + 0x40ac, fn_1_789E8, 0, 0x15);
     fn_1_3F8C(base + 0x40b8, fn_1_9A5CC, 0, 0x17);
-    fn_1_435C(lbl_17_bss_150[0]);
+    fn_1_435C((void *)lbl_17_bss_150[0]);
     fn_1_3F8C(base + 0x40c8, fn_1_7E9C4, 0, 4);
     fn_1_3F8C(base + 0x40d0, fn_1_7EAE8, 0, 0x1d);
     fn_1_3F8C(base + 0x40d8, fn_1_78EBC, 0, 7);
@@ -17822,7 +17813,6 @@ __declspec(section ".fzgxpool") static void fn_17_49DC_fzgx_pool_keep_0(void) { 
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_80058(s8, fn_17_49DC_Entry *);
 extern void *fn_1_4630(u32, u32, const char *, int);
-extern void *fn_1_45D0(u32, u32, const char *, int);
 extern int sprintf(char *, const char *, ...);
 extern void fn_1_12A2B8(s32);
 extern void fn_1_80294(fn_17_49DC_Entry *, fn_17_49DC_Model *, s32);
@@ -17931,7 +17921,7 @@ void fn_17_49DC(void) {
         return;
     }
     /* retail stores a word at 0x8 (stw), though symbols.txt types lbl_17_bss_3 as byte data */
-    lbl_17_bss_3__fzgx_offset_5 = fn_1_45D0(lbl_801A6410, 0x10440, "interview.c", 3043);
+    lbl_17_bss_3__fzgx_offset_5 = fn_1_45D0(lbl_801A6410, 0x10440, (const char *)("interview.c"), 3043);
     machine->unk_5 = machine->unk_81A0;
     lbl_17_bss_3__fzgx_offset_5->unk_10424 = 0;
     lbl_17_bss_3__fzgx_offset_5->unk_10428 = fn_1_FDC00;
@@ -18026,7 +18016,6 @@ struct fn_17_4FE0_lbl_17_bss_0 {
 };
 
 
-extern u32 fn_1_46B4(u32, u32, const void *, u32);
 
 void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     struct fn_17_4FE0_lbl_17_bss_0 *p_lbl_17_bss_0;
@@ -18043,7 +18032,7 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     u32 v10;
     u32 v11;
     u32 v12;
-    u32 t0, t2, t4, t7;
+    u32 t0, t7;
     p_lbl_17_bss_0 = (struct fn_17_4FE0_lbl_17_bss_0 *)&lbl_17_bss_0;
     v0 = p_lbl_17_bss_0->unk_308;
     v1 = v0;
@@ -18063,8 +18052,7 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     v2 = p_lbl_17_bss_0->unk_308;
     v1 = lbl_801A6410;
     v3 = 3134;
-    t2 = fn_1_46B4(v1, v2, &lbl_17_data_63E50, v3);
-    v1 = t2;
+    fn_1_46B4(v1, (void *)v2, (const char *)&lbl_17_data_63E50, v3);
     p_lbl_17_bss_0->unk_308 = 0;
     }
     v5 = p_lbl_17_bss_0->unk_30C;
@@ -18077,8 +18065,7 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     v6 = p_lbl_17_bss_0->unk_30C;
     v7 = lbl_801A6410;
     v8 = 3139;
-    t4 = fn_1_46B4(v7, v6, &lbl_17_data_63E50, v8);
-    v7 = t4;
+    fn_1_46B4(v7, (void *)v6, (const char *)&lbl_17_data_63E50, v8);
     p_lbl_17_bss_0->unk_30C = 0;
     }
     v10 = lbl_1_bss_6D82C;
@@ -18091,8 +18078,7 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     if (p_lbl_17_bss_0->unk_8 != 0) {
     fn_1_FDFF4();
     v12 = lbl_801A6410;
-    t7 = fn_1_46B4(v12, p_lbl_17_bss_0->unk_8, &lbl_17_data_63E50, 3152);
-    v12 = t7;
+    fn_1_46B4(v12, (void *)p_lbl_17_bss_0->unk_8, (const char *)&lbl_17_data_63E50, 3152);
     }
 }
 /* fzgx:end fn_17_4FE0 */
@@ -114898,6 +114884,7 @@ break;
 /* fzgx:end fn_17_58E0 */
 
 /* fzgx:begin fn_17_5C24 noprologue */
+#include "rel/main_rel/task_manager.h"
 #include "types.h"
 
 extern const f32 lbl_17_rodata_1C;
@@ -128700,7 +128687,6 @@ extern void fn_17_7020(fn_17_5C24_InterviewObj *);
 extern void fn_17_69EC(void *, f32);
 extern void fn_17_67C4(void *);
 extern void fn_17_6078(void);
-extern void *fn_1_435C(void *);
 extern void fn_1_40E08(u32);
 extern void fn_1_935E4(void *, void *, void *, f32);
 
@@ -128781,7 +128767,7 @@ void fn_17_5C24(void) {
     }
     if (obj->value == desc->unk_84) {
         fn_17_6F30(obj);
-        fn_1_435C(lbl_17_bss_14);
+        fn_1_435C((void *)lbl_17_bss_14);
         fn_1_40E08(1);
     }
     if (obj->value == desc->unk_98) {
@@ -128873,14 +128859,13 @@ void fn_17_5FA8(void) {
 /* fzgx:end fn_17_5FA8 */
 
 /* fzgx:begin fn_17_602C */
-extern void fn_1_46B4(u32, u32, void *, u32);
 
 void fn_17_602C(void) {
     u32 value;
 
     value = lbl_17_bss_60.unk_10;
     if (value != 0) {
-        fn_1_46B4(lbl_801A6410, value, lbl_17_data_63E50, 0xed7);
+        fn_1_46B4(lbl_801A6410, (void *)value, (const char *)lbl_17_data_63E50, 0xed7);
     }
 }
 /* fzgx:end fn_17_602C */
@@ -144918,7 +144903,6 @@ __declspec(section ".fzgxpool") static void fn_17_849C_fzgx_pool_prime32(void) {
 extern s32 lbl_17_bss_20;
 
 
-extern int fn_1_4F734(void *);
 
 typedef struct {
     u32 word04;
@@ -144963,7 +144947,7 @@ void fn_17_849C(f32 value) {
     params.word04 = 0x8c04;
     params.word34 = 10;
     params.float30 = value;
-    fn_1_4F734(&params);
+    fn_1_4F734((FontDrawPacket *)&params);
 
     counter = &lbl_17_bss_20;
     data = &lbl_17_data_63058;
@@ -144983,7 +144967,7 @@ void fn_17_849C(f32 value) {
         params.float18 = 0.0f;
     }
     params.float30 = params.float18 / 2.0f;
-    fn_1_4F734(&params);
+    fn_1_4F734((FontDrawPacket *)&params);
 
     params.float10 = 30.0f;
     params.word04 = 0x8c06;
@@ -145002,7 +144986,7 @@ void fn_17_849C(f32 value) {
         params.float18 = 0.0f;
     }
     params.float30 = params.float18 / 3.0f;
-    fn_1_4F734(&params);
+    fn_1_4F734((FontDrawPacket *)&params);
 }
 #pragma opt_dead_assignments reset
 /* fzgx:end fn_17_849C */
@@ -145045,13 +145029,13 @@ void fn_17_86C4(f32 a, f32 b, f32 c, f32 d) {
 /* fzgx:end fn_17_86C4 */
 
 /* fzgx:begin fn_17_87C0 noprologue */
+#include "font.h"
 #include "types.h"
 
 extern f32 lbl_17_rodata_0[];
 extern u32 lbl_1_rodata_26F8[];
 
 extern u8 fn_1_B7C00(void);
-extern void fn_1_4F734(void*);
 
 typedef struct {
     u32 word04;
@@ -145076,7 +145060,7 @@ void fn_17_87C0(f32 value) {
         params.float10 = rodata[108];
         params.float30 = value;
         params.word34 = 5;
-        fn_1_4F734(&params.word04);
+        fn_1_4F734((FontDrawPacket *)&params.word04);
     }
 }
 /* fzgx:end fn_17_87C0 */
@@ -145168,7 +145152,7 @@ void fn_17_8870(f32 alpha) {
     packet.scale_y = 1.0f;
     packet.alpha = alpha;
     packet.flags = 10;
-    fn_1_4F734(&packet);
+    fn_1_4F734((FontDrawPacket *)&packet);
     fn_1_141360(4, packet.x, packet.y, 2, 1.0f, alpha);
     fn_1_520CC();
     fn_1_49410();
@@ -145468,7 +145452,6 @@ __declspec(section ".fzgxpool") static void fn_17_8C7C_fzgx_pool_prime32(void) {
 }
 #pragma section code_type ".text"
 
-extern int fn_1_4F734(FontDrawPacket *);
 
 
 
@@ -145487,11 +145470,12 @@ void fn_17_8C7C(s16 arg0) {
     loc_8.scale_x = 1.0f;
     loc_8.scale_y = 1.0f;
     loc_8.flags = 10;
-    fn_1_4F734(&loc_8);
+    fn_1_4F734((FontDrawPacket *)&loc_8);
 }
 /* fzgx:end fn_17_8C7C */
 
 /* fzgx:begin fn_17_8D28 noprologue */
+#include "font.h"
 #include "types.h"
 
 #include "font.h"
@@ -145514,7 +145498,6 @@ struct fn_17_8D28_lbl_17_rodata_0 {
     f32 unk_2E0;
 };
 
-extern int fn_1_4F734(FontDrawPacket *);
 extern struct fn_17_8D28_lbl_17_rodata_0 lbl_17_rodata_0;
 extern u32 fn_17_8E68(u32, u32);
 extern const FontDrawPacket lbl_1_rodata_26F8;
@@ -145542,7 +145525,7 @@ void fn_17_8D28(void) {
     loc_8.z = p_lbl_17_rodata_0->unk_A8;
     loc_8.flags = 5;
     fn_1_51990(&loc_8);
-    fn_1_4F734(&loc_8);
+    fn_1_4F734((FontDrawPacket *)&loc_8);
     loc_8 = lbl_1_rodata_26F8;
     v2 = p_lbl_17_rodata_0->unk_2DC;
     v3 = p_lbl_17_rodata_0->unk_2E0;
@@ -145551,7 +145534,7 @@ void fn_17_8D28(void) {
     loc_8.y = v3;
     loc_8.z = p_lbl_17_rodata_0->unk_1B0;
     loc_8.flags = 5;
-    fn_1_4F734(&loc_8);
+    fn_1_4F734((FontDrawPacket *)&loc_8);
     fn_17_8E68(28, 64);
 }
 /* fzgx:end fn_17_8D28 */
@@ -145902,7 +145885,7 @@ void fn_17_8F84(void) {
         GXColor color = {0x9B, 0x00, 0x00, 0xFF};
         packet.color = color;
     }
-    fn_1_4F734(&packet);
+    fn_1_4F734((FontDrawPacket *)&packet);
 
     packet = lbl_1_rodata_26F8;
     packet.image = 0x8C05;
@@ -145914,7 +145897,7 @@ void fn_17_8F84(void) {
         GXColor color = {0x6E, 0x00, 0x00, 0xFF};
         packet.color = color;
     }
-    fn_1_4F734(&packet);
+    fn_1_4F734((FontDrawPacket *)&packet);
 
     fn_1_49410();
     fn_1_494DC(6);
@@ -145961,7 +145944,7 @@ void fn_17_8F84(void) {
         GXColor color = {0x6E, 0x00, 0x00, 0xFF};
         packet.color = color;
     }
-    fn_1_4F734(&packet);
+    fn_1_4F734((FontDrawPacket *)&packet);
 }
 /* fzgx:end fn_17_8F84 */
 
@@ -146170,7 +146153,7 @@ typedef struct fn_17_9314_InterviewColor {
     u8 r, g, b, a;
 } fn_17_9314_InterviewColor;
 
-/* Text parameters passed to fn_1_4F734 (0x58 bytes). */
+/* Text parameters passed to fn_1_4F734 ((FontDrawPacket *)(0x58 bytes)). */
 typedef struct fn_17_9314_InterviewTextParams {
     s32 font;
     f32 x;
@@ -146195,7 +146178,6 @@ extern f32 fn_1_4B068(const char *);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_4A0D8(const char *);
 extern s8 fn_1_A5DC4(void);
-extern int fn_1_4F734(fn_17_9314_InterviewTextParams *);
 
 void fn_17_9314(const char *text) {
     f32 width;
@@ -146231,10 +146213,10 @@ void fn_17_9314(const char *text) {
         params.scale_y *= 12.0f / fn_1_486C4(params.font);
         params.unk_0C = 1.0f;
         params.unk_30 = 0x80000;
-        fn_1_4F734(&params);
+        fn_1_4F734((FontDrawPacket *)&params);
         params.x = 710.0f;
         params.unk_30 = 0;
-        fn_1_4F734(&params);
+        fn_1_4F734((FontDrawPacket *)&params);
     } else {
         static const fn_17_9314_InterviewColor fzgx_pool_color = {0, 0, 0, 0xFF};
 
@@ -146248,10 +146230,10 @@ void fn_17_9314(const char *text) {
         params.scale_y *= 12.0f / fn_1_486C4(params.font);
         params.unk_0C = 1.0f;
         params.unk_30 = 0x80000;
-        fn_1_4F734(&params);
+        fn_1_4F734((FontDrawPacket *)&params);
         params.x = 710.0f;
         params.unk_30 = 0;
-        fn_1_4F734(&params);
+        fn_1_4F734((FontDrawPacket *)&params);
     }
 }
 /* fzgx:end fn_17_9314 */
