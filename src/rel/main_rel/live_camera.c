@@ -875,7 +875,7 @@ extern s32 fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, s32, u32);
 extern void fn_1_45850(Sig_fn_1_45730_LoadResult *);
 extern void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam);
 extern void fn_1_862D4(int index, void *out);
-extern void fn_1_15578(void *, fn_1_11544_LiveCamVec *, void *, void *, u32, void *, u32, u32, u32, u32);
+extern void fn_1_15578(void *, void *, void *, void *, u32, void *, u32, u32, u32, u32);
 extern void fn_8006E2B0(void *, Vec3 *);
 extern u8 fn_1_A5848(void);
 extern u8 lbl_1_bss_17C0;
@@ -917,7 +917,7 @@ extern u8 fn_1_3F1F8(void);
 extern u32 fn_1_4630();
 extern void fn_80006E10(const char *path);
 extern u32 lbl_801A6410;
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
+extern u32 fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern u32 lbl_1_bss_F5C;
 extern const f64 lbl_1_rodata_580;
 extern const f64 lbl_1_rodata_588;
@@ -925,14 +925,14 @@ extern const f64 lbl_1_rodata_558[5];
 extern s32 fn_80008E30(u32);
 extern u32 lbl_801A63C0;
 extern void fn_1_5370(s32 arg0, s16 arg1);
-extern void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t);
+extern void *lbl_8006D5A4(void *a, void *b, void *out, f32 t);
 extern void fn_1_8636C(int index, void *arg);
 extern void fn_1_862A8(int index, void *out);
 extern void lbl_8006DC6C(void *);
 extern void lbl_8006E1B0(void *, void *);
 extern void lbl_8006DAEC(void);
 extern void lbl_8006DB30(void);
-extern s32 fn_1_20A5C(Vec3 *pos, f32 *out_t);
+extern s32 fn_1_20A5C(void *pos, void *out_t);
 extern s32 fn_1_4C10(void);
 extern u32 fn_1_F45A4(void);
 extern u32 fn_1_F4594(void);
@@ -975,7 +975,7 @@ extern u8 fn_1_1350C(void *arg0, u8 *arg1);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern s32 fn_80008E30(u32);
 extern u8 lbl_1_bss_17B4[12];
-extern void strcpy(Obj_1_bss_3B30 *, void *);
+extern char *strcpy(char *dst, const char *src);
 extern u32 *fn_1_1304C(Obj_1_bss_3B30 *, u32);
 extern u8 lbl_1_bss_1810[8984];
 extern void fn_8000659C(void);
@@ -1012,7 +1012,7 @@ void fn_1_DA34(void) {
 extern GamePad lbl_1_bss_9F8[4];
 extern void * fn_1_86254(int);
 extern s8 fn_1_86624(void);
-extern void fn_1_8A0C(u32);
+extern void fn_1_8A0C(s16 index);
 extern u32 fn_1_56B8(void);
 extern u32 fn_1_864E8(int);
 extern void camera_set_selected_value(u8);
@@ -2058,7 +2058,7 @@ typedef struct {
     u32 w1;
 } EBE4Pair;
 
-extern f32 lbl_1_rodata_4F4;
+extern f32 lbl_1_rodata_4F4[19];
 extern s16 fn_1_7B054(void);
 extern s16 lbl_1_bss_960;
 extern struct fn_1_EBE4_lbl_1_bss_1148 lbl_1_bss_1148;
@@ -2068,7 +2068,7 @@ extern u32 fn_1_A1CE8(u32 arg0);
 extern s32 fn_1_F2F34(void);
 extern u32 lbl_1_bss_6EAD0;
 extern u8 lbl_1_bss_6F243;
-extern void fn_1_10138(void *);
+extern void fn_1_10138();
 extern void fn_1_8840(void);
 
 u32 fn_1_EBE4(struct fn_1_EBE4_Arg0 *arg0, s32 arg1, u32 arg2, f32 arg3) {
@@ -2089,7 +2089,7 @@ u32 fn_1_EBE4(struct fn_1_EBE4_Arg0 *arg0, s32 arg1, u32 arg2, f32 arg3) {
     p_lbl_1_bss_1148->unk_668 = -1;
     v0 = (((u8 *)p_lbl_1_data_43B8 + 208));
     p_lbl_1_data_43B8->unk_14C = 60;
-    p_lbl_1_bss_1148->unk_C = lbl_1_rodata_4F4;
+    p_lbl_1_bss_1148->unk_C = lbl_1_rodata_4F4[0];
     p_lbl_1_bss_1148->unk_14 = 0;
     p_lbl_1_bss_1148->unk_0 = 0;
     p_lbl_1_bss_1148->unk_66C = 0;
@@ -2452,7 +2452,7 @@ extern s16 lbl_1_bss_960;
 
 extern s32 fn_1_F2F34(void);
 extern s32 fn_1_40BB4(void);
-extern u32 fn_1_E688(f32);
+extern void fn_1_E688(f32 alpha);
 extern void fn_1_49410(void);
 extern void fn_1_494DC(s16);
 extern void fn_1_495B0(u32);
@@ -2921,7 +2921,7 @@ struct fn_1_FA84_lbl_1_data_43B8 {
 
 extern struct fn_1_FA84_lbl_1_bss_1148 lbl_1_bss_1148;
 extern struct fn_1_FA84_lbl_1_data_43B8 lbl_1_data_43B8;
-extern u32 fn_1_46B4(u32, u32, u32, u32);
+extern u32 fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern u32 lbl_801A6410;
 
 void fn_1_FA84(void) {
@@ -2947,7 +2947,7 @@ void fn_1_FA84(void) {
     v1 = (u32)((u8 *)p_lbl_1_data_43B8 + 104);
     v2 = p_lbl_1_bss_1148->unk_67C;
     v3 = 1472;
-    t0 = fn_1_46B4(v0, v2, v1, v3);
+    t0 = fn_1_46B4(v0, v2, (const char *)v1, v3);
     v0 = t0;
     }
     v4 = v0;
@@ -2960,14 +2960,14 @@ void fn_1_FA84(void) {
     v5 = (u32)((u8 *)p_lbl_1_data_43B8 + 104);
     v6 = p_lbl_1_bss_1148->unk_680;
     v7 = 1473;
-    t1 = fn_1_46B4(v4, v6, v5, v7);
+    t1 = fn_1_46B4(v4, v6, (const char *)v5, v7);
     v4 = t1;
     }
     v8 = v4;
     if ((s32)p_lbl_1_data_43B8->unk_144 > 0) {
     p_lbl_1_data_43B8->unk_144 = -1;
     v8 = *(u32 *)&lbl_801A6410;
-    t2 = fn_1_46B4(v8, p_lbl_1_bss_1148->unk_684, (u32)((u8 *)p_lbl_1_data_43B8 + 104), 1474);
+    t2 = fn_1_46B4(v8, p_lbl_1_bss_1148->unk_684, (const char *)((u8 *)p_lbl_1_data_43B8 + 104), 1474);
     v8 = t2;
     }
 }
@@ -3131,7 +3131,7 @@ f32 arg1;
 /* fzgx:end fn_1_FCB0 */
 
 /* fzgx:begin fn_1_10138 */
-void fn_1_10138(void) {
+void fn_1_10138() {
     Obj_1_bss_17C4_At0 *obj;
     u32 i;
     u32 count;
@@ -3428,7 +3428,7 @@ extern s32 fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, s32, u32);
 extern void fn_1_45850(Sig_fn_1_45730_LoadResult *);
 extern u32 fn_1_107B8(Sig_fn_1_101D0_Fn_1_101D0_State *);
 extern void fn_1_862D4(int index, void *out);
-extern void fn_1_15578(void *, fn_1_11544_LiveCamVec *, void *, void *, u32, void *, u32, u32, u32, u32);
+extern void fn_1_15578(void *, void *, void *, void *, u32, void *, u32, u32, u32, u32);
 extern void fn_8006E2B0(void *, Vec3 *);
 
 #endif  // GAME_MAIN_REL_LIVE_CAMERA_TYPES_H
@@ -3457,14 +3457,14 @@ extern void camera_set_selected_value(u8 value);
 extern void fn_1_5370(s32 arg0, s16 arg1);
 extern s32 fn_80008E30(u32);
 extern s32 fn_1_40BB4(void);
-extern void *lbl_8006D5A4(void *, void *, void *, f32);
+extern void *lbl_8006D5A4(void *a, void *b, void *out, f32 t);
 extern void fn_1_8636C(int index, void *arg);
 extern void fn_1_862A8(int index, void *out);
 extern void lbl_8006DC6C(void *);
 extern void lbl_8006E1B0(void *, void *);
 extern void lbl_8006DAEC(void);
 extern void lbl_8006DB30(void);
-extern u32 fn_1_20A5C(void *, void *);
+extern s32 fn_1_20A5C(void *pos, void *out_t);
 extern s32 fn_1_4C10(void);
 extern u32 fn_1_F45A4(void);
 extern u32 fn_1_F4594(void);
@@ -3476,7 +3476,7 @@ extern f32 lbl_1_rodata_4E0[];
 extern f32 lbl_1_bss_1160[403];
 extern u32 fn_1_A1964(u32 arg);
 extern void fn_1_A2D84(u32 arg0);
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
+extern u32 fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern u8 lbl_1_bss_17B4[12];
 extern char *strcpy(char *dst, const char *src);
@@ -4493,13 +4493,13 @@ extern s32 fn_1_40BB4(void);
 extern void fn_1_862D4(int index, void *out);
 extern void fn_1_8645C(int index, void *arg);
 extern void fn_1_8636C(int index, void *arg);
-extern u32 fn_1_20A5C(void *, void *);
-extern void fn_1_15578(void *, LcVec *, void *, void *, u32, void *, u32, u32, u32, u32);
+extern s32 fn_1_20A5C(void *pos, void *out_t);
+extern void fn_1_15578(void *, void *, void *, void *, u32, void *, u32, u32, u32, u32);
 extern void lbl_8006DBAC(void *);
-extern void lbl_8006DB74(LcMtx *);
-extern void fn_8006FA24(LcMtx *, void *, LcMtx *, f32);
-extern void lbl_8006DC6C(LcMtx *);
-extern void lbl_8006E1B0(LcVec *, LcVec *);
+extern void lbl_8006DB74(void *);
+extern void fn_8006FA24(void *, void *, void *, f32);
+extern void lbl_8006DC6C(void *);
+extern void lbl_8006E1B0(void *, void *);
 extern void lbl_8006E1F0(f32 *, f32, f32, f32);
 extern s32 lbl_8006D24C(f32, f32);
 extern void lbl_8006DAEC(void);
@@ -4989,7 +4989,7 @@ void fn_1_1212C(Lc1212C *cam) {
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern s32 fn_80008E30(u32);
 extern u8 lbl_1_bss_17B4[12];
-extern void strcpy(Obj_1_bss_3B30 *, void *);
+extern char *strcpy(char *dst, const char *src);
 extern u32 *fn_1_1304C(Obj_1_bss_3B30 *, u32);
 extern u8 lbl_1_bss_1810[8984];
 extern void fn_8000659C(void);
@@ -5018,7 +5018,7 @@ extern int sprintf(char *, const char *, ...);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern s32 fn_80008E30(u32);
 extern u8 lbl_1_bss_17B4[12];
-extern void strcpy(Obj_1_bss_3B30 *, void *);
+extern char *strcpy(char *dst, const char *src);
 extern u32 *fn_1_1304C(Obj_1_bss_3B30 *, u32);
 extern u8 lbl_1_bss_1810[8984];
 extern void fn_8000659C(void);
@@ -5367,14 +5367,14 @@ extern s32 fn_1_458A0(Sig_fn_1_45730_LoadResult *, void *, s32, u32);
 extern void fn_1_45850(Sig_fn_1_45730_LoadResult *);
 extern u32 fn_1_107B8(Sig_fn_1_101D0_Fn_1_101D0_State *);
 extern void fn_1_862D4(int index, void *out);
-extern void fn_1_15578(void *, fn_1_11544_LiveCamVec *, void *, void *, u32, void *, u32, u32, u32, u32);
+extern void fn_1_15578(void *, void *, void *, void *, u32, void *, u32, u32, u32, u32);
 extern void fn_8006E2B0(void *, Vec3 *);
 
 #endif  // GAME_MAIN_REL_LIVE_CAMERA_TYPES_H
 
 /* end game/main_rel/live_camera_types.h */
 
-extern u8 fn_1_1350C(Sig_fn_1_45730_LoadResult *, u8 *);
+extern u8 fn_1_1350C(void *arg0, u8 *arg1);
 
 
 // Loads an LZSS-compressed file (Okumura layout: N = 4096 ring window, F = 18,
@@ -5469,7 +5469,7 @@ u32 fn_1_12B88(char *path, u8 *out, u8 *ctx) {
 
 /* fzgx:begin fn_1_12F78 noprologue */
 u32 fn_1_12F78(void *arg0, u32 arg1) {
-    strcpy(&lbl_1_bss_3B30, arg0);
+    strcpy((char *)&lbl_1_bss_3B30, (const char *)arg0);
     lbl_1_bss_3B30.unk_80 = arg1;
     lbl_1_bss_3B30.unk_84 = 0;
     return *fn_1_1304C(&lbl_1_bss_3B30, 0);
