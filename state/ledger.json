@@ -48369,7 +48369,7 @@
   {
    "symbol": "fn_1_F6A8",
    "module": "main_rel",
-   "unit": "rel/main_rel/live_camera/fn_1_F6A8.c",
+   "unit": "rel/main_rel/live_camera/fn_1_F3D0.c",
    "addr": 63144,
    "size": 988,
    "status": "matched",
@@ -92603,7 +92603,7 @@
   {
    "symbol": "fn_1_136714",
    "module": "main_rel",
-   "unit": "rel/main_rel/sel_static_disp/fn_1_136714.c",
+   "unit": "rel/main_rel/sel_static_disp/fn_1_1363F0.c",
    "addr": 1271572,
    "size": 396,
    "status": "matched",
@@ -93657,7 +93657,7 @@
   {
    "symbol": "fn_1_140EE8",
    "module": "main_rel",
-   "unit": "rel/main_rel/sel_static_disp/fn_1_140EE8.c",
+   "unit": "rel/main_rel/sel_static_disp/fn_1_14083C.c",
    "addr": 1314536,
    "size": 420,
    "status": "matched",

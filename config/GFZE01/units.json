@@ -24378,12 +24378,11 @@
     "module": "main_rel",
     "source": "rel/main_rel/live_camera/fn_1_F3D0.c",
     "symbols": [
-      "fn_1_F3D0"
+      "fn_1_F3D0",
+      "fn_1_F6A8"
     ],
     "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
+    "matching_for": ["GFZE01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
     "tu": "rel/main_rel/live_camera.c",
@@ -24391,20 +24390,6 @@
       "...data.0": "lbl_1_data_43B8",
       "...bss.0": "lbl_1_bss_1148"
     }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/live_camera/fn_1_F6A8.c",
-    "symbols": [
-      "fn_1_F6A8"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/live_camera.c"
   },
   {
     "module": "main_rel",
@@ -26211,7 +26196,8 @@
     "module": "main_rel",
     "source": "rel/main_rel/sel_static_disp/fn_1_1363F0.c",
     "symbols": [
-      "fn_1_1363F0"
+      "fn_1_1363F0",
+      "fn_1_136714"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -26222,23 +26208,6 @@
     "tu": "rel/main_rel/sel_static_disp.c",
     "pool": {
       "@29": "lbl_1_rodata_8600"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp/fn_1_136714.c",
-    "symbols": [
-      "fn_1_136714"
-    ],
-    "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/main_rel/sel_static_disp.c",
-    "pool": {
-      "@12": "lbl_1_rodata_8600"
     }
   },
   {
@@ -26801,7 +26770,8 @@
     "module": "main_rel",
     "source": "rel/main_rel/sel_static_disp/fn_1_14083C.c",
     "symbols": [
-      "fn_1_14083C"
+      "fn_1_14083C",
+      "fn_1_140EE8"
     ],
     "status": "matching",
     "tu": "rel/main_rel/sel_static_disp.c",
@@ -26811,21 +26781,8 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp/fn_1_140EE8.c",
-    "symbols": [
-      "fn_1_140EE8"
     ],
-    "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/main_rel/sel_static_disp.c"
+    "mw_version": null
   },
   {
     "module": "main_rel",

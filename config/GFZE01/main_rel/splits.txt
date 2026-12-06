@@ -423,9 +423,6 @@ rel/main_rel/sel_static_disp_c/fn_1_14BED0.c:
 rel/main_rel/relocation.c:
 	.text       start:0x000A5C98 end:0x000A5D88 align:4
 
-rel/main_rel/sel_static_disp/fn_1_140EE8.c:
-	.text       start:0x00140EE8 end:0x0014108C align:4
-
 rel/main_rel/sound/fn_1_A54FC.c:
 	.text       start:0x000A54FC end:0x000A5590 align:4
 
@@ -505,9 +502,6 @@ rel/main_rel/shadowmap.c:
 	.text       start:0x0005672C end:0x00057714 align:4
 	.rodata     start:0x000028B0 end:0x00002950 align:8
 	.data       start:0x0001C660 end:0x0001C670 align:8
-
-rel/main_rel/sel_static_disp/fn_1_136714.c:
-	.text       start:0x00136714 end:0x001368A0 align:4
 
 rel/main_rel/effect_car.c:
 	.text       start:0x000680F8 end:0x00072648 align:4
@@ -879,7 +873,7 @@ rel/main_rel/coli_b.c:
 	.data       start:0x000056D8 end:0x00005730 align:8
 
 rel/main_rel/sel_static_disp/fn_1_1363F0.c:
-	.text       start:0x001363F0 end:0x00136714 align:4
+	.text       start:0x001363F0 end:0x001368A0 align:4
 
 rel/main_rel/sel_static_disp/fn_1_13EA9C.c:
 	.text       start:0x0013EA9C end:0x0013EDDC align:4
@@ -978,9 +972,6 @@ rel/main_rel/bg_common/fn_1_1050D0.c:
 rel/main_rel/background/fn_1_9AABC.c:
 	.text       start:0x0009AABC end:0x0009AD20 align:4
 
-rel/main_rel/live_camera/fn_1_F6A8.c:
-	.text       start:0x0000F6A8 end:0x0000FA84 align:4
-
 rel/main_rel/archive/fn_1_12BB18.c:
 	.text       start:0x0012BB18 end:0x0012BF7C align:4
 
@@ -1062,7 +1053,7 @@ rel/main_rel/ghost/fn_1_F0168.c:
 	.text       start:0x000F0168 end:0x000F0508 align:4
 
 rel/main_rel/live_camera/fn_1_F3D0.c:
-	.text       start:0x0000F3D0 end:0x0000F6A8 align:4
+	.text       start:0x0000F3D0 end:0x0000FA84 align:4
 
 rel/main_rel/sel_static_disp/fn_1_141A80.c:
 	.text       start:0x00141A80 end:0x001420E0 align:4
@@ -1451,7 +1442,7 @@ rel/main_rel/data/lbl_1_bss_8E550.c:
 	.bss        start:0x0008E550 end:0x0008E560 align:16
 
 rel/main_rel/sel_static_disp/fn_1_14083C.c:
-	.text       start:0x0014083C end:0x00140EE8 align:4
+	.text       start:0x0014083C end:0x0014108C align:4
 
 rel/main_rel/bg_common/fn_1_106084.c:
 	.text       start:0x00106084 end:0x00106CAC align:4

@@ -2631,3 +2631,13 @@ their retail objects; retail hashes and lint pass across all three regions.
 The full `toolkit_b.c` input now reaches `fn_1_49738`, where callback, object
 pointer and integer declarations coexist. Its actual font-state consumer must
 be reconciled before further whole-container merging.
+
+### Selection display and live camera adjacent groups
+
+At `b59b89ca2`, three more independently verified pairs from the contiguous
+range screen merged under their existing flags. `sel_static_disp.c` combines
+`0x1363F0..0x1368A0` and `0x14083C..0x14108C` in all three versions;
+`live_camera.c` combines `0xF3D0..0xFA84` in USA. Each pair retains its live
+pool bindings. Retail objdiff confirms all six affected USA functions
+(5,044 bytes) and the same four functions as before in Japan and PAL
+(3,328 bytes per region). All three 16-target hash sets and lint pass.
