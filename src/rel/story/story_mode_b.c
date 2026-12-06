@@ -76,11 +76,6 @@ typedef struct StoryPlayer {
     s32 unk_118;
 } StoryPlayer;
 
-/* view of the GamePad word pairs starting at its button word */
-typedef struct StoryButtons {
-    u16 unk_0;
-    u8 pad_2[0x12];
-} StoryButtons;
 
 typedef struct StoryPlayerList {
     u8 pad_0[0x2C];
@@ -349,11 +344,10 @@ static inline f32 storyDistanceSquared(const Vec *a, const Vec *b) {
     return result;
 }
 
-/* WARNING: compiler-diff device, not original code (opt_propagation off). Without it case 7's time sum
- * and the case 14 pad read differ (18 diff lines; case 7 alone is exact as one expression with propagation
- * on, and case 14 case 0 then keeps `add; lhz 8(r3)` where retail has `addi 8; lhzx` for both the natural
- * lbl_1_bss_9F8[idx].buttons and the StoryButtons view: 4 diff lines). */
-#pragma opt_propagation off
+/* WARNING: compiler-diff device, not original code (opt_common_subs off). Without
+ * opt_common_subs, case 11 keeps id in r3 and copies it for case 2 (14 diff lines over 720 declaration and
+ * definition orders). */
+#pragma opt_common_subs off
 s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
     u16 v0;
     s32 v1;
@@ -417,13 +411,7 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
         s32 current;
         if (kind == 8) {
             StoryTime *time = fn_1_8627C(lbl_7_bss_1994);
-            s32 minutes;
-            s32 seconds;
-            s32 milliseconds = time->milliseconds;
-            seconds = time->seconds * 1000;
-            minutes = time->minutes * 60000;
-            current = minutes + milliseconds;
-            current = seconds + current;
+            current = time->seconds * 1000 + time->minutes * 60000 + time->milliseconds;
             value = value * 1000 / 60;
         } else {
             current = context->timers[kind];
@@ -570,8 +558,10 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
     case 14:
         switch (trigger->unk_4) {
         case 0: {
-            StoryButtons *buttonBase = (StoryButtons *)&lbl_1_bss_9F8[0].pressed.buttons;
-            u16 buttons = buttonBase[lbl_7_bss_1995].unk_0;
+            u16 *p = &lbl_1_bss_9F8[0].pressed.buttons;
+            u16 buttons;
+            p += lbl_7_bss_1995 * (sizeof(lbl_1_bss_9F8[0]) / sizeof(u16));
+            buttons = *p;
             v1 = storyButtonEither(buttons);
             break;
         }
@@ -606,7 +596,7 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
     }
     return v1;
 }
-#pragma opt_propagation reset
+#pragma opt_common_subs reset
 
 
 s32 fn_7_4E28(s32 op, s32 a, s32 b) {
