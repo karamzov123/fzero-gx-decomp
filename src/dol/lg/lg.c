@@ -1084,7 +1084,6 @@ s32 fn_8006C190(LGEffect *arg0, u32 arg1) {
     s16 v9;
     s32 v8;
     s32 v17;
-    /* WARNING: compiler-diff device, not original code: lab_t1 holds &arg0->cond across the switch; passing &arg0->cond directly at both calls (or through an inline helper's parameter) differs by one row: retail computes `addi r4,r31,12` once before the switch compare, the direct form emits it in each case */
     struct LGCondParam *lab_t1;
 
     if (arg0->unk_28 & 1) {
