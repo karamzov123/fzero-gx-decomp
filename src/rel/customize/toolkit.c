@@ -287,7 +287,7 @@ extern s32 fn_3_1EFE4(void);
 extern u32 lbl_801A66C0[1];
 extern void fn_3_2A2F8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4);
 extern void fn_3_7A08(s16 *arg0, s16 *arg1, int arg2);
-extern void fn_3_225F8(s32 arg0, s32 arg1, s32 arg2);
+extern void fn_3_225F8(s16 arg0, s16 arg1, s16 arg2);
 extern void fn_1_54278(u32 arg0, u32 arg1);
 extern void fn_1_5428C(f32 value);
 extern void fn_1_53BD8(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);

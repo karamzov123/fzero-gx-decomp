@@ -740,7 +740,7 @@ extern s32 fn_3_1EFE4(void);
 extern u32 lbl_801A66C0[1];
 extern void fn_3_2A2F8(s16, s16, s16, s16, s32);
 extern void fn_3_7A08(s16 *arg0, s16 *arg1, int arg2);
-extern void fn_3_225F8(s32 arg0, s32 arg1, s32 arg2);
+extern void fn_3_225F8(s16 arg0, s16 arg1, s16 arg2);
 extern void fn_1_54278(u32 arg0, u32 arg1);
 extern void fn_1_5428C(f32 value);
 extern void fn_1_53BD8(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
@@ -6369,8 +6369,7 @@ f32 fzgx_fn_3_225F8_prime390(void) { return 286.0f; }
 #pragma section code_type ".fzgxpool"
 f32 fzgx_fn_3_225F8_prime394(void) { return 153.0f; }
 #pragma section code_type ".text"
-#pragma opt_common_subs off
-void fn_3_225F8(s32 arg0, s32 arg1, s32 arg2) {
+void fn_3_225F8(s16 arg0, s16 arg1, s16 arg2) {
     struct fn_3_225F8_lbl_3_rodata_768 *p_lbl_3_rodata_768;
     u8 *p_lbl_3_bss_7E084;
     f32 v1; f32 v2; f32 v3; f32 v4; f32 v5;
@@ -6428,12 +6427,12 @@ void fn_3_225F8(s32 arg0, s32 arg1, s32 arg2) {
     v7 = 4503601774854144.0;
     v8 = (0x10000 - 23775);
     v9 = 7.0f;
-    v11 = (s16)arg1;
-    v10 = (s16)arg0;
+    v11 = arg1;
+    v10 = arg0;
     loc_54.a[0] = v8;
     PF(4) = v10;
     PF(8) = v11;
-    PF(12) = (s16)arg2;
+    PF(12) = arg2;
     loc_54.a[12] = 10;
     fn_1_50190(&loc_54, 547.0f, 153.0f, v9, v9, 23.0f, v9);
     if (loc_A > 0) {
@@ -6664,7 +6663,6 @@ void fn_3_225F8(s32 arg0, s32 arg1, s32 arg2) {
         }
     }
 }
-#pragma opt_common_subs reset
 /* fzgx:end fn_3_225F8 */
 
 /* fzgx:begin fn_3_23524 noprologue */
