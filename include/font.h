@@ -2,6 +2,7 @@
 #define FONT_H
 
 #include "types.h"
+#include "font_callback.h"
 
 typedef struct FontDrawPacket FontDrawPacket;
 typedef struct FontVertex {
@@ -22,7 +23,7 @@ struct FontDrawPacket {
     u16 width, height;
     void* pixels;
     FontDrawPacket* secondary;
-    void (*vertex_callback)(const FontDrawPacket* packet, FontVertex* vertices);
+    FontVertexCallback vertex_callback;
     f32 unk_54;
 };
 

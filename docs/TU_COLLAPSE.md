@@ -2658,3 +2658,20 @@ either changes code. The DOL map's last multi-object entry still groups the
 reader provisionally with the separate ECID register-read leaf. Their contrasting
 use (THP decode versus ranking) does not by itself prove a retail TU boundary;
 no split or assembly approval changed here.
+
+### Font vertex callback: typed storage and sprite producers
+
+At `cd9471d4a`, `fn_1_49738` stores the supplied callback in font state at
+`+0x54`. The font renderer copies it to the draw packet, and the sprite
+renderer invokes it with the packet and its vertices. Use the existing public
+packet/vertex types to express that path, including the rotated-text callback
+array and its top-layer callback. Those callbacks can read the packet's
+existing `unk_54` field directly instead of indexing a byte view. Japan/PAL
+retain their existing source-built setter with the same callback type.
+
+Retail objdiff verifies 11 affected USA functions and two each in Japan and
+PAL. All 48 retail hashes pass with unchanged source registrations. This is
+the typed setter and one caller cohort, not a global interface migration:
+Customize still needs the shape of the viewport-only `fn_3_2406C` callback,
+the shadow forwarding callback, and its renderer arguments reconciled before
+its whole-container compile can advance.
