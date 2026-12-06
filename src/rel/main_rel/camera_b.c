@@ -1156,7 +1156,7 @@ f32 x = *(f32 *)&v->x;  /* fzgx-allow: S2 volatile view keeps the verified load 
 f32 y = v->y;
 f32 z = v->z;
 fzgx_lc.value = LC_BASE;
-((volatile f32 *)fzgx_lc.value)[3] = x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
+((f32 *)fzgx_lc.value)[3] = x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
 ((volatile f32 *)fzgx_lc.value)[7] = y;  /* fzgx-allow: S2 volatile view keeps the verified load order */
 ((volatile f32 *)fzgx_lc.value)[11] = z;  /* fzgx-allow: S2 volatile view keeps the verified load order */
 }
