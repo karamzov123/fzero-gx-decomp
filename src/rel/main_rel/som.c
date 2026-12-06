@@ -203,7 +203,7 @@ extern void VIWaitForRetrace(void);
 typedef struct {
     u8 _0[0x2328];
     volatile u32 w2328;   // 0x2328  read cursor (active buffer)
-    volatile u32 w232c;   // 0x232c  write offset
+    u32 w232c;   // 0x232c  write offset
     u8 _pad1[0x23b8 - 0x232c - 4];
     volatile u8 b23b8;    // 0x23b8  buffer toggle
     u8 _pad2[3];

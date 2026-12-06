@@ -252,7 +252,7 @@ void fn_1_F7A20(void) {
     fn_1_F9DA4();
     fn_1_F9CD0(0, 0);
     *(u32 *)((u8 *)&lbl_1_bss_7F0C0 + 0xF4) = 0;
-    *(u32 *)((u8 *)&lbl_1_bss_7F0C0 + 0x48F8) = 0;
+    lbl_1_bss_7F0C0.unk_48F8 = 0;
     for (i = 0; i < 0x30; i++) {
         fn_1_FA1D8(i / 6, i % 6, (SplineTimeTable *)((u8 *)&lbl_1_bss_7F0C0 + i * 0x180 + 0xF8));
     }
@@ -612,11 +612,11 @@ void fn_1_F89C0(void) {
 // Returns the selected bit from the rolling flag mask.
 u32 fn_1_F89E4(u8 value) {
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    return PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4672], (value + 1) & 0x1f, 31, 31);
+    return PPC_RLWNM(lbl_1_bss_7F0C0.unk_4900, (value + 1) & 0x1f, 31, 31);
 }
 // Clears the spline object's reset flag.
 void fn_1_F8A04(void) {
-    ((u32 *)&lbl_1_bss_7F0C0)[4672] = 0;
+    lbl_1_bss_7F0C0.unk_4900 = 0;
 }
 void fn_1_F8A18(void) {
     fn_1_F8A7C();
@@ -624,15 +624,15 @@ void fn_1_F8A18(void) {
 // Tests the spline flag selected by the low byte of the input.
 u32 fn_1_F8A38(u32 value) {
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-    return PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4673], ((value & 0xff) + 1) & 0x1f, 31, 31);
+    return PPC_RLWNM(lbl_1_bss_7F0C0.unk_4904, ((value & 0xff) + 1) & 0x1f, 31, 31);
 }
 // Sets the spline flag selected by the low byte of the input.
 void fn_1_F8A58(u32 value) {
-    ((u32 *)&lbl_1_bss_7F0C0)[4673] |= 0x80000000u >> (value & 0xff);
+    lbl_1_bss_7F0C0.unk_4904 |= 0x80000000u >> (value & 0xff);
 }
 // Clears the spline object's state field.
 void fn_1_F8A7C(void) {
-    ((u32 *)&lbl_1_bss_7F0C0)[4673] = 0;
+    lbl_1_bss_7F0C0.unk_4904 = 0;
 }
 void fn_1_F8A90(void) {
     u32 i;
@@ -643,19 +643,12 @@ void fn_1_F8A90(void) {
 }
 // Sets the spline state bit selected by the caller.
 void fn_1_F8AD4(u32 value) {
-    u32* state_word = (u32*)((u8*)&lbl_1_bss_7F0C0 + 0x4900);
-
-    *state_word |= 0x80000000u >> ((value & 0xff) + 0x10);
+    lbl_1_bss_7F0C0.unk_4900 |= 0x80000000u >> ((value & 0xff) + 0x10);
 }
-struct fn_1_F8AFC_lbl_1_bss_7F0C0 {
-    u8 pad_0[0x4900];
-    u32 unk_4900;
-};
-
 void fn_1_F8AFC(u32 arg0) {
     u32 v0;
-    v0 = ((struct fn_1_F8AFC_lbl_1_bss_7F0C0 *)&lbl_1_bss_7F0C0)->unk_4900;
-    ((struct fn_1_F8AFC_lbl_1_bss_7F0C0 *)&lbl_1_bss_7F0C0)->unk_4900 = (v0 & ~((u32)0x80000000 >> ((arg0 & 0xFF) + 16)));
+    v0 = lbl_1_bss_7F0C0.unk_4900;
+    lbl_1_bss_7F0C0.unk_4900 = (v0 & ~((u32)0x80000000 >> ((arg0 & 0xFF) + 16)));
 }
 void fn_1_F8B24(void) {
     fn_1_F8B64();
@@ -665,12 +658,12 @@ void fn_1_F8B24(void) {
 }
 // Mark the spline state as initialized.
 void fn_1_F8B50(void) {
-    *(u32 *)((u8 *)&lbl_1_bss_7F0C0 + 0x4910) = 1;
+    lbl_1_bss_7F0C0.unk_4910 = 1;
 }
 // Clear the spline state counters.
 void fn_1_F8B64(void) {
-    ((u32 *)&lbl_1_bss_7F0C0)[4676] = 0;
-    ((u32 *)&lbl_1_bss_7F0C0)[4677] = 0;
+    lbl_1_bss_7F0C0.unk_4910 = 0;
+    lbl_1_bss_7F0C0.unk_4914 = 0;
 }
 void fn_1_F8B7C(void) {
     fn_1_F8C28(0x80000000u);
@@ -687,21 +680,16 @@ void fn_1_F8BD4(void) {
 // Sets the bit corresponding to the spline index.
 void fn_1_F8C00(s32 value) {
     value *= 2;
-    (&lbl_1_bss_7F0C0.unk_104)[4676 - 65] |= (((u32)1 << 31) >> (31 - value));
+    lbl_1_bss_7F0C0.unk_4910 |= (((u32)1 << 31) >> (31 - value));
 }
 // Clears the bit corresponding to the spline index.
 void fn_1_F8C28(s32 value) {
     value *= 2;
-    (&lbl_1_bss_7F0C0.unk_104)[4676 - 65] &= ~(((u32)1 << 31) >> (31 - value));
+    lbl_1_bss_7F0C0.unk_4910 &= ~(((u32)1 << 31) >> (31 - value));
 }
-struct fn_1_F8C50_lbl_1_bss_7F0C0 {
-    u8 pad_0[0x4910];
-    u32 unk_4910;
-};
-
 u8 fn_1_F8C50(s32 arg0) {
     u32 shift = 32 - (arg0 * 2);
-    u32 value = ((struct fn_1_F8C50_lbl_1_bss_7F0C0 *)&lbl_1_bss_7F0C0)->unk_4910;
+    u32 value = lbl_1_bss_7F0C0.unk_4910;
     shift &= 31;
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     return PPC_RLWNM(value, shift, 31, 31);
@@ -709,24 +697,19 @@ u8 fn_1_F8C50(s32 arg0) {
 // Sets the bit corresponding to the supplied spline index.
 void fn_1_F8C74(s32 value) {
     value *= 2;
-    *((u32*)((u8*)&lbl_1_bss_7F0C0 + 0x4910)) |= (((u32)1 << 31) >> (31 - (value + 1)));
+    lbl_1_bss_7F0C0.unk_4910 |= (((u32)1 << 31) >> (31 - (value + 1)));
 }
 // Clears the bit corresponding to the spline index.
 void fn_1_F8CA0(s32 value) {
     value *= 2;
-    ((u32 *)&lbl_1_bss_7F0C0)[4676] &= ~(((u32)1 << 31) >> (31 - (value + 1)));
+    lbl_1_bss_7F0C0.unk_4910 &= ~(((u32)1 << 31) >> (31 - (value + 1)));
 }
 // Clears the bit selected by value from the spline state mask.
 void fn_1_F8CCC(s32 value) {
-    ((u32 *)&lbl_1_bss_7F0C0)[4677] &= ~(((u32)1 << 31) >> (31 - value));
+    lbl_1_bss_7F0C0.unk_4914 &= ~(((u32)1 << 31) >> (31 - value));
 }
-struct Spline_Bss_4914 {
-    u8 pad[0x4914];
-    u32 val;
-};
-
 u8 fn_1_F8CF0(s32 shift) {
-    u32 val = ((struct Spline_Bss_4914 *)&lbl_1_bss_7F0C0)->val;
+    u32 val = lbl_1_bss_7F0C0.unk_4914;
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     return PPC_RLWNM(val, (32 - shift) & 0x1F, 31, 31);
 }
@@ -734,17 +717,17 @@ u8 fn_1_F8CF0(s32 shift) {
 u32 fn_1_F8D10(void) {
     u32 value = 99999;
 
-    if (((u32 *)&lbl_1_bss_7F0C0)[4670] > value) {
-        ((u32 *)&lbl_1_bss_7F0C0)[4670] = value;
+    if (lbl_1_bss_7F0C0.unk_48F8 > value) {
+        lbl_1_bss_7F0C0.unk_48F8 = value;
     }
-    return ((u32 *)&lbl_1_bss_7F0C0)[4670];
+    return lbl_1_bss_7F0C0.unk_48F8;
 }
 // Clamps the spline limit and stores it in the shared spline state.
 void fn_1_F8D38(u32 value) {
     if (value > 0x1869F) {
         value = 0x1869F;
     }
-    ((u32 *)&lbl_1_bss_7F0C0)[4670] = value;
+    lbl_1_bss_7F0C0.unk_48F8 = value;
 }
 extern void fn_80008BA8(void *, const void *, u32);
 
@@ -852,14 +835,14 @@ s32 fn_1_F9028(s16 arg0) {
         break;
     case 1:
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        ret = PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4672], ((u8)group_idx + 1) & 0x1F, 31, 31) != 0;
+        ret = PPC_RLWNM(lbl_1_bss_7F0C0.unk_4900, ((u8)group_idx + 1) & 0x1F, 31, 31) != 0;
         break;
     case 2:
         ret = check_case2(elem.unk_8);
         break;
     case 3:
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        ret = (u8)PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4677], (32 - group_idx) & 0x1F, 31, 31) != 0;
+        ret = (u8)PPC_RLWNM(lbl_1_bss_7F0C0.unk_4914, (32 - group_idx) & 0x1F, 31, 31) != 0;
         break;
     }
 
@@ -882,14 +865,14 @@ s32 fn_1_F9244(s16 arg0) {
         break;
     case 1:
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        ret = PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4673], ((u8)group_idx + 1) & 0x1F, 31, 31) != 0;
+        ret = PPC_RLWNM(lbl_1_bss_7F0C0.unk_4904, ((u8)group_idx + 1) & 0x1F, 31, 31) != 0;
         break;
     case 2:
         ret = ghost_test_record_flag0(elem.unk_8) ? 1 : 0;
         break;
     case 3:
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        ret = (u8)PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4676], (32 - group_idx * 2) & 0x1F, 31, 31) != 0;
+        ret = (u8)PPC_RLWNM(lbl_1_bss_7F0C0.unk_4910, (32 - group_idx * 2) & 0x1F, 31, 31) != 0;
         break;
     }
 
@@ -909,13 +892,13 @@ void fn_1_F946C(s16 arg0) {
         fn_1_F9CD0(0, group_idx);
         break;
     case 1:
-        ((u32 *)&lbl_1_bss_7F0C0)[4672] |= 0x80000000 >> (u8)group_idx;
+        lbl_1_bss_7F0C0.unk_4900 |= 0x80000000 >> (u8)group_idx;
         break;
     case 2:
         ghost_set_record_flag2(elem.unk_8);
         break;
     case 3:
-        ((u32 *)&lbl_1_bss_7F0C0)[4677] |= 0x80000000 >> (31 - group_idx);
+        lbl_1_bss_7F0C0.unk_4914 |= 0x80000000 >> (31 - group_idx);
         break;
     }
 }
@@ -936,14 +919,14 @@ s32 fn_1_F965C(s16 arg0) {
         break;
     case 1:
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        ret = (u8)PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4672], ((u8)group_idx + 0x11) & 0x1F, 31, 31) != 0;
+        ret = (u8)PPC_RLWNM(lbl_1_bss_7F0C0.unk_4900, ((u8)group_idx + 0x11) & 0x1F, 31, 31) != 0;
         break;
     case 2:
         ret = !fn_1_F210C(elem.unk_8);
         break;
     case 3:
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
-        ret = (u8)PPC_RLWNM(((u32 *)&lbl_1_bss_7F0C0)[4676], (32 - (group_idx * 2 + 1)) & 0x1F, 31, 31) != 0;
+        ret = (u8)PPC_RLWNM(lbl_1_bss_7F0C0.unk_4910, (32 - (group_idx * 2 + 1)) & 0x1F, 31, 31) != 0;
         break;
     }
 
@@ -966,7 +949,7 @@ void fn_1_F9888(s16 arg0) {
     case 1:
         {
             u32 mask = 0x80000000 >> ((u8)group_idx + 16);
-            ((u32 *)&lbl_1_bss_7F0C0)[4672] &= ~mask;
+            lbl_1_bss_7F0C0.unk_4900 &= ~mask;
         }
         break;
     case 2:
@@ -975,7 +958,7 @@ void fn_1_F9888(s16 arg0) {
     case 3:
         {
             u32 mask = 0x80000000 >> (31 - (group_idx * 2 + 1));
-            ((u32 *)&lbl_1_bss_7F0C0)[4676] &= ~mask;
+            lbl_1_bss_7F0C0.unk_4910 &= ~mask;
         }
         break;
     }
@@ -986,13 +969,13 @@ void fn_1_F9A80(void) {
 
     fn_1_F9E38();
     for (i = 0; i < 2; i++) {
-        ((u32 *)&lbl_1_bss_7F0C0)[4676] &= ~(0x80000000 >> (31 - (i * 2 + 1)));
+        lbl_1_bss_7F0C0.unk_4910 &= ~(0x80000000 >> (31 - (i * 2 + 1)));
     }
     for (i = 0; i < 6; i++) {
-        ((u32 *)&lbl_1_bss_7F0C0)[4672] &= ~(0x80000000 >> (i + 16));
+        lbl_1_bss_7F0C0.unk_4900 &= ~(0x80000000 >> (i + 16));
     }
     /* retail stores the word a seventh time with no new bit cleared */
-    ((u32 *)&lbl_1_bss_7F0C0)[4672] &= ~0xFC00;
+    lbl_1_bss_7F0C0.unk_4900 &= ~0xFC00;
 
     for (i = 0; i < 44; i++) {
         fn_1_F9028_Element elem;

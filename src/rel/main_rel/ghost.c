@@ -462,7 +462,6 @@ extern void fn_1_495B0(u32 value);
 extern void fn_1_49590(f32 value);
 extern void fn_1_49514(u32 *);
 extern s32 fn_1_F2280(s32);
-extern void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2);
 extern f32 lbl_8006D188(s16);
 extern void ghost_reset(void);
 extern void fn_1_ECE00(void);
@@ -490,7 +489,6 @@ extern void fn_1_F143C(FnObject *, s32, const f32 *, const f32 *, void *);
 extern const f32 lbl_1_rodata_6C94;
 extern const f64 lbl_1_rodata_6C98;
 extern const f64 lbl_1_rodata_6CA0;
-extern const volatile f64 lbl_1_rodata_6CA8; /* volatile preserves retail constant reload */
 extern const f64 lbl_1_rodata_6CB0;
 extern const f32 lbl_1_rodata_6CB8;
 extern f32 lbl_8006D0B4(f32 x);
@@ -4396,6 +4394,7 @@ int fn_1_EB85C(void) {
 /* fzgx:begin fn_1_EB8F4 noprologue */
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
+#include "rel/main_rel/car_name.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/ghost.h"
@@ -4490,7 +4489,6 @@ extern void fn_1_49514(u32 *);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_4AE0C(const char *, ...);
 extern s32 fn_1_F2280(s32);
-extern void *fn_1_7F49C(s16, s16, void *);
 extern f32 lbl_8006D188(s16);
 
 extern void ghost_reset(void);
@@ -5905,9 +5903,6 @@ extern const f32 lbl_1_rodata_6C94;
 extern const f32 lbl_1_rodata_6BD0;
 extern const f64 lbl_1_rodata_6C98;
 extern const f64 lbl_1_rodata_6CA0;
-/* Volatile: retail reloads the shared lap threshold in the second branch. */
-extern const volatile f64 lbl_1_rodata_6CA8; /* volatile preserves retail constant reload */
-extern const f64 lbl_1_rodata_6CB0;
 extern const f32 lbl_1_rodata_6CB8;
 extern f32 lbl_8006D0B4(f32);
 extern f32 __fmadds(f32, f32, f32);
@@ -6033,9 +6028,9 @@ packed_flag:
 
         v14 = *(f32 *)(p_lbl_1_bss_7B180->unk_3898 + 256) / *(f32 *)(p_lbl_1_bss_7B180->unk_3898 + 252);
         p_lbl_1_bss_7B180->unk_38A0 = v14;
-        if (lbl_1_rodata_6CA8 < v14 && p_lbl_1_bss_7B180->unk_389C < lbl_1_rodata_6CB0) {
+        if (0.8 < v14 && p_lbl_1_bss_7B180->unk_389C < 0.2) {
             p_lbl_1_bss_7B180->unk_38A4--;
-        } else if (lbl_1_rodata_6CA8 < p_lbl_1_bss_7B180->unk_389C && v14 < lbl_1_rodata_6CB0) {
+        } else if (0.8 < p_lbl_1_bss_7B180->unk_389C && v14 < 0.2) {
             p_lbl_1_bss_7B180->unk_38A4++;
         }
         p_lbl_1_bss_7B180->unk_389C = v14;
@@ -10262,7 +10257,6 @@ typedef struct {
     u8 pad_174f[0x3b80 - 0x174f];
     u8 unk_3B80[1][0x11];
 } GhostState;
-#pragma opt_propagation off
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 u32 fzgx_obj_lbl_1_bss_7B180[2];
 u32 fzgx_obj_lbl_1_bss_7B188[2];
@@ -10340,28 +10334,16 @@ static void fzgx_bss_layout(void) {
 extern void OSReport(const char *, ...);
 
 u8 *fn_1_F1C54(s32 index) {
-    
-    u8 v = lbl_1_bss_7C848__fzgx_offset_4;
-    const char *lab_t1;
-    if (v != 0xff) {
-        if ((index == lbl_1_bss_7C85C__fzgx_offset_72 - 1 && lbl_1_bss_7B19C__fzgx_offset_4 == 0) ||
-            (index == lbl_1_bss_7C85C__fzgx_offset_72 - 2 && lbl_1_bss_7B19C__fzgx_offset_4 != 0)) {
-            lab_t1 = (const char *)"STAFF";
-            sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], lab_t1);
-            goto done; /* Keep the verified branch to done. */
-        }
-    }
-    if (v != 0xff && index == lbl_1_bss_7C85C__fzgx_offset_72 - 1 && lbl_1_bss_7B19C__fzgx_offset_4 != 0) {
-        lab_t1 = (const char *)"G%d";
-        sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], lab_t1, index);
+    if (lbl_1_bss_7C848__fzgx_offset_4 != 0xff && ((index == lbl_1_bss_7C85C__fzgx_offset_72 - 1 && lbl_1_bss_7B19C__fzgx_offset_4 == 0) ||
+                      (index == lbl_1_bss_7C85C__fzgx_offset_72 - 2 && lbl_1_bss_7B19C__fzgx_offset_4 != 0))) {
+        sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], "STAFF");
+    } else if (lbl_1_bss_7C848__fzgx_offset_4 != 0xff && index == lbl_1_bss_7C85C__fzgx_offset_72 - 1 && lbl_1_bss_7B19C__fzgx_offset_4 != 0) {
+        sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], "G%d", index);
     } else {
-        lab_t1 = (const char *)"G%d";
-        sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], lab_t1, index + 1);
+        sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], "G%d", index + 1);
     }
-done:
     return lbl_1_bss_7ECFC__fzgx_offset_4[index];
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_F1C54 */
 
 /* fzgx:begin fn_1_F1D60 */

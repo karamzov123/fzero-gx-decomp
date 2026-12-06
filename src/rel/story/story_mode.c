@@ -99,13 +99,6 @@ typedef struct MovieParams {
     u32 unk_1C;
 } MovieParams;
 
-typedef struct PadStatus {
-    u8 pad_0[8];
-    u16 buttons;
-    u8 pad_A[6];
-    u16 unk_10;
-    u16 unk_12;
-} PadStatus;
 
 typedef struct StoryTime {
     u8 min;
@@ -166,7 +159,7 @@ typedef struct Struct970 {
 
 extern StoryProgress lbl_1_bss_9C;
 extern MovieParams lbl_1_bss_58;
-extern PadStatus lbl_1_bss_9F8[4];
+extern GamePad lbl_1_bss_9F8[4];
 extern SaveData lbl_1_bss_7F0C0;
 extern CourseResult lbl_1_bss_5138;
 extern Struct970 lbl_1_bss_970;
@@ -4357,11 +4350,11 @@ void fn_7_72C(void) {
     } else if (lbl_7_bss_4 == 0) {
         switch (lbl_7_bss_30) {
         case 1:
-            if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_12, 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].repeat.analog, 1)) {
                 lbl_7_bss_34[1] = 15;
                 delta = 1;
                 lbl_7_bss_34[0] = 0;
-            } else if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_12, 0)) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].repeat.analog, 0)) {
                 lbl_7_bss_34[0] = 15;
                 delta = -1;
                 lbl_7_bss_34[1] = 0;
@@ -4380,7 +4373,7 @@ void fn_7_72C(void) {
                 fn_1_A2D84(0xA9010000);
             }
             lbl_7_bss_10->chapter += delta;
-            if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].buttons, 8) && fn_1_F9CA0(0, lbl_7_bss_10->chapter) != 0) {
+            if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].pressed.buttons, 8) && fn_1_F9CA0(0, lbl_7_bss_10->chapter) != 0) {
                 if (lbl_7_bss_10->chapter > 0 && fn_1_F9CA0(1, lbl_7_bss_10->chapter) != 0) {
                     lbl_7_data_12E78 = 2;
                     lbl_7_bss_2C = -10;
@@ -4397,7 +4390,7 @@ void fn_7_72C(void) {
                     fn_1_A2D84(0xA9010100);
                     lbl_1_bss_6EAB4 |= 0x24;
                 }
-            } else if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].buttons, 9)) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].pressed.buttons, 9)) {
                 *(u32 *)(lbl_1_bss_8B3A0 + 0x94) = 0;
                 lbl_7_bss_4 = 0x20;
                 fn_1_4A00(0, 0x1E, lbl_7_bss_1C);
@@ -4407,18 +4400,18 @@ void fn_7_72C(void) {
             }
             break;
         case 2:
-            if ((PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_12, 1)) &&
+            if ((PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].repeat.analog, 1)) &&
                 lbl_7_bss_10->difficulty < 2 && fn_1_F9CA0(lbl_7_bss_10->difficulty + 1, lbl_7_bss_10->chapter) != 0) {
                 lbl_7_bss_10->difficulty++;
                 lbl_7_bss_C = 0;
                 fn_1_A2D84(0xA9010000);
-            } else if ((PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].unk_12, 0)) &&
+            } else if ((PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].repeat.analog, 0)) &&
                        lbl_7_bss_10->difficulty > 0 && fn_1_F9CA0(lbl_7_bss_10->difficulty - 1, lbl_7_bss_10->chapter) != 0) {
                 lbl_7_bss_10->difficulty--;
                 lbl_7_bss_C = 0;
                 fn_1_A2D84(0xA9010000);
             }
-            if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].buttons, 8)) {
+            if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].pressed.buttons, 8)) {
                 lbl_7_bss_30 = 3;
                 lbl_7_bss_4 = 0x20;
                 lbl_7_bss_2C = -10;
@@ -4426,7 +4419,7 @@ void fn_7_72C(void) {
                 fn_1_A2D84(0xA9010100);
                 lbl_7_bss_C = 0;
                 lbl_1_bss_6EAB4 |= 0x24;
-            } else if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].buttons, 9)) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].pressed.buttons, 9)) {
                 lbl_7_bss_2C = -10;
                 lbl_7_data_12E78 = 1;
                 fn_1_A2D84(0xA9010200);
@@ -4587,7 +4580,7 @@ void fn_7_1134(void) {
     if (lbl_7_bss_4 == 1) {
         lbl_1_bss_96A = lbl_7_bss_30 == 4 ? 0x87 : 0x8A;
     } else if (lbl_7_bss_4 == 0) {
-        if (lbl_7_bss_3C == -101 && ((lbl_1_bss_9F8[lbl_7_bss_10->port].buttons >> 8) & 1)) {
+        if (lbl_7_bss_3C == -101 && ((lbl_1_bss_9F8[lbl_7_bss_10->port].pressed.buttons >> 8) & 1)) {
             lbl_7_bss_4 = 0x20;
             lbl_7_bss_2C = -10;
             lbl_7_bss_30 = 3;
@@ -4595,7 +4588,7 @@ void fn_7_1134(void) {
             fn_1_A2D84(0xA9010100);
             return;
         }
-        if ((lbl_1_bss_9F8[lbl_7_bss_10->port].buttons >> 9) & 1) {
+        if ((lbl_1_bss_9F8[lbl_7_bss_10->port].pressed.buttons >> 9) & 1) {
             lbl_7_bss_4 = 0x20;
             lbl_7_bss_2C = -10;
             lbl_7_bss_30 = 4;
@@ -4843,7 +4836,7 @@ void fn_7_1710(void) {
 
 /* fzgx:begin fn_7_1BA8 */
 void fn_7_1BA8(void) {
-    s32 bit = (lbl_1_bss_9F8[0].buttons >> 8) & 1;
+    s32 bit = (lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1;
 
     if (lbl_1_bss_5138.unk_E2 != 0 && bit != 0 && lbl_1_bss_5138.unk_E0 >= 15 && lbl_1_bss_5138.unk_E0 <= 120) {
         lbl_1_bss_5138.unk_E0 = 120;
@@ -5113,8 +5106,8 @@ s32 fn_7_23A8(void) {
         state[0] = 2;
         return 4;
     case 2:
-        if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].buttons, 9) || PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].buttons, 8) ||
-            PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].buttons, 12)) {
+        if (PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].pressed.buttons, 9) || PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].pressed.buttons, 8) ||
+            PAD_BIT(lbl_1_bss_9F8[lbl_7_bss_10->port].pressed.buttons, 12)) {
             state[0] = 3;
             lbl_7_bss_8 = 10;
         }

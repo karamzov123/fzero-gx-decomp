@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/pad.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/hw_regs.h"
 #include "dolphin/os/OSTime.h"
@@ -44,7 +45,7 @@ extern GXRenderModeObj lbl_8019E150;
 extern ProgDisplay *lbl_801A6D30;
 extern u8 lbl_801A66B0[];
 extern s32 lbl_801A66B4;
-extern ProgPad lbl_1_bss_9F8[4];
+extern GamePad lbl_1_bss_9F8[4];
 extern s16 lbl_1_bss_962;
 extern ProgPad lbl_1_bss_D58;
 
@@ -132,8 +133,8 @@ void fn_1_A5DEC(void) {
             ticks = (OS_BUS_CLOCK >> 2) / 1000;
         } while (((OSGetTick() / ticks) - (start / ticks)) < 500);
         fn_1_3308();
-        if (PAD_BIT(lbl_1_bss_9F8[0].button, 9) || PAD_BIT(lbl_1_bss_9F8[1].button, 9) ||
-            PAD_BIT(lbl_1_bss_9F8[2].button, 9) || PAD_BIT(lbl_1_bss_9F8[3].button, 9) ||
+        if (PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 9) || PAD_BIT(lbl_1_bss_9F8[1].held.buttons, 9) ||
+            PAD_BIT(lbl_1_bss_9F8[2].held.buttons, 9) || PAD_BIT(lbl_1_bss_9F8[3].held.buttons, 9) ||
             OSGetProgressiveMode() != 0) {
             lbl_1_data_341B8->enabled = 1;
             return;

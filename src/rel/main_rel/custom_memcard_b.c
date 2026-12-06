@@ -43,22 +43,16 @@ extern void fn_1_9250C(void *);
 extern void fn_1_13C16C(void);
 extern s32 fn_1_12CB04(s16);
 
-/* WARNING: compiler-diff device, not original code. 117 words without (the s16 id copy is CSEd into its extsh). */
-#pragma opt_common_subs off
 void fn_1_13198C(s16 idx, void *a1, void *a2, EntryObj *a3, EntryObj *a4, s32 mode) {
     u8 buf[60];
     u32 mask[3];
-    s16 id;
-    u32 off;
     s16 e;
     EntryObj *cur;
     s16 v;
     EntryObj *p;
     s16 i;
 
-    id = idx;
-    off = id * 0x20;
-    e = *(s16 *)(((u8 *)&lbl_1_bss_8B3A0) + off + 0xE);
+    e = lbl_1_bss_8B3A0.unk_C[idx].unk_2;
     if (lbl_1_bss_8B3A0.unk_94 & 0x80000000u) {
         return;
     }
@@ -67,7 +61,7 @@ void fn_1_13198C(s16 idx, void *a1, void *a2, EntryObj *a3, EntryObj *a4, s32 mo
         return;
     }
 
-    cur = (EntryObj *)((u8 *)a3 + id * 0x4E0);
+    cur = &a3[idx];
     if (0 == cur) {
         OSReport(lbl_1_data_41928);
         return;
@@ -84,7 +78,7 @@ void fn_1_13198C(s16 idx, void *a1, void *a2, EntryObj *a3, EntryObj *a4, s32 mo
     lbl_8006DB74(buf);
 
     for (v = 0; v < 8; v++) {
-        if (*(((off) + ((0x14) + ((u8 *)&lbl_1_bss_8B3A0)))) & (1 << v)) {
+        if (lbl_1_bss_8B3A0.unk_C[idx].unk_8 & (1 << v)) {
             break;
         }
     }
@@ -104,7 +98,7 @@ void fn_1_13198C(s16 idx, void *a1, void *a2, EntryObj *a3, EntryObj *a4, s32 mo
         fn_1_13C16C();
     }
 
-    p = (EntryObj *)((u8 *)a4 + id * 0x9C0);
+    p = &a4[idx * 2];
     for (i = 0; i < (s16)fn_1_12CB04(e); i++) {
         if (p != 0) {
             p->unk_A8 = lbl_1_rodata_861C;
@@ -124,8 +118,6 @@ void fn_1_13198C(s16 idx, void *a1, void *a2, EntryObj *a3, EntryObj *a4, s32 mo
         p = ((1) + p);
     }
 }
-
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_13198C */
 
 /* fzgx:begin fn_1_131B90 */

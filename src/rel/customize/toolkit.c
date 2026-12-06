@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "ppc_intrinsics.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
@@ -251,10 +252,6 @@ extern u16 fn_1_A5DB0(void);
 extern void fn_1_50164(f32 a, f32 b, f32 c, f32 d);
 extern void fn_1_495A0(f32 value);
 extern void fn_1_4966C(f32 value1, f32 value2);
-extern void fn_1_49738(u32 value);
-extern u32 fn_3_2B750(s16 arg0, s16 arg1);
-extern void fn_3_2406C(void);
-extern void fn_3_240DC(void *arg0, void *arg1);
 extern void fn_8006F038(Vec3 *arg0, Vec3 *arg1, s16 arg2);
 extern void lbl_8006DCDC(void);
 extern void fn_1_F7870(u32 value);
@@ -277,7 +274,6 @@ extern s32 fn_3_1FF7C(void);
 extern s32 fn_3_837C(s16 arg0);
 extern void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4);
 extern void fn_3_26A34(s16 x, s16 y, s16 z);
-extern void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, void *color, f32 alpha);
 extern void fn_1_133DBC(void* arg0);
 extern void fn_1_8D1EC(void *, s32 (*)(u32), void *);
 extern void fn_1_134AD4(void);
@@ -285,16 +281,13 @@ extern void fn_1_13ABA8(u32 arg0);
 extern void fn_1_138120(void* arg0);
 extern void fn_1_4965C(u8 value);
 extern void fn_1_49748(f32 value);
-extern void fn_1_49514(u32 *value);
-extern void *fn_1_14EEC4(s16 index, void *obj, s16 subindex);
 extern char *fn_1_14EA74(s16 arg0, char *arg1, s16 arg2);
-extern int fn_1_14EE00(s16 arg0, void *arg1, s16 arg2);
 extern f32 fn_1_A6FE8(void);
 extern s32 fn_3_1EFE4(void);
 extern u32 lbl_801A66C0[1];
 extern void fn_3_2A2F8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4);
 extern void fn_3_7A08(s16 *arg0, s16 *arg1, int arg2);
-extern void fn_3_225F8(s32 arg0, s32 arg1, s32 arg2);
+extern void fn_3_225F8(s16 arg0, s16 arg1, s16 arg2);
 extern void fn_1_54278(u32 arg0, u32 arg1);
 extern void fn_1_5428C(f32 value);
 extern void fn_1_53BD8(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
@@ -2539,6 +2532,7 @@ void fn_3_1BA20(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 *arg5) {
         }
     }
 }
+#pragma opt_propagation reset
 /* fzgx:end fn_3_1BA20 */
 
 /* fzgx:begin fn_3_1BF08 */

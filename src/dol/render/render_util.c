@@ -1,12 +1,9 @@
 #include "types.h"
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXPriv.h"
+#include "mathutil_vec_cross_prod.h"
 
-typedef struct RenderVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} RenderVec;
+typedef Vec3 RenderVec;
 
 typedef struct RenderQuat {
     u8 data[0x10];
@@ -469,31 +466,6 @@ void fn_80008BEC(void *dest, int value, u32 size) {
     }
 }
 
-static inline void RenderCross(RenderVec *a, RenderVec *b, RenderVec *out) {
-    f32 ax;
-    f32 ay = a->y;
-    f32 az = a->z;
-    f32 bx = b->x;
-    f32 bz = b->z;
-    f32 by = b->y;
-    f32 x;
-    f32 y;
-    f32 z;
-
-    ax = a->x;
-    x = ay * bz;
-    x -= az * by;
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
-/* WARNING: compiler-diff device, not original code. Retail register order needs copy propagation off. */
-#pragma opt_propagation off
 void fn_80008C20(RenderVec *arg0, RenderVec *arg1, RenderVec *arg2) {
     RenderVec t;
     RenderVec t2;
@@ -507,12 +479,12 @@ void fn_80008C20(RenderVec *arg0, RenderVec *arg1, RenderVec *arg2) {
         lbl_8006D7DC(arg0);
         return;
     }
-    RenderCross(arg1, &v, &t);
+    mathutil_vec_cross_prod(arg1, &v, &t);
     if (lbl_8006D668(&t) == 0.0f) {
         lbl_8006D7DC(arg0);
         return;
     }
-    RenderCross(&v, &t, &t2);
+    mathutil_vec_cross_prod(&v, &t, &t2);
     if (lbl_8006D668(&t2) == 0.0f) {
         lbl_8006D7DC(arg0);
         return;
@@ -531,8 +503,6 @@ void fn_80008C20(RenderVec *arg0, RenderVec *arg1, RenderVec *arg2) {
     p[10] = v.z;
     p[11] = arg0->z;
 }
-
-#pragma opt_propagation reset
 
 void fn_80008DB4(void *first, f32 amount, void *second, void *out) {
     RenderQuat a;

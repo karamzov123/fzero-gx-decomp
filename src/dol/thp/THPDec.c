@@ -1,79 +1,4 @@
-#include "types.h"
-
-typedef struct ThpComp {
-    u8 id;          /* 0x00 */
-    u8 h;           /* 0x01 */
-    u8 v;           /* 0x02 */
-    u8 tq;          /* 0x03 */
-    u8 dc;          /* 0x04 */
-    u8 ac;          /* 0x05 */
-    u16 pred;       /* 0x06 */
-    s32 w8;         /* 0x08 */
-    s32 hC;         /* 0x0C */
-    u8 *buf;        /* 0x10 */
-    u8 *dest;       /* 0x14 */
-    s32 hs;         /* 0x18 */
-    s32 vs;         /* 0x1C */
-    s32 blocks;     /* 0x20 */
-    s32 hpix;       /* 0x24 */
-    s32 rows;       /* 0x28 */
-    s32 cols;       /* 0x2C */
-} ThpComp;          /* size 0x30 */
-
-typedef struct ThpHuffTab {
-    u8 *bits;       /* 0x00 */
-    s8 *huffsize;   /* 0x04 */
-    s32 *huffcode;  /* 0x08 */
-    u16 numVals;    /* 0x0C */
-    u8 pad_E[0x2];  /* 0x0E */
-    u8 *vals;       /* 0x10 */
-    u8 pad_14[0x4]; /* 0x14 */
-    s32 maxcode[16];/* 0x18..0x57 */
-    s32 sentinel;   /* 0x58 */
-    s32 pad_5C;     /* 0x5C */
-    s32 valptr[16]; /* 0x60..0x9F */
-    u8 pad_A0[4];   /* 0xA0..0xA3 */
-    u32 size_len;   /* 0xA4..0xA7 */
-} ThpHuffTab;       /* size 0xA8 */
-
-typedef struct THPDecoder {
-    f32 quant[4][64];      /* 0x000 */
-    u8 *ptr;               /* 0x400 */
-    u8 *scan;              /* 0x404 */
-    u16 width;             /* 0x408 */
-    u16 height;            /* 0x40A */
-    u16 unk_40C;           /* 0x40C */
-    u16 unk_40E;           /* 0x40E */
-    u32 bitBuffer;         /* 0x410 */
-    s32 bitPos;            /* 0x414 */
-    u8 validHuffmanTabs;   /* 0x418 */
-    u8 validQuantTabs;     /* 0x419 */
-    u8 maxH;               /* 0x41A */
-    u8 maxV;               /* 0x41B */
-    u8 numComp;            /* 0x41C */
-    u8 unk_41D;            /* 0x41D */
-    u8 unk_41E;            /* 0x41E */
-    u8 format;             /* 0x41F */
-    ThpHuffTab huff[4];    /* 0x420 */
-    ThpComp comps[3];      /* 0x6C0 */
-    u8 *blocks[16];        /* 0x750 */
-    u8 mcu[0x10];          /* 0x790 */
-    u16 mcux;              /* 0x7A0 */
-    u16 nblocks;           /* 0x7A2 */
-    u16 mcuy;              /* 0x7A4 */
-    u16 unk_7A6;           /* 0x7A6 */
-    u16 unk_7A8;           /* 0x7A8 */
-    u16 unk_7AA;           /* 0x7AA */
-    u16 unk_7AC;           /* 0x7AC */
-    u16 restart;           /* 0x7AE */
-    u16 restartLeft;       /* 0x7B0 */
-    u8 pad_7B2[0x2];       /* 0x7B2 */
-    u8 *heap;              /* 0x7B4 */
-    u32 gqr2;              /* 0x7B8 */
-    u32 gqr5;              /* 0x7BC */
-    u32 gqr6;              /* 0x7C0 */
-    u32 gqr7;              /* 0x7C4 */
-} THPDecoder;
+#include "thp_decoder.h"
 
 typedef THPDecoder ThpDec;
 
@@ -283,40 +208,31 @@ s32 fn_8003A3D4(ThpDec *d) {
     d->ptr += 3;
     return fn_8003A91C(d);
 }
-/* WARNING: compiler-diff device, not original code: opt_propagation off + opt_lifetimes off around this function (THP SDK source has no pragmas); without both 715 object diff lines, keeping only opt_lifetimes off 14 */
-#pragma opt_propagation off
-#pragma opt_lifetimes off
 u8 fn_8003A4E8(ThpDec *d, u8 idx, u8 *counts) {
-    /* WARNING: compiler-diff device, not original code: one-field carrier; plain s8 c 50 diff lines */
-    struct { s8 value; } c;
     s32 j;
-    u32 t;
-    s32 k;
+    s32 p;
+    s32 l;
     s32 i;
-    s32 n = 0;
-    s32 base;
+    s32 n;
 
+    n = 0;
     for (j = 1; j <= 16; j++) {
-        n += ((j - 1)[counts]);
+        n += counts[j - 1];
     }
-    ((idx & 0xFF)[d->huff]).huffsize = (s8 *)d->heap;
-    base = n + (u32)d->heap;
-    d->heap = (u8 *)(base + 1);
-    t = 0;
-    for (i = 1; i <= 16; i++) {
-        n = ((i - 1)[counts]);
-        c.value = i;
-        for (k = 0; k != n; k++) {
-            ((idx & 0xFF)[d->huff]).huffsize[t] = c.value;
-            t++;
+    d->huff[idx].huffsize = (s8 *)d->heap;
+    d->heap += n + 1;
+    p = 0;
+    for (l = 1; l <= 16; l++) {
+        i = counts[l - 1];
+        while (i--) {
+            d->huff[idx].huffsize[p] = l;
+            p++;
         }
     }
-    ((idx & 0xFF)[d->huff]).huffsize[t] = 0;
-    ((idx & 0xFF)[d->huff]).size_len = t;
+    d->huff[idx].huffsize[p] = 0;
+    d->huff[idx].size_len = p;
     return 0;
 }
-#pragma opt_lifetimes reset
-#pragma opt_propagation reset
 
 u8 fn_8003A680(ThpDec *arg0, u8 arg1) {
     s32 length;
@@ -1024,11 +940,10 @@ struct BlockStates {
 };
 
 extern const u8 lbl_8008FF50[80];
-extern u32 fn_8003D42C();  /* THPBits.c */
 
-u32 fn_8003B798(u32 arg0, u32 arg1);
+u32 fn_8003B798(THPDecoder *arg0, u32 arg1);
 s32 fn_8003B8A8(struct ThpRoot *self, u8 index);
-s32 fn_8003B930(int value, struct ThpTable *data);
+s32 fn_8003B930(THPDecoder *decoder, struct ThpTable *data);
 
 void fn_8003B63C(u8 *self, u8 idx, s16 *out) {
     u8 *tab;
@@ -1055,7 +970,7 @@ void fn_8003B63C(u8 *self, u8 idx, s16 *out) {
     PPC_DCBZ(out, 0x60);
     d = (struct ThpTable *)(self + (u8)((tab[0x6c5] << 1) + 1) * 0xa8 + 0x420);
     if (n != 0) {
-        v = fn_8003B798((u32)self, n & 0xFF);
+        v = fn_8003B798((THPDecoder *)self, n & 0xFF);
         if (PPC_CNTLZW(v) > (32 - n)) {
             v = (-1 << n) + v;
             v++;
@@ -1069,12 +984,12 @@ void fn_8003B63C(u8 *self, u8 idx, s16 *out) {
     }
     i = 1;
     while (i < 64) {
-        r = fn_8003B930((int)self, d);
+        r = fn_8003B930((THPDecoder *)self, d);
         m = r & 0xF;
         t = r >> 4;
         if (m != 0) {
             i += t;
-            w = fn_8003B798((u32)self, m);
+            w = fn_8003B798((THPDecoder *)self, m);
             if (PPC_CNTLZW(w) > (32 - m)) {
                 w = (-1 << m) + w;
                 w++;
@@ -1091,12 +1006,12 @@ void fn_8003B63C(u8 *self, u8 idx, s16 *out) {
     }
 }
 
-u32 fn_8003B798(u32 arg0, u32 arg1) {
+u32 fn_8003B798(THPDecoder *arg0, u32 arg1) {
     u32 v;
     u32 n;
     s32 i;
 
-    v = fn_8003D42C(arg0, arg1);
+    v = fn_8003D42C(arg0);
     n = arg1 & 0xFF;
     if (n == 1) {
         return v;
@@ -1127,26 +1042,26 @@ s32 fn_8003B8A8(struct ThpRoot *self, u8 index) {
 
     table = &self->table[index];
     i = 1;
-    value = fn_8003D42C(self);
+    value = fn_8003D42C((THPDecoder *)self);
     while (value > table->unk_14[i]) {
         value <<= 1;
-        value |= fn_8003D42C(self);
+        value |= fn_8003D42C((THPDecoder *)self);
         i++;
     }
     return ((u8 *)(value + table->unk_5c[i]))[table->unk_10];
 }
 
-s32 fn_8003B930(int value, struct ThpTable *data) {
+s32 fn_8003B930(THPDecoder *decoder, struct ThpTable *data) {
     u8 *cursor;
     int result;
     int index;
     index = 1;
-    result = fn_8003D42C(value);
+    result = fn_8003D42C(decoder);
     cursor = (u8 *)data + 4;
 
     while (result > *(int *)(cursor + 0x14)) {
         result <<= 1;
-        result |= fn_8003D42C(value);
+        result |= fn_8003D42C(decoder);
         cursor += 4;
         index += 1;
     }

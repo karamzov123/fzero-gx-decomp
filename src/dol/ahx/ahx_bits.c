@@ -103,8 +103,6 @@ s32 fn_800501EC(AhxBits *bits) {
     return bits->bit_pos;
 }
 
-/* WARNING: compiler-diff device, not original code. Retail keeps the read counter and shift in registers. */
-#pragma opt_propagation off
 s32 fn_800501F4(AhxBits *bits, s32 count) {
     u32 counter;
     s32 result;
@@ -128,12 +126,13 @@ s32 fn_800501F4(AhxBits *bits, s32 count) {
     }
     table = lbl_801309C0;
     shift = bits->bits_left - count;
-    result = (bits->buffer >> shift) & table[count];
+    result = bits->buffer;
+    result >>= shift;
+    result &= table[count];
     bits->bits_left = shift;
     bits->bit_pos += count;
     return result;
 }
-#pragma opt_propagation reset
 
 void fn_800502A0(AhxBits *bits) {
     u32 v;

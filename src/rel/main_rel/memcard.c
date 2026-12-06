@@ -2099,7 +2099,7 @@ typedef struct {
     s16 unk_8, unk_A;
     u32 unk_C;
     u8 pad_10[0x14];
-    u32 unk_24;
+    fn_1_B4AC0_Detail *unk_24;
     u8 pad_28[2];
     u8 unk_2A;
     s8 unk_2B;
@@ -3357,8 +3357,8 @@ s32 fn_1_BA144(fn_1_EF4F8_Obj_1_bss_7ECB4 *arg0);
 void fn_1_BB974(void *unused);
 void fn_1_BC29C(void);
 void fn_1_BC310(McMenu *menu);
-void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, u32 *color);
-void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, u32 *color, s32 flip);
+void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color);
+void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip);
 void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, struct BF198_Arg4 *a4);
 void fn_1_BF520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4);
 void fn_1_BF600(s32 a, s32 b, s32 c, s32 d, u32 *source, f32 initial);
@@ -9725,6 +9725,13 @@ void fn_1_B40C0(void *arg0)
 /* WARNING: compiler-diff device, not original code */
 #pragma opt_propagation off
 
+typedef struct {
+    u8 pad_0[8];
+    u16 unk_8;
+    u16 unk_A;
+    u8 pad_C[8];
+} B4AC0Pad;
+
 /* card in slot `chan` is usable (ready, or busy) */
 
 static inline s32 fn_1_B4AC0_cardReady(s32 chan) {
@@ -9733,6 +9740,58 @@ static inline s32 fn_1_B4AC0_cardReady(s32 chan) {
         return 1;
     }
     return 0;
+}
+
+static inline void fn_1_B4AC0_closeChannel(fn_1_B4AC0_Channel *c) {
+    s32 r;
+    if (c->unk_C != 0) {
+        fn_1_B4AC0_Detail *d;
+        do {
+            r = CARDUnmount(c->unk_0);
+        } while (r == -1);
+        fn_1_46B4(lbl_801A6410, c->unk_C, "memcard.c", 968);
+        c->unk_7 = 0;
+        c->unk_C = 0;
+        d = c->unk_24;
+        d->unk_1C = 0;
+        d->unk_18 = 0;
+    }
+    if ((c->unk_24->unk_8 & 0x80) != 0) {
+        c->unk_3C = c->unk_24->unk_10 / 8192;
+        c->unk_40 = c->unk_24->unk_14;
+    }
+    if ((c->unk_24->unk_8 & 0x20) == 0) {
+        fn_1_46B4(lbl_801A6410, c->unk_24->unk_94, "memcard.c", 980);
+    }
+    if (c->unk_2 == 4) {
+        if (lbl_1_bss_716C0 != 0) {
+            fn_1_B4AC0_Detail *d = c->unk_24;
+            u32 t;
+            t = d->unk_94;
+            d->unk_94 = d->unk_DC;
+            d->unk_DC = t;
+            lbl_1_bss_716C0 = 0;
+        }
+        if (c->unk_24->unk_DC != 0) {
+            fn_1_46B4(lbl_801A6410, c->unk_24->unk_DC, "memcard.c", 990);
+            c->unk_24->unk_DC = 0;
+        }
+    }
+    fn_1_46B4(lbl_801A6410, c->unk_24, "memcard.c", 1004);
+    c->unk_24 = 0;
+    c->unk_2 = 255;
+    c->unk_3 = 255;
+    c->unk_4 = 255;
+    c->unk_5 = 255;
+    c->unk_6 = 255;
+    c->unk_7 = 0;
+    c->unk_8 = -1;
+    c->unk_A = -1;
+    c->unk_30 = 0;
+    c->unk_34 = 0.0f;
+    c->unk_38 = 0.0f;
+    c->unk_2A &= ~4;
+    lbl_1_bss_772C8[0] = 0;
 }
 
 void fn_1_B4AC0(void) {
@@ -9865,80 +9924,9 @@ void fn_1_B4AC0(void) {
     t2 = ((fn_1_B4AC0_Fn0)v28)(v26);
     v26 = t2;
     if (v20->unk_2 == 254) {
-    if (v20->unk_C != 0) {
-    do {
-    v26 = v20->unk_0;
-    t3 = CARDUnmount((s32)((void *)v26));
-    v26 = t3;
-    } while ((s32)v26 == -1);
-    v27 = v20->unk_C;
-    v22 = (u32)((u8 *)(u32)((u8 *)((u32 *)"memcard.c")));
-    v26 = (u32)lbl_801A6410;
-    v23 = 968;
-    fn_1_46B4(v26, v27, (const char *)v22, v23);
-    v20->unk_7 = 0;
-    v20->unk_C = 0;
-    v26 = v20->unk_24;
-    ((fn_1_B4AC0_Detail *)v26)->unk_1C = 0;
-    ((fn_1_B4AC0_Detail *)v26)->unk_18 = 0;
+    fn_1_B4AC0_closeChannel(v20);
     }
-    v26 = v20->unk_24;
-    if ((((fn_1_B4AC0_Detail *)v26)->unk_8 & 0x80) != 0) {
-    v20->unk_3C = (((fn_1_B4AC0_Detail *)v26)->unk_10 / 8192);
-    v26 = v20->unk_24;
-    v20->unk_40 = ((fn_1_B4AC0_Detail *)v26)->unk_14;
-    }
-    v27 = v20->unk_24;
-    if ((((fn_1_B4AC0_Detail *)v27)->unk_8 & 0x20) == 0) {
-    v27 = ((fn_1_B4AC0_Detail *)v27)->unk_94;
-    v22 = (u32)((u8 *)(u32)((u8 *)((u32 *)"memcard.c")));
-    v26 = (u32)lbl_801A6410;
-    v23 = 980;
-    fn_1_46B4(v26, v27, (const char *)v22, v23);
-    }
-    if (v20->unk_2 == 4) {
-    if (lbl_1_bss_716C0 != 0) {
-    v22 = v20->unk_24;
-    v27 = ((fn_1_B4AC0_Detail *)v22)->unk_94;
-    v26 = ((fn_1_B4AC0_Detail *)v22)->unk_DC;
-    ((fn_1_B4AC0_Detail *)v22)->unk_94 = v26;
-    ((fn_1_B4AC0_Detail *)v22)->unk_DC = v27;
-    lbl_1_bss_716C0 = 0;
-    }
-    v26 = v20->unk_24;
-    v27 = ((fn_1_B4AC0_Detail *)v26)->unk_DC;
-    if (v27 != 0) {
-    v22 = (u32)((u8 *)(u32)((u8 *)((u32 *)"memcard.c")));
-    v23 = 990;
-    v26 = (u32)lbl_801A6410;
-    fn_1_46B4(v26, v27, (const char *)v22, v23);
-    v26 = v20->unk_24;
-    ((fn_1_B4AC0_Detail *)v26)->unk_DC = 0;
-    }
-    }
-    v27 = v20->unk_24;
-    v22 = (u32)((u8 *)(u32)((u8 *)((u32 *)"memcard.c")));
-    v26 = (u32)lbl_801A6410;
-    v23 = 1004;
-    fn_1_46B4(v26, v27, (const char *)v22, v23);
-    v22 = 0;
-    v20->unk_24 = v22;
-    v27 = 255;
-    v20->unk_2 = v27;
-    v20->unk_3 = v27;
-    v20->unk_4 = v27;
-    v20->unk_5 = v27;
-    v20->unk_6 = v27;
-    v20->unk_7 = v22;
-    v20->unk_8 = -1;
-    v20->unk_A = -1;
-    v20->unk_30 = v22;
-    v20->unk_34 = 0.0f;
-    v20->unk_38 = 0.0f;
-    v29 = v20->unk_2A;
-    lbl_1_bss_772C8[0] = v22;
-    v20->unk_2A = (v29 & 0xFFFFFFFB);
-    } else {
+ else {
     if (v20->unk_7 != 0) {
     v20->unk_7 = 0;
     if (v20->unk_C != 0) {
@@ -9958,41 +9946,41 @@ void fn_1_B4AC0(void) {
     if (v20->unk_4 == 1 && (v26 = ((fn_1_B4AC0_Detail *)v20->unk_24)->unk_8, (v26 & 0x2) == 0) && (v26 & 0x800) == 0) {
     v20->unk_6 = 3;
     } else {
-    v27 = v20->unk_24;
+    v27 = (u32)v20->unk_24;
     v22 = -123;
     v26 = 1;
     ((fn_1_B4AC0_Detail *)v27)->unk_4 = v22;
     v20->unk_3 = v26;
     v20->unk_6 = 3;
     }
-    v26 = v20->unk_24;
+    v26 = (u32)v20->unk_24;
     ((fn_1_B4AC0_Detail *)v26)->unk_8 = (((fn_1_B4AC0_Detail *)v26)->unk_8 & 0xFFFFFBFF);
-    v26 = v20->unk_24;
+    v26 = (u32)v20->unk_24;
     ((fn_1_B4AC0_Detail *)v26)->unk_8 = (((fn_1_B4AC0_Detail *)v26)->unk_8 & 0xFFFFF7FF);
     if (v20->unk_2 == 4) {
     if (lbl_1_bss_716C0 != 0) {
-    v22 = v20->unk_24;
+    v22 = (u32)v20->unk_24;
     v27 = ((fn_1_B4AC0_Detail *)v22)->unk_94;
     v26 = ((fn_1_B4AC0_Detail *)v22)->unk_DC;
     ((fn_1_B4AC0_Detail *)v22)->unk_94 = v26;
     ((fn_1_B4AC0_Detail *)v22)->unk_DC = v27;
     lbl_1_bss_716C0 = 0;
     }
-    v26 = v20->unk_24;
+    v26 = (u32)v20->unk_24;
     v27 = ((fn_1_B4AC0_Detail *)v26)->unk_DC;
     if (v27 != 0) {
     v22 = (u32)((u8 *)(u32)((u8 *)((u32 *)"memcard.c")));
     v23 = 7670;
     v26 = (u32)lbl_801A6410;
     fn_1_46B4(v26, v27, (const char *)v22, v23);
-    v26 = v20->unk_24;
+    v26 = (u32)v20->unk_24;
     ((fn_1_B4AC0_Detail *)v26)->unk_DC = 0;
     }
     v26 = v21.value;
     fn_1_B9C38(v26);
     }
     }
-    v27 = v20->unk_24;
+    v27 = (u32)v20->unk_24;
     if (v27 != 0) {
     v26 = ((fn_1_B4AC0_Detail *)v27)->unk_2;
     if (v26 != 0) {
@@ -10001,7 +9989,7 @@ void fn_1_B4AC0(void) {
     ((fn_1_B4AC0_Detail *)v27)->unk_2 = (v26 - 1);
     }
     v20->unk_34 = v20->unk_38;
-    v27 = v20->unk_24;
+    v27 = (u32)v20->unk_24;
     if (((fn_1_B4AC0_Detail *)v27)->unk_2 == 0) {
     v26 = -5;
     ((fn_1_B4AC0_Detail *)v27)->unk_4 = v26;
@@ -10029,79 +10017,7 @@ void fn_1_B4AC0(void) {
     v26 = t13;
     }
     if (v20->unk_2 == 254) {
-    if (v20->unk_C != 0) {
-    do {
-    v26 = v20->unk_0;
-    t14 = CARDUnmount((s32)((void *)v26));
-    v26 = t14;
-    } while ((s32)v26 == -1);
-    v27 = v20->unk_C;
-    v22 = (u32)((u8 *)(u32)((u8 *)((u32 *)"memcard.c")));
-    v26 = (u32)lbl_801A6410;
-    v23 = 968;
-    fn_1_46B4(v26, v27, (const char *)v22, v23);
-    v20->unk_7 = 0;
-    v20->unk_C = 0;
-    v26 = v20->unk_24;
-    ((fn_1_B4AC0_Detail *)v26)->unk_1C = 0;
-    ((fn_1_B4AC0_Detail *)v26)->unk_18 = 0;
-    }
-    v26 = v20->unk_24;
-    if ((((fn_1_B4AC0_Detail *)v26)->unk_8 & 0x80) != 0) {
-    v20->unk_3C = (((fn_1_B4AC0_Detail *)v26)->unk_10 / 8192);
-    v26 = v20->unk_24;
-    v20->unk_40 = ((fn_1_B4AC0_Detail *)v26)->unk_14;
-    }
-    v27 = v20->unk_24;
-    if ((((fn_1_B4AC0_Detail *)v27)->unk_8 & 0x20) == 0) {
-    v27 = ((fn_1_B4AC0_Detail *)v27)->unk_94;
-    v22 = (u32)((u8 *)(u32)((u8 *)((u32 *)"memcard.c")));
-    v26 = (u32)lbl_801A6410;
-    v23 = 980;
-    fn_1_46B4(v26, v27, (const char *)v22, v23);
-    }
-    if (v20->unk_2 == 4) {
-    if (lbl_1_bss_716C0 != 0) {
-    v22 = v20->unk_24;
-    v27 = ((fn_1_B4AC0_Detail *)v22)->unk_94;
-    v26 = ((fn_1_B4AC0_Detail *)v22)->unk_DC;
-    ((fn_1_B4AC0_Detail *)v22)->unk_94 = v26;
-    ((fn_1_B4AC0_Detail *)v22)->unk_DC = v27;
-    lbl_1_bss_716C0 = 0;
-    }
-    v26 = v20->unk_24;
-    v27 = ((fn_1_B4AC0_Detail *)v26)->unk_DC;
-    if (v27 != 0) {
-    v22 = (u32)((u8 *)(u32)((u8 *)((u32 *)"memcard.c")));
-    v23 = 990;
-    v26 = (u32)lbl_801A6410;
-    fn_1_46B4(v26, v27, (const char *)v22, v23);
-    v26 = v20->unk_24;
-    ((fn_1_B4AC0_Detail *)v26)->unk_DC = 0;
-    }
-    }
-    v27 = v20->unk_24;
-    v22 = (u32)((u8 *)(u32)((u8 *)((u32 *)"memcard.c")));
-    v26 = (u32)lbl_801A6410;
-    v23 = 1004;
-    fn_1_46B4(v26, v27, (const char *)v22, v23);
-    v22 = 0;
-    v20->unk_24 = v22;
-    v27 = 255;
-    v20->unk_2 = v27;
-    v20->unk_3 = v27;
-    v20->unk_4 = v27;
-    v20->unk_5 = v27;
-    v20->unk_6 = v27;
-    v20->unk_7 = v22;
-    v20->unk_8 = -1;
-    v20->unk_A = -1;
-    v20->unk_30 = v22;
-    v20->unk_34 = 0.0f;
-    v20->unk_38 = 0.0f;
-    v32 = v20->unk_2A;
-    lbl_1_bss_772C8[0] = v22;
-    v20->unk_2A = (v32 & 0xFFFFFFFB);
+    fn_1_B4AC0_closeChannel(v20);
     }
     }
     }
@@ -13362,7 +13278,7 @@ void fn_1_BC310(McMenu *menu) {
 #define lbl_1_rodata_26F8 (*(FontDrawPacket *)&lbl_1_rodata_26F8)
 /* Draws a 3x2 sliced frame: corner tiles of 8 pixels, stretched middle. */
 
-void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, u32 *color) {
+void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
     s32 w;
     s32 h;
     s32 right;
@@ -13380,7 +13296,7 @@ void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, u32 *color) {
     }
     pkt = lbl_1_rodata_26F8;
     pkt.image = 12;
-    *(u32 *)pkt.color_add = *color;
+    pkt.color_add = *color;
     pkt.z = 0.11f;
 
     pkt.u0 = 0.0f;
@@ -13464,7 +13380,7 @@ void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, u32 *color) {
 /* Draws a nine-slice style frame: top edge, left edge, bottom edge, then the
  * two halves of the right edge, then the interior fill. */
 
-void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, u32 *color, s32 flip) {
+void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip) {
     f32 inner_w;
     f32 half_w;
     FontDrawPacket packet;
@@ -13482,7 +13398,7 @@ void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, u32 *color, s32 flip) {
     }
     packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
     packet.image = 0xC;
-    *(u32 *)packet.color_add = *color;
+    packet.color_add = *color;
     packet.z = 0.11f;
     packet.u0 = 0.0f;
     packet.scale_y = 0.33333334f;

@@ -4042,12 +4042,6 @@ struct fn_1_12F358_state {
     u8 unk_9E;
     u8 tail_9F[0xAD];
 };
-struct fn_1_12F358_entry {
-    u8 pad_0[8];
-    u16 unk_8;
-    u8 pad_A[0xA];
-};
-
 
 u32 fzgx_obj_lbl_1_bss_8B2E0[48];
 struct fn_1_12F358_state fzgx_obj_lbl_1_bss_8B3A0;
@@ -4071,9 +4065,9 @@ __declspec(section ".fzgxpool") static void prime_native_selection_bss(void) {
 }
 #pragma section code_type ".text"
 static inline u32 fn_1_12F358_flags(struct fn_1_12F358_state *state) {
-    struct fn_1_12F358_entry *inputs = (void *)&lbl_1_bss_9F8;
+    GamePad *inputs = lbl_1_bss_9F8;
     u32 index = state->unk_9E;
-    return (inputs[index].unk_8 >> 4) & 1;
+    return (inputs[index].pressed.buttons >> 4) & 1;
 }
 
 void fn_1_12F358(u16 arg0) {

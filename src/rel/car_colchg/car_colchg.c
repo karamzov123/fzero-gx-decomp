@@ -138,7 +138,6 @@ extern void fn_1_4AE0C(const char *, ...);
 extern void fn_1_4955C(f32, f32);
 extern f32 fn_1_4B040(const char *);
 extern void fn_1_4B83C(char *, const char *, const char *, const char *);
-extern void *fn_1_7F49C(s16, s16, void *);
 extern unsigned long strlen(const char *);
 extern char *strcpy(char *, const char *);
 extern int sprintf(char *, const char *, ...);
@@ -660,6 +659,7 @@ s32 fn_9_1310(ColchgCar *car) {
 /* fzgx:end fn_9_1310 */
 
 /* fzgx:begin colchg_selcar_disp */
+#include "rel/main_rel/car_name.h"
 void colchg_selcar_disp(ColchgCar *cars) {
     char format[32];
     char longest[32];
@@ -772,6 +772,7 @@ void colchg_chgcol_disp(ColchgCar *cars) {
 /* fzgx:end colchg_chgcol_disp */
 
 /* fzgx:begin colchg_ezsel_disp */
+#include "rel/main_rel/car_name.h"
 void colchg_ezsel_disp(void) {
     char name[0x20];
 

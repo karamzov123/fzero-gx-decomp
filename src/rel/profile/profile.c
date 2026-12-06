@@ -647,7 +647,6 @@ extern const FontDrawPacket lbl_1_rodata_26F8;
 extern char lbl_16_data_83430[];
 extern void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
 extern u32 lbl_16_data_83380[44];
-extern void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2);
 extern const u32 lbl_16_rodata_AC[];
 extern u16 fn_1_A5DB0(void);
 extern void fn_1_4966C(f32 value1, f32 value2);
@@ -656,7 +655,6 @@ extern MachineParameterRecord lbl_1_data_28060[];
 extern s32 lbl_1_data_416B8[][3];
 extern fn_16_3BCC_lbl_16_bss_A8_entry *lbl_16_bss_A8[];
 extern void fn_1_50164(f32 a, f32 b, f32 c, f32 d);
-extern int fn_1_14EE00(s16 arg0, void *arg1, s16 arg2);
 extern u8 lbl_16_data_830C0[704];
 extern u8 lbl_16_data_83440[];
 extern void fn_1_51564(u16 first, u16 second, u16 third, u16 fourth, u16 fifth, u16 sixth);
@@ -38539,6 +38537,7 @@ void fn_16_2B68(s16 index) {
 /* fzgx:end fn_16_2B68 */
 
 /* fzgx:begin fn_16_2EEC noprologue */
+#include "rel/main_rel/car_name.h"
 #include "types.h"
 #include "font.h"
 #pragma section code_type ".fzgxpool"
@@ -38632,7 +38631,6 @@ extern void fn_1_49514(u32 *);
 extern void fn_1_4954C(f32);
 extern void fn_1_4965C(u8);
 extern void fn_1_495C8(u8);
-extern void *fn_1_7F49C(s16, s16, void *);
 
 void fn_16_2EEC(s16 index, s16 x, s16 y) {
     FontDrawPacket packet;
@@ -38708,7 +38706,7 @@ void fn_16_2EEC(s16 index, s16 x, s16 y) {
         fn_1_496FC(x + 0x7C, y + 0x40);
         fn_1_495A0(alpha);
         fn_1_4954C(0.5f);
-        fn_1_4AE0C(fn_1_7F49C(index, lbl_1_bss_8B614.unk_A, buf));
+        fn_1_4AE0C(fn_1_7F49C(index, lbl_1_bss_8B614.unk_A, (char *)buf));
     }
 }
 /* fzgx:end fn_16_2EEC */
@@ -38901,6 +38899,7 @@ void fn_16_3340(s16 arg0) {
 /* fzgx:end fn_16_3340 */
 
 /* fzgx:begin fn_16_3BCC noprologue */
+#include "rel/main_rel/selection_text.h"
 #include "types.h"
 #include "font.h"
 
@@ -38941,7 +38940,6 @@ extern void fn_1_50164(FontDrawPacket *, f32, f32, f32, f32);
 extern void fn_1_495A0(f32);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_49514(u32 *);
-extern int fn_1_14EE00(s16, void *, s16);
 
 /* the retail TU's .data objects this function uses, at their retail offsets, so MWCC addresses them off one
  * section base; the table's contents do not matter here (nonzero so it stays in .data), and the string

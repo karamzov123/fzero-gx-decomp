@@ -625,7 +625,6 @@ extern void fn_1_4955C(f32 value1, f32 value2);
 extern void fn_1_4962C(void);
 extern char *fn_1_14FEAC(s16 arg0, s16 arg1, s16 arg2, char *out, s16 arg4);
 extern void fn_1_4CF3C(f32, void*, ...);
-extern void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2);
 extern SelImageTable lbl_1_rodata_8964;
 extern u32 fn_1_12F118(void);
 extern u8* fn_1_36AD0();
@@ -637,7 +636,7 @@ extern f32 lbl_1_rodata_8A28;
 extern struct fn_1_1363F0_Color lbl_1_rodata_8A0C;
 extern void fn_1_14E9E4(int arg0, void *arg1);
 extern void fn_1_4966C(f32 value1, f32 value2);
-extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, void *);
+extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, FontVertexCallback);
 extern void fn_1_495FC(void);
 extern void fn_1_495B0(u32 value);
 extern void fn_1_4965C(u8 value);
@@ -2527,6 +2526,7 @@ void fn_1_1358BC(s16 arg0, s16 arg1, int arg2, s16 arg3, int unused, void* arg5,
 /* fzgx:end fn_1_1358BC */
 
 /* fzgx:begin fn_1_135B80 noprologue */
+#include "rel/main_rel/car_name.h"
 #include "types.h"
 #include "rel/main_rel/sel_static_disp.h"
 
@@ -2538,13 +2538,12 @@ extern void fn_1_4954C(f32);
 extern void fn_1_4955C(f32, f32);
 extern void fn_1_4962C(void);
 extern char* fn_1_14FEAC(void*, void*, void*, void*, int);
-extern char* fn_1_7F49C(s16, int, void*);
 extern void fn_1_4CF3C(f32, void*, ...);
 
 void fn_1_135B80(f32 scale, f32 arg7, f32 arg8, s16 x, s16 y, u32 mode, s16 index,
                  u32 unused, void* a, void* b, void* c) {
     u8 buf1[0x20];
-    u8 buf2[0x40];
+    char buf2[0x40];
     char* str;
 
     fn_1_49410();
@@ -2723,6 +2722,7 @@ void fn_1_135D7C(s16 x, s16 y, u32 format, s16 index, void* arg4, s16 slot, int 
 /* fzgx:end fn_1_135D7C */
 
 /* fzgx:begin fn_1_136174 noprologue */
+#include "rel/main_rel/car_name.h"
 #include "types.h"
 
 typedef struct Fn1_136174_Color {
@@ -2760,7 +2760,6 @@ extern void fn_1_495C8(s32);
 extern void fn_1_4CF3C(f32, const char *, ...);
 extern Fn1_136174_Entry *fn_1_12F118(void);
 extern Fn1_136174_Entry *fn_1_36AD0(void);
-extern char *fn_1_7F49C(s16, s16, char *);
 extern void fn_1_4962C(void);
 extern char *fn_1_14FEAC(u8, u8, u8, char *, s16);
 
@@ -2840,7 +2839,7 @@ extern void fn_1_49514(u32 *);
 extern void fn_1_4955C(f32,f32);
 extern void fn_1_4954C(f32);
 extern void fn_1_4AE0C(const char *,...);
-extern void fn_1_136714(f32,f32,f32,s32,s32,s32,s32,void *);
+extern void fn_1_136714(f32,f32,f32,s32,s32,s32,s32,FontVertexCallback);
 
 void fn_1_1363F0(s16 arg0, s32 arg1, s32 arg2) {
     struct fn_1_1363F0_Copy88 packet;
@@ -2918,7 +2917,7 @@ extern void fn_1_495C8(s8 arg0);
 extern void fn_1_496FC(f32 arg0, f32 arg1);
 extern void fn_1_4954C(f32 arg0);
 extern void fn_1_4955C(f32 arg0, f32 arg1);
-extern void fn_1_49738(void* arg0);
+extern void fn_1_49738(FontVertexCallback callback);
 extern void fn_1_495A0(f32 arg0);
 extern void fn_1_49590(f32 arg0);
 extern char* fn_1_13F72C(f32 arg0, s16 arg1, void* arg2);
@@ -2930,7 +2929,7 @@ extern const f64 lbl_1_rodata_8600;
 extern s32 lbl_801A66B4;
 
 void fn_1_136714(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5,
-                 s32 arg6, void* arg7) {
+                 s32 arg6, FontVertexCallback arg7) {
     f32 value;
     char buffer[64];
 
@@ -6012,7 +6011,6 @@ void fn_1_13B328(u32 arg0, s32 arg1) {
 /* fzgx:begin fn_1_13B548 */
 struct fn_1_13B548_Copy88 { u32 a[22]; };
 
-#pragma opt_common_subs off
 s32 fn_1_13B548(u32 arg0, s32 arg1, s32 arg2, u32 arg3) {
     f32 v0;
     u32 v64;
@@ -6255,6 +6253,7 @@ void fn_1_13C16C(void) {
 struct Copy88 { u32 words[22]; };
 struct Copy200 { u32 words[10][5]; };
 
+#pragma opt_common_subs off
 void fn_1_13C1A0(u8 *arg0) {
     char buf[256];
     struct Copy88 loc_60;
@@ -6314,6 +6313,7 @@ void fn_1_13C1A0(u8 *arg0) {
             *(u32 *)(lbl_1_data_2BD54 + arg0[0] * 0x18 + idx * 4));
     fn_1_138144( (s32)(void*)(buf), lbl_1_bss_8B3A0.unk_94 & 0x40000000);
 }
+#pragma opt_common_subs reset
 
 /* fzgx:end fn_1_13C1A0 */
 
@@ -6434,7 +6434,7 @@ void fn_1_13C5EC(u8 arg0) {
                 packet.scale_y *= (2.0f - alpha) * lbl_1_data_41DE8;
                 packet.flags = 10;
                 packet.alpha = alpha;
-                packet.color_add[0] = packet.color_add[1] = packet.color_add[2] = (((128.0f * (1.0f - lbl_1_data_41DE8) + glow) < (0.0f)) ? (0.0f) : (((128.0f * (1.0f - lbl_1_data_41DE8) + glow) > (255.0f)) ? (255.0f) : (128.0f * (1.0f - lbl_1_data_41DE8) + glow)));
+                packet.color_add.r = packet.color_add.g = packet.color_add.b = (((128.0f * (1.0f - lbl_1_data_41DE8) + glow) < (0.0f)) ? (0.0f) : (((128.0f * (1.0f - lbl_1_data_41DE8) + glow) > (255.0f)) ? (255.0f) : (128.0f * (1.0f - lbl_1_data_41DE8) + glow)));
                 fn_1_4F734(&packet);
             }
         }
@@ -6452,7 +6452,7 @@ void fn_1_13C5EC(u8 arg0) {
         packet.image = 0xA100;
         fn_1_51564(0, 0, 0x48, 0x48, 7, 2);
         fn_1_5158C(&packet, packet.image, (icon - 1) % 7, (icon - 1) / 7);
-        *(GXColor *)packet.color_add = hi;
+        packet.color_add = hi;
         packet.color = lo;
         fn_1_4F734(&packet);
 
@@ -6461,7 +6461,7 @@ void fn_1_13C5EC(u8 arg0) {
         packet.x = y;
         packet.y = 366.0f;
         packet.z = 50.0f;
-        *(GXColor *)packet.color_add = hi;
+        packet.color_add = hi;
         packet.flags = 10;
         fn_1_4F734(&packet);
 
@@ -8928,6 +8928,9 @@ void fn_1_14083C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, f32 arg5, f32
     fn_1_51678(&loc_8,loc_8.image,68,64,8,28);
     fn_1_4F734(&loc_8);
 }
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
 /* fzgx:end fn_1_14083C */
 
 /* fzgx:begin fn_1_140EE8 */
@@ -9972,7 +9975,7 @@ static inline s32 fn_1_141C10_elapsed(const u32 *last) {
     const u32 *current;
     start = *(volatile const u32 *)last;  /* fzgx-allow: S2 volatile keeps the verified access order */
     current = &lbl_801A66A0;
-    elapsed = *(volatile const u32 *)current;  /* fzgx-allow: S2 volatile keeps the verified access order */
+    elapsed = *(const u32 *)current;
     elapsed = elapsed - start;
     return elapsed;
 }
@@ -9992,7 +9995,7 @@ void fn_1_141C10(u8 arg0) {
 
     flag = 0;
     blink = 0;
-    if ((*(&lbl_1_bss_9F8[0].pressed.buttons + lbl_1_bss_8B3A0.unk_9E * 10) >> 4) & 1) {
+    if ((lbl_1_bss_9F8[lbl_1_bss_8B3A0.unk_9E].pressed.buttons >> 4) & 1) {
         lbl_1_bss_8E424 = lbl_801A66A0;
     }
     table = (u8 *)&lbl_1_data_2B0D4;
@@ -10037,9 +10040,9 @@ void fn_1_141C10(u8 arg0) {
         if ((u32)diff < 15) {
             wave = lbl_8006D188((s32)(lbl_1_rodata_9164 + (lbl_1_rodata_8B2C * (diff % 60)) / lbl_1_rodata_8B30));
             level = (lbl_1_rodata_8D9C * wave);
-            packet.color_add[2] = level;
-            packet.color_add[1] = level;
-            packet.color_add[0] = level;
+            packet.color_add.b = level;
+            packet.color_add.g = level;
+            packet.color_add.r = level;
         }
     }
     fn_1_4F734(&packet);

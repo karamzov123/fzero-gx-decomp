@@ -1333,8 +1333,8 @@ x = *pos;
 near = ((x > (n) + (0.1f)) ? 0 : ((x < (n) - (0.1f)) ? 0 : 1)) ;
 if (near != 0) {
 *pos = (f32)n;
-elapsed = (*(u32 volatile *)&p->unk_3C) /* Retail reloads this field. */;
-p->unk_10 = (*(volatile u32 *)&lbl_801A66A4) - elapsed;
+elapsed = (*(u32 *)&p->unk_3C) /* Retail reloads this field. */;
+p->unk_10 = (*(u32 *)&lbl_801A66A4) - elapsed;
 }
 }
 done:
@@ -5827,6 +5827,7 @@ s32 fn_1_14ED00(s32 arg0, void *arg1, s32 arg2) {
 /* fzgx:end fn_1_14ED00 */
 
 /* fzgx:begin fn_1_14EE00 */
+#include "rel/main_rel/selection_text.h"
 typedef struct {
     u32 word[60];
 } Table240;
@@ -5841,7 +5842,7 @@ char lbl_1_data_462D0[2] = "D";
 char lbl_1_data_462D4[3] = "E+";
 char lbl_1_data_462D8[2] = "E";
 
-int fn_1_14EE00(s16 arg0, void *arg1, s16 arg2) {
+char *fn_1_14EE00(s16 arg0, char *arg1, s16 arg2) {
     u32 table[60];
 
     *(Table240 *)table = *(Table240 *)lbl_1_rodata_B794;
@@ -5867,16 +5868,17 @@ int fn_1_14EE00(s16 arg0, void *arg1, s16 arg2) {
     }
 
     strcpy( arg1, ((void *)*(u32 *)((u8 *)table + arg0 * 24 + arg2 * 4)));
-    return (int)arg1;
+    return arg1;
 }
 /* fzgx:end fn_1_14EE00 */
 
 /* fzgx:begin fn_1_14EEC4 */
+#include "rel/main_rel/selection_text.h"
 typedef struct {
     u32 values[3][6];
 } StaticDispTable;
 
-void *fn_1_14EEC4(s16 index, void *obj, s16 subindex) {
+char *fn_1_14EEC4(s16 index, char *obj, s16 subindex) {
     StaticDispTable table;
 
     table = *(StaticDispTable *)lbl_1_rodata_B884;

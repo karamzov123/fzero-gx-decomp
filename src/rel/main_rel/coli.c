@@ -9948,9 +9948,6 @@ void fn_1_21CFC(void *entity, Vec3 *scale, f32 t) {
 
 #include "dolphin/GXVert.h"
 
-/* WARNING: compiler-diff device, not original code. Without it the second lbl_8006E1B0 call
- * reuses the first call's &v as a CSE value and sets r4 before r3 (2 words). */
-#pragma opt_common_subs off
 void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
     Vec3 v;
     Vec3 pts[16];
@@ -9994,9 +9991,11 @@ void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
         vec_set_xyz(&v, 0.5f, t, 0.0f);
         v.x *= scale[0];
         v.y *= scale[1];
-        lbl_8006E1B0((void *)&v, &pts[0]);
+        p = pts;
+        lbl_8006E1B0((void *)&v, p);
+        p++;
         v.x = -v.x;
-        lbl_8006E1B0((void *)&v, &pts[1]);
+        lbl_8006E1B0((void *)&v, p);
         lbl_8006DAEC();
         lbl_8006DCA4();
         fn_80072558();
@@ -10006,7 +10005,6 @@ void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
         lbl_8006DB30();
     }
 }
-#pragma opt_common_subs reset
 
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end fn_1_21F18 */

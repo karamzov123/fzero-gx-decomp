@@ -1627,8 +1627,8 @@ struct Color {
 
 extern void fn_800371F8(s32 id, struct Color color);
 
-/* __restrict lets MWCC load the packet fields before the LR save, as retail does */
-void fn_1_52270(FontDrawPacket * __restrict packet) {
+/* the packet is only read: a const parameter lets MWCC load its fields before the LR save, as retail does */
+void fn_1_52270(const FontDrawPacket *packet) {
     struct Color add;
     struct Color color;
 
@@ -1636,9 +1636,9 @@ void fn_1_52270(FontDrawPacket * __restrict packet) {
     color.g = packet->color.g;
     color.b = packet->color.b;
     color.a = 255.0f * packet->alpha;
-    add.r = packet->color_add[0];
-    add.g = packet->color_add[1];
-    add.b = packet->color_add[2];
+    add.r = packet->color_add.r;
+    add.g = packet->color_add.g;
+    add.b = packet->color_add.b;
     add.a = 0;
     fn_800371F8(1, color);
     fn_800371F8(2, add);
@@ -1758,7 +1758,7 @@ extern void fn_8003462C(u32, u32, u32);
 static inline void pos(f32 x, f32 y, f32 z) { FIFO=x; FIFO=y; FIFO=z; }
 static inline f32 xy(f32 x, f32 y, f32 bias) { FIFO=x; FIFO=y; return bias; }
 #define VERT(X,Y,U,V) pos((X),(Y),z); FIFO=(U); FIFO=(V)
-void fn_1_5233C(void *arg0, void *arg1) {
+void fn_1_5233C(const struct FontDrawPacket *arg0, struct FontVertex *arg1) {
     struct ShadowTable table;
     struct fn_1_5233C_Copy88 copy;
     struct Color color;
@@ -1767,7 +1767,7 @@ void fn_1_5233C(void *arg0, void *arg1) {
     struct ShadowEntry *entry;
     f32 dx,dy,z,v0,u1,u0,v1;
     f32 bias;
-    f32 *p = arg1;
+    f32 *p = (f32 *)arg1;
     table = *(struct ShadowTable *)&lbl_1_rodata_27B0;
     entry = &table.e[(u32)*(f32 *)((u8 *)arg0+0x54)];
     if (!(*(u32 *)((u8 *)arg0+0x30) & 0x10000000)) {
@@ -1813,8 +1813,8 @@ extern u8 lbl_1_bss_646E8[40];
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern void GXInitTexObjLOD(void *, u32, u32, f32, f32, f32, u8, u8, u32);
 
-/* __restrict lets MWCC load the packet fields before the LR save, as retail does */
-void fn_1_52690(FontDrawPacket * __restrict packet) {
+/* the packet is only read: a const parameter lets MWCC load its fields before the LR save, as retail does */
+void fn_1_52690(const FontDrawPacket *packet) {
     u32 width = packet->width, height = packet->height;
 
     GXInitTexObj(lbl_1_bss_646E8, packet->pixels, width, height, packet->format, 0, 0, 0);
