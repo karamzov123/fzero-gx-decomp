@@ -6011,7 +6011,6 @@ void fn_1_13B328(u32 arg0, s32 arg1) {
 /* fzgx:begin fn_1_13B548 */
 struct fn_1_13B548_Copy88 { u32 a[22]; };
 
-#pragma opt_common_subs off
 s32 fn_1_13B548(u32 arg0, s32 arg1, s32 arg2, u32 arg3) {
     f32 v0;
     u32 v64;
@@ -6254,6 +6253,7 @@ void fn_1_13C16C(void) {
 struct Copy88 { u32 words[22]; };
 struct Copy200 { u32 words[10][5]; };
 
+#pragma opt_common_subs off
 void fn_1_13C1A0(u8 *arg0) {
     char buf[256];
     struct Copy88 loc_60;
@@ -6313,6 +6313,7 @@ void fn_1_13C1A0(u8 *arg0) {
             *(u32 *)(lbl_1_data_2BD54 + arg0[0] * 0x18 + idx * 4));
     fn_1_138144( (s32)(void*)(buf), lbl_1_bss_8B3A0.unk_94 & 0x40000000);
 }
+#pragma opt_common_subs reset
 
 /* fzgx:end fn_1_13C1A0 */
 
@@ -8927,6 +8928,9 @@ void fn_1_14083C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, f32 arg5, f32
     fn_1_51678(&loc_8,loc_8.image,68,64,8,28);
     fn_1_4F734(&loc_8);
 }
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
 /* fzgx:end fn_1_14083C */
 
 /* fzgx:begin fn_1_140EE8 */
@@ -9971,7 +9975,7 @@ static inline s32 fn_1_141C10_elapsed(const u32 *last) {
     const u32 *current;
     start = *(volatile const u32 *)last;  /* fzgx-allow: S2 volatile keeps the verified access order */
     current = &lbl_801A66A0;
-    elapsed = *(const u32 *)current;  /* fzgx-allow: S2 volatile keeps the verified access order */
+    elapsed = *(const u32 *)current;
     elapsed = elapsed - start;
     return elapsed;
 }
@@ -9991,7 +9995,7 @@ void fn_1_141C10(u8 arg0) {
 
     flag = 0;
     blink = 0;
-    if ((*(&lbl_1_bss_9F8[0].pressed.buttons + lbl_1_bss_8B3A0.unk_9E * 10) >> 4) & 1) {
+    if ((lbl_1_bss_9F8[lbl_1_bss_8B3A0.unk_9E].pressed.buttons >> 4) & 1) {
         lbl_1_bss_8E424 = lbl_801A66A0;
     }
     table = (u8 *)&lbl_1_data_2B0D4;

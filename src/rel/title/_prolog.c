@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/pad.h"
 #include "rel/title/globals.h"
 
 struct fn_8_784_lbl_8_bss_22C {
@@ -58,7 +59,7 @@ u32 lbl_8_bss_228;
 struct fn_8_784_lbl_8_bss_22C lbl_8_bss_22C;
 extern f32 lbl_8_rodata_0[];
 extern u8 lbl_1_bss_9C8[];
-extern u8 lbl_1_bss_9F8[];
+extern GamePad lbl_1_bss_9F8[4];
 extern u8 lbl_1_bss_8B3A0[];
 extern void fn_1_49410(void);
 extern void fn_1_495C8(u8 value);
@@ -381,19 +382,13 @@ typedef struct {
     u8 pad_B;
 } TitlePadStatus;
 
-typedef struct {
-    u8 pad_0[8];
-    u16 trig;
-    u8 pad_A[0xA];
-} TitlePad;
-
 /* Looks for a Start press on the first `count` connected pads and records that port
  * as the active player. Retail keeps the port counter (li rN,0) and both table addresses
  * live across the test, which only the loop's induction variables produce. */
-static inline s32 title_check_start(TitlePad *pad, TitlePadStatus *status, s32 count) {
+static inline s32 title_check_start(GamePad *pad, TitlePadStatus *status, s32 count) {
     s32 port;
     for (port = 0; port < count; port++, status++, pad++) {
-        if (status->err == 0 && (pad->trig & 0x1000) != 0) {
+        if (status->err == 0 && (pad->pressed.buttons & 0x1000) != 0) {
             lbl_1_bss_8B3A0[0x9e] = port;
             return 1;
         }
@@ -513,7 +508,7 @@ int fn_8_4D8(u32 *obj) {
         fn_1_49614();
     }
 
-    title_check_start((TitlePad *)lbl_1_bss_9F8, (TitlePadStatus *)lbl_1_bss_9C8, 1);
+    title_check_start(lbl_1_bss_9F8, (TitlePadStatus *)lbl_1_bss_9C8, 1);
     return 0;
 }
 
@@ -528,7 +523,7 @@ extern u8 lbl_8_bss_0;
 
 int fn_8_704(void) {
     lbl_8_bss_0 = 1;
-    title_check_start((TitlePad *)lbl_1_bss_9F8, (TitlePadStatus *)lbl_1_bss_9C8, 1);
+    title_check_start(lbl_1_bss_9F8, (TitlePadStatus *)lbl_1_bss_9C8, 1);
     return 6;
 }
 
