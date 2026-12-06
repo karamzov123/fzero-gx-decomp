@@ -1656,10 +1656,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "collapsed": true,
     "pool": {
       "@13": "lbl_1_rodata_B8D0"
@@ -2939,10 +2936,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -3061,10 +3055,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c_regional.c",
     "matching_for": [
       "GFZJ01"
@@ -3090,10 +3081,7 @@
     "status": "matching",
     "mw_version": "GC/2.5",
     "collapsed": true,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -3389,10 +3377,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c",
     "matching_for": [
       "GFZJ01",

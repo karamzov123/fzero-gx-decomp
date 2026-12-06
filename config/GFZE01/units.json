@@ -27001,10 +27001,7 @@
       "GFZJ01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27019,10 +27016,7 @@
       "GFZJ01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27039,10 +27033,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27053,10 +27044,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27070,10 +27058,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c",
     "pool": {
       "@129": "lbl_1_rodata_99B0",
@@ -27112,10 +27097,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c",
     "pool": {
       "...rodata.0": "lbl_1_rodata_9828",
@@ -27143,10 +27125,7 @@
       "@90": "lbl_1_rodata_99B0",
       "@91": "lbl_1_rodata_99A8"
     },
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -27159,10 +27138,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c",
     "pool": {
       "@58": "lbl_1_rodata_99B0",
@@ -27192,10 +27168,7 @@
       "@104": "lbl_1_rodata_99B0",
       "@105": "lbl_1_rodata_99A8"
     },
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -27209,10 +27182,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c",
     "pool": {
       "...bss.0": "lbl_1_bss_8E518",
@@ -27232,10 +27202,7 @@
       "GFZJ01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27246,10 +27213,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27261,10 +27225,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27279,10 +27240,7 @@
       "GFZJ01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27297,10 +27255,7 @@
       "GFZJ01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27312,10 +27267,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27330,10 +27282,7 @@
       "GFZJ01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c",
     "pool": {}
   },
@@ -27348,10 +27297,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c",
     "pool": {
       "@113": "lbl_1_rodata_99B0",
@@ -27371,10 +27317,7 @@
       "GFZJ01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c",
     "pool": {
       "@21": "lbl_1_rodata_99B0"
@@ -27412,10 +27355,7 @@
       "@166": "lbl_1_rodata_9828+0x798",
       "@167": "lbl_1_rodata_9828+0x79C"
     },
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -27433,10 +27373,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c",
     "pool": {
       "...data.0": "lbl_1_data_42878"
@@ -27450,10 +27387,7 @@
     ],
     "status": "matching",
     "tu": "rel/main_rel/sel_static_disp_c.c",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "mw_version": "GC/2.5"
   },
   {
@@ -27470,10 +27404,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c",
     "collapsed": true,
     "pool": {
@@ -27492,10 +27423,7 @@
       "GFZJ01"
     ],
     "tu": "rel/main_rel/sel_static_disp_c.c",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "mw_version": "GC/2.5"
   },
   {
@@ -27507,10 +27435,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27525,10 +27450,7 @@
       "GFZJ01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27540,10 +27462,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27558,10 +27477,7 @@
       "GFZJ01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27586,10 +27502,7 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27610,10 +27523,7 @@
     ],
     "tu": "rel/main_rel/sel_static_disp_c.c",
     "collapsed": true,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "pool": {
       "@33": "lbl_1_rodata_B8D0"
     },
@@ -27627,10 +27537,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27641,10 +27548,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27655,10 +27559,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27675,10 +27576,7 @@
       "GFZJ01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27693,10 +27591,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c",
     "pool": {
       "...rodata.0": "lbl_1_rodata_99D8"
@@ -27710,10 +27605,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c"
   },
   {
@@ -27736,10 +27628,7 @@
     "pool": {
       "...data.0": "lbl_1_data_43E78"
     },
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
