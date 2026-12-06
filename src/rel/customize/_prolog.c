@@ -6928,9 +6928,7 @@ void fn_3_7E5C(void) {
     ((u8 *)&lbl_3_bss_140)[off + 8] = 3;
     fzgx_obj_lbl_3_bss_20.unk_C2 = find_part();
     fzgx_obj_lbl_3_bss_20.unk_C4 = 0;
-    /* the selection is read anew at each test, as in fn_3_83CC */
-    /* WARNING: compiler-diff device, not original code: volatile reload of the selection count each iteration (natural loop keeps it in a register) */
-    for (i = 0; i < (count = *(volatile s16 *)&fzgx_obj_lbl_3_bss_20.unk_C2); i++) {
+    for (i = 0; i < (count = fzgx_obj_lbl_3_bss_20.unk_C2); i++) {
         if (count > (s16)((s16)-fzgx_obj_lbl_3_bss_20.unk_C4 + 5)) {
             fzgx_obj_lbl_3_bss_20.unk_C4--;
         }
