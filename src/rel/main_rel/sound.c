@@ -1992,7 +1992,7 @@ void fn_1_A2A70(u32 arg0, s32 arg1) {
     s32 v0_2;
     f32 v1;
     s32 v0;
-    /* WARNING: compiler-diff device, not original code: volatile stack slot; a plain s32 changes 178 disassembly lines */
+    /* WARNING: compiler-diff device, not original code: volatile stack slot; a plain s32 changes 90 disassembly lines */
     volatile s32 loc_8;  /* fzgx-allow: S2 retail round-trips the float through a stack slot */
     u8 *v11;
     s32 i;
