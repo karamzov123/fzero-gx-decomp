@@ -687,7 +687,6 @@ extern void fn_1_BC310(fn_1_EF4F8_Obj_1_bss_7ECB4 *);
 #include "font.h"
 #include "psvec.h"
 #include "rel/main_rel/ghost_state.h"
-#include "rel/main_rel/ghost_bss.h"
 #include "rel/main_rel/car_name.h"
 #include "ppc_intrinsics.h"
 
@@ -1445,7 +1444,7 @@ s32 lbl_1_bss_7C94C;
 s16 lbl_1_bss_7C950[6];
 s32 lbl_1_bss_7C95C[5];
 Ghost7C970 lbl_1_bss_7C970;
-u8 lbl_1_bss_7C980[0xC];
+u16 lbl_1_bss_7C980[6];
 u32 lbl_1_bss_7C98C[5];
 u32 lbl_1_bss_7C9A0;
 u32 lbl_1_bss_7C9A4[5];
@@ -2453,66 +2452,32 @@ typedef struct Obj_1A8 {
 
 extern void fn_1_8D1C8(void *object, void (*callback)(void), int arg);
 
-#pragma opt_propagation off
 void *fn_1_EB0D8(u32 i) {
-    u32 *lengths;
-    f32 **values;
     u32 n;
-    GhostBss *base = (GhostBss *)&lbl_1_bss_7B180;
-    u32 off;
-    if ((s32)base->unk_8 == 0) {
+    u32 c;
+    u32 d;
+    if (lbl_1_bss_7B188 == 0) {
         return 0;
     }
-    off = i << 2;
-    {
-        u32 *a = &base->unk_1794;
-        if (*(u32 *)((u8 *)a + off) == 0) {
-            u32 *b = &base->unk_17A8;
-            if (*(u32 *)((u8 *)b + off) == 0) {
-                return 0;
-            }
-        }
+    if (lbl_1_bss_7C914[i] == 0 && lbl_1_bss_7C928[i] == 0) {
+        return 0;
     }
-    {
-        u32 off = i << 1;
-        u16 *counts = &base->unk_1800;
-        n = *(u16 *)((u8 *)counts + off);
+    n = lbl_1_bss_7C980[i];
+    if (n <= 1 || lbl_1_bss_7C780[i][lbl_1_bss_7C9A4[i] - 1] <= n) {
+        return 0;
     }
-    if (n <= 1) {
-        goto fail; /* Keep the verified branch to fail. */
-    }
-    {
-        lengths = &base->unk_1824;
-        values = (f32 **)&base->unk_1600;
-        if ((*(f32 **)((u8 *)values + off))[*(u32 *)((u8 *)lengths + off) - 1] <= n) {
-fail:
-            return 0;
-        }
-    }
-    if ((s32)base->unk_20 != 0 && base->unk_16CC != 255) {
-        u32 c = base->unk_174E;
-        u32 d = c - 2;
+    if (lbl_1_bss_7B1A0 != 0 && lbl_1_bss_7C84C[0] != 255) {
+        c = lbl_1_bss_7C8CE;
+        d = c - 2;
         if (i == d) {
-            u32 j = c - 1;
-            u8 *result = (u8 *)&base->unk_1758;
-            return result + j * 12;
+            return &lbl_1_bss_7C8D8[(c - 1) * 12];
         }
         if (i == c - 1) {
-            u32 off = d * 12;
-            u8 *result = (u8 *)&base->unk_1758;
-            return result + off;
+            return &lbl_1_bss_7C8D8[d * 12];
         }
-        {
-            u32 off = i * 12;
-            u8 *result = (u8 *)&base->unk_1758;
-            return result + off;
-        }
+        return &lbl_1_bss_7C8D8[i * 12];
     }
-    {
-        u32 off = i * 12;
-        u8 *result = (u8 *)&base->unk_1758;
-        return result + off;
-    }
+    return &lbl_1_bss_7C8D8[i * 12];
 }
 /* fzgx:end fn_1_EB0D8 */
 
