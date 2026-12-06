@@ -5,16 +5,10 @@
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/screen_effect.h"
 #include "dolphin/hw_regs.h"
+#include "dolphin/GXVert.h"
 
 
 
-
-typedef union {
-    u8 u8;
-    u16 u16;
-    u32 u32;
-    f32 f32;
-} WGPipe;
 
 typedef struct {
     f32 x, y, z;
@@ -1443,16 +1437,6 @@ void *fn_1_729F8(struct fn_1_729F8_Arg0 *arg0)
 }
 u8 lbl_1_data_1DB9C[] = "Error!: draw_quad   (s,t) is wrong\n";
 
-volatile WGPipe GXWGFifo : GX_FIFO_BASE; /* volatile: hardware port */
-static inline void GXPosition3f32(const f32 x, const f32 y, const f32 z) {
-    GXWGFifo.f32 = x;
-    GXWGFifo.f32 = y;
-    GXWGFifo.f32 = z;
-}
-static inline void GXTexCoord2f32(const f32 s, const f32 t) {
-    GXWGFifo.f32 = s;
-    GXWGFifo.f32 = t;
-}
 static inline BOOL fn_1_75D84_in_unit(f32 v) {
     if (v > 1.0f) {
         return FALSE;
@@ -1825,9 +1809,7 @@ void fn_1_769FC(u32 *arg0, u8 index)
     fn_80008E84(lbl_1_bss_6C8E8);
 }
 
-#pragma opt_dead_assignments off
 void fn_1_76A94(struct fn_1_76A94_Obj *obj, u8 arg1) {
-    u32 * fzgx_live;
     u32 i;
     u32 fmt;
     u32 w;
@@ -1838,8 +1820,8 @@ void fn_1_76A94(struct fn_1_76A94_Obj *obj, u8 arg1) {
 
     i = arg1 & 0xFF;
     row = (u8 *)&lbl_1_data_1D9B8 + (obj->unk_DC * 6);
-    tbl = (u32 *)&lbl_1_data_1D960;
     fmt = row[i];
+    tbl = (u32 *)&lbl_1_data_1D960;
     fidx = fmt << 3;
     if (fmt == 3) {
         w = 64;
@@ -1852,15 +1834,12 @@ void fn_1_76A94(struct fn_1_76A94_Obj *obj, u8 arg1) {
         h = obj->unk_102;
     }
     if (fmt != 3) {
-        fzgx_live = obj->unk_A0;
-        GXInitTexObj((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), (void *)fzgx_live[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_CLAMP, Sig_GXInitTexObj_GX_CLAMP, 0);
+        GXInitTexObj((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), (void *)obj->unk_A0[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_CLAMP, Sig_GXInitTexObj_GX_CLAMP, 0);
     } else {
-        fzgx_live = obj->unk_A0;
-        GXInitTexObj((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), (void *)fzgx_live[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_REPEAT, Sig_GXInitTexObj_GX_REPEAT, 0);
+        GXInitTexObj((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), (void *)obj->unk_A0[i], w, h, *(u32 *)((u8 *)tbl + fidx), Sig_GXInitTexObj_GX_REPEAT, Sig_GXInitTexObj_GX_REPEAT, 0);
     }
     GXInitTexObjLOD((Sig_GXInitTexObjLOD_GXTexObj *)((u8 *)obj + i * 32), Sig_GXInitTexObjLOD_GX_LINEAR, Sig_GXInitTexObjLOD_GX_LINEAR, 0.0f, 0.0f, 0.0f, 0, 0, Sig_GXInitTexObjLOD_GX_ANISO_1);
 }
-#pragma opt_dead_assignments reset
 
 void fn_1_76BD0(u8 index, u8 value) {
     Obj_1_bss_6C8EC *obj =
@@ -2026,27 +2005,15 @@ void fn_1_76EB8(void) {
     fn_8003462C(128,7,4);
     v9 = 0.0f;
     v10 = 640.0f;
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v9;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
     v11 = 480.0f;
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v9;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v3;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v4;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v10;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v9;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v5;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v4;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v10;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v11;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v5;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v6;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v9;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v11;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v3;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = v6;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
+    GXPosition3f32(v9, v9, 0.0f);
+    GXTexCoord2f32(v3, v4);
+    GXPosition3f32(v10, v9, 0.0f);
+    GXTexCoord2f32(v5, v4);
+    GXPosition3f32(v10, v11, 0.0f);
+    GXTexCoord2f32(v5, v6);
+    GXPosition3f32(v9, v11, 0.0f);
+    GXTexCoord2f32(v3, v6);
     fn_80038EEC(loc_C.a[0],loc_C.a[1],loc_C.a[2],loc_C.a[3],loc_C.a[4],loc_C.a[5]);
 }
 
@@ -2235,12 +2202,6 @@ void fn_1_77B80(Sig_GXInitTexObjLOD_GXTexObj *obj) {
                     Sig_GXInitTexObjLOD_GX_ANISO_1);
 }
 
-static inline void GXColor4u8(const u8 r, const u8 g, const u8 b, const u8 a) {
-    GXWGFifo.u8 = r;
-    GXWGFifo.u8 = g;
-    GXWGFifo.u8 = b;
-    GXWGFifo.u8 = a;
-}
 static inline BOOL fn_1_77C5C_in_unit(f32 v) {
     if (v > 1.0f) {
         return FALSE;

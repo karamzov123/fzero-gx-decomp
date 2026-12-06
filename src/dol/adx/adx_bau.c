@@ -303,69 +303,49 @@ s32 fn_80044C0C(const void *arg0) {
     return v0;
 }
 
-static inline s32 rd32(const unsigned char *p) {
-    return p[0] | p[1] << 8 | p[2] << 16 | p[3] << 24;
-}
+#define LE32(p)                                                         \
+    ((unsigned int)(p)[0] | ((unsigned int)(p)[1] << 8) |               \
+     ((unsigned int)(p)[2] << 16) | ((unsigned int)(p)[3] << 24))
+#define SWAP32(x)                                                       \
+    ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) |                    \
+     (((x) << 8) & 0xFF0000) | ((x) << 24))
 
-static inline unsigned int sw32(unsigned int v) {
-    return v >> 24 | (v >> 8 & 0xFF00) | (v << 8 & 0xFF0000) | v << 24;
-}
-
-#pragma opt_common_subs off
 void *fn_80044C74(void *header, int length, int *rate, int *channels, int *bits, int *samples,
                   int *codec) {
+    unsigned char *hdr = header;
     unsigned int magic;
-    unsigned int header_size;
-    int encoding;
-    int data_size;
-    unsigned char *p = header;
-    magic = rd32(p);
-    p += 4;
-    if (magic != 0x64732E) {
-        if (magic != 0x646E732E)
-            return ((void *)0);
-    }
-    header_size = rd32(p);
-    header_size = sw32(header_size);
-    p += 4;
-    if ((int)header_size > length)
+    int header_size;
+    unsigned int data_size;
+    unsigned int encoding;
+
+    magic = LE32(hdr);
+    if (magic != 0x64732E && magic != 0x646E732E)
         return ((void *)0);
-    data_size = rd32(p);
-    data_size = sw32(data_size);
-    p += 4;
-    encoding = rd32(p);
-    encoding = sw32(encoding);
-    p += 4;
+    header_size = LE32(hdr + 4);
+    header_size = SWAP32(header_size);
+    if (header_size > length)
+        return ((void *)0);
+    data_size = LE32(hdr + 8);
+    data_size = SWAP32(data_size);
+    encoding = LE32(hdr + 12);
+    encoding = SWAP32(encoding);
     switch (encoding) {
-    case 1:
-        *codec = 2;
-        *bits = 8;
-        break;
-    case 2:
-        *codec = 1;
-        *bits = 8;
-        break;
-    case 3:
-        *codec = 0;
-        *bits = 16;
-        break;
-    default:
-        return ((void *)0);
+    case 1: *codec = 2; *bits = 8; break;
+    case 2: *codec = 1; *bits = 8; break;
+    case 3: *codec = 0; *bits = 16; break;
+    default: return ((void *)0);
     }
-    *rate = rd32(p);
-    *rate = sw32(*rate);
-    p += 4;
-    *channels = rd32(p);
-    *channels = sw32(*channels);
-    p += 4;
+    *rate = LE32(hdr + 16);
+    *rate = SWAP32(*rate);
+    *channels = LE32(hdr + 20);
+    *channels = SWAP32(*channels);
     if (*codec == 2)
-        *samples = data_size / *channels;
+        *samples = (int)data_size / *channels;
     else if (*codec == 1)
-        *samples = data_size / *channels;
+        *samples = (int)data_size / *channels;
     else if (*codec == 0)
-        *samples = (data_size / 2) / *channels;
+        *samples = ((int)data_size / 2) / *channels;
     else
         *samples = 0x7FFF0000;
-    return (unsigned char *)header + header_size;
+    return hdr + header_size;
 }
-#pragma opt_common_subs reset

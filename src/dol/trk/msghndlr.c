@@ -293,16 +293,14 @@ s32 fn_80089C5C(TRKBuffer *arg0) {
     return result;
 }
 
-#pragma opt_lifetimes off
 s32 fn_80089EEC(TRKBuffer *arg0) {
     u8 *p_lbl_80095890 = (u8 *)&lbl_80095890;
     s32 v10;
-    struct { s32 value; } v12;
+    s32 replyError;
     TRKReplyBuffer loc_8C;
     TRKReplyBuffer loc_4C;
     TRKReplyBuffer loc_C;
     u32 loc_8;
-    void *lab_t0;
     if (*(u16 *)((u8 *)arg0 + 28) > *(u16 *)((u8 *)arg0 + 32)) {
         memset(&loc_4C, 0, 64);
         loc_4C.flag = 128;
@@ -331,32 +329,32 @@ s32 fn_80089EEC(TRKBuffer *arg0) {
     MWTRACE(4, (p_lbl_80095890 + 152), arg0->length);
     if (v10) {
         switch (v10) {
-        case 1795: v10 = 18; break;
-        case 1793: v10 = 20; break;
-        case 1794: v10 = 21; break;
-        case 1796: v10 = 33; break;
-        case 1797: v10 = 34; break;
-        case 1798: v10 = 32; break;
-        default: v10 = 3; break;
+        case 1795: replyError = 18; break;
+        case 1793: replyError = 20; break;
+        case 1794: replyError = 21; break;
+        case 1796: replyError = 33; break;
+        case 1797: replyError = 34; break;
+        case 1798: replyError = 32; break;
+        default: replyError = 3; break;
         }
-        lab_t0 = &loc_C;
-        memset(lab_t0, 0, 64);
+        memset(&loc_C, 0, 64);
         loc_C.flag = 128;
         loc_C.length = 64;
-        loc_C.status = v10;
+        loc_C.status = replyError;
         fn_8008D398(&loc_C, 64);
         return 0;
     }
     MWTRACE(1, (p_lbl_80095890 + 96));
-    v12.value = fn_80088B00(arg0);
-    MWTRACE(1, (p_lbl_80095890 + 128), v12.value);
-    return v12.value;
+    v10 = fn_80088B00(arg0);
+    MWTRACE(1, (p_lbl_80095890 + 128), v10);
+    return v10;
 }
 
 s32 fn_8008A1CC(TRKBuffer *arg0) {
     u8 *p_lbl_80095890 = lbl_80095890;
     s32 err_2;
     s32 err;
+    s32 replyError;
     u8 v2;
     u16 v1;
     u32 v0;
@@ -392,17 +390,17 @@ s32 fn_8008A1CC(TRKBuffer *arg0) {
     }
     if (err != 0) {
         switch (err) {
-        case 0x702: err = 0x15; break;
-        case 0x700: err = 0x13; break;
-        case 0x704: err = 0x21; break;
-        case 0x705: err = 0x22; break;
-        case 0x706: err = 0x20; break;
-        default: err = 3; break;
+        case 0x702: replyError = 0x15; break;
+        case 0x700: replyError = 0x13; break;
+        case 0x704: replyError = 0x21; break;
+        case 0x705: replyError = 0x22; break;
+        case 0x706: replyError = 0x20; break;
+        default: replyError = 3; break;
         }
         memset(&respC, 0, 0x40);
         respC.flag = 0x80;
         respC.length = 0x40;
-        respC.status = err;
+        respC.status = replyError;
         fn_8008D398(&respC, 0x40);
         return 0;
     }
@@ -411,7 +409,6 @@ s32 fn_8008A1CC(TRKBuffer *arg0) {
     MWTRACE(1, ((u32)p_lbl_80095890) + 0x80, err_2);
     return err_2;
 }
-#pragma opt_lifetimes reset
 
 struct fn_8008A3C0_Msg {
     u8 a[2052];

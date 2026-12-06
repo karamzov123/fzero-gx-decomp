@@ -84,8 +84,8 @@ u32 fn_1_128C(void);
 
 s16 lbl_1_bss_960 = 0;
 s16 lbl_1_bss_962 = 0;
-u16 lbl_1_bss_964 = 0;
-u16 lbl_1_bss_966 = 0;
+s16 lbl_1_bss_964 = 0;
+s16 lbl_1_bss_966 = 0;
 s16 lbl_1_bss_968 = 0;
 s16 lbl_1_bss_96A = 0;
 s32 lbl_1_bss_96C = 0;
@@ -314,24 +314,15 @@ T28 lbl_1_data_7C0[200] = {
     { { 0x534D445FU, 0x494E545FU, 0x424F5454U, 0x4F4D0000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U }, fn_1_12B4, fn_1_12FC, fn_1_1300 },
 };
 
-#pragma peephole off
-#pragma opt_propagation off
-#pragma opt_common_subs off
 void fn_1_E9C(void) {
-    s8 value = -1;
-    u8 *state = (u8 *)&lbl_1_bss_960;
-
-    *(u16 *)(state + 0) = value;
-    *(u16 *)(state + 2) = value;
-    *(u16 *)(state + 4) = value;
-    *(u16 *)(state + 6) = value;
-    *(u16 *)(state + 8) = 0;
-    *(u16 *)(state + 0xa) = value;
-    *(u32 *)(state + 0xc) = 0;
+    lbl_1_bss_960 = -1;
+    lbl_1_bss_962 = -1;
+    lbl_1_bss_964 = -1;
+    lbl_1_bss_966 = -1;
+    lbl_1_bss_968 = 0;
+    lbl_1_bss_96A = -1;
+    lbl_1_bss_96C = 0;
 }
-#pragma opt_common_subs reset
-#pragma opt_propagation reset
-#pragma peephole reset
 
 void fn_1_ECC(void) {
     

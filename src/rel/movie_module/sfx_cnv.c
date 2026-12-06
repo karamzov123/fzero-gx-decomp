@@ -423,16 +423,7 @@ void fn_12_8E4(Fn12_8E4_Self *self, Fn12_8E4_Arg1 *arg1, s32 arg2, void *arg3) {
     }
 }
 
-#pragma opt_propagation off
-
-
-
-
-
-
-
 void fn_12_A5C(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3) {
-    s32 *fzgx_value;
     Fn12_A5C_3 var3;
     Fn12_A5C_2 var2;
     s32 product;
@@ -452,8 +443,16 @@ void fn_12_A5C(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3) {
     var3.f14 = param1->field_28;
     var3.f18 = 0;
 
-    local1 = param0->field_08 == 0 ? param1->field_08 : param0->field_08;
-    local2 = param0->field_0C == 0 ? param1->field_0C / 2 : param0->field_0C;
+    if (param0->field_08 == 0) {
+        local1 = param1->field_08;
+    } else {
+        local1 = param0->field_08;
+    }
+    if (param0->field_0C == 0) {
+        local2 = param1->field_0C / 2;
+    } else {
+        local2 = param0->field_0C;
+    }
 
     switch (type) {
     case 0x10:
@@ -492,8 +491,7 @@ void fn_12_A5C(Fn12_A5C_0 *param0, Fn12_A5C_1 *param1, s32 type, s32 param3) {
     case 0x20: {
         s32 flag = (param0->field_34 != 100);
         if (flag == 1) {
-            fzgx_value = &(param0->field_34);
-            *fzgx_value = 13;
+            param0->field_34 = 13;
             fn_12_3710(param0->field_20, param1->field_4C, param0->field_38);
         }
         fn_12_3DBE0(&var3, &var2, param0->field_38);
@@ -802,8 +800,6 @@ void fn_12_132C(void *arg0, void *arg1, void *arg2) {
     }
 }
 
-#pragma opt_propagation reset
-
 /* Dead-stripped CRI Sofdec SFX macroblock functions whose literals remain in retail .rodata 0x2F0..0x3E0 */
 void SFX_CnvFrmARGB8888Mb(void) {
     fn_12_309C(0, 0, (u32)"E212182: CnvToArgb8888mb : compo is not support.");
@@ -834,7 +830,11 @@ void fn_12_13D0(u32 arg0, struct fn_12_13D0_Arg1 *arg1, u32 arg2) {
     fn_12_132C( (void *)(u32)(arg0), (void *)((u32)arg1), (void *)(u32)((arg2 + (loc_C[0] << 1))));
 }
 
-/* WARNING: compiler-diff device, not original code: file-level use_lmw_stmw on (retail prologues use stmw/lmw; 21 of 296 movie_module files carry it, so it may be the vendor build setting of these Sofdec objects, circumstantial); without it 1330 dump lines */
+/* Build setting, not a device: this unit is built with -use_lmw_stmw on, like every other C unit of movie_module
+ * (79 units). Retail evidence (2026-12-04, all movie_module objects): all 113 functions that save 5 or more GPRs use
+ * stmw/lmw and none saves them with individual stw or _savegpr; functions saving 1-4 GPRs use stw (MWCC's threshold
+ * under this flag). In this file: 8 stmw functions (5-7 registers) and 5 four-or-fewer register functions with stw.
+ * So the CRI Sofdec objects were built with lmw/stmw on. */
 
 /* --- rel/movie_module/fn_12_147C.c --- */
 struct Sig_fn_12_13D0_fn_12_13D0_Arg1 {

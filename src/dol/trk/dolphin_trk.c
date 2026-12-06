@@ -125,15 +125,19 @@ s32 TRKInitializeTarget(void) {
     return 0;
 }
 
+/* WARNING: compiler-diff device, not original code: use_lmw_stmw on and opt_common_subs off for
+ * fn_8008D028 only. Without use_lmw_stmw the prologue/epilogue differ (264 diff lines); it is the only
+ * function in this TU that saves several GPRs, so it may be MetroTRK's real build setting (other
+ * projects build MetroTRK with -use_lmw_stmw on) but nothing here proves it. Without opt_common_subs
+ * off the callee-saved permutation differs (24 lines; 144 declaration orders of addr/i/mask/tbl/pCPU,
+ * best 14): retail keeps the strength-reduced table pointer in r31, i r30, mask r29, the CPU-state
+ * base r28. */
 #pragma use_lmw_stmw on
-#pragma opt_dead_assignments off
 #pragma opt_common_subs off
 void fn_8008D028(void) {
     u32 addr;
-    u32 *pCPU;
     s32 i;
     u32 mask;
-    u32 *tbl;
     u32 v2;
     u32 v0;
 
@@ -144,14 +148,12 @@ void fn_8008D028(void) {
         v2 = 0x80000044; /* fzgx-allow: A1 cached alias of the low physical word */
     }
     mask = *(u32 *)v2;
-    tbl = lbl_8015B898;
-    pCPU = gTRKCPUState;
     for (i = 0; i <= 0xe; i++) {
         u32 t0;
         if ((mask & (1 << i)) != 0 && i != 4) {
-            t0 = tbl[i];
+            t0 = lbl_8015B898[i];
             if (t0 >= lbl_801A5638[0].unk_0 && t0 < lbl_801A5638[0].unk_0 + 0x4000 &&
-                (pCPU[0x238 / 4] & 3) != 0) {
+                (gTRKCPUState[0x238 / 4] & 3) != 0) {
                 addr = t0;
             } else if (t0 >= 0x7E000000 && t0 <= 0x80000000) {
                 addr = t0;
@@ -164,7 +166,6 @@ void fn_8008D028(void) {
     }
 }
 #pragma opt_common_subs reset
-#pragma opt_dead_assignments reset
 #pragma use_lmw_stmw reset
 
 u32 fn_8008D154(u32 arg0) {

@@ -300,13 +300,6 @@ typedef struct {
 } Pool;
 
 
-/* opt_common_subs off as in fn_1_DE180, which repeats this code; opt_propagation off keeps the pool pointer
- * in one register from the start, as retail does */
-/* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 10 disassembly lines (bg_for/fn_1_DDF80.c) */
-#pragma opt_common_subs off
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 28 disassembly lines (bg_for/fn_1_DDF80.c) */
-#pragma opt_propagation off
-
 static inline void cross(Vec *a, Vec *b, Vec *out) {
     f32 ax;
     f32 ay;
@@ -356,6 +349,19 @@ static inline f32 dot(Vec *a, Vec *b) {
     return result;
 }
 
+static inline f32 len_sq(Vec *v) {
+    f32 result;
+    f32 x;
+    f32 y;
+    f32 z;
+    x = v->x;
+    y = v->y;
+    z = v->z;
+    result = x * x;
+    result += y * y;
+    result += z * z;
+    return result;
+}
 /* a helper of its own gives the -1.0 and the final scale retail's register order */
 static inline void flip(const Pool *pool, Vec *v) {
     psvec_scale(v, pool->neg_one, v);
@@ -374,7 +380,7 @@ void fn_1_DDF80(Vec *a, Vec *b, Vec *along, Vec *side, f32 along_scale, f32 side
     fn_80008BA8(&pos, a, sizeof(Vec));
     cross(&pos, b, side);
     cross(side, b, side);
-    if (dot(side, side) > pool->zero) {
+    if (len_sq(side) > pool->zero) {
         lbl_8006D668(side);
     }
     if (!(dot(&pos, side) > pool->zero)) {
@@ -383,8 +389,6 @@ void fn_1_DDF80(Vec *a, Vec *b, Vec *along, Vec *side, f32 along_scale, f32 side
     psvec_scale(side, side_scale * s, side);
 }
 
-#pragma opt_propagation reset
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_DDF80 */
 
 /* fzgx:begin fn_1_DE180 */
@@ -405,9 +409,6 @@ typedef struct fn_1_DE180_Obj {
 typedef Pool fn_1_DE180_Pool;
 
 
-/* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 270 disassembly lines (bg_for/fn_1_DDF80.c) */
-#pragma opt_common_subs off
-
 static inline void fn_1_DE180_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
     f32 ay = a->y;
     f32 az = a->z;
@@ -416,8 +417,8 @@ static inline void fn_1_DE180_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
     f32 bz = b->z;
     f32 ax = a->x;
     f32 x;
-    f32 z;
     f32 y;
+    f32 z;
     by = b->y;
     y = az * bx;
     y -= ax * bz;
@@ -454,7 +455,7 @@ static inline void fn_1_DE180_perp(const fn_1_DE180_Pool *pool, Vec3 *a, Vec3 *b
     Vec3 *n = out;
     fn_1_DE180_cross(a, b, out);
     fn_1_DE180_cross(out, b, out);
-    if (fn_1_DE180_dot(out, out) > pool->zero) {
+    if (len_sq((Vec *)out) > pool->zero) {
         lbl_8006D668( (Vec *)(Vec3 *)(n));
     }
 }
@@ -465,7 +466,7 @@ static inline BOOL fn_1_DE180_clamp(const fn_1_DE180_Pool *pool, Vec3 *v, f32 r)
         return FALSE;
     }
     p = v;
-    if (fn_1_DE180_dot(v, v) <= r * r) {
+    if (len_sq((Vec *)v) <= r * r) {
         fn_80008BEC(p, 0, sizeof(Vec3));
         return TRUE;
     }
@@ -519,7 +520,6 @@ void fn_1_DE180(fn_1_DE180_Obj *obj, Vec3 *dir, f32 radius) {
     psvec_scale(&obj->vel, damping, &obj->vel);
 }
 
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_DE180 */
 
 /* fzgx:begin fn_1_E1408 */
@@ -676,6 +676,7 @@ s32 fn_1_E1408(E1408Object *a, E1408Object *b) {
     b->other = a;
     return 1;
 }
+#pragma opt_lifetimes reset
 /* fzgx:end fn_1_E1408 */
 
 /* fzgx:begin fn_1_E1934 */

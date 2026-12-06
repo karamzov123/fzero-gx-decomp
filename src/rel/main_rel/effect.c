@@ -7,6 +7,9 @@
 #include "dolphin/os/OSFastCast.h"
 #include "game/vec3.h"
 #include "mathutil.h"
+#include "mathutil_mtxA_set_translate.h"
+#include "mathutil_vec_cross_prod.h"
+#include "mathutil_vec_distance_sq.h"
 #include "psvec.h"
 #include "lc_mtx.h"
 #include "rel/main_rel/camera.h"
@@ -2122,9 +2125,6 @@ struct fn_1_620C8_lbl_1_rodata_2950 {
     f32 unk_2C4;
 };
 
-/* fn_1_62360 */
-typedef union { f32 f32; u8 u8; } Fifo;
-
 /* fn_1_62794 */
 typedef struct { u32 dummy[8]; } TexObj62794;
 
@@ -3887,13 +3887,9 @@ s32 lbl_1_bss_6C86C;
 s32 lbl_1_bss_6C870;
 
 
-/* Inlined form of fn_1_584AC. */
-/* WARNING: compiler-diff device, not original code: private copy of fn_1_584AC; the TU body form that the other callers need gives 3 words here */
-static inline u32 effect_rnd(void) {
-    u32 r = lbl_1_data_1D628 * 0x41C64E6D + 0x3039;
-    lbl_1_data_1D628 = r;
-    r = (r >> 16) & 0x7FFF;
-    return r;
+/* One step of the shared linear congruential generator: 15 random bits (the inlined form of fn_1_584AC). */
+static inline u16 effect_rand_step(void) {
+    return ((lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 0x3039) >> 16) & 0x7FFF;
 }
 
 /* x*x + y*y + z*z (retail: fmuls, fmadds, fmadds). */
@@ -4602,24 +4598,10 @@ void fn_1_5962C(Fn_1_5962C_State *self) {
 
 #define GAME_VEC3_H
 
-/* WARNING: compiler-diff device, not original code: without it 32 words (register reuse of the segment temps) */
-#pragma opt_lifetimes off
-
-/* WARNING: compiler-diff device, not original code: without it 26 words */
-#pragma opt_propagation off
-
 void fn_1_59770(fn_1_59770_Effect *effect)
 {
-    f32 workZ;
-    f32 workY;
-    f32 headY;
-    f32 headX;
-    f32 workX;
-    f32 width;
-    f32 offset;
-    f32 tailX;
-    f32 shiftedX;
-    f32 offsetY;
+    f32 s;
+    f32 ox, oy;
     f32 mtx[3][4];
     fn_1_59770_Sprite sprite;
     Vec3 head;
@@ -4655,40 +4637,18 @@ void fn_1_59770(fn_1_59770_Effect *effect)
         } else {
             dir.z = 0.0f;
             lbl_8006D668(&dir);
-            width = scale;
-            width *= 0.1f;
-            workZ = dir.x;
-            workY = dir.y;
-            /* Keep the endpoint loads in their original evaluation order. */
-            headX = head.x;
-            workX = tail.x;
-            offset = workZ * width;
-            offsetY = workY * width;
-            workY = tail.y;
-            tailX = workX - offset;
-            headY = head.y;
-            shiftedX = headX + offset;
-            offset = workY - offsetY;
-            width = 0.5f;
-            headY = headY + offsetY;
-            workY = shiftedX - tailX;
-            headX = shiftedX + tailX;
-            head.x = shiftedX;
-            offsetY = headY - offset;
-            workY = workY * workY;
-            head.y = headY;
-            shiftedX = head.z - tail.z;
-            tail.x = tailX;
-            headY = headY + offset;
-            workY = offsetY * offsetY + workY;
-            tail.y = offset;
-            dy = width * headY;
-            headX = width * headX;
-            mid.x = headX;
-            mid.y = dy;
-            mid.z = width * (head.z + tail.z);
-            workY = shiftedX * shiftedX + workY;
-            len = lbl_8006D0B4(workY);
+            s = scale;
+            s *= 0.1f;
+            ox = dir.x * s;
+            oy = dir.y * s;
+            head.x = head.x + ox;
+            head.y = head.y + oy;
+            tail.x = tail.x - ox;
+            tail.y = tail.y - oy;
+            mid.x = 0.5f * (head.x + tail.x);
+            mid.y = 0.5f * (head.y + tail.y);
+            mid.z = 0.5f * (head.z + tail.z);
+            len = lbl_8006D0B4(mathutil_vec_distance_sq(&head, &tail));
             fn_8006EDBC(&head, &tail, &rotX, &rotY);
             lbl_8006D7DC(&mid);
             mathutil_mtxA_rotate_y(rotY);
@@ -4712,9 +4672,7 @@ void fn_1_59770(fn_1_59770_Effect *effect)
     }
 }
 
-#pragma opt_propagation reset
 #undef GAME_VEC3_H
-#pragma opt_lifetimes reset
 /* fzgx:end fn_1_59770 */
 
 /* fzgx:begin fn_1_59A70 */
@@ -5366,7 +5324,7 @@ void fn_1_5B450(Fn1_5B450Object *arg0) {
     fn_1_8645C(arg0->unk_18, lbl_801A6D00);
     lbl_8006E1B0((u8 *)arg0 + 0x94, (u8 *)arg0 + 0x3c);
 
-    arg0->unk_58 += effect_rnd();
+    arg0->unk_58 += effect_rand_step();
     arg0->unk_2c *= 0.95f;
     arg0->unk_28 += arg0->unk_2c;
 
@@ -5390,9 +5348,8 @@ void fn_1_5B578(Obj_1_5B578_T *p)
     f32 vx;
     f32 vy;
     f32 vz;
-    /* volatile: the update calls leave this vector in its frame slot */
-    /* WARNING: compiler-diff device, not original code: retail reads three stack words no code writes; a plain local is an undefined register value */
-    volatile Vec_1_5B578_T v;
+    Vec_1_5B578_T v; /* never written: retail reads the frame words as the calls above left them */
+    Vec_1_5B578_T *pv = &v;
     Obj_1_5B578_Entity_T *entity;
     u32 debug[12];
 
@@ -5406,9 +5363,9 @@ void fn_1_5B578(Obj_1_5B578_T *p)
     lbl_8006D7B0();
     d = p->unk_28 / entity->unk_14;
     lbl_8006E14C(d * t);
-    vx = v.x;
-    vy = v.y;
-    vz = v.z;
+    vx = pv->x;
+    vy = pv->y;
+    vz = pv->z;
     acc = vx * vx;
     acc += vy * vy;
     acc += vz * vz;
@@ -5498,29 +5455,8 @@ static inline void fn_1_5B7F8_transform(void *mtx, Fn183D28Vec3 *out, Fn183D28Ve
     lbl_8006E1B0(source, dest);
 }
 
-/* Locked-cache transform scratch: the stores must follow the three loads in order. */
-
-/* WARNING: compiler-diff device, not original code: volatile column loads; natural mtx_set_translate at the loop site is 40 words */
-#define FN_1_5B7F8_SET_TRANS(v, tag) \
-    do { \
-        f32 tag##_z; \
-        f32 tag##_y; \
-        f32 tag##_x; \
-        tag##_x = *(volatile f32 *)&(v).x; /* fzgx-allow: S2 volatile keeps the column loads in order */ \
-        tag##_y = (v).y; \
-        tag##_z = (v).z; \
-        lc[3] = tag##_x; \
-        lc[7] = tag##_y; \
-        lc[11] = tag##_z; \
-    } while (0)
-
-static inline void fn_1_5B7F8_init_lc(volatile f32 **cache) {  /* fzgx-allow: S2 volatile keeps the verified access order */
-    *cache = (volatile f32 *)LC_BASE; /* Locked-cache transform matrix. */
-}
 
 void fn_1_5B7F8(struct fn_1_5B7F8_Arg0 *e) {
-    /* WARNING: compiler-diff device, not original code: volatile LC pointer set through fn_1_5B7F8_init_lc keeps the LC base in r26 */
-    volatile f32 *lc; /* Locked-cache transform matrix. */
     fn_1_5B7F8_Wave *wave;
     fn_1_5B7F8_Point pts[14];
     int j;
@@ -5581,7 +5517,6 @@ void fn_1_5B7F8(struct fn_1_5B7F8_Arg0 *e) {
         p = pts;
         ++p;
         for (j = 1; j < e->unk_AC; j++, p++) {
-            fn_1_5B7F8_init_lc(&lc);
             off.x = 0.4 * dir.x;
             s = lbl_8006D188(e->unk_98);
             off.z = wave->z;
@@ -5592,7 +5527,7 @@ void fn_1_5B7F8(struct fn_1_5B7F8_Arg0 *e) {
                 off.z += (f64)(3.0 * (fn_1_584AC() / 32767.0f));
             }
             lbl_8006DC6C(mtx);
-            FN_1_5B7F8_SET_TRANS(position.pos, loop);
+            mathutil_mtxA_set_translate((Vec3 *)&position.pos);
             lbl_8006E1B0(&off, &p->pos);
             p->color = color;
             ++wave;
@@ -5639,7 +5574,6 @@ void fn_1_5B7F8(struct fn_1_5B7F8_Arg0 *e) {
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef GAME_MAIN_REL_CAR_TYPES_H
 #undef FN_1_5B7F8_WAVE
-#undef FN_1_5B7F8_SET_TRANS
 /* fzgx:end fn_1_5B7F8 */
 
 /* fzgx:begin fn_1_5BF6C */
@@ -5695,16 +5629,6 @@ f32 lbl_1_data_1D730[15][2] = {
 
 /* end game/main_rel/car_types.h */
 
-static inline void fn5C058Translation(volatile f32 *mtx, volatile Fn183D28Vec3 *v) {  /* fzgx-allow: S2 volatile keeps the verified access order */
-    f32 x, y, z;
-    /* Preserve the locked-cache translation-column load ordering. */
-    x = v->x;
-    y = v->y;
-    z = v->z;
-    mtx[3] = x;
-    mtx[7] = y;
-    mtx[11] = z;
-}
 
 static inline void fn5C058TransformVector(Fn183D28Vec3 *out, Fn183D28Vec3 *in) {
     Fn183D28Vec3 *translated = out;
@@ -5716,22 +5640,15 @@ static inline void fn5C058TransformVector(Fn183D28Vec3 *out, Fn183D28Vec3 *in) {
     lbl_8006E1B0(in, translated);
 }
 
-static inline int fn5C058CacheInit(volatile f32 **cache) {  /* fzgx-allow: S2 volatile keeps the verified access order */
-    *cache = (f32 *)LC_BASE;
-    return 1;
-}
 
 #define fn5C058Random() ((f32)fn_1_584AC() / 32767.0f)
 
-/* WARNING: compiler-diff device, not original code: without it 6 words (tail pointers r28/r29 for retail r25/r26) */
-#pragma opt_lifetimes off
-
 void fn_1_5C058(struct fn_1_5C058_Arg0 *arg0) {
     f32 v13, v14, v16;
-    /* WARNING: compiler-diff device, not original code: volatile LC pointer and its init/translation helpers (natural loop-site translate: 43 words) */
-    volatile f32 *cache;  /* fzgx-allow: S2 volatile keeps the verified access order */
     u32 color;
     f32 *v25;
+    Fn5C058Vertex *tail3;
+    Fn5C058Vertex *tail2;
     s32 v24;
     Fn5C058Vertex *v23;
     s32 v42;
@@ -5769,7 +5686,6 @@ void fn_1_5C058(struct fn_1_5C058_Arg0 *arg0) {
     loc_98[0].color = *(u32 *)loc_14;
     loc_18.x = arg0->unk_94;
     for (v25 = &lbl_1_data_1D730[1][0], v23 = &loc_98[1], v24 = 1; v24 < arg0->unk_AC; v25 += 2, v24++, v23++) {
-        fn5C058CacheInit(&cache);
         loc_30.x = 0.4 * loc_18.x;
         loc_30.y = v25[0] * lbl_8006D188((s32)arg0->unk_98);
         loc_30.z = v25[1];
@@ -5777,7 +5693,7 @@ void fn_1_5C058(struct fn_1_5C058_Arg0 *arg0) {
             loc_30.z = loc_30.z + (f64)(3.0 * fn5C058Random());
         }
         lbl_8006DC6C(&loc_68);
-        fn5C058Translation(cache, &loc_24);
+        mathutil_mtxA_set_translate((Vec3 *)&loc_24);
         lbl_8006E1B0(&loc_30, &v23->pos);
         v23->color = *(u32 *)loc_14;
         v41 = 0.1 * v24;
@@ -5797,18 +5713,18 @@ void fn_1_5C058(struct fn_1_5C058_Arg0 *arg0) {
     if (arg0->unk_AC > 4) {
         fn_1_57A70(arg0->unk_AC - 3, loc_98);
         loc_48[0] = loc_98[arg0->unk_AC - 4];
-        v25 = (f32 *)&loc_98[-3];
-        loc_48[1] = ((Fn5C058Vertex *)v25)[arg0->unk_AC];
+        tail3 = &loc_98[-3];
+        loc_48[1] = tail3[arg0->unk_AC];
         v42 *= 0.7;
         fn_1_57714(v42);
         fn_1_57A70(2, loc_48);
-        loc_48[0] = ((Fn5C058Vertex *)v25)[arg0->unk_AC];
-        cache = (f32 *)&loc_98[-2];
-        loc_48[1] = ((Fn5C058Vertex *)cache)[arg0->unk_AC];
+        loc_48[0] = tail3[arg0->unk_AC];
+        tail2 = &loc_98[-2];
+        loc_48[1] = tail2[arg0->unk_AC];
         v42 *= 0.5;
         fn_1_57714(v42);
         fn_1_57A70(2, loc_48);
-        loc_48[0] = ((Fn5C058Vertex *)cache)[arg0->unk_AC];
+        loc_48[0] = tail2[arg0->unk_AC];
         loc_48[1] = loc_98[arg0->unk_AC - 1];
         v42 *= 0.5;
         fn_1_57714(v42);
@@ -5818,7 +5734,6 @@ void fn_1_5C058(struct fn_1_5C058_Arg0 *arg0) {
     }
 }
 
-#pragma opt_lifetimes reset
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef GAME_MAIN_REL_CAR_TYPES_H
 #undef fn5C058Random
@@ -5910,7 +5825,7 @@ static inline void load_car_matrix(struct fn_1_5CA00_Arg0 *car) {
  lbl_8006E0A4(&car->unk_3C);
 }
 
-static inline f32 draw_max(f32 a, f32 b) { if(a>b) return a; return b; }
+static inline f32 draw_max(f32 a, f32 b) { a = (a > b) ? a : b; return a; }
 
 /* Keep the metadata commit after the alpha write, but allow its read to hoist. */
 /* WARNING: compiler-diff device, not original code: volatile stores order the metadata writes (2 words without) */
@@ -5919,9 +5834,6 @@ static inline void init_draw_metadata(struct Draw5CA *d) { *(volatile u8 *)&d->a
 #define CLAMP255(v) ((v) < 0.0 ? 0.0 : (v) > 255.0 ? 255.0 : (v))
 
 #define COLORS(R) { d.r=(u8)CLAMP255(1.5*(u32)(R)); d.g=(u8)CLAMP255(1.5*(u32)d.g); d.b=(u8)CLAMP255(1.5*(u32)d.b); }
-
-/* WARNING: compiler-diff device, not original code: without it 32 words */
-#pragma opt_propagation off
 
 void fn_1_5CA00(struct fn_1_5CA00_Arg0 *arg0) {
  u32 model;
@@ -5933,7 +5845,7 @@ void fn_1_5CA00(struct fn_1_5CA00_Arg0 *arg0) {
  Fn183D28Vec3 loc_3C,loc_30,mid,diff;
  Triple loc_C;
  s16 ax,ay;
- f32 z,y,x,t,width;
+ f32 z,y,x,t;
  s32 red;
  fn_1_862D4(arg0->unk_18,&loc_C);
  model=*(u32 *)((u8 *)arg0+52);
@@ -5965,21 +5877,10 @@ void fn_1_5CA00(struct fn_1_5CA00_Arg0 *arg0) {
  diff.x=loc_3C.x-loc_30.x; diff.y=loc_3C.y-loc_30.y;
  if(zero==diff.x && zero==diff.y) {load_car_matrix(arg0);lbl_8006D7B0();}
  else {
- f32 x0,x1,z1,y0,z0,y1,sx,sy,mx,sz,factor,dx,dz,dy,sq;
- /* Reload the endpoint snapshot after the degenerate-transform branch. */
- x1=*(f32 *)&loc_3C.x; x0=*(f32 *)&loc_30.x;
- /* WARNING: compiler-diff device, not original code: volatile views order the endpoint loads (78 words without) */
- y1=*(volatile f32 *)&loc_3C.y; y0=*(volatile f32 *)&loc_30.y;  /* fzgx-allow: S2 volatile view keeps the verified load order */
- dx=x1-x0; sx=x1+x0;
- z1=loc_3C.z; z0=loc_30.z;
- dy=y1-y0; sq=dx*dx;
- dz=z1-z0; sy=y1+y0;
- factor=0.5f;
- sz=z1+z0;
- sq=sq+dy*dy;
- mx=factor*sx;mid.x=mx;mid.y=factor*sy;mid.z=factor*sz;
- sq=sq+dz*dz;
- length=0.9*lbl_8006D0B4(sq);
+ mid.x=0.5f*(loc_3C.x+loc_30.x);
+ mid.y=0.5f*(loc_3C.y+loc_30.y);
+ mid.z=0.5f*(loc_3C.z+loc_30.z);
+ length=0.9*lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&loc_3C,(Vec3 *)&loc_30));
  fn_8006EDBC(&loc_3C,&loc_30,&ax,&ay);
  lbl_8006D7DC(&mid);mathutil_mtxA_rotate_y(ay);mathutil_mtxA_rotate_x(ax);
  lbl_8006E15C(1.0f,1.0f,length/scale);
@@ -5987,14 +5888,11 @@ void fn_1_5CA00(struct fn_1_5CA00_Arg0 *arg0) {
  fn_8006E294(&diff);mathutil_mtxA_rotate_y(lbl_8006D24C(diff.x,diff.z));
  }
  lbl_8006DB74(draw_mtx);
- t=length*half;
- width=d.width;
- d.height=draw_max(t,width);
+ d.height=draw_max(length*half,d.width);
  fn_1_9F914(&d,(void *)model);
  }
 }
 
-#pragma opt_propagation reset
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef GAME_MAIN_REL_CAR_TYPES_H
 #undef GAME_VEC3_H
@@ -6243,13 +6141,7 @@ void fn_1_5D918(void) {
 /* fzgx:begin fn_1_5D91C */
 #include "mathutil_lc.h"
 static inline void set_translation(Fn5D91CObj *obj) {
-    f32 x, y, z;
-    x = obj->unk_94;
-    y = obj->unk_98;
-    z = obj->unk_9c;
-    mathutilData->mtxA[0][3] = x;
-    mathutilData->mtxA[1][3] = y;
-    mathutilData->mtxA[2][3] = z;
+    mathutil_mtxA_set_translate((Vec3 *)&obj->unk_94);
 }
 
 static inline f32 length(Fn5D91CVec *v) {
@@ -6263,19 +6155,12 @@ static inline f32 length(Fn5D91CVec *v) {
     return lbl_8006D0B4(sum);
 }
 
-/* opt_dead_assignments off keeps z as its own value in the dot product, so up.z takes f4 as in retail
- * (the same pragma and z copy as the sibling fn_1_60880 in avline.c) */
-
-/* WARNING: compiler-diff device, not original code: without it 21 words (reflect idiom) */
-#pragma opt_dead_assignments off
-
 void fn_1_5D91C(Fn5D91CObj *obj) {
     Fn5D91CVec pos;
     Fn5D91CVec vel;
     Fn5D91CVec up;
     f32 len;
     f32 spin;
-    f32 z;
 
     obj->unk_0 = 2;
     if (obj->unk_34 != 0) {
@@ -6294,12 +6179,17 @@ void fn_1_5D91C(Fn5D91CObj *obj) {
         up.z = 0.0f;
         lbl_8006E1C0(&up, &up);
         length(&obj->unk_48);
-        len = up.x * obj->unk_48.x;
-        len += up.y * obj->unk_48.y;
-        z = up.z;
-        len += z * obj->unk_48.z;
-        len = -0.03f * len;
-        obj->unk_48.x += (f32)(up.x * len);
+        {
+            f32 up_x;
+            f32 dot;
+            dot = up_x = up.x;
+            dot *= obj->unk_48.x;
+            dot += up.y * obj->unk_48.y;
+            len = up.z;
+            dot += len * obj->unk_48.z;
+            len = -0.03f * dot;
+            obj->unk_48.x += (f32)(up_x * len);
+        }
         obj->unk_48.y += (f32)(up.y * len);
         obj->unk_48.z += (f32)(up.z * len);
         obj->unk_48.x *= 0.96f;
@@ -6366,8 +6256,6 @@ void fn_1_5D91C(Fn5D91CObj *obj) {
         obj->unk_b4 *= 1.0f - 1.0f / (obj->unk_10 + 1);
     }
 }
-
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_5D91C */
 
 /* fzgx:begin fn_1_5DFA4 */
@@ -6697,15 +6585,6 @@ static Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey lbl_1_data_1D7F8[2] = {{2, 0.0f, 0.0f,
 
 static inline f32 Fn5EB98Length(const f32 *v) { f32 z=v[2], x=v[0], y=v[1]; f32 len=x*x; len=y*y+len; len=z*z+len; return lbl_8006D0B4(len); }
 
-/* LCG step; the updated seed is read back from the global (forwarded by the
- * compiler): a named helper local here changes the loop's register numbering */
-
-/* WARNING: compiler-diff device, not original code: private copy of fn_1_584AC (a call to it: 146 words) */
-static inline f32 Fn5EB98Rand(void) {
-    lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 12345;
-    return ((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f;
-}
-
 void fn_1_5EB98(struct fn_1_5EB98_Arg0 *arg0, u32 arg1, u32 arg2) {
 u32 v0;
 s32 v44;
@@ -6743,7 +6622,7 @@ v5 = loc_30.z-loc_3C.z;
 loc_24[0]=v3; loc_24[1]=v4; loc_24[2]=v5;
 t2=v3*v3; t2=v4*v4+t2; t2=v5*v5+t2; t2=lbl_8006D0B4(t2);
 v14=((*(f32 *)((v0)+(180))) *(0.45f*(*(f32 *)((v0)+(180))) ))*
-(0.2f+(f32)(0.8f*Fn5EB98Rand() ));
+(0.2f+(f32)(0.8f*(effect_rand_step() / 32767.0f)));
 if(v14>1.0f) {
 colorR=255.0f*(*(f32 *)((v0)+(28))) ;
 colorG=255.0f*(*(f32 *)((v0)+(32))) ;
@@ -6787,10 +6666,9 @@ t5=fn_1_9E14C(2,(Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7D0))
 t6=fn_1_9E14C(2,(Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7F8)),v42);
 if((*(u16 *)((v0)+(178))) ==1) v43=v31;
 else v43=0.25f;
-v48 = Fn5EB98Rand();
-v48 -= 0.5f;
-v49=Fn5EB98Rand() -0.5f;
-v50=Fn5EB98Rand() -0.5f;
+v48 = effect_rand_step() / 32767.0f - 0.5f;
+v49 = effect_rand_step() / 32767.0f - 0.5f;
+v50 = effect_rand_step() / 32767.0f - 0.5f;
 vout->pos.x=t4+(f32)(v43*v48);
 vout->pos.y=t5+(f32)(v43*v49);
 vout->pos.z=t6+(f32)(v43*v50);
@@ -7157,25 +7035,17 @@ void fn_1_5FFAC(void) {
 /* fzgx:end fn_1_5FFAC */
 
 /* fzgx:begin fn_1_5FFB0 */
-/* WARNING: compiler-diff device, not original code: private copy of fn_1_584AC (a call to it: 28 words) */
-static inline u16 urand(void) {
-    lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 12345;
-    return (lbl_1_data_1D628 >> 16) & 0x7FFF;
-}
-
-/* WARNING: compiler-diff device, not original code: without it the 8 converts as 8.0f (size 0x1a0 for 0x1c0) */
-#pragma opt_propagation off
-
 void fn_1_5FFB0(struct fn_1_5FFB0_p *p) {
+    s32 n;
+
     lbl_1_bss_6C86C = 30;
-    lbl_1_bss_6C870 = 8;
-    p->unk_14 = (lbl_1_bss_6C870 * (0.8f + (f32)(0.5f * (urand() / 32767.0f))));
-    p->unk_10 = p->unk_14 + (f32)(lbl_1_bss_6C86C * (0.8f + (f32)(0.2f * (urand() / 32767.0f))));
+    n = lbl_1_bss_6C870 = 8;
+    p->unk_14 = (n * (0.8f + (f32)(0.5f * (effect_rand_step() / 32767.0f))));
+    p->unk_10 = p->unk_14 + (f32)(lbl_1_bss_6C86C * (0.8f + (f32)(0.2f * (effect_rand_step() / 32767.0f))));
     p->unk_38 = fn_1_45D0(lbl_801A6410, 0xA0, "effect.c", 0x1254);
-    p->unk_54 = urand() % 4;
+    p->unk_54 = effect_rand_step() % 4;
 }
 
-#pragma opt_propagation reset
 /* fzgx:end fn_1_5FFB0 */
 
 /* fzgx:begin fn_1_60170 */
@@ -7246,8 +7116,6 @@ static inline f32 beam_vec_length(BeamVec *v)
 
 static inline f32 beam_orient(BeamEffect *effect, BeamVec *startArg, BeamVec *endArg)
 {
-    /* WARNING: compiler-diff device, not original code: carrier (best natural beam_orient: 14 words) */
-    f32 fzgx_value;
     BeamVec mid;
     BeamVec start;
     BeamVec end;
@@ -7255,45 +7123,15 @@ static inline f32 beam_orient(BeamEffect *effect, BeamVec *startArg, BeamVec *en
     s16 rotX;
     s16 rotY;
     f32 len;
-    f32 dy;
-    f32 dz;
-    /* WARNING: compiler-diff device, not original code: carrier reused for dx and 0.5f (best natural: 14 words) */
-    f32 fzgx_live;
-    f32 sumZ;
-    f32 sumX;
-    f32 endY;
-    f32 startY;
-    f32 endZ;
-    f32 endX;
-    f32 startX;
-    f32 startZ;
 
     end = *endArg;
     start = *startArg;
     lbl_8006DCA4();
     fn_8006F3E4(&rotX, &rotY, &rotZ);
-    endX = end.x;
-    startX = start.x;
-    endY = end.y;
-    startY = start.y;
-    endZ = end.z;
-    startZ = start.z;
-    sumX = endX;
-    sumX += startX;
-    fzgx_live = endX - startX;
-    dy = endY - startY;
-    dz = endZ - startZ;
-    startY = endY + startY;
-    sumZ = endZ + startZ;
-    len = fzgx_live * fzgx_live;
-    len += dy * dy;
-    len += dz * dz;
-    fzgx_live = 0.5f;
-    fzgx_value = fzgx_live * sumX;
-    mid.x = fzgx_value;
-    mid.y = fzgx_live * startY;
-    mid.z = fzgx_live * sumZ;
-    len = lbl_8006D0B4(len);
+    mid.x = 0.5f * (end.x + start.x);
+    mid.y = 0.5f * (end.y + start.y);
+    mid.z = 0.5f * (end.z + start.z);
+    len = lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&end, (Vec3 *)&start));
     lbl_8006D9D8(&mid);
     mathutil_mtxA_rotate_y((s16)-rotX);
     mathutil_mtxA_rotate_z((s16)((s32)(4096.0f * effect->angle) - 0x1000));
@@ -7309,11 +7147,7 @@ static inline void *beam_model(const char *name)
     return *res;
 }
 
-/* WARNING: compiler-diff device, not original code: without it +8 bytes */
-#pragma opt_dead_assignments off
 
-/* WARNING: compiler-diff device, not original code: without it 18 words */
-#pragma opt_lifetimes off
 
 void fn_1_6028C(BeamEffect *effect)
 {
@@ -7407,10 +7241,8 @@ void fn_1_6028C(BeamEffect *effect)
     fn_1_56000(1, 3, 1);
 }
 
-#pragma opt_dead_assignments reset
 #undef GAME_MAIN_REL_CAMERA_TYPES_H
 #undef GAME_VEC3_H
-#pragma opt_lifetimes reset
 /* fzgx:end fn_1_6028C */
 
 /* fzgx:begin fn_1_60734 */
@@ -7449,9 +7281,6 @@ void fn_1_60734(Fn60734 *effect) {
 /* fzgx:begin fn_1_60880 */
 static inline f64 clampd(f64 x, f64 lo, f64 hi) { return (x < lo) ? lo : ((x > hi) ? hi : x); }
 
-/* WARNING: compiler-diff device, not original code: without it 11 words (reflect idiom) */
-#pragma opt_dead_assignments off
-
 void fn_1_60880(Avl60880Obj *obj) {
     Obj_1_data_1CC74_Target *grav = lbl_1_data_1CC74;
     Avl60880Vec up;
@@ -7459,9 +7288,7 @@ void fn_1_60880(Avl60880Obj *obj) {
     f32 vx;
     f32 vy;
     f32 vz;
-    f32 dot;
-    /* WARNING: compiler-diff device, not original code: one-field carrier (8 words without) */
-    struct { f32 value; } scale;
+    f32 scale;
     f32 lenSq;
     f32 len;
     f32 k;
@@ -7495,14 +7322,19 @@ void fn_1_60880(Avl60880Obj *obj) {
     len = lbl_8006D0B4(lenSq);
     drag = clampd((f64)(0.141 * len) - 0.7f, -0.7f, -0.03f);
 
-    dot = up.x * obj->vel.x;
-    dot += (up.y) * obj->vel.y;
-    vz = up.z;
-    dot += vz * obj->vel.z;
-    scale.value = (f32)drag * dot;
-    obj->vel.x += (f32)(up.x * scale.value);
-    obj->vel.y += (f32)((up.y) * scale.value);
-    obj->vel.z += (f32)(up.z * scale.value);
+    {
+        f32 up_x;
+        f32 dot;
+        dot = up_x = up.x;
+        dot *= obj->vel.x;
+        dot += up.y * obj->vel.y;
+        scale = up.z;
+        dot += scale * obj->vel.z;
+        scale = (f32)drag * dot;
+        obj->vel.x += (f32)(up_x * scale);
+    }
+    obj->vel.y += (f32)(up.y * scale);
+    obj->vel.z += (f32)(up.z * scale);
 
     obj->vel.x *= 0.96f;
     obj->vel.y *= 0.96f;
@@ -7521,12 +7353,10 @@ void fn_1_60880(Avl60880Obj *obj) {
     obj->spinY -= obj->spinY >> 5;
     obj->spinZ -= obj->spinZ >> 5;
 
-    obj->rotX += obj->spinX;
-    obj->rotY += obj->spinY;
-    obj->rotZ += obj->spinZ;
+    obj->rotX = obj->rotX + obj->spinX;
+    obj->rotY = obj->rotY + obj->spinY;
+    obj->rotZ = obj->rotZ + obj->spinZ;
 }
-
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_60880 */
 
 /* fzgx:begin fn_1_60B80 */
@@ -7750,9 +7580,6 @@ void fn_1_611EC(struct FxParam *p, u32 unused1, u32 unused2, u32 unused3)
 /* fzgx:end fn_1_611EC */
 
 /* fzgx:begin fn_1_61370 */
-/* WARNING: compiler-diff device, not original code: without it 9 words (reflect idiom: f4/f5 swap) */
-#pragma opt_propagation off
-
 void fn_1_61370(fn_1_61370_Obj *p) {
 
     Obj_1_data_1CC74_Target *target = lbl_1_data_1CC74;
@@ -7777,14 +7604,13 @@ void fn_1_61370(fn_1_61370_Obj *p) {
 
     /* reflect the velocity off the rotated up axis */
     {
-        f32 up_z;
         f32 up_x;
         f32 dot;
-        up_x = up.x;
-        dot = up_x * p->vel.x;
+        dot = up_x = up.x;
+        dot *= p->vel.x;
         dot += up.y * p->vel.y;
-        up_z = up.z;
-        dot += up_z * p->vel.z;
+        s = up.z;
+        dot += s * p->vel.z;
         s = -0.9f * dot;
         p->vel.x += (f32)(up_x * s);
     }
@@ -7821,8 +7647,6 @@ void fn_1_61370(fn_1_61370_Obj *p) {
         p->unk_AC++;
     }
 }
-
-#pragma opt_propagation reset
 /* fzgx:end fn_1_61370 */
 
 /* fzgx:begin fn_1_61640 */
@@ -7917,9 +7741,6 @@ void fn_1_618B8(struct obj_state *p)
 /* fzgx:end fn_1_618B8 */
 
 /* fzgx:begin fn_1_619E4 */
-/* WARNING: compiler-diff device, not original code: without it 33 words */
-#pragma opt_common_subs off
-
 void fn_1_619E4(fn_1_619E4_Obj *obj) {
 void *model;
 f32 size;
@@ -7966,13 +7787,7 @@ start.y = start.y - oy;
 mid.x = 0.5f * (end.x + start.x);
 mid.y = 0.5f * (end.y + start.y);
 mid.z = 0.5f * (end.z + start.z);
-dx = end.x - start.x;
-oy = end.y - start.y;
-ox = end.z - start.z;
-len = dx * dx;
-len = oy * oy + len;
-len = ox * ox + len;
-len = lbl_8006D0B4(len);
+len = lbl_8006D0B4(mathutil_vec_distance_sq(&end, &start));
 fn_8006EDBC(&end, &start, &rotX, &rotY);
 lbl_8006D7DC(&mid);
 mathutil_mtxA_rotate_y(rotY);
@@ -7993,7 +7808,6 @@ fn_1_9F914(&param, model);
 }
 }
 
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_619E4 */
 
 /* fzgx:begin fn_1_61C84 */
@@ -8190,12 +8004,7 @@ void fn_1_620C8(void *arg0)
 /* fzgx:end fn_1_620C8 */
 
 /* fzgx:begin fn_1_62360 */
-/* GX write-gather pipe: a volatile hardware FIFO, as GXWGFifo in the SDK. */
-#define WGPIPE (*(volatile Fifo *)GX_FIFO_BASE)
-
-static inline void color(u8 a) {
-WGPIPE.u8=0;WGPIPE.u8=0;WGPIPE.u8=0;WGPIPE.u8=a;
-}
+#include "dolphin/GXVert.h"
 
 void fn_1_62360(void *arg0) {
     s32 inneralpha;
@@ -8225,36 +8034,35 @@ center=0.0f;
 for(i=0;i<=20;i++){
  inneralpha=((u8)center);
  lbl_8006D1B8((i*65536/20),&sc);
-WGPIPE.f32=center+(f32)(radius*sc.c);
+GXWGFifo.f32=center+(f32)(radius*sc.c);
 y1=center+(f32)(radius*sc.s);
 y2=center+(f32)(middle*sc.s);
-WGPIPE.f32=y1;
-WGPIPE.f32=0.0f;
-color(inneralpha);
-WGPIPE.f32=center+(f32)(middle*sc.c);
-WGPIPE.f32=y2;
-WGPIPE.f32=0.0f;
-color((alpha & 0xFF));
+GXWGFifo.f32=y1;
+GXWGFifo.f32=0.0f;
+GXColor4u8(0, 0, 0, inneralpha);
+GXWGFifo.f32=center+(f32)(middle*sc.c);
+GXWGFifo.f32=y2;
+GXWGFifo.f32=0.0f;
+GXColor4u8(0, 0, 0, (alpha & 0xFF));
 }
 fn_8003462C(0x98,0,42);
 center=0.0f;
 
 for(i=0;i<=20;i++){
 lbl_8006D1B8((i*65536/20),&sc);
-WGPIPE.f32=center+(f32)(middle*sc.c);
+GXWGFifo.f32=center+(f32)(middle*sc.c);
 y1=center+(f32)(middle*sc.s);
 y2=center+(f32)(outer*sc.s);
-WGPIPE.f32=y1;
-WGPIPE.f32=0.0f;
-color((alpha & 0xFF));
-WGPIPE.f32=center+(f32)(outer*sc.c);
-WGPIPE.f32=y2;
-WGPIPE.f32=0.0f;
-color((endalpha & 0xFF));
+GXWGFifo.f32=y1;
+GXWGFifo.f32=0.0f;
+GXColor4u8(0, 0, 0, (alpha & 0xFF));
+GXWGFifo.f32=center+(f32)(outer*sc.c);
+GXWGFifo.f32=y2;
+GXWGFifo.f32=0.0f;
+GXColor4u8(0, 0, 0, (endalpha & 0xFF));
 }
 fn_80074788(0);fn_80073898(0);fn_80073C6C(0);
 }
-#undef WGPIPE
 /* fzgx:end fn_1_62360 */
 
 /* fzgx:begin fn_1_62794 */
@@ -8676,7 +8484,7 @@ void fn_1_635BC(Fn1635BCEffect *e) {
     f32 scale;
 
     flags = fn_1_864E8(e->id);
-    /* WARNING: compiler-diff device, not original code: retail li r0,19; rlwnm. comes only from the intrinsic; every shift/mask/rotate spelling folds to rlwinm (153 words) */
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (((flags & 0x8) || (flags & 0x20000)) && PPC_RLWNM(e->flags, 19, 31, 31)) {
         e->timer++;
     } else {
@@ -8755,15 +8563,7 @@ void fn_1_63858(struct fn_1_63858_Object *object) {
 
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
-/* fzgx-allow: S2 keeps the verified access order */
-
-/* WARNING: compiler-diff device, not original code: assigning the LC base through a pointer keeps it a named web in r25; a plain assignment gives r31 (32 words) */
-static inline void fn_1_638E8_locked_cache(f32 **ptr) {
-    *ptr = (f32 *)LC_BASE;
-}
-
 void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
-    f32 *locked_ptr;
     u32 v33;
     s16 v2;
     Fn183D28Vec3 *v52;
@@ -8892,7 +8692,6 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         v54 = v30 + v51;
         v55 = v44 * (v53 * (v31 + (v49 / v47)));
         v55 = v55 * (v31 - (v35 / *(u32 *)(v0 + 20)));
-        fn_1_638E8_locked_cache(&locked_ptr);
         if ((u8)v1 != 0) {
             v54 *= 0.4f;
             v55 *= 1.5f;
@@ -8928,9 +8727,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         loc_38.color[2] = loc_8;
         loc_14 = *(Fn183D28Vec3 *)v52;
         lbl_8006D7B0();
-        locked_ptr[3] = loc_14.x;
-        locked_ptr[7] = loc_14.y;
-        locked_ptr[11] = loc_14.z;
+        mathutil_mtxA_set_translate((Vec3 *)&loc_14);
         if (fn_1_54E34((void *)(v42 + 8), v54) != 0) {
             f32 x = loc_14.x;
             f32 y = loc_14.y;
@@ -9552,13 +9349,6 @@ static inline void advance_particle654B0(Particle654B0 *p)
 
 }
 
-/* WARNING: compiler-diff device, not original code: private copy of fn_1_584AC (a call to it: 90 words) */
-static inline u32 random_bits654B0(void)
-{
-    /* fzgx-allow: shared generator accesses retain their ordering. */
-    return ((lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 12345) >> 16) & 0x7FFFu;
-}
-
 static inline f32 random_float654B0(f32 bits)
 {
     return bits / 32767.0f;
@@ -9570,7 +9360,7 @@ void fn_1_654B0(Particle654B0 *p)
     f32 fade;
 
     advance_particle654B0(p);
-    v = 0.8f + (f32)(0.2f * random_float654B0(random_bits654B0()));
+    v = 0.8f + (f32)(0.2f * random_float654B0(effect_rand_step()));
     p->r = 255.0f * (0.5f * (1.0f + v)) / 255.0f;
     p->g = 136.0f * v / 255.0f;
     p->b = 0.0f;
@@ -9931,7 +9721,7 @@ void fn_1_662D4(void) {
 
 /* end game/main_rel/car_types.h */
 
-/* WARNING: compiler-diff device, not original code: private copy of fn_1_584AC (a call to it: 158 words) */
+/* WARNING: compiler-diff device, not original code: private copy of fn_1_584AC (a call to it: 158 words; effect_rand_step: 141, the third aux sample's conversion is scheduled above the aux.y store) */
 static inline u16 effect_rand(void) {
     lbl_1_data_1D628 = lbl_1_data_1D628 * 1103515245 + 12345;
     return (lbl_1_data_1D628 >> 16) & 0x7FFF;
@@ -9946,40 +9736,17 @@ static inline s32 effect_rand2(void) {
 
 #define effect_random2() ((f32)effect_rand2() / 32767.0f)
 
-static inline void effect_cross_store(const Fn183D28Vec3 *a, const Fn183D28Vec3 *b, Fn183D28Vec3 *out) {
-    f32 ax, ay, az;
-    f32 x, y, z;
-    ay = a->y;
-    az = a->z;
-    ax = a->x;
-    x = (ay * b->z);
-    y = (az * b->x);
-    z = (ax * b->y);
-    x = x - az * b->y;
-    y = y - ax * b->z;
-    z = z - ay * b->x;
-    /* The cross-product intermediate is materialized in the retail frame. */
-    out->x = x;
-    /* Materialize the cross-product y component. */
-    out->y = y;
-    /* Materialize the cross-product z component. */
-    /* WARNING: compiler-diff device, not original code: volatile store keeps the cross product in its frame slot (362 words without) */
-    *(volatile f32 *)&out->z = z;
-}
 
-#define effect_cross(a, b, out) effect_cross_store(a, b, out)
-
-static inline u32 effect_aux_jitter(Fn183D28Vec3 *v) {
+static inline void effect_aux_jitter(f32 *v) {
     f32 x, y;
-    u32 z;
     x = effect_random();
     y = effect_random();
-    v->x += (f32)(0.25f * (x - 0.5f));
-    /* Materialize the y component before the remaining RNG samples. */
-    /* WARNING: compiler-diff device, not original code: volatile store (141 words without) */
-    *(volatile f32 *)&v->y = v->y + (f32)(0.25f * (f32)(y - 0.5f));
-    z = effect_rand();
-    return z;
+    *v++ += (f32)(0.25f * (x - 0.5f));
+    *v += (f32)(0.25f * (y - 0.5f));
+}
+
+static inline f32 effect_scale(f32 v, f32 k) {
+    return v * k;
 }
 
 static inline f32 effect_size_random(u32 sample) {
@@ -10044,7 +9811,6 @@ void fn_1_662D8(Fn662D8Source *arg0) {
     f32 velocity_factor;
     f32 size_factor;
     f32 random_z, random_y, random_x;
-    f32 random_aux_z;
     Fn662D8Effect effect;
     struct { u32 a[12]; } loc_5C;
     Fn183D28Vec3 loc_50;
@@ -10191,22 +9957,18 @@ void fn_1_662D8(Fn662D8Source *arg0) {
     effect.aux.y = arg0->drift.y;
     effect.aux.z = arg0->drift.z;
     {
-        u32 sample = effect_aux_jitter(&effect.aux);
-        /* WARNING: compiler-diff device, not original code: constant locals keep the x*1.0f and x*0.0f multiplies retail performs; literals fold (8 bytes short) */
-        f32 one = 1.0f;
-        f32 zero = 0.0f;
-        random_aux_z = effect_size_random(sample);
-        effect.aux.z += (f32)(0.25f * (random_aux_z - 0.5f));
+        effect_aux_jitter(&effect.aux.x);
+        effect.aux.z += (f32)(0.25f * (effect_random() - 0.5f));
         v9 = effect_size_random(effect_rand());
         size_factor = 0.8f + (f32)(0.2f * v9);
-        effect.color_x = (255.0f * (0.5f * (1.0f + size_factor))) / 255.0f * one;
+        effect.color_x = effect_scale((255.0f * (0.5f * (1.0f + size_factor))) / 255.0f, 1.0f);
         size_factor = (85.0f * size_factor) / 255.0f;
         effect.color_y = size_factor;
-        effect.color_z = size_factor * zero;
+        effect.color_z = effect_scale(size_factor, 0.0f);
     }
 
     {
-        effect_cross(&arg0->drift, &effect.aux, &loc_14);
+        mathutil_vec_cross_prod((Vec3 *)&arg0->drift, (Vec3 *)&effect.aux, (Vec3 *)&loc_14);
         effect.direction.x = loc_14.x + (f32)(0.4f * (f32)(effect_random() - 0.5f));
         effect.direction.y = loc_14.y + (f32)(0.4f * (f32)(effect_random() - 0.5f));
         effect.direction.z = loc_14.z + (f32)(0.4f * (f32)(effect_random() - 0.5f));
@@ -10219,7 +9981,6 @@ void fn_1_662D8(Fn662D8Source *arg0) {
 #undef GAME_MAIN_REL_CAR_TYPES_H
 #undef effect_random
 #undef effect_random2
-#undef effect_cross
 #undef unk_28
 #undef unk_2C
 #undef drift

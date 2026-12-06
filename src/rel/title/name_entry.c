@@ -2,6 +2,7 @@
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
+#include "rel/main_rel/task.h"
 
 typedef unsigned long size_t;
 
@@ -65,7 +66,6 @@ extern size_t strlen(const char *);
 extern int sprintf(char *, const char *, ...);
 extern void *memset(void *, int, u32);
 extern void *fn_1_45D0(u32, u32, const char *, u32);
-extern s32 fn_1_3F8C(u32, u32, u32, u32);
 extern void fn_1_435C(u32);
 extern void fn_1_A2D84(u32);
 extern void fn_1_46B4(u32, u32, const char *, int);
@@ -282,90 +282,23 @@ p->unk_1--;
 /* fzgx:end fn_8_D630 */
 
 /* fzgx:begin fn_8_DD64 */
+/* One line of letters on the screen (one per alphabet page), created in fn_8_F9E4. */
+typedef struct NameEntryLine {
+    u8 page;
+    s8 offset_x;
+    u8 cursor;
+    u8 pad_3;
+    u16 y;
+    f32 scale;
+} NameEntryLine;
 
-
-
-
-/* lbl_4_bss_5680: .bss size 0x4, referenced by 8 functions, shape {'object': 112, 'pointer': 28} */
-typedef struct {
-u32 unk_0; /* 11 loads, 6 stores */
-u32 unk_4; /* 1 loads, 1 stores */
-u32 unk_8; /* 4 loads, 1 stores */
-u8 unk_C; /* 8 loads, 1 stores */
-u8 unk_D; /* 5 loads, 4 stores */
-u8 unk_E; /* 10 loads, 3 stores */
-u8 unk_F; /* 3 loads, 12 stores */
-u8 unk_10; /* 1 loads, 0 stores */
-u8 unk_11; /* 2 loads, 1 stores */
-u16 unk_12; /* 3 loads, 3 stores */
-u8 unk_14; /* 2 loads, 2 stores */
-u8 unk_15; /* 2 loads, 2 stores */
-u8 unk_16; /* 2 loads, 2 stores */
-u8 unk_17; /* 2 loads, 2 stores */
-u32 unk_18; /* 1 loads, 1 stores */
-u32 unk_1C; /* 1 loads, 1 stores */
-u32 unk_20; /* 3 loads, 2 stores */
-u8 pad_24[0x4];
-u8 unk_28; /* 1 loads, 0 stores */
-u8 pad_29[0xD];
-u8 unk_36; /* 2 loads, 1 stores */
-u8 unk_37; /* 0 loads, 1 stores */
-u8 pad_38[0x2];
-u8 unk_3A; /* 2 loads, 2 stores */
-u8 unk_3B; /* 5 loads, 2 stores */
-u32 unk_3C; /* 4 loads, 2 stores */
-} fn_8_DD64_Obj_4_bss_5680_Target;
-
-
-
-/* lbl_4_data_2F78: .data size 0xA0, referenced by 5 functions, shape {} */
-
-/* lbl_4_bss_5684: .bss size 0x1, referenced by 3 functions, shape {'object': 3} */
-
-struct fn_8_DD64_lbl_801A63D0 {
-u32 unk_0;
-};
-struct fn_8_DD64_lbl_8_rodata_408 {
-u8 pad_0[0x6F0];
-f64 unk_6F0;
-f64 unk_6F8;
-f32 unk_700;
-f32 unk_704;
-f32 unk_708;
-u32 unk_70C;
-u32 unk_710;
-u32 unk_714;
-u32 unk_718;
-u32 unk_71C;
-u32 unk_720;
-f32 unk_724;
-f32 unk_728;
-u8 pad_72C[0x4];
-f64 unk_730;
-f64 unk_738;
-f32 unk_740;
-u8 pad_744[0x4];
-f64 unk_748;
-f32 unk_750;
-f32 unk_754;
-};
-extern char * strncat(char *, const char *, size_t);
-extern struct fn_8_DD64_lbl_801A63D0 lbl_801A63D0;
-
-
-typedef NameEntryRGBA Sig_fn_800081C8_Color;
-extern u32 fn_800081C8(Sig_fn_800081C8_Color, Sig_fn_800081C8_Color, f32);
-
-
-extern u8 * strstr(u8 *, const u8 *);
-
-
-
-
-
-
+extern char *lbl_801A63D0;
+extern char *strncat(char *, const char *, size_t);
+extern char *strstr(const char *, const char *);
+extern u32 fn_800081C8(NameEntryRGBA, NameEntryRGBA, f32);
 extern void fn_1_4954C(f32);
 extern void fn_1_4966C(f32, f32);
+
 static f32 name_entry_glyph_size(s32 index) {
     switch (index) {
     case 0:
@@ -377,295 +310,150 @@ static f32 name_entry_glyph_size(s32 index) {
     }
 }
 
-/* Carried from main: this function matches only with the optimizer settings below. */
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
-#pragma opt_loop_invariants off
-void fn_8_DD64(u32 arg0) {
-u8 *p_lbl_1_rodata_26F8;
-u32 v0;
-s32 v1;
-s32 v2;
-s32 state_value;
-s32 cursor_next;
-s32 v3;
-u32 v4;
-f32 v5;
-f64 v6;
-f32 v7;
-struct OptionNameEntry { u16 cursor, length; char *chars; u8 pad[12]; } *v8;
-u32 v9;
-s32 v10;
-u32 v12;
-u32 v13;
-u32 v14;
-s32 v15;
-f32 v16;
-u16 v17;
-f64 v18;
-u32 v19;
-u8 * v20;
-u32 v21;
-u32 v22;
-f64 v23;
-f32 v24;
-f64 v25;
-f32 v26;
-f32 v27;
-struct { u32 a[22]; } loc_18;
-Sig_fn_800081C8_Color loc_14;
-Sig_fn_800081C8_Color loc_10;
-Sig_fn_800081C8_Color loc_C;
-u32 lab_t0;
-u32 lab_t1;
-fn_800793D4((void *)lbl_801A63D0.unk_0, 0, 1024);
-v0 = lbl_801A63D0.unk_0;
-if ((*(u8 *)&lbl_8_bss_554) != 0) {
-v2 = (s32)(arg0);
-v1 = (u32)&(*(u32 *)&lbl_801A6410);
-v3 = (u32)"name_entry.c";
-v1 = *(u32 *)((u8 *)v1);
-v4 = 465;
-fn_1_46B4(v1, v2, (const char *)v3, v4);
-v1 = fn_1_4060();
-} else {
-v1 = fn_1_49410();
-v1 = 42;
-fn_1_494DC(v1);
-v1 = 9;
-fn_1_495C8(v1);
-fn_1_4966C(12.0f, 0.0f);
-v1 = (*(fn_8_DD64_Obj_4_bss_5680_Target * *)&lbl_8_bss_550)->unk_3C;
-v8 = (struct OptionNameEntry *)v1 + *(u8 *)arg0;
-v19 = v8->cursor;
-v3 = (v19 - 10);
-v1 = (v19 + 11);
-if (v3 >= 0 && (s32)(v19 + 11) <= (s32)v8->length) {
-v2 = (s32)((u32)v8->chars);
-v1 = v0;
-v9 = (v3 << 1);
-v3 = 42;
-{ s32 __reg_value_v2 = (v2 + v9); v2 = __reg_value_v2; }
-v1 = (u32)strncpy((char *)v1, (const char *)v2, v3);
-} else if (v19 < 10) {
-v10 = v19 - 10;
-v10 = v8->length + v10;
-if (v10 < 0) {
-v2 = (s32)((u32)v8->chars);
-v1 = v0;
-{ s32 __reg_value_v2 = (v2 + (v19 << 1)); v2 = __reg_value_v2; }
-lab_t0 = v1;
-lab_t1 = v2;
-v1 = (u32)strcpy((char *)lab_t0, (const char *)lab_t1);
-{ s32 __reg_value_v2 = (u32)v8->chars; v2 = __reg_value_v2; }
-v1 = v0;
-v1 = (u32)strcat((char *)v1, (const char *)v2);
-{ s32 __reg_value_v2 = (u32)v8->chars; v2 = __reg_value_v2; }
-v1 = v0;
-v3 = ((v10 + 10) << 1);
-v1 = (u32)strncat((char *)v1, (const char *)v2, v3);
-} else {
-v2 = (s32)((u32)v8->chars);
-v1 = v0;
-{ s32 __reg_value_v2 = (v2 + (v10 << 1)); v2 = __reg_value_v2; }
-lab_t0 = v1;
-lab_t1 = v2;
-v1 = (u32)strcpy((char *)lab_t0, (const char *)lab_t1);
-v1 = v8->cursor;
-v10 = (v1 + 11);
-if ((s32)v10 > (s32)v8->length) {
-v2 = (s32)((u32)v8->chars);
-v1 = v0;
-v1 = (u32)strcat((char *)v1, (const char *)v2);
-v1 = v0;
-{ s32 __reg_value_v2 = (u32)v8->chars; v2 = __reg_value_v2; }
-v3 = ((v10 - v8->length) << 1);
-v1 = (u32)strncat((char *)v1, (const char *)v2, v3);
-} else {
-v2 = (s32)((u32)v8->chars);
-v1 = v0;
-v3 = (v10 << 1);
-v1 = (u32)strncat((char *)v1, (const char *)v2, v3);
+/* Draws one line of the letter strip: 21 letters centred on the page's cursor. */
+void fn_8_DD64(NameEntryLine *line) {
+    NameEntryAlphabet *alphabet;
+    char *text;
+    s32 target_y;
+    char *mark;
+    s32 end;
+    s32 diff;
+    s32 offset;
+    s32 sign;
+    f64 step;
+    f32 size;
+    char *left;
+    char *right;
+    NameEntryRGBA color;
+    FontDrawPacket packet;
+
+    fn_800793D4(lbl_801A63D0, 0, 1024);
+    text = lbl_801A63D0;
+    if (lbl_8_bss_554 != 0) {
+        fn_1_46B4(lbl_801A6410, (u32)line, "name_entry.c", 465);
+        fn_1_4060();
+        return;
+    }
+    fn_1_49410();
+    fn_1_494DC(42);
+    fn_1_495C8(9);
+    fn_1_4966C(12.0f, 0.0f);
+    alphabet = &((NameEntryAlphabet *)lbl_8_bss_550->unk_3C)[line->page];
+    if (alphabet->selected_character - 10 >= 0 && alphabet->selected_character + 11 <= alphabet->reserved) {
+        strncpy(text, alphabet->capital + (alphabet->selected_character - 10) * 2, 42);
+    } else if (alphabet->selected_character < 10) {
+        end = alphabet->reserved + alphabet->selected_character - 10;
+        if (end < 0) {
+            strcpy(text, alphabet->capital + alphabet->selected_character * 2);
+            strcat(text, alphabet->capital);
+            strncat(text, alphabet->capital, (end + 10) * 2);
+        } else {
+            strcpy(text, alphabet->capital + end * 2);
+            end = alphabet->selected_character + 11;
+            if (end > alphabet->reserved) {
+                strcat(text, alphabet->capital);
+                strncat(text, alphabet->capital, (end - alphabet->reserved) * 2);
+            } else {
+                strncat(text, alphabet->capital, end * 2);
+            }
+        }
+    } else {
+        strcpy(text, alphabet->capital + (alphabet->selected_character - 10) * 2);
+        strncat(text, alphabet->capital, (alphabet->selected_character + 11 - alphabet->reserved) * 2);
+    }
+    if (line->page == lbl_8_bss_550->unk_D) {
+        left = lbl_801A63D0 + 44;
+        right = lbl_801A63D0 + 88;
+        strncpy(left, text + 6, 14);
+        strncpy(right, text + 22, 14);
+        sprintf(text, "%s\x81@\x81@\x81@%s", left, right);
+    }
+    diff = line->page - lbl_8_bss_550->unk_D;
+    if (diff < 0) {
+        diff += 4;
+    }
+    switch (diff) {
+    case 0: {
+        NameEntryRGBA white = {255, 255, 255, 0};
+        target_y = 178;
+        size = name_entry_glyph_size(0);
+        color = white;
+        break;
+    }
+    case 1: {
+        NameEntryRGBA cyan = {0, 255, 255, 0};
+        target_y = 276;
+        size = name_entry_glyph_size(1);
+        color = cyan;
+        break;
+    }
+    case 2: {
+        NameEntryRGBA cyan = {0, 255, 255, 0};
+        target_y = 313;
+        size = name_entry_glyph_size(2);
+        color = cyan;
+        break;
+    }
+    case 3: {
+        NameEntryRGBA cyan = {0, 255, 255, 0};
+        target_y = 84;
+        size = name_entry_glyph_size(1);
+        color = cyan;
+        break;
+    }
+    }
+    diff = target_y - line->y;
+    step = 0.2 * diff;
+    if ((s32)step != 0) {
+        line->y = line->y + step;
+    } else {
+        line->y += fn_4_ADF4_sign(diff);
+    }
+    line->scale += 0.2 * (size - line->scale);
+    if (line->cursor + 1 == alphabet->selected_character || line->cursor - 1 > alphabet->selected_character) {
+        line->offset_x = 36;
+    } else if (line->cursor - 1 == alphabet->selected_character || line->cursor + 1 < alphabet->selected_character) {
+        line->offset_x = -36;
+    }
+    diff = -line->offset_x;
+    step = 0.2 * diff;
+    if ((s32)step != 0) {
+        line->offset_x = line->offset_x + step;
+    } else {
+        line->offset_x += fn_4_ADF4_sign(diff);
+    }
+    line->cursor = alphabet->selected_character;
+    mark = strstr(text, "\x81\xe8");
+    while (mark != NULL) {
+        offset = (mark - text) / 2 - (strlen(text) - 1) / 4;
+        packet = lbl_1_rodata_26F8;
+        packet.image = 0x8F0E;
+        packet.x = (f32)(line->offset_x + 320) + (f32)offset * line->scale;
+        if (__abs(offset) > 0) {
+            sign = 1;
+            if (offset < 0) {
+                sign = -1;
+            }
+            packet.x += 12.0 * (sign * __abs(offset));
+        }
+        packet.y = line->y;
+        packet.z = 10.1f;
+        packet.flags = 10;
+        packet.scale_x = packet.scale_y = line->scale / 24.0;
+        {
+            NameEntryRGBA black = {0, 0, 0, 255};
+            NameEntryRGBA white = {255, 255, 255, 255};
+            *(u32 *)packet.color = fn_800081C8(black, white, 1.0f);
+        }
+        fn_1_4F734(&packet);
+        mark = strstr(mark + 2, "\x81\xe8");
+    }
+    fn_1_496FC(line->offset_x + 320, line->y);
+    fn_1_4955C(line->scale / 24.0, line->scale / 24.0);
+    fn_1_49514(color);
+    fn_1_4954C(10.0f);
+    fn_1_4A0D8(text);
 }
-}
-} else {
-v2 = (s32)((u32)v8->chars);
-v1 = v0;
-{ s32 __reg_value_v2 = (v2 + (v3 << 1)); v2 = __reg_value_v2; }
-lab_t0 = v1;
-lab_t1 = v2;
-v1 = (u32)strcpy((char *)lab_t0, (const char *)lab_t1);
-{ s32 __reg_value_v2 = v8->cursor; v2 = __reg_value_v2; }
-v1 = v0;
-v3 = v8->length;
-v12 = (v2 + 11);
-{ s32 __reg_value_v2 = (u32)v8->chars; v2 = __reg_value_v2; }
-v3 = ((v12 - v3) << 1);
-v1 = (u32)strncat((char *)v1, (const char *)v2, v3);
-}
-v2 = (s32)(*(u8 *)((u8 *)arg0));
-v1 = (u32)(*(fn_8_DD64_Obj_4_bss_5680_Target * *)&lbl_8_bss_550);
-if ((u32)v2 == *(u8 *)((u8 *)v1 + 13)) {
-u32 b14;
-v2 = (s32)((v0 + 6));
-v1 = (u32)&lbl_801A63D0;
-v3 = 14;
-v1 = *(u32 *)((u8 *)v1);
-v10 = (v1 + 44);
-b14 = (v1 + 88);
-v1 = v10;
-v1 = (u32)strncpy((char *)v1, (const char *)v2, v3);
-v1 = b14;
-{ s32 __reg_value_v2 = (v0 + 22); v2 = __reg_value_v2; }
-v3 = 14;
-v1 = (u32)strncpy((char *)v1, (const char *)v2, v3);
-v1 = v0;
-v3 = v10;
-v4 = b14;
-{ s32 __reg_value_v2 = (u32)"%s\x81@\x81@\x81@%s"; v2 = __reg_value_v2; }
-v1 = sprintf((char *)v1, (const char *)(u32)v2, v3, v4);
-}
-v1 = (u32)(*(fn_8_DD64_Obj_4_bss_5680_Target * *)&lbl_8_bss_550);
-v1 = *(u8 *)((u8 *)v1 + 13);
-v1 = (*(u8 *)((u8 *)arg0) - v1);
-if (v1 < 0) {
-v1 += 4;
-}
-switch (v1) {
-case 0:
-v15 = 178;
-v16 = name_entry_glyph_size(0);
-{ Sig_fn_800081C8_Color color0 = {255, 255, 255, 0}; loc_14 = color0; }
-break;
-case 1:
-v15 = 276;
-v16 = name_entry_glyph_size(1);
-{ Sig_fn_800081C8_Color color1 = {0, 255, 255, 0}; loc_14 = color1; }
-break;
-case 2:
-v15 = 313;
-v16 = name_entry_glyph_size(2);
-{ Sig_fn_800081C8_Color color2 = {0, 255, 255, 0}; loc_14 = color2; }
-break;
-case 3:
-v15 = 84;
-v16 = name_entry_glyph_size(1);
-{ Sig_fn_800081C8_Color color3 = {0, 255, 255, 0}; loc_14 = color3; }
-}
-state_value = *(u16 *)((u8 *)arg0 + 4);
-v3 = v15 - state_value;
-v6 = 0.2 * (f64)v3;
-if ((s32)v6 != 0) {
-*(u16 *)((u8 *)arg0 + 4) = (s32)((f64)(u32)state_value + v6);
-} else {
-if (v3 < 0) {
-v1 = -1;
-} else {
-v1 = v3 > 0;
-}
-*(u16 *)((u8 *)arg0 + 4) += v1;
-}
-v7 = *(f32 *)((u8 *)arg0 + 8);
-v6 = 0.2;
-*(f32 *)((u8 *)arg0 + 8) = v7 + v6 * (v16 - v7);
-v1 = *(u8 *)((u8 *)arg0 + 2);
-v13 = v8->cursor;
-state_value = v1 + 1;
-if (state_value == (s32)v13 || --v1 > (s32)v13) {
-*(u8 *)((u8 *)arg0 + 1) = 36;
-} else if (v1 == (s32)v13 || state_value < (s32)v13) {
-*(s8 *)((u8 *)arg0 + 1) = -36;
-}
-v2 = (s8)*(u8 *)((u8 *)arg0 + 1);
-v3 = -v2;
-v6 = 0.2 * (f64)v3;
-if ((s32)v6 != 0) {
-*(u8 *)((u8 *)arg0 + 1) = (s32)((f64)v2 + v6);
-} else {
-if (v3 < 0) {
-v1 = -1;
-} else {
-v1 = v3 > 0;
-}
-*(u8 *)((u8 *)arg0 + 1) += v1;
-}
-v1 = v0;
-v2 = (u32)"\x81\xe8";
-*(u8 *)((u8 *)arg0 + 2) = v8->cursor;
-v1 = (u32)strstr((u8 *)v1, (const u8 *)v2);
-p_lbl_1_rodata_26F8 = (*(u8 (*)[])&lbl_1_rodata_26F8);
-v15 = 0x10000 - 28914;
-v20 = (u8 *)v1;
-v24 = 10.1f;
-v25 = 24.0;
-while (v20 != 0) {
-v1 = strlen((const char *)v0);
-state_value = v20 - (u8 *)v0;
-v3 = v1 - 1;
-v1 = (u32)state_value >> 31;
-v1 = v1 + state_value;
-state_value = (u32)v3 >> 2;
-v1 >>= 1;
-v3 = (u32)&loc_14;
-v2 = v1 - state_value;
-state_value = (u32)p_lbl_1_rodata_26F8 - 4;
-for (v21 = 11; v21 != 0; v21--) {
-v1 = *(u32 *)((u8 *)state_value + 4);
-v22 = *(u32 *)((u8 *)state_value + 8);
-state_value += 8;
-*(u32 *)((u8 *)v3 + 4) = v1;
-*(u32 *)((u8 *)v3 + 8) = v22;
-v3 += 8;
-}
-loc_18.a[0] = v15;
-v3 = *(u8 *)((u8 *)arg0 + 1);
-v1 = (s8)v3;
-v26 = (f32)(s32)v2 * *(f32 *)((u8 *)arg0 + 8);
-v5 = (f32)(v1 + 320);
-*(f32 *)((u8 *)&loc_18 + 4) = v5 + v26;
-if (PPC_ABS((s32)v2) > 0) {
-v3 = 1;
-if ((s32)v2 < 0) v3 = -1;
-state_value = (s32)v2 >> 31;
-v1 = state_value ^ (s32)v2;
-v1 -= state_value;
-v6 = 12.0;
-v7 = *(f32 *)((u8 *)&loc_18 + 4);
-*(f32 *)((u8 *)&loc_18 + 4) = v7 + v6 * (v3 * v1);
-}
-*(f32 *)((u8 *)&loc_18 + 8) = (f32)(u32)*(u16 *)((u8 *)arg0 + 4);
-*(f32 *)((u8 *)&loc_18 + 12) = v24;
-loc_18.a[12] = 10;
-v5 = 1.0f;
-v27 = *(f32 *)((u8 *)arg0 + 8) / v25;
-*(f32 *)((u8 *)&loc_18 + 20) = v27;
-*(f32 *)((u8 *)&loc_18 + 16) = v27;
-{
-Sig_fn_800081C8_Color black = {0, 0, 0, 255};
-Sig_fn_800081C8_Color white = {255, 255, 255, 255};
-loc_10 = black;
-loc_C = white;
-v1 = fn_800081C8(loc_10, loc_C, v5);
-}
-loc_18.a[14] = v1;
-fn_1_4F734((FontDrawPacket *)&loc_18);
-v20 = strstr(v20 + 2, (const u8 *)"\x81\xe8");
-}
-v2 = (s8)*(u8 *)((u8 *)arg0 + 1);
-v2 += 320;
-v5 = (f32)v2;
-v6 = (f32)(u32)*(u16 *)((u8 *)arg0 + 4);
-fn_1_496FC(v5, v6);
-v18 = *(f32 *)((u8 *)arg0 + 8) / 24.0;
-fn_1_4955C(v18, v18);
-fn_1_49514(loc_14);
-fn_1_4954C(10.0f);
-fn_1_4A0D8((const char *)v0);
-}
-}
-#pragma opt_loop_invariants reset
-#pragma opt_lifetimes reset
-#pragma opt_common_subs reset
 /* fzgx:end fn_8_DD64 */
 
 /* fzgx:begin fn_8_E440 */
@@ -933,7 +721,7 @@ rp = fn_1_45D0(lbl_801A6410, 0x12, "name_entry.c", 0xd4);
 *(MenuColor *)((u8 *)rp + 0xd) = v68;
 *(u8 *)((u8 *)rp + 0xc) = cnt;
 fn_1_435C(lbl_8_bss_550->unk_8);
-fn_1_3F8C((u32)"name_entry_fixed_letter", (u32)fn_8_D630, (u32)rp, 0xb);
+fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)fn_8_D630, rp, 0xb);
 }
 if (flB != 0) {
 lbl_8_bss_550->unk_20 |= ((u32)0x80000000 >> cnt);
@@ -1293,7 +1081,7 @@ static void name_entry_add_letter(u8 index, const u8 *ch, NameEntryRGBA color) {
     e->name[1] = ch[1];
     e->color = color;
     e->unk_C = index;
-    fn_1_3F8C((u32)"name_entry_fixed_letter", (u32)fn_8_D630, (u32)e, 0xB);
+    fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)fn_8_D630, e, 0xB);
 }
 
 /* Gives an empty name the default name and creates its letter objects. */
@@ -1323,7 +1111,6 @@ static void name_entry_set_default_name(void) {
 }
 extern void *fn_1_45D0(u32, u32, const char *, u32);
 extern void fn_1_435C(u32);
-extern s32 fn_1_3F8C(u32, u32, u32, u32);
 extern void fn_1_47F74(s32);
 extern void fn_1_411A4(u32);
 extern void fn_8_DD64();
@@ -1355,19 +1142,16 @@ f32 unk_700;
 f32 unk_704;
 f32 unk_708;
 } RData;
-/* Carried from main: this function matches only with the optimizer settings below. */
-#pragma opt_loop_invariants off
 void fn_8_F9E4(u32 arg0, u32 arg1, u8 arg2) {
 Node *n;
 u32 i;
-struct { u32 value; } j;
 u16 *clear;
 lbl_8_bss_550 = (Obj_4_bss_5680_Target *)fn_1_45D0(lbl_801A6410, 0x40, "name_entry.c", VERSION_SELECT(0x4EF, 0x553, 0x4ED));
 fn_800793D4(lbl_8_bss_550, 0, 0x40);
 lbl_8_bss_550->unk_4 = arg0;
 lbl_8_bss_550->unk_8 = arg1;
 fn_1_435C(arg0);
-lbl_8_bss_550->unk_18 = fn_1_3F8C((u32)"name_entry_main", (u32)fn_8_E440, 0, 0xa);
+lbl_8_bss_550->unk_18 = fn_1_3F8C("name_entry_main", (TaskCallback)fn_8_E440, 0, 0xa);
 fn_1_47F74(0x8f);
 if (lbl_1_bss_960 != 1) {
 fn_1_47F74(0x9a);
@@ -1375,7 +1159,7 @@ fn_1_47F74(0x9e);
 fn_1_411A4(1);
 }
 fn_1_435C(arg1);
-lbl_8_bss_550->unk_1C = fn_1_3F8C((u32)"name_entry_disp_main", (u32)fn_8_EFA4, 0, 0xa);
+lbl_8_bss_550->unk_1C = fn_1_3F8C("name_entry_disp_main", (TaskCallback)fn_8_EFA4, 0, 0xa);
 if (lbl_801A66B4 == 5) {
 lbl_8_bss_550->unk_3C = (u32)lbl_8_data_A1E8;
 lbl_8_bss_550->unk_3B = 4;
@@ -1406,22 +1190,21 @@ n->unk_4 = 0x54;
 n->unk_8.f = (24.0f);
 break;
 }
-fn_1_3F8C((u32)"name_entry_line", (u32)fn_8_DD64, (u32)n, 0xb);
+fn_1_3F8C("name_entry_line", (TaskCallback)fn_8_DD64, n, 0xb);
 i++;
 }
 lbl_8_bss_550->unk_C = arg2;
-j.value = 0;
+i = 0;
 clear = (u16 *)lbl_8_bss_550->unk_3C;
-while (j.value < lbl_8_bss_550->unk_3B) {
+while (i < lbl_8_bss_550->unk_3B) {
 *clear = 0;
-j.value++;
+i++;
 }
 lbl_8_bss_550->unk_12 = 0x62;
 fn_1_A2D84(0xa9100000U);
 lbl_8_bss_554 = 0;
 lbl_8_bss_555 = 0;
 }
-#pragma opt_loop_invariants reset
 /* fzgx:end fn_8_F9E4 */
 
 /* fzgx:begin fn_8_FC5C */
@@ -1483,8 +1266,6 @@ typedef struct {
 } Entry_4_D420;
 typedef struct { u32 v; } Word;
 
-/* Carried from main: this function matches only with the optimizer settings below. */
-#pragma opt_loop_invariants off
 s32 fn_8_FC5C(void) {
     s32 bit;
     s32 res;
@@ -1530,7 +1311,6 @@ s32 fn_8_FC5C(void) {
     return res;
 }
 
-#pragma opt_loop_invariants reset
 /* fzgx:end fn_8_FC5C */
 
 /* fzgx:begin fn_8_FF9C */

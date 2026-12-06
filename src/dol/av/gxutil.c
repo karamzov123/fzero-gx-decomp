@@ -61,7 +61,7 @@ u32 lbl_8015ACBC[21] __attribute__((aligned(4))) = {
 extern u32 fn_800793D4(void *, u32, u32);
 void fn_800725DC(GXStateColor color);
 void fn_80072614(GXStateColor color);
-extern u32 fn_800377F8(u32, void *, f32, f32);
+extern void fn_800377F8(s32, f32, f32, f32, f32, GXStateColor);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void GXSetProjectionv();
 extern void *memcpy(void *, const void *, u32);
@@ -152,13 +152,9 @@ void fn_80071D30(void) {
 void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2) {
     f32 v0;
     f32 v1;
-    u32 c;
-    u32 b;
     f32 t;
     u32 x;
     u32 w;
-    /* WARNING: compiler-diff device, not original code: loc_8 holds the fog colour word at 8(r1) and the float-to-bits pun at 12(r1); an GXStateColor local plus a union gives 13 instructions of diff (r4/r5 swap in the unk_24 updates) */
-    struct { u32 a[2]; } loc_8;
 
     v0 = lbl_8019E250.unk_4;
     v1 = lbl_8019E250.unk_8;
@@ -169,23 +165,19 @@ void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2) {
         fn_800720B0(0);
         return;
     }
-    c = lbl_8019E250.unk_2C | 1;
     lbl_8019E250.unk_C = arg2;
     lbl_8019E250.unk_10 = arg0;
     lbl_8019E250.unk_14 = arg1;
     lbl_8019E250.unk_18 = v1;
     lbl_8019E250.unk_1C = v0;
     lbl_8019E250.unk_2C = lbl_8019E250.unk_2C | 1;
-    b = *(u32 *)&lbl_8019E250.unk_20;
-    loc_8.a[0] = b;
-    fn_800377F8(arg2, &loc_8, arg0, arg1);
+    fn_800377F8(arg2, arg0, arg1, v0, v1, lbl_8019E250.unk_20);
     if (arg0 == arg1) {
         t = 0.0f;
     } else {
         t = arg0 / (arg1 - arg0);
     }
-    *(f32 *)&loc_8.a[1] = t;
-    x = loc_8.a[1];
+    x = *(u32 *)&t;
     w = (lbl_8019E250.unk_24 & 0xFFFFF800) | ((x >> 12) & 0x7FF);
     lbl_8019E250.unk_24 = w;
     w = (w & 0xFFF807FF) | (((x >> 23) & 0xFF) << 11);
@@ -465,42 +457,31 @@ asm void fn_80072558(void) {
     blr
 }
 
-/* WARNING: compiler-diff device, not original code: without opt_dead_assignments off fn_800725DC and fn_80072614 differ by 5 instructions (lis of the FIFO is hoisted above the early return in retail); GXWGFifo stores, fifo assigned first or at its declaration all give 5 */
-#pragma opt_dead_assignments off
 void fn_800725DC(GXStateColor color) {
-    u32 value;
-    u32 fifo;
-    AvDispState *p;
+    u32 value = *(u32 *)&color;
+    volatile PPCWGPipe *fifo = &GXWGFifo; /* volatile: hardware port */
 
-    p = &lbl_8019E250;
-    value = *(u32 *)&color;
-    fifo = GX_FIFO_BASE;
-    if (*(u32 *)&p->unk_30 == value) {
+    if (*(u32 *)&lbl_8019E250.unk_30 == value) {
         return;
     }
-    *(u32 *)&p->unk_30 = value;
-    *(volatile u8 *)fifo = 16; /* Hardware access must remain ordered. */
-    *(volatile u32 *)fifo = 0x100C; /* Hardware access must remain ordered. */
-    *(volatile u32 *)fifo = value; /* Hardware access must remain ordered. */
+    *(u32 *)&lbl_8019E250.unk_30 = value;
+    fifo->u8 = 0x10;
+    fifo->u32 = 0x100C;
+    fifo->u32 = value;
 }
 
 void fn_80072614(GXStateColor color) {
-    u32 value;
-    u32 fifo;
-    AvDispState *p;
+    u32 value = *(u32 *)&color;
+    volatile PPCWGPipe *fifo = &GXWGFifo; /* volatile: hardware port */
 
-    p = &lbl_8019E250;
-    value = *(u32 *)&color;
-    fifo = GX_FIFO_BASE;
-    if (*(u32 *)&p->unk_34 == value) {
+    if (*(u32 *)&lbl_8019E250.unk_34 == value) {
         return;
     }
-    *(u32 *)&p->unk_34 = value;
-    *(volatile u8 *)fifo = 16; /* Hardware access must remain ordered. */
-    *(volatile u32 *)fifo = 0x100A; /* Hardware access must remain ordered. */
-    *(volatile u32 *)fifo = value; /* Hardware access must remain ordered. */
+    *(u32 *)&lbl_8019E250.unk_34 = value;
+    fifo->u8 = 0x10;
+    fifo->u32 = 0x100A;
+    fifo->u32 = value;
 }
-#pragma opt_dead_assignments reset
 
 void fn_8007264C(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits) {
     AvVertexAttrFormat *entry = lbl_8019E308[format];

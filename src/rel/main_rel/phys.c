@@ -897,8 +897,8 @@ static inline void draw_vec(DCFA4Vec *v, s16 *angles, u8 *pool) {
     y = v->y;
     len = x*x;
     z = v->z;
-    len = __fmadds(y, y, len);
-    len = __fmadds(z, z, len);
+    len += y * y;
+    len += z * z;
     len = lbl_8006D0B4(len);
     if (!(PPC_FABS(len) < *(f64 *)(pool + 0x18))) {
         fn_8006EE70(v, angles);
@@ -1039,13 +1039,15 @@ void fn_1_DD4DC(DDObj *obj) {
     lbl_8006DFE8(&matrix);
     {
         f32 sum;
+        f32 z;
         f32 y;
         f32 x;
         x = obj->v2C.x;
         y = obj->v2C.y;
+        z = obj->v2C.z;
         sum = x * x;
-        sum = __fmadds(y, y, sum);
-        sum = __fmadds(obj->v2C.z, obj->v2C.z, sum);
+        sum += y * y;
+        sum += z * z;
         magnitude = lbl_8006D0B4(sum);
     }
     if (!(PPC_FABS(magnitude) < *(f64 *)((u8 *)pool + 0x18))) {
@@ -1076,13 +1078,15 @@ void fn_1_DD4DC(DDObj *obj) {
     fn_1_56298(pool[8], pool[10], pool[8], pool[8]);
     {
         f32 sum;
+        f32 z;
         f32 y;
         f32 x;
         x = obj->v6C.x;
         y = obj->v6C.y;
+        z = obj->v6C.z;
         sum = x * x;
-        sum = __fmadds(y, y, sum);
-        sum = __fmadds(obj->v6C.z, obj->v6C.z, sum);
+        sum += y * y;
+        sum += z * z;
         magnitude = lbl_8006D0B4(sum);
     }
     if (!(PPC_FABS(magnitude) < *(f64 *)((u8 *)pool + 0x18))) {
@@ -1475,13 +1479,6 @@ typedef struct {
 } Pool;
 
 
-/* opt_common_subs off as in fn_1_DE180, which repeats this code; opt_propagation off keeps the pool pointer
- * in one register from the start, as retail does */
-/* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 10 disassembly lines (bg_for/fn_1_DDF80.c) */
-#pragma opt_common_subs off
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 28 disassembly lines (bg_for/fn_1_DDF80.c) */
-#pragma opt_propagation off
-
 static inline void fn_1_DDF80_cross(fn_1_DDF80_Vec *a, fn_1_DDF80_Vec *b, fn_1_DDF80_Vec *out) {
     f32 ax;
     f32 ay;
@@ -1531,6 +1528,20 @@ static inline f32 fn_1_DDF80_dot(fn_1_DDF80_Vec *a, fn_1_DDF80_Vec *b) {
     return result;
 }
 
+static inline f32 fn_1_DDF80_len_sq(fn_1_DDF80_Vec *v) {
+    f32 result;
+    f32 x;
+    f32 y;
+    f32 z;
+    x = v->x;
+    y = v->y;
+    z = v->z;
+    result = x * x;
+    result += y * y;
+    result += z * z;
+    return result;
+}
+
 /* a helper of its own gives the -1.0 and the final scale retail's register order */
 static inline void fn_1_DDF80_flip(const Pool *pool, fn_1_DDF80_Vec *v) {
     psvec_scale(v, pool->neg_one, v);
@@ -1549,7 +1560,7 @@ void fn_1_DDF80(fn_1_DDF80_Vec *a, fn_1_DDF80_Vec *b, fn_1_DDF80_Vec *along, fn_
     fn_80008BA8(&pos, a, sizeof(fn_1_DDF80_Vec));
     fn_1_DDF80_cross(&pos, b, side);
     fn_1_DDF80_cross(side, b, side);
-    if (fn_1_DDF80_dot(side, side) > pool->zero) {
+    if (fn_1_DDF80_len_sq(side) > pool->zero) {
         lbl_8006D668( (void *)(fn_1_DDF80_Vec *)(side));
     }
     if (!(fn_1_DDF80_dot(&pos, side) > pool->zero)) {
@@ -1558,8 +1569,6 @@ void fn_1_DDF80(fn_1_DDF80_Vec *a, fn_1_DDF80_Vec *b, fn_1_DDF80_Vec *along, fn_
     psvec_scale(side, side_scale * s, side);
 }
 
-#pragma opt_propagation reset
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_DDF80 */
 
 /* fzgx:begin fn_1_DE180 */
@@ -1580,9 +1589,6 @@ typedef struct fn_1_DE180_Obj {
 typedef Pool fn_1_DE180_Pool;
 
 
-/* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 270 disassembly lines (bg_for/fn_1_DDF80.c) */
-#pragma opt_common_subs off
-
 static inline void fn_1_DE180_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
     f32 ay = a->y;
     f32 az = a->z;
@@ -1591,8 +1597,8 @@ static inline void fn_1_DE180_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
     f32 bz = b->z;
     f32 ax = a->x;
     f32 x;
-    f32 z;
     f32 y;
+    f32 z;
     by = b->y;
     y = az * bx;
     y -= ax * bz;
@@ -1629,7 +1635,7 @@ static inline void fn_1_DE180_perp(const fn_1_DE180_Pool *pool, Vec3 *a, Vec3 *b
     Vec3 *n = out;
     fn_1_DE180_cross(a, b, out);
     fn_1_DE180_cross(out, b, out);
-    if (fn_1_DE180_dot(out, out) > pool->zero) {
+    if (fn_1_DDF80_len_sq((fn_1_DDF80_Vec *)out) > pool->zero) {
         lbl_8006D668( (void *)((fn_1_DDF80_Vec *)(Vec3 *)(n)));
     }
 }
@@ -1640,7 +1646,7 @@ static inline BOOL fn_1_DE180_clamp(const fn_1_DE180_Pool *pool, Vec3 *v, f32 r)
         return FALSE;
     }
     p = v;
-    if (fn_1_DE180_dot(v, v) <= r * r) {
+    if (fn_1_DDF80_len_sq((fn_1_DDF80_Vec *)v) <= r * r) {
         fn_80008BEC(p, 0, sizeof(Vec3));
         return TRUE;
     }
@@ -1694,7 +1700,6 @@ void fn_1_DE180(fn_1_DE180_Obj *obj, Vec3 *dir, f32 radius) {
     psvec_scale(&obj->vel, damping, &obj->vel);
 }
 
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_DE180 */
 
 /* fzgx:begin fn_1_DE4B0 */
@@ -1733,61 +1738,8 @@ __declspec(section ".fzgxpool") void fzgx_pool_primer3(void) {
 
 #pragma section RX ".text"
 
-/* the vector helpers of fn_1_DDF80 / fn_1_DE180 in this TU, under the same
- * propagation setting; fn_1_DDF80_cross writes its result through an f32 pointer so a
- * local result stays in memory */
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 108 disassembly lines (bg_for/fn_1_DE4B0.c) */
-#pragma opt_propagation off
 
-static inline void DE4B0_cross(DE4B0Vec *a, DE4B0Vec *b, DE4B0Vec *out) {
-    f32 ax;
-    f32 ay;
-    f32 az;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 *dst = (f32 *)out;
-
-    ay = a->y;
-    bz = b->z;
-    az = a->z;
-    bx = b->x;
-    by = b->y;
-    ax = a->x;
-
-    x = ay * bz;
-    x -= az * by;
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = z;
-}
-
-static inline f32 DE4B0_dot(DE4B0Vec *a, DE4B0Vec *b) {
-    f32 result;
-    f32 ay;
-    f32 az;
-    f32 ax;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    ax = a->x;
-    bx = b->x;
-    ay = a->y;
-    by = b->y;
-    az = a->z;
-    bz = b->z;
-    result = ax * bx;
-    result += ay * by;
-    result += az * bz;
-    return result;
-}
+#include "mathutil_vec_cross_prod.h"
 
 /* a helper of its own gives the -1.0 and the final scale retail's register order (as in fn_1_DDF80) */
 static inline void DE4B0_flip(DE4B0Vec *v) {
@@ -1863,19 +1815,19 @@ void fn_1_DE4B0(DE4B0Obj *obj, DE4B0Vec *dir) {
             lbl_8006E1C0(&obj->vel, velDir);
             lbl_8006E1C0(&up, &up);
             lbl_8006D668( (void *)((fn_1_DDF80_Vec *)(Vec3 *)(&up)));
-            DE4B0_cross(velDir, dir, side);
-            DE4B0_cross(side, dir, normal);
-            d = -DE4B0_dot(normal, base);
-            if (DE4B0_sign((d + DE4B0_dot(normal, top)) * (d + DE4B0_dot(normal, &obj->pos))) > 0) {
+            mathutil_vec_cross_prod(velDir, dir, side);
+            mathutil_vec_cross_prod(side, dir, normal);
+            d = -mathutil_vec_dot_prod(normal, base);
+            if (DE4B0_sign((d + mathutil_vec_dot_prod(normal, top)) * (d + mathutil_vec_dot_prod(normal, &obj->pos))) > 0) {
                 same = 1;
             }
             if (same == 1) {
                 fn_80008BA8(&out, &up, sizeof(DE4B0Vec));
             } else {
-                DE4B0_cross(side, &up, &out);
+                mathutil_vec_cross_prod(side, &up, &out);
                 lbl_8006D668( (void *)((fn_1_DDF80_Vec *)(Vec3 *)(&out)));
             }
-            if (DE4B0_dot(dir, &out) < 0.0f) {
+            if (mathutil_vec_dot_prod(dir, &out) < 0.0f) {
                 DE4B0_flip(&out);
             }
             fn_8006E978( (f32 *)(DE4B0Quat *)(&quat), (Vec3 *)(DE4B0Vec *)(&out), (Vec3 *)(DE4B0Vec *)(dir));
@@ -1890,7 +1842,6 @@ void fn_1_DE4B0(DE4B0Obj *obj, DE4B0Vec *dir) {
     }
 }
 
-#pragma opt_propagation reset
 /* fzgx:end fn_1_DE4B0 */
 
 /* fzgx:begin fn_1_DE9C4 noprologue */
@@ -3007,8 +2958,6 @@ typedef struct {
 } Entry;
 
 
-/* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 30 disassembly lines (bg_for/fn_1_E07B8.c) */
-#pragma opt_common_subs off
 /* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 122 disassembly lines (bg_for/fn_1_E07B8.c) */
 #pragma opt_propagation off
 
@@ -3061,11 +3010,25 @@ static inline f32 fn_1_E07B8_dot(fn_1_E07B8_Vec *a, fn_1_E07B8_Vec *b) {
     return result;
 }
 
+static inline f32 fn_1_E07B8_len_sq(fn_1_E07B8_Vec *v) {
+    f32 result;
+    f32 x;
+    f32 y;
+    f32 z;
+    x = v->x;
+    y = v->y;
+    z = v->z;
+    result = x * x;
+    result += y * y;
+    result += z * z;
+    return result;
+}
+
 static inline void fn_1_E07B8_perp(const f32 *pool, fn_1_E07B8_Vec *a, fn_1_E07B8_Vec *b, fn_1_E07B8_Vec *out) {
     fn_1_E07B8_Vec *n = out;
     fn_1_E07B8_cross(a, b, out);
     fn_1_E07B8_cross(out, b, out);
-    if (fn_1_E07B8_dot(out, out) > pool[8]) {
+    if (fn_1_E07B8_len_sq(out) > pool[8]) {
         lbl_8006D668( (void *)(fn_1_E07B8_Vec *)(n));
     }
 }
@@ -3076,7 +3039,7 @@ static inline BOOL clamp(const f32 *pool, fn_1_E07B8_Vec *v, f32 r) {
         return FALSE;
     }
     p = v;
-    if (fn_1_E07B8_dot(v, v) <= r * r) {
+    if (fn_1_E07B8_len_sq(v) <= r * r) {
         fn_80008BEC(p, 0, sizeof(fn_1_E07B8_Vec));
         return TRUE;
     }
@@ -3231,7 +3194,6 @@ s32 fn_1_E07B8(fn_1_E07B8_Obj *obj) {
 
 #pragma inline_max_size reset
 #pragma opt_propagation reset
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_E07B8 */
 
 /* fzgx:begin fn_1_E1408 */
@@ -6720,28 +6682,12 @@ u32 mask13c;
 /* fzgx:begin fn_1_E594C */
 struct fn_1_E594C_Arg0 {
     u8 pad_0[0x138];
-    u32 unk_138;
-    u32 unk_13C;
+    u64 flags;
 };
 
-#pragma opt_propagation off
-#pragma peephole off
-void fn_1_E594C(struct fn_1_E594C_Arg0 *arg0, u32 arg1, u32 arg2, u32 arg3) {
-    s32 inv2;
-    u32 value138;
-    s32 inv3;
-    u32 value13c;
-
-    value13c = arg0->unk_13C;
-    inv3 = ~arg3;
-    value138 = arg0->unk_138;
-    inv2 = ~arg2;
-    arg0->unk_13C = ((value13c) & inv3);
-    arg0->unk_138 = ((value138) & inv2);
+void fn_1_E594C(struct fn_1_E594C_Arg0 *obj, u64 mask) {
+    obj->flags &= ~mask;
 }
-#pragma peephole reset
-
-#pragma opt_propagation reset
 /* fzgx:end fn_1_E594C */
 
 /* fzgx:begin fn_1_E5970 */
@@ -6816,7 +6762,6 @@ void fn_1_E5AD8(void *base, f32 value) {
 /* fzgx:end fn_1_E5AD8 */
 
 /* fzgx:begin fn_1_E5AE0 */
-#pragma opt_common_subs off
 void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
     u32 flag = ((lbl_1_rodata_6A98)[0]);
     E5AE0Vec o1;
@@ -6831,8 +6776,8 @@ void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
     fn_1_57714(6);
     stepx = w / a;
     stepz = h / b;
-    xpos = lbl_1_rodata_67B4[0] * -w;
-    zpos = lbl_1_rodata_67B4[0] * -h;
+    xpos = 0.5f * -w;
+    zpos = 0.5f * -h;
     cur = xpos;
     for (i = 0; i < a + 1; i++) {
         fn_80008BEC(&o1, (int)(void *)(0), 0xC);
@@ -6855,7 +6800,6 @@ void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
         zpos += stepz;
     }
 }
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_E5AE0 */
 
 /* fzgx:begin fn_1_E5CC4 noprologue */
@@ -9037,9 +8981,15 @@ static const u32 fzgx_pool_rodata_lbl_1_rodata_6780_3A0[16] = {  /* fzgx-allow: 
 #define fzgx_pool_rodata_lbl_1_rodata_6780_3A0 (pool+0x3a0)
 static inline f32 E8938_lensq(E8938Vec *v) {
 f32 mag;
-mag=v->x*v->x;
-mag=__fmadds(v->y,v->y,mag);
-mag=__fmadds(v->z,v->z,mag);
+f32 x;
+f32 y;
+f32 z;
+x=v->x;
+y=v->y;
+z=v->z;
+mag=x*x;
+mag+=y*y;
+mag+=z*z;
 return mag;
 }
 static inline s32 E8938_overlap(E8938Phys *a, E8938Phys *b, u8 *pool) {
@@ -9144,16 +9094,7 @@ fn_1_681C(v2->field475, (u32 *)(void *)(&delta));
 psvec_sub(&p->pos,&delta,&delta);
 delta.y=(*(f32 *)(((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780_20))) ;
 mathutil_mtxA_rotate_x(0x4000);
-{
-f32 x, z, y, mag;
-x=delta.x;
-y=delta.y;
-mag=x*x;
-mag=__fmadds(y,y,mag);
-z=delta.z;
-mag=__fmadds(z,z,mag);
-f=mag;
-}
+f=E8938_lensq(&delta);
 if(((*(f32 *)(((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780_D0))) +size)*((*(f32 *)(((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780_D0))) +size)>=f) {
 if(*(s16 *)((u8 *)game_camera_get()+0xa4)==0) continue;
 fn_80008BA8(&facing,&v2->field1bc,12);

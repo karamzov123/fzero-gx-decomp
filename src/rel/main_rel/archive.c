@@ -565,7 +565,6 @@ static void fn_1_12A4B0_fzgx_bss_layout(void) {
 }
 #pragma section code_type ".text"
 
-#pragma opt_common_subs off
 u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2) {
     extern s32 fn_1_458A0(void *arg0, void *arg1, u32 arg2, u32 arg3);
     extern void *fn_1_45D0(void *arg0, u32 arg1, void *arg2, u32 arg3);
@@ -628,8 +627,8 @@ u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2) {
         tmp = (u32)fn_1_45D0(lbl_801A6410, (aligned + 0x1F) & ~0x1F, strings + 8, 0xF2);
         e = (ArchiveEntry *)(&fzgx_obj_lbl_1_bss_897AC);
         e += fzgx_obj_lbl_1_bss_897A0;
-        *(u32 *)((u8 *)e + 0x68) = tmp;
-        if (fn_1_458A0(arg0, (void *)(*(u32 *)((u8 *)e + 0x68)), aligned, 0) < 0) {
+        e->data = tmp;
+        if (fn_1_458A0(arg0, (void *)e->data, aligned, 0) < 0) {
             OSPanic(strings + 8, 0xF5, strings + 0xF8);
         }
         fn_1_45850(arg0);
@@ -639,7 +638,6 @@ u32 fn_1_12A4B0(void *arg0, s32 arg1, s32 arg2) {
     e_2 += fzgx_obj_lbl_1_bss_897A0;
     return *(u32 *)((u8 *)e_2 + 0x68);
 }
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_12A4B0 */
 
 /* fzgx:begin fn_1_12A6D8 noprologue */
@@ -3323,7 +3321,14 @@ static inline s16 getCount(s16 id) {
     }
 }
 
-#pragma opt_lifetimes off
+static inline void releaseObjects(u8 *strings, Object *objs, s16 n, s32 tracked) {
+    s16 j;
+
+    for (j = 0; j < n; j++) {
+        releaseObject(strings, &objs[j], tracked);
+    }
+}
+
 void fn_1_12DAEC(Object *objs, Object *subObjs, u32 arg2, void *owner, s32 *handles, s32 *subHandles, s32 tracked) {
     struct { Slot *value; } slot;
     s32 *handle;
@@ -3332,9 +3337,8 @@ void fn_1_12DAEC(Object *objs, Object *subObjs, u32 arg2, void *owner, s32 *hand
     Object *subObj;
     s16 i;
     u8 *strings;
-    struct { Object *value; } obj;
     s16 n_2;
-    struct { s16 value; } j;
+    s16 j;
     s16 id;
     s16 n;
     s32 *h;
@@ -3353,17 +3357,13 @@ void fn_1_12DAEC(Object *objs, Object *subObjs, u32 arg2, void *owner, s32 *hand
 
             n = getCount(id);
             h = subHandle;
-            for (j.value = 0; j.value < n; j.value++) {
+            for (j = 0; j < n; j++) {
                 releaseHandle(owner, h);
                 h++;
             }
 
             n_2 = getCount(id);
-            obj.value = subObj;
-            for (j.value = 0; j.value < n_2; j.value++) {
-                releaseObject(strings, obj.value, tracked);
-                obj.value++;
-            }
+            releaseObjects(strings, subObj, n_2, tracked);
         }
         slot.value++;
         handle++;
@@ -3373,7 +3373,6 @@ void fn_1_12DAEC(Object *objs, Object *subObjs, u32 arg2, void *owner, s32 *hand
     }
 }
 
-#pragma opt_lifetimes reset
 /* fzgx:end fn_1_12DAEC */
 
 /* fzgx:begin fn_1_12E0B8 */

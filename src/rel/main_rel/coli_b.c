@@ -6,7 +6,9 @@
 #include "game/vec3.h"
 #include "psvec.h"
 #include "mathutil_mtxA_set_translate.h"
+#include "mathutil_vec_cross_prod.h"
 #include "fpscr_floorf.h"
+#include "psvec_set_xyz.h"
 #include "rel/main_rel/camera.h"
 #include "rel/main_rel/car_test.h"
 
@@ -1007,11 +1009,20 @@ typedef struct Fn_1_2A678_Dest {
     Fn_1_2A678_Values values;
 } Fn_1_2A678_Dest;
 
-/* fn_1_17098 */
-typedef struct Part {
-    u32 flags;
-    u8 pad_4[0x5c - 0x4];
-} Part;
+/* One hover corner: 4 x 0x5C at machine +0x244 (Body.parts, HoverMachine.unk_244) */
+typedef struct HoverCorner {
+    u32 flags;          /* 0x00 ground/air state (0x2 in contact) */
+    u8 pad_4[0x4];
+    Vec3 unk_8;         /* 0x08 */
+    Vec3 unk_14;        /* 0x14 */
+    Vec3 unk_20;       /* 0x20 world position, current */
+    Vec3 unk_2C;   /* 0x2C track normal 1 */
+    Vec3 unk_38;   /* 0x38 track normal 2 */
+    f32 unk_44;          /* 0x44 slope / compression */
+    u8 pad_48[0x4];
+    Vec3 unk_4C;     /* 0x4C suspension force (machine frame) */
+    f32 unk_58;      /* 0x58 suspension magnitude */
+} HoverCorner;
 
 /* fn_1_17098 */
 typedef struct Body {
@@ -1050,7 +1061,7 @@ typedef struct Body {
     u8 pad_208[0x10];
     u32 f218;
     u8 pad_21C[0x28];
-    Part parts[4];       /* 0x244 */
+    HoverCorner parts[4]; /* 0x244 */
     u8 pad_3B4[0xC8];
     u32 f47C;
     u8 pad_480[0x1];
@@ -2229,16 +2240,6 @@ typedef struct {
     StcoliCurveOwner *owner;
 } StcoliDrawEntity;
 
-/* fn_1_21F18 */
-typedef struct {
-    u8 pad_0[0x8];
-    f32 zero;
-    u8 pad_C[0x14];
-    f32 half;
-    u8 pad_24[0x10];
-    f32 neg_half;
-} StcoliPool6C8_21F18;
-
 /* fn_1_2221C */
 typedef struct {
     s32 type;
@@ -2521,7 +2522,6 @@ typedef struct Fn_1_22E8COutput {
 } Fn_1_22E8COutput;
 
 /* fn_1_22F90 */
-typedef struct { u8 pad_0[0x254]; f32 unk_254; u8 pad_258[0xB4]; f32 unk_30C; u8 pad_310[0x2D0]; Mtx unk_5E0; } Sig_fn_1_29968_Owner;
 
 /* fn_1_22F90 */
 typedef struct { unsigned char *field00; unsigned char *field04; unsigned char data[0xb8]; } Sig_fn_1_235C8_Fn_1_235C8;
@@ -3213,25 +3213,6 @@ typedef struct {
 
 /* fn_1_27E34 */
 typedef struct {
-    u8 pad_0[0x47c];
-    u32 f_47c;
-} MgrEntry;
-
-/* fn_1_27E34 */
-typedef struct {
-    u8 pad_0[0x24];
-    u32 f_24;
-    u8 pad_28[0xe4];
-    u32 f_10c;
-    u32 f_110;
-    f32 f_114;
-    u32 f_118;
-    u8 pad_11c[0x5e4];
-    void *f_700;
-} Mgr_27E34;
-
-/* fn_1_27E34 */
-typedef struct {
     u32 flags;
     s16 f_4;
     u8 pad_6[0x1b6];
@@ -3669,12 +3650,6 @@ struct CalcOut {
 /* fn_1_2A694 */
 typedef struct O { u32 flags; s16 id; u8 p[0x46e]; u8 v474; u8 p2[0x23]; u32 field498; Sig_fn_1_2A694_N *field49c; u8 p3[0xec]; u32 field58c; } O;
 
-/* fn_1_2A694 */
-typedef struct R { u8 p[0x160]; u32 flags160; u8 p2[0x1c]; u32 v180; u32 v184; u32 v188; } R;
-
-/* fn_1_2A694 */
-typedef struct P { u32 x; u32 y; } P;
-
 /* fn_1_2A8D0 */
 typedef struct Sig_fn_1_2A694_O_2A8D0 { u32 flags; s16 id; u8 p[0x46e]; s8 v474; u8 p2[0x23]; u32 field498; Sig_fn_1_2A694_N *field49c; u8 p3[0xec]; u32 field58c; } Sig_fn_1_2A694_O_2A8D0;
 
@@ -3716,19 +3691,6 @@ typedef struct fn_1_2ABD4_Node {
     u32 v98;
     u32 v9c;
 } fn_1_2ABD4_Node;
-
-/* fn_1_2AF0C */
-typedef struct HoverCorner {
-    u32 unk_0;          /* 0x00 ground/air state (0x2 in contact) */
-    u8 pad_4[0x1C];
-    Vec3 unk_20;       /* 0x20 world position, current */
-    Vec3 unk_2C;   /* 0x2C track normal 1 */
-    Vec3 unk_38;   /* 0x38 track normal 2 */
-    f32 unk_44;          /* 0x44 slope / compression */
-    u8 pad_48[0x4];
-    Vec3 unk_4C;     /* 0x4C suspension force (machine frame) */
-    f32 unk_58;      /* 0x58 suspension magnitude */
-} HoverCorner;
 
 /* fn_1_2AF0C */
 typedef struct HoverMachine {
@@ -4177,11 +4139,8 @@ typedef struct {
     f32 height;
 } ColiVolume;
 
-/* The collision work area that lbl_801A66CC points to. */
+/* The collision state block of the work area (0x1B0 bytes in); fn_1_14F04 returns its address. */
 typedef struct {
-    u8 pad_0[0xD4];
-    Vec3 delta;
-    u8 pad_e0[0x1B0 - 0xE0];
     f32 radius;
     f32 unk_1B4;
     s32 count;
@@ -4202,6 +4161,14 @@ typedef struct {
     ColiProbe probes[4];
     ColiVolume volumes[4];
     fn_1_1C0D0_Ctx *ctx;
+} ColiState;
+
+/* The collision work area that lbl_801A66CC points to. */
+typedef struct {
+    u8 pad_0[0xD4];
+    Vec3 delta;
+    u8 pad_e0[0x1B0 - 0xE0];
+    ColiState state;
 } ColiWork;
 
 extern ColiWork *lbl_801A66CC;
@@ -4221,7 +4188,7 @@ void fn_1_14CB4(void);
 void fn_1_14D5C(char *arg0, int arg1);
 u32 fn_1_14DC4(void);
 void fn_1_14DE8(u32 index);
-u8 * fn_1_14F04(void);
+ColiState *fn_1_14F04(void);
 s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT, fn_1_14F18_Poly *poly, s32 count, u32 flags, f32 radius);
 s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius);
 s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *arg5, s32 arg6, s32 arg7, s32 arg8, Racer *racer);
@@ -4230,7 +4197,7 @@ s32 fn_1_16BA0(Vec3 *pos, f32 *ratio, s32 idx, s32 *sub, s32 strict);
 f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub);
 u32 fn_1_17098(void *arg0, u32 arg1, u32 v1, u32 arg3, u32 arg4, ColiContext *ctx, void *arg6);
 void fn_1_17920(s32 index, void *arg1, f32 t);
-s32 fn_1_17A9C(const f32 *arg0);
+s32 fn_1_17A9C(Vec3 *pos);
 int fn_1_17B5C(int a, int b, int count, f32 threshold);
 int fn_1_17C6C(int current, int next, int limit);
 void fn_1_17D5C(Node *node, u32 *acc);
@@ -4240,7 +4207,7 @@ void fn_1_181CC(int a, int b, int c);
 void fn_1_181F0(int a, int b, int c);
 void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t);
 void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d);
-void fn_1_18B40(void * arg0, void * arg1, u32 arg2, struct fn_1_18B40_Obj *arg3, struct fn_1_18B40_Vec *arg4, int arg5, void * arg6, void * arg7, f32 arg8, u32 arg9);
+void fn_1_18B40(void * arg0, void * arg1, u32 arg2, struct fn_1_18B40_Obj *arg3, struct fn_1_18B40_Vec *arg4, int arg5, void * arg6, void * arg7, f32 arg8, s32 arg9);
 void fn_1_18F28(Fn118F28Object *obj, int *args, int arg2, float value);
 void fn_1_18FFC(int a, int b, int c, int d, int e, int f, int g);
 void fn_1_1902C(StcoliNode *root, StcoliVec *vec, void *arg3, f32 value);
@@ -4299,7 +4266,7 @@ void fn_1_25870(Fn_1_25870 *self);
 s32 fn_1_25A14(fn_1_25A14_Machine *m);
 void fn_1_266A8(CollisionObject *obj);
 f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3);
-f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2);
+f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2);
 void fn_1_27DE4(CollisionObject_278B8 *obj);
 s32 fn_1_27E34(Object *arg0);
 void fn_1_28184(Racer28184 *r);
@@ -4311,7 +4278,7 @@ void fn_1_29044(Object29044 *self, Vec3 *vec, void *arg2);
 void fn_1_290E8(Racer290E8 *p);
 void fn_1_294D0(fn_1_294D0_Body *p);
 void fn_1_29800(struct S *p);
-void fn_1_29968(Sig_fn_1_29968_Owner *self);
+void fn_1_29968(Machine *self);
 void fn_1_29A0C(Machine *m);
 void fn_1_2A214(StColiObj *obj);
 void fn_1_2A2A4(Fn1_2A2A4Object *self);
@@ -4729,7 +4696,7 @@ void fn_1_22F90(u8 *arg0, int arg1) {
     *(u32 *)((u8 *)arg0+1300)=-1; *(u8 *)((u8 *)arg0+1496)=0;
     lbl_8006DAEC(); v10=(0.0f);
     mathutilData->mtxA[0][3]=v10; mathutilData->mtxA[1][3]=v10; mathutilData->mtxA[2][3]=v10;
-    lbl_8006DB74((void *)((u32)(arg0+236))); lbl_8006DB74((void *)((u32)(arg0+284))); fn_1_29968((void *)((Sig_fn_1_29968_Owner *)arg0));
+    lbl_8006DB74((void *)((u32)(arg0+236))); lbl_8006DB74((void *)((u32)(arg0+284))); fn_1_29968((Machine *)arg0);
     lbl_8006DC34((arg0+1312));
     *(f32 *)((u8 *)arg0+1324)=*(f32 *)((u8 *)arg0+124);
     *(f32 *)((u8 *)arg0+1340)=*(f32 *)((u8 *)arg0+128);
@@ -5052,7 +5019,7 @@ s32 fn_1_239C4(struct fn_1_239C4_Arg0 *arg0, struct fn_1_239C4_Arg0 *arg1) {
     v34 = 0;
     if (v7 < v3 && v7 > ((f32)(1.1920929e-07f))) v34 = 1;
     if (v34) {
-        /* WARNING: compiler-diff device, not original code: variable-amount __rlwnm bit tests, no natural spelling known */
+        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(U(arg0,0x514), (H(arg1,4)+1)&31, 31, 31) || PPC_RLWNM(U(arg1,0x514), (H(arg0,4)+1)&31, 31, 31)) v34 = 0;
     } else { CLEAR_PAIR(); }
     if (v34) {
@@ -5787,7 +5754,7 @@ void fn_1_25870(Fn_1_25870 *self) {
 /* fzgx:begin fn_1_25A14 */
 /* the track query result a corner's M+0x488[k] pair points at */
 
-/* WARNING: compiler-diff device, not original code: variable-amount __rlwnm bit test, no natural spelling known */
+/* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
 #define BIT(word, k) PPC_RLWNM((word), ((k) + 1) & 31, 31, 31)
 
 #define CUR (&lbl_801A66CC->delta)
@@ -5844,9 +5811,6 @@ static inline void fn_1_25A14_add_bounds(Vec3 *v, Vec3 *lo, Vec3 *hi)
     MINMAX(*lo, *hi, y)
     MINMAX(*lo, *hi, z)
 }
-
-/* WARNING: compiler-diff device, not original code */
-extern const f32 lbl_1_rodata_84C; /* the TU's own 0.0f literal, exported by the unit's pool map */
 
 s32 fn_1_25A14(fn_1_25A14_Machine *m)
 {
@@ -6014,16 +5978,8 @@ s32 fn_1_25A14(fn_1_25A14_Machine *m)
     for (i = 0; i < 4; i++) {
         psvec_add(&vecs[i][0], &vecs[i][2], &m->unk_3B4[i].unk_24);
     }
-    {
-        f32 zero = lbl_1_rodata_84C;
-
-        m->unk_198.x = zero;
-        m->unk_198.y = zero;
-        m->unk_198.z = zero;
-        m->unk_1A4.x = zero;
-        m->unk_1A4.y = zero;
-        m->unk_1A4.z = zero;
-    }
+    vec_set_xyz(&m->unk_198, 0.0f, 0.0f, 0.0f);
+    vec_set_xyz(&m->unk_1A4, 0.0f, 0.0f, 0.0f);
     if (hit || masks[0] || masks[1] || masks[2]) {
         lbl_8006DAEC();
         lbl_8006DF44();
@@ -6600,13 +6556,9 @@ f32 fn_1_26F34(u32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 /* WARNING: compiler-diff device, not original code */
 #pragma fp_contract off
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_common_subs off
-
-f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
+f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
     f64 tmp_call4;
     s32 v0;
-    f32 tmp___fmadds;
     f32 v1, v2, v3;
     s16 v4;
     void *v5;
@@ -6628,8 +6580,9 @@ f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
     Vec3 loc_14;
     Vec3 loc_8;
     f64 t3;
-    v0 = (*(u32 *)(arg1) & 4);
-    psvec_sub((u8 *)arg1 + 20, (u8 *)arg1 + 32, &loc_2C);
+    f32 y;
+    v0 = (arg1->flags & 4);
+    psvec_sub(&arg1->unk_14, &arg1->unk_20, &loc_2C);
     lbl_8006DAEC();
     v1 = (*(f32 *)(arg0 + 508) * *(f32 *)(arg0 + 32));
     v2 = 182.04444885253906f;
@@ -6639,11 +6592,10 @@ f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
     mathutil_mtxA_rotate_y((s16)(v4 / 2));
     v5 = &loc_2C;
     fn_8006E2B0(v5, (Vec3 *)v5);
+    y = loc_2C.y;
     v1 = loc_2C.x * loc_2C.x;
-    tmp___fmadds = __fmadds(loc_2C.y, loc_2C.y, v1);
-    v1 = tmp___fmadds;
-    tmp___fmadds = __fmadds(loc_2C.z, loc_2C.z, v1);
-    v1 = tmp___fmadds;
+    v1 = __fmadds(y, y, v1);
+    v1 = __fmadds(loc_2C.z, loc_2C.z, v1);
     tmp_call4 = lbl_8006D0B4(v1);
     t3 = 216.0 * tmp_call4;
     v6 = 0.0f;
@@ -6653,7 +6605,7 @@ f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
     v7 = (t3 / 1000.0);
     v11 = loc_2C.x;
     v8 = 0;
-    if (v0 == 0 && (*(u32 *)arg1 & 0x10) != 0) v8 = 1;
+    if (v0 == 0 && (arg1->flags & 0x10) != 0) v8 = 1;
     v9 = v6;
     if (v8 != 0 || *(u8 *)(arg0 + 1142) != 0) {
         v9 = 20.0f;
@@ -6670,16 +6622,16 @@ f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
                 v9 = *(f32 *)(arg0 + 40);
         }
     }
-    if (PPC_FABS(v11) < *(f32 *)(arg0 + 40)) *(u32 *)arg1 &= ~0x10;
+    if (PPC_FABS(v11) < *(f32 *)(arg0 + 40)) arg1->flags &= ~0x10;
     unk_1 = 1;
     if (v0 == 0 && !(PPC_FABS(*(f32 *)(arg0 + 508)) > (f64)0.7f)) unk_1 = 0;
     if (PPC_FABS(v11) > v9 && unk_1 != 0) {
-        *(u32 *)arg1 |= 4;
+        arg1->flags |= 4;
         if (v11 < 0.0f) v9 = -v9;
         v11 = v9;
     } else {
         if (PPC_FABS(v11) < 1.1920928955078125e-7) v11 = 0.0f;
-        *(u32 *)arg1 &= ~4;
+        arg1->flags &= ~4;
     }
     v13 = *(u32 *)arg0;
     if ((v13 & 0x03820000) != 0) v11 = 0.0f;
@@ -6694,7 +6646,7 @@ f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
         v19 = *(f32 *)(arg0 + 16);
         v31 = v11 * *(f32 *)(arg0 + 8);
         if (v19 < 0.1f && *(u8 *)(arg0 + 1142) == 0) {
-            v21 = *(u32 *)arg1;
+            v21 = arg1->flags;
             if ((v21 & 2) == 0 && (v13 & 0x40) == 0) {
                 v22 = 0.2f;
                 v23 = 1.0f;
@@ -6719,15 +6671,15 @@ f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
         else if ((v29 >> 29) & 1) v31 *= 2.0f;
         psvec_scale(&loc_14, v31, &loc_14);
         lbl_8006E1C0(&loc_14, &loc_20);
-        psvec_add(&loc_20, (u8 *)arg1 + 76, (u8 *)arg1 + 76);
-        if ((*(u32 *)arg1 & 4) != 0) v31 *= 0.6f;
+        psvec_add(&loc_20, &arg1->unk_4C, &arg1->unk_4C);
+        if ((arg1->flags & 4) != 0) v31 *= 0.6f;
         *(f32 *)((u8 *)arg0 + 1408) += v31;
     }
     lbl_8006DB30();
-    loc_8 = *(Vec3 *)((u8 *)arg1 + 76);
+    loc_8 = arg1->unk_4C;
     psvec_add(&loc_8, (u8 *)arg0 + 148, (u8 *)arg0 + 148);
     if (*(u8 *)(arg0 + 534) < 6)
-        fn_1_29044((void *)arg0, (void *)((u8 *)arg1 + 8), (void *)((u8 *)arg1 + 76));
+        fn_1_29044((void *)arg0, (void *)&arg1->unk_8, (void *)&arg1->unk_4C);
     v35 = &loc_8;
     fn_8006E2B0(v35, (Vec3 *)v35);
     if (v0 != 0 && (*(u32 *)arg0 & 0x02000000) == 0) arg2 *= *(f32 *)(arg0 + 36);
@@ -6738,8 +6690,6 @@ f32 fn_1_278B8(u8 *arg0, void *arg1, f32 arg2) {
 /* fzgx:end fn_1_278B8 */
 
 /* fzgx:begin fn_1_27DE4 */
-#pragma opt_common_subs reset
-
 void fn_1_27DE4(CollisionObject_278B8 *obj)
 {
     Vec3 delta;
@@ -6754,25 +6704,19 @@ void fn_1_27DE4(CollisionObject_278B8 *obj)
 /* fzgx:end fn_1_27DE4 */
 
 /* fzgx:begin fn_1_27E34 */
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_dead_assignments off
-
 s32 fn_1_27E34(Object *arg0)
 {
-    /* WARNING: compiler-diff device, not original code */
-    f32 one;
     Ctx_27E34 ctx;
     Vec3 tmp;
     Vec3 out;
     Vec3 cur;
     f32 dist;
-    Mgr_27E34 *mgr;
+    ColiState *mgr;
     u32 mode;
     Object *obj = arg0;
     s32 ret;
     s32 a;
     s32 b;
-    MgrEntry *ent;
 
     mode = 0x04060005;
     a = fn_1_8C704(obj->f_4);
@@ -6781,7 +6725,7 @@ s32 fn_1_27E34(Object *arg0)
         mode |= 0x200000;
     }
     obj->v_4fc = 0;
-    mgr = ((Mgr_27E34 *)fn_1_14F04());
+    mgr = fn_1_14F04();
     lbl_8006E1D8(&tmp, 0.0f, -2000.0f, 0.0f);
     psvec_set(&cur, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
     obj->v_1d4 = tmp;
@@ -6808,28 +6752,25 @@ s32 fn_1_27E34(Object *arg0)
         k = obj->g_494;
         ctx.b->m_3c &= k->b->m_3c;
         ctx.a->m_3c &= k->a->m_3c;
-        ((Mgr_27E34 *)fn_1_14F04())->f_700 = &ctx;
+        fn_1_14F04()->ctx = (fn_1_1C0D0_Ctx *)&ctx;
     }
 
     if (fn_1_2A500((void *)obj, (void *)&obj->v_1d4, (void *)&cur, (void *)&out, (void *)mode, (void *)&dist)) {
         dist = 20.0f + (dist - 2000.0f);
         if (dist <= 0.0f && !(obj->flags & 0x800)
-            && (mgr->f_118 & 0x1C00000) != 0 && (mode & 0x200000) != 0) {
-            if (!(mgr->f_118 & 0x800000) || fn_1_7B054() != 15) {
+            && (mgr->hits[3].flags & 0x1C00000) != 0 && (mode & 0x200000) != 0) {
+            if (!(mgr->hits[3].flags & 0x800000) || fn_1_7B054() != 15) {
                 dist = 1.1920928955078125e-07f;
             }
         }
-        obj->v_4fc = mgr->f_24;
+        obj->v_4fc = mgr->flags;
     } else {
         dist = 0.0f;
     }
 
     if (dist <= 0.0f) {
         ret = 0;
-        obj->v_1bc.x = 0.0f;
-        one = 1.0f;
-        obj->v_1bc.y = one;
-        obj->v_1bc.z = 0.0f;
+        vec_set_xyz(&obj->v_1bc, 0.0f, 1.0f, 0.0f);
         obj->v_1d4 = cur;
         obj->v_1c8 = 0.0f;
         obj->v_21c = 0;
@@ -6838,16 +6779,13 @@ s32 fn_1_27E34(Object *arg0)
         ret = 1;
         obj->v_1bc = out;
         obj->v_1c8 = dist;
-        obj->v_1cc = mgr->f_110;
-        obj->v_1d0 = mgr->f_114;
-        ent = (MgrEntry *)((u8 *)mgr + (mgr->f_10c << 7));
-        obj->v_21c = ent->f_47c;
-        obj->v_61c = mgr->f_118;
+        obj->v_1cc = mgr->hits[3].unk_4;
+        obj->v_1d0 = mgr->hits[3].unk_8;
+        obj->v_21c = mgr->probes[mgr->hits[3].unk_0].mask;
+        obj->v_61c = mgr->hits[3].flags;
     }
     return ret;
 }
-
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_27E34 */
 
 /* fzgx:begin fn_1_28184 */
@@ -6857,13 +6795,11 @@ s32 fn_1_27E34(Object *arg0)
 
 /* The TU's shared literal pool, addressed through one base register. */
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_common_subs off
-
 static inline f32 norm28184(Vec3 *v) {
-    f32 n = v->x * v->x;
-    n += v->y * v->y;
-    n += v->z * v->z;
+    f32 x = v->x, y = v->y, z = v->z;
+    f32 n = x * x;
+    n += y * y;
+    n += z * z;
     return lbl_8006D0B4(n);
 }
 
@@ -6975,7 +6911,6 @@ void fn_1_28184(Racer28184 *r) {
     lbl_8006DB30();
 }
 #undef GAME_VEC3_H
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_28184 */
 
 /* fzgx:begin fn_1_28660 */
@@ -7043,26 +6978,21 @@ void fn_1_28660(Fn_1_28660 *self) {
 /* fzgx:end fn_1_28660 */
 
 /* fzgx:begin fn_1_287E8 */
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_common_subs off
-
 void fn_1_287E8(Fn_1_287E8 *self) {
 
     if (self->field17c < (300.0f)) {
         if (!self->field190) {
-            self->flags = ((~8) & self->flags);
+            self->flags &= ~8;
         }
-        self->flags = self->flags & ~0x20000;
+        self->flags &= ~0x20000;
     }
 
     if (self->field480 != 0) {
-        self->flags = self->flags & ~8;
+        self->flags &= ~8;
     }
 
     if ((self->flags & 8) != 0) {
-        u32 total = self->field190;
-
-        if (total == 0) {
+        if (self->field190 == 0) {
             self->field190 = 0x40000;
             self->field194 = 0x1000;
             if (self->field1fc > (0.0f)) {
@@ -7071,10 +7001,8 @@ void fn_1_287E8(Fn_1_287E8 *self) {
                 self->field196 = 1;
             }
         } else {
-            u16 step = self->field194;
-
-            if (total > step) {
-                self->field190 = total - step;
+            if (self->field190 > self->field194) {
+                self->field190 -= self->field194;
                 if (self->field190 < 0x20000) {
                     self->field194 = self->field194 - 0x41;
                     if (self->field194 < 0x50) {
@@ -7084,10 +7012,10 @@ void fn_1_287E8(Fn_1_287E8 *self) {
             } else {
                 self->field190 = 0;
                 self->field194 = 0;
-                self->flags = self->flags & ~8;
+                self->flags &= ~8;
             }
         }
-        self->flags = self->flags & ~0x20000;
+        self->flags &= ~0x20000;
     } else {
         self->field190 = 0;
     }
@@ -7099,14 +7027,14 @@ void fn_1_287E8(Fn_1_287E8 *self) {
         if (counter == 0) {
             self->field480 = 6;
         } else if (counter == 1) {
-            self->flags = self->flags & ~0x20000;
+            self->flags &= ~0x20000;
         } else {
             self->field480 = counter - 1;
         }
 
         if ((self->flags & 0x02800000) != 0 ||
             self->field200 < (0.5f)) {
-            self->flags = self->flags & ~0x20000;
+            self->flags &= ~0x20000;
             self->field480 = 1;
         }
     } else {
@@ -7123,7 +7051,6 @@ void fn_1_287E8(Fn_1_287E8 *self) {
     self->field212 = 0;
 }
 
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_287E8 */
 
 /* fzgx:begin fn_1_289B4 */
@@ -7139,16 +7066,11 @@ void fn_1_287E8(Fn_1_287E8 *self) {
 
 #define GAME_VEC3_H
 
-/* Keeps the zero local of the v4B4 reset: retail loads 0.0f before 10000.0f (5 words without). */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
-
 void fn_1_289B4(Body *p, u32 *out, void *arg2) {
     s32 i;
     s32 pending;
     u8 *base;
-    Part *part;
+    HoverCorner *part;
     u8 *base2;
     u8 *q;
     s32 allGrounded;
@@ -7158,7 +7080,6 @@ void fn_1_289B4(Body *p, u32 *out, void *arg2) {
     f32 a;
     f32 b;
     f32 vx, vy, vz;
-    f32 zero;
     u16 limit;
     u32 flags;
     u8 v;
@@ -7189,8 +7110,8 @@ void fn_1_289B4(Body *p, u32 *out, void *arg2) {
 
     base = (u8 *)p;
     for (i = 0; i < 4; i++) {
-        part = (Part *)(base + 0x244);
-        fn_1_2A638( (Body *)(p), (Fn_1_2A638 *)(Part *)(part));
+        part = (HoverCorner *)(base + 0x244);
+        fn_1_2A638( (Body *)(p), (Fn_1_2A638 *)(HoverCorner *)(part));
         if (part->flags & 4) {
             p->parts[0].flags |= 4;
             p->parts[1].flags |= 4;
@@ -7213,7 +7134,7 @@ void fn_1_289B4(Body *p, u32 *out, void *arg2) {
     q = (u8 *)p;
     allGrounded = 1;
     for (j = 0; j < 4; j++) {
-        if (!(((Part *)(base2 + 0x244))->flags & 2)) {
+        if (!(((HoverCorner *)(base2 + 0x244))->flags & 2)) {
             allGrounded = 0;
         }
         fn_1_2A678( (Fn_1_2A678_Source *)(Body *)(p), (Fn_1_2A678_Dest *)(q + 0x3B4));
@@ -7305,10 +7226,7 @@ void fn_1_289B4(Body *p, u32 *out, void *arg2) {
         }
     }
 
-    zero = 0.0f;
-    p->v4B4.x = 10000.0f;
-    p->v4B4.y = zero;
-    p->v4B4.z = zero;
+    vec_set_xyz(&p->v4B4, 10000.0f, 0.0f, 0.0f);
     if (p->b4C0 != 0) {
         p->b4C0--;
     }
@@ -7322,25 +7240,13 @@ void fn_1_289B4(Body *p, u32 *out, void *arg2) {
     }
 }
 
-#pragma opt_propagation reset
 #undef GAME_MAIN_REL_STCOLI_TYPES_H
 #undef GAME_VEC3_H
 /* fzgx:end fn_1_289B4 */
 
 /* fzgx:begin fn_1_28F08 */
-/* WARNING: compiler-diff device, not original code: operand/read_pointer helpers keep the
- * products and the v.z reads apart under opt_propagation off (27 words with plain v.z reads) */
-static inline f32 fn_1_28F08_operand(f32 left, f32 right) { return left + right; }
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
-
-static inline f32 fn_1_28F08_read_pointer(Vec3 * owner) { return owner->z; }
-
 void fn_1_28F08(ScaleInfo *scale, Vec3 *src, f32 bias)
 {
-    /* WARNING: compiler-diff device, not original code */
-    f32 y;
     Vec3 v;
     Mtx mtx;
     f32 len;
@@ -7357,21 +7263,24 @@ void fn_1_28F08(ScaleInfo *scale, Vec3 *src, f32 bias)
         v.x = 0.0f;
     }
 
-    if (fn_1_28F08_read_pointer(&v) > 3.0f) {
+    if (v.z > 3.0f) {
         v.z -= 3.0f;
-    } else if (fn_1_28F08_read_pointer(&v) < -3.0f) {
+    } else if (v.z < -3.0f) {
         v.z += 3.0f;
     } else {
         v.z = 0.0f;
     }
 
-    v.x = v.x / scale->inv_x;
-    y = v.y;
-    v.y = y / scale->inv_y;
-    v.z = fn_1_28F08_read_pointer(&v) / scale->inv_z;
-
-    y = v.y;
-    len = lbl_8006D0B4(fn_1_28F08_operand((v.x * v.x), (y * y)) + fn_1_28F08_read_pointer(&v) * fn_1_28F08_read_pointer(&v));
+    v.x /= scale->inv_x;
+    v.y /= scale->inv_y;
+    v.z /= scale->inv_z;
+    {
+        f32 x = v.x, y = v.y, z = v.z;
+        f32 sq = x * x;
+        sq += y * y;
+        sq += z * z;
+        len = lbl_8006D0B4(sq);
+    }
 
     fn_8006E7E4(&v, &v, (10430.378f * len));
     lbl_8006DAEC();
@@ -7380,8 +7289,6 @@ void fn_1_28F08(ScaleInfo *scale, Vec3 *src, f32 bias)
     lbl_8006DB30();
     lbl_8006DFC4((void *)&mtx);
 }
-
-#pragma opt_propagation reset
 /* fzgx:end fn_1_28F08 */
 
 /* fzgx:begin fn_1_29044 */
@@ -7397,45 +7304,17 @@ void fn_1_28F08(ScaleInfo *scale, Vec3 *src, f32 bias)
 
 /* end game/vec3.h */
 
-/* Volatile preserves the ordered input stack copy before the call. */
-
-/* WARNING: compiler-diff device, not original code */
-static inline void copy_vec(volatile Vec3 *out, f32 z, f32 y, f32 x)
-{
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
-static inline void cross_vec(const Vec3 *a, const Vec3 *b, Vec3 *out)
-{
-    f32 ax = a->x;
-    f32 ay = a->y;
-    f32 az = a->z;
-    f32 bx = b->x;
-    f32 by = b->y;
-    f32 bz = b->z;
-    f32 x, y, z;
-    x = ay * bz;
-    x -= az * by;
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
 void fn_1_29044(Object29044 *self, Vec3 *vec, void *arg2)
 {
     Vec3 result;
     Vec3 cross;
     Vec3 input;
 
-    copy_vec(&input, vec->z, vec->y, vec->x);
+    input.x = vec->x;
+    input.y = vec->y;
+    input.z = vec->z;
     fn_8006E2B0(arg2, &result);
-    cross_vec(&input, &result, &cross);
+    mathutil_vec_cross_prod(&input, &result, &cross);
     psvec_add(&self->v, &cross, &self->v);
 }
 #undef GAME_VEC3_H
@@ -7778,48 +7657,25 @@ void fn_1_29800(struct S *p) {
 /* fzgx:end fn_1_29800 */
 
 /* fzgx:begin fn_1_29968 */
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_dead_assignments off
-void fn_1_29968(Sig_fn_1_29968_Owner *self)
+#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
+void fn_1_29968(Machine *self)
 {
     f32 v;
-    f32 scale;
-    f32 step;
-    f32 t;
 
     lbl_8006DAEC();
-    t = self->unk_30C;
-    t = t / -self->unk_254;
-    v = t - 1.0f;
-    scale = 182.04445f;
-    step = 30.0f;
-    mathutil_mtxA_rotate_x((s32)(scale * (step * ((v < -0.2f) ? -0.2f : ((v > 0.2f) ? 0.2f : v)))));
+    v = self->unk_30C / -self->unk_254;
+    v = CLAMP(v - 1.0f, -0.2f, 0.2f);
+    mathutil_mtxA_rotate_x((182.04444885253906f * (30.0f * v)));
     lbl_8006DB74((void *)&self->unk_5E0);
     lbl_8006DB30();
 }
-#pragma opt_dead_assignments reset
+#undef CLAMP
 /* fzgx:end fn_1_29968 */
 
 /* fzgx:begin fn_1_29A0C */
 #define GAME_VEC3_H
 
 #define LC ((f32 *)LC_BASE)
-
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-
-/* the same-TU fn_1_29968, which retail inlines here */
-
-static inline void fn_1_29A0C_present(Machine *m)
-{
-    f32 v;
-
-    lbl_8006DAEC();
-    v = m->unk_30C / -m->unk_254;
-    v = CLAMP(v - 1.0f, -0.2f, 0.2f);
-    mathutil_mtxA_rotate_x((182.04444885253906f * (30.0f * v)));
-    lbl_8006DB74(&m->unk_5E0);
-    lbl_8006DB30();
-}
 
 static inline f32 fn_1_29A0C_length(Vec3 *p)
 {
@@ -7876,7 +7732,7 @@ void fn_1_29A0C(Machine *m)
     LC[7] = 0.0f;
     LC[11] = 0.0f;
     lbl_8006DB74(&m->unk_EC);
-    fn_1_29A0C_present(m);
+    fn_1_29968(m);
     mathutil_mtxA_rotate_z((10430.3779296875f * (m->unk_4EC / m->unk_B4)));
     mathutil_mtxA_rotate_y((10430.3779296875f * (m->unk_4E8 / m->unk_B0)));
     mathutil_mtxA_rotate_x((10430.3779296875f * (m->unk_4E4 / m->unk_AC)));
@@ -7992,7 +7848,6 @@ void fn_1_29A0C(Machine *m)
 #pragma opt_lifetimes reset
 #undef GAME_VEC3_H
 #undef LC
-#undef CLAMP
 /* fzgx:end fn_1_29A0C */
 
 /* fzgx:begin fn_1_2A214 */
@@ -8183,18 +8038,18 @@ void fn_1_2A678(Fn_1_2A678_Source *self, Fn_1_2A678_Dest *dest) {
 
 /* fzgx:begin fn_1_2A694 */
 int fn_1_2A694(O *self, void *arg1, Vec3 *swap, u32 mask, Vec3 *out0, Vec3 *out1) {
- Vec3 local; f32 work[4]; R *result; int status; int actor;
+ Vec3 local; f32 work[4]; ColiState *result; int status; int actor;
  if ((self->flags&2)==0) mask&=0xfffff8ff;
  { psvec_set(&local.x, *(const f32 *)(LC_BASE + 0x2C), *(const f32 *)(LC_BASE + 0x1C), *(const f32 *)(LC_BASE + 0xC)); } lbl_8006DAEC();
  status=((int)fn_1_15578((void *)&local,(void *)arg1,(void *)&work[0],(void *)&work[1],mask,(void *)&self->field49c->v9c,(s32)((void *)self->field49c->v98),(s32)swap,self->field498,(void *)self)); lbl_8006DB30();
  if(((0) != swap)){u32 t=*(u32 *)swap;*(u32 *)swap=*(((1) + ((u32 *)swap)));*(((1) + ((u32 *)swap)))=t;}
- if(status!=0){result=(R *)((void *)fn_1_14F04()); if(result->flags160==0x100){self->flags|=0x800;status=0;}else{
-  *(P *)out0=*(P *)&result->v180;*(u32 *)((u8 *)out0+8)=result->v188; *(P *)out1=*(P *)&local;*(u32 *)((u8 *)out1+8)=*(u32 *)&local.z;
-  if((result->flags160&0x600)!=0){actor=((int)fn_1_868C0(self->id));if((self->field58c&0x10)==0){if((s8)self->v474!=-1)fn_1_F7338((s8)self->v474,(void *)2,(void *)30);
+ if(status!=0){result=fn_1_14F04(); if(result->hits[4].flags==0x100){self->flags|=0x800;status=0;}else{
+  *out0=result->hits[4].correction; *out1=local;
+  if((result->hits[4].flags&0x600)!=0){actor=((int)fn_1_868C0(self->id));if((self->field58c&0x10)==0){if((s8)self->v474!=-1)fn_1_F7338((s8)self->v474,(void *)2,(void *)30);
    self->flags|=0x800;self->flags|=0x80;self->flags|=0x00800000;self->flags|=0x40000000;self->field58c|=0x10;
    *(f32 *)((u8 *)self+0x184)=0.0f;*(f32 *)((u8 *)self+0x224)=0.0f;
    *(f32 *)((u8 *)self+0x94)=0.0f;*(f32 *)((u8 *)self+0x98)=0.0f;*(f32 *)((u8 *)self+0x9c)=0.0f;*(f32 *)((u8 *)self+0xa0)=0.0f;*(f32 *)((u8 *)self+0xa4)=0.0f;*(f32 *)((u8 *)self+0xa8)=0.0f;*(f32 *)((u8 *)self+0x17c)=0.0f;
-   self->field58c&=~0x80;*(u32 *)(actor+0x390)&=~0x200000;*(u32 *)(actor+0x390)|=0x01000000;}} if((result->flags160&0x100)!=0)self->flags|=0x800;}}
+   self->field58c&=~0x80;*(u32 *)(actor+0x390)&=~0x200000;*(u32 *)(actor+0x390)|=0x01000000;}} if((result->hits[4].flags&0x100)!=0)self->flags|=0x800;}}
  if(status==0){f32 z=0.0f;out0->x=z;out0->y=z;out0->z=z;out1->x=z;out1->y=z;out1->z=z;} return status;
 }
 /* fzgx:end fn_1_2A694 */
@@ -8207,7 +8062,7 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
     u32 v1;
     u32 v3;
     int v2;
-    u8 * t4;
+    ColiState *t4;
     u8 * t5;
     Sig_fn_1_2A694_N *v0;
 
@@ -8240,23 +8095,23 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
     arg5[0] = 0;
     if (v2 != 0) {
         t4 = fn_1_14F04();
-        if (*(u32 *)(t4 + 208) != 0) {
-            *(struct fn_1_2A8D0_Copy12 *)&arg4[0] = *(struct fn_1_2A8D0_Copy12 *)(t4 + 240);
-            arg5[0] = *(u32 *)(t4 + 264);
+        if (t4->hits[2].flags != 0) {
+            arg4[0] = t4->hits[2].correction;
+            arg5[0] = (u32)t4->hits[2].link;
             arg6[0] |= arg7;
         }
-        if (*(u32 *)(t4 + 136) != 0) {
-            *(struct fn_1_2A8D0_Copy12 *)&arg4[1] = *(struct fn_1_2A8D0_Copy12 *)(t4 + 168);
-            arg5[1] = *(u32 *)(t4 + 192);
+        if (t4->hits[1].flags != 0) {
+            arg4[1] = t4->hits[1].correction;
+            arg5[1] = (u32)t4->hits[1].link;
             arg6[1] |= arg7;
         }
-        v3 = *(u32 *)(t4 + 352);
+        v3 = t4->hits[4].flags;
         if (v3 != 0) {
             if (v3 & 0x100) {
                 arg0->flags |= 0x800;
                 v2 = 0;
             } else if (v3 & 0x600) {
-                *(struct fn_1_2A8D0_Copy12 *)&arg4[2] = *(struct fn_1_2A8D0_Copy12 *)(t4 + 384);
+                arg4[2] = t4->hits[4].correction;
                 t5 = fn_1_868C0(arg0->id);
                 if (!(arg0->field58c & 0x10)) {
                     if (arg0->v474 != -1) {
@@ -8281,13 +8136,13 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
                     *(u32 *)(t5 + 912) |= 0x1000000;
                 }
             } else {
-                *(struct fn_1_2A8D0_Copy12 *)&arg4[2] = *(struct fn_1_2A8D0_Copy12 *)(t4 + 384);
+                arg4[2] = t4->hits[4].correction;
             }
             arg6[2] |= arg7;
         }
-        if (*(u32 *)(t4 + 64) != 0) {
-            *(struct fn_1_2A8D0_Copy12 *)&arg4[3] = *(struct fn_1_2A8D0_Copy12 *)(t4 + 96);
-            arg5[3] = *(u32 *)(t4 + 120);
+        if (t4->hits[0].flags != 0) {
+            arg4[3] = t4->hits[0].correction;
+            arg5[3] = (u32)t4->hits[0].link;
             arg6[3] |= arg7;
         }
     }
@@ -8297,12 +8152,6 @@ int fn_1_2A8D0(Sig_fn_1_2A694_O_2A8D0 * arg0, u8 * arg1, u32 * arg2, u32 arg3, V
 
 /* fzgx:begin fn_1_2ABD4 */
 /* Machine body fields read by the wheel suspension step. */
-
-static inline void fn_1_2ABD4_set(Vec3 *v, f32 x, f32 y, f32 z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
 
 static inline f32 fn_1_2ABD4_distance(Vec3 *a, Vec3 *b) {
     f32 t;
@@ -8320,11 +8169,8 @@ static inline f32 fn_1_2ABD4_distance(Vec3 *a, Vec3 *b) {
     return lbl_8006D0B4(t);
 }
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_dead_assignments off
 
 void fn_1_2ABD4(fn_1_2ABD4_Body *body, fn_1_2ABD4_Wheel *wheel) {
-    f32 one;
     f32 k;
     f32 limit;
     f32 dist;
@@ -8379,11 +8225,10 @@ void fn_1_2ABD4(fn_1_2ABD4_Body *body, fn_1_2ABD4_Wheel *wheel) {
     if (len <= (0.0f)) {
         wheel->flags |= 2;
         wheel->compression = (0.0f);
-        k = (0.0f);
-        one = (1.0f);
-        fn_1_2ABD4_set(&wheel->normal, (0.0f), one, (0.0f));
+        k = 0.0f;
+        vec_set_xyz(&wheel->normal, 0.0f, 1.0f, 0.0f);
         if (wheel->flags & 8) {
-            fn_1_2ABD4_set(&wheel->hitNormal, (0.0f), one, (0.0f));
+            vec_set_xyz(&wheel->hitNormal, 0.0f, 1.0f, 0.0f);
         }
     } else {
         wheel->flags &= ~2;
@@ -8404,7 +8249,6 @@ void fn_1_2ABD4(fn_1_2ABD4_Body *body, fn_1_2ABD4_Wheel *wheel) {
     psvec_scale(&wheel->normal, k, &wheel->force);
 }
 
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_2ABD4 */
 
 /* fzgx:begin fn_1_2AF0C */
@@ -8434,8 +8278,14 @@ static inline void hover_cross(const Vec3 *a, const Vec3 *b, Vec3 *out) {
     out->z = z;
 }
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_dead_assignments off
+static inline s32 coli_modulated_course(void) {
+    s32 modulated = 1;
+    if (fn_1_7B054() != 36 && fn_1_7B054() != 37) {
+        modulated = 0;
+    }
+    return modulated;
+}
+
 s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
     CornerQuads quads = {{{2, 1, 0, 3}, {2, 3, 1, 3}, {0, 2, 3, 2}, {3, 1, 0, 1}, {1, 0, 2, 0}}};
     u8 entry[4];
@@ -8444,8 +8294,7 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
     f32 len;
     f32 zero;
     f32 one;
-    /* WARNING: compiler-diff device, not original code */
-    struct { s32 value; } modulated;
+    s32 modulated;
     s32 result;
     s32 i;
     s32 strip_hits;
@@ -8454,17 +8303,14 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
     u32 probed;
     CornerQuad *quad;
     u8 no_static;
-    u8 *area;
+    ColiState *area;
     u32 flags;
     u32 bit;
 
     result = 0;
     no_static = 0;
     /* courses 36 and 37: the modulated roads */
-    modulated.value = 1;
-    if (fn_1_7B054() != 36 && fn_1_7B054() != 37) {
-        modulated.value = 0;
-    }
+    modulated = coli_modulated_course();
     probed = 0;
     airborne = 0;
     quad = NULL;
@@ -8472,23 +8318,23 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
     for (i = 0, c = racer->unk_244; i < 4; i++, c++) {
         entry[i] = 4;
         /* the pointer the modulated-road shape function reads */
-        *(void **)(fn_1_14F04() + 0x700) = racer->unk_488[i];
+        fn_1_14F04()->ctx = racer->unk_488[i];
         fn_1_2ABD4((void *)racer, (void *)c);
-        if (!(c->unk_0 & 2) || (modulated.value && !(c->unk_0 & 8) && racer->unk_1C8 > 0.0f)) {
+        if (!(c->flags & 2) || (modulated && !(c->flags & 8) && racer->unk_1C8 > 0.0f)) {
             area = fn_1_14F04();
             /* slot 4 of the query area holds no hit: the probe met no static collision */
-            if (lbl_801A66CC->hits[4].flags == 0) {
+            if (lbl_801A66CC->state.hits[4].flags == 0) {
                 no_static++;
             }
-            flags = *(u32 *)(area + 0x118);
+            flags = area->hits[3].flags;
             if (flags & 0xC00) {
                 strip_hits++;
             } else if (flags & 0x3E00000) {
-                entry[i] = *(u32 *)(area + 0x10C);
+                entry[i] = area->hits[3].unk_0;
             }
             bit = 1 << i;
             probed |= bit;
-            if (!(c->unk_0 & 2)) {
+            if (!(c->flags & 2)) {
                 airborne |= bit;
             }
         }
@@ -8500,18 +8346,12 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
         one = 1.0f;
         for (i = 0; i < 4; i++) {
             c = &racer->unk_244[i];
-            c->unk_0 |= 0xA;
+            c->flags |= 0xA;
             c->unk_58 = zero;
             c->unk_44 = zero;
-            c->unk_2C.x = zero;
-            c->unk_2C.y = one;
-            c->unk_2C.z = zero;
-            c->unk_38.x = zero;
-            c->unk_38.y = one;
-            c->unk_38.z = zero;
-            c->unk_4C.x = zero;
-            c->unk_4C.y = zero;
-            c->unk_4C.z = zero;
+            vec_set_xyz(&c->unk_2C, zero, one, zero);
+            vec_set_xyz(&c->unk_38, zero, one, zero);
+            vec_set_xyz(&c->unk_4C, zero, zero, zero);
         }
     }
     if (entry[0] == entry[1] && entry[1] == entry[2] && entry[2] == entry[3]) {
@@ -8527,7 +8367,7 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
         quad = &quads.unk_0[3];
     } else if (airborne == 7) {
         quad = &quads.unk_0[4];
-    } else if (modulated.value) {
+    } else if (modulated) {
         if (probed == 15) {
             quad = &quads.unk_0[0];
         } else if (probed == 14) {
@@ -8550,7 +8390,7 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
                 result = 1;
                 c->unk_38 = up;
                 *normal = c->unk_38;
-                if (!(c->unk_0 & 8)) {
+                if (!(c->flags & 8)) {
                     c->unk_2C = up;
                     psvec_scale(&c->unk_2C, c->unk_58, &c->unk_4C);
                 }
@@ -8564,7 +8404,6 @@ s32 fn_1_2AF0C(HoverMachine *racer, Vec3 *normal) {
     return result;
 }
 
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_2AF0C */
 
 /* fzgx:begin fn_1_2B478 */
@@ -8587,27 +8426,8 @@ static inline f32 fn_1_2B524_add(f32 a, f32 b) {
     return a + b;
 }
 
-static inline void fn_1_2B524_cross(const Vec3 *a, const Vec3 *b, Vec3 *out) {
-    f32 ax, ay, az, bx, bz, by;
-    f32 x, y, z;
-    ax = a->x;
-    ay = a->y;
-    az = a->z;
-    bx = b->x;
-    bz = b->z;
-    by = b->y;
-    x = ay * bz;
-    x = x - az * by;
-    y = (f32)(az * bx) - ax * bz;
-    z = (f32)(ax * by) - ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
 
 void fn_1_2B524(Fn2B524_Self *self) {
-    /* WARNING: compiler-diff device, not original code */
-    f32 *z_ptr;
     u32 h;
     u32 a, b;
     f32 fb, fa;
@@ -8632,10 +8452,9 @@ void fn_1_2B524(Fn2B524_Self *self) {
     mtx[1] = 0.016203703703703703 * self->ang;
     mtx[2] = 0.0f;
     v.y = 0.0f;
-    z_ptr = &v.z;
-    *z_ptr = fb;
+    v.z = fb;
     fn_8006E2B0(mtx, (void *)&w);
-    fn_1_2B524_cross(&v, &w, &r);
+    mathutil_vec_cross_prod(&v, &w, &r);
     psvec_add(&self->vel.x, &r.x, &self->vel.x);
 }
 /* fzgx:end fn_1_2B524 */
@@ -8645,21 +8464,6 @@ void fn_1_2B524(Fn2B524_Self *self) {
 
 #define GAME_VEC3_H
 
-static inline void fn_1_2B684_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
-    f32 ax = a->x, ay = a->y, bz = b->z;
-    f32 az = a->z, bx = b->x, by = b->y;
-    f32 x = ay * bz;
-    f32 y = az * bx;
-    f32 z;
-    y -= ax * bz;
-    x -= az * by;
-    z = ax * by;
-    z -= ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
 static inline f32 fn_1_2B684_clamp(f32 t) {
     if (t < 0.0f) return 0.0f;
     if (t > 1.0f) return 1.0f;
@@ -8667,15 +8471,14 @@ static inline f32 fn_1_2B684_clamp(f32 t) {
 }
 
 static inline f32 fn_1_2B684_square(f32 t) {
-    if (t < 0.0) return 0.0f;
-    return t * t;
+    if (t < 0.0) {
+        t = 0.0f;
+    } else {
+        t = t * t;
+    }
+    return t;
 }
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_common_subs off
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
 
 void fn_1_2B684(Fn2B684Obj *obj) {
     f32 dirv[3];
@@ -8721,7 +8524,7 @@ void fn_1_2B684(Fn2B684Obj *obj) {
     obj->flags |= 2;
     fn_8006E2B0(&push, (void *)&spin);
     psvec_scale(&spin, 0.5f, &spin);
-    fn_1_2B684_cross(&dir, &spin, &torque);
+    mathutil_vec_cross_prod(&dir, &spin, &torque);
     psvec_add(&obj->posA0, &torque, &obj->pos4F0);
     lbl_8006D5F0(&obj->dir1BC, &push, 0.2f * (scale * obj->mass));
     psvec_add(&obj->vel, &push, &obj->vel);
@@ -8733,25 +8536,18 @@ void fn_1_2B684(Fn2B684Obj *obj) {
         lbl_8006E1F0((void *)&up, 0.0f, 1.0f, 0.0f);
         dot = lbl_8006D6FC(&up, &obj->dir1BC);
         if (dot < 0.99f) {
-            f32 by, bz, y, x, bx, az, ay, ax, z;
-            ax = up.x; ay = up.y; az = up.z;
-            bz = obj->dir1BC.z; bx = obj->dir1BC.x; by = obj->dir1BC.y;
-            x = ay * bz;
-            y = az * bx;
-            z = ax * by;
-            x -= az * by;
-            y -= ax * bz;
-            z -= ay * bx;
-            axis.x = x;
-            axis.y = y;
-            axis.z = z;
-            sq = axis.x * axis.x;
-            sq += axis.y * axis.y;
-            sq += axis.z * axis.z;
+            f32 x, y, z;
+            mathutil_vec_cross_prod(&up, &obj->dir1BC, &axis);
+            x = axis.x;
+            y = axis.y;
+            z = axis.z;
+            sq = x * x;
+            sq += y * y;
+            sq += z * z;
             if (lbl_8006D0B4(sq) > 0.1f) {
-                sq = fn_1_2B684_square(dot);
-                t = 1.0f - sq;
-                fn_8006E7E4((void *)&q, (void *)&axis, (1365.0f * t));
+                t = 1.0f - fn_1_2B684_square(dot);
+                t = 1365.0f * t;
+                fn_8006E7E4((void *)&q, (void *)&axis, t);
                 mathutil_mtxA_from_quat(&q);
                 lbl_8006DFC4(obj->mtx14C);
                 lbl_8006DB74(obj->mtx14C);
@@ -8767,11 +8563,9 @@ void fn_1_2B684(Fn2B684Obj *obj) {
     }
 }
 
-#pragma opt_common_subs reset
 #undef GAME_MAIN_REL_STCOLI_TYPES_H
 #undef GAME_VEC3_H
 #undef dir
-#pragma opt_propagation reset
 /* fzgx:end fn_1_2B684 */
 
 /* fzgx:begin fn_1_2BA48 */
@@ -8890,23 +8684,12 @@ const f32 stcoli_unknown_BAC[2] = {9990.0f, -10.0f};
 
 /* end game/main_rel/camera_types.h */
 
-static inline void fn_1_2BD30_set(Vec3 *v, f32 x, f32 y, f32 z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 static inline int fn_1_2BD30_nonfinite(f32 x) {
     return (*(u32 *)&x & 0x7F800000) == 0x7F800000;
 }
 
 
-/* WARNING: compiler-diff device, not original code: obj->velZ through an inline under
- * opt_dead_assignments off (6 words with the plain read) */
-static inline f32 fn_1_2BD30_read_pointer(StcoliObj2BD30 * owner) { return owner->velZ; }
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_dead_assignments off
 
 f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
     Vec3 local;
@@ -8914,6 +8697,7 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
     f32 ax, ay, az;
     f32 vx, vy, vz;
     f32 lengthSquared;
+    f32 z, y, x;
 
     lbl_8006DAEC();
     lbl_8006DBAC((void *)&obj->rot);
@@ -8930,8 +8714,7 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
     if (lbl_8006D0B4(lengthSquared) > 0.00000011920929f) {
         lbl_8006D668(&out->dir);
     } else {
-        f32 negOne = -1.0f;
-        fn_1_2BD30_set(&out->dir, 0.0f, 0.0f, negOne);
+        vec_set_xyz(&out->dir, 0.0f, 0.0f, -1.0f);
     }
 
     ax = PPC_FABS(out->dir.x);
@@ -8941,31 +8724,31 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
     if (ax > ay) {
         if (ax > az) {
             m = ax;
-            fn_1_2BD30_set(&out->axis, out->dir.x, 0.0f, 0.0f);
+            vec_set_xyz(&out->axis, out->dir.x, 0.0f, 0.0f);
         } else {
             m = az;
-            fn_1_2BD30_set(&out->axis, 0.0f, 0.0f, out->dir.z);
+            vec_set_xyz(&out->axis, 0.0f, 0.0f, out->dir.z);
             out->depth = out->dir.z;
         }
     } else {
         if (ay > az) {
             m = ay;
-            fn_1_2BD30_set(&out->axis, 0.0f, out->dir.y, 0.0f);
+            vec_set_xyz(&out->axis, 0.0f, out->dir.y, 0.0f);
         } else {
             m = az;
-            fn_1_2BD30_set(&out->axis, 0.0f, 0.0f, out->dir.z);
+            vec_set_xyz(&out->axis, 0.0f, 0.0f, out->dir.z);
             out->depth = out->dir.z;
         }
     }
     lbl_8006D668(&out->axis);
 
-    vx = obj->velX;
-    if (fn_1_2BD30_nonfinite(vx) || fn_1_2BD30_nonfinite(vy = obj->velY) || fn_1_2BD30_nonfinite(vz = fn_1_2BD30_read_pointer(obj))) {
+    x = obj->velX;
+    if (fn_1_2BD30_nonfinite(x) || fn_1_2BD30_nonfinite(y = obj->velY) || fn_1_2BD30_nonfinite(z = obj->velZ)) {
         out->speed = 0.0f;
     } else {
-        lengthSquared = (vx * vx);
-        lengthSquared += vy * vy;
-        lengthSquared += vz * vz;
+        lengthSquared = (x * x);
+        lengthSquared += y * y;
+        lengthSquared += z * z;
         out->speed = lbl_8006D0B4(lengthSquared) / obj->scale;
     }
     lbl_8006E1C0(&out->axis, &out->axis);
@@ -8973,7 +8756,6 @@ f32 fn_1_2BD30(StcoliObj2BD30 *obj, StcoliOut2BD30 *out, Vec3 *src) {
     return PPC_FABS(m);
 }
 
-#pragma opt_dead_assignments reset
 
 #undef GAME_MAIN_REL_CAMERA_TYPES_H
 #undef GAME_VEC3_H

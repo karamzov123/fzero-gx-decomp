@@ -601,7 +601,7 @@ void fn_1_FD388(CasTex *arg0, f32 arg1) {
     fn_1_FD3A8(arg0, arg1);
 }
 
-#define FIFO(x) (*(volatile f32 *)GX_FIFO_BASE = (x)) /* volatile: hardware port */
+#include "dolphin/GXVert.h"
 
 static inline void cas_up_vector(CasVec *up) {
     CasVec v = {0.0f, 1.0f, 0.0f};
@@ -626,7 +626,6 @@ void fn_1_FD3A8(CasTex *arg0, f32 arg1) {
     f32 v6;
     CasMtx loc_78, loc_48, loc_18;
     CasColor loc_10[2];
-    void *lab_t1;
 
     v0 = arg0->unk_40;
     v1 = arg0->unk_44;
@@ -649,7 +648,7 @@ void fn_1_FD3A8(CasTex *arg0, f32 arg1) {
         CasColor grey = {0x80, 0x80, 0x80, 0x80};
         loc_10[0] = grey;
     }
-    fn_80074788(1); fn_800747D0(4, 0, 0, 0, 0, 2, 2); loc_10[1] = loc_10[0]; lab_t1 = &loc_10[1]; fn_800371F8(1, lab_t1);
+    fn_80074788(1); fn_800747D0(4, 0, 0, 0, 0, 2, 2); loc_10[1] = loc_10[0]; fn_800371F8(1, &loc_10[1]);
     fn_80074918(1, 7, 0); fn_800728A8(1, 4, 5, 0); fn_800720B0(0); fn_80072864(2);
     fn_80073778(lbl_1_data_3EFA8[0]->texobj2, 0);
     GXLoadTexMtxImm(lbl_801A6D00, 30, 0);
@@ -660,10 +659,14 @@ void fn_1_FD3A8(CasTex *arg0, f32 arg1) {
     fn_8003462C(128, 0, 4);
     {
         f32 a = v9 * v4; f32 c = v9 * v6; f32 d = v9 * v3; f32 b = v9 * v5;
-        FIFO(a); FIFO(b); FIFO(0.0f); FIFO(0.0f); FIFO(0.0f);
-        FIFO(a); FIFO(c); FIFO(0.0f); FIFO(0.0f); FIFO(1.0f);
-        FIFO(d); FIFO(c); FIFO(0.0f); FIFO(1.0f); FIFO(1.0f);
-        FIFO(d); FIFO(b); FIFO(0.0f); FIFO(1.0f); FIFO(0.0f);
+        GXPosition3f32(a, b, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(a, c, 0.0f);
+        GXTexCoord2f32(0.0f, 1.0f);
+        GXPosition3f32(d, c, 0.0f);
+        GXTexCoord2f32(1.0f, 1.0f);
+        GXPosition3f32(d, b, 0.0f);
+        GXTexCoord2f32(1.0f, 0.0f);
     }
 }
 
@@ -771,9 +774,36 @@ typedef struct {
 } FDB40Bits;
 
 
+typedef struct {
+    u8 pad_0[0x58C];
+    u32 unk_58C;
+} CasPartOwner;
+
+typedef struct {
+    CasPartOwner *unk_0;
+    u32 unk_4;
+    void **unk_8;
+} CasPart;
+
+typedef struct {
+    u8 pad_0[0x320];
+    s16 unk_320;
+    u8 pad_322[6];
+    s8 unk_328;
+    u8 pad_329[3];
+    CasPart parts[8];
+    u8 pad_38C[4];
+    u32 unk_390;
+    u8 pad_394[0xC];
+    void *unk_3A0;
+    u32 unk_3A4;
+    u8 pad_3A8[0x12];
+    s16 unk_3BA;
+} CasRacerObj;
+
 s32 fn_1_FDB40(void **arg0) {
-    u8 *p;
-    u8 *q;
+    CasRacerObj *p;
+    CasPartOwner *q;
     if (arg0 == 0) {
         return 0;
     }
@@ -781,23 +811,23 @@ s32 fn_1_FDB40(void **arg0) {
     if (p == 0) {
         return 0;
     }
-    if (*(s16 *)(p + 800) >= 4) {
+    if (p->unk_320 >= 4) {
         return 0;
     }
-    if (*(u32 *)(p + 932) == 0) {
+    if (p->unk_3A4 == 0) {
         return 0;
     }
-    if (*(s16 *)(p + 954) == 5) {
+    if (p->unk_3BA == 5) {
         return 0;
     }
-    if (PPC_RLWNM(*(u32 *)(p + 912), 6, 31, 31) && *(u32 *)(p + 928) == 0) {
+    if (PPC_RLWNM(p->unk_390, 6, 31, 31) && p->unk_3A0 == 0) {
         return 0;
     }
-    if ((*(u32 *)(p + 912) & 0x200000) != 0) {
+    if ((p->unk_390 & 0x200000) != 0) {
         return 0;
     }
-    q = *(u8 **)(p + 812);
-    if (q != 0 && (*(u32 *)(q + 1420) & 0x10) != 0) {
+    q = p->parts[0].unk_0;
+    if (q != 0 && (q->unk_58C & 0x10) != 0) {
         return 0;
     }
     return 1;
@@ -805,17 +835,18 @@ s32 fn_1_FDB40(void **arg0) {
 
 struct fn_1_FDC00_Arg1 { u8 pad_0[0x40F0]; s16 *unk_40F0; };
 typedef struct { u32 unk_0; u32 unk_4; u32 unk_8; } CasTriple;
-void fn_1_FDC00(void *arg0, struct fn_1_FDC00_Arg1 *arg1, f32 arg2) {
-    u8 *v0;
+void fn_1_FDC00(CasRacerObj **arg0, struct fn_1_FDC00_Arg1 *arg1, f32 arg2) {
+    CasRacerObj *v0;
+    void *v1;
     s8 v3;
     s16 v4;
     CasTriple loc_10;
     u32 loc_C;
     u32 loc_8;
     if (arg0 != 0) {
-        v0 = *(u8 **)arg0;
-        v3 = (s8)*(s16 *)(v0 + 954);
-        if ((*(u32 *)(v0 + 912) & 0x4000000) != 0) {
+        v0 = *arg0;
+        v3 = (s8)v0->unk_3BA;
+        if ((v0->unk_390 & 0x4000000) != 0) {
             loc_C = 0;
             loc_8 = 0;
             {
@@ -823,36 +854,29 @@ void fn_1_FDC00(void *arg0, struct fn_1_FDC00_Arg1 *arg1, f32 arg2) {
                 loc_10 = zero;
             }
             v4 = *arg1->unk_40F0;
-            v0 = *(u8 **)(v0 + 928);
+            v1 = v0->unk_3A0;
             switch (v4) {
             case 0:
-                fn_1_14DE80(v0, &loc_C, &loc_8, v3, 1.0f);
+                fn_1_14DE80(v1, &loc_C, &loc_8, v3, 1.0f);
                 break;
             case 1:
-                fn_1_14E054(v0, &loc_10, v3, 1.0f);
+                fn_1_14E054(v1, &loc_10, v3, 1.0f);
                 break;
             case 2:
-                fn_1_14E198(v0, &loc_10, v3, 1.0f);
+                fn_1_14E198(v1, &loc_10, v3, 1.0f);
                 break;
             }
         } else {
             v4 = *arg1->unk_40F0;
             if (v4 == 0) {
                 fn_1_87238(v0, v3, 1.0f);
-            } else if (*(s8 *)(v0 + 808) == 4) {
-                v0 += v3 * 12;
-                v0 = *(u8 **)(v0 + 820);
-                fn_1_55210(((void **)v0)[v4]);
-            } else if (*(s8 *)(v0 + 808) == 40) {
+            } else if (v0->unk_328 == 4) {
+                fn_1_55210(v0->parts[v3].unk_8[v4]);
+            } else if (v0->unk_328 == 40) {
                 if (v3 == 0) {
-                    v0 += v3 * 12;
-                    v0 = *(u8 **)(v0 + 820);
-                    v0 += v4 * 4;
-                    fn_1_55210(*(void **)(v0 + 8));
+                    fn_1_55210(v0->parts[v3].unk_8[v4 + 2]);
                 } else {
-                    v0 += v3 * 12;
-                    v0 = *(u8 **)(v0 + 820);
-                    fn_1_55210(((void **)v0)[v4]);
+                    fn_1_55210(v0->parts[v3].unk_8[v4]);
                 }
             }
         }

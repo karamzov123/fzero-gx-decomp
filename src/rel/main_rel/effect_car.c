@@ -39,7 +39,7 @@ typedef struct Fn1_6C87CCar {
     u8 unk_b8[0x30];
 } Fn1_6C87CCar;
 
-struct fn_1_6D488_Arg0 { u8 pad_0[0x18]; s16 unk_18; };
+struct fn_1_6D488_Arg0 { u8 pad_0[0x18]; s16 unk_18; u8 pad_1a[0x9e]; f32 mtx[3][4]; };
 
 typedef struct Vec68B6C {
     f32 x, y, z;
@@ -476,19 +476,38 @@ static inline f32 fn_1_68284_clampf(f32 lo, f32 hi, f32 x) {
 #define S16_AT(p, o) (*(s16 *)((u8 *)(p) + (o)))
 #define U16_AT(p, o) (*(u16 *)((u8 *)(p) + (o)))
 #define S8_AT(p, o) (*(s8 *)((u8 *)(p) + (o)))
-static inline f32 fn_1_68284_effect_distance(const f32 *p, const f32 *q) {
-    f32 x = p[0] - q[0];
-    f32 y = p[1];
-    f32 z;
-    y -= q[1];
-    z = p[2];
-    z -= q[2];
-    x *= x;
-    x = y*y + x;
-    x = z*z + x;
-    return lbl_8006D0B4(x);
+static inline f32 effect_distance(const Vec3 *a, const Vec3 *b) {
+    f32 dx = a->x;
+    f32 dy = a->y;
+    f32 dz = a->z;
+    f32 sum;
+
+    dx -= b->x;
+    dy -= b->y;
+    dz -= b->z;
+
+    sum = dx * dx;
+    sum += dy * dy;
+    sum += dz * dz;
+    return lbl_8006D0B4(sum);
 }
-#define DISTANCE() fn_1_68284_effect_distance((f32 *)&loc_5C,loc_8)
+
+/* Distance from pos to the nearest player. */
+static inline f32 effect_nearest_player_distance(const Vec3 *pos) {
+    Vec3 player;
+    u32 count;
+    u32 i;
+    f32 min;
+
+    count = fn_1_58C4();
+    fn_1_681C(0, &player);
+    min = effect_distance(pos, &player);
+    for (i = 1; i < count; i++) {
+        fn_1_681C(i, &player);
+        min = (min < effect_distance(pos, &player)) ? min : effect_distance(pos, &player);
+    }
+    return min;
+}
 
 static inline void fn_1_68284_cross(const Vec3f *a, const Vec3f *b, f32 *out) {
     f32 ax, ay, az, bx, by, bz;
@@ -516,10 +535,7 @@ void fn_1_68284(u32 arg0) {
     u32 data;
     s16 level;
     s32 active;
-    u32 i;
-    u32 count;
-    /* WARNING: compiler-diff device, not original code: one-field f32 carrier; a plain f32 changes 349 disassembly lines */
-    struct { f32 value; } distance;
+    f32 distance;
     f32 speed;
     f32 a, c, b;
     s32 divisor;
@@ -533,7 +549,6 @@ void fn_1_68284(u32 arg0) {
     Vec3f loc_2C;
     f32 loc_20[3];
     Vec3f loc_14;
-    f32 loc_8[3];
 
     id = S16_AT(arg0,0x18);
     data = U32_AT(arg0,0x38);
@@ -541,13 +556,7 @@ void fn_1_68284(u32 arg0) {
     state = fn_1_868C0(id);
     level = S16_AT(state,0x3ba);
     fn_1_862D4(id, &loc_5C);
-    count = fn_1_58C4();
-    fn_1_681C(0,loc_8);
-    distance.value = DISTANCE();
-    for (i = 1; i < count; i++) {
-        fn_1_681C(i, loc_8);
-        distance.value = distance.value < DISTANCE() ? distance.value : DISTANCE();
-    }
+    distance = effect_nearest_player_distance((Vec3 *)&loc_5C);
     loc_50 = *(Vec3f *)(arg0 + 0x3c);
     loc_44.x = F32_AT(&loc_5C,0) - loc_50.x;
     loc_44.y = F32_AT(&loc_5C,4) - loc_50.y;
@@ -562,7 +571,7 @@ void fn_1_68284(u32 arg0) {
     lbl_8006D668(loc_20);
     *(Triple *)(arg0 + 0x3c) = loc_5C;
     *(Vec3f *)(arg0 + 0x48) = loc_44;
-    F32_AT(arg0,0x88) = distance.value;
+    F32_AT(arg0,0x88) = distance;
     a = F32_AT(data,0x184);
     if (a < 25.0f) {
         divisor = 30;
@@ -971,8 +980,6 @@ static inline f32 clamp694A4(f32 x, f32 lo, f32 hi) {
 #pragma fp_contract off
 /* WARNING: compiler-diff device, not original code: opt_lifetimes off; removal changes 46 disassembly lines (effect_car/fn_1_680F8.c) */
 #pragma opt_lifetimes off
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 18 disassembly lines (effect_car/fn_1_680F8.c) */
-#pragma opt_propagation off
 void fn_1_694A4(s32 id, Vec694A4 *pos, Vec694A4 *up, f32 scale) {
     static const Vec694A4 zero = { 0.0f, 0.0f, 0.0f };
     Effect694A4 effect;
@@ -1033,12 +1040,9 @@ void fn_1_694A4(s32 id, Vec694A4 *pos, Vec694A4 *up, f32 scale) {
         tx = effect.tangent.x;
         ty = effect.tangent.y;
         tz = effect.tangent.z;
-        nx = normal.x;
-        ny = normal.y;
-        nz = normal.z;
-        d = tx * nx;
-        d = __fmadds(ty, ny, d);
-        d = __fmadds(tz, nz, d);
+        d = tx * (nx = normal.x);
+        d = __fmadds(ty, ny = normal.y, d);
+        d = __fmadds(tz, nz = normal.z, d);
         d = 23.0f - d;
         effect.tangent.x = tx + d * nx;
         effect.tangent.y = ty + d * ny;
@@ -1093,7 +1097,6 @@ void fn_1_694A4(s32 id, Vec694A4 *pos, Vec694A4 *up, f32 scale) {
     }
 }
 #pragma opt_lifetimes reset
-#pragma opt_propagation reset
 #pragma fp_contract reset
 typedef struct fn_1_69BBC_EffectCar {
     u8 pad_00[0x1a];
@@ -2166,18 +2169,7 @@ f32 arg2;
 
 #define FIELD(type, ptr, offset) (*(type *)((u8 *)(ptr) + (offset)))
 #define RAND() ((f32)(u16)fn_1_584AC() / 32767.0f)
-static inline f32 fn_1_6BFB8_length3(f32 x, f32 z, f32 y, f32 *v) {
-    x -= v[0];
-    y -= v[1];
-    x *= x;
-    z -= v[2];
-    x = y*y + x;
-    x = z*z + x;
-    return lbl_8006D0B4(x);
-}
-static inline f32 fn_1_6BFB8_length(u32 p, f32 *v) {
-    return fn_1_6BFB8_length3(FIELD(f32,p,0x7c), FIELD(f32,p,0x84), FIELD(f32,p,0x80), v);
-}
+
 static inline f32 fn_1_6BFB8_mag(Vec3 *v) {
     f32 s, y, z;
     s = v->x * v->x;
@@ -2187,21 +2179,13 @@ static inline f32 fn_1_6BFB8_mag(Vec3 *v) {
     s = (f32)(z * z + s);
     return lbl_8006D0B4(s);
 }
-static inline f32 fn_1_6BFB8_min(f32 distance, u32 p, f32 *v) {
-    if (distance < fn_1_6BFB8_length(p, v)) return distance;
-    distance = fn_1_6BFB8_length(p, v);
-    return distance;
-}
-#define fn_1_6BFB8_nearest(d,p,v) (*(d) = fn_1_6BFB8_min(*(d),p,v))
-#define LENGTH() fn_1_6BFB8_length(v0,loc_8)
+
+
 
 void fn_1_6BFB8(u32 arg0) {
     u32 v0;
     u32 v9;
     u32 v2;
-    u32 player_count;
-    /* WARNING: compiler-diff device, not original code: one-field loop counter; a plain u32 at 5 declaration positions takes r27 for retail r26 */
-    struct { u32 value; } v21;
     f32 v4;
     f32 v5;
     f32 v40;
@@ -2211,20 +2195,13 @@ void fn_1_6BFB8(u32 arg0) {
     EffectParticle loc_20;
     Vec3 *loc_68;
     Vec3 loc_14;
-    f32 loc_8[3];
 
     v0 = FIELD(u32,arg0,0x38);
     v9 = fn_1_864E8(FIELD(s16,arg0,0x18));
     fn_1_868C0(FIELD(s16,arg0,0x18));
     if (!fn_1_66B8((void *)(arg0 + 0x3c), 4.0f)) return;
     if (fn_1_6EC0((u8)fn_1_5910())) {
-        player_count = fn_1_58C4();
-        fn_1_681C(0, loc_8);
-        v4 = LENGTH();
-        for (v21.value = 1; v21.value < player_count; v21.value++) {
-            fn_1_681C(v21.value, loc_8);
-            v4 < LENGTH() ? (v4 = v4) : (v4 = LENGTH());
-        }
+        v4 = effect_nearest_player_distance(&FIELD(Vec3, v0, 0x7c));
         if (v4 > 100.0f) return;
     }
     memset(&loc_20, 0, 0xe8);
@@ -2310,8 +2287,7 @@ void fn_1_6BFB8(u32 arg0) {
 }
 #undef FIELD
 #undef RAND
-#undef fn_1_6BFB8_nearest
-#undef LENGTH
+
 /* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2EBC..0x2EE4 in retail order (strip_allow.txt). */
 static void effect_car_stripped_0(f32 *f, f64 *d) {
     f[0] = 182.04445f;
@@ -2442,7 +2418,6 @@ void fn_1_6C87C(Fn1_6C87CCar *car, Fn1_6C87CVec *dir, f32 arg2) {
 }
 #undef RANDF
 #undef CLAMP
-#define lbl_8006D5F0(a, b, c) lbl_8006D5F0((c), (a), (b))
 
 void fn_1_6CF3C(struct fn_1_6CF3C_Arg0 *arg0, struct fn_1_6CF3C_Vec *arg1, f32 arg2, f32 arg3) {
     s16 v0;
@@ -2479,7 +2454,7 @@ void fn_1_6CF3C(struct fn_1_6CF3C_Arg0 *arg0, struct fn_1_6CF3C_Vec *arg1, f32 a
         t2 = __fmadds(v16, v16, t2);
         t2 = lbl_8006D0B4(__fmadds(arg0->unk_48.z, arg0->unk_48.z, t2));
         if (t2 > v6) {
-            lbl_8006D5F0(&arg0->unk_48, &arg0->unk_48, v6);
+            lbl_8006D5F0(v6, &arg0->unk_48, &arg0->unk_48);
         }
         *(struct fn_1_6CF3C_Vec *)(&loc_8.pos) = arg0->unk_3C;
         *(struct fn_1_6CF3C_Vec *)(&loc_8.vel) = arg0->unk_48;
@@ -2496,7 +2471,7 @@ void fn_1_6CF3C(struct fn_1_6CF3C_Arg0 *arg0, struct fn_1_6CF3C_Vec *arg1, f32 a
         v24 = arg3 * ((fn_1_584AC() / 32767.0f) - 0.5);
         loc_8.vel.z = (f32)((f64)loc_8.vel.z + v24);
         t2 = (v7 < 0.2 ? 0.2 : (v7 > 1.3 ? 1.3 : v7));
-        lbl_8006D5F0(arg1, arg1, t2);
+        lbl_8006D5F0(t2, arg1, arg1);
         loc_8.vel.x += arg1->x;
         loc_8.vel.y += arg1->y;
         loc_8.vel.z += arg1->z;
@@ -2517,7 +2492,6 @@ void fn_1_6CF3C(struct fn_1_6CF3C_Arg0 *arg0, struct fn_1_6CF3C_Vec *arg1, f32 a
         v15--;
     }
 }
-#undef lbl_8006D5F0
 /* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x2FA4..0x2FBC in retail order (strip_allow.txt). */
 static void effect_car_stripped_1(f32 *f, f64 *d) {
     f32 v[4] = {0.0f, 1.0f, 0.5f, 34.0f};
@@ -2525,13 +2499,7 @@ static void effect_car_stripped_1(f32 *f, f64 *d) {
     f[0] = v[0] + v[1] + v[2] + v[3];
     d[0] = 10.0;
 }
-/* WARNING: compiler-diff device, not original code: opt_loop_invariants off; removal changes 339 disassembly lines (effect_car/fn_1_6D488.c) */
-#pragma opt_loop_invariants off
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 340 disassembly lines (effect_car/fn_1_6D488.c) */
-#pragma opt_propagation off
 void fn_1_6D488(struct fn_1_6D488_Arg0 *arg0) {
-    /* WARNING: compiler-diff device, not original code: pointer carrier; passing the address directly changes 340 disassembly lines */
-    void * lab_t1;
     u16 count;
     EffectParticle loc_20;
     struct Sig_fn_1_867CC_fn_1_867CC_Arg1 loc_14;
@@ -2550,14 +2518,13 @@ void fn_1_6D488(struct fn_1_6D488_Arg0 *arg0) {
         loc_20.unk_5A = (s32)(768.0f + (f32)(768.0f * ((f32)(u16)fn_1_584AC() / 32767.0f)));
         loc_20.unk_5C = (s32)(768.0f + (f32)(768.0f * ((f32)(u16)fn_1_584AC() / 32767.0f)));
         if (!fn_1_66B8(&loc_14, 4.0f)) break;
-        lbl_8006DC6C((u8 *)arg0 + 0xb8);
+        lbl_8006DC6C(arg0->mtx);
         mathutil_mtxA_set_translate((Vec3 *)&loc_14);
         mathutil_mtxA_rotate_y(loc_20.rot_y);
         mathutil_mtxA_rotate_x(loc_20.rot_x);
         {
             Vec3 velocity = {0.0f, 0.0f, -2.0f};
-            lab_t1 = &loc_20.pos;
-            lbl_8006E1B0(&velocity, lab_t1);
+            lbl_8006E1B0(&velocity, &loc_20.pos);
         }
         loc_20.scale = 4.0f;
         if ((s8)fn_1_86634(arg0->unk_18) != -1) fn_1_59078( (Obj_1_bss_6C84C_Target *)(&loc_20));
@@ -2565,8 +2532,6 @@ void fn_1_6D488(struct fn_1_6D488_Arg0 *arg0) {
         count--;
     }
 }
-#pragma opt_propagation reset
-#pragma opt_loop_invariants reset
 struct Fn1_6D6A8Work {
     u8 pad_00[0x8];
     u32 field_08;
@@ -2856,13 +2821,10 @@ typedef struct {
     u32 unk_E8;
 } Tgt_T;
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 16 disassembly lines (effect_car/fn_1_6DD68.c) */
-#pragma opt_propagation off
 void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2) {
     f32 u;
     f32 t;
     f32 v;
-    f32 w;
 
     if (fn_1_58C4() >= 3) {
         return;
@@ -2878,15 +2840,13 @@ void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2) {
     x.unk_3C.x = x.unk_3C.x - x.unk_48.x;
     x.unk_3C.y = x.unk_3C.y - x.unk_48.y;
     x.unk_3C.z = x.unk_3C.z - x.unk_48.z;
-    t = (u32)(fn_1_584AC() & 0xFFFF) / 32767.0f;
-    w = (0.2f * t);
-    u = 0.8f + w;
+    t = 0.2f * ((u32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+    u = 0.8f + t;
     v = arg2 * u;
     x.unk_2C = 5.0f * v;
     x.unk_28 = 3.0f * v;
-    t = (u32)(fn_1_584AC() & 0xFFFF) / 32767.0f;
-    w = (0.2f * t);
-    u = 0.8f + w;
+    t = 0.2f * ((u32)(fn_1_584AC() & 0xFFFF) / 32767.0f);
+    u = 0.8f + t;
     x.unk_1C = (255.0f * (0.5f * (1.0f + u))) / 255.0f;
     x.unk_20 = (224.0f * u) / 255.0f;
     x.unk_24 = (176.0f * u) / 255.0f;
@@ -2895,7 +2855,6 @@ void fn_1_6E140(Vec3_T *arg0, Vec3_T *arg1, f32 arg2) {
     fn_1_58F50(&x);
 }
 }
-#pragma opt_propagation reset
 /* WARNING: compiler-diff device, not original code. Stub for a function retail stripped: it creates the unread literals of .rodata 0x3010..0x301C in retail order (strip_allow.txt). */
 static void effect_car_stripped_3(f32 *f) {
     f32 v[3] = {0.0f, 0.1f, 2.0f};
@@ -2992,8 +2951,6 @@ static void effect_car_stripped_4(f32 *f) {
     f[0] = v[0] + v[1] + v[2] + v[3] + v[4];
 }
 
-/* WARNING: compiler-diff device, not original code: opt_loop_invariants off; removal changes 366 disassembly lines (effect_car/fn_1_6E62C.c) */
-#pragma opt_loop_invariants off
 void fn_1_6E62C(arg0, arg1, arg2)
 u32 arg0;
 void * arg1;
@@ -3054,7 +3011,7 @@ f32 arg2;
     u32 loc_8;
     s32 t1;
     s16 t2;
-    u8 * t3;
+
     f32 t4;
     u32 t5;
     u32 t6;
@@ -3066,7 +3023,7 @@ f32 arg2;
     u32 t13;
     u32 t14;
     u32 t15;
-    s16 t16;
+
     lbl_8006DD14( (void *)((arg0 + 184)), &loc_20);
     v0 = *(u32 *)(arg0 + 56);
     loc_50.owner = 0;
@@ -3096,9 +3053,7 @@ f32 arg2;
     v5 = v25;
     }
     if (loc_50.owner == 0) {
-    v1 = (u32)&loc_50;
-    t3 = (memset( (void *)(v1), 0, 232));
-    v1 = (s32)(t3);
+    memset(&loc_50, 0, 232);
     v26 = *(s16 *)((u8 *)arg0 + 24);
     loc_50.id = v26;
     loc_50.kind = 24;
@@ -3258,7 +3213,6 @@ f32 arg2;
     t15 = fn_1_584AC();
     v1 = t15;
     v59 = (v1 & 0xFFFF);
-    v1 = (u32)&loc_50;
     v47 = v59;
     v47 = (f32)((v47 / 32767.0f));
     v47 = ((0.5f * v47));
@@ -3267,8 +3221,7 @@ f32 arg2;
     loc_50.color.x = v47;
     loc_50.color.y = v47;
     loc_50.color.z = v47;
-    t16 = fn_1_58F50((const void *)v1);
-    v1 = t16;
+    fn_1_58F50(&loc_50);
     v47 = 2.0f;
     v9 = (v9 - v47);
     v47 = 0.0f;
@@ -3318,18 +3271,7 @@ void fn_1_6ED40(struct fn_1_6ED40_Arg0 *arg0, void *arg1) {
   loc_8 = init;
  }
  lbl_8006DC6C(arg0->unk_B8);
- {
- f32 z;
- f32 y;
- f32 x;
- /* Volatile preserves the retail translation-column load order. */
- x=arg0->unk_3C;
- y=arg0->unk_40;
- z=arg0->unk_44;
- mathutilData->mtxA[0][3]=x;
- mathutilData->mtxA[1][3]=y;
- mathutilData->mtxA[2][3]=z;
- }
+ mathutil_mtxA_set_translate((Vec3 *)&arg0->unk_3C);
  lbl_8006E1B0( (Fn183D28Vec3 *)(&loc_8), (Fn183D28Vec3 *)(&loc_8));
  v2=1;
  while(v2) {
@@ -3531,25 +3473,9 @@ void fn_1_6F8D0(void *arg0, void *arg1) {
         fn_1_6F90C( (struct fn_1_6F90C_EffectCar *)(arg0), arg1);
     }
 }
-#pragma opt_loop_invariants reset
 #define EFFECT_RAND() \
     (lbl_801A63C0 = (lbl_801A63C0) * 0x676A4B6B + 0x33CB, (s32)((lbl_801A63C0 >> 16) & 0x7FFF))
 
-static inline f32 fn_1_6F90C_effect_distance(fn_1_6F90C_Vec3f *a, fn_1_6F90C_Vec3f *b) {
-    f32 dx = a->x;
-    f32 dy = a->y;
-    f32 dz = a->z;
-    f32 sum;
-
-    dx -= b->x;
-    dy -= b->y;
-    dz -= b->z;
-
-    sum = dx * dx;
-    sum += dy * dy;
-    sum += dz * dz;
-    return lbl_8006D0B4(sum);
-}
 
 static inline f32 effect_clamp(f32 v, f32 lo, f32 hi) {
     f32 r;
@@ -3563,11 +3489,10 @@ static inline f32 effect_clamp(f32 v, f32 lo, f32 hi) {
     return r;
 }
 
+
 void fn_1_6F90C(struct fn_1_6F90C_EffectCar *self, void *arg1) {
     struct EffectCarData *data = self->data;
     fn_1_6F90C_Vec3f shake;
-    u32 count;
-    u32 i;
     f32 scale;
     f32 min;
     f32 t;
@@ -3595,20 +3520,7 @@ void fn_1_6F90C(struct fn_1_6F90C_EffectCar *self, void *arg1) {
     fn_1_71024( (Fn1_71024Car *)(self), (Fn1_71024Vec *)(arg1), 0x37, 5.7f);
     fn_1_702A0(self, arg1, (0x14), (1));
     if (data->field_475 != -1) {
-        fn_1_6F90C_Vec3f pos;
-
-        count = fn_1_58C4();
-        fn_1_681C( (0), (fn_1_6F90C_Vec3f *)(&pos));
-        min = fn_1_6F90C_effect_distance(&self->pos, &pos);
-        for (i = 1; i < count; i++) {
-            fn_1_681C( i, (fn_1_6F90C_Vec3f *)(&pos));
-            if (min < fn_1_6F90C_effect_distance(&self->pos, &pos)) {
-                /* WARNING: compiler-diff device, not original code: min = min keeps retail's branch shape; !(min < d), an empty then-branch and ?: change 213-215 lines */
-                min = min;
-            } else {
-                min = fn_1_6F90C_effect_distance(&self->pos, &pos);
-            }
-        }
+        min = effect_nearest_player_distance((Vec3 *)&self->pos);
         t = 50.0f * (min / 800.0f);
         scale = effect_clamp(t, 1.0f, 50.0f);
     } else {
@@ -3979,36 +3891,22 @@ typedef struct Fn1_71024Work {
     u8 pad_b8[0x30];
 } Fn1_71024Work;
 
-static inline f32 fn_1_71024_dist(Fn1_71024Car *car, Fn1_71024Vec *p) {
-    f32 dx = car->pos.x;
-    f32 dy = car->pos.y;
-    f32 dz = car->pos.z;
-    f32 sq;
-    dx -= p->x;
-    dy -= p->y;
-    dz -= p->z;
-    sq = dx * dx;
-    sq += dy * dy;
-    sq += dz * dz;
-    return lbl_8006D0B4(sq);
-}
+
 /* Random offset in [-1, 1]. */
 static inline f64 fn_1_71024_jitter(void) {
     return 2.0 * (fn_1_584AC() / 32767.0f - 0.5);
 }
-#define FN_1_71024_DIST(car, p) fn_1_71024_dist(car, &(p))
+
 #define FN_1_71024_SCALE(d) (10.0f * ((d) / 800.0f))
 
+
 void fn_1_71024(Fn1_71024Car *car, Fn1_71024Vec *vel, u32 count, f32 scale) {
-    Fn1_71024Vec point;
     Fn1_71024Work work;
     u8 *owner;
     f32 ratio;
     f32 s;
     f32 r;
     f32 min;
-    u32 n;
-    u32 i;
 
     owner = car->unk_38;
     memset(&work, 0, sizeof(work));
@@ -4051,18 +3949,7 @@ void fn_1_71024(Fn1_71024Car *car, Fn1_71024Vec *vel, u32 count, f32 scale) {
     work.unk_10 = (s16)(s * count);
 
     if ((s8)owner[0x475] != -1) {
-        n = fn_1_58C4();
-        fn_1_681C(0, &point);
-        min = FN_1_71024_DIST(car, point);
-        for (i = 1; i < n; i++) {
-            fn_1_681C(i, &point);
-            if (min < FN_1_71024_DIST(car, point)) {
-                /* WARNING: compiler-diff device, not original code: min = min keeps retail's branch shape; !(min < d) and ?: change 357 lines */
-                min = min;
-            } else {
-                min = FN_1_71024_DIST(car, point);
-            }
-        }
+        min = effect_nearest_player_distance((Vec3 *)&car->pos);
         /* clamp 10 * min / 800 to [1, 10] */
         r = 1.0f;
         r = (FN_1_71024_SCALE(min) < r) ? r
@@ -4074,7 +3961,7 @@ void fn_1_71024(Fn1_71024Car *car, Fn1_71024Vec *vel, u32 count, f32 scale) {
     }
     fn_1_59078(&work);
 }
-#undef FN_1_71024_DIST
+
 #undef FN_1_71024_SCALE
  
 
@@ -4150,50 +4037,25 @@ void fn_1_714A8(struct Fn1_714A8Car *car, f32 *axis, u32 arg2, f32 size) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: opt_lifetimes off; removal changes 14 disassembly lines (effect_car/fn_1_71768.c) */
-#pragma opt_lifetimes off
-static inline f32 fn_1_71768_distance(u32 arg0, const f32 *loc_8) {
-    f32 y, z, x;
-    x = *(f32 *)(arg0 + 60) - loc_8[0];
-    y = *(f32 *)(arg0 + 64);
-    y -= loc_8[1];
-    z = *(f32 *)(arg0 + 68);
-    z -= loc_8[2];
-    x = (x * x);
-    x = y * y + x;
-    x = z * z + x;
-    return lbl_8006D0B4(x);
-}
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 32 disassembly lines (effect_car/fn_1_71768.c) */
-#pragma opt_propagation off
 void fn_1_71768(u32 arg0, u32 arg1) {
     u32 v0;
     u8 v22;
-    f32 v14;
     s16 v1;
     s32 v2;
-    f32 v3;
-    s32 v4;
     f32 v5;
     f32 v7;
-    s32 v8;
-    f32 v13;
     f32 v25;
     f32 v26;
     f64 v27;
     f64 v28;
     f64 v31;
-    f32 v29;
     f32 v30;
     f32 v32;
     f32 v33;
     f32 v34;
     EffectParticle loc_14;
-    f32 loc_8[3];
     /* frame */
-    f32 t3;
-    f32 t5;
     u32 t7;
     u32 t12;
     u32 t13;
@@ -4207,24 +4069,8 @@ void fn_1_71768(u32 arg0, u32 arg1) {
     v22 = 3;
     loc_14.owner = (0x10000 - 1);
     if ((s8)*(u8 *)(v0 + 1141) != -1) {
-    v4 = fn_1_58C4();
-    fn_1_681C(0, loc_8);
-    t3 = fn_1_71768_distance(arg0, loc_8);
-    v3 = t3;
-    v7 = v3;
-    v8 = 1;
-    while ((u32)v8 < v4) {
-    fn_1_681C(v8 & 0xFF, loc_8);
-    t5 = fn_1_71768_distance(arg0, loc_8);
-    v3 = t5;
-    v7 < v3 ? (v7 = v7) : (v7 = fn_1_71768_distance(arg0, loc_8));
-    v8++;
-    }
-    v3 = 30.0f;
-    v13 = (v3 * (v7 / 800.0f));
-    v14 = 1.0f;
-    v14 = v13 < v14 ? v14 : (v13 > v3 ? v3 : v13);
-    loc_14.scale = v14;
+    v7 = effect_nearest_player_distance((Vec3 *)(arg0 + 60));
+    loc_14.scale = CLAMP(30.0f * (v7 / 800.0f), 1.0f, 30.0f);
     } else {
     loc_14.scale = 1.0f;
     }
@@ -4242,12 +4088,10 @@ void fn_1_71768(u32 arg0, u32 arg1) {
     loc_14.vel.x = (f32)(f64)((f64)(loc_14.vel.x) + (f64)(v27));
     v28 = ((v26) * (((((u32)(fn_1_584AC() & 0xFFFF) / 32767.0f)) - (0.5))));
     loc_14.vel.y = (f32)(f64)((f64)(loc_14.vel.y) + (f64)(v28));
-    t7 = fn_1_584AC();
-    v29 = (loc_14.scale / 3.0f);
-    v30 = 1.0f;
-    v31 = ((v26) * (((((t7 & 0xFFFF) / 32767.0f)) - (0.5))));
+    v31 = ((v26) * (((((u32)(fn_1_584AC() & 0xFFFF) / 32767.0f)) - (0.5))));
     loc_14.vel.z = (f32)(f64)((f64)(loc_14.vel.z) + (f64)(v31));
-    v30 = (v30 * (v29 < v30 ? v30 : (v29 > (v5 = 5.0f) ? v5 : v29)));
+    v30 = 1.0f;
+    v30 *= CLAMP(loc_14.scale / 3.0f, 1.0f, 5.0f);
     lbl_8006D5F0(v30, (void *)(arg1), (void *)(arg1));
     loc_14.vel.x = (f32)(loc_14.vel.x + *(f32 *)((u8 *)arg1 + 0));
     loc_14.vel.y = (f32)(loc_14.vel.y + *(f32 *)((u8 *)arg1 + 4));
@@ -4294,8 +4138,6 @@ static void effect_car_stripped_7(f32 *f) {
 
     f[0] = v[0] + v[1] + v[2] + v[3];
 }
-#pragma opt_lifetimes reset
-#pragma opt_propagation reset
 
 typedef struct Fn1_71D0CEffect {
     u8 pad_00[0xc];

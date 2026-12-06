@@ -311,28 +311,29 @@ void fn_1_131558(void) {
 }
 
 void fn_1_131620(void) {
-    /* WARNING: compiler-diff device, not original code. One-field carrier i and the lab_t1 carrier keep retail register numbering. */
-    struct { u32 value; } i;
+    u32 i;
+    MemcardEntry *card;
     MemcardEntry *entry;
-    u32 lab_t1;
+    s32 result;
+
     if (fn_1_B7C00() == 0) {
         if (fn_1_B7CD4() == 0) {
-            lab_t1 = fn_1_B7C5C();
-            OSReport("result_code: %d\n", lab_t1);
-            entry = s_cm_entries;
-            for (i.value = 0; i.value < 128; i.value++) {
-                if (entry[i.value].unk_24 != 0) {
-                    fn_1_46B4(lbl_801A6410, entry[i.value].unk_2C, "custom_memcard.c", 0x1c9);
+            result = fn_1_B7C5C();
+            OSReport("result_code: %d\n", result);
+            card = s_cm_entries;
+            for (i = 0; i < 128; i++, card++) {
+                if (card->unk_24 != 0) {
+                    fn_1_46B4(lbl_801A6410, card->unk_2C, "custom_memcard.c", 0x1c9);
                 }
             }
             lbl_1_bss_8CA40 = -1;
         } else {
             entry = s_cm_entries;
-            for (i.value = 0; i.value < 128; i.value++, entry++) {
+            for (i = 0; i < 128; i++, entry++) {
                 if (entry->unk_24 != 0) {
-                    s_cm_list_ptr[i.value] = entry->unk_2C;
+                    s_cm_list_ptr[i] = entry->unk_2C;
                 } else {
-                    s_cm_list_ptr[i.value] = 0;
+                    s_cm_list_ptr[i] = 0;
                 }
             }
             lbl_1_bss_8CA40 = -1;

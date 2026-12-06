@@ -105,8 +105,6 @@ extern void fn_80053DB4(void *, void *, s32, void *);
 
 s32 fn_800519B0(u8 *, u32, u32 *, AhxHeader *);
 
-/* WARNING: compiler-diff device, not original code. Only this function matches with size optimization. */
-#pragma optimize_for_size on
 void fn_80050698(AhxBits *arg0, AhxStreamInfo *arg1, void *arg2, void *arg3, s32 arg4, void *arg5) {
     void *v13, *v12, *v11;
     void *v9, *v8, *v7;
@@ -128,6 +126,7 @@ void fn_80050698(AhxBits *arg0, AhxStreamInfo *arg1, void *arg2, void *arg3, s32
     s32 t0, t1, t2, t3, t4;
     s8 *tp;
     s32 b;
+    s32 k;
     v0 = arg1->unk_18;
     v1 = arg1->unk_4;
     v2 = arg1->unk_10;
@@ -235,15 +234,14 @@ void fn_80050698(AhxBits *arg0, AhxStreamInfo *arg1, void *arg2, void *arg3, s32
     for (v34 = v2; v34 < 32; v34++) {
         v36 = v33;
         for (v35 = 0; v35 < v1; v35++) {
-            *(f32 *)v36 = v31;
-            *(f32 *)((u8 *)v36 + 128) = v31;
-            *(f32 *)((u8 *)v36 + 256) = v31;
+            for (k = 0; k < 3; k++) {
+                ((f32 *)v36)[k * 32] = v31;
+            }
             v36 = (u8 *)v36 + 384;
         }
         v33 = (u8 *)v33 + 4;
     }
 }
-#pragma optimize_for_size reset
 
 void fn_80050BD4(AhxBits *ctx, AhxStreamInfo *info,
                  u32 present[][32], s32 kind[][32], s32 out[][3][32]) {
@@ -468,54 +466,41 @@ s32 fn_800510D8(AhxDecoder *obj) {
     return 0;
 }
 
-struct AhxHeaderLocals {
-    u32 field_8;
-    AhxHeader buf;
-};
-
-/* WARNING: compiler-diff device, not original code. Retail reloads the reader and byte cursor without these. */
-#pragma opt_common_subs off
-#pragma opt_propagation off
-void fn_80051448(AhxDecoder *arg0) {
+void fn_80051448(AhxDecoder *dec) {
     u8 *p;
     u8 *end;
-    AhxBits *v0;
-    struct AhxHeaderLocals locals;
-    u32 lab_t2;
-    AhxBits *t;
+    AhxBits *bits;
+    u32 size;
+    AhxHeader hdr;
 
-    t = arg0->unk_34C;
-    v0 = arg0->unk_34C;
-    if (t != 0) {
-        lab_t2 = 0x40;
-        memset(&locals.buf, 0, lab_t2);
-        locals.field_8 = 0;
+    bits = dec->unk_34C;
+    if (dec->unk_34C != 0) {
+        memset(&hdr, 0, sizeof(AhxHeader));
+        size = 0;
         p = lbl_80187130;
         end = p + 4;
         while (p != end) {
-            *p = fn_800501F4(v0, 8);
+            *p = fn_800501F4(bits, 8);
             p++;
         }
-        fn_800519B0(lbl_80187130, 4, &locals.field_8, 0);
-        end = end + locals.field_8;
+        fn_800519B0(lbl_80187130, 4, &size, 0);
+        end += size;
         while (p != end) {
-            *p = fn_800501F4(v0, 8);
+            *p = fn_800501F4(bits, 8);
             p++;
         }
-        if (fn_800519B0(lbl_80187130, 0x200, &locals.field_8, &locals.buf) >= 0) {
-            arg0->unk_388 = locals.buf.field_3;
-            arg0->unk_38C = locals.buf.field_4;
-            arg0->unk_390 = locals.buf.field_8;
-            arg0->unk_3A0 = locals.buf.field_24;
-            arg0->unk_3A8 = locals.buf.field_2C;
-            arg0->unk_3AC = locals.buf.field_30;
-            arg0->unk_3B4 = locals.buf.field_38;
-            arg0->unk_384 = 1;
+        if (fn_800519B0(lbl_80187130, 0x200, &size, &hdr) >= 0) {
+            dec->unk_388 = hdr.field_3;
+            dec->unk_38C = hdr.field_4;
+            dec->unk_390 = hdr.field_8;
+            dec->unk_3A0 = hdr.field_24;
+            dec->unk_3A8 = hdr.field_2C;
+            dec->unk_3AC = hdr.field_30;
+            dec->unk_3B4 = hdr.field_38;
+            dec->unk_384 = 1;
         }
     }
 }
-#pragma opt_propagation reset
-#pragma opt_common_subs reset
 
 void fn_80051594(AhxDecoder *decoder, AhxBits *bits) {
     void *synth = decoder->unk_350;

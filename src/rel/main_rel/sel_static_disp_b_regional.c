@@ -940,8 +940,9 @@ static inline void set_color(Color color) {
     fn_1_49514((u32 *)&color);
 }
 
-#pragma opt_loop_invariants off
 void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
+    s32 x = arg0;
+    s32 y = arg1;
     u32 count;
     u32 y1;
     u32 y0;
@@ -995,8 +996,8 @@ void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
     image = 0x9903;
     loc_94.image = image;
     fn_1_51678(&loc_94, image, 0, 108, 96, 36);
-    loc_94.x = (s32)(arg0 + 22);
-    loc_94.y = (s32)(arg1 + 179);
+    loc_94.x = x + 22;
+    loc_94.y = y + 179;
     loc_94.z = 30.0f;
     loc_94.scale_x *= 0.75f;
     loc_94.scale_y *= 0.75f;
@@ -1020,7 +1021,7 @@ void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
                 image = 0x9903;
                 loc_94.image = image;
                 fn_1_51678(&loc_94, image, 0, 36, 96, 36);
-                loc_94.x = ((s32)arg0 + 22);
+                loc_94.x = x + 22;
                 loc_94.y = (s32)y0;
                 loc_94.z = 30.0f;
                 loc_94.scale_x *= 0.75f;
@@ -1029,7 +1030,7 @@ void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
                 fn_1_4F734(&loc_94);
                 fn_1_49410();
                 fn_1_494DC(19);
-                fn_1_496FC((s32)(arg0 + 80), (s32)y1);
+                fn_1_496FC(x + 80, (s32)y1);
                 set_color(loc_30);
                 scale = 0.75f;
                 fn_1_4955C(scale, scale);
@@ -1043,8 +1044,8 @@ void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
         loc_94 = *(FontDrawPacket *)lbl_1_rodata_26F8;
         image = 0x9900;
         loc_94.image = image;
-        loc_94.x = ((s32)arg0 + 22);
-        loc_94.y = ((s32)arg1 + 7);
+        loc_94.x = x + 22;
+        loc_94.y = y + 7;
         loc_94.z = 30.0f;
         fn_1_4F734(&loc_94);
         draw_color(arg0 + 332, arg1 + 18, arg2, cur->unk_8, cur->unk_9, cur->unk_A, loc_24);
@@ -1053,8 +1054,8 @@ void fn_1_143780(u32 arg0, u32 arg1, u32 arg2) {
     draw_color(arg0 + 332, arg1 + 179, arg2, e->unk_8, e->unk_9, e->unk_A, loc_2C);
     loc_94 = *(FontDrawPacket *)lbl_1_rodata_26F8;
     loc_94.image = 18;
-    loc_94.x = ((s32)arg0 + 1);
-    loc_94.y = ((s32)arg1 + 176);
+    loc_94.x = x + 1;
+    loc_94.y = y + 176;
     loc_94.z = 54.0f;
     *(Color *)loc_94.color = loc_28;
     loc_94.scale_x *= 343.0f / fn_1_48690(18);
@@ -1659,9 +1660,7 @@ void fn_1_146550(s32 mode, fn_1_146550_Row *__restrict row) {
 /* fzgx:end fn_1_146550 */
 
 /* fzgx:begin fn_1_146B5C */
-#pragma opt_propagation off
 void fn_1_146B5C(u32 unused, u8 *arg1) {
-    s32 pos;
     s32 c;
     s32 b;
     s32 a;
@@ -1676,17 +1675,15 @@ void fn_1_146B5C(u32 unused, u8 *arg1) {
     a = *(s32 *)(arg1 + 0x68);
     b = *(s32 *)(arg1 + 0x70);
     c = *(s32 *)(arg1 + 0x64);
-    pos = a + b;
 
     pkt.image = 0x973E;
-    pkt.x = (pos + 0x37);
+    pkt.x = a + 0x37 + b;
     pkt.y = (c + 4);
     pkt.z = lbl_1_rodata_970C[0];
 
     fn_1_5158C(&pkt, 0x973E, (v % 10), (v / 10));
     fn_1_4F734(&pkt);
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_146B5C */
 
 /* fzgx:begin fn_1_147188 noprologue */

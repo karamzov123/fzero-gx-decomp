@@ -374,9 +374,34 @@ typedef struct {
     char text5[12];     /* 0x41c */
 } TitleData;
 
+/* Controller status (PADStatus, 12 bytes) and processed pad record (20 bytes). */
+typedef struct {
+    u8 pad_0[0xA];
+    s8 err;
+    u8 pad_B;
+} TitlePadStatus;
 
-/* WARNING: compiler-diff device, not original code (stays off to the end of the file: fn_8_4D8 and fn_8_704 need it) */
-#pragma opt_propagation off
+typedef struct {
+    u8 pad_0[8];
+    u16 trig;
+    u8 pad_A[0xA];
+} TitlePad;
+
+/* Looks for a Start press on the first `count` connected pads and records that port
+ * as the active player. Retail keeps the port counter (li rN,0) and both table addresses
+ * live across the test, which only the loop's induction variables produce. */
+static inline s32 title_check_start(TitlePad *pad, TitlePadStatus *status, s32 count) {
+    s32 port;
+    for (port = 0; port < count; port++, status++, pad++) {
+        if (status->err == 0 && (pad->trig & 0x1000) != 0) {
+            lbl_1_bss_8B3A0[0x9e] = port;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+
 static u32 fzgx_pool_data_lbl_8_data_0[246] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x4E4F4E00, 0x4D415354, 0x45522052, 0x45435600, 0x4D415354, 0x45522053, 0x454E4400, 0x534C4156,
     0x45205345, 0x4E440000, 0x534C4156, 0x45205245, 0x43560000, 0x494E4954, 0x0, 0x54455354,
@@ -488,15 +513,7 @@ int fn_8_4D8(u32 *obj) {
         fn_1_49614();
     }
 
-    {
-        u8 *a = lbl_1_bss_9C8;
-        u8 *b = lbl_1_bss_9F8;
-        u8 zero = 0;  /* WARNING: compiler-diff device, not original code (constant held in a local under opt_propagation off) */
-
-        if ((s8)a[0xa] == 0 && (*(u16 *)(b + 8) & 0x1000)) {
-            lbl_1_bss_8B3A0[0x9e] = zero;
-        }
-    }
+    title_check_start((TitlePad *)lbl_1_bss_9F8, (TitlePadStatus *)lbl_1_bss_9C8, 1);
     return 0;
 }
 
@@ -507,32 +524,11 @@ int fn_8_6FC(void) {
 
 
 
-struct fn_8_704_lbl_1_bss_9C8 {
-    u8 pad_0[2];
-    u8 fzgx_pad_before_unk_A[0x8];
-    s8 unk_A;
-};
-struct fn_8_704_lbl_1_bss_9F8 {
-    u8 pad_0[0x8];
-    u16 unk_8;
-};
-struct fn_8_704_lbl_1_bss_8B3A0 {
-    u8 pad_0[0x9E];
-    s8 unk_9E;
-};
-
 extern u8 lbl_8_bss_0;
 
 int fn_8_704(void) {
-    u8 zero = 0;  /* WARNING: compiler-diff device, not original code (constant held in a local under opt_propagation off) */
-    struct fn_8_704_lbl_1_bss_9F8 * g;
-    s8 v;
     lbl_8_bss_0 = 1;
-    v = ((struct fn_8_704_lbl_1_bss_9C8 *)lbl_1_bss_9C8)->unk_A;
-    g = (struct fn_8_704_lbl_1_bss_9F8 *)lbl_1_bss_9F8;
-    if (v == 0 && (g->unk_8 & 0x1000) != 0) {
-        ((struct fn_8_704_lbl_1_bss_8B3A0 *)lbl_1_bss_8B3A0)->unk_9E = zero;
-    }
+    title_check_start((TitlePad *)lbl_1_bss_9F8, (TitlePadStatus *)lbl_1_bss_9C8, 1);
     return 6;
 }
 

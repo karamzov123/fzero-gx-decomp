@@ -297,55 +297,27 @@ int fn_8005A060(void *object) {
 
 typedef u32 (*fn_8005A0C0_Fn0)(u32, u32, u32);
 
-#pragma opt_common_subs off
-int fn_8005A0C0(void *arg0, int offset, int origin) {
-    u32 arg1 = (u32)offset;
-    u32 arg2 = (u32)origin;
-    u32 v0;
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 t0, t1, t2;
-    if (arg0 == 0) {
-        v1 = arg1;
-        v2 = arg2;
-        if (((u32)lbl_80190178) != 0) {
-            v2 = (u32)&lbl_8019017C;
-            v1 = (u32)"E01100305:handl is null.";
-            v0 = *(u32 *)(v2);
-            v2 = 0;
-            t0 = ((fn_8005A0C0_Fn0)((u32)lbl_80190178))(v0, v1, v2);
-            v0 = t0;
+int fn_8005A0C0(void *object, int offset, int origin) {
+    MfCiObject *handle = object;
+    if (handle == NULL) {
+        if (lbl_80190178 != NULL) {
+            lbl_80190178(lbl_8019017C, "E01100305:handl is null.", NULL);
         }
-        v0 = 0;
-    } else {
-        t1 = fn_80059B44();
-        v0 = t1;
-        if ((s32)arg2 == 0) {
-            *(u32 *)((u8 *)arg0 + 16) = arg1;
-        } else {
-            if ((s32)arg2 == 2) {
-                *(u32 *)((u8 *)arg0 + 16) = (*(u32 *)((u8 *)arg0 + 12) + arg1);
-            } else {
-                if ((s32)arg2 == 1) {
-                    *(u32 *)((u8 *)arg0 + 16) = (*(u32 *)((u8 *)arg0 + 16) + arg1);
-                }
-            }
-        }
-        v3 = *(u32 *)((u8 *)arg0 + 12);
-        v0 = *(u32 *)((u8 *)arg0 + 16);
-        if ((s32)v0 < (s32)v3) {
-            v3 = v0;
-        }
-        *(u32 *)((u8 *)arg0 + 16) = v3;
-        *(u32 *)((u8 *)arg0 + 16) = (s32)*(u32 *)((u8 *)arg0 + 16) > 0 ? *(u32 *)((u8 *)arg0 + 16) : 0;
-        t2 = fn_80059AB4();
-        v0 = t2;
-        v0 = *(u32 *)((u8 *)arg0 + 16);
+        return 0;
     }
-    return v0;
+    fn_80059B44();
+    if (origin == 0) {
+        handle->sector_position = offset;
+    } else if (origin == 2) {
+        handle->sector_position = handle->sector_count + offset;
+    } else if (origin == 1) {
+        handle->sector_position += offset;
+    }
+    handle->sector_position = (handle->sector_position < handle->sector_count) ? handle->sector_position : handle->sector_count;
+    handle->sector_position = (handle->sector_position > 0) ? handle->sector_position : 0;
+    fn_80059AB4();
+    return handle->sector_position;
 }
-#pragma opt_common_subs reset
 
 static inline void mfCiStopTr(void *object) {
     MfCiObject *handle = (MfCiObject *)object;
@@ -414,6 +386,9 @@ int mfCiGetFileSize(const char *filename) {
     return file_size;
 }
 
+/* WARNING: compiler-diff device, not original code: opt_propagation off to the end of the file keeps
+ * fn_8005A59C's `li r0,0; cmpwi r0,40` remnant of its empty 40-handle loop. Without it the body is a
+ * bare blr (30 diff lines); while-loop, unsigned and stack-held counters and handle-scanning bodies give 30-44. */
 #pragma opt_propagation off
 
 void fn_8005A588(CvFsErrorCallback callback, void *object) {

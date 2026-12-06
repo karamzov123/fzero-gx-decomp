@@ -482,13 +482,13 @@ void fn_1_52BD4(void *arg0, void *arg1);
 void fn_1_52BF8(void *arg0, u32 arg1, s16 arg2);
 void fn_1_530C8(void * arg0);
 void fn_1_535A0(FontColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness);
-void fn_1_53830(u32 period, f32 x, u8 val, volatile u8 *a, volatile u8 *b); /* volatile: carried device, see the definition */
+void fn_1_53830(u32 period, f32 x, u8 val, u8 *a, u8 *b);
 FontColor fn_1_539CC(const FontColor *a, const FontColor *b, f32 t);
 void fn_1_53B14(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 void fn_1_53BD8(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 void fn_1_53C9C(u8 *color, const char *id, f32 x, f32 y, f32 z, f32 s, f32 t);
 void fn_1_53E40(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 w, f32 h);
-void fn_1_53FE4(Fn53Obj *arg, u8 idx);
+void fn_1_53FE4(void *arg, u8 idx);
 char *fn_1_5415C(u32 number, s32 column);
 char *fn_1_5417C(u32 number);
 char *fn_1_541A8(u32 number, s32 column);
@@ -954,18 +954,17 @@ s32 fn_1_4EC74(const FontDrawPacket *packet) {
 /* fzgx:end fn_1_4EC74 */
 
 /* fzgx:begin fn_1_4EDAC */
-/* GX write-gather pipe: every store is a FIFO write */
-#define GX_FIFO_F32 (*(volatile f32 *)GX_FIFO_BASE)
+#include "dolphin/gx.h"
 
 static inline void draw_vertex(Vec3 *v, f32 u, f32 t) {
     f32 z = v->z;
     f32 y = v->y;
     f32 x = v->x;
-    GX_FIFO_F32 = x;
-    GX_FIFO_F32 = y;
-    GX_FIFO_F32 = z;
-    GX_FIFO_F32 = u;
-    GX_FIFO_F32 = t;
+    GXWGFifo.f32 = x;
+    GXWGFifo.f32 = y;
+    GXWGFifo.f32 = z;
+    GXWGFifo.f32 = u;
+    GXWGFifo.f32 = t;
 }
 
 static inline u32 draw_perspective(FontDrawPacket *packet) {
@@ -1994,11 +1993,11 @@ void fn_1_52270(const FontDrawPacket *packet) {
 /* fzgx:end fn_1_52270 */
 
 /* fzgx:begin fn_1_5233C */
-static inline void pos(f32 x, f32 y, f32 z) { GX_FIFO_F32=x; GX_FIFO_F32=y; GX_FIFO_F32=z; }
+static inline void pos(f32 x, f32 y, f32 z) { GXWGFifo.f32=x; GXWGFifo.f32=y; GXWGFifo.f32=z; }
 
-static inline void xy(f32 x, f32 y) { GX_FIFO_F32=x; GX_FIFO_F32=y; }
+static inline void xy(f32 x, f32 y) { GXWGFifo.f32=x; GXWGFifo.f32=y; }
 
-#define VERT(X,Y,U,V) pos((X),(Y),z); GX_FIFO_F32=(U); GX_FIFO_F32=(V)
+#define VERT(X,Y,U,V) pos((X),(Y),z); GXWGFifo.f32=(U); GXWGFifo.f32=(V)
 
 void fn_1_5233C(void *arg0, void *arg1) {
     struct ShadowEntry table[9] = {
@@ -2028,13 +2027,13 @@ void fn_1_5233C(void *arg0, void *arg1) {
         fn_800371F8(2, c0);
         fn_8003462C(0x80,7,16);
         xy(p[0],p[1]-dy);
-        z = -(0.1f+*(f32 *)((u8 *)&copy+0xc)); GX_FIFO_F32=z;
-        u0=*(f32 *)((u8 *)&copy+0x18); GX_FIFO_F32=u0;
-        v0=*(f32 *)((u8 *)&copy+0x1c); GX_FIFO_F32=v0;
+        z = -(0.1f+*(f32 *)((u8 *)&copy+0xc)); GXWGFifo.f32=z;
+        u0=*(f32 *)((u8 *)&copy+0x18); GXWGFifo.f32=u0;
+        v0=*(f32 *)((u8 *)&copy+0x1c); GXWGFifo.f32=v0;
         pos(p[3],p[4]-dy,z);
-        u1=*(f32 *)((u8 *)&copy+0x20); GX_FIFO_F32=u1; GX_FIFO_F32=v0;
-        pos(p[9],p[10]-dy,z); GX_FIFO_F32=u1;
-        v1=*(f32 *)((u8 *)&copy+0x24); GX_FIFO_F32=v1;
+        u1=*(f32 *)((u8 *)&copy+0x20); GXWGFifo.f32=u1; GXWGFifo.f32=v0;
+        pos(p[9],p[10]-dy,z); GXWGFifo.f32=u1;
+        v1=*(f32 *)((u8 *)&copy+0x24); GXWGFifo.f32=v1;
         VERT(p[6],p[7]-dy,u0,v1);
         VERT(p[0],p[1]+dy,u0,v0);
         VERT(p[3],p[4]+dy,u1,v0);
@@ -2357,26 +2356,22 @@ void fn_1_535A0(FontColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32
 /* fzgx:end fn_1_535A0 */
 
 /* fzgx:begin fn_1_53830 */
-/* WARNING: compiler-diff device, not original code (carried from main: 28 words without it). The volatile
-   colour pointers and the volatile packed read keep retail's order (component stores, then the constant colour
-   word loaded and stored); FontColor pointers with a plain struct copy, static/local/const constants and other
-   spellings all hoist the constant load (vb/53830_v*.c). */
-
-void fn_1_53830(u32 period, f32 x, u8 val, volatile u8 *a, volatile u8 *b) { /* volatile: carried device (WARNING above) */
+void fn_1_53830(u32 period, f32 x, u8 val, u8 *a, u8 *b) {
     u32 t = lbl_801A66A0 % period;
     f32 f;
     u8 c;
     if (t < period / 2) {
-        static const FontColor white = {0xFF, 0xFF, 0xFF, 0x00};
         f = lbl_8006D188((65536.0f * t / period));
         c = (val * f);
         a[2] = c;
         a[1] = c;
         a[0] = c;
         a[3] = 0;
-        *(u32 *)b = *(volatile u32 *)&white; /* volatile: carried device (WARNING above) */
+        {
+            FontColor white = {0xFF, 0xFF, 0xFF, 0x00};
+            *(FontColor *)b = white;
+        }
     } else {
-        static const FontColor black = {0x00, 0x00, 0x00, 0x00};
         f = lbl_8006D188((65536.0f * t / period));
         f = ((1.0f - x) * f);
         f = 1.0f + f;
@@ -2385,7 +2380,10 @@ void fn_1_53830(u32 period, f32 x, u8 val, volatile u8 *a, volatile u8 *b) { /* 
         b[1] = c;
         b[0] = c;
         b[3] = 0;
-        *(u32 *)a = *(volatile u32 *)&black; /* volatile: carried device (WARNING above) */
+        {
+            FontColor black = {0x00, 0x00, 0x00, 0x00};
+            *(FontColor *)a = black;
+        }
     }
 }
 /* fzgx:end fn_1_53830 */
@@ -2514,13 +2512,8 @@ void fn_1_53E40(u8 *color, const char *name, f32 x, f32 y, f32 z, f32 w, f32 h)
 /* fzgx:end fn_1_53E40 */
 
 /* fzgx:begin fn_1_53FE4 */
-/* WARNING: compiler-diff device, not original code (carried from main: 22 words in fn_1_53FE4 without it).
-   Retail is the auto-inlined call fn_1_51678(packet, packet->image, x, y, 20, 20): that natural form is
-   instruction-identical but 21 words off (packet/image and inv_width/inv_height registers swapped; the
-   declaration orders that fix the inlined copy break fn_1_51678 itself). */
-#pragma opt_propagation off
-
-void fn_1_53FE4(Fn53Obj *arg, u8 idx) {
+/* The packet arrives untyped and is copied into a typed local. */
+void fn_1_53FE4(void *arg, u8 idx) {
     u32 p;
     s16 h;
     s16 w;
@@ -2546,7 +2539,6 @@ void fn_1_53FE4(Fn53Obj *arg, u8 idx) {
     fn_1_4F734((void *)((FontDrawPacket *)obj));
 }
 
-#pragma opt_propagation reset
 /* fzgx:end fn_1_53FE4 */
 
 /* fzgx:begin fn_1_5415C */

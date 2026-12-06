@@ -46,6 +46,7 @@ u8 pad_0[0xC];
 s16 unk_C;
 s16 unk_E;
 };
+/* WARNING: compiler-diff device, not original code: opt_propagation off (20 diff lines without it) and opt_lifetimes off (12) for fn_12_7870 (CLAUDE.md: retail keeps addi 0x1344; add unfolded). */
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 void fn_12_7870(u32 arg0, u32 arg1, struct fn_12_7870_Arg2 *arg2, struct fn_12_7870_Arg3 *arg3) {
@@ -234,132 +235,47 @@ void fn_12_7940(MovieDecoder_u1 *m, s32 n) {
 
 
 
-static inline f64 fn_12_7E58_array_read(f64 *array, s32 index) { return array[index]; }
-#pragma opt_dead_assignments off
-#pragma opt_common_subs off
-void fn_12_7E58(struct fn_12_7E58_a *arg0, struct fn_12_7E58_b *arg1, struct fn_12_7E58_c_u0 *arg2) { u32 st0;
-    u32 st1;
-    u8 *d0;
-    u8 *q0;
-    u8 *q1;
-    f64 *w;
-    f64 *p;
-    f64 *s;
+/* Copies a decoded macroblock (six 8x8 blocks of 8-byte rows, read in order) to the frame: the two
+ * 8-row blocks at unk_0/unk_4, then the 16x16 area at unk_8 as left/right halves. */
+void fn_12_7E58(struct fn_12_7E58_a *arg0, struct fn_12_7E58_b *arg1, struct fn_12_7E58_c_u0 *arg2) {
+    u32 stride;
+    u8 *dst;
+    u8 *dst_right;
+    s32 i;
+    f64 *src;
+    f64 *src_right;
 
-    st0 = arg2->unk_C & ~7;
-
-    d0 = (u8 *)(arg2->unk_0 + arg1->unk_0);
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 0);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 1);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 2);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 3);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 4);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 5);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 6);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 7);
-
-    d0 = (u8 *)(arg2->unk_4 + arg1->unk_0);
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 8);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 9);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 10);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 11);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 12);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 13);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 14);
-    d0 += st0;
-    *(f64 *)d0 = fn_12_7E58_array_read(arg0->v, 15);
-
-    st1 = arg2->unk_E & ~7;
-
-    q0 = (u8 *)(arg2->unk_8 + arg1->unk_4);
-    q1 = q0 + 8;
-
-    w = arg0->w;
-    p = w + 3;
-    s = w + 11;
-
-    *(f64 *)q0 = fn_12_7E58_array_read(w, 0);
-    *(f64 *)q1 = fn_12_7E58_array_read(w, 8);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(w, 1);
-    *(f64 *)q1 = fn_12_7E58_array_read(w, 9);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(w, 2);
-    q0 += st1;
-    *(f64 *)q1 = fn_12_7E58_array_read(w, 10);
-    q1 += st1;
-
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 0);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 0);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 1);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 1);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 2);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 2);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 3);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 3);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 4);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 4);
-    q0 += st1;
-    q1 += st1;
-
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 13);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 13);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 14);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 14);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 15);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 15);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 16);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 16);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 17);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 17);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 18);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 18);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 19);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 19);
-    q0 += st1;
-    q1 += st1;
-    *(f64 *)q0 = fn_12_7E58_array_read(p, 20);
-    *(f64 *)q1 = fn_12_7E58_array_read(s, 20);
+    stride = arg2->unk_C & ~7;
+    dst = (u8 *)(arg2->unk_0 + arg1->unk_0);
+    src = arg0->v;
+    for (i = 0; i < 8; i++) {
+        *(f64 *)dst = *src++;
+        dst += stride;
+    }
+    dst = (u8 *)(arg2->unk_4 + arg1->unk_0);
+    for (i = 0; i < 8; i++) {
+        *(f64 *)dst = *src++;
+        dst += stride;
+    }
+    stride = arg2->unk_E & ~7;
+    dst = (u8 *)(arg2->unk_8 + arg1->unk_4);
+    dst_right = dst + 8;
+    src_right = src + 8;
+    for (i = 0; i < 8; i++) {
+        *(f64 *)dst = *src++;
+        *(f64 *)dst_right = *src_right++;
+        dst += stride;
+        dst_right += stride;
+    }
+    src += 8;
+    src_right += 8;
+    for (i = 0; i < 8; i++) {
+        *(f64 *)dst = *src++;
+        *(f64 *)dst_right = *src_right++;
+        dst += stride;
+        dst_right += stride;
+    }
 }
-
-#pragma opt_common_subs reset
-
-#pragma opt_dead_assignments reset
 
 /* --- rel/movie_module/fn_12_80BC.c --- */
 /* --- rel/movie_module/fn_12_80BC.c --- */
@@ -563,9 +479,7 @@ void fn_12_86B8(void *arg0) {
 /* --- rel/movie_module/fn_12_873C.c --- */
 typedef struct fn_12_873C_MovieModule {
     u8 _pad110[0x110];
-    u32 field_110;
-    u8 _pad114[4];
-    u32 field_118;
+    MovieDecodeContext_u1 decode;
     u8 _pad11c[0x128];
     u32 field_244;
     u8 _pad248[0xc];
@@ -577,16 +491,15 @@ typedef struct fn_12_873C_MovieModule {
 } fn_12_873C_MovieModule;
 
 
-#pragma opt_propagation off
 void fn_12_873C(fn_12_873C_MovieModule *module) {
-    u32 *field110 = &module->field_110;
+    MovieDecodeContext_u1 *context = &module->decode;
     u32 value;
 
-    fn_12_847C(module, module->field_118, (s32 *)(void *)(&value), (u8 *)(void *)(&module->field_244), (s32 *)(void *)(&module->field_2e4));
+    fn_12_847C(module, (u32)context->data, (s32 *)&value, (u8 *)&module->field_244, (s32 *)&module->field_2e4);
     {
         u32 old_value = module->field_254;
         module->field_254 = old_value + 0x180;
-        fn_12_8344( (f64 *)(u32)(old_value), (MovieDecodeContext_u1 *)(u32 *)(field110), module->field_314);
+        fn_12_8344((f64 *)old_value, context, module->field_314);
     }
 }
 
@@ -594,9 +507,7 @@ void fn_12_873C(fn_12_873C_MovieModule *module) {
 /* --- rel/movie_module/fn_12_879C.c --- */
 typedef struct MovieModule_u2 {
     u8 _pad110[0x110];
-    u32 field_110;
-    u8 _pad114[4];
-    u32 field_118;
+    MovieDecodeContext_u1 decode;
     u8 _pad11c[0x118];
     u32 field_234;
     u8 _pad238[0x1c];
@@ -608,24 +519,21 @@ typedef struct MovieModule_u2 {
 } MovieModule_u2;
 
 void fn_12_879C(MovieModule_u2 *module) {
-    u32 *field110 = &module->field_110;
+    MovieDecodeContext_u1 *context = &module->decode;
     u32 value;
 
-    fn_12_847C(module, module->field_118, (s32 *)(void *)(&value), (u8 *)(void *)(&module->field_234), (s32 *)(void *)(&module->field_2c0));
+    fn_12_847C(module, (u32)context->data, (s32 *)&value, (u8 *)&module->field_234, (s32 *)&module->field_2c0);
     {
         u32 old_value = module->field_254;
         module->field_254 = old_value + 0x180;
-        fn_12_8344( (f64 *)(u32)(old_value), (MovieDecodeContext_u1 *)(u32 *)(field110), module->field_314);
+        fn_12_8344((f64 *)old_value, context, module->field_314);
     }
 }
-#pragma opt_propagation reset
 
 /* --- rel/movie_module/fn_12_87FC.c --- */
 typedef struct fn_12_87FC_MovieModule {
     u8 _pad0[0x110];
-    u32 field_110;
-    u8 _pad114[0x4];
-    u32 field_118;
+    MovieDecodeContext_u1 decode;
     u8 _pad11c[0x118];
     u8 field_234[0x20];
     u32 field_254;
@@ -634,24 +542,19 @@ typedef struct fn_12_87FC_MovieModule {
     u32 field_314;
 } fn_12_87FC_MovieModule;
 
-
-#pragma opt_dead_assignments off
 void fn_12_87FC(fn_12_87FC_MovieModule *module) {
-    u8 local[8];
+    struct fn_12_7E58_b block;
     u8 *field_234 = module->field_234;
-    u8 *field_110 = (u8 *)module + 0x110;
-    void * lab_t2;
-    lab_t2 = local;
-    fn_12_847C(module, module->field_118, (s32 *)(void *)(lab_t2), (u8 *)(void *)(field_234), (s32 *)(void *)((u8 *)module + 0x2c0));
+    MovieDecodeContext_u1 *context = &module->decode;
+
+    fn_12_847C(module, (u32)context->data, (s32 *)&block, field_234, (s32 *)module->field_2c0);
     {
         u32 value = module->field_254;
         module->field_254 = value + 0x180;
-        fn_12_8344( (f64 *)(u32)(value), (MovieDecodeContext_u1 *)(void *)(field_110), module->field_314);
+        fn_12_8344((f64 *)value, context, module->field_314);
     }
-    fn_12_7E58( (struct fn_12_7E58_a *)(void *)(*(void **)(field_110 + 8)), (struct fn_12_7E58_b *)(void *)(local), (struct fn_12_7E58_c_u0 *)(void *)(field_234 + 0x10));
+    fn_12_7E58((struct fn_12_7E58_a *)context->data, &block, (struct fn_12_7E58_c_u0 *)(field_234 + 0x10));
 }
-
-#pragma opt_dead_assignments reset
 
 /* --- rel/movie_module/fn_12_8878.c --- */
 static inline void decode8(u8 *dst, const s16 *source, const u8 *table) {

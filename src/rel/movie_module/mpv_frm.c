@@ -7,17 +7,12 @@ extern s32 fn_12_A660(void *movie, s32 code);
 extern int MPV_GoNextDelimSj(SJ *sj);
 extern int MPV_MoveChunk(SJ *sj, int count, int size);
 
-#pragma opt_propagation off
 void fn_12_A7B0(void *movie, SJ *sj) {
-    s32 tmp_fn_12_A660;
-    void *movie_local = movie;
+    struct MPVContext_u1 *mpv = movie;
     u32 state;
-    s32 lab_t1;
 
-    if (fn_12_CAB4(movie_local)) {
-        lab_t1 = 0xFF03020A;
-        tmp_fn_12_A660 = fn_12_A660(0, lab_t1);
-        tmp_fn_12_A660;
+    if (fn_12_CAB4(mpv)) {
+        fn_12_A660(0, 0xFF03020A);
         return;
     }
 
@@ -37,11 +32,8 @@ void fn_12_A7B0(void *movie, SJ *sj) {
         }
     }
 
-    lab_t1 = state;
-    tmp_fn_12_A660 = fn_12_A660(movie_local, lab_t1);
-    tmp_fn_12_A660;
+    fn_12_A660(mpv, state);
 }
-#pragma opt_propagation reset
 
 /* --- rel/movie_module/fn_12_A858.c --- */
 typedef struct SJ_u1 SJ_u1;
@@ -397,19 +389,13 @@ extern void fn_12_33698(u32 saved[8]);
 
 extern void fn_12_33664(u32 saved[8]);
 
-#pragma peephole off
-int fn_12_A858(SJ_u1 *context_arg, MPVFrameBuffers *stream_arg, MPVContext_u1 *buffers_arg) {
+int fn_12_A858(void *movie, SJ_u1 *stream, MPVFrameBuffers *buffers) {
+    MPVContext_u1 *context = movie;
     u32 saved_gqr[8];
     int result;
-    register MPVContext_u1 *context;
     int initial_decoded;
     int initial_skipped;
-    register MPVFrameBuffers *buffers;
-    register SJ_u1 *stream;
 
-    stream = (SJ_u1 *)stream_arg;
-    buffers = (MPVFrameBuffers *)buffers_arg;
-    context = (MPVContext_u1 *)context_arg;
     if (fn_12_CAB4(context) != 0) {
         return fn_12_A660(0, 0xFF030209);
     }
@@ -435,7 +421,6 @@ int fn_12_A858(SJ_u1 *context_arg, MPVFrameBuffers *stream_arg, MPVContext_u1 *b
     fn_12_33664(saved_gqr);
     return result;
 }
-#pragma peephole reset
 
 /* --- rel/movie_module/fn_12_A9C0.c --- */
 /* --- rel/movie_module/fn_12_A9C0.c --- */

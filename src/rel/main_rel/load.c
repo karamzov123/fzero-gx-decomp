@@ -46,19 +46,6 @@ typedef struct {
     u32 end;
 } LoadArchive;
 
-typedef void (*fn_1_458A0_Sig_ARQPostRequest_ARQCallback)(u32 pointerToARQRequest);
-
-typedef struct fn_1_458A0_Sig_ARQPostRequest_ARQRequest {
-    struct fn_1_458A0_Sig_ARQPostRequest_ARQRequest *next;
-    u32 owner;
-    u32 type;
-    u32 priority;
-    u32 source;
-    u32 dest;
-    u32 length;
-    fn_1_458A0_Sig_ARQPostRequest_ARQCallback callback;
-} fn_1_458A0_Sig_ARQPostRequest_ARQRequest;
-
 typedef void (*fn_1_45E98_Sig_ARQPostRequest_ARQCallback)(u32);
 
 typedef struct fn_1_45E98_Sig_ARQPostRequest_ARQRequest {
@@ -640,27 +627,21 @@ static inline void set_load_flag(void) {
     lbl_1_bss_384D0 = 1;
 }
 
-#pragma opt_propagation off
-u32 fn_1_458A0(struct fn_1_458A0_Arg0 *arg0, void *arg1, u32 arg2, u32 arg3) {
-    struct { u32 a[10]; } req;
-    struct { u32 value; } len;
-    struct { u32 value; } lab_t1;
-    len.value = arg2;
+s32 fn_1_458A0(struct fn_1_458A0_Arg0 *arg0, void *arg1, s32 arg2, u32 arg3) {
+    ARQRequest req;
     switch (arg0->unk_0) {
     case 1:
         set_load_flag();
-        lab_t1.value = len.value;
-        DCInvalidateRange(arg1, lab_t1.value);
-        ARQPostRequest( (ARQRequest *)((fn_1_458A0_Sig_ARQPostRequest_ARQRequest *)&req), 0, 1, 1, arg0->unk_54 + arg3, (u32)(void *)(arg1), len.value, (fn_1_458A0_Sig_ARQPostRequest_ARQCallback)fn_1_45890);
+        DCInvalidateRange(arg1, arg2);
+        ARQPostRequest(&req, 0, 1, 1, arg0->unk_54 + arg3, (u32)arg1, arg2, (ARQCallback)fn_1_45890);
         while (fn_1_45AD4() != 0) {
             fn_1_D3214();
         }
-        return len.value;
+        return arg2;
     default:
         return fn_80006D1C((u8 *)arg0 + 4);
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_458A0 */
 
 /* fzgx:begin fn_1_45964 noprologue */
@@ -767,8 +748,7 @@ static void fzgx_bss_layout(void) {
 }
 #pragma section code_type ".text"
 
-#pragma opt_propagation off
-u32 fn_1_45964(struct S45964 *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4) {
+u32 fn_1_45964(struct S45964 *arg0, void *arg1, s32 arg2, u32 arg3, u32 arg4) {
     u32 i;
     u32 indexBytes;
     u8 n;
@@ -795,7 +775,6 @@ u32 fn_1_45964(struct S45964 *arg0, void *arg1, u32 arg2, u32 arg3, u32 arg4) {
         return fn_80006DAC((u8 *)arg0 + 4, arg1, arg2, offset, fn_1_45A58, fn_1_45A58, 0);
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_45964 */
 
 /* fzgx:begin fn_1_45A58 noprologue */

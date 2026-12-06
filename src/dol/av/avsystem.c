@@ -116,13 +116,16 @@ u8 lbl_8019E140[16];
 AvSysRenderMode lbl_8019E150;
 u8 lbl_8019E18C[0x80]; /* GXFifoObj */
 
+static inline u32 LCAlloc(u32 size) {
+    u32 p = lbl_801A6CF0 + lbl_801A6CEC;
+
+    lbl_801A6CEC += size;
+    return p;
+}
+
 void fn_80070158(s32 useLC) {
-    /* WARNING: compiler-diff device, not original code: one-field carriers offset/first: plain u32 offset and first give 43 instructions of diff in fn_80070158 (zero propagated into r0, register order); plain first alone gives 24 */
-    struct { u32 value; } offset;
-    struct { u32 value; } first;
-    u32 base;
-    u32 second;
     s32 i;
+
     if (useLC) {
         LCEnable();
         lbl_801A6CF0 = 0xE0000000;
@@ -130,28 +133,19 @@ void fn_80070158(s32 useLC) {
     } else {
         lbl_801A6CF0 = (u32)fn_80070CF8(0x4000);
     }
-    base = lbl_801A6CF0;
-    first.value = base + 0x1C0;
-    offset.value = 0;
-    lbl_801A6CEC = offset.value;
-    lbl_801A6D00 = (AvSysState *)(base + lbl_801A6CEC);
-    lbl_801A6CEC += 0x1C0;
-    first.value = base + lbl_801A6CEC;
-    lbl_801A6CEC += 0x1C;
+    lbl_801A6CEC = 0;
+    lbl_801A6D00 = (AvSysState *)LCAlloc(0x1C0);
+    lbl_801A6D30 = (u32 *)LCAlloc(0x1C);
     lbl_801A6CEC = (((lbl_801A6CEC - 1) >> 5) + 1) << 5;
-    second = base + lbl_801A6CEC;
-    lbl_801A6CEC += 0xCA0;
-    lbl_801A6D30 = (u32 *)first.value;
-    lbl_801A6D38 = second;
+    lbl_801A6D38 = LCAlloc(0xCA0);
     lbl_801A6CEC = (lbl_801A6CEC + 0x3FF) & ~0x3FF;
     for (i = 0; i < 16; i++) {
         u8 value;
         if (i < 14) {
-            if (offset.value <= lbl_801A6CEC) value = 0xFF;
+            if (i * 0x400 <= lbl_801A6CEC) value = 0xFF;
             else value = 0;
         } else value = 1;
         lbl_8019E140[i] = value;
-        offset.value += 0x400;
     }
 }
 

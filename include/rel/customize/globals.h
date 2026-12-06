@@ -9,9 +9,7 @@
 
 // lbl_3_bss_F0: .bss size 0x30, referenced by 40 functions, shape {'object': 206}
 typedef struct {
-    u8 unk_0;  // 12 loads, 2 stores
-    u8 unk_1;  // 1 loads, 0 stores
-    u8 pad_2[0x2];
+    u32 unk_0;  // 12 loads, 2 stores
     s16 unk_4;  // 3 loads, 1 stores
     s16 unk_6;  // 6 loads, 0 stores
     s16 unk_8;  // 19 loads, 0 stores
@@ -27,7 +25,7 @@ typedef struct {
 } Obj_3_bss_F0;
 extern Obj_3_bss_F0 lbl_3_bss_F0;
 
-// lbl_3_bss_140: .bss size 0x20704, referenced by 30 functions, shape {'object': 20}
+// lbl_3_bss_140: .bss size 0x20704, referenced by 30 functions, shape {'object': 52}
 typedef struct {
     u32 unk_0;  // 5 loads, 0 stores
     u8 pad_4[0x1];

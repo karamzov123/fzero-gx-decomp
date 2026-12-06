@@ -625,7 +625,6 @@ end:
  return;
 }
 
-#pragma opt_common_subs off
 
 void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
                  u8 arg5, u8 arg6, u8 arg7, f32 arg3) {
@@ -712,30 +711,24 @@ void fn_1_129D9C(void *arg0, struct Vec3 *arg1, u8 *arg2, void *arg4,
     }
 }
 
-#pragma opt_common_subs reset
 
 
 
 void fn_1_12A080(void) {
-    f32 fzgx_live;
     Mtx44 out;
 
-    fzgx_live = 480.0f;
-    C_MTXOrtho(&out, 0.0f, fzgx_live, 0.0f, 640.0f, 0.1f, 90000.0f);
+    C_MTXOrtho(&out, 0.0f, 480.0f, 0.0f, 640.0f, 0.1f, 90000.0f);
     fn_800737E4(&out, 1);
     fn_80074918(1, 3, 1);
 }
 
-#pragma opt_common_subs reset
 
-#pragma opt_propagation reset
 
 #pragma opt_propagation off
 
 
 void fn_1_12A0E0(DisplayData *arg0)
 {
-    f32 fzgx_live;
     f32 z;
     f32 scale;
     f32 x;
@@ -760,8 +753,7 @@ void fn_1_12A0E0(DisplayData *arg0)
     psvec_set(&vec, z, y, x);
     fn_1_4954C(-depth);
     fn_8006F78C(&vec, (void *)&vec, scale);
-    fzgx_live = vec.value0;
-    fn_1_496FC(fzgx_live, vec.value1);
+    fn_1_496FC(vec.value0, vec.value1);
     fn_1_49738(fn_1_12A080);
     fn_1_495FC();
     fn_1_495C8(0x11);

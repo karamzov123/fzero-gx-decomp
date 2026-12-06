@@ -3,6 +3,7 @@
 #include "rel/customize/globals.h"
 #include "rel/customize/editor.h"
 #include "font.h"
+#include "game/pad.h"
 
 typedef struct EditObj {
     u32 unk_0;
@@ -574,10 +575,12 @@ void fn_3_1683C(Arg0 *arg0, s16 off, s16 size) {
 }
 
 #define SPEED (lbl_3_bss_A23EC.unk_11)
-/* WARNING: compiler-diff device, not original code (volatile view of the pad port) */
-#define PORT (*(volatile u8 *)&lbl_3_bss_A23EC.unk_12)
-/* one bit of a controller's held-button word (0x14-byte pad records) */
-#define BUTTON(p, n) ((lbl_1_bss_9F8[p].unk_10 >> (n)) & 1)
+#define PORT (lbl_3_bss_A23EC.unk_12)
+/* one bit of a controller's held-button word (0x14-byte pad records).
+ * Accepted shortcut: PAD_BIT (the __rlwinm pad accessor of game/pad.h). Retail re-reads the port byte at each
+ * button test and keeps the pad field on the base (`addi 16; lhzx`); plain `(w >> n) & 1` tests merge the reads
+ * (the port needed a forced re-read), PAD_BIT matches with plain reads. */
+#define BUTTON(p, n) PAD_BIT(lbl_1_bss_9F8[p].unk_10, n)
 #define CLAMP_POS(v) ((v) < 1 ? 1 : ((v) > 62 ? 62 : (v)))
 
 void fn_3_169B8(void)
@@ -655,55 +658,37 @@ void fn_3_169B8(void)
 #undef BUTTON
 #undef CLAMP_POS
 
-/* WARNING: compiler-diff device, not original code (opt_common_subs off for this function only) */
-#pragma opt_common_subs off
 void fn_3_16E14(s16 x, s16 y) {
-	u32 mode;
-	s32 width;
-	s32 hi;
+	u16 width;
 	DrawPacket pkt;
-	s32 lo;
-	s32 count;
-	u32 i;
-	u32 n;
-	u8 c;
+	u8 count;
+	u8 i;
 	static const Col4 white = {0xFFFFFFFF};
 
-	count = (0x100 / (u16)(0x40 / lbl_3_bss_A23EC.unk_11) - 1) & 0xFF;
-	width = (u16)(0x40 / lbl_3_bss_A23EC.unk_11);
+	width = 0x40 / lbl_3_bss_A23EC.unk_11;
+	count = 0x100 / width - 1;
 	pkt = *(DrawPacket *)lbl_1_rodata_26F8;
 	pkt.unk_0 = 0xC;
-	mode = 5;
-	pkt.unk_30 = mode;
-	lo = (count >> 1) & 0x7F;
-	hi = lo + 5;
+	pkt.unk_30 = 5;
 	pkt.unk_C = 28.0f;
 	pkt.unk_3C = white.c;
-	{
-    s32 k;
-for (k = 0; (u8)k < (u8)count; k++) {
-		c = k;
-
-		n = ((u8)k + 1) * width;
-		pkt.unk_4 = (s32)(n + 191);
+	for (i = 0; i < count; i++) {
+		pkt.unk_4 = (s32)((i + 1) * width + 191);
 		pkt.unk_8 = 105.0f;
 		pkt.unk_10 = 0.06f;
 		pkt.unk_14 = 10.68f;
 		fn_1_4F734((FontDrawPacket *)&pkt);
 		pkt.unk_4 = 192.0f;
-		pkt.unk_8 = (s32)(n + 104);
+		pkt.unk_8 = (s32)((i + 1) * width + 104);
 		pkt.unk_10 = 10.68f;
-		if (c >= lo && c < hi) {
+		if (i >= count >> 1 && i < (count >> 1) + 5) {
 			pkt.unk_14 = 0.04f;
 		} else {
 			pkt.unk_14 = 0.06f;
 		}
 		fn_1_4F734((FontDrawPacket *)&pkt);
 	}
-    i = k;
 }
-}
-#pragma opt_common_subs reset
 
 void fn_3_16FD0(void *arg0) {
     BorderColor color = {0, 0, 0, 0};

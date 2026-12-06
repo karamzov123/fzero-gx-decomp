@@ -195,18 +195,14 @@ void fn_1_A9464(u16 arg0, u16 arg1) {
 }
 
 
-/* opt_lifetimes off keeps end one variable across both assignments, so the size and the end pointer share
- * a register as in retail (addi r28,r3,1; add r28,r5,r28) */
-#pragma opt_lifetimes off
 int fn_1_A948C(const char *str) {
-    char *end = (char *)strlen(str) + 1;
+    size_t len = strlen(str);
     char *dst = lbl_1_bss_6F648.name;
+    char *end = dst + len + 1;
     s32 scale_x;
     s32 scale_y;
     s32 lines;
     PrintEntry *p;
-
-    end = dst + (u32)end;
 
     if (lbl_1_data_3599C == 0) {
         return 0;
@@ -251,7 +247,6 @@ int fn_1_A948C(const char *str) {
     lbl_1_bss_6F648.unk_6 += lines * scale_y;
     return 1;
 }
-#pragma opt_lifetimes reset
 
 
 void fn_1_A96BC(void) {

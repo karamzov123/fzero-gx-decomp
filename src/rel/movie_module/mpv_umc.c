@@ -534,7 +534,6 @@ struct fn_12_120E4_MovieModule {
 };
 
 
-#pragma opt_propagation off
 void fn_12_120E4(fn_12_120E4_MovieModule *module) {
     u32 local[2];
     void *data = (u8 *)module + 0x234;
@@ -544,19 +543,17 @@ void fn_12_120E4(fn_12_120E4_MovieModule *module) {
     fn_12_11F5C( (MPVContext *)(void *)(module), (u8 *)(void *)(module->unk_118), (MPVBlockOffsets *)(void *)(local), (const MPVPlaneSet *)(void *)(data), (const MPVMotionInfo *)(void *)(end));
     fn_12_11F5C( (MPVContext *)(void *)(module), (u8 *)(void *)(header->unk_0c), (MPVBlockOffsets *)(void *)(local), (const MPVPlaneSet *)(void *)((u8 *)data + 0x10), (const MPVMotionInfo *)(void *)((u8 *)module + 0x2e4));
 
-    module->unk_124 = module->unk_264 + local[0];
-    module->unk_12c = module->unk_268 + local[0];
-    module->unk_134 = module->unk_26c + local[1];
-    module->unk_13c = module->unk_134 + 8;
-    module->unk_144 = module->unk_134 + ((s32)module->unk_272 << 3);
-    module->unk_14c = module->unk_144 + 8;
-
     {
-        u8 *p120 = (u8 *)module + 0x120;
-        fn_12_118E8( (McBiSrc *)(void *)(header), (McDst *)(void *)(p120), (s32)(void *)(module->unk_314));
+        McDst *dst = (McDst *)((u8 *)module + 0x120);
+        dst->blocks[0].dst = (u8 *)(module->unk_264 + local[0]);
+        dst->blocks[1].dst = (u8 *)(module->unk_268 + local[0]);
+        dst->blocks[2].dst = (u8 *)(module->unk_26c + local[1]);
+        dst->blocks[3].dst = dst->blocks[2].dst + 8;
+        dst->blocks[4].dst = dst->blocks[2].dst + ((s32)module->unk_272 << 3);
+        dst->blocks[5].dst = dst->blocks[4].dst + 8;
+        fn_12_118E8( (McBiSrc *)(void *)(header), dst, (s32)(void *)(module->unk_314));
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_12_120E4 */
 
 /* fzgx:begin fn_12_121BC */
@@ -591,21 +588,19 @@ struct fn_12_121BC_MovieModule {
 };
 
 
-#pragma opt_propagation off
 void fn_12_121BC(fn_12_121BC_MovieModule *module) {
     u32 local[2];
     u8 *base = (u8 *)module + 0x110;
-
-    u8 *p120;
-    fn_12_11F5C( (MPVContext *)(fn_12_121BC_MovieModule *)(module), (u8 *)(u32)(*(u32 *)((u8 *)module + 0x118)), (MPVBlockOffsets *)(u32 *)(local), (const MPVPlaneSet *)(void *)((u8 *)module + 0x244), (const MPVMotionInfo *)(void *)((u8 *)module + 0x2e4));
-    p120 = (u8 *)module + 0x120;
-    module->unk_124 = module->unk_264 + local[0];
-    module->unk_12c = module->unk_268 + local[0];
-    module->unk_134 = module->unk_26c + local[1];
-    module->unk_13c = module->unk_134 + 8;
-    module->unk_144 = module->unk_134 + ((s32)module->unk_272 << 3);
-    module->unk_14c = module->unk_144 + 8;
-    fn_12_11CE0( (McSrc *)(void *)(base), (McDst *)(void *)(p120), module->unk_314);
+    McDst *dst;
+    fn_12_11F5C( (MPVContext *)(fn_12_121BC_MovieModule *)(module), ((McSrc *)base)->pred, (MPVBlockOffsets *)(u32 *)(local), (const MPVPlaneSet *)(void *)((u8 *)module + 0x244), (const MPVMotionInfo *)(void *)((u8 *)module + 0x2e4));
+    dst = (McDst *)((u8 *)module + 0x120);
+    dst->blocks[0].dst = (u8 *)(module->unk_264 + local[0]);
+    dst->blocks[1].dst = (u8 *)(module->unk_268 + local[0]);
+    dst->blocks[2].dst = (u8 *)(module->unk_26c + local[1]);
+    dst->blocks[3].dst = dst->blocks[2].dst + 8;
+    dst->blocks[4].dst = dst->blocks[2].dst + ((s32)module->unk_272 << 3);
+    dst->blocks[5].dst = dst->blocks[4].dst + 8;
+    fn_12_11CE0( (McSrc *)(void *)(base), dst, module->unk_314);
 }
 /* fzgx:end fn_12_121BC */
 
@@ -648,23 +643,22 @@ void fn_12_12270(MovieModule_u0 *module) {
     u8 *base;
 
     base = (u8 *)module + 0x110;
-    lab_t1 = module->unk_118;
+    lab_t1 = (u32)((McSrc *)base)->pred;
     fn_12_11F5C( (MPVContext *)(MovieModule_u0 *)(module), (u8 *)(u32)(lab_t1), (MPVBlockOffsets *)(u32 *)(local), (const MPVPlaneSet *)(void *)((u8 *)module + 0x234), (const MPVMotionInfo *)(void *)((u8 *)module + 0x2c0));
-    module->unk_124 = module->unk_264 + local[0];
-    module->unk_12c = module->unk_268 + local[0];
-    module->unk_134 = module->unk_26c + local[1];
-    module->unk_13c = module->unk_134 + 8;
-    module->unk_144 = module->unk_134 + ((s32)module->unk_272 << 3);
-    module->unk_14c = module->unk_144 + 8;
     {
-        u8 *p120 = (u8 *)module + 0x120;
-        fn_12_11CE0( (McSrc *)(void *)(base), (McDst *)(void *)(p120), module->unk_314);
+        McDst *dst = (McDst *)((u8 *)module + 0x120);
+        dst->blocks[0].dst = (u8 *)(module->unk_264 + local[0]);
+        dst->blocks[1].dst = (u8 *)(module->unk_268 + local[0]);
+        dst->blocks[2].dst = (u8 *)(module->unk_26c + local[1]);
+        dst->blocks[3].dst = dst->blocks[2].dst + 8;
+        dst->blocks[4].dst = dst->blocks[2].dst + ((s32)module->unk_272 << 3);
+        dst->blocks[5].dst = dst->blocks[4].dst + 8;
+        fn_12_11CE0( (McSrc *)(void *)(base), dst, module->unk_314);
     }
 }
 /* fzgx:end fn_12_12270 */
 
 /* fzgx:begin fn_12_12324 */
-#pragma opt_dead_assignments reset
 
 /* --- rel/movie_module/fn_12_12324.c --- */
 void fn_12_12324(u8 *src, u32 *table, void *unused) {
@@ -714,7 +708,6 @@ void fn_12_12324(u8 *src, u32 *table, void *unused) {
 /* fzgx:end fn_12_12324 */
 
 /* fzgx:begin fn_12_124A0 */
-#pragma opt_propagation reset
 void fn_12_124A0(MovieModule *module) {
     u32 local[2];
     MovieOutput *output = (MovieOutput *)((u8 *)module + 0x120);

@@ -749,7 +749,8 @@ typedef struct FaceRacer {
 } FaceRacer;
 
 extern u8 lbl_1_data_3DB00[0x2C];
-extern void *lbl_801A6D00;
+typedef struct { f32 m[12]; } FaceMtx;
+extern FaceMtx *lbl_801A6D00;
 extern u32 lbl_801A66A0;
 
 extern u32 fn_1_58C4(void);
@@ -844,7 +845,7 @@ void fn_1_D27B8(void) {
 
     if (fn_1_58C4() <= 1 && (s32)lbl_1_data_3D924 != -1) {
         fn_1_D2F50();
-        lbl_8006DD14((u8 *)lbl_801A6D00 + 0x30, saved);
+        lbl_8006DD14(&lbl_801A6D00[1], saved);
         fn_80038F10(viewport);
         GXGetScissor(&sx, &sy, &sw, &sh);
         GXGetProjectionv(proj);
@@ -864,7 +865,7 @@ void fn_1_D27B8(void) {
                     FaceVec_2 zero = { 0.0f, 0.0f, 0.0f };
                     fn_8006F120(&e->prev, &zero);
                 }
-                lbl_8006DB74((u8 *)lbl_801A6D00 + 0x30);
+                lbl_8006DB74(&lbl_801A6D00[1]);
                 if (e->unk38 != 0 && fn_1_3F0C8() == 41) {
                     if (e->unk38 % 3 == 0) {
                         fn_1_56298(0.5f, 0.5f, 0.5f, 0.5f);
@@ -933,7 +934,7 @@ void fn_1_D27B8(void) {
         }
         fn_80074918(1, 3, 1);
         fn_1_550E0();
-        lbl_8006DD14(saved, (u8 *)lbl_801A6D00 + 0x30);
+        lbl_8006DD14(saved, &lbl_801A6D00[1]);
         fn_80038EEC(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
         fn_80074188(sx, sy, sw, sh);
         fn_80072270(proj);

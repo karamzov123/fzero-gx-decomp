@@ -2,6 +2,7 @@
 #include "msl/math.h"
 #include "dolphin/hw_regs.h"
 #include "mathutil_lc.h"
+#include "mathutil_mtxA_translate_col.h"
 #include "psvec.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/motasglist.h"
@@ -1449,13 +1450,9 @@ static inline void set_translate(MotVec3 *v) {
 /* retail keeps fn_1_44884's reloads and argument setup in its three inlined copies, as fn_1_44884 does */
 #pragma opt_propagation off
 /* retail translates mtxA in place (each fmadds result in its LC column register) */
-#pragma opt_lifetimes off
 void fn_1_44A74(void *object_, void *entry_) {
     Obj44A74 *object = (Obj44A74 *)object_;
     Node44A74 *entry = (Node44A74 *)entry_;
-    f32 tz;
-    f32 ty;
-    f32 tx;
     Node44A74 *chain[3];
     MotVec3 v;
     MotVec3 w;
@@ -1533,19 +1530,10 @@ void fn_1_44A74(void *object_, void *entry_) {
         lbl_8006DB74(chain[0]->unk_88);
     }
     s = entry->unk_14;
-    tx = MTXA[0];
-    tx = tx * s + MTXA[3];
-    ty = MTXA[4];
-    ty = ty * s + MTXA[7];
-    tz = MTXA[8];
-    tz = tz * s + MTXA[11];
-    MTXA[3] = tx;
-    MTXA[7] = ty;
-    MTXA[11] = tz;
+    mathutil_mtxA_translate_x(s);
     if (entry->unk_4 & 4) {
         lbl_8006D7B0();
     }
     lbl_8006DB74(entry->unk_88);
 }
 #pragma opt_propagation reset
-#pragma opt_lifetimes reset

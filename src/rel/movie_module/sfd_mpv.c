@@ -452,34 +452,6 @@ typedef struct Sig_fn_12_24A88_MovieObject {
     s32 callback_data;
 } Sig_fn_12_24A88_MovieObject;
 
-typedef struct fn_12_29FF8_MovieModule {
-    u8 pad_0000[0x2c];
-    int field_2c;
-    u8 pad_0030[0x48];
-    int field_78;
-    u8 pad_007c[0x78];
-    int field_f4;
-    u8 pad_00f8[0x854];
-    int field_94c;
-    u8 pad_0950[0x10];
-    s32 field_960;
-    u8 pad_0964[0x98];
-    int field_9fc;
-    u8 pad_a00[0x3a4];
-    int field_da4;
-    u8 pad_da8[0x1c];
-    int field_dc4;
-    u8 pad_dc8[0xd68];
-    void *field_1b30;
-    int field_1b34;
-    int field_1b38;
-    int field_1b3c;
-    u8 pad_1b40[0x794];
-    int field_22d4;
-    u8 pad_22d8[0x8];
-    int field_22e0;
-} fn_12_29FF8_MovieModule;
-
 typedef struct fn_12_26B18_MovieData {
     unsigned char pad_0[0x14];
     int field_14;
@@ -1012,67 +984,6 @@ typedef struct fn_12_284F8_2_SfdHandle {
     u8 unk_1B3C[0xDCC];
     fn_12_284F8_SeekWork *seek_work;
 } fn_12_284F8_2_SfdHandle;
-
-typedef struct SfdTransportSetup {
-    u8 reserved_00[0xC];
-    const void *audio_transport;
-} SfdTransportSetup;
-
-typedef struct fn_12_28CC4_2_SfdTimeCode {
-    s32 frame_rate_code;
-    s32 drop_frame;
-    s32 hours;
-    s32 minutes;
-    s32 seconds;
-    s32 frames;
-    s32 frame_offset;
-} fn_12_28CC4_2_SfdTimeCode;
-
-typedef struct fn_12_28CC4_2_SfdMpvTimeCodeSnapshot {
-    s32 valid;
-    fn_12_28CC4_2_SfdTimeCode timecode;
-    s32 value;
-    s32 scale;
-} fn_12_28CC4_2_SfdMpvTimeCodeSnapshot;
-
-typedef struct fn_12_28CC4_2_SfdMpvDecodeTimer {
-    u8 reserved_000[0x1C];
-    fn_12_28CC4_2_SfdMpvTimeCodeSnapshot initial;
-    fn_12_28CC4_2_SfdMpvTimeCodeSnapshot maximum;
-    fn_12_28CC4_2_SfdMpvTimeCodeSnapshot reserved_snapshot;
-    fn_12_28CC4_2_SfdMpvTimeCodeSnapshot current;
-    fn_12_28CC4_2_SfdMpvTimeCodeSnapshot previous;
-    u8 reserved_0E4[0x20];
-    s32 reference_time_origin;
-    u8 reserved_108[0x18];
-    s32 reference_time_offset;
-    u8 reserved_124[0x88];
-    s32 total_samples;
-} fn_12_28CC4_2_SfdMpvDecodeTimer;
-
-typedef struct fn_12_28CC4_2_SfdMpvFrameWork {
-    void *decoder;
-    u8 reserved_004[0x74];
-    s32 decode_mode;
-    u8 reserved_07C[0xC];
-    s32 concat_count;
-    u8 reserved_08C[0x18];
-    s32 picture_type;
-} fn_12_28CC4_2_SfdMpvFrameWork;
-
-typedef struct fn_12_28CC4_2_SfdHandle {
-    SfdTransportSetup *transport_setup;
-    u8 reserved_0004[0x968];
-    s32 decode_wait;
-    u8 reserved_0970[0x350];
-    fn_12_28CC4_2_SfdMpvDecodeTimer timer;
-    u8 reserved_0E70[0xCC0];
-    fn_12_28CC4_2_SfdMpvFrameWork *video_work;
-    u8 reserved_1B34[0x4];
-    s32 video_buffer;
-    u8 reserved_1B3C[0xC];
-    s32 video_total;
-} fn_12_28CC4_2_SfdHandle;
 
 typedef struct fn_12_29FF8_2_MovieModule {
     u8 pad_0000[0x2c];
@@ -1637,119 +1548,144 @@ typedef struct fn_12_29FF8_MovieState {
 } fn_12_29FF8_MovieState;
 
 
-#pragma opt_lifetimes off
-int fn_12_29FF8(module)
-fn_12_29FF8_2_MovieModule *module;
+static inline int sfmpv_SetMpvCondCore(fn_12_29FF8_2_MovieModule *handle, int condition, int value)
 {
-    int *fzgx_value;
-    int local_14;
-    int local_10;
-    int local_c;
-    int local_8;
-    int result;
-    int value;
-    int other;
-    int not;
-    int flag;
-    fn_12_29FF8_MovieState *state;
-    void *state0;
+    void *decoder;
 
-    if (fn_12_2D73C( (fn_12_270AC_2_MovieObject *)(fn_12_29FF8_2_MovieModule *)(module), 5) == 0) {
-        return 0;
-    }
-    if (fn_12_21D30( (fn_12_28CC4_SfdHandle *)(fn_12_29FF8_2_MovieModule *)(module), module->field_1b3c) == 1) {
-        return 0;
-    }
-    if (fn_12_2D73C( (fn_12_270AC_2_MovieObject *)(fn_12_29FF8_2_MovieModule *)(module), 0x1c) != 0 && fn_12_23F00( (fn_12_29FF8_MovieModule *)(fn_12_29FF8_2_MovieModule *)(module)) != -1) {
-        do {
-            int v;
-            if (module == 0) {
-                v = 0;
-            } else {
-                if (fn_12_24990( (u32)(fn_12_29FF8_2_MovieModule *)(module)) != 0) {
-                    fn_12_24A88((void *)(void *)(0), (0xff00 << 16) | 0x181);
-                    break;
-                }
-                v = *(int *)module->field_1b30;
-            }
-            if (fn_12_CAE4(v, 5, 0) != 0) {
-                fn_12_24A88((void *)(void *)(module), (0xff00 << 16) | 0xf12);
-            }
-        } while (0);
-    }
-    for (;;) {
-        result = fn_12_298AC( (fn_12_298AC_SfdHandle *)(fn_12_29FF8_2_MovieModule *)(module), &local_c, &local_14);
-        if (result == 0) {
-            result = fn_12_28CC4( (fn_12_28CC4_2_SfdHandle *)(fn_12_29FF8_2_MovieModule *)(module), local_c, local_14, &local_10);
-            if (result == 0 && local_10 != 0) {
-                continue;
-            }
+    if (handle == 0) {
+        decoder = 0;
+    } else {
+        if (fn_12_24990(handle) != 0) {
+            return fn_12_24A88(0, 0xFF000181);
         }
-        break;
+        decoder = ((fn_12_29FF8_MovieState *)handle->field_1b30)->field_0;
     }
-    value = module->field_1b3c;
-    other = module->field_1b38;
-    if (fn_12_21D50( (fn_12_29FF8_MovieModule *)(fn_12_29FF8_2_MovieModule *)(module), value) != 1 && fn_12_21D50( (fn_12_29FF8_MovieModule *)(fn_12_29FF8_2_MovieModule *)(module), other) == 1) {
-        if (fn_12_2AC8C( (fn_12_29FF8_MovieModule *)(fn_12_29FF8_2_MovieModule *)(module)) != 0) {
-            flag = 1;
-        } else {
-            other = module->field_9fc;
-{
-    int limit;
-            limit = module->field_2c;
-            if (other == -1) {
-                other = limit;
-            }
-            if (limit < other) {
-                other = limit;
+    if (condition == 5) {
+        value = 0;
+    }
+    if (fn_12_CAE4(decoder, condition, value) != 0) {
+        return fn_12_24A88(handle, 0xFF000F12);
+    }
+    return 0;
 }
-            }
-            if (fn_12_2ABF0( (void *)(fn_12_29FF8_2_MovieModule *)(module)) >= other) {
-                state = module->field_1b30;
-                state0 = state->field_0;
-                if (fn_12_21D30( (fn_12_28CC4_SfdHandle *)(fn_12_29FF8_2_MovieModule *)(module), module->field_1b38) == 1) {
-                    flag = 1;
-                } else if (module->field_78 != 0 && module->field_f4 == 0) {
-                    flag = 1;
-                } else if (fn_12_AB00(state0, &local_8), (unsigned)(local_8 - 0x30000) == 0xffff) {
-                    flag = 1;
-                } else if (fn_12_21E94( (fn_12_29FF8_MovieModule *)(fn_12_29FF8_2_MovieModule *)(module), 1) >= state->field_e4) {
-                    flag = 1;
-                } else {
-                    not = fn_12_2F1B4( (fn_12_29FF8_MovieModule *)(fn_12_29FF8_2_MovieModule *)(module), 1) == 0;
-                    other = fn_12_21F38( (fn_12_284F8_SfdHandle *)(fn_12_29FF8_2_MovieModule *)(module), not);
-                    if (fn_12_21E94( (fn_12_29FF8_MovieModule *)(fn_12_29FF8_2_MovieModule *)(module), not) >= other) {
-                        flag = 1;
-                    } else {
-                        flag = 0;
-                    }
-                }
-                if (flag != 0) {
-                    flag = 1;
-                    goto done; /* retail shares the single flag = 0 fallthrough for both failing paths */
-                }
-            }
-            flag = 0;
+
+static inline int sfmpv_DecodeSomePic(fn_12_29FF8_2_MovieModule *handle)
+{
+    int result;
+    int active_size;
+    int processed;
+    int delimiter_type;
+
+    for (;;) {
+        result = fn_12_298AC((fn_12_298AC_SfdHandle *)handle, &active_size, &delimiter_type);
+        if (result != 0) {
+            break;
         }
-done:
-        if (flag != 0) {
-            fn_12_21D60( (fn_12_29FF8_MovieModule *)(fn_12_29FF8_2_MovieModule *)(module), value, 1);
-            if (module->field_dc4 != 0x7fffffff) {
-                fzgx_value = &(module->field_da4);
-                *fzgx_value = 1;
-            }
+        result = fn_12_28CC4(handle, active_size, delimiter_type, &processed);
+        if (result != 0) {
+            break;
         }
-    }
-    other = fn_12_2ABF0( (void *)(fn_12_29FF8_2_MovieModule *)(module));
-    if (other == -1 || (fn_12_2AC8C( (fn_12_29FF8_MovieModule *)(fn_12_29FF8_2_MovieModule *)(module)) != 0 && other == 1 && module->field_960 != 0)) {
-        fn_12_21D40( (void *)(fn_12_29FF8_2_MovieModule *)(module), module->field_1b3c, 1);
-        if (module->field_94c == 0) {
-            fn_12_2D7DC( (u8 *)(fn_12_29FF8_2_MovieModule *)(module), 5, 0);
+        if (processed == 0) {
+            break;
         }
     }
     return result;
 }
-#pragma opt_lifetimes reset
+
+static inline int sfmpv_IsEnoughData(fn_12_29FF8_2_MovieModule *handle)
+{
+    int buffer;
+    fn_12_29FF8_MovieState *work = handle->field_1b30;
+    void *decoder = work->field_0;
+    int bit_rate;
+    int ring_size;
+
+    if (fn_12_21D30(handle, handle->field_1b38) == 1) {
+        return 1;
+    }
+    if (handle->field_78 != 0 && handle->field_f4 == 0) {
+        return 1;
+    }
+    fn_12_AB00(decoder, &bit_rate);
+    if (bit_rate == 0x3FFFF) {
+        return 1;
+    }
+    if (fn_12_21E94(handle, 1) >= work->field_e4) {
+        return 1;
+    }
+    buffer = fn_12_2F1B4(handle, 1) == 0;
+    ring_size = fn_12_21F38(handle, buffer);
+    if (fn_12_21E94(handle, buffer) >= ring_size) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline int sfmpv_IsPrepared(fn_12_29FF8_2_MovieModule *handle)
+{
+    int frame_limit;
+    int configured_limit;
+
+    if (fn_12_2AC8C(handle) != 0) {
+        return 1;
+    }
+    frame_limit = handle->field_9fc;
+    configured_limit = handle->field_2c;
+    if (frame_limit == -1) {
+        frame_limit = configured_limit;
+    }
+    if (configured_limit < frame_limit) {
+        frame_limit = configured_limit;
+    }
+    if (fn_12_2ABF0(handle) >= frame_limit && sfmpv_IsEnoughData(handle) != 0) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline void sfmpv_ChkPrep(fn_12_29FF8_2_MovieModule *handle)
+{
+    int output_buffer = handle->field_1b3c;
+    int input_buffer = handle->field_1b38;
+
+    if (fn_12_21D50(handle, output_buffer) != 1 && fn_12_21D50(handle, input_buffer) == 1) {
+        if (sfmpv_IsPrepared(handle) != 0) {
+            fn_12_21D60(handle, output_buffer, 1);
+            if (handle->field_dc4 != 0x7FFFFFFF) {
+                handle->field_da4 = 1;
+            }
+        }
+    }
+}
+
+/* sfmpv_ExecServerSub (shape from the CC0 MK Deception decomp, sfd_mpv.c; GX's version has no user-header
+   decode and no flow-count update) */
+int fn_12_29FF8(handle)
+fn_12_29FF8_2_MovieModule *handle;
+{
+    int result;
+    int frame_count;
+
+    if (fn_12_2D73C(handle, 5) == 0) {
+        return 0;
+    }
+    if (fn_12_21D30(handle, handle->field_1b3c) == 1) {
+        return 0;
+    }
+    if (fn_12_2D73C(handle, 0x1c) != 0 && fn_12_23F00(handle) != -1) {
+        sfmpv_SetMpvCondCore(handle, 5, 0);
+    }
+    result = sfmpv_DecodeSomePic(handle);
+    sfmpv_ChkPrep(handle);
+    frame_count = fn_12_2ABF0(handle);
+    if (frame_count == -1 || (fn_12_2AC8C(handle) != 0 && frame_count == 1 && handle->field_960 != 0)) {
+        fn_12_21D40(handle, handle->field_1b3c, 1);
+        if (handle->field_94c == 0) {
+            fn_12_2D7DC((u8 *)handle, 5, 0);
+        }
+    }
+    return result;
+}
 
 /* --- rel/movie_module/fn_12_298AC.c --- */
 /* sfmpv_GetActiveSize, from the CC0 MK Deception decomp (sfd_mpv.c). GX's version has no
@@ -3645,9 +3581,12 @@ static inline int check_input(b_fn_12_27884_MovieModule *movie, int *input, int 
     if (0 != result) I(movie, 0x95c)++;
     return result;
 }
-static inline int check_state(b_fn_12_27884_MovieModule *movie, int mode) {
+static inline int pic_state(b_fn_12_27884_MovieModule *movie) {
     void *work = (void *)movie->unk_1B30;
-    int state = I(work, 0x74);
+    return I(work, 0x74);
+}
+static inline int check_state(b_fn_12_27884_MovieModule *movie, int mode) {
+    int state = pic_state(movie);
     int result = 0;
     switch (state) {
     case 2:
@@ -3708,7 +3647,6 @@ static inline void update_pic_stat(b_fn_12_27884_MovieModule *movie, void *v0, i
     I(work, 0x74) = state;
 }
 
-#pragma opt_propagation off
 int fn_12_27884(b_fn_12_27884_MovieModule *arg0, int *arg1) {
     void *v0;
     int v4;
@@ -3727,7 +3665,6 @@ int fn_12_27884(b_fn_12_27884_MovieModule *arg0, int *arg1) {
     update_pic_stat(arg0, v0, v4);
     return v4;
 }
-#pragma opt_propagation reset
 
 /* --- rel/movie_module/fn_12_27478.c --- */
 /* sfmpv_DecodeFrm (sfd_mpv.c, CRI Sofdec), GX layout */
@@ -3980,131 +3917,131 @@ int fn_12_27478(b_fn_12_27478_SfdHandle *handle, b_fn_12_27478_SJ *stream) {
 }
 
 /* --- rel/movie_module/fn_12_27224.c --- */
-typedef struct b_fn_12_27224_Sig_fn_12_2AB68_MovieEntry {
-    int used;
-    u8 pad[0x74];
-} b_fn_12_27224_Sig_fn_12_2AB68_MovieEntry;
+/* Picture parameters of one decoded frame (copied with it). */
+typedef struct MpvFramePicture {
+    s32 width;
+    s32 height;
+    u8 pad_08[0x10];
+    s32 picture_type;
+    u8 pad_1C[0x34];
+} MpvFramePicture;
 
-typedef struct b_fn_12_27224_Sig_fn_12_2AB68_MovieList {
-    u8 pad[0x134];
-    int count;
-    b_fn_12_27224_Sig_fn_12_2AB68_MovieEntry entries[1];
-} b_fn_12_27224_Sig_fn_12_2AB68_MovieList;
-
-typedef struct b_fn_12_27224_Sig_fn_12_2AB68_MovieObject {
-    u8 pad[0x1b30];
-    b_fn_12_27224_Sig_fn_12_2AB68_MovieList *list;
-} b_fn_12_27224_Sig_fn_12_2AB68_MovieObject;
-
-struct b_fn_12_27224_Sig_fn_12_2AAD4_fn_12_2AAD4_Arg0 {
+/* One frame buffer of the frame pool. */
+typedef struct MpvFrameBuffer {
     u32 unk_0;
-};
+    u8 *pixels;
+    u8 pad_08[0x20];
+    MpvFramePicture picture;
+} MpvFrameBuffer;
 
-struct b_fn_12_27224_fn_12_27224_Arg0 {
-    u8 pad_0[0x1B30];
-    u32 list_1b30;
-};
+/* Plane pointers of one picture: chroma first, then the luma base and the two pitches. */
+typedef struct MpvPlanes {
+    u8 *cb;
+    u8 *cr;
+    u8 *y;
+    s16 chroma_pitch;
+    s16 luma_pitch;
+} MpvPlanes;
 
-struct b_fn_12_27224_fn_12_27224_Copy16 { u32 a[4]; };
-struct b_fn_12_27224_fn_12_27224_Copy80 { u32 a[20]; };
+/* Output of fn_12_27224: the picture to decode into and its reference. */
+typedef struct MpvDecodeTarget {
+    MpvPlanes current;
+    MpvPlanes reference;
+    u8 *pixels;
+    MpvFramePicture *picture;
+    u32 unk_28;
+    u32 unk_2C;
+} MpvDecodeTarget;
 
+typedef struct MpvFramePool {
+    u8 pad_000[0x100];
+    u32 current;
+    u32 reference;
+    MpvPlanes planes[2];
+    MpvFrameBuffer *forward;
+    MpvFrameBuffer *backward;
+    MpvFrameBuffer *fixed;
+} MpvFramePool;
 
-#pragma opt_common_subs off
-static inline u32 fn_12_27224_operand(u32 right, u32 left) { return left * right; }
-s32 fn_12_27224(struct b_fn_12_27224_fn_12_27224_Arg0 *arg0, u32 arg1, u32 arg2, u32 arg3) {
-    u32 list_bits;
-    u32 entry_130;
-    u32 self_bits;
-    void *copy_dst;
-    u32 row_half;
-    s32 w_in;
-    s32 h_in;
-    s32 w_tiles;
-    s32 w_align16;
-    s32 h_align32;
-    s32 h_tiles;
-    s32 h_align16;
-    s32 offset_cur;
-    s32 offset_half;
-    u32 table;
-    u32 row_cur;
-    b_fn_12_27224_Sig_fn_12_2AB68_MovieEntry * t0;
+typedef struct MpvDecodeHandle {
+    u8 pad_000[0x38];
+    s32 output_format;
+    u8 pad_03C[0x970 - 0x3C];
+    s32 no_frame;
+    u8 pad_974[0x1B30 - 0x974];
+    MpvFramePool *pool;
+} MpvDecodeHandle;
 
-    list_bits = arg0->list_1b30;
-    entry_130 = *(u32 *)((u8 *)list_bits + 304);
-    self_bits = (u32)arg0;
+/* Row pitch of a plane: the width rounded up to a multiple of 32 bytes. */
+static inline s32 mpv_pitch(s32 width) { return (width + 31) / 32 << 5; }
 
-    if (0 != entry_130) {
-        *(u32 *)((u8 *)arg3 + 0) = entry_130;
+s32 fn_12_27224(MpvDecodeHandle *handle, MpvFramePicture *picture, MpvDecodeTarget *target, MpvFrameBuffer **frame) {
+    MpvFramePool *pool;
+    MpvPlanes *planes;
+    s32 chroma_pitch;
+    s32 luma_pitch;
+    s32 width_mb;
+    s32 height_mb;
+    s32 width;
+    s32 height;
+    s32 luma_size;
+    s32 chroma_size;
+
+    pool = handle->pool;
+    if (pool->fixed != NULL) {
+        *frame = pool->fixed;
     } else {
-        t0 = (b_fn_12_27224_Sig_fn_12_2AB68_MovieEntry *)(fn_12_2AB68((b_fn_12_27224_Sig_fn_12_2AB68_MovieObject *)self_bits));
-        self_bits = (u32)(t0);
-        *(u32 *)((u8 *)arg3 + 0) = (u32)(self_bits);
-
-        if (*(u32 *)((u8 *)arg3 + 0) == 0) {
-            *(u32 *)((u8 *)(u32)arg0 + 2416) = 1;
+        *frame = fn_12_2AB68(handle);
+        if (*frame == NULL) {
+            handle->no_frame = 1;
             return -1;
         }
     }
-
-    copy_dst = (void *)(((u8 *)*(u32 *)((u8 *)arg3 + 0) + 40));
-    *(struct b_fn_12_27224_fn_12_27224_Copy80 *)copy_dst = *(struct b_fn_12_27224_fn_12_27224_Copy80 *)arg1;
-
-    if (*(s32 *)((u8 *)(u32)arg0 + 56) == 3) {
-        if ((s32)*(u32 *)((u8 *)arg1 + 24) == 1 || (s32)*(u32 *)((u8 *)arg1 + 24) == 2) {
-            if (*(u32 *)((u8 *)list_bits + 304) == 0) {
-                fn_12_2AAD4((struct b_fn_12_27224_Sig_fn_12_2AAD4_fn_12_2AAD4_Arg0 *)*(u32 *)((u8 *)list_bits + 296));
-                *(u32 *)((u8 *)list_bits + 296) = *(u32 *)((u8 *)list_bits + 300);
-                *(u32 *)((u8 *)list_bits + 300) = *(u32 *)((u8 *)arg3 + 0);
+    (*frame)->picture = *picture;
+    if (handle->output_format == 3) {
+        if (picture->picture_type == 1 || picture->picture_type == 2) {
+            if (pool->fixed == NULL) {
+                fn_12_2AAD4(pool->forward);
+                pool->forward = pool->backward;
+                pool->backward = *frame;
             }
         }
-
-        w_in = (s32)*(u32 *)((u8 *)arg1 + 0);
-        h_in = (s32)*(u32 *)((u8 *)arg1 + 4);
-        w_tiles = (w_in + 15) / 16;
-        w_align16 = w_tiles << 4;
-{
-        u32 w_align32;
-        self_bits = ((w_align16 + 31) / 32) << 5;
-        w_align32 = self_bits;
-        *(s16 *)((u8 *)arg2 + 14) = w_align32;
-        h_align32 = (((((w_tiles >> 27) & 0x1) + w_align16) >> 1) + 31) / 32 << 5;
-        h_tiles = (h_in + 15) / 16;
-        *(s16 *)((u8 *)arg2 + 12) = h_align32;
-        h_align16 = h_tiles << 4;
-        offset_cur = (h_align16 * w_align32);
-        *(u32 *)(((8) + ((u8 *)arg2))) = *(u32 *)((u8 *)*(u32 *)((u8 *)list_bits + 296) + 4);
-        *(u32 *)((u8 *)arg2 + 0) = (*(u32 *)(((8) + ((u8 *)arg2))) + offset_cur);
-        offset_half = fn_12_27224_operand(h_align32, ((((h_tiles >> 27) & 0x1) + h_align16) >> 1));
-        *(u32 *)((u8 *)arg2 + 4) = (*(u32 *)((u8 *)arg2 + 0) + offset_half);
-        *(s16 *)((u8 *)arg2 + 30) = w_align32;
-        *(s16 *)((u8 *)arg2 + 28) = h_align32;
-        *(u32 *)((u8 *)arg2 + 24) = *(u32 *)((u8 *)*(u32 *)((u8 *)list_bits + 300) + 4);
-        *(u32 *)((u8 *)arg2 + 16) = (*(u32 *)((u8 *)arg2 + 24) + offset_cur);
-        *(u32 *)((u8 *)arg2 + 20) = (*(u32 *)((u8 *)arg2 + 16) + offset_half);
-}
+        width = picture->width;
+        height = picture->height;
+        width_mb = (width + 15) / 16;
+        width = width_mb << 4;
+        luma_pitch = mpv_pitch(width);
+        target->current.luma_pitch = luma_pitch;
+        chroma_pitch = mpv_pitch(width / 2);
+        height_mb = (height + 15) / 16;
+        target->current.chroma_pitch = chroma_pitch;
+        height = height_mb << 4;
+        luma_size = height * luma_pitch;
+        target->current.y = pool->forward->pixels;
+        target->current.cb = target->current.y + luma_size;
+        chroma_size = height / 2 * chroma_pitch;
+        target->current.cr = target->current.cb + chroma_size;
+        target->reference.luma_pitch = luma_pitch;
+        target->reference.chroma_pitch = chroma_pitch;
+        target->reference.y = pool->backward->pixels;
+        target->reference.cb = target->reference.y + luma_size;
+        target->reference.cr = target->reference.cb + chroma_size;
     } else {
-        if ((s32)*(u32 *)((u8 *)arg1 + 24) == 1 || (s32)*(u32 *)((u8 *)arg1 + 24) == 2) {
-            *(u32 *)((u8 *)list_bits + 256) = (*(u32 *)((u8 *)list_bits + 256) ^ 1);
-            *(u32 *)((u8 *)list_bits + 260) = (*(u32 *)((u8 *)list_bits + 260) ^ 1);
+        if (picture->picture_type == 1 || picture->picture_type == 2) {
+            pool->current ^= 1;
+            pool->reference ^= 1;
         }
-
-        table = (264 + list_bits);
-        row_cur = (table + (*(u32 *)((u8 *)list_bits + 256) << 4));
-        *(struct b_fn_12_27224_fn_12_27224_Copy16 *)arg2 = *(struct b_fn_12_27224_fn_12_27224_Copy16 *)row_cur;
-        row_half = (table + (*(u32 *)((u8 *)list_bits + 260) << 4));
-        *(struct b_fn_12_27224_fn_12_27224_Copy16 *)((u8 *)arg2 + 16) = *(struct b_fn_12_27224_fn_12_27224_Copy16 *)row_half;
+        planes = pool->planes;
+        target->current = planes[pool->current];
+        target->reference = planes[pool->reference];
     }
-
-    *(u32 *)((u8 *)arg2 + 32) = *(u32 *)((u8 *)*(u32 *)((u8 *)arg3 + 0) + 4);
-    *(u32 *)((u8 *)arg2 + 36) = (*(u32 *)((u8 *)arg3 + 0) + 40);
-    *(u32 *)((u8 *)arg2 + 40) = 0;
-    *(u32 *)((u8 *)arg2 + 44) = 0;
-    *(u32 *)((u8 *)(u32)arg0 + 2416) = 0;
+    target->pixels = (*frame)->pixels;
+    target->picture = &(*frame)->picture;
+    target->unk_28 = 0;
+    target->unk_2C = 0;
+    handle->no_frame = 0;
     return 0;
 }
-
-#pragma opt_common_subs reset
 
 /* --- rel/movie_module/fn_12_270AC.c --- */
 typedef struct b_fn_12_270AC_MovieObject {

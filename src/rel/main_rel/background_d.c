@@ -54,8 +54,8 @@ extern void mathutil_mtxA_rotate_z(s32);
 extern void lbl_8006E0A4(void *);
 extern u32 lbl_8006D7B0(void);
 
-/* GX write-gather FIFO: every store is a hardware write, so it must not be merged or dropped. */
-#define BG_FIFO (*(volatile f32 *)GX_FIFO_BASE)
+#include "dolphin/gx.h"
+#include "dolphin/GXVert.h"
 
 void fn_1_9E608(s32 count, BgSprite *list) {
     BgSprite *sprites;
@@ -112,11 +112,8 @@ void fn_1_9E608(s32 count, BgSprite *list) {
         remaining--;
         sprites++;
         for (i = 0; i < 8; i++) {
-            BG_FIFO = 0.0f;
-            BG_FIFO = 0.0f;
-            BG_FIFO = 0.0f;
-            BG_FIFO = 0.0f;
-            BG_FIFO = 0.0f;
+            GXPosition3f32(0.0f, 0.0f, 0.0f);
+            GXTexCoord2f32(0.0f, 0.0f);
         }
         n = 1;
         while (remaining > 0) {
@@ -150,26 +147,14 @@ void fn_1_9E608(s32 count, BgSprite *list) {
                 lbl_8006E1D8(v[3], neg, size, 0.0f);
                 lbl_8006DB30();
                 n--;
-                BG_FIFO = v[0][0];
-                BG_FIFO = v[0][1];
-                BG_FIFO = v[0][2];
-                BG_FIFO = 0.0f;
-                BG_FIFO = 0.0f;
-                BG_FIFO = v[1][0];
-                BG_FIFO = v[1][1];
-                BG_FIFO = v[1][2];
-                BG_FIFO = 1.0f;
-                BG_FIFO = 0.0f;
-                BG_FIFO = v[2][0];
-                BG_FIFO = v[2][1];
-                BG_FIFO = v[2][2];
-                BG_FIFO = 1.0f;
-                BG_FIFO = 1.0f;
-                BG_FIFO = v[3][0];
-                BG_FIFO = v[3][1];
-                BG_FIFO = v[3][2];
-                BG_FIFO = 0.0f;
-                BG_FIFO = 1.0f;
+                GXPosition3f32(v[0][0], v[0][1], v[0][2]);
+                GXTexCoord2f32(0.0f, 0.0f);
+                GXPosition3f32(v[1][0], v[1][1], v[1][2]);
+                GXTexCoord2f32(1.0f, 0.0f);
+                GXPosition3f32(v[2][0], v[2][1], v[2][2]);
+                GXTexCoord2f32(1.0f, 1.0f);
+                GXPosition3f32(v[3][0], v[3][1], v[3][2]);
+                GXTexCoord2f32(0.0f, 1.0f);
             }
             sprites++;
         }
@@ -178,134 +163,66 @@ void fn_1_9E608(s32 count, BgSprite *list) {
     }
 }
 
-typedef struct {
-    u8 pad_0[0xC];
-    f32 unk_C;
-    s16 unk_10;
-    u16 unk_12;
-    u32 unk_14;
-} Obj_1_9EA94_Target;
-
-extern s32 fn_1_54E34(void *, f32);
-extern void fn_800724C8(void);
-extern void fn_8007245C(u32);
-extern void lbl_8006DAEC(void);
-extern void lbl_8006D758(void);
-extern u32 GXLoadPosMtxImm(u32, u32);
-extern u32 lbl_801A6D00;
-extern void lbl_8006DB30(void);
-extern void fn_800736C0();
-extern void fn_8003462C(u32, u32, u32);
 extern void lbl_8006E0A4(void *);
-extern void mathutil_mtxA_rotate_z(s32);
-extern void lbl_8006E1D8(void *, f32, f32, f32);
 
-#pragma opt_propagation off
-void fn_1_9EA94(Obj_1_9EA94_Target *arg0) {
-    u32 v0;
-    f32 v3;
-    f32 v2;
-    void * lab_t0_2;
-    f32 loc_30[3];
-    f32 loc_24[3];
-    f32 loc_18[3];
-    f32 loc_C[3];
-    u32 loc_8;
-    void * lab_t0;
+void fn_1_9EA94(BgSprite *sprite) {
+    f32 v[4][3];
+    BgColor col;
+    f32 neg;
+    f32 size;
 
-    if (fn_1_54E34(arg0, arg0->unk_C) == 0) {
-        arg0->unk_12 |= 1;
+    if (fn_1_54E34(sprite, sprite->size) == 0) {
+        sprite->flags |= 1;
         return;
     }
-    arg0->unk_12 &= 0xFFFE;
+    sprite->flags &= ~1;
     fn_800724C8();
     fn_8007245C(0x2200);
     lbl_8006DAEC();
     lbl_8006D758();
     GXLoadPosMtxImm(lbl_801A6D00, 0);
     lbl_8006DB30();
-    loc_8 = arg0->unk_14;
-    fn_800736C0(0, &loc_8);
+    col = sprite->color;
+    fn_800736C0(0, col);
     fn_8003462C(0x90, 0, 8);
-    v0 = 0x80;
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    fn_8003462C(v0, 0, 4);
-    v2 = arg0->unk_C;
-    v3 = -v2;
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+    GXTexCoord2f32(0.0f, 0.0f);
+    fn_8003462C(0x80, 0, 4);
+    size = sprite->size;
+    neg = -size;
     lbl_8006DAEC();
-    lbl_8006E0A4(arg0);
-    if (arg0->unk_10 != 0) {
-        mathutil_mtxA_rotate_z(arg0->unk_10);
+    lbl_8006E0A4(sprite);
+    if (sprite->rotZ != 0) {
+        mathutil_mtxA_rotate_z(sprite->rotZ);
     }
-    lbl_8006E1D8((lab_t0 = loc_C), v3, v3, 0.0f);
-    lab_t0 = loc_18;
-    lbl_8006E1D8(lab_t0, v2, v3, 0.0f);
-    lab_t0_2 = loc_24;
-    lbl_8006E1D8(lab_t0_2, v2, v2, 0.0f);
-    lab_t0_2 = loc_30;
-    lbl_8006E1D8(lab_t0_2, v3, v2, 0.0f);
+    lbl_8006E1D8(v[0], neg, neg, 0.0f);
+    lbl_8006E1D8(v[1], size, neg, 0.0f);
+    lbl_8006E1D8(v[2], size, size, 0.0f);
+    lbl_8006E1D8(v[3], neg, size, 0.0f);
     lbl_8006DB30();
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = loc_C[0];  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = loc_C[1];  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = loc_C[2];  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = loc_18[0];  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = loc_18[1];  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = loc_18[2];  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 1.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = loc_24[0];  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = loc_24[1];  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = loc_24[2];  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 1.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 1.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = loc_30[0];  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = loc_30[1];  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = loc_30[2];  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 1.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
+    GXPosition3f32(v[0][0], v[0][1], v[0][2]);
+    GXTexCoord2f32(0.0f, 0.0f);
+    GXPosition3f32(v[1][0], v[1][1], v[1][2]);
+    GXTexCoord2f32(1.0f, 0.0f);
+    GXPosition3f32(v[2][0], v[2][1], v[2][2]);
+    GXTexCoord2f32(1.0f, 1.0f);
+    GXPosition3f32(v[3][0], v[3][1], v[3][2]);
+    GXTexCoord2f32(0.0f, 1.0f);
 }
-#pragma opt_propagation reset
 
 typedef volatile const f32 OrderedFifoConst; /* Reload before each ordered FIFO write. */
 #include "dolphin/hw_regs.h"
@@ -439,19 +356,6 @@ void fn_1_9EDE8(BackgroundQuad *arg0) {
     FIFO(1.0f);
 }
 
-typedef struct { f32 x, y, z, w; } Vec4;
-
-struct fn_1_9F164_Arg0 {
-    f32 unk_0;
-    f32 unk_4;
-    Vec4 unk_8[3];
-    u32 unk_38;
-    u32 unk_3C;
-};
-
-#include "dolphin/hw_regs.h"
-#define XF_PUT(v) (*(volatile f32 *)GX_FIFO_BASE = (f32)(v))  /* volatile: hardware port */
-
 extern s32 fn_1_54E34(void *, f32);
 extern void fn_800736C0();
 extern void fn_8003462C(u32, u32, u32);
@@ -460,194 +364,115 @@ extern void lbl_8006DFC4(void *);
 extern void lbl_8006E1D8(void *, f32, f32, f32);
 extern void lbl_8006DB30(void);
 
-#pragma opt_propagation off
-void fn_1_9F164(struct fn_1_9F164_Arg0 *arg0, f32 arg1) {
-    u32 v0;
-    f32 v1;
-    f32 v5;
-    f32 v4;
-    f32 loc_3C[3];
-    f32 loc_30[3];
-    f32 loc_24[3];
-    f32 loc_18[3];
-    f32 loc_C[3];
-    u32 loc_8;
-    void * lab_t0;
-    loc_C[0] = arg0->unk_8[0].w;
-    loc_C[1] = arg0->unk_8[1].w;
-    loc_C[2] = arg0->unk_8[2].w;
-    v0 = arg0->unk_38;
-    if ((v0 & 0x2) != 0) {
-        v1 = arg0->unk_4;
+void fn_1_9F164(BackgroundQuad *quad) {
+    f32 pos[3];
+    f32 radius;
+    f32 v[4][3];
+    u32 color;
+    f32 neg;
+    f32 size;
+
+    pos[0] = quad->mtx[0][3];
+    pos[1] = quad->mtx[1][3];
+    pos[2] = quad->mtx[2][3];
+    if (quad->flags & 2) {
+        radius = quad->height;
     } else {
-        v1 = arg0->unk_0;
+        radius = quad->width;
     }
-    if ((v0 & 0x4) == 0 && fn_1_54E34(loc_C, v1) == 0) {
-        arg0->unk_38 |= 1;
+    if (!(quad->flags & 4) && fn_1_54E34(pos, radius) == 0) {
+        quad->flags |= 1;
     } else {
-        arg0->unk_38 &= ~1;
-        loc_8 = arg0->unk_3C;
-        fn_800736C0(0, &loc_8);
+        quad->flags &= ~1;
+        color = quad->color.word;
+        fn_800736C0(0, &color);
         fn_8003462C(0x90, 0, 8);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f); XF_PUT(0.0f);
-        fn_8003462C(0x80, 0, 4);
-        v4 = arg0->unk_0;
-        v5 = -v4;
-        lbl_8006DAEC();
-        lbl_8006DFC4(&arg0->unk_8[0]);
-        lbl_8006E1D8((lab_t0 = loc_18), v5, v5, 0.0f);
-        lab_t0 = loc_24;
-        lbl_8006E1D8(lab_t0, v4, v5, 0.0f);
-        lab_t0 = loc_30;
-        lbl_8006E1D8(lab_t0, v4, v4, 0.0f);
-        lab_t0 = loc_3C;
-        lbl_8006E1D8(lab_t0, v5, v4, 0.0f);
-        lbl_8006DB30();
-        XF_PUT(loc_18[0]);
-        XF_PUT(loc_18[1]);
-        XF_PUT(loc_18[2]);
-        XF_PUT(0.0f);
-        XF_PUT(0.0f);
-        XF_PUT(loc_24[0]);
-        XF_PUT(loc_24[1]);
-        XF_PUT(loc_24[2]);
-        XF_PUT(1.0f);
-        XF_PUT(0.0f);
-        XF_PUT(loc_30[0]);
-        XF_PUT(loc_30[1]);
-        XF_PUT(loc_30[2]);
-        XF_PUT(1.0f);
-        XF_PUT(1.0f);
-        XF_PUT(loc_3C[0]);
-        XF_PUT(loc_3C[1]);
-        XF_PUT(loc_3C[2]);
-        XF_PUT(0.0f);
-        XF_PUT(1.0f);
-    }
-}
-#pragma opt_propagation reset
-
-#include "dolphin/gx.h"
-
-/* Game code writes the pipe through a pointer, which can alias other memory (as in title's
-   fn_8_C7B0): the named GXWGFifo object would let the compiler keep reloaded values in registers. */
-#define GX_PIPE (*(volatile PPCWGPipe *)GX_FIFO_BASE)  /* volatile: hardware port */
-#define GXPosition3f32(x, y, z) (GX_PIPE.f32 = (x), GX_PIPE.f32 = (y), GX_PIPE.f32 = (z))
-#define GXTexCoord2f32(s, t) (GX_PIPE.f32 = (s), GX_PIPE.f32 = (t))
-
-struct fn_1_9F4B4_Arg0 {
-    u8 pad_0[0xC];
-    f32 unk_C;
-    s16 unk_10;
-    u16 unk_12;
-    u32 unk_14;
-};
-
-extern s32 fn_1_54E34(void *, f32);
-extern void mathutil_mtxA_rotate_z(s32);
-extern void fn_8003462C(u32, u32, u32);
-extern void fn_800736C0();
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006E1D8(void *, f32, f32, f32);
-
-#pragma opt_propagation off
-void fn_1_9F4B4(struct fn_1_9F4B4_Arg0 *arg0) {
-    f32 loc_30[3];
-    f32 loc_24[3];
-    f32 loc_18[3];
-    f32 loc_C[3];
-    u32 loc_8;
-    struct { f32 value; } f31;
-    struct { f32 value; } f30;
-    void *lab_t0;
-    void *lab_t0_;
-    void *lab_t0__;
-
-    if (fn_1_54E34(arg0, arg0->unk_C) == 0) {
-        arg0->unk_12 |= 1;
-    } else {
-        arg0->unk_12 &= 0xFFFE;
-        loc_8 = arg0->unk_14;
-        fn_800736C0(0, &loc_8);
-        fn_8003462C(0x90, 0, 8);
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = (0.0f);  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        *(volatile f32 *)((u8 *)0xCC010000 + -32768) = 0.0f;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-        fn_8003462C(0x80, 0, 4);
-        {
-            f31.value = (-arg0->unk_C);
-            f30.value = arg0->unk_C;
-            lbl_8006DAEC();
-            lbl_8006E0A4(arg0);
-            if (arg0->unk_10 != 0) {
-                mathutil_mtxA_rotate_z(arg0->unk_10);
-            }
-            lbl_8006E1D8((void *)loc_C, f31.value, f31.value, 0.0f);
-            lab_t0_ = (void *)loc_18;
-            lbl_8006E1D8(lab_t0_, f30.value, f31.value, 0.0f);
-            lab_t0 = (void *)loc_24;
-            lbl_8006E1D8(lab_t0, f30.value, f30.value, 0.0f);
-            lab_t0__ = (void *)&loc_30;
-            lbl_8006E1D8(lab_t0__, f31.value, f30.value, 0.0f);
-        }
-        lbl_8006DB30();
-        GXPosition3f32(loc_C[0], loc_C[1], loc_C[2]);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
         GXTexCoord2f32(0.0f, 0.0f);
-        GXPosition3f32(loc_18[0], loc_18[1], loc_18[2]);
-        GXTexCoord2f32((1.0f), 0.0f);
-        GXPosition3f32(loc_24[0], loc_24[1], loc_24[2]);
-        GXTexCoord2f32((1.0f), (1.0f));
-        GXPosition3f32(loc_30[0], loc_30[1], loc_30[2]);
-        GXTexCoord2f32(0.0f, (1.0f));
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        fn_8003462C(0x80, 0, 4);
+        size = quad->width;
+        neg = -size;
+        lbl_8006DAEC();
+        lbl_8006DFC4(quad->mtx);
+        lbl_8006E1D8(v[0], neg, neg, 0.0f);
+        lbl_8006E1D8(v[1], size, neg, 0.0f);
+        lbl_8006E1D8(v[2], size, size, 0.0f);
+        lbl_8006E1D8(v[3], neg, size, 0.0f);
+        lbl_8006DB30();
+        GXPosition3f32(v[0][0], v[0][1], v[0][2]);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(v[1][0], v[1][1], v[1][2]);
+        GXTexCoord2f32(1.0f, 0.0f);
+        GXPosition3f32(v[2][0], v[2][1], v[2][2]);
+        GXTexCoord2f32(1.0f, 1.0f);
+        GXPosition3f32(v[3][0], v[3][1], v[3][2]);
+        GXTexCoord2f32(0.0f, 1.0f);
     }
 }
 
-#pragma opt_propagation reset
+void fn_1_9F4B4(BgSprite *sprite) {
+    f32 v[4][3];
+    BgColor col;
+    f32 neg;
+    f32 size;
+
+    if (fn_1_54E34(sprite, sprite->size) == 0) {
+        sprite->flags |= 1;
+    } else {
+        sprite->flags &= ~1;
+        col = sprite->color;
+        fn_800736C0(0, col);
+        fn_8003462C(0x90, 0, 8);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(0.0f, 0.0f, 0.0f);
+        GXTexCoord2f32(0.0f, 0.0f);
+        fn_8003462C(0x80, 0, 4);
+        size = sprite->size;
+        neg = -size;
+        lbl_8006DAEC();
+        lbl_8006E0A4(sprite);
+        if (sprite->rotZ != 0) {
+            mathutil_mtxA_rotate_z(sprite->rotZ);
+        }
+        lbl_8006E1D8(v[0], neg, neg, 0.0f);
+        lbl_8006E1D8(v[1], size, neg, 0.0f);
+        lbl_8006E1D8(v[2], size, size, 0.0f);
+        lbl_8006E1D8(v[3], neg, size, 0.0f);
+        lbl_8006DB30();
+        GXPosition3f32(v[0][0], v[0][1], v[0][2]);
+        GXTexCoord2f32(0.0f, 0.0f);
+        GXPosition3f32(v[1][0], v[1][1], v[1][2]);
+        GXTexCoord2f32(1.0f, 0.0f);
+        GXPosition3f32(v[2][0], v[2][1], v[2][2]);
+        GXTexCoord2f32(1.0f, 1.0f);
+        GXPosition3f32(v[3][0], v[3][1], v[3][2]);
+        GXTexCoord2f32(0.0f, 1.0f);
+    }
+}

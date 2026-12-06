@@ -1354,7 +1354,6 @@ typedef struct {
 
 
 
-#pragma opt_common_subs off
 static inline s32 Fn9A7BC_flag(Fn9A7BCA *a) {
     return a->unk_84;
 }
@@ -1718,7 +1717,7 @@ static u32 fzgx_pool_data_lbl_1_data_2C8D0[164] = {  /* fzgx-allow: A1 retail da
 
 void fn_1_9A7BC(void) {
     Fn9A7BCB *b;
-    Fn9A7BCA *a = (Fn9A7BCA *)((u32)((u8 *)fzgx_pool_data_lbl_1_data_2A7E0));
+    Fn9A7BCA *a = (Fn9A7BCA *)fzgx_pool_data_lbl_1_data_2A7E0;
     Fn9A7BCC *c;
     f32 y, x;
     s32 v;
@@ -1727,9 +1726,9 @@ void fn_1_9A7BC(void) {
     } else {
         v = ((s32)fn_1_58C4());
     }
-    b = (Fn9A7BCB *)((u32)((u8 *)fzgx_pool_data_lbl_1_data_2C8D0));
+    b = (Fn9A7BCB *)fzgx_pool_data_lbl_1_data_2C8D0;
     {
-        Fn9A7BCA *src = (Fn9A7BCA *)((u32)((u8 *)fzgx_pool_data_lbl_1_data_2A7E0));
+        Fn9A7BCA *src = (Fn9A7BCA *)fzgx_pool_data_lbl_1_data_2A7E0;
         x = src->unk_98;
         y = src->unk_94;
         src->unk_88 = v;
@@ -5296,16 +5295,21 @@ typedef struct {
 
 extern fn_1_9CD6C_GlobalState *lbl_801A6D00;
 
-#pragma opt_common_subs off
 void fn_1_9CD6C(void *arg0, f32 arg1) {
     fn_1_9CD6C_Vec3 value;
+    f32 x;
+    f32 y;
+    f32 z;
     f32 squared;
     f32 length;
 
     lbl_8006E1B0(arg0, &value);
-    squared = value.x * value.x;
-    squared = value.y * value.y + squared;
-    squared = value.z * value.z + squared;
+    x = value.x;
+    y = value.y;
+    z = value.z;
+    squared = x * x;
+    squared += y * y;
+    squared += z * z;
     length = lbl_8006D0B4(squared);
 
     if (length > lbl_1_rodata_4260[0] + arg1) {
@@ -5314,7 +5318,6 @@ void fn_1_9CD6C(void *arg0, f32 arg1) {
         lbl_8006DFC4((u8 *)lbl_801A6D00 + 0x60);
     }
 }
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_9CD6C */
 
 /* fzgx:begin fn_1_9CE1C noprologue */

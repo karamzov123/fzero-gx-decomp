@@ -30,7 +30,20 @@ typedef struct PerfEntry {
     u32 unk34;
     u32 unk38;
     u32 unk3C;
-    u8 pad40[0x70];
+    u32 cpReq[2];
+    u32 tcReq[2];
+    u32 cpuRdReq[2];
+    u32 cpuWrReq[2];
+    u32 dspReq[2];
+    u32 ioReq[2];
+    u32 viReq[2];
+    u32 peReq[2];
+    u32 rfReq[2];
+    u32 fiReq[2];
+    u32 xfWaitIn[2];
+    u32 xfWaitOut[2];
+    u32 rasBusy[2];
+    u32 rasClocks[2];
 } PerfEntry;
 
 typedef struct PerfFrame {
@@ -112,7 +125,7 @@ extern void OSSetPeriodicAlarm(void *, u64, u32, u32, void (*)(void));
 extern void OSCancelAlarm(void *);
 extern void fn_8003E9EC(u32 arg0);
 
-void fn_8003D588(void *arg0, u32 arg1);
+void fn_8003D588(PerfEntry *s, u32 i);
 void fn_8003D698(u32 arg0);
 void fn_8003E13C(void);
 void fn_8003E284(void);
@@ -140,66 +153,52 @@ void fn_8003D4E0(void) {
     __memReg->unk_56 = 0;
 }
 
-#pragma opt_propagation off
-void fn_8003D588(void *arg0, u32 arg1) {
-    u32 v0 = (u32)arg0 + (arg1 << 2);
-    u16 *s;
+void fn_8003D588(PerfEntry *s, u32 i) {
+    u32 ctrl;
+    u32 ctrh;
 
-    GXReadXfRasMetric((u32 *)(v0 + 0x90), (u32 *)(v0 + 0x98), (u32 *)(v0 + 0xA0), (u32 *)(v0 + 0xA8));
-    s = (u16 *)__memReg;
-    {
-        u16 hi = (*((25) + s));
-        u16 lo = (*((26) + s));
-        *(u32 *)(v0 + 0x40) = ((u32)hi << 16) | lo;
-    }
-    s = (u16 *)__memReg;
-    {
-        u16 hi = (*((27) + s));
-        u16 lo = (*((28) + s));
-        *(u32 *)(v0 + 0x48) = ((u32)hi << 16) | lo;
-    }
-    s = (u16 *)__memReg;
-    {
-        u16 hi = (*((29) + s));
-        u16 lo = (*((30) + s));
-        *(u32 *)(v0 + 0x50) = ((u32)hi << 16) | lo;
-    }
-    s = (u16 *)__memReg;
-    {
-        u16 hi = (*((31) + s));
-        u16 lo = (*((32) + s));
-        *(u32 *)(v0 + 0x58) = ((u32)hi << 16) | lo;
-    }
-    s = (u16 *)__memReg;
-    {
-        u16 hi = (*((33) + s));
-        u16 lo = (*((34) + s));
-        *(u32 *)(v0 + 0x60) = ((u32)hi << 16) | lo;
-    }
-    s = (u16 *)__memReg;
-    {
-        u16 hi = (*((35) + s));
-        u16 lo = (*((36) + s));
-        *(u32 *)(v0 + 0x68) = ((u32)hi << 16) | lo;
-    }
-    s = (u16 *)__memReg;
-    {
-        u16 hi = (*((37) + s));
-        u16 lo = (*((38) + s));
-        *(u32 *)(v0 + 0x70) = ((u32)hi << 16) | lo;
-    }
-    s = (u16 *)__memReg;
-    {
-        u16 hi = (*((39) + s));
-        u16 lo = (*((40) + s));
-        *(u32 *)(v0 + 0x78) = ((u32)hi << 16) | lo;
-    }
-    s = (u16 *)__memReg;
-    *(u32 *)(v0 + 0x80) = (u32)(*((42) + (s))) | ((u32)(*((41) + (s))) << 16);
-    s = (u16 *)__memReg;
-    *(u32 *)(v0 + 0x88) = ((u32)(*((43) + (s))) << 16) | (u32)(*((44) + (s)));
+    GXReadXfRasMetric(&s->xfWaitIn[i], &s->xfWaitOut[i], &s->rasBusy[i], &s->rasClocks[i]);
+
+    ctrl = ((u16 *)__memReg)[26];
+    ctrh = ((u16 *)__memReg)[25];
+    s->cpReq[i] = ((ctrh << 16) | ctrl);
+
+    ctrl = ((u16 *)__memReg)[28];
+    ctrh = ((u16 *)__memReg)[27];
+    s->tcReq[i] = ((ctrh << 16) | ctrl);
+
+    ctrl = ((u16 *)__memReg)[30];
+    ctrh = ((u16 *)__memReg)[29];
+    s->cpuRdReq[i] = ((ctrh << 16) | ctrl);
+
+    ctrl = ((u16 *)__memReg)[32];
+    ctrh = ((u16 *)__memReg)[31];
+    s->cpuWrReq[i] = ((ctrh << 16) | ctrl);
+
+    ctrl = ((u16 *)__memReg)[34];
+    ctrh = ((u16 *)__memReg)[33];
+    s->dspReq[i] = ((ctrh << 16) | ctrl);
+
+    ctrl = ((u16 *)__memReg)[36];
+    ctrh = ((u16 *)__memReg)[35];
+    s->ioReq[i] = ((ctrh << 16) | ctrl);
+
+    ctrl = ((u16 *)__memReg)[38];
+    ctrh = ((u16 *)__memReg)[37];
+    s->viReq[i] = ((ctrh << 16) | ctrl);
+
+    ctrl = ((u16 *)__memReg)[40];
+    ctrh = ((u16 *)__memReg)[39];
+    s->peReq[i] = ((ctrh << 16) | ctrl);
+
+    ctrl = ((u16 *)__memReg)[42];
+    ctrh = ((u16 *)__memReg)[41];
+    s->rfReq[i] = ((ctrh << 16) | ctrl);
+
+    ctrl = ((u16 *)__memReg)[44];
+    ctrh = ((u16 *)__memReg)[43];
+    s->fiReq[i] = ((ctrh << 16) | ctrl);
 }
-#pragma opt_propagation reset
 
 void fn_8003D690(void (*arg0)(u32)) {
     lbl_801A6C3C = arg0;
@@ -338,98 +337,80 @@ void fn_8003DC50(void) {
     OSRestoreInterrupts(interrupts);
 }
 
-#pragma opt_propagation off
+static inline s32 PERFGetNewSample(void) {
+    if (lbl_801A6C40 >= lbl_801A6C50 - 1) {
+        lbl_801A6C40 = lbl_801A6C50 - 1;
+        return lbl_801A6C40;
+    }
+    return lbl_801A6C40++;
+}
+
 void fn_8003DD48(u8 arg0) {
-    u32 t7;
-    u32 v1;
-    u32 v0;
-    s32 *v2;
-    struct { u32 value; } v6;
-    v1 = OSDisableInterrupts();
-    v0 = (arg0 * 16) & 0xFF0;
-    v2 = (s32 *)((u8 *)lbl_801A6C48 + v0);
-    if (*(v2 += 2) < 0) {
-        if (lbl_801A6C40 >= lbl_801A6C50 - 1) {
-            lbl_801A6C40 = lbl_801A6C50 - 1;
-            v6.value = lbl_801A6C40;
-        } else {
-            v6.value = lbl_801A6C40;
-            lbl_801A6C40 = v6.value + 1;
-        }
-        *v2 = v6.value;
-        lbl_801A6C4C[lbl_801A6C44].entries[v6.value].unk00 = arg0;
-        lbl_801A6C4C[lbl_801A6C44].entries[v6.value].unk14 = 0;
-        {
-            PerfEvent *entry;
-            entry = (PerfEvent *)((u8 *)lbl_801A6C48 + v0);
-            switch (entry->unk04) {
-            case 2:
-                lbl_801A6C4C[lbl_801A6C44].entries[v6.value].unk20 = 0;
-                lbl_801A6C4C[lbl_801A6C44].entries[v6.value].unk30 = 0;
-                lbl_801A6C4C[lbl_801A6C44].entries[v6.value].unk0C = 0;
-                lbl_801A6C4C[lbl_801A6C44].entries[v6.value].unk10 = 0;
-                fn_8003401C((u16)v6.value + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x2000);
-                break;
-            case 1:
-                lbl_801A6C4C[lbl_801A6C44].entries[v6.value].unk0C = 0;
-                lbl_801A6C4C[lbl_801A6C44].entries[v6.value].unk10 = 0;
-                lbl_801A6C4C[lbl_801A6C44].entries[v6.value].unk20 = PPCMfpmc3();
-                lbl_801A6C4C[lbl_801A6C44].entries[v6.value].unk30 = PPCMfpmc1();
-                fn_8003401C((u16)v6.value + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x2000);
-            case 0:
-                lbl_801A6C4C[lbl_801A6C44].entries[v6.value].unk28 = PPCMfpmc3();
-                lbl_801A6C4C[lbl_801A6C44].entries[v6.value].unk38 = PPCMfpmc1();
-                t7 = PPCMfpmc4();
-                lbl_801A6C4C[lbl_801A6C44].entries[v6.value].unk04 = t7;
-                lbl_801A6C4C[lbl_801A6C44].entries[v6.value].unk18 = t7;
-                lbl_801A6C4C[lbl_801A6C44].entries[v6.value].unk08 = 0;
-                break;
-            default:
-                OSReport("PERF : Unknown event type for ID %d - possibly out of memory\n", (u8)arg0);
-            }
+    BOOL enabled;
+    s32 sample;
+
+    enabled = OSDisableInterrupts();
+    sample = lbl_801A6C48[arg0].unk08;
+    if (sample < 0) {
+        sample = PERFGetNewSample();
+        lbl_801A6C48[arg0].unk08 = sample;
+        lbl_801A6C4C[lbl_801A6C44].entries[sample].unk00 = arg0;
+        lbl_801A6C4C[lbl_801A6C44].entries[sample].unk14 = 0;
+        switch (lbl_801A6C48[arg0].unk04) {
+        case 2:
+            lbl_801A6C4C[lbl_801A6C44].entries[sample].unk20 = 0;
+            lbl_801A6C4C[lbl_801A6C44].entries[sample].unk30 = 0;
+            lbl_801A6C4C[lbl_801A6C44].entries[sample].unk0C = 0;
+            lbl_801A6C4C[lbl_801A6C44].entries[sample].unk10 = 0;
+            fn_8003401C((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x2000);
+            break;
+        case 1:
+            lbl_801A6C4C[lbl_801A6C44].entries[sample].unk0C = 0;
+            lbl_801A6C4C[lbl_801A6C44].entries[sample].unk10 = 0;
+            lbl_801A6C4C[lbl_801A6C44].entries[sample].unk20 = PPCMfpmc3();
+            lbl_801A6C4C[lbl_801A6C44].entries[sample].unk30 = PPCMfpmc1();
+            fn_8003401C((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x2000);
+        case 0:
+            lbl_801A6C4C[lbl_801A6C44].entries[sample].unk28 = PPCMfpmc3();
+            lbl_801A6C4C[lbl_801A6C44].entries[sample].unk38 = PPCMfpmc1();
+            lbl_801A6C4C[lbl_801A6C44].entries[sample].unk18 = lbl_801A6C4C[lbl_801A6C44].entries[sample].unk04 = PPCMfpmc4();
+            lbl_801A6C4C[lbl_801A6C44].entries[sample].unk08 = 0;
+            break;
+        default:
+            OSReport("PERF : Unknown event type for ID %d - possibly out of memory\n", arg0);
         }
     } else {
         OSReport("PERF : event is still open for CPU!\n");
     }
-    OSRestoreInterrupts(v1);
+    OSRestoreInterrupts(enabled);
 }
 
-void fn_8003DFF8(s32 arg0) {
-    s32 offset;
-    u32 level;
-    s32 id;
-    PerfEvent *entry;
+void fn_8003DFF8(u8 arg0) {
+    BOOL enabled;
+    s32 sample;
 
-    level = OSDisableInterrupts();
-    offset = (arg0 * 0x10) & 0xFF0;
-    entry = (PerfEvent *)(((offset) + ((u8 *)lbl_801A6C48)));
-    id = entry->unk08;
-    if (id < 0) {
+    enabled = OSDisableInterrupts();
+    sample = lbl_801A6C48[arg0].unk08;
+    if (sample < 0) {
         OSReport("PERF : ending an event that never started!\n");
-        OSRestoreInterrupts(level);
+        OSRestoreInterrupts(enabled);
         return;
     }
-    switch (entry->unk04) {
+    switch (lbl_801A6C48[arg0].unk04) {
     case 2:
-        fn_8003401C((((u16)id + 0x10000 + (((lbl_801A6C30 << 8) & 0xFF00))) - 0x1000));
+        fn_8003401C((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x1000);
         break;
     case 1:
-        fn_8003401C((((u16)id + 0x10000 + (((lbl_801A6C30 << 8) & 0xFF00))) - 0x1000));
-        /* fallthrough */
+        fn_8003401C((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x1000);
     case 0:
-        lbl_801A6C4C[lbl_801A6C44].entries[id].unk08 = PPCMfpmc4();
-        lbl_801A6C4C[lbl_801A6C44].entries[id].unk2C = PPCMfpmc3();
-        lbl_801A6C4C[lbl_801A6C44].entries[id].unk3C = PPCMfpmc1();
+        lbl_801A6C4C[lbl_801A6C44].entries[sample].unk08 = PPCMfpmc4();
+        lbl_801A6C4C[lbl_801A6C44].entries[sample].unk2C = PPCMfpmc3();
+        lbl_801A6C4C[lbl_801A6C44].entries[sample].unk3C = PPCMfpmc1();
         break;
     }
-    {
-        s32 v = -1;
-        entry = (PerfEvent *)((u8 *)lbl_801A6C48 + offset);
-        entry->unk08 = v;
-    }
-    OSRestoreInterrupts(level);
+    lbl_801A6C48[arg0].unk08 = -1;
+    OSRestoreInterrupts(enabled);
 }
-#pragma opt_propagation reset
 
 void fn_8003E13C(void) {
     u32 max = lbl_801A6C50 - 1;

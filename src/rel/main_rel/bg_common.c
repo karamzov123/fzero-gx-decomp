@@ -1089,10 +1089,9 @@ extern void fn_1_8636C(s32, void *);
 extern void lbl_8006DB74(void *);
 extern void lbl_8006DB30(void);
 
-#pragma opt_propagation off
 void fn_1_104730(int index, int use_matrix) {
     fn_1_104730_Consts *c = &lbl_1_rodata_78D0;
-    int id;
+    u32 id;
     fn_1_104730_Entry *entry;
     s32 mode;
     fn_1_104730_Vec pos;
@@ -1151,7 +1150,6 @@ void fn_1_104730(int index, int use_matrix) {
     entry->far_.z = pos.z + (f32)(entry->basis.dir.z * c->far_dir) + (f32)(entry->basis.up.z * c->far_up);
     fn_1_627C(id);
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_104730 */
 
 /* fzgx:begin fn_1_1049E0 */
@@ -1955,52 +1953,48 @@ extern void fn_1_681C(u8);
 extern void fn_1_6914(u8, u32 *);
 extern void fn_1_6990(u8, u32 *);
 extern s32 camera_get_state(void);
-extern f32 lbl_1_rodata_78E0[2];
+extern const f32 lbl_1_rodata_78E0[2];
 extern f32 lbl_8006D668(u32 *);
 
-#pragma opt_propagation off
-static inline f32 fn_1_105BD8_operand(f32 right, f32 left) { left *= right; return left; }
-#pragma opt_common_subs off
 void fn_1_105BD8(u32 id, u32 *a, u32 *b, u32 *c, u32 *d) {
-    f64 one;
     fn_1_681C(id);
     fn_1_6914(id, c);
     fn_1_6990(id, b);
     if ((s8)camera_get_state() == 9) {
-        f32 zero = (*((lbl_1_rodata_78E8) + (0)));
-        one = (*((lbl_1_rodata_78E0) + (0)));
+        f32 zero = lbl_1_rodata_78E8[0];
         ((f32 *)b)[0] = zero;
-        ((f32 *)b)[1] = one;
+        ((f32 *)b)[1] = lbl_1_rodata_78E0[0];
         ((f32 *)b)[2] = zero;
     }
     psvec_sub(c, a, c);
     lbl_8006D668(c);
     {
+        f32 z;
+        f32 y;
+        f32 x;
+        f32 by;
         f32 bz;
         f32 bx;
         f32 cz;
         f32 cy;
         f32 cx;
-        f32 x;
-        f32 y;
-        f32 z;
         cy = ((Vec3 *)c)->y;
         bz = ((Vec3 *)b)->z;
         cz = ((Vec3 *)c)->z;
         bx = ((Vec3 *)b)->x;
+        by = ((Vec3 *)b)->y;
         cx = ((Vec3 *)c)->x;
-        x = (fn_1_105BD8_operand(bz, cy)) - cz * ((Vec3 *)b)->y;
-        y = (f32)(((cz) * bx)) - cx * bz;
-        z = (f32)(cx * ((Vec3 *)b)->y) - cy * bx;
+        x = cy * bz;
+        x -= cz * by;
+        y = cz * bx;
+        y -= cx * bz;
+        z = cx * by;
+        z -= cy * bx;
         ((Vec3 *)d)->x = x;
         ((Vec3 *)d)->y = y;
         ((Vec3 *)d)->z = z;
     }
 }
-#pragma opt_common_subs reset
-
-
-#pragma opt_propagation reset
 /* fzgx:end fn_1_105BD8 */
 
 /* fzgx:begin fn_1_105CC8 */

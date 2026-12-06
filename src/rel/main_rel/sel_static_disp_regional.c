@@ -1703,7 +1703,6 @@ typedef struct {
 static inline f32 panel_ratio(f32 divisor, f32 numerator) {
     return numerator / divisor;
 }
-#pragma opt_common_subs off
 void fn_1_1375C0(u32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4) {
     f32 fzgx_live;
     PanelConfigs table = *(PanelConfigs *)lbl_1_rodata_8A5C;
@@ -1743,12 +1742,12 @@ void fn_1_1375C0(u32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4) {
     }
     value = (&lbl_1_bss_8B3A0.unk_9F)[arg4];
     {
-        f32 first = panel_ratio(lbl_1_rodata_85F4, lbl_1_rodata_8B28 * (100 - value));
+        f32 first = panel_ratio(100.0f, lbl_1_rodata_8B28 * (100 - value));
         f32 x = arg1;
-        struct { f32 value; } width;
-        width.value = p->w - lbl_1_rodata_8638;
+        f32 width;
+        width = p->w - lbl_1_rodata_8638;
         fzgx_live = p->x;
-        position = (first + (x + fzgx_live) + panel_ratio(lbl_1_rodata_85F4, width.value * value));
+        position = (first + (x + fzgx_live) + panel_ratio(100.0f, width * value));
     }
     draw = *(PanelPacket *)lbl_1_rodata_26F8;
     draw.id = 0x9A0B;
@@ -1816,7 +1815,6 @@ void fn_1_1375C0(u32 arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4) {
         fn_1_4A0D8((char *)lbl_1_data_41AF8);
     }
 }
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_1375C0 */
 
 /* fzgx:begin fn_1_1380F0 */
@@ -1939,7 +1937,6 @@ void fn_1_138144(s32 arg0, s32 arg1) {
 /* fzgx:begin fn_1_13B548 */
 struct fn_1_13B548_Copy88 { u32 a[22]; };
 
-#pragma opt_common_subs off
 s32 fn_1_13B548(u32 arg0, s32 arg1, s32 arg2, u32 arg3) {
     f32 v0;
     u32 v64;

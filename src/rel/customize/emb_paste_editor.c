@@ -321,10 +321,10 @@ extern void fn_80074CF4(f32, f32, f32);
 typedef struct { u32 unk_0; } Sig_fn_1_4FC50_InputObject;
 extern s32 fn_1_4FC50();
 extern s32 fn_1_A5DC4(void);
-extern u8 lbl_1_rodata_26F8[];
+extern const FontDrawPacket lbl_1_rodata_26F8;
 extern u16 fn_1_48690(u32);
 #define DRAW() fn_1_4F734(&pkt)
-#define INIT() (pkt = *(FontDrawPacket *)lbl_1_rodata_26F8)
+#define INIT() (pkt = lbl_1_rodata_26F8)
 /* Pool primer: retail lays the TU literal pool out in first-use order, so the
  * loop's 129/15 come before 10/0 (the loop hoists them). Reference the
  * literals in retail order first; the section is dropped at integration. */
@@ -351,6 +351,7 @@ void fzgx_pool_fn_3_C400(void) {
     fzgx_pool_sink(75.0f);
 }
 #pragma section code_type ".text"
+/* WARNING: compiler-diff device, not original code: opt_propagation off (360 diff lines without) */
 #pragma opt_propagation off
 void fn_3_C400() {
     u8 *p_lbl_1_rodata_26F8;
@@ -477,7 +478,7 @@ void fn_3_C400() {
     v36 = 10.0f;
     v37 = v35 * v1;
     v39 = v37 / v36;
-    p_lbl_1_rodata_26F8 = lbl_1_rodata_26F8;
+    p_lbl_1_rodata_26F8 = (u8 *)&lbl_1_rodata_26F8;
     v40 = 0;
     while ((u8)v40 < 4) {
         pkt = *(FontDrawPacket *)p_lbl_1_rodata_26F8;
@@ -1044,6 +1045,7 @@ static u32 fzgx_pool_native_lbl_3_data_1A40_fmt2[5] = {0x25732573, 0x25732020, 0
 #define fzgx_data_464 fzgx_pool_init_fzgx_data_464.v
 #define fzgx_format fzgx_pool_init_fzgx_format.v
 static inline Obj_3_bss_7EDC0_At0 *card_slot(u32 offset) { return (Obj_3_bss_7EDC0_At0 *)((u8 *)lbl_3_bss_7EDC0.unk_0 + offset); }
+/* WARNING: compiler-diff device, not original code: opt_pointer_analysis on (353 diff lines without) and opt_lifetimes off (16 diff lines without) */
 #pragma opt_pointer_analysis on
 static inline s32 clamp_menu(s32 n) { return n < 0 ? 0 : n > 10 ? 10 : n; }
 #pragma opt_lifetimes off
@@ -1066,8 +1068,8 @@ void fn_3_CE94(s16 arg3) {
     char buffer[256];
     u32 color0, color1, color2;
 
-    struct { s32 value; } x0;
     s32 y0, y1, y2;
+    s32 x0;
     s32 x1;
     u8 *slot;
     s32 t0;
@@ -1082,7 +1084,7 @@ void fn_3_CE94(s16 arg3) {
         v2 = lbl_3_bss_7EDD8.unk_24 - 5;
         v0 = (f32)(31.2f * clamp_menu(v2)) - 312.0f;
     }
-    loc_14 = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+    loc_14 = lbl_1_rodata_26F8;
     v5 = 0x8918;
     v6 = 4503601774854144.0;
     loc_14.image = v5;
@@ -1092,7 +1094,7 @@ void fn_3_CE94(s16 arg3) {
     loc_14.z = 15.0f;
     loc_14.flags = 5;
     fn_1_4F734(&loc_14);
-    loc_14 = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+    loc_14 = lbl_1_rodata_26F8;
     v8 = 7.0f;
     v9 = (v0 + 30);
     loc_14.image = 12;
@@ -1101,7 +1103,7 @@ void fn_3_CE94(s16 arg3) {
     loc_14.z = 20.0f;
     loc_14.flags = 5;
     fn_1_50190(&loc_14, 276.0f, 116.0f, v8, v8, v8, v8);
-    loc_14 = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+    loc_14 = lbl_1_rodata_26F8;
     v10 = v0 + 32;
     v12 = 4503601774854144.0;
     loc_14.image = 0x8921;
@@ -1117,7 +1119,7 @@ void fn_3_CE94(s16 arg3) {
     if (card_slot(p_lbl_3_bss_7EDD8->unk_46 * 0x81C0)->unk_8 > 1) {
         if (*(u32 *)((u8 *)&((Obj_3_bss_7EE40 *)&lbl_3_bss_7EE40)->unk_24 + p_lbl_3_bss_7EDD8->unk_15 * 0x2060) & 0x80000000 ||
             (p_lbl_3_bss_7EDD8->unk_C & 0x18000000)) {
-            loc_14 = *(FontDrawPacket *)&lbl_1_rodata_26F8;
+            loc_14 = lbl_1_rodata_26F8;
             v14 = 0x891E;
             v15 = 4503601774854144.0;
             loc_14.image = v14;
@@ -1125,6 +1127,7 @@ void fn_3_CE94(s16 arg3) {
             loc_14.y = (lbl_3_bss_7EDD8.unk_1C * 25 + 214);
             loc_14.z = 15.0f;
             *(f32 *)((u8 *)&loc_14 + 0x2C) = 0.5f;
+            /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if ((PPC_RLWNM(lbl_3_bss_7EDD8.unk_C, 32 - (28), 31, 31))) {
                 loc_14.color[0] = (40.0f + (f32)(40.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
                 loc_14.color[1] = (80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
@@ -1154,13 +1157,13 @@ void fn_3_CE94(s16 arg3) {
             dy0 = 0;
             fn_1_4955C(0.5f, 0.5f);
         }
-        x0.value = v0 + 40;
+        x0 = v0 + 40;
         y0 = dy0;
-        fn_1_496FC(x0.value, (y0 + 219));
+        fn_1_496FC(x0, (y0 + 219));
         fn_1_4AE0C(fzgx_format, fzgx_text_240[lbl_801A66B4]);
-        fn_1_496FC(x0.value, (y0 + 244));
+        fn_1_496FC(x0, (y0 + 244));
         fn_1_4AE0C(fzgx_format, fzgx_text_27C[lbl_801A66B4]);
-        fn_1_496FC(x0.value, (y0 + 269));
+        fn_1_496FC(x0, (y0 + 269));
         fn_1_4AE0C(fzgx_format, fzgx_text_2B8[lbl_801A66B4]);
         if (lbl_801A66B4 != 5) fn_1_4955C(0.5416666865348816f, 0.5416666865348816f);
         else fn_1_4955C(0.4583333432674408f, 0.4583333432674408f);
@@ -1452,7 +1455,7 @@ void fn_3_D9A0(void) {
         v0 = (660.0f - (f32)(44.0f * n));
         v1 = clamp15(d);
     }
-    loc_8 = *(FontDrawPacket *)&(*(u8 (*)[])&lbl_1_rodata_26F8);
+    loc_8 = lbl_1_rodata_26F8;
     loc_8.image = 0x8925;
     v11 = packet_x(v0, 24.0f);
     loc_8.y = 302.0f;
@@ -1465,7 +1468,7 @@ void fn_3_D9A0(void) {
     loc_8.flags |= 0x80000;
     loc_8.x = v14;
     fn_1_4F734(&loc_8);
-    loc_8 = *(FontDrawPacket *)&(*(u8 (*)[])&lbl_1_rodata_26F8);
+    loc_8 = lbl_1_rodata_26F8;
     loc_8.image = 0x8925;
     loc_8.x = v11;
     loc_8.y = 330.0f;
@@ -1477,7 +1480,7 @@ void fn_3_D9A0(void) {
     loc_8.x = v14;
     loc_8.flags |= 0x80000;
     fn_1_4F734(&loc_8);
-    loc_8 = *(FontDrawPacket *)&(*(u8 (*)[])&lbl_1_rodata_26F8);
+    loc_8 = lbl_1_rodata_26F8;
     loc_8.image = 0x8925;
     loc_8.x = v11;
     loc_8.y = 390.0f;
@@ -1488,7 +1491,7 @@ void fn_3_D9A0(void) {
     loc_8.x = v14;
     loc_8.flags |= 0x80000;
     fn_1_4F734(&loc_8);
-    loc_8 = *(FontDrawPacket *)&(*(u8 (*)[])&lbl_1_rodata_26F8);
+    loc_8 = lbl_1_rodata_26F8;
     v19 = v0;
     loc_8.image = 0x8915;
     loc_8.x = (v19 + 38);
@@ -1496,7 +1499,7 @@ void fn_3_D9A0(void) {
     loc_8.z = 60.0f;
     loc_8.flags = 5;
     fn_1_4F734(&loc_8);
-    loc_8 = *(FontDrawPacket *)&(*(u8 (*)[])&lbl_1_rodata_26F8);
+    loc_8 = lbl_1_rodata_26F8;
     loc_8.x = (v19 + 405);
     p_lbl_3_bss_7EDD8 = &lbl_3_bss_7EDD8;
     loc_8.image = 0x891C;
@@ -1509,7 +1512,7 @@ void fn_3_D9A0(void) {
     }
     loc_8.flags = 5;
     fn_1_4F734(&loc_8);
-    loc_8 = *(FontDrawPacket *)&(*(u8 (*)[])&lbl_1_rodata_26F8);
+    loc_8 = lbl_1_rodata_26F8;
     loc_8.image = 0x891D;
     loc_8.x = (v19 + 510);
     loc_8.y = 308.0f;
@@ -1521,7 +1524,7 @@ void fn_3_D9A0(void) {
     }
     loc_8.flags = 5;
     fn_1_4F734(&loc_8);
-    loc_8 = *(FontDrawPacket *)&(*(u8 (*)[])&lbl_1_rodata_26F8);
+    loc_8 = lbl_1_rodata_26F8;
     loc_8.image = 0x891B;
     loc_8.x = (v19 + 300);
     loc_8.y = 308.0f;
@@ -1534,7 +1537,7 @@ void fn_3_D9A0(void) {
     loc_8.flags = 5;
     fn_1_4F734(&loc_8);
     if ((lbl_3_bss_7EDD8.unk_C & 0x8000000) != 0) {
-        loc_8 = *(FontDrawPacket *)&(*(u8 (*)[])&lbl_1_rodata_26F8);
+        loc_8 = lbl_1_rodata_26F8;
         p_selected = &lbl_3_bss_7EDD8;
         loc_8.image = 0x890B;
         n = p_selected->unk_1F * 62;
@@ -1571,7 +1574,7 @@ void fn_3_D9A0(void) {
             }
         }
     }
-    loc_8 = *(FontDrawPacket *)&(*(u8 (*)[])&lbl_1_rodata_26F8);
+    loc_8 = lbl_1_rodata_26F8;
     p_arrow = &lbl_3_bss_7EDD8;
     loc_8.image = 0x8901;
     loc_8.x = (v19 + 30);
@@ -1608,7 +1611,7 @@ void fn_3_D9A0(void) {
     index = v68 << 2;
     v66 = 65535;
     fade = v1;
-    p_lbl_1_rodata_26F8 = (u8 *)&(*(u8 (*)[])&lbl_1_rodata_26F8);
+    p_lbl_1_rodata_26F8 = (u8 *)&lbl_1_rodata_26F8;
     p_lbl_3_bss_87000 = (struct fn_3_D9A0_lbl_3_bss_87000 *)&lbl_3_bss_87000;
     for (; (start = p_arrow->unk_1E), v68 < start + 9; index += 4, v68++) {
         loc_8 = *(FontDrawPacket *)p_lbl_1_rodata_26F8;
@@ -1629,12 +1632,10 @@ void fn_3_D9A0(void) {
             loc_8.scale_x = (0.921875f * n) / d;
         }
         {
-            struct { s32 value; } numerator;
-            numerator.value = fade - v67;
-            cn = clamp15(numerator.value);
+            cn = clamp15(fade - v67);
             d = 15 - v67;
             cd = clamp15(d);
-            v40 = (numerator.value * (s32)v66) / (f32)d;
+            v40 = ((fade - v67) * (s32)v66) / (f32)d;
             loc_8.scale_y = (0.9375f * cn) / cd;
             *(u16 *)((u8 *)&loc_8 + 0x28) = (u16)v40;
         }
@@ -1922,6 +1923,7 @@ static const Vec pool_b3 = {0.0f,2.5f,-15.0f};
 #define SLOT(i) ((u8 *)&lbl_3_bss_7EE40[i])
 #define BIT(v,n) PPC_RLWNM(v,n,31,31)
 
+/* WARNING: compiler-diff device, not original code: opt_propagation off (316 diff lines without) */
 #pragma opt_propagation off
 #define clamp_fade(x) ((x) < 0 ? 0.0f : (f32)(x) > 10.0f ? 10.0f : (f32)(x))
 void fn_3_E6F8(void) {
@@ -1991,7 +1993,7 @@ void fn_3_E6F8(void) {
             fn_1_13ABA8(0x28000000);
         }
         fn_1_138120(fn_3_11FD0(lbl_801A66B4, state->unk_C));
-        packet1 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+        packet1 = lbl_1_rodata_26F8;
         packet1.image = 0x890c;
         packet1.flags = 5;
         packet1.x = 95.0f;
@@ -2097,7 +2099,7 @@ void fn_3_E6F8(void) {
         state3_2 = STATE;
         fade = state3_2->unk_22;
         if (fade > 0) {
-            packet2 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
+            packet2 = lbl_1_rodata_26F8;
             packet2.image = 12;
             packet2.x = 320.0f;
             packet2.y = 240.0f;
@@ -2214,7 +2216,7 @@ extern void fn_1_7BB80(struct GXLightObj *, int);
 extern void fn_1_7BD6C(int);
 extern void fn_80074CF4(f32, f32, f32);
 
-struct fn_3_F044_Copy88 { u32 a[22]; };
+
 struct fn_3_F044_Packet {
     u32 id;
     f32 x, y, z;
@@ -2235,7 +2237,7 @@ extern void fn_1_49590(f32);
 extern void fn_1_4955C(f32, f32);
 extern void fn_1_496FC(f32, f32);
 #define F(off) ((off) == 0x14 ? 20.0f : (off) == 0x3c ? 0.5f : (off) == 0xf8 ? 360.0f : (off) == 0xfc ? 30.0f : (off) == 0x108 ? 0.90625f : (off) == 0x110 ? 0.9375f : (off) == 0x188 ? 354.0f : (off) == 0x18c ? 310.0f : (off) == 0x190 ? 365.0f : (off) == 0x194 ? 143.0f : (off) == 0x198 ? 19.2999f : (off) == 0x19c ? 0.01f : (off) == 0x1a0 ? 0.75f : (off) == 0x1a4 ? 351.0f : (off) == 0x1a8 ? 387.0f : (off) == 0x1ac ? 0.6f : (off) == 0x1b0 ? 0.7f : (off) == 0x1b4 ? 348.0f : 384.0f)
-#define COPY() (*(struct fn_3_F044_Copy88 *)&packet = *(struct fn_3_F044_Copy88 *)&lbl_1_rodata_26F8)
+#define COPY() (*(FontDrawPacket *)&packet = lbl_1_rodata_26F8)
 struct fn_3_F044_TextEntry {
     const char *t0;
     u8 pad4[20]; const char *t0x18;
@@ -2866,7 +2868,18 @@ typedef struct {
     f32 unk_1C4;
 } EditorConsts;
 
-extern struct InputState lbl_1_bss_9F8;
+#include "game/pad.h"
+
+/* lbl_1_bss_9F8: one 0x14-byte button record per pad */
+struct fn_3_FD30_Pad {
+    u16 unk_0;
+    u8 pad_2[0x6];
+    u16 unk_8;
+    u8 pad_A[0x6];
+    u16 unk_10;
+    u16 unk_12;
+};
+extern struct fn_3_FD30_Pad lbl_1_bss_9F8[4];
 extern PasteSlot lbl_3_bss_7EE40;
 extern u32 lbl_3_rodata_288[60];
 
@@ -2939,28 +2952,23 @@ static inline void initialize_entry(PasteSlot *slot, EditorSave *state, u8 *char
 }
 
 void fn_3_FD30(void) {
-    struct { EditorSave *value; } pw;
-#define p pw.value
     const EditorConsts *c;
     u32 sel;
     s32 next;
     u32 idx;
     s16 i;
     s16 count;
-    struct { struct InputState *base; } input;
 
     c = (const EditorConsts *)lbl_3_rodata_288;
-    p = &lbl_3_bss_7EDD8;
     lbl_3_bss_9F665__fzgx_offset_3 += (0.00999999978f);
 
-    if ((lbl_1_bss_9F8.unk_8[p->unk_14].unk_0 >> 4) & 1) {
-        p->unk_10 = p->unk_C;
-        p->unk_C = 0x1000000;
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 4)) {
+        lbl_3_bss_7EDD8.unk_10 = lbl_3_bss_7EDD8.unk_C;
+        lbl_3_bss_7EDD8.unk_C = 0x1000000;
         lbl_3_bss_9F665__fzgx_offset_7 = lbl_3_bss_9F640;
     }
 
-    input.base = &lbl_1_bss_9F8;
-    if ((input.base->unk_12[p->unk_14].unk_0 & 1) || ((input.base = (struct InputState *)((u8 *)input.base + p->unk_14 * sizeof(struct InputEntry))), (input.base->unk_10[0].unk_0 & 1))) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_10, 0)) {
         sel = (u8)(lbl_3_bss_7EDD8.unk_15);
         next = sel - 1;
         lbl_3_bss_7EDD8.unk_15 = CLAMP(next, 0, 3);
@@ -2970,7 +2978,7 @@ void fn_3_FD30(void) {
         }
     }
 
-    if (((lbl_1_bss_9F8.unk_12[p->unk_14].unk_0 >> 1) & 1) || ((lbl_1_bss_9F8.unk_10[p->unk_14].unk_0 >> 1) & 1)) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_10, 1)) {
         sel = (u8)(lbl_3_bss_7EDD8.unk_15);
         next = sel + 1;
         lbl_3_bss_7EDD8.unk_15 = CLAMP(next, 0, 3);
@@ -2980,24 +2988,13 @@ void fn_3_FD30(void) {
         }
     }
 
-    {
-        struct { f32 result; f32 value; } blend;
-        blend.value = lbl_3_bss_9F665__fzgx_offset_3;
-        if (blend.value < (0.0f)) {
-            blend.result = (0.0f);
-        } else if (blend.value > (1.0f)) {
-            blend.result = (1.0f);
-        } else {
-            blend.result = blend.value;
-        }
-        lbl_3_bss_9F665__fzgx_offset_3 = blend.result;
-    }
+    lbl_3_bss_9F665__fzgx_offset_3 = CLAMP(lbl_3_bss_9F665__fzgx_offset_3, 0.0f, 1.0f);
 
     if (lbl_3_bss_7EE40.e[lbl_3_bss_7EDD8.unk_15].flags & 0x80000000) {
         lbl_3_bss_7EDD8.unk_1C = lbl_3_bss_7EE40.e[lbl_3_bss_7EDD8.unk_15].unk_0;
     }
 
-    if ((lbl_1_bss_9F8.unk_8[p->unk_14].unk_0 >> 8) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8)) {
         fn_1_A2D84(0xA9010100);
         fn_80008BEC(&lbl_3_bss_87040, 0, 0x8180);
         idx = lbl_3_bss_7EDD8.unk_15;
@@ -3016,14 +3013,14 @@ void fn_3_FD30(void) {
         }
     }
 
-    if (((lbl_1_bss_9F8.unk_8[p->unk_14].unk_0 >> 11) & 1) && fn_3_11930() != 0) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 11) && fn_3_11930() != 0) {
         fn_1_A2D84(0xA9010200);
         lbl_3_bss_7EDD8.unk_C = 0x400000;
         lbl_3_bss_9F690__fzgx_offset_24 = 1;
         lbl_3_bss_7EDCC__fzgx_offset_A = 1;
     }
 
-    if ((lbl_1_bss_9F8.unk_8[p->unk_14].unk_0 >> 9) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 9)) {
         fn_1_A2D84(0xA9010200);
         lbl_3_bss_7EDD8.unk_C = 0x400000;
         lbl_3_bss_9F690__fzgx_offset_24 = 1;
@@ -3034,7 +3031,7 @@ void fn_3_FD30(void) {
         }
     }
 
-    if ((lbl_1_bss_9F8.unk_8[p->unk_14].unk_0 >> 10) & 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 10)) {
         if (lbl_3_bss_7EE40.e[lbl_3_bss_7EDD8.unk_15].flags & 0x80000000) {
             if ((lbl_3_bss_7EDD8.unk_10 & 0x20000000) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
                 lbl_3_bss_7EE40.unk_7 = count_used(&lbl_3_bss_7EE40);
@@ -3163,6 +3160,7 @@ void fn_3_10260(void) {
         fn_1_A2D84(0xA9010100);
         fzgx_obj_lbl_3_bss_7EDD8.unk_C = 0x08000000;
         /* retail tests the flag with a register rotate, as fn_3_106FC does */
+        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(fzgx_obj_lbl_3_bss_7EDCC->unk_390, 6, 31, 31)) {
             fn_3_12FD4(5, fzgx_obj_lbl_3_bss_7EDD8.unk_1C,
                        fzgx_obj_lbl_3_bss_7EDC0[fzgx_obj_lbl_3_bss_7EDD8.unk_46].unk_81A4[fzgx_obj_lbl_3_bss_7EDD8.unk_1C].unk_0,
@@ -3185,49 +3183,45 @@ void fn_3_10260(void) {
 #include "types.h"
 #include "rel/customize/emb_paste_editor.h"
 
-struct InputEntry { u16 unk_0; u8 pad_2[0x12]; };
-struct InputState {
- union {
-  struct { u8 pad8[8]; struct InputEntry unk_8[1]; };
-  struct { u8 pad10[0x10]; struct InputEntry unk_10[1]; };
-  struct { u8 pad12[0x12]; struct InputEntry unk_12[1]; };
- };
+#include "game/pad.h"
+
+/* lbl_1_bss_9F8: one 0x14-byte button record per pad */
+struct fn_3_104C4_Pad {
+ u16 unk_0;
+ u8 pad_2[0x6];
+ u16 unk_8;
+ u8 pad_A[0x6];
+ u16 unk_10;
+ u16 unk_12;
 };
-extern struct InputState lbl_1_bss_9F8;
+extern struct fn_3_104C4_Pad lbl_1_bss_9F8[4];
 extern void fn_1_A2D84(u32);
 extern void fn_80008BEC(void *, int, u32);
-#pragma opt_pointer_analysis on
 static inline void finish(Obj_3_bss_7EDD8 *q, u32 state) {
  q->unk_10 = q->unk_C;
  q->unk_C = state;
  lbl_3_bss_7EDD8.unk_18 = 0;
 }
 void fn_3_104C4(void) {
- Obj_3_bss_7EDD8 *p;
- u16 v;
  u32 index;
  u8 *slot;
  u32 state;
- p = (Obj_3_bss_7EDD8 *)&lbl_3_bss_7EDD8;
- if ((((struct InputEntry *)(lbl_1_bss_9F8.unk_12))[index = p->unk_14].unk_0 & 1) ||
-     (lbl_1_bss_9F8.unk_10[index].unk_0 & 1)) {
+ if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_10, 0)) {
   if ((s32)lbl_3_bss_7EDD8.unk_18 == 0) fn_1_A2D84(0xA9010000);
   lbl_3_bss_7EDD8.unk_18 = 1;
  }
- if (((((struct InputEntry *)(lbl_1_bss_9F8.unk_12))[index = p->unk_14].unk_0 >> 1) & 1) ||
-     ((lbl_1_bss_9F8.unk_10[index].unk_0 >> 1) & 1)) {
+ if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_10, 1)) {
   if ((s32)lbl_3_bss_7EDD8.unk_18 == 1) fn_1_A2D84(0xA9010000);
   lbl_3_bss_7EDD8.unk_18 = 0;
  }
- v = lbl_1_bss_9F8.unk_8[p->unk_14].unk_0;
- if (((v >> 9) & 1) || (((v >> 8) & 1) && (s32)lbl_3_bss_7EDD8.unk_18 == 0)) {
-  if ((lbl_1_bss_9F8.unk_8[*(volatile u8 *)&p->unk_14].unk_0 >> 8) & 1) /* Retail reloads the input selector. */
+ if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 9) || (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8) && (s32)lbl_3_bss_7EDD8.unk_18 == 0)) {
+  if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8))
    fn_1_A2D84(0xA9010100);
   else fn_1_A2D84(0xA9010200);
   lbl_3_bss_7EDD8.unk_18 = 0;
   lbl_3_bss_7EDD8.unk_C = 0x40000000;
  }
- if (((lbl_1_bss_9F8.unk_8[p->unk_14].unk_0 >> 8) & 1) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
+ if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
   fn_1_A2D84(0xA9010100);
   slot = (u8 *)&lbl_3_bss_7EE40;
   index = lbl_3_bss_7EDD8.unk_15;
@@ -3239,7 +3233,6 @@ void fn_3_104C4(void) {
   finish(&lbl_3_bss_7EDD8, 0x40000000);
  }
 }
-#pragma opt_pointer_analysis reset
 /* fzgx:end fn_3_104C4 */
 
 /* fzgx:begin fn_3_106FC noprologue */
@@ -3433,6 +3426,7 @@ typedef struct {
 #define BANK_COUNT(p) (lbl_3_bss_87000.banks[(p)->unk_3C].count)
 #define CLAMP(x, lo, hi) (((x) < (lo)) ? (lo) : (((x) > (hi)) ? (hi) : (x)))
 
+/* WARNING: compiler-diff device, not original code: opt_propagation off (134 diff lines without) */
 #pragma opt_propagation off
 typedef struct {
     u8 pad_0[0x34];
@@ -3552,6 +3546,7 @@ void fn_3_106FC(void) {
     if ((((struct InputEntry *)(lbl_1_bss_9F8.unk_8))[q->unk_14].unk_0 >> 9) & 1) {
         fn_1_A2D84(0xA9010200);
         /* Retail tests the flag with a register rotate. */
+        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (!PPC_RLWNM(lbl_3_bss_7EE40.unk_0, 2, 31, 31)) {
             lbl_3_bss_7EDD8.unk_C = 0x40000000;
         } else {
@@ -3560,20 +3555,20 @@ void fn_3_106FC(void) {
     }
 }
 #pragma opt_propagation reset
-
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_3_106FC */
 
 /* fzgx:begin fn_3_10B68 noprologue */
 #include "types.h"
+#include "game/pad.h"
 
-struct fn_3_10B68_lbl_1_bss_9F8_12_E20 {
+/* lbl_1_bss_9F8: one 0x14-byte button record per pad */
+struct fn_3_10B68_Pad {
     u16 unk_0;
-    u8 pad_2[0x12];
-};
-struct fn_3_10B68_lbl_1_bss_9F8_8_E20 {
-    u16 unk_0;
-    u8 pad_2[0x12];
+    u8 pad_2[0x6];
+    u16 unk_8;
+    u8 pad_A[0x6];
+    u16 unk_10;
+    u16 unk_12;
 };
 struct fn_3_10B68_lbl_3_bss_7EDD8 {
     u8 pad_0[0x14];
@@ -3581,48 +3576,34 @@ struct fn_3_10B68_lbl_3_bss_7EDD8 {
     u8 unk_15;
     u8 pad_16[0x2];
     u32 unk_18;
-};
-struct fn_3_10B68_lbl_1_bss_9F8 {
-    union {
-        struct { u8 pad_view_unk_8[0x8]; struct fn_3_10B68_lbl_1_bss_9F8_8_E20 unk_8[1]; };
-        struct { u8 pad_view_unk_12[0x12]; struct fn_3_10B68_lbl_1_bss_9F8_12_E20 unk_12[1]; };
-    };
+    u8 pad_1C[0x10];
+    u32 unk_2C[4];
 };
 
-extern struct fn_3_10B68_lbl_1_bss_9F8 lbl_1_bss_9F8;
+extern struct fn_3_10B68_Pad lbl_1_bss_9F8[4];
 extern struct fn_3_10B68_lbl_3_bss_7EDD8 lbl_3_bss_7EDD8;
 extern void fn_1_A2D84(u32);
 
-#pragma opt_pointer_analysis on
 void fn_3_10B68(void) {
-    struct fn_3_10B68_lbl_3_bss_7EDD8 *p_lbl_3_bss_7EDD8;
-    u16 v0;
-    void * v1;
-    p_lbl_3_bss_7EDD8 = (struct fn_3_10B68_lbl_3_bss_7EDD8 *)&lbl_3_bss_7EDD8;
-    if ((((struct fn_3_10B68_lbl_1_bss_9F8_12_E20 *)(lbl_1_bss_9F8.unk_12))[p_lbl_3_bss_7EDD8->unk_14].unk_0 & 0x1) != 0) {
-    p_lbl_3_bss_7EDD8->unk_18 = 1;
-    fn_1_A2D84(0xA9010000);
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 0)) {
+        lbl_3_bss_7EDD8.unk_18 = 1;
+        fn_1_A2D84(0xA9010000);
     }
-    if (((((struct fn_3_10B68_lbl_1_bss_9F8_12_E20 *)(lbl_1_bss_9F8.unk_12))[p_lbl_3_bss_7EDD8->unk_14].unk_0 >> 1) & 0x1) != 0) {
-    lbl_3_bss_7EDD8.unk_18 = 0;
-    fn_1_A2D84(0xA9010000);
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 1)) {
+        lbl_3_bss_7EDD8.unk_18 = 0;
+        fn_1_A2D84(0xA9010000);
     }
-    v0 = lbl_1_bss_9F8.unk_8[p_lbl_3_bss_7EDD8->unk_14].unk_0;
-    if (((v0 >> 9) & 0x1) != 0 || (((v0 >> 8) & 0x1) != 0 && (s32)lbl_3_bss_7EDD8.unk_18 == 0)) {
-    if (((lbl_1_bss_9F8.unk_8[(*(u8 *)&p_lbl_3_bss_7EDD8->unk_14)].unk_0 >> 8) & 0x1) != 0) {
-    fn_1_A2D84((0xA9010000 + 256));
-    } else {
-    fn_1_A2D84((0xA9010000 + 512));
-    }
-    v1 = (((u8 *)&lbl_3_bss_7EDD8 + (lbl_3_bss_7EDD8.unk_15 << 2)));
-    *(u32 *)((u8 *)v1 + 44) = 0;
-    } else {
-    if ((((*(((*(u8 *)&p_lbl_3_bss_7EDD8->unk_14)) + lbl_1_bss_9F8.unk_8)).unk_0 >> 8) & 0x1) != 0 && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
-    fn_1_A2D84((0xA9010000 + 256));
-    }
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 9) || (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8) && (s32)lbl_3_bss_7EDD8.unk_18 == 0)) {
+        if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8)) {
+            fn_1_A2D84(0xA9010100);
+        } else {
+            fn_1_A2D84(0xA9010200);
+        }
+        lbl_3_bss_7EDD8.unk_2C[lbl_3_bss_7EDD8.unk_15] = 0;
+    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
+        fn_1_A2D84(0xA9010100);
     }
 }
-#pragma opt_pointer_analysis reset
 /* fzgx:end fn_3_10B68 */
 
 /* fzgx:begin fn_3_10CB8 noprologue */
@@ -3851,6 +3832,7 @@ void fn_3_10CB8(void) {
 
     cur = &lbl_3_bss_7EE40.unk_20[STATE.unk_15];
     bak = &lbl_3_bss_87040.unk_20[STATE.unk_15];
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     active = PPC_RLWNM(cur->unk_4, 1, 31, 31);
 
     if (PPC_RLWNM(STATE.unk_10, 8, 31, 31) && BLEND < 1.0f) {
@@ -3860,6 +3842,7 @@ void fn_3_10CB8(void) {
         lbl_8006D5A4(&VIEW.view.a, &CAM_TARGET.view.a, &VIEW.view.a, BLEND);
         lbl_8006D5A4(&VIEW.view.b, &CAM_TARGET.view.b, &VIEW.view.b, BLEND);
         {
+            /* WARNING: compiler-diff device, not original code: volatile snapshot loads keep retail's load order (no natural spelling known) */
             volatile Cam *snapshot = &VIEW; /* Retail snapshot loads. */
             f32 bound, blend;
             set_vec(&CAM.view.a, snapshot->view.a.x, snapshot->view.a.y,
@@ -4098,10 +4081,23 @@ static void fzgx_data_layout_lbl_3_data_1A40(void) {
 
 #define SLOT_SIZE sizeof(PasteSlot)
 
+static inline s16 fn_3_113AC_CountUsed(PasteSlot *slot) {
+    s16 count;
+    s16 i;
+
+    count = 0;
+    for (i = 0; i < 4; i++) {
+        if (slot->unk_20[i].unk_4 & 0x80000000) {
+            count++;
+        }
+    }
+    return count;
+}
+
+
 void fn_3_113AC(void) {
     s32 idx;
-    struct { s16 value; } count;
-    struct { s16 value; } i;
+    s16 count;
     u8 j;
     u16 v;
     u16 *btn;
@@ -4171,14 +4167,9 @@ void fn_3_113AC(void) {
         }
     } else if (lbl_3_bss_7EDCC__fzgx_offset_8 == 0) {
         fn_80008BA8(&lbl_3_bss_87040, &lbl_3_bss_7EDC0.unk_0[lbl_3_bss_7EDD8.unk_46], SLOT_SIZE);
-        count.value = 0;
-        for (i.value = count.value; i.value < 4; i.value++) {
-            if (lbl_3_bss_7EE40.unk_20[i.value].unk_4 & 0x80000000) {
-                count.value++;
-            }
-        }
-        lbl_3_bss_7EDC0.unk_0[lbl_3_bss_7EDD8.unk_46].unk_7 = count.value;
-        lbl_3_bss_7EE40.unk_7 = count.value;
+        count = fn_3_113AC_CountUsed(&lbl_3_bss_7EE40);
+        lbl_3_bss_7EDC0.unk_0[lbl_3_bss_7EDD8.unk_46].unk_7 = count;
+        lbl_3_bss_7EE40.unk_7 = count;
         for (j = 0; j < 4; j++) {
             fn_80008BA8(&lbl_3_bss_7EDC0.unk_0[lbl_3_bss_7EDD8.unk_46].unk_20[j], &lbl_3_bss_7EE40.unk_20[j],
                         sizeof(PasteEntry));
@@ -4208,24 +4199,16 @@ void fn_3_113AC(void) {
 /* fzgx:end fn_3_113AC */
 
 /* fzgx:begin fn_3_1180C */
-struct fn_3_1180C_Fn3State {
-    u8 pad0[4];
-    u32 value;
-    u8 pad8[2];
-    s16 field_a;
-    u8 pad_c[0x18];
-    s16 mode;
-};
-
 void fn_3_1180C(void) {
-    if ((*(struct fn_3_1180C_Fn3State *)&lbl_3_bss_7EDD8).mode == 0xf) {
-        fn_1_4A00(0, 0xf, (void *)(u32)((*(struct fn_3_1180C_Fn3State *)&lbl_3_bss_7EDD8).value));
-    } else if ((*(struct fn_3_1180C_Fn3State *)&lbl_3_bss_7EDD8).mode == 0) {
+    if (lbl_3_bss_7EDD8.unk_24 == 0xf) {
+        fn_1_4A00(0, 0xf, (void *)lbl_3_bss_7EDD8.unk_4);
+    } else if (lbl_3_bss_7EDD8.unk_24 == 0) {
         fn_1_FDFF4();
+        /* WARNING: compiler-diff device, not original code: s16 view: the generated header declares lbl_3_data_1A40 u16, retail loads it with lha (header type debt) */
         if ((*(s16 (*)[2])&lbl_3_data_1A40)[0] != -1) {
-            fn_1_435C((*(struct fn_3_1180C_Fn3State *)&lbl_3_bss_7EDD8).value);
-            fn_1_426C((*(struct fn_3_1180C_Fn3State *)&lbl_3_bss_7EDD8).field_a);
-            (*(struct fn_3_1180C_Fn3State *)&lbl_3_bss_7EDD8).field_a = -1;
+            fn_1_435C(lbl_3_bss_7EDD8.unk_4);
+            fn_1_426C(lbl_3_bss_7EDD8.unk_A);
+            lbl_3_bss_7EDD8.unk_A = -1;
             lbl_1_bss_96A = (*(s16 (*)[2])&lbl_3_data_1A40)[0];
             (*(s16 (*)[2])&lbl_3_data_1A40)[0] = -1;
         } else {
@@ -4239,22 +4222,20 @@ void fn_3_1180C(void) {
 
 
 
-#pragma opt_propagation off
+#include "game/pad.h"
+
 void fn_3_118BC(void) {
     u16 *p;
-    u32 v;
 
     fn_3_11A38();
-    p = (((u16 *)&lbl_1_bss_9F8));
-    p += 4;
-    v = (p)[lbl_3_bss_7EDD8.unk_14 * 10];
-    if (((v >> 4) & 1) || ((v >> 9) & 1)) {
+    /* lbl_1_bss_9F8 is four 0x14-byte pad records; step over the button words (10 u16 per record). */
+    p = &lbl_1_bss_9F8.unk_8;
+    if (PAD_BIT(p[lbl_3_bss_7EDD8.unk_14 * 10], 4) || PAD_BIT(p[lbl_3_bss_7EDD8.unk_14 * 10], 9)) {
         fn_1_A2D84(0xa9010200);
         lbl_3_bss_7EDD8.unk_C = lbl_3_bss_7EDD8.unk_10;
         lbl_3_bss_7EDD8.unk_10 = 0x1000000;
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_3_118BC */
 
 /* fzgx:begin fn_3_11930 */
@@ -4267,6 +4248,7 @@ int fn_3_11930(void) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
+        /* WARNING: compiler-diff device, not original code: pointer view of lbl_3_bss_7EDD8+0x2C as an array (header has four separate u32 fields; type debt) */
         struct fn_3_11930_PasteEntry *entry = (struct fn_3_11930_PasteEntry *)(((u8 *)(*(u16 (*)[52])&lbl_3_bss_7EDD8)) + i * 4);
         if (entry->active != 0) {
             return 1;
@@ -4278,11 +4260,10 @@ int fn_3_11930(void) {
 
 /* fzgx:begin fn_3_11974 */
 void fn_3_11974(void) {
-    u32 *fields = (u32 *)&(*(u16 (*)[52])&lbl_3_bss_7EDD8);
-    fields[11] = 0;
-    fields[12] = 0;
-    fields[13] = 0;
-    fields[14] = 0;
+    lbl_3_bss_7EDD8.unk_2C = 0;
+    lbl_3_bss_7EDD8.unk_30 = 0;
+    lbl_3_bss_7EDD8.unk_34 = 0;
+    lbl_3_bss_7EDD8.unk_38 = 0;
 }
 /* fzgx:end fn_3_11974 */
 
@@ -4488,6 +4469,7 @@ static inline void set_vec(fn_3_11A38_Vec *v, f32 x, f32 y, f32 z) {
     v->z = z;
 }
 
+/* WARNING: compiler-diff device, not original code: opt_dead_assignments off (16 diff lines without) */
 #pragma opt_dead_assignments off
 void fn_3_11A38(void) {
     fn_3_11A38_Vec hi;
@@ -4542,6 +4524,7 @@ void fn_3_11A38(void) {
     }
     rate += 0.1f;
 
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(STATE.unk_C, 7, 31, 31)) {
         CAM.view.a.z = CLAMP(CAM.view.a.z + trigger * rate, 4.5f, 7.0f);
     } else if (PPC_RLWNM(STATE.unk_C, 8, 31, 31)) {
@@ -4594,30 +4577,25 @@ void fn_3_11A38(void) {
 /* fzgx:end fn_3_11A38 */
 
 /* fzgx:begin fn_3_11F60 */
-struct fn_3_11F60_Fn3State {
-    u32 value0;
-    u32 value1;
-};
-
 void fn_3_11F60(u32 value0, u32 value1) {
-    (*(struct fn_3_11F60_Fn3State *)&lbl_3_bss_7EDD8).value1 = value1;
-    (*(struct fn_3_11F60_Fn3State *)&lbl_3_bss_7EDD8).value0 = value0;
+    lbl_3_bss_7EDD8.unk_4 = value1;
+    lbl_3_bss_7EDD8.unk_0 = value0;
     fn_1_FC414(lbl_3_bss_8F200, (void *)(int)(1));
 }
 /* fzgx:end fn_3_11F60 */
 
 /* fzgx:begin fn_3_11FA0 */
 void fn_3_11FA0(void) {
-    (*(u32 (*)[26])&lbl_3_bss_7EDD8)[0] = 0;
-    (*(u32 (*)[26])&lbl_3_bss_7EDD8)[1] = 0;
+    lbl_3_bss_7EDD8.unk_0 = 0;
+    lbl_3_bss_7EDD8.unk_4 = 0;
 }
 /* fzgx:end fn_3_11FA0 */
 
 /* fzgx:begin fn_3_11FB4 */
 void fn_3_11FB4(u8 value_47, u8 value_46, u32 value_7EDC0) {
-    (*(u8 (*)[0x68])&lbl_3_bss_7EDD8)[0x47] = value_47;
-    (*(u32 (*)[3])&lbl_3_bss_7EDC0)[0] = value_7EDC0;
-    (*(u8 (*)[0x68])&lbl_3_bss_7EDD8)[0x46] = value_46;
+    lbl_3_bss_7EDD8.unk_47 = value_47;
+    lbl_3_bss_7EDC0.unk_0 = (Obj_3_bss_7EDC0_At0 *)value_7EDC0;
+    lbl_3_bss_7EDD8.unk_46 = value_46;
 }
 /* fzgx:end fn_3_11FB4 */
 
@@ -5233,62 +5211,56 @@ struct fn_3_12910_tbl_ent {
     u8 pad_0[0x8];
     u32 unk_8;
 };
-struct fn_3_12910_glb {
-    u8 pad_0[0xC];
-    u32 unk_C;
-    u32 unk_10;
-    u8 pad_14[0xE];
-    s16 unk_22;
-    s16 unk_24;
-};
 
+
+/* WARNING: compiler-diff device, not original code: opt_dead_assignments off (base-register order differs without: 18 diff lines) */
 #pragma opt_dead_assignments off
 void fn_3_12910(void) {
-    struct fn_3_12910_glb *p;
+    Obj_3_bss_7EDD8 *p;
     struct fn_3_12910_tbl_ent *t;
     u32 f;
     u32 idx;
 
     t = (struct fn_3_12910_tbl_ent *)(((u8 *)&lbl_3_data_3234));
-    p = (struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8);
+    p = &lbl_3_bss_7EDD8;
     idx = PPC_CNTLZW(p->unk_C);
     ((void (*)(void))(*(u32 *)((((u8 *)&lbl_3_data_3234)) + idx * 12 + 8)))();
 
     f = p->unk_C;
     if (!(f & 0x80000000)) {
         if (f & 0x2000000) {
-            s32 v = ((struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8))->unk_24 - 1;
+            s32 v = lbl_3_bss_7EDD8.unk_24 - 1;
 
-            ((struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8))->unk_24 = (v < -15) ? -15 : ((v > 30) ? 30 : v);
+            lbl_3_bss_7EDD8.unk_24 = (v < -15) ? -15 : ((v > 30) ? 30 : v);
         } else if (f & 0x1000000) {
-            if (((struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8))->unk_10 & 0x2000000) {
-                s32 v = ((struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8))->unk_24 + 1;
+            if (lbl_3_bss_7EDD8.unk_10 & 0x2000000) {
+                s32 v = lbl_3_bss_7EDD8.unk_24 + 1;
 
-                ((struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8))->unk_24 = (v < -15) ? -15 : ((v > 0) ? 0 : v);
+                lbl_3_bss_7EDD8.unk_24 = (v < -15) ? -15 : ((v > 0) ? 0 : v);
             } else {
-                s32 v = ((struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8))->unk_24 - 1;
+                s32 v = lbl_3_bss_7EDD8.unk_24 - 1;
 
-                ((struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8))->unk_24 = (v < 0) ? 0 : ((v > 30) ? 30 : v);
+                lbl_3_bss_7EDD8.unk_24 = (v < 0) ? 0 : ((v > 30) ? 30 : v);
             }
         } else if (f & 0x400000) {
-            s32 v = ((struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8))->unk_24 - 1;
+            s32 v = lbl_3_bss_7EDD8.unk_24 - 1;
 
-            ((struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8))->unk_24 = (v < 0) ? 0 : ((v > 30) ? 30 : v);
+            lbl_3_bss_7EDD8.unk_24 = (v < 0) ? 0 : ((v > 30) ? 30 : v);
         } else if (!(f & 0x800000)) {
-            s32 v = ((struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8))->unk_24 + 1;
+            s32 v = lbl_3_bss_7EDD8.unk_24 + 1;
 
-            ((struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8))->unk_24 = (v < -15) ? -15 : ((v > 30) ? 30 : v);
+            lbl_3_bss_7EDD8.unk_24 = (v < -15) ? -15 : ((v > 30) ? 30 : v);
         }
 
         f = p->unk_C;
         if (f & 0x40000000) {
-            s32 v = ((struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8))->unk_22 - 1;
+            s32 v = lbl_3_bss_7EDD8.unk_22 - 1;
 
-            ((struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8))->unk_22 = (v < 0) ? 0 : ((v > 10) ? 10 : v);
+            lbl_3_bss_7EDD8.unk_22 = (v < 0) ? 0 : ((v > 10) ? 10 : v);
         } else if (f & 0x20000000) {
-            s32 v = ((struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8))->unk_22 + 1;
+            s32 v = lbl_3_bss_7EDD8.unk_22 + 1;
 
-            ((struct fn_3_12910_glb *)(*(u8 (*)[52])&lbl_3_bss_7EDD8))->unk_22 = (v < 0) ? 0 : ((v > 10) ? 10 : v);
+            lbl_3_bss_7EDD8.unk_22 = (v < 0) ? 0 : ((v > 10) ? 10 : v);
         }
     }
 }
@@ -5558,6 +5530,7 @@ void fn_3_12FD4(u32 arg0, u32 arg1, u32 arg2, struct fn_3_12FD4_Arg3 *arg3, stru
     u32 v2;
     u32 v3;
     u32 v4;
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(arg0, 6, 31, 31)) {
         v1 = ((arg2 & 0xFF) << 5);
         arg3->unk_0 = *(f32 *)((u8 *)&lbl_3_data_246C + v1);

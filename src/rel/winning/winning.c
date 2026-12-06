@@ -756,6 +756,9 @@ void fn_15_3AC(void) {
 /* fzgx:end fn_15_3AC */
 
 /* fzgx:begin fn_15_644 */
+/* WARNING: compiler-diff device, not original code (the `(s32 *)&cursor` casts at both calls: with
+   s32 cursor objects and no cast MWCC propagates the address and keeps the cached loads; only
+   circumstantial evidence says the original had the cast, so it stays marked) */
 /* Moves a menu cursor by dir and wraps it in 0..count-1. The cursors are int objects and the
    parameter is an s32 pointer, so each call has a cast. MWCC does not follow the cast pointer to
    its object: the store ends every cached load (the pad words, lbl_15_bss_38), as retail does. */
@@ -1105,8 +1108,6 @@ static inline f32 winning_clamp(f32 value, f32 low, f32 high) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code (carried from main: opt_propagation off) */
-#pragma opt_propagation off
 void fn_15_11DC(void) {
     WinningTimeline *timeline;
     WinCar *car;
@@ -1256,11 +1257,7 @@ void fn_15_11DC(void) {
             lbl_15_bss_58 = 1;
         }
         if (lbl_15_bss_18 == 4680) fn_1_15B654();
-        timeline = &lbl_15_data_90;
-        {
-        s32 trigger_frame = timeline->results_start;
-        s32 current_frame = lbl_15_bss_18;
-        if (current_frame == trigger_frame) {
+        if (lbl_15_bss_18 == (timeline = &lbl_15_data_90)->results_start) {
             result = lbl_15_bss_2C->result;
             if (result.rank == 0 && lbl_15_bss_3E == 0 && !(lbl_15_bss_14 & 0x20000000)) {
                 lbl_15_bss_23 = 1;
@@ -1268,7 +1265,6 @@ void fn_15_11DC(void) {
             } else {
                 lbl_15_bss_40 = 1;
             }
-        }
         }
         if (lbl_15_bss_40 >= 1) {
             camera = camera_get_state_object();
@@ -1391,7 +1387,6 @@ void fn_15_11DC(void) {
         ++lbl_15_bss_18;
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_15_11DC */
 
 /* fzgx:begin fn_15_1D7C */

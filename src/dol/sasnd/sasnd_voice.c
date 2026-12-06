@@ -288,11 +288,11 @@ void fn_8005C7C0(u32 arg0) {
     s16 level;
     u32 flags;
 
-    /* WARNING: compiler-diff device, not original code: volatile keeps this load before the note load. */
-    flags = ((volatile SndVoice *)lbl_801A6C80->voice)[arg0].time; /* volatile: retail load order */
+    flags = lbl_801A6C80->voice[arg0].time;
+    flags = (flags >> 8) & 0xFF;
     info = lbl_801A6C80->voice[arg0].note;
     fn_8005D258(lbl_801A6C80->voice[arg0].hdr, info, lbl_801A6C80->voice[arg0].slot,
-                (flags >> 8) & 0xFF, &vol, &pan);
+                flags, &vol, &pan);
     v = info->pan;
     slot = lbl_801A6C80->voice[arg0].slot;
     if (v & 0x80) {
@@ -344,11 +344,11 @@ void fn_8005C9D8(u32 arg0) {
     u8 slot;
     u32 flags;
 
-    /* WARNING: compiler-diff device, not original code: volatile keeps this load before the note load. */
-    flags = ((volatile SndVoice *)lbl_801A6C80->voice)[arg0].time; /* volatile: retail load order */
+    flags = lbl_801A6C80->voice[arg0].time;
+    flags = (flags >> 8) & 0xFF;
     info = lbl_801A6C80->voice[arg0].note;
     result = fn_8005D258(lbl_801A6C80->voice[arg0].hdr, info, lbl_801A6C80->voice[arg0].slot,
-                         (flags >> 8) & 0xFF, &vol, &pan);
+                         flags, &vol, &pan);
     result = (s16)result;
     if (lbl_801A6C80->voice[arg0].link0 != 0xFF || lbl_801A6C80->voice[arg0].link1 != 0xFF) {
         v = info->pan;
@@ -1512,7 +1512,6 @@ void fn_8005FCD8(u32 arg0) {
     }
 }
 
-#pragma opt_dead_assignments off
 void fn_8005FDE0(u32 arg0) {
     u32 channel;
     u32 value;
@@ -1756,11 +1755,6 @@ void fn_8005FDE0(u32 arg0) {
             break;
         case 0xc0:
             {
-                typedef struct {
-                    u32 pad0[2];
-                    u8 *data;
-                    u32 padC;
-                } CommandSlot;
                 u8 scan;
                 u32 ch;
                 u32 chOffset;
@@ -1776,9 +1770,8 @@ void fn_8005FDE0(u32 arg0) {
                 ch = word & 0xf;
                 chOffset = ch << 6;
                 {
-                    CommandSlot *slot = (CommandSlot *)&obj->chan[ch];
+                    data = (u8 *)obj->chan[ch].bank;
                     index = obj->voiceMap[0][0][chOffset + (sub = (word >> 22) & 0x3c)];
-                    data = slot->data;
                 }
                 if (index != 0xff) {
                     indexOffset = (u8)index << 5;
@@ -1806,6 +1799,3 @@ void fn_8005FDE0(u32 arg0) {
         }
     }
 }
-#pragma opt_dead_assignments reset
-
-#pragma opt_dead_assignments reset

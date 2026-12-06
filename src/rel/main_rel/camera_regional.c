@@ -2161,7 +2161,6 @@ static void fn_1_6D2C_fzgx_bss_layout(void) {
 }
 #pragma section code_type ".text"
 
-#pragma opt_dead_assignments off
 u32 fn_1_6D2C(u32 index) {
     
     Obj_1_bss_F68_Target *obj;
@@ -2189,13 +2188,13 @@ case 9: case 10: {
 } break;
 default: {
 
-        row = (u8 *)fzgx_obj_game_camera_entries + index * 0x1FC;
-        return ((row)[4]);
+        row = (u8 *)fzgx_obj_game_camera_entries;
+        row += index * 0x1FC;
+        return row[4];
     
 } break;
 }
 }
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_6D2C */
 
 /* fzgx:begin fn_1_739C noprologue */

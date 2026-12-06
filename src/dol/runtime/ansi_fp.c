@@ -708,131 +708,90 @@ BOOL __equals_dec(const decimal *x, const decimal *y) {
     return 0;
 }
 
-extern char lbl_80094ED8[];
-
-static inline void __dec_parse(decimal *d, char *s) {
-    char c;
-    char *q;
-    int i = 0;
-
-    while (i < 36 && *s)
-        d->sig.text[i++] = *s++ - '0';
-    d->sig.length = i;
-    c = *s;
-    if (c == 0)
-        return;
-    if (c < 5)
-        return;
-    /* the >5 path and the 5-with-nonzero-tail path share one round-up tail */
-    if (c > 5)
-        goto round; /* Keep the verified branch to round. */
-    for (q = s + 1; *q; q++)
-        /* any nonzero digit after the 5 forces a round up */
-        if (*q != '0')
-            goto round; /* Keep the verified branch to round. */
-    if ((d->sig.text[i - 1] & 1) == 0)
-        return;
-round:
-    __dorounddecup(d, d->sig.length);
-}
-
-static inline void __dec_str(decimal *d, int exp, char *s) {
-    d->exp = exp;
-    d->sign = 0;
-    __dec_parse(d, s);
-}
-
-#pragma opt_dead_assignments off
-void fn_8007CF18(decimal *d, s32 n) {
-    decimal tmp;
-    decimal save;
-
-    switch (n) {
+void fn_8007CF18(decimal *result, s32 exp) {
+    switch (exp) {
     case -64:
-        __dec_str(d, -20, &lbl_80094ED8[37]);
+        __str2dec(result, "542101086242752217003726400434970855712890625", -20);
         return;
     case -53:
-        __dec_str(d, -16, &lbl_80094ED8[83]);
+        __str2dec(result, "11102230246251565404236316680908203125", -16);
         return;
     case -32:
-        __dec_str(d, -10, &lbl_80094ED8[122]);
+        __str2dec(result, "23283064365386962890625", -10);
         return;
     case -16:
-        __dec_str(d, -5, &lbl_80094ED8[146]);
+        __str2dec(result, "152587890625", -5);
         return;
     case -8:
-        __dec_str(d, -3, &lbl_80094ED8[159]);
+        __str2dec(result, "390625", -3);
         return;
     case -7:
-        __dec_str(d, -3, &lbl_80094ED8[166]);
+        __str2dec(result, "78125", -3);
         return;
     case -6:
-        __dec_str(d, -2, &lbl_80094ED8[172]);
+        __str2dec(result, "15625", -2);
         return;
     case -5:
-        __dec_str(d, -2, &lbl_80094ED8[178]);
+        __str2dec(result, "3125", -2);
         return;
     case -4:
-        __dec_str(d, -2, &lbl_80094ED8[183]);
+        __str2dec(result, "625", -2);
         return;
     case -3:
-        __dec_str(d, -1, &lbl_80094ED8[187]);
+        __str2dec(result, "125", -1);
         return;
     case -2:
-        __dec_str(d, -1, &lbl_80094ED8[191]);
+        __str2dec(result, "25", -1);
         return;
     case -1:
-        __dec_str(d, -1, &lbl_80094ED8[194]);
+        __str2dec(result, "5", -1);
         return;
     case 0:
-        __dec_str(d, 0, &lbl_80094ED8[196]);
+        __str2dec(result, "1", 0);
         return;
     case 1:
-        __dec_str(d, 0, &lbl_80094ED8[198]);
+        __str2dec(result, "2", 0);
         return;
     case 2:
-        __dec_str(d, 0, &lbl_80094ED8[200]);
+        __str2dec(result, "4", 0);
         return;
     case 3:
-        __dec_str(d, 0, &lbl_80094ED8[202]);
+        __str2dec(result, "8", 0);
         return;
     case 4:
-        __dec_str(d, 1, &lbl_80094ED8[204]);
+        __str2dec(result, "16", 1);
         return;
     case 5:
-        __dec_str(d, 1, &lbl_80094ED8[207]);
+        __str2dec(result, "32", 1);
         return;
     case 6:
-        __dec_str(d, 1, &lbl_80094ED8[210]);
+        __str2dec(result, "64", 1);
         return;
     case 7:
-        __dec_str(d, 2, &lbl_80094ED8[213]);
+        __str2dec(result, "128", 2);
         return;
     case 8:
-        __dec_str(d, 2, &lbl_80094ED8[217]);
-        return;
-    default:
-        fn_8007CF18(&tmp, n / 2);
-        fn_8007E69C(d, &tmp, &tmp);
-        if (((1) & n)) {
-            save = *d;
-            if (n > 0) {
-                tmp.exp = 0;
-                tmp.sign = 0;
-                __dec_parse(&tmp, &"179769313486231580793729011405303420"[198]);
-            } else {
-                char *p;
-                tmp.sign = 0;
-                p = &"179769313486231580793729011405303420"[194];
-                tmp.exp = -1;
-                __dec_parse(&tmp, p);
-            }
-            fn_8007E69C(d, &save, &tmp);
-        }
+        __str2dec(result, "256", 2);
         return;
     }
+
+    {
+        decimal x2, temp;
+
+        fn_8007CF18(&x2, exp / 2);
+        fn_8007E69C(result, &x2, &x2);
+
+        if (exp & 1) {
+            temp = *result;
+            if (exp > 0) {
+                __str2dec(&x2, "2", 0);
+            } else {
+                __str2dec(&x2, "5", -1);
+            }
+            fn_8007E69C(result, &temp, &x2);
+        }
+    }
 }
-#pragma opt_dead_assignments reset
 
 /* --- dol/fn_8007E69C.c --- */
 /* --- dol/fn_8007E69C.c --- */

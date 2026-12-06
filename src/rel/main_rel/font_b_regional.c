@@ -287,14 +287,12 @@ u8 *fn_1_4DDB0(void) {
 /* fzgx:begin fn_1_4DDC0 */
 #include "rel/main_rel/font.h"
 
-#pragma opt_unroll_loops off
+typedef struct { u32 active; u8 pad[0x7C]; } fn_1_4DDC0_Sprite;
 void fn_1_4DDC0(void) {
-    Obj_1_bss_4C688 *ptr;
-    int count;
-    ptr = &lbl_1_bss_4C688;
-    for (count = 0; count < 64; count++) {
-        ptr->unk_0 = 0;
-        ptr = (Obj_1_bss_4C688 *)((u8 *)ptr + 0x80);
+    fn_1_4DDC0_Sprite *s = (fn_1_4DDC0_Sprite *)&lbl_1_bss_4C688;
+    s32 i;
+    for (i = 0; i < 64; i++, s++) {
+        s->active = 0;
     }
 }
 /* fzgx:end fn_1_4DDC0 */
@@ -404,16 +402,13 @@ Slot *fn_1_4DF60(void) {
 /* fzgx:begin fn_1_4E060 */
 #include "rel/main_rel/font.h"
 
+typedef struct { u32 active; u8 pad[0x7C]; } fn_1_4E060_Sprite;
 void fn_1_4E060(void) {
-    Obj_1_bss_4C688 *p;
-    u32 count;
-    u32 zero;
+    fn_1_4E060_Sprite *s = (fn_1_4E060_Sprite *)&lbl_1_bss_4C688;
+    u32 i;
 
-    p = &lbl_1_bss_4C688;
-    zero = 0;
-    for (count = 0; count < 64; count++) {
-        p->unk_0 = zero;
-        p = (Obj_1_bss_4C688 *)((u8 *)p + 0x80);
+    for (i = 0; i < 64; i++, s++) {
+        s->active = 0;
     }
 }
 /* fzgx:end fn_1_4E060 */
@@ -719,16 +714,12 @@ void fn_1_50164(f32 a, f32 b, f32 c, f32 d) {
 
 struct Pkt88 { u32 words[22]; };
 
-extern const f32 lbl_1_rodata_2750;
-extern const f32 lbl_1_rodata_27A4;
 extern const f64 lbl_1_rodata_2758;
 extern u16 fn_1_48690(u32);
 extern u16 fn_1_486C4(u32);
 extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
 extern int fn_1_4F734(FontDrawPacket *);
 
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
 void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
     struct Pkt88 loc_8;
     f32 temp_f31;
@@ -743,6 +734,7 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
     f32 half;
     f32 temp_f24;
     f32 temp_f23;
+    f32 inner_h;
     f32 var_f22;
     f32 temp_f30;
     u32 temp_r4;
@@ -753,8 +745,8 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
     temp_f24 = (fn_1_486C4((*(u32 *)(arg0))) - farg4) - farg5;
     temp_f25 = (temp_f23 - farg2) - farg3;
     temp_f26 = (farg0 - farg2) - farg3;
-    temp_f23 = (farg1 - farg4) - farg5;
-    if (farg0 <= lbl_1_rodata_2750 || farg1 <= lbl_1_rodata_2750 || temp_f25 <= lbl_1_rodata_2750 || temp_f24 <= lbl_1_rodata_2750 || temp_f26 <= lbl_1_rodata_2750 || temp_f23 <= lbl_1_rodata_2750 || farg2 < lbl_1_rodata_2750 || farg3 < lbl_1_rodata_2750 || farg4 < lbl_1_rodata_2750 || farg5 < lbl_1_rodata_2750) {
+    inner_h = (farg1 - farg4) - farg5;
+    if (farg0 <= 0.0f || farg1 <= 0.0f || temp_f25 <= 0.0f || temp_f24 <= 0.0f || temp_f26 <= 0.0f || inner_h <= 0.0f || farg2 < 0.0f || farg3 < 0.0f || farg4 < 0.0f || farg5 < 0.0f) {
         return;
     }
     {
@@ -766,7 +758,7 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
             var_f22 = *(f32 *)((u8 *)(arg0) + 4);
             break;
         case 2:
-            half = farg0 * lbl_1_rodata_27A4;
+            half = farg0 / 2.0f;
             var_f22 = (*(f32 *)((u8 *)(arg0) + 4)) - half;
             break;
         case 3:
@@ -780,7 +772,7 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
             var_f30 = *(f32 *)((u8 *)(arg0) + 8);
             break;
         case 2:
-            half = farg1 * lbl_1_rodata_27A4;
+            half = farg1 / 2.0f;
             var_f30 = (*(f32 *)((u8 *)(arg0) + 8)) - half;
             break;
         case 3:
@@ -814,7 +806,7 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
         fn_1_4F734((FontDrawPacket *)((FontDrawPacket *) &loc_8));
         loc_8 = *(struct Pkt88 *)(arg0);
         fn_1_51678((FontDrawPacket *)((FontDrawPacket *) &loc_8), (*(u32 *)(arg0)), (0), farg4, farg2, temp_f24);
-        temp_f28 = temp_f23 / temp_f24;
+        temp_f28 = inner_h / temp_f24;
         (*(f32 *)((u8 *)(&loc_8) + 4)) = var_f22;
         temp_f30 = var_f30 + farg4;
         (loc_8.words)[0xC] &= 0xFFFFFFF0;
@@ -839,7 +831,7 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
         loc_8 = *(struct Pkt88 *)(arg0);
         temp_f28_2 = farg4 + temp_f24;
         fn_1_51678((FontDrawPacket *)((FontDrawPacket *) &loc_8), (*(u32 *)(arg0)), (0), temp_f28_2, farg2, farg5);
-        temp_f30_2 = temp_f23 + temp_f30;
+        temp_f30_2 = inner_h + temp_f30;
         (*(f32 *)((u8 *)(&loc_8) + 4)) = var_f22;
         (*(f32 *)((u8 *)(&loc_8) + 8)) = temp_f30_2;
         (loc_8.words)[0xC] &= 0xFFFFFFF0;
@@ -859,9 +851,7 @@ void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg
         fn_1_4F734((FontDrawPacket *)((FontDrawPacket *) &loc_8));
     }
 }
-#pragma opt_lifetimes reset
 
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_50190 */
 
 /* fzgx:begin fn_1_508C4 */
@@ -876,7 +866,6 @@ typedef struct fn_1_508C4_FontObject {
 } fn_1_508C4_FontObject;
 
 
-#pragma opt_propagation off
 void fn_1_508C4(fn_1_508C4_FontObject *obj, f32 dx, f32 dy) {
     fn_1_508C4_FontObject work;
     s32 x;
@@ -902,10 +891,8 @@ void fn_1_508C4(fn_1_508C4_FontObject *obj, f32 dx, f32 dy) {
             s32 w;
 
             work = *obj;
-            h = y_end - y;
-            h = h < height ? h : height;
-            w = x_end - x;
-            w = w < width ? w : width;
+            h = y_end - y < height ? y_end - y : height;
+            w = x_end - x < width ? x_end - x : width;
             fn_1_51678((FontDrawPacket *)&work, obj->unk0, 0, 0, w, h);
             work.start_x = x;
             work.start_y = y;
@@ -913,7 +900,6 @@ void fn_1_508C4(fn_1_508C4_FontObject *obj, f32 dx, f32 dy) {
         }
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_508C4 */
 
 /* fzgx:begin fn_1_50A90 */
@@ -2266,8 +2252,7 @@ typedef struct {
     f32 f10, f14, f18, f1c, f20, f24;
 } Fn53Obj;
 
-#pragma opt_propagation off
-void fn_1_53FE4(Fn53Obj *arg, u8 idx) {
+void fn_1_53FE4(void *arg, u8 idx) {
     u32 p;
     s16 h;
     s16 w;
@@ -2276,7 +2261,7 @@ void fn_1_53FE4(Fn53Obj *arg, u8 idx) {
     s16 x;
     s16 y;
     Fn53Obj *obj;
-    obj = arg;
+    obj = (Fn53Obj *)arg;
     p = obj->p;
     x = (idx % 10) * 20;
     y = (idx / 10) * 20;
@@ -2292,5 +2277,4 @@ void fn_1_53FE4(Fn53Obj *arg, u8 idx) {
     obj->f24 = iw * (y + 20);
     fn_1_4F734((FontDrawPacket *)obj);
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_53FE4 */

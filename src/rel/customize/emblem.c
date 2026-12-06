@@ -282,6 +282,7 @@ void fn_3_13508(void) {
 
     if (fn_3_19C94() != 16 && fn_3_19C94() != 15 && fn_3_19C94() != 11) {
         flags = lbl_3_bss_A17A0.flags;
+        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (!PPC_RLWNM(flags, 7, 31, 31)) {
             if ((lbl_1_bss_9F8[lbl_3_bss_A17A0.unk_28].unk_8 >> 11) & 1) {
                 if (flags & 0x80000000) {
@@ -298,6 +299,7 @@ void fn_3_13508(void) {
     }
 
     flags = lbl_3_bss_A17A0.flags;
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(flags, 7, 31, 31)) {
         if ((lbl_1_bss_9F8[lbl_3_bss_A17A0.unk_28].unk_8 >> 9) & 1) {
             lbl_3_bss_A17A0.flags = flags & ~0x02000000;
@@ -338,6 +340,7 @@ void fn_3_137AC(void) {
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
 
+    /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(lbl_3_bss_A17A0.flags, 7, 31, 31)) {
         fn_1_13ABA8(0x20000000);
     } else {
@@ -395,6 +398,7 @@ void fn_3_137AC(void) {
         fn_3_15F44(lbl_3_bss_A17A0.unk_14);
         fn_3_17854(lbl_3_bss_A17A0.unk_14);
         fn_3_BF1C();
+        /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(lbl_3_bss_A17A0.flags, 7, 31, 31)) {
             fn_3_139F0();
         }
