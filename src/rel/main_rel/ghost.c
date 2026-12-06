@@ -490,7 +490,6 @@ extern void fn_1_F143C(FnObject *, s32, const f32 *, const f32 *, void *);
 extern const f32 lbl_1_rodata_6C94;
 extern const f64 lbl_1_rodata_6C98;
 extern const f64 lbl_1_rodata_6CA0;
-extern const volatile f64 lbl_1_rodata_6CA8; /* volatile preserves retail constant reload */
 extern const f64 lbl_1_rodata_6CB0;
 extern const f32 lbl_1_rodata_6CB8;
 extern f32 lbl_8006D0B4(f32 x);
@@ -5917,9 +5916,6 @@ extern const f32 lbl_1_rodata_6C94;
 extern const f32 lbl_1_rodata_6BD0;
 extern const f64 lbl_1_rodata_6C98;
 extern const f64 lbl_1_rodata_6CA0;
-/* Volatile: retail reloads the shared lap threshold in the second branch. */
-extern const volatile f64 lbl_1_rodata_6CA8; /* volatile preserves retail constant reload */
-extern const f64 lbl_1_rodata_6CB0;
 extern const f32 lbl_1_rodata_6CB8;
 extern f32 lbl_8006D0B4(f32);
 extern f32 __fmadds(f32, f32, f32);
@@ -6045,9 +6041,9 @@ packed_flag:
 
         v14 = *(f32 *)(p_lbl_1_bss_7B180->unk_3898 + 256) / *(f32 *)(p_lbl_1_bss_7B180->unk_3898 + 252);
         p_lbl_1_bss_7B180->unk_38A0 = v14;
-        if (lbl_1_rodata_6CA8 < v14 && p_lbl_1_bss_7B180->unk_389C < lbl_1_rodata_6CB0) {
+        if (0.8 < v14 && p_lbl_1_bss_7B180->unk_389C < 0.2) {
             p_lbl_1_bss_7B180->unk_38A4--;
-        } else if (lbl_1_rodata_6CA8 < p_lbl_1_bss_7B180->unk_389C && v14 < lbl_1_rodata_6CB0) {
+        } else if (0.8 < p_lbl_1_bss_7B180->unk_389C && v14 < 0.2) {
             p_lbl_1_bss_7B180->unk_38A4++;
         }
         p_lbl_1_bss_7B180->unk_389C = v14;

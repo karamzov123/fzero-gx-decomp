@@ -23706,7 +23706,9 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/ghost.c",
     "pool": {
-      "@96": "lbl_1_rodata_6B68"
+      "@95": "lbl_1_rodata_6CA8",
+      "@96": "lbl_1_rodata_6CB0",
+      "@98": "lbl_1_rodata_6B68"
     }
   },
   {

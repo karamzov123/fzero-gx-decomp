@@ -3290,7 +3290,9 @@
     ],
     "status": "matching",
     "pool": {
-      "@92": "lbl_1_rodata_6B68"
+      "@91": "lbl_1_rodata_6CA8",
+      "@92": "lbl_1_rodata_6CB0",
+      "@94": "lbl_1_rodata_6B68"
     },
     "tu": "rel/main_rel/ghost.c",
     "matching_for": [
