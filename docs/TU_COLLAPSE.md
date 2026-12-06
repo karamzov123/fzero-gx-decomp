@@ -1893,6 +1893,15 @@ two obsolete regeneration records; this does not transfer data, create new
 function matches, or retire units. The neighboring `lbl_12_bss_4E78` import
 and its related records are unchanged.
 
+The same audit found three saved rumble imports still pointing to the removed
+`rel/main_rel/data/lbl_1_bss_7F028.c`: `lbl_1_bss_7F02C`, `lbl_1_bss_7F03C`,
+and `lbl_1_bss_7F04C`. The existing USA `rumble.c` object defines them at
+`.bss` offsets 4, 20 and 36 with sizes 16, 16 and 4 respectively, within its
+already-owned `0x7F028..0x7F050` split. All eight USA functions match the
+retail object; Japan and PAL retain retail coverage for this unit. Removed the
+three obsolete import records only; no data or build unit moved in this batch.
+All three regional builds and sixteen hashes pass, with zero lint findings.
+
 ### `spline.c` was three TUs: `spline.c`, `spline_b.c`, `spline_c.c`
 
 The 133-function mapping `fn_1_F4F08`..`fn_1_FA69C` is now three files. `fn_1_F4E3C`, previously listed under `replay.c` in `tus.json` though already linked in a spline unit, joins `spline.c`.
