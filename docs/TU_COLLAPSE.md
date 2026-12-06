@@ -3018,3 +3018,16 @@ single-consumer DOL `.bss` imports directly into their owning TUs:
 Both retired records were removed from `state/dataimports/GFZE01.json`. All
 three regional builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and
 `fzgx lint` (0 findings) pass.
+
+### `mathutil.c` owns its native `.data` lookup tables
+
+At `ab1ab55b2`, used `tools/consolidate/tu_define.py --apply` to move three
+contiguous single-consumer DOL `.data` lookup tables directly into
+`src/dol/av/mathutil.c` (`.data 0x80132820..0x8015A860`): `lbl_80132820`
+(`f32[16392]`), `lbl_80142840` (`f32[16392]`), and `lbl_80152860` (`f32[8192]`),
+retiring `dol/data/lbl_80132820.c`, `dol/data/lbl_80142840.c`, and
+`dol/data/lbl_80152860.c` along with their `state/dataimports/GFZE01.json`
+records. Recorded the matching symbol extents in `config/GFZJ01/symbols.txt`
+and `config/GFZP01/symbols.txt` so all three regions build `mathutil.c` with
+its native `.data` tables. All three regional builds (GFZP01, GFZJ01, GFZE01;
+16/16 hashes each) and `fzgx lint` (0 findings) pass.
