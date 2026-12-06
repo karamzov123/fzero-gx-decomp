@@ -21,10 +21,4 @@ typedef struct {
 } Obj_1_bss_7AD48;
 extern Obj_1_bss_7AD48 lbl_1_bss_7AD48;
 
-// lbl_1_data_3DBC0: .data size 0x8, 2 refs from reset.c (own data block)
-extern u32 lbl_1_data_3DBC0;
-
-// lbl_1_data_3DBC8: .data size 0xE, 2 refs from reset.c (own data block)
-extern u8 lbl_1_data_3DBC8[0xE];
-
 #endif  // REL_MAIN_REL_RESET_H

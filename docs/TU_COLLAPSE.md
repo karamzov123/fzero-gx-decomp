@@ -3068,3 +3068,13 @@ and `lbl_8017B038` (`signed char[288]`) into `src/dol/adx/adx_errs.c`
 `config/GFZJ01/symbols.txt` and `config/GFZP01/symbols.txt`. All three regional
 builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings)
 pass.
+
+### `reset.c` owns its native `OSPanic` strings
+
+At `183bba0cc`, replaced `OSPanic(&lbl_1_data_3DBC0, 0x76, lbl_1_data_3DBC8)`
+with `OSPanic("reset.c", 0x76, "NANDEYANEN!\077\n")` in
+`src/rel/main_rel/reset.c` (`.data 0x3DBC0..0x3DBD8`), retiring
+`rel/main_rel/data/lbl_1_data_3DBC0.c`, its `include/rel/main_rel/reset.h`
+externs, and its `state/dataimports/GFZE01.json` records. All three regional
+builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings)
+pass.

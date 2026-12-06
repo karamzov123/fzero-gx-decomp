@@ -67,7 +67,7 @@ void fn_1_D3214(void) {
             memcpy(RESET_AREA, lbl_801A66B0, 4);
             state->unk_0 = 0;
             OSResetSystem(0, state->unk_8, 0);
-            OSPanic(&lbl_1_data_3DBC0, 0x76, lbl_1_data_3DBC8);
+            OSPanic("reset.c", 0x76, "NANDEYANEN!\077\n");
         }
     }
 }
@@ -154,7 +154,7 @@ void fn_1_D3474(void) {
         memcpy(RESET_AREA, lbl_801A66B0, 4);
         state->unk_0 = 0;
         OSResetSystem(0, state->unk_8, 0);
-        OSPanic(&lbl_1_data_3DBC0, 0x76, lbl_1_data_3DBC8);
+        OSPanic("reset.c", 0x76, "NANDEYANEN!\077\n");
     }
 }
 /* fzgx:end fn_1_D3474 */
