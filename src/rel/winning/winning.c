@@ -750,7 +750,7 @@ void fn_15_3AC(void) {
 /* fzgx:end fn_15_3AC */
 
 /* fzgx:begin fn_15_644 */
-/* WARNING: compiler-diff device, not original code (the `(s32 *)&cursor` casts at both calls: with
+/* WARNING: compiler-diff device, not original code (the `(s32 *)&cursor` cast at the fn_15_4124 call; fn_15_644 spells the move inline and needs none: with
    s32 cursor objects and no cast MWCC propagates the address and keeps the cached loads; only
    circumstantial evidence says the original had the cast, so it stays marked) */
 /* Moves a menu cursor by dir and wraps it in 0..count-1. The cursors are int objects and the
@@ -785,7 +785,7 @@ void fn_15_644(void) {
     } else {
         dir = 0;
     }
-    cursor_move((s32 *)&lbl_15_bss_30, dir, 9);
+    lbl_15_bss_30 = (lbl_15_bss_30 + dir + 9) % 9;
 
     if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 0)) {
         dir = -1;
