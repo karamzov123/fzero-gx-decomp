@@ -1566,7 +1566,7 @@ static inline BOOL fn_1_146550_isC(s32 mode) {
 }
 
 #pragma opt_lifetimes off
-void fn_1_146550(s32 mode, fn_1_146550_Row *__restrict row) {
+void fn_1_146550(s32 mode, const fn_1_146550_Row *row) {
     FontDrawPacket packet;
     FontDrawPacket sub;
     s32 j;

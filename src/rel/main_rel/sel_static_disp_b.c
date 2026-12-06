@@ -1657,7 +1657,7 @@ void fn_1_144F40(s32 mode, u8 *arg1);
 BOOL fn_1_145B58(s32 arg0, s32 *arg1);
 void fn_1_145C6C(s32 mode, Row_145C6C *row);
 void fn_1_1461C8(s32 mode, u32 index);
-void fn_1_146550(s32 mode, fn_1_146550_Row *__restrict row);
+void fn_1_146550(s32 mode, const fn_1_146550_Row *row);
 void fn_1_146B5C(s32 unused, u8 *arg1);
 void fn_1_146C88(s32 mode, const fn_1_146C88_Obj *obj);
 void fn_1_147188(s32 mode, const fn_1_147188_Row *row);
@@ -3237,7 +3237,7 @@ static inline BOOL fn_1_146550_isC(s32 mode) {
 /* WARNING: compiler-diff device, not original code (carried from main) */
 #pragma opt_lifetimes off
 
-void fn_1_146550(s32 mode, fn_1_146550_Row *__restrict row) {
+void fn_1_146550(s32 mode, const fn_1_146550_Row *row) {
     FontDrawPacket packet;
     FontDrawPacket sub;
     s32 j;
