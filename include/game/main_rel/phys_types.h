@@ -117,4 +117,14 @@ typedef struct StringValueTable {
     StringValueEntry* entries;
 } StringValueTable;
 
+/* Callees whose retail definitions live outside phys.c; one declaration for every block. */
+typedef void (*Cb)(void *, ...);
+extern void fn_80008BEC(void *dest, int value, u32 size);
+/* fn_8006F828 takes (point, out, f32 scale) but phys.c's callers leave f1 alone, and lbl_8006DCA4 (an
+ * asm kernel reading the locked cache) takes nothing while its callers still pass r3/r4: both stay
+ * unprototyped, as retail calls them. */
+extern void fn_8006F828();
+extern void lbl_8006DCA4();
+extern void fn_1_E4A38(PhysObj *base, u16 x, u16 y, Cb cb);
+
 #endif  // GAME_MAIN_REL_PHYS_TYPES_H

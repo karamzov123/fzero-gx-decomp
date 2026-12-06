@@ -25071,7 +25071,7 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/phys.c",
     "pool": {
-      "@68": "lbl_1_rodata_6800"
+      "@67": "lbl_1_rodata_6800"
     }
   },
   {
