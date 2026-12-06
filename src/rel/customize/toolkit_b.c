@@ -5132,7 +5132,7 @@ s32 fn_3_20B3C(s16 *arg0) {
     f32 mtx[12];
     fn_3_20B3C_Camera cam;
     fn_3_20B3C_Vec pos;
-    Obj_3_bss_140 *entry;
+    Obj_3_bss_140_Elem0 *entry;
     f32 k;
     f32 x;
     f32 y;
@@ -5189,7 +5189,7 @@ s32 fn_3_20B3C(s16 *arg0) {
 
         lbl_8006DCA4();
         lbl_8006E0A4(&pos);
-        entry = (Obj_3_bss_140 *)((u8 *)&lbl_3_bss_140 + i * 0x81C0);
+        entry = &lbl_3_bss_140.unk_0[i];
         if (!(entry->unk_0 & 0x80000000)) {
             mathutil_mtxA_rotate_y(0x82D8);
             lbl_8006E14C(1.0f + (0.05f * lbl_8006D188(182.04444885253906f * ((lbl_801A66A0 * 4) % 360))));

@@ -33,7 +33,15 @@ typedef struct {
     u8 pad_6[0x1];
     u8 unk_7;  // 5 loads, 0 stores
     u8 unk_8;  // 0 loads, 5 stores
-    u8 pad_9[0x206FB];
+    u8 pad_9[0x8197];
+    u8 unk_81A0;  // 0 loads, 0 stores
+    u8 pad_81A1[0x3];
+    u8 unk_81A4[24];  // 0 loads, 0 stores
+    u8 pad_81BC[0x4];
+} Obj_3_bss_140_Elem0;
+typedef struct {
+    Obj_3_bss_140_Elem0 unk_0[4];
+    u8 pad_20700[0x4];
 } Obj_3_bss_140;
 extern Obj_3_bss_140 lbl_3_bss_140;
 

@@ -3795,13 +3795,13 @@ s32 fn_3_4538(void) {
         s32 offset = v2 * 0x81C0;
         u8 *base = (u8 *)&lbl_3_bss_140 + 0x81A0;
         base[offset] = selection;
-        ((Obj_3_bss_140 *)((u8 *)&lbl_3_bss_140 + offset))->unk_5 = selection;
+        ((Obj_3_bss_140_Elem0 *)((u8 *)&lbl_3_bss_140 + offset))->unk_5 = selection;
     } else {
         u8 selection = ((struct SaveRecord *)lbl_3_bss_243C0)->machine;
         s32 offset = v2 * 0x81C0;
         u8 *base = (u8 *)&lbl_3_bss_140 + 0x81A0;
         base[offset] = selection;
-        ((Obj_3_bss_140 *)((u8 *)&lbl_3_bss_140 + offset))->unk_5 = selection;
+        ((Obj_3_bss_140_Elem0 *)((u8 *)&lbl_3_bss_140 + offset))->unk_5 = selection;
     }
     if (fn_1_F7BE4(lbl_3_data_C4) && fn_3_837C(p_lbl_3_bss_F0->unk_8) == 1) {
         if (PAD_BIT(lbl_1_bss_9F8[v1].unk_8, 12) || PAD_BIT(lbl_1_bss_9F8[v1].unk_8, 11)) {
@@ -4078,19 +4078,19 @@ void fn_3_4C58(void) {
     for (j = 0; (s16)j < 4; j++) {
         /* WARNING: compiler-diff device, not original code: volatile copy and flags read keep the flags load after the table copy (scheduler moves it otherwise) */
         volatile Copy164 loc = lbl_3_rodata_F8; /* Complete the table copy before selecting an entry. */
-        Obj_3_bss_140 *m = (Obj_3_bss_140 *)((u8 *)&lbl_3_bss_140 + ((0x81c0) * j));
+        Obj_3_bss_140_Elem0 *m = &lbl_3_bss_140.unk_0[j];
         u32 flags = *(volatile u32 *)&m->unk_0; /* Read after the initialization copy. */
         if ((flags & 0x80000000) != 0 && (flags & 0x40000000) == 0) {
-            if (lbl_3_bss_2C70C[m->pad_9[0x81a0 - 9]] == 0) {
-                fn_1_47F74(loc.w[m->pad_9[0x81a0 - 9]]);
-                lbl_3_bss_2C70C[m->pad_9[0x81a0 - 9]] = 1;
+            if (lbl_3_bss_2C70C[m->unk_81A0] == 0) {
+                fn_1_47F74(loc.w[m->unk_81A0]);
+                lbl_3_bss_2C70C[m->unk_81A0] = 1;
             }
         }
     }
 
     fn_80008BEC(lbl_3_bss_2C7C0, 0, 0x41100);
     for (i = 0; (s16)i < 4; i++) {
-        Obj_3_bss_140 *m = (Obj_3_bss_140 *)((u8 *)&lbl_3_bss_140 + i * 0x81c0);
+        Obj_3_bss_140_Elem0 *m = &lbl_3_bss_140.unk_0[i];
         Dst *dst = (Dst *)lbl_3_bss_2C7C0 + i;
         fn_3_4C58_Entry *entry = (fn_3_4C58_Entry *)lbl_3_bss_20860 + i;
         u8 *src = &lbl_3_bss_21960[i * 0xa20];
@@ -4381,13 +4381,13 @@ s32 fn_3_5070(void) {
         }
         break;
     case 1:
-        if (!(((Obj_3_bss_140 *)((u8 *)&lbl_3_bss_140 + menu.p->unk_8 * 0x81C0))->unk_0 & 0x80000000)) {
+        if (!(lbl_3_bss_140.unk_0[menu.p->unk_8].unk_0 & 0x80000000)) {
             lo = 0;
             hi = 1;
         } else {
             lo = 0;
             hi = 3;
-            if (!(((Obj_3_bss_140 *)((u8 *)&lbl_3_bss_140 + menu.p->unk_8 * 0x81C0))->unk_0 & 0x40000000)) {
+            if (!(lbl_3_bss_140.unk_0[menu.p->unk_8].unk_0 & 0x40000000)) {
                 lo = 2;
             }
         }
@@ -4416,7 +4416,7 @@ s32 fn_3_5070(void) {
             fn_1_A2D84(0xA9010000);
         }
         if (PAD_BIT(lbl_1_bss_9F8[player].trig, 8)) {
-            if (!(((Obj_3_bss_140 *)((u8 *)&lbl_3_bss_140 + menu.p->unk_8 * 0x81C0))->unk_0 & 0x80000000)) {
+            if (!(lbl_3_bss_140.unk_0[menu.p->unk_8].unk_0 & 0x80000000)) {
                 switch (values.p[menu.p->unk_C]) {
                 case 0:
                     result = 1;
@@ -4797,7 +4797,6 @@ extern void fn_1_7F3AC(void *);
 struct fn_3_5A50_InitData { u32 words[41]; };
 extern struct fn_3_5A50_InitData lbl_3_rodata_1A4;
 struct fn_3_5A50_Entry { u8 pad_390[0x390]; u32 flags; u8 pad_394[0x10]; u32 ready; u8 pad_3a8[0x98]; };
-struct Meta { u32 value; u8 pad[0x81bc]; };
 
 
 extern s32 lbl_3_bss_2C70C[45];
@@ -4818,8 +4817,8 @@ void fn_3_5A50(void) {
         struct fn_3_5A50_Entry *entry = (struct fn_3_5A50_Entry *)lbl_3_bss_20860 + i;
         u32 shift = 1;
         if (entry->ready != 0) {
-            /* WARNING: compiler-diff device, not original code: __rlwnm with the rotate amount in a register; view of lbl_3_bss_140 as 4 records (type debt) */
-            if (PPC_RLWNM((*(struct Meta (*)[4])&lbl_3_bss_140)[i].value, shift, 31, 31)) {
+            /* WARNING: compiler-diff device, not original code: __rlwnm with the rotate amount in a register */
+            if (PPC_RLWNM(lbl_3_bss_140.unk_0[i].unk_0, shift, 31, 31)) {
                 entry->flags |= 0x04000000;
                 fn_1_7F3AC(entry);
                 entry->flags &= ~0x04000000;
@@ -6887,7 +6886,7 @@ extern void fn_1_FE5C4(s16, void *, void *, s32);
 extern void fn_1_FE004(void);
 
 /* garage record n of the four at lbl_3_bss_140, 0x81C0 bytes each */
-#define RECORD(n) ((Obj_3_bss_140 *)((u8 *)&lbl_3_bss_140 + (n) * 0x81C0))
+#define RECORD(n) (&lbl_3_bss_140.unk_0[n])
 
 /* fn_1_14E9E4(i, entry) for each 6D8C0 entry, as fn_3_7CF8 does */
 static inline void fn_3_7E5C_load_entries(void) {

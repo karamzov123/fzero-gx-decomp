@@ -334,7 +334,7 @@ def array_shapes(names: Dict[str, Dict], symbol: str, tname: str, info: Dict[str
     pre: List[str] = []
     for key, a in sorted((spec.get("arrays") or {}).items(), key=lambda kv: int(kv[0], 16)):
         lo, n = int(key, 16), prod(a["dims"])
-        elem = _fold(fields, lo, a["size"], n)
+        elem = field_types(names, symbol, _fold(fields, lo, a["size"], n), key=f"fields_{key}")  # "fields_<hex offset>": element offsets
         f0 = elem.get(0)
         if len(elem) == 1 and f0 and f0["width"] == a["size"] and len(f0["widths"]) == 1 and a["size"] in (1, 2, 4, 8):
             # one field filling the record: an array of scalars
