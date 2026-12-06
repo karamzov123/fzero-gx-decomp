@@ -12,6 +12,8 @@
 #include "game/main_rel/effect_particle.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_lc.h"
+#include "mathutil_vec_dot_prod.h"
+#include "mathutil.h"
 
 typedef Vec3 Fn183D28Vec3;
 
@@ -965,21 +967,10 @@ typedef struct Effect694A4 {
     u32 mtx[12];
 } Effect694A4;
 
-static inline f32 dot694A4(f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz) {
-    f32 v = ax * bx;
-    v = __fmadds(ay, by, v);
-    v = __fmadds(az, bz, v);
-    return v;
-}
-
 static inline f32 clamp694A4(f32 x, f32 lo, f32 hi) {
     return x < lo ? lo : x > hi ? hi : x;
 }
 
-/* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 370 disassembly lines (effect_car/fn_1_680F8.c) */
-#pragma fp_contract off
-/* WARNING: compiler-diff device, not original code: opt_lifetimes off; removal changes 46 disassembly lines (effect_car/fn_1_680F8.c) */
-#pragma opt_lifetimes off
 void fn_1_694A4(s32 id, Vec694A4 *pos, Vec694A4 *up, f32 scale) {
     static const Vec694A4 zero = { 0.0f, 0.0f, 0.0f };
     Effect694A4 effect;
@@ -1025,46 +1016,40 @@ void fn_1_694A4(s32 id, Vec694A4 *pos, Vec694A4 *up, f32 scale) {
     effect.attr |= 0x10000;
     effect.offset = *pos;
     {
-        f32 s = 0.7f + 0.4f * (fn_1_584AC() / 32767.0f);
+        f32 s = 0.7f + (f32)(0.4f * (fn_1_584AC() / 32767.0f));
         Vec694A4 *t = &effect.tangent;
         t->x = vel.x * s;
         t->y = vel.y * s;
         t->z = vel.z * s;
     }
-    spread = 0.1f * lbl_8006D0B4(dot694A4(vel.x, vel.y, vel.z, vel.x, vel.y, vel.z));
-    effect.tangent.x += spread * (fn_1_584AC() / 32767.0f - 0.5f);
-    effect.tangent.y += spread * (fn_1_584AC() / 32767.0f - 0.5f);
-    effect.tangent.z += spread * (fn_1_584AC() / 32767.0f - 0.5f);
+    spread = 0.1f * lbl_8006D0B4(mathutil_sum_of_sq_3(vel.x, vel.y, vel.z));
+    effect.tangent.x += (f32)(spread * (fn_1_584AC() / 32767.0f - 0.5f));
+    effect.tangent.y += (f32)(spread * (fn_1_584AC() / 32767.0f - 0.5f));
+    effect.tangent.z += (f32)(spread * (fn_1_584AC() / 32767.0f - 0.5f));
     {
-        f32 tz, nz, ny, nx, ty, tx, d;
-        tx = effect.tangent.x;
-        ty = effect.tangent.y;
-        tz = effect.tangent.z;
-        d = tx * (nx = normal.x);
-        d = __fmadds(ty, ny = normal.y, d);
-        d = __fmadds(tz, nz = normal.z, d);
+        f32 d = mathutil_vec_dot_prod((Vec3 *)&effect.tangent, (Vec3 *)&normal);
         d = 23.0f - d;
-        effect.tangent.x = tx + d * nx;
-        effect.tangent.y = ty + d * ny;
-        effect.tangent.z = tz + d * nz;
+        effect.tangent.x = effect.tangent.x + (f32)(d * normal.x);
+        effect.tangent.y = effect.tangent.y + (f32)(d * normal.y);
+        effect.tangent.z = effect.tangent.z + (f32)(d * normal.z);
     }
     effect.position = carPos;
     effect.velocity.x = 1.5f * vel.x;
     effect.velocity.y = 1.5f * vel.y;
     effect.velocity.z = 1.5f * vel.z;
-    spread = 2.0 * lbl_8006D0B4(dot694A4(effect.velocity.x, effect.velocity.y, effect.velocity.z, effect.velocity.x, effect.velocity.y, effect.velocity.z));
-    effect.velocity.x += spread * (fn_1_584AC() / 32767.0f - 0.5f);
-    effect.velocity.y += spread * (fn_1_584AC() / 32767.0f - 0.5f);
-    effect.velocity.z += spread * (fn_1_584AC() / 32767.0f - 0.5f);
+    spread = 2.0 * lbl_8006D0B4(mathutil_sum_of_sq_3(effect.velocity.x, effect.velocity.y, effect.velocity.z));
+    effect.velocity.x += (f32)(spread * (fn_1_584AC() / 32767.0f - 0.5f));
+    effect.velocity.y += (f32)(spread * (fn_1_584AC() / 32767.0f - 0.5f));
+    effect.velocity.z += (f32)(spread * (fn_1_584AC() / 32767.0f - 0.5f));
     {
-        f32 shade = 0.8f + 0.2f * (fn_1_584AC() / 32767.0f);
+        f32 shade = 0.8f + (f32)(0.2f * (fn_1_584AC() / 32767.0f));
         effect.color.x = (255.0f * (0.5f * (1.0f + shade))) / 255.0f;
         effect.color.y = (85.0f * shade) / 255.0f;
         effect.color.z = 0.0f;
     }
-    effect.direction.x = normal.x + 0.4f * (fn_1_584AC() / 32767.0f - 0.5f);
-    effect.direction.y = normal.y + 0.4f * (fn_1_584AC() / 32767.0f - 0.5f);
-    effect.direction.z = normal.z + 0.4f * (fn_1_584AC() / 32767.0f - 0.5f);
+    effect.direction.x = normal.x + (f32)(0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
+    effect.direction.y = normal.y + (f32)(0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
+    effect.direction.z = normal.z + (f32)(0.4f * (fn_1_584AC() / 32767.0f - 0.5f));
     lbl_8006D668(&effect.direction);
     effect.lifetime = 24;
     fn_1_58F50(&effect);
@@ -1096,8 +1081,6 @@ void fn_1_694A4(s32 id, Vec694A4 *pos, Vec694A4 *up, f32 scale) {
         }
     }
 }
-#pragma opt_lifetimes reset
-#pragma fp_contract reset
 typedef struct fn_1_69BBC_EffectCar {
     u8 pad_00[0x1a];
     u16 field_1a;
