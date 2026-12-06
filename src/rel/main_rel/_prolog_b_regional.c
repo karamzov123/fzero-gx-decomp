@@ -299,7 +299,7 @@ void fn_1_3BDC(u32 arg0) {
 
 /* fzgx:begin fn_1_3C18 */
 /* Milliseconds elapsed since the tick stored in slot arg0. */
-u32 fn_1_3C18(s32 arg0) /* volatile: retail spills the slot index to the frame across OSGetTick */
+u32 fn_1_3C18(volatile s32 arg0) /* volatile: retail spills the slot index to the frame across OSGetTick */
 {
     return ((OSGetTick() - ((u32 *)(((u8 *)&lbl_1_bss_D7C)))[arg0]) * 8) / (OS_TIMER_CLOCK / 125000);
 }
