@@ -1831,6 +1831,8 @@ block_7:
 
 /* fzgx:begin fn_1_ABAC noprologue */
 #include "types.h"
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/camera.h"
 
@@ -1911,13 +1913,13 @@ void fn_1_ABAC(ABACObject *arg0) {
         if ((s8)controller != -1 && lbl_1_bss_960 != 10 && !fn_1_40BB4()) {
             if (fn_1_F2F34()) {
                 /* Volatile input flags are sampled separately for each direction. */
-                if (abac_increase(*(volatile u16 *)((u8 *)&lbl_1_bss_9F8.unk_10 + (s8)controller * 0x14)) ||
-                    abac_increase(((Obj_1_bss_9F8 *)((u8 *)&lbl_1_bss_9F8 + (s8)controller * 0x14))->unk_12)) {
+                if (abac_increase(*(volatile u16 *)((u8 *)&lbl_1_bss_9F8[0].repeat.buttons + (s8)controller * 0x14)) ||
+                    abac_increase(((GamePad *)((u8 *)&lbl_1_bss_9F8 + (s8)controller * 0x14))->repeat.analog)) {
                     value.value = value.value + 1;
                 }
                 /* Volatile input flags are sampled separately for each direction. */
-                if (abac_decrease(*(u16 *)((u8 *)&lbl_1_bss_9F8.unk_10 + (s8)controller * 0x14)) ||
-                    abac_decrease(((Obj_1_bss_9F8 *)((u8 *)&lbl_1_bss_9F8 + (s8)controller * 0x14))->unk_12)) {
+                if (abac_decrease(*(u16 *)((u8 *)&lbl_1_bss_9F8[0].repeat.buttons + (s8)controller * 0x14)) ||
+                    abac_decrease(((GamePad *)((u8 *)&lbl_1_bss_9F8 + (s8)controller * 0x14))->repeat.analog)) {
                     value.value = value.value - 1;
                 }
             } else {

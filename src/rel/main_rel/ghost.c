@@ -2457,19 +2457,6 @@ typedef struct {
 } Obj_1_bss_3BE0_Target;
 extern Obj_1_bss_3BE0_Target *lbl_1_bss_3BE0;
 
-// lbl_1_bss_9F8: .bss size 0x50, referenced by 67 functions, shape {'object': 304}
-typedef struct {
-    u16 unk_0;  // 25 loads, 0 stores
-    u16 unk_2;  // 35 loads, 0 stores
-    u8 pad_4[0x4];
-    u16 unk_8;  // 108 loads, 0 stores
-    u16 unk_A;  // 22 loads, 0 stores
-    u8 pad_C[0x4];
-    u16 unk_10;  // 56 loads, 0 stores
-    u16 unk_12;  // 53 loads, 0 stores
-    u8 pad_14[0x3C];
-} Obj_1_bss_9F8;
-extern Obj_1_bss_9F8 lbl_1_bss_9F8;
 
 // lbl_1_bss_7F0C0: .bss size 0x5360, referenced by 66 functions, shape {'object': 191}
 typedef struct {
@@ -4406,6 +4393,8 @@ int fn_1_EB85C(void) {
 /* fzgx:end fn_1_EB85C */
 
 /* fzgx:begin fn_1_EB8F4 noprologue */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/ghost.h"
@@ -4642,7 +4631,6 @@ typedef struct {
     u8 rest[38];
 } GhostRow;
 extern Obj_1_bss_8B3A0 lbl_1_bss_8B3A0;
-extern Obj_1_bss_9F8 lbl_1_bss_9F8;
 #define PF(p,o) ((p).floats[(o)/4])
 #define PW(p,o) ((p).words[(o)/4])
 #define PH(p,o) ((p).shorts[(o)/2])
@@ -4786,8 +4774,8 @@ void fn_1_EB8F4(void)
     }
     {
         u32 padB, padA;
-        if (((padA = lbl_1_bss_9F8.unk_10) & 1) || ((padB = lbl_1_bss_9F8.unk_12) & 1) ||
-            ((padA >> 1) & 1) || ((padB >> 1) & 1) || ((lbl_1_bss_9F8.unk_8 >> 9) & 1)) {
+        if (((padA = lbl_1_bss_9F8[0].repeat.buttons) & 1) || ((padB = lbl_1_bss_9F8[0].repeat.analog) & 1) ||
+            ((padA >> 1) & 1) || ((padB >> 1) & 1) || ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1)) {
             lbl_1_bss_7EA00 = 0;
             fn_1_F1D70();
             lbl_1_bss_7EA00__fzgx_offset_10 = 0;
@@ -4839,7 +4827,7 @@ void fn_1_EB8F4(void)
         fn_1_BFE20(0x265, 0x58, lbl_1_rodata_6BC8, lbl_1_rodata_6BCC,
             lbl_1_rodata_6BD4, (lbl_1_bss_7EA00__fzgx_offset_10) / (f32)count, lbl_1_rodata_6BD8 / count);
     }
-    if ((lbl_1_bss_9F8.unk_8 >> 10) & 1) {
+    if ((lbl_1_bss_9F8[0].pressed.buttons >> 10) & 1) {
         if (lbl_1_bss_7EA00 == 0 && hasStaff) {
             index = 0;
         } else {
@@ -4867,10 +4855,10 @@ void fn_1_EB8F4(void)
         }
         fn_1_F1ED0(marked);
     }
-    if (((lbl_1_bss_9F8.unk_10 >> 3) & 1) || ((lbl_1_bss_9F8.unk_12 >> 3) & 1)) {
+    if (((lbl_1_bss_9F8[0].repeat.buttons >> 3) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 3) & 1)) {
         fn_1_A2D84(0xA9011300);
         lbl_1_bss_7EA00 = (lbl_1_bss_7EA00 + count - 1) % count;
-    } else if (((lbl_1_bss_9F8.unk_10 >> 2) & 1) || ((lbl_1_bss_9F8.unk_12 >> 2) & 1)) {
+    } else if (((lbl_1_bss_9F8[0].repeat.buttons >> 2) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 2) & 1)) {
         fn_1_A2D84(0xA9011300);
         lbl_1_bss_7EA00 = (lbl_1_bss_7EA00 + count + 1) % count;
     }
@@ -8383,12 +8371,14 @@ void fn_1_EF978(void) {
 /* fzgx:end fn_1_EF978 */
 
 /* fzgx:begin fn_1_EF97C noprologue */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 void fn_1_EF97C(void) {
     u8 *base = lbl_1_data_3E358;
 
     fn_1_EE530();
 
-    if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+    if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
         *(s32 *)(base + 0x1D4) = 10;
     }
 

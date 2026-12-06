@@ -1926,6 +1926,8 @@ s16 fn_1_6B48(s32 index) {
 /* fzgx:end fn_1_6B48 */
 
 /* fzgx:begin fn_1_6BC0 noprologue */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 
 
 
@@ -1965,7 +1967,7 @@ void fn_1_6BC0(u32 lab_unused0, u32 lab_unused1, u32 lab_unused2) {
     if ((s8)state->unk_48 != 0) {
         return;
     }
-    change_camera(lbl_1_bss_9F8.unk_8, game_camera_entries);
+    change_camera(lbl_1_bss_9F8[0].pressed.buttons, game_camera_entries);
 }
 /* fzgx:end fn_1_6BC0 */
 

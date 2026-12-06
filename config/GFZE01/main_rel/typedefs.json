@@ -115,6 +115,9 @@
    "8": "GXColor"
   }
  },
+ "lbl_1_bss_9F8": {
+  "type": "GamePad[4]"
+ },
  "lbl_1_bss_8FD68": {
   "type": "f32[4][4]"
  }
