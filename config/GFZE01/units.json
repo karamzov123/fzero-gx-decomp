@@ -3699,29 +3699,11 @@
     "module": "customize",
     "source": "rel/customize/toolkit_b/fn_3_2C164.c",
     "symbols": [
-      "fn_3_2C164"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/customize/toolkit_b.c"
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/toolkit_b/fn_3_2C290.c",
-    "symbols": [
+      "fn_3_2C164",
       "fn_3_2C290"
     ],
     "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
+    "matching_for": ["GFZE01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-fp_contract",

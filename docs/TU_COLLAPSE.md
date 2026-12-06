@@ -2590,3 +2590,29 @@ sets are unchanged, and Ninja links the measured MWCC objects in each region.
 All three full builds passed 16/16 independent DTK hashes each; lint reported
 zero findings. USA code units fell from 966 to 960, and the affected pool maps
 have 90 fewer keys; this is not 90 retired remapping rules or new function matches.
+
+### Customize toolkit renderer declarations
+
+The 67,188-byte `customize/toolkit_b.c` container had 34 compiled objects at
+`3304db7da`. A whole-container MWCC probe exposed conflicting declarations of
+`fn_1_46B4`, `fn_3_149AC`, and other unused externs. Remove only declarations
+unused in their own blocks, and share the identical packet/color records rather
+than giving the combined compiler input two definitions of each type. Use the
+existing `void` definition of `fn_3_1C8D0` for its three callers: retail passes
+the same arguments and none of the calls consumes a return value. Do not
+change `toolkit.c`'s separate `fn_3_19F7C` thunk: its retail instructions forward
+incoming registers to `fn_3_149AC` without setting up a new argument list.
+
+Merge the contiguous `.text` range `0x2C164..0x2C73C` under GC/1.3.2 with
+`-fp_contract off`, retaining the two live pool bindings. The other compiled
+objects preserve their section payloads, symbol definitions and relocations.
+Fresh retail objdiff reports 41/41 USA toolkit functions and the same source
+coverage in Japan (2/2) and PAL (1/1). All three builds pass 16/16 independent
+DTK hashes and lint reports zero findings.
+
+The whole-container compile is still blocked by conflicting integer and pointer
+declarations of `fn_3_2B750`. The definition indexes six entries per message in
+`lbl_3_data_4648`, whose owner has 330 initialized pointers. The next source
+repair should reconcile that table and its consumers, not cast one prototype
+to match another. A 203-window recheck after declaration cleanup found no
+additional confirmed adjacent-group merge.
