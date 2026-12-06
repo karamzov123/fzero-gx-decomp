@@ -114370,12 +114370,12 @@ typedef struct IvSlot {
     IvTextList *unk_C;
 } IvSlot;
 /* the object each lbl_17_bss_D8 word points to */
-typedef struct IvEntry {
+typedef struct fn_17_50F0_IvEntry {
     u8 pad_0[0x88];
     u32 unk_88;
     u8 pad_8C[0xBC];
     IvSlot unk_148;
-} IvEntry;
+} fn_17_50F0_IvEntry;
 typedef struct IvBss60 {
     u32 unk_0;
     u8 pad_4[0x8];
@@ -114403,7 +114403,7 @@ u16 lbl_17_bss_58__fzgx_offset_4;
 IvBss60 lbl_17_bss_60;
 s16 lbl_17_bss_60__fzgx_offset_74;
 s16 lbl_17_bss_D6;
-IvEntry *lbl_17_bss_D8[8];
+fn_17_50F0_IvEntry *lbl_17_bss_D8[8];
 u8 lbl_17_bss_D8__fzgx_offset_20;
 u8 lbl_17_bss_FA__fzgx_offset_2[0x34];
 s32 lbl_17_bss_FA__fzgx_offset_36;
@@ -114519,7 +114519,7 @@ extern void **lbl_1_bss_6EAD0[];
 
 extern void camera_enable_flags(void);
 extern s16 fn_1_12CB04(s16);
-extern void fn_1_933D8(IvEntry *, IvSlot *, u16);
+extern void fn_1_933D8(fn_17_50F0_IvEntry *, IvSlot *, u16);
 extern void fn_8004BF0C(void *, s32);
 extern void ADXT_Stop(void *);
 extern void fn_1_97204(void *, const char *);
@@ -114527,7 +114527,7 @@ extern void fn_17_7098(IvBss60 *);
 extern void fn_17_71C0(IvBss60 *);
 
 /* steps slot->unk_0 by dir, wrapping at the table's count, and passes a change on to fn_1_933D8 */
-static inline void fn_17_50F0_cycle_slot(IvEntry *obj, IvSlot *slot, s32 dir) {
+static inline void fn_17_50F0_cycle_slot(fn_17_50F0_IvEntry *obj, IvSlot *slot, s32 dir) {
     u16 n = slot->unk_C->count;
     s32 next = slot->unk_0 + dir;
 
@@ -114538,7 +114538,7 @@ static inline void fn_17_50F0_cycle_slot(IvEntry *obj, IvSlot *slot, s32 dir) {
 }
 
 /* the same for an object's own slot; reading the table through obj first keeps retail's load order */
-static inline void fn_17_50F0_cycle(IvEntry *obj, s32 dir) {
+static inline void fn_17_50F0_cycle(fn_17_50F0_IvEntry *obj, s32 dir) {
     IvTextList *table = obj->unk_148.unk_C;
     IvSlot *slot = &obj->unk_148;
     u16 n = table->count;
@@ -114554,7 +114554,7 @@ void fn_17_50F0(void) {
     char buf[0x80];
     IvCamera *cam;
     fn_17_50F0_Buttons *buttons;
-    IvEntry *obj;
+    fn_17_50F0_IvEntry *obj;
     IvSlot *slot;
     char *name;
     s16 kind;
@@ -114771,7 +114771,7 @@ static inline IvColor fn_17_58E0_array_read(IvColor *array, fn_17_58E0_s32 index
 void fn_17_58E0(void) {
 
 IvColor yellow;
-IvEntry *entry;
+fn_17_50F0_IvEntry *entry;
 fn_17_58E0_s32 i;
 IvCamera *cam;
 const char *name;
@@ -128798,17 +128798,17 @@ void fn_17_5C24(void) {
 /* fzgx:begin fn_17_5FA8 noprologue */
 #include "types.h"
 
-typedef struct InterviewState {
+typedef struct fn_17_5FA8_InterviewState {
     u8 pad_00[0x84];
     s16 field_84;
     u8 pad_86[0x12];
     s16 field_98;
-} InterviewState;
+} fn_17_5FA8_InterviewState;
 
 typedef struct InterviewGlobals {
     s32 field_00;
     u8 pad_04[0x10];
-    InterviewState *field_14;
+    fn_17_5FA8_InterviewState *field_14;
 } InterviewGlobals;
 
 extern InterviewGlobals lbl_17_bss_60;
@@ -128819,7 +128819,7 @@ extern void fn_17_8C7C(s16 arg0);
 
 void fn_17_5FA8(void) {
     InterviewGlobals *globals = &lbl_17_bss_60;
-    InterviewState *state = globals->field_14;
+    fn_17_5FA8_InterviewState *state = globals->field_14;
 
     fn_17_60B4();
     if (globals->field_00 >= state->field_84 + 0x14a &&
@@ -129406,14 +129406,14 @@ struct InterviewObject {
     u8 field148[1];
 };
 
-typedef struct InterviewGlobals {
+typedef struct fn_17_6848_InterviewGlobals {
     InterviewObject *object0;
     u8 pad4[4];
     InterviewObject *object8;
     InterviewObject *objectC;
-} InterviewGlobals;
+} fn_17_6848_InterviewGlobals;
 
-extern InterviewGlobals lbl_17_bss_D8;
+extern fn_17_6848_InterviewGlobals lbl_17_bss_D8;
 extern u8 lbl_17_bss_1;
 extern const f32 lbl_17_rodata_20;
 
@@ -143506,10 +143506,10 @@ typedef struct InterviewText {
     u8 text[1];
 } InterviewText;
 
-typedef struct InterviewObject {
+typedef struct fn_17_6F30_InterviewObject {
     u8 pad0[0x14];
     InterviewText *text;
-} InterviewObject;
+} fn_17_6F30_InterviewObject;
 
 typedef struct InterviewCamera {
     u8 pad0[4];
@@ -143580,7 +143580,7 @@ extern void fn_1_97204(void *, const char *);
 extern int strcmp(const char *, const char *);
 extern void fn_8004BF0C(void *, s32);
 
-void fn_17_6F30(InterviewObject *object) {
+void fn_17_6F30(fn_17_6F30_InterviewObject *object) {
     InterviewText *text;
     u8 *value;
     u32 flags;
