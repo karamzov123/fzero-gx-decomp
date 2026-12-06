@@ -8928,6 +8928,9 @@ void fn_1_14083C(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, f32 arg5, f32
     fn_1_51678(&loc_8,loc_8.image,68,64,8,28);
     fn_1_4F734(&loc_8);
 }
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
 /* fzgx:end fn_1_14083C */
 
 /* fzgx:begin fn_1_140EE8 */
