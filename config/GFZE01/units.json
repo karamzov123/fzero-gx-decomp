@@ -9351,9 +9351,7 @@
     "source": "dol/data/lbl_8015D100.c",
     "symbols": [
       "lbl_8015D100",
-      "lbl_8015D180",
-      "lbl_8015D200",
-      "lbl_8015E880"
+      "lbl_8015D180"
     ],
     "status": "matching",
     "matching_for": [
