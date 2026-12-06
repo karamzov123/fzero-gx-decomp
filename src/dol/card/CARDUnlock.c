@@ -3,7 +3,6 @@
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSTime.h>
 
-
 DSPTaskInfo *DSPAddTask(DSPTaskInfo *task);
 
 extern CARDControl lbl_80177960[2];
@@ -58,14 +57,9 @@ static inline u32 exnor(u32 data, u32 lshift) {
     return w;
 }
 
-
-
-
 void InitCallback(void *_task);
 
 void DoneCallback(void *_task);
-
-
 
 u32 bitrev(u32 data) {
     u32 wk;
@@ -88,7 +82,6 @@ u32 bitrev(u32 data) {
     }
     return wk;
 }
-
 
 s32 ReadArrayUnlock(s32 chan, u32 address, void *buffer, s32 length, s32 use_full_address) {
     u8 command[5];
@@ -123,7 +116,6 @@ s32 ReadArrayUnlock(s32 chan, u32 address, void *buffer, s32 length, s32 use_ful
     }
     return 0;
 }
-
 
 s32 DummyLen(void) {
     u32 tick;
@@ -268,9 +260,6 @@ s32 __CARDUnlock(s32 chan, u8 flashID[12]) {
 u32 DSPCheckMailToDSP(void);
 void DSPSendMailToDSP(u32 mail);
 
-
-extern unsigned long int next;
-
 void InitCallback(void *_task) {
     s32 chan;
     CARDControl *card;
@@ -293,9 +282,6 @@ void InitCallback(void *_task) {
 }
 
 BOOL EXIProbe(s32 chan);
-
-
-
 
 void DoneCallback(void *_task) {
     u8 rbuf[64];

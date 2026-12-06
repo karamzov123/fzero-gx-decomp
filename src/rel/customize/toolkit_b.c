@@ -908,152 +908,14 @@ extern void fn_80077B04(f32 value);
 extern const f32 lbl_3_rodata_A68;
 extern void fn_3_2C290(fn_3_2C290_Arg *arg0);
 
-/* fzgx:begin fn_3_1C278 noprologue */
+/* fzgx:begin fn_3_1C278 */
 #include "rel/main_rel/selection_text.h"
-#include "types.h"
-#include "rel/customize/globals.h"
-#include "rel/customize/toolkit.h"
 
 
-extern u32 lbl_801A6410;
-extern const f32 lbl_3_rodata_740;
-extern void fn_3_1ABD8(void *arg0, s16 x1, s16 y1, s16 x2, s16 y2, u32 *value);
-extern void fn_3_1B130(void *, s16, s16, u32 *);
-extern void fn_3_1BA20(void *target, s16 x, s16 y, s16 z, s16 w, s32 *value);
-extern void fn_3_1BF08(void *, s16, s16, s16, s16, u32 *);
-extern u8 lbl_3_bss_A2458[8];
-extern void fn_3_BD98(void);
-extern void fn_3_BEF0(void);
-extern void fn_3_BE88(void);
-extern void fn_3_156A8(void);
-extern u8 lbl_1_bss_38460[0x54];
-extern u8 lbl_1_data_1E5C0[0x34];
-extern u32 lbl_1_rodata_26F8;
-extern u8 lbl_1_rodata_28B0[0x4];
-extern u32 lbl_3_rodata_744[9];
-extern f32 lbl_3_rodata_768[38];
-extern const f32 lbl_3_rodata_8F0;
-extern u32 lbl_801A66A0;
-extern u32 lbl_801A66A8;
-extern u8 lbl_801A66B4[0x4];
-extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern s32 fn_1_F8158(s32);
-extern s32 fn_1_F809C(s32);
-extern u8 lbl_3_data_3D50__fzgx_offset_0[];
-extern u8 lbl_3_data_3D5C__fzgx_offset_0[];
-extern u8 lbl_3_data_3D60__fzgx_offset_0[];
-extern u8 lbl_3_data_3D6C__fzgx_offset_0[];
-extern u8 lbl_3_data_3D74__fzgx_offset_0[];
-extern u8 lbl_3_data_3D7C__fzgx_offset_0[];
-extern u8 lbl_3_data_3D80__fzgx_offset_0[];
-extern u8 lbl_3_data_3D88__fzgx_offset_0[];
-extern u8 lbl_3_data_3D98__fzgx_offset_0[];
-extern u8 lbl_3_data_3DA0__fzgx_offset_0[];
-extern u8 lbl_3_data_3DB0__fzgx_offset_0[];
-extern u8 lbl_3_data_3DBC__fzgx_offset_0[];
-extern u8 lbl_3_data_3EBC__fzgx_offset_0[];
-extern u8 lbl_3_data_3ED4__fzgx_offset_0[];
-extern u8 lbl_3_data_3EF0__fzgx_offset_0[];
-extern u8 lbl_3_data_3F08__fzgx_offset_0[];
-extern u8 lbl_3_data_3F24__fzgx_offset_0[];
-extern u8 lbl_3_data_3F58__fzgx_offset_0[];
-extern u8 lbl_3_data_3F84__fzgx_offset_0[];
-extern u8 lbl_3_data_3FAC__fzgx_offset_0[];
-extern u8 lbl_3_data_3FBC__fzgx_offset_0[];
-extern u8 lbl_3_data_3FCC__fzgx_offset_0[];
-extern u8 lbl_3_data_3FDC__fzgx_offset_0[];
-extern u8 lbl_3_data_3FEC__fzgx_offset_0[];
-extern u8 lbl_3_data_3FFC__fzgx_offset_0[];
-extern u8 lbl_3_data_4010__fzgx_offset_0[];
-extern u8 lbl_3_data_4024__fzgx_offset_0[];
-extern u8 lbl_3_data_4030__fzgx_offset_0[];
-extern u8 lbl_3_data_403C__fzgx_offset_0[];
-extern u8 lbl_3_data_4050__fzgx_offset_0[];
-extern u8 lbl_3_data_407C__fzgx_offset_0[];
-extern u8 lbl_3_data_409C__fzgx_offset_0[];
-extern u8 lbl_3_data_40C0__fzgx_offset_0[];
-extern u8 lbl_3_data_40DC__fzgx_offset_0[];
-extern u8 lbl_3_data_4100__fzgx_offset_0[];
-extern u8 lbl_3_data_4130__fzgx_offset_0[];
-extern u8 lbl_3_data_4154__fzgx_offset_0[];
-extern u8 lbl_3_data_418C__fzgx_offset_0[];
-extern u8 lbl_3_data_41A8__fzgx_offset_0[];
-extern u8 lbl_3_data_41D8__fzgx_offset_0[];
-extern u8 lbl_3_data_41E0__fzgx_offset_0[];
-extern u8 lbl_3_data_41EC__fzgx_offset_0[];
-extern u8 lbl_3_data_41F4__fzgx_offset_0[];
-extern u8 lbl_3_data_41FC__fzgx_offset_0[];
-extern u8 lbl_3_data_4208__fzgx_offset_0[];
-extern u8 lbl_3_data_4218__fzgx_offset_0[];
-extern u8 lbl_3_data_4228__fzgx_offset_0[];
-extern u8 lbl_3_data_423C__fzgx_offset_0[];
-extern u8 lbl_3_data_424C__fzgx_offset_0[];
-extern u8 lbl_3_data_4260__fzgx_offset_0[];
-extern u8 lbl_3_data_4268__fzgx_offset_0[];
-extern u8 lbl_3_data_4270__fzgx_offset_0[];
-extern u8 lbl_3_data_4278__fzgx_offset_0[];
-extern u8 lbl_3_data_4284__fzgx_offset_0[];
-extern u8 lbl_3_data_428C__fzgx_offset_0[];
-extern u8 lbl_3_data_429C__fzgx_offset_0[];
-extern u8 lbl_3_data_42A4__fzgx_offset_0[];
-extern u8 lbl_3_data_42B0__fzgx_offset_0[];
-extern u8 lbl_3_data_42B8__fzgx_offset_0[];
-extern u8 lbl_3_data_42C0__fzgx_offset_0[];
-extern u8 lbl_3_data_42CC__fzgx_offset_0[];
-extern u8 lbl_3_data_42D4__fzgx_offset_0[];
-extern u8 lbl_3_data_42DC__fzgx_offset_0[];
-extern u8 lbl_3_data_42E8__fzgx_offset_0[];
-extern u8 lbl_3_data_42F0__fzgx_offset_0[];
-extern u8 lbl_3_data_42F8__fzgx_offset_0[];
-extern u8 lbl_3_data_4304__fzgx_offset_0[];
-extern u8 lbl_3_data_4308__fzgx_offset_0[];
-extern u8 lbl_3_data_430C__fzgx_offset_0[];
-extern u8 lbl_3_data_4310__fzgx_offset_0[];
-extern u8 lbl_3_data_4320__fzgx_offset_0[];
-extern u8 lbl_3_data_4340__fzgx_offset_0[];
-extern u8 lbl_3_data_4350__fzgx_offset_0[];
-extern u8 lbl_3_data_436C__fzgx_offset_0[];
-extern u8 lbl_3_data_4378__fzgx_offset_0[];
-extern u8 lbl_3_data_4394__fzgx_offset_0[];
-extern u8 lbl_3_data_43A0__fzgx_offset_0[];
-extern u8 lbl_3_data_43BC__fzgx_offset_0[];
-extern u8 lbl_3_data_43E4__fzgx_offset_0[];
-extern u8 lbl_3_data_4408__fzgx_offset_0[];
-extern u8 lbl_3_data_4440__fzgx_offset_0[];
-extern u8 lbl_3_data_4470__fzgx_offset_0[];
-extern u8 lbl_3_data_4488__fzgx_offset_0[];
-extern u8 lbl_3_data_44A8__fzgx_offset_0[];
-extern u8 lbl_3_data_44C8__fzgx_offset_0[];
-extern u8 lbl_3_data_44EC__fzgx_offset_0[];
-extern u8 lbl_3_data_44F4__fzgx_offset_0[];
-extern u8 lbl_3_data_4500__fzgx_offset_0[];
-extern u8 lbl_3_data_4510__fzgx_offset_0[];
-extern u8 lbl_3_data_4524__fzgx_offset_0[];
-extern u8 lbl_3_data_4530__fzgx_offset_0[];
-extern u8 lbl_3_data_4540__fzgx_offset_0[];
-extern u8 lbl_3_data_4564__fzgx_offset_0[];
-extern u8 lbl_3_data_4590__fzgx_offset_0[];
-extern u8 lbl_3_data_45A4__fzgx_offset_0[];
-extern u8 lbl_3_data_45C0__fzgx_offset_0[];
-extern u8 lbl_3_data_45D0__fzgx_offset_0[];
-extern u8 lbl_3_data_45DC__fzgx_offset_0[];
-extern u8 lbl_3_data_45F0__fzgx_offset_0[];
-extern u8 lbl_3_data_460C__fzgx_offset_0[];
-extern u8 lbl_3_data_4630__fzgx_offset_0[];
-extern u8 lbl_3_data_463C__fzgx_offset_0[];
-extern s32 fn_1_F965C(s16);
-extern s32 fn_1_F9028(s16);
-extern char *fn_1_F8E30(s16, s16, char *);
-extern s16 lbl_1_bss_962;
-extern u32 strlen(const char *);
-extern f32 fn_1_4B040(const char *);
-extern s16 lbl_3_bss_20844;
 
-#include "font.h"
 
 /* Sprite packet as used here: the word at 0x50 carries the colour pointer. */
-#include "rel/customize/toolkit_render.h"
 
 /* 16-byte records of lbl_3_bss_6D8C0, viewed from their field at +8. */
 typedef struct {
@@ -1063,27 +925,7 @@ typedef struct {
 
 
 
-#include "rel/customize/data/lbl_3_data_4648.h"
-extern void fn_1_49410(void);
-extern void fn_1_495FC(void);
-extern void fn_1_495B0(u32);
-extern void fn_1_4965C(u8);
-extern void fn_1_495C8(u8);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_4954C(f32);
-extern void fn_1_495A0(f32);
-extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
-extern void fn_1_494DC(s16);
-extern void fn_1_4962C(void);
 extern s16 fn_1_14EF40(s16, s16, s16);
-extern void fn_1_14F6F8(s16, s16, s16, char *);
-extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, FontVertexCallback);
-extern void fn_1_51914(const FontDrawPacket *);
-extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
-extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
-extern void fn_1_51990(FontDrawPacket *);
-extern u32 fn_1_13EF64(u32, u32, u32, char *, u32, FontColor *, void *, f32);
 
 #pragma section code_type ".fzgxpool"
 /* Literals the TU pooled before this function (retail lbl_3_rodata_768 +0x0..+0x18). */
@@ -1254,164 +1096,16 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
 }
 /* fzgx:end fn_3_1C278 */
 
-/* fzgx:begin fn_3_1C8D0 noprologue */
+/* fzgx:begin fn_3_1C8D0 */
 #include "rel/main_rel/burner.h"
 #include "rel/main_rel/car_name.h"
 #include "rel/main_rel/selection_text.h"
-#include "types.h"
-#include "rel/customize/toolkit_render.h"
-#include "rel/customize/globals.h"
-#include "rel/customize/toolkit.h"
 
 
-extern u32 lbl_801A6410;
-extern const f32 lbl_3_rodata_740;
-extern void fn_3_1ABD8(void *arg0, s16 x1, s16 y1, s16 x2, s16 y2, u32 *value);
-extern void fn_3_1B130(void *, s16, s16, u32 *);
-extern void fn_3_1BA20(void *target, s16 x, s16 y, s16 z, s16 w, s32 *value);
-extern void fn_3_1BF08(void *, s16, s16, s16, s16, u32 *);
-extern u8 lbl_3_bss_A2458[8];
-extern void fn_3_BD98(void);
-extern void fn_3_BEF0(void);
-extern void fn_3_BE88(void);
-extern void fn_3_156A8(void);
-extern u8 lbl_1_bss_38460[0x54];
-extern u8 lbl_1_data_1E5C0[0x34];
-extern u32 lbl_1_rodata_26F8;
-extern u8 lbl_1_rodata_28B0[0x4];
-extern u32 lbl_3_rodata_744[9];
-extern f32 lbl_3_rodata_768[38];
-extern const f32 lbl_3_rodata_8F0;
-extern u32 lbl_801A66A0;
-extern u32 lbl_801A66A8;
-extern u8 lbl_801A66B4[0x4];
-extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern s32 fn_1_F8158(s32);
-extern s32 fn_1_F809C(s32);
-extern u8 lbl_3_data_3D50__fzgx_offset_0[];
-extern u8 lbl_3_data_3D5C__fzgx_offset_0[];
-extern u8 lbl_3_data_3D60__fzgx_offset_0[];
-extern u8 lbl_3_data_3D6C__fzgx_offset_0[];
-extern u8 lbl_3_data_3D74__fzgx_offset_0[];
-extern u8 lbl_3_data_3D7C__fzgx_offset_0[];
-extern u8 lbl_3_data_3D80__fzgx_offset_0[];
-extern u8 lbl_3_data_3D88__fzgx_offset_0[];
-extern u8 lbl_3_data_3D98__fzgx_offset_0[];
-extern u8 lbl_3_data_3DA0__fzgx_offset_0[];
-extern u8 lbl_3_data_3DB0__fzgx_offset_0[];
-extern u8 lbl_3_data_3DBC__fzgx_offset_0[];
-extern u8 lbl_3_data_3EBC__fzgx_offset_0[];
-extern u8 lbl_3_data_3ED4__fzgx_offset_0[];
-extern u8 lbl_3_data_3EF0__fzgx_offset_0[];
-extern u8 lbl_3_data_3F08__fzgx_offset_0[];
-extern u8 lbl_3_data_3F24__fzgx_offset_0[];
-extern u8 lbl_3_data_3F58__fzgx_offset_0[];
-extern u8 lbl_3_data_3F84__fzgx_offset_0[];
-extern u8 lbl_3_data_3FAC__fzgx_offset_0[];
-extern u8 lbl_3_data_3FBC__fzgx_offset_0[];
-extern u8 lbl_3_data_3FCC__fzgx_offset_0[];
-extern u8 lbl_3_data_3FDC__fzgx_offset_0[];
-extern u8 lbl_3_data_3FEC__fzgx_offset_0[];
-extern u8 lbl_3_data_3FFC__fzgx_offset_0[];
-extern u8 lbl_3_data_4010__fzgx_offset_0[];
-extern u8 lbl_3_data_4024__fzgx_offset_0[];
-extern u8 lbl_3_data_4030__fzgx_offset_0[];
-extern u8 lbl_3_data_403C__fzgx_offset_0[];
-extern u8 lbl_3_data_4050__fzgx_offset_0[];
-extern u8 lbl_3_data_407C__fzgx_offset_0[];
-extern u8 lbl_3_data_409C__fzgx_offset_0[];
-extern u8 lbl_3_data_40C0__fzgx_offset_0[];
-extern u8 lbl_3_data_40DC__fzgx_offset_0[];
-extern u8 lbl_3_data_4100__fzgx_offset_0[];
-extern u8 lbl_3_data_4130__fzgx_offset_0[];
-extern u8 lbl_3_data_4154__fzgx_offset_0[];
-extern u8 lbl_3_data_418C__fzgx_offset_0[];
-extern u8 lbl_3_data_41A8__fzgx_offset_0[];
-extern u8 lbl_3_data_41D8__fzgx_offset_0[];
-extern u8 lbl_3_data_41E0__fzgx_offset_0[];
-extern u8 lbl_3_data_41EC__fzgx_offset_0[];
-extern u8 lbl_3_data_41F4__fzgx_offset_0[];
-extern u8 lbl_3_data_41FC__fzgx_offset_0[];
-extern u8 lbl_3_data_4208__fzgx_offset_0[];
-extern u8 lbl_3_data_4218__fzgx_offset_0[];
-extern u8 lbl_3_data_4228__fzgx_offset_0[];
-extern u8 lbl_3_data_423C__fzgx_offset_0[];
-extern u8 lbl_3_data_424C__fzgx_offset_0[];
-extern u8 lbl_3_data_4260__fzgx_offset_0[];
-extern u8 lbl_3_data_4268__fzgx_offset_0[];
-extern u8 lbl_3_data_4270__fzgx_offset_0[];
-extern u8 lbl_3_data_4278__fzgx_offset_0[];
-extern u8 lbl_3_data_4284__fzgx_offset_0[];
-extern u8 lbl_3_data_428C__fzgx_offset_0[];
-extern u8 lbl_3_data_429C__fzgx_offset_0[];
-extern u8 lbl_3_data_42A4__fzgx_offset_0[];
-extern u8 lbl_3_data_42B0__fzgx_offset_0[];
-extern u8 lbl_3_data_42B8__fzgx_offset_0[];
-extern u8 lbl_3_data_42C0__fzgx_offset_0[];
-extern u8 lbl_3_data_42CC__fzgx_offset_0[];
-extern u8 lbl_3_data_42D4__fzgx_offset_0[];
-extern u8 lbl_3_data_42DC__fzgx_offset_0[];
-extern u8 lbl_3_data_42E8__fzgx_offset_0[];
-extern u8 lbl_3_data_42F0__fzgx_offset_0[];
-extern u8 lbl_3_data_42F8__fzgx_offset_0[];
-extern u8 lbl_3_data_4304__fzgx_offset_0[];
-extern u8 lbl_3_data_4308__fzgx_offset_0[];
-extern u8 lbl_3_data_430C__fzgx_offset_0[];
-extern u8 lbl_3_data_4310__fzgx_offset_0[];
-extern u8 lbl_3_data_4320__fzgx_offset_0[];
-extern u8 lbl_3_data_4340__fzgx_offset_0[];
-extern u8 lbl_3_data_4350__fzgx_offset_0[];
-extern u8 lbl_3_data_436C__fzgx_offset_0[];
-extern u8 lbl_3_data_4378__fzgx_offset_0[];
-extern u8 lbl_3_data_4394__fzgx_offset_0[];
-extern u8 lbl_3_data_43A0__fzgx_offset_0[];
-extern u8 lbl_3_data_43BC__fzgx_offset_0[];
-extern u8 lbl_3_data_43E4__fzgx_offset_0[];
-extern u8 lbl_3_data_4408__fzgx_offset_0[];
-extern u8 lbl_3_data_4440__fzgx_offset_0[];
-extern u8 lbl_3_data_4470__fzgx_offset_0[];
-extern u8 lbl_3_data_4488__fzgx_offset_0[];
-extern u8 lbl_3_data_44A8__fzgx_offset_0[];
-extern u8 lbl_3_data_44C8__fzgx_offset_0[];
-extern u8 lbl_3_data_44EC__fzgx_offset_0[];
-extern u8 lbl_3_data_44F4__fzgx_offset_0[];
-extern u8 lbl_3_data_4500__fzgx_offset_0[];
-extern u8 lbl_3_data_4510__fzgx_offset_0[];
-extern u8 lbl_3_data_4524__fzgx_offset_0[];
-extern u8 lbl_3_data_4530__fzgx_offset_0[];
-extern u8 lbl_3_data_4540__fzgx_offset_0[];
-extern u8 lbl_3_data_4564__fzgx_offset_0[];
-extern u8 lbl_3_data_4590__fzgx_offset_0[];
-extern u8 lbl_3_data_45A4__fzgx_offset_0[];
-extern u8 lbl_3_data_45C0__fzgx_offset_0[];
-extern u8 lbl_3_data_45D0__fzgx_offset_0[];
-extern u8 lbl_3_data_45DC__fzgx_offset_0[];
-extern u8 lbl_3_data_45F0__fzgx_offset_0[];
-extern u8 lbl_3_data_460C__fzgx_offset_0[];
-extern u8 lbl_3_data_4630__fzgx_offset_0[];
-extern u8 lbl_3_data_463C__fzgx_offset_0[];
-extern s32 fn_1_F965C(s16);
-extern s32 fn_1_F9028(s16);
-extern char *fn_1_F8E30(s16, s16, char *);
-extern s16 lbl_1_bss_962;
-extern u32 strlen(const char *);
-extern f32 fn_1_4B040(const char *);
-extern s16 lbl_3_bss_20844;
 
-#include "font.h"
 
-extern u32 lbl_801A6410;
-extern const f32 lbl_3_rodata_740;
-extern void fn_3_1ABD8(void *arg0, s16 x1, s16 y1, s16 x2, s16 y2, u32 *value);
-extern void fn_3_1B130(void *, s16, s16, u32 *);
-extern void fn_3_1BA20(void *target, s16 x, s16 y, s16 z, s16 w, s32 *value);
-extern void fn_3_1BF08(void *, s16, s16, s16, s16, u32 *);
 
-extern void fn_3_BD98(void);
-extern void fn_3_BEF0(void);
-extern void fn_3_BE88(void);
-extern void fn_3_156A8(void);
 
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fn_3_1C8D0_fzgx_pool_prime1(void) {
@@ -1465,28 +1159,7 @@ typedef struct {
 } fn_3_1C8D0_Fn3_1C278_Entry;
 
 
-#include "rel/customize/data/lbl_3_data_4648.h"
-extern void fn_1_49410(void);
-extern void fn_1_495FC(void);
-extern void fn_1_495B0(u32);
-extern void fn_1_4965C(u8);
-extern void fn_1_495C8(u8);
-extern void fn_1_4955C(f32, f32);
-extern void fn_1_496FC(f32, f32);
-extern void fn_1_4954C(f32);
-extern void fn_1_495A0(f32);
-extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
-extern void fn_1_494DC(s16);
-extern void fn_1_4962C(void);
-extern void fn_1_14F6F8(s16, s16, s16, char *);
-extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, FontVertexCallback);
-extern void fn_1_51914(const FontDrawPacket *);
-extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
-extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
-extern void fn_1_51990(FontDrawPacket *);
-extern u32 fn_1_13EF64(u32, u32, u32, char *, u32, FontColor *, void *, f32);
 
-extern void fn_80008BA8(void *, void *, u32);
 
 #define SWAP_KIND(v) \
     switch (v) { \
@@ -11643,148 +11316,9 @@ void fn_3_28EBC(s16 arg0, s16 arg1, s16 arg2, u32 arg3, s16 arg4, s16 arg5, u32 
 }
 /* fzgx:end fn_3_28EBC */
 
-/* fzgx:begin fn_3_29508 noprologue */
-#include "types.h"
-#include "rel/customize/globals.h"
-#include "rel/customize/toolkit.h"
-
-
-extern u32 lbl_801A6410;
-extern const f32 lbl_3_rodata_740;
-extern void fn_3_1ABD8(void *arg0, s16 x1, s16 y1, s16 x2, s16 y2, u32 *value);
-extern void fn_3_1B130(void *, s16, s16, u32 *);
-extern void fn_3_1BA20(void *target, s16 x, s16 y, s16 z, s16 w, s32 *value);
-extern void fn_3_1BF08(void *, s16, s16, s16, s16, u32 *);
-extern u8 lbl_3_bss_A2458[8];
-extern void fn_3_BD98(void);
-extern void fn_3_BEF0(void);
-extern void fn_3_BE88(void);
-extern void fn_3_156A8(void);
-extern u8 lbl_1_bss_38460[0x54];
-extern u8 lbl_1_data_1E5C0[0x34];
-extern u32 lbl_1_rodata_26F8;
-extern u8 lbl_1_rodata_28B0[0x4];
-extern u32 lbl_3_rodata_744[9];
-extern f32 lbl_3_rodata_768[38];
-extern const f32 lbl_3_rodata_8F0;
-extern u32 lbl_801A66A0;
-extern u32 lbl_801A66A8;
-extern u8 lbl_801A66B4[0x4];
-extern u32 lbl_801A6D00;
+/* fzgx:begin fn_3_29508 */
 extern s32 lbl_1_data_416B8[][3];
-extern s32 fn_1_F8158(s32);
-extern s32 fn_1_F809C(s32);
-extern u8 lbl_3_data_3D50__fzgx_offset_0[];
-extern u8 lbl_3_data_3D5C__fzgx_offset_0[];
-extern u8 lbl_3_data_3D60__fzgx_offset_0[];
-extern u8 lbl_3_data_3D6C__fzgx_offset_0[];
-extern u8 lbl_3_data_3D74__fzgx_offset_0[];
-extern u8 lbl_3_data_3D7C__fzgx_offset_0[];
-extern u8 lbl_3_data_3D80__fzgx_offset_0[];
-extern u8 lbl_3_data_3D88__fzgx_offset_0[];
-extern u8 lbl_3_data_3D98__fzgx_offset_0[];
-extern u8 lbl_3_data_3DA0__fzgx_offset_0[];
-extern u8 lbl_3_data_3DB0__fzgx_offset_0[];
-extern u8 lbl_3_data_3DBC__fzgx_offset_0[];
-extern u8 lbl_3_data_3EBC__fzgx_offset_0[];
-extern u8 lbl_3_data_3ED4__fzgx_offset_0[];
-extern u8 lbl_3_data_3EF0__fzgx_offset_0[];
-extern u8 lbl_3_data_3F08__fzgx_offset_0[];
-extern u8 lbl_3_data_3F24__fzgx_offset_0[];
-extern u8 lbl_3_data_3F58__fzgx_offset_0[];
-extern u8 lbl_3_data_3F84__fzgx_offset_0[];
-extern u8 lbl_3_data_3FAC__fzgx_offset_0[];
-extern u8 lbl_3_data_3FBC__fzgx_offset_0[];
-extern u8 lbl_3_data_3FCC__fzgx_offset_0[];
-extern u8 lbl_3_data_3FDC__fzgx_offset_0[];
-extern u8 lbl_3_data_3FEC__fzgx_offset_0[];
-extern u8 lbl_3_data_3FFC__fzgx_offset_0[];
-extern u8 lbl_3_data_4010__fzgx_offset_0[];
-extern u8 lbl_3_data_4024__fzgx_offset_0[];
-extern u8 lbl_3_data_4030__fzgx_offset_0[];
-extern u8 lbl_3_data_403C__fzgx_offset_0[];
-extern u8 lbl_3_data_4050__fzgx_offset_0[];
-extern u8 lbl_3_data_407C__fzgx_offset_0[];
-extern u8 lbl_3_data_409C__fzgx_offset_0[];
-extern u8 lbl_3_data_40C0__fzgx_offset_0[];
-extern u8 lbl_3_data_40DC__fzgx_offset_0[];
-extern u8 lbl_3_data_4100__fzgx_offset_0[];
-extern u8 lbl_3_data_4130__fzgx_offset_0[];
-extern u8 lbl_3_data_4154__fzgx_offset_0[];
-extern u8 lbl_3_data_418C__fzgx_offset_0[];
-extern u8 lbl_3_data_41A8__fzgx_offset_0[];
-extern u8 lbl_3_data_41D8__fzgx_offset_0[];
-extern u8 lbl_3_data_41E0__fzgx_offset_0[];
-extern u8 lbl_3_data_41EC__fzgx_offset_0[];
-extern u8 lbl_3_data_41F4__fzgx_offset_0[];
-extern u8 lbl_3_data_41FC__fzgx_offset_0[];
-extern u8 lbl_3_data_4208__fzgx_offset_0[];
-extern u8 lbl_3_data_4218__fzgx_offset_0[];
-extern u8 lbl_3_data_4228__fzgx_offset_0[];
-extern u8 lbl_3_data_423C__fzgx_offset_0[];
-extern u8 lbl_3_data_424C__fzgx_offset_0[];
-extern u8 lbl_3_data_4260__fzgx_offset_0[];
-extern u8 lbl_3_data_4268__fzgx_offset_0[];
-extern u8 lbl_3_data_4270__fzgx_offset_0[];
-extern u8 lbl_3_data_4278__fzgx_offset_0[];
-extern u8 lbl_3_data_4284__fzgx_offset_0[];
-extern u8 lbl_3_data_428C__fzgx_offset_0[];
-extern u8 lbl_3_data_429C__fzgx_offset_0[];
-extern u8 lbl_3_data_42A4__fzgx_offset_0[];
-extern u8 lbl_3_data_42B0__fzgx_offset_0[];
-extern u8 lbl_3_data_42B8__fzgx_offset_0[];
-extern u8 lbl_3_data_42C0__fzgx_offset_0[];
-extern u8 lbl_3_data_42CC__fzgx_offset_0[];
-extern u8 lbl_3_data_42D4__fzgx_offset_0[];
-extern u8 lbl_3_data_42DC__fzgx_offset_0[];
-extern u8 lbl_3_data_42E8__fzgx_offset_0[];
-extern u8 lbl_3_data_42F0__fzgx_offset_0[];
-extern u8 lbl_3_data_42F8__fzgx_offset_0[];
-extern u8 lbl_3_data_4304__fzgx_offset_0[];
-extern u8 lbl_3_data_4308__fzgx_offset_0[];
-extern u8 lbl_3_data_430C__fzgx_offset_0[];
-extern u8 lbl_3_data_4310__fzgx_offset_0[];
-extern u8 lbl_3_data_4320__fzgx_offset_0[];
-extern u8 lbl_3_data_4340__fzgx_offset_0[];
-extern u8 lbl_3_data_4350__fzgx_offset_0[];
-extern u8 lbl_3_data_436C__fzgx_offset_0[];
-extern u8 lbl_3_data_4378__fzgx_offset_0[];
-extern u8 lbl_3_data_4394__fzgx_offset_0[];
-extern u8 lbl_3_data_43A0__fzgx_offset_0[];
-extern u8 lbl_3_data_43BC__fzgx_offset_0[];
-extern u8 lbl_3_data_43E4__fzgx_offset_0[];
-extern u8 lbl_3_data_4408__fzgx_offset_0[];
-extern u8 lbl_3_data_4440__fzgx_offset_0[];
-extern u8 lbl_3_data_4470__fzgx_offset_0[];
-extern u8 lbl_3_data_4488__fzgx_offset_0[];
-extern u8 lbl_3_data_44A8__fzgx_offset_0[];
-extern u8 lbl_3_data_44C8__fzgx_offset_0[];
-extern u8 lbl_3_data_44EC__fzgx_offset_0[];
-extern u8 lbl_3_data_44F4__fzgx_offset_0[];
-extern u8 lbl_3_data_4500__fzgx_offset_0[];
-extern u8 lbl_3_data_4510__fzgx_offset_0[];
-extern u8 lbl_3_data_4524__fzgx_offset_0[];
-extern u8 lbl_3_data_4530__fzgx_offset_0[];
-extern u8 lbl_3_data_4540__fzgx_offset_0[];
-extern u8 lbl_3_data_4564__fzgx_offset_0[];
-extern u8 lbl_3_data_4590__fzgx_offset_0[];
-extern u8 lbl_3_data_45A4__fzgx_offset_0[];
-extern u8 lbl_3_data_45C0__fzgx_offset_0[];
-extern u8 lbl_3_data_45D0__fzgx_offset_0[];
-extern u8 lbl_3_data_45DC__fzgx_offset_0[];
-extern u8 lbl_3_data_45F0__fzgx_offset_0[];
-extern u8 lbl_3_data_460C__fzgx_offset_0[];
-extern u8 lbl_3_data_4630__fzgx_offset_0[];
-extern u8 lbl_3_data_463C__fzgx_offset_0[];
-extern s32 fn_1_F965C(s16);
-extern s32 fn_1_F9028(s16);
-extern char *fn_1_F8E30(s16, s16, char *);
-extern s16 lbl_1_bss_962;
-extern u32 strlen(const char *);
-extern f32 fn_1_4B040(const char *);
-extern s16 lbl_3_bss_20844;
 
-#include "font.h"
 
 #pragma section code_type ".fzgxpool"
 static const u32 fn_3_29508_fzgx_pool_table1[22] = {0x3F333333, 0xFFFFFF00, 0xFFFF0000, 0xFF000000, 0x0000FF00, 0xFFF200FF, 0xFFFF0000, 0x3EEAAAAB, 0x438E0000, 0x43A48000, 0x42C80000, 0x3F6AAAAB, 0x43B40000, 0x3F0AAAAB, 0x43DC8000, 0x43A60000, 0x43AC8000, 0x43B30000, 0x3EF99999, 0x43C58000, 0x43A58000, 0x43B38000};  /* fzgx-allow: A1 retail pool bytes */
@@ -11883,25 +11417,8 @@ typedef struct { f32 x, y, z; } fn_3_29508_Vec;
 struct fn_3_29508_Copy88 { u32 a[22]; };
 
 
-extern u16 fn_1_A5DB0(void);
-extern u32 fn_1_8D5F0(s16);
-extern s32 fn_1_F7BE4(s16);
 struct fn_3_29508_Arg0 { u32 unk_0, unk_4, unk_8; };
-extern s32 fn_3_20748(struct fn_3_29508_Arg0 *);
-extern u32 fn_1_8D3F8(void *, void *, void *, void *);
-extern void fn_1_133DBC(void *);
-extern void fn_1_134AD4(void);
-extern u32 fn_1_13ABA8(u32);
-#include "rel/customize/data/lbl_3_data_4648.h"
-extern void fn_1_138120(void *);
-extern int fn_1_4F734(FontDrawPacket *);
-extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
-extern void fn_3_7A08(s16 *, s16 *, int);
-extern f32 lbl_8006D188(u32);
 /* the definition types these u32 but casts each to s16 (all but arg6); retail passes y unextended until the call */
-extern void fn_3_28EBC(s16, s16, s16, s16, s16, s16, u32, s16, s16);
-extern void fn_3_28378(s16, s16, s16, s32);
-#include "rel/customize/toolkit_render.h"
 
 static inline void fn_3_29508_SetViewport(s16 x, s16 y, s16 w, s16 h) {
     lbl_3_bss_A2460.unk_4 = w;

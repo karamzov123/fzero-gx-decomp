@@ -117,14 +117,6 @@ typedef struct {
 
 
 
-struct fn_1_DD890_lbl_801A66A0 {
-    u32 unk_0;
-};
-
-
-
-
-
 typedef struct {
     f32 x, y, z, w;
 } DE4B0Quat;
@@ -154,7 +146,7 @@ extern void fn_80072558(void);
 extern void fn_1_57810(u32, void *, void *);
 extern void lbl_8006D784(void *);
 extern void lbl_8006DBAC(void *);
-extern void lbl_8006DFE8(void *);
+extern void lbl_8006DFE8(const void *);
 extern void fn_1_DDF80(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 side_scale);
 extern void fn_1_56298(f32 r, f32 g, f32 b, f32 a);
 extern f32 lbl_8006D0B4(f32 value);
@@ -179,8 +171,8 @@ extern void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Vec3 *arg3);
 extern s32 fn_1_54F5C(void *arg0, f32 arg1, f32 arg2);
 extern void fn_1_553C4(void *value, void *arg);
 extern void fn_1_A8DD4(const char *format, ...);
-extern void fn_1_E50F0(void *base, void *arg);
-extern void fn_1_E5164(void *arg0, void *arg1);
+extern void fn_1_E50F0(void *base, Cb arg);
+extern void fn_1_E5164(void *arg0, Cb arg1);
 extern void fn_1_E52F8(void *, void (*)(const char *, ...));
 extern f32 lbl_8006D534(Vec3 *a, Vec3 *b);
 extern void lbl_8006D5F0(Vec3 *a, Vec3 *out, f32 scale);
@@ -272,7 +264,7 @@ extern void fn_1_1596DC(int index);
 extern void fn_1_484CC(s32 index);
 extern void fn_1_12EF80(s16 value, s16 *row, s16 *column);
 extern void fn_1_9C724(void);
-extern void fn_1_DD890();
+extern void fn_1_DD890(PhysObj *);
 extern void fn_1_9CC40(void);
 extern const LocalStruct lbl_1_rodata_26F8;
 extern s8 fn_1_A5DC4(void);
@@ -698,16 +690,7 @@ void fn_1_DD4DC(PhysObj *obj) {
 }
 /* fzgx:end fn_1_DD4DC */
 
-/* fzgx:begin fn_1_DD890 noprologue */
-#include "ppc_intrinsics.h"
-#include "mathutil_lc.h"
-#include "types.h"
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/car_test.h"
-#include "types.h"
-#include "rel/main_rel/bg_for.h"
-
+/* fzgx:begin fn_1_DD890 */
 /* begin game/vec3.h (deltawave784/fzgx, CC0) */
 #ifndef GAME_VEC3_H
 #define GAME_VEC3_H
@@ -717,15 +700,9 @@ void fn_1_DD4DC(PhysObj *obj) {
 // stcoli). Hand-owned (librarian).
 
 
-typedef struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
 
-typedef struct Vec3f {
-    f32 x, y, z;
-} Vec3f;
+
+
 
 #endif  // GAME_VEC3_H
 
@@ -733,37 +710,8 @@ typedef struct Vec3f {
 
 
 
-struct fn_1_DD890_lbl_801A66A0 {
-    u32 unk_0;
-};
 
-extern void fn_1_56298(f32, f32, f32, f32);
-extern f32 fn_1_E5734(PhysObj *);
 
-extern struct fn_1_DD890_lbl_801A66A0 lbl_801A66A0[1];
-#define lbl_801A66A0 (lbl_801A66A0[0])
-
-extern void lbl_8006DFE8(const void *);
-extern void lbl_8006DBAC(void *);
-extern void lbl_8006DB74(void *);
-extern void fn_1_9BBE4(void *, u32, u32, Vec3 *);
-extern void mathutil_mtxA_rotate_y(s32);
-extern void mathutil_mtxA_rotate_x(s32);
-extern void mathutil_mtxA_rotate_z(s32);
-extern s32 fn_1_54F5C(void *, f32, f32);
-extern void fn_80072558(void);
-extern void fn_1_55FF0(f32);
-extern void fn_1_553C4(void *, void *);
-extern void fn_1_556B8(void *);
-extern void lbl_8006E15C(f32, f32, f32);
-extern void lbl_8006E14C(f32);
-extern void lbl_8006D784(void *);
-extern f32 lbl_8006D0B4(f32);
-extern void fn_8006EE70(const Vec3 *, s16 *);
-extern void fn_1_A8DD4(const char *, ...);
-extern void fn_1_E50F0(void *, void (*)(const char *, ...));
-extern void fn_1_E5164(void *, void (*)(const char *, ...));
-extern void fn_1_E52F8(void *, void (*)(const char *, ...));
 
 #define FLAGS (*(u64 *)((u8 *)arg0 + 0x138))
 #define F(off) (*(f32 *)((u8 *)arg0 + (off)))
@@ -798,7 +746,7 @@ static inline f32 fn_1_DD890_clamp(f32 value, f32 lower, f32 upper) {
     return value;
 }
 
-void fn_1_DD890(PhysObj *arg0, f32 arg1) {
+void fn_1_DD890(PhysObj *arg0) {
     u32 v0;
     f32 v1;
     f32 v7;
@@ -820,7 +768,7 @@ void fn_1_DD890(PhysObj *arg0, f32 arg1) {
     f32 x;
     f32 length;
     v0 = (u32)arg0;
-    v1 = arg1;
+
     if (arg0 != 0) {
     if ((FLAGS & 1ULL) == 0) {
     if ((FLAGS & 128ULL) != 0) {
@@ -856,8 +804,7 @@ void fn_1_DD890(PhysObj *arg0, f32 arg1) {
         *(f32 *)(v18 + 44) = 1.0f - t6;
         lbl_8006DBAC((Vec3 *)&arg0->unk_C4);
         if (S(10) == 5 || S(10) == 1) {
-            struct fn_1_DD890_lbl_801A66A0 *clock = (struct fn_1_DD890_lbl_801A66A0 *)&lbl_801A66A0;
-            v19 = (clock->unk_0 * 6) % 360;
+            v19 = (lbl_801A66A0 * 6) % 360;
             v20 = 182.04444885253906f;
             mathutil_mtxA_rotate_y((v20 * (u32)v19));
         }
@@ -5293,35 +5240,35 @@ struct D {
     u8 pad0[0x30];
     u32 unk_30[1];
     u8 pad1[0x1b0 - 0x34];
-    u8 s1b0[8];
-    u8 s1b8[8];
-    u8 s1c0[4];
-    u8 s1c4[0xc];
-    u8 s1d0[0x10];
-    u8 s1e0[0x10];
-    u8 s1f0[0x10];
-    u8 s200[0x10];
-    u8 s210[0x10];
-    u8 s220[8];
-    u8 s228[8];
-    u8 s230[8];
-    u8 s238[8];
-    u8 s240[8];
-    u8 s248[0x10];
-    u8 s258[8];
-    u8 s260[8];
-    u8 s268[8];
-    u8 s270[0x10];
-    u8 s280[8];
-    u8 s288[0xc];
-    u8 s294[8];
-    u8 s29c[8];
-    u8 s2a4[8];
-    u8 s2ac[8];
-    u8 s2b4[0xc];
-    u8 s2c0[8];
-    u8 s2c8[4];
-    u8 s2cc[4];
+    char s1b0[8];
+    char s1b8[8];
+    char s1c0[4];
+    char s1c4[0xc];
+    char s1d0[0x10];
+    char s1e0[0x10];
+    char s1f0[0x10];
+    char s200[0x10];
+    char s210[0x10];
+    char s220[8];
+    char s228[8];
+    char s230[8];
+    char s238[8];
+    char s240[8];
+    char s248[0x10];
+    char s258[8];
+    char s260[8];
+    char s268[8];
+    char s270[0x10];
+    char s280[8];
+    char s288[0xc];
+    char s294[8];
+    char s29c[8];
+    char s2a4[8];
+    char s2ac[8];
+    char s2b4[0xc];
+    char s2c0[8];
+    char s2c8[4];
+    char s2cc[4];
 };
 
 
@@ -5479,7 +5426,7 @@ extern void fn_1_9C724(void);
 extern void fn_1_DD890(void *);
 extern void fn_1_9CC40(void);
 
-void fn_1_E50F0(void *base, void *arg) {
+void fn_1_E50F0(void *base, Cb arg) {
     struct {
         f32 values[2];
         u32 pad[2];
@@ -5515,7 +5462,7 @@ extern void fn_1_4955C(f32, f32);
 extern void fn_1_A8DD4(const char *, ...);
 extern void fn_1_A8EF8(s32, s32);
 
-void fn_1_E5164(void *arg0, void *arg1) {
+void fn_1_E5164(void *arg0, Cb arg1) {
     Out out;
     struct { s16 value; } i;
     Tab tab;
@@ -5538,7 +5485,7 @@ void fn_1_E5164(void *arg0, void *arg1) {
 
     for (i.value = 0; i.value < 0x40; i.value++) {
         if (((Obj *)arg0)->flags & (1 << i.value)) {
-            ((void (*)(void *, u32, ...))arg1)(&lbl_1_data_3E150, tab.v[i.value]);
+            arg1((const char *)&lbl_1_data_3E150, tab.v[i.value]);
         }
     }
 }
@@ -7511,7 +7458,7 @@ static inline void E7F88Objects(void) {
         }
         for (i = 0; i < count; i++, entry++) {
             if ((entry->unk_138 & 0x80000000000ULL) == 0) {
-                fn_1_DD890(entry);
+                fn_1_DD890((PhysObj *)entry);
             }
         }
     }

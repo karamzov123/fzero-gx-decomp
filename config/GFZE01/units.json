@@ -3599,11 +3599,11 @@
     "tu": "rel/customize/toolkit_b.c",
     "pool": {
       "...rodata.0": "lbl_3_rodata_768",
-      "@18": "lbl_3_rodata_800",
-      "@73": "lbl_3_rodata_960",
-      "@9": "lbl_3_rodata_7C0",
-      "@36": "lbl_3_rodata_8F0",
-      "@82": "lbl_3_rodata_990"
+      "@36": "lbl_3_rodata_800",
+      "@91": "lbl_3_rodata_960",
+      "@27": "lbl_3_rodata_7C0",
+      "@54": "lbl_3_rodata_8F0",
+      "@100": "lbl_3_rodata_990"
     }
   },
   {
@@ -15400,11 +15400,11 @@
     "tu": "rel/main_rel/phys.c",
     "pool": {
       "...rodata.0": "lbl_1_rodata_6780",
-      "@11": "lbl_1_rodata_6780+0x20",
-      "@13": "lbl_1_rodata_67A8",
-      "@16": "lbl_1_rodata_67B4",
-      "@10": "lbl_1_rodata_6780+0x18",
-      "@12": "lbl_1_rodata_6780+0x24"
+      "@32": "lbl_1_rodata_6780+0x20",
+      "@34": "lbl_1_rodata_67A8",
+      "@37": "lbl_1_rodata_67B4",
+      "@31": "lbl_1_rodata_6780+0x18",
+      "@33": "lbl_1_rodata_6780+0x24"
     }
   },
   {
@@ -19403,11 +19403,8 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_2CD8.c",
+    "source": "rel/main_rel/data/lbl_1_data_2CF8.c",
     "symbols": [
-      "lbl_1_data_2CD8",
-      "lbl_1_data_2CDC",
-      "lbl_1_data_2CEC",
       "lbl_1_data_2ECC",
       "lbl_1_data_3210"
     ],

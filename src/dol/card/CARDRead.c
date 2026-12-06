@@ -1,11 +1,8 @@
 #include <dolphin/card/CARDPriv.h>
 #include "sdk_addresses.h"
 
-
 /* --- dol/CARDCreate.c --- */
 u32 __OSBusClock : FZGX_ADDR___OSBusClock;
-
-OSTime OSGetTime(void);
 
 void fn_80029824(s32 chan, s32 result);
 
@@ -14,15 +11,6 @@ CARDDir *fn_8002C4BC(CARDControl *card);
 u16 *fn_8002C0B8(CARDControl *card);
 
 extern CARDControl lbl_80177960[2];
-
-void CreateCallbackFat(s32 chan, s32 result);
-
-void CreateCallbackFat(s32 chan, s32 result);
-
-s32 CARDCreateAsync(s32 chan, const char *fileName, u32 size, CARDFileInfo *fileInfo,
-                    CARDCallback callback);
-
-s32 CARDCreate(s32 channel, const char *fileName, u32 size, CARDFileInfo *fileInfo);
 
 /* --- dol/__CARDSeek.c --- */
 CARDDir *fn_8002C4BC(CARDControl *card);
@@ -72,7 +60,6 @@ s32 __CARDSeek(CARDFileInfo *fileInfo, s32 length, s32 offset, CARDControl **pca
 
 /* --- dol/ReadCallback.c --- */
 u16 *fn_8002C0B8(CARDControl *card);
-
 
 void ReadCallback(s32 chan, s32 result) {
     CARDControl *card;

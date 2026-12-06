@@ -25,7 +25,6 @@ typedef struct DVDCommand {
     DVDLowCallback callback;
 } DVDCommand;
 
-
 u32 __OSBusClock : FZGX_ADDR___OSBusClock;
 
 vu32 NextCommandNumber;
@@ -42,19 +41,7 @@ DVDLowCallback lbl_801A6864;
 DVDLowCallback Callback;
 u32 lbl_801A685C;
 volatile BOOL StopAtNextInt; /* fzgx-allow: S2 SDK asynchronous state */
-extern BOOL Breaking;
-extern u32 lbl_801A687C;
-extern u32 lbl_801A6880;
-extern u32 lbl_801A6884;
-extern u32 lbl_801A688C;
-extern u32 lbl_801A6894;
 extern BOOL lbl_801A6468;
-extern const f32 lbl_801A6F60;
-extern const f32 lbl_801A6F64;
-extern const f32 lbl_801A6F68;
-extern const f32 lbl_801A6F6C;
-extern const f32 lbl_801A6F70;
-extern const f32 lbl_801A6F74;
 
 static DVDCommand CommandList[3];
 static OSAlarm __DVDLowAlarmForWA;
@@ -117,7 +104,6 @@ static inline void WaitBeforeRead(void *addr, u32 length, u32 offset, DVDLowCall
     OSCreateAlarm(&__DVDLowAlarmForWA);
     OSSetAlarm(&__DVDLowAlarmForWA, timeout, AlarmHandler_dvdlow);
 }
-
 
 void __DVDInitWA(void) {
     NextCommandNumber = 0;
