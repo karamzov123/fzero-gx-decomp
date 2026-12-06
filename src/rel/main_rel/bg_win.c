@@ -643,116 +643,112 @@ typedef struct {
 } WinEntry;
 
 void fn_1_15C0AC(void) {
-    u8 *in;
-    struct { WinEntry * value; } out;
     u16 a;
     u16 b;
     u32 i;
+    WinEntry *e;
 
-    out.value = (WinEntry *)((WinEntry *)&lbl_1_bss_8F8E0);
-    in = (u8 *)&lbl_1_bss_9F8;
     for (i = 0; i < 4; i++) {
+        e = &((WinEntry *)&lbl_1_bss_8F8E0)[i];
         a = 0;
         b = 0;
-        if (((1) & ((*(volatile u16 *)(in + 8) >> 4)))) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 4)) {
             a |= 1;
         }
-        if ((*(volatile u16 *)(in + 8) >> 10) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 10)) {
             a |= 2;
         }
-        if ((*(volatile u16 *)(in + 8) >> 11) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 11)) {
             a |= 4;
         }
-        if (*(volatile u16 *)(in + 8) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 0)) {
             a |= 8;
         }
-        if ((*(volatile u16 *)(in + 8) >> 1) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 1)) {
             a |= 0x10;
         }
-        if ((*(volatile u16 *)(in + 8) >> 8) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 8)) {
             a |= 0x20;
         }
-        if ((*(volatile u16 *)(in + 10) >> 7) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.analog, 7)) {
             a |= 0x100;
         }
-        if ((*(volatile u16 *)(in + 10) >> 6) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.analog, 6)) {
             a |= 0x200;
         }
-        if ((*(volatile u16 *)(in + 10) >> 4) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.analog, 4)) {
             a |= 0x400;
         }
-        if ((*(volatile u16 *)(in + 10) >> 5) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.analog, 5)) {
             a |= 0x800;
         }
-        if ((*(volatile u16 *)(in + 8) >> 6) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 6)) {
             a |= 0x40;
         }
-        if ((*(volatile u16 *)(in + 8) >> 5) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 5)) {
             a |= 0x80;
         }
-        if ((*(volatile u16 *)(in + 0) >> 4) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 4)) {
             b |= 1;
         }
-        if ((*(volatile u16 *)(in + 0) >> 10) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 10)) {
             b |= 2;
         }
-        if ((*(volatile u16 *)(in + 0) >> 11) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 11)) {
             b |= 4;
         }
-        if (*(volatile u16 *)(in + 0) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 0)) {
             b |= 8;
         }
-        if ((*(volatile u16 *)(in + 0) >> 1) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 1)) {
             b |= 0x10;
         }
-        if ((*(volatile u16 *)(in + 0) >> 8) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 8)) {
             b |= 0x20;
         }
-        if ((*(volatile u16 *)(in + 2) >> 7) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.analog, 7)) {
             b |= 0x100;
         }
-        if ((*(volatile u16 *)(in + 2) >> 6) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.analog, 6)) {
             b |= 0x200;
         }
-        if ((*(volatile u16 *)(in + 2) >> 4) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.analog, 4)) {
             b |= 0x400;
         }
-        if ((*(volatile u16 *)(in + 2) >> 5) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.analog, 5)) {
             b |= 0x800;
         }
-        if ((*(volatile u16 *)(in + 0) >> 6) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 6)) {
             b |= 0x40;
         }
-        if ((*(volatile u16 *)(in + 0) >> 5) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 5)) {
             b |= 0x80;
         }
-        if ((a ^ b) != 0 && ((a & out.value->unk_4) == 0 || out.value->unk_1 >= 0xa)) {
+        if ((a ^ b) != 0 && ((a & e->unk_4) == 0 || e->unk_1 >= 0xa)) {
             a = 0;
         }
         if (a != 0) {
-            out.value->unk_0 = out.value->unk_2;
-            out.value->unk_2 = 0;
-            out.value->unk_1 = 0;
+            e->unk_0 = e->unk_2;
+            e->unk_2 = 0;
+            e->unk_1 = 0;
         } else {
-            u8 t = out.value->unk_2;
-            out.value->unk_2 = t + (((u32)t - 0x78) >> 31);
+            u8 t = e->unk_2;
+            e->unk_2 = t + (((u32)t - 0x78) >> 31);
             if (b != 0) {
-                u8 t2 = out.value->unk_1;
-                out.value->unk_1 = t2 + (((u32)t2 - 0x78) >> 31);
+                u8 t2 = e->unk_1;
+                e->unk_1 = t2 + (((u32)t2 - 0x78) >> 31);
             } else {
-                out.value->unk_1 = 0;
+                e->unk_1 = 0;
             }
         }
         {
-            u16 t3 = out.value->unk_4;
+            u16 t3 = e->unk_4;
             if (t3 != b) {
-                out.value->unk_6 = t3;
-                out.value->unk_4 = b;
+                e->unk_6 = t3;
+                e->unk_4 = b;
             }
         }
-        out.value++;
-        in += 0x14;
-    } while (--i);
+    }
 }
 /* fzgx:end fn_1_15C0AC */
 
