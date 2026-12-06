@@ -295,7 +295,7 @@ typedef struct NameEntryLine {
 extern char *lbl_801A63D0;
 extern char *strncat(char *, const char *, size_t);
 extern char *strstr(const char *, const char *);
-extern u32 fn_800081C8(NameEntryRGBA, NameEntryRGBA, f32);
+extern GXColor fn_800081C8(NameEntryRGBA, NameEntryRGBA, f32);
 extern void fn_1_4954C(f32);
 extern void fn_1_4966C(f32, f32);
 
@@ -443,7 +443,7 @@ void fn_8_DD64(NameEntryLine *line) {
         {
             NameEntryRGBA black = {0, 0, 0, 255};
             NameEntryRGBA white = {255, 255, 255, 255};
-            *(u32 *)&packet.color = fn_800081C8(black, white, 1.0f);
+            packet.color = fn_800081C8(black, white, 1.0f);
         }
         fn_1_4F734(&packet);
         mark = strstr(mark + 2, "\x81\xe8");

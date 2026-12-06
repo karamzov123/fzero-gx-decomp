@@ -355,7 +355,7 @@ p->unk_1--;
 
 /* fzgx:begin fn_4_B528 */
 typedef MenuColor Sig_fn_800081C8_Color;
-extern u32 fn_800081C8(Sig_fn_800081C8_Color, Sig_fn_800081C8_Color, f32);
+extern GXColor fn_800081C8(Sig_fn_800081C8_Color, Sig_fn_800081C8_Color, f32);
 extern char *lbl_801A63D0;
 
 /* One line of letters on the screen (one per character page), created in fn_4_D1A8. */
@@ -513,7 +513,7 @@ void fn_4_B528(NameEntryLine *line) {
         {
             MenuColor black = {0, 0, 0, 255};
             MenuColor white = {255, 255, 255, 255};
-            *(u32 *)&packet.color = fn_800081C8(black, white, 1.0f);
+            packet.color = fn_800081C8(black, white, 1.0f);
         }
         fn_1_4F734(&packet);
         mark = strstr(mark + 2, "\201\350");
