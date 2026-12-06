@@ -71,11 +71,8 @@ extern void fn_1_D9D8C();
 extern void fn_1_DA3A0(void *state);
 extern void fn_80008BEC(void *, int, u32);
 
-#pragma opt_pointer_analysis on
 void fn_1_D7274(void) {
     Obj_1_data_2A7E0_At3C *obj;
-    Obj_1_bss_7AD78 *state;
-    Obj_1_bss_7AD78 *state2;
     s32 i;
     s32 mode;
 
@@ -103,10 +100,8 @@ void fn_1_D7274(void) {
     }
 
     if (lbl_1_bss_7AD78[1].unk_14 != 0) {
-        state = &lbl_1_bss_7AD78[0];
-        state2 = &lbl_1_bss_7AD78[1];
-        fn_1_DA6A8(state2, obj->unk_1C5C);
-        fn_80008BEC(state2, 0, 0x20);
+        fn_1_DA6A8(&lbl_1_bss_7AD78[1], obj->unk_1C5C);
+        fn_80008BEC(&lbl_1_bss_7AD78[1], 0, 0x20);
     }
 
     if (obj->unk_1C58 != 0) {
@@ -115,26 +110,22 @@ void fn_1_D7274(void) {
     }
 
     if (obj->unk_1C5C) {
-        state2 = &lbl_1_bss_7AD78[1];
-        fn_80008BEC(state2, 0, 0x20);
-        fn_1_D9224(state2, obj->unk_1C5C);
+        fn_80008BEC(&lbl_1_bss_7AD78[1], 0, 0x20);
+        fn_1_D9224(&lbl_1_bss_7AD78[1], obj->unk_1C5C);
     }
 
     fn_1_446C();
-    state = &lbl_1_bss_7AD78[0];
-    state2 = &lbl_1_bss_7AD78[1];
     for (i = 0; i < 0x78; i++) {
         if (obj->unk_1C58 != 0) {
-            fn_1_D9D8C(state, obj->unk_1C58, 0);
+            fn_1_D9D8C(&lbl_1_bss_7AD78[0], obj->unk_1C58, 0);
             fn_1_DA3A0(&lbl_1_bss_7AD78[0]);
         }
         if (obj->unk_1C5C != 0) {
-            fn_1_D9D8C(state2, obj->unk_1C5C, 1);
-            fn_1_DA3A0(state2);
+            fn_1_D9D8C(&lbl_1_bss_7AD78[1], obj->unk_1C5C, 1);
+            fn_1_DA3A0(&lbl_1_bss_7AD78[1]);
         }
     }
 }
-#pragma opt_pointer_analysis reset
 
 extern void fn_80008BA8(void *arg0, void *arg1, int arg2);
 extern u32 lbl_801A63D0;
