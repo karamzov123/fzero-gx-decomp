@@ -498,7 +498,7 @@ const f64 fzgx_pool_fzgx_camera_half[1] = {0.5};
 /* look point: matrix A applied to (0, 0, -10) */
 #define camera_update_look(cam) { \
     /* Read the scale before the locked-cache matrix column. */ \
-    dist = *(volatile f32 *)fzgx_pool_fzgx_camera_distance; \
+    dist = *(f32 *)fzgx_pool_fzgx_camera_distance; \
     /* Preserve locked-cache matrix access order. */ \
     x = mathutilDataV->mtxA[0][2]; \
     x = x * dist + mathutilData->mtxA[0][3]; \
