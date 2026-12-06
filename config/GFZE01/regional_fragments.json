@@ -3342,5 +3342,25 @@
     "regional_split": [
       "\t.text       start:0x0014EBF8 end:0x0014ED00 align:4"
     ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/ghost/fn_1_EB0D8.c",
+    "symbols": [
+      "fn_1_EB0D8"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "pool": {
+      "@42": "lbl_1_rodata_6B68"
+    },
+    "tu": "rel/main_rel/ghost_regional.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000EB0D8 end:0x000EB200 align:4"
+    ]
   }
 ]
