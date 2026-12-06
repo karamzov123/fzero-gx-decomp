@@ -957,7 +957,7 @@ void fn_4_C768(void) {
                         tab_color.r = ((v * 0x10) & 0xF0);
             tab_color.g = ((v * 0x10) & 0xF0);
             tab_color.b = ((v * 0x10) & 0xF0);
-            *(u32 *)packet.color_add = *(u32 *)&tab_color;
+            *(u32 *)&packet.color_add = *(u32 *)&tab_color;
             temp_f0 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0;
             packet.scale_x = temp_f0;
@@ -971,7 +971,7 @@ void fn_4_C768(void) {
                         left_color.r = ((v * 0x10) & 0xF0);
             left_color.g = ((v * 0x10) & 0xF0);
             left_color.b = ((v * 0x10) & 0xF0);
-            *(u32 *)packet.color_add = *(u32 *)&left_color;
+            *(u32 *)&packet.color_add = *(u32 *)&left_color;
             temp_f0_2 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0_2;
             packet.scale_x = temp_f0_2;
@@ -989,7 +989,7 @@ void fn_4_C768(void) {
                         right_color.r = ((v * 0x10) & 0xF0);
             right_color.g = ((v * 0x10) & 0xF0);
             right_color.b = ((v * 0x10) & 0xF0);
-            *(u32 *)packet.color_add = *(u32 *)&right_color;
+            *(u32 *)&packet.color_add = *(u32 *)&right_color;
             temp_f0_3 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0_3;
             packet.scale_x = temp_f0_3;
@@ -1003,7 +1003,7 @@ void fn_4_C768(void) {
                         cursor_color.r = (u8)((v * 0x10) & 0xF0);
             cursor_color.g = (u8)((v * 0x10) & 0xF0);
             cursor_color.b = (u8)((v * 0x10) & 0xF0);
-            *(u32 *)packet.color_add = *(u32 *)&cursor_color;
+            *(u32 *)&packet.color_add = *(u32 *)&cursor_color;
             temp_f0_4 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0_4;
             packet.scale_x = temp_f0_4;

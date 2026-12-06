@@ -5398,7 +5398,7 @@ void fn_10_117D0(void) {
         packet.x = 14.0f;
         packet.y = 246.0f;
         packet.z = 81.0f;
-        packet.color_add[0] = packet.color_add[1] = packet.color_add[2] = (s32)((80.0f * (1.0f + lbl_8006D188((u32)(s32)(65536.0f * (f32)(lbl_801A66A0 % 120) / 120.0f)))) / 2.0f);
+        packet.color_add.r = packet.color_add.g = packet.color_add.b = (s32)((80.0f * (1.0f + lbl_8006D188((u32)(s32)(65536.0f * (f32)(lbl_801A66A0 % 120) / 120.0f)))) / 2.0f);
         fn_1_4F734(&packet);
         packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
         packet.image = 0x9E0D;
@@ -5406,7 +5406,7 @@ void fn_10_117D0(void) {
         packet.y = 247.0f;
         packet.z = 81.0f;
         if (fn_1_B7F58( (Sig_fn_1_B7F58_Result *)(fn_10_117D0_Sig_fn_1_B7F58_Result *)(&loc_10)) == 1) {
-            packet.color_add[0] = packet.color_add[1] = packet.color_add[2] = (s32)((80.0f * (1.0f + lbl_8006D188((u32)(s32)(65536.0f * (f32)(lbl_801A66A0 % 120) / 120.0f)))) / 2.0f);
+            packet.color_add.r = packet.color_add.g = packet.color_add.b = (s32)((80.0f * (1.0f + lbl_8006D188((u32)(s32)(65536.0f * (f32)(lbl_801A66A0 % 120) / 120.0f)))) / 2.0f);
         }
         fn_1_4F734(&packet);
     } else {
@@ -5418,7 +5418,7 @@ void fn_10_117D0(void) {
         packet.x = 45.0f;
         packet.y = 246.0f;
         packet.z = 81.0f;
-        packet.color_add[0] = packet.color_add[1] = packet.color_add[2] = (s32)((80.0f * (1.0f + lbl_8006D188((u32)(s32)(65536.0f * (f32)(lbl_801A66A0 % 120) / 120.0f)))) / 2.0f);
+        packet.color_add.r = packet.color_add.g = packet.color_add.b = (s32)((80.0f * (1.0f + lbl_8006D188((u32)(s32)(65536.0f * (f32)(lbl_801A66A0 % 120) / 120.0f)))) / 2.0f);
         fn_1_4F734(&packet);
     }
     scale = &lbl_10_bss_55690;
@@ -5570,7 +5570,7 @@ static inline void sel_draw_player_icon(s16 player, const s16 *col, const s16 *r
     packet.scale_x = sx;
     packet.scale_y = sy;
     packet.alpha = *alpha;
-    *(GXColor *)packet.color_add = *color;
+    packet.color_add = *color;
     if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
         fn_1_5158C(&packet, packet.image, fn_1_8623C() % 2, fn_1_8623C() / 2);
     } else {
@@ -5598,7 +5598,7 @@ static inline void sel_draw_player_icon(s16 player, const s16 *col, const s16 *r
     packet.flags = 10;
     packet.rotation_z = *rot;
     packet.alpha = *alpha;
-    *(GXColor *)packet.color_add = *color;
+    packet.color_add = *color;
     if ((((fn_10_12024_SelState *)&lbl_1_bss_8B3A0)->flags & 0x40000000) && lbl_1_bss_8CA26 == 0) {
         fn_1_5158C(&packet, packet.image, fn_1_8623C() % 2, fn_1_8623C() / 2);
     } else {
@@ -6732,7 +6732,7 @@ void fn_10_14FDC(SelCupState *state) {
             packet.z = 50.0f;
             packet.flags = 10;
             packet.color = color;
-            *(GXColor *)packet.color_add = flash;
+            packet.color_add = flash;
             fn_1_4F734(&packet);
 
             packet = (*(const FontDrawPacket *)&lbl_1_rodata_26F8);
@@ -6742,7 +6742,7 @@ void fn_10_14FDC(SelCupState *state) {
             packet.z = 60.0f;
             packet.flags = 10;
             packet.color = color;
-            *(GXColor *)packet.color_add = flash;
+            packet.color_add = flash;
             fn_1_50164(barWidth[count], 92.0f, 32.0f, 28.0f, (void *)(FontDrawPacket *)(&packet));
 
             found = 0;
@@ -6901,7 +6901,7 @@ void fn_10_15B20(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *input, u32 arg1) {
     loc_14.z = (6e+01f);
     loc_14.flags = 10;
     if (v13 != 0) {
-    *(GXColor *)loc_14.color_add = color;
+    loc_14.color_add = color;
     }
     fn_1_4F734(&loc_14);
     loc_14 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
@@ -6911,7 +6911,7 @@ void fn_10_15B20(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *input, u32 arg1) {
     loc_14.z = (5e+01f);
     loc_14.flags = 10;
     if (v13 != 0) {
-    *(GXColor *)loc_14.color_add = color;
+    loc_14.color_add = color;
     }
     fn_1_4F734(&loc_14);
     loc_14 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
@@ -6921,7 +6921,7 @@ void fn_10_15B20(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *input, u32 arg1) {
     loc_14.z = (4e+01f);
     loc_14.flags = 10;
     if (v13 != 0) {
-    *(GXColor *)loc_14.color_add = color;
+    loc_14.color_add = color;
     }
     fn_1_4F734(&loc_14);
     }
@@ -7029,7 +7029,7 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
     pkt.image = 0x9F27;
     pkt.x = (f32)y;
     pkt.y = 74.0f;
-    *(GXColor *)pkt.color_add = color;
+    pkt.color_add = color;
     pkt.flags |= 0x20000;
     fn_1_50164(304.0f, 208.0f, 24.0f, 32.0f, &pkt);
 
@@ -7037,7 +7037,7 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
     pkt.image = 0x9F28;
     pkt.x = (f32)y;
     pkt.y = 130.0f;
-    *(GXColor *)pkt.color_add = color;
+    pkt.color_add = color;
     pkt.flags |= 0x20000;
     fn_1_50164(304.0f, (f32)fn_1_486C4(0x9F28), 24.0f, 0.0f, &pkt);
 
@@ -7045,7 +7045,7 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
     pkt.image = 0x9F28;
     pkt.x = (f32)y;
     pkt.y = 250.0f;
-    *(GXColor *)pkt.color_add = color;
+    pkt.color_add = color;
     pkt.flags |= 0x20000;
     fn_1_50164(304.0f, (f32)fn_1_486C4(0x9F28), 24.0f, 0.0f, &pkt);
 
@@ -7286,7 +7286,7 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
                 pkt.z = 60.0f;
                 pkt.flags = 10;
                 if (active) {
-                    *(GXColor *)pkt.color_add = selectedColor;
+                    pkt.color_add = selectedColor;
                 }
                 fn_1_4F734(&pkt);
 
@@ -7297,7 +7297,7 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
                 pkt.z = 50.0f;
                 pkt.flags = 10;
                 if (active) {
-                    *(GXColor *)pkt.color_add = selectedColor;
+                    pkt.color_add = selectedColor;
                 }
                 fn_1_4F734(&pkt);
 
@@ -7308,7 +7308,7 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
                 pkt.z = 40.0f;
                 pkt.flags = 10;
                 if (active) {
-                    *(GXColor *)pkt.color_add = selectedColor;
+                    pkt.color_add = selectedColor;
                 }
                 fn_1_4F734(&pkt);
             }
@@ -7785,7 +7785,7 @@ void fn_10_18C54(s32 x, s32 y, f32 t, s32 flag) {
     packet.color = color;
     packet.scale_x *= 1.0f + 0.1411764770746231f * t;
     packet.scale_y *= 1.0f + 0.1411764770746231f * t;
-    packet.color_add[0] = packet.color_add[1] = packet.color_add[2] = 109.07058715820312f * t;
+    packet.color_add.r = packet.color_add.g = packet.color_add.b = 109.07058715820312f * t;
     if (flag) {
         packet.x = x;
         packet.x -= (f32)(10.0f * (72.0f * t / 255.0f));
@@ -9079,7 +9079,7 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
     f32 ratio;
     char buf[0x100];
     FontDrawPacket loc_54;
-    u32 loc_50;
+    GXColor loc_50;
     u32 loc_4C;
     u32 loc_48;
     u32 loc_44;
@@ -9127,10 +9127,10 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
     loc_54.image = 0x9E2B;
     loc_54.flags = 5;
     if ((s32)arg0->unk_0 == (s32)((u32)fn_1_D66B0() & 0xFF)) {
-        *(GXColor *)&loc_50 = color0;
-        *(u8 *)((u8 *)&loc_50 + 0) = (u8)(s32)((120.0) * PPC_FABS(((f64)lbl_8006D188((s16)(lbl_801A66A0 << 9)))));
-        *(u8 *)((u8 *)&loc_50 + 1) = (u8)(s32)((80.0) * PPC_FABS(((f64)lbl_8006D188((s16)(lbl_801A66A0 << 9)))));
-        *(u32 *)loc_54.color_add = loc_50;
+        loc_50 = color0;
+        loc_50.r = (u8)(s32)((120.0) * PPC_FABS(((f64)lbl_8006D188((s16)(lbl_801A66A0 << 9)))));
+        loc_50.g = (u8)(s32)((80.0) * PPC_FABS(((f64)lbl_8006D188((s16)(lbl_801A66A0 << 9)))));
+        loc_54.color_add = loc_50;
     }
     loc_54.x = (356.0f);
     loc_54.y = (f32)v0;
@@ -9366,9 +9366,9 @@ s32 fzgx_loop_i_182804;
 
     if (arg0->unk_0 == (fn_1_D66B0() & 0xFF)) {
         GXColor color = {0, 0, 0, 0};
-        ((u8 *)&color)[0] = (u8)(s32)((120.0) * PPC_FABS(lbl_8006D188((s16)(lbl_801A66A0 << 9))));
-        ((u8 *)&color)[1] = (u8)(s32)((80.0) * PPC_FABS(lbl_8006D188((s16)(lbl_801A66A0 << 9))));
-        *(u32 *)sp.color_add = *(u32 *)&color;
+        color.r = (u8)(s32)((120.0) * PPC_FABS(lbl_8006D188((s16)(lbl_801A66A0 << 9))));
+        color.g = (u8)(s32)((80.0) * PPC_FABS(lbl_8006D188((s16)(lbl_801A66A0 << 9))));
+        sp.color_add = color;
     }
 
     sp.x = (f32)a;
@@ -9943,9 +9943,9 @@ void fn_10_1EF04(const fn_10_1EF04_Arg *arg, f32 alpha) {
         param.z = 5.0f + width;
         param.flags = 6;
         if (arg->f20 == 1) {
-            param.color_add[0] = 0x80;
-            param.color_add[1] = 0x80;
-            param.color_add[2] = 0x80;
+            param.color_add.r = 0x80;
+            param.color_add.g = 0x80;
+            param.color_add.b = 0x80;
         }
         w = (f32)arg->f8;
         param.alpha = a = fade * alpha;

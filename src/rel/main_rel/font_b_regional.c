@@ -1636,9 +1636,9 @@ void fn_1_52270(FontDrawPacket * __restrict packet) {
     color.g = packet->color.g;
     color.b = packet->color.b;
     color.a = 255.0f * packet->alpha;
-    add.r = packet->color_add[0];
-    add.g = packet->color_add[1];
-    add.b = packet->color_add[2];
+    add.r = packet->color_add.r;
+    add.g = packet->color_add.g;
+    add.b = packet->color_add.b;
     add.a = 0;
     fn_800371F8(1, color);
     fn_800371F8(2, add);

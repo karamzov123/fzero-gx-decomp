@@ -987,7 +987,7 @@ extern void fn_1_520CC(void);
 extern void fn_1_527B4(void);
 extern u32 fn_1_52968(u32, u32, const char *, f32, ...);
 extern u8 fn_1_5348(void);
-extern void fn_1_53830(u32, f32, u8, volatile u8 *, volatile GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
+extern void fn_1_53830(u32, f32, u8, volatile GXColor *, volatile GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
 extern u32 fn_1_584AC(void);
 extern u32 fn_1_58C4(void);
 extern u32 fn_1_5910();

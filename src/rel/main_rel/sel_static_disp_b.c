@@ -2936,9 +2936,9 @@ void fn_1_144F40(s32 mode, u8 *arg1) {
             row->packet[2].color = gold;
             row->packet[1].color = gold;
             row->packet[0].color = gold;
-            *(GXColor *)row->packet[2].color_add = color_add;
-            *(GXColor *)row->packet[1].color_add = color_add;
-            *(GXColor *)row->packet[0].color_add = color_add;
+            row->packet[2].color_add = color_add;
+            row->packet[1].color_add = color_add;
+            row->packet[0].color_add = color_add;
         }
         row->unk_6C = CLAMP(555 - row->unk_78 * 40, 0, 555);
         row->unk_70 = row->unk_6C + CLAMP(610 - row->unk_78 * 40, 0, 55);
@@ -3569,7 +3569,7 @@ void fn_1_147188(s32 mode, const fn_1_147188_Row *row) {
             /* Accepted shortcut: font.h types FontDrawPacket.color/color_add as u8[4]; the colours are stored through a
                GXColor view until font.c (FT lane) settles the field type. */
             packet.color = color;
-            *(GXColor *)packet.color_add = color_add;
+            packet.color_add = color_add;
         }
     }
     packet.x = (row->unk_6C + 0xA4);

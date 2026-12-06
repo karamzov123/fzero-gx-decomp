@@ -479,7 +479,7 @@ void fn_1_52BD4(void *arg0, void *arg1);
 void fn_1_52BF8(void *arg0, u32 arg1, s16 arg2);
 void fn_1_530C8(void * arg0);
 void fn_1_535A0(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 thickness);
-void fn_1_53830(u32 period, f32 x, u8 val, u8 *a, u8 *b);
+void fn_1_53830(u32 period, f32 x, u8 val, GXColor *a, GXColor *b);
 GXColor fn_1_539CC(const GXColor *a, const GXColor *b, f32 t);
 void fn_1_53B14(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
 void fn_1_53BD8(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
@@ -586,19 +586,19 @@ u8 *fn_1_4DD60(void) {
 
 /* fzgx:begin fn_1_4DD70 */
 u8 *fn_1_4DD70(void) {
-    return &lbl_1_bss_4C688[0].packet.color_add[0];
+    return &lbl_1_bss_4C688[0].packet.color_add.r;
 }
 /* fzgx:end fn_1_4DD70 */
 
 /* fzgx:begin fn_1_4DD80 */
 u8 *fn_1_4DD80(void) {
-    return &lbl_1_bss_4C688[0].packet.color_add[1];
+    return &lbl_1_bss_4C688[0].packet.color_add.g;
 }
 /* fzgx:end fn_1_4DD80 */
 
 /* fzgx:begin fn_1_4DD90 */
 u8 *fn_1_4DD90(void) {
-    return &lbl_1_bss_4C688[0].packet.color_add[2];
+    return &lbl_1_bss_4C688[0].packet.color_add.b;
 }
 /* fzgx:end fn_1_4DD90 */
 
@@ -1978,9 +1978,9 @@ void fn_1_52270(const FontDrawPacket *packet) {
     color.g = packet->color.g;
     color.b = packet->color.b;
     color.a = 255.0f * packet->alpha;
-    add.r = packet->color_add[0];
-    add.g = packet->color_add[1];
-    add.b = packet->color_add[2];
+    add.r = packet->color_add.r;
+    add.g = packet->color_add.g;
+    add.b = packet->color_add.b;
     add.a = 0;
     fn_800371F8(1, color);
     fn_800371F8(2, add);
@@ -2074,7 +2074,7 @@ void fn_1_52718(const FontDrawPacket *packet) {
     color.b = packet->color.b;
     color.a = 255.0f * packet->alpha;
     fn_800371F8(1, color);
-    fn_800371F8(2, *(GXColor *)packet->color_add);
+    fn_800371F8(2, packet->color_add);
     fn_800728A8(1, 1, 1, 0);
 }
 /* fzgx:end fn_1_52718 */
@@ -2353,33 +2353,33 @@ void fn_1_535A0(GXColor color, f32 x, f32 y, f32 z, f32 width, f32 height, f32 t
 /* fzgx:end fn_1_535A0 */
 
 /* fzgx:begin fn_1_53830 */
-void fn_1_53830(u32 period, f32 x, u8 val, u8 *a, u8 *b) {
+void fn_1_53830(u32 period, f32 x, u8 val, GXColor *a, GXColor *b) {
     u32 t = lbl_801A66A0 % period;
     f32 f;
     u8 c;
     if (t < period / 2) {
         f = lbl_8006D188((65536.0f * t / period));
         c = (val * f);
-        a[2] = c;
-        a[1] = c;
-        a[0] = c;
-        a[3] = 0;
+        a->b = c;
+        a->g = c;
+        a->r = c;
+        a->a = 0;
         {
             GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-            *(GXColor *)b = white;
+            *b = white;
         }
     } else {
         f = lbl_8006D188((65536.0f * t / period));
         f = ((1.0f - x) * f);
         f = 1.0f + f;
         c = (255.0f * f);
-        b[2] = c;
-        b[1] = c;
-        b[0] = c;
-        b[3] = 0;
+        b->b = c;
+        b->g = c;
+        b->r = c;
+        b->a = 0;
         {
             GXColor black = {0x00, 0x00, 0x00, 0x00};
-            *(GXColor *)a = black;
+            *a = black;
         }
     }
 }

@@ -19,7 +19,7 @@ struct FontDrawPacket {
     u32 flags;
     f32 depth;
     GXColor color;
-    u8 color_add[4];
+    GXColor color_add;
     u32 format;
     u16 width, height;
     void* pixels;

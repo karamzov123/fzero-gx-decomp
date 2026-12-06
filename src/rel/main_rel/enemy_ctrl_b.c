@@ -1083,7 +1083,7 @@ extern void fn_1_520CC(void);
 extern void fn_1_527B4(void);
 extern u32 fn_1_52968(u32, u32, const char *, f32, ...);
 extern u8 fn_1_5348(void);
-extern void fn_1_53830(u32, f32, u8, volatile u8 *, volatile GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
+extern void fn_1_53830(u32, f32, u8, volatile GXColor *, volatile GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
 extern u32 fn_1_584AC(void);
 extern u32 fn_1_58C4(void);
 extern u32 fn_1_5910();
@@ -1965,7 +1965,7 @@ s16 fn_1_C8294(const EnemyCtrlEntry *entries, u8 count, s32 flag) {
         packet.flags = 10;
         if (active) {
             fade = 2.0f * (2.0f * entries[i].scale) / 255.0f;
-            fn_1_53830(60, 0.85f, 50, packet.color_add, &packet.color);
+            fn_1_53830(60, 0.85f, 50, &packet.color_add, &packet.color);
             fn_1_C7CBC(px, py, i * 10 + 5, flag, fade, fade);
         }
         fn_1_4F734(&packet);
@@ -2079,7 +2079,7 @@ void fn_1_C8DC0(s32 arg0) {
         fn_1_51678(&packet, packet.image, 0, 0, value, fn_1_486C4(0x9416));
         packet.x = 484.0f;
         packet.y = 28.0f;
-        *(GXColor *)packet.color_add = add;
+        packet.color_add = add;
         packet.color.r = packet.color.r * alpha;
         packet.color.g = packet.color.g * alpha;
         packet.color.b = packet.color.b * alpha;
@@ -2227,7 +2227,7 @@ void fn_1_C96A4(s32 arg0, s32 x, s32 y) {
         fn_1_51678(&packet, packet.image, 0, 0, value, fn_1_486C4(0x9416));
         packet.x = x + 4;
         packet.y = y + 4;
-        *(GXColor *)packet.color_add = add;
+        packet.color_add = add;
         packet.color.r = packet.color.r * alpha;
         packet.color.g = packet.color.g * alpha;
         packet.color.b = packet.color.b * alpha;
@@ -3721,9 +3721,9 @@ void fn_1_CEB38(void) {
                 c = 255.0f * (0.5f * c);
                 packet2.u0 = packet2.scale_x * i;
                 packet2.u1 = packet2.scale_x * (i + 1);
-                packet2.color_add[0] = c;
-                packet2.color_add[1] = c;
-                packet2.color_add[2] = c;
+                packet2.color_add.r = c;
+                packet2.color_add.g = c;
+                packet2.color_add.b = c;
                 fn_1_4F734(&packet2);
             }
         }
@@ -4317,10 +4317,10 @@ v9 = lbl_801A66A0 >> 5;
 v12 = v7 + (v5 - v9 % v5);
 loc_20.image = 0x9425;
 v16 = 1.0f - lbl_1_bss_7ACD0.unk_0 / 60.0f;
-loc_20.color_add[0] = 255.0f * v16;
-loc_20.color_add[1] = 255.0f * v16;
-loc_20.color_add[2] = 255.0f * v16;
-loc_20.color_add[3] = 0;
+loc_20.color_add.r = 255.0f * v16;
+loc_20.color_add.g = 255.0f * v16;
+loc_20.color_add.b = 255.0f * v16;
+loc_20.color_add.a = 0;
 loc_20.z = (((FontDrawPacket *)&lbl_1_rodata_26F8)->z - 0.05f) + (0.01f * (s32)(v12 % v5));
 fn_8006F78C((Fn183D28Vec3 *)((u8 *)&(*((fn_1_D07E0_Obj_1_bss_3C30 *)&lbl_1_bss_3C30)) + v7 * 12 + 5128), &loc_14, t0);
 v16 = (arg1 + loc_14.value0);

@@ -2250,7 +2250,7 @@ void fn_1_13C5EC(u8 arg0) {
                 packet.scale_y *= (2.0f - alpha) * lbl_1_data_41DE8;
                 packet.flags = 10;
                 packet.alpha = alpha;
-                packet.color_add[0] = packet.color_add[1] = packet.color_add[2] = (((128.0f * (1.0f - lbl_1_data_41DE8) + glow) < (0.0f)) ? (0.0f) : (((128.0f * (1.0f - lbl_1_data_41DE8) + glow) > (255.0f)) ? (255.0f) : (128.0f * (1.0f - lbl_1_data_41DE8) + glow)));
+                packet.color_add.r = packet.color_add.g = packet.color_add.b = (((128.0f * (1.0f - lbl_1_data_41DE8) + glow) < (0.0f)) ? (0.0f) : (((128.0f * (1.0f - lbl_1_data_41DE8) + glow) > (255.0f)) ? (255.0f) : (128.0f * (1.0f - lbl_1_data_41DE8) + glow)));
                 fn_1_4F734(&packet);
             }
         }
@@ -2268,7 +2268,7 @@ void fn_1_13C5EC(u8 arg0) {
         packet.image = 0xA100;
         fn_1_51564(0, 0, 0x48, 0x48, 7, 2);
         fn_1_5158C(&packet, packet.image, (icon - 1) % 7, (icon - 1) / 7);
-        *(GXColor *)packet.color_add = hi;
+        packet.color_add = hi;
         packet.color = lo;
         fn_1_4F734(&packet);
 
@@ -2277,7 +2277,7 @@ void fn_1_13C5EC(u8 arg0) {
         packet.x = y;
         packet.y = 366.0f;
         packet.z = 50.0f;
-        *(GXColor *)packet.color_add = hi;
+        packet.color_add = hi;
         packet.flags = 10;
         fn_1_4F734(&packet);
 

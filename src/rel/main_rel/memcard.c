@@ -3357,8 +3357,8 @@ s32 fn_1_BA144(fn_1_EF4F8_Obj_1_bss_7ECB4 *arg0);
 void fn_1_BB974(void *unused);
 void fn_1_BC29C(void);
 void fn_1_BC310(McMenu *menu);
-void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, u32 *color);
-void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, u32 *color, s32 flip);
+void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color);
+void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip);
 void fn_1_BF198(s32 a0, s32 a1, s32 a2, s32 a3, struct BF198_Arg4 *a4);
 void fn_1_BF520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 *arg4);
 void fn_1_BF600(s32 a, s32 b, s32 c, s32 d, u32 *source, f32 initial);
@@ -13362,7 +13362,7 @@ void fn_1_BC310(McMenu *menu) {
 #define lbl_1_rodata_26F8 (*(FontDrawPacket *)&lbl_1_rodata_26F8)
 /* Draws a 3x2 sliced frame: corner tiles of 8 pixels, stretched middle. */
 
-void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, u32 *color) {
+void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, GXColor *color) {
     s32 w;
     s32 h;
     s32 right;
@@ -13380,7 +13380,7 @@ void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, u32 *color) {
     }
     pkt = lbl_1_rodata_26F8;
     pkt.image = 12;
-    *(u32 *)pkt.color_add = *color;
+    pkt.color_add = *color;
     pkt.z = 0.11f;
 
     pkt.u0 = 0.0f;
@@ -13464,7 +13464,7 @@ void fn_1_BE978(s32 x, s32 y, s32 width, s32 height, u32 *color) {
 /* Draws a nine-slice style frame: top edge, left edge, bottom edge, then the
  * two halves of the right edge, then the interior fill. */
 
-void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, u32 *color, s32 flip) {
+void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, GXColor *color, s32 flip) {
     f32 inner_w;
     f32 half_w;
     FontDrawPacket packet;
@@ -13482,7 +13482,7 @@ void fn_1_BED04(s32 x, s32 y, s32 width, s32 height, u32 *color, s32 flip) {
     }
     packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
     packet.image = 0xC;
-    *(u32 *)packet.color_add = *color;
+    packet.color_add = *color;
     packet.z = 0.11f;
     packet.u0 = 0.0f;
     packet.scale_y = 0.33333334f;

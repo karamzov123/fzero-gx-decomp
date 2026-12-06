@@ -4063,10 +4063,10 @@ void fn_14_8A54(void) {
                 pkt.scale_x = pkt.scale_y = 0.01f + 0.1f * k;
                 pkt.alpha = 1.0f - 0.05f * k;
                 c = 12.75f * k;
-                pkt.color_add[3] = 0;
-                pkt.color_add[2] = c;
-                pkt.color_add[1] = c;
-                pkt.color_add[0] = c;
+                pkt.color_add.a = 0;
+                pkt.color_add.b = c;
+                pkt.color_add.g = c;
+                pkt.color_add.r = c;
             }
             if (pp_frame == 51) {
                 fn_1_A2D84(0xA9000800);

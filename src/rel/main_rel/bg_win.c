@@ -1017,7 +1017,7 @@ extern f32 lbl_8006D188(s32);
     (p).scale_y = fn_1_51BFC((p).scale_y); \
     (p).x = fn_1_519FC((p).x); \
     (p).y = fn_1_51AC0((p).y)
-#define SET_COLOR(p, v) (p).color_add[0] = (p).color_add[1] = (p).color_add[2] = (v)
+#define SET_COLOR(p, v) (p).color_add.r = (p).color_add.g = (p).color_add.b = (v)
 #define SET_VALUE(p, v) (*(f32 *)&(p).unk_54 = (v))
 
 static inline s32 fn_1_15C6C0_ordinal(s32 n) {
@@ -2453,7 +2453,7 @@ void fn_1_15EFEC(s32 arg0) {
  t11 = lbl_8006D0B4(pool_1c - (f32)(t10*t10));
  loc_60.scale_y *= t11;
  v13 = (pool_30 * t10);
- loc_60.color_add[2] = v13; loc_60.color_add[1] = v13; loc_60.color_add[0] = v13;
+ loc_60.color_add.b = v13; loc_60.color_add.g = v13; loc_60.color_add.r = v13;
  } else if (v11 < 8) {
  v14 = pool_100;
  v15 = pool_5c;
@@ -2495,7 +2495,7 @@ void fn_1_15EFEC(s32 arg0) {
  if (v27>90) {
  t21 = lbl_8006D188((s16)((120-v27)*1092));
  v28 = (pool_30*t21);
- loc_8.color_add[2]=v28; loc_8.color_add[1]=v28; loc_8.color_add[0]=v28;
+ loc_8.color_add.b=v28; loc_8.color_add.g=v28; loc_8.color_add.r=v28;
  } else if (v27<8) {
  v29=pool_100;
  v30=pool_5c;

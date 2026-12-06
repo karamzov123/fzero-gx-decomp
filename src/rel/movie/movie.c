@@ -1522,9 +1522,9 @@ void fn_5_2E00(void) {
                 loc_78.x = (s16)x;
                 loc_78.scale_x *= (sWidth * sScaleX) / 320.0f;
                 loc_78.scale_y *= ((480.0f * (sHeight * sScaleY)) / screenH) / 224.0f;
-                loc_78.color_add[0] = 160;
-                loc_78.color_add[1] = 128;
-                loc_78.color_add[2] = 80;
+                loc_78.color_add.r = 160;
+                loc_78.color_add.g = 128;
+                loc_78.color_add.b = 80;
                 loc_78.color.r = 160;
                 loc_78.color.g = 160;
                 loc_78.color.b = 160;

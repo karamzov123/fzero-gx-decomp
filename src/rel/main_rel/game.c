@@ -6900,8 +6900,8 @@ static void game_draw_sprite_strip(void)
         }
         packet.u0 = packet.scale_x * n;
         packet.u1 = packet.scale_x * (n + 1);
-        packet.color_add[0] = 127.0f * (0.5f * s);
-        packet.color_add[2] = 127.0f * (0.25f * s);
+        packet.color_add.r = 127.0f * (0.5f * s);
+        packet.color_add.b = 127.0f * (0.25f * s);
         fn_1_4F734(&packet);
     }
 }

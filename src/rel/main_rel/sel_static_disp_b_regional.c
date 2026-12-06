@@ -1802,7 +1802,7 @@ void fn_1_147188(s32 mode, const fn_1_147188_Row *row) {
         fn_1_5158C(&packet, packet.image, (row->unk_20 % 2), (row->unk_20 / 2 % 2));
         if (lbl_1_bss_8E548 > 4) {
             packet.color = fzgx_pool_rodata_47C;
-            *(GXColor *)packet.color_add = fzgx_pool_rodata_480;
+            packet.color_add = fzgx_pool_rodata_480;
         }
     }
     packet.x = (row->unk_6C + 0xA4);

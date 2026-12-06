@@ -934,7 +934,7 @@ void fn_8_EFA4(void) {
                         tab_color.channels[0] = ((v * 0x10) & 0xF0);
             tab_color.channels[1] = ((v * 0x10) & 0xF0);
             tab_color.channels[2] = ((v * 0x10) & 0xF0);
-            *(u32 *)packet.color_add = *(u32 *)&tab_color;
+            *(u32 *)&packet.color_add = *(u32 *)&tab_color;
             temp_f0 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0;
             packet.scale_x = temp_f0;
@@ -948,7 +948,7 @@ void fn_8_EFA4(void) {
                         left_color.channels[0] = ((v * 0x10) & 0xF0);
             left_color.channels[1] = ((v * 0x10) & 0xF0);
             left_color.channels[2] = ((v * 0x10) & 0xF0);
-            *(u32 *)packet.color_add = *(u32 *)&left_color;
+            *(u32 *)&packet.color_add = *(u32 *)&left_color;
             temp_f0_2 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0_2;
             packet.scale_x = temp_f0_2;
@@ -966,7 +966,7 @@ void fn_8_EFA4(void) {
                         right_color.channels[0] = ((v * 0x10) & 0xF0);
             right_color.channels[1] = ((v * 0x10) & 0xF0);
             right_color.channels[2] = ((v * 0x10) & 0xF0);
-            *(u32 *)packet.color_add = *(u32 *)&right_color;
+            *(u32 *)&packet.color_add = *(u32 *)&right_color;
             temp_f0_3 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0_3;
             packet.scale_x = temp_f0_3;
@@ -980,7 +980,7 @@ void fn_8_EFA4(void) {
                         cursor_color.channels[0] = (u8)((v * 0x10) & 0xF0);
             cursor_color.channels[1] = (u8)((v * 0x10) & 0xF0);
             cursor_color.channels[2] = (u8)((v * 0x10) & 0xF0);
-            *(u32 *)packet.color_add = *(u32 *)&cursor_color;
+            *(u32 *)&packet.color_add = *(u32 *)&cursor_color;
             temp_f0_4 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0_4;
             packet.scale_x = temp_f0_4;
