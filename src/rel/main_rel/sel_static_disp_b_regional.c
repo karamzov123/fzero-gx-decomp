@@ -2323,8 +2323,8 @@ __declspec(section ".fzgxpool") static void fzgx_pool_prime_470(void) { volatile
 #pragma section code_type ".text"
 
 /* GC/2.5: retail loads row->unk_74 between `mflr` and the LR save, which 1.3.2 never schedules; 2.5 does for
- * a __restrict parameter */
-void fn_1_1490FC(s32 mode, fn_1_1490FC_Row *__restrict row) {
+ * a const parameter */
+void fn_1_1490FC(s32 mode, const fn_1_1490FC_Row *row) {
     s32 n;
     s32 x = row->unk_74 + 0x21D;
     s32 y = row->unk_64 - 4;
