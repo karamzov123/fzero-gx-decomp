@@ -16678,24 +16678,7 @@
       "camera_get_position_delta",
       "camera_reset_transition",
       "camera_update_transition",
-      "fn_1_AEB8"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "tu": "rel/main_rel/camera_b.c",
-    "collapsed": true,
-    "pool": {
-      "@75": "lbl_1_rodata_388",
-      "@160": "lbl_1_rodata_230"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/camera_b/fn_1_AFC8.c",
-    "symbols": [
+      "fn_1_AEB8",
       "fn_1_AFC8",
       "camera_get_target_orientation",
       "fn_1_B4D4"
@@ -16707,12 +16690,14 @@
     ],
     "mw_version": "GC/1.3.2",
     "tu": "rel/main_rel/camera_b.c",
+    "collapsed": true,
     "pool": {
+      "@128": "lbl_1_rodata_388",
+      "@34": "lbl_1_rodata_230",
       "...rodata.0": "lbl_1_rodata_200",
       "@23": "lbl_1_rodata_200",
       "@24": "lbl_1_rodata_200+0x4",
       "@33": "lbl_1_rodata_200+0x2C",
-      "@34": "lbl_1_rodata_200+0x30",
       "@35": "lbl_1_rodata_200+0x34",
       "@36": "lbl_1_rodata_200+0x38",
       "@37": "lbl_1_rodata_200+0x40",
@@ -16758,7 +16743,6 @@
       "@125": "lbl_1_rodata_200+0x178",
       "@126": "lbl_1_rodata_200+0x180",
       "@127": "lbl_1_rodata_200+0x184",
-      "@128": "lbl_1_rodata_200+0x188",
       "@129": "lbl_1_rodata_200+0x190",
       "@130": "lbl_1_rodata_200+0x194",
       "@131": "lbl_1_rodata_200+0x198",
@@ -16772,8 +16756,7 @@
       "@163": "lbl_1_rodata_200+0x1E8",
       "@164": "lbl_1_rodata_200+0x1F0",
       "@165": "lbl_1_rodata_200+0x1F8"
-    },
-    "collapsed": true
+    }
   },
   {
     "module": "main_rel",

@@ -652,7 +652,7 @@ rel/main_rel/phys/fn_1_E52F8.c:
 	.text       start:0x000E52F8 end:0x000E5430 align:4
 
 rel/main_rel/camera_b/fn_1_A888.c:
-	.text       start:0x0000A888 end:0x0000AFC8 align:4
+	.text       start:0x0000A888 end:0x0000B724 align:4
 
 rel/main_rel/archive/fn_1_130B8C.c:
 	.text       start:0x00130B8C end:0x00130EE8 align:4
@@ -1075,9 +1075,6 @@ rel/main_rel/sel_static_disp_c/fn_1_14E2DC.c:
 
 rel/main_rel/sound/fn_1_A0680.c:
 	.text       start:0x000A0680 end:0x000A0978 align:4
-
-rel/main_rel/camera_b/fn_1_AFC8.c:
-	.text       start:0x0000AFC8 end:0x0000B724 align:4
 
 rel/main_rel/bg_lig_b.c:
 	.text       start:0x000D6748 end:0x000D720C align:4

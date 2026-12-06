@@ -3078,3 +3078,15 @@ with `OSPanic("reset.c", 0x76, "NANDEYANEN!\077\n")` in
 externs, and its `state/dataimports/GFZE01.json` records. All three regional
 builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings)
 pass.
+
+### `camera_b.c` `fn_1_A888..fn_1_AFC8` collapse (4->3 units)
+
+At `c23660a27`, moved `fn_1_AFC8`'s `.fzgxpool` literal-pool primer to the top
+of `fn_1_A888` in `src/rel/main_rel/camera_b.c` so `fn_1_A888`'s conversion
+literal no longer shifts `fn_1_AFC8`'s pool offsets, collapsing
+`fn_1_A888.c..fn_1_AFC8.c` (2->1, `camera_b.c` 4->3 units, -1 `mwcc_pool`).
+The merged 3,740-byte `fn_1_A888.c` matches both `GFZE01` and `GFZJ01` directly,
+retiring the `GFZJ01` regional fragments for `fn_1_A888.c`, `fn_1_AEB8.c`,
+`camera_update_transition.c`, and `fn_1_ABAC.c` (while keeping `GFZP01`
+coverage). All three regional builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each)
+and `fzgx lint` (0 findings) pass.
