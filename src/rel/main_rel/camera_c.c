@@ -179,7 +179,6 @@ void camera_save_parameters(f32 first_parameter, f32 second_parameter) {
     lbl_1_bss_1044 = second_parameter;
 }
 
-#pragma opt_lifetimes off
 /* WARNING: compiler-diff device, not original code. Through the cast MWCC reads the pad as an
  * indirect access: it re-reads the held buttons after the stores to the stick offsets and keeps
  * the pad's address in a register, as retail fn_1_B870 does. A plain `lbl_1_bss_9F8[0].unk_2`
@@ -205,7 +204,7 @@ void fn_1_B870(void) {
     fn_8006EDBC(&camera_state.pos, &camera_state.at, &rotX, &rotY);
     speed = lbl_1_bss_103C;
     speed = 0.040000000000000008 * speed;
-    speed = speed * (1.0 + 4.0 * lbl_1_bss_A48[0].unk_4 / 140.0);
+    speed *= (1.0 + 4.0 * lbl_1_bss_A48[0].unk_4 / 140.0);
     clamped = (speed > 50.0) ? 50.0 : speed;
     {
         CamVec offsetA = {0.0f, 0.0f, 0.0f};
@@ -286,8 +285,6 @@ void fn_1_B870(void) {
         }
     }
 }
-#pragma opt_lifetimes reset
-
 #define MTXA ((f32(*)[4])LC_BASE)
 
 static inline void track_follow(CamVec *t, CamVec *a) {
