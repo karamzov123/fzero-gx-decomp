@@ -1334,7 +1334,7 @@ near = ((x > (n) + (0.1f)) ? 0 : ((x < (n) - (0.1f)) ? 0 : 1)) ;
 if (near != 0) {
 *pos = (f32)n;
 elapsed = (*(u32 *)&p->unk_3C) /* Retail reloads this field. */;
-p->unk_10 = (*(volatile u32 *)&lbl_801A66A4) - elapsed;
+p->unk_10 = (*(u32 *)&lbl_801A66A4) - elapsed;
 }
 }
 done:
