@@ -98,7 +98,7 @@ extern u32 lbl_17_bss_58;
 extern u8 lbl_17_data_63190[0xA40];
 
 // lbl_17_bss_54: .bss size 0x4, 3 refs from interview.c
-extern u32 lbl_17_bss_54;
+extern s32 lbl_17_bss_54;
 
 // lbl_17_data_63058: .data size 0x44, 3 refs from interview.c
 typedef struct {
@@ -173,6 +173,6 @@ extern u8 lbl_17_data_644E8[0x10];
 extern u8 lbl_17_data_644F8[0x66];
 
 // lbl_17_data_64150: .data size 0x11, 1 refs from interview.c (own data block)
-extern u8 lbl_17_data_64150[0x11];
+extern char lbl_17_data_64150[17];
 
 #endif  // REL_INTERVIEW_INTERVIEW_H

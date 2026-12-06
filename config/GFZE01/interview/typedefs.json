@@ -21,10 +21,10 @@
  "lbl_17_data_64458": {
   "type": "u8[4]"
  },
- "lbl_17_data_63190": {
-  "type": "Data_lbl_17_data_63190"
- },
  "lbl_17_data_64150": {
   "type": "char[17]"
+ },
+ "lbl_17_bss_54": {
+  "type": "s32"
  }
 }
