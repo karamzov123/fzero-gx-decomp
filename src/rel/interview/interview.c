@@ -9,6 +9,7 @@
 #include "font.h"
 #include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
+#include "rel/interview/pad_status.h"
 extern f32 lbl_17_rodata_0[];
 extern const f32 lbl_17_rodata_1C;
 /* the 0x5E-byte record at lbl_17_bss_60+0x18 that fn_17_750C and fn_17_74C0 hand to fn_17_7728 and fn_17_7A74 */
@@ -54,18 +55,6 @@ typedef struct {
     u16 unk_12;
 } InterviewPadInput;
 extern InterviewPadInput lbl_1_bss_9F8[4];
-typedef struct {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[0x4];
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[0x4];
-    u16 unk_10;
-    u16 unk_12;
-    u8 pad_14[0x4];
-} InterviewPadStatus;
-extern InterviewPadStatus lbl_1_bss_D58;
 extern char * lbl_1_data_20D1C[];
 extern const struct FontDrawPacket lbl_1_rodata_26F8;
 extern u32 lbl_801A6410;
@@ -1033,7 +1022,7 @@ static inline s16 fn_17_DB4_entry(s32 kind, s16 row, s16 col, s16 i) {
 void fn_17_DB4(void) {
     char buf[0x20];
     fn_17_DB4_Mode *mode;
-    InterviewPadStatus *buttons;
+    Obj_1_bss_D58 *buttons;
     s16 i;
     s16 dir;
     char *name;
@@ -18045,6 +18034,7 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 /* fzgx:end fn_17_4FE0 */
 
 /* fzgx:begin fn_17_50F0 noprologue */
+#include "rel/interview/pad_status.h"
 #include "types.h"
 #include "rel/interview/globals.h"
 #include "rel/interview/camera_track.h"
@@ -114432,15 +114422,6 @@ extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12C710(s32);
 extern int sprintf(char *, const char *, ...);
 
-/* local view of the button record at .bss 0xD58 (all ports) */
-typedef struct {
-    u16 unk_0;
-    u8 pad_2[0xE];
-    u16 unk_10;
-    u8 pad_12[0x2];
-} fn_17_50F0_Buttons;
-
-extern fn_17_50F0_Buttons lbl_1_bss_D58;
 extern void **lbl_1_bss_6EAD0[];
 
 extern void camera_enable_flags(void);
@@ -114479,7 +114460,7 @@ static inline void fn_17_50F0_cycle(fn_17_50F0_IvEntry *obj, s32 dir) {
 void fn_17_50F0(void) {
     char buf[0x80];
     IvCamera *cam;
-    fn_17_50F0_Buttons *buttons;
+    Obj_1_bss_D58 *buttons;
     fn_17_50F0_IvEntry *obj;
     IvSlot *slot;
     char *name;
