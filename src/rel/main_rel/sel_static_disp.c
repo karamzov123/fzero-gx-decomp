@@ -6011,7 +6011,6 @@ void fn_1_13B328(u32 arg0, s32 arg1) {
 /* fzgx:begin fn_1_13B548 */
 struct fn_1_13B548_Copy88 { u32 a[22]; };
 
-#pragma opt_common_subs off
 s32 fn_1_13B548(u32 arg0, s32 arg1, s32 arg2, u32 arg3) {
     f32 v0;
     u32 v64;
@@ -6254,6 +6253,7 @@ void fn_1_13C16C(void) {
 struct Copy88 { u32 words[22]; };
 struct Copy200 { u32 words[10][5]; };
 
+#pragma opt_common_subs off
 void fn_1_13C1A0(u8 *arg0) {
     char buf[256];
     struct Copy88 loc_60;
@@ -6313,6 +6313,7 @@ void fn_1_13C1A0(u8 *arg0) {
             *(u32 *)(lbl_1_data_2BD54 + arg0[0] * 0x18 + idx * 4));
     fn_1_138144( (s32)(void*)(buf), lbl_1_bss_8B3A0.unk_94 & 0x40000000);
 }
+#pragma opt_common_subs reset
 
 /* fzgx:end fn_1_13C1A0 */
 
