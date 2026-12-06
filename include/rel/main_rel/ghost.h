@@ -47,19 +47,10 @@ typedef struct {
 extern Obj_1_bss_7ECFC lbl_1_bss_7ECFC;
 
 // lbl_1_bss_7B1AC: .bss size 0x13D8, 2 refs from ghost.c
-typedef struct {
-    u8 pad_0[0x1];
-    u8 unk_1;  // 1 loads, 0 stores
-    u8 pad_2[0x13D6];
-} Obj_1_bss_7B1AC;
-extern Obj_1_bss_7B1AC lbl_1_bss_7B1AC;
+extern u8 lbl_1_bss_7B1AC[0x7F][0x28];
 
 // lbl_1_bss_7C584: .bss size 0x2C4, 2 refs from ghost.c
-typedef struct {
-    u32 unk_0;  // 1 loads, 1 stores
-    u8 pad_4[0x2C0];
-} Obj_1_bss_7C584;
-extern Obj_1_bss_7C584 lbl_1_bss_7C584;
+extern u8 lbl_1_bss_7C584[0x1FC];
 
 // lbl_1_bss_77380: .bss size 0x3000, 2 refs from ghost.c
 #ifndef FZGX_TYPEDEF_Obj_1_bss_77380
