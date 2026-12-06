@@ -1798,6 +1798,20 @@ This is one fewer isolated block, not a build-unit or pool-map retirement.
 All three regional builds and their sixteen linked hashes pass, with zero lint
 findings.
 
+### Customize prologue reconciliation
+
+Ten already-matched blocks now use their existing TU prologues instead of
+independent `noprologue` declarations: `fn_3_5070`, `fn_3_5500`, `fn_3_6270`,
+`fn_3_6AC4`, and `fn_3_7360` in `_prolog.c`; `fn_3_1C278`, `fn_3_1C8D0`,
+and `fn_3_29508` in `toolkit_b.c`; and `fn_3_104C4` and `fn_3_10B68` in
+`emb_paste_editor.c`. Their production compiler profiles and ownership are
+unchanged. The USA compiler-object comparisons retain all ten retail matches;
+the two editor blocks also match the Japan and PAL retail objects. The other
+eight units remain USA-only. Five compiler-local pool keys in `fn_3_29508`
+were rekeyed by measured object location, without changing their targets.
+All three regional linked builds and sixteen hashes pass, with zero lint
+findings. No build units, pool mappings, or data imports were retired.
+
 ### `spline.c` was three TUs: `spline.c`, `spline_b.c`, `spline_c.c`
 
 The 133-function mapping `fn_1_F4F08`..`fn_1_FA69C` is now three files. `fn_1_F4E3C`, previously listed under `replay.c` in `tus.json` though already linked in a spline unit, joins `spline.c`.

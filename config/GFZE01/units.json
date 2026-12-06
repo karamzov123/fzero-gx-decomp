@@ -3586,11 +3586,11 @@
     "tu": "rel/customize/toolkit_b.c",
     "pool": {
       "...rodata.0": "lbl_3_rodata_768",
-      "@18": "lbl_3_rodata_800",
-      "@73": "lbl_3_rodata_960",
-      "@9": "lbl_3_rodata_7C0",
-      "@36": "lbl_3_rodata_8F0",
-      "@82": "lbl_3_rodata_990"
+      "@36": "lbl_3_rodata_800",
+      "@91": "lbl_3_rodata_960",
+      "@27": "lbl_3_rodata_7C0",
+      "@54": "lbl_3_rodata_8F0",
+      "@100": "lbl_3_rodata_990"
     }
   },
   {
