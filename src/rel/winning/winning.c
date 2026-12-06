@@ -349,7 +349,6 @@ extern u32 fn_1_79100(void);
 extern void fn_1_7ACDC(u32);
 extern void fn_1_7E9C4(void);
 extern void fn_1_7EAE8();
-extern void *fn_1_7F49C(s16, s16, void *);
 extern void fn_1_80058(s8, CarEntry *);
 extern void fn_1_817C0(void);
 extern void fn_1_81834(u8, s8, s8);
@@ -756,6 +755,7 @@ void fn_15_3AC(void) {
 /* fzgx:end fn_15_3AC */
 
 /* fzgx:begin fn_15_644 */
+#include "rel/main_rel/car_name.h"
 /* WARNING: compiler-diff device, not original code (the `(s32 *)&cursor` casts at both calls: with
    s32 cursor objects and no cast MWCC propagates the address and keeps the cached loads; only
    circumstantial evidence says the original had the cast, so it stays marked) */
@@ -839,8 +839,8 @@ void fn_15_644(void) {
         id = racer->unk_4;
         fn_1_A8DD4("CAR:%2d, TYPE:%2d ", i, id);
         color = colors[fn_1_12C930(id)];
-        fn_1_7F49C(fn_1_12C710(id), 0, name);
-        fn_1_A8DD4(" %s(%s) \n", color, name);
+        fn_1_7F49C(fn_1_12C710(id), 0, (char *)name);
+        fn_1_A8DD4(" %s(%s) \n", color, (const char *)name);
         racer++;
     }
     for (; i < 9; i++) {
@@ -2415,6 +2415,7 @@ void fn_15_4124(void) {
 /* fzgx:end fn_15_4124 */
 
 /* fzgx:begin fn_15_435C */
+#include "rel/main_rel/car_name.h"
 void fn_15_435C(void) {
     u16 name[16];
     GXColor colors[3] = {
@@ -2452,8 +2453,8 @@ void fn_15_435C(void) {
             WinRob *rob = *robs;
             u32 char_color = lbl_1_data_20B14[fn_1_12C930(rob->unk_88)];
 
-            fn_1_7F49C(fn_1_12C710(rob->unk_88), 5, name);
-            fn_1_4AE0C("%1d\x88\xCA : %s(%s) \n", i + 1, char_color, name);
+            fn_1_7F49C(fn_1_12C710(rob->unk_88), 5, (char *)name);
+            fn_1_4AE0C("%1d\x88\xCA : %s(%s) \n", i + 1, char_color, (const char *)name);
         } else {
             switch (i - lbl_15_bss_38) {
             case 0:

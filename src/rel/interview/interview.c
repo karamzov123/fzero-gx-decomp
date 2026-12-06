@@ -866,6 +866,7 @@ void fn_17_C9C(void) {
 /* fzgx:end fn_17_C9C */
 
 /* fzgx:begin fn_17_DB4 noprologue */
+#include "rel/main_rel/car_name.h"
 #include "game/pad.h"
 #include "types.h"
 
@@ -1022,7 +1023,6 @@ extern void fn_1_A8F40(u8);
 extern void fn_1_A8DD4(const char *, ...);
 extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12C710(s32);
-extern void *fn_1_7F49C(s16, s16, void *);
 extern u8 fn_1_B7C00(void);
 
 static inline s16 fn_17_DB4_entry(s32 kind, s16 row, s16 col, s16 i) {
@@ -114778,6 +114778,7 @@ void fn_17_50F0(void) {
 /* fzgx:end fn_17_50F0 */
 
 /* fzgx:begin fn_17_58E0 noprologue */
+#include "rel/main_rel/car_name.h"
 typedef signed short fn_17_58E0_s16;
 typedef signed long fn_17_58E0_s32;
 
@@ -114800,7 +114801,6 @@ extern void fn_1_4954C(fn_17_58E0_f32);
 extern void fn_1_4955C(fn_17_58E0_f32, fn_17_58E0_f32);
 extern void fn_1_496FC(fn_17_58E0_f32, fn_17_58E0_f32);
 extern void fn_1_49514(IvColor);
-extern char *fn_1_7F49C(fn_17_58E0_s16, fn_17_58E0_s16, char *);
 extern void fn_1_4AE0C(const char *, ...);
 extern char *fn_1_41418(IvTextList *, fn_17_58E0_u32);
 

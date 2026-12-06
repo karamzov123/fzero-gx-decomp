@@ -462,7 +462,6 @@ extern void fn_1_495B0(u32 value);
 extern void fn_1_49590(f32 value);
 extern void fn_1_49514(u32 *);
 extern s32 fn_1_F2280(s32);
-extern void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2);
 extern f32 lbl_8006D188(s16);
 extern void ghost_reset(void);
 extern void fn_1_ECE00(void);
@@ -4407,6 +4406,7 @@ int fn_1_EB85C(void) {
 /* fzgx:end fn_1_EB85C */
 
 /* fzgx:begin fn_1_EB8F4 noprologue */
+#include "rel/main_rel/car_name.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/ghost.h"
@@ -4501,7 +4501,6 @@ extern void fn_1_49514(u32 *);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_4AE0C(const char *, ...);
 extern s32 fn_1_F2280(s32);
-extern void *fn_1_7F49C(s16, s16, void *);
 extern f32 lbl_8006D188(s16);
 
 extern void ghost_reset(void);

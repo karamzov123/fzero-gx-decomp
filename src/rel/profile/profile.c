@@ -668,7 +668,6 @@ extern const FontDrawPacket lbl_1_rodata_26F8;
 extern char lbl_16_data_83430[];
 extern void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
 extern u32 lbl_16_data_83380[44];
-extern void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2);
 extern const u32 lbl_16_rodata_AC[];
 extern u16 fn_1_A5DB0(void);
 extern void fn_1_4966C(f32 value1, f32 value2);
@@ -38582,6 +38581,7 @@ void fn_16_2B68(s16 index) {
 /* fzgx:end fn_16_2B68 */
 
 /* fzgx:begin fn_16_2EEC noprologue */
+#include "rel/main_rel/car_name.h"
 #include "types.h"
 #include "font.h"
 #pragma section code_type ".fzgxpool"
@@ -38675,7 +38675,6 @@ extern void fn_1_49514(u32 *);
 extern void fn_1_4954C(f32);
 extern void fn_1_4965C(u8);
 extern void fn_1_495C8(u8);
-extern void *fn_1_7F49C(s16, s16, void *);
 
 void fn_16_2EEC(s16 index, s16 x, s16 y) {
     FontDrawPacket packet;
@@ -38751,7 +38750,7 @@ void fn_16_2EEC(s16 index, s16 x, s16 y) {
         fn_1_496FC(x + 0x7C, y + 0x40);
         fn_1_495A0(alpha);
         fn_1_4954C(0.5f);
-        fn_1_4AE0C(fn_1_7F49C(index, lbl_1_bss_8B614.unk_A, buf));
+        fn_1_4AE0C(fn_1_7F49C(index, lbl_1_bss_8B614.unk_A, (char *)buf));
     }
 }
 /* fzgx:end fn_16_2EEC */

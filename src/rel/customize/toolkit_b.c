@@ -336,11 +336,6 @@ typedef struct CustomizeData {
 
 #include "rel/customize/toolkit_render.h"
 
-typedef struct {
-    u8 pad_0[4];
-    f32 unk_4;
-    u8 pad_8[0xAC];
-} Fn3_1C8D0_Entry;
 
 typedef struct {
     u8 r, g, b, a;
@@ -680,7 +675,6 @@ extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
 extern u32 fn_80074188(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
-extern Fn3_1C8D0_Entry lbl_1_data_28060[];
 extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern u32 lbl_1_rodata_26F8;
 extern u32 lbl_801A66A8;
@@ -811,7 +805,6 @@ extern u8 lbl_3_bss_20860[];
 extern void lbl_8006E0A4(void *);
 extern void fn_3_15240(u8 *canvas, s16 x0, s16 y0, u16 n, s16 x1, s16 y1);
 extern s32 lbl_1_data_416B8[][3];
-extern void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2);
 extern s32 fn_1_F8158(s32 value);
 extern s32 fn_1_F809C(s32 value);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -1302,6 +1295,8 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
 /* fzgx:end fn_3_1C278 */
 
 /* fzgx:begin fn_3_1C8D0 noprologue */
+#include "rel/main_rel/burner.h"
+#include "rel/main_rel/car_name.h"
 #include "rel/main_rel/selection_text.h"
 #include "types.h"
 #include "rel/customize/toolkit_render.h"
@@ -1332,7 +1327,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern char *fn_1_7F49C(s16, s16, char *);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -1532,12 +1526,6 @@ extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 extern void fn_1_51990(FontDrawPacket *);
 extern u32 fn_1_13EF64(u32, u32, u32, char *, u32, FontColor *, void *, f32);
 
-typedef struct {
-    u8 pad_0[4];
-    f32 unk_4;
-    u8 pad_8[0xAC];
-} Fn3_1C8D0_Entry;
-extern Fn3_1C8D0_Entry lbl_1_data_28060[];
 extern void fn_80008BA8(void *, void *, u32);
 
 #define SWAP_KIND(v) \
@@ -1638,8 +1626,8 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
         packet.alpha = alpha;
         fn_1_4F734(&packet);
 
-        fn_80008BA8(desc, &lbl_1_data_28060[idx], 0xB4);
-        level = lbl_1_data_28060[idx].unk_4;
+        fn_80008BA8(desc, &lbl_1_data_28060.entries[idx], 0xB4);
+        level = lbl_1_data_28060.entries[idx].unk_4;
 
         fn_1_49410();
         fn_1_495FC();

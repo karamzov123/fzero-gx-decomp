@@ -647,7 +647,6 @@ extern void fn_1_4955C(f32 value1, f32 value2);
 extern void fn_1_4962C(void);
 extern char *fn_1_14FEAC(s16 arg0, s16 arg1, s16 arg2, char *out, s16 arg4);
 extern void fn_1_4CF3C(f32, void*, ...);
-extern void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2);
 extern SelImageTable lbl_1_rodata_8964;
 extern u32 fn_1_12F118(void);
 extern u8* fn_1_36AD0();

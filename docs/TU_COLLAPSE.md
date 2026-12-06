@@ -2726,3 +2726,17 @@ the `fn_1_51914`, `fn_1_5158C`, and `fn_1_51990` declarations. All 39
 compared production objects, regional source coverage, and 48 hashes are
 preserved. The full-file probe now reaches conflicting `fn_1_7F49C`
 declarations; no object split changed.
+
+At `cfa11a6b2`, the localized machine-name lookup `fn_1_7F49C` adopted a
+shared character-buffer signature in its owner and the compatible caller
+cohort. It copies the selected name and returns the same destination pointer.
+The existing word-aligned scratch buffers in Profile and Winning retain their
+layout. Callers with separately reconstructed integer ABI views were not
+migrated in this batch. Customize also uses the existing `MachineParameterRecord`
+data owner rather than defining a duplicate partial record at the same symbol.
+
+All 48 retail hashes and lint pass. The machine-name implementation matches
+retail, the 39 compared production objects are identical, and regional source
+registrations are unchanged. The whole-container probe gets past both the
+machine-name declaration and duplicate machine-parameter record; it now stops
+at the duplicate `fn_3_1D338_sprite` tag.

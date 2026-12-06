@@ -3710,6 +3710,7 @@ void fn_14_8600(void) {
 /* fzgx:end fn_14_8600 */
 
 /* fzgx:begin fn_14_8A54 */
+#include "rel/main_rel/car_name.h"
 extern s32 fn_1_B7E98(s32);
 extern void fn_1_50A90(FontDrawPacket *, s32, s32, s32, s32);
 extern void fn_1_5233C(void);
@@ -3729,7 +3730,6 @@ extern s32 fn_1_F8D10(void);
 extern void fn_1_F8D38(s32);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_55FF0(f32);
-extern char *fn_1_7F49C(s16, s16, char *);
 extern char *lbl_1_data_2BD54[][6];
 
 static f32 pp_fade = 1.0f;
