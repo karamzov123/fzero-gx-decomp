@@ -4731,7 +4731,8 @@ void fn_1_107F74(BgObj *obj, int flag) {
 
 static inline void fn_1_108128_cross(Vec3 *a, Vec3 *b, Vec3 *axb) {
     f32 ax = a->x, ay = a->y, az = a->z;
-    f32 bx = *(f32 *)&b->x, by = b->y, bz = b->z;  /* fzgx-allow: S2 volatile view keeps the verified load order */
+    /* WARNING: compiler-diff device, not original code: f32 view cast of b->x. A plain b->x renumbers the FPR webs of the cross product (measured: fn_1_106084 99.87%, register-only). */
+    f32 bx = *(f32 *)&b->x, by = b->y, bz = b->z;
     f32 nx = ay * bz;
     f32 ny = az * bx;
     f32 nz = ax * by;
