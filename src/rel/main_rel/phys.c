@@ -5060,6 +5060,7 @@ void fn_1_E39F0(void) {
 /* fzgx:end fn_1_E39F0 */
 
 /* fzgx:begin fn_1_E3C38 noprologue */
+#include "mathutil_vec_dot_prod.h"
 #include "game/main_rel/phys_types.h"
 #include "game/vec3.h"
 #include "ppc_intrinsics.h"
@@ -5196,26 +5197,8 @@ static inline f32 fn_1_E3C38_len2(Vec3 *v) {
     return sq;
 }
 
-/* as fn_1_DE180_dot (bg_for.c); the views keep the loads as real locals, as retail's allocation needs */
 static inline f32 fn_1_E3C38_dot(Vec3 *a, Vec3 *b) {
-    f32 result;
-    f32 ax;
-    f32 bx;
-    f32 ay;
-    f32 by;
-    f32 az;
-    f32 bz;
-
-    ax = *(volatile f32 *)&a->x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
-    bx = *(volatile f32 *)&b->x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
-    ay = *(volatile f32 *)&a->y;  /* fzgx-allow: S2 volatile view keeps the verified load order */
-    by = *(volatile f32 *)&b->y;  /* fzgx-allow: S2 volatile view keeps the verified load order */
-    az = a->z;
-    bz = b->z;
-    result = ax * bx;
-    result += ay * by;
-    result += az * bz;
-    return result;
+    return mathutil_vec_dot_prod(a, b);
 }
 
 /* out = a x b, all inputs read before the stores; read order as fn_1_DE180_cross (bg_for.c), b->y last */
@@ -5340,8 +5323,7 @@ static inline void fn_1_E3C38_move(E3C38Obj *obj) {
             if ((obj->unk_138 & 0x10000000) == 0 || 0.0f != len) {
                 dot = lbl_8006D534(&obj->unk_2C, &obj->unk_11C);
                 if (!(dot > 0.0f)) {
-                    /* fzgx-allow: S2 volatile view keeps the verified load order */
-                    k = -(((obj->unk_138 & 0x10000000) != 0) ? *(volatile f32 *)&obj->unk_20 : obj->unk_24);
+                    k = -(((obj->unk_138 & 0x10000000) != 0) ? obj->unk_20 : obj->unk_24);
                     push = dot * (k * len);
                     side = lbl_8006D0B4(1.0f - (f32)(dot * dot));
                     fn_1_E3C38_bounce(obj, &v, &c, len, side);
