@@ -1,19 +1,8 @@
 #include "types.h"
 #include "game/pad.h"
 
-/* A pad state (0x14 bytes); lbl_1_bss_9F8 holds one per port. */
-typedef struct {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[0x4];
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[0x4];
-    u16 unk_10;
-    u16 unk_12;
-} fn_4_0_Pad;
 
-extern fn_4_0_Pad lbl_1_bss_9F8[4];
+extern GamePad lbl_1_bss_9F8[4];
 
 extern void fn_1_A2D84(u32);
 
@@ -27,19 +16,19 @@ s32 fn_4_0(u32 out0, u32 a, u32 b, s32 index, u32 select)
     res = out0;
     if (index == -1) {
         if (select == 0) {
-            x = PAD_BIT(lbl_1_bss_9F8[0].unk_10, 3) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 3);
-            y = PAD_BIT(lbl_1_bss_9F8[0].unk_10, 2) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 2);
+            x = PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 3);
+            y = PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 2);
         } else {
-            x = PAD_BIT(lbl_1_bss_9F8[0].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 0);
-            y = PAD_BIT(lbl_1_bss_9F8[0].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 1);
+            x = PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 0);
+            y = PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 1);
         }
     } else {
         if (select == 0) {
-            x = PAD_BIT(lbl_1_bss_9F8[index].unk_10, 3) || PAD_BIT(lbl_1_bss_9F8[index].unk_12, 3);
-            y = PAD_BIT(lbl_1_bss_9F8[index].unk_10, 2) || PAD_BIT(lbl_1_bss_9F8[index].unk_12, 2);
+            x = PAD_BIT(lbl_1_bss_9F8[index].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[index].repeat.analog, 3);
+            y = PAD_BIT(lbl_1_bss_9F8[index].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[index].repeat.analog, 2);
         } else {
-            x = PAD_BIT(lbl_1_bss_9F8[index].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[index].unk_12, 0);
-            y = PAD_BIT(lbl_1_bss_9F8[index].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[index].unk_12, 1);
+            x = PAD_BIT(lbl_1_bss_9F8[index].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[index].repeat.analog, 0);
+            y = PAD_BIT(lbl_1_bss_9F8[index].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[index].repeat.analog, 1);
         }
     }
     if (x) n = -1;
