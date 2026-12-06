@@ -3006,3 +3006,15 @@ Removed the retired `movie_module:lbl_12_data_{E98,EA0,EC4}` records from
 `state/dataimports/GFZE01.json`. Both TUs emit exact `.text` and `.data`
 against retail; all three regional builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes
 each) and `fzgx lint` (0 findings) pass.
+
+### `THPDec.c` and `ADXT_InsertHdrSfa.c` own their native `.bss` buffers
+
+At `a65035259`, used `tools/consolidate/tu_define.py --apply` to move two
+single-consumer DOL `.bss` imports directly into their owning TUs:
+
+- `src/dol/thp/THPDec.c`: owns `lbl_801788C0` (`.bss 0x801788C0..0x801789C0`, `f32[64]`), retiring `dol/data/lbl_801788C0.c`
+- `src/dol/ADXT_InsertHdrSfa.c`: owns `lbl_8017B160` (`.bss 0x8017B160..0x8017B1A0`, `unsigned char[0x40]`), retiring `dol/data/lbl_8017B160.c`
+
+Both retired records were removed from `state/dataimports/GFZE01.json`. All
+three regional builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and
+`fzgx lint` (0 findings) pass.

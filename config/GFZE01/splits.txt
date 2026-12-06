@@ -317,6 +317,7 @@ dol/fn_80047608.c:
 
 dol/ADXT_InsertHdrSfa.c:
 	.text       start:0x8004768C end:0x80047834 align:4
+	.bss        start:0x8017B160 end:0x8017B1A0 align:8
 
 dol/adx/adx_sfa.c:
 	.text       start:0x80047834 end:0x80047864 align:4
@@ -1299,9 +1300,6 @@ dol/data/lbl_801A6678.c:
 dol/data/lbl_801A6680.c:
 	.sdata      start:0x801A6680 end:0x801A6688 align:32
 
-dol/data/lbl_801788C0.c:
-	.bss        start:0x801788C0 end:0x801789C0 align:8
-
 dol/data/lbl_80178CA8.c:
 	.bss        start:0x80178CA8 end:0x80178CB8 align:8
 
@@ -1319,9 +1317,6 @@ dol/data/lbl_8017B030.c:
 
 dol/data/lbl_8017B038.c:
 	.bss        start:0x8017B038 end:0x8017B158 align:8
-
-dol/data/lbl_8017B160.c:
-	.bss        start:0x8017B160 end:0x8017B1A0 align:8
 
 dol/data/lbl_8017B1A0.c:
 	.bss        start:0x8017B1A0 end:0x8017B5A0 align:8
@@ -1649,4 +1644,5 @@ dol/data/lbl_80188870.c:
 dol/thp/THPDec.c:
 	.text       start:0x80039C40 end:0x8003BE1C align:4
 	.rodata     start:0x8008FF50 end:0x8008FFE0 align:16
+	.bss        start:0x801788C0 end:0x801789C0 align:8
 	.sdata2     start:0x801A7178 end:0x801A71B8 align:8

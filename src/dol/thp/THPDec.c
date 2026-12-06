@@ -312,7 +312,7 @@ s32 fn_8003A91C(ThpDec *d) {
 }
 
 /* IDCT workspace: one 8x8 block of pass-1 results as paired singles */
-extern f32 lbl_801788C0[64];
+f32 lbl_801788C0[64];
 void fn_8003B63C(u8 *self, u8 idx, s16 *out);
 
 u8 fn_8003AB08(THPDecoder *dec) {
