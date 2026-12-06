@@ -1030,7 +1030,6 @@ extern void fn_1_12A2D0(s32 value);
 extern void fn_1_12AB38(void *arg0);
 extern void fn_1_80294(void *, void *, s32);
 extern void fn_1_984F0(void *object);
-extern u8 lbl_1_bss_7C85C__fzgx_offset_72[70];
 extern void fn_1_8D168(Sig_fn_1_8D168_Fn1_8D168State *);
 extern void fn_1_E4A38(u32 arg0, u16 arg1, u16 arg2, Cb arg3);
 extern f32 lbl_1_rodata_26F8[22];
@@ -1318,7 +1317,6 @@ extern void fn_1_F1950(void);
 extern u32 fn_8002071C();
 extern void fn_800206FC(u32 size);
 extern u32 ARGetDMAStatus(void);
-extern u8 lbl_1_bss_7C85C__fzgx_offset_71;
 extern u32 lbl_1_bss_7ED58[158];
 extern const f32 lbl_1_rodata_6D38;
 extern const f32 lbl_1_rodata_6D3C;
@@ -1378,7 +1376,7 @@ typedef struct Obj1838 {
     s16 unk_0;
     s16 unk_2;
     u32 unk_4;
-    u8 unk_8[0x98]; /* Unknown retail object 0x7C9C0: no function of this unit touches it, so it rides on 0x7C9B8 to keep its place in .bss. */
+    u8 unk_8[0x98]; /* Unknown record bytes: retail symbols 0x7C9B8 as one 0xA0 object, and no function of the TU names an address past its first word. */
 } Obj1838;
 
 typedef struct Ghost7C970 {
@@ -1516,7 +1514,7 @@ void (*fzgx_handlers_3E3F0[17])(void) = {(void (*)(void))1};
 u8 fzgx_pool_gap_3E434[0xF8] = {1};
 s32 fzgx_obj_lbl_1_data_3E52C = 1;
 s32 fzgx_obj_lbl_1_data_3E530 = 1;
-s16 lbl_1_data_3E530__fzgx_offset_4 = 1;
+s16 fzgx_obj_lbl_1_data_3E534 = 1;
 s16 fzgx_pool_gap_3E536 = 1;
 u8 fzgx_pool_gap_3E538[0xF4] = {1};
 
@@ -1611,7 +1609,7 @@ void fn_1_E9770(u32 a, u32 b, u8 race_type, u8 course) {
     }
     lbl_1_bss_7C94C = 1;
     lbl_1_bss_7B18C = 0;
-    lbl_1_data_3E530__fzgx_offset_4 = -1;
+    fzgx_obj_lbl_1_data_3E534 = -1;
 }
 /* fzgx:end fn_1_E9770 */
 
@@ -1774,7 +1772,7 @@ void fn_1_E9CFC(void) {
     }
     lbl_1_bss_7C94C = 1;
     lbl_1_bss_7B18C = 0;
-    lbl_1_data_3E530__fzgx_offset_4 = -1;
+    fzgx_obj_lbl_1_data_3E534 = -1;
 }
 /* fzgx:end fn_1_E9CFC */
 
@@ -2024,8 +2022,8 @@ void fn_1_EA314(s32 arg) {
                     lbl_1_bss_7C80C[slot2][last] = recs[last].unk_1;
                     lbl_1_bss_7C820[slot2][last] = recs[last].unk_6;
                     lbl_1_bss_7C98C[slot2] = rec->unk_1E1 * 1000 + rec->unk_1E0 * 60000 + rec->unk_1E2;
-                    lbl_1_bss_7C950[slot2] = lbl_1_data_3E530__fzgx_offset_4;
-                    if (lbl_1_data_3E530__fzgx_offset_4 >= 41 && lbl_1_data_3E530__fzgx_offset_4 < 58) {
+                    lbl_1_bss_7C950[slot2] = fzgx_obj_lbl_1_data_3E534;
+                    if (fzgx_obj_lbl_1_data_3E534 >= 41 && fzgx_obj_lbl_1_data_3E534 < 58) {
                         p = fn_1_36AD0();
                         lbl_1_bss_7C95C[slot2] = 1;
                         lbl_1_bss_7C970.unk_0[slot2][0] = p[0x81A4];
