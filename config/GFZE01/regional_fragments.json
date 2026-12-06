@@ -1577,8 +1577,11 @@
       "fn_1_15C35C"
     ],
     "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "mw_version": "GC/2.0",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
     "tu": "rel/main_rel/bg_win_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -3035,8 +3038,11 @@
       "fn_1_15BCDC"
     ],
     "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [],
+    "mw_version": "GC/2.0",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
     "tu": "rel/main_rel/bg_win_regional.c",
     "matching_for": [
       "GFZJ01",
