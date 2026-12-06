@@ -2609,8 +2609,6 @@ void fn_1_F3D0(fn_1_F3D0_Arg *arg) {
 
 /* Retail rematerialises the __FILE__ string address (dat + 0x68) at each
  * allocation; keep MWCC from hoisting it into a saved register. */
-/* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 322 disassembly lines (live_camera/fn_1_F6A8.c) */
-#pragma opt_common_subs off
 /* Load the three live-camera data files into freshly allocated buffers. */
 void fn_1_F6A8(void) {
     s32 size;
@@ -2704,7 +2702,6 @@ void fn_1_F6A8(void) {
 
     fn_80006E10(lbl_1_data_4708);
 }
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_F6A8 */
 
 /* fzgx:begin fn_1_FA84 noprologue */
