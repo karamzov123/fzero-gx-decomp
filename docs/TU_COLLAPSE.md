@@ -1821,9 +1821,11 @@ findings. No build units, pool mappings, or data imports were retired.
 than a one-field struct. The USA symbol map describes the object as four
 bytes; the generated function matches retail in all three regions. This
 clears the first whole-file redeclaration conflict in `title/operation.c`,
-but does not collapse a unit. The next conflict is `fn_1_48140`: unused
-declarations in several blocks differ from its `void fn_1_48140(int)`
-definition in `main_rel/bitmap.c`.
+but does not collapse a unit. Five unused `fn_1_48140` declarations that
+disagreed with its `void fn_1_48140(int)` definition in `main_rel/bitmap.c`
+were then removed. The five affected USA functions still match retail in
+objdiff. The next whole-file conflict is the declaration of `fn_8_69D8`;
+this remains open and no unit was merged.
 
 ### `spline.c` was three TUs: `spline.c`, `spline_b.c`, `spline_c.c`
 
