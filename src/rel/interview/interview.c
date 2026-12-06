@@ -17038,10 +17038,10 @@ extern s16 fn_1_12CB04(s16);
 /* fzgx: the address is an argument of an inlined function, so MWCC re-materialises
    it per call instead of CSE-ing it off the TU base (retail 0x3F58 lis/addi r3). */
 /* WARNING: compiler-diff device, not original code: helper with parameter self-assignments forces the per-site lis/addi of lbl_17_bss_D8; removing the self-assignments or the helper: 326 lines */
-static inline Obj_17_bss_D8_AtC *slot_ptr(void *db, u32 offset) {
+static inline Obj_17_bss_D8_Slot *slot_ptr(void *db, u32 offset) {
     db = db;
     offset = offset;
-    return *(Obj_17_bss_D8_AtC **)((u8 *)db + offset);
+    return *(Obj_17_bss_D8_Slot **)((u8 *)db + offset);
 }
 #define ROWS ((fn_17_3E08_InterviewVec *)lbl_17_data_62A48)
 #define SEAT_NODE(expr, Type) \
@@ -17073,7 +17073,7 @@ static inline Obj_17_bss_D8_AtC *slot_ptr(void *db, u32 offset) {
     } while (0)
 
 void fn_17_3E08(void) {
-    Obj_17_bss_D8_At0 *o;
+    Obj_17_bss_D8_Slot *o;
     s16 i;
     f32 *rod = lbl_17_rodata_0;
     s32 flag;
@@ -17081,16 +17081,16 @@ void fn_17_3E08(void) {
         o = lbl_17_bss_D8.unk_0[i];
         switch ((s16)fn_1_12CB04(fn_1_12C710(o->unk_88))) {
         case 2:
-            SEAT_NODE(o, Obj_17_bss_D8_At0);
-            SEAT_NODE(lbl_17_bss_D8.unk_0[2], Obj_17_bss_D8_At0);
-            SEAT_NODE(slot_ptr(&lbl_17_bss_D8, 0xC), Obj_17_bss_D8_AtC);
+            SEAT_NODE(o, Obj_17_bss_D8_Slot);
+            SEAT_NODE(lbl_17_bss_D8.unk_0[2], Obj_17_bss_D8_Slot);
+            SEAT_NODE(slot_ptr(&lbl_17_bss_D8, 0xC), Obj_17_bss_D8_Slot);
             break;
         case 1:
-            SEAT_NODE(o, Obj_17_bss_D8_At0);
-            SEAT_NODE(lbl_17_bss_D8.unk_0[2], Obj_17_bss_D8_At0);
+            SEAT_NODE(o, Obj_17_bss_D8_Slot);
+            SEAT_NODE(lbl_17_bss_D8.unk_0[2], Obj_17_bss_D8_Slot);
             break;
         case 0:
-            SEAT_NODE(o, Obj_17_bss_D8_At0);
+            SEAT_NODE(o, Obj_17_bss_D8_Slot);
             break;
         }
     }
@@ -17341,7 +17341,7 @@ void fn_17_424C(void) {
 
 
 void fn_17_4540(void) {
-    Obj_17_bss_D8_At0 *state = lbl_17_bss_D8.unk_0[0];
+    Obj_17_bss_D8_Slot *state = lbl_17_bss_D8.unk_0[0];
     Obj_17_bss_60 *data = &lbl_17_bss_60;
 
     if ((s32)state->unk_88 != 7)
@@ -129289,7 +129289,7 @@ extern void fn_1_935E4(void *, void *, const char *, f32);
 
 void fn_17_6848(u8 *arg0, u8 arg1, f32 arg2) {
     f32 value = arg2;
-    Obj_17_bss_D8_At0 *object = lbl_17_bss_D8.unk_0[0];
+    Obj_17_bss_D8_Slot *object = lbl_17_bss_D8.unk_0[0];
     s16 mode;
     s16 state;
 
@@ -129306,13 +129306,13 @@ void fn_17_6848(u8 *arg0, u8 arg1, f32 arg2) {
         object->unk_AC = lbl_17_rodata_20;
         object->unk_B0 = lbl_17_rodata_20;
         {
-            Obj_17_bss_D8_At0 *o8 = lbl_17_bss_D8.unk_0[2];
+            Obj_17_bss_D8_Slot *o8 = lbl_17_bss_D8.unk_0[2];
             o8->unk_A8 = lbl_17_rodata_20;
             o8->unk_AC = lbl_17_rodata_20;
             o8->unk_B0 = lbl_17_rodata_20;
         }
         {
-            Obj_17_bss_D8_At0 *oC = lbl_17_bss_D8.unk_0[3];
+            Obj_17_bss_D8_Slot *oC = lbl_17_bss_D8.unk_0[3];
             oC->unk_A8 = lbl_17_rodata_20;
             oC->unk_AC = lbl_17_rodata_20;
             oC->unk_B0 = lbl_17_rodata_20;
@@ -129325,7 +129325,7 @@ void fn_17_6848(u8 *arg0, u8 arg1, f32 arg2) {
         object->unk_AC = lbl_17_rodata_20;
         object->unk_B0 = lbl_17_rodata_20;
         {
-            Obj_17_bss_D8_At0 *o8b = lbl_17_bss_D8.unk_0[2];
+            Obj_17_bss_D8_Slot *o8b = lbl_17_bss_D8.unk_0[2];
             o8b->unk_A8 = lbl_17_rodata_20;
             o8b->unk_AC = lbl_17_rodata_20;
             o8b->unk_B0 = lbl_17_rodata_20;
@@ -129353,7 +129353,7 @@ extern s16 fn_1_12CB04(s16);
 extern void fn_1_935E4(void *, void *, const char *, f32);
 
 void fn_17_69EC(void *arg0, f32 farg0) {
-    Obj_17_bss_D8_At0 *object = lbl_17_bss_D8.unk_0[0];
+    Obj_17_bss_D8_Slot *object = lbl_17_bss_D8.unk_0[0];
     u8 *data = *(u8 **)((u8 *)object + 0x150);
 
     if (*(f32 *)(data + 0x4C) == *(f32 *)(data + 0x50)) {
@@ -143655,7 +143655,7 @@ void fn_17_74C0(Obj_17_bss_60 *interview) {
     fn_17_74C0_InterviewState *state = (fn_17_74C0_InterviewState *)lbl_17_bss_D8.unk_0[0];
     InterviewChild *child = (InterviewChild *)((u8 *)interview + 0x18);
 
-    interview->unk_58 = 0;
+    interview->unk_18.unk_40 = 0;
     child->value_42 = interview->unk_C;
     child->value_44 = state->value_88;
     fn_17_7728(child);
@@ -143944,8 +143944,8 @@ typedef struct {
 /* local view of lbl_17_bss_D8's first two words; interview.h's Obj_17_bss_D8 pads to 0x24 bytes, past the 0x22-byte
  * object. The record +0x4 points to is laid out like the ones at +0x0 and +0x8 */
 typedef struct {
-    Obj_17_bss_D8_At0 *unk_0;
-    Obj_17_bss_D8_At8 *unk_4;
+    Obj_17_bss_D8_Slot *unk_0;
+    Obj_17_bss_D8_Slot *unk_4;
 } fn_17_7A74_Group;
 
 /* the retail TU's .bss objects this function uses, at their retail offsets, so MWCC addresses them off one
@@ -144091,7 +144091,7 @@ void fn_17_7A74(fn_17_7A74_State *state) {
     camera->unk_20 = state->unk_20;
     camera->unk_1C = state->unk_0;
     if ((fzgx_obj_lbl_17_bss_58 & 1) && lbl_17_bss_58__fzgx_offset_4 < 5 && state->unk_40 >= 2) {
-        Obj_17_bss_D8_At8 *p = fzgx_obj_lbl_17_bss_D8.unk_4;
+        Obj_17_bss_D8_Slot *p = fzgx_obj_lbl_17_bss_D8.unk_4;
 
         camera->unk_4.x = p->unk_A8;
         camera->unk_4.z = p->unk_B0 - 1.0f;
@@ -145527,7 +145527,7 @@ u8 fzgx_pool_gap_3;
 u8 fzgx_pool_gap_4[0x50];
 s32 fzgx_obj_lbl_17_bss_54;
 u8 fzgx_pool_gap_58[0x80];
-Obj_17_bss_D8_At0 *fzgx_obj_lbl_17_bss_D8;
+Obj_17_bss_D8_Slot *fzgx_obj_lbl_17_bss_D8;
 u8 fzgx_pool_gap_DC[0xBC];
 u32 fzgx_obj_lbl_17_bss_198[0x5E];
 u8 lbl_17_bss_198__fzgx_offset_178;  /* the three headline indices */

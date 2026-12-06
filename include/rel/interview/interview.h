@@ -2,6 +2,7 @@
 #define REL_INTERVIEW_INTERVIEW_H
 
 #include "types.h"
+#include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/interview/data/lbl_17_data_63D20.h"
 #include "rel/interview/data/lbl_17_data_63BD0.h"
@@ -14,31 +15,26 @@
 
 // lbl_17_bss_D8: .bss size 0x74, 15 refs from interview.c
 typedef struct {
-    u8 pad_0[0x18];
+    u8 pad_0[0x6];
+    u8 unk_6;  // 0 loads, 0 stores
+    u8 pad_7[0x5];
+    s16 unk_C;  // 1 loads, 0 stores
+    u8 pad_E[0xA];
     u32 unk_18;  // 2 loads, 2 stores
     u8 pad_1C[0x6C];
     u32 unk_88;  // 13 loads, 0 stores
-    u8 pad_8C[0x1C];
-    f32 unk_A8;  // 0 loads, 5 stores
-    f32 unk_AC;  // 0 loads, 5 stores
-    f32 unk_B0;  // 0 loads, 5 stores
-} Obj_17_bss_D8_At0;
+    s32 unk_8C;  // 0 loads, 0 stores
+    u8 pad_90[0x8];
+    s16 unk_98;  // 0 loads, 0 stores
+    u8 pad_9A[0x6];
+    s16 unk_A0;  // 0 loads, 0 stores
+    u8 pad_A2[0x6];
+    f32 unk_A8;  // 0 loads, 18 stores
+    f32 unk_AC;  // 0 loads, 18 stores
+    f32 unk_B0;  // 0 loads, 18 stores
+} Obj_17_bss_D8_Slot;
 typedef struct {
-    u8 pad_0[0xA8];
-    f32 unk_A8;  // 0 loads, 8 stores
-    f32 unk_AC;  // 0 loads, 8 stores
-    f32 unk_B0;  // 0 loads, 8 stores
-} Obj_17_bss_D8_At8;
-typedef struct {
-    u8 pad_0[0xC];
-    s16 unk_C;  // 1 loads, 0 stores
-    u8 pad_E[0x9A];
-    f32 unk_A8;  // 0 loads, 5 stores
-    f32 unk_AC;  // 0 loads, 5 stores
-    f32 unk_B0;  // 0 loads, 5 stores
-} Obj_17_bss_D8_AtC;
-typedef struct {
-    Obj_17_bss_D8_At0 *unk_0[8];  // 24 loads, 1 stores
+    Obj_17_bss_D8_Slot *unk_0[8];  // 24 loads, 1 stores
     u8 unk_20;  // 0 loads, 0 stores
     u8 unk_21;  // 0 loads, 0 stores
     u8 unk_22;  // 0 loads, 0 stores
@@ -72,11 +68,27 @@ extern u8 lbl_17_data_63E50[0x250];
 
 // lbl_17_bss_60: .bss size 0x76, 4 refs from interview.c
 typedef struct {
-    u8 pad_0[0x84];
+    u8 pad_0[0x6];
+    s16 unk_6;  // 0 loads, 0 stores
+    u8 pad_8[0x7C];
     s16 unk_84;  // 2 loads, 0 stores
     u8 pad_86[0x12];
     s16 unk_98;  // 2 loads, 0 stores
 } Obj_17_bss_60_At14;
+typedef struct {
+    f32 unk_0;  // 0 loads, 0 stores
+    u8 pad_4[0x1C];
+    s16 unk_20;  // 0 loads, 0 stores
+    s16 unk_22;  // 0 loads, 0 stores
+    s16 unk_24;  // 0 loads, 0 stores
+    u8 pad_26[0x2];
+    Vec3 unk_28;  // 0 loads, 0 stores
+    Vec3 unk_34;  // 0 loads, 0 stores
+    s16 unk_40;  // 0 loads, 0 stores
+    s16 unk_42;  // 0 loads, 0 stores
+    s16 unk_44;  // 0 loads, 0 stores
+    u8 pad_46[0x2];
+} Obj_17_bss_60_Cam;
 typedef struct {
     s32 unk_0;  // 3 loads, 0 stores
     u32 unk_4;  // 0 loads, 0 stores
@@ -86,13 +98,8 @@ typedef struct {
     u8 pad_E[0x2];
     u32 unk_10;  // 1 loads, 0 stores
     Obj_17_bss_60_At14 *unk_14;  // 2 loads, 0 stores
-    u8 pad_18[0x22];
-    s16 unk_3A;  // 0 loads, 0 stores
-    u8 pad_3C[0x1C];
-    s16 unk_58;  // 0 loads, 0 stores
-    s16 unk_5A;  // 0 loads, 0 stores
-    s16 unk_5C;  // 0 loads, 0 stores
-    u8 pad_5E[0x16];
+    Obj_17_bss_60_Cam unk_18;
+    u8 pad_60[0x14];
     s16 unk_74;  // 0 loads, 0 stores
     s16 unk_76;  // 0 loads, 0 stores
 } Obj_17_bss_60;
