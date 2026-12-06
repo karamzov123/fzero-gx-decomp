@@ -117,6 +117,21 @@
    "4914": "u32"
   }
  },
+ "lbl_1_data_47B4": {
+  "self": "LiveCameraEntry",
+  "array": {
+   "size": 32,
+   "dims": [
+    20
+   ]
+  },
+  "fields": {
+   "0": "Vec3",
+   "C": "Vec3",
+   "18": "s16",
+   "1C": "s32"
+  }
+ },
  "lbl_1_data_4AA0": {
   "self": "LiveCameraPreset",
   "array": {
