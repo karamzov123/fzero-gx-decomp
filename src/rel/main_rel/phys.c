@@ -294,60 +294,6 @@ typedef struct fn_1_DD890_Vec3 {
 } fn_1_DD890_Vec3;
 
 typedef struct {
-    u8 pad_0[0x3ba];
-    s16 state;
-    u8 pad_3BC[0x84];
-} CarTestCar;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Fn183D28Vec3;
-
-typedef struct {
-    u8 pad_0[0x14c];
-    Fn183D28Vec3 pos;
-    u8 pad_158[0x200 - 0x158];
-    f32 unk_200;
-} Fn183D28Body;
-
-typedef struct {
-    u8 pad_0[0x8];
-    Fn183D28Vec3 dir;
-    f32 radius;
-} Fn183D28Target;
-
-typedef struct {
-    s16 limit;
-    s16 pad_2;
-    Fn183D28Target **target;
-    u8 pad_8[4];
-} Fn183D28Entry;
-
-typedef struct {
-    u8 pad_0[0x8];
-    Fn183D28Target **target;
-} Fn183D28Slot;
-
-typedef struct {
-    u8 pad_0[0x344];
-    Fn183D28Slot *slots[1];
-} Fn183D28Alt;
-
-typedef struct {
-    u8 pad_0[0x320];
-    s16 index;
-    u8 pad_322[0xa];
-    Fn183D28Body *body;
-    Fn183D28Entry entries[6];
-    u8 pad_378[0x18];
-    u32 flags;
-    u8 pad_394[0xc];
-    Fn183D28Alt *alt;
-} Fn183D28Car;
-
-typedef struct {
     u32 unk0;
     f32 value;
 } E5734Obj;
@@ -588,13 +534,9 @@ extern void lbl_8006D7DC(void *);
 extern void lbl_8006DB74(void *);
 extern void lbl_8006DAEC(void);
 extern void lbl_8006DB30(void);
-extern s8 fn_1_84408(CarTestCar *);
-extern void fn_1_8E084(CarTestCar *, u32 *, s32);
-extern s8 fn_1_84124(Fn183D28Car *, s8, s8, u8 *);
-extern s8 fn_1_84644(Fn183D28Body *);
 extern f32 fn_1_E5734(E5734Obj *self);
 extern u32 lbl_801A66A0;
-extern void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Fn183D28Vec3 *arg3);
+extern void fn_1_9BBE4(void *arg0, u32 arg1, u32 arg2, Vec3 *arg3);
 extern s32 fn_1_54F5C(void *arg0, f32 arg1, f32 arg2);
 extern void fn_1_553C4(void *value, void *arg);
 extern void fn_1_A8DD4(const char *format, ...);
@@ -613,7 +555,7 @@ extern void mathutil_mtxA_from_quat(void *);
 extern void fzgx_pool_sink(const void *, f32);
 extern f32 fn_1_9E14C(f32, u32, u32);
 extern f32 fn_1_9E194(u32, void *, f32);
-extern void fn_1_A5594(u32 arg0, Fn183D28Vec3 *pos);
+extern void fn_1_A5594(u32 arg0, Vec3 *pos);
 extern void *fn_1_86254(int index);
 extern void lbl_8006E0B4(f32, f32, f32);
 extern void fn_8006E2B0(Vec3 *, Vec3 *);
@@ -1132,84 +1074,6 @@ void fn_1_DD4DC(DDObj *obj) {
 #include "types.h"
 #include "rel/main_rel/bg_for.h"
 
-/* begin game/main_rel/car_test_types.h (deltawave784/fzgx, CC0) */
-#ifndef GAME_MAIN_REL_CAR_TEST_TYPES_H
-#define GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-// Types (and the externs that name them) of car_test.c, hoisted out of its prologue so that
-// a block can compile standalone and under the prologue. Hand-owned (librarian).
-
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Fn183D28Vec3;
-
-typedef struct {
-    u8 pad_0[0x14c];
-    Fn183D28Vec3 pos;
-    u8 pad_158[0x200 - 0x158];
-    f32 unk_200;
-} Fn183D28Body;
-
-typedef struct {
-    u8 pad_0[0x8];
-    Fn183D28Vec3 dir;
-    f32 radius;
-} Fn183D28Target;
-
-typedef struct {
-    s16 limit;
-    s16 pad_2;
-    Fn183D28Target **target;
-    u8 pad_8[4];
-} Fn183D28Entry;
-
-typedef struct {
-    u8 pad_0[0x8];
-    Fn183D28Target **target;
-} Fn183D28Slot;
-
-typedef struct {
-    u8 pad_0[0x344];
-    Fn183D28Slot *slots[1];
-} Fn183D28Alt;
-
-typedef struct {
-    u8 pad_0[0x320];
-    s16 index;
-    u8 pad_322[0xa];
-    Fn183D28Body *body;
-    Fn183D28Entry entries[6];
-    u8 pad_378[0x18];
-    u32 flags;
-    u8 pad_394[0xc];
-    Fn183D28Alt *alt;
-} Fn183D28Car;
-
-typedef struct {
-    u32 flags;
-    u8 pad_4[0x5];
-    u8 count;
-    u8 pad_A[0x14AE];
-    f64 pad_14B8;
-} CarTestInfo;
-
-typedef struct {
-    u8 pad_0[0x3ba];
-    s16 state;
-    u8 pad_3BC[0x84];
-} CarTestCar;
-
-extern s8 fn_1_84408(CarTestCar *);
-extern void fn_1_8E084(CarTestCar *, u32 *, s32);
-extern s8 fn_1_84124(Fn183D28Car *, s8, s8, u8 *);
-extern s8 fn_1_84644(Fn183D28Body *);
-
-#endif  // GAME_MAIN_REL_CAR_TEST_TYPES_H
-
-/* end game/main_rel/car_test_types.h */
 /* begin game/vec3.h (deltawave784/fzgx, CC0) */
 #ifndef GAME_VEC3_H
 #define GAME_VEC3_H
@@ -1252,7 +1116,7 @@ extern struct fn_1_DD890_lbl_801A66A0 lbl_801A66A0[1];
 extern void lbl_8006DFE8(const void *);
 extern void lbl_8006DBAC(void *);
 extern void lbl_8006DB74(void *);
-extern u32 fn_1_9BBE4(void *, u32, u32, Fn183D28Vec3 *);
+extern void fn_1_9BBE4(void *, u32, u32, Vec3 *);
 extern void mathutil_mtxA_rotate_y(s32);
 extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_z(s32);
@@ -1368,7 +1232,7 @@ void fn_1_DD890(DDObj *arg0, f32 arg1) {
             mathutil_mtxA_rotate_y((v20 * (u32)v19));
         }
         lbl_8006DB74(&mtx);
-        fn_1_9BBE4((void *)lbl_1_bss_3BE0->unk_54, S(14), S(14), (Fn183D28Vec3 *)&mtx);
+        fn_1_9BBE4((void *)lbl_1_bss_3BE0->unk_54, S(14), S(14), (Vec3 *)&mtx);
         *(u32 *)v18 |= 0x80000000;
         for (i = 0; i < 4; i++) {
             if (*(s16 *)((u8 *)arg0 + i * 2 + 0x10) != -1) {
@@ -1378,7 +1242,7 @@ void fn_1_DD890(DDObj *arg0, f32 arg1) {
                 *(f32 *)(v18 + 44) = 1.0f - t6;
                 lbl_8006DBAC((Vec3 *)&arg0->mC4);
                 lbl_8006DB74(&mtx);
-                fn_1_9BBE4((void *)lbl_1_bss_3BE0->unk_54, *(s16 *)((u8 *)arg0 + i * 2 + 0x10), *(s16 *)((u8 *)arg0 + i * 2 + 0x10), (Fn183D28Vec3 *)&mtx);
+                fn_1_9BBE4((void *)lbl_1_bss_3BE0->unk_54, *(s16 *)((u8 *)arg0 + i * 2 + 0x10), *(s16 *)((u8 *)arg0 + i * 2 + 0x10), (Vec3 *)&mtx);
                 *(u32 *)v18 |= 0x80000000;
             }
         }
