@@ -14731,10 +14731,7 @@
       "@155": "lbl_1_data_2A0C0+0xA4",
       "@156": "lbl_1_data_2A0C0+0xA8"
     },
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
