@@ -6,7 +6,7 @@
 #include "rel/main_rel/task.h"
 #include "rel/main_rel/task_manager.h"
 #include "font.h"
-extern f32 lbl_17_rodata_0[6];
+extern f32 lbl_17_rodata_0[];
 extern const f32 lbl_17_rodata_1C;
 typedef struct {
     u8 pad0[0xE0];
@@ -144967,76 +144967,52 @@ void fn_17_849C(f32 value) {
 #pragma opt_dead_assignments reset
 /* fzgx:end fn_17_849C */
 
-/* fzgx:begin fn_17_86C4 noprologue */
+/* fzgx:begin fn_17_86C4 */
 #include "types.h"
 
-extern f32 lbl_17_rodata_0[];
-extern u32 lbl_1_rodata_26F8[];
 
 extern int fn_1_FA638(void);
 extern void fn_1_50190(void*, f32, f32, f32, f32, f32, f32);
 
-typedef struct {
-    u32 word04;
-    f32 float08;
-    f32 float0c;
-    f32 float10;
-    u32 word14[7];
-    f32 float30;
-    u32 word34;
-    u32 word38[9];
-} InterviewParams;
 
 void fn_17_86C4(f32 a, f32 b, f32 c, f32 d) {
     f32* rodata = lbl_17_rodata_0;
-    InterviewParams params;
+    FontDrawPacket params;
 
     if (fn_1_FA638()) {
-        params = *(InterviewParams*)lbl_1_rodata_26F8;
-        params.word04 = 0x00008c08;
-        params.float08 = a;
-        params.float0c = b;
-        params.float10 = rodata[108];
-        params.word34 = 10;
-        params.float30 = rodata[6];
+        params = lbl_1_rodata_26F8;
+        params.image = 0x00008c08;
+        params.x = a;
+        params.y = b;
+        params.z = rodata[108];
+        params.flags = 10;
+        params.alpha = rodata[6];
         fn_1_50190(&params, c, d, rodata[8], rodata[8], rodata[108], rodata[108]);
     }
 }
 /* fzgx:end fn_17_86C4 */
 
-/* fzgx:begin fn_17_87C0 noprologue */
+/* fzgx:begin fn_17_87C0 */
 #include "font.h"
 #include "types.h"
 
-extern f32 lbl_17_rodata_0[];
-extern u32 lbl_1_rodata_26F8[];
 
 extern u8 fn_1_B7C00(void);
 
-typedef struct {
-    u32 word04;
-    f32 float08;
-    f32 float0c;
-    f32 float10;
-    u32 word14[7];
-    f32 float30;
-    u32 word34;
-    u32 word38[9];
-} InterviewParams;
 
 void fn_17_87C0(f32 value) {
     f32* rodata = lbl_17_rodata_0;
-    InterviewParams params;
+    FontDrawPacket params;
 
     if (!fn_1_B7C00()) {
-        params = *(InterviewParams*)lbl_1_rodata_26F8;
-        params.word04 = 0x00008c03;
-        params.float08 = rodata[168];
-        params.float0c = rodata[169];
-        params.float10 = rodata[108];
-        params.float30 = value;
-        params.word34 = 5;
-        fn_1_4F734((FontDrawPacket *)&params.word04);
+        params = lbl_1_rodata_26F8;
+        params.image = 0x00008c03;
+        params.x = rodata[168];
+        params.y = rodata[169];
+        params.z = rodata[108];
+        params.alpha = value;
+        params.flags = 5;
+        fn_1_4F734(&params);
     }
 }
 /* fzgx:end fn_17_87C0 */
@@ -145450,7 +145426,7 @@ void fn_17_8C7C(s16 arg0) {
 }
 /* fzgx:end fn_17_8C7C */
 
-/* fzgx:begin fn_17_8D28 noprologue */
+/* fzgx:begin fn_17_8D28 */
 #include "font.h"
 #include "types.h"
 
@@ -145474,9 +145450,7 @@ struct fn_17_8D28_lbl_17_rodata_0 {
     f32 unk_2E0;
 };
 
-extern struct fn_17_8D28_lbl_17_rodata_0 lbl_17_rodata_0;
 extern void fn_17_8E68(s16 arg0, s16 arg1);
-extern const FontDrawPacket lbl_1_rodata_26F8;
 extern void fn_1_51914(const Sig_fn_1_51914_fn_1_51914_state *);
 extern void fn_1_51990(void *);
 
@@ -145488,7 +145462,7 @@ void fn_17_8D28(void) {
     f32 v2;
     FontDrawPacket loc_8;
     /* frame */
-    p_lbl_17_rodata_0 = (struct fn_17_8D28_lbl_17_rodata_0 *)&lbl_17_rodata_0;
+    p_lbl_17_rodata_0 = (struct fn_17_8D28_lbl_17_rodata_0 *)lbl_17_rodata_0;
     loc_8 = lbl_1_rodata_26F8;
     loc_8.image = (0x10000 - 29689);
     fn_1_51914((const Sig_fn_1_51914_fn_1_51914_state *)&loc_8);
