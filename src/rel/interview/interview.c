@@ -10,6 +10,7 @@
 #include "game/vec3.h"
 #include "dolphin/gx/GXStruct.h"
 #include "rel/interview/pad_status.h"
+#include "rel/interview/sound_state.h"
 extern f32 lbl_17_rodata_0[];
 extern const f32 lbl_17_rodata_1C;
 /* the 0x5E-byte record at lbl_17_bss_60+0x18 that fn_17_750C and fn_17_74C0 hand to fn_17_7728 and fn_17_7A74 */
@@ -41,7 +42,6 @@ typedef struct {
 extern InterviewTimer lbl_1_bss_5138;
 extern u32 lbl_1_bss_6D82C;
 extern u32 lbl_1_bss_6EAB4;
-extern void *lbl_1_bss_6EAD0;
 extern s16 lbl_1_bss_968;
 extern s16 lbl_1_bss_96A;
 typedef struct {
@@ -462,6 +462,7 @@ void fn_17_3F0(void) {
 /* fzgx:end fn_17_3F0 */
 
 /* fzgx:begin fn_17_6C8 noprologue */
+#include "rel/interview/sound_state.h"
 #include "types.h"
 #include "game/vec3.h"
 #include "rel/interview/data/lbl_17_data_63BD0.h"
@@ -514,17 +515,11 @@ typedef struct IvInfo {
     u8 unk_190;
 } IvInfo;
 
-typedef struct IvSound {
-    u32 first;
-    u32 second;
-} IvSound;
-
 typedef struct IvBss5138 {
     u8 pad[0xE2];
     u8 unk_E2;
 } IvBss5138;
 
-extern IvSound *lbl_1_bss_6EAD0;
 extern u32 lbl_1_bss_6EAB4;
 extern IvBss5138 lbl_1_bss_5138;
 extern s16 lbl_1_bss_968;
@@ -661,6 +656,7 @@ void fn_17_6C8(void) {
 /* fzgx:end fn_17_6C8 */
 
 /* fzgx:begin fn_17_9F8 noprologue */
+#include "rel/interview/sound_state.h"
 #include "types.h"
 
 struct fn_17_9F8_state {
@@ -694,7 +690,6 @@ struct fn_17_9F8_sys {
 extern struct fn_17_9F8_state lbl_17_bss_0;
 extern struct fn_17_9F8_audio lbl_1_bss_6EAB4;
 extern struct fn_17_9F8_sys lbl_1_bss_5138;
-extern u32 *lbl_1_bss_6EAD0;
 
 extern s32 fn_1_C24A4(void);
 extern u8 fn_1_B7C00(void);
@@ -741,7 +736,7 @@ void fn_17_9F8(void) {
 
     if (st->flags_58 & 1 && st->unk_5c < 4) {
         st->flags_58 |= 0x10000000;
-        ADXT_Stop((void *)lbl_1_bss_6EAD0[1]);
+        ADXT_Stop((void *)lbl_1_bss_6EAD0->second);
         fn_1_4A00(0, 0x1e, (void *)st->unk_18);
         return;
     }
@@ -749,7 +744,7 @@ void fn_17_9F8(void) {
         st->flags_58 |= 0x10000000;
         lbl_1_bss_6EAB4.unk_0 |= 0xa4;
         fn_1_A2A70(4, 1);
-        ADXT_Stop((void *)(((1)[lbl_1_bss_6EAD0])));
+        ADXT_Stop((void *)lbl_1_bss_6EAD0->second);
         fn_1_4A00(0, 0x1e, (void *)st->unk_18);
         return;
     }
@@ -1199,6 +1194,7 @@ void fn_17_1794(void) {
 /* fzgx:end fn_17_1794 */
 
 /* fzgx:begin fn_17_1798 noprologue */
+#include "rel/interview/sound_state.h"
 #include "types.h"
 
 #include "rel/main_rel/globals.h"
@@ -1333,7 +1329,6 @@ __declspec(section ".fzgxpool") static void fzgx_pool_keep_24(void) { const u32 
 __declspec(section ".fzgxpool") static void fzgx_pool_prime_3C(void) { volatile f32 s; s = 0.5f; }  /* fzgx-allow: S2 pool primer sink */
 #pragma section code_type ".text"
 
-extern void **lbl_1_bss_6EAD0[];
 
 extern void fn_17_750C();
 extern void fn_17_1DA4(void);
@@ -1375,7 +1370,7 @@ void fn_17_1798(void) {
         } else {
             fn_1_154F88(0.2f);
         }
-        ADXT_Stop((void *)lbl_1_bss_6EAD0[0][1]);
+        ADXT_Stop((void *)lbl_1_bss_6EAD0->second);
     } else {
         lbl_17_bss_FA__fzgx_offset_2E = 0;
     }
@@ -1396,7 +1391,7 @@ void fn_17_1798(void) {
         if (lbl_17_bss_60__fzgx_offset_74 < -95) {
             lbl_17_bss_60__fzgx_offset_74 = -95;
         }
-        fn_8004BF0C((void *)lbl_1_bss_6EAD0[0][0], lbl_17_bss_60__fzgx_offset_74);
+        fn_8004BF0C((void *)lbl_1_bss_6EAD0->first, lbl_17_bss_60__fzgx_offset_74);
     }
     if (lbl_17_bss_18__fzgx_offset_4 == fzgx_obj_lbl_17_data_63058.unk_C) {
         if (lbl_17_bss_D8__fzgx_offset_20 < 2) {
@@ -1462,17 +1457,17 @@ void fn_17_1798(void) {
     if (fzgx_obj_lbl_17_bss_20 == fzgx_obj_lbl_17_data_63058.unk_24) {
         lbl_17_bss_58__fzgx_offset_4 = 9;
         fn_1_154F1C();
-        fn_1_A1588((void *)lbl_1_bss_6EAD0[0][0], 19);
+        fn_1_A1588((void *)lbl_1_bss_6EAD0->first, 19);
         lbl_17_bss_60__fzgx_offset_74 = -75;
         lbl_1_bss_6EAB4.unk_0 &= ~4;
-        fn_8004BF0C((void *)lbl_1_bss_6EAD0[0][0], -75);
+        fn_8004BF0C((void *)lbl_1_bss_6EAD0->first, -75);
         fn_17_74C0(fzgx_obj_lbl_17_bss_60);
         fn_1_15B654();
     }
     if (fzgx_obj_lbl_17_bss_20 == fzgx_obj_lbl_17_data_63058.unk_30 + 40 && lbl_17_bss_D8__fzgx_offset_20 != 3) {
         fzgx_obj_lbl_17_bss_D6 = -999;
         lbl_1_bss_6EAB4.unk_0 &= ~0x20;
-        fn_8004BF0C((void *)lbl_1_bss_6EAD0[0][1], -999);
+        fn_8004BF0C((void *)lbl_1_bss_6EAD0->second, -999);
         fn_1_A2E24(3, 0xA0100000, 127);
         fn_1_A2D84(0xA91A0600);
     }
@@ -18034,6 +18029,7 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 /* fzgx:end fn_17_4FE0 */
 
 /* fzgx:begin fn_17_50F0 noprologue */
+#include "rel/interview/sound_state.h"
 #include "rel/interview/pad_status.h"
 #include "types.h"
 #include "rel/interview/globals.h"
@@ -114422,7 +114418,6 @@ extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12C710(s32);
 extern int sprintf(char *, const char *, ...);
 
-extern void **lbl_1_bss_6EAD0[];
 
 extern void camera_enable_flags(void);
 extern s16 fn_1_12CB04(s16);
@@ -114549,7 +114544,7 @@ void fn_17_50F0(void) {
             if (lbl_17_bss_60__fzgx_offset_74 > 0) {
                 lbl_17_bss_60__fzgx_offset_74 = -999;
             }
-            fn_8004BF0C((void *)lbl_1_bss_6EAD0[0][0], lbl_17_bss_60__fzgx_offset_74);
+            fn_8004BF0C((void *)lbl_1_bss_6EAD0->first, lbl_17_bss_60__fzgx_offset_74);
             break;
         case 7:
             lbl_17_bss_D6 += dir;
@@ -114559,7 +114554,7 @@ void fn_17_50F0(void) {
             if (lbl_17_bss_D6 > 0) {
                 lbl_17_bss_D6 = -999;
             }
-            fn_8004BF0C((void *)lbl_1_bss_6EAD0[0][1], lbl_17_bss_D6);
+            fn_8004BF0C((void *)lbl_1_bss_6EAD0->second, lbl_17_bss_D6);
             break;
         case 8:
             obj = lbl_17_bss_D8[1];
@@ -114574,7 +114569,7 @@ void fn_17_50F0(void) {
         lbl_17_bss_FA__fzgx_offset_4A--;
     }
     if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
-        ADXT_Stop((void *)lbl_1_bss_6EAD0[0][1]);
+        ADXT_Stop((void *)lbl_1_bss_6EAD0->second);
         switch (lbl_17_bss_FA__fzgx_offset_3A - 2) {
         case 2:
             obj = lbl_17_bss_D8[1];
@@ -143347,6 +143342,7 @@ void fn_17_6D60(Event *event) {
 /* fzgx:end fn_17_6D60 */
 
 /* fzgx:begin fn_17_6F30 noprologue */
+#include "rel/interview/sound_state.h"
 #include "types.h"
 
 typedef struct InterviewText {
@@ -143422,7 +143418,6 @@ static void fzgx_bss_layout(void) {
 extern u8 lbl_17_data_64458[4];
 extern u8 lbl_17_data_6445C[140];
 extern u32 lbl_1_bss_6EAB4;
-extern void *lbl_1_bss_6EAD0;
 
 extern void fn_1_97204(void *, const char *);
 extern int strcmp(const char *, const char *);
@@ -143434,7 +143429,7 @@ void fn_17_6F30(fn_17_6F30_InterviewObject *object) {
     u32 flags;
     s32 result;
     InterviewSubstate *substate;
-    InterviewSubstate *handle;
+    IvSound *handle;
 
     text = object->text;
     if (text->text[0] == 0) {
@@ -143462,7 +143457,7 @@ void fn_17_6F30(fn_17_6F30_InterviewObject *object) {
     lbl_17_bss_D6 = -20;
     lbl_1_bss_6EAB4 &= -0x2d;
     handle = lbl_1_bss_6EAD0;
-    fn_8004BF0C((void *)handle->field4, -20);
+    fn_8004BF0C((void *)handle->second, -20);
 }
 /* fzgx:end fn_17_6F30 */
 
