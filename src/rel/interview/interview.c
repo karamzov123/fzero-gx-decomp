@@ -17062,7 +17062,7 @@ typedef struct {
 } fn_17_3E08_InterviewVec;
 
 extern s16 fn_1_12C710(s32);
-extern s32 fn_1_12CB04(s16 arg0);
+extern s16 fn_1_12CB04(s16);
 
 
 /* fzgx: the address is an argument of an inlined function, so MWCC re-materialises
@@ -129317,83 +129317,63 @@ void fn_17_67C4(void *arg) {
 /* fzgx:end fn_17_67C4 */
 
 /* fzgx:begin fn_17_6848 noprologue */
-#include "types.h"
+#include "rel/interview/interview.h"
 
-typedef struct InterviewObject InterviewObject;
-
-struct InterviewObject {
-    u8 pad0[0x88];
-    void *field88;
-    u8 pad8C[0x1c];
-    f32 values[3];
-    u8 padB4[0x94];
-    u8 field148[1];
-};
-
-typedef struct fn_17_6848_InterviewGlobals {
-    InterviewObject *object0;
-    u8 pad4[4];
-    InterviewObject *object8;
-    InterviewObject *objectC;
-} fn_17_6848_InterviewGlobals;
-
-extern fn_17_6848_InterviewGlobals lbl_17_bss_D8;
-extern u8 lbl_17_bss_1;
 extern const f32 lbl_17_rodata_20;
 
-extern u32 fn_1_12C710(void *arg0);
-extern s16 fn_1_12CB04(u32 arg0);
+extern s16 fn_1_12C710(s32);
+extern s16 fn_1_12CB04(s16);
 extern void fn_1_935E4(void *, void *, const char *, f32);
 
-void fn_17_6848(void *arg0, u8 arg1, f32 arg2) {
+void fn_17_6848(u8 *arg0, u8 arg1, f32 arg2) {
     f32 value = arg2;
-    InterviewObject *object = lbl_17_bss_D8.object0;
+    Obj_17_bss_D8_At0 *object = lbl_17_bss_D8.unk_0[0];
     s16 mode;
-    u32 state;
+    s16 state;
 
-    state = fn_1_12C710(object->field88);
+    state = fn_1_12C710(object->unk_88);
     lbl_17_bss_1 = arg1;
     mode = fn_1_12CB04(state);
 
     switch (mode) {
     case 2:
-        fn_1_935E4((void *)object, (void *)object->field148, (const char *)arg0, value);
-        fn_1_935E4((void *)lbl_17_bss_D8.object8, (u8 *)lbl_17_bss_D8.object8 + 0x148, (const char *)arg0, value);
-        fn_1_935E4((void *)lbl_17_bss_D8.objectC, (u8 *)lbl_17_bss_D8.objectC + 0x148, (const char *)arg0, value);
-        object->values[0] = lbl_17_rodata_20;
-        object->values[1] = lbl_17_rodata_20;
-        object->values[2] = lbl_17_rodata_20;
+        fn_1_935E4((void *)object, (u8 *)object + 0x148, (const char *)arg0, value);
+        fn_1_935E4((void *)lbl_17_bss_D8.unk_0[2], (u8 *)lbl_17_bss_D8.unk_0[2] + 0x148, (const char *)arg0, value);
+        fn_1_935E4((void *)lbl_17_bss_D8.unk_0[3], (u8 *)lbl_17_bss_D8.unk_0[3] + 0x148, (const char *)arg0, value);
+        object->unk_A8 = lbl_17_rodata_20;
+        object->unk_AC = lbl_17_rodata_20;
+        object->unk_B0 = lbl_17_rodata_20;
         {
-            InterviewObject *o8 = lbl_17_bss_D8.object8;
-            o8->values[0] = lbl_17_rodata_20;
-            o8->values[1] = lbl_17_rodata_20;
-            o8->values[2] = lbl_17_rodata_20;
+            Obj_17_bss_D8_At0 *o8 = lbl_17_bss_D8.unk_0[2];
+            o8->unk_A8 = lbl_17_rodata_20;
+            o8->unk_AC = lbl_17_rodata_20;
+            o8->unk_B0 = lbl_17_rodata_20;
         }
         {
-            InterviewObject *oC = lbl_17_bss_D8.objectC;
-            oC->values[0] = lbl_17_rodata_20;
-            oC->values[1] = lbl_17_rodata_20;
-            oC->values[2] = lbl_17_rodata_20;
+            Obj_17_bss_D8_At0 *oC = lbl_17_bss_D8.unk_0[3];
+            oC->unk_A8 = lbl_17_rodata_20;
+            oC->unk_AC = lbl_17_rodata_20;
+            oC->unk_B0 = lbl_17_rodata_20;
         }
         break;
     case 1:
-        fn_1_935E4((void *)object, (void *)object->field148, (const char *)arg0, value);
-        fn_1_935E4((void *)lbl_17_bss_D8.object8, (u8 *)lbl_17_bss_D8.object8 + 0x148, (const char *)arg0, value);
-        object->values[0] = lbl_17_rodata_20;
-        object->values[1] = lbl_17_rodata_20;
-        object->values[2] = lbl_17_rodata_20;
+        fn_1_935E4((void *)object, (u8 *)object + 0x148, (const char *)arg0, value);
+        fn_1_935E4((void *)lbl_17_bss_D8.unk_0[2], (u8 *)lbl_17_bss_D8.unk_0[2] + 0x148, (const char *)arg0, value);
+        object->unk_A8 = lbl_17_rodata_20;
+        object->unk_AC = lbl_17_rodata_20;
+        object->unk_B0 = lbl_17_rodata_20;
         {
-            InterviewObject *o8b = lbl_17_bss_D8.object8;
-            o8b->values[0] = lbl_17_rodata_20;
-            o8b->values[1] = lbl_17_rodata_20;
-            o8b->values[2] = lbl_17_rodata_20;
+            Obj_17_bss_D8_At0 *o8b = lbl_17_bss_D8.unk_0[2];
+            o8b->unk_A8 = lbl_17_rodata_20;
+            o8b->unk_AC = lbl_17_rodata_20;
+            o8b->unk_B0 = lbl_17_rodata_20;
         }
         break;
     case 0:
-        fn_1_935E4((void *)object, (void *)object->field148, (const char *)arg0, value);
-        object->values[0] = lbl_17_rodata_20;
-        object->values[1] = lbl_17_rodata_20;
-        object->values[2] = lbl_17_rodata_20;
+        fn_1_935E4((void *)object, (u8 *)object + 0x148, (const char *)arg0, value);
+        object->unk_A8 = lbl_17_rodata_20;
+        object->unk_AC = lbl_17_rodata_20;
+        object->unk_B0 = lbl_17_rodata_20;
         break;
     default:
         break;
@@ -129402,64 +129382,31 @@ void fn_17_6848(void *arg0, u8 arg1, f32 arg2) {
 /* fzgx:end fn_17_6848 */
 
 /* fzgx:begin fn_17_69EC noprologue */
+#include "rel/interview/interview.h"
 #include "types.h"
 
-typedef struct Sig_fn_1_935E4_Fn935E4Slot {
-    u8 pad0[0xa];
-    u16 field_a;
-} Sig_fn_1_935E4_Fn935E4Slot;
-
-typedef struct Sig_fn_1_935E4_Fn935E4Node {
-    u8 pad0[0xa];
-    u16 field_a;
-    u8 pad_c[6];
-    u16 field_12;
-    u8 pad14[0x12];
-    u8 field_26;
-    u8 pad27[1];
-    Sig_fn_1_935E4_Fn935E4Slot *field_28;
-    u8 pad2c[8];
-    Sig_fn_1_935E4_Fn935E4Slot *field_34;
-    u8 pad38[0x14];
-    u8 field_4c;
-} Sig_fn_1_935E4_Fn935E4Node;
-
-typedef struct Sig_fn_1_935E4_Fn935E4Car {
-    u8 pad0[0x1c];
-    Sig_fn_1_935E4_Fn935E4Node *field_1c;
-} Sig_fn_1_935E4_Fn935E4Car;
-
-struct fn_17_69EC_lbl_17_bss_D8 {
-    u32 unk_0;
-};
 extern const f32 lbl_17_rodata_1C;
-extern struct fn_17_69EC_lbl_17_bss_D8 lbl_17_bss_D8;
-extern u8 lbl_17_bss_1;
 extern s16 fn_1_12C710(s32);
-extern s32 fn_1_12CB04(s16);
+extern s16 fn_1_12CB04(s16);
 extern void fn_1_935E4(void *, void *, const char *, f32);
 
 void fn_17_69EC(void *arg0, f32 farg0) {
-    u32 base;
-    u32 temp_r31;
-    void *temp_r4;
+    Obj_17_bss_D8_At0 *object = lbl_17_bss_D8.unk_0[0];
+    u8 *data = *(u8 **)((u8 *)object + 0x150);
 
-    base = lbl_17_bss_D8.unk_0;
-    temp_r4 = (*(void **)(base + 336));
-    temp_r31 = base;
-    if ((*(f32 *)((u8 *)(temp_r4) + 76)) == (*(f32 *)((u8 *)(temp_r4) + 80))) {
-        switch ((s16)fn_1_12CB04(fn_1_12C710(*(u32 *)(base + 136)))) {  /* irregular */
+    if (*(f32 *)(data + 0x4C) == *(f32 *)(data + 0x50)) {
+        switch (fn_1_12CB04(fn_1_12C710(object->unk_88))) {
         case 2:
-            fn_1_935E4((Sig_fn_1_935E4_Fn935E4Car *)((Sig_fn_1_935E4_Fn935E4Car *)(temp_r31)), (void *)(temp_r31 + 0x148), (const char *)arg0, lbl_17_rodata_1C);
-            fn_1_935E4((Sig_fn_1_935E4_Fn935E4Car *)(*(Sig_fn_1_935E4_Fn935E4Car **)((u8 *)(&lbl_17_bss_D8) + 8)), (void *)(((u8 *)((*(Sig_fn_1_935E4_Fn935E4Car **)((u8 *)(&lbl_17_bss_D8) + 8))) + 0x148)), (const char *)arg0, farg0);
-            fn_1_935E4((Sig_fn_1_935E4_Fn935E4Car *)(*(Sig_fn_1_935E4_Fn935E4Car **)((u8 *)(&lbl_17_bss_D8) + 12)), (void *)(((u8 *)((*(Sig_fn_1_935E4_Fn935E4Car **)((u8 *)(&lbl_17_bss_D8) + 12))) + 0x148)), (const char *)arg0, farg0);
+            fn_1_935E4(object, (u8 *)object + 0x148, (const char *)arg0, lbl_17_rodata_1C);
+            fn_1_935E4(lbl_17_bss_D8.unk_0[2], (u8 *)lbl_17_bss_D8.unk_0[2] + 0x148, (const char *)arg0, farg0);
+            fn_1_935E4(lbl_17_bss_D8.unk_0[3], (u8 *)lbl_17_bss_D8.unk_0[3] + 0x148, (const char *)arg0, farg0);
             break;
         case 1:
-            fn_1_935E4((Sig_fn_1_935E4_Fn935E4Car *)((Sig_fn_1_935E4_Fn935E4Car *)(temp_r31)), (void *)(temp_r31 + 0x148), (const char *)arg0, lbl_17_rodata_1C);
-            fn_1_935E4((Sig_fn_1_935E4_Fn935E4Car *)(*(Sig_fn_1_935E4_Fn935E4Car **)((u8 *)(&lbl_17_bss_D8) + 8)), (void *)(((u8 *)((*(Sig_fn_1_935E4_Fn935E4Car **)((u8 *)(&lbl_17_bss_D8) + 8))) + 0x148)), (const char *)arg0, farg0);
+            fn_1_935E4(object, (u8 *)object + 0x148, (const char *)arg0, lbl_17_rodata_1C);
+            fn_1_935E4(lbl_17_bss_D8.unk_0[2], (u8 *)lbl_17_bss_D8.unk_0[2] + 0x148, (const char *)arg0, farg0);
             break;
         case 0:
-            fn_1_935E4((Sig_fn_1_935E4_Fn935E4Car *)((Sig_fn_1_935E4_Fn935E4Car *)(temp_r31)), (void *)(temp_r31 + 0x148), (const char *)arg0, farg0);
+            fn_1_935E4(object, (u8 *)object + 0x148, (const char *)arg0, farg0);
             break;
         }
         lbl_17_bss_1 = 0;
