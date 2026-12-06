@@ -4025,7 +4025,7 @@ extern void fn_1_80270(void *,void *);
 extern void fn_800713E0(void *,u32);
 extern void fn_1_8019C(void *);
 extern void fn_1_47F74(s32);
-/* WARNING: compiler-diff device, not original code: 1407 diff lines without it (fn_16_1D18 also compiles under fn_16_18CC's opt_propagation off: 1353 diff lines without) */
+/* WARNING: compiler-diff device, not original code: 53 diff lines without it: retail recomputes lbl_16_bss_220 + offset for the handle store after the call instead of reusing entry (fn_16_1D18 also compiles under fn_16_18CC's opt_propagation off: resetting it gives 114 diff lines) */
 #pragma opt_common_subs off
 void fn_16_1D18(void) {
 struct ProfileState *state;
