@@ -14,9 +14,7 @@
 #include "dolphin/hw_regs.h"
 #include "mathutil_mtxA_translate_col.h"
 
-typedef struct FontColor {
-    u8 r, g, b, a;
-} FontColor;
+#include "font_color.h"
 
 /* fn_1_487EC */
 typedef struct { u32 dummy[8]; } GXTexObj;
@@ -134,7 +132,7 @@ typedef struct FontState {
     s16 unk_4C;
     s16 unk_4E;
     f32 unk_50;
-    u32 unk_54;
+    FontVertexCallback vertex_callback;
     u32 unk_58;
 } FontState;
 
@@ -153,7 +151,7 @@ typedef struct FontPacket {
     u16 width, height;
     void *pixels;
     void *secondary;
-    u32 vertex_callback;
+    FontVertexCallback vertex_callback;
     f32 unk_54;
 } FontPacket;
 
@@ -335,7 +333,6 @@ void fn_1_492F0(ShapeParams *arg, f32 out[4][3]);
 void fn_1_49410(void);
 void fn_1_494CC(u8 value);
 void fn_1_494DC(s16 index);
-void fn_1_49514(const FontColor *value);
 void fn_1_49528(const FontColor *value);
 void fn_1_4953C(s16 value);
 void fn_1_4954C(f32 value);
@@ -355,7 +352,7 @@ void fn_1_49680(f32 value1, f32 value2);
 void fn_1_496FC(f32 value1, f32 value2);
 void fn_1_49714(f32 value1, f32 value2, f32 value3);
 void fn_1_49728(u8 value);
-void fn_1_49738(u32 value);
+void fn_1_49738(FontVertexCallback callback);
 void fn_1_49748(f32 value);
 void fn_1_49758(u8 value);
 void fn_1_49768(u8 value);
@@ -1038,7 +1035,7 @@ void fn_1_49410(void) {
     lbl_1_bss_4B9CC.line_spacing = 0.0f;
     lbl_1_bss_4B9CC.unk_44 = 1;
     lbl_1_bss_4B9CC.unk_45 = 0;
-    lbl_1_bss_4B9CC.unk_54 = 0;
+    lbl_1_bss_4B9CC.vertex_callback = 0;
     lbl_1_bss_4B9CC.unk_50 = 0.0f;
     lbl_1_bss_4B9CC.unk_46 = 0;
     lbl_1_bss_4B9CC.unk_47 = 0;
@@ -1169,8 +1166,8 @@ void fn_1_49728(u8 value) {
 
 // Store the supplied value in the font state used by subsequent rendering.
 
-void fn_1_49738(u32 value) {
-    lbl_1_bss_4B9CC.unk_54 = value;
+void fn_1_49738(FontVertexCallback callback) {
+    lbl_1_bss_4B9CC.vertex_callback = callback;
 }
 
 void fn_1_49748(f32 value) {
@@ -1956,8 +1953,8 @@ void fn_1_4A0D8(const char *s) {
             pkt.v1 = v + font->cell_h;
             pkt.scale_x = state->scale_x * font->cell_w;
             pkt.scale_y = state->scale_y * font->cell_h;
-            if (state->unk_54 != 0) {
-                pkt.vertex_callback = state->unk_54;
+            if (state->vertex_callback != 0) {
+                pkt.vertex_callback = state->vertex_callback;
                 pkt.unk_54 = state->unk_50;
                 pkt.flags |= 0x4000000;
             }
@@ -2675,8 +2672,8 @@ static inline void font_draw_glyph(s32 code) {
     pkt.flags = lbl_1_bss_4B9CC.unk_58 | (lbl_1_bss_4B9CC.flags & ~0xF);
     pkt.color = lbl_1_bss_4B9CC.color;
     pkt.color_add = lbl_1_bss_4B9CC.color_add;
-    if (lbl_1_bss_4B9CC.unk_54 != 0) {
-        pkt.vertex_callback = lbl_1_bss_4B9CC.unk_54;
+    if (lbl_1_bss_4B9CC.vertex_callback != 0) {
+        pkt.vertex_callback = lbl_1_bss_4B9CC.vertex_callback;
         pkt.flags |= 0x4000000;
     }
     fn_1_4AC20(&pkt);

@@ -1,4 +1,4 @@
-#include "types.h"
+#include "thp_decoder.h"
 #include "ppc_intrinsics.h"
 #include "psvec_quant.h"
 
@@ -29,11 +29,10 @@ struct BlockStates {
 extern const u8 lbl_8008FF50[80];
 extern f32 lbl_801A7194;
 extern f32 lbl_801A71A0;
-extern s32 fn_8003D42C();
 
-u32 fn_8003B798(u32 arg0, u32 arg1);
+u32 fn_8003B798(THPDecoder *arg0, u32 arg1);
 s32 fn_8003B8A8(struct ThpRoot *self, u8 index);
-s32 fn_8003B930(int value, struct ThpTable *data);
+s32 fn_8003B930(THPDecoder *decoder, struct ThpTable *data);
 
 void fn_8003B63C(u8 *self, u8 idx, s16 *out) {
     u8 *tab;
@@ -60,7 +59,7 @@ void fn_8003B63C(u8 *self, u8 idx, s16 *out) {
     PPC_DCBZ(out, 0x60);
     d = (struct ThpTable *)(self + (u8)((tab[0x6c5] << 1) + 1) * 0xa8 + 0x420);
     if (n != 0) {
-        v = fn_8003B798((u32)self, n & 0xFF);
+        v = fn_8003B798((THPDecoder *)self, n & 0xFF);
         if (PPC_CNTLZW(v) > (32 - n)) {
             v = (-1 << n) + v;
             v++;
@@ -74,12 +73,12 @@ void fn_8003B63C(u8 *self, u8 idx, s16 *out) {
     }
     i = 1;
     while (i < 64) {
-        r = fn_8003B930((int)self, d);
+        r = fn_8003B930((THPDecoder *)self, d);
         m = r & 0xF;
         t = r >> 4;
         if (m != 0) {
             i += t;
-            w = fn_8003B798((u32)self, m);
+            w = fn_8003B798((THPDecoder *)self, m);
             if (PPC_CNTLZW(w) > (32 - m)) {
                 w = (-1 << m) + w;
                 w++;
@@ -96,12 +95,12 @@ void fn_8003B63C(u8 *self, u8 idx, s16 *out) {
     }
 }
 
-u32 fn_8003B798(u32 arg0, u32 arg1) {
+u32 fn_8003B798(THPDecoder *arg0, u32 arg1) {
     u32 v;
     u32 n;
     s32 i;
 
-    v = fn_8003D42C(arg0, arg1);
+    v = fn_8003D42C(arg0);
     n = arg1 & 0xFF;
     if (n == 1) {
         return v;
@@ -132,26 +131,26 @@ s32 fn_8003B8A8(struct ThpRoot *self, u8 index) {
 
     table = &self->table[index];
     i = 1;
-    value = fn_8003D42C(self);
+    value = fn_8003D42C((THPDecoder *)self);
     while (value > table->unk_14[i]) {
         value <<= 1;
-        value |= fn_8003D42C(self);
+        value |= fn_8003D42C((THPDecoder *)self);
         i++;
     }
     return ((u8 *)(value + table->unk_5c[i]))[table->unk_10];
 }
 
-s32 fn_8003B930(int value, struct ThpTable *data) {
+s32 fn_8003B930(THPDecoder *decoder, struct ThpTable *data) {
     u8 *cursor;
     int result;
     int index;
     index = 1;
-    result = fn_8003D42C(value);
+    result = fn_8003D42C(decoder);
     cursor = (u8 *)data + 4;
 
     while (result > *(int *)(cursor + 0x14)) {
         result <<= 1;
-        result |= fn_8003D42C(value);
+        result |= fn_8003D42C(decoder);
         cursor += 4;
         index += 1;
     }

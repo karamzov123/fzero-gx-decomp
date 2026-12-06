@@ -370,8 +370,8 @@ void fn_1_49728(u8 value) {
 
 /* fzgx:begin fn_1_49738 */
  // Store the supplied value in the font state used by subsequent rendering.
-void fn_1_49738(u32 value) {
-    lbl_1_bss_4B9CC.unk_54 = value;
+void fn_1_49738(FontVertexCallback callback) {
+    lbl_1_bss_4B9CC.vertex_callback = callback;
 }
 /* fzgx:end fn_1_49738 */
 

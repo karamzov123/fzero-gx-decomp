@@ -310,7 +310,6 @@ typedef struct PPDisp {
 } PPDisp;
 extern void fn_1_13EF64(s16, s16, s32, void *, u32, fn_14_1090_Color *, s32, f32);
 extern char *fn_1_13F72C(f32, s16, char *);
-extern char *fn_1_14EE00(s16, char *, s16);
 extern void *fn_1_14F6F8(s16, s16, s16, PPDisp *);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
 extern void fn_1_494DC(s32);
@@ -2923,6 +2922,7 @@ void fn_14_6494(void) {
 /* fzgx:end fn_14_6494 */
 
 /* fzgx:begin fn_14_6758 */
+#include "rel/main_rel/selection_text.h"
 static inline void fn_14_6758_GetSelected(s16 *pa, s16 *pb, s16 *pc) {
     s16 quot;
     s16 slot;
@@ -3697,6 +3697,7 @@ void fn_14_8600(void) {
 /* fzgx:end fn_14_8600 */
 
 /* fzgx:begin fn_14_8A54 */
+#include "rel/main_rel/car_name.h"
 extern s32 fn_1_B7E98(s32);
 extern void fn_1_50A90(FontDrawPacket *, s32, s32, s32, s32);
 extern void fn_1_5233C(void);
@@ -3716,7 +3717,6 @@ extern s32 fn_1_F8D10(void);
 extern void fn_1_F8D38(s32);
 extern void fn_1_56298(f32, f32, f32, f32);
 extern void fn_1_55FF0(f32);
-extern char *fn_1_7F49C(s16, s16, char *);
 extern char *lbl_1_data_2BD54[][6];
 
 static f32 pp_fade = 1.0f;
