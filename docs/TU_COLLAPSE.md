@@ -3042,3 +3042,17 @@ records, and trimming `dol/data/lbl_80090970.c` to `0x80090970..0x80090978`.
 Added matching symbol extents in `config/GFZJ01/symbols.txt` and
 `config/GFZP01/symbols.txt`. All three regional builds (GFZP01, GFZJ01, GFZE01;
 16/16 hashes each) and `fzgx lint` (0 findings) pass.
+
+### `camera_b.c` `noprologue` retirement and `fn_1_A888..camera_update_transition` collapse
+
+At `49a509121`, unified `src/rel/main_rel/camera_b.c` prologue declarations
+(`lbl_1_rodata_200` as `const u8[]`, `fn_1_8627C`, `fn_1_862D4`, `fn_1_86634`,
+`fn_1_6514`, `fn_1_AEB8`, `fn_1_715C`, `camera_get_entry_field_0xa4`,
+`fn_1_40BB4`, `fn_1_F2F34`, `fn_1_86678`), retiring 8 of 9 `noprologue` blocks
+(`fn_1_A888`, `fn_1_AA54`, `fn_1_ABAC`, `camera_get_position_delta`,
+`camera_reset_transition`, `fn_1_AFC8`, `camera_get_target_orientation`,
+`fn_1_B4D4`) and collapsing `fn_1_A888.c..camera_update_transition.c` (3->1,
+`camera_b.c` 6->4 units, -1 `mwcc_pool`). Preserved `GFZJ01`/`GFZP01` regional
+fragments for `fn_1_A888.c` and `fn_1_ABAC.c` in
+`config/GFZE01/regional_fragments.json`. All three regional builds (GFZP01,
+GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings) pass.
