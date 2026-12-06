@@ -2291,7 +2291,7 @@ static inline void fn_1_DF2A4_translation(DF2A4Vec *out) {
     f32 z = mathutilData->mtxA[2][3];
     psvec_set(out, z, y, x);
 }
-s16 fn_1_DF2A4(DF2A4Vec *pos, DF2A4Vec * __restrict prev, void *mtx, DF2A4Vec *point, DF2A4Vec *normal,
+s16 fn_1_DF2A4(DF2A4Vec *pos, DF2A4Vec *prev, void *mtx, DF2A4Vec *point, DF2A4Vec *normal,
                DF2A4Vec *hit, DF2A4Vec *out, f32 radius, f32 height) {
     const u8 *pool = (const u8 *)lbl_1_rodata_6780;
     DF2A4Mtx mtxB;
