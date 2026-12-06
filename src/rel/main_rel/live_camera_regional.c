@@ -96,7 +96,7 @@ void fn_1_1138C(Cam *c)
     lbl_8006E1B0((u8 *)&lbl_1_data_4754 + c->unk_4 * 16, c->unk_1C);
     c->unk_4C = a;
     fn_1_862A8(c->unk_6, &b);
-    fn_1_1138C_approach((V3 *)&c->unk_70, &b, lbl_1_data_4484.unk_0);
+    fn_1_1138C_approach((V3 *)&c->unk_70, &b, lbl_1_data_4484);
     {
         Obj_1_data_4754 *base = &lbl_1_data_4754;
         fn_1_1138C_read_pointer(c, base, c->unk_4);
@@ -176,14 +176,14 @@ void fn_1_11C08(fn_1_11C08_Camera *cam) {
 
     fn_1_8636C(cam->unk_6, mtx);
     fn_1_11C08_follow(&cam->unk_34, &lbl_1_data_4AA0[cam->unk_4].unk_C, lbl_1_data_4AA0[cam->unk_4].unk_18,
-                      lbl_1_data_4484.unk_0);
+                      lbl_1_data_4484);
     fn_1_862D4(cam->unk_6, &pos);
     lbl_8006DC6C(mtx);
     mathutil_mtxA_set_translate((Vec3 *)&pos);
     lbl_8006E1B0(&cam->unk_34, &cam->unk_1C);
     cam->unk_4C = pos;
     fn_1_862A8(cam->unk_6, &up);
-    fn_1_11C08_follow(&cam->unk_70, &up.x, 0.05f, lbl_1_data_4484.unk_0);
+    fn_1_11C08_follow(&cam->unk_70, &up.x, 0.05f, lbl_1_data_4484);
     lbl_8006DAEC();
     id = fn_1_20A5C(&cam->unk_1C, &buf);
     target = cam->unk_4C;
@@ -271,7 +271,7 @@ void fn_1_11544(LiveCam *cam) {
     cam->unk_4c = sp_3c;
 
 
-    fn_1_11544_approach(&cam->unk_70, &sp_30, lbl_1_data_4484.unk_0);
+    fn_1_11544_approach(&cam->unk_70, &sp_30, lbl_1_data_4484);
     lbl_8006DAEC();
     sp_14 = fn_1_20A5C(cam->unk_1c, &sp_10);
     sp_24 = cam->unk_4c;

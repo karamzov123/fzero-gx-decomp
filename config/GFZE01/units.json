@@ -17490,36 +17490,6 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_1148.c",
-    "symbols": [
-      "lbl_1_bss_1148",
-      "lbl_1_bss_115C"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_1160.c",
-    "symbols": [
-      "lbl_1_bss_1160",
-      "lbl_1_bss_17AC"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
     "source": "rel/main_rel/data/lbl_1_bss_118.c",
     "symbols": [
       "lbl_1_bss_118",
@@ -17704,36 +17674,6 @@
     "symbols": [
       "lbl_1_bss_178",
       "lbl_1_bss_17C"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_17B0.c",
-    "symbols": [
-      "lbl_1_bss_17B0",
-      "lbl_1_bss_17B4"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_17C0.c",
-    "symbols": [
-      "lbl_1_bss_17C0",
-      "lbl_1_bss_17C4"
     ],
     "status": "matching",
     "matching_for": [
@@ -19317,83 +19257,6 @@
     "source": "rel/main_rel/data/lbl_1_data_3BD0.c",
     "symbols": [
       "lbl_1_data_3BD0"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_43B8.c",
-    "symbols": [
-      "lbl_1_data_43B8",
-      "lbl_1_data_43C4",
-      "lbl_1_data_43CC",
-      "lbl_1_data_43D8",
-      "lbl_1_data_43E0",
-      "lbl_1_data_43EC",
-      "lbl_1_data_43F4",
-      "lbl_1_data_43FC",
-      "lbl_1_data_4400"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_4420.c",
-    "symbols": [
-      "lbl_1_data_4420"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_4430.c",
-    "symbols": [
-      "lbl_1_data_4430"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_4440.c",
-    "symbols": [
-      "lbl_1_data_4440",
-      "lbl_1_data_4484",
-      "lbl_1_data_44F4",
-      "lbl_1_data_4508",
-      "lbl_1_data_4514",
-      "lbl_1_data_4524",
-      "lbl_1_data_4530",
-      "lbl_1_data_4540",
-      "lbl_1_data_4554",
-      "lbl_1_data_4568",
-      "lbl_1_data_4754",
-      "lbl_1_data_47B4",
-      "lbl_1_data_4A34",
-      "lbl_1_data_4AA0"
     ],
     "status": "matching",
     "matching_for": [
@@ -24292,113 +24155,40 @@
       "fn_1_DA34",
       "fn_1_DA6C",
       "fn_1_DE14",
-      "fn_1_DF74"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "tu": "rel/main_rel/live_camera.c",
-    "collapsed": true,
-    "pool": {
-      "...data.0": "lbl_1_data_43B8",
-      "...bss.0": "lbl_1_bss_1148"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/live_camera/fn_1_E174.c",
-    "symbols": [
-      "fn_1_E174"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/live_camera.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/live_camera/fn_1_E688.c",
-    "symbols": [
-      "fn_1_E688"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/live_camera.c",
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_4E0",
-      "@31": "lbl_1_rodata_4F4",
-      "@26": "lbl_1_rodata_4E0",
-      "@28": "lbl_1_rodata_4E0+0x8",
-      "@103": "lbl_1_rodata_540",
-      "@104": "lbl_1_rodata_548",
-      "...data.0": "lbl_1_data_43B8",
-      "fzgx_obj_lbl_1_data_43B8": "lbl_1_data_43B8",
-      "...bss.0": "lbl_1_bss_1148",
-      "fzgx_obj_lbl_1_bss_1148": "lbl_1_bss_1148",
-      "lbl_1_bss_1148__fzgx_offset_C": "lbl_1_bss_1148+0xC",
-      "lbl_1_bss_1148__fzgx_offset_10": "lbl_1_bss_1148+0x10",
-      "fzgx_obj_lbl_1_bss_1160": "lbl_1_bss_1160",
-      "lbl_1_bss_1160__fzgx_offset_C": "lbl_1_bss_1160+0xC",
-      "lbl_1_bss_1160__fzgx_offset_10": "lbl_1_bss_1160+0x10",
-      "lbl_1_bss_1160__fzgx_offset_16": "lbl_1_bss_1160+0x16",
-      "lbl_1_bss_1160__fzgx_offset_18": "lbl_1_bss_1160+0x18",
-      "lbl_1_bss_1160__fzgx_offset_5F0": "lbl_1_bss_1160+0x5F0"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/live_camera/fn_1_EBE4.c",
-    "symbols": [
-      "fn_1_EBE4"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/live_camera.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/live_camera/fn_1_EE04.c",
-    "symbols": [
+      "fn_1_DF74",
+      "fn_1_E174",
+      "fn_1_E688",
+      "fn_1_EBE4",
       "fn_1_EE04",
-      "fn_1_EE44"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/live_camera.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/live_camera/fn_1_F3D0.c",
-    "symbols": [
+      "fn_1_EE44",
       "fn_1_F3D0",
       "fn_1_F6A8"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
     "tu": "rel/main_rel/live_camera.c",
+    "matching_for": [
+      "GFZE01"
+    ],
     "pool": {
+      "@129": "lbl_1_rodata_4E0",
+      "...rodata.0": "lbl_1_rodata_4E0",
+      "@153": "lbl_1_rodata_4E0+0x4",
+      "@154": "lbl_1_rodata_4E0+0x8",
+      "@155": "lbl_1_rodata_4E0+0xC",
+      "@156": "lbl_1_rodata_4E0+0x10",
+      "@157": "lbl_1_rodata_4F4",
       "...data.0": "lbl_1_data_43B8",
-      "...bss.0": "lbl_1_bss_1148"
-    }
+      "...bss.0": "lbl_1_bss_1148",
+      "@303": "lbl_1_rodata_540",
+      "@304": "lbl_1_rodata_548",
+      "@347": "lbl_1_rodata_558"
+    },
+    "own": [
+      "lbl_1_bss_1148",
+      "lbl_1_data_43B8"
+    ]
   },
   {
     "module": "main_rel",
