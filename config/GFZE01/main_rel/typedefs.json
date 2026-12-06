@@ -11,6 +11,18 @@
  "lbl_1_bss_10D8": {
   "self": "CameraParameters"
  },
+ "lbl_1_bss_6EAD0": {
+  "pointer_record": true,
+  "target_fields": {
+   "0": "struct ADXTHandle *",
+   "10": "u8[0x4A248]",
+   "4": "struct ADXTHandle *",
+   "4A258": "u8[0x4A248]"
+  }
+ },
+ "lbl_1_data_33F1C": {
+  "type": "char[8]"
+ },
  "lbl_1_bss_7AD78": {
   "array": {
    "dims": [

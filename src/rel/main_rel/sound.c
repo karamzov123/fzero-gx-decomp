@@ -23,6 +23,13 @@ typedef struct SoundPair {
     s8 b;
 } SoundPair;
 
+typedef struct SoundEntry {
+    u32 unk_0;
+    u8 pad_4[0x2C];
+    u32 unk_30;
+    u32 unk_34;
+} SoundEntry;
+
 typedef struct AdxSjdHandle AdxSjdHandle;
 
 typedef struct ADXStream ADXStream;

@@ -658,7 +658,15 @@ def tu_header(p: Project, module: str, tu: str, min_refs: int = 2, force: Tuple[
             out.append(array)
         elif sd.size <= 8 and (info["kind"] == "pointer" or len(nfields) <= 1 and 0 in nfields or (not nfields and scalar_size)):
             elem = nfields if info["kind"] == "pointer" else pointee0
-            if sd.size == 4 and elem and sum(x["loads"] + x["stores"] for x in elem.values()) >= 3:
+            if sd.size == 8 and info["kind"] == "pointer" and (names.get(name) or {}).get("pointer_record"):
+                # typedefs.json "pointer_record": an 8-byte object whose first word points to a record
+                # ("target_fields" types that record) and whose second word is unused
+                pt = _tname(names, name, "at_0", f"{tname}_At0")
+                out.append(typedef(info, pt, field_types(names, name, elem, "target_fields"), None, 0))
+                word = {"width": 4, "float": False, "widths": {4: 1}, "loads": 0, "stores": 0}
+                out.append(typedef(info, tname, {0: dict(word, loads=info["shapes"].get("object", 0)), 4: word}, {0: pt}, 8))
+                out.append(f"extern {tname} {name};")
+            elif sd.size == 4 and elem and sum(x["loads"] + x["stores"] for x in elem.values()) >= 3:
                 pt = _tname(names, name, "target", f"{tname}_Target")
                 out.append(typedef(info, pt, field_types(names, name, elem, "target_fields"), None, info.get("stride", 0)))
                 out.append(f"extern {pt} *{name};" + (f"  // array of 0x{info['stride']:X}-byte records" if info.get("stride") else ""))
