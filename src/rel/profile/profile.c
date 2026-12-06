@@ -3852,7 +3852,7 @@ extern s32 fn_1_12CB04(s16);
 extern void fn_1_48140(int);
 extern void fn_1_80F1C(s32, void *);
 
-/* WARNING: compiler-diff device, not original code: 6 diff lines without it: retail keeps d + 0x2B54 in a register (addi + lwzx), propagation folds it into the load */
+/* WARNING: compiler-diff device, not original code: 0 diff lines without it for fn_16_18CC itself (remeasured in the merged unit); it stays on because fn_16_1A24 (20 diff lines) and fn_16_1D18 (114) compile under it until fn_16_1F1C resets it */
 #pragma opt_propagation off
 void fn_16_18CC(void) {
     struct fn_16_18CC_Entry *p;
@@ -3917,10 +3917,8 @@ extern s32 fn_1_95120(Sig_fn_1_95120_Fn195120Owner *);
 extern s32 fn_1_FA1A8(u32);
 extern void fn_1_933D8(void *, Slot *, u16);
 extern void fn_1_A2D84(u32);
-/* WARNING: compiler-diff device, not original code: 224 diff lines without it (fn_16_1A24 also compiles under fn_16_18CC's opt_propagation off: 16 diff lines without) */
+/* WARNING: compiler-diff device, not original code: 69 diff lines without it (fn_16_1A24 also compiles under fn_16_18CC's opt_propagation off: 20 diff lines without) */
 #pragma opt_common_subs off
-/* WARNING: compiler-diff device, not original code: 1509 diff lines without it */
-#pragma opt_loop_invariants off
 s32 fn_16_1A24(void) {
     struct ProfileState *p_lbl_1_bss_8B614;
     s32 v0;
@@ -4008,7 +4006,6 @@ s32 fn_16_1A24(void) {
 /* fzgx:begin fn_16_1D18 noprologue */
 #include "rel/profile/profile_modes.h"
 #pragma opt_common_subs reset
-#pragma opt_loop_invariants reset
 
 /* --- rel/profile/fn_16_1D18.c --- */
 struct Entry {
