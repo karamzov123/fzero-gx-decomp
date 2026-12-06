@@ -27,14 +27,7 @@ typedef struct {
 extern Obj_1_bss_8FDA8 lbl_1_bss_8FDA8;
 
 // lbl_1_bss_8FD68: .bss size 0x40, 5 refs from bg_win.c
-typedef struct {
-    u8 pad_0[0x4];
-    f32 unk_4;  // 2 loads, 1 stores
-    f32 unk_8;  // 2 loads, 1 stores
-    f32 unk_C;  // 2 loads, 1 stores
-    u8 pad_10[0x30];
-} Obj_1_bss_8FD68;
-extern Obj_1_bss_8FD68 lbl_1_bss_8FD68;
+extern f32 lbl_1_bss_8FD68[4][4];
 
 // lbl_1_bss_8F8E0: .bss size 0xA0, 4 refs from bg_win.c
 typedef struct {

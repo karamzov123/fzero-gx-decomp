@@ -106,5 +106,8 @@
   "fields": {
    "8": "GXColor"
   }
+ },
+ "lbl_1_bss_8FD68": {
+  "type": "f32[4][4]"
  }
 }

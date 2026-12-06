@@ -1686,7 +1686,7 @@ extern s32 fn_1_3F8C(const void *, void *, void *, u32);
 extern void fn_1_15E1E8(u8 *value);
 
 typedef struct {
-    Obj_1_bss_8FD68 header;
+    f32 header[4][4];
     Obj_1_bss_8FDA8 entries;
     u8 unk_114;
     u8 pad_115[3];
