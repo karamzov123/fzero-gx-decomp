@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/pad.h"
 #include "ppc_intrinsics.h"
 #include "rel/customize/globals.h"
 #include "font.h"
@@ -45,7 +46,7 @@ typedef struct PadInput {
 
 extern StickInput lbl_1_bss_BF0[];
 extern PadInput lbl_1_bss_D58;
-extern PadInput lbl_1_bss_9F8[4];
+extern GamePad lbl_1_bss_9F8[4];
 extern void fn_1_A2D84(u32);
 extern u8 lbl_1_rodata_26F8[];
 extern u32 lbl_801A66A0;
@@ -98,7 +99,7 @@ void fn_3_17100(void) {
     s16 v40;
     u32 v41;
     if ((lbl_3_bss_A2410.unk_8 & 0x40000000) != 0) {
-    if (((lbl_1_bss_9F8[lbl_3_bss_A2410.unk_D].unk_12 >> 7) & 0x1) != 0) {
+    if (((lbl_1_bss_9F8[lbl_3_bss_A2410.unk_D].repeat.analog >> 7) & 0x1) != 0) {
     v3 = lbl_3_bss_A2410.unk_C;
     if ((v3 - 4) < 0) {
     lbl_3_bss_A2410.cur.r = lbl_3_bss_A2410.unk_10;
@@ -119,7 +120,7 @@ void fn_3_17100(void) {
     fn_3_177AC(lbl_3_data_35C0[lbl_3_bss_A2410.unk_C]);
     }
     }
-    if (((lbl_1_bss_9F8[lbl_3_bss_A2410.unk_D].unk_12 >> 6) & 0x1) != 0) {
+    if (((lbl_1_bss_9F8[lbl_3_bss_A2410.unk_D].repeat.analog >> 6) & 0x1) != 0) {
     v0 = lbl_3_bss_A2410.unk_C;
     if ((v0 + 4) < 16) {
     v12 = (v0 << 2);
@@ -131,7 +132,7 @@ void fn_3_17100(void) {
     }
     fn_3_177AC(lbl_3_data_35C0[lbl_3_bss_A2410.unk_C]);
     }
-    if (((lbl_1_bss_9F8[lbl_3_bss_A2410.unk_D].unk_12 >> 4) & 0x1) != 0) {
+    if (((lbl_1_bss_9F8[lbl_3_bss_A2410.unk_D].repeat.analog >> 4) & 0x1) != 0) {
     v14 = lbl_3_bss_A2410.unk_C;
     if (v14 % 4 != 0) {
     lbl_3_bss_A2410.unk_8 = 0x40000000;
@@ -142,7 +143,7 @@ void fn_3_17100(void) {
     }
     fn_3_177AC(lbl_3_data_35C0[lbl_3_bss_A2410.unk_C]);
     }
-    if (((lbl_1_bss_9F8[lbl_3_bss_A2410.unk_D].unk_12 >> 5) & 0x1) != 0) {
+    if (((lbl_1_bss_9F8[lbl_3_bss_A2410.unk_D].repeat.analog >> 5) & 0x1) != 0) {
     v15 = lbl_3_bss_A2410.unk_C;
     if (v15 % 4 != 3) {
     lbl_3_bss_A2410.unk_8 = 0x40000000;
@@ -154,7 +155,7 @@ void fn_3_17100(void) {
     fn_3_177AC(lbl_3_data_35C0[lbl_3_bss_A2410.unk_C]);
     }
     } else {
-    if (((lbl_1_bss_9F8[lbl_3_bss_A2410.unk_D].unk_12 >> 7) & 0x1) != 0) {
+    if (((lbl_1_bss_9F8[lbl_3_bss_A2410.unk_D].repeat.analog >> 7) & 0x1) != 0) {
     v0 = lbl_3_bss_A2410.unk_C;
     lbl_3_bss_A2410.unk_20 = 0;
     if ((v0 - 1) >= 0) {
@@ -165,7 +166,7 @@ void fn_3_17100(void) {
     }
     fn_3_177AC((GXColor){lbl_3_bss_A2410.unk_10, lbl_3_bss_A2410.unk_12, lbl_3_bss_A2410.unk_14, 255});
     }
-    if (((lbl_1_bss_9F8[lbl_3_bss_A2410.unk_D].unk_12 >> 6) & 0x1) != 0) {
+    if (((lbl_1_bss_9F8[lbl_3_bss_A2410.unk_D].repeat.analog >> 6) & 0x1) != 0) {
     v19 = lbl_3_bss_A2410.unk_C;
     lbl_3_bss_A2410.unk_20 = 0;
     lbl_3_bss_A2410.unk_C = (v19 + 1);
