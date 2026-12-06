@@ -254,11 +254,7 @@ struct fn_8_6A70_lbl_8_bss_2A8 {
     u32 unk_120;
 };
 
-struct fn_8_6A70_lbl_801A63C0 {
-    u32 unk_0;
-};
-
-extern struct fn_8_6A70_lbl_801A63C0 lbl_801A63C0;
+extern u32 lbl_801A63C0;
 
 extern u32 fn_8_BD08(void);
 extern void fn_8_67F8(u32, u32, u32, u32);
@@ -279,12 +275,12 @@ void fn_8_6A70(void) {
     v0 = p_lbl_8_bss_2A8->unk_18;
     if ((s32)v0 == 1) {
         v0 = 0x2AAB0000;
-        v1 = lbl_801A63C0.unk_0;
+        v1 = lbl_801A63C0;
         v2 = (v0 - 21845);
         v0 = (v1 * (0x676A0000 + 19307));
         v3 = (v0 + 13259);
         v0 = ((v3 >> 16) & 0x7FFF);
-        lbl_801A63C0.unk_0 = v3;
+        lbl_801A63C0 = v3;
         v4 = ((s32)v0 >> 8);
         v5 = v4 % 6;
         switch (v5) {

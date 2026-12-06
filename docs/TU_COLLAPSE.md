@@ -1784,10 +1784,13 @@ The three region builds and hashes remain unchanged. The next whole-file
 conflict is the declaration of `fn_1_9E14C`: its definition in `background_c.c`
 takes count, key pointer, then time, whereas a phys prologue declaration puts
 time first. Reordering the six prologue-based calls to match the definition
-compiled but changed the USA REL hash; that experiment was reverted. A
-second variant using a local zero-valued time produced a 94.38% `.text` match
-for `fn_1_E2DCC` in objdiff and was also reverted. A byte-matching portable
-reconstruction of those calls remains open.
+compiled but changed the USA REL hash; that experiment was reverted. Objdiff
+reported a 96.49% match for `fn_1_E2DCC`: six identical `lfs f1, 0x20(r29)`
+loads moved from before the corresponding integer argument loads to after
+them. A second variant using a local zero-valued time produced a 94.38% `.text`
+match and was also reverted. A byte-matching portable reconstruction of those
+calls remains open; changing the interface must not rely on a compiler-diff
+device to force the load order.
 
 The shared declarations now allow `fn_1_DD890` to compile under the phys TU
 prologue, retiring its `noprologue` isolation. The generated USA unit retains
@@ -1811,6 +1814,16 @@ eight units remain USA-only. Five compiler-local pool keys in `fn_3_29508`
 were rekeyed by measured object location, without changing their targets.
 All three regional linked builds and sixteen hashes pass, with zero lint
 findings. No build units, pool mappings, or data imports were retired.
+
+### Title operation declaration reconciliation
+
+`fn_8_6A70` now uses the existing scalar view of `lbl_801A63C0` rather
+than a one-field struct. The USA symbol map describes the object as four
+bytes; the generated function matches retail in all three regions. This
+clears the first whole-file redeclaration conflict in `title/operation.c`,
+but does not collapse a unit. The next conflict is `fn_1_48140`: unused
+declarations in several blocks differ from its `void fn_1_48140(int)`
+definition in `main_rel/bitmap.c`.
 
 ### `spline.c` was three TUs: `spline.c`, `spline_b.c`, `spline_c.c`
 
