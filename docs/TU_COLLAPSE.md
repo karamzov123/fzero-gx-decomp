@@ -1280,6 +1280,29 @@ Retail `.rodata`, `.data`, and `.bss` ownership resolves the `alloc.c` / `alloc_
 
 
 
+#### Allocator data follow-up
+
+The current USA `alloc.c` split already owned `.data 0x2CD0..0x2CD8`.
+Its code references the following color, fade-control record and `fade_ctrl`
+name, so those three typed objects (`0x2CD8..0x2CF6`) are now defined naturally
+in that TU. The split extends through the two zero alignment bytes to `0x2CF8`.
+The debug-label strings and pointer tables from `0x2CF8..0x32A8` remain a
+separate data unit: their original ownership has not been proven. Its source
+was renamed for the new boundary, and its two import records retain their
+payload and relocations with updated unit metadata. The three absorbed import
+records were retired.
+
+USA GC/2.5 emits all three moved symbols at their retail offsets and sizes;
+the 2,044 `.text` bytes match exactly. The compiled allocator data matches the
+first 38 of the retail split's 40 bytes, with the final two zero bytes supplied
+by link padding. Objdiff marks one instruction in `fn_1_4C24` as 99.85% due
+to an `R_PPC_NONE` annotation naming a four-byte local at `.rodata+8` instead
+of the retail eight-byte symbol at `.rodata+4` plus 4; the encoded instruction
+and effective referenced offset agree. The remaining imported data section
+matches all 1,456 retail bytes and has 64 relocations on each side. The USA
+source unit is selected; Japan and PAL retain their prior retail coverage.
+All three regional builds and 16 linked hashes per region pass; lint is clean.
+
 ### `camera_b.c`: data boundaries corrected; the whole file matches 11 of 13 functions (2026-12-02)
 
 **Boundaries.** Retail `.data` relocations fix where the three camera files meet:

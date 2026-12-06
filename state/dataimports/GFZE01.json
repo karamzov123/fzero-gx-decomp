@@ -68586,102 +68586,6 @@
     "unit_size": 29320,
     "unit_start": 183400
   },
-  "main_rel:lbl_1_data_2CD8": {
-    "address": 11480,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_1_data_2CD8",
-        "path": "include/rel/main_rel/alloc.h"
-      },
-      {
-        "declaration": "u32 lbl_1_data_2CD8",
-        "path": "src/rel/main_rel/alloc.c"
-      }
-    ],
-    "definition": "u32 lbl_1_data_2CD8",
-    "literals": true,
-    "method": "typed-data",
-    "module": "main_rel",
-    "references": [
-      "fn_1_49F0",
-      "fn_1_4CD8",
-      "fn_1_4DE0",
-      "fn_1_4E60"
-    ],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 1488,
-    "sha256": "e3820096cb82366b860b8a4e668453a7aaaf423af03bdf289fa308ea03a79332",
-    "size": 4,
-    "source": "rel/main_rel/data/lbl_1_data_2CD8.c",
-    "symbol": "lbl_1_data_2CD8",
-    "unit_align": 8,
-    "unit_size": 1488,
-    "unit_start": 11480
-  },
-  "main_rel:lbl_1_data_2CDC": {
-    "address": 11484,
-    "align": 4,
-    "declarations": [
-      {
-        "declaration": "Obj_1_data_2CDC lbl_1_data_2CDC",
-        "path": "include/rel/main_rel/alloc.h"
-      }
-    ],
-    "definition": "Obj_1_data_2CDC lbl_1_data_2CDC",
-    "literals": true,
-    "method": "declared-record",
-    "module": "main_rel",
-    "references": [
-      "fn_1_4A00",
-      "fn_1_4BB0",
-      "fn_1_4C10",
-      "fn_1_4C24",
-      "fn_1_4CAC",
-      "fn_1_4CC0",
-      "fn_1_4CD8",
-      "fn_1_4DE0",
-      "fn_1_4E60"
-    ],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 1488,
-    "sha256": "6375483172952cc0225e802825d43666f21a46db12c06576701d7c4787da7bd8",
-    "size": 16,
-    "source": "rel/main_rel/data/lbl_1_data_2CD8.c",
-    "symbol": "lbl_1_data_2CDC",
-    "unit_align": 8,
-    "unit_size": 1488,
-    "unit_start": 11480
-  },
-  "main_rel:lbl_1_data_2CEC": {
-    "address": 11500,
-    "align": 4,
-    "declarations": [
-      {
-        "declaration": "u8 lbl_1_data_2CEC[0xA]",
-        "path": "include/rel/main_rel/alloc.h"
-      }
-    ],
-    "definition": "u8 lbl_1_data_2CEC[0xA]",
-    "literals": true,
-    "method": "string",
-    "module": "main_rel",
-    "references": [
-      "fn_1_4A00"
-    ],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 1488,
-    "sha256": "e35384f86b3d5cd31677e8371a4d0c02cb6eba694518f167a8acd5213f68cb0d",
-    "size": 10,
-    "source": "rel/main_rel/data/lbl_1_data_2CD8.c",
-    "symbol": "lbl_1_data_2CEC",
-    "unit_align": 8,
-    "unit_size": 1488,
-    "unit_start": 11480
-  },
   "main_rel:lbl_1_data_2D7B8": {
     "address": 186296,
     "align": 8,
@@ -69672,14 +69576,14 @@
       }
     ],
     "section": ".data",
-    "section_size": 1488,
+    "section_size": 1456,
     "sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca",
     "size": 128,
-    "source": "rel/main_rel/data/lbl_1_data_2CD8.c",
+    "source": "rel/main_rel/data/lbl_1_data_2CF8.c",
     "symbol": "lbl_1_data_2ECC",
     "unit_align": 8,
-    "unit_size": 1488,
-    "unit_start": 11480
+    "unit_size": 1456,
+    "unit_start": 11512
   },
   "main_rel:lbl_1_data_3210": {
     "address": 12816,
@@ -69921,14 +69825,14 @@
       }
     ],
     "section": ".data",
-    "section_size": 1488,
+    "section_size": 1456,
     "sha256": "621e06d722726f19a8c586fcc98c1fcb60a93d0d518a18975fb5bc26ac4bba64",
     "size": 152,
-    "source": "rel/main_rel/data/lbl_1_data_2CD8.c",
+    "source": "rel/main_rel/data/lbl_1_data_2CF8.c",
     "symbol": "lbl_1_data_3210",
     "unit_align": 8,
-    "unit_size": 1488,
-    "unit_start": 11480
+    "unit_size": 1456,
+    "unit_start": 11512
   },
   "main_rel:lbl_1_data_32FD0": {
     "address": 208848,
