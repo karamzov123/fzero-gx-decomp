@@ -106,7 +106,7 @@ extern s16 fn_1_E5568(s16);
 extern StoryEventObject *fn_1_E54A8(s16, s16);
 extern u32 fn_1_E57C4(void *);
 extern s16 fn_1_E5430(s16);
-extern u32 fn_1_8C66C(u32);
+extern s32 fn_1_8C66C(u32);
 extern f32 fn_1_8C6A0(u32);
 extern u32 fn_1_F1B94(void);
 
@@ -355,11 +355,11 @@ static inline f32 storyDistanceSquared(const Vec *a, const Vec *b) {
     return result;
 }
 
-/* WARNING: compiler-diff device, not original code (opt_propagation, opt_common_subs off). Without
- * opt_common_subs, case 11 keeps id in r3 and copies it for case 2 (14 diff lines over 720 declaration and
- * definition orders); without opt_propagation, case 7 and the case 14 pad read differ (18 diff lines). */
+/* WARNING: compiler-diff device, not original code (opt_propagation off). Without it case 7's time sum
+ * and the case 14 pad read differ (18 diff lines; case 7 alone is exact as one expression with propagation
+ * on, and case 14 case 0 then keeps `add; lhz 8(r3)` where retail has `addi 8; lhzx` for both the natural
+ * lbl_1_bss_9F8[idx].buttons and the StoryButtons view: 4 diff lines). */
 #pragma opt_propagation off
-#pragma opt_common_subs off
 s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
     u16 v0;
     s32 v1;
@@ -519,32 +519,26 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
         break;
     }
     case 11: {
-        s32 id;
+        u32 id;
         s32 op;
         s32 other;
         f32 value;
-        s32 current;
         id = trigger->unk_4;
         op = trigger->unk_C;
         value = trigger->unk_14;
         switch (trigger->unk_8) {
         case 0:
-            current = fn_1_8C66C(id);
-            v1 = fn_7_4E28(op, current, trigger->unk_10);
+            v1 = fn_7_4E28(op, fn_1_8C66C(id), trigger->unk_10);
             break;
         case 1:
-            current = fn_1_8C66C(id);
-            v1 = fn_7_4E28(op, current, *(s32 *)trigger->unk_10);
+            v1 = fn_7_4E28(op, fn_1_8C66C(id), *(s32 *)trigger->unk_10);
             break;
-        case 2: {
+        case 2:
             other = trigger->unk_10;
-            current = fn_1_8C66C(id);
-            if (other == current) {
-                f32 f = fn_1_8C6A0(id);
-                v1 = fn_7_4EF8(op, f, value);
+            if (other == fn_1_8C66C(id)) {
+                v1 = fn_7_4EF8(op, fn_1_8C6A0(id), value);
             }
             break;
-        }
         default:
             OSReport("Trigger Error\n");
             break;
@@ -618,7 +612,6 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
     }
     return v1;
 }
-#pragma opt_common_subs reset
 #pragma opt_propagation reset
 
 s32 fn_7_4E28(s32 op, s32 a, s32 b) {
