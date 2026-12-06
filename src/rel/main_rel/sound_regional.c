@@ -795,3 +795,553 @@ void fn_1_A5AA0(const char *arg0, Fn1A5AA0Object *arg1) {
     }
 }
 /* fzgx:end fn_1_A5AA0 */
+
+/* fzgx:begin fn_1_A33F0 noprologue */
+#include "types.h"
+
+typedef struct {
+    u8 unk_0;
+    u8 unk_1;
+} CounterEntry;
+
+typedef struct {
+    u8 unk_0[0x740];
+    u8 unk_740;
+    u8 unk_741[3];
+    u32 unk_744;
+    u8 unk_748[4];
+    u8 unk_74C[0xA4];
+    CounterEntry unk_7F0[0x800];
+} SoundState;
+
+extern SoundState lbl_1_bss_6EA98;
+extern s32 fn_1_3F864(void);
+extern void fn_80067344(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
+extern void fn_80067898(u32 arg0);
+extern const f32 lbl_1_rodata_4544;
+extern const f32 lbl_1_rodata_4548;
+
+/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 4 disassembly lines (sound/fn_1_A33F0.c) */
+#pragma opt_propagation off
+void fn_1_A33F0(s32 arg0, f32 arg1) {
+    SoundState *st = (SoundState *)&lbl_1_bss_6EA98;
+    u8 *row;
+    u8 *entry;
+    u8 *counter_entry;
+    s32 off;
+    s8 i;
+    s8 count;
+
+    count = 0;
+    if (fn_1_3F864() == 0) {
+        return;
+    }
+
+    off = arg0 * 2;
+    counter_entry = (u8 *)&st->unk_7F0[0];
+    counter_entry += off;
+    row = &st->unk_74C[0];
+    entry = counter_entry + 1;
+    i = 0;
+    while (i < *(s8 *)((u8 *)st + 0x82C)) {
+        if (arg0 == ((1)[row])) {
+            if (count > 2) {
+                return;
+            }
+            if (((2)[row]) != 0) {
+                if ((s8)((0)[counter_entry]) == 0) {
+                    fn_80067344(1, 0x10, 0xB0270000, ((2)[row]));
+                    if (arg1 <= lbl_1_rodata_4544) {
+                        if (st->unk_740 == 0 && st->unk_744 <= 0x2D) {
+                            fn_80067898(0xA9090200);
+                        }
+                    } else if (arg1 <= lbl_1_rodata_4548) {
+                        if (st->unk_740 == 0 && st->unk_744 <= 0x2D) {
+                            fn_80067898(0xA9090200);
+                        }
+                    } else {
+                        if (st->unk_740 == 0 && st->unk_744 <= 0x2D) {
+                            fn_80067898(0xA9090600);
+                        }
+                    }
+                    count++;
+                }
+            }
+            counter_entry[0]++;
+            entry[0] = 0;
+            if ((s8)((0)[counter_entry]) > 6) {
+                counter_entry[0] = 0;
+            }
+        }
+        row += 0x14;
+        i++;
+    }
+}
+#pragma opt_propagation reset
+/* fzgx:end fn_1_A33F0 */
+
+/* fzgx:begin fn_1_A3A1C noprologue */
+#include "types.h"
+
+typedef struct {
+    u8 unk_0;
+    u8 unk_1;
+} CounterEntry;
+
+typedef struct {
+    u8 unk_0[0x740];
+    u8 unk_740;
+    u8 unk_741[3];
+    u32 unk_744;
+    u8 unk_748[4];
+    u8 unk_74C[0xE0];
+    s8 unk_82C;
+    u8 pad_82D[0xA3];
+    CounterEntry unk_8D0[0x100]; /* per-sound {busy count, idle count} */
+} SoundState;
+
+extern SoundState lbl_1_bss_6EA98;
+extern u32 fn_1_864E8(s32 arg0);
+extern f32 fn_1_8652C(s32 arg0);
+extern const f32 lbl_1_rodata_454C;
+extern void fn_80067344(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
+extern void fn_80067898(u32 arg0);
+/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 38 disassembly lines (sound/fn_1_A3A1C.c) */
+#pragma opt_propagation off /* as the other sound.c blocks */
+void fn_1_A3A1C(void) {
+    SoundState *st = (SoundState *)&lbl_1_bss_6EA98;
+    u8 *row;
+    s8 i;
+    s32 id;
+    u8 *pair;
+    u8 *slot;
+    u32 flags;
+    s32 off;
+    u8 volume;
+    s32 level;
+
+    row = &st->unk_74C[0];
+    i = 0;
+    while (i < *(s8 *)((u8 *)st + 0x82C)) {
+        id = row[1];
+        flags = fn_1_864E8(id);
+        if ((flags & 0x10) && fn_1_8652C(id) > lbl_1_rodata_454C) {
+            volume = row[2];
+            if (volume != 0) {
+                off = id * 2;
+                slot = (u8 *)&st->unk_8D0[0];
+                if ((s8)slot[off] == 0) {
+                    if (flags & 0x200) {
+                        fn_80067344(1, 0x10, 0xB0270000, volume);
+                        if (st->unk_740 == 0 && st->unk_744 <= 0x2D) {
+                            fn_80067898(0xA9090700);
+                        }
+                    } else {
+                        level = volume + 50;
+                        level = level < 1 ? 1 : level > 127 ? 127 : level;
+                        fn_80067344(1, 0x10, 0xB0270000, (u8)level);
+                        if (st->unk_740 == 0 && st->unk_744 <= 0x2D) {
+                            fn_80067898(0xA9090800);
+                        }
+                    }
+                }
+            }
+            off = id * 2;
+            slot = (u8 *)&st->unk_8D0[0];
+            slot += off;
+            slot[0]++;
+            slot[1] = 0;
+            if ((s8)slot[0] > 6) {
+                slot[0] = 0;
+            }
+        } else {
+            off = id * 2;
+            pair = (u8 *)&st->unk_8D0[0];
+            pair += off;
+            slot = pair + 1;
+            slot[0]++;
+            if ((s8)slot[0] > 60) {
+                pair[0] = 0;
+                slot[0] = 60;
+            }
+        }
+        row += 0x14;
+        i++;
+    }
+}
+/* fzgx:end fn_1_A3A1C */
+
+/* fzgx:begin fn_1_A4BC8 noprologue */
+#include "types.h"
+#include "rel/main_rel/globals.h"
+#include "rel/main_rel/sound.h"
+
+extern void *lbl_801A6410;
+extern void fn_1_44A4(void);
+extern void *fn_80008E84(void *arg);
+extern u32 fn_1_45D0(void *arg0, void *arg1, u32 *arg2, int arg3);
+extern void fn_1_46B4(u32, void *, void *, u32);
+extern s8 lbl_1_bss_6EAA6;
+extern u8 lbl_1_bss_6EAA4;
+extern void fn_80067974(void);
+extern void AXARTServiceSounds(void);
+extern void fn_80026FE0(void);
+extern u8 lbl_1_bss_6EAA8[8];
+extern u8 lbl_1_bss_6EAB0;
+extern void ARInit(u8 *arg0, int arg1);
+extern void ARQInit(void);
+extern u8 lbl_1_bss_6F1E1;
+extern void fn_1_A2DF4(s32, void *, s32);
+extern void fn_1_A2E24(u32 arg0, u32 arg1, s32 arg2);
+extern void fn_80008BEC(void *, s32, s32);
+extern void fn_1_A0680(void);
+extern void fn_80067898(u32);
+extern void fn_800674FC(u16 arg0, u32 arg1, s16 arg2);
+extern s32 camera_get_mode(void);
+extern u8 lbl_1_bss_6F2D8[62];
+extern void fn_80067344(s32, s32, u32, s32);
+extern void fn_1_A5470(s32 value);
+extern u32 fn_1_3F13C(void);
+extern u32 fn_1_EB0B0(void);
+extern s32 fn_1_F1B94(void);
+extern u32 lbl_1_rodata_45D0[];
+extern u32 lbl_1_rodata_4718[];
+extern u32 lbl_1_rodata_4730[];
+extern u32 lbl_1_rodata_47A8[];
+extern u8 lbl_1_bss_6F41C[260];
+extern s32 fn_1_86690(s32 value);
+extern const u32 lbl_1_rodata_4820[41];
+extern int fn_8004C658(u32 obj);
+extern int fn_8004BBCC(u32 obj);
+extern void ADXT_Pause(u32 obj, int arg);
+extern int fn_1_3FC38(void);
+
+extern void fn_1_A2DF4(s32, void *, s32);
+extern void fn_80008BEC(void *, s32, s32);
+extern s32 fn_1_86690(s32 value);
+extern void fn_80067344(s32 arg0, s32 arg1, u32 arg2, s32 arg3);
+extern void fn_80067898(u32 value);
+extern const u32 lbl_1_rodata_4820[41];
+
+extern void *lbl_801A6410;
+extern void *fn_80008E84();
+extern void fn_1_44A4(void);
+
+extern void *lbl_801A6410;
+extern void fn_1_44A4(void);
+extern void *fn_80008E84();
+extern u32 fn_1_45D0(void *arg0, void *arg1, u32 *arg2, int arg3);
+extern void fn_80063094(s32 arg0, void *arg1, s32 arg2);
+extern void fn_80065D70(int);
+
+extern u32 fn_1_864E8(int);
+extern void *fn_1_86254(int);
+
+typedef struct {
+    u8 pad[0x10C];
+    s32 field_10C;
+    s32 field_110;
+} FnA4BC8State;
+
+void fn_1_A4BC8(void *arg0, void *arg1, FnA4BC8State *state) {
+    u32 flags;
+
+    flags = fn_1_864E8((int)arg0);
+    fn_1_86254((int)arg0);
+
+    if (!(flags & 0x00010880)) {
+        if (state->field_10C && state->field_110 &&
+            !(lbl_1_bss_6F1D8) && lbl_1_bss_6F1DC <= 0x2D) {
+            fn_80067898(0xA9061800);
+        }
+
+        if ((flags & 0x00040000) &&
+            !(lbl_1_bss_6F1D8) && lbl_1_bss_6F1DC <= 0x2D) {
+            fn_80067898(0xA9092000);
+        }
+    }
+}
+/* fzgx:end fn_1_A4BC8 */
+
+/* fzgx:begin fn_1_A4C9C noprologue */
+void fn_1_A4C9C(s32 index, u8 value) {
+    s16 mode;
+
+    mode = camera_get_mode();
+    if (value == lbl_1_bss_6F2D8[index * 2]) {
+        return;
+    }
+
+    fn_80067344(1, 2, 0xB0270000, 0x7F);
+
+    switch (value) {
+    case 2:
+        fn_1_A5470(mode);
+        lbl_1_bss_6F2D8[index * 2] = value;
+        break;
+    case 1:
+        lbl_1_bss_6F2D8[index * 2] = value;
+        break;
+    case 3:
+        if ((fn_1_3F13C() & 0xFF) == 2 && fn_1_EB0B0() != 0) {
+            if (fn_1_F1B94() == 1) {
+                if (lbl_1_bss_6F1DC <= 0x2D) {
+                    fn_80067898(0xA9064E00);
+                }
+                lbl_1_bss_6F2D8[index * 2] = value;
+            } else if (fn_1_F1B94() == 3) {
+                if (lbl_1_bss_6F1DC <= 0x2D) {
+                    fn_80067898(0xA9064F00);
+                }
+                lbl_1_bss_6F2D8[index * 2] = value;
+            }
+        } else {
+            if (lbl_1_bss_6F1DC <= 0x2D) {
+                fn_80067898(0xA9062200);
+            }
+            lbl_1_bss_6F2D8[index * 2] = value;
+        }
+        break;
+    }
+}
+/* fzgx:end fn_1_A4C9C */
+
+/* fzgx:begin fn_1_A4DF4 noprologue */
+void fn_1_A4DF4(void) {
+    u32 v0;
+    u32 v1;
+    u32 v2;
+    u32 v3;
+    u32 v4;
+    u32 v5;
+    if (lbl_1_bss_6F1D8 == 0 && lbl_1_bss_6F1DC <= 45) {
+    v0 = 0xA9090000;
+    v0 += 4608;
+    fn_80067898(v0);
+    }
+    if (lbl_1_bss_6F1D8 == 0 && lbl_1_bss_6F1DC <= 45) {
+    v1 = 0xA9090000;
+    v1 += 5632;
+    fn_80067898(v1);
+    }
+    if (lbl_1_bss_6F1D8 == 0 && lbl_1_bss_6F1DC <= 45) {
+    v2 = 0xA9090000;
+    v2 += 7168;
+    fn_80067898(v2);
+    }
+    if (lbl_1_bss_6F1D8 == 0 && lbl_1_bss_6F1DC <= 45) {
+    v3 = 0xA9090000;
+    v3 += 9216;
+    fn_80067898(v3);
+    }
+    if (lbl_1_bss_6F1D8 == 0 && lbl_1_bss_6F1DC <= 45) {
+    v4 = 0xA9090000;
+    v4 += 11776;
+    fn_80067898(v4);
+    }
+    if (lbl_1_bss_6F1D8 == 0 && lbl_1_bss_6F1DC <= 45) {
+    v5 = 0xA9090000;
+    v5 += 3328;
+    fn_80067898(v5);
+    }
+}
+/* fzgx:end fn_1_A4DF4 */
+
+/* fzgx:begin fn_1_A4F18 noprologue */
+void fn_1_A4F18(s32 value) {
+    u8 *state = (u8 *)&lbl_1_bss_6EA98;
+
+    if (state[0x7A0] != (u8)value) {
+        fn_80067344(1, 0x10, 0xB0270000, 0x7F);
+
+        switch ((u8)value) {
+        case 3:
+            if (!state[0x740] && *(u32 *)(state + 0x744) <= 0x2D) {
+                fn_80067898(0xA9091A00);
+            }
+            if (!state[0x740] && *(u32 *)(state + 0x744) <= 0x2D) {
+                fn_80067898(0xA9060000);
+            }
+            break;
+        case 2:
+            if (!state[0x740] && *(u32 *)(state + 0x744) <= 0x2D) {
+                fn_80067898(0xA9091A00);
+            }
+            if (!state[0x740] && *(u32 *)(state + 0x744) <= 0x2D) {
+                fn_80067898(0xA9060100);
+            }
+            break;
+        case 1:
+            if (!state[0x740] && *(u32 *)(state + 0x744) <= 0x2D) {
+                fn_80067898(0xA9091A00);
+            }
+            if (!state[0x740] && *(u32 *)(state + 0x744) <= 0x2D) {
+                fn_80067898(0xA9060200);
+            }
+            break;
+        case 0:
+            if (!state[0x740] && *(u32 *)(state + 0x744) <= 0x2D) {
+                fn_80067898(0xA9091A00);
+            }
+            if (!state[0x740] && *(u32 *)(state + 0x744) <= 0x2D) {
+                fn_80067898(0xA9060300);
+            }
+            break;
+        }
+    }
+
+    state[0x7A0] = value;
+}
+/* fzgx:end fn_1_A4F18 */
+
+/* fzgx:begin fn_1_A50C8 noprologue */
+void fn_1_A50C8(s32 index) {
+    u32 value;
+
+    if (index > 0x28) {
+        value = 0xA9100700;
+    } else {
+        value = lbl_1_rodata_45D0[index * 2];
+    }
+
+    fn_80067344(2, 0xF, 0xB0270000, 0x7F);
+
+    if (!lbl_1_bss_6F1D8 && lbl_1_bss_6F1DC <= 0x2D) {
+        fn_80067898(value);
+    }
+}
+/* fzgx:end fn_1_A50C8 */
+
+/* fzgx:begin fn_1_A514C noprologue */
+extern u32 lbl_1_rodata_45D0[82];
+extern u8 lbl_1_bss_6F1D8;
+extern u32 lbl_1_bss_6F1DC;
+
+extern void fn_80067344(s32, s32, u32, s32);
+extern void fn_80067898(u32);
+
+void fn_1_A514C(s32 index) {
+    u32 value;
+
+    if (index <= 0x28) {
+        value = lbl_1_rodata_45D0[index * 2 + 1];
+        fn_80067344(2, 0xf, 0xb0270000, 0x7f);
+        if (lbl_1_bss_6F1D8 == 0 && lbl_1_bss_6F1DC <= 0x2d) {
+            fn_80067898(value);
+        }
+    }
+}
+/* fzgx:end fn_1_A514C */
+
+/* fzgx:begin fn_1_A51C8 noprologue */
+void fn_1_A51C8(s16 index) {
+    u32 value;
+
+    if (index <= 6) {
+        value = lbl_1_rodata_4718[index];
+        fn_80067344(2, 0xF, 0xB0270000, 0x7F);
+
+        if (!lbl_1_bss_6F1D8 && lbl_1_bss_6F1DC <= 0x2D) {
+            fn_80067898(value);
+        }
+    }
+}
+/* fzgx:end fn_1_A51C8 */
+
+/* fzgx:begin fn_1_A5244 noprologue */
+void fn_1_A5244(u8 index) {
+    u32 value;
+
+    if (index <= 0x1D) {
+        value = lbl_1_rodata_4730[index];
+        fn_80067344(1, 2, 0xB0270000, 0x7F);
+
+        if (lbl_1_bss_6F1DC <= 0x2D) {
+            fn_80067898(value);
+        }
+    }
+}
+/* fzgx:end fn_1_A5244 */
+
+/* fzgx:begin fn_1_A52B0 noprologue */
+void fn_1_A52B0(s32 index) {
+    u32 value;
+
+    if ((u8)index > 0x1E) {
+        return;
+    }
+
+    value = lbl_1_rodata_47A8[(u8)index - 1];
+
+    fn_80067344(1, 0xF, 0xB0270000, 0x7F);
+
+    if (!lbl_1_bss_6F1D8 && lbl_1_bss_6F1DC <= 0x2D) {
+        fn_80067898(value);
+    }
+}
+/* fzgx:end fn_1_A52B0 */
+
+/* fzgx:begin fn_1_A5330 noprologue */
+void fn_1_A5330(u8 value, s16 index) {
+    lbl_1_bss_6F41C[index] = value;
+}
+/* fzgx:end fn_1_A5330 */
+
+/* fzgx:begin fn_1_A5344 noprologue */
+#include "types.h"
+
+
+extern void fn_80067898(u32 value);
+
+/* WARNING: compiler-diff device, not original code: opt_dead_assignments off; removal changes 62 disassembly lines (sound/fn_1_A4BC8.c) */
+#pragma opt_dead_assignments off
+void fn_1_A5344(u8 value, s16 index) {
+    u8 *table;
+    s32 i;
+
+    /* WARNING: compiler-diff device, not original code: retail addresses lbl_1_bss_6F41C/6F1D8/6F1DC off the lbl_1_bss_6EA98 section base; naming the objects changes 205 lines (needs the TU-level section layout) */
+    table = (*(u8 (*)[])&lbl_1_bss_6EA98) + 0x984;
+    if (table[index] > value) {
+        for (i = 0; i < (table[index] - value); i++) {
+            if ((value - i) % 10 == 0 &&
+                (*(u8 (*)[])&lbl_1_bss_6EA98)[0x740] == 0 &&
+                *(u32 *)((*(u8 (*)[])&lbl_1_bss_6EA98) + 0x744) <= 0x2d) {
+                fn_80067898(0xa9010300);
+            }
+        }
+    } else if (table[index] < value) {
+        for (i = 0; i < (value - table[index]); i++) {
+            if ((value - i) % 10 == 0 &&
+                (*(u8 (*)[])&lbl_1_bss_6EA98)[0x740] == 0 &&
+                *(u32 *)((*(u8 (*)[])&lbl_1_bss_6EA98) + 0x744) <= 0x2d) {
+                fn_80067898(0xa9010300);
+            }
+        }
+    }
+
+    table[index] = value;
+}
+#pragma opt_dead_assignments reset
+/* fzgx:end fn_1_A5344 */
+
+/* fzgx:begin fn_1_A5470 noprologue */
+// Starts the requested sound and suppresses playback when the channel limit is reached.
+void fn_1_A5470(s32 value) {
+    s32 sound_id;
+    u32 sound_resource;
+
+    if (value == -1) {
+        return;
+    }
+
+    sound_id = (s8)value;
+    sound_id = fn_1_86690(sound_id);
+    sound_resource = lbl_1_rodata_4820[(s8)sound_id];
+
+    fn_80067344(1, 0x10, 0xB0270000, 0x7F);
+    if (sound_resource != 0 && lbl_1_bss_6F1D8 == 0 &&
+        lbl_1_bss_6F1DC <= 0x2D) {
+        fn_80067898(sound_resource);
+    }
+}
+/* fzgx:end fn_1_A5470 */

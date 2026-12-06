@@ -28074,6 +28074,9 @@
       "fn_1_A33F0"
     ],
     "status": "matching",
+    "matching_for": [
+      "GFZE01"
+    ],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
     "tu": "rel/main_rel/sound.c"
@@ -28105,8 +28108,7 @@
     ],
     "status": "matching",
     "matching_for": [
-      "GFZE01",
-      "GFZJ01"
+      "GFZE01"
     ],
     "mw_version": null,
     "extra_cflags": [],
@@ -28197,8 +28199,7 @@
     ],
     "status": "matching",
     "matching_for": [
-      "GFZE01",
-      "GFZJ01"
+      "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
