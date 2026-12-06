@@ -112,7 +112,7 @@ typedef struct {
 } F6DD0Bss;
 
 /* volatile: retail preserves the flag-byte read and write even with a zero mask. */
-static inline void F6DD0SetFlag(volatile F6DD0Entry *e, u8 flag) {
+static inline void F6DD0SetFlag(F6DD0Entry *e, u8 flag) {
     e->unk_4 = e->unk_4 | flag;
 }
 
