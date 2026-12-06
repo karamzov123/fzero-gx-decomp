@@ -1824,8 +1824,10 @@ clears the first whole-file redeclaration conflict in `title/operation.c`,
 but does not collapse a unit. Five unused `fn_1_48140` declarations that
 disagreed with its `void fn_1_48140(int)` definition in `main_rel/bitmap.c`
 were then removed. The five affected USA functions still match retail in
-objdiff. The next whole-file conflict is the declaration of `fn_8_69D8`;
-this remains open and no unit was merged.
+objdiff. Five unused declarations of `fn_8_69D8` that conflicted with its
+`void fn_8_69D8(void)` definition were removed from the same blocks, which
+again match their USA retail objects. The next whole-file conflict is the
+unused declaration of `fn_8_6C50`; this remains open and no unit was merged.
 
 ### `spline.c` was three TUs: `spline.c`, `spline_b.c`, `spline_c.c`
 
