@@ -1,7 +1,5 @@
 #include "ppc_intrinsics.h"
 #include "types.h"
-#include "game/pad.h"
-extern GamePad lbl_1_bss_9F8[4];
 #include "msl/math.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/camera.h"
@@ -1389,7 +1387,7 @@ void fn_1_6BC0(u32 lab_unused0, u32 lab_unused1, u32 lab_unused2) {
     if ((s8)state->unk_48 != 0) {
         return;
     }
-    change_camera(lbl_1_bss_9F8[0].pressed.buttons, game_camera_entries);
+    change_camera(lbl_1_bss_9F8.unk_8, game_camera_entries);
 }
 
 void camera_set_result(s16 value) {

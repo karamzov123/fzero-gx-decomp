@@ -9938,8 +9938,6 @@ void fn_1_141A80(s16 arg0) {
 /* fzgx:end fn_1_141A80 */
 
 /* fzgx:begin fn_1_141C10 noprologue */
-#include "game/pad.h"
-extern GamePad lbl_1_bss_9F8[4];
 extern u32 lbl_801A66A0;
 extern u32 lbl_1_bss_8E424;
 extern u8 lbl_1_bss_8B5F0;
@@ -9992,7 +9990,7 @@ void fn_1_141C10(u8 arg0) {
 
     flag = 0;
     blink = 0;
-    if ((*(&lbl_1_bss_9F8[0].pressed.buttons + lbl_1_bss_8B3A0.unk_9E * 10) >> 4) & 1) {
+    if ((*(&lbl_1_bss_9F8.unk_8 + lbl_1_bss_8B3A0.unk_9E * 10) >> 4) & 1) {
         lbl_1_bss_8E424 = lbl_801A66A0;
     }
     table = (u8 *)&lbl_1_data_2B0D4;

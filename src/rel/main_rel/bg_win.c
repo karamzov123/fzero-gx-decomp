@@ -631,8 +631,6 @@ void fn_1_15BEBC(u16 mask, Obj_1_bss_8F8E0 *state) {
 /* fzgx:end fn_1_15BEBC */
 
 /* fzgx:begin fn_1_15C0AC noprologue */
-#include "game/pad.h"
-extern GamePad lbl_1_bss_9F8[4];
 typedef struct {
     u8 unk_0;
     u8 unk_1;

@@ -1,6 +1,4 @@
 #include "types.h"
-#include "game/pad.h"
-extern GamePad lbl_1_bss_9F8[4];
 #include "ppc_intrinsics.h"
 #include "lc_mtx.h"
 #include "rel/main_rel/globals.h"
