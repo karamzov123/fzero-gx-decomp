@@ -769,11 +769,7 @@ typedef struct {
 extern Obj_1_bss_7EFD8 lbl_1_bss_7EFD8;
 
 // lbl_1_bss_6EAB4: .bss size 0x12, referenced by 21 functions, shape {'object': 53}
-typedef struct {
-    u32 unk_0;  // 27 loads, 26 stores
-    u8 pad_4[0xE];
-} Obj_1_bss_6EAB4;
-extern Obj_1_bss_6EAB4 lbl_1_bss_6EAB4;
+extern u32 lbl_1_bss_6EAB4;
 
 // lbl_1_data_5730: .data size 0xC, referenced by 21 functions, shape {'object': 98}
 typedef struct {
