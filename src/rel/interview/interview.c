@@ -17061,7 +17061,7 @@ typedef struct {
     f32 z;
 } fn_17_3E08_InterviewVec;
 
-extern s16 fn_1_12C710(int);
+extern s16 fn_1_12C710(s32);
 extern s32 fn_1_12CB04(s16 arg0);
 
 
@@ -17278,7 +17278,8 @@ extern u32 lbl_801A63C0;
 extern void *fn_1_4630(u32, u32, const char *, s32);
 extern void fn_1_8F198(void *, s16, u32, u32);
 extern void fn_1_934CC(void *, void *, const char *);
-extern void fn_17_4214(void *);
+struct fn_17_4214_Arg0;
+extern void fn_17_4214(struct fn_17_4214_Arg0 *);
 extern void fn_1_8E728(void *, u8);
 
 static inline s32 fn_17_424C_rand(u32 *seed) {
@@ -114428,7 +114429,7 @@ static const u32 fzgx_pool_rodata_lbl_17_rodata_0_218[17] = {  /* fzgx-allow: A1
 extern char *lbl_1_data_20D1C[];
 extern void *camera_get_state_object(void);
 extern s16 fn_1_12C930(s16);
-extern s16 fn_1_12C710(int);
+extern s16 fn_1_12C710(s32);
 extern int sprintf(char *, const char *, ...);
 
 /* local view of the button record at .bss 0xD58 (all ports) */
@@ -129434,7 +129435,7 @@ struct fn_17_69EC_lbl_17_bss_D8 {
 extern const f32 lbl_17_rodata_1C;
 extern struct fn_17_69EC_lbl_17_bss_D8 lbl_17_bss_D8;
 extern u8 lbl_17_bss_1;
-extern s16 fn_1_12C710(int);
+extern s16 fn_1_12C710(s32);
 extern s32 fn_1_12CB04(s16);
 extern void fn_1_935E4(void *, void *, const char *, f32);
 
