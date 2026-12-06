@@ -32,9 +32,7 @@ typedef struct {
     f32 unk_28;
     f32 unk_2C;
     u32 unk_30;
-    u8 unk_34;
-    u8 unk_35;
-    u8 pad_36[0xFA];
+    u8 text[0xFC];
 } RepMemcardText;
 
 typedef struct {
@@ -329,8 +327,8 @@ void fn_1_154F1C(void) {
     lbl_1_bss_8EDF0.unk_1C = 0;
     lbl_1_bss_8EDF0.unk_14 = 0;
     lbl_1_bss_8EDF0.unk_18 = 0;
-    memset(&lbl_1_bss_8EDF0.unk_34, 0, 250);
-    lbl_1_bss_8EDF0.unk_34 = 0;
+    memset(lbl_1_bss_8EDF0.text, 0, 250);
+    lbl_1_bss_8EDF0.text[0] = 0;
 }
 
 // Stores the two memory-card state values used by the replication subsystem.
@@ -376,11 +374,11 @@ void fn_1_154FD8(void) {
     fn_1_496FC((s32)obj->unk_20, (s32)obj->unk_24);
     fn_1_4955C(obj->unk_28, obj->unk_28);
     fn_1_495FC();
-    value = fn_1_4B090(&obj->unk_34);
-    ratio = value / (fn_1_4B16C(&obj->unk_34));
+    value = fn_1_4B090(obj->text);
+    ratio = value / (fn_1_4B16C(obj->text));
     fn_1_4966C(0.0f, ratio * obj->unk_2C);
     if (fn_1_FA638() != 0) {
-        fn_1_4AF64(&obj->unk_34);
+        fn_1_4AF64(obj->text);
     }
     fn_1_49614();
 }
@@ -413,38 +411,38 @@ void fn_1_155120(void) {
             if ((ch & 0x80) == 0) {
                 state->unk_10 = (RepMemcardChar *)((u8 *)state->unk_10 + 1);
                 state->unk_14++;
-                *((u8 *)state + 0x34 + state->unk_1C) = ch;
+                state->text[state->unk_1C] = ch;
             } else {
                 next = q->unk_1;
                 state->unk_10 = (RepMemcardChar *)((u8 *)state->unk_10 + 2);
                 state->unk_14 += 2;
-                *(((state->unk_1C) + (((u8 *)state) + (0x34)))) = ch;
-                *((u8 *)state + 0x35 + state->unk_1C) = next;
+                state->text[state->unk_1C] = ch;
+                state->text[state->unk_1C + 1] = next;
             }
             state->unk_1C = state->unk_14 + state->unk_18 * 30;
         }
         state->unk_10 = (RepMemcardChar *)((u8 *)state->unk_10 + 1);
         state->unk_14++;
-        (&state->unk_34)[state->unk_1C] = ch;
+        state->text[state->unk_1C] = ch;
         state->unk_1C = state->unk_14 + state->unk_18 * 30;
         break;
     case 10:
         p = (RepMemcardChar *)((u8 *)p + 1);
         state->unk_10 = p;
         state->unk_14++;
-        (&state->unk_34)[state->unk_1C] = 10;
+        state->text[state->unk_1C] = 10;
         break;
     default:
         if ((ch & 0x80) == 0) {
             state->unk_10 = (RepMemcardChar *)((u8 *)state->unk_10 + 1);
             state->unk_14++;
-            (&state->unk_34)[state->unk_1C] = ch;
+            state->text[state->unk_1C] = ch;
         } else {
             next = state->unk_10->unk_1;
             state->unk_10 = (RepMemcardChar *)((u8 *)state->unk_10 + 2);
             state->unk_14 += 2;
-            (&state->unk_34)[state->unk_1C] = ch;
-            (&state->unk_35)[state->unk_1C] = next;
+            state->text[state->unk_1C] = ch;
+            state->text[state->unk_1C + 1] = next;
         }
         break;
     }
@@ -461,7 +459,7 @@ u8 *fn_1_15530C(u8 *text) {
     {
         u8 *dest;
         obj->unk_1C = 0;
-        dest = &obj->unk_34;
+        dest = obj->text;
         obj->unk_14 = 0;
         text++;
         obj->unk_18 = 0;
