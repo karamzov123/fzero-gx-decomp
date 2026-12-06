@@ -5,6 +5,7 @@
 /* The name-entry screen of the option menu: the character pages, the letter tasks, the input and the draw task. */
 
 #include "font.h"
+#include "rel/main_rel/task.h"
 
 /* lbl_4_bss_5680: the name-entry work area */
 typedef struct {
@@ -56,7 +57,6 @@ extern u32 lbl_1_data_418D4[];
 
 extern void *fn_1_45D0(u32, u32, const char *, u32);
 extern void fn_1_46B4(u32, u32, const char *, int);
-extern s32 fn_1_3F8C(const char *, u32, u32, u32);
 extern void fn_1_435C(u32);
 extern u32 fn_1_426C(u32);
 extern u32 fn_1_4060(void);
@@ -791,7 +791,7 @@ rp = fn_1_45D0 (lbl_801A6410, 0x12, "name_entry.c", 0xd4);
 *(MenuColor *)((u8 *)rp + 0xd) = v68;
 *(u8 *)((u8 *)rp + 0xc) = cnt;
 fn_1_435C(lbl_4_bss_5680->unk_8);
-fn_1_3F8C("name_entry_fixed_letter", (u32)fn_4_ADF4, (u32)rp, 0xb);
+fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)fn_4_ADF4, rp, 0xb);
 }
 if (flB != 0) {
 lbl_4_bss_5680->unk_20 |= ((u32)0x80000000 >> cnt);
@@ -1127,7 +1127,7 @@ static inline void name_entry_add_letter(u8 index, const u8 *ch, MenuColor color
     e->name[1] = ch[1];
     e->color = color;
     e->unk_C = index;
-    fn_1_3F8C("name_entry_fixed_letter", (u32)fn_4_ADF4, (u32)e, 0xB);
+    fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)fn_4_ADF4, e, 0xB);
 }
 
 /* Gives an empty name the default name and creates its letter objects. */
@@ -1156,9 +1156,6 @@ static void name_entry_set_default_name(void) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code (opt_loop_invariants off, carried from main: without it
-   the hoisted lbl_801A6410 and fn_4_B528 addresses swap r26/r27, 2 words) */
-#pragma opt_loop_invariants off
 void fn_4_D1A8(u32 arg0, u32 arg1, u8 arg2) {
 Node *n;
 u32 i;
@@ -1169,7 +1166,7 @@ fn_800793D4(lbl_4_bss_5680, 0, 0x40);
 lbl_4_bss_5680->unk_4 = arg0;
 lbl_4_bss_5680->unk_8 = arg1;
 fn_1_435C(arg0);
-lbl_4_bss_5680->unk_18 = fn_1_3F8C("name_entry_main", (u32)fn_4_BC04, 0, 0xa);
+lbl_4_bss_5680->unk_18 = fn_1_3F8C("name_entry_main", (TaskCallback)fn_4_BC04, 0, 0xa);
 fn_1_47F74(0x8f);
 if (lbl_1_bss_960 != 1) {
 fn_1_47F74(0x9a);
@@ -1177,7 +1174,7 @@ fn_1_47F74(0x9e);
 fn_1_411A4(1);
 }
 fn_1_435C(arg1);
-lbl_4_bss_5680->unk_1C = fn_1_3F8C("name_entry_disp_main", (u32)fn_4_C768, 0, 0xa);
+lbl_4_bss_5680->unk_1C = fn_1_3F8C("name_entry_disp_main", (TaskCallback)fn_4_C768, 0, 0xa);
 if (lbl_801A66B4 == 5) {
 lbl_4_bss_5680->unk_3C = (u32)lbl_4_data_2F78;
 lbl_4_bss_5680->unk_3B = 4;
@@ -1208,7 +1205,7 @@ n->unk_4 = 0x54;
 n->unk_8.f = name_entry_glyph_size(1);
 break;
 }
-fn_1_3F8C("name_entry_line", (u32)fn_4_B528, (u32)n, 0xb);
+fn_1_3F8C("name_entry_line", (TaskCallback)fn_4_B528, n, 0xb);
 i++;
 }
 lbl_4_bss_5680->unk_C = arg2;
@@ -1223,12 +1220,9 @@ fn_1_A2D84(0xa9100000U);
 lbl_4_bss_5684 = 0;
 lbl_4_bss_5685 = 0;
 }
-#pragma opt_loop_invariants reset
 /* fzgx:end fn_4_D1A8 */
 
 /* fzgx:begin fn_4_D420 */
-/* WARNING: compiler-diff device, not original code (opt_loop_invariants off, carried from main: 35 words without) */
-#pragma opt_loop_invariants off
 s32 fn_4_D420(void) {
     s32 bit;
     s32 res;
@@ -1274,7 +1268,6 @@ s32 fn_4_D420(void) {
     }
     return res;
 }
-#pragma opt_loop_invariants reset
 /* fzgx:end fn_4_D420 */
 
 /* fzgx:begin fn_4_D760 */

@@ -1577,8 +1577,11 @@
       "fn_1_15C35C"
     ],
     "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "mw_version": "GC/2.0",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
     "tu": "rel/main_rel/bg_win_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -1652,11 +1655,8 @@
       "fn_1_14F090"
     ],
     "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "mw_version": "GC/2.5",
+    "extra_cflags": [],
     "collapsed": true,
     "pool": {
       "@13": "lbl_1_rodata_B8D0"
@@ -1805,7 +1805,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -1829,6 +1832,10 @@
     ],
     "regional_split": [
       "\t.text       start:0x00003C18 end:0x00003C78 align:4"
+    ],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
     ]
   },
   {
@@ -1841,7 +1848,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -1859,7 +1869,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -1882,7 +1895,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -1900,7 +1916,10 @@
     ],
     "status": "matching",
     "mw_version": null,
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -1918,7 +1937,10 @@
     ],
     "status": "matching",
     "mw_version": null,
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -1936,7 +1958,10 @@
     ],
     "status": "matching",
     "mw_version": null,
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -1956,7 +1981,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -2907,11 +2935,8 @@
       "fn_1_14D8DC"
     ],
     "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "mw_version": "GC/2.5",
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -3007,8 +3032,11 @@
       "fn_1_15BCDC"
     ],
     "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [],
+    "mw_version": "GC/2.0",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
     "tu": "rel/main_rel/bg_win_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -3026,11 +3054,8 @@
       "fn_1_14E5E4"
     ],
     "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "mw_version": "GC/2.5",
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c_regional.c",
     "matching_for": [
       "GFZJ01"
@@ -3054,12 +3079,9 @@
       "fn_1_14EA74"
     ],
     "status": "matching",
-    "mw_version": "GC/2.0",
+    "mw_version": "GC/2.5",
     "collapsed": true,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -3354,11 +3376,8 @@
       "fn_1_14EBF8"
     ],
     "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
+    "mw_version": "GC/2.5",
+    "extra_cflags": [],
     "tu": "rel/main_rel/sel_static_disp_c.c",
     "matching_for": [
       "GFZJ01",

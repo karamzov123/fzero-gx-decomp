@@ -4230,12 +4230,7 @@ void fn_3_4F08(void) {
 }
 /* fzgx:end fn_3_4F08 */
 
-/* fzgx:begin fn_3_5070 noprologue */
-#include "types.h"
-#include "game/pad.h"
-
-#include "rel/customize/globals.h"
-
+/* fzgx:begin fn_3_5070 */
 typedef struct {
     s16 unk_0;
     s16 unk_2;
@@ -4247,8 +4242,6 @@ typedef struct {
     s16 values[4];
 } CustomizeMenu;
 
-#include "game/pad.h"
-extern GamePad lbl_1_bss_9F8[4];
 extern const s16 lbl_3_rodata_19C[4];
 extern u8 lbl_3_bss_6DD74;
 extern void fn_1_A2D84(u32);
@@ -4426,12 +4419,7 @@ s32 fn_3_5070(void) {
 }
 /* fzgx:end fn_3_5070 */
 
-/* fzgx:begin fn_3_5500 noprologue */
-#include "types.h"
-#include "game/pad.h"
-
-#include "rel/customize/globals.h"
-
+/* fzgx:begin fn_3_5500 */
 typedef struct {
     u8 r, g, b, a;
 } Color;
@@ -4447,10 +4435,6 @@ typedef struct {
     u8 pad_28[0x8];
 } View_3_bss_F0;
 
-#include "game/pad.h"
-extern GamePad lbl_1_bss_9F8[4];
-extern s16 lbl_1_bss_96A;
-extern s32 lbl_801A66B4;
 extern u8 lbl_3_bss_6DD74;
 extern u32 lbl_3_bss_6DD70;
 
@@ -5123,9 +5107,7 @@ void fn_3_61B8(void) {
 }
 /* fzgx:end fn_3_61B8 */
 
-/* fzgx:begin fn_3_6270 noprologue */
-#include "types.h"
-
+/* fzgx:begin fn_3_6270 */
 /* retail reads and writes +0x0 as a word (lwz/stw), where globals.h types it as bytes */
 typedef struct {
     u32 unk_0;
@@ -5169,9 +5151,6 @@ __declspec(section ".fzgxpool") static void fzgx_bss_layout(void) {
 }
 #pragma section code_type ".text"
 
-#include "game/pad.h"
-extern GamePad lbl_1_bss_9F8[4];
-extern s16 lbl_1_bss_96A;
 extern u32 lbl_1_bss_6EAB4;
 extern u32 lbl_3_data_B4;
 extern u32 lbl_801A66A8;
@@ -5602,12 +5581,7 @@ void fn_3_680C(void) {
 }
 /* fzgx:end fn_3_680C */
 
-/* fzgx:begin fn_3_6AC4 noprologue */
-#include "types.h"
-#include "game/pad.h"
-
-#include "rel/customize/globals.h"
-
+/* fzgx:begin fn_3_6AC4 */
 typedef struct {
     s16 unk_0;
     s16 unk_2;
@@ -5650,8 +5624,6 @@ __declspec(section ".fzgxpool") static void fzgx_bss_layout(void) {
 }
 #pragma section code_type ".text"
 
-#include "game/pad.h"
-extern GamePad lbl_1_bss_9F8[4];
 typedef struct {
     u8 pad_0[0x48F8];
     u32 unk_48F8;
@@ -6166,12 +6138,7 @@ void fn_3_7038(void) {
 }
 /* fzgx:end fn_3_7038 */
 
-/* fzgx:begin fn_3_7360 noprologue */
-#include "types.h"
-#include "game/pad.h"
-
-#include "rel/customize/globals.h"
-
+/* fzgx:begin fn_3_7360 */
 typedef struct {
     s16 unk_0;          /* item id */
     u8 pad_2[0x8];
@@ -6215,8 +6182,6 @@ __declspec(section ".fzgxpool") static void fzgx_bss_layout(void) {
 }
 #pragma section code_type ".text"
 
-#include "game/pad.h"
-extern GamePad lbl_1_bss_9F8[4];
 extern s32 fn_1_F809C(s16);
 extern void fn_1_F8214(s16);
 typedef struct {

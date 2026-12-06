@@ -10,12 +10,10 @@
 
 extern CARDControl lbl_80177960[2];
 u16 lbl_801A6BC0 __attribute__((aligned(32)));
-extern u32 lbl_801A650C;
 
 void OSCancelAlarm(OSAlarm *alarm);
 void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
 void __CARDTxHandler(s32 chan, OSContext *context);
-void __CARDExtHandler(s32 chan, OSContext *context);
 void __CARDUnlockedHandler(s32 chan, OSContext *context);
 s32 __CARDReadStatus(s32 chan, u8 *status);
 s32 __CARDClearStatus(s32 chan);
@@ -24,7 +22,6 @@ s32 Retry(s32 chan);
 s32 CARDUnmount(s32 chan);
 u16 *fn_8002C0B8(CARDControl *card);
 CARDDir *fn_8002C4BC(CARDControl *card);
-u16 fn_8002A744(void);
 void __CARDSetDiskID(const DVDDiskID *id);
 
 void __CARDSyncCallback(s32 chan, s32 result) {
@@ -92,7 +89,6 @@ fatal:
 
 BOOL EXIProbe(s32 chan);
 
-
 void __CARDTxHandler(s32 chan, OSContext *context) {
     CARDControl *card;
     CARDCallback callback;
@@ -106,7 +102,6 @@ void __CARDTxHandler(s32 chan, OSContext *context) {
         callback(chan, (!err && EXIProbe(chan)) ? 0 : -3);
     }
 }
-
 
 void __CARDUnlockedHandler(s32 chan, OSContext *context) {
     CARDControl *card;
@@ -204,9 +199,7 @@ void OSSetAlarm(OSAlarm *alarm, OSTime tick, OSAlarmHandler handler);
 
 void TimeoutHandler(OSAlarm *alarm, OSContext *context);
 
-
 u32 __OSBusClock : FZGX_ADDR___OSBusClock;
-
 
 static inline void SetupTimeoutAlarm(CARDControl *card) {
     OSCancelAlarm(&card->alarm);
@@ -262,7 +255,6 @@ s32 Retry(s32 chan);
 
 void UnlockedCallback(s32 chan, s32 result);
 
-
 void UnlockedCallback(s32 chan, s32 result) {
     CARDCallback callback;
     CARDControl *card;
@@ -307,10 +299,6 @@ void TimeoutHandler(OSAlarm *alarm, OSContext *context);
 BOOL OSDisableInterrupts(void);
 BOOL OSRestoreInterrupts(BOOL level);
 void UnlockedCallback(s32 chan, s32 result);
-
-
-
-
 
 s32 __CARDStart(s32 chan, CARDCallback txCallback, CARDCallback exiCallback) {
     BOOL enabled;
