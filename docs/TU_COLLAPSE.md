@@ -2616,3 +2616,18 @@ declarations of `fn_3_2B750`. The definition indexes six entries per message in
 repair should reconcile that table and its consumers, not cast one prototype
 to match another. A 203-window recheck after declaration cleanup found no
 additional confirmed adjacent-group merge.
+
+At `7e05efeb2`, all three message-table consumers were reconciled with the
+definition in `lbl_3_data_3780.c`. The retail `fn_3_2B750` uses a 24-byte row
+stride and indexes a pointer within that row. A flat pointer array folded both
+indices together and mismatched this function; the `CustomizeMessage` record
+with six pointers reproduces both operations without a byte view. The table
+keeps its original split, alignment, pointer order and relocation bindings.
+`fn_3_2B750` and its callers use the shared pointer-returning interface.
+
+The production data object's allocated payload, definitions and 468 relocation
+tuples are unchanged. All 81 USA functions across the toolkit containers match
+their retail objects; retail hashes and lint pass across all three regions.
+The full `toolkit_b.c` input now reaches `fn_1_49738`, where callback, object
+pointer and integer declarations coexist. Its actual font-state consumer must
+be reconciled before further whole-container merging.

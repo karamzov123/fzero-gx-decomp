@@ -294,7 +294,6 @@ extern void fn_1_50164(f32 a, f32 b, f32 c, f32 d);
 extern void fn_1_495A0(f32 value);
 extern void fn_1_4966C(f32 value1, f32 value2);
 extern void fn_1_49738(u32 value);
-extern u32 fn_3_2B750(s16 arg0, s16 arg1);
 extern void fn_3_2406C(void);
 extern void fn_3_240DC(void *arg0, void *arg1);
 extern void fn_8006F038(Vec3 *arg0, Vec3 *arg1, s16 arg2);

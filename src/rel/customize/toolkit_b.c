@@ -668,7 +668,7 @@ typedef struct {
 typedef struct {
     fn_3_2C290_Racer *racer;
 } fn_3_2C290_Arg;
-extern u32 fn_3_2B750(s16, s16);
+#include "rel/customize/data/lbl_3_data_4648.h"
 extern void fn_1_49410(void);
 extern void fn_1_495FC(void);
 extern void fn_1_495B0(u32 value);
@@ -1142,7 +1142,7 @@ typedef struct {
 
 
 
-extern char *fn_3_2B750(s16, s16);
+#include "rel/customize/data/lbl_3_data_4648.h"
 extern void fn_1_49410(void);
 extern void fn_1_495FC(void);
 extern void fn_1_495B0(u32);
@@ -1568,7 +1568,7 @@ typedef struct {
     u8 r, g, b, a;
 } fn_3_1C8D0_Fn3_1C278_Rgba;
 
-extern char *fn_3_2B750(s16, s16);
+#include "rel/customize/data/lbl_3_data_4648.h"
 extern void fn_1_49410(void);
 extern void fn_1_495FC(void);
 extern void fn_1_495B0(u32);
@@ -1951,7 +1951,7 @@ extern void fn_1_4966C(f32, f32);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_49738(void (*)(void *, void *));
 extern void fn_1_4AE0C(const char *, ...);
-extern u32 fn_3_2B750(s16, s16);
+#include "rel/customize/data/lbl_3_data_4648.h"
 extern void fn_3_2406C(void *, void *);
 extern void fn_3_240DC(void *, void *);
 extern void fn_1_5233C(void *, void *);
@@ -2120,7 +2120,7 @@ f30 = clamped;
         } else {
             fn_1_49738(fn_1_5233C);
         }
-        fn_1_4AE0C((const char *)fn_3_2B750(16, lbl_3_bss_F0.unkA));
+        fn_1_4AE0C(fn_3_2B750(16, lbl_3_bss_F0.unkA));
         fn_1_496FC(460.0f, 215.0f);
         fn_1_4954C(80.0f);
         if (!fn_1_A5DC4()) {
@@ -2128,7 +2128,7 @@ f30 = clamped;
         } else {
             fn_1_49738(fn_1_5233C);
         }
-        fn_1_4AE0C((const char *)fn_3_2B750(17, lbl_3_bss_F0.unkA));
+        fn_1_4AE0C(fn_3_2B750(17, lbl_3_bss_F0.unkA));
         break;
     case 1:
     case 2:
@@ -2214,7 +2214,7 @@ f30 = clamped;
         if (kind == 2) {
             fn_1_495A0(0.20000000298023224f);
         }
-        fn_1_4AE0C((const char *)fn_3_2B750(11, lbl_3_bss_F0.unkA));
+        fn_1_4AE0C(fn_3_2B750(11, lbl_3_bss_F0.unkA));
         if (!fn_1_A5DC4()) {
             fn_1_49738(fn_3_240DC);
         } else {
@@ -2225,7 +2225,7 @@ f30 = clamped;
         if (kind == 2) {
             fn_1_495A0(0.20000000298023224f);
         }
-        fn_1_4AE0C((const char *)fn_3_2B750(12, lbl_3_bss_F0.unkA));
+        fn_1_4AE0C(fn_3_2B750(12, lbl_3_bss_F0.unkA));
         if (!fn_1_A5DC4()) {
             fn_1_49738(fn_3_240DC);
         } else {
@@ -2234,7 +2234,7 @@ f30 = clamped;
         fn_1_496FC(400.0f, 216.0f);
         fn_1_4954C(80.0f);
         fn_1_495A0(1.0f);
-        fn_1_4AE0C((const char *)fn_3_2B750(13, lbl_3_bss_F0.unkA));
+        fn_1_4AE0C(fn_3_2B750(13, lbl_3_bss_F0.unkA));
         if (!fn_1_A5DC4()) {
             fn_1_49738(fn_3_240DC);
         } else {
@@ -2243,7 +2243,7 @@ f30 = clamped;
         fn_1_496FC(550.0f, 216.0f);
         fn_1_4954C(80.0f);
         fn_1_495A0(1.0f);
-        fn_1_4AE0C((const char *)fn_3_2B750(14, lbl_3_bss_F0.unkA));
+        fn_1_4AE0C(fn_3_2B750(14, lbl_3_bss_F0.unkA));
     }
 }
 
@@ -5701,7 +5701,7 @@ extern u32 lbl_1_rodata_26F8;
 
 extern f32 lbl_8006D188(u32);
 extern u16 fn_1_A5DB0(void);
-extern u32 fn_3_2B750(s16, s16);
+#include "rel/customize/data/lbl_3_data_4648.h"
 extern void fn_3_7A08(s16 *, s16 *, int);
 extern void fn_3_2406C(void);
 extern void fn_3_240DC(void *, void *);
@@ -5968,14 +5968,14 @@ void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
     fn_1_49748(1.0f);
     loc_1C = fn_3_21300_color330[0];
     fn_1_49514(&loc_1C);
-    fn_1_4AE0C((const char *)fn_3_2B750(22, v0));
+    fn_1_4AE0C(fn_3_2B750(22, v0));
     STATE();
     fn_1_496FC((v40 + 41), v42);
     fn_1_4954C(10.0f);
     fn_1_49748(1.0f);
     loc_18 = fn_3_21300_color334[0];
     fn_1_49514(&loc_18);
-    fn_1_4AE0C((const char *)fn_3_2B750(32, v0));
+    fn_1_4AE0C(fn_3_2B750(32, v0));
     STATE();
     switch (lbl_3_bss_F0.unk_A) {
     default:
@@ -6014,7 +6014,7 @@ void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
     fn_1_49748(1.0f);
     loc_10 = fn_3_21300_color33C[0];
     fn_1_49514(&loc_10);
-    fn_1_4AE0C((const char *)fn_3_2B750(34, v0));
+    fn_1_4AE0C(fn_3_2B750(34, v0));
     xpos0 = v40 - 271;
     xpos1 = v40 - 269;
     xpos2 = v40 - 153;
@@ -6075,15 +6075,15 @@ void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
             switch (kind) {
             case 0:
                 loc_60.a[0] = 0xA316;
-                fn_1_4AE0C((const char *)fn_3_2B750(26, v0));
+                fn_1_4AE0C(fn_3_2B750(26, v0));
                 break;
             case 1:
                 loc_60.a[0] = 0xA314;
-                fn_1_4AE0C((const char *)fn_3_2B750(28, v0));
+                fn_1_4AE0C(fn_3_2B750(28, v0));
                 break;
             case 2:
                 loc_60.a[0] = 0xA313;
-                fn_1_4AE0C((const char *)fn_3_2B750(30, v0));
+                fn_1_4AE0C(fn_3_2B750(30, v0));
                 break;
             }
             PF(4) = v59;
@@ -6357,7 +6357,7 @@ struct fn_3_225F8_lbl_3_rodata_768 {
 extern f32 lbl_8006D188(u32);
 extern int fn_1_4F734(FontDrawPacket *);
 extern u16 fn_1_A5DB0(void);
-extern u32 fn_3_2B750(s16, s16);
+#include "rel/customize/data/lbl_3_data_4648.h"
 extern u32 lbl_1_rodata_26F8;
 
 extern void fn_1_49410(void);
@@ -6520,8 +6520,8 @@ void fn_3_225F8(s32 arg0, s32 arg1, s32 arg2) {
     u16 t0;
     f32 t3;
     f32 t5;
-    u32 t15;
-    u32 t25;
+    const char *t15;
+    const char *t25;
     s16 id;
     s16 category;
     s16 count;
@@ -6637,7 +6637,7 @@ void fn_3_225F8(s32 arg0, s32 arg1, s32 arg2) {
     loc_10 = lbl_3_rodata_990__fzgx_offset_160[0];
     fn_1_49514(&loc_10);
     t15 = fn_3_2B750(21, v0);
-    fn_1_4AE0C((const char *)t15);
+    fn_1_4AE0C(t15);
     fn_1_49410();
     fn_1_495B0(0x80000000);
     fn_1_4965C(2);
@@ -6651,7 +6651,7 @@ void fn_3_225F8(s32 arg0, s32 arg1, s32 arg2) {
     loc_C = lbl_3_rodata_990__fzgx_offset_164[0];
     fn_1_49514(&loc_C);
     t25 = fn_3_2B750(34, v0);
-    fn_1_4AE0C((const char *)t25);
+    fn_1_4AE0C(t25);
     v61 = (u32)&lbl_3_bss_20;
     v48 = (v41 - 40);
     p_lbl_3_bss_7E084 = (u8 *)&lbl_3_bss_7E084;
@@ -8359,7 +8359,7 @@ extern void fn_1_4965C(u8);
 extern void fn_1_49748(f32);
 extern s16 fn_1_12C930(s16);
 extern char *fn_1_14EA74(s16,char *,s16);
-extern u32 fn_3_2B750(s16,s16);
+#include "rel/customize/data/lbl_3_data_4648.h"
 
 void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4) {
  struct fn_3_23A1C_lbl_3_rodata_768 *p_lbl_3_rodata_768 = &(*(struct fn_3_23A1C_lbl_3_rodata_768 *)&lbl_3_rodata_768);
@@ -8425,7 +8425,7 @@ void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4) {
   case 0: default: fn_1_49590(0.5f); break;
   case 5: break;
   }
-  fn_1_4AE0C((char *)fn_3_2B750(((s16 *)loc_10.a)[v4],v1));
+  fn_1_4AE0C(fn_3_2B750(((s16 *)loc_10.a)[v4],v1));
   fn_1_49410();
   fn_1_495C8(1);
   fn_1_495B0(0x80000000);
@@ -8673,7 +8673,7 @@ extern void fn_1_4AE0C(const char *, ...);
 extern f32 lbl_8006D188(u32);
 extern char *fn_1_14EA74(s16, void *, s16);
 extern char *fn_1_14EE00(s16, void *, s16);
-extern u32 fn_3_2B750(s16, s16);
+#include "rel/customize/data/lbl_3_data_4648.h"
 extern void fn_3_7A08(s16 *, s16 *, int);
 extern void fn_3_240DC(void *, void *);
 
@@ -8856,7 +8856,7 @@ void fn_3_24138(u32 arg0, u32 arg1, u32 arg2) {
             struct fn_3_24138_Color color1 = {25, 255, 25, 0};
             fn_1_49514(&color1);
         }
-        fn_1_4AE0C((char *)fn_3_2B750(32, v0));
+        fn_1_4AE0C(fn_3_2B750(32, v0));
         fn_1_49410();
         fn_1_495B0(0x80000000);
         fn_1_4965C(2);
@@ -8872,7 +8872,7 @@ void fn_3_24138(u32 arg0, u32 arg1, u32 arg2) {
             struct fn_3_24138_Color color2 = {25, 255, 25, 0};
             fn_1_49514(&color2);
         }
-        fn_1_4AE0C((char *)fn_3_2B750(33, v0));
+        fn_1_4AE0C(fn_3_2B750(33, v0));
     }
     fn_3_7A08(&first, &last, 6);
     if (first > 0) {
@@ -9312,7 +9312,7 @@ extern void fn_3_24138(u32, u32, u32);
 extern void fn_3_7A08(s16 *, s16 *, int);
 extern void fn_1_50190(fn_3_255DC_Packet *, f32, f32, f32, f32, f32, f32);
 extern void fn_1_50164(f32, f32, f32, f32, fn_3_255DC_Packet *);
-extern u32 fn_3_2B750(s16, s16);
+#include "rel/customize/data/lbl_3_data_4648.h"
 extern void fn_1_138120(void *);
 extern u16 fn_1_A5DB0(void);
 extern s8 fn_1_A5DC4(void);
@@ -9380,7 +9380,7 @@ void fn_3_255DC(void) {
         bar.z = 9.0f;
         bar.flags = 10;
         fn_1_50164(12.0f, height, 5.0f, 5.0f, &bar);
-        fn_1_138120((void *)fn_3_2B750(0x27, mode));
+        fn_1_138120(fn_3_2B750(0x27, mode));
     } else {
         f32 pulse;
         f32 slideCenter;
@@ -9643,7 +9643,7 @@ void fn_3_255DC(void) {
             }
             fn_3_24BC0(lbl_3_bss_7EBB0[neighbor], (s32)(320.0f + shiftX + offset), 0xD8, 0xDC, alpha, scale, iconScale);
         }
-        fn_1_138120((void *)fn_3_2B750(0x26, mode));
+        fn_1_138120(fn_3_2B750(0x26, mode));
     }
     fn_1_134AD4();
     if (fn_3_837C(lbl_3_bss_F0.unk_8) == 1) {
@@ -9999,7 +9999,7 @@ typedef struct fn_3_26A34_Rgba {
 extern u32 fn_1_151E20(u32, s16);
 extern void fn_1_151E74(u32 *, s16, int);
 extern f32 lbl_8006D188(s32);
-extern u32 fn_3_2B750(s16, s16);
+#include "rel/customize/data/lbl_3_data_4648.h"
 extern void fn_1_49410(void);
 extern void fn_1_49514(u32 *);
 extern void fn_1_4954C(f32);
@@ -10124,7 +10124,7 @@ void fn_3_26A34(s16 x, s16 y, s16 z) {
             fn_3_26A34_Rgba yellow = {255, 255, 0, 0};
             fn_1_49514((u32 *)&yellow);
         }
-        fn_1_4AE0C((const char *)fn_3_2B750(names[i], lbl_3_bss_F0.unk_A));
+        fn_1_4AE0C(fn_3_2B750(names[i], lbl_3_bss_F0.unk_A));
         fn_1_4AE0C((const char *)(*(u8 (*)[])&lbl_3_data_4BA0), value);
 
         {
@@ -10333,7 +10333,7 @@ extern void fn_1_4955C(f32 value1, f32 value2);
 
 extern void fn_1_496FC(f32 value1, f32 value2);
 extern void fn_1_49738(u32 value);
-extern u32 fn_3_2B750(s16, s16);
+#include "rel/customize/data/lbl_3_data_4648.h"
 
 
 extern void fn_1_5233C(void *arg0, void *arg1);
@@ -10406,7 +10406,7 @@ fn_1_13ABA8(0x28100000);
 } else {
 fn_1_13ABA8(0x28000000);
 }
-fn_1_138120((void *)fn_3_2B750(45, state->unk_A));
+fn_1_138120(fn_3_2B750(45, state->unk_A));
 fn_3_23A1C(90, 90, 10, 151, 1);
 cfg = &lbl_3_bss_20;
 slot = *((u8 *)cfg + cfg->unk_18 * 8);
@@ -10441,7 +10441,7 @@ break;
 fn_1_4954C(pool->unk_5B8); fn_1_49738( (u32)(fn_1_5233C)); fn_1_49748(pool->unk_188) ;
 color1 = pool->unk_5A0;
 fn_1_49514(&color1);
-fn_1_4AE0C((const char *)fn_3_2B750(0x20, mode));
+fn_1_4AE0C(fn_3_2B750(0x20, mode));
 fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(pool->unk_1C, pool->unk_1C) ;
 switch (state->unk_A) {
 default:
@@ -10455,7 +10455,7 @@ break;
 fn_1_4954C(pool->unk_5B8); fn_1_49738( (u32)(fn_1_5233C)); fn_1_49748(pool->unk_188) ;
 color2 = pool->unk_5A4;
 fn_1_49514(&color2);
-fn_1_4AE0C((const char *)fn_3_2B750(0x21, mode));
+fn_1_4AE0C(fn_3_2B750(0x21, mode));
 fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(pool->unk_1C, pool->unk_1C) ;
 fn_1_496FC(pool->unk_418, pool->unk_5C8);
 fn_1_4954C(pool->unk_5B8); fn_1_49738( (u32)(fn_1_5233C)); fn_1_49748(pool->unk_188) ;
@@ -12175,7 +12175,7 @@ extern u32 fn_1_8D3F8(void *, void *, void *, void *);
 extern void fn_1_133DBC(void *);
 extern void fn_1_134AD4(void);
 extern u32 fn_1_13ABA8(u32);
-extern char *fn_3_2B750(s16, s16);
+#include "rel/customize/data/lbl_3_data_4648.h"
 extern void fn_1_138120(void *);
 extern int fn_1_4F734(FontDrawPacket *);
 extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
@@ -12576,7 +12576,7 @@ extern s32 fn_3_20B3C(u32);
 extern void fn_1_134AD4(void);
 extern u32 fn_1_13ABA8(u32);
 extern void fn_1_138120(void *);
-extern u32 fn_3_2B750(s16, s16);
+#include "rel/customize/data/lbl_3_data_4648.h"
 extern void fn_3_1D338(s16);
 extern void fn_1_49410(void);
 extern void fn_1_495C8(u8);
@@ -12626,7 +12626,7 @@ void fn_3_29C94(void) {
     fn_1_134AD4();
     fn_1_13ABA8(0x28000000);
     st2 = &lbl_3_bss_F0;
-    fn_1_138120((void *)fn_3_2B750(43, st2->unk_A));
+    fn_1_138120(fn_3_2B750(43, st2->unk_A));
     flags = *(u32 *)((u8 *)&lbl_3_bss_140 + *p8 * 0x81C0);
     if (!(flags & 0x80000000)) {
         if (lbl_3_bss_F0.unk_C == 1 || ((lbl_3_bss_F0.unk_24 & 0x80000000) && (lbl_3_bss_F0.unk_24 & 0x10000000))) {
@@ -12650,7 +12650,7 @@ void fn_3_29C94(void) {
                 fn_3_29C94_Rgba c = {0xFF, 0x00, 0x00, 0x00};
                 fn_1_49514((u32 *)&c);
             }
-            fn_1_4AE0C((const char *)fn_3_2B750(0, st2->unk_A));
+            fn_1_4AE0C(fn_3_2B750(0, st2->unk_A));
             {
                 fn_3_29C94_Rgba c = {0xFF, 0xFF, 0xFF, 0x00};
                 fn_1_49514((u32 *)&c);
@@ -12664,7 +12664,7 @@ void fn_3_29C94(void) {
                     fn_3_29C94_Rgba c = {0x00, 0xFF, 0x00, 0x00};
                     fn_1_49514((u32 *)&c);
                 }
-                fn_1_4AE0C((const char *)fn_3_2B750(ids[m], st2->unk_A));
+                fn_1_4AE0C(fn_3_2B750(ids[m], st2->unk_A));
                 {
                     fn_3_29C94_Rgba c = {0xFF, 0xFF, 0xFF, 0x00};
                     fn_1_49514((u32 *)&c);
@@ -12986,7 +12986,7 @@ struct fn_3_2AAF4_lbl_1_bss_7F0C0 {
 };
 
 extern void fn_3_2A2F8(s16, s16, s16, s16, s32);
-extern u32 fn_3_2B750(s16, s16);
+#include "rel/customize/data/lbl_3_data_4648.h"
 extern f32 lbl_8006D188(u32);
 extern u32 fn_1_50A90(void *, u32, u32, u32, u32);
 extern void fn_1_50164(f32, f32, f32, f32, void *);
@@ -13212,9 +13212,9 @@ void fn_3_2AAF4(void) {
             break;
         }
         switch ((s16)v9) {
-        case 0: fn_1_4AE0C((const char *)fn_3_2B750(18, v0)); break;
-        case 1: fn_1_4AE0C((const char *)fn_3_2B750(19, v0)); break;
-        case 2: fn_1_4AE0C((const char *)fn_3_2B750(20, v0)); break;
+        case 0: fn_1_4AE0C(fn_3_2B750(18, v0)); break;
+        case 1: fn_1_4AE0C(fn_3_2B750(19, v0)); break;
+        case 2: fn_1_4AE0C(fn_3_2B750(20, v0)); break;
         }
         v9++;
     }
@@ -13845,7 +13845,7 @@ extern void fn_1_496FC(f32, f32);
 extern void fn_1_4954C(f32);
 extern void fn_1_495A0(f32);
 extern void fn_1_4955C(f32, f32);
-extern u32 fn_3_2B750(s16, s16);
+#include "rel/customize/data/lbl_3_data_4648.h"
 extern void fn_1_4AE0C(const char *, ...);
 #define clamp(value, min, max) ((value) < (min) ? (min) : (value) > (max) ? (max) : (value))
 void fn_3_2B268(void) {
@@ -13942,19 +13942,17 @@ void fn_3_2B268(void) {
         fn_1_495A0(fade);
         v1 = 0.75f;
         fn_1_4955C(v1, v1);
-        fn_1_4AE0C((const char *)fn_3_2B750(50, lbl_3_bss_F0.unk_A));
+        fn_1_4AE0C(fn_3_2B750(50, lbl_3_bss_F0.unk_A));
         fn_1_54278(0, 0);
     }
 }
 /* fzgx:end fn_3_2B268 */
 
 /* fzgx:begin fn_3_2B750 noprologue */
-#include "types.h"
+#include "rel/customize/data/lbl_3_data_4648.h"
 
-
-
-u32 fn_3_2B750(s16 arg0, s16 arg1) {
-    return *(u32 *)((*(u8 (*)[1320])&lbl_3_data_4648) + arg0 * 0x18 + arg1 * 4);
+char *fn_3_2B750(s16 message, s16 language) {
+    return lbl_3_data_4648[message].text[language];
 }
 /* fzgx:end fn_3_2B750 */
 
@@ -14372,16 +14370,16 @@ void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected) {
         fn_1_4954C(zz - 2);
         switch (sel) {
         case 0:
-            fn_1_4AE0C((const char *)(&lbl_3_data_4648.unk_0)[276 + lbl_3_bss_F0.unk_A]);
+            fn_1_4AE0C(lbl_3_data_4648[46].text[lbl_3_bss_F0.unk_A]);
             break;
         case 1:
-            fn_1_4AE0C((const char *)(&lbl_3_data_4648.unk_0)[282 + lbl_3_bss_F0.unk_A]);
+            fn_1_4AE0C(lbl_3_data_4648[47].text[lbl_3_bss_F0.unk_A]);
             break;
         case 2:
-            fn_1_4AE0C((const char *)(&lbl_3_data_4648.unk_0)[288 + lbl_3_bss_F0.unk_A]);
+            fn_1_4AE0C(lbl_3_data_4648[48].text[lbl_3_bss_F0.unk_A]);
             break;
         default:
-            fn_1_4AE0C((const char *)(&lbl_3_data_4648.unk_0)[276 + lbl_3_bss_F0.unk_A]);
+            fn_1_4AE0C(lbl_3_data_4648[46].text[lbl_3_bss_F0.unk_A]);
             break;
         }
     }
@@ -14531,14 +14529,10 @@ struct fn_3_2C164_lbl_3_rodata_768 {
     u8 pad_41C[0x25C];
     f32 unk_678;
 };
-struct fn_3_2C164_lbl_3_data_4648 {
-    u8 pad_0[0x498];
-    u32 unk_498[1];
-};
 
 extern int fn_1_4F734(FontDrawPacket *);
 extern struct fn_3_2C164_lbl_3_bss_F0 lbl_3_bss_F0;
-extern struct fn_3_2C164_lbl_3_data_4648 lbl_3_data_4648;
+#include "rel/customize/data/lbl_3_data_4648.h"
 extern struct fn_3_2C164_lbl_3_rodata_768 lbl_3_rodata_768;
 extern u32 fn_1_134AD4(void);
 extern u32 fn_1_13ABA8(u32);
@@ -14583,7 +14577,7 @@ void fn_3_2C164(void) {
     loc_8.z = p_lbl_3_rodata_768->unk_22C;
     loc_8.flags = 10;
     fn_1_4F734((FontDrawPacket *)&loc_8);
-    fn_1_138120((void *)lbl_3_data_4648.unk_498[lbl_3_bss_F0.unk_A]);
+    fn_1_138120(lbl_3_data_4648[49].text[lbl_3_bss_F0.unk_A]);
 }
 /* fzgx:end fn_3_2C164 */
 
