@@ -470,7 +470,7 @@ f32 fn_1_520F8(s32 value);
 f32 fn_1_521B8(s32 value);
 void fn_1_52250(struct fn_1_52250_Arg0 *arg0, struct fn_1_52250_Arg1 *arg1);
 void fn_1_52270(const FontDrawPacket *packet);
-void fn_1_5233C(void *arg0, void *arg1);
+void fn_1_5233C(const struct FontDrawPacket *arg0, struct FontVertex *arg1);
 void fn_1_52690(const FontDrawPacket *packet);
 void fn_1_52718(const FontDrawPacket *packet);
 void fn_1_527B4(void);
@@ -1999,7 +1999,7 @@ static inline void xy(f32 x, f32 y) { GXWGFifo.f32=x; GXWGFifo.f32=y; }
 
 #define VERT(X,Y,U,V) pos((X),(Y),z); GXWGFifo.f32=(U); GXWGFifo.f32=(V)
 
-void fn_1_5233C(void *arg0, void *arg1) {
+void fn_1_5233C(const struct FontDrawPacket *arg0, struct FontVertex *arg1) {
     struct ShadowEntry table[9] = {
         {{0x00, 0x00, 0x00, 0x00}, 2.0f, 2.0f},
         {{0x00, 0x00, 0x00, 0x00}, 1.0f, 1.0f},
@@ -2017,7 +2017,7 @@ void fn_1_5233C(void *arg0, void *arg1) {
     FontColor c1;
     struct ShadowEntry *entry;
     f32 dx,dy,z,v0,u1,u0,v1;
-    f32 *p = arg1;
+    f32 *p = &arg1[0].x;
     entry = &table[(u32)*(f32 *)((u8 *)arg0+0x54)];
     if (!(*(u32 *)((u8 *)arg0+0x30) & 0x10000000)) {
         copy = *(struct fn_1_5233C_Copy88 *)arg0;

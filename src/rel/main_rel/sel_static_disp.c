@@ -659,7 +659,7 @@ extern f32 lbl_1_rodata_8A28;
 extern struct fn_1_1363F0_Color lbl_1_rodata_8A0C;
 extern void fn_1_14E9E4(int arg0, void *arg1);
 extern void fn_1_4966C(f32 value1, f32 value2);
-extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, void *);
+extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, FontVertexCallback);
 extern void fn_1_495FC(void);
 extern void fn_1_495B0(u32 value);
 extern void fn_1_4965C(u8 value);
@@ -2861,7 +2861,7 @@ extern void fn_1_49514(u32 *);
 extern void fn_1_4955C(f32,f32);
 extern void fn_1_4954C(f32);
 extern void fn_1_4AE0C(const char *,...);
-extern void fn_1_136714(f32,f32,f32,s32,s32,s32,s32,void *);
+extern void fn_1_136714(f32,f32,f32,s32,s32,s32,s32,FontVertexCallback);
 
 void fn_1_1363F0(s16 arg0, s32 arg1, s32 arg2) {
     struct fn_1_1363F0_Copy88 packet;
@@ -2939,7 +2939,7 @@ extern void fn_1_495C8(s8 arg0);
 extern void fn_1_496FC(f32 arg0, f32 arg1);
 extern void fn_1_4954C(f32 arg0);
 extern void fn_1_4955C(f32 arg0, f32 arg1);
-extern void fn_1_49738(void* arg0);
+extern void fn_1_49738(FontVertexCallback callback);
 extern void fn_1_495A0(f32 arg0);
 extern void fn_1_49590(f32 arg0);
 extern char* fn_1_13F72C(f32 arg0, s16 arg1, void* arg2);
@@ -2951,7 +2951,7 @@ extern const f64 lbl_1_rodata_8600;
 extern s32 lbl_801A66B4;
 
 void fn_1_136714(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5,
-                 s32 arg6, void* arg7) {
+                 s32 arg6, FontVertexCallback arg7) {
     f32 value;
     char buffer[64];
 

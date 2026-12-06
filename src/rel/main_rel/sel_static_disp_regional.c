@@ -659,7 +659,7 @@ extern f32 lbl_1_rodata_8A28;
 extern struct fn_1_1363F0_Color lbl_1_rodata_8A0C;
 extern void fn_1_14E9E4(int arg0, void *arg1);
 extern void fn_1_4966C(f32 value1, f32 value2);
-extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, void *);
+extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, FontVertexCallback);
 extern void fn_1_495FC(void);
 extern void fn_1_495B0(u32 value);
 extern void fn_1_4965C(u8 value);

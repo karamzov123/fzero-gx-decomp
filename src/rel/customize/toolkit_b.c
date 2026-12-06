@@ -20,7 +20,7 @@ struct fn_3_1D338_sprite {
     u8 pad34[4];
     u8 color[4];
     u8 pad3C[0x14];
-    void (*draw)(void *, void *);
+    FontVertexCallback draw;
     u8 pad54[4];
 };
 
@@ -353,7 +353,7 @@ typedef struct {
     u16 width, height;
     void *pixels;
     void *secondary;
-    void *color_ptr;
+    FontVertexCallback color_ptr;
     u32 unk_54;
 } fn_3_1C8D0_Fn3_1C278_Packet;
 
@@ -677,7 +677,6 @@ extern void fn_1_495C8(u8 value);
 extern void fn_1_4955C(f32 value1, f32 value2);
 extern void fn_1_496FC(f32 value1, f32 value2);
 extern void fn_1_4954C(f32 value);
-extern void fn_1_49738(u32 value);
 extern void fn_1_495A0(f32 value);
 extern char *fn_1_14FEAC(s16 arg0, s16 arg1, s16 arg2, char *out, s16 arg4);
 extern void fn_1_494DC(s16 index);
@@ -686,7 +685,7 @@ extern void fn_1_49514(u32 *);
 extern int fn_1_14EE00(s16 arg0, void *arg1, s16 arg2);
 extern s16 fn_1_14EF40(void *arg0, void *arg1, void *arg2);
 extern void fn_1_14F6F8(s16, s16, s16, char *);
-extern void fn_1_136714(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, void* arg7);
+extern void fn_1_136714(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, FontVertexCallback arg7);
 extern void fn_1_51914(const FontDrawPacket *src);
 extern void fn_1_51564(u16 first, u16 second, u16 third, u16 fourth, u16 fifth, u16 sixth);
 extern void fn_1_5158C(FontDrawPacket *packet, u32 color, s16 x, s16 y);
@@ -705,7 +704,6 @@ extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
 extern u32 fn_80074188(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
-extern void fn_1_5233C(void *arg0, void *arg1);
 extern Fn3_1C8D0_Entry lbl_1_data_28060[];
 extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern u32 lbl_1_rodata_26F8;
@@ -716,8 +714,6 @@ extern f32 lbl_8006D188(u32);
 extern void fn_1_50164();
 extern void fn_1_49590(f32 value);
 extern void fn_1_4966C(f32 value1, f32 value2);
-extern void fn_3_2406C(void);
-extern void fn_3_240DC(void *, void *);
 extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_8006F038(Vec3 *arg0, Vec3 *arg1, s16 arg2);
 extern void lbl_8006DCDC(void);
@@ -783,7 +779,6 @@ extern s32 fn_3_1FF7C(void);
 extern s32 fn_3_837C(s16 arg0);
 extern void fn_3_23A1C(s16, u32, u32, s16, s32);
 extern void fn_3_26A34(s16 x, s16 y, s16 z);
-extern void fn_3_1C278(s16, s16, s16, s16, void *, f32);
 extern void fn_1_133DBC(void* arg0);
 extern void fn_1_8D1EC(void *, s32 (*)(u32), void *);
 extern void fn_1_134AD4(void);
@@ -842,7 +837,6 @@ extern void lbl_8006E0A4(void *);
 extern void fn_3_15240(u8 *canvas, s16 x0, s16 y0, u16 n, s16 x1, s16 y1);
 extern s32 lbl_1_data_416B8[][3];
 extern void *fn_1_7F49C(s16 arg0, s16 arg1, void *arg2);
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32 value);
 extern s32 fn_1_F809C(s32 value);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -1003,7 +997,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -1016,7 +1009,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -1151,7 +1143,6 @@ extern void fn_1_495C8(u8);
 extern void fn_1_4955C(f32, f32);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_4954C(f32);
-extern void fn_1_49738(void *);
 extern void fn_1_495A0(f32);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
 extern void fn_1_494DC(s16);
@@ -1160,7 +1151,7 @@ extern void fn_1_49514(fn_3_1C278_Fn3_1C278_Rgba *);
 extern char *fn_1_14EE00(s16, char *, s16);
 extern s16 fn_1_14EF40(s16, s16, s16);
 extern void fn_1_14F6F8(s16, s16, s16, char *);
-extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, void *);
+extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, FontVertexCallback);
 extern void fn_1_51914(fn_3_1C278_Fn3_1C278_Packet *);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(fn_3_1C278_Fn3_1C278_Packet *, u32, s16, s16);
@@ -1185,7 +1176,7 @@ void fzgx_pool_fn_3_1C278_colors(fn_3_1C278_Fn3_1C278_Rgba *c) {
 }
 #pragma section code_type ".text"
 
-void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, void *color, f32 alpha) {
+void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha) {
     char text[0x40];
     fn_3_1C278_Fn3_1C278_Packet packet;
     fn_3_1C278_Fn3_1C278_Packet icon;
@@ -1338,6 +1329,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, void *color, f32 alpha) {
 
 /* fzgx:begin fn_3_1C8D0 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -1353,7 +1345,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -1367,7 +1358,6 @@ extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
 extern char *fn_1_7F49C(s16, s16, char *);
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -1493,7 +1483,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fn_3_1C8D0_fzgx_pool_prime1(void) {
@@ -1554,7 +1543,7 @@ typedef struct {
     u16 width, height;
     void *pixels;
     void *secondary;
-    void *color_ptr;
+    FontVertexCallback color_ptr;
     u32 unk_54;
 } fn_3_1C8D0_Fn3_1C278_Packet;
 
@@ -1577,7 +1566,6 @@ extern void fn_1_495C8(u8);
 extern void fn_1_4955C(f32, f32);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_4954C(f32);
-extern void fn_1_49738(void *);
 extern void fn_1_495A0(f32);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
 extern void fn_1_494DC(s16);
@@ -1586,7 +1574,7 @@ extern void fn_1_49514(fn_3_1C8D0_Fn3_1C278_Rgba *);
 extern char *fn_1_14EE00(s16, char *, s16);
 extern s16 fn_1_14EF40(s16, s16, s16);
 extern void fn_1_14F6F8(s16, s16, s16, char *);
-extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, void *);
+extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, FontVertexCallback);
 extern void fn_1_51914(fn_3_1C8D0_Fn3_1C278_Packet *);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(fn_3_1C8D0_Fn3_1C278_Packet *, u32, s16, s16);
@@ -1625,7 +1613,7 @@ extern void fn_80008BA8(void *, void *, u32);
     packet.alpha = alpha; \
     fn_1_4F734((FontDrawPacket *)&packet);
 
-void fn_3_1C8D0(s16 id, void *color, f32 alpha) {
+void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
     char desc[0xB4];
     fn_3_1C8D0_Fn3_1C278_Packet packet;
     fn_3_1C8D0_Fn3_1C278_Packet icon;
@@ -1798,6 +1786,7 @@ void fn_3_1C8D0(s16 id, void *color, f32 alpha) {
 
 /* fzgx:begin fn_3_1D338 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fzgx_pool_prime1(void) {
@@ -1911,7 +1900,7 @@ struct fn_3_1D338_sprite {
     u8 pad34[4];
     u8 color[4];
     u8 pad3C[0x14];
-    void (*draw)(void *, void *);
+    FontVertexCallback draw;
     u8 pad54[4];
 };
 
@@ -1949,12 +1938,8 @@ extern void fn_1_495A0(f32);
 extern void fn_1_495C8(s32);
 extern void fn_1_4966C(f32, f32);
 extern void fn_1_496FC(f32, f32);
-extern void fn_1_49738(void (*)(void *, void *));
 extern void fn_1_4AE0C(const char *, ...);
 #include "rel/customize/data/lbl_3_data_4648.h"
-extern void fn_3_2406C(void *, void *);
-extern void fn_3_240DC(void *, void *);
-extern void fn_1_5233C(void *, void *);
 
 
 
@@ -2252,6 +2237,7 @@ f30 = clamped;
 
 /* fzgx:begin fn_3_1EC2C noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -2267,7 +2253,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -2280,7 +2265,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -2918,6 +2902,7 @@ s32 fn_3_1EFE4(void) {
 
 /* fzgx:begin fn_3_1F81C noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -2933,7 +2918,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -2946,7 +2930,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -3130,6 +3113,7 @@ void fn_3_1F81C(void) {
 
 /* fzgx:begin fn_3_1F958 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -3145,7 +3129,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern struct fn_3_1A1D8_lbl_1_bss_9F8 lbl_1_bss_9F8;
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
@@ -3159,7 +3142,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -3498,6 +3480,7 @@ int fn_3_1F958(void) {
 
 /* fzgx:begin fn_3_1FF7C noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -3513,7 +3496,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 
 /* begin game/vec3.h (deltawave784/fzgx, CC0) */
 #ifndef GAME_VEC3_H
@@ -3781,6 +3763,7 @@ s32 fn_3_1FF7C(void) {
 
 /* fzgx:begin fn_3_20374 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 #include "font.h"
@@ -3868,7 +3851,7 @@ struct fn_3_1D338_sprite {
     u8 pad34[4];
     u8 color[4];
     u8 pad3C[0x14];
-    void (*draw)(void *, void *);
+    FontVertexCallback draw;
     u8 pad54[4];
 };
 
@@ -4119,10 +4102,6 @@ extern void fn_1_495A0(f32 value);
 extern void fn_1_495C8(u8 value);
 extern void fn_1_4966C(f32 value1, f32 value2);
 extern void fn_1_496FC(f32 value1, f32 value2);
-extern void fn_1_49738(u32 value);
-extern void fn_3_2406C(void);
-extern void fn_3_240DC(void *, void *);
-extern void fn_1_5233C(void *arg0, void *arg1);
 extern struct fn_3_20374_lbl_1_data_1E5C0 lbl_1_data_1E5C0;
 extern u32 lbl_801A66A0;
 extern CustomizeObject *lbl_801A6D00;
@@ -4149,7 +4128,6 @@ extern s32 fn_3_1FF7C(void);
 extern s32 fn_3_837C(s16 arg0);
 extern u32 fn_3_23A1C(u32, u32, u32, u32, u32);
 extern u32 fn_3_26A34(u32, u32, u32);
-extern u32 fn_3_1C278(s16, u8, u8, u8, u32, f32);
 extern void fn_1_133DBC(void* arg0);
 extern void fn_1_8D1EC(void *, s32 (*)(u32), void *);
 extern void fn_1_134AD4(void);
@@ -4438,6 +4416,7 @@ return 0;
 
 /* fzgx:begin fn_3_20748 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 #include "font.h"
@@ -4525,7 +4504,7 @@ struct fn_3_1D338_sprite {
     u8 pad34[4];
     u8 color[4];
     u8 pad3C[0x14];
-    void (*draw)(void *, void *);
+    FontVertexCallback draw;
     u8 pad54[4];
 };
 
@@ -4776,10 +4755,6 @@ extern void fn_1_495A0(f32 value);
 extern void fn_1_495C8(u8 value);
 extern void fn_1_4966C(f32 value1, f32 value2);
 extern void fn_1_496FC(f32 value1, f32 value2);
-extern void fn_1_49738(u32 value);
-extern void fn_3_2406C(void);
-extern void fn_3_240DC(void *, void *);
-extern void fn_1_5233C(void *arg0, void *arg1);
 extern struct fn_3_20374_lbl_1_data_1E5C0 lbl_1_data_1E5C0;
 extern u32 lbl_801A66A0;
 extern CustomizeObject *lbl_801A6D00;
@@ -4806,7 +4781,6 @@ extern s32 fn_3_1FF7C(void);
 extern s32 fn_3_837C(s16 arg0);
 extern u32 fn_3_23A1C(u32, u32, u32, u32, u32);
 extern u32 fn_3_26A34(u32, u32, u32);
-extern u32 fn_3_1C278(s16, u8, u8, u8, u32, f32);
 extern void fn_1_133DBC(void* arg0);
 extern void fn_1_8D1EC(void *, s32 (*)(u32), void *);
 extern void fn_1_134AD4(void);
@@ -5090,6 +5064,7 @@ return 0;
 
 /* fzgx:begin fn_3_20B3C noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -5105,7 +5080,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fzgx_pool_prime1(void) {
@@ -5346,6 +5320,7 @@ s32 fn_3_20B3C(s16 *arg0) {
 
 /* fzgx:begin fn_3_21300 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -5361,7 +5336,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -5374,7 +5348,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -5500,7 +5473,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fn_3_21300_fzgx_pool_prime1(void) {
@@ -5703,8 +5675,6 @@ extern f32 lbl_8006D188(u32);
 extern u16 fn_1_A5DB0(void);
 #include "rel/customize/data/lbl_3_data_4648.h"
 extern void fn_3_7A08(s16 *, s16 *, int);
-extern void fn_3_2406C(void);
-extern void fn_3_240DC(void *, void *);
 extern void fn_1_49410(void);
 extern void fn_1_495B0(u32);
 extern void fn_1_4965C(u8);
@@ -5714,7 +5684,6 @@ extern void fn_1_496FC(f32, f32);
 extern void fn_1_4954C(f32);
 extern void fn_1_49748(f32);
 extern void fn_1_49514(u32 *);
-extern void fn_1_49738(void *);
 extern void fn_1_4AE0C(const char *, ...);
 extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_1_50164(f32, f32, f32, f32, void *);
@@ -5727,7 +5696,7 @@ extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 #define PC(off) (*(u8 *)((u8 *)&loc_60 + (off)))
 #define DRAW() fn_1_4F734((FontDrawPacket *)&loc_60)
 #define RESET() (loc_60 = *(struct fn_3_21300_Copy88 *)&lbl_1_rodata_26F8)
-#define CALLBACK() (*(void (**)(void))((u8 *)&loc_60 + 80) = fn_3_2406C)
+#define CALLBACK() (*(FontVertexCallback *)((u8 *)&loc_60 + 80) = fn_3_2406C)
 #define STATE() fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(0.5f,0.5f)
 #define TEXTSTATE() fn_1_4954C(10.0f); fn_1_49738(fn_3_240DC); fn_1_49748(1.0f)
 
@@ -6162,6 +6131,7 @@ void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
 
 /* fzgx:begin fn_3_225F8 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -6177,7 +6147,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -6190,7 +6159,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -6317,7 +6285,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 
 extern u32 lbl_801A6410;
 extern const f32 lbl_3_rodata_740;
@@ -6330,7 +6297,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 
 struct fn_3_225F8_Copy88 { u32 a[22]; };
 struct fn_3_225F8_lbl_3_rodata_768 {
@@ -6372,16 +6338,13 @@ extern void fn_1_4AE0C(const char *, ...);
 extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_3_7A08(s16 *, s16 *, int);
 extern void fn_1_495C8(u8);
-extern void fn_1_49738(void *);
 extern void fn_1_50164(f32, f32, f32, f32, void *);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
-extern void fn_3_2406C(void);
-extern void fn_3_240DC(void *, void *);
 
 #define PF(off) (*(f32 *)((u8 *)&loc_54 + (off)))
 #define PB(off) (*((u8 *)&loc_54 + (off)))
-#define PP(off) (*(void **)((u8 *)&loc_54 + (off)))
+#define PP(off) (*(FontVertexCallback *)((u8 *)&loc_54 + (off)))
 #define RESET_PACKET() (loc_54 = *(struct fn_3_225F8_Copy88 *)&lbl_1_rodata_26F8)
 #define R p_lbl_3_rodata_768
 const u32 fzgx_pool_fn_3_225F8_pad0[10] = { 0x3F333333, 0xFFFFFF00, 0xFFFF0000, 0xFF000000, 0x0000FF00, 0xFFF200FF, 0xFFFF0000, 0x3EEAAAAB, 0x438E0000, 0x43A48000 };
@@ -6795,6 +6758,7 @@ void fn_3_225F8(s32 arg0, s32 arg1, s32 arg2) {
 
 /* fzgx:begin fn_3_23524 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -6810,7 +6774,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_bss_7F0C0[];
 extern u8 lbl_1_data_1E5C0[0x34];
@@ -6824,7 +6787,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -7021,7 +6983,7 @@ struct fn_3_1D338_sprite {
     u8 pad34[4];
     u8 color[4];
     u8 pad3C[0x14];
-    void (*draw)(void *, void *);
+    FontVertexCallback draw;
     u8 pad54[4];
 };
 
@@ -7266,9 +7228,6 @@ extern void fn_1_495A0(f32 value);
 extern void fn_1_495C8(u8 value);
 extern void fn_1_4966C(f32 value1, f32 value2);
 extern void fn_1_496FC(f32 value1, f32 value2);
-extern void fn_1_49738(u32 value);
-extern void fn_3_2406C(void);
-extern void fn_3_240DC(void *, void *);
 extern void fn_8006F038(Vec3 *arg0, Vec3 *arg1, s16 arg2);
 extern void lbl_8006DCDC(void);
 extern void fn_1_F7870(const void *value);
@@ -7291,7 +7250,6 @@ extern s32 fn_3_1FF7C(void);
 extern s32 fn_3_837C(s16 arg0);
 extern u32 fn_3_23A1C(u32, u32, u32, u32, u32);
 extern u32 fn_3_26A34(u32, u32, u32);
-extern u32 fn_3_1C278(s16, u8, u8, u8, u32, f32);
 extern void fn_1_133DBC(void* arg0);
 extern void fn_1_8D1EC(void *, s32 (*)(u32), void *);
 extern void fn_1_134AD4(void);
@@ -7572,6 +7530,7 @@ void fn_3_23524(void) {
 
 /* fzgx:begin fn_3_23724 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -7587,7 +7546,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -7600,7 +7558,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -7724,7 +7681,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -7737,7 +7693,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -7862,7 +7817,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 
 
 
@@ -8104,6 +8058,7 @@ void fn_3_23724(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, f32 
 
 /* fzgx:begin fn_3_23A1C noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -8119,7 +8074,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -8132,7 +8086,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -8340,7 +8293,6 @@ f32 fzgx_pool_primer_3d0(void) { return 15.0f; }
 
 
 extern char *lbl_1_data_21078[], *lbl_1_data_212A8[];
-extern void fn_1_5233C(void *, void *);
 extern void fn_1_50164(f32,f32,f32,f32,void *);
 extern f32 lbl_8006D188(u32);
 extern void fn_1_49410(void);
@@ -8350,7 +8302,6 @@ extern void fn_1_4966C(f32,f32);
 extern void fn_1_49514(u32 *);
 extern void fn_1_496FC(f32,f32);
 extern void fn_1_4954C(f32);
-extern void fn_1_49738(void *);
 extern void fn_1_495A0(f32);
 extern void fn_1_49590(f32);
 extern void fn_1_4AE0C(const char *,...);
@@ -8459,11 +8410,14 @@ void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4) {
 
 /* fzgx:begin fn_3_2406C noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 
 
 extern void fn_80074188(s16, s16, s16, s16);
 
-void fn_3_2406C(void) {
+void fn_3_2406C(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
+    (void)packet;
+    (void)vertices;
     fn_80074188((*(s16 (*)[4])&lbl_3_bss_A2460)[0], (*(s16 (*)[4])&lbl_3_bss_A2460)[1],
                 (*(s16 (*)[4])&lbl_3_bss_A2460)[2], (*(s16 (*)[4])&lbl_3_bss_A2460)[3]);
 }
@@ -8471,10 +8425,13 @@ void fn_3_2406C(void) {
 
 /* fzgx:begin fn_3_240A4 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 
 extern void fn_80074188(s16, s16, s16, s16);
 
-void fn_3_240A4(void) {
+void fn_3_240A4(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
+    (void)packet;
+    (void)vertices;
     fn_80074188((*(s16 (*)[21])&lbl_3_bss_A248C)[0], (*(s16 (*)[21])&lbl_3_bss_A248C)[1],
                 (*(s16 (*)[21])&lbl_3_bss_A248C)[2], (*(s16 (*)[21])&lbl_3_bss_A248C)[3]);
 }
@@ -8482,22 +8439,23 @@ void fn_3_240A4(void) {
 
 /* fzgx:begin fn_3_240DC noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 
 
 extern void fn_80074188(s16, s16, s16, s16);
-extern void fn_1_5233C(void *, void *);
 
-void fn_3_240DC(void *arg0, void *arg1) {
+void fn_3_240DC(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
     fn_80074188((*(s16 (*)[4])&lbl_3_bss_A2460)[0],
                 (*(s16 (*)[4])&lbl_3_bss_A2460)[1],
                 (*(s16 (*)[4])&lbl_3_bss_A2460)[2],
                 (*(s16 (*)[4])&lbl_3_bss_A2460)[3]);
-    fn_1_5233C(arg0, arg1);
+    fn_1_5233C(packet, vertices);
 }
 /* fzgx:end fn_3_240DC */
 
 /* fzgx:begin fn_3_24138 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -8513,7 +8471,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -8526,7 +8483,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -8664,8 +8620,6 @@ extern void fn_1_4965C(u8);
 extern void fn_1_4955C(f32, f32);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_4954C(f32);
-extern void fn_1_5233C(void *, void *);
-extern void fn_1_49738(void *);
 extern void fn_1_49748(f32);
 extern void fn_1_49514(void *);
 extern char *fn_1_14EEC4(s16, void *, s16);
@@ -8675,7 +8629,6 @@ extern char *fn_1_14EA74(s16, void *, s16);
 extern char *fn_1_14EE00(s16, void *, s16);
 #include "rel/customize/data/lbl_3_data_4648.h"
 extern void fn_3_7A08(s16 *, s16 *, int);
-extern void fn_3_240DC(void *, void *);
 
 /* Literal-pool primer: reproduces the TU's .rodata pool ahead of this
    function (other functions' literals and aggregate initializers). */
@@ -9028,32 +8981,32 @@ void fn_3_24BC0(s16 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4, f32 arg5, f32 
     packet = *(struct fn_3_24BC0_Copy88 *)&lbl_1_rodata_26F8;
     PW(0)=0x8919;
     PF(4)=(s16)arg1; PF(8)=(s16)arg2; PF(12)=(s16)arg3;
-    PF(0x2c)=arg4; PW(0x30)=0x0400000f; (*(void (**)(void))&PW(0x50))=fn_3_2406C;
+    PF(0x2c)=arg4; PW(0x30)=0x0400000f; (*(FontVertexCallback *)&PW(0x50))=fn_3_2406C;
     PW(0x38)=fzgx_pool_pool_424[0]; PF(0x10)*=arg5; PF(0x14)*=arg5;
     fn_1_4F734((FontDrawPacket *)&packet);
     packet = *(struct fn_3_24BC0_Copy88 *)&lbl_1_rodata_26F8;
     PW(0)=0x8919;
     PF(4)=(s16)arg1; PF(8)=(s16)arg2; PF(12)=(s16)arg3;
-    PF(0x2c)=arg4; PW(0x30)=0x0408000d; (*(void (**)(void))&PW(0x50))=fn_3_2406C;
+    PF(0x2c)=arg4; PW(0x30)=0x0408000d; (*(FontVertexCallback *)&PW(0x50))=fn_3_2406C;
     PW(0x38)=fzgx_pool_pool_428[0]; PF(0x10)*=arg5; PF(0x14)*=arg5;
     fn_1_4F734((FontDrawPacket *)&packet);
     packet = *(struct fn_3_24BC0_Copy88 *)&lbl_1_rodata_26F8;
     PW(0)=0x8919;
     PF(4)=(s16)arg1; PF(8)=(s16)arg2; PF(12)=(s16)arg3;
-    PF(0x2c)=arg4; PW(0x30)=0x04100007; (*(void (**)(void))&PW(0x50))=fn_3_2406C;
+    PF(0x2c)=arg4; PW(0x30)=0x04100007; (*(FontVertexCallback *)&PW(0x50))=fn_3_2406C;
     PW(0x38)=fzgx_pool_pool_42c[0]; PF(0x10)*=arg5; PF(0x14)*=arg5;
     fn_1_4F734((FontDrawPacket *)&packet);
     packet = *(struct fn_3_24BC0_Copy88 *)&lbl_1_rodata_26F8;
     PW(0)=0x8919;
     PF(4)=(s16)arg1; PF(8)=(s16)arg2; PF(12)=(s16)arg3;
-    PF(0x2c)=arg4; PW(0x30)=0x04180005; (*(void (**)(void))&PW(0x50))=fn_3_2406C;
+    PF(0x2c)=arg4; PW(0x30)=0x04180005; (*(FontVertexCallback *)&PW(0x50))=fn_3_2406C;
     PW(0x38)=fzgx_pool_pool_430[0]; PF(0x10)*=arg5; PF(0x14)*=arg5;
     fn_1_4F734((FontDrawPacket *)&packet);
     table = fzgx_pool_pool_434;
     packet = *(struct fn_3_24BC0_Copy88 *)&lbl_1_rodata_26F8;
     PW(0)=table.a[fn_1_12C930(arg0)];
     PF(4)=(s16)arg1; PF(8)=(s16)arg2; PF(12)=(s16)arg3-1;
-    PF(0x2c)=arg4; PW(0x30)=0x0400000a; (*(void (**)(void))&PW(0x50))=fn_3_2406C;
+    PF(0x2c)=arg4; PW(0x30)=0x0400000a; (*(FontVertexCallback *)&PW(0x50))=fn_3_2406C;
     PF(0x10)*=0.75f; PF(0x14)*=0.75f;
     PF(0x10)*=arg6; PF(0x14)*=arg6;
     fn_1_4F734((FontDrawPacket *)&packet);
@@ -9063,7 +9016,7 @@ void fn_3_24BC0(s16 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4, f32 arg5, f32 
     PF(4)=fn_3_24BC0_float(arg1)-(37.0f*arg5);
     y=fn_3_24BC0_float(arg2)-(74.0f*arg5);
     PF(8)=y; PF(12)=fn_3_24BC0_float(arg3);
-    PF(0x2c)=arg4; PW(0x30)=0x04000005; (*(void (**)(void))&PW(0x50))=fn_3_2406C;
+    PF(0x2c)=arg4; PW(0x30)=0x04000005; (*(FontVertexCallback *)&PW(0x50))=fn_3_2406C;
     PW(0x38)=fzgx_pool_pool_4e4[0]; PF(0x10)*=arg5; PF(0x14)*=arg5;
     fn_1_51564(0,0,12,16,10,1);
     fn_3_24BC0_digits((FontDrawPacket *)&packet,PW(0),number,1);
@@ -9072,7 +9025,7 @@ void fn_3_24BC0(s16 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4, f32 arg5, f32 
     packet = *(struct fn_3_24BC0_Copy88 *)&lbl_1_rodata_26F8;
     PW(0)=0x891a;
     PF(4)=(s16)arg1-(26.0f*arg5); PF(8)=y; PF(12)=(s16)arg3;
-    PF(0x2c)=arg4; PW(0x30)=0x04000005; (*(void (**)(void))&PW(0x50))=fn_3_2406C;
+    PF(0x2c)=arg4; PW(0x30)=0x04000005; (*(FontVertexCallback *)&PW(0x50))=fn_3_2406C;
     PW(0x38)=fzgx_pool_pool_4e8[0]; PF(0x10)*=arg5; PF(0x14)*=arg5;
     fn_1_51564(0,0,12,16,10,1);
     fn_3_24BC0_digits((FontDrawPacket *)&packet,PW(0),number,0);
@@ -9082,7 +9035,7 @@ void fn_3_24BC0(s16 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4, f32 arg5, f32 
         fn_1_496FC((s16)arg1,(s16)arg2+(63.0f*arg5));
         fn_1_4954C((s16)arg3);
         fn_1_4962C(); fn_1_495A0(arg4);
-        color=fzgx_pool_pool_4ec[0]; fn_1_49514(&color); fn_1_49738( (u32)(void *)(fn_3_2406C));
+        color=fzgx_pool_pool_4ec[0]; fn_1_49514(&color); fn_1_49738(fn_3_2406C);
         for(i=0;i<strlen(lbl_1_data_212A8[fn_1_12C930(arg0)]);i++) {
             if ((u8)lbl_1_data_212A8[fn_1_12C930(arg0)][i]=='&') buffer[i]='_';
             else if ((u8)lbl_1_data_212A8[fn_1_12C930(arg0)][i]==0x8145U) buffer[i]='^';
@@ -9101,6 +9054,7 @@ void fn_3_24BC0(s16 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4, f32 arg5, f32 
 
 /* fzgx:begin fn_3_255DC noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 
 typedef struct {
@@ -9325,7 +9279,6 @@ extern void fn_1_134AD4(void);
 extern s32 fn_3_837C(s16);
 extern u32 fn_1_13ABA8(u32);
 extern void fn_3_23A1C(s16, u32, u32, s16, s32);
-extern void fn_3_1C278(s16, s16, s16, s16, void *, f32);
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
@@ -9715,6 +9668,7 @@ void fn_3_268D0(fn_3_268D0_CustomizeObject *self) {
 
 /* fzgx:begin fn_3_26A34 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -9730,7 +9684,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -9743,7 +9696,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -10160,6 +10112,7 @@ void fn_3_26A34(s16 x, s16 y, s16 z) {
 /* fzgx:begin fn_3_273F4 noprologue */
 typedef signed short s16;
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 
 
 typedef unsigned char u8;
@@ -10332,11 +10285,9 @@ extern void fn_1_4955C(f32 value1, f32 value2);
 
 
 extern void fn_1_496FC(f32 value1, f32 value2);
-extern void fn_1_49738(u32 value);
 #include "rel/customize/data/lbl_3_data_4648.h"
 
 
-extern void fn_1_5233C(void *arg0, void *arg1);
 
 
 extern void fn_1_50190(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
@@ -10345,7 +10296,6 @@ extern s32 fn_3_1FF7C(void);
 extern s32 fn_3_837C(s16 arg0);
 extern u32 fn_3_23A1C(u32, u32, u32, u32, u32);
 extern u32 fn_3_26A34(u32, u32, u32);
-extern u32 fn_3_1C278(s16, u8, u8, u8, u32, f32);
 extern void fn_1_133DBC(void* arg0);
 extern void fn_1_8D1EC(void *, s32 (*)(u32), void *);
 extern void fn_1_134AD4(void);
@@ -10424,7 +10374,7 @@ fn_1_50190(&pkt, pool->unk_3F4, pool->unk_5B0, pool->unk_180, pool->unk_180, poo
 pool->unk_180);
 fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(pool->unk_1C, pool->unk_1C) ;
 fn_1_496FC(pool->unk_418, pool->unk_5B4);
-fn_1_4954C(pool->unk_5B8); fn_1_49738( (u32)(fn_1_5233C)); fn_1_49748(pool->unk_188) ;
+fn_1_4954C(pool->unk_5B8); fn_1_49738(fn_1_5233C); fn_1_49748(pool->unk_188) ;
 color0 = pool->unk_59C;
 fn_1_49514(&color0);
 fn_1_4AE0C((const char *)lbl_3_data_4B84, fn_1_14EEC4(cfg->unk_18, buf, mode));
@@ -10438,7 +10388,7 @@ case 0:
 fn_1_496FC(pool->unk_5C0, pool->unk_5B4);
 break;
 }
-fn_1_4954C(pool->unk_5B8); fn_1_49738( (u32)(fn_1_5233C)); fn_1_49748(pool->unk_188) ;
+fn_1_4954C(pool->unk_5B8); fn_1_49738(fn_1_5233C); fn_1_49748(pool->unk_188) ;
 color1 = pool->unk_5A0;
 fn_1_49514(&color1);
 fn_1_4AE0C(fn_3_2B750(0x20, mode));
@@ -10452,21 +10402,21 @@ case 0:
 fn_1_496FC(pool->unk_5C4, pool->unk_5B4);
 break;
 }
-fn_1_4954C(pool->unk_5B8); fn_1_49738( (u32)(fn_1_5233C)); fn_1_49748(pool->unk_188) ;
+fn_1_4954C(pool->unk_5B8); fn_1_49738(fn_1_5233C); fn_1_49748(pool->unk_188) ;
 color2 = pool->unk_5A4;
 fn_1_49514(&color2);
 fn_1_4AE0C(fn_3_2B750(0x21, mode));
 fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(pool->unk_1C, pool->unk_1C) ;
 fn_1_496FC(pool->unk_418, pool->unk_5C8);
-fn_1_4954C(pool->unk_5B8); fn_1_49738( (u32)(fn_1_5233C)); fn_1_49748(pool->unk_188) ;
+fn_1_4954C(pool->unk_5B8); fn_1_49738(fn_1_5233C); fn_1_49748(pool->unk_188) ;
 fn_1_4AE0C((const char *)lbl_3_data_4B84, fn_1_14EA74(slot, buf, mode));
 fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(pool->unk_1C, pool->unk_1C) ;
 fn_1_496FC(pool->unk_5BC, pool->unk_5C8);
-fn_1_4954C(pool->unk_5B8); fn_1_49738( (u32)(fn_1_5233C)); fn_1_49748(pool->unk_188) ;
+fn_1_4954C(pool->unk_5B8); fn_1_49738(fn_1_5233C); fn_1_49748(pool->unk_188) ;
 fn_1_4AE0C((const char *)&lbl_3_data_4B98, value);
 fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(pool->unk_1C, pool->unk_1C) ;
 fn_1_496FC(pool->unk_5CC, pool->unk_5C8);
-fn_1_4954C(pool->unk_5B8); fn_1_49738( (u32)(fn_1_5233C)); fn_1_49748(pool->unk_188) ;
+fn_1_4954C(pool->unk_5B8); fn_1_49738(fn_1_5233C); fn_1_49748(pool->unk_188) ;
 color3 = pool->unk_5A8;
 fn_1_49514(&color3);
 fn_1_4AE0C((const char *)lbl_3_data_4B84, fn_1_14EE00(id, buf, mode));
@@ -10490,6 +10440,7 @@ lbl_3_bss_20.unk_10, 0, pool->unk_188);
 
 /* fzgx:begin fn_3_278F8 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -10505,7 +10456,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -10518,7 +10468,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -10911,7 +10860,6 @@ __declspec(section ".fzgxpool") static void fn_3_278F8_fzgx_pool_prime39(void) {
 #pragma section code_type ".text"
 
 
-extern void fn_3_2406C(void);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 extern f32 lbl_8006D188(s32);
@@ -10923,7 +10871,7 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
     FontDrawPacket pkt;
     f32 back;
     s16 digit;
-    void (*cb)(void);
+    FontVertexCallback cb;
     u32 t;
     f32 pulse;
 
@@ -10937,7 +10885,7 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
     pkt.z = z;
     pkt.flags = 10;
     if (cb) {
-        pkt.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))cb;
+        pkt.vertex_callback = cb;
         pkt.flags |= 0x4000000;
     }
     pkt.alpha = 1.0f;
@@ -10951,7 +10899,7 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
         pkt.z = (z + 1);
         pkt.flags = 10;
         if (cb) {
-            pkt.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))cb;
+            pkt.vertex_callback = cb;
             pkt.flags |= 0x4000000;
         }
         pkt.alpha = 1.0f;
@@ -10965,7 +10913,7 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
         pkt.y = (y + 16);
         pkt.z = (z + 1);
         if (cb) {
-            pkt.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))cb;
+            pkt.vertex_callback = cb;
             pkt.flags |= 0x4000000;
         }
         pkt.scale_x = pkt.scale_y = 0.8f;
@@ -10979,7 +10927,7 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
         pkt.y = (y + 16);
         pkt.z = (z + 1);
         if (cb) {
-            pkt.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))cb;
+            pkt.vertex_callback = cb;
             pkt.flags |= 0x4000000;
         }
         pkt.alpha = 1.0f;
@@ -10994,7 +10942,7 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
         pkt.y = (y + 16);
         pkt.z = (z + 1);
         if (cb) {
-            pkt.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))cb;
+            pkt.vertex_callback = cb;
             pkt.flags |= 0x4000000;
         }
         pkt.alpha = 1.0f;
@@ -11015,7 +10963,7 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
         pulse = 0.125f * lbl_8006D188(182.04444885253906f * (t * 2 % 360));
         pkt.scale_x = pkt.scale_y = 1.0f + pulse;
         if (cb) {
-            pkt.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))cb;
+            pkt.vertex_callback = cb;
             pkt.flags |= 0x4000000;
         }
         pkt.alpha = 1.0f;
@@ -11028,7 +10976,7 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
         pkt.z = back;
         pkt.flags = 10;
         if (cb) {
-            pkt.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))cb;
+            pkt.vertex_callback = cb;
             pkt.flags |= 0x4000000;
         }
         pkt.alpha = 1.0f;
@@ -11043,7 +10991,7 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
         pkt.z = back;
         pkt.flags = 10;
         if (cb) {
-            pkt.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))cb;
+            pkt.vertex_callback = cb;
             pkt.flags |= 0x4000000;
         }
         pkt.alpha = 1.0f;
@@ -11062,7 +11010,7 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
         pkt.z = z;
         pkt.flags = 7;
         if (cb) {
-            pkt.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))cb;
+            pkt.vertex_callback = cb;
             pkt.flags |= 0x4000000;
         }
         pkt.alpha = 1.0f;
@@ -11081,7 +11029,7 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
         pkt.z = z;
         pkt.flags = 0x80005;
         if (cb) {
-            pkt.vertex_callback = (void (*)(const FontDrawPacket *, FontVertex *))cb;
+            pkt.vertex_callback = cb;
             pkt.flags |= 0x4000000;
         }
         pkt.alpha = 1.0f;
@@ -11103,7 +11051,7 @@ typedef struct Packet {
     f32 unk2c;
     u32 unk30;
     u8 pad34[0x1c];
-    void *unk50;
+    FontVertexCallback unk50;
     u8 pad54[4];
 } Packet;
 
@@ -11113,7 +11061,7 @@ void fn_3_28378(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
     u32 fzgx_value;
     s16 c = arg2;
     s32 d = arg3;
-    void *fnptr = &fn_3_2406C;
+    FontVertexCallback fnptr = fn_3_2406C;
     Packet packet;
 
     packet = (*(const Packet *)&lbl_1_rodata_26F8);
@@ -11188,7 +11136,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_bss_7F0C0[];
 extern u8 lbl_1_data_1E5C0[0x34];
@@ -11202,7 +11149,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -11606,7 +11552,6 @@ extern u16 fn_1_A5DB0(void);
 extern u32 fn_1_8D5F0(s16);
 extern s32 fn_1_F7C48(s16);
 extern s16 fn_1_8D640(s16);
-extern void fn_3_2406C(void);
 struct Sig_fn_3_20374_fn_3_20374_Arg0 { u32 unk_0, unk_4, unk_8; };
 extern s32 fn_3_20374(struct Sig_fn_3_20374_fn_3_20374_Arg0 *);
 extern u32 fn_1_8D3F8(void *, void *, void *, void *);
@@ -11792,6 +11737,7 @@ void fn_3_286BC(void) {
 
 /* fzgx:begin fn_3_28EBC noprologue */
 #include "font.h"
+#include "rel/customize/toolkit_render.h"
 
 #pragma force_active on
 static const u32 fzgx_pool_table_18c[] = {0x3F000000,0x43570000,0x40400000,0x43340000,0x42B40000,0x43700000,0x42300000,0x42B3CCCD,0x42200000,0x46800000,0x47800000,0x42700000,0x42A00000,0x43E60000,0x3F2AAAAB,0x3F1B9B9C,0xC0400000,0x00000000,0x3F1E9E9F,0x3F018182,0x43580000,0x3E4CCCCD,0x430C0000,0x437A0000,0x43C80000,0x44098000,0x3EEEEEEF};  /* fzgx-allow: A1 retail pool bytes */
@@ -11808,7 +11754,7 @@ struct fn_3_28EBC_Copy88 {
     f32 alpha;
     u32 flags;
     u8 pad34[0x1c];
-    void (*callback)(void);
+    FontVertexCallback callback;
     u32 end;
 };
 struct fn_3_28EBC_lbl_3_rodata_768 {
@@ -11828,11 +11774,10 @@ struct fn_3_28EBC_lbl_3_rodata_768 {
 
 
 
-extern void fn_3_2406C(void);
 extern f32 lbl_8006D188(u32);
 
 #define finish(p, cb, one) finish_impl(p, cb)
-static inline void finish_impl(struct fn_3_28EBC_Copy88 *p, void (*cb)(void)) {
+static inline void finish_impl(struct fn_3_28EBC_Copy88 *p, FontVertexCallback cb) {
     if (cb) {
         p->callback = cb;
         p->flags |= 0x4000000;
@@ -11845,7 +11790,7 @@ void fn_3_28EBC(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 
     struct fn_3_28EBC_lbl_3_rodata_768 *p_lbl_3_rodata_768;
     struct fn_3_28EBC_Copy88 p;
     s16 v0;
-    void (*cb)(void);
+    FontVertexCallback cb;
     f32 back;
     v0 = arg2;
     p_lbl_3_rodata_768 = (struct fn_3_28EBC_lbl_3_rodata_768 *)&(*(struct fn_3_28EBC_lbl_3_rodata_768 *)&lbl_3_rodata_768);
@@ -11940,7 +11885,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -11953,7 +11897,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -12168,7 +12111,6 @@ struct fn_3_29508_Copy88 { u32 a[22]; };
 extern u16 fn_1_A5DB0(void);
 extern u32 fn_1_8D5F0(s16);
 extern s32 fn_1_F7BE4(s16);
-extern void fn_3_2406C(void);
 struct fn_3_29508_Arg0 { u32 unk_0, unk_4, unk_8; };
 extern s32 fn_3_20748(struct fn_3_29508_Arg0 *);
 extern u32 fn_1_8D3F8(void *, void *, void *, void *);
@@ -12345,6 +12287,7 @@ void fn_3_29508(void) {
 
 /* fzgx:begin fn_3_29C94 noprologue */
 #include "ppc_intrinsics.h"
+#include "rel/customize/toolkit_render.h"
 #include "types.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
@@ -12361,7 +12304,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -12374,7 +12316,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -12585,7 +12526,6 @@ extern void fn_1_49514(u32 *);
 extern u16 fn_1_A5DB0(void);
 extern f32 lbl_8006D188(s16);
 extern void fn_3_0(s16);
-extern void fn_3_1C278(s16, s16, s16, s16, void *, f32);
 
 /* lbl_3_bss_140 holds 0x81C0-byte records (as in fn_3_0); retail reads these bytes as (base + field) + offset */
 #define REC_BYTE(off, field) (*(u8 *)((u32)&lbl_3_bss_140 + (field) + (off)))
@@ -12802,6 +12742,7 @@ void fn_3_2A2F8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
 
 /* fzgx:begin fn_3_2AAF4 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -12817,7 +12758,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_bss_7F0C0[];
 extern u8 lbl_1_data_1E5C0[0x34];
@@ -12831,7 +12771,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -12957,7 +12896,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 
 struct fn_3_2AAF4_Copy88 { u32 a[22]; };
 struct fn_3_2AAF4_Color { u8 r, g, b, a; };
@@ -13226,6 +13164,7 @@ void fn_3_2AAF4(void) {
 
 /* fzgx:begin fn_3_2B268 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -13241,7 +13180,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_bss_7F0C0[];
 extern u8 lbl_1_data_1E5C0[0x34];
@@ -13255,7 +13193,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -13382,7 +13319,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 
 
 
@@ -13964,6 +13900,7 @@ void fn_3_2B774(void) {
 
 /* fzgx:begin fn_3_2B778 noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -13979,7 +13916,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -13992,7 +13928,6 @@ extern u32 lbl_801A66A8;
 extern u8 lbl_801A66B4[0x4];
 extern u32 lbl_801A6D00;
 extern s32 lbl_1_data_416B8[][3];
-extern void fn_3_240A4(void);
 extern s32 fn_1_F8158(s32);
 extern s32 fn_1_F809C(s32);
 extern u8 lbl_3_data_3D50__fzgx_offset_0[];
@@ -15083,6 +15018,7 @@ void fn_3_2C290(fn_3_2C290_Arg *arg0) {
 
 /* fzgx:begin fn_3_2C73C noprologue */
 #include "types.h"
+#include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 
@@ -15098,7 +15034,6 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern void fn_1_5233C(void *, void *);
 
 
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))

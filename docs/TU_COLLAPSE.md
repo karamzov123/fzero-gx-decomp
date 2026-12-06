@@ -2675,3 +2675,17 @@ the typed setter and one caller cohort, not a global interface migration:
 Customize still needs the shape of the viewport-only `fn_3_2406C` callback,
 the shadow forwarding callback, and its renderer arguments reconciled before
 its whole-container compile can advance.
+
+At `1479576fd`, the Customize viewport, clipping, and shadow-forwarding
+callbacks adopted the recovered packet/vertex type, along with the renderer
+arguments and selection-display helper that forward them to the font setter.
+The viewport callbacks ignore both inputs. The shadow path forwards both in
+order. The Japan shadow object's compiler-local literal moved from `@66` to
+`@67`; its relocation still targets `lbl_1_rodata_2750`, and the hash and retail
+object checks verify the updated binding.
+
+The affected source registrations are unchanged. Retail comparisons across
+the touched containers pass for 171 USA, 42 Japan, and 16 PAL functions, all
+48 target hashes pass, and lint is clean. A fresh combined `toolkit_b.c` MWCC
+probe now reaches conflicting `fn_1_49514` declarations instead of the callback
+setter. No new consolidation was admitted by this probe.
