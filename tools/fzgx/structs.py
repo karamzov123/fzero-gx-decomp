@@ -360,6 +360,14 @@ def _include_shared_types(out: List[str]) -> List[str]:
     if any(re.search(r"^\s*(?:extern )?GXColor \w", text, re.M) for text in out) and '#include "dolphin/gx/GXStruct.h"' not in out:
         at = next(i for i, line in enumerate(out) if line.startswith('#include "types.h"'))
         out.insert(at + 1, '#include "dolphin/gx/GXStruct.h"')
+    # a global declared with its data-import record type (`extern Data_<sym> <sym>;`) includes the data header
+    # that defines the record, so the module header and the definition agree on one type
+    prefix = next((m.group(1) for line in out if (m := re.match(r'#include "(rel/\w+)/globals\.h"', line))), None)
+    for sym in sorted({m for text in out for m in re.findall(r"^extern Data_(\w+) \1;", text, re.M)}):
+        inc = f'#include "{prefix}/data/{sym}.h"'
+        if prefix and inc not in out:
+            at = next(i for i, line in enumerate(out) if line.startswith('#include "types.h"'))
+            out.insert(at + 1, inc)
     return out
 
 

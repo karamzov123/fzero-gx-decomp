@@ -1,6 +1,7 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/interview/globals.h"
+#include "rel/interview/data/lbl_17_data_63E30.h"
 #include "rel/interview/interview.h"
 #include "rel/main_rel/heap.h"
 #include "rel/main_rel/task.h"
@@ -60,7 +61,6 @@ extern void fn_8006F4E0(void *arg0);
 extern f32 fn_1_A6FE8(void);
 extern void fn_1_549F4(void *arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 extern void fn_1_A7024(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
-extern u8 lbl_17_data_63E30[32];
 extern s16 lbl_1_bss_962;
 extern u32 lbl_1_bss_71688;
 extern u32 lbl_1_bss_7168C;
@@ -360,7 +360,7 @@ void fn_17_394(void) {
     fn_17_394_InterviewEntry *entry;
     s16 index;
 
-    entry = (fn_17_394_InterviewEntry *)lbl_17_data_63E30;
+    entry = (fn_17_394_InterviewEntry *)&lbl_17_data_63E30;
     index = lbl_1_bss_962;
     entry += index - 0xc5;
     lbl_1_bss_71688 = entry->value_8;
@@ -143943,7 +143943,7 @@ static inline fn_17_750C_Entry *fn_17_750C_get_entry(s32 mode, s32 kind, s32 ind
     fn_17_750C_Entry *v3;
     if (flags && lbl_17_bss_58__fzgx_offset_4 < 5) v3 = (void *)&lbl_17_data_63BD0;
     else if (flags && lbl_17_bss_58__fzgx_offset_4 >= 9) v3 = (void *)&lbl_17_data_63D20;
-    else v3 = *(fn_17_750C_Entry **)(lbl_17_data_63190 + mode * 64 + kind * 4);
+    else v3 = *(fn_17_750C_Entry **)((u8 *)&lbl_17_data_63190 + mode * 64 + kind * 4);
     if (!v3) return 0;
     if (v3->unk_0 == -1) {
         lbl_17_bss_3__fzgx_offset_1 = 1;
@@ -144062,7 +144062,7 @@ static inline struct Entry *get_entry(s32 mode,s32 kind,s32 index,u32 flags) {
  struct Entry *v3;
  if (flags && lbl_17_bss_58__fzgx_offset_4 < 5) v3=(void *)&lbl_17_data_63BD0;
  else if (flags && lbl_17_bss_58__fzgx_offset_4 >= 9) v3=(void *)&lbl_17_data_63D20;
- else v3=*(struct Entry **)(lbl_17_data_63190 + mode*64 + kind*4);
+ else v3=*(struct Entry **)((u8 *)&lbl_17_data_63190 + mode*64 + kind*4);
  if (!v3) return 0;
  if(v3->unk_0 == -1) {lbl_17_bss_3__fzgx_offset_1=1; v3=(void *)&lbl_17_data_0;}
  else lbl_17_bss_3__fzgx_offset_1=0;
@@ -144239,7 +144239,7 @@ static inline fn_17_7A74_Entry *fn_17_7A74_entry(s32 set, s32 kind, s32 index, u
     } else if (flag && lbl_17_bss_58__fzgx_offset_4 >= 9) {
         entry = (fn_17_7A74_Entry *)&lbl_17_data_63D20;
     } else {
-        entry = *(fn_17_7A74_Entry **)(lbl_17_data_63190 + set * 64 + kind * 4);
+        entry = *(fn_17_7A74_Entry **)((u8 *)&lbl_17_data_63190 + set * 64 + kind * 4);
     }
     if (entry == NULL) {
         return NULL;

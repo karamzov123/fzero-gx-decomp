@@ -26,5 +26,8 @@
  },
  "lbl_17_bss_54": {
   "type": "s32"
+ },
+ "lbl_17_data_63190": {
+  "type": "Data_lbl_17_data_63190"
  }
 }
