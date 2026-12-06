@@ -1931,10 +1931,10 @@ s16 fn_1_6B48(s32 index) {
 
 
 
-static inline void change_camera(u32 flags, GameCameraEntry *entries) {
-    s16 *fzgx_value;
+static inline void change_camera(u32 buttons, GameCameraEntry *entries) {
     s16 old_index;
     u32 new_index;
+    u16 flags = buttons;
 
     old_index = entries->unk_2;
     new_index = old_index;
@@ -1952,12 +1952,10 @@ static inline void change_camera(u32 flags, GameCameraEntry *entries) {
     if ((s16)new_index == old_index) {
         return;
     }
-    fzgx_value = &game_camera_entries->unk_2;
-    *fzgx_value = (s16)new_index;
+    game_camera_entries->unk_2 = (s16)new_index;
     fn_1_86254(old_index)->active = -1;
     fn_1_86254((s16)new_index)->active = 0;
 }
-#pragma opt_propagation off
 void fn_1_6BC0(u32 lab_unused0, u32 lab_unused1, u32 lab_unused2) {
     Obj_1_bss_F68_Target *state;
     state = lbl_1_bss_F68;
@@ -1969,7 +1967,6 @@ void fn_1_6BC0(u32 lab_unused0, u32 lab_unused1, u32 lab_unused2) {
     }
     change_camera(lbl_1_bss_9F8.unk_8, game_camera_entries);
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_6BC0 */
 
 /* fzgx:begin camera_set_result noprologue */
