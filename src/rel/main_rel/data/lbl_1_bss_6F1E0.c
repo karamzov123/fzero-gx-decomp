@@ -7,7 +7,9 @@ extern u8 lbl_1_bss_6F1E4[85];
 extern u8 lbl_1_bss_6F239;
 extern u8 lbl_1_bss_6F23C[7];
 extern u8 lbl_1_bss_6F243;
-extern u8 lbl_1_bss_6F244[128];
+extern u8 lbl_1_bss_6F244[8];
+extern u8 lbl_1_bss_6F24C[60];
+extern u8 lbl_1_bss_6F288[60];
 extern u8 lbl_1_bss_6F2C4;
 
 
@@ -16,7 +18,15 @@ __declspec(section ".data") u8 lbl_1_bss_6F2C4 __attribute__((aligned(4)));
 
 
 /* Storage extent is known; the header type does not reproduce the retail layout. */
-__declspec(section ".data") u8 lbl_1_bss_6F244[128] __attribute__((aligned(4)));
+__declspec(section ".data") u8 lbl_1_bss_6F288[60] __attribute__((aligned(4)));
+
+
+/* Storage extent is known; element/field types are not recovered. */
+__declspec(section ".data") u8 lbl_1_bss_6F24C[60] __attribute__((aligned(4)));
+
+
+/* Storage extent is known; the header type does not reproduce the retail layout. */
+__declspec(section ".data") u8 lbl_1_bss_6F244[8] __attribute__((aligned(4)));
 
 
 /* Storage extent is known; element/field types are not recovered. */
