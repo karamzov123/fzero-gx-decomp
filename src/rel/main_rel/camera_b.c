@@ -5,6 +5,7 @@
 #include "rel/main_rel/car.h"
 #include "dolphin/hw_regs.h"
 #include "psvec.h"
+#include "game/vec3.h"
 
 
 
@@ -64,7 +65,7 @@ typedef struct {
     f32 z;
 } Fn183D28Vec3;
 
-typedef struct fn_1_8D08_Vec { f32 x, y, z; } fn_1_8D08_Vec;
+typedef Vec3 fn_1_8D08_Vec;
 
 typedef struct fn_1_90E0_Vec3 {
 f32 x;
@@ -104,10 +105,6 @@ typedef struct CameraOutput {
     f32 y2;
     s16 flags2;
 } CameraOutput;
-
-typedef struct Vec3f {
-f32 x, y, z;
-} Vec3f;
 
 typedef struct {
     u8 pad_0[0x214];
@@ -400,6 +397,7 @@ void fn_1_8B10(fn_1_8B10_CameraObject *camera, CameraOutput *output) {
 
 /* fzgx:begin fn_1_8D08 */
 #include "mathutil_lc.h"
+#include "mathutil_mtxA_set_translate.h"
 /* begin game/main_rel/car_test_types.h (deltawave784/windows-and-types@cf9407c75) */
 #ifndef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -582,32 +580,10 @@ void fn_1_8D08(fn_1_8D08_Camera *cam, f32 arg1) {
     cam->unk_80 = fzgx_pool_fzgx_camera_zero[0];
     cam->unk_88 = 0;
     lbl_8006DC6C(fn_1_8D08_read_pointer__(cam));
-    {
-        f32 fzgx_lc1_z;
-        f32 fzgx_lc1_y;
-        f32 fzgx_lc1_x;
-        /* Capture the first coordinate before the remaining matrix-translation loads. */
-        fzgx_lc1_x = *(volatile f32 *)&((&pos)->x);
-        fzgx_lc1_y = (&pos)->y;
-        fzgx_lc1_z = (&pos)->z;
-        mathutilData->mtxA[0][3] = fzgx_lc1_x;
-        mathutilData->mtxA[1][3] = fzgx_lc1_y;
-        mathutilData->mtxA[2][3] = fzgx_lc1_z;
-    }
+    mathutil_mtxA_set_translate(&pos);
     lbl_8006E1B0( (void *)((Fn183D28Vec3 *)&cam->target), (void *)((Fn183D28Vec3 *)&cam->pos));
     lbl_8006DC6C(fn_1_8D08_read_pointer__(cam));
-    {
-        f32 fzgx_lc2_z;
-        f32 fzgx_lc2_y;
-        f32 fzgx_lc2_x;
-        /* Capture the first coordinate before the remaining matrix-translation loads. */
-        fzgx_lc2_x = *(volatile f32 *)&((&cam->pos)->x);
-        fzgx_lc2_y = (&cam->pos)->y;
-        fzgx_lc2_z = (&cam->pos)->z;
-        mathutilData->mtxA[0][3] = fzgx_lc2_x;
-        mathutilData->mtxA[1][3] = fzgx_lc2_y;
-        mathutilData->mtxA[2][3] = fzgx_lc2_z;
-    }
+    mathutil_mtxA_set_translate(&cam->pos);
     mathutil_mtxA_rotate_x(cam->angle);
     camera_update_look(cam);
     cam->unk_1E4 = cam->pos;
@@ -637,18 +613,7 @@ void fn_1_8D08(fn_1_8D08_Camera *cam, f32 arg1) {
         fn_1_862D4(cam->index, &pos2);
         fn_1_8636C(cam->index, mtx);
         lbl_8006DC6C(mtx);
-        {
-            f32 fzgx_lc3_z;
-            f32 fzgx_lc3_y;
-            f32 fzgx_lc3_x;
-            /* Capture the first coordinate before the remaining matrix-translation loads. */
-            fzgx_lc3_x = *(volatile f32 *)&((&pos2)->x);
-            fzgx_lc3_y = (&pos2)->y;
-            fzgx_lc3_z = (&pos2)->z;
-            mathutilData->mtxA[0][3] = fzgx_lc3_x;
-            mathutilData->mtxA[1][3] = fzgx_lc3_y;
-            mathutilData->mtxA[2][3] = fzgx_lc3_z;
-        }
+        mathutil_mtxA_set_translate(&pos2);
     }
     cam->lerp = fn_1_A888( (void *)(fn_1_8D08_Camera *)(cam));
     cam->unk_78 = 0;
@@ -667,32 +632,10 @@ void fn_1_8D08(fn_1_8D08_Camera *cam, f32 arg1) {
             cam->angle = angle + half;
         }
         lbl_8006DC6C(fn_1_8D08_read_pointer__(cam));
-        {
-            f32 fzgx_lc4_z;
-            f32 fzgx_lc4_y;
-            f32 fzgx_lc4_x;
-            /* Capture the first coordinate before the remaining matrix-translation loads. */
-            fzgx_lc4_x = *(volatile f32 *)&((&pos)->x);
-            fzgx_lc4_y = (&pos)->y;
-            fzgx_lc4_z = (&pos)->z;
-            mathutilData->mtxA[0][3] = fzgx_lc4_x;
-            mathutilData->mtxA[1][3] = fzgx_lc4_y;
-            mathutilData->mtxA[2][3] = fzgx_lc4_z;
-        }
+        mathutil_mtxA_set_translate(&pos);
         lbl_8006E1B0( (void *)((Fn183D28Vec3 *)&cam->target), (void *)((Fn183D28Vec3 *)&cam->pos));
         lbl_8006DC6C(fn_1_8D08_read_pointer__(cam));
-        {
-            f32 fzgx_lc5_z;
-            f32 fzgx_lc5_y;
-            f32 fzgx_lc5_x;
-            /* Capture the first coordinate before the remaining matrix-translation loads. */
-            fzgx_lc5_x = *(volatile f32 *)&((&cam->pos)->x);
-            fzgx_lc5_y = (&cam->pos)->y;
-            fzgx_lc5_z = (&cam->pos)->z;
-            mathutilData->mtxA[0][3] = fzgx_lc5_x;
-            mathutilData->mtxA[1][3] = fzgx_lc5_y;
-            mathutilData->mtxA[2][3] = fzgx_lc5_z;
-        }
+        mathutil_mtxA_set_translate(&cam->pos);
         mathutil_mtxA_rotate_x(cam->angle);
         {
             f32 look_z;
