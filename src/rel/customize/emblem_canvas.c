@@ -54,12 +54,10 @@ void fn_3_14778(u16 width, u16 height, u8 arg2, u32 format) {
     (a >= 0xE0 ? (((r) & 0xF8) << 7) | (((g) & 0xF8) << 2) | (((b) & 0xF8) >> 3) | 0x8000 \
                  : (((r) & 0xF0) << 4) | ((g) & 0xF0) | (((b) & 0xF0) >> 4) | (((a) & 0xE0) << 7))
 
-/* WARNING: compiler-diff device, not original code (__restrict canvas: the alpha byte is read again before the
- * first texel store) */
 /* writes colour (r, g, b, a bytes) into the canvas pixel at (x, y); lbl_3_bss_A23D8 holds the canvas width and
  * lbl_3_bss_A23E0 its texture format (4 RGB565, 5 RGB5A3), pixels in 4 x 4 tiles of 16-bit texels.
- * canvas is __restrict: retail reads the alpha byte again before it stores the texel's high byte */
-void fn_3_14794(u8 *__restrict canvas, s16 x, s16 y, const u8 *color) {
+ */
+void fn_3_14794(u8 *canvas, s16 x, s16 y, const u8 *color) {
     s16 offset;
     s16 bx;
     s16 by;
