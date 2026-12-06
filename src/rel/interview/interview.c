@@ -8,6 +8,7 @@
 #include "rel/main_rel/task_manager.h"
 #include "font.h"
 #include "game/vec3.h"
+#include "dolphin/gx/GXStruct.h"
 extern f32 lbl_17_rodata_0[];
 extern const f32 lbl_17_rodata_1C;
 /* the 0x5E-byte record at lbl_17_bss_60+0x18 that fn_17_750C and fn_17_74C0 hand to fn_17_7728 and fn_17_7A74 */
@@ -1780,9 +1781,6 @@ void fn_17_1DA4(void) {
 #include "rel/interview/interview.h"
 #include "font.h"
 
-typedef struct {
-    u8 r, g, b, a;
-} fn_17_2414_Color;
 
 /* local view of the record lbl_17_bss_10 points to */
 typedef struct {
@@ -1847,7 +1845,7 @@ s32 lbl_17_bss_FA__fzgx_offset_A;
 u32 fzgx_pool_gap_108;
 f32 lbl_17_bss_FA__fzgx_offset_12;
 u8 fzgx_pool_gap_110[0x8];
-fn_17_2414_Color lbl_17_bss_FA__fzgx_offset_1E[4];
+GXColor lbl_17_bss_FA__fzgx_offset_1E[4];
 
 /* every .data and .bss object above once, in order. Then retail .rodata 0x0-0x6F, reusing the literals 0.0f
  * (0x20), 0.5f (0x3C) and the int-to-float constant (0x68) in place */
@@ -1921,7 +1919,7 @@ extern void fn_1_5233C(void);
 extern void fn_1_49748(f32);
 extern void fn_1_4AF10(const char *);
 extern void fn_1_49590(f32);
-extern void fn_1_49514(fn_17_2414_Color *);
+extern void fn_1_49514(GXColor);
 extern u32 fn_1_4AEC0(u32);
 extern u32 fn_1_50A90(void *, s32, s32, s32, s32);
 extern void fn_1_49614(void);
@@ -1998,9 +1996,9 @@ void fn_17_2414(void) {
         fn_1_495A0(fade);
         fn_1_49590(0.5f);
         {
-            fn_17_2414_Color color = lbl_17_bss_FA__fzgx_offset_1E[i];
+            GXColor color = lbl_17_bss_FA__fzgx_offset_1E[i];
 
-            fn_1_49514(&color);
+            fn_1_49514(color);
         }
         fn_1_496FC(320.0f, 250.0f + (scale * (i * 38)));
         if (fzgx_obj_lbl_17_bss_54 == 5) {
@@ -2039,9 +2037,9 @@ void fn_17_2414(void) {
     width += 50.0f;
     fn_1_50A90(&packet, 18, 45, width * scale, scale * (75.0f + (i * 38)));
     {
-        fn_17_2414_Color color = {0xFF, 0xFF, 0xFF, 0x00};
+        GXColor color = {0xFF, 0xFF, 0xFF, 0x00};
 
-        fn_1_49514(&color);
+        fn_1_49514(color);
     }
     fn_1_49614();
     fn_1_49410();
@@ -114765,37 +114763,35 @@ typedef unsigned long fn_17_58E0_u32;
 
 typedef float fn_17_58E0_f32;
 
-typedef struct IvColor {
-fn_17_58E0_u8 r, g, b, a;
-} IvColor;
-typedef struct IvColors {
-IvColor c[3];
-} IvColors;
+#include "dolphin/gx/GXStruct.h"
+typedef struct GXColors {
+GXColor c[3];
+} GXColors;
 
 extern int camera_get_state_flag(void);
 extern void fn_1_49410(void);
 extern void fn_1_4954C(f32);
 extern void fn_1_4955C(f32, f32);
 extern void fn_1_496FC(f32, f32);
-extern void fn_1_49514(IvColor);
+extern void fn_1_49514(GXColor);
 extern char *fn_1_7F49C(s16, s16, char *);
 extern void fn_1_4AE0C(const char *, ...);
 extern char *fn_1_41418(IvTextList *, fn_17_58E0_u32);
 
-static inline IvColor fn_17_58E0_array_read(IvColor *array, fn_17_58E0_s32 index) { return array[index]; }
+static inline GXColor fn_17_58E0_array_read(GXColor *array, fn_17_58E0_s32 index) { return array[index]; }
 void fn_17_58E0(void) {
 
-IvColor yellow;
+GXColor yellow;
 fn_17_50F0_IvEntry *entry;
 fn_17_58E0_s32 i;
 IvCamera *cam;
 const char *name;
-IvColor white;
-IvColors cols;
+GXColor white;
+GXColors cols;
 char label[0x20];
 char buf[0x84];
 
-cols = *(const IvColors *)(((const fn_17_58E0_u8 *)fzgx_pool_rodata_lbl_17_rodata_0_218));
+cols = *(const GXColors *)(((const fn_17_58E0_u8 *)fzgx_pool_rodata_lbl_17_rodata_0_218));
 cam = camera_get_state_object();
 if (camera_get_state_flag() != 0) {
 return;
