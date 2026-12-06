@@ -1859,6 +1859,19 @@ data definition is compiled for USA only; Japan and PAL retain their retail
 data. The data split and its original TU ownership remain unresolved; this
 is type recovery, not a data-unit retirement.
 
+The adjacent `lbl_801A6680` is likewise a native byte pointer, initialized to
+`lbl_801A6E18`, instead of a synthetic pointer-plus-zero record. Its consumer
+reads and writes a byte through that pointer. The target is now declared as a
+byte in `exi2.c` rather than relying on a byte view of a `u32`; MWCC retains
+the following `.sbss` symbols at offsets 4 and 8 in all regions. The USA data
+object contains a four-byte `.sdata` symbol with an `R_PPC_ADDR32` relocation
+to `lbl_801A6E18`; its eight-byte split still reserves the zero tail. Production
+relocation scans find five addend-zero references to the pointer in the EXI2
+object in each region. All 17 EXI2 functions match each regional retail object,
+all three regional builds and their sixteen hashes pass, and lint reports zero
+findings. USA builds the pointer definition; Japan and PAL retain retail data.
+The old regeneration record was removed, but the data split remains separate.
+
 ### `spline.c` was three TUs: `spline.c`, `spline_b.c`, `spline_c.c`
 
 The 133-function mapping `fn_1_F4F08`..`fn_1_FA69C` is now three files. `fn_1_F4E3C`, previously listed under `replay.c` in `tus.json` though already linked in a spline unit, joins `spline.c`.

@@ -27747,59 +27747,6 @@
     "unit_size": 8,
     "unit_start": 2149213808
   },
-  "main:lbl_801A6680": {
-    "address": 2149213824,
-    "align": 32,
-    "declarations": [
-      {
-        "declaration": "u8 *lbl_801A6680",
-        "path": "src/dol/fn_8008EDB0.c"
-      },
-      {
-        "declaration": "u32 lbl_801A6680",
-        "path": "src/dol/fn_8008EDF0.c"
-      },
-      {
-        "declaration": "u32 lbl_801A6680",
-        "path": "src/dol/fn_8008EED8.c"
-      },
-      {
-        "declaration": "u8 *lbl_801A6680",
-        "path": "src/dol/fn_8008EFE0.c"
-      }
-    ],
-    "definition": "Data_lbl_801A6680 lbl_801A6680",
-    "header": {
-      "path": "dol/data/lbl_801A6680.h",
-      "text": "#ifndef DATA_LBL_801A6680_H\n#define DATA_LBL_801A6680_H\n\n#include \"types.h\"\n\ntypedef struct {\n    u8 *at_0;\n    u32 at_4;\n} Data_lbl_801A6680;\nextern Data_lbl_801A6680 lbl_801A6680;\n\n#endif\n"
-    },
-    "method": "relocated-table",
-    "module": "main",
-    "references": [
-      "fn_8008EDB0",
-      "fn_8008EDF0",
-      "fn_8008EED8",
-      "fn_8008EFE0"
-    ],
-    "relocations": [
-      {
-        "addend": 0,
-        "kind": 1,
-        "module": "main",
-        "offset": 0,
-        "symbol": "lbl_801A6E18"
-      }
-    ],
-    "section": ".sdata",
-    "section_size": 8,
-    "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-    "size": 8,
-    "source": "dol/data/lbl_801A6680.c",
-    "symbol": "lbl_801A6680",
-    "unit_align": 32,
-    "unit_size": 8,
-    "unit_start": 2149213824
-  },
   "main:lbl_801A69E0": {
     "address": 2149214688,
     "align": 32,
