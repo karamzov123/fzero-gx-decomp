@@ -2815,7 +2815,11 @@
     "pool": {
       "...bss.0": "lbl_3_bss_A2438"
     },
-    "mw_version": "GC/1.3.2"
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ]
   },
   {
     "module": "customize",
