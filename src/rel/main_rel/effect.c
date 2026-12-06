@@ -9316,13 +9316,12 @@ void fn_1_65424(fn_1_65424_EffectObject *object) {
 /* fzgx:begin fn_1_654B0 */
 /* Advances the shared linear congruential generator. */
 
-/* WARNING: compiler-diff device, not original code: without it 88 words (constants load before the rand store) */
-#pragma opt_common_subs off
+
 
 
 static inline void advance_particle654B0(Particle654B0 *p)
 {
-    /* WARNING: compiler-diff device, not original code: pointer carrier reloaded at each use (88 words with the pragma and no carrier) */
+    /* WARNING: compiler-diff device, not original code: pointer carrier reloaded at each use (120 diff lines without it; the opt_common_subs pragma is not needed) */
     f32 * fzgx_live;
     f32 keep;
 
@@ -9372,7 +9371,6 @@ void fn_1_654B0(Particle654B0 *p)
     }
 }
 
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_654B0 */
 
 /* fzgx:begin fn_1_656C8 */
