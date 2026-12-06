@@ -24066,7 +24066,7 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/ghost.c",
     "pool": {
-      "@39": "lbl_1_rodata_6C88",
+      "@57": "lbl_1_rodata_6C88",
       "...bss.0": "lbl_1_bss_7B180",
       "fzgx_obj_lbl_1_bss_7B180": "lbl_1_bss_7B180",
       "lbl_1_bss_7C584__fzgx_offset_1FC": "lbl_1_bss_7C584+0x1FC",
@@ -25387,7 +25387,7 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/ghost.c",
     "pool": {
-      "@24": "lbl_1_rodata_6B68"
+      "@42": "lbl_1_rodata_6B68"
     }
   },
   {
