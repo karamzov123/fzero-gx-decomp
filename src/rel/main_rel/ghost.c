@@ -25,11 +25,14 @@ typedef unsigned char u8;
 
 typedef signed short s16;
 
-typedef struct fn_1_ECF88_Vec3 {
+#ifndef FZGX_TYPEDEF_Vec3
+#define FZGX_TYPEDEF_Vec3
+typedef struct Vec3 {
     f32 x;
     f32 y;
     f32 z;
-} fn_1_ECF88_Vec3;
+} Vec3;
+#endif
 
 #ifndef FZGX_TYPEDEF_FnObject
 #define FZGX_TYPEDEF_FnObject
@@ -38,7 +41,7 @@ typedef struct {
     s16 field_4;
     s16 field_6;
     u8 _pad8[0x74];
-    fn_1_ECF88_Vec3 field_7c;
+    Vec3 field_7c;
     u8 _pad88[0x64];
     u8 _pad_ec[0x60];
     u8 field_14c[0xb4];
@@ -270,35 +273,9 @@ typedef struct ARQRequest {
 } ARQRequest;
 #endif
 
-typedef struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
 
 typedef void (*Cb)(void *, ...);
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3_F143C;
-
-typedef struct {
-    u32 field_0;
-    s16 field_4;
-    s16 field_6;
-    u8 _pad8[0x74];
-    Vec3_F143C field_7c;
-    u8 _pad88[0x64];
-    u8 _pad_ec[0x60];
-    u8 field_14c[0xb4];
-    f32 field_200;
-    u8 _pad204[0x20];
-    f32 field_224;
-    u8 _pad228[0x24d];
-    u8 field_475;
-} FnObject_F143C;
 
 extern void lbl_8006DCA4();
 extern void fn_8006F828(void *arg0, Vec3 *arg1, f32 arg2);
@@ -578,7 +555,7 @@ extern void fn_1_ECF88(void);
 extern void fn_1_98634(f32 value);
 extern void fn_1_983CC(void *, void *);
 extern void fn_1_F23E8(void);
-extern void fn_1_F143C(FnObject_F143C *obj, s32 index, const f32 *a, const f32 *b, void *arg5);
+extern void fn_1_F143C(FnObject *obj, s32 index, const f32 *a, const f32 *b, void *arg5);
 extern const f32 lbl_1_rodata_6C94;
 extern const f64 lbl_1_rodata_6C98;
 extern const f64 lbl_1_rodata_6CA0;
@@ -2587,6 +2564,7 @@ void fn_1_EB330(void) {
 
 /* fzgx:begin fn_1_EB4BC noprologue */
 #include "types.h"
+#include "rel/main_rel/ghost.h"
 
 typedef struct {
 	u32 unk_0[9];
@@ -2595,14 +2573,6 @@ typedef struct {
 	u16 unk_26;
 } Entry_28;
 
-typedef struct {
-	u32 unk_0[9];
-	void* unk_24;
-	u32 pad_28;
-	void* unk_2C;
-} Slot_30;
-
-extern Slot_30 lbl_1_bss_77380[127];
 extern u32 lbl_801A6410;
 extern u8 fn_1_B7C00(void);
 extern int fn_1_B7CD4(void);
@@ -3424,6 +3394,7 @@ u32 fn_1_EC900(void) {
 
 /* fzgx:begin fn_1_EC910 noprologue */
 #include "dolphin/types.h"
+#include "rel/main_rel/globals.h"
 
 #ifndef FZGX_TYPEDEF_GhostRecord
 #define FZGX_TYPEDEF_GhostRecord
@@ -3441,12 +3412,6 @@ typedef struct {
 } GhostRecord;
 #endif
 
-typedef struct {
-    u8 pad_0[0x90];
-    s16 unk_90;
-} GhostLoadState;
-
-extern GhostLoadState lbl_1_bss_8B3A0;
 extern u32 lbl_801A6410;
 
 extern int sprintf(char *, const char *, ...);
@@ -3655,7 +3620,7 @@ void fn_1_EC910(void)
     char textA[256];
     char textB[256];
     char textC[256];
-    GhostLoadState *state;
+    Obj_1_bss_8B3A0 *state;
     GhostRecord *rec;
     u8 *p;
     u32 i;
@@ -4057,6 +4022,8 @@ typedef struct Vec3 {
 
 /* end game/vec3.h */
 
+#ifndef FZGX_TYPEDEF_FnObject
+#define FZGX_TYPEDEF_FnObject
 typedef struct {
     u32 field_0;
     s16 field_4;
@@ -4071,9 +4038,10 @@ typedef struct {
     f32 field_224;
     u8 _pad228[0x24d];
     u8 field_475;
-} FnObject_ECF88;
+} FnObject;
+#endif
 
-extern void fn_1_F143C(FnObject_ECF88 *obj, s32 index, const f32 *a, const f32 *b, void *arg5);
+extern void fn_1_F143C(FnObject *obj, s32 index, const f32 *a, const f32 *b, void *arg5);
 
 #endif  // GAME_MAIN_REL_GHOST_TYPES_H
 
@@ -4096,7 +4064,7 @@ extern void fn_1_8645C(int, void *);
 extern void fn_1_F0B5C(u32, void *);
 extern void fn_1_F0D10(u32, void *);
 extern void fn_1_F0E00(u32, void *);
-extern void fn_1_F143C(FnObject_ECF88 *, s32, const f32 *, const f32 *, void *);
+extern void fn_1_F143C(FnObject *, s32, const f32 *, const f32 *, void *);
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_8006F5C4(s16 *, s16 *, s16 *);
 extern void ghost_pack_bits(u32 *, const u32 *, const u32 *, const u32 *);
@@ -4248,7 +4216,7 @@ packed_flag:
                 fn_1_F0D10(v28, (void *)v31);
                 fn_1_F0B5C(v28, v30);
                 if ((s32)p_lbl_1_bss_7B180->unk_17C8 != 0) {
-                    fn_1_F143C((FnObject_ECF88 *)v29, v28, v30, v36, v31);
+                    fn_1_F143C((FnObject *)v29, v28, v30, v36, v31);
                 } else {
                     fn_80008BEC(v29, 0, 1568);
                 }
@@ -4910,7 +4878,7 @@ void fn_1_EE3F4(void) {
         }
         fn_1_F0D10(i, unk_3a04);
         fn_1_F0B5C(i, (V3 *)(void *)((V3 *)(void *)(unk_3af4)));
-        fn_1_F143C( (FnObject_F143C *)((FnObject *)(void *)(unk_19c8)), i, (const f32 *)(void *)(unk_3af4), (const f32 *)(void *)(unk_39b4), unk_3a04);
+        fn_1_F143C( (FnObject *)(void *)(unk_19c8), i, (const f32 *)(void *)(unk_3af4), (const f32 *)(void *)(unk_39b4), unk_3a04);
         unk_38c4 = (u8 *)unk_38c4 + 0x30;
         unk_39b4 = (u8 *)unk_39b4 + 0xc;
         unk_39f0 = (u8 *)unk_39f0 + 4;
@@ -5504,7 +5472,7 @@ void fn_1_EF0A8(void) {
         }
         fn_1_F0D10(i, lbl_1_bss_7EA38__fzgx_offset_14C[i]);
         fn_1_F0B5C(i, (V3 *)(void *)((V3 *)(void *)(lbl_1_bss_7EA38__fzgx_offset_23C[i])));
-        fn_1_F143C( (FnObject_F143C *)((FnObject *)(void *)(lbl_1_bss_7CA58__fzgx_offset_F0[i])), i, (const f32 *)(void *)(lbl_1_bss_7EA38__fzgx_offset_23C[i]), (const f32 *)(void *)(lbl_1_bss_7EA38__fzgx_offset_FC[i]), lbl_1_bss_7EA38__fzgx_offset_14C[i]);
+        fn_1_F143C( (FnObject *)(void *)(lbl_1_bss_7CA58__fzgx_offset_F0[i]), i, (const f32 *)(void *)(lbl_1_bss_7EA38__fzgx_offset_23C[i]), (const f32 *)(void *)(lbl_1_bss_7EA38__fzgx_offset_FC[i]), lbl_1_bss_7EA38__fzgx_offset_14C[i]);
     }
     fn_1_EE530();
 
@@ -7272,18 +7240,23 @@ void fn_1_F1300(u32 count, GhostVec4 *records, const u8 *xbytes,
 /* fzgx:end fn_1_F1300 */
 
 /* fzgx:begin fn_1_F143C noprologue */
-typedef struct {
+#ifndef FZGX_TYPEDEF_Vec3
+#define FZGX_TYPEDEF_Vec3
+typedef struct Vec3 {
     f32 x;
     f32 y;
     f32 z;
-} Vec3_F143C;
+} Vec3;
+#endif
 
+#ifndef FZGX_TYPEDEF_FnObject
+#define FZGX_TYPEDEF_FnObject
 typedef struct {
     u32 field_0;
     s16 field_4;
     s16 field_6;
     u8 _pad8[0x74];
-    Vec3_F143C field_7c;
+    Vec3 field_7c;
     u8 _pad88[0x64];
     u8 _pad_ec[0x60];
     u8 field_14c[0xb4];
@@ -7292,10 +7265,11 @@ typedef struct {
     f32 field_224;
     u8 _pad228[0x24d];
     u8 field_475;
-} FnObject_F143C;
+} FnObject;
+#endif
 
 #pragma opt_common_subs off
-void fn_1_F143C(FnObject_F143C *obj, s32 index, const f32 *a, const f32 *b, void *arg5) {
+void fn_1_F143C(FnObject *obj, s32 index, const f32 *a, const f32 *b, void *arg5) {
     u32 *entry;
     f32 dz;
     f32 dy;
@@ -7309,7 +7283,7 @@ void fn_1_F143C(FnObject_F143C *obj, s32 index, const f32 *a, const f32 *b, void
         obj->field_6 = *((s8 *)entry + 0x328);
     }
 
-    obj->field_7c = *(const Vec3_F143C *)a;
+    obj->field_7c = *(const Vec3 *)a;
     obj->field_0 = 0x400;
     lbl_8006DD14(arg5, obj->_pad_ec);
     obj->field_475 = 0;

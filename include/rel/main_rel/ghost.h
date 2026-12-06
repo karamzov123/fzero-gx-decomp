@@ -65,58 +65,21 @@ extern Obj_1_bss_7C584 lbl_1_bss_7C584;
 #ifndef FZGX_TYPEDEF_Obj_1_bss_77380
 #define FZGX_TYPEDEF_Obj_1_bss_77380
 typedef struct {
-    u32 unk_0;  // 10 loads, 11 stores
-    u32 unk_4;  // 10 loads, 11 stores
-    u32 unk_8;  // 10 loads, 11 stores
-    u32 unk_C;  // 10 loads, 11 stores
-    u32 unk_10;  // 10 loads, 11 stores
-    u32 unk_14;  // 10 loads, 11 stores
-    u32 unk_18;  // 10 loads, 11 stores
-    u32 unk_1C;  // 10 loads, 11 stores
-    u32 unk_20;  // 10 loads, 11 stores
-    u32 unk_24;  // 12 loads, 12 stores
-    u32 unk_28;  // 16 loads, 12 stores
-    u32 unk_2C;  // 15 loads, 13 stores
-    u32 unk_30;  // 1 loads, 1 stores
-    u32 unk_34;  // 1 loads, 1 stores
-    u32 unk_38;  // 1 loads, 1 stores
-    u32 unk_3C;  // 1 loads, 1 stores
-    u32 unk_40;  // 1 loads, 1 stores
-    u32 unk_44;  // 1 loads, 1 stores
-    u32 unk_48;  // 1 loads, 1 stores
-    u32 unk_4C;  // 1 loads, 1 stores
-    u32 unk_50;  // 1 loads, 1 stores
-    u32 unk_54;  // 1 loads, 1 stores
-    u32 unk_58;  // 1 loads, 1 stores
-    u32 unk_5C;  // 1 loads, 1 stores
-    u32 unk_60;  // 1 loads, 1 stores
-    u32 unk_64;  // 1 loads, 1 stores
-    u32 unk_68;  // 1 loads, 1 stores
-    u32 unk_6C;  // 1 loads, 1 stores
-    u32 unk_70;  // 1 loads, 1 stores
-    u32 unk_74;  // 1 loads, 1 stores
-    u32 unk_78;  // 1 loads, 1 stores
-    u32 unk_7C;  // 1 loads, 1 stores
-    u32 unk_80;  // 1 loads, 1 stores
-    u32 unk_84;  // 1 loads, 1 stores
-    u32 unk_88;  // 1 loads, 1 stores
-    u32 unk_8C;  // 1 loads, 1 stores
-    u32 unk_90;  // 1 loads, 0 stores
-    u32 unk_94;  // 1 loads, 0 stores
-    u32 unk_98;  // 1 loads, 0 stores
-    u32 unk_9C;  // 1 loads, 0 stores
-    u32 unk_A0;  // 1 loads, 0 stores
-    u32 unk_A4;  // 1 loads, 0 stores
-    u32 unk_A8;  // 1 loads, 0 stores
-    u32 unk_AC;  // 1 loads, 0 stores
-    u32 unk_B0;  // 1 loads, 0 stores
-    u32 unk_B4;  // 1 loads, 0 stores
-    u32 unk_B8;  // 1 loads, 0 stores
-    u32 unk_BC;  // 1 loads, 0 stores
-    u8 pad_C0[0x2F40];
+    u32 unk_0;  // 13 loads, 13 stores
+    u32 unk_4;  // 13 loads, 13 stores
+    u32 unk_8;  // 13 loads, 13 stores
+    u32 unk_C;  // 13 loads, 13 stores
+    u32 unk_10;  // 13 loads, 13 stores
+    u32 unk_14;  // 13 loads, 13 stores
+    u32 unk_18;  // 13 loads, 13 stores
+    u32 unk_1C;  // 13 loads, 13 stores
+    u32 unk_20;  // 13 loads, 13 stores
+    void *unk_24;  // 15 loads, 14 stores
+    u32 unk_28;  // 19 loads, 14 stores
+    void *unk_2C;  // 18 loads, 15 stores
 } Obj_1_bss_77380;
 #endif
-extern Obj_1_bss_77380 lbl_1_bss_77380;
+extern Obj_1_bss_77380 lbl_1_bss_77380[256];
 
 // lbl_1_data_3E73C: .data size 0x158, 1 refs from ghost.c (own data block)
 extern u8 lbl_1_data_3E73C[0x158];
