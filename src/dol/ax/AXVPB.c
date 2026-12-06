@@ -53,6 +53,25 @@ struct fn_80022EA4_Entry {
     u8 pad_18A[0x9A];
 };
 
+/* DSP cycle cost tables (the 0x1C bytes after them are alignment padding).
+   The SDK declares them static. They stay global (force_active in symbols.txt) while
+   fn_80022BF4 reads all three through __AXSrcCycles, which would let mwld strip the other two. */
+u32 __AXSrcCycles[5] = {
+    0x00000DF8, 0x00000F78, 0x000014B8, 0x000019F8, 0x000019F8,
+};
+
+u32 __AXMainMixCycles[16] = {
+    0x00000000, 0x000002F8, 0x000002F8, 0x000005BE, 0x000002F8, 0x000005F0, 0x000005F0, 0x000008B6,
+    0x00000000, 0x000004F1, 0x000004F1, 0x000009A6, 0x000004F1, 0x000009E2, 0x000009E2, 0x00000E97,
+};
+
+u32 __AXAuxMixCycles[32] = {
+    0x00000000, 0x000002F8, 0x000002F8, 0x000005BE, 0x00000000, 0x000004F1, 0x000004F1, 0x000009A6,
+    0x000002F8, 0x000005F0, 0x000005F0, 0x000008B6, 0x000002F8, 0x000007E9, 0x000007E9, 0x00000C9E,
+    0x00000000, 0x000002F8, 0x000002F8, 0x000005BE, 0x00000000, 0x000004F1, 0x000004F1, 0x000009A6,
+    0x000004F1, 0x000007E9, 0x000007E9, 0x00000AAF, 0x000004F1, 0x000009E2, 0x000009E2, 0x00000E97,
+};
+
 static struct fn_80022EA4_Block __AXPB[0x40];
 static u8 __AXITD[0x40][0x40];
 static u8 __AXUpdates[0x40][0x100];
@@ -342,7 +361,6 @@ struct Sig_fn_800209FC_fn_800209FC_Arg0 {
 struct Table54 { u8 pad[0x54]; u32 value; };
 struct Table14 { u8 pad[0x14]; u32 value; };
 
-extern u8 lbl_80124710[];
 extern u32 fn_800207E8(u32);
 extern u32 fn_800211F8(void);
 extern void fn_80022450(struct Sig_fn_80022450_fn_80022450_Arg0 *);
@@ -365,7 +383,7 @@ void fn_80022BF4(u32 arg0) {
     struct Table14 *pc;
 
     base.value = (u8 *)__AXPB;
-    tbl = (u8 *)&lbl_80124710;
+    tbl = (u8 *)__AXSrcCycles;
     lbl_801A6B68 = 0;
     DCInvalidateRange(base.value, 0x3b00);
     DCInvalidateRange(base.value + 0x3b00, 0x1000);

@@ -9117,8 +9117,20 @@
       "lbl_801245F0",
       "lbl_80124638",
       "lbl_80124680",
-      "lbl_801246C8",
-      "lbl_80124710",
+      "lbl_801246C8"
+    ],
+    "status": "matching",
+    "matching_for": [
+      "GFZE01"
+    ],
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "main",
+    "source": "dol/data/lbl_80124800.c",
+    "symbols": [
       "lbl_80124800",
       "lbl_80126240",
       "lbl_80128160",
