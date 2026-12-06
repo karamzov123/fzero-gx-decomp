@@ -4391,23 +4391,7 @@
     "symbols": [
       "fn_17_3E08",
       "fn_17_416C",
-      "fn_17_4214"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/interview/interview.c"
-  },
-  {
-    "module": "interview",
-    "source": "rel/interview/interview/fn_17_424C.c",
-    "symbols": [
+      "fn_17_4214",
       "fn_17_424C",
       "fn_17_4540"
     ],
@@ -4416,26 +4400,26 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
     "tu": "rel/interview/interview.c",
+    "collapsed": true,
     "pool": {
       "...bss.0": "lbl_17_bss_0",
       "...data.0": "lbl_17_data_0",
       "...rodata.0": "lbl_17_rodata_0",
-      "@17": "lbl_17_bss_0+0x3C",
-      "@26": "lbl_17_bss_0+0x68",
-      "@53": "lbl_17_bss_0+0x198",
-      "@54": "lbl_17_bss_0+0x1A4",
-      "@68": "lbl_17_bss_0+0x6407C",
-      "@69": "lbl_17_bss_0+0x64084",
-      "@70": "lbl_17_bss_0+0x64094",
-      "@71": "lbl_17_bss_0+0x1B0",
-      "@72": "lbl_17_bss_0+0x1B4"
-    },
-    "collapsed": true,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
+      "@111": "lbl_17_bss_0+0x3C",
+      "@120": "lbl_17_bss_0+0x68",
+      "@147": "lbl_17_bss_0+0x198",
+      "@148": "lbl_17_bss_0+0x1A4",
+      "@162": "lbl_17_bss_0+0x6407C",
+      "@163": "lbl_17_bss_0+0x64084",
+      "@164": "lbl_17_bss_0+0x64094",
+      "@165": "lbl_17_bss_0+0x1B0",
+      "@166": "lbl_17_bss_0+0x1B4"
+    }
   },
   {
     "module": "interview",
@@ -4891,30 +4875,7 @@
     "module": "interview",
     "source": "rel/interview/interview/fn_17_802C.c",
     "symbols": [
-      "fn_17_802C"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/interview/interview.c",
-    "pool": {
-      "...rodata.0": "lbl_17_rodata_0",
-      "@36": "lbl_17_rodata_68",
-      "@10": "lbl_17_rodata_18",
-      "@12": "lbl_17_rodata_20",
-      "@11": "lbl_17_rodata_1C"
-    }
-  },
-  {
-    "module": "interview",
-    "source": "rel/interview/interview/fn_17_849C.c",
-    "symbols": [
+      "fn_17_802C",
       "fn_17_849C"
     ],
     "status": "matching",
@@ -4922,17 +4883,99 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
     "tu": "rel/interview/interview.c",
     "pool": {
       "...rodata.0": "lbl_17_rodata_0",
-      "@12": "lbl_17_rodata_20",
-      "@23": "lbl_17_rodata_3C",
-      "@11": "lbl_17_rodata_1C"
-    }
+      "@9": "lbl_17_rodata_0+0x14",
+      "@10": "lbl_17_rodata_0+0x18",
+      "@11": "lbl_17_rodata_0+0x1C",
+      "@12": "lbl_17_rodata_0+0x20",
+      "@13": "lbl_17_rodata_0+0x24",
+      "@14": "lbl_17_rodata_0+0x28",
+      "@23": "lbl_17_rodata_0+0x3C",
+      "@24": "lbl_17_rodata_0+0x40",
+      "@33": "lbl_17_rodata_0+0x50",
+      "@34": "lbl_17_rodata_0+0x58",
+      "@35": "lbl_17_rodata_0+0x60",
+      "@36": "lbl_17_rodata_0+0x68",
+      "@45": "lbl_17_rodata_0+0x78",
+      "@46": "lbl_17_rodata_0+0x80",
+      "@47": "lbl_17_rodata_0+0x88",
+      "@48": "lbl_17_rodata_0+0x90",
+      "@49": "lbl_17_rodata_0+0x98",
+      "@50": "lbl_17_rodata_0+0x9C",
+      "@51": "lbl_17_rodata_0+0xA0",
+      "@52": "lbl_17_rodata_0+0xA4",
+      "@53": "lbl_17_rodata_0+0xA8",
+      "@62": "lbl_17_rodata_0+0xB0",
+      "@63": "lbl_17_rodata_0+0xB8",
+      "@64": "lbl_17_rodata_0+0xBC",
+      "@65": "lbl_17_rodata_0+0xC0",
+      "@66": "lbl_17_rodata_0+0xC4",
+      "@67": "lbl_17_rodata_0+0xC8",
+      "@68": "lbl_17_rodata_0+0xCC",
+      "@69": "lbl_17_rodata_0+0xD0",
+      "@78": "lbl_17_rodata_0+0xE0",
+      "@87": "lbl_17_rodata_0+0xF8",
+      "@96": "lbl_17_rodata_0+0x100",
+      "@105": "lbl_17_rodata_0+0x114",
+      "@106": "lbl_17_rodata_0+0x118",
+      "@107": "lbl_17_rodata_0+0x11C",
+      "@108": "lbl_17_rodata_0+0x120",
+      "@109": "lbl_17_rodata_0+0x124",
+      "@118": "lbl_17_rodata_0+0x140",
+      "@119": "lbl_17_rodata_0+0x148",
+      "@120": "lbl_17_rodata_0+0x150",
+      "@129": "lbl_17_rodata_0+0x158",
+      "@130": "lbl_17_rodata_0+0x160",
+      "@131": "lbl_17_rodata_0+0x168",
+      "@132": "lbl_17_rodata_0+0x16C",
+      "@133": "lbl_17_rodata_0+0x170",
+      "@134": "lbl_17_rodata_0+0x174",
+      "@135": "lbl_17_rodata_0+0x178",
+      "@136": "lbl_17_rodata_0+0x17C",
+      "@137": "lbl_17_rodata_0+0x180",
+      "@138": "lbl_17_rodata_0+0x184",
+      "@139": "lbl_17_rodata_0+0x188",
+      "@140": "lbl_17_rodata_0+0x18C",
+      "@141": "lbl_17_rodata_0+0x190",
+      "@142": "lbl_17_rodata_0+0x194",
+      "@151": "lbl_17_rodata_0+0x1B0",
+      "@152": "lbl_17_rodata_0+0x1B4",
+      "@153": "lbl_17_rodata_0+0x1B8",
+      "@162": "lbl_17_rodata_0+0x1E8",
+      "@163": "lbl_17_rodata_0+0x1EC",
+      "@164": "lbl_17_rodata_0+0x1F0",
+      "@165": "lbl_17_rodata_0+0x1F4",
+      "@166": "lbl_17_rodata_0+0x1F8",
+      "@167": "lbl_17_rodata_0+0x1FC",
+      "@168": "lbl_17_rodata_0+0x200",
+      "@169": "lbl_17_rodata_0+0x204",
+      "@170": "lbl_17_rodata_0+0x208",
+      "@171": "lbl_17_rodata_0+0x20C",
+      "@172": "lbl_17_rodata_0+0x210",
+      "@173": "lbl_17_rodata_0+0x214",
+      "@182": "lbl_17_rodata_0+0x234",
+      "@183": "lbl_17_rodata_0+0x238",
+      "@184": "lbl_17_rodata_0+0x23C",
+      "@185": "lbl_17_rodata_0+0x240",
+      "@186": "lbl_17_rodata_0+0x244",
+      "@187": "lbl_17_rodata_0+0x248",
+      "@188": "lbl_17_rodata_0+0x24C",
+      "@189": "lbl_17_rodata_0+0x250",
+      "@190": "lbl_17_rodata_0+0x254",
+      "@191": "lbl_17_rodata_0+0x258",
+      "@200": "lbl_17_rodata_0+0x278",
+      "@201": "lbl_17_rodata_0+0x27C",
+      "@202": "lbl_17_rodata_0+0x280",
+      "@203": "lbl_17_rodata_0+0x284",
+      "@204": "lbl_17_rodata_0+0x288",
+      "@205": "lbl_17_rodata_0+0x28C",
+      "@206": "lbl_17_rodata_0+0x290",
+      "@207": "lbl_17_rodata_0+0x294",
+      "@216": "lbl_17_rodata_0+0x29C"
+    },
+    "collapsed": true
   },
   {
     "module": "interview",

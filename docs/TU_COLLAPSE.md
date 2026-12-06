@@ -2947,3 +2947,18 @@ unremapped), and 16-target linking:
 Regional source coverage is unchanged (all six merged units were `GFZE01`-only).
 All three regional builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and
 `fzgx lint` (0 findings) pass.
+
+### `interview.c` prototype reconciliation and two pooled consolidations
+
+At `54894014f`, reconciled conflicting per-block prototypes across
+`src/rel/interview/interview.c` (`fn_1_12CB04`, `fn_1_12C930`, `sprintf`,
+`fn_17_74C0`, `fn_17_4214`, `fn_17_7728`, `camera_get_state_object`,
+`fn_17_849C`, `fn_1_4F734`, `fn_1_935E4`, and `fn_1_97204`).
+
+This unlocked two verified pooled consolidations on `GC/2.5` (`-fp_contract off`):
+- `fn_17_3E08.c..fn_17_424C.c` (2 → 1 unit)
+- `fn_17_802C.c..fn_17_849C.c` (2 → 1 unit, -1 `mwcc_pool` remap, -1 primer)
+
+`rel/interview/interview.c` drops from 50 to 48 units; all four merged units
+were `GFZE01`-only. All three regional builds (GFZP01, GFZJ01, GFZE01; 16/16
+hashes each) and `fzgx lint` (0 findings) pass.
