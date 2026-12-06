@@ -768,11 +768,8 @@ void fn_15_644(void) {
     s16 dir;
     s16 i;
     s16 id;
-    /* WARNING: compiler-diff device, not original code: one-field carriers of j and flags (as main) */
-    struct { s16 value; } j;
     u32 color;
     u32 *colors;
-    struct { u32 value; } flags;
 
     if (!(lbl_15_bss_14 & 0x20000000)) {
         return;
@@ -868,33 +865,32 @@ void fn_15_644(void) {
     fn_1_A8F40(255);
 
     if (((lbl_1_bss_D58.unk_8 >> 8) & 1) && !fn_1_B7C00()) {
-        flags.value = lbl_15_bss_14 & 0xFFFFFF01;
+        lbl_15_bss_14 &= 0xFFFFFF01;
         lbl_1_bss_525C.unk_191 = 0;
-        lbl_15_bss_14 = flags.value;
         switch (lbl_15_bss_30 - 4) {
         case 1:
-            lbl_15_bss_14 = flags.value | 9;
+            lbl_15_bss_14 |= 9;
             lbl_1_bss_525C.unk_191 |= 1;
             lbl_1_bss_96A = 0xB8;
             lbl_15_bss_20 = 1;
             break;
         case 2:
-            lbl_15_bss_14 = flags.value | 0x81;
+            lbl_15_bss_14 |= 0x81;
             lbl_1_bss_525C.unk_191 |= 2;
             lbl_15_bss_38 = lbl_15_bss_2C->unk_192;
             lbl_1_bss_96A = 0xB8;
             lbl_15_bss_20 = 1;
-            for (j.value = 0; j.value < lbl_15_bss_38; j.value++) {
-                lbl_15_bss_2C->order[j.value] = j.value;
+            for (i = 0; i < lbl_15_bss_38; i++) {
+                lbl_15_bss_2C->order[i] = i;
             }
             break;
         case 3:
-            lbl_15_bss_14 = flags.value | 5;
+            lbl_15_bss_14 |= 5;
             lbl_1_bss_96A = 0xB8;
             lbl_15_bss_20 = 1;
             break;
         case 4:
-            lbl_15_bss_14 = flags.value | 3;
+            lbl_15_bss_14 |= 3;
             lbl_1_bss_525C.unk_191 |= 1;
             lbl_1_bss_96A = 0xB8;
             lbl_15_bss_20 = 0;
