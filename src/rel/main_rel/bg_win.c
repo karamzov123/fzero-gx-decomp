@@ -106,7 +106,7 @@ extern f32 fn_1_51B84(f32 value);
 extern f32 fn_1_51BFC(f32 value);
 extern f32 fn_1_519FC(f32 value);
 extern f32 fn_1_51AC0(f32 value);
-extern f32 fn_1_15C5A4(void *, void *);
+extern void fn_1_15C5A4(const FontDrawPacket *, FontVertex *);
 extern void fn_1_12EF80(s16 value, s16 *row, s16 *column);
 extern void fn_1_128E8C(u32, Time *);
 extern s32 fn_1_3F864(void);
@@ -631,6 +631,8 @@ void fn_1_15BEBC(u16 mask, Obj_1_bss_8F8E0 *state) {
 /* fzgx:end fn_1_15BEBC */
 
 /* fzgx:begin fn_1_15C0AC noprologue */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 typedef struct {
     u8 unk_0;
     u8 unk_1;
@@ -641,116 +643,112 @@ typedef struct {
 } WinEntry;
 
 void fn_1_15C0AC(void) {
-    u8 *in;
-    struct { WinEntry * value; } out;
     u16 a;
     u16 b;
     u32 i;
+    WinEntry *e;
 
-    out.value = (WinEntry *)((WinEntry *)&lbl_1_bss_8F8E0);
-    in = (u8 *)&lbl_1_bss_9F8;
     for (i = 0; i < 4; i++) {
+        e = &((WinEntry *)&lbl_1_bss_8F8E0)[i];
         a = 0;
         b = 0;
-        if (((1) & ((*(volatile u16 *)(in + 8) >> 4)))) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 4)) {
             a |= 1;
         }
-        if ((*(volatile u16 *)(in + 8) >> 10) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 10)) {
             a |= 2;
         }
-        if ((*(volatile u16 *)(in + 8) >> 11) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 11)) {
             a |= 4;
         }
-        if (*(volatile u16 *)(in + 8) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 0)) {
             a |= 8;
         }
-        if ((*(volatile u16 *)(in + 8) >> 1) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 1)) {
             a |= 0x10;
         }
-        if ((*(volatile u16 *)(in + 8) >> 8) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 8)) {
             a |= 0x20;
         }
-        if ((*(volatile u16 *)(in + 10) >> 7) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.analog, 7)) {
             a |= 0x100;
         }
-        if ((*(volatile u16 *)(in + 10) >> 6) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.analog, 6)) {
             a |= 0x200;
         }
-        if ((*(volatile u16 *)(in + 10) >> 4) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.analog, 4)) {
             a |= 0x400;
         }
-        if ((*(volatile u16 *)(in + 10) >> 5) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.analog, 5)) {
             a |= 0x800;
         }
-        if ((*(volatile u16 *)(in + 8) >> 6) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 6)) {
             a |= 0x40;
         }
-        if ((*(volatile u16 *)(in + 8) >> 5) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 5)) {
             a |= 0x80;
         }
-        if ((*(volatile u16 *)(in + 0) >> 4) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 4)) {
             b |= 1;
         }
-        if ((*(volatile u16 *)(in + 0) >> 10) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 10)) {
             b |= 2;
         }
-        if ((*(volatile u16 *)(in + 0) >> 11) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 11)) {
             b |= 4;
         }
-        if (*(volatile u16 *)(in + 0) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 0)) {
             b |= 8;
         }
-        if ((*(volatile u16 *)(in + 0) >> 1) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 1)) {
             b |= 0x10;
         }
-        if ((*(volatile u16 *)(in + 0) >> 8) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 8)) {
             b |= 0x20;
         }
-        if ((*(volatile u16 *)(in + 2) >> 7) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.analog, 7)) {
             b |= 0x100;
         }
-        if ((*(volatile u16 *)(in + 2) >> 6) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.analog, 6)) {
             b |= 0x200;
         }
-        if ((*(volatile u16 *)(in + 2) >> 4) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.analog, 4)) {
             b |= 0x400;
         }
-        if ((*(volatile u16 *)(in + 2) >> 5) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.analog, 5)) {
             b |= 0x800;
         }
-        if ((*(volatile u16 *)(in + 0) >> 6) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 6)) {
             b |= 0x40;
         }
-        if ((*(volatile u16 *)(in + 0) >> 5) & 1) {  /* fzgx-allow: S2 memory-mapped register */
+        if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 5)) {
             b |= 0x80;
         }
-        if ((a ^ b) != 0 && ((a & out.value->unk_4) == 0 || out.value->unk_1 >= 0xa)) {
+        if ((a ^ b) != 0 && ((a & e->unk_4) == 0 || e->unk_1 >= 0xa)) {
             a = 0;
         }
         if (a != 0) {
-            out.value->unk_0 = out.value->unk_2;
-            out.value->unk_2 = 0;
-            out.value->unk_1 = 0;
+            e->unk_0 = e->unk_2;
+            e->unk_2 = 0;
+            e->unk_1 = 0;
         } else {
-            u8 t = out.value->unk_2;
-            out.value->unk_2 = t + (((u32)t - 0x78) >> 31);
+            u8 t = e->unk_2;
+            e->unk_2 = t + (((u32)t - 0x78) >> 31);
             if (b != 0) {
-                u8 t2 = out.value->unk_1;
-                out.value->unk_1 = t2 + (((u32)t2 - 0x78) >> 31);
+                u8 t2 = e->unk_1;
+                e->unk_1 = t2 + (((u32)t2 - 0x78) >> 31);
             } else {
-                out.value->unk_1 = 0;
+                e->unk_1 = 0;
             }
         }
         {
-            u16 t3 = out.value->unk_4;
+            u16 t3 = e->unk_4;
             if (t3 != b) {
-                out.value->unk_6 = t3;
-                out.value->unk_4 = b;
+                e->unk_6 = t3;
+                e->unk_4 = b;
             }
         }
-        out.value++;
-        in += 0x14;
-    } while (--i);
+    }
 }
 /* fzgx:end fn_1_15C0AC */
 
@@ -848,9 +846,9 @@ typedef struct {
 extern f32 lbl_1_bss_8FD68[4][4];
 extern u32 fn_80074188(u32, u32, u32, u32);
 
-/* GC/2.5 with __restrict, like the same callback shape in sel (fn_10_19EC8, fn_10_19F1C): retail loads +0x54
- * before saving LR, which GC/1.3.2 never schedules for a load through a parameter */
-void fn_1_15C4EC(fn_1_15C4EC_Arg *__restrict arg0) {
+/* the packet is only read: through a const pointer the GC/2.5 scheduler hoists the +0x54 load above the
+ * saved-LR store, as retail does */
+void fn_1_15C4EC(const fn_1_15C4EC_Arg *arg0) {
     s32 index = arg0->unk_54;
 
     fn_80074188(lbl_1_bss_8FD68[index][0], lbl_1_bss_8FD68[index][1], lbl_1_bss_8FD68[index][2],
@@ -860,32 +858,18 @@ void fn_1_15C4EC(fn_1_15C4EC_Arg *__restrict arg0) {
 
 /* fzgx:begin fn_1_15C5A4 */
 
-#pragma opt_common_subs off
-#pragma opt_dead_assignments off
-f32 fn_1_15C5A4(void *arg0, void *arg1) {
-    s32 v0;
-    u32 v1;
-    s32 v2;
-    f32 v3;
-    f32 v4;
-    f32 v5;
-    v0 = (*(f32 *)((u8 *)arg0 + 84) / lbl_1_rodata_DD58);
-    v1 = (v0 << 4);
-    fn_80074188(__cvt_fp2unsigned(*(f32 *)((u8 *)&lbl_1_bss_8FD68 + v1)),
-        __cvt_fp2unsigned(*(f32 *)((u8 *)&lbl_1_bss_8FD68 + v1 + 4)),
-        __cvt_fp2unsigned(*(f32 *)((u8 *)&lbl_1_bss_8FD68 + v1 + 8)),
-        __cvt_fp2unsigned(*(f32 *)((u8 *)&lbl_1_bss_8FD68 + v1 + 12)));
-    v2 = (v0 * (0xF0000 + 16960));
-    v3 = *(f32 *)((u8 *)arg0 + 84);
-    v4 = *(f32 *)(arg1);
-    *(f32 *)((u8 *)arg1 + 0) = (f32)(v4 + (f32)(v3 - (f32)(s32)v2));
-    v5 = *(f32 *)((u8 *)arg1 + 12);
-    *(f32 *)((u8 *)arg1 + 12) = (f32)(v5 + (f32)(v3 - (f32)(s32)v2));
-    return v5;
-}
-#pragma opt_dead_assignments reset
+/* WARNING: compiler-diff device, not original code: `__restrict` on the vertices (2003 game code would not
+ * use restrict; replaces opt_common_subs/opt_dead_assignments off). Vertex callback of the FontDrawPacket
+ * family (like fn_1_15C4EC): retail loads
+ * packet->unk_54 once and keeps it across the stores to v[0].x; same qualifier as the sibling callback. */
+void fn_1_15C5A4(const FontDrawPacket *packet, FontVertex *__restrict v) {
+    s32 index = packet->unk_54 / lbl_1_rodata_DD58;
 
-#pragma opt_common_subs reset
+    fn_80074188(lbl_1_bss_8FD68[index][0], lbl_1_bss_8FD68[index][1], lbl_1_bss_8FD68[index][2],
+                lbl_1_bss_8FD68[index][3]);
+    v[0].x += packet->unk_54 - (f32)(index * 1000000);
+    v[1].x += packet->unk_54 - (f32)(index * 1000000);
+}
 /* fzgx:end fn_1_15C5A4 */
 
 /* fzgx:begin fn_1_15C6C0 noprologue */
@@ -998,7 +982,7 @@ extern f32 fn_1_51B84(f32);
 extern f32 fn_1_51BFC(f32);
 extern f32 fn_1_519FC(f32);
 extern f32 fn_1_51AC0(f32);
-extern f32 fn_1_15C5A4(void *, void *);
+extern void fn_1_15C5A4(const FontDrawPacket *, FontVertex *);
 extern void fn_1_12EF80(s16, s16 *, s16 *);
 extern void fn_1_128E8C(u32, Time *);
 extern s32 fn_1_3F864(void);
@@ -1017,7 +1001,7 @@ extern f32 lbl_8006D188(s32);
     (p).scale_y = fn_1_51BFC((p).scale_y); \
     (p).x = fn_1_519FC((p).x); \
     (p).y = fn_1_51AC0((p).y)
-#define SET_COLOR(p, v) (p).color_add[0] = (p).color_add[1] = (p).color_add[2] = (v)
+#define SET_COLOR(p, v) (p).color_add.r = (p).color_add.g = (p).color_add.b = (v)
 #define SET_VALUE(p, v) (*(f32 *)&(p).unk_54 = (v))
 
 static inline s32 fn_1_15C6C0_ordinal(s32 n) {
@@ -1686,7 +1670,7 @@ extern s32 fn_1_3F8C(const void *, void *, void *, u32);
 extern void fn_1_15E1E8(u8 *value);
 
 typedef struct {
-    Obj_1_bss_8FD68 header;
+    f32 header[4][4];
     Obj_1_bss_8FDA8 entries;
     u8 unk_114;
     u8 pad_115[3];
@@ -2453,7 +2437,7 @@ void fn_1_15EFEC(s32 arg0) {
  t11 = lbl_8006D0B4(pool_1c - (f32)(t10*t10));
  loc_60.scale_y *= t11;
  v13 = (pool_30 * t10);
- loc_60.color_add[2] = v13; loc_60.color_add[1] = v13; loc_60.color_add[0] = v13;
+ loc_60.color_add.b = v13; loc_60.color_add.g = v13; loc_60.color_add.r = v13;
  } else if (v11 < 8) {
  v14 = pool_100;
  v15 = pool_5c;
@@ -2495,7 +2479,7 @@ void fn_1_15EFEC(s32 arg0) {
  if (v27>90) {
  t21 = lbl_8006D188((s16)((120-v27)*1092));
  v28 = (pool_30*t21);
- loc_8.color_add[2]=v28; loc_8.color_add[1]=v28; loc_8.color_add[0]=v28;
+ loc_8.color_add.b=v28; loc_8.color_add.g=v28; loc_8.color_add.r=v28;
  } else if (v27<8) {
  v29=pool_100;
  v30=pool_5c;

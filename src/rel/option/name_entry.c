@@ -1,31 +1,11 @@
 #include "types.h"
+#include "game/pad.h"
 #include "ppc_intrinsics.h"
 
 /* The name-entry screen of the option menu: the character pages, the letter tasks, the input and the draw task. */
 
-typedef struct FontDrawPacket FontDrawPacket;
-typedef struct FontVertex {
-    f32 x, y, z;
-} FontVertex;
-/* Packed RGBA transfers coexist with channel-level color operations. */
-union fn_4_Color { u32 word; u8 channels[4]; };
-struct FontDrawPacket {
-    u32 image;
-    f32 x, y, z;
-    f32 scale_x, scale_y;
-    f32 u0, v0, u1, v1;
-    s16 rotation_z, rotation_y;
-    f32 alpha;
-    u32 flags;
-    f32 depth;
-    union fn_4_Color color, color_add;
-    u32 format;
-    u16 width, height;
-    void *pixels;
-    FontDrawPacket *secondary;
-    void (*vertex_callback)(FontDrawPacket *packet, FontVertex *vertices);
-    u32 unk_54;
-};
+#include "font.h"
+#include "rel/main_rel/task.h"
 
 /* lbl_4_bss_5680: the name-entry work area */
 typedef struct {
@@ -71,13 +51,12 @@ extern s32 lbl_801A66B4;
 extern u32 lbl_801A66A0;
 extern u32 lbl_801A6410;
 extern const FontDrawPacket lbl_1_rodata_26F8;
-extern u8 lbl_1_bss_9F8[];
+extern GamePad lbl_1_bss_9F8[4];
 extern u8 lbl_1_bss_A48[];
 extern u32 lbl_1_data_418D4[];
 
 extern void *fn_1_45D0(u32, u32, const char *, u32);
 extern void fn_1_46B4(u32, u32, const char *, int);
-extern s32 fn_1_3F8C(const char *, u32, u32, u32);
 extern void fn_1_435C(u32);
 extern u32 fn_1_426C(u32);
 extern u32 fn_1_4060(void);
@@ -377,7 +356,7 @@ p->unk_1--;
 
 /* fzgx:begin fn_4_B528 */
 typedef MenuColor Sig_fn_800081C8_Color;
-extern u32 fn_800081C8(Sig_fn_800081C8_Color, Sig_fn_800081C8_Color, f32);
+extern GXColor fn_800081C8(Sig_fn_800081C8_Color, Sig_fn_800081C8_Color, f32);
 extern char *lbl_801A63D0;
 
 /* One line of letters on the screen (one per character page), created in fn_4_D1A8. */
@@ -535,7 +514,7 @@ void fn_4_B528(NameEntryLine *line) {
         {
             MenuColor black = {0, 0, 0, 255};
             MenuColor white = {255, 255, 255, 255};
-            packet.color.word = fn_800081C8(black, white, 1.0f);
+            packet.color = fn_800081C8(black, white, 1.0f);
         }
         fn_1_4F734(&packet);
         mark = strstr(mark + 2, "\201\350");
@@ -588,7 +567,7 @@ goto end; /* matches retail's single early-exit block */
 }
 state = lbl_4_bss_5680;
 e = (MenuEntry *)state->unk_3C + state->unk_D;
-t8 = lbl_1_bss_9F8 + 8;
+t8 = (u8 *)&lbl_1_bss_9F8[0].pressed;
 if ((((u16 *)t8)[state->unk_C * 10] >> 12) & 1) {
 if (e->cur == e->max - 1) {
 lbl_4_bss_5680->unk_0 |= 0x20000000;
@@ -671,8 +650,8 @@ shift[0x29] = shift[0x2b];
 lbl_4_bss_5680->unk_F = 0;
 cnt = lbl_4_bss_5680->unk_E;
 } else {
-held = (u16 *)(lbl_1_bss_9F8 + 0x10);
-if (((held[lbl_4_bss_5680->unk_C * 10] >> 3) & 1) || (((repeat = (u16 *)(lbl_1_bss_9F8 + 0x12), repeat[lbl_4_bss_5680->unk_C * 10]) >> 3) & 1)) {
+held = (u16 *)(&lbl_1_bss_9F8[0].repeat.buttons);
+if (((held[lbl_4_bss_5680->unk_C * 10] >> 3) & 1) || (((repeat = (u16 *)(&lbl_1_bss_9F8[0].repeat.analog), repeat[lbl_4_bss_5680->unk_C * 10]) >> 3) & 1)) {
 if (lbl_4_bss_5680->unk_D == 0) {
 lbl_4_bss_5680->unk_D = lbl_4_bss_5680->unk_3B - 1;
 } else {
@@ -783,18 +762,18 @@ lbl_4_bss_5680->unk_16 = lbl_4_bss_5680->unk_16 - 1;
 if (lbl_4_bss_5680->unk_17 != 0) {
 lbl_4_bss_5680->unk_17 = lbl_4_bss_5680->unk_17 - 1;
 }
-q = lbl_1_bss_9F8 + 0x10;
-if (((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 3) & 1) || ((*(u16 *)((lbl_1_bss_9F8 + 0x12) + lbl_4_bss_5680->unk_C * 20) >> 3) & 1)) {
+q = (u8 *)&lbl_1_bss_9F8[0].repeat.buttons;
+if (((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 3) & 1) || ((*(u16 *)((u8 *)&lbl_1_bss_9F8[0].repeat.analog + lbl_4_bss_5680->unk_C * 20) >> 3) & 1)) {
 lbl_4_bss_5680->unk_14 = 8;
 }
-if (((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 2) & 1) || ((*(u16 *)((lbl_1_bss_9F8 + 0x12) + lbl_4_bss_5680->unk_C * 20) >> 2) & 1)) {
+if (((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 2) & 1) || ((*(u16 *)((u8 *)&lbl_1_bss_9F8[0].repeat.analog + lbl_4_bss_5680->unk_C * 20) >> 2) & 1)) {
 lbl_4_bss_5680->unk_15 = 8;
 }
-if ((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) & 1) || ((repeat = (u16 *)(lbl_1_bss_9F8 + 0x12), repeat[lbl_4_bss_5680->unk_C * 10]) & 1) ||
+if ((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) & 1) || ((repeat = (u16 *)(&lbl_1_bss_9F8[0].repeat.analog), repeat[lbl_4_bss_5680->unk_C * 10]) & 1) ||
 ((repeat[lbl_4_bss_5680->unk_C * 10] >> 8) & 1)) {
 lbl_4_bss_5680->unk_16 = 8;
 }
-if (((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 1) & 1) || (((repeat = (u16 *)(lbl_1_bss_9F8 + 0x12), repeat[lbl_4_bss_5680->unk_C * 10]) >> 1) & 1) ||
+if (((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 1) & 1) || (((repeat = (u16 *)(&lbl_1_bss_9F8[0].repeat.analog), repeat[lbl_4_bss_5680->unk_C * 10]) >> 1) & 1) ||
 ((repeat[lbl_4_bss_5680->unk_C * 10] >> 9) & 1)) {
 lbl_4_bss_5680->unk_17 = 8;
 }
@@ -812,7 +791,7 @@ rp = fn_1_45D0 (lbl_801A6410, 0x12, "name_entry.c", 0xd4);
 *(MenuColor *)((u8 *)rp + 0xd) = v68;
 *(u8 *)((u8 *)rp + 0xc) = cnt;
 fn_1_435C(lbl_4_bss_5680->unk_8);
-fn_1_3F8C("name_entry_fixed_letter", (u32)fn_4_ADF4, (u32)rp, 0xb);
+fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)fn_4_ADF4, rp, 0xb);
 }
 if (flB != 0) {
 lbl_4_bss_5680->unk_20 |= ((u32)0x80000000 >> cnt);
@@ -829,11 +808,11 @@ fn_1_A2D84(0xA9010200);
 if (flC != 0) {
 fn_1_A2D84(0xA9010000);
 }
-if (((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 3) & 1) || (((repeat = (u16 *)(lbl_1_bss_9F8 + 0x12), repeat[lbl_4_bss_5680->unk_C * 10]) >> 3) & 1) ||
+if (((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 3) & 1) || (((repeat = (u16 *)(&lbl_1_bss_9F8[0].repeat.analog), repeat[lbl_4_bss_5680->unk_C * 10]) >> 3) & 1) ||
 ((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 2) & 1) || ((repeat[lbl_4_bss_5680->unk_C * 10] >> 2) & 1)) {
 fn_1_A2D84(0xA9010000);
 }
-if ((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) & 1) || ((repeat = (u16 *)(lbl_1_bss_9F8 + 0x12), repeat[lbl_4_bss_5680->unk_C * 10]) & 1) || ((repeat[lbl_4_bss_5680->unk_C * 10] >> 8) & 1) ||
+if ((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) & 1) || ((repeat = (u16 *)(&lbl_1_bss_9F8[0].repeat.analog), repeat[lbl_4_bss_5680->unk_C * 10]) & 1) || ((repeat[lbl_4_bss_5680->unk_C * 10] >> 8) & 1) ||
 ((*(u16 *)(q + lbl_4_bss_5680->unk_C * 20) >> 1) & 1) || ((repeat[lbl_4_bss_5680->unk_C * 10] >> 1) & 1) || ((repeat[lbl_4_bss_5680->unk_C * 10] >> 9) & 1)) {
 fn_1_A2D84(0xA9010000);
 }
@@ -853,9 +832,10 @@ return;
 struct NameEntryPacketWords {
     u32 words[22];
 };
-/* Colors use a packed word at the font boundary and signed byte channels internally. */
+
+/* Retail builds the add colour in signed byte channels (u8 channels reschedule the loads), then copies it as one word. */
 struct NameEntryColor {
-    s8 channels[4];
+    s8 r, g, b, a;
 };
 
 static inline f32 name_entry_pulse_scale(u8 c) {
@@ -975,10 +955,10 @@ void fn_4_C768(void) {
         {
             u32 v = lbl_4_bss_5680->unk_14;
             struct NameEntryColor tab_color = {0, 0, 0, 0};
-                        tab_color.channels[0] = ((v * 0x10) & 0xF0);
-            tab_color.channels[1] = ((v * 0x10) & 0xF0);
-            tab_color.channels[2] = ((v * 0x10) & 0xF0);
-            packet.color_add.word = *(u32 *)&tab_color;
+                        tab_color.r = ((v * 0x10) & 0xF0);
+            tab_color.g = ((v * 0x10) & 0xF0);
+            tab_color.b = ((v * 0x10) & 0xF0);
+            *(u32 *)&packet.color_add = *(u32 *)&tab_color;
             temp_f0 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0;
             packet.scale_x = temp_f0;
@@ -989,10 +969,10 @@ void fn_4_C768(void) {
         {
             u32 v = lbl_4_bss_5680->unk_15;
             struct NameEntryColor left_color = {0, 0, 0, 0};
-                        left_color.channels[0] = ((v * 0x10) & 0xF0);
-            left_color.channels[1] = ((v * 0x10) & 0xF0);
-            left_color.channels[2] = ((v * 0x10) & 0xF0);
-            packet.color_add.word = *(u32 *)&left_color;
+                        left_color.r = ((v * 0x10) & 0xF0);
+            left_color.g = ((v * 0x10) & 0xF0);
+            left_color.b = ((v * 0x10) & 0xF0);
+            *(u32 *)&packet.color_add = *(u32 *)&left_color;
             temp_f0_2 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0_2;
             packet.scale_x = temp_f0_2;
@@ -1007,10 +987,10 @@ void fn_4_C768(void) {
         {
             u32 v = lbl_4_bss_5680->unk_16;
             struct NameEntryColor right_color = {0, 0, 0, 0};
-                        right_color.channels[0] = ((v * 0x10) & 0xF0);
-            right_color.channels[1] = ((v * 0x10) & 0xF0);
-            right_color.channels[2] = ((v * 0x10) & 0xF0);
-            packet.color_add.word = *(u32 *)&right_color;
+                        right_color.r = ((v * 0x10) & 0xF0);
+            right_color.g = ((v * 0x10) & 0xF0);
+            right_color.b = ((v * 0x10) & 0xF0);
+            *(u32 *)&packet.color_add = *(u32 *)&right_color;
             temp_f0_3 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0_3;
             packet.scale_x = temp_f0_3;
@@ -1021,10 +1001,10 @@ void fn_4_C768(void) {
         {
             u32 v = lbl_4_bss_5680->unk_17;
             struct NameEntryColor cursor_color = {0, 0, 0, 0};
-                        cursor_color.channels[0] = (u8)((v * 0x10) & 0xF0);
-            cursor_color.channels[1] = (u8)((v * 0x10) & 0xF0);
-            cursor_color.channels[2] = (u8)((v * 0x10) & 0xF0);
-            packet.color_add.word = *(u32 *)&cursor_color;
+                        cursor_color.r = (u8)((v * 0x10) & 0xF0);
+            cursor_color.g = (u8)((v * 0x10) & 0xF0);
+            cursor_color.b = (u8)((v * 0x10) & 0xF0);
+            *(u32 *)&packet.color_add = *(u32 *)&cursor_color;
             temp_f0_4 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0_4;
             packet.scale_x = temp_f0_4;
@@ -1147,7 +1127,7 @@ static inline void name_entry_add_letter(u8 index, const u8 *ch, MenuColor color
     e->name[1] = ch[1];
     e->color = color;
     e->unk_C = index;
-    fn_1_3F8C("name_entry_fixed_letter", (u32)fn_4_ADF4, (u32)e, 0xB);
+    fn_1_3F8C("name_entry_fixed_letter", (TaskCallback)fn_4_ADF4, e, 0xB);
 }
 
 /* Gives an empty name the default name and creates its letter objects. */
@@ -1176,9 +1156,6 @@ static void name_entry_set_default_name(void) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code (opt_loop_invariants off, carried from main: without it
-   the hoisted lbl_801A6410 and fn_4_B528 addresses swap r26/r27, 2 words) */
-#pragma opt_loop_invariants off
 void fn_4_D1A8(u32 arg0, u32 arg1, u8 arg2) {
 Node *n;
 u32 i;
@@ -1189,7 +1166,7 @@ fn_800793D4(lbl_4_bss_5680, 0, 0x40);
 lbl_4_bss_5680->unk_4 = arg0;
 lbl_4_bss_5680->unk_8 = arg1;
 fn_1_435C(arg0);
-lbl_4_bss_5680->unk_18 = fn_1_3F8C("name_entry_main", (u32)fn_4_BC04, 0, 0xa);
+lbl_4_bss_5680->unk_18 = fn_1_3F8C("name_entry_main", (TaskCallback)fn_4_BC04, 0, 0xa);
 fn_1_47F74(0x8f);
 if (lbl_1_bss_960 != 1) {
 fn_1_47F74(0x9a);
@@ -1197,7 +1174,7 @@ fn_1_47F74(0x9e);
 fn_1_411A4(1);
 }
 fn_1_435C(arg1);
-lbl_4_bss_5680->unk_1C = fn_1_3F8C("name_entry_disp_main", (u32)fn_4_C768, 0, 0xa);
+lbl_4_bss_5680->unk_1C = fn_1_3F8C("name_entry_disp_main", (TaskCallback)fn_4_C768, 0, 0xa);
 if (lbl_801A66B4 == 5) {
 lbl_4_bss_5680->unk_3C = (u32)lbl_4_data_2F78;
 lbl_4_bss_5680->unk_3B = 4;
@@ -1228,7 +1205,7 @@ n->unk_4 = 0x54;
 n->unk_8.f = name_entry_glyph_size(1);
 break;
 }
-fn_1_3F8C("name_entry_line", (u32)fn_4_B528, (u32)n, 0xb);
+fn_1_3F8C("name_entry_line", (TaskCallback)fn_4_B528, n, 0xb);
 i++;
 }
 lbl_4_bss_5680->unk_C = arg2;
@@ -1243,12 +1220,9 @@ fn_1_A2D84(0xa9100000U);
 lbl_4_bss_5684 = 0;
 lbl_4_bss_5685 = 0;
 }
-#pragma opt_loop_invariants reset
 /* fzgx:end fn_4_D1A8 */
 
 /* fzgx:begin fn_4_D420 */
-/* WARNING: compiler-diff device, not original code (opt_loop_invariants off, carried from main: 35 words without) */
-#pragma opt_loop_invariants off
 s32 fn_4_D420(void) {
     s32 bit;
     s32 res;
@@ -1294,7 +1268,6 @@ s32 fn_4_D420(void) {
     }
     return res;
 }
-#pragma opt_loop_invariants reset
 /* fzgx:end fn_4_D420 */
 
 /* fzgx:begin fn_4_D760 */

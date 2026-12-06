@@ -489,7 +489,6 @@ extern void fn_1_F143C(FnObject *, s32, const f32 *, const f32 *, void *);
 extern const f32 lbl_1_rodata_6C94;
 extern const f64 lbl_1_rodata_6C98;
 extern const f64 lbl_1_rodata_6CA0;
-extern const volatile f64 lbl_1_rodata_6CA8; /* volatile preserves retail constant reload */
 extern const f64 lbl_1_rodata_6CB0;
 extern const f32 lbl_1_rodata_6CB8;
 extern f32 lbl_8006D0B4(f32 x);
@@ -2457,19 +2456,6 @@ typedef struct {
 } Obj_1_bss_3BE0_Target;
 extern Obj_1_bss_3BE0_Target *lbl_1_bss_3BE0;
 
-// lbl_1_bss_9F8: .bss size 0x50, referenced by 67 functions, shape {'object': 304}
-typedef struct {
-    u16 unk_0;  // 25 loads, 0 stores
-    u16 unk_2;  // 35 loads, 0 stores
-    u8 pad_4[0x4];
-    u16 unk_8;  // 108 loads, 0 stores
-    u16 unk_A;  // 22 loads, 0 stores
-    u8 pad_C[0x4];
-    u16 unk_10;  // 56 loads, 0 stores
-    u16 unk_12;  // 53 loads, 0 stores
-    u8 pad_14[0x3C];
-} Obj_1_bss_9F8;
-extern Obj_1_bss_9F8 lbl_1_bss_9F8;
 
 // lbl_1_bss_7F0C0: .bss size 0x5360, referenced by 66 functions, shape {'object': 191}
 typedef struct {
@@ -4406,6 +4392,8 @@ int fn_1_EB85C(void) {
 /* fzgx:end fn_1_EB85C */
 
 /* fzgx:begin fn_1_EB8F4 noprologue */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 #include "rel/main_rel/car_name.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
@@ -4642,7 +4630,6 @@ typedef struct {
     u8 rest[38];
 } GhostRow;
 extern Obj_1_bss_8B3A0 lbl_1_bss_8B3A0;
-extern Obj_1_bss_9F8 lbl_1_bss_9F8;
 #define PF(p,o) ((p).floats[(o)/4])
 #define PW(p,o) ((p).words[(o)/4])
 #define PH(p,o) ((p).shorts[(o)/2])
@@ -4786,8 +4773,8 @@ void fn_1_EB8F4(void)
     }
     {
         u32 padB, padA;
-        if (((padA = lbl_1_bss_9F8.unk_10) & 1) || ((padB = lbl_1_bss_9F8.unk_12) & 1) ||
-            ((padA >> 1) & 1) || ((padB >> 1) & 1) || ((lbl_1_bss_9F8.unk_8 >> 9) & 1)) {
+        if (((padA = lbl_1_bss_9F8[0].repeat.buttons) & 1) || ((padB = lbl_1_bss_9F8[0].repeat.analog) & 1) ||
+            ((padA >> 1) & 1) || ((padB >> 1) & 1) || ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1)) {
             lbl_1_bss_7EA00 = 0;
             fn_1_F1D70();
             lbl_1_bss_7EA00__fzgx_offset_10 = 0;
@@ -4839,7 +4826,7 @@ void fn_1_EB8F4(void)
         fn_1_BFE20(0x265, 0x58, lbl_1_rodata_6BC8, lbl_1_rodata_6BCC,
             lbl_1_rodata_6BD4, (lbl_1_bss_7EA00__fzgx_offset_10) / (f32)count, lbl_1_rodata_6BD8 / count);
     }
-    if ((lbl_1_bss_9F8.unk_8 >> 10) & 1) {
+    if ((lbl_1_bss_9F8[0].pressed.buttons >> 10) & 1) {
         if (lbl_1_bss_7EA00 == 0 && hasStaff) {
             index = 0;
         } else {
@@ -4867,10 +4854,10 @@ void fn_1_EB8F4(void)
         }
         fn_1_F1ED0(marked);
     }
-    if (((lbl_1_bss_9F8.unk_10 >> 3) & 1) || ((lbl_1_bss_9F8.unk_12 >> 3) & 1)) {
+    if (((lbl_1_bss_9F8[0].repeat.buttons >> 3) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 3) & 1)) {
         fn_1_A2D84(0xA9011300);
         lbl_1_bss_7EA00 = (lbl_1_bss_7EA00 + count - 1) % count;
-    } else if (((lbl_1_bss_9F8.unk_10 >> 2) & 1) || ((lbl_1_bss_9F8.unk_12 >> 2) & 1)) {
+    } else if (((lbl_1_bss_9F8[0].repeat.buttons >> 2) & 1) || ((lbl_1_bss_9F8[0].repeat.analog >> 2) & 1)) {
         fn_1_A2D84(0xA9011300);
         lbl_1_bss_7EA00 = (lbl_1_bss_7EA00 + count + 1) % count;
     }
@@ -5916,9 +5903,6 @@ extern const f32 lbl_1_rodata_6C94;
 extern const f32 lbl_1_rodata_6BD0;
 extern const f64 lbl_1_rodata_6C98;
 extern const f64 lbl_1_rodata_6CA0;
-/* Volatile: retail reloads the shared lap threshold in the second branch. */
-extern const volatile f64 lbl_1_rodata_6CA8; /* volatile preserves retail constant reload */
-extern const f64 lbl_1_rodata_6CB0;
 extern const f32 lbl_1_rodata_6CB8;
 extern f32 lbl_8006D0B4(f32);
 extern f32 __fmadds(f32, f32, f32);
@@ -6044,9 +6028,9 @@ packed_flag:
 
         v14 = *(f32 *)(p_lbl_1_bss_7B180->unk_3898 + 256) / *(f32 *)(p_lbl_1_bss_7B180->unk_3898 + 252);
         p_lbl_1_bss_7B180->unk_38A0 = v14;
-        if (lbl_1_rodata_6CA8 < v14 && p_lbl_1_bss_7B180->unk_389C < lbl_1_rodata_6CB0) {
+        if (0.8 < v14 && p_lbl_1_bss_7B180->unk_389C < 0.2) {
             p_lbl_1_bss_7B180->unk_38A4--;
-        } else if (lbl_1_rodata_6CA8 < p_lbl_1_bss_7B180->unk_389C && v14 < lbl_1_rodata_6CB0) {
+        } else if (0.8 < p_lbl_1_bss_7B180->unk_389C && v14 < 0.2) {
             p_lbl_1_bss_7B180->unk_38A4++;
         }
         p_lbl_1_bss_7B180->unk_389C = v14;
@@ -8386,12 +8370,14 @@ void fn_1_EF978(void) {
 /* fzgx:end fn_1_EF978 */
 
 /* fzgx:begin fn_1_EF97C noprologue */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 void fn_1_EF97C(void) {
     u8 *base = lbl_1_data_3E358;
 
     fn_1_EE530();
 
-    if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+    if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
         *(s32 *)(base + 0x1D4) = 10;
     }
 
@@ -10271,7 +10257,6 @@ typedef struct {
     u8 pad_174f[0x3b80 - 0x174f];
     u8 unk_3B80[1][0x11];
 } GhostState;
-#pragma opt_propagation off
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 u32 fzgx_obj_lbl_1_bss_7B180[2];
 u32 fzgx_obj_lbl_1_bss_7B188[2];
@@ -10349,28 +10334,16 @@ static void fzgx_bss_layout(void) {
 extern void OSReport(const char *, ...);
 
 u8 *fn_1_F1C54(s32 index) {
-    
-    u8 v = lbl_1_bss_7C848__fzgx_offset_4;
-    const char *lab_t1;
-    if (v != 0xff) {
-        if ((index == lbl_1_bss_7C85C__fzgx_offset_72 - 1 && lbl_1_bss_7B19C__fzgx_offset_4 == 0) ||
-            (index == lbl_1_bss_7C85C__fzgx_offset_72 - 2 && lbl_1_bss_7B19C__fzgx_offset_4 != 0)) {
-            lab_t1 = (const char *)"STAFF";
-            sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], lab_t1);
-            goto done; /* Keep the verified branch to done. */
-        }
-    }
-    if (v != 0xff && index == lbl_1_bss_7C85C__fzgx_offset_72 - 1 && lbl_1_bss_7B19C__fzgx_offset_4 != 0) {
-        lab_t1 = (const char *)"G%d";
-        sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], lab_t1, index);
+    if (lbl_1_bss_7C848__fzgx_offset_4 != 0xff && ((index == lbl_1_bss_7C85C__fzgx_offset_72 - 1 && lbl_1_bss_7B19C__fzgx_offset_4 == 0) ||
+                      (index == lbl_1_bss_7C85C__fzgx_offset_72 - 2 && lbl_1_bss_7B19C__fzgx_offset_4 != 0))) {
+        sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], "STAFF");
+    } else if (lbl_1_bss_7C848__fzgx_offset_4 != 0xff && index == lbl_1_bss_7C85C__fzgx_offset_72 - 1 && lbl_1_bss_7B19C__fzgx_offset_4 != 0) {
+        sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], "G%d", index);
     } else {
-        lab_t1 = (const char *)"G%d";
-        sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], lab_t1, index + 1);
+        sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], "G%d", index + 1);
     }
-done:
     return lbl_1_bss_7ECFC__fzgx_offset_4[index];
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_F1C54 */
 
 /* fzgx:begin fn_1_F1D60 */

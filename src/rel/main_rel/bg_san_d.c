@@ -1,6 +1,7 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
+#include "mathutil_mtxA_translate_col.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_san.h"
 
@@ -344,27 +345,7 @@ static inline s32 view_mode(s32 *port) {
     return camera_get_mode();
 }
 
-#define LC_MTX ((f32 *)LC_BASE)
-
-/* moves the locked-cache matrix A's translation by t times its first column */
-static inline void lc_translate(f32 t) {
-    f32 tx;
-    f32 ty;
-    f32 tz;
-
-    tx = LC_MTX[0];
-    tx = tx * t + LC_MTX[3];
-    ty = LC_MTX[4];
-    ty = ty * t + LC_MTX[7];
-    tz = LC_MTX[8];
-    tz = tz * t + LC_MTX[11];
-    LC_MTX[3] = tx;
-    LC_MTX[7] = ty;
-    LC_MTX[11] = tz;
-}
-
 /* retail translates mtxA in place (each fmadds result in its column-0 load register), as in fn_1_44A74 */
-#pragma opt_lifetimes off
 void fn_1_DC764(Handler *handler) {
     SanObj *obj = handler->unk_08;
     void *model = obj->unk_2260;
@@ -423,7 +404,7 @@ void fn_1_DC764(Handler *handler) {
     x = -(sign * (d2 + lateral / 60.0f));
     lbl_8006D860(1.0 / (1.0 + (f64)(3.0 * PPC_FABS(x))), 1.0f, 1.0f);
     t = (x > 0.0f) ? 0.0f : -(3.0f * x);
-    lc_translate(t);
+    mathutil_mtxA_translate_x(t);
     fn_80072B7C(0);
     fn_1_56000(1, 3, 0);
     lbl_8006DB74(mtx);
@@ -435,7 +416,6 @@ void fn_1_DC764(Handler *handler) {
     fn_80074A6C();
     fn_80072270(proj);
 }
-#pragma opt_lifetimes reset
 
 #include "rel/main_rel/bg_lig.h"
 #include "rel/main_rel/bg_san.h"

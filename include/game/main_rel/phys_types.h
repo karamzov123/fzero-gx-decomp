@@ -1,0 +1,130 @@
+#ifndef GAME_MAIN_REL_PHYS_TYPES_H
+#define GAME_MAIN_REL_PHYS_TYPES_H
+
+// Record layouts of phys.c that more than one of its blocks needs (the noprologue blocks cannot
+// see the file prologue, so each used to carry an identical private copy). Hand-owned (librarian).
+
+#include "types.h"
+#include "game/vec3.h"
+#include "game/main_rel/car_types.h"
+
+/* One 0x1A8-byte entry of the six physics tables at lbl_1_bss_7AE88. Every phys.c view of it (the
+ * collision, landing, hit and debug blocks) is this record; fields are named by offset. */
+typedef struct PhysObj {
+    u32 unk_0;
+    f32 unk_4;
+    s16 unk_8;
+    s16 unk_A;
+    s16 unk_C;
+    s16 unk_E;
+    s16 unk_10[4];
+    f32 unk_18;
+    f32 unk_1C;
+    f32 unk_20;
+    f32 unk_24;
+    f32 unk_28;
+    Vec3 unk_2C;
+    Vec3 unk_38;
+    Vec3 unk_44;
+    f32 unk_50;
+    Vec3 unk_54;
+    Vec3 unk_60;
+    Vec3 unk_6C;
+    Vec3 unk_78;
+    f32 unk_84;
+    Vec3 unk_88;
+    Vec3 unk_94;
+    Vec3 unk_A0;
+    s32 unk_AC[4];
+    u32 unk_BC;
+    u32 unk_C0;
+    f32 unk_C4[3][4];
+    Vec3 unk_F4;
+    s32 unk_100[4];
+    Vec3 unk_110;
+    Vec3 unk_11C;
+    Vec3 unk_128;
+    u8 pad_134[0x4];
+    u64 unk_138;
+    u32 unk_140;
+    void *unk_144;
+    u32 unk_148;
+    u32 unk_14C;
+    u32 unk_150;
+    u32 unk_154;
+    u32 unk_158;
+    s32 unk_15C;
+    s32 *unk_160;
+    Vec3 *unk_164;
+    Vec3 *unk_168;
+    Vec3 *unk_16C;
+    Vec3 unk_170;
+    u8 pad_17C[0x24];
+    f32 unk_1A0;
+    f32 unk_1A4;
+} PhysObj;
+
+typedef struct LocalStruct {
+    u32 unk_0;
+    f32 unk_4;
+    f32 unk_8;
+    f32 unk_C;
+    f32 unk_10;
+    f32 unk_14;
+    u8 pad_18[0x14];
+    f32 unk_2C;
+    u32 unk_30;
+    u32 unk_34;
+    u32 unk_38;
+    u8 pad_3C[0x1C];
+} LocalStruct;
+
+typedef struct {
+    u8 pad[0x138];
+    u64 flags;
+} Obj;
+
+typedef struct {
+    u8 pad_0[0xA];
+    s16 unk_A;
+    u8 pad_C[0xC];
+    f32 unk_18;
+    f32 unk_1C;
+    f32 unk_20;
+    f32 unk_24;
+    f32 unk_28;
+} PhysDebugObj;
+
+typedef struct Sig_fn_1_8D168_Fn1_8D168State {
+    u8 pad[0x60];
+    u32 field_60;
+} Sig_fn_1_8D168_Fn1_8D168State;
+
+typedef struct {
+    f32 value0;
+    f32 value1;
+    f32 value2;
+} Sig_fn_8006F828_Fn8006F828Data;
+
+typedef struct StringValueEntry {
+    u32 value;
+    const u8* string;
+} StringValueEntry;
+
+typedef struct StringValueTable {
+    s32 count;
+    u32 unused;
+    StringValueEntry* entries;
+} StringValueTable;
+
+/* Callees whose retail definitions live outside phys.c; one declaration for every block. */
+typedef void (*Cb)(const char *, ...);
+extern void fn_80008BEC(void *dest, int value, u32 size);
+/* fn_8006F828 takes (point, out, f32 scale) but phys.c's callers leave f1 alone, and lbl_8006DCA4 (an
+ * asm kernel reading the locked cache) takes nothing while its callers still pass r3/r4: both stay
+ * unprototyped, as retail calls them. */
+extern void fn_8006F828();
+extern void lbl_8006DCA4();
+extern void fn_1_E4A38(PhysObj *base, u16 x, u16 y, Cb cb);
+
+#endif  // GAME_MAIN_REL_PHYS_TYPES_H

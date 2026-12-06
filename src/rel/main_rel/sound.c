@@ -3696,13 +3696,9 @@ struct fn_1_A2A70_lbl_1_bss_6EA98 {
 };
 extern const f64 lbl_1_rodata_42F0;
 extern const f32 lbl_1_rodata_446C;
-extern const f32 lbl_1_rodata_4470;
-extern const f32 lbl_1_rodata_4474;
 extern s32 fn_800672E4(u32, s32);
 extern u32 fn_8004BED0(void *);
 
-/* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 62 disassembly lines (sound/fn_1_A2A70.c) */
-#pragma opt_common_subs off
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 u32 fzgx_obj_lbl_1_bss_6EA98;
 u32 fzgx_obj_lbl_1_bss_6EA9C[2];
@@ -3813,8 +3809,6 @@ static void fzgx_bss_layout(void) {
 }
 #pragma section code_type ".text"
 
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off; removal changes 119 disassembly lines (sound/fn_1_A2A70.c) */
-#pragma opt_dead_assignments off
 void fn_1_A2A70(u32 arg0, s32 arg1) {
     s32 v0_2;
     f32 v1;
@@ -3845,10 +3839,11 @@ void fn_1_A2A70(u32 arg0, s32 arg1) {
             lbl_1_bss_6EAB4__fzgx_offset_C = v1 / arg1;
             if (arg0 & 0x40) {
                 v0 = (s32)(fn_8004BED0(((void **)fzgx_obj_lbl_1_bss_6EAD0)[1]) + 600) / arg1;
-                loc_8 = (lbl_1_bss_6EAB4__fzgx_offset_C = v0);
+                lbl_1_bss_6EAB4__fzgx_offset_C = v0;
+                loc_8 = lbl_1_bss_6EAB4__fzgx_offset_C;
                 lbl_1_bss_6EAB4__fzgx_offset_C = loc_8;
-                if (lbl_1_bss_6EAB4__fzgx_offset_C < lbl_1_rodata_4470) {
-                    lbl_1_bss_6EAB4__fzgx_offset_C = lbl_1_rodata_4470;
+                if (lbl_1_bss_6EAB4__fzgx_offset_C < 1.0f) {
+                    lbl_1_bss_6EAB4__fzgx_offset_C = 1.0f;
                 }
             }
             fzgx_obj_lbl_1_bss_6EAB4 &= ~2;
@@ -3860,15 +3855,12 @@ void fn_1_A2A70(u32 arg0, s32 arg1) {
             if (v0_2 <= 0) v0_2 = 0;
             *v11++ = v0_2 + 1;
         }
-        if (lbl_1_bss_6EAB4__fzgx_offset_8 < lbl_1_rodata_4474)
-            lbl_1_bss_6EAB4__fzgx_offset_8 = lbl_1_rodata_4470;
-        if (lbl_1_bss_6EAB4__fzgx_offset_C < lbl_1_rodata_4474)
-            lbl_1_bss_6EAB4__fzgx_offset_C = lbl_1_rodata_4470;
+        if (lbl_1_bss_6EAB4__fzgx_offset_8 < 0.0f)
+            lbl_1_bss_6EAB4__fzgx_offset_8 = 1.0f;
+        if (lbl_1_bss_6EAB4__fzgx_offset_C < 0.0f)
+            lbl_1_bss_6EAB4__fzgx_offset_C = 1.0f;
     }
 }
-#pragma opt_dead_assignments reset
-
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_A2A70 */
 
 /* fzgx:begin fn_1_A2D84 */

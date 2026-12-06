@@ -544,7 +544,8 @@ def cmd_headers(a, p):
         print(f"({len(rows)} under-sized globals)")
         return 0
     if a.write:
-        err = structs.write_header(p, a.module, a.tu, a.min_refs)
+        only = [x for v in (a.only or []) for x in v.split(",") if x]
+        err = structs.write_header(p, a.module, a.tu, a.min_refs, only=only)
         if err:
             print("SELF-CHECK FAILED:\n" + err); return 1
         print("self-check: every field offset verified under MWCC"); return 0
@@ -789,6 +790,7 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("headers", help="generate include/rel/<module>/globals.h for the most-referenced globals (--symbol: one global's recovered layout; --oversize: globals whose accesses exceed the symbol size)"); s.set_defaults(fn=cmd_headers)
     s.add_argument("--module", default="main_rel"); s.add_argument("--min-refs", type=int, default=20); s.add_argument("--write", action="store_true")
     s.add_argument("--tu", help="per-file header for this TU (e.g. camera.c) instead of globals.h")
+    s.add_argument("--only", action="append", help="with --write: regenerate only these globals' blocks in the committed header (comma list, repeatable); every other line is kept")
     s.add_argument("--symbol", help="print the recovered struct layout of one global"); s.add_argument("--oversize", action="store_true")
     s.add_argument("--merge-u64", action="store_true", help="merge adjacent 4-byte symbols retail moves as a register pair into one u64 (relink-verified)"); s.add_argument("--dry-run", action="store_true")
     s = sub.add_parser("tu-migrate", help="stitch a module's per-function units into TU files (blocks; objects generated)"); s.set_defaults(fn=cmd_tu_migrate)

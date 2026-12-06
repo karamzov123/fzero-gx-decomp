@@ -1,6 +1,7 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
+#include "game/pad.h"
 
 /* winning.c: the winning run and the award scene (fze.winning.rel, one translation unit) */
 
@@ -10,12 +11,6 @@ typedef struct Vec3 {
     f32 z;
 } Vec3;
 
-typedef struct GXColor {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} GXColor;
 
 /* one pad's button words: held, trigger and repeat */
 typedef struct PadInput {
@@ -259,7 +254,7 @@ extern u32 lbl_801A6410;
 extern u32 lbl_801A63C0;
 extern s32 lbl_801A66B4;
 extern PadInput lbl_1_bss_D58;
-extern PadInput lbl_1_bss_9F8[4];
+extern GamePad lbl_1_bss_9F8[4];
 #include "game/pad.h"
 extern u8 lbl_1_bss_25E98;
 extern InputStatus lbl_1_bss_5138;
@@ -756,7 +751,7 @@ void fn_15_3AC(void) {
 
 /* fzgx:begin fn_15_644 */
 #include "rel/main_rel/car_name.h"
-/* WARNING: compiler-diff device, not original code (the `(s32 *)&cursor` casts at both calls: with
+/* WARNING: compiler-diff device, not original code (the `(s32 *)&cursor` cast at the fn_15_4124 call; fn_15_644 spells the move inline and needs none: with
    s32 cursor objects and no cast MWCC propagates the address and keeps the cached loads; only
    circumstantial evidence says the original had the cast, so it stays marked) */
 /* Moves a menu cursor by dir and wraps it in 0..count-1. The cursors are int objects and the
@@ -774,28 +769,25 @@ void fn_15_644(void) {
     s16 dir;
     s16 i;
     s16 id;
-    /* WARNING: compiler-diff device, not original code: one-field carriers of j and flags (as main) */
-    struct { s16 value; } j;
     u32 color;
     u32 *colors;
-    struct { u32 value; } flags;
 
     if (!(lbl_15_bss_14 & 0x20000000)) {
         return;
     }
     entry = lbl_15_bss_2C;
-    if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 3) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 3)) {
+    if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 3)) {
         dir = -1;
-    } else if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 2) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 2)) {
+    } else if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 2)) {
         dir = 1;
     } else {
         dir = 0;
     }
-    cursor_move((s32 *)&lbl_15_bss_30, dir, 9);
+    lbl_15_bss_30 = (lbl_15_bss_30 + dir + 9) % 9;
 
-    if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 0)) {
+    if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 0)) {
         dir = -1;
-    } else if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 1)) {
+    } else if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 1)) {
         dir = 1;
     } else {
         dir = 0;
@@ -874,33 +866,32 @@ void fn_15_644(void) {
     fn_1_A8F40(255);
 
     if (((lbl_1_bss_D58.unk_8 >> 8) & 1) && !fn_1_B7C00()) {
-        flags.value = lbl_15_bss_14 & 0xFFFFFF01;
+        lbl_15_bss_14 &= 0xFFFFFF01;
         lbl_1_bss_525C.unk_191 = 0;
-        lbl_15_bss_14 = flags.value;
         switch (lbl_15_bss_30 - 4) {
         case 1:
-            lbl_15_bss_14 = flags.value | 9;
+            lbl_15_bss_14 |= 9;
             lbl_1_bss_525C.unk_191 |= 1;
             lbl_1_bss_96A = 0xB8;
             lbl_15_bss_20 = 1;
             break;
         case 2:
-            lbl_15_bss_14 = flags.value | 0x81;
+            lbl_15_bss_14 |= 0x81;
             lbl_1_bss_525C.unk_191 |= 2;
             lbl_15_bss_38 = lbl_15_bss_2C->unk_192;
             lbl_1_bss_96A = 0xB8;
             lbl_15_bss_20 = 1;
-            for (j.value = 0; j.value < lbl_15_bss_38; j.value++) {
-                lbl_15_bss_2C->order[j.value] = j.value;
+            for (i = 0; i < lbl_15_bss_38; i++) {
+                lbl_15_bss_2C->order[i] = i;
             }
             break;
         case 3:
-            lbl_15_bss_14 = flags.value | 5;
+            lbl_15_bss_14 |= 5;
             lbl_1_bss_96A = 0xB8;
             lbl_15_bss_20 = 1;
             break;
         case 4:
-            lbl_15_bss_14 = flags.value | 3;
+            lbl_15_bss_14 |= 3;
             lbl_1_bss_525C.unk_191 |= 1;
             lbl_1_bss_96A = 0xB8;
             lbl_15_bss_20 = 0;
@@ -1313,7 +1304,7 @@ void fn_15_11DC(void) {
             packet.image = 0x8C06;
             {
                 static const GXColor gold = {0xFF, 0xC8, 0x00, 0xFF};
-                *(GXColor *)packet.color = gold;
+                packet.color = gold;
             }
             if (lbl_15_bss_18 > timeline->results_start + 20) {
                 packet.scale_x = 3.0f * lbl_15_bss_60;
@@ -1411,13 +1402,13 @@ void fn_15_1DF4(void) {
     if (lbl_15_bss_14 & 1) {
         fn_15_11DC();
     }
-    if ((((lbl_1_bss_9F8[lbl_1_bss_25E98].unk_8 >> 8) & 1) || ((lbl_1_bss_9F8[lbl_1_bss_25E98].unk_8 >> 12) & 1)) &&
+    if ((((lbl_1_bss_9F8[lbl_1_bss_25E98].pressed.buttons >> 8) & 1) || ((lbl_1_bss_9F8[lbl_1_bss_25E98].pressed.buttons >> 12) & 1)) &&
         fn_1_B7C00() == 0 && lbl_15_bss_20 != 0 || lbl_15_bss_22 != 0) {
         fn_15_DD8();
     }
     skip = lbl_1_bss_5138.skip;
     if (skip != 0) {
-        pressed = (lbl_1_bss_9F8[lbl_1_bss_25E98].unk_8 >> 8) & 1;
+        pressed = (lbl_1_bss_9F8[lbl_1_bss_25E98].pressed.buttons >> 8) & 1;
         if (lbl_1_bss_5138.skip != 0 && pressed != 0 &&
             lbl_1_bss_5138.held_frames >= 15 && lbl_1_bss_5138.held_frames <= 120) {
             lbl_1_bss_5138.held_frames = 120;

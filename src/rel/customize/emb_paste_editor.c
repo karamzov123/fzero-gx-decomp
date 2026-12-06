@@ -9,23 +9,6 @@
 
 
 
-struct fn_3_10B68_lbl_1_bss_9F8_8_E20 {
-    u16 unk_0;
-    u8 pad_2[0x12];
-};
-
-struct fn_3_10B68_lbl_1_bss_9F8_12_E20 {
-    u16 unk_0;
-    u8 pad_2[0x12];
-};
-
-struct fn_3_10B68_lbl_1_bss_9F8 {
-    union {
-        struct { u8 pad_view_unk_8[0x8]; struct fn_3_10B68_lbl_1_bss_9F8_8_E20 unk_8[1]; };
-        struct { u8 pad_view_unk_12[0x12]; struct fn_3_10B68_lbl_1_bss_9F8_12_E20 unk_12[1]; };
-    };
-};
-
 typedef struct {
     u16 unk_0;
     u8 pad_2[0x6];
@@ -290,14 +273,10 @@ extern u8 lbl_3_data_3444__fzgx_offset_0[];
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/customize/globals.h"
-#define lbl_3_bss_7EE40 _h_lbl_3_bss_7EE40
 #include "rel/customize/emb_memcard.h"
-#undef lbl_3_bss_7EE40
 
 
 extern u32 lbl_3_bss_7ED58[18];
-typedef struct { u8 pad0[0x24]; u32 flags; u16 unk28; s16 rotation; u8 pad2c[0x60-0x2c]; f32 x, y; u8 pad68[0x2060-0x68]; } Slot2060;
-extern Slot2060 lbl_3_bss_7EE40[];
 extern u32 lbl_801A6410;
 extern u32 lbl_3_data_1A18;
 extern u8 fn_1_B7C00(void);
@@ -373,7 +352,6 @@ void fn_3_C400() {
     f32 v36;
     s32 v47;
     s32 alpha;
-    Obj_3_bss_7EE40 *slot;
     s16 v6;
     s32 v40;
     s16 v1;
@@ -501,9 +479,8 @@ void fn_3_C400() {
         pkt.scale_y = v39;
         pkt.rotation_z = (alpha / v36);
         if (v38 != pkt.scale_x && v38 != pkt.scale_y) {
-            slot = (Obj_3_bss_7EE40 *)((u8 *)&lbl_3_bss_7EE40 + (u8)v40 * 0x2060);
-            if (slot->unk_24 & 0x80000000) {
-                fn_1_4FC50((Sig_fn_1_4FC50_InputObject *)&pkt, 5, 64, 64, (u32)((u8 *)slot + 128));
+            if (lbl_3_bss_7EE40.unk_20[(u8)v40].unk_4 & 0x80000000) {
+                fn_1_4FC50((Sig_fn_1_4FC50_InputObject *)&pkt, 5, 64, 64, (u32)lbl_3_bss_7EE40.unk_20[(u8)v40].unk_60);
             } else {
                 pkt.image = 0x8916;
                 pkt.scale_x = v1 / v36;
@@ -781,7 +758,7 @@ extern u8 lbl_3_data_315C__fzgx_offset_0[];
 extern u8 lbl_3_data_3168__fzgx_offset_0[];
 extern u8 lbl_3_data_3174__fzgx_offset_0[];
 extern u8 lbl_3_data_3180__fzgx_offset_0[];
-u16 lbl_3_data_1A40 = 0xFFFF;
+s16 lbl_3_data_1A40 = -1;
 static union { u32 w[143]; u8 v[0x23C]; } fzgx_pool_init_fzgx_data_4 = {{  /* fzgx-allow: A1 retail data bytes and bindings */
     0x53617669, 0x6E672063, 0x75727265, 0x6E742063, 0x68616E67, 0x65732E0A, 0x20497320, 0x74686973,
     0x204F4B3F, 0x20000000, 0x0, 0x8CBB5B82, 0xB082F15D, 0x8DDD5B82, 0xB482A25D, 0x82CC95CF,
@@ -1117,7 +1094,7 @@ void fn_3_CE94(s16 arg3) {
     fn_1_4F734(&loc_14);
     p_lbl_3_bss_7EDD8 = (Obj_3_bss_7EDD8 *)&lbl_3_bss_7EDD8;
     if (card_slot(p_lbl_3_bss_7EDD8->unk_46 * 0x81C0)->unk_8 > 1) {
-        if (*(u32 *)((u8 *)&((Obj_3_bss_7EE40 *)&lbl_3_bss_7EE40)->unk_24 + p_lbl_3_bss_7EDD8->unk_15 * 0x2060) & 0x80000000 ||
+        if (lbl_3_bss_7EE40.unk_20[p_lbl_3_bss_7EDD8->unk_15].unk_4 & 0x80000000 ||
             (p_lbl_3_bss_7EDD8->unk_C & 0x18000000)) {
             loc_14 = lbl_1_rodata_26F8;
             v14 = 0x891E;
@@ -1129,14 +1106,14 @@ void fn_3_CE94(s16 arg3) {
             *(f32 *)((u8 *)&loc_14 + 0x2C) = 0.5f;
             /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
             if ((PPC_RLWNM(lbl_3_bss_7EDD8.unk_C, 32 - (28), 31, 31))) {
-                loc_14.color[0] = (40.0f + (f32)(40.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
-                loc_14.color[1] = (80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
-                loc_14.color[2] = (80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
+                loc_14.color.r = (40.0f + (f32)(40.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
+                loc_14.color.g = (80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
+                loc_14.color.b = (80.0f + (f32)(80.0f * lbl_8006D188((s32)((65536.0f * (lbl_801A66A0 % 60)) / 60.0f))));
                 loc_14.flags = 5;
             } else {
-                loc_14.color[0] = 80;
-                loc_14.color[1] = 160;
-                loc_14.color[2] = 160;
+                loc_14.color.r = 80;
+                loc_14.color.g = 160;
+                loc_14.color.b = 160;
                 loc_14.flags = 5;
             }
             fn_1_50164(274.0f, 20.0f, 0.0f, 0.0f, &loc_14);
@@ -1187,7 +1164,7 @@ void fn_3_CE94(s16 arg3) {
             dy1 = 0;
             fn_1_4955C(0.5f, 0.5f);
         }
-        if (((Obj_3_bss_7EE40 *)&lbl_3_bss_7EE40)->unk_8 >= 2) {
+        if (lbl_3_bss_7EE40.unk_8 >= 2) {
             color1 = fzgx_pool_table3[0];
             fn_1_49514(&color1);
             slot = (u8 *)&lbl_3_bss_7EE40 + 0x10000;
@@ -1854,7 +1831,7 @@ typedef struct {
     u8 pad_4[0x4];
     u32 unk_8;  // 4 loads, 2 stores
 } Obj_3_bss_7EDC0_E6F8;
-extern u16 lbl_3_data_1A40;
+extern s16 lbl_3_data_1A40;
 
 
 typedef struct { f32 x, y, z; } Vec;
@@ -1920,7 +1897,6 @@ static const Vec pool_b3 = {0.0f,2.5f,-15.0f};
 #define SRC ((u8 *)fzgx_obj_lbl_3_bss_87040)
 #define CTX ((u8 *)&fzgx_obj_lbl_3_bss_8F200)
 
-#define SLOT(i) ((u8 *)&lbl_3_bss_7EE40[i])
 #define BIT(v,n) PPC_RLWNM(v,n,31,31)
 
 /* WARNING: compiler-diff device, not original code: opt_propagation off (316 diff lines without) */
@@ -1983,7 +1959,7 @@ void fn_3_E6F8(void) {
         if (state->unk_C & 0x40000000) {
             flags = 0x28000000;
             if (fn_3_11930()) flags |= 0x100000;
-            if (BIT(lbl_3_bss_7EE40[STATE->unk_15].flags,1)) flags |= 0x20000;
+            if (BIT(lbl_3_bss_7EE40.unk_20[STATE->unk_15].unk_4,1)) flags |= 0x20000;
             fn_1_13ABA8(flags);
         } else if (state->unk_C & 0x02000000) {
             fn_1_13ABA8(0x20000000);
@@ -2007,7 +1983,7 @@ void fn_3_E6F8(void) {
         rot = pool_rot1;
         slot_flags = (u8 *)&lbl_3_bss_7EE40 + 0x24;
         if (BIT(MEM(u32,slot_flags,state3->unk_15 * 0x2060),1))
-            rot.y = MEM(s16,SLOT(state3->unk_15),0x2a);
+            rot.y = lbl_3_bss_7EE40.unk_20[state3->unk_15].unk_8.y;
         camera_update_state(&lbl_3_bss_9F640);
         lbl_8006DCA4();
         mathutil_mtxA_rotate_x(STATE->unk_26);
@@ -2078,8 +2054,8 @@ void fn_3_E6F8(void) {
         rot_default = pool_rot2;
         lbl_8006DBAC(&matrix);
         fn_80072558();
-        if (BIT(lbl_3_bss_7EE40[state2->unk_15].flags,1))
-            rot_default.y = lbl_3_bss_7EE40[state2->unk_15].rotation;
+        if (BIT(lbl_3_bss_7EE40.unk_20[state2->unk_15].unk_4,1))
+            rot_default.y = lbl_3_bss_7EE40.unk_20[state2->unk_15].unk_8.y;
         rot3 = rot_default;
         b3 = pool_b3;
         a3 = pool_a3;
@@ -2248,10 +2224,10 @@ struct fn_3_F044_TextEntry {
     u8 pad7c[20]; const char *t0x90;
 };
 #define TEXT(off) ((const char *)(&lbl_3_data_318C.unk_0)[lbl_801A66B4 + (off) / 4])
-static inline Obj_3_bss_7EE40 *fn_3_F044_slot(u32 index) {
+static inline Obj_3_bss_7EE40_Elem20 *fn_3_F044_slot(u32 index) {
     u8 *slot = (u8 *)&lbl_3_bss_7EE40;
     slot += index * 0x2060;
-    return (Obj_3_bss_7EE40 *)slot;
+    return (Obj_3_bss_7EE40_Elem20 *)(slot + 0x20);
 }
 #define SLOT() fn_3_F044_slot(lbl_3_bss_7EDD8.unk_15)
 
@@ -2337,7 +2313,7 @@ void fn_3_F044(void) {
         fn_1_4A0D8(TEXT(0x60));
         fn_1_496FC(v2 + 481, F(0x1a4));
         fn_1_4955C(F(0x1a0), F(0x1a0));
-        if (SLOT()->unk_24 & 0x80000000)
+        if (SLOT()->unk_4 & 0x80000000)
             fn_1_4A0D8(TEXT(0x90));
         else
             fn_1_4A0D8(TEXT(0x78));
@@ -2359,7 +2335,7 @@ void fn_3_F044(void) {
         fn_1_496FC(v2 + 150, F(0x1b8));
         fn_1_4A0D8(TEXT(0x60));
         fn_1_496FC(v2 + 500, F(0x1b4));
-        if (SLOT()->unk_24 & 0x80000000)
+        if (SLOT()->unk_4 & 0x80000000)
             fn_1_4A0D8(TEXT(0x90));
         else
             fn_1_4A0D8(TEXT(0x78));
@@ -2431,11 +2407,6 @@ extern u8 lbl_3_bss_87040[33216];
 extern u32 fn_1_4AEC0(u32);
 extern void fn_1_4A0D8(const char *);
 
-struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 struct GXLightObj {
     u32 dummy[16];
@@ -2779,15 +2750,6 @@ __declspec(section ".fzgxpool") static void fzgx_pool_prime7(void) {
 }
 #pragma section code_type ".text"
 
-struct InputEntry { u16 unk_0; u8 pad_2[6]; u16 unk_8; u16 unk_A; u8 pad_C[8]; };
-struct InputState {
- union {
-  struct { u8 pad8[8]; struct InputEntry unk_8[1]; };
-  struct { u8 pad10[0x10]; struct InputEntry unk_10[1]; };
-  struct { u8 pad12[0x12]; struct InputEntry unk_12[1]; };
- };
-};
-
 /* Three halfwords copied as one block (retail moves them with lwz/lhz). */
 typedef struct { s16 v[3]; } PasteTri;
 /* Six words copied as one block. */
@@ -2870,16 +2832,7 @@ typedef struct {
 
 #include "game/pad.h"
 
-/* lbl_1_bss_9F8: one 0x14-byte button record per pad */
-struct fn_3_FD30_Pad {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    u16 unk_8;
-    u8 pad_A[0x6];
-    u16 unk_10;
-    u16 unk_12;
-};
-extern struct fn_3_FD30_Pad lbl_1_bss_9F8[4];
+extern GamePad lbl_1_bss_9F8[4];
 extern PasteSlot lbl_3_bss_7EE40;
 extern u32 lbl_3_rodata_288[60];
 
@@ -2962,13 +2915,13 @@ void fn_3_FD30(void) {
     c = (const EditorConsts *)lbl_3_rodata_288;
     lbl_3_bss_9F665__fzgx_offset_3 += (0.00999999978f);
 
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 4)) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 4)) {
         lbl_3_bss_7EDD8.unk_10 = lbl_3_bss_7EDD8.unk_C;
         lbl_3_bss_7EDD8.unk_C = 0x1000000;
         lbl_3_bss_9F665__fzgx_offset_7 = lbl_3_bss_9F640;
     }
 
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_10, 0)) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.analog, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.buttons, 0)) {
         sel = (u8)(lbl_3_bss_7EDD8.unk_15);
         next = sel - 1;
         lbl_3_bss_7EDD8.unk_15 = CLAMP(next, 0, 3);
@@ -2978,7 +2931,7 @@ void fn_3_FD30(void) {
         }
     }
 
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_10, 1)) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.analog, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.buttons, 1)) {
         sel = (u8)(lbl_3_bss_7EDD8.unk_15);
         next = sel + 1;
         lbl_3_bss_7EDD8.unk_15 = CLAMP(next, 0, 3);
@@ -2994,7 +2947,7 @@ void fn_3_FD30(void) {
         lbl_3_bss_7EDD8.unk_1C = lbl_3_bss_7EE40.e[lbl_3_bss_7EDD8.unk_15].unk_0;
     }
 
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8)) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 8)) {
         fn_1_A2D84(0xA9010100);
         fn_80008BEC(&lbl_3_bss_87040, 0, 0x8180);
         idx = lbl_3_bss_7EDD8.unk_15;
@@ -3013,14 +2966,14 @@ void fn_3_FD30(void) {
         }
     }
 
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 11) && fn_3_11930() != 0) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 11) && fn_3_11930() != 0) {
         fn_1_A2D84(0xA9010200);
         lbl_3_bss_7EDD8.unk_C = 0x400000;
         lbl_3_bss_9F690__fzgx_offset_24 = 1;
         lbl_3_bss_7EDCC__fzgx_offset_A = 1;
     }
 
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 9)) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 9)) {
         fn_1_A2D84(0xA9010200);
         lbl_3_bss_7EDD8.unk_C = 0x400000;
         lbl_3_bss_9F690__fzgx_offset_24 = 1;
@@ -3031,7 +2984,7 @@ void fn_3_FD30(void) {
         }
     }
 
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 10)) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 10)) {
         if (lbl_3_bss_7EE40.e[lbl_3_bss_7EDD8.unk_15].flags & 0x80000000) {
             if ((lbl_3_bss_7EDD8.unk_10 & 0x20000000) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
                 lbl_3_bss_7EE40.unk_7 = count_used(&lbl_3_bss_7EE40);
@@ -3053,16 +3006,6 @@ void fn_3_FD30(void) {
 /* fzgx:begin fn_3_10260 noprologue */
 #include "ppc_intrinsics.h"
 #include "types.h"
-
-/* lbl_1_bss_9F8: one 0x14-byte button record per pad */
-typedef struct {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    u16 unk_8;
-    u8 pad_A[0x6];
-    u16 unk_10;
-    u16 unk_12;
-} PadButtons;
 
 typedef struct {
     u8 pad_0[0x328];
@@ -3108,7 +3051,8 @@ typedef struct {
     u8 pad_38[0x2028];
 } Obj_3_bss_87040_Part;
 
-extern PadButtons lbl_1_bss_9F8[4];
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 extern Obj_3_bss_7EE40 lbl_3_bss_7EE40;
 extern Obj_3_bss_87040_Part lbl_3_bss_87040[];
 
@@ -3137,26 +3081,26 @@ static void fzgx_bss_layout(void) {
 void fn_3_10260(void) {
     u32 index;
 
-    if ((lbl_1_bss_9F8[fzgx_obj_lbl_3_bss_7EDD8.unk_14].unk_8 >> 4) & 1) {
+    if ((lbl_1_bss_9F8[fzgx_obj_lbl_3_bss_7EDD8.unk_14].pressed.buttons >> 4) & 1) {
         fzgx_obj_lbl_3_bss_7EDD8.unk_10 = fzgx_obj_lbl_3_bss_7EDD8.unk_C;
         fzgx_obj_lbl_3_bss_7EDD8.unk_C = 0x01000000;
     }
     /* step unk_1C down or up, wrapping at lbl_3_bss_7EE40.unk_8 */
-    if (((lbl_1_bss_9F8[index = fzgx_obj_lbl_3_bss_7EDD8.unk_14].unk_10 >> 3) & 1) ||
-        ((lbl_1_bss_9F8[index].unk_12 >> 3) & 1)) {
+    if (((lbl_1_bss_9F8[index = fzgx_obj_lbl_3_bss_7EDD8.unk_14].repeat.buttons >> 3) & 1) ||
+        ((lbl_1_bss_9F8[index].repeat.analog >> 3) & 1)) {
         fzgx_obj_lbl_3_bss_7EDD8.unk_1C = (fzgx_obj_lbl_3_bss_7EDD8.unk_1C - 1 + lbl_3_bss_7EE40.unk_8) %
                                           lbl_3_bss_7EE40.unk_8;
         fn_1_A2D84(0xA9010000);
     }
-    if (((lbl_1_bss_9F8[index = fzgx_obj_lbl_3_bss_7EDD8.unk_14].unk_10 >> 2) & 1) ||
-        ((lbl_1_bss_9F8[index].unk_12 >> 2) & 1)) {
+    if (((lbl_1_bss_9F8[index = fzgx_obj_lbl_3_bss_7EDD8.unk_14].repeat.buttons >> 2) & 1) ||
+        ((lbl_1_bss_9F8[index].repeat.analog >> 2) & 1)) {
         fzgx_obj_lbl_3_bss_7EDD8.unk_1C = (fzgx_obj_lbl_3_bss_7EDD8.unk_1C + 1) % lbl_3_bss_7EE40.unk_8;
         fn_1_A2D84(0xA9010000);
     }
     fzgx_obj_lbl_3_bss_7EDD8.unk_1C = fzgx_obj_lbl_3_bss_7EDD8.unk_1C > lbl_3_bss_7EE40.unk_8 - 1 ? 0
                                       : fzgx_obj_lbl_3_bss_7EDD8.unk_1C < 0 ? lbl_3_bss_7EE40.unk_8 - 1
                                                                              : fzgx_obj_lbl_3_bss_7EDD8.unk_1C;
-    if ((lbl_1_bss_9F8[fzgx_obj_lbl_3_bss_7EDD8.unk_14].unk_8 >> 8) & 1) {
+    if ((lbl_1_bss_9F8[fzgx_obj_lbl_3_bss_7EDD8.unk_14].pressed.buttons >> 8) & 1) {
         fn_1_A2D84(0xA9010100);
         fzgx_obj_lbl_3_bss_7EDD8.unk_C = 0x08000000;
         /* retail tests the flag with a register rotate, as fn_3_106FC does */
@@ -3172,31 +3116,14 @@ void fn_3_10260(void) {
                        &lbl_3_bss_87040[fzgx_obj_lbl_3_bss_7EDD8.unk_15].unk_34);
         }
     }
-    if ((lbl_1_bss_9F8[fzgx_obj_lbl_3_bss_7EDD8.unk_14].unk_8 >> 9) & 1) {
+    if ((lbl_1_bss_9F8[fzgx_obj_lbl_3_bss_7EDD8.unk_14].pressed.buttons >> 9) & 1) {
         fn_1_A2D84(0xA9010200);
         fzgx_obj_lbl_3_bss_7EDD8.unk_C = 0x40000000;
     }
 }
 /* fzgx:end fn_3_10260 */
 
-/* fzgx:begin fn_3_104C4 noprologue */
-#include "types.h"
-#include "rel/customize/emb_paste_editor.h"
-
-#include "game/pad.h"
-
-/* lbl_1_bss_9F8: one 0x14-byte button record per pad */
-struct fn_3_104C4_Pad {
- u16 unk_0;
- u8 pad_2[0x6];
- u16 unk_8;
- u8 pad_A[0x6];
- u16 unk_10;
- u16 unk_12;
-};
-extern struct fn_3_104C4_Pad lbl_1_bss_9F8[4];
-extern void fn_1_A2D84(u32);
-extern void fn_80008BEC(void *, int, u32);
+/* fzgx:begin fn_3_104C4 */
 static inline void finish(Obj_3_bss_7EDD8 *q, u32 state) {
  q->unk_10 = q->unk_C;
  q->unk_C = state;
@@ -3206,27 +3133,27 @@ void fn_3_104C4(void) {
  u32 index;
  u8 *slot;
  u32 state;
- if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_10, 0)) {
+ if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.analog, 0) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.buttons, 0)) {
   if ((s32)lbl_3_bss_7EDD8.unk_18 == 0) fn_1_A2D84(0xA9010000);
   lbl_3_bss_7EDD8.unk_18 = 1;
  }
- if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_10, 1)) {
+ if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.analog, 1) || PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.buttons, 1)) {
   if ((s32)lbl_3_bss_7EDD8.unk_18 == 1) fn_1_A2D84(0xA9010000);
   lbl_3_bss_7EDD8.unk_18 = 0;
  }
- if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 9) || (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8) && (s32)lbl_3_bss_7EDD8.unk_18 == 0)) {
-  if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8))
+ if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 9) || (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 8) && (s32)lbl_3_bss_7EDD8.unk_18 == 0)) {
+  if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 8))
    fn_1_A2D84(0xA9010100);
   else fn_1_A2D84(0xA9010200);
   lbl_3_bss_7EDD8.unk_18 = 0;
   lbl_3_bss_7EDD8.unk_C = 0x40000000;
  }
- if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
+ if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 8) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
   fn_1_A2D84(0xA9010100);
   slot = (u8 *)&lbl_3_bss_7EE40;
   index = lbl_3_bss_7EDD8.unk_15;
   slot += index * 0x2060;
-  if (((Obj_3_bss_7EE40 *)slot)->unk_24 & 0x80000000)
+  if (((Obj_3_bss_7EE40_Elem20 *)(slot + 0x20))->unk_4 & 0x80000000)
    *((u32 *)&lbl_3_bss_7EDD8.unk_2C + index) = 1;
   fn_80008BEC((u8 *)&lbl_3_bss_7EE40 + lbl_3_bss_7EDD8.unk_15 * 0x2060 + 0x20, 0, 0x2060);
   fn_80008BEC((u8 *)&lbl_3_bss_87040 + lbl_3_bss_7EDD8.unk_15 * 0x2060 + 0x20, 0, 0x2060);
@@ -3557,19 +3484,7 @@ void fn_3_106FC(void) {
 #pragma opt_propagation reset
 /* fzgx:end fn_3_106FC */
 
-/* fzgx:begin fn_3_10B68 noprologue */
-#include "types.h"
-#include "game/pad.h"
-
-/* lbl_1_bss_9F8: one 0x14-byte button record per pad */
-struct fn_3_10B68_Pad {
-    u16 unk_0;
-    u8 pad_2[0x6];
-    u16 unk_8;
-    u8 pad_A[0x6];
-    u16 unk_10;
-    u16 unk_12;
-};
+/* fzgx:begin fn_3_10B68 */
 struct fn_3_10B68_lbl_3_bss_7EDD8 {
     u8 pad_0[0x14];
     u8 unk_14;
@@ -3580,27 +3495,24 @@ struct fn_3_10B68_lbl_3_bss_7EDD8 {
     u32 unk_2C[4];
 };
 
-extern struct fn_3_10B68_Pad lbl_1_bss_9F8[4];
-extern struct fn_3_10B68_lbl_3_bss_7EDD8 lbl_3_bss_7EDD8;
-extern void fn_1_A2D84(u32);
 
 void fn_3_10B68(void) {
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 0)) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.analog, 0)) {
         lbl_3_bss_7EDD8.unk_18 = 1;
         fn_1_A2D84(0xA9010000);
     }
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_12, 1)) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.analog, 1)) {
         lbl_3_bss_7EDD8.unk_18 = 0;
         fn_1_A2D84(0xA9010000);
     }
-    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 9) || (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8) && (s32)lbl_3_bss_7EDD8.unk_18 == 0)) {
-        if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8)) {
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 9) || (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 8) && (s32)lbl_3_bss_7EDD8.unk_18 == 0)) {
+        if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 8)) {
             fn_1_A2D84(0xA9010100);
         } else {
             fn_1_A2D84(0xA9010200);
         }
         lbl_3_bss_7EDD8.unk_2C[lbl_3_bss_7EDD8.unk_15] = 0;
-    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].unk_8, 8) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
+    } else if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].pressed.buttons, 8) && (s32)lbl_3_bss_7EDD8.unk_18 != 0) {
         fn_1_A2D84(0xA9010100);
     }
 }
@@ -3678,15 +3590,8 @@ typedef struct {
     u8 pad_52[0x16];
 } EditorState;
 
-typedef struct { u16 unk_0; u8 pad_2[0x12]; } InputEntry;
-typedef struct {
-    union {
-        InputEntry unk_0[1];
-        struct { u8 pad8[8]; InputEntry unk_8[1]; };
-    };
-} InputState;
-
-extern InputState lbl_1_bss_9F8;
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 extern PasteSlot lbl_3_bss_7EE40;
 extern PasteSlot lbl_3_bss_87040;
 extern void lbl_8006D5A4(Vec *a, Vec *b, Vec *out, f32 t);
@@ -3854,7 +3759,7 @@ void fn_3_10CB8(void) {
         return;
     }
 
-    if ((lbl_1_bss_9F8.unk_8[STATE.unk_14].unk_0 >> 4) & 1) {
+    if ((lbl_1_bss_9F8[STATE.unk_14].pressed.buttons >> 4) & 1) {
         BLEND = 0.0f;
         STATE.unk_10 = STATE.unk_C;
         STATE.unk_C = 0x1000000;
@@ -3864,7 +3769,7 @@ void fn_3_10CB8(void) {
     }
 
     fn_3_11A38();
-    if ((lbl_1_bss_9F8.unk_8[STATE.unk_14].unk_0 >> 8) & 1) {
+    if ((lbl_1_bss_9F8[STATE.unk_14].pressed.buttons >> 8) & 1) {
         fn_1_A2D84(0xA9010100);
         if (active) {
             fn_80008BEC(cur, 0, 0x2060);
@@ -3876,7 +3781,7 @@ void fn_3_10CB8(void) {
         }
     }
 
-    if ((lbl_1_bss_9F8.unk_8[STATE.unk_14].unk_0 >> 9) & 1) {
+    if ((lbl_1_bss_9F8[STATE.unk_14].pressed.buttons >> 9) & 1) {
         PasteEntry *saved = &fzgx_obj_lbl_3_bss_7EDC0.unk_0[STATE.unk_46].unk_20[STATE.unk_15];
         fn_1_A2D84(0xA9010200);
         if (active) {
@@ -3908,11 +3813,11 @@ void fn_3_10CB8(void) {
         step = 0.0f;
         held = s->unk_50;
         dir = 0;
-        if ((lbl_1_bss_9F8.unk_0[STATE.unk_14].unk_0 >> 10) & 1) {
+        if ((lbl_1_bss_9F8[STATE.unk_14].held.buttons >> 10) & 1) {
             dir = 1;
         }
         /* Retail reloads the input selector. */
-        if ((lbl_1_bss_9F8.unk_0[*(u8 *)&STATE.unk_14].unk_0 >> 11) & 1) {
+        if ((lbl_1_bss_9F8[*(u8 *)&STATE.unk_14].held.buttons >> 11) & 1) {
             dir = -1;
         }
         if (dir) {
@@ -3989,7 +3894,8 @@ typedef struct {
     s16 unk_6;
 } PadSelect;
 
-extern PadInput lbl_1_bss_9F8[];
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 extern PadSelect lbl_3_bss_F0;
 extern PasteSlot lbl_3_bss_7EE40;
 extern PasteSlot lbl_3_bss_87040;
@@ -4112,15 +4018,15 @@ void fn_3_113AC(void) {
             lbl_3_bss_7EDD8.unk_C |= 0x800000;
             return;
         }
-        if ((lbl_1_bss_9F8[idx].unk_10 & 1) || (lbl_1_bss_9F8[idx].unk_12 & 1)) {
+        if ((lbl_1_bss_9F8[idx].repeat.buttons & 1) || (lbl_1_bss_9F8[idx].repeat.analog & 1)) {
             lbl_3_bss_9F690__fzgx_offset_24 = 0;
             fn_1_A2D84(0xA9011300);
         }
-        if (((lbl_1_bss_9F8[idx].unk_10 >> 1) & 1) || ((lbl_1_bss_9F8[idx].unk_12 >> 1) & 1)) {
+        if (((lbl_1_bss_9F8[idx].repeat.buttons >> 1) & 1) || ((lbl_1_bss_9F8[idx].repeat.analog >> 1) & 1)) {
             lbl_3_bss_9F690__fzgx_offset_24 = 1;
             fn_1_A2D84(0xA9011300);
         }
-        btn = &lbl_1_bss_9F8[idx].unk_8;
+        btn = &lbl_1_bss_9F8[idx].pressed.buttons;
         if ((*btn >> 9) & 1) {
             lbl_3_bss_9F690__fzgx_offset_24 = 1;
         }
@@ -4204,15 +4110,14 @@ void fn_3_1180C(void) {
         fn_1_4A00(0, 0xf, (void *)lbl_3_bss_7EDD8.unk_4);
     } else if (lbl_3_bss_7EDD8.unk_24 == 0) {
         fn_1_FDFF4();
-        /* WARNING: compiler-diff device, not original code: s16 view: the generated header declares lbl_3_data_1A40 u16, retail loads it with lha (header type debt) */
-        if ((*(s16 (*)[2])&lbl_3_data_1A40)[0] != -1) {
+        if (lbl_3_data_1A40 != -1) {
             fn_1_435C(lbl_3_bss_7EDD8.unk_4);
             fn_1_426C(lbl_3_bss_7EDD8.unk_A);
             lbl_3_bss_7EDD8.unk_A = -1;
-            lbl_1_bss_96A = (*(s16 (*)[2])&lbl_3_data_1A40)[0];
-            (*(s16 (*)[2])&lbl_3_data_1A40)[0] = -1;
+            lbl_1_bss_96A = lbl_3_data_1A40;
+            lbl_3_data_1A40 = -1;
         } else {
-            (*(s16 (*)[2])&lbl_3_data_1A40)[0] = 0x5f;
+            lbl_3_data_1A40 = 0x5f;
         }
     }
 }
@@ -4229,7 +4134,7 @@ void fn_3_118BC(void) {
 
     fn_3_11A38();
     /* lbl_1_bss_9F8 is four 0x14-byte pad records; step over the button words (10 u16 per record). */
-    p = &lbl_1_bss_9F8.unk_8;
+    p = &lbl_1_bss_9F8[0].pressed.buttons;
     if (PAD_BIT(p[lbl_3_bss_7EDD8.unk_14 * 10], 4) || PAD_BIT(p[lbl_3_bss_7EDD8.unk_14 * 10], 9)) {
         fn_1_A2D84(0xa9010200);
         lbl_3_bss_7EDD8.unk_C = lbl_3_bss_7EDD8.unk_10;
@@ -4239,18 +4144,11 @@ void fn_3_118BC(void) {
 /* fzgx:end fn_3_118BC */
 
 /* fzgx:begin fn_3_11930 */
-struct fn_3_11930_PasteEntry {
-    u8 pad[0x2c];
-    int active;
-};
-
 int fn_3_11930(void) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
-        /* WARNING: compiler-diff device, not original code: pointer view of lbl_3_bss_7EDD8+0x2C as an array (header has four separate u32 fields; type debt) */
-        struct fn_3_11930_PasteEntry *entry = (struct fn_3_11930_PasteEntry *)(((u8 *)(*(u16 (*)[52])&lbl_3_bss_7EDD8)) + i * 4);
-        if (entry->active != 0) {
+        if (lbl_3_bss_7EDD8.unk_2C[i] != 0) {
             return 1;
         }
     }
@@ -4260,10 +4158,10 @@ int fn_3_11930(void) {
 
 /* fzgx:begin fn_3_11974 */
 void fn_3_11974(void) {
-    lbl_3_bss_7EDD8.unk_2C = 0;
-    lbl_3_bss_7EDD8.unk_30 = 0;
-    lbl_3_bss_7EDD8.unk_34 = 0;
-    lbl_3_bss_7EDD8.unk_38 = 0;
+    lbl_3_bss_7EDD8.unk_2C[0] = 0;
+    lbl_3_bss_7EDD8.unk_2C[1] = 0;
+    lbl_3_bss_7EDD8.unk_2C[2] = 0;
+    lbl_3_bss_7EDD8.unk_2C[3] = 0;
 }
 /* fzgx:end fn_3_11974 */
 
@@ -4777,7 +4675,7 @@ static u8 fzgx_pool_lbl_3_bss_9F664[0x2C];
 static Camera2 lbl_3_bss_9F690;
 
 extern u32 lbl_3_rodata_288[60];
-extern u16 lbl_3_data_1A40;
+extern s16 lbl_3_data_1A40;
 extern u32 lbl_801A6410[];
 extern u32 lbl_801A66B4[];
 extern void fn_3_E6F8(void);
@@ -5268,15 +5166,6 @@ void fn_3_12910(void) {
 /* fzgx:end fn_3_12910 */
 
 /* fzgx:begin fn_3_12B14 */
-struct fn_3_12B14_InputEntry { u16 unk_0; u8 pad_2[0x12]; };
-
-struct fn_3_12B14_InputState {
- union {
-  struct { u8 pad8[8]; struct fn_3_12B14_InputEntry unk_8[1]; };
-  struct { u8 pad10[0x10]; struct fn_3_12B14_InputEntry unk_10[1]; };
-  struct { u8 pad12[0x12]; struct fn_3_12B14_InputEntry unk_12[1]; };
- };
-};
 
 
 

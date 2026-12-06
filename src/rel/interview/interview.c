@@ -2195,10 +2195,19 @@ static inline s16 fn_17_2938_entry(s32 kind, s16 row, s16 col, s16 i) {
     }
 }
 
+static inline void fn_17_2938_reset_colors(s32 kind, fn_17_2938_Color color) {
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        lbl_17_bss_FA__fzgx_offset_1E[i] = color;
+        if (fn_17_2938_entry(kind, lbl_17_bss_FA__fzgx_offset_6, lbl_17_bss_D8__fzgx_offset_20, i) > 0) {
+            lbl_17_bss_FA__fzgx_offset_A++;
+        }
+    }
+}
+
 void fn_17_2938(void) {
     fn_17_2938_Mode *mode;
-    /* WARNING: compiler-diff device, not original code: one-field counter carrier; retail copies i from the stored zero (mr r6,r4); plain s16 62 lines, s32/int 268, chained zero 66 */
-    struct { s16 value; } i;  /* a one-member struct keeps the counter in retail's registers; a plain s16 does not */
     s32 kind;
     void *p;
 
@@ -2218,12 +2227,7 @@ void fn_17_2938(void) {
             fn_17_2938_Color color = {0x80, 0x80, 0x80, 0x00};
 
             kind = (u8)(mode->unk_4);  /* the cast on the u8 field changes register allocation; it is needed */
-            for (i.value = 0; i.value < 4; i.value++) {
-                lbl_17_bss_FA__fzgx_offset_1E[i.value] = color;
-                if (fn_17_2938_entry(kind, lbl_17_bss_FA__fzgx_offset_6, lbl_17_bss_D8__fzgx_offset_20, i.value) > 0) {
-                    lbl_17_bss_FA__fzgx_offset_A++;
-                }
-            }
+            fn_17_2938_reset_colors(kind, color);
         }
         fn_1_154F1C();
         if (fzgx_obj_lbl_17_bss_60.unk_10 != NULL) {
@@ -114703,7 +114707,7 @@ void fn_17_50F0(void) {
     if (lbl_17_bss_FA__fzgx_offset_4A > -1) {
         lbl_17_bss_FA__fzgx_offset_4A--;
     }
-    if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+    if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
         ADXT_Stop(lbl_1_bss_6EAD0[0][1]);
         switch (lbl_17_bss_FA__fzgx_offset_3A - 2) {
         case 2:
@@ -114767,7 +114771,7 @@ void fn_17_50F0(void) {
             break;
         }
     }
-    if ((lbl_1_bss_9F8.unk_8 >> 9) & 1) {
+    if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
         fn_17_71C0(&lbl_17_bss_60);
     }
     if (lbl_17_bss_FA__fzgx_offset_4A == 0) {
@@ -145781,9 +145785,6 @@ void fn_17_8E68(s16 arg0, s16 arg1) {
 #include "rel/interview/interview.h"
 #include "font.h"
 
-typedef struct {
-    u8 r, g, b, a;
-} fn_17_8F84_Color;
 
 extern void fn_1_49410(void);
 extern void fn_1_495B0(u32);
@@ -145898,8 +145899,8 @@ void fn_17_8F84(void) {
     packet.scale_x = 640 / fn_1_48690(packet.image);
     packet.scale_y = 150 / fn_1_486C4(packet.image);
     {
-        fn_17_8F84_Color color = {0x9B, 0x00, 0x00, 0xFF};
-        *(fn_17_8F84_Color *)packet.color = color;
+        GXColor color = {0x9B, 0x00, 0x00, 0xFF};
+        packet.color = color;
     }
     fn_1_4F734(&packet);
 
@@ -145910,8 +145911,8 @@ void fn_17_8F84(void) {
     packet.z = 4.0f;
     packet.flags = 5;
     {
-        fn_17_8F84_Color color = {0x6E, 0x00, 0x00, 0xFF};
-        *(fn_17_8F84_Color *)packet.color = color;
+        GXColor color = {0x6E, 0x00, 0x00, 0xFF};
+        packet.color = color;
     }
     fn_1_4F734(&packet);
 
@@ -145957,8 +145958,8 @@ void fn_17_8F84(void) {
     packet.scale_y = 3.0f;
     packet.flags = 5;
     {
-        fn_17_8F84_Color color = {0x6E, 0x00, 0x00, 0xFF};
-        *(fn_17_8F84_Color *)packet.color = color;
+        GXColor color = {0x6E, 0x00, 0x00, 0xFF};
+        packet.color = color;
     }
     fn_1_4F734(&packet);
 }

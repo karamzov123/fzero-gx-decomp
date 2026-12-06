@@ -83,18 +83,7 @@ extern void mathutil_mtxA_rotate_y(s32 angle);
 extern char *strstr(char *, const char *);
 
 /* one pad's button words */
-typedef struct PadInput {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[4];
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[4];
-    u16 unk_10;
-    u16 unk_12;
-} PadInput;
-
-extern PadInput lbl_1_bss_9F8[4];
+extern GamePad lbl_1_bss_9F8[4];
 extern char *lbl_1_data_1F318[];
 
 extern void fn_1_495C8(u8);
@@ -370,7 +359,7 @@ void fn_1_7C7CC(CarTest *test) {
                    "\x82\xb1\x82\xa6\x82\xbf\x82\xe1\x82\xa2\x82\xdc\x82\xb5\x82\xbd\x81\x49\n");
         return;
     }
-    if ((lbl_1_bss_9F8[1].unk_0 >> 11) & 1) {
+    if ((lbl_1_bss_9F8[1].held.buttons >> 11) & 1) {
         s8 lod;
         u8 level;
 
@@ -459,11 +448,11 @@ void fn_1_7C7CC(CarTest *test) {
         fn_1_4AE0C("\n[MoveLight]\n");
         fn_1_4AE0C("Pad2 C-STICK,L,R\n");
         fn_1_4955C(1.0f, 1.0f);
-        if ((lbl_1_bss_9F8[1].unk_2 >> 3) & 1) {
+        if ((lbl_1_bss_9F8[1].held.analog >> 3) & 1) {
             CarModelInfo *info = test->cars[test->car].lods[test->lod].info;
             disp_model_info(test, info);
         }
-        if ((lbl_1_bss_9F8[1].unk_2 >> 2) & 1) {
+        if ((lbl_1_bss_9F8[1].held.analog >> 2) & 1) {
             CarTexList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
             disp_tex_info(tex);
         }
@@ -558,11 +547,11 @@ void fn_1_7C7CC(CarTest *test) {
         fn_1_4AE0C("TexSize:%7d\n", fn_80077D40(tex));
         fn_1_4AE0C("VtxNum :%7d\n", fn_80077BD4(info));
         fn_1_4955C(1.0f, 1.0f);
-        if ((lbl_1_bss_9F8[1].unk_2 >> 3) & 1) {
+        if ((lbl_1_bss_9F8[1].held.analog >> 3) & 1) {
             CarModelInfo *info = test->cars[test->car].lods[test->lod].info;
             disp_model_info(test, info);
         }
-        if ((lbl_1_bss_9F8[1].unk_2 >> 2) & 1) {
+        if ((lbl_1_bss_9F8[1].held.analog >> 2) & 1) {
             CarTexList *tex = test->cars[test->car].tex[test->cars[test->car].cv % 4];
             disp_tex_info(tex);
         }
@@ -688,9 +677,9 @@ typedef struct {
 } Fn1_7D6B8Info;
 
 /* Halfword fields not yet named in car_test.h. */
-#define INPUT_14 (lbl_1_bss_9F8[1].unk_0)
-#define INPUT_24 (lbl_1_bss_9F8[1].unk_10)
-#define INPUT_26 (lbl_1_bss_9F8[1].unk_12)
+#define INPUT_14 (lbl_1_bss_9F8[1].held.buttons)
+#define INPUT_24 (lbl_1_bss_9F8[1].repeat.buttons)
+#define INPUT_26 (lbl_1_bss_9F8[1].repeat.analog)
 
 /* saturate a u8 channel at 0xFF after a signed step */
 #define CLAMP_U8(x) (((x) > 0xFFU) ? 0xFF : (x))
@@ -766,10 +755,10 @@ void fn_1_7D6B8(Fn1_7D6B8Arg *arg0) {
         temp_r0 = *((u8 *)(arg0) + 6);
         switch ((s8) temp_r0) {                     /* switch 1; irregular */
         case 0:                                     /* switch 1 */
-            if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 3) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 3)) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 3)) {
                 var_r4 = -1;
             }
-            if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 2) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 2)) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 2)) {
                 var_r4 += 1;
             }
             (*((u8 *)(arg0) + 4)) = ((*((u8 *)(arg0) + 4)) + var_r4);
@@ -779,16 +768,16 @@ void fn_1_7D6B8(Fn1_7D6B8Arg *arg0) {
             if ((s8) (*((u8 *)(arg0) + 4)) > 4) {
                 (*((u8 *)(arg0) + 4)) = 1U;
             }
-            if ((lbl_1_bss_9F8[0].unk_8 >> 8U) & 1) {
+            if ((lbl_1_bss_9F8[0].pressed.buttons >> 8U) & 1) {
                 (*((u8 *)(arg0) + 6)) = (*((u8 *)(arg0) + 4));
                 return;
             }
             break;
         case 1:                                     /* switch 1 */
-            if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 0)) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 0)) {
                 var_r4 = -1;
             }
-            if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 1)) {
                 var_r4 += 1;
             }
             (*((u8 *)(arg0) + 7)) = ((*((u8 *)(arg0) + 7)) + var_r4);
@@ -822,10 +811,10 @@ void fn_1_7D6B8(Fn1_7D6B8Arg *arg0) {
                     (*((u8 *)(temp_r9) + 37)) = var_r6_2;
                 }
             }
-            if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 3) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 3)) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 3)) {
                 var_r5 = -1;
             }
-            if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 2) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 2)) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 2)) {
                 var_r5 += 1;
             }
             (*((u8 *)(arg0) + 8)) = ((*((u8 *)(arg0) + 8)) + var_r5);
@@ -845,12 +834,12 @@ void fn_1_7D6B8(Fn1_7D6B8Arg *arg0) {
             }
             temp_r3 = *((u8 *)(arg0) + 8);
             shift_idx = (s8) temp_r3;
-            if ((shift_idx != temp_r0_2) && ((lbl_1_bss_9F8[0].unk_8 >> 0xBU) & 1)) {
+            if ((shift_idx != temp_r0_2) && ((lbl_1_bss_9F8[0].pressed.buttons >> 0xBU) & 1)) {
                 temp_r5 = arg0->field_c;
                 temp_r4 = (s8) (*((u8 *)(arg0) + 7)) * 4;
                 (*(s32 *)(((temp_r5 + temp_r4)))) ^= (1 << shift_idx);
             }
-            if ((lbl_1_bss_9F8[0].unk_8 >> 0xAU) & 1) {
+            if ((lbl_1_bss_9F8[0].pressed.buttons >> 0xAU) & 1) {
                 temp_r3_2 = (s32 *)((arg0->field_c) + ((s8) (*((u8 *)(arg0) + 7)) * 4));
                 if ((*temp_r3_2) & 0x80000000) {
                     memset(temp_r3_2, (0), (4U));
@@ -858,10 +847,10 @@ void fn_1_7D6B8(Fn1_7D6B8Arg *arg0) {
                     memset(temp_r3_2, (-1), (4U));
                 }
             }
-            if ((lbl_1_bss_9F8[0].unk_8 >> 8U) & 1) {
+            if ((lbl_1_bss_9F8[0].pressed.buttons >> 8U) & 1) {
                 (*((u8 *)(arg0) + 6)) = 2U;
             }
-            if ((lbl_1_bss_9F8[0].unk_8 >> 9U) & 1) {
+            if ((lbl_1_bss_9F8[0].pressed.buttons >> 9U) & 1) {
                 (*((u8 *)(arg0) + 6)) = 0U;
                 (*((u8 *)(arg0) + 5)) = 0U;
             }
@@ -875,9 +864,9 @@ void fn_1_7D6B8(Fn1_7D6B8Arg *arg0) {
                 } else if (PAD_BIT(INPUT_26, 0)) {
                     var_r4_2 = -1;
                 }
-            } else if (PAD_BIT(lbl_1_bss_9F8[0].unk_12, 6) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 5)) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 6) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 5)) {
                 var_r4_2 = 1;
-            } else if (PAD_BIT(lbl_1_bss_9F8[0].unk_12, 7) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 4)) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 7) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 4)) {
                 var_r4_2 = -1;
             }
             if (var_r4_2 != 0) {
@@ -904,7 +893,7 @@ void fn_1_7D6B8(Fn1_7D6B8Arg *arg0) {
             }
             break;
         case 2:                                     /* switch 1 */
-            if ((lbl_1_bss_9F8[0].unk_8 >> 9U) & 1) {
+            if ((lbl_1_bss_9F8[0].pressed.buttons >> 9U) & 1) {
                 (*((u8 *)(arg0) + 6)) = 1U;
             }
             if (PAD_BIT(INPUT_24, 3)) {
@@ -963,16 +952,16 @@ void fn_1_7D6B8(Fn1_7D6B8Arg *arg0) {
             }
             break;
         case 4:                                     /* switch 1 */
-            if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 3) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 3)) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 3)) {
                 var_r4 = -1;
             }
-            if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 2) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 2)) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 2)) {
                 var_r4 += 1;
             }
-            if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 0)) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 0)) {
                 var_r5 = -1;
             }
-            if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 1)) {
                 var_r5 += 1;
             }
             (*((u8 *)(arg0) + 5)) = ((*((u8 *)(arg0) + 5)) + var_r4);
@@ -1013,30 +1002,30 @@ void fn_1_7D6B8(Fn1_7D6B8Arg *arg0) {
                 (*((u8 *)(temp_r3_12) + 3)) = CLAMP_U8(temp_r4_18);
                 break;
             }
-            if ((lbl_1_bss_9F8[0].unk_8 >> 0xBU) & 1) {
+            if ((lbl_1_bss_9F8[0].pressed.buttons >> 0xBU) & 1) {
                 fn_800793D4((*(void **)((u8 *)(arg0) + 24)), (0), (4U));
             }
-            if ((lbl_1_bss_9F8[0].unk_8 >> 9U) & 1) {
+            if ((lbl_1_bss_9F8[0].pressed.buttons >> 9U) & 1) {
                 (*((u8 *)(arg0) + 6)) = 0U;
                 (*((u8 *)(arg0) + 5)) = 0U;
                 return;
             }
             break;
         case 3:                                     /* switch 1 */
-            if ((lbl_1_bss_9F8[0].unk_8 >> 9U) & 1) {
+            if ((lbl_1_bss_9F8[0].pressed.buttons >> 9U) & 1) {
                 (*((u8 *)(arg0) + 6)) = 0U;
                 (*((u8 *)(arg0) + 5)) = 0U;
             }
-            if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 3) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 3) || PAD_BIT(INPUT_24, 3) || PAD_BIT(INPUT_26, 3)) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 3) || PAD_BIT(INPUT_24, 3) || PAD_BIT(INPUT_26, 3)) {
                 var_r4 = -1;
             }
-            if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 2) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 2) || PAD_BIT(INPUT_24, 2) || PAD_BIT(INPUT_26, 2)) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 2) || PAD_BIT(INPUT_24, 2) || PAD_BIT(INPUT_26, 2)) {
                 var_r4 += 1;
             }
-            if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 0) || PAD_BIT(INPUT_24, 0) || PAD_BIT(INPUT_26, 0)) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 0) || PAD_BIT(INPUT_24, 0) || PAD_BIT(INPUT_26, 0)) {
                 var_r5 = -1;
             }
-            if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 1) || PAD_BIT(INPUT_24, 1) || PAD_BIT(INPUT_26, 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 1) || PAD_BIT(INPUT_24, 1) || PAD_BIT(INPUT_26, 1)) {
                 var_r5 += 1;
             }
             (*((u8 *)(arg0) + 5)) = ((*((u8 *)(arg0) + 5)) + var_r4);
@@ -1106,28 +1095,28 @@ void fn_1_7E1DC(void) {
     if (test->flags & 0x40000000) {
         return;
     }
-    if ((lbl_1_bss_9F8[1].unk_2 >> 4) & 1) {
+    if ((lbl_1_bss_9F8[1].held.analog >> 4) & 1) {
         lbl_1_bss_6D7E8->lights->rot_x += DEG_TO_S16(1);
     }
-    if ((lbl_1_bss_9F8[1].unk_2 >> 5) & 1) {
+    if ((lbl_1_bss_9F8[1].held.analog >> 5) & 1) {
         lbl_1_bss_6D7E8->lights->rot_x += DEG_TO_S16(359);
     }
-    if ((lbl_1_bss_9F8[1].unk_2 >> 7) & 1) {
+    if ((lbl_1_bss_9F8[1].held.analog >> 7) & 1) {
         lbl_1_bss_6D7E8->lights->rot_y += DEG_TO_S16(1);
     }
-    if ((lbl_1_bss_9F8[1].unk_2 >> 6) & 1) {
+    if ((lbl_1_bss_9F8[1].held.analog >> 6) & 1) {
         lbl_1_bss_6D7E8->lights->rot_y += DEG_TO_S16(359);
     }
-    if ((lbl_1_bss_9F8[1].unk_2 >> 8) & 1) {
+    if ((lbl_1_bss_9F8[1].held.analog >> 8) & 1) {
         lbl_1_bss_6D7E8->lights->distance += 0.1f;
     }
-    if ((lbl_1_bss_9F8[1].unk_2 >> 9) & 1) {
+    if ((lbl_1_bss_9F8[1].held.analog >> 9) & 1) {
         lbl_1_bss_6D7E8->lights->distance -= 0.1f;
     }
     lbl_1_bss_6D7E8->lights->rot_x %= DEG_TO_S16(360);
     lbl_1_bss_6D7E8->lights->rot_y %= DEG_TO_S16(360);
     lbl_1_bss_6D7E8->lights->distance = CLAMP(lbl_1_bss_6D7E8->lights->distance, 0.01f, 17.320507f);
-    if ((lbl_1_bss_9F8[1].unk_8 >> 9) & 1) {
+    if ((lbl_1_bss_9F8[1].pressed.buttons >> 9) & 1) {
         lbl_1_bss_6D7E8->lights->distance = 17.320507f;
         lbl_1_bss_6D7E8->lights->rot_x = DEG_TO_S16(315);
         lbl_1_bss_6D7E8->lights->rot_y = DEG_TO_S16(45);
@@ -1141,8 +1130,8 @@ void fn_1_7E1DC(void) {
     mathutil_mtxA_rotate_z(lbl_1_bss_6D7E8->lights->rot_y);
     lbl_8006E1B0(&v, &v);
 
-    if (((lbl_1_bss_9F8[1].unk_2 >> 7) & 1) || ((lbl_1_bss_9F8[1].unk_2 >> 4) & 1) || ((lbl_1_bss_9F8[1].unk_2 >> 6) & 1) || ((lbl_1_bss_9F8[1].unk_2 >> 5) & 1) ||
-        ((lbl_1_bss_9F8[1].unk_2 >> 8) & 1) || ((lbl_1_bss_9F8[1].unk_2 >> 9) & 1) || ((lbl_1_bss_9F8[1].unk_0 >> 8) & 1)) {
+    if (((lbl_1_bss_9F8[1].held.analog >> 7) & 1) || ((lbl_1_bss_9F8[1].held.analog >> 4) & 1) || ((lbl_1_bss_9F8[1].held.analog >> 6) & 1) || ((lbl_1_bss_9F8[1].held.analog >> 5) & 1) ||
+        ((lbl_1_bss_9F8[1].held.analog >> 8) & 1) || ((lbl_1_bss_9F8[1].held.analog >> 9) & 1) || ((lbl_1_bss_9F8[1].held.buttons >> 8) & 1)) {
         Vec3 origin = {0.0f, 0.0f, 0.0f};
         GXColor green = {0x00, 0xFF, 0x00, 0xFF};
         GXColor white = {0xFF, 0xFF, 0xFF, 0xFF};

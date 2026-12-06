@@ -3870,7 +3870,7 @@ void fn_1_13B98(s32 course, s32 initModels);
 void fn_1_14CB4(void);
 void fn_1_14D5C(char *arg0, int arg1);
 u32 fn_1_14DC4(void);
-void fn_1_14DE8(u32 index);
+void fn_1_14DE8(s32 index);
 ColiState *fn_1_14F04(void);
 s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT, fn_1_14F18_Poly *poly, s32 count, u32 flags, f32 radius);
 s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius);
@@ -9948,9 +9948,6 @@ void fn_1_21CFC(void *entity, Vec3 *scale, f32 t) {
 
 #include "dolphin/GXVert.h"
 
-/* WARNING: compiler-diff device, not original code. Without it the second lbl_8006E1B0 call
- * reuses the first call's &v as a CSE value and sets r4 before r3 (2 words). */
-#pragma opt_common_subs off
 void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
     Vec3 v;
     Vec3 pts[16];
@@ -9994,9 +9991,11 @@ void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
         vec_set_xyz(&v, 0.5f, t, 0.0f);
         v.x *= scale[0];
         v.y *= scale[1];
-        lbl_8006E1B0((void *)&v, &pts[0]);
+        p = pts;
+        lbl_8006E1B0((void *)&v, p);
+        p++;
         v.x = -v.x;
-        lbl_8006E1B0((void *)&v, &pts[1]);
+        lbl_8006E1B0((void *)&v, p);
         lbl_8006DAEC();
         lbl_8006DCA4();
         fn_80072558();
@@ -10006,7 +10005,6 @@ void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
         lbl_8006DB30();
     }
 }
-#pragma opt_common_subs reset
 
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end fn_1_21F18 */

@@ -33,7 +33,7 @@ typedef struct HeapContext {
 
 extern void OSReport(const char *msg, ...);
 
-int lbl_801A6410 = -1;               /* __OSCurrHeap */
+volatile int lbl_801A6410 = -1;      /* __OSCurrHeap: declared volatile in the SDK source (OSAlloc.c) */
 HeapContext lbl_8015BE40[8]; /* saved heap contexts */
 HeapContext lbl_8015BEE0;    /* the state a context switch displaced */
 HeapDesc *lbl_801A6744;
@@ -419,9 +419,7 @@ long fn_80009CD4(void *ptr, u32 arg1, const char *file, int line) {
     u32 v0;
     u32 v7, v11, v14, v16, v13, v15, v20, v21, v23, v24, v28, v29, v30, v31;
     u32 v19, v17, v9, v18, v25, v26, v12, v8, v27, v22, v10;
-    /* WARNING: compiler-diff device, not original code: the volatile read keeps the current heap */
-    /* loaded before the context switch, as retail does. */
-    v0 = *(volatile int *)&lbl_801A6410;
+    v0 = CurrHeap;
     fn_8000951C(0);
     v7 = v0 * 12;
     v8 = arg0 - 32;

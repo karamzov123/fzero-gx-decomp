@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/pad.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
@@ -51,7 +52,7 @@ typedef struct NameEntryRGBA {
 } NameEntryRGBA;
 
 extern s16 lbl_1_bss_960;
-extern u8 lbl_1_bss_9F8[];
+extern GamePad lbl_1_bss_9F8[4];
 extern u8 lbl_1_bss_A48[];
 extern s32 lbl_801A66B4;
 extern u32 lbl_801A66A0;
@@ -295,7 +296,7 @@ typedef struct NameEntryLine {
 extern char *lbl_801A63D0;
 extern char *strncat(char *, const char *, size_t);
 extern char *strstr(const char *, const char *);
-extern u32 fn_800081C8(NameEntryRGBA, NameEntryRGBA, f32);
+extern GXColor fn_800081C8(NameEntryRGBA, NameEntryRGBA, f32);
 extern void fn_1_4954C(f32);
 extern void fn_1_4966C(f32, f32);
 
@@ -443,7 +444,7 @@ void fn_8_DD64(NameEntryLine *line) {
         {
             NameEntryRGBA black = {0, 0, 0, 255};
             NameEntryRGBA white = {255, 255, 255, 255};
-            *(u32 *)packet.color = fn_800081C8(black, white, 1.0f);
+            packet.color = fn_800081C8(black, white, 1.0f);
         }
         fn_1_4F734(&packet);
         mark = strstr(mark + 2, "\x81\xe8");
@@ -497,7 +498,7 @@ goto end; /* matches retail's single early-exit block */
 }
 state = lbl_8_bss_550;
 e = (MenuEntry *)state->unk_3C + state->unk_D;
-t8 = lbl_1_bss_9F8 + 8;
+t8 = (u8 *)&lbl_1_bss_9F8[0].pressed;
 if ((((u16 *)t8)[state->unk_C * 10] >> 12) & 1) {
 if (e->cur == e->max - 1) {
 lbl_8_bss_550->unk_0 |= 0x20000000;
@@ -582,8 +583,8 @@ shift[0x29] = shift[0x2b];
 lbl_8_bss_550->unk_F = 0;
 cnt = lbl_8_bss_550->unk_E;
 } else {
-held = (u16 *)(lbl_1_bss_9F8 + 0x10);
-if (((held[lbl_8_bss_550->unk_C * 10] >> 3) & 1) || (((repeat = (u16 *)(lbl_1_bss_9F8 + 0x12), repeat[lbl_8_bss_550->unk_C * 10]) >> 3) & 1)) {
+held = (u16 *)(&lbl_1_bss_9F8[0].repeat.buttons);
+if (((held[lbl_8_bss_550->unk_C * 10] >> 3) & 1) || (((repeat = (u16 *)(&lbl_1_bss_9F8[0].repeat.analog), repeat[lbl_8_bss_550->unk_C * 10]) >> 3) & 1)) {
 if (lbl_8_bss_550->unk_D == 0) {
 lbl_8_bss_550->unk_D = lbl_8_bss_550->unk_3B - 1;
 } else {
@@ -692,18 +693,18 @@ lbl_8_bss_550->unk_16 = lbl_8_bss_550->unk_16 - 1;
 if (lbl_8_bss_550->unk_17 != 0) {
 lbl_8_bss_550->unk_17 = lbl_8_bss_550->unk_17 - 1;
 }
-q = lbl_1_bss_9F8 + 0x10;
-if (((*(u16 *)(q + lbl_8_bss_550->unk_C * 20) >> 3) & 1) || ((*(u16 *)((lbl_1_bss_9F8 + 0x12) + lbl_8_bss_550->unk_C * 20) >> 3) & 1)) {
+q = (u8 *)&lbl_1_bss_9F8[0].repeat.buttons;
+if (((*(u16 *)(q + lbl_8_bss_550->unk_C * 20) >> 3) & 1) || ((*(u16 *)((u8 *)&lbl_1_bss_9F8[0].repeat.analog + lbl_8_bss_550->unk_C * 20) >> 3) & 1)) {
 lbl_8_bss_550->unk_14 = 8;
 }
-if (((*(u16 *)(q + lbl_8_bss_550->unk_C * 20) >> 2) & 1) || ((*(u16 *)((lbl_1_bss_9F8 + 0x12) + lbl_8_bss_550->unk_C * 20) >> 2) & 1)) {
+if (((*(u16 *)(q + lbl_8_bss_550->unk_C * 20) >> 2) & 1) || ((*(u16 *)((u8 *)&lbl_1_bss_9F8[0].repeat.analog + lbl_8_bss_550->unk_C * 20) >> 2) & 1)) {
 lbl_8_bss_550->unk_15 = 8;
 }
-if ((*(u16 *)(q + lbl_8_bss_550->unk_C * 20) & 1) || ((repeat = (u16 *)(lbl_1_bss_9F8 + 0x12), repeat[lbl_8_bss_550->unk_C * 10]) & 1) ||
+if ((*(u16 *)(q + lbl_8_bss_550->unk_C * 20) & 1) || ((repeat = (u16 *)(&lbl_1_bss_9F8[0].repeat.analog), repeat[lbl_8_bss_550->unk_C * 10]) & 1) ||
 ((repeat[lbl_8_bss_550->unk_C * 10] >> 8) & 1)) {
 lbl_8_bss_550->unk_16 = 8;
 }
-if (((*(u16 *)(q + lbl_8_bss_550->unk_C * 20) >> 1) & 1) || (((repeat = (u16 *)(lbl_1_bss_9F8 + 0x12), repeat[lbl_8_bss_550->unk_C * 10]) >> 1) & 1) ||
+if (((*(u16 *)(q + lbl_8_bss_550->unk_C * 20) >> 1) & 1) || (((repeat = (u16 *)(&lbl_1_bss_9F8[0].repeat.analog), repeat[lbl_8_bss_550->unk_C * 10]) >> 1) & 1) ||
 ((repeat[lbl_8_bss_550->unk_C * 10] >> 9) & 1)) {
 lbl_8_bss_550->unk_17 = 8;
 }
@@ -738,11 +739,11 @@ fn_1_A2D84(0xA9010200);
 if (flC != 0) {
 fn_1_A2D84(0xA9010000);
 }
-if (((*(u16 *)(q + lbl_8_bss_550->unk_C * 20) >> 3) & 1) || (((repeat = (u16 *)(lbl_1_bss_9F8 + 0x12), repeat[lbl_8_bss_550->unk_C * 10]) >> 3) & 1) ||
+if (((*(u16 *)(q + lbl_8_bss_550->unk_C * 20) >> 3) & 1) || (((repeat = (u16 *)(&lbl_1_bss_9F8[0].repeat.analog), repeat[lbl_8_bss_550->unk_C * 10]) >> 3) & 1) ||
 ((*(u16 *)(q + lbl_8_bss_550->unk_C * 20) >> 2) & 1) || ((repeat[lbl_8_bss_550->unk_C * 10] >> 2) & 1)) {
 fn_1_A2D84(0xA9010000);
 }
-if ((*(u16 *)(q + lbl_8_bss_550->unk_C * 20) & 1) || ((repeat = (u16 *)(lbl_1_bss_9F8 + 0x12), repeat[lbl_8_bss_550->unk_C * 10]) & 1) || ((repeat[lbl_8_bss_550->unk_C * 10] >> 8) & 1) ||
+if ((*(u16 *)(q + lbl_8_bss_550->unk_C * 20) & 1) || ((repeat = (u16 *)(&lbl_1_bss_9F8[0].repeat.analog), repeat[lbl_8_bss_550->unk_C * 10]) & 1) || ((repeat[lbl_8_bss_550->unk_C * 10] >> 8) & 1) ||
 ((*(u16 *)(q + lbl_8_bss_550->unk_C * 20) >> 1) & 1) || ((repeat[lbl_8_bss_550->unk_C * 10] >> 1) & 1) || ((repeat[lbl_8_bss_550->unk_C * 10] >> 9) & 1)) {
 fn_1_A2D84(0xA9010000);
 }
@@ -934,7 +935,7 @@ void fn_8_EFA4(void) {
                         tab_color.channels[0] = ((v * 0x10) & 0xF0);
             tab_color.channels[1] = ((v * 0x10) & 0xF0);
             tab_color.channels[2] = ((v * 0x10) & 0xF0);
-            *(u32 *)packet.color_add = *(u32 *)&tab_color;
+            *(u32 *)&packet.color_add = *(u32 *)&tab_color;
             temp_f0 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0;
             packet.scale_x = temp_f0;
@@ -948,7 +949,7 @@ void fn_8_EFA4(void) {
                         left_color.channels[0] = ((v * 0x10) & 0xF0);
             left_color.channels[1] = ((v * 0x10) & 0xF0);
             left_color.channels[2] = ((v * 0x10) & 0xF0);
-            *(u32 *)packet.color_add = *(u32 *)&left_color;
+            *(u32 *)&packet.color_add = *(u32 *)&left_color;
             temp_f0_2 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0_2;
             packet.scale_x = temp_f0_2;
@@ -966,7 +967,7 @@ void fn_8_EFA4(void) {
                         right_color.channels[0] = ((v * 0x10) & 0xF0);
             right_color.channels[1] = ((v * 0x10) & 0xF0);
             right_color.channels[2] = ((v * 0x10) & 0xF0);
-            *(u32 *)packet.color_add = *(u32 *)&right_color;
+            *(u32 *)&packet.color_add = *(u32 *)&right_color;
             temp_f0_3 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0_3;
             packet.scale_x = temp_f0_3;
@@ -980,7 +981,7 @@ void fn_8_EFA4(void) {
                         cursor_color.channels[0] = (u8)((v * 0x10) & 0xF0);
             cursor_color.channels[1] = (u8)((v * 0x10) & 0xF0);
             cursor_color.channels[2] = (u8)((v * 0x10) & 0xF0);
-            *(u32 *)packet.color_add = *(u32 *)&cursor_color;
+            *(u32 *)&packet.color_add = *(u32 *)&cursor_color;
             temp_f0_4 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0_4;
             packet.scale_x = temp_f0_4;

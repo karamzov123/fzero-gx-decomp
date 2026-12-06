@@ -1214,8 +1214,8 @@ __declspec(section ".fzgxpool") static void fn_1_7926C_fzgx_pool_prime12(void) {
     d = 4503599627370496.0;
     s = 0.01666666753590107f;
 }
-static const u32 fn_1_7926C_fzgx_pool_table13[1] = {0xFFFFFFFF};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fn_1_7926C_fzgx_pool_keep13(void) { const u32 *volatile cp; cp = fn_1_7926C_fzgx_pool_table13; }  /* fzgx-allow: S2 pool primer sink */
+static const GXColor fn_1_7926C_fzgx_pool_table13[1] = {{0xFF, 0xFF, 0xFF, 0xFF}};  /* fzgx-allow: A1 retail pool bytes */
+__declspec(section ".fzgxpool") static void fn_1_7926C_fzgx_pool_keep13(void) { const GXColor *volatile cp; cp = fn_1_7926C_fzgx_pool_table13; }  /* fzgx-allow: S2 pool primer sink */
 __declspec(section ".fzgxpool") static void fn_1_7926C_fzgx_pool_prime14(void) {
     volatile f32 s; volatile f64 d;  /* fzgx-allow: S2 pool primer sinks */
     s = 0.0f;
@@ -1345,7 +1345,7 @@ void fn_1_7926C(s32 arg0) {
     packet.width = width;
     packet.height = height;
     packet.pixels = (void *)texture;
-    *(u32 *)packet.color = fn_1_7926C_color[0];
+    packet.color = fn_1_7926C_color[0];
 
     if (lbl_1_bss_6D778.unk_0->unk_18 > 1) {
         fn_1_51914(&packet2);

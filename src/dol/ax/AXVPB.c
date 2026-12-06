@@ -454,7 +454,6 @@ void fn_80022BF4(u32 arg0) {
 #pragma opt_lifetimes reset
 
 #pragma opt_propagation reset
-#pragma opt_lifetimes reset
 
 u32 fn_80022E5C(void) {
     return (u32)__AXPB;

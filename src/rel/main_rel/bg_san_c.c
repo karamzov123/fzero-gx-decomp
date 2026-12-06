@@ -58,7 +58,6 @@ void fn_1_DADA8(void) {
     v1++;
     }
 }
-#pragma opt_lifetimes reset
 
 extern u32 fn_1_58C4();
 extern s32 fn_1_5948();

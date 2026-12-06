@@ -5018,6 +5018,8 @@ static char lbl_1_data_207E0[16] = "pxl (%2.2f)\n";
 /* 207F0..20894: jump table of a switch (compiler-generated) */
 
 /* fzgx:begin fn_1_7EB8C */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 #include "mathutil_lc.h"
 /* Plain static helper that the retail link removed (strip.txt). Its literals are the only trace: .rodata 3528 f64 0.1,
    created after 7EB8C's 0.0f / 1.19e-7 and before 1.0f. Body inferred from the depth_fade family below (no retail copy). */
@@ -5288,6 +5290,8 @@ void fn_1_7F230(void *arg0, u32 arg1, f32 arg2) {
 /* fzgx:end fn_1_7F230 */
 
 /* fzgx:begin fn_1_7F254 */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 #define lbl_1_bss_9F8 _h_9F8
 
 #define lbl_1_bss_38454 _h_38454
@@ -7375,6 +7379,8 @@ void fn_1_83694(u8 *car)
 /* fzgx:end fn_1_83694 */
 
 /* fzgx:begin fn_1_83858 */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 /* VIEWS2 */
 /* fzgx-allow: S2 pool primer sink */
 

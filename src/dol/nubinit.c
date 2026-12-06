@@ -35,15 +35,9 @@ s32 TRKTerminateNub(void) {
     return 0;
 }
 
-#pragma opt_dead_assignments off
-int TRKInitializeNub(void)
-{
-    struct { int value; } result;
-    int resultTemp;
+static inline int TRKInitializeEndian(void) {
     EndianTest endian;
-    u32 lab_t0;
-
-    result.value = 0;
+    int result = 0;
     gTRKBigEndian = 1;
 
     (endian.byte)[0] = 0x12;
@@ -56,46 +50,53 @@ int TRKInitializeNub(void)
     } else if (endian.word == 0x78563412) {
         gTRKBigEndian = 0;
     } else {
-        result.value = 1;
+        result = 1;
     }
+    return result;
+}
 
-    lab_t0 = 1;
-    MWTRACE(lab_t0, (const char *)"Initialize NUB\n");
+int TRKInitializeNub(void)
+{
+    int result;
+    int resultTemp;
 
-    if (result.value == 0) {
+    result = TRKInitializeEndian();
+
+    MWTRACE(1, "Initialize NUB\n");
+
+    if (result == 0) {
         usr_put_initialize();
     }
 
-    if (result.value == 0) {
-        result.value = TRKInitializeEventQueue();
+    if (result == 0) {
+        result = TRKInitializeEventQueue();
     }
 
-    if (result.value == 0) {
-        result.value = TRKInitializeMessageBuffers();
+    if (result == 0) {
+        result = TRKInitializeMessageBuffers();
     }
 
-    if (result.value == 0) {
-        result.value = TRKInitializeDispatcher();
+    if (result == 0) {
+        result = TRKInitializeDispatcher();
     }
 
     InitializeProgramEndTrap();
 
-    if (result.value == 0) {
-        result.value = TRKInitializeSerialHandler();
+    if (result == 0) {
+        result = TRKInitializeSerialHandler();
     }
 
-    if (result.value == 0) {
-        result.value = TRKInitializeTarget();
+    if (result == 0) {
+        result = TRKInitializeTarget();
     }
 
-    if (result.value == 0) {
+    if (result == 0) {
         resultTemp = TRKInitializeIntDrivenUART(0xE100, 1, 0, &gTRKInputPendingPtr);
         TRKTargetSetInputPendingPtr(gTRKInputPendingPtr);
         if (resultTemp != 0) {
-            result.value = resultTemp;
+            result = resultTemp;
         }
     }
 
-    return result.value;
+    return result;
 }
-#pragma opt_dead_assignments reset

@@ -184,31 +184,10 @@ struct CB6D8Packet {
 struct fn_1_CBC24_Copy88 { u32 a[1]; f32 x, y, z; u32 rest[18]; };
 
 /* _prologue */
-typedef struct fn_1_D07E0_FontVertex {
-f32 x, y, z;
-} fn_1_D07E0_FontVertex;
 
 /* _prologue */
-typedef struct fn_1_D07E0_FontDrawPacket fn_1_D07E0_FontDrawPacket;
 
 /* _prologue */
-struct fn_1_D07E0_FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-fn_1_D07E0_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_1_D07E0_FontDrawPacket* packet, fn_1_D07E0_FontVertex* vertices);
-u32 unk_54;
-};
 
 /* _prologue */
 struct fn_1_CFCA4_lbl_1_rodata_5CD4 { f32 unk_0; };
@@ -242,85 +221,22 @@ typedef struct {
 } fn_1_C6F8C_Msg;
 
 /* _prologue */
-typedef struct fn_1_C742C_FontVertex {
-f32 x, y, z;
-} fn_1_C742C_FontVertex;
 
 /* _prologue */
-typedef struct fn_1_C742C_FontDrawPacket fn_1_C742C_FontDrawPacket;
 
 /* _prologue */
-struct fn_1_C742C_FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-fn_1_C742C_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_1_C742C_FontDrawPacket* packet, fn_1_C742C_FontVertex* vertices);
-u32 unk_54;
-};
 
 /* _prologue */
-typedef struct fn_1_C7CBC_FontVertex {
-f32 x, y, z;
-} fn_1_C7CBC_FontVertex;
 
 /* _prologue */
-typedef struct fn_1_C7CBC_FontDrawPacket fn_1_C7CBC_FontDrawPacket;
 
 /* _prologue */
-struct fn_1_C7CBC_FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-fn_1_C7CBC_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_1_C7CBC_FontDrawPacket* packet, fn_1_C7CBC_FontVertex* vertices);
-u32 unk_54;
-};
 
 /* _prologue */
-typedef struct fn_1_CD7BC_FontVertex {
-f32 x, y, z;
-} fn_1_CD7BC_FontVertex;
 
 /* _prologue */
-typedef struct fn_1_CD7BC_FontDrawPacket fn_1_CD7BC_FontDrawPacket;
 
 /* _prologue */
-struct fn_1_CD7BC_FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-fn_1_CD7BC_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_1_CD7BC_FontDrawPacket* packet, fn_1_CD7BC_FontVertex* vertices);
-u32 unk_54;
-};
 
 /* _prologue */
 typedef void (*fn_1_C742C_DrawFunc)(s32, s32, s32);
@@ -517,12 +433,6 @@ struct Sig_GXPeekZ_GXPeekZ_Arg2 {
 };
 
 /* _prologue */
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} GXColor;
 
 /* _prologue */
 typedef struct {
@@ -1077,7 +987,7 @@ extern void fn_1_520CC(void);
 extern void fn_1_527B4(void);
 extern u32 fn_1_52968(u32, u32, const char *, f32, ...);
 extern u8 fn_1_5348(void);
-extern void fn_1_53830(u32, f32, u8, volatile u8 *, volatile u8 *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
+extern void fn_1_53830(u32, f32, u8, GXColor *, GXColor *);  /* fzgx-allow: S2 prototype matches the definition in font.c */
 extern u32 fn_1_584AC(void);
 extern u32 fn_1_58C4(void);
 extern u32 fn_1_5910();

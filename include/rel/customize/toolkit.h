@@ -124,11 +124,14 @@ extern u32 lbl_3_bss_20848;
 // lbl_3_bss_7E23C: .bss size 0x2, 3 refs from toolkit.c
 extern s16 lbl_3_bss_7E23C;
 
-// lbl_3_bss_20854: .bss size 0xC, 3 refs from toolkit.c
+// lbl_3_bss_20854: .bss size 0xC, 0 refs from toolkit.c
+#ifndef FZGX_TYPEDEF_Obj_3_bss_20854
+#define FZGX_TYPEDEF_Obj_3_bss_20854
 typedef struct {
-    u32 unk_0;  // 15 loads, 0 stores
+    struct Slot *unk_0;  // 15 loads, 0 stores
     u8 pad_4[0x8];
 } Obj_3_bss_20854;
+#endif
 extern Obj_3_bss_20854 lbl_3_bss_20854;
 
 // lbl_3_bss_18: .bss size 0x8, 3 refs from toolkit.c

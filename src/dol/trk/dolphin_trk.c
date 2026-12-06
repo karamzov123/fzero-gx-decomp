@@ -125,47 +125,52 @@ s32 TRKInitializeTarget(void) {
     return 0;
 }
 
-/* WARNING: compiler-diff device, not original code: use_lmw_stmw on and opt_common_subs off for
- * fn_8008D028 only. Without use_lmw_stmw the prologue/epilogue differ (264 diff lines); it is the only
- * function in this TU that saves several GPRs, so it may be MetroTRK's real build setting (other
- * projects build MetroTRK with -use_lmw_stmw on) but nothing here proves it. Without opt_common_subs
- * off the callee-saved permutation differs (24 lines; 144 declaration orders of addr/i/mask/tbl/pCPU,
- * best 14): retail keeps the strength-reduced table pointer in r31, i r30, mask r29, the CPU-state
- * base r28. */
+/* WARNING: compiler-diff device, not original code: use_lmw_stmw on for fn_8008D028 only. Without it the
+ * prologue/epilogue differ (264 diff lines); it is the only function in this TU that saves several
+ * GPRs, so it may be MetroTRK's real build setting (other projects build MetroTRK with -use_lmw_stmw on). */
 #pragma use_lmw_stmw on
-#pragma opt_common_subs off
-void fn_8008D028(void) {
-    u32 addr;
-    s32 i;
-    u32 mask;
-    u32 v2;
-    u32 v0;
-
-    v0 = lbl_801A5638[0].unk_0;
-    if (v0 <= 0x44 && (v0 + 0x4000) > 0x44 && (gTRKCPUState[0x238 / 4] & 3) != 0) {
-        v2 = 0x44; /* fzgx-allow: A1 low physical word */
-    } else {
-        v2 = 0x80000044; /* fzgx-allow: A1 cached alias of the low physical word */
+static inline u32 TRKTargetTranslate(u32 address) {
+    if (address >= lbl_801A5638[0].unk_0 && address < lbl_801A5638[0].unk_0 + 0x4000 &&
+        (gTRKCPUState[0x238 / 4] & 3) != 0) {
+        return address;
     }
-    mask = *(u32 *)v2;
-    for (i = 0; i <= 0xe; i++) {
-        u32 t0;
-        if ((mask & (1 << i)) != 0 && i != 4) {
-            t0 = lbl_8015B898[i];
-            if (t0 >= lbl_801A5638[0].unk_0 && t0 < lbl_801A5638[0].unk_0 + 0x4000 &&
-                (gTRKCPUState[0x238 / 4] & 3) != 0) {
-                addr = t0;
-            } else if (t0 >= 0x7E000000 && t0 <= 0x80000000) {
-                addr = t0;
-            } else {
-                addr = (t0 & 0x3FFFFFFF) | 0x80000000;
-            }
-            fn_800035C0((void *)addr, gTRKInterruptVectorTable + t0, 0x100);
-            fn_8008AFF0(addr, 0x100);
-        }
+    if (address >= 0x7E000000 && address <= 0x80000000) {
+        return address;
     }
+    return (address & 0x3FFFFFFF) | 0x80000000;
 }
-#pragma opt_common_subs reset
+
+static inline void TRK_copy_vector(u32 offset) {
+    void *destination = (void *)TRKTargetTranslate(offset);
+
+    fn_800035C0(destination, gTRKInterruptVectorTable + offset, 0x100);
+    fn_8008AFF0((u32)destination, 0x100);
+}
+
+void fn_8008D028(void) {
+    u32 mask_address;
+    u32 *offsets;
+    s32 index;
+    u32 mask;
+
+    if (lbl_801A5638[0].unk_0 <= 0x44 && lbl_801A5638[0].unk_0 + 0x4000 > 0x44 &&
+        (gTRKCPUState[0x238 / 4] & 3) != 0) {
+        mask_address = 0x44; /* fzgx-allow: A1 low physical word */
+    } else {
+        mask_address = 0x80000044; /* fzgx-allow: A1 cached alias of the low physical word */
+    }
+
+    index = 0;
+    mask = *(u32 *)mask_address;
+    offsets = lbl_8015B898;
+
+    do {
+        if ((mask & (1 << index)) && index != 4) {
+            TRK_copy_vector(offsets[index]);
+        }
+        index++;
+    } while (index <= 14);
+}
 #pragma use_lmw_stmw reset
 
 u32 fn_8008D154(u32 arg0) {

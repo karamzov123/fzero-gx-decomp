@@ -1008,6 +1008,8 @@ void fn_1_DA34(void) {
 /* fzgx:end fn_1_DA34 */
 
 /* fzgx:begin fn_1_DA6C noprologue */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 extern void * fn_1_86254(int);
 extern s8 fn_1_86624(void);
 extern void fn_1_8A0C(u32);
@@ -1046,7 +1048,7 @@ void fn_1_DA6C(DA6CArg *arg0) {
     }
 
     var_r30 = 1;
-    if ((lbl_1_bss_9F8.unk_A >> 6) & 1) {
+    if ((lbl_1_bss_9F8[0].pressed.analog >> 6) & 1) {
         var_r30 = 1;
         (*(s8 *)((u8 *)(fn_1_86254(arg0->unk_6)) + 1141)) = -1;
         arg0->unk_6++;
@@ -1071,7 +1073,7 @@ void fn_1_DA6C(DA6CArg *arg0) {
     }
     arg0->unk_8 = arg0->unk_6;
 
-    if ((lbl_1_bss_9F8.unk_A >> 7) & 1) {
+    if ((lbl_1_bss_9F8[0].pressed.analog >> 7) & 1) {
         var_r30 = -1;
         (*(s8 *)((u8 *)(fn_1_86254(arg0->unk_6)) + 1141)) = -1;
         arg0->unk_6--;
@@ -1148,6 +1150,8 @@ void fn_1_DA6C(DA6CArg *arg0) {
 /* fzgx:end fn_1_DA6C */
 
 /* fzgx:begin fn_1_DE14 noprologue */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 typedef struct {
     u8 unk_0;
     u8 unk_1;
@@ -1179,7 +1183,7 @@ void fn_1_DE14(Fn1DE14State *state) {
     }
 
     enabled = 0;
-    if ((lbl_1_bss_9F8.unk_8 >> 8) & 1) {
+    if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
         enabled = 1;
     }
     if (enabled == 0) {
@@ -1493,7 +1497,8 @@ struct fn_1_E174_lbl_1_bss_9F8 {
 
 extern s16 lbl_1_bss_960;
 extern struct fn_1_E174_lbl_1_bss_1148 lbl_1_bss_1148;
-extern struct fn_1_E174_lbl_1_bss_9F8 lbl_1_bss_9F8;
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 extern struct fn_1_E174_lbl_1_data_43B8 lbl_1_data_43B8;
 extern struct fn_1_E174_lbl_1_rodata_4E0 lbl_1_rodata_4E0;
 extern u32 fn_1_A1588(Sig_ADXT_Stop_ADXTHandle *, u32);
@@ -1776,9 +1781,6 @@ void fn_1_E174(f32 arg0) {
 /* fzgx:end fn_1_E174 */
 
 /* fzgx:begin fn_1_E688 */
-typedef struct {
-    u8 r, g, b, a;
-} Fn1E688Color;
 
 /* the retail TU's .data before the strings this function prints, so the strings land at their retail offsets */
 u8 fzgx_obj_lbl_1_data_43B8[0xC] = {1};
@@ -1873,7 +1875,7 @@ void fn_1_E688(f32 alpha) {
     }
     width = fn_1_4B068(text[2]);
     {
-        Fn1E688Color color = {0x00, 0x32, 0xFF, 0xFF};
+        GXColor color = {0x00, 0x32, 0xFF, 0xFF};
 
         width = (16.0f + width) / 2.0f;
         lbl_1_bss_1148__fzgx_offset_10 +=0.2f * (width - lbl_1_bss_1148__fzgx_offset_10);
@@ -1885,13 +1887,13 @@ void fn_1_E688(f32 alpha) {
     fn_1_4A0D8("[");
     /* retail has both branches, word for word, each with its own pooled colour */
     if (fn_1_A5DC4()) {
-        Fn1E688Color color = {0x00, 0x00, 0x00, 0xFF};
+        GXColor color = {0x00, 0x00, 0x00, 0xFF};
 
         packet = lbl_1_rodata_26F8;
         packet.image = 5;
         packet.x = 320.0f - lbl_1_bss_1160__fzgx_offset_C / 2.0f;
         packet.y = 62.0f;
-        *(Fn1E688Color *)packet.color = color;
+        packet.color = color;
         packet.scale_x *= lbl_1_bss_1160__fzgx_offset_10 / fn_1_48690(packet.image);
         packet.scale_y *= 32 / fn_1_486C4(packet.image);
         packet.alpha = alpha;
@@ -1902,13 +1904,13 @@ void fn_1_E688(f32 alpha) {
         packet.x = 320.0f + lbl_1_bss_1160__fzgx_offset_C / 2.0f;
         fn_1_4F734(&packet);
     } else {
-        Fn1E688Color color = {0x00, 0x00, 0x00, 0xFF};
+        GXColor color = {0x00, 0x00, 0x00, 0xFF};
 
         packet = lbl_1_rodata_26F8;
         packet.image = 5;
         packet.x = 320.0f - lbl_1_bss_1160__fzgx_offset_C / 2.0f;
         packet.y = 62.0f;
-        *(Fn1E688Color *)packet.color = color;
+        packet.color = color;
         packet.scale_x *= lbl_1_bss_1160__fzgx_offset_10 / fn_1_48690(packet.image);
         packet.scale_y *= 32 / fn_1_486C4(packet.image);
         packet.alpha = alpha;
@@ -2178,6 +2180,8 @@ void fn_1_EE04(Fn1EE04Context *context) {
 /* fzgx:end fn_1_EE04 */
 
 /* fzgx:begin fn_1_EE44 */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 /* begin game/main_rel/live_camera_types.h (deltawave784/fzgx, CC0) */
 #ifndef GAME_MAIN_REL_LIVE_CAMERA_TYPES_H
 #define GAME_MAIN_REL_LIVE_CAMERA_TYPES_H
@@ -2322,11 +2326,11 @@ void fn_1_EE44(struct fn_1_EE44_Arg0 *arg0, f32 arg1) {
     switch (v2) {
     case 3:
         if (fn_1_40BB4() == 0) {
-            if ((lbl_1_bss_9F8.unk_A >> 2) & 1) {
+            if ((lbl_1_bss_9F8[0].pressed.analog >> 2) & 1) {
                 arg0->unk_12++;
                 arg0->unk_14 = 0;
             }
-            if ((lbl_1_bss_9F8.unk_A >> 3) & 1) {
+            if ((lbl_1_bss_9F8[0].pressed.analog >> 3) & 1) {
                 arg0->unk_12--;
                 arg0->unk_14 = 0;
             }
@@ -3235,6 +3239,8 @@ void fn_1_10268(Camera_1_10268 *arg) {
 
 /* fzgx:begin fn_1_103B0 noprologue */
 #include "types.h"
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/live_camera.h"
 #include "psvec.h"
@@ -3593,10 +3599,10 @@ void fn_1_103B0(LiveCamState *cam) {
     if (cam->unk_0 == 3) {
         count = (s16)raw;
         if (fn_1_40BB4() == 0) {
-            if ((lbl_1_bss_9F8.unk_A >> 1) & 1) {
+            if ((lbl_1_bss_9F8[0].pressed.analog >> 1) & 1) {
                 cam->unk_14++;
             }
-            if (lbl_1_bss_9F8.unk_A & 1) {
+            if (lbl_1_bss_9F8[0].pressed.analog & 1) {
                 cam->unk_14--;
             }
             last = count - 1;
@@ -3865,6 +3871,8 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
 /* fzgx:end fn_1_107B8 */
 
 /* fzgx:begin fn_1_10AF0 */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 /* one livecam_N.bin record (0x28 bytes) */
 typedef struct {
     u32 unk_0;
@@ -4047,10 +4055,10 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
     case 3:
         count = (s16)raw;
         if (fn_1_40BB4() == 0) {
-            if ((lbl_1_bss_9F8.unk_A >> 1) & 1) {
+            if ((lbl_1_bss_9F8[0].pressed.analog >> 1) & 1) {
                 cam->unk_14++;
             }
-            if (lbl_1_bss_9F8.unk_A & 1) {
+            if (lbl_1_bss_9F8[0].pressed.analog & 1) {
                 cam->unk_14--;
             }
             last = count - 1;
@@ -4272,6 +4280,8 @@ void fn_1_1138C(fn_1_1138C_Cam *c)
 /* fzgx:end fn_1_1138C */
 
 /* fzgx:begin fn_1_11544 */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 /* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 89 disassembly lines (live_camera/fn_1_11544.c) */
 #pragma fp_contract off
 
@@ -4295,10 +4305,10 @@ void fn_1_11544(LiveCam *cam) {
     u32 sp_10;
 
     if (cam->unk_0 == 3 && fn_1_40BB4() == 0) {
-        if ((lbl_1_bss_9F8.unk_A >> 1) & 1) {
+        if ((lbl_1_bss_9F8[0].pressed.analog >> 1) & 1) {
             cam->unk_14++;
         }
-        if (lbl_1_bss_9F8.unk_A & 1) {
+        if (lbl_1_bss_9F8[0].pressed.analog & 1) {
             cam->unk_14--;
         }
         if (cam->unk_14 > 5) {
@@ -4467,11 +4477,6 @@ typedef struct {
 } LcEntry;
 
 typedef struct {
-    u8 pad_0[0xA];
-    u16 unk_A;
-} LcInput;
-
-typedef struct {
     f32 unk_0;
     u8 pad_4[0x10];
     f32 unk_14;
@@ -4480,7 +4485,8 @@ typedef struct {
 } LcPool;
 
 extern LcPool lbl_1_rodata_4E0;
-extern LcInput lbl_1_bss_9F8;
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 extern LcEntry lbl_1_data_47B4[];
 
 extern s32 fn_1_40BB4(void);
@@ -4512,10 +4518,10 @@ void fn_1_1189C(LcState *state) {
 
     pool = &lbl_1_rodata_4E0;
     if (state->mode == 3 && fn_1_40BB4() == 0) {
-        if ((lbl_1_bss_9F8.unk_A >> 1) & 1) {
+        if ((lbl_1_bss_9F8[0].pressed.analog >> 1) & 1) {
             state->unk_14++;
         }
-        if (lbl_1_bss_9F8.unk_A & 1) {
+        if (lbl_1_bss_9F8[0].pressed.analog & 1) {
             state->unk_14--;
         }
         if (state->unk_14 > 19) {
@@ -4593,6 +4599,8 @@ void fn_1_11ABC(fn_1_11ABC_LiveCamera *camera) {
 /* fzgx:end fn_1_11ABC */
 
 /* fzgx:begin fn_1_11C08 */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 
 /* local view of the live camera record, fields as this function uses them */
 
@@ -4619,10 +4627,10 @@ void fn_1_11C08(fn_1_11C08_Camera *cam) {
     u32 buf;
 
     if (cam->unk_0 == 3 && fn_1_40BB4() == 0) {
-        if ((lbl_1_bss_9F8.unk_A >> 1) & 1) {
+        if ((lbl_1_bss_9F8[0].pressed.analog >> 1) & 1) {
             cam->unk_14++;
         }
-        if (lbl_1_bss_9F8.unk_A & 1) {
+        if (lbl_1_bss_9F8[0].pressed.analog & 1) {
             cam->unk_14--;
         }
         if (cam->unk_14 > 8) {
@@ -4740,6 +4748,8 @@ void fn_1_11E98(Cam11E98 *cam) {
 /* fzgx:end fn_1_11E98 */
 
 /* fzgx:begin fn_1_1212C */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 /* Primes the TU's shared literal pool ((((f32 *)&lbl_1_rodata_4E0))) up to this function's own literals. */
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fn_1_1212C_fzgx_pool_prime1(void) {
@@ -4879,10 +4889,10 @@ void fn_1_1212C(Lc1212C *cam) {
     switch (cam->state) {
     case 3:
         if (cam->state == 3 && fn_1_40BB4() == 0) {
-            if ((lbl_1_bss_9F8.unk_A >> 1) & 1) {
+            if ((lbl_1_bss_9F8[0].pressed.analog >> 1) & 1) {
                 cam->unk_14++;
             }
-            if (lbl_1_bss_9F8.unk_A & 1) {
+            if (lbl_1_bss_9F8[0].pressed.analog & 1) {
                 cam->unk_14--;
             }
             if (cam->unk_14 > 1) {

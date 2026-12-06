@@ -33,7 +33,15 @@ typedef struct {
     u8 pad_6[0x1];
     u8 unk_7;  // 5 loads, 0 stores
     u8 unk_8;  // 0 loads, 5 stores
-    u8 pad_9[0x206FB];
+    u8 pad_9[0x8197];
+    u8 unk_81A0;  // 0 loads, 0 stores
+    u8 pad_81A1[0x3];
+    u8 unk_81A4[24];  // 0 loads, 0 stores
+    u8 pad_81BC[0x4];
+} Obj_3_bss_140_Elem0;
+typedef struct {
+    Obj_3_bss_140_Elem0 unk_0[4];
+    u8 pad_20700[0x4];
 } Obj_3_bss_140;
 extern Obj_3_bss_140 lbl_3_bss_140;
 
@@ -58,5 +66,15 @@ extern Obj_3_data_0 lbl_3_data_0;
 
 // lbl_3_bss_20850: .bss size 0x4, referenced by 22 functions, shape {'object': 29}
 extern u32 lbl_3_bss_20850;
+
+// lbl_3_bss_20854: .bss size 0xC, referenced by 6 functions, shape {'object': 15}
+#ifndef FZGX_TYPEDEF_Obj_3_bss_20854
+#define FZGX_TYPEDEF_Obj_3_bss_20854
+typedef struct {
+    struct Slot *unk_0;  // 15 loads, 0 stores
+    u8 pad_4[0x8];
+} Obj_3_bss_20854;
+#endif
+extern Obj_3_bss_20854 lbl_3_bss_20854;
 
 #endif  // REL_CUSTOMIZE_GLOBALS_H

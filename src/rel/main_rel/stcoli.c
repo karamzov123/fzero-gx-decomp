@@ -313,7 +313,7 @@ extern f32 lbl_1_bss_7AC88;
 extern f32 lbl_1_bss_7AC9C;
 
 void fn_1_13A28(Fn1_13A28 *arg0, s32 arg1);
-void fn_1_14DE8(u32 index);
+void fn_1_14DE8(s32 index);
 
 ColiHeader *lbl_1_bss_3BE0;
 ColiRuntime *lbl_1_bss_3BE4;
@@ -830,10 +830,7 @@ typedef struct StcoliPart {
     u8 pad_4E[2];
 } StcoliPart;
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_loop_invariants off
-
-void fn_1_14DE8(u32 index) {
+void fn_1_14DE8(s32 index) {
     StcoliEntry *entry;
     ColiModelRef *record;
     StcoliPart *part;
@@ -841,7 +838,7 @@ void fn_1_14DE8(u32 index) {
     if (lbl_1_bss_3BE0 == NULL) {
         return;
     }
-    if (index >= 0x24) {
+    if ((u32)index >= 0x24) {
         return;
     }
     entry = lbl_1_data_54B4[index];
@@ -855,7 +852,7 @@ void fn_1_14DE8(u32 index) {
         }
         part = (StcoliPart *)record->base + entry->unk_4;
         if (entry->unk_8) {
-            if ((s32)index == 7) {
+            if (index == 7) {
                 vec_set_xyz(&part->unk_C, 0.0f, 0.0f, 1.0f);
                 part->unk_8 = -part->unk_20;
             } else if (!part->unk_4C) {
@@ -863,7 +860,7 @@ void fn_1_14DE8(u32 index) {
             }
         }
         if (entry->unk_9) {
-            if ((s32)index == 7) {
+            if (index == 7) {
                 vec_set_xyz(&part->unk_28, 0.0f, 0.0f, -1.0f);
                 part->unk_24 = part->unk_3C;
             } else if (!part->unk_4D) {
@@ -873,4 +870,3 @@ void fn_1_14DE8(u32 index) {
         entry++;
     }
 }
-#pragma opt_loop_invariants reset
