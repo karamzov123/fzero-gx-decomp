@@ -135,9 +135,9 @@ extern void fn_1_7BB80(struct GXLightObj *, int);
 extern void fn_1_7BD6C(int);
 extern void fn_80074CF4(f32, f32, f32);
 
-typedef struct { u32 x; u32 y; u32 z; } Vec3;
-typedef struct { u32 unused0; u32 unused1; Vec3 first; Vec3 second; } Data;
-typedef struct { u8 pad_000[0x508]; Vec3 first; Vec3 second; } SpecialData;
+typedef struct { u32 x; u32 y; u32 z; } Words3;
+typedef struct { u32 unused0; u32 unused1; Words3 first; Words3 second; } Data;
+typedef struct { u8 pad_000[0x508]; Words3 first; Words3 second; } SpecialData;
 typedef struct {
     u8 pad_000[0x328];
     s8 state;
@@ -147,7 +147,7 @@ typedef struct {
     s16 *indices;
 } Customize;
 
-void fn_3_12E4C(Customize *self, u8 index, Vec3 *first, Vec3 *second) {
+void fn_3_12E4C(Customize *self, u8 index, Words3 *first, Words3 *second) {
     Data *data;
     SpecialData *special;
     u8 state;

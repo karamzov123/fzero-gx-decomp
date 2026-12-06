@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/pad.h"
 #include "rel/customize/globals.h"
 #include "rel/main_rel/globals.h"
 #include "rel/customize/toolkit.h"
@@ -214,11 +215,6 @@ struct fn_3_23724_lbl_3_rodata_768 {
 
 typedef s32 (*Sig_fn_1_8D210_fn_1_8D210_callback)(u32);
 
-struct fn_3_1A264_lbl_1_bss_9F8_10_E20 {
-    u16 unk_0;
-    u8 pad_2[0x12];
-};
-
 struct fn_3_20374_lbl_3_rodata_768 {
 f32 unk_0; u8 pad_4[0x94]; f64 unk_98; u8 pad_A0[0xE8]; f32 unk_188;
 u8 pad_18C[0x6C]; f64 unk_1F8; u8 pad_200[0x28]; f32 unk_228;
@@ -236,12 +232,6 @@ struct fn_3_23724_Copy88 {
 struct fn_3_2B268_lbl_1_bss_7F0C0 {
     u8 pad_0[0x48F8];
     u32 unk_48F8;
-};
-
-struct fn_3_1A1D8_lbl_1_bss_9F8_0_E20 {
-    u8 pad_0[0x10];
-    u16 unk_10;
-    u8 pad_12[0x2];
 };
 
 typedef struct {
@@ -273,10 +263,6 @@ typedef struct {
     CustomizeManager *manager;
 } CustomizeRoot;
 
-struct fn_3_1A1D8_lbl_1_bss_9F8 {
-    struct fn_3_1A1D8_lbl_1_bss_9F8_0_E20 unk_0[1];
-};
-
 struct QView {
     u8 unk_0;
     u8 pad_1[0x3];
@@ -290,11 +276,6 @@ struct QView {
 
 struct fn_3_20374_lbl_1_data_1E5C0 {
 u32 unk_0,unk_4,unk_8; f32 unk_C,unk_10,unk_14; u32 unk_18,unk_1C,unk_20,unk_24,unk_28,unk_2C,unk_30;
-};
-
-struct fn_3_1A264_lbl_1_bss_9F8 {
-    u8 pad_0[0x10];
-    struct fn_3_1A264_lbl_1_bss_9F8_10_E20 unk_10[1];
 };
 
 struct fn_3_2C164_lbl_3_rodata_768 {
@@ -3048,7 +3029,8 @@ extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
 extern void fn_3_156A8(void);
-extern struct fn_3_1A1D8_lbl_1_bss_9F8 lbl_1_bss_9F8;
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 extern u8 lbl_1_bss_38460[0x54];
 extern u8 lbl_1_data_1E5C0[0x34];
 extern u32 lbl_1_rodata_26F8;
@@ -3363,7 +3345,7 @@ int fn_3_1F958(void) {
    enabled=0;
    amount=lbl_3_bss_18/10.0f;
    flag=0;
-   if(((*(u16 *)((*(u8 (*)[])&lbl_1_bss_9F8)+v1*20)>>10)&1)!=0 && (s32)lbl_3_bss_7EC04==0) flag=1;
+   if(((lbl_1_bss_9F8[v1].held.buttons>>10)&1)!=0 && (s32)lbl_3_bss_7EC04==0) flag=1;
    special=flag!=0;
    part1=0;part2=0;
    if((*(u32 *)entry&(3U << 30))!=0) enabled=1;
@@ -3732,26 +3714,6 @@ typedef struct CustomizeData {
     u8 pad_0c[0x14];
     void *unk_20;
 } CustomizeData;
-
-struct fn_3_1A1D8_lbl_1_bss_9F8_0_E20 {
-    u8 pad_0[0x10];
-    u16 unk_10;
-    u8 pad_12[0x2];
-};
-
-struct fn_3_1A1D8_lbl_1_bss_9F8 {
-    struct fn_3_1A1D8_lbl_1_bss_9F8_0_E20 unk_0[1];
-};
-
-struct fn_3_1A264_lbl_1_bss_9F8_10_E20 {
-    u16 unk_0;
-    u8 pad_2[0x12];
-};
-
-struct fn_3_1A264_lbl_1_bss_9F8 {
-    u8 pad_0[0x10];
-    struct fn_3_1A264_lbl_1_bss_9F8_10_E20 unk_10[1];
-};
 
 typedef struct {
     u8 r, g, b, a;
@@ -4382,26 +4344,6 @@ typedef struct CustomizeData {
     u8 pad_0c[0x14];
     void *unk_20;
 } CustomizeData;
-
-struct fn_3_1A1D8_lbl_1_bss_9F8_0_E20 {
-    u8 pad_0[0x10];
-    u16 unk_10;
-    u8 pad_12[0x2];
-};
-
-struct fn_3_1A1D8_lbl_1_bss_9F8 {
-    struct fn_3_1A1D8_lbl_1_bss_9F8_0_E20 unk_0[1];
-};
-
-struct fn_3_1A264_lbl_1_bss_9F8_10_E20 {
-    u16 unk_0;
-    u8 pad_2[0x12];
-};
-
-struct fn_3_1A264_lbl_1_bss_9F8 {
-    u8 pad_0[0x10];
-    struct fn_3_1A264_lbl_1_bss_9F8_10_E20 unk_10[1];
-};
 
 typedef struct {
     u8 r, g, b, a;
@@ -6854,26 +6796,6 @@ typedef struct CustomizeData {
     u8 pad_0c[0x14];
     void *unk_20;
 } CustomizeData;
-
-struct fn_3_1A1D8_lbl_1_bss_9F8_0_E20 {
-    u8 pad_0[0x10];
-    u16 unk_10;
-    u8 pad_12[0x2];
-};
-
-struct fn_3_1A1D8_lbl_1_bss_9F8 {
-    struct fn_3_1A1D8_lbl_1_bss_9F8_0_E20 unk_0[1];
-};
-
-struct fn_3_1A264_lbl_1_bss_9F8_10_E20 {
-    u16 unk_0;
-    u8 pad_2[0x12];
-};
-
-struct fn_3_1A264_lbl_1_bss_9F8 {
-    u8 pad_0[0x10];
-    struct fn_3_1A264_lbl_1_bss_9F8_10_E20 unk_10[1];
-};
 
 typedef struct {
     u8 r, g, b, a;
