@@ -4043,9 +4043,9 @@ typedef struct {
     u32 unk_c;
     u8 pad_10[0x10420 - 0x10];
     u32 unk_420;
-    u32 unk_424;
-    u32 unk_428;
-    u32 unk_42c;
+    s32 (*unk_424)(void *);
+    void (*unk_428)(void *, void *, f32);
+    void (*unk_42c)(void *, void *);
     u8 pad_430[0x10440 - 0x10430];
 } Dst;
 
@@ -4113,10 +4113,9 @@ void fn_3_4C58(void) {
             entry->unk_3ba = 1;
             dst->unk_4 = 4;
             dst->unk_0 = (u32)entry;
-            /* WARNING: compiler-diff device, not original code: volatile stores keep the callback addresses rematerialized in the loop (224 diff lines without) */
-            *(volatile u32 *)&dst->unk_428 = (u32)fn_1_FDC00; /* Ordered callback setup. */
-            *(volatile u32 *)&dst->unk_42c = (u32)fn_1_FD27C; /* Ordered callback setup. */
-            *(volatile u32 *)&dst->unk_424 = (u32)fn_1_FD324; /* Ordered callback setup. */
+            dst->unk_428 = fn_1_FDC00;
+            dst->unk_42c = fn_1_FD27C;
+            dst->unk_424 = fn_1_FD324;
             dst->unk_420 = 0; /* Ordered callback setup. */
             dst->unk_c = 0x20000000;
             fn_1_FD844(m, dst);
