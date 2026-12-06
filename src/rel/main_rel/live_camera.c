@@ -2454,19 +2454,6 @@ void fn_1_EE04(Fn1EE04Context *context) {
 /* fzgx:end fn_1_EE04 */
 
 /* fzgx:begin fn_1_EE44 noprologue */
-/* WARNING: compiler-diff device, not original code: pool primer; the retail TU pools 9350.0f, 1800.0f (read by the inlined
- * mode check below) ahead of the 210.0 compare, in the order of a standalone static helper that was fully inlined;
- * a static helper is emitted as a function here, `static inline` pools at the call sites (210.0 first) */
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fzgx_pool_prime_x(void) {
-    volatile f32 s;  /* fzgx-allow: S2 primer sink */
-    volatile f64 d;  /* fzgx-allow: S2 primer sink */
-
-    s = 9350.0f;
-    s = 1800.0f;
-    d = 210.0;
-}
-#pragma section code_type ".text"
 struct fn_1_EE44_Arg0 {
     u8 unk_0;
     u8 pad_1;
@@ -2502,7 +2489,7 @@ struct fn_1_EE44_Object {
 };
 typedef void (*Fn1EE44Handler)(struct fn_1_EE44_Arg0 *, void *);
 
-static inline void update_mode(struct fn_1_EE44_Arg0 *arg0) {
+static void update_mode(struct fn_1_EE44_Arg0 *arg0) {
     struct fn_1_EE44_Object *obj;
     if (arg0->unk_6 != 255 && arg0->unk_6 >= 0 &&
         arg0->unk_2 != 5 && arg0->unk_2 != -1) {

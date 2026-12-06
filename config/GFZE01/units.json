@@ -24274,7 +24274,9 @@
       "...bss.0": "lbl_1_bss_1148",
       "@304": "lbl_1_rodata_540",
       "@305": "lbl_1_rodata_548",
-      "@348": "lbl_1_rodata_558"
+      "@374": "lbl_1_rodata_548+0x8",
+      "@375": "lbl_1_rodata_548+0xC",
+      "@470": "lbl_1_rodata_558"
     },
     "own": [
       "lbl_1_bss_1148",
