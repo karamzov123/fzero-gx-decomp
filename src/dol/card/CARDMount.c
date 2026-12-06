@@ -4,40 +4,17 @@
 #include <dolphin/os/OSCache.h>
 #include <dolphin/os/OSRtc.h>
 
-
 /* --- dol/IsCard.c --- */
 /* --- dol/CARDCheck.c --- */
 BOOL OSDisableInterrupts(void);
 
 BOOL OSRestoreInterrupts(BOOL level);
 
-u16 fn_8002A744();
-
 extern CARDControl lbl_80177960[2];
 
 OSSramEx *__OSLockSramEx();
 
-s32 VerifyID(CARDControl *card);
-
-s32 VerifyDir(CARDControl *card, int *outCurrent);
-
-s32 VerifyFAT(CARDControl *card, int *outCurrent);
-
-void __CARDCheckSum(void *ptr, int length, u16 *checksum, u16 *checksumInv);
-
-s32 VerifyID(CARDControl *card);
-
-s32 VerifyDir(CARDControl *card, int *outCurrent);
-
-s32 VerifyFAT(CARDControl *card, int *outCurrent);
-
 s32 __CARDVerify(CARDControl *card);
-
-s32 CARDCheckExAsync(s32 chan, s32 *xferBytes, CARDCallback callback);
-
-s32 CARDCheckAsync(s32 chan, CARDCallback callback);
-
-s32 CARDCheck(s32 channel);
 
 /* --- dol/IsCard.c --- */
 extern u16 lbl_801A6518;
@@ -83,10 +60,7 @@ s32 EXIProbeEx(s32 chan);
 s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 BOOL IsCard(u32 id);
 
-
-
 u8 GameChoice : FZGX_ADDR_GameChoice;
-
 
 s32 CARDProbeEx(s32 chan, s32 *memSize, s32 *sectorSize) {
     u32 id;
@@ -141,10 +115,7 @@ s32 CARDProbeEx(s32 chan, s32 *memSize, s32 *sectorSize) {
 /* --- dol/DoMount.c --- */
 s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 
-
-
 OSSramEx *__OSLockSramEx();
-
 
 extern u32 lbl_8012ABE0[8];
 
@@ -258,7 +229,6 @@ error:
 void DoUnmount(s32 chan, s32 result);
 s32 DoMount(s32 chan);
 
-
 void __CARDMountCallback(s32 chan, s32 result) {
     CARDControl *card;
     CARDCallback callback;
@@ -303,9 +273,6 @@ BOOL OSRestoreInterrupts(BOOL level);
 s32 DoMount(s32 chan);
 void OSCancelAlarm(OSAlarm *alarm);
 void fn_80029824(s32 chan, s32 result);
-
-
-
 
 s32 CARDMountAsync(s32 chan, void *workArea, CARDCallback detachCallback,
                    CARDCallback attachCallback) {

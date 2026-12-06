@@ -20,7 +20,7 @@ rel/main_rel/mode.c:
 rel/main_rel/alloc.c:
 	.text       start:0x00004928 end:0x00005124 align:4
 	.rodata     start:0x00000160 end:0x00000178 align:8
-	.data       start:0x00002CD0 end:0x00002CD8 align:8
+	.data       start:0x00002CD0 end:0x00002CF8 align:8
 	.bss        start:0x00000F60 end:0x00000F68 align:8
 
 rel/main_rel/camera.c:
@@ -1741,8 +1741,8 @@ rel/main_rel/ptclput.c:
 rel/main_rel/data/lbl_1_data_2A40.c:
 	.data       start:0x00002A40 end:0x00002CD0 align:8
 
-rel/main_rel/data/lbl_1_data_2CD8.c:
-	.data       start:0x00002CD8 end:0x000032A8 align:8
+rel/main_rel/data/lbl_1_data_2CF8.c:
+	.data       start:0x00002CF8 end:0x000032A8 align:8
 
 rel/main_rel/data/lbl_1_data_3BD0.c:
 	.data       start:0x00003BD0 end:0x00004068 align:8

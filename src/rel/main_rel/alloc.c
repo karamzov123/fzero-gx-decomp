@@ -289,3 +289,10 @@ void fn_1_5104(void) {
     lbl_1_bss_F58 = lbl_1_bss_7AC40;
     lbl_1_bss_7AC20.unk_0 = lbl_1_bss_7AC40;
 }
+
+GXColor lbl_1_data_2CD8 = { 0x00U, 0x00U, 0x00U, 0xFFU };
+Obj_1_data_2CDC lbl_1_data_2CDC = {
+    0x00U, 0x00U, 0x00U, 0x00U, 0x0000U, -1,
+    { 0x00U, 0x00U, 0x00U, 0xFFU }, 0x00000000U
+};
+u8 lbl_1_data_2CEC[0xA] = "fade_ctrl";
