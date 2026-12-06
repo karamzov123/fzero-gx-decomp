@@ -968,6 +968,20 @@ extern void lbl_8006D7DC(Lc1212CVec *);
 extern u8 fn_1_1350C(void *arg0, u8 *arg1);
 
 /* fzgx:begin fn_1_DA34 noprologue */
+#include "version.h"
+/* Texture ids of the live-camera overlay: GFZJ01 packs its own texture table (0x9605, 0x9606,
+   0x9601, 0x945A where the other builds use 0x9607, 0x9601, 0x9602, 0x941F). */
+#if VERSION == VERSION_JPN
+#define LIVECAM_IMAGE_MODE 0x9605
+#define LIVECAM_IMAGE_A12 0x9606
+#define LIVECAM_IMAGE_B12 0x9601
+#define LIVECAM_IMAGE_B 0x945A
+#else
+#define LIVECAM_IMAGE_MODE 0x9607
+#define LIVECAM_IMAGE_A12 0x9601
+#define LIVECAM_IMAGE_B12 0x9602
+#define LIVECAM_IMAGE_B 0x941F
+#endif
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -1196,9 +1210,15 @@ char lbl_1_data_45E8[4] = "]";
 char lbl_1_data_45EC[4] = "[";
 /* Unknown retail object: the whitespace set "\t\n\v\f\r", read by no function of this group. */
 char lbl_1_data_45F0[8] = "\t\n\v\f\r";
+#if VERSION == VERSION_JPN
+char lbl_1_data_45F8[20] = "GAMECAMERA MODE\n";
+char lbl_1_data_4608[24] = "LIVE WITH GAME MODE\n";
+char lbl_1_data_4620[16] = "SELECT MODE\n";
+#else
 char lbl_1_data_45F8[16] = "GAME CAMERA\n";
 char lbl_1_data_4608[24] = "LIVE WITH GAME CAMERA\n";
 char lbl_1_data_4620[16] = "SELECT CAMERA\n";
+#endif
 char lbl_1_data_4630[4] = "%s\n";
 char lbl_1_data_4634[4] = "%4d";
 char lbl_1_data_4638[4] = "cam";
@@ -2219,7 +2239,7 @@ void fn_1_E688(f32 alpha) {
         fn_1_4F734(&packet);
     }
     packet = lbl_1_rodata_26F8;
-    packet.image = 0x9607;
+    packet.image = LIVECAM_IMAGE_MODE;
     packet.x = 320.0f;
     packet.y = 62.0f;
     packet.z = 3.0f;
@@ -2583,7 +2603,7 @@ void fn_1_F3D0(fn_1_F3D0_Arg *arg) {
         fn_1_4AE0C(lbl_1_data_4634, value);
 
         packet1 = lbl_1_rodata_26F8;
-        packet1.image = (lbl_1_bss_960 == 12) ? 0x9601 : 0x9401;
+        packet1.image = (lbl_1_bss_960 == 12) ? LIVECAM_IMAGE_A12 : 0x9401;
         packet1.x = 588.0f;
         packet1.y = 443.0f;
         packet1.alpha = alpha;
@@ -2592,7 +2612,7 @@ void fn_1_F3D0(fn_1_F3D0_Arg *arg) {
 
         alpha = lbl_1_bss_1160[2];
         packet2 = lbl_1_rodata_26F8;
-        packet2.image = (lbl_1_bss_960 == 12) ? 0x9602 : 0x941F;
+        packet2.image = (lbl_1_bss_960 == 12) ? LIVECAM_IMAGE_B12 : LIVECAM_IMAGE_B;
         fn_1_520A0();
         fn_1_52070(0x220);
         packet2.x = 480.0f;
