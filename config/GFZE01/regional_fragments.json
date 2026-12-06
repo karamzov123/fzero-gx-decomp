@@ -1677,7 +1677,7 @@
       "fn_3_33A0"
     ],
     "status": "matching",
-    "mw_version": null,
+    "mw_version": "GC/2.5",
     "extra_cflags": [],
     "tu": "rel/customize/_prolog_regional.c",
     "matching_for": [
