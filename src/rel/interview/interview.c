@@ -2278,7 +2278,7 @@ typedef struct InterviewTimer {
 extern InterviewInput lbl_1_bss_9F8[];
 extern u8 lbl_1_bss_25E98;
 extern InterviewTimer lbl_1_bss_5138;
-extern u32 fn_17_1798(void);
+extern void fn_17_1798(void);
 extern void fn_17_9F8(void);
 extern u8 fn_1_B7C00(void);
 extern void fn_1_FA650(void);
@@ -2314,10 +2314,10 @@ void fn_17_2B9C(void) {
 /* fzgx:end fn_17_2B9C */
 
 /* fzgx:begin fn_17_2D24 */
-extern void fn_17_3270(u32, u32);
+extern void fn_17_3270(void *arg0, void *arg1);
 
 void fn_17_2D24(void) {
-    fn_17_3270(lbl_17_bss_14, lbl_17_bss_18);
+    fn_17_3270((void *)lbl_17_bss_14, (void *)lbl_17_bss_18);
 }
 /* fzgx:end fn_17_2D24 */
 
@@ -2458,25 +2458,25 @@ extern f32 lbl_17_rodata_E0[54];
 
 extern u32 fn_1_A0680(void);
 extern void fn_1_41048(void);
-extern u32 fn_17_3C5C(void);
-extern u32 fn_17_424C(void);
+extern void fn_17_3C5C(void);
+extern void fn_17_424C(void);
 extern u32 fn_1_7BA08(u32,u32,u32);
 extern u32 fn_1_7BA48(u32);
 extern void fn_1_7BAF8(void);
-extern u32 fn_17_3090(void);
+extern void fn_17_3090(void);
 extern void fn_17_71DC(void);
-extern u32 fn_17_3160(void);
+extern void fn_17_3160(void);
 extern void fn_17_72BC(void);
 extern void fn_17_38C4(void);
 extern void fn_17_334C(void);
-extern u32 fn_17_49DC(void);
+extern void fn_17_49DC(void);
 extern void lbl_8006D758(void);
 extern void mathutil_mtxA_rotate_y(s16);
 extern u32 mathutil_mtxA_rotate_x(u32);
 extern void lbl_8006E1B0(void *, void *);
 extern void fn_80074CF4(f32,f32,f32);
 extern void camera_set_state_flag(u8);
-extern u32 fn_17_7F94(void);
+extern void fn_17_7F94(void);
 extern u32 fn_8004CD70(u32,void *,u32);
 extern u32 fn_80051E64(u32,void *,u32);
 extern void fn_1_A1588(void *, u32);
@@ -128839,7 +128839,7 @@ extern InterviewGlobals lbl_17_bss_60;
 extern u32 lbl_17_bss_58[2];
 extern void fn_17_60B4(void);
 extern void fn_1_154F1C(void);
-extern void fn_17_8C7C(s32 arg0);
+extern void fn_17_8C7C(s16 arg0);
 
 void fn_17_5FA8(void) {
     InterviewGlobals *globals = &lbl_17_bss_60;
@@ -144594,10 +144594,10 @@ struct dat_s {
 
 
 
-extern u32 fn_17_849C(f32);
-extern u32 fn_17_8870(f32);
-extern u32 fn_17_8B44(f32);
-extern u32 fn_17_8F84(void);
+extern void fn_17_849C(f32 value);
+extern void fn_17_8870(f32 alpha);
+extern void fn_17_8B44(f32 arg0);
+extern void fn_17_8F84(void);
 extern void fn_17_86C4(f32, f32, f32, f32);
 extern void fn_17_87C0(f32);
 extern void fn_17_8D28(void);
@@ -144722,7 +144722,7 @@ void fn_17_802C(void) {
             v34 = fn_17_802C_Clamp(v34, 0.0f, 1.0f);
             pb->unk_114 = v34;
         }
-        v33 = fn_17_8B44(pb->unk_114);
+        fn_17_8B44(pb->unk_114);
     }
     return;
 }
@@ -145499,7 +145499,7 @@ struct fn_17_8D28_lbl_17_rodata_0 {
 };
 
 extern struct fn_17_8D28_lbl_17_rodata_0 lbl_17_rodata_0;
-extern u32 fn_17_8E68(u32, u32);
+extern void fn_17_8E68(s16 arg0, s16 arg1);
 extern const FontDrawPacket lbl_1_rodata_26F8;
 extern void fn_1_51914(const Sig_fn_1_51914_fn_1_51914_state *);
 extern void fn_1_51990(void *);
