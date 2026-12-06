@@ -1034,8 +1034,8 @@ extern u32 fn_1_45D0(void *arg0, void *arg1, u32 *arg2, int arg3);
 extern void fn_80063094(s32 arg0, void *arg1, s32 arg2);
 extern void fn_80065D70(int);
 
-extern u32 fn_1_864E8(int);
-extern void *fn_1_86254(int);
+extern u32 fn_1_864E8(s32 arg0);
+extern void *fn_1_86254(s32 index);
 
 typedef struct {
     u8 pad[0x10C];
@@ -1043,11 +1043,11 @@ typedef struct {
     s32 field_110;
 } FnA4BC8State;
 
-void fn_1_A4BC8(void *arg0, void *arg1, FnA4BC8State *state) {
+void fn_1_A4BC8(u32 arg0, void *arg1, FnA4BC8State *state) {
     u32 flags;
 
-    flags = fn_1_864E8((int)arg0);
-    fn_1_86254((int)arg0);
+    flags = fn_1_864E8(arg0);
+    fn_1_86254(arg0);
 
     if (!(flags & 0x00010880)) {
         if (state->field_10C && state->field_110 &&
