@@ -1,5 +1,4 @@
 #include "types.h"
-#include "game/pad.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "rel/customize/emblem_color.h"
@@ -42,11 +41,20 @@ typedef struct EmblemEntry {
 } EmblemEntry;
 
 /* controller records of 0x14 bytes */
+typedef struct PadStatus {
+    u16 unk_0;
+    u8 pad_2[6];
+    u16 unk_8;
+    u8 pad_A[6];
+    u16 unk_10;
+    u16 unk_12;
+} PadStatus;
 
 extern u32 lbl_801A6410;
 extern s32 lbl_801A66B4;
 extern u16 lbl_1_bss_96A;
-extern GamePad lbl_1_bss_9F8[4];
+/* lbl_1_bss_9F8: table of 0x14-byte entries with a u16 flag word at +8 */
+extern PadStatus lbl_1_bss_9F8[];
 extern FontDrawPacket lbl_1_rodata_26F8;
 extern u32 *lbl_1_bss_6EAD0[];
 
@@ -276,14 +284,14 @@ void fn_3_13508(void) {
         flags = lbl_3_bss_A17A0.flags;
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (!PPC_RLWNM(flags, 7, 31, 31)) {
-            if ((lbl_1_bss_9F8[lbl_3_bss_A17A0.unk_28].pressed.buttons >> 11) & 1) {
+            if ((lbl_1_bss_9F8[lbl_3_bss_A17A0.unk_28].unk_8 >> 11) & 1) {
                 if (flags & 0x80000000) {
                     lbl_3_bss_A17A0.flags = flags & 0x7FFFFFFF;
                 } else {
                     lbl_3_bss_A17A0.flags = flags | 0x80000000;
                 }
             }
-            if ((lbl_1_bss_9F8[lbl_3_bss_A17A0.unk_28].pressed.buttons >> 4) & 1) {
+            if ((lbl_1_bss_9F8[lbl_3_bss_A17A0.unk_28].unk_8 >> 4) & 1) {
                 fn_1_A2D84(0xA9150600);
                 fn_3_19D50();
             }
@@ -293,13 +301,13 @@ void fn_3_13508(void) {
     flags = lbl_3_bss_A17A0.flags;
     /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
     if (PPC_RLWNM(flags, 7, 31, 31)) {
-        if ((lbl_1_bss_9F8[lbl_3_bss_A17A0.unk_28].pressed.buttons >> 9) & 1) {
+        if ((lbl_1_bss_9F8[lbl_3_bss_A17A0.unk_28].unk_8 >> 9) & 1) {
             lbl_3_bss_A17A0.flags = flags & ~0x02000000;
         }
         return;
     }
 
-    if (((lbl_1_bss_9F8[lbl_3_bss_A17A0.unk_28].pressed.buttons >> 12) & 1) &&
+    if (((lbl_1_bss_9F8[lbl_3_bss_A17A0.unk_28].unk_8 >> 12) & 1) &&
         fn_3_19C94() != 16 && fn_3_19C94() != 15 &&
         fn_3_19C94() != 17 && fn_3_19C94() != 12) {
         lbl_3_bss_A17A0.flags |= 0x02000000;
