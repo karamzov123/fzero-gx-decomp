@@ -245,11 +245,12 @@ extern const f32 lbl_1_rodata_CF40[];
 extern void fn_1_150F74(void *self);
 
 /* fzgx:begin fn_1_14EEC4 */
+#include "rel/main_rel/selection_text.h"
 typedef struct {
     u32 values[3][6];
 } StaticDispTable;
 
-void *fn_1_14EEC4(s16 index, void *obj, s16 subindex) {
+char *fn_1_14EEC4(s16 index, char *obj, s16 subindex) {
     StaticDispTable table;
 
     table = *(StaticDispTable *)lbl_1_rodata_B884;

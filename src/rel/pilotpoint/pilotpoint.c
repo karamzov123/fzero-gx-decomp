@@ -323,7 +323,6 @@ typedef struct PPDisp {
 } PPDisp;
 extern void fn_1_13EF64(s16, s16, s32, void *, u32, fn_14_1090_Color *, s32, f32);
 extern char *fn_1_13F72C(f32, s16, char *);
-extern char *fn_1_14EE00(s16, char *, s16);
 extern void *fn_1_14F6F8(s16, s16, s16, PPDisp *);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
 extern void fn_1_494DC(s32);
@@ -2936,6 +2935,7 @@ void fn_14_6494(void) {
 /* fzgx:end fn_14_6494 */
 
 /* fzgx:begin fn_14_6758 */
+#include "rel/main_rel/selection_text.h"
 static inline void fn_14_6758_GetSelected(s16 *pa, s16 *pb, s16 *pc) {
     s16 quot;
     s16 slot;

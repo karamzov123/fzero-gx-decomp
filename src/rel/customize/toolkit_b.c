@@ -678,7 +678,6 @@ extern void fn_1_495A0(f32 value);
 extern char *fn_1_14FEAC(s16 arg0, s16 arg1, s16 arg2, char *out, s16 arg4);
 extern void fn_1_494DC(s16 index);
 extern void fn_1_4962C(void);
-extern int fn_1_14EE00(s16 arg0, void *arg1, s16 arg2);
 extern s16 fn_1_14EF40(void *arg0, void *arg1, void *arg2);
 extern void fn_1_14F6F8(s16, s16, s16, char *);
 extern void fn_1_136714(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, FontVertexCallback arg7);
@@ -781,7 +780,6 @@ extern void fn_1_134AD4(void);
 extern void fn_1_13ABA8(u32 arg0);
 extern void fn_1_138120(void* arg0);
 extern void fn_1_49748(f32 value);
-extern void *fn_1_14EEC4(s16 index, void *obj, s16 subindex);
 extern char *fn_1_14EA74(s16 arg0, char *arg1, s16 arg2);
 extern f32 fn_1_A6FE8(void);
 extern s32 fn_3_1EFE4(void);
@@ -977,6 +975,7 @@ extern const f32 lbl_3_rodata_A68;
 extern void fn_3_2C290(fn_3_2C290_Arg *arg0);
 
 /* fzgx:begin fn_3_1C278 noprologue */
+#include "rel/main_rel/selection_text.h"
 #include "types.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
@@ -1143,7 +1142,6 @@ extern void fn_1_495A0(f32);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
 extern void fn_1_494DC(s16);
 extern void fn_1_4962C(void);
-extern char *fn_1_14EE00(s16, char *, s16);
 extern s16 fn_1_14EF40(s16, s16, s16);
 extern void fn_1_14F6F8(s16, s16, s16, char *);
 extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, FontVertexCallback);
@@ -1323,6 +1321,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
 /* fzgx:end fn_3_1C278 */
 
 /* fzgx:begin fn_3_1C8D0 noprologue */
+#include "rel/main_rel/selection_text.h"
 #include "types.h"
 #include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
@@ -1562,7 +1561,6 @@ extern void fn_1_495A0(f32);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
 extern void fn_1_494DC(s16);
 extern void fn_1_4962C(void);
-extern char *fn_1_14EE00(s16, char *, s16);
 extern s16 fn_1_14EF40(s16, s16, s16);
 extern void fn_1_14F6F8(s16, s16, s16, char *);
 extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, FontVertexCallback);
@@ -4127,9 +4125,7 @@ extern void fn_1_138120(void *);
 extern void fn_1_495B0(u32 value);
 extern void fn_1_4965C(u8 value);
 extern void fn_1_49748(f32 value);
-extern void *fn_1_14EEC4(s16 index, void *obj, s16 subindex);
 extern char *fn_1_14EA74(s32, char *, s16);
-extern int fn_1_14EE00(s16 arg0, void *arg1, s16 arg2);
 extern f32 fn_1_A6FE8(void);
 extern u32 fn_3_1EFE4(void);
 extern u32 lbl_801A66C0[1];
@@ -4779,9 +4775,7 @@ extern void fn_1_138120(void *);
 extern void fn_1_495B0(u32 value);
 extern void fn_1_4965C(u8 value);
 extern void fn_1_49748(f32 value);
-extern void *fn_1_14EEC4(s16 index, void *obj, s16 subindex);
 extern char *fn_1_14EA74(s32, char *, s16);
-extern int fn_1_14EE00(s16 arg0, void *arg1, s16 arg2);
 extern f32 fn_1_A6FE8(void);
 extern u32 fn_3_1EFE4(void);
 extern u32 lbl_801A66C0[1];
@@ -5308,6 +5302,7 @@ s32 fn_3_20B3C(s16 *arg0) {
 /* fzgx:end fn_3_20B3C */
 
 /* fzgx:begin fn_3_21300 noprologue */
+#include "rel/main_rel/selection_text.h"
 #include "types.h"
 #include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
@@ -5676,7 +5671,6 @@ extern void fn_1_4AE0C(const char *, ...);
 extern void fn_1_50190(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_1_50164(f32, f32, f32, f32, void *);
 extern char *fn_1_14EA74(s32, char *, s16);
-extern int fn_1_14EE00(s16, void *, s16);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 
@@ -7245,9 +7239,7 @@ extern void fn_1_138120(void *);
 extern void fn_1_495B0(u32 value);
 extern void fn_1_4965C(u8 value);
 extern void fn_1_49748(f32 value);
-extern void *fn_1_14EEC4(s16 index, void *obj, s16 subindex);
 extern char *fn_1_14EA74(s32, char *, s16);
-extern int fn_1_14EE00(s16 arg0, void *arg1, s16 arg2);
 extern f32 fn_1_A6FE8(void);
 extern u32 fn_3_1EFE4(void);
 extern u32 lbl_801A66C0[1];
@@ -8439,6 +8431,7 @@ void fn_3_240DC(const struct FontDrawPacket *packet, struct FontVertex *vertices
 /* fzgx:end fn_3_240DC */
 
 /* fzgx:begin fn_3_24138 noprologue */
+#include "rel/main_rel/selection_text.h"
 #include "types.h"
 #include "rel/customize/toolkit_render.h"
 #include "rel/customize/globals.h"
@@ -8606,11 +8599,9 @@ extern void fn_1_4955C(f32, f32);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_4954C(f32);
 extern void fn_1_49748(f32);
-extern char *fn_1_14EEC4(s16, void *, s16);
 extern void fn_1_4AE0C(const char *, ...);
 extern f32 lbl_8006D188(u32);
 extern char *fn_1_14EA74(s16, void *, s16);
-extern char *fn_1_14EE00(s16, void *, s16);
 #include "rel/customize/data/lbl_3_data_4648.h"
 extern void fn_3_7A08(s16 *, s16 *, int);
 
@@ -8777,7 +8768,7 @@ void fn_3_24138(u32 arg0, u32 arg1, u32 arg2) {
             FontColor color0 = {25, 255, 25, 0};
             fn_1_49514(&color0);
         }
-        fn_1_4AE0C((char *)lbl_3_data_4B84, fn_1_14EEC4(category_state->unk_18, &text, v0));
+        fn_1_4AE0C((char *)lbl_3_data_4B84, fn_1_14EEC4(category_state->unk_18, text.chars, v0));
         fn_1_49410();
         fn_1_495B0(0x80000000);
         fn_1_4965C(2);
@@ -8898,7 +8889,7 @@ void fn_3_24138(u32 arg0, u32 arg1, u32 arg2) {
             FontColor color3 = {255, 255, 0, 0};
             fn_1_49514(&color3);
         }
-        fn_1_4AE0C((char *)lbl_3_data_4B84, fn_1_14EE00(kind, &text, v0));
+        fn_1_4AE0C((char *)lbl_3_data_4B84, fn_1_14EE00(kind, text.chars, v0));
     }
 }
 /* fzgx:end fn_3_24138 */
@@ -10093,6 +10084,7 @@ void fn_3_26A34(s16 x, s16 y, s16 z) {
 /* fzgx:end fn_3_26A34 */
 
 /* fzgx:begin fn_3_273F4 noprologue */
+#include "rel/main_rel/selection_text.h"
 typedef signed short s16;
 #include "types.h"
 #include "rel/customize/toolkit_render.h"
@@ -10287,9 +10279,7 @@ extern void fn_1_138120(void *);
 extern void fn_1_495B0(u32 value);
 extern void fn_1_4965C(u8 value);
 extern void fn_1_49748(f32 value);
-extern void *fn_1_14EEC4(s16 index, void *obj, s16 subindex);
 extern char *fn_1_14EA74(s32, char *, s16);
-extern int fn_1_14EE00(s16 arg0, void *arg1, s16 arg2);
 
 
 struct Sig_fn_1_8D1EC_fn_1_8D210_car;

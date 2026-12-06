@@ -2699,3 +2699,13 @@ baseline object signatures are unchanged, the retail comparisons and all
 now reaches the selection-display name formatter `fn_1_14EE00`: its current
 definition returns the output buffer as an integer, but callers also declare
 it as a string pointer. The whole-container split remains unchanged.
+
+At `75ca82b04`, recover the shared string-buffer contracts of `fn_1_14EE00`
+and its sibling `fn_1_14EEC4`: both copy a selected name and return the
+caller's buffer. Customize, Pilotpoint, and Profile now use those signatures.
+Both USA formatters and the shared Japan/PAL `fn_1_14EEC4` match retail.
+All 48 target hashes and lint pass, with no source registration changes.
+The next whole-container diagnostic is `fn_1_14EF40`. Its callers pass
+numeric indices, but the definition used pointer placeholders. A straight
+32-bit integer signature changed the USA caller's code; a 16-bit signature
+changed the callee as well. Neither experiment was retained.

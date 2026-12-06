@@ -677,7 +677,6 @@ extern MachineParameterRecord lbl_1_data_28060[];
 extern s32 lbl_1_data_416B8[][3];
 extern fn_16_3BCC_lbl_16_bss_A8_entry *lbl_16_bss_A8[];
 extern void fn_1_50164(f32 a, f32 b, f32 c, f32 d);
-extern int fn_1_14EE00(s16 arg0, void *arg1, s16 arg2);
 extern u8 lbl_16_data_830C0[704];
 extern u8 lbl_16_data_83440[];
 extern void fn_1_51564(u16 first, u16 second, u16 third, u16 fourth, u16 fifth, u16 sixth);
@@ -38945,6 +38944,7 @@ void fn_16_3340(s16 arg0) {
 /* fzgx:end fn_16_3340 */
 
 /* fzgx:begin fn_16_3BCC noprologue */
+#include "rel/main_rel/selection_text.h"
 #include "types.h"
 #include "font.h"
 
@@ -38985,7 +38985,6 @@ extern void fn_1_50164(FontDrawPacket *, f32, f32, f32, f32);
 extern void fn_1_495A0(f32);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_49514(u32 *);
-extern int fn_1_14EE00(s16, void *, s16);
 
 /* the retail TU's .data objects this function uses, at their retail offsets, so MWCC addresses them off one
  * section base; the table's contents do not matter here (nonzero so it stays in .data), and the string
