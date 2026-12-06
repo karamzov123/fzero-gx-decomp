@@ -4189,8 +4189,6 @@ extern struct fn_16_20F4_A48 lbl_1_bss_A48[];
 extern struct fn_16_20F4_BF0 lbl_1_bss_BF0[];
 /* WARNING: compiler-diff device, not original code: 14 diff lines without it */
 #pragma opt_propagation off
-/* WARNING: compiler-diff device, not original code: identity helper; plain pool[n] swaps f0/f1 (4 diff lines), operand-swapped and split spellings also differ */
-static inline const f32 *fn_16_20F4_array_read(const f32 *array) { return array; }
 s32 fn_16_20F4(void) {
     s32 idx = lbl_1_bss_8B614.unk_8;
     s16 flag = 0;
@@ -4198,16 +4196,14 @@ s32 fn_16_20F4(void) {
     s32 b;
     s32 t;
     f32 v;
-    const f32 *pool = lbl_16_rodata_0;
     a = lbl_1_bss_8B614.unk_2A + lbl_1_bss_A48[idx].unk_0 / 20;
     a = (a > 0x168) ? 0 : (a < 0 ? 0x168 : a);
     lbl_1_bss_8B614.unk_2A = a;
     b = lbl_1_bss_8B614.unk_28 + lbl_1_bss_A48[idx].unk_1 / 20;
     b = (b > 0x168) ? 0 : (b < 0 ? 0x168 : b);
     lbl_1_bss_8B614.unk_28 = b;
-    v = lbl_1_bss_8B614.unk_18 + (f32)(lbl_1_bss_BF0[idx].unk_C * fn_16_20F4_array_read(pool)[6]);
-    v = (v < fn_16_20F4_array_read(pool)[20]) ? fn_16_20F4_array_read(pool)[20]
-      : (v > fn_16_20F4_array_read(pool)[21] ? fn_16_20F4_array_read(pool)[21] : v);
+    v = lbl_1_bss_8B614.unk_18 + (f32)(lbl_1_bss_BF0[idx].unk_C / 2.0f);
+    v = (v < -30.0f) ? -30.0f : (v > -6.0f ? -6.0f : v);
     lbl_1_bss_8B614.unk_18 = v;
     if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 4)) {
         fn_1_A2D84(0xA9010000);

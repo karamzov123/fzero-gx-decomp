@@ -29647,7 +29647,9 @@
       "@219": "lbl_16_rodata_0+0x40",
       "@220": "lbl_16_rodata_0+0x44",
       "@221": "lbl_16_rodata_0+0x48",
-      "@222": "lbl_16_rodata_0+0x4C"
+      "@222": "lbl_16_rodata_0+0x4C",
+      "@505": "lbl_16_rodata_0+0x50",
+      "@506": "lbl_16_rodata_0+0x54"
     },
     "extra_cflags": []
   },
