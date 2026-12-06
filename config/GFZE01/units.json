@@ -384,23 +384,11 @@
     "module": "customize",
     "source": "rel/customize/_prolog/fn_3_4A84.c",
     "symbols": [
-      "fn_3_4A84"
-    ],
-    "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/customize/_prolog.c"
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/_prolog/fn_3_4BEC.c",
-    "symbols": [
+      "fn_3_4A84",
       "fn_3_4BEC",
       "fn_3_4C58"
     ],
     "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [],
     "tu": "rel/customize/_prolog.c",
     "collapsed": true
   },
@@ -572,36 +560,19 @@
     "module": "customize",
     "source": "rel/customize/_prolog/fn_3_6AC4.c",
     "symbols": [
-      "fn_3_6AC4"
+      "fn_3_6AC4",
+      "fn_3_6D2C"
     ],
     "status": "matching",
     "matching_for": [
       "GFZE01"
     ],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
     "tu": "rel/customize/_prolog.c",
     "pool": {
-      "...bss.0": "lbl_3_bss_0",
-      "fzgx_obj_lbl_3_bss_0": "lbl_3_bss_0",
-      "fzgx_obj_lbl_3_bss_8": "lbl_3_bss_8",
-      "fzgx_obj_lbl_3_bss_C": "lbl_3_bss_C",
-      "fzgx_obj_lbl_3_bss_20": "lbl_3_bss_20",
-      "fzgx_obj_lbl_3_bss_F0": "lbl_3_bss_F0",
-      "fzgx_obj_lbl_3_bss_7E084": "lbl_3_bss_7E084",
-      "fzgx_obj_lbl_3_bss_7E23C": "lbl_3_bss_7E23C"
-    }
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/_prolog/fn_3_6D2C.c",
-    "symbols": [
-      "fn_3_6D2C"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/customize/_prolog.c"
+      "...bss.0": "lbl_3_bss_0"
+    },
+    "collapsed": true
   },
   {
     "module": "customize",
@@ -637,60 +608,26 @@
     "module": "customize",
     "source": "rel/customize/_prolog/fn_3_6F90.c",
     "symbols": [
-      "fn_3_6F90"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/customize/_prolog.c"
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/_prolog/fn_3_7038.c",
-    "symbols": [
+      "fn_3_6F90",
       "fn_3_7038"
     ],
     "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": null,
-    "extra_cflags": [],
+    "mw_version": "GC/1.3.2",
     "tu": "rel/customize/_prolog.c",
+    "collapsed": true,
     "pool": {
       "...bss.0": "lbl_3_bss_0",
       "...data.0": "lbl_3_data_0"
-    }
+    },
+    "matching_for": [
+      "GFZE01"
+    ]
   },
   {
     "module": "customize",
     "source": "rel/customize/_prolog/fn_3_7360.c",
     "symbols": [
-      "fn_3_7360"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/customize/_prolog.c",
-    "pool": {
-      "...bss.0": "lbl_3_bss_0",
-      "fzgx_obj_lbl_3_bss_0": "lbl_3_bss_0",
-      "fzgx_obj_lbl_3_bss_8": "lbl_3_bss_8",
-      "fzgx_obj_lbl_3_bss_C": "lbl_3_bss_C",
-      "fzgx_obj_lbl_3_bss_18": "lbl_3_bss_18",
-      "fzgx_obj_lbl_3_bss_20": "lbl_3_bss_20",
-      "fzgx_obj_lbl_3_bss_F0": "lbl_3_bss_F0",
-      "fzgx_obj_lbl_3_bss_7E6F0": "lbl_3_bss_7E6F0",
-      "fzgx_obj_lbl_3_bss_7EBA0": "lbl_3_bss_7EBA0"
-    }
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/_prolog/fn_3_7594.c",
-    "symbols": [
+      "fn_3_7360",
       "fn_3_7594",
       "fn_3_7688",
       "fn_3_7770",
@@ -708,7 +645,11 @@
     "matching_for": [
       "GFZE01"
     ],
+    "mw_version": "GC/1.3.2",
     "tu": "rel/customize/_prolog.c",
+    "pool": {
+      "...bss.0": "lbl_3_bss_0"
+    },
     "collapsed": true
   },
   {

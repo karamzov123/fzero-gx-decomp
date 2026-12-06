@@ -2962,3 +2962,21 @@ This unlocked two verified pooled consolidations on `GC/2.5` (`-fp_contract off`
 `rel/interview/interview.c` drops from 50 to 48 units; all four merged units
 were `GFZE01`-only. All three regional builds (GFZP01, GFZJ01, GFZE01; 16/16
 hashes each) and `fzgx lint` (0 findings) pass.
+
+### `customize/_prolog.c` prototype reconciliation and four consolidations
+
+At `7662861ae`, unified conflicting per-block prototypes across
+`src/rel/customize/_prolog.c` (`fn_1_435C`, `fn_1_426C`, `strcpy`, `strstr`,
+`fn_3_4A84`, `fn_3_6AC4`, `fn_3_7360`, `fn_80008BA8`, `fn_80008BEC`,
+`fn_1_F809C` in `fn_3_7360`, `fn_1_12A2B8`, and `fn_1_12A2D0`).
+
+This unlocked four verified `GC/1.3.2` consolidations, reducing
+`rel/customize/_prolog.c` from 50 to 46 units:
+- `fn_3_4A84.c..fn_3_4BEC.c` (unpooled, all regions)
+- `fn_3_6AC4.c..fn_3_6D2C.c` (pooled, `GFZE01`)
+- `fn_3_6F90.c..fn_3_7038.c` (pooled, `GFZE01`)
+- `fn_3_7360.c..fn_3_7594.c` (pooled, `GFZE01`)
+
+Japan and PAL regional fragments for `fn_3_6D2C.c` and `fn_3_6F90.c` were
+preserved in `config/GFZE01/regional_fragments.json`. All three regional builds
+(GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings) pass.
