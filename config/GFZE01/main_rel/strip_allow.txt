@@ -88,3 +88,6 @@ bg_cas_c_stripped_2  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code 
 spline_d_stripped_0  # spline_d.c, WARNING: compiler-diff device. Stub for a debug dump retail stripped; creates the unread .data format strings 0x3E910..0x3E9B0 in retail order. Retail has no copy
 phys_vec_flip  # phys.c, inlined at the -1.0f sites of DDF80..E1A00; defined first because retail pools -1.0f at the TU start
 unit_sign  # phys.c, inlined in fn_1_DEDC4; defined first because retail pools its limits at the TU start
+phys_dir_tiny  # phys.c, inlined at the direction-vector draws of DCFA4 and DD4DC; defined first because retail pools the 2^-23 double there
+phys_dir_scale  # phys.c, inlined at the same draws; retail pools 0.0f and 5.0f here
+phys_draw_color  # phys.c, inlined in DCFA4; retail pools 1.0f here, before the color table

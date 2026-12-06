@@ -412,11 +412,16 @@ extern void *game_camera_get(void);
 
 
 /* fzgx:begin fn_1_DCFA4 */
+#include "dolphin/gx/GXStruct.h"
 /* Plain static helpers defined ahead of every function of the TU: MWCC pools their literals (-1.0f and the
  * unit_sign limits) at the definition, which is where retail has them (pool 0x0..0x13). The calls are inlined and
  * the out-of-line copies are dead-stripped at link (strip_allow.txt). */
 static void phys_vec_flip(Vec3 *v) {
     psvec_scale(v, -1.0f, v);
+}
+
+static inline f32 clamp_f32(f32 x, f32 lo, f32 hi) {
+    return x < lo ? lo : x > hi ? hi : x;
 }
 
 /* 1 if c is +1, -1 if it is -1 (within one ulp), else 0 */
@@ -430,24 +435,29 @@ static s16 unit_sign(f32 c) {
     return 0;
 }
 
-/* WARNING: compiler-diff device, not original code: pool primer. fn_1_DCFA4 and fn_1_DD4DC read the pool through
- * lbl_1_rodata_6780, so nothing in the TU creates retail's pool from 0x18 to 0x4C in order; this primer lays them out
- * (the later functions' own literals then land on retail's offsets). */
-#pragma section code_type ".fzgxpool"
-static void fzgx_phys_pool_primer(volatile f32 *f, volatile f64 *d) {  /* fzgx-allow: S2 pool primer sink */
-    *d = 1.1920928955078125e-07;
-    *f = 0.0f;
-    *f = 5.0f;
-    *f = 1.0f;
-    *f = 2.3418408851396162e-38f;
-    *f = 0.1f;
-    *f = 0.5f;
-    *f = 10.0f;
-    *f = 182.04444885253906f;
-    *d = 4503599627370496.0;
-    *f = -0.0027222223579883575f;
+/* a direction vector shorter than this has no usable angles */
+static BOOL phys_dir_tiny(f32 len) {
+    return PPC_FABS(len) < 1.1920928955078125e-07;
 }
-#pragma section code_type ".text"
+
+/* draw scale of a direction vector: its length times 5, clamped to 0..5 */
+static f32 phys_dir_scale(f32 len) {
+    return clamp_f32(5.0f * len, 0.0f, 5.0f);
+}
+
+static void phys_draw_color(u32 first) {
+    f32 a, b;
+    if (first) {
+        a = 1.0f;
+        b = 0.0f;
+        fn_1_56298(a,b,b,a);
+    } else {
+        a = 0.0f;
+        b = 1.0f;
+        fn_1_56298(a,b,a,b);
+    }
+}
+
 
 /* begin game/main_rel/bg_for_types.h (deltawave784/fzgx, CC0) */
 #ifndef GAME_MAIN_REL_BG_FOR_TYPES_H
@@ -479,27 +489,12 @@ static inline void matrix_translation(DCFA4Mtx *m) {
     m->m[1][3] = y;
     m->m[2][3] = z;
 }
-static inline void draw_color(u8 *p, u32 first) {
-    f32 a, b;
-    if (first) {
-        a = *(f32 *)(p+0x28);
-        b = *(f32 *)(p+0x20);
-        fn_1_56298(a,b,b,a);
-    } else {
-        a = *(f32 *)(p+0x20);
-        b = *(f32 *)(p+0x28);
-        fn_1_56298(a,b,a,b);
-    }
-}
-
-static inline void draw_vec(Vec3 *v, s16 *angles, u8 *pool) {
+static inline void draw_vec(Vec3 *v, s16 *angles) {
     f32 x;
     f32 y;
     f32 len;
     f32 z;
     f32 scale;
-    f32 max;
-    f32 min;
     x = v->x;
     y = v->y;
     len = x*x;
@@ -507,23 +502,19 @@ static inline void draw_vec(Vec3 *v, s16 *angles, u8 *pool) {
     len += y * y;
     len += z * z;
     len = lbl_8006D0B4(len);
-    if (!(PPC_FABS(len) < *(f64 *)(pool + 0x18))) {
+    if (!phys_dir_tiny(len)) {
         fn_8006EE70(v, angles);
         mathutil_mtxA_rotate_z(angles[2]);
         mathutil_mtxA_rotate_y(angles[1]);
         mathutil_mtxA_rotate_x(angles[0]);
-        max = *(f32 *)(pool+0x24);
-        min = *(f32 *)(pool+0x20);
-        scale = max * len;
-        scale = scale < min ? min : scale > max ? max : scale;
-        lbl_8006E15C(*(f32 *)(pool+0x28), *(f32 *)(pool+0x28), scale);
+        scale = phys_dir_scale(len);
+        lbl_8006E15C(1.0f, 1.0f, scale);
         fn_80072558();
         fn_1_556B8(*(void **)(lbl_1_bss_38454->unk_8 + 0x38));
     }
 }
 
 void fn_1_DCFA4(u32 arg0) {
-    u8 *p_lbl_1_rodata_6780;
     u64 flags;
     u32 v0;
     DCFA4Mtx m1;
@@ -541,8 +532,6 @@ void fn_1_DCFA4(u32 arg0) {
     s16 angles2[3];
     s16 angles3[3];
     s16 angles4[3];
-    u32 color;
-    p_lbl_1_rodata_6780 = (u8 *)&lbl_1_rodata_6780;
 
     if (*(u32 *)(arg0+324) != 0) {
         flags = *(u64 *)(arg0 + 312);
@@ -559,8 +548,10 @@ void fn_1_DCFA4(u32 arg0) {
         lbl_8006E1B0(&loc_74, &screen2);
         lbl_8006DCA4();
         fn_80072558();
-        color = *(u32 *)(p_lbl_1_rodata_6780+0x2c);
-        fn_1_57810(2, &screen1, &color);
+        {
+            GXColor color = {0, 255, 0, 255};
+            fn_1_57810(2, &screen1, &color);
+        }
         psvec_sub(&loc_74, (void *)(arg0+0x54), &delta1);
         lbl_8006D784(&m1);
         lbl_8006DBAC((void *)(arg0+0xc4));
@@ -569,12 +560,12 @@ void fn_1_DCFA4(u32 arg0) {
         fn_1_DDF80( (((Vec3 *)(arg0+0x44))), ((Vec3 *)(&delta1)), ((Vec3 *)(&out1)), ((Vec3 *)(&out2)),
                    *(f32 *)(arg0+0x50), *(f32 *)(arg0+0x50));
         lbl_8006DAEC();
-        draw_color(p_lbl_1_rodata_6780, 1);
-        draw_vec(&out1, angles1, p_lbl_1_rodata_6780);
+        phys_draw_color(1);
+        draw_vec(&out1, angles1);
         lbl_8006DB30();
-        draw_color(p_lbl_1_rodata_6780, 0);
-        draw_vec(&out2, angles2, p_lbl_1_rodata_6780);
-        fn_1_56298(*(f32 *)(p_lbl_1_rodata_6780+0x20), *(f32 *)(p_lbl_1_rodata_6780+0x20), *(f32 *)(p_lbl_1_rodata_6780+0x20), *(f32 *)(p_lbl_1_rodata_6780+0x20));
+        phys_draw_color(0);
+        draw_vec(&out2, angles2);
+        fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
         if ((*(u64 *)(arg0+312) & 0x80000000ULL) != 0) {
             v0 = *(u32 *)(arg0+0x144);
             psvec_sub(&loc_74, (void *)(arg0+0x54), &delta2);
@@ -584,12 +575,12 @@ void fn_1_DCFA4(u32 arg0) {
             lbl_8006DFE8(&m2);
             fn_1_DDF80( (((Vec3 *)(v0+0x94))), ((Vec3 *)(&delta2)), ((Vec3 *)(&out3)), ((Vec3 *)(&out4)), *(f32 *)(v0+0x17c), *(f32 *)(v0+0x17c));
             lbl_8006DAEC();
-            draw_color(p_lbl_1_rodata_6780, 1);
-            draw_vec(&out3, angles3, p_lbl_1_rodata_6780);
+            phys_draw_color(1);
+            draw_vec(&out3, angles3);
             lbl_8006DB30();
-            draw_color(p_lbl_1_rodata_6780, 0);
-            draw_vec(&out4, angles4, p_lbl_1_rodata_6780);
-            fn_1_56298(*(f32 *)(p_lbl_1_rodata_6780+0x20), *(f32 *)(p_lbl_1_rodata_6780+0x20), *(f32 *)(p_lbl_1_rodata_6780+0x20), *(f32 *)(p_lbl_1_rodata_6780+0x20));
+            phys_draw_color(0);
+            draw_vec(&out4, angles4);
+            fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
         }
     }
 }
@@ -608,15 +599,13 @@ typedef struct {
 /* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 24 disassembly lines (bg_for/fn_1_DCBF4.c) */
 #pragma opt_propagation off
 void fn_1_DD4DC(PhysObj *obj) {
-    const f32 *pool = lbl_1_rodata_6780;
     DDMtx matrix;
     s16 angle1[3];
     s16 angle2[3];
     s16 angle3[3];
     f32 magnitude;
-    f32 scaled;
     f32 limit;
-    fn_1_E57F4(obj, pool[8]);
+    fn_1_E57F4(obj, 0.0f);
     if (obj->unk_8 > 100) return;
     lbl_8006D784(&matrix);
     lbl_8006DBAC(&obj->unk_C4);
@@ -631,18 +620,17 @@ void fn_1_DD4DC(PhysObj *obj) {
     }
     lbl_8006DFE8(&matrix);
     magnitude = obj->unk_50;
-    if (!(PPC_FABS(magnitude) < *(f64 *)((u8 *)pool + 0x18))) {
+    if (!phys_dir_tiny(magnitude)) {
         fn_8006EE70(&obj->unk_44, angle1);
         mathutil_mtxA_rotate_z(angle1[2]);
         mathutil_mtxA_rotate_y(angle1[1]);
         mathutil_mtxA_rotate_x(angle1[0]);
-        scaled = pool[9] * magnitude;
-        limit = scaled < pool[8] ? pool[8] : scaled > pool[9] ? pool[9] : scaled;
-        lbl_8006E15C(pool[10], pool[10], limit);
+        limit = phys_dir_scale(magnitude);
+        lbl_8006E15C(1.0f, 1.0f, limit);
         fn_80072558();
         fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p38);
     }
-    fn_1_56298(pool[10], pool[10], pool[8], pool[10]);
+    fn_1_56298(1.0f, 1.0f, 0.0f, 1.0f);
     lbl_8006DFE8(&matrix);
     {
         f32 sum;
@@ -657,18 +645,17 @@ void fn_1_DD4DC(PhysObj *obj) {
         sum += z * z;
         magnitude = lbl_8006D0B4(sum);
     }
-    if (!(PPC_FABS(magnitude) < *(f64 *)((u8 *)pool + 0x18))) {
+    if (!phys_dir_tiny(magnitude)) {
         fn_8006EE70(&obj->unk_2C, angle2);
         mathutil_mtxA_rotate_z(angle2[2]);
         mathutil_mtxA_rotate_y(angle2[1]);
         mathutil_mtxA_rotate_x(angle2[0]);
-        scaled = pool[9] * magnitude;
-        limit = scaled < pool[8] ? pool[8] : scaled > pool[9] ? pool[9] : scaled;
-        lbl_8006E15C(pool[10], pool[10], limit);
+        limit = phys_dir_scale(magnitude);
+        lbl_8006E15C(1.0f, 1.0f, limit);
         fn_80072558();
         fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p38);
     }
-    fn_1_56298(pool[8], pool[8], pool[8], pool[8]);
+    fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
     fn_1_DCFA4((u32)obj);
     lbl_8006D784(&matrix);
     lbl_8006DBAC(&obj->unk_C4);
@@ -682,7 +669,7 @@ void fn_1_DD4DC(PhysObj *obj) {
         matrix.m[2][3] = z;
     }
     lbl_8006DFE8(&matrix);
-    fn_1_56298(pool[8], pool[10], pool[8], pool[8]);
+    fn_1_56298(0.0f, 1.0f, 0.0f, 0.0f);
     {
         f32 sum;
         f32 z;
@@ -696,32 +683,31 @@ void fn_1_DD4DC(PhysObj *obj) {
         sum += z * z;
         magnitude = lbl_8006D0B4(sum);
     }
-    if (!(PPC_FABS(magnitude) < *(f64 *)((u8 *)pool + 0x18))) {
+    if (!phys_dir_tiny(magnitude)) {
         fn_8006EE70(&obj->unk_6C, angle3);
         mathutil_mtxA_rotate_z(angle3[2]);
         mathutil_mtxA_rotate_y(angle3[1]);
         mathutil_mtxA_rotate_x(angle3[0]);
-        scaled = pool[9] * magnitude;
-        limit = scaled < pool[8] ? pool[8] : scaled > pool[9] ? pool[9] : scaled;
-        lbl_8006E15C(pool[10], pool[10], limit);
+        limit = phys_dir_scale(magnitude);
+        lbl_8006E15C(1.0f, 1.0f, limit);
         fn_80072558();
         fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p38);
     }
-    fn_1_56298(pool[8], pool[8], pool[8], pool[8]);
+    fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
     lbl_8006DFE8(&obj->unk_C4);
     lbl_8006E0A4(&obj->unk_88);
-    lbl_8006E14C(pool[12]);
+    lbl_8006E14C(0.1f);
     fn_80072558();
-    fn_1_55FF0(pool[13]);
-    fn_1_56298(pool[10], pool[8], pool[8], pool[8]);
+    fn_1_55FF0(0.5f);
+    fn_1_56298(1.0f, 0.0f, 0.0f, 0.0f);
     fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p20);
-    fn_1_56298(pool[8], pool[8], pool[8], pool[8]);
+    fn_1_56298(0.0f, 0.0f, 0.0f, 0.0f);
     lbl_8006D784(&matrix);
     lbl_8006D7DC(&obj->unk_110);
     lbl_8006DB74(&matrix);
     lbl_8006DFE8(&matrix);
     mathutil_mtxA_rotate_x(0xC000);
-    lbl_8006E14C(pool[14]);
+    lbl_8006E14C(10.0f);
     fn_80072558();
     fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p28);
 }
@@ -926,6 +912,15 @@ void fn_1_DD890(PhysObj *arg0) {
     }
     }
 }
+
+/* WARNING: compiler-diff device, not original code: pool primer. Retail's pool word at 0x48 (-0.0027222224f, i.e.
+ * -0.98f / 360) is created after fn_1_DD890's int-to-float constant and read by no function of the TU; nothing
+ * natural here has been found that creates it. */
+#pragma section code_type ".fzgxpool"
+static void fzgx_phys_pool_primer_48(volatile f32 *f) {  /* fzgx-allow: S2 pool primer sink */
+    *f = -0.0027222223579883575f;
+}
+#pragma section code_type ".text"
 /* fzgx:end fn_1_DD890 */
 
 /* fzgx:begin fn_1_DDF80 */
