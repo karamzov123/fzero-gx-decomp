@@ -1122,9 +1122,6 @@ rel/main_rel/phys/fn_1_E7F88.c:
 rel/main_rel/phys/fn_1_E828C.c:
 	.text       start:0x000E828C end:0x000E8938 align:4
 
-rel/main_rel/phys/fn_1_E2DCC.c:
-	.text       start:0x000E2DCC end:0x000E3324 align:4
-
 rel/main_rel/phys/fn_1_E3C38.c:
 	.text       start:0x000E3C38 end:0x000E49D4 align:4
 
@@ -1623,7 +1620,7 @@ rel/main_rel/bg_for.c:
 	.bss        start:0x0007ADE8 end:0x0007AE88 align:8
 
 rel/main_rel/phys/fn_1_DCFA4.c:
-	.text       start:0x000DCFA4 end:0x000E2DCC align:4
+	.text       start:0x000DCFA4 end:0x000E3324 align:4
 	.data       start:0x0003DCE0 end:0x0003DDA8 align:8
 
 rel/main_rel/data/lbl_1_bss_7AE88.c:

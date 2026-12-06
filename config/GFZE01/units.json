@@ -15392,7 +15392,8 @@
       "fn_1_E1C10",
       "fn_1_E1E9C",
       "fn_1_E252C",
-      "fn_1_E2AE8"
+      "fn_1_E2AE8",
+      "fn_1_E2DCC"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -15456,7 +15457,8 @@
       "@2615": "lbl_1_rodata_6808+0xA8",
       "@2616": "lbl_1_rodata_6808+0xAC",
       "@2617": "lbl_1_rodata_6808+0xB0",
-      "@2618": "lbl_1_rodata_6808+0xB4"
+      "@2618": "lbl_1_rodata_6808+0xB4",
+      "@2756": "lbl_1_rodata_6808+0x164"
     }
   },
   {
@@ -24956,23 +24958,6 @@
     "tu": "rel/main_rel/load.c",
     "pool": {
       "...bss.0": "lbl_1_bss_384C0"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/phys/fn_1_E2DCC.c",
-    "symbols": [
-      "fn_1_E2DCC"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/phys.c",
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_6780"
     }
   },
   {
