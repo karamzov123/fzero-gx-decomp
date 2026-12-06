@@ -867,7 +867,7 @@ static inline void matrix_translation(DCFA4Mtx *m) {
     /* WARNING: compiler-diff device, not original code: volatile locked-cache translation read; plain loads change 24 disassembly lines (no get-translate kernel) */
     x = *(volatile f32 *)(locked_cache_base + 0xC); /* volatile: locked-cache current matrix */
     /* WARNING: compiler-diff device, not original code: volatile locked-cache translation read; plain loads change 24 disassembly lines (no get-translate kernel) */
-    y = *(volatile f32 *)(locked_cache_base + 0x1C); /* volatile: locked-cache current matrix */
+    y = *(f32 *)(locked_cache_base + 0x1C); /* volatile: locked-cache current matrix */
     /* WARNING: compiler-diff device, not original code: volatile locked-cache translation read; plain loads change 24 disassembly lines (no get-translate kernel) */
     z = *(volatile f32 *)(locked_cache_base + 0x2C); /* volatile: locked-cache current matrix */
     m->m[0][3] = x;
