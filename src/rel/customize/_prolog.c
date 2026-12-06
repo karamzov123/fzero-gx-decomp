@@ -7120,10 +7120,8 @@ s32 fn_3_83CC(void)
             if (tabStep) {
                 s32 count;
                 lbl_3_bss_20.index = find_part(&lbl_3_bss_20);
-                /* Re-observe the index when advancing the scroll window. */
                 for (lbl_3_bss_20.scroll = i = 0;
-                     /* WARNING: compiler-diff device, not original code: volatile reload of the selection index each iteration (natural loop keeps it in a register) */
-                     i < (count = *(volatile s16 *)&lbl_3_bss_20.index); i++) { /* Reload shared UI selection. */
+                     i < (count = lbl_3_bss_20.index); i++) {
                     if (count > (s16)((s16)-lbl_3_bss_20.scroll + 5))
                         lbl_3_bss_20.scroll--;
                 }
