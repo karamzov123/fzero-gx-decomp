@@ -9,6 +9,7 @@
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/car_test.h"
 #include "game/vec3.h"
+#include "game/main_rel/phys_types.h"
 #include "mathutil_vec_dot_prod.h"
 /* TU setting: retail inlines the DF6AC/DFBBC/E07B8 helpers and E3C38/E5CC4 callees, which needs an inline size limit above the default; blocks marked noprologue repeat it. */
 #pragma inline_max_size(2000)
@@ -31,10 +32,6 @@ typedef unsigned long long u64;
 typedef unsigned short u16;
 
 
-typedef struct Sig_fn_1_8D168_Fn1_8D168State {
-    u8 pad[0x60];
-    u32 field_60;
-} Sig_fn_1_8D168_Fn1_8D168State;
 
 struct fn_1_E35F0_lbl_801A6410 {
     u32 unk_0;
@@ -65,16 +62,7 @@ struct fn_1_E252C_lbl_801A63C0 {
     u32 unk_0;
 };
 
-typedef struct StringValueEntry {
-    u32 value;
-    const u8* string;
-} StringValueEntry;
 
-typedef struct StringValueTable {
-    s32 count;
-    u32 unused;
-    StringValueEntry* entries;
-} StringValueTable;
 
 typedef struct {
 u8 pad_0[0xA];
@@ -99,107 +87,9 @@ typedef struct {
     u64 flags;
 } Sig_fn_1_E1E9C_fn_1_E1E9C_PhysObj;
 
-typedef struct LocalStruct {
-    u32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    u8 pad_18[0x14];
-    f32 unk_2C;
-    u32 unk_30;
-    u32 unk_34;
-    u32 unk_38;
-    u8 pad_3C[0x1C];
-} LocalStruct;
 
-typedef struct {
-    u8 pad_0[0x4];
-    f32 unk_4;
-    u8 pad_8[0x14];
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    Vec3 unk_2C;
-    Vec3 unk_38;
-    Vec3 unk_44;
-    f32 unk_50;
-    Vec3 unk_54;
-    Vec3 unk_60;
-    Vec3 unk_6C;
-    Vec3 unk_78;
-    f32 unk_84;
-    u8 pad_88[0xC];
-    Vec3 unk_94;
-    Vec3 unk_A0;
-    u8 unk_AC[0x10];
-    u32 unk_BC;
-    u32 unk_C0;
-    u8 unk_C4[0x30];
-    u8 unk_F4[0xC];
-    u8 unk_100[0x1C];
-    Vec3 unk_11C;
-    Vec3 unk_128;
-    u8 pad_134[0x4];
-    u64 unk_138;
-    u8 pad_140[0x4];
-    u32 unk_144;
-    u32 unk_148;
-    u32 unk_14C;
-    u32 unk_150;
-    u8 pad_154[0x4];
-    u32 unk_158;
-    u8 pad_15C[0x4C];
-} E3C38Obj;
 
-typedef struct {
-    u8 pad_0[0x8];
-    s16 unk_8;
-    s16 unk_A;
-    s16 unk_C;
-    u8 pad_E[0xA];
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    Vec3 unk_2C;
-    Vec3 unk_38;
-    Vec3 unk_44;
-    f32 unk_50;
-    Vec3 unk_54;
-    Vec3 unk_60;
-    Vec3 unk_6C;
-    Vec3 unk_78;
-    f32 unk_84;
-    Vec3 unk_88;
-    u8 pad_94[0x30];
-    u8 unk_C4[0x30];
-    Vec3 unk_F4;
-    u8 pad_100[0x28];
-    Vec3 unk_128;
-    u8 pad_134[0x4];
-    u64 unk_138;
-    u8 pad_140[0x4];
-    u32 unk_144;
-    u32 unk_148;
-    u32 unk_14C;
-    u32 unk_150;
-    u8 pad_154[0x4];
-    u32 unk_158;
-    u8 pad_15C[0x44];
-    f32 unk_1A0;
-    f32 unk_1A4;
-} E5CC4Obj;
 
-typedef struct {
-    u8 pad_0[0x7C];
-    Vec3 unk_7C;
-    u8 pad_88[0x3EC];
-    s8 unk_474;
-} E3C38Car;
 
 
 typedef struct E8938State { u8 pad0[0x90]; s32 *current; } E8938State;
@@ -233,11 +123,6 @@ typedef struct {
     s32 value;
 } E573CObj;
 
-typedef struct {
-    f32 value0;
-    f32 value1;
-    f32 value2;
-} Sig_fn_8006F828_Fn8006F828Data;
 
 typedef void (*Cb)(void *, ...);
 
@@ -245,16 +130,6 @@ typedef void (*Cb)(void *, ...);
 
 typedef struct { u8 r; u8 g; u8 b; u8 a; } E7F88Color;
 
-typedef struct {
-    u8 pad_0[0xA];
-    s16 unk_A;
-    u8 pad_C[0xC];
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-} PhysDebugObj;
 
 typedef struct {
     u8 pad_0[0x8];
@@ -262,10 +137,6 @@ typedef struct {
     f32 unk_C;
 } Camera;
 
-typedef struct {
-    u8 pad[0x138];
-    u64 flags;
-} Obj;
 
 
 typedef struct {
@@ -4689,12 +4560,9 @@ void fn_1_E3324(void) {
 /* fzgx:end fn_1_E3324 */
 
 /* fzgx:begin fn_1_E35F0 noprologue */
+#include "game/main_rel/phys_types.h"
 #include "types.h"
 
-typedef struct Sig_fn_1_8D168_Fn1_8D168State {
-    u8 pad[0x60];
-    u32 field_60;
-} Sig_fn_1_8D168_Fn1_8D168State;
 
 struct fn_1_E35F0_lbl_1_bss_7AE88 {
     u32 unk_0;
@@ -4990,6 +4858,7 @@ void fn_1_E38D4(void) {
 /* fzgx:end fn_1_E38D4 */
 
 /* fzgx:begin fn_1_E39F0 noprologue */
+#include "game/main_rel/phys_types.h"
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fn_1_E39F0_fzgx_pool_prime1(void) {
     volatile f32 s; volatile f64 d;  /* fzgx-allow: S2 pool primer sinks */
@@ -5099,20 +4968,6 @@ static const u32 fzgx_pool_table20[1] = {0x00000000};  /* fzgx-allow: A1 retail 
 __declspec(section ".fzgxpool") static void fzgx_pool_keep20(void) { const u32 *volatile cp; cp = fzgx_pool_table20; }  /* fzgx-allow: S2 pool primer sink */
 #pragma section code_type ".text"
 
-typedef struct LocalStruct {
-    u32 unk_0;
-    f32 unk_4;
-    f32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    u8 pad_18[0x14];
-    f32 unk_2C;
-    u32 unk_30;
-    u32 unk_34;
-    u32 unk_38;
-    u8 pad_3C[0x1C];
-} LocalStruct;
 
 typedef struct RoData_6780 {
     u8 pad_0[0x34];
@@ -5205,6 +5060,7 @@ void fn_1_E39F0(void) {
 /* fzgx:end fn_1_E39F0 */
 
 /* fzgx:begin fn_1_E3C38 noprologue */
+#include "game/main_rel/phys_types.h"
 #include "game/vec3.h"
 #include "ppc_intrinsics.h"
 #include "types.h"
@@ -5260,53 +5116,8 @@ extern void fn_1_9CC40(void);
 
 
 /* local view of one physics object (0x1A8 bytes) */
-typedef struct {
-    u8 pad_0[0x4];
-    f32 unk_4;
-    u8 pad_8[0x14];
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    Vec3 unk_2C;
-    Vec3 unk_38;
-    Vec3 unk_44;
-    f32 unk_50;
-    Vec3 unk_54;
-    Vec3 unk_60;
-    Vec3 unk_6C;
-    Vec3 unk_78;
-    f32 unk_84;
-    u8 pad_88[0xC];
-    Vec3 unk_94;
-    Vec3 unk_A0;
-    u8 unk_AC[0x10];
-    u32 unk_BC;
-    u32 unk_C0;
-    u8 unk_C4[0x30];
-    u8 unk_F4[0xC];
-    u8 unk_100[0x1C];
-    Vec3 unk_11C;
-    Vec3 unk_128;
-    u8 pad_134[0x4];
-    u64 unk_138;
-    u8 pad_140[0x4];
-    u32 unk_144;
-    u32 unk_148;
-    u32 unk_14C;
-    u32 unk_150;
-    u8 pad_154[0x4];
-    u32 unk_158;
-    u8 pad_15C[0x4C];
-} E3C38Obj;
 
 /* local view of a machine */
-typedef struct {
-    u8 pad_0[0x7C];
-    Vec3 unk_7C;
-    u8 pad_88[0x3EC];
-    s8 unk_474;
-} E3C38Car;
 
 extern u32 lbl_801A66A0;
 extern u8 lbl_1_data_3DE40[0x128];
@@ -5975,6 +5786,7 @@ void fn_1_E50F0(void *base, void *arg) {
 /* fzgx:end fn_1_E50F0 */
 
 /* fzgx:begin fn_1_E5164 noprologue */
+#include "game/main_rel/phys_types.h"
 typedef struct {
     f32 v0;
     f32 v1;
@@ -5985,10 +5797,6 @@ typedef struct {
     u32 v[47];
 } Tab;
 
-typedef struct {
-    u8 pad[0x138];
-    u64 flags;
-} Obj;
 
 extern void lbl_8006DCA4(void *base, void *arg);
 extern void fn_1_A71AC(void);
@@ -6032,6 +5840,7 @@ void fn_1_E5164(void *arg0, void *arg1) {
 /* fzgx:end fn_1_E5164 */
 
 /* fzgx:begin fn_1_E52F8 noprologue */
+#include "game/main_rel/phys_types.h"
 #include "types.h"
 #include "rel/main_rel/phys.h"
 
@@ -6157,11 +5966,6 @@ typedef struct {
     u8 unk_54[0x10];
 } Sig_fn_1_E52F8_Arg;
 
-typedef struct {
-    f32 value0;
-    f32 value1;
-    f32 value2;
-} Sig_fn_8006F828_Fn8006F828Data;
 
 extern void lbl_8006DCA4(void *base, void *arg);
 extern f32 fn_1_A71AC(void);
@@ -6615,6 +6419,7 @@ void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
 /* fzgx:end fn_1_E5AE0 */
 
 /* fzgx:begin fn_1_E5CC4 noprologue */
+#include "game/main_rel/phys_types.h"
 #include "game/vec3.h"
 #include "ppc_intrinsics.h"
 #include "types.h"
@@ -6622,45 +6427,6 @@ void fn_1_E5AE0(s16 a, s16 b, f32 w, f32 h) {
 
 
 /* local view of one physics object (0x1A8 bytes) */
-typedef struct {
-    u8 pad_0[0x8];
-    s16 unk_8;
-    s16 unk_A;
-    s16 unk_C;
-    u8 pad_E[0xA];
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    Vec3 unk_2C;
-    Vec3 unk_38;
-    Vec3 unk_44;
-    f32 unk_50;
-    Vec3 unk_54;
-    Vec3 unk_60;
-    Vec3 unk_6C;
-    Vec3 unk_78;
-    f32 unk_84;
-    Vec3 unk_88;
-    u8 pad_94[0x30];
-    u8 unk_C4[0x30];
-    Vec3 unk_F4;
-    u8 pad_100[0x28];
-    Vec3 unk_128;
-    u8 pad_134[0x4];
-    u64 unk_138;
-    u8 pad_140[0x4];
-    u32 unk_144;
-    u32 unk_148;
-    u32 unk_14C;
-    u32 unk_150;
-    u8 pad_154[0x4];
-    u32 unk_158;
-    u8 pad_15C[0x44];
-    f32 unk_1A0;
-    f32 unk_1A4;
-} E5CC4Obj;
 
 extern u32 lbl_801A66A0;
 extern u32 lbl_801A63C0;
@@ -7403,6 +7169,7 @@ void fn_1_E733C(u8 *obj, s16 count) {
 /* fzgx:end fn_1_E733C */
 
 /* fzgx:begin fn_1_E7524 noprologue */
+#include "game/main_rel/phys_types.h"
 #include "psvec.h"
 
 #ifndef GAME_MAIN_REL_PHYS_TYPES_H
@@ -7439,16 +7206,6 @@ extern u8 lbl_1_data_3DCB0__fzgx_offset_0[];
 extern u8 lbl_1_data_3DCB8__fzgx_offset_0[];
 extern u8 lbl_1_data_3DCC0__fzgx_offset_0[];
 
-typedef struct {
-    u8 pad_0[0xA];
-    s16 unk_A;
-    u8 pad_C[0xC];
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-} PhysDebugObj;
 
 typedef struct {
     u8 pad_0[0x2C4];
@@ -7797,12 +7554,9 @@ void fn_1_E7764(void) {
 /* fzgx:end fn_1_E7764 */
 
 /* fzgx:begin fn_1_E7E00 noprologue */
+#include "game/main_rel/phys_types.h"
 #include "types.h"
 
-typedef struct Sig_fn_1_8D168_Fn1_8D168State {
-    u8 pad[0x60];
-    u32 field_60;
-} Sig_fn_1_8D168_Fn1_8D168State;
 
 struct fn_1_E7E00_lbl_1_bss_7AE88 {
     u32 unk_0;
@@ -8365,16 +8119,8 @@ void fn_1_E828C(void) {
 /* fzgx:end fn_1_E828C */
 
 /* fzgx:begin fn_1_E86FC noprologue */
-typedef struct StringValueEntry {
-    u32 value;
-    const u8* string;
-} StringValueEntry;
+#include "game/main_rel/phys_types.h"
 
-typedef struct StringValueTable {
-    s32 count;
-    u32 unused;
-    StringValueEntry* entries;
-} StringValueTable;
 
 u32 fn_1_E86FC(StringValueTable* table, const char* string) {
     StringValueEntry* entry;
