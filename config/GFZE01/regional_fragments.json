@@ -1652,7 +1652,7 @@
       "fn_1_14F090"
     ],
     "status": "matching",
-    "mw_version": null,
+    "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
@@ -2907,7 +2907,7 @@
       "fn_1_14D8DC"
     ],
     "status": "matching",
-    "mw_version": "GC/1.3.2",
+    "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
@@ -3026,7 +3026,7 @@
       "fn_1_14E5E4"
     ],
     "status": "matching",
-    "mw_version": "GC/1.3.2",
+    "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
@@ -3054,7 +3054,7 @@
       "fn_1_14EA74"
     ],
     "status": "matching",
-    "mw_version": "GC/2.0",
+    "mw_version": "GC/2.5",
     "collapsed": true,
     "extra_cflags": [
       "-fp_contract",
@@ -3354,7 +3354,7 @@
       "fn_1_14EBF8"
     ],
     "status": "matching",
-    "mw_version": null,
+    "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
