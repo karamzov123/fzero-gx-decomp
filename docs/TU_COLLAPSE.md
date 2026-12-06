@@ -1843,6 +1843,22 @@ The pruner now attaches same-line comments to their declarations, preserving
 lint annotations on surviving SDK asynchronous state instead of moving them
 to the previous declaration or dropping them.
 
+### EXI2 control-pointer type
+
+`lbl_801A6678` is now a native pointer to `EXI2Control`, shared between its
+definition and the EXI2 consumer rather than represented by an eight-byte
+one-pointer-plus-zero synthetic record. The generated USA object contains a
+four-byte `.sdata` symbol and an `R_PPC_ADDR32` relocation to `lbl_801A6398`;
+the existing eight-byte split retains its four-byte zero tail. Production
+object relocation scans in all three regions found twelve direct references
+per region, all from `exi2.c` and all at addend zero. The 17 functions in
+that object match their regional retail objects; all three regional builds,
+sixteen hashes per region, and lint pass. The obsolete regeneration record
+was removed so a future import replay cannot replace the typed pointer. The
+data definition is compiled for USA only; Japan and PAL retain their retail
+data. The data split and its original TU ownership remain unresolved; this
+is type recovery, not a data-unit retirement.
+
 ### `spline.c` was three TUs: `spline.c`, `spline_b.c`, `spline_c.c`
 
 The 133-function mapping `fn_1_F4F08`..`fn_1_FA69C` is now three files. `fn_1_F4E3C`, previously listed under `replay.c` in `tus.json` though already linked in a spline unit, joins `spline.c`.

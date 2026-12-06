@@ -1,6 +1,7 @@
 #include "types.h"
 #include "dolphin/types.h"
 #include "dolphin/os/OSInterrupt.h"
+#include "dol/data/lbl_801A6678.h"
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
 
@@ -32,7 +33,6 @@ extern void *memset(void *dst, int value, u32 size);
 extern int printf(const char *format, ...);
 
 extern EXI2Control lbl_801A6398;
-extern EXI2Control *lbl_801A6678;
 extern u8 *lbl_801A6680;
 void (*lbl_801A6E20)(s32);
 s32 lbl_801A6E1C;
