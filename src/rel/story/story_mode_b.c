@@ -344,10 +344,6 @@ static inline f32 storyDistanceSquared(const Vec *a, const Vec *b) {
     return result;
 }
 
-/* WARNING: compiler-diff device, not original code (opt_common_subs off). Without
- * opt_common_subs, case 11 keeps id in r3 and copies it for case 2 (14 diff lines over 720 declaration and
- * definition orders). */
-#pragma opt_common_subs off
 s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
     u16 v0;
     s32 v1;
@@ -596,7 +592,6 @@ s32 fn_7_4648(StoryContext *context, StoryTrigger *arg1) {
     }
     return v1;
 }
-#pragma opt_common_subs reset
 
 
 s32 fn_7_4E28(s32 op, s32 a, s32 b) {
