@@ -26,6 +26,8 @@ typedef struct fn_1_ECF88_Vec3 {
     f32 z;
 } fn_1_ECF88_Vec3;
 
+#ifndef FZGX_TYPEDEF_FnObject
+#define FZGX_TYPEDEF_FnObject
 typedef struct {
     u32 field_0;
     s16 field_4;
@@ -41,6 +43,7 @@ typedef struct {
     u8 _pad228[0x24d];
     u8 field_475;
 } FnObject;
+#endif
 
 typedef unsigned short u16;
 
@@ -75,31 +78,43 @@ typedef struct {
     u8 pad_15[0x33];
 } fn_1_EF4F8_Obj_1_bss_7ECB4;
 
+#ifndef FZGX_TYPEDEF_GhostObject
+#define FZGX_TYPEDEF_GhostObject
 typedef struct {
 u8 pad0[0x324];
 s32 handle;
 } GhostObject;
+#endif
 
+#ifndef FZGX_TYPEDEF_Rec3F0
+#define FZGX_TYPEDEF_Rec3F0
 typedef struct {
     u8 pad_0[0x1E0];
     u8 unk_1E0;
     u8 unk_1E1;
     u16 unk_1E2;
 } Rec3F0;
+#endif
 
+#ifndef FZGX_TYPEDEF_GhostPlayer
+#define FZGX_TYPEDEF_GhostPlayer
 typedef struct {
 u8 pad0[0x1e0];
 u8 min;
 u8 sec;
 u16 ms;
 } GhostPlayer;
+#endif
 
+#ifndef FZGX_TYPEDEF_Source
+#define FZGX_TYPEDEF_Source
 typedef struct {
     s16 unk_0[3];
     u8 pad_6[0x2];
     u32 unk_8;
     u8 pad_C[0x4];
 } Source;
+#endif
 
 typedef struct {
     u16 index;    /* 0x0 */
@@ -108,11 +123,16 @@ typedef struct {
     u8 pad[0x18];
 } fn_1_F0168_GhostEntry;
 
+#ifndef FZGX_TYPEDEF_Sig_fn_1_8D168_Fn1_8D168State
+#define FZGX_TYPEDEF_Sig_fn_1_8D168_Fn1_8D168State
 typedef struct Sig_fn_1_8D168_Fn1_8D168State {
     u8 pad[0x60];
     u32 field_60;
 } Sig_fn_1_8D168_Fn1_8D168State;
+#endif
 
+#ifndef FZGX_TYPEDEF_LocalStruct
+#define FZGX_TYPEDEF_LocalStruct
 typedef struct LocalStruct {
     u32 unk_0;
     f32 unk_4;
@@ -127,17 +147,24 @@ typedef struct LocalStruct {
     u32 unk_38;
     u8 pad_3C[0x1C];
 } LocalStruct;
+#endif
 
+#ifndef FZGX_TYPEDEF_E573CObj
+#define FZGX_TYPEDEF_E573CObj
 typedef struct {
     u8 unk0[0x100];
     s32 value;
 } E573CObj;
+#endif
 
+#ifndef FZGX_TYPEDEF_Camera
+#define FZGX_TYPEDEF_Camera
 typedef struct {
     u8 pad_0[0x8];
     f32 unk_8;
     f32 unk_C;
 } Camera;
+#endif
 
 typedef struct {
     u8 unk_00[0x328];
@@ -146,7 +173,10 @@ typedef struct {
     void ***unk_334;
 } fn_1_F23E8_GhostEntry;
 
+#ifndef FZGX_TYPEDEF_V3
+#define FZGX_TYPEDEF_V3
 typedef struct { f32 x, y, z; } V3;
+#endif
 
 typedef struct fn_1_EEB44_Vec3 {
 f32 x;
@@ -154,24 +184,41 @@ f32 y;
 f32 z;
 } fn_1_EEB44_Vec3;
 
+#ifndef FZGX_TYPEDEF_GVec
+#define FZGX_TYPEDEF_GVec
 typedef struct { f32 x, y, z; } GVec;
+#endif
 
+#ifndef FZGX_TYPEDEF_GColor
+#define FZGX_TYPEDEF_GColor
 typedef struct { u8 r, g, b, a; } GColor;
+#endif
 
+#ifndef FZGX_TYPEDEF_Sig_fn_1_87610_Fn187610Object
+#define FZGX_TYPEDEF_Sig_fn_1_87610_Fn187610Object
 typedef struct Sig_fn_1_87610_Fn187610Object {
  u8 pad_000[0x328]; s8 field_328; u8 pad_329[7]; void *field_330; u8 pad_334[0x86]; s16 field_3BA;
 } Sig_fn_1_87610_Fn187610Object;
+#endif
 
+#ifndef FZGX_TYPEDEF_Sig_fn_1_87610_Fn187610Data
+#define FZGX_TYPEDEF_Sig_fn_1_87610_Fn187610Data
 typedef struct Sig_fn_1_87610_Fn187610Data {
  u8 pad_000[2]; s8 field_002; u8 pad_003[0x205]; u8 field_208[0x120];
 } Sig_fn_1_87610_Fn187610Data;
+#endif
 
+#ifndef FZGX_TYPEDEF_GhostVec
+#define FZGX_TYPEDEF_GhostVec
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } GhostVec;
+#endif
 
+#ifndef FZGX_TYPEDEF_GhostDisplayState
+#define FZGX_TYPEDEF_GhostDisplayState
 typedef struct {
     u16 r;        /* 0x0 */
     u16 g;        /* 0x2 */
@@ -180,22 +227,31 @@ typedef struct {
     u32 flags;    /* 0x8 */
     u32 pad2;
 } GhostDisplayState;
+#endif
 
+#ifndef FZGX_TYPEDEF_GhostVec4
+#define FZGX_TYPEDEF_GhostVec4
 typedef struct GhostVec4 {
     f32 x;
     f32 y;
     f32 z;
     f32 w;
 } GhostVec4;
+#endif
 
+#ifndef FZGX_TYPEDEF_GhostQuat
+#define FZGX_TYPEDEF_GhostQuat
 typedef struct {
     f32 x, y, z, w;
 } GhostQuat;
+#endif
 
 typedef struct { f32 x, y, z, w; } Quat;
 
 typedef void (*ARQCallback)(u32 pointerToARQRequest);
 
+#ifndef FZGX_TYPEDEF_ARQRequest
+#define FZGX_TYPEDEF_ARQRequest
 typedef struct ARQRequest {
     struct ARQRequest *next;
     u32 owner;
@@ -206,6 +262,7 @@ typedef struct ARQRequest {
     u32 length;
     ARQCallback callback;
 } ARQRequest;
+#endif
 extern void lbl_8006DCA4();
 extern f32 fn_1_A71AC(void);
 extern void fn_8006F828(void *base, f32 *out);
@@ -1416,20 +1473,26 @@ typedef struct {
 } Obj1838;
 
 /* the record fn_1_3F0D8 returns */
+#ifndef FZGX_TYPEDEF_Rec3F0
+#define FZGX_TYPEDEF_Rec3F0
 typedef struct {
     u8 pad_0[0x1E0];
     u8 unk_1E0;
     u8 unk_1E1;
     u16 unk_1E2;
 } Rec3F0;
+#endif
 
 /* the parts record fn_1_14D728 reads (sel_static_disp.c's Source, with its third index and 4 more bytes) */
+#ifndef FZGX_TYPEDEF_Source
+#define FZGX_TYPEDEF_Source
 typedef struct {
     s16 unk_0[3];
     u8 pad_6[0x2];
     u32 unk_8;
     u8 pad_C[0x4];
 } Source;
+#endif
 
 extern u32 lbl_801A6410;
 
@@ -2144,10 +2207,13 @@ extern u8 lbl_1_data_3DE40[0x128];
 /* rel/main_rel/globals.h: inlined above */
 /* rel/main_rel/phys.h: inlined above */
 
+#ifndef FZGX_TYPEDEF_Sig_fn_1_8D168_Fn1_8D168State
+#define FZGX_TYPEDEF_Sig_fn_1_8D168_Fn1_8D168State
 typedef struct Sig_fn_1_8D168_Fn1_8D168State {
     u8 pad[0x60];
     u32 field_60;
 } Sig_fn_1_8D168_Fn1_8D168State;
+#endif
 
 struct fn_1_E35F0_lbl_801A6410 {
     u32 unk_0;
@@ -2157,6 +2223,8 @@ struct fn_1_E7E00_lbl_801A6410 {
     u32 unk_0;
 };
 
+#ifndef FZGX_TYPEDEF_LocalStruct
+#define FZGX_TYPEDEF_LocalStruct
 typedef struct LocalStruct {
     u32 unk_0;
     f32 unk_4;
@@ -2171,6 +2239,7 @@ typedef struct LocalStruct {
     u32 unk_38;
     u8 pad_3C[0x1C];
 } LocalStruct;
+#endif
 
 typedef struct Obj_1A8 {
     u8 pad_0[0xA];
@@ -2182,16 +2251,22 @@ typedef struct Obj_1A8 {
     u8 pad_140[0x1A8 - 0x140];
 } Obj_1A8;
 
+#ifndef FZGX_TYPEDEF_E573CObj
+#define FZGX_TYPEDEF_E573CObj
 typedef struct {
     u8 unk0[0x100];
     s32 value;
 } E573CObj;
+#endif
 
+#ifndef FZGX_TYPEDEF_Camera
+#define FZGX_TYPEDEF_Camera
 typedef struct {
     u8 pad_0[0x8];
     f32 unk_8;
     f32 unk_C;
 } Camera;
+#endif
 
 typedef void (*Cb)(void *, ...);
 extern void fn_1_8D168(Sig_fn_1_8D168_Fn1_8D168State *);
@@ -3579,6 +3654,8 @@ u32 fn_1_EC900(void) {
 /* fzgx:begin fn_1_EC910 noprologue */
 #include "dolphin/types.h"
 
+#ifndef FZGX_TYPEDEF_GhostRecord
+#define FZGX_TYPEDEF_GhostRecord
 typedef struct {
     u8 kind;          /* 0x00 */
     u8 pad_1[0x3];
@@ -3591,6 +3668,7 @@ typedef struct {
     u16 pad_1A;
     u32 w1C[3];       /* 0x1C */
 } GhostRecord;
+#endif
 
 typedef struct {
     u8 pad_0[0x90];
@@ -4165,6 +4243,8 @@ extern u32 lbl_1_data_3E52C;
 
 typedef void (*ARQCallback)(u32 pointerToARQRequest);
 
+#ifndef FZGX_TYPEDEF_ARQRequest
+#define FZGX_TYPEDEF_ARQRequest
 typedef struct ARQRequest {
     struct ARQRequest *next;
     u32 owner;
@@ -4175,6 +4255,7 @@ typedef struct ARQRequest {
     u32 length;
     ARQCallback callback;
 } ARQRequest;
+#endif
 
 CHECK_OFFSET(ARQRequest, dest, 0x14);
 CHECK_SIZE(ARQRequest, 0x20);
@@ -4192,11 +4273,14 @@ CHECK_SIZE(ARQRequest, 0x20);
 // stcoli). Hand-owned (librarian).
 
 
+#ifndef FZGX_TYPEDEF_Vec3
+#define FZGX_TYPEDEF_Vec3
 typedef struct Vec3 {
     f32 x;
     f32 y;
     f32 z;
 } Vec3;
+#endif
 
 #endif  // GAME_VEC3_H
 
@@ -4216,9 +4300,9 @@ typedef struct {
     f32 field_224;
     u8 _pad228[0x24d];
     u8 field_475;
-} FnObject;
+} FnObject_ECF88;
 
-extern void fn_1_F143C(FnObject *obj, s32 index, const f32 *a, const f32 *b, void *arg5);
+extern void fn_1_F143C(FnObject_ECF88 *obj, s32 index, const f32 *a, const f32 *b, void *arg5);
 
 #endif  // GAME_MAIN_REL_GHOST_TYPES_H
 
@@ -4241,7 +4325,7 @@ extern void fn_1_8645C(int, void *);
 extern void fn_1_F0B5C(u32, void *);
 extern void fn_1_F0D10(u32, u32);
 extern void fn_1_F0E00(u32, void *);
-extern void fn_1_F143C(FnObject *, s32, const f32 *, const f32 *, void *);
+extern void fn_1_F143C(FnObject_ECF88 *, s32, const f32 *, const f32 *, void *);
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_8006F5C4(s16 *, s16 *, s16 *);
 extern void ghost_pack_bits(u32 *, const u32 *, const u32 *, const u32 *);
@@ -4393,7 +4477,7 @@ packed_flag:
                 fn_1_F0D10(v28, (u32)v31);
                 fn_1_F0B5C(v28, v30);
                 if ((s32)p_lbl_1_bss_7B180->unk_17C8 != 0) {
-                    fn_1_F143C((FnObject *)v29, v28, v30, v36, v31);
+                    fn_1_F143C((FnObject_ECF88 *)v29, v28, v30, v36, v31);
                 } else {
                     fn_80008BEC(v29, 0, 1568);
                 }
@@ -4443,8 +4527,14 @@ packed_flag:
 #include "psvec.h"
 
 
+#ifndef FZGX_TYPEDEF_GVec
+#define FZGX_TYPEDEF_GVec
 typedef struct { f32 x, y, z; } GVec;
+#endif
+#ifndef FZGX_TYPEDEF_GColor
+#define FZGX_TYPEDEF_GColor
 typedef struct { u8 r, g, b, a; } GColor;
+#endif
 typedef struct { f32 m[3][4]; } GMtx;
 
 typedef struct {
@@ -5078,12 +5168,18 @@ extern GhostBss lbl_1_bss_7B180;
 extern u8 lbl_1_data_3E62C[0x80];
 extern u8 lbl_1_data_3E73C[0x158];
 
+#ifndef FZGX_TYPEDEF_Sig_fn_1_87610_Fn187610Data
+#define FZGX_TYPEDEF_Sig_fn_1_87610_Fn187610Data
 typedef struct Sig_fn_1_87610_Fn187610Data {
  u8 pad_000[2]; s8 field_002; u8 pad_003[0x205]; u8 field_208[0x120];
 } Sig_fn_1_87610_Fn187610Data;
+#endif
+#ifndef FZGX_TYPEDEF_Sig_fn_1_87610_Fn187610Object
+#define FZGX_TYPEDEF_Sig_fn_1_87610_Fn187610Object
 typedef struct Sig_fn_1_87610_Fn187610Object {
  u8 pad_000[0x328]; s8 field_328; u8 pad_329[7]; void *field_330; u8 pad_334[0x86]; s16 field_3BA;
 } Sig_fn_1_87610_Fn187610Object;
+#endif
 extern const f32 lbl_1_rodata_6B60, lbl_1_rodata_6BBC, lbl_1_rodata_6BD0, lbl_1_rodata_6C18;
 extern const f32 lbl_1_rodata_6CEC, lbl_1_rodata_6CF0, lbl_1_rodata_6CF4, lbl_1_rodata_6CF8, lbl_1_rodata_6CFC, lbl_1_rodata_6D00;
 extern f32 lbl_8006D0B4(f32);
@@ -5263,11 +5359,14 @@ typedef unsigned short u16;
 typedef float f32;
 
 
+#ifndef FZGX_TYPEDEF_Vec3
+#define FZGX_TYPEDEF_Vec3
 typedef struct Vec3 {
 f32 x;
 f32 y;
 f32 z;
 } Vec3;
+#endif
 
 
 extern s16 lbl_1_bss_960;
@@ -5283,17 +5382,23 @@ u8 pad0[0x24];
 u8 min;
 u8 sec;
 u16 ms;
-} GhostRecord;
+} GhostRecord_EEB44;
+#ifndef FZGX_TYPEDEF_GhostPlayer
+#define FZGX_TYPEDEF_GhostPlayer
 typedef struct {
 u8 pad0[0x1e0];
 u8 min;
 u8 sec;
 u16 ms;
 } GhostPlayer;
+#endif
+#ifndef FZGX_TYPEDEF_GhostObject
+#define FZGX_TYPEDEF_GhostObject
 typedef struct {
 u8 pad0[0x324];
 s32 handle;
 } GhostObject;
+#endif
 typedef struct {
 u8 lapDelta;
 u8 flags;
@@ -5345,8 +5450,8 @@ s16 angY;
 s16 angX;
 u8 misc;
 GhostPlayer *player;
-GhostRecord *rec;
-GhostRecord **recs;
+GhostRecord_EEB44 *rec;
+GhostRecord_EEB44 **recs;
 s16 *course;
 u32 ptime;
 u32 rtime;
@@ -5375,7 +5480,7 @@ if (lbl_1_bss_960 == 9) {
 if ((s32)work->unk_16C8 >= 0 && (s32)work->unk_17CC == 0) {
 player = fn_1_3F0D8(0, &speed, &misc);
 ptime = ((player)->min * 60000 + (player)->sec * 1000 + (player)->ms) ;
-rec = (GhostRecord *)work->unk_16B4;
+rec = (GhostRecord_EEB44 *)work->unk_16B4;
 if (ptime >= ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ) {
 work->unk_174C = 3;
 } else {
@@ -5392,7 +5497,7 @@ player = fn_1_3F0D8(0, &speed, &misc);
 ptime = ((player)->min * 60000 + (player)->sec * 1000 + (player)->ms) ;
 count = work->unk_174E;
 work->unk_174C = 1;
-recs = (GhostRecord **)&work->unk_16B4;
+recs = (GhostRecord_EEB44 **)&work->unk_16B4;
 for (j = 0; j < count; j++) {
 rec = recs[j];
 if (ptime >= ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ) {
@@ -5409,12 +5514,12 @@ if (work->unk_16CC != 0xff) {
 player = fn_1_3F0D8(0, &speed, &misc);
 ptime = ((player)->min * 60000 + (player)->sec * 1000 + (player)->ms) ;
 if ((s32)work->unk_20 != 0) {
-recs = (GhostRecord **)&work->unk_16B4;
+recs = (GhostRecord_EEB44 **)&work->unk_16B4;
 recs += work->unk_174E;
 rec = recs[-2];
 rtime = ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ;
 } else {
-recs = (GhostRecord **)&work->unk_16B4;
+recs = (GhostRecord_EEB44 **)&work->unk_16B4;
 recs += work->unk_174E;
 rec = recs[-1];
 rtime = ((rec)->min * 60000 + (rec)->sec * 1000 + (rec)->ms) ;
@@ -5926,6 +6031,8 @@ typedef struct {
     u32 unk_10;
 } Obj_3B34;
 
+#ifndef FZGX_TYPEDEF_GhostState
+#define FZGX_TYPEDEF_GhostState
 typedef struct {
     u8 pad_0[0x1c];
     u32 unk_1c;
@@ -5936,6 +6043,7 @@ typedef struct {
     u8 pad_1600[0x2534];
     Obj_3B34 unk_3b34;
 } GhostState;
+#endif
 
 typedef struct lbl_1_bss_7B19C_t {
     u32 unk_1c;
@@ -6542,6 +6650,8 @@ void fn_1_F0164(void) {
 #include "dolphin/types.h"
 #include "rel/main_rel/ghost.h"
 
+#ifndef FZGX_TYPEDEF_GhostDisplayState
+#define FZGX_TYPEDEF_GhostDisplayState
 typedef struct {
     u16 r;        /* 0x0 */
     u16 g;        /* 0x2 */
@@ -6550,13 +6660,17 @@ typedef struct {
     u32 flags;    /* 0x8 */
     u32 pad2;
 } GhostDisplayState;
+#endif
 
+#ifndef FZGX_TYPEDEF_GhostEntry
+#define FZGX_TYPEDEF_GhostEntry
 typedef struct {
     u16 index;    /* 0x0 */
     s16 id;       /* 0x2 */
     u32 kind;     /* 0x4 */
     u8 pad[0x18];
 } GhostEntry;
+#endif
 
 extern void *lbl_801A6410;
 
@@ -7097,7 +7211,10 @@ void fn_1_F0508(void) {
 /* fzgx:begin fn_1_F0B5C noprologue */
 #include "types.h"
 
+#ifndef FZGX_TYPEDEF_V3
+#define FZGX_TYPEDEF_V3
 typedef struct { f32 x, y, z; } V3;
+#endif
 
 typedef struct {
     f32 *k[5];
@@ -7507,12 +7624,15 @@ extern void mathutil_mtxA_rotate_y(s16 value);
 extern void mathutil_mtxA_rotate_x(s16 value);
 extern void fn_8006E5FC(void *value);
 
+#ifndef FZGX_TYPEDEF_GhostVec4
+#define FZGX_TYPEDEF_GhostVec4
 typedef struct GhostVec4 {
     f32 x;
     f32 y;
     f32 z;
     f32 w;
 } GhostVec4;
+#endif
 
 void fn_1_F1300(u32 count, GhostVec4 *records, const u8 *xbytes,
                 const s16 *values, const u8 *zbytes) {
@@ -7576,14 +7696,14 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-} Vec3;
+} Vec3_F143C;
 
 typedef struct {
     u32 field_0;
     s16 field_4;
     s16 field_6;
     u8 _pad8[0x74];
-    Vec3 field_7c;
+    Vec3_F143C field_7c;
     u8 _pad88[0x64];
     u8 _pad_ec[0x60];
     u8 field_14c[0xb4];
@@ -7592,10 +7712,10 @@ typedef struct {
     f32 field_224;
     u8 _pad228[0x24d];
     u8 field_475;
-} FnObject;
+} FnObject_F143C;
 
 #pragma opt_common_subs off
-void fn_1_F143C(FnObject *obj, s32 index, const f32 *a, const f32 *b, void *arg5) {
+void fn_1_F143C(FnObject_F143C *obj, s32 index, const f32 *a, const f32 *b, void *arg5) {
     u32 *entry;
     f32 dz;
     f32 dy;
@@ -7609,7 +7729,7 @@ void fn_1_F143C(FnObject *obj, s32 index, const f32 *a, const f32 *b, void *arg5
         obj->field_6 = *((s8 *)entry + 0x328);
     }
 
-    obj->field_7c = *(const Vec3 *)a;
+    obj->field_7c = *(const Vec3_F143C *)a;
     obj->field_0 = 0x400;
     lbl_8006DD14(arg5, obj->_pad_ec);
     obj->field_475 = 0;
@@ -8140,7 +8260,7 @@ typedef struct {
     u8 unk_174E;
     u8 pad_174f[0x3b80 - 0x174f];
     u8 unk_3B80[1][0x11];
-} GhostState;
+} GhostState_F1C54;
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 u32 fzgx_obj_lbl_1_bss_7B180[2];
 u32 fzgx_obj_lbl_1_bss_7B188[2];
@@ -8496,18 +8616,21 @@ void fn_1_F23D8(void) {
 /* fzgx:begin fn_1_F23E8 noprologue */
 #include "types.h"
 
+#ifndef FZGX_TYPEDEF_GhostVec
+#define FZGX_TYPEDEF_GhostVec
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } GhostVec;
+#endif
 
 typedef struct {
     u8 unk_00[0x328];
     s8 unk_328;
     u8 unk_329[0x0B];
     void ***unk_334;
-} GhostEntry;
+} GhostEntry_F23E8;
 
 /* One per-player camera record, 0x620 bytes (stride used by fn_1_EE3F4). */
 typedef struct {
@@ -8531,9 +8654,12 @@ typedef struct {
     f32 m[3][4];
 } GhostMtx;
 
+#ifndef FZGX_TYPEDEF_GhostQuat
+#define FZGX_TYPEDEF_GhostQuat
 typedef struct {
     f32 x, y, z, w;
 } GhostQuat;
+#endif
 
 extern s16 lbl_1_bss_960;
 
@@ -8558,7 +8684,7 @@ u32 lbl_1_bss_7C85C__fzgx_offset_38;
 u8 fzgx_pool_lbl_1_bss_7B180__fzgx_offset_1718[0x10];
 u32 lbl_1_bss_7C85C__fzgx_offset_4C;
 u8 fzgx_pool_lbl_1_bss_7B180__fzgx_offset_172C[0x68];
-GhostEntry *lbl_1_bss_7C914__fzgx_offset_0;
+GhostEntry_F23E8 *lbl_1_bss_7C914__fzgx_offset_0;
 u8 fzgx_pool_lbl_1_bss_7B180__fzgx_offset_1798[0x8C];
 s32 lbl_1_bss_7C94C__fzgx_offset_58;
 u8 fzgx_pool_lbl_1_bss_7B180__fzgx_offset_1828[0x19C8 - 0x1828];
