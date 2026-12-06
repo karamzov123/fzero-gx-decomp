@@ -2916,3 +2916,17 @@ retiring 1 pool remap and 1 primer). Japan and PAL regional fragments for
 `fn_1_105AB8` and `fn_1_106CAC` were preserved in
 `config/GFZE01/regional_fragments.json`. All three regional builds (GFZP01,
 GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings) pass.
+
+### `title/operation.c` declaration reconciliation and `fn_8_A954..fn_8_ABBC` merge
+
+At `999572e05`, unified conflicting per-block extern declarations across
+`src/rel/title/operation.c` (`fn_1_49410`, `fn_1_4D0A0`, `fn_1_495A0`,
+`fn_1_49738`, `fn_1_5233C`, `fn_8_CC4C`, `fn_1_A7024`, `fn_80008BA8`,
+`fn_1_4630`, `fn_1_46B4`, `fn_1_A1588`, `fn_1_F7870`, `lbl_8006D21C`,
+`mathutil_mtxA_rotate_z`, `lbl_1_bss_96A`, and `fn_1_9E14C` in the non-macro
+callers), removing 13 `(u32)` function-pointer casts at `fn_1_49738` call sites.
+
+This unlocked a verified pooled consolidation of `fn_8_A954.c..fn_8_ABBC.c`
+(`rel/title/operation.c` 30 → 29 units, -1 `mwcc_pool` remap, -1 primer).
+All three regional builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and
+`fzgx lint` (0 findings) pass.

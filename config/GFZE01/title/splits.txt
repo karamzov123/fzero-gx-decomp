@@ -44,16 +44,13 @@ rel/title/operation/fn_8_B138.c:
 	.text       start:0x0000B138 end:0x0000B380 align:4
 
 rel/title/operation/fn_8_A954.c:
-	.text       start:0x0000A954 end:0x0000ABBC align:4
+	.text       start:0x0000A954 end:0x0000ADF4 align:4
 
 rel/title/operation/fn_8_ADF4.c:
 	.text       start:0x0000ADF4 end:0x0000B138 align:4
 
 rel/title/operation/fn_8_B840.c:
 	.text       start:0x0000B840 end:0x0000BAEC align:4
-
-rel/title/operation/fn_8_ABBC.c:
-	.text       start:0x0000ABBC end:0x0000ADF4 align:4
 
 rel/title/operation/fn_8_7734.c:
 	.text       start:0x00007734 end:0x000079C0 align:4
