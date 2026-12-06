@@ -51,12 +51,19 @@ typedef struct {
 } Obj_17_bss_60_At14;
 typedef struct {
     s32 unk_0;  // 3 loads, 0 stores
-    u8 pad_4[0x8];
+    u32 unk_4;  // 0 loads, 0 stores
+    u8 pad_8[0x4];
     s16 unk_C;  // 2 loads, 0 stores
     u8 pad_E[0x2];
     u32 unk_10;  // 1 loads, 0 stores
     Obj_17_bss_60_At14 *unk_14;  // 2 loads, 0 stores
-    u8 pad_18[0x5E];
+    u8 pad_18[0x22];
+    s16 unk_3A;  // 0 loads, 0 stores
+    u8 pad_3C[0x1C];
+    s16 unk_58;  // 0 loads, 0 stores
+    s16 unk_5A;  // 0 loads, 0 stores
+    s16 unk_5C;  // 0 loads, 0 stores
+    u8 pad_5E[0x18];
 } Obj_17_bss_60;
 extern Obj_17_bss_60 lbl_17_bss_60;
 
