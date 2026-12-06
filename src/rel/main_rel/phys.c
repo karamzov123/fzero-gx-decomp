@@ -8236,7 +8236,6 @@ r=a->scale*a->sx;
 if ((r+(f32)(b->scale*b->sx))*(r+(f32)(b->scale*b->sx)) >= E8938_lensq(&d)) return 1;
 return 0;
 }
-#pragma opt_lifetimes off
 s32 fn_1_E8938(u32 arg0, u32 arg1) {
 u8 *p_lbl_1_data_3DC98;
 u8 *pool;
@@ -8257,6 +8256,7 @@ E8938Entry *entry;
 E8938Render *render;
 E8938Phys *p;
 s16 j;
+s16 sector;
 s16 i;
 s16 k;
 s32 visible;
@@ -8289,10 +8289,10 @@ lbl_8006DFE8(&matrix);
 fn_80072558();
 f=(*(f32 *)(((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780_20))) ;
 fn_1_5621C(f,f,f,f);
-for (i=2;i<=34;i++) {
-if (*v2->field49c->current+3 < i || *v2->field49c->current-2 > i) continue;
-sprintf(name,(char *)(p_lbl_1_data_3DC98+0x680),i);
-if (i==11) sprintf(name,(char *)(p_lbl_1_data_3DC98+0x68c));
+for (sector=2;sector<=34;sector++) {
+if (*v2->field49c->current+3 < sector || *v2->field49c->current-2 > sector) continue;
+sprintf(name,(char *)(p_lbl_1_data_3DC98+0x680),sector);
+if (sector==11) sprintf(name,(char *)(p_lbl_1_data_3DC98+0x68c));
 entry=E8938_find(name);
 render=entry->model->frames[entry->model->count-1].object;
 if (fn_1_54E34(&render->center,render->radius)) fn_1_556B8(render);
@@ -8377,7 +8377,6 @@ fn_800728A8(0,1,0,10);
 fn_80074918(1,1,1);
 return 0;
 }
-#pragma opt_lifetimes reset
 /* fzgx:end fn_1_E8938 */
 
 /* fzgx:begin fn_1_E95B4 */
