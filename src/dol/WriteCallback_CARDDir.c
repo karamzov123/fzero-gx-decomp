@@ -1,45 +1,14 @@
 #include <dolphin/card/CARDPriv.h>
 #include "types.h"
 
-
-/* --- dol/EraseCallback.c --- */
-/* --- dol/EraseCallback.c --- */
-void WriteCallback(s32 chan, s32 result);
-
-void EraseCallback(s32 chan, s32 result);
-
 extern CARDControl lbl_80177960[2];
-
-static inline u16 *__CARDGetFatBlock(CARDControl *card) { return card->currentFat; }
-
-void EraseCallback(s32 chan, s32 result);
-
-/* --- dol/__CARDAllocBlock.c --- */
-s32 __CARDAllocBlock(s32 chan, u32 cBlock, CARDCallback callback);
-
-/* --- dol/__CARDFreeBlock.c --- */
-s32 __CARDFreeBlock(s32 chan, u16 nBlock, CARDCallback callback);
 
 /* --- dol/__CARDUpdateFatBlock.c --- */
 void DCStoreRange(void *addr, u32 nBytes);
 
-void EraseCallback(s32 chan, s32 result);
-
-
-s32 __CARDUpdateFatBlock(s32 chan, u16 *fat, CARDCallback callback);
-
-/* --- dol/fn_8002C4BC.c --- */
-typedef struct {
-    u8 pad[0x84];
-    u32 value;
-} Fn8002C4BCObject;
-
-u32 fn_8002C4BC(Fn8002C4BCObject *object);
-
 /* --- dol/WriteCallback_CARDDir.c --- */
 /* --- dol/WriteCallback_CARDDir.c --- */
 void WriteCallback_CARDDir(s32 chan, s32 result);
-
 
 void WriteCallback_CARDDir(s32 chan, s32 result) {
     CARDControl *card;
@@ -71,7 +40,6 @@ error:
 void WriteCallback_CARDDir(s32 chan, s32 result);
 
 void EraseCallback_CARDDir(s32 chan, s32 result);
-
 
 static inline CARDDir *__CARDGetDirBlock(CARDControl *card) { return card->currentDir; }
 
@@ -107,8 +75,6 @@ error:
 void DCStoreRange(void *addr, u32 nBytes);
 
 void EraseCallback_CARDDir(s32 chan, s32 result);
-
-
 
 s32 __CARDUpdateDir(s32 chan, CARDCallback callback) {
     CARDControl *card;

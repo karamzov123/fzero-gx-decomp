@@ -31,30 +31,13 @@ typedef struct OSBootInfo {
 
 /* The error path uses the linker-backed alias of the DI register bank. */
 extern vu32 __DVDRegs[16];
-
-extern volatile BOOL lbl_801A68C8; /* fzgx-allow: S2 SDK asynchronous state */
-extern volatile BOOL lbl_801A68CC; /* fzgx-allow: S2 SDK asynchronous state */
-extern volatile BOOL lbl_801A68D0; /* fzgx-allow: S2 SDK asynchronous state */
-extern volatile BOOL lbl_801A68DC; /* fzgx-allow: S2 SDK asynchronous state */
-extern vu32 NumInternalRetry;
-extern vu32 LastError;
-extern volatile BOOL CancelAllSyncComplete; /* fzgx-allow: S2 SDK asynchronous state */
 extern volatile BOOL autoInvalidation; /* fzgx-allow: S2 SDK asynchronous state */
-extern volatile BOOL Canceling; /* fzgx-allow: S2 SDK asynchronous state */
-extern volatile BOOL WaitingForCoverOpen; /* fzgx-allow: S2 SDK asynchronous state */
-extern volatile BOOL WaitingForCoverClose; /* fzgx-allow: S2 SDK asynchronous state */
-extern volatile BOOL MotorStopped; /* fzgx-allow: S2 SDK asynchronous state */
-extern volatile BOOL ChangedDisc; /* fzgx-allow: S2 SDK asynchronous state */
-extern volatile BOOL PreparingCover; /* fzgx-allow: S2 SDK asynchronous state */
 extern OSThreadQueue __DVDThreadQueue;
 extern OSAlarm ResetAlarm;
 extern DVDDiskID CurrDiskID;
-extern u32 lbl_801A6478;
-extern u32 lbl_801A647C;
 typedef void (*DVDOptionalCommandChecker)(DVDCommandBlock *block, DVDLowCallback cb);
 extern DVDOptionalCommandChecker lbl_801A6480;
 extern const char lbl_801A6484[8];
-extern const char *lbl_801A6474;
 
 struct dvdBss {
     unsigned char BB2[32];
@@ -124,9 +107,6 @@ BOOL DVDLowAudioBufferConfig(BOOL enable, u32 size, DVDLowCallback callback);
 void DVDLowReset(void);
 BOOL DVDLowBreak(void);
 DVDLowCallback DVDLowClearCallback(void);
-void __DVDLowSetWAType(u32 type, s32 seekLoc);
-
-void DVDInit(void);
 void fn_80017838(void);
 void cbForStateReadingFST(u32 intType);
 void cbForStateError(u32 intType);
@@ -156,16 +136,8 @@ void stateReady(void);
 void stateBusy(DVDCommandBlock *block);
 void cbForStateBusy(u32 intType);
 void DVDReset(void);
-s32 DVDGetCommandBlockStatus(const DVDCommandBlock *block);
-s32 DVDGetDriveStatus(void);
-BOOL fn_8001989C(BOOL autoInval);
-void DVDResume(void);
 BOOL DVDCancelAsync(DVDCommandBlock *block, DVDCBCallback callback);
-s32 DVDCancel(DVDCommandBlock *block);
 void fn_80019C24(s32 result, DVDCommandBlock *block);
-DVDDiskID *fn_80019C48(void);
-BOOL DVDCheckDisk(void);
-void __DVDPrepareResetAsync(DVDCBCallback callback);
 
 static inline void stateError(u32 error) {
     __DVDStoreErrorCode(error);
@@ -184,10 +156,6 @@ static inline void stateGettingErrorInline(void) {
 
 static inline void stateMotorStoppedInline(void) {
     DVDLowWaitCoverClose(cbForStateMotorStopped);
-}
-
-static inline void stateGoToRetryInline(void) {
-    DVDLowStopMotor(cbForStateGoToRetry);
 }
 
 static inline BOOL CheckCancel(u32 resume) {
@@ -209,7 +177,6 @@ static inline BOOL CheckCancel(u32 resume) {
     }
     return FALSE;
 }
-
 
 void DVDInit() {
     if (DVDInitialized) {
