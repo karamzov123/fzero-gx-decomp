@@ -24272,11 +24272,11 @@
       "@157": "lbl_1_rodata_4F4",
       "...data.0": "lbl_1_data_43B8",
       "...bss.0": "lbl_1_bss_1148",
-      "@304": "lbl_1_rodata_540",
-      "@305": "lbl_1_rodata_548",
-      "@374": "lbl_1_rodata_548+0x8",
-      "@375": "lbl_1_rodata_548+0xC",
-      "@470": "lbl_1_rodata_558"
+      "@308": "lbl_1_rodata_540",
+      "@309": "lbl_1_rodata_548",
+      "@378": "lbl_1_rodata_548+0x8",
+      "@379": "lbl_1_rodata_548+0xC",
+      "@474": "lbl_1_rodata_558"
     },
     "own": [
       "lbl_1_bss_1148",
