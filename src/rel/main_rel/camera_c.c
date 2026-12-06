@@ -1,4 +1,5 @@
 #include "types.h"
+#include "game/pad.h"
 #include "dolphin/hw_regs.h"
 #include "psvec.h"
 
@@ -57,7 +58,7 @@ typedef struct {
 
 typedef struct { u8 r, g, b, a; } CamColor;
 
-extern CamPad lbl_1_bss_9F8[4];
+extern GamePad lbl_1_bss_9F8[4];
 extern CamPad lbl_1_bss_D58[4];
 extern CamStick lbl_1_bss_A48[4];
 extern f32 lbl_1_bss_BF0[32];
@@ -181,7 +182,7 @@ void camera_save_parameters(f32 first_parameter, f32 second_parameter) {
 
 /* WARNING: compiler-diff device, not original code. Through the cast MWCC reads the pad as an
  * indirect access: it re-reads the held buttons after the stores to the stick offsets and keeps
- * the pad's address in a register, as retail fn_1_B870 does. A plain `lbl_1_bss_9F8[0].unk_2`
+ * the pad's address in a register, as retail fn_1_B870 does. A plain `lbl_1_bss_9F8[0].held.analog`
  * (or a const pointer, a qualified array, an incomplete array) keeps one read and differs. */
 #define PAD0 ((CamPad *)lbl_1_bss_9F8)
 void fn_1_B870(void) {

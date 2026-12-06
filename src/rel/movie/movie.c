@@ -141,7 +141,8 @@ extern s16 lbl_1_bss_96A;
 extern SystemCursor lbl_1_bss_970;
 extern char lbl_1_bss_198[][64];
 extern MovieDisplay lbl_1_bss_58;
-extern PadInput lbl_1_bss_9F8[];
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 extern PadInput lbl_1_bss_D58;
 extern AdxHandleHolder lbl_1_bss_6EAD0;
 extern u32 lbl_1_bss_6EAB4;
@@ -577,13 +578,13 @@ void fn_5_4C8(void) {
             b = 0;
             a = 0;
         } else if (!(sPadPort < 0 || sPadPort >= 4)) {
-            u16 buttons = padWord(&lbl_1_bss_9F8->unk_8, sPadPort);
+            u16 buttons = padWord(&lbl_1_bss_9F8[0].pressed.buttons, sPadPort);
             a = (buttons >> 8) & 1;
             b = (buttons >> 9) & 1;
             x = (buttons >> 4) & 1;
             y = (buttons >> 12) & 1;
         } else {
-            u16 buttons = lbl_1_bss_9F8[0].unk_8;
+            u16 buttons = lbl_1_bss_9F8[0].pressed.buttons;
             a = (buttons >> 8) & 1;
             b = (buttons >> 9) & 1;
             x = (buttons >> 4) & 1;

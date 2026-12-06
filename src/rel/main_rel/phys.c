@@ -6848,18 +6848,10 @@ typedef struct {
     f32 unk_1A4;
 } E5CC4Obj;
 
-/* local view of lbl_1_bss_9F8 (pad input) */
-typedef struct {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[0x10];
-    u16 unk_14;
-    u8 pad_16[0x3A];
-} E5CC4Pad;
-
 extern u32 lbl_801A66A0;
 extern u32 lbl_801A63C0;
-extern E5CC4Pad lbl_1_bss_9F8;
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 extern E5CC4Vec lbl_1_data_3E184;
 extern char lbl_1_data_3E190[];
 extern void fn_80008BEC(void *dst, int value, u32 size);
@@ -7310,7 +7302,7 @@ void fn_1_E5CC4(E5CC4Obj *objs, s16 count) {
 
     for (e = objs, j = 0; j < count; e++, j++) {
         if ((e->unk_138 & 2) == 0) {
-            if ((lbl_1_bss_9F8.unk_2 >> 8) & 1) {
+            if ((lbl_1_bss_9F8[0].held.analog >> 8) & 1) {
                 fn_1_E1A00(e, lbl_1_data_3E190);
                 E5CC4_place(e, 3.0f * (e->unk_84 * e->unk_F4.x), 5);
                 e->unk_44.z = (E5CC4_rand() % 10) / 50.0f;
@@ -7320,7 +7312,7 @@ void fn_1_E5CC4(E5CC4Obj *objs, s16 count) {
                 e->unk_6C.x = 0.01745329238474369f * (E5CC4_rand() % 20 + 1);
                 e->unk_6C.y = 0.01745329238474369f * (E5CC4_rand() % 20 + 1);
                 e->unk_6C.z = 0.01745329238474369f * (E5CC4_rand() % 20 + 1);
-            } else if ((lbl_1_bss_9F8.unk_14 >> 11) & 1) {
+            } else if ((lbl_1_bss_9F8[1].held.buttons >> 11) & 1) {
                 fn_1_E1A00(e, lbl_1_data_3E190);
                 e->unk_138 |= 8;
                 E5CC4_place(e, 3.0f * (e->unk_84 * e->unk_F4.x), 5);

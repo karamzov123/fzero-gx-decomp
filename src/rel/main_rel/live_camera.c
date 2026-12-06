@@ -1497,7 +1497,8 @@ struct fn_1_E174_lbl_1_bss_9F8 {
 
 extern s16 lbl_1_bss_960;
 extern struct fn_1_E174_lbl_1_bss_1148 lbl_1_bss_1148;
-extern struct fn_1_E174_lbl_1_bss_9F8 lbl_1_bss_9F8;
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 extern struct fn_1_E174_lbl_1_data_43B8 lbl_1_data_43B8;
 extern struct fn_1_E174_lbl_1_rodata_4E0 lbl_1_rodata_4E0;
 extern u32 fn_1_A1588(Sig_ADXT_Stop_ADXTHandle *, u32);
@@ -4476,11 +4477,6 @@ typedef struct {
 } LcEntry;
 
 typedef struct {
-    u8 pad_0[0xA];
-    u16 unk_A;
-} LcInput;
-
-typedef struct {
     f32 unk_0;
     u8 pad_4[0x10];
     f32 unk_14;
@@ -4489,7 +4485,8 @@ typedef struct {
 } LcPool;
 
 extern LcPool lbl_1_rodata_4E0;
-extern LcInput lbl_1_bss_9F8;
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 extern LcEntry lbl_1_data_47B4[];
 
 extern s32 fn_1_40BB4(void);
@@ -4521,10 +4518,10 @@ void fn_1_1189C(LcState *state) {
 
     pool = &lbl_1_rodata_4E0;
     if (state->mode == 3 && fn_1_40BB4() == 0) {
-        if ((lbl_1_bss_9F8.unk_A >> 1) & 1) {
+        if ((lbl_1_bss_9F8[0].pressed.analog >> 1) & 1) {
             state->unk_14++;
         }
-        if (lbl_1_bss_9F8.unk_A & 1) {
+        if (lbl_1_bss_9F8[0].pressed.analog & 1) {
             state->unk_14--;
         }
         if (state->unk_14 > 19) {
