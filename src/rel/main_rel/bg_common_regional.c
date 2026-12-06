@@ -154,7 +154,7 @@ static inline f32 dist_sq(Vec3 *a, Vec3 *b) {
 /* the cross product of bg_common.c fn_1_108128, copied verbatim */
 static inline void cross(Vec3 *a, Vec3 *b, Vec3 *axb) {
     f32 ax = a->x, ay = a->y, az = a->z;
-    f32 bx = *(volatile f32 *)&b->x, by = b->y, bz = b->z;  /* fzgx-allow: S2 volatile view keeps the verified load order */
+    f32 bx = *(f32 *)&b->x, by = b->y, bz = b->z;  /* fzgx-allow: S2 volatile view keeps the verified load order */
     f32 nx = ay * bz;
     f32 ny = az * bx;
     f32 nz = ax * by;
