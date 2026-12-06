@@ -426,9 +426,6 @@ rel/main_rel/relocation.c:
 rel/main_rel/sel_static_disp/fn_1_140EE8.c:
 	.text       start:0x00140EE8 end:0x0014108C align:4
 
-rel/main_rel/phys/fn_1_E38D4.c:
-	.text       start:0x000E38D4 end:0x000E3C38 align:4
-
 rel/main_rel/sound/fn_1_A54FC.c:
 	.text       start:0x000A54FC end:0x000A5590 align:4
 
@@ -658,9 +655,6 @@ rel/main_rel/live_camera/fn_1_EBE4.c:
 rel/main_rel/bg_win/fn_1_15BB34.c:
 	.text       start:0x0015BB34 end:0x0015BBC4 align:4
 
-rel/main_rel/sel_static_disp_c/fn_1_14EBF8.c:
-	.text       start:0x0014EBF8 end:0x0014ED00 align:4
-
 rel/main_rel/load/fn_1_46BA0.c:
 	.text       start:0x00046BA0 end:0x00046BFC align:4
 
@@ -826,7 +820,7 @@ rel/main_rel/archive/fn_1_12E0B8.c:
 	.text       start:0x0012E0B8 end:0x0012F028 align:4
 
 rel/main_rel/phys/fn_1_E3778.c:
-	.text       start:0x000E3778 end:0x000E38D4 align:4
+	.text       start:0x000E3778 end:0x000E3C38 align:4
 
 rel/main_rel/bg_win/fn_1_15C6C0.c:
 	.text       start:0x0015C6C0 end:0x0015DD7C align:4
@@ -851,9 +845,6 @@ rel/main_rel/sound/fn_1_A0D20.c:
 
 rel/main_rel/archive/fn_1_12A4B0.c:
 	.text       start:0x0012A4B0 end:0x0012A734 align:4
-
-rel/main_rel/ghost/fn_1_EB0B0.c:
-	.text       start:0x000EB0B0 end:0x000EB0D8 align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14F608.c:
 	.text       start:0x0014F608 end:0x0014FD7C align:4
@@ -1114,7 +1105,7 @@ rel/main_rel/live_camera/fn_1_107B8.c:
 	.text       start:0x000107B8 end:0x00010AF0 align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14E2DC.c:
-	.text       start:0x0014E2DC end:0x0014EBF8 align:4
+	.text       start:0x0014E2DC end:0x0014ED00 align:4
 
 rel/main_rel/sound/fn_1_A0680.c:
 	.text       start:0x000A0680 end:0x000A0978 align:4
@@ -1148,7 +1139,7 @@ rel/main_rel/ghost/fn_1_EFA8C.c:
 	.text       start:0x000EFA8C end:0x000F0168 align:4
 
 rel/main_rel/ghost/fn_1_EA314.c:
-	.text       start:0x000EA314 end:0x000EB0B0 align:4
+	.text       start:0x000EA314 end:0x000EB0D8 align:4
 
 rel/main_rel/phys/fn_1_E7F88.c:
 	.text       start:0x000E7F88 end:0x000E828C align:4
@@ -1494,13 +1485,10 @@ rel/main_rel/phys/fn_1_E5CC4.c:
 	.text       start:0x000E5CC4 end:0x000E733C align:4
 
 rel/main_rel/phys/fn_1_DFBBC.c:
-	.text       start:0x000DFBBC end:0x000E07B8 align:4
+	.text       start:0x000DFBBC end:0x000E1A00 align:4
 
 rel/main_rel/sel_static_disp/fn_1_139440.c:
 	.text       start:0x00139440 end:0x00139A3C align:4
-
-rel/main_rel/phys/fn_1_E07B8.c:
-	.text       start:0x000E07B8 end:0x000E1A00 align:4
 
 rel/main_rel/ghost/fn_1_ED540.c:
 	.text       start:0x000ED540 end:0x000EE3F4 align:4

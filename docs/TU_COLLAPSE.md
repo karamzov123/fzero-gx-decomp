@@ -2559,3 +2559,34 @@ its section bytes, definitions and relocation tuples. Keep the two live remaps i
 of 160 tested spans passed this proof, so do not repeat the broad removal sweep. Three separate
 single-interior-binding probes (`fn_3_F984`, `fn_1_EB0B0`, `fn_1_EF978`) emitted different code or
 relocations when rewritten as direct array/member accesses; those bindings are unchanged.
+
+### Six contiguous REL groups after PR #467
+
+At `71eb80a09`, the new device removals were already on `main`. The remaining
+large fragmented containers were screened with `tools/consolidate/relmerge.py`
+against their linked MWCC objects. The table records retained merges; ranges are
+USA `.text` offsets from the existing retail splits, not new filename evidence.
+
+| Container | Retail range | Functions | MWCC |
+| --- | --- | ---: | --- |
+| `main_rel/phys.c` | `0xDFBBC..0xE1A00` | 4 | GC/1.3.2 |
+| `main_rel/phys.c` | `0xE3778..0xE3C38` | 3 | GC/1.3.2 |
+| `main_rel/ghost.c` | `0xEA314..0xEB0D8` | 4 | GC/1.3.2 |
+| `profile/profile.c` | `0x0..0x1038` | 13 | GC/1.3.2 |
+| `interview/interview.c` | `0xC9C..0x1794` | 2 | GC/1.3.2, `-fp_contract off` |
+| `main_rel/sel_static_disp_c.c` | `0x14E2DC..0x14ED00` | 12 | GC/2.0, `-fp_contract off` |
+
+Each pair now builds as one object. The `phys` groups retain the live
+`lbl_1_rodata_6780` section-base binding; a wider merge starting at `0xDF6AC`
+changed the relocation layout and was not applied. The selection-display merge
+needs no pool remap in USA. Japan and PAL still build `fn_1_14EBF8` separately
+from the same tracked block under their original compiler profiles; neither
+region lost existing source coverage. No retail data ownership moved, and the
+five containers are not yet single TUs.
+
+Fresh retail objdiff checks match 38/38 affected source-built functions in USA
+(22,044 bytes), 6/6 in Japan, and 4/4 in PAL. The before/after source-built symbol
+sets are unchanged, and Ninja links the measured MWCC objects in each region.
+All three full builds passed 16/16 independent DTK hashes each; lint reported
+zero findings. USA code units fell from 966 to 960, and the affected pool maps
+have 90 fewer keys; this is not 90 retired remapping rules or new function matches.

@@ -3317,5 +3317,26 @@
     "regional_split": [
       "\t.text       start:0x000EC900 end:0x000EC910"
     ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sel_static_disp_c/fn_1_14EBF8.c",
+    "symbols": [
+      "fn_1_14EBF8"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/main_rel/sel_static_disp_c.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0014EBF8 end:0x0014ED00 align:4"
+    ]
   }
 ]
