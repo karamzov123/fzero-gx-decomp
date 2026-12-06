@@ -2131,7 +2131,7 @@
       "fn_3_12910"
     ],
     "status": "matching",
-    "mw_version": "GC/1.3.2",
+    "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
@@ -2152,7 +2152,7 @@
       "fn_3_12E4C"
     ],
     "status": "matching",
-    "mw_version": "GC/1.3.2",
+    "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
@@ -2173,7 +2173,7 @@
       "fn_3_12FD4"
     ],
     "status": "matching",
-    "mw_version": null,
+    "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
