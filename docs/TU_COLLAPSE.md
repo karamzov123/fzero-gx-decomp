@@ -1831,6 +1831,18 @@ again match their retail objects. The next whole-file conflict is a duplicated
 `fzgx_pool_prime1` scaffolding definition, not a recovered game interface. Its
 elimination needs literal-pool and object evidence; no unit was merged.
 
+### SDK declaration pruning
+
+Pruned 111 unused declarations and helpers from twelve standalone CARD and
+DVD sources. `decl_prune.py` compiled each original and candidate with the
+unit's production settings for its supported regions and compared sections,
+relocations and defined symbols before accepting the change. The three linked
+regional builds and sixteen hashes pass; lint reports zero findings. This is
+declaration cleanup, not a claimed TU merge or a new retail function match.
+The pruner now attaches same-line comments to their declarations, preserving
+lint annotations on surviving SDK asynchronous state instead of moving them
+to the previous declaration or dropping them.
+
 ### `spline.c` was three TUs: `spline.c`, `spline_b.c`, `spline_c.c`
 
 The 133-function mapping `fn_1_F4F08`..`fn_1_FA69C` is now three files. `fn_1_F4E3C`, previously listed under `replay.c` in `tus.json` though already linked in a spline unit, joins `spline.c`.

@@ -1,7 +1,6 @@
 #include "dolphin/card/CARDPriv.h"
 #include <dolphin/card/CARDPriv.h>
 
-
 /* --- dol/fn_8003043C.c --- */
 typedef struct fn_8003043C_Entry {
     u8 name[4];
@@ -20,12 +19,7 @@ typedef struct fn_8003043C_Entry {
 } fn_8003043C_Entry;
 
 extern s32 __CARDGetControlBlock(s32 chan, CARDControl **card);
-extern u32 fn_8002C4BC(CARDControl *card);
-extern s32 __CARDAccess(CARDControl *card, CARDDir *ent);
 extern u32 __CARDPutControlBlock(CARDControl *card, u32 result);
-extern s32 memcmp(u32, u32, u32);
-extern void *memcpy(void *, const void *, u32);
-extern s32 __CARDUpdateDir(s32 chan, CARDCallback callback);
 
 s32 fn_8003043C(s32 chan, s32 fileNo, fn_8003043C_Entry *src, CARDCallback callback);
 
