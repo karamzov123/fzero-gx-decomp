@@ -106,7 +106,7 @@ extern f32 fn_1_51B84(f32 value);
 extern f32 fn_1_51BFC(f32 value);
 extern f32 fn_1_519FC(f32 value);
 extern f32 fn_1_51AC0(f32 value);
-extern f32 fn_1_15C5A4(void *, void *);
+extern void fn_1_15C5A4(const FontDrawPacket *, FontVertex *);
 extern void fn_1_12EF80(s16 value, s16 *row, s16 *column);
 extern void fn_1_128E8C(u32, Time *);
 extern s32 fn_1_3F864(void);
@@ -862,32 +862,18 @@ void fn_1_15C4EC(fn_1_15C4EC_Arg *__restrict arg0) {
 
 /* fzgx:begin fn_1_15C5A4 */
 
-#pragma opt_common_subs off
-#pragma opt_dead_assignments off
-f32 fn_1_15C5A4(void *arg0, void *arg1) {
-    s32 v0;
-    u32 v1;
-    s32 v2;
-    f32 v3;
-    f32 v4;
-    f32 v5;
-    v0 = (*(f32 *)((u8 *)arg0 + 84) / lbl_1_rodata_DD58);
-    v1 = (v0 << 4);
-    fn_80074188(__cvt_fp2unsigned(*(f32 *)((u8 *)&lbl_1_bss_8FD68 + v1)),
-        __cvt_fp2unsigned(*(f32 *)((u8 *)&lbl_1_bss_8FD68 + v1 + 4)),
-        __cvt_fp2unsigned(*(f32 *)((u8 *)&lbl_1_bss_8FD68 + v1 + 8)),
-        __cvt_fp2unsigned(*(f32 *)((u8 *)&lbl_1_bss_8FD68 + v1 + 12)));
-    v2 = (v0 * (0xF0000 + 16960));
-    v3 = *(f32 *)((u8 *)arg0 + 84);
-    v4 = *(f32 *)(arg1);
-    *(f32 *)((u8 *)arg1 + 0) = (f32)(v4 + (f32)(v3 - (f32)(s32)v2));
-    v5 = *(f32 *)((u8 *)arg1 + 12);
-    *(f32 *)((u8 *)arg1 + 12) = (f32)(v5 + (f32)(v3 - (f32)(s32)v2));
-    return v5;
-}
-#pragma opt_dead_assignments reset
+/* WARNING: compiler-diff device, not original code: `__restrict` on the vertices (2003 game code would not
+ * use restrict; replaces opt_common_subs/opt_dead_assignments off). Vertex callback of the FontDrawPacket
+ * family (like fn_1_15C4EC): retail loads
+ * packet->unk_54 once and keeps it across the stores to v[0].x; same qualifier as the sibling callback. */
+void fn_1_15C5A4(const FontDrawPacket *packet, FontVertex *__restrict v) {
+    s32 index = packet->unk_54 / lbl_1_rodata_DD58;
 
-#pragma opt_common_subs reset
+    fn_80074188(lbl_1_bss_8FD68[index][0], lbl_1_bss_8FD68[index][1], lbl_1_bss_8FD68[index][2],
+                lbl_1_bss_8FD68[index][3]);
+    v[0].x += packet->unk_54 - (f32)(index * 1000000);
+    v[1].x += packet->unk_54 - (f32)(index * 1000000);
+}
 /* fzgx:end fn_1_15C5A4 */
 
 /* fzgx:begin fn_1_15C6C0 noprologue */
@@ -1000,7 +986,7 @@ extern f32 fn_1_51B84(f32);
 extern f32 fn_1_51BFC(f32);
 extern f32 fn_1_519FC(f32);
 extern f32 fn_1_51AC0(f32);
-extern f32 fn_1_15C5A4(void *, void *);
+extern void fn_1_15C5A4(const FontDrawPacket *, FontVertex *);
 extern void fn_1_12EF80(s16, s16 *, s16 *);
 extern void fn_1_128E8C(u32, Time *);
 extern s32 fn_1_3F864(void);

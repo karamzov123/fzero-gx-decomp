@@ -15851,7 +15851,7 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/bg_win.c",
     "pool": {
-      "@7": "lbl_1_rodata_DD60"
+      "@11": "lbl_1_rodata_DD60"
     }
   },
   {
