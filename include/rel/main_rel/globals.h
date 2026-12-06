@@ -530,7 +530,16 @@ typedef struct {
     u32 unk_250;  // 2 loads, 0 stores
     u32 unk_254;  // 2 loads, 0 stores
     u16 unk_258;  // 2 loads, 0 stores
-    u8 pad_25A[0x5106];
+    u8 pad_25A[0x469E];
+    u32 unk_48F8;  // 0 loads, 0 stores
+    u32 unk_48FC;  // 0 loads, 0 stores
+    u32 unk_4900;  // 0 loads, 0 stores
+    u32 unk_4904;  // 0 loads, 0 stores
+    u32 unk_4908;  // 0 loads, 0 stores
+    u32 unk_490C;  // 0 loads, 0 stores
+    u32 unk_4910;  // 0 loads, 0 stores
+    u32 unk_4914;  // 0 loads, 0 stores
+    u8 pad_4918[0xA48];
 } Obj_1_bss_7F0C0;
 extern Obj_1_bss_7F0C0 lbl_1_bss_7F0C0;
 
