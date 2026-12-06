@@ -1982,8 +1982,6 @@ struct fn_1_E174_lbl_1_bss_9F8 {
 
 /* WARNING: compiler-diff device, not original code: opt_lifetimes off; removal changes 158 disassembly lines (live_camera/fn_1_E174.c) */
 #pragma opt_lifetimes off
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 50 disassembly lines (live_camera/fn_1_E174.c) */
-#pragma opt_propagation off
 void fn_1_E174(f32 arg0) {
     /* WARNING: compiler-diff device, not original code: f32 load carrier; reading the member directly changes 12 disassembly lines */
     f32 fzgx_live;
@@ -2113,16 +2111,11 @@ void fn_1_E174(f32 arg0) {
     fn_1_A2D84(v2);
     }
     if (((p_lbl_1_bss_9F8->unk_12 >> 8) & 0x1) != 0) {
-    v2 = 0xA9010000;
-    v3 = 2.0f;
-    v8 = (lbl_1_bss_1176 - 1);
-    v9 = (-lbl_1_bss_116C);
-    (lbl_1_data_4504 = (60));
-    v2 += 1536;
-    lbl_1_bss_1176 = v8;
-    lbl_1_bss_1150 = v3;
-    lbl_1_bss_1154 = v9;
-    fn_1_A2D84(v2);
+    lbl_1_bss_1176--;
+    lbl_1_data_4504 = 60;
+    lbl_1_bss_1150 = 2.0f;
+    lbl_1_bss_1154 = -lbl_1_bss_116C;
+    fn_1_A2D84(0xA9010600);
     }
     }
     v2 = lbl_1_data_4504;
@@ -2239,7 +2232,6 @@ void fn_1_E174(f32 arg0) {
     }
 }
 
-#pragma opt_propagation reset
 
 #pragma opt_lifetimes reset
 /* fzgx:end fn_1_E174 */
