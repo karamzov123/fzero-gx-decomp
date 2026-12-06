@@ -1767,6 +1767,28 @@ Uncertain:
 - Whether `phys.c` is the original name of the whole 82-function file is not proven. `"phys.c"` sits at `.data 0x3DDB4`, after `fn_1_E1A00`'s table.
 - The `phys.c` collapse itself (28 units, 21 pool maps) remains open.
 
+Follow-up declaration cleanup: `fn_1_DD890` reads `lbl_801A66A0` as the same
+`u32` object already declared by the TU prologue. The USA symbol map records a
+four-byte object; removing the duplicate one-word struct view and using the
+scalar directly preserves all linked hashes. The prologue and block also agree
+that `lbl_8006DFE8` reads its input: its DOL assembly copies the argument to
+`r4` and loads through it. These changes clear the first two whole-file
+declaration conflicts, without removing a `noprologue` block or changing a
+unit boundary. The formatting callbacks passed to `fn_1_E50F0`, `fn_1_E5164`
+and `fn_1_E4A38` now share a typed variadic signature: `fn_1_E5164` compares
+the callback with the declared formatting functions, and `fn_1_E4A38` calls it
+with string data. This also removes the object-to-function pointer conversion.
+`fn_1_DD890` no longer takes the spurious float argument: the value assigned
+from it was overwritten before every use, and its callers pass only an object.
+The three region builds and hashes remain unchanged. The next whole-file
+conflict is the declaration of `fn_1_9E14C`: its definition in `background_c.c`
+takes count, key pointer, then time, whereas a phys prologue declaration puts
+time first. Reordering the six prologue-based calls to match the definition
+compiled but changed the USA REL hash; that experiment was reverted. A
+second variant using a local zero-valued time produced a 94.38% `.text` match
+for `fn_1_E2DCC` in objdiff and was also reverted. A byte-matching portable
+reconstruction of those calls remains open.
+
 ### `spline.c` was three TUs: `spline.c`, `spline_b.c`, `spline_c.c`
 
 The 133-function mapping `fn_1_F4F08`..`fn_1_FA69C` is now three files. `fn_1_F4E3C`, previously listed under `replay.c` in `tus.json` though already linked in a spline unit, joins `spline.c`.
