@@ -1805,7 +1805,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -1829,6 +1832,10 @@
     ],
     "regional_split": [
       "\t.text       start:0x00003C18 end:0x00003C78 align:4"
+    ],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
     ]
   },
   {
@@ -1841,7 +1848,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -1859,7 +1869,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -1882,7 +1895,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -1900,7 +1916,10 @@
     ],
     "status": "matching",
     "mw_version": null,
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -1918,7 +1937,10 @@
     ],
     "status": "matching",
     "mw_version": null,
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -1936,7 +1958,10 @@
     ],
     "status": "matching",
     "mw_version": null,
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
@@ -1956,7 +1981,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
     "tu": "rel/main_rel/_prolog_b_regional.c",
     "matching_for": [
       "GFZJ01",
