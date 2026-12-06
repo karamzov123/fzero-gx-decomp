@@ -750,11 +750,6 @@ s8 unk_A;
 u8 pad_B;
 } Entry9C8;
 
-/* fn_10_3F54 */
-typedef struct Entry9F8 {
-volatile u16 unk_0;  /* fzgx-allow: S2 volatile keeps the verified access order */
-u8 pad_2[0x12];
-} Entry9F8;
 
 /* fn_10_436C */
 typedef struct {
@@ -4361,10 +4356,10 @@ count = 0;
 for (i = 0; i < 4; i++) {
 if ((*(Entry9C8 (*)[])&lbl_1_bss_9C8)[i].unk_A != -1 &&
 PPC_RLWNM(((GameState *)&lbl_1_bss_8B3A0)->unk_98, (i + 1) & 31, 31, 31)) {
-if (((*(Entry9F8 (*)[])&lbl_1_bss_9F8)[i].unk_0 >> 11) & 1) {
+if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 11)) {
 count++;
 }
-if (((*(Entry9F8 (*)[])&lbl_1_bss_9F8)[i].unk_0 >> 11) & 1) {
+if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 11)) {
 fn_1_12F150(i, 2, 1);
 }
 }
