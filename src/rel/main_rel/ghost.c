@@ -1520,24 +1520,6 @@ s16 lbl_1_data_3E530__fzgx_offset_4 = 1;
 s16 fzgx_pool_gap_3E536 = 1;
 u8 fzgx_pool_gap_3E538[0xF4] = {1};
 
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fn_1_E9770_fzgx_bss_prime(void) {
-    volatile u32 s;  /* fzgx-allow: S2 primer sink */
-    s = fzgx_obj_lbl_1_data_3E358[0];
-    s = fzgx_pool_gap_3E364[0];
-    s = fzgx_pool_data_3E3C0[0];
-    s = fzgx_pool_data_3E3CC[0];
-    s = fzgx_pool_data_3E3D8[0];
-    s = (u32)fzgx_pool_data_3E3E4[0];
-    s = (u32)fzgx_handlers_3E3F0[0];
-    s = fzgx_pool_gap_3E434[0];
-    s = fzgx_obj_lbl_1_data_3E52C;
-    s = fzgx_obj_lbl_1_data_3E530;
-    s = lbl_1_data_3E530__fzgx_offset_4;
-    s = fzgx_pool_gap_3E536;
-    s = fzgx_pool_gap_3E538[0];
-}
-#pragma section code_type ".text"
 
 void fn_1_E9770(u32 a, u32 b, u8 race_type, u8 course) {
     u8 file1[0x5C];
@@ -1690,28 +1672,6 @@ extern void fn_1_8D1C8(void *object, void (*callback)(void), int arg);
 
 /* the retail TU's .data objects this function uses, at their retail offsets; its strings follow at 0x3E62C */
 
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fn_1_E9CFC_fzgx_bss_prime(void) {
-    volatile u32 s;  /* fzgx-allow: S2 primer sink */
-}
-__declspec(section ".fzgxpool") static void fzgx_data_prime(void) {
-    volatile u32 s;  /* fzgx-allow: S2 primer sink */
-    s = fzgx_obj_lbl_1_data_3E358[0];
-    s = fzgx_pool_gap_3E364[0];
-    s = fzgx_obj_lbl_1_data_3E52C;
-    s = fzgx_obj_lbl_1_data_3E530;
-    s = lbl_1_data_3E530__fzgx_offset_4;
-    s = fzgx_pool_gap_3E536;
-    s = fzgx_pool_gap_3E538[0];
-    /* the TU's strings before this function's own, in retail order */
-    fzgx_touch("ghost.c");
-    fzgx_touch("GhostCalc");
-    fzgx_touch("GhostDisp");
-    fzgx_touch("story_ghost/%s");
-    fzgx_touch("StoryGhost : %s  %d\n");
-    fzgx_touch("./staff_ghost/ghost%d.dat");
-}
-#pragma section code_type ".text"
 
 /* frees one ghost.c allocation from the game heap (fn_1_46B4) and clears its slot */
 static inline void free_entry_E9CFC(void **p, int line) {
@@ -1893,27 +1853,6 @@ extern void fzgx_touch(void *);
 
 /* the retail TU's .data objects this function uses, at their retail offsets; its strings follow at 0x3E62C */
 
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&fzgx_obj_lbl_1_data_3E358;
-    s = *(u8 *)&fzgx_pool_gap_3E364;
-    s = *(u8 *)&fzgx_obj_lbl_1_data_3E52C;
-    s = *(u8 *)&fzgx_obj_lbl_1_data_3E530;
-    s = *(u8 *)&lbl_1_data_3E530__fzgx_offset_4;
-    s = *(u8 *)&fzgx_pool_gap_3E536;
-    s = *(u8 *)&fzgx_pool_gap_3E538;
-    /* the TU's strings before this function's own, in retail order */
-    fzgx_touch("ghost.c");
-    fzgx_touch("GhostCalc");
-    fzgx_touch("GhostDisp");
-    fzgx_touch("story_ghost/%s");
-    fzgx_touch("StoryGhost : %s  %d\n");
-    fzgx_touch("./staff_ghost/ghost%d.dat");
-    fzgx_touch("pcarobj[%d]\n");
-    fzgx_touch("carobj[%d]\n");
-}
-#pragma section code_type ".text"
 
 void fn_1_EA314(s32 arg) {
     char save1[0x100];
