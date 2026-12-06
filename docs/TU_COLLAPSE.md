@@ -2641,3 +2641,20 @@ range screen merged under their existing flags. `sel_static_disp.c` combines
 pool bindings. Retail objdiff confirms all six affected USA functions
 (5,044 bytes) and the same four functions as before in Japan and PAL
 (3,328 bytes per region). All three 16-target hash sets and lint pass.
+
+### Shared THP bit-reader interface
+
+At `ca231d238`, register-flow inspection of retail `fn_8003D42C` shows that
+`r3` is the only incoming argument: the first instruction defines `r4`, and
+each path defines `r5` before using it. The bit reader now takes the same
+`THPDecoder *` used by THPDec and walks its byte cursor as a pointer. Both the
+USA decoder and the Japan/PAL MCU builds use the shared declaration, without
+passing the decoder as an integer or relying on an unprototyped call.
+
+Old and new production object signatures are identical (19 retail functions
+in USA and seven each in Japan/PAL), and all retail hashes pass. Independent
+GC/1.2.5n probes leave the peephole and propagation pragmas in place: removing
+either changes code. The DOL map's last multi-object entry still groups the
+reader provisionally with the separate ECID register-read leaf. Their contrasting
+use (THP decode versus ranking) does not by itself prove a retail TU boundary;
+no split or assembly approval changed here.

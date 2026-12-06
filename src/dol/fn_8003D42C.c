@@ -1,64 +1,55 @@
-#include "types.h"
 #include "ppc_intrinsics.h"
-
-struct fn_8003D42C_Arg0 {
-    u8 pad_0[0x400];
-    u32 unk_400;
-    u8 pad_404[0xC];
-    u32 unk_410;
-    u32 unk_414;
-};
+#include "thp_decoder.h"
 
 #pragma opt_propagation off
 #pragma peephole off
-u32 fn_8003D42C(struct fn_8003D42C_Arg0 *arg0, u32 arg1, u32 arg2) {
-    u32 v0;
-    u32 v1_2;
-    u32 v1;
-    u32 v2;
-    v0 = arg2;
-    if ((s32)arg0->unk_414 == 33) {
-        v1 = arg0->unk_400;
+u32 fn_8003D42C(THPDecoder *decoder) {
+    u32 bit;
+    u32 position;
+    u8 *cursor;
+    u8 *next;
+    if (decoder->bitPos == 33) {
+        cursor = decoder->ptr;
         {
             u32 state = 26;
-            v0 = *(u8 *)v1;
-            arg0->unk_414 = state;
+            bit = *cursor;
+            decoder->bitPos = state;
         }
-        if (v0 != 255) {
-            v2 = v1 + 1;
-            arg0->unk_410 = v0;
-            v0 = (v0 >> 7) & 1;
-            arg0->unk_400 = v2;
+        if (bit != 255) {
+            next = cursor + 1;
+            decoder->bitBuffer = bit;
+            bit = (bit >> 7) & 1;
+            decoder->ptr = next;
         } else {
             /* Resume marker scanning at its shared test. */
             goto test;
 retry:
-            v1--;
+            cursor--;
 test:
-            if (*(u8 *)(v1 + 1) != 0) {
-                v0 = *(u8 *)(v1 + 2);
-                v1 += 3;
-                if (v0 == 255) {
+            if (cursor[1] != 0) {
+                bit = cursor[2];
+                cursor += 3;
+                if (bit == 255) {
                     /* Skip another marker triple. */
                     goto retry;
                 }
-                arg0->unk_410 = v0;
-                v0 = (v0 >> 7) & 1;
-                arg0->unk_400 = v1;
+                decoder->bitBuffer = bit;
+                bit = (bit >> 7) & 1;
+                decoder->ptr = cursor;
             } else {
-                v1 += 2;
-                arg0->unk_410 = v0;
-                v0 = (v0 >> 7) & 1;
-                arg0->unk_400 = v1;
+                cursor += 2;
+                decoder->bitBuffer = bit;
+                bit = (bit >> 7) & 1;
+                decoder->ptr = cursor;
             }
         }
     } else {
-        v1_2 = arg0->unk_414;
-        v0 = arg0->unk_410;
-        arg0->unk_414 = v1_2 + 1;
-        v0 = PPC_RLWNM(v0, v1_2, 31, 31);
+        position = decoder->bitPos;
+        bit = decoder->bitBuffer;
+        decoder->bitPos = position + 1;
+        bit = PPC_RLWNM(bit, position, 31, 31);
     }
-    return v0;
+    return bit;
 }
 #pragma peephole reset
 
