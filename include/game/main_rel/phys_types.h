@@ -6,60 +6,18 @@
 
 #include "types.h"
 #include "game/vec3.h"
+#include "game/main_rel/car_types.h"
 
-typedef struct {
-    u8 pad_0[0x7C];
-    Vec3 unk_7C;
-    u8 pad_88[0x3EC];
-    s8 unk_474;
-} E3C38Car;
-
-typedef struct {
-    u8 pad_0[0x4];
+/* One 0x1A8-byte entry of the six physics tables at lbl_1_bss_7AE88. Every phys.c view of it (the
+ * collision, landing, hit and debug blocks) is this record; fields are named by offset. */
+typedef struct PhysObj {
+    u32 unk_0;
     f32 unk_4;
-    u8 pad_8[0x14];
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    f32 unk_28;
-    Vec3 unk_2C;
-    Vec3 unk_38;
-    Vec3 unk_44;
-    f32 unk_50;
-    Vec3 unk_54;
-    Vec3 unk_60;
-    Vec3 unk_6C;
-    Vec3 unk_78;
-    f32 unk_84;
-    u8 pad_88[0xC];
-    Vec3 unk_94;
-    Vec3 unk_A0;
-    u8 unk_AC[0x10];
-    u32 unk_BC;
-    u32 unk_C0;
-    u8 unk_C4[0x30];
-    u8 unk_F4[0xC];
-    u8 unk_100[0x1C];
-    Vec3 unk_11C;
-    Vec3 unk_128;
-    u8 pad_134[0x4];
-    u64 unk_138;
-    u8 pad_140[0x4];
-    u32 unk_144;
-    u32 unk_148;
-    u32 unk_14C;
-    u32 unk_150;
-    u8 pad_154[0x4];
-    u32 unk_158;
-    u8 pad_15C[0x4C];
-} E3C38Obj;
-
-typedef struct {
-    u8 pad_0[0x8];
     s16 unk_8;
     s16 unk_A;
     s16 unk_C;
-    u8 pad_E[0xA];
+    s16 unk_E;
+    s16 unk_10[4];
     f32 unk_18;
     f32 unk_1C;
     f32 unk_20;
@@ -75,24 +33,36 @@ typedef struct {
     Vec3 unk_78;
     f32 unk_84;
     Vec3 unk_88;
-    u8 pad_94[0x30];
-    u8 unk_C4[0x30];
+    Vec3 unk_94;
+    Vec3 unk_A0;
+    s32 unk_AC[4];
+    u32 unk_BC;
+    u32 unk_C0;
+    f32 unk_C4[3][4];
     Vec3 unk_F4;
-    u8 pad_100[0x28];
+    s32 unk_100[4];
+    Vec3 unk_110;
+    Vec3 unk_11C;
     Vec3 unk_128;
     u8 pad_134[0x4];
     u64 unk_138;
-    u8 pad_140[0x4];
-    u32 unk_144;
+    u32 unk_140;
+    void *unk_144;
     u32 unk_148;
     u32 unk_14C;
     u32 unk_150;
-    u8 pad_154[0x4];
+    u32 unk_154;
     u32 unk_158;
-    u8 pad_15C[0x44];
+    s32 unk_15C;
+    s32 *unk_160;
+    Vec3 *unk_164;
+    Vec3 *unk_168;
+    Vec3 *unk_16C;
+    Vec3 unk_170;
+    u8 pad_17C[0x24];
     f32 unk_1A0;
     f32 unk_1A4;
-} E5CC4Obj;
+} PhysObj;
 
 typedef struct LocalStruct {
     u32 unk_0;
