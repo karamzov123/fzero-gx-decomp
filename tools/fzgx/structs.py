@@ -321,7 +321,8 @@ def array_shapes(names: Dict[str, Dict], symbol: str, tname: str, info: Dict[str
     """Array shapes recorded in typedefs.json, which the access analysis cannot recover (it folds
     every index into a field offset). `"array": {"size": S, "dims": [..]}` declares the symbol itself
     an array of S-byte records; `"arrays": {"<hex offset>": {"size": S, "dims": [..]}}` declares member
-    arrays. Returns (element typedef texts, fields with the member arrays, symbol dims or None).
+    arrays (no dims: one nested record, `"elem_<hex>"` names its typedef).
+    Returns (element typedef texts, fields with the member arrays, symbol dims or None).
     ptr_types (offset -> pointee typedef) types the pointer fields of a symbol-array element."""
     from math import prod
     spec = names.get(symbol) or {}
@@ -333,7 +334,7 @@ def array_shapes(names: Dict[str, Dict], symbol: str, tname: str, info: Dict[str
         return [typedef(info, tname, elem, ptrs, a["size"])], {}, a["dims"]
     pre: List[str] = []
     for key, a in sorted((spec.get("arrays") or {}).items(), key=lambda kv: int(kv[0], 16)):
-        lo, n = int(key, 16), prod(a["dims"])
+        lo, n = int(key, 16), prod(a.get("dims", []))  # no dims: one nested record member
         elem = field_types(names, symbol, _fold(fields, lo, a["size"], n), key=f"fields_{key}")  # "fields_<hex offset>": element offsets
         f0 = elem.get(0)
         if len(elem) == 1 and f0 and f0["width"] == a["size"] and len(f0["widths"]) == 1 and a["size"] in (1, 2, 4, 8):
@@ -343,7 +344,7 @@ def array_shapes(names: Dict[str, Dict], symbol: str, tname: str, info: Dict[str
             ename = _tname(names, symbol, f"elem_{lo:X}", f"{tname}_Elem{lo:X}")
             pre.append(typedef(info, ename, elem, None, a["size"]))
         fields = {o: f for o, f in fields.items() if not lo <= o < lo + a["size"] * n}
-        fields[lo] = {"elem": ename, "dims": a["dims"], "width": a["size"] * n}
+        fields[lo] = {"elem": ename, "dims": a.get("dims", []), "width": a["size"] * n}
     return pre, fields, None
 
 
