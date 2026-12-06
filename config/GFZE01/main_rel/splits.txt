@@ -569,9 +569,6 @@ rel/main_rel/sel_static_disp/fn_1_1368A0.c:
 rel/main_rel/background/fn_1_9AA2C.c:
 	.text       start:0x0009AA2C end:0x0009AABC align:4
 
-rel/main_rel/phys/fn_1_E1C10.c:
-	.text       start:0x000E1C10 end:0x000E2DCC align:4
-
 rel/main_rel/sel_static_disp/fn_1_134EE4.c:
 	.text       start:0x00134EE4 end:0x001358BC align:4
 
@@ -1626,7 +1623,7 @@ rel/main_rel/bg_for.c:
 	.bss        start:0x0007ADE8 end:0x0007AE88 align:8
 
 rel/main_rel/phys/fn_1_DCFA4.c:
-	.text       start:0x000DCFA4 end:0x000E1C10 align:4
+	.text       start:0x000DCFA4 end:0x000E2DCC align:4
 	.data       start:0x0003DCE0 end:0x0003DDA8 align:8
 
 rel/main_rel/data/lbl_1_bss_7AE88.c:

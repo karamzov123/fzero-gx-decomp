@@ -2630,13 +2630,6 @@ void fn_1_E1A00(PhysObj *obj, u8 *str) {
         str++;
     }
 }
-
-/* WARNING: compiler-diff device, not original code: pool primer. Retail's pool word at 0x10C (1.75f) is first created by
- * fn_1_E252C, which is not in this unit yet; this one-word sink holds its place until that group is merged. */
-#pragma section code_type ".fzgxpool"
-static const u32 fzgx_phys_pool_tail_10C[1] = {0x3FE00000};
-static void fzgx_phys_pool_keep_10C(void) { const u32 *volatile cp; cp = fzgx_phys_pool_tail_10C; }  /* fzgx-allow: S2 pool primer sink */
-#pragma section code_type ".text"
 /* fzgx:end fn_1_E1A00 */
 
 /* fzgx:begin fn_1_E1C10 */
@@ -3174,81 +3167,6 @@ if (obj->unk_10[j] != -1) {
 /* fzgx:end fn_1_E1E9C */
 
 /* fzgx:begin fn_1_E252C */
-#pragma force_active on
-static const u32 fzgx_pool_table_0[10] = {0xbf800000, 0x3f7ffffe, 0x3f800001, 0xbf800001, 0xbf7ffffe, 0x0, 0x3e800000, 0x0, 0x0, 0x40a00000};
-#pragma section code_type ".fzgxpool"
-static void fzgx_pool_primer_0(s32 value) {
-    volatile f32 f; /* Intentional volatile: retain shared retail pool literals. */
-    f64 d;
-    f = 1.0000000000000000f;
-}
-#pragma section code_type ".text"
-static const u32 fzgx_pool_table_2C[1] = {0xff00ff};
-#pragma section code_type ".fzgxpool"
-static void fzgx_pool_primer_1(s32 value) {
-    volatile f32 f; /* Intentional volatile: retain shared retail pool literals. */
-    volatile f64 d; /* Intentional volatile: retain shared retail pool literals. */
-    f = 0.10000000149011612f;
-    f = 0.50000000000000000f;
-    f = 10.000000000000000f;
-    f = 182.04444885253906f;
-    d = 4503599627370496.0;
-    f = -0.0027222223579883575f;
-}
-#pragma section code_type ".text"
-static const u32 fzgx_pool_table_4C[9] = {0x0, 0x3f800000, 0x0, 0x0, 0x3f800000, 0x0, 0x3f800000, 0x0, 0x0};
-#pragma section code_type ".fzgxpool"
-static void fzgx_pool_primer_2(s32 value) {
-    volatile f32 f; /* Intentional volatile: retain shared retail pool literals. */
-    f64 d;
-    f = 0.000095873801910784096f;
-    f = 1.5000000000000000f;
-    f = -1.1920928955078125e-7f;
-    f = 1.1920928955078125e-7f;
-    f = value;
-}
-#pragma section code_type ".text"
-#pragma section code_type ".fzgxpool"
-static void fzgx_pool_primer_3(s32 value) {
-    volatile f32 f; /* Intentional volatile: retain shared retail pool literals. */
-    f64 d;
-    f = 60.000000000000000f;
-    f = 1000000.0000000000f;
-    f = 250000.00000000000f;
-    f = 20.000000000000000f;
-}
-#pragma section code_type ".text"
-static const u32 fzgx_pool_table_98[6] = {0x0, 0x3f800000, 0x0, 0x0, 0x3f800000, 0x0};
-#pragma section code_type ".fzgxpool"
-static void fzgx_pool_primer_4(s32 value) {
-    volatile f32 f; /* Intentional volatile: retain shared retail pool literals. */
-    f64 d;
-    f = -0.0099999997764825821f;
-    f = 0.0099999997764825821f;
-    f = -1.0099999904632568f;
-    f = 0.000099999997473787516f;
-}
-#pragma section code_type ".text"
-static const u32 fzgx_pool_table_C0[3] = {0x0, 0x3f800000, 0x0};
-#pragma section code_type ".fzgxpool"
-static void fzgx_pool_primer_5(s32 value) {
-    volatile f32 f; /* Intentional volatile: retain shared retail pool literals. */
-    volatile f64 d; /* Intentional volatile: retain shared retail pool literals. */
-    f = 0.99000000953674316f;
-    f = 2.0000000000000000f;
-    f = -0.0f;
-    d = 216.00000000000000;
-    d = 3.1415927410125732;
-    d = 4.0000000000000000;
-    d = 60.000000000000000;
-    f = 1.0099999904632568f;
-    f = 0.050000000745058060f;
-    f = 1.0010000467300415f;
-    f = 0.89999997615814209f;
-    f = 3.0000000000000000f;
-}
-#pragma section code_type ".text"
-#pragma force_active off
 
 struct fn_1_E252C_lbl_1_rodata_6780 {
     u8 pad_0[0x28];
