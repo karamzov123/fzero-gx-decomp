@@ -193,11 +193,8 @@ rel/main_rel/phys/fn_1_E5430.c:
 	.text       start:0x000E5430 end:0x000E5CC4 align:4
 
 rel/main_rel/ghost/fn_1_E9680.c:
-	.text       start:0x000E9680 end:0x000EB200 align:4
+	.text       start:0x000E9680 end:0x000EB330 align:4
 	.bss        start:0x0007B180 end:0x0007E9E8 align:32
-
-rel/main_rel/ghost/fn_1_EB200.c:
-	.text       start:0x000EB200 end:0x000EB330 align:4
 
 rel/main_rel/ghost/fn_1_ECDFC.c:
 	.text       start:0x000ECDFC end:0x000ECF68 align:4
