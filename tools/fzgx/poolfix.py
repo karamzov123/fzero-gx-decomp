@@ -293,7 +293,12 @@ def apply(obj: Path, mapping: Dict[str, str]) -> Dict[str, object]:
     owned = {k: v[1:] for k, v in mapping.items() if v.startswith("=")}
     exported = {k for k, v in owned.items() if v.startswith("+")}
     owned = {k: v.lstrip("+") for k, v in owned.items()}
+    # `...bss.0=NAME` with NAME owned: the section-base alias is a plain reference to an object
+    # this unit defines (its split owns the whole section), so the section is kept.
+    aliases = {k: v for k, v in owned.items() if k.startswith('...')}
+    owned = {k: v for k, v in owned.items() if k not in aliases}
     mapping = {k: v for k, v in mapping.items() if k not in owned}
+    mapping.update(aliases)
     # Classify and retarget by the compiler's private names before renaming owned objects: a
     # retail name can equal another private name (OSError.c's "\n" is retail `@76`, and MWCC's
     # own `@76` there is a .data string retargeted elsewhere).
@@ -302,9 +307,9 @@ def apply(obj: Path, mapping: Dict[str, str]) -> Dict[str, object]:
     tables = {k: v for k, v in mapping.items() if v.startswith("jumptable_")}
     pooled = {k: v for k, v in mapping.items() if k not in tables}
     data_section = elf.section('.data')
-    data_names = [s['name'] for s in elf.symbols() if data_section and s['shndx'] == data_section['index'] and s['name'] in mapping]
+    data_names = [s['name'] for s in elf.symbols() if data_section and s['shndx'] == data_section['index'] and s['name'] in mapping and s['name'] not in aliases]
     small_sections = {elf.sections[s['shndx']]['name'] for s in elf.symbols()
-                      if s['name'] in mapping and 0 < s['shndx'] < len(elf.sections)
+                      if s['name'] in mapping and s['name'] not in aliases and 0 < s['shndx'] < len(elf.sections)
                       and elf.sections[s['shndx']]['name'] in ('.sdata', '.sdata2', '.bss', '.sbss')}
     # External aliases can be retargeted without touching an owned literal pool.
     # Retargeting a definition in that pool would leave its private bytes behind;
