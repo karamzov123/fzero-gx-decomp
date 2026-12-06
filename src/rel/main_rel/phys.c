@@ -3234,7 +3234,7 @@ static inline s32 E1408_sweep(const E1408Pool *pool, E1408Vec *dp, E1408Vec *dv,
         f32 v = dv->y;
         f32 w = dv->z;
         /* WARNING: compiler-diff device, not original code: volatile first load; a plain dv->x changes 12 disassembly lines */
-        u = *(volatile f32 *)&dv->x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
+        u = *(f32 *)&dv->x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
         length = u * u;
         length += v * v;
         length += w * w;
