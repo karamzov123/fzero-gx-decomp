@@ -918,7 +918,7 @@ extern u32 fn_1_8D3F8(void *, void *, void *, void *);
 extern void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, s16 special, u32 icon, s16 left, s16 right);
 extern void fn_3_28378(s16, s16, s16, s32);
 extern s32 fn_3_20748(struct fn_3_20748_Arg0 *arg0);
-extern void fn_3_28EBC(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7, s16 arg8);
+extern void fn_3_28EBC(s16 arg0, s16 arg1, s16 arg2, u32 arg3, s16 arg4, s16 arg5, u32 arg6, s16 arg7, s16 arg8);
 extern s32 fn_3_20B3C(u32);
 extern void fn_3_1D338(s16);
 extern void fn_3_0();
@@ -11629,17 +11629,6 @@ struct fn_3_28EBC_Copy88 {
     FontVertexCallback callback;
     u32 end;
 };
-struct fn_3_28EBC_lbl_3_rodata_768 {
-    u8 pad_0[0x98];
-    f64 unk_98;
-    u8 pad_a0[0xe4];
-    f32 eighth;
-    f32 one;
-    u8 pad18c[0x6c];
-    f64 unsigned_bias;
-    u8 pad200[0x28];
-    f32 degrees;
-};
 
 
 
@@ -11648,7 +11637,6 @@ struct fn_3_28EBC_lbl_3_rodata_768 {
 
 extern f32 lbl_8006D188(u32);
 
-#define finish(p, cb, one) finish_impl(p, cb)
 static inline void finish_impl(struct fn_3_28EBC_Copy88 *p, FontVertexCallback cb) {
     if (cb) {
         p->callback = cb;
@@ -11657,22 +11645,17 @@ static inline void finish_impl(struct fn_3_28EBC_Copy88 *p, FontVertexCallback c
     p->alpha = 1.0f;
     fn_1_4F734((FontDrawPacket *)p);
 }
-#pragma opt_propagation off
-void fn_3_28EBC(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7, s16 arg8) {
-    struct fn_3_28EBC_lbl_3_rodata_768 *p_lbl_3_rodata_768;
+void fn_3_28EBC(s16 arg0, s16 arg1, s16 arg2, u32 arg3, s16 arg4, s16 arg5, u32 arg6, s16 arg7, s16 arg8) {
     struct fn_3_28EBC_Copy88 p;
-    s16 v0;
     FontVertexCallback cb;
     f32 back;
-    v0 = arg2;
-    p_lbl_3_rodata_768 = (struct fn_3_28EBC_lbl_3_rodata_768 *)&(*(struct fn_3_28EBC_lbl_3_rodata_768 *)&lbl_3_rodata_768);
-    back = (v0 - 20);
+    back = (arg2 - 20);
     cb = fn_3_2406C;
     p = (*(struct fn_3_28EBC_Copy88 *)&lbl_1_rodata_26F8);
     p.id = arg6;
-    p.x = (s16)arg0;
-    p.y = (s16)arg1;
-    p.z = (s16)arg2;
+    p.x = arg0;
+    p.y = arg1;
+    p.z = arg2;
     p.flags = 10;
     if (fn_3_2406C) {
         p.callback = cb;
@@ -11680,62 +11663,62 @@ void fn_3_28EBC(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 
     }
     p.alpha = 1.0f;
     fn_1_4F734((FontDrawPacket *)&p);
-    if ((s16)arg4) {
+    if (arg4) {
         p = (*(struct fn_3_28EBC_Copy88 *)&lbl_1_rodata_26F8);
         p.id = 0x892a;
-        p.x = (s16)arg0;
-        p.y = (s16)arg1;
-        p.z = v0 + 1;
+        p.x = arg0;
+        p.y = arg1;
+        p.z = arg2 + 1;
         p.flags = 10;
-        finish(&p, cb, p_lbl_3_rodata_768->one);
+        finish_impl(&p, cb);
     }
-    if ((s16)arg5) {
+    if (arg5) {
         p = (*(struct fn_3_28EBC_Copy88 *)&lbl_1_rodata_26F8);
         p.id = 0x8908;
-        p.x = (s16)arg0;
-        p.y = (s16)arg1;
-        p.z = v0 + 1;
+        p.x = arg0;
+        p.y = arg1;
+        p.z = arg2 + 1;
         p.flags = 10;
         p.angle = (lbl_801A66A0 % 360) * 182.04444885253906f;
         p.sx = p.sy = 1.0f + (0.125f * lbl_8006D188((s32)(((lbl_801A66A0 * 2) % 360) * 182.04444885253906f)));
-        finish(&p, cb, p_lbl_3_rodata_768->one);
+        finish_impl(&p, cb);
         p = (*(struct fn_3_28EBC_Copy88 *)&lbl_1_rodata_26F8);
         p.id = 0x8907;
-        p.x = (s16)arg0;
-        p.y = (s16)arg1;
+        p.x = arg0;
+        p.y = arg1;
         p.z = back;
         p.flags = 10;
-        finish(&p, cb, p_lbl_3_rodata_768->one);
+        finish_impl(&p, cb);
     }
-    if ((s16)arg7) {
+    if (arg7) {
         s32 arrow_x;
         p = (*(struct fn_3_28EBC_Copy88 *)&lbl_1_rodata_26F8);
-        arrow_x = (s16)arg0;
+        arrow_x = arg0;
         p.id = 0x8923;
         p.x = arrow_x - 26;
-        if ((s16)arg7 > 1) {
+        if (arg7 > 1) {
             p.id = 0x8922;
             p.x = arrow_x - 28;
         }
-        p.y = (s16)arg1 - 36;
-        p.z = (s16)arg2;
+        p.y = arg1 - 36;
+        p.z = arg2;
         p.flags = 7;
-        finish(&p, cb, p_lbl_3_rodata_768->one);
+        finish_impl(&p, cb);
     }
     if (arg8) {
         s32 arrow_x;
         p = (*(struct fn_3_28EBC_Copy88 *)&lbl_1_rodata_26F8);
-        arrow_x = (s16)arg0;
+        arrow_x = arg0;
         p.id = 0x8923;
         p.x = arrow_x + 26;
         if (arg8 > 1) {
             p.id = 0x8922;
             p.x = arrow_x + 28;
         }
-        p.y = (s16)arg1 - 36;
-        p.z = (s16)arg2;
+        p.y = arg1 - 36;
+        p.z = arg2;
         p.flags = 0x80005;
-        finish(&p, cb, p_lbl_3_rodata_768->one);
+        finish_impl(&p, cb);
     }
 }
 /* fzgx:end fn_3_28EBC */
@@ -14311,7 +14294,6 @@ void fn_3_2BFB4(void) {
     }
     fn_1_138120(&loc_60);
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_3_2BFB4 */
 
 /* fzgx:begin fn_3_2C164 noprologue */
