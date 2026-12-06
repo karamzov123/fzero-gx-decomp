@@ -541,8 +541,6 @@ typedef struct {
 
 
 /* Earliest time t at which two moving spheres of combined radius r touch. */
-/* WARNING: compiler-diff device, not original code: opt_lifetimes off; removal changes 38 disassembly lines (bg_for/fn_1_E1408.c) */
-#pragma opt_lifetimes off
 static inline s32 E1408_sweep(const E1408Pool *pool, E1408Vec *dp, E1408Vec *dv, f32 r, f32 *t) {
     f32 B;
     f32 A;
@@ -598,12 +596,11 @@ static inline s32 E1408_sweep(const E1408Pool *pool, E1408Vec *dp, E1408Vec *dv,
 
 /* Whether `me` may push `other` out of the way. */
 
-static inline u64 E1408_flags(u32 pb, u32 pa, u32 fb, u64 fa) {
-    fa = (u32)fa;
-    if (((fa & 0x80000) != 0 && ((u64)fb & 0x80000) == 0) || ((fa & 0x40000) == 0 && ((u64)fb & 0x40000) != 0)) {
+static inline u64 E1408_flags(u32 pb, u32 pa, u32 fb, u32 fa) {
+    if (((fa & 0x80000ULL) != 0 && (fb & 0x80000ULL) == 0) || ((fa & 0x40000ULL) == 0 && (fb & 0x40000ULL) != 0)) {
         pa = 1;
     }
-    if ((((u64)fb & 0x80000) != 0 && (fa & 0x80000) == 0) || (((u64)fb & 0x40000) == 0 && (fa & 0x40000) != 0)) {
+    if (((fb & 0x80000ULL) != 0 && (fa & 0x80000ULL) == 0) || ((fb & 0x40000ULL) == 0 && (fa & 0x40000ULL) != 0)) {
         pb = 1;
     }
     return pb | ((u64)pa << 32);
@@ -650,7 +647,7 @@ s32 fn_1_E1408(E1408Object *a, E1408Object *b) {
     lbl_8006D5A4( (Vec3 *)(void *)(&b->vel), (Vec3 *)(void *)(&b->pos), (Vec3 *)(void *)(&b->pos), t);
     psvec_sub(&b->pos, &a->pos, &n);
 
-    fa = E1408_flags(0, 0, b->f138.flags, (u64)(u32)a->f138.flags);
+    fa = E1408_flags(0, 0, b->f138.flags, a->f138.flags);
     pushA = (fa >> 32);
     pushB = fa;
 
@@ -676,7 +673,6 @@ s32 fn_1_E1408(E1408Object *a, E1408Object *b) {
     b->other = a;
     return 1;
 }
-#pragma opt_lifetimes reset
 /* fzgx:end fn_1_E1408 */
 
 /* fzgx:begin fn_1_E1934 */
