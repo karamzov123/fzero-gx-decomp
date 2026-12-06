@@ -2542,16 +2542,11 @@ static inline void update_mode(struct fn_1_EE44_Arg0 *arg0) {
     }
 }
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 6 disassembly lines (live_camera/fn_1_EE04.c) */
-#pragma opt_propagation off
 void fn_1_EE44(struct fn_1_EE44_Arg0 *arg0, f32 arg1) {
     u16 v1;
     u8 v2;
     u16 v3;
-    f64 value;
     s16 rotation;
-    /* WARNING: compiler-diff device, not original code: hand-built int-to-double conversion against the rodata pool base; not rewritten (pool-mapped constants) */
-    union { f64 d; struct { u32 hi, lo; } w; } conversion;
     arg0->unk_C &= 0x7FFFFFFF;
     arg0->unk_28 = arg0->unk_1C;
     v1 = arg0->unk_64;
@@ -2602,15 +2597,8 @@ void fn_1_EE44(struct fn_1_EE44_Arg0 *arg0, f32 arg1) {
             }
         } else {
             if (arg0->unk_64 != 0) {
-                f64 bias = 4503599627370496.0;
-                conversion.w.lo = arg0->unk_64;
-                conversion.w.hi = 0x43300000;
-                {
-                    value = conversion.d;
-                    if (!(value - bias >
-                        210.0))
-                        goto mode_done; /* Join the common per-frame update. */
-                }
+                if (!((f64)(u32)arg0->unk_64 > 210.0))
+                    goto mode_done; /* Join the common per-frame update. */
             }
             if (!(arg0->unk_C & 0x00200000))
                 fn_1_FCB0((Sig_fn_1_101D0_Fn_1_101D0_State *)arg0);
@@ -2649,7 +2637,6 @@ mode_done:
         0.0f, 0.0f);
     fn_1_54DCC(arg0->unk_15C);
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_EE44 */
 
 /* fzgx:begin fn_1_F3D0 noprologue */
