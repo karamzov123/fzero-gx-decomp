@@ -1,6 +1,7 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
+#include "game/pad.h"
 
 /* winning.c: the winning run and the award scene (fze.winning.rel, one translation unit) */
 
@@ -253,7 +254,7 @@ extern u32 lbl_801A6410;
 extern u32 lbl_801A63C0;
 extern s32 lbl_801A66B4;
 extern PadInput lbl_1_bss_D58;
-extern PadInput lbl_1_bss_9F8[4];
+extern GamePad lbl_1_bss_9F8[4];
 #include "game/pad.h"
 extern u8 lbl_1_bss_25E98;
 extern InputStatus lbl_1_bss_5138;
@@ -775,18 +776,18 @@ void fn_15_644(void) {
         return;
     }
     entry = lbl_15_bss_2C;
-    if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 3) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 3)) {
+    if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 3)) {
         dir = -1;
-    } else if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 2) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 2)) {
+    } else if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 2)) {
         dir = 1;
     } else {
         dir = 0;
     }
     lbl_15_bss_30 = (lbl_15_bss_30 + dir + 9) % 9;
 
-    if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 0)) {
+    if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 0)) {
         dir = -1;
-    } else if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 1)) {
+    } else if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 1)) {
         dir = 1;
     } else {
         dir = 0;
@@ -1401,13 +1402,13 @@ void fn_15_1DF4(void) {
     if (lbl_15_bss_14 & 1) {
         fn_15_11DC();
     }
-    if ((((lbl_1_bss_9F8[lbl_1_bss_25E98].unk_8 >> 8) & 1) || ((lbl_1_bss_9F8[lbl_1_bss_25E98].unk_8 >> 12) & 1)) &&
+    if ((((lbl_1_bss_9F8[lbl_1_bss_25E98].pressed.buttons >> 8) & 1) || ((lbl_1_bss_9F8[lbl_1_bss_25E98].pressed.buttons >> 12) & 1)) &&
         fn_1_B7C00() == 0 && lbl_15_bss_20 != 0 || lbl_15_bss_22 != 0) {
         fn_15_DD8();
     }
     skip = lbl_1_bss_5138.skip;
     if (skip != 0) {
-        pressed = (lbl_1_bss_9F8[lbl_1_bss_25E98].unk_8 >> 8) & 1;
+        pressed = (lbl_1_bss_9F8[lbl_1_bss_25E98].pressed.buttons >> 8) & 1;
         if (lbl_1_bss_5138.skip != 0 && pressed != 0 &&
             lbl_1_bss_5138.held_frames >= 15 && lbl_1_bss_5138.held_frames <= 120) {
             lbl_1_bss_5138.held_frames = 120;

@@ -1,6 +1,7 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
+#include "game/pad.h"
 
 /* pilotpoint.c: the pilot point screen after a race (fze.pilotpoint.rel, one translation unit) */
 
@@ -31,18 +32,7 @@ extern struct {
 extern s32 lbl_801A66B4;
 extern u32 lbl_801A66A0;
 
-/* one pad's button words: held, trigger and repeat */
-typedef struct PadInput {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[4];
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[4];
-    u16 unk_10;
-    u16 unk_12;
-} PadInput;
-extern PadInput lbl_1_bss_9F8[4];
+extern GamePad lbl_1_bss_9F8[4];
 
 #include "game/pad.h"
 extern void lbl_8006DAEC(void);
@@ -2051,7 +2041,7 @@ u32 fn_14_34FC(void) {
     horizontal = 0;
     old = sel->unk_4;
     if (lbl_14_bss_92C0 == 1) {
-        if (((lbl_1_bss_9F8[0].unk_8 >> 8) & 1) || lbl_14_bss_92BC > 300) {
+        if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) || lbl_14_bss_92BC > 300) {
             fn_1_A2D84(0xA9010100);
             lbl_14_bss_92C0 = 0;
             lbl_14_bss_92BC = 0;
@@ -2060,10 +2050,10 @@ u32 fn_14_34FC(void) {
     }
     v3 = PPC_FABS(v1);
     if (v3 <= 1.0 && v3 >= 0.0) return 0;
-    if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 1) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 1)) direction = 1;
-    if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 0) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 0)) direction--;
-    if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 3) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 3)) horizontal = -1;
-    if (PAD_BIT(lbl_1_bss_9F8[0].unk_10, 2) || PAD_BIT(lbl_1_bss_9F8[0].unk_12, 2)) horizontal++;
+    if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 1)) direction = 1;
+    if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 0)) direction--;
+    if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 3)) horizontal = -1;
+    if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 2)) horizontal++;
     sel->unk_4 = wrap34(sel->unk_4 + direction, 0, 7);
     while ((lbl_14_bss_110.unk_8[sel->unk_4].unk_4 & 1) || !available34(lbl_14_bss_110.unk_8[sel->unk_4].unk_4)) {
         if (!direction) direction = 1;
@@ -2087,7 +2077,7 @@ u32 fn_14_34FC(void) {
     }
     lbl_14_bss_110.unk_0 = (lbl_14_bss_110.unk_8[sel->unk_4].unk_4 & 4) ? (lbl_14_bss_110.unk_0 | 0x80000000) : (lbl_14_bss_110.unk_0 & 0x7FFFFFFF);
     if (sel->unk_4 != old) fn_1_A2D84(0xA9010000);
-    if ((lbl_1_bss_9F8[0].unk_8 >> 8) & 1) {
+    if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
         parent = sel->unk_4;
         if (lbl_14_bss_110.unk_8[parent].unk_4 & 4) {
             result = 1;
@@ -3458,7 +3448,7 @@ void fn_14_7EAC(void) {
         result = 1;
     } else if (fn_1_4C10() != 0) {
         if (lbl_14_bss_10C == 0) {
-            u16 flags = lbl_1_bss_9F8[lbl_1_bss_8B3A0.unk_9E].unk_8;
+            u16 flags = lbl_1_bss_9F8[lbl_1_bss_8B3A0.unk_9E].pressed.buttons;
 
             if ((flags >> 8) & 1) {
                 lbl_14_bss_10C = 1;
