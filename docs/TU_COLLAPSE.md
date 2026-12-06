@@ -1872,6 +1872,27 @@ all three regional builds and their sixteen hashes pass, and lint reports zero
 findings. USA builds the pointer definition; Japan and PAL retain retail data.
 The old regeneration record was removed, but the data split remains separate.
 
+An ownership probe appended both native definitions after the EXI2 functions
+under the USA GC/1.2.5 production profile. The unannotated definitions preserved
+the complete `.text` bytes and text relocation tuples, but MWCC placed the
+second pointer at `.sdata+4`; retail requires `.sdata+8`. Explicitly aligning
+both pointers to eight bytes yielded offsets 0 and 8 with the expected two
+relocations and still preserved the code, but the available retail evidence
+does not establish that alignment as original source rather than split-induced
+placement. The probe was not landed; both data units and their measured split
+boundaries remain in place, and the regional retail data fallbacks are intact.
+
+### Movie data-import provenance reconciliation
+
+Two saved import records named standalone sources that no longer exist:
+`lbl_12_bss_4E40` is defined as a typed 32-byte callback table by
+`mpv_cdec.c`, and `lbl_12_bss_BA0` is defined as a four-byte pointer by
+`dct_ver.c`. Their existing USA splits belong to those code units, and each
+regional production object defines the corresponding symbol. Removed only the
+two obsolete regeneration records; this does not transfer data, create new
+function matches, or retire units. The neighboring `lbl_12_bss_4E78` import
+and its related records are unchanged.
+
 ### `spline.c` was three TUs: `spline.c`, `spline_b.c`, `spline_c.c`
 
 The 133-function mapping `fn_1_F4F08`..`fn_1_FA69C` is now three files. `fn_1_F4E3C`, previously listed under `replay.c` in `tus.json` though already linked in a spline unit, joins `spline.c`.
