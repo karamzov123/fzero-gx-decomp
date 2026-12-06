@@ -301,7 +301,7 @@ extern u32 fn_1_3F8C0(void);
 extern int fn_80008E84(int heap);
 extern u32 lbl_1_bss_7C94C[67];
 extern void fn_1_EE530(void);
-extern void fn_1_BC29C();
+extern void fn_1_BC29C(u8 *);
 extern void fn_1_B9C0C(void);
 extern void fn_1_1596DC(int index);
 extern void fn_1_484CC(s32 index);
@@ -5591,7 +5591,7 @@ void fn_1_EF4F8(void) {
         return;
     }
 
-    fn_1_BC29C(&(*(fn_1_EF4F8_Obj_1_bss_7ECB4 *)&lbl_1_bss_7ECB4));
+    fn_1_BC29C((u8 *)&lbl_1_bss_7ECB4);
     fn_1_B9C0C();
     entries.value = (u32 *)&(*(fn_1_EF4F8_Obj_1_bss_7C584 *)&lbl_1_bss_7C584);
     global = &(*(u32 *)&lbl_801A6410);
@@ -7450,9 +7450,22 @@ void fn_1_F1950(void) {
 /* fzgx:end fn_1_F1950 */
 
 /* fzgx:begin fn_1_F1960 noprologue */
-extern void ARQPostRequest(void *arg0, u32 arg1, u32 arg2, u32 arg3,
-                        void *arg4, void *arg5, u32 arg6,
-                        void (*callback)(void));
+#ifndef FZGX_TYPEDEF_ARQRequest
+#define FZGX_TYPEDEF_ARQRequest
+typedef void (*ARQCallback)(u32 pointerToARQRequest);
+typedef struct ARQRequest {
+    struct ARQRequest *next;
+    u32 owner;
+    u32 type;
+    u32 priority;
+    u32 source;
+    u32 dest;
+    u32 length;
+    ARQCallback callback;
+} ARQRequest;
+#endif
+
+extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, u32 source, u32 dest, u32 length, ARQCallback callback);
 
 void fn_1_F1960(void *arg0, void *arg1, u32 arg2) {
     u32 result;
@@ -7466,7 +7479,7 @@ void fn_1_F1960(void *arg0, void *arg1, u32 arg2) {
     while (ARGetDMAStatus() != 0) {
     }
     DCFlushRange(arg1, arg2);
-    ARQPostRequest(temp, 1, 0, 1, arg1, arg0, arg2, fn_1_F1950);
+    ARQPostRequest((ARQRequest *)temp, 1, 0, 1, (u32)arg1, (u32)arg0, arg2, (ARQCallback)fn_1_F1950);
     flag = &lbl_1_bss_7ECFC.unk_0;
     while ((s32)*flag == 0) {
     }
@@ -7486,7 +7499,22 @@ extern u32 fn_8002071C(void);
 extern void fn_800206FC(u32);
 extern u32 ARGetDMAStatus(void);
 extern void DCInvalidateRange(void *, u32);
-extern void ARQPostRequest(void *, u32, u32, u32, u32, void *, u32, void (*)(void));
+#ifndef FZGX_TYPEDEF_ARQRequest
+#define FZGX_TYPEDEF_ARQRequest
+typedef void (*ARQCallback)(u32 pointerToARQRequest);
+typedef struct ARQRequest {
+    struct ARQRequest *next;
+    u32 owner;
+    u32 type;
+    u32 priority;
+    u32 source;
+    u32 dest;
+    u32 length;
+    ARQCallback callback;
+} ARQRequest;
+#endif
+
+extern void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, u32 source, u32 dest, u32 length, ARQCallback callback);
 extern void OSReport(const char *, ...);
 
 static inline void fn_1_F1A24_read(u8 *bss, void *buf, u32 addr, u32 len) {
@@ -7499,7 +7527,7 @@ static inline void fn_1_F1A24_read(u8 *bss, void *buf, u32 addr, u32 len) {
     while (ARGetDMAStatus() != 0) {
     }
     DCInvalidateRange(buf, len);
-    ARQPostRequest(work, 1, 1, 1, addr, buf, len, fn_1_F1950);
+    ARQPostRequest((ARQRequest *)work, 1, 1, 1, addr, (u32)buf, len, (ARQCallback)fn_1_F1950);
     // The completion flag is set asynchronously by fn_1_F1950.
     while (*(volatile s32 *)(bss + 0x3b7c) == 0) {
     }
