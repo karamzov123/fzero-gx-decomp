@@ -2516,6 +2516,7 @@ void fn_1_A3C78(s32 arg0, s32 arg1) {
 /* fzgx:end fn_1_A3C78 */
 
 /* fzgx:begin fn_1_A3D5C */
+/* WARNING: compiler-diff device, not original code: pool_data off. With 3+ native float literals MWCC pools them behind a ...rodata.0 base register; retail addresses each constant directly (lis/lfs sym@ha/@l). Removing it changes 309 instructions (reading the constants as lbl_1_rodata_XXXX objects still leaves 189, a permuted FPR allocation). */
 #pragma pool_data off
 
 #define SQ(x) ((x) * (x))
@@ -2823,6 +2824,7 @@ void fn_1_A4268(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
 /* fzgx:end fn_1_A4268 */
 
 /* fzgx:begin fn_1_A47F4 */
+/* WARNING: compiler-diff device, not original code: pool_data off. Same cause as fn_1_A3D5C; removing it changes 223 instructions (named lbl_1_rodata_XXXX reads leave 94). */
 #pragma pool_data off
 
 static inline f32 fn_1_A47F4_CLAMP(f32 x, f32 lo, f32 hi) {
