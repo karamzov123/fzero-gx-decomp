@@ -232,10 +232,7 @@ rel/main_rel/bg_cas_d.c:
 	.rodata     start:0x000076A8 end:0x000077F8 align:8
 
 rel/main_rel/bg_common/fn_1_104710.c:
-	.text       start:0x00104710 end:0x001050D0 align:4
-
-rel/main_rel/bg_common/fn_1_105724.c:
-	.text       start:0x00105724 end:0x00105AB8 align:4
+	.text       start:0x00104710 end:0x00105BD8 align:4
 
 rel/main_rel/get_line.c:
 	.text       start:0x00106EB0 end:0x00107900 align:4
@@ -629,9 +626,6 @@ rel/main_rel/archive/fn_1_12A7C4.c:
 rel/main_rel/screen_effect_b/fn_1_79654.c:
 	.text       start:0x00079654 end:0x00079C88 align:4
 
-rel/main_rel/bg_common/fn_1_105AB8.c:
-	.text       start:0x00105AB8 end:0x00105BD8 align:4
-
 rel/main_rel/load/fn_1_45BF0.c:
 	.text       start:0x00045BF0 end:0x00045E98 align:4
 
@@ -653,7 +647,7 @@ rel/main_rel/load/fn_1_46BA0.c:
 	.text       start:0x00046BA0 end:0x00046BFC align:4
 
 rel/main_rel/bg_common/fn_1_106CAC.c:
-	.text       start:0x00106CAC end:0x00106D30 align:4
+	.text       start:0x00106CAC end:0x00106DB4 align:4
 
 rel/main_rel/bitmap.c:
 	.text       start:0x00047AD4 end:0x000487EC align:4
@@ -729,9 +723,6 @@ rel/main_rel/ghost/fn_1_F1300.c:
 
 rel/main_rel/sel_static_disp/fn_1_1418EC.c:
 	.text       start:0x001418EC end:0x00141A80 align:4
-
-rel/main_rel/bg_common/fn_1_103D28.c:
-	.text       start:0x00103D28 end:0x00103FCC align:4
 
 rel/main_rel/bg_common/fn_1_105BD8.c:
 	.text       start:0x00105BD8 end:0x00106084 align:4
@@ -900,9 +891,6 @@ rel/main_rel/ghost/fn_1_EEB44.c:
 rel/main_rel/sel_static_disp/fn_1_136CC4.c:
 	.text       start:0x00136CC4 end:0x00137288 align:4
 
-rel/main_rel/bg_common/fn_1_103FCC.c:
-	.text       start:0x00103FCC end:0x00104710 align:4
-
 rel/main_rel/sel_static_disp/fn_1_13B548.c:
 	.text       start:0x0013B548 end:0x0013C5EC align:4
 
@@ -966,9 +954,6 @@ rel/main_rel/screen_effect_b/fn_1_789E8.c:
 rel/main_rel/ghost/fn_1_EB0D8.c:
 	.text       start:0x000EB0D8 end:0x000EB200 align:4
 
-rel/main_rel/bg_common/fn_1_1050D0.c:
-	.text       start:0x001050D0 end:0x00105724 align:4
-
 rel/main_rel/background/fn_1_9AABC.c:
 	.text       start:0x0009AABC end:0x0009AD20 align:4
 
@@ -1014,7 +999,7 @@ rel/main_rel/ghost/fn_1_EE530.c:
 	.text       start:0x000EE530 end:0x000EEB44 align:4
 
 rel/main_rel/bg_common/fn_1_103264.c:
-	.text       start:0x00103264 end:0x00103D28 align:4
+	.text       start:0x00103264 end:0x00104710 align:4
 
 rel/main_rel/sel_static_disp/fn_1_13FB8C.c:
 	.text       start:0x0013FB8C end:0x0014083C align:4
@@ -1035,9 +1020,6 @@ rel/main_rel/sound/fn_1_A4268.c:
 
 rel/main_rel/sel_static_disp_c/fn_1_14A328.c:
 	.text       start:0x0014A328 end:0x0014A9CC align:4
-
-rel/main_rel/bg_common/fn_1_106D30.c:
-	.text       start:0x00106D30 end:0x00106DB4 align:4
 
 rel/main_rel/som.c:
 	.text       start:0x0001304C end:0x0001384C align:4

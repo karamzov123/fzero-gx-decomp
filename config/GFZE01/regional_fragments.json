@@ -3386,5 +3386,41 @@
     "regional_split": [
       "\t.text       start:0x0014EBF8 end:0x0014ED00 align:4"
     ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/bg_common/fn_1_105AB8.c",
+    "symbols": [
+      "fn_1_105AB8"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/bg_common.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00105AB8 end:0x00105BD8 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/bg_common/fn_1_106CAC.c",
+    "symbols": [
+      "fn_1_106CAC"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/bg_common.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00106CAC end:0x00106D30 align:4"
+    ]
   }
 ]

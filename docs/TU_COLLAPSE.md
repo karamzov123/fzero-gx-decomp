@@ -2898,3 +2898,21 @@ retail, the 39 compared production objects are identical, and regional source
 registrations are unchanged. The whole-container probe gets past both the
 machine-name declaration and duplicate machine-parameter record; it now stops
 at the duplicate `fn_3_1D338_sprite` tag.
+
+### `bg_common.c` declaration reconciliation and `bg_common`/`profile` consolidation
+
+At `e93f87a2e`, reconciled the conflicting per-block declarations in
+`src/rel/main_rel/bg_common.c` (unifying the DOL mathutil prototypes,
+`lbl_801A6D00`, `lbl_801A63C0`, `fn_1_F2F34`, `lbl_1_bss_38460` via `cloth.h`,
+`lbl_1_rodata_78D0`, `lbl_1_bss_85298`, the `fn_1_681C`/`fn_1_6914`/`fn_1_6990`
+camera helpers, `fn_1_105CC8`'s by-value `Color` arguments, and `fn_1_103FCC`'s
+callback signature, and dropping unused externs in `fn_1_106CAC`). This retired
+`bg_common.c`'s sole remaining `noprologue` block (`fn_1_103FCC`).
+
+Four verified consolidations then collapsed `rel/main_rel/bg_common.c` from 12
+units to 6 (all built with `GC/2.5`, retiring 2 pool remaps and 2 primers) and
+`rel/profile/profile.c` from 18 units to 17 (`fn_16_607C.c..fn_16_6508.c`,
+retiring 1 pool remap and 1 primer). Japan and PAL regional fragments for
+`fn_1_105AB8` and `fn_1_106CAC` were preserved in
+`config/GFZE01/regional_fragments.json`. All three regional builds (GFZP01,
+GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings) pass.
