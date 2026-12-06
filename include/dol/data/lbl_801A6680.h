@@ -3,10 +3,6 @@
 
 #include "types.h"
 
-typedef struct {
-    u8 *at_0;
-    u32 at_4;
-} Data_lbl_801A6680;
-extern Data_lbl_801A6680 lbl_801A6680;
+extern u8 *lbl_801A6680;
 
 #endif

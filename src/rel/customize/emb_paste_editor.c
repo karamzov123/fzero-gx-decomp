@@ -3123,15 +3123,7 @@ void fn_3_10260(void) {
 }
 /* fzgx:end fn_3_10260 */
 
-/* fzgx:begin fn_3_104C4 noprologue */
-#include "types.h"
-#include "rel/customize/emb_paste_editor.h"
-
-#include "game/pad.h"
-
-extern GamePad lbl_1_bss_9F8[4];
-extern void fn_1_A2D84(u32);
-extern void fn_80008BEC(void *, int, u32);
+/* fzgx:begin fn_3_104C4 */
 static inline void finish(Obj_3_bss_7EDD8 *q, u32 state) {
  q->unk_10 = q->unk_C;
  q->unk_C = state;
@@ -3492,10 +3484,7 @@ void fn_3_106FC(void) {
 #pragma opt_propagation reset
 /* fzgx:end fn_3_106FC */
 
-/* fzgx:begin fn_3_10B68 noprologue */
-#include "types.h"
-#include "game/pad.h"
-
+/* fzgx:begin fn_3_10B68 */
 struct fn_3_10B68_lbl_3_bss_7EDD8 {
     u8 pad_0[0x14];
     u8 unk_14;
@@ -3506,9 +3495,6 @@ struct fn_3_10B68_lbl_3_bss_7EDD8 {
     u32 unk_2C[4];
 };
 
-extern GamePad lbl_1_bss_9F8[4];
-extern struct fn_3_10B68_lbl_3_bss_7EDD8 lbl_3_bss_7EDD8;
-extern void fn_1_A2D84(u32);
 
 void fn_3_10B68(void) {
     if (PAD_BIT(lbl_1_bss_9F8[lbl_3_bss_7EDD8.unk_14].repeat.analog, 0)) {

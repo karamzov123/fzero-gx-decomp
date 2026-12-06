@@ -1,6 +1,7 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/sel/globals.h"
+#include "rel/customize/toolkit_render.h"
 /* sel.h without the objects this TU defines */
 
 #include "types.h"
@@ -2527,7 +2528,6 @@ extern u32 fn_10_13E18(u32 arg0, f32 arg1);
 extern u32 lbl_1_bss_71688;
 extern u32 lbl_1_bss_7168C;
 extern u32 fn_1_535A0(void *, f32,f32,f32,f32,f32,f32);
-extern void fn_1_49514(u32 *);
 extern int sprintf(char *s, const char *format, ...);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_4955C(f32, f32);
@@ -3312,8 +3312,6 @@ extern void fn_1_52088(void);
 extern void fn_1_520A0(void);
 extern void fn_1_520CC(void);
 extern void fn_1_494DC(s16);
-extern void fn_1_5233C(void *arg0, void *arg1);
-extern void fn_1_49738(void *);
 extern void fn_1_49748(f32);
 extern void fn_1_4962C(void);
 extern void fn_1_495A0(f32);
@@ -4173,15 +4171,15 @@ void fn_10_E034(Panel *arg) {
         fn_1_535A0(&c, 0.0f, 59.0f, 1.0f, 82.0f, 77.0f, 1.0f);
         for (i = 0; i < 4; i++) {
             GXColor white = {0xFF, 0xFF, 0xFF, 0x00};
-            fn_1_49514((u32 *)&white);
+            fn_1_49514((const FontColor *)&white);
             if (i == arg->unk_8) {
                 GXColor green = {0x00, 0xFF, 0x00, 0x00};
-                fn_1_49514((u32 *)&green);
+                fn_1_49514((const FontColor *)&green);
             }
             fn_1_4AE0C("%s\n", lbl_10_data_2CDC[options[i]][lbl_801A66B4]);
             {
                 GXColor white2 = {0xFF, 0xFF, 0xFF, 0x00};
-                fn_1_49514((u32 *)&white2);
+                fn_1_49514((const FontColor *)&white2);
             }
         }
         break;
@@ -4636,7 +4634,7 @@ void fn_10_F57C(void) {
             fn_1_4F734(&draw);
             fn_1_49410();
             fn_1_494DC(8);
-            fn_1_49738( (void *)(s32 *)(&fn_1_5233C));
+            fn_1_49738(fn_1_5233C);
             fn_1_49748((0.0f));
             fn_1_495B0(0x80000000);
             fn_1_495C8( (void *)(s32)(1));
@@ -4647,7 +4645,7 @@ void fn_10_F57C(void) {
             state2 = (u8 *)&(*(fn_10_F57C_SelState *)&(*((s16 *)&lbl_1_bss_8B3A0)));
             fn_1_4A0D8((const char *)(*(u8 * (*)[])&lbl_1_data_2AA24)[lbl_1_data_2B0D4[*(s16 *)(state2 + 0x90)]]);
             fn_1_49410();
-            fn_1_49738( (void *)(s32 *)(&fn_1_5233C));
+            fn_1_49738(fn_1_5233C);
             fn_1_49748((0.0f));
             fn_1_495B0(0x80000000);
             fn_1_495C8( (void *)(s32)(1));
@@ -4658,7 +4656,7 @@ void fn_10_F57C(void) {
             fn_1_4A0D8((const char *)(*(u8 * (*)[][6])&lbl_1_data_2BD54)[*(s16 *)(state2 + 0x90)][lbl_801A66B4]);
             fn_1_49410();
             fn_1_494DC(0x2a);
-            fn_1_49738( (void *)(s32 *)(&fn_1_5233C));
+            fn_1_49738(fn_1_5233C);
             fn_1_495C8( (void *)(s32)(1));
             fn_1_496FC((320.0f), (316.0f));
             fn_1_4954C((9.99999975e-05f));
@@ -4782,7 +4780,7 @@ void fn_10_FBEC(fn_10_FBEC_SelSlot *slots, f32 x, f32 y, f32 sx, f32 sy) {
             continue;
         }
         col = colors[k];
-        fn_1_49514(&col);
+        fn_1_49514((const FontColor *)&col);
         fn_10_0(&cx, &cy, index, 0);
         fx = (f32)cx * sx;
         fy = (f32)cy * sy;
@@ -4801,7 +4799,7 @@ void fn_10_FBEC(fn_10_FBEC_SelSlot *slots, f32 x, f32 y, f32 sx, f32 sy) {
         }
     }
     *(GXColor *)&last = white;
-    fn_1_49514(&last);
+    fn_1_49514((const FontColor *)&last);
 }
 
 
@@ -5341,7 +5339,7 @@ void fn_10_111E8(void) {
                 fn_1_4954C(0.38999998569488525f);
                 {
                     GXColor color = {0x80, 0x80, 0x80, 0x00};
-                    fn_1_49514((u32 *)&color);
+                    fn_1_49514((const FontColor *)&color);
                 }
                 fn_1_4A0D8((*(char (*)[])"?"));
             }
@@ -6445,7 +6443,7 @@ void fn_10_13ECC(void) {
                 }
                 if (v1 != v27->unk_0) {
                     *(u32 *)loc_8 = *(u32 *)loc_10;
-                    fn_1_49514((u32 *)loc_8);
+                    fn_1_49514((const FontColor *)loc_8);
                 }
                 fn_1_4AE0C((const char *)*(u32 *)((u8 *)&lbl_10_data_2CDC +
                     (s16)v76 * 24 + (*(struct fn_10_13ECC_lbl_801A66B4 *)&lbl_801A66B4).unk_0 * 4));
@@ -7051,7 +7049,7 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
 
     fn_1_49410();
     fn_1_494DC(8);
-    fn_1_49738((void *)fn_1_5233C);
+    fn_1_49738(fn_1_5233C);
     fn_1_49748(0.0f);
     fn_1_495B0(0x80000000);
     fn_1_495C8((void *)1);
@@ -7062,7 +7060,7 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
     fn_1_4A0D8(lbl_1_data_2AA24[lbl_1_data_2B0D4[lbl_10_bss_5568C]]);
 
     fn_1_49410();
-    fn_1_49738((void *)fn_1_5233C);
+    fn_1_49738(fn_1_5233C);
     fn_1_49748(0.0f);
     fn_1_495B0(0x80000000);
     fn_1_495C8((void *)1);
@@ -7140,7 +7138,7 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
                 fn_1_494CC(0);
                 fn_1_496FC(y + 292, 231.0f);
                 c14 = limitTextColor;
-                fn_1_49514((u32 *)&c14);
+                fn_1_49514((const FontColor *)&c14);
                 packed = lbl_1_rodata_D870[loc_8];
                 fn_1_4AE0C("%02d;%02d<%03d", (packed >> 20) & 255, (packed >> 12) & 255, packed & 4095);
             }
@@ -7162,7 +7160,7 @@ void fn_10_1615C(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1) {
         fn_1_494CC(0);
         fn_1_496FC(y + 288, 112.0f);
         c10 = rankTextColor;
-        fn_1_49514((u32 *)&c10);
+        fn_1_49514((const FontColor *)&c10);
         fn_1_4AE0C("%d", lbl_1_rodata_D5B8[fn_1_128DD8(lbl_10_bss_5568C) * 6]);
     }
 
@@ -7545,7 +7543,7 @@ void fn_10_17E44(const struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *arg0, s32 arg1, 
             fn_1_49410();
             fn_1_494DC(5);
             fn_1_495B0(0x80000000);
-            fn_1_49738(fn_1_52250);
+            fn_1_49738((FontVertexCallback)fn_1_52250);
             fn_1_49748(5.0f);
             fn_1_495C8((void *)9);
             fn_1_496FC(arg1 + 124, arg2 + 68);
@@ -8476,7 +8474,7 @@ void fn_10_1A8B0(s16 x, s16 y) {
         fn_1_4966C(0.0f, 9.0f);
         fn_1_496FC(x, y - 42);
         *(GXColor *)&color = yellow;
-        fn_1_49514(&color);
+        fn_1_49514((const FontColor *)&color);
         fn_1_4AE0C(((char *)fn_10_21C20(0, (s16)lbl_801A66B4)));
     }
 }
@@ -8993,7 +8991,7 @@ void fn_10_1BFC4(u32 arg0, u32 arg1, const struct fn_10_1BFC4_arg2 *arg2, ...) {
     fn_1_495B0(0x80000000);
     fn_1_4955C((0.416666657f), (0.416666657f));
     *(GXColor *)&loc_68 = color;
-    fn_1_49514(&loc_68);
+    fn_1_49514((const FontColor *)&loc_68);
     fn_1_49590((0.5f));
     fn_1_4954C((10.0f));
     fn_1_4A0D8(label);
@@ -9142,7 +9140,7 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
         fn_1_496FC((476.0f), (f32)(v0 + 25));
         fn_1_4955C((0.666666687f), (0.666666687f));
         *(GXColor *)&loc_4C = color1;
-        fn_1_49514(&loc_4C);
+        fn_1_49514((const FontColor *)&loc_4C);
         fn_1_4AE0C(selection_string(lbl_10_data_6518));
         return;
     }
@@ -9180,7 +9178,7 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
     fn_1_495C8((void *)8);
     fn_1_496FC((385.0f), (f32)v12);
     *(GXColor *)&loc_48 = color2;
-    fn_1_49514(&loc_48);
+    fn_1_49514((const FontColor *)&loc_48);
     fn_1_4CE48((62.0f), (Obj_1_bss_4B9CC *)"\x82\xD9\x82\xE8\x82\xB1\x82\xB5 \x83m\x83\x8A\x82\xB1");
     loc_54 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_54.image = 0x9500;
@@ -9198,12 +9196,12 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
     if (lbl_801A66B4 == 5) {
         fn_1_496FC((367.0f), (f32)(v12 + 14));
         *(GXColor *)&loc_44 = color3;
-        fn_1_49514(&loc_44);
+        fn_1_49514((const FontColor *)&loc_44);
         fn_1_495C8((void *)8);
         fn_1_4CF3C("%s", (50.0f), lbl_10_data_639C[lbl_801A66B4]);
         fn_1_496FC((474.0f), (f32)(v12 + 14));
         *(GXColor *)&loc_40 = color4;
-        fn_1_49514(&loc_40);
+        fn_1_49514((const FontColor *)&loc_40);
         fn_1_495C8((void *)10);
         if (lbl_801A66B4 == 5 || (u32)arg0->unk_24[fn_1_128DD8(lbl_10_bss_5568C)] < 2) {
             fn_1_4CF3C("%d%s", (50.0f), (u32)arg0->unk_24[fn_1_128DD8(lbl_10_bss_5568C)], lbl_10_data_649C[lbl_801A66B4]);
@@ -9213,12 +9211,12 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
     } else {
         fn_1_496FC((361.0f), (f32)(v12 + 14));
         *(GXColor *)&loc_3C = color5;
-        fn_1_49514(&loc_3C);
+        fn_1_49514((const FontColor *)&loc_3C);
         fn_1_495C8((void *)8);
         fn_1_4CF3C("%s", (65.0f), lbl_10_data_639C[lbl_801A66B4]);
         fn_1_496FC((479.0f), (f32)(v12 + 14));
         *(GXColor *)&loc_38 = color6;
-        fn_1_49514(&loc_38);
+        fn_1_49514((const FontColor *)&loc_38);
         fn_1_495C8((void *)10);
         if (lbl_801A66B4 == 5 || (u32)arg0->unk_24[fn_1_128DD8(lbl_10_bss_5568C)] < 2) {
             fn_1_4CF3C("%d%s", (50.0f), (u32)arg0->unk_24[fn_1_128DD8(lbl_10_bss_5568C)], lbl_10_data_649C[lbl_801A66B4]);
@@ -9229,12 +9227,12 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
     if (lbl_801A66B4 == 5) {
         fn_1_496FC((481.0f), (f32)(v12 + 14));
         *(GXColor *)&loc_34 = color7;
-        fn_1_49514(&loc_34);
+        fn_1_49514((const FontColor *)&loc_34);
         fn_1_495C8((void *)8);
         fn_1_4CF3C("%s", (50.0f), lbl_10_data_6400[lbl_801A66B4]);
         fn_1_496FC((588.0f), (f32)(v12 + 14));
         *(GXColor *)&loc_30 = color8;
-        fn_1_49514(&loc_30);
+        fn_1_49514((const FontColor *)&loc_30);
         fn_1_495C8((void *)10);
         if (lbl_801A66B4 == 5 || (u32)arg0->unk_30[fn_1_128DD8(lbl_10_bss_5568C)] < 2) {
             fn_1_4CF3C("%d%s", (50.0f), (u32)arg0->unk_30[fn_1_128DD8(lbl_10_bss_5568C)], lbl_10_data_64D8[lbl_801A66B4]);
@@ -9244,12 +9242,12 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
     } else {
         fn_1_496FC((479.0f), (f32)(v12 + 14));
         *(GXColor *)&loc_2C = color9;
-        fn_1_49514(&loc_2C);
+        fn_1_49514((const FontColor *)&loc_2C);
         fn_1_495C8((void *)8);
         fn_1_4CF3C("%s", (50.0f), lbl_10_data_6400[lbl_801A66B4]);
         fn_1_496FC((592.0f), (f32)(v12 + 14));
         *(GXColor *)&loc_28 = color10;
-        fn_1_49514(&loc_28);
+        fn_1_49514((const FontColor *)&loc_28);
         fn_1_495C8((void *)10);
         if (lbl_801A66B4 == 5 || (u32)arg0->unk_30[fn_1_128DD8(lbl_10_bss_5568C)] < 2) {
             fn_1_4CF3C("%d%s", (50.0f), (u32)arg0->unk_30[fn_1_128DD8(lbl_10_bss_5568C)], lbl_10_data_64D8[lbl_801A66B4]);
@@ -9265,12 +9263,12 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
         }
         fn_1_496FC((367.0f), (f32)(v12 + 28));
         *(GXColor *)&loc_24 = color11;
-        fn_1_49514(&loc_24);
+        fn_1_49514((const FontColor *)&loc_24);
         fn_1_495C8((void *)8);
         fn_1_4CF3C("%s", (50.0f), lbl_10_data_63D0[lbl_801A66B4]);
         fn_1_496FC((474.0f), (f32)(v12 + 28));
         *(GXColor *)&loc_20 = color12;
-        fn_1_49514(&loc_20);
+        fn_1_49514((const FontColor *)&loc_20);
         fn_1_495C8((void *)10);
         fn_1_4CF3C("%s%s%s", (50.0f), buf, fn_1_5417C(arg0->unk_3C[fn_1_128DD8(lbl_10_bss_5568C)]), lbl_10_data_64C0[lbl_801A66B4]);
     } else {
@@ -9281,12 +9279,12 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
         }
         fn_1_496FC((362.0f), (f32)(v12 + 28));
         *(GXColor *)&loc_1C = color13;
-        fn_1_49514(&loc_1C);
+        fn_1_49514((const FontColor *)&loc_1C);
         fn_1_495C8((void *)8);
         fn_1_4CF3C("%s", (67.0f), lbl_10_data_63D0[lbl_801A66B4]);
         fn_1_496FC((479.0f), (f32)(v12 + 28));
         *(GXColor *)&loc_18 = color14;
-        fn_1_49514(&loc_18);
+        fn_1_49514((const FontColor *)&loc_18);
         fn_1_495C8((void *)10);
         fn_1_4CF3C("%s%s%s", (54.0f), buf, fn_1_5417C(arg0->unk_3C[fn_1_128DD8(lbl_10_bss_5568C)]), lbl_10_data_64C0[lbl_801A66B4]);
     }
@@ -9302,12 +9300,12 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
         }
         fn_1_496FC((481.0f), (f32)(v12 + 28));
         *(GXColor *)&loc_14 = color15;
-        fn_1_49514(&loc_14);
+        fn_1_49514((const FontColor *)&loc_14);
         fn_1_495C8((void *)8);
         fn_1_4CF3C("%s", (50.0f), lbl_10_data_642C[0][lbl_801A66B4]);
         fn_1_496FC((588.0f), (f32)(v12 + 28));
         *(GXColor *)&loc_10 = color16;
-        fn_1_49514(&loc_10);
+        fn_1_49514((const FontColor *)&loc_10);
         fn_1_495C8((void *)10);
         fn_1_4CF3C("%s%s", (50.0f), buf, lbl_10_data_64F4[lbl_801A66B4]);
     } else {
@@ -9322,12 +9320,12 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
         }
         fn_1_496FC((482.0f), (f32)(v12 + 28));
         *(GXColor *)&loc_C = color17;
-        fn_1_49514(&loc_C);
+        fn_1_49514((const FontColor *)&loc_C);
         fn_1_495C8((void *)8);
         fn_1_4CF3C("%s", (61.0f), lbl_10_data_642C[0][lbl_801A66B4]);
         fn_1_496FC((593.0f), (f32)(v12 + 28));
         *(GXColor *)&loc_8 = color18;
-        fn_1_49514(&loc_8);
+        fn_1_49514((const FontColor *)&loc_8);
         fn_1_495C8((void *)10);
         fn_1_4CF3C("%s%s", (50.0f), buf, lbl_10_data_64F4[lbl_801A66B4]);
     }
@@ -9429,7 +9427,7 @@ s32 fzgx_loop_i_182804;
         fn_1_496FC((f32)(a + 0x78), (f32)(b + 0x47));
         fn_1_4955C((0.583333313f), (0.583333313f));
         { GXColor s6C = {96, 96, 96, 255};
-          fn_1_49514((u32 *)&s6C); }
+          fn_1_49514((const FontColor *)&s6C); }
         fn_1_49590((0.5f));
         fn_1_4AE0C(lbl_10_data_65BC[lbl_801A66B4], arg0->unk_4 + 1);
     } else {
@@ -9441,20 +9439,20 @@ s32 fzgx_loop_i_182804;
 
         y = b + 0xF;
         { GXColor s68 = {160, 255, 0, 255};
-          fn_1_49514((u32 *)&s68); }
+          fn_1_49514((const FontColor *)&s68); }
         fn_1_496FC((f32)(a + 0xA), (f32)y);
         fn_1_4AE0C("No.%d ", arg0->unk_4 + 1);
         { GXColor s64 = {255, 255, 255, 0};
-          fn_1_49514((u32 *)&s64); }
+          fn_1_49514((const FontColor *)&s64); }
         fn_1_4AE0C("%s\n", (char *)arg0 + 0x43);
         y += (14.0f);
         { GXColor s60 = {160, 255, 0, 255};
-          fn_1_49514((u32 *)&s60); }
+          fn_1_49514((const FontColor *)&s60); }
         fn_1_495C8( (void *)(u32)(8));
         fn_1_496FC((f32)(a + 0xA), (f32)y);
         fn_1_4AE0C("%s",lbl_10_data_6338[0][lbl_801A66B4]);
         { GXColor s5C = {255, 255, 255, 0};
-          fn_1_49514((u32 *)&s5C); }
+          fn_1_49514((const FontColor *)&s5C); }
         fn_1_495C8( (void *)(u32)(10));
         fn_1_496FC((f32)(a + 0xE6), (f32)y);
         fn_1_4AE0C("");
@@ -9483,12 +9481,12 @@ for (course_index = 0; course_index < 6; course_index++) {
             fn_1_49590((0.5f));
             fn_1_495C8( (void *)(u32)(8));
             { GXColor s58 = {160, 255, 0, 255};
-              fn_1_49514((u32 *)&s58); }
+              fn_1_49514((const FontColor *)&s58); }
             fn_1_4CF3C("%s", (80.0f), lbl_10_data_21F8[course_index][lbl_801A66B4]);
             { GXColor s54 = {255, 255, 255, 0};
-              fn_1_49514((u32 *)&s54); }
+              fn_1_49514((const FontColor *)&s54); }
             { GXColor s50 = {160, 255, 0, 255};
-              fn_1_49514((u32 *)&s50); }
+              fn_1_49514((const FontColor *)&s50); }
             fn_1_49590((1.0f));
             y += dy;
         }
@@ -9513,22 +9511,22 @@ for (fzgx_loop_i_177468 = 0; fzgx_loop_i_177468 < 6; fzgx_loop_i_177468++) {
                 if (lbl_801A66B4 == 5 || arg0->unk_24[fzgx_loop_i_177468] < 2) {
                     fn_1_495C8( (void *)(u32)(8));
                     { GXColor s4C = {160, 255, 0, 255};
-                      fn_1_49514((u32 *)&s4C); }
+                      fn_1_49514((const FontColor *)&s4C); }
                     { GXColor s48 = {255, 255, 255, 0};
-                      fn_1_49514((u32 *)&s48); }
+                      fn_1_49514((const FontColor *)&s48); }
                     fn_1_4CF3C("%s", (36.0f), buf);
                     { GXColor s44 = {160, 255, 0, 255};
-                      fn_1_49514((u32 *)&s44); }
+                      fn_1_49514((const FontColor *)&s44); }
                     fn_1_4CF3C("%s", (28.0f),lbl_10_data_649C[lbl_801A66B4]);
                 } else {
                     fn_1_495C8( (void *)(u32)(8));
                     { GXColor s40 = {160, 255, 0, 255};
-                      fn_1_49514((u32 *)&s40); }
+                      fn_1_49514((const FontColor *)&s40); }
                     { GXColor s3C = {255, 255, 255, 0};
-                      fn_1_49514((u32 *)&s3C); }
+                      fn_1_49514((const FontColor *)&s3C); }
                     fn_1_4CF3C("%s", (36.0f), buf);
                     { GXColor s38 = {160, 255, 0, 255};
-                      fn_1_49514((u32 *)&s38); }
+                      fn_1_49514((const FontColor *)&s38); }
                     fn_1_4CF3C("%ss", (28.0f),lbl_10_data_649C[lbl_801A66B4]);
                 }
                 yb += dy;
@@ -9550,12 +9548,12 @@ for (fzgx_loop_i_179376 = 0; fzgx_loop_i_179376 < 6; fzgx_loop_i_179376++) {
                 }
                 fn_1_495C8( (void *)(u32)(8));
                 { GXColor s34 = {160, 255, 0, 255};
-                  fn_1_49514((u32 *)&s34); }
+                  fn_1_49514((const FontColor *)&s34); }
                 { GXColor s30 = {255, 255, 255, 0};
-                  fn_1_49514((u32 *)&s30); }
+                  fn_1_49514((const FontColor *)&s30); }
                 fn_1_4CF3C("%s%s", (24.0f), buf, fn_1_5417C(arg0->unk_3C[fzgx_loop_i_179376]));
                 { GXColor s2C = {160, 255, 0, 255};
-                  fn_1_49514((u32 *)&s2C); }
+                  fn_1_49514((const FontColor *)&s2C); }
                 fn_1_4CF3C("%s", (28.0f),lbl_10_data_64C0[lbl_801A66B4]);
                 yb = (s32)((f32)yb + dy);
             }
@@ -9575,22 +9573,22 @@ for (fzgx_loop_i_182804 = 0; fzgx_loop_i_182804 < 6; fzgx_loop_i_182804++) {
                 if (lbl_801A66B4 == 5 || arg0->unk_24[fzgx_loop_i_182804] < 2) {
                     fn_1_495C8( (void *)(u32)(8));
                     { GXColor s28 = {160, 255, 0, 255};
-                      fn_1_49514((u32 *)&s28); }
+                      fn_1_49514((const FontColor *)&s28); }
                     { GXColor s24 = {255, 255, 255, 0};
-                      fn_1_49514((u32 *)&s24); }
+                      fn_1_49514((const FontColor *)&s24); }
                     fn_1_4CF3C("%s", (36.0f), buf);
                     { GXColor s20 = {160, 255, 0, 255};
-                      fn_1_49514((u32 *)&s20); }
+                      fn_1_49514((const FontColor *)&s20); }
                     fn_1_4CF3C("%s", (39.0f),lbl_10_data_649C[lbl_801A66B4]);
                 } else {
                     fn_1_495C8( (void *)(u32)(8));
                     { GXColor s1C = {160, 255, 0, 255};
-                      fn_1_49514((u32 *)&s1C); }
+                      fn_1_49514((const FontColor *)&s1C); }
                     { GXColor s18 = {255, 255, 255, 0};
-                      fn_1_49514((u32 *)&s18); }
+                      fn_1_49514((const FontColor *)&s18); }
                     fn_1_4CF3C("%s", (36.0f), buf);
                     { GXColor s14 = {160, 255, 0, 255};
-                      fn_1_49514((u32 *)&s14); }
+                      fn_1_49514((const FontColor *)&s14); }
                     fn_1_4CF3C("%ss", (39.0f),lbl_10_data_649C[lbl_801A66B4]);
                 }
                 y += dy;
@@ -9613,12 +9611,12 @@ for (fzgx_loop_i_182804 = 0; fzgx_loop_i_182804 < 6; fzgx_loop_i_182804++) {
                 }
                 fn_1_495C8( (void *)(u32)(8));
                 { GXColor s10 = {160, 255, 0, 255};
-                  fn_1_49514((u32 *)&s10); }
+                  fn_1_49514((const FontColor *)&s10); }
                 { GXColor sC = {255, 255, 255, 0};
-                  fn_1_49514((u32 *)&sC); }
+                  fn_1_49514((const FontColor *)&sC); }
                 fn_1_4CF3C("%s%s", (24.0f), buf, fn_1_5417C(arg0->unk_3C[fzgx_loop_i_182804]));
                 { GXColor s8 = {160, 255, 0, 255};
-                  fn_1_49514((u32 *)&s8); }
+                  fn_1_49514((const FontColor *)&s8); }
                 fn_1_4CF3C("%s", (28.0f),lbl_10_data_64C0[lbl_801A66B4]);
                 yb = (s32)((f32)yb + dy);
             }
@@ -9885,9 +9883,9 @@ void fn_10_1E9CC(s32 arg0, u32 arg1, s32 arg2, f32 arg3) {
  fn_1_495A0(arg3);
  {
  GXColor loc_8 = { 0x00, 0xFF, 0xFF, 0x00 };
- fn_1_49514( (u32 *)(GXColor *)(&loc_8));
+ fn_1_49514((const FontColor *) (u32 *)(GXColor *)(&loc_8));
  }
- fn_1_49738((void *)fn_1_5233C);
+ fn_1_49738(fn_1_5233C);
  fn_1_49748(1.0f); fn_1_4A0D8((const char *)loc_C.a[1]);
  }
  loc_C.a[2]=v2; loc_C.a[3]=121; loc_C.a[4]=104; loc_C.a[8]=176;
@@ -9956,7 +9954,7 @@ void fn_10_1EF04(const fn_10_1EF04_Arg *arg, f32 alpha) {
         fn_1_4955C(0.7083333f, 0.7083333f);
         {
             GXColor color = { 0xFF, 0xF2, 0x00, 0x00 };
-            fn_1_49514((u32 *)&color);
+            fn_1_49514((const FontColor *)&color);
         }
         fn_1_495B0(0x80000000);
         fn_1_49590(0.5f);
@@ -10155,7 +10153,7 @@ void fn_10_1F688(u32 arg0, u32 arg1, f32 arg2) {
             fn_1_4955C(0.5416666865348816f, 0.5416666865348816f);
             fn_1_49590(0.5f);
             fn_1_495A0(arg2);
-            fn_1_49738((void *)fn_1_5233C);
+            fn_1_49738(fn_1_5233C);
             fn_1_49748(1.0f);
             if (((s32)arg1 & (1 << 28)) != 0) {
                 fn_1_4CF3C(lbl_10_data_5C1C[11][lbl_801A66B4], 180.0f, 0);
@@ -10958,7 +10956,7 @@ void fn_10_22998(u32 * arg0) {
     fn_1_4F734(&loc_1C);
     fn_1_49410();
     *(GXColor *)&loc_18 = c0;
-    fn_1_49514((u32 *)&loc_18);
+    fn_1_49514((const FontColor *)&loc_18);
     fn_1_495C8((void *)9);
     fn_1_496FC((3.2e+02f), (236.0f));
     fn_1_4955C((0.6666667f), (0.75f));
@@ -10971,7 +10969,7 @@ void fn_10_22998(u32 * arg0) {
     fn_1_4AE0C((const char *)(u32)((u8 *)(u32)("BEST TOTAL TIME")));
     fn_1_49410();
     *(GXColor *)&loc_14 = c1;
-    fn_1_49514((u32 *)&loc_14);
+    fn_1_49514((const FontColor *)&loc_14);
     fn_1_495C8((void *)9);
     fn_1_496FC((3.2e+02f), (426.0f));
     fn_1_495B0(0x80000000);
@@ -10983,7 +10981,7 @@ void fn_10_22998(u32 * arg0) {
     fn_1_49410();
     fn_1_495FC();
     *(GXColor *)&loc_10 = c2;
-    fn_1_49514((u32 *)&loc_10);
+    fn_1_49514((const FontColor *)&loc_10);
     fn_1_495C8((void *)9);
     fn_1_495B0(0x80000000);
     fn_1_4954C((0.09f));
@@ -10998,7 +10996,7 @@ void fn_10_22998(u32 * arg0) {
     fn_1_49410();
     fn_1_495FC();
     *(GXColor *)&loc_C = c3;
-    fn_1_49514((u32 *)&loc_C);
+    fn_1_49514((const FontColor *)&loc_C);
     fn_1_495C8((void *)9);
     fn_1_495B0(0x80000000);
     fn_1_4954C((0.09f));
