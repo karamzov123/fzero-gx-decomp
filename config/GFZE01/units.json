@@ -24090,8 +24090,8 @@
     "pool": {
       "lbl_1_bss_7C85C__fzgx_offset_71": "lbl_1_bss_7C85C+0x71",
       "...bss.0": "lbl_1_bss_7B180",
-      "@75": "lbl_1_data_3E894",
-      "@76": "lbl_1_data_3E89C"
+      "@73": "lbl_1_data_3E894",
+      "@74": "lbl_1_data_3E89C"
     }
   },
   {

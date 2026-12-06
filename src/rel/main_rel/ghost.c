@@ -10268,7 +10268,6 @@ typedef struct {
     u8 pad_174f[0x3b80 - 0x174f];
     u8 unk_3B80[1][0x11];
 } GhostState;
-#pragma opt_propagation off
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 u32 fzgx_obj_lbl_1_bss_7B180[2];
 u32 fzgx_obj_lbl_1_bss_7B188[2];
@@ -10346,28 +10345,16 @@ static void fzgx_bss_layout(void) {
 extern void OSReport(const char *, ...);
 
 u8 *fn_1_F1C54(s32 index) {
-    
-    u8 v = lbl_1_bss_7C848__fzgx_offset_4;
-    const char *lab_t1;
-    if (v != 0xff) {
-        if ((index == lbl_1_bss_7C85C__fzgx_offset_72 - 1 && lbl_1_bss_7B19C__fzgx_offset_4 == 0) ||
-            (index == lbl_1_bss_7C85C__fzgx_offset_72 - 2 && lbl_1_bss_7B19C__fzgx_offset_4 != 0)) {
-            lab_t1 = (const char *)"STAFF";
-            sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], lab_t1);
-            goto done; /* Keep the verified branch to done. */
-        }
-    }
-    if (v != 0xff && index == lbl_1_bss_7C85C__fzgx_offset_72 - 1 && lbl_1_bss_7B19C__fzgx_offset_4 != 0) {
-        lab_t1 = (const char *)"G%d";
-        sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], lab_t1, index);
+    if (lbl_1_bss_7C848__fzgx_offset_4 != 0xff && ((index == lbl_1_bss_7C85C__fzgx_offset_72 - 1 && lbl_1_bss_7B19C__fzgx_offset_4 == 0) ||
+                      (index == lbl_1_bss_7C85C__fzgx_offset_72 - 2 && lbl_1_bss_7B19C__fzgx_offset_4 != 0))) {
+        sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], "STAFF");
+    } else if (lbl_1_bss_7C848__fzgx_offset_4 != 0xff && index == lbl_1_bss_7C85C__fzgx_offset_72 - 1 && lbl_1_bss_7B19C__fzgx_offset_4 != 0) {
+        sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], "G%d", index);
     } else {
-        lab_t1 = (const char *)"G%d";
-        sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], lab_t1, index + 1);
+        sprintf((char *)lbl_1_bss_7ECFC__fzgx_offset_4[index], "G%d", index + 1);
     }
-done:
     return lbl_1_bss_7ECFC__fzgx_offset_4[index];
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_F1C54 */
 
 /* fzgx:begin fn_1_F1D60 */
