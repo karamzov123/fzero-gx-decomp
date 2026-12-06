@@ -323,7 +323,6 @@ extern void fn_1_13ABA8(u32 arg0);
 extern void fn_1_138120(void* arg0);
 extern void fn_1_4965C(u8 value);
 extern void fn_1_49748(f32 value);
-extern void fn_1_49514(u32 *value);
 extern void *fn_1_14EEC4(s16 index, void *obj, s16 subindex);
 extern char *fn_1_14EA74(s16 arg0, char *arg1, s16 arg2);
 extern int fn_1_14EE00(s16 arg0, void *arg1, s16 arg2);

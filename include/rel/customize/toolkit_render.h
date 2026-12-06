@@ -4,9 +4,7 @@
 #include "types.h"
 #include "font_callback.h"
 
-typedef struct {
-    u8 r, g, b, a;
-} fn_3_1C278_Fn3_1C278_Rgba;
+#include "font_color.h"
 
 typedef struct {
     u32 image;

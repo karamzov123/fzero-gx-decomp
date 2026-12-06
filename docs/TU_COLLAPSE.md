@@ -2689,3 +2689,13 @@ the touched containers pass for 171 USA, 42 Japan, and 16 PAL functions, all
 48 target hashes pass, and lint is clean. A fresh combined `toolkit_b.c` MWCC
 probe now reaches conflicting `fn_1_49514` declarations instead of the callback
 setter. No new consolidation was admitted by this probe.
+
+At `530b08816`, Customize adopted the USA font renderer's shared `FontColor`
+and `fn_1_49514` signature. Existing packed pool words are accessed through
+their RGBA representation without changing their loads or pool bindings;
+literal RGBA colors no longer need integer-pointer casts. All 39 checked
+baseline object signatures are unchanged, the retail comparisons and all
+48 target hashes pass, and lint is clean. The combined `toolkit_b.c` probe
+now reaches the selection-display name formatter `fn_1_14EE00`: its current
+definition returns the output buffer as an integer, but callers also declare
+it as a string pointer. The whole-container split remains unchanged.

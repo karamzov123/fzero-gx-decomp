@@ -14,9 +14,7 @@
 #include "dolphin/hw_regs.h"
 #include "mathutil_mtxA_translate_col.h"
 
-typedef struct FontColor {
-    u8 r, g, b, a;
-} FontColor;
+#include "font_color.h"
 
 /* fn_1_487EC */
 typedef struct { u32 dummy[8]; } GXTexObj;
@@ -335,7 +333,6 @@ void fn_1_492F0(ShapeParams *arg, f32 out[4][3]);
 void fn_1_49410(void);
 void fn_1_494CC(u8 value);
 void fn_1_494DC(s16 index);
-void fn_1_49514(const FontColor *value);
 void fn_1_49528(const FontColor *value);
 void fn_1_4953C(s16 value);
 void fn_1_4954C(f32 value);
