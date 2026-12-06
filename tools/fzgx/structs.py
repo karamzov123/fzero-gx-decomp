@@ -317,6 +317,26 @@ def _fold(fields: Dict[int, Dict], lo: int, size: int, count: int) -> Dict[int, 
     return elem
 
 
+def _union_fields(a: Optional[Dict[int, Dict]], b: Dict[int, Dict]) -> Dict[int, Dict]:
+    """Fields of one record seen through two pointers: the union, access counts added at shared offsets."""
+    if not a:
+        return b
+    out = {o: dict(f, widths=dict(f.get("widths") or {})) for o, f in a.items()}
+    for o, f in b.items():
+        if o not in out:
+            out[o] = f
+            continue
+        g = out[o]
+        g["width"] = max(g["width"], f["width"])
+        for w, n in (f.get("widths") or {}).items():
+            g["widths"][w] = g["widths"].get(w, 0) + n
+        g["signed"] = g.get("signed") or f.get("signed")
+        for k in ("loads", "stores", "fops"):
+            g[k] = g.get(k, 0) + f.get(k, 0)
+        g["float"] = g["fops"] * 2 > g["loads"] + g["stores"]
+    return dict(sorted(out.items()))
+
+
 def array_shapes(names: Dict[str, Dict], symbol: str, tname: str, info: Dict[str, object], ptr_types=None):
     """Array shapes recorded in typedefs.json, which the access analysis cannot recover (it folds
     every index into a field offset). `"array": {"size": S, "dims": [..]}` declares the symbol itself
@@ -686,12 +706,14 @@ def tu_header(p: Project, module: str, tu: str, min_refs: int = 2, force: Tuple[
             text = p.string_at(module, name) if own and tu.rsplit(".", 1)[0] in opt else None
             out.append(f"extern char {name}[0x{sd.size:X}];  // {text!r}" if text else f"extern u8 {name}[0x{sd.size:X}];")
         else:
-            ptr_types = {}
+            ptr_types, shared = {}, {}
             for poff, fl in sorted(info.get("pointees", {}).items()):
                 if poff in nfields:
                     pt = _tname(names, name, f"at_{poff:X}", f"{tname}_At{poff:X}")
-                    out.append(typedef(info, pt, fl))
+                    shared[pt] = _union_fields(shared.get(pt), fl)  # offsets typedefs.json names alike share one record
                     ptr_types[poff] = pt
+            for pt, fl in shared.items():
+                out.append(typedef(info, pt, field_types(names, name, fl, f"fields_{pt}")))  # "fields_<record name>": declared field types
             pre, fields, dims = array_shapes(names, name, tname, info, ptr_types)
             fields = field_types(names, name, fields)
             out.extend(pre)
