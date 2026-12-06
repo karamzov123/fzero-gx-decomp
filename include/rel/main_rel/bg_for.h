@@ -4,28 +4,12 @@
 #include "types.h"
 #include "game/vec3.h"
 #include "rel/main_rel/globals.h"
+#include "game/main_rel/phys_types.h"
 
 typedef Vec3 DDVec;
 typedef struct { f32 m[3][4]; } DDMtx;
-typedef struct {
-    u8 pad0[8];
-    s16 unk8;
-    u8 padA[0x22];
-    DDVec v2C;
-    u8 pad38[0xC];
-    DDVec v44;
-    f32 f50;
-    u8 pad54[0x18];
-    DDVec v6C;
-    u8 pad78[0x10];
-    DDVec v88;
-    u8 pad94[0x30];
-    DDMtx mC4;
-    u8 padF4[0x1C];
-    DDMtx m110;
-} DDObj;
 
-void fn_1_DD4DC(DDObj *obj);
+void fn_1_DD4DC(PhysObj *obj);
 
 typedef struct {
     s16 angle_y;

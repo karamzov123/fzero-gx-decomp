@@ -4730,18 +4730,7 @@ void fn_1_107F74(BgObj *obj, int flag) {
 #undef FZGX_TYPES_LBL_1_BSS_86ED0
 
 static inline void fn_1_108128_cross(Vec3 *a, Vec3 *b, Vec3 *axb) {
-    f32 ax = a->x, ay = a->y, az = a->z;
-    /* WARNING: compiler-diff device, not original code: f32 view cast of b->x. A plain b->x renumbers the FPR webs of the cross product (measured: fn_1_106084 99.87%, register-only). */
-    f32 bx = *(f32 *)&b->x, by = b->y, bz = b->z;
-    f32 nx = ay * bz;
-    f32 ny = az * bx;
-    f32 nz = ax * by;
-    nx -= az * by;
-    ny -= ax * bz;
-    nz -= ay * bx;
-    axb->x = nx;
-    axb->y = ny;
-    axb->z = nz;
+    mathutil_vec_cross_prod(a, b, axb);
 }
 
 // Compute a face normal for every (alternating) strip entry and copy it to its vertices.

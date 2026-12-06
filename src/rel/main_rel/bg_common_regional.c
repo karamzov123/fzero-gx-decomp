@@ -37,11 +37,7 @@ extern u32 lbl_1_bss_85288[2];
 /* fzgx:begin fn_1_106084 */
 #include "psvec.h"
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
+#include "game/vec3.h"
 
 typedef struct {
     Vec3 unk_0;
@@ -151,20 +147,10 @@ static inline f32 dist_sq(Vec3 *a, Vec3 *b) {
     return dx;
 }
 
-/* the cross product of bg_common.c fn_1_108128, copied verbatim */
+/* the cross product, the engine mathutil kernel retail inlines here */
+#include "mathutil_vec_cross_prod.h"
 static inline void cross(Vec3 *a, Vec3 *b, Vec3 *axb) {
-    f32 ax = a->x, ay = a->y, az = a->z;
-    /* WARNING: compiler-diff device, not original code: f32 view cast of b->x. A plain b->x renumbers the FPR webs of the cross product (measured: fn_1_106084 99.87%, register-only). */
-    f32 bx = *(f32 *)&b->x, by = b->y, bz = b->z;
-    f32 nx = ay * bz;
-    f32 ny = az * bx;
-    f32 nz = ax * by;
-    nx -= az * by;
-    ny -= ax * bz;
-    nz -= ay * bx;
-    axb->x = nx;
-    axb->y = ny;
-    axb->z = nz;
+    mathutil_vec_cross_prod(a, b, axb);
 }
 
 /* the body of fn_1_105BD8, which retail inlines here */
@@ -333,11 +319,7 @@ void fn_1_1067A8(void *arg0, f32 arg1, f32 arg2) {
 /* fzgx:begin fn_1_105BD8 */
 #include "psvec.h"
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
+#include "game/vec3.h"
 
 extern void fn_1_681C(u8);
 extern void fn_1_6914(u8, u32 *);
@@ -390,11 +372,7 @@ void fn_1_105BD8(u32 id, u32 *a, u32 *b, u32 *c, u32 *d) {
 /* fzgx:begin fn_1_105CC8 */
 #include "psvec_madd.h"
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
+#include "game/vec3.h"
 
 typedef struct {
     Vec3 unk_0;

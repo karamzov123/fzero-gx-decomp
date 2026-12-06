@@ -750,11 +750,6 @@ s8 unk_A;
 u8 pad_B;
 } Entry9C8;
 
-/* fn_10_3F54 */
-typedef struct Entry9F8 {
-volatile u16 unk_0;  /* fzgx-allow: S2 volatile keeps the verified access order */
-u8 pad_2[0x12];
-} Entry9F8;
 
 /* fn_10_436C */
 typedef struct {
@@ -1501,15 +1496,6 @@ struct fn_10_9788_lbl_1_bss_962 {
 
 /* fn_10_9788 */
 struct NavigationTable { s16 entry[12][8]; };
-
-/* fn_10_9788 */
-struct PadState {
-    u16 unk_0, unk_2;
-    u8 pad_4[4];
-    volatile u16 unk_8; /* input registers are reread at each test */
-    u8 pad_A[6];
-    volatile u16 unk_10, unk_12; /* input registers are reread at each test */
-};
 
 /* fn_10_9788 */
 struct ControllerState { u8 pad_0[10]; s8 unk_A; u8 pad_B; };
@@ -4361,10 +4347,10 @@ count = 0;
 for (i = 0; i < 4; i++) {
 if ((*(Entry9C8 (*)[])&lbl_1_bss_9C8)[i].unk_A != -1 &&
 PPC_RLWNM(((GameState *)&lbl_1_bss_8B3A0)->unk_98, (i + 1) & 31, 31, 31)) {
-if (((*(Entry9F8 (*)[])&lbl_1_bss_9F8)[i].unk_0 >> 11) & 1) {
+if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 11)) {
 count++;
 }
-if (((*(Entry9F8 (*)[])&lbl_1_bss_9F8)[i].unk_0 >> 11) & 1) {
+if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 11)) {
 fn_1_12F150(i, 2, 1);
 }
 }
@@ -6893,18 +6879,18 @@ void fn_10_9788(void *argInput) {
         if (((*(u32 (*)[])&lbl_1_bss_980)[i] == 0x09000000 || (*(u32 (*)[])&lbl_1_bss_980)[i] == 0x88000000 ||
              (*(u32 (*)[])&lbl_1_bss_980)[i] == 0x8B100000 || (*(u32 (*)[])&lbl_1_bss_980)[i] == 0x08000000) &&
             PPC_RLWNM(*(u32 *)((*(u8 (*)[])&lbl_1_bss_8B3A0) + 0x98), (i + 1) & 31, 31, 31)) {
-            if ((((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_10 >> 3) & 1) || (((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_12 >> 3) & 1)) direction = 0;
-            if ((((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_10 >> 2) & 1) || (((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_12 >> 2) & 1)) direction = 1;
-            if (((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_10 & 1) || ((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_12 & 1)) direction = 2;
-            if ((((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_10 >> 1) & 1) || (((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_12 >> 1) & 1)) direction = 3;
-            if ((((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_10 & 1) || ((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_12 & 1)) &&
-                ((((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_10 >> 3) & 1) || (((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_12 >> 3) & 1))) direction = 4;
-            if ((((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_10 & 1) || ((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_12 & 1)) &&
-                ((((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_10 >> 2) & 1) || (((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_12 >> 2) & 1))) direction = 5;
-            if (((((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_10 >> 1) & 1) || (((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_12 >> 1) & 1)) &&
-                ((((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_10 >> 3) & 1) || (((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_12 >> 3) & 1))) direction = 6;
-            if (((((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_10 >> 1) & 1) || (((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_12 >> 1) & 1)) &&
-                ((((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_10 >> 2) & 1) || (((*(struct PadState (*)[])&lbl_1_bss_9F8)[i].unk_12 >> 2) & 1))) direction = 7;
+            if ((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 3)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 3))) direction = 0;
+            if ((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 2)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 2))) direction = 1;
+            if ((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 0)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 0))) direction = 2;
+            if ((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 1)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 1))) direction = 3;
+            if (((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 0)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 0))) &&
+                ((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 3)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 3)))) direction = 4;
+            if (((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 0)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 0))) &&
+                ((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 2)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 2)))) direction = 5;
+            if (((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 1)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 1))) &&
+                ((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 3)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 3)))) direction = 6;
+            if (((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 1)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 1))) &&
+                ((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 2)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 2)))) direction = 7;
             if (direction != -1) {
                 s16 next = loc_4.entry[*(s16 *)(v3 + v4.value)][direction];
                 if (next != -1) {
@@ -6920,11 +6906,11 @@ void fn_10_9788(void *argInput) {
     for (j = 0; j < 4; j++) {
         if ((*(struct ControllerState (*)[])&lbl_1_bss_9C8)[j].unk_A != -1 &&
             PPC_RLWNM(*(u32 *)((*(u8 (*)[])&lbl_1_bss_8B3A0) + 0x98), (j + 1) & 31, 31, 31)) {
-            if (((*(struct PadState (*)[])&lbl_1_bss_9F8)[j].unk_8 >> 9) & 1) movement--;
-            if ((((*(struct PadState (*)[])&lbl_1_bss_9F8)[j].unk_8 >> 8) & 1) || fn_1_12F228()) movement++;
-            if ((((*(struct PadState (*)[])&lbl_1_bss_9F8)[j].unk_8 >> 8) & 1) || fn_1_12F228()) {
+            if (PAD_BIT(lbl_1_bss_9F8[j].pressed.buttons, 9)) movement--;
+            if ((PAD_BIT(lbl_1_bss_9F8[j].pressed.buttons, 8)) || fn_1_12F228()) movement++;
+            if ((PAD_BIT(lbl_1_bss_9F8[j].pressed.buttons, 8)) || fn_1_12F228()) {
                 fn_1_12F150(j, 1, 1);
-            } else if (((*(struct PadState (*)[])&lbl_1_bss_9F8)[j].unk_8 >> 9) & 1) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[j].pressed.buttons, 9)) {
                 fn_1_12F150(j, 1, 0);
             }
         }
