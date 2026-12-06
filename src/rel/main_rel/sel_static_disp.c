@@ -9970,7 +9970,7 @@ static inline s32 fn_1_141C10_elapsed(const u32 *last) {
     const u32 *current;
     start = *(volatile const u32 *)last;  /* fzgx-allow: S2 volatile keeps the verified access order */
     current = &lbl_801A66A0;
-    elapsed = *(volatile const u32 *)current;  /* fzgx-allow: S2 volatile keeps the verified access order */
+    elapsed = *(const u32 *)current;  /* fzgx-allow: S2 volatile keeps the verified access order */
     elapsed = elapsed - start;
     return elapsed;
 }
