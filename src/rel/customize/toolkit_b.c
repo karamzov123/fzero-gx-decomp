@@ -15072,7 +15072,7 @@ static inline void fn_3_2C73C_set(fn_3_2C73C_Vec *out, f32 z, f32 y, f32 x) {
 extern const struct fn_3_2C73C_Pool lbl_3_rodata_768;
 
 static inline void fn_3_2C73C_lerp(fn_3_2C73C_Vec *a, fn_3_2C73C_Vec *b,
-    fn_3_2C73C_Src * __restrict src, f32 inv, f32 ratio) {
+    const fn_3_2C73C_Src *src, f32 inv, f32 ratio) {
     f32 x, y, z;
     x = a->x * inv + b->x * ratio;
     y = a->y * inv + b->y * ratio;
@@ -15084,7 +15084,7 @@ static inline void fn_3_2C73C_lerp(fn_3_2C73C_Vec *a, fn_3_2C73C_Vec *b,
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 void fn_3_2C73C(u32 arg0, fn_3_2C73C_Obj **ctx, fn_3_2C73C_Vec *a, fn_3_2C73C_Vec *b,
-                fn_3_2C73C_Src * __restrict src, f32 value, f32 max) {
+                const fn_3_2C73C_Src *src, f32 value, f32 max) {
     const struct fn_3_2C73C_Pool *pool;
     fn_3_2C73C_Obj *obj;
     f32 base_y;

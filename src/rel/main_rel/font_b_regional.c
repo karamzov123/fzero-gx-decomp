@@ -1627,8 +1627,8 @@ struct Color {
 
 extern void fn_800371F8(s32 id, struct Color color);
 
-/* __restrict lets MWCC load the packet fields before the LR save, as retail does */
-void fn_1_52270(FontDrawPacket * __restrict packet) {
+/* the packet is only read: a const parameter lets MWCC load its fields before the LR save, as retail does */
+void fn_1_52270(const FontDrawPacket *packet) {
     struct Color add;
     struct Color color;
 
@@ -1813,8 +1813,8 @@ extern u8 lbl_1_bss_646E8[40];
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern void GXInitTexObjLOD(void *, u32, u32, f32, f32, f32, u8, u8, u32);
 
-/* __restrict lets MWCC load the packet fields before the LR save, as retail does */
-void fn_1_52690(FontDrawPacket * __restrict packet) {
+/* the packet is only read: a const parameter lets MWCC load its fields before the LR save, as retail does */
+void fn_1_52690(const FontDrawPacket *packet) {
     u32 width = packet->width, height = packet->height;
 
     GXInitTexObj(lbl_1_bss_646E8, packet->pixels, width, height, packet->format, 0, 0, 0);
