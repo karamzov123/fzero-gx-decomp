@@ -383,18 +383,6 @@ typedef struct {
     u8 unk_B;
 } TitleSlotInfo;
 
-/* fn_10_12D8 */
-struct State {
-    s16 current;
-    s16 previous;
-    u8 pad4[0x90];
-    u32 flags;
-    u8 pad98[0xC];
-    u8 *entries;
-    u8 padA8[0x81];
-    u8 active;
-};
-
 /* fn_10_1544 */
 typedef struct {
     u8 pad_0[0xA];
@@ -3054,23 +3042,14 @@ void fn_10_D2C(void) {
 /* fzgx:end fn_10_D2C */
 
 /* fzgx:begin fn_10_12D8 */
-#pragma opt_dead_assignments off
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-
 void fn_10_12D8(void) {
-    u8 * fzgx_live;
-
-    struct State *state;
-    u32 high;
+    u8 *audio;
     u32 flags;
-    u8 *entries;
-    s32 offset;
+    SelCourse *course;
     s16 result;
     s16 value;
-    s16 finalValue;
-    u8 *audio;
-    u32 finalAddress;
+    s16 previous;
+
     fn_1_435C((void *)(lbl_10_bss_49388));
     lbl_10_bss_51740 = (fn_1_3F8C("SelModeDisp", (TaskCallback)fn_10_E294, 0, 8));
     fn_1_4A00(1, lbl_10_bss_4938C, lbl_10_bss_49388);
@@ -3085,50 +3064,41 @@ void fn_10_12D8(void) {
         }
         fn_1_A176C( (void *)(*(u32 *)(lbl_1_bss_6EAD0)), 45);
     }
-    state = (struct State *)&(*((struct State *)&lbl_1_bss_8B3A0));
-    flags = state->flags;
-    state->flags = flags & 0xFFBFFFFF;
+    flags = lbl_1_bss_8B3A0.unk_94;
+    lbl_1_bss_8B3A0.unk_94 = flags & 0xFFBFFFFF;
     if (0x40000000 & flags) {
-        entries = state->entries;
-        high = (lbl_1_bss_962 - 14) * 148;
-        offset = high;
-        value = *(s16 *)(entries + offset);
-        result = lbl_1_bss_962;
+        course = &lbl_1_bss_8B3A0.unk_A4[lbl_1_bss_962 - 14];
+        value = course->unk_0;
         if (value < 9) {
             result = 9;
         } else {
             result = 10;
             if (value <= 10) result = value;
         }
-        *(s16 *)(entries + offset) = result;
+        course->unk_0 = result;
     } else {
-        entries = state->entries;
-        offset = (lbl_1_bss_962 - 14) * 148;
-        if ((s16)*(s16 *)(entries + offset) < 0 || *(s16 *)(entries + offset) > 8) {
-            *(s16 *)(entries + offset) = 1;
+        course = &lbl_1_bss_8B3A0.unk_A4[lbl_1_bss_962 - 14];
+        if (course->unk_0 < 0 || course->unk_0 > 8) {
+            course->unk_0 = 1;
             switch (lbl_1_bss_964) {
-            case 12: *(s16 *)(entries + offset) = 7; break;
-            case 15: *(s16 *)(entries + offset) = 8; break;
-            case 3: *(s16 *)(entries + offset) = 6; break;
-            case 5: *(s16 *)(entries + offset) = 5; break;
-            case 9: *(s16 *)(entries + offset) = 4; break;
+            case 12: course->unk_0 = 7; break;
+            case 15: course->unk_0 = 8; break;
+            case 3: course->unk_0 = 6; break;
+            case 5: course->unk_0 = 5; break;
+            case 9: course->unk_0 = 4; break;
             }
         }
     }
     lbl_10_bss_14 = (-1);
-    (*((struct State *)&lbl_1_bss_8B3A0)).current = -1;
-    (*((struct State *)&lbl_1_bss_8B3A0)).active = 1;
+    lbl_1_bss_8B3A0.unk_0 = -1;
+    lbl_1_bss_8B3A0.unk_129 = 1;
     fn_1_12F1E8(360);
-    finalValue = (*((struct State *)&lbl_1_bss_8B3A0)).previous;
-    state->flags &= 0xFFFFFFFB;
-    if (finalValue != -1) {
-        fzgx_live = (*((struct State *)&lbl_1_bss_8B3A0)).entries;
-        finalAddress = (u32)fzgx_live + lbl_1_bss_962 * 148;
-        *(s16 *)((u8 *)finalAddress - 0x818) = finalValue;
+    previous = lbl_1_bss_8B3A0.unk_2;
+    lbl_1_bss_8B3A0.unk_94 &= 0xFFFFFFFB;
+    if (previous != -1) {
+        lbl_1_bss_8B3A0.unk_A4[lbl_1_bss_962 - 14].unk_0 = previous;
     }
 }
-
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_10_12D8 */
 
 /* fzgx:begin fn_10_1544 */
