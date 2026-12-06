@@ -452,7 +452,7 @@ typedef struct Sig_fn_1_1024C4_Point1024C4 {
 } Sig_fn_1_1024C4_Point1024C4;
 
 /* Preserve the ordered accesses of the chained vector copies. */
-static inline void fn_1_101BC4_copy12(volatile struct fn_1_101BC4_Copy12 *dst, const volatile struct fn_1_101BC4_Copy12 *src) {
+static inline void fn_1_101BC4_copy12(struct fn_1_101BC4_Copy12 *dst, const struct fn_1_101BC4_Copy12 *src) {
     *dst = *src;
 }
 
