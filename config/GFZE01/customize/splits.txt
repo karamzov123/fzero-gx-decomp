@@ -21,10 +21,6 @@ rel/customize/_prolog/fn_3_41B0.c:
 rel/customize/_prolog/fn_3_4A84.c:
 	.text       start:0x00004A84 end:0x00004BEC
 
-rel/customize/_prolog/fn_3_6540.c:
-	.text       start:0x00006540 end:0x0000679C align:4
-	.data       start:0x00001698 end:0x00001930 align:8
-
 rel/customize/emb_memcard.c:
 	.text       start:0x0000BD98 end:0x0000C400 align:4
 	.rodata     start:0x00000270 end:0x00000288 align:8
@@ -292,7 +288,8 @@ rel/customize/emb_paste_editor/fn_3_11FF0.c:
 	.text       start:0x00011FF0 end:0x00012910 align:4
 
 rel/customize/_prolog/fn_3_6270.c:
-	.text       start:0x00006270 end:0x00006540 align:4
+	.text       start:0x00006270 end:0x0000679C align:4
+	.data       start:0x00001698 end:0x00001930 align:8
 
 rel/customize/toolkit_b/fn_3_225F8.c:
 	.text       start:0x000225F8 end:0x00023524 align:4

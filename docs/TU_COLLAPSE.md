@@ -2930,3 +2930,20 @@ This unlocked a verified pooled consolidation of `fn_8_A954.c..fn_8_ABBC.c`
 (`rel/title/operation.c` 30 → 29 units, -1 `mwcc_pool` remap, -1 primer).
 All three regional builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and
 `fzgx lint` (0 findings) pass.
+
+### Pooled + `.data` jump-table consolidations across three TUs
+
+At `3cf784f78`, scanned adjacent REL unit pairs where one unit is `.text`-only
+with a pool remap (`.rodata`/`.bss` only) and its neighbor owns a `.data` jump
+table — a combination skipped by both `apply_reloc_derived_multi_primer.py` and
+`apply_multisection_rels.py`. Three USA-only pairs passed full compilation,
+relocation-derived pool retargeting (leaving the local `.data` jump table
+unremapped), and 16-target linking:
+
+- `rel/customize/_prolog.c`: `fn_3_6270.c..fn_3_6540.c` (`.text 0x6270..0x679C`, `.data 0x1698..0x1930`; 51 → 50 units)
+- `rel/main_rel/sel_static_disp.c`: `fn_1_13B548.c..fn_1_13C5EC.c` (`.text 0x13B548..0x13CCF8`, `.data 0x41DF0..0x41E50`; 38 → 37 units)
+- `rel/main_rel/sel_static_disp_c.c`: `fn_1_14E2DC.c..fn_1_14ED00.c` (`.text 0x14E2DC..0x14F118`, `.data 0x462B8..0x46300`; 37 → 36 units)
+
+Regional source coverage is unchanged (all six merged units were `GFZE01`-only).
+All three regional builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and
+`fzgx lint` (0 findings) pass.
