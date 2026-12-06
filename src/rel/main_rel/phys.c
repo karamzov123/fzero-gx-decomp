@@ -1143,11 +1143,6 @@ void fn_1_DE180(fn_1_DE180_Obj *obj, Vec3 *dir, f32 radius) {
 /* fzgx:end fn_1_DE180 */
 
 /* fzgx:begin fn_1_DE4B0 */
-/*
- * The literal pool lbl_1_rodata_6780 is shared by the whole retail TU; the
- * tables and primers below lay it out so this function's literals land on
- * retail's offsets.
- */
 
 
 
@@ -1499,12 +1494,6 @@ extern void lbl_8006DB30(void);
 /* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 174 disassembly lines (bg_for/fn_1_DF2A4.c) */
 #pragma opt_propagation off
 
-/* WARNING: compiler-diff device, not original code: pool primer. fn_1_DF2A4 and the functions after it read their
- * literals through lbl_1_rodata_6780, so nothing in the TU creates retail's pool from 0xC0 to 0x110: the up vector
- * {0, 1, 0} fn_1_DF2A4 reads from 0xC0, then the literals of fn_1_DF2A4..fn_1_E1A00 in retail order. */
-#pragma section code_type ".fzgxpool"
-#pragma section code_type ".text"
-
 typedef struct DF2A4Mtx { f32 m[3][4]; } DF2A4Mtx;
 
 extern const f32 lbl_1_rodata_6780[];
@@ -1828,7 +1817,6 @@ void fn_1_DF6AC(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out_b, Vec3 *out_c, f32 scale_b
 /* fzgx:end fn_1_DF6AC */
 
 /* fzgx:begin fn_1_DFBBC */
-/* bg_for.c's literal pool up to 1.0f at 0x28, so -1.0f, 0.0f and 1.0f land at retail's offsets */
 
 
 /* local view of one physics object */
@@ -3168,38 +3156,7 @@ if (obj->unk_10[j] != -1) {
 
 /* fzgx:begin fn_1_E252C */
 
-struct fn_1_E252C_lbl_1_rodata_6780 {
-    u8 pad_0[0x28];
-    f32 unk_28;
-    u8 pad_2C[0x4];
-    f32 unk_30;
-    f32 unk_34;
-    f32 unk_38;
-    u8 pad_3C[0x44];
-    f64 unk_80;
-    u8 pad_88[0x48];
-    f32 unk_D0;
-    u8 pad_D4[0x30];
-    f32 unk_104;
-    u8 pad_108[0x4];
-    u32 unk_10C;
-    u32 unk_110;
-    u32 unk_114;
-    u32 unk_118;
-    u32 unk_11C;
-    u32 unk_120;
-    f32 unk_124;
-    f32 unk_128;
-    f32 unk_12C;
-    f32 unk_130;
-    f32 unk_134;
-    f32 unk_138;
-    f32 unk_13C;
-};
-
-
 void fn_1_E252C(u32 arg0, u32 arg1, PhysObj * arg2) {
-    const struct fn_1_E252C_lbl_1_rodata_6780 *p_lbl_1_rodata_6780;
     s16 v0;
     f32 unk_1;
     f32 v21;
@@ -3229,7 +3186,6 @@ void fn_1_E252C(u32 arg0, u32 arg1, PhysObj * arg2) {
     u32 t4;
     u32 t5;
     /* 2 instruction(s) not lifted: see the ??? markers */
-    p_lbl_1_rodata_6780 = (struct fn_1_E252C_lbl_1_rodata_6780 *)((f32 *)&lbl_1_rodata_6780);
     v0 = arg0;
     unk_1 = ((f32 *)loc_8.a)[arg2->unk_A];
     arg2->unk_84 = unk_1;
