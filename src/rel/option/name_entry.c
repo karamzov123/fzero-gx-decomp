@@ -3,29 +3,7 @@
 
 /* The name-entry screen of the option menu: the character pages, the letter tasks, the input and the draw task. */
 
-typedef struct FontDrawPacket FontDrawPacket;
-typedef struct FontVertex {
-    f32 x, y, z;
-} FontVertex;
-/* Packed RGBA transfers coexist with channel-level color operations. */
-union fn_4_Color { u32 word; u8 channels[4]; };
-struct FontDrawPacket {
-    u32 image;
-    f32 x, y, z;
-    f32 scale_x, scale_y;
-    f32 u0, v0, u1, v1;
-    s16 rotation_z, rotation_y;
-    f32 alpha;
-    u32 flags;
-    f32 depth;
-    union fn_4_Color color, color_add;
-    u32 format;
-    u16 width, height;
-    void *pixels;
-    FontDrawPacket *secondary;
-    void (*vertex_callback)(FontDrawPacket *packet, FontVertex *vertices);
-    u32 unk_54;
-};
+#include "font.h"
 
 /* lbl_4_bss_5680: the name-entry work area */
 typedef struct {
@@ -535,7 +513,7 @@ void fn_4_B528(NameEntryLine *line) {
         {
             MenuColor black = {0, 0, 0, 255};
             MenuColor white = {255, 255, 255, 255};
-            packet.color.word = fn_800081C8(black, white, 1.0f);
+            *(u32 *)&packet.color = fn_800081C8(black, white, 1.0f);
         }
         fn_1_4F734(&packet);
         mark = strstr(mark + 2, "\201\350");
@@ -853,9 +831,10 @@ return;
 struct NameEntryPacketWords {
     u32 words[22];
 };
-/* Colors use a packed word at the font boundary and signed byte channels internally. */
+
+/* Retail builds the add colour in signed byte channels (u8 channels reschedule the loads), then copies it as one word. */
 struct NameEntryColor {
-    s8 channels[4];
+    s8 r, g, b, a;
 };
 
 static inline f32 name_entry_pulse_scale(u8 c) {
@@ -975,10 +954,10 @@ void fn_4_C768(void) {
         {
             u32 v = lbl_4_bss_5680->unk_14;
             struct NameEntryColor tab_color = {0, 0, 0, 0};
-                        tab_color.channels[0] = ((v * 0x10) & 0xF0);
-            tab_color.channels[1] = ((v * 0x10) & 0xF0);
-            tab_color.channels[2] = ((v * 0x10) & 0xF0);
-            packet.color_add.word = *(u32 *)&tab_color;
+                        tab_color.r = ((v * 0x10) & 0xF0);
+            tab_color.g = ((v * 0x10) & 0xF0);
+            tab_color.b = ((v * 0x10) & 0xF0);
+            *(u32 *)packet.color_add = *(u32 *)&tab_color;
             temp_f0 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0;
             packet.scale_x = temp_f0;
@@ -989,10 +968,10 @@ void fn_4_C768(void) {
         {
             u32 v = lbl_4_bss_5680->unk_15;
             struct NameEntryColor left_color = {0, 0, 0, 0};
-                        left_color.channels[0] = ((v * 0x10) & 0xF0);
-            left_color.channels[1] = ((v * 0x10) & 0xF0);
-            left_color.channels[2] = ((v * 0x10) & 0xF0);
-            packet.color_add.word = *(u32 *)&left_color;
+                        left_color.r = ((v * 0x10) & 0xF0);
+            left_color.g = ((v * 0x10) & 0xF0);
+            left_color.b = ((v * 0x10) & 0xF0);
+            *(u32 *)packet.color_add = *(u32 *)&left_color;
             temp_f0_2 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0_2;
             packet.scale_x = temp_f0_2;
@@ -1007,10 +986,10 @@ void fn_4_C768(void) {
         {
             u32 v = lbl_4_bss_5680->unk_16;
             struct NameEntryColor right_color = {0, 0, 0, 0};
-                        right_color.channels[0] = ((v * 0x10) & 0xF0);
-            right_color.channels[1] = ((v * 0x10) & 0xF0);
-            right_color.channels[2] = ((v * 0x10) & 0xF0);
-            packet.color_add.word = *(u32 *)&right_color;
+                        right_color.r = ((v * 0x10) & 0xF0);
+            right_color.g = ((v * 0x10) & 0xF0);
+            right_color.b = ((v * 0x10) & 0xF0);
+            *(u32 *)packet.color_add = *(u32 *)&right_color;
             temp_f0_3 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0_3;
             packet.scale_x = temp_f0_3;
@@ -1021,10 +1000,10 @@ void fn_4_C768(void) {
         {
             u32 v = lbl_4_bss_5680->unk_17;
             struct NameEntryColor cursor_color = {0, 0, 0, 0};
-                        cursor_color.channels[0] = (u8)((v * 0x10) & 0xF0);
-            cursor_color.channels[1] = (u8)((v * 0x10) & 0xF0);
-            cursor_color.channels[2] = (u8)((v * 0x10) & 0xF0);
-            packet.color_add.word = *(u32 *)&cursor_color;
+                        cursor_color.r = (u8)((v * 0x10) & 0xF0);
+            cursor_color.g = (u8)((v * 0x10) & 0xF0);
+            cursor_color.b = (u8)((v * 0x10) & 0xF0);
+            *(u32 *)packet.color_add = *(u32 *)&cursor_color;
             temp_f0_4 = ((1.0) + v / (12.0));
             packet.scale_y = temp_f0_4;
             packet.scale_x = temp_f0_4;
