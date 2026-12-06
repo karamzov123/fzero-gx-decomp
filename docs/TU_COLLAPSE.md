@@ -3090,3 +3090,12 @@ retiring the `GFZJ01` regional fragments for `fn_1_A888.c`, `fn_1_AEB8.c`,
 `camera_update_transition.c`, and `fn_1_ABAC.c` (while keeping `GFZP01`
 coverage). All three regional builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each)
 and `fzgx lint` (0 findings) pass.
+
+### `bg_common.c` `fn_1_105BD8..fn_1_106084` collapse (-1 unit, -1 `mwcc_pool`, -1 primer)
+
+At `ad44f92c5`, removed the duplicate `.fzgxpool` literal-pool primer in
+`fn_1_106084` (`src/rel/main_rel/bg_common.c`) so it shares `fn_1_105CC8`'s
+identical `lbl_1_rodata_78D0` primer, collapsing `fn_1_105BD8.c..fn_1_106084.c`
+(2->1 on `GC/2.5`, -1 `mwcc_pool`, -1 `.fzgxpool` primer). All three regional
+builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings)
+pass.

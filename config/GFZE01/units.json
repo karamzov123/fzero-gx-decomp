@@ -14980,23 +14980,7 @@
     "source": "rel/main_rel/bg_common/fn_1_105BD8.c",
     "symbols": [
       "fn_1_105BD8",
-      "fn_1_105CC8"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/bg_common.c",
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_78D0"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/bg_common/fn_1_106084.c",
-    "symbols": [
+      "fn_1_105CC8",
       "fn_1_106084",
       "fn_1_1067A8",
       "fn_1_10688C",
@@ -15007,14 +14991,13 @@
       "GFZE01"
     ],
     "mw_version": "GC/2.5",
+    "extra_cflags": [],
     "tu": "rel/main_rel/bg_common.c",
     "pool": {
       "...rodata.0": "lbl_1_rodata_78D0",
       "...data.0": "lbl_1_data_3F188",
       "...bss.0": "lbl_1_bss_85280"
-    },
-    "collapsed": true,
-    "extra_cflags": []
+    }
   },
   {
     "module": "main_rel",
