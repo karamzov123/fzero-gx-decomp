@@ -127,7 +127,8 @@ dol/trk/gdev/main.c:
 
 dol/adx/adx_sje.c:
 	.text       start:0x80047864 end:0x8004A578 align:4
-	.rodata     start:0x80090980 end:0x80090990 align:4
+	.rodata     start:0x80090978 end:0x80090990 align:8
+	.data       start:0x8012B8F8 end:0x8012B900 align:8
 	.bss        start:0x8017B5A8 end:0x8017D6F8 align:4
 
 dol/SIBios.c:
@@ -1187,7 +1188,7 @@ dol/data/lbl_80090960.c:
 	.rodata     start:0x80090960 end:0x80090968 align:8
 
 dol/data/lbl_80090970.c:
-	.rodata     start:0x80090970 end:0x80090980 align:16
+	.rodata     start:0x80090970 end:0x80090978 align:16
 
 dol/data/lbl_80090A58.c:
 	.rodata     start:0x80090A58 end:0x80090A80 align:8
@@ -1499,8 +1500,6 @@ dol/data/lbl_801A7498.c:
 dol/data/lbl_801A74A0.c:
 	.sdata2     start:0x801A74A0 end:0x801A74A8 align:8
 
-dol/data/lbl_8012B8F8.c:
-	.data       start:0x8012B8F8 end:0x8012B900 align:8
 
 
 dol/data/TRK_saved_exceptionID.c:

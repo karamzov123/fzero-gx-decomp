@@ -19044,25 +19044,6 @@
     "unit_size": 16,
     "unit_start": 2148075888
   },
-  "main:lbl_80090978": {
-    "address": 2148075896,
-    "align": 8,
-    "declarations": [],
-    "definition": "const char lbl_80090978[7]",
-    "method": "string",
-    "module": "main",
-    "references": [],
-    "relocations": [],
-    "section": ".rodata",
-    "section_size": 15,
-    "sha256": "b6abacc40072535d73ae78fa2fcdfb21654974479dd048acd6d2145a2862bf5c",
-    "size": 7,
-    "source": "dol/data/lbl_80090970.c",
-    "symbol": "lbl_80090978",
-    "unit_align": 16,
-    "unit_size": 16,
-    "unit_start": 2148075888
-  },
   "main:lbl_80090990": {
     "address": 2148075920,
     "align": 16,
@@ -21796,70 +21777,6 @@
     "unit_align": 16,
     "unit_size": 8,
     "unit_start": 2148710128
-  },
-  "main:lbl_8012B8F8": {
-    "address": 2148710648,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "s32 lbl_8012B8F8",
-        "path": "src/dol/fn_8004A068.c"
-      }
-    ],
-    "definition": "s32 lbl_8012B8F8",
-    "method": "typed-data",
-    "module": "main",
-    "references": [
-      "fn_8004A068"
-    ],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 8,
-    "sha256": "6e90b5d2b8ce7b775b3f74bafd0a28d18344b287eff41d0cf938f18344ea8fa2",
-    "size": 4,
-    "source": "dol/data/lbl_8012B8F8.c",
-    "symbol": "lbl_8012B8F8",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 2148710648
-  },
-  "main:lbl_8012B8FC": {
-    "address": 2148710652,
-    "align": 4,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_8012B8FC[]",
-        "path": "src/dol/fn_80048340.c"
-      }
-    ],
-    "definition": "Data_lbl_8012B8FC lbl_8012B8FC",
-    "header": {
-      "path": "dol/data/lbl_8012B8FC.h",
-      "text": "#ifndef DATA_LBL_8012B8FC_H\n#define DATA_LBL_8012B8FC_H\n\n#include \"types.h\"\n\ntypedef struct {\n    u8 *at_0;\n} Data_lbl_8012B8FC;\nextern Data_lbl_8012B8FC lbl_8012B8FC;\n\n#endif\n"
-    },
-    "method": "relocated-table",
-    "module": "main",
-    "references": [
-      "fn_80048340"
-    ],
-    "relocations": [
-      {
-        "addend": 0,
-        "kind": 1,
-        "module": "main",
-        "offset": 0,
-        "symbol": "lbl_80090978"
-      }
-    ],
-    "section": ".data",
-    "section_size": 8,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/lbl_8012B8F8.c",
-    "symbol": "lbl_8012B8FC",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 2148710648
   },
   "main:lbl_8012D9B8": {
     "address": 2148719032,

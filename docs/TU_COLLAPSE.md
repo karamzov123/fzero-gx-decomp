@@ -3031,3 +3031,14 @@ records. Recorded the matching symbol extents in `config/GFZJ01/symbols.txt`
 and `config/GFZP01/symbols.txt` so all three regions build `mathutil.c` with
 its native `.data` tables. All three regional builds (GFZP01, GFZJ01, GFZE01;
 16/16 hashes each) and `fzgx lint` (0 findings) pass.
+
+### `adx_sje.c` owns its native `.data` and `"(c)CRI"` signature string
+
+At `0a8f647bd`, moved `lbl_8012B8F8` (`s32 = 4096`), `lbl_8012B8FC`
+(`const char *`), and its `"(c)CRI"` `.rodata` string (`0x80090978..0x80090980`)
+directly into `src/dol/adx/adx_sje.c`, retiring `dol/data/lbl_8012B8F8.c`,
+`include/dol/data/lbl_8012B8FC.h`, and their `state/dataimports/GFZE01.json`
+records, and trimming `dol/data/lbl_80090970.c` to `0x80090970..0x80090978`.
+Added matching symbol extents in `config/GFZJ01/symbols.txt` and
+`config/GFZP01/symbols.txt`. All three regional builds (GFZP01, GFZJ01, GFZE01;
+16/16 hashes each) and `fzgx lint` (0 findings) pass.
