@@ -2,6 +2,9 @@
 #define REL_INTERVIEW_INTERVIEW_H
 
 #include "types.h"
+#include "rel/interview/data/lbl_17_data_63D20.h"
+#include "rel/interview/data/lbl_17_data_63BD0.h"
+#include "rel/interview/data/lbl_17_data_63058.h"
 #include "rel/interview/data/lbl_17_data_63190.h"
 #include "rel/interview/globals.h"
 
@@ -68,36 +71,10 @@ typedef struct {
 extern Obj_17_bss_60 lbl_17_bss_60;
 
 // lbl_17_data_63BD0: .data size 0x150, 4 refs from interview.c
-typedef struct {
-    u8 pad_0[0xB0];
-    u32 unk_B0;  // 1 loads, 0 stores
-    u32 unk_B4;  // 1 loads, 0 stores
-    u32 unk_B8;  // 1 loads, 0 stores
-    u32 unk_BC;  // 1 loads, 0 stores
-    u32 unk_C0;  // 1 loads, 0 stores
-    u32 unk_C4;  // 1 loads, 0 stores
-    u32 unk_C8;  // 1 loads, 0 stores
-    u32 unk_CC;  // 1 loads, 0 stores
-    u32 unk_D0;  // 1 loads, 0 stores
-    u8 pad_D4[0x7C];
-} Obj_17_data_63BD0;
-extern Obj_17_data_63BD0 lbl_17_data_63BD0;
+extern Data_lbl_17_data_63BD0 lbl_17_data_63BD0;
 
 // lbl_17_data_63D20: .data size 0xFC, 4 refs from interview.c
-typedef struct {
-    u8 pad_0[0x80];
-    u32 unk_80;  // 1 loads, 0 stores
-    u32 unk_84;  // 1 loads, 0 stores
-    u32 unk_88;  // 1 loads, 0 stores
-    u32 unk_8C;  // 1 loads, 0 stores
-    u32 unk_90;  // 1 loads, 0 stores
-    u32 unk_94;  // 1 loads, 0 stores
-    u32 unk_98;  // 1 loads, 0 stores
-    u32 unk_9C;  // 1 loads, 0 stores
-    u32 unk_A0;  // 1 loads, 0 stores
-    u8 pad_A4[0x58];
-} Obj_17_data_63D20;
-extern Obj_17_data_63D20 lbl_17_data_63D20;
+extern Data_lbl_17_data_63D20 lbl_17_data_63D20;
 
 // lbl_17_bss_58: .bss size 0x8, 3 refs from interview.c
 extern u32 lbl_17_bss_58;
@@ -109,19 +86,7 @@ extern Data_lbl_17_data_63190 lbl_17_data_63190;
 extern s32 lbl_17_bss_54;
 
 // lbl_17_data_63058: .data size 0x44, 3 refs from interview.c
-typedef struct {
-    u8 pad_0[0x10];
-    u32 unk_10;  // 1 loads, 0 stores
-    u8 pad_14[0x14];
-    u32 unk_28;  // 1 loads, 0 stores
-    u8 pad_2C[0x4];
-    s32 unk_30;  // 5 loads, 0 stores
-    u8 pad_34[0x4];
-    u32 unk_38;  // 3 loads, 0 stores
-    s32 unk_3C;  // 2 loads, 0 stores
-    u8 pad_40[0x4];
-} Obj_17_data_63058;
-extern Obj_17_data_63058 lbl_17_data_63058;
+extern Data_lbl_17_data_63058 lbl_17_data_63058;
 
 // lbl_17_bss_14: .bss size 0x4, 3 refs from interview.c
 extern u32 lbl_17_bss_14;
