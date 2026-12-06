@@ -4036,7 +4036,11 @@
       "-fp_contract",
       "off"
     ],
-    "tu": "rel/interview/interview.c"
+    "tu": "rel/interview/interview.c",
+    "pool": {
+      "@5": "lbl_17_rodata_20",
+      "@49": "lbl_17_rodata_18"
+    }
   },
   {
     "module": "interview",
@@ -4228,7 +4232,8 @@
     "tu": "rel/interview/interview.c",
     "collapsed": true,
     "pool": {
-      "...bss.0": "lbl_17_bss_0"
+      "...bss.0": "lbl_17_bss_0",
+      "@21": "lbl_17_rodata_E0"
     },
     "extra_cflags": [
       "-fp_contract",
@@ -4268,7 +4273,9 @@
       "lbl_17_bss_34": "lbl_17_bss_34",
       "lbl_17_bss_54": "lbl_17_bss_54",
       "lbl_17_bss_58": "lbl_17_bss_58",
-      "lbl_17_bss_60": "lbl_17_bss_60"
+      "lbl_17_bss_60": "lbl_17_bss_60",
+      "@16": "lbl_17_rodata_3C",
+      "@17": "lbl_17_rodata_24"
     }
   },
   {
@@ -4630,7 +4637,8 @@
       "@36": "lbl_17_bss_0+0x24C",
       "@37": "lbl_17_bss_0+0x250",
       "@38": "lbl_17_bss_0+0x254",
-      "@39": "lbl_17_bss_0+0x258"
+      "@39": "lbl_17_bss_0+0x258",
+      "@50": "lbl_17_rodata_1C"
     },
     "collapsed": true,
     "extra_cflags": [
@@ -4654,7 +4662,10 @@
       "-fp_contract",
       "off"
     ],
-    "tu": "rel/interview/interview.c"
+    "tu": "rel/interview/interview.c",
+    "pool": {
+      "@11": "lbl_17_rodata_1C"
+    }
   },
   {
     "module": "interview",
@@ -4668,7 +4679,10 @@
       "-fp_contract",
       "off"
     ],
-    "tu": "rel/interview/interview.c"
+    "tu": "rel/interview/interview.c",
+    "pool": {
+      "@17": "lbl_17_rodata_20"
+    }
   },
   {
     "module": "interview",
@@ -4682,7 +4696,10 @@
       "-fp_contract",
       "off"
     ],
-    "tu": "rel/interview/interview.c"
+    "tu": "rel/interview/interview.c",
+    "pool": {
+      "@15": "lbl_17_rodata_1C"
+    }
   },
   {
     "module": "interview",
@@ -4703,7 +4720,8 @@
     "tu": "rel/interview/interview.c",
     "pool": {
       "fzgx_obj_lbl_17_bss_D8": "lbl_17_bss_D8",
-      "...data.0": "lbl_17_data_0"
+      "...data.0": "lbl_17_data_0",
+      "@11": "lbl_17_rodata_1C"
     }
   },
   {
@@ -4843,7 +4861,8 @@
       "fzgx_obj_lbl_17_bss_58": "lbl_17_bss_58",
       "lbl_17_bss_58__fzgx_offset_4": "lbl_17_bss_58+0x4",
       "lbl_17_bss_58__fzgx_offset_6": "lbl_17_bss_58+0x6",
-      "fzgx_obj_lbl_17_bss_60": "lbl_17_bss_60"
+      "fzgx_obj_lbl_17_bss_60": "lbl_17_bss_60",
+      "@80": "lbl_17_rodata_20"
     }
   },
   {
