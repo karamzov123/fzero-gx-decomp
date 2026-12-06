@@ -1392,6 +1392,8 @@ void fn_1_12B5B4(s16 arg0, s16 arg1)
 
 /* fzgx:begin fn_1_12B664 noprologue */
 #include "types.h"
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/archive.h"
 
@@ -1492,7 +1494,6 @@ typedef struct {
     u16 unk_12;
 } Pad_12B664;
 
-#define PAD(i) (*(Obj_1_bss_9F8 *)((u8 *)&lbl_1_bss_9F8.unk_0 + (u32)(s32)(i) * 0x14))
 #define WRAP(v) ((v) > 3 ? 0 : ((v) < 0 ? 3 : (v)))
 
 typedef struct lbl_1_bss_8B3A0_t {
@@ -1547,7 +1548,7 @@ void fn_1_12B664(s16 idx, Menu_12B664 *obj, Slot_12B664 *slots)
                 sel = i;
             }
         }
-        buttons = &lbl_1_bss_9F8.unk_0;
+        buttons = &lbl_1_bss_9F8[0].held.buttons;
         buttons += (s32)idx * 10;
         if ((*(buttons += 5) >> 4) & 1) {
             t = sel + 1;
@@ -1566,7 +1567,7 @@ void fn_1_12B664(s16 idx, Menu_12B664 *obj, Slot_12B664 *slots)
             }
         }
         old = sel;
-        buttons = &lbl_1_bss_9F8.unk_0;
+        buttons = &lbl_1_bss_9F8[0].held.buttons;
         buttons += (s32)idx * 10;
         if ((*(buttons += 9) >> 8) & 1) {
             t = sel + 1;
@@ -1647,6 +1648,8 @@ void fn_1_12B664(s16 idx, Menu_12B664 *obj, Slot_12B664 *slots)
 /* fzgx:begin fn_1_12BB18 noprologue */
 #include "ppc_intrinsics.h"
 #include "types.h"
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 #include "types.h"
 #include "types.h"
 #include "types.h"
@@ -1749,19 +1752,6 @@ typedef struct {
 } Obj_1_bss_8B3A0;
 extern Obj_1_bss_8B3A0 lbl_1_bss_8B3A0;
 
-// lbl_1_bss_9F8: .bss size 0x50, referenced by 67 functions, shape {'object': 304}
-typedef struct {
-    u16 unk_0;  // 25 loads, 0 stores
-    u16 unk_2;  // 35 loads, 0 stores
-    u8 pad_4[0x4];
-    u16 unk_8;  // 108 loads, 0 stores
-    u16 unk_A;  // 22 loads, 0 stores
-    u8 pad_C[0x4];
-    u16 unk_10;  // 56 loads, 0 stores
-    u16 unk_12;  // 53 loads, 0 stores
-    u8 pad_14[0x3C];
-} Obj_1_bss_9F8;
-extern Obj_1_bss_9F8 lbl_1_bss_9F8;
 
 #endif  // REL_MAIN_REL_GLOBALS_H
 #ifndef REL_MAIN_REL_ARCHIVE_H
@@ -4041,6 +4031,8 @@ void fn_1_12F30C(void *arg0, Fn1_12F30CState *state) {
 /* fzgx:end fn_1_12F30C */
 
 /* fzgx:begin fn_1_12F358 noprologue */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 extern u8 lbl_1_data_2B0D4[112];
 extern u8 fn_1_F8CF0(s32);
 extern void fn_1_A2D84(u32);
@@ -4050,12 +4042,6 @@ struct fn_1_12F358_state {
     u8 unk_9E;
     u8 tail_9F[0xAD];
 };
-struct fn_1_12F358_entry {
-    u8 pad_0[8];
-    u16 unk_8;
-    u8 pad_A[0xA];
-};
-
 
 u32 fzgx_obj_lbl_1_bss_8B2E0[48];
 struct fn_1_12F358_state fzgx_obj_lbl_1_bss_8B3A0;
@@ -4079,9 +4065,9 @@ __declspec(section ".fzgxpool") static void prime_native_selection_bss(void) {
 }
 #pragma section code_type ".text"
 static inline u32 fn_1_12F358_flags(struct fn_1_12F358_state *state) {
-    struct fn_1_12F358_entry *inputs = (void *)&lbl_1_bss_9F8;
+    GamePad *inputs = lbl_1_bss_9F8;
     u32 index = state->unk_9E;
-    return (inputs[index].unk_8 >> 4) & 1;
+    return (inputs[index].pressed.buttons >> 4) & 1;
 }
 
 void fn_1_12F358(u16 arg0) {

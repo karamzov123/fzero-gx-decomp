@@ -60,18 +60,6 @@ typedef struct Cursor {
     u8 result;
 } Cursor;
 
-/* one pad's button words */
-typedef struct PadInput {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[4];
-    u16 unk_8;
-    u16 unk_A;
-    u8 pad_C[4];
-    u16 unk_10;
-    u16 unk_12;
-} PadInput;
-
 typedef struct Arg0 {
     u8 pad_0[4];
     f32 unk_4;
@@ -95,7 +83,7 @@ extern void fn_80008BEC(void *, u32, u32);
 extern void fn_1_46B4(u32, u32, char *, int);
 extern u32 lbl_801A6410;
 extern u32 lbl_801A66A0;
-extern PadInput lbl_1_bss_9F8[4];
+extern GamePad lbl_1_bss_9F8[4];
 extern StickInput lbl_1_bss_BF0[];
 extern u8 lbl_1_rodata_26F8[];
 extern u8 fn_3_19C94(void);
@@ -191,7 +179,7 @@ void fn_3_156D0(void) {
             fn_3_169B8();
         else
             obj->unk_1C = fn_3_19C94();
-        if ((lbl_1_bss_9F8[(state = &lbl_3_bss_A23EC)->unk_12].unk_8 >> 8 & 1) && (lbl_3_bss_A23EC.unk_C & 0x40000000)) {
+        if ((lbl_1_bss_9F8[(state = &lbl_3_bss_A23EC)->unk_12].pressed.buttons >> 8 & 1) && (lbl_3_bss_A23EC.unk_C & 0x40000000)) {
             obj = fn_3_14074();
             saved = obj->unk_20;
             obj->unk_20 = BUF;
@@ -202,7 +190,7 @@ void fn_3_156D0(void) {
             return;
         }
         /* Sample the controller index again for the held-button state. */
-        if (((lbl_1_bss_9F8[state->unk_12].unk_0 >> 8) & 1) && (lbl_3_bss_A23EC.unk_C & 0x80000000)) {
+        if (((lbl_1_bss_9F8[state->unk_12].held.buttons >> 8) & 1) && (lbl_3_bss_A23EC.unk_C & 0x80000000)) {
             switch (obj->unk_1C) {
             case 1:
                 obj->unk_8 = fn_3_17820();
@@ -228,7 +216,7 @@ void fn_3_156D0(void) {
                 return;
             }
         }
-        if (BIT(unk_8, 8) && (lbl_3_bss_A23EC.unk_C & 0x80000000)) {
+        if (BIT(pressed.buttons, 8) && (lbl_3_bss_A23EC.unk_C & 0x80000000)) {
             obj->unk_8 = fn_3_17820();
             switch (obj->unk_1C) {
             case 2:
@@ -251,19 +239,19 @@ void fn_3_156D0(void) {
             }
         }
         if (obj->unk_1C == 9) {
-            if ((INPUT(unk_8) & 1) || (INPUT(unk_A) & 1)) obj->unk_4 |= 0x20000000;
-            if (BIT(unk_8, 1) || BIT(unk_A, 1)) obj->unk_4 |= 0x10000000;
+            if ((INPUT(pressed.buttons) & 1) || (INPUT(pressed.analog) & 1)) obj->unk_4 |= 0x20000000;
+            if (BIT(pressed.buttons, 1) || BIT(pressed.analog, 1)) obj->unk_4 |= 0x10000000;
             CALL(fn_3_19C94());
         }
         if (obj->unk_1C == 10) {
-            if ((INPUT(unk_8) & 1) || (INPUT(unk_A) & 1)) obj->unk_4 |= 0x20000000;
-            if (BIT(unk_8, 1) || BIT(unk_A, 1)) obj->unk_4 |= 0x10000000;
-            if (BIT(unk_8, 3) || BIT(unk_A, 3)) obj->unk_4 |= 0x80000000;
-            if (BIT(unk_8, 2) || BIT(unk_A, 2)) obj->unk_4 |= 0x40000000;
+            if ((INPUT(pressed.buttons) & 1) || (INPUT(pressed.analog) & 1)) obj->unk_4 |= 0x20000000;
+            if (BIT(pressed.buttons, 1) || BIT(pressed.analog, 1)) obj->unk_4 |= 0x10000000;
+            if (BIT(pressed.buttons, 3) || BIT(pressed.analog, 3)) obj->unk_4 |= 0x80000000;
+            if (BIT(pressed.buttons, 2) || BIT(pressed.analog, 2)) obj->unk_4 |= 0x40000000;
             CALL(fn_3_19C94());
         }
     }
-    if ((lbl_1_bss_9F8[(state = &lbl_3_bss_A23EC)->unk_12].unk_8 >> 10 & 1)) {
+    if ((lbl_1_bss_9F8[(state = &lbl_3_bss_A23EC)->unk_12].pressed.buttons >> 10 & 1)) {
         color = fn_3_19F7C(obj->unk_20, obj->unk_10, obj->unk_12);
         obj->unk_8 = color;
         if (((u8 *)&color)[3]) {
@@ -300,7 +288,7 @@ void fn_3_156D0(void) {
         obj->unk_20 = saved;
         break;
     }
-    if (BIT(unk_8, 9)) {
+    if (BIT(pressed.buttons, 9)) {
         fn_1_A2D84(0xA9150500);
         switch (obj->unk_1C) {
         case 3: case 4: case 5: case 7: case 8:
@@ -580,7 +568,7 @@ void fn_3_1683C(Arg0 *arg0, s16 off, s16 size) {
  * Accepted shortcut: PAD_BIT (the __rlwinm pad accessor of game/pad.h). Retail re-reads the port byte at each
  * button test and keeps the pad field on the base (`addi 16; lhzx`); plain `(w >> n) & 1` tests merge the reads
  * (the port needed a forced re-read), PAD_BIT matches with plain reads. */
-#define BUTTON(p, n) PAD_BIT(lbl_1_bss_9F8[p].unk_10, n)
+#define BUTTON(p, n) PAD_BIT(lbl_1_bss_9F8[p].repeat.buttons, n)
 #define CLAMP_POS(v) ((v) < 1 ? 1 : ((v) > 62 ? 62 : (v)))
 
 void fn_3_169B8(void)

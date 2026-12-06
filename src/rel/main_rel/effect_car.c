@@ -12,6 +12,9 @@
 #include "game/main_rel/effect_particle.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_lc.h"
+#include "mathutil_vec_dot_prod.h"
+#include "mathutil_vec_distance_sq.h"
+#include "mathutil.h"
 
 typedef Vec3 Fn183D28Vec3;
 
@@ -965,21 +968,12 @@ typedef struct Effect694A4 {
     u32 mtx[12];
 } Effect694A4;
 
-static inline f32 dot694A4(f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz) {
-    f32 v = ax * bx;
-    v = __fmadds(ay, by, v);
-    v = __fmadds(az, bz, v);
-    return v;
-}
-
 static inline f32 clamp694A4(f32 x, f32 lo, f32 hi) {
     return x < lo ? lo : x > hi ? hi : x;
 }
 
 /* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 370 disassembly lines (effect_car/fn_1_680F8.c) */
 #pragma fp_contract off
-/* WARNING: compiler-diff device, not original code: opt_lifetimes off; removal changes 46 disassembly lines (effect_car/fn_1_680F8.c) */
-#pragma opt_lifetimes off
 void fn_1_694A4(s32 id, Vec694A4 *pos, Vec694A4 *up, f32 scale) {
     static const Vec694A4 zero = { 0.0f, 0.0f, 0.0f };
     Effect694A4 effect;
@@ -1031,28 +1025,22 @@ void fn_1_694A4(s32 id, Vec694A4 *pos, Vec694A4 *up, f32 scale) {
         t->y = vel.y * s;
         t->z = vel.z * s;
     }
-    spread = 0.1f * lbl_8006D0B4(dot694A4(vel.x, vel.y, vel.z, vel.x, vel.y, vel.z));
+    spread = 0.1f * lbl_8006D0B4(mathutil_sum_of_sq_3(vel.x, vel.y, vel.z));
     effect.tangent.x += spread * (fn_1_584AC() / 32767.0f - 0.5f);
     effect.tangent.y += spread * (fn_1_584AC() / 32767.0f - 0.5f);
     effect.tangent.z += spread * (fn_1_584AC() / 32767.0f - 0.5f);
     {
-        f32 tz, nz, ny, nx, ty, tx, d;
-        tx = effect.tangent.x;
-        ty = effect.tangent.y;
-        tz = effect.tangent.z;
-        d = tx * (nx = normal.x);
-        d = __fmadds(ty, ny = normal.y, d);
-        d = __fmadds(tz, nz = normal.z, d);
+        f32 d = mathutil_vec_dot_prod((Vec3 *)&effect.tangent, (Vec3 *)&normal);
         d = 23.0f - d;
-        effect.tangent.x = tx + d * nx;
-        effect.tangent.y = ty + d * ny;
-        effect.tangent.z = tz + d * nz;
+        effect.tangent.x = effect.tangent.x + d * normal.x;
+        effect.tangent.y = effect.tangent.y + d * normal.y;
+        effect.tangent.z = effect.tangent.z + d * normal.z;
     }
     effect.position = carPos;
     effect.velocity.x = 1.5f * vel.x;
     effect.velocity.y = 1.5f * vel.y;
     effect.velocity.z = 1.5f * vel.z;
-    spread = 2.0 * lbl_8006D0B4(dot694A4(effect.velocity.x, effect.velocity.y, effect.velocity.z, effect.velocity.x, effect.velocity.y, effect.velocity.z));
+    spread = 2.0 * lbl_8006D0B4(mathutil_sum_of_sq_3(effect.velocity.x, effect.velocity.y, effect.velocity.z));
     effect.velocity.x += spread * (fn_1_584AC() / 32767.0f - 0.5f);
     effect.velocity.y += spread * (fn_1_584AC() / 32767.0f - 0.5f);
     effect.velocity.z += spread * (fn_1_584AC() / 32767.0f - 0.5f);
@@ -1096,7 +1084,6 @@ void fn_1_694A4(s32 id, Vec694A4 *pos, Vec694A4 *up, f32 scale) {
         }
     }
 }
-#pragma opt_lifetimes reset
 #pragma fp_contract reset
 typedef struct fn_1_69BBC_EffectCar {
     u8 pad_00[0x1a];
@@ -1137,22 +1124,8 @@ typedef struct Effect69BCC {
     u32 mtx[12];
 } Effect69BCC;
 
-static inline f32 dot69BCC(f32 x, f32 y, f32 z) {
-    f32 v = x * x;
-    v = __fmadds(y, y, v);
-    v = __fmadds(z, z, v);
-    return v;
-}
-
-static inline f32 dist69BCC(const Vec69BCC *a, const Vec69BCC *b) {
-    f32 x, y, z;
-    x = a->x;
-    y = a->y;
-    z = a->z;
-    x -= b->x;
-    y -= b->y;
-    z -= b->z;
-    return lbl_8006D0B4(dot69BCC(x, y, z));
+static inline f32 dist69BCC(Vec69BCC *a, Vec69BCC *b) {
+    return lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)a, (Vec3 *)b));
 }
 
 static inline f32 camDist69BCC(Vec69BCC *pos) {
@@ -1170,43 +1143,22 @@ static inline f32 camDist69BCC(Vec69BCC *pos) {
     return d;
 }
 
-static inline void reject69BCC(Vec69BCC *t, const Vec69BCC *n) {
-    f32 proj;
-    f32 x = t->x;
-    f32 y = t->y;
-    f32 z = t->z;
-    f32 d;
-    proj = x * n->x;
-    proj = __fmadds(y, n->y, proj);
-    proj = __fmadds(z, n->z, proj);
-    d = -proj;
-    t->x = x + d * n->x;
-    t->y = y + d * n->y;
-    t->z = z + d * n->z;
+static inline void reject69BCC(Vec69BCC *t, Vec69BCC *n) {
+    f32 d = -mathutil_vec_dot_prod((Vec3 *)t, (Vec3 *)n);
+    t->x = t->x + d * n->x;
+    t->y = t->y + d * n->y;
+    t->z = t->z + d * n->z;
 }
 
-static inline void rejectl69BCC(Vec69BCC *t, const Vec69BCC *n) {
-    f32 proj;
-    f32 x = t->x;
-    f32 y = t->y;
-    f32 nx = n->x;
-    f32 ny = n->y;
-    f32 z = t->z;
-    f32 nz = n->z;
-    f32 d;
-    proj = x * nx;
-    proj = __fmadds(y, ny, proj);
-    proj = __fmadds(z, nz, proj);
-    d = -proj;
-    t->x = x + d * nx;
-    t->y = y + d * ny;
-    t->z = z + d * nz;
+static inline void rejectl69BCC(Vec69BCC *t, Vec69BCC *n) {
+    f32 d = -mathutil_vec_dot_prod((Vec3 *)t, (Vec3 *)n);
+    t->x = t->x + d * n->x;
+    t->y = t->y + d * n->y;
+    t->z = t->z + d * n->z;
 }
 
 /* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 369 disassembly lines (effect_car/fn_1_680F8.c) */
 #pragma fp_contract off
-/* WARNING: compiler-diff device, not original code: opt_lifetimes off; removal changes 291 disassembly lines (effect_car/fn_1_680F8.c) */
-#pragma opt_lifetimes off
 void fn_1_69BCC(Effect69BCC *effect) {
     Effect69BCC spark;
     Effect69BCC glow;
@@ -1244,7 +1196,7 @@ void fn_1_69BCC(Effect69BCC *effect) {
     delta.x = effect->offset.x - prev.x;
     delta.y = effect->offset.y - prev.y;
     delta.z = effect->offset.z - prev.z;
-    speed = lbl_8006D0B4(dot69BCC(delta.x, delta.y, delta.z));
+    speed = lbl_8006D0B4(mathutil_sum_of_sq_3(delta.x, delta.y, delta.z));
 
     if (effect->state & 1) {
         s32 stop = 0;
@@ -1323,7 +1275,7 @@ void fn_1_69BCC(Effect69BCC *effect) {
             spark.velocity.x = 1.5f * delta.x;
             spark.velocity.y = 1.5f * delta.y;
             spark.velocity.z = 1.5f * delta.z;
-            spread = lbl_8006D0B4(dot69BCC(spark.velocity.x, spark.velocity.y, spark.velocity.z));
+            spread = lbl_8006D0B4(mathutil_sum_of_sq_3(spark.velocity.x, spark.velocity.y, spark.velocity.z));
             spark.velocity.x += spread * (fn_1_584AC() / 32767.0f - 0.5f);
             spark.velocity.y += spread * (fn_1_584AC() / 32767.0f - 0.5f);
             spark.velocity.z += spread * (fn_1_584AC() / 32767.0f - 0.5f);
@@ -1390,7 +1342,6 @@ void fn_1_69BCC(Effect69BCC *effect) {
         trail.tangent = delta;
     }
 }
-#pragma opt_lifetimes reset
 #pragma fp_contract reset
 typedef struct VecA7 {
     f32 x, y, z;

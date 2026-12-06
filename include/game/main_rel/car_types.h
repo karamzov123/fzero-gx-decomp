@@ -156,14 +156,16 @@ typedef struct CarBody {
     u32 unk_0;
     s16 index;
     s16 unk_6;
-    u8 pad_8[0x2C];
+    f32 mass;
+    u8 pad_C[0x28];
     f32 unk_34;
     f32 unk_38;
     char name[0x20];
     u8 pad_5C[0x20];
     Vec3 pos;
     Vec3 unk_88;
-    u8 pad_94[0x10];
+    Vec3 vel;
+    u8 pad_A0[0x4];
     f32 unk_A4;
     u8 pad_A8[0x44];
     f32 unk_EC[3][4];

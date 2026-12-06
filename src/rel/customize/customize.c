@@ -739,13 +739,6 @@ void fn_3_AE74(void) {
 #include "game/pad.h"
 
 
-typedef struct {
-    u8 pad_0[0x8];
-    u16 hold;    /* 0x08 */
-    u8 pad_A[0x6];
-    u16 trig;    /* 0x10 */
-    u16 rept;    /* 0x12 */
-} fn_3_B270_Pad;
 
 typedef struct {
     u32 unk_0;
@@ -770,7 +763,7 @@ typedef struct {
 } fn_3_B270_lbl_1_bss_7F0C0;
 
 extern s16 lbl_3_data_C4;
-extern fn_3_B270_Pad lbl_1_bss_9F8[];
+extern GamePad lbl_1_bss_9F8[4];
 extern fn_3_B270_lbl_1_bss_7F0C0 lbl_1_bss_7F0C0;
 
 extern u32 fn_1_8D5F0(s16);
@@ -812,16 +805,16 @@ s16 fn_3_B270(void) {
         }
     }
 
-    if (PAD_BIT(lbl_1_bss_9F8[port].trig, 3) || PAD_BIT(lbl_1_bss_9F8[port].rept, 3)) {
+    if (PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 3)) {
         dx = -1;
     }
-    if (PAD_BIT(lbl_1_bss_9F8[port].trig, 2) || PAD_BIT(lbl_1_bss_9F8[port].rept, 2)) {
+    if (PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 2)) {
         dx++;
     }
-    if (PAD_BIT(lbl_1_bss_9F8[port].trig, 0) || PAD_BIT(lbl_1_bss_9F8[port].rept, 0)) {
+    if (PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 0)) {
         dy = -1;
     }
-    if (PAD_BIT(lbl_1_bss_9F8[port].trig, 1) || PAD_BIT(lbl_1_bss_9F8[port].rept, 1)) {
+    if (PAD_BIT(lbl_1_bss_9F8[port].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[port].repeat.analog, 1)) {
         dy++;
     }
 
@@ -849,7 +842,7 @@ s16 fn_3_B270(void) {
         fzgx_obj_lbl_3_bss_20.unk_C4 -= dx;
     }
 
-    if ((lbl_1_bss_9F8[port].hold >> 8) & 1) {
+    if ((lbl_1_bss_9F8[port].pressed.buttons >> 8) & 1) {
         id = lbl_3_data_C4;
         cost = fn_1_8D640(id);
         if (fn_1_F7EDC(id) != 0 && fn_1_F7BE4(id) == 0 &&
@@ -866,7 +859,7 @@ s16 fn_3_B270(void) {
         }
     }
 
-    if ((lbl_1_bss_9F8[port].hold >> 9) & 1) {
+    if ((lbl_1_bss_9F8[port].pressed.buttons >> 9) & 1) {
         fn_1_A2D84(0xA9010200);
         return -1;
     }
@@ -924,14 +917,10 @@ struct Sig_fn_80071718_fn_80071718_Arg0 {
 struct fn_3_B6E4_lbl_3_data_11D4 {
     u32 unk_0;
 };
-struct fn_3_B6E4_lbl_3_bss_20854 {
-    u32 unk_0;
-};
 
 
 
 
-extern struct fn_3_B6E4_lbl_3_bss_20854 lbl_3_bss_20854;
 extern struct fn_3_B6E4_lbl_3_data_11D4 lbl_3_data_11D4;
 
 
@@ -951,7 +940,7 @@ extern void fn_80071718(u32);
 static inline void fn_3_B6E4_each(void) {
     s16 i;
     for (i = 0; i < 41; i++) {
-        fn_1_7F934((Sig_fn_1_A7728_FnA7728Object *)(lbl_3_bss_20854.unk_0 + i * 1088));
+        fn_1_7F934((Sig_fn_1_A7728_FnA7728Object *)((u8 *)lbl_3_bss_20854.unk_0 + i * 1088));
     }
 }
 

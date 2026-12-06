@@ -1,4 +1,6 @@
 #include "types.h"
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 #include "ppc_intrinsics.h"
 #include "lc_mtx.h"
 #include "rel/main_rel/globals.h"
@@ -866,7 +868,7 @@ void fn_1_C42F4(Machine *cars) {
     lbl_1_bss_7AC92 = fn_1_8C3FC();
     lbl_1_bss_7AC94 = fn_1_8C40C();
     lbl_1_bss_7AC98 = fn_1_8C44C();
-    if (fn_1_8DB94() != 0 && ((*(u16 *)((u8 *)&lbl_1_bss_9F8 + 0x1C) >> 8) & 1)) {
+    if (fn_1_8DB94() != 0 && ((lbl_1_bss_9F8[1].pressed.buttons >> 8) & 1)) {
         sprintf(path, "line%02d.bin", lbl_1_bss_7AC64.unk_1);
         file = fopen(path, "wb");
         if (file != NULL) {

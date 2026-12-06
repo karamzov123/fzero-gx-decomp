@@ -53,29 +53,8 @@ typedef struct {
     u8 pad40[0x18];
 } Packet16E14;
 
-typedef struct fn_3_18960_FontVertex {
-f32 x, y, z;
-} fn_3_18960_FontVertex;
 
-typedef struct fn_3_18960_FontDrawPacket fn_3_18960_FontDrawPacket;
 
-struct fn_3_18960_FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-fn_3_18960_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_3_18960_FontDrawPacket* packet, fn_3_18960_FontVertex* vertices);
-u32 unk_54;
-};
 
 typedef unsigned long fn_3_1BF08_u32;
 
@@ -87,29 +66,8 @@ typedef unsigned char fn_3_1BF08_u8;
 
 typedef unsigned short fn_3_1BF08_u16;
 
-typedef struct fn_3_1BF08_FontVertex {
-fn_3_1BF08_f32 x, y, z;
-} fn_3_1BF08_FontVertex;
 
-typedef struct fn_3_1BF08_FontDrawPacket fn_3_1BF08_FontDrawPacket;
 
-struct fn_3_1BF08_FontDrawPacket {
-fn_3_1BF08_u32 image;
-fn_3_1BF08_f32 x, y, z;
-fn_3_1BF08_f32 scale_x, scale_y;
-fn_3_1BF08_f32 u0, v0, u1, v1;
-fn_3_1BF08_s16 rotation_z, rotation_y;
-fn_3_1BF08_f32 alpha;
-fn_3_1BF08_u32 flags;
-fn_3_1BF08_f32 depth;
-fn_3_1BF08_u8 color[4], color_add[4];
-fn_3_1BF08_u32 format;
-fn_3_1BF08_u16 width, height;
-void* pixels;
-fn_3_1BF08_FontDrawPacket* secondary;
-void (*vertex_callback)(fn_3_1BF08_FontDrawPacket* packet, fn_3_1BF08_FontVertex* vertices);
-fn_3_1BF08_u32 unk_54;
-};
 
 typedef struct {
     u8 r, g, b, a;
@@ -329,7 +287,7 @@ extern s32 fn_3_1EFE4(void);
 extern u32 lbl_801A66C0[1];
 extern void fn_3_2A2F8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4);
 extern void fn_3_7A08(s16 *arg0, s16 *arg1, int arg2);
-extern void fn_3_225F8(s32 arg0, s32 arg1, s32 arg2);
+extern void fn_3_225F8(s16 arg0, s16 arg1, s16 arg2);
 extern void fn_1_54278(u32 arg0, u32 arg1);
 extern void fn_1_5428C(f32 value);
 extern void fn_1_53BD8(u8 *color, f32 a, f32 b, f32 c, f32 d, f32 e);
@@ -563,6 +521,7 @@ void fn_3_18614(void) {
 typedef signed char s8;
 typedef signed short s16;
 #include "types.h"
+#include "font.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -643,34 +602,6 @@ u16 unk_C; /* 6 loads, 4 stores */
 u8 pad_E[0x112];
 } Obj_3_data_3618;
 
-typedef struct FontDrawPacket FontDrawPacket;
-typedef struct FontVertex {
-f32 x, y, z;
-} FontVertex;
-struct FontDrawPacket {
-u32 image;
-f32 x, y, z;
-f32 scale_x, scale_y;
-f32 u0, v0, u1, v1;
-s16 rotation_z, rotation_y;
-f32 alpha;
-u32 flags;
-f32 depth;
-u8 color[4], color_add[4];
-u32 format;
-u16 width, height;
-void* pixels;
-FontDrawPacket* secondary;
-void (*vertex_callback)(FontDrawPacket* packet, FontVertex* vertices);
-u32 unk_54;
-};
-void fn_1_4A0D8(const char* text);
-void fn_1_4AE0C(const char* format, ...);
-int fn_1_4F734(FontDrawPacket* packet);
-void fn_1_4EDAC(FontDrawPacket* packet, f32 width, f32 height);
-void fn_1_51678(FontDrawPacket* packet, u32 image, s16 x, s16 y, s16 width, s16 height);
-void fn_1_517EC(FontDrawPacket* packet, s16 x, s16 y, s16 width, s16 height,
-s16 texture_width, s16 texture_height);
 extern const FontDrawPacket lbl_1_rodata_26F8;
 extern int fn_1_4F734(FontDrawPacket *);
 extern void fn_1_49410(void);
@@ -905,7 +836,7 @@ if (state->unk_F == index) fade_add(&((Tool *)fzgx_pool_data_lbl_3_data_3618)[in
 else fade_add(&((Tool *)fzgx_pool_data_lbl_3_data_3618)[index].fade, -1);
 fadePtr = &((Tool *)fzgx_pool_data_lbl_3_data_3618)[index].fade;
 p.alpha = 0.5f + (f32)*fadePtr / 80.0f;
-((u8 *)&p.color)[0] = 255; ((u8 *)&p.color)[1] = 255; ((u8 *)&p.color)[2] = 255; ((u8 *)&p.color)[3] = 255;
+p.color.r = 255; p.color.g = 255; p.color.b = 255; p.color.a = 255;
 p.flags = 10; fn_1_4F734(&p) ;
 p = lbl_1_rodata_26F8 ;
 p.image = tool->image2; p.x = x; p.y = y; p.z = 80.0f;
@@ -917,7 +848,7 @@ p.alpha = 0.5f + (f32)*fadePtr / 80.0f;
 if (state->unk_F == fullindex) p.alpha = (s16)arg0 / 15.0f;
 else p.alpha = (s16)arg0 / 30.0f;
 }
-((u8 *)&p.color)[0] = 0; ((u8 *)&p.color)[1] = 255; ((u8 *)&p.color)[2] = 255; ((u8 *)&p.color)[3] = 255; p.flags = 10; fn_1_4F734(&p) ;
+p.color.r = 0; p.color.g = 255; p.color.b = 255; p.color.a = 255; p.flags = 10; fn_1_4F734(&p) ;
 }
 }
 }
@@ -2265,7 +2196,7 @@ struct fn_3_1D338_sprite {
     f32 unk2C;
     u32 unk30;
     u8 pad34[4];
-    u8 color[4];
+    GXColor color;
     u8 pad3C[0x14];
     void (*draw)(void *, void *);
     u8 pad54[4];
@@ -2601,6 +2532,7 @@ void fn_3_1BA20(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 *arg5) {
         }
     }
 }
+#pragma opt_propagation reset
 /* fzgx:end fn_3_1BA20 */
 
 /* fzgx:begin fn_3_1BF08 */

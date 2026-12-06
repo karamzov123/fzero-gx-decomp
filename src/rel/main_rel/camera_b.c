@@ -498,7 +498,7 @@ const f64 fzgx_pool_fzgx_camera_half[1] = {0.5};
 /* look point: matrix A applied to (0, 0, -10) */
 #define camera_update_look(cam) { \
     /* Read the scale before the locked-cache matrix column. */ \
-    dist = *(volatile f32 *)fzgx_pool_fzgx_camera_distance; \
+    dist = *(f32 *)fzgx_pool_fzgx_camera_distance; \
     /* Preserve locked-cache matrix access order. */ \
     x = mathutilDataV->mtxA[0][2]; \
     x = x * dist + mathutilData->mtxA[0][3]; \
@@ -697,7 +697,7 @@ void fn_1_8D08(fn_1_8D08_Camera *cam, f32 arg1) {
         {
             f32 look_z;
             /* Read the scale before the locked-cache matrix column. */
-            dist = *(volatile f32 *)fzgx_pool_fzgx_camera_distance;
+            dist = *(f32 *)fzgx_pool_fzgx_camera_distance;
             /* Preserve locked-cache matrix access order. */
             x = mathutilDataV->mtxA[0][2];
             x = x * dist + mathutilData->mtxA[0][3];
@@ -1152,11 +1152,11 @@ v->z = z;
 }
 static inline void trans90(V90 *v) {
 struct { u32 value; } fzgx_lc;
-f32 x = *(volatile f32 *)&v->x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
+f32 x = *(f32 *)&v->x;
 f32 y = v->y;
 f32 z = v->z;
 fzgx_lc.value = LC_BASE;
-((volatile f32 *)fzgx_lc.value)[3] = x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
+((f32 *)fzgx_lc.value)[3] = x;
 ((volatile f32 *)fzgx_lc.value)[7] = y;  /* fzgx-allow: S2 volatile view keeps the verified load order */
 ((volatile f32 *)fzgx_lc.value)[11] = z;  /* fzgx-allow: S2 volatile view keeps the verified load order */
 }
@@ -1631,6 +1631,7 @@ u8 lbl_1_data_3A2C[0x1A4] = {
 
 /* fzgx:begin fn_1_A888 noprologue */
 #include "mathutil_lc.h"
+#include "mathutil_mtxA_set_translate.h"
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/camera.h"
@@ -1642,12 +1643,6 @@ extern s8 fn_1_86634(s32 index);
 extern f32 lbl_1_rodata_2E0[32];
 extern f32 lbl_8006D6FC(f32 *value, void *target);
 u32 fn_1_6514(u32);
-
-struct Vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 struct Self {
     u8 pad_0[0x2];
@@ -1693,19 +1688,6 @@ extern u32 fn_1_15578(void *, void *, void *, void *, u32, void *, u32, u32, u32
 extern u32 fn_8006E250(void *, void *);
 extern void lbl_8006DB30(void);
 
-static inline void fn_1_A888_setpos(f32 z, f32 y, f32 x) {
-    mathutilData->mtxA[0][3] = x;
-    mathutilData->mtxA[1][3] = y;
-    mathutilData->mtxA[2][3] = z;
-}
-
-static inline void fn_1_A888_setpos2(f32 a, f32 b, f32 c) {
-    mathutilData->mtxA[0][3] = a;
-    mathutilData->mtxA[1][3] = b;
-    mathutilData->mtxA[2][3] = c;
-}
-
-#pragma opt_propagation off
 typedef struct {
     f32 c_0; /* 0x000: 0.30000001192092896 */
     u8 pad_4[0x2c];
@@ -1727,9 +1709,7 @@ extern const u8 lbl_1_rodata_200[];
 f32 fn_1_A888(void *arg0) {
     const CameraPoolA888 *ro_pool = (const CameraPoolA888 *)&lbl_1_rodata_200;
 
-    f32 fzgx_live_;
     f32 *fzgx_value;
-    f64 fzgx_live;
     struct Self *self = (struct Self *)arg0;
     struct Ent *ent;
     s32 flag;
@@ -1757,9 +1737,7 @@ f32 fn_1_A888(void *arg0) {
     fn_1_8636C(self->id, &big);
     lbl_8006DC6C(&big);
 
-    fzgx_live = pos.x;
-    fzgx_live_ = pos.y;
-    fn_1_A888_setpos(pos.z, fzgx_live_, fzgx_live);
+    mathutil_mtxA_set_translate(&pos);
 
     fzgx_value = &v3c.x;
     *fzgx_value = (ro_pool->c_30);
@@ -1774,12 +1752,7 @@ f32 fn_1_A888(void *arg0) {
     fn_1_15578(&v30, &v24, &w2, &v18, 0x80000 + 1, &w3, 1, 0, 0, 0);
     lbl_8006DC6C(&big);
 
-{
-    f64 fzgx_live_2;
-    fzgx_live_2 = pos.x;
-    fzgx_live_ = pos.y;
-    fn_1_A888_setpos2(fzgx_live_2, fzgx_live_, pos.z);
-}
+    mathutil_mtxA_set_translate(&pos);
     fn_8006E250(&v30, &v30);
 
     t = (ro_pool->c_100) + v30.y;
@@ -1800,7 +1773,6 @@ f32 fn_1_A888(void *arg0) {
     lbl_8006DB30();
     return res;
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_A888 */
 
 /* fzgx:begin fn_1_AA54 noprologue */
@@ -1859,6 +1831,8 @@ block_7:
 
 /* fzgx:begin fn_1_ABAC noprologue */
 #include "types.h"
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/camera.h"
 
@@ -1939,13 +1913,13 @@ void fn_1_ABAC(ABACObject *arg0) {
         if ((s8)controller != -1 && lbl_1_bss_960 != 10 && !fn_1_40BB4()) {
             if (fn_1_F2F34()) {
                 /* Volatile input flags are sampled separately for each direction. */
-                if (abac_increase(*(volatile u16 *)((u8 *)&lbl_1_bss_9F8.unk_10 + (s8)controller * 0x14)) ||
-                    abac_increase(((Obj_1_bss_9F8 *)((u8 *)&lbl_1_bss_9F8 + (s8)controller * 0x14))->unk_12)) {
+                if (abac_increase(*(volatile u16 *)((u8 *)&lbl_1_bss_9F8[0].repeat.buttons + (s8)controller * 0x14)) ||
+                    abac_increase(((GamePad *)((u8 *)&lbl_1_bss_9F8 + (s8)controller * 0x14))->repeat.analog)) {
                     value.value = value.value + 1;
                 }
                 /* Volatile input flags are sampled separately for each direction. */
-                if (abac_decrease(*(u16 *)((u8 *)&lbl_1_bss_9F8.unk_10 + (s8)controller * 0x14)) ||
-                    abac_decrease(((Obj_1_bss_9F8 *)((u8 *)&lbl_1_bss_9F8 + (s8)controller * 0x14))->unk_12)) {
+                if (abac_decrease(*(u16 *)((u8 *)&lbl_1_bss_9F8[0].repeat.buttons + (s8)controller * 0x14)) ||
+                    abac_decrease(((GamePad *)((u8 *)&lbl_1_bss_9F8 + (s8)controller * 0x14))->repeat.analog)) {
                     value.value = value.value - 1;
                 }
             } else {

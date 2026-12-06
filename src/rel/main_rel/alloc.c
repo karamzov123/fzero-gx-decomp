@@ -31,7 +31,7 @@ extern void fn_1_4CD8(void);
 extern void fn_1_4E60(Obj_1_data_2CDC *);
 extern void fn_1_4DE0(Obj_1_data_2CDC *, u32);
 extern void fn_1_4010(s32, void (*)(Obj_1_data_2CDC *, u32));
-extern void fn_8006CDFC(u32 *);
+extern void fn_8006CDFC(GXColor *);
 extern void fn_1_4060(void);
 
 
@@ -73,7 +73,7 @@ void fn_1_4928(void) {
     }
 }
 
-void fn_1_49F0(u32 *value) {
+void fn_1_49F0(GXColor *value) {
     lbl_1_data_2CD8 = *value;
 }
 
@@ -159,19 +159,10 @@ void fn_1_4CC0(void) {
     lbl_1_data_2CDC.unk_3 &= 0xfe;
 }
 
-struct fn_1_4CD8_lbl_1_data_2CDC {
-    u8 pad_0[0x8];
-    u32 unk_8;
-};
-
-#pragma opt_dead_assignments off
 void fn_1_4CD8(void) {
-    u32 *fzgx_value;
-    fn_8006CE1C((0.0f));
-    fzgx_value = &((*(struct fn_1_4CD8_lbl_1_data_2CDC *)&lbl_1_data_2CDC).unk_8);
-    *fzgx_value = lbl_1_data_2CD8;
+    fn_8006CE1C(0.0f);
+    lbl_1_data_2CDC.unk_8 = lbl_1_data_2CD8;
 }
-#pragma opt_dead_assignments reset
 
 f32 fn_1_4D14(Obj_1_data_2CDC *obj) {
     f32 value3;
@@ -200,32 +191,25 @@ f32 fn_1_4D14(Obj_1_data_2CDC *obj) {
     return value1;
 }
 
-#pragma opt_dead_assignments off
 void fn_1_4DE0(Obj_1_data_2CDC *obj, u32 arg1) {
     if (arg1 == 1) {
         obj->unk_3 &= 0xFE;
         if (obj->unk_3 & 2) {
-            Obj_1_data_2CDC *p;
-            fn_8006CE1C(0.0f);
-            p = &lbl_1_data_2CDC;
-            p->unk_8 = lbl_1_data_2CD8;
+            fn_1_4CD8();
         } else {
             fn_8006CE1C(1.0f);
         }
         obj->unk_6 = -1;
     }
 }
-#pragma opt_dead_assignments reset
 
-#pragma opt_dead_assignments off
 void fn_1_4E60(Obj_1_data_2CDC *obj) {
     f32 base;
     u8 max;
     u8 c1;
     f32 ratio;
     f32 value;
-    u32 unk8;
-    Obj_1_data_2CDC *dst;
+    GXColor unk8;
 
     base = obj->unk_4 / 65535.0f;
     max = (obj->unk_0 == 0x3c) ? 0xf : obj->unk_0;
@@ -246,9 +230,7 @@ void fn_1_4E60(Obj_1_data_2CDC *obj) {
 }
     }
     if (0.0f == value) {
-        fn_8006CE1C(0.0f);
-        dst = &lbl_1_data_2CDC;
-        dst->unk_8 = lbl_1_data_2CD8;
+        fn_1_4CD8();
     } else {
         unk8 = obj->unk_8;
         fn_8006CDFC(&unk8);
@@ -264,7 +246,6 @@ void fn_1_4E60(Obj_1_data_2CDC *obj) {
         fn_1_4060();
     }
 }
-#pragma opt_dead_assignments reset
 
 void fn_1_4FEC(void) {
     lbl_1_bss_F58 = 0;

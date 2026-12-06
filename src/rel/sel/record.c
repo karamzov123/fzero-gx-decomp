@@ -7,7 +7,8 @@
 extern void fn_1_48140(int value);
 extern u8 fn_1_B7C00(void);
 extern void fn_1_14BD94(void *);
-extern u16 lbl_1_bss_9F8[5];
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 extern u8 lbl_1_bss_8B3A0[0x9f];
 extern void fn_1_A2D84(void *);
 extern void fn_1_14BCBC(void *, u8);
@@ -89,14 +90,6 @@ typedef struct {
 typedef struct {
     s16 v[14];
 } SndTable;
-
-typedef struct {
-    u8 pad0[8];
-    u16 flags8;
-    u8 padA[6];
-    u16 flags10;
-    u16 flags12;
-} SelState;
 
 static const char *sEraseQuestion[6] __attribute__((aligned(4))) = {
     "OK to erase this course record?",
@@ -207,7 +200,7 @@ u8 fn_10_26000(void) {
         return result;
     }
 
-    flags = lbl_1_bss_9F8[4];
+    flags = lbl_1_bss_9F8[0].pressed.buttons;
     if (((flags >> 11) & 1) != 0) {
         // fzgx-allow: A1 target hardware address
         fn_1_A2D84((void *)0xA9011100); // fzgx-allow: A2 target hardware address
@@ -310,23 +303,23 @@ void fn_10_26424(void) {
 }
 
 u8 fn_10_26434(void) {
-    if ((((SelState *)&lbl_1_bss_9F8)->flags10 & 1) ||
-        (((SelState *)&lbl_1_bss_9F8)->flags12 & 1)) {
+    if ((lbl_1_bss_9F8[0].repeat.buttons & 1) ||
+        (lbl_1_bss_9F8[0].repeat.analog & 1)) {
         if (lbl_10_bss_55CE2 == 1) {
             lbl_10_bss_55CE2 = 0;
             fn_1_A2D84((void *)0xA9011300); // fzgx-allow: A2 sound ID
         }
     }
 
-    if ((((((SelState *)&lbl_1_bss_9F8)->flags10 >> 1) & 1)) ||
-        (((((SelState *)&lbl_1_bss_9F8)->flags12 >> 1) & 1))) {
+    if ((((lbl_1_bss_9F8[0].repeat.buttons >> 1) & 1)) ||
+        (((lbl_1_bss_9F8[0].repeat.analog >> 1) & 1))) {
         if (lbl_10_bss_55CE2 == 0) {
             lbl_10_bss_55CE2 = 1;
             fn_1_A2D84((void *)0xA9011300); // fzgx-allow: A2 sound ID
         }
     }
 
-    if (((((SelState *)&lbl_1_bss_9F8)->flags8 >> 8) & 1)) {
+    if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1)) {
         fn_1_A2D84((void *)0xA9011100); // fzgx-allow: A2 sound ID
         if (lbl_10_bss_55CE2 == 0) {
             return 1;
@@ -336,7 +329,7 @@ u8 fn_10_26434(void) {
         }
     }
 
-    if (((((SelState *)&lbl_1_bss_9F8)->flags8 >> 9) & 1)) {
+    if (((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1)) {
         fn_1_A2D84((void *)0xA9011000); // fzgx-allow: A2 sound ID
         return 2;
     }

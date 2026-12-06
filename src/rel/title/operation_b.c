@@ -16,7 +16,8 @@ typedef struct ScreenTask {
 } ScreenTask;
 
 extern s16 lbl_1_bss_96A;
-extern u16 lbl_1_bss_9F8[];
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 extern u8 lbl_1_bss_8E51D;
 extern s32 lbl_801A66B4;
 
@@ -180,9 +181,9 @@ void fn_8_D034(void) {
     fn_1_14BCBC(&lbl_8_bss_540, 0);
     /* WARNING: compiler-diff device, not original code (9-bit field view of the pad word: retail keeps the word in r3 and
      * the base in r4; plain shifts, masks, a pointer local and an s16 view all swap them) */
-    if (((((Bits *)&lbl_1_bss_9F8[14])->a.value >> 3) & 1) || ((lbl_1_bss_9F8[14] >> 2) & 1) || (lbl_1_bss_9F8[14] & 1)
-        || ((lbl_1_bss_9F8[14] >> 1) & 1) || ((lbl_1_bss_9F8[4] >> 11) & 1) || ((lbl_1_bss_9F8[4] >> 9) & 1)
-        || ((lbl_1_bss_9F8[4] >> 8) & 1)) {
+    if (((((Bits *)&lbl_1_bss_9F8[1].pressed.buttons)->a.value >> 3) & 1) || ((lbl_1_bss_9F8[1].pressed.buttons >> 2) & 1) || (lbl_1_bss_9F8[1].pressed.buttons & 1)
+        || ((lbl_1_bss_9F8[1].pressed.buttons >> 1) & 1) || ((lbl_1_bss_9F8[0].pressed.buttons >> 11) & 1) || ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1)
+        || ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1)) {
         if (0 == lbl_8_bss_54C) {
             lbl_8_bss_548 += 1800.0;
             lbl_8_bss_54C = 1;

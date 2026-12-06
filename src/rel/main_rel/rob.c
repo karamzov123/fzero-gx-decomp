@@ -6750,7 +6750,7 @@ void fn_1_9012C(Fn9012CCar *car) {
     if (lbl_1_data_27924 != 0) {
         lines = 0x22;
     }
-    if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL && ((lbl_1_bss_9F8.unk_8 >> 10) & 1)) {
+    if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL && ((lbl_1_bss_9F8[0].pressed.buttons >> 10) & 1)) {
         strcpy((void *)buf, (void *)lbl_1_data_26D50);
         if (car->unk_88 != 0x2C) {
             sprintf(buf, "%s_%d", lbl_1_data_20D1C[lbl_1_bss_6E964 % 45], lbl_1_bss_6E974 % 16 + 1);
@@ -7108,7 +7108,7 @@ void fn_1_913FC(Fn9012CCar *car) {
         count = 6;
     }
 
-    if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL && ((lbl_1_bss_9F8.unk_8 >> 10) & 1)) {
+    if (car->unk_148[4].unk_8 != NULL && car->unk_148[4].unk_C != NULL && ((lbl_1_bss_9F8[0].pressed.buttons >> 10) & 1)) {
         strcpy((void *)buf, (void *)lbl_1_data_26D50);
         if (car->unk_88 != 0x2C) {
             sprintf((void *)buf, (void *)"%s_%d", lbl_1_data_20D1C[lbl_1_bss_6E964 % 45],

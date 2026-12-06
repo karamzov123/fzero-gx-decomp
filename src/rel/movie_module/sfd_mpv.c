@@ -3082,7 +3082,7 @@ typedef struct b_fn_12_27C58_SfdTimerState {
     int previous_frame_ready;
     float last_frame_time;
 // Hardware or OS state can change asynchronously.
-    volatile int field_02CC;
+    int field_02CC;
     int previous_clock_sample;
     b_fn_12_27C58_SfdExternalClockFn external_clock_callback;
     int previous_external_sample;

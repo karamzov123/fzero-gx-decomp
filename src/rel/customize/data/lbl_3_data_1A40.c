@@ -16,7 +16,7 @@
 
 
 #pragma explicit_zero_data on
-__declspec(section ".data") u16 lbl_3_data_1A40 __attribute__((aligned(8))) = 0xFFFFU;
+__declspec(section ".data") s16 lbl_3_data_1A40 __attribute__((aligned(8))) = -1;
 #pragma explicit_zero_data reset
 
 #pragma explicit_zero_data on

@@ -146,15 +146,28 @@ typedef struct Fn8006BE0CLight {
     s32 hi;
 } Fn8006BE0CLight;
 
+struct LGCondParam {
+    u8 pad_0[0x2];
+    u8 unk_2;
+    u8 unk_3;
+    s16 unk_4;
+    s16 unk_6;
+};
+
 typedef struct LGEffect {
     u8 unk_0;
     u8 pad_1[3];
     u32 unk_4;
     u32 unk_8;
-    s16 unk_C;
-    u16 unk_E;
-    u16 unk_10;
-    u16 unk_12;
+    union {
+        struct {
+            s16 unk_C;
+            u16 unk_E;
+            u16 unk_10;
+            u16 unk_12;
+        };
+        struct LGCondParam cond;
+    };
     s16 unk_14;
     u8 pad_16[0xE];
     void *owner;
@@ -171,14 +184,6 @@ struct LGEnvelope {
     u32 unk_4;
     u8 unk_8;
     u8 unk_9;
-};
-
-struct LGCondParam {
-    u8 pad_0[0x2];
-    u8 unk_2;
-    u8 unk_3;
-    s16 unk_4;
-    s16 unk_6;
 };
 
 typedef struct LGSub {
@@ -1079,8 +1084,8 @@ s32 fn_8006C190(LGEffect *arg0, u32 arg1) {
     s16 v9;
     s32 v8;
     s32 v17;
-    /* WARNING: compiler-diff device, not original code: lab_t1 holds &arg0->unk_C across the switch; passing the address directly at both calls 1101 dump lines */
     struct LGCondParam *lab_t1;
+
     if (arg0->unk_28 & 1) {
         if (arg0->unk_30 != 0) {
             arg0->unk_30 -= arg1;
@@ -1139,7 +1144,7 @@ s32 fn_8006C190(LGEffect *arg0, u32 arg1) {
             v4 = v17 / 1024 + arg0->unk_14;
             fn_8006C634(v4, arg0->unk_E, &arg0->unk_34);
         } else if (arg0->unk_28 & 0x80) {
-            lab_t1 = (struct LGCondParam *)&arg0->unk_C;
+            lab_t1 = &arg0->cond;
             switch (arg0->unk_0) {
             case 7:
                 arg0->unk_34 = fn_8006C6E8(arg0, lab_t1);

@@ -2,10 +2,10 @@
 #define FONT_COLOR_H
 
 #include "types.h"
+#include "dolphin/gx/GXStruct.h"
 
-typedef struct FontColor {
-    u8 r, g, b, a;
-} FontColor;
+/* One RGBA record: the same object as the GX colour. */
+typedef GXColor FontColor;
 
 void fn_1_49514(const FontColor *color);
 

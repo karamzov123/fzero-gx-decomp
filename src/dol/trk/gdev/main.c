@@ -29,7 +29,6 @@ s32 lbl_801A6E10 __attribute__((aligned(16)));
 extern u8 lbl_801A5E78[0x500];
 extern CircleBuffer lbl_801A6378;
 
-#pragma opt_loop_invariants off
 s32 gdev_cc_initinterrupts(void) {
     fn_8008F7E4();
     return 0;
@@ -85,6 +84,7 @@ u32 gdev_cc_write(void *buffer, s32 size) {
     return 0;
 }
 
+#pragma opt_loop_invariants off
 s32 gdev_cc_read(u32 arg0, s32 arg1) {
     u8 buffer[0x500];
     struct { CircleBuffer *value; } table;

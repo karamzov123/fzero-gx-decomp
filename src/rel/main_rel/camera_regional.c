@@ -534,7 +534,7 @@ extern f32 lbl_1_rodata_49C;
 extern f32 lbl_1_bss_10C0[6];
 
 // Marks the camera state active, accumulates a position delta, and tracks the highest value.
-void live_camera_set_shake(s32 value, const f32 *delta) {
+void live_camera_set_shake(s32 value, f32 *delta) {
     LiveCamera *state;
 
     if (live_camera == 0) {
@@ -640,7 +640,7 @@ extern f32 lbl_1_bss_10C0[6];
 extern GameCameraEntry *game_camera_entries;  // array of 0x1FC-byte records
 
 // Updates the selected camera state with a movement delta and tracks its highest value.
-void game_camera_set_shake(s16 index, s16 mode, s32 value, const f32 *delta) {
+void game_camera_set_shake(s16 index, s16 mode, s32 value, f32 *delta) {
     GameCameraEntry *camera;
 
     if (index < 0) {
@@ -1926,15 +1926,17 @@ s16 fn_1_6B48(s32 index) {
 /* fzgx:end fn_1_6B48 */
 
 /* fzgx:begin fn_1_6BC0 noprologue */
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 
 
 
 
 
-static inline void change_camera(u32 flags, GameCameraEntry *entries) {
-    s16 *fzgx_value;
+static inline void change_camera(u32 buttons, GameCameraEntry *entries) {
     s16 old_index;
     u32 new_index;
+    u16 flags = buttons;
 
     old_index = entries->unk_2;
     new_index = old_index;
@@ -1952,12 +1954,10 @@ static inline void change_camera(u32 flags, GameCameraEntry *entries) {
     if ((s16)new_index == old_index) {
         return;
     }
-    fzgx_value = &game_camera_entries->unk_2;
-    *fzgx_value = (s16)new_index;
+    game_camera_entries->unk_2 = (s16)new_index;
     fn_1_86254(old_index)->active = -1;
     fn_1_86254((s16)new_index)->active = 0;
 }
-#pragma opt_propagation off
 void fn_1_6BC0(u32 lab_unused0, u32 lab_unused1, u32 lab_unused2) {
     Obj_1_bss_F68_Target *state;
     state = lbl_1_bss_F68;
@@ -1967,9 +1967,8 @@ void fn_1_6BC0(u32 lab_unused0, u32 lab_unused1, u32 lab_unused2) {
     if ((s8)state->unk_48 != 0) {
         return;
     }
-    change_camera(lbl_1_bss_9F8.unk_8, game_camera_entries);
+    change_camera(lbl_1_bss_9F8[0].pressed.buttons, game_camera_entries);
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_6BC0 */
 
 /* fzgx:begin camera_set_result noprologue */

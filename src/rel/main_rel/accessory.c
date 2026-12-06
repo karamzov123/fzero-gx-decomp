@@ -1,4 +1,6 @@
 #include "types.h"
+#include "game/pad.h"
+extern GamePad lbl_1_bss_9F8[4];
 #include "ppc_intrinsics.h"
 #define lbl_1_data_3FFBC globals_h_3FFBC
 #define lbl_1_data_40530 globals_h_40530
@@ -247,11 +249,6 @@ struct Sig_fn_80077B14_fn_80077B14_Arg0 {
 
 /* fn_1_108920 */
 struct fn_1_108920_Copy12 { u32 a[3]; };
-
-/* fn_1_108920 */
-struct fn_1_108920_lbl_801A6410 {
-    u32 unk_0;
-};
 
 /* fn_1_108A90 */
 typedef struct {
@@ -4461,116 +4458,92 @@ void fn_1_107900(void) {
     fn_80008BEC(&lbl_1_bss_86ED0, 0, 0x1c70);
 }
 
-#pragma opt_lifetimes off
-
 void fn_1_107930(fn_1_107930_Object *arg) {
-    Obj_1_bss_8B3A0 *p_lbl_1_bss_8B3A0;
-    u32 v17;
-    u32 v8;
-    fn_1_107930_List *v1;
-    void *v19;
-    const char **v16;
-    void *v25;
-    fn_1_107930_Entry *v7;
-    fn_1_107930_Object *arg0 = arg;
-    u32 *v22;
-    s32 v9;
-    u32 v20;
-    s32 v18;
-    u32 v11;
-    u32 v24;
-    fn_1_107930_Entry *v23;
-    s32 v5;
-    u32 *v4;
-    u32 v3;
-    Sig_fn_1_108870_fn_1_108870_AccessoryEntry *v0;
-    struct { u32 a[64]; } loc_8;
+    u32 j;
+    fn_1_107930_Object *obj = arg;
+    u32 i;
+    u32 k;
+    s32 listed;
+    s32 missing;
+    u32 m;
+    fn_1_107930_List *list;
+    void *vtx;
+    fn_1_107930_Entry *e2;
+    void *node;
+    fn_1_107930_Entry *e;
+    Obj_1_bss_8B3A0 *state;
+    s32 skip;
+    u32 *p;
+    u32 n;
+    Sig_fn_1_108870_fn_1_108870_AccessoryEntry *acc;
+    char buf[256];
 
-    if (!arg0) return;
-    if (arg0->unk_8C != 0 && (u32)(arg0->unk_8C - 1) > 1) return;
-    v1 = arg0->unk_E4[arg0->unk_8C];
-    if (!v1) return;
+    if (!obj) return;
+    if (obj->unk_8C != 0 && (u32)(obj->unk_8C - 1) > 1) return;
+    list = obj->unk_E4[obj->unk_8C];
+    if (!list) return;
     {
-        u32 v6 = lbl_1_data_404B8;
-        v4 = lbl_1_data_3FE34;
-        v5 = 1;
-        for (v3 = 0; v3 < v6; v4++, v3++) {
-            if (arg0->unk_88 == (s32)*v4) {
-                v5 = 0;
+        u32 count = lbl_1_data_404B8;
+        p = lbl_1_data_3FE34;
+        skip = 1;
+        for (n = 0; n < count; p++, n++) {
+            if (obj->unk_88 == (s32)*p) {
+                skip = 0;
                 break;
             }
         }
     }
-    if (v5) return;
-    p_lbl_1_bss_8B3A0 = &lbl_1_bss_8B3A0;
-    v7 = v1->unk_8;
-    for (v8 = 0; v8 < v1->unk_0; v8++, v7++) {
-        if (!v7) continue;
-        if (!strstr((char *)v7->unk_4, "_vtx")) continue;
-        if (strcmp((void *)v7->unk_4, (void *)"DAI_SCARF_vtx") == 0 &&
-            lbl_1_bss_960 == 1 && p_lbl_1_bss_8B3A0->unk_4 == 4) continue;
-        if (strcmp((void *)v7->unk_4, (void *)"SAN_SCARF_vtx") == 0 &&
-            lbl_1_bss_960 == 1 && p_lbl_1_bss_8B3A0->unk_4 == 4) continue;
-        if (strcmp((void *)v7->unk_4, (void *)"GEN_SCARF_vtx") == 0 &&
-            lbl_1_bss_960 == 1 && p_lbl_1_bss_8B3A0->unk_4 == 4) continue;
-        if (arg0->unk_8C == 2) {
-            v25 = lbl_1_data_404BC;
-            v9 = 0;
-            for (v11 = 0; v11 < lbl_1_data_40508; v25 = (u8 *)v25 + 4, v11++) {
-                if (strcmp((void *)v7->unk_4, (void *)(*(const char **)v25)) == 0) v9 = 1;
+    if (skip) return;
+    state = &lbl_1_bss_8B3A0;
+    e = list->unk_8;
+    for (i = 0; i < list->unk_0; i++, e++) {
+        if (!e) continue;
+        if (!strstr((char *)e->unk_4, "_vtx")) continue;
+        if (strcmp((void *)e->unk_4, (void *)"DAI_SCARF_vtx") == 0 && lbl_1_bss_960 == 1 && state->unk_4 == 4) continue;
+        if (strcmp((void *)e->unk_4, (void *)"SAN_SCARF_vtx") == 0 && lbl_1_bss_960 == 1 && state->unk_4 == 4) continue;
+        if (strcmp((void *)e->unk_4, (void *)"GEN_SCARF_vtx") == 0 && lbl_1_bss_960 == 1 && state->unk_4 == 4) continue;
+        if (obj->unk_8C == 2) {
+            listed = 0;
+            for (k = 0; k < lbl_1_data_40508; k++) {
+                if (strcmp((void *)e->unk_4, (void *)lbl_1_data_404BC[k]) == 0) listed = 1;
             }
-        } else v9 = 1;
-        if (!v9) continue;
-        v25 = lbl_1_data_3FE34;
-        v19 = lbl_1_data_3FCAC;
-        v18 = 1;
-        for (v17 = 0; v17 < lbl_1_data_404B8;
-             v25 = (u8 *)v25 + 4, v19 = (u8 *)v19 + 4, v17++) {
-            if (arg0->unk_88 == *(s32 *)v25 &&
-                strcmp((void *)v7->unk_4, (void *)(*(const char **)v19)) == 0) {
-                v18 = 0;
+        } else listed = 1;
+        if (!listed) continue;
+        missing = 1;
+        for (j = 0; j < lbl_1_data_404B8; j++) {
+            if (obj->unk_88 == (s32)lbl_1_data_3FE34[j] && strcmp((void *)e->unk_4, (void *)lbl_1_data_3FCAC[j]) == 0) {
+                missing = 0;
                 break;
             }
         }
-        if (v18) continue;
-        v19 = v7->unk_0;
-        if (!v19) continue;
-        v20 = v17 << 2;
-        v16 = (const char **)lbl_1_data_3FCAC;
-        {
-            const char *v21 = *(const char **)((u8 *)v16 + v20);
-            v25 = 0;
-            sprintf((char *)&loc_8, "N_%s", v21);
-        }
-        v23 = v1->unk_8;
-        v22 = lbl_1_data_3FE34;
-        for (v24 = 0; v24 < v1->unk_0; v24++, v23++) {
-            if (arg0->unk_88 == *(s32 *)((u8 *)v22 + v20) &&
-                strcmp((void *)v23->unk_4, (void *)((char *)&loc_8)) == 0) {
-                v25 = v23->unk_0;
+        if (missing) continue;
+        vtx = e->unk_0;
+        if (!vtx) continue;
+        node = 0;
+        sprintf(buf, "N_%s", lbl_1_data_3FCAC[j]);
+        e2 = list->unk_8;
+        for (m = 0; m < list->unk_0; m++, e2++) {
+            if (obj->unk_88 == (s32)lbl_1_data_3FE34[j] && strcmp((void *)e2->unk_4, buf) == 0) {
+                node = e2->unk_0;
                 break;
             }
         }
-        v0 = fn_1_108870();
-        if (v0) {
-            *(u32 *)((u8 *)v0 + 8) = v17;
-            v0->unk_c = (u32)arg0;
-            *(void **)((u8 *)v0 + 0x10) = v19;
-            v0->pad_0[0] = 2;
-            *(void **)((u8 *)v0 + 0x30) = v25;
-            *(s32 *)((u8 *)v0 + 4) = arg0->unk_8C;
+        acc = fn_1_108870();
+        if (acc) {
+            *(u32 *)((u8 *)acc + 8) = j;
+            acc->unk_c = (u32)obj;
+            *(void **)((u8 *)acc + 0x10) = vtx;
+            acc->pad_0[0] = 2;
+            *(void **)((u8 *)acc + 0x30) = node;
+            *(s32 *)((u8 *)acc + 4) = obj->unk_8C;
         }
-        {
-            lbl_1_data_401A8[*(u32 *)((u8 *)v0 + 8)](v0);
-        }
+        lbl_1_data_401A8[*(u32 *)((u8 *)acc + 8)](acc);
     }
     {
         static const Vec3 zero = {0.0f, 0.0f, 0.0f};
         lbl_1_bss_88B40 = zero;
     }
 }
-
-#pragma opt_lifetimes reset
 
 void fn_1_107C4C(void *arg) {
     if (arg != 0) {
@@ -4757,17 +4730,7 @@ void fn_1_107F74(BgObj *obj, int flag) {
 #undef FZGX_TYPES_LBL_1_BSS_86ED0
 
 static inline void fn_1_108128_cross(Vec3 *a, Vec3 *b, Vec3 *axb) {
-    f32 ax = a->x, ay = a->y, az = a->z;
-    f32 bx = *(volatile f32 *)&b->x, by = b->y, bz = b->z;  /* fzgx-allow: S2 volatile view keeps the verified load order */
-    f32 nx = ay * bz;
-    f32 ny = az * bx;
-    f32 nz = ax * by;
-    nx -= az * by;
-    ny -= ax * bz;
-    nz -= ay * bx;
-    axb->x = nx;
-    axb->y = ny;
-    axb->z = nz;
+    mathutil_vec_cross_prod(a, b, axb);
 }
 
 // Compute a face normal for every (alternating) strip entry and copy it to its vertices.
@@ -4823,7 +4786,6 @@ void fn_1_108128(Fn108128Context *context, u32 stride) {
 }
 
 /* VIEWS */
-#define lbl_801A6410 (*(void * *)&lbl_801A6410)
 #define REL_MAIN_REL_GLOBALS_H
 
 #define REL_MAIN_REL_ACCESSORY_H
@@ -4943,7 +4905,6 @@ void fn_1_10846C(Obj10846C *obj) {
         }
     }
 }
-#undef lbl_801A6410
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
@@ -4973,7 +4934,6 @@ void fn_1_1088B8(void *arg) {
 }
 
 /* VIEWS */
-#define lbl_801A6410 (*(struct fn_1_108920_lbl_801A6410 *)&lbl_801A6410)
 void fn_1_108920(u32 accessory) {
     u32 resource;
     s32 matrix_address;
@@ -5005,27 +4965,26 @@ void fn_1_108920(u32 accessory) {
     }
     positions = *(u32 *)(accessory + 100);
     if (positions != 0) {
-        fn_1_46B4(lbl_801A6410.unk_0, positions, (void *)"accessory.c", 1154);
+        fn_1_46B4(lbl_801A6410, positions, (void *)"accessory.c", 1154);
         *(u32 *)((u8 *)accessory + 100) = 0;
     }
     entries = *(u32 *)(accessory + 36);
     if (entries != 0) {
-        fn_1_46B4(lbl_801A6410.unk_0, entries, (void *)"accessory.c", 1157);
+        fn_1_46B4(lbl_801A6410, entries, (void *)"accessory.c", 1157);
         *(u32 *)((u8 *)accessory + 36) = 0;
     }
     indices = *(u32 *)(accessory + 40);
     if (indices != 0) {
-        fn_1_46B4(lbl_801A6410.unk_0, indices, (void *)"accessory.c", 1158);
+        fn_1_46B4(lbl_801A6410, indices, (void *)"accessory.c", 1158);
         *(u32 *)((u8 *)accessory + 40) = 0;
     }
     extra_data = *(u32 *)(accessory + 44);
     if (extra_data != 0) {
-        fn_1_46B4(lbl_801A6410.unk_0, extra_data, (void *)"accessory.c", 1159);
+        fn_1_46B4(lbl_801A6410, extra_data, (void *)"accessory.c", 1159);
         *(u32 *)((u8 *)accessory + 44) = 0;
     }
     fn_80008BEC((void *)accessory, 0, 104);
 }
-#undef lbl_801A6410
 
 void fn_1_108A90(fn_1_108A90_Self *self, s32 idx, f32 radius, f32 cx, f32 cy, f32 cz) {
     fn_1_108A90_Self *s = self;
@@ -6532,7 +6491,6 @@ void fn_1_10BA00(Obj10BA00 *obj) {
 #undef LINK
 
 /* VIEWS */
-#define lbl_1_bss_88B50 (*(u8 (*)[0xC00])&lbl_1_bss_88B50)
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -6709,7 +6667,6 @@ void fn_1_10BE3C(Work_10BE3C *arg0) {
  }
  }
 }
-#undef lbl_1_bss_88B50
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_CAR_TEST_H
@@ -7659,7 +7616,6 @@ static inline f32 fn_1_10E3B4_rand(void) {
  return (s32)((lbl_801A63C0 >> 16) & 0x7FFF) / 32767.0f;
 }
 
-#pragma opt_common_subs off
 
 static inline void fn_1_10E3B4_loop0(Work_10E3B4 *arg0) {
  u32 i1;
@@ -7761,9 +7717,12 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
       if (y < 0.01f) a->pos.y = 0.01f;
       if (b->pos.y < 0.01f) b->pos.y = 0.01f;
       psvec_sub(&a->pos, &b->pos, &delta);
-      x = delta.x * delta.x;
-      x += delta.y * delta.y;
-      x += delta.z * delta.z;
+      x = delta.x;
+      y = delta.y;
+      z = delta.z;
+      x = x * x;
+      x += y * y;
+      x += z * z;
       len = x;
       LINKFIX
      }
@@ -7853,7 +7812,7 @@ void fn_1_10E3B4(Work_10E3B4 *arg0) {
  }
 }
 
-#pragma opt_common_subs reset
+
 #undef INDEX
 #undef LINKFIX
 #pragma opt_propagation reset
@@ -8696,37 +8655,7 @@ void fn_1_111980(Work_111980 *arg0) {
 #undef delta
 
 /* VIEWS */
-#define lbl_1_bss_38458 (*(Obj_1_bss_38458_Target_L * *)&lbl_1_bss_38458)
-#define lbl_1_bss_38460 (*(Obj_1_bss_38460_L *)&lbl_1_bss_38460)
-#define lbl_1_bss_3BE0 (*(Obj_1_bss_3BE0_Target_L * *)&lbl_1_bss_3BE0)
 #define lbl_1_bss_3C00 ((u8 *)&lbl_1_bss_3C00)
-#define lbl_1_bss_3C30 (*(Obj_1_bss_3C30_L *)&lbl_1_bss_3C30)
-#define lbl_1_bss_4B9CC (*(Obj_1_bss_4B9CC_L *)&lbl_1_bss_4B9CC)
-#define lbl_1_bss_4C688 (*(Obj_1_bss_4C688_L *)&lbl_1_bss_4C688)
-#define lbl_1_bss_6C7A4 (*(Obj_1_bss_6C7A4_L *)&lbl_1_bss_6C7A4)
-#define lbl_1_bss_6D838 (*(Obj_1_bss_6D838_Target_L * *)&lbl_1_bss_6D838)
-#define lbl_1_bss_6EAB4 (*(Obj_1_bss_6EAB4_L *)&lbl_1_bss_6EAB4)
-#define lbl_1_bss_7B180 (*(Obj_1_bss_7B180_L *)&lbl_1_bss_7B180)
-#define lbl_1_bss_7EFD8 (*(Obj_1_bss_7EFD8_L *)&lbl_1_bss_7EFD8)
-#define lbl_1_bss_7F0C0 (*(Obj_1_bss_7F0C0_L *)&lbl_1_bss_7F0C0)
-#define lbl_1_bss_85250 (*(Obj_1_bss_85250_L *)&lbl_1_bss_85250)
-#define lbl_1_bss_85280 (*(Obj_1_bss_85280_L *)&lbl_1_bss_85280)
-#define lbl_1_bss_86ED0 (*(Obj_1_bss_86ED0_L *)&lbl_1_bss_86ED0)
-#define lbl_1_bss_88B50 (*(Obj_1_bss_88B50_L *)&lbl_1_bss_88B50)
-#define lbl_1_bss_89750 (*(Obj_1_bss_89750_L *)&lbl_1_bss_89750)
-#define lbl_1_bss_89760 (*(Obj_1_bss_89760_L *)&lbl_1_bss_89760)
-#define lbl_1_bss_89770 (*(Obj_1_bss_89770_L *)&lbl_1_bss_89770)
-#define lbl_1_bss_8B3A0 (*(Obj_1_bss_8B3A0_L *)&lbl_1_bss_8B3A0)
-#define lbl_1_bss_9F8 (*(Obj_1_bss_9F8_L *)&lbl_1_bss_9F8)
-#define lbl_1_bss_F68 (*(Obj_1_bss_F68_Target_L * *)&lbl_1_bss_F68)
-#define lbl_1_data_2A7E0 (*(Obj_1_data_2A7E0_L *)&lbl_1_data_2A7E0)
-#define lbl_1_data_3C7B8 (*(char (*)[0xA])&lbl_1_data_3C7B8)
-#define lbl_1_data_3D544 (*(Obj_1_data_3D544_L *)&lbl_1_data_3D544)
-#define lbl_1_data_3F284 (*(Obj_1_bss_85280_L *)&lbl_1_data_3F284)
-#define lbl_1_data_3F28C (*(Obj_1_data_3F28C_L *)&lbl_1_data_3F28C)
-#define lbl_1_data_3F2EC (*(Obj_1_data_3F2EC_L *)&lbl_1_data_3F2EC)
-#define lbl_1_data_5730 (*(char (*)[0xC])&lbl_1_data_5730)
-#define lbl_801A6410 (*(void * *)&lbl_801A6410)
 /* begin game/main_rel/accessory_types.h (fork-deltawave784/windows-and-types@f88123fa) */
 
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
@@ -9084,37 +9013,7 @@ void fn_1_112F40(fn_1_10D2F0_Obj *obj) {
         }
     }
 }
-#undef lbl_1_bss_38458
-#undef lbl_1_bss_38460
-#undef lbl_1_bss_3BE0
 #undef lbl_1_bss_3C00
-#undef lbl_1_bss_3C30
-#undef lbl_1_bss_4B9CC
-#undef lbl_1_bss_4C688
-#undef lbl_1_bss_6C7A4
-#undef lbl_1_bss_6D838
-#undef lbl_1_bss_6EAB4
-#undef lbl_1_bss_7B180
-#undef lbl_1_bss_7EFD8
-#undef lbl_1_bss_7F0C0
-#undef lbl_1_bss_85250
-#undef lbl_1_bss_85280
-#undef lbl_1_bss_86ED0
-#undef lbl_1_bss_88B50
-#undef lbl_1_bss_89750
-#undef lbl_1_bss_89760
-#undef lbl_1_bss_89770
-#undef lbl_1_bss_8B3A0
-#undef lbl_1_bss_9F8
-#undef lbl_1_bss_F68
-#undef lbl_1_data_2A7E0
-#undef lbl_1_data_3C7B8
-#undef lbl_1_data_3D544
-#undef lbl_1_data_3F284
-#undef lbl_1_data_3F28C
-#undef lbl_1_data_3F2EC
-#undef lbl_1_data_5730
-#undef lbl_801A6410
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_ACCESSORY_H
@@ -9383,7 +9282,6 @@ void fn_1_1137E4(Rope_1137E4 *rope) {
 }
 
 /* VIEWS */
-#define lbl_801A6410 ((u32 *)&lbl_801A6410)
 #define REL_MAIN_REL_ACCESSORY_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -9526,8 +9424,8 @@ void fn_1_113C58(AccessoryObjectLocal *arg0) {
         }
         lbl_8006DC20();
     }
-    sorted = fn_1_4630(lbl_801A6410[0], obj->unk_1C * 4, "accessory.c", 0x147C);
-    weights = fn_1_4630(lbl_801A6410[0], obj->unk_1C * 4, "accessory.c", 0x147D);
+    sorted = fn_1_4630(lbl_801A6410, obj->unk_1C * 4, "accessory.c", 0x147C);
+    weights = fn_1_4630(lbl_801A6410, obj->unk_1C * 4, "accessory.c", 0x147D);
     {
         f32 *weightcur;
         AccessoryLink **sortcur;
@@ -9621,8 +9519,8 @@ void fn_1_113C58(AccessoryObjectLocal *arg0) {
             LIMIT(0x18,0x2BC,0x1F4,0x68,0x68);
         }
     }
-    if (sorted) fn_1_46B4(lbl_801A6410[0], (u32)sorted, "accessory.c", 0x14F8);
-    if (weights) fn_1_46B4(lbl_801A6410[0], (u32)weights, "accessory.c", 0x14F9);
+    if (sorted) fn_1_46B4(lbl_801A6410, (u32)sorted, "accessory.c", 0x14F8);
+    if (weights) fn_1_46B4(lbl_801A6410, (u32)weights, "accessory.c", 0x14F9);
     finalPoint = obj->unk_24;
     {
     f64 damping = D(0x190);
@@ -9647,7 +9545,6 @@ void fn_1_113C58(AccessoryObjectLocal *arg0) {
     }
     }
 }
-#undef lbl_801A6410
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef REL_MAIN_REL_GLOBALS_H
 #undef P_0x58
@@ -10291,9 +10188,9 @@ void fn_1_115BE8(Work_115B58 *arg0) {
    sum.y += n->pos.y;
    sum.z += n->pos.z;
   }
-  ((Vec3 *)&lbl_1_bss_89750)->x = sum.x / cnt;
-  ((Vec3 *)&lbl_1_bss_89750)->y = sum.y / cnt;
-  ((Vec3 *)&lbl_1_bss_89750)->z = sum.z / cnt;
+  lbl_1_bss_89750.x = sum.x / cnt;
+  lbl_1_bss_89750.y = sum.y / cnt;
+  lbl_1_bss_89750.z = sum.z / cnt;
   model = arg0->owner->model->base + lbl_1_data_3FFBC[arg0->index] * 396;
   for (i = 0, n = arg0->nodes; i < arg0->count; i++, n++) {
    lbl_8006DBAC(model + 136);
@@ -10365,7 +10262,6 @@ void fn_1_1166EC(Fn1154D0Object *obj) {
 }
 
 /* VIEWS */
-#define lbl_1_bss_89750 (*(Obj_1_bss_89750_L *)&lbl_1_bss_89750)
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -10693,7 +10589,6 @@ void fn_1_11677C(void *arg0) {
     }
 }
 
-#undef lbl_1_bss_89750
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_CAR_TEST_H
@@ -10892,7 +10787,6 @@ void fn_1_117424(Rope_117424 *rope) {
 #undef ROPE_INDEX
 
 /* VIEWS */
-#define lbl_801A6410 ((void * *)&lbl_801A6410)
 /* fzgx-allow: S2 pool primer sink */
 
 /* (a - b) . (a - b): Super Monkey Ball's mathutil_vec_distance kernel without the sqrt. */
@@ -10970,7 +10864,7 @@ void fn_1_1177C4(Rope_1177C4 *rope) {
         }
 
         rope->count2 = 15;
-        rope->nodes2 = fn_1_4630((u32)lbl_801A6410[0], rope->count2 * sizeof(RopeNode_1137E4), "accessory.c", 0x1A0C);
+        rope->nodes2 = fn_1_4630(lbl_801A6410, rope->count2 * sizeof(RopeNode_1137E4), "accessory.c", 0x1A0C);
         {
             u32 seg;
             RopeNode_1137E4 *src;
@@ -11005,7 +10899,7 @@ void fn_1_1177C4(Rope_1177C4 *rope) {
         }
 
         rope->linkCount = 14;
-        rope->links = fn_1_4630((u32)lbl_801A6410[0], rope->linkCount * sizeof(Link_1137E4), "accessory.c", 0x1A37);
+        rope->links = fn_1_4630(lbl_801A6410, rope->linkCount * sizeof(Link_1137E4), "accessory.c", 0x1A37);
         for (i = 0; i < 14; i++) {
             rope->links[i].a = &rope->nodes2[i];
             rope->links[i].b = &rope->nodes2[i + 1];
@@ -11013,7 +10907,6 @@ void fn_1_1177C4(Rope_1177C4 *rope) {
         }
     }
 }
-#undef lbl_801A6410
 
 #define ROPE_MODELS(r) ((r)->owner->list->models)
 
@@ -12309,7 +12202,6 @@ void fn_1_11A774(Work_11A774 *arg0) {
 #undef delta
 
 /* VIEWS */
-#define lbl_801A6410 (*(void * *)&lbl_801A6410)
 void fn_1_11B4E4(Obj11B4E4 *obj) {
     u32 c0;
     Node11B4E4 *e4;
@@ -12429,7 +12321,6 @@ void fn_1_11B4E4(Obj11B4E4 *obj) {
         }
     }
 }
-#undef lbl_801A6410
 
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -12623,7 +12514,6 @@ void fn_1_11B958(Work_11B958 *arg0) {
 #undef SS
 
 /* VIEWS */
-#define lbl_801A6410 (*(struct { u32 unk_0; } *)&lbl_801A6410)
 #define GAME_MAIN_REL_ACCESSORY_TYPES_H
 
 #define REL_MAIN_REL_GLOBALS_H
@@ -12723,7 +12613,7 @@ void fn_1_11BFCC(Obj11BFCC *obj) {
     }
 
     obj->edgeCount = 80;
-    obj->edges = fn_1_4630(lbl_801A6410.unk_0, obj->edgeCount * sizeof(Edge11BFCC), "accessory.c", 0x1f83);
+    obj->edges = fn_1_4630(lbl_801A6410, obj->edgeCount * sizeof(Edge11BFCC), "accessory.c", 0x1f83);
 
     e = 0;
     row = obj->nodes;
@@ -12750,7 +12640,6 @@ void fn_1_11BFCC(Obj11BFCC *obj) {
         }
     }
 }
-#undef lbl_801A6410
 #undef GAME_MAIN_REL_ACCESSORY_TYPES_H
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_ACCESSORY_H
@@ -13171,7 +13060,6 @@ void fn_1_11CD3C(Work_11CD3C *arg0) {
 #undef KK
 
 /* VIEWS */
-#define lbl_801A6410 (*(void * *)&lbl_801A6410)
 void fn_1_11D1FC(Obj_11D1FC *obj) {
     u32 i;
     u32 j;
@@ -13422,7 +13310,6 @@ void fn_1_11D1FC(Obj_11D1FC *obj) {
     obj->links[15].b = &nodes[12];
     obj->links[15].length = fn_1_1289BC((void *)&nodes[11], (void *)&nodes[12]);
 }
-#undef lbl_801A6410
 
 /* VIEWS */
 
@@ -14786,9 +14673,12 @@ void fn_1_12295C(Rope_10DDE4 *rope) {
 #define BONEID(r) (lbl_1_data_3FFBC[(r)->id])
 
 static inline f32 sim_dot(const Vec3 *v) {
-    f32 result = v->x * v->x;
-    result += v->y * v->y;
-    result += v->z * v->z;
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
+    f32 result = x * x;
+    result += y * y;
+    result += z * z;
     return result;
 }
 
@@ -14819,7 +14709,6 @@ static inline void sim_sphere(SimRope *r, s32 bone, f32 x, f32 y, f32 z,
 }
 
 
-#pragma opt_common_subs off
 
 static inline void sim_upload(SimRope *r, u8 *vertices) {
     u32 pass;
@@ -15045,7 +14934,6 @@ void fn_1_123050(SimRope *r) {
     }
 }
 
-#pragma opt_common_subs reset
 
 #undef REL_MAIN_REL_ACCESSORY_H
 #undef REL_MAIN_REL_GLOBALS_H
@@ -15229,7 +15117,6 @@ void fn_1_1244F0(Obj1244F0 *obj) {
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-#pragma opt_common_subs off
 
 void fn_1_124AD4(Work_124AD4 *arg0) {
  u8 *fmodel;
@@ -15298,13 +15185,14 @@ void fn_1_124AD4(Work_124AD4 *arg0) {
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 y,z,x,inv,s,wa,wb,r,fa,cz,cy,cx,fb;
+ f32 y,z,x,inv,s,wa,wb,r,fa,cz,cy,cx,fb,dist2;
  x=a->pos.x-b->pos.x;
  y=a->pos.y-b->pos.y;
  z=a->pos.z-b->pos.z;
  delta.x=x; delta.y=y; delta.z=z;
- len=(f32)(x*x)+y*y+z*z;
- if(len-0.0001f>l->length) {
+ dist2=(f32)(x*x)+y*y+z*z;
+ len=dist2;
+ if(dist2-0.0001f>l->length) {
  inv=lbl_8006D118(len,&len);
  r=lbl_8006D0B4(l->length);
  s=inv*(len-r);
@@ -15359,7 +15247,7 @@ void fn_1_124AD4(Work_124AD4 *arg0) {
  }
 }
 
-#pragma opt_common_subs reset
+
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_CAR_TEST_H
@@ -15532,7 +15420,6 @@ void fn_1_1250D0(fn_1_10D2F0_Obj *obj) {
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
 
-#pragma opt_common_subs off
 
 void fn_1_1256EC(Work_1256EC *arg0) {
  u8 *fmodel;
@@ -15601,13 +15488,14 @@ void fn_1_1256EC(Work_1256EC *arg0) {
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 y,z,x,inv,s,wa,wb,r,fa,cz,cy,cx,fb;
+ f32 y,z,x,inv,s,wa,wb,r,fa,cz,cy,cx,fb,dist2;
  x=a->pos.x-b->pos.x;
  y=a->pos.y-b->pos.y;
  z=a->pos.z-b->pos.z;
  delta.x=x; delta.y=y; delta.z=z;
- len=(f32)(x*x)+y*y+z*z;
- if(len-0.0001f>l->length) {
+ dist2=(f32)(x*x)+y*y+z*z;
+ len=dist2;
+ if(dist2-0.0001f>l->length) {
  inv=lbl_8006D118(len,&len);
  r=lbl_8006D0B4(l->length);
  s=inv*(len-r);
@@ -15662,7 +15550,7 @@ void fn_1_1256EC(Work_1256EC *arg0) {
  }
 }
 
-#pragma opt_common_subs reset
+
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_CAR_TEST_H
@@ -16371,7 +16259,6 @@ void fn_1_126DE8(Sig_fn_1_10846C_Obj10846C_126DE8 *obj) {
  } \
 }
 
-#pragma opt_common_subs off
 
 static inline void fn_1_12744C_loop0(Work_12744C *arg0) {
  u32 i1;
@@ -16440,13 +16327,14 @@ void fn_1_12744C(Work_12744C *arg0) {
  for(li=0,l=arg0->links;li<arg0->linkCount;li++,l++) {
  a=l->a; b=l->b;
  if(a && b) {
- f32 y,z,x,inv,s,wa,wb,r,fa,cz,cy,cx,fb;
+ f32 y,z,x,inv,s,wa,wb,r,fa,cz,cy,cx,fb,dist2;
  x=a->pos.x-b->pos.x;
  y=a->pos.y-b->pos.y;
  z=a->pos.z-b->pos.z;
  delta.x=x; delta.y=y; delta.z=z;
- len=(f32)(x*x)+y*y+z*z;
- if(len-0.0001f>l->length) {
+ dist2=(f32)(x*x)+y*y+z*z;
+ len=dist2;
+ if(dist2-0.0001f>l->length) {
  inv=lbl_8006D118(len,&len);
  r=lbl_8006D0B4(l->length);
  s=inv*(len-r);
@@ -16496,7 +16384,7 @@ void fn_1_12744C(Work_12744C *arg0) {
  }
 }
 
-#pragma opt_common_subs reset
+
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #undef REL_MAIN_REL_GLOBALS_H
 #undef REL_MAIN_REL_CAR_TEST_H
@@ -16507,7 +16395,6 @@ void fn_1_12744C(Work_12744C *arg0) {
 #undef delta
 
 /* VIEWS */
-#define lbl_1_bss_88B40 (*(Vec3 *)&lbl_1_bss_88B40)
 void fn_1_127FB8(Fn127FB8Object *obj) {
     f32 value;
     u32 i;
@@ -16704,10 +16591,8 @@ void fn_1_1286F4(Vec3 *out) {
     }
     *out = lbl_1_bss_88B40;
 }
-#undef lbl_1_bss_88B40
 
 /* VIEWS */
-#define lbl_801A6410 (*(void * *)&lbl_801A6410)
 void fn_1_128884(void *arg0, void *arg1, int type) {
     u8 tmp1[0x44];
     u8 tmp2[0x0c];
@@ -16729,7 +16614,7 @@ void fn_1_128884(void *arg0, void *arg1, int type) {
         break;
     }
     default:
-        object = fn_1_45D0(lbl_801A6410, type, "accessory.c", 0x308d);
+        object = fn_1_45D0((void *)lbl_801A6410, type, "accessory.c", 0x308d);
         fn_80008BA8(object, arg0, type);
         fn_80008BA8(arg0, arg1, type);
         fn_80008BA8(arg1, object, type);
@@ -16748,24 +16633,26 @@ f32 fn_1_1289BC(const Point1024C4 *a, const Point1024C4 *b) {
     return result;
 }
 
-#pragma opt_common_subs off
-
 f32 fn_1_1289F0(Vec3 *a, Vec3 *b, Vec3 *c) {
     Vec3 ac;
     Vec3 ab;
+    f32 x;
+    f32 y;
+    f32 z;
     f32 cosine;
     f32 length;
     psvec_sub(c, a, &ac);
     psvec_sub(b, a, &ab);
     ab.x = lbl_8006D6FC(&ac, &ab);
-    cosine = ac.x * ac.x;
-    cosine = ac.y * ac.y + cosine;
-    cosine = ac.z * ac.z + cosine;
+    x = ac.x;
+    y = ac.y;
+    z = ac.z;
+    cosine = x * x;
+    cosine = y * y + cosine;
+    cosine = z * z + cosine;
     length = lbl_8006D0B4(cosine);
     return length * lbl_8006D0B4(1.0f - (f32)(ab.x * ab.x));
 }
-
-#pragma opt_common_subs reset
 
 f32 fn_1_128AAC(s32 exponent, f32 value) {
     s32 sign;
@@ -16830,7 +16717,6 @@ void fn_1_128B60(u8 *a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4, u8 *a5, u8 *a6, u8 *a7,
     }
     *a9 = next_rand() % 20;
 }
-#undef lbl_801A6410
 
 /* .data 405C0: the six values fn_1_128DD8 looks up */
 static u8 lbl_1_data_405C0[6] = {0x24, 0x1F, 0x20, 0x21, 0x22, 0x23};
