@@ -6688,33 +6688,37 @@ extern void fn_1_12A2B8(s32);
 extern void fn_1_12A2C4(s32);
 extern void fn_1_14D994(void *, u32, s32);
 
-void fn_3_7CF8(void) {
-    u8 *data;
-    /* WARNING: compiler-diff device, not original code: one-field carriers keep p/i/k variables (constant pointer otherwise rematerialized; 6-42 diff lines) */
-    struct { u16 *value; } p;
-    struct { s16 value; } i;
+/* Record sort: its locals are numbered above the induction shadows (p, k, i order measured). */
+static inline void sortRecords(void) {
+    s16 *p;
+    s16 k;
+    s16 i;
     s16 counts[3];
-    struct { s16 value; } k;
-
-    i.value = 0;
-    /* WARNING: compiler-diff device, not original code: byte view of lbl_3_data_0 (TU data base) (type debt) */
-    data = (*(u8 (*)[])&lbl_3_data_0);
-    p.value = (*(u16 (*)[600])&lbl_3_bss_6D8C0);
-    while (i.value < fn_1_14F014()) {
-        fn_1_14E9E4(i.value, p.value + i.value * 8);
-        i.value++;
+    p = (s16 *)&lbl_3_bss_6D8C0;
+    i = 0;
+    while (i < fn_1_14F014()) {
+        fn_1_14E9E4(i, p + i * 8);
+        i++;
     }
 
     fn_80008BEC(counts, 0, 6);
-    k.value = 0;
-    while (k.value < fn_1_14F014()) {
+    k = 0;
+    while (k < fn_1_14F014()) {
         s32 index;
-        index = (s16)(*(s16 *)((u8 *)p.value + 2));
-        fn_80008BA8(lbl_3_bss_7E240 + index * 0x190 + counts[index] * 0x10, p.value, 0x10);
-        p.value += 8;
-        k.value++;
+        index = p[1];
+        fn_80008BA8(lbl_3_bss_7E240 + index * 0x190 + counts[index] * 0x10, p, 0x10);
+        p += 8;
+        k++;
         counts[index] += 1;
     }
+}
+
+void fn_3_7CF8(void) {
+    u8 *data;
+
+    /* WARNING: compiler-diff device, not original code: byte view of lbl_3_data_0 (TU data base) (type debt) */
+    data = (u8 *)&lbl_3_data_0;
+    sortRecords();
 
     if (lbl_1_bss_6D82C == 0) {
         fn_1_12AB38(data + 0x18a4);
