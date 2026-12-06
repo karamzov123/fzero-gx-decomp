@@ -13,8 +13,8 @@ extern u8 lbl_1_data_3E358[0xC];
 // lbl_1_data_3E62C: .data size 0x80, 5 refs from ghost.c (own data block)
 extern u8 lbl_1_data_3E62C[0x80];
 
-// lbl_1_data_3E52C: .data size 0x4, 5 refs from ghost.c
-extern u32 lbl_1_data_3E52C;
+// lbl_1_data_3E52C: .data size 0x4, 10 refs from ghost.c
+extern s32 lbl_1_data_3E52C;
 
 // lbl_1_bss_7E9E8: .bss size 0x18, 5 refs from ghost.c
 typedef struct {
@@ -79,10 +79,10 @@ extern u8 lbl_1_data_3E73C[0x158];
 extern u8 lbl_1_data_3E8A0[0x21];
 
 // lbl_1_data_3E894: .data size 0x6, 1 refs from ghost.c (own data block)
-extern u32 lbl_1_data_3E894;
+extern char lbl_1_data_3E894[6];
 
 // lbl_1_data_3E89C: .data size 0x4, 1 refs from ghost.c (own data block)
-extern u32 lbl_1_data_3E89C;
+extern char lbl_1_data_3E89C[4];
 
 // lbl_1_data_3E704: .data size 0x38, 1 refs from ghost.c (own data block)
 extern u8 lbl_1_data_3E704[0x38];

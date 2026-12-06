@@ -194,6 +194,7 @@ rel/main_rel/phys/fn_1_E5430.c:
 
 rel/main_rel/ghost/fn_1_E9680.c:
 	.text       start:0x000E9680 end:0x000EB330 align:4
+	.data       start:0x0003E358 end:0x0003E8C8 align:8
 	.bss        start:0x0007B180 end:0x0007E9E8 align:32
 
 rel/main_rel/ghost/fn_1_ECDFC.c:
@@ -1881,7 +1882,7 @@ rel/main_rel/data/lbl_1_data_3E190.c:
 	.data       start:0x0003E190 end:0x0003E198 align:8
 
 rel/main_rel/data/lbl_1_data_3E198.c:
-	.data       start:0x0003E198 end:0x0003E8C8 align:8
+	.data       start:0x0003E198 end:0x0003E358 align:8
 
 rel/main_rel/data/lbl_1_data_40600.c:
 	.data       start:0x00040600 end:0x00040BB0 align:8
