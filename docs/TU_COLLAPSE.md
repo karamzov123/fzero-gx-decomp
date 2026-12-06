@@ -2709,3 +2709,20 @@ The next whole-container diagnostic is `fn_1_14EF40`. Its callers pass
 numeric indices, but the definition used pointer placeholders. A straight
 32-bit integer signature changed the USA caller's code; a 16-bit signature
 changed the callee as well. Neither experiment was retained.
+
+At `a1f3fa2a5`, inspect the whole `fn_1_14EF40` call chain before widening
+or narrowing types. The retail caller passes the three register values
+unchanged, and the callee forwards them without extending them. Giving both
+`fn_1_14EF40` and its immediate lookup `fn_1_14E9E4` a signed halfword
+parameter preserves `fn_1_14EF40`; the lookup then gains an extra `extsh`
+before `fn_1_14F608` unless that downstream interface also changes. Leave
+the live ABI untouched until that downstream implementation can match.
+
+The whole-file compiler collision was due to an unused pointer declaration
+in the Customize prologue, not its live call. Remove that declaration and a
+second unused declaration. Both Customize draw paths now use the shared
+`FontDrawPacket`, replacing their duplicate packet types and reconciling
+the `fn_1_51914`, `fn_1_5158C`, and `fn_1_51990` declarations. All 39
+compared production objects, regional source coverage, and 48 hashes are
+preserved. The full-file probe now reaches conflicting `fn_1_7F49C`
+declarations; no object split changed.

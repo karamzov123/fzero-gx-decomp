@@ -337,24 +337,6 @@ typedef struct CustomizeData {
 #include "rel/customize/toolkit_render.h"
 
 typedef struct {
-    u32 image;
-    f32 x, y, z;
-    f32 scale_x, scale_y;
-    f32 u0, v0, u1, v1;
-    s16 rotation_z, rotation_y;
-    f32 alpha;
-    u32 flags;
-    f32 depth;
-    u8 color[4], color_add[4];
-    u32 format;
-    u16 width, height;
-    void *pixels;
-    void *secondary;
-    FontVertexCallback color_ptr;
-    u32 unk_54;
-} fn_3_1C8D0_Fn3_1C278_Packet;
-
-typedef struct {
     u8 pad_0[4];
     f32 unk_4;
     u8 pad_8[0xAC];
@@ -678,13 +660,12 @@ extern void fn_1_495A0(f32 value);
 extern char *fn_1_14FEAC(s16 arg0, s16 arg1, s16 arg2, char *out, s16 arg4);
 extern void fn_1_494DC(s16 index);
 extern void fn_1_4962C(void);
-extern s16 fn_1_14EF40(void *arg0, void *arg1, void *arg2);
 extern void fn_1_14F6F8(s16, s16, s16, char *);
 extern void fn_1_136714(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, FontVertexCallback arg7);
 extern void fn_1_51914(const FontDrawPacket *src);
 extern void fn_1_51564(u16 first, u16 second, u16 third, u16 fourth, u16 fifth, u16 sixth);
 extern void fn_1_5158C(FontDrawPacket *packet, u32 color, s16 x, s16 y);
-extern void fn_1_51990(void *obj);
+extern void fn_1_51990(FontDrawPacket *);
 extern u32 fn_1_13EF64(u32, u32, u32, char *, u32, FontColor *, void *, f32);
 extern u32 lbl_801A6410;
 extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
@@ -1145,10 +1126,10 @@ extern void fn_1_4962C(void);
 extern s16 fn_1_14EF40(s16, s16, s16);
 extern void fn_1_14F6F8(s16, s16, s16, char *);
 extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, FontVertexCallback);
-extern void fn_1_51914(fn_3_1C278_Fn3_1C278_Packet *);
+extern void fn_1_51914(const FontDrawPacket *);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
-extern void fn_1_5158C(fn_3_1C278_Fn3_1C278_Packet *, u32, s16, s16);
-extern void fn_1_51990(fn_3_1C278_Fn3_1C278_Packet *);
+extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
+extern void fn_1_51990(FontDrawPacket *);
 extern u32 fn_1_13EF64(u32, u32, u32, char *, u32, FontColor *, void *, f32);
 
 #pragma section code_type ".fzgxpool"
@@ -1171,8 +1152,8 @@ void fzgx_pool_fn_3_1C278_colors(FontColor *c) {
 
 void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha) {
     char text[0x40];
-    fn_3_1C278_Fn3_1C278_Packet packet;
-    fn_3_1C278_Fn3_1C278_Packet icon;
+    FontDrawPacket packet;
+    FontDrawPacket icon;
     char desc[0xB8];
     fn_3_1C278_Fn3_1C278_Entry *table;
     s16 mode;
@@ -1258,18 +1239,18 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     fn_1_496FC(395.0f, 359.0f);
     fn_1_4AE0C(fn_3_2B750(0x1B, 0));
 
-    packet = (*(fn_3_1C278_Fn3_1C278_Packet *)&lbl_1_rodata_26F8);
+    packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
     packet.image = 0x8903;
     packet.x = 320.0f;
     packet.y = 362.0f;
     packet.z = 200.0f;
     packet.flags = 10;
     if (color != NULL) {
-        packet.color_ptr = color;
+        packet.vertex_callback = color;
         packet.flags |= 0x04000000;
     }
     packet.alpha = alpha;
-    fn_1_4F734((FontDrawPacket *)&packet);
+    fn_1_4F734(&packet);
 
     fn_1_49410();
     fn_1_495FC();
@@ -1285,7 +1266,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     fn_1_4AE0C((const char *)lbl_3_data_4B74, count);
     fn_1_136714(100.0f, 13.0f, alpha, count, 300, 381, 2, color);
 
-    icon = (*(fn_3_1C278_Fn3_1C278_Packet *)&lbl_1_rodata_26F8);
+    icon = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
     icon.image = 0x890F;
     row = id / 6;
     col = id % 6;
@@ -1295,7 +1276,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     icon.scale_y *= 0.12941177f;
     fn_1_51914(&icon);
 
-    packet = (*(fn_3_1C278_Fn3_1C278_Packet *)&lbl_1_rodata_26F8);
+    packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
     packet.image = 0xA000;
     packet.flags = 10;
     fn_1_51564(0, 0, 0x78, 0x78, 6, 7);
@@ -1307,11 +1288,11 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     packet.scale_y *= 0.8f;
     fn_1_51990(&packet);
     if (color != NULL) {
-        packet.color_ptr = color;
+        packet.vertex_callback = color;
         packet.flags |= 0x04000000;
     }
     packet.alpha = alpha;
-    fn_1_4F734((FontDrawPacket *)&packet);
+    fn_1_4F734(&packet);
 
     {
         FontColor color1 = {0xFF, 0xFF, 0x00, 0x00};
@@ -1523,24 +1504,6 @@ __declspec(section ".fzgxpool") static void fn_3_1C8D0_fzgx_pool_prime3(void) {
 #pragma section code_type ".text"
 
 /* Sprite packet as used here: the word at 0x50 carries the colour pointer. */
-typedef struct {
-    u32 image;
-    f32 x, y, z;
-    f32 scale_x, scale_y;
-    f32 u0, v0, u1, v1;
-    s16 rotation_z, rotation_y;
-    f32 alpha;
-    u32 flags;
-    f32 depth;
-    u8 color[4], color_add[4];
-    u32 format;
-    u16 width, height;
-    void *pixels;
-    void *secondary;
-    FontVertexCallback color_ptr;
-    u32 unk_54;
-} fn_3_1C8D0_Fn3_1C278_Packet;
-
 /* 16-byte records of lbl_3_bss_6D8C0, viewed from their field at +8. */
 typedef struct {
     s16 name;
@@ -1561,13 +1524,12 @@ extern void fn_1_495A0(f32);
 extern char *fn_1_14FEAC(s16, s16, s16, char *, s16);
 extern void fn_1_494DC(s16);
 extern void fn_1_4962C(void);
-extern s16 fn_1_14EF40(s16, s16, s16);
 extern void fn_1_14F6F8(s16, s16, s16, char *);
 extern void fn_1_136714(f32, f32, f32, s32, s32, s32, s32, FontVertexCallback);
-extern void fn_1_51914(fn_3_1C8D0_Fn3_1C278_Packet *);
+extern void fn_1_51914(const FontDrawPacket *);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
-extern void fn_1_5158C(fn_3_1C8D0_Fn3_1C278_Packet *, u32, s16, s16);
-extern void fn_1_51990(fn_3_1C8D0_Fn3_1C278_Packet *);
+extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
+extern void fn_1_51990(FontDrawPacket *);
 extern u32 fn_1_13EF64(u32, u32, u32, char *, u32, FontColor *, void *, f32);
 
 typedef struct {
@@ -1589,23 +1551,23 @@ extern void fn_80008BA8(void *, void *, u32);
     }
 
 #define BAR(IMG, X, Y, Z, FLAGS) \
-    packet = (*(fn_3_1C8D0_Fn3_1C278_Packet *)&lbl_1_rodata_26F8); \
+    packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8); \
     packet.image = IMG; \
     packet.x = X; \
     packet.y = Y; \
     packet.z = Z; \
     packet.flags = FLAGS; \
     if (color != NULL) { \
-        packet.color_ptr = color; \
+        packet.vertex_callback = color; \
         packet.flags |= 0x04000000; \
     } \
     packet.alpha = alpha; \
-    fn_1_4F734((FontDrawPacket *)&packet);
+    fn_1_4F734(&packet);
 
 void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
     char desc[0xB4];
-    fn_3_1C8D0_Fn3_1C278_Packet packet;
-    fn_3_1C8D0_Fn3_1C278_Packet icon;
+    FontDrawPacket packet;
+    FontDrawPacket icon;
     char text[0x40];
     s16 mode;
     s16 level;
@@ -1662,7 +1624,7 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
             fn_1_4AE0C((const char *)&lbl_3_data_4B70, fn_1_7F49C(id, mode, text));
         }
 
-        packet = (*(fn_3_1C8D0_Fn3_1C278_Packet *)&lbl_1_rodata_26F8);
+        packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
         idx = id;
         packet.image = images[idx];
         packet.x = 284.0f;
@@ -1671,10 +1633,10 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
         packet.flags = 10;
         if (color != NULL) {
             packet.flags |= 0x04000000;
-            packet.color_ptr = fn_3_240A4;
+            packet.vertex_callback = fn_3_240A4;
         }
         packet.alpha = alpha;
-        fn_1_4F734((FontDrawPacket *)&packet);
+        fn_1_4F734(&packet);
 
         fn_80008BA8(desc, &lbl_1_data_28060[idx], 0xB4);
         level = lbl_1_data_28060[idx].unk_4;
@@ -1737,7 +1699,7 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
         fn_1_4AE0C((const char *)lbl_3_data_4B74, level);
         fn_1_136714(100.0f, 13.0f, alpha, level, 300, 381, 2, color);
 
-        icon = (*(fn_3_1C8D0_Fn3_1C278_Packet *)&lbl_1_rodata_26F8);
+        icon = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
         icon.image = 0x890F;
         col = id % 6;
         row = id / 6;
@@ -1747,7 +1709,7 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
         icon.scale_y *= 0.12941177f;
         fn_1_51914(&icon);
 
-        packet = (*(fn_3_1C8D0_Fn3_1C278_Packet *)&lbl_1_rodata_26F8);
+        packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
         packet.image = 0xA000;
         packet.flags = 10;
         fn_1_51564(0, 0, 0x78, 0x78, 6, 7);
@@ -1759,11 +1721,11 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
         packet.scale_y *= 0.8f;
         fn_1_51990(&packet);
         if (color != NULL) {
-            packet.color_ptr = color;
+            packet.vertex_callback = color;
             packet.flags |= 0x04000000;
         }
         packet.alpha = alpha;
-        fn_1_4F734((FontDrawPacket *)&packet);
+        fn_1_4F734(&packet);
 
         {
             FontColor color1 = {0xFF, 0xFF, 0x00, 0x00};
