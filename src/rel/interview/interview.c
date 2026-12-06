@@ -164,17 +164,6 @@ extern void fn_1_49768(s32);
 #include "types.h"
 
 typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u32 unk_C;
-    u32 unk_10;
-    u32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-} PrologRodata;
-
-typedef struct {
     u8 pad_0[0x4];
     u8 unk_4;
     u8 unk_5;
@@ -199,12 +188,12 @@ typedef struct {
 } PrologBss;
 
 typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
+    f32 x;
+    f32 y;
+    f32 z;
 } PrologVec3;
 
-extern const PrologRodata lbl_17_rodata_0;
+extern f32 lbl_17_rodata_0[];
 extern PrologBss lbl_17_bss_0;
 extern PrologState lbl_1_bss_525C;
 extern u8 lbl_17_data_63E50[];
@@ -232,13 +221,14 @@ extern u32 fn_1_B724(void *, void *, u32, f32);
 /* WARNING: compiler-diff device, not original code: same base-register holding; without it 205 diff lines (both off: 226) */
 #pragma opt_propagation off
 void _prolog(void) {
-    const PrologRodata *ro;
+    f32 *ro;
     PrologBss *bss;
     PrologState *state;
     PrologVec3 sB;
     PrologVec3 sA;
 
-    ro = &lbl_17_rodata_0;
+    ro = lbl_17_rodata_0;
+
     bss = &lbl_17_bss_0;
     state = &lbl_1_bss_525C;
     bss->unk_10 = (u32)state;
@@ -252,7 +242,7 @@ void _prolog(void) {
     bss->unk_20 = -1;
     bss->unk_24 = 0x1E;
     bss->unk_28 = 1;
-    bss->unk_2C = ro->unk_18;
+    bss->unk_2C = ro[6];
     bss->unk_30 = 0;
     fn_80008BEC(&bss->pad_34, 0xFF, 0x20);
     lbl_1_bss_96A = 0xC5;
@@ -267,13 +257,9 @@ void _prolog(void) {
     lbl_1_bss_7167C = (u32)fn_17_23C;
     lbl_1_bss_71680 = (u32)fn_17_2B4;
     lbl_1_bss_71684 = (u32)fn_17_394;
-    sA.x = ro->unk_C;
-    sA.y = ro->unk_10;
-    sA.z = ro->unk_14;
-    sB.x = ro->unk_0;
-    sB.y = ro->unk_4;
-    sB.z = ro->unk_8;
-    fn_1_B724(&sB, &sA, 0, ro->unk_1C);
+    sA = *(PrologVec3 *)&ro[3];
+    sB = *(PrologVec3 *)&ro[0];
+    fn_1_B724(&sB, &sA, 0, ro[7]);
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
