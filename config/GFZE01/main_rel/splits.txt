@@ -385,6 +385,7 @@ rel/main_rel/cloth.c:
 
 rel/main_rel/bg_common/fn_1_102FD0.c:
 	.text       start:0x00102FD0 end:0x00103264 align:4
+	.rodata     start:0x000078D8 end:0x000078E0 align:8
 
 rel/main_rel/reset.c:
 	.text       start:0x000D3214 end:0x000D35D4 align:4
@@ -1738,7 +1739,10 @@ rel/main_rel/bg_cas.c:
 	.bss        start:0x00084428 end:0x00084450 align:8
 
 rel/main_rel/data/lbl_1_rodata_78D0.c:
-	.rodata     start:0x000078D0 end:0x00007A48 align:8
+	.rodata     start:0x000078D0 end:0x000078D8 align:8
+
+rel/main_rel/data/lbl_1_rodata_78E0.c:
+	.rodata     start:0x000078E0 end:0x00007A48 align:8
 
 rel/main_rel/data/lbl_1_rodata_8160.c:
 	.rodata     start:0x00008160 end:0x000083C0 align:8
