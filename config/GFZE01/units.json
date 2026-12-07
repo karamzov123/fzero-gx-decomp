@@ -16699,7 +16699,18 @@
     "module": "main_rel",
     "source": "rel/main_rel/data/lbl_1_bss_7AE88.c",
     "symbols": [
-      "lbl_1_bss_7AE88"
+      "lbl_1_bss_7AE88",
+      "lbl_1_bss_7AE8C",
+      "lbl_1_bss_7AE90",
+      "lbl_1_bss_7AE94",
+      "lbl_1_bss_7AE98",
+      "lbl_1_bss_7AE9C",
+      "lbl_1_bss_7AEA0",
+      "lbl_1_bss_7AEA4",
+      "lbl_1_bss_7AEA8",
+      "lbl_1_bss_7AEAC",
+      "lbl_1_bss_7AEB0",
+      "lbl_1_bss_7AEB4"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -16712,6 +16723,7 @@
     "source": "rel/main_rel/data/lbl_1_bss_7AEB8.c",
     "symbols": [
       "lbl_1_bss_7AEB8",
+      "lbl_1_bss_7AEBC",
       "lbl_1_bss_7B14C"
     ],
     "status": "matching",
