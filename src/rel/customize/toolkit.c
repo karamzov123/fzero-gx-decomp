@@ -1,10 +1,12 @@
 #include "types.h"
+#include "rel/customize/globals.h"
 #include "rel/customize/toolkit_render.h"
 #include "ppc_intrinsics.h"
-#include "rel/customize/globals.h"
 #include "rel/customize/toolkit.h"
 #include "rel/customize/editor.h"
 #include "font.h"
+#include "game/pad.h"
+
 
 
 
@@ -108,44 +110,7 @@ typedef signed long fn_3_1BF08_s32;
 typedef struct Sig_fn_1_87610_Fn187610Data {
 u8 pad_000[2]; s8 field_002; u8 pad_003[0x205]; u8 field_208[0x120];
 } Sig_fn_1_87610_Fn187610Data;
-extern u32 lbl_801A6410;
-extern s32 fn_1_45D0();
-extern u8 *fn_3_14074(void);
-extern void fn_80008BEC(void *dest, int value, u32 size);
-extern u8 fn_3_19C94(void);
-extern void fn_3_169B8(void);
-extern u32 fn_3_17820();
-extern void fn_3_1445C(void);
-extern u8 fn_3_14600(void);
-extern void fn_3_19F7C(void);
-extern void fn_3_17830(void);
-extern void fn_3_177AC(void *);
-extern void fn_3_16FD0(void *arg0);
-extern void fn_3_19CA4(void);
-extern void fn_3_19CCC(void);
-extern void DCInvalidateRange(void *, u32);
-extern void DCStoreRange(void *, u32);
-extern void fn_1_A2D84(u32 arg0);
-extern PadInput lbl_1_bss_9F8[];
-extern u8 lbl_3_bss_A2408[8];
-extern void fn_3_19CB8(void);
-extern void fn_3_15620(void);
-extern void fn_3_1560C(void);
-extern const Col4 lbl_3_rodata_5B8;
-extern const Col4 lbl_3_rodata_5BC;
-extern s8 fn_1_A5DC4(void);
-extern void fn_1_A9868(void);
-extern u32 fn_1_A9FFC(s16, s16, s16, s16, void *);
-extern void fn_1_AA538(void);
-extern void fn_1_4E0F4(void);
 extern const Packet16E14 lbl_1_rodata_26F8;
-extern u8 lbl_3_rodata_538[];
-extern Col4 lbl_3_rodata_5EC;
-extern void fn_3_14794(void *, u32, u32, u32 *);
-extern void fn_3_17100(void);
-extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
-extern const f32 lbl_3_rodata_5FC[3];
-extern void fn_1_517EC(FontDrawPacket *p, s16 x, s16 y, s16 width, s16 height, s16 texture_width, s16 texture_height);
 extern void fn_1_49410(void);
 extern void fn_1_495B0(u32 value);
 extern void fn_1_495C8(u8 value);
@@ -154,8 +119,11 @@ extern void fn_1_4954C(f32 value);
 extern void fn_1_49590(f32 value);
 extern void fn_1_4955C(f32 value1, f32 value2);
 extern void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
+extern s8 fn_1_A5DC4(void);
 extern s32 fn_1_4FC50(const FontDrawPacket *obj, u32 format, u16 width, u16 height, void *pixels);
 extern f32 lbl_8006D188(u32);
+extern u8 fn_3_19C94(void);
+extern u8 *fn_3_14074(void);
 extern u8 lbl_3_bss_A2458[8];
 extern u32 lbl_3_bss_A1798;
 extern s32 lbl_801A66B4[1];
@@ -227,27 +195,69 @@ extern u8 lbl_3_data_3C84__fzgx_offset_0[];
 extern u8 lbl_3_data_3C88__fzgx_offset_0[];
 extern u8 lbl_3_data_3C90__fzgx_offset_0[];
 extern u8 lbl_3_data_3C94__fzgx_offset_0[];
-extern void fn_3_1AB34(void *, s16, s16, u32 *);
-extern void fn_3_1ADA4(void *canvas, s32 left, s16 top, s16 right, s16 bottom);
-extern void fn_3_1AE40(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
-extern void fn_3_1AEE4(void *, u32, u32, u32, u32);
-extern void fn_3_1B008(void *, u32, u32, u32, u32);
+extern u32 lbl_801A6410;
+extern void fn_1_46B4(int heap, void *allocation, const char *file, int line);
+extern const f32 lbl_3_rodata_740;
+extern void fn_3_1ABD8(void *arg0, s16 x1, s16 y1, s16 x2, s16 y2, u32 *value);
+extern void fn_3_1B130(void *data, s16 x, s16 y, fn_3_1B130_Rgba color);
+extern u32 fn_3_149AC();
+extern void fn_3_1BA20(void *, s16, s16, s16, s16, s32 *);
+extern void fn_3_1BF08(void *data, fn_3_1BF08_s16 x1, fn_3_1BF08_s16 y1, fn_3_1BF08_s16 x2, fn_3_1BF08_s16 y2, fn_3_1BF08_u32 *color);
 extern void fn_3_BD98(void);
 extern void fn_3_BEF0(void);
 extern void fn_3_BE88(void);
+extern void fn_3_156A8(void);
+extern PadInput lbl_1_bss_9F8[];
+extern u32 lbl_3_rodata_744[9];
+extern void fn_3_15240(u8 *canvas, s16 x0, s16 y0, u16 n, s16 x1, s16 y1);
+extern void fn_3_1AB34(void *obj, s16 start, s16 base, u32 *items);
+extern GXColor fn_3_17820();
+extern void fn_3_1ADA4(void *canvas, s32 left, s16 top, s16 right, s16 bottom);
+extern void fn_3_1AE40(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
+extern void fn_3_1AEE4(void *data, u32 x1, u32 y1, u32 x2, u32 y2);
+extern void fn_3_1B008(void *data, u32 x1, u32 y1, u32 x2, u32 y2);
 extern void fn_3_BE10(void);
+extern void fn_3_1445C(void);
 extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern s32 memcmp(u32 arg0, u32 arg1, u32 arg2);
 extern void fn_3_141A8(u32 flags);
 extern u8 fn_3_1441C(void);
 extern u8 fn_3_1443C(void);
+extern void fn_3_1B4BC(void *dst, s16 x0, s16 y0, s16 x1, s16 y1, LineColor *color);
+extern void fn_3_14E18(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1);
+extern void fn_3_14794(u8 *canvas, s16 x, s16 y, const u8 *color);
+extern void fn_3_146C0(void *, s16, s16, s16, u32 *);
+extern void fn_80008BEC(void *dest, int value, u32 size);
+extern s32 fn_1_45D0();
+extern void fn_3_169B8(void);
+extern u8 fn_3_14600(void);
+extern void fn_3_19F7C(void);
+extern void fn_3_17830(void);
+extern void fn_3_177AC(GXColor color);
+extern void fn_3_16FD0(void *arg0);
+extern void fn_3_19CA4(void);
+extern void fn_3_19CCC(void);
+extern void DCInvalidateRange(void *, u32);
+extern void DCStoreRange(void *, u32);
+extern void fn_1_A2D84(u32 arg0);
+extern u8 lbl_3_bss_A2408[8];
+extern void fn_3_19CB8(void);
+extern void fn_3_15620(void);
+extern void fn_3_1560C(void);
+extern const Col4 lbl_3_rodata_5B8;
+extern const Col4 lbl_3_rodata_5BC;
+extern void fn_1_A9868(void);
+extern void fn_1_A9FFC(s16 x, s16 y, s16 w, s16 h, GXColor color);
+extern void fn_1_AA538(void);
+extern void fn_1_4E0F4(void);
+extern u8 lbl_3_rodata_538[];
+extern Col4 lbl_3_rodata_5EC;
+extern void fn_3_17100(void);
+extern const f32 lbl_3_rodata_5FC[3];
+extern void fn_1_517EC(FontDrawPacket *p, s16 x, s16 y, s16 width, s16 height, s16 texture_width, s16 texture_height);
 extern void fn_3_14008(void);
 extern u32 fn_3_1401C(void);
 extern u32 fn_3_152BC(u32, u32, u32, u32, u32, void *);
-extern void fn_3_146C0(void *, s16, s16, s16, u32 *);
-extern void fn_3_1B4BC(void *dst, s16 x0, s16 y0, s16 x1, s16 y1, LineColor *color);
-extern void fn_3_14E18(u8 *canvas, s16 x0, s16 y0, s16 x1, s16 y1);
-extern u32 fn_3_149AC();
 extern u16 fn_1_A5DB0(void);
 extern void fn_1_50164(f32 a, f32 b, f32 c, f32 d);
 extern void fn_1_495A0(f32 value);
@@ -281,7 +291,7 @@ extern void fn_1_13ABA8(u32 arg0);
 extern void fn_1_138120(void* arg0);
 extern void fn_1_4965C(u8 value);
 extern void fn_1_49748(f32 value);
-extern char *fn_1_14EA74(s16 arg0, char *arg1, s16 arg2);
+extern char * fn_1_14EA74(s16 arg0, char *arg1, s16 arg2);
 extern f32 fn_1_A6FE8(void);
 extern s32 fn_3_1EFE4(void);
 extern u32 lbl_801A66C0[1];
@@ -309,7 +319,7 @@ extern s32 fn_3_1EC2C(void);
 extern void fn_3_23724(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
 extern void fn_3_21300(s16 arg0, s16 arg1, s16 arg2);
 extern u32 fn_1_151E20(u32 value, s16 index);
-extern void fn_1_AA188(s32, s32, s32, s32, void *, void *, void *, void *);
+extern void fn_1_AA188(s16 x, s16 y, s16 w, s16 h, GXColor c0, GXColor c1, GXColor c2, GXColor c3);
 extern s32 lbl_3_bss_24370;
 extern f64 lbl_3_rodata_800;
 extern void fn_1_51564(u16 first, u16 second, u16 third, u16 fourth, u16 fifth, u16 sixth);
@@ -317,14 +327,6 @@ extern void fn_1_5158C(FontDrawPacket *packet, u32 color, s16 x, s16 y);
 extern int sprintf(char *s, const char *format, ...);
 extern u8 fn_1_B7C00(void);
 extern void fn_3_1ACE4(void *data, s32 first_a, s32 second_a, s32 first_b, s32 second_b, u32 *values);
-extern void fn_3_1BF08(void *data, fn_3_1BF08_s16 x1, fn_3_1BF08_s16 y1, fn_3_1BF08_s16 x2, fn_3_1BF08_s16 y2, fn_3_1BF08_u32 *color);
-extern const f32 lbl_3_rodata_740;
-extern void fn_3_1ABD8(void *arg0, s16 x1, s16 y1, s16 x2, s16 y2, u32 *value);
-extern void fn_3_1B130(void *data, s16 x, s16 y, fn_3_1B130_Rgba color);
-extern void fn_3_1BA20(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 *arg5);
-extern void fn_3_156A8(void);
-extern u32 lbl_3_rodata_744[9];
-extern void fn_3_15240(u8 *canvas, s16 x0, s16 y0, u16 n, s16 x1, s16 y1);
 
 /* fzgx:begin fn_3_1857C */
 Obj_3_bss_A2438 lbl_3_bss_A2438;
@@ -354,7 +356,6 @@ void fn_3_1857C(void) {
 /* fzgx:end fn_3_1857C */
 
 /* fzgx:begin fn_3_18614 */
-
 struct fn_3_156D0_Obj {
     u32 unk_0;
     u32 unk_4;
@@ -426,7 +427,6 @@ typedef void (*EditorHandler)(EditorObj *);
 /* entry is within [lo, hi] (unsigned byte range test) */
 #define ENTRY_IN(e, lo, hi) ((u8)((e) - (lo)) <= (hi) - (lo))
 
-#include "game/pad.h"
 
 void fn_3_18614(void) {
     EditorObj *obj;
@@ -513,7 +513,6 @@ void fn_3_18614(void) {
         }
     }
 }
-
 /* fzgx:end fn_3_18614 */
 
 /* fzgx:begin fn_3_18960 noprologue */
@@ -1717,7 +1716,6 @@ void fn_3_1A648(void) {
 /* fzgx:end fn_3_1A648 */
 
 /* fzgx:begin fn_3_1AB34 */
-
 void fn_3_1AB34(void *obj, s16 start, s16 base, u32 *items) {
     s32 x;
     s16 width;
@@ -1744,7 +1742,6 @@ void fn_3_1AB34(void *obj, s16 start, s16 base, u32 *items) {
 /* fzgx:end fn_3_1AB34 */
 
 /* fzgx:begin fn_3_1ABD8 */
-
 void fn_3_1ABD8(void *arg0, s16 x1, s16 y1, s16 x2, s16 y2, u32 *value) {
     u32 result1;
     u32 result2;
@@ -2059,7 +2056,6 @@ void fn_3_1B130(void *data, s16 x, s16 y, fn_3_1B130_Rgba color) {
 /* fzgx:end fn_3_1B130 */
 
 /* fzgx:begin fn_3_1B4BC */
-
 #pragma section code_type ".fzgxpool"
 /* Primes the unit's literal pool in retail first-use order so the shared
  * pool offsets line up; mwld ignores this section. */
@@ -2536,15 +2532,6 @@ void fn_3_1BA20(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 *arg5) {
 /* fzgx:end fn_3_1BA20 */
 
 /* fzgx:begin fn_3_1BF08 */
-
-
-
-
-
-
-
-
-
 #pragma section RX ".fzgxpool"
 
 __declspec(section ".fzgxpool") void fzgx_pool_primer(void) {
