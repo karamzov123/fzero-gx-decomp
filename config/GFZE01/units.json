@@ -25095,52 +25095,10 @@
     "module": "main_rel",
     "source": "rel/main_rel/sound/fn_1_A0680.c",
     "symbols": [
-      "fn_1_A0680"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/sound.c",
-    "pool": {
-      "...bss.0": "lbl_1_bss_6EA98"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sound/fn_1_A0978.c",
-    "symbols": [
-      "fn_1_A0978"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/sound.c",
-    "pool": {
-      "...bss.0": "lbl_1_bss_6EA98"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sound/fn_1_A0AA4.c",
-    "symbols": [
+      "fn_1_A0680",
+      "fn_1_A0978",
       "fn_1_A0AA4",
-      "fn_1_A0C68"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "mw_version": "GC/1.3.2",
-    "tu": "rel/main_rel/sound.c",
-    "pool": {
-      "...bss.0": "lbl_1_bss_6EA98"
-    },
-    "collapsed": true
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sound/fn_1_A0D20.c",
-    "symbols": [
+      "fn_1_A0C68",
       "fn_1_A0D20"
     ],
     "status": "matching",

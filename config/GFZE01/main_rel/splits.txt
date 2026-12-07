@@ -738,9 +738,6 @@ rel/main_rel/bg_win/fn_1_15B70C.c:
 	.text       start:0x0015B70C end:0x0015BB34 align:4
 	.data       start:0x0004C930 end:0x0004C980 align:8
 
-rel/main_rel/sound/fn_1_A0AA4.c:
-	.text       start:0x000A0AA4 end:0x000A0D20 align:4
-
 rel/main_rel/sound/fn_1_A02F0.c:
 	.text       start:0x000A02F0 end:0x000A04C4 align:4
 
@@ -787,12 +784,6 @@ rel/main_rel/sound/fn_1_A3BD8.c:
 
 rel/main_rel/sound/fn_1_A0214.c:
 	.text       start:0x000A0214 end:0x000A02F0 align:4
-
-rel/main_rel/sound/fn_1_A0978.c:
-	.text       start:0x000A0978 end:0x000A0AA4 align:4
-
-rel/main_rel/sound/fn_1_A0D20.c:
-	.text       start:0x000A0D20 end:0x000A0D7C align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14F608.c:
 	.text       start:0x0014F608 end:0x0014FD7C align:4
@@ -1040,7 +1031,7 @@ rel/main_rel/sel_static_disp_c/fn_1_14E2DC.c:
 	.data       start:0x000462B8 end:0x00046300 align:8
 
 rel/main_rel/sound/fn_1_A0680.c:
-	.text       start:0x000A0680 end:0x000A0978 align:4
+	.text       start:0x000A0680 end:0x000A0D7C align:4
 
 rel/main_rel/bg_lig_b.c:
 	.text       start:0x000D6748 end:0x000D720C align:4
