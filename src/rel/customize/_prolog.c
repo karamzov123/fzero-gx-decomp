@@ -4148,13 +4148,14 @@ static inline s32 stepMenuValue(s32 value, s32 delta, s16 lo, s16 hi) {
     return sum < lo ? lo : (sum > hi ? hi : sum);
 }
 
+/* The value table of the menu record; the helper's local is numbered with the inlined body. */
+static inline s16 *menuValues(void) { s16 *p = &lbl_3_bss_F0.unk_E; return p; }
+
 s32 fn_3_5070(void) {
     Obj_3_bss_0 *work = &lbl_3_bss_0;
     s16 v;
     s16 player = (&lbl_3_bss_F0)->unk_6;
-    /* WARNING: compiler-diff device, not original code: one-field carriers keep menu/values variables (54/68 diff lines without) */
-    struct { Obj_3_bss_F0 *p; } menu;
-    struct { s16 *p; } values;
+    s16 *values;
     s16 dir;
     s16 lo;
     s16 hi;
@@ -4168,9 +4169,7 @@ s32 fn_3_5070(void) {
     n = lbl_3_bss_18 + 1;
     lbl_3_bss_18 = (n < 10) ? n : 10;
 
-    values.p = 0;
-    menu.p = &lbl_3_bss_F0;
-    state = menu.p->unk_C;
+    state = lbl_3_bss_F0.unk_C;
     switch (state) {
     case 0:
         dir = 0;
@@ -4204,7 +4203,7 @@ s32 fn_3_5070(void) {
             return 0;
         }
         if (PAD_BIT(lbl_1_bss_9F8[player].pressed.buttons, 8)) {
-            menu.p->unk_C++;
+            lbl_3_bss_F0.unk_C++;
             fn_1_A2D84(0xA9010100);
             fn_3_BD00(1, 0, 16, 0x20000000);
         } else if (PAD_BIT(lbl_1_bss_9F8[player].pressed.buttons, 9)) {
@@ -4213,25 +4212,25 @@ s32 fn_3_5070(void) {
         }
         break;
     case 1:
-        if (!(lbl_3_bss_140.unk_0[menu.p->unk_8].unk_0 & 0x80000000)) {
+        if (!(lbl_3_bss_140.unk_0[lbl_3_bss_F0.unk_8].unk_0 & 0x80000000)) {
             lo = 0;
             hi = 1;
         } else {
             lo = 0;
             hi = 3;
-            if (!(lbl_3_bss_140.unk_0[menu.p->unk_8].unk_0 & 0x40000000)) {
+            if (!(lbl_3_bss_140.unk_0[lbl_3_bss_F0.unk_8].unk_0 & 0x40000000)) {
                 lo = 2;
             }
         }
-        values.p = &lbl_3_bss_F0.unk_E;
-        v = values.p[state];
+        values = menuValues();
+        v = values[state];
         if (v < lo) {
             v = lo;
         } else if (v > hi) {
             v = hi;
         }
-        values.p[state] = v;
-        old = values.p[menu.p->unk_C];
+        values[state] = v;
+        old = values[lbl_3_bss_F0.unk_C];
         dir = 0;
         if ((PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 0)) || (PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 0))) {
             dir = -1;
@@ -4241,15 +4240,15 @@ s32 fn_3_5070(void) {
         }
         /* Read the active menu state after polling input. */
         {
-            s32 state = (s16)menu.p->unk_C;
-            values.p[state] = stepMenuValue(values.p[state], dir, lo, hi);
+            s32 state = (s16)lbl_3_bss_F0.unk_C;
+            values[state] = stepMenuValue(values[state], dir, lo, hi);
         }
-        if (old != values.p[menu.p->unk_C]) {
+        if (old != values[lbl_3_bss_F0.unk_C]) {
             fn_1_A2D84(0xA9010000);
         }
         if (PAD_BIT(lbl_1_bss_9F8[player].pressed.buttons, 8)) {
-            if (!(lbl_3_bss_140.unk_0[menu.p->unk_8].unk_0 & 0x80000000)) {
-                switch (values.p[menu.p->unk_C]) {
+            if (!(lbl_3_bss_140.unk_0[lbl_3_bss_F0.unk_8].unk_0 & 0x80000000)) {
+                switch (values[lbl_3_bss_F0.unk_C]) {
                 case 0:
                     result = 1;
                     break;
@@ -4258,7 +4257,7 @@ s32 fn_3_5070(void) {
                     break;
                 }
             } else {
-                switch (values.p[menu.p->unk_C]) {
+                switch (values[lbl_3_bss_F0.unk_C]) {
                 case 0:
                     result = 3;
                     break;
@@ -4274,11 +4273,11 @@ s32 fn_3_5070(void) {
                     lbl_3_bss_18__fzgx_offset_5 = 0;
                     break;
                 }
-                menu.p->unk_C = 0;
+                lbl_3_bss_F0.unk_C = 0;
             }
             fn_1_A2D84(0xA9010100);
         } else if (PAD_BIT(lbl_1_bss_9F8[player].pressed.buttons, 9)) {
-            menu.p->unk_C--;
+            lbl_3_bss_F0.unk_C--;
             fn_1_A2D84(0xA9010200);
             fn_3_BD00(1, 0, 16, 0x10000000);
         }
