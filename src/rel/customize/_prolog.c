@@ -197,9 +197,11 @@ static inline void helper_c(Bss20 *bss20) {
     lbl_3_bss_20[103] = 6;
 }
 
+/* The index table at the head of the work buffer; its local is numbered with the inlined body. */
+static inline Bss20 *indexTable(void) { Bss20 *p = (Bss20 *)lbl_3_bss_20; return p; }
+
 void fn_3_0(s16 arg0, s32 arg1) {
-    /* WARNING: compiler-diff device, not original code: one-field carrier keeps bss20 a variable (326 diff lines without) */
-    struct { Bss20 *value; } bss20;
+    Bss20 *bss20;
     s32 offset;
     u8 *p;
     u32 flags;
@@ -214,17 +216,17 @@ void fn_3_0(s16 arg0, s32 arg1) {
             s32 flag = 0;
 
             fn_80008BA8(lbl_3_bss_20, p + 0x81A4, 0x18);
-            bss20.value = (Bss20 *)lbl_3_bss_20;
+            bss20 = indexTable();
             for (i = 0; i < 3; i++) {
-                bss20.value->indices[i] = fn_1_14F118(bss20.value->parts[i].field_0, i);
-                if (bss20.value->indices[i] == -1) {
+                bss20->indices[i] = fn_1_14F118(bss20->parts[i].field_0, i);
+                if (bss20->indices[i] == -1) {
                     flag = 1;
                 }
-                if (arg1 != 0 && fn_1_F809C(bss20.value->parts[i].field_0) == 0) {
+                if (arg1 != 0 && fn_1_F809C(bss20->parts[i].field_0) == 0) {
                     flag = 1;
                 }
                 if (flag == 1) {
-                    helper(bss20.value);
+                    helper(bss20);
                     return;
                 }
             }
