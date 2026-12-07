@@ -11,26 +11,15 @@
 // lbl_1_data_43B8: .data size 0xC, 11 refs from live_camera.c
 extern u8 lbl_1_data_43B8[0xC];
 
-// lbl_1_bss_1148: .bss size 0x14, 9 refs from live_camera.c
-typedef struct {
-    u8 unk_0;  // 0 loads, 1 stores
-    u8 pad_1[0x7];
-    f32 unk_8;  // 2 loads, 4 stores
-    f32 unk_C;  // 2 loads, 5 stores
-    f32 unk_10;  // 3 loads, 2 stores
-} Obj_1_bss_1148;
-extern Obj_1_bss_1148 lbl_1_bss_1148;
+// lbl_1_bss_1148: .bss size 0x1, 9 refs from live_camera.c
+extern u8 lbl_1_bss_1148;
 
-// lbl_1_data_4484: .data size 0x70, 4 refs from live_camera.c (own data block)
-typedef struct {
-    s16 unk_0;  // 5 loads, 0 stores
-    u8 pad_2[0x6E];
-} Obj_1_data_4484;
-extern Obj_1_data_4484 lbl_1_data_4484;
+// lbl_1_data_4484: .data size 0x2, 4 refs from live_camera.c (own data block)
+extern s16 lbl_1_data_4484;
 
-// lbl_1_bss_17C4: .bss size 0xC, 4 refs from live_camera.c
+// lbl_1_bss_17C4: .bss size 0x4, 4 refs from live_camera.c
 typedef struct {
-    u32 unk_0;  // 3 loads, 0 stores
+    u32 unk_0;  // 4 loads, 0 stores
     f32 unk_4;  // 4 loads, 0 stores
     u32 unk_8;  // 2 loads, 0 stores
     u32 unk_C;  // 2 loads, 0 stores
@@ -51,19 +40,12 @@ typedef struct {
     u32 unk_48;  // 1 loads, 0 stores
     u32 unk_4C;  // 1 loads, 0 stores
     s16 unk_50;  // 1 loads, 0 stores
+    u8 pad_52[0x2];
 } Obj_1_bss_17C4_At0;
-typedef struct {
-    Obj_1_bss_17C4_At0 *unk_0;  // 4 loads, 0 stores
-    u8 pad_4[0x8];
-} Obj_1_bss_17C4;
-extern Obj_1_bss_17C4 lbl_1_bss_17C4;
+extern Obj_1_bss_17C4_At0 *lbl_1_bss_17C4;  // array of 0x54-byte records
 
-// lbl_1_data_44F4: .data size 0x14, 3 refs from live_camera.c (own data block)
-typedef struct {
-    u32 unk_0;  // 3 loads, 0 stores
-    u8 pad_4[0x10];
-} Obj_1_data_44F4;
-extern Obj_1_data_44F4 lbl_1_data_44F4;
+// lbl_1_data_44F4: .data size 0x4, 3 refs from live_camera.c (own data block)
+extern s32 lbl_1_data_44F4;
 
 // lbl_1_data_47B4: .data size 0x280, 2 refs from live_camera.c (own data block)
 typedef struct {
@@ -144,8 +126,8 @@ extern u8 lbl_1_bss_115C;
 // lbl_1_bss_1800: .bss size 0x10, 2 refs from live_camera.c
 extern u8 lbl_1_bss_1800[0x10];
 
-// lbl_1_data_4440: .data size 0x44, 2 refs from live_camera.c (own data block)
-#include "rel/main_rel/data/lbl_1_data_4440.h"
+// lbl_1_data_4440: .data size 0x1C, 2 refs from live_camera.c (own data block)
+extern u32 lbl_1_data_4440[0x7];
 
 // lbl_1_data_4AA0: .data size 0x6E0, 2 refs from live_camera.c (own data block)
 typedef struct {
