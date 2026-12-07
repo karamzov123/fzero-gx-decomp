@@ -210,11 +210,11 @@ typedef struct AXRNAHandle {
     SJCK input_chunks[2];
     SJCK buffer_chunks[2];
 // Hardware or OS state can change asynchronously.
-    volatile int transfer_pending[2];
+    int transfer_pending[2];
     int transfer_samples;
     int transfer_position;
 // Hardware or OS state can change asynchronously.
-    volatile int flash_pending[2];
+    int flash_pending[2];
     int flash_samples;
     int flash_position;
     int bits_per_sample;
@@ -753,11 +753,11 @@ typedef struct AXRNAHandle_u1 {
     SJCK_u1 input_chunks[2];
     SJCK_u1 buffer_chunks[2];
 // Hardware or OS state can change asynchronously.
-    volatile int transfer_pending[2];
+    int transfer_pending[2];
     int transfer_samples;
     int transfer_position;
 // Hardware or OS state can change asynchronously.
-    volatile int flash_pending[2];
+    int flash_pending[2];
     int flash_samples;
     int flash_position;
     int bits_per_sample;
@@ -902,11 +902,11 @@ typedef struct AXRNAHandle_u2 {
     SJCK_u2 input_chunks[2];
     SJCK_u2 buffer_chunks[2];
 // Hardware or OS state can change asynchronously.
-    volatile int transfer_pending[2];
+    int transfer_pending[2];
     int transfer_samples;
     int transfer_position;
 // Hardware or OS state can change asynchronously.
-    volatile int flash_pending[2];
+    int flash_pending[2];
     int flash_samples;
     int flash_position;
     int bits_per_sample;
