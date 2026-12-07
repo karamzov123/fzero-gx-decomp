@@ -97,9 +97,6 @@ rel/title/data/lbl_8_bss_0.c:
 rel/title/data/lbl_8_bss_20.c:
 	.bss        start:0x00000020 end:0x00000228 align:32
 
-rel/title/data/lbl_8_bss_230.c:
-	.bss        start:0x00000230 end:0x00000238 align:16
-
 rel/title/data/lbl_8_bss_2A8.c:
 	.bss        start:0x000002A8 end:0x000002B0 align:8
 
@@ -117,7 +114,7 @@ rel/title/data/lbl_8_bss_3D0.c:
 
 rel/title/_prolog.c:
 	.text       start:0x00000000 end:0x0000082C align:4
-	.bss        start:0x00000228 end:0x00000230 align:8
+	.bss        start:0x00000228 end:0x00000238 align:8
 
 rel/title/name_entry.c:
 	.text       start:0x0000D630 end:0x000100C4 align:4

@@ -21,7 +21,7 @@ rel/main_rel/alloc.c:
 	.text       start:0x00004928 end:0x00005124 align:4
 	.rodata     start:0x00000160 end:0x00000178 align:8
 	.data       start:0x00002CD0 end:0x00002CF8 align:8
-	.bss        start:0x00000F60 end:0x00000F68 align:8
+	.bss        start:0x00000F58 end:0x00000F68 align:8
 
 rel/main_rel/camera.c:
 	.text       start:0x00005124 end:0x00008B10 align:4
@@ -1072,9 +1072,6 @@ rel/main_rel/data/lbl_1_bss_DB8.c:
 
 rel/main_rel/data/lbl_1_bss_DC0.c:
 	.bss        start:0x00000DC0 end:0x00000F58 align:32
-
-rel/main_rel/data/lbl_1_bss_F58.c:
-	.bss        start:0x00000F58 end:0x00000F60 align:8
 
 rel/main_rel/data/camera_transition_count.c:
 	.bss        start:0x00001008 end:0x00001010 align:8

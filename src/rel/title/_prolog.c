@@ -162,7 +162,6 @@ extern u8 lbl_8_data_E8__fzgx_offset_0[];
 extern u8 lbl_8_data_F0__fzgx_offset_0[];
 extern u8 lbl_8_data_FC__fzgx_offset_0[];
 extern void fn_1_D0790(void);
-extern u8 lbl_8_bss_230;
 extern struct fn_8_784_lbl_1_bss_6EAD0 lbl_1_bss_6EAD0;
 extern s8 fn_1_5370(s8 arg0, s32 arg1);
 extern void fn_1_A1588(void *h, u8 track);
@@ -194,6 +193,9 @@ extern u8 lbl_8_bss_C;
 extern u8 lbl_8_bss_20[];
 
 #pragma section code_type ".fzgxpool"
+u8 lbl_8_bss_230;
+u32 lbl_8_bss_234;
+
 __declspec(section ".fzgxpool") static void fzgx_pool_prime1(void) {
     volatile f32 s;  /* fzgx-allow: S2 pool primer sinks */
     s = 320.0f;

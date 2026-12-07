@@ -19404,19 +19404,6 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_bss_F58.c",
-    "symbols": [
-      "lbl_1_bss_F58",
-      "lbl_1_bss_F5C"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
     "source": "rel/main_rel/data/lbl_1_bss_F8.c",
     "symbols": [
       "lbl_1_bss_F8",
@@ -27697,19 +27684,6 @@
     "symbols": [
       "lbl_8_bss_20",
       "lbl_8_bss_224"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "title",
-    "source": "rel/title/data/lbl_8_bss_230.c",
-    "symbols": [
-      "lbl_8_bss_230",
-      "lbl_8_bss_234"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
