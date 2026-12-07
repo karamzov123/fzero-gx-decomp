@@ -3498,6 +3498,7 @@ void fn_1_EB8F4(void)
     fn_1_49410();
     fn_1_49614();
 }
+#pragma fp_contract reset
 /* fzgx:end fn_1_EB8F4 */
 
 /* fzgx:begin fn_1_EC900 noprologue */

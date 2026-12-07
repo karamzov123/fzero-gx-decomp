@@ -610,26 +610,15 @@ s32 fn_1_12A7C4(void *arg0, void *arg1, void *arg2) {
 /* fzgx:end fn_1_12A7C4 */
 
 /* fzgx:begin fn_1_12A8A4 */
-typedef struct ArchiveState {
-    s32 count;
-    s32 loaded;
-    u8 pad[4];
-    u8 entries[1];
-} ArchiveState;
-
-#pragma opt_propagation off
 s32 fn_1_12A8A4(u32 arg0, void *arg1) {
     u8 *entries;
     s32 result;
     u8 work[12];
     u8 info[0x60];
-    ArchiveState *state;
 
-    state = (ArchiveState *)&lbl_1_bss_897A0;
-
-    if (state->loaded != 0) {
-        s32 count = state->count;
-        entries = state->entries;
+    if (lbl_1_bss_897A4 != 0) {
+        s32 count = lbl_1_bss_897A0;
+        entries = (u8 *)&lbl_1_bss_897AC;
         if (fn_8006A480(entries + count * 0x6C + 0x4C,
                         (void *)arg0, work) != 0) {
             result = fn_8006A998(work);
@@ -655,32 +644,19 @@ s32 fn_1_12A8A4(u32 arg0, void *arg1) {
 
     return 1;
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_12A8A4 */
 
 /* fzgx:begin fn_1_12A9BC */
-typedef struct fn_1_12A9BC_ArchiveState {
-    s32 count;
-    s32 loaded;
-    u8 pad[4];
-    u8 entries[1];
-} fn_1_12A9BC_ArchiveState;
-
-
-#pragma opt_propagation off
 s32 fn_1_12A9BC(void *arg0, void *arg1) {
     u8 *entries;
     s32 result;
     s32 ok = 1;
     u8 work[12];
     u8 info[0x50];
-    fn_1_12A9BC_ArchiveState *state;
 
-    state = (fn_1_12A9BC_ArchiveState *)&lbl_1_bss_897A0;
-
-    if (state->loaded != 0) {
-        s32 count = state->count;
-        entries = state->entries;
+    if (lbl_1_bss_897A4 != 0) {
+        s32 count = lbl_1_bss_897A0;
+        entries = (u8 *)&lbl_1_bss_897AC;
         if (fn_8006A480(entries + count * 0x6C + 0x4C,
                         arg0, work) != 0) {
             result = fn_8006A998(work);
@@ -708,7 +684,6 @@ s32 fn_1_12A9BC(void *arg0, void *arg1) {
 
     return ok;
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_12A9BC */
 
 /* fzgx:begin fn_1_12AAC8 noprologue */
