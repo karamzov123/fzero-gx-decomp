@@ -1688,7 +1688,7 @@ void fn_1_727C(void) {
     
     index = fn_1_86624();
     camera_index = lbl_1_bss_F68->unk_4A;
-    if (!(lbl_1_bss_F68 != 0 && index != 0 && (lbl_1_bss_6EAB4.unk_0 & 0x20) == 0
+    if (!(lbl_1_bss_F68 != 0 && index != 0 && (lbl_1_bss_6EAB4 & 0x20) == 0
         && fn_1_3F864() != 0 && fn_1_4C10() == 0 && lbl_1_bss_6F244[0] != 0
         && lbl_1_bss_6EAC6 != 0)) {
         return;
