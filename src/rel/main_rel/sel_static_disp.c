@@ -1866,6 +1866,7 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     fn_1_52070(320);
     }
 }
+#pragma pool_data reset
 /* fzgx:end fn_1_133E04 */
 
 /* fzgx:begin fn_1_134A4C */
