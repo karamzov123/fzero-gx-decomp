@@ -2827,7 +2827,7 @@ void fn_1_F6A8(void) {
     dat->unk_144 = 0;
     st->unk_684 = 0;
 
-    mode = *(s16 *)&lbl_1_bss_960;
+    mode = lbl_1_bss_960;
     if (mode == 10) {
         sprintf(path, (const char *)dat + 0x284, fn_1_3F1F8());
         if (fn_1_45730(path, &file) == 0) {
@@ -2943,7 +2943,7 @@ void fn_1_FA84(void) {
     v3 = 0;
     if ((s32)p_lbl_1_data_43B8->unk_13C > 0) {
     p_lbl_1_data_43B8->unk_13C = -1;
-    v0 = *(u32 *)&lbl_801A6410;
+    v0 = lbl_801A6410;
     v1 = (u32)((u8 *)p_lbl_1_data_43B8 + 104);
     v2 = p_lbl_1_bss_1148->unk_67C;
     v3 = 1472;
@@ -2956,7 +2956,7 @@ void fn_1_FA84(void) {
     v7 = v3;
     if ((s32)p_lbl_1_data_43B8->unk_140 > 0) {
     p_lbl_1_data_43B8->unk_140 = -1;
-    v4 = *(u32 *)&lbl_801A6410;
+    v4 = lbl_801A6410;
     v5 = (u32)((u8 *)p_lbl_1_data_43B8 + 104);
     v6 = p_lbl_1_bss_1148->unk_680;
     v7 = 1473;
@@ -2966,7 +2966,7 @@ void fn_1_FA84(void) {
     v8 = v4;
     if ((s32)p_lbl_1_data_43B8->unk_144 > 0) {
     p_lbl_1_data_43B8->unk_144 = -1;
-    v8 = *(u32 *)&lbl_801A6410;
+    v8 = lbl_801A6410;
     t2 = fn_1_46B4(v8, p_lbl_1_bss_1148->unk_684, (u32)((u8 *)p_lbl_1_data_43B8 + 104), 1474);
     v8 = t2;
     }

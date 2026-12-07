@@ -213,6 +213,7 @@ const s16 lbl_800900A0__fzgx_offset_30[1024] = {
 const char lbl_800900A0__fzgx_offset_830[] = "%08X";
 const char lbl_800900A0__fzgx_offset_838[] = "E1060101 ADXB_DecodeHeaderAdx: ";
 const char lbl_800900A0__fzgx_offset_858[] = "can't play AHX data by this handle";
+const char lbl_800900A0__fzgx_offset_87C[] = "CRI-MW";
 
 AdxBasicDecoderExt lbl_8017A29C[16];
 
@@ -281,6 +282,7 @@ static void fzgx_bss_layout(void) {
     s = *lbl_800900A0__fzgx_offset_830;
     s = *lbl_800900A0__fzgx_offset_838;
     s = *lbl_800900A0__fzgx_offset_858;
+    s = *lbl_800900A0__fzgx_offset_87C;
 }
 #pragma section code_type ".text"
 

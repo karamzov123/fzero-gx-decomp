@@ -450,7 +450,7 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
         v13 = 0;
         if (v12 == (u8)fn_1_D66B0()) {
             s16 active;
-            if (*(s16 *)&lbl_1_bss_960 == 1) {
+            if (lbl_1_bss_960 == 1) {
                 s32 activeOffset = lbl_1_bss_962 * 0x94;
                 u8 *activeData = (u8 *)lbl_1_bss_8B3A0.unk_A4;
                 activeData += activeOffset;
@@ -464,7 +464,7 @@ s32 fn_1_131C08(struct fn_1_131C08_Arg0 *arg0, f32 arg1)
     } else {
         s16 active;
         v12 = v0;
-        if (*(s16 *)&lbl_1_bss_960 == 1) {
+        if (lbl_1_bss_960 == 1) {
             s32 activeOffset = lbl_1_bss_962 * 0x94;
             u8 *activeData = (u8 *)lbl_1_bss_8B3A0.unk_A4;
             u8 *activeAddress = activeData + activeOffset;
@@ -798,9 +798,9 @@ void fn_1_132774(void *arg0) {
     fn_1_1380F0(fn_1_13F7F8(2, (s16)lbl_801A66B4));
 
     if (work->unk_94 & 0x20000000) {
-        if (*(s16 *)&lbl_1_bss_960 == 2) {
+        if (lbl_1_bss_960 == 2) {
             fn_1_13ABA8(0x88000000);
-        } else if (*(s16 *)&lbl_1_bss_960 == 9) {
+        } else if (lbl_1_bss_960 == 9) {
             fn_1_13ABA8(0x08000000);
         } else if (work->unk_94 & 0x02000000) {
             fn_1_13ABA8(0x28000000);
@@ -916,7 +916,7 @@ void fn_1_132774(void *arg0) {
         }
     }
 
-    if (*(s16 *)&lbl_1_bss_960 != 2 && !(work->unk_94 & 0x02000000)) {
+    if (lbl_1_bss_960 != 2 && !(work->unk_94 & 0x02000000)) {
         s32 car;
         s16 time;
         s16 cur = lbl_1_bss_962;

@@ -2070,17 +2070,16 @@ fn_1_49590(0.5f);
 }
 }
 
-/* WARNING: compiler-diff device, not original code (carried from main). Without it fn_4_2394 differs in 30 words. */
-#pragma opt_lifetimes off
-
 void fn_4_2394(char *label, s32 right, u16 depth, GXColor outline, GXColor fill, s32 value) {
 char buf[64];
 f32 left;
 f32 halfH;
 f32 top;
-f32 halfW;
+f32 edge_r;
 f32 x;
+f32 halfW;
 f32 z;
+f32 edge_b;
 
 fn_1_49410();
 fn_1_49738(fn_1_5233C);
@@ -2104,20 +2103,20 @@ x += 50.0f + halfW;
 fn_800371F8(1, fill);
 fn_8003462C(0x80, 7, 4);
 left = x - halfW;
-halfW = x + halfW;
+edge_r = x + halfW;
 top = 320.0f - halfH;
-halfH = 320.0f + halfH;
+edge_b = 320.0f + halfH;
 GXWGFifo.f32 = top;
 GXWGFifo.f32 = left;
 GXWGFifo.f32 = z;
-GXWGFifo.f32 = halfH;
+GXWGFifo.f32 = edge_b;
 GXWGFifo.f32 = left;
 GXWGFifo.f32 = z;
-GXWGFifo.f32 = halfH;
-GXWGFifo.f32 = halfW;
+GXWGFifo.f32 = edge_b;
+GXWGFifo.f32 = edge_r;
 GXWGFifo.f32 = z;
 GXWGFifo.f32 = top;
-GXWGFifo.f32 = halfW;
+GXWGFifo.f32 = edge_r;
 GXWGFifo.f32 = z;
 fn_800746A8(10, 0);
 fn_800371F8(1, outline);
@@ -2125,26 +2124,26 @@ fn_8003462C(0xA8, 7, 2);
 GXWGFifo.f32 = top;
 GXWGFifo.f32 = left;
 GXWGFifo.f32 = z;
-GXWGFifo.f32 = halfH;
+GXWGFifo.f32 = edge_b;
 GXWGFifo.f32 = left;
 GXWGFifo.f32 = z;
 fn_8003462C(0xA8, 7, 2);
-GXWGFifo.f32 = halfH;
+GXWGFifo.f32 = edge_b;
 GXWGFifo.f32 = left;
 GXWGFifo.f32 = z;
-GXWGFifo.f32 = halfH;
-GXWGFifo.f32 = halfW;
+GXWGFifo.f32 = edge_b;
+GXWGFifo.f32 = edge_r;
 GXWGFifo.f32 = z;
 fn_8003462C(0xA8, 7, 2);
-GXWGFifo.f32 = halfH;
-GXWGFifo.f32 = halfW;
+GXWGFifo.f32 = edge_b;
+GXWGFifo.f32 = edge_r;
 GXWGFifo.f32 = z;
 GXWGFifo.f32 = top;
-GXWGFifo.f32 = halfW;
+GXWGFifo.f32 = edge_r;
 GXWGFifo.f32 = z;
 fn_8003462C(0xA8, 7, 2);
 GXWGFifo.f32 = top;
-GXWGFifo.f32 = halfW;
+GXWGFifo.f32 = edge_r;
 GXWGFifo.f32 = z;
 GXWGFifo.f32 = top;
 GXWGFifo.f32 = left;
@@ -2164,7 +2163,6 @@ fn_1_4AE0C("%4d", value);
 }
 }
 
-#pragma opt_lifetimes reset
 
 /* WARNING: compiler-diff device, not original code. Reason: retail .rodata 0x194-0x19C holds
    64.0f, 280.0f, 576.0f (the bar panel of fn_4_28FC) before fn_4_2700's 2.0f. No helper shape
