@@ -5788,11 +5788,7 @@
       "-inline",
       "on,noauto"
     ],
-    "collapsed": true,
-    "pool": {
-      "@299": "lbl_80090018",
-      "@300": "lbl_80090038"
-    }
+    "collapsed": true
   },
   {
     "module": "main",
