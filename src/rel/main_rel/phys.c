@@ -5009,23 +5009,23 @@ void fn_1_E52F8(Sig_fn_1_E52F8_Arg *arg0, void (*fmt)(const char *, ...))
 /* fzgx:begin fn_1_E5430 */
 #include "game/main_rel/phys_types.h"
 /* Data-ownership blocker: this unit is scheduled against the declared aggregate (Obj_1_bss_*), which the other units in the file see as separate scalars; the TU collapse removes this redeclaration. */
-extern Obj_1_bss_7AE88 lbl_1_bss_7AE88;
+extern PhysTables lbl_1_bss_7AE88;
 s16 fn_1_E5430(s16 index) {
-    Obj_1_bss_7AE88 *obj = (Obj_1_bss_7AE88 *)&lbl_1_bss_7AE88;
+    PhysTables *obj = &lbl_1_bss_7AE88;
 
     switch (index) {
     case 0:
-        return obj->unk_4;
+        return obj->slot[0].count;
     case 1:
-        return obj->unk_C;
+        return obj->slot[1].count;
     case 2:
-        return obj->unk_14;
+        return obj->slot[2].count;
     case 3:
-        return obj->unk_1C;
+        return obj->slot[3].count;
     case 4:
-        return obj->unk_24;
+        return obj->slot[4].count;
     case 5:
-        return obj->unk_2C;
+        return obj->slot[5].count;
     default:
         return -1;
     }
@@ -5034,21 +5034,21 @@ s16 fn_1_E5430(s16 index) {
 
 /* fzgx:begin fn_1_E54A8 */
 void * fn_1_E54A8(s16 type, s16 index) {
-    Obj_1_bss_7AE88 *base = (Obj_1_bss_7AE88 *)&lbl_1_bss_7AE88;
+    PhysTables *base = &lbl_1_bss_7AE88;
 
     switch (type) {
     case 0:
-        return (void *)(base->unk_0 + index * 0x1a8);
+        return (void *)(base->slot[0].objs + index * 0x1a8);
     case 1:
-        return (void *)(base->unk_8 + index * 0x1a8);
+        return (void *)(base->slot[1].objs + index * 0x1a8);
     case 2:
-        return ((char *)base->unk_10 + index * 0x1a8);
+        return ((char *)base->slot[2].objs + index * 0x1a8);
     case 3:
-        return (void *)(base->unk_18 + index * 0x1a8);
+        return (void *)(base->slot[3].objs + index * 0x1a8);
     case 4:
-        return (void *)(base->unk_20 + index * 0x1a8);
+        return (void *)(base->slot[4].objs + index * 0x1a8);
     case 5:
-        return (void *)(base->unk_28 + index * 0x1a8);
+        return (void *)(base->slot[5].objs + index * 0x1a8);
     default:
         return (void *)0;
     }
@@ -5061,29 +5061,29 @@ extern void fn_1_8D1C8(void *object, void (*callback)(void), int arg);
 
 
 typedef struct { u8 pad[0x138]; u64 flags; u8 tail[0x68]; } E5568Entry;
-static inline s16 E5568Count(s16 id, Obj_1_bss_7AE88 *p) {
+static inline s16 E5568Count(s16 id, PhysTables *p) {
  switch(id) {
- case 0: return p->unk_4;
- case 1: return p->unk_C;
- case 2: return p->unk_14;
- case 3: return p->unk_1C;
- case 4: return p->unk_24;
- case 5: return p->unk_2C;
+ case 0: return p->slot[0].count;
+ case 1: return p->slot[1].count;
+ case 2: return p->slot[2].count;
+ case 3: return p->slot[3].count;
+ case 4: return p->slot[4].count;
+ case 5: return p->slot[5].count;
  default: return -1;
  }
 }
-static inline E5568Entry *E5568Base(s16 id, Obj_1_bss_7AE88 *p) {
+static inline E5568Entry *E5568Base(s16 id, PhysTables *p) {
  switch(id) {
- case 0: return (E5568Entry *)p->unk_0;
- case 1: return (E5568Entry *)p->unk_8;
- case 2: return (E5568Entry *)p->unk_10;
- case 3: return (E5568Entry *)p->unk_18;
- case 4: return (E5568Entry *)p->unk_20;
- case 5: return (E5568Entry *)p->unk_28;
+ case 0: return (E5568Entry *)p->slot[0].objs;
+ case 1: return (E5568Entry *)p->slot[1].objs;
+ case 2: return (E5568Entry *)p->slot[2].objs;
+ case 3: return (E5568Entry *)p->slot[3].objs;
+ case 4: return (E5568Entry *)p->slot[4].objs;
+ case 5: return (E5568Entry *)p->slot[5].objs;
  default: return 0;
  }
 }
-static inline s16 E5568FlagCount(s16 id, Obj_1_bss_7AE88 *p, u64 mask, u64 zero) {
+static inline s16 E5568FlagCount(s16 id, PhysTables *p, u64 mask, u64 zero) {
  s32 i;
  s16 count = 0;
  s16 n = E5568Count(id, p);
@@ -5094,7 +5094,7 @@ static inline s16 E5568FlagCount(s16 id, Obj_1_bss_7AE88 *p, u64 mask, u64 zero)
  return count;
 }
 s16 fn_1_E5568(s16 id) {
- Obj_1_bss_7AE88 *p = (Obj_1_bss_7AE88 *)&lbl_1_bss_7AE88;
+ PhysTables *p = &lbl_1_bss_7AE88;
  s16 total = E5568Count(id, p);
  s16 count = E5568FlagCount(id, p, 0x800000000ULL, 0);
  return count == -1 ? count : (s16)(total - count);
@@ -5995,7 +5995,7 @@ void fn_1_E5CC4(PhysObj *objs, s16 count) {
 /* fzgx:begin fn_1_E733C noprologue */
 #include "game/main_rel/phys_types.h"
 /* Data-ownership blocker: this unit is scheduled against the declared aggregate (Obj_1_bss_*), which the other units in the file see as separate scalars; the TU collapse removes this redeclaration. */
-extern Obj_1_bss_7AE88 lbl_1_bss_7AE88;
+extern PhysTables lbl_1_bss_7AE88;
 #include "types.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
@@ -7205,7 +7205,7 @@ void fn_1_E87FC(E87FCObj *obj) {
 /* fzgx:begin fn_1_E8938 */
 #include "game/main_rel/phys_types.h"
 /* Data-ownership blocker: this unit is scheduled against the declared aggregate (Obj_1_bss_*), which the other units in the file see as separate scalars; the TU collapse removes this redeclaration. */
-extern Obj_1_bss_7AE88 lbl_1_bss_7AE88;
+extern PhysTables lbl_1_bss_7AE88;
 extern PhysScreenState lbl_1_bss_7AEB8;
 /* (*((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)): .bss size 0x14C, referenced by 87 functions, shape {'object': 253} */
 /* object reached through ((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_A4 */
@@ -7343,54 +7343,6 @@ u32 unk_D4; /* 2 loads, 0 stores */
 
 /* Generated by `fzgx headers --module main_rel --tu phys.c`: globals of phys.c (referenced by its */
 /* functions or living in its .data block), layouts recovered from every access in the module. */
-/* (*((fn_1_E8938_Obj_1_bss_7AE88 *)&lbl_1_bss_7AE88)): .bss size 0x30, 11 refs from phys.c */
-/* one layout for every TU header that declares this symbol (librarian, typedefs.json) */
-typedef struct {
-u8 pad_0[0x554];
-f32 unk_554; /* 1 loads, 0 stores */
-u8 pad_558[0x24];
-f32 unk_57C; /* 1 loads, 0 stores */
-u8 pad_580[0x6C];
-f32 unk_5EC; /* 1 loads, 0 stores */
-u8 pad_5F0[0x14EC];
-f32 unk_1ADC; /* 1 loads, 0 stores */
-u8 pad_1AE0[0x24];
-f32 unk_1B04; /* 1 loads, 0 stores */
-u8 pad_1B08[0x6C];
-f32 unk_1B74; /* 1 loads, 0 stores */
-u8 pad_1B78[0xAFC];
-f32 unk_2674; /* 1 loads, 0 stores */
-u8 pad_2678[0x24];
-f32 unk_269C; /* 1 loads, 0 stores */
-u8 pad_26A0[0x6C];
-f32 unk_270C; /* 1 loads, 0 stores */
-u8 pad_2710[0x508C];
-f32 unk_779C; /* 2 loads, 0 stores */
-u8 pad_77A0[0x24];
-f32 unk_77C4; /* 2 loads, 0 stores */
-u8 pad_77C8[0x6C];
-f32 unk_7834; /* 2 loads, 0 stores */
-} fn_1_E8938_Obj_1_bss_7AE88_At10;
-typedef struct {
-u32 unk_0; /* 13 loads, 3 stores */
-s16 unk_4; /* 12 loads, 3 stores */
-u8 pad_6[0x2];
-u32 unk_8; /* 12 loads, 3 stores */
-s16 unk_C; /* 11 loads, 5 stores */
-u8 pad_E[0x2];
-fn_1_E8938_Obj_1_bss_7AE88_At10 *unk_10; /* 20 loads, 3 stores */
-s16 unk_14; /* 11 loads, 5 stores */
-u8 pad_16[0x2];
-u32 unk_18; /* 12 loads, 3 stores */
-s16 unk_1C; /* 11 loads, 3 stores */
-u8 pad_1E[0x2];
-u32 unk_20; /* 12 loads, 3 stores */
-s16 unk_24; /* 11 loads, 4 stores */
-u8 pad_26[0x2];
-u32 unk_28; /* 12 loads, 3 stores */
-s16 unk_2C; /* 12 loads, 5 stores */
-u8 pad_2E[0x2];
-} fn_1_E8938_Obj_1_bss_7AE88;
 
 /* lbl_1_data_3DC98: .data size 0x6, 4 refs from phys.c */
 
@@ -7429,25 +7381,25 @@ return &((E8938Entry *)((fn_1_E8938_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk
 }
 return 0;
 }
-static inline E8938Phys *E8938_get_impl(fn_1_E8938_Obj_1_bss_7AE88 *groups,s16 group,s16 index) {
+static inline E8938Phys *E8938_get_impl(PhysTables *groups,s16 group,s16 index) {
 switch(group) {
-case 0: return &((E8938Phys *)groups->unk_0)[index];
-case 1: return &((E8938Phys *)groups->unk_8)[index];
-case 2: return &((E8938Phys *)groups->unk_10)[index];
-case 3: return &((E8938Phys *)groups->unk_18)[index];
-case 4: return &((E8938Phys *)groups->unk_20)[index];
-case 5: return &((E8938Phys *)groups->unk_28)[index];
+case 0: return &((E8938Phys *)groups->slot[0].objs)[index];
+case 1: return &((E8938Phys *)groups->slot[1].objs)[index];
+case 2: return &((E8938Phys *)groups->slot[2].objs)[index];
+case 3: return &((E8938Phys *)groups->slot[3].objs)[index];
+case 4: return &((E8938Phys *)groups->slot[4].objs)[index];
+case 5: return &((E8938Phys *)groups->slot[5].objs)[index];
 }
 return 0;
 }
-static inline s16 E8938_count_impl(fn_1_E8938_Obj_1_bss_7AE88 *groups,s16 group) {
+static inline s16 E8938_count_impl(PhysTables *groups,s16 group) {
 switch(group) {
-case 0: return groups->unk_4;
-case 1: return groups->unk_C;
-case 2: return groups->unk_14;
-case 3: return groups->unk_1C;
-case 4: return groups->unk_24;
-case 5: return groups->unk_2C;
+case 0: return groups->slot[0].count;
+case 1: return groups->slot[1].count;
+case 2: return groups->slot[2].count;
+case 3: return groups->slot[3].count;
+case 4: return groups->slot[4].count;
+case 5: return groups->slot[5].count;
 }
 return -1;
 }
@@ -7542,7 +7494,7 @@ return 0;
 s32 fn_1_E8938(u32 arg0, u32 arg1) {
 u8 *p_lbl_1_data_3DC98;
 u8 *pool;
-fn_1_E8938_Obj_1_bss_7AE88 *p_lbl_1_bss_7AE88;
+PhysTables *p_lbl_1_bss_7AE88;
 s32 v0;
 s32 v1;
 Sig_fn_1_24F10_Fn_1_24F10 *v2;
@@ -7574,7 +7526,7 @@ f32 size;
 f32 depth;
 f32 f;
 p_lbl_1_data_3DC98=(u8 *)&lbl_1_data_3DC98;
-p_lbl_1_bss_7AE88=(fn_1_E8938_Obj_1_bss_7AE88 *)&(*((fn_1_E8938_Obj_1_bss_7AE88 *)&lbl_1_bss_7AE88));
+p_lbl_1_bss_7AE88=&lbl_1_bss_7AE88;
 pool=(u8 *)(((const f32 *)((f32 *)&lbl_1_rodata_6780)));
 
 t0=((Sig_fn_1_24F10_Fn_1_24F10 *)fn_1_86254(((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_9E));
@@ -7658,14 +7610,14 @@ lbl_8006E15C(size,size,depth);
 lbl_8006DB74(&matrix);
 lbl_8006DFE8(&matrix);
 fn_80072558();
-if(p->id==4 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[3],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
-if(p->id==15 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[16],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
-if(p->id==22 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[23],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
-if(p->id==63 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[72],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
-if(p->id==69 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[72],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
-if(p->id==103 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[117],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
-if(p->id==104 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[118],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
-if(p->id==115 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[116],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==4 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[3],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==15 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[16],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==22 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[23],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==63 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[72],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==69 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[72],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==103 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[117],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==104 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[118],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==115 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[116],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
 fn_80074918(1,1,0);
 fn_800728A8(2,1,0,10);
 fn_80072864(1);
