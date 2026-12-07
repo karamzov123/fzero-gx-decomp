@@ -66,19 +66,6 @@ typedef struct fn_1_58D38_EffectEntry {
 } fn_1_58D38_EffectEntry;
 
 /* _prologue */
-struct fn_1_5BF70_lbl_1_rodata_2950 {
-    u8 pad_0[0x8];
-    f32 unk_8;
-    u8 pad_C[0x14];
-    f64 unk_20;
-    u8 pad_28[0xC8];
-    f64 unk_F0;
-    f64 unk_F8;
-    u8 pad_100[0x30];
-    f64 unk_130;
-};
-
-/* _prologue */
 typedef struct {
     u8 unk00[0x18];
     s16 value18;
@@ -575,19 +562,6 @@ typedef struct fn_1_58D38_EffectEntry_fn_1_5AC48 {
     u16 unk_1A;
     u8 pad_1C[0xCC];
 } fn_1_58D38_EffectEntry_fn_1_5AC48;
-
-/* fn_1_5AC48 */
-struct fn_1_5BF70_lbl_1_rodata_2950_fn_1_5AC48 {
-    u8 pad_0[0x8];
-    f32 unk_8;
-    u8 pad_C[0x14];
-    f64 unk_20;
-    u8 pad_28[0xC8];
-    f64 unk_F0;
-    f64 unk_F8;
-    u8 pad_100[0x30];
-    f64 unk_130;
-};
 
 /* fn_1_5AC48 */
 typedef struct {
@@ -1148,11 +1122,6 @@ typedef struct CameraTarget {
 } CameraTarget;
 
 /* fn_1_5DFA4 */
-struct fn_1_AA54_lbl_1_rodata_388 {
-    f64 unk_0;
-};
-
-/* fn_1_5DFA4 */
 typedef struct Vec3f_5DFA4 {
     f32 x, y, z;
 } Vec3f_5DFA4;
@@ -1277,42 +1246,6 @@ typedef struct {
 } CarTestCar;
 
 /* fn_1_5DFA4 */
-struct fn_1_5DFA4_lbl_1_rodata_2950 {
-    u8 pad_0[0x4];
-    f32 unk_4;
-    u8 pad_8[0x20];
-    f32 unk_28;
-    u8 pad_2C[0xC];
-    f64 unk_38;
-    f64 unk_40;
-    f64 unk_48;
-    f32 unk_50;
-    f32 unk_54;
-    u8 pad_58[0x4];
-    f32 unk_5C;
-    u8 pad_60[0x20];
-    f32 unk_80;
-    u8 pad_84[0x8];
-    f32 unk_8C;
-    u8 pad_90[0x10];
-    f32 unk_A0;
-    u8 pad_A4[0x14];
-    f32 unk_B8;
-    u8 pad_BC[0x3C];
-    f64 unk_F8;
-    u8 pad_100[0x50];
-    f32 unk_150;
-    u8 pad_154[0x4];
-    f64 unk_158;
-    u8 pad_160[0x68];
-    f32 unk_1C8;
-    f32 unk_1CC;
-    f64 unk_1D0;
-    f32 unk_1D8;
-    f32 unk_1DC;
-};
-
-/* fn_1_5DFA4 */
 typedef struct {
     u8 pad_0[0x8];
     u32 flags;
@@ -1408,19 +1341,6 @@ struct fn_1_5F5C8_Arg0 {
 /* fn_1_5F5C8 */
 struct fn_1_5F5C8_lbl_1_data_1D628 {
     u32 unk_0;
-};
-
-/* fn_1_5F5C8 */
-struct fn_1_5F5C8_lbl_1_rodata_2950 {
-    f32 unk_0;
-    u8 pad_4[0x4];
-    f32 unk_8;
-    u8 pad_C[0x14];
-    f64 unk_20;
-    u8 pad_28[0x44];
-    f32 unk_6C;
-    u8 pad_70[0x48];
-    f32 unk_B8;
 };
 
 /* fn_1_5F654 */
@@ -1729,19 +1649,6 @@ typedef struct fn_1_58D38_EffectEntry_fn_1_60F84 {
 } fn_1_58D38_EffectEntry_fn_1_60F84;
 
 /* fn_1_60F84 */
-struct fn_1_5BF70_lbl_1_rodata_2950_fn_1_60F84 {
-    u8 pad_0[0x8];
-    f32 unk_8;
-    u8 pad_C[0x14];
-    f64 unk_20;
-    u8 pad_28[0xC8];
-    f64 unk_F0;
-    f64 unk_F8;
-    u8 pad_100[0x30];
-    f64 unk_130;
-};
-
-/* fn_1_60F84 */
 typedef struct {
     u8 unk00[0x18];
     s16 value18;
@@ -1892,34 +1799,6 @@ typedef struct {
     s16 unk_AC;
 } fn_1_61370_Obj;
 
-/* fn_1_61370 */
-typedef struct {
-    u8 pad_0[0x28];
-    f32 c_28; /* 0x028: 1.0 */
-    u8 pad_2c[0x24];
-    f32 c_50; /* 0x050: 0.0 */
-    u8 pad_54[0x88];
-    f32 c_dc; /* 0x0dc: 0.949999988079071 */
-    u8 pad_e0[0xe0];
-    f32 c_1c0; /* 0x1c0: 512.0 */
-    u8 pad_1c4[0xa4];
-    f64 c_268; /* 0x268: 0.003 */
-    u8 pad_270[0x40];
-    f32 c_2b0; /* 0x2b0: -0.8999999761581421 */
-} EffectPool61370;
-
-/* fn_1_61640 */
-struct Fn1_61640Pool {
-    u8 _pad00[0x28];
-    f32 initial;
-    u8 _pad2c[0xc];
-    f64 int_bias;
-    u8 _pad40[0x4c];
-    f32 scale;
-    u8 _pad90[0x200];
-    f64 threshold;
-};
-
 /* fn_1_61640 */
 struct Fn1_61640Object {
     u8 _pad10[0x10];
@@ -1973,21 +1852,6 @@ struct obj_state {
 	u8 pad54[0x40];
 	f32 f94;
 	f32 f98;
-};
-
-/* fn_1_619E4 */
-struct fn_1_619E4_pool {
-u8 pad_0[0x28];
-f32 one;
-u8 pad_2C[0x24];
-f32 zero;
-f32 half;
-u8 pad_58[0x4];
-f32 c255;
-u8 pad_60[0x40];
-f32 two;
-u8 pad_A4[0x214];
-f32 widthScale;
 };
 
 /* fn_1_619E4 */
@@ -2111,31 +1975,8 @@ typedef struct Sig_GXInitTexObj__GXTexObj {
     u32 dummy[8];
 } Sig_GXInitTexObj_GXTexObj;
 
-/* fn_1_620C8 */
-struct fn_1_620C8_lbl_1_rodata_2950 {
-    u8 pad_0[0x28];
-    f32 unk_28;
-    u8 pad_2C[0xC];
-    f64 unk_38;
-    u8 pad_40[0x10];
-    f32 unk_50;
-    u8 pad_54[0x24];
-    f32 unk_78;
-    u8 pad_7C[0x248];
-    f32 unk_2C4;
-};
-
 /* fn_1_62794 */
 typedef struct { u32 dummy[8]; } TexObj62794;
-
-/* fn_1_62794 */
-struct fn_1_62794_pool {
-    u8 pad_0[0x50];
-    f32 unk_50;
-    f32 unk_54;
-    u8 pad_58[0x154];
-    f32 unk_1AC;
-};
 
 /* fn_1_62AF8 */
 struct fn_1_62AF8_obj {
@@ -2694,16 +2535,6 @@ struct fn_1_638E8_row { Fn183D28Vec3 a[8]; };
 struct fn_1_638E8_Arg0 { u8 pad_0[8]; u32 unk_8; };
 
 /* fn_1_638E8 */
-struct fn_1_638E8_lbl_1_rodata_2950 {
-    u8 pad_0[4]; f32 unk_4; f32 unk_8; u8 pad_C[0x14];
-    f64 unk_20; f32 unk_28; u8 pad_2C[0x1C]; f64 unk_48;
-    u8 pad_50[4]; f32 unk_54; u8 pad_58[4]; f32 unk_5C;
-    u8 pad_60[0x20]; f32 unk_80; u8 pad_84[0x10]; f32 unk_94;
-    u8 pad_98[0x38]; f32 unk_D0; u8 pad_D4[0x7C]; f32 unk_150;
-    u8 pad_154[0xC8]; f32 unk_21C;
-};
-
-/* fn_1_638E8 */
 struct fn_1_638E8_lbl_801A66CC { u32 unk_0; };
 
 /* fn_1_638E8 */
@@ -2717,26 +2548,6 @@ typedef struct Fn164098Object {
     u8 pad[0xae];
     u16 value;
 } Fn164098Object;
-
-/* fn_1_640A4 */
-struct fn_1_640A4_lbl_1_rodata_2950 {
-    u8 pad_0[0xC];
-    f32 unk_C;
-    u8 pad_10[0x18];
-    f32 unk_28;
-    u8 pad_2C[0xC];
-    f64 unk_38;
-    u8 pad_40[0x130];
-    f32 unk_170;
-    f32 unk_174;
-    f32 unk_178;
-    u8 pad_17C[0x98];
-    f32 unk_214;
-    u8 pad_218[0xFC];
-    f32 unk_314;
-    f32 unk_318;
-    f32 unk_31C;
-};
 
 /* fn_1_642E8 */
 typedef struct fn_1_642E8_EffectState {
@@ -3152,11 +2963,6 @@ typedef Fn662D8Effect Fn662D8Source;
 
 /* fn_1_67294 */
 typedef struct {
-	f32 e[0x60];
-} Pool;
-
-/* fn_1_67294 */
-typedef struct {
 	u8 pad_0[0x168];
 	u32 unk_168;
 } Ctx;
@@ -3357,8 +3163,6 @@ extern void GXLoadTexMtxImm(f32 *, u32, u32);
 extern u32 camera_forward_status(void);
 extern s16 camera_get_entry_field_0xa4(u32);
 extern s16 camera_get_mode(void);
-extern void fn5C058PoolD(f64);
-extern void fn5C058PoolF(f32);
 extern s32 fn_1_15578(Vec648DC *from, Vec648DC *to, u32 *arg2, Vec648DC *normal, u32 mask, s32 *arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9);
 extern void fn_1_3BDC(u32);
 extern u32 fn_1_3C18(s32 arg0);
@@ -3498,8 +3302,6 @@ extern void fn_800747D0(u32, u32, s32, s32, u32, s32, s32);
 extern void fn_80074918(u8, s32, u8);
 extern Bss_104C lbl_1_bss_104C;
 extern Outer *lbl_1_bss_38454;
-extern struct fn_1_AA54_lbl_1_rodata_388 lbl_1_rodata_388;
-extern Triple lbl_1_rodata_3BE8;
 extern f32 lbl_8006D0B4(f32);
 extern f32 lbl_8006D188(s32);
 extern void lbl_8006D1B8(s16,void *);
@@ -6580,8 +6382,6 @@ static Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey lbl_1_data_1D7F8[2] = {{2, 0.0f, 0.0f,
 
 /* end game/main_rel/camera_types.h */
 
-/* retail .data objects of this TU, in retail order (defined before the pool
- * primers so the .data section base is created before the .rodata one) */
 
 static inline f32 Fn5EB98Length(const f32 *v) { f32 z=v[2], x=v[0], y=v[1]; f32 len=x*x; len=y*y+len; len=z*z+len; return lbl_8006D0B4(len); }
 
@@ -8471,7 +8271,6 @@ void fn_1_63518(Effect_63518_63518 *effect) {
 
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
-/* fzgx-allow: S2 pool primer sink */
 
 /* Translation column of the current matrix in the locked cache. */
 
@@ -9164,7 +8963,6 @@ void fn_1_64E1C(void * arg0) {
 /* fzgx:end fn_1_64E1C */
 
 /* fzgx:begin fn_1_64F2C */
-/* fzgx-allow: S2 pool primer sink */
 
 void fn_1_64F2C(Fn_1_64F2C_Object *obj) {
     f32 random;
@@ -9591,7 +9389,6 @@ void fn_1_65E88(void) {
 
 #define GAME_VEC3_H
 
-/* fzgx-allow: S2 pool primer sink */
 
 void fn_1_65E8C(Effect65E8C *eff) {
     s32 moving;
@@ -9648,7 +9445,6 @@ void fn_1_65E8C(Effect65E8C *eff) {
 /* fzgx:end fn_1_65E8C */
 
 /* fzgx:begin fn_1_660EC */
-/* fzgx-allow: S2 pool primer sink */
 
 void fn_1_660EC(ObjFx_T *this)
 {
