@@ -179,11 +179,12 @@ typedef struct {
     u8 pad_2E[0x2];
 } Obj_1_bss_7AE88;
 
-typedef struct {
-    u32 unk_0;
-    u8 pad_4[0x1E0];
-    s16 unk_1E4;
-    u8 pad_1E6[0x6];
+/* lbl_1_bss_7AEBC: the 0x290-byte block behind the lbl_1_bss_7AEB8 flag word. */
+typedef struct PhysScreenBlock {
+    f32 mtx[10][12];
+    s16 count;
+    u8 pad_1E2[0x6];
+    f32 unk_1E8;
     f32 unk_1EC;
     f32 unk_1F0;
     f32 unk_1F4;
@@ -192,19 +193,24 @@ typedef struct {
     f32 unk_200;
     f32 unk_204;
     f32 unk_208;
-    f32 unk_20C;
-    u8 pad_210[0x30];
-    u16 unk_240;
-    u16 unk_242;
-    u32 unk_244;
-    u8 pad_248[0xC];
+    u8 unk_20C[0x30];
+    u16 unk_23C;
+    u16 unk_23E;
+    u32 unk_240;
+    u8 pad_244[0xC];
+    f32 unk_250;
     f32 unk_254;
     f32 unk_258;
     f32 unk_25C;
-    f32 unk_260;
-    u8 pad_264[0xC];
-    u32 unk_270;
-    u8 pad_274[0x20];
-} Obj_1_bss_7AEB8;
+    u8 pad_260[0xC];
+    u32 unk_26C;
+    u8 unk_270[0x20];
+} PhysScreenBlock;
+
+/* The flag word and the block as one object, for the units that are not yet merged into the TU. */
+typedef struct PhysScreenState {
+    u32 flags;
+    PhysScreenBlock block;
+} PhysScreenState;
 
 #endif  // GAME_MAIN_REL_PHYS_TYPES_H

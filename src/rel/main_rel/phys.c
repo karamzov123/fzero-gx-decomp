@@ -431,7 +431,7 @@ u32 lbl_1_bss_7AEB0 = 0;
 s16 lbl_1_bss_7AEB4 = 0;
 u32 lbl_1_bss_7AEB8 = 0;
 u16 lbl_1_bss_7B14C[26];
-u32 lbl_1_bss_7AEBC[164];
+PhysScreenBlock lbl_1_bss_7AEBC;
 /* Plain static helpers defined ahead of every function of the TU: MWCC pools their literals (-1.0f and the
  * unit_sign limits) at the definition, which is where retail has them (pool 0x0..0x13). The calls are inlined and
  * the out-of-line copies are dead-stripped at link (strip_allow.txt). */
@@ -3751,7 +3751,7 @@ void fn_1_E35F0(void) {
 /* fzgx:begin fn_1_E3778 noprologue */
 #include "game/main_rel/phys_types.h"
 /* Data-ownership blocker: this unit is scheduled against the declared aggregate (Obj_1_bss_*), which the other units in the file see as separate scalars; the TU collapse removes this redeclaration. */
-extern Obj_1_bss_7AEB8 lbl_1_bss_7AEB8;
+extern PhysScreenState lbl_1_bss_7AEB8;
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_for.h"
@@ -4058,13 +4058,13 @@ extern s16 fn_1_E5430(s16);
 
 void fn_1_E39F0(void) {
 
-    if (((Obj_1_bss_7AEB8 *)&lbl_1_bss_7AEB8)->unk_0 & (1U << 31)) {
+    if (lbl_1_bss_7AEB8.flags & (1U << 31)) {
         LocalStruct sp8 = lbl_1_rodata_26F8;
         sp8.unk_4 = (320.0f);
         sp8.unk_8 = (240.0f);
         sp8.unk_C = (255.0f);
-        sp8.unk_10 *= ((640.0f) / ((Obj_1_bss_7AEB8 *)&lbl_1_bss_7AEB8)->unk_240);
-        sp8.unk_14 *= ((480.0f) / ((Obj_1_bss_7AEB8 *)&lbl_1_bss_7AEB8)->unk_242);
+        sp8.unk_10 *= ((640.0f) / lbl_1_bss_7AEB8.block.unk_23C);
+        sp8.unk_14 *= ((480.0f) / lbl_1_bss_7AEB8.block.unk_23E);
         if (fn_1_A5DC4()) {
             sp8.unk_10 *= (1.27058828f);
             sp8.unk_14 *= (1.27058828f);
@@ -4072,9 +4072,9 @@ void fn_1_E39F0(void) {
         sp8.unk_38 = fzgx_pool_table18[0];
         sp8.unk_2C = (0.5f);
         sp8.unk_30 = 10;
-        fn_1_4E92C(&sp8, ((Obj_1_bss_7AEB8 *)&lbl_1_bss_7AEB8)->unk_244,
-                   ((Obj_1_bss_7AEB8 *)&lbl_1_bss_7AEB8)->unk_240, ((Obj_1_bss_7AEB8 *)&lbl_1_bss_7AEB8)->unk_242,
-                   ((Obj_1_bss_7AEB8 *)&lbl_1_bss_7AEB8)->unk_270);
+        fn_1_4E92C(&sp8, lbl_1_bss_7AEB8.block.unk_240,
+                   lbl_1_bss_7AEB8.block.unk_23C, lbl_1_bss_7AEB8.block.unk_23E,
+                   lbl_1_bss_7AEB8.block.unk_26C);
     }
 
     fn_1_9C724();
@@ -6868,7 +6868,7 @@ void fn_1_E7F88(void) {
 /* fzgx:begin fn_1_E828C noprologue */
 #include "game/main_rel/phys_types.h"
 /* Data-ownership blocker: this unit is scheduled against the declared aggregate (Obj_1_bss_*), which the other units in the file see as separate scalars; the TU collapse removes this redeclaration. */
-extern Obj_1_bss_7AEB8 lbl_1_bss_7AEB8;
+extern PhysScreenState lbl_1_bss_7AEB8;
 #include "game/vec3.h"
 #include "types.h"
 #include "game/pad.h"
@@ -7159,7 +7159,7 @@ void fn_1_E87A4(f64 value0, f64 value1) {
 
     converted0 = value0;
     converted1 = value1;
-    object = (u8*)&lbl_1_bss_7AEB8 + 0x210;
+    object = lbl_1_bss_7AEB8.block.unk_20C;
     fn_1_8CED0(object, converted0, converted1);
     fn_1_8D0A4(object);
 }
@@ -7177,22 +7177,18 @@ typedef struct {
 void fn_1_E87FC(E87FCObj *obj) {
     u8 *entry;
     s16 i;
-    Obj_1_bss_7AEB8 *global;
     u8 work[0x30];
 
     fn_800734A8(obj->unk_C, obj->unk_10, obj->unk_18, 4);
     fn_80072EDC(obj->unk_C, 1);
     fn_800745A4(obj->unk_10, 0, 0, obj->unk_14, 0, 0x7d);
-    fn_80073778((u8 *)&lbl_1_bss_7AEB8 + 0x274, obj->unk_18);
-    global = (Obj_1_bss_7AEB8 *)&lbl_1_bss_7AEB8;
-
+    fn_80073778(lbl_1_bss_7AEB8.block.unk_270, obj->unk_18);
     i = 0;
-    entry = (u8 *)global;
-    while (i < global->unk_1E4) {
-        f32 value = global->unk_20C;
-        fn_80015C1C(work, global->unk_1EC, global->unk_1F0,
-                    global->unk_1F4, global->unk_1F8, global->unk_1FC,
-                    global->unk_200, global->unk_204, global->unk_208, value);
+    entry = (u8 *)&lbl_1_bss_7AEB8;
+    while (i < lbl_1_bss_7AEB8.block.count) {
+        fn_80015C1C(work, lbl_1_bss_7AEB8.block.unk_1E8, lbl_1_bss_7AEB8.block.unk_1EC,
+                    lbl_1_bss_7AEB8.block.unk_1F0, lbl_1_bss_7AEB8.block.unk_1F4, lbl_1_bss_7AEB8.block.unk_1F8,
+                    lbl_1_bss_7AEB8.block.unk_1FC, lbl_1_bss_7AEB8.block.unk_200, lbl_1_bss_7AEB8.block.unk_204, lbl_1_bss_7AEB8.block.unk_208);
         lbl_8006DFFC(work, entry + 4, work);
         GXLoadTexMtxImm(work, obj->unk_14, 0);
         entry += 0x30;
@@ -7210,7 +7206,7 @@ void fn_1_E87FC(E87FCObj *obj) {
 #include "game/main_rel/phys_types.h"
 /* Data-ownership blocker: this unit is scheduled against the declared aggregate (Obj_1_bss_*), which the other units in the file see as separate scalars; the TU collapse removes this redeclaration. */
 extern Obj_1_bss_7AE88 lbl_1_bss_7AE88;
-extern Obj_1_bss_7AEB8 lbl_1_bss_7AEB8;
+extern PhysScreenState lbl_1_bss_7AEB8;
 /* (*((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)): .bss size 0x14C, referenced by 87 functions, shape {'object': 253} */
 /* object reached through ((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_A4 */
 typedef struct {
@@ -7689,32 +7685,26 @@ return 0;
 /* fzgx:begin fn_1_E95B4 */
 void fn_1_E95B4(void) {
     f32 *table = (((f32 *)&lbl_1_rodata_6780));
-    Obj_1_bss_7AEB8 *state;
-    Obj_1_bss_7AEB8 *state_after;
-    Obj_1_bss_7AEB8 *state_final;
     Camera *camera;
     f32 camera_y;
 
-    if ((((Obj_1_bss_7AEB8 *)&lbl_1_bss_7AEB8)->unk_0 & (0xFFFFFFFFu << 31)) == 0) {
+    if ((lbl_1_bss_7AEB8.flags & (0xFFFFFFFFu << 31)) == 0) {
         return;
     }
 
     camera = ((Camera *)game_camera_get());
-    state = (Obj_1_bss_7AEB8 *)&lbl_1_bss_7AEB8;
-    state->unk_254 = camera->unk_8;
+    lbl_1_bss_7AEB8.block.unk_250 = camera->unk_8;
     camera = ((Camera *)game_camera_get());
-    camera_y = state->unk_254;
-    state_after = (Obj_1_bss_7AEB8 *)&lbl_1_bss_7AEB8;
-    state_after->unk_258 = camera->unk_C;
+    camera_y = lbl_1_bss_7AEB8.block.unk_250;
+    lbl_1_bss_7AEB8.block.unk_254 = camera->unk_C;
 
     if (camera_y < table[10] || camera_y > table[233]) {
-        state->unk_254 = table[234];
-        state_after->unk_258 = fn_1_A6FE8();
+        lbl_1_bss_7AEB8.block.unk_250 = table[234];
+        lbl_1_bss_7AEB8.block.unk_254 = fn_1_A6FE8();
     }
 
-    state_final = (Obj_1_bss_7AEB8 *)&lbl_1_bss_7AEB8;
-    state_final->unk_25C = table[12];
-    state_final->unk_260 = table[235];
-    fn_1_8D1C8((u8 *)state_final + 0x210, fn_1_E8938, 0);
+    lbl_1_bss_7AEB8.block.unk_258 = table[12];
+    lbl_1_bss_7AEB8.block.unk_25C = table[235];
+    fn_1_8D1C8(lbl_1_bss_7AEB8.block.unk_20C, fn_1_E8938, 0);
 }
 /* fzgx:end fn_1_E95B4 */
