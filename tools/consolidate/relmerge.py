@@ -79,6 +79,10 @@ def attempt(us, names, tf, mv, cf):
                     sec = '.' + s1[3:].rsplit('.', 1)[0]
                     if new_defs[s2][0] == sec and new_defs[s2][1] + a2 == a1:
                         continue
+                # two names for one address: both defined in the merged object, same section and offset
+                if s1 in new_defs and s2 in new_defs and new_defs[s1][0] == new_defs[s2][0] \
+                        and new_defs[s1][1] + a1 == new_defs[s2][1] + a2:
+                    continue
                 if s1.startswith('@') and s2.startswith('@') and a1 == a2 and s1 in new_defs and s2 in old_defs:
                     if new_defs[s1] == old_defs[s2]:
                         continue

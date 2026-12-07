@@ -186,8 +186,7 @@ if ((s32)dd != 0) {
 p->unk_4 = (c4 + dd);
 } else {
 e = fn_4_ADF4_sign(t4);
-/* Retail rereads the position after selecting the one-step adjustment. */
-p->unk_4 = *(u16 *)&p->unk_4 + e;
+p->unk_4 += e;
 }
 {
 u16 c6 = p->unk_6;
@@ -197,8 +196,7 @@ if ((s32)dd != 0) {
 p->unk_6 = (c6 + dd);
 } else {
 e = fn_4_ADF4_sign(t6);
-/* Retail rereads the position after selecting the one-step adjustment. */
-p->unk_6 = *(u16 *)&p->unk_6 + e;
+p->unk_6 += e;
 }
 }
 }

@@ -1002,7 +1002,7 @@ extern f32 lbl_8006D188(s32);
     (p).x = fn_1_519FC((p).x); \
     (p).y = fn_1_51AC0((p).y)
 #define SET_COLOR(p, v) (p).color_add.r = (p).color_add.g = (p).color_add.b = (v)
-#define SET_VALUE(p, v) (*(f32 *)&(p).unk_54 = (v))
+#define SET_VALUE(p, v) ((p).unk_54 = (v))
 
 static inline s32 fn_1_15C6C0_ordinal(s32 n) {
     s32 teen = 0;
