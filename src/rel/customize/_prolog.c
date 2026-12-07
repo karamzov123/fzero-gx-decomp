@@ -4797,7 +4797,6 @@ void fn_3_5B9C(void) {
 /* fzgx:end fn_3_5B9C */
 
 /* fzgx:begin fn_3_5C4C */
-extern void fn_1_4A00(int, int, u32);
 
 void fn_3_5C4C(void) {
     lbl_1_bss_970.unk_4 = 0;
@@ -8075,10 +8074,6 @@ void fn_3_968C(u32 arg0) {
 /* fzgx:end fn_3_968C */
 
 /* fzgx:begin fn_3_9710 */
-
-
-
-
 extern u32 fn_1_12A734(u32);
 extern u32 fn_1_426C(u32);
 extern u32 fn_1_435C(u32);
@@ -8090,10 +8085,8 @@ extern u32 fn_1_435C(u32);
 
 extern u32 fn_1_12A2B8(u32);
 extern u32 fn_1_12A2D0(s32);
-extern void fn_1_14DC68(void *, int);
 extern void fn_1_151BDC(u32);
 extern void fn_1_FE5C4(u8, u32, u32, u8);
-extern void fn_3_7B94(void);
 extern void fn_3_BC60(void);
 
 void fn_3_9710(u32 arg0, u32 arg1) {
