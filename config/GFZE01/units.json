@@ -14588,167 +14588,92 @@
     "source": "rel/main_rel/phys/fn_1_DCFA4.c",
     "symbols": [
       "fn_1_DCFA4",
-      "fn_1_DD4DC"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/phys.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/phys/fn_1_DD890.c",
-    "symbols": [
-      "fn_1_DD890"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/phys.c",
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_6780",
-      "@32": "lbl_1_rodata_6780+0x20",
-      "@34": "lbl_1_rodata_67A8",
-      "@37": "lbl_1_rodata_67B4",
-      "@31": "lbl_1_rodata_6780+0x18",
-      "@33": "lbl_1_rodata_6780+0x24"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/phys/fn_1_DDF80.c",
-    "symbols": [
+      "fn_1_DD4DC",
+      "fn_1_DD890",
       "fn_1_DDF80",
       "fn_1_DE180",
-      "fn_1_DE4B0"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/phys.c",
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_6780"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/phys/fn_1_DE9C4.c",
-    "symbols": [
-      "fn_1_DE9C4"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/phys.c",
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_6780",
-      "@66": "lbl_1_rodata_6800",
-      "@67": "lbl_1_rodata_6808",
-      "@37": "lbl_1_rodata_6780+0x20",
-      "@38": "lbl_1_rodata_6780+0x24"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/phys/fn_1_DEDC4.c",
-    "symbols": [
-      "fn_1_DEDC4"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/phys.c",
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_6780",
-      "@27": "lbl_1_rodata_6780+0x4",
-      "@28": "lbl_1_rodata_6780+0x8",
-      "@29": "lbl_1_rodata_6780+0xC",
-      "@30": "lbl_1_rodata_6780+0x10",
-      "@40": "lbl_1_rodata_6780+0x20",
-      "@26": "lbl_1_rodata_6780"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/phys/fn_1_DF2A4.c",
-    "symbols": [
-      "fn_1_DF2A4"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/phys.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/phys/fn_1_DF6AC.c",
-    "symbols": [
-      "fn_1_DF6AC"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/phys.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/phys/fn_1_DFBBC.c",
-    "symbols": [
+      "fn_1_DE4B0",
+      "fn_1_DE9C4",
+      "fn_1_DEDC4",
+      "fn_1_DF2A4",
+      "fn_1_DF6AC",
       "fn_1_DFBBC",
       "fn_1_E07B8",
       "fn_1_E1408",
-      "fn_1_E1934"
+      "fn_1_E1934",
+      "fn_1_E1A00",
+      "fn_1_E1C10",
+      "fn_1_E1E9C",
+      "fn_1_E252C",
+      "fn_1_E2AE8",
+      "fn_1_E2DCC"
     ],
     "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
     "tu": "rel/main_rel/phys.c",
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_6780"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/phys/fn_1_E1A00.c",
-    "symbols": [
-      "fn_1_E1A00"
-    ],
-    "status": "matching",
     "matching_for": [
-      "GFZE01"
+      "GFZE01",
+      "GFZJ01",
+      "GFZP01"
     ],
-    "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/phys.c",
     "pool": {
       "...rodata.0": "lbl_1_rodata_6780",
-      "@42": "lbl_1_rodata_67A8",
-      "@52": "lbl_1_rodata_67B4",
-      "@69": "lbl_1_rodata_6800"
+      "@32": "lbl_1_rodata_6780",
+      "@46": "lbl_1_rodata_6780+0x4",
+      "@47": "lbl_1_rodata_6780+0x8",
+      "@48": "lbl_1_rodata_6780+0xC",
+      "@49": "lbl_1_rodata_6780+0x10",
+      "@54": "lbl_1_rodata_6780+0x18",
+      "@66": "lbl_1_rodata_6780+0x20",
+      "@67": "lbl_1_rodata_6780+0x24",
+      "@75": "lbl_1_rodata_67A8",
+      "@95": "lbl_1_rodata_67A8+0x4",
+      "@271": "lbl_1_rodata_67A8+0x8",
+      "@272": "lbl_1_rodata_67B4",
+      "@273": "lbl_1_rodata_67B4+0x4",
+      "@373": "lbl_1_rodata_67B4+0x8",
+      "@375": "lbl_1_rodata_67B4+0xC",
+      "@381": "lbl_1_rodata_67B4+0x14",
+      "@583": "lbl_1_rodata_67B4+0x18",
+      "@590": "lbl_1_rodata_67B4+0x24",
+      "@591": "lbl_1_rodata_67B4+0x30",
+      "@710": "lbl_1_rodata_67B4+0x3C",
+      "@711": "lbl_1_rodata_67B4+0x40",
+      "@712": "lbl_1_rodata_67B4+0x44",
+      "@713": "lbl_1_rodata_67B4+0x48",
+      "@715": "lbl_1_rodata_6800",
+      "@749": "lbl_1_rodata_6808",
+      "@750": "lbl_1_rodata_6808+0x4",
+      "@751": "lbl_1_rodata_6808+0x8",
+      "@752": "lbl_1_rodata_6808+0xC",
+      "@776": "lbl_1_rodata_6808+0x1C",
+      "@944": "lbl_1_rodata_6808+0x28",
+      "@945": "lbl_1_rodata_6808+0x2C",
+      "@946": "lbl_1_rodata_6808+0x30",
+      "@947": "lbl_1_rodata_6808+0x34",
+      "@969": "lbl_1_rodata_6808+0x38",
+      "@1737": "lbl_1_rodata_6808+0x44",
+      "@1738": "lbl_1_rodata_6808+0x48",
+      "@1739": "lbl_1_rodata_6808+0x4C",
+      "@1740": "lbl_1_rodata_6808+0x50",
+      "@1741": "lbl_1_rodata_6808+0x58",
+      "@1742": "lbl_1_rodata_6808+0x60",
+      "@1743": "lbl_1_rodata_6808+0x68",
+      "@2162": "lbl_1_rodata_6808+0x70",
+      "@2163": "lbl_1_rodata_6808+0x74",
+      "@2164": "lbl_1_rodata_6808+0x78",
+      "@2381": "lbl_1_rodata_6808+0x7C",
+      "@2382": "lbl_1_rodata_6808+0x80",
+      "@2583": "lbl_1_rodata_6808+0x84",
+      "@2612": "lbl_1_rodata_6808+0x9C",
+      "@2613": "lbl_1_rodata_6808+0xA0",
+      "@2614": "lbl_1_rodata_6808+0xA4",
+      "@2615": "lbl_1_rodata_6808+0xA8",
+      "@2616": "lbl_1_rodata_6808+0xAC",
+      "@2617": "lbl_1_rodata_6808+0xB0",
+      "@2618": "lbl_1_rodata_6808+0xB4",
+      "@2756": "lbl_1_rodata_6808+0x164"
     }
   },
   {
@@ -23556,40 +23481,6 @@
     "tu": "rel/main_rel/load.c",
     "pool": {
       "...bss.0": "lbl_1_bss_384C0"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/phys/fn_1_E1C10.c",
-    "symbols": [
-      "fn_1_E1C10",
-      "fn_1_E1E9C",
-      "fn_1_E252C",
-      "fn_1_E2AE8"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/phys.c",
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_6780"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/phys/fn_1_E2DCC.c",
-    "symbols": [
-      "fn_1_E2DCC"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/phys.c",
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_6780"
     }
   },
   {
