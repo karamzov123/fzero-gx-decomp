@@ -22,10 +22,6 @@ typedef struct fn_1_723E0_Vec3f {
     f32 x, y, z;
 } fn_1_723E0_Vec3f;
 
-struct fn_1_6A7A4_lbl_801A66A0 {
-    u32 unk_0;
-};
-
 struct fn_1_6AF70_lbl_801A66A0 {
     u32 unk_0;
 };
@@ -51,10 +47,6 @@ typedef struct Vec68B6C {
 typedef struct Vec694A4 {
     f32 x, y, z;
 } Vec694A4;
-
-struct Sig_fn_1_862A8_fn_1_862A8_Arg1 {
-    u32 unk_0; u32 unk_4; u32 unk_8;
-};
 
 typedef struct Car68B6C {
     u8 pad0[0x390];
@@ -146,13 +138,6 @@ typedef struct {
     f32 unk_B4;
     u8 unk_B8[0x30];
 } EffCar;
-
-struct fn_1_6F288_EffectCar {
-    u8 pad_00[0x18];
-    s16 field_18;
-    u8 pad_1a[0x1a];
-    u32 field_34;
-};
 
 typedef struct Player68B6C {
     u8 pad0[0x475];
@@ -3723,7 +3708,6 @@ static void effect_car_stripped_6(f32 *f) {
     f[0] = v[0] + v[1] + v[2] + v[3];
 }
 extern Obj_1_bss_38458_Target *lbl_1_bss_38458;
-struct fn_1_7099C_ResourceSlot { Obj_1_bss_38458_Target *value; };
 void fn_1_7099C(struct fn_1_7099C_Arg0 *arg0, Fn183D28Vec3 *arg1, u32 arg2, f32 arg3, f32 arg4) {
  u8 count;
  u32 v0;
