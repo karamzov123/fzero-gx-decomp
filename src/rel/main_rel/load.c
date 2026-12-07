@@ -368,10 +368,10 @@ static s32 fzgx_obj_lbl_1_bss_384C0; /* 0x0000: queue head */
 #define sHead fzgx_obj_lbl_1_bss_384C0
 
 #pragma section code_type ".fzgxpool"
-u32 fzgx_bss_order_451E4(void) {
-    return (u32)&lbl_1_bss_3DD28__fzgx_offset_C + (u32)&lbl_1_bss_3DD28__fzgx_offset_6C + (u32)&lbl_1_bss_3DD28__fzgx_offset_8 + (u32)&lbl_1_bss_3DD28__fzgx_offset_4 + (u32)&lbl_1_bss_3DD28__fzgx_offset_0 + (u32)&lbl_1_bss_3DCE4__fzgx_offset_40 +
-           (u32)fzgx_pool_sPad581C + (u32)&lbl_1_bss_3DCD8__fzgx_offset_0 + (u32)lbl_1_bss_384D8__fzgx_offset_4000 + (u32)fzgx_pool_sPad10 + (u32)&lbl_1_bss_384CC__fzgx_offset_0 +
-           (u32)&lbl_1_bss_384C8__fzgx_offset_0 + (u32)&lbl_1_bss_384C4__fzgx_offset_0 + (u32)&sHead;
+uintptr_t fzgx_bss_order_451E4(void) {
+    return (uintptr_t)&lbl_1_bss_3DD28__fzgx_offset_C + (uintptr_t)&lbl_1_bss_3DD28__fzgx_offset_6C + (uintptr_t)&lbl_1_bss_3DD28__fzgx_offset_8 + (uintptr_t)&lbl_1_bss_3DD28__fzgx_offset_4 + (uintptr_t)&lbl_1_bss_3DD28__fzgx_offset_0 + (uintptr_t)&lbl_1_bss_3DCE4__fzgx_offset_40 +
+           (uintptr_t)fzgx_pool_sPad581C + (uintptr_t)&lbl_1_bss_3DCD8__fzgx_offset_0 + (uintptr_t)lbl_1_bss_384D8__fzgx_offset_4000 + (uintptr_t)fzgx_pool_sPad10 + (uintptr_t)&lbl_1_bss_384CC__fzgx_offset_0 +
+           (uintptr_t)&lbl_1_bss_384C8__fzgx_offset_0 + (uintptr_t)&lbl_1_bss_384C4__fzgx_offset_0 + (uintptr_t)&sHead;
 }
 #pragma section code_type ".text"
 

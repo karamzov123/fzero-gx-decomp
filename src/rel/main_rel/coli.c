@@ -6508,7 +6508,7 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
     int ok;
     ColiContact *c;
 
-    rail = 0xE0000000;
+    rail = ~0x1FFFFFFFU;
     w = 0.5f;
     hit = 0;
     seen = 0;
@@ -6724,7 +6724,7 @@ void fn_1_19AE0(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg *seg, Vec3 *scale, Ctx *ct
         if (!((rail >> 29) & 1) && p0.x > 0.0f) fn_1_1ACC0((void *)arg0, (void *)arg1, (void *)seg, (void *)scale, p0.x);
         if (!(rail >> 31) && p0.x <= 0.0f) fn_1_1ACC0((void *)arg0, (void *)arg1, (void *)seg, (void *)scale, p0.x);
     }
-    if (((rail | hit) & 0xE0000000) == 0xE0000000 && (arg2 & 0x01000004) == 0x01000004 &&
+    if (((rail | hit) & ~0x1FFFFFFFU) == ~0x1FFFFFFFU && (arg2 & 0x01000004) == 0x01000004 &&
         lbl_801A66CC->state.segment == 0x6B && fn_1_7B054() == 1) {
         v = ((PlaneOwner *)lbl_1_bss_3BE0->unk_C)->unk_508->unk_18;
         v.x -= 0.5f;
@@ -7087,7 +7087,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
         fn_1_1C0D0((void *)arg0, (void *)arg1, arg2, (void *)seg, (void *)scale, (void *)ctx, (void *)arg6, id, arg8);
         return;
     }
-    rail = 0xE0000000;
+    rail = ~0x1FFFFFFFU;
     hit = 0;
     seen = 0;
     fn_1_18784(arg2, (void *)seg, (void *)scale, (void *)arg6, arg8);
@@ -7549,7 +7549,7 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
     if (lbl_801A66CC->state.ctx != NULL && (flags & 0x01800000) == 0) {
         use_own = 1;
     }
-    mask = 0xE0000000;
+    mask = ~0x1FFFFFFFU;
     hit = 0;
     seen = 0;
     fn_1_18784(flags, (void *)wall, (void *)scale, (void *)arg6, arg8);

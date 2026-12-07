@@ -8986,14 +8986,14 @@ void *fn_1_86900(s32 arg0) {
 /* fzgx:begin fn_1_869B0 */
 void fn_1_869B0(int index, u32 *out) {
     CarProgress *data = lbl_1_bss_6D838[index].unk_49C;
-    *(RawVec3 *)out = *(RawVec3 *)&data->unk_50;
+    *(Vec3 *)out = data->unk_50;
 }
 /* fzgx:end fn_1_869B0 */
 
 /* fzgx:begin fn_1_869E0 */
 void fn_1_869E0(int index, u32 *out) {
     CarProgress *data = lbl_1_bss_6D838[index].unk_49C;
-    *(Copy12 *)out = *(Copy12 *)&data->unk_5C;
+    *(Vec3 *)out = data->unk_5C;
 }
 /* fzgx:end fn_1_869E0 */
 

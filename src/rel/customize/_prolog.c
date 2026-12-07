@@ -4010,7 +4010,7 @@ u32 fzgx_obj_lbl_3_bss_6DD70;
 #pragma section code_type ".fzgxpool"
 static void fzgx_bss_layout(void) {
     volatile u8 s; /* fzgx-allow: S2 layout primer sink */
-    s = *(u8 *)&lbl_3_bss_0.unk_0;
+    s = *(u8 *)&lbl_3_bss_0;
     s = *(u8 *)&lbl_3_bss_8;
     s = *(u8 *)&lbl_3_bss_C;
     s = *(u8 *)&fzgx_obj_lbl_3_bss_18;
@@ -6705,7 +6705,7 @@ void fn_3_7E5C(void) {
     }
     fzgx_obj_lbl_3_bss_7EC02 = n;
     /* the record's unk_7 as integer arithmetic: the RECORD() view swaps the registers of the add */
-    if (*(u8 *)((u32)&lbl_3_bss_140 + 7 + fzgx_obj_lbl_3_bss_F0.unk_8 * 0x81C0) <= 4) {
+    if (*(u8 *)((uintptr_t)&lbl_3_bss_140 + 7 + fzgx_obj_lbl_3_bss_F0.unk_8 * 0x81C0) <= 4) {
         fn_3_BA74();
         fn_1_FE5C4(fzgx_obj_lbl_3_bss_20.unk_18, fzgx_obj_lbl_3_bss_6DE20, &fzgx_obj_lbl_3_bss_20, 0);
         fn_1_FE004();
@@ -8992,8 +8992,8 @@ static u32 fzgx_pool_lbl_3_data_178[(0x2E4-0x178)/4] = { /* fzgx-allow: A1 retai
     0x7582B582, 0xC4914F82, 0xCC89E696, 0xCA82C996,
     0xDF5B82E0, 0x82C75D82, 0xE882DC82, 0xB7814282,
     0xE682EB82, 0xB582A282, 0xC582B782, 0xA93F0A00,
-    (u32)&fzgx_pool_lbl_3_data_178, (u32)&lbl_3_data_100, (u32)&lbl_3_data_100, (u32)&lbl_3_data_100,
-    (u32)&lbl_3_data_100, (u32)&lbl_3_data_1C0, 0x53656C65, 0x63742074,
+    (uintptr_t)&fzgx_pool_lbl_3_data_178, (uintptr_t)&lbl_3_data_100, (uintptr_t)&lbl_3_data_100, (uintptr_t)&lbl_3_data_100,
+    (uintptr_t)&lbl_3_data_100, (uintptr_t)&lbl_3_data_1C0, 0x53656C65, 0x63742074,
     0x68652063, 0x75727265, 0x6E742063, 0x6F6C6F72,
     0x2E0A5361, 0x76652061, 0x6E642072, 0x65747572,
     0x6E20746F, 0x0A746865, 0x20707265, 0x76696F75,

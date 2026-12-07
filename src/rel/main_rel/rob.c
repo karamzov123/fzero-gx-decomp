@@ -8453,7 +8453,7 @@ void fn_1_95950(u32 arg0) {
     fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(arg0 + 0x14c));
     v4 = *(s32 *)(arg0 + 0x88);
     special = isSpecial(v4);
-    mask = special ? 0xe0000000 : ~0x3fffffffU;
+    mask = special ? ~0x1fffffffU : ~0x3fffffffU;
     if ((v1 & mask) && (lbl_1_data_26674[*(u32 *)(arg0 + 0x88)] & 0x40000000)) {
         sprintf((char *)&loc_8, "%s_handr.skl", v2);
         if (fn_1_12A8A4(&loc_8, (void *)(arg0 + 0x16c))) {
@@ -8496,7 +8496,7 @@ void fn_1_95950(u32 arg0) {
             fn_1_4247C((void *)v3, v3 + 0x70, (void *)*(u32 *)(arg0 + 0x1ec));
         }
     }
-    if ((v1 & 0xe0000000) && (lbl_1_data_26674[*(u32 *)(arg0 + 0x88)] & 0x4000000)) {
+    if ((v1 & ~0x1fffffffU) && (lbl_1_data_26674[*(u32 *)(arg0 + 0x88)] & 0x4000000)) {
         v16 = arg0;
         p_lbl_1_bss_8B3A0 = &lbl_1_bss_8B3A0;
         for (v18 = 0; v18 < 20; v18++, v16 += 0x20) {

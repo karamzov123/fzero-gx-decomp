@@ -307,7 +307,7 @@ extern void fn_1_A116C(void);
 extern BOOL DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
 extern s32 DVDClose();
 extern s32 fn_800658B4(s32 arg0, u32 arg1);
-extern u32 fn_80006354(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
+extern u32 fn_80006354(void *arg0, u32 arg1, u32 arg2, u32 arg3);
 extern u32 fn_80066C14(void *, u32);
 extern char lbl_1_data_33E9C[];
 extern char lbl_1_data_33EB8[];
@@ -1037,7 +1037,7 @@ void fn_1_A0D7C(void) {
         length_134 = loc_134.length;
         buffer_134 = (void *)fn_1_45D0(lbl_801A6410, length_134 = (length_134 + 31) & ~31, lbl_1_data_33F1C, 766);
         if (buffer_134) {
-            fn_80006354((u32)&loc_134, (u32)buffer_134, length_134, 0);
+            fn_80006354(&loc_134, (u32)buffer_134, length_134, 0);
             DVDClose((DVDCommandBlock *)&loc_134);
             fn_80066C14(buffer_134, 0);
             fn_1_46B4((u32)lbl_801A6410, (u32)buffer_134, lbl_1_data_33F1C, 791);
@@ -1049,7 +1049,7 @@ void fn_1_A0D7C(void) {
         length_F8 = loc_F8.length;
         buffer_F8 = (void *)fn_1_45D0(lbl_801A6410, length_F8 = (length_F8 + 31) & ~31, lbl_1_data_33F1C, 766);
         if (buffer_F8) {
-            fn_80006354((u32)&loc_F8, (u32)buffer_F8, length_F8, 0);
+            fn_80006354(&loc_F8, (u32)buffer_F8, length_F8, 0);
             DVDClose((DVDCommandBlock *)&loc_F8);
             fn_80066C14(buffer_F8, 0);
             fn_1_46B4((u32)lbl_801A6410, (u32)buffer_F8, lbl_1_data_33F1C, 791);
@@ -1061,7 +1061,7 @@ void fn_1_A0D7C(void) {
         length_BC = loc_BC.length;
         buffer_BC = (void *)fn_1_45D0(lbl_801A6410, length_BC = (length_BC + 31) & ~31, lbl_1_data_33F1C, 766);
         if (buffer_BC) {
-            fn_80006354((u32)&loc_BC, (u32)buffer_BC, length_BC, 0);
+            fn_80006354(&loc_BC, (u32)buffer_BC, length_BC, 0);
             DVDClose((DVDCommandBlock *)&loc_BC);
             fn_80066C14(buffer_BC, 1);
             fn_1_46B4((u32)lbl_801A6410, (u32)buffer_BC, lbl_1_data_33F1C, 791);
@@ -1072,7 +1072,7 @@ void fn_1_A0D7C(void) {
         length_80 = loc_80.length;
         buffer_80 = (void *)fn_1_45D0(lbl_801A6410, length_80 = (length_80 + 31) & ~31, lbl_1_data_33F1C, 766);
         if (buffer_80) {
-            fn_80006354((u32)&loc_80, (u32)buffer_80, length_80, 0);
+            fn_80006354(&loc_80, (u32)buffer_80, length_80, 0);
             DVDClose((DVDCommandBlock *)&loc_80);
             fn_80066C14(buffer_80, 2);
             fn_1_46B4((u32)lbl_801A6410, (u32)buffer_80, lbl_1_data_33F1C, 791);
@@ -1084,7 +1084,7 @@ void fn_1_A0D7C(void) {
         length_44 = loc_44.length;
         buffer_44 = (void *)fn_1_45D0(lbl_801A6410, length_44 = (length_44 + 31) & ~31, lbl_1_data_33F1C, 766);
         if (buffer_44) {
-            fn_80006354((u32)&loc_44, (u32)buffer_44, length_44, 0);
+            fn_80006354(&loc_44, (u32)buffer_44, length_44, 0);
             DVDClose((DVDCommandBlock *)&loc_44);
             fn_80066C14(buffer_44, 3);
             fn_1_46B4((u32)lbl_801A6410, (u32)buffer_44, lbl_1_data_33F1C, 791);
@@ -1095,7 +1095,7 @@ void fn_1_A0D7C(void) {
         length_8 = loc_8.length;
         buffer_8 = (void *)fn_1_45D0(lbl_801A6410, length_8 = (length_8 + 31) & ~31, lbl_1_data_33F1C, 766);
         if (buffer_8) {
-            fn_80006354((u32)&loc_8, (u32)buffer_8, length_8, 0);
+            fn_80006354(&loc_8, (u32)buffer_8, length_8, 0);
             DVDClose((DVDCommandBlock *)&loc_8);
             fn_80066C14(buffer_8, 3);
             fn_1_46B4((u32)lbl_801A6410, (u32)buffer_8, lbl_1_data_33F1C, 791);

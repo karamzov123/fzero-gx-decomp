@@ -1376,7 +1376,7 @@ u32 fn_3_1A1D8(void) {
     v0 = t1;
     }
     }
-    v0 = (u32)&lbl_1_bss_9F8;
+    v0 = (uintptr_t)&lbl_1_bss_9F8;
     v0 = (u32)(v0 + ((*(struct fn_3_1A1D8_lbl_3_bss_A2438 *)&lbl_3_bss_A2438).unk_0 * 20));
     if (((*(u16 *)(v0 + 8) >> 9) & 0x1) != 0) {
     v0 = 0x40000000;

@@ -4084,7 +4084,7 @@ extern void lbl_8006DBE4(int, int);
 extern void * lbl_8006DC34(void *);
 extern void lbl_8006DC6C(void *);
 extern u32 lbl_8006DCA4(void);
-extern u32 lbl_8006DD14(u32, void *);
+extern u32 lbl_8006DD14(void *, void *);
 extern void * lbl_8006DD48(void *, void *);
 extern void lbl_8006DD7C(void);
 extern void lbl_8006DF44(void);
@@ -4701,7 +4701,7 @@ void fn_1_22F90(u8 *arg0, int arg1) {
     *(f32 *)((u8 *)arg0+1324)=*(f32 *)((u8 *)arg0+124);
     *(f32 *)((u8 *)arg0+1340)=*(f32 *)((u8 *)arg0+128);
     *(f32 *)((u8 *)arg0+1356)=*(f32 *)((u8 *)arg0+132);
-    lbl_8006DD14((u32)(arg0+1312),(arg0+1428)); lbl_8006DB30(); lbl_8006DAEC();
+    lbl_8006DD14((void *)(arg0+1312),(arg0+1428)); lbl_8006DB30(); lbl_8006DAEC();
     if (*(s16 *)(arg0+6)>40) { v11=(0.0f); lbl_8006E0B4(v11,(0.5f),v11); }
     lbl_8006DB74((void *)((u32)(arg0+332))); lbl_8006DB74((void *)((u32)(arg0+1360))); lbl_8006DB30();
     v12=(0.0f); *(f32 *)(arg0+548)=0.0f; *(f32 *)(arg0+552)=0.0f;
@@ -7104,7 +7104,7 @@ void fn_1_289B4(Body *p, u32 *out, void *arg2) {
 
     lbl_8006DBAC(p->mtx11C);
     mathutil_mtxA_set_translate(&p->prevPos);
-    lbl_8006DD14((u32)p->mtxEC, p->mtx11C);
+    lbl_8006DD14(p->mtxEC, p->mtx11C);
     p->pos4C8 = p->pos;
     p->prevPos = p->pos4C8;
 
@@ -8923,7 +8923,7 @@ s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
                         m->pos.z = m->mtx_594.unk_0[2][3];
                         lbl_8006DD48(&m->mtx_520, &m->mtx_ec);
                         m->mtx_ec.unk_0[0][3] = m->mtx_ec.unk_0[1][3] = m->mtx_ec.unk_0[2][3] = 0.0f;
-                        lbl_8006DD14((u32)&m->mtx_550, &m->mtx_14c);
+                        lbl_8006DD14(&m->mtx_550, &m->mtx_14c);
                         m->mtx_14c.unk_0[0][3] = m->pos.x;
                         m->mtx_14c.unk_0[1][3] = m->pos.y;
                         m->mtx_14c.unk_0[2][3] = m->pos.z;
@@ -8948,7 +8948,7 @@ s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
                             m->mtx_520.unk_0[0][3] = m->pos.x;
                             m->mtx_520.unk_0[1][3] = m->pos.y;
                             m->mtx_520.unk_0[2][3] = m->pos.z;
-                            lbl_8006DD14((u32)&m->mtx_14c, &m->mtx_550);
+                            lbl_8006DD14(&m->mtx_14c, &m->mtx_550);
                             lbl_8006DAEC();
                             fn_1_8A168(m);
                             lbl_8006DB74(&m->mtx_594);

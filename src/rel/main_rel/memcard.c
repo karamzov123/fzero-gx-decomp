@@ -9152,7 +9152,7 @@ void fn_1_B3900(u8 *arg0) {
         if (f & 0x8000) {
             arg0[3] = 0x1E;
         } else {
-            global = (GamePad *)(u32)&lbl_1_bss_9F8[0];
+            global = (GamePad *)(uintptr_t)&lbl_1_bss_9F8[0];
             if (((u16)global->pressed.buttons >> 8) & 1) {
                 arg0[3] = 0x1E;
         } else if ((((u16)global->pressed.buttons >> 11) & 1) && !(f & 2)) {
@@ -9182,7 +9182,7 @@ void fn_1_B3900(u8 *arg0) {
                 lbl_1_bss_718B1 = 1;
             }
             }
-        } else if (((((GamePad *)(u32)&lbl_1_bss_9F8[0])->pressed.buttons >> 10) & 1) && (*(u32 *)((state = (u8 *)*(u32 *)(arg0 + 0x24)) + 8) & 0x400)) {
+        } else if (((((GamePad *)(uintptr_t)&lbl_1_bss_9F8[0])->pressed.buttons >> 10) & 1) && (*(u32 *)((state = (u8 *)*(u32 *)(arg0 + 0x24)) + 8) & 0x400)) {
             arg0[3] = 5;
             *(u32 *)(*(u8 **)(arg0 + 0x24) + 8) &= ~0x400;
             *(u32 *)(*(u8 **)(arg0 + 0x24) + 8) |= 0x200;
@@ -9880,7 +9880,7 @@ void fn_1_B4AC0(void) {
     v8 = *(u16 *)(v7 + 10) & 0xF;
     } else {
     v12 = v22 * 20;
-    v7 = (u32)&lbl_1_bss_9F8[0];
+    v7 = (uintptr_t)&lbl_1_bss_9F8[0];
     v22 = (v7 + 8);
     v22 = *(u16 *)(v22 + v12);
     v7 = (v7 + v12);
@@ -9905,7 +9905,7 @@ void fn_1_B4AC0(void) {
     } else {
     lbl_1_bss_718B2 = 0;
     }
-    v26 = (u32)&lbl_1_bss_71810;
+    v26 = (uintptr_t)&lbl_1_bss_71810;
     lbl_1_bss_77308 = 0;
     ((fn_1_B4AC0_Channel *)v26)->unk_2A &= 0xFE;
     }

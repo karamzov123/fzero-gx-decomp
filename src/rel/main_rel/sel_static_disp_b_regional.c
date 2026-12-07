@@ -1491,7 +1491,7 @@ void fn_1_144A5C(const fn_1_144A5C_Args *args) {
 
 /* fzgx:begin fn_1_144E90 */
 void fn_1_144E90(void) {
-    lbl_1_bss_8E428.unk_0 = (u32)&lbl_1_bss_3C30.unk_E;
+    lbl_1_bss_8E428.unk_0 = (uintptr_t)&lbl_1_bss_3C30.unk_E;
     if (lbl_1_bss_8E51D == lbl_1_bss_8E524) {
         fn_1_144F40(0, 0);
     }
@@ -2485,7 +2485,7 @@ void fn_1_149E2C(void) {
     u32 i;
     fn_1_149E2C_Racer *racer;
 
-    lbl_1_bss_8E428.unk_0 = (u32)&lbl_1_bss_3C30 + 0xe;
+    lbl_1_bss_8E428.unk_0 = (uintptr_t)((u8 *)&lbl_1_bss_3C30 + 0xe);
     if (lbl_1_bss_8E51D == lbl_1_bss_8E524) {
         fn_1_144F40(2, 0);
     }

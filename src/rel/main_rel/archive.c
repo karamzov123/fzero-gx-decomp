@@ -566,7 +566,7 @@ s32 fn_1_12A6D8(void *arg0) {
 /* fzgx:begin fn_1_12A734 */
 void fn_1_12A734(s32 idx) {
     if ((s32)lbl_1_bss_897AC.unk_0[idx].unk_0 == 1) {
-        fn_1_46B4(*(u32 *)&lbl_801A6410, lbl_1_bss_897AC.unk_0[idx].unk_68, (char *)&lbl_1_data_40608, 0x145);
+        fn_1_46B4((uintptr_t)lbl_801A6410, lbl_1_bss_897AC.unk_0[idx].unk_68, (char *)&lbl_1_data_40608, 0x145);
         lbl_1_bss_897AC.unk_0[idx].unk_0 = 0;
     } else {
         OSPanic((char *)&lbl_1_data_40608, 0x149, (char *)&lbl_1_data_40720);

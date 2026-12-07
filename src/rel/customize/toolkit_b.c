@@ -5998,7 +5998,7 @@ void fn_3_225F8(s16 arg0, s16 arg1, s16 arg2) {
     s16 v40; s16 v41;
     s32 v42; s32 v43; f64 v44; f32 v45; s32 v46; f64 v47;
     s32 v48; s32 v49; s32 v50; s32 v51; s32 v52; s32 v53; s32 v54;
-    s32 v55; s16 v0; u32 v56; u32 v57; u32 v58; u32 v59; u32 v60; u32 v61;
+    s32 v55; s16 v0; u32 v56; u32 v57; u32 v58; u32 v59; u32 v60; u8 *v61;
     struct fn_3_225F8_Copy88 loc_54;
     char loc_14[64];
     union { u32 packed; FontColor rgba; } loc_10;
@@ -6140,7 +6140,7 @@ void fn_3_225F8(s16 arg0, s16 arg1, s16 arg2) {
     fn_1_49514(&loc_C.rgba);
     t25 = fn_3_2B750(34, v0);
     fn_1_4AE0C(t25);
-    v61 = (u32)&lbl_3_bss_20;
+    v61 = (u8 *)&lbl_3_bss_20;
     v48 = (v41 - 40);
     p_lbl_3_bss_7E084 = (u8 *)&lbl_3_bss_7E084;
     xHighlight = v40 - 271;
@@ -11819,7 +11819,7 @@ extern f32 lbl_8006D188(s16);
 extern void fn_3_0(s16);
 
 /* lbl_3_bss_140 holds 0x81C0-byte records (as in fn_3_0); retail reads these bytes as (base + field) + offset */
-#define REC_BYTE(off, field) (*(u8 *)((u32)&lbl_3_bss_140 + (field) + (off)))
+#define REC_BYTE(off, field) (*(u8 *)((uintptr_t)&lbl_3_bss_140 + (field) + (off)))
 
 static inline void draw_slot(s16 idx, f32 alpha) {
     s32 off = idx * 0x81C0;

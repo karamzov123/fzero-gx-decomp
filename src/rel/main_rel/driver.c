@@ -1125,7 +1125,7 @@ A7B5C_Mtx *defaultParts;
 s32 j;
 defaultParts = obj->parts;
 for (j = 0; j < 10; j++, defaultParts++) {
-fn_1_A7F84((void *)((u32)&(*((fn_1_A7B5C_Obj_1_data_345D4 *)&lbl_1_data_345D4)) + type * 0x5c), j);
+fn_1_A7F84((void *)((uintptr_t)&(*((fn_1_A7B5C_Obj_1_data_345D4 *)&lbl_1_data_345D4)) + type * 0x5c), j);
 lbl_8006DB74(defaultParts);
 }
 entry = (fn_1_A7B5C_Obj_1_data_345D4 *)((u8 *)&(*((fn_1_A7B5C_Obj_1_data_345D4 *)&lbl_1_data_345D4)) + type * 0x5c);
