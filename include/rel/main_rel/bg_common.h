@@ -64,10 +64,7 @@ extern Obj_1_bss_86ED0 lbl_1_bss_86ED0;
 extern u8 lbl_1_data_3FCAC[0x310];
 
 // lbl_1_data_3F34C: .data size 0xC, 2 refs from bg_common.c (own data block)
-extern u8 lbl_1_data_3F34C[0xC];
-
-// lbl_1_data_3F358: .data size 0xB0, 1 refs from bg_common.c (own data block)
-extern u8 lbl_1_data_3F358[0xB0];
+extern char lbl_1_data_3F34C[12];
 
 // lbl_1_data_3F428: .data size 0xE8, 1 refs from bg_common.c (own data block)
 typedef struct {

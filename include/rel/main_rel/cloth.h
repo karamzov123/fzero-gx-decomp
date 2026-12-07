@@ -102,32 +102,8 @@ typedef struct {
 } Obj_1_bss_38460;
 extern Obj_1_bss_38460 lbl_1_bss_38460;
 
-// lbl_1_data_3F188: .data size 0xC, 1 refs from cloth.c (own data block)
-extern u8 lbl_1_data_3F188[0xC];
-
-// lbl_1_data_3F28C: .data size 0x60, 1 refs from cloth.c (own data block)
-typedef struct {
-    u8 unk_0;  // 1 loads, 0 stores
-    u8 unk_1;  // 1 loads, 0 stores
-    u8 unk_2;  // 1 loads, 0 stores
-    u8 unk_3;  // 1 loads, 0 stores
-    u8 pad_4[0x5C];
-} Obj_1_data_3F28C;
-extern Obj_1_data_3F28C lbl_1_data_3F28C;
-
-// lbl_1_data_3F2EC: .data size 0x60, 1 refs from cloth.c (own data block)
-typedef struct {
-    u32 unk_0;  // 4 loads, 0 stores
-    u32 unk_4;  // 4 loads, 0 stores
-    u32 unk_8;  // 4 loads, 0 stores
-    u8 pad_C[0x54];
-} Obj_1_data_3F2EC;
-extern Obj_1_data_3F2EC lbl_1_data_3F2EC;
-
-// lbl_1_data_3F244: .data size 0x40, 1 refs from cloth.c (own data block)
-extern u8 lbl_1_data_3F244[0x40];
-
-// lbl_1_data_3F284: .data size 0x8, 1 refs from cloth.c (own data block)
+// lbl_1_data_3F188..lbl_1_data_3F2EC are owned by bg_common.c
+#include "rel/main_rel/data/lbl_1_data_3F244.h"
 extern u32 lbl_1_data_3F284[0x2];
 
 #endif  // REL_MAIN_REL_CLOTH_H

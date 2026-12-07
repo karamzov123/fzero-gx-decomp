@@ -611,7 +611,7 @@ void fn_1_9FFD8(void) {
 }
 /* fzgx:end fn_1_9FFD8 */
 
-/* fzgx:begin fn_1_A0214 noprologue */
+/* fzgx:begin fn_1_A0214 */
 void fn_1_A0214(void) {
     u32 i;
     u32 count;
@@ -696,7 +696,7 @@ void fn_1_A04AC(void) {
 }
 /* fzgx:end fn_1_A04AC */
 
-/* fzgx:begin fn_1_A04C4 noprologue */
+/* fzgx:begin fn_1_A04C4 */
 void fn_1_A04C4(void) {
     u32 v1;
     u32 v2;
@@ -1003,7 +1003,7 @@ void fn_1_A0D20(void) {
 }
 /* fzgx:end fn_1_A0D20 */
 
-/* fzgx:begin fn_1_A0D7C noprologue */
+/* fzgx:begin fn_1_A0D7C */
 char lbl_1_data_33EF0[25] = "/snd/normal_se/PACK3.bin";
 Obj_1_data_33F0C lbl_1_data_33F0C = {
     (u32)lbl_1_data_33E9C,
@@ -1496,7 +1496,7 @@ end:
 }
 /* fzgx:end fn_1_A1DCC */
 
-/* fzgx:begin fn_1_A2210 noprologue */
+/* fzgx:begin fn_1_A2210 */
 /* begin sofdec/adxt.h (deltawave784/fzgx, CC0) */
 #ifndef SOFDEC_ADXT_H
 #define SOFDEC_ADXT_H
@@ -1638,7 +1638,7 @@ void fn_1_A2210(u8 cue)
 }
 /* fzgx:end fn_1_A2210 */
 
-/* fzgx:begin fn_1_A24CC noprologue */
+/* fzgx:begin fn_1_A24CC */
 /* begin sofdec/adxt.h (deltawave784/fzgx, CC0) */
 #ifndef SOFDEC_ADXT_H
 #define SOFDEC_ADXT_H
@@ -1788,7 +1788,7 @@ void fn_1_A24CC(void) {
 }
 /* fzgx:end fn_1_A24CC */
 
-/* fzgx:begin fn_1_A266C noprologue */
+/* fzgx:begin fn_1_A266C */
 /* begin sofdec/adxt.h (deltawave784/fzgx, CC0) */
 #ifndef SOFDEC_ADXT_H
 #define SOFDEC_ADXT_H
@@ -1970,7 +1970,7 @@ void fn_1_A266C(void) {
 }
 /* fzgx:end fn_1_A266C */
 
-/* fzgx:begin fn_1_A2A70 noprologue */
+/* fzgx:begin fn_1_A2A70 */
 struct fn_1_A2A70_lbl_1_bss_6EA98 {
     u8 pad_0[0x1C];
     u32 unk_1C;
@@ -2273,7 +2273,7 @@ void fn_1_A31E4(void) {
 }
 /* fzgx:end fn_1_A31E4 */
 
-/* fzgx:begin fn_1_A33F0 noprologue */
+/* fzgx:begin fn_1_A33F0 */
 void fn_1_A33F0(s32 arg0, f32 arg1) {
     u8 *row;
     u8 *entry;
@@ -2415,7 +2415,7 @@ void fn_1_A3654(u32 player, u32 id) {
 }
 /* fzgx:end fn_1_A3654 */
 
-/* fzgx:begin fn_1_A3A1C noprologue */
+/* fzgx:begin fn_1_A3A1C */
 #define CL(x) ((x) < 1 ? 1 : (x) > 127 ? 127 : (x))
 
 void fn_1_A3A1C(void) {
@@ -2924,7 +2924,7 @@ void fn_1_A47F4(s32 index, u8 vol, u32 player, s8 *pitch, s8 *fine) {
 #pragma pool_data reset
 /* fzgx:end fn_1_A47F4 */
 
-/* fzgx:begin fn_1_A4BC8 noprologue */
+/* fzgx:begin fn_1_A4BC8 */
 typedef struct {
     u8 pad[0x10C];
     s32 field_10C;
@@ -2951,7 +2951,7 @@ void fn_1_A4BC8(u32 arg0, u8 arg1, FnA4BC8State *state) {
 }
 /* fzgx:end fn_1_A4BC8 */
 
-/* fzgx:begin fn_1_A4C9C noprologue */
+/* fzgx:begin fn_1_A4C9C */
 void fn_1_A4C9C(s32 index, u8 value) {
     s32 mode;
 
@@ -2994,7 +2994,7 @@ void fn_1_A4C9C(s32 index, u8 value) {
 }
 /* fzgx:end fn_1_A4C9C */
 
-/* fzgx:begin fn_1_A4DF4 noprologue */
+/* fzgx:begin fn_1_A4DF4 */
 void fn_1_A4DF4(void) {
     u32 v0;
     u32 v1;
@@ -3035,7 +3035,7 @@ void fn_1_A4DF4(void) {
 }
 /* fzgx:end fn_1_A4DF4 */
 
-/* fzgx:begin fn_1_A4F18 noprologue */
+/* fzgx:begin fn_1_A4F18 */
 void fn_1_A4F18(s32 value) {
     if (lbl_1_bss_6F238 != (u8)value) {
         fn_80067344(1, 0x10, 0xB0270000, 0x7F);
@@ -3080,7 +3080,7 @@ void fn_1_A4F18(s32 value) {
 }
 /* fzgx:end fn_1_A4F18 */
 
-/* fzgx:begin fn_1_A50C8 noprologue */
+/* fzgx:begin fn_1_A50C8 */
 void fn_1_A50C8(s32 index) {
     u32 value;
 
@@ -3098,7 +3098,7 @@ void fn_1_A50C8(s32 index) {
 }
 /* fzgx:end fn_1_A50C8 */
 
-/* fzgx:begin fn_1_A514C noprologue */
+/* fzgx:begin fn_1_A514C */
 void fn_1_A514C(s32 index) {
     u32 value;
 
@@ -3112,7 +3112,7 @@ void fn_1_A514C(s32 index) {
 }
 /* fzgx:end fn_1_A514C */
 
-/* fzgx:begin fn_1_A51C8 noprologue */
+/* fzgx:begin fn_1_A51C8 */
 void fn_1_A51C8(s16 index) {
     u32 value;
 
@@ -3127,7 +3127,7 @@ void fn_1_A51C8(s16 index) {
 }
 /* fzgx:end fn_1_A51C8 */
 
-/* fzgx:begin fn_1_A5244 noprologue */
+/* fzgx:begin fn_1_A5244 */
 void fn_1_A5244(u8 index) {
     u32 value;
 
@@ -3142,7 +3142,7 @@ void fn_1_A5244(u8 index) {
 }
 /* fzgx:end fn_1_A5244 */
 
-/* fzgx:begin fn_1_A52B0 noprologue */
+/* fzgx:begin fn_1_A52B0 */
 void fn_1_A52B0(s32 index) {
     u32 value;
 
@@ -3160,13 +3160,13 @@ void fn_1_A52B0(s32 index) {
 }
 /* fzgx:end fn_1_A52B0 */
 
-/* fzgx:begin fn_1_A5330 noprologue */
+/* fzgx:begin fn_1_A5330 */
 void fn_1_A5330(u8 value, s16 index) {
     lbl_1_bss_6F41C[index] = value;
 }
 /* fzgx:end fn_1_A5330 */
 
-/* fzgx:begin fn_1_A5344 noprologue */
+/* fzgx:begin fn_1_A5344 */
 void fn_1_A5344(u8 value, s16 index) {
     s32 i;
 
@@ -3188,7 +3188,7 @@ void fn_1_A5344(u8 value, s16 index) {
 }
 /* fzgx:end fn_1_A5344 */
 
-/* fzgx:begin fn_1_A5470 noprologue */
+/* fzgx:begin fn_1_A5470 */
 // Starts the requested sound and suppresses playback when the channel limit is reached.
 void fn_1_A5470(s32 value) {
     s32 sound_id;
@@ -3210,40 +3210,21 @@ void fn_1_A5470(s32 value) {
 }
 /* fzgx:end fn_1_A5470 */
 
-/* fzgx:begin fn_1_A54FC noprologue */
-#include "types.h"
-
-typedef struct SoundData {
-    u8 pad_000[0x740];
-    u8 unk_740;
-    u8 pad_741[3];
-    u32 unk_744;
-    u8 pad_748[0x5c];
-    u32 unk_7a4;
-    u8 pad_7a8[0xd8];
-    s16 unk_880;
-} SoundData;
-
-extern SoundData lbl_1_bss_6EA98;
-extern void fn_80067898(u32 value);
-
+/* fzgx:begin fn_1_A54FC */
 void fn_1_A54FC(void) {
-    u32 flags;
-
-    if ((lbl_1_bss_6EA98.unk_7a4 & 1) == 0 ||
-        lbl_1_bss_6EA98.unk_740 != 0) {
+    if ((lbl_1_bss_6F23C & 1) == 0 ||
+        lbl_1_bss_6F1D8 != 0) {
         return;
     }
 
-    lbl_1_bss_6EA98.unk_880++;
-    if (lbl_1_bss_6EA98.unk_880 == 0x78) {
-        if (lbl_1_bss_6EA98.unk_740 == 0 &&
-            lbl_1_bss_6EA98.unk_744 <= 0x2d) {
+    lbl_1_bss_6F318++;
+    if (lbl_1_bss_6F318 == 0x78) {
+        if (lbl_1_bss_6F1D8 == 0 &&
+            lbl_1_bss_6F1DC <= 0x2d) {
             fn_80067898(0xA9065100);
         }
-        flags = lbl_1_bss_6EA98.unk_7a4;
-        lbl_1_bss_6EA98.unk_880 = 0;
-        lbl_1_bss_6EA98.unk_7a4 = flags & ~1;
+        lbl_1_bss_6F23C &= ~1;
+        lbl_1_bss_6F318 = 0;
     }
 }
 /* fzgx:end fn_1_A54FC */

@@ -59,10 +59,12 @@ def attempt(us, names, tf, mv, cf):
     if r.returncode:
         return None, ['does not compile: ' + r.stdout[-300:]]
     new, newc = relocs(str(o)), code(str(o))
+    new_defs = {n: (s, v, sz) for n, s, v, sz, _ in objsig.sig(o)['defs']}
     pool, bad = {}, []
     for u in us:
         oldo = f'build/GFZE01/src/{u["source"][:-2]}.o'
         old, oldc = relocs(oldo), code(oldo)
+        old_defs = {n: (s, v, sz) for n, s, v, sz, _ in objsig.sig(pathlib.Path(oldo))['defs']}
         for f in u['symbols']:
             a, b = sorted(new.get(f, [])), sorted(old.get(f, []))
             if [x[:2] for x in a] != [x[:2] for x in b]: bad.append((f, 'reloc layout differs')); continue
@@ -73,6 +75,13 @@ def attempt(us, names, tf, mv, cf):
             if len(x) != len(y) or words: bad.append((f, f'{len(words)} words differ')); continue
             for (off, t, s1, a1), (_, _, s2, a2) in zip(a, b):
                 if s1 == s2 and a1 == a2: continue
+                if s1.startswith('...') and s2 in new_defs:
+                    sec = '.' + s1[3:].rsplit('.', 1)[0]
+                    if new_defs[s2][0] == sec and new_defs[s2][1] + a2 == a1:
+                        continue
+                if s1.startswith('@') and s2.startswith('@') and a1 == a2 and s1 in new_defs and s2 in old_defs:
+                    if new_defs[s1] == old_defs[s2]:
+                        continue
                 if not (s1.startswith('@') or s1.startswith('...') or '__fzgx_offset_' in s1 or s1.startswith('fzgx_')): bad.append((f, off, s1, s2)); continue
                 delta = a2 - a1
                 tgt = s2 if delta == 0 else f'{s2}+0x{delta:X}' if delta > 0 else None
@@ -218,7 +227,11 @@ def regional(tu, own, keep):
         if not frags:
             return ['GFZE01'], [], ''
         if any(existing & set(f['symbols']) for f in frags):
-            sys.exit(f'{rtu} partially defines {sorted(existing & set(names))}')
+            rtu = tu[:-2] + '_regional_2.c'
+            for f in frags:
+                f['tu'] = rtu
+            rtf = tufile.TuFile(new_pro, [b for b in htf.blocks if b.name in names])
+            return ['GFZE01'], frags, rtf.render()
         if ertf.prologue.strip() != new_pro.strip():
             # Keep each newly appended unit self-contained against its HEAD prologue
             for u in frags:
