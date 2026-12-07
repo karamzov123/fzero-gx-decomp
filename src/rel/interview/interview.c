@@ -17966,7 +17966,7 @@ typedef struct fn_17_4E54_InterviewObject {
 typedef struct InterviewValue { void *value_0; } InterviewValue;
 typedef struct fn_17_4E54_InterviewEntry { u8 pad_000[0x334]; InterviewValue *value_334; } fn_17_4E54_InterviewEntry;
 
-extern void mathutil_mtxA_rotate_y(s32);
+extern void mathutil_mtxA_rotate_y(s16);
 extern void fn_80072558(void);
 extern void fn_1_556B8(void *);
 
@@ -129346,7 +129346,7 @@ void fn_17_65F4(void) {
 
 
 extern u8 lbl_17_bss_2;
-extern void fn_1_935E4(u8 *object, u8 *message, const char *text, f32 value);
+extern void fn_1_935E4(void *, void *, const void *, f32);
 
 /* WARNING: compiler-diff device, not original code: retail keeps table+0x2c34 in a register for lhax; without it the offset folds into lha (8 lines) */
 #pragma opt_propagation off
@@ -129462,7 +129462,7 @@ extern const f32 lbl_17_rodata_20;
 
 extern u32 fn_1_12C710(void *arg0);
 extern s16 fn_1_12CB04(u32 arg0);
-extern void fn_1_935E4(InterviewObject *arg0, void *arg1, void *arg2, f32 arg3);
+extern void fn_1_935E4(void *, void *, const void *, f32);
 
 void fn_17_6848(void *arg0, u8 arg1, f32 arg2) {
     f32 value = arg2;
@@ -129556,7 +129556,7 @@ extern struct fn_17_69EC_lbl_17_bss_D8 lbl_17_bss_D8;
 extern u8 lbl_17_bss_1;
 extern s16 fn_1_12C710(int);
 extern s16 fn_1_12CB04(s16);
-extern void fn_1_935E4(Sig_fn_1_935E4_Fn935E4Car *, void *, void *, f32);
+extern void fn_1_935E4(void *, void *, const void *, f32);
 
 void fn_17_69EC(void *arg0, f32 farg0) {
     u32 base;
@@ -129591,7 +129591,7 @@ void fn_17_69EC(void *arg0, f32 farg0) {
 
 
 extern u8 lbl_17_bss_3[9];
-extern void fn_1_935E4(u8 *object, u8 *message, const char *text, f32 value);
+extern void fn_1_935E4(void *, void *, const void *, f32);
 
 /* WARNING: compiler-diff device, not original code: retail keeps table+0x2c34 in a register for lhax; without it the offset folds into lha (8 lines) */
 #pragma opt_propagation off
@@ -129767,8 +129767,8 @@ typedef struct AdxPlayer {
 
 extern s16 fn_1_12C930(s16 mode);
 extern int sprintf(char *, const char *, ...);
-extern void fn_1_97204(u8 *message, char *text);
-extern u32 fn_8004BF0C(ADXTHandle *handle, s32 volume);
+extern void fn_1_97204(void *, const void *);
+extern u32 fn_8004BF0C(void *handle, s32 volume);
 
 typedef struct lbl_17_bss_D8_t {
     fn_17_6C30_InterviewState *state;
@@ -143511,7 +143511,8 @@ typedef struct {u32 x0;s32 handle;} Chain;
 
 extern s16 fn_1_12C930(s16),fn_1_12C710(s32),fn_1_12CB04(s16);
 extern int sprintf(char *, const char *, ...);
-extern void fn_1_97204(void *, const char *),fn_8004BF0C(s32,s16);
+extern void fn_1_97204(void *, const void *);
+extern u32 fn_8004BF0C(void *handle, s32 volume);
 #pragma push
 /* WARNING: compiler-diff device, not original code: without it (and the push/pop) 47 diff lines */
 #pragma opt_propagation off
@@ -143533,7 +143534,7 @@ void fn_17_6D60(Event *event) {
  }
  {s32 offset=type*2;const char *times=data+0x2c88;s16 delay=*(const s16*)(times+offset);
  lbl_17_bss_D6=delay;lbl_1_bss_6EAB4&=~0x2c;
- fn_8004BF0C(((Chain *)lbl_1_bss_6EAD0)->handle,delay);}
+ fn_8004BF0C((void *)((Chain *)lbl_1_bss_6EAD0)->handle,delay);}
 }
 #pragma pop
 /* fzgx:end fn_17_6D60 */
@@ -143616,7 +143617,7 @@ extern u8 lbl_17_data_6445C[140];
 extern u32 lbl_1_bss_6EAB4;
 extern void *lbl_1_bss_6EAD0;
 
-extern void fn_1_97204(void *arg0, void *arg1);
+extern void fn_1_97204(void *, const void *);
 extern s32 strcmp(void *arg0, void *arg1);
 extern void fn_8004BF0C(void *arg0, s32 arg1);
 
@@ -143673,7 +143674,7 @@ typedef struct fn_17_7020_InterviewText {
 
 
 
-extern void fn_1_97204(void *arg0, u8 *arg1);
+extern void fn_1_97204(void *, const void *);
 
 void fn_17_7020(fn_17_7020_InterviewObject *object) {
     fn_17_7020_InterviewText *text;

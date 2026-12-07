@@ -4216,7 +4216,8 @@
     "source": "rel/interview/interview/fn_17_6B2C.c",
     "symbols": [
       "fn_17_6B2C",
-      "fn_17_6C30"
+      "fn_17_6C30",
+      "fn_17_6D60"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -4250,21 +4251,6 @@
       "...bss.0": "lbl_17_bss_0",
       "lbl_17_bss_0": "lbl_17_bss_0"
     }
-  },
-  {
-    "module": "interview",
-    "source": "rel/interview/interview/fn_17_6D60.c",
-    "symbols": [
-      "fn_17_6D60"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/interview/interview.c"
   },
   {
     "module": "interview",
