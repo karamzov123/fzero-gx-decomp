@@ -43,6 +43,7 @@ rel/movie_module/SFTMR_AddTsum.c:
 rel/movie_module/cftfx.c:
 	.text       start:0x0003D730 end:0x0003E394 align:4
 	.rodata     start:0x00002E78 end:0x00002E98 align:8
+	.data       start:0x00000EA0 end:0x00000EE8 align:8
 	.bss        start:0x0001E088 end:0x0001E3DC align:8
 
 rel/movie_module/fn_12_3E394.c:
@@ -150,6 +151,7 @@ rel/movie_module/fn_12_6ECC.c:
 
 rel/movie_module/fn_12_3D624.c:
 	.text       start:0x0003D624 end:0x0003D730 align:4
+	.data       start:0x00000E98 end:0x00000EA0 align:8
 	.bss        start:0x0001CC80 end:0x0001E088 align:32
 
 rel/movie_module/mpv_cdec.c:
@@ -167,9 +169,6 @@ rel/movie_module/data/lbl_12_bss_4E00.c:
 
 rel/movie_module/data/lbl_12_bss_4E78.c:
 	.bss        start:0x00004E78 end:0x00005280 align:8
-
-rel/movie_module/data/lbl_12_data_E98.c:
-	.data       start:0x00000E98 end:0x00000EE8 align:8
 
 rel/movie_module/data/lbl_12_rodata_0.c:
 	.rodata     start:0x00000000 end:0x00000060 align:8

@@ -79,10 +79,10 @@ rel/interview/interview/fn_17_3C5C.c:
 	.text       start:0x00003C5C end:0x00003E08 align:4
 
 rel/interview/interview/fn_17_6B2C.c:
-	.text       start:0x00006B2C end:0x00006D60 align:4
+	.text       start:0x00006B2C end:0x00006F30 align:4
 
 rel/interview/interview/fn_17_802C.c:
-	.text       start:0x0000802C end:0x0000849C align:4
+	.text       start:0x0000802C end:0x000086C4 align:4
 
 rel/interview/interview/fn_17_2B9C.c:
 	.text       start:0x00002B9C end:0x00002D24 align:4
@@ -97,10 +97,7 @@ rel/interview/interview/fn_17_7728.c:
 	.text       start:0x00007728 end:0x00007A74 align:4
 
 rel/interview/interview/fn_17_3E08.c:
-	.text       start:0x00003E08 end:0x0000424C align:4
-
-rel/interview/interview/fn_17_849C.c:
-	.text       start:0x0000849C end:0x000086C4 align:4
+	.text       start:0x00003E08 end:0x0000456C align:4
 
 rel/interview/interview/fn_17_456C.c:
 	.text       start:0x0000456C end:0x00004858 align:4
@@ -119,9 +116,6 @@ rel/interview/interview/fn_17_9314.c:
 
 rel/interview/interview/_prolog.c:
 	.text       start:0x00000000 end:0x000001DC align:4
-
-rel/interview/interview/fn_17_6D60.c:
-	.text       start:0x00006D60 end:0x00006F30 align:4
 
 rel/interview/interview/fn_17_2938.c:
 	.text       start:0x00002938 end:0x00002B9C align:4
@@ -146,9 +140,6 @@ rel/interview/interview/fn_17_7A74.c:
 
 rel/interview/interview/fn_17_2414.c:
 	.text       start:0x00002414 end:0x00002938 align:4
-
-rel/interview/interview/fn_17_424C.c:
-	.text       start:0x0000424C end:0x0000456C align:4
 
 rel/interview/interview/fn_17_1798.c:
 	.text       start:0x00001798 end:0x00001DA4 align:4

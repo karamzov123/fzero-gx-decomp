@@ -196,7 +196,7 @@ typedef struct {
     s16 unk_50;  // 1 loads, 0 stores
     u8 pad_52[0x152];
 } Obj_1_data_3A2C;
-extern Obj_1_data_3A2C lbl_1_data_3A2C;
+extern u8 lbl_1_data_3A2C[0x1A4];
 
 // lbl_1_data_3654: .data size 0x23, 2 refs from camera.c (own data block)
 extern u8 lbl_1_data_3654[0x23];
@@ -256,7 +256,7 @@ typedef struct {
     s16 unk_20;  // 1 loads, 0 stores
     u8 pad_22[0x2AA];
 } Obj_1_data_36EC;
-extern Obj_1_data_36EC lbl_1_data_36EC;
+extern u32 lbl_1_data_36EC[0x36];
 
 // lbl_1_data_4128: .data size 0x1C, 1 refs from camera.c (own data block)
 extern u8 lbl_1_data_4128[0x1C];

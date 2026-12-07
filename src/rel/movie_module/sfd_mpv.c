@@ -3610,7 +3610,7 @@ static inline int check_time(b_fn_12_27884_MovieModule *movie, int mode) {
     int duration;
     u8 *p = (u8 *)movie + 0xcc0;
     b_fn_12_27884_MovieCallback callback;
-    struct { int value; } state;
+    int state;
     int value;
     if (I(p, 0xe4) == 0) time = 0;
     else time = I(p, 0x120) + (I(p, 0xb4) - I(p, 0x104));
@@ -3620,10 +3620,10 @@ static inline int check_time(b_fn_12_27884_MovieModule *movie, int mode) {
     if (mode == 1) fn_12_2EDAC(p, time);
     if (mode == 1 || mode == 2) time = fn_12_2ED74(p, time);
     if (fn_12_2DAB4(movie) <= 1000 && I(data, 0x84) >= I(movie, 0xa38)) return 0;
-    fn_12_2E714(movie, &state.value, &value);
-    if (state.value < 0) return 0;
+    fn_12_2E714(movie, &state, &value);
+    if (state < 0) return 0;
     time -= duration * I(movie, 0xa48) / I(movie, 0xa4c);
-    if (fn_12_332DC(state.value, value, time, duration) != 0) return 0;
+    if (fn_12_332DC(state, value, time, duration) != 0) return 0;
     I(data, 0x84)++;
     return 1;
 }
