@@ -1057,8 +1057,11 @@ void AXRNA_Destroy(u32 arg0) {
 
 
 
-extern int lbl_80132558;
-extern int axrna_pan_tbl[31];
+int lbl_80132558 = 1;
+int axrna_pan_tbl[31] = {
+    0, 4, 8, 12, 16, 20, 24, 28, 33, 37, 41, 45, 49, 53, 57, 64,
+    68, 72, 76, 81, 85, 89, 93, 98, 102, 106, 110, 115, 119, 123, 127
+};
 
 void fn_8005A648(void);
 void fn_8005A628(void);

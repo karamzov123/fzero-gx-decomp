@@ -1,6 +1,9 @@
 #include "types.h"
-#include "dol/data/lbl_8012B6F0.h"
-#include "dol/data/lbl_8012B6F4.h"
+
+extern char lbl_80090060[];
+extern char lbl_80090068[];
+char *lbl_8012B6F0 = lbl_80090060;
+char *lbl_8012B6F4 = lbl_80090068;
 
 typedef struct AdxXpndParams {
     int channel_count;
@@ -326,7 +329,7 @@ s32 fn_8004313C(u8 *buf, s32 size, s16 *dataOffset, s8 *encoding, s8 *bits, s8 *
     escaped = &sampleCount == &samplesPerBlock;
     escaped = (void *)&samplesPerBlock == &codec;
     for (i = 0; i < size; i++) {
-        if (memcmp(&buf[i], lbl_8012B6F0.at_0, 4) == 0) {
+        if (memcmp(&buf[i], lbl_8012B6F0, 4) == 0) {
             break;
         }
     }
@@ -341,7 +344,7 @@ s32 fn_8004313C(u8 *buf, s32 size, s16 *dataOffset, s8 *encoding, s8 *bits, s8 *
         return -1;
     }
     for (i = 0; i < size; i++) {
-        if (memcmp(&buf[i], lbl_8012B6F4.at_0, 4) == 0) {
+        if (memcmp(&buf[i], lbl_8012B6F4, 4) == 0) {
             break;
         }
     }
