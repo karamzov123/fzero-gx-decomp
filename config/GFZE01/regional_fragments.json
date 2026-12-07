@@ -3707,5 +3707,224 @@
     "regional_split": [
       "\t.text       start:0x0000A888 end:0x0000B724 align:4"
     ]
+  },
+  {
+    "module": "interview",
+    "source": "rel/interview/interview/fn_17_2B9C.c",
+    "symbols": [
+      "fn_17_2B9C"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/interview/interview_regional.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00002B9C end:0x00002D24 align:4"
+    ]
+  },
+  {
+    "module": "interview",
+    "source": "rel/interview/interview/fn_17_334C.c",
+    "symbols": [
+      "fn_17_334C"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/interview/interview_regional.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0000334C end:0x00003410 align:4"
+    ]
+  },
+  {
+    "module": "interview",
+    "source": "rel/interview/interview/fn_17_5FA8.c",
+    "symbols": [
+      "fn_17_5FA8"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/interview/interview_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00005FA8 end:0x0000602C"
+    ]
+  },
+  {
+    "module": "interview",
+    "source": "rel/interview/interview/fn_17_67C4.c",
+    "symbols": [
+      "fn_17_67C4"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "pool": {
+      "@11": "lbl_17_rodata_1C"
+    },
+    "tu": "rel/interview/interview_regional.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000067C4 end:0x00006848 align:4"
+    ]
+  },
+  {
+    "module": "interview",
+    "source": "rel/interview/interview/fn_17_6848.c",
+    "symbols": [
+      "fn_17_6848"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "pool": {
+      "@17": "lbl_17_rodata_20"
+    },
+    "tu": "rel/interview/interview_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00006848 end:0x000069EC align:4"
+    ]
+  },
+  {
+    "module": "interview",
+    "source": "rel/interview/interview/fn_17_69EC.c",
+    "symbols": [
+      "fn_17_69EC"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "pool": {
+      "@15": "lbl_17_rodata_1C"
+    },
+    "tu": "rel/interview/interview_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000069EC end:0x00006B2C align:4"
+    ]
+  },
+  {
+    "module": "interview",
+    "source": "rel/interview/interview/fn_17_7F94.c",
+    "symbols": [
+      "fn_17_7F94"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "pool": {
+      "...rodata.0": "lbl_17_rodata_0",
+      "@9": "lbl_17_rodata_1C",
+      "@18": "lbl_17_rodata_3C"
+    },
+    "tu": "rel/interview/interview_regional.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00007F94 end:0x0000802C align:4"
+    ]
+  },
+  {
+    "module": "interview",
+    "source": "rel/interview/interview/fn_17_86C4.c",
+    "symbols": [
+      "fn_17_86C4"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "pool": null,
+    "tu": "rel/interview/interview_regional.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000086C4 end:0x000087C0 align:4"
+    ]
+  },
+  {
+    "module": "interview",
+    "source": "rel/interview/interview/fn_17_87C0.c",
+    "symbols": [
+      "fn_17_87C0"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "pool": null,
+    "tu": "rel/interview/interview_regional.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000087C0 end:0x00008870"
+    ]
+  },
+  {
+    "module": "interview",
+    "source": "rel/interview/interview/fn_17_9F8.c",
+    "symbols": [
+      "fn_17_9F8"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/interview/interview_regional.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000009F8 end:0x00000C9C align:4"
+    ]
   }
 ]

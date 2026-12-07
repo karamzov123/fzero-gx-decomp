@@ -3099,3 +3099,25 @@ identical `lbl_1_rodata_78D0` primer, collapsing `fn_1_105BD8.c..fn_1_106084.c`
 (2->1 on `GC/2.5`, -1 `mwcc_pool`, -1 `.fzgxpool` primer). All three regional
 builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings)
 pass.
+
+### `interview.c` builds whole and owns the module's data (2026-12-07)
+
+`interview.c` (the whole `interview` REL: `.text` 0x0..0x9618, 79 functions) is one source file and one unit, GC/2.5 with `-fp_contract off`,
+matching in GFZE01; the 10 previously matched Japan/PAL units stay in `interview_regional.c` until that TU matches those releases whole. The unit
+defines `.rodata` 0x0..0x324, `.data` 0x0..0x6455E and `.bss` 0x0..0x370 itself: no pool map, no data unit. Retired: 47 code units (37 of them
+pool-mapped), all 12 interview data units and their 50 import records, every `.fzgxpool` primer and pool layout object of the file.
+`relmerge.py --own` merges without a pool map when the merged object's data sections equal retail's (compare them first).
+
+What decided it (the draft started at 18 differing functions):
+
+- **Cast views over the TU's own globals.** `(Struct *)&lbl_17_bss_0`, `((T **)lbl_17_bss_D8)[i]` and similar views schedule and colour differently
+  from the plain object in the whole file. Direct globals with one real type closed most functions: `lbl_17_bss_10` is an `InterviewEntry *`,
+  `lbl_17_bss_8` the projector, `lbl_17_bss_170` one record, the `lbl_17_bss_D8` slots carry the `+0x148` list record and a `Vec3` at `+0xA8`
+  (`fn_17_65F4` copies a whole vector there; component stores do not match).
+- **Callee prototypes from their definitions.** `fn_1_8F198(void *, s32, u32, u32)` and `s16 fn_1_97F1C(u8 *, s16)` (rob.c) decide `extsh` against `mr`.
+- **`.bss` order.** The first-access stub touches `.data` before `.bss`.
+
+Marked devices (6): four layout stubs that the link strips (`strip_allow.txt`: `.bss` first-access order and the literals at `.rodata` 0x2C, 0xF8/0x100
+and 0x200), `fn_17_3E08`'s pool reads through a pointer (literals colour `row_x`/`row_z` f2/f3 against retail's f3/f2, also in the old per-function
+unit; no spelling, order, type or pragma moves them), and `lbl_17_rodata_1B8`, a non-const object in `.rodata` (a `const` definition goes to `.data`
+under GC/2.5 or swaps the copy's registers).

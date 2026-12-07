@@ -1,10 +1,13 @@
 """Merge every unit of a block-format REL TU file into one unit.
 
-  relmerge.py rel/MODULE/TU.c [--keep SYM,...] [--apply]
+  relmerge.py rel/MODULE/TU.c [--keep SYM,...] [--own] [--apply]
 
 Regions: when the committed units disagree on matching_for, the merged unit is USA-only and every
 committed unit that also matched Japan or PAL is kept for those regions in regional_fragments.json
 (its committed blocks in <tu>_regional.c). Commit before merging: git HEAD is the regional source.
+
+--own: the merged object defines its .rodata/.data/.bss itself (compare them with retail first);
+no pool map is written and poolfix is not run. Give the unit those ranges and retire the data units after.
 
 --keep leaves the units holding those functions as they are and merges the others (they must be
 contiguous): a function that only matches under another compiler stays its own unit. When the
@@ -91,7 +94,7 @@ def attempt(us, names, tf, mv, cf):
                 tgt = s2 if delta == 0 else f'{s2}+0x{delta:X}' if delta > 0 else None
                 if tgt is None or tgt.startswith('@'): bad.append((f, off, s1, s2, delta)); continue
                 if pool.setdefault(s1, tgt) != tgt: bad.append((f, s1, pool[s1], tgt))
-    if not bad and pool:
+    if not bad and pool and '--own' not in sys.argv:
         pargs = ','.join(f'{k}={v}' for k, v in sorted(pool.items()))
         pr = subprocess.run(['python3', 'tools/fzgx/poolfix.py', str(o), pargs], capture_output=True, text=True)
         if pr.returncode:
@@ -166,6 +169,8 @@ def main():
     m = re.search(rf'^{re.escape(first["source"])}:\n((?:\t.*\n)*)', st, re.M)
     st = st[:m.start(1)] + body + st[m.end(1):]
     regions, fragments, regional_text = regional(tu, own, keep)
+    if '--own' in sys.argv:
+        pool = {}   # the merged unit defines its literals and data itself (see --own)
     first['symbols'] = names; first['pool'] = pool
     first['mw_version'] = model.get('mw_version'); first['extra_cflags'] = list(model.get('extra_cflags') or [])
     first.pop('own', None); first.pop('pool_for', None)
