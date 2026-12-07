@@ -66,6 +66,12 @@
  "live_camera": {
   "target": "LiveCamera"
  },
+ "lbl_1_data_44F4": {
+  "type": "s32"
+ },
+ "lbl_1_bss_17C4": {
+  "target": "Obj_1_bss_17C4_At0"
+ },
  "lbl_1_data_3FFBC": {
   "array": {
    "size": 4,
