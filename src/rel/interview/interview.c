@@ -17124,8 +17124,7 @@ struct fn_17_4214_Arg0 {
 };
 extern struct fn_17_4214_Copy12 lbl_17_rodata_1B8;
 
-void fn_17_4214(void *raw_arg0) {
-    struct fn_17_4214_Arg0 *arg0 = (struct fn_17_4214_Arg0 *)raw_arg0;
+void fn_17_4214(struct fn_17_4214_Arg0 *arg0) {
     if ((s32)arg0->unk_88 != 4) { return; }
     arg0->unk_A8 = lbl_17_rodata_1B8;
     arg0->unk_A0 = 12288;
@@ -144441,7 +144440,7 @@ void fn_17_802C(void) {
     v22 = pb->unk_20;
     v23 = pd->unk_38;
     if (v22 >= v23 && pb->unk_F9 != 0) {
-        v24 = lbl_1_bss_5138[0xE2];
+        v24 = lbl_1_bss_5138.unk_E2;
         if (v22 >= pd->unk_3C) {
             pb->unk_FB = 0;
         } else {
@@ -144461,7 +144460,7 @@ void fn_17_802C(void) {
     v32 = pd->unk_38;
     v33 = 0;
     if (v31 >= v32 && pb->unk_FA != 0 && pb->unk_F9 == 0) {
-        v36 = lbl_1_bss_5138[0xE2];
+        v36 = lbl_1_bss_5138.unk_E2;
         if (v31 >= (s32)lbl_17_data_63058.unk_3C) {
             pb->unk_FB = 0;
         } else {
