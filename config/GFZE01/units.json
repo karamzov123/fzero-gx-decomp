@@ -28403,7 +28403,9 @@
     "module": "title",
     "source": "rel/title/operation/fn_8_86FC.c",
     "symbols": [
-      "fn_8_86FC"
+      "fn_8_86FC",
+      "fn_8_89B8",
+      "fn_8_8C44"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -28415,38 +28417,8 @@
     "tu": "rel/title/operation.c",
     "pool": {
       "...rodata.0": "lbl_8_rodata_160",
-      "@17": "lbl_8_rodata_188",
-      "@9": "lbl_8_rodata_160",
-      "@12": "lbl_8_rodata_160+0x10",
-      "@11": "lbl_8_rodata_160+0xC",
-      "@10": "lbl_8_rodata_160+0x8",
-      "@26": "lbl_8_rodata_194",
-      "@27": "lbl_8_rodata_198",
-      "@13": "lbl_8_rodata_160+0x18",
-      "@16": "lbl_8_rodata_160+0x24",
-      "@15": "lbl_8_rodata_160+0x20",
       "...data.0": "lbl_8_data_7E50"
     }
-  },
-  {
-    "module": "title",
-    "source": "rel/title/operation/fn_8_89B8.c",
-    "symbols": [
-      "fn_8_89B8",
-      "fn_8_8C44"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "mw_version": "GC/1.3.2",
-    "tu": "rel/title/operation.c",
-    "pool": {
-      "...rodata.0": "lbl_8_rodata_160"
-    },
-    "collapsed": true,
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
   },
   {
     "module": "title",

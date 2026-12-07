@@ -2262,6 +2262,7 @@ void fn_8_8440(void) {
     }
     fn_8_CC4C(505,394);
 }
+#pragma pop
 /* fzgx:end fn_8_8440 */
 
 /* fzgx:begin fn_8_86FC */
@@ -2622,39 +2623,6 @@ typedef struct {
 } fn_8_89B8_TextData;
 
 /* Literal-pool primer: reproduces the TU's shared literal pool layout. */
-extern void primer_d(f64);
-extern void primer_f(f32);
-extern void fn_8_89B8_primer_c(fn_8_89B8_Color);
-#pragma push
-#pragma force_active on
-#pragma section code_type ".fzgxpool"
-void shared_pool_primer(void) {
-    primer_d(15.0); primer_f(320.0f); primer_f(640.0f); primer_d(1.0);
-    primer_f(150.0f); primer_f(0.1f); primer_f(20.0f); primer_f(0.8333333f);
-    primer_d(4503601774854144.0);
-}
-void shared_pool_primer2(void) {
-    { fn_8_89B8_Color c = {255, 255, 255, 0}; fn_8_89B8_primer_c(c); }
-    primer_f(0.0f);
-    primer_f(1.0f); primer_f(0.5f); primer_f(0.09f); primer_f(5.0f); primer_f(255.0f);
-}
-void shared_pool_primer3(void) {
-    { fn_8_89B8_Color c = {255, 255, 255, 0}; fn_8_89B8_primer_c(c); }
-    { fn_8_89B8_Color c = {255, 255, 255, 0}; fn_8_89B8_primer_c(c); }
-    { fn_8_89B8_Color c = {255, 255, 255, 0}; fn_8_89B8_primer_c(c); }
-    { fn_8_89B8_Color c = {255, 255, 255, 0}; fn_8_89B8_primer_c(c); }
-    { fn_8_89B8_Color c = {255, 255, 255, 0}; fn_8_89B8_primer_c(c); }
-    { fn_8_89B8_Color c = {255, 255, 255, 0}; fn_8_89B8_primer_c(c); }
-    primer_f(0.3f);
-}
-void shared_pool_primer4(void) {
-    { fn_8_89B8_Color c = {255, 255, 255, 0}; fn_8_89B8_primer_c(c); }
-    { fn_8_89B8_Color c = {255, 255, 255, 0}; fn_8_89B8_primer_c(c); }
-    { fn_8_89B8_Color c = {255, 255, 255, 0}; fn_8_89B8_primer_c(c); }
-    { fn_8_89B8_Color c = {255, 255, 255, 0}; fn_8_89B8_primer_c(c); }
-}
-#pragma pop
-
 #pragma push
 #pragma opt_lifetimes off
 void fn_8_89B8(void) {
