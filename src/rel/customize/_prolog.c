@@ -104,8 +104,7 @@ typedef struct {
 typedef struct {
     Part parts[3];
     u8 pad_18[2];
-    /* WARNING: compiler-diff device, not original code: volatile keeps retail's reload of indices[i] after each call and store (92 diff lines without) */
-    volatile s16 indices[3]; /* Preserve the retail reload after calls and stores. */
+    s16 indices[3];
 } Bss20;
 
 extern u16 lbl_3_bss_20[104];
@@ -121,8 +120,7 @@ extern s32 fn_1_8D690(s16);
 
 static inline void helper(Bss20 *bss20) {
     s16 i;
-    /* WARNING: compiler-diff device, not original code: volatile keeps retail's reload through pIndex (pairs with the volatile indices field) */
-    volatile s16 *pIndex; /* Preserve the retail reload after calls and stores. */
+    s16 *pIndex;
     s32 j;
 
     for (i = 0; i < 3; i++) {
@@ -197,11 +195,10 @@ static inline void helper_c(Bss20 *bss20) {
     lbl_3_bss_20[103] = 6;
 }
 
-/* The index table at the head of the work buffer; its local is numbered with the inlined body. */
-static inline Bss20 *indexTable(void) { Bss20 *p = (Bss20 *)lbl_3_bss_20; return p; }
+/* The index table at the head of the work buffer. */
+#define BSS20 ((Bss20 *)lbl_3_bss_20)
 
 void fn_3_0(s16 arg0, s32 arg1) {
-    Bss20 *bss20;
     s32 offset;
     u8 *p;
     u32 flags;
@@ -216,17 +213,16 @@ void fn_3_0(s16 arg0, s32 arg1) {
             s32 flag = 0;
 
             fn_80008BA8(lbl_3_bss_20, p + 0x81A4, 0x18);
-            bss20 = indexTable();
             for (i = 0; i < 3; i++) {
-                bss20->indices[i] = fn_1_14F118(bss20->parts[i].field_0, i);
-                if (bss20->indices[i] == -1) {
+                BSS20->indices[i] = fn_1_14F118(BSS20->parts[i].field_0, i);
+                if (BSS20->indices[i] == -1) {
                     flag = 1;
                 }
-                if (arg1 != 0 && fn_1_F809C(bss20->parts[i].field_0) == 0) {
+                if (arg1 != 0 && fn_1_F809C(BSS20->parts[i].field_0) == 0) {
                     flag = 1;
                 }
                 if (flag == 1) {
-                    helper(bss20);
+                    helper(BSS20);
                     return;
                 }
             }
