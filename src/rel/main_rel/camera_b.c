@@ -948,7 +948,7 @@ v->z = z;
 }
 static inline void trans90(V90 *v) {
 struct { u32 value; } fzgx_lc;
-f32 x = *(f32 *)&v->x;
+f32 x = v->x;
 f32 y = v->y;
 f32 z = v->z;
 fzgx_lc.value = LC_BASE;

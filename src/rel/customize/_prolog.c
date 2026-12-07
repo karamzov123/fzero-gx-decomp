@@ -6882,7 +6882,7 @@ s32 fn_3_83CC(void)
         lbl_3_bss_20.category = category > 3 ? 0 : category < 0 ? 3 : category;
     }
     /* Observe the current UI mode separately from the following list scan. */
-    if (*(s16 *)&lbl_3_bss_20.category != 3) {
+    if (lbl_3_bss_20.category != 3) {
         s32 next;
         if (((PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 3))) ||
             ((PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 3))))

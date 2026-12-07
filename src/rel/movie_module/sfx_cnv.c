@@ -1268,7 +1268,7 @@ case 257:
 
 void fn_12_1F84(MovieArg0 *arg0, MovieArg1 *arg1, s32 arg2)
 {
-    register s32 guard;
+    s32 guard;
     MovieMatrix m2;
     MovieSource s2;
     MovieSource s1;

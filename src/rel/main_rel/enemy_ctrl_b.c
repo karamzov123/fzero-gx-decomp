@@ -2093,7 +2093,7 @@ void fn_1_C8DC0(s32 arg0) {
     packet.y = 28.0f;
     packet.scale_x *= full / fn_1_48690(packet.image);
     packet.scale_y *= 2.0f;
-    packet.color = *(const GXColor *)&lbl_1_rodata_5CF0;
+    packet.color = lbl_1_rodata_5CF0;
     sum = packet.color.r + add.r;
     packet.color.r = (sum < 255) ? sum : 255;
     sum = packet.color.g + add.g;
@@ -2242,7 +2242,7 @@ void fn_1_C96A4(s32 arg0, s32 x, s32 y) {
     packet.y = y + 4;
     packet.scale_x *= full / fn_1_48690(packet.image);
     packet.scale_y *= 12.0f / fn_1_486C4(packet.image);
-    packet.color = *(const GXColor *)&lbl_1_rodata_5D34;
+    packet.color = lbl_1_rodata_5D34;
     sum = packet.color.r + add.r;
     packet.color.r = (sum < 255) ? sum : 255;
     sum = packet.color.g + add.g;
