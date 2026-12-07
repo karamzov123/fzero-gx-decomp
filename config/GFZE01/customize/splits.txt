@@ -61,13 +61,10 @@ rel/customize/_prolog/fn_3_368C.c:
 	.text       start:0x0000368C end:0x0000381C align:4
 
 rel/customize/_prolog/fn_3_679C.c:
-	.text       start:0x0000679C end:0x00006AC4 align:4
+	.text       start:0x0000679C end:0x00006E14 align:4
 
 rel/customize/emb_paste_editor/fn_3_1180C.c:
 	.text       start:0x0001180C end:0x00011A38 align:4
-
-rel/customize/_prolog/fn_3_3438.c:
-	.text       start:0x00003438 end:0x0000368C align:4
 
 rel/customize/emblem_canvas.c:
 	.text       start:0x000146C0 end:0x0001552C align:4
@@ -137,14 +134,11 @@ rel/customize/toolkit/fn_3_1AEE4.c:
 	.text       start:0x0001AEE4 end:0x0001B008 align:4
 
 rel/customize/_prolog/fn_3_15A0.c:
-	.text       start:0x000015A0 end:0x00003438 align:4
+	.text       start:0x000015A0 end:0x0000368C align:4
 	.data       start:0x00000000 end:0x00001668 align:8
 
 rel/customize/_prolog/fn_3_381C.c:
-	.text       start:0x0000381C end:0x000039F0 align:4
-
-rel/customize/_prolog/fn_3_39F0.c:
-	.text       start:0x000039F0 end:0x00003AE8 align:4
+	.text       start:0x0000381C end:0x00003AE8 align:4
 
 rel/customize/_prolog/fn_3_10A4.c:
 	.text       start:0x000010A4 end:0x000012D4 align:4
@@ -265,9 +259,6 @@ rel/customize/toolkit/fn_3_18960.c:
 
 rel/customize/toolkit_b/fn_3_1C8D0.c:
 	.text       start:0x0001C8D0 end:0x0001D338 align:4
-
-rel/customize/_prolog/fn_3_6AC4.c:
-	.text       start:0x00006AC4 end:0x00006E14 align:4
 
 rel/customize/emb_paste_editor/fn_3_11FF0.c:
 	.text       start:0x00011FF0 end:0x00012910 align:4

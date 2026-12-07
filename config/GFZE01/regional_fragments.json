@@ -3483,5 +3483,23 @@
     "regional_split": [
       "\t.text       start:0x000067F8 end:0x00006C90 align:4"
     ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/_prolog/fn_3_3438.c",
+    "symbols": [
+      "fn_3_3438"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [],
+    "tu": "rel/customize/_prolog_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00003438 end:0x0000368C align:4"
+    ]
   }
 ]
