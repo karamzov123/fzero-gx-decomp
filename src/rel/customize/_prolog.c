@@ -104,8 +104,7 @@ typedef struct {
 typedef struct {
     Part parts[3];
     u8 pad_18[2];
-    /* WARNING: compiler-diff device, not original code: volatile keeps retail's reload of indices[i] after each call and store (92 diff lines without) */
-    volatile s16 indices[3]; /* Preserve the retail reload after calls and stores. */
+    s16 indices[3];
 } Bss20;
 
 extern u16 lbl_3_bss_20[104];
@@ -121,8 +120,7 @@ extern s32 fn_1_8D690(s16);
 
 static inline void helper(Bss20 *bss20) {
     s16 i;
-    /* WARNING: compiler-diff device, not original code: volatile keeps retail's reload through pIndex (pairs with the volatile indices field) */
-    volatile s16 *pIndex; /* Preserve the retail reload after calls and stores. */
+    s16 *pIndex;
     s32 j;
 
     for (i = 0; i < 3; i++) {
@@ -197,9 +195,10 @@ static inline void helper_c(Bss20 *bss20) {
     lbl_3_bss_20[103] = 6;
 }
 
+/* The index table at the head of the work buffer. */
+#define BSS20 ((Bss20 *)lbl_3_bss_20)
+
 void fn_3_0(s16 arg0, s32 arg1) {
-    /* WARNING: compiler-diff device, not original code: one-field carrier keeps bss20 a variable (326 diff lines without) */
-    struct { Bss20 *value; } bss20;
     s32 offset;
     u8 *p;
     u32 flags;
@@ -214,17 +213,16 @@ void fn_3_0(s16 arg0, s32 arg1) {
             s32 flag = 0;
 
             fn_80008BA8(lbl_3_bss_20, p + 0x81A4, 0x18);
-            bss20.value = (Bss20 *)lbl_3_bss_20;
             for (i = 0; i < 3; i++) {
-                bss20.value->indices[i] = fn_1_14F118(bss20.value->parts[i].field_0, i);
-                if (bss20.value->indices[i] == -1) {
+                BSS20->indices[i] = fn_1_14F118(BSS20->parts[i].field_0, i);
+                if (BSS20->indices[i] == -1) {
                     flag = 1;
                 }
-                if (arg1 != 0 && fn_1_F809C(bss20.value->parts[i].field_0) == 0) {
+                if (arg1 != 0 && fn_1_F809C(BSS20->parts[i].field_0) == 0) {
                     flag = 1;
                 }
                 if (flag == 1) {
-                    helper(bss20.value);
+                    helper(BSS20);
                     return;
                 }
             }
@@ -1665,7 +1663,7 @@ extern void fn_3_E64(u8 *);
 
 
 
-#define customize_save_move(c, choice) (input_offset = customize_save_move_impl(c, choice))
+#define customize_save_move(c, choice) customize_save_move_impl(c, choice)
 
 /* customize .data 0x0-0x15F0: the message tables (English, four empty
    languages, Japanese), the pattern tables and the scene table. In the
@@ -2174,20 +2172,15 @@ static inline void customize_save_text(const char *text, f32 y) {
     fn_1_4AEC0(0);
     fn_1_4AEB4(fzgx_rodata_44);
 }
-static inline s32 customize_save_move_impl(s32 controller, u8 *choice) {
-    s32 offset = controller * sizeof(GamePad);
-    u16 *repeat = (u16 *)((u8 *)lbl_1_bss_9F8 + offset);
-    if (((*(repeat += 8) >> 0) & 1) ||
-        (((((GamePad *)((u8 *)lbl_1_bss_9F8 + offset))->repeat.analog >> 0) & 1))) {
+static inline void customize_save_move_impl(s32 controller, u8 *choice) {
+    if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 0)) {
         *choice = 0;
         fn_1_A2D84(0xA9000000 | (0x11300));
     }
-    if (((*repeat >> 1) & 1) ||
-        (((((GamePad *)((u8 *)lbl_1_bss_9F8 + offset))->repeat.analog >> 1) & 1))) {
+    if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 1)) {
         *choice = 1;
         fn_1_A2D84(0xA9000000 | (0x11300));
     }
-    return offset;
 }
 static inline void customize_save_result(int allow_missing) {
     if (save_result == -6 || save_result == -13) {
@@ -2201,13 +2194,9 @@ static inline void customize_save_result(int allow_missing) {
         save_state = 26;
     }
 }
-/* WARNING: compiler-diff device, not original code: opt_common_subs off (321 diff lines without) */
-#pragma opt_common_subs off
 void fn_3_15A0(void) {
     f32 progress, remaining, size;
     s32 controller = fzgx_obj_lbl_3_bss_F0.controller;
-    s32 input_offset;
-    u16 *pressed;
     char message[1024];
 
     if (fn_1_B7C00()) return;
@@ -2248,13 +2237,12 @@ void fn_3_15A0(void) {
             customize_save_text(lbl_3_data_8E0[lbl_801A66B4], fzgx_rodata_DC);
             fn_3_10A4(&save_slot);
             customize_save_move(controller, &save_slot);
-            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);
-            if (((*(pressed += 4) >> 8) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 fn_1_A2D84(0xA9000000 | (0x11100));
                 save_result = fn_1_B800C(save_slot);
                 fn_1_B80F0(save_slot);
                 customize_save_result(1);
-            } else if (((*pressed >> 9) & 1)) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 9)) {
                 lbl_1_bss_96A = 0x5C;
             }
         } else if (fn_1_B7EC4(0)) {
@@ -2305,8 +2293,7 @@ void fn_3_15A0(void) {
             customize_save_text(lbl_3_data_9B8[lbl_801A66B4], fzgx_rodata_8);
             fn_3_E64(&save_choice);
             customize_save_move(controller, &save_choice);
-            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);
-            if (((*(pressed += 4) >> 8) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 if (save_choice == 0) {
                     fn_1_A2D84(0xA9000000 | (0x11100));
                     save_timer = 120;
@@ -2414,8 +2401,7 @@ void fn_3_15A0(void) {
             customize_save_text(lbl_3_data_C8C[lbl_801A66B4], fzgx_rodata_8);
             fn_3_E64(&save_choice);
             customize_save_move(controller, &save_choice);
-            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);
-            if (((*(pressed += 4) >> 8) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 if (save_choice == 0) {
                     fn_1_A2D84(0xA9000000 | (0x11100));
                     save_timer = 120;
@@ -2467,8 +2453,7 @@ void fn_3_15A0(void) {
             customize_save_text(lbl_3_data_9B8[lbl_801A66B4], fzgx_rodata_8);
             fn_3_E64(&save_choice);
             customize_save_move(controller, &save_choice);
-            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);
-            if (((*(pressed += 4) >> 8) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 if (save_choice == 0) {
                     fn_1_A2D84(0xA9000000 | (0x11100));
                     save_timer = 120;
@@ -2500,12 +2485,10 @@ void fn_3_15A0(void) {
             customize_save_panel();
             fn_3_CB4(lbl_3_data_7BC[lbl_801A66B4]);
             customize_save_text(lbl_3_data_D38[lbl_801A66B4], fzgx_rodata_E4);
-            pressed = (u16 *)lbl_1_bss_9F8;
-            pressed += controller * (sizeof(GamePad) / sizeof(u16));
-            if (((*(pressed += 4) >> 8) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 fn_1_A2D84(0xA9000000 | (0x11100));
                 save_state = 0;
-            } else if (((*pressed >> 9) & 1)) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 9)) {
                 save_timer = 120;
                 fn_1_A2D84(0xA9000000 | (0x11000));
                 save_state = 24;
@@ -2524,9 +2507,7 @@ void fn_3_15A0(void) {
             customize_save_panel();
             customize_save_text(lbl_3_data_AC0[lbl_801A66B4], fzgx_rodata_E8);
             customize_save_text(lbl_3_data_DF8[lbl_801A66B4], fzgx_rodata_4);
-            pressed = (u16 *)lbl_1_bss_9F8;
-            pressed += controller * (sizeof(GamePad) / sizeof(u16));
-            if (((*(pressed += 4) >> 8) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 fn_1_A2D84(0xA9000000 | (0x11100));
                 save_slot = 2;
                 lbl_1_bss_96A = 0x5F;
@@ -2537,7 +2518,6 @@ void fn_3_15A0(void) {
     fn_1_54278(0, 0);
     fn_1_5428C(fzgx_rodata_A8);
 }
-#pragma opt_common_subs reset
 /* fzgx:end fn_3_15A0 */
 
 /* fzgx:begin fn_3_33A0 */
@@ -2999,16 +2979,7 @@ void fn_3_39F0(void) {
 
 #include "rel/customize/globals.h"
 
-typedef struct {
-    u16 unk_0;
-    u16 unk_2;
-    u8 pad_4[0x4];
-    u16 unk_8;
-    u8 pad_A[0x6];
-    /* WARNING: compiler-diff device, not original code: volatile pad words: retail reloads unk_10 inside one condition, PAD_BIT does not (CSE'd) */
-    volatile u16 unk_10; /* Volatile: retail rereads controller flags for each direction. */
-    volatile u16 unk_12;
-} Pad_1_bss_9F8;
+#include "game/pad.h"
 
 typedef struct {
     u8 unk_0;
@@ -3022,7 +2993,7 @@ typedef struct {
     u8 unk_4;
 } Obj_1_bss_970;
 
-extern Pad_1_bss_9F8 lbl_1_bss_9F8[];
+extern GamePad lbl_1_bss_9F8[4];
 extern Obj_1_bss_970 lbl_1_bss_970;
 extern u32 lbl_1_bss_6EAB4;
 extern s16 lbl_1_bss_96A;
@@ -3117,23 +3088,18 @@ void fn_3_3AE8(s16 arg0, MenuEntry *arg1, s16 arg2) {
     idx = state->unk_6;
     data = (u8 *)&lbl_3_data_0;
     i = 0;
-    if (fn_1_4C10() == 0 && ((lbl_1_bss_9F8[idx].unk_2 >> 9) & 1) == 0) {
+    if (fn_1_4C10() == 0 && ((lbl_1_bss_9F8[idx].held.analog >> 9) & 1) == 0) {
         if (arg1 != NULL) {
-            /* WARNING: compiler-diff device, not original code: one-field carrier holds unk_10 for the second direction test */
-            struct { s32 value; } held;
+            s16 player = state->unk_6;
             s16 d = 0;
             s32 sel;
             s32 max;
-            if ((lbl_1_bss_9F8[state->unk_6].unk_10 & 1) || (lbl_1_bss_9F8[state->unk_6].unk_12 & 1) ||
-                ((lbl_1_bss_9F8[state->unk_6].unk_10 >> 3) & 1) ||
-                ((lbl_1_bss_9F8[state->unk_6].unk_12 >> 3) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 0) ||
+                PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 3)) {
                 d = -1;
             }
-            held.value = lbl_1_bss_9F8[state->unk_6].unk_10;
-            if (((held.value >> 1) & 1) ||
-                ((lbl_1_bss_9F8[state->unk_6].unk_12 >> 1) & 1) ||
-                ((held.value >> 2) & 1) ||
-                ((lbl_1_bss_9F8[state->unk_6].unk_12 >> 2) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 1) ||
+                PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 2)) {
                 d++;
             }
             max = arg0;
@@ -3145,14 +3111,14 @@ void fn_3_3AE8(s16 arg0, MenuEntry *arg1, s16 arg2) {
             }
             lbl_1_bss_970.unk_4 = sel;
         }
-        if ((lbl_1_bss_9F8[idx].unk_8 >> 8) & 1) {
+        if ((lbl_1_bss_9F8[idx].pressed.buttons >> 8) & 1) {
             lbl_3_bss_2C580 = arg1[lbl_1_bss_970.unk_4].unk_2;
             fn_1_4A00(0, 15, lbl_3_bss_20850);
             *(s16 *)(data + 0xA8) = 15;
             lbl_1_bss_6EAB4 |= 0x24;
         }
     }
-    if ((lbl_1_bss_9F8[0].unk_8 >> 9) & 1) {
+    if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
         fn_1_4A00(0, 15, lbl_3_bss_20850);
         *(s16 *)(data + 0xA8) = 16;
         lbl_3_bss_2C580 = arg2;
@@ -4148,13 +4114,14 @@ static inline s32 stepMenuValue(s32 value, s32 delta, s16 lo, s16 hi) {
     return sum < lo ? lo : (sum > hi ? hi : sum);
 }
 
+/* The value table of the menu record; the helper's local is numbered with the inlined body. */
+static inline s16 *menuValues(void) { s16 *p = &lbl_3_bss_F0.unk_E; return p; }
+
 s32 fn_3_5070(void) {
     Obj_3_bss_0 *work = &lbl_3_bss_0;
     s16 v;
     s16 player = (&lbl_3_bss_F0)->unk_6;
-    /* WARNING: compiler-diff device, not original code: one-field carriers keep menu/values variables (54/68 diff lines without) */
-    struct { Obj_3_bss_F0 *p; } menu;
-    struct { s16 *p; } values;
+    s16 *values;
     s16 dir;
     s16 lo;
     s16 hi;
@@ -4168,9 +4135,7 @@ s32 fn_3_5070(void) {
     n = lbl_3_bss_18 + 1;
     lbl_3_bss_18 = (n < 10) ? n : 10;
 
-    values.p = 0;
-    menu.p = &lbl_3_bss_F0;
-    state = menu.p->unk_C;
+    state = lbl_3_bss_F0.unk_C;
     switch (state) {
     case 0:
         dir = 0;
@@ -4204,7 +4169,7 @@ s32 fn_3_5070(void) {
             return 0;
         }
         if (PAD_BIT(lbl_1_bss_9F8[player].pressed.buttons, 8)) {
-            menu.p->unk_C++;
+            lbl_3_bss_F0.unk_C++;
             fn_1_A2D84(0xA9010100);
             fn_3_BD00(1, 0, 16, 0x20000000);
         } else if (PAD_BIT(lbl_1_bss_9F8[player].pressed.buttons, 9)) {
@@ -4213,25 +4178,25 @@ s32 fn_3_5070(void) {
         }
         break;
     case 1:
-        if (!(lbl_3_bss_140.unk_0[menu.p->unk_8].unk_0 & 0x80000000)) {
+        if (!(lbl_3_bss_140.unk_0[lbl_3_bss_F0.unk_8].unk_0 & 0x80000000)) {
             lo = 0;
             hi = 1;
         } else {
             lo = 0;
             hi = 3;
-            if (!(lbl_3_bss_140.unk_0[menu.p->unk_8].unk_0 & 0x40000000)) {
+            if (!(lbl_3_bss_140.unk_0[lbl_3_bss_F0.unk_8].unk_0 & 0x40000000)) {
                 lo = 2;
             }
         }
-        values.p = &lbl_3_bss_F0.unk_E;
-        v = values.p[state];
+        values = menuValues();
+        v = values[state];
         if (v < lo) {
             v = lo;
         } else if (v > hi) {
             v = hi;
         }
-        values.p[state] = v;
-        old = values.p[menu.p->unk_C];
+        values[state] = v;
+        old = values[lbl_3_bss_F0.unk_C];
         dir = 0;
         if ((PAD_BIT(lbl_1_bss_9F8[player].repeat.buttons, 0)) || (PAD_BIT(lbl_1_bss_9F8[player].repeat.analog, 0))) {
             dir = -1;
@@ -4241,15 +4206,15 @@ s32 fn_3_5070(void) {
         }
         /* Read the active menu state after polling input. */
         {
-            s32 state = (s16)menu.p->unk_C;
-            values.p[state] = stepMenuValue(values.p[state], dir, lo, hi);
+            s32 state = (s16)lbl_3_bss_F0.unk_C;
+            values[state] = stepMenuValue(values[state], dir, lo, hi);
         }
-        if (old != values.p[menu.p->unk_C]) {
+        if (old != values[lbl_3_bss_F0.unk_C]) {
             fn_1_A2D84(0xA9010000);
         }
         if (PAD_BIT(lbl_1_bss_9F8[player].pressed.buttons, 8)) {
-            if (!(lbl_3_bss_140.unk_0[menu.p->unk_8].unk_0 & 0x80000000)) {
-                switch (values.p[menu.p->unk_C]) {
+            if (!(lbl_3_bss_140.unk_0[lbl_3_bss_F0.unk_8].unk_0 & 0x80000000)) {
+                switch (values[lbl_3_bss_F0.unk_C]) {
                 case 0:
                     result = 1;
                     break;
@@ -4258,7 +4223,7 @@ s32 fn_3_5070(void) {
                     break;
                 }
             } else {
-                switch (values.p[menu.p->unk_C]) {
+                switch (values[lbl_3_bss_F0.unk_C]) {
                 case 0:
                     result = 3;
                     break;
@@ -4274,11 +4239,11 @@ s32 fn_3_5070(void) {
                     lbl_3_bss_18__fzgx_offset_5 = 0;
                     break;
                 }
-                menu.p->unk_C = 0;
+                lbl_3_bss_F0.unk_C = 0;
             }
             fn_1_A2D84(0xA9010100);
         } else if (PAD_BIT(lbl_1_bss_9F8[player].pressed.buttons, 9)) {
-            menu.p->unk_C--;
+            lbl_3_bss_F0.unk_C--;
             fn_1_A2D84(0xA9010200);
             fn_3_BD00(1, 0, 16, 0x10000000);
         }

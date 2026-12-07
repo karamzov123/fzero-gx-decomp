@@ -5107,12 +5107,10 @@ void fn_3_11FF0(void) {
 /* fzgx:begin fn_3_12910 */
 struct fn_3_12910_tbl_ent {
     u8 pad_0[0x8];
-    u32 unk_8;
+    void (*handler)(void);
 };
 
 
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off (base-register order differs without: 18 diff lines) */
-#pragma opt_dead_assignments off
 void fn_3_12910(void) {
     Obj_3_bss_7EDD8 *p;
     struct fn_3_12910_tbl_ent *t;
@@ -5122,7 +5120,8 @@ void fn_3_12910(void) {
     t = (struct fn_3_12910_tbl_ent *)(((u8 *)&lbl_3_data_3234));
     p = &lbl_3_bss_7EDD8;
     idx = PPC_CNTLZW(p->unk_C);
-    ((void (*)(void))(*(u32 *)((((u8 *)&lbl_3_data_3234)) + idx * 12 + 8)))();
+    t += idx;
+    t->handler();
 
     f = p->unk_C;
     if (!(f & 0x80000000)) {
@@ -5162,7 +5161,6 @@ void fn_3_12910(void) {
         }
     }
 }
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_3_12910 */
 
 /* fzgx:begin fn_3_12B14 */
