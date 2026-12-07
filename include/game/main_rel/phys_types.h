@@ -127,4 +127,84 @@ extern void fn_8006F828();
 extern void lbl_8006DCA4();
 extern void fn_1_E4A38(PhysObj *base, u16 x, u16 y, Cb cb);
 
+/* Views over the retail .bss objects of the phys TU, 0x7AE88..0x7B14C. Retail holds these as separate
+ * scalars (lbl_1_bss_7AE88 .. lbl_1_bss_7AEB4: six {table pointer u32, entry count s16} pairs, then the
+ * lbl_1_bss_7AEB8 flag word and the 0x290-byte lbl_1_bss_7AEBC block) addressed off one base register.
+ * The units that are not yet merged into the TU reach them through these overlays of the first object. */
+typedef struct {
+    u8 pad_0[0x554];
+    f32 unk_554;
+    u8 pad_558[0x24];
+    f32 unk_57C;
+    u8 pad_580[0x6C];
+    f32 unk_5EC;
+    u8 pad_5F0[0x14EC];
+    f32 unk_1ADC;
+    u8 pad_1AE0[0x24];
+    f32 unk_1B04;
+    u8 pad_1B08[0x6C];
+    f32 unk_1B74;
+    u8 pad_1B78[0xAFC];
+    f32 unk_2674;
+    u8 pad_2678[0x24];
+    f32 unk_269C;
+    u8 pad_26A0[0x6C];
+    f32 unk_270C;
+    u8 pad_2710[0x508C];
+    f32 unk_779C;
+    u8 pad_77A0[0x24];
+    f32 unk_77C4;
+    u8 pad_77C8[0x6C];
+    f32 unk_7834;
+} Obj_1_bss_7AE88_At10;
+
+typedef struct {
+    u32 unk_0;
+    s16 unk_4;
+    u8 pad_6[0x2];
+    u32 unk_8;
+    s16 unk_C;
+    u8 pad_E[0x2];
+    Obj_1_bss_7AE88_At10 *unk_10;
+    s16 unk_14;
+    u8 pad_16[0x2];
+    u32 unk_18;
+    s16 unk_1C;
+    u8 pad_1E[0x2];
+    u32 unk_20;
+    s16 unk_24;
+    u8 pad_26[0x2];
+    u32 unk_28;
+    s16 unk_2C;
+    u8 pad_2E[0x2];
+} Obj_1_bss_7AE88;
+
+typedef struct {
+    u32 unk_0;
+    u8 pad_4[0x1E0];
+    s16 unk_1E4;
+    u8 pad_1E6[0x6];
+    f32 unk_1EC;
+    f32 unk_1F0;
+    f32 unk_1F4;
+    f32 unk_1F8;
+    f32 unk_1FC;
+    f32 unk_200;
+    f32 unk_204;
+    f32 unk_208;
+    f32 unk_20C;
+    u8 pad_210[0x30];
+    u16 unk_240;
+    u16 unk_242;
+    u32 unk_244;
+    u8 pad_248[0xC];
+    f32 unk_254;
+    f32 unk_258;
+    f32 unk_25C;
+    f32 unk_260;
+    u8 pad_264[0xC];
+    u32 unk_270;
+    u8 pad_274[0x20];
+} Obj_1_bss_7AEB8;
+
 #endif  // GAME_MAIN_REL_PHYS_TYPES_H
