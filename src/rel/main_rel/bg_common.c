@@ -2302,6 +2302,14 @@ u8 lbl_1_bss_854B8__fzgx_offset_6D1;
 u8 fzgx_pool_gap_85B8A;
 u8 fzgx_pool_gap_85B8B;
 u32 lbl_1_bss_854B8__fzgx_offset_6D4[3];
+u8 lbl_1_bss_854B8__fzgx_offset_6E0;
+u8 lbl_1_bss_854B8__fzgx_offset_6E1;
+u16 lbl_1_bss_854B8__fzgx_offset_6E2;
+u32 lbl_1_bss_854B8__fzgx_offset_6E4[201];
+u8 lbl_1_bss_854B8__fzgx_offset_A08;
+u8 lbl_1_bss_854B8__fzgx_offset_A09;
+u16 lbl_1_bss_854B8__fzgx_offset_A0A;
+u32 lbl_1_bss_854B8__fzgx_offset_A0C[1023];
 
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fzgx_bss_prime(void) {
@@ -2322,6 +2330,14 @@ __declspec(section ".fzgxpool") static void fzgx_bss_prime(void) {
     s = fzgx_pool_gap_85B8A;
     s = fzgx_pool_gap_85B8B;
     s = lbl_1_bss_854B8__fzgx_offset_6D4[0];
+    s = lbl_1_bss_854B8__fzgx_offset_6E0;
+    s = lbl_1_bss_854B8__fzgx_offset_6E1;
+    s = lbl_1_bss_854B8__fzgx_offset_6E2;
+    s = lbl_1_bss_854B8__fzgx_offset_6E4[0];
+    s = lbl_1_bss_854B8__fzgx_offset_A08;
+    s = lbl_1_bss_854B8__fzgx_offset_A09;
+    s = lbl_1_bss_854B8__fzgx_offset_A0A;
+    s = lbl_1_bss_854B8__fzgx_offset_A0C[0];
 }
 __declspec(section ".fzgxpool") static void fzgx_data_prime(void) {
     volatile u32 s;  /* fzgx-allow: S2 primer sink */
@@ -2462,51 +2478,6 @@ extern s32 fn_1_106CAC(void);
 extern s32 OSIsThreadTerminated(void *arg0);
 extern u32 OSCreateThread(void *arg0, void *arg1, void *arg2, void *arg3, u32 arg4, u32 arg5, u32 arg6);
 extern long OSResumeThread(void *arg0);
-
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-u32 fzgx_obj_lbl_1_bss_85280[2];
-u32 lbl_1_bss_85288[2];
-u32 fzgx_obj_lbl_1_bss_85290;
-u32 lbl_1_bss_85294;
-fn_1_104730_Entry lbl_1_bss_85298[4];
-u32 lbl_1_bss_854B8__fzgx_offset_0[4];
-u8 lbl_1_bss_854B8__fzgx_offset_10;
-u8 lbl_1_bss_854B8__fzgx_offset_11;
-u16 lbl_1_bss_854B8__fzgx_offset_12;
-u32 lbl_1_bss_854B8__fzgx_offset_14[435];
-u8 lbl_1_bss_854B8__fzgx_offset_6E0;
-u8 lbl_1_bss_854B8__fzgx_offset_6E1;
-u16 lbl_1_bss_854B8__fzgx_offset_6E2;
-u32 lbl_1_bss_854B8__fzgx_offset_6E4[201];
-u8 lbl_1_bss_854B8__fzgx_offset_A08;
-u8 lbl_1_bss_854B8__fzgx_offset_A09;
-u16 lbl_1_bss_854B8__fzgx_offset_A0A;
-u32 lbl_1_bss_854B8__fzgx_offset_A0C[1023];
-
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_85280;
-    s = *(u8 *)&lbl_1_bss_85288;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_85290;
-    s = *(u8 *)&lbl_1_bss_85294;
-    s = *(u8 *)&lbl_1_bss_85298;
-    s = *(u8 *)&lbl_1_bss_854B8__fzgx_offset_0;
-    s = lbl_1_bss_854B8__fzgx_offset_10;
-    s = lbl_1_bss_854B8__fzgx_offset_11;
-    s = *(u8 *)&lbl_1_bss_854B8__fzgx_offset_12;
-    s = *(u8 *)&lbl_1_bss_854B8__fzgx_offset_14;
-    s = lbl_1_bss_854B8__fzgx_offset_6E0;
-    s = lbl_1_bss_854B8__fzgx_offset_6E1;
-    s = *(u8 *)&lbl_1_bss_854B8__fzgx_offset_6E2;
-    s = *(u8 *)&lbl_1_bss_854B8__fzgx_offset_6E4;
-    s = lbl_1_bss_854B8__fzgx_offset_A08;
-    s = lbl_1_bss_854B8__fzgx_offset_A09;
-    s = *(u8 *)&lbl_1_bss_854B8__fzgx_offset_A0A;
-    s = *(u8 *)&lbl_1_bss_854B8__fzgx_offset_A0C;
-}
-#pragma section code_type ".text"
 
 void fn_1_106D30(void) {
     if (OSIsThreadTerminated(&lbl_1_bss_854B8__fzgx_offset_6E0)) {

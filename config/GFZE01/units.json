@@ -13452,7 +13452,9 @@
       "fn_1_106084",
       "fn_1_1067A8",
       "fn_1_10688C",
-      "fn_1_106B68"
+      "fn_1_106B68",
+      "fn_1_106CAC",
+      "fn_1_106D30"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -13462,22 +13464,6 @@
     "pool": {
       "...rodata.0": "lbl_1_rodata_78D0",
       "...data.0": "lbl_1_data_3F188",
-      "...bss.0": "lbl_1_bss_85280"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/bg_common/fn_1_106CAC.c",
-    "symbols": [
-      "fn_1_106CAC",
-      "fn_1_106D30"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "mw_version": "GC/2.5",
-    "tu": "rel/main_rel/bg_common.c",
-    "collapsed": true,
-    "pool": {
       "...bss.0": "lbl_1_bss_85280"
     }
   },
