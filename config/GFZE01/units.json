@@ -22398,42 +22398,8 @@
       "fn_1_46EA8",
       "fn_1_46EB4",
       "fn_1_46EC8",
-      "fn_1_46ED8"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "mw_version": null,
-    "extra_cflags": [],
-    "tu": "rel/main_rel/load.c",
-    "pool": {
-      "...bss.0": "lbl_1_bss_384C0"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/load/fn_1_46EE8.c",
-    "symbols": [
-      "fn_1_46EE8"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/load.c",
-    "pool": {
-      "...bss.0": "lbl_1_bss_384C0",
-      "fzgx_obj_lbl_1_bss_384C0": "lbl_1_bss_384C0",
-      "lbl_1_bss_384C4": "lbl_1_bss_384C4",
-      "fzgx_obj_lbl_1_bss_384D8": "lbl_1_bss_384D8",
-      "lbl_1_bss_3DCD8": "lbl_1_bss_3DCD8",
-      "fzgx_obj_lbl_1_bss_3DCDC": "lbl_1_bss_3DCDC",
-      "lbl_1_bss_3DCDC__fzgx_offset_4": "lbl_1_bss_3DCDC+0x4"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/load/fn_1_4706C.c",
-    "symbols": [
+      "fn_1_46ED8",
+      "fn_1_46EE8",
       "fn_1_4706C",
       "fn_1_47184",
       "fn_1_471A0",
@@ -22445,14 +22411,13 @@
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
-    "mw_version": "GC/1.3.2",
+    "mw_version": null,
+    "extra_cflags": [],
     "tu": "rel/main_rel/load.c",
     "pool": {
       "...bss.0": "lbl_1_bss_384C0",
       "...rodata.0": "lbl_1_rodata_F88"
-    },
-    "collapsed": true,
-    "extra_cflags": []
+    }
   },
   {
     "module": "main_rel",

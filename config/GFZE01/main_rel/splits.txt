@@ -68,7 +68,7 @@ rel/main_rel/load/fn_1_469BC.c:
 	.text       start:0x000469BC end:0x00046A60
 
 rel/main_rel/load/fn_1_46A60.c:
-	.text       start:0x00046A60 end:0x00046EE8 align:4
+	.text       start:0x00046A60 end:0x00047AD4 align:4
 
 rel/main_rel/font.c:
 	.text       start:0x000487EC end:0x0004DCD0 align:4
@@ -785,9 +785,6 @@ rel/main_rel/bg_win/fn_1_15C6C0.c:
 rel/main_rel/sound/fn_1_A3BD8.c:
 	.text       start:0x000A3BD8 end:0x000A4268 align:4
 
-rel/main_rel/load/fn_1_4706C.c:
-	.text       start:0x0004706C end:0x00047AD4 align:4
-
 rel/main_rel/sound/fn_1_A0214.c:
 	.text       start:0x000A0214 end:0x000A02F0 align:4
 
@@ -1025,9 +1022,6 @@ rel/main_rel/ghost/fn_1_F0D10.c:
 
 rel/main_rel/bg_win/fn_1_15C4EC.c:
 	.text       start:0x0015C4EC end:0x0015C5A4 align:4
-
-rel/main_rel/load/fn_1_46EE8.c:
-	.text       start:0x00046EE8 end:0x0004706C align:4
 
 rel/main_rel/phys/fn_1_DDF80.c:
 	.text       start:0x000DDF80 end:0x000DE9C4 align:4
