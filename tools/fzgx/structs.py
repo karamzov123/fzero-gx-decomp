@@ -317,11 +317,32 @@ def _fold(fields: Dict[int, Dict], lo: int, size: int, count: int) -> Dict[int, 
     return elem
 
 
+def _union_fields(a: Optional[Dict[int, Dict]], b: Dict[int, Dict]) -> Dict[int, Dict]:
+    """Fields of one record seen through two pointers: the union, access counts added at shared offsets."""
+    if not a:
+        return b
+    out = {o: dict(f, widths=dict(f.get("widths") or {})) for o, f in a.items()}
+    for o, f in b.items():
+        if o not in out:
+            out[o] = f
+            continue
+        g = out[o]
+        g["width"] = max(g["width"], f["width"])
+        for w, n in (f.get("widths") or {}).items():
+            g["widths"][w] = g["widths"].get(w, 0) + n
+        g["signed"] = g.get("signed") or f.get("signed")
+        for k in ("loads", "stores", "fops"):
+            g[k] = g.get(k, 0) + f.get(k, 0)
+        g["float"] = g["fops"] * 2 > g["loads"] + g["stores"]
+    return dict(sorted(out.items()))
+
+
 def array_shapes(names: Dict[str, Dict], symbol: str, tname: str, info: Dict[str, object], ptr_types=None):
     """Array shapes recorded in typedefs.json, which the access analysis cannot recover (it folds
     every index into a field offset). `"array": {"size": S, "dims": [..]}` declares the symbol itself
     an array of S-byte records; `"arrays": {"<hex offset>": {"size": S, "dims": [..]}}` declares member
-    arrays. Returns (element typedef texts, fields with the member arrays, symbol dims or None).
+    arrays (no dims: one nested record, `"elem_<hex>"` names its typedef).
+    Returns (element typedef texts, fields with the member arrays, symbol dims or None).
     ptr_types (offset -> pointee typedef) types the pointer fields of a symbol-array element."""
     from math import prod
     spec = names.get(symbol) or {}
@@ -333,7 +354,7 @@ def array_shapes(names: Dict[str, Dict], symbol: str, tname: str, info: Dict[str
         return [typedef(info, tname, elem, ptrs, a["size"])], {}, a["dims"]
     pre: List[str] = []
     for key, a in sorted((spec.get("arrays") or {}).items(), key=lambda kv: int(kv[0], 16)):
-        lo, n = int(key, 16), prod(a["dims"])
+        lo, n = int(key, 16), prod(a.get("dims", []))  # no dims: one nested record member
         elem = field_types(names, symbol, _fold(fields, lo, a["size"], n), key=f"fields_{key}")  # "fields_<hex offset>": element offsets
         f0 = elem.get(0)
         if len(elem) == 1 and f0 and f0["width"] == a["size"] and len(f0["widths"]) == 1 and a["size"] in (1, 2, 4, 8):
@@ -343,7 +364,7 @@ def array_shapes(names: Dict[str, Dict], symbol: str, tname: str, info: Dict[str
             ename = _tname(names, symbol, f"elem_{lo:X}", f"{tname}_Elem{lo:X}")
             pre.append(typedef(info, ename, elem, None, a["size"]))
         fields = {o: f for o, f in fields.items() if not lo <= o < lo + a["size"] * n}
-        fields[lo] = {"elem": ename, "dims": a["dims"], "width": a["size"] * n}
+        fields[lo] = {"elem": ename, "dims": a.get("dims", []), "width": a["size"] * n}
     return pre, fields, None
 
 
@@ -363,6 +384,14 @@ def _include_shared_types(out: List[str]) -> List[str]:
     if any(re.search(r"^\s*(?:extern )?GXColor \w", text, re.M) for text in out) and '#include "dolphin/gx/GXStruct.h"' not in out:
         at = next(i for i, line in enumerate(out) if line.startswith('#include "types.h"'))
         out.insert(at + 1, '#include "dolphin/gx/GXStruct.h"')
+    # a global declared with its data-import record type (`extern Data_<sym> <sym>;`) includes the data header
+    # that defines the record, so the module header and the definition agree on one type
+    prefix = next((m.group(1) for line in out if (m := re.match(r'#include "(rel/\w+)/globals\.h"', line))), None)
+    for sym in sorted({m for text in out for m in re.findall(r"^extern Data_(\w+) \1;", text, re.M)}):
+        inc = f'#include "{prefix}/data/{sym}.h"'
+        if prefix and inc not in out:
+            at = next(i for i, line in enumerate(out) if line.startswith('#include "types.h"'))
+            out.insert(at + 1, inc)
     return out
 
 
@@ -677,12 +706,14 @@ def tu_header(p: Project, module: str, tu: str, min_refs: int = 2, force: Tuple[
             text = p.string_at(module, name) if own and tu.rsplit(".", 1)[0] in opt else None
             out.append(f"extern char {name}[0x{sd.size:X}];  // {text!r}" if text else f"extern u8 {name}[0x{sd.size:X}];")
         else:
-            ptr_types = {}
+            ptr_types, shared = {}, {}
             for poff, fl in sorted(info.get("pointees", {}).items()):
                 if poff in nfields:
                     pt = _tname(names, name, f"at_{poff:X}", f"{tname}_At{poff:X}")
-                    out.append(typedef(info, pt, fl))
+                    shared[pt] = _union_fields(shared.get(pt), fl)  # offsets typedefs.json names alike share one record
                     ptr_types[poff] = pt
+            for pt, fl in shared.items():
+                out.append(typedef(info, pt, field_types(names, name, fl, f"fields_{pt}")))  # "fields_<record name>": declared field types
             pre, fields, dims = array_shapes(names, name, tname, info, ptr_types)
             fields = field_types(names, name, fields)
             out.extend(pre)

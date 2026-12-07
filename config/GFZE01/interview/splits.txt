@@ -88,7 +88,7 @@ rel/interview/interview/fn_17_2B9C.c:
 	.text       start:0x00002B9C end:0x00002D24 align:4
 
 rel/interview/interview/fn_17_C9C.c:
-	.text       start:0x00000C9C end:0x00001794 align:4
+	.text       start:0x00000C9C end:0x00000DB4 align:4
 
 rel/interview/data/lbl_17_bss_150.c:
 	.bss        start:0x00000150 end:0x00000170 align:8
@@ -156,6 +156,9 @@ rel/interview/data/lbl_17_bss_198.c:
 
 rel/interview/interview/fn_17_1DA4.c:
 	.text       start:0x00001DA4 end:0x00002414 align:4
+
+rel/interview/interview/fn_17_DB4.c:
+	.text       start:0x00000DB4 end:0x00001794 align:4
 
 rel/interview/data/lbl_17_data_64328.c:
 	.data       start:0x00064328 end:0x0006455E align:8
