@@ -4789,12 +4789,6 @@
       "-inline",
       "on,noauto"
     ],
-    "pool": {
-      "@360": "lbl_800927D0",
-      "...rodata.0": "lbl_80092790",
-      "lbl_800927BC": "lbl_800927BC",
-      "lbl_800927C4__fzgx_offset_4": "lbl_800927C4+0x4"
-    },
     "collapsed": true
   },
   {
@@ -8181,44 +8175,6 @@
       "lbl_800922F0",
       "lbl_80092300",
       "lbl_8009232C"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_80092790.c",
-    "symbols": [
-      "lbl_80092790",
-      "lbl_800927BC"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_800927C0.c",
-    "symbols": [
-      "lbl_800927C0",
-      "lbl_800927C4"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_800927D0.c",
-    "symbols": [
-      "lbl_800927D0"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],

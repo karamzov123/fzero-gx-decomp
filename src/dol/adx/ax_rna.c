@@ -22,6 +22,13 @@ extern u32 fn_80057728(void);
 
 void fn_8005A648(void);
 
+// Hardware or OS state can change asynchronously.
+const char *const volatile lbl_800927BC = "\nAXRNA Ver.1.02 Build:May  9 2003 17:10:58\n";
+static const char *const lbl_800927C4__fzgx_offset_4[] = {
+    "OFF",
+    "ON ",
+};
+
 
 // The retail code performs this read even though its value is discarded.
 
@@ -915,13 +922,6 @@ typedef struct AXRNAHandle_u2 {
     ARQRequest requests[2];
 } AXRNAHandle_u2;
 
-
-// Hardware or OS state can change asynchronously.
-const char *const volatile lbl_800927BC = "\nAXRNA Ver.1.02 Build:May  9 2003 17:10:58\n";
-static const char *const lbl_800927C4__fzgx_offset_4[] = {
-    "OFF",
-    "ON ",
-};
 
 void *memset(void *dst, int c, unsigned long n);
 

@@ -148,8 +148,9 @@ dol/adx/ax_rna_controls.c:
 
 dol/adx/ax_rna.c:
 	.text       start:0x8005A668 end:0x8005BE68 align:4
-	.bss        start:0x80190C78 end:0x80192BD0 align:4
+	.rodata     start:0x80092790 end:0x80092988 align:16
 	.data       start:0x80132558 end:0x801325D8 align:8
+	.bss        start:0x80190C78 end:0x80192BD0 align:4
 
 dol/fn_80046718.c:
 	.text       start:0x80046718 end:0x80046768 align:4
@@ -1230,14 +1231,8 @@ dol/data/lbl_80090F60.c:
 dol/data/lbl_80091068.c:
 	.rodata     start:0x80091068 end:0x80091130 align:8
 
-dol/data/lbl_80092790.c:
-	.rodata     start:0x80092790 end:0x800927C0 align:16
 
-dol/data/lbl_800927C0.c:
-	.rodata     start:0x800927C0 end:0x800927D0 align:32
 
-dol/data/lbl_800927D0.c:
-	.rodata     start:0x800927D0 end:0x80092988 align:16
 
 dol/data/lbl_80095890.c:
 	.rodata     start:0x80095890 end:0x800958F0 align:16
