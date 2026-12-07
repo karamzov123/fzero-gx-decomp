@@ -572,7 +572,14 @@ def resolve(p: Project, tu_source: str, apply: bool = True,
     module = tu_source.split('/')[1] if tu_source.startswith('rel/') else 'main'
     units = {u['symbols'][0]: u for u in p.load_units() if u.get('tu') == tu_source}
     fragments_path = p.units_path.with_name('regional_fragments.json')
-    if fragments_path.exists() and any(u.get('tu') == tu_source for u in load_json_retry(fragments_path) or []):
+    # Regional fragments (`matching_for` units of other regions) share this TU's block text.
+    # They are never rewritten themselves: they are rebuilt from every candidate text and a
+    # block change survives only if each fragment still matches its regional object. A
+    # fragment block no canonical unit covers cannot be verified, so that TU stays independent.
+    fragments = [u for u in (load_json_retry(fragments_path) or [] if fragments_path.exists() else [])
+                 if u.get('tu') == tu_source]
+    covered = {s for u in units.values() for s in u['symbols']}
+    if fragments and (not units or any(s not in covered for f in fragments for s in f['symbols'])):
         return {'tu': tu_source, 'final_failing': [tu_source],
                 'final_errors': {tu_source: 'the regional fragment container must be kept independent'}}
     if not units and not extra_blocks:
@@ -979,6 +986,9 @@ def resolve(p: Project, tu_source: str, apply: bool = True,
     scratch.mkdir(parents=True, exist_ok=True)
     regional = RegionalVerifier(units, scratch, {n: tufile.units_gen_text(pristine, u['symbols'])
                                                 for n, u in units.items()})
+    frag_units = {f"{f['symbols'][0]}@{'+'.join(f['matching_for'])}": f for f in fragments}
+    frag_regional = RegionalVerifier(frag_units, scratch / 'fragments',
+                                     {k: tufile.units_gen_text(pristine, f['symbols']) for k, f in frag_units.items()})
     errors: Dict[str, str] = {}
     roots = {s: n for n, u in units.items() for s in u['symbols']}
 
@@ -987,6 +997,14 @@ def resolve(p: Project, tu_source: str, apply: bool = True,
         out = {}
         for n_ in dict.fromkeys(roots[n] for n in names_ if n in roots):
             err = regional.check(n_, tufile.units_gen_text(tf, units[n_]['symbols']))
+            for fk, f in frag_units.items():
+                if err or not set(f['symbols']) & set(units[n_]['symbols']):
+                    continue
+                text = tufile.units_gen_text(tf, f['symbols'])
+                err = frag_regional.check(fk, text)
+                for region, root in frag_regional.profiles:
+                    if not err and root == fk and frag_regional.maps[(region, root), text] != (f.get('pool_for', {}).get(region, f.get('pool')) or {}):
+                        err = f'{region}: fragment {fk} would need a different pool map'
             if err:
                 errors[n_] = err
             out[n_] = err is None
