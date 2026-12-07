@@ -108,9 +108,16 @@ def region_only_sources():
     return _REGION_ONLY
 
 
-def matching_versions(src):
-    """Versions that build the unit at `src` (src/...): only these place its split ranges."""
-    for u in json.load(open(pathlib.Path('config', VERSION, 'units.json'))):
+def matching_versions(src, name=None):
+    """Versions that build the unit at `src` (src/...): only these place its split ranges.
+    `name` is the objdiff unit name; a TU with several units answers for the one that owns the section."""
+    units = json.load(open(pathlib.Path('config', VERSION, 'units.json')))
+    if name and '/' in name:
+        own = 'src/' + name.split('/', 1)[1] + '.c'
+        for u in units:
+            if f'src/{u["source"]}' == own:
+                return set(u.get('matching_for') or (VERSION, *REGIONS)) if u.get('status') == 'matching' else set()
+    for u in units:
         if f'src/{u["source"]}' == src or f'src/{u.get("tu")}' == src:
             if u.get('status') != 'matching':
                 return set()
@@ -279,7 +286,7 @@ def main():
             if old_text == new_lines:
                 continue
             region_edits = {}
-            for v in sorted(matching_versions(src) & set(REGIONS)):
+            for v in sorted(matching_versions(src, name) & set(REGIONS)):
                 rp = pathlib.Path(str(sp).replace(f'/{VERSION}/', f'/{v}/'))
                 if not rp.exists() or not old_text:
                     continue

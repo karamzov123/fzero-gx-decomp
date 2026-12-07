@@ -670,11 +670,7 @@ extern u8 lbl_1_bss_716C0;
 extern u32 lbl_1_data_3FFBC[0x62];
 
 // lbl_1_bss_7B180: .bss size 0x8, referenced by 29 functions, shape {'object': 873}
-typedef struct {
-    u32 unk_0;  // 8 loads, 3 stores
-    u32 unk_4;  // 3 loads, 2 stores
-} Obj_1_bss_7B180;
-extern Obj_1_bss_7B180 lbl_1_bss_7B180;
+extern u32 lbl_1_bss_7B180;
 
 // lbl_1_data_3D544: .data size 0x10, referenced by 26 functions, shape {'object': 9}
 typedef struct {

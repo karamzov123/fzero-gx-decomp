@@ -13,8 +13,8 @@ extern u8 lbl_1_data_3E358[0xC];
 // lbl_1_data_3E62C: .data size 0x80, 5 refs from ghost.c (own data block)
 extern u8 lbl_1_data_3E62C[0x80];
 
-// lbl_1_data_3E52C: .data size 0x4, 5 refs from ghost.c
-extern u32 lbl_1_data_3E52C;
+// lbl_1_data_3E52C: .data size 0x4, 10 refs from ghost.c
+extern s32 lbl_1_data_3E52C;
 
 // lbl_1_bss_7E9E8: .bss size 0x18, 5 refs from ghost.c
 typedef struct {
@@ -47,76 +47,30 @@ typedef struct {
 extern Obj_1_bss_7ECFC lbl_1_bss_7ECFC;
 
 // lbl_1_bss_7B1AC: .bss size 0x13D8, 2 refs from ghost.c
-typedef struct {
-    u8 pad_0[0x1];
-    u8 unk_1;  // 1 loads, 0 stores
-    u8 pad_2[0x13D6];
-} Obj_1_bss_7B1AC;
-extern Obj_1_bss_7B1AC lbl_1_bss_7B1AC;
+extern u8 lbl_1_bss_7B1AC[0x7F][0x28];
 
 // lbl_1_bss_7C584: .bss size 0x2C4, 2 refs from ghost.c
-typedef struct {
-    u32 unk_0;  // 1 loads, 1 stores
-    u8 pad_4[0x2C0];
-} Obj_1_bss_7C584;
-extern Obj_1_bss_7C584 lbl_1_bss_7C584;
+extern u8 lbl_1_bss_7C584[0x1FC];
 
 // lbl_1_bss_77380: .bss size 0x3000, 2 refs from ghost.c
 #ifndef FZGX_TYPEDEF_Obj_1_bss_77380
 #define FZGX_TYPEDEF_Obj_1_bss_77380
 typedef struct {
-    u32 unk_0;  // 10 loads, 11 stores
-    u32 unk_4;  // 10 loads, 11 stores
-    u32 unk_8;  // 10 loads, 11 stores
-    u32 unk_C;  // 10 loads, 11 stores
-    u32 unk_10;  // 10 loads, 11 stores
-    u32 unk_14;  // 10 loads, 11 stores
-    u32 unk_18;  // 10 loads, 11 stores
-    u32 unk_1C;  // 10 loads, 11 stores
-    u32 unk_20;  // 10 loads, 11 stores
-    u32 unk_24;  // 12 loads, 12 stores
-    u32 unk_28;  // 16 loads, 12 stores
-    u32 unk_2C;  // 15 loads, 13 stores
-    u32 unk_30;  // 1 loads, 1 stores
-    u32 unk_34;  // 1 loads, 1 stores
-    u32 unk_38;  // 1 loads, 1 stores
-    u32 unk_3C;  // 1 loads, 1 stores
-    u32 unk_40;  // 1 loads, 1 stores
-    u32 unk_44;  // 1 loads, 1 stores
-    u32 unk_48;  // 1 loads, 1 stores
-    u32 unk_4C;  // 1 loads, 1 stores
-    u32 unk_50;  // 1 loads, 1 stores
-    u32 unk_54;  // 1 loads, 1 stores
-    u32 unk_58;  // 1 loads, 1 stores
-    u32 unk_5C;  // 1 loads, 1 stores
-    u32 unk_60;  // 1 loads, 1 stores
-    u32 unk_64;  // 1 loads, 1 stores
-    u32 unk_68;  // 1 loads, 1 stores
-    u32 unk_6C;  // 1 loads, 1 stores
-    u32 unk_70;  // 1 loads, 1 stores
-    u32 unk_74;  // 1 loads, 1 stores
-    u32 unk_78;  // 1 loads, 1 stores
-    u32 unk_7C;  // 1 loads, 1 stores
-    u32 unk_80;  // 1 loads, 1 stores
-    u32 unk_84;  // 1 loads, 1 stores
-    u32 unk_88;  // 1 loads, 1 stores
-    u32 unk_8C;  // 1 loads, 1 stores
-    u32 unk_90;  // 1 loads, 0 stores
-    u32 unk_94;  // 1 loads, 0 stores
-    u32 unk_98;  // 1 loads, 0 stores
-    u32 unk_9C;  // 1 loads, 0 stores
-    u32 unk_A0;  // 1 loads, 0 stores
-    u32 unk_A4;  // 1 loads, 0 stores
-    u32 unk_A8;  // 1 loads, 0 stores
-    u32 unk_AC;  // 1 loads, 0 stores
-    u32 unk_B0;  // 1 loads, 0 stores
-    u32 unk_B4;  // 1 loads, 0 stores
-    u32 unk_B8;  // 1 loads, 0 stores
-    u32 unk_BC;  // 1 loads, 0 stores
-    u8 pad_C0[0x2F40];
+    u32 unk_0;  // 13 loads, 13 stores
+    u32 unk_4;  // 13 loads, 13 stores
+    u32 unk_8;  // 13 loads, 13 stores
+    u32 unk_C;  // 13 loads, 13 stores
+    u32 unk_10;  // 13 loads, 13 stores
+    u32 unk_14;  // 13 loads, 13 stores
+    u32 unk_18;  // 13 loads, 13 stores
+    u32 unk_1C;  // 13 loads, 13 stores
+    u32 unk_20;  // 13 loads, 13 stores
+    void *unk_24;  // 15 loads, 14 stores
+    u32 unk_28;  // 19 loads, 14 stores
+    void *unk_2C;  // 18 loads, 15 stores
 } Obj_1_bss_77380;
 #endif
-extern Obj_1_bss_77380 lbl_1_bss_77380;
+extern Obj_1_bss_77380 lbl_1_bss_77380[256];
 
 // lbl_1_data_3E73C: .data size 0x158, 1 refs from ghost.c (own data block)
 extern u8 lbl_1_data_3E73C[0x158];
@@ -125,10 +79,10 @@ extern u8 lbl_1_data_3E73C[0x158];
 extern u8 lbl_1_data_3E8A0[0x21];
 
 // lbl_1_data_3E894: .data size 0x6, 1 refs from ghost.c (own data block)
-extern u32 lbl_1_data_3E894;
+extern char lbl_1_data_3E894[6];
 
 // lbl_1_data_3E89C: .data size 0x4, 1 refs from ghost.c (own data block)
-extern u32 lbl_1_data_3E89C;
+extern char lbl_1_data_3E89C[4];
 
 // lbl_1_data_3E704: .data size 0x38, 1 refs from ghost.c (own data block)
 extern u8 lbl_1_data_3E704[0x38];
