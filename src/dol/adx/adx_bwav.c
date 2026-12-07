@@ -1,9 +1,21 @@
 #include "types.h"
 
+#if defined(VERSION_GFZE01)
 extern char lbl_80090060[];
 extern char lbl_80090068[];
 char *lbl_8012B6F0 = lbl_80090060;
 char *lbl_8012B6F4 = lbl_80090068;
+#elif defined(VERSION_GFZP01)
+extern char lbl_80091F20[];
+extern char lbl_80091F28[];
+char *lbl_8012B6F0 = lbl_80091F20;
+char *lbl_8012B6F4 = lbl_80091F28;
+#else
+extern char lbl_8008F6A0[];
+extern char lbl_8008F6A8[];
+char *lbl_8012B6F0 = lbl_8008F6A0;
+char *lbl_8012B6F4 = lbl_8008F6A8;
+#endif
 
 typedef struct AdxXpndParams {
     int channel_count;
