@@ -3456,5 +3456,32 @@
     "regional_split": [
       "\t.text       start:0x0000ABAC end:0x0000AE38 align:4"
     ]
+  },
+  {
+    "module": "title",
+    "source": "rel/title/operation/fn_8_67F8.c",
+    "symbols": [
+      "fn_8_67F8",
+      "fn_8_68D8",
+      "fn_8_68F4",
+      "fn_8_69D8",
+      "fn_8_6A50",
+      "fn_8_6A70",
+      "fn_8_6C50"
+    ],
+    "status": "matching",
+    "collapsed": true,
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/title/operation_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000067F8 end:0x00006C90 align:4"
+    ]
   }
 ]

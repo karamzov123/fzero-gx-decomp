@@ -10,7 +10,7 @@ rel/title/operation/fn_8_8C48.c:
 	.text       start:0x00008C48 end:0x00008C80 align:4
 
 rel/title/operation/fn_8_67F8.c:
-	.text       start:0x000067F8 end:0x00006C90 align:4
+	.text       start:0x000067F8 end:0x00006F1C align:4
 
 rel/title/operation/fn_8_8C80.c:
 	.text       start:0x00008C80 end:0x00008E00 align:4
@@ -36,9 +36,6 @@ rel/title/operation/fn_8_6F1C.c:
 
 rel/title/operation/fn_8_79C0.c:
 	.text       start:0x000079C0 end:0x00007C4C align:4
-
-rel/title/operation/fn_8_6C90.c:
-	.text       start:0x00006C90 end:0x00006F1C align:4
 
 rel/title/operation/fn_8_B138.c:
 	.text       start:0x0000B138 end:0x0000B380 align:4
