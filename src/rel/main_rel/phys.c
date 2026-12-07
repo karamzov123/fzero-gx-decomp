@@ -414,9 +414,10 @@ extern void *game_camera_get(void);
 #include "dolphin/gx/GXStruct.h"
 
 /* The retail .bss of this TU, 0x7AE88..0x7B180, defined once in address order: the six {table pointer, entry
- * count} pairs of the physics tables, the 7AEB8 flag word (explicit-zero scalars, emitted at their definition),
- * then the 0x290-byte block behind it and the 7B14C counters (unreferenced tentatives, emitted at the end of
- * the unit in reverse definition order, hence 7B14C is defined first). */
+ * count} pairs of the physics tables (explicit-zero scalars, emitted at their definition), then lbl_1_bss_7AEB8,
+ * one 0x294-byte object (flag word + block: retail addresses the block as 7AEB8 + 0x210 etc.) and the 7B14C
+ * counters. Both are tentatives: 7AEB8 is placed at its first use (fn_1_E1C10..E3324); 7B14C is unreferenced in this
+ * unit and is emitted at the end. */
 u32 lbl_1_bss_7AE88 = 0;
 s16 lbl_1_bss_7AE8C = 0;
 u32 lbl_1_bss_7AE90 = 0;
@@ -429,9 +430,8 @@ u32 lbl_1_bss_7AEA8 = 0;
 s16 lbl_1_bss_7AEAC = 0;
 u32 lbl_1_bss_7AEB0 = 0;
 s16 lbl_1_bss_7AEB4 = 0;
-u32 lbl_1_bss_7AEB8 = 0;
 u16 lbl_1_bss_7B14C[26];
-PhysScreenBlock lbl_1_bss_7AEBC;
+PhysScreenState lbl_1_bss_7AEB8;
 /* Plain static helpers defined ahead of every function of the TU: MWCC pools their literals (-1.0f and the
  * unit_sign limits) at the definition, which is where retail has them (pool 0x0..0x13). The calls are inlined and
  * the out-of-line copies are dead-stripped at link (strip_allow.txt). */
@@ -3689,9 +3689,9 @@ void fn_1_E3324(void) {
     }
     if (fn_1_E5430(2) != 0) {
         fn_1_E87A4(lbl_1_rodata_6994, lbl_1_rodata_6998[0]);
-        lbl_1_bss_7AEB8 |= 0x80000000;
+        lbl_1_bss_7AEB8.flags |= 0x80000000;
     } else {
-        lbl_1_bss_7AEB8 &= ~0x80000000;
+        lbl_1_bss_7AEB8.flags &= ~0x80000000;
     }
 }
 /* fzgx:end fn_1_E3324 */
@@ -3705,9 +3705,9 @@ void fn_1_E35F0(void) {
     u32 v4;
     u32 v5;
     
-    if ((lbl_1_bss_7AEB8 & ~0x7FFFFFFF) != 0) {
-    fn_1_8D168((Sig_fn_1_8D168_Fn1_8D168State *)((u8 *)&lbl_1_bss_7AEB8 + 0x210));
-    lbl_1_bss_7AEB8 = (lbl_1_bss_7AEB8 & 0x7FFFFFFF);
+    if ((lbl_1_bss_7AEB8.flags & ~0x7FFFFFFF) != 0) {
+    fn_1_8D168((Sig_fn_1_8D168_Fn1_8D168State *)lbl_1_bss_7AEB8.block.unk_20C);
+    lbl_1_bss_7AEB8.flags = (lbl_1_bss_7AEB8.flags & 0x7FFFFFFF);
     }
     v0 = lbl_1_bss_7AE88;
     if (v0 != 0) {
@@ -3750,7 +3750,6 @@ void fn_1_E35F0(void) {
 
 /* fzgx:begin fn_1_E3778 noprologue */
 #include "game/main_rel/phys_types.h"
-/* Data-ownership blocker: this unit is scheduled against the declared aggregate (Obj_1_bss_*), which the other units in the file see as separate scalars; the TU collapse removes this redeclaration. */
 extern PhysScreenState lbl_1_bss_7AEB8;
 #include "types.h"
 #include "rel/main_rel/globals.h"
@@ -6867,7 +6866,6 @@ void fn_1_E7F88(void) {
 
 /* fzgx:begin fn_1_E828C noprologue */
 #include "game/main_rel/phys_types.h"
-/* Data-ownership blocker: this unit is scheduled against the declared aggregate (Obj_1_bss_*), which the other units in the file see as separate scalars; the TU collapse removes this redeclaration. */
 extern PhysScreenState lbl_1_bss_7AEB8;
 #include "game/vec3.h"
 #include "types.h"
