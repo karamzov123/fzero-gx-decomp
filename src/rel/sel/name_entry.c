@@ -429,12 +429,12 @@ void fn_10_23990(NameEntryLine *line) {
         packet = lbl_1_rodata_26F8;
         packet.image = 0x8F0E;
         packet.x = (f32)(line->offset_x + 320) + (f32)offset * line->scale;
-        if (__abs(offset) > 0) {
+        if (PPC_ABS(offset) > 0) {
             sign = 1;
             if (offset < 0) {
                 sign = -1;
             }
-            packet.x += 12.0 * (sign * __abs(offset));
+            packet.x += 12.0 * (sign * PPC_ABS(offset));
         }
         packet.y = line->y;
         packet.z = 10.1f;

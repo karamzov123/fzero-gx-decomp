@@ -111,7 +111,7 @@ typedef struct {
 extern u16 lbl_3_bss_20[104];
 extern u8 lbl_3_bss_140[];
 
-extern void fn_80008BA8(void *, void *, u32);
+extern void fn_80008BA8(void *, const void *, u32);
 extern s16 fn_1_14F118(s16, s16);
 extern s32 fn_1_F809C(s32);
 extern s16 fn_1_14F090(s16, s16);
@@ -506,7 +506,7 @@ void fn_3_844(void) {
 /* fzgx:begin fn_3_8F8 */
 extern u32 lbl_3_bss_2084C;
 
-extern void fn_1_435C(u32 value);
+extern u32 fn_1_435C(u32);
 extern void fn_1_407C(void);
 extern void fn_1_3CC4(void);
 extern void camera_update(void);
@@ -673,10 +673,10 @@ void fn_3_BA0(void) {
 /* fzgx:end fn_3_BA0 */
 
 /* fzgx:begin fn_3_BFC */
-extern void strcpy(char *destination, const char *source);
+extern char *strcpy(char *dst, const char *src);
 extern char *strstr(char *buffer, const char *source);
-extern unsigned int strlen(const char *string);
-extern char *strncpy(char *destination, const char *source, unsigned int count);
+extern size_t strlen(const char *string);
+extern char *strncpy(char *destination, const char *source, size_t count);
 extern char *strcat(char *destination, const char *source);
 
 void fn_3_BFC(char *destination, void *unused, const char *source, const char *suffix) {
@@ -917,7 +917,7 @@ extern s16 lbl_1_bss_962;
 extern s16 lbl_1_bss_968;
 extern u32 lbl_1_bss_6EAB4;
 extern u32 lbl_3_bss_2084C;
-extern u32 fn_1_435C(u32 value);
+extern u32 fn_1_435C(u32);
 extern void fn_1_407C();
 extern void fn_1_3CC4(void);
 extern void camera_update(void);
@@ -925,7 +925,7 @@ extern u8 lbl_3_data_1230[924];
 extern u32 lbl_1_bss_71688;
 extern u32 lbl_1_bss_7168C;
 extern char *strcpy(char *dst, const char *src);
-extern u8 *strstr(u8 *str, const u8 *needle);
+extern char *strstr(char *buffer, const char *source);
 extern size_t strlen(const char *str);
 extern char *strncpy(char *dst, const char *src, size_t n);
 extern char *strcat(char *dest, const char *src);
@@ -978,7 +978,6 @@ extern void fn_3_BD00(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern s32 fn_3_837C(s16);
 extern u32 lbl_3_data_B4;
 extern s32 fn_3_4538(void);
-extern int fn_3_AF8(fn_3_E64_Fn3AF8Arg *arg);
 extern int fn_1_4C10(void);
 extern void fn_80008BA8(u32 arg0, u32 arg1, u32 arg2);
 extern void fn_1_1280(u32 arg0);
@@ -990,7 +989,7 @@ extern void fn_3_5D84(s16);
 extern void *fn_1_7F254(void *arg0, void *arg1);
 extern void fn_1_FD27C(Sig_fn_1_FD27C_fn_1_FD27C_Fn1FD27CArg0 *, Sig_fn_1_FD27C_fn_1_FD27C_Fn1FD27CArg1 *);
 extern void fn_1_FDC00(void);
-extern void fn_80008BEC(void *dest, int value, u32 size);
+extern void fn_80008BEC(void *, int, u32);
 extern void fn_3_5E88(s16);
 extern void fn_1_7F3AC(u32);
 
@@ -1011,11 +1010,11 @@ extern void fn_80071718(u32);
 
 extern void fn_1_80058(s8 arg0, u8 *arg1);
 extern void fn_1_12A32C(void *arg0);
-extern void fn_1_12A2B8(u32 value);
+extern u32 fn_1_12A2B8(u32);
 extern void fn_1_80C18(u8 *arg0, u8 *arg1, s8 arg2);
 
 extern u32 fn_1_12A734(u32);
-extern void fn_1_12A2D0(s32 value);
+extern u32 fn_1_12A2D0(s32);
 extern void fn_1_7F934(void *arg0);
 extern void fn_1_15BB34(u32 arg0);
 extern s32 fn_8006FDEC(void);
@@ -2543,8 +2542,8 @@ void fn_3_15A0(void) {
 
 /* fzgx:begin fn_3_33A0 */
 extern void fn_1_131004(void);
-extern void fn_1_435C(u32 value);
-extern void fn_1_426C(u32 value);
+extern u32 fn_1_435C(u32);
+extern u32 fn_1_426C(u32);
 extern void fn_1_47F74(int value);
 
 extern u32 lbl_3_data_BC[2];
@@ -2575,7 +2574,7 @@ extern u32 fn_1_435C(u32);
 extern void fn_3_4A84(void);
 extern void fn_1_48140(int);
 
-s32 fn_1_426C(u32);                             /* extern */
+extern u32 fn_1_426C(u32);                      /* extern */
 s32 fn_3_5A50();                                /* extern */
 s32 fn_3_AC4C();                                /* extern */
 
@@ -2768,7 +2767,9 @@ u32 fzgx_obj_lbl_3_bss_20854[3];
 u32 fzgx_obj_lbl_3_bss_20860[1088];
 u32 fzgx_obj_lbl_3_bss_21960[2592];
 u32 fzgx_obj_lbl_3_bss_241E0[100];
-u32 fzgx_obj_lbl_3_bss_24370[3];
+u32 fzgx_obj_lbl_3_bss_24370;
+u32 lbl_3_bss_24370__fzgx_offset_4;
+u32 lbl_3_bss_24370__fzgx_offset_8;
 u8 fzgx_obj_lbl_3_bss_2437C;
 u8 lbl_3_bss_2437C__fzgx_offset_1;
 u8 lbl_3_bss_2437C__fzgx_offset_2;
@@ -2805,12 +2806,13 @@ u8 lbl_3_bss_2437C__fzgx_offset_20;
 u8 lbl_3_bss_2437C__fzgx_offset_21;
 u8 lbl_3_bss_2437C__fzgx_offset_22;
 u8 lbl_3_bss_2437C__fzgx_offset_23;
-u32 lbl_3_bss_2437C__fzgx_offset_24;
+s32 lbl_3_bss_2437C__fzgx_offset_24;
 u8 lbl_3_bss_2437C__fzgx_offset_28;
 u8 lbl_3_bss_2437C__fzgx_offset_29;
 u8 lbl_3_bss_2437C__fzgx_offset_2A;
 u8 lbl_3_bss_2437C__fzgx_offset_2B;
 u32 fzgx_obj_lbl_3_bss_243A8[6];
+u32 fzgx_obj_lbl_3_bss_243C0[8304];
 
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fn_3_381C_fzgx_bss_prime(void) {
@@ -2833,7 +2835,9 @@ __declspec(section ".fzgxpool") static void fn_3_381C_fzgx_bss_prime(void) {
     s = fzgx_obj_lbl_3_bss_20860[0];
     s = fzgx_obj_lbl_3_bss_21960[0];
     s = fzgx_obj_lbl_3_bss_241E0[0];
-    s = fzgx_obj_lbl_3_bss_24370[0];
+    s = fzgx_obj_lbl_3_bss_24370;
+    s = lbl_3_bss_24370__fzgx_offset_4;
+    s = lbl_3_bss_24370__fzgx_offset_8;
     s = fzgx_obj_lbl_3_bss_2437C;
     s = lbl_3_bss_2437C__fzgx_offset_1;
     s = lbl_3_bss_2437C__fzgx_offset_2;
@@ -2876,6 +2880,7 @@ __declspec(section ".fzgxpool") static void fn_3_381C_fzgx_bss_prime(void) {
     s = lbl_3_bss_2437C__fzgx_offset_2A;
     s = lbl_3_bss_2437C__fzgx_offset_2B;
     s = fzgx_obj_lbl_3_bss_243A8[0];
+    s = fzgx_obj_lbl_3_bss_243C0[0];
 }
 #pragma section code_type ".text"
 
@@ -2955,7 +2960,7 @@ void fn_3_381C(void) {
 /* fzgx:begin fn_3_39F0 */
 #include "rel/customize/globals.h"
 
-extern void fn_80008BA8(void *, void *, u32);
+extern void fn_80008BA8(void *, const void *, u32);
 extern void fn_1_131004(void);
 struct Selection {
     u8 pad_0[8];
@@ -2971,141 +2976,6 @@ struct State {
     u8 pad_43A5[0x1B];
     u8 unk_43C0[1];
 };
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-s32 fzgx_obj_lbl_3_bss_0;
-s32 lbl_3_bss_0__fzgx_offset_4;
-u32 fzgx_obj_lbl_3_bss_8;
-u32 fzgx_obj_lbl_3_bss_C[3];
-u32 fzgx_obj_lbl_3_bss_18[2];
-u32 fzgx_obj_lbl_3_bss_20[52];
-u32 fzgx_obj_lbl_3_bss_F0[12];
-s32 fzgx_obj_lbl_3_bss_120;
-u32 lbl_3_bss_120__fzgx_offset_4[7];
-u32 fzgx_obj_lbl_3_bss_140[33217];
-u16 fzgx_obj_lbl_3_bss_20844;
-u32 fzgx_obj_lbl_3_bss_20848;
-u32 fzgx_obj_lbl_3_bss_2084C;
-u32 fzgx_obj_lbl_3_bss_20850;
-u32 fzgx_obj_lbl_3_bss_20854[3];
-u32 fzgx_obj_lbl_3_bss_20860[1088];
-u32 fzgx_obj_lbl_3_bss_21960[2592];
-u32 fzgx_obj_lbl_3_bss_241E0[100];
-u32 fzgx_obj_lbl_3_bss_24370;
-u32 lbl_3_bss_24370__fzgx_offset_4;
-u32 lbl_3_bss_24370__fzgx_offset_8;
-u8 fzgx_obj_lbl_3_bss_2437C;
-u8 lbl_3_bss_2437C__fzgx_offset_1;
-u8 lbl_3_bss_2437C__fzgx_offset_2;
-u8 lbl_3_bss_2437C__fzgx_offset_3;
-u8 lbl_3_bss_2437C__fzgx_offset_4;
-u8 lbl_3_bss_2437C__fzgx_offset_5;
-u8 lbl_3_bss_2437C__fzgx_offset_6;
-u8 lbl_3_bss_2437C__fzgx_offset_7;
-u8 lbl_3_bss_2437C__fzgx_offset_8;
-u8 lbl_3_bss_2437C__fzgx_offset_9;
-u8 lbl_3_bss_2437C__fzgx_offset_A;
-u8 lbl_3_bss_2437C__fzgx_offset_B;
-u8 lbl_3_bss_2437C__fzgx_offset_C;
-u8 lbl_3_bss_2437C__fzgx_offset_D;
-u8 lbl_3_bss_2437C__fzgx_offset_E;
-u8 lbl_3_bss_2437C__fzgx_offset_F;
-u8 lbl_3_bss_2437C__fzgx_offset_10;
-u8 lbl_3_bss_2437C__fzgx_offset_11;
-u8 lbl_3_bss_2437C__fzgx_offset_12;
-u8 lbl_3_bss_2437C__fzgx_offset_13;
-u8 lbl_3_bss_2437C__fzgx_offset_14;
-u8 lbl_3_bss_2437C__fzgx_offset_15;
-u8 lbl_3_bss_2437C__fzgx_offset_16;
-u8 lbl_3_bss_2437C__fzgx_offset_17;
-u8 lbl_3_bss_2437C__fzgx_offset_18;
-u8 lbl_3_bss_2437C__fzgx_offset_19;
-u8 lbl_3_bss_2437C__fzgx_offset_1A;
-u8 lbl_3_bss_2437C__fzgx_offset_1B;
-u8 lbl_3_bss_2437C__fzgx_offset_1C;
-u8 lbl_3_bss_2437C__fzgx_offset_1D;
-u8 lbl_3_bss_2437C__fzgx_offset_1E;
-u8 lbl_3_bss_2437C__fzgx_offset_1F;
-u8 lbl_3_bss_2437C__fzgx_offset_20;
-u8 lbl_3_bss_2437C__fzgx_offset_21;
-u8 lbl_3_bss_2437C__fzgx_offset_22;
-u8 lbl_3_bss_2437C__fzgx_offset_23;
-s32 lbl_3_bss_2437C__fzgx_offset_24;
-u8 lbl_3_bss_2437C__fzgx_offset_28;
-u8 lbl_3_bss_2437C__fzgx_offset_29;
-u8 lbl_3_bss_2437C__fzgx_offset_2A;
-u8 lbl_3_bss_2437C__fzgx_offset_2B;
-u32 fzgx_obj_lbl_3_bss_243A8[6];
-u32 fzgx_obj_lbl_3_bss_243C0[8304];
-
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fn_3_39F0_fzgx_bss_prime(void) {
-    volatile u32 s;  /* fzgx-allow: S2 primer sink */
-    s = fzgx_obj_lbl_3_bss_0;
-    s = lbl_3_bss_0__fzgx_offset_4;
-    s = fzgx_obj_lbl_3_bss_8;
-    s = fzgx_obj_lbl_3_bss_C[0];
-    s = fzgx_obj_lbl_3_bss_18[0];
-    s = fzgx_obj_lbl_3_bss_20[0];
-    s = fzgx_obj_lbl_3_bss_F0[0];
-    s = fzgx_obj_lbl_3_bss_120;
-    s = lbl_3_bss_120__fzgx_offset_4[0];
-    s = fzgx_obj_lbl_3_bss_140[0];
-    s = fzgx_obj_lbl_3_bss_20844;
-    s = fzgx_obj_lbl_3_bss_20848;
-    s = fzgx_obj_lbl_3_bss_2084C;
-    s = fzgx_obj_lbl_3_bss_20850;
-    s = fzgx_obj_lbl_3_bss_20854[0];
-    s = fzgx_obj_lbl_3_bss_20860[0];
-    s = fzgx_obj_lbl_3_bss_21960[0];
-    s = fzgx_obj_lbl_3_bss_241E0[0];
-    s = fzgx_obj_lbl_3_bss_24370;
-    s = lbl_3_bss_24370__fzgx_offset_4;
-    s = lbl_3_bss_24370__fzgx_offset_8;
-    s = fzgx_obj_lbl_3_bss_2437C;
-    s = lbl_3_bss_2437C__fzgx_offset_1;
-    s = lbl_3_bss_2437C__fzgx_offset_2;
-    s = lbl_3_bss_2437C__fzgx_offset_3;
-    s = lbl_3_bss_2437C__fzgx_offset_4;
-    s = lbl_3_bss_2437C__fzgx_offset_5;
-    s = lbl_3_bss_2437C__fzgx_offset_6;
-    s = lbl_3_bss_2437C__fzgx_offset_7;
-    s = lbl_3_bss_2437C__fzgx_offset_8;
-    s = lbl_3_bss_2437C__fzgx_offset_9;
-    s = lbl_3_bss_2437C__fzgx_offset_A;
-    s = lbl_3_bss_2437C__fzgx_offset_B;
-    s = lbl_3_bss_2437C__fzgx_offset_C;
-    s = lbl_3_bss_2437C__fzgx_offset_D;
-    s = lbl_3_bss_2437C__fzgx_offset_E;
-    s = lbl_3_bss_2437C__fzgx_offset_F;
-    s = lbl_3_bss_2437C__fzgx_offset_10;
-    s = lbl_3_bss_2437C__fzgx_offset_11;
-    s = lbl_3_bss_2437C__fzgx_offset_12;
-    s = lbl_3_bss_2437C__fzgx_offset_13;
-    s = lbl_3_bss_2437C__fzgx_offset_14;
-    s = lbl_3_bss_2437C__fzgx_offset_15;
-    s = lbl_3_bss_2437C__fzgx_offset_16;
-    s = lbl_3_bss_2437C__fzgx_offset_17;
-    s = lbl_3_bss_2437C__fzgx_offset_18;
-    s = lbl_3_bss_2437C__fzgx_offset_19;
-    s = lbl_3_bss_2437C__fzgx_offset_1A;
-    s = lbl_3_bss_2437C__fzgx_offset_1B;
-    s = lbl_3_bss_2437C__fzgx_offset_1C;
-    s = lbl_3_bss_2437C__fzgx_offset_1D;
-    s = lbl_3_bss_2437C__fzgx_offset_1E;
-    s = lbl_3_bss_2437C__fzgx_offset_1F;
-    s = lbl_3_bss_2437C__fzgx_offset_20;
-    s = lbl_3_bss_2437C__fzgx_offset_21;
-    s = lbl_3_bss_2437C__fzgx_offset_22;
-    s = lbl_3_bss_2437C__fzgx_offset_23;
-    s = lbl_3_bss_2437C__fzgx_offset_24;
-    s = lbl_3_bss_2437C__fzgx_offset_28;
-    s = lbl_3_bss_2437C__fzgx_offset_29;
-    s = lbl_3_bss_2437C__fzgx_offset_2A;
-    s = lbl_3_bss_2437C__fzgx_offset_2B;
-    s = fzgx_obj_lbl_3_bss_243A8[0];
-    s = fzgx_obj_lbl_3_bss_243C0[0];
-}
-#pragma section code_type ".text"
 
 void fn_3_39F0(void) {
     if ((s32)fn_1_B7F08() == 1 && lbl_3_bss_2437C__fzgx_offset_28 == 0 || lbl_3_bss_2437C__fzgx_offset_24 == 0) {
@@ -3326,7 +3196,7 @@ extern struct fn_3_3E58_lbl_3_data_0 lbl_3_data_0;
 extern u32 fn_1_3F8C(u32, u32, u32, u32);
 extern u32 fn_1_435C(u32);
 extern u32 fn_1_47F74(u32);
-extern u32 fn_1_4A00(u32, u32, u32);
+extern void fn_1_4A00(s32, u8, u32);
 extern u32 fn_1_A176C(u32, u32);
 extern u32 lbl_1_bss_6EAD0;
 extern u32 lbl_3_bss_120;
@@ -3490,8 +3360,8 @@ void fn_3_3F20(void) {
 /* fzgx:end fn_3_3F20 */
 
 /* fzgx:begin fn_3_41B0 */
-extern void fn_1_435C(s32);
-extern void fn_1_426C(s32);
+extern u32 fn_1_435C(u32);
+extern u32 fn_1_426C(u32);
 extern void fn_1_48140(int);
 
 void fn_3_41B0(void) {
@@ -3819,7 +3689,7 @@ extern u32 lbl_3_data_B4;
 extern s32 fn_3_4538(void);
 extern int fn_3_AF8(Sig_fn_3_AF8_Fn3AF8Arg *);
 extern int fn_1_4C10(void);
-extern void fn_80008BA8(void *, void *, u32);
+extern void fn_80008BA8(void *, const void *, u32);
 extern void fn_1_1280(u32);
 
 u32 lbl_3_bss_0[2];
@@ -3982,7 +3852,7 @@ void fn_3_4A84(void) {
 
 extern u32 fn_1_426C(u32);
 extern u32 fn_1_435C(u32);
-extern u32 fn_3_4A84(void);
+extern void fn_3_4A84(void);
 
 
 
@@ -4371,7 +4241,7 @@ s32 fn_3_5070(void) {
         }
         /* Read the active menu state after polling input. */
         {
-            s32 state = *(s16 *)&menu.p->unk_C;
+            s32 state = (s16)menu.p->unk_C;
             values.p[state] = stepMenuValue(values.p[state], dir, lo, hi);
         }
         if (old != values.p[menu.p->unk_C]) {
@@ -4439,7 +4309,7 @@ extern u32 lbl_3_bss_6DD70;
 
 extern int fn_1_4C10(void);
 extern u32 fn_1_435C(u32);
-extern void fn_1_426C(u32);
+extern u32 fn_1_426C(u32);
 extern void fn_3_5A50(void);
 extern void fn_1_53BD8(void *, f32, f32, f32, f32, f32);
 extern u32 fn_1_4AEC0(u32);
@@ -4457,7 +4327,7 @@ extern void fn_3_BFC(char *, void *, const char *, const char *);
 extern void fn_3_E64(u8 *);
 extern void fn_1_A2D84(u32);
 extern s16 fn_3_5070(void); /* s16 here: retail keeps the result unextended and extsh-es it at each use */
-extern void fn_80008BA8(void *, void *, u32);
+extern void fn_80008BA8(void *, const void *, u32);
 extern void fn_1_FDFF4(void);
 extern void fn_1_4A00(s32, u8, u32);
 extern void fn_1_1280(u32);
@@ -4780,7 +4650,7 @@ extern u32 lbl_3_bss_6DD70;
 
 
 
-extern void fn_80008BEC(u8 *, int, int);
+extern void fn_80008BEC(void *, int, u32);
 extern void fn_3_11FB4(u8, u8, u8 *);
 
 void fn_3_5B9C(void) {
@@ -4797,7 +4667,6 @@ void fn_3_5B9C(void) {
 /* fzgx:end fn_3_5B9C */
 
 /* fzgx:begin fn_3_5C4C */
-extern void fn_1_4A00(int, int, u32);
 
 void fn_3_5C4C(void) {
     lbl_1_bss_970.unk_4 = 0;
@@ -4826,7 +4695,7 @@ void fn_3_5CBC(void) {
 /* fzgx:begin fn_3_5CE4 */
 extern u32 lbl_3_rodata_248[6];
 extern u32 lbl_3_bss_6DD78[42];
-extern void fn_80008BA8(void *, const void *, int);
+extern void fn_80008BA8(void *, const void *, u32);
 extern void fn_1_A6FE8(void);
 extern void fn_1_DCE60(void *);
 
@@ -4969,7 +4838,7 @@ struct Slot {
 
 extern void fn_1_80058(s8, u8 *);
 extern u32 fn_1_12A32C(void *);
-extern void fn_1_12A2B8(u32);
+extern u32 fn_1_12A2B8(u32);
 extern void fn_1_80C18(u8 *, u8 *, s8);
 
 void fn_3_5F28(u32 arg0) {
@@ -5007,8 +4876,8 @@ void fn_3_5F28(u32 arg0) {
 /* fzgx:begin fn_3_60C8 */
 
 extern u32 fn_1_12A734(u32);
-extern void fn_1_12A2B8(u32);
-extern void fn_1_12A2D0(s32);
+extern u32 fn_1_12A2B8(u32);
+extern u32 fn_1_12A2D0(s32);
 extern void fn_1_7F934(void *);
 extern void fn_80071718(void *);
 
@@ -5073,7 +4942,7 @@ struct fn_3_61B8_lbl_3_data_0 {
 extern u32 fn_1_15BB34(u32);
 extern u32 fn_1_3F8C(u32, u32, u32, u32);
 extern u32 fn_1_47F74(u32);
-extern u32 fn_1_4A00(u32, u32, u32);
+extern void fn_1_4A00(s32, u8, u32);
 extern u32 fn_1_A176C(u32, u32);
 extern u32 fn_8006FDEC(void);
 extern void fn_3_2AAF4(void);
@@ -5257,8 +5126,8 @@ void fn_3_6270(void) {
 /* fzgx:end fn_3_6270 */
 
 /* fzgx:begin fn_3_6540 */
-extern void fn_1_435C(u32);
-extern void fn_1_426C(s32);
+extern u32 fn_1_435C(u32);
+extern u32 fn_1_426C(u32);
 extern void fn_1_48140(int);
 
 void fn_3_6540(void) {
@@ -5423,6 +5292,7 @@ typedef struct {
     s16 unk_6;
     s16 unk_8;
 } fn_3_680C_Entry_3_bss_7E084;
+typedef fn_3_680C_Entry_3_bss_7E084 Entry_3_bss_7E084;
 
 typedef struct {
     u8 pad_0[0xC2];
@@ -5447,12 +5317,12 @@ char fzgx_obj_lbl_3_data_190C[0x24] = {1};
 
 /* the retail TU's .bss objects this function uses, at their retail offsets, so MWCC addresses them off one
  * section base; the fzgx_pool_gap_ objects span the retail objects in between, which this function does not touch */
-u8 fzgx_obj_lbl_3_bss_0[8];
-u32 fzgx_pool_gap_8;
+Obj_3_bss_0 fzgx_obj_lbl_3_bss_0;
+u32 fzgx_obj_lbl_3_bss_8;
 u32 fzgx_obj_lbl_3_bss_C;
 u8 fzgx_pool_gap_10[0x10];
 fn_3_680C_Obj_3_bss_20 fzgx_obj_lbl_3_bss_20;
-u8 fzgx_pool_gap_F0[0x30];
+Obj_3_bss_F0 fzgx_obj_lbl_3_bss_F0;
 s32 fzgx_obj_lbl_3_bss_120;
 u8 fzgx_pool_gap_124[0x20850 - 0x124];
 u32 fzgx_obj_lbl_3_bss_20850;
@@ -5481,11 +5351,11 @@ __declspec(section ".fzgxpool") static void fn_3_680C_fzgx_layout(void) {
     s = *(u8 *)&fzgx_pool_gap_11D8;
     s = *(u8 *)&fzgx_obj_lbl_3_data_190C;
     s = *(u8 *)&fzgx_obj_lbl_3_bss_0;
-    s = *(u8 *)&fzgx_pool_gap_8;
+    s = *(u8 *)&fzgx_obj_lbl_3_bss_8;
     s = *(u8 *)&fzgx_obj_lbl_3_bss_C;
     s = *(u8 *)&fzgx_pool_gap_10;
     s = *(u8 *)&fzgx_obj_lbl_3_bss_20;
-    s = *(u8 *)&fzgx_pool_gap_F0;
+    s = *(u8 *)&fzgx_obj_lbl_3_bss_F0;
     s = *(u8 *)&fzgx_obj_lbl_3_bss_120;
     s = *(u8 *)&fzgx_pool_gap_124;
     s = *(u8 *)&fzgx_obj_lbl_3_bss_20850;
@@ -5504,7 +5374,7 @@ extern void fn_3_2B268(void);
 extern void fn_3_7A08(s16 *, s16 *, int);
 extern void fn_1_80058(s8, void *);
 extern u32 fn_1_12A32C(void *);
-extern void fn_1_12A2B8(u32);
+extern u32 fn_1_12A2B8(u32);
 extern void fn_1_80C18(void *, void *, s8);
 extern s32 fn_8006FDEC(void);
 extern s32 fn_1_3F8C(char *, void (*)(void), u32, u32);
@@ -5582,48 +5452,6 @@ void fn_3_680C(void) {
 
 /* fzgx:begin fn_3_6AC4 */
 typedef struct {
-    s16 unk_0;
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
-    s16 unk_8;
-} Entry_3_bss_7E084;
-
-typedef struct {
-    u8 pad_0[0xC2];
-    s16 unk_C2;
-    s16 unk_C4;
-    u8 pad_C6[0xA];
-} Obj_3_bss_20;
-
-/* the retail TU's .bss objects this function uses, at their retail offsets, so MWCC addresses them off one
- * section base; the fzgx_pool_gap_ objects span the retail objects in between, which this function does not touch */
-Obj_3_bss_0 fzgx_obj_lbl_3_bss_0;
-u32 fzgx_obj_lbl_3_bss_8;
-u32 fzgx_obj_lbl_3_bss_C;
-u8 fzgx_pool_gap_10[0x10];
-Obj_3_bss_20 fzgx_obj_lbl_3_bss_20;
-Obj_3_bss_F0 fzgx_obj_lbl_3_bss_F0;
-u8 fzgx_pool_gap_120[0x7E084 - 0x120];
-Entry_3_bss_7E084 fzgx_obj_lbl_3_bss_7E084[44];
-s16 fzgx_obj_lbl_3_bss_7E23C;
-
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fzgx_bss_layout(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&fzgx_obj_lbl_3_bss_0;
-    s = *(u8 *)&fzgx_obj_lbl_3_bss_8;
-    s = *(u8 *)&fzgx_obj_lbl_3_bss_C;
-    s = *(u8 *)&fzgx_pool_gap_10;
-    s = *(u8 *)&fzgx_obj_lbl_3_bss_20;
-    s = *(u8 *)&fzgx_obj_lbl_3_bss_F0;
-    s = *(u8 *)&fzgx_pool_gap_120;
-    s = *(u8 *)&fzgx_obj_lbl_3_bss_7E084;
-    s = *(u8 *)&fzgx_obj_lbl_3_bss_7E23C;
-}
-#pragma section code_type ".text"
-
-typedef struct {
     u8 pad_0[0x48F8];
     u32 unk_48F8;
 } Obj_1_bss_7F0C0;
@@ -5645,7 +5473,7 @@ extern void fn_1_F9888(s16);
  * the old entry's unk_2 is 1 and course_map_load(unk_6) when the new one's is; scrolls (fn_3_BD00, +0xC4) when the
  * cursor leaves the rows fn_3_7A08 reports. Bit 8 of +0x8 takes the entry's unk_4 from 7F0C0 +0x48F8 when
  * fn_1_F9028(unk_0) is 0 and the amount covers it. Returns -1 when bit 9 of +0x0 is set, else 0 */
-s32 fn_3_6AC4(void) {
+s16 fn_3_6AC4(void) {
     s16 old;
     s16 lo;
     s16 d;
@@ -5724,9 +5552,9 @@ s32 fn_3_6AC4(void) {
 extern s32 fn_1_4C10(void);
 extern s16 fn_3_6AC4(void);
 
-extern void fn_1_4A00(s32, s32, u32);
+extern void fn_1_4A00(s32, u8, u32);
 
-extern void fn_80008BEC(void *, s32, s32);
+extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_FDFF4(void);
 extern void fn_1_FC4E0(void *, s32);
 extern u32 lbl_3_bss_7EBA4;
@@ -5799,8 +5627,8 @@ extern s32 lbl_3_data_B8;
 extern u32 lbl_1_bss_6D82C;
 
 extern void fn_1_7B4C0(void);
-extern void fn_1_12A2B8(u32);
-extern void fn_1_12A2D0(s32);
+extern u32 fn_1_12A2B8(u32);
+extern u32 fn_1_12A2D0(s32);
 extern void fn_1_12A734(s32);
 extern void fn_1_7F934(void *);
 extern void fn_80071718(void *);
@@ -5905,8 +5733,8 @@ void fn_3_6E14(void) {
 /* fzgx:begin fn_3_6F90 */
 extern u8 lbl_3_bss_7E240[1200];
 
-extern void fn_80008BEC(s16 *values, s32 value, s32 count);
-extern void fn_80008BA8(u8 *destination, s16 *entry, s32 size);
+extern void fn_80008BEC(void *, int, u32);
+extern void fn_80008BA8(void *, const void *, u32);
 extern s16 fn_1_14F014(void);
 
 void fn_3_6F90(void) {
@@ -6042,11 +5870,11 @@ extern s32 fn_1_3F8C(char *, void (*)(void), u32, u32);
 extern void fn_1_14E9E4(s16, void *);
 extern s16 fn_1_14F014(void);
 extern void fn_80008BEC(void *, int, u32);
-extern void fn_80008BA8(void *, void *, u32);
+extern void fn_80008BA8(void *, const void *, u32);
 extern void fn_1_12AB38(char *);
 extern u32 fn_1_D3884(char *);
 extern u32 fn_1_12A32C(void *);
-extern void fn_1_12A2B8(u32);
+extern u32 fn_1_12A2B8(u32);
 extern void fn_1_12A2C4(u32);
 extern void fn_1_14D994(void *, u32, int);
 extern void fn_1_151BDC(int);
@@ -6181,7 +6009,7 @@ __declspec(section ".fzgxpool") static void fzgx_bss_layout(void) {
 }
 #pragma section code_type ".text"
 
-extern s32 fn_1_F809C(s16);
+extern s32 fn_1_F809C(s32);
 extern void fn_1_F8214(s16);
 typedef struct {
     u8 pad_0[0x48F8];
@@ -6205,7 +6033,7 @@ extern void fn_1_F9888(s16);
  * the old entry's unk_2 is 1 and course_map_load(unk_6) when the new one's is; scrolls (fn_3_BD00, +0xC4) when the
  * cursor leaves the rows fn_3_7A08 reports. Bit 8 of +0x8 takes the entry's unk_4 from 7F0C0 +0x48F8 when
  * fn_1_F9028(unk_0) is 0 and the amount covers it. Returns -1 when bit 9 of +0x0 is set, else 0 */
-s32 fn_3_7360(void) {
+s16 fn_3_7360(void) {
     s32 cur;
     s32 max;
     s16 old;
@@ -6339,12 +6167,12 @@ extern s32 lbl_3_bss_C[3];
 
 
 extern void fn_1_F8580(void);
-extern void fn_1_12A2B8(int);
-extern void fn_1_12A2D0(int);
+extern u32 fn_1_12A2B8(u32);
+extern u32 fn_1_12A2D0(s32);
 extern void fn_1_14DC68(void *, int);
 extern void fn_1_12A734(int);
-extern void fn_1_435C(int);
-extern void fn_1_426C(int);
+extern u32 fn_1_435C(u32);
+extern u32 fn_1_426C(u32);
 extern void fn_1_48140(int);
 
 void fn_3_7688(void) {
@@ -6437,7 +6265,7 @@ void fn_3_7870(void) {
 /* fzgx:end fn_3_7870 */
 
 /* fzgx:begin fn_3_78C8 */
-extern void fn_80008BEC(void *, s32, u32);
+extern void fn_80008BEC(void *, int, u32);
 extern s32 fn_1_F8334(s32);
 extern s32 fn_1_14D6D8(s32);
 extern s16 fn_1_14F344(s32);
@@ -6580,13 +6408,13 @@ extern u32 lbl_3_bss_20848;
 
 extern s16 fn_1_14F014(void);
 extern void fn_1_14E9E4(s16, void *);
-extern void fn_80008BEC(void *, s32, s32);
+extern void fn_80008BEC(void *, int, u32);
 extern void fn_80008BA8(void *, void *, s32);
 extern void fn_1_12AB38(void *);
 extern u32 fn_1_D3884(void *);
 extern u32 fn_1_12A32C(void *);
-extern void fn_1_12A2B8(s32);
-extern void fn_1_12A2C4(s32);
+extern u32 fn_1_12A2B8(u32);
+extern void fn_1_12A2C4(u32);
 extern void fn_1_14D994(void *, u32, s32);
 
 /* Record sort: its locals are numbered above the induction shadows (p, k, i order measured). */
@@ -7054,7 +6882,7 @@ s32 fn_3_83CC(void)
         lbl_3_bss_20.category = category > 3 ? 0 : category < 0 ? 3 : category;
     }
     /* Observe the current UI mode separately from the following list scan. */
-    if (*(s16 *)&lbl_3_bss_20.category != 3) {
+    if (lbl_3_bss_20.category != 3) {
         s32 next;
         if (((PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 3))) ||
             ((PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 3))))
@@ -8045,7 +7873,7 @@ void fn_3_8A90(void) {
 /* fzgx:begin fn_3_968C */
 
 extern u32 fn_1_12A2B8(u32);
-extern u32 fn_1_12A2D0(u32);
+extern u32 fn_1_12A2D0(s32);
 extern u32 fn_1_12A734(u32);
 extern u32 fn_1_14DC68(const void *, u32);
 extern u32 fn_3_7B94(void);
@@ -8075,10 +7903,6 @@ void fn_3_968C(u32 arg0) {
 /* fzgx:end fn_3_968C */
 
 /* fzgx:begin fn_3_9710 */
-
-
-
-
 extern u32 fn_1_12A734(u32);
 extern u32 fn_1_426C(u32);
 extern u32 fn_1_435C(u32);
@@ -8088,12 +7912,10 @@ extern u32 fn_1_435C(u32);
 
 
 
-extern void fn_1_12A2B8(u32);
-extern void fn_1_12A2D0(s32);
-extern void fn_1_14DC68(void *, int);
+extern u32 fn_1_12A2B8(u32);
+extern u32 fn_1_12A2D0(s32);
 extern void fn_1_151BDC(u32);
 extern void fn_1_FE5C4(u8, u32, u32, u8);
-extern void fn_3_7B94(void);
 extern void fn_3_BC60(void);
 
 void fn_3_9710(u32 arg0, u32 arg1) {
@@ -8707,7 +8529,7 @@ extern u32 lbl_801A6410;
 
 extern void fn_3_0(s32, s32);
 extern void fn_3_273F4(void);
-extern void fn_80008BA8(void *, void *, u32);
+extern void fn_80008BA8(void *, const void *, u32);
 extern void fn_80008BEC(void *, int, u32);
 extern s32 fn_1_80CC4(s32, s32, s32, void *);
 extern void fn_1_12AB38(void *);

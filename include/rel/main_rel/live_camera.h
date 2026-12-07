@@ -65,15 +65,15 @@ typedef struct {
 } Obj_1_data_44F4;
 extern Obj_1_data_44F4 lbl_1_data_44F4;
 
-// lbl_1_data_47B4: .data size 0x2EC, 2 refs from live_camera.c (own data block)
+// lbl_1_data_47B4: .data size 0x280, 2 refs from live_camera.c (own data block)
 typedef struct {
-    u8 pad_0[0x18];
+    Vec3 unk_0;  // 0 loads, 0 stores
+    Vec3 unk_C;  // 0 loads, 0 stores
     s16 unk_18;  // 1 loads, 0 stores
     u8 pad_1A[0x2];
-    u32 unk_1C;  // 2 loads, 0 stores
-    u8 pad_20[0x2CC];
-} Obj_1_data_47B4;
-extern Obj_1_data_47B4 lbl_1_data_47B4;
+    s32 unk_1C;  // 2 loads, 0 stores
+} LiveCameraEntry;
+extern LiveCameraEntry lbl_1_data_47B4[20];
 
 // lbl_1_data_4754: .data size 0x60, 2 refs from live_camera.c (own data block)
 typedef struct {

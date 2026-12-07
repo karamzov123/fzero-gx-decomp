@@ -77,14 +77,14 @@ void fn_12_4F18(DctFsriParams *params) {
  * register variables are declared in the order that gives retail's registers. */
 void fn_12_4F3C(DctFsriParams *ctx, s32 mask) {
     register s32 n;
-    register s8 *flag;
-    register f32 *tbl;
-    register f32 *coef;
+    s8 *flag;
+    f32 *tbl;
+    f32 *coef;
     register f32 *kp;
-    register u32 **outp;
-    register f32 *work;
+    u32 **outp;
+    f32 *work;
     register f32 *p;
-    register u32 *dst;
+    u32 *dst;
     register f32 *q;
     register f32 t0;
     register f32 k1;

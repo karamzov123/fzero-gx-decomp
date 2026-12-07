@@ -1333,7 +1333,7 @@ x = *pos;
 near = ((x > (n) + (0.1f)) ? 0 : ((x < (n) - (0.1f)) ? 0 : 1)) ;
 if (near != 0) {
 *pos = (f32)n;
-elapsed = (*(u32 *)&p->unk_3C) /* Retail reloads this field. */;
+elapsed = (u32)p->unk_3C;
 p->unk_10 = (*(u32 *)&lbl_801A66A4) - elapsed;
 }
 }
@@ -3393,7 +3393,7 @@ u32 fn_1_14BE30(void) {
     }
     v1 = p_lbl_1_bss_8E518->unk_28;
     if ((s32)v1 != 0) {
-    v0 = *(u32 *)&lbl_801A66A4;
+    v0 = lbl_801A66A4;
     p_lbl_1_bss_8E518->unk_10 = (v0 - 190);
     }
     if ((s32)v1 == 0) {

@@ -464,7 +464,7 @@ void fn_80058680(void) {
 }
 
 extern u32 fn_80058A20(const void *);
-extern u32 lbl_80092340[];
+static const char lbl_80092340[] = "SJRBF Error";
 
 void fn_800586E4(void) {
     fn_80058A20(lbl_80092340);

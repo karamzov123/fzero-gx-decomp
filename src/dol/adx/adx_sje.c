@@ -474,7 +474,9 @@ void fn_800482FC(void) {
     memset(lbl_8017BF78, 0, 6016);
 }
 
-extern u32 lbl_8012B8FC[];
+__declspec(section ".rodata") static const char s_cri_sig[7] __attribute__((aligned(8))) = "(c)CRI";
+s32 lbl_8012B8F8 = 4096;
+const char *lbl_8012B8FC = s_cri_sig;
 extern size_t strlen(const char *);
 
 static inline s32 adxsje_write68(void *source, s32 element_size, s32 count, SJ *output) {
@@ -526,7 +528,7 @@ s32 fn_80048340(AdxSjeHandle *encoder, SJ *output) {
     s32 index;
     SJCK chunk;
 
-    signature_length = strlen((const char *)lbl_8012B8FC[0]);
+    signature_length = strlen(lbl_8012B8FC);
     output->interface->get_chunk(output, 0, 0x7FFFFFFF, &chunk);
     limit = chunk.len;
     output->interface->unget_chunk(output, 0, &chunk);
@@ -626,7 +628,7 @@ s32 fn_80048340(AdxSjeHandle *encoder, SJ *output) {
         }
         written++;
     }
-    if (adxsje_write68((void *)lbl_8012B8FC[0], 1, signature_length, output) != signature_length) {
+    if (adxsje_write68((void *)lbl_8012B8FC, 1, signature_length, output) != signature_length) {
         goto fail; /* error: single shared failure exit */
     }
     written += signature_length;
@@ -954,7 +956,6 @@ void fn_80049E34(AdxSjeHandle *encoder, s32 channel) {
 /* adxsje_calc_rsig, from the CC0 MK Deception decomp (adx_sje.c). GX's older SDK has
    no CINF fields, so the handle is 0x2F0 bytes. */
 
-extern s32 lbl_8012B8F8;
 
 
 static inline s16 adxsje_clamp_to_s16(s32 value)

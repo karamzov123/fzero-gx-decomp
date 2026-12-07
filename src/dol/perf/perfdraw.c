@@ -135,11 +135,6 @@ u32 lbl_801A6C68;
 f32 lbl_801A6C64;
 u32 lbl_801A6C60;
 
-extern const f64 lbl_801A71D0;
-extern const f32 lbl_801A71D8;
-extern const f32 lbl_801A71F8;
-extern const f32 lbl_801A7200;
-
 extern void PSMTXIdentity(void *);
 extern u32 GXSetProjection(void *, u32);
 extern void GXClearVtxDesc(void);
@@ -697,29 +692,29 @@ void fn_8003FF88(void) {
 void fn_800410A4(void) {
     PerfDrawState *p = &lbl_80178C18;
 
-    p->mProj[0][0] = lbl_801A71D8;
-    p->mProj[0][1] = lbl_801A71D8;
-    p->mProj[0][2] = lbl_801A71D8;
-    p->mProj[0][3] = lbl_801A71D8;
-    p->mProj[1][0] = lbl_801A71D8;
-    p->mProj[1][1] = lbl_801A71D8;
-    p->mProj[1][2] = lbl_801A71D8;
-    p->mProj[1][3] = lbl_801A71D8;
-    p->mProj[2][0] = lbl_801A71D8;
-    p->mProj[2][1] = lbl_801A71D8;
-    p->mProj[2][2] = lbl_801A71D8;
-    p->mProj[2][3] = lbl_801A71D8;
-    p->mProj[3][0] = lbl_801A71D8;
-    p->mProj[3][1] = lbl_801A71D8;
-    p->mProj[3][2] = lbl_801A71D8;
-    p->mProj[3][3] = lbl_801A71D8;
+    p->mProj[0][0] = 0.0f;
+    p->mProj[0][1] = 0.0f;
+    p->mProj[0][2] = 0.0f;
+    p->mProj[0][3] = 0.0f;
+    p->mProj[1][0] = 0.0f;
+    p->mProj[1][1] = 0.0f;
+    p->mProj[1][2] = 0.0f;
+    p->mProj[1][3] = 0.0f;
+    p->mProj[2][0] = 0.0f;
+    p->mProj[2][1] = 0.0f;
+    p->mProj[2][2] = 0.0f;
+    p->mProj[2][3] = 0.0f;
+    p->mProj[3][0] = 0.0f;
+    p->mProj[3][1] = 0.0f;
+    p->mProj[3][2] = 0.0f;
+    p->mProj[3][3] = 0.0f;
     p->mProj[0][0] = p->pSave[1];
     p->mProj[0][2] = p->pSave[2];
     p->mProj[1][1] = p->pSave[3];
     p->mProj[1][2] = p->pSave[4];
     p->mProj[2][2] = p->pSave[5];
     p->mProj[2][3] = p->pSave[6];
-    p->mProj[3][2] = lbl_801A71F8;
+    p->mProj[3][2] = -1.0f;
     GXSetProjection(p->mProj, 0);
     lbl_801A6C74();
 }
