@@ -1663,7 +1663,7 @@ extern void fn_3_E64(u8 *);
 
 
 
-#define customize_save_move(c, choice) (input_offset = customize_save_move_impl(c, choice))
+#define customize_save_move(c, choice) customize_save_move_impl(c, choice)
 
 /* customize .data 0x0-0x15F0: the message tables (English, four empty
    languages, Japanese), the pattern tables and the scene table. In the
@@ -2172,20 +2172,15 @@ static inline void customize_save_text(const char *text, f32 y) {
     fn_1_4AEC0(0);
     fn_1_4AEB4(fzgx_rodata_44);
 }
-static inline s32 customize_save_move_impl(s32 controller, u8 *choice) {
-    s32 offset = controller * sizeof(GamePad);
-    u16 *repeat = (u16 *)((u8 *)lbl_1_bss_9F8 + offset);
-    if (((*(repeat += 8) >> 0) & 1) ||
-        (((((GamePad *)((u8 *)lbl_1_bss_9F8 + offset))->repeat.analog >> 0) & 1))) {
+static inline void customize_save_move_impl(s32 controller, u8 *choice) {
+    if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 0) || PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 0)) {
         *choice = 0;
         fn_1_A2D84(0xA9000000 | (0x11300));
     }
-    if (((*repeat >> 1) & 1) ||
-        (((((GamePad *)((u8 *)lbl_1_bss_9F8 + offset))->repeat.analog >> 1) & 1))) {
+    if (PAD_BIT(lbl_1_bss_9F8[controller].repeat.buttons, 1) || PAD_BIT(lbl_1_bss_9F8[controller].repeat.analog, 1)) {
         *choice = 1;
         fn_1_A2D84(0xA9000000 | (0x11300));
     }
-    return offset;
 }
 static inline void customize_save_result(int allow_missing) {
     if (save_result == -6 || save_result == -13) {
@@ -2199,13 +2194,9 @@ static inline void customize_save_result(int allow_missing) {
         save_state = 26;
     }
 }
-/* WARNING: compiler-diff device, not original code: opt_common_subs off (321 diff lines without) */
-#pragma opt_common_subs off
 void fn_3_15A0(void) {
     f32 progress, remaining, size;
     s32 controller = fzgx_obj_lbl_3_bss_F0.controller;
-    s32 input_offset;
-    u16 *pressed;
     char message[1024];
 
     if (fn_1_B7C00()) return;
@@ -2246,13 +2237,12 @@ void fn_3_15A0(void) {
             customize_save_text(lbl_3_data_8E0[lbl_801A66B4], fzgx_rodata_DC);
             fn_3_10A4(&save_slot);
             customize_save_move(controller, &save_slot);
-            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);
-            if (((*(pressed += 4) >> 8) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 fn_1_A2D84(0xA9000000 | (0x11100));
                 save_result = fn_1_B800C(save_slot);
                 fn_1_B80F0(save_slot);
                 customize_save_result(1);
-            } else if (((*pressed >> 9) & 1)) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 9)) {
                 lbl_1_bss_96A = 0x5C;
             }
         } else if (fn_1_B7EC4(0)) {
@@ -2303,8 +2293,7 @@ void fn_3_15A0(void) {
             customize_save_text(lbl_3_data_9B8[lbl_801A66B4], fzgx_rodata_8);
             fn_3_E64(&save_choice);
             customize_save_move(controller, &save_choice);
-            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);
-            if (((*(pressed += 4) >> 8) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 if (save_choice == 0) {
                     fn_1_A2D84(0xA9000000 | (0x11100));
                     save_timer = 120;
@@ -2412,8 +2401,7 @@ void fn_3_15A0(void) {
             customize_save_text(lbl_3_data_C8C[lbl_801A66B4], fzgx_rodata_8);
             fn_3_E64(&save_choice);
             customize_save_move(controller, &save_choice);
-            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);
-            if (((*(pressed += 4) >> 8) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 if (save_choice == 0) {
                     fn_1_A2D84(0xA9000000 | (0x11100));
                     save_timer = 120;
@@ -2465,8 +2453,7 @@ void fn_3_15A0(void) {
             customize_save_text(lbl_3_data_9B8[lbl_801A66B4], fzgx_rodata_8);
             fn_3_E64(&save_choice);
             customize_save_move(controller, &save_choice);
-            pressed = (u16 *)((u8 *)lbl_1_bss_9F8 + input_offset);
-            if (((*(pressed += 4) >> 8) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 if (save_choice == 0) {
                     fn_1_A2D84(0xA9000000 | (0x11100));
                     save_timer = 120;
@@ -2498,12 +2485,10 @@ void fn_3_15A0(void) {
             customize_save_panel();
             fn_3_CB4(lbl_3_data_7BC[lbl_801A66B4]);
             customize_save_text(lbl_3_data_D38[lbl_801A66B4], fzgx_rodata_E4);
-            pressed = (u16 *)lbl_1_bss_9F8;
-            pressed += controller * (sizeof(GamePad) / sizeof(u16));
-            if (((*(pressed += 4) >> 8) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 fn_1_A2D84(0xA9000000 | (0x11100));
                 save_state = 0;
-            } else if (((*pressed >> 9) & 1)) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 9)) {
                 save_timer = 120;
                 fn_1_A2D84(0xA9000000 | (0x11000));
                 save_state = 24;
@@ -2522,9 +2507,7 @@ void fn_3_15A0(void) {
             customize_save_panel();
             customize_save_text(lbl_3_data_AC0[lbl_801A66B4], fzgx_rodata_E8);
             customize_save_text(lbl_3_data_DF8[lbl_801A66B4], fzgx_rodata_4);
-            pressed = (u16 *)lbl_1_bss_9F8;
-            pressed += controller * (sizeof(GamePad) / sizeof(u16));
-            if (((*(pressed += 4) >> 8) & 1)) {
+            if (PAD_BIT(lbl_1_bss_9F8[controller].pressed.buttons, 8)) {
                 fn_1_A2D84(0xA9000000 | (0x11100));
                 save_slot = 2;
                 lbl_1_bss_96A = 0x5F;
@@ -2535,7 +2518,6 @@ void fn_3_15A0(void) {
     fn_1_54278(0, 0);
     fn_1_5428C(fzgx_rodata_A8);
 }
-#pragma opt_common_subs reset
 /* fzgx:end fn_3_15A0 */
 
 /* fzgx:begin fn_3_33A0 */
