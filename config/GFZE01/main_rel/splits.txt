@@ -448,7 +448,7 @@ rel/main_rel/sel_static_disp/fn_1_139AEC.c:
 	.text       start:0x00139AEC end:0x00139D60 align:4
 
 rel/main_rel/sound/fn_1_A116C.c:
-	.text       start:0x000A116C end:0x000A1588 align:4
+	.text       start:0x000A116C end:0x000A2210 align:4
 	.data       start:0x00033F68 end:0x00033FF0 align:8
 
 rel/main_rel/sel_static_disp/fn_1_13FB24.c:
@@ -934,9 +934,6 @@ rel/main_rel/bg_aur_b.c:
 	.text       start:0x00151AF0 end:0x00153988 align:4
 	.rodata     start:0x0000D048 end:0x0000D508 align:8
 	.bss        start:0x0008ED88 end:0x0008ED90 align:8
-
-rel/main_rel/sound/fn_1_A1588.c:
-	.text       start:0x000A1588 end:0x000A2210 align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14B93C.c:
 	.text       start:0x0014B93C end:0x0014BC40 align:4
