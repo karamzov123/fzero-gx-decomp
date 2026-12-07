@@ -2974,13 +2974,7 @@ void fn_3_39F0(void) {
 }
 /* fzgx:end fn_3_39F0 */
 
-/* fzgx:begin fn_3_3AE8 noprologue */
-#include "types.h"
-
-#include "rel/customize/globals.h"
-
-#include "game/pad.h"
-
+/* fzgx:begin fn_3_3AE8 */
 typedef struct {
     u8 unk_0;
     u8 unk_1;
@@ -2991,12 +2985,9 @@ typedef struct {
 typedef struct {
     u8 pad_0[0x4];
     u8 unk_4;
-} Obj_1_bss_970;
+} Obj_1_bss_970_np_fn_3_3AE8;
 
-extern GamePad lbl_1_bss_9F8[4];
-extern Obj_1_bss_970 lbl_1_bss_970;
 extern u32 lbl_1_bss_6EAB4;
-extern s16 lbl_1_bss_96A;
 extern s16 lbl_3_bss_2C580;
 
 extern void fn_3_0(s16, s32);

@@ -200,19 +200,13 @@ rel/main_rel/ghost/fn_1_EF0A0.c:
 	.text       start:0x000EF0A0 end:0x000EF5E0 align:4
 
 rel/main_rel/ghost/fn_1_EF85C.c:
-	.text       start:0x000EF85C end:0x000EF924 align:4
-
-rel/main_rel/ghost/fn_1_EF924.c:
-	.text       start:0x000EF924 end:0x000EF978
+	.text       start:0x000EF85C end:0x000EF978 align:4
 
 rel/main_rel/ghost/fn_1_EF978.c:
 	.text       start:0x000EF978 end:0x000EFA8C align:4
 
 rel/main_rel/ghost/fn_1_F1D60.c:
-	.text       start:0x000F1D60 end:0x000F23E8 align:4
-
-rel/main_rel/ghost/fn_1_F2740.c:
-	.text       start:0x000F2740 end:0x000F2780
+	.text       start:0x000F1D60 end:0x000F2780 align:4
 
 rel/main_rel/bg_cas_b.c:
 	.text       start:0x000FB870 end:0x000FC414 align:4
@@ -343,10 +337,7 @@ rel/main_rel/sel_static_disp_c/fn_1_14BE30.c:
 	.text       start:0x0014BE30 end:0x0014BED0 align:4
 
 rel/main_rel/_prolog_b/fn_1_45D0.c:
-	.text       start:0x000045D0 end:0x00004630 align:4
-
-rel/main_rel/_prolog_b/fn_1_4630.c:
-	.text       start:0x00004630 end:0x00004928 align:4
+	.text       start:0x000045D0 end:0x00004928 align:4
 
 rel/main_rel/_prolog_b/fn_1_451C.c:
 	.text       start:0x0000451C end:0x000045D0 align:4
@@ -611,9 +602,6 @@ rel/main_rel/accessory.c:
 	.data       start:0x0003F510 end:0x000405C8 align:8
 	.bss        start:0x00086ED0 end:0x00089760 align:8
 
-rel/main_rel/bg_win/fn_1_15C5A4.c:
-	.text       start:0x0015C5A4 end:0x0015C6C0 align:4
-
 rel/main_rel/car_test_b.c:
 	.text       start:0x0007E8F4 end:0x0007EB8C align:4
 	.rodata     start:0x00003500 end:0x00003508 align:8
@@ -782,9 +770,6 @@ rel/main_rel/_prolog_b/fn_1_17C8.c:
 rel/main_rel/_prolog_b/fn_1_2F04.c:
 	.text       start:0x00002F04 end:0x00003238 align:4
 
-rel/main_rel/ghost/fn_1_F23E8.c:
-	.text       start:0x000F23E8 end:0x000F2740 align:4
-
 rel/main_rel/screen_effect_b/fn_1_7B558.c:
 	.text       start:0x0007B558 end:0x0007BA08 align:4
 
@@ -912,7 +897,7 @@ rel/main_rel/ghost/fn_1_F0D10.c:
 	.text       start:0x000F0D10 end:0x000F0E00 align:4
 
 rel/main_rel/bg_win/fn_1_15C4EC.c:
-	.text       start:0x0015C4EC end:0x0015C5A4 align:4
+	.text       start:0x0015C4EC end:0x0015C6C0 align:4
 
 
 rel/main_rel/ghost/fn_1_EF5E0.c:

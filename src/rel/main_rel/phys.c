@@ -1251,25 +1251,7 @@ void fn_1_DE4B0(PhysObj *obj, Vec3 *dir) {
 
 /* fzgx:end fn_1_DE4B0 */
 
-/* fzgx:begin fn_1_DE9C4 noprologue */
-#include "game/main_rel/phys_types.h"
-#include "game/vec3.h"
-#include "mathutil_lc.h"
-#include "types.h"
-#include "rel/main_rel/bg_for.h"
-#include "psvec.h"
-
-
-extern f32 fn_1_9E194(u32, void *, f32);
-extern void mathutil_mtxA_rotate_x(s32);
-extern void mathutil_mtxA_rotate_y(s32);
-extern void mathutil_mtxA_rotate_z(s32);
-extern void *fn_1_86254(int);
-
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DB30(void);
-extern void lbl_8006E0B4(f32, f32, f32);
-
+/* fzgx:begin fn_1_DE9C4 */
 void fn_1_DE9C4(PhysObj *arg0) {
     s32 *v2 = arg0->unk_160;
     f32 v12;
@@ -1473,38 +1455,15 @@ s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit
 #pragma opt_common_subs reset
 /* fzgx:end fn_1_DEDC4 */
 
-/* fzgx:begin fn_1_DF2A4 noprologue */
-#include "game/vec3.h"
-#include "ppc_intrinsics.h"
-#include "mathutil_lc.h"
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/bg_for.h"
-extern void OSPanic(const char *, int, const char *, ...);
+/* fzgx:begin fn_1_DF2A4 */
 extern struct fn_1_DCE60_lbl_1_rodata_6750 lbl_1_rodata_6750;
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DD14(void *, void *);
-extern void fn_1_A7024(f32, f32, f32, f32);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DCDC(void);
-extern void lbl_8006DB30(void);
 
-#include "psvec.h"
 
 /* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 174 disassembly lines (bg_for/fn_1_DF2A4.c) */
 #pragma opt_propagation off
 
 typedef struct DF2A4Mtx { f32 m[3][4]; } DF2A4Mtx;
 
-extern const f32 lbl_1_rodata_6780[];
-extern void lbl_8006DBAC(void *);
-extern void fn_8006E250(void *, void *);
-extern void mathutil_mtxA_rotate_x(s32);
-extern void lbl_8006E0A4(void *);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DC34(void *);
-extern void lbl_8006DFC4(void *);
-extern void lbl_8006D758(void);
 
 static inline void vec_dot(Vec3 *a, Vec3 *b, f32 *dot) {
     f32 result;
