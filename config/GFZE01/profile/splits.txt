@@ -17,7 +17,9 @@ rel/profile/profile/fn_16_607C.c:
 	.text       start:0x0000607C end:0x00006834 align:4
 
 rel/profile/profile/_epilog.c:
-	.text       start:0x00000000 end:0x00001038 align:4
+	.text       start:0x00000000 end:0x00002560 align:4
+	.data       start:0x00000000 end:0x00082DB0 align:8
+	.bss        start:0x00000000 end:0x00000220 align:32
 
 rel/profile/profile/fn_16_6B24.c:
 	.text       start:0x00006B24 end:0x00006CD8 align:4
@@ -28,8 +30,6 @@ rel/profile/profile/fn_16_5F18.c:
 rel/profile/profile/fn_16_69B8.c:
 	.text       start:0x000069B8 end:0x00006B24 align:4
 
-rel/profile/profile/fn_16_18CC.c:
-	.text       start:0x000018CC end:0x00002560 align:4
 
 rel/profile/profile/fn_16_2B68.c:
 	.text       start:0x00002B68 end:0x00002EEC align:4
@@ -40,14 +40,8 @@ rel/profile/profile/fn_16_2EEC.c:
 rel/profile/profile/fn_16_3340.c:
 	.text       start:0x00003340 end:0x00003BCC align:4
 
-rel/profile/profile/fn_16_14D4.c:
-	.text       start:0x000014D4 end:0x000018CC align:4
-
 rel/profile/profile/fn_16_4490.c:
 	.text       start:0x00004490 end:0x00004E90 align:4
-
-rel/profile/profile/fn_16_1038.c:
-	.text       start:0x00001038 end:0x000014D4 align:4
 
 rel/profile/profile/fn_16_2560.c:
 	.text       start:0x00002560 end:0x00002B68 align:4
@@ -56,7 +50,7 @@ rel/profile/profile/fn_16_3BCC.c:
 	.text       start:0x00003BCC end:0x00004490 align:4
 
 rel/profile/data/lbl_16_bss_0.c:
-	.bss        start:0x00000000 end:0x000860C8 align:32
+	.bss        start:0x00000220 end:0x000860C8 align:32
 
 rel/profile/profile/fn_16_4E90.c:
 	.text       start:0x00004E90 end:0x00005F18 align:4
@@ -68,4 +62,4 @@ rel/profile/data/lbl_16_rodata_0.c:
 	.rodata     start:0x00000000 end:0x0000023C align:8
 
 rel/profile/data/lbl_16_data_0.c:
-	.data       start:0x00000000 end:0x00083440 align:8
+	.data       start:0x00082DB0 end:0x00083440 align:8
