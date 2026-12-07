@@ -15400,7 +15400,9 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/phys.c",
     "matching_for": [
-      "GFZE01"
+      "GFZE01",
+      "GFZJ01",
+      "GFZP01"
     ],
     "pool": {
       "...rodata.0": "lbl_1_rodata_6780",
