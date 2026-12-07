@@ -4956,6 +4956,8 @@ next:
     }
 }
 #pragma opt_dead_assignments reset
+#pragma opt_lifetimes reset
+#pragma opt_common_subs reset
 /* fzgx:end fn_1_ED540 */
 
 /* fzgx:begin fn_1_EE3F4 */
@@ -5199,6 +5201,8 @@ void fn_1_EE530(void) {
  }
  }
 }
+#pragma opt_lifetimes reset
+#pragma opt_common_subs reset
 /* fzgx:end fn_1_EE530 */
 
 /* fzgx:begin fn_1_EEB44 noprologue */
@@ -6993,6 +6997,7 @@ s32 fn_1_F0B5C(s32 i, V3 *out) {
     (*(V3 (*)[14])&lbl_1_bss_7C8CE__fzgx_offset_A)[i] = *out;
     return 1;
 }
+#pragma opt_propagation reset
 /* fzgx:end fn_1_F0B5C */
 
 /* fzgx:begin fn_1_F0D10 */

@@ -3148,3 +3148,23 @@ which creates `fn_1_10AF0`'s case-3 literals ahead of case 0's (retail's pool or
 moving the case-3 code into an inline helper changes neither); and `live_camera_up`, a non-const object in `.rodata` (a `const` or
 `static const` vector is copied before the locked-cache stores, 10 lines). `relmerge.py --own` now pairs a named object the merged unit
 defines with the retail name at its address. `symbols.txt` keeps the dtk name `lbl_1_rodata_63C` for `live_camera_up`.
+
+### Collapse preparation: pragma scope, pool literals, the scratch kit (2026-12-07)
+
+- **Pragma scope (lint P1).** 42 REL blocks set an optimizer pragma without resetting it. Per-function units hide a
+  leak; a whole-TU compile spreads it to every later function (`fn_1_11544`'s `fp_contract off` cost `fn_1_11E98` its
+  `fmadds` in `live_camera.c`). `pragma_reset.py --apply` simulates each unit's pragma state in compile order (`reset`
+  pops, `push`/`pop` save and restore), appends the resets and writes an inherited setting at the start of a later
+  block of the same unit (`coli_b.c fn_1_27DE4` inherits `fp_contract off`, 16 sort comparators of
+  `sel_static_disp_c.c` inherited `opt_lifetimes off`). 23 units compared byte-identical in every region they build for.
+  `pragma_prune.py` then removed the 27 setters that changed no unit (all 16 inherited comparator settings among them),
+  and 6 orphan resets went (a no-op per function; whole-TU they would pop a prologue setting).
+  `pilotpoint.c`'s `pop` moved from `fn_14_7E04` into `fn_14_7584`, where its `push` is (one unit, same text).
+- **Pool literals.** `pool_literals.py` replays the `live_camera.c` rewrite from its pre-collapse source
+  (9 reads became `0.75`, `0.8`, `0.05f`, `55.0f`, `0.0f`, as landed; it leaves the `ro->` pointer view for hand work).
+  The retail read form does not distinguish a literal from a named `const` object: GC/1.3.2 loads both by their own
+  address, and in `ghost.c` (54 pool floats) and `sel_static_disp.c` (154) every read has that form. A per-function unit
+  is no test either: its primers put the unit's literals into one anonymous section, which MWCC addresses off one
+  hoisted base (`fn_1_F23E8`: `...rodata.0` in r30), unlike either retail form. Only the whole-TU compile decides.
+- `live_camera_up` is now the name of `.rodata` 0x63C in all three regions (`sync_symbols.py --rename-map`, then
+  `fzgx rename --map` and `rename_regions.py`).

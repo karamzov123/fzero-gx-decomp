@@ -3418,10 +3418,10 @@ void fn_14_7584(void) {
     fn_1_13B328(0x40800000,1);
     fn_1_13D02C();
 }
+#pragma pop
 /* fzgx:end fn_14_7584 */
 
 /* fzgx:begin fn_14_7E04 */
-#pragma pop
 void fn_14_7E04(void) {
     fn_14_2590();
     fn_14_2C80();

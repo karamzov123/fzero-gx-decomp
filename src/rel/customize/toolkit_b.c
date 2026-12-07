@@ -7906,9 +7906,11 @@ void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4) {
   v4++;
  }
 }
+#pragma pool_data reset
 /* fzgx:end fn_3_23A1C */
 
 /* fzgx:begin fn_3_2406C noprologue */
+#pragma pool_data on
 #include "types.h"
 #include "rel/customize/toolkit_render.h"
 
@@ -7921,9 +7923,11 @@ void fn_3_2406C(const struct FontDrawPacket *packet, struct FontVertex *vertices
     fn_80074188((*(s16 (*)[4])&lbl_3_bss_A2460)[0], (*(s16 (*)[4])&lbl_3_bss_A2460)[1],
                 (*(s16 (*)[4])&lbl_3_bss_A2460)[2], (*(s16 (*)[4])&lbl_3_bss_A2460)[3]);
 }
+#pragma pool_data reset
 /* fzgx:end fn_3_2406C */
 
 /* fzgx:begin fn_3_240A4 noprologue */
+#pragma pool_data on
 #include "types.h"
 #include "rel/customize/toolkit_render.h"
 
@@ -7935,9 +7939,11 @@ void fn_3_240A4(const struct FontDrawPacket *packet, struct FontVertex *vertices
     fn_80074188((*(s16 (*)[21])&lbl_3_bss_A248C)[0], (*(s16 (*)[21])&lbl_3_bss_A248C)[1],
                 (*(s16 (*)[21])&lbl_3_bss_A248C)[2], (*(s16 (*)[21])&lbl_3_bss_A248C)[3]);
 }
+#pragma pool_data reset
 /* fzgx:end fn_3_240A4 */
 
 /* fzgx:begin fn_3_240DC noprologue */
+#pragma pool_data on
 #include "types.h"
 #include "rel/customize/toolkit_render.h"
 
@@ -7951,6 +7957,7 @@ void fn_3_240DC(const struct FontDrawPacket *packet, struct FontVertex *vertices
                 (*(s16 (*)[4])&lbl_3_bss_A2460)[3]);
     fn_1_5233C(packet, vertices);
 }
+#pragma pool_data reset
 /* fzgx:end fn_3_240DC */
 
 /* fzgx:begin fn_3_24138 noprologue */
@@ -13639,6 +13646,7 @@ void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected) {
     fn_1_50164(136.0f, 100.0f, 8.0f, 8.0f, &pkt);
     }
 }
+#pragma pool_data reset
 /* fzgx:end fn_3_2B778 */
 
 /* fzgx:begin fn_3_2BFB4 noprologue */
@@ -13731,6 +13739,7 @@ void fn_3_2BFB4(void) {
     }
     fn_1_138120(&loc_60);
 }
+#pragma opt_propagation reset
 /* fzgx:end fn_3_2BFB4 */
 
 /* fzgx:begin fn_3_2C164 noprologue */
@@ -14302,7 +14311,7 @@ void fn_3_2C290(fn_3_2C290_Arg *arg0) {
         fn_1_FCFA4(arg0);
     }
 }
-#pragma opt_dead_assignments reset
+#pragma opt_propagation reset
 /* fzgx:end fn_3_2C290 */
 
 /* fzgx:begin fn_3_2C73C noprologue */
@@ -14543,4 +14552,6 @@ void fn_3_2C73C(u32 arg0, fn_3_2C73C_Obj **ctx, fn_3_2C73C_Vec *a, fn_3_2C73C_Ve
     }
     fn_1_8D1EC(&lbl_3_bss_241E0, fn_3_2C290, ctx);
 }
+#pragma opt_propagation reset
+#pragma opt_lifetimes reset
 /* fzgx:end fn_3_2C73C */

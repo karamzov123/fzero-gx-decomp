@@ -28,7 +28,7 @@ Run from the repository root; dry-run first.
 | `data_strings.py MODULE [--apply]` | merge contiguous REL `.data` import units and restore their string literals |
 | `adopt_pool.py [--apply]` | one-unit TUs keep the private pool/strings/.bss that equal retail; import units and bindings go |
 | `rel_define.py MODULE TU SECTION LO HI [--apply]` | define a one-unit REL TU's extern data in the TU |
-| `sync_symbols.py [--apply] UNIT:SECTION...` | symbol table extents and names follow the objects a TU defines |
+| `sync_symbols.py [--apply] [--rename-map OUT.json] UNIT:SECTION...` | symbol table extents and names follow the objects a TU defines; `--rename-map` collects dtk names the TU's objects replace, for `fzgx rename --map` + `rename_regions.py` |
 | `data_split.py dol/data/U.c SYM... [--apply]` | splits a data-import unit at object boundaries (a unit is aligned to its most aligned object, so a trimmed unit can need splitting first) |
 | `rename_regions.py MAP.json` | after `fzgx rename --map`: restores units.json order and versions and renames in the region symbol files and TU maps |
 | `tu_cut.py SRC OUT FN...` | cuts a source down to some function definitions (declarations and static inlines kept), to split a unit that crosses TUs |
@@ -36,6 +36,15 @@ Run from the repository root; dry-run first.
 | `tu_order.py CAND UNIT` | the function order a candidate emits, against retail's (tu_regions.py compares by name only) |
 | `s2cw.py dol/NAME.s ...` | drafts CodeWarrior `asm` functions (`nofralloc`, real names and scope from symbols.txt, in-function `.sym` labels as `entry`, mfspr/mtspr numbers decoded from the instruction word, small-data operands as `la rD, sym(r13)` / `sym`) from standalone `.s` units, for mixed C/asm TUs; give real prototypes, declare small-data objects with their size (an unsized extern gets an ADDR16 relocation, not SDA21), compare with `tu_regions.py`, register the spans in `config/original_assembly.json` |
 | `pool_merge.py CAND UNIT --from A,B` | the `pool` map for a candidate that merges pool-mapped units: literals matched by section and bytes; a value two old units map to different retail symbols means two TUs |
+| `pragma_reset.py [--apply] [FILE...]` | every block resets the optimizer pragmas it sets; a later block of the same unit that inherited a leaked setting states it; orphan resets go (unitcmp checks every changed unit); lint rule P1 keeps it so |
+| `pool_literals.py FILE [--tu TU] [--range LO-HI] [--apply]` | before a collapse: reads of the TU's own `.rodata` floats (`lbl_N_rodata_X`, `X[k]`) become their retail literals; prints what it left (address-of, stores, pointer views). Literal vs named `const` object is decided only by the whole-TU compile (`tu_fndiff.py`, `rodata_cmp.py`) |
+| `tu_draft.py TU OUT.c` | reconciles every block against everything before it (`declfix`, no cast views): a whole-TU draft |
+| `tu_dedup.py FILE` | drops top-level declarations repeated from the prologue, its headers or earlier blocks (`HOIST=a.h,b.h` adds includes first) |
+| `tu_compile.py TU OUTDIR` | compiles the TU's blocks as one file (`SRC=DRAFT.c` for a draft); lists the distinct errors |
+| `tu_where.py DRAFT.c TU LINE...` | maps `OUTDIR/m.c` line numbers back to blocks |
+| `tu_fndiff.py TU DRAFT OUTDIR [FN...] [--relocs]` | compiles a draft whole and diffs each function against the current unit objects (relocation names ignored); rebuild first so the objects are current |
+| `rodata_cmp.py OBJ RETAIL_OBJ` | word diff of `.rodata` (pool layout) against the retail split object |
+| `pool_use.py BASE_HEX OBJ...` | which functions read each pool offset; an offset nobody reads is a literal of code the retail link stripped (place it with a `strip_allow.txt` stub) |
 | `gate.sh` | GFZP01/GFZJ01/GFZE01 builds + lint |
 
 Helpers: `apply_pooled_all.py` (ELF/relocation parsing), `apply_smart_dol_mm.py` (C file merge

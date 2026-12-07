@@ -1689,6 +1689,7 @@ void fn_1_14E5E4(void *arg0, s16 arg1, f32 arg2) {
     drawKinds(arg0, a, b, arg1, 1, arg2);
     lbl_8006DC20();
 }
+#pragma opt_lifetimes reset
 /* fzgx:end fn_1_14E5E4 */
 
 /* fzgx:begin fn_1_14E8A4 noprologue */

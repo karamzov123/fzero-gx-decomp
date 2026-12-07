@@ -3267,10 +3267,10 @@ void fn_1_146550(s32 mode, const fn_1_146550_Row *row) {
     packet.z = 50.0f;
     fn_1_4F734(&packet);
 }
+#pragma opt_lifetimes reset
 /* fzgx:end fn_1_146550 */
 
 /* fzgx:begin fn_1_146B5C */
-#pragma opt_lifetimes reset
 
 void fn_1_146B5C(s32 unused, u8 *arg1) {
     s32 c;

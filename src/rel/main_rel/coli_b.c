@@ -6687,6 +6687,7 @@ f32 fn_1_278B8(u8 *arg0, HoverCorner *arg1, f32 arg2) {
     *(f32 *)((u8 *)arg0 + 164) = v37 - (f32)(0.125f * arg2);
     return v37;
 }
+#pragma fp_contract reset
 /* fzgx:end fn_1_278B8 */
 
 /* fzgx:begin fn_1_27DE4 */
@@ -6700,7 +6701,6 @@ void fn_1_27DE4(CollisionObject_278B8 *obj)
 }
 #undef GAME_MAIN_REL_CAMERA_TYPES_H
 #undef GAME_VEC3_H
-#pragma fp_contract reset
 /* fzgx:end fn_1_27DE4 */
 
 /* fzgx:begin fn_1_27E34 */

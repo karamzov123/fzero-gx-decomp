@@ -3166,6 +3166,7 @@ void fn_1_7ACDC(u32 course)
     fzgx_pool_native_lbl_1_data_1DCF0_control.view.busy = 0;
 }
 #pragma opt_common_subs reset
+#pragma opt_propagation reset
 /* fzgx:end fn_1_7ACDC */
 
 /* fzgx:begin fn_1_7B054 noprologue */

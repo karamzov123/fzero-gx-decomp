@@ -110,4 +110,5 @@ void fn_1_9A958(int index, int flag) {
         }
     }
 }
+#pragma opt_propagation reset
 /* fzgx:end fn_1_9A958 */

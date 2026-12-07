@@ -278,6 +278,7 @@ void fn_1_11544(LiveCam *cam) {
     fn_1_15578(cam->unk_1c, &sp_24, &sp_10, &sp_18, 0x40005, &sp_14, 1, 0, 0, 0);
     lbl_8006DB30();
 }
+#pragma fp_contract reset
 
 
 /* fzgx:end fn_1_11544 */
@@ -336,7 +337,7 @@ extern void lbl_8006DD14(void *, void *);
 extern void lbl_8006DC6C(void *);
 extern void lbl_8006E1B0(Cam11E98Vec *, Cam11E98Vec *);
 extern u32 lbl_801A63C0;
-extern Cam11E98Vec lbl_1_rodata_63C;
+extern Cam11E98Vec live_camera_up;
 
 static inline f32 fn_1_11E98_dist2(Cam11E98Vec *a, Cam11E98Vec *b) {
     f32 x = a->x;
@@ -399,7 +400,7 @@ void fn_1_11E98(Cam11E98 *cam) {
     fn_1_862D4(lbl_1_bss_17F8, &point);
     lbl_8006DC6C(mtx);
     mathutil_mtxA_set_translate((Vec3 *)&point);
-    up = lbl_1_rodata_63C;
+    up = live_camera_up;
     lbl_8006E1B0(&up, &cam->pos);
     cam->unk_4C = target;
 }
@@ -1354,4 +1355,5 @@ mode_done:
         *(f32 *)(p_lbl_1_rodata_4E0 + 0x14), *(f32 *)(p_lbl_1_rodata_4E0 + 0x14));
     fn_1_54DCC(arg0->unk_15C);
 }
+#pragma opt_propagation reset
 /* fzgx:end fn_1_EE44 */

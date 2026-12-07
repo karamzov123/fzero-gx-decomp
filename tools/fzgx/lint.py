@@ -8,6 +8,9 @@ Rules (docs/CODING_RULES.md):
   A3  assembly bodies require reviewed, span-specific original-assembly evidence
   S1  no `goto` without a justification comment on the same or previous line
   S2  no `volatile` / codegen-only `union` without a justification comment
+  P1  a TU block (`fzgx:begin`..`fzgx:end`) must reset every optimizer pragma it sets: a leaked
+      setting steers every later block once the TU compiles as one unit
+      (tools/consolidate/pragma_reset.py --apply FILE fixes it without changing any object)
 A line may opt out with `// fzgx-allow: <rule> <reason>`.
 """
 
@@ -41,6 +44,38 @@ def allocator_scaffolding(source: str) -> bool:
                for line in source.splitlines())
 
 
+BLOCK_RE = re.compile(r"^/\* fzgx:begin (\w+)[^\n]*\*/[ \t]*$(.*?)^/\* fzgx:end \1 \*/", re.M | re.S)
+PRAGMA_RE = re.compile(r"^[ \t]*#pragma[ \t]+(\w+)(?:[ \t]+(\S+))?", re.M)
+PRAGMA_STATELESS = {"section", "once", "pack", "options", "mark", "warning"}
+
+
+def pragma_leaks(text: str) -> List[Tuple[int, str]]:
+    """(line, message) for each block that leaves an optimizer pragma set; `push` saves the
+    whole state and `pop` restores it."""
+    out: List[Tuple[int, str]] = []
+    for b in BLOCK_RE.finditer(text):
+        stack: dict = {}
+        saved: list = []
+        for k, v in PRAGMA_RE.findall(b.group(2)):
+            if k in PRAGMA_STATELESS:
+                continue
+            if k == "push":
+                saved.append({x: list(y) for x, y in stack.items()})
+            elif k == "pop":
+                if saved:
+                    stack = saved.pop()
+            elif v == "reset":
+                if stack.get(k):
+                    stack[k].pop()
+            elif v:
+                stack.setdefault(k, []).append(v)
+        left = sorted(k for k, vs in stack.items() if vs)
+        if left:
+            line = text.count("\n", 0, b.end(2)) + 1
+            out.append((line, f"block {b.group(1)} leaves #pragma {', '.join(left)} set; add a reset"))
+    return out
+
+
 def lint_file(path: Path) -> List[Tuple[str, int, str]]:
     if _rel(path) in EXEMPT:
         return []
@@ -49,6 +84,8 @@ def lint_file(path: Path) -> List[Tuple[str, int, str]]:
     lines = text.splitlines()
     if path.suffix == '.c':
         findings.extend(original_assembly.findings(path, text))
+        if "fzgx:begin" in text:
+            findings.extend(("P1", line, msg) for line, msg in pragma_leaks(text))
     for i, line in enumerate(lines, 1):
         code = line.split("//", 1)[0]
         allow = {r for m in ALLOW_RE.finditer(line) for r in m.group(1).split(",")}  # every allow comment on the line

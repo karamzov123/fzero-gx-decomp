@@ -961,7 +961,7 @@ extern void fn_1_8645C(int index, void *arg);
 extern void lbl_8006DBAC(void *);
 extern void fn_8006FA24(void *, void *, void *, f32);
 extern void lbl_8006E1F0(f32 *, f32, f32, f32);
-extern Cam11E98Vec lbl_1_rodata_63C;
+extern Cam11E98Vec live_camera_up;
 extern void fn_8006ED0C(Vec3 *arg0, Vec3 *arg1, s16 *arg2);
 extern void mathutil_mtxA_rotate_y(s16);
 extern void mathutil_mtxA_rotate_x(s16);

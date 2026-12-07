@@ -6183,6 +6183,7 @@ void fn_8_BD08(void) {
     }
     bss->unk_20++;
 }
+#pragma opt_propagation reset
 /* fzgx:end fn_8_BD08 */
 
 /* fzgx:begin fn_8_C038 */
@@ -6824,5 +6825,7 @@ fn_1_56000(1,3,1);
 }
 }
 }
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
 /* fzgx:end fn_8_CC4C */
 

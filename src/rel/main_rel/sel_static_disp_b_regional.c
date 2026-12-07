@@ -2093,6 +2093,7 @@ void fn_1_147508(s32 mode, fn_1_147508_Entry *entry) {
         fn_1_4A0D8(fn_1_14FEAC(entry->unk_37, entry->unk_38, entry->unk_39, buf, 0));
     }
 }
+#pragma opt_propagation reset
 /* fzgx:end fn_1_147508 */
 
 /* fzgx:begin fn_1_148444 noprologue */

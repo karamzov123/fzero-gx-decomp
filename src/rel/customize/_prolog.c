@@ -797,6 +797,9 @@ void fn_3_CB4(char *name) {
     fn_1_4AEC0(0);
     fn_1_4AEB4(pool->values[0x44 / 4]);
 }
+#pragma opt_lifetimes reset
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
 /* fzgx:end fn_3_CB4 */
 
 /* fzgx:begin fn_3_E64 */
@@ -4242,6 +4245,7 @@ s32 fn_3_5070(void) {
     }
     return result;
 }
+#pragma pool_data reset
 /* fzgx:end fn_3_5070 */
 
 /* fzgx:begin fn_3_5500 */

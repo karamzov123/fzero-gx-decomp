@@ -3614,12 +3614,12 @@ void fn_16_1038(void) {
         fn_1_A1964((u8)state2.p->unk_C);
     }
 }
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
 /* fzgx:end fn_16_1038 */
 
 /* fzgx:begin fn_16_14D4 noprologue */
 #include "rel/profile/profile_modes.h"
-#pragma opt_common_subs reset
-#pragma opt_propagation reset
 #include "types.h"
 #include "rel/profile/profile_modes.h"
 #include "rel/profile/profile_state.h"
@@ -3853,7 +3853,6 @@ extern void fn_1_48140(int);
 extern void fn_1_80F1C(s32, void *);
 
 /* WARNING: compiler-diff device, not original code: 0 diff lines without it for fn_16_18CC itself (remeasured in the merged unit); it stays on because fn_16_1A24 (20 diff lines) and fn_16_1D18 (114) compile under it until fn_16_1F1C resets it */
-#pragma opt_propagation off
 void fn_16_18CC(void) {
     struct fn_16_18CC_Entry *p;
     /* WARNING: compiler-diff device, not original code: one-field carrier; plain s32 i gives 16 diff lines (callee-saved order), no declaration order of i/idx matches (72 tried) */
@@ -3905,6 +3904,7 @@ void fn_16_18CC(void) {
 /* fzgx:end fn_16_18CC */
 
 /* fzgx:begin fn_16_1A24 noprologue */
+#pragma opt_propagation off
 #include "rel/profile/profile_state.h"
 /* --- rel/profile/fn_16_1A24.c --- */
 typedef struct Sig_fn_1_95120_Fn195120Data Sig_fn_1_95120_Fn195120Data;
@@ -4001,11 +4001,13 @@ s32 fn_16_1A24(void) {
     }
     return 0;
 }
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
 /* fzgx:end fn_16_1A24 */
 
 /* fzgx:begin fn_16_1D18 noprologue */
+#pragma opt_propagation off
 #include "rel/profile/profile_modes.h"
-#pragma opt_common_subs reset
 
 /* --- rel/profile/fn_16_1D18.c --- */
 struct Entry {
@@ -4074,11 +4076,11 @@ lbl_1_bss_8B614.unk_52u=0;
 lbl_1_bss_8B614.unk_54u=15;
 lbl_1_bss_8B614.unk_2C=0;
 }
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
 /* fzgx:end fn_16_1D18 */
 
 /* fzgx:begin fn_16_1F1C noprologue */
-#pragma opt_propagation reset
-#pragma opt_common_subs reset
 /* --- rel/profile/fn_16_1F1C.c --- */
 
 extern s16 lbl_1_bss_96A;
@@ -4224,10 +4226,10 @@ s32 fn_16_20F4(void) {
     }
     return 0;
 }
+#pragma opt_propagation reset
 /* fzgx:end fn_16_20F4 */
 
 /* fzgx:begin fn_16_2328 noprologue */
-#pragma opt_propagation reset
 
 
 /* --- rel/profile/fn_16_2328.c --- */
@@ -4292,7 +4294,6 @@ void fn_16_23A8(void) {
 /* fzgx:end fn_16_23A8 */
 
 /* fzgx:begin fn_16_24A4 noprologue */
-#pragma opt_common_subs reset
 
 
 /* --- rel/profile/fn_16_24A4.c --- */

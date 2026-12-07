@@ -1273,4 +1273,5 @@ fail:
         return result + off;
     }
 }
+#pragma opt_propagation reset
 /* fzgx:end fn_1_EB0D8 */

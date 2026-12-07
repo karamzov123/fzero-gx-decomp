@@ -4640,7 +4640,6 @@ void fn_1_E3C38(PhysObj *objs, s16 count) {
         lbl_8006DB74(obj->unk_C4);
     }
 }
-#pragma inline_max_size reset
 /* fzgx:end fn_1_E3C38 */
 
 /* fzgx:begin fn_1_E49D4 noprologue */
@@ -6105,7 +6104,6 @@ void fn_1_E5CC4(PhysObj *objs, s16 count) {
         lbl_8006DB74(q->unk_C4);
     }
 }
-#pragma inline_max_size reset
 #pragma opt_propagation reset
 /* fzgx:end fn_1_E5CC4 */
 

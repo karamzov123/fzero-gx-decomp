@@ -2344,7 +2344,6 @@ void fn_1_14B1FC(void) {
         fn_1_A2D84(0xA9010400);
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_14B1FC */
 
 /* fzgx:begin fn_1_14B4FC noprologue */
@@ -5566,6 +5565,7 @@ void fn_1_14E5E4(void *arg0, s16 arg1, f32 arg2) {
     drawKinds(arg0, a, b, arg1, 1, arg2);
     lbl_8006DC20();
 }
+#pragma opt_lifetimes reset
 /* fzgx:end fn_1_14E5E4 */
 
 /* fzgx:begin fn_1_14E8A4 */
@@ -5888,6 +5888,7 @@ char *fn_1_14EEC4(s16 index, char *obj, s16 subindex) {
 /* fzgx:end fn_1_14EEC4 */
 
 /* fzgx:begin fn_1_14EF40 */
+#pragma opt_lifetimes off
 typedef struct {
     u8 pad[4];
     f32 value;
@@ -5906,6 +5907,7 @@ s16 fn_1_14EF40(void *arg0, void *arg1, void *arg2) {
     fn_1_14E9E4( (int)(arg2), (Fn1_14EF40Value *)(&value));
     return (accum + value.value);
 }
+#pragma opt_lifetimes reset
 /* fzgx:end fn_1_14EF40 */
 
 /* fzgx:begin fn_1_14F014 */
