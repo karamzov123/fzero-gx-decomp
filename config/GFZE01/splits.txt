@@ -263,7 +263,7 @@ dol/trk/msg.c:
 
 dol/adx/sj_rbf.c:
 	.text       start:0x80057D88 end:0x8005870C align:4
-	.rodata     start:0x80092330 end:0x80092340 align:4
+	.rodata     start:0x80092330 end:0x80092350 align:4
 
 dol/SJ_SearchTag.c:
 	.text       start:0x800587A8 end:0x80058A20 align:4
@@ -299,6 +299,7 @@ dol/__DVDPrintFatalMessage.c:
 
 dol/adx/adx_bsc.c:
 	.text       start:0x80044E7C end:0x80045FEC align:4
+	.rodata     start:0x800900A0 end:0x80090928 align:32
 	.bss        start:0x8017A288 end:0x8017B020 align:4
 
 dol/axfx/reverb_hi.c:
@@ -1106,6 +1107,7 @@ dol/adx/adx_bau.c:
 
 dol/adx/svm.c:
 	.text       start:0x80058A40 end:0x80059BAC
+	.rodata     start:0x80092350 end:0x800924F8 align:4
 	.bss        start:0x8018FEB0 end:0x80190178 align:4
 
 
@@ -1266,8 +1268,6 @@ dol/adx/adx_dcd5.c:
 
 
 
-dol/data/lbl_800900A0.c:
-	.rodata     start:0x800900A0 end:0x80090928 align:32
 
 
 dol/data/lbl_801A6D30.c:
@@ -1379,8 +1379,6 @@ dol/data/lbl_80090A20.c:
 dol/data/lbl_80090A28.c:
 	.rodata     start:0x80090A28 end:0x80090A58 align:8
 
-dol/data/lbl_80092340.c:
-	.rodata     start:0x80092340 end:0x800924F8 align:32
 
 dol/data/lbl_80094E80.c:
 	.rodata     start:0x80094E80 end:0x80094ED8 align:32
