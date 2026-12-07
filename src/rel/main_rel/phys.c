@@ -6252,7 +6252,7 @@ static u8 fzgx_pool_native_lbl_1_data_3DC98_s66c[0x10] = {0x25, 0x33, 0x73, 0x3A
 #pragma opt_common_subs off
 void fn_1_E7524(PhysDebugObj *obj) {
     f32 fzgx_live;
-    PhysDebugState *state = (PhysDebugState *)((PhysDebugState *)&lbl_1_bss_7AE88);
+    PhysDebugState *state = (PhysDebugState *)&lbl_1_bss_7AE88;
     PhysDebugPool *pool = (PhysDebugPool *)&lbl_1_rodata_6780;
     PhysDebugWords words;
     u32 color0;
@@ -7175,7 +7175,6 @@ typedef struct {
 } E87FCObj;
 
 void fn_1_E87FC(E87FCObj *obj) {
-    u8 *entry;
     s16 i;
     u8 work[0x30];
 
@@ -7184,14 +7183,12 @@ void fn_1_E87FC(E87FCObj *obj) {
     fn_800745A4(obj->unk_10, 0, 0, obj->unk_14, 0, 0x7d);
     fn_80073778(lbl_1_bss_7AEB8.block.unk_270, obj->unk_18);
     i = 0;
-    entry = (u8 *)&lbl_1_bss_7AEB8;
     while (i < lbl_1_bss_7AEB8.block.count) {
         fn_80015C1C(work, lbl_1_bss_7AEB8.block.unk_1E8, lbl_1_bss_7AEB8.block.unk_1EC,
                     lbl_1_bss_7AEB8.block.unk_1F0, lbl_1_bss_7AEB8.block.unk_1F4, lbl_1_bss_7AEB8.block.unk_1F8,
                     lbl_1_bss_7AEB8.block.unk_1FC, lbl_1_bss_7AEB8.block.unk_200, lbl_1_bss_7AEB8.block.unk_204, lbl_1_bss_7AEB8.block.unk_208);
-        lbl_8006DFFC(work, entry + 4, work);
+        lbl_8006DFFC(work, lbl_1_bss_7AEB8.block.mtx[i], work);
         GXLoadTexMtxImm(work, obj->unk_14, 0);
-        entry += 0x30;
         i++;
     }
 
