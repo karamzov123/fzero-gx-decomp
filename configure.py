@@ -398,7 +398,8 @@ def _split_symbols(path: Path) -> Dict[str, Tuple[str, int, int]]:
         m = re.match(r"(\S+) = (\.\w+):0x([0-9A-Fa-f]+);", line)
         if m:
             size = re.search(r"\btype:function size:0x([0-9A-Fa-f]+)\b", line[m.end():])
-            out[m.group(1)] = (m.group(2), int(m.group(3), 16), int(size[1], 16) if size else 0)
+            # MWCC local names (@stringBase0, @1) repeat across objects: the first one names the symbol
+            out.setdefault(m.group(1), (m.group(2), int(m.group(3), 16), int(size[1], 16) if size else 0))
     return out
 
 

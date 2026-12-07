@@ -48,10 +48,10 @@ struct SVMServerCallback lbl_8018FFB8[8][6];
 int lbl_80190138[8];
 int lbl_80190158[8];
 
-const char *const lbl_80092350__fzgx_offset_30 = "\nSVM/GC Ver.1.51 Build:May  9 2003 17:10:11\n";
+const char *const lbl_80092380 = "\nSVM/GC Ver.1.51 Build:May  9 2003 17:10:11\n";
 static const char lbl_80092384[] = "2103102:SVM:svm_unlock:lock type miss match.(type org=%d, type now=%d)";
-static const char lbl_80092384__fzgx_offset_48[] = "1071301:SVM_ExecSvrFuncId:illegal id";
-static const char lbl_80092384__fzgx_offset_70[] = "1071302:SVM_ExecSvrFuncId:illegal svtype";
+static const char lbl_800923CC[] = "1071301:SVM_ExecSvrFuncId:illegal id";
+static const char lbl_800923F4[] = "1071302:SVM_ExecSvrFuncId:illegal svtype";
 extern void SVM_CallErr(const char *message, ...);
 extern void *memset(void *destination, int value, unsigned long size);
 extern char *strncpy(char *destination, const char *source, unsigned long size);
@@ -79,8 +79,8 @@ static void fzgx_bss_layout(void) {
     s = *(u8 *)&lbl_80190138;
     s = *(u8 *)&lbl_80190158;
     s = *(u8 *)&lbl_80092384;
-    s = *(u8 *)&lbl_80092384__fzgx_offset_48;
-    s = *(u8 *)&lbl_80092384__fzgx_offset_70;
+    s = *(u8 *)&lbl_800923CC;
+    s = *(u8 *)&lbl_800923F4;
 }
 #pragma section code_type ".text"
 
