@@ -24,7 +24,7 @@ void fn_8005A648(void);
 
 // Hardware or OS state can change asynchronously.
 const char *const volatile lbl_800927BC = "\nAXRNA Ver.1.02 Build:May  9 2003 17:10:58\n";
-static const char *const lbl_800927C4__fzgx_offset_4[] = {
+static const char *const lbl_800927C8[] = {
     "OFF",
     "ON ",
 };
