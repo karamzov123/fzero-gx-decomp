@@ -8195,9 +8195,7 @@
     "module": "main",
     "source": "dol/data/lbl_80095030.c",
     "symbols": [
-      "lbl_80095030",
-      "lbl_800953A0",
-      "lbl_800953CC"
+      "lbl_80095030"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -11710,11 +11708,7 @@
       "-inline",
       "auto,deferred"
     ],
-    "collapsed": true,
-    "pool": {
-      "@19": "lbl_800953CC",
-      "@4": "lbl_800953A0"
-    }
+    "collapsed": true
   },
   {
     "module": "main",

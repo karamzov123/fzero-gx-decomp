@@ -25,15 +25,3 @@ __declspec(section ".rodata") const char lbl_80095030[880] __attribute__((aligne
     "oo large\000Read-only file system\000Signal error\000Illegal seek\000No such process\000Unknown "
     "error\000Cross-device link\000Unknown Error (%d)\000\000\000";
 #pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const u32 lbl_800953A0[11] __attribute__((aligned(8))) = {
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U
-};
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const u32 lbl_800953CC[3] __attribute__((aligned(4))) = {
-    0x494E4649U, 0x4E495459U, 0x00000000U
-};
-#pragma explicit_zero_data reset

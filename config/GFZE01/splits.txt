@@ -984,6 +984,7 @@ dol/sasnd/sasnd_core.c:
 
 dol/runtime/strtold.c:
 	.text       start:0x80083E84 end:0x80084F1C align:4
+	.rodata     start:0x800953A0 end:0x800953D8 align:8
 	.sdata2     start:0x801A74F0 end:0x801A7508 align:8
 
 dol/runtime/GCN_Mem_Alloc.c:
@@ -1546,7 +1547,7 @@ dol/data/lbl_800922F0.c:
 	.rodata     start:0x800922F0 end:0x80092330 align:16
 
 dol/data/lbl_80095030.c:
-	.rodata     start:0x80095030 end:0x800953D8 align:8
+	.rodata     start:0x80095030 end:0x800953A0 align:8
 
 dol/data/lbl_80095408.c:
 	.rodata     start:0x80095408 end:0x80095648 align:8
