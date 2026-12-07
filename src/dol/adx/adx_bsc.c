@@ -80,7 +80,7 @@ s16 lbl_8017A296;
 s16 lbl_8017A298;
 
 const char lbl_800900A0[] = "\nSKG/GC Ver.0.63 Build:May  9 2003 17:11:05\n";
-const s16 lbl_800900A0__fzgx_offset_30[1024] = {
+const s16 lbl_800900D0[1024] = {
     0x401B, 0x4021, 0x4025, 0x402B, 0x4031, 0x403F, 0x4043, 0x4045,
     0x405D, 0x4061, 0x4067, 0x406D, 0x4087, 0x4091, 0x40A3, 0x40A9,
     0x40B1, 0x40B7, 0x40BD, 0x40DB, 0x40DF, 0x40EB, 0x40F7, 0x40F9,
@@ -210,10 +210,10 @@ const s16 lbl_800900A0__fzgx_offset_30[1024] = {
     0x6779, 0x6781, 0x6785, 0x6791, 0x67AB, 0x67BD, 0x67C1, 0x67CD,
     0x67DF, 0x67E5, 0x6803, 0x6809, 0x6811, 0x6817, 0x682D, 0x6839
 };
-const char lbl_800900A0__fzgx_offset_830[] = "%08X";
-const char lbl_800900A0__fzgx_offset_838[] = "E1060101 ADXB_DecodeHeaderAdx: ";
-const char lbl_800900A0__fzgx_offset_858[] = "can't play AHX data by this handle";
-const char lbl_800900A0__fzgx_offset_87C[] = "CRI-MW";
+const char lbl_800908D0[] = "%08X";
+const char lbl_800908D8[] = "E1060101 ADXB_DecodeHeaderAdx: ";
+const char lbl_800908F8[] = "can't play AHX data by this handle";
+const char lbl_8009091C[] = "CRI-MW";
 
 AdxBasicDecoderExt lbl_8017A29C[16];
 
@@ -278,11 +278,11 @@ static void fzgx_bss_layout(void) {
     s = *(u8 *)&lbl_8017A298;
     s = *(u8 *)lbl_8017A29C;
     s = *lbl_800900A0;
-    s = *(u8 *)lbl_800900A0__fzgx_offset_30;
-    s = *lbl_800900A0__fzgx_offset_830;
-    s = *lbl_800900A0__fzgx_offset_838;
-    s = *lbl_800900A0__fzgx_offset_858;
-    s = *lbl_800900A0__fzgx_offset_87C;
+    s = *(u8 *)lbl_800900D0;
+    s = *lbl_800908D0;
+    s = *lbl_800908D8;
+    s = *lbl_800908F8;
+    s = *lbl_8009091C;
 }
 #pragma section code_type ".text"
 
@@ -613,7 +613,7 @@ s32 fn_800455B8(AdxBasicDecoderExt *arg0, u16 *arg1, s32 arg2) {
     return -1;
 }
 
-#define ADXB_SKG_MIX(k, c) (lbl_800900A0__fzgx_offset_30[((k) * lbl_800900A0__fzgx_offset_30[0x80 + (c)]) % 1024])
+#define ADXB_SKG_MIX(k, c) (lbl_800900D0[((k) * lbl_800900D0[0x80 + (c)]) % 1024])
 
 static inline void adxb_InitKeyGenerator(void) {
     lbl_8017A288++;
@@ -626,24 +626,24 @@ static inline s32 adxb_MakeEncryptionKey(s32 sample_count, s16 *state, s16 *mult
     s16 multiplier_key;
     s32 i;
 
-    sprintf(key_text, lbl_800900A0__fzgx_offset_830, sample_count);
+    sprintf(key_text, lbl_800908D0, sample_count);
     if (lbl_8017A288 == 0) {
         adxb_InitKeyGenerator();
     }
     *state = 0;
     *multiplier = 0;
     *increment = 0;
-    key = lbl_800900A0__fzgx_offset_30[0x100];
+    key = lbl_800900D0[0x100];
     for (i = 0; i < 8; i++) {
         key = ADXB_SKG_MIX(key, key_text[i]);
     }
     state_key = key;
-    key = lbl_800900A0__fzgx_offset_30[0x200];
+    key = lbl_800900D0[0x200];
     for (i = 0; i < 8; i++) {
         key = ADXB_SKG_MIX(key, key_text[i]);
     }
     multiplier_key = key;
-    key = lbl_800900A0__fzgx_offset_30[0x300];
+    key = lbl_800900D0[0x300];
     *state = state_key;
     *multiplier = multiplier_key;
     for (i = 0; i < 8; i++) {
@@ -699,7 +699,7 @@ s32 fn_800456A0(AdxBasicDecoderExt *decoder, s8 *input, s32 length) {
     }
     if (base->encoding > 4) {
         if (decoder->ahx_decoder == 0) {
-            fn_80047464(lbl_800900A0__fzgx_offset_838, lbl_800900A0__fzgx_offset_858);
+            fn_80047464(lbl_800908D8, lbl_800908F8);
             return -1;
         }
         base->bits_per_sample = 8;
