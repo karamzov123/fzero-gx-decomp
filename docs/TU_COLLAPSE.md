@@ -3121,3 +3121,30 @@ Marked devices (6): four layout stubs that the link strips (`strip_allow.txt`: `
 and 0x200), `fn_17_3E08`'s pool reads through a pointer (literals colour `row_x`/`row_z` f2/f3 against retail's f3/f2, also in the old per-function
 unit; no spelling, order, type or pragma moves them), and `lbl_17_rodata_1B8`, a non-const object in `.rodata` (a `const` definition goes to `.data`
 under GC/2.5 or swaps the copy's registers).
+
+### `live_camera.c` builds whole and owns its data (2026-12-07)
+
+`live_camera.c` (`.text` 0xDA34..0x1304C, 37 functions) is one unit (`rel/main_rel/live_camera/fn_1_103B0.c`, GC/1.3.2) matching in GFZE01;
+the 6 units that also matched Japan/PAL stay in `live_camera_regional_2.c`. The unit defines `.rodata` 0x4E0..0x6B0 (the TU's literal pool),
+`.data` 0x43B8..0x5180 and `.bss` 0x1148..0x1800 itself: no pool map, no primer. Retired: 10 code units (8 pool-mapped), the data units
+`lbl_1_rodata_4E0`, `lbl_1_bss_17D0`, `lbl_1_bss_17F0`, `lbl_1_bss_17F8` and their 28 import records, every `.fzgxpool` primer and layout
+object of the file and its `noprologue` flags (the regional copies keep theirs). The prologue no longer includes the generated `rel/main_rel/live_camera.h` (it described the
+TU's own objects from outside, with a stale `lbl_1_bss_17D0` layout); it keeps that header's types and the externs of other TUs' objects.
+
+What decided it:
+
+- **The pool is literals.** Reads of the pool's own symbols (`lbl_1_rodata_580`, `lbl_1_rodata_4F4[0]`, `ro->unk_B8` through a pointer to
+  the pool) become the literals they hold; only then does the compiler lay the pool out itself.
+- **Section-base views become the objects.** `fn_1_FA84` and `fn_1_12620` read `.data`/`.bss` through a base pointer plus offset; written
+  against the named objects they match (MWCC addresses a TU's objects off one base by itself). `.bss` 0x17E8/0x17EC are objects of their own
+  (retail addresses them off the section base, not as fields of `lbl_1_bss_17D0`); 0x17B8 is signed (`cmpw`).
+- **Scope a function's pragma.** `fn_1_11544`'s `fp_contract off` device had no reset; in the whole file it turned contraction off for
+  every later function (`fn_1_11E98` lost its `fmadds`).
+- `fn_1_FB50` keeps retail's `value * 0.8` operand order only with the constant in a variable (a literal operand goes first).
+
+Marked devices (4): `live_camera_layout_rodata_130` and `_1c8`, stubs the link strips (`strip_allow.txt`) that place literals of code the
+retail link removed (0x130..0x14F: 17.0, -1.0, 0.4f, 0.4; 0x1C8: 0.03; read by no function in the USA build); `live_camera_layout_rodata_cc`,
+which creates `fn_1_10AF0`'s case-3 literals ahead of case 0's (retail's pool order; swapping the cases fixes the pool but not the code, and
+moving the case-3 code into an inline helper changes neither); and `live_camera_up`, a non-const object in `.rodata` (a `const` or
+`static const` vector is copied before the locked-cache stores, 10 lines). `relmerge.py --own` now pairs a named object the merged unit
+defines with the retail name at its address. `symbols.txt` keeps the dtk name `lbl_1_rodata_63C` for `live_camera_up`.

@@ -89,6 +89,11 @@ def attempt(us, names, tf, mv, cf):
                 if s1.startswith('@') and s2.startswith('@') and a1 == a2 and s1 in new_defs and s2 in old_defs:
                     if new_defs[s1] == old_defs[s2]:
                         continue
+                # --own: a named object the merged unit defines in a data section takes over the retail (dtk)
+                # name at that address; one consistent pairing per name (the link hash checks the address)
+                if '--own' in sys.argv and s1 in new_defs and s2 not in new_defs and a1 == a2 \
+                        and new_defs[s1][0] in ('.rodata', '.data', '.bss', '.sdata', '.sdata2', '.sbss'):
+                    if pool.setdefault(s1, s2) == s2: continue
                 if not (s1.startswith('@') or s1.startswith('...') or '__fzgx_offset_' in s1 or s1.startswith('fzgx_')): bad.append((f, off, s1, s2)); continue
                 delta = a2 - a1
                 tgt = s2 if delta == 0 else f'{s2}+0x{delta:X}' if delta > 0 else None

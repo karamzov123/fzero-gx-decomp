@@ -92,3 +92,7 @@ unit_sign  # phys.c, inlined in fn_1_DEDC4; defined first because retail pools i
 phys_dir_tiny  # phys.c, inlined at the direction-vector draws of DCFA4 and DD4DC; defined first because retail pools the 2^-23 double there
 phys_dir_scale  # phys.c, inlined at the same draws; retail pools 0.0f and 5.0f here
 phys_draw_color  # phys.c, inlined in DCFA4; retail pools 1.0f here, before the color table
+# Layout stubs of live_camera.c (marked compiler-diff devices): their code is stripped, their literals fix the retail .rodata order.
+live_camera_layout_rodata_cc   # live_camera.c, fn_1_10AF0 case-3 literals at .rodata 0xCC..0xF7
+live_camera_layout_rodata_130  # live_camera.c, removed-code literals at .rodata 0x130..0x14F
+live_camera_layout_rodata_1c8  # live_camera.c, removed-code literal at .rodata 0x1C8
