@@ -157,7 +157,7 @@ void fn_80046F7C(u32 value);
 
 extern unsigned long strlen(const char *string);
 extern char *strncat(char *destination, const char *source, unsigned long size);
-extern signed char lbl_8017B038[32];
+signed char lbl_8017B038[288];
 
 static inline void adxerr_itoa(int value, signed char* string, int length)
 {

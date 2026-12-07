@@ -2,6 +2,8 @@
 #include "ppc_intrinsics.h"
 #pragma use_lmw_stmw on
 
+SndTrack lbl_80192D68[16];
+
 extern f64 fn_80088578(f64 x);
 extern f64 fn_80088598(f64, f64);
 extern void fn_8005FBDC(u8 value);

@@ -20,7 +20,7 @@ UNITS, IMPORTS = 'config/GFZE01/units.json', 'state/dataimports/GFZE01.json'
 ORDER = ['.text', '.ctors', '.dtors', '.rodata', '.data', '.bss']
 BLOCK = re.compile(r'#pragma explicit_zero_data on\n__declspec\(section "[^"]+"\) (.*?)#pragma explicit_zero_data reset\n', re.S)
 DEF = re.compile(r'(?P<decl>.*?\b(?P<name>\w+)(?P<dims>(?:\[[^\]]*\])*)) __attribute__\(\(aligned\((?P<align>\d+)\)\)\)(?: = (?P<init>.*))?;\s*$', re.S)
-BSSDEF = re.compile(r'^__declspec\(section "\.(?:data|bss)"\) (?P<decl>[^;=\n]*?\b(?P<name>\w+)(?:\[[^\]]*\])*)(?: __attribute__\(\(aligned\((?P<align>\d+)\)\)\))?;', re.M)
+BSSDEF = re.compile(r'^(?:__declspec\(section "\.(?:data|bss)"\) )?(?!extern\b|typedef\b|static\b|#)(?P<decl>[A-Za-z_][^;=\n]*?\b(?P<name>\w+)(?:\[[^\]]*\])*)(?: __attribute__\(\(aligned\((?P<align>\d+)\)\)\))?;', re.M)
 LIB = {}
 
 

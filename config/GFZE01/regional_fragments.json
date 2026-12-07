@@ -1677,7 +1677,7 @@
       "fn_3_33A0"
     ],
     "status": "matching",
-    "mw_version": null,
+    "mw_version": "GC/2.5",
     "extra_cflags": [],
     "tu": "rel/customize/_prolog_regional.c",
     "matching_for": [
@@ -2131,7 +2131,7 @@
       "fn_3_12910"
     ],
     "status": "matching",
-    "mw_version": "GC/1.3.2",
+    "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
@@ -2152,7 +2152,7 @@
       "fn_3_12E4C"
     ],
     "status": "matching",
-    "mw_version": "GC/1.3.2",
+    "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
@@ -2173,7 +2173,7 @@
       "fn_3_12FD4"
     ],
     "status": "matching",
-    "mw_version": null,
+    "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
@@ -2217,31 +2217,10 @@
     "extra_cflags": [],
     "tu": "rel/main_rel/camera_b_regional.c",
     "matching_for": [
-      "GFZJ01",
       "GFZP01"
     ],
     "regional_split": [
       "\t.text       start:0x0000AE38 end:0x0000AEB8"
-    ]
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/camera_b/fn_1_AEB8.c",
-    "symbols": [
-      "fn_1_AEB8"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "pool": {
-      "@28": "lbl_1_rodata_230"
-    },
-    "tu": "rel/main_rel/camera_b_regional.c",
-    "matching_for": [
-      "GFZJ01"
-    ],
-    "regional_split": [
-      "\t.text       start:0x0000AEB8 end:0x0000AFC8 align:4"
     ]
   },
   {
@@ -3385,6 +3364,142 @@
     ],
     "regional_split": [
       "\t.text       start:0x0014EBF8 end:0x0014ED00 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/bg_common/fn_1_105AB8.c",
+    "symbols": [
+      "fn_1_105AB8"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/bg_common.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00105AB8 end:0x00105BD8 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/bg_common/fn_1_106CAC.c",
+    "symbols": [
+      "fn_1_106CAC"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/bg_common.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00106CAC end:0x00106D30 align:4"
+    ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/_prolog/fn_3_6D2C.c",
+    "symbols": [
+      "fn_3_6D2C"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "tu": "rel/customize/_prolog.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00006D2C end:0x00006E14 align:4"
+    ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/_prolog/fn_3_6F90.c",
+    "symbols": [
+      "fn_3_6F90"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "tu": "rel/customize/_prolog.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00006F90 end:0x00007038 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/camera_b/fn_1_ABAC.c",
+    "symbols": [
+      "fn_1_ABAC",
+      "camera_get_position_delta",
+      "camera_reset_transition"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/camera_b.c",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0000ABAC end:0x0000AE38 align:4"
+    ]
+  },
+  {
+    "module": "title",
+    "source": "rel/title/operation/fn_8_67F8.c",
+    "symbols": [
+      "fn_8_67F8",
+      "fn_8_68D8",
+      "fn_8_68F4",
+      "fn_8_69D8",
+      "fn_8_6A50",
+      "fn_8_6A70",
+      "fn_8_6C50"
+    ],
+    "status": "matching",
+    "collapsed": true,
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/title/operation_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000067F8 end:0x00006C90 align:4"
+    ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/_prolog/fn_3_3438.c",
+    "symbols": [
+      "fn_3_3438"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [],
+    "tu": "rel/customize/_prolog_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00003438 end:0x0000368C align:4"
     ]
   }
 ]

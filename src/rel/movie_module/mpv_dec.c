@@ -821,9 +821,9 @@ s32 fn_12_9594(MovieBits *state, MovieCode *code, s32 *out, s32 *base) {
         peek |= next_bits >> (53 - bit_offset);
     }
     if ((peek >> 7) == 0) {
-        entry = *(s16 *)(*(u32 *)&lbl_12_bss_6924 + (peek << 1));
+        entry = *(s16 *)(lbl_12_bss_6924 + (peek << 1));
     } else {
-        entry = *(s16 *)(*(u32 *)&lbl_12_bss_6920 + ((peek >> 6) << 1));
+        entry = *(s16 *)(lbl_12_bss_6920 + ((peek >> 6) << 1));
     }
 
     motion_code = (s8)entry;

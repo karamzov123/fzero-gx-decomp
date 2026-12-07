@@ -19,12 +19,15 @@ extern u8 lbl_1_data_40608[0xA];
 // lbl_1_data_40798: .data size 0x9, 5 refs from archive.c (own data block)
 extern u8 lbl_1_data_40798[0x9];
 
-// lbl_1_bss_897AC: .bss size 0x1B34, 5 refs from archive.c
+// lbl_1_bss_897AC: .bss size 0x1B14, 6 refs from archive.c
 typedef struct {
     u32 unk_0;  // 1 loads, 0 stores
     u8 pad_4[0x64];
     u32 unk_68;  // 2 loads, 0 stores
-    u8 pad_6C[0x1AC8];
+} Obj_1_bss_897AC_Elem0;
+typedef struct {
+    Obj_1_bss_897AC_Elem0 unk_0[64];
+    u8 pad_1B00[0x14];
 } Obj_1_bss_897AC;
 extern Obj_1_bss_897AC lbl_1_bss_897AC;
 
@@ -98,5 +101,8 @@ extern u8 lbl_1_data_40E90[0x12];
 
 // lbl_1_data_40A7C: .data size 0x124, 1 refs from archive.c (own data block)
 extern u8 lbl_1_data_40A7C[0x124];
+
+// lbl_1_bss_8B2C0: .bss size 0x20, 0 refs from archive.c
+extern u8 lbl_1_bss_8B2C0[0x20];
 
 #endif  // REL_MAIN_REL_ARCHIVE_H

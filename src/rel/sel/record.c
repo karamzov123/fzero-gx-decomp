@@ -277,23 +277,23 @@ void fn_10_261E4(s32 arg0, u8 arg1) {
     if (!arg1) {
         fn_1_4D494();
         fn_1_49514((Color){0xFF, 0xFF, 0xFF, 0x00});
-        fn_1_4AE0C("%s", sEraseYes[*(u32 *)&lbl_801A66B4]);
+        fn_1_4AE0C("%s", sEraseYes[lbl_801A66B4]);
         fn_1_4D4C8(col, 0.09f, 10.0f);
     } else {
         fn_1_49514((Color){0x70, 0x70, 0x70, 0x00});
         fn_1_49528((Color){0x00, 0x00, 0x00, 0x00});
-        fn_1_4AE0C("%s", sEraseYes[*(u32 *)&lbl_801A66B4]);
+        fn_1_4AE0C("%s", sEraseYes[lbl_801A66B4]);
     }
     fn_1_496FC(352.0f, arg0);
     fn_1_495C8(8);
     if (!arg1) {
         fn_1_49514((Color){0x70, 0x70, 0x70, 0x00});
         fn_1_49528((Color){0x00, 0x00, 0x00, 0x00});
-        fn_1_4AE0C("%s", sEraseNo[*(u32 *)&lbl_801A66B4]);
+        fn_1_4AE0C("%s", sEraseNo[lbl_801A66B4]);
     } else {
         fn_1_4D494();
         fn_1_49514((Color){0xFF, 0xFF, 0xFF, 0x00});
-        fn_1_4AE0C("%s", sEraseNo[*(u32 *)&lbl_801A66B4]);
+        fn_1_4AE0C("%s", sEraseNo[lbl_801A66B4]);
         fn_1_4D4C8(col, 0.09f, 10.0f);
     }
 }
