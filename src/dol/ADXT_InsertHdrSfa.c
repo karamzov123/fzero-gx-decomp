@@ -152,7 +152,7 @@ extern void fn_80047AF8(AdxSjeHandle *encoder);
 
 extern void ADXSJE_ExecServer(void);
 
-extern unsigned char lbl_8017B160[0x40];
+unsigned char lbl_8017B160[0x40];
 
 extern unsigned char lbl_8017B1A0[0x400];
 

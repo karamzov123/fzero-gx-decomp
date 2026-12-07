@@ -34,8 +34,16 @@ typedef struct CFTArgb8888Output {
 } CFTArgb8888Output;
 extern void fn_12_3E688(CFTConvTable luma, CFTConvTable chroma_u, CFTConvTable chroma_v);
 extern void fn_12_3E500(CFTMtx3D matrix, CFTMtx3D inverse);
-extern CFTMtx3D lbl_12_data_EA0;
-extern CFTMtx3D lbl_12_data_EC4;
+CFTMtx3D lbl_12_data_EA0 = {
+    { 0.30078125f, 0.5859375f, 0.11328125f },
+    { -0.171875f, -0.33984375f, 0.51171875f },
+    { 0.51171875f, -0.4296875f, -0.08203125f }
+};
+CFTMtx3D lbl_12_data_EC4 = {
+    { 0.256999999f, 0.504000008f, 0.0979999974f },
+    { -0.148000002f, -0.291000009f, 0.43900001f },
+    { 0.43900001f, -0.368000001f, -0.0710000023f }
+};
 extern void fn_12_3E394(CFTMtx3D left, CFTMtx3D right, CFTMtx3D product);
 void CFT_MakeArgb8888ColAdjTbl(void *table);
 void CFT_MakeYcc422ColAdjTbl(void *table);

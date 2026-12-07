@@ -22,6 +22,13 @@ extern u32 fn_80057728(void);
 
 void fn_8005A648(void);
 
+// Hardware or OS state can change asynchronously.
+const char *const volatile lbl_800927BC = "\nAXRNA Ver.1.02 Build:May  9 2003 17:10:58\n";
+static const char *const lbl_800927C4__fzgx_offset_4[] = {
+    "OFF",
+    "ON ",
+};
+
 
 // The retail code performs this read even though its value is discarded.
 
@@ -203,11 +210,11 @@ typedef struct AXRNAHandle {
     SJCK input_chunks[2];
     SJCK buffer_chunks[2];
 // Hardware or OS state can change asynchronously.
-    volatile int transfer_pending[2];
+    int transfer_pending[2];
     int transfer_samples;
     int transfer_position;
 // Hardware or OS state can change asynchronously.
-    volatile int flash_pending[2];
+    int flash_pending[2];
     int flash_samples;
     int flash_position;
     int bits_per_sample;
@@ -746,11 +753,11 @@ typedef struct AXRNAHandle_u1 {
     SJCK_u1 input_chunks[2];
     SJCK_u1 buffer_chunks[2];
 // Hardware or OS state can change asynchronously.
-    volatile int transfer_pending[2];
+    int transfer_pending[2];
     int transfer_samples;
     int transfer_position;
 // Hardware or OS state can change asynchronously.
-    volatile int flash_pending[2];
+    int flash_pending[2];
     int flash_samples;
     int flash_position;
     int bits_per_sample;
@@ -895,11 +902,11 @@ typedef struct AXRNAHandle_u2 {
     SJCK_u2 input_chunks[2];
     SJCK_u2 buffer_chunks[2];
 // Hardware or OS state can change asynchronously.
-    volatile int transfer_pending[2];
+    int transfer_pending[2];
     int transfer_samples;
     int transfer_position;
 // Hardware or OS state can change asynchronously.
-    volatile int flash_pending[2];
+    int flash_pending[2];
     int flash_samples;
     int flash_position;
     int bits_per_sample;
@@ -915,13 +922,6 @@ typedef struct AXRNAHandle_u2 {
     ARQRequest requests[2];
 } AXRNAHandle_u2;
 
-
-// Hardware or OS state can change asynchronously.
-const char *const volatile lbl_800927BC = "\nAXRNA Ver.1.02 Build:May  9 2003 17:10:58\n";
-static const char *const lbl_800927C4__fzgx_offset_4[] = {
-    "OFF",
-    "ON ",
-};
 
 void *memset(void *dst, int c, unsigned long n);
 
@@ -1057,8 +1057,11 @@ void AXRNA_Destroy(u32 arg0) {
 
 
 
-extern int lbl_80132558;
-extern int axrna_pan_tbl[31];
+int lbl_80132558 = 1;
+int axrna_pan_tbl[31] = {
+    0, 4, 8, 12, 16, 20, 24, 28, 33, 37, 41, 45, 49, 53, 57, 64,
+    68, 72, 76, 81, 85, 89, 93, 98, 102, 106, 110, 115, 119, 123, 127
+};
 
 void fn_8005A648(void);
 void fn_8005A628(void);

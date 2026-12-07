@@ -6214,7 +6214,7 @@ static inline void fn_1_2CBAC_unlock(void) {
 }
 
 /* WARNING: compiler-diff device, not original code (carried from main): opt_dead_assignments off keeps the two
-   dead stores marked below until register allocation (174 words without it). */
+   dead stores marked below until allocation (174 words without it). */
 #pragma opt_dead_assignments off
 
 void fn_1_2CBAC(void) {

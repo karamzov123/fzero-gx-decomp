@@ -49,12 +49,9 @@ int lbl_80190138[8];
 int lbl_80190158[8];
 
 const char *const lbl_80092350__fzgx_offset_30 = "\nSVM/GC Ver.1.51 Build:May  9 2003 17:10:11\n";
-extern const char lbl_80092350[];
 static const char lbl_80092384[] = "2103102:SVM:svm_unlock:lock type miss match.(type org=%d, type now=%d)";
 static const char lbl_80092384__fzgx_offset_48[] = "1071301:SVM_ExecSvrFuncId:illegal id";
 static const char lbl_80092384__fzgx_offset_70[] = "1071302:SVM_ExecSvrFuncId:illegal svtype";
-extern const char lbl_800924A4[];
-extern const char lbl_800924C4[];
 extern void SVM_CallErr(const char *message, ...);
 extern void *memset(void *destination, int value, unsigned long size);
 extern char *strncpy(char *destination, const char *source, unsigned long size);
@@ -272,7 +269,7 @@ void fn_8005912C(int server_type, int id, SVMServerFunction function, void *obje
 
 void fn_800592E0(int server_type, int id) {
     if (id < 0 || id >= 6) {
-        svm_call_err1(lbl_800924A4);
+        svm_call_err1("1051002:SVM_DelCbSvr:illegal id");
     }
     svm_lock(1);
     lbl_8018FFB8[server_type][id].function = 0;
@@ -297,7 +294,7 @@ int fn_80059428(int server_type, SVMServerFunction function, void *object) {
         }
     }
     if (id == 6) {
-        svm_call_err1(lbl_800924C4);
+        svm_call_err1("1051001:SVM_SetCbSvr:too many server function");
     }
     svm_unlock(1);
     if (id == 6) {
@@ -373,3 +370,5 @@ void fn_80059AB4(void) { svm_unlock(1); }
 
 
 void fn_80059B44(void) { svm_lock(1); }
+
+const char lbl_800924F4[] = " ";

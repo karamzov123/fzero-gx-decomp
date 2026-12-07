@@ -1802,6 +1802,13 @@ u32 lbl_1_bss_384CC;
 u32 fzgx_obj_lbl_1_bss_384D0[2];
 u32 lbl_1_bss_384D8__fzgx_offset_0[4096];
 struct fn_1_46B44_entry lbl_1_bss_384D8__fzgx_offset_4000[0x200];
+u32 fzgx_obj_lbl_1_bss_3DCD8;
+u32 fzgx_obj_lbl_1_bss_3DCDC;
+s32 lbl_1_bss_3DCDC__fzgx_offset_4;
+u32 fzgx_obj_lbl_1_bss_3DCE4[17];
+u32 fzgx_obj_lbl_1_bss_3DD28[3];
+u32 lbl_1_bss_3DD28__fzgx_offset_C[176];
+u32 fzgx_obj_lbl_1_bss_3DFF4;
 
 #pragma section code_type ".fzgxpool"
 static void fn_1_46B44_fzgx_bss_layout(void) {
@@ -1813,6 +1820,13 @@ static void fn_1_46B44_fzgx_bss_layout(void) {
     s = *(u8 *)&fzgx_obj_lbl_1_bss_384D0;
     s = *(u8 *)&lbl_1_bss_384D8__fzgx_offset_0;
     s = *(u8 *)&lbl_1_bss_384D8__fzgx_offset_4000;
+    s = *(u8 *)&fzgx_obj_lbl_1_bss_3DCD8;
+    s = *(u8 *)&fzgx_obj_lbl_1_bss_3DCDC;
+    s = *(u8 *)&lbl_1_bss_3DCDC__fzgx_offset_4;
+    s = *(u8 *)&fzgx_obj_lbl_1_bss_3DCE4;
+    s = *(u8 *)&fzgx_obj_lbl_1_bss_3DD28;
+    s = *(u8 *)&lbl_1_bss_3DD28__fzgx_offset_C;
+    s = *(u8 *)&fzgx_obj_lbl_1_bss_3DFF4;
 }
 #pragma section code_type ".text"
 
@@ -1847,40 +1861,6 @@ u32 fn_1_46B44(u32 arg0, u32 arg1) {
 
 /* fzgx:begin fn_1_46BA0 */
 
-
-struct fn_1_46BA0_lbl_1_bss_384C0 {
-    u32 unk_0;
-    u32 unk_4;
-};
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-u32 fzgx_obj_lbl_1_bss_384C0;
-u32 lbl_1_bss_384C4;
-u32 fzgx_obj_lbl_1_bss_384C8;
-u32 lbl_1_bss_384CC;
-u32 fzgx_obj_lbl_1_bss_384D0[2];
-u32 lbl_1_bss_384D8__fzgx_offset_0[4096];
-u8 lbl_1_bss_384D8__fzgx_offset_4000;
-u8 lbl_1_bss_384D8__fzgx_offset_4001;
-u16 lbl_1_bss_384D8__fzgx_offset_4002;
-u32 lbl_1_bss_384D8__fzgx_offset_4004[1535];
-
-#pragma section code_type ".fzgxpool"
-static void fn_1_46BA0_fzgx_bss_layout(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_384C0;
-    s = *(u8 *)&lbl_1_bss_384C4;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_384C8;
-    s = *(u8 *)&lbl_1_bss_384CC;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_384D0;
-    s = *(u8 *)&lbl_1_bss_384D8__fzgx_offset_0;
-    s = lbl_1_bss_384D8__fzgx_offset_4000;
-    s = lbl_1_bss_384D8__fzgx_offset_4001;
-    s = *(u8 *)&lbl_1_bss_384D8__fzgx_offset_4002;
-    s = *(u8 *)&lbl_1_bss_384D8__fzgx_offset_4004;
-}
-#pragma section code_type ".text"
-
 u32 fn_1_46BA0(u32 arg0, u32 arg1) {
     u32 index;
     s32 next;
@@ -1896,7 +1876,7 @@ u32 fn_1_46BA0(u32 arg0, u32 arg1) {
     if ((s32)lbl_1_bss_384C4 == next) {
         return -1;
     }
-    entry = (u32 *)(&lbl_1_bss_384D8__fzgx_offset_4000 + index * 12);
+    entry = (u32 *)(lbl_1_bss_384D8__fzgx_offset_4000 + index);
     fzgx_obj_lbl_1_bss_384C0 = next;
     entry[0] = 12;
     entry[1] = arg0;
@@ -1906,37 +1886,6 @@ u32 fn_1_46BA0(u32 arg0, u32 arg1) {
 /* fzgx:end fn_1_46BA0 */
 
 /* fzgx:begin fn_1_46BFC */
-
-
-struct fn_1_46BFC_state {
-    u32 unk_0;
-    u32 unk_4;
-    u8 unk_8[0x4010];
-    u32 entries[0x600];
-};
-
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-u32 fzgx_obj_lbl_1_bss_384C0;
-u32 lbl_1_bss_384C4;
-u32 fzgx_obj_lbl_1_bss_384C8;
-u32 lbl_1_bss_384CC;
-u32 fzgx_obj_lbl_1_bss_384D0[2];
-u32 lbl_1_bss_384D8__fzgx_offset_0[4096];
-u32 lbl_1_bss_384D8__fzgx_offset_4000[0x600];
-
-#pragma section code_type ".fzgxpool"
-static void fn_1_46BFC_fzgx_bss_layout(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_384C0;
-    s = *(u8 *)&lbl_1_bss_384C4;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_384C8;
-    s = *(u8 *)&lbl_1_bss_384CC;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_384D0;
-    s = *(u8 *)&lbl_1_bss_384D8__fzgx_offset_0;
-    s = *(u8 *)&lbl_1_bss_384D8__fzgx_offset_4000;
-}
-#pragma section code_type ".text"
 
 s32 fn_1_46BFC(u32 arg0) {
     u32 *entry;
@@ -1954,8 +1903,7 @@ s32 fn_1_46BFC(u32 arg0) {
     if ((s32)lbl_1_bss_384C4 == next) {
         return -1;
     }
-    entry = lbl_1_bss_384D8__fzgx_offset_4000;
-    entry += current * 3;
+    entry = (u32 *)(lbl_1_bss_384D8__fzgx_offset_4000 + current);
     fzgx_obj_lbl_1_bss_384C0 = next;
     entry[0] = 0xc;
     entry[1] = value;
@@ -2041,55 +1989,24 @@ u32 fn_1_46ED8(void) {
 }
 /* fzgx:end fn_1_46ED8 */
 
-/* fzgx:begin fn_1_46EE8 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/load.h"
-
-extern void fn_8000659C(void);
-
+/* fzgx:begin fn_1_46EE8 */
 typedef struct {
     u32 unk_0;
     u32 unk_4;
     u32 unk_8;
     u32 unk_C;
-} LoadSlot;
-
-/* the retail TU's .bss objects this function uses, at their retail offsets, so MWCC addresses them off one
- * section base; the fzgx_pool_gap_ objects span the retail objects in between, which this function does not touch */
-s32 fzgx_obj_lbl_1_bss_384C0;
-s32 lbl_1_bss_384C4;
-u8 fzgx_pool_gap_384C8[0x10];
-LoadSlot fzgx_obj_lbl_1_bss_384D8[0x400];
-u8 fzgx_pool_gap_3C4D8[0x1800];
-u32 lbl_1_bss_3DCD8;
-u32 fzgx_obj_lbl_1_bss_3DCDC;
-s32 lbl_1_bss_3DCDC__fzgx_offset_4;
-
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_384C0;
-    s = *(u8 *)&lbl_1_bss_384C4;
-    s = *(u8 *)&fzgx_pool_gap_384C8;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_384D8;
-    s = *(u8 *)&fzgx_pool_gap_3C4D8;
-    s = *(u8 *)&lbl_1_bss_3DCD8;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_3DCDC;
-    s = *(u8 *)&lbl_1_bss_3DCDC__fzgx_offset_4;
-}
-#pragma section code_type ".text"
+} fn_1_46EE8_LoadSlot;
 
 /* a helper: inlined, it gives retail's register for the stored zero in this loop */
 static inline void clear_flagged_slots(void) {
-    LoadSlot *slot;
+    fn_1_46EE8_LoadSlot *slot;
     s32 i;
 
-    slot = fzgx_obj_lbl_1_bss_384D8;
+    slot = (fn_1_46EE8_LoadSlot *)lbl_1_bss_384D8__fzgx_offset_0;
     for (i = 0; i < 0x400; i++, slot++) {
         if (slot->unk_0 == 0x80000000) {
             slot->unk_0 = 0;
-            lbl_1_bss_3DCD8 = slot->unk_8;
+            fzgx_obj_lbl_1_bss_3DCD8 = slot->unk_8;
         }
     }
 }
@@ -2098,15 +2015,15 @@ static inline void clear_flagged_slots(void) {
  * slots flagged 0x80000000, keeping the last one's word +8 in 0x3DCD8, then marks the queue done; then clears
  * every slot without 0x10000000 (set for locked slots in fn_1_46144) and lowers the next free slot (0x3DCDC+4). */
 void fn_1_46EE8(void) {
-    LoadSlot *slot;
+    fn_1_46EE8_LoadSlot *slot;
     s32 i;
 
     fn_8000659C();
-    if (fzgx_obj_lbl_1_bss_384C0 != lbl_1_bss_384C4) {
+    if ((s32)fzgx_obj_lbl_1_bss_384C0 != (s32)lbl_1_bss_384C4) {
         clear_flagged_slots();
         lbl_1_bss_384C4 = fzgx_obj_lbl_1_bss_384C0;
     }
-    slot = fzgx_obj_lbl_1_bss_384D8;
+    slot = (fn_1_46EE8_LoadSlot *)lbl_1_bss_384D8__fzgx_offset_0;
     for (i = 0; i < 0x400; i++, slot++) {
         if (!(slot->unk_0 & 0x10000000)) {
             slot->unk_0 = 0;
@@ -2126,58 +2043,23 @@ typedef struct {
     u32 unk_0C;
 } fn_1_4706C_entry;
 
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-s32 fzgx_obj_lbl_1_bss_384C0;
-s32 fzgx_obj_lbl_1_bss_384C4;
-u32 fzgx_obj_lbl_1_bss_384C8;
-u32 fzgx_obj_lbl_1_bss_384CC;
-u32 fzgx_obj_lbl_1_bss_384D0[2];
-u32 fzgx_obj_lbl_1_bss_384D8[4096];
-u32 lbl_1_bss_384D8__fzgx_offset_4000[1536];
-u32 fzgx_obj_lbl_1_bss_3DCD8;
-u32 fzgx_obj_lbl_1_bss_3DCDC;
-u32 lbl_1_bss_3DCDC__fzgx_offset_4;
-u32 fzgx_obj_lbl_1_bss_3DCE4[17];
-u32 fzgx_obj_lbl_1_bss_3DD28[3];
-u32 lbl_1_bss_3DD28__fzgx_offset_C[176];
-
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void fn_1_4706C_fzgx_bss_prime(void) {
-    volatile u32 s;  /* fzgx-allow: S2 primer sink */
-    s = fzgx_obj_lbl_1_bss_384C0;
-    s = fzgx_obj_lbl_1_bss_384C4;
-    s = fzgx_obj_lbl_1_bss_384C8;
-    s = fzgx_obj_lbl_1_bss_384CC;
-    s = (*((0) + fzgx_obj_lbl_1_bss_384D0));
-    s = fzgx_obj_lbl_1_bss_384D8[0];
-    s = lbl_1_bss_384D8__fzgx_offset_4000[0];
-    s = fzgx_obj_lbl_1_bss_3DCD8;
-    s = fzgx_obj_lbl_1_bss_3DCDC;
-    s = lbl_1_bss_3DCDC__fzgx_offset_4;
-    s = fzgx_obj_lbl_1_bss_3DCE4[0];
-    s = fzgx_obj_lbl_1_bss_3DD28[0];
-    s = lbl_1_bss_3DD28__fzgx_offset_C[0];
-}
-#pragma section code_type ".text"
-
-
 void fn_1_4706C(void) {
     struct { u32 value; } i;
     fn_1_4706C_entry *entry;
     s32 j;
 
     fn_8000659C();
-    if (fzgx_obj_lbl_1_bss_384C0 != fzgx_obj_lbl_1_bss_384C4) {
-        entry = (fn_1_4706C_entry *)fzgx_obj_lbl_1_bss_384D8;
+    if ((s32)fzgx_obj_lbl_1_bss_384C0 != (s32)lbl_1_bss_384C4) {
+        entry = (fn_1_4706C_entry *)lbl_1_bss_384D8__fzgx_offset_0;
         for (i.value = 0; i.value < 0x400; i.value++, entry++) {
             if (entry->flag == 0x80000000) {
                 entry->flag = 0;
                 fzgx_obj_lbl_1_bss_3DCD8 = entry->value;
             }
         }
-        fzgx_obj_lbl_1_bss_384C4 = fzgx_obj_lbl_1_bss_384C0;
+        lbl_1_bss_384C4 = fzgx_obj_lbl_1_bss_384C0;
     }
-    entry = (fn_1_4706C_entry *)fzgx_obj_lbl_1_bss_384D8;
+    entry = (fn_1_4706C_entry *)lbl_1_bss_384D8__fzgx_offset_0;
     for (j = 0; j < 0x400; j++, entry++) {
         entry->flag = 0;
     }
@@ -2251,29 +2133,6 @@ typedef struct fn_1_47330_LoadEntry {
 typedef struct Pos { f32 x, y, z; } Pos;
 typedef struct Color { u8 r, g, b, a; } Color;
 
-/* the retail TU's .bss objects this function uses, at their retail offsets, so MWCC addresses them off one
- * section base; the fzgx_pool_gap_ objects span the retail objects in between */
-u32 fzgx_obj_lbl_1_bss_384C0;
-u8 fzgx_pool_gap_384C4[0x14];
-fn_1_47330_LoadEntry fzgx_obj_lbl_1_bss_384D8[0x580];
-u32 fzgx_pool_gap_3DCD8;
-u32 fzgx_obj_lbl_1_bss_3DCDC;
-u8 fzgx_pool_gap_3DCE0[0x314];
-u32 fzgx_obj_lbl_1_bss_3DFF4;
-
-#pragma section code_type ".fzgxpool"
-static void fn_1_47330_fzgx_bss_layout(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_384C0;
-    s = *(u8 *)&fzgx_pool_gap_384C4;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_384D8;
-    s = *(u8 *)&fzgx_pool_gap_3DCD8;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_3DCDC;
-    s = *(u8 *)&fzgx_pool_gap_3DCE0;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_3DFF4;
-}
-#pragma section code_type ".text"
-
 static inline void VERT(f32 x, f32 y, f32 z) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;
@@ -2332,7 +2191,7 @@ void fn_1_47330(Pos *pos, f32 width, f32 height) {
     VERT(pos->x + fzgx_obj_lbl_1_bss_3DFF4 * width / 16777216.0f, pos->y + height, pos->z - 0.002f);
     VERT(pos->x + fzgx_obj_lbl_1_bss_3DCDC * width / 16777216.0f, pos->y + height, pos->z - 0.002f);
 
-    entry = fzgx_obj_lbl_1_bss_384D8;
+    entry = (fn_1_47330_LoadEntry *)lbl_1_bss_384D8__fzgx_offset_0;
     for (i = 0; i < 0x400; i++, entry++) {
         draw = 0;
         if (entry->unk_0 == 0x40000000) {

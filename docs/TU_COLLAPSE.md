@@ -2898,3 +2898,204 @@ retail, the 39 compared production objects are identical, and regional source
 registrations are unchanged. The whole-container probe gets past both the
 machine-name declaration and duplicate machine-parameter record; it now stops
 at the duplicate `fn_3_1D338_sprite` tag.
+
+### `bg_common.c` declaration reconciliation and `bg_common`/`profile` consolidation
+
+At `e93f87a2e`, reconciled the conflicting per-block declarations in
+`src/rel/main_rel/bg_common.c` (unifying the DOL mathutil prototypes,
+`lbl_801A6D00`, `lbl_801A63C0`, `fn_1_F2F34`, `lbl_1_bss_38460` via `cloth.h`,
+`lbl_1_rodata_78D0`, `lbl_1_bss_85298`, the `fn_1_681C`/`fn_1_6914`/`fn_1_6990`
+camera helpers, `fn_1_105CC8`'s by-value `Color` arguments, and `fn_1_103FCC`'s
+callback signature, and dropping unused externs in `fn_1_106CAC`). This retired
+`bg_common.c`'s sole remaining `noprologue` block (`fn_1_103FCC`).
+
+Four verified consolidations then collapsed `rel/main_rel/bg_common.c` from 12
+units to 6 (all built with `GC/2.5`, retiring 2 pool remaps and 2 primers) and
+`rel/profile/profile.c` from 18 units to 17 (`fn_16_607C.c..fn_16_6508.c`,
+retiring 1 pool remap and 1 primer). Japan and PAL regional fragments for
+`fn_1_105AB8` and `fn_1_106CAC` were preserved in
+`config/GFZE01/regional_fragments.json`. All three regional builds (GFZP01,
+GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings) pass.
+
+### `title/operation.c` declaration reconciliation and `fn_8_A954..fn_8_ABBC` merge
+
+At `999572e05`, unified conflicting per-block extern declarations across
+`src/rel/title/operation.c` (`fn_1_49410`, `fn_1_4D0A0`, `fn_1_495A0`,
+`fn_1_49738`, `fn_1_5233C`, `fn_8_CC4C`, `fn_1_A7024`, `fn_80008BA8`,
+`fn_1_4630`, `fn_1_46B4`, `fn_1_A1588`, `fn_1_F7870`, `lbl_8006D21C`,
+`mathutil_mtxA_rotate_z`, `lbl_1_bss_96A`, and `fn_1_9E14C` in the non-macro
+callers), removing 13 `(u32)` function-pointer casts at `fn_1_49738` call sites.
+
+This unlocked a verified pooled consolidation of `fn_8_A954.c..fn_8_ABBC.c`
+(`rel/title/operation.c` 30 → 29 units, -1 `mwcc_pool` remap, -1 primer).
+All three regional builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and
+`fzgx lint` (0 findings) pass.
+
+### Pooled + `.data` jump-table consolidations across three TUs
+
+At `3cf784f78`, scanned adjacent REL unit pairs where one unit is `.text`-only
+with a pool remap (`.rodata`/`.bss` only) and its neighbor owns a `.data` jump
+table — a combination skipped by both `apply_reloc_derived_multi_primer.py` and
+`apply_multisection_rels.py`. Three USA-only pairs passed full compilation,
+relocation-derived pool retargeting (leaving the local `.data` jump table
+unremapped), and 16-target linking:
+
+- `rel/customize/_prolog.c`: `fn_3_6270.c..fn_3_6540.c` (`.text 0x6270..0x679C`, `.data 0x1698..0x1930`; 51 → 50 units)
+- `rel/main_rel/sel_static_disp.c`: `fn_1_13B548.c..fn_1_13C5EC.c` (`.text 0x13B548..0x13CCF8`, `.data 0x41DF0..0x41E50`; 38 → 37 units)
+- `rel/main_rel/sel_static_disp_c.c`: `fn_1_14E2DC.c..fn_1_14ED00.c` (`.text 0x14E2DC..0x14F118`, `.data 0x462B8..0x46300`; 37 → 36 units)
+
+Regional source coverage is unchanged (all six merged units were `GFZE01`-only).
+All three regional builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and
+`fzgx lint` (0 findings) pass.
+
+### `interview.c` prototype reconciliation and two pooled consolidations
+
+At `54894014f`, reconciled conflicting per-block prototypes across
+`src/rel/interview/interview.c` (`fn_1_12CB04`, `fn_1_12C930`, `sprintf`,
+`fn_17_74C0`, `fn_17_4214`, `fn_17_7728`, `camera_get_state_object`,
+`fn_17_849C`, `fn_1_4F734`, `fn_1_935E4`, and `fn_1_97204`).
+
+This unlocked two verified pooled consolidations on `GC/2.5` (`-fp_contract off`):
+- `fn_17_3E08.c..fn_17_424C.c` (2 → 1 unit)
+- `fn_17_802C.c..fn_17_849C.c` (2 → 1 unit, -1 `mwcc_pool` remap, -1 primer)
+
+`rel/interview/interview.c` drops from 50 to 48 units; all four merged units
+were `GFZE01`-only. All three regional builds (GFZP01, GFZJ01, GFZE01; 16/16
+hashes each) and `fzgx lint` (0 findings) pass.
+
+### `customize/_prolog.c` prototype reconciliation and four consolidations
+
+At `7662861ae`, unified conflicting per-block prototypes across
+`src/rel/customize/_prolog.c` (`fn_1_435C`, `fn_1_426C`, `strcpy`, `strstr`,
+`fn_3_4A84`, `fn_3_6AC4`, `fn_3_7360`, `fn_80008BA8`, `fn_80008BEC`,
+`fn_1_F809C` in `fn_3_7360`, `fn_1_12A2B8`, and `fn_1_12A2D0`).
+
+This unlocked four verified `GC/1.3.2` consolidations, reducing
+`rel/customize/_prolog.c` from 50 to 46 units:
+- `fn_3_4A84.c..fn_3_4BEC.c` (unpooled, all regions)
+- `fn_3_6AC4.c..fn_3_6D2C.c` (pooled, `GFZE01`)
+- `fn_3_6F90.c..fn_3_7038.c` (pooled, `GFZE01`)
+- `fn_3_7360.c..fn_3_7594.c` (pooled, `GFZE01`)
+
+Japan and PAL regional fragments for `fn_3_6D2C.c` and `fn_3_6F90.c` were
+preserved in `config/GFZE01/regional_fragments.json`. All three regional builds
+(GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings) pass.
+
+### Route remaining REL `__abs` intrinsics through `PPC_ABS`
+
+At `c9d56d364`, replaced the last six direct `__abs(offset)` compiler intrinsic
+calls in REL source (`src/rel/option/name_entry.c`, `src/rel/sel/name_entry.c`,
+and `src/rel/title/name_entry.c`) with the existing `PPC_ABS(offset)` wrapper in
+`include/ppc_intrinsics.h`. Under `__MWERKS__`, `PPC_ABS` expands identically to
+`__abs`; all three compiled objects are byte-identical to baseline, leaving zero
+direct CodeWarrior intrinsic calls in REL code (the two remaining regex matches
+in `scope_metrics.py` are inside comments). All three regional builds (GFZP01,
+GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings) pass.
+
+### `fn_12_3D624.c` and `cftfx.c` own their native CFT `.data` objects
+
+At `e6f80aa75`, retired the standalone data-import unit
+`rel/movie_module/data/lbl_12_data_E98.c` (`.data 0xE98..0xEE8`, three symbols,
+three `explicit_zero_data` pragma pairs, and its generated header) by moving
+each definition into its sole consumer TU with native C types:
+
+- `src/rel/movie_module/fn_12_3D624.c`: owns `lbl_12_data_E98` (`.data 0xE98..0xEA0`, pointer to `lbl_12_rodata_2E10` + null word)
+- `src/rel/movie_module/cftfx.c`: owns `lbl_12_data_EA0` and `lbl_12_data_EC4` (`.data 0xEA0..0xEE8`, both `CFTMtx3D` color-conversion matrices)
+
+Removed the retired `movie_module:lbl_12_data_{E98,EA0,EC4}` records from
+`state/dataimports/GFZE01.json`. Both TUs emit exact `.text` and `.data`
+against retail; all three regional builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes
+each) and `fzgx lint` (0 findings) pass.
+
+### `THPDec.c` and `ADXT_InsertHdrSfa.c` own their native `.bss` buffers
+
+At `a65035259`, used `tools/consolidate/tu_define.py --apply` to move two
+single-consumer DOL `.bss` imports directly into their owning TUs:
+
+- `src/dol/thp/THPDec.c`: owns `lbl_801788C0` (`.bss 0x801788C0..0x801789C0`, `f32[64]`), retiring `dol/data/lbl_801788C0.c`
+- `src/dol/ADXT_InsertHdrSfa.c`: owns `lbl_8017B160` (`.bss 0x8017B160..0x8017B1A0`, `unsigned char[0x40]`), retiring `dol/data/lbl_8017B160.c`
+
+Both retired records were removed from `state/dataimports/GFZE01.json`. All
+three regional builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and
+`fzgx lint` (0 findings) pass.
+
+### `mathutil.c` owns its native `.data` lookup tables
+
+At `ab1ab55b2`, used `tools/consolidate/tu_define.py --apply` to move three
+contiguous single-consumer DOL `.data` lookup tables directly into
+`src/dol/av/mathutil.c` (`.data 0x80132820..0x8015A860`): `lbl_80132820`
+(`f32[16392]`), `lbl_80142840` (`f32[16392]`), and `lbl_80152860` (`f32[8192]`),
+retiring `dol/data/lbl_80132820.c`, `dol/data/lbl_80142840.c`, and
+`dol/data/lbl_80152860.c` along with their `state/dataimports/GFZE01.json`
+records. Recorded the matching symbol extents in `config/GFZJ01/symbols.txt`
+and `config/GFZP01/symbols.txt` so all three regions build `mathutil.c` with
+its native `.data` tables. All three regional builds (GFZP01, GFZJ01, GFZE01;
+16/16 hashes each) and `fzgx lint` (0 findings) pass.
+
+### `adx_sje.c` owns its native `.data` and `"(c)CRI"` signature string
+
+At `0a8f647bd`, moved `lbl_8012B8F8` (`s32 = 4096`), `lbl_8012B8FC`
+(`const char *`), and its `"(c)CRI"` `.rodata` string (`0x80090978..0x80090980`)
+directly into `src/dol/adx/adx_sje.c`, retiring `dol/data/lbl_8012B8F8.c`,
+`include/dol/data/lbl_8012B8FC.h`, and their `state/dataimports/GFZE01.json`
+records, and trimming `dol/data/lbl_80090970.c` to `0x80090970..0x80090978`.
+Added matching symbol extents in `config/GFZJ01/symbols.txt` and
+`config/GFZP01/symbols.txt`. All three regional builds (GFZP01, GFZJ01, GFZE01;
+16/16 hashes each) and `fzgx lint` (0 findings) pass.
+
+### `camera_b.c` `noprologue` retirement and `fn_1_A888..camera_update_transition` collapse
+
+At `49a509121`, unified `src/rel/main_rel/camera_b.c` prologue declarations
+(`lbl_1_rodata_200` as `const u8[]`, `fn_1_8627C`, `fn_1_862D4`, `fn_1_86634`,
+`fn_1_6514`, `fn_1_AEB8`, `fn_1_715C`, `camera_get_entry_field_0xa4`,
+`fn_1_40BB4`, `fn_1_F2F34`, `fn_1_86678`), retiring 8 of 9 `noprologue` blocks
+(`fn_1_A888`, `fn_1_AA54`, `fn_1_ABAC`, `camera_get_position_delta`,
+`camera_reset_transition`, `fn_1_AFC8`, `camera_get_target_orientation`,
+`fn_1_B4D4`) and collapsing `fn_1_A888.c..camera_update_transition.c` (3->1,
+`camera_b.c` 6->4 units, -1 `mwcc_pool`). Preserved `GFZJ01`/`GFZP01` regional
+fragments for `fn_1_A888.c` and `fn_1_ABAC.c` in
+`config/GFZE01/regional_fragments.json`. All three regional builds (GFZP01,
+GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings) pass.
+
+### `ahx_synthobj.c` and `adx_errs.c` own their native `.bss` buffers
+
+At `7da7ffe50`, moved `lbl_80187380` (`AhxSynth *[16]`) and `lbl_801873C0`
+(`u32[6]`) directly into `src/dol/ahx/ahx_synthobj.c` (`.bss 0x80187380..0x801873D8`)
+and `lbl_8017B038` (`signed char[288]`) into `src/dol/adx/adx_errs.c`
+(`.bss 0x8017B038..0x8017B158`), retiring `dol/data/lbl_80187380.c`,
+`dol/data/lbl_801873C0.c`, `dol/data/lbl_8017B038.c`, and their
+`state/dataimports/GFZE01.json` records, and recording matching symbol sizes in
+`config/GFZJ01/symbols.txt` and `config/GFZP01/symbols.txt`. All three regional
+builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings)
+pass.
+
+### `reset.c` owns its native `OSPanic` strings
+
+At `183bba0cc`, replaced `OSPanic(&lbl_1_data_3DBC0, 0x76, lbl_1_data_3DBC8)`
+with `OSPanic("reset.c", 0x76, "NANDEYANEN!\077\n")` in
+`src/rel/main_rel/reset.c` (`.data 0x3DBC0..0x3DBD8`), retiring
+`rel/main_rel/data/lbl_1_data_3DBC0.c`, its `include/rel/main_rel/reset.h`
+externs, and its `state/dataimports/GFZE01.json` records. All three regional
+builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings)
+pass.
+
+### `camera_b.c` `fn_1_A888..fn_1_AFC8` collapse (4->3 units)
+
+At `c23660a27`, moved `fn_1_AFC8`'s `.fzgxpool` literal-pool primer to the top
+of `fn_1_A888` in `src/rel/main_rel/camera_b.c` so `fn_1_A888`'s conversion
+literal no longer shifts `fn_1_AFC8`'s pool offsets, collapsing
+`fn_1_A888.c..fn_1_AFC8.c` (2->1, `camera_b.c` 4->3 units, -1 `mwcc_pool`).
+The merged 3,740-byte `fn_1_A888.c` matches both `GFZE01` and `GFZJ01` directly,
+retiring the `GFZJ01` regional fragments for `fn_1_A888.c`, `fn_1_AEB8.c`,
+`camera_update_transition.c`, and `fn_1_ABAC.c` (while keeping `GFZP01`
+coverage). All three regional builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each)
+and `fzgx lint` (0 findings) pass.
+
+### `bg_common.c` `fn_1_105BD8..fn_1_106084` collapse (-1 unit, -1 `mwcc_pool`, -1 primer)
+
+At `ad44f92c5`, removed the duplicate `.fzgxpool` literal-pool primer in
+`fn_1_106084` (`src/rel/main_rel/bg_common.c`) so it shares `fn_1_105CC8`'s
+identical `lbl_1_rodata_78D0` primer, collapsing `fn_1_105BD8.c..fn_1_106084.c`
+(2->1 on `GC/2.5`, -1 `mwcc_pool`, -1 `.fzgxpool` primer). All three regional
+builds (GFZP01, GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings)
+pass.

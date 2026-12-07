@@ -14,7 +14,7 @@ rel/profile/profile/fn_16_6834.c:
 	.data       start:0x00083440 end:0x00083500 align:8
 
 rel/profile/profile/fn_16_607C.c:
-	.text       start:0x0000607C end:0x00006508 align:4
+	.text       start:0x0000607C end:0x00006834 align:4
 
 rel/profile/profile/_epilog.c:
 	.text       start:0x00000000 end:0x00002560 align:4
@@ -30,8 +30,6 @@ rel/profile/profile/fn_16_5F18.c:
 rel/profile/profile/fn_16_69B8.c:
 	.text       start:0x000069B8 end:0x00006B24 align:4
 
-rel/profile/profile/fn_16_6508.c:
-	.text       start:0x00006508 end:0x00006834 align:4
 
 rel/profile/profile/fn_16_2B68.c:
 	.text       start:0x00002B68 end:0x00002EEC align:4

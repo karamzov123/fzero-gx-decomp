@@ -2,7 +2,10 @@
 #pragma pack(1)
 struct Entry { s32 unk_0; s16 unk_4; };
 #pragma pack()
-extern struct Entry lbl_80164D20[9];
+union {
+    struct Entry entries[9];
+    u8 raw[0x40];
+} lbl_80164D20 __attribute__((aligned(32)));
 s32 lbl_801A6B58;
 s32 lbl_801A6B54;
 s32 lbl_801A6B50;
@@ -46,7 +49,7 @@ static inline void update(struct Entry *e, s32 *src) {
 
 void fn_80022028(void) {
     struct { struct Entry *value; } p;
-    p.value = lbl_80164D20;
+    p.value = lbl_80164D20.entries;
     update(p.value + 0, &lbl_801A6B38);
     update(p.value + 1, &lbl_801A6B3C);
     update(p.value + 2, &lbl_801A6B40);
