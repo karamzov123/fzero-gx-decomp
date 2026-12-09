@@ -4606,5 +4606,105 @@
     "regional_split": [
       "\t.text       start:0x000045D0 end:0x00004928 align:4"
     ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/load/fn_1_45730.c",
+    "symbols": [
+      "fn_1_45730"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [],
+    "tu": "rel/main_rel/load_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00045730 end:0x00045850 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/load/fn_1_45850.c",
+    "symbols": [
+      "fn_1_45850",
+      "fn_1_45890",
+      "fn_1_458A0"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "collapsed": true,
+    "tu": "rel/main_rel/load_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00045850 end:0x00045964 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/load/fn_1_45AD4.c",
+    "symbols": [
+      "fn_1_45AD4",
+      "fn_1_45B2C",
+      "fn_1_45B68",
+      "fn_1_45BA4",
+      "fn_1_45BE0"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "tu": "rel/main_rel/load_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00045AD4 end:0x00045BF0 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/load/fn_1_45E98.c",
+    "symbols": [
+      "fn_1_45E98"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "pool": {
+      "...data.0": "lbl_1_data_6730",
+      "fzgx_pool_native_lbl_1_data_6730_filename": "lbl_1_data_6730"
+    },
+    "tu": "rel/main_rel/load_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00045E98 end:0x00046144 align:4"
+    ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/load/fn_1_469BC.c",
+    "symbols": [
+      "fn_1_469BC"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [],
+    "tu": "rel/main_rel/load_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000469BC end:0x00046A60"
+    ]
   }
 ]

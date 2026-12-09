@@ -3240,3 +3240,40 @@ fragment declares as `u32[2]`). The Japan/PAL fragments `fn_1_105AB8` and `fn_1_
 retired; no `.fzgxpool` sections, pool maps or marked devices remain. `fn_1_103264` keeps its inherited
 block-scoped `opt_common_subs off` (still required); its `fzgx_live` carrier is gone. `cloth.h` was regenerated (it no
 longer declares `lbl_1_bss_85280`).
+
+### `load.c`: one unit for the ARAM loader (2026-12-09)
+
+`load.c` (`fn_1_4502C`..`fn_1_47A60`, 47 functions) was 13 GC/1.3.2 block units with per-block `.bss` views, pool
+maps and `.fzgxpool` order primers, plus 9 data units. It is one unit now: it matches all 47 functions and reproduces
+`.rodata` 0xF88..0xFD0, `.data` 0x6730..0x67E9 (strings and the jump table of `fn_1_451E4`) and `.bss`
+0x384C0..0x3DFF8 byte for byte. `.data` from 0x67F0 (the bitmap-set tables, 3,000 objects up to 0x1A368) stays
+in its data unit for now; the TU map gives it to `load.c`.
+
+- **Real objects with real types.** The views (`u32[179]` at 0x3DD28, `u32[5632]` at 0x384D8, byte views of the
+  ring indices) are 22 objects: `LoadSlot[0x400]` (flags, id, ARAM address, size), `LoadCommand[0x200]`, the
+  streaming `LoadWork` with its `LoadFile` (the DOL file layer's handle: kind, `DVDFileInfo`), one `ARQRequest`,
+  the 16-entry ARQ ring (requests, busy flags, callbacks) and its two `u8` indices, the allocation cursor and
+  ARAM bounds. `LoadHandle` (kind, `LoadFile`, `LoadSlot`) types the open/read/size functions. The hand-built
+  section bases of `fn_1_45E98`, `fn_1_465D0`, `fn_1_469BC` and `fn_1_46A8C` now name the objects.
+- **`.bss` order is first use, after the `= 0` objects.** Plain objects (static or global) land in first-access
+  order (`fn_1_4502C` touches the slot table first). Retail has the queue indices, the stream state and the ring
+  indices at 0x384C0..0x384D5 before the table, so those seven are `= 0` definitions, which lead the section in
+  definition order. The "reverse declaration order" noted in the old `fn_1_451E4` block was its order primer.
+- **Callback-shared state is `volatile`.** 0x384C8 (DVD callbacks `fn_1_45BA4`/`fn_1_45BE0`), 0x384CC (ARQ
+  callback `fn_1_451D4`) and 0x384D0 (ARQ callback `fn_1_45890`): with 0x384D0 plain, `fn_1_4502C`'s stores
+  reorder.
+- **Signedness from compares.** `cmpwi`/`cmpw` on equality decide the types: 0x3DD28 is `s32`, a command's
+  argument is `s32` (compared with a slot id), `LoadFile.kind` is `u32` (`cmplwi` in `fn_1_46838`). The queue
+  writer `fn_1_46BFC` reads the head through `(u32)`, as the other writers read it into a `u32`; read signed,
+  MWCC adds an `mr`.
+- **Inlining.** Under `-inline auto`, `fn_1_45AD4` (ring busy) is inlined into `fn_1_45E98` and `fn_1_46144`, and
+  `fn_1_467F4`/`fn_1_469BC` into `fn_1_46EE8`/`fn_1_4706C`, so those call the functions now (the old blocks had
+  copies). `fn_1_46144`'s next-free-slot loop is not `fn_1_45CD8`: it breaks where `fn_1_45CD8` returns, and
+  inlining `fn_1_45CD8` adds branches.
+- `fn_1_45E98` returns its result (retail leaves it in r3 for `fn_1_45730`). The ARQ and DVD callbacks take their
+  SDK arguments.
+
+Japan/PAL: the unit is USA-only. The committed units that also built for Japan and PAL (`fn_1_45730`, `fn_1_45850`,
+`fn_1_45AD4`, `fn_1_45E98`, `fn_1_469BC` groups) are kept for those regions in `load_regional.c`
+(`relmerge.regional`). `load.h` stays as committed: the regional file and the 0x67F0 data unit use it. 13 code
+units and 9 data units retired; no `.fzgxpool` sections, pool maps or marked devices remain.
