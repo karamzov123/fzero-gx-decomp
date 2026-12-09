@@ -96,3 +96,5 @@ phys_draw_color  # phys.c, inlined in DCFA4; retail pools 1.0f here, before the 
 live_camera_layout_rodata_cc   # live_camera.c, fn_1_10AF0 case-3 literals at .rodata 0xCC..0xF7
 live_camera_layout_rodata_130  # live_camera.c, removed-code literals at .rodata 0x130..0x14F
 live_camera_layout_rodata_1c8  # live_camera.c, removed-code literal at .rodata 0x1C8
+prolog_b_layout_order  # _prolog_b.c, WARNING: compiler-diff device. Layout stub: its first accesses fix the retail .bss order
+prolog_b_rodata_f0  # _prolog_b.c, WARNING: compiler-diff device. Layout stub: places the unread 0.1 (f64) at .rodata 0xF0

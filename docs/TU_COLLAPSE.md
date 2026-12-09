@@ -3168,3 +3168,32 @@ defines with the retail name at its address. `symbols.txt` keeps the dtk name `l
   hoisted base (`fn_1_F23E8`: `...rodata.0` in r30), unlike either retail form. Only the whole-TU compile decides.
 - `live_camera_up` is now the name of `.rodata` 0x63C in all three regions (`sync_symbols.py --rename-map`, then
   `fzgx rename --map` and `rename_regions.py`).
+
+### `_prolog_b.c` and `alloc.c`: a TU boundary inside a map gap (2026-12-09)
+
+`_prolog_b.c` was the second half of `main_rel`'s unassigned TU-map prefix (10 code units, 49 functions, `.text`
+0x1304..0x4928). Its tail is the beginning of `alloc.c`, not part of the pad/input TU:
+
+- **Section base.** `fn_1_44B4` and `fn_1_451C` store to three `.bss` objects (0xDC0, 0xDC4, 0xDC8) and retail addresses
+  them off a base at 0xDB8. MWCC uses the section base for a function that touches three or more objects, so the TU
+  that holds these functions starts its `.bss` at 0xDB8, not at the pad TU's 0x978. As separate scalars they also
+  reproduce retail's scheduling (`li r0,-1` between the two stores), which the old one-struct view did not.
+- **Shared object.** "Cannot free memory." (`.data` 0x2C9C) is the panic message of `fn_1_46B4`/`fn_1_4730` and of
+  `alloc.c`'s `fn_1_4928`, whose `__FILE__` string "alloc.c" follows it at 0x2CD0.
+- **Adjacency.** `alloc.c`'s committed ranges start at `.rodata` 0x160, `.data` 0x2CD0 and `.bss` 0xF58, exactly where
+  `_prolog_b`'s functions from `fn_1_4404` on stop using data (`.rodata` none, `.data` 0x2C70..0x2CD0, `.bss`
+  0xDB8..0xF58).
+
+Result: `_prolog_b.c` is one GC/1.3.2 `-inline on,noauto` unit (`.text` 0x1304..0x4404, 37 functions) that owns `.rodata`
+0x70..0x160, `.data` 0x2A40..0x2C70 and `.bss` 0x978..0xDB8, and `alloc.c` (GC/2.5, `-inline auto`) now spans `.text`
+0x4404..0x5124 (28 functions) with `.data` 0x2C70..0x2CF8 and `.bss` 0xDB8..0xF68. 10 code units and 20 data units
+retired; no `.fzgxpool` sections remain. Under `-inline auto`, `fn_1_4630` is `fn_1_45D0` inlined plus a zero fill: it
+matches only when `fn_1_45D0` is written with early returns (each `return` becomes an assignment to one result
+variable, which shares r31 with `heap`). `fn_1_451C` is now natural C (the lifter had dropped
+`fn_80008E84`'s argument, the stored heap handle still in r3). Japan/PAL keep the four committed units that built for
+those regions (`fn_1_17C8`, `fn_1_3238`, `fn_1_451C`, `fn_1_45D0` groups) in `_prolog_b_regional.c`.
+
+Marked devices (2), both stubs the link strips (`strip_allow.txt`): `prolog_b_layout_order` (first accesses in
+address order; MWCC emits tentative `.bss` in first-access order and every compiler from 1.2.5n to 2.7 gives the same
+non-retail order without it) and `prolog_b_rodata_f0` (the unread `0.1` at `.rodata` 0xF0). `alloc.c`'s 8 unreferenced
+bytes at `.bss` 0xDB8 are two `= 0` scalars (`lbl_1_bss_DB8`, `lbl_1_bss_DBC`): storage that no surviving function reads.

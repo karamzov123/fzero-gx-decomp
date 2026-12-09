@@ -60,36 +60,36 @@
     "fn_1_4374",
     "fn_1_43A4",
     "fn_1_43E8",
-    "fn_1_43F4",
-    "fn_1_4404",
-    "fn_1_4438",
-    "fn_1_446C",
-    "fn_1_44A4",
-    "fn_1_44B4",
-    "fn_1_451C",
-    "fn_1_45D0",
-    "fn_1_4630",
-    "fn_1_46B4",
-    "fn_1_4730",
-    "fn_1_48B0",
-    "fn_1_48E8"
+    "fn_1_43F4"
   ],
   "tus": [
     {
       "file": "alloc.c",
       "text": [
-        18728,
+        17412,
         20772
       ],
       "data_sec": 5,
       "data": [
-        12968,
-        12968
+        11376,
+        11512
       ],
       "anchor_refs": [
         18728
       ],
       "functions": [
+        "fn_1_4404",
+        "fn_1_4438",
+        "fn_1_446C",
+        "fn_1_44A4",
+        "fn_1_44B4",
+        "fn_1_451C",
+        "fn_1_45D0",
+        "fn_1_4630",
+        "fn_1_46B4",
+        "fn_1_4730",
+        "fn_1_48B0",
+        "fn_1_48E8",
         "fn_1_4928",
         "fn_1_49F0",
         "fn_1_4A00",
@@ -111,7 +111,8 @@
         "text+data": 4,
         "text-range": 22,
         "data-vote": 0
-      }
+      },
+      "evidence": "bss base 0xDB8 shared by fn_1_44B4/fn_1_451C; .data 0x2C9C \"Cannot free memory.\" used by fn_1_46B4/fn_1_4730 and fn_1_4928; sections adjacent (.rodata 0x160, .data 0x2C70, .bss 0xDB8)"
     },
     {
       "file": "camera.c",
