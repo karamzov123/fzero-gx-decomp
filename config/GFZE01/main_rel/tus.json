@@ -4120,12 +4120,12 @@
       "file": "cloth.c",
       "text": [
         1055464,
-        1061476
+        1060816
       ],
       "data_sec": 5,
       "data": [
         257976,
-        258892
+        258440
       ],
       "anchor_refs": [
         1055464,
@@ -4139,15 +4139,7 @@
         "fn_1_1024C4",
         "fn_1_1024F8",
         "fn_1_102750",
-        "fn_1_102C08",
-        "fn_1_102FD0",
-        "fn_1_10302C",
-        "fn_1_103030",
-        "fn_1_103054",
-        "fn_1_103058",
-        "fn_1_103090",
-        "fn_1_1030A4",
-        "fn_1_1030D4"
+        "fn_1_102C08"
       ],
       "confidence": {
         "text+data": 4,
@@ -4158,12 +4150,12 @@
     {
       "file": "bg_common.c",
       "text": [
-        1061476,
+        1060816,
         1076912
       ],
       "data_sec": 5,
       "data": [
-        258892,
+        258440,
         259344
       ],
       "anchor_refs": [
@@ -4171,6 +4163,14 @@
         1076072
       ],
       "functions": [
+        "fn_1_102FD0",
+        "fn_1_10302C",
+        "fn_1_103030",
+        "fn_1_103054",
+        "fn_1_103058",
+        "fn_1_103090",
+        "fn_1_1030A4",
+        "fn_1_1030D4",
         "fn_1_103264",
         "fn_1_103AA8",
         "fn_1_103AD4",
@@ -4203,7 +4203,8 @@
         "text+data": 4,
         "text-range": 33,
         "data-vote": 3
-      }
+      },
+      "evidence": ".rodata base 0x78D0 (60.0f of fn_1_102FD0) addresses the pool of fn_1_103264..fn_1_106084; signed int-to-float constant 0x78D8 deduped across both groups; .bss base 0x85280 shared; the whole file compiles as one unit matching all 35 functions"
     },
     {
       "file": "get_line.c",

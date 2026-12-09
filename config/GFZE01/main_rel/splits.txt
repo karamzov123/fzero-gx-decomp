@@ -349,10 +349,6 @@ rel/main_rel/cloth.c:
 	.data       start:0x0003EFB8 end:0x0003F188 align:8
 	.bss        start:0x00085250 end:0x00085280 align:16
 
-rel/main_rel/bg_common/fn_1_102FD0.c:
-	.text       start:0x00102FD0 end:0x00103264 align:4
-	.rodata     start:0x000078D8 end:0x000078E0 align:8
-
 rel/main_rel/reset.c:
 	.text       start:0x000D3214 end:0x000D35D4 align:4
 	.rodata     start:0x00006160 end:0x00006168 align:8
@@ -768,9 +764,11 @@ rel/main_rel/phys/fn_1_E733C.c:
 rel/main_rel/ghost/fn_1_EE530.c:
 	.text       start:0x000EE530 end:0x000EEB44 align:4
 
-rel/main_rel/bg_common/fn_1_103264.c:
-	.text       start:0x00103264 end:0x00106EB0 align:4
+rel/main_rel/bg_common.c:
+	.text       start:0x00102FD0 end:0x00106EB0 align:4
+	.rodata     start:0x000078D0 end:0x00007A48 align:8
 	.data       start:0x0003F188 end:0x0003F428 align:8
+	.bss        start:0x00085280 end:0x00086EC0 align:32
 
 rel/main_rel/sel_static_disp/fn_1_13FB8C.c:
 	.text       start:0x0013FB8C end:0x0014083C align:4
@@ -1235,21 +1233,6 @@ rel/main_rel/data/lbl_1_bss_7E9E8.c:
 rel/main_rel/data/lbl_1_bss_7EA00.c:
 	.bss        start:0x0007EA00 end:0x0007ED58 align:32
 
-rel/main_rel/data/lbl_1_bss_85280.c:
-	.bss        start:0x00085280 end:0x00085288 align:32
-
-rel/main_rel/data/lbl_1_bss_85288.c:
-	.bss        start:0x00085288 end:0x00085290 align:8
-
-rel/main_rel/data/lbl_1_bss_85290.c:
-	.bss        start:0x00085290 end:0x00085298 align:8
-
-rel/main_rel/data/lbl_1_bss_85298.c:
-	.bss        start:0x00085298 end:0x000854B8 align:8
-
-rel/main_rel/data/lbl_1_bss_854B8.c:
-	.bss        start:0x000854B8 end:0x00086EC0 align:8
-
 rel/main_rel/light.c:
 	.text       start:0x0007BA08 end:0x0007BF9C align:4
 	.data       start:0x0001E558 end:0x0001EEB0 align:8
@@ -1333,12 +1316,6 @@ rel/main_rel/bg_cas.c:
 	.rodata     start:0x00007480 end:0x00007590 align:8
 	.data       start:0x0003EED0 end:0x0003EFA8 align:8
 	.bss        start:0x00084428 end:0x00084450 align:8
-
-rel/main_rel/data/lbl_1_rodata_78D0.c:
-	.rodata     start:0x000078D0 end:0x000078D8 align:8
-
-rel/main_rel/data/lbl_1_rodata_78E0.c:
-	.rodata     start:0x000078E0 end:0x00007A48 align:8
 
 rel/main_rel/data/lbl_1_rodata_8160.c:
 	.rodata     start:0x00008160 end:0x000083C0 align:8

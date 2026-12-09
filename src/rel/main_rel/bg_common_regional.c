@@ -509,3 +509,239 @@ void fn_1_105CC8(Fn106084Entry *entry, Fn106084Slot *p, Color col, Color col2, V
     }
 }
 /* fzgx:end fn_1_105CC8 */
+
+/* fzgx:begin fn_1_105AB8 noprologue */
+#include "types.h"
+#include "game/vec3.h"
+#include "rel/main_rel/globals.h"
+#include "rel/main_rel/bg_common.h"
+#include "rel/main_rel/cloth.h"
+#include "rel/main_rel/data/lbl_1_data_3F1CC.h"
+#include "rel/main_rel/data/lbl_1_data_3F244.h"
+#include "rel/main_rel/data/lbl_1_data_3F28C.h"
+#include "rel/main_rel/data/lbl_1_data_3F2EC.h"
+
+typedef struct Sig_fn_1_9E598_Node Sig_fn_1_9E598_Node;
+struct Sig_fn_1_9E598_Node {
+    Sig_fn_1_9E598_Node *next;
+};
+
+typedef struct {
+    Vec3 unk_0;
+    u8 unk_C;
+    u8 pad_D[3];
+} Fn106084Entry;
+
+typedef struct {
+    Vec3 unk_0;
+    u8 unk_C[4];
+    Vec3 unk_10;
+    u8 unk_1C[4];
+} Fn106084Slot;
+
+typedef struct {
+    u8 r, g, b, a;
+} Color;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} fn_1_104730_Vec;
+
+typedef struct {
+    fn_1_104730_Vec dir;
+    fn_1_104730_Vec up;
+} fn_1_104730_Basis;
+
+typedef struct {
+    u8 pad_0[0xC];
+    fn_1_104730_Vec near_;
+    fn_1_104730_Vec mid;
+    fn_1_104730_Vec far_;
+    fn_1_104730_Basis basis;
+    u8 unk_48[0x40];
+} fn_1_104730_Entry;
+
+extern u8 lbl_1_rodata_78D0[];
+extern fn_1_104730_Entry lbl_1_bss_85298[4];
+extern f32 lbl_1_rodata_78E8[19];
+extern void fn_1_103B00();
+extern f32 lbl_1_rodata_7934[11];
+extern void fn_1_9E5B8(void *);
+extern void *fn_1_54448(s32 arg0);
+extern void fn_1_103FCC(void *);
+extern void fn_1_10688C(void);
+extern void fn_1_106B68(void);
+extern s32 fn_1_5910(void);
+extern f32 lbl_1_rodata_7960[43];
+extern f32 lbl_1_rodata_7A40[2];
+extern s32 fn_1_58C4(void);
+extern void lbl_8006DCA4(void);
+extern void fn_1_57714(s32 arg0);
+extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void fn_1_57CD0(s32 arg0, void *arg1);
+extern u8 lbl_1_bss_86EC4;
+extern void fn_80008BEC(void *arg0, int arg1, int arg2);
+extern void fn_1_1088B8(void *arg);
+extern void lbl_8006DBAC(void *arg);
+extern void lbl_8006E1B0(void *arg0, void *arg1);
+extern void fn_1_107F74(void *arg0, int arg1);
+extern u32 lbl_801A6410;
+extern u32 lbl_1_data_3F284[2];
+extern s32 OSIsThreadTerminated(void *arg0);
+extern void OSCancelThread(void *arg0);
+extern void fn_1_46B4(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
+extern void fn_1_469BC(void);
+extern void fn_1_466B0(s32 arg0, s32 arg1);
+extern u32 lbl_1_bss_85288[2];
+
+extern u32 lbl_1_rodata_7A0C[1];
+extern u32 lbl_1_rodata_7A10;
+extern void fn_1_105BD8(u32, u32 *, u32 *, u32 *, u32 *);
+extern void fn_1_105CC8(Fn106084Entry *, Fn106084Slot *, Color, Color, Vec3 *, Vec3 *, Vec3 *, Vec3 *);
+
+typedef struct {
+    u32 word[3];
+} Work;
+
+void fn_1_105AB8(u8 *base, s32 value) {
+    u32 limit;
+    u8 *entry;
+    u8 *other;
+    s32 i;
+    Work w1;
+    Work w2;
+    Work w3;
+    Work w4;
+
+    fn_1_58C4();
+    limit = 0x400 / (u32)fn_1_58C4();
+    if (0x200 / (u32)fn_1_58C4() > limit) {
+        limit = 0x400 / (u32)fn_1_58C4();
+    } else {
+        limit = 0x200 / (u32)fn_1_58C4();
+    }
+
+    *(u32 *)(base + 0xC000) = limit;
+    *(u32 *)(base + 0xC004) = (*((0) + (lbl_1_rodata_7A0C)));
+    *(u32 *)(base + 0xC008) = lbl_1_rodata_7A10;
+
+    i = value * *(s32 *)(base + 0xC000);
+    other = base + i * 32;
+    entry = base + i * 16;
+    while (i < (value + 1) * *(s32 *)(base + 0xC000)) {
+        fn_1_105BD8(value, &w1.word[0], &w2.word[0], &w3.word[0], &w4.word[0]);
+        fn_1_105CC8((Fn106084Entry *)entry, (Fn106084Slot *)(other + 0x4000),
+                    *(Color *)(base + 0xC004), *(Color *)(base + 0xC008),
+                    (Vec3 *)&w1.word[0], (Vec3 *)&w2.word[0], (Vec3 *)&w3.word[0], (Vec3 *)&w4.word[0]);
+        other += 0x20;
+        entry += 0x10;
+        i++;
+    }
+}
+/* fzgx:end fn_1_105AB8 */
+
+/* fzgx:begin fn_1_106CAC noprologue */
+#include "types.h"
+#include "game/vec3.h"
+#include "rel/main_rel/globals.h"
+#include "rel/main_rel/bg_common.h"
+#include "rel/main_rel/cloth.h"
+#include "rel/main_rel/data/lbl_1_data_3F1CC.h"
+#include "rel/main_rel/data/lbl_1_data_3F244.h"
+#include "rel/main_rel/data/lbl_1_data_3F28C.h"
+#include "rel/main_rel/data/lbl_1_data_3F2EC.h"
+
+typedef struct Sig_fn_1_9E598_Node Sig_fn_1_9E598_Node;
+struct Sig_fn_1_9E598_Node {
+    Sig_fn_1_9E598_Node *next;
+};
+
+typedef struct {
+    Vec3 unk_0;
+    u8 unk_C;
+    u8 pad_D[3];
+} Fn106084Entry;
+
+typedef struct {
+    Vec3 unk_0;
+    u8 unk_C[4];
+    Vec3 unk_10;
+    u8 unk_1C[4];
+} Fn106084Slot;
+
+typedef struct {
+    u8 r, g, b, a;
+} Color;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} fn_1_104730_Vec;
+
+typedef struct {
+    fn_1_104730_Vec dir;
+    fn_1_104730_Vec up;
+} fn_1_104730_Basis;
+
+typedef struct {
+    u8 pad_0[0xC];
+    fn_1_104730_Vec near_;
+    fn_1_104730_Vec mid;
+    fn_1_104730_Vec far_;
+    fn_1_104730_Basis basis;
+    u8 unk_48[0x40];
+} fn_1_104730_Entry;
+
+extern u8 lbl_1_rodata_78D0[];
+extern fn_1_104730_Entry lbl_1_bss_85298[4];
+extern f32 lbl_1_rodata_78E8[19];
+extern void fn_1_103B00();
+extern f32 lbl_1_rodata_7934[11];
+extern void fn_1_9E5B8(void *);
+extern void *fn_1_54448(s32 arg0);
+extern void fn_1_103FCC(void *);
+extern void fn_1_10688C(void);
+extern void fn_1_106B68(void);
+extern s32 fn_1_5910(void);
+extern f32 lbl_1_rodata_7960[43];
+extern f32 lbl_1_rodata_7A40[2];
+extern s32 fn_1_58C4(void);
+extern void lbl_8006DCA4(void);
+extern void fn_1_57714(s32 arg0);
+extern void fn_1_57720(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void fn_1_57CD0(s32 arg0, void *arg1);
+extern u8 lbl_1_bss_86EC4;
+extern void fn_80008BEC(void *arg0, int arg1, int arg2);
+extern void fn_1_1088B8(void *arg);
+extern void lbl_8006DBAC(void *arg);
+extern void lbl_8006E1B0(void *arg0, void *arg1);
+extern void fn_1_107F74(void *arg0, int arg1);
+extern u32 lbl_801A6410;
+extern u32 lbl_1_data_3F284[2];
+extern s32 OSIsThreadTerminated(void *arg0);
+extern void OSCancelThread(void *arg0);
+extern void fn_1_46B4(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
+extern void fn_1_469BC(void);
+extern void fn_1_466B0(s32 arg0, s32 arg1);
+extern u32 lbl_1_bss_85288[2];
+
+#include "rel/main_rel/cloth.h"
+
+extern s32 fn_1_151AF0(void *arg0, int arg1, void *arg2, void *arg3, void *arg4, void *arg5);
+
+s32 fn_1_106CAC(void) {
+    Obj_1_bss_85280 *base = &lbl_1_bss_85280;
+
+    if (*(s32 *)((u8 *)base + 0x248) == 2) {
+        return 0;
+    }
+
+    fn_1_151AF0((void *)base->unk_4, 0, (void *)((u32 *)&lbl_1_data_3F284)[*((u8 *)base + 0x908)], 0, 0, (void *)base->unk_0);
+    *(u8 *)((u8 *)base + 0x908) = 1 - *(u8 *)((u8 *)base + 0x908);
+    *(s32 *)((u8 *)base + 0x248) = 1;
+    return 0;
+}
+/* fzgx:end fn_1_106CAC */

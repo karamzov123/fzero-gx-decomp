@@ -3197,3 +3197,46 @@ Marked devices (2), both stubs the link strips (`strip_allow.txt`): `prolog_b_la
 address order; MWCC emits tentative `.bss` in first-access order and every compiler from 1.2.5n to 2.7 gives the same
 non-retail order without it) and `prolog_b_rodata_f0` (the unread `0.1` at `.rodata` 0xF0). `alloc.c`'s 8 unreferenced
 bytes at `.bss` 0xDB8 are two `= 0` scalars (`lbl_1_bss_DB8`, `lbl_1_bss_DBC`): storage that no surviving function reads.
+
+### `bg_common.c`: one unit from `fn_1_102FD0`, with its loader thread (2026-12-09)
+
+`bg_common.c` was a flat GC/1.3.2 unit (`fn_1_102FD0`..`fn_1_1030D4`, 8 functions, which the TU map gave to `cloth.c`
+by text range), one block unit (27 functions) with a `.rodata`/`.bss` pool map and its primers, and 7 data units.
+They are one TU:
+
+- **Section base.** The pool reads of `fn_1_103264`..`fn_1_106084` are addressed off `.rodata` 0x78D0, the `60.0f` of
+  `fn_1_102FD0`, and the signed int-to-float constant at 0x78D8 serves both groups (MWCC dedupes it only within one
+  TU). `.bss` is addressed off 0x85280 on both sides as well.
+- **Whole compile.** The file compiles as one GC/2.5 unit (default `-inline auto`) that matches all 35 functions and
+  reproduces `.rodata` 0x78D0..0x7A48, `.data` 0x3F188..0x3F428 and `.bss` 0x85280..0x86EC0 byte for byte.
+
+What the whole-TU compile asked for, all natural C:
+
+- **`.bss` is real objects.** The old `lbl_1_bss_854B8` (0x1A08) and its `__fzgx_offset_` scalars are 21 objects: the
+  0x10-byte model header, the streaming tables and `ARQRequest`, an `OSThread` (0x318) at 0x85B98, and its 0x1000-byte
+  stack declared `__attribute__((aligned(32)))`, which lands at 0x85EC0 with no gap filler. `lbl_1_bss_85280` is two
+  `= 0` scalars, so they lead the section; that is the measured `.bss` order law, not a primer. The functions that
+  used a hand-built section base (`base + 0x248`, `+ 0x908`, `+ 0x918`) now name the objects.
+- **Thread-shared state is `volatile`.** `fn_1_106CAC` runs as the loader thread and writes the loader state (0x854C8)
+  and flips the double-buffer index (0x85B88). Retail keeps their stores in program order. With plain objects MWCC
+  hoists the state store above the index store; with both declared `volatile` it matches.
+- **Colours are compound literals.** `fn_1_105AB8` writes two `GXColor`s from `.rodata` 0x7A0C/0x7A10 in strict
+  load/store order. `static const` objects (any scope, any spelling: struct, `u32`, arrays, a reused local) let the
+  scheduler hoist the second load, and non-`const` objects reproduce the code but land in `.data`.
+  `(Color){ 0x60, 0x60, 0x60, 0xA0 }` gives retail's code and its `.rodata` position.
+- **Constant locals change FPR coloring.** With pool reads turned into literals, `v25 = 1.0f`-style locals are propagated
+  and the callee-saved FPR permutation moved. A two-stage declaration-order search on the lifted locals (move one
+  variable per stage, 0.2 s per whole-TU compile) closed it in two moves. `v42 = v42 + 1.0f` became `v42 += 1.0f`, and
+  the far vector of `fn_1_104730` reuses the `a`/`b` locals the near vector uses (written with the constants inline,
+  the product operands swap).
+- **Literal order.** `-20.0f` sits before `fn_1_104730`'s constants, so the start-of-course reset is a static helper
+  (`bg_common_start_records`, inlined into `fn_1_1049E0` and stripped: `strip_allow.txt`) defined before
+  `fn_1_104730`. The six spot offsets are separate `static const f32`s; one struct of them pools differently.
+
+The TU no longer includes `bg_common.h` or `cloth.h`: it defines its own model and model-list views. `bg_common.h`
+stays as committed for `bg_common_regional.c` (a regenerated one retypes `lbl_1_bss_85288`, which a Japan/PAL
+fragment declares as `u32[2]`). The Japan/PAL fragments `fn_1_105AB8` and `fn_1_106CAC`, which took their blocks from
+`bg_common.c` itself, moved into `bg_common_regional.c` with the committed prologue. 2 code units and 7 data units
+retired; no `.fzgxpool` sections, pool maps or marked devices remain. `fn_1_103264` keeps its inherited
+block-scoped `opt_common_subs off` (still required); its `fzgx_live` carrier is gone. `cloth.h` was regenerated (it no
+longer declares `lbl_1_bss_85280`).
