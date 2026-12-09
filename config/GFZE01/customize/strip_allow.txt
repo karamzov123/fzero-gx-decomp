@@ -1,0 +1,10 @@
+# Local symbols that the dead-stripping link may remove (tools/rel_strip_check.py).
+# Static helpers inlined into customize.c whose out-of-line bodies are stripped:
+preload_archives               # customize.c, inlined into _prolog
+customize_save_panel           # customize.c, inlined into fn_3_4380
+message_position               # customize.c, inlined into dialog helpers
+# Layout stubs of customize.c (marked compiler-diff devices): their code is stripped, their literals and
+# first accesses fix the retail .rodata and .bss order.
+customize_layout_rodata_0      # customize.c, .rodata 0x0..0x27
+customize_layout_bss_order     # customize.c, .bss first-access order
+customize_layout_rodata_face   # customize.c, face/message literal order
