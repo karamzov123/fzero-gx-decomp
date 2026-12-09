@@ -5,9 +5,6 @@
 
 #include "rel/customize/data/lbl_3_rodata_F8.h"
 #include "rel/customize/data/lbl_3_rodata_1A4.h"
-extern const f32 lbl_3_rodata_6A0[40];
-extern const f32 lbl_3_rodata_740;
-extern const u32 lbl_3_rodata_744[9];
 extern const f32 lbl_3_rodata_768[];
 extern const u32 lbl_3_rodata_76C;
 extern const u32 lbl_3_rodata_770;
@@ -290,28 +287,6 @@ extern const f32 lbl_3_rodata_E1C;
 extern const u32 lbl_3_rodata_E20[3];
 extern const f32 lbl_3_rodata_E2C;
 extern const f32 lbl_3_rodata_E30;
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_3_rodata_6A0[40] __attribute__((aligned(4))) = {
-    24.0f, 86.0f, 100.0f, 385.0f, 170.0f, 104.0f, 40.0f, 96.0f, 90.0f, 0.5f, 20.0f, 60.0f, 80.0f, 15.0f, 30.0f, 320.0f, 372.0f, 0.100000001f, 0.600000024f, 375.0f, 0.75f, 248.0f, 1.0f, 0.800000012f, 240.0f, 25.0f, 1.01999998f, 1.00999999f, 0.400000006f, 32768.0f, 10.0f, 81.0f, 399.0f, 18.0f, 12.0f, 0.0f, 176.0f, -0.0f, 176.0f, 0.0f
-};
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_3_rodata_740 __attribute__((aligned(8))) = 0.0f;
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const u32 lbl_3_rodata_744[9] __attribute__((aligned(4))) = {
-    0x00000000U, 0x00000000U, 0xBF800000U, 0x3FE00000U, 0x00000000U, 0x40000000U, 0xC0000000U, 0xC0800000U, 0x40800000U
-};
-#pragma explicit_zero_data reset
 
 
 

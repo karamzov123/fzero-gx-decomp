@@ -8,3 +8,4 @@ message_position               # customize.c, inlined into dialog helpers
 customize_layout_rodata_0      # customize.c, .rodata 0x0..0x27
 customize_layout_bss_order     # customize.c, .bss first-access order
 customize_layout_rodata_face   # customize.c, face/message literal order
+toolkit_layout_rodata_740      # toolkit.c, 0.0 (f64) at .rodata 0x740

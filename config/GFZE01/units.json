@@ -288,35 +288,6 @@
   },
   {
     "module": "customize",
-    "source": "rel/customize/data/lbl_3_bss_A2438.c",
-    "symbols": [
-      "lbl_3_bss_A2438",
-      "lbl_3_bss_A2454"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/data/lbl_3_bss_A2458.c",
-    "symbols": [
-      "lbl_3_bss_A2458"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "customize",
     "source": "rel/customize/data/lbl_3_bss_A2460.c",
     "symbols": [
       "lbl_3_bss_A2460"
@@ -465,41 +436,8 @@
   },
   {
     "module": "customize",
-    "source": "rel/customize/data/lbl_3_data_3618.c",
-    "symbols": [
-      "lbl_3_data_3618"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/data/lbl_3_data_3738.c",
-    "symbols": [
-      "lbl_3_data_3738"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "customize",
     "source": "rel/customize/data/lbl_3_data_3780.c",
     "symbols": [
-      "lbl_3_data_3780",
-      "lbl_3_data_3788",
-      "lbl_3_data_3A24",
-      "lbl_3_data_3C94",
-      "lbl_3_data_3D14",
       "lbl_3_data_3D50",
       "lbl_3_data_3D5C",
       "lbl_3_data_4648",
@@ -595,9 +533,6 @@
     "module": "customize",
     "source": "rel/customize/data/lbl_3_rodata_6A0.c",
     "symbols": [
-      "lbl_3_rodata_6A0",
-      "lbl_3_rodata_740",
-      "lbl_3_rodata_744",
       "lbl_3_rodata_768",
       "lbl_3_rodata_76C",
       "lbl_3_rodata_770",
@@ -1350,67 +1285,11 @@
   },
   {
     "module": "customize",
-    "source": "rel/customize/toolkit/fn_3_1857C.c",
+    "source": "rel/customize/toolkit.c",
     "symbols": [
-      "fn_3_1857C"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01",
-      "GFZJ01"
-    ],
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/customize/toolkit.c",
-    "pool": {
-      "...bss.0": "lbl_3_bss_A2438",
-      "lbl_3_bss_A2438": "lbl_3_bss_A2438",
-      "lbl_3_bss_A2454": "lbl_3_bss_A2454",
-      "lbl_3_bss_A2458": "lbl_3_bss_A2458"
-    }
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/toolkit/fn_3_18614.c",
-    "symbols": [
-      "fn_3_18614"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/customize/toolkit.c"
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/toolkit/fn_3_18960.c",
-    "symbols": [
-      "fn_3_18960"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/customize/toolkit.c",
-    "pool": {
-      "...rodata.0": "lbl_3_rodata_6A0",
-      "...data.0": "lbl_3_data_3618"
-    }
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/toolkit/fn_3_19C50.c",
-    "symbols": [
+      "fn_3_1857C",
+      "fn_3_18614",
+      "fn_3_18960",
       "fn_3_19C50",
       "fn_3_19C94",
       "fn_3_19CA4",
@@ -1432,156 +1311,32 @@
       "fn_3_1A068",
       "fn_3_1A0F4",
       "fn_3_1A1B8",
-      "fn_3_1A1D8"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01",
-      "GFZJ01"
-    ],
-    "tu": "rel/customize/toolkit.c",
-    "collapsed": true,
-    "pool": {
-      "...bss.0": "lbl_3_bss_A2438"
-    },
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ]
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/toolkit/fn_3_1A264.c",
-    "symbols": [
-      "fn_3_1A264"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/customize/toolkit.c"
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/toolkit/fn_3_1A2EC.c",
-    "symbols": [
+      "fn_3_1A1D8",
+      "fn_3_1A264",
       "fn_3_1A2EC",
       "fn_3_1A488",
       "fn_3_1A648",
       "fn_3_1AB34",
-      "fn_3_1ABD8"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/customize/toolkit.c",
-    "collapsed": true
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/toolkit/fn_3_1ACE4.c",
-    "symbols": [
+      "fn_3_1ABD8",
       "fn_3_1ACE4",
       "fn_3_1ADA4",
-      "fn_3_1AE40"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/customize/toolkit.c",
-    "collapsed": true
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/toolkit/fn_3_1AEE4.c",
-    "symbols": [
-      "fn_3_1AEE4"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/customize/toolkit.c"
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/toolkit/fn_3_1B008.c",
-    "symbols": [
-      "fn_3_1B008"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/customize/toolkit.c"
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/toolkit/fn_3_1B130.c",
-    "symbols": [
-      "fn_3_1B130"
-    ],
-    "status": "matching",
-    "tu": "rel/customize/toolkit.c",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "mw_version": "GC/2.5"
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/toolkit/fn_3_1B4BC.c",
-    "symbols": [
-      "fn_3_1B4BC"
-    ],
-    "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "tu": "rel/customize/toolkit.c",
-    "pool": {
-      "...rodata.0": "lbl_3_rodata_6A0"
-    },
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "mw_version": "GC/2.5"
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/toolkit/fn_3_1BA20.c",
-    "symbols": [
+      "fn_3_1AE40",
+      "fn_3_1AEE4",
+      "fn_3_1B008",
+      "fn_3_1B130",
+      "fn_3_1B4BC",
       "fn_3_1BA20",
       "fn_3_1BF08"
     ],
     "status": "matching",
-    "matching_for": [
-      "GFZE01"
-    ],
-    "tu": "rel/customize/toolkit.c",
-    "pool": {
-      "...rodata.0": "lbl_3_rodata_6A0"
-    },
+    "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
     ],
-    "mw_version": "GC/2.5"
+    "matching_for": [
+      "GFZE01"
+    ]
   },
   {
     "module": "customize",

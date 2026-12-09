@@ -4277,5 +4277,231 @@
     "regional_split": [
       "\t.text       start:0x0000AC4C end:0x0000ACF4 align:4"
     ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/toolkit/fn_3_1857C.c",
+    "symbols": [
+      "fn_3_1857C"
+    ],
+    "status": "matching",
+    "matching_for": [
+      "GFZJ01"
+    ],
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/customize/toolkit_regional.c",
+    "pool": {
+      "...bss.0": "lbl_3_bss_A2438",
+      "lbl_3_bss_A2438": "lbl_3_bss_A2438",
+      "lbl_3_bss_A2454": "lbl_3_bss_A2454",
+      "lbl_3_bss_A2458": "lbl_3_bss_A2458"
+    },
+    "regional_split": [
+      "\t.text       start:0x0001857C end:0x00018614 align:4"
+    ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/toolkit/fn_3_18614.c",
+    "symbols": [
+      "fn_3_18614"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/customize/toolkit_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00018614 end:0x00018960 align:4"
+    ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/toolkit/fn_3_19C50.c",
+    "symbols": [
+      "fn_3_19C50",
+      "fn_3_19C94",
+      "fn_3_19CA4",
+      "fn_3_19CB8",
+      "fn_3_19CCC",
+      "fn_3_19CE0",
+      "fn_3_19D14",
+      "fn_3_19D50",
+      "fn_3_19D88",
+      "fn_3_19DC8",
+      "fn_3_19E40",
+      "fn_3_19EB8",
+      "fn_3_19EFC",
+      "fn_3_19F40",
+      "fn_3_19F7C",
+      "fn_3_19F9C",
+      "fn_3_19FE0",
+      "fn_3_1A024",
+      "fn_3_1A068",
+      "fn_3_1A0F4",
+      "fn_3_1A1B8",
+      "fn_3_1A1D8"
+    ],
+    "status": "matching",
+    "matching_for": [
+      "GFZJ01"
+    ],
+    "tu": "rel/customize/toolkit_regional.c",
+    "collapsed": true,
+    "pool": {
+      "...bss.0": "lbl_3_bss_A2438"
+    },
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00019C50 end:0x0001A264 align:4"
+    ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/toolkit/fn_3_1A264.c",
+    "symbols": [
+      "fn_3_1A264"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/customize/toolkit_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0001A264 end:0x0001A2EC align:4"
+    ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/toolkit/fn_3_1A2EC.c",
+    "symbols": [
+      "fn_3_1A2EC",
+      "fn_3_1A488",
+      "fn_3_1A648",
+      "fn_3_1AB34",
+      "fn_3_1ABD8"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/customize/toolkit_regional.c",
+    "collapsed": true,
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0001A2EC end:0x0001ACE4 align:4"
+    ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/toolkit/fn_3_1ACE4.c",
+    "symbols": [
+      "fn_3_1ACE4",
+      "fn_3_1ADA4",
+      "fn_3_1AE40"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/customize/toolkit_regional.c",
+    "collapsed": true,
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0001ACE4 end:0x0001AEE4 align:4"
+    ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/toolkit/fn_3_1AEE4.c",
+    "symbols": [
+      "fn_3_1AEE4"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/customize/toolkit_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0001AEE4 end:0x0001B008 align:4"
+    ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/toolkit/fn_3_1B008.c",
+    "symbols": [
+      "fn_3_1B008"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "tu": "rel/customize/toolkit_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0001B008 end:0x0001B130 align:4"
+    ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/toolkit/fn_3_1B130.c",
+    "symbols": [
+      "fn_3_1B130"
+    ],
+    "status": "matching",
+    "tu": "rel/customize/toolkit_regional.c",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "mw_version": "GC/2.5",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0001B130 end:0x0001B4BC align:4"
+    ]
   }
 ]
