@@ -271,6 +271,7 @@ dol/trk/msg.c:
 dol/adx/sj_rbf.c:
 	.text       start:0x80057D88 end:0x8005870C align:4
 	.rodata     start:0x80092330 end:0x80092350 align:4
+	.bss        start:0x8018B2A0 end:0x8018F2A8 align:8
 
 dol/SJ_SearchTag.c:
 	.text       start:0x800587A8 end:0x80058A20 align:4
@@ -1023,6 +1024,7 @@ dol/runtime/GCN_Mem_Alloc.c:
 dol/adx/sj_mem.c:
 	.text       start:0x80057774 end:0x80057D88 align:4
 	.rodata     start:0x800922E0 end:0x800922F0 align:4
+	.bss        start:0x8018AE18 end:0x8018B2A0 align:8
 
 
 dol/runtime/rand.c:
@@ -1455,8 +1457,3 @@ dol/thp/THPDec.c:
 	.bss        start:0x801788C0 end:0x801789C0 align:8
 	.sdata2     start:0x801A7178 end:0x801A71B8 align:8
 
-dol/data/lbl_8018AE18.c:
-	.bss        start:0x8018AE18 end:0x8018B2A0 align:8
-
-dol/data/lbl_8018B2A0.c:
-	.bss        start:0x8018B2A0 end:0x8018F2A8 align:8

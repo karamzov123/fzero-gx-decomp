@@ -314,3 +314,6 @@ extern u32 lbl_800922F0[];
 void fn_80057D60(void) {
     fn_80058A20(lbl_800922F0);
 }
+
+u8 lbl_8018AE1C[1156];
+u32 lbl_8018AE18[1];

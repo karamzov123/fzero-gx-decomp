@@ -3589,3 +3589,23 @@ words, and as one 0x50-byte struct `fn_80053A38`/`fn_80053BB4` address the slots
 names 0x80187380.
 
 3 data units retired. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+### `sj_mem.c` and `sj_rbf.c` own their `.bss`; measured leftovers in TRK and ADX (2026-12-10)
+
+- `sj_mem.c`: `.bss` 0x8018AE18..0x8018B2A0, the object count and the 0x484-byte object table; `sj_rbf.c`: `.bss`
+  0x8018B2A0..0x8018F2A8, the count and `u32[0x1001]`. Both defined at the end, both TUs now build with `-sdata 0
+  -sdata2 0` like the rest of CRI's code (their code is unchanged). 2 data units retired; USA-verified 16/16, lint
+  clean, Japan and PAL configure.
+- `msghndlr.c`'s strings (`.rodata` 0x80095890..0x80095A78, still imported): spelled as literals in first-use order
+  they reproduce the pool once MetroTRK's never-called `TRKDoFlushCache` (whose `"DoFlushCache unimplemented!!!\n"`
+  sits between `"DoContinue\n"` and `"SendACK ..."`, the linker having stripped its code) is in the file, and the last
+  two strings, `"%02x "` and `"\n"`, belong to `fn_8008A764`, which with `fn_8008A5AC`..`fn_8008A754` is the tail of
+  `msghndlr.c`, not the head of `support.c`: `support.c`'s functions address their strings off 0x80095A78, so its pool
+  starts there. Blocker: `fn_8008A1CC` and `fn_8008A3C0` then differ by 10 words each (load order and the callee-saved
+  register for the call result); the current source holds the pool base in a declared local, and no declaration order
+  of the other locals (300 permutations) closes it.
+- `adx_dcd.c`'s `"(c)CRI"` and float constants (`.rodata` 0x80090930..0x80090968, still imported) reproduce the retail
+  pool under `-inline deferred`, but `fn_80046D94` then addresses them off one base register where retail loads each
+  with its own `lis`, so they are not in `adx_dcd.c`'s pool.
+- `ahx_synthobj.c` (above), `rna_res.c` (`lbl_80192BD0`) and `adx_fini.c` (`lbl_80186630`) reach their state through a
+  view struct that runs into the next object; each needs the real objects and the code to match with them.

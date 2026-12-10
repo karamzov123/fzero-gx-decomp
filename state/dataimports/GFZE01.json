@@ -9763,68 +9763,6 @@
     "unit_size": 9096,
     "unit_start": 2149091976
   },
-  "main:lbl_8018AE18": {
-    "address": 2149101080,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_8018AE18[]",
-        "path": "src/dol/fn_80057CC4.c"
-      },
-      {
-        "declaration": "struct fn_80057D0C_lbl_8018AE18 lbl_8018AE18[]",
-        "path": "src/dol/fn_80057D0C.c"
-      }
-    ],
-    "definition": "u8 lbl_8018AE18[4]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "fn_80057CC4",
-      "fn_80057D0C"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 1160,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/lbl_8018AE18.c",
-    "symbol": "lbl_8018AE18",
-    "unit_align": 8,
-    "unit_size": 1160,
-    "unit_start": 2149101080
-  },
-  "main:lbl_8018B2A0": {
-    "address": 2149102240,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_8018B2A0[]",
-        "path": "src/dol/fn_80058630.c"
-      },
-      {
-        "declaration": "struct fn_80058680_lbl_8018B2A0 lbl_8018B2A0[]",
-        "path": "src/dol/fn_80058680.c"
-      }
-    ],
-    "definition": "u8 lbl_8018B2A0[4]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "fn_80058630",
-      "fn_80058680"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 16392,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/lbl_8018B2A0.c",
-    "symbol": "lbl_8018B2A0",
-    "unit_align": 8,
-    "unit_size": 16392,
-    "unit_start": 2149102240
-  },
   "main:lbl_80192BD0": {
     "address": 2149133264,
     "align": 8,

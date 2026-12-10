@@ -2598,7 +2598,11 @@
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-inline",
-      "on,noauto"
+      "on,noauto",
+      "-sdata",
+      "0",
+      "-sdata2",
+      "0"
     ],
     "collapsed": true
   },
@@ -2628,7 +2632,11 @@
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-inline",
-      "on,noauto"
+      "on,noauto",
+      "-sdata",
+      "0",
+      "-sdata2",
+      "0"
     ],
     "collapsed": true
   },
@@ -21624,32 +21632,6 @@
     "symbols": [
       "lbl_1_data_2ECC",
       "lbl_1_data_3210"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_8018AE18.c",
-    "symbols": [
-      "lbl_8018AE18",
-      "lbl_8018AE1C"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_8018B2A0.c",
-    "symbols": [
-      "lbl_8018B2A0",
-      "lbl_8018B2A4"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
