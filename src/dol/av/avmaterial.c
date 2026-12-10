@@ -44,9 +44,6 @@ s32 lbl_801A6D48;
 s32 lbl_801A6D44;
 AvMaterialCallback lbl_801A6D40;
 
-extern const f32 lbl_801A7480; /* 0.0f */
-extern const f32 lbl_801A7488; /* 1.0f */
-extern const f32 lbl_801A749C; /* -1.0f */
 extern f32 (*lbl_801A6D00)[4]; /* mathutil's matrix A */
 extern f32 lbl_8019F008[7];    /* projection parameters */
 
@@ -84,20 +81,21 @@ void fn_80077654(s32 stage);
 void fn_80077714(s32 stage);
 s32 fn_80076CD4(AvMaterial *material, AvTevState *tev, AvTexture *textures, AvTevInput *input);
 
-/* WARNING: compiler-diff device, not original code: MWCC lays .bss out in first-access order, and retail's
- * order starts with lbl_8019F040 and puts lbl_8019F140 before lbl_8019F14C although no function left in the
- * TU touches them in that order (the literal pool starts with 0.0f and 255.0f for the same reason).
+/* WARNING: compiler-diff device, not original code: MWCC lays .bss out in first-access order and the literal
+ * pool in first-use order. Retail's .bss starts with lbl_8019F040 and puts lbl_8019F140 before lbl_8019F14C, and
+ * its pool starts with 0.0f and 255.0f, although no function left in the TU touches them in that order: the
+ * linker stripped the code that did. This uncalled stub stands in for it and is stripped the same way.
  * lbl_801A6D54, lbl_801A6D50, lbl_801A6D4C and lbl_801A6D48 are read but never set: the linker removed setters. */
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
+static void avmaterial_stripped_layout(void) {
     memset(&lbl_8019F040, 0, 0);
     memset(lbl_8019F060, 0, 0);
     memset(lbl_8019F090, 0, 0);
     memset(lbl_8019F120, 0, 0);
     memset(lbl_8019F130, 0, 0);
     memset(&lbl_8019F140, 0, 0);
+    lbl_8006E14C(0.0f);
+    lbl_8006E14C(255.0f);
 }
-#pragma section code_type ".text"
 
 void fn_800749B0(u32 index, void *matrix) {
     if (index == 0) {
@@ -338,6 +336,10 @@ void fn_80075080(AvMaterial *material) {
     fn_800725DC(color);
 }
 
+/* WARNING: compiler-diff device, not original code: opt_dead_assignments off keeps the one/zero/negative locals
+ * below, the float view of lbl_8019F140 keeps its base register. With the literals propagated the three
+ * constants swap f0 and f2; a Vec3 store folds the base register (6 instructions). */
+#pragma opt_dead_assignments off
 void fn_80075240(void) {
     GXStateColor black = {0, 0, 0, 0};
     GXStateColor white = {255, 255, 255, 255};
@@ -368,17 +370,15 @@ void fn_80075240(void) {
     lbl_8019F14C = up;
     lbl_8006D668(&lbl_8019F14C);
 
-    /* WARNING: compiler-diff device, not original code: named constants and the float view of lbl_8019F140;
-     * the literals swap f0 and f2, and a Vec3 store folds the base register (6 instructions) */
     {
         f32 one;
         f32 zero;
         f32 negative;
         f32 *direction;
 
-        one = lbl_801A7488;
-        negative = lbl_801A749C;
-        zero = lbl_801A7480;
+        one = 1.0f;
+        negative = -1.0f;
+        zero = 0.0f;
         direction = (f32 *)&lbl_8019F140;
         lbl_801A6D70 = one;
         lbl_801A6D6C = one;
@@ -438,6 +438,7 @@ void fn_80075240(void) {
     lbl_801A6D58 = 0;
     lbl_801A6D44 = 0;
 }
+#pragma opt_dead_assignments reset
 
 void fn_800756B0(AvModel *model, AvMaterial *material) {
     s32 i;

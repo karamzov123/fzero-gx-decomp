@@ -55,6 +55,12 @@ static inline void RestoreVertState(void) {
     GXSetVtxAttrFmtv(GX_VTXFMT3, lbl_801781F0);
 }
 
+/* WARNING: compiler-diff device, not original code: the literal pool opens with 0.0f ahead of fn_80037E30's
+ * 1.0f, the order of code the linker stripped. This uncalled stub stands in for it and is stripped the same way. */
+static void GXDraw_stripped_layout(void) {
+    GXPosition3f32(0.0f, 0.0f, 0.0f);
+}
+
 void fn_80037E30(u8 numEdges) {
     f32 temp_f29;
     f32 temp_f30;
