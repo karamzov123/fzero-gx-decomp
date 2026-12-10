@@ -98,7 +98,6 @@ void (*lbl_801A6C3C)(u32);
 u32 lbl_801A6C38;
 PerfAllocFn lbl_801A6C34;
 volatile u8 lbl_801A6C30; /* fzgx-allow: S2 SDK asynchronous state */
-extern const PerfColor lbl_801A71B8;
 u8 lbl_80178BF0[40];
 
 extern void GXReadXfRasMetric(u32 *, u32 *, u32 *, u32 *);
@@ -283,7 +282,7 @@ u32 fn_8003D918(u32 arg0, u32 arg1, u32 arg2, PerfAllocFn arg3, u32 arg4, u32 ar
 }
 
 void fn_8003DB54(u8 arg0, u32 arg1, s32 arg2) {
-    PerfColor c = lbl_801A71B8;
+    PerfColor c = {255, 25, 0, 200};
 
     lbl_801A6C48[arg0].unk00 = arg1;
     lbl_801A6C48[arg0].unk04 = arg2;
