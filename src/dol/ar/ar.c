@@ -8,6 +8,25 @@
 #include <dolphin/os/OSCache.h>
 
 
+typedef void (*ARCallback)(void);
+
+static ARCallback __AR_Callback;
+static u32 __AR_Size;
+static u32 __AR_InternalSize;
+static u32 __AR_ExpansionSize;
+static u32 __AR_StackPointer;
+static u32 __AR_FreeBlocks;
+static u32 *__AR_BlockLength;
+static volatile BOOL __AR_init_flag; /* fzgx-allow: S2 SDK asynchronous state */
+
+ARCallback ARRegisterDMACallback(ARCallback callback) {
+    ARCallback old = __AR_Callback;
+    BOOL enabled = OSDisableInterrupts();
+    __AR_Callback = callback;
+    OSRestoreInterrupts(enabled);
+    return old;
+}
+
 u32 ARGetDMAStatus(void) {
     u32 v0;
     u32 t0;
@@ -30,43 +49,36 @@ void ARStartDMA(u32 type, u32 mainmem_addr, u32 aram_addr, u32 length) {
     OSRestoreInterrupts(enabled);
 }
 
-volatile BOOL lbl_801A69FC; /* fzgx-allow: S2 SDK asynchronous state */
-u32 *lbl_801A69F8;
-u32 lbl_801A69F4;
-u32 lbl_801A69F0;
-u32 lbl_801A69EC;
-u32 lbl_801A69E8;
 
 u32 ARAlloc(u32 value) {
     register u32 previous;
     u32 state;
 
     state = OSDisableInterrupts();
-    previous = lbl_801A69F0;
-    lbl_801A69F0 += value;
-    *lbl_801A69F8 = value;
-    lbl_801A69F8 = (u32 *)((u8 *)lbl_801A69F8 + 4);
-    lbl_801A69F4 = lbl_801A69F4 - 1;
+    previous = __AR_StackPointer;
+    __AR_StackPointer += value;
+    *__AR_BlockLength = value;
+    __AR_BlockLength = (u32 *)((u8 *)__AR_BlockLength + 4);
+    __AR_FreeBlocks = __AR_FreeBlocks - 1;
     OSRestoreInterrupts(state);
     return previous;
 }
 
 u32 ARFree(u32 *arg0) {
     u32 state = OSDisableInterrupts();
-    lbl_801A69F8 = (u32 *)((u8 *)lbl_801A69F8 - 4);
+    __AR_BlockLength = (u32 *)((u8 *)__AR_BlockLength - 4);
     if (arg0 != 0) {
-        *arg0 = *lbl_801A69F8;
+        *arg0 = *__AR_BlockLength;
     }
     {
-        u32 value = *lbl_801A69F8;
-        lbl_801A69F0 = lbl_801A69F0 - value;
-        lbl_801A69F4 = lbl_801A69F4 + 1;
+        u32 value = *__AR_BlockLength;
+        __AR_StackPointer = __AR_StackPointer - value;
+        __AR_FreeBlocks = __AR_FreeBlocks + 1;
     }
     OSRestoreInterrupts(state);
-    return lbl_801A69F0;
+    return __AR_StackPointer;
 }
 
-typedef void (*ARCallback)(void);
 
 void OSRegisterVersion(const char *id);
 
@@ -74,7 +86,6 @@ __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterr
 
 const char *__ARVersion = "<< Dolphin SDK - AR\trelease build: Sep  5 2002 05:34:27 (0x2301) >>";
 
-extern ARCallback lbl_801A69E0;
 
 // Hardware or OS state can change asynchronously.
 
@@ -85,23 +96,23 @@ void __ARChecksize(void);
 u32 ARInit(u32 *stack_index_addr, u32 num_entries) {
     BOOL old;
     u16 refresh;
-    if (lbl_801A69FC == 1) {
+    if (__AR_init_flag == 1) {
         return 0x4000;
     }
     OSRegisterVersion(__ARVersion);
     old = OSDisableInterrupts();
-    lbl_801A69E0 = 0;
+    __AR_Callback = 0;
     __OSSetInterruptHandler(6, __ARHandler);
     __OSUnmaskInterrupts((0x80000000u >> (6)));
-    lbl_801A69F0 = 0x4000;
-    lbl_801A69F4 = num_entries;
-    lbl_801A69F8 = stack_index_addr;
+    __AR_StackPointer = 0x4000;
+    __AR_FreeBlocks = num_entries;
+    __AR_BlockLength = stack_index_addr;
     refresh = (u16)(__DSPRegs[13] & 0x000000ff);
     __DSPRegs[13] = (u16)((__DSPRegs[13] & ~0x000000ff) | (refresh & 0x000000ff));
     __ARChecksize();
-    lbl_801A69FC = 1;
+    __AR_init_flag = 1;
     OSRestoreInterrupts(old);
-    return lbl_801A69F0;
+    return __AR_StackPointer;
 }
 
 void __ARHandler(__OSInterrupt interrupt, OSContext *context) {
@@ -112,8 +123,8 @@ void __ARHandler(__OSInterrupt interrupt, OSContext *context) {
     __DSPRegs[5] = tmp;
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(&exceptionContext);
-    if (lbl_801A69E0) {
-        (*lbl_801A69E0)();
+    if (__AR_Callback) {
+        (*__AR_Callback)();
     }
     OSClearContext(&exceptionContext);
     OSSetCurrentContext(context);
@@ -123,7 +134,6 @@ void *memset(void *dest, int value, size_t n);
 
 void __ARClearInterrupt(void);
 
-extern u32 lbl_801A69E4;
 
 
 
@@ -186,7 +196,7 @@ void __ARChecksize(void) {
     while (!(__DSPRegs[11] & 1))
         ;
     ARAM_mode = 3;
-    ARAM_size = lbl_801A69E8 = 0x1000000;
+    ARAM_size = __AR_InternalSize = 0x1000000;
     __DSPRegs[9] = (u16)((__DSPRegs[9] & ~(0x00000007 | 0x00000038)) | 0x20 | 2 | 1);
     test_data = (u32 *)((((u32)((u32)(test_data_pad)) + 32 - 1) & ~(32 - 1)));
     dummy_data = (u32 *)((((u32)((u32)(dummy_data_pad)) + 32 - 1) & ~(32 - 1)));
@@ -202,7 +212,7 @@ void __ARChecksize(void) {
     }
     DCFlushRange((void *)test_data, 0x20);
     DCFlushRange((void *)dummy_data, 0x20);
-    lbl_801A69EC = 0;
+    __AR_ExpansionSize = 0;
     DCInvalidateRange((void *)save1, 0x20);
     __ARReadDMA((u32)save1, ARAM_size + 0, 0x20);
     PPCSync();
@@ -234,7 +244,7 @@ void __ARChecksize(void) {
             __ARWriteDMA((u32)save1, ARAM_size + 0x0000000, 0x20);
             ARAM_mode |= 0 << 1;
             ARAM_size += 0x0200000;
-            lbl_801A69EC = 0x0200000;
+            __AR_ExpansionSize = 0x0200000;
         } else {
             __ARWriteDMA((u32)dummy_data, ARAM_size + 0x1000000, 0x20);
             __ARWriteDMA((u32)test_data, ARAM_size + 0x0000000, 0x20);
@@ -247,7 +257,7 @@ void __ARChecksize(void) {
                 __ARWriteDMA((u32)save2, ARAM_size + 0x0200000, 0x20);
                 ARAM_mode |= 4 << 1;
                 ARAM_size += 0x0400000;
-                lbl_801A69EC = 0x0400000;
+                __AR_ExpansionSize = 0x0400000;
             } else {
                 __ARWriteDMA((u32)dummy_data, ARAM_size + 0x0000200, 0x20);
                 __ARWriteDMA((u32)test_data, ARAM_size + 0x0000000, 0x20);
@@ -261,7 +271,7 @@ void __ARChecksize(void) {
                     __ARWriteDMA((u32)save3, ARAM_size + 0x1000000, 0x20);
                     ARAM_mode |= 8 << 1;
                     ARAM_size += 0x0800000;
-                    lbl_801A69EC = 0x0800000;
+                    __AR_ExpansionSize = 0x0800000;
                 } else {
                     __ARWriteDMA((u32)dummy_data, ARAM_size + 0x0400000, 0x20);
                     __ARWriteDMA((u32)test_data, ARAM_size + 0x0000000, 0x20);
@@ -276,7 +286,7 @@ void __ARChecksize(void) {
                         __ARWriteDMA((u32)save4, ARAM_size + 0x0000200, 0x20);
                         ARAM_mode |= 12 << 1;
                         ARAM_size += 0x1000000;
-                        lbl_801A69EC = 0x1000000;
+                        __AR_ExpansionSize = 0x1000000;
                     } else {
                         __ARWriteDMA((u32)save1, ARAM_size + 0x0000000, 0x20);
                         __ARWriteDMA((u32)save2, ARAM_size + 0x0200000, 0x20);
@@ -285,7 +295,7 @@ void __ARChecksize(void) {
                         __ARWriteDMA((u32)save5, ARAM_size + 0x0400000, 0x20);
                         ARAM_mode |= 16 << 1;
                         ARAM_size += 0x2000000;
-                        lbl_801A69EC = 0x2000000;
+                        __AR_ExpansionSize = 0x2000000;
                     }
                 }
             }
@@ -293,5 +303,5 @@ void __ARChecksize(void) {
         __DSPRegs[9] = (u16)((__DSPRegs[9] & ~(0x07 | 0x38)) | ARAM_mode);
     }
     *(u32 *)((void *)((u32)(0x00D0) + (0xC000 << 16))) = ARAM_size;
-    lbl_801A69E4 = ARAM_size;
+    __AR_Size = ARAM_size;
 }

@@ -226,8 +226,6 @@ void __AIDHandler(s16 interrupt, OSContext *context) {
     OSSetCurrentContext(context);
 }
 
-extern u32 lbl_801A69E0;
-
 /* Dolphin SDK ai/ai.c: __AICallbackStackSwitch is a CodeWarrior asm function in the
  * original. It saves the stack pointer, switches r1 to the DMA callback stack, calls the
  * callback through LR and restores the old stack (fralloc builds the frame). */
@@ -297,14 +295,4 @@ void __AI_SRC_INIT(void) {
     }
     while ((rising_48khz + temp) > OSGetTime())
         ;
-}
-
-extern u32 lbl_801A69E0;
-
-u32 fn_8001E7E4(u32 value) {
-    u32 previous = lbl_801A69E0;
-    BOOL state = OSDisableInterrupts();
-    lbl_801A69E0 = value;
-    OSRestoreInterrupts(state);
-    return previous;
 }

@@ -1203,7 +1203,7 @@
       "file": "ai.c",
       "text": [
         "8001DF44",
-        "8001E828"
+        "8001E7E4"
       ],
       "functions": [
         "AIInitDMA",
@@ -1223,8 +1223,7 @@
         "__AISHandler",
         "__AIDHandler",
         "__AICallbackStackSwitch",
-        "__AI_SRC_INIT",
-        "fn_8001E7E4"
+        "__AI_SRC_INIT"
       ],
       "how": {
         "sdkimport": 11,
@@ -1236,10 +1235,11 @@
     {
       "file": "ar.c",
       "text": [
-        "8001E828",
+        "8001E7E4",
         "80020360"
       ],
       "functions": [
+        "ARRegisterDMACallback",
         "ARGetDMAStatus",
         "ARStartDMA",
         "ARAlloc",

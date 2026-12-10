@@ -729,7 +729,7 @@ dol/pad/Pad.c:
 	.sbss       start:0x801A6978 end:0x801A69A0 align:8
 
 dol/ai/ai.c:
-	.text       start:0x8001DF44 end:0x8001E828 align:4
+	.text       start:0x8001DF44 end:0x8001E7E4 align:4
 	.sbss       start:0x801A69A0 end:0x801A69E0 align:4
 
 dol/os/OSResetSW.c:
@@ -760,10 +760,10 @@ dol/gx/GXTransform.c:
 	.sdata2     start:0x801A7160 end:0x801A7178 align:8
 
 dol/ar/ar.c:
-	.text       start:0x8001E828 end:0x80020360 align:4
+	.text       start:0x8001E7E4 end:0x80020360 align:4
 	.data       start:0x80124638 end:0x80124680 align:8
 	.sdata      start:0x801A64D8 end:0x801A64E0 align:8
-	.sbss       start:0x801A69E8 end:0x801A6A00 align:4
+	.sbss       start:0x801A69E0 end:0x801A6A00 align:8
 
 dol/gx/GXTev.c:
 	.text       start:0x80037014 end:0x800377F8 align:4
@@ -1035,6 +1035,7 @@ dol/C_MTXFrustum.c:
 dol/dvd/dvdlow.c:
 	.text       start:0x80015F80 end:0x80016DC0
 	.bss        start:0x8015CD70 end:0x8015CE40 align:8
+	.sdata      start:0x801A6468 end:0x801A6470 align:8
 	.sbss       start:0x801A6858 end:0x801A68A0 align:4
 
 dol/VI.c:
@@ -1469,16 +1470,13 @@ dol/data/FifoObj.c:
 	.bss        start:0x80178098 end:0x80178118 align:8
 
 dol/data/__EXIVersion.c:
-	.sdata      start:0x801A6460 end:0x801A6470 align:8
+	.sdata      start:0x801A6460 end:0x801A6468 align:8
 
 dol/data/lbl_801A64D0.c:
 	.sdata      start:0x801A64D0 end:0x801A64D8 align:16
 
 dol/data/lbl_801A64E0.c:
 	.sdata      start:0x801A64E0 end:0x801A6620 align:16
-
-dol/data/lbl_801A69E0.c:
-	.sbss       start:0x801A69E0 end:0x801A69E8 align:32
 
 dol/data/__piReg.c:
 	.sbss       start:0x801A6BC8 end:0x801A6BD0 align:8

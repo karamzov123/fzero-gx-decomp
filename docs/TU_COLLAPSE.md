@@ -3482,3 +3482,17 @@ Japan/PAL image. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure
 
 `OSFont.c` and `OSSync.c` build in every region; their renamed symbols (`FontEncode`, `DefaultSwitchThreadCallback`)
 follow in the Japan and PAL symbol files. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+### `dvdlow.c` and `ar.c` own their small data; `ARRegisterDMACallback` moves to `ar.c` (2026-12-10)
+
+- `dvdlow.c`: `.sdata` 0x801A6468 is the SDK's `static BOOL FirstRead = TRUE;` (cut from the `__EXIVersion`
+  import unit, which keeps the EXI version pointer: `EXIBios.c` builds in Japan and PAL, whose symbol files
+  name neither it nor its string).
+- `ar.c`: the function at 0x8001E7E4 that swaps the DMA callback is the SDK's `ARRegisterDMACallback`, the first
+  function of `ar.c`; the TU map had it at the end of `ai.c`. `ar.c`'s `.sbss` 0x801A69E0..0x801A6A00 is the SDK's
+  eight statics in declaration order (`__AR_Callback`, `__AR_Size`, `__AR_InternalSize`, `__AR_ExpansionSize`,
+  `__AR_StackPointer`, `__AR_FreeBlocks`, `__AR_BlockLength`, `__AR_init_flag`). As plain globals the same
+  objects only laid out in reverse declaration order, which is why they had been declared backwards. `arq.c`
+  calls `ARRegisterDMACallback` by name, renamed in all three symbol files.
+
+1 data unit retired. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
