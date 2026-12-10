@@ -65,6 +65,13 @@ struct fn_80070D60_Arg0 {
     u32 unk_14;
 };
 
+/* WARNING: compiler-diff device, not original code: the pool opens with 0.0f and the unsigned conversion
+ * constant ahead of fn_800718BC's 10.0f, the order of code the linker stripped. This uncalled stub stands in for it
+ * and is stripped the same way. */
+static void avload_stripped_layout(GXTexObj *obj, u8 lod) {
+    GXInitTexObjLOD(obj, 0, 0, 0.0f, lod, 0.0f, 0, 0, 0);
+}
+
 void fn_80070D60(struct fn_80070D60_Arg0 *arg0) {
     lbl_801A6D24 = arg0->unk_0;
     lbl_801A6D20 = arg0->unk_4;

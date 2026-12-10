@@ -212,6 +212,7 @@ dol/av/avload.c:
 	.text       start:0x80070D60 end:0x80071C04 align:4
 	.data       start:0x8015AB70 end:0x8015AC68 align:8
 	.sbss       start:0x801A6D08 end:0x801A6D28 align:8
+	.sdata2     start:0x801A7428 end:0x801A7448 align:8
 
 dol/adx/adx_sjd.c:
 	.text       start:0x80041410 end:0x8004251C align:4
@@ -443,6 +444,7 @@ dol/av/avmaterial.c:
 	.data       start:0x8015AD10 end:0x8015AD38 align:8
 	.bss        start:0x8019F040 end:0x801A3280 align:32
 	.sbss       start:0x801A6D40 end:0x801A6D90 align:8
+	.sdata2     start:0x801A7480 end:0x801A74A8 align:8
 	.sbss2      start:0x801A7928 end:0x801A792C align:8
 
 dol/av/avdisp.c:
@@ -748,6 +750,7 @@ dol/gx/GXBump.c:
 
 dol/gx/GXTransform.c:
 	.text       start:0x80038A88 end:0x8003910C align:4
+	.sdata2     start:0x801A7160 end:0x801A7178 align:8
 
 dol/ar/ar.c:
 	.text       start:0x8001E828 end:0x80020360 align:4
@@ -1165,6 +1168,7 @@ dol/ahx/ahx_decode.c:
 dol/gx/GXDraw.c:
 	.text       start:0x80037E30 end:0x80038878 align:4
 	.bss        start:0x80178118 end:0x801783A0 align:8
+	.sdata2     start:0x801A7130 end:0x801A7160 align:8
 
 dol/gx/GXStubs.c:
 	.text       start:0x80038878 end:0x8003887C align:4
@@ -1386,27 +1390,6 @@ dol/data/lbl_80094E80.c:
 
 
 
-dol/data/lbl_801A7130.c:
-	.sdata2     start:0x801A7130 end:0x801A7138 align:8
-
-dol/data/lbl_801A7138.c:
-	.sdata2     start:0x801A7138 end:0x801A7140 align:8
-
-dol/data/lbl_801A7140.c:
-	.sdata2     start:0x801A7140 end:0x801A7150 align:8
-
-dol/data/lbl_801A7150.c:
-	.sdata2     start:0x801A7150 end:0x801A7158 align:8
-
-dol/data/lbl_801A7158.c:
-	.sdata2     start:0x801A7158 end:0x801A7160 align:8
-
-dol/data/lbl_801A7160.c:
-	.sdata2     start:0x801A7160 end:0x801A7170 align:8
-
-dol/data/lbl_801A7170.c:
-	.sdata2     start:0x801A7170 end:0x801A7178 align:8
-
 dol/data/lbl_801A71B8.c:
 	.sdata2     start:0x801A71B8 end:0x801A71C0 align:8
 
@@ -1433,27 +1416,6 @@ dol/data/lbl_801A7388.c:
 
 dol/data/lbl_801A7390.c:
 	.sdata2     start:0x801A7390 end:0x801A7398 align:8
-
-dol/data/lbl_801A7428.c:
-	.sdata2     start:0x801A7428 end:0x801A7438 align:8
-
-dol/data/lbl_801A7438.c:
-	.sdata2     start:0x801A7438 end:0x801A7448 align:8
-
-dol/data/lbl_801A7480.c:
-	.sdata2     start:0x801A7480 end:0x801A7488 align:8
-
-dol/data/lbl_801A7488.c:
-	.sdata2     start:0x801A7488 end:0x801A7490 align:8
-
-dol/data/lbl_801A7490.c:
-	.sdata2     start:0x801A7490 end:0x801A7498 align:8
-
-dol/data/lbl_801A7498.c:
-	.sdata2     start:0x801A7498 end:0x801A74A0 align:8
-
-dol/data/lbl_801A74A0.c:
-	.sdata2     start:0x801A74A0 end:0x801A74A8 align:8
 
 
 

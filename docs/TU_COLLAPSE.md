@@ -3347,3 +3347,33 @@ now one GC/1.3.2 unit that owns `.rodata` 0x41F0..0x42A0, `.data` 0x2A0C0..0x2CD
 Japan/PAL: the unit is USA-only. The committed units that also built for other regions (`fn_1_9AA2C` for Japan;
 `fn_1_9AD20` and `fn_1_9D360` for Japan and PAL) are kept in `background_regional.c`. Units: 14 code + 10 data
 retired, 1 code added, 1 data renamed.
+
+### DOL literal pools owned by four TUs: `avmaterial.c`, `avload.c`, `GXTransform.c`, `GXDraw.c` (2026-12-10)
+
+Each of these one-unit TUs compiled every literal its pool needed, but in another order, so `units.json` `pool`
+rebound the private literals to `.sdata2` import units after the compile. Retail's order shows code the linker
+removed: a value that comes first in the pool is first used by no surviving function. The DOL link dead-strips an
+uncalled `static` function the same way the REL partial link does (checked: none of the four stubs is in
+`main.elf`), so each TU now carries a marked uncalled stub ahead of its first function that uses those values first.
+
+| TU | retail pool | stub uses | retired |
+|---|---|---|---|
+| `avmaterial.c` | 0x801A7480..0x801A74A8: 0.0f, 255.0f, 1.0f, ... | 0.0f, 255.0f, and the `.bss` first-access order the `.fzgxpool` primer gave | primer, pool map, 5 data units |
+| `avload.c` | 0x801A7428..0x801A7448: 0.0f, unsigned conversion, 10.0f, signed conversion | 0.0f and a `u8` to `f32` argument | pool map, 2 data units |
+| `GXTransform.c` | 0x801A7160..0x801A7178: 0.5f before `GXGetProjectionv`'s conversion constant | 0.5f | pool map, 2 data units, `extern f64 lbl_801A7168` |
+| `GXDraw.c` | 0x801A7130..0x801A7160: 0.0f before `fn_80037E30`'s 1.0f | 0.0f | pool map, 5 data units |
+
+`fn_80075240` read `1.0f`, `-1.0f` and `0.0f` through the names of avmaterial's pool entries, which kept the TU
+from owning its pool. As literals they are propagated and the three constants swap `f0` and `f2`. No order fixes
+that: 144 declaration/assignment orders, 360 statement orders, chained stores, a `Vec3 *` view and an inline setter
+all leave 9 to 27 differing lines. `#pragma opt_dead_assignments off` scoped to the function keeps
+the three locals and matches (marked device; as a TU-wide setting it changes three other functions).
+
+`adopt_pool.py` now reads only the objects `build.ninja` builds: stale objects of retired units in `build/`
+(`avdisp_mat.o`, `avdisp_mtx.o`) reported references that no longer exist.
+
+Not adopted: `lg.c` (its pool 0x801A7370..0x801A7398 holds six values no surviving code reads and is addressed
+through named pool entries and `volatile` devices), `reverb_hi.c` (the private pool spans a second TU's pool; 1.0f
+appears twice), `msghndlr.c` (its `.rodata` strings are reached through a byte view at fixed offsets past its own
+range). USA-verified: 16/16 hashes. `avload.c` and `GXTransform.c` also build for Japan; the derived Japan split
+configures, but no Japan image was available to hash-check it.
