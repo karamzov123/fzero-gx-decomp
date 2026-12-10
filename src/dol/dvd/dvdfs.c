@@ -337,6 +337,3 @@ u32 DVDGetTransferredSize(DVDCommandBlock *block) {
         return block->transferredSize + (block->currTransferSize - __DIRegs[6]);
     }
 }
-
-void fn_80017768(void) {
-}

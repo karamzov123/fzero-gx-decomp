@@ -9,7 +9,7 @@ typedef struct {
     DVDCommandBlock *prev;
 } DVDQueue;
 
-extern DVDQueue WaitingQueue[MAX_QUEUES];
+static DVDQueue WaitingQueue[MAX_QUEUES];
 
 void __DVDClearWaitingQueue(void) {
     u32 i;

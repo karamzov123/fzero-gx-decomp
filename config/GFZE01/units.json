@@ -4104,19 +4104,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_8015CEB0.c",
-    "symbols": [
-      "lbl_8015CEB0",
-      "WaitingQueue"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/FifoObj.c",
     "symbols": [
       "FifoObj"
@@ -4445,18 +4432,6 @@
     "source": "dol/data/lbl_80123D00.c",
     "symbols": [
       "lbl_80123D00"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_80124110.c",
-    "symbols": [
-      "lbl_80124110"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -4847,22 +4822,6 @@
     "symbols": [
       "__EXIVersion",
       "lbl_801A6468"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/__DVDVersion.c",
-    "symbols": [
-      "__DVDVersion",
-      "autoInvalidation",
-      "lbl_801A6480",
-      "lbl_801A6484",
-      "lbl_801A648C"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -5317,6 +5276,7 @@
     "module": "main",
     "source": "dol/dvd/dvd.c",
     "symbols": [
+      "defaultOptionalCommandChecker",
       "AlarmHandler",
       "DVDCancelAsync",
       "DVDCancel",
@@ -5402,8 +5362,7 @@
       "fn_80017590",
       "DVDReadPrio",
       "fn_800176D8",
-      "DVDGetTransferredSize",
-      "fn_80017768"
+      "DVDGetTransferredSize"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
