@@ -4122,52 +4122,11 @@
   },
   {
     "module": "main",
-    "source": "dol/data/TRK_saved_exceptionID.c",
-    "symbols": [
-      "TRK_saved_exceptionID",
-      "gTRKState"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/gTRKCPUState.c",
-    "symbols": [
-      "gTRKCPUState"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/gTRKInputPendingPtr.c",
     "symbols": [
       "gTRKInputPendingPtr"
     ],
     "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/gTRKRestoreFlags.c",
-    "symbols": [
-      "gTRKRestoreFlags",
-      "gTRKExceptionStatus",
-      "lbl_8015B884",
-      "lbl_8015B898",
-      "gDBCommTable"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
     "data": true,
     "mw_version": null,
     "extra_cflags": []
@@ -8054,7 +8013,11 @@
       "-use_lmw_stmw",
       "on",
       "-str",
-      "reuse,readonly"
+      "reuse,readonly",
+      "-sdata",
+      "0",
+      "-sdata2",
+      "0"
     ],
     "collapsed": true
   },
@@ -20503,18 +20466,6 @@
       "lbl_801873D8",
       "lbl_801873DC",
       "lbl_801873EC"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_80188870.c",
-    "symbols": [
-      "lbl_80188870"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],

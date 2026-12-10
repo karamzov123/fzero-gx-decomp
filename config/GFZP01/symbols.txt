@@ -2496,6 +2496,7 @@ jumptable_8015B7C0 = .data:0x8015E1C0; // type:object
 gTRKExceptionStatus = .data:0x8015E274; // type:object
 lbl_8015B884 = .data:0x8015E284; // type:object
 lbl_8015B898 = .data:0x8015E298; // type:object
+gDBCommTable = .data:0x8015E2D8; // type:object
 lbl_8015B900 = .data:0x8015E300; // type:object
 lbl_8015B920 = .bss:0x8015E320; // type:object
 lbl_8015B940 = .bss:0x8015E340; // type:object

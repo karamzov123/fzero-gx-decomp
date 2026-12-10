@@ -17,7 +17,7 @@ typedef struct DBCommTable {
     u32 post_stop;
 } DBCommTable;
 
-extern DBCommTable gDBCommTable[];
+DBCommTable gDBCommTable = {0};
 const u8 EndofProgramInstruction[4] = {
     0x00U, 0x45U, 0x4EU, 0x44U
 };
@@ -128,38 +128,38 @@ void TRK_board_display(u32 arg0) {
 }
 
 void UnreserveEXI2Port(void) {
-    ((DBCommVoidFn)gDBCommTable[0].pre_continue)();
+    ((DBCommVoidFn)gDBCommTable.pre_continue)();
 }
 
 void ReserveEXI2Port(void) {
-    ((DBCommVoidFn)gDBCommTable[0].post_stop)();
+    ((DBCommVoidFn)gDBCommTable.post_stop)();
 }
 
 s32 fn_8008D398(u32 arg0, u32 arg1) {
     u32 t0;
-    t0 = ((DBCommIOFn)gDBCommTable[0].write)(arg0, arg1);
+    t0 = ((DBCommIOFn)gDBCommTable.write)(arg0, arg1);
     return ((s32)((-t0) | t0) >> 31);
 }
 
 s32 fn_8008D3D4(u32 arg0, u32 arg1) {
     u32 t0;
-    t0 = ((DBCommIOFn)gDBCommTable[0].read)(arg0, arg1);
+    t0 = ((DBCommIOFn)gDBCommTable.read)(arg0, arg1);
     return ((s32)((-t0) | t0) >> 31);
 }
 
 void fn_8008D410(void) {
-    ((DBCommVoidFn)gDBCommTable[0].peek)();
+    ((DBCommVoidFn)gDBCommTable.peek)();
 }
 
 void fn_8008D440(void) {
-    if (TRK_Use_BBA[0] == 0 && gDBCommTable[0].initialize_interrupts != 0) {
-        ((DBCommVoidFn)gDBCommTable[0].initialize_interrupts)();
+    if (TRK_Use_BBA[0] == 0 && gDBCommTable.initialize_interrupts != 0) {
+        ((DBCommVoidFn)gDBCommTable.initialize_interrupts)();
     }
 }
 
 s32 TRKInitializeIntDrivenUART(u32 arg0, u32 arg1, u32 arg2, void **arg3) {
-    ((DBCommInitFn)gDBCommTable[0].initialize)((u32)arg3, (u32)TRKEXICallBack, arg2, (u32)arg3);
-    ((DBCommVoidFn)gDBCommTable[0].open)();
+    ((DBCommInitFn)gDBCommTable.initialize)((u32)arg3, (u32)TRKEXICallBack, arg2, (u32)arg3);
+    ((DBCommVoidFn)gDBCommTable.open)();
     return 0;
 }
 
@@ -172,44 +172,44 @@ s32 InitMetroTRKCommTable(s32 transport) {
     if (transport == 2) {
         OSReport((const char *)(str + 0x20));
         TRK_Use_BBA[0] = 1;
-        gDBCommTable[0].initialize = (u32)udp_cc_initialize;
-        gDBCommTable[0].open = (u32)udp_cc_open;
-        gDBCommTable[0].close = (u32)udp_cc_close;
-        gDBCommTable[0].read = (u32)udp_cc_read;
-        gDBCommTable[0].write = (u32)udp_cc_write;
-        gDBCommTable[0].shutdown = (u32)udp_cc_shutdown;
-        gDBCommTable[0].peek = (u32)udp_cc_peek;
-        gDBCommTable[0].pre_continue = (u32)udp_cc_pre_continue;
-        gDBCommTable[0].post_stop = (u32)udp_cc_post_stop;
-        gDBCommTable[0].initialize_interrupts = 0;
+        gDBCommTable.initialize = (u32)udp_cc_initialize;
+        gDBCommTable.open = (u32)udp_cc_open;
+        gDBCommTable.close = (u32)udp_cc_close;
+        gDBCommTable.read = (u32)udp_cc_read;
+        gDBCommTable.write = (u32)udp_cc_write;
+        gDBCommTable.shutdown = (u32)udp_cc_shutdown;
+        gDBCommTable.peek = (u32)udp_cc_peek;
+        gDBCommTable.pre_continue = (u32)udp_cc_pre_continue;
+        gDBCommTable.post_stop = (u32)udp_cc_post_stop;
+        gDBCommTable.initialize_interrupts = 0;
         /* BBA setup succeeds directly; stub status only applies to the other transports. */
         return 0;
     } else if (transport == 1) {
         OSReport((const char *)(str + 0x38));
         result = Hu_IsStub();
-        gDBCommTable[0].initialize = (u32)gdev_cc_initialize;
-        gDBCommTable[0].open = (u32)gdev_cc_open;
-        gDBCommTable[0].close = (u32)gdev_cc_close;
-        gDBCommTable[0].read = (u32)gdev_cc_read;
-        gDBCommTable[0].write = (u32)gdev_cc_write;
-        gDBCommTable[0].shutdown = (u32)gdev_cc_shutdown;
-        gDBCommTable[0].peek = (u32)gdev_cc_peek;
-        gDBCommTable[0].pre_continue = (u32)gdev_cc_pre_continue;
-        gDBCommTable[0].post_stop = (u32)gdev_cc_post_stop;
-        gDBCommTable[0].initialize_interrupts = (u32)gdev_cc_initinterrupts;
+        gDBCommTable.initialize = (u32)gdev_cc_initialize;
+        gDBCommTable.open = (u32)gdev_cc_open;
+        gDBCommTable.close = (u32)gdev_cc_close;
+        gDBCommTable.read = (u32)gdev_cc_read;
+        gDBCommTable.write = (u32)gdev_cc_write;
+        gDBCommTable.shutdown = (u32)gdev_cc_shutdown;
+        gDBCommTable.peek = (u32)gdev_cc_peek;
+        gDBCommTable.pre_continue = (u32)gdev_cc_pre_continue;
+        gDBCommTable.post_stop = (u32)gdev_cc_post_stop;
+        gDBCommTable.initialize_interrupts = (u32)gdev_cc_initinterrupts;
     } else if (transport == 0) {
         OSReport((const char *)(str + 0x5c));
         result = AMC_IsStub();
-        gDBCommTable[0].initialize = (u32)ddh_cc_initialize;
-        gDBCommTable[0].open = (u32)ddh_cc_open;
-        gDBCommTable[0].close = (u32)ddh_cc_close;
-        gDBCommTable[0].read = (u32)ddh_cc_read;
-        gDBCommTable[0].write = (u32)ddh_cc_write;
-        gDBCommTable[0].shutdown = (u32)ddh_cc_shutdown;
-        gDBCommTable[0].peek = (u32)ddh_cc_peek;
-        gDBCommTable[0].pre_continue = (u32)ddh_cc_pre_continue;
-        gDBCommTable[0].post_stop = (u32)ddh_cc_post_stop;
-        gDBCommTable[0].initialize_interrupts = (u32)ddh_cc_initinterrupts;
+        gDBCommTable.initialize = (u32)ddh_cc_initialize;
+        gDBCommTable.open = (u32)ddh_cc_open;
+        gDBCommTable.close = (u32)ddh_cc_close;
+        gDBCommTable.read = (u32)ddh_cc_read;
+        gDBCommTable.write = (u32)ddh_cc_write;
+        gDBCommTable.shutdown = (u32)ddh_cc_shutdown;
+        gDBCommTable.peek = (u32)ddh_cc_peek;
+        gDBCommTable.pre_continue = (u32)ddh_cc_pre_continue;
+        gDBCommTable.post_stop = (u32)ddh_cc_post_stop;
+        gDBCommTable.initialize_interrupts = (u32)ddh_cc_initinterrupts;
     } else {
         OSReport((const char *)(str + 0x80), transport);
         OSReport((const char *)(str + 0xac));

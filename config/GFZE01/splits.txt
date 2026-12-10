@@ -316,6 +316,7 @@ dol/ax/AXSPB.c:
 dol/fn_800565F0.c:
 	.text       start:0x800565F0 end:0x800565FC align:4
 	.data       start:0x801322C8 end:0x801322D0 align:8
+	.bss        start:0x80188870 end:0x80188970 align:8
 
 dol/ax/AXProf.c:
 	.text       start:0x800235D4 end:0x80023684 align:4
@@ -570,7 +571,8 @@ dol/av/mathutil_vec.c:
 dol/trk/targimpl.c:
 	.text       start:0x8008B0E0 end:0x8008CB40 align:4
 	.rodata     start:0x80095B20 end:0x80095BB8 align:8
-	.bss        start:0x801A5590 end:0x801A5638 align:4
+	.data       start:0x8015B868 end:0x8015B898 align:8
+	.bss        start:0x801A50B8 end:0x801A5638 align:8
 
 dol/trk/mpc_7xx_603e.c:
 	.text       start:0x8008CB40 end:0x8008CEB0 align:4
@@ -578,11 +580,13 @@ dol/trk/mpc_7xx_603e.c:
 dol/trk/dolphin_trk.c:
 	.init       start:0x80005518 end:0x80005544 align:4
 	.text       start:0x8008CEB0 end:0x8008D1CC align:4
+	.data       start:0x8015B898 end:0x8015B8D8 align:8
 	.bss        start:0x801A5638 end:0x801A5640 align:4
 
 dol/trk/dolphin_trk_glue.c:
 	.text       start:0x8008D224 end:0x8008D77C align:4
 	.rodata     start:0x80095BC8 end:0x80095CD0 align:4
+	.data       start:0x8015B8D8 end:0x8015B900 align:8
 
 
 dol/adx/gcci.c:
@@ -1241,9 +1245,6 @@ dol/data/lbl_80095910.c:
 dol/data/lbl_80176160.c:
 	.bss        start:0x80176160 end:0x80177BA0 align:32
 
-dol/data/gTRKCPUState.c:
-	.bss        start:0x801A5160 end:0x801A5590 align:8
-
 dol/gTRKInterruptVectorTable.c:
 	.init       start:0x800035E4 end:0x80005518 align:4
 
@@ -1390,9 +1391,6 @@ dol/data/lbl_801A7390.c:
 
 
 
-dol/data/TRK_saved_exceptionID.c:
-	.bss        start:0x801A50B8 end:0x801A5160 align:8
-
 dol/data/lbl_8012AA60.c:
 	.data       start:0x8012AA60 end:0x8012AD40 align:32
 
@@ -1449,9 +1447,6 @@ dol/locale.c:
 	.rodata     start:0x80094FB8 end:0x80094FC0 align:8
 	.data       start:0x8015B400 end:0x8015B438 align:8
 
-dol/data/gTRKRestoreFlags.c:
-	.data       start:0x8015B868 end:0x8015B900 align:8
-
 dol/data/lbl_80090990.c:
 	.rodata     start:0x80090990 end:0x800909C0 align:16
 
@@ -1475,9 +1470,6 @@ dol/data/lbl_801A64E0.c:
 
 dol/data/lbl_801A6648.c:
 	.sdata      start:0x801A6648 end:0x801A6650 align:8
-
-dol/data/lbl_80188870.c:
-	.bss        start:0x80188870 end:0x80188970 align:8
 
 dol/thp/THPDec.c:
 	.text       start:0x80039C40 end:0x8003BE1C align:4

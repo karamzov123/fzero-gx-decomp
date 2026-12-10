@@ -157,7 +157,10 @@ def main():
     names = sorted((n for n, (s, a, z) in syms.items() if s == sec and lo <= a < hi), key=lambda n: syms[n][1])
     path = pathlib.Path('src', source); text = path.read_text()
     owner = {n: pathlib.Path('src', u['source']).read_text() for u in units if u.get('data') and u['module'] == 'main' for n in u['symbols']}
-    before = code(probe(text), syms, sec, None, pool)
+    first = probe(text)
+    before = code(first, syms, sec, None, pool)
+    # Objects the TU already defines in SEC (a range that extends the unit's existing split) stay as they are.
+    defined = {n for n, s, *_ in first['defs'] if s == sec}
     if '--literals' in sys.argv:
         new, info = literals(source, sec, lo, hi, unit, syms, names, probe, path, text, pool)
         why = info if new is None else None
@@ -184,7 +187,7 @@ def main():
             return subprocess.run([sys.executable, 'tools/consolidate/tu_own_data.py', source, sec, f'{lo:X}', f'{hi:X}', '--apply']).returncode
         return 0
     edits = []
-    for n in names:
+    for n in [n for n in names if n not in defined]:
         ex, fallback, out = choices(text, n, syms[n][2], probe, owner.get(n, ''))
         edits.append((n, ex, fallback, out))
         if ex and not out:
@@ -201,7 +204,7 @@ def main():
     flagsets = [None] + ([['-sdata', '0', '-sdata2', '0']] if sec in ('.bss', '.data', '.rodata') else [])
     base_cf = probe.cf
     for flags, style, (pre, post), pick in itertools.product(flagsets, styles, prefixes, itertools.product(*[range(max(1, len(o))) for _, _, _, o in edits])):
-        if style != 'place' and len(names) == 1:
+        if style != 'place' and len(edits) == 1:
             continue
         probe.cf = base_cf + (' ' + ' '.join(flags) if flags else '')
         new, subs, defs = text, [], []

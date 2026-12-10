@@ -3517,3 +3517,27 @@ clean; Japan and PAL configure.
   statics; left uninitialized they follow the statics in reverse order.
 
 3 data units retired. USA-only TU; 16/16 hashes, lint clean.
+
+### TRK's `targimpl.c`, `dolphin_trk.c` and `dolphin_trk_glue.c`, and `gcci_sub` own their data (2026-12-10)
+
+| TU | now owns | form |
+|---|---|---|
+| `targimpl.c` | `.bss` 0x801A50B8..0x801A5638, `.data` 0x8015B868..0x8015B898 | MetroTRK's `u16 TRK_saved_exceptionID = 0;` ahead of `TRKState gTRKState;` and `gTRKCPUState`; `gTRKRestoreFlags`, `gTRKExceptionStatus = {{0, 0, 0}, TRUE, FALSE}` and the step status under `explicit_zero_data` |
+| `dolphin_trk.c` | `.data` 0x8015B898..0x8015B8D8 | MetroTRK's `TRK_ISR_OFFSETS` (still `lbl_8015B898`), zero-terminated `u32[16]` |
+| `dolphin_trk_glue.c` | `.data` 0x8015B8D8..0x8015B900 | `DBCommTable gDBCommTable = {0};` |
+| `fn_800565F0.c` (`gcci_sub.c`) | `.bss` 0x80188870..0x80188970 | `char lbl_80188870[256];`, the path buffer GCCI's functions reach with `lis/addi` (an extern there: defined in `gcci.c` it would be addressed off that TU's `.bss` base) |
+
+- `.bss` order rule, measured on GC/1.1..2.6: objects a TU references are laid out in first-reference order, then the
+  unreferenced ones in reverse declaration order. An object initialized `= 0` under `-sdata 0` stays in `.bss` but is
+  laid out first, in declaration order; that is how `TRK_saved_exceptionID` (first in retail, first referenced after
+  `gTRKState`) lands ahead. `targimpl.c` therefore builds with `-sdata 0 -sdata2 0`, like the rest of TRK; its code
+  is unchanged.
+- `gDBCommTable` is now named in the Japan and PAL symbol files (0x40 past `lbl_8015B898`, as in USA), which bounds the
+  `dolphin_trk.c` split there and places `dolphin_trk_glue.c`'s.
+- Still imported, measured: `lbl_8017B1A0` cannot join `ADXT_InsertHdrSfa.c` (it references the 0x400 buffer before
+  `lbl_8017B160`, which retail lays out first) and as an unreferenced object in `adx_sfa.c` it would follow
+  `lbl_8017B5A0`; `ahx_player.c`'s `lbl_801873D8` is first referenced after `lbl_801873DC`/`lbl_801873EC`.
+- `tools/consolidate/tu_define.py` accepts a range that extends the unit's existing split: objects the TU already
+  defines in the section are kept and only checked for layout.
+
+4 data units retired (`gTRKRestoreFlags.c` trimmed twice, then retired). USA-verified: 16/16 hashes; Japan and PAL configure.
