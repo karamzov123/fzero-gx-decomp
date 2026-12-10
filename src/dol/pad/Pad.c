@@ -25,14 +25,6 @@ typedef struct PADClampRegion {
 typedef void (*SPECCallback)(s32, PADStatus *, u32 *);
 typedef void (*PADSamplingCallback)(void);
 
-extern const char *lbl_801A64B0;
-extern s32 lbl_801A64B4;
-extern u32 lbl_801A64B8;
-extern u32 lbl_801A64BC;
-extern u32 lbl_801A64C0;
-extern SPECCallback lbl_801A64C4;
-extern u32 lbl_801A64C8;
-extern u32 lbl_801A64CC;
 extern u32 lbl_801A6818;
 u32 __PADSpec;
 BOOL lbl_801A6998;
@@ -47,7 +39,6 @@ BOOL lbl_801A6978;
 extern u32 lbl_801A699C;
 extern u32 lbl_801A69A0;
 extern BOOL lbl_801A69A4;
-extern OSResetFunctionInfo lbl_801245E0;
 
 u8 __gUnknown800030E3 : FZGX_ADDR___gUnknown800030E3;
 u16 __OSWirelessPadFixMode : FZGX_ADDR___OSWirelessPadFixMode;
@@ -80,6 +71,16 @@ void SPEC1_MakeStatus(s32 chan, PADStatus *status, u32 data[2]);
 void SPEC2_MakeStatus(s32 chan, PADStatus *status, u32 data[2]);
 void PADSetAnalogMode(u32 mode);
 BOOL OnReset_Pad(BOOL final);
+
+const char *__PADVersion = "<< Dolphin SDK - PAD\trelease build: Sep  5 2002 05:34:02 (0x2301) >>";
+static s32 ResettingChan = 32;
+static u32 XPatchBits = 0xF0000000;
+static u32 AnalogMode = 0x00000300;
+static u32 Spec = 5;
+static SPECCallback MakeStatus = SPEC2_MakeStatus;
+static u32 cmdReadOrigin = 0x41 << 24;
+static u32 cmdCalibrate = 0x42 << 24;
+static OSResetFunctionInfo ResetFunctionInfo = {OnReset_Pad, 127};
 void SamplingHandler_Pad(__OSInterrupt interrupt, OSContext *context);
 PADSamplingCallback PADSetSamplingCallback_Pad(PADSamplingCallback callback);
 BOOL __PADDisableRecalibration(BOOL disable);
@@ -92,7 +93,7 @@ static inline void PADEnable(s32 chan) {
     chanBit = 0x80000000 >> chan;
     lbl_801A697C |= chanBit;
     SIGetResponse(chan, data);
-    cmd = (0x40 << 16) | lbl_801A64BC;
+    cmd = (0x40 << 16) | AnalogMode;
     SISetCommand(chan, cmd);
     SIEnablePolling(lbl_801A697C);
 }
@@ -113,18 +114,18 @@ static inline void PADDisable(s32 chan) {
 
 static inline void DoReset(void) {
     u32 chanBit;
-    lbl_801A64B4 = __cntlzw(lbl_801A6980);
-    if (lbl_801A64B4 == 32) {
+    ResettingChan = __cntlzw(lbl_801A6980);
+    if (ResettingChan == 32) {
         return;
     }
-    chanBit = 0x80000000 >> lbl_801A64B4;
+    chanBit = 0x80000000 >> ResettingChan;
     lbl_801A6980 &= ~chanBit;
-    memset(&lbl_8015D0C0[lbl_801A64B4], 0, sizeof(PADStatus));
-    SIGetTypeAsync(lbl_801A64B4, PADTypeAndStatusCallback);
+    memset(&lbl_8015D0C0[ResettingChan], 0, sizeof(PADStatus));
+    SIGetTypeAsync(ResettingChan, PADTypeAndStatusCallback);
 }
 
 static inline BOOL PADSync(void) {
-    return lbl_801A6980 == 0 && (s32)lbl_801A64B4 == 32 && !SIBusy();
+    return lbl_801A6980 == 0 && (s32)ResettingChan == 32 && !SIBusy();
 }
 
 
@@ -132,7 +133,7 @@ void UpdateOrigin(s32 chan) {
     PADStatus *origin;
     u32 chanBit = 0x80000000 >> chan;
     origin = &lbl_8015D0C0[chan];
-    switch (lbl_801A64BC & 0x00000700u) {
+    switch (AnalogMode & 0x00000700u) {
     case 0x00000000u:
     case 0x00000500u:
     case 0x00000600u:
@@ -163,7 +164,7 @@ void UpdateOrigin(s32 chan) {
     origin->stickY -= 128;
     origin->substickX -= 128;
     origin->substickY -= 128;
-    if (lbl_801A64B8 & chanBit) {
+    if (XPatchBits & chanBit) {
         if (64 < origin->stickX && (SIGetType(chan) & 0xffff0000) == (0x08000000u | 0x01000000)) {
             origin->stickX = 0;
         }
@@ -172,8 +173,8 @@ void UpdateOrigin(s32 chan) {
 
 void PADOriginCallback(s32 chan, u32 error, OSContext *context) {
     if (!(error & (0x0001 | 0x0002 | 0x0008 | 0x0004))) {
-        UpdateOrigin(lbl_801A64B4);
-        PADEnable(lbl_801A64B4);
+        UpdateOrigin(ResettingChan);
+        PADEnable(ResettingChan);
     }
     DoReset();
 }
@@ -190,8 +191,8 @@ void PADOriginUpdateCallback(s32 chan, u32 error, OSContext *context) {
 
 void PADProbeCallback(s32 chan, u32 error, OSContext *context) {
     if (!(error & (0x0001 | 0x0002 | 0x0008 | 0x0004))) {
-        PADEnable(lbl_801A64B4);
-        lbl_801A6988 |= 0x80000000u >> lbl_801A64B4;
+        PADEnable(ResettingChan);
+        lbl_801A6988 |= 0x80000000u >> ResettingChan;
     }
     DoReset();
 }
@@ -201,7 +202,7 @@ void PADTypeAndStatusCallback(s32 chan, u32 type) {
     u32 recalibrate;
     BOOL rc = 1;
     u32 error;
-    chanBit = 0x80000000 >> lbl_801A64B4;
+    chanBit = 0x80000000 >> ResettingChan;
     error = type & 0xFF;
     recalibrate = lbl_801A6984 & chanBit;
     lbl_801A6984 &= ~chanBit;
@@ -210,30 +211,30 @@ void PADTypeAndStatusCallback(s32 chan, u32 type) {
         return;
     }
     type &= ~0xFF;
-    lbl_8015D0B0[lbl_801A64B4] = type;
+    lbl_8015D0B0[ResettingChan] = type;
     if ((type & 0x18000000u) != 0x08000000u || !(type & 0x01000000)) {
         DoReset();
         return;
     }
-    if (lbl_801A64C0 < 2) {
-        PADEnable(lbl_801A64B4);
+    if (Spec < 2) {
+        PADEnable(ResettingChan);
         DoReset();
         return;
     }
     if (!(type & 0x80000000) || (type & 0x04000000)) {
         if (recalibrate) {
-            rc = SITransfer(lbl_801A64B4, &lbl_801A64CC, 3, &lbl_8015D0C0[lbl_801A64B4], 10, PADOriginCallback,
+            rc = SITransfer(ResettingChan, &cmdCalibrate, 3, &lbl_8015D0C0[ResettingChan], 10, PADOriginCallback,
                             0);
         } else {
-            rc = SITransfer(lbl_801A64B4, &lbl_801A64C8, 1, &lbl_8015D0C0[lbl_801A64B4], 10, PADOriginCallback,
+            rc = SITransfer(ResettingChan, &cmdReadOrigin, 1, &lbl_8015D0C0[ResettingChan], 10, PADOriginCallback,
                             0);
         }
     } else if ((type & 0x00100000) && (type & 0x00080000) == 0x00000000 && !(type & 0x00040000)) {
         if (type & 0x40000000) {
-            rc = SITransfer(lbl_801A64B4, &lbl_801A64C8, 1, &lbl_8015D0C0[lbl_801A64B4], 10, PADOriginCallback,
+            rc = SITransfer(ResettingChan, &cmdReadOrigin, 1, &lbl_8015D0C0[ResettingChan], 10, PADOriginCallback,
                             0);
         } else {
-            rc = SITransfer(lbl_801A64B4, &lbl_8015D0F0[lbl_801A64B4], 3, &lbl_8015D0C0[lbl_801A64B4],
+            rc = SITransfer(ResettingChan, &lbl_8015D0F0[ResettingChan], 3, &lbl_8015D0C0[ResettingChan],
                             8, PADProbeCallback, 0);
         }
     }
@@ -256,7 +257,7 @@ void PADReceiveCheckCallback(s32 chan, u32 type) {
         if (!(error & (0x0001 | 0x0002 | 0x0008 | 0x0004)) && (type & 0x80000000) &&
             (type & 0x00100000) && (type & 0x40000000) && !(type & 0x04000000) &&
             (type & 0x00080000) == 0x00000000 && !(type & 0x00040000)) {
-            SITransfer(chan, &lbl_801A64C8, 1, &lbl_8015D0C0[chan], 10, PADOriginUpdateCallback, 0);
+            SITransfer(chan, &cmdReadOrigin, 1, &lbl_8015D0C0[chan], 10, PADOriginUpdateCallback, 0);
         } else {
             PADDisable(chan);
         }
@@ -273,11 +274,11 @@ int PADReset(u32 mask) {
     lbl_801A6980 |= mask;
     disableBits = lbl_801A6980 & lbl_801A697C;
     lbl_801A697C &= ~mask;
-    if (lbl_801A64C0 == 4) {
+    if (Spec == 4) {
         lbl_801A6984 |= mask;
     }
     SIDisablePolling(disableBits);
-    if (lbl_801A64B4 == 0x20) {
+    if (ResettingChan == 0x20) {
         DoReset();
     }
     OSRestoreInterrupts(enabled);
@@ -298,7 +299,7 @@ BOOL PADRecalibrate(u32 mask) {
         lbl_801A6984 |= mask;
     }
     SIDisablePolling(disableBits);
-    if (lbl_801A64B4 == 32)
+    if (ResettingChan == 32)
         DoReset();
     OSRestoreInterrupts(enabled);
     return 1;
@@ -309,7 +310,7 @@ BOOL PADInit() {
     if (lbl_801A6978) {
         return 1;
     }
-    OSRegisterVersion(lbl_801A64B0);
+    OSRegisterVersion(__PADVersion);
     if (__PADSpec)
         PADSetSpec(__PADSpec);
     lbl_801A6978 = 1;
@@ -325,7 +326,7 @@ BOOL PADInit() {
             (0x4D << 24) | (chan << 22) | ((__OSWirelessPadFixMode & 0x3fffu) << 8);
     }
     SIRefreshSamplingRate();
-    OSRegisterResetFunction(&lbl_801245E0);
+    OSRegisterResetFunction(&ResetFunctionInfo);
     return PADReset(0x80000000 | 0x40000000 | 0x20000000 | 0x10000000);
 }
 
@@ -346,7 +347,7 @@ u32 PADRead(PADStatus *status) {
             PADReset(0);
             status->err = -2;
             memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
-        } else if ((lbl_801A6980 & chanBit) || lbl_801A64B4 == chan) {
+        } else if ((lbl_801A6980 & chanBit) || ResettingChan == chan) {
             status->err = -2;
             memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
         } else if (!(lbl_801A697C & chanBit)) {
@@ -382,11 +383,11 @@ u32 PADRead(PADStatus *status) {
                     status->err = -3;
                     memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
                 } else {
-                    lbl_801A64C4(chan, status, data);
+                    MakeStatus(chan, status, data);
                     if (status->button & 0x2000) {
                         status->err = -3;
                         memset(status, 0, ((size_t)&(((PADStatus *)0)->err)));
-                        SITransfer(chan, &lbl_801A64C8, 1, &lbl_8015D0C0[chan], 10,
+                        SITransfer(chan, &cmdReadOrigin, 1, &lbl_8015D0C0[chan], 10,
                                    PADOriginUpdateCallback, 0);
                     } else {
                         status->err = 0;
@@ -411,10 +412,10 @@ void fn_8001D32C(u32 *commands) {
         if (lbl_801A697C & (0x80000000u >> channel)) {
             if ((SIGetType(channel) & 0x20000000u) == 0) {
                 u32 command = *commands;
-                if (lbl_801A64C0 < 2 && command == 2) {
+                if (Spec < 2 && command == 2) {
                     command = 0;
                 }
-                SISetCommand(channel, lbl_801A64BC | 0x400000 | (command & 3));
+                SISetCommand(channel, AnalogMode | 0x400000 | (command & 3));
                 transferred = 1;
             }
         }
@@ -435,10 +436,10 @@ void PADControlMotor(u32 channel, u32 command) {
 
     if (lbl_801A697C & ((0x8000u << 16) >> saved_channel)) {
         if ((SIGetType(saved_channel) & (0x2000u << 16)) == 0) {
-            if (lbl_801A64C0 < 2 && saved_command == 2) {
+            if (Spec < 2 && saved_command == 2) {
                 saved_command = 0;
             }
-            SISetCommand(saved_channel, lbl_801A64BC | 0x400000 | (saved_command & 3));
+            SISetCommand(saved_channel, AnalogMode | 0x400000 | (saved_command & 3));
             SITransferCommands();
         }
     }
@@ -450,19 +451,19 @@ void PADSetSpec(u32 spec) {
     __PADSpec = 0;
     switch (spec) {
     case 0:
-        lbl_801A64C4 = SPEC0_MakeStatus;
+        MakeStatus = SPEC0_MakeStatus;
         break;
     case 1:
-        lbl_801A64C4 = SPEC1_MakeStatus;
+        MakeStatus = SPEC1_MakeStatus;
         break;
     case 2:
     case 3:
     case 4:
     case 5:
-        lbl_801A64C4 = SPEC2_MakeStatus;
+        MakeStatus = SPEC2_MakeStatus;
         break;
     }
-    lbl_801A64C0 = spec;
+    Spec = spec;
 }
 
 void SPEC0_MakeStatus(s32 chan, PADStatus *status, u32 data[2]) {
@@ -546,7 +547,7 @@ void SPEC2_MakeStatus(s32 chan, PADStatus *status, u32 data[2]) {
                                  0x0100 | 0x0200 | 0x0400 | 0x0800 | 0x1000 | 0x2000 | 0x0080));
     status->stickX = (s8)(data[0] >> 8);
     status->stickY = (s8)(data[0]);
-    switch (lbl_801A64BC & 0x00000700) {
+    switch (AnalogMode & 0x00000700) {
     case 0x00000000:
     case 0x00000500:
     case 0x00000600:
@@ -608,7 +609,7 @@ void PADSetAnalogMode(u32 mode) {
     BOOL enabled;
     u32 mask;
     enabled = OSDisableInterrupts();
-    lbl_801A64BC = mode << 8;
+    AnalogMode = mode << 8;
     mask = lbl_801A697C;
     lbl_801A697C &= ~mask;
     lbl_801A6988 &= ~mask;

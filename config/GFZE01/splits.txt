@@ -723,7 +723,9 @@ dol/ClampStick.c:
 
 dol/pad/Pad.c:
 	.text       start:0x8001C304 end:0x8001DF44
+	.data       start:0x80124598 end:0x801245F0 align:8
 	.bss        start:0x8015D0B0 end:0x8015D100 align:8
+	.sdata      start:0x801A64B0 end:0x801A64D0 align:8
 	.sbss       start:0x801A6978 end:0x801A69A0 align:8
 
 dol/ai/ai.c:
@@ -759,6 +761,8 @@ dol/gx/GXTransform.c:
 
 dol/ar/ar.c:
 	.text       start:0x8001E828 end:0x80020360 align:4
+	.data       start:0x80124638 end:0x80124680 align:8
+	.sdata      start:0x801A64D8 end:0x801A64E0 align:8
 	.sbss       start:0x801A69E8 end:0x801A6A00 align:4
 
 dol/gx/GXTev.c:
@@ -1415,8 +1419,11 @@ dol/data/lbl_801A6FB0.c:
 dol/data/lbl_801A6FB8.c:
 	.sdata2     start:0x801A6FB8 end:0x801A6FC0 align:8
 
-dol/data/lbl_80124598.c:
-	.data       start:0x80124598 end:0x80124710 align:8
+dol/data/lbl_801245F0.c:
+	.data       start:0x801245F0 end:0x80124638 align:8
+
+dol/data/lbl_80124680.c:
+	.data       start:0x80124680 end:0x80124710 align:8
 
 dol/data/lbl_80124800.c:
 	.data       start:0x80124800 end:0x80128990 align:32
@@ -1465,8 +1472,11 @@ dol/data/lbl_801A6438.c:
 dol/data/__EXIVersion.c:
 	.sdata      start:0x801A6460 end:0x801A6470 align:8
 
-dol/data/lbl_801A64A0.c:
-	.sdata      start:0x801A64B0 end:0x801A6620 align:16
+dol/data/lbl_801A64D0.c:
+	.sdata      start:0x801A64D0 end:0x801A64D8 align:16
+
+dol/data/lbl_801A64E0.c:
+	.sdata      start:0x801A64E0 end:0x801A6620 align:16
 
 dol/data/__DVDThreadQueue.c:
 	.sbss       start:0x801A68B8 end:0x801A68C0 align:8

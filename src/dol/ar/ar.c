@@ -72,7 +72,7 @@ void OSRegisterVersion(const char *id);
 
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
-extern const char *lbl_801A64D8;
+const char *__ARVersion = "<< Dolphin SDK - AR\trelease build: Sep  5 2002 05:34:27 (0x2301) >>";
 
 extern ARCallback lbl_801A69E0;
 
@@ -88,7 +88,7 @@ u32 ARInit(u32 *stack_index_addr, u32 num_entries) {
     if (lbl_801A69FC == 1) {
         return 0x4000;
     }
-    OSRegisterVersion(lbl_801A64D8);
+    OSRegisterVersion(__ARVersion);
     old = OSDisableInterrupts();
     lbl_801A69E0 = 0;
     __OSSetInterruptHandler(6, __ARHandler);

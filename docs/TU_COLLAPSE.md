@@ -3458,3 +3458,16 @@ Japan and PAL configure.
 (`struct SDK_OSThread____bss_0` with a 792-byte pad where `IdleThread` sits) and a local pointer to it in
 `__OSThreadInit` and `SelectThread`. As four statics, MWCC hoists the same section base itself: every function is
 byte-identical. 1 data unit retired. USA-verified: 16/16 hashes, lint clean.
+
+### `Pad.c` and `ar.c` own their version strings and `.sdata` (2026-12-10)
+
+| TU | now owns | form |
+|---|---|---|
+| `Pad.c` | `.sdata` 0x801A64B0..0x801A64D0, `.data` 0x80124598..0x801245F0 | the SDK's `__PADVersion` (a string literal), `ResettingChan = 32`, `XPatchBits`, `AnalogMode`, `Spec`, `MakeStatus = SPEC2_MakeStatus`, `cmdReadOrigin = 0x41 << 24`, `cmdCalibrate = 0x42 << 24` and `static OSResetFunctionInfo ResetFunctionInfo = {OnReset_Pad, 127}`, in that order |
+| `ar.c` | `.sdata` 0x801A64D8, `.data` 0x80124638..0x80124680 | `const char *__ARVersion = "<< Dolphin SDK - AR ... >>"` |
+
+Every function stays byte-identical; the two import units are cut around the new ranges. `ai.c`, `arq.c` and `AX.c`
+take the same form and match too, but they also build for Japan (and `ai.c`/`arq.c` for PAL), whose symbol files
+name neither the strings nor anything near them: owning the string leaves no symbol to place the `.data` split,
+and keeping the string imported makes the pointer reference a name those regions do not define. They wait for a
+Japan/PAL image. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
