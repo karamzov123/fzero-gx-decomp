@@ -87,50 +87,18 @@ enum {
     ADXT_DEFAULT_PAN = -128
 };
 
-struct adx_tlkBss {
-    s32 adxt_time_mode;
-    s32 adxt_tsvr_enter_cnt;
-    s32 adxt_resync_cnt;
-    u8 padding_C[0x1C];
-    f32 adxt_time_diff;
-    s32 adxt_time_unit;
-};
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-__declspec(section ".data") s32 lbl_8017E568;
-__declspec(section ".data") s32 lbl_8017E56C;
-__declspec(section ".data") s32 lbl_8017E56C__fzgx_offset_4;
-__declspec(section ".data") u32 lbl_8017E56C__fzgx_offset_8[6];
-__declspec(section ".data") u32 lbl_8017E58C;
-__declspec(section ".data") f32 lbl_8017E58C__fzgx_offset_4;
-__declspec(section ".data") s32 lbl_8017E594;
-__declspec(section ".data") u32 lbl_8017E594__fzgx_offset_4[4];
-__declspec(section ".data") u32 lbl_8017E5A8[4];
-__declspec(section ".data") u32 lbl_8017E5B8;
+s32 adxt_time_mode;
+s32 adxt_tsvr_enter_cnt;
+s32 adxt_resync_cnt;
+u32 lbl_8017E574[6];
+void (*adxt_destroy_cbf)(ADXTHandle *handle);
+f32 adxt_time_diff;
+s32 adxt_time_unit;
+u32 lbl_8017E598[4];
 
 extern ADXTHandle lbl_80178CBC[16];
 extern s32 lbl_80178CB8[];
 u32 lbl_8012B910[2] = { 1, 0 };
-extern const char lbl_80090A28[];
-extern const char lbl_80090A58[];
-extern const char lbl_80090A80[];
-extern const char lbl_80090B9C[];
-extern const char lbl_80090C60[];
-extern const char lbl_80090C88[];
-extern const char lbl_80090CB4[];
-extern const char lbl_80090DA0[];
-extern const char lbl_80090DCC[];
-extern const char lbl_80090DF8[];
-extern const char lbl_80090E84[];
-extern const char lbl_80090EB0[];
-extern const char lbl_80090EDC[];
-extern const char lbl_80090F60[];
-extern const char lbl_80090FC4[];
-extern const char lbl_80090FEC[];
-extern const char lbl_80091014[];
-extern const char lbl_8009103C[];
-extern const f32 lbl_80091064[];
-extern const char lbl_80091068[];
 
 extern void fn_800589BC(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 extern void *memset(void *destination, int value, unsigned long size);
@@ -194,22 +162,20 @@ void fn_8004CAC8(ADXTHandle *arg0);
 #pragma section sconst_type ".rodata" ".rodata" data_mode=far_abs
 
 /* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) orders .bss
- * (GC/1.3.2 lays out .bss by TU-wide first reference). Without it 10 .bss objects move and 31 .text words differ.
+ * (GC/1.3.2 lays out .bss by TU-wide first reference). Without it all 8 .bss objects move and 31 .text words differ.
  * Honest form: the code that first referenced them, which this TU does not have.
  */
 #pragma section code_type ".fzgxpool"
 static void fzgx_bss_layout(void) {
     volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&lbl_8017E568;
-    s = *(u8 *)&lbl_8017E56C;
-    s = *(u8 *)&lbl_8017E56C__fzgx_offset_4;
-    s = *(u8 *)&lbl_8017E56C__fzgx_offset_8;
-    s = *(u8 *)&lbl_8017E58C;
-    s = *(u8 *)&lbl_8017E58C__fzgx_offset_4;
-    s = *(u8 *)&lbl_8017E594;
-    s = *(u8 *)&lbl_8017E594__fzgx_offset_4;
-    s = *(u8 *)&lbl_8017E5A8;
-    s = *(u8 *)&lbl_8017E5B8;
+    s = *(u8 *)&adxt_time_mode;
+    s = *(u8 *)&adxt_tsvr_enter_cnt;
+    s = *(u8 *)&adxt_resync_cnt;
+    s = *(u8 *)&lbl_8017E574;
+    s = *(u8 *)&adxt_destroy_cbf;
+    s = *(u8 *)&adxt_time_diff;
+    s = *(u8 *)&adxt_time_unit;
+    s = *(u8 *)&lbl_8017E598;
 }
 #pragma section code_type ".text"
 
@@ -343,24 +309,24 @@ static inline void adxt_ExecServers(void) {
     s32 index;
 
     fn_80046738();
-    if (lbl_8017E56C != 0) {
+    if (adxt_tsvr_enter_cnt != 0) {
         fn_80046718();
         return;
     }
-    lbl_8017E56C = 1;
+    adxt_tsvr_enter_cnt = 1;
     fn_80046718();
     fn_80046738();
     fn_80041700();
-    lbl_8017E56C = 2;
+    adxt_tsvr_enter_cnt = 2;
     entry = lbl_80178CBC;
     for (index = 0; index < ADXT_MAX_HANDLES; index++, entry++) {
         if (entry->used == 1) {
             fn_8004D220(entry);
         }
     }
-    lbl_8017E56C = 3;
+    adxt_tsvr_enter_cnt = 3;
     fn_8004EE44();
-    lbl_8017E56C = 0;
+    adxt_tsvr_enter_cnt = 0;
     fn_80046718();
 }
 
@@ -374,11 +340,11 @@ s32 fn_8004BA40(ADXTHandle *handle, s32 samples) {
     }
     discarded = fn_8004ED84(handle->rna, samples);
     adxt_ExecServers();
-    saved_time_mode = lbl_8017E568;
-    lbl_8017E568 = 0;
+    saved_time_mode = adxt_time_mode;
+    adxt_time_mode = 0;
     fn_8004C164(handle, &count, &scale);
-    lbl_8017E568 = saved_time_mode;
-    handle->playback_time = (lbl_8017E594 * ((f32)count / scale));
+    adxt_time_mode = saved_time_mode;
+    handle->playback_time = (adxt_time_unit * ((f32)count / scale));
     handle->playback_start_vsync = lbl_80178CB8[0];
     return discarded;
 }
@@ -395,7 +361,7 @@ void fn_8004BBC8(void) {
 
 s32 fn_8004BBCC(ADXTHandle *object) {
     if (object == 0) {
-        fn_800474E4(lbl_80090A28);
+        fn_800474E4("E02080847 ADXT_GetStatPause: parameter error");
         return 0;
     }
     return object->paused;
@@ -407,7 +373,7 @@ void ADXT_Pause(ADXTHandle *handle, s32 paused) {
     s32 scale;
     s32 saved_time_mode;
     if (handle == 0) {
-        fn_800474E4(lbl_80090A58);
+        fn_800474E4("E02080846 ADXT_Pause: parameter error");
         return;
     }
     status = handle->status;
@@ -423,18 +389,18 @@ void ADXT_Pause(ADXTHandle *handle, s32 paused) {
             fn_8004EEA4(handle->rna, 1);
             handle->playback_start_vsync = lbl_80178CB8[0];
         }
-        saved_time_mode = lbl_8017E568;
-        lbl_8017E568 = 0;
+        saved_time_mode = adxt_time_mode;
+        adxt_time_mode = 0;
         fn_8004C164(handle, &count, &scale);
-        lbl_8017E568 = saved_time_mode;
-        handle->playback_time = (u32)((f32)lbl_8017E594 * ((f32)count / (f32)scale));
+        adxt_time_mode = saved_time_mode;
+        handle->playback_time = (u32)((f32)adxt_time_unit * ((f32)count / (f32)scale));
     }
     fn_80046718();
 }
 
 s32 fn_8004BD5C(ADXTHandle *arg0) {
     if (arg0 == 0) {
-        fn_800474E4(lbl_80090A80);
+        fn_800474E4("E02080831 ADXT_IsReadyPlayStart: parameter error");
         return -1;
     }
     return arg0->decoder_ready;
@@ -442,7 +408,7 @@ s32 fn_8004BD5C(ADXTHandle *arg0) {
 
 s32 fn_8004BD9C(ADXTHandle *arg0) {
     if (arg0 == 0) {
-        fn_800474E4(lbl_80090B9C);
+        fn_800474E4("E02080843 ADXT_GetErrCode: parameter error");
         return -1;
     }
     return arg0->error_code;
@@ -452,22 +418,22 @@ void fn_8004BDD8(void) {
     s32 index;
 
     fn_80046738();
-    if (lbl_8017E56C != 0) {
+    if (adxt_tsvr_enter_cnt != 0) {
         fn_80046718();
     } else {
-        lbl_8017E56C = 1;
+        adxt_tsvr_enter_cnt = 1;
         fn_80046718();
         fn_80046738();
         fn_80041700();
-        lbl_8017E56C = 2;
+        adxt_tsvr_enter_cnt = 2;
         for (index = 0; index < 16; index++) {
             if (lbl_80178CBC[index].used == 1) {
                 fn_8004D220(&lbl_80178CBC[index]);
             }
         }
-        lbl_8017E56C = 3;
+        adxt_tsvr_enter_cnt = 3;
         fn_8004EE44();
-        lbl_8017E56C = 0;
+        adxt_tsvr_enter_cnt = 0;
         fn_80046718();
     }
 }
@@ -478,7 +444,7 @@ void fn_8004BE90(ADXTHandle *arg0, u32 arg1) {
 
 void fn_8004BE98(ADXTHandle *arg0, s32 arg1) {
     if (arg0 == 0) {
-        fn_800474E4(lbl_80090DA0);
+        fn_800474E4("E02080840 ADXT_SetSvrFreq: parameter error");
     } else {
         arg0->server_frequency = arg1;
     }
@@ -486,7 +452,7 @@ void fn_8004BE98(ADXTHandle *arg0, s32 arg1) {
 
 s32 fn_8004BED0(ADXTHandle *arg0) {
     if (arg0 == 0) {
-        fn_800474E4(lbl_80090DCC);
+        fn_800474E4("E02080824 ADXT_GetOutVol: parameter error");
         return 0;
     }
     return arg0->output_volume;
@@ -494,7 +460,7 @@ s32 fn_8004BED0(ADXTHandle *arg0) {
 
 void fn_8004BF0C(ADXTHandle *arg0, s32 arg1) {
     if (arg0 == 0) {
-        fn_800474E4(lbl_80090DF8);
+        fn_800474E4("E02080823 ADXT_SetOutVol: parameter error");
     } else {
         s16 def_vol;
         arg0->output_volume = arg1;
@@ -505,7 +471,7 @@ void fn_8004BF0C(ADXTHandle *arg0, s32 arg1) {
 
 s16 fn_8004BF68(ADXTHandle *arg0, s32 arg1) {
     if (arg0 == 0) {
-        fn_800474E4(lbl_80090E84);
+        fn_800474E4("E02080826 ADXT_GetOutPan: parameter error");
         return 0;
     }
     return arg0->output_pan[arg1];
@@ -514,7 +480,7 @@ s16 fn_8004BF68(ADXTHandle *arg0, s32 arg1) {
 void ADXT_SetOutPan(ADXTHandle *handle, s32 channel, s32 pan) {
     s16 default_pan;
     if (handle == 0) {
-        fn_800474E4(lbl_80090EB0);
+        fn_800474E4("E02080825 ADXT_SetOutPan: parameter error");
         return;
     }
     default_pan = fn_80041460(handle->decoder, channel);
@@ -525,13 +491,13 @@ void ADXT_SetOutPan(ADXTHandle *handle, s32 channel, s32 pan) {
     if (channel < handle->maximum_channels) {
         fn_8004EDC4(handle->rna, channel, pan);
     } else {
-        fn_800474E4(lbl_80090EDC);
+        fn_800474E4("E8101208 ADXT_SetOutPan: parameter error");
     }
 }
 
 s32 fn_8004C05C(ADXTHandle *arg0) {
     if (arg0 == 0) {
-        fn_800474E4(lbl_80090C88);
+        fn_800474E4("E02080820 ADXT_GetNumChan: parameter error");
         return -1;
     }
     if (arg0->status >= 2) {
@@ -542,7 +508,7 @@ s32 fn_8004C05C(ADXTHandle *arg0) {
 
 s32 fn_8004C0B4(ADXTHandle *arg0) {
     if (arg0 == 0) {
-        fn_800474E4(lbl_80090CB4);
+        fn_800474E4("E02080819 ADXT_GetSfreq: parameter error");
         return -1;
     }
     if (arg0->status >= 2) {
@@ -553,7 +519,7 @@ s32 fn_8004C0B4(ADXTHandle *arg0) {
 
 s32 fn_8004C10C(ADXTHandle *arg0) {
     if (arg0 == 0) {
-        fn_800474E4(lbl_80090F60);
+        fn_800474E4("E02080817 ADXT_GetNumSmpl: parameter error");
         return -1;
     }
     if (arg0->status >= 2) {
@@ -604,11 +570,11 @@ void fn_8004C164(ADXTHandle *handle, s32 *count, s32 *scale) {
         fn_800474E4("E02080815 ADXT_GetTime: parameter error");
         return;
     }
-    if (lbl_8017E568 == 0) {
+    if (adxt_time_mode == 0) {
         adxt_GetTimeSub(handle, count, scale);
         return;
     }
-    lbl_8017E58C__fzgx_offset_4 = 0.0f;
+    adxt_time_diff = 0.0f;
     status = handle->status;
     if (status == 3 || status == 4) {
         if (handle->paused == 0) {
@@ -617,35 +583,35 @@ void fn_8004C164(ADXTHandle *handle, s32 *count, s32 *scale) {
             *count = handle->playback_time;
         }
         adxt_GetTimeSub(handle, &count2, &scale2);
-        diff = 1000.0f * ((f32)count2 / scale2 - (f32)*count / lbl_8017E594);
-        lbl_8017E58C__fzgx_offset_4 = diff;
+        diff = 1000.0f * ((f32)count2 / scale2 - (f32)*count / adxt_time_unit);
+        adxt_time_diff = diff;
         if (diff > 60.0f || diff < -60.0f) {
             if (lbl_8012B910[0] == 1) {
-                s32 saved = lbl_8017E568;
-                lbl_8017E568 = 0;
+                s32 saved = adxt_time_mode;
+                adxt_time_mode = 0;
                 fn_8004C164(handle, &count2, &scale2);
-                lbl_8017E568 = saved;
-                lbl_8017E56C__fzgx_offset_4++;
+                adxt_time_mode = saved;
+                adxt_resync_cnt++;
             }
-            handle->playback_time = (lbl_8017E594 * ((f32)count2 / scale2));
+            handle->playback_time = (adxt_time_unit * ((f32)count2 / scale2));
             handle->playback_start_vsync = lbl_80178CB8[0];
         }
     } else if (status == 5) {
         count2 = fn_800415F4(handle->decoder);
         scale2 = fn_80041684(handle->decoder);
         count2 = count2 * (16 / fn_8004163C(handle->decoder));
-        *count = (s32)((f32)lbl_8017E594 * ((f32)count2 / (f32)scale2));
+        *count = (s32)((f32)adxt_time_unit * ((f32)count2 / (f32)scale2));
         *count = ((*count) + ((handle->playback_time) + (1)));
     } else {
         *count = 0;
     }
     *count += handle->time_offset;
-    *scale = lbl_8017E594;
+    *scale = adxt_time_unit;
 }
 
 s32 fn_8004C658(ADXTHandle *arg0) {
     if (!arg0) {
-        fn_800474E4(lbl_80090C60);
+        fn_800474E4("E02080814 ADXT_GetStat: parameter error");
         return -1;
     }
     return arg0->status;
@@ -654,7 +620,7 @@ s32 fn_8004C658(ADXTHandle *arg0) {
 static inline void ADXT_Stop_inline(ADXTHandle *handle) {
     SJ *input;
     if (handle == 0) {
-        fn_800474E4(lbl_80090FC4);
+        fn_800474E4("E02080813 ADXT_Stop: parameter error");
         return;
     }
     if (handle->stream != 0) {
@@ -694,7 +660,7 @@ void fn_8004C794(ADXTHandle *handle, SJ *input) {
     s32 channel;
     ADXTHandle *cursor;
     if (handle == 0 || input == 0) {
-        fn_800474E4(lbl_80090FEC);
+        fn_800474E4("E02080812 ADXT_StartSj: parameter error");
         return;
     }
     ADXT_Stop_inline(handle);
@@ -771,11 +737,10 @@ void fn_8004CAC8(ADXTHandle *arg0) {
     ADXStream *v4;
     s32 v6;
     if (arg0 == 0) {
-        fn_800474E4(lbl_80091014);
+        fn_800474E4("E02080805 ADXT_Destroy: parameter error");
     } else {
-        u32 v1 = lbl_8017E58C;
-        if (v1) {
-            ((u32 (*)(ADXTHandle *))v1)(arg0);
+        if (adxt_destroy_cbf != 0) {
+            adxt_destroy_cbf(arg0);
         }
         if (arg0->used == 1) {
             ADXT_Stop_inline(arg0);
@@ -847,7 +812,7 @@ ADXTHandle *fn_8004CD70(s32 arg0, void *arg1, s32 arg2) {
     s32 v5;
     s32 v17;
     if (channels < 0 || arg1 == 0 || arg2 < 0) {
-        fn_800474E4(lbl_8009103C);
+        fn_800474E4("E02080804 ADXT_Create: parameter error");
         return 0;
     }
     for (v5 = 0; v5 < 16; v5++) {
@@ -884,7 +849,7 @@ ADXTHandle *fn_8004CD70(s32 arg0, void *arg1, s32 arg2) {
     fn_8005710C(v2->linked_stream_controller, v2->stream);
     v2->server_frequency = 60;
     v2->stream_buffer_sectors = v2->input_buffer_size / 2048;
-    v2->minimum_buffer_sectors = (lbl_80091064[0] * v2->stream_buffer_sectors);
+    v2->minimum_buffer_sectors = (0.85f * v2->stream_buffer_sectors);
     v2->output_volume = 0;
     for (v17 = 0; v17 < channels; v17++) v2->output_pan[v17] = -128;
     v2->field_46 = 0;
@@ -906,7 +871,7 @@ ADXTHandle *fn_8004CD70(s32 arg0, void *arg1, s32 arg2) {
 
 void fn_8004D18C(ADXTHandle *arg0, char *arg1) {
     if (arg0 == 0 || arg1 == 0) {
-        fn_800474E4(lbl_80091068);
+        fn_800474E4("E02080807 ADXT_StartFname: parameter error");
     } else {
         ADXT_Stop(arg0);
         strcpy(arg0->work_end, arg1);

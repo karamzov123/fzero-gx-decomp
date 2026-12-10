@@ -2,29 +2,10 @@
 #include "types.h"
 
 extern u32 lbl_80124110[18];
-extern char fstLoad_GameNameFormat[26];
-extern char lbl_80124172[86];
-
-
 
 #pragma explicit_zero_data on
 __declspec(section ".data") u32 lbl_80124110[18] __attribute__((aligned(16))) = {
     0x00000000U, 0x00023A00U, 0x00062800U, 0x00030200U, 0x00031100U, 0x00052000U, 0x00052001U, 0x00052100U, 0x00052400U, 0x00052401U, 0x00052402U, 0x000B5A01U, 0x00056300U, 0x00020401U, 0x00020400U, 0x00040800U, 0x00100007U, 0x00000000U
 };
 #pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char fstLoad_GameNameFormat[26] __attribute__((aligned(8))) = "  Game Name ... %c%c%c%c\n";
-#pragma explicit_zero_data reset
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_80124172[86] __attribute__((aligned(2))) = "\000\000  Company ..... %c%c\n\000\000\000  Disk # ...... %d\n\000  Game ver .... %d\n\000  Stre"
-    "aming ... %s\n";
-#pragma explicit_zero_data reset
-
-
 

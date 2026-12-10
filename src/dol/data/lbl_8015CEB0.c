@@ -4,24 +4,14 @@
 extern u8 DummyCommandBlock[48];
 extern u8 lbl_8015CEB0[40];
 extern u8 WaitingQueue[32];
-extern u8 bb2Buf[63];
-
 
 /* Storage extent is known; element/field types are not recovered. */
 
-
+/* Storage extent is known; element/field types are not recovered. */
 
 /* Storage extent is known; element/field types are not recovered. */
 
-
-
 /* Storage extent is known; element/field types are not recovered. */
-
-
-
-/* Storage extent is known; element/field types are not recovered. */
-
-__declspec(section ".data") u8 bb2Buf[63] __attribute__((aligned(8)));
 
 __declspec(section ".data") u8 WaitingQueue[32] __attribute__((aligned(8)));
 

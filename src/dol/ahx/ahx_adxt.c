@@ -33,7 +33,7 @@ typedef struct AhxAdxt {
 
 typedef void (*AhxAdxtHook)(AhxAdxt *adxt);
 
-extern AhxAdxtHook lbl_8017E58C;
+extern AhxAdxtHook adxt_destroy_cbf;
 extern void (*lbl_8017A280)(AhxAdxDecoder *);
 extern void (*lbl_8017A284)(AhxPlayer *, void *);
 
@@ -100,8 +100,8 @@ void fn_80051DC4(AhxAdxt *adxt) {
 }
 
 void fn_80051E30(AhxAdxt *adxt) {
-    if (lbl_8017E58C != 0) {
-        lbl_8017E58C(adxt);
+    if (adxt_destroy_cbf != 0) {
+        adxt_destroy_cbf(adxt);
     }
 }
 
@@ -112,8 +112,8 @@ void fn_80051E64(AhxAdxt *adxt, void *work, u32 size) {
     AhxPlayer *player;
 
     ADXT_Stop(adxt);
-    if (lbl_8017E58C != 0) {
-        lbl_8017E58C(adxt);
+    if (adxt_destroy_cbf != 0) {
+        adxt_destroy_cbf(adxt);
     }
     fn_80054608();
     sjd = adxt->sjd;
@@ -125,7 +125,7 @@ void fn_80051E64(AhxAdxt *adxt, void *work, u32 size) {
         fn_80047464("E1052501 ADXT_AttachAHX", "can not attach AHX.");
     } else {
         decoder->player = player;
-        lbl_8017E58C = fn_80051DC4;
+        adxt_destroy_cbf = fn_80051DC4;
         lbl_8017A280 = fn_80051CC0;
         lbl_8017A284 = fn_800542B4;
         fn_8004EBB4();

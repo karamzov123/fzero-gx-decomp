@@ -3377,3 +3377,25 @@ through named pool entries and `volatile` devices), `reverb_hi.c` (the private p
 appears twice), `msghndlr.c` (its `.rodata` strings are reached through a byte view at fixed offsets past its own
 range). USA-verified: 16/16 hashes. `avload.c` and `GXTransform.c` also build for Japan; the derived Japan split
 configures, but no Japan image was available to hash-check it.
+
+### DOL data owned by `fstload.c`, `adx_tlk.c` and `adx_tsvr.c` (2026-12-10)
+
+Three more name-only or layout pool maps go; each TU's compiled section already equalled retail.
+
+| TU | now owns | retired |
+|---|---|---|
+| `fstload.c` | `.data` 0x80124158..0x801241C8 (the `OSReport` strings), `.bss` 0x8015CEF8..0x8015CF68 (`static bb2Buf` + `block`) | pool map; `bb2Buf` from `lbl_8015CEB0.c`, two strings from `lbl_80124110.c` |
+| `adx_tlk.c` | `.rodata` 0x800909C0..0x80091098 (error strings, 0.85f), `.bss` 0x8017E568..0x8017E5A8 | pool map, 11 data units, 20 extern string labels, six `__fzgx_offset` names |
+| `adx_tsvr.c` | `.rodata` 0x80091098..0x80091130 | 1 data unit, 3 extern string labels |
+
+`adx_tlk.c` calls `fn_800474E4` with string literals again; the existing marked `.fzgxpool` primers still order
+the pool ahead of them. Its `.bss` objects are plain definitions named after their use: `adxt_time_mode`,
+`adxt_tsvr_enter_cnt`, `adxt_resync_cnt`, `adxt_destroy_cbf` (a `void (*)(ADXTHandle *)` that `ahx_adxt.c`
+installs), `adxt_time_diff`, `adxt_time_unit`; two objects no surviving code reads keep address names. The
+section-layout stand-ins for `adx_tsvr.c`'s and `adx_xpnd.c`'s objects are gone. Without the `.bss` primer all
+8 objects move and 31 `.text` words differ. `adx_tsvr.c` takes `#pragma readonly_strings on`, as `adx_tlk.c` does.
+
+`tu_own_data.py` now skips local symbols in its extent check (MWCC's `@N` literals collided with other TUs'
+`@N` labels in `symbols.txt`), trims the head of a data unit that starts inside the range, and checks every
+overlap before writing anything. `adxt_destroy_cbf` is renamed in the Japan and PAL symbol files because
+`ahx_adxt.c` builds in every region. USA-verified: 16/16 hashes.

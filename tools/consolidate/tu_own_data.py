@@ -82,7 +82,8 @@ def main():
     syms = {m[1]: int(m[2], 16) for m in records}
     sizes = {m[1]: int(z[1], 16) for m in records if (z := re.search(r'\bsize:0x([0-9A-F]+)', m[3]))}
     for name, section, offset, size, bind in sg['defs']:
-        if section == sec and name in syms and (
+        # A local symbol (STB_LOCAL, e.g. MWCC's @N literals) cannot collide with another unit's name.
+        if section == sec and bind != 0 and name in syms and (
                 lo + offset != syms[name] or (sizes.get(name, 0) and size != sizes[name])):
             raise SystemExit(f'{name}: compiled extent {lo + offset:#x}+{size:#x} '
                              f'differs from retail {syms[name]:#x}+{sizes.get(name, 0):#x}')
@@ -148,7 +149,7 @@ def main():
                 if f'main:{n}' in imports:
                     imports[f'main:{n}'].update(source=dest, unit_start=hi, unit_size=b - hi, section_size=b - hi)
             continue
-        if a == lo and hi < b:          # the unit keeps its tail, under the name of its new first symbol
+        if lo <= a and hi < b:          # the unit keeps its tail, under the name of its new first symbol
             src = pathlib.Path('src', u['source']); body = src.read_text()
             for n in [n for n in u['symbols'] if n in inside]:
                 body = drop_definition(body, n); u['symbols'].remove(n); imports.pop(f'main:{n}', None)
@@ -163,8 +164,6 @@ def main():
                 if f'main:{n}' in imports:
                     imports[f'main:{n}'].update(source=dest, unit_start=hi, unit_size=b - hi, section_size=b - hi)
             continue
-        if not (a < lo < b <= hi):
-            raise SystemExit(f'{u["source"]}: only a unit ending inside the range or starting at it can be trimmed')
         src = pathlib.Path('src', u['source']); body = src.read_text()
         for n in [n for n in u['symbols'] if n in inside]:
             body = drop_definition(body, n); u['symbols'].remove(n); imports.pop(f'main:{n}', None)
