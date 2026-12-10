@@ -39,7 +39,7 @@ typedef struct OSFontHeader {
     u8 c3;
 } OSFontHeader;
 
-extern u16 lbl_801A6438;
+static u16 FontEncode = 0xFFFF;
 u16 lbl_80122F50[192] = {
     0x020CU, 0x020DU, 0x020EU, 0x020FU, 0x0210U, 0x0211U, 0x0212U, 0x0213U, 0x0214U, 0x0215U, 0x0216U, 0x0217U, 0x0218U, 0x0219U, 0x021AU, 0x021BU, 0x021CU, 0x021DU, 0x021EU, 0x021FU, 0x0220U, 0x0221U, 0x0222U, 0x0223U, 0x0224U, 0x0225U, 0x0226U, 0x0227U, 0x0228U, 0x0229U, 0x022AU, 0x022BU, 0x022CU, 0x022DU, 0x022EU, 0x022FU, 0x0230U, 0x0231U, 0x0232U, 0x0233U, 0x0234U, 0x0235U, 0x0236U, 0x0237U, 0x0238U, 0x0239U, 0x023AU, 0x023BU, 0x023CU, 0x023DU, 0x023EU, 0x023FU, 0x0240U, 0x0241U, 0x0242U, 0x0243U, 0x0244U, 0x0245U, 0x0246U, 0x0247U, 0x0248U, 0x0249U, 0x024AU, 0x024BU, 0x024CU, 0x024DU, 0x024EU, 0x024FU, 0x0250U, 0x0251U, 0x0252U, 0x0253U, 0x0254U, 0x0255U, 0x0256U, 0x0257U, 0x0258U, 0x0259U, 0x025AU, 0x025BU, 0x025CU, 0x025DU, 0x025EU, 0x025FU, 0x0260U, 0x0261U, 0x0262U, 0x0263U, 0x0264U, 0x0265U, 0x0266U, 0x0267U, 0x0268U, 0x0269U, 0x026AU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x020CU, 0x026BU, 0x026CU, 0x026DU, 0x026EU, 0x026FU, 0x0270U, 0x0271U, 0x0272U, 0x0273U, 0x0274U, 0x0275U, 0x0276U, 0x0277U, 0x0278U, 0x0279U, 0x027AU, 0x027BU, 0x027CU, 0x027DU, 0x027EU, 0x027FU, 0x0280U, 0x0281U, 0x0282U, 0x0283U, 0x0284U, 0x0285U, 0x0286U, 0x0287U, 0x0288U, 0x0289U, 0x028AU, 0x028BU, 0x028CU, 0x028DU, 0x028EU, 0x028FU, 0x0290U, 0x0291U, 0x0292U, 0x0293U, 0x0294U, 0x0295U, 0x0296U, 0x0297U, 0x0298U, 0x0299U, 0x029AU, 0x029BU, 0x029CU, 0x029DU, 0x029EU, 0x029FU, 0x02A0U, 0x02A1U, 0x02A2U, 0x02A3U, 0x02A4U, 0x02A5U, 0x02A6U, 0x02A7U, 0x02A8U, 0x02A9U
 };
@@ -143,12 +143,12 @@ void Decode(unsigned char *s, unsigned char *d) {
 }
 
 u16 OSGetFontEncode(void) {
-    if (lbl_801A6438 <= 1) {
-        return lbl_801A6438;
+    if (FontEncode <= 1) {
+        return FontEncode;
     }
     switch (__OSTVMode) {
     case 0:
-        lbl_801A6438 = (__VIRegs[55] & 2) ? 1u : 0u;
+        FontEncode = (__VIRegs[55] & 2) ? 1u : 0u;
         break;
     case 1:
     case 2:
@@ -156,9 +156,9 @@ u16 OSGetFontEncode(void) {
     case 4:
     case 5:
     default:
-        lbl_801A6438 = 0u;
+        FontEncode = 0u;
     }
-    return lbl_801A6438;
+    return FontEncode;
 }
 
 void fn_8000CE30(void *dst, s32 length, u32 offset) {
@@ -204,12 +204,12 @@ u32 fn_8000CEBC(OSFontHeader *fontData, void *temp) {
         lbl_801A6798 = fontData;
         lbl_801A67A0 = (u8 *)lbl_801A6798 + lbl_801A6798->widthTable;
         lbl_801A67A4 = lbl_801A6798->sheetColumn * lbl_801A6798->sheetRow;
-        if ((enc = lbl_801A6438) <= 1) {
-            enc = lbl_801A6438;
+        if ((enc = FontEncode) <= 1) {
+            enc = FontEncode;
         } else {
             switch (__OSTVMode) {
             case 0:
-                lbl_801A6438 = (__VIRegs[55] & 2) ? 1u : 0u;
+                FontEncode = (__VIRegs[55] & 2) ? 1u : 0u;
                 break;
             default:
             case 1:
@@ -217,10 +217,10 @@ u32 fn_8000CEBC(OSFontHeader *fontData, void *temp) {
             case 3:
             case 4:
             case 5:
-                lbl_801A6438 = 0u;
+                FontEncode = 0u;
                 break;
             }
-            enc = lbl_801A6438;
+            enc = FontEncode;
         }
         if (enc == OS_FONT_ENCODE_SJIS) {
             int fontCode;
@@ -261,12 +261,12 @@ static inline BOOL IsSjisLeadByte(u8 c) {
 }
 
 static inline u16 OSGetFontEncode_inline(void) {
-    if (lbl_801A6438 <= 1) {
-        return lbl_801A6438;
+    if (FontEncode <= 1) {
+        return FontEncode;
     }
     switch (__OSTVMode) {
     case 0:
-        lbl_801A6438 = (__VIRegs[55] & 2) ? 1u : 0u;
+        FontEncode = (__VIRegs[55] & 2) ? 1u : 0u;
         break;
     case 1:
     case 2:
@@ -274,9 +274,9 @@ static inline u16 OSGetFontEncode_inline(void) {
     case 4:
     case 5:
     default:
-        lbl_801A6438 = 0u;
+        FontEncode = 0u;
     }
-    return lbl_801A6438;
+    return FontEncode;
 }
 
 char *fn_8000D1F0(char *string, void *image, s32 pos, s32 stride, s32 *width) {

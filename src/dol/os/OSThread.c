@@ -21,11 +21,15 @@ enum OS_THREAD_STATE {
 vs32 Reschedule;
 volatile BOOL RunQueueHint; /* fzgx-allow: S2 SDK asynchronous state */
 vu32 RunQueueBits;
-extern OSSwitchThreadCallback SwitchThreadCallback;
 static OSThreadQueue RunQueue[32];
 static OSThread IdleThread;
 static OSThread DefaultThread;
 static OSContext IdleContext;
+
+static void DefaultSwitchThreadCallback(OSThread *from, OSThread *to) {
+}
+
+static OSSwitchThreadCallback SwitchThreadCallback = DefaultSwitchThreadCallback;
 extern u8 _stack_addr[];
 extern u8 _stack_end[];
 extern OSErrorHandler __OSErrorTable[17];

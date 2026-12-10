@@ -617,12 +617,11 @@
       "file": "OSSync.c",
       "text": [
         "800100BC",
-        "80010144"
+        "80010140"
       ],
       "functions": [
         "SystemCallVector",
-        "__OSInitSystemCall",
-        "fn_80010140"
+        "__OSInitSystemCall"
       ],
       "how": {
         "donor-name": 1,
@@ -634,10 +633,11 @@
     {
       "file": "OSThread.c",
       "text": [
-        "80010144",
+        "80010140",
         "8001140C"
       ],
       "functions": [
+        "DefaultSwitchThreadCallback",
         "__OSThreadInit",
         "OSInitThreadQueue",
         "fn_800102AC",

@@ -3471,3 +3471,14 @@ take the same form and match too, but they also build for Japan (and `ai.c`/`arq
 name neither the strings nor anything near them: owning the string leaves no symbol to place the `.data` split,
 and keeping the string imported makes the pointer reference a name those regions do not define. They wait for a
 Japan/PAL image. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+### `dvdfs.c`, `OSFont.c` and `OSThread.c` own their small data (2026-12-10)
+
+| TU | now owns | form | retired |
+|---|---|---|---|
+| `dvdfs.c` | `.sbss` 0x801A68B8 | `OSThreadQueue __DVDThreadQueue;` declared before the other `.sbss` globals (GC/1.2.5n lays them out in reverse declaration order) | 1 data unit |
+| `OSFont.c` | `.sdata` 0x801A6438 | `static u16 FontEncode = 0xFFFF;` | |
+| `OSThread.c` | `.text` from 0x80010140, `.sdata` 0x801A6440 | the empty function at 0x80010140 is the SDK's `DefaultSwitchThreadCallback`, the first function of `OSThread.c` (the TU map had it at the end of `OSSync.c`); `static OSSwitchThreadCallback SwitchThreadCallback = DefaultSwitchThreadCallback;` | 1 data unit with `FontEncode` |
+
+`OSFont.c` and `OSSync.c` build in every region; their renamed symbols (`FontEncode`, `DefaultSwitchThreadCallback`)
+follow in the Japan and PAL symbol files. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.

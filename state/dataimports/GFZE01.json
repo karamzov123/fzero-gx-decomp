@@ -5618,49 +5618,6 @@
     "unit_size": 864,
     "unit_start": 2148911632
   },
-  "main:SwitchThreadCallback": {
-    "address": 2149213248,
-    "align": 32,
-    "declarations": [
-      {
-        "declaration": "OSSwitchThreadCallback SwitchThreadCallback",
-        "path": "src/dol/SelectThread.c"
-      },
-      {
-        "declaration": "OSSwitchThreadCallback SwitchThreadCallback",
-        "path": "src/dol/__OSThreadInit.c"
-      }
-    ],
-    "definition": "Data_SwitchThreadCallback SwitchThreadCallback",
-    "header": {
-      "path": "dol/data/SwitchThreadCallback.h",
-      "text": "#ifndef DATA_SWITCHTHREADCALLBACK_H\n#define DATA_SWITCHTHREADCALLBACK_H\n\n#include \"types.h\"\n\ntypedef struct {\n    void (*at_0)(void);\n} Data_SwitchThreadCallback;\nextern Data_SwitchThreadCallback SwitchThreadCallback;\n\n#endif\n"
-    },
-    "method": "relocated-table",
-    "module": "main",
-    "references": [
-      "SelectThread",
-      "__OSThreadInit"
-    ],
-    "relocations": [
-      {
-        "addend": 0,
-        "kind": 1,
-        "module": "main",
-        "offset": 0,
-        "symbol": "fn_80010140"
-      }
-    ],
-    "section": ".sdata",
-    "section_size": 16,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/lbl_801A6438.c",
-    "symbol": "SwitchThreadCallback",
-    "unit_align": 8,
-    "unit_size": 16,
-    "unit_start": 2149213240
-  },
   "main:TRK_Use_BBA": {
     "address": 2149209672,
     "align": 8,
@@ -5739,52 +5696,6 @@
     "unit_align": 8,
     "unit_size": 864,
     "unit_start": 2148911632
-  },
-  "main:__DVDThreadQueue": {
-    "address": 2149214392,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u32 __DVDThreadQueue",
-        "path": "src/dol/DVDCancelAsync.c"
-      },
-      {
-        "declaration": "OSThreadQueue __DVDThreadQueue",
-        "path": "src/dol/DVDInit.c"
-      },
-      {
-        "declaration": "OSThreadQueue __DVDThreadQueue",
-        "path": "src/dol/DVDReadPrio.c"
-      },
-      {
-        "declaration": "u32 __DVDThreadQueue",
-        "path": "src/dol/fn_800176D8.c"
-      },
-      {
-        "declaration": "u32 __DVDThreadQueue",
-        "path": "src/dol/DVDCancelAsync.c"
-      }
-    ],
-    "definition": "u8 __DVDThreadQueue[8]",
-    "method": "opaque-bss-header-mismatch",
-    "module": "main",
-    "references": [
-      "DVDCancel",
-      "DVDInit",
-      "DVDReadPrio",
-      "fn_800176D8",
-      "fn_80019C24"
-    ],
-    "relocations": [],
-    "section": ".sbss",
-    "section_size": 8,
-    "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
-    "size": 8,
-    "source": "dol/data/__DVDThreadQueue.c",
-    "symbol": "__DVDThreadQueue",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 2149214392
   },
   "main:__EXIVersion": {
     "address": 2149213280,
@@ -11490,38 +11401,6 @@
     "unit_align": 8,
     "unit_size": 3432,
     "unit_start": 2149209672
-  },
-  "main:lbl_801A6438": {
-    "address": 2149213240,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "u16 lbl_801A6438",
-        "path": "src/dol/fn_8000CEBC.c"
-      },
-      {
-        "declaration": "u16 lbl_801A6438",
-        "path": "src/dol/fn_8000D1F0.c"
-      }
-    ],
-    "definition": "u16 lbl_801A6438[4]",
-    "method": "typed-data",
-    "module": "main",
-    "references": [
-      "OSGetFontEncode",
-      "fn_8000CEBC",
-      "fn_8000D1F0"
-    ],
-    "relocations": [],
-    "section": ".sdata",
-    "section_size": 16,
-    "sha256": "3d73c71ad63f39a8a47bee131c1705f2b8c446a26c36ce5a9b6e6e4162fc9f86",
-    "size": 8,
-    "source": "dol/data/lbl_801A6438.c",
-    "symbol": "lbl_801A6438",
-    "unit_align": 8,
-    "unit_size": 16,
-    "unit_start": 2149213240
   },
   "main:lbl_801A6468": {
     "address": 2149213288,

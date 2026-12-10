@@ -4147,18 +4147,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/__DVDThreadQueue.c",
-    "symbols": [
-      "__DVDThreadQueue"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/gTRKCPUState.c",
     "symbols": [
       "gTRKCPUState"
@@ -4789,19 +4777,6 @@
     "symbols": [
       "lbl_80192BD0",
       "lbl_80192BE4"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A6438.c",
-    "symbols": [
-      "lbl_801A6438",
-      "SwitchThreadCallback"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -6870,8 +6845,7 @@
     "source": "dol/os/OSSync.c",
     "symbols": [
       "SystemCallVector",
-      "__OSInitSystemCall",
-      "fn_80010140"
+      "__OSInitSystemCall"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -6882,6 +6856,7 @@
     "module": "main",
     "source": "dol/os/OSThread.c",
     "symbols": [
+      "DefaultSwitchThreadCallback",
       "__OSThreadInit",
       "OSInitThreadQueue",
       "fn_800102AC",

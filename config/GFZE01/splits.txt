@@ -46,7 +46,7 @@ dol/dvd/dvdfs.c:
 	.text       start:0x80016DC0 end:0x80017768 align:4
 	.data       start:0x80123E28 end:0x80123F90 align:8
 	.sdata      start:0x801A6470 end:0x801A6478 align:8
-	.sbss       start:0x801A68A0 end:0x801A68B8 align:8
+	.sbss       start:0x801A68A0 end:0x801A68C0 align:8
 
 dol/dvd/dvderror.c:
 	.text       start:0x8001A05C end:0x8001A1F4 align:4
@@ -543,7 +543,7 @@ dol/os/OSInterrupt.c:
 	.sbss       start:0x801A67A8 end:0x801A67C0 align:4
 
 dol/os/OSSync.c:
-	.text       start:0x800100BC end:0x80010144 align:4
+	.text       start:0x800100BC end:0x80010140 align:4
 
 dol/axfx/chorus.c:
 	.text       start:0x80024E6C end:0x80025854 align:4
@@ -888,6 +888,7 @@ dol/trk/dispatch.c:
 dol/os/OSFont.c:
 	.text       start:0x8000CAC8 end:0x8000D4F4
 	.data       start:0x80122F50 end:0x80123A60 align:4
+	.sdata      start:0x801A6438 end:0x801A6440 align:8
 	.sbss       start:0x801A6798 end:0x801A67A8 align:8
 	.sdata2     start:0x801A6F40 end:0x801A6F48 align:8
 
@@ -943,8 +944,9 @@ dol/adx/adx_fs.c:
 	.bss        start:0x80186768 end:0x80186FA8 align:4
 
 dol/os/OSThread.c:
-	.text       start:0x80010144 end:0x8001140C align:4
+	.text       start:0x80010140 end:0x8001140C align:4
 	.bss        start:0x8015C018 end:0x8015CA10 align:8
+	.sdata      start:0x801A6440 end:0x801A6448 align:8
 	.sbss       start:0x801A67F8 end:0x801A6808 align:4
 
 dol/adx/adx_tlk.c:
@@ -1466,9 +1468,6 @@ dol/data/lbl_80095408.c:
 dol/data/FifoObj.c:
 	.bss        start:0x80178098 end:0x80178118 align:8
 
-dol/data/lbl_801A6438.c:
-	.sdata      start:0x801A6438 end:0x801A6448 align:8
-
 dol/data/__EXIVersion.c:
 	.sdata      start:0x801A6460 end:0x801A6470 align:8
 
@@ -1477,9 +1476,6 @@ dol/data/lbl_801A64D0.c:
 
 dol/data/lbl_801A64E0.c:
 	.sdata      start:0x801A64E0 end:0x801A6620 align:16
-
-dol/data/__DVDThreadQueue.c:
-	.sbss       start:0x801A68B8 end:0x801A68C0 align:8
 
 dol/data/lbl_801A69E0.c:
 	.sbss       start:0x801A69E0 end:0x801A69E8 align:32
