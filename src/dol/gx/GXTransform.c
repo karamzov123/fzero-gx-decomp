@@ -6,6 +6,13 @@
 #include "psvec_fifo.h"
 #include "dolphin/hw_regs.h"
 
+/* WARNING: compiler-diff device, not original code: the literal pool opens with 0.5f ahead of
+ * GXGetProjectionv's conversion constant, the order of code the linker stripped. This uncalled stub stands in
+ * for it and is stripped the same way. */
+static f32 GXTransform_stripped_layout(f32 value) {
+    return value * 0.5f;
+}
+
 void GXSetProjection(const Mtx44 proj, GXProjectionType type) {
 // Hardware or OS state can change asynchronously.
     volatile void *fifo; // fzgx-allow: S2 SDK asynchronous state
@@ -81,8 +88,6 @@ void GXSetProjectionv(f32* values) {
     GXWGFifo.u32 = context->projType;
     context->bpSentNot = 1;
 }
-
-extern f64 lbl_801A7168;
 
 void GXGetProjectionv(f32* out) {
     GXData * context = gx;
