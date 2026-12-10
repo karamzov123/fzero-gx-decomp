@@ -346,6 +346,7 @@ dol/perf/perf.c:
 
 dol/adx/adx_tsvr.c:
 	.text       start:0x8004D220 end:0x8004E098 align:4
+	.rodata     start:0x80091098 end:0x80091130 align:8
 	.bss        start:0x8017E5A8 end:0x8017E5B8 align:4
 
 dol/lg/lg.c:
@@ -936,7 +937,9 @@ dol/os/OSThread.c:
 
 dol/adx/adx_tlk.c:
 	.text       start:0x8004B7F4 end:0x8004D220 align:4
+	.rodata     start:0x800909C0 end:0x80091098 align:8
 	.data       start:0x8012B910 end:0x8012B918 align:4
+	.bss        start:0x8017E568 end:0x8017E5A8 align:8
 
 dol/trk/msghndlr.c:
 	.text       start:0x8008983C end:0x8008A5AC align:4
@@ -1206,33 +1209,6 @@ dol/data/lbl_80090960.c:
 	.rodata     start:0x80090960 end:0x80090968 align:8
 
 
-dol/data/lbl_80090A58.c:
-	.rodata     start:0x80090A58 end:0x80090A80 align:8
-
-dol/data/lbl_80090A80.c:
-	.rodata     start:0x80090A80 end:0x80090C60 align:32
-
-dol/data/lbl_80090C60.c:
-	.rodata     start:0x80090C60 end:0x80090C88 align:32
-
-dol/data/lbl_80090C88.c:
-	.rodata     start:0x80090C88 end:0x80090DA0 align:8
-
-dol/data/lbl_80090DA0.c:
-	.rodata     start:0x80090DA0 end:0x80090DF8 align:32
-
-dol/data/lbl_80090DF8.c:
-	.rodata     start:0x80090DF8 end:0x80090EB0 align:8
-
-dol/data/lbl_80090EB0.c:
-	.rodata     start:0x80090EB0 end:0x80090F60 align:16
-
-dol/data/lbl_80090F60.c:
-	.rodata     start:0x80090F60 end:0x80091068 align:32
-
-dol/data/lbl_80091068.c:
-	.rodata     start:0x80091068 end:0x80091130 align:8
-
 
 
 
@@ -1328,9 +1304,6 @@ dol/data/lbl_8017D6F8.c:
 dol/data/lbl_8017D700.c:
 	.bss        start:0x8017D700 end:0x8017D708 align:8
 
-dol/data/lbl_8017E568.c:
-	.bss        start:0x8017E568 end:0x8017E5A8 align:8
-
 dol/data/lbl_80186630.c:
 	.bss        start:0x80186630 end:0x80186640 align:8
 
@@ -1369,12 +1342,6 @@ dol/data/lbl_80124110.c:
 dol/data/lbl_8012B548.c:
 	.data       start:0x8012B548 end:0x8012B590 align:8
 
-
-dol/data/lbl_80090A20.c:
-	.rodata     start:0x80090A20 end:0x80090A28 align:8
-
-dol/data/lbl_80090A28.c:
-	.rodata     start:0x80090A28 end:0x80090A58 align:8
 
 
 dol/data/lbl_80094E80.c:
@@ -1542,7 +1509,7 @@ dol/data/gTRKRestoreFlags.c:
 	.data       start:0x8015B868 end:0x8015B900 align:8
 
 dol/data/lbl_80090990.c:
-	.rodata     start:0x80090990 end:0x80090A20 align:16
+	.rodata     start:0x80090990 end:0x800909C0 align:16
 
 dol/data/lbl_800922F0.c:
 	.rodata     start:0x800922F0 end:0x80092330 align:16

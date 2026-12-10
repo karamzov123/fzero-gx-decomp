@@ -123,10 +123,9 @@ struct Vec {
 };
 
 u32 lbl_8017E5A8[4];
-extern const char lbl_80091098[];
-extern char lbl_800910C4[];
-extern const char lbl_80091104[];
 extern u32 lbl_80178CB8[];
+
+#pragma readonly_strings on
 
 extern void fn_800474E4(const char *);
 extern void fn_80047464(const char *, char *);
@@ -199,7 +198,7 @@ void fn_8004D220(u32 arg0) {
     u8 *g = (u8 *)&lbl_8017E5A8;
 
     if (arg0 == 0) {
-        fn_800474E4(lbl_80091098);
+        fn_800474E4("E02080842 ADXT_ExecHndl: parameter error");
     } else {
         if (*(s8 *)(arg0 + 1) == 3) {
             if (fn_800421C0((void *)*(u32 *)(arg0 + 4)) == 3) {
@@ -343,7 +342,7 @@ void fn_8004D528(ADXTHandle *adxt) {
     nch = fn_80041660(sjd);
     if (nch > adxt->maximum_channels) {
         fn_80046F88(nch, adxt->maximum_channels, buf, 16);
-        fn_80047464(lbl_800910C4, buf);
+        fn_80047464("E9081001 adxt_stat_decinfo: can't play this number of channels", buf);
         ADXT_Stop(adxt);
         return;
     }
@@ -575,7 +574,7 @@ void fn_8004DE70(void *object) {
     }
     input->interface->get_chunk(input, 1, handle->link_data_length, &chunk);
     if (chunk.len < handle->link_data_length) {
-        fn_800474E4(lbl_80091104);
+        fn_800474E4("E8101201 adxt_trap_entry: not enough data");
     }
     input->interface->put_chunk(input, 0, &chunk);
     fn_800416D4(decoder, 0);
