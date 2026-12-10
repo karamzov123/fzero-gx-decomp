@@ -3277,3 +3277,39 @@ Japan/PAL: the unit is USA-only. The committed units that also built for Japan a
 `fn_1_45AD4`, `fn_1_45E98`, `fn_1_469BC` groups) are kept for those regions in `load_regional.c`
 (`relmerge.regional`). `load.h` stays as committed: the regional file and the 0x67F0 data unit use it. 13 code
 units and 9 data units retired; no `.fzgxpool` sections, pool maps or marked devices remain.
+
+### `profile.c` and `profile_b.c`: the profile module as two whole TUs (2026-12-10)
+
+`files/fze.profile.rel` (0x0..0x6D48) is two TUs, as `tus.json` already recorded. `profile.c` (0x0..0x2560) was one
+collapsed unit that borrowed its literals through a `.fzgxpool` primer and a pool map; `profile_b.c`
+(0x2560..0x6D48) was 13 block units (15 functions) plus three data units.
+
+- **Ownership by base registers.** Every `profile_b.c` reader addresses `.rodata` off 0x58 and `.data` off 0x82DB0,
+  so those are its section starts. `profile.c`'s `.bss` base never reaches past 0x220, and by the section-base law
+  (no base when the function touches an aggregate at a section offset >= 0x8000) `fn_16_1038` could not keep a
+  base over `lbl_16_bss_0` if it owned `lbl_16_bss_B0B8`: the objects at 0x220..0x860C8 are not `profile.c`'s.
+  They are not `profile_b.c`'s either: retail lays them out in address order, while `profile_b.c` touches 0x860C0
+  first and never touches 0xB0B4 (MWCC 1.3.2 measured: first-access order, unreferenced objects last; a file of
+  definitions alone is laid out in reverse definition order). They stay in the `.bss`-only unit
+  `rel/profile/data/lbl_16_bss_0.c`, which is defined in reverse address order.
+- **`profile_b.c` was rewritten as plain C** (no devices, no `fzgx_` names). The caption table is
+  `char *lbl_16_data_82F28[17][6]` with its strings (English, four empty languages, Japanese); the portrait and
+  emblem id tables follow it, then each function's strings in first-use order, then `fn_16_6834`'s jump table.
+  Each function's `.rodata` run starts with its colour: a block-local `FontColor c = {..}` (aggregate templates are
+  created at parse time, before the function's scalar literals); packet colours are compound literals. The
+  pool-read views of `fn_16_6834`, `fn_16_6B24` and `fn_16_6CD8` are native literals (`return 0.05f * v` after a
+  41-case switch). All three sections are byte-identical to retail on the first compile.
+- **Laws measured here.**
+  `fn_16_2560` calls `fn_1_486C4()` without the image argument. Retail r3 holds the image only because the
+  packet store left it there, and passing any argument (the field or the constant) moves three callee-saved
+  registers. So the TU declares `u16 fn_1_486C4();` old-style, and the other callers pass the image.
+  `ProfileState.unk_2C` is `s32` (`cmpwi` in `fn_16_6B24`; `profile.c`'s `!= 1` is branch-free).
+  A local aggregate initialiser is copied at its declaration, so `fn_16_607C`'s zero vector is declared in the
+  block of its only use.
+  Storing `0.0f` directly before `state = &lbl_1_bss_8B614` gives retail's address-register order (a `zero` local
+  first swaps r4/r5).
+- `profile.c` now owns `.rodata` 0x0..0x58: two marked layout stubs (`strip_allow.txt`) replace the primer and the
+  pool map. The 0x220..0x860C8 `.bss` objects are extern there.
+
+Japan/PAL: both units are USA-only. `fn_16_6CD8`'s committed unit, which also built for Japan, is kept in
+`profile_regional.c`. Units: 13 code + 3 data retired, 1 added; `.fzgxpool` primers in the module: 0.

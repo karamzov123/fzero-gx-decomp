@@ -51,7 +51,7 @@ struct ProfileState {
     f32 unk_10, unk_14, unk_18, unk_1C, unk_20, unk_24;
     s16 unk_28;
     s16 unk_2A;
-    u32 unk_2C;
+    s32 unk_2C;
     union { s16 unk_30; u16 unk_30u; };
     u8 pad_32[2];
     f32 unk_34, unk_38, unk_3C, unk_40, unk_44, unk_48;

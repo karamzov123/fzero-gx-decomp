@@ -4829,5 +4829,22 @@
     "regional_split": [
       "\t.text       start:0x0015E44C end:0x0015E540 align:4"
     ]
+  },
+  {
+    "module": "profile",
+    "source": "rel/profile/profile/fn_16_6CD8.c",
+    "symbols": [
+      "fn_16_6CD8"
+    ],
+    "status": "matching",
+    "mw_version": null,
+    "extra_cflags": [],
+    "tu": "rel/profile/profile_regional.c",
+    "matching_for": [
+      "GFZJ01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00006CD8 end:0x00006D48 align:4"
+    ]
   }
 ]
