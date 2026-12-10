@@ -1042,7 +1042,8 @@ dol/misc_io.c:
 
 dol/fstload.c:
 	.text       start:0x8001A31C end:0x8001A55C align:4
-	.bss        start:0x8015CF38 end:0x8015CF68 align:8
+	.data       start:0x80124158 end:0x801241C8 align:8
+	.bss        start:0x8015CEF8 end:0x8015CF68 align:8
 	.sdata      start:0x801A6490 end:0x801A64A0 align:8
 	.sbss       start:0x801A6910 end:0x801A6920 align:4
 
@@ -1363,7 +1364,7 @@ dol/data/lbl_80123D00.c:
 	.data       start:0x80123D00 end:0x80123E10 align:32
 
 dol/data/lbl_80124110.c:
-	.data       start:0x80124110 end:0x801241C8 align:16
+	.data       start:0x80124110 end:0x80124158 align:16
 
 dol/data/lbl_8012B548.c:
 	.data       start:0x8012B548 end:0x8012B590 align:8
@@ -1586,7 +1587,7 @@ dol/data/lbl_801A6648.c:
 	.sdata      start:0x801A6648 end:0x801A6650 align:8
 
 dol/data/lbl_8015CEB0.c:
-	.bss        start:0x8015CEB0 end:0x8015CF38 align:8
+	.bss        start:0x8015CEB0 end:0x8015CEF8 align:8
 
 dol/data/lbl_80188870.c:
 	.bss        start:0x80188870 end:0x80188970 align:8

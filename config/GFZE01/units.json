@@ -4138,8 +4138,7 @@
     "source": "dol/data/lbl_8015CEB0.c",
     "symbols": [
       "lbl_8015CEB0",
-      "WaitingQueue",
-      "bb2Buf"
+      "WaitingQueue"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -4646,9 +4645,7 @@
     "module": "main",
     "source": "dol/data/lbl_80124110.c",
     "symbols": [
-      "lbl_80124110",
-      "fstLoad_GameNameFormat",
-      "lbl_80124172"
+      "lbl_80124110"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -6571,21 +6568,7 @@
       "-common",
       "off"
     ],
-    "collapsed": true,
-    "pool": {
-      "@24": "@35",
-      "@25": "fstLoad_GameNameFormat",
-      "@29": "@40",
-      "@30": "@41",
-      "...data.0": "fstLoad_GameNameFormat",
-      "block$14": "block$16"
-    },
-    "own": [
-      "@35",
-      "@40",
-      "@41",
-      "block$16"
-    ]
+    "collapsed": true
   },
   {
     "module": "main",
