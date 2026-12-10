@@ -3498,6 +3498,12 @@ follow in the Japan and PAL symbol files. USA-verified: 16/16 hashes, lint clean
 
 1 data unit retired. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
 
+Integration follow-up: Japan and PAL keep `DefaultSwitchThreadCallback` and
+`ARRegisterDMACallback` as regional source fragments until the whole `OSThread.c`
+and `ar.c` objects match there. Both functions match their extracted retail
+objects in both regions under GC/1.2.5n. USA uses the corrected whole-TU owners;
+all three regions pass 16/16 linked hashes.
+
 ### `AXAlloc.c` starts at `__AXGetStackHead` and owns its voice stacks (2026-12-10)
 
 The last two functions the TU map gave `AX.c`, `fn_800207E8` (returns `__AXStackHead[priority]`) and
