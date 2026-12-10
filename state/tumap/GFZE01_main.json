@@ -943,7 +943,7 @@
       "file": "dvdfs.c",
       "text": [
         "80016DC0",
-        "8001776C"
+        "80017768"
       ],
       "functions": [
         "__DVDFSInit",
@@ -958,8 +958,7 @@
         "fn_80017590",
         "DVDReadPrio",
         "fn_800176D8",
-        "DVDGetTransferredSize",
-        "fn_80017768"
+        "DVDGetTransferredSize"
       ],
       "how": {
         "donor-name": 2,
@@ -973,10 +972,11 @@
     {
       "file": "dvd.c",
       "text": [
-        "8001776C",
+        "80017768",
         "80019E64"
       ],
       "functions": [
+        "defaultOptionalCommandChecker",
         "DVDInit",
         "fn_80017838",
         "cbForStateReadingFST",

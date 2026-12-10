@@ -2,19 +2,13 @@
 #include "types.h"
 #include "dol/data/SwitchThreadCallback.h"
 #include "dol/data/__EXIVersion.h"
-#include "dol/data/__DVDVersion.h"
-#include "dol/data/lbl_801A6480.h"
 
 extern u16 lbl_801A6438[4];
 #include "dol/data/SwitchThreadCallback.h"
 #include "dol/data/__EXIVersion.h"
 extern u32 lbl_801A6468[2];
 extern char lbl_801A6470[8];
-#include "dol/data/__DVDVersion.h"
 extern s32 autoInvalidation;
-#include "dol/data/lbl_801A6480.h"
-extern char lbl_801A6484[6];
-extern u32 lbl_801A648C[1];
 
 
 
@@ -41,13 +35,11 @@ extern u8 lbl_80123D00[];
 
 
 
-extern char lbl_80123F90[];
 
 
 
 
 
-extern void fn_80017768(void);
 
 #pragma explicit_zero_data on
 __declspec(section ".sdata") Data___EXIVersion __EXIVersion __attribute__((aligned(8))) = {

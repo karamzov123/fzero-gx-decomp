@@ -43,7 +43,7 @@ dol/si/SISteering.c:
 	.sbss       start:0x801A6828 end:0x801A6830 align:8
 
 dol/dvd/dvdfs.c:
-	.text       start:0x80016DC0 end:0x8001776C align:4
+	.text       start:0x80016DC0 end:0x80017768 align:4
 	.data       start:0x80123E28 end:0x80123F90 align:8
 	.sdata      start:0x801A6470 end:0x801A6478 align:8
 	.sbss       start:0x801A68A0 end:0x801A68B8 align:8
@@ -699,9 +699,10 @@ dol/db/db.c:
 	.sbss       start:0x801A6850 end:0x801A6858 align:4
 
 dol/dvd/dvd.c:
-	.text       start:0x8001776C end:0x80019E64 align:4
+	.text       start:0x80017768 end:0x80019E64 align:4
 	.data       start:0x80123F90 end:0x80124110 align:8
 	.bss        start:0x8015CE40 end:0x8015CEB0 align:8
+	.sdata      start:0x801A6478 end:0x801A6490 align:8
 	.sbss       start:0x801A68C0 end:0x801A6908 align:4
 
 dol/dsp/dsp_task.c:
@@ -1466,9 +1467,6 @@ dol/data/lbl_801A6438.c:
 
 dol/data/__EXIVersion.c:
 	.sdata      start:0x801A6460 end:0x801A6470 align:8
-
-dol/data/__DVDVersion.c:
-	.sdata      start:0x801A6478 end:0x801A6490 align:8
 
 dol/data/lbl_801A64A0.c:
 	.sdata      start:0x801A64B0 end:0x801A6620 align:16

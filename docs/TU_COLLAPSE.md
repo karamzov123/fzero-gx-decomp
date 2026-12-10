@@ -3426,3 +3426,15 @@ Not adopted: `adx_dcd.c`. Its constants 0x80090938..0x80090968 are `.rodata` and
 `lis`/`@l` pair; as literals the pool order matches retail (with the square-root helper `static inline`), but
 MWCC then addresses the pool from one base register (16 differing words in `fn_80046D94`).
 USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+### `dvd.c` owns its `.sdata` and `defaultOptionalCommandChecker` (2026-12-10)
+
+`.sdata` 0x801A6478..0x801A6490 was one import unit: `__DVDVersion`, `autoInvalidation`, a pointer to the
+4-byte function at 0x80017768, `"dvd.c"` and `0xFFFFFFFF`. That function is the SDK's empty
+`defaultOptionalCommandChecker`, the first function of `dvd.c`, which the TU map had put at the end of `dvdfs.c`.
+It moves to `dvd.c` (`.text` now starts at 0x80017768) and the data is the SDK's: `__DVDVersion` points to a
+string literal, `autoInvalidation = TRUE`, `static checkOptionalCommand = defaultOptionalCommandChecker`, the
+`OSPanic` file name is a literal, and `static u32 ImmCommand[] = {0xFFFFFFFF}` is defined just before
+`IsImmCommandWithResult`: GC/1.2.5n emits `"dvd.c"` at its first use, so defining `ImmCommand` earlier puts it
+ahead of the string. The stale externs in `__EXIVersion.c` and `lbl_801A6438.c` go. USA-only, as both TUs
+were; 16/16 hashes, lint clean.

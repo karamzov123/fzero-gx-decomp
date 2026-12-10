@@ -31,13 +31,10 @@ typedef struct OSBootInfo {
 
 /* The error path uses the linker-backed alias of the DI register bank. */
 extern vu32 __DVDRegs[16];
-extern volatile BOOL autoInvalidation; /* fzgx-allow: S2 SDK asynchronous state */
 extern OSThreadQueue __DVDThreadQueue;
 extern OSAlarm ResetAlarm;
 extern DVDDiskID CurrDiskID;
 typedef void (*DVDOptionalCommandChecker)(DVDCommandBlock *block, DVDLowCallback cb);
-extern DVDOptionalCommandChecker lbl_801A6480;
-extern const char lbl_801A6484[8];
 
 struct dvdBss {
     unsigned char BB2[32];
@@ -51,9 +48,7 @@ static unsigned char lbl_8015CE60__fzgx_offset_0[32];
 static DVDCommandBlock DummyCommandBlock;
 
 typedef void (*stateFunc)(DVDCommandBlock *block);
-extern const char *__DVDVersion;
-char lbl_80123F90[] = "<< Dolphin SDK - DVD\trelease build: Oct 29 2002 09:56:49 (0x2301) >>";
-extern u32 lbl_801A648C[1];
+const char *__DVDVersion = "<< Dolphin SDK - DVD\trelease build: Oct 29 2002 09:56:49 (0x2301) >>";
 stateFunc lbl_801A6904;
 volatile BOOL DVDInitialized; /* fzgx-allow: S2 SDK asynchronous state */
 volatile BOOL FirstTimeInBootrom; // fzgx-allow: S2 SDK asynchronous state
@@ -139,6 +134,12 @@ void DVDReset(void);
 BOOL DVDCancelAsync(DVDCommandBlock *block, DVDCBCallback callback);
 void fn_80019C24(s32 result, DVDCommandBlock *block);
 
+volatile BOOL autoInvalidation = TRUE; /* fzgx-allow: S2 SDK asynchronous state */
+static void defaultOptionalCommandChecker(DVDCommandBlock *block, DVDLowCallback cb) {
+}
+
+static DVDOptionalCommandChecker checkOptionalCommand = defaultOptionalCommandChecker;
+
 static inline void stateError(u32 error) {
     __DVDStoreErrorCode(error);
     DVDLowStopMotor(cbForStateError);
@@ -205,7 +206,7 @@ void DVDInit() {
 void fn_80017838(void) {
     lbl_801A6904 = (stateFunc)fn_80017838;
     if (bootInfo->FSTMaxLength < BB2[2]) {
-        OSPanic(lbl_801A6484, 0x287, "DVDChangeDisk(): FST in the new disc is too big.   ");
+        OSPanic("dvd.c", 0x287, "DVDChangeDisk(): FST in the new disc is too big.   ");
     }
     DVDLowRead(bootInfo->FSTLocation, (BB2[2] + 0x1f) & ~0x1f,
                 BB2[1], cbForStateReadingFST);
@@ -504,7 +505,7 @@ void fn_80018330(u32 state) {
         lbl_801A68F4 = 0;
         lbl_801A6904 = (stateFunc)fn_80017838;
         if (bootInfo->FSTMaxLength < BB2[2]) {
-            OSPanic(lbl_801A6484, 0x287, "DVDChangeDisk(): FST in the new disc is too big.   ");
+            OSPanic("dvd.c", 0x287, "DVDChangeDisk(): FST in the new disc is too big.   ");
         }
         DVDLowRead(bootInfo->FSTLocation,
                     (BB2[2] + 0x1f) & ~0x1f,
@@ -779,10 +780,12 @@ void stateBusy(DVDCommandBlock *block) {
         DVDLowInquiry(block->addr, cbForStateBusy);
         break;
     default:
-        lbl_801A6480(block, cbForStateBusy);
+        checkOptionalCommand(block, cbForStateBusy);
         break;
     }
 }
+static u32 ImmCommand[] = {0xFFFFFFFF};
+
 
 static inline BOOL IsImmCommandWithResult(u32 command) {
     static u32 lbl_80124058_tbl[20] = {
@@ -807,8 +810,8 @@ static inline BOOL IsDmaCommand(u32 command) {
     u32 i;
     if (command == 1 || command == 4 || command == 5 || command == 14)
         return 1;
-    for (i = 0; i < sizeof(lbl_801A648C) / sizeof(lbl_801A648C[0]); i++) {
-        if (command == lbl_801A648C[i])
+    for (i = 0; i < sizeof(ImmCommand) / sizeof(ImmCommand[0]); i++) {
+        if (command == ImmCommand[i])
             return 1;
     }
     return 0;
