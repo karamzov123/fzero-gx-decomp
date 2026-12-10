@@ -99,3 +99,6 @@ live_camera_layout_rodata_1c8  # live_camera.c, removed-code literal at .rodata 
 prolog_b_layout_order  # _prolog_b.c, WARNING: compiler-diff device. Layout stub: its first accesses fix the retail .bss order
 prolog_b_rodata_f0  # _prolog_b.c, WARNING: compiler-diff device. Layout stub: places the unread 0.1 (f64) at .rodata 0xF0
 bg_common_start_records  # bg_common.c, inlined one time in fn_1_1049E0
+bg_win_c_layout_rodata_DD68  # bg_win_c.c, WARNING: compiler-diff device. Layout stub holding the unread .rodata 0xDD68..0xDDBC (a stripped helper). Retail has no copy
+bg_win_c_layout_rodata_DE54  # bg_win_c.c, WARNING: compiler-diff device. Layout stub placing 150.0f/0.125f/the unsigned bias at 0xDE54. Retail has no copy
+bg_win_c_layout_rodata_DEC8  # bg_win_c.c, WARNING: compiler-diff device. Layout stub placing 15.0f/300.0f at 0xDEC8 and "%02d<%02d=%03d" at .data 0x4C9A0. Retail has no copy

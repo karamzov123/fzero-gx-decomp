@@ -292,15 +292,6 @@ rel/main_rel/ranking_d.c:
 	.rodata     start:0x0000DAE8 end:0x0000DAF8 align:8
 	.bss        start:0x0008F588 end:0x0008F8D0 align:8
 
-rel/main_rel/bg_win/fn_1_15BE38.c:
-	.text       start:0x0015BE38 end:0x0015C4EC align:4
-
-rel/main_rel/bg_win/fn_1_15E1E8.c:
-	.text       start:0x0015E1E8 end:0x0015E44C align:4
-
-rel/main_rel/bg_win/fn_1_15E540.c:
-	.text       start:0x0015E540 end:0x0015EC40 align:4
-
 rel/main_rel/ranking_b.c:
 	.text       start:0x001577D0 end:0x001586A8 align:4
 	.rodata     start:0x0000D920 end:0x0000D958 align:8
@@ -327,9 +318,6 @@ rel/main_rel/burner.c:
 
 rel/main_rel/phys/fn_1_E49D4.c:
 	.text       start:0x000E49D4 end:0x000E4A38 align:4
-
-rel/main_rel/bg_win/fn_1_15E1D0.c:
-	.text       start:0x0015E1D0 end:0x0015E1E8 align:4
 
 rel/main_rel/cloth.c:
 	.text       start:0x001014B4 end:0x00102FD0 align:4
@@ -435,9 +423,6 @@ rel/main_rel/driver_b.c:
 	.rodata     start:0x00004AA0 end:0x00004AE0 align:8
 	.bss        start:0x00071690 end:0x000716C0 align:8
 
-rel/main_rel/bg_win/fn_1_15DFD4.c:
-	.text       start:0x0015DFD4 end:0x0015E1D0 align:4
-
 rel/main_rel/sel_static_disp/fn_1_139D60.c:
 	.text       start:0x00139D60 end:0x0013A848 align:4
 
@@ -506,9 +491,6 @@ rel/main_rel/motasglist.c:
 	.rodata     start:0x00000F40 end:0x00000F50 align:8
 	.data       start:0x00006710 end:0x00006730 align:8
 
-rel/main_rel/bg_win/fn_1_15BB34.c:
-	.text       start:0x0015BB34 end:0x0015BBC4 align:4
-
 rel/main_rel/bitmap.c:
 	.text       start:0x00047AD4 end:0x000487EC align:4
 	.data       start:0x0001A368 end:0x0001A3B8 align:8
@@ -519,9 +501,6 @@ rel/main_rel/phys/fn_1_E52F8.c:
 
 rel/main_rel/archive/fn_1_130B8C.c:
 	.text       start:0x00130B8C end:0x00130EE8 align:4
-
-rel/main_rel/bg_win/fn_1_15DD7C.c:
-	.text       start:0x0015DD7C end:0x0015DFD4 align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14C6F8.c:
 	.text       start:0x0014C6F8 end:0x0014C7F4 align:4
@@ -572,22 +551,27 @@ rel/main_rel/sel_static_disp/fn_1_1418EC.c:
 rel/main_rel/data/lbl_1_bss_7ED58.c:
 	.bss        start:0x0007ED58 end:0x0007EFD0 align:8
 
-rel/main_rel/data/lbl_1_bss_8FD60.c:
-	.bss        start:0x0008FD60 end:0x0008FD68 align:32
-
 rel/main_rel/sel_static_disp/fn_1_1358BC.c:
 	.text       start:0x001358BC end:0x00136174 align:4
 	.data       start:0x00041A30 end:0x00041AB8 align:8
 
-rel/main_rel/bg_win/fn_1_15B70C.c:
+rel/main_rel/bg_win.c:
 	.text       start:0x0015B70C end:0x0015BB34 align:4
 	.data       start:0x0004C930 end:0x0004C980 align:8
+	.bss        start:0x0008F8D0 end:0x0008F8E0 align:8
+
+rel/main_rel/bg_win_b.c:
+	.text       start:0x0015BB34 end:0x0015C36C align:4
+	.bss        start:0x0008F8E0 end:0x0008FD68 align:8
+
+rel/main_rel/bg_win_c.c:
+	.text       start:0x0015C36C end:0x0015F62C align:4
+	.rodata     start:0x0000DD58 end:0x0000DEEC align:8
+	.data       start:0x0004C980 end:0x0004C9C1 align:8
+	.bss        start:0x0008FD68 end:0x0008FEA4 align:8
 
 rel/main_rel/sel_static_disp_c/fn_1_14BD94.c:
 	.text       start:0x0014BD94 end:0x0014BE30 align:4
-
-rel/main_rel/bg_win/fn_1_15EC40.c:
-	.text       start:0x0015EC40 end:0x0015EFEC align:4
 
 rel/main_rel/archive/fn_1_12DAEC.c:
 	.text       start:0x0012DAEC end:0x0012E0B8 align:4
@@ -617,9 +601,6 @@ rel/main_rel/archive/fn_1_12E0B8.c:
 
 rel/main_rel/phys/fn_1_E3778.c:
 	.text       start:0x000E3778 end:0x000E3C38 align:4
-
-rel/main_rel/bg_win/fn_1_15C6C0.c:
-	.text       start:0x0015C6C0 end:0x0015DD7C align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14F608.c:
 	.text       start:0x0014F608 end:0x0014FD7C align:4
@@ -711,9 +692,6 @@ rel/main_rel/sel_static_disp_c/fn_1_14B1FC.c:
 rel/main_rel/archive/fn_1_12D404.c:
 	.text       start:0x0012D404 end:0x0012DAEC align:4
 
-rel/main_rel/bg_win/fn_1_15EFEC.c:
-	.text       start:0x0015EFEC end:0x0015F62C align:4
-
 rel/main_rel/sel_static_disp/fn_1_136174.c:
 	.text       start:0x00136174 end:0x001363F0 align:4
 
@@ -740,9 +718,6 @@ rel/main_rel/bg_common.c:
 rel/main_rel/sel_static_disp/fn_1_13FB8C.c:
 	.text       start:0x0013FB8C end:0x0014083C align:4
 	.data       start:0x00042118 end:0x00042198 align:8
-
-rel/main_rel/bg_win/fn_1_15E44C.c:
-	.text       start:0x0015E44C end:0x0015E540 align:4
 
 rel/main_rel/load.c:
 	.text       start:0x0004502C end:0x00047AD4 align:4
@@ -779,17 +754,11 @@ rel/main_rel/sel_static_disp/fn_1_13ABA8.c:
 rel/main_rel/phys/fn_1_E8938.c:
 	.text       start:0x000E8938 end:0x000E9680 align:4
 
-rel/main_rel/bg_win/fn_1_15BBC4.c:
-	.text       start:0x0015BBC4 end:0x0015BE38 align:4
-
 rel/main_rel/background/fn_1_9A5CC.c:
 	.text       start:0x0009A5CC end:0x0009A770 align:4
 
 rel/main_rel/ghost/fn_1_F0D10.c:
 	.text       start:0x000F0D10 end:0x000F0E00 align:4
-
-rel/main_rel/bg_win/fn_1_15C4EC.c:
-	.text       start:0x0015C4EC end:0x0015C6C0 align:4
 
 rel/main_rel/ghost/fn_1_EF5E0.c:
 	.text       start:0x000EF5E0 end:0x000EF768 align:4
@@ -831,18 +800,6 @@ rel/main_rel/data/camera_transition_count.c:
 
 rel/main_rel/data/lbl_1_bss_384B8.c:
 	.bss        start:0x000384B8 end:0x000384C0 align:8
-
-rel/main_rel/data/lbl_1_bss_8FD68.c:
-	.bss        start:0x0008FD68 end:0x0008FDA8 align:8
-
-rel/main_rel/data/lbl_1_bss_8FDA8.c:
-	.bss        start:0x0008FDA8 end:0x0008FE80 align:8
-
-rel/main_rel/data/lbl_1_bss_8FE80.c:
-	.bss        start:0x0008FE80 end:0x0008FEA0 align:32
-
-rel/main_rel/data/lbl_1_bss_8FEA0.c:
-	.bss        start:0x0008FEA0 end:0x0008FEA4 align:32
 
 rel/main_rel/data/lbl_1_bss_A8.c:
 	.bss        start:0x000000A8 end:0x000000B0 align:8
@@ -1011,18 +968,6 @@ rel/main_rel/data/lbl_1_bss_8F420.c:
 
 rel/main_rel/data/lbl_1_bss_8F428.c:
 	.bss        start:0x0008F428 end:0x0008F568 align:8
-
-rel/main_rel/data/lbl_1_bss_8F8D0.c:
-	.bss        start:0x0008F8D0 end:0x0008F8E0 align:16
-
-rel/main_rel/data/lbl_1_bss_8F8E0.c:
-	.bss        start:0x0008F8E0 end:0x0008F980 align:32
-
-rel/main_rel/data/lbl_1_bss_8F980.c:
-	.bss        start:0x0008F980 end:0x0008F9A0 align:32
-
-rel/main_rel/data/lbl_1_bss_8F9A0.c:
-	.bss        start:0x0008F9A0 end:0x0008FD60 align:32
 
 rel/main_rel/data/lbl_1_bss_7ACE0.c:
 	.bss        start:0x0007ACE0 end:0x0007ACE8 align:32
@@ -1203,9 +1148,6 @@ rel/main_rel/data/lbl_1_data_41B90.c:
 rel/main_rel/data/lbl_1_data_41EC8.c:
 	.data       start:0x00041EC8 end:0x00042118 align:8
 
-rel/main_rel/data/lbl_1_data_4C980.c:
-	.data       start:0x0004C980 end:0x0004C9C1 align:8
-
 rel/main_rel/sel_static_disp_c/fn_1_14BFD8.c:
 	.text       start:0x0014BFD8 end:0x0014C35C align:4
 
@@ -1230,10 +1172,7 @@ rel/main_rel/data/lbl_1_rodata_DA20.c:
 	.rodata     start:0x0000DA20 end:0x0000DAE8 align:8
 
 rel/main_rel/data/lbl_1_rodata_DAF8.c:
-	.rodata     start:0x0000DAF8 end:0x0000DD5C align:8
-
-rel/main_rel/data/lbl_1_rodata_DD60.c:
-	.rodata     start:0x0000DD60 end:0x0000DEEC align:8
+	.rodata     start:0x0000DAF8 end:0x0000DD58 align:8
 
 rel/main_rel/data/lbl_1_rodata_188.c:
 	.rodata     start:0x00000200 end:0x00000400 align:8

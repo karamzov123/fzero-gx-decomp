@@ -5237,12 +5237,12 @@
       "file": "bg_win.c",
       "text": [
         1423116,
-        1439276
+        1424180
       ],
       "data_sec": 5,
       "data": [
         313648,
-        313793
+        313728
       ],
       "anchor_refs": [
         1423116
@@ -5250,14 +5250,54 @@
       "functions": [
         "fn_1_15B70C",
         "fn_1_15B970",
-        "fn_1_15BA78",
+        "fn_1_15BA78"
+      ],
+      "confidence": {
+        "text+data": 9,
+        "text-range": 24,
+        "data-vote": 0
+      }
+    },
+    {
+      "file": "bg_win_b.c",
+      "text": [
+        1424180,
+        1426284
+      ],
+      "data_sec": 5,
+      "data": [
+        313728,
+        313728
+      ],
+      "anchor_refs": [],
+      "functions": [
         "fn_1_15BB34",
         "fn_1_15BBC4",
         "fn_1_15BCDC",
         "fn_1_15BE38",
         "fn_1_15BEBC",
         "fn_1_15C0AC",
-        "fn_1_15C35C",
+        "fn_1_15C35C"
+      ],
+      "confidence": {
+        "text+data": 7,
+        "text-range": 0,
+        "data-vote": 0
+      }
+    },
+    {
+      "file": "bg_win_c.c",
+      "text": [
+        1426284,
+        1439276
+      ],
+      "data_sec": 5,
+      "data": [
+        313728,
+        313793
+      ],
+      "anchor_refs": [],
+      "functions": [
         "fn_1_15C36C",
         "fn_1_15C4EC",
         "fn_1_15C5A4",
@@ -5283,8 +5323,8 @@
         "fn_1_15F618"
       ],
       "confidence": {
-        "text+data": 9,
-        "text-range": 24,
+        "text+data": 23,
+        "text-range": 0,
         "data-vote": 0
       }
     }
