@@ -73,8 +73,8 @@ rel/movie_module/mcp_not.c:
 rel/movie_module/mps_dec.c:
 	.text       start:0x00005810 end:0x0000670C align:4
 
-rel/movie_module/fn_12_336CC.c:
-	.text       start:0x000336CC end:0x0003379C align:4
+rel/movie_module/uty_ppc.c:
+	.text       start:0x00033664 end:0x0003379C align:4
 
 rel/movie_module/mps_get.c:
 	.text       start:0x000068D4 end:0x00006A90 align:4
@@ -124,12 +124,6 @@ rel/movie_module/mpv_err.c:
 
 rel/movie_module/mpv_frm.c:
 	.text       start:0x0000A7B0 end:0x0000A9C4 align:4
-
-rel/movie_module/fn_12_33664.c:
-	.text       start:0x00033664 end:0x00033698 align:4
-
-rel/movie_module/fn_12_33698.c:
-	.text       start:0x00033698 end:0x000336CC align:4
 
 rel/movie_module/fn_12_3CB74.c:
 	.text       start:0x0003CB74 end:0x0003D144 align:4

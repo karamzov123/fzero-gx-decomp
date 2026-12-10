@@ -1175,6 +1175,20 @@
       "evidence": "Evidenced original assembly (docs/findings/gfze01-assembly-origin-audit.md#movie-gqr): frameless li/oris/mtspr GQR7 leaf; MWCC has no mtspr intrinsic for it. DCT_FsriSetGqr in the CC0 MK Deception decomp is an asm block at this place in dct_fsri.c. It was a standalone .s unit that split dct_fsri.c; the 16 bytes are unchanged."
     }
   ],
+  "src/rel/movie_module/uty_ppc.c": [
+    {
+      "symbol": "fn_12_33664",
+      "form": "asm-function",
+      "sha256": "37277a853a51eda040354901049a9003e8b29e7e34ba14aac64c46e2c59a8280",
+      "evidence": "Retail movie_module 0x33664..0x33698: frameless GQR2..GQR7 restore in a single unrolled register sweep. The accepted standalone body is unchanged in the mapped CRI uty_ppc.c. See docs/findings/gfze01-assembly-origin-audit.md#movie-gqr."
+    },
+    {
+      "symbol": "fn_12_33698",
+      "form": "asm-function",
+      "sha256": "714afb8dc5e3a7220981f86a4c6258fe8c4ed8fa0d0b3c746e26dc4cfb14221c",
+      "evidence": "Retail movie_module 0x33698..0x336CC: frameless GQR2..GQR7 save in a single unrolled register sweep. The accepted standalone body is unchanged in the mapped CRI uty_ppc.c. See docs/findings/gfze01-assembly-origin-audit.md#movie-gqr."
+    }
+  ],
   "src/rel/movie_module/mpv_umc.c": [
     {
       "symbol": "fn_12_12564",

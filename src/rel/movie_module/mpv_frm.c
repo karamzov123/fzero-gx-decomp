@@ -1,5 +1,6 @@
 #include "types.h"
 #include "sofdec/sj.h"
+#include "sofdec/uty_ppc.h"
 
 /* --- rel/movie_module/fn_12_A7B0.c --- */
 extern s32 fn_12_CAB4(void *movie);
@@ -384,10 +385,6 @@ extern void fn_12_8B0C(MPVContext_u1 *context);
 extern void fn_12_8AEC(MPVContext_u1 *context);
 
 extern void fn_12_1258C(MPVContext_u1 *context);
-
-extern void fn_12_33698(u32 saved[8]);
-
-extern void fn_12_33664(u32 saved[8]);
 
 int fn_12_A858(void *movie, SJ_u1 *stream, MPVFrameBuffers *buffers) {
     MPVContext_u1 *context = movie;

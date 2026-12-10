@@ -1,5 +1,6 @@
 #include "sofdec/mwply.h"
 #include "sofdec/sfd_header_inf.h"
+#include "sofdec/uty_ppc.h"
 
 /* mwsfdcre.c (CRI MWPLY): creation and destruction of a player. The library is compiled with deferred
  * inlining, so this file is in the opposite order of the retail code. The calls that retail does not
@@ -60,17 +61,6 @@ typedef struct SfdBufferSupply {
     int field_14;
 } SfdBufferSupply;
 
-typedef struct MwsHeaderInf {
-    int is_playable;
-    int file_type;
-    int width;
-    int height;
-    int field_10;
-    int field_14;
-    int field_18;
-    int field_1C;
-} MwsHeaderInf;
-
 typedef struct MwsPictureUserWork {
     u8 header[0x40];
     u8 element_buffer[0x7C0];
@@ -102,7 +92,6 @@ extern int fn_12_2B6B0(SfdHandle *sfd);                                      /* 
 extern SfdHandle *fn_12_2BCF4(SfdCreateConfig *config, int value);           /* SFD_Create */
 extern int fn_12_2D500(SfdHandle *sfd, int transport, void **handle);        /* SFD_GetTrHn */
 extern int fn_12_2D888(SfdHandle *sfd, int condition, int value);            /* SFD_SetCond */
-extern void fn_12_336CC(const void *data, u32 size, MwsHeaderInf *inf);
 extern void fn_12_34F64(ADXStream *stream);                                  /* MWSTM_Destroy */
 extern ADXStream *fn_12_34F84(SJ *sj);                                       /* MWSTM_Create */
 extern void fn_12_353FC(MwsPlayer *player);                                  /* MWSFTAG_InitTagInf */

@@ -17822,30 +17822,10 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/fn_12_33664.c",
+    "source": "rel/movie_module/uty_ppc.c",
     "symbols": [
-      "fn_12_33664"
-    ],
-    "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [],
-    "asm": true
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/fn_12_33698.c",
-    "symbols": [
-      "fn_12_33698"
-    ],
-    "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [],
-    "asm": true
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/fn_12_336CC.c",
-    "symbols": [
+      "fn_12_33664",
+      "fn_12_33698",
       "fn_12_336CC"
     ],
     "status": "matching",

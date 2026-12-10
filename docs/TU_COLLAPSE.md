@@ -3009,6 +3009,19 @@ instead of materializing the clock member's address. The decoder-table
 probe emitted the 0x40-byte buffers in reversed order under the existing
 compiler profile. The original BSS splits are unchanged.
 
+### Sofdec `uty_ppc.c` builds as one mixed translation unit
+
+The existing map puts the two GQR leaves at `0x33664..0x336CC` and
+the C header scanner at `0x336CC..0x3379C` together. The first two
+have donor-size evidence; the scanner's membership remains inferred
+from its neighbors, as recorded in the map. Move the unchanged retail
+GQR instructions into two scoped CodeWarrior `asm` functions guarded by
+`__MWERKS__` (see the movie GQR audit). No matching-only assembly was
+added. Share the GQR prototypes and the existing `MwsHeaderInf` layout
+in `sofdec/uty_ppc.h`; the C routine uses the typed member instead of
+byte-offset writes. This retires two standalone assembly build units,
+not two original assembly routines.
+
 ### Ten whole Sofdec objects use their mapped filenames
 
 The exact ordered function lists in `config/GFZE01/movie_module/tus.json`

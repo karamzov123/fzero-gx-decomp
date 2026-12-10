@@ -110351,7 +110351,7 @@
   {
    "symbol": "fn_12_33664",
    "module": "movie_module",
-   "unit": "rel/movie_module/fn_12_33664.c",
+   "unit": "rel/movie_module/uty_ppc.c",
    "addr": 210532,
    "size": 52,
    "status": "asm",
@@ -110368,7 +110368,7 @@
   {
    "symbol": "fn_12_33698",
    "module": "movie_module",
-   "unit": "rel/movie_module/fn_12_33698.c",
+   "unit": "rel/movie_module/uty_ppc.c",
    "addr": 210584,
    "size": 52,
    "status": "asm",
@@ -110385,7 +110385,7 @@
   {
    "symbol": "fn_12_336CC",
    "module": "movie_module",
-   "unit": "rel/movie_module/fn_12_336CC.c",
+   "unit": "rel/movie_module/uty_ppc.c",
    "addr": 210636,
    "size": 208,
    "status": "matched",
