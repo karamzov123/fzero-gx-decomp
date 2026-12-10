@@ -568,7 +568,7 @@ void fn_1_151054(BgAurWork *work) {
                     elev->offset[2] += elev->step[2];
                     for (axis = 0; axis < 3; axis++) {
                         if (obj->params != NULL && obj->params[axis] != NULL) {
-                            obj->params[axis]->value = scale * elev->offset[axis] / lbl_1_data_2A7E0.unk_1C;
+                            obj->params[axis]->value = scale * elev->offset[axis] / lbl_1_data_2A7E0.unk_1C[0];
                         }
                     }
                 }

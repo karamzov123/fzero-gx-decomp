@@ -307,7 +307,7 @@ void fn_1_1030D4(fn_1_1030D4_Arg *arg) {
     if (anim == 0) {
         return;
     }
-    t = lbl_1_data_2A7E0.unk_1C - anim->start;
+    t = lbl_1_data_2A7E0.unk_1C[0] - anim->start;
     len = anim->end - anim->start;
     if (obj->flags & 1) {
         if (t > len) {

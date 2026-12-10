@@ -3313,3 +3313,37 @@ collapsed unit that borrowed its literals through a `.fzgxpool` primer and a poo
 
 Japan/PAL: both units are USA-only. `fn_16_6CD8`'s committed unit, which also built for Japan, is kept in
 `profile_regional.c`. Units: 13 code + 3 data retired, 1 added; `.fzgxpool` primers in the module: 0.
+
+### `background.c`: the stage background dispatcher as one unit (2026-12-10)
+
+`rel/main_rel/background.c` (36 functions, `.text` 0x9A1E8..0x9DDA8) was 14 code units plus 10 data units. It is
+now one GC/1.3.2 unit that owns `.rodata` 0x41F0..0x42A0, `.data` 0x2A0C0..0x2CD20 and `.bss` 0x6EA10..0x6EA80.
+
+- **Data boundary by section base.** Every function addresses its `.data` off `lbl_1_data_2A0C0`, so the TU's
+  `.data` starts there and not at 0x2CB60, as the map said. `burner.c`'s range in `tus.json` ends at 0x2A0C0.
+  `lbl_1_data_27E20.c` was cut at 0x2A0C0. `lbl_1_data_2CC70.c` lost its head and is now `lbl_1_data_2CD20.c`.
+  The 39 per-object data headers inside the range were removed (their objects are now defined in the TU).
+- **The data is natural C.** First come the per-stage name-rule tables (`{type, "NAME"}`, ending `{3, NULL}`).
+  They are followed by the background state (`aligned(32)`: the 12 bytes before it are alignment) and the per-stage
+  colour, name, handler (`{0}` for row 0), flag and rule-pointer tables. Next are the 111×6 model-name table, the
+  animated-model table with its index arrays, the four effect descriptors and their keys, and the 37 fog records.
+  Function statics and strings follow in function order (`fn_1_9BBE4`'s effect keys, `fn_1_9C724`'s
+  `static s32 = -1`, `fn_1_9CF78`'s table list, `fn_1_9D994`'s board rules, `fn_1_9DB04`'s curve keys).
+- **`globals.h` has the real state layout.** `lbl_1_data_2A7E0` was 0xF8 bytes. It is really 0xA4: 0x2A884 is a
+  separate 21-entry colour table. The record now comes from `typedefs.json` with `unk_6[4]`, `unk_C[4]`, `unk_1C[4]`
+  and a 16-byte fog record at 0x8C. Its colour is a local four-byte record, because pulling in `GXStruct.h` from
+  `globals.h` collides with the ten TUs that still define their own `GXColor`. `bg_common.c`, `bg_aur.c` and
+  `screen_effect_b.c` now read `unk_1C[0]`.
+- **Literal order.** `fn_1_9AF80`'s restart helper is a plain `static` function (not `static inline`): it is
+  generated where it is defined, so its int-to-float bias constant precedes the caller's literals, and then it is
+  auto-inlined at both calls (`strip_allow.txt`). `182.04445f` is the spelling that rounds to retail's 0x43360B61.
+  The 28 bytes at `.rodata` 0x4264 are aggregate templates of a function the link stripped. A marked layout stub
+  (`strip_allow.txt`) holds them ahead of `fn_1_9DB04`'s literals.
+- **Old-style declarations.** `fn_1_9D230()` and `fn_1_9D260()` are declared without prototypes, because
+  `fn_1_9BBE4` and `fn_1_9C724` pass an argument that the callees never read (the same law as `profile_b.c`).
+- Devices: 2 marked (the `.rodata` stub; `fn_1_9C724` keeps `opt_propagation off`, without which 130 lines
+  differ). The old blocks had no marked devices but 168 lines of `fzgx_pool_gap`/primer/`noprologue` scaffolding.
+
+Japan/PAL: the unit is USA-only. The committed units that also built for other regions (`fn_1_9AA2C` for Japan;
+`fn_1_9AD20` and `fn_1_9D360` for Japan and PAL) are kept in `background_regional.c`. Units: 14 code + 10 data
+retired, 1 code added, 1 data renamed.
