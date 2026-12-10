@@ -41,7 +41,7 @@ DVDLowCallback lbl_801A6864;
 DVDLowCallback Callback;
 u32 lbl_801A685C;
 volatile BOOL StopAtNextInt; /* fzgx-allow: S2 SDK asynchronous state */
-extern BOOL lbl_801A6468;
+static BOOL FirstRead = TRUE;
 
 static DVDCommand CommandList[3];
 static OSAlarm __DVDLowAlarmForWA;
@@ -121,7 +121,7 @@ void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext *context) {
     u32 mask;
     if (lbl_801A6898) {
         lbl_801A6888 = __OSGetSystemTime();
-        lbl_801A6468 = 0;
+        FirstRead = 0;
         __DVDLowPrev.addr = __DVDLowCurr.addr;
         __DVDLowPrev.length = __DVDLowCurr.length;
         __DVDLowPrev.offset = __DVDLowCurr.offset;
@@ -268,7 +268,7 @@ BOOL DVDLowRead(void *addr, u32 length, u32 offset, DVDLowCallback callback) {
     if (WorkAroundType == 0) {
         DoJustRead(addr, length, offset, callback);
     } else if (WorkAroundType == 1) {
-        if (lbl_801A6468) {
+        if (FirstRead) {
             SeekTwiceBeforeRead(addr, length, offset, callback);
         } else {
             if (!HitCache(&__DVDLowCurr, &__DVDLowPrev)) {

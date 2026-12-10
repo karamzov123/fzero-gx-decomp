@@ -617,12 +617,11 @@
       "file": "OSSync.c",
       "text": [
         "800100BC",
-        "80010144"
+        "80010140"
       ],
       "functions": [
         "SystemCallVector",
-        "__OSInitSystemCall",
-        "fn_80010140"
+        "__OSInitSystemCall"
       ],
       "how": {
         "donor-name": 1,
@@ -634,10 +633,11 @@
     {
       "file": "OSThread.c",
       "text": [
-        "80010144",
+        "80010140",
         "8001140C"
       ],
       "functions": [
+        "DefaultSwitchThreadCallback",
         "__OSThreadInit",
         "OSInitThreadQueue",
         "fn_800102AC",
@@ -1203,7 +1203,7 @@
       "file": "ai.c",
       "text": [
         "8001DF44",
-        "8001E828"
+        "8001E7E4"
       ],
       "functions": [
         "AIInitDMA",
@@ -1223,8 +1223,7 @@
         "__AISHandler",
         "__AIDHandler",
         "__AICallbackStackSwitch",
-        "__AI_SRC_INIT",
-        "fn_8001E7E4"
+        "__AI_SRC_INIT"
       ],
       "how": {
         "sdkimport": 11,
@@ -1236,10 +1235,11 @@
     {
       "file": "ar.c",
       "text": [
-        "8001E828",
+        "8001E7E4",
         "80020360"
       ],
       "functions": [
+        "ARRegisterDMACallback",
         "ARGetDMAStatus",
         "ARStartDMA",
         "ARAlloc",
@@ -1279,14 +1279,12 @@
       "file": "AX.c",
       "text": [
         "80020724",
-        "80020874"
+        "800207E8"
       ],
       "functions": [
         "fn_80020724",
         "fn_80020778",
-        "fn_800207B4",
-        "fn_800207E8",
-        "fn_80020800"
+        "fn_800207B4"
       ],
       "how": {
         "sdk-order": 5
@@ -1297,10 +1295,12 @@
     {
       "file": "AXAlloc.c",
       "text": [
-        "80020874",
+        "800207E8",
         "80020D58"
       ],
       "functions": [
+        "fn_800207E8",
+        "fn_80020800",
         "fn_80020874",
         "fn_80020928",
         "fn_800209DC",

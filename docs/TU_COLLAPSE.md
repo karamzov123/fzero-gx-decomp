@@ -3451,3 +3451,70 @@ were; 16/16 hashes, lint clean.
 `tu_own_data.py` now refuses to trim a data unit whose symbols `symbols.txt` no longer names: renaming first left
 the unit under its old name, and the tail it kept deleted its own source. USA-verified: 16/16 hashes, lint clean;
 Japan and PAL configure.
+
+### `OSThread.c` owns its scheduler `.bss` (2026-12-10)
+
+`.bss` 0x8015C018..0x8015CA10 is the SDK's `static OSThreadQueue RunQueue[32]`, `static OSThread IdleThread`,
+`DefaultThread` and `static OSContext IdleContext`. The TU read them through one extern struct over an import unit
+(`struct SDK_OSThread____bss_0` with a 792-byte pad where `IdleThread` sits) and a local pointer to it in
+`__OSThreadInit` and `SelectThread`. As four statics, MWCC hoists the same section base itself: every function is
+byte-identical. 1 data unit retired. USA-verified: 16/16 hashes, lint clean.
+
+### `Pad.c` and `ar.c` own their version strings and `.sdata` (2026-12-10)
+
+| TU | now owns | form |
+|---|---|---|
+| `Pad.c` | `.sdata` 0x801A64B0..0x801A64D0, `.data` 0x80124598..0x801245F0 | the SDK's `__PADVersion` (a string literal), `ResettingChan = 32`, `XPatchBits`, `AnalogMode`, `Spec`, `MakeStatus = SPEC2_MakeStatus`, `cmdReadOrigin = 0x41 << 24`, `cmdCalibrate = 0x42 << 24` and `static OSResetFunctionInfo ResetFunctionInfo = {OnReset_Pad, 127}`, in that order |
+| `ar.c` | `.sdata` 0x801A64D8, `.data` 0x80124638..0x80124680 | `const char *__ARVersion = "<< Dolphin SDK - AR ... >>"` |
+
+Every function stays byte-identical; the two import units are cut around the new ranges. `ai.c`, `arq.c` and `AX.c`
+take the same form and match too, but they also build for Japan (and `ai.c`/`arq.c` for PAL), whose symbol files
+name neither the strings nor anything near them: owning the string leaves no symbol to place the `.data` split,
+and keeping the string imported makes the pointer reference a name those regions do not define. They wait for a
+Japan/PAL image. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+### `dvdfs.c`, `OSFont.c` and `OSThread.c` own their small data (2026-12-10)
+
+| TU | now owns | form | retired |
+|---|---|---|---|
+| `dvdfs.c` | `.sbss` 0x801A68B8 | `OSThreadQueue __DVDThreadQueue;` declared before the other `.sbss` globals (GC/1.2.5n lays them out in reverse declaration order) | 1 data unit |
+| `OSFont.c` | `.sdata` 0x801A6438 | `static u16 FontEncode = 0xFFFF;` | |
+| `OSThread.c` | `.text` from 0x80010140, `.sdata` 0x801A6440 | the empty function at 0x80010140 is the SDK's `DefaultSwitchThreadCallback`, the first function of `OSThread.c` (the TU map had it at the end of `OSSync.c`); `static OSSwitchThreadCallback SwitchThreadCallback = DefaultSwitchThreadCallback;` | 1 data unit with `FontEncode` |
+
+`OSFont.c` and `OSSync.c` build in every region; their renamed symbols (`FontEncode`, `DefaultSwitchThreadCallback`)
+follow in the Japan and PAL symbol files. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+### `dvdlow.c` and `ar.c` own their small data; `ARRegisterDMACallback` moves to `ar.c` (2026-12-10)
+
+- `dvdlow.c`: `.sdata` 0x801A6468 is the SDK's `static BOOL FirstRead = TRUE;` (cut from the `__EXIVersion`
+  import unit, which keeps the EXI version pointer: `EXIBios.c` builds in Japan and PAL, whose symbol files
+  name neither it nor its string).
+- `ar.c`: the function at 0x8001E7E4 that swaps the DMA callback is the SDK's `ARRegisterDMACallback`, the first
+  function of `ar.c`; the TU map had it at the end of `ai.c`. `ar.c`'s `.sbss` 0x801A69E0..0x801A6A00 is the SDK's
+  eight statics in declaration order (`__AR_Callback`, `__AR_Size`, `__AR_InternalSize`, `__AR_ExpansionSize`,
+  `__AR_StackPointer`, `__AR_FreeBlocks`, `__AR_BlockLength`, `__AR_init_flag`). As plain globals the same
+  objects only laid out in reverse declaration order, which is why they had been declared backwards. `arq.c`
+  calls `ARRegisterDMACallback` by name, renamed in all three symbol files.
+
+1 data unit retired. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+### `AXAlloc.c` starts at `__AXGetStackHead` and owns its voice stacks (2026-12-10)
+
+The last two functions the TU map gave `AX.c`, `fn_800207E8` (returns `__AXStackHead[priority]`) and
+`fn_80020800` (drains the callback stack), are the SDK's `__AXGetStackHead` and `__AXServiceCallbackStack`, the
+first two functions of `AXAlloc.c`; they move there and `AXAlloc.c`'s `.text` starts at 0x800207E8. With them in
+the TU, `__AXStackHead[32]` and `__AXStackTail[32]` become `AXAlloc.c` statics (`.bss` 0x8015D100..0x8015D200,
+declaration order); `fn_80020A0C` takes `(void)` as its only caller now shows. Every function is byte-identical.
+1 data unit retired; the two names follow in the Japan and PAL symbol files. USA-verified: 16/16 hashes, lint
+clean; Japan and PAL configure.
+
+### `GXInit.c` owns `gxData`, `FifoObj` and the register pointers (2026-12-10)
+
+- `.bss` 0x80177BA0..0x80178118: the SDK's `static` `gxData` followed by `static GXFifoObj FifoObj`. `GXInit`
+  reached the FIFO object as `gxData + 1272` through a local copy of `&gxData`; with `&FifoObj` and without
+  that local the function is byte-identical (the local had cost nothing only while it was used).
+- `.sbss` 0x801A6BC8..0x801A6BD8: `__piReg`, `__cpReg`, `__peReg`, `__memReg` defined `= 0` as in the SDK.
+  Initialized to zero they stay in `.sbss` but are laid out in declaration order ahead of the function
+  statics; left uninitialized they follow the statics in reverse order.
+
+3 data units retired. USA-only TU; 16/16 hashes, lint clean.
