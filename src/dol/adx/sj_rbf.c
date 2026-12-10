@@ -469,3 +469,6 @@ static const char lbl_80092340[] = "SJRBF Error";
 void fn_800586E4(void) {
     fn_80058A20(lbl_80092340);
 }
+
+u32 lbl_8018B2A4[0x1001];
+u32 lbl_8018B2A0[1];

@@ -90,7 +90,7 @@ extern s32 lbl_80187110;
 extern u32 lbl_80187114;
 extern u32 lbl_80187118[6];
 extern u8 lbl_80187130[512];
-AhxDecoder *lbl_80187330[16];
+extern AhxDecoder *lbl_80187330[16];
 
 extern void *memset(void *, int, u32);
 extern s32 fn_8004FF68(AhxBits *);
@@ -715,3 +715,9 @@ s32 fn_800519B0(u8 *arg0, u32 arg1, u32 *arg2, AhxHeader *arg3) {
     }
     return 0;
 }
+
+AhxDecoder *lbl_80187330[16];
+u8 lbl_80187130[512];
+u32 lbl_80187118[6];
+u32 lbl_80187114;
+s32 lbl_80187110;

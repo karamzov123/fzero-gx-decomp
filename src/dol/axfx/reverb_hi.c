@@ -125,10 +125,11 @@ struct ReverbHiBuf {
 };
 
 extern void (*lbl_801A64FC)(void *);
-extern const f64 lbl_801A6FA8;
-extern const f32 lbl_801A6FB0;
-extern const f32 lbl_801A6FB4;
-extern const f32 lbl_801A6FB8;
+/* The SDK's constants for the asm kernels below (the int-to-float magic, 1.0, 0.3 and 0.6). */
+static const f64 lbl_801A6FA8 = 4503601774854144.0;
+static const f32 lbl_801A6FB0 = 1.0f;
+static const f32 lbl_801A6FB4 = 0.3f;
+static const f32 lbl_801A6FB8 = 0.6f;
 
 /* Dolphin SDK axfx/reverb_hi.c: the cross-talk and reverb kernels are CodeWarrior asm
  * functions in the original (hand-scheduled FPR code with their own frames and the 2^52

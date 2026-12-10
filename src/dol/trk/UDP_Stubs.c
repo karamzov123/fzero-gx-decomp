@@ -56,7 +56,7 @@ typedef struct FILE {
     struct FILE *next_file;
 } FILE;
 
-extern u8 lbl_801A5650[];
+u8 lbl_801A5650[8];
 extern s32 fn_8008A754();
 extern u8 fn_8008CB38(u32 arg0, u32 arg1, u32 arg2, u8 arg3);
 extern u32 fn_8008CB30(u32, u32);

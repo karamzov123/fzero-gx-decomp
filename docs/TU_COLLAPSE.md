@@ -3518,3 +3518,108 @@ clean; Japan and PAL configure.
   statics; left uninitialized they follow the statics in reverse order.
 
 3 data units retired. USA-only TU; 16/16 hashes, lint clean.
+
+### TRK's `targimpl.c`, `dolphin_trk.c` and `dolphin_trk_glue.c`, and `gcci_sub` own their data (2026-12-10)
+
+| TU | now owns | form |
+|---|---|---|
+| `targimpl.c` | `.bss` 0x801A50B8..0x801A5638, `.data` 0x8015B868..0x8015B898 | MetroTRK's `u16 TRK_saved_exceptionID = 0;` ahead of `TRKState gTRKState;` and `gTRKCPUState`; `gTRKRestoreFlags`, `gTRKExceptionStatus = {{0, 0, 0}, TRUE, FALSE}` and the step status under `explicit_zero_data` |
+| `dolphin_trk.c` | `.data` 0x8015B898..0x8015B8D8 | MetroTRK's `TRK_ISR_OFFSETS` (still `lbl_8015B898`), zero-terminated `u32[16]` |
+| `dolphin_trk_glue.c` | `.data` 0x8015B8D8..0x8015B900 | `DBCommTable gDBCommTable = {0};` |
+| `fn_800565F0.c` (`gcci_sub.c`) | `.bss` 0x80188870..0x80188970 | `char lbl_80188870[256];`, the path buffer GCCI's functions reach with `lis/addi` (an extern there: defined in `gcci.c` it would be addressed off that TU's `.bss` base) |
+
+- `.bss` order rule, measured on GC/1.1..2.6 (completed in the next section): objects defined before the code that
+  references them are laid out in first-reference order, then unreferenced ones in reverse declaration order. An
+  object initialized `= 0` under `-sdata 0` stays in `.bss` but is laid out first, in declaration order; that is how
+  `TRK_saved_exceptionID` (first in retail, first referenced after `gTRKState`) lands ahead. `targimpl.c` therefore
+  builds with `-sdata 0 -sdata2 0`, like the rest of TRK; its code is unchanged.
+- `gDBCommTable` is now named in the Japan and PAL symbol files (0x40 past `lbl_8015B898`, as in USA), which bounds the
+  `dolphin_trk.c` split there and places `dolphin_trk_glue.c`'s.
+- `tools/consolidate/tu_define.py` accepts a range that extends the unit's existing split: objects the TU already
+  defines in the section are kept and only checked for layout.
+
+4 data units retired (`gTRKRestoreFlags.c` trimmed twice, then retired). USA-verified: 16/16 hashes; Japan and PAL configure.
+
+### TRK's `.bss` tail owned by `dolphin_trk_glue.c`, `UDP_Stubs.c`, `ddh/main.c`, `gdev/main.c` and `exi2.c` (2026-12-10)
+
+`.bss` 0x801A5648..0x801A63B0 was one import unit; each object goes to the TU that references it, in link order:
+`TRK_Use_BBA` (`u8`, `dolphin_trk_glue.c`), `lbl_801A5650` (`UDP_Stubs.c`), the receive buffer and `CircleBuffer` of
+`ddh/main.c` (0x800 + 0x1C) and of `gdev/main.c` (0x500 + 0x1C), and `EXI2Control lbl_801A6398` (`exi2.c`).
+
+- Both `main.c` files reference the `CircleBuffer` before the buffer (the buffer only reaches code in
+  `*_cc_initialize`, the last function), yet retail lays the buffer first. Measured: an object *defined* before the
+  code that references it is laid out in first-reference order; objects defined after all of their uses (the file
+  declares them `extern` up top, as these did) are laid out in reverse definition order. Both files now define
+  `CircleBuffer` then the buffer at the end of the file. The dtk sizes of the two `CircleBuffer`s (0x20) included
+  alignment padding: 0x1C in `symbols.txt` now.
+- `TRK_Use_BBA` is named in the Japan and PAL symbol files (8 bytes before `lbl_801A5650`, as in USA); the other
+  names were already there.
+
+1 data unit retired (cut four times). USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+### ADX `.bss` owned by `ADXT_InsertHdrSfa.c`, `adx_sfa.c`, `adx_stmc.c` and `adx_fs.c` (2026-12-10)
+
+With the layout rule of the TRK section (objects defined after every use lay out in reverse definition order, after
+the objects defined before their first use), the buffers that first-reference order put in the wrong place define at
+the end of their file:
+
+| TU | now owns | form |
+|---|---|---|
+| `ADXT_InsertHdrSfa.c` | `.bss` 0x8017B160..0x8017B5A0 | the 0x400-byte header buffer (`lbl_8017B1A0`, first referenced) and the 0x40-byte input buffer, defined at the end |
+| `adx_sfa.c` | `.bss` 0x8017B5A0..0x8017B5A8 | `u32 lbl_8017B5A0[2]`; the TU builds with `-sdata 0 -sdata2 0` like the rest of CRI's ADX (code unchanged) |
+| `adx_stmc.c` | `.bss` 0x8017D6F8..0x8017E568 | the four stream-control words ahead of the 0xE60-byte stream table, all defined at the end |
+| `adx_fs.c` | `.bss` 0x80186640..0x80186FA8 | command index, per-command counters, command history and the partition flag ahead of the partition table and `ADXFFile[16]`, all defined at the end |
+
+`adx_fini.c` (`ADXF_Init`/`ADXF_Finish`) still reaches `lbl_80186630` (16 bytes, imported) and every `adx_fs.c` object
+through one `AdxfState` view: retail addresses them off one base, so `adx_fini.c`, `adx_fcch.c` and `adx_fs.c` are
+one TU (CRI's `adx_fs.c`); that merge is the next step for this range.
+
+5 data units retired. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+### `ahx_decode.c`, `ahx_player.c` and `fn_800433A4.c` own their `.bss` (2026-12-10)
+
+| TU | now owns | form |
+|---|---|---|
+| `ahx_decode.c` | `.bss` 0x80187110..0x80187370 | the decoder counter, flag, six work words and the 0x200-byte header buffer ahead of `AhxDecoder *[16]`, all defined at the end |
+| `ahx_player.c` | `.bss` 0x801873D8..0x80187430 | the init count, four work words and `AhxPlayer *[16]`, defined at the end; dtk's 0x44 for the table held the 4 bytes of padding before `cri_cvfs.c`'s `.bss` (0x40 in `symbols.txt` now) |
+| `fn_800433A4.c` | `.bss` 0x8017A280..0x8017A288 | the two decoder hooks AHX installs (`ahx_adxt.c` stores them, this TU calls them), typed as the function pointers they are; `-sdata 0 -sdata2 0` like the rest of ADX |
+
+Measured and left imported: `ahx_synthobj.c` reaches `lbl_80187370` and the slot table through an `AhxSynthGlobal` view
+that ends in the slots; as separate objects defined in the TU, `fn_80053A84` and `fn_80053BFC` differ by 73 and 101
+words, and as one 0x50-byte struct `fn_80053A38`/`fn_80053BB4` address the slots off 0x80187370 + 0x10 where retail
+names 0x80187380.
+
+3 data units retired. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+### `sj_mem.c` and `sj_rbf.c` own their `.bss`; measured leftovers in TRK and ADX (2026-12-10)
+
+- `sj_mem.c`: `.bss` 0x8018AE18..0x8018B2A0, the object count and the 0x484-byte object table; `sj_rbf.c`: `.bss`
+  0x8018B2A0..0x8018F2A8, the count and `u32[0x1001]`. Both defined at the end, both TUs now build with `-sdata 0
+  -sdata2 0` like the rest of CRI's code (their code is unchanged). 2 data units retired; USA-verified 16/16, lint
+  clean, Japan and PAL configure.
+- `msghndlr.c`'s strings (`.rodata` 0x80095890..0x80095A78, still imported): spelled as literals in first-use order
+  they reproduce the pool once MetroTRK's never-called `TRKDoFlushCache` (whose `"DoFlushCache unimplemented!!!\n"`
+  sits between `"DoContinue\n"` and `"SendACK ..."`, the linker having stripped its code) is in the file, and the last
+  two strings, `"%02x "` and `"\n"`, belong to `fn_8008A764`, which with `fn_8008A5AC`..`fn_8008A754` is the tail of
+  `msghndlr.c`, not the head of `support.c`: `support.c`'s functions address their strings off 0x80095A78, so its pool
+  starts there. Blocker: `fn_8008A1CC` and `fn_8008A3C0` then differ by 10 words each (load order and the callee-saved
+  register for the call result); the current source holds the pool base in a declared local, and no declaration order
+  of the other locals (300 permutations) closes it.
+- `adx_dcd.c`'s `"(c)CRI"` and float constants (`.rodata` 0x80090930..0x80090968, still imported) reproduce the retail
+  pool under `-inline deferred`, but `fn_80046D94` then addresses them off one base register where retail loads each
+  with its own `lis`, so they are not in `adx_dcd.c`'s pool.
+- `ahx_synthobj.c` (above), `rna_res.c` (`lbl_80192BD0`) and `adx_fini.c` (`lbl_80186630`) reach their state through a
+  view struct that runs into the next object; each needs the real objects and the code to match with them.
+
+### `reverb_hi.c` owns its `.sdata2` (2026-12-10)
+
+`.sdata2` 0x801A6F80..0x801A6FC0: the TU's literal pool (already reproduced through a pool map) plus, at
+0x801A6FA8..0x801A6FBC, the SDK's constants for its two asm kernels (`4503601774854144.0`, `1.0f`, `0.3f`, `0.6f`).
+Defined as `static const` where the externs stood, between the code using the earlier literals and the callback
+using `0.5f`, they land between the two groups exactly as retail has them; the pool map is gone. 8 data units retired.
+USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+Measured and left: `exi2.c`'s two `.sdata` pointers (0x801A6678 and 0x801A6680, each followed by 4 zero bytes) pack
+into 8 bytes when both are defined in `exi2.c`, so retail has them in two TUs; `adx_inis.c` keeps the ADXT globals
+in a callee-saved base register across calls, which real globals rematerialize after every call (8 and 20 bytes
+more code); `lg.c`'s `.sdata2` 0x801A7370..0x801A7398 still carries marked devices and a `u32` constant.

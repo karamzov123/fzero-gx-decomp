@@ -14,7 +14,10 @@ struct lbl_801A5638_t {
 extern struct gTRKState_t gTRKState;
 struct lbl_801A5638_t lbl_801A5638[2];
 extern u32 gTRKCPUState[];
-extern u32 lbl_8015B898[];
+/* MetroTRK's TRK_ISR_OFFSETS: the exception vectors TRK installs, zero-terminated. */
+u32 lbl_8015B898[16] = {
+    0x100, 0x200, 0x300, 0x400, 0x500, 0x600, 0x700, 0x800, 0x900, 0xC00, 0xD00, 0xF00, 0x1300, 0x1400, 0x1700, 0
+};
 extern u8 gTRKInterruptVectorTable[];
 
 extern u32 fn_8008B0E0(void);

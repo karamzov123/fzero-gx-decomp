@@ -1,6 +1,6 @@
 #include "types.h"
 
-u8 lbl_8017D708[3680];
+extern u8 lbl_8017D708[3680];
 extern s32 lbl_8017D6FC;
 extern void fn_800547C8(void *);
 extern void fn_80054AB0(void *);
@@ -790,3 +790,9 @@ extern u32 fn_80046F7C(void);
 void fn_8004B7D4(void) {
     fn_80046F7C();
 }
+
+u8 lbl_8017D708[3680];
+s32 lbl_8017D704;
+s32 lbl_8017D700;
+s32 lbl_8017D6FC;
+s32 lbl_8017D6F8[1];

@@ -33,7 +33,7 @@ extern void *__OSSetInterruptHandler(s16 interrupt, void *handler);
 extern void *memset(void *dst, int value, u32 size);
 extern int printf(const char *format, ...);
 
-extern EXI2Control lbl_801A6398;
+EXI2Control lbl_801A6398;
 void (*lbl_801A6E20)(s32);
 s32 lbl_801A6E1C;
 u8 lbl_801A6E18;
