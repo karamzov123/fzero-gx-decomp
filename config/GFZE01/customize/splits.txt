@@ -52,9 +52,6 @@ rel/customize/emb_paste_editor/fn_3_12910.c:
 rel/customize/emb_paste_editor/fn_3_10B68.c:
 	.text       start:0x00010B68 end:0x00010CB8 align:4
 
-rel/customize/emb_paste_editor/fn_3_104C4.c:
-	.text       start:0x000104C4 end:0x000106FC align:4
-
 rel/customize/emb_paste_editor/fn_3_113AC.c:
 	.text       start:0x000113AC end:0x0001180C align:4
 
@@ -77,7 +74,7 @@ rel/customize/emb_paste_editor/fn_3_11FF0.c:
 	.text       start:0x00011FF0 end:0x00012910 align:4
 
 rel/customize/emb_paste_editor/fn_3_10260.c:
-	.text       start:0x00010260 end:0x000104C4 align:4
+	.text       start:0x00010260 end:0x000106FC align:4
 
 rel/customize/emb_paste_editor/fn_3_FD30.c:
 	.text       start:0x0000FD30 end:0x00010260 align:4

@@ -4930,5 +4930,26 @@
     "regional_split": [
       "\t.text       start:0x0009D360 end:0x0009D420"
     ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/emb_paste_editor/fn_3_104C4.c",
+    "symbols": [
+      "fn_3_104C4"
+    ],
+    "status": "matching",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "mw_version": "GC/2.5",
+    "tu": "rel/customize/emb_paste_editor.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x000104C4 end:0x000106FC align:4"
+    ]
   }
 ]

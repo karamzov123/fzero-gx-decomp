@@ -106,7 +106,7 @@ extern void fn_1_A2D84(u32 arg0);
 extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_1_FC414(void *arg0, void *arg1);
 extern void fn_3_11994();
-extern void fn_3_12FD4(u32 arg0, u32 arg1, u32 arg2, struct fn_3_12FD4_Arg3 *arg3, struct fn_3_12FD4_Arg4 *arg4);
+
 extern int fn_3_11930(void);
 extern void lbl_8006D5A4(Vec *a, Vec *b, Vec *out, f32 t);
 extern u32 camera_update_state(void *);
@@ -3006,6 +3006,7 @@ void fn_3_FD30(void) {
 /* fzgx:begin fn_3_10260 noprologue */
 #include "ppc_intrinsics.h"
 #include "types.h"
+#include "rel/customize/emb_paste_editor.h"
 
 typedef struct {
     u8 pad_0[0x328];
@@ -3023,45 +3024,17 @@ typedef struct {
     u8 pad_0[0x81A4];
     Obj_3_bss_7EDC0_Sel unk_81A4[3];
     u8 pad_81BC[0x4];
-} Obj_3_bss_7EDC0_At0;
-
-typedef struct {
-    u8 pad_0[0xC];
-    u32 unk_C;
-    u32 unk_10;
-    u8 unk_14;
-    u8 unk_15;
-    u8 pad_16[0x6];
-    s16 unk_1C;
-    u8 pad_1E[0x28];
-    u8 unk_46;
-    u8 pad_47[0x21];
-} Obj_3_bss_7EDD8;
-
-typedef struct {
-    u8 pad_0[0x8];
-    u8 unk_8;
-} Obj_3_bss_7EE40;
-
-/* lbl_3_bss_87040 in 0x2060-byte parts */
-typedef struct {
-    u8 pad_0[0x30];
-    f32 unk_30;
-    f32 unk_34;
-    u8 pad_38[0x2028];
-} Obj_3_bss_87040_Part;
+} PasteSelectionSlot;
 
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
-extern Obj_3_bss_7EE40 lbl_3_bss_7EE40;
-extern Obj_3_bss_87040_Part lbl_3_bss_87040[];
 
 extern void fn_1_A2D84(u32);
 extern void fn_3_12FD4(s32, u8, u8, f32 *, f32 *);
 
 /* the retail TU's .bss objects this function uses, at their retail offsets, so MWCC addresses them off one
  * section base; the fzgx_pool_gap_ objects span the parts this function does not touch */
-Obj_3_bss_7EDC0_At0 *fzgx_obj_lbl_3_bss_7EDC0;
+PasteSelectionSlot *fzgx_obj_lbl_3_bss_7EDC0;
 u8 fzgx_pool_gap_7EDC4[0x8];
 Obj_3_bss_7EDCC_At0 *fzgx_obj_lbl_3_bss_7EDCC;
 u8 fzgx_pool_gap_7EDD0[0x8];
@@ -3108,12 +3081,12 @@ void fn_3_10260(void) {
         if (PPC_RLWNM(fzgx_obj_lbl_3_bss_7EDCC->unk_390, 6, 31, 31)) {
             fn_3_12FD4(5, fzgx_obj_lbl_3_bss_7EDD8.unk_1C,
                        fzgx_obj_lbl_3_bss_7EDC0[fzgx_obj_lbl_3_bss_7EDD8.unk_46].unk_81A4[fzgx_obj_lbl_3_bss_7EDD8.unk_1C].unk_0,
-                       &lbl_3_bss_87040[fzgx_obj_lbl_3_bss_7EDD8.unk_15].unk_30,
-                       &lbl_3_bss_87040[fzgx_obj_lbl_3_bss_7EDD8.unk_15].unk_34);
+                       &lbl_3_bss_87040.unk_20[fzgx_obj_lbl_3_bss_7EDD8.unk_15].unk_10,
+                       &lbl_3_bss_87040.unk_20[fzgx_obj_lbl_3_bss_7EDD8.unk_15].unk_14);
         } else {
             fn_3_12FD4(0, fzgx_obj_lbl_3_bss_7EDD8.unk_1C, fzgx_obj_lbl_3_bss_7EDCC->unk_328,
-                       &lbl_3_bss_87040[fzgx_obj_lbl_3_bss_7EDD8.unk_15].unk_30,
-                       &lbl_3_bss_87040[fzgx_obj_lbl_3_bss_7EDD8.unk_15].unk_34);
+                       &lbl_3_bss_87040.unk_20[fzgx_obj_lbl_3_bss_7EDD8.unk_15].unk_10,
+                       &lbl_3_bss_87040.unk_20[fzgx_obj_lbl_3_bss_7EDD8.unk_15].unk_14);
         }
     }
     if ((lbl_1_bss_9F8[fzgx_obj_lbl_3_bss_7EDD8.unk_14].pressed.buttons >> 9) & 1) {

@@ -535,7 +535,8 @@
     "module": "customize",
     "source": "rel/customize/emb_paste_editor/fn_3_10260.c",
     "symbols": [
-      "fn_3_10260"
+      "fn_3_10260",
+      "fn_3_104C4"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -546,25 +547,8 @@
     ],
     "tu": "rel/customize/emb_paste_editor.c",
     "pool": {
-      "...bss.0": "lbl_3_bss_7EDC0",
-      "fzgx_obj_lbl_3_bss_7EDC0": "lbl_3_bss_7EDC0",
-      "fzgx_obj_lbl_3_bss_7EDCC": "lbl_3_bss_7EDCC",
-      "fzgx_obj_lbl_3_bss_7EDD8": "lbl_3_bss_7EDD8"
+      "...bss.0": "lbl_3_bss_7EDC0"
     }
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/emb_paste_editor/fn_3_104C4.c",
-    "symbols": [
-      "fn_3_104C4"
-    ],
-    "status": "matching",
-    "tu": "rel/customize/emb_paste_editor.c",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "mw_version": "GC/2.5"
   },
   {
     "module": "customize",

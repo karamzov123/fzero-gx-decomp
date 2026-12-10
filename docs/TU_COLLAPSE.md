@@ -3009,6 +3009,17 @@ instead of materializing the clock member's address. The decoder-table
 probe emitted the 0x40-byte buffers in reversed order under the existing
 compiler profile. The original BSS splits are unchanged.
 
+### `emb_paste_editor.c`: merge the adjacent input handlers at `0x10260..0x106FC`
+
+`fn_3_10260` now uses the shared editor state and paste-slot declarations.
+Its two output addresses are slot fields `unk_10` and `unk_14`, at
+`0x30` and `0x34` including the enclosing slot header. Dropping an unused
+conflicting `fn_3_12FD4` declaration from the common prologue lets the
+two blocks compile together under their existing GC/2.5 profile.
+USA goes from 14 to 13 build units: the combined object matches all 1,180
+retail text bytes and all 59 relocation tuples. Japan and PAL keep their
+unchanged standalone `fn_3_104C4` object from the same tracked source.
+
 ### Sofdec `uty_ppc.c` builds as one mixed translation unit
 
 The existing map puts the two GQR leaves at `0x33664..0x336CC` and
