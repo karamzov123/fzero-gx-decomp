@@ -17950,8 +17950,7 @@
     "source": "rel/movie_module/fn_12_670C.c",
     "symbols": [
       "fn_12_670C",
-      "fn_12_67A4",
-      "fn_12_683C"
+      "fn_12_67A4"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -17965,6 +17964,7 @@
     "module": "movie_module",
     "source": "rel/movie_module/mps_get.c",
     "symbols": [
+      "fn_12_683C",
       "fn_12_68D4",
       "fn_12_696C",
       "fn_12_6A18",

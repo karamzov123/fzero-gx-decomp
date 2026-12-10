@@ -1573,6 +1573,23 @@ This closes the generated inputs, not the inferred TU map. The neighboring direc
 
 The `mpv_lib.c` conversion covers its existing 0xCAB4..0xD0B8 split, not the inferred TU map's full range through 0xD42C. Existing optimizer overrides in `mpv_dec.c` are unchanged; direct compilation does not establish their original provenance.
 
+### Sofdec `mps_get.c`: restore the complete mapped getter object
+
+The ordered Sofdec map places `fn_12_683C` first in `mps_get.c`. It
+uses the same checked-copy convention as the getters that follow it;
+the preceding two functions instead classify stream start codes and
+own one jump table each. Move the getter to `mps_get.c` using its existing
+result type and the measured offset `0xA0`. Its six mapped functions
+now build as one ordinary C object. USA, Japan and PAL all reproduce
+596 text bytes and eight relocation tuples exactly, and pass 16/16 hashes.
+
+The preceding two classifiers stay together for now. A full three-way
+recut matched individual text sizes but MWCC aligned the standalone
+second jump table to eight bytes at retail `.data + 0x4C`, where only
+four-byte alignment is possible without shifting the table. The trial
+failed the PAL REL hash. Keep their original joint `.data 0x30..0x68`
+split rather than forcing the compiler or changing linker behavior.
+
 ### Three more Sofdec sources build directly in all regions
 
 `sfx_alp.c`, `mpv_cmc.c`, and `uty_tmr.c` replace three generated source paths and 15 block wrappers, retaining their GC/1.3.2 settings and existing splits. The previous compiler objects and retail agree with the direct objects in USA, Japan, and PAL: 15 function extents, 820 text bytes, 21 text relocations, and the 168-byte `sfx_alp.c` BSS range per region. All three builds passed 16/16 retail hashes, with zero `fzgx lint` findings.
