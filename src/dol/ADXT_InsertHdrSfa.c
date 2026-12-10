@@ -152,7 +152,7 @@ extern void fn_80047AF8(AdxSjeHandle *encoder);
 
 extern void ADXSJE_ExecServer(void);
 
-unsigned char lbl_8017B160[0x40];
+extern unsigned char lbl_8017B160[0x40];
 
 extern unsigned char lbl_8017B1A0[0x400];
 
@@ -192,3 +192,6 @@ void ADXT_InsertHdrSfa(ADXTHandle *decoder, int channels, int sample_rate, int s
     inputs[0]->interface->destroy(inputs[0]);
     fn_800482B8();
 }
+
+unsigned char lbl_8017B1A0[0x400];
+unsigned char lbl_8017B160[0x40];

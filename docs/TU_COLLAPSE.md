@@ -3527,16 +3527,13 @@ clean; Japan and PAL configure.
 | `dolphin_trk_glue.c` | `.data` 0x8015B8D8..0x8015B900 | `DBCommTable gDBCommTable = {0};` |
 | `fn_800565F0.c` (`gcci_sub.c`) | `.bss` 0x80188870..0x80188970 | `char lbl_80188870[256];`, the path buffer GCCI's functions reach with `lis/addi` (an extern there: defined in `gcci.c` it would be addressed off that TU's `.bss` base) |
 
-- `.bss` order rule, measured on GC/1.1..2.6: objects a TU references are laid out in first-reference order, then the
-  unreferenced ones in reverse declaration order. An object initialized `= 0` under `-sdata 0` stays in `.bss` but is
-  laid out first, in declaration order; that is how `TRK_saved_exceptionID` (first in retail, first referenced after
-  `gTRKState`) lands ahead. `targimpl.c` therefore builds with `-sdata 0 -sdata2 0`, like the rest of TRK; its code
-  is unchanged.
+- `.bss` order rule, measured on GC/1.1..2.6 (completed in the next section): objects defined before the code that
+  references them are laid out in first-reference order, then unreferenced ones in reverse declaration order. An
+  object initialized `= 0` under `-sdata 0` stays in `.bss` but is laid out first, in declaration order; that is how
+  `TRK_saved_exceptionID` (first in retail, first referenced after `gTRKState`) lands ahead. `targimpl.c` therefore
+  builds with `-sdata 0 -sdata2 0`, like the rest of TRK; its code is unchanged.
 - `gDBCommTable` is now named in the Japan and PAL symbol files (0x40 past `lbl_8015B898`, as in USA), which bounds the
   `dolphin_trk.c` split there and places `dolphin_trk_glue.c`'s.
-- Still imported, measured: `lbl_8017B1A0` cannot join `ADXT_InsertHdrSfa.c` (it references the 0x400 buffer before
-  `lbl_8017B160`, which retail lays out first) and as an unreferenced object in `adx_sfa.c` it would follow
-  `lbl_8017B5A0`; `ahx_player.c`'s `lbl_801873D8` is first referenced after `lbl_801873DC`/`lbl_801873EC`.
 - `tools/consolidate/tu_define.py` accepts a range that extends the unit's existing split: objects the TU already
   defines in the section are kept and only checked for layout.
 
@@ -3558,3 +3555,22 @@ clean; Japan and PAL configure.
   names were already there.
 
 1 data unit retired (cut four times). USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+### ADX `.bss` owned by `ADXT_InsertHdrSfa.c`, `adx_sfa.c`, `adx_stmc.c` and `adx_fs.c` (2026-12-10)
+
+With the layout rule of the TRK section (objects defined after every use lay out in reverse definition order, after
+the objects defined before their first use), the buffers that first-reference order put in the wrong place define at
+the end of their file:
+
+| TU | now owns | form |
+|---|---|---|
+| `ADXT_InsertHdrSfa.c` | `.bss` 0x8017B160..0x8017B5A0 | the 0x400-byte header buffer (`lbl_8017B1A0`, first referenced) and the 0x40-byte input buffer, defined at the end |
+| `adx_sfa.c` | `.bss` 0x8017B5A0..0x8017B5A8 | `u32 lbl_8017B5A0[2]`; the TU builds with `-sdata 0 -sdata2 0` like the rest of CRI's ADX (code unchanged) |
+| `adx_stmc.c` | `.bss` 0x8017D6F8..0x8017E568 | the four stream-control words ahead of the 0xE60-byte stream table, all defined at the end |
+| `adx_fs.c` | `.bss` 0x80186640..0x80186FA8 | command index, per-command counters, command history and the partition flag ahead of the partition table and `ADXFFile[16]`, all defined at the end |
+
+`adx_fini.c` (`ADXF_Init`/`ADXF_Finish`) still reaches `lbl_80186630` (16 bytes, imported) and every `adx_fs.c` object
+through one `AdxfState` view: retail addresses them off one base, so `adx_fini.c`, `adx_fcch.c` and `adx_fs.c` are
+one TU (CRI's `adx_fs.c`); that merge is the next step for this range.
+
+5 data units retired. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.

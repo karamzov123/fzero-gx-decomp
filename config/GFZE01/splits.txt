@@ -105,7 +105,7 @@ dol/odemuexi2/DebuggerDriver.c:
 dol/adx/adx_stmc.c:
 	.text       start:0x8004A578 end:0x8004B7F4 align:4
 	.data       start:0x8012B900 end:0x8012B910 align:4
-	.bss        start:0x8017D708 end:0x8017E568 align:4
+	.bss        start:0x8017D6F8 end:0x8017E568 align:8
 
 dol/adx/adx_inis.c:
 	.text       start:0x80041164 end:0x80041410 align:4
@@ -331,10 +331,11 @@ dol/fn_80047608.c:
 
 dol/ADXT_InsertHdrSfa.c:
 	.text       start:0x8004768C end:0x80047834 align:4
-	.bss        start:0x8017B160 end:0x8017B1A0 align:8
+	.bss        start:0x8017B160 end:0x8017B5A0 align:8
 
 dol/adx/adx_sfa.c:
 	.text       start:0x80047834 end:0x80047864 align:4
+	.bss        start:0x8017B5A0 end:0x8017B5A8 align:8
 
 dol/os/heap.c:
 	.text       start:0x80008E34 end:0x80009FBC align:4
@@ -950,7 +951,7 @@ dol/adx/adx_fcch.c:
 dol/adx/adx_fs.c:
 	.text       start:0x8004F818 end:0x8004FF68 align:4
 	.rodata     start:0x80091258 end:0x800912F0 align:4
-	.bss        start:0x80186768 end:0x80186FA8 align:4
+	.bss        start:0x80186640 end:0x80186FA8 align:8
 
 dol/os/OSThread.c:
 	.text       start:0x80010140 end:0x8001140C align:4
@@ -1308,23 +1309,8 @@ dol/data/lbl_8017B030.c:
 	.bss        start:0x8017B030 end:0x8017B038 align:8
 
 
-dol/data/lbl_8017B1A0.c:
-	.bss        start:0x8017B1A0 end:0x8017B5A0 align:8
-
-dol/data/lbl_8017B5A0.c:
-	.bss        start:0x8017B5A0 end:0x8017B5A8 align:8
-
-dol/data/lbl_8017D6F8.c:
-	.bss        start:0x8017D6F8 end:0x8017D700 align:8
-
-dol/data/lbl_8017D700.c:
-	.bss        start:0x8017D700 end:0x8017D708 align:8
-
 dol/data/lbl_80186630.c:
 	.bss        start:0x80186630 end:0x80186640 align:8
-
-dol/data/lbl_80186640.c:
-	.bss        start:0x80186640 end:0x80186768 align:8
 
 dol/data/lbl_80187110.c:
 	.bss        start:0x80187110 end:0x80187118 align:8
