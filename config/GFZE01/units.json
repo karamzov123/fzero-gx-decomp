@@ -4116,21 +4116,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/RunQueue.c",
-    "symbols": [
-      "RunQueue",
-      "IdleThread",
-      "DefaultThread",
-      "IdleContext"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/TRK_Use_BBA.c",
     "symbols": [
       "TRK_Use_BBA",

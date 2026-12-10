@@ -3450,3 +3450,11 @@ were; 16/16 hashes, lint clean.
 `tu_own_data.py` now refuses to trim a data unit whose symbols `symbols.txt` no longer names: renaming first left
 the unit under its old name, and the tail it kept deleted its own source. USA-verified: 16/16 hashes, lint clean;
 Japan and PAL configure.
+
+### `OSThread.c` owns its scheduler `.bss` (2026-12-10)
+
+`.bss` 0x8015C018..0x8015CA10 is the SDK's `static OSThreadQueue RunQueue[32]`, `static OSThread IdleThread`,
+`DefaultThread` and `static OSContext IdleContext`. The TU read them through one extern struct over an import unit
+(`struct SDK_OSThread____bss_0` with a 792-byte pad where `IdleThread` sits) and a local pointer to it in
+`__OSThreadInit` and `SelectThread`. As four statics, MWCC hoists the same section base itself: every function is
+byte-identical. 1 data unit retired. USA-verified: 16/16 hashes, lint clean.

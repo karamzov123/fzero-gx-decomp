@@ -940,6 +940,7 @@ dol/adx/adx_fs.c:
 
 dol/os/OSThread.c:
 	.text       start:0x80010144 end:0x8001140C align:4
+	.bss        start:0x8015C018 end:0x8015CA10 align:8
 	.sbss       start:0x801A67F8 end:0x801A6808 align:4
 
 dol/adx/adx_tlk.c:
@@ -1454,9 +1455,6 @@ dol/data/lbl_80095030.c:
 
 dol/data/lbl_80095408.c:
 	.rodata     start:0x80095408 end:0x80095648 align:8
-
-dol/data/RunQueue.c:
-	.bss        start:0x8015C018 end:0x8015CA10 align:8
 
 dol/data/FifoObj.c:
 	.bss        start:0x80178098 end:0x80178118 align:8

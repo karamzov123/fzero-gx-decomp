@@ -18,20 +18,16 @@ enum OS_THREAD_STATE {
     OS_THREAD_STATE_MORIBUND = 8,
 };
 
-struct SDK_OSThread____bss_0 {
-    OSThreadQueue sdk_RunQueue[32];
-    unsigned char sdk_padding_256[792];
-    OSThread sdk_DefaultThread;
-    OSContext sdk_IdleContext;
-};
-
 vs32 Reschedule;
 volatile BOOL RunQueueHint; /* fzgx-allow: S2 SDK asynchronous state */
 vu32 RunQueueBits;
 extern OSSwitchThreadCallback SwitchThreadCallback;
+static OSThreadQueue RunQueue[32];
+static OSThread IdleThread;
+static OSThread DefaultThread;
+static OSContext IdleContext;
 extern u8 _stack_addr[];
 extern u8 _stack_end[];
-extern struct SDK_OSThread____bss_0 RunQueue;
 extern OSErrorHandler __OSErrorTable[17];
 extern u32 __OSFpscrEnableBits;
 
@@ -81,7 +77,7 @@ static inline void __OSSwitchThread(OSThread *nextThread) {
 }
 
 static inline void SetRun(OSThread *thread) {
-    thread->queue = &RunQueue.sdk_RunQueue[thread->priority];
+    thread->queue = &RunQueue[thread->priority];
     do {
         OSThread *prev;
         prev = (thread->queue)->tail;
@@ -134,9 +130,7 @@ static inline void RescheduleInline(void) {
 
 
 void __OSThreadInit() {
-    struct SDK_OSThread____bss_0 *sdk_storage____bss_0 = &RunQueue;
-
-    OSThread *thread = &(sdk_storage____bss_0->sdk_DefaultThread);
+    OSThread *thread = &DefaultThread;
     int prio;
     thread->state = OS_THREAD_STATE_RUNNING;
     thread->attr = 0x0001u;
@@ -145,19 +139,19 @@ void __OSThreadInit() {
     thread->val = (void *)-1;
     thread->mutex = ((void *)0);
     OSInitThreadQueue(&thread->queueJoin);
-    OSInitMutexQueue(&RunQueue.sdk_DefaultThread.queueMutex);
+    OSInitMutexQueue(&DefaultThread.queueMutex);
     __OSFPUContext = &thread->context;
     OSClearContext(&thread->context);
     OSSetCurrentContext(&thread->context);
-    RunQueue.sdk_DefaultThread.stackBase = (void *)_stack_addr;
-    RunQueue.sdk_DefaultThread.stackEnd = (void *)_stack_end;
-    *(RunQueue.sdk_DefaultThread.stackEnd) = 0xDEADBABE;
+    DefaultThread.stackBase = (void *)_stack_addr;
+    DefaultThread.stackEnd = (void *)_stack_end;
+    *(DefaultThread.stackEnd) = 0xDEADBABE;
     OSSetCurrentThread(thread);
     OSClearStack(0);
     RunQueueBits = 0;
     RunQueueHint = 0;
     for (prio = 0; prio <= 31; ++prio) {
-        OSInitThreadQueue(&(sdk_storage____bss_0->sdk_RunQueue)[prio]);
+        OSInitThreadQueue(&RunQueue[prio]);
     }
     OSInitThreadQueue(&__OSActiveThreadQueue);
     do {
@@ -171,7 +165,7 @@ void __OSThreadInit() {
         (thread)->linkActive.next = ((void *)0);
         (&__OSActiveThreadQueue)->tail = (thread);
     } while (0);
-    OSClearContext(&(sdk_storage____bss_0->sdk_IdleContext));
+    OSClearContext(&IdleContext);
     Reschedule = 0;
 }
 
@@ -305,8 +299,6 @@ OSThread *SetEffectivePriority(OSThread *thread, OSPriority priority) {
 }
 
 OSThread *SelectThread(BOOL yield) {
-    struct SDK_OSThread____bss_0 *sdk_storage____bss_0 = &RunQueue;
-
     OSContext *currentContext;
     OSThread *currentThread;
     OSThread *nextThread;
@@ -329,7 +321,7 @@ OSThread *SelectThread(BOOL yield) {
                 }
             }
             currentThread->state = OS_THREAD_STATE_READY;
-            currentThread->queue = &(sdk_storage____bss_0->sdk_RunQueue)[currentThread->priority];
+            currentThread->queue = &RunQueue[currentThread->priority];
             do {
                 OSThread *prev;
                 prev = (currentThread->queue)->tail;
@@ -351,18 +343,18 @@ OSThread *SelectThread(BOOL yield) {
     if (RunQueueBits == 0) {
         SwitchThreadCallback(__OSCurrentThread, 0);
         __OSCurrentThread = 0;
-        OSSetCurrentContext(&(sdk_storage____bss_0->sdk_IdleContext));
+        OSSetCurrentContext(&IdleContext);
         do {
             OSEnableInterrupts();
             while (RunQueueBits == 0)
                 ;
             OSDisableInterrupts();
         } while (RunQueueBits == 0);
-        OSClearContext(&(sdk_storage____bss_0->sdk_IdleContext));
+        OSClearContext(&IdleContext);
     }
     RunQueueHint = 0;
     priority = __cntlzw(RunQueueBits);
-    queue = &(sdk_storage____bss_0->sdk_RunQueue)[priority];
+    queue = &RunQueue[priority];
     do {
         OSThread *__next;
         (nextThread) = (queue)->head;

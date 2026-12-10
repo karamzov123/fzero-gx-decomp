@@ -5377,30 +5377,6 @@
     "unit_size": 1940,
     "unit_start": 1696
   },
-  "main:DefaultThread": {
-    "address": 2148910128,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "OSThread DefaultThread",
-        "path": "include/dol/os_thread_statics.h"
-      }
-    ],
-    "definition": "OSThread DefaultThread",
-    "method": "declared-bss",
-    "module": "main",
-    "references": [],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 2552,
-    "sha256": "52f033ec34066343ced3a1bed745100fe4efe6577154125a6d9483c6b482219a",
-    "size": 792,
-    "source": "dol/data/RunQueue.c",
-    "symbol": "DefaultThread",
-    "unit_align": 8,
-    "unit_size": 2552,
-    "unit_start": 2148909080
-  },
   "main:Ecb": {
     "address": 2148912304,
     "align": 8,
@@ -5584,54 +5560,6 @@
     "unit_size": 736,
     "unit_start": 2148706912
   },
-  "main:IdleContext": {
-    "address": 2148910920,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "OSContext IdleContext",
-        "path": "include/dol/os_thread_statics.h"
-      }
-    ],
-    "definition": "OSContext IdleContext",
-    "method": "declared-bss",
-    "module": "main",
-    "references": [],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 2552,
-    "sha256": "283de789c3f9ae6115e627ecb921b7b39bdaa1b82289eca5e60da0b76d07a502",
-    "size": 712,
-    "source": "dol/data/RunQueue.c",
-    "symbol": "IdleContext",
-    "unit_align": 8,
-    "unit_size": 2552,
-    "unit_start": 2148909080
-  },
-  "main:IdleThread": {
-    "address": 2148909336,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "OSThread IdleThread",
-        "path": "include/dol/os_thread_statics.h"
-      }
-    ],
-    "definition": "OSThread IdleThread",
-    "method": "declared-bss",
-    "module": "main",
-    "references": [],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 2552,
-    "sha256": "52f033ec34066343ced3a1bed745100fe4efe6577154125a6d9483c6b482219a",
-    "size": 792,
-    "source": "dol/data/RunQueue.c",
-    "symbol": "IdleThread",
-    "unit_align": 8,
-    "unit_size": 2552,
-    "unit_start": 2148909080
-  },
   "main:Packet": {
     "address": 2148911632,
     "align": 8,
@@ -5689,56 +5617,6 @@
     "unit_align": 8,
     "unit_size": 864,
     "unit_start": 2148911632
-  },
-  "main:RunQueue": {
-    "address": 2148909080,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "OSThreadQueue RunQueue[32]",
-        "path": "include/dol/os_thread_statics.h"
-      },
-      {
-        "declaration": "OSThreadQueue RunQueue[32]",
-        "path": "src/dol/OSResumeThread.c"
-      },
-      {
-        "declaration": "OSThreadQueue RunQueue[32]",
-        "path": "src/dol/OSWakeupThread.c"
-      },
-      {
-        "declaration": "struct SDK_OSThread____bss_0 RunQueue",
-        "path": "src/dol/SelectThread.c"
-      },
-      {
-        "declaration": "OSThreadQueue RunQueue[32]",
-        "path": "src/dol/SetEffectivePriority.c"
-      },
-      {
-        "declaration": "struct SDK_OSThread____bss_0 RunQueue",
-        "path": "src/dol/__OSThreadInit.c"
-      }
-    ],
-    "definition": "OSThreadQueue RunQueue[32]",
-    "method": "declared-bss",
-    "module": "main",
-    "references": [
-      "OSResumeThread",
-      "OSWakeupThread",
-      "SelectThread",
-      "SetEffectivePriority",
-      "__OSThreadInit"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 2552,
-    "sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
-    "size": 256,
-    "source": "dol/data/RunQueue.c",
-    "symbol": "RunQueue",
-    "unit_align": 8,
-    "unit_size": 2552,
-    "unit_start": 2148909080
   },
   "main:SwitchThreadCallback": {
     "address": 2149213248,
