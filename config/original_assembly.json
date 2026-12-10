@@ -513,20 +513,20 @@
     {
       "symbol": "PSMTXIdentity",
       "form": "asm-function",
-      "sha256": "4ea214f8a0b0be9bd92ad1de41ca41e5f459adb46c5a9b2ba3d843fe2a3673ad",
-      "evidence": "Dolphin SDK mtx/mtx.c writes PSMTXIdentity, PSMTXScale and PSMTXQuat as CodeWarrior asm functions (nofralloc): retail 0x80015B24..0x80015C1C stores and computes matrix rows with psq_l/psq_st, ps_merge, ps_madd/ps_nmsub/ps_sum and fres, paired-single code MWCC does not generate from C, with no compiler frames; the light projection matrices (C_MTXLightFrustum/C_MTXLightPerspective) are compiled C in the same TU."
+      "sha256": "55b01b836ca1202903165c6590d44524cdeb0d775bd246a5d962264d4de87c4f",
+      "evidence": "Dolphin SDK mtx/mtx.c writes PSMTXIdentity, PSMTXScale and PSMTXQuat as CodeWarrior asm functions (nofralloc): retail 0x80015B24..0x80015C1C stores and computes matrix rows with psq_l/psq_st, ps_merge, ps_madd/ps_nmsub/ps_sum and fres, paired-single code MWCC does not generate from C, with no compiler frames; the light projection matrices (C_MTXLightFrustum/C_MTXLightPerspective) are compiled C in the same TU. Rewritten as C functions with asm blocks (register f32 constants), the three bodies still match but MWCC GC/1.2.5n then schedules the following C_MTXLightFrustum/C_MTXLightPerspective differently (30+ differing words), so whole asm functions precede them in the original. The asm loads its constants as float literal operands (lfs f0, 0.0f), which share the TU pool with the C literals."
     },
     {
       "symbol": "PSMTXScale",
       "form": "asm-function",
-      "sha256": "73e0c8d70ab98fa26afca17202661b859f0bf9574bcd5d166d3b46162307b4d0",
-      "evidence": "Dolphin SDK mtx/mtx.c writes PSMTXIdentity, PSMTXScale and PSMTXQuat as CodeWarrior asm functions (nofralloc): retail 0x80015B24..0x80015C1C stores and computes matrix rows with psq_l/psq_st, ps_merge, ps_madd/ps_nmsub/ps_sum and fres, paired-single code MWCC does not generate from C, with no compiler frames; the light projection matrices (C_MTXLightFrustum/C_MTXLightPerspective) are compiled C in the same TU."
+      "sha256": "491f58781750180875604699599c041f6646bca2f85ca02fe8dcf02709bb657a",
+      "evidence": "Dolphin SDK mtx/mtx.c writes PSMTXIdentity, PSMTXScale and PSMTXQuat as CodeWarrior asm functions (nofralloc): retail 0x80015B24..0x80015C1C stores and computes matrix rows with psq_l/psq_st, ps_merge, ps_madd/ps_nmsub/ps_sum and fres, paired-single code MWCC does not generate from C, with no compiler frames; the light projection matrices (C_MTXLightFrustum/C_MTXLightPerspective) are compiled C in the same TU. Rewritten as C functions with asm blocks (register f32 constants), the three bodies still match but MWCC GC/1.2.5n then schedules the following C_MTXLightFrustum/C_MTXLightPerspective differently (30+ differing words), so whole asm functions precede them in the original. The asm loads its constants as float literal operands (lfs f0, 0.0f), which share the TU pool with the C literals."
     },
     {
       "symbol": "PSMTXQuat",
       "form": "asm-function",
-      "sha256": "1ec98cbdd31ffb92668b0bc618fdc5029190af424c51ae00ae188fff2417709d",
-      "evidence": "Dolphin SDK mtx/mtx.c writes PSMTXIdentity, PSMTXScale and PSMTXQuat as CodeWarrior asm functions (nofralloc): retail 0x80015B24..0x80015C1C stores and computes matrix rows with psq_l/psq_st, ps_merge, ps_madd/ps_nmsub/ps_sum and fres, paired-single code MWCC does not generate from C, with no compiler frames; the light projection matrices (C_MTXLightFrustum/C_MTXLightPerspective) are compiled C in the same TU."
+      "sha256": "1ce607b9ca568e9e11ab176dfcc122bc5522c9e5741adcd55a41d56e6e651bbc",
+      "evidence": "Dolphin SDK mtx/mtx.c writes PSMTXIdentity, PSMTXScale and PSMTXQuat as CodeWarrior asm functions (nofralloc): retail 0x80015B24..0x80015C1C stores and computes matrix rows with psq_l/psq_st, ps_merge, ps_madd/ps_nmsub/ps_sum and fres, paired-single code MWCC does not generate from C, with no compiler frames; the light projection matrices (C_MTXLightFrustum/C_MTXLightPerspective) are compiled C in the same TU. Rewritten as C functions with asm blocks (register f32 constants), the three bodies still match but MWCC GC/1.2.5n then schedules the following C_MTXLightFrustum/C_MTXLightPerspective differently (30+ differing words), so whole asm functions precede them in the original. The asm loads its constants as float literal operands (lfs f0, 0.0f), which share the TU pool with the C literals."
     }
   ],
   "src/dol/axfx/reverb_std.c": [

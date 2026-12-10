@@ -1019,6 +1019,7 @@ dol/axart/axart.c:
 
 dol/C_MTXFrustum.c:
 	.text       start:0x80015D7C end:0x80015F80 align:4
+	.sdata2     start:0x801A6F60 end:0x801A6F78 align:8
 
 dol/dvd/dvdlow.c:
 	.text       start:0x80015F80 end:0x80016DC0
@@ -1068,6 +1069,7 @@ dol/si/SISamplingRate.c:
 
 dol/mtx/mtx.c:
 	.text       start:0x80015B24 end:0x80015D7C align:4
+	.sdata2     start:0x801A6F48 end:0x801A6F60 align:8
 
 dol/fn_8008AFF0.c:
 	.text       start:0x8008AFF0 end:0x8008B028 align:4
@@ -1392,24 +1394,6 @@ dol/data/TRK_saved_exceptionID.c:
 
 dol/data/lbl_8012AA60.c:
 	.data       start:0x8012AA60 end:0x8012AD40 align:32
-
-dol/data/lbl_801A6F48.c:
-	.sdata2     start:0x801A6F48 end:0x801A6F50 align:8
-
-dol/data/lbl_801A6F50.c:
-	.sdata2     start:0x801A6F50 end:0x801A6F58 align:8
-
-dol/data/lbl_801A6F58.c:
-	.sdata2     start:0x801A6F58 end:0x801A6F60 align:8
-
-dol/data/lbl_801A6F60.c:
-	.sdata2     start:0x801A6F60 end:0x801A6F68 align:8
-
-dol/data/lbl_801A6F68.c:
-	.sdata2     start:0x801A6F68 end:0x801A6F70 align:8
-
-dol/data/lbl_801A6F70.c:
-	.sdata2     start:0x801A6F70 end:0x801A6F78 align:8
 
 dol/data/lbl_801A6F80.c:
 	.sdata2     start:0x801A6F80 end:0x801A6F88 align:8

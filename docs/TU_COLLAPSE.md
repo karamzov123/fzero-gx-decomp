@@ -3399,3 +3399,17 @@ section-layout stand-ins for `adx_tsvr.c`'s and `adx_xpnd.c`'s objects are gone.
 `@N` labels in `symbols.txt`), trims the head of a data unit that starts inside the range, and checks every
 overlap before writing anything. `adxt_destroy_cbf` is renamed in the Japan and PAL symbol files because
 `ahx_adxt.c` builds in every region. USA-verified: 16/16 hashes.
+
+### DOL `.sdata2` owned by `mtx.c` and `C_MTXFrustum.c` (2026-12-10)
+
+Both matrix TUs read their constants through the names of six `.sdata2` import units. Now each compiles its own pool.
+
+| TU | retail pool | how | retired |
+|---|---|---|---|
+| `mtx.c` | 0x801A6F48..0x801A6F60: 1.0f, 0.0f, 0.5f, 2.0f, -1.0f, π/180 | the asm functions load float literal operands (`lfs f0, 0.0f`), which MWCC pools and dedupes with the C literals; a marked uncalled stub gives the first-use order of the stripped code (`PSMTXIdentity` alone puts 0.0f first) | 3 data units |
+| `C_MTXFrustum.c` | 0x801A6F60..0x801A6F78: 1.0f, 2.0f, 0.0f, -1.0f, 0.5f, π/180 | plain literals; `C_MTXPerspective` in the SDK's own shape (`fovY = 0.5f * fovY`, `cot = 1.0f / tanf(...)`, `tmp = 1.0f / (f - n)`), which also drops the 8 bytes of frame the `one`/`zero` locals cost | 3 data units |
+
+The three PSMTX routines stay whole asm functions: written as C functions with asm blocks they still match,
+but MWCC GC/1.2.5n then schedules the following C functions differently (30+ words), the peephole leak
+`THPDec.c` showed. The twelve `.sdata2` labels are renamed to the units' `@N` literals in all three symbol
+files, so the Japan and PAL splits still derive. USA-verified: 16/16 hashes, lint clean.
