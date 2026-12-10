@@ -50,8 +50,9 @@ rel/movie_module/fn_12_3E394.c:
 	.text       start:0x0003E394 end:0x0003EBEC align:4
 	.rodata     start:0x00002E98 end:0x00002E9C align:8
 
-rel/movie_module/fn_12_68C.c:
+rel/movie_module/sfx_set.c:
 	.text       start:0x0000068C end:0x000008E4 align:4
+	.rodata     start:0x00000050 end:0x00000060 align:8
 
 rel/movie_module/mps_lib.c:
 	.text       start:0x00006A90 end:0x00006FEC align:4
@@ -97,6 +98,7 @@ rel/movie_module/uty_tmr.c:
 
 rel/movie_module/sud_lib.c:
 	.text       start:0x000004D4 end:0x0000068C align:4
+	.rodata     start:0x00000000 end:0x00000050 align:8
 	.bss        start:0x00000000 end:0x00000008 align:32
 
 rel/movie_module/mpv_deli.c:
@@ -169,10 +171,6 @@ rel/movie_module/data/lbl_12_bss_4E00.c:
 
 rel/movie_module/data/lbl_12_bss_4E78.c:
 	.bss        start:0x00004E78 end:0x00005280 align:8
-
-rel/movie_module/data/lbl_12_rodata_0.c:
-	.rodata     start:0x00000000 end:0x00000060 align:8
-
 
 rel/movie_module/data/lbl_12_rodata_768.c:
 	.rodata     start:0x00000890 end:0x00000938 align:8

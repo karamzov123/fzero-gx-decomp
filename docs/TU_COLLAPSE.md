@@ -2992,6 +2992,23 @@ direct CodeWarrior intrinsic calls in REL code (the two remaining regex matches
 in `scope_metrics.py` are inside comments). All three regional builds (GFZP01,
 GFZJ01, GFZE01; 16/16 hashes each) and `fzgx lint` (0 findings) pass.
 
+### Sofdec SUD and SFX own their diagnostic and tag strings
+
+`sud_lib.c` owns `.rodata 0x0..0x50` (the CRI SUD version banner and four
+header markers); `sfx_set.c`, previously built as `fn_12_68C.c`, owns
+`.rodata 0x50..0x60` (the two tags passed to `SJ_SearchTag`). The existing
+Sofdec TU map and GX call relocations agree on the boundary. Both files
+emit ordinary `const char` arrays with measured alignment. The SUD
+object emits 0x49 bytes; the linker supplies the zero alignment tail up
+to 0x50. The former combined `lbl_12_rodata_0.c` import and its seven
+provenance records are retired.
+
+Separate BSS probes did not land: a typed timer record reproduced the
+writer, but both readers addressed the record base with load offsets
+instead of materializing the clock member's address. The decoder-table
+probe emitted the 0x40-byte buffers in reversed order under the existing
+compiler profile. The original BSS splits are unchanged.
+
 ### `fn_12_3D624.c` and `cftfx.c` own their native CFT `.data` objects
 
 At `e6f80aa75`, retired the standalone data-import unit

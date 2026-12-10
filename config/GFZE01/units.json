@@ -17585,23 +17585,6 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/data/lbl_12_rodata_0.c",
-    "symbols": [
-      "lbl_12_rodata_0",
-      "lbl_12_rodata_34",
-      "lbl_12_rodata_38",
-      "lbl_12_rodata_3C",
-      "lbl_12_rodata_40",
-      "lbl_12_rodata_50",
-      "lbl_12_rodata_58"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "movie_module",
     "source": "rel/movie_module/data/lbl_12_rodata_768.c",
     "symbols": [
       "lbl_12_rodata_890",
@@ -17994,7 +17977,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/fn_12_68C.c",
+    "source": "rel/movie_module/sfx_set.c",
     "symbols": [
       "fn_12_68C",
       "fn_12_6B8",

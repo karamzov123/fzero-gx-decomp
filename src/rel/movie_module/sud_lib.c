@@ -1,14 +1,13 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
-extern char lbl_12_rodata_3C[2];
-extern char lbl_12_rodata_40[9];
 extern s32 memcmp(u32, const char *, s32);
-extern char lbl_12_rodata_38[2];
 extern s32 strncmp(const char *s1, const char *s2, size_t n);
-extern u32 lbl_12_rodata_34;
-extern s32 lbl_12_bss_0;
-extern char lbl_12_rodata_0[49];
-extern const void *lbl_12_bss_4;
+
+const char lbl_12_rodata_0[] __attribute__((aligned(8))) = "\nCRI SUD/GC Ver.0.02 Build:May  9 2003 15:19:52\n";
+const char lbl_12_rodata_34[] __attribute__((aligned(4))) = "D";
+const char lbl_12_rodata_38[] __attribute__((aligned(4))) = "C";
+const char lbl_12_rodata_3C[] __attribute__((aligned(4))) = "<";
+const char lbl_12_rodata_40[] __attribute__((aligned(4))) = "<SUDPS_>";
 
 extern s32 lbl_12_bss_0;
 extern const void *lbl_12_bss_4;
@@ -66,7 +65,7 @@ u32 fn_12_5EC(u32 arg0, u32 arg1) {
     v0 = 0;
     } else {
     v0 += 18;
-    t0 = ((u32)strncmp( (const char *)(u32)(v0), (const char *)&lbl_12_rodata_34, 1));
+    t0 = ((u32)strncmp( (const char *)(u32)(v0), lbl_12_rodata_34, 1));
     v0 = t0;
     v0 = ((u32)PPC_CNTLZW(v0) >> 5);
     }

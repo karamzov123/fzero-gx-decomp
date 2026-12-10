@@ -194,8 +194,9 @@ typedef struct MovieModule_u4 {
     void *value;
 } MovieModule_u4;
 
-extern char lbl_12_rodata_58[8];
-extern char lbl_12_rodata_50[5];
+/* The two SFX tag strings share this TU's read-only pool. */
+const char lbl_12_rodata_50[] __attribute__((aligned(8))) = "SFXZ";
+const char lbl_12_rodata_58[] __attribute__((aligned(8))) = "SFXINFE";
 
 typedef struct Sig_SJ_SearchTag_SJCK {
     unsigned char *data;
