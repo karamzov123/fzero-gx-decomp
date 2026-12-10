@@ -260,7 +260,7 @@ typedef struct {
     unsigned int field_C;
 } fn_12_E0C8_struct;
 
-extern const fn_12_E0C8_struct lbl_12_rodata_928;
+const fn_12_E0C8_struct lbl_12_rodata_928 __attribute__((aligned(8))) = { 0 };
 
 void fn_12_E0C8(fn_12_E0C8_struct *param) {
     *param = lbl_12_rodata_928;

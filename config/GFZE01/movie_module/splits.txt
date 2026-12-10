@@ -142,6 +142,7 @@ rel/movie_module/fn_12_D0B8.c:
 
 rel/movie_module/mpv_mc.c:
 	.text       start:0x0000D42C end:0x0000E0F4 align:4
+	.rodata     start:0x00000928 end:0x00000938 align:8
 	.data       start:0x000000B0 end:0x000000D0 align:8
 
 rel/movie_module/mpv_dec.c:
@@ -173,7 +174,7 @@ rel/movie_module/data/lbl_12_bss_4E78.c:
 	.bss        start:0x00004E78 end:0x00005280 align:8
 
 rel/movie_module/data/lbl_12_rodata_768.c:
-	.rodata     start:0x00000890 end:0x00000938 align:8
+	.rodata     start:0x00000890 end:0x00000928 align:8
 
 rel/movie_module/data/lbl_12_rodata_2E10.c:
 	.rodata     start:0x00002E10 end:0x00002E78 align:4

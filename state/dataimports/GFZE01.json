@@ -115352,8 +115352,8 @@
     "source": "rel/movie_module/data/lbl_12_rodata_768.c",
     "symbol": "lbl_12_rodata_890",
     "unit_align": 8,
-    "unit_size": 640,
-    "unit_start": 1896
+    "unit_size": 152,
+    "unit_start": 2192
   },
   "movie_module:lbl_12_rodata_8E4": {
     "address": 2276,
@@ -115385,34 +115385,8 @@
     "source": "rel/movie_module/data/lbl_12_rodata_768.c",
     "symbol": "lbl_12_rodata_8E4",
     "unit_align": 8,
-    "unit_size": 640,
-    "unit_start": 1896
-  },
-  "movie_module:lbl_12_rodata_928": {
-    "address": 2344,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "const fn_12_E0C8_struct lbl_12_rodata_928",
-        "path": "src/rel/movie_module/fn_12_E0C8.c"
-      }
-    ],
-    "definition": "const u32 lbl_12_rodata_928[4]",
-    "method": "typed-data",
-    "module": "movie_module",
-    "references": [
-      "fn_12_E0C8"
-    ],
-    "relocations": [],
-    "section": ".rodata",
-    "section_size": 640,
-    "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
-    "size": 16,
-    "source": "rel/movie_module/data/lbl_12_rodata_768.c",
-    "symbol": "lbl_12_rodata_928",
-    "unit_align": 8,
-    "unit_size": 640,
-    "unit_start": 1896
+    "unit_size": 152,
+    "unit_start": 2192
   },
   "profile:lbl_16_bss_0": {
     "address": 0,

@@ -17588,8 +17588,7 @@
     "source": "rel/movie_module/data/lbl_12_rodata_768.c",
     "symbols": [
       "lbl_12_rodata_890",
-      "lbl_12_rodata_8E4",
-      "lbl_12_rodata_928"
+      "lbl_12_rodata_8E4"
     ],
     "status": "matching",
     "data": true,

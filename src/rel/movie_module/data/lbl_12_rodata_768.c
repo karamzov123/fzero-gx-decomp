@@ -62,7 +62,7 @@ extern const char lbl_12_rodata_87C[8];
 extern const char lbl_12_rodata_884[8];
 extern const char lbl_12_rodata_890[84];
 #include "rel/movie_module/data/lbl_12_rodata_8E4.h"
-extern const u32 lbl_12_rodata_928[4];
+
 extern const u8 lbl_12_rodata_938[176];
 extern const f32 lbl_12_rodata_9E8[2];
 extern const f64 lbl_12_rodata_9F0;
@@ -502,11 +502,5 @@ __declspec(section ".rodata") const Data_lbl_12_rodata_8E4 lbl_12_rodata_8E4 __a
     0x00000000U,
     0x00000000U,
     0x5A5A5A5AU
-};
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const u32 lbl_12_rodata_928[4] __attribute__((aligned(8))) = {
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U
 };
 #pragma explicit_zero_data reset

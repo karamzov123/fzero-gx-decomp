@@ -3019,6 +3019,12 @@ bodies, range boundaries, compiler profiles, or regional source coverage.
 The compiled objects agree with the pre-move objects in allocated sections,
 symbol extents and relocations in all three regions.
 
+The retail `mpv_mc.c` copy routine `fn_12_E0C8` is the only consumer of
+the 16-byte default record at `.rodata 0x928..0x938`. It now owns the
+typed zero-initialized `const` record. The preceding `0x890..0x928`
+banner and callback-bearing table are still owned by the standalone
+import used by the neighboring assembly initializer `fn_12_D0B8`.
+
 ### `fn_12_3D624.c` and `cftfx.c` own their native CFT `.data` objects
 
 At `e6f80aa75`, retired the standalone data-import unit
