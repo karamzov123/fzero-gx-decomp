@@ -3438,3 +3438,15 @@ string literal, `autoInvalidation = TRUE`, `static checkOptionalCommand = defaul
 `IsImmCommandWithResult`: GC/1.2.5n emits `"dvd.c"` at its first use, so defining `ImmCommand` earlier puts it
 ahead of the string. The stale externs in `__EXIVersion.c` and `lbl_801A6438.c` go. USA-only, as both TUs
 were; 16/16 hashes, lint clean.
+
+### `dvderror.c`, `dvd.c` and `dvdqueue.c` own their tables and `.bss` (2026-12-10)
+
+| TU | now owns | form | retired |
+|---|---|---|---|
+| `dvderror.c` | `.data` 0x80124110..0x80124158 | the SDK's `static u32 ErrorTable[]` (replaces the `#define ErrorTable lbl_80124110` alias) | 1 data unit |
+| `dvd.c` | `.bss` to 0x8015CED8 | `static OSAlarm ResetAlarm` after `DummyCommandBlock`; the code still reaches it through the section view | 1 data unit, shared with: |
+| `dvdqueue.c` | `.bss` 0x8015CED8..0x8015CEF8 | `static DVDQueue WaitingQueue[MAX_QUEUES]` | |
+
+`tu_own_data.py` now refuses to trim a data unit whose symbols `symbols.txt` no longer names: renaming first left
+the unit under its old name, and the tail it kept deleted its own source. USA-verified: 16/16 hashes, lint clean;
+Japan and PAL configure.

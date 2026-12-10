@@ -32,7 +32,6 @@ typedef struct OSBootInfo {
 /* The error path uses the linker-backed alias of the DI register bank. */
 extern vu32 __DVDRegs[16];
 extern OSThreadQueue __DVDThreadQueue;
-extern OSAlarm ResetAlarm;
 extern DVDDiskID CurrDiskID;
 typedef void (*DVDOptionalCommandChecker)(DVDCommandBlock *block, DVDLowCallback cb);
 
@@ -46,6 +45,7 @@ struct dvdBss {
 static unsigned char BB2_8015CE40[32];
 static unsigned char lbl_8015CE60__fzgx_offset_0[32];
 static DVDCommandBlock DummyCommandBlock;
+static OSAlarm ResetAlarm;
 
 typedef void (*stateFunc)(DVDCommandBlock *block);
 const char *__DVDVersion = "<< Dolphin SDK - DVD\trelease build: Oct 29 2002 09:56:49 (0x2301) >>";

@@ -102,6 +102,12 @@ def main():
             continue
         (delete if lo <= int(r[1], 16) and int(r[2], 16) <= hi else trim).append((u, int(r[1], 16), int(r[2], 16)))
     print('delete', [u['source'] for u, _, _ in delete], 'trim', [u['source'] for u, _, _ in trim])
+    # A trimmed unit's symbols are located through symbols.txt: one renamed there first would stay in the unit
+    # (and a tail keeping its old name would delete its own source), so rename after applying.
+    for u, _, _ in trim:
+        unknown = [n for n in u['symbols'] if n not in syms]
+        if unknown:
+            raise SystemExit(f'{u["source"]}: {", ".join(unknown)} not in symbols.txt; rename after applying')
     if '--apply' not in sys.argv:
         return
     target_block = re.search(rf'^{re.escape(unit)}:\n((?:\t.*\n)*)', text, re.M)

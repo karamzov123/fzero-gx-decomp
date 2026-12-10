@@ -5862,47 +5862,6 @@
     "unit_size": 864,
     "unit_start": 2148911632
   },
-  "main:WaitingQueue": {
-    "address": 2148912856,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "DVDQueue WaitingQueue[4]",
-        "path": "src/dol/__DVDCheckWaitingQueue.c"
-      },
-      {
-        "declaration": "DVDWaitingQueue WaitingQueue",
-        "path": "src/dol/__DVDClearWaitingQueue.c"
-      },
-      {
-        "declaration": "DVDCommandBlock WaitingQueue[4]",
-        "path": "src/dol/__DVDPopWaitingQueue.c"
-      },
-      {
-        "declaration": "DVDCommandBlock WaitingQueue[]",
-        "path": "src/dol/__DVDPushWaitingQueue.c"
-      }
-    ],
-    "definition": "u8 WaitingQueue[32]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [
-      "__DVDCheckWaitingQueue",
-      "__DVDClearWaitingQueue",
-      "__DVDPopWaitingQueue",
-      "__DVDPushWaitingQueue"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 72,
-    "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
-    "size": 32,
-    "source": "dol/data/lbl_8015CEB0.c",
-    "symbol": "WaitingQueue",
-    "unit_align": 8,
-    "unit_size": 72,
-    "unit_start": 2148912816
-  },
   "main:__DVDThreadQueue": {
     "address": 2149214392,
     "align": 8,
@@ -8302,32 +8261,6 @@
     "unit_size": 272,
     "unit_start": 2148678912
   },
-  "main:lbl_80124110": {
-    "address": 2148679952,
-    "align": 16,
-    "declarations": [
-      {
-        "declaration": "u32 lbl_80124110[18]",
-        "path": "src/dol/ErrorCode2Num.c"
-      }
-    ],
-    "definition": "u32 lbl_80124110[18]",
-    "method": "typed-data",
-    "module": "main",
-    "references": [
-      "ErrorCode2Num"
-    ],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 72,
-    "sha256": "df2c3bbf29859a76cfb5a398bcc49fc4db40ed7bab50e41eb7d4e2a1d2321e77",
-    "size": 72,
-    "source": "dol/data/lbl_80124110.c",
-    "symbol": "lbl_80124110",
-    "unit_align": 16,
-    "unit_size": 72,
-    "unit_start": 2148679952
-  },
   "main:lbl_80124598": {
     "address": 2148681112,
     "align": 8,
@@ -10103,25 +10036,6 @@
     "unit_align": 8,
     "unit_size": 864,
     "unit_start": 2148911632
-  },
-  "main:lbl_8015CEB0": {
-    "address": 2148912816,
-    "align": 8,
-    "declarations": [],
-    "definition": "u8 lbl_8015CEB0[40]",
-    "method": "opaque-bss",
-    "module": "main",
-    "references": [],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 72,
-    "sha256": "2c34ce1df23b838c5abf2a7f6437cca3d3067ed509ff25f11df6b11b582b51eb",
-    "size": 40,
-    "source": "dol/data/lbl_8015CEB0.c",
-    "symbol": "lbl_8015CEB0",
-    "unit_align": 8,
-    "unit_size": 72,
-    "unit_start": 2148912816
   },
   "main:lbl_8015D100": {
     "address": 2148913408,

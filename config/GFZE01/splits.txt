@@ -50,6 +50,7 @@ dol/dvd/dvdfs.c:
 
 dol/dvd/dvderror.c:
 	.text       start:0x8001A05C end:0x8001A1F4 align:4
+	.data       start:0x80124110 end:0x80124158 align:8
 
 dol/ax/AXVPB.c:
 	.text       start:0x800224E4 end:0x800235D4 align:4
@@ -367,6 +368,7 @@ dol/os/OSAlarm.c:
 
 dol/dvd/dvdqueue.c:
 	.text       start:0x80019E64 end:0x8001A05C align:4
+	.bss        start:0x8015CED8 end:0x8015CEF8 align:8
 
 dol/ax/AXAlloc.c:
 	.text       start:0x80020874 end:0x80020D58 align:4
@@ -701,7 +703,7 @@ dol/db/db.c:
 dol/dvd/dvd.c:
 	.text       start:0x80017768 end:0x80019E64 align:4
 	.data       start:0x80123F90 end:0x80124110 align:8
-	.bss        start:0x8015CE40 end:0x8015CEB0 align:8
+	.bss        start:0x8015CE40 end:0x8015CED8 align:8
 	.sdata      start:0x801A6478 end:0x801A6490 align:8
 	.sbss       start:0x801A68C0 end:0x801A6908 align:4
 
@@ -1341,9 +1343,6 @@ dol/data/lbl_80192BD0.c:
 dol/data/lbl_80123D00.c:
 	.data       start:0x80123D00 end:0x80123E10 align:32
 
-dol/data/lbl_80124110.c:
-	.data       start:0x80124110 end:0x80124158 align:16
-
 dol/data/lbl_8012B548.c:
 	.data       start:0x8012B548 end:0x8012B590 align:8
 
@@ -1485,9 +1484,6 @@ dol/data/__peReg.c:
 
 dol/data/lbl_801A6648.c:
 	.sdata      start:0x801A6648 end:0x801A6650 align:8
-
-dol/data/lbl_8015CEB0.c:
-	.bss        start:0x8015CEB0 end:0x8015CEF8 align:8
 
 dol/data/lbl_80188870.c:
 	.bss        start:0x80188870 end:0x80188970 align:8

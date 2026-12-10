@@ -4104,19 +4104,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_8015CEB0.c",
-    "symbols": [
-      "lbl_8015CEB0",
-      "WaitingQueue"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/FifoObj.c",
     "symbols": [
       "FifoObj"
@@ -4445,18 +4432,6 @@
     "source": "dol/data/lbl_80123D00.c",
     "symbols": [
       "lbl_80123D00"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_80124110.c",
-    "symbols": [
-      "lbl_80124110"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],

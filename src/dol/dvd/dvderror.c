@@ -2,9 +2,11 @@
 #include <dolphin/os.h>
 #include <dolphin/os/OSRtc.h>
 
-/* retail name of the DVD error-code table (.data) */
-extern u32 lbl_80124110[18];
-#define ErrorTable lbl_80124110
+static u32 ErrorTable[] = {
+    0x00000000, 0x00023A00, 0x00062800, 0x00030200, 0x00031100, 0x00052000,
+    0x00052001, 0x00052100, 0x00052400, 0x00052401, 0x00052402, 0x000B5A01,
+    0x00056300, 0x00020401, 0x00020400, 0x00040800, 0x00100007, 0x00000000,
+};
 
 OSSramEx *__OSLockSramEx(void);
 BOOL __OSUnlockSramEx(BOOL commit);
