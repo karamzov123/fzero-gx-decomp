@@ -371,7 +371,8 @@ dol/dvd/dvdqueue.c:
 	.bss        start:0x8015CED8 end:0x8015CEF8 align:8
 
 dol/ax/AXAlloc.c:
-	.text       start:0x80020874 end:0x80020D58 align:4
+	.text       start:0x800207E8 end:0x80020D58 align:4
+	.bss        start:0x8015D100 end:0x8015D200 align:8
 	.sbss       start:0x801A6AB8 end:0x801A6AC0 align:4
 
 dol/ax/AXAux.c:
@@ -689,7 +690,7 @@ dol/ar/arq.c:
 	.sbss       start:0x801A6A00 end:0x801A6A28 align:8
 
 dol/ax/AX.c:
-	.text       start:0x80020724 end:0x80020874 align:4
+	.text       start:0x80020724 end:0x800207E8 align:4
 	.sbss       start:0x801A6A28 end:0x801A6AB8 align:8
 
 dol/card/CARDRdwr.c:
@@ -1235,9 +1236,6 @@ dol/data/lbl_800958F0.c:
 
 dol/data/lbl_80095910.c:
 	.rodata     start:0x80095910 end:0x80095A78 align:16
-
-dol/data/lbl_8015D100.c:
-	.bss        start:0x8015D100 end:0x8015D200 align:8
 
 
 dol/data/lbl_80176160.c:

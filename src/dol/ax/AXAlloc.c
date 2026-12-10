@@ -38,16 +38,40 @@ struct AXAllocStack {
     AXVPBNode *tail[32];
 };
 
-extern AXVPBNode *lbl_8015D100[32];
-extern AXVPBNode *lbl_8015D180[32];
+static AXVPBNode *__AXStackHead[32];
+static AXVPBNode *__AXStackTail[32];
 u32 lbl_801A6AB8;
 extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL);
 extern void fn_80022E68(AXVPBNode *);
 
+u32 fn_80020A0C(void);
+u32 fn_80020A28(AXVPBNode *arg0);
+void fn_800209DC(AXVPBNode *arg0);
+
+u32 fn_800207E8(u32 index) {
+    return (u32)__AXStackHead[index];
+}
+
+void fn_80020800(void) {
+    AXVPBNode *node;
+
+    node = (AXVPBNode *)fn_80020A0C();
+    while (node != 0) {
+        if (node->index != 0) {
+            if (node->unk_10 != 0) {
+                ((void (*)(AXVPBNode *))node->unk_10)(node);
+            }
+            fn_80020A28(node);
+            fn_800209DC(node);
+        }
+        node = (AXVPBNode *)fn_80020A0C();
+    }
+}
+
 void fn_80020874(void) {
-    struct AXAllocBlock *tail = (struct AXAllocBlock *)lbl_8015D180;
-    struct AXAllocBlock *head = (struct AXAllocBlock *)lbl_8015D100;
+    struct AXAllocBlock *tail = (struct AXAllocBlock *)__AXStackTail;
+    struct AXAllocBlock *head = (struct AXAllocBlock *)__AXStackHead;
     u32 i;
 
     lbl_801A6AB8 = 0;
@@ -88,8 +112,8 @@ void fn_80020874(void) {
 }
 
 void fn_80020928(void) {
-    struct AXAllocBlock *tail = (struct AXAllocBlock *)lbl_8015D180;
-    struct AXAllocBlock *head = (struct AXAllocBlock *)lbl_8015D100;
+    struct AXAllocBlock *tail = (struct AXAllocBlock *)__AXStackTail;
+    struct AXAllocBlock *head = (struct AXAllocBlock *)__AXStackHead;
     u32 i;
 
     lbl_801A6AB8 = 0;
@@ -130,8 +154,8 @@ void fn_80020928(void) {
 }
 
 void fn_800209DC(AXVPBNode *arg0) {
-    arg0->next = lbl_8015D100[0];
-    lbl_8015D100[0] = arg0;
+    arg0->next = __AXStackHead[0];
+    __AXStackHead[0] = arg0;
     arg0->index = 0;
 }
 
@@ -140,7 +164,7 @@ void fn_800209FC(AXVPBNode *arg0) {
     lbl_801A6AB8 = (u32)arg0;
 }
 
-u32 fn_80020A0C(u32 arg0) {
+u32 fn_80020A0C(void) {
     u32 ptr;
 
     ptr = lbl_801A6AB8;
@@ -159,24 +183,24 @@ u32 fn_80020A28(AXVPBNode *arg0) {
     u32 v4;
 
     v0 = arg0->index;
-    v1 = *(u32 *)(((u8 *)&lbl_8015D100 + (v0 << 2)));
-    v2 = *(u32 *)(((u8 *)&lbl_8015D180 + (v0 << 2)));
+    v1 = *(u32 *)(((u8 *)&__AXStackHead + (v0 << 2)));
+    v2 = *(u32 *)(((u8 *)&__AXStackTail + (v0 << 2)));
     if (v1 == v2) {
-        *(u32 *)((u8 *)((u8 *)&lbl_8015D180 + (v0 << 2)) + 0) = 0;
-        *(u32 *)((u8 *)((u8 *)&lbl_8015D100 + (v0 << 2)) + 0) = 0;
+        *(u32 *)((u8 *)((u8 *)&__AXStackTail + (v0 << 2)) + 0) = 0;
+        *(u32 *)((u8 *)((u8 *)&__AXStackHead + (v0 << 2)) + 0) = 0;
         return (u32)arg0;
     }
     if ((u32)arg0 == v1) {
         v3 = *(u32 *)(arg0);
-        *(u32 *)((u8 *)((u8 *)&lbl_8015D100 + (v0 << 2)) + 0) = v3;
-        v3 = *(u32 *)(((u8 *)&lbl_8015D100 + (v0 << 2)));
+        *(u32 *)((u8 *)((u8 *)&__AXStackHead + (v0 << 2)) + 0) = v3;
+        v3 = *(u32 *)(((u8 *)&__AXStackHead + (v0 << 2)));
         *(u32 *)((u8 *)v3 + 4) = 0;
         return v3;
     }
     if ((u32)arg0 == v2) {
         v3 = *(u32 *)((u8 *)arg0 + 4);
-        *(u32 *)((u8 *)((u8 *)&lbl_8015D180 + (v0 << 2)) + 0) = v3;
-        v3 = *(u32 *)(((u8 *)&lbl_8015D180 + (v0 << 2)));
+        *(u32 *)((u8 *)((u8 *)&__AXStackTail + (v0 << 2)) + 0) = v3;
+        v3 = *(u32 *)(((u8 *)&__AXStackTail + (v0 << 2)));
         *(u32 *)((u8 *)v3 + 0) = 0;
         return v3;
     }
@@ -196,9 +220,9 @@ void fn_80020ABC(AXVPBNode *arg0) {
         arg0->unk_20 = 1;
     }
     fn_80022E68(arg0);
-    v1 = lbl_8015D100[0];
+    v1 = __AXStackHead[0];
     arg0->next = v1;
-    lbl_8015D100[0] = arg0;
+    __AXStackHead[0] = arg0;
     arg0->index = 0;
     OSRestoreInterrupts(v0);
 }
@@ -219,7 +243,7 @@ u32 fn_80020B3C(u32 arg0, u32 arg1, u32 arg2) {
     BOOL irq;
 
     idx = arg0;
-    p = (struct AXAllocStack *)lbl_8015D100;
+    p = (struct AXAllocStack *)__AXStackHead;
     irq = OSDisableInterrupts();
     r = fn_80020B3C_array_read(p->head)[0];
     if (r != 0) {
@@ -286,14 +310,14 @@ void fn_80020CB0(AXVPBNode *arg0, u32 arg1) {
 
     v0 = OSDisableInterrupts();
     fn_80020A28(arg0);
-    slot = &lbl_8015D100[arg1];
+    slot = &__AXStackHead[arg1];
     arg0->next = *slot;
     arg0->prev = 0;
     if (arg0->next != 0) {
         (*slot)->prev = arg0;
         *slot = arg0;
     } else {
-        lbl_8015D180[arg1] = arg0;
+        __AXStackTail[arg1] = arg0;
         *slot = arg0;
     }
     arg0->index = arg1;

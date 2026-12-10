@@ -78,38 +78,3 @@ void fn_800207B4(void) {
     fn_80021910();
     fn_80021FBC();
 }
-
-extern u32 lbl_8015D100[32];
-
-u32 fn_800207E8(u32 index) {
-    return lbl_8015D100[index];
-}
-
-typedef struct Node Node;
-struct Node {
-    u32 unk_00;
-    u32 unk_04;
-    u32 unk_08;
-    u32 unk_0c;
-    void (*callback)(Node *);
-};
-
-extern Node *fn_80020A0C(void);
-extern void fn_80020A28(Node *);
-extern void fn_800209DC(Node *);
-
-void fn_80020800(void) {
-    Node *node;
-
-    node = fn_80020A0C();
-    while (node != 0) {
-        if (node->unk_0c != 0) {
-            if (node->callback != 0) {
-                node->callback(node);
-            }
-            fn_80020A28(node);
-            fn_800209DC(node);
-        }
-        node = fn_80020A0C();
-    }
-}

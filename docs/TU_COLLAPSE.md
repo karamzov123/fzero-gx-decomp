@@ -3496,3 +3496,13 @@ follow in the Japan and PAL symbol files. USA-verified: 16/16 hashes, lint clean
   calls `ARRegisterDMACallback` by name, renamed in all three symbol files.
 
 1 data unit retired. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+### `AXAlloc.c` starts at `__AXGetStackHead` and owns its voice stacks (2026-12-10)
+
+The last two functions the TU map gave `AX.c`, `fn_800207E8` (returns `__AXStackHead[priority]`) and
+`fn_80020800` (drains the callback stack), are the SDK's `__AXGetStackHead` and `__AXServiceCallbackStack`, the
+first two functions of `AXAlloc.c`; they move there and `AXAlloc.c`'s `.text` starts at 0x800207E8. With them in
+the TU, `__AXStackHead[32]` and `__AXStackTail[32]` become `AXAlloc.c` statics (`.bss` 0x8015D100..0x8015D200,
+declaration order); `fn_80020A0C` takes `(void)` as its only caller now shows. Every function is byte-identical.
+1 data unit retired; the two names follow in the Japan and PAL symbol files. USA-verified: 16/16 hashes, lint
+clean; Japan and PAL configure.

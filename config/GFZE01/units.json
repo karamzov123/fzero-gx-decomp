@@ -2951,9 +2951,7 @@
     "symbols": [
       "fn_80020724",
       "fn_80020778",
-      "fn_800207B4",
-      "fn_800207E8",
-      "fn_80020800"
+      "fn_800207B4"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3543,6 +3541,8 @@
     "module": "main",
     "source": "dol/ax/AXAlloc.c",
     "symbols": [
+      "fn_800207E8",
+      "fn_80020800",
       "fn_80020874",
       "fn_80020928",
       "fn_800209DC",
@@ -4558,19 +4558,6 @@
       "lbl_8015B100",
       "lbl_8015B200",
       "lbl_8015B300"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_8015D100.c",
-    "symbols": [
-      "lbl_8015D100",
-      "lbl_8015D180"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
