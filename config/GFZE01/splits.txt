@@ -895,8 +895,8 @@ dol/os/OSFont.c:
 
 dol/gx/GXInit.c:
 	.text       start:0x800307CC end:0x80031B50 align:4
-	.bss        start:0x80177BA0 end:0x80178098 align:4
-	.sbss       start:0x801A6BD8 end:0x801A6BF0 align:8
+	.bss        start:0x80177BA0 end:0x80178118 align:8
+	.sbss       start:0x801A6BC8 end:0x801A6BF0 align:8
 	.sdata2     start:0x801A7058 end:0x801A7080 align:8
 
 dol/ahx/ahx_bits.c:
@@ -1464,9 +1464,6 @@ dol/data/lbl_80095030.c:
 dol/data/lbl_80095408.c:
 	.rodata     start:0x80095408 end:0x80095648 align:8
 
-dol/data/FifoObj.c:
-	.bss        start:0x80178098 end:0x80178118 align:8
-
 dol/data/__EXIVersion.c:
 	.sdata      start:0x801A6460 end:0x801A6468 align:8
 
@@ -1475,12 +1472,6 @@ dol/data/lbl_801A64D0.c:
 
 dol/data/lbl_801A64E0.c:
 	.sdata      start:0x801A64E0 end:0x801A6620 align:16
-
-dol/data/__piReg.c:
-	.sbss       start:0x801A6BC8 end:0x801A6BD0 align:8
-
-dol/data/__peReg.c:
-	.sbss       start:0x801A6BD0 end:0x801A6BD8 align:16
 
 dol/data/lbl_801A6648.c:
 	.sdata      start:0x801A6648 end:0x801A6650 align:8

@@ -4104,18 +4104,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/FifoObj.c",
-    "symbols": [
-      "FifoObj"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/TRK_Use_BBA.c",
     "symbols": [
       "TRK_Use_BBA",
@@ -20527,32 +20515,6 @@
     "source": "dol/data/lbl_80188870.c",
     "symbols": [
       "lbl_80188870"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/__peReg.c",
-    "symbols": [
-      "__peReg",
-      "__memReg"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/__piReg.c",
-    "symbols": [
-      "__piReg",
-      "__cpReg"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],

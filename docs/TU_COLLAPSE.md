@@ -3506,3 +3506,14 @@ the TU, `__AXStackHead[32]` and `__AXStackTail[32]` become `AXAlloc.c` statics (
 declaration order); `fn_80020A0C` takes `(void)` as its only caller now shows. Every function is byte-identical.
 1 data unit retired; the two names follow in the Japan and PAL symbol files. USA-verified: 16/16 hashes, lint
 clean; Japan and PAL configure.
+
+### `GXInit.c` owns `gxData`, `FifoObj` and the register pointers (2026-12-10)
+
+- `.bss` 0x80177BA0..0x80178118: the SDK's `static` `gxData` followed by `static GXFifoObj FifoObj`. `GXInit`
+  reached the FIFO object as `gxData + 1272` through a local copy of `&gxData`; with `&FifoObj` and without
+  that local the function is byte-identical (the local had cost nothing only while it was used).
+- `.sbss` 0x801A6BC8..0x801A6BD8: `__piReg`, `__cpReg`, `__peReg`, `__memReg` defined `= 0` as in the SDK.
+  Initialized to zero they stay in `.sbss` but are laid out in declaration order ahead of the function
+  statics; left uninitialized they follow the statics in reverse order.
+
+3 data units retired. USA-only TU; 16/16 hashes, lint clean.

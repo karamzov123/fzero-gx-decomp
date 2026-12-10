@@ -41,17 +41,18 @@ GXTlutRegion *fn_80030848(u32 index) {
     return &gx->TlutRegions[index];
 }
 
-extern volatile u16 *__cpReg; /* hardware register */
 extern u32 GXResetFuncInfo[];
 extern u32 GXSetCPUFifo(u32);
 extern u32 PPCMfhid2(void);
 extern u32 __GXFifoInit(void);
 void __GXInitGX(void);
 extern u32 __GXVersion;
-extern u32 __memReg;
-extern u32 __peReg;
-extern u32 __piReg;
-u8 gxData[1272];
+u32 __piReg = 0;
+volatile u16 *__cpReg = 0; /* hardware register */
+u32 __peReg = 0;
+u32 __memReg = 0;
+static u8 gxData[1272];
+static GXFifoObj FifoObj;
 GXData *const gx = (GXData *)gxData;
 extern void GXInitFifoBase(struct __GXFifoObj *, u32, u32);
 extern void GXInitTexCacheRegion(GXTexRegion *, u8, u32, s32, u32, s32);
@@ -141,7 +142,6 @@ s32 fn_8003086C(s32 arg0) {
 
 void * GXInit(u32 arg0, u32 arg1, u32 arg2) {
     static u32 resetFuncRegistered;
-    u8 *p_gxData_80177BA0;
     u32 v0;
     u32 v1;
     u32 v2;
@@ -163,7 +163,6 @@ void * GXInit(u32 arg0, u32 arg1, u32 arg2) {
     u32 v110;
     u32 v111;
     u32 t8;
-    p_gxData_80177BA0 = (u8 *)&gxData;
     OSRegisterVersion((const char *)__GXVersion);
     gx->inDispList = 0;
     gx->dlSaveContext = 1;
@@ -177,9 +176,9 @@ void * GXInit(u32 arg0, u32 arg1, u32 arg2) {
     __peReg = 0xCC001000; /* fzgx-allow: A1,A2 OSPhysicalToUncached(0x0C001000) */
     __memReg = FZGX_ADDR___MEMRegs;
     __GXFifoInit();
-    GXInitFifoBase((struct __GXFifoObj *)(p_gxData_80177BA0 + 1272), arg0, arg1);
-    GXSetCPUFifo((u32)p_gxData_80177BA0 + 1272);
-    GXSetGPFifo((struct __GXFifoObj *)((u32)&gxData + 1272));
+    GXInitFifoBase((struct __GXFifoObj *)&FifoObj, arg0, arg1);
+    GXSetCPUFifo((u32)&FifoObj);
+    GXSetGPFifo((struct __GXFifoObj *)&FifoObj);
     if (resetFuncRegistered == 0) {
         OSRegisterResetFunction((OSResetFunctionInfo *)&GXResetFuncInfo);
         resetFuncRegistered = 1;
@@ -277,7 +276,7 @@ void * GXInit(u32 arg0, u32 arg1, u32 arg2) {
     GXWGFifo.u32 = 0x67000000;
     __GXSetTmemConfig(0);
     __GXInitGX();
-    return ((u8 *)(u32)p_gxData_80177BA0 + 1272);
+    return &FifoObj;
 }
 
 
