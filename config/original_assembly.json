@@ -533,7 +533,7 @@
     {
       "symbol": "fn_800248D4",
       "form": "asm-function",
-      "sha256": "f37a1a72db19bbd1a4edaa96bd001db312acbd765660d122390b61d460f0d7e2",
+      "sha256": "c17a4161ce0e2096236026a83c954f144b53b79e0ffce3b2a3b787439ad49c56",
       "evidence": "Dolphin SDK axfx/reverb_std.c writes the reverb kernel (HandleReverb) as a CodeWarrior asm function: retail 0x800248D4..0x80024C88 builds its own frame with stwu/stmw r17 and stfd f14-f20, converts samples through the 0x43300000 bias word by hand and schedules the delay-line FPR arithmetic manually, with lis/@ha loads of its constants that MWCC never emits for small data; the create, free, settings, shutdown and callback functions are compiled C in the same TU."
     }
   ],

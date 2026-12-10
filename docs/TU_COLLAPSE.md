@@ -3407,9 +3407,22 @@ Both matrix TUs read their constants through the names of six `.sdata2` import u
 | TU | retail pool | how | retired |
 |---|---|---|---|
 | `mtx.c` | 0x801A6F48..0x801A6F60: 1.0f, 0.0f, 0.5f, 2.0f, -1.0f, π/180 | the asm functions load float literal operands (`lfs f0, 0.0f`), which MWCC pools and dedupes with the C literals; a marked uncalled stub gives the first-use order of the stripped code (`PSMTXIdentity` alone puts 0.0f first) | 3 data units |
-| `C_MTXFrustum.c` | 0x801A6F60..0x801A6F78: 1.0f, 2.0f, 0.0f, -1.0f, 0.5f, π/180 | plain literals; `C_MTXPerspective` in the SDK's own shape (`fovY = 0.5f * fovY`, `cot = 1.0f / tanf(...)`, `tmp = 1.0f / (f - n)`), which also drops the 8 bytes of frame the `one`/`zero` locals cost | 3 data units |
+| `C_MTXFrustum.c` | 0x801A6F60..0x801A6F78: 1.0f, 2.0f, 0.0f, -1.0f, 0.5f, π/180 | plain literals; `C_MTXPerspective` in the SDK's own shape (`fovY = 0.5f * fovY`, `cot = 1.0f / tanf(...)`, `tmp = 1.0f / (f - n)`), (the old body's `one`/`zero` locals, read from literals, cost 8 bytes of frame) | 3 data units |
 
 The three PSMTX routines stay whole asm functions: written as C functions with asm blocks they still match,
 but MWCC GC/1.2.5n then schedules the following C functions differently (30+ words), the peephole leak
 `THPDec.c` showed. The twelve `.sdata2` labels are renamed to the units' `@N` literals in all three symbol
 files, so the Japan and PAL splits still derive. USA-verified: 16/16 hashes, lint clean.
+
+### DOL constants owned by `perf.c`, `ClampStick.c` and `reverb_std.c` (2026-12-10)
+
+| TU | now owns | form | retired |
+|---|---|---|---|
+| `perf.c` | `.sdata2` 0x801A71B8 (the event colour) | `PerfColor c = {255, 25, 0, 200};`, which MWCC copies from an anonymous `.sdata2` word | 1 data unit |
+| `ClampStick.c` | `.rodata` 0x8008FF40..0x8008FF50 | the SDK's `static const PADClampRegion ClampRegion` | 1 data unit |
+| `reverb_std.c` | `.sdata2` 0x801A6FE8..0x801A6FF8 | the asm kernel's `static const` `value0_3`, `value0_6`, `i2fMagic`, defined before it (only asm reads them, so nothing folds) | 2 data units |
+
+Not adopted: `adx_dcd.c`. Its constants 0x80090938..0x80090968 are `.rodata` and every load is its own
+`lis`/`@l` pair; as literals the pool order matches retail (with the square-root helper `static inline`), but
+MWCC then addresses the pool from one base register (16 differing words in `fn_80046D94`).
+USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
