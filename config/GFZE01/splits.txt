@@ -312,6 +312,7 @@ dol/adx/adx_bsc.c:
 
 dol/axfx/reverb_hi.c:
 	.text       start:0x80023684 end:0x800244C8 align:4
+	.sdata2     start:0x801A6F80 end:0x801A6FC0 align:8
 
 dol/ax/AXSPB.c:
 	.text       start:0x8002201C end:0x800224E4 align:4
@@ -1373,30 +1374,6 @@ dol/data/lbl_801A7390.c:
 
 dol/data/lbl_8012AA60.c:
 	.data       start:0x8012AA60 end:0x8012AD40 align:32
-
-dol/data/lbl_801A6F80.c:
-	.sdata2     start:0x801A6F80 end:0x801A6F88 align:8
-
-dol/data/lbl_801A6F88.c:
-	.sdata2     start:0x801A6F88 end:0x801A6F90 align:8
-
-dol/data/lbl_801A6F90.c:
-	.sdata2     start:0x801A6F90 end:0x801A6F98 align:8
-
-dol/data/lbl_801A6F98.c:
-	.sdata2     start:0x801A6F98 end:0x801A6FA0 align:8
-
-dol/data/lbl_801A6FA0.c:
-	.sdata2     start:0x801A6FA0 end:0x801A6FA8 align:8
-
-dol/data/lbl_801A6FA8.c:
-	.sdata2     start:0x801A6FA8 end:0x801A6FB0 align:8
-
-dol/data/lbl_801A6FB0.c:
-	.sdata2     start:0x801A6FB0 end:0x801A6FB8 align:8
-
-dol/data/lbl_801A6FB8.c:
-	.sdata2     start:0x801A6FB8 end:0x801A6FC0 align:8
 
 dol/data/lbl_801245F0.c:
 	.data       start:0x801245F0 end:0x80124638 align:8

@@ -3609,3 +3609,16 @@ names 0x80187380.
   with its own `lis`, so they are not in `adx_dcd.c`'s pool.
 - `ahx_synthobj.c` (above), `rna_res.c` (`lbl_80192BD0`) and `adx_fini.c` (`lbl_80186630`) reach their state through a
   view struct that runs into the next object; each needs the real objects and the code to match with them.
+
+### `reverb_hi.c` owns its `.sdata2` (2026-12-10)
+
+`.sdata2` 0x801A6F80..0x801A6FC0: the TU's literal pool (already reproduced through a pool map) plus, at
+0x801A6FA8..0x801A6FBC, the SDK's constants for its two asm kernels (`4503601774854144.0`, `1.0f`, `0.3f`, `0.6f`).
+Defined as `static const` where the externs stood, between the code using the earlier literals and the callback
+using `0.5f`, they land between the two groups exactly as retail has them; the pool map is gone. 8 data units retired.
+USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+Measured and left: `exi2.c`'s two `.sdata` pointers (0x801A6678 and 0x801A6680, each followed by 4 zero bytes) pack
+into 8 bytes when both are defined in `exi2.c`, so retail has them in two TUs; `adx_inis.c` keeps the ADXT globals
+in a callee-saved base register across calls, which real globals rematerialize after every call (8 and 20 bytes
+more code); `lg.c`'s `.sdata2` 0x801A7370..0x801A7398 still carries marked devices and a `u32` constant.
