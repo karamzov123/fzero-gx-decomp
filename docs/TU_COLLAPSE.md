@@ -3009,6 +3009,16 @@ instead of materializing the clock member's address. The decoder-table
 probe emitted the 0x40-byte buffers in reversed order under the existing
 compiler profile. The original BSS splits are unchanged.
 
+### Ten whole Sofdec objects use their mapped filenames
+
+The exact ordered function lists in `config/GFZE01/movie_module/tus.json`
+identify `sfx_inf.c`, `sfx_sud.c`, `mcp_not.c`, `mpv_emp.c`, `mpv_mc.c`,
+`sfd_tmr.c`, `cmptime.c`, `memcpyd.c`, `memsetd.c`, and `cftcoladj.c`.
+The move updates the build split and 22 ledger paths, with no changes to
+bodies, range boundaries, compiler profiles, or regional source coverage.
+The compiled objects agree with the pre-move objects in allocated sections,
+symbol extents and relocations in all three regions.
+
 ### `fn_12_3D624.c` and `cftfx.c` own their native CFT `.data` objects
 
 At `e6f80aa75`, retired the standalone data-import unit

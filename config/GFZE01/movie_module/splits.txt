@@ -10,7 +10,7 @@ rel/movie_module/sfx_cnv.c:
 	.text       start:0x000008E4 end:0x00003074 align:4
 	.rodata     start:0x00000060 end:0x00000448 align:8
 
-rel/movie_module/fn_12_3074.c:
+rel/movie_module/sfx_inf.c:
 	.text       start:0x00003074 end:0x0000307C align:4
 
 rel/movie_module/mpv_cmc.c:
@@ -37,7 +37,7 @@ rel/movie_module/mpv_umc.c:
 	.rodata     start:0x000009E8 end:0x000009F0 align:8
 	.bss        start:0x00006948 end:0x00006988 align:8
 
-rel/movie_module/SFTMR_AddTsum.c:
+rel/movie_module/sfd_tmr.c:
 	.text       start:0x0002FD9C end:0x0002FE60 align:4
 
 rel/movie_module/cftfx.c:
@@ -46,7 +46,7 @@ rel/movie_module/cftfx.c:
 	.data       start:0x00000EA0 end:0x00000EE8 align:8
 	.bss        start:0x0001E088 end:0x0001E3DC align:8
 
-rel/movie_module/fn_12_3E394.c:
+rel/movie_module/cftcoladj.c:
 	.text       start:0x0003E394 end:0x0003EBEC align:4
 	.rodata     start:0x00002E98 end:0x00002E9C align:8
 
@@ -67,7 +67,7 @@ rel/movie_module/mpvabdec.c:
 rel/movie_module/cftyp422_ppc.c:
 	.text       start:0x0003B65C end:0x0003CB74 align:4
 
-rel/movie_module/fn_12_57F0.c:
+rel/movie_module/mcp_not.c:
 	.text       start:0x000057F0 end:0x00005810 align:4
 
 rel/movie_module/mps_dec.c:
@@ -79,14 +79,14 @@ rel/movie_module/fn_12_336CC.c:
 rel/movie_module/mps_get.c:
 	.text       start:0x000068D4 end:0x00006A90 align:4
 
-rel/movie_module/fn_12_332DC.c:
+rel/movie_module/cmptime.c:
 	.text       start:0x000332DC end:0x00033364 align:4
 	.rodata     start:0x00001100 end:0x00001108 align:8
 
-rel/movie_module/fn_12_33364.c:
+rel/movie_module/memcpyd.c:
 	.text       start:0x00033364 end:0x00033428 align:4
 
-rel/movie_module/fn_12_33428.c:
+rel/movie_module/memsetd.c:
 	.text       start:0x00033428 end:0x000334A0 align:4
 
 rel/movie_module/muldiv.c:
@@ -111,10 +111,10 @@ rel/movie_module/fn_12_670C.c:
 rel/movie_module/_prolog.c:
 	.text       start:0x00000000 end:0x000004D4 align:4
 
-rel/movie_module/fn_12_4980.c:
+rel/movie_module/sfx_sud.c:
 	.text       start:0x00004980 end:0x00004A38 align:4
 
-rel/movie_module/fn_12_A374.c:
+rel/movie_module/mpv_emp.c:
 	.text       start:0x0000A374 end:0x0000A660 align:4
 	.data       start:0x00000068 end:0x000000B0 align:8
 
@@ -140,7 +140,7 @@ rel/movie_module/fn_12_3D144.c:
 rel/movie_module/fn_12_D0B8.c:
 	.text       start:0x0000D0B8 end:0x0000D42C align:4
 
-rel/movie_module/fn_12_D42C.c:
+rel/movie_module/mpv_mc.c:
 	.text       start:0x0000D42C end:0x0000E0F4 align:4
 	.data       start:0x000000B0 end:0x000000D0 align:8
 

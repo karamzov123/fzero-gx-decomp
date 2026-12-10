@@ -17410,7 +17410,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/fn_12_57F0.c",
+    "source": "rel/movie_module/mcp_not.c",
     "symbols": [
       "fn_12_57F0"
     ],
@@ -17722,7 +17722,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/SFTMR_AddTsum.c",
+    "source": "rel/movie_module/sfd_tmr.c",
     "symbols": [
       "SFTMR_AddTsum",
       "fn_12_2FE30"
@@ -17737,7 +17737,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/fn_12_3074.c",
+    "source": "rel/movie_module/sfx_inf.c",
     "symbols": [
       "fn_12_3074"
     ],
@@ -17751,7 +17751,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/fn_12_332DC.c",
+    "source": "rel/movie_module/cmptime.c",
     "symbols": [
       "fn_12_332DC"
     ],
@@ -17765,7 +17765,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/fn_12_33364.c",
+    "source": "rel/movie_module/memcpyd.c",
     "symbols": [
       "fn_12_33364"
     ],
@@ -17779,7 +17779,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/fn_12_33428.c",
+    "source": "rel/movie_module/memsetd.c",
     "symbols": [
       "fn_12_33428"
     ],
@@ -17925,7 +17925,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/fn_12_4980.c",
+    "source": "rel/movie_module/sfx_sud.c",
     "symbols": [
       "fn_12_4980",
       "fn_12_49AC",
@@ -17944,7 +17944,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/fn_12_3E394.c",
+    "source": "rel/movie_module/cftcoladj.c",
     "symbols": [
       "fn_12_3E394",
       "fn_12_3E500",
@@ -18153,7 +18153,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/fn_12_A374.c",
+    "source": "rel/movie_module/mpv_emp.c",
     "symbols": [
       "fn_12_A374"
     ],
@@ -18246,7 +18246,7 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/fn_12_D42C.c",
+    "source": "rel/movie_module/mpv_mc.c",
     "symbols": [
       "fn_12_D42C",
       "fn_12_D55C",
