@@ -143,3 +143,6 @@ s32 gdev_cc_initialize(u32 arg0, u32 arg1) {
     fn_8008E324(&lbl_801A6378, (u32)lbl_801A5E78, 1280);
     return 0;
 }
+
+CircleBuffer lbl_801A6378;
+u8 lbl_801A5E78[0x500];

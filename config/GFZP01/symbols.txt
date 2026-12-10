@@ -2662,6 +2662,7 @@ lbl_801A50B0 = .bss:0x801A8510; // type:object size:0x8 force_active
 TRK_saved_exceptionID = .bss:0x801A8518; // type:object
 lbl_801A5624 = .bss:0x801A8A84; // type:object
 lbl_801A5638 = .bss:0x801A8A98; // type:object
+TRK_Use_BBA = .bss:0x801A8AA8; // type:object
 lbl_801A5650 = .bss:0x801A8AB0; // type:object
 lbl_801A5658 = .bss:0x801A8AB8; // type:object
 lbl_801A5E58 = .bss:0x801A92B8; // type:object

@@ -21,7 +21,7 @@ DBCommTable gDBCommTable = {0};
 const u8 EndofProgramInstruction[4] = {
     0x00U, 0x45U, 0x4EU, 0x44U
 };
-extern u8 TRK_Use_BBA[];
+u8 TRK_Use_BBA;
 const u32 lbl_80095BCC[65] = {
     0x25730A00U, 0x4465766BU, 0x69742073U, 0x65742074U, 0x6F203A20U, 0x256C640AU, 0x00000000U, 0x4D657472U, 0x6F54524BU, 0x203A2053U, 0x65742074U, 0x6F204242U, 0x410A0000U, 0x4D657472U, 0x6F54524BU, 0x203A2053U, 0x65742074U, 0x6F204744U, 0x45562068U, 0x61726477U, 0x6172650AU, 0x00000000U, 0x4D657472U, 0x6F54524BU, 0x203A2053U, 0x65742074U, 0x6F20414DU, 0x43204444U, 0x48206861U, 0x72647761U, 0x72650A00U, 0x4D657472U, 0x6F54524BU, 0x203A2053U, 0x65742074U, 0x6F20554EU, 0x4B4E4F57U, 0x4E206861U, 0x72647761U, 0x72652E20U, 0x28256C64U, 0x290A0000U, 0x4D657472U, 0x6F54524BU, 0x203A2049U, 0x6E76616CU, 0x69642068U, 0x61726477U, 0x61726520U, 0x49442070U, 0x61737365U, 0x64206672U, 0x6F6D204FU, 0x530A0000U, 0x4D657472U, 0x6F54524BU, 0x203A2044U, 0x65666175U, 0x6C74696EU, 0x6720746FU, 0x20474445U, 0x56204861U, 0x72647761U, 0x72650A00U, 0x00000000U
 };
@@ -152,7 +152,7 @@ void fn_8008D410(void) {
 }
 
 void fn_8008D440(void) {
-    if (TRK_Use_BBA[0] == 0 && gDBCommTable.initialize_interrupts != 0) {
+    if (TRK_Use_BBA == 0 && gDBCommTable.initialize_interrupts != 0) {
         ((DBCommVoidFn)gDBCommTable.initialize_interrupts)();
     }
 }
@@ -168,10 +168,10 @@ s32 InitMetroTRKCommTable(s32 transport) {
     u8 *str = (u8 *)EndofProgramInstruction;
 
     OSReport((const char *)(str + 8), transport);
-    TRK_Use_BBA[0] = 0;
+    TRK_Use_BBA = 0;
     if (transport == 2) {
         OSReport((const char *)(str + 0x20));
-        TRK_Use_BBA[0] = 1;
+        TRK_Use_BBA = 1;
         gDBCommTable.initialize = (u32)udp_cc_initialize;
         gDBCommTable.open = (u32)udp_cc_open;
         gDBCommTable.close = (u32)udp_cc_close;

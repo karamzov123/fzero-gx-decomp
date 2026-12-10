@@ -113,10 +113,12 @@ dol/adx/adx_inis.c:
 
 dol/trk/UDP_Stubs.c:
 	.text       start:0x8008D7B0 end:0x8008DDD0 align:4
+	.bss        start:0x801A5650 end:0x801A5658 align:8
 
 dol/trk/ddh/main.c:
 	.text       start:0x8008DDD0 end:0x8008E114 align:4
 	.rodata     start:0x80095CD0 end:0x80095DB0 align:4
+	.bss        start:0x801A5658 end:0x801A5E78 align:8
 	.sbss       start:0x801A6E08 end:0x801A6E10 align:8
 
 dol/trk/CircleBuffer.c:
@@ -125,6 +127,7 @@ dol/trk/CircleBuffer.c:
 dol/trk/gdev/main.c:
 	.text       start:0x8008E37C end:0x8008E6C8 align:4
 	.rodata     start:0x80095DB0 end:0x80095E90 align:4
+	.bss        start:0x801A5E78 end:0x801A6398 align:8
 	.sbss       start:0x801A6E10 end:0x801A6E18 align:16
 
 dol/adx/adx_sje.c:
@@ -587,6 +590,7 @@ dol/trk/dolphin_trk_glue.c:
 	.text       start:0x8008D224 end:0x8008D77C align:4
 	.rodata     start:0x80095BC8 end:0x80095CD0 align:4
 	.data       start:0x8015B8D8 end:0x8015B900 align:8
+	.bss        start:0x801A5648 end:0x801A5650 align:8
 
 
 dol/adx/gcci.c:
@@ -1165,6 +1169,7 @@ dol/sasnd/sasnd_voice.c:
 dol/trk/exi2.c:
 	.text       start:0x8008E770 end:0x8008F454 align:4
 	.data       start:0x8015B900 end:0x8015B919 align:4
+	.bss        start:0x801A6398 end:0x801A63B0 align:8
 	.sbss       start:0x801A6E18 end:0x801A6E28 align:16
 
 dol/fn_8007E914.c:
@@ -1200,9 +1205,6 @@ dol/gx/GXDisplayList.c:
 	.text       start:0x8003887C end:0x80038A88 align:4
 	.bss        start:0x801783A0 end:0x801788C0 align:8
 	.sbss       start:0x801A6C28 end:0x801A6C30 align:4
-
-dol/data/TRK_Use_BBA.c:
-	.bss        start:0x801A5648 end:0x801A63B0 align:8
 
 dol/data/lbl_80095EC0.c:
 	.data       start:0x80095EC0 end:0x80121EC0 align:32

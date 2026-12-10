@@ -144,3 +144,6 @@ s32 ddh_cc_initialize(u32 arg0, u32 arg1) {
     fn_8008E324(&lbl_801A5E58, (u32)lbl_801A5658, 2048);
     return 0;
 }
+
+CircleBuffer lbl_801A5E58;
+u8 lbl_801A5658[0x800];

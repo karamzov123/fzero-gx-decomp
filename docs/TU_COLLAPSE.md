@@ -3541,3 +3541,20 @@ clean; Japan and PAL configure.
   defines in the section are kept and only checked for layout.
 
 4 data units retired (`gTRKRestoreFlags.c` trimmed twice, then retired). USA-verified: 16/16 hashes; Japan and PAL configure.
+
+### TRK's `.bss` tail owned by `dolphin_trk_glue.c`, `UDP_Stubs.c`, `ddh/main.c`, `gdev/main.c` and `exi2.c` (2026-12-10)
+
+`.bss` 0x801A5648..0x801A63B0 was one import unit; each object goes to the TU that references it, in link order:
+`TRK_Use_BBA` (`u8`, `dolphin_trk_glue.c`), `lbl_801A5650` (`UDP_Stubs.c`), the receive buffer and `CircleBuffer` of
+`ddh/main.c` (0x800 + 0x1C) and of `gdev/main.c` (0x500 + 0x1C), and `EXI2Control lbl_801A6398` (`exi2.c`).
+
+- Both `main.c` files reference the `CircleBuffer` before the buffer (the buffer only reaches code in
+  `*_cc_initialize`, the last function), yet retail lays the buffer first. Measured: an object *defined* before the
+  code that references it is laid out in first-reference order; objects defined after all of their uses (the file
+  declares them `extern` up top, as these did) are laid out in reverse definition order. Both files now define
+  `CircleBuffer` then the buffer at the end of the file. The dtk sizes of the two `CircleBuffer`s (0x20) included
+  alignment padding: 0x1C in `symbols.txt` now.
+- `TRK_Use_BBA` is named in the Japan and PAL symbol files (8 bytes before `lbl_801A5650`, as in USA); the other
+  names were already there.
+
+1 data unit retired (cut four times). USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.

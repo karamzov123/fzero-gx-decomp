@@ -4104,24 +4104,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/TRK_Use_BBA.c",
-    "symbols": [
-      "TRK_Use_BBA",
-      "lbl_801A5650",
-      "lbl_801A5658",
-      "lbl_801A5E58",
-      "lbl_801A5E78",
-      "lbl_801A6378",
-      "lbl_801A6398"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/gTRKInputPendingPtr.c",
     "symbols": [
       "gTRKInputPendingPtr"
@@ -7653,7 +7635,12 @@
     "status": "matching",
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-sdata",
+      "0",
+      "-sdata2",
+      "0"
+    ],
     "collapsed": true
   },
   {
