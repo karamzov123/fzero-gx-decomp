@@ -569,20 +569,7 @@
     "module": "customize",
     "source": "rel/customize/emb_paste_editor/fn_3_10B68.c",
     "symbols": [
-      "fn_3_10B68"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/customize/emb_paste_editor.c"
-  },
-  {
-    "module": "customize",
-    "source": "rel/customize/emb_paste_editor/fn_3_10CB8.c",
-    "symbols": [
+      "fn_3_10B68",
       "fn_3_10CB8"
     ],
     "status": "matching",
@@ -594,17 +581,8 @@
     ],
     "tu": "rel/customize/emb_paste_editor.c",
     "pool": {
-      "...rodata.0": "lbl_3_rodata_288",
-      "@20": "lbl_3_rodata_378",
-      "@10": "lbl_3_rodata_288+0x48",
-      "@15": "lbl_3_rodata_288+0xBC",
-      "@5": "lbl_3_rodata_288+0x34",
       "...bss.0": "lbl_3_bss_7EDC0",
-      "fzgx_obj_lbl_3_bss_7EDC0": "lbl_3_bss_7EDC0",
-      "fzgx_obj_lbl_3_bss_7EDCC": "lbl_3_bss_7EDCC",
-      "fzgx_obj_lbl_3_bss_7EDD8": "lbl_3_bss_7EDD8",
-      "fzgx_obj_lbl_3_bss_9F640": "lbl_3_bss_9F640",
-      "fzgx_obj_lbl_3_bss_9F690": "lbl_3_bss_9F690"
+      "...rodata.0": "lbl_3_rodata_288"
     }
   },
   {

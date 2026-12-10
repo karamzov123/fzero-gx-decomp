@@ -3020,6 +3020,15 @@ USA goes from 14 to 13 build units: the combined object matches all 1,180
 retail text bytes and all 59 relocation tuples. Japan and PAL keep their
 unchanged standalone `fn_3_104C4` object from the same tracked source.
 
+Next, `fn_3_10B68` needs only the button state, the four editor-state
+members it reads or clears, and the sound call. Compile it without
+the broad common prologue and join it to `fn_3_10CB8` under the same
+GC/2.5 profile (`0x10B68..0x113AC`). USA goes from 13 to 12 build units:
+2,116 text bytes and 64 relocation tuples match the combined retail
+object exactly. Japan and PAL keep byte-equivalent standalone objects.
+`fn_3_106FC` is unchanged: the controller/BSS type probe could compile
+next to both adjoining groups but changed its relocation sites.
+
 ### Sofdec `uty_ppc.c` builds as one mixed translation unit
 
 The existing map puts the two GQR leaves at `0x33664..0x336CC` and
