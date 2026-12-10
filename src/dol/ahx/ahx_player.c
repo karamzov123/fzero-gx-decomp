@@ -295,3 +295,7 @@ s32 fn_80054608(void) {
     }
     return lbl_801873D8++;
 }
+
+AhxPlayer *lbl_801873EC[16];
+u32 lbl_801873DC[4];
+s32 lbl_801873D8;

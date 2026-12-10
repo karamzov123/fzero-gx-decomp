@@ -4,10 +4,10 @@
 /* --- dol/fn_800433A4.c --- */
 typedef u32 (*fn_800433A4_Fn0)(u32);
 
-extern u32 lbl_8017A280[];
+fn_800433A4_Fn0 lbl_8017A280;
 
 void fn_800433A4(u32 arg0) {
-    ((fn_800433A4_Fn0)lbl_8017A280[0])(arg0);
+    lbl_8017A280(arg0);
 }
 
 /* --- dol/fn_800433D0.c --- */
@@ -26,7 +26,7 @@ void fn_800433D0(struct fn_800433D0_Arg0 *arg0, s32 value) {
 /* --- dol/fn_800433F4.c --- */
 typedef u32 (*fn_800433F4_Fn0)(u32, u32);
 
-extern u32 lbl_8017A284[];
+fn_800433F4_Fn0 lbl_8017A284;
 
 struct fn_800433F4_Arg0 {
     u8 pad_0[0xB0];
@@ -38,6 +38,6 @@ void fn_800433F4(struct fn_800433F4_Arg0 *arg0, u32 arg1) {
 
     unk_1 = arg0->unk_B0;
     if (unk_1 != 0) {
-        ((fn_800433F4_Fn0)lbl_8017A284[0])(unk_1, arg1);
+        lbl_8017A284(unk_1, arg1);
     }
 }

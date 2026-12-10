@@ -3574,3 +3574,18 @@ through one `AdxfState` view: retail addresses them off one base, so `adx_fini.c
 one TU (CRI's `adx_fs.c`); that merge is the next step for this range.
 
 5 data units retired. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+### `ahx_decode.c`, `ahx_player.c` and `fn_800433A4.c` own their `.bss` (2026-12-10)
+
+| TU | now owns | form |
+|---|---|---|
+| `ahx_decode.c` | `.bss` 0x80187110..0x80187370 | the decoder counter, flag, six work words and the 0x200-byte header buffer ahead of `AhxDecoder *[16]`, all defined at the end |
+| `ahx_player.c` | `.bss` 0x801873D8..0x80187430 | the init count, four work words and `AhxPlayer *[16]`, defined at the end; dtk's 0x44 for the table held the 4 bytes of padding before `cri_cvfs.c`'s `.bss` (0x40 in `symbols.txt` now) |
+| `fn_800433A4.c` | `.bss` 0x8017A280..0x8017A288 | the two decoder hooks AHX installs (`ahx_adxt.c` stores them, this TU calls them), typed as the function pointers they are; `-sdata 0 -sdata2 0` like the rest of ADX |
+
+Measured and left imported: `ahx_synthobj.c` reaches `lbl_80187370` and the slot table through an `AhxSynthGlobal` view
+that ends in the slots; as separate objects defined in the TU, `fn_80053A84` and `fn_80053BFC` differ by 73 and 101
+words, and as one 0x50-byte struct `fn_80053A38`/`fn_80053BB4` address the slots off 0x80187370 + 0x10 where retail
+names 0x80187380.
+
+3 data units retired. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.

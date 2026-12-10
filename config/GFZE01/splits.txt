@@ -246,6 +246,7 @@ dol/ahx/ahx_synthobj.c:
 dol/ahx/ahx_player.c:
 	.text       start:0x80053EA0 end:0x8005466C align:4
 	.rodata     start:0x80091358 end:0x80091390 align:4
+	.bss        start:0x801873D8 end:0x80187430 align:8
 
 dol/render/render_clear.c:
 	.text       start:0x80007A44 end:0x80007CDC align:4
@@ -414,6 +415,7 @@ dol/card/CARDBlock.c:
 
 dol/fn_800433A4.c:
 	.text       start:0x800433A4 end:0x8004342C align:4
+	.bss        start:0x8017A280 end:0x8017A288 align:8
 
 dol/adx/adx_baif.c:
 	.text       start:0x8004342C end:0x80043FA4 align:4
@@ -1192,7 +1194,7 @@ dol/fn_80086008.c:
 dol/ahx/ahx_decode.c:
 	.text       start:0x80050698 end:0x80051CC0 align:4
 	.rodata     start:0x800912F0 end:0x80091300 align:4
-	.bss        start:0x80187330 end:0x80187370 align:4
+	.bss        start:0x80187110 end:0x80187370 align:8
 
 dol/gx/GXDraw.c:
 	.text       start:0x80037E30 end:0x80038878 align:4
@@ -1299,9 +1301,6 @@ dol/data/lbl_80178CA8.c:
 dol/data/lbl_80178CB8.c:
 	.bss        start:0x80178CB8 end:0x801798C0 align:8
 
-dol/data/lbl_8017A280.c:
-	.bss        start:0x8017A280 end:0x8017A288 align:8
-
 dol/data/lbl_8017B028.c:
 	.bss        start:0x8017B028 end:0x8017B030 align:8
 
@@ -1312,19 +1311,10 @@ dol/data/lbl_8017B030.c:
 dol/data/lbl_80186630.c:
 	.bss        start:0x80186630 end:0x80186640 align:8
 
-dol/data/lbl_80187110.c:
-	.bss        start:0x80187110 end:0x80187118 align:8
-
-dol/data/lbl_80187118.c:
-	.bss        start:0x80187118 end:0x80187330 align:8
-
 dol/data/lbl_80187370.c:
 	.bss        start:0x80187370 end:0x80187380 align:8
 
 
-
-dol/data/lbl_801873D8.c:
-	.bss        start:0x801873D8 end:0x80187430 align:8
 
 dol/data/lbl_80188A88.c:
 	.bss        start:0x80188A88 end:0x8018AE10 align:8
