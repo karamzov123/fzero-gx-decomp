@@ -4706,5 +4706,52 @@
     "regional_split": [
       "\t.text       start:0x000469BC end:0x00046A60"
     ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/toolkit_b/fn_3_1F81C.c",
+    "symbols": [
+      "fn_3_1F81C"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "pool": {
+      "@13": "lbl_3_rodata_960"
+    },
+    "tu": "rel/customize/toolkit_b_regional.c",
+    "matching_for": [
+      "GFZJ01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x0001F81C end:0x0001F958 align:4"
+    ]
+  },
+  {
+    "module": "customize",
+    "source": "rel/customize/toolkit_b/fn_3_28378.c",
+    "symbols": [
+      "fn_3_28378"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "pool": {
+      "@44": "lbl_3_rodata_800"
+    },
+    "tu": "rel/customize/toolkit_b_regional.c",
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "regional_split": [
+      "\t.text       start:0x00028378 end:0x000286BC align:4"
+    ]
   }
 ]

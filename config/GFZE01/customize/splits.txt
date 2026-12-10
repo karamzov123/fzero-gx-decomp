@@ -46,83 +46,26 @@ rel/customize/emblem_canvas.c:
 	.text       start:0x000146C0 end:0x0001552C align:4
 	.bss        start:0x000A23D8 end:0x000A23E8 align:8
 
-rel/customize/toolkit_b/fn_3_1F81C.c:
-	.text       start:0x0001F81C end:0x0001F958 align:4
-
-rel/customize/toolkit_b/fn_3_268D0.c:
-	.text       start:0x000268D0 end:0x00026A34 align:4
-
-rel/customize/toolkit_b/fn_3_2BFB4.c:
-	.text       start:0x0002BFB4 end:0x0002C164 align:4
-
-rel/customize/toolkit_b/fn_3_2C164.c:
-	.text       start:0x0002C164 end:0x0002C73C align:4
-
 rel/customize/emb_paste_editor/fn_3_12910.c:
 	.text       start:0x00012910 end:0x0001307C align:4
 
 rel/customize/emb_paste_editor/fn_3_10B68.c:
 	.text       start:0x00010B68 end:0x00010CB8 align:4
 
-rel/customize/toolkit_b/fn_3_1D338.c:
-	.text       start:0x0001D338 end:0x0001EC2C align:4
-
-rel/customize/toolkit_b/fn_3_23724.c:
-	.text       start:0x00023724 end:0x00023A1C align:4
-
-rel/customize/toolkit_b/fn_3_28378.c:
-	.text       start:0x00028378 end:0x000286BC align:4
-
 rel/customize/emb_paste_editor/fn_3_104C4.c:
 	.text       start:0x000104C4 end:0x000106FC align:4
-
-rel/customize/toolkit_b/fn_3_1EC2C.c:
-	.text       start:0x0001EC2C end:0x0001EFE4 align:4
-
-rel/customize/toolkit_b/fn_3_2B268.c:
-	.text       start:0x0002B268 end:0x0002B778 align:4
-
-rel/customize/toolkit_b/fn_3_273F4.c:
-	.text       start:0x000273F4 end:0x000278F8 align:4
-
-rel/customize/toolkit_b/fn_3_2AAF4.c:
-	.text       start:0x0002AAF4 end:0x0002B268 align:4
 
 rel/customize/emb_paste_editor/fn_3_113AC.c:
 	.text       start:0x000113AC end:0x0001180C align:4
 
-rel/customize/toolkit_b/fn_3_1F958.c:
-	.text       start:0x0001F958 end:0x0001FF7C align:4
-
-rel/customize/toolkit_b/fn_3_24BC0.c:
-	.text       start:0x00024BC0 end:0x000255DC align:4
-
-rel/customize/toolkit_b/fn_3_23524.c:
-	.text       start:0x00023524 end:0x00023724 align:4
-
-rel/customize/toolkit_b/fn_3_20374.c:
-	.text       start:0x00020374 end:0x00020748 align:4
-
-rel/customize/toolkit_b/fn_3_1FF7C.c:
-	.text       start:0x0001FF7C end:0x00020374 align:4
-
-rel/customize/toolkit_b/fn_3_1EFE4.c:
-	.text       start:0x0001EFE4 end:0x0001F81C align:4
-
 rel/customize/emb_paste_editor/fn_3_106FC.c:
 	.text       start:0x000106FC end:0x00010B68 align:4
 
-rel/customize/toolkit_b/fn_3_23A1C.c:
-	.text       start:0x00023A1C end:0x00024138 align:4
-
-rel/customize/toolkit_b/fn_3_1C278.c:
-	.text       start:0x0001C278 end:0x0001C8D0 align:4
-
-rel/customize/toolkit_b/fn_3_26A34.c:
-	.text       start:0x00026A34 end:0x000273F4 align:4
-
-rel/customize/toolkit_b/fn_3_20748.c:
-	.text       start:0x00020748 end:0x00020B3C align:4
+rel/customize/toolkit_b.c:
+	.text       start:0x0001C278 end:0x0002C8EC align:4
+	.rodata     start:0x00000768 end:0x00000E34 align:8
+	.data       start:0x00003D50 end:0x00004BB4 align:8
+	.bss        start:0x000A2460 end:0x000A24B6 align:8
 
 rel/customize/editor_b.c:
 	.text       start:0x00017098 end:0x0001857C align:4
@@ -130,20 +73,8 @@ rel/customize/editor_b.c:
 	.data       start:0x000035C0 end:0x00003618 align:8
 	.bss        start:0x000A2410 end:0x000A2438 align:8
 
-rel/customize/toolkit_b/fn_3_2B778.c:
-	.text       start:0x0002B778 end:0x0002BFB4 align:4
-
-rel/customize/toolkit_b/fn_3_1C8D0.c:
-	.text       start:0x0001C8D0 end:0x0001D338 align:4
-
 rel/customize/emb_paste_editor/fn_3_11FF0.c:
 	.text       start:0x00011FF0 end:0x00012910 align:4
-
-rel/customize/toolkit_b/fn_3_225F8.c:
-	.text       start:0x000225F8 end:0x00023524 align:4
-
-rel/customize/toolkit_b/fn_3_286BC.c:
-	.text       start:0x000286BC end:0x00029508 align:4
 
 rel/customize/emb_paste_editor/fn_3_10260.c:
 	.text       start:0x00010260 end:0x000104C4 align:4
@@ -151,44 +82,14 @@ rel/customize/emb_paste_editor/fn_3_10260.c:
 rel/customize/emb_paste_editor/fn_3_FD30.c:
 	.text       start:0x0000FD30 end:0x00010260 align:4
 
-rel/customize/toolkit_b/fn_3_29508.c:
-	.text       start:0x00029508 end:0x00029C94 align:4
-
-rel/customize/toolkit_b/fn_3_20B3C.c:
-	.text       start:0x00020B3C end:0x00021300 align:4
-
-rel/customize/data/lbl_3_bss_A2460.c:
-	.bss        start:0x000A2460 end:0x000A2468 align:32
-
-rel/customize/data/lbl_3_bss_A2468.c:
-	.bss        start:0x000A2468 end:0x000A24B6 align:8
-
 rel/customize/emb_paste_editor/fn_3_F984.c:
 	.text       start:0x0000F984 end:0x0000FD30 align:4
-
-rel/customize/toolkit_b/fn_3_29C94.c:
-	.text       start:0x00029C94 end:0x0002AAF4 align:4
 
 rel/customize/emb_paste_editor/fn_3_C400.c:
 	.text       start:0x0000C400 end:0x0000F984 align:4
 
 rel/customize/emb_paste_editor/fn_3_10CB8.c:
 	.text       start:0x00010CB8 end:0x000113AC align:4
-
-rel/customize/toolkit_b/fn_3_21300.c:
-	.text       start:0x00021300 end:0x000225F8 align:4
-
-rel/customize/toolkit_b/fn_3_2C73C.c:
-	.text       start:0x0002C73C end:0x0002C8EC align:4
-
-rel/customize/toolkit_b/fn_3_24138.c:
-	.text       start:0x00024138 end:0x00024BC0 align:4
-
-rel/customize/toolkit_b/fn_3_255DC.c:
-	.text       start:0x000255DC end:0x000268D0 align:4
-
-rel/customize/toolkit_b/fn_3_278F8.c:
-	.text       start:0x000278F8 end:0x00028378 align:4
 
 rel/customize/emb_paste_editor/fn_3_11A38.c:
 	.text       start:0x00011A38 end:0x00011F60 align:4
@@ -220,9 +121,6 @@ rel/customize/data/lbl_3_bss_9F690.c:
 rel/customize/data/lbl_3_rodata_288.c:
 	.rodata     start:0x00000288 end:0x000004E0 align:8
 
-rel/customize/data/lbl_3_rodata_6A0.c:
-	.rodata     start:0x00000768 end:0x00000E34 align:8
-
 rel/customize/data/lbl_3_data_1A40.c:
 	.data       start:0x00001A40 end:0x00002F78 align:8
 
@@ -238,5 +136,3 @@ rel/customize/data/lbl_3_data_318C.c:
 rel/customize/data/lbl_3_data_32F0.c:
 	.data       start:0x000032F0 end:0x00003360 align:8
 
-rel/customize/data/lbl_3_data_3780.c:
-	.data       start:0x00003D50 end:0x00004BB4 align:8
