@@ -98523,8 +98523,6 @@ extern void *memset(void *, int, u32);
 extern void fn_1_4A00(s32, u8, void *);
 extern u32 fn_1_B724(void *, void *, u32, f32);
 
-/* WARNING: compiler-diff device, not original code: retail holds the .bss/.rodata bases in r30/r29 across the calls; without it 227 diff lines */
-/* WARNING: compiler-diff device, not original code: same base-register holding; without it 205 diff lines (both off: 226) */
 /* the camera origin; first object of the TU .rodata */
 static const PrologVec3 iv_origin = {0.0f, 0.0f, 0.0f};
 
@@ -98614,10 +98612,7 @@ void fn_17_2B4(void) {
     CameraState *state;
     u8 local[8];
     f32 state_value;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; a plain f32 (any declaration order, block-scoped, or the call as the argument) schedules the lfs/fmr pair differently (268-276 lines) */
-    struct { f32 value; } angle;
 
-    /* WARNING: compiler-diff device, not original code: view keeps the rodata address in r30; plain lbl_17_rodata_0 rematerializes it (78 lines) */
     fn_1_435C((void *)lbl_17_bss_14);
     fn_1_407C();
     fn_1_3CC4();
@@ -98628,17 +98623,16 @@ void fn_17_2B4(void) {
     lbl_8006DCA4();
     fn_8006F4E0(&local);
     state_value = state->value;
-    angle.value = fn_1_A6FE8();
-    fn_1_549F4((u8 *)state + 4, &local, state_value, angle.value, 0.0f, 0.0f);
-    angle.value = fn_1_A6FE8();
-    fn_1_A7024(state_value, angle.value, 0.1f, 90000.0f);
+    fn_1_549F4((u8 *)state + 4, &local, state_value, fn_1_A6FE8(), 0.0f, 0.0f);
+    fn_1_A7024(state_value, fn_1_A6FE8(), 0.1f, 90000.0f);
     fn_1_435C((void *)lbl_17_bss_18);
     fn_1_407C();
 }
-static const GXColor k_iv_rodata_2c[3] = { {0x00,0xFF,0x00,0xFF}, {0x80,0x80,0x80,0xFF}, {0xFF,0xFF,0xFF,0xFF} };
+/* Unknown retail object: .rodata 0x2C..0x38, three colours (green, grey, white) that no retail function reads. */
+const GXColor lbl_17_rodata_2C = {0x00, 0xFF, 0x00, 0xFF};
+const GXColor lbl_17_rodata_30 = {0x80, 0x80, 0x80, 0xFF};
+const GXColor lbl_17_rodata_34 = {0xFF, 0xFF, 0xFF, 0xFF};
 const GXColor lbl_17_rodata_38 = {0x80, 0x80, 0x80, 0x00};
-/* WARNING: compiler-diff device, not original code: layout stub (stripped by the link, strip_allow.txt): creates the colour table at .rodata 0x2C */
-static void interview_layout_rodata_2c(const GXColor **o) { *o = k_iv_rodata_2c; }
 /* fzgx:end fn_17_2B4 */
 
 /* fzgx:begin fn_17_394 */
