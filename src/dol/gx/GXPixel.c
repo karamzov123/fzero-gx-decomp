@@ -226,7 +226,9 @@ void GXSetZCompLoc(u32 arg0) {
 
 #define GET_REG_FIELD(reg, size, shift) (((reg) >> (shift)) & ((1 << (size)) - 1))
 
-extern u32 lbl_8012B3E0[8];
+static u32 lbl_8012B3E0[8] = {
+    0x00000000U, 0x00000001U, 0x00000002U, 0x00000003U, 0x00000004U, 0x00000004U, 0x00000004U, 0x00000005U
+};
 
 void fn_80037C2C(s32 pix_fmt, s32 z_fmt) {
     u32 old_pe_ctrl;

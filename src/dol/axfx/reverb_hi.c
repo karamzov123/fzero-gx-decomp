@@ -24,7 +24,9 @@ typedef struct Reverb {
 } Reverb;
 
 extern void *memset(void *, int, u32);
-extern s32 lbl_80128160[8];
+static s32 lbl_80128160[8] = {
+    1789, 1999, 2333, 433, 149, 47, 73, 67
+};
 extern void *(*lbl_801A64F8)(u32);
 extern f32 fn_800885B8(f32, f32);
 

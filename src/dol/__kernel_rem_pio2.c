@@ -6,9 +6,13 @@ extern double ldexp(double, int);
 
 extern double floor(double);
 
-extern const int lbl_80095590[];
+const int lbl_80095590[4] = {
+    2, 3, 4, 6
+};
 
-extern const double lbl_800955A0[];
+const double lbl_800955A0[8] = {
+    1.5707962512969971, 7.5497894158615964e-08, 5.3903025299577648e-15, 3.2820034158079129e-22, 1.2706557530806761e-29, 1.2293330898111133e-36, 2.7337005381646456e-44, 2.1674168387780482e-51
+};
 
 static const double zero = 0.0;
 

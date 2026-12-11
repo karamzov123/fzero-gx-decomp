@@ -8,7 +8,8 @@
 #include <dolphin/os/OSTime.h>
 #include "sdk_addresses.h"
 
-extern CARDControl lbl_80177960[2];
+CARDControl lbl_80177960[2];
+DVDDiskID lbl_80177B80;
 u16 lbl_801A6BC0 __attribute__((aligned(32)));
 
 void OSCancelAlarm(OSAlarm *alarm);
