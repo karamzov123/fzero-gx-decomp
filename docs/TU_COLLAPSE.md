@@ -3773,3 +3773,17 @@ tail cut from 248 to 16 bytes. USA-verified: 16/16 hashes, lint clean; Japan and
 
 Every function is byte-identical. 15 data units retired (50 → 35). USA-verified: 16/16 hashes, lint clean; Japan
 and PAL configure. `float.c` and `errno.c` are USA-only units like the data units they replace.
+
+### ADX decoder and stream controller literals (2026-12-11)
+
+In GFZE01, `adx_dcd.c` owns 0x80090930..0x80090970. The two header-size
+calculations use the same "(c)CRI" string. Inlining the reciprocal square
+root refinement places its constants after the angle and radicand, in
+retail order. The individual loads agree with the MSL math header pattern
+in MWCC_IDIOMS.md. Its two weak sqrtf constants disappear at link time,
+so raw objdiff sees a 16-byte prefix before the decoder literals and
+different relocation labels. The linked DOL matches retail.
+
+`adx_stmc.c` owns the open-failure message at 0x80090990..0x800909C0
+(including alignment). Both files use GC/1.3.2 with read-only strings.
+This retires seven generated data units, leaving 28 in src/dol/data.

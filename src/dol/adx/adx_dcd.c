@@ -1,4 +1,5 @@
 #include "types.h"
+#include "msl/math.h"
 #include "ppc_intrinsics.h"
 
 /* --- dol/fn_80046768.c --- */
@@ -19,15 +20,14 @@ extern u32 lbl_8017B020[];
 void fn_80046758(void);
 
 /* --- dol/fn_80046768.c --- */
-extern char lbl_80090930[];
 extern u32 strlen(char *);
 
 u32 fn_80046768(s32 flag, u32 subtrahend, u32 value, u32 divisor) {
     if (flag == 0) {
-        return (0x1b + subtrahend + strlen(lbl_80090930) + value + divisor) / divisor * divisor -
+        return (0x1b + subtrahend + strlen("(c)CRI") + value + divisor) / divisor * divisor -
                value;
     }
-    return (0x33 + subtrahend + strlen(lbl_80090930) + value + divisor) / divisor * divisor - value;
+    return (0x33 + subtrahend + strlen("(c)CRI") + value + divisor) / divisor * divisor - value;
 }
 
 /* --- dol/fn_80046804.c --- */
@@ -400,22 +400,14 @@ int ADX_ScanInfoCode(signed char *buffer, int buffer_len, short *data_len) {
 /* --- dol/fn_80046D94.c --- */
 /* ADX_GetCoefficient (adx_dcd.c, CRI ADX): IIR prediction coefficients for a cutoff. */
 
-extern const f32 lbl_80090938;
-extern const f64 lbl_80090940;
-extern const f64 lbl_80090948;
-extern const f64 lbl_80090950;
-extern const f32 lbl_80090958;
-extern const f32 lbl_8009095C;
-extern const f32 lbl_80090960;
-extern const f32 lbl_80090964;
 extern f64 fn_80087E80(f32);
 
-static f64 fn_80046D94_refine(f64 x) {
+static inline f64 fn_80046D94_refine(f64 x) {
     f64 r;
     r = PPC_FRSQRTE(x);
-    r = lbl_80090948 * r * (lbl_80090950 - x * (r * r));
-    r = lbl_80090948 * r * (lbl_80090950 - x * (r * r));
-    r = lbl_80090948 * r * (lbl_80090950 - x * (r * r));
+    r = 0.5 * r * (3.0 - x * (r * r));
+    r = 0.5 * r * (3.0 - x * (r * r));
+    r = 0.5 * r * (3.0 - x * (r * r));
     return x * r;
 }
 
@@ -428,19 +420,19 @@ void fn_80046D94(s32 arg0, s32 arg1, short *arg2, short *arg3) {
     f32 d;
     f32 e;
     f32 t;
-    ang = (f32)fn_80087E80(lbl_80090938 * (f32)arg0 / (f32)arg1);
-    sa = (f32)fn_80046D94_refine(lbl_80090940);
+    ang = (f32)fn_80087E80(6.28318548f * (f32)arg0 / (f32)arg1);
+    sa = (f32)fn_80046D94_refine(2.0);
     d = sa - ang;
-    sb = (f32)fn_80046D94_refine(lbl_80090940);
-    e = sb - lbl_80090958;
+    sb = (f32)fn_80046D94_refine(2.0);
+    e = sb - 1.0f;
     v = (d + e) * (d - e);
-    if (v > lbl_8009095C) {
+    if (v > 0.0f) {
         vr = (f32)fn_80046D94_refine(v);
         v = vr;
     }
     t = (d - v) / e;
-    *arg2 = lbl_80090960 * (lbl_80090964 * t);
-    *arg3 = lbl_80090960 * (-t * t);
+    *arg2 = 4096.0f * (2.0f * t);
+    *arg3 = 4096.0f * (-t * t);
 }
 
 /* --- dol/fn_80046F7C.c --- */

@@ -135,14 +135,6 @@ int ADX_ScanInfoCode(signed char *buffer, int buffer_len, short *data_len);
 /* --- dol/fn_80046D94.c --- */
 /* ADX_GetCoefficient (adx_dcd.c, CRI ADX): IIR prediction coefficients for a cutoff. */
 
-extern const f32 lbl_80090938;
-extern const f64 lbl_80090940;
-extern const f64 lbl_80090948;
-extern const f64 lbl_80090950;
-extern const f32 lbl_80090958;
-extern const f32 lbl_8009095C;
-extern const f32 lbl_80090960;
-extern const f32 lbl_80090964;
 extern f64 fn_80087E80(f32);
 
 void fn_80046D94(s32 arg0, s32 arg1, short *arg2, short *arg3);

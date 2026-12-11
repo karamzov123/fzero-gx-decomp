@@ -106,6 +106,7 @@ dol/odemuexi2/DebuggerDriver.c:
 
 dol/adx/adx_stmc.c:
 	.text       start:0x8004A578 end:0x8004B7F4 align:4
+	.rodata     start:0x80090990 end:0x800909C0 align:8
 	.data       start:0x8012B900 end:0x8012B910 align:4
 	.bss        start:0x8017D6F8 end:0x8017E568 align:8
 
@@ -164,7 +165,7 @@ dol/fn_80046718.c:
 
 dol/adx/adx_dcd.c:
 	.text       start:0x80046768 end:0x80046F88 align:4
-	.rodata     start:0x80090968 end:0x80090970 align:8
+	.rodata     start:0x80090930 end:0x80090970 align:8
 	.bss        start:0x8017B028 end:0x8017B030 align:8
 
 dol/adx/adx_rnaa.c:
@@ -1251,24 +1252,6 @@ dol/data/lbl_80095EC0.c:
 dol/data/lbl_8008FFE0.c:
 	.rodata     start:0x8008FFE0 end:0x8009009C align:32
 
-dol/data/lbl_80090930.c:
-	.rodata     start:0x80090930 end:0x80090938 align:16
-
-dol/data/lbl_80090938.c:
-	.rodata     start:0x80090938 end:0x80090948 align:8
-
-dol/data/lbl_80090948.c:
-	.rodata     start:0x80090948 end:0x80090950 align:8
-
-dol/data/lbl_80090950.c:
-	.rodata     start:0x80090950 end:0x80090958 align:8
-
-dol/data/lbl_80090958.c:
-	.rodata     start:0x80090958 end:0x80090960 align:8
-
-dol/data/lbl_80090960.c:
-	.rodata     start:0x80090960 end:0x80090968 align:8
-
 
 
 
@@ -1385,9 +1368,6 @@ dol/data/lbl_8012D9B8.c:
 dol/locale.c:
 	.rodata     start:0x80094FB8 end:0x80094FC0 align:8
 	.data       start:0x8015B400 end:0x8015B438 align:8
-
-dol/data/lbl_80090990.c:
-	.rodata     start:0x80090990 end:0x800909C0 align:16
 
 dol/data/__EXIVersion.c:
 	.sdata      start:0x801A6460 end:0x801A6468 align:8

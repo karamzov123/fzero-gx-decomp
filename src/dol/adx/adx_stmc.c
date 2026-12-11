@@ -129,7 +129,6 @@ typedef struct ADXStream {
     volatile s32 position;
 } ADXStream;
 
-extern char lbl_80090990[];
 extern void fn_80047464(char *message, char *filename);
 void fn_8004A5F4(void *arg0_v) {
     ADXStream *arg0 = (ADXStream *)arg0_v;
@@ -160,7 +159,7 @@ void fn_8004A5F4(void *arg0_v) {
                 void *handle = fn_80054B6C(arg0->filename, arg0->directory, 0);
                 arg0->file = handle;
                 if (handle == 0) {
-                    fn_80047464(lbl_80090990, arg0->filename);
+                    fn_80047464("E02110501 adxstmf_stat_exec: can't open ", arg0->filename);
                     arg0->status = 4;
                     arg0->stop_pending = 0;
                     arg0->stop_requested = 0;
