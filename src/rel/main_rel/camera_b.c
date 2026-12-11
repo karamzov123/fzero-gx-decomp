@@ -6,6 +6,7 @@
 #include "dolphin/hw_regs.h"
 #include "psvec.h"
 #include "game/vec3.h"
+#include "version.h"
 
 
 
@@ -896,7 +897,7 @@ u32 lbl_1_data_36EC[0x36] = {
     0x3FC00000, 0x0, 0xFF2C0000, 0x3FC00000, 0x0, 0xFF2C0000, 0x3FC00000, 0x0,
     0x1AAA0000, 0x403C28F6, 0x40E6147B, 0xF7EF0000, 0x40800000, 0x40A00000, 0xFA000000, 0x404F5C29,
     0x410EB852, 0x9000000, 0x40F33333, 0x4144CCCD, 0xF2000000, 0x410CCCCD, 0x40BCCCCD, 0xEF000000,
-    0x40833333, 0x41100000, 0x10000000, 0x41480000, 0x416B0A3D, 0xEE080000, 0x41480000, 0x416B0A3D,
+    0x40833333, 0x41100000, 0x10000000, VERSION_SELECT(0x41480000, 0x41480000, 0x415028F6), 0x416B0A3D, 0xEE080000, VERSION_SELECT(0x41480000, 0x41480000, 0x415028F6), 0x416B0A3D,
     0xEE080000, 0x41080000, 0x41A80000, 0x13000000, 0x3FC00000, 0x40C00000, 0xFCDE0000, 0x3FE66666,
     0x4089999A, 0x660000, 0x40133333, 0x40E00000, 0x11050000, 0x40C00000, 0x41200000, 0xF4F90000,
     0x40C00000, 0x4124CCCD, 0xFD080000, 0x40923D71, 0x41711EB8, 0x11050000
@@ -1728,6 +1729,12 @@ void camera_update_transition(camera_update_transition_Camera *camera) {
 /* fzgx:end camera_update_transition */
 
 /* fzgx:begin fn_1_AEB8 */
+extern s32 fn_80008E30(u32);
+#if VERSION == VERSION_PAL
+#define CAMERA_B_UNPACK(x) fn_80008E30(x)
+#else
+#define CAMERA_B_UNPACK(x) (x)
+#endif
 
 
 typedef struct {
@@ -1788,7 +1795,7 @@ position = config.position;
 camera->unk_1E4 = position;
 camera->unk_1F0 = 0.0f;
 camera->unk_1F4 = 0.0f;
-camera->unk_78 = preset->mode;
+camera->unk_78 = CAMERA_B_UNPACK(preset->mode);
 camera->unk_8C = config.position;
 camera->unk_98 = config.target;
 camera->unk_1FA = config.count;
@@ -1798,6 +1805,12 @@ camera->unk_1FA = config.count;
 /* fzgx:end fn_1_AEB8 */
 
 /* fzgx:begin fn_1_AFC8 */
+extern s32 fn_80008E30(u32);
+#if VERSION == VERSION_PAL
+#define CAMERA_B_UNPACK(x) fn_80008E30(x)
+#else
+#define CAMERA_B_UNPACK(x) (x)
+#endif
 
 extern s8 fn_1_86634(s32 index);
 
@@ -1847,6 +1860,7 @@ void fn_1_AFC8(fn_1_AFC8_Camera *cam) {
     f32 x;
     s32 index;
     f32 step;
+    u32 elapsed;
 
     index = cam->unk_A4;
     if (lbl_1_bss_960 == 14) {
@@ -1861,16 +1875,17 @@ void fn_1_AFC8(fn_1_AFC8_Camera *cam) {
     if (cam->unk_78 > 0) {
         switch (preset->unk_50) {
         case 0:
-            t = 1.0 - (f32)cam->unk_78 / preset->unk_0;
+            t = 1.0 - (f32)cam->unk_78 / CAMERA_B_UNPACK(preset->unk_0);
             lbl_8006D5A4(&from.pos, &to.pos, &cam->unk_8C, t);
             lbl_8006D5A4(&from.at, &to.at, &cam->unk_98, t);
             cam->unk_8 = from.unk_1C + (f32)(t * (to.unk_1C - from.unk_1C));
             cam->unk_1FA = from.unk_20 + (s16)(t * (to.unk_20 - from.unk_20));
             break;
         case 3:
-            n = preset->unk_0;
+            elapsed = cam->unk_78;
+            n = CAMERA_B_UNPACK(preset->unk_0);
             step = P32(fzgx_pool_rodata_lbl_1_rodata_2E0) / (n * n / 4);
-            if ((u32)cam->unk_78 < n * P32(fzgx_pool_rodata_lbl_1_rodata_200_130)) {
+            if (elapsed < n * P32(fzgx_pool_rodata_lbl_1_rodata_200_130)) {
                 cam->unk_1F4 -= step;
             } else {
                 cam->unk_1F4 += step;
