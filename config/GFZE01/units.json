@@ -7902,7 +7902,8 @@
       "fn_1_106EA4"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
+    "split_resize_for": {"GFZJ01": {".text": ["fn_1_10576C"]}},
     "mw_version": "GC/2.5",
     "extra_cflags": []
   },
