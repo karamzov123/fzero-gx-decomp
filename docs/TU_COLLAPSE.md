@@ -3712,3 +3712,28 @@ Measured and left: `exi2.c`'s two `.sdata` pointers (0x801A6678 and 0x801A6680, 
 into 8 bytes when both are defined in `exi2.c`, so retail has them in two TUs; `adx_inis.c` keeps the ADXT globals
 in a callee-saved base register across calls, which real globals rematerialize after every call (8 and 20 bytes
 more code); `lg.c`'s `.sdata2` 0x801A7370..0x801A7398 still carries marked devices and a `u32` constant.
+
+### SDK tables owned by GX, CARD, MIX, AXFX and the `rem_pio2` pair (2026-12-11)
+
+| TU | now owns | form |
+|---|---|---|
+| `GXInit.c` | `.data` 0x8012AC00..0x8012AD40, `.sdata` 0x801A6520 | `const char *__GXVersion = "<< Dolphin SDK - GX ... >>"`, the default vertex format list (`GXVtxAttrFmtList[13]`), the default projection (`f32[7]`) and `static OSResetFunctionInfo GXResetFuncInfo = {fn_8003086C, 127}` (the SDK's `__GXShutdown`) |
+| `GXTev.c`, `GXPixel.c` | `.data` 0x8012B368..0x8012B3E0, 0x8012B3E0..0x8012B400 | the TEV op tables and the two small mode tables, `static` |
+| `CARDUnlock.c`, `CARDMount.c` | `.data` 0x8012AA60..0x8012AC00 | the unlock DSP code (`static u8[352]`), the sector-size and latency tables |
+| `CARDBios.c` | `.bss` 0x80177960..0x80177BA0 | `CARDControl lbl_80177960[2]` (the SDK's `__CARDBlock`) and `DVDDiskID lbl_80177B80` (`__CARDDiskNone`) |
+| `mix.c` | `.bss` 0x80176160..0x80177960 | `static struct MIXChannel[64]` |
+| `chorus.c`, `reverb_hi.c`, `reverb_std.c` | `.data` 0x80128160..0x80128990 | their delay and coefficient tables, `static` |
+| `__ieee754_rem_pio2.c`, `__kernel_rem_pio2.c` | `.rodata` 0x80095408..0x800955E0 | fdlibm's `two_over_pi`/`npio2_hw` and `init_jk`/`PIo2` |
+
+Code is unchanged in every TU. `GXInit.c` shows the `.data` rule: initialized objects are laid out in definition
+order, so the vertex list and projection are defined just ahead of `GXResetFuncInfo` (after `fn_8003086C`), not
+at their first use. Cutting `.sdata` at 0x801A6528 left a tail unit whose dtk-derived `aligned(16)` objects raised
+its section alignment past its 8-aligned start (the link inserted 0x20 bytes); those objects are now `aligned(8)`.
+`include/dol/data/GXResetFuncInfo.h`, `__GXVersion.h` and the `GXTevData` typedef in `gx_tables.h` had no users left.
+USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+Measured and left: `.data` 0x80124800..0x80128160 is two data-only SDK objects, the AX compressor table
+(`u16[3360]`) and the DSP slave code (`u8[7968]`). Given to `AXCL.c`/`AXOut.c` (their only users), dtk rejects the
+link order (`AXCL -> AXOut -> AXSPB -> AXVPB`): `AXVPB.c`'s `.data` at 0x80124710 precedes them, so they belong to
+the SDK's text-less AX objects after `AXVPB.c`. `sj_mem.c`/`sj_rbf.c`'s `.data` and `.rodata` still need their
+imported declarations fixed before `tu_define` can compile them.

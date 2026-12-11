@@ -5,7 +5,12 @@
 #include "types.h"
 #include "dolphin/hw_regs.h"
 
-extern struct GXTevData lbl_8012B368;
+static struct GXTevData lbl_8012B368 = {
+    {0xC008F8AFU, 0xC008A89FU, 0xC008AC8FU, 0xC008FFF8U, 0xC008FFFAU},
+    {0xC008F80FU, 0xC008089FU, 0xC0080C8FU, 0xC008FFF8U, 0xC008FFF0U},
+    {0xC108F2F0U, 0xC108FFD0U, 0xC108F2F0U, 0xC108FFC0U, 0xC108FFD0U},
+    {0xC108F070U, 0xC108FF80U, 0xC108F070U, 0xC108FFC0U, 0xC108FF80U}
+};
 
 void GXSetTevOp(GXTevStageID stage, GXTevMode mode) {
     struct GXTevData *data = &lbl_8012B368;
@@ -280,7 +285,9 @@ void GXSetZTexture(GXZTexOp op, GXTexFmt format, u32 bias) {
     gx->bpSentNot = ((GXBool)0);
 }
 
-extern int lbl_8012B3B8[];
+static int lbl_8012B3B8[10] = {
+    0, 1, 0, 1, 0, 1, 7, 5, 6, 0
+};
 
 void GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXChannelID color) {
 

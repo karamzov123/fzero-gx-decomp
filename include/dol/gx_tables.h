@@ -23,17 +23,6 @@ typedef struct {
 
 extern GXRenderModeObj lbl_8012B0E4; /* 640x480 render mode, TV mode 0x14 */
 
-/* GXTev.c's TEV operation tables, laid out back to back; GXSetTevOp indexes them by
- * GXTevMode for stage 0 and for the other stages. */
-typedef struct {
-    u32 TEVCOpTableST0[5];
-    u32 TEVCOpTableST1[5];
-    u32 TEVAOpTableST0[5];
-    u32 TEVAOpTableST1[5];
-} GXTevData;
-
-extern GXTevData lbl_8012B368;
-
 /* The SDK's GXFifoObj is opaque storage. GXInit.c's static FifoObj follows gxData in .bss
  * (GXInit passes &gxData + 0x4F8 to GXSetGPFifo), so dtk had no symbol for it. */
 typedef struct {

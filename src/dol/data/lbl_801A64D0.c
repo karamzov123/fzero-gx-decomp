@@ -7,7 +7,6 @@
 #include "dol/data/lbl_801A64FC.h"
 #include "dol/data/lbl_801A6500.h"
 #include "dol/data/lbl_801A6508.h"
-#include "dol/data/__GXVersion.h"
 #include "dol/data/lbl_801A6580.h"
 
 #include "dol/data/lbl_801A64D0.h"
@@ -17,7 +16,6 @@
 #include "dol/data/lbl_801A64FC.h"
 #include "dol/data/lbl_801A6500.h"
 #include "dol/data/lbl_801A6508.h"
-#include "dol/data/__GXVersion.h"
 #include "dol/data/lbl_801A6580.h"
 
 

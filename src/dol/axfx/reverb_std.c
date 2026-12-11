@@ -25,7 +25,9 @@ typedef struct Fn800244C8_ReverbStd {
 extern void *memset(void *, int, u32);
 extern void *(*lbl_801A64F8)(u32);
 extern f32 fn_800885B8(f32 x, f32 y);
-extern u32 lbl_80128180[4];
+static u32 lbl_80128180[4] = {
+    0x000006FDU, 0x000007CFU, 0x000001B1U, 0x00000095U
+};
 
 static inline void fn_800244C8_SetDelay(Fn800244C8_DelayLine *dl, s32 lag) {
     dl->out_point = dl->in_point - lag * sizeof(f32);

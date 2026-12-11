@@ -41,12 +41,11 @@ GXTlutRegion *fn_80030848(u32 index) {
     return &gx->TlutRegions[index];
 }
 
-extern u32 GXResetFuncInfo[];
 extern u32 GXSetCPUFifo(u32);
 extern u32 PPCMfhid2(void);
 extern u32 __GXFifoInit(void);
 void __GXInitGX(void);
-extern u32 __GXVersion;
+const char *__GXVersion = "<< Dolphin SDK - GX\trelease build: Feb  7 2003 04:01:13 (0x2301) >>";
 u32 __piReg = 0;
 volatile u16 *__cpReg = 0; /* hardware register */
 u32 __peReg = 0;
@@ -138,6 +137,25 @@ s32 fn_8003086C(s32 arg0) {
     return 1;
 }
 
+/* Defined ahead of GXResetFuncInfo: initialized .data is laid out in definition order. */
+static GXVtxAttrFmtList lbl_8012AC44[] = {
+    {GX_VA_POS, GX_POS_XYZ, GX_F32, 0},
+    {GX_VA_NRM, GX_NRM_XYZ, GX_F32, 0},
+    {GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0},
+    {GX_VA_CLR1, GX_CLR_RGBA, GX_RGBA8, 0},
+    {GX_VA_TEX0, GX_TEX_ST, GX_F32, 0},
+    {GX_VA_TEX1, GX_TEX_ST, GX_F32, 0},
+    {GX_VA_TEX2, GX_TEX_ST, GX_F32, 0},
+    {GX_VA_TEX3, GX_TEX_ST, GX_F32, 0},
+    {GX_VA_TEX4, GX_TEX_ST, GX_F32, 0},
+    {GX_VA_TEX5, GX_TEX_ST, GX_F32, 0},
+    {GX_VA_TEX6, GX_TEX_ST, GX_F32, 0},
+    {GX_VA_TEX7, GX_TEX_ST, GX_F32, 0},
+    {GX_VA_NULL, 0, 0, 0},
+};
+static f32 lbl_8012AD14[] = {1.0f, 0.0f, 1.0f, 0.0f, -1.0f, -2.0f, 0.0f};
+static OSResetFunctionInfo GXResetFuncInfo = {(OSResetFunction)fn_8003086C, 127};
+
 
 
 void * GXInit(u32 arg0, u32 arg1, u32 arg2) {
@@ -163,7 +181,7 @@ void * GXInit(u32 arg0, u32 arg1, u32 arg2) {
     u32 v110;
     u32 v111;
     u32 t8;
-    OSRegisterVersion((const char *)__GXVersion);
+    OSRegisterVersion(__GXVersion);
     gx->inDispList = 0;
     gx->dlSaveContext = 1;
     gx->abtWaitPECopy = 1;
@@ -585,8 +603,6 @@ extern int OSCreateThread(OSThread *thread, void *(*func)(void *), void *param, 
                           u32 stackSize, s32 priority, u16 attr);
 
 extern GXRenderModeObj lbl_8012AFB8;
-extern u8 lbl_8012AC44[];
-extern f32 lbl_8012AD14[];
 extern void GXSetProjectionv(f32 *);
 
 extern GXRenderModeObj lbl_8012B06C;

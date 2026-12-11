@@ -19,7 +19,9 @@ s32 __CARDVerify(CARDControl *card);
 /* --- dol/IsCard.c --- */
 extern u16 lbl_801A6518;
 
-extern u32 lbl_8012ABC0[8];
+static u32 lbl_8012ABC0[8] = {
+    0x00002000U, 0x00004000U, 0x00008000U, 0x00010000U, 0x00020000U, 0x00040000U, 0x00000000U, 0x00000000U
+};
 
 BOOL IsCard(u32 id) {
     u32 size;
@@ -117,7 +119,9 @@ s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 
 OSSramEx *__OSLockSramEx();
 
-extern u32 lbl_8012ABE0[8];
+static u32 lbl_8012ABE0[8] = {
+    0x00000004U, 0x00000008U, 0x00000010U, 0x00000020U, 0x00000040U, 0x00000080U, 0x00000100U, 0x00000200U
+};
 
 void DoUnmount(s32 chan, s32 result);
 
