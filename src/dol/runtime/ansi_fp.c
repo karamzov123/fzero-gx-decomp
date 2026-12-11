@@ -120,9 +120,9 @@ extern double fn_80088598(double, double);
 
 extern double fn_80087E58(double, double);
 
-extern int lbl_801A6658[];
+extern int __double_max[];
 
-extern int lbl_801A664C[];
+extern int __float_huge[];
 
 static inline int __fpclassifyf(f32 x) {
     switch ((*(s32 *)&x) & 0x7F800000) {
@@ -239,7 +239,7 @@ f64 fn_8007B338(const decimal *d) {
     case '0':
         return fn_80087E58(0.0, d->sign == 0 ? 1.0 : -1.0);
     case 'I':
-        return fn_80087E58((*(f32 *)lbl_801A664C), d->sign == 0 ? 1.0 : -1.0);
+        return fn_80087E58((*(f32 *)__float_huge), d->sign == 0 ? 1.0 : -1.0);
     case 'N': {
         f64 result;
         u64 *ll = (u64 *)&result;
@@ -324,7 +324,7 @@ f64 fn_8007B338(const decimal *d) {
                 __str2dec(&max, "179769313486231580793729011405303420", 308);
                 if (__less_dec(&max, &dec))
                     break;
-                first_guess = (*(f64 *)lbl_801A6658);
+                first_guess = (*(f64 *)__double_max);
             }
             __num2dec_internal(&feedback1, first_guess);
             if (__equals_dec(&feedback1, &dec))

@@ -3755,3 +3755,21 @@ imported declarations fixed before `tu_define` can compile them.
 Every function is byte-identical. `.sdata` 0x801A6580..0x801A6590 stays imported: `perf.c`'s version pointer
 targets the PERF string, which the Japan and PAL symbol files do not name. 4 data units retired and the `.sdata`
 tail cut from 248 to 16 bytes. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+### MSL `float.c`/`errno.c`, `string.c`'s pool, and ADX/SJ/TRK state (2026-12-11)
+
+| TU | now owns | form |
+|---|---|---|
+| `runtime/float.c` (new, data only) | `.sdata` 0x801A6648..0x801A6678 | MSL's `__float_nan`, `__float_huge`, `__double_min`, `__double_max`, `__double_huge`, `__extended_min`, `__extended_max` as `unsigned long[]` bit patterns (renamed from `lbl_801A6648`..`lbl_801A6670` at every user) |
+| `runtime/errno.c` (new, data only) | `.sbss` 0x801A6DE0 | `int errno`; `include/msl/errno.h` declares it with MSL's error numbers, and the fdlibm, `strtold`, `strtoul` and `FILE_POS` stores now read `EDOM`, `ERANGE`, `EFPOS` (33, 34, 40: the values the code stores) |
+| `runtime/string.c` | `.rodata` 0x80095030..0x800953A0, `.sdata` 0x801A6640..0x801A6648 | `strtok`'s `static char *empty = ""` and `static char *next = ""`, plus MSL's `__strerror`/`strerror`. The link drops both functions (nothing calls them; `.text` is unchanged) but their messages stay in the TU's `@stringBase0`, which under `-str reuse,pool,readonly` reproduces the 880-byte pool exactly: `""` first, then the messages in the switch's alphabetical `E*` order |
+| `adx_dcd.c` | `.bss` 0x8017B028 | the `s32` that `fn_80046F7C` sets (dtk counted the alignment padding: 4 bytes, not 8) |
+| `adx_errs.c` | `.bss` 0x8017B030..0x8017B158 | `static` `adxerr_func = 0`, `adxerr_obj = 0`, `adxerr_tmp[32]`, `adxerr_msg[256]`. Zero-initialized under `-sdata 0`, the two callback words go first in declaration order; the `AdxErrState` overlay is gone and every function is byte-identical |
+| `lsc_crs.c` | `.bss` 0x80188A88..0x8018AE10 | `static u32 lsc_init_cnt` and `LSCObject lsc_obj[16]` (`lsc.c` reads `lsc_obj`) |
+| `sj_mem.c` | `.rodata` 0x800922F0..0x80092300, `.data` 0x801322D0..0x80132300 | `"SJMEM Error"` as a literal (`-str readonly`) and `static SJInterface sjmem_vtbl` |
+| `sj_rbf.c` | `.rodata` 0x80092300..0x80092330, `.data` 0x80132300..0x80132330 | `const char *const volatile sj_build = "\nSJ/GC Ver.6.14 ..."` (string, then pointer, as in `lsc_crs.c`) and `static SJInterface sjrbf_vtbl` |
+| `SJ_SearchTag.c` | `.data` 0x80132330..0x801324F0 | `int sj_hex_value[0x70]`, the hex digit table `sj_hexstr_to_val` reads |
+| `trk/serpoll.c` | `.sbss` 0x801A6E00 | MetroTRK's `void *gTRKInputPendingPtr`, defined after `gTRKFramingState` as MetroTRK's `serpoll.c` does |
+
+Every function is byte-identical. 15 data units retired (50 → 35). USA-verified: 16/16 hashes, lint clean; Japan
+and PAL configure. `float.c` and `errno.c` are USA-only units like the data units they replace.

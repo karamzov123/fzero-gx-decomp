@@ -3,7 +3,7 @@
 
 extern double __ieee754_log(double);
 
-extern int lbl_801A6DE0;
+#include "msl/errno.h"
 
 static const double two54 = 1.80143985094819840000e+16;
 
@@ -27,11 +27,11 @@ double __ieee754_log10(double x) {
     k = 0;
     if (hx < 0x00100000) {
         if (((hx & 0x7fffffff) | lx) == 0) {
-            lbl_801A6DE0 = 33;
+            errno = EDOM;
             return -two54 / lbl_801A6DF8;
         }
         if (hx < 0) {
-            lbl_801A6DE0 = 33;
+            errno = EDOM;
             return (x - x) / lbl_801A6DF8;
         }
         k -= 54;

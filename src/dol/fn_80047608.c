@@ -3,12 +3,6 @@
 
 /* --- dol/fn_800475C0.c --- */
 /* --- dol/fn_800475C0.c --- */
-struct fn_800475C0_lbl_8017B030 {
-    u32 unk_0;
-    u32 unk_4;
-};
-
-extern struct fn_800475C0_lbl_8017B030 lbl_8017B030[];
 extern u32 memset(u32, u32, u32);
 
 void fn_800475C0(void);

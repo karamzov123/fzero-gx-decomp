@@ -64,14 +64,14 @@ typedef struct FILE {
 extern int __flush_buffer(FILE *file, u32 *bytes_flushed);
 extern void __begin_critical_region(int region);
 extern void __end_critical_region(int region);
-extern int lbl_801A6DE0;
+#include "msl/errno.h"
 
 static inline long _ftell(FILE *file) {
     long position;
     u8 io_state;
 
     if ((file->mode.bits.file_kind != 1 && file->mode.bits.file_kind != 2) || file->state.error != 0) {
-        lbl_801A6DE0 = 0x28;
+        errno = EFPOS;
         return -1;
     }
     io_state = file->state.io_state;
@@ -99,14 +99,14 @@ int _fseek(FILE *file, u32 offset, int file_mode) {
 
     position = offset;
     if (file->mode.bits.file_kind != 1 || file->state.error != 0) {
-        lbl_801A6DE0 = 0x28;
+        errno = EFPOS;
         return -1;
     }
     if (file->state.io_state == 1) {
         if (__flush_buffer(file, 0) != 0) {
             file->state.error = 1;
             file->buffer_length = 0;
-            lbl_801A6DE0 = 0x28;
+            errno = EFPOS;
             return -1;
         }
     }
@@ -131,7 +131,7 @@ int _fseek(FILE *file, u32 offset, int file_mode) {
             if (file->position_proc(file->handle, &position, file_mode, file->idle_proc) != 0) {
                 file->state.error = 1;
                 file->buffer_length = 0;
-                lbl_801A6DE0 = 0x28;
+                errno = EFPOS;
                 return -1;
             }
         }

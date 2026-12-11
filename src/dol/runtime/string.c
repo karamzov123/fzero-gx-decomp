@@ -1,10 +1,8 @@
 #include "types.h"
+#include "msl/errno.h"
 
 char *strtok(char *string, const char *delimiters);
-
-extern char *lbl_801A6640;
-
-extern char *lbl_801A6644;
+int sprintf(char *s, const char *format, ...);
 
 u8 *strstr(u8 *str, const u8 *needle);
 char *strtok(char *string, const char *delimiters);
@@ -239,27 +237,29 @@ char *strrchr(const char *str, int c) {
 }
 
 char *strtok(char *string, const char *delimiters) {
+    static char *empty = "";
+    static char *next = "";
     unsigned char delimiter_map[32] = {0};
     unsigned char *scan;
     unsigned char *token;
     unsigned long value;
 
     if (string != 0)
-        lbl_801A6644 = string;
+        next = string;
 
     scan = (unsigned char *)delimiters - 1;
     while ((s32)(value = *++scan) != 0) {
         delimiter_map[(value >> 3) & 0x1FU] |= 1U << (value & 7);
     }
 
-    scan = (unsigned char *)lbl_801A6644 - 1;
+    scan = (unsigned char *)next - 1;
     while ((s32)(value = *++scan) != 0) {
         if ((delimiter_map[(value >> 3) & 0x1FU] & (1U << (value & 7))) == 0)
             break;
     }
 
     if ((s32)value == 0) {
-        lbl_801A6644 = lbl_801A6640;
+        next = empty;
         return 0;
     }
 
@@ -270,10 +270,10 @@ char *strtok(char *string, const char *delimiters) {
     }
 
     if ((s32)value == 0) {
-        lbl_801A6644 = lbl_801A6640;
+        next = empty;
         return (char *)token;
     }
-    lbl_801A6644 = (char *)scan + 1;
+    next = (char *)scan + 1;
     *scan = 0;
     return (char *)token;
 }
@@ -313,4 +313,60 @@ u8 *strstr(u8 *str, const u8 *needle) {
     }
 
     return 0;
+}
+
+/* The link drops strerror and __strerror (nothing calls them); their messages stay in .rodata. */
+char *__strerror(int errnum, char *str) {
+    switch (errnum) {
+    case E2BIG: strcpy(str, "Argument list too long"); break;
+    case EACCES: strcpy(str, "Permission denied"); break;
+    case EAGAIN: strcpy(str, "Resource temporarily unavailable"); break;
+    case EBADF: strcpy(str, "Bad file descriptor"); break;
+    case EBUSY: strcpy(str, "Device busy"); break;
+    case ECHILD: strcpy(str, "No child processes"); break;
+    case EDEADLOCK: strcpy(str, "Resource deadlock avoided"); break;
+    case EDOM: strcpy(str, "Numerical argument out of domain"); break;
+    case EEXIST: strcpy(str, "File exists"); break;
+    case EFAULT: strcpy(str, "Bad address"); break;
+    case EFBIG: strcpy(str, "File too large"); break;
+    case EFPOS: strcpy(str, "File Position Error"); break;
+    case EILSEQ: strcpy(str, "Wide character encoding error"); break;
+    case EINTR: strcpy(str, "Interrupted system call"); break;
+    case EINVAL: strcpy(str, "Invalid argument"); break;
+    case EIO: strcpy(str, "Input/output error"); break;
+    case EISDIR: strcpy(str, "Is a directory"); break;
+    case EMFILE: strcpy(str, "Too many open files"); break;
+    case EMLINK: strcpy(str, "Too many links"); break;
+    case ENAMETOOLONG: strcpy(str, "File name too long"); break;
+    case ENFILE: strcpy(str, "Too many open files in system"); break;
+    case ENODEV: strcpy(str, "Operation not supported by device"); break;
+    case ENOENT: strcpy(str, "No such file or directory"); break;
+    case ENOERR: strcpy(str, "No error detected"); break;
+    case ENOEXEC: strcpy(str, "Exec format error"); break;
+    case ENOLCK: strcpy(str, "No locks available"); break;
+    case ENOMEM: strcpy(str, "Cannot allocate memory"); break;
+    case ENOSPC: strcpy(str, "No space left on device"); break;
+    case ENOSYS: strcpy(str, "Function not implemented"); break;
+    case ENOTDIR: strcpy(str, "Not a directory"); break;
+    case ENOTEMPTY: strcpy(str, "Directory not empty"); break;
+    case ENOTTY: strcpy(str, "Inappropriate ioctl for device"); break;
+    case ENXIO: strcpy(str, "Device not configured"); break;
+    case EPERM: strcpy(str, "Operation not permitted"); break;
+    case EPIPE: strcpy(str, "Broken pipe"); break;
+    case ERANGE: strcpy(str, "Result too large"); break;
+    case EROFS: strcpy(str, "Read-only file system"); break;
+    case ESIGPARM: strcpy(str, "Signal error"); break;
+    case ESPIPE: strcpy(str, "Illegal seek"); break;
+    case ESRCH: strcpy(str, "No such process"); break;
+    case EUNKNOWN: strcpy(str, "Unknown error"); break;
+    case EXDEV: strcpy(str, "Cross-device link"); break;
+    default: sprintf(str, "Unknown Error (%d)", errnum); break;
+    }
+    return str;
+}
+
+char *strerror(int errnum) {
+    static char errstr[100];
+
+    return __strerror(errnum, errstr);
 }

@@ -12,14 +12,13 @@
 #include "ppc_intrinsics.h"
 
 /* MSL __float_nan / __float_huge */
-extern unsigned long lbl_801A6648[];
-extern unsigned long lbl_801A664C[];
-extern int lbl_801A6DE0; /* errno */
+extern unsigned long __float_nan[];
+extern unsigned long __float_huge[];
+#include "msl/errno.h"
 extern double ldexp(double, int);
 
-#define NAN (*(float *)lbl_801A6648)
-#define INFINITY (*(float *)lbl_801A664C)
-#define errno lbl_801A6DE0
+#define NAN (*(float *)__float_nan)
+#define INFINITY (*(float *)__float_huge)
 #define __HI(x) *(int *)&x
 #define __LO(x) *(1 + (int *)&x)
 
@@ -174,7 +173,7 @@ double fn_80086008(double x, double y)
 	   implementation defined.  */
 
 	if ((((hx >> 31) + 1) | yisint) == 0) {
-		errno = 33;
+		errno = EDOM;
 		return (double)NAN;
 	};
 

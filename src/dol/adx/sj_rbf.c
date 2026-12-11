@@ -5,12 +5,41 @@ extern u32 fn_80057728(void);
 extern void *memset(void *dst, int val, u32 n);
 extern u32 lbl_8018B2A0[];
 extern u32 lbl_8018B2A4[];
-extern u8 lbl_80132300[];
+/* read through a volatile lvalue so the access is not optimised away */
+const char *const volatile sj_build = "\nSJ/GC Ver.6.14 Build:May  9 2003 17:10:13\n";
+
+typedef struct SJCK {
+    unsigned char *data;
+    int len;
+} SJCK;
+
+typedef struct SJ SJ;
+
+typedef struct SJInterface SJInterface;
+
+typedef void (*SJErrorCallback)(void *object, int error);
+
+struct SJInterface {
+    void *reserved[3];
+    void (*destroy)(SJ *sj);
+    const void *(*get_uuid)(SJ *sj);
+    void (*reset)(SJ *sj);
+    void (*get_chunk)(SJ *sj, int channel, int max_size, SJCK *chunk);
+    void (*unget_chunk)(SJ *sj, int channel, SJCK *chunk);
+    void (*put_chunk)(SJ *sj, int channel, SJCK *chunk);
+    int (*get_num_data)(SJ *sj, int channel);
+    int (*is_get_chunk)(SJ *sj, int channel, int size, int *available);
+    void (*entry_error_func)(SJ *sj, SJErrorCallback callback, void *object);
+};
+
+struct SJ {
+    const SJInterface *interface;
+};
+
 const u8 lbl_80092330[16] __attribute__((aligned(16))) = {
     0x3BU, 0x9AU, 0x9EU, 0x81U, 0x0DU, 0xBBU, 0x11U, 0xD2U,
     0xA6U, 0xBFU, 0x44U, 0x45U, 0x53U, 0x54U, 0x00U, 0x00U
 };
-extern const f32 lbl_8009232C[];
 
 
 u32 fn_80057D88(u32 arg0, u32 arg1, u32 arg2) {
@@ -389,6 +418,19 @@ struct SjRingObj {
 };
 
 void fn_800586E4(void);
+static SJInterface sjrbf_vtbl = {
+    {0, 0, 0},
+    (void (*)(SJ *))fn_80058448,
+    (const void *(*)(SJ *))fn_80058440,
+    (void (*)(SJ *))fn_800583DC,
+    (void (*)(SJ *, int, int, SJCK *))fn_800581CC,
+    (void (*)(SJ *, int, SJCK *))fn_80057EC4,
+    (void (*)(SJ *, int, SJCK *))fn_80058070,
+    (int (*)(SJ *, int))fn_80058380,
+    (int (*)(SJ *, int, int, int *))fn_80057DB8,
+    (void (*)(SJ *, SJErrorCallback, void *))fn_80058434,
+};
+
 struct SjRingObj *fn_80058498(void *a0, u32 a1, u32 a2) {
     s32 i;
     struct SjRingObj *entry;
@@ -406,7 +448,7 @@ struct SjRingObj *fn_80058498(void *a0, u32 a1, u32 a2) {
     } else {
         entry = &((struct SjRingObj *)lbl_8018B2A4)[i];
         entry->used = 1;
-        entry->unk0 = (u32)lbl_80132300;
+        entry->unk0 = (u32)&sjrbf_vtbl;
         entry->unk1C = (u32)a0;
         entry->unk20 = a1;
         entry->unk24 = a2;
@@ -451,7 +493,7 @@ void fn_80058680(void) {
     u32 v3;
     u32 t1;
     /* Preserve the retail literal-pool read before initialization. */
-    (void)*(volatile u32 *)&lbl_8009232C;
+    (void)sj_build;
     fn_80057728();
     v1 = 0;
     v2 = 0;

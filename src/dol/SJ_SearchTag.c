@@ -20,7 +20,16 @@ typedef struct SJCK {
 
 int strncmp(const char *lhs, const char *rhs, unsigned long count);
 
-extern int lbl_80132330[0x70];
+/* Hex digit values indexed by character, '0'..'9', 'A'..'F' and 'a'..'f'. */
+int sj_hex_value[0x70] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0, 0, 0, 0, 0,
+    0, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 
 static inline int sj_hexstr_to_val(const unsigned char *text, const int *table) {
     int value;
@@ -41,7 +50,7 @@ unsigned char *SJ_SearchTag(const SJCK *source, const char *tag, const char *ter
     unsigned char *start;
     const int *table;
     result->data = 0;
-    table = lbl_80132330;
+    table = sj_hex_value;
     result->len = 0;
     start = source->data;
     current = start;
@@ -49,7 +58,7 @@ unsigned char *SJ_SearchTag(const SJCK *source, const char *tag, const char *ter
     while (current < end) {
         if (strncmp((const char *)current, tag, 7) == 0) {
             result->data = current + 0x10;
-            result->len = sj_hexstr_to_val(current + 8, lbl_80132330);
+            result->len = sj_hexstr_to_val(current + 8, sj_hex_value);
             break;
         }
         if (terminator != 0 && strncmp((const char *)current, terminator, 7) == 0) {
