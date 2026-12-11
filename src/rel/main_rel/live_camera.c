@@ -1085,6 +1085,14 @@ typedef struct {
 #define LIVECAM_IMAGE_B 0x941F
 #endif
 
+/* The source line numbers fn_1_F6A8 hands to its allocator: GFZP01's live_camera.c is 0x45 lines
+   longer before them (the localised camera-name tables). */
+#if VERSION == VERSION_PAL
+#define LIVECAM_SRC_LINE(n) ((n) + 0x45)
+#else
+#define LIVECAM_SRC_LINE(n) (n)
+#endif
+
 extern u32 *fn_1_1289C(u32 *);
 extern int sprintf(char *, const char *, ...);
 
@@ -1160,6 +1168,51 @@ s32 lbl_1_data_44FC = -1;
 s16 lbl_1_data_4500 = 0x2A;
 s16 lbl_1_data_4502 = 0x2A;
 s16 lbl_1_data_4504 = 0x3C;
+#if VERSION == VERSION_PAL
+/* GFZP01 localises the camera names: five languages (EN, DE, FR, ES, IT) per message, and a table
+ * of six slots per mode (the sixth repeats English), indexed by the language number. */
+char rgn_lbl_1_data_45A8[12] = "Game camera";
+char rgn_lbl_1_data_45B4[12] = "Spielkamera";
+char rgn_lbl_1_data_45C0[14] = "Camera de jeu";
+char rgn_lbl_1_data_45D0[17] = "C\xE1mara del juego";
+char rgn_lbl_1_data_45E4[17] = "Visuale di gioco";
+char *rgn_lbl_1_data_45F8[6] = {
+    rgn_lbl_1_data_45A8, rgn_lbl_1_data_45B4, rgn_lbl_1_data_45C0, rgn_lbl_1_data_45D0, rgn_lbl_1_data_45E4,
+};
+char rgn_lbl_1_data_4610[12] = "Auto camera";
+char rgn_lbl_1_data_461C[12] = "Auto-Kamera";
+char rgn_lbl_1_data_4628[19] = "Cam\xE9ra automatique";
+char rgn_lbl_1_data_463C[18] = "C\xE1mara autom\xE1tica";
+char rgn_lbl_1_data_4650[19] = "Visuale automatica";
+char rgn_lbl_1_data_4664[14] = "Course camera";
+char rgn_lbl_1_data_4674[15] = "Streckenkamera";
+char rgn_lbl_1_data_4684[12] = "Cam\xE9ra fixe";
+char rgn_lbl_1_data_4690[12] = "C\xE1mara fija";
+char rgn_lbl_1_data_469C[14] = "Visuale pista";
+char rgn_lbl_1_data_46AC[15] = "Machine camera";
+char rgn_lbl_1_data_46BC[14] = "Gleiterkamera";
+char rgn_lbl_1_data_46CC[19] = "Cam\xE9ra sur machine";
+char rgn_lbl_1_data_46E0[15] = "C\xE1mara de nave";
+char rgn_lbl_1_data_46F0[16] = "Visuale vettura";
+char rgn_lbl_1_data_4700[14] = "Select camera";
+char rgn_lbl_1_data_4710[14] = "Kamera w\xE4hlen";
+char rgn_lbl_1_data_4720[19] = "Choix de la camera";
+char rgn_lbl_1_data_4734[13] = "Elige c\xE1mara";
+char rgn_lbl_1_data_4744[15] = "Scegli visuale";
+char lbl_1_data_4540[17] = "LIVECAM MODE MAX";
+char rgn_lbl_1_data_4768[1] = "";
+char lbl_1_data_4554[18] = "OLD RANDOM CAMERA";
+char lbl_1_data_4568[12] = "TABLE MODE";
+char *lbl_1_data_4574[7][6] = {
+    {rgn_lbl_1_data_4610, rgn_lbl_1_data_461C, rgn_lbl_1_data_4628, rgn_lbl_1_data_463C, rgn_lbl_1_data_4650, rgn_lbl_1_data_4610},
+    {rgn_lbl_1_data_4664, rgn_lbl_1_data_4674, rgn_lbl_1_data_4684, rgn_lbl_1_data_4690, rgn_lbl_1_data_469C, rgn_lbl_1_data_4664},
+    {rgn_lbl_1_data_46AC, rgn_lbl_1_data_46BC, rgn_lbl_1_data_46CC, rgn_lbl_1_data_46E0, rgn_lbl_1_data_46F0, rgn_lbl_1_data_46AC},
+    {rgn_lbl_1_data_4700, rgn_lbl_1_data_4710, rgn_lbl_1_data_4720, rgn_lbl_1_data_4734, rgn_lbl_1_data_4744, rgn_lbl_1_data_4700},
+    {lbl_1_data_4540, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768},
+    {lbl_1_data_4554, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768},
+    {lbl_1_data_4568, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768},
+};
+#else
 char lbl_1_data_4508[12] = "AUTO CAMERA";
 char lbl_1_data_4514[14] = "COURSE CAMERA";
 char lbl_1_data_4524[11] = "CAR CAMERA";
@@ -1171,6 +1224,7 @@ char *lbl_1_data_4574[7] = {
     lbl_1_data_4508, lbl_1_data_4514, lbl_1_data_4524, lbl_1_data_4530,
     lbl_1_data_4540, lbl_1_data_4554, lbl_1_data_4568,
 };
+#endif
 char lbl_1_data_4590[8] = "\x81\xF4%s";
 char lbl_1_data_4598[16] = "\x81\xF4" "Brain Cleaner";
 char lbl_1_data_45A8[32] = "\x81\xF4" "Cover of Mute City's theme";
@@ -1184,12 +1238,17 @@ char lbl_1_data_45F0[8] = "\t\n\v\f\r";
 char lbl_1_data_45F8[20] = "GAMECAMERA MODE\n";
 char lbl_1_data_4608[24] = "LIVE WITH GAME MODE\n";
 char lbl_1_data_4620[16] = "SELECT MODE\n";
+#elif VERSION == VERSION_PAL
+char rgn_lbl_1_data_489C[4] = "%s\n";
+char lbl_1_data_4608[24] = "LIVE WITH GAME CAMERA\n";
 #else
 char lbl_1_data_45F8[16] = "GAME CAMERA\n";
 char lbl_1_data_4608[24] = "LIVE WITH GAME CAMERA\n";
 char lbl_1_data_4620[16] = "SELECT CAMERA\n";
 #endif
+#if VERSION != VERSION_PAL
 char lbl_1_data_4630[4] = "%s\n";
+#endif
 char lbl_1_data_4634[4] = "%4d";
 char lbl_1_data_4638[4] = "cam";
 char lbl_1_data_463C[28] = "livecam_stage_demo_%d.bin";
@@ -2502,6 +2561,10 @@ typedef struct {
     s16 unk_12;
 } fn_1_F3D0_Arg;
 
+#if VERSION == VERSION_PAL
+extern u32 lbl_801A66B4; /* language number: 0 = English .. 4 = Italian */
+#endif
+
 void fn_1_F3D0(fn_1_F3D0_Arg *arg) {
     f32 alpha;
     s32 value;
@@ -2513,13 +2576,33 @@ void fn_1_F3D0(fn_1_F3D0_Arg *arg) {
         fn_1_E688(lbl_1_bss_1150);
         alpha = lbl_1_bss_1160[0];
         fn_1_49410();
+#if VERSION != VERSION_PAL
         fn_1_494DC(6);
+#endif
         fn_1_495B0((u32)0xC0 << 24);  /* colour/flag word, not an address */
         fn_1_495C8(9);
         fn_1_49590(0.5f);
         fn_1_496FC(320.0f, 32.0f);
         fn_1_495A0(alpha);
 
+#if VERSION == VERSION_PAL
+        if (arg->unk_1 != 0) {
+            switch (arg->unk_1) {
+            case 1:
+                fn_1_4AE0C(rgn_lbl_1_data_489C, rgn_lbl_1_data_45F8[lbl_801A66B4]);
+                break;
+            case 2:
+                fn_1_4AE0C(lbl_1_data_4608);
+                break;
+            case 0:
+                break;
+            }
+        } else {
+            fn_1_A8F40(0x33);
+            fn_1_4AE0C(rgn_lbl_1_data_489C, lbl_1_data_4574[arg->unk_0][lbl_801A66B4]);
+            fn_1_A8F40(0xFF);
+        }
+#else
         if (arg->unk_1 != 0) {
             switch (arg->unk_1) {
             case 1:
@@ -2543,6 +2626,8 @@ void fn_1_F3D0(fn_1_F3D0_Arg *arg) {
                 break;
             }
         }
+
+#endif
 
         alpha = lbl_1_bss_1160[1];
         value = fn_1_8652C(arg->unk_6);
@@ -2644,7 +2729,7 @@ void fn_1_F6A8(void) {
     lbl_1_data_44F4 = fn_1_45B2C(&file) / 84;
     n = ALIGN32(fn_1_45B2C(&file));
     size = n;
-    lbl_1_bss_17C4 = (Obj_1_bss_17C4_At0 *)fn_1_4630(lbl_801A6410, size, (const char *)lbl_1_data_4420, 0x58D);
+    lbl_1_bss_17C4 = (Obj_1_bss_17C4_At0 *)fn_1_4630(lbl_801A6410, size, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(0x58D));
     fn_1_458A0(&file, (void *)lbl_1_bss_17C4, size, 0);
     fn_1_45850(&file);
 
@@ -2661,7 +2746,7 @@ void fn_1_F6A8(void) {
     lbl_1_data_44F8 = fn_1_45B2C(&file) / 40;
     n = ALIGN32(fn_1_45B2C(&file));
     size = n;
-    lbl_1_bss_17C8 = (LiveCamRecord *)fn_1_4630(lbl_801A6410, size, (const char *)lbl_1_data_4420, 0x5A5);
+    lbl_1_bss_17C8 = (LiveCamRecord *)fn_1_4630(lbl_801A6410, size, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(0x5A5));
     fn_1_458A0(&file, (void *)lbl_1_bss_17C8, size, 0);
     fn_1_45850(&file);
 
@@ -2673,7 +2758,7 @@ void fn_1_F6A8(void) {
     lbl_1_data_44FC = fn_1_45B2C(&file) / 12;
     n = ALIGN32(fn_1_45B2C(&file));
     size = n;
-    lbl_1_bss_17CC = (Vec3 *)fn_1_4630(lbl_801A6410, size, (const char *)lbl_1_data_4420, 0x5B6);
+    lbl_1_bss_17CC = (Vec3 *)fn_1_4630(lbl_801A6410, size, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(0x5B6));
     fn_1_458A0(&file, (void *)lbl_1_bss_17CC, size, 0);
     fn_1_45850(&file);
 
@@ -2685,15 +2770,15 @@ void fn_1_F6A8(void) {
 void fn_1_FA84(void) {
     if (lbl_1_data_44F4 > 0) {
         lbl_1_data_44F4 = -1;
-        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17C4, (const char *)lbl_1_data_4420, 1472);
+        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17C4, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(1472));
     }
     if (lbl_1_data_44F8 > 0) {
         lbl_1_data_44F8 = -1;
-        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17C8, (const char *)lbl_1_data_4420, 1473);
+        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17C8, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(1473));
     }
     if (lbl_1_data_44FC > 0) {
         lbl_1_data_44FC = -1;
-        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17CC, (const char *)lbl_1_data_4420, 1474);
+        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17CC, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(1474));
     }
 }
 /* fzgx:end fn_1_FA84 */
