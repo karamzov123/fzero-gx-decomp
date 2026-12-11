@@ -214,7 +214,10 @@ def plan_names(pairs, uents, rents, rlines):
         if name is None:
             stats['interior'] += 1
             continue
-        if name in rents:
+        # compiler-numbered literals (@333) repeat across TUs, in USA too: the first one in
+        # symbols.txt order names the symbol, so a second region object of that name is placed
+        # by address like any other
+        if name in rents and not (name.startswith('@') and (rents[name][0], rents[name][1]) != (rsec, raddr)):
             if rents[name][0] == rsec and rents[name][1] == raddr:
                 stats['ok'] += 1
             else:
