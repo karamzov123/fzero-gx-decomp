@@ -8796,7 +8796,8 @@
       "game_camera_get"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
+    "split_resize_for": {"GFZJ01": {".text": ["fn_1_739C", "fn_1_8298"]}},
     "mw_version": "GC/2.5",
     "extra_cflags": []
   },
@@ -9398,7 +9399,7 @@
       "camera_transition_count"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01"],
     "data": true,
     "mw_version": null,
     "extra_cflags": []
