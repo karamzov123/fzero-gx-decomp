@@ -48,8 +48,8 @@ typedef struct {
 } Mat34;
 
 extern f32 (*lbl_801A6D00)[4];
-extern f32 lbl_801A6618;
-extern f32 lbl_801A661C;
+f32 lbl_801A6618 = 320.0f;
+f32 lbl_801A661C = 224.0f;
 
 extern void fn_8006E2B0(void *, void *);
 extern void fn_8006E5FC(f32 *arg0);

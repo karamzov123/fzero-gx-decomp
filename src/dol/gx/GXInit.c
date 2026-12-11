@@ -602,14 +602,14 @@ void GXSetCoPlanar(GXBool enable);
 extern int OSCreateThread(OSThread *thread, void *(*func)(void *), void *param, void *stack,
                           u32 stackSize, s32 priority, u16 attr);
 
-extern GXRenderModeObj lbl_8012AFB8;
+extern GXRenderModeObj GXNtsc480IntDf;
 extern void GXSetProjectionv(f32 *);
 
-extern GXRenderModeObj lbl_8012B06C;
+extern GXRenderModeObj GXMpal480IntDf;
 
-extern GXRenderModeObj lbl_8012B0A8;
+extern GXRenderModeObj GXPal528IntDf;
 
-extern GXRenderModeObj lbl_8012B0E4;
+extern GXRenderModeObj GXEurgb60Hz480IntDf;
 
 void GXSetDispCopySrc(u16 left, u16 top, u16 wd, u16 ht);
 
@@ -745,19 +745,19 @@ void __GXInitGX() {
     u32 i;
     switch (VIGetTvFormat()) {
     case 0:
-        rmode = &lbl_8012AFB8;
+        rmode = &GXNtsc480IntDf;
         break;
     case 1:
-        rmode = &lbl_8012B0A8;
+        rmode = &GXPal528IntDf;
         break;
     case 5:
-        rmode = &lbl_8012B0E4;
+        rmode = &GXEurgb60Hz480IntDf;
         break;
     case 2:
-        rmode = &lbl_8012B06C;
+        rmode = &GXMpal480IntDf;
         break;
     default:
-        rmode = &lbl_8012AFB8;
+        rmode = &GXNtsc480IntDf;
         break;
     }
     GXSetCopyClear(clear, 0xFFFFFF);

@@ -3737,3 +3737,21 @@ Measured and left: `.data` 0x80124800..0x80128160 is two data-only SDK objects, 
 link order (`AXCL -> AXOut -> AXSPB -> AXVPB`): `AXVPB.c`'s `.data` at 0x80124710 precedes them, so they belong to
 the SDK's text-less AX objects after `AXVPB.c`. `sj_mem.c`/`sj_rbf.c`'s `.data` and `.rodata` still need their
 imported declarations fixed before `tu_define` can compile them.
+
+### MSL, fdlibm, GX and the `.sdata` tail own their tables (2026-12-11)
+
+| TU | now owns | form |
+|---|---|---|
+| `GCN_Mem_Alloc.c` | `.rodata` 0x80094E48..0x80094EC0 | both `OSReport` messages as string literals; under `-str reuse,readonly` they land 4-aligned in `.rodata` as retail has them (`-str pool` packs them into one 111-byte object instead) |
+| `alloc.c` | `.rodata` 0x80094EC0..0x80094ED8 | MSL's `static const unsigned long fix_pool_sizes[] = {4, 12, 20, 36, 52, 68}` |
+| `fn_80087C44.c` (`__kernel_tan`) | `.rodata` 0x800955E0..0x80095648 | fdlibm's `static const double T[13]`, written with fdlibm's literals |
+| `GXFrameBuf.c` | `.data` 0x8012AFB8..0x8012B120 | the six render modes the link keeps, in the SDK's order: `GXNtsc480IntDf`, `GXNtsc480Int`, `GXNtsc480Prog`, `GXMpal480IntDf`, `GXPal528IntDf`, `GXEurgb60Hz480IntDf` (renamed in `avsystem.c`, `GXInit.c` and main_rel's `prog.c`) |
+| `runtime/ctype.c` (was `fn_8007ED90.c`) | `.text` 0x8007ED90, `.data` 0x8015B100..0x8015B400 | the function the TU map already called `ctype.c` is MSL's `tolower`; the TU defines `__ctype_map`, `__lower_map` and `__upper_map` ahead of it (`.data` sits between `ansi_fp.c` and `locale.c`, as `ctype.c`'s text sits between `critical_regions` and `direct_io.c`) |
+| `GXAttr.c` | `.sdata` 0x801A6528..0x801A6538 | `__GXCalculateVLim`'s function-scope `static u8 tbl1[]`, `tbl2[]`, `tbl3[]` (`tbl3` is 4 bytes; dtk counted the padding) |
+| `GXTexture.c` | `.sdata` 0x801A6538..0x801A6580 | `GXTexMode0Ids`..`GXTexTlutIds` and the static `GX2HWFiltConv`/`HW2GXFiltConv`, defined at the top in that order |
+| `perfdraw.c` | `.sdata` 0x801A6590..0x801A6608 | the frame count, bar width, 22 `PerfColor`s and five enable flags, typed (the colors as `{r, g, b, a}`) |
+| `sasnd_core.c`, `arc.c`, `mathutil_vec.c` | `.sdata` 0x801A6608, 0x801A6610, 0x801A6618 | the 4-byte empty sequence, `OSPanic`'s `"arc.c"` as a literal, and the two screen-centre floats `mathutil_vec.c` writes |
+
+Every function is byte-identical. `.sdata` 0x801A6580..0x801A6590 stays imported: `perf.c`'s version pointer
+targets the PERF string, which the Japan and PAL symbol files do not name. 4 data units retired and the `.sdata`
+tail cut from 248 to 16 bytes. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.

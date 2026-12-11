@@ -58,7 +58,7 @@ typedef struct FILE {
 extern int fflush(FILE *file);
 extern void *fn_8007A1C0(unsigned long size);
 extern void fn_8007A150(void *allocation);
-extern u8 lbl_8015B200[256];
+extern u8 __lower_map[256];
 
 void __begin_critical_region(int region);
 void __end_critical_region(int region);

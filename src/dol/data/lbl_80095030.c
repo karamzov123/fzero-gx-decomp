@@ -10,7 +10,6 @@ extern const int lbl_80095408[];
 extern const int lbl_80095510[];
 extern const int lbl_80095590[];
 extern const f64 lbl_800955A0[8];
-extern const f64 lbl_800955E0[13];
 
 #pragma explicit_zero_data on
 __declspec(section ".rodata") const char lbl_80095030[880] __attribute__((aligned(8))) = "\000Argument list too long\000Permission denied\000Resource temporarily unavailable\000Bad file "

@@ -76,8 +76,8 @@ extern double exp(double);
 extern int lbl_801A664C[];
 extern f64 fn_8007B338(const decimal *);
 extern struct lconv lbl_8015B400;
-extern unsigned char lbl_8015B100[];
-extern unsigned char lbl_8015B300[];
+extern unsigned char __ctype_map[];
+extern unsigned char __upper_map[];
 extern unsigned long lbl_801A6648[];
 extern unsigned long lbl_801A6660[];
 extern unsigned long lbl_801A6668[];
@@ -532,12 +532,12 @@ void fn_80083E84(u32 arg0) {
     }
 }
 
-static inline int toupper(int c) { return c == -1 ? -1 : (int)lbl_8015B300[(unsigned char)c]; }
+static inline int toupper(int c) { return c == -1 ? -1 : (int)__upper_map[(unsigned char)c]; }
 
-static inline int isxdigit(int c) { return (int)(lbl_8015B100[(unsigned char)c] & 0x20); }
+static inline int isxdigit(int c) { return (int)(__ctype_map[(unsigned char)c] & 0x20); }
 
-static inline int isspace(int c) { return (int)(lbl_8015B100[(unsigned char)c] & (0x02 | 0x04)); }
+static inline int isspace(int c) { return (int)(__ctype_map[(unsigned char)c] & (0x02 | 0x04)); }
 
-static inline int isdigit(int c) { return (int)(lbl_8015B100[(unsigned char)c] & 0x10); }
+static inline int isdigit(int c) { return (int)(__ctype_map[(unsigned char)c] & 0x10); }
 
-static inline int isalpha(int c) { return (int)(lbl_8015B100[(unsigned char)c] & (0x40 | 0x80)); }
+static inline int isalpha(int c) { return (int)(__ctype_map[(unsigned char)c] & (0x40 | 0x80)); }

@@ -4769,7 +4769,7 @@
         "8007EDB4"
       ],
       "functions": [
-        "fn_8007ED90"
+        "tolower"
       ],
       "how": {
         "donor-size": 1

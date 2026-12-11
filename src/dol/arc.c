@@ -29,10 +29,9 @@ typedef struct ARCFileInfo {
     u32 length;
 } ARCFileInfo;
 
-extern char lbl_801A6610[6];
 extern void OSPanic(const char *file, int line, const char *format, ...);
 extern void OSReport(const char *, ...);
-extern s32 fn_8007ED90(s32);
+extern s32 tolower(s32);
 
 s32 fn_8006A554(ARCHandle *arg0, u8 *p);
 BOOL fn_8006A8CC(ARCHandle *handle, char *path, u32 maxlen);
@@ -40,7 +39,7 @@ BOOL fn_8006A8CC(ARCHandle *handle, char *path, u32 maxlen);
 u32 fn_8006A3DC(ARCHeader *src, ARCHandle *dst) {
     u8 *data;
     if (src->magic != 0x55AA382D) {
-        OSPanic(lbl_801A6610, 0x3b, "ARCInitHandle: bad archive format");
+        OSPanic("arc.c", 0x3b, "ARCInitHandle: bad archive format");
     }
 
     dst->archiveStartAddr = src;
@@ -129,8 +128,8 @@ s32 fn_8006A554(ARCHandle *arg0, u8 *p) {
                 u8 *s = (u8 *)(arg0->FSTStringStart + (f & 0x00FFFFFF));
                 s32 m = 1;
                 while (*s != 0) {
-                    s32 c1 = fn_8007ED90(*s++);
-                    s32 c2 = fn_8007ED90(*t++);
+                    s32 c1 = tolower(*s++);
+                    s32 c2 = tolower(*t++);
                     if (c2 != c1) {
                         m = 0;
                         goto cmp; // fzgx-allow: S1 goto shape is the retail control flow; no equivalent exists in C

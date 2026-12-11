@@ -114,7 +114,7 @@ static const s16 lbl_80092D40[4200] = {
 #include "sasnd/wave_table.inc"
 };
 const char *const lbl_801A7328 = lbl_80092BD8;
-extern u8 lbl_801A6608[8];
+u8 lbl_801A6608[4] = {0xFF, 0xFF, 0xFF, 0xFF};
 
 void fn_80065AC4(u32 request);
 void fn_80065AD0(u32 request);

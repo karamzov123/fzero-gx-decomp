@@ -156,13 +156,13 @@ static inline int __fpclassifyd(f64 x) {
     return 4;
 }
 
-extern unsigned char lbl_8015B100[];
+extern unsigned char __ctype_map[];
 
-extern unsigned char lbl_8015B200[];
+extern unsigned char __lower_map[];
 
-static inline int isdigit(int c) { return (lbl_8015B100[(unsigned char)c] & 0x10); }
+static inline int isdigit(int c) { return (__ctype_map[(unsigned char)c] & 0x10); }
 
-static inline int _tolower(int c) { return c == -1 ? -1 : lbl_8015B200[(unsigned char)c]; }
+static inline int _tolower(int c) { return c == -1 ? -1 : __lower_map[(unsigned char)c]; }
 
 void __num2dec_internal(decimal *d, f64 x);
 

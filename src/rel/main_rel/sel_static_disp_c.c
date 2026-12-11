@@ -366,7 +366,7 @@ extern u8 lbl_1_rodata_9B04[300];
 extern s32 fn_1_12ADA0(void *arg0, void *arg1);
 extern void fn_1_8019C(void *arg0);
 extern s32 fn_1_12A7C4(void *arg0, void *arg1, void *arg2);
-extern u8 lbl_8015B200[];
+extern u8 __lower_map[];
 extern size_t strlen(const char *str);
 extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_D3884(void *name);
@@ -1539,7 +1539,7 @@ extern u8 lbl_1_rodata_9B04[300];
 extern void *fn_1_12ADA0(char *dst, void *arg);
 extern void fn_1_8019C(void *arg0);
 extern void fn_1_12A7C4(const char *src, char *dst, int size);
-extern u8 lbl_8015B200[];
+extern u8 __lower_map[];
 extern size_t strlen(const char *str);
 extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_D3884(void *arg0);
@@ -2540,7 +2540,7 @@ extern u8 lbl_1_rodata_9B04[300];
 extern void *fn_1_12ADA0(char *dst, void *arg);
 extern void fn_1_8019C(void *arg0);
 extern void fn_1_12A7C4(const char *src, char *dst, int size);
-extern u8 lbl_8015B200[];
+extern u8 __lower_map[];
 extern size_t strlen(const char *str);
 extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_D3884(void *arg0);
@@ -3241,7 +3241,7 @@ extern u8 lbl_1_rodata_9B04[300];
 extern void *fn_1_12ADA0(char *dst, void *arg);
 extern void fn_1_8019C(void *arg0);
 extern void fn_1_12A7C4(const char *src, char *dst, int size);
-extern u8 lbl_8015B200[];
+extern u8 __lower_map[];
 extern size_t strlen(const char *str);
 extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_D3884(void *arg0);
@@ -4080,7 +4080,7 @@ extern u8 lbl_1_rodata_9B04[300];
 extern void *fn_1_12ADA0(char *dst, void *arg);
 extern void fn_1_8019C(void *arg0);
 extern void fn_1_12A7C4(const char *src, char *dst, int size);
-extern u8 lbl_8015B200[];
+extern u8 __lower_map[];
 extern size_t strlen(const char *str);
 extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_D3884(void *arg0);
@@ -4706,7 +4706,7 @@ void fn_1_14D728(Source *source, Display *displays) {
             for (pos = 0; pos < strlen((char *)((table.values)[index])); pos++) {
                 u8 *p = (u8 *)((table.values)[index]);
                 u8 c = ((p)[pos]);
-                p[pos] = (c == -1) ? -1 : (((((u8 *)&lbl_8015B200)))[c]);
+                p[pos] = (c == -1) ? -1 : (((((u8 *)&__lower_map)))[c]);
             }
             for (slot = 0; slot < 4; slot++) {
                 if (current.value->handle[slot] == 0 && (base->flags & (1 << slot)) != 0) {
@@ -6560,7 +6560,7 @@ extern u8 lbl_1_data_447DC__fzgx_offset_0[];
 extern u8 lbl_1_data_447E8__fzgx_offset_0[];
 extern u8 lbl_1_data_447FC__fzgx_offset_0[];
 extern u8 lbl_1_data_44808__fzgx_offset_0[];
-extern u8 lbl_8015B200[];
+extern u8 __lower_map[];
 extern void fn_1_12AB38(void *arg0);
 extern s32 fn_1_12ADA0(void *arg0, void *arg1);
 extern void fn_1_8019C(void *arg0);
@@ -7274,7 +7274,7 @@ extern u8 lbl_1_data_447DC__fzgx_offset_0[];
 extern u8 lbl_1_data_447E8__fzgx_offset_0[];
 extern u8 lbl_1_data_447FC__fzgx_offset_0[];
 extern u8 lbl_1_data_44808__fzgx_offset_0[];
-extern u8 lbl_8015B200[];
+extern u8 __lower_map[];
 extern void fn_1_12AB38(void *arg0);
 extern s32 fn_1_12ADA0(void *arg0, void *arg1);
 extern void fn_1_8019C(void *arg0);
@@ -7497,7 +7497,7 @@ void fn_1_14F46C(DisplayState *state) {
             if (c == -1) {
                 c = -1;
             } else {
-                c = lbl_8015B200[c];
+                c = __lower_map[c];
             }
             p[i] = c;
             i++;
@@ -8106,7 +8106,7 @@ extern u8 lbl_1_data_447DC__fzgx_offset_0[];
 extern u8 lbl_1_data_447E8__fzgx_offset_0[];
 extern u8 lbl_1_data_447FC__fzgx_offset_0[];
 extern u8 lbl_1_data_44808__fzgx_offset_0[];
-extern u8 lbl_8015B200[];
+extern u8 __lower_map[];
 extern void fn_1_12AB38(void *arg0);
 extern s32 fn_1_12ADA0(void *arg0, void *arg1);
 extern void fn_1_8019C(void *arg0);
@@ -8611,7 +8611,7 @@ extern u8 lbl_1_rodata_9B04[300];
 extern void *fn_1_12ADA0(char *dst, void *arg);
 extern void fn_1_8019C(void *arg0);
 extern void fn_1_12A7C4(const char *src, char *dst, int size);
-extern u8 lbl_8015B200[];
+extern u8 __lower_map[];
 extern size_t strlen(const char *str);
 extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_D3884(void *arg0);
@@ -9344,7 +9344,7 @@ done:
 /* fzgx:begin fn_1_1502BC noprologue */
 extern int sprintf(char *s, const char *format, ...);
 extern size_t strlen(const char *str);
-extern u8 lbl_8015B200[];
+extern u8 __lower_map[];
 extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_12ADA0(char *dst, void *arg);
 extern void fn_1_8019C(void *arg0);
@@ -9376,7 +9376,7 @@ static inline void fn_1_1502BC_load(struct Group *g, s16 v, s16 mask, char *data
 	for (j = 0; j < strlen((const char *)names.p[v]); j++) {
 		u8 c = names.p[v][j];
 
-		names.p[v][j] = (c == -1) ? -1 : lbl_8015B200[c];
+		names.p[v][j] = (c == -1) ? -1 : __lower_map[c];
 	}
 
 	for (k = 0; k < 3; k++) {

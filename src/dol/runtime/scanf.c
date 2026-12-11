@@ -51,7 +51,7 @@ int __StringRead(void *context, int character, int action);
 
 void *__va_arg(va_list v_list, u8 type);
 
-extern const u8 lbl_8015B100[256];
+extern const u8 __ctype_map[256];
 
 int mbtowc(wchar_t *pwc, const char *s, size_t n);
 
@@ -551,9 +551,9 @@ exit:
     return items_assigned;
 }
 
-static inline int isspace(int c) { return (lbl_8015B100[(u8)c] & (0x02 | 0x04)); }
+static inline int isspace(int c) { return (__ctype_map[(u8)c] & (0x02 | 0x04)); }
 
-static inline int isdigit(int c) { return (lbl_8015B100[(u8)c] & 0x10); }
+static inline int isdigit(int c) { return (__ctype_map[(u8)c] & 0x10); }
 
 int __StringRead(void *context, int character, int action) {
     FnState *control = (FnState *)context;

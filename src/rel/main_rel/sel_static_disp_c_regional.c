@@ -192,7 +192,7 @@ extern u8 lbl_1_rodata_9B04[300];
 extern void *fn_1_12ADA0(char *dst, void *arg);
 extern void fn_1_8019C(void *arg0);
 extern void fn_1_12A7C4(const char *src, char *dst, int size);
-extern u8 lbl_8015B200[];
+extern u8 __lower_map[];
 extern size_t strlen(const char *str);
 extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_D3884(void *arg0);
@@ -544,7 +544,7 @@ extern u8 lbl_1_rodata_9B04[300];
 extern void *fn_1_12ADA0(char *dst, void *arg);
 extern void fn_1_8019C(void *arg0);
 extern void fn_1_12A7C4(const char *src, char *dst, int size);
-extern u8 lbl_8015B200[];
+extern u8 __lower_map[];
 extern size_t strlen(const char *str);
 extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_D3884(void *arg0);
@@ -668,7 +668,7 @@ void fn_1_14D728(Source *source, Display *displays) {
             for (pos = 0; pos < strlen((char *)((table.values)[index])); pos++) {
                 u8 *p = (u8 *)((table.values)[index]);
                 u8 c = ((p)[pos]);
-                p[pos] = (c == -1) ? -1 : (((((u8 *)&lbl_8015B200)))[c]);
+                p[pos] = (c == -1) ? -1 : (((((u8 *)&__lower_map)))[c]);
             }
             for (slot = 0; slot < 4; slot++) {
                 if (current.value->handle[slot] == 0 && (base->flags & (1 << slot)) != 0) {
@@ -1089,7 +1089,7 @@ extern u8 lbl_1_rodata_9B04[300];
 extern s32 fn_1_12ADA0(void *arg0, void *arg1);
 extern void fn_1_8019C(void *arg0);
 extern s32 fn_1_12A7C4(void *arg0, void *arg1, void *arg2);
-extern u8 lbl_8015B200[];
+extern u8 __lower_map[];
 extern size_t strlen(const char *str);
 extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_D3884(void *name);
@@ -2060,7 +2060,7 @@ extern u8 lbl_1_rodata_9B04[300];
 extern s32 fn_1_12ADA0(void *arg0, void *arg1);
 extern void fn_1_8019C(void *arg0);
 extern s32 fn_1_12A7C4(void *arg0, void *arg1, void *arg2);
-extern u8 lbl_8015B200[];
+extern u8 __lower_map[];
 extern size_t strlen(const char *str);
 extern void fn_1_12AB38(void *arg0);
 extern void *fn_1_D3884(void *name);
