@@ -3825,15 +3825,10 @@ static inline f32 fn_1_11E98_dist2(Cam11E98Vec *a, Cam11E98Vec *b) {
 // Write a translation into the current (locked-cache) matrix.
 
 // Pick the camera point nearest to the current target point and aim the camera from it.
-/* WARNING: compiler-diff device, not original code: a non-const object in .rodata; retail copies it after the locked-cache stores,
- * as from an object that may alias them (a const one is copied first: 10 lines) */
-__declspec(section ".rodata") Cam11E98Vec live_camera_up = {0.0f, 1.5f, 0.0f};
-
 void fn_1_11E98(Cam11E98 *cam) {
     u8 mtx[0x30];
     Cam11E98Vec target;
     Cam11E98Vec point;
-    Cam11E98Vec up;
     f32 best;
     f32 dist;
     f32 dx, dy, dz;
@@ -3873,8 +3868,11 @@ void fn_1_11E98(Cam11E98 *cam) {
     fn_1_862D4(lbl_1_bss_17F8, (Vec3 *)(void *)(&point));
     lbl_8006DC6C(mtx);
     mathutil_mtxA_set_translate((Vec3 *)&point);
-    up = live_camera_up;
-    lbl_8006E1B0( (void *)(Cam11E98Vec *)(&up), (void *)(Cam11E98Vec *)(&cam->pos));
+    {
+        Cam11E98Vec up = {0.0f, 1.5f, 0.0f};
+
+        lbl_8006E1B0( (void *)(Cam11E98Vec *)(&up), (void *)(Cam11E98Vec *)(&cam->pos));
+    }
     cam->unk_4C = target;
 }
 /* fzgx:end fn_1_11E98 */
