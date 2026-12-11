@@ -300,7 +300,7 @@ rel/main_rel/archive/fn_1_12BF7C.c:
 	.text       start:0x0012BF7C end:0x0012CCB0 align:4
 
 rel/main_rel/sel_static_disp/fn_1_13923C.c:
-	.text       start:0x0013923C end:0x00139440 align:4
+	.text       start:0x0013923C end:0x00139A3C align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14E1E0.c:
 	.text       start:0x0014E1E0 end:0x0014E2DC align:4
@@ -876,9 +876,6 @@ rel/main_rel/sel_static_disp_c/fn_1_14C35C.c:
 
 rel/main_rel/phys/fn_1_E5CC4.c:
 	.text       start:0x000E5CC4 end:0x000E733C align:4
-
-rel/main_rel/sel_static_disp/fn_1_139440.c:
-	.text       start:0x00139440 end:0x00139A3C align:4
 
 rel/main_rel/sel_static_disp/fn_1_13E080.c:
 	.text       start:0x0013E080 end:0x0013EA9C align:4

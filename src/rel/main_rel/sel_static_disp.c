@@ -3995,7 +3995,14 @@ void fn_1_138E44(s32 x, s32 y, s32 idx) {
 }
 /* fzgx:end fn_1_138E44 */
 
-/* fzgx:begin fn_1_13923C */
+/* fzgx:begin fn_1_13923C noprologue */
+#include "types.h"
+#include "font.h"
+#include "rel/main_rel/globals.h"
+
+extern f32 lbl_1_rodata_26F8[22];
+extern const f32 lbl_1_rodata_8840;
+
 struct fn_1_13923C_Copy88 { u32 a[22]; };
 
 
@@ -4017,8 +4024,28 @@ void fn_1_13923C(u32 arg0, u32 arg1) {
 }
 /* fzgx:end fn_1_13923C */
 
-/* fzgx:begin fn_1_1392E0 */
+/* fzgx:begin fn_1_1392E0 noprologue */
+#include "types.h"
+#include "font.h"
+#include "rel/main_rel/globals.h"
 
+typedef struct {
+    u8 pad_0[0x54];
+    f32 unk_54;
+} Fn1392E0Arg0;
+
+typedef struct {
+    f32 unk_0;
+    f32 unk_4;
+    u8 pad_8[0x1C];
+    f32 unk_24;
+    f32 unk_28;
+} Fn1392E0Arg1;
+
+extern const f32 lbl_1_rodata_85F4;
+extern int fn_1_D6698(void);
+extern void fn_1_D66F8(u8 arg0, u8 *arg1, s8 *arg2);
+extern void fn_1_139440(f32 value, s32 x, s32 y, s32 w, s32 h, s16 machine, s16 index);
 
 typedef struct {
     u8 pad_0[0xE];
