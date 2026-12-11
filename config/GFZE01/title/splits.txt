@@ -10,7 +10,7 @@ rel/title/operation/fn_8_8C48.c:
 	.text       start:0x00008C48 end:0x00008C80 align:4
 
 rel/title/operation/fn_8_67F8.c:
-	.text       start:0x000067F8 end:0x00006F1C align:4
+	.text       start:0x000067F8 end:0x00008C48 align:4
 
 rel/title/operation/fn_8_8C80.c:
 	.text       start:0x00008C80 end:0x00008E00 align:4
@@ -28,12 +28,6 @@ rel/title/title.c:
 rel/title/operation/fn_8_988C.c:
 	.text       start:0x0000988C end:0x00009FB4 align:4
 
-rel/title/operation/fn_8_6F1C.c:
-	.text       start:0x00006F1C end:0x000071A8 align:4
-
-rel/title/operation/fn_8_79C0.c:
-	.text       start:0x000079C0 end:0x00007C4C align:4
-
 rel/title/operation/fn_8_A954.c:
 	.text       start:0x0000A954 end:0x0000ADF4 align:4
 
@@ -43,35 +37,11 @@ rel/title/operation/fn_8_ADF4.c:
 rel/title/operation/fn_8_B840.c:
 	.text       start:0x0000B840 end:0x0000BAEC align:4
 
-rel/title/operation/fn_8_7734.c:
-	.text       start:0x00007734 end:0x000079C0 align:4
-
-rel/title/operation/fn_8_81AC.c:
-	.text       start:0x000081AC end:0x00008440 align:4
-
 rel/title/operation/fn_8_BD08.c:
 	.text       start:0x0000BD08 end:0x0000C038 align:4
 
 rel/title/operation/fn_8_A3A4.c:
 	.text       start:0x0000A3A4 end:0x0000A954 align:4
-
-rel/title/operation/fn_8_7484.c:
-	.text       start:0x00007484 end:0x00007734 align:4
-
-rel/title/operation/fn_8_7EFC.c:
-	.text       start:0x00007EFC end:0x000081AC align:4
-
-rel/title/operation/fn_8_8440.c:
-	.text       start:0x00008440 end:0x000086FC align:4
-
-rel/title/operation/fn_8_86FC.c:
-	.text       start:0x000086FC end:0x00008C48 align:4
-
-rel/title/operation/fn_8_7C4C.c:
-	.text       start:0x00007C4C end:0x00007EFC align:4
-
-rel/title/operation/fn_8_71A8.c:
-	.text       start:0x000071A8 end:0x00007484 align:4
 
 rel/title/operation/fn_8_9FB4.c:
 	.text       start:0x00009FB4 end:0x0000A3A4 align:4
