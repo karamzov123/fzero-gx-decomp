@@ -2272,11 +2272,14 @@ typedef struct {
 static inline void fn_1_7ACDC_find_map(MapList *maps) {
     s32 off;
     s32 i;
+    const u8 *name;
+    struct MapEntry *entries;
     for (i = 0, off = 0; i < maps->count; off += 8, i++) {
-        const u8 *name = ((struct MapEntry *)((u8 *)maps->entries + off))->name;
+        entries = maps->entries;
+        name = ((struct MapEntry *)((u8 *)entries + off))->name;
         if (name[0] == 'C' && name[3] == '_' && name[4] == 'M' &&
             name[5] == 'A' && name[6] == 'P' && name[7] == 0) {
-            s_bss_6D778 = (Obj_1_bss_6D778_At0 *)maps->entries[i].data;
+            s_bss_6D778 = (Obj_1_bss_6D778_At0 *)entries[i].data;
             return;
         }
     }
@@ -2307,7 +2310,6 @@ static inline void fn_1_7B2E8_bounds(void) {
     lbl_1_bss_6D78C[2] = radius;
 }
 
-#pragma opt_common_subs off
 #pragma opt_propagation off
 void fn_1_7ACDC(u32 course)
 {
@@ -2403,7 +2405,6 @@ void fn_1_7ACDC(u32 course)
     fn_1_9A1E8();
     lbl_1_data_1DFA4.unk_4 = 0;
 }
-#pragma opt_common_subs reset
 #pragma opt_propagation reset
 
 
