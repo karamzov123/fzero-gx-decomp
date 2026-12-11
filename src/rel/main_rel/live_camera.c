@@ -3281,10 +3281,18 @@ static inline void fn_1_10AF0_approach(Vec3 *cur, Vec3 *target, f32 t) {
     cur->y = cur->y + (f32)(t * (0.01f * (target->y - cur->y)));
     cur->z = cur->z + (f32)(t * (0.01f * (target->z - cur->z)));
 }
-/* WARNING: compiler-diff device, not original code: retail pools the case-3 shake literals of fn_1_10AF0 (7.0f, 32767.0f, 0.0, 0.5,
- * 0.875, -0.125f, 30.0f) ahead of case 0's; the function written in retail's code order creates them after. This stub (stripped by
- * the link) creates them first. */
-static void live_camera_layout_rodata_cc(f32 *f, f64 *d) { f[0] = 7.0f; f[1] = 32767.0f; d[0] = 0.0; d[1] = 0.5; d[2] = 0.875; f[2] = -0.125f; f[3] = 30.0f; }
+/* Shakes the camera when it passes close to the point at distance d. The two scratch vectors belong to the caller's frame. */
+static void fn_1_10AF0_shake(f32 d, Vec3 *tmp, Vec3 *shake) {
+    if (d < 7.0f) {
+        *tmp = live_camera_zero;
+        tmp->x = RAND_FLOAT();
+        tmp->y = RAND_FLOAT();
+        tmp->z = RAND_FLOAT();
+        *shake = *tmp;
+        lbl_8006D5F0(shake, shake, CLAMP(0.875 + -0.125f * d, 0.0, 0.5));
+        live_camera_set_shake((30.0f * (1.0f + RAND_FLOAT())), (const f32 *)(Vec3 *)shake);
+    }
+}
 
 void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
     f32 dz;
@@ -3446,15 +3454,7 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
             d += dy * dy;
             d += dz * dz;
             d = lbl_8006D0B4(d);
-            if (d < 7.0f) {
-                tmp = live_camera_zero;
-                tmp.x = RAND_FLOAT();
-                tmp.y = RAND_FLOAT();
-                tmp.z = RAND_FLOAT();
-                shake = tmp;
-                lbl_8006D5F0(&shake, &shake, CLAMP(0.875 + -0.125f * d, 0.0, 0.5));
-                live_camera_set_shake((30.0f * (1.0f + RAND_FLOAT())), (const f32 *)(Vec3 *)(&shake));
-            }
+            fn_1_10AF0_shake(d, &tmp, &shake);
         }
         break;
     case 1:
