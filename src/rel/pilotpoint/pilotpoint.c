@@ -3557,7 +3557,6 @@ void fn_14_80B4(void) {
 void fn_14_82E4(s16 arg0, s16 arg1, s16 arg2) {
     f32 x;
     s32 n;
-    struct { f32 value; } y; /* WARNING: compiler-diff device, not original code (one-field carrier, carried from main) */
     f32 t;
     s32 d;
 
@@ -3565,14 +3564,13 @@ void fn_14_82E4(s16 arg0, s16 arg1, s16 arg2) {
     n = arg2 / 60;
     fn_1_49410();
     x = 320.0f + arg0;
-    y.value = 240.0f + arg1;
-    fn_1_496FC(x, y.value);
+    fn_1_496FC(x, 240.0f + arg1);
     fn_1_494DC(0x17);
     fn_1_495C8(9);
     fn_1_4954C(5.0f);
     fn_1_4955C(0.7f, 0.7f);
     fn_1_4AE0C("%d", d = n / 10);
-    fn_1_496FC(x, y.value);
+    fn_1_496FC(x, 240.0f + arg1);
     {
         fn_14_1090_Color c = {0x00, 0x00, 0xFA, 0x00};
         fn_1_49514(&c);
@@ -3586,7 +3584,7 @@ void fn_14_82E4(s16 arg0, s16 arg1, s16 arg2) {
     fn_1_4AE0C("%d", d);
     fn_1_49410();
     x = 20.0f + x;
-    fn_1_496FC(x, y.value);
+    fn_1_496FC(x, 240.0f + arg1);
     {
         fn_14_1090_Color c = {0xFA, 0xFA, 0xFA, 0xFF};
         fn_1_49514(&c);
@@ -3596,7 +3594,7 @@ void fn_14_82E4(s16 arg0, s16 arg1, s16 arg2) {
     fn_1_4955C(0.7f, 0.7f);
     fn_1_4954C(5.0f);
     fn_1_4AE0C("%d", d = n % 10);
-    fn_1_496FC(x, y.value);
+    fn_1_496FC(x, 240.0f + arg1);
     {
         fn_14_1090_Color c = {0x00, 0x00, 0xFA, 0x00};
         fn_1_49514(&c);
