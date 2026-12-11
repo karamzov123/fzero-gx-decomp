@@ -676,7 +676,7 @@ extern const f32 lbl_1_rodata_8B38;
 extern const f32 lbl_1_rodata_8B3C;
 extern f32 lbl_1_rodata_8B40;
 extern void fn_1_1392E0(Fn1392E0Arg0 *arg0, Fn1392E0Arg1 *arg1);
-extern int fn_1_139A3C(int);
+extern int fn_1_139A3C(s16);
 extern f32 lbl_8006D188(u32);
 extern const f32 lbl_1_rodata_8B58;
 extern const f32 lbl_1_rodata_8B5C;

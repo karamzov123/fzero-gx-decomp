@@ -15044,7 +15044,9 @@
     "symbols": [
       "fn_1_13923C",
       "fn_1_1392E0",
-      "fn_1_139440"
+      "fn_1_139440",
+      "fn_1_139A3C",
+      "fn_1_139AEC"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -15057,26 +15059,8 @@
     ],
     "pool": {
       "@6": "lbl_1_rodata_8600",
-      "@20": "lbl_1_rodata_8608"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp/fn_1_139A3C.c",
-    "symbols": [
-      "fn_1_139A3C",
-      "fn_1_139AEC"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/main_rel/sel_static_disp.c",
-    "pool": {
-      "@41": "lbl_1_rodata_8BB0",
-      "@43": "lbl_1_rodata_8600"
+      "@20": "lbl_1_rodata_8608",
+      "@143": "lbl_1_rodata_8BB0"
     }
   },
   {
