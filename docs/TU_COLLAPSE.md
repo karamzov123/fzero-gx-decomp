@@ -3207,11 +3207,11 @@ under GC/2.5 or swaps the copy's registers).
 
 ### `live_camera.c` builds whole and owns its data (2026-12-07)
 
-`live_camera.c` (`.text` 0xDA34..0x1304C, 37 functions) is one unit (`rel/main_rel/live_camera/fn_1_103B0.c`, GC/1.3.2) matching in GFZE01;
-the 6 units that also matched Japan/PAL stay in `live_camera_regional_2.c`. The unit defines `.rodata` 0x4E0..0x6B0 (the TU's literal pool),
+`live_camera.c` (`.text` 0xDA34..0x1304C, 37 functions) is one unit (`rel/main_rel/live_camera/fn_1_103B0.c`, GC/1.3.2) matching in GFZE01, GFZJ01 and GFZP01
+(the J and P differences are `#if VERSION` guards: the language tables and `fn_1_F3D0` of the PAL build, the Japanese strings and texture ids; the regional copies are gone). The unit defines `.rodata` 0x4E0..0x6B0 (the TU's literal pool),
 `.data` 0x43B8..0x5180 and `.bss` 0x1148..0x1800 itself: no pool map, no primer. Retired: 10 code units (8 pool-mapped), the data units
 `lbl_1_rodata_4E0`, `lbl_1_bss_17D0`, `lbl_1_bss_17F0`, `lbl_1_bss_17F8` and their 28 import records, every `.fzgxpool` primer and layout
-object of the file and its `noprologue` flags (the regional copies keep theirs). The prologue no longer includes the generated `rel/main_rel/live_camera.h` (it described the
+object of the file and its `noprologue` flags. The prologue no longer includes the generated `rel/main_rel/live_camera.h` (it described the
 TU's own objects from outside, with a stale `lbl_1_bss_17D0` layout); it keeps that header's types and the externs of other TUs' objects.
 
 What decided it:
