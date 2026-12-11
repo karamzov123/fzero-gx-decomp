@@ -3142,7 +3142,7 @@ void fn_1_136CC4(u32 arg0, u32 arg1, u32 arg2, s16 arg3) {
 extern void* fn_1_12F118(void);
 extern void* fn_1_36AD0(void);
 extern void fn_1_1373B0(int index, void* value0, void* value1, void* value2, s16 selector);
-extern void fn_1_137364(int index, void* value0, void* value1, void* value2, s16 selector);
+extern void fn_1_137364(int index, u8* value0, u8* value1, u8* value2, s16 selector);
 
 // Selects the display data source and emits either its configured value or the fallback value.
 void fn_1_137288(int index, void* value0, void* value1, void* value2, s16 selector) {
@@ -3191,8 +3191,11 @@ extern void OSReport(const char* format, ...);
 extern void fn_80008BA8(void*, void*, s32);
 extern void fn_1_46B4(u32 arg0, void* arg1, u8* arg2, s32 arg3);
 
+// The table path takes the same selector as the custom path, but does not use it.
 // Writes the indexed three-byte value, or the fallback value when the index is out of range.
-void fn_1_137364(s16 arg0, u8* arg1, u8* arg2, u8* arg3) {
+void fn_1_137364(int index, u8* arg1, u8* arg2, u8* arg3, s16 selector) {
+    s16 arg0 = index;
+
     if (arg0 < 0x29) {
         u32* values = (u32*)&lbl_1_data_416B8;
 

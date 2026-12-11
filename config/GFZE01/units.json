@@ -15058,20 +15058,7 @@
     "module": "main_rel",
     "source": "rel/main_rel/sel_static_disp/fn_1_137288.c",
     "symbols": [
-      "fn_1_137288"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/main_rel/sel_static_disp.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp/fn_1_137364.c",
-    "symbols": [
+      "fn_1_137288",
       "fn_1_137364"
     ],
     "status": "matching",

@@ -192,10 +192,7 @@ rel/main_rel/custom_memcard_b.c:
 	.bss        start:0x0008E3C8 end:0x0008E3D0 align:8
 
 rel/main_rel/sel_static_disp/fn_1_137288.c:
-	.text       start:0x00137288 end:0x00137364
-
-rel/main_rel/sel_static_disp/fn_1_137364.c:
-	.text       start:0x00137364 end:0x001373B0
+	.text       start:0x00137288 end:0x001373B0
 
 rel/main_rel/sel_static_disp/fn_1_13A848.c:
 	.text       start:0x0013A848 end:0x0013A9B8 align:4
