@@ -5137,5 +5137,40 @@
     "regional_split": [
       "\t.text       start:0x00139A3C end:0x00139D60 align:4"
     ]
+  },
+  {
+    "module": "main",
+    "source": "dol/trk/msghndlr.c",
+    "symbols": [
+      "fn_8008A5AC",
+      "fn_8008A5B4",
+      "fn_8008A5BC",
+      "fn_8008A614",
+      "fn_8008A66C",
+      "fn_8008A6E4",
+      "fn_8008A748",
+      "fn_8008A754",
+      "fn_8008A764"
+    ],
+    "status": "matching",
+    "matching_for": [
+      "GFZP01"
+    ],
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on",
+      "-sdata",
+      "0",
+      "-sdata2",
+      "0",
+      "-str",
+      "reuse,readonly"
+    ],
+    "collapsed": true,
+    "regional_split": [
+      "\t.text       start:0x8008A5AC end:0x8008A80C align:4",
+      "\t.bss        start:0x801A50B0 end:0x801A50B8 align:8"
+    ]
   }
 ]

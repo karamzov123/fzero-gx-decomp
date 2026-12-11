@@ -95,9 +95,8 @@ dol/fn_8008596C.c:
 	.sdata2     start:0x801A7508 end:0x801A7598 align:8
 
 dol/trk/support.c:
-	.text       start:0x8008A5AC end:0x8008AF40 align:4
+	.text       start:0x8008A80C end:0x8008AF40 align:4
 	.rodata     start:0x80095A78 end:0x80095B20 align:4
-	.bss        start:0x801A50B0 end:0x801A50B8 align:8
 
 dol/odemuexi2/DebuggerDriver.c:
 	.text       start:0x8008F454 end:0x8008FED4 align:4
@@ -996,8 +995,10 @@ dol/adx/adx_tlk.c:
 	.bss        start:0x8017E568 end:0x8017E5A8 align:8
 
 dol/trk/msghndlr.c:
-	.text       start:0x8008983C end:0x8008A5AC align:4
+	.text       start:0x8008983C end:0x8008A80C align:4
+	.rodata     start:0x80095890 end:0x80095A78 align:4
 	.data       start:0x8015B830 end:0x8015B868 align:16
+	.bss        start:0x801A50B0 end:0x801A50B8 align:8
 
 dol/adx/lsc_err.c:
 	.text       start:0x800565FC end:0x800566F0 align:4
@@ -1255,15 +1256,6 @@ dol/data/lbl_8008FFE0.c:
 
 
 
-
-dol/data/lbl_80095890.c:
-	.rodata     start:0x80095890 end:0x800958F0 align:16
-
-dol/data/lbl_800958F0.c:
-	.rodata     start:0x800958F0 end:0x80095910 align:16
-
-dol/data/lbl_80095910.c:
-	.rodata     start:0x80095910 end:0x80095A78 align:16
 
 
 dol/gTRKInterruptVectorTable.c:

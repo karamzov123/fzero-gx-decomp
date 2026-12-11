@@ -4093,45 +4093,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_80095890.c",
-    "symbols": [
-      "lbl_80095890",
-      "lbl_800958C4"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_800958F0.c",
-    "symbols": [
-      "lbl_800958F0"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_80095910.c",
-    "symbols": [
-      "lbl_80095910",
-      "lbl_80095A6C",
-      "lbl_80095A74"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/lbl_80095EC0.c",
     "symbols": [
       "lbl_80095EC0"
@@ -7237,7 +7198,16 @@
       "fn_80089C5C",
       "fn_80089EEC",
       "fn_8008A1CC",
-      "fn_8008A3C0"
+      "fn_8008A3C0",
+      "fn_8008A5AC",
+      "fn_8008A5B4",
+      "fn_8008A5BC",
+      "fn_8008A614",
+      "fn_8008A66C",
+      "fn_8008A6E4",
+      "fn_8008A748",
+      "fn_8008A754",
+      "fn_8008A764"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -7252,10 +7222,7 @@
       "-str",
       "reuse,readonly"
     ],
-    "collapsed": true,
-    "pool": {
-      "...rodata.0": "lbl_80095890"
-    }
+    "collapsed": true
   },
   {
     "module": "main",
@@ -7294,21 +7261,11 @@
     "module": "main",
     "source": "dol/trk/support.c",
     "symbols": [
-      "fn_8008A5AC",
-      "fn_8008A5B4",
-      "fn_8008A5BC",
-      "fn_8008A614",
-      "fn_8008A66C",
-      "fn_8008A6E4",
-      "fn_8008A748",
-      "fn_8008A754",
-      "fn_8008A764",
       "fn_8008A80C",
       "fn_8008A91C",
       "fn_8008AA04",
       "fn_8008AB20",
-      "fn_8008AD00",
-      "lbl_801A50B0"
+      "fn_8008AD00"
     ],
     "status": "matching",
     "split_resize_for": {
@@ -7319,6 +7276,8 @@
       }
     },
     "extra_cflags": [
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
       "on",
       "-inline",

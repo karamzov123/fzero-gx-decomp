@@ -3802,3 +3802,25 @@ single-precision coefficients and 32 floats of zeroed space. The initializer
 uses nine significant decimal digits and preserves negative zero. The
 initialization loop moves the coefficients to a 32-byte boundary in place.
 Retail objdiff matches .text, .rodata, .data and .bss in full.
+
+### MetroTRK message handlers and file support (2026-12-11)
+
+The earlier memory-handler mismatch is resolved. Both handlers read a
+one-byte options field into a u32 local. That restores the address, count,
+options load order. Inlining the shared TRKSendACK path lets the result
+reuse the string base register at its last use.
+
+In USA and Japan, msghndlr.c now ends after fn_8008A764. Its 17 functions
+own the trace strings (USA 0x80095890..0x80095A78) and the connection
+flag. The linker discards TRKDoFlushCache. Its surviving trace establishes
+the string and its position, but its original return value is unknown.
+PAL retains its nine previously matched tail functions and reads the two
+dump strings from the regional retail pool. The other eight PAL functions
+remain outside this unit.
+
+The five support.c functions start at fn_8008A80C and own the next string
+pool. Direct trace literals and a receive loop preserve the request code
+without the loop-invariant optimization pragma. MWCC instruction bytes
+match all 22 USA and Japan functions and all 14 PAL functions. Raw objdiff
+still distinguishes local string relocations and trailing string padding.
+All 48 linked hashes match.
