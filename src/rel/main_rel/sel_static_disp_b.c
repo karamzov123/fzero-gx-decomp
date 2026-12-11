@@ -3175,17 +3175,11 @@ static inline BOOL fn_1_146550_isC(s32 mode) {
     return r;
 }
 
-/* WARNING: compiler-diff device, not original code (carried from main) */
-#pragma opt_lifetimes off
-
 void fn_1_146550(s32 mode, const fn_1_146550_Row *row) {
     FontDrawPacket packet;
     FontDrawPacket sub;
     s32 j;
-    s32 x;
     s32 n;
-    s32 dx;
-    s32 dx2;
     s32 i;
 
     packet = row->packet[0];
@@ -3205,13 +3199,11 @@ void fn_1_146550(s32 mode, const fn_1_146550_Row *row) {
     fn_1_4F734(&packet);
 
     packet = row->packet[0];
-    n = row->unk_70;
-    x = row->unk_68;
     packet.image = 0x9709;
     packet.y = row->unk_64;
     packet.z = 50.0f;
-    for (i = 0, dx = 0; i < 3; i++, dx += 20) {
-        packet.x = (50 + x + dx + n);
+    for (i = 0; i < 3; i++) {
+        packet.x = (50 + row->unk_68 + i * 20 + row->unk_70);
         fn_1_4F734(&packet);
     }
 
@@ -3230,19 +3222,16 @@ void fn_1_146550(s32 mode, const fn_1_146550_Row *row) {
         }
     }
 
-    x = row->unk_74;
-    for (n = 0, dx2 = 270; n < 5; n++, dx2 += 20) {
-        packet.x = (x + dx2);
+    for (n = 0; n < 5; n++) {
+        packet.x = (row->unk_74 + (270 + n * 20));
         fn_1_4F734(&packet);
     }
-    x = row->unk_74;
-    for (n = 0, dx2 = 390; n < 5; n++, dx2 += 20) {
-        packet.x = (x + dx2);
+    for (n = 0; n < 5; n++) {
+        packet.x = (row->unk_74 + (390 + n * 20));
         fn_1_4F734(&packet);
     }
-    x = row->unk_74;
-    for (n = 0, dx2 = 510; n < 4; n++, dx2 += 20) {
-        packet.x = (x + dx2);
+    for (n = 0; n < 4; n++) {
+        packet.x = (row->unk_74 + (510 + n * 20));
         fn_1_4F734(&packet);
     }
 
@@ -3267,7 +3256,6 @@ void fn_1_146550(s32 mode, const fn_1_146550_Row *row) {
     packet.z = 50.0f;
     fn_1_4F734(&packet);
 }
-#pragma opt_lifetimes reset
 /* fzgx:end fn_1_146550 */
 
 /* fzgx:begin fn_1_146B5C */
