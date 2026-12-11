@@ -104,3 +104,5 @@ bg_win_c_layout_rodata_DE54  # bg_win_c.c, WARNING: compiler-diff device. Layout
 bg_win_c_layout_rodata_DEC8  # bg_win_c.c, WARNING: compiler-diff device. Layout stub placing 15.0f/300.0f at 0xDEC8 and "%02d<%02d=%03d" at .data 0x4C9A0. Retail has no copy
 fn_1_9AF80_restart  # background.c, inlined two times in fn_1_9AF80
 background_layout_rodata_4264  # background.c, WARNING: compiler-diff device. Layout stub holding .rodata 0x4264..0x4280 (aggregate templates of a stripped function). Retail has no copy
+ghost_probe_7E9E8  # ghost.c, WARNING: compiler-diff device. Stands in for a stripped function that first used lbl_1_bss_7E9E8 (.bss first-use order); retail has no copy
+ghost_debug_strings  # ghost.c, WARNING: compiler-diff device. Keeps the .data strings of stripped printing functions; retail has no copy
