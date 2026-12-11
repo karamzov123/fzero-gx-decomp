@@ -3625,13 +3625,8 @@ void fn_10_E45C(void) {
 
 #define COLOR(c,o) packet.color.c = (u8)(P(o) + (f32)(P(o) * WAVE()))
 
-/* WARNING: compiler-diff device, not original code (carried from main's fn_10_E600 block).
- * Pool 0x120..0x124: two zero words that no code reads. They stand for constants of a function the linker
- * stripped, or a table that nothing reads. */
-#pragma section code_type ".fzgxpool"
-static const u32 fzgx_pool_table_120[2] = {0x00000000, 0x00000000};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fzgx_pool_keep_120(void) { const u32 *volatile cp; cp = fzgx_pool_table_120; }  /* fzgx-allow: S2 pool primer sink */
-#pragma section code_type ".text"
+/* Unknown retail object: .rodata 0x120..0x128, two zero words of a function the link stripped. No surviving reader. */
+static const u32 unknown_retail_rodata_120[2] = {0x00000000, 0x00000000};
 void fn_10_E600(void) {
     u8 *item;
     s32 selected;
@@ -3839,12 +3834,8 @@ __declspec(section ".fzgxpool") static void fzgx_pool_prime_1D4(void) {
     s = 0.07f;
 }
 #pragma section code_type ".text"
-/* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
- * Pool 0x1D8..0x210: constants of a function the linker stripped. No retail code reads them. */
-#pragma section code_type ".fzgxpool"
-static const u32 fzgx_pool_table_1D8[15] = {0x00170018, 0x0019001A, 0x001B001C, 0x001D001E, 0x001F0021, 0x00220000, 0x00FF0000, 0xFFFFFF00, 0x00FF0000, 0xFFFFFF00, 0x00FF0000, 0xFFFFFF00, 0x00FF0000, 0xFFFFFF00, 0x00FF0000};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fzgx_pool_keep_1D8(void) { const u32 *volatile cp; cp = fzgx_pool_table_1D8; }  /* fzgx-allow: S2 pool primer sink */
-#pragma section code_type ".text"
+/* Unknown retail object: .rodata 0x1D8..0x214, initializers of a function the link stripped. No surviving reader. */
+static const u32 unknown_retail_rodata_1D8[15] = {0x00170018, 0x0019001A, 0x001B001C, 0x001D001E, 0x001F0021, 0x00220000, 0x00FF0000, 0xFFFFFF00, 0x00FF0000, 0xFFFFFF00, 0x00FF0000, 0xFFFFFF00, 0x00FF0000, 0xFFFFFF00, 0x00FF0000};
 /* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
  * Pool 0x214..0x228: constants of a function the linker stripped. No retail code reads them. fn_10_10168 later reads 160 and 130 from here. */
 #pragma section code_type ".fzgxpool"
@@ -9085,12 +9076,8 @@ s32 fn_10_1E6F4(s32 arg0, Obj *arg1) {
 /* fzgx:end fn_10_1E6F4 */
 
 /* fzgx:begin fn_10_1E9CC */
-/* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
- * Pool 0x111C..0x11AC: constants of a function the linker stripped. No retail code reads them. */
-#pragma section code_type ".fzgxpool"
-static const u32 fzgx_pool_table_111C[37] = {0x00000000, 0x606060FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0x43A20000, 0x43EC8000, 0x439B8000, 0x43990000, 0x439C0000, 0x43CE0000, 0x43D10000, 0x43988000, 0x43C58000, 0x43C90000};  /* fzgx-allow: A1 retail pool bytes */
-__declspec(section ".fzgxpool") static void fzgx_pool_keep_111C(void) { const u32 *volatile cp; cp = fzgx_pool_table_111C; }  /* fzgx-allow: S2 pool primer sink */
-#pragma section code_type ".text"
+/* Unknown retail object: .rodata 0x111C..0x11B0, initializers of a function the link stripped. No surviving reader. */
+static const u32 unknown_retail_rodata_111C[37] = {0x00000000, 0x606060FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0x43A20000, 0x43EC8000, 0x439B8000, 0x43990000, 0x439C0000, 0x43CE0000, 0x43D10000, 0x43988000, 0x43C58000, 0x43C90000};
 
 #define FZ_CLAMP01(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
 
