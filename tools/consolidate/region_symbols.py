@@ -153,7 +153,7 @@ def sext(v, bits):
     return v - (1 << bits) if v >> (bits - 1) else v
 
 
-def name_pairs(urel, rrel, text, blocks_by_sec):
+def name_pairs(urel, rrel, text, blocks_by_sec, skip=()):
     """{(usa_section, usa_addr): (region_section, region_addr)} for the same-module targets the
     ranges point at, read from relocations and plain branches at corresponding sites.
 
@@ -172,6 +172,8 @@ def name_pairs(urel, rrel, text, blocks_by_sec):
         lo, hi, dt = text
         ufull, rfull = urel.full[1], rrel.full[1]
         for s in range(lo, hi, 4):
+            if any(a <= s < b for a, b in skip):
+                continue
             r = s + dt
             ur = [(o, ufull[o]) for o in range(s, s + 4) if o in ufull]
             rr = [(o, rfull[o]) for o in range(r, r + 4) if o in rfull]
@@ -235,6 +237,7 @@ def main():
     ap.add_argument('--module', default='main_rel')
     ap.add_argument('--range', action='append', required=True, help='SECTION:LO-HI (USA hex addresses)')
     ap.add_argument('--text', help='LO-HI of the unit\'s USA .text: also name what its code and tables point at')
+    ap.add_argument('--skip-text', action='append', default=[], help='LO-HI of USA .text whose code differs in the region: its sites are not paired')
     ap.add_argument('--apply', action='store_true')
     a = ap.parse_args()
     cfgdir = lambda v: pathlib.Path('config', v) / ('' if a.module == 'main' else a.module)
@@ -284,7 +287,8 @@ def main():
         if len(deltas) != 1:
             print(f'the unit\'s .text does not move by one delta: {sorted(deltas)}')
             return 1
-        pairs, clash = name_pairs(urel, rrel, (tlo, thi, deltas.pop()), blocks_by_sec)
+        pairs, clash = name_pairs(urel, rrel, (tlo, thi, deltas.pop()), blocks_by_sec,
+                                   [tuple(int(x, 16) for x in k.split('-')) for k in a.skip_text])
         ops, stats = plan_names(pairs, uents, rents, rlines)
         print(f'{a.version} names: {len(pairs)} targets, {clash} paired twice differently, {stats}')
         bad = bad or clash or stats['conflict']
