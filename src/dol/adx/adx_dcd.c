@@ -444,8 +444,8 @@ void fn_80046D94(s32 arg0, s32 arg1, short *arg2, short *arg3) {
 }
 
 /* --- dol/fn_80046F7C.c --- */
-extern u32 lbl_8017B028[3];
+s32 lbl_8017B028;
 
 void fn_80046F7C(u32 value) {
-    lbl_8017B028[0] = value;
+    lbl_8017B028 = value;
 }

@@ -224,7 +224,7 @@ typedef struct Fn80056C64_Lsc950Entry {
     u8 pad[0x237];
 } Fn80056C64_Lsc950Entry;
 
-extern Fn80056C64_Lsc950Entry lbl_80188A8C[16];
+extern Fn80056C64_Lsc950Entry lsc_obj[16];
 
 void fn_80056C64(void) {
     u8 local[16];
@@ -233,8 +233,8 @@ void fn_80056C64(void) {
     fn_80056710(local);
     i = 0;
     do {
-        if (lbl_80188A8C[i].flag == 1) {
-            fn_80057494(&lbl_80188A8C[i]);
+        if (lsc_obj[i].flag == 1) {
+            fn_80057494(&lsc_obj[i]);
         }
         i++;
     } while (i < 0x10);
@@ -562,8 +562,8 @@ static inline Fn800571EC_Entry *fn_800571EC_FindFree(void) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        if (((Fn800571EC_Entry *)lbl_80188A8C)[i].unk_0 == 0) {
-            entry = &((Fn800571EC_Entry *)lbl_80188A8C)[i];
+        if (((Fn800571EC_Entry *)lsc_obj)[i].unk_0 == 0) {
+            entry = &((Fn800571EC_Entry *)lsc_obj)[i];
             break;
         }
     }

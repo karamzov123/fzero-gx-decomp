@@ -91,11 +91,11 @@ int fwide(FILE *file, int mode);
 
 /* --- dol/fn_8008596C.c --- */
 /* MSL __float_nan / __float_huge */
-extern unsigned long lbl_801A6648[];
-extern unsigned long lbl_801A664C[];
+extern unsigned long __float_nan[];
+extern unsigned long __float_huge[];
 
-#define NAN (*(float *)lbl_801A6648)
-#define INFINITY (*(float *)lbl_801A664C)
+#define NAN (*(float *)__float_nan)
+#define INFINITY (*(float *)__float_huge)
 
 static const double one = 1.00000000000000000000e+00;
 static const double pi = 3.14159265358979311600e+00;

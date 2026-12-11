@@ -36,8 +36,8 @@ typedef struct LSCObject {
     LSCStreamInfo stream_info[16];
 } LSCObject;
 
-extern u32 lbl_80188A88[];
-extern LSCObject lbl_80188A8C[16];
+static u32 lsc_init_cnt;
+LSCObject lsc_obj[16];
 /* read through a volatile lvalue so the access is not optimised away */
 const char *const volatile lbl_800922C0 = "\nLSC/GC Ver.2.11 Build:May  9 2003 17:09:53\n";
 extern s32 lbl_8018AE10[];
@@ -68,15 +68,15 @@ void fn_80057378(void) {
     int i;
 
     fn_80056710(local);
-    if (--lbl_80188A88[0] == 0) {
+    if (--lsc_init_cnt == 0) {
         i = 0;
         do {
-            if (lbl_80188A8C[i].used == 1) {
-                fn_80057114(&lbl_80188A8C[i]);
+            if (lsc_obj[i].used == 1) {
+                fn_80057114(&lsc_obj[i]);
             }
             i++;
         } while (i < 0x10);
-        memset(lbl_80188A8C, 0, 0x2380);
+        memset(lsc_obj, 0, 0x2380);
         fn_800566BC(0, 0);
     }
     fn_800566F0(local);
@@ -88,11 +88,11 @@ void fn_8005741C(void) {
 
     (void)lbl_800922C0;
     fn_80056710((u32 *)&loc_8);
-    if ((s32)lbl_80188A88[0] == 0) {
-        memset(&lbl_80188A8C, 0, 0x2380);
+    if ((s32)lsc_init_cnt == 0) {
+        memset(lsc_obj, 0, 0x2380);
         fn_800566BC(0, 0);
     }
-    value = lbl_80188A88[0];
-    lbl_80188A88[0] = value + 1;
-    fn_800566F0((u32 *)&loc_8, value, lbl_80188A88);
+    value = lsc_init_cnt;
+    lsc_init_cnt = value + 1;
+    fn_800566F0((u32 *)&loc_8, value, &lsc_init_cnt);
 }

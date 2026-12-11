@@ -10,11 +10,11 @@ extern void fn_8005FBDC(u8 value);
 void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index);
 void fn_80062360(u32 slot, u32 sel);
 /* MSL __float_nan / __float_huge */
-extern unsigned long lbl_801A6648[];
-extern unsigned long lbl_801A664C[];
+extern unsigned long __float_nan[];
+extern unsigned long __float_huge[];
 
-#define NAN (*(float *)lbl_801A6648)
-#define INFINITY (*(float *)lbl_801A664C)
+#define NAN (*(float *)__float_nan)
+#define INFINITY (*(float *)__float_huge)
 static inline double sqrt(double x) {
     if (x > 0.0) {
         double guess = PPC_FRSQRTE(x);

@@ -260,7 +260,18 @@ typedef struct {
     void *self;
 } Fn80057B9CEntry;
 
-extern u8 lbl_801322D0[48];
+static SJInterface sjmem_vtbl = {
+    {0, 0, 0},
+    (void (*)(SJ *))fn_80057B5C,
+    (const void *(*)(SJ *))fn_80057B54,
+    (void (*)(SJ *))fn_80057B34,
+    (void (*)(SJ *, int, int, SJCK *))fn_800579F0,
+    (void (*)(SJ *, int, SJCK *))fn_8005782C,
+    (void (*)(SJ *, int, SJCK *))fn_8005795C,
+    (int (*)(SJ *, int))fn_80057AD8,
+    (int (*)(SJ *, int, int, int *))fn_80057774,
+    (void (*)(SJ *, SJErrorCallback, void *))fn_80057B48,
+};
 const u8 lbl_800922E0[16] = {
     0xDDU, 0x9EU, 0xEEU, 0x41U, 0x16U, 0x79U, 0x11U, 0xD2U,
     0x93U, 0x6CU, 0x00U, 0x60U, 0x08U, 0x94U, 0x48U, 0xBCU,
@@ -281,7 +292,7 @@ Fn80057B9CEntry *fn_80057B9C(void *arg0, void *arg1) {
     }
     entry = &((Fn80057B9CEntry *)lbl_8018AE1C)[count];
     entry->active = 1;
-    entry->vtable = lbl_801322D0;
+    entry->vtable = &sjmem_vtbl;
     entry->arg0 = arg0;
     entry->arg1 = arg1;
     entry->type = (u8 *)lbl_800922E0;
@@ -309,10 +320,9 @@ u32 fn_80057D0C(u32 arg0, u32 arg1) {
 }
 
 extern u32 fn_80058A20(const void *);
-extern u32 lbl_800922F0[];
 
 void fn_80057D60(void) {
-    fn_80058A20(lbl_800922F0);
+    fn_80058A20("SJMEM Error");
 }
 
 u8 lbl_8018AE1C[1156];

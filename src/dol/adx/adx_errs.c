@@ -148,8 +148,6 @@ extern f64 fn_80087E80(f32);
 void fn_80046D94(s32 arg0, s32 arg1, short *arg2, short *arg3);
 
 /* --- dol/fn_80046F7C.c --- */
-extern u32 lbl_8017B028[3];
-
 void fn_80046F7C(u32 value);
 
 /* --- dol/fn_80046F88.c --- */
@@ -157,7 +155,11 @@ void fn_80046F7C(u32 value);
 
 extern unsigned long strlen(const char *string);
 extern char *strncat(char *destination, const char *source, unsigned long size);
-signed char lbl_8017B038[288];
+typedef void (*AdxErrCallback)(void *, char *);
+static AdxErrCallback adxerr_func = 0;
+static void *adxerr_obj = 0;
+static signed char adxerr_tmp[32];
+static char adxerr_msg[256];
 
 static inline void adxerr_itoa(int value, signed char* string, int length)
 {
@@ -174,13 +176,13 @@ static inline void adxerr_itoa(int value, signed char* string, int length)
         }
     }
 
-    l = strlen((const char*)lbl_8017B038);
+    l = strlen((const char*)adxerr_tmp);
     n = length - 1;
     if (l < n) {
         n = l;
     }
     for (i = 0; i < n; i++) {
-        string[i] = lbl_8017B038[n - 1 - i];
+        string[i] = adxerr_tmp[n - 1 - i];
     }
     string[i] = '\0';
 }
@@ -194,65 +196,43 @@ void fn_80046F88(int value1, int value2, signed char* string, int length)
 }
 
 /* --- dol/adx/adx_errs.c --- */
-typedef void (*AdxErrCallback)(u32, void *);
 
-struct AdxErrState {
-    u32 unk_0;
-    u32 unk_4;
-    u8 unk_8[32];
-    u8 unk_28[256];
-};
-
-extern struct AdxErrState lbl_8017B030[];
-extern u32 lbl_8017B034[];
 extern u32 SVM_CallErr(u32, ...);
 extern void strncpy(void *, void *, int);
 extern u32 fn_80058EF4(u32, u32);
 extern u32 memset(u32, u32, u32);
 
 void fn_80047464(u32 arg0, u32 arg1) {
-    struct AdxErrState *p_lbl_8017B030;
-    p_lbl_8017B030 = (struct AdxErrState *)&lbl_8017B030;
-    strncpy(&p_lbl_8017B030->unk_28, (void *)arg0, 255);
-    strncat((char *)&p_lbl_8017B030->unk_28, (const char *)arg1, 255);
-    if (p_lbl_8017B030->unk_0 != 0) {
-        ((AdxErrCallback)p_lbl_8017B030->unk_0)(
-            p_lbl_8017B030->unk_4,
-            ((u8 *)p_lbl_8017B030 + 40));
+    strncpy(adxerr_msg, (void *)arg0, 255);
+    strncat(adxerr_msg, (const char *)arg1, 255);
+    if (adxerr_func != 0) {
+        adxerr_func(adxerr_obj, adxerr_msg);
     }
-    SVM_CallErr((u32)((u8 *)p_lbl_8017B030 + 40));
+    SVM_CallErr((u32)adxerr_msg);
 }
 
 void fn_800474E4(u32 arg0) {
-    struct AdxErrState *p_lbl_8017B030;
-    p_lbl_8017B030 = (struct AdxErrState *)&lbl_8017B030;
-    strncpy(p_lbl_8017B030->unk_28, (void *)arg0, 255);
-    if (p_lbl_8017B030->unk_0 != 0) {
-        ((AdxErrCallback)p_lbl_8017B030->unk_0)(
-            p_lbl_8017B030->unk_4,
-            &p_lbl_8017B030->unk_28[0]);
+    strncpy(adxerr_msg, (void *)arg0, 255);
+    if (adxerr_func != 0) {
+        adxerr_func(adxerr_obj, adxerr_msg);
     }
-    SVM_CallErr((u32)((u8 *)p_lbl_8017B030 + 40));
+    SVM_CallErr((u32)adxerr_msg);
 }
 
 void fn_80047548(u32 arg0, u32 arg1) {
-    ((u32 *)&lbl_8017B030)[0] = arg0;
-    lbl_8017B034[0] = arg1;
+    adxerr_func = (AdxErrCallback)arg0;
+    adxerr_obj = (void *)arg1;
     fn_80058EF4(arg0, arg1);
 }
 
 void fn_80047578(void) {
-    struct AdxErrState *p_lbl_8017B030;
-    p_lbl_8017B030 = (struct AdxErrState *)&lbl_8017B030;
-    memset((u32)((u8 *)p_lbl_8017B030 + 40), 0, 256);
-    p_lbl_8017B030->unk_0 = 0;
-    p_lbl_8017B030->unk_4 = 0;
+    memset((u32)adxerr_msg, 0, 256);
+    adxerr_func = 0;
+    adxerr_obj = 0;
 }
 
 void fn_800475C0(void) {
-    struct AdxErrState *p_lbl_8017B030;
-    p_lbl_8017B030 = (struct AdxErrState *)&lbl_8017B030;
-    memset((u32)((u8 *)(u32)p_lbl_8017B030 + 40), 0, 256);
-    p_lbl_8017B030->unk_0 = 0;
-    p_lbl_8017B030->unk_4 = 0;
+    memset((u32)adxerr_msg, 0, 256);
+    adxerr_func = 0;
+    adxerr_obj = 0;
 }

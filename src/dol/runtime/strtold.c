@@ -67,21 +67,21 @@ enum hex_scan_states {
     hex_exp_digit_loop = 0x0100
 };
 
-extern f64 lbl_801A6650[];
-extern f64 lbl_801A6658[];
-extern u32 lbl_801A6DE0[2];
+extern f64 __double_min[];
+extern f64 __double_max[];
+#include "msl/errno.h"
 extern int __StringRead(void *, int, int);
 
 extern double exp(double);
-extern int lbl_801A664C[];
+extern int __float_huge[];
 extern f64 fn_8007B338(const decimal *);
 extern struct lconv lbl_8015B400;
 extern unsigned char __ctype_map[];
 extern unsigned char __upper_map[];
-extern unsigned long lbl_801A6648[];
-extern unsigned long lbl_801A6660[];
-extern unsigned long lbl_801A6668[];
-extern unsigned long lbl_801A6670[];
+extern unsigned long __float_nan[];
+extern unsigned long __double_huge[];
+extern unsigned long __extended_min[];
+extern unsigned long __extended_max[];
 
 long double fn_80083F10(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
                         int *chars_scanned, int *overflow);
@@ -155,9 +155,9 @@ long double fn_80083F10(int max_width, int (*ReadProc)(void *, int, int), void *
             }
             if ((i == 3) || (i == 8)) {
                 if (sig_negative) {
-                    result = -(*(f32 *)lbl_801A664C);
+                    result = -(*(f32 *)__float_huge);
                 } else {
-                    result = (*(f32 *)lbl_801A664C);
+                    result = (*(f32 *)__float_huge);
                 }
                 *chars_scanned = spaces + i + sign_detected;
                 return result;
@@ -189,9 +189,9 @@ long double fn_80083F10(int max_width, int (*ReadProc)(void *, int, int), void *
                 }
                 nan_arg[j] = '\0';
                 if (sig_negative) {
-                    result = -(*(float *)lbl_801A6648);
+                    result = -(*(float *)__float_nan);
                 } else {
-                    result = (*(float *)lbl_801A6648);
+                    result = (*(float *)__float_nan);
                 }
                 *chars_scanned = spaces + i + j + sign_detected;
                 return result;
@@ -467,16 +467,16 @@ long double fn_80083F10(int max_width, int (*ReadProc)(void *, int, int), void *
             if (exp_negative) {
                 return 0.0;
             } else {
-                return sig_negative ? -(*(double *)lbl_801A6660) : (*(double *)lbl_801A6660);
+                return sig_negative ? -(*(double *)__double_huge) : (*(double *)__double_huge);
             }
         }
         d.exp = exp_value;
         result = fn_8007B338(&d);
-        if (result != 0.0 && result < (*(double *)lbl_801A6668)) {
+        if (result != 0.0 && result < (*(double *)__extended_min)) {
             *overflow = 1;
-        } else if (result > (*(double *)lbl_801A6670)) {
+        } else if (result > (*(double *)__extended_max)) {
             *overflow = 1;
-            result = (*(double *)lbl_801A6660);
+            result = (*(double *)__double_huge);
         }
         if (sig_negative && (scan_state & (leading_sig_zeroes | int_digit_loop | frac_digit_loop |
                                            leading_exp_zeroes | exp_digit_loop | finished))) {
@@ -497,12 +497,12 @@ long double fn_80083F10(int max_width, int (*ReadProc)(void *, int, int), void *
             *(short *)&result &= 0x000f;
             *(short *)(&result) |= ((exponent + 1023) << 4);
             *chars_scanned = spaces + sign_detected + NibbleIndex + 1 + exp_digits;
-            if (result != 0.0 && result < (*(double *)lbl_801A6668)) {
+            if (result != 0.0 && result < (*(double *)__extended_min)) {
                 *overflow = 1;
                 result = 0.0;
-            } else if (result > (*(double *)lbl_801A6670)) {
+            } else if (result > (*(double *)__extended_max)) {
                 *overflow = 1;
-                result = (*(double *)lbl_801A6660);
+                result = (*(double *)__double_huge);
             }
             if (sig_negative) {
                 *(short *)(&result) |= 0x8000;
@@ -527,8 +527,8 @@ void fn_80083E84(u32 arg0) {
     loc_10.a[1] = 0;
     value = fn_80083F10((0x80000000 - 1), __StringRead, &loc_10, &loc_8, &loc_C);
     abs_value = __fabs(value);
-    if (loc_C != 0 || (value != 0.0 && (abs_value < lbl_801A6650[0] || abs_value > lbl_801A6658[0]))) {
-        lbl_801A6DE0[0] = 34;
+    if (loc_C != 0 || (value != 0.0 && (abs_value < __double_min[0] || abs_value > __double_max[0]))) {
+        errno = ERANGE;
     }
 }
 

@@ -20,7 +20,7 @@ typedef struct SJCK {
 
 int strncmp(const char *lhs, const char *rhs, unsigned long count);
 
-extern int lbl_80132330[0x70];
+extern int sj_hex_value[0x70];
 
 static inline int sj_hexstr_to_val(const unsigned char *text, const int *table) {
     int value;

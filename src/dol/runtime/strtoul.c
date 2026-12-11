@@ -23,7 +23,7 @@ enum ScanState {
 
 extern unsigned char __ctype_map[];
 extern unsigned char __upper_map[];
-extern int lbl_801A6DE0;
+#include "msl/errno.h"
 
 int __StringRead(void *context, int character, int action);
 
@@ -267,7 +267,7 @@ unsigned long strtoul(const char *str, char **end, int base) {
     }
     if (overflow) {
         value = 0xFFFFFFFFUL;
-        lbl_801A6DE0 = 34;
+        errno = ERANGE;
     } else if (negative) {
         value = (unsigned long)-(long)value;
     }
@@ -285,7 +285,7 @@ int atoi(const char *str) {
     value = __strtoul(10, 0x7FFFFFFF, __StringRead, &input, &count, &negative, &overflow);
     if (overflow || (!negative && value > 0x7FFFFFFFUL) || (negative && value > 0x80000000UL)) {
         value = negative ? 0x80000000UL : 0x7FFFFFFFUL;
-        lbl_801A6DE0 = 34;
+        errno = ERANGE;
     } else if (negative) {
         value = (unsigned long)-(long)value;
     }

@@ -1,7 +1,7 @@
 
 #include "types.h"
 
-extern int lbl_801A6DE0;
+#include "msl/errno.h"
 
 static const double ln2_hi = 6.93147180369123816490e-01;
 
@@ -47,7 +47,7 @@ double __ieee754_log(double x) {
         if (((hx & 0x7fffffff) | lx) == 0)
             return -two54 / lbl_801A6DF0;
         if (hx < 0) {
-            lbl_801A6DE0 = 33;
+            errno = EDOM;
             return (x - x) / lbl_801A6DF0;
         }
         k -= 54;
