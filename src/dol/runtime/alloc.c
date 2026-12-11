@@ -200,7 +200,7 @@ extern void __end_critical_region(s32);
 extern void *memset(void *, int, u32);
 MemPoolObj lbl_801A3380 __attribute__((aligned(8)));
 u8 lbl_801A6DD8 __attribute__((aligned(8)));
-extern const unsigned long lbl_80094EC0[];
+static const unsigned long fix_pool_sizes[] = {4, 12, 20, 36, 52, 68};
 
 void deallocate_from_fixed_pools(MemPoolObj *pool, void *ptr, unsigned long size);
 void *fn_8007A440(MemPoolObj *pool, unsigned long size);
@@ -269,7 +269,7 @@ void deallocate_from_fixed_pools(MemPoolObj *pool, void *ptr, unsigned long size
     FixSubBlock *subblock;
     FixBlock *block;
     FixStart *start;
-    while (size > lbl_80094EC0[index]) {
+    while (size > fix_pool_sizes[index]) {
         index++;
     }
     start = &pool->fixed[index];
@@ -311,7 +311,7 @@ void deallocate_from_fixed_pools(MemPoolObj *pool, void *ptr, unsigned long size
 }
 
 static inline void FixBlock_construct(FixBlock *ths, FixBlock *prev, FixBlock *next, unsigned long index, unsigned long size) {
-    unsigned long csize = lbl_80094EC0[index];
+    unsigned long csize = fix_pool_sizes[index];
     unsigned long stride = csize + 4;
     unsigned long n;
     unsigned long i;
@@ -345,26 +345,26 @@ void *fn_8007A440(MemPoolObj *pool, unsigned long size) {
     FixStart *fs;
     FixBlock *b;
     FixSubBlock *p;
-    while (size > lbl_80094EC0[i]) {
+    while (size > fix_pool_sizes[i]) {
         i++;
     }
     fs = &pool->fixed[i];
     if (fs->head == 0 || fs->head->free == 0) {
-        unsigned long n = 4076 / (lbl_80094EC0[i] + 4);
+        unsigned long n = 4076 / (fix_pool_sizes[i] + 4);
         unsigned long n_used, avail;
         unsigned long bsize;
         if (n > 256) n = 256;
         n_used = n;
         while (n >= 10) {
-            b = (FixBlock *)fn_8007A9A4(&pool->start, n * (lbl_80094EC0[i] + 4) + 20, &avail);
+            b = (FixBlock *)fn_8007A9A4(&pool->start, n * (fix_pool_sizes[i] + 4) + 20, &avail);
             if (b != 0) break;
             if (avail > 20)
-                n = (avail - 20) / (lbl_80094EC0[i] + 4);
+                n = (avail - 20) / (fix_pool_sizes[i] + 4);
             else
                 n = 0;
         }
         if (b == 0 && n < n_used) {
-            b = (FixBlock *)fn_8007AA7C(pool, n_used * (lbl_80094EC0[i] + 4) + 20);
+            b = (FixBlock *)fn_8007AA7C(pool, n_used * (fix_pool_sizes[i] + 4) + 20);
             if (b == 0) return 0;
         }
         bsize = *(unsigned long *)((unsigned char *)b - 4);

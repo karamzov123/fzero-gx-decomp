@@ -21,14 +21,12 @@ typedef struct {
     u8 vfilter[7];            /* 0x32 */
 } GXRenderModeObj;
 
-extern GXRenderModeObj lbl_8012B0E4; /* 640x480 render mode, TV mode 0x14 */
-
-/* The SDK's GXFifoObj is opaque storage. GXInit.c's static FifoObj follows gxData in .bss
- * (GXInit passes &gxData + 0x4F8 to GXSetGPFifo), so dtk had no symbol for it. */
-typedef struct {
-    u8 pad[128];
-} GXFifoObj;
-
-extern GXFifoObj FifoObj;
+/* GXFrameBuf.c's render modes */
+extern GXRenderModeObj GXNtsc480IntDf;
+extern GXRenderModeObj GXNtsc480Int;
+extern GXRenderModeObj GXNtsc480Prog;
+extern GXRenderModeObj GXMpal480IntDf;
+extern GXRenderModeObj GXPal528IntDf;
+extern GXRenderModeObj GXEurgb60Hz480IntDf;
 
 #endif

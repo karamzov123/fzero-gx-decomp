@@ -29,7 +29,7 @@ static char readOutOfRange[] __attribute__((aligned(4))) = "DVDRead(): specified
 
 void OSReport(const char *msg, ...);
 void OSPanic(const char *file, int line, const char *message, ...);
-int fn_8007ED90(int c);
+int tolower(int c);
 BOOL DVDReadAbsAsyncPrio(DVDCommandBlock *block, void *addr, s32 length, s32 offset,
                          void (*callback)(s32 result, DVDCommandBlock *block), s32 prio);
 BOOL OSDisableInterrupts(void);
@@ -59,7 +59,7 @@ void __DVDFSInit(void) {
 
 static inline BOOL isSame(const char *path, const char *string) {
     while (*string != '\0') {
-        if (fn_8007ED90(*path++) != fn_8007ED90(*string++)) {
+        if (tolower(*path++) != tolower(*string++)) {
             return (0);
         }
     }

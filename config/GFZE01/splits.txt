@@ -74,6 +74,7 @@ dol/fn_80028F50.c:
 dol/gx/GXAttr.c:
 	.text       start:0x80032370 end:0x80033D8C align:4
 	.data       start:0x8012AD40 end:0x8012AFB8 align:32
+	.sdata      start:0x801A6528 end:0x801A6538 align:8
 
 dol/adx/adx_bsps.c:
 	.text       start:0x80045FEC end:0x80046508 align:4
@@ -291,6 +292,7 @@ dol/adx/cri_cvfs.c:
 
 dol/runtime/alloc.c:
 	.text       start:0x8007A150 end:0x8007B028 align:4
+	.rodata     start:0x80094EC0 end:0x80094ED8 align:8
 	.bss        start:0x801A3380 end:0x801A33B8 align:8
 	.sbss       start:0x801A6DD8 end:0x801A6DE0 align:8
 
@@ -577,6 +579,7 @@ dol/av/mathutil_quat.c:
 
 dol/av/mathutil_vec.c:
 	.text       start:0x8006ED0C end:0x8006FCB4 align:4
+	.sdata      start:0x801A6618 end:0x801A6620 align:8
 	.sdata2     start:0x801A73F0 end:0x801A7410 align:8
 
 dol/trk/targimpl.c:
@@ -769,6 +772,7 @@ dol/gx/GXGeometry.c:
 
 dol/gx/GXFrameBuf.c:
 	.text       start:0x8003493C end:0x80035420 align:4
+	.data       start:0x8012AFB8 end:0x8012B120 align:8
 	.sdata2     start:0x801A7080 end:0x801A7088 align:8
 
 dol/gx/GXBump.c:
@@ -813,8 +817,9 @@ dol/runtime/buffer_io.c:
 dol/__end_critical_region.c:
 	.text       start:0x8007ED84 end:0x8007ED90 align:4
 
-dol/fn_8007ED90.c:
+dol/runtime/ctype.c:
 	.text       start:0x8007ED90 end:0x8007EDB4 align:4
+	.data       start:0x8015B100 end:0x8015B400 align:8
 
 dol/runtime/FILE_POS.c:
 	.text       start:0x8007FBC8 end:0x8007FF18 align:4
@@ -951,6 +956,7 @@ dol/nubinit.c:
 dol/arc.c:
 	.text       start:0x8006A3DC end:0x8006AA20 align:4
 	.data       start:0x80132788 end:0x801327F8 align:8
+	.sdata      start:0x801A6610 end:0x801A6618 align:8
 
 dol/axfx/delay.c:
 	.text       start:0x80025854 end:0x80025D00 align:4
@@ -1010,6 +1016,7 @@ dol/fn_8007E96C.c:
 dol/gx/GXTexture.c:
 	.text       start:0x80035A2C end:0x80036A28 align:4
 	.data       start:0x8012B140 end:0x8012B368 align:32
+	.sdata      start:0x801A6538 end:0x801A6580 align:8
 	.sdata2     start:0x801A70B8 end:0x801A70F0 align:8
 
 dol/exit.c:
@@ -1021,6 +1028,7 @@ dol/sasnd/sasnd_core.c:
 	.text       start:0x800658B4 end:0x80069B10 align:4
 	.rodata     start:0x80092BD8 end:0x80094E10 align:4
 	.bss        start:0x801932A8 end:0x80199670 align:4
+	.sdata      start:0x801A6608 end:0x801A6610 align:8
 	.sbss       start:0x801A6C78 end:0x801A6C88 align:4
 	.sdata2     start:0x801A7328 end:0x801A7350 align:8
 
@@ -1031,7 +1039,7 @@ dol/runtime/strtold.c:
 
 dol/runtime/GCN_Mem_Alloc.c:
 	.text       start:0x80079EF0 end:0x8007A060 align:4
-	.rodata     start:0x80094E48 end:0x80094E80 align:4
+	.rodata     start:0x80094E48 end:0x80094EC0 align:8
 
 dol/adx/sj_mem.c:
 	.text       start:0x80057774 end:0x80057D88 align:4
@@ -1079,6 +1087,7 @@ dol/perf/perfdraw.c:
 	.text       start:0x8003E9EC end:0x80041164 align:4
 	.data       start:0x8012B658 end:0x8012B6E8 align:8
 	.bss        start:0x80178C18 end:0x80178CA8 align:4
+	.sdata      start:0x801A6590 end:0x801A6608 align:8
 	.sbss       start:0x801A6C60 end:0x801A6C78 align:4
 	.sdata2     start:0x801A71C8 end:0x801A7218 align:8
 
@@ -1123,6 +1132,7 @@ dol/gx/GXPixel.c:
 
 dol/fn_80087C44.c:
 	.text       start:0x80087C44 end:0x80087E58 align:4
+	.rodata     start:0x800955E0 end:0x80095648 align:8
 	.sdata2     start:0x801A7870 end:0x801A78A8 align:8
 
 dol/fn_80087E58.c:
@@ -1346,9 +1356,6 @@ dol/data/lbl_8012B548.c:
 
 
 
-dol/data/lbl_80094E80.c:
-	.rodata     start:0x80094E80 end:0x80094ED8 align:32
-
 
 
 
@@ -1391,18 +1398,12 @@ dol/data/lbl_80124680.c:
 dol/data/lbl_80124800.c:
 	.data       start:0x80124800 end:0x80128160 align:32
 
-dol/data/lbl_8012AFB8.c:
-	.data       start:0x8012AFB8 end:0x8012B120 align:8
-
 dol/data/lbl_8012D9B8.c:
 	.data       start:0x8012D9B8 end:0x80132260 align:8
 
 dol/data/lbl_801322D0.c:
 	.data       start:0x801322D0 end:0x801324F0 align:8
 
-
-dol/data/lbl_8015B100.c:
-	.data       start:0x8015B100 end:0x8015B400 align:32
 
 dol/locale.c:
 	.rodata     start:0x80094FB8 end:0x80094FC0 align:8
@@ -1417,9 +1418,6 @@ dol/data/lbl_800922F0.c:
 dol/data/lbl_80095030.c:
 	.rodata     start:0x80095030 end:0x800953A0 align:8
 
-dol/data/lbl_800955E0.c:
-	.rodata     start:0x800955E0 end:0x80095648 align:8
-
 dol/data/__EXIVersion.c:
 	.sdata      start:0x801A6460 end:0x801A6468 align:8
 
@@ -1429,8 +1427,8 @@ dol/data/lbl_801A64D0.c:
 dol/data/lbl_801A64E0.c:
 	.sdata      start:0x801A64E0 end:0x801A6520 align:16
 
-dol/data/lbl_801A6528.c:
-	.sdata      start:0x801A6528 end:0x801A6620 align:8
+dol/data/lbl_801A6580.c:
+	.sdata      start:0x801A6580 end:0x801A6590 align:8
 
 dol/data/lbl_801A6648.c:
 	.sdata      start:0x801A6648 end:0x801A6650 align:8

@@ -1,8 +1,6 @@
 #include "types.h"
 
 extern s32 lbl_801A6410;
-const char lbl_80094E48[54] = "GCN_Mem_Alloc.c : InitDefaultHeap. No Heap Available\n";
-extern char lbl_80094E80[57];
 
 extern void OSReport(const char *, ...);
 extern u32 OSGetArenaLo(void);
@@ -26,8 +24,8 @@ void fn_80079FA8(u32 arg0) {
 
     status = lbl_801A6410;
     if (status == -1) {
-        OSReport(lbl_80094E48);
-        OSReport(lbl_80094E80);
+        OSReport("GCN_Mem_Alloc.c : InitDefaultHeap. No Heap Available\n");
+        OSReport("Metrowerks CW runtime library initializing default heap\n");
         v0 = OSGetArenaLo();
         v1.value = OSGetArenaHi();
         v0 = fn_80008EC8(v0, v1.value, 1);
@@ -47,8 +45,8 @@ void fn_80079EF0(u32 arg) {
     u32 masked;
 
     if (lbl_801A6410 == -1) {
-        OSReport(lbl_80094E48);
-        OSReport(lbl_80094E80);
+        OSReport("GCN_Mem_Alloc.c : InitDefaultHeap. No Heap Available\n");
+        OSReport("Metrowerks CW runtime library initializing default heap\n");
         lo = OSGetArenaLo();
         hi.value = OSGetArenaHi();
         lo = fn_80008EC8(lo, hi.value, 1);

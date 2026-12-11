@@ -37,10 +37,6 @@ typedef struct {
 } ProgColor;
 
 extern GXRenderModeObj *lbl_801A6CF4;
-extern GXRenderModeObj lbl_8012B030;
-extern GXRenderModeObj lbl_8012AFB8;
-extern GXRenderModeObj lbl_8012B0A8;
-extern GXRenderModeObj lbl_8012B06C;
 extern GXRenderModeObj lbl_8019E150;
 extern ProgDisplay *lbl_801A6D30;
 extern u8 lbl_801A66B0[];
@@ -354,16 +350,16 @@ void fn_1_A6870(u32 *mode) {
     switch (VIGetTvFormat()) {
     case 0:
         if (OSGetProgressiveMode() != 0) {
-            *lbl_801A6CF4 = lbl_8012B030;
+            *lbl_801A6CF4 = GXNtsc480Prog;
         } else {
-            *lbl_801A6CF4 = lbl_8012AFB8;
+            *lbl_801A6CF4 = GXNtsc480IntDf;
         }
         break;
     case 1:
-        *lbl_801A6CF4 = lbl_8012B0A8;
+        *lbl_801A6CF4 = GXPal528IntDf;
         break;
     case 2:
-        *lbl_801A6CF4 = lbl_8012B06C;
+        *lbl_801A6CF4 = GXMpal480IntDf;
         break;
     default:
         OSPanic("prog.c", 557, "init_system: invalid TV format\n");

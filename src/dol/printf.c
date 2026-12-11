@@ -109,7 +109,7 @@ typedef struct {
 extern FILE __files[4];
 
 /* __ctype_map */
-extern unsigned char lbl_8015B100[];
+extern unsigned char __ctype_map[];
 
 int fwide(FILE *file, int mode);
 void __begin_critical_region(int region);
@@ -1150,6 +1150,6 @@ static inline int vsnprintf(char *s, size_t n, const char *format, va_list arg) 
     return end;
 }
 
-static inline int isupper(int c) { return (int)(lbl_8015B100[(unsigned char)c] & 0x80); }
+static inline int isupper(int c) { return (int)(__ctype_map[(unsigned char)c] & 0x80); }
 
-static inline int isdigit(int c) { return (int)(lbl_8015B100[(unsigned char)c] & 0x10); }
+static inline int isdigit(int c) { return (int)(__ctype_map[(unsigned char)c] & 0x10); }

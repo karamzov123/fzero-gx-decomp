@@ -49,11 +49,11 @@ typedef enum AvSysZFmt16 {
     AVSYS_GX_ZC_FAR,
 } AvSysZFmt16;
 
-extern u8 lbl_8012AFB8[60];
-extern u8 lbl_8012AFF4[60];
-extern u32 lbl_8012B030[];
-extern u32 lbl_8012B06C[];
-extern u32 lbl_8012B0A8[];
+extern AvSysRenderMode GXNtsc480IntDf;
+extern AvSysRenderMode GXNtsc480Int;
+extern AvSysRenderMode GXNtsc480Prog;
+extern AvSysRenderMode GXMpal480IntDf;
+extern AvSysRenderMode GXPal528IntDf;
 extern u32 *lbl_801A6D30;
 
 extern void VISetNextFrameBuffer(u32);
@@ -250,9 +250,9 @@ void fn_80070620(s32 arg0) {
     switch (temp_r3) {
     case 0:
         if (arg0 != 0) {
-            lbl_801A6CF4 = (AvSysRenderMode *)lbl_8012B030;
+            lbl_801A6CF4 = &GXNtsc480Prog;
         } else {
-            lbl_801A6CF4 = (AvSysRenderMode *)lbl_8012AFB8;
+            lbl_801A6CF4 = &GXNtsc480IntDf;
         }
         break;
     case 1:
@@ -264,11 +264,11 @@ void fn_80070620(s32 arg0) {
             lbl_801A6CF4 = &avPal528Mode;
         }
 #else
-        lbl_801A6CF4 = (AvSysRenderMode *)lbl_8012B0A8;
+        lbl_801A6CF4 = &GXPal528IntDf;
 #endif
         break;
     case 2:
-        lbl_801A6CF4 = (AvSysRenderMode *)lbl_8012B06C;
+        lbl_801A6CF4 = &GXMpal480IntDf;
         break;
     default:
 #ifdef VERSION_GFZP01
@@ -292,9 +292,9 @@ void fn_80070704(s32 arg0) {
     }
     lbl_801A6CEA = arg0;
     if ((arg0 & 0xff) != 0) {
-        table = lbl_8012AFB8;
+        table = (u8 *)&GXNtsc480IntDf;
     } else {
-        table = lbl_8012AFF4;
+        table = (u8 *)&GXNtsc480Int;
     }
     fn_80034ECC(table[0x19], table + 0x1a, 1, table + 0x32);
 }

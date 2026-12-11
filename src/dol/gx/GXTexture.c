@@ -5,6 +5,16 @@
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
 
+u8 GXTexMode0Ids[8] = {0x80, 0x81, 0x82, 0x83, 0xA0, 0xA1, 0xA2, 0xA3};
+u8 GXTexMode1Ids[8] = {0x84, 0x85, 0x86, 0x87, 0xA4, 0xA5, 0xA6, 0xA7};
+u8 GXTexImage0Ids[8] = {0x88, 0x89, 0x8A, 0x8B, 0xA8, 0xA9, 0xAA, 0xAB};
+u8 GXTexImage1Ids[8] = {0x8C, 0x8D, 0x8E, 0x8F, 0xAC, 0xAD, 0xAE, 0xAF};
+u8 GXTexImage2Ids[8] = {0x90, 0x91, 0x92, 0x93, 0xB0, 0xB1, 0xB2, 0xB3};
+u8 GXTexImage3Ids[8] = {0x94, 0x95, 0x96, 0x97, 0xB4, 0xB5, 0xB6, 0xB7};
+u8 GXTexTlutIds[8] = {0x98, 0x99, 0x9A, 0x9B, 0xB8, 0xB9, 0xBA, 0xBB};
+static u8 GX2HWFiltConv[6] = {0x00, 0x04, 0x01, 0x05, 0x02, 0x06};
+static u8 HW2GXFiltConv[8] = {0x00, 0x02, 0x04, 0x00, 0x01, 0x03, 0x05, 0x00};
+
 
 void fn_80035960(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, s32 arg6);
 
@@ -217,8 +227,6 @@ void GXInitTexObj(GXTexObj *obj, void *image_ptr, u16 width, u16 height, GXTexFm
     t->flags |= 2;
 }
 
-extern u8 lbl_801A6570[6];
-
 void GXInitTexObjLOD(GXTexObj *obj, GXTexFilter minFilter, GXTexFilter maxFilter, f32 minLOD,
                  f32 maxLOD, f32 lodBias, GXBool doBiasClamp, GXBool doEdgeLOD,
                  GXAnisotropy maxAniso) {
@@ -240,7 +248,7 @@ void GXInitTexObjLOD(GXTexObj *obj, GXTexFilter minFilter, GXTexFilter maxFilter
     (internal->texture_filter) =
         (internal->texture_filter &
          ~(((1 << ((26 - 24 + 1))) - 1) << (31 - (24) - ((26 - 24 + 1)) + 1))) |
-        ((int)(lbl_801A6570[minFilter]) << (31 - (24) - ((26 - 24 + 1)) + 1));
+        ((int)(GX2HWFiltConv[minFilter]) << (31 - (24) - ((26 - 24 + 1)) + 1));
     (internal->texture_filter) =
         (internal->texture_filter &
          ~(((1 << ((23 - 23 + 1))) - 1) << (31 - (23) - ((23 - 23 + 1)) + 1))) |
@@ -312,13 +320,11 @@ u32 fn_80036104(struct fn_80036104_Arg0 *arg0) {
     return arg0->unk_14;
 }
 
-extern u8 lbl_801A6578[8];
-
 void fn_8003610C(const Fn8003610CData *data, u32 *out_table, u32 *out_bit,
                  f32 *out_low, f32 *out_high, f32 *out_signed,
                  u8 *out_flag, u8 *out_inverse, u32 *out_bits) {
     int sign;
-    *out_table = lbl_801A6578[(data->flags >> 5) & 7u];
+    *out_table = HW2GXFiltConv[(data->flags >> 5) & 7u];
     *out_bit = (data->flags >> 4) & 1u;
     *out_low = (f32)(data->packed & 0xffu) / 16.0f;
     *out_high = (f32)((data->packed >> 8) & 0xffu) / 16.0f;
@@ -331,44 +337,30 @@ void fn_8003610C(const Fn8003610CData *data, u32 *out_table, u32 *out_bit,
 
 void fn_800361F0(GXTexObj *obj, GXTexRegion *region, GXTexMapID map);
 
-extern u8 lbl_801A6538[8];
-
-extern u8 lbl_801A6540[8];
-
-extern u8 lbl_801A6548[8];
-
-extern u8 lbl_801A6550[8];
-
-extern u8 lbl_801A6558[8];
-
-extern u8 lbl_801A6560[8];
-
-extern u8 lbl_801A6568[8];
-
 void fn_800361F0(GXTexObj *obj, GXTexRegion *region, GXTexMapID map) {
     GXTexObj *internalObj = (GXTexObj *)obj;
     GXTexRegion *internalRegion = (GXTexRegion *)region;
     (internalObj->texture_filter) =
         (internalObj->texture_filter &
          ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-        ((int)(lbl_801A6538[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
+        ((int)(GXTexMode0Ids[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
     (internalObj->texture_lod) = (internalObj->texture_lod &
                                   ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-                                 ((int)(lbl_801A6540[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
+                                 ((int)(GXTexMode1Ids[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
     (internalObj->texture_size) =
         (internalObj->texture_size &
          ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-        ((int)(lbl_801A6548[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
+        ((int)(GXTexImage0Ids[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
     (internalRegion->tmem_even) =
         (internalRegion->tmem_even & ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-        ((int)(lbl_801A6550[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
+        ((int)(GXTexImage1Ids[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
     (internalRegion->tmem_odd) =
         (internalRegion->tmem_odd & ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-        ((int)(lbl_801A6558[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
+        ((int)(GXTexImage2Ids[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
     (internalObj->texture_address) =
         (internalObj->texture_address &
          ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-        ((int)(lbl_801A6560[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
+        ((int)(GXTexImage3Ids[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
     GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
     GXWGFifo.s32 = (internalObj->texture_filter);
     ;
@@ -391,7 +383,7 @@ void fn_800361F0(GXTexObj *obj, GXTexRegion *region, GXTexMapID map) {
         GXTlutObj *tlut = (GXTlutObj *)gx->tlutRegionCallback(internalObj->tlut_name);
         (tlut->address) =
             (tlut->address & ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-            ((int)(lbl_801A6568[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
+            ((int)(GXTexTlutIds[map]) << (31 - (0) - ((7 - 0 + 1)) + 1));
         GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
         GXWGFifo.s32 = (tlut->address);
         ;

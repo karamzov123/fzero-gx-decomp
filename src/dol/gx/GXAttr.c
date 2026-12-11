@@ -279,11 +279,10 @@ void __GXSetVCD(void) {
     __GXXfVtxSpecs();
 }
 
-extern u8 lbl_801A6528[4];
-extern u8 lbl_801A652C[4];
-extern u8 lbl_801A6530[8];
 void __GXCalculateVLim(void) {
-
+    static u8 tbl1[] = {0, 4, 1, 2};
+    static u8 tbl2[] = {0, 8, 1, 2};
+    static u8 tbl3[] = {0, 12, 1, 2};
     u32 vlim;
     u32 vcdLoReg;
     u32 vcdHiReg;
@@ -322,50 +321,50 @@ void __GXCalculateVLim(void) {
     vlim += ((vcdLoReg) >> (31 - (GX_CP_VCD_LO_TEX7MTXIDX_ST) -
                             ((GX_CP_VCD_LO_TEX7MTXIDX_END - GX_CP_VCD_LO_TEX7MTXIDX_ST + 1)) + 1) &
              ((1 << ((GX_CP_VCD_LO_TEX7MTXIDX_END - GX_CP_VCD_LO_TEX7MTXIDX_ST + 1))) - 1));
-    vlim += lbl_801A6530[((vcdLoReg) >> (31 - (GX_CP_VCD_LO_POS_ST) -
+    vlim += tbl3[((vcdLoReg) >> (31 - (GX_CP_VCD_LO_POS_ST) -
                                          ((GX_CP_VCD_LO_POS_END - GX_CP_VCD_LO_POS_ST + 1)) + 1) &
                           ((1 << ((GX_CP_VCD_LO_POS_END - GX_CP_VCD_LO_POS_ST + 1))) - 1))];
-    vlim += lbl_801A6530[((vcdLoReg) >> (31 - (GX_CP_VCD_LO_NRM_ST) -
+    vlim += tbl3[((vcdLoReg) >> (31 - (GX_CP_VCD_LO_NRM_ST) -
                                          ((GX_CP_VCD_LO_NRM_END - GX_CP_VCD_LO_NRM_ST + 1)) + 1) &
                           ((1 << ((GX_CP_VCD_LO_NRM_END - GX_CP_VCD_LO_NRM_ST + 1))) - 1))] *
             (compCnt == GX_NRM_NBT ? 3 : 1);
     vlim +=
-        lbl_801A6528[((vcdLoReg) >> (31 - (GX_CP_VCD_LO_CLRDIF_ST) -
+        tbl1[((vcdLoReg) >> (31 - (GX_CP_VCD_LO_CLRDIF_ST) -
                                      ((GX_CP_VCD_LO_CLRDIF_END - GX_CP_VCD_LO_CLRDIF_ST + 1)) + 1) &
                       ((1 << ((GX_CP_VCD_LO_CLRDIF_END - GX_CP_VCD_LO_CLRDIF_ST + 1))) - 1))];
-    vlim += lbl_801A6528[((vcdLoReg) >>
+    vlim += tbl1[((vcdLoReg) >>
                               (31 - (GX_CP_VCD_LO_CLRSPEC_ST) -
                                ((GX_CP_VCD_LO_CLRSPEC_END - GX_CP_VCD_LO_CLRSPEC_ST + 1)) + 1) &
                           ((1 << ((GX_CP_VCD_LO_CLRSPEC_END - GX_CP_VCD_LO_CLRSPEC_ST + 1))) - 1))];
-    vlim += lbl_801A652C[(
+    vlim += tbl2[(
         (vcdHiReg) >> (31 - (GX_CP_VCD_HI_TEX0COORD_ST) -
                        ((GX_CP_VCD_HI_TEX0COORD_END - GX_CP_VCD_HI_TEX0COORD_ST + 1)) + 1) &
         ((1 << ((GX_CP_VCD_HI_TEX0COORD_END - GX_CP_VCD_HI_TEX0COORD_ST + 1))) - 1))];
-    vlim += lbl_801A652C[(
+    vlim += tbl2[(
         (vcdHiReg) >> (31 - (GX_CP_VCD_HI_TEX1COORD_ST) -
                        ((GX_CP_VCD_HI_TEX1COORD_END - GX_CP_VCD_HI_TEX1COORD_ST + 1)) + 1) &
         ((1 << ((GX_CP_VCD_HI_TEX1COORD_END - GX_CP_VCD_HI_TEX1COORD_ST + 1))) - 1))];
-    vlim += lbl_801A652C[(
+    vlim += tbl2[(
         (vcdHiReg) >> (31 - (GX_CP_VCD_HI_TEX2COORD_ST) -
                        ((GX_CP_VCD_HI_TEX2COORD_END - GX_CP_VCD_HI_TEX2COORD_ST + 1)) + 1) &
         ((1 << ((GX_CP_VCD_HI_TEX2COORD_END - GX_CP_VCD_HI_TEX2COORD_ST + 1))) - 1))];
-    vlim += lbl_801A652C[(
+    vlim += tbl2[(
         (vcdHiReg) >> (31 - (GX_CP_VCD_HI_TEX3COORD_ST) -
                        ((GX_CP_VCD_HI_TEX3COORD_END - GX_CP_VCD_HI_TEX3COORD_ST + 1)) + 1) &
         ((1 << ((GX_CP_VCD_HI_TEX3COORD_END - GX_CP_VCD_HI_TEX3COORD_ST + 1))) - 1))];
-    vlim += lbl_801A652C[(
+    vlim += tbl2[(
         (vcdHiReg) >> (31 - (GX_CP_VCD_HI_TEX4COORD_ST) -
                        ((GX_CP_VCD_HI_TEX4COORD_END - GX_CP_VCD_HI_TEX4COORD_ST + 1)) + 1) &
         ((1 << ((GX_CP_VCD_HI_TEX4COORD_END - GX_CP_VCD_HI_TEX4COORD_ST + 1))) - 1))];
-    vlim += lbl_801A652C[(
+    vlim += tbl2[(
         (vcdHiReg) >> (31 - (GX_CP_VCD_HI_TEX5COORD_ST) -
                        ((GX_CP_VCD_HI_TEX5COORD_END - GX_CP_VCD_HI_TEX5COORD_ST + 1)) + 1) &
         ((1 << ((GX_CP_VCD_HI_TEX5COORD_END - GX_CP_VCD_HI_TEX5COORD_ST + 1))) - 1))];
-    vlim += lbl_801A652C[(
+    vlim += tbl2[(
         (vcdHiReg) >> (31 - (GX_CP_VCD_HI_TEX6COORD_ST) -
                        ((GX_CP_VCD_HI_TEX6COORD_END - GX_CP_VCD_HI_TEX6COORD_ST + 1)) + 1) &
         ((1 << ((GX_CP_VCD_HI_TEX6COORD_END - GX_CP_VCD_HI_TEX6COORD_ST + 1))) - 1))];
-    vlim += lbl_801A652C[(
+    vlim += tbl2[(
         (vcdHiReg) >> (31 - (GX_CP_VCD_HI_TEX7COORD_ST) -
                        ((GX_CP_VCD_HI_TEX7COORD_END - GX_CP_VCD_HI_TEX7COORD_ST + 1)) + 1) &
         ((1 << ((GX_CP_VCD_HI_TEX7COORD_END - GX_CP_VCD_HI_TEX7COORD_ST + 1))) - 1))];

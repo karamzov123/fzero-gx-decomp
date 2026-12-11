@@ -1564,7 +1564,7 @@ extern f32 lbl_8006D188(u32);
 extern u32 lbl_8006D7F4(f32,f32,f32);
 extern void lbl_8006E0A4(void *);
 extern void lbl_8006E14C(f32),lbl_8006E15C(f32,f32,f32);
-extern u8 lbl_8015B200[];
+extern u8 __lower_map[];
 extern u32 lbl_801A63C0;
 extern u32 lbl_801A6410;
 extern u32 lbl_801A66A0;

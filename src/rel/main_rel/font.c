@@ -316,7 +316,7 @@ extern void lbl_8006D7F4(f32, f32, f32);
 extern void lbl_8006E0B4(f32, f32, f32);
 extern void lbl_8006E15C(f32, f32, f32);
 extern void lbl_8006E1B0(Vec3 *, Vec3 *);
-extern u8 lbl_8015B100[];
+extern u8 __ctype_map[];
 extern s32 lbl_801A6410;
 extern void mathutil_mtxA_rotate_z(s16);
 extern void qsort(void *, size_t, size_t, int (*)(const void *, const void *));
@@ -3027,15 +3027,15 @@ void fn_1_4D4C8(FontColor *color, f32 z, f32 ofs) {
 /* both characters are alphanumeric or one of - " ' ( ) */
 
 static inline s32 fn_1_4D784_isJoined(u8 a, u8 b) {
-    if (((lbl_8015B100[a] & 0xd0) || a == '-' || a == '"' || a == '\'' || a == '(' || a == ')') &&
-        ((lbl_8015B100[b] & 0xd0) || b == '-' || b == '"' || b == '\'' || b == '(' || b == ')')) {
+    if (((__ctype_map[a] & 0xd0) || a == '-' || a == '"' || a == '\'' || a == '(' || a == ')') &&
+        ((__ctype_map[b] & 0xd0) || b == '-' || b == '"' || b == '\'' || b == '(' || b == ')')) {
         return 1;
     }
     return 0;
 }
 
 static inline s32 fn_1_4D784_isAlnumPair(s32 a, s32 b) {
-    if ((lbl_8015B100[a] & 0xd0) && (lbl_8015B100[b] & 0xd0)) {
+    if ((__ctype_map[a] & 0xd0) && (__ctype_map[b] & 0xd0)) {
         return 1;
     }
     return 0;
@@ -3119,7 +3119,7 @@ u8 *fn_1_4D784(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, con
                     start++;
                 }
                 c = text[start];
-                if (!(lbl_8015B100[c] & 6)) {
+                if (!(__ctype_map[c] & 6)) {
                     *q++ = c;
                     start++;
                 }
