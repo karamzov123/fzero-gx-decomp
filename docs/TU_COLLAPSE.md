@@ -3841,3 +3841,35 @@ are named (`exi2Control`, `exi2Channel`, `exi2InputPendingPtr`,
 `exi2InputPending`, `exi2ReadStarted`, `exi2Notify`) in all three regions.
 Both objects match retail in every section; all three regional builds pass
 their sixteen hashes and lint reports zero findings.
+
+### phys.c whole-TU draft (2026-12-11, not installed)
+
+phys.c (main_rel .text 0xDCFA4..0xE9680, 82 functions, 14 units; .rodata 0x6780..0x6B60, .data
+0x3DC98..0x3E358, .bss 0x7AE88..0x7B180) compiles as one GC/1.3.2 `-inline auto` unit. In the local draft,
+71 of 82 functions match and the literal pool matches retail through 0x69D0. Mode: `-inline auto` is right.
+Under `-inline on,noauto` a dozen functions that rely on auto-inlined plain static helpers gain small
+diffs, and making the helpers `inline` does not recover them.
+
+Resolved in the draft: unscaffolded `.bss` scalars; `pool_literals.py` over 0x6780..0x6B60; stripped-function
+stand-ins (`-3.0f` and the table `{3, -3, 3, 10, .5, .5, .5, .5}`) placed before `fn_1_E3324`, whose 320/224
+follow them; `fn_1_E87A4(f32, f32)`; `fn_1_A8EF8(s16, s16)` with `s16` locals in `fn_1_E5164`/`fn_1_E52F8`;
+`fn_1_E4A38(PhysObj *, s16, s16, Cb)`; `fn_1_E49D4` as an `s16` loop.
+
+Open:
+
+- `fn_1_E1934` has the saved-copy layout (see MWCC_IDIOMS, "`-inline auto` budgets"), so it was an
+  auto-inline candidate, yet retail calls it from `fn_1_E3C38` and `fn_1_E5CC4`. Our `fn_1_E3C38` is
+  about 2050 budget units against a default of about 7000, and no budget lets it drop `fn_1_E1934` while
+  keeping the cross-product helper. Every way of making `fn_1_E1934` a non-candidate changes its own
+  layout. The draft calls it through a local function pointer (a marked device); that leaves
+  `fn_1_E3C38` exact in size, while `fn_1_E5CC4` hoists the pointer into a `bctrl`.
+- `fn_1_E3C38`: with `move` as an inline helper and declaration order `found, cur, obj, car, p, i, j, i2`, it is
+  269 rows of GPR permutation (FPRs exact). Retail keeps `objs`/`count` in r25/r26 and the `& 2` mask
+  constant in r30.
+- Data ownership: `.rodata` 0x69D0 is a 47-entry `const char *` image (relocations to the flag names
+  `NODISP`..`FLG0` at `.data` 0x3DF68..0x3E148) that `fn_1_E5164` copies into a local; then the
+  `fn_1_E58CC`/`E5988` vectors, the `Favpwr` component-name pointers (0x3E198..), colours and floats in
+  first-use order. `.data` is the debug-string pool of `fn_1_E4A38`/`E52F8`/`E7524`. The remaining
+  diffs of `fn_1_E1A00`, `E58CC`, `E733C`, `E7524`, `E7764`, `E7F88` and `E8938` are offsets and section-base
+  order, and should follow once the TU owns its sections. `fn_1_E2AE8` (14 rows, stack order and
+  an f30/f31 swap) and `fn_1_E828C` (26 rows) are still to be read.
