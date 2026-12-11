@@ -101861,29 +101861,9 @@ void fn_17_60B4(void) {
 
 /* fzgx:begin fn_17_613C */
 
-typedef struct fn_17_613C_InterviewColor {
-    u8 r, g, b, a;
-} fn_17_613C_InterviewColor;
-
 typedef struct fn_17_613C_InterviewVec {
     f32 x, y, z;
 } fn_17_613C_InterviewVec;
-
-/* Text parameters passed to fn_1_4E724 (0x58 bytes). */
-typedef struct fn_17_613C_InterviewTextParams {
-    s32 font;
-    f32 x;
-    f32 y;
-    f32 unk_0C;
-    f32 scale_x;
-    f32 scale_y;
-    u8 pad_18[0x14];
-    f32 unk_2C;
-    s32 unk_30;
-    u8 pad_34[4];
-    fn_17_613C_InterviewColor color;
-    u8 pad_3C[0x1C];
-} fn_17_613C_InterviewTextParams;
 
 typedef struct fn_17_613C_InterviewEntry {
     u32 unk_0;
@@ -101921,7 +101901,7 @@ extern u32 lbl_17_data_64378;
 extern u32 lbl_801A63C0;
 
 extern s8 fn_1_A5DC4(void);
-extern s32 fn_1_4E724(fn_17_613C_InterviewTextParams *);
+extern s32 fn_1_4E724(FontDrawPacket *);
 extern void *fn_80071268(void *, char *);
 extern int strcmp(const char *, const char *);
 extern f32 lbl_8006D21C(s32);
@@ -101952,28 +101932,27 @@ void fn_17_613C(void) {
     }
 
     {
-    fn_17_613C_InterviewTextParams params;
-    static const fn_17_613C_InterviewColor k_iv_shadow_black = {0, 0, 0, 0xFF};
+    FontDrawPacket params;
+    static const GXColor k_iv_shadow_black = {0, 0, 0, 0xFF};
 
-    /* WARNING: compiler-diff device, not original code: font.h FontDrawPacket.color is u8[4]; retail copies the color as one 4-byte struct word, so this block keeps a lookalike packet type */
-    params = (*(fn_17_613C_InterviewTextParams *)&lbl_1_rodata_26F8);
-    params.font = 18;
+    params = lbl_1_rodata_26F8;
+    params.image = 18;
     if (fn_1_A5DC4()) {
         params.x = 106.0f;
         params.y = 175.0f;
-        params.unk_0C = 100.0f;
-        params.unk_30 = 5;
-        params.scale_x *= (124 / fn_1_48690(params.font));
-        params.scale_y *= (137 / fn_1_486C4(params.font));
-        params.unk_2C = 0.7f;
+        params.z = 100.0f;
+        params.flags = 5;
+        params.scale_x *= (124 / fn_1_48690(params.image));
+        params.scale_y *= (137 / fn_1_486C4(params.image));
+        params.alpha = 0.7f;
     } else {
         params.x = 37.0f;
         params.y = 175.0f;
-        params.unk_0C = 100.0f;
-        params.unk_30 = 5;
-        params.scale_x *= (158 / fn_1_48690(params.font));
-        params.scale_y *= (137 / fn_1_486C4(params.font));
-        params.unk_2C = 0.7f;
+        params.z = 100.0f;
+        params.flags = 5;
+        params.scale_x *= (158 / fn_1_48690(params.image));
+        params.scale_y *= (137 / fn_1_486C4(params.image));
+        params.alpha = 0.7f;
     }
     params.color = k_iv_shadow_black;
     fn_1_4E724(&params);
