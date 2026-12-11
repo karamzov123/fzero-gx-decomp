@@ -125,7 +125,7 @@ extern void fn_80008BEC(void *dest, int value, u32 size);
  * unprototyped, as retail calls them. */
 extern void fn_8006F828();
 extern void lbl_8006DCA4();
-extern void fn_1_E4A38(PhysObj *base, u16 x, u16 y, Cb cb);
+extern void fn_1_E4A38(PhysObj *base, s16 x, s16 y, Cb cb);
 
 /* Retail holds the physics tables as separate scalars (lbl_1_bss_7AE88 .. lbl_1_bss_7AEB4: six {object array
  * pointer u32, entry count s16} pairs, then the 0x294-byte lbl_1_bss_7AEB8 object) addressed off one base

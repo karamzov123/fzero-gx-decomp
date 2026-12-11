@@ -1078,4 +1078,18 @@ Measured with probe compiles under the main_rel flags (`-O4,p -inline auto`):
   `s16` locals into an `(s16, s16)` prototype pass raw. A raw `mr` of a parameter into a call means the
   parameter's type equals the callee's (`fn_1_E4A38`'s are `s16`, not the header's `u16`).
 
-Evidence: `docs/TU_COLLAPSE.md`, "phys.c whole-TU draft".
+Evidence: `docs/TU_COLLAPSE.md`, "phys.c is one unit that owns its data".
+
+Also measured while installing phys.c as one unit:
+
+- **An unused initialized aggregate local still emits its `.rodata` image** and leaves the code unchanged.
+  An image that no code reads, in the middle of a function's literals, is a dead local of that function.
+  This is not a device.
+- **A block-scope `extern` at the call site keeps a direct `bl`** to a same-TU auto-inline candidate. The
+  inliner does not see through the redeclaration. It is a device: retail's call was probably a plain call
+  that the budget kept.
+- **The callee's declaration in the caller steers register allocation.** Pointer and return types change
+  how the result web is numbered (`fn_1_E3C38`: `CarBody *` and `s8` results, not the defining TU's
+  `void *` and `u8`).
+- **A compound-literal assignment `v = (Vec3){...}` keeps the image copy at its use**, where a
+  declaration-time initializer moves it to the declaration.

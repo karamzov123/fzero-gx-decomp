@@ -106,3 +106,11 @@ fn_1_9AF80_restart  # background.c, inlined two times in fn_1_9AF80
 background_layout_rodata_4264  # background.c, WARNING: compiler-diff device. Layout stub holding .rodata 0x4264..0x4280 (aggregate templates of a stripped function). Retail has no copy
 ghost_probe_7E9E8  # ghost.c, WARNING: compiler-diff device. Stands in for a stripped function that first used lbl_1_bss_7E9E8 (.bss first-use order); retail has no copy
 ghost_debug_strings  # ghost.c, WARNING: compiler-diff device. Keeps the .data strings of stripped printing functions; retail has no copy
+phys_stripped_DD890  # phys.c, WARNING: compiler-diff device. Stripped-function stand-in (the -0.98f/360 pool word after fn_1_DD890); retail has no copy
+phys_stripped_DE9C4  # phys.c, WARNING: compiler-diff device. Stripped-function stand-in (the {0, 1, 0} image before fn_1_DEDC4); retail has no copy
+phys_stripped_table  # phys.c, WARNING: compiler-diff device. Stripped-function stand-in (the nine-float table before fn_1_E3324); retail has no copy
+phys_stripped_print_vec  # phys.c, WARNING: compiler-diff device. Stripped-function stand-in (the vector-printer strings after fn_1_E52F8); retail has no copy
+phys_stripped_test_reset  # phys.c, WARNING: compiler-diff device. Stripped-function stand-in (.bss first-use order of the test state 7B14C..7B17E); retail has no copy
+phys_stripped_model_names  # phys.c, WARNING: compiler-diff device. Stripped-function stand-in (the last two model-name strings); retail has no copy
+phys_stripped_axis  # phys.c, WARNING: compiler-diff device. Stripped-function stand-in (the trailing {0, 0, 1}, green colours and 200.0f); retail has no copy
+phys_stripped_yellow  # phys.c, WARNING: compiler-diff device. Stripped-function stand-in (the trailing yellow colour image); retail has no copy
