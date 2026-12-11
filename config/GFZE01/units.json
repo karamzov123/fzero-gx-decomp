@@ -15181,20 +15181,7 @@
     "module": "main_rel",
     "source": "rel/main_rel/sel_static_disp/fn_1_139A3C.c",
     "symbols": [
-      "fn_1_139A3C"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/main_rel/sel_static_disp.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp/fn_1_139AEC.c",
-    "symbols": [
+      "fn_1_139A3C",
       "fn_1_139AEC"
     ],
     "status": "matching",
@@ -15205,8 +15192,8 @@
     ],
     "tu": "rel/main_rel/sel_static_disp.c",
     "pool": {
-      "@26": "lbl_1_rodata_8600",
-      "@24": "lbl_1_rodata_8BB0"
+      "@41": "lbl_1_rodata_8BB0",
+      "@43": "lbl_1_rodata_8600"
     }
   },
   {

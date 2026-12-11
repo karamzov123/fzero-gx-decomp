@@ -4213,7 +4213,12 @@ void fn_1_139440(f32 value, s32 x, s32 y, s32 w, s32 h, s16 machine, s16 index) 
 }
 /* fzgx:end fn_1_139440 */
 
-/* fzgx:begin fn_1_139A3C */
+/* fzgx:begin fn_1_139A3C noprologue */
+#include "types.h"
+#include "rel/main_rel/globals.h"
+
+extern s32 lbl_1_bss_8E3D0[];
+
 int fn_1_139A3C(int arg0) {
     s32 index = (s16)arg0;
 
