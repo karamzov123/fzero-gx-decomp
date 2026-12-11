@@ -3,35 +3,70 @@
 
 #include "types.h"
 
+typedef struct {
+    u32 count;
+    char *strings;
+} StringTable;
+
+typedef struct Course {
+    u8 pad0[0x24];
+    StringTable *table;
+} Course;
+
+typedef struct {
+    u8 pad0[0x8];
+    struct Course *field_8;
+    void *field_c;
+} Slot;
+
+typedef struct {
+    u8 obj[0x148];
+    Slot slot;
+    u8 pad[0x4E0 - 0x148 - sizeof(Slot)];
+} Car;
+
+/* one 0x4E8-byte record per player panel: a handle and task id, then the car's data (0x74 into the state) */
 struct ProfileSub {
     u8 *handle;
     s16 id;
-    u8 pad6[0x4E8 - 6];
+    u8 pad6[2];
+    Car car;
 };
 
+/* The profile screen state (lbl_1_bss_8B614, owned by main.rel). Each module function sees it
+ * through one type; fields whose signedness differs between functions share an offset in a union. */
 struct ProfileState {
-    u16 unk_0;
-    u16 unk_2;
-    u32 flags;
+    union {
+        u32 unk_0w;
+        struct {
+            union { s16 unk_0; u16 unk_0u; };
+            u16 unk_2;
+        };
+    };
+    u32 unk_4;
     s16 unk_8;
-    s16 unk_A;
+    union { s16 unk_A; u16 unk_Au; };
     s16 unk_C;
-    u8 pad_E[0x30 - 0xE];
-    s16 unk_30;
-    u8 pad_32[0x4C - 0x32];
+    union { s16 unk_E; u16 unk_Eu; };
+    f32 unk_10, unk_14, unk_18, unk_1C, unk_20, unk_24;
+    s16 unk_28;
+    s16 unk_2A;
+    s32 unk_2C;
+    union { s16 unk_30; u16 unk_30u; };
+    u8 pad_32[2];
+    f32 unk_34, unk_38, unk_3C, unk_40, unk_44, unk_48;
     u32 unk_4C;
-    s16 unk_50;
-    s16 unk_52;
-    s16 unk_54;
+    union { s16 unk_50; u16 unk_50u; };
+    union { s16 unk_52; u16 unk_52u; };
+    union { s16 unk_54; u16 unk_54u; };
     u8 pad_56[2];
-    s16 busy;
+    union { s16 busy; u16 unk_58u; };
     s16 cursor;
-    u32 unk_5C;
+    union { u32 unk_5C; s32 unk_5Cs; };
     u32 unk_60;
-    void *(*unk_64)(void);
+    union { void *(*unk_64)(void); u32 unk_64u; };
     u32 unk_68;
-    struct ProfileSub subs[3];
-    u8 pad_F24[0x140C - 0xF24];
+    struct ProfileSub subs[4];
 };
 
 extern struct ProfileState lbl_1_bss_8B614;

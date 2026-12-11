@@ -86,8 +86,21 @@ bg_cas_c_stripped_0  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code 
 bg_cas_c_stripped_1  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 bg_cas_c_stripped_2  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 spline_d_stripped_0  # spline_d.c, WARNING: compiler-diff device. Stub for a debug dump retail stripped; creates the unread .data format strings 0x3E910..0x3E9B0 in retail order. Retail has no copy
+update_mode  # live_camera.c, inlined two times in fn_1_EE44; its 9350.0f and 1800.0f pool before the 210.0 compare
 phys_vec_flip  # phys.c, inlined at the -1.0f sites of DDF80..E1A00; defined first because retail pools -1.0f at the TU start
 unit_sign  # phys.c, inlined in fn_1_DEDC4; defined first because retail pools its limits at the TU start
 phys_dir_tiny  # phys.c, inlined at the direction-vector draws of DCFA4 and DD4DC; defined first because retail pools the 2^-23 double there
 phys_dir_scale  # phys.c, inlined at the same draws; retail pools 0.0f and 5.0f here
 phys_draw_color  # phys.c, inlined in DCFA4; retail pools 1.0f here, before the color table
+# Layout stubs of live_camera.c (marked compiler-diff devices): their code is stripped, their literals fix the retail .rodata order.
+live_camera_layout_rodata_cc   # live_camera.c, fn_1_10AF0 case-3 literals at .rodata 0xCC..0xF7
+live_camera_layout_rodata_130  # live_camera.c, removed-code literals at .rodata 0x130..0x14F
+live_camera_layout_rodata_1c8  # live_camera.c, removed-code literal at .rodata 0x1C8
+prolog_b_layout_order  # _prolog_b.c, WARNING: compiler-diff device. Layout stub: its first accesses fix the retail .bss order
+prolog_b_rodata_f0  # _prolog_b.c, WARNING: compiler-diff device. Layout stub: places the unread 0.1 (f64) at .rodata 0xF0
+bg_common_start_records  # bg_common.c, inlined one time in fn_1_1049E0
+bg_win_c_layout_rodata_DD68  # bg_win_c.c, WARNING: compiler-diff device. Layout stub holding the unread .rodata 0xDD68..0xDDBC (a stripped helper). Retail has no copy
+bg_win_c_layout_rodata_DE54  # bg_win_c.c, WARNING: compiler-diff device. Layout stub placing 150.0f/0.125f/the unsigned bias at 0xDE54. Retail has no copy
+bg_win_c_layout_rodata_DEC8  # bg_win_c.c, WARNING: compiler-diff device. Layout stub placing 15.0f/300.0f at 0xDEC8 and "%02d<%02d=%03d" at .data 0x4C9A0. Retail has no copy
+fn_1_9AF80_restart  # background.c, inlined two times in fn_1_9AF80
+background_layout_rodata_4264  # background.c, WARNING: compiler-diff device. Layout stub holding .rodata 0x4264..0x4280 (aggregate templates of a stripped function). Retail has no copy

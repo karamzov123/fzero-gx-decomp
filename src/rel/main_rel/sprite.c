@@ -1672,10 +1672,10 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
         DRAW();
     }
 }
+#pragma opt_lifetimes reset
 /* fzgx:end fn_1_50A90 */
 
 /* fzgx:begin fn_1_51564 */
-#pragma opt_lifetimes reset
 
 // Update the six halfwords that define the active font state.
 

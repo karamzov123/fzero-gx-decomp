@@ -60,36 +60,36 @@
     "fn_1_4374",
     "fn_1_43A4",
     "fn_1_43E8",
-    "fn_1_43F4",
-    "fn_1_4404",
-    "fn_1_4438",
-    "fn_1_446C",
-    "fn_1_44A4",
-    "fn_1_44B4",
-    "fn_1_451C",
-    "fn_1_45D0",
-    "fn_1_4630",
-    "fn_1_46B4",
-    "fn_1_4730",
-    "fn_1_48B0",
-    "fn_1_48E8"
+    "fn_1_43F4"
   ],
   "tus": [
     {
       "file": "alloc.c",
       "text": [
-        18728,
+        17412,
         20772
       ],
       "data_sec": 5,
       "data": [
-        12968,
-        12968
+        11376,
+        11512
       ],
       "anchor_refs": [
         18728
       ],
       "functions": [
+        "fn_1_4404",
+        "fn_1_4438",
+        "fn_1_446C",
+        "fn_1_44A4",
+        "fn_1_44B4",
+        "fn_1_451C",
+        "fn_1_45D0",
+        "fn_1_4630",
+        "fn_1_46B4",
+        "fn_1_4730",
+        "fn_1_48B0",
+        "fn_1_48E8",
         "fn_1_4928",
         "fn_1_49F0",
         "fn_1_4A00",
@@ -111,7 +111,8 @@
         "text+data": 4,
         "text-range": 22,
         "data-vote": 0
-      }
+      },
+      "evidence": "bss base 0xDB8 shared by fn_1_44B4/fn_1_451C; .data 0x2C9C \"Cannot free memory.\" used by fn_1_46B4/fn_1_4730 and fn_1_4928; sections adjacent (.rodata 0x160, .data 0x2C70, .bss 0xDB8)"
     },
     {
       "file": "camera.c",
@@ -2209,7 +2210,7 @@
       "data_sec": 5,
       "data": [
         163336,
-        183136
+        172224
       ],
       "anchor_refs": [
         623044,
@@ -2252,7 +2253,7 @@
       ],
       "data_sec": 5,
       "data": [
-        183136,
+        172224,
         183584
       ],
       "anchor_refs": [
@@ -4119,12 +4120,12 @@
       "file": "cloth.c",
       "text": [
         1055464,
-        1061476
+        1060816
       ],
       "data_sec": 5,
       "data": [
         257976,
-        258892
+        258440
       ],
       "anchor_refs": [
         1055464,
@@ -4138,15 +4139,7 @@
         "fn_1_1024C4",
         "fn_1_1024F8",
         "fn_1_102750",
-        "fn_1_102C08",
-        "fn_1_102FD0",
-        "fn_1_10302C",
-        "fn_1_103030",
-        "fn_1_103054",
-        "fn_1_103058",
-        "fn_1_103090",
-        "fn_1_1030A4",
-        "fn_1_1030D4"
+        "fn_1_102C08"
       ],
       "confidence": {
         "text+data": 4,
@@ -4157,12 +4150,12 @@
     {
       "file": "bg_common.c",
       "text": [
-        1061476,
+        1060816,
         1076912
       ],
       "data_sec": 5,
       "data": [
-        258892,
+        258440,
         259344
       ],
       "anchor_refs": [
@@ -4170,6 +4163,14 @@
         1076072
       ],
       "functions": [
+        "fn_1_102FD0",
+        "fn_1_10302C",
+        "fn_1_103030",
+        "fn_1_103054",
+        "fn_1_103058",
+        "fn_1_103090",
+        "fn_1_1030A4",
+        "fn_1_1030D4",
         "fn_1_103264",
         "fn_1_103AA8",
         "fn_1_103AD4",
@@ -4202,7 +4203,8 @@
         "text+data": 4,
         "text-range": 33,
         "data-vote": 3
-      }
+      },
+      "evidence": ".rodata base 0x78D0 (60.0f of fn_1_102FD0) addresses the pool of fn_1_103264..fn_1_106084; signed int-to-float constant 0x78D8 deduped across both groups; .bss base 0x85280 shared; the whole file compiles as one unit matching all 35 functions"
     },
     {
       "file": "get_line.c",
@@ -5235,12 +5237,12 @@
       "file": "bg_win.c",
       "text": [
         1423116,
-        1439276
+        1424180
       ],
       "data_sec": 5,
       "data": [
         313648,
-        313793
+        313728
       ],
       "anchor_refs": [
         1423116
@@ -5248,14 +5250,54 @@
       "functions": [
         "fn_1_15B70C",
         "fn_1_15B970",
-        "fn_1_15BA78",
+        "fn_1_15BA78"
+      ],
+      "confidence": {
+        "text+data": 9,
+        "text-range": 24,
+        "data-vote": 0
+      }
+    },
+    {
+      "file": "bg_win_b.c",
+      "text": [
+        1424180,
+        1426284
+      ],
+      "data_sec": 5,
+      "data": [
+        313728,
+        313728
+      ],
+      "anchor_refs": [],
+      "functions": [
         "fn_1_15BB34",
         "fn_1_15BBC4",
         "fn_1_15BCDC",
         "fn_1_15BE38",
         "fn_1_15BEBC",
         "fn_1_15C0AC",
-        "fn_1_15C35C",
+        "fn_1_15C35C"
+      ],
+      "confidence": {
+        "text+data": 7,
+        "text-range": 0,
+        "data-vote": 0
+      }
+    },
+    {
+      "file": "bg_win_c.c",
+      "text": [
+        1426284,
+        1439276
+      ],
+      "data_sec": 5,
+      "data": [
+        313728,
+        313793
+      ],
+      "anchor_refs": [],
+      "functions": [
         "fn_1_15C36C",
         "fn_1_15C4EC",
         "fn_1_15C5A4",
@@ -5281,8 +5323,8 @@
         "fn_1_15F618"
       ],
       "confidence": {
-        "text+data": 9,
-        "text-range": 24,
+        "text+data": 23,
+        "text-range": 0,
         "data-vote": 0
       }
     }

@@ -12,7 +12,7 @@
 // lbl_1_bss_960: .bss size 0x2, referenced by 110 functions, shape {'object': 231}
 extern s16 lbl_1_bss_960;
 
-// lbl_1_data_2A7E0: .data size 0xF8, referenced by 99 functions, shape {'object': 160}
+// lbl_1_data_2A7E0: .data size 0xA4, referenced by 99 functions, shape {'object': 160}
 // object reached through lbl_1_data_2A7E0.unk_3C
 typedef struct {
     u32 unk_0;  // 29 loads, 17 stores
@@ -177,19 +177,31 @@ typedef struct {
     u32 unk_2724;  // 3 loads, 2 stores
 } Obj_1_data_2A7E0_At3C;
 typedef struct {
+    u8 unk_0;  // 0 loads, 1 stores
+    u8 unk_1;  // 0 loads, 0 stores
+    u8 unk_2;  // 0 loads, 0 stores
+    u8 unk_3;  // 0 loads, 0 stores
+} BackgroundColor;
+typedef struct {
+    s32 unk_0;  // 1 loads, 0 stores
+    s32 unk_4;  // 0 loads, 0 stores
+    f32 unk_8;  // 0 loads, 0 stores
+    f32 unk_C;  // 0 loads, 0 stores
+} BackgroundFog;
+typedef struct {
     s16 unk_0;  // 10 loads, 0 stores
-    u8 unk_2;  // 0 loads, 1 stores
-    u8 pad_3[0x11];
-    u32 unk_14;  // 0 loads, 1 stores
-    u8 pad_18[0x4];
-    f32 unk_1C;  // 6 loads, 0 stores
-    u8 pad_20[0xC];
+    BackgroundColor unk_2;
+    u8 unk_6[4];  // 0 loads, 0 stores
+    u8 pad_A[0x2];
+    u32 unk_C[4];  // 0 loads, 0 stores
+    f32 unk_1C[4];  // 6 loads, 0 stores
     u32 unk_2C;  // 0 loads, 3 stores
-    u8 pad_30[0x4];
+    u32 unk_30;  // 0 loads, 0 stores
     u32 unk_34;  // 0 loads, 1 stores
     u32 unk_38;  // 1 loads, 0 stores
     Obj_1_data_2A7E0_At3C *unk_3C;  // 75 loads, 0 stores
-    u8 pad_40[0x8];
+    u32 unk_40;  // 0 loads, 0 stores
+    u32 unk_44;  // 0 loads, 0 stores
     u32 unk_48;  // 2 loads, 1 stores
     u32 unk_4C;  // 2 loads, 1 stores
     u32 unk_50;  // 3 loads, 1 stores
@@ -197,7 +209,7 @@ typedef struct {
     u32 unk_58;  // 0 loads, 1 stores
     u32 unk_5C;  // 3 loads, 1 stores
     u32 unk_60;  // 5 loads, 1 stores
-    u32 unk_64;  // 0 loads, 1 stores
+    s32 unk_64;  // 0 loads, 1 stores
     u32 unk_68;  // 2 loads, 1 stores
     u32 unk_6C;  // 2 loads, 1 stores
     u8 unk_70;  // 3 loads, 2 stores
@@ -206,13 +218,12 @@ typedef struct {
     u32 unk_78;  // 3 loads, 0 stores
     u32 unk_7C;  // 5 loads, 1 stores
     u32 unk_80;  // 3 loads, 1 stores
-    u8 pad_84[0x4];
+    s32 unk_84;  // 0 loads, 0 stores
     u32 unk_88;  // 3 loads, 0 stores
-    u32 unk_8C;  // 1 loads, 0 stores
-    u8 pad_90[0xC];
+    BackgroundFog unk_8C;
     f32 unk_9C;  // 2 loads, 1 stores
     u16 unk_A0;  // 2 loads, 0 stores
-    u8 pad_A2[0x56];
+    u8 pad_A2[0x2];
 } Obj_1_data_2A7E0;
 extern Obj_1_data_2A7E0 lbl_1_data_2A7E0;
 
@@ -670,11 +681,7 @@ extern u8 lbl_1_bss_716C0;
 extern u32 lbl_1_data_3FFBC[0x62];
 
 // lbl_1_bss_7B180: .bss size 0x8, referenced by 29 functions, shape {'object': 873}
-typedef struct {
-    u32 unk_0;  // 8 loads, 3 stores
-    u32 unk_4;  // 3 loads, 2 stores
-} Obj_1_bss_7B180;
-extern Obj_1_bss_7B180 lbl_1_bss_7B180;
+extern u32 lbl_1_bss_7B180;
 
 // lbl_1_data_3D544: .data size 0x10, referenced by 26 functions, shape {'object': 9}
 typedef struct {
@@ -768,12 +775,8 @@ typedef struct {
 } Obj_1_bss_7EFD8;
 extern Obj_1_bss_7EFD8 lbl_1_bss_7EFD8;
 
-// lbl_1_bss_6EAB4: .bss size 0x12, referenced by 21 functions, shape {'object': 53}
-typedef struct {
-    u32 unk_0;  // 27 loads, 26 stores
-    u8 pad_4[0xE];
-} Obj_1_bss_6EAB4;
-extern Obj_1_bss_6EAB4 lbl_1_bss_6EAB4;
+// lbl_1_bss_6EAB4: .bss size 0x4, referenced by 21 functions, shape {'object': 69}
+extern u32 lbl_1_bss_6EAB4;
 
 // lbl_1_data_5730: .data size 0xC, referenced by 21 functions, shape {'object': 98}
 typedef struct {

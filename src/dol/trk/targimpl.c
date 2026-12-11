@@ -199,11 +199,14 @@ typedef struct memRange {
     BOOL writeable;
 } memRange;
 
-extern TRKState gTRKState;
-extern ProcessorState_PPC gTRKCPUState;
-extern TRKExceptionStatus gTRKExceptionStatus;
-extern TRKStepStatus lbl_8015B884;
-extern u8 gTRKRestoreFlags[9];
+u16 TRK_saved_exceptionID = 0;
+TRKState gTRKState;
+ProcessorState_PPC gTRKCPUState;
+#pragma explicit_zero_data on
+u8 gTRKRestoreFlags[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
+TRKExceptionStatus gTRKExceptionStatus = {{0, 0, 0}, TRUE, FALSE};
+TRKStepStatus lbl_8015B884 = {FALSE, 0, 0, 0, 0};
+#pragma explicit_zero_data reset
 u8 lbl_801A5624[20];
 
 const memRange lbl_80095B20[1] = {{NULL, (u8 *)-1, TRUE, TRUE}};
@@ -229,7 +232,6 @@ extern DSError TRKReadBuffer_ui32(TRKBuffer *buffer, u32 *data, int count);
 extern u32 fn_8008D154(u32);
 
 u8 gTRKSaveState[148];
-extern u16 TRK_saved_exceptionID;
 void TRKUARTInterruptHandler(void);
 void TRKSaveExtended1Block(void);
 void TRKRestoreExtended1Block(void);

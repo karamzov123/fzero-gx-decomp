@@ -49,15 +49,15 @@ The binary is finished; the source is not yet recompilation-ready. Progress agai
 [`tools/scope_metrics.py`](tools/scope_metrics.py) (`--rev 2d61b75e9` for the baseline), so they
 use the same definitions:
 
-| Requirement | 2026-11-20 | 2026-11-30 |
+| Requirement | 2026-11-20 | 2026-12-07 |
 |---|---|---|
-| TU map | RELs: 14 `tus.json` covering 4,074 functions; DOL: none | Every executable mapped: all RELs (4,905 functions; `movie_module` from the CRI Sofdec link order, `sample` provisional) and the DOL (2,230 functions in 268 TUs, plus a `.init` map); some boundaries and names are inferred and say so |
-| R1: one unit per TU | 3,214 code units; 56 split REL source containers; 1,095 `noprologue` blocks | 1,139 code units; 63 split REL source containers and 267 of 268 DOL text-map entries touching one unit; 780 `noprologue` blocks (86 in regional files) |
-| R2/R3: data ownership, build independence | 4,565 data units; 1,214 pool-remapped units; `.fzgxpool` primers in 142 files; 8,684 scaffolding names | 605 data units; 494 pool-remapped units; primers in 86 files; 4,664 scaffolding names |
-| R4: platform boundary (REL source) | 338 hardware-address literals; 675 MWCC intrinsic calls | 12 literals; 4 intrinsic calls |
-| R5: portable game C (REL source) | 404 address-to-integer casts; 274 pointer views of `unk_` fields | 49 casts; 60 views |
-| R6: compiler-diff devices | 92 marked; 816 optimizer-pragma setters | 528 marked; 595 setters. The marked count rose because existing steering was labelled as devices, not added |
-| R7: naming | 6,395 `fn_` functions | 6,314 |
+| TU map | RELs: 14 `tus.json` covering 4,074 functions; DOL: none | Every executable mapped: all RELs (4,974 functions; `movie_module` from the CRI Sofdec link order, `sample` provisional) and the DOL (2,230 functions in 270 TUs, plus a `.init` map); some boundaries and names are inferred and say so |
+| R1: one unit per TU | 3,214 code units; 56 split REL source containers; 1,095 `noprologue` blocks | 798 code units; 16 of 213 REL TU files still build as several units, 269 of 270 DOL TUs build as one unit; 538 `noprologue` blocks |
+| R2/R3: data ownership, build independence | 4,565 data units; 1,214 pool-remapped units; `.fzgxpool` primers in 142 files; 8,684 scaffolding names | 398 data units; 256 pool-remapped units; primers in 49 files; 3,293 scaffolding names |
+| R4: platform boundary (REL source) | 338 hardware-address literals; 675 MWCC intrinsic calls | 4 literals; 2 intrinsic calls |
+| R5: portable game C (REL source) | 404 address-to-integer casts; 274 pointer views of `unk_` fields | 0 casts; 18 views |
+| R6: compiler-diff devices | 92 marked; 816 optimizer-pragma setters | 366 marked; 276 setters. The marked count rose because existing steering was labelled as devices, not added |
+| R7: naming | 6,395 `fn_` functions | 6,313 |
 
 These are separate gates: a green hash or object report does not prove the source is natural,
 device-free or portable. See the [assembly and device policy](docs/ASM_POLICY.md) and the
@@ -65,12 +65,12 @@ device-free or portable. See the [assembly and device policy](docs/ASM_POLICY.md
 
 ### Next Steps
 
-1. **TU collapse of the remaining REL files** (R1, R3): 63 REL TU files still build as several
-   units, most of them in `main_rel` (456 units), `movie_module` (161), `customize` (117) and
-   `interview` (51). The pipeline is `tools/consolidate/rel_unit_split.py` -> `fzgx tutruth` ->
+1. **TU collapse of the remaining REL files** (R1, R3): 16 REL TU files still build as several
+   units; code units remain mostly in `main_rel` (273 units), `customize` (106) and
+   `movie_module` (85). The pipeline is `tools/consolidate/rel_unit_split.py` -> `fzgx tutruth` ->
    `tools/consolidate/relmerge.py` (see [TU_COLLAPSE.md](docs/TU_COLLAPSE.md)). Reconciliation
    now checks each matching region and keeps named prologue data with the split that owns it.
-2. **Data ownership** (R2): 605 import units remain. Import units are now large merged ranges, so
+2. **Data ownership** (R2): 398 import units remain. Import units are now large merged ranges, so
    the count alone understates the data left. Evidence that moves a range to its file: a literal
    pool that repeats a value, a section that restarts 8-byte aligned, a literal shared by two units.
 3. **Platform boundary and portable C** (R4, R5): route hardware and intrinsics through SDK

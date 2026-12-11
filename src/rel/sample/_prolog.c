@@ -44,7 +44,7 @@ u32 _prolog(void) {
     v0 = t0 * (((OSGetTick()) & (t0 - 1)) + 1);
     t2 = fn_18_3FC((0x2CA0000 - 7570), (0x10000 - 12838), 24859, (0x680000 + 17194));
     v1 = -t2;
-    name = (u8 *)(((u32)&loc_47.a[3] & ~0x3));
+    name = (u8 *)(((uintptr_t)&loc_47.a[3] & ~0x3));
     lab_t0 = name;
     t3 = memset(lab_t0, 98, 40);
     PPC_STWBRX(*(u32 *)magic ^ 11566, name, 0);

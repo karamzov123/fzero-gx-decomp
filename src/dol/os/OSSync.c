@@ -33,7 +33,3 @@ void __OSInitSystemCall(void) {
     __sync();
     ICInvalidateRange(addr, 0x100);
 }
-
-// fn_80010140: empty in retail (single blr).
-void fn_80010140(void) {
-}

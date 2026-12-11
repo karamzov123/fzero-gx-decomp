@@ -21,6 +21,8 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 typedef unsigned long size_t;
+typedef unsigned long uintptr_t;
+typedef signed long intptr_t;
 
 #ifndef NULL
 #define NULL ((void *)0)

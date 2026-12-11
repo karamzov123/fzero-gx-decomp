@@ -1,10 +1,13 @@
 """Merge every unit of a block-format REL TU file into one unit.
 
-  relmerge.py rel/MODULE/TU.c [--keep SYM,...] [--apply]
+  relmerge.py rel/MODULE/TU.c [--keep SYM,...] [--own] [--apply]
 
 Regions: when the committed units disagree on matching_for, the merged unit is USA-only and every
 committed unit that also matched Japan or PAL is kept for those regions in regional_fragments.json
 (its committed blocks in <tu>_regional.c). Commit before merging: git HEAD is the regional source.
+
+--own: the merged object defines its .rodata/.data/.bss itself (compare them with retail first);
+no pool map is written and poolfix is not run. Give the unit those ranges and retire the data units after.
 
 --keep leaves the units holding those functions as they are and merges the others (they must be
 contiguous): a function that only matches under another compiler stays its own unit. When the
@@ -59,10 +62,12 @@ def attempt(us, names, tf, mv, cf):
     if r.returncode:
         return None, ['does not compile: ' + r.stdout[-300:]]
     new, newc = relocs(str(o)), code(str(o))
+    new_defs = {n: (s, v, sz) for n, s, v, sz, _ in objsig.sig(o)['defs']}
     pool, bad = {}, []
     for u in us:
         oldo = f'build/GFZE01/src/{u["source"][:-2]}.o'
         old, oldc = relocs(oldo), code(oldo)
+        old_defs = {n: (s, v, sz) for n, s, v, sz, _ in objsig.sig(pathlib.Path(oldo))['defs']}
         for f in u['symbols']:
             a, b = sorted(new.get(f, [])), sorted(old.get(f, []))
             if [x[:2] for x in a] != [x[:2] for x in b]: bad.append((f, 'reloc layout differs')); continue
@@ -73,12 +78,28 @@ def attempt(us, names, tf, mv, cf):
             if len(x) != len(y) or words: bad.append((f, f'{len(words)} words differ')); continue
             for (off, t, s1, a1), (_, _, s2, a2) in zip(a, b):
                 if s1 == s2 and a1 == a2: continue
+                if s1.startswith('...') and s2 in new_defs:
+                    sec = '.' + s1[3:].rsplit('.', 1)[0]
+                    if new_defs[s2][0] == sec and new_defs[s2][1] + a2 == a1:
+                        continue
+                # two names for one address: both defined in the merged object, same section and offset
+                if s1 in new_defs and s2 in new_defs and new_defs[s1][0] == new_defs[s2][0] \
+                        and new_defs[s1][1] + a1 == new_defs[s2][1] + a2:
+                    continue
+                if s1.startswith('@') and s2.startswith('@') and a1 == a2 and s1 in new_defs and s2 in old_defs:
+                    if new_defs[s1] == old_defs[s2]:
+                        continue
+                # --own: a named object the merged unit defines in a data section takes over the retail (dtk)
+                # name at that address; one consistent pairing per name (the link hash checks the address)
+                if '--own' in sys.argv and s1 in new_defs and s2 not in new_defs and a1 == a2 \
+                        and new_defs[s1][0] in ('.rodata', '.data', '.bss', '.sdata', '.sdata2', '.sbss'):
+                    if pool.setdefault(s1, s2) == s2: continue
                 if not (s1.startswith('@') or s1.startswith('...') or '__fzgx_offset_' in s1 or s1.startswith('fzgx_')): bad.append((f, off, s1, s2)); continue
                 delta = a2 - a1
                 tgt = s2 if delta == 0 else f'{s2}+0x{delta:X}' if delta > 0 else None
                 if tgt is None or tgt.startswith('@'): bad.append((f, off, s1, s2, delta)); continue
                 if pool.setdefault(s1, tgt) != tgt: bad.append((f, s1, pool[s1], tgt))
-    if not bad and pool:
+    if not bad and pool and '--own' not in sys.argv:
         pargs = ','.join(f'{k}={v}' for k, v in sorted(pool.items()))
         pr = subprocess.run(['python3', 'tools/fzgx/poolfix.py', str(o), pargs], capture_output=True, text=True)
         if pr.returncode:
@@ -153,6 +174,8 @@ def main():
     m = re.search(rf'^{re.escape(first["source"])}:\n((?:\t.*\n)*)', st, re.M)
     st = st[:m.start(1)] + body + st[m.end(1):]
     regions, fragments, regional_text = regional(tu, own, keep)
+    if '--own' in sys.argv:
+        pool = {}   # the merged unit defines its literals and data itself (see --own)
     first['symbols'] = names; first['pool'] = pool
     first['mw_version'] = model.get('mw_version'); first['extra_cflags'] = list(model.get('extra_cflags') or [])
     first.pop('own', None); first.pop('pool_for', None)
@@ -218,7 +241,11 @@ def regional(tu, own, keep):
         if not frags:
             return ['GFZE01'], [], ''
         if any(existing & set(f['symbols']) for f in frags):
-            sys.exit(f'{rtu} partially defines {sorted(existing & set(names))}')
+            rtu = tu[:-2] + '_regional_2.c'
+            for f in frags:
+                f['tu'] = rtu
+            rtf = tufile.TuFile(new_pro, [b for b in htf.blocks if b.name in names])
+            return ['GFZE01'], frags, rtf.render()
         if ertf.prologue.strip() != new_pro.strip():
             # Keep each newly appended unit self-contained against its HEAD prologue
             for u in frags:

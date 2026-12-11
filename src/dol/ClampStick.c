@@ -66,7 +66,7 @@ typedef struct PADClampRegion {
     s8 radSubstick;
 } PADClampRegion;
 
-extern const PADClampRegion lbl_8008FF40;
+static const PADClampRegion ClampRegion = {30, 180, 15, 72, 40, 15, 59, 31, 56, 44};
 
 void ClampStick(s8 *px, s8 *py, s8 max, s8 xy, s8 min);
 
@@ -88,11 +88,11 @@ void PADClamp(PADStatus *status) {
         if (status->err != 0) {
             continue;
         }
-        ClampStick(&status->stickX, &status->stickY, lbl_8008FF40.maxStick, lbl_8008FF40.xyStick,
-                   lbl_8008FF40.minStick);
-        ClampStick(&status->substickX, &status->substickY, lbl_8008FF40.maxSubstick,
-                   lbl_8008FF40.xySubstick, lbl_8008FF40.minSubstick);
-        ClampTrigger(&status->triggerLeft, lbl_8008FF40.minTrigger, lbl_8008FF40.maxTrigger);
-        ClampTrigger(&status->triggerRight, lbl_8008FF40.minTrigger, lbl_8008FF40.maxTrigger);
+        ClampStick(&status->stickX, &status->stickY, ClampRegion.maxStick, ClampRegion.xyStick,
+                   ClampRegion.minStick);
+        ClampStick(&status->substickX, &status->substickY, ClampRegion.maxSubstick,
+                   ClampRegion.xySubstick, ClampRegion.minSubstick);
+        ClampTrigger(&status->triggerLeft, ClampRegion.minTrigger, ClampRegion.maxTrigger);
+        ClampTrigger(&status->triggerRight, ClampRegion.minTrigger, ClampRegion.maxTrigger);
     }
 }

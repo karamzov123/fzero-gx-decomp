@@ -1,0 +1,5 @@
+# Local symbols that the dead-stripping link may remove (tools/rel_strip_check.py).
+# Each entry is a static helper that MWCC inlined at every call. Retail holds the inlined copy.
+profile_ending_movie  # profile.c, inlined one time in fn_16_14D4
+profile_layout_rodata_4  # profile.c, WARNING: compiler-diff device. Layout stub holding .rodata 0x4..0x30 ahead of fn_16_1038's own literals (a stripped helper). Retail has no copy
+profile_layout_rodata_30  # profile.c, WARNING: compiler-diff device. Layout stub holding .rodata 0x30..0x4C (camera and colour constants). Retail has no copy

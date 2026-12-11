@@ -229,10 +229,10 @@ void DCT_FsriInitSparseTbl(void) {
         }
     }
 }
+#pragma opt_loop_invariants reset
 /* fzgx:end DCT_FsriInitSparseTbl */
 
 /* fzgx:begin fn_12_5548 */
-#pragma opt_loop_invariants reset
 
 void fn_12_5548(DctFsriParams *params) {
     memset(params, 0, sizeof(*params));

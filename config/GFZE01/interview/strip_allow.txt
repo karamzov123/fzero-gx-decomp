@@ -1,0 +1,7 @@
+# Local symbols that the dead-stripping link may remove (tools/rel_strip_check.py).
+# Layout stubs of interview.c (marked compiler-diff devices): their code is stripped, their literals and
+# first accesses fix the retail .rodata and .bss order.
+interview_layout_bss_order   # interview.c, .bss first-access order
+interview_layout_rodata_2c   # interview.c, colour table at .rodata 0x2C
+interview_layout_rodata_f8   # interview.c, literals at .rodata 0xF8/0x100
+interview_layout_rodata_200  # interview.c, literals at .rodata 0x200

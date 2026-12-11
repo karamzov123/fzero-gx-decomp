@@ -2,7 +2,7 @@
 #include "types.h"
 
 extern void OSRegisterVersion(const char *id);
-extern void fn_8001E7E4(void (*)(void));
+extern void ARRegisterDMACallback(void (*)(void));
 extern const char *lbl_801A64E0;
 struct ARQRequest;
 
@@ -106,7 +106,7 @@ void ARQInit(void) {
         lbl_801A6A08 = 0;
         lbl_801A6A00 = 0;
         lbl_801A6A20 = 4096;
-        fn_8001E7E4(__ARQInterruptServiceRoutine);
+        ARRegisterDMACallback(__ARQInterruptServiceRoutine);
         lbl_801A6A10 = 0;
         lbl_801A6A14 = 0;
         lbl_801A6A18 = 0;

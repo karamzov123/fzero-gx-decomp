@@ -1866,6 +1866,7 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     fn_1_52070(320);
     }
 }
+#pragma pool_data reset
 /* fzgx:end fn_1_133E04 */
 
 /* fzgx:begin fn_1_134A4C */
@@ -6785,6 +6786,7 @@ u8 lbl_1_data_41E1C[0x8] = "NO DATA";
 u8 lbl_1_data_41E24[0xF] = "%02d;%02d<%03d";
 char lbl_1_data_41E34[16] = "Very Heavy Load";
 u8 lbl_1_data_41E44[0x9] = {0x92U, 0xB4U, 0x8FU, 0x64U, 0x97U, 0xCAU, 0x8BU, 0x89U, 0x00U};
+#pragma opt_propagation reset
 /* fzgx:end fn_1_13D02C */
 
 /* fzgx:begin fn_1_13D460 */
@@ -7340,6 +7342,7 @@ void fn_1_13EA9C(void) {
     fn_1_4CE48(textp, lbl_1_rodata_8E88);
 }
 #pragma opt_common_subs reset
+#pragma opt_propagation reset
 /* fzgx:end fn_1_13EA9C */
 
 /* fzgx:begin fn_1_13EDDC noprologue */
@@ -8835,6 +8838,8 @@ void fn_1_13FB8C(u32 arg0, u32 arg1, s16 arg2, s16 arg3, s32 arg4, f32 arg5) {
 }
 
 u32 lbl_1_data_42194 = 0x819A0000U;
+#pragma opt_loop_invariants reset
+#pragma opt_common_subs reset
 /* fzgx:end fn_1_13FB8C */
 
 /* fzgx:begin fn_1_14083C */

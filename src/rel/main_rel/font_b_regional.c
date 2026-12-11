@@ -1837,6 +1837,7 @@ FrameColor fn_1_539CC(const FrameColor *a, const FrameColor *b, f32 t) {
     color.a = a->a * t + b->a * ((lbl_1_rodata_2754) - t);
     return color;
 }
+#pragma fp_contract reset
 /* fzgx:end fn_1_539CC */
 
 /* fzgx:begin fn_1_53B14 noprologue */
@@ -2119,6 +2120,7 @@ void fn_1_53C9C(u8 *color, s32 id, f32 x, f32 y, f32 z, f32 s, f32 t)
     p.b = 10;
     fn_1_50190(&p, a, b, 8.0f, 8.0f, 8.0f, 8.0f);
 }
+#pragma pool_data reset
 /* fzgx:end fn_1_53C9C */
 
 /* fzgx:begin fn_1_53E40 noprologue */

@@ -1,22 +1,21 @@
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/alloc.h"
+#include "rel/main_rel/heap.h"
 #define LiveCamera _cam_LiveCamera
 #define live_camera _cam_live_camera
 #include "rel/main_rel/camera.h"
 #undef LiveCamera
 #undef live_camera
 
-extern char lbl_1_data_2C9C[20];
-extern void OSPanic(const char *message, int line, const char *file, ...);
-extern void fn_80009AA8(u32 value, u32 count, const char *file, int line);
+extern void OSPanic(const char *file, int line, const char *msg, ...);
+extern void fn_80009AA8(int heap, void *ptr, const char *file, int line);
 extern u32 fn_1_435C(u32 value);
 extern void fn_1_426C(s16 value);
 u32 lbl_1_bss_F60[2];
 extern s32 memcmp(Obj_1_bss_7AC20 *, u32 *, u32);
 extern u32 lbl_801A6410;
-extern Obj_1_bss_F68_Target *fn_1_45D0(u32, u32, u8 *, u32);
-extern void fn_800793D4(Obj_1_bss_F68_Target *, u32, u32);
+extern u32 fn_800793D4(void *dst, u32 value, u32 size);
 extern void fn_1_6394(void);
 extern void fn_1_63D4(void);
 extern void fn_1_DF74(void);
@@ -35,39 +34,206 @@ extern void fn_1_4060(void);
 
 
 extern u16 fn_1_3F8C();
-
-static char lbl_1_data_2CD0[] = "alloc.c";
+extern void *OSGetArenaLo(void);
+extern void *OSGetArenaHi(void);
+extern int fn_80008E84(int heap);
+extern void *fn_80008EC8(void *arenaStart, void *arenaEnd, int maxHeaps);
+extern int fn_80008F60(void *start, void *end);
+extern u32 fn_80009064(u32);
+extern long fn_80009FA4(int heap);
+extern long fn_800090A4(int heap);
+extern void *fn_80009830(int heap, s32 size, const char *file, int line);
+extern void fn_1_481E8(int arg0);
+extern u32 fn_1_566DC(void);
+extern u32 fn_80077848(void);
+extern u32 fn_8007785C(u32 count, s32 useArena);
+extern u32 OSReport(const void *, ...);
+extern u32 lbl_801A6CF8;
+extern u32 lbl_801A6CFC;
 
 typedef struct {
-    u32 unk_00;
-    u32 unk_04;
-    u32 unk_08;
-} Fn1_4928Entry;
+    int heap;
+    u32 frames;
+    void *ptr;
+} DelayFreeEntry;
 
-extern Fn1_4928Entry lbl_1_bss_DCC[32];
+u32 lbl_1_bss_DB8 = 0;
+u32 lbl_1_bss_DBC = 0;
+u32 lbl_1_data_2C70 = -1;
+char lbl_1_data_2C74[] = "Alloc: warning : allocate size is 0.\n";
+char lbl_1_data_2C9C[] = "Cannot free memory.";
+char lbl_1_data_2CB0[] = "Not enought [free delay elem].";
+static char lbl_1_data_2CD0[] = "alloc.c";
+
+s32 lbl_1_bss_DC0;
+int lbl_1_bss_DC4;
+u32 lbl_1_bss_DC8;
+DelayFreeEntry lbl_1_bss_DCC[33];
+
+void fn_1_4404(void) {
+    lbl_1_data_2C70 = fn_80008E84(lbl_1_bss_DC0);
+}
+
+void fn_1_4438(void) {
+    lbl_1_data_2C70 = fn_80008E84(lbl_1_bss_DC4);
+}
+
+void fn_1_446C(void) {
+    fn_80008E84(lbl_1_data_2C70);
+    lbl_1_data_2C70 = -1;
+}
+
+int fn_1_44A4(void) {
+    return lbl_1_bss_DC4;
+}
+
+void fn_1_44B4(void) {
+    void *hi = OSGetArenaHi();
+    void *lo = OSGetArenaLo();
+    lbl_1_bss_DC8 = (u32)fn_80008EC8(lo, hi, 8);
+    lbl_1_bss_DC4 = fn_80008F60((void *)lbl_1_bss_DC8, (void *)(lbl_1_bss_DC8 + 0xE0000 - 2848));
+    lbl_1_bss_DC0 = -1;
+}
+
+s32 fn_1_451C(void) {
+    void *hi = OSGetArenaHi();
+    int heap;
+    OSGetArenaLo();
+    fn_1_481E8(188);
+    for (heap = lbl_1_bss_DC4 + 1; heap < 8; heap++) {
+        if ((u32)fn_80009FA4(heap) != 0xFFFFFFFF) {
+            fn_80009064(heap);
+        }
+    }
+    lbl_1_bss_DC0 = fn_80008F60((void *)(lbl_1_bss_DC8 + 0xE0000 - 2848), hi);
+    fn_80008E84(lbl_1_bss_DC0);
+    fn_80077848();
+    fn_8007785C(fn_1_566DC(), 0);
+    return lbl_1_bss_DC0;
+}
+
+void *fn_1_45D0(int heap, s32 size, const char *file, int line) {
+    void *allocation;
+
+    if (size == 0) {
+        OSReport(lbl_1_data_2C74);
+        return NULL;
+    }
+    allocation = fn_80009830(heap, size, file, line);
+    if (allocation == NULL) {
+        fn_800090A4(heap);
+        return NULL;
+    }
+    return allocation;
+}
+
+
+
+void *fn_1_4630(int heap, s32 size, const char *file, int line) {
+    void *allocation = fn_1_45D0(heap, size, file, line);
+    fn_800793D4(allocation, 0, size);
+    return allocation;
+}
+
+
+void fn_1_46B4(int heap, void *allocation, const char *file, int line) {
+    if (allocation == NULL) {
+        OSPanic(file, line, lbl_1_data_2C9C);
+    }
+    fn_80009AA8(heap, allocation, file, line);
+}
+
+
+
+void fn_1_4730(int heap, void *allocation, u32 size, const char *file, int line) {
+    s32 remaining;
+    DelayFreeEntry *entry;
+
+    if (allocation == NULL) {
+        OSPanic(file, line, lbl_1_data_2C9C);
+    }
+    if (size == 0) {
+        if (allocation == NULL) {
+            OSPanic(file, line, lbl_1_data_2C9C);
+        }
+        fn_80009AA8(heap, allocation, file, line);
+    }
+
+    entry = (((DelayFreeEntry *)&lbl_1_bss_DCC));
+    remaining = 0x20;
+    while (remaining > 0) {
+        if (entry->ptr == NULL) {
+            break;
+        }
+        remaining--;
+        entry++;
+    }
+    if (remaining == 0) {
+        OSPanic(file, line, lbl_1_data_2CB0);
+    }
+    entry->heap = heap;
+    entry->frames = size;
+    entry->ptr = allocation;
+}
+
+
+s32 fn_1_48B0(u32 arg0, u32 arg1) {
+    s32 v0;
+    v0 = (arg1 * ((lbl_801A6CF8 - arg0) / arg1));
+    if ((arg1 * ((lbl_801A6CF8 - arg0) / arg1)) < lbl_801A6CFC) {
+    v0 = 0;
+    return v0;
+    }
+    lbl_801A6CF8 = v0;
+    return v0;
+}
+
+
+
+
+#pragma opt_propagation off
+s32 fn_1_48E8(u32 arg0, u32 arg1) {
+    u32 step;
+    u32 *counter;
+    u32 value;
+    s32 result;
+    u32 total;
+
+    counter = &lbl_801A6CFC;
+    value = *counter;
+    step = ((value - 1) / arg1) + 1;
+    result = arg1 * step;
+    total = result + arg0;
+    if (total > (*(u32 *)&lbl_801A6CF8)) {
+        return 0;
+    }
+    *counter = total;
+    return result;
+}
+#pragma opt_propagation reset
 
 u32 lbl_1_bss_F58;
 u32 lbl_1_bss_F5C;
 
 void fn_1_4928(void) {
-    u32 value;
-    u32 count;
+    int heap;
+    void *ptr;
     s32 remaining;
-    Fn1_4928Entry *entry;
+    DelayFreeEntry *entry;
 
     entry = lbl_1_bss_DCC;
     remaining = 0x20;
     while (remaining > 0) {
-        if (entry->unk_08 != 0) {
-            entry->unk_04--;
-            if (entry->unk_04 == 0) {
-                count = entry->unk_08;
-                value = entry->unk_00;
-                if (count == 0) {
+        if (entry->ptr != NULL) {
+            entry->frames--;
+            if (entry->frames == 0) {
+                ptr = entry->ptr;
+                heap = entry->heap;
+                if (ptr == NULL) {
                     OSPanic(lbl_1_data_2CD0, 0x15b, lbl_1_data_2C9C);
                 }
-                fn_80009AA8(value, count, lbl_1_data_2CD0, 0x15b);
-                entry->unk_08 = 0;
+                fn_80009AA8(heap, ptr, lbl_1_data_2CD0, 0x15b);
+                entry->ptr = NULL;
             }
         }
         remaining--;

@@ -513,27 +513,27 @@
     {
       "symbol": "PSMTXIdentity",
       "form": "asm-function",
-      "sha256": "4ea214f8a0b0be9bd92ad1de41ca41e5f459adb46c5a9b2ba3d843fe2a3673ad",
-      "evidence": "Dolphin SDK mtx/mtx.c writes PSMTXIdentity, PSMTXScale and PSMTXQuat as CodeWarrior asm functions (nofralloc): retail 0x80015B24..0x80015C1C stores and computes matrix rows with psq_l/psq_st, ps_merge, ps_madd/ps_nmsub/ps_sum and fres, paired-single code MWCC does not generate from C, with no compiler frames; the light projection matrices (C_MTXLightFrustum/C_MTXLightPerspective) are compiled C in the same TU."
+      "sha256": "55b01b836ca1202903165c6590d44524cdeb0d775bd246a5d962264d4de87c4f",
+      "evidence": "Dolphin SDK mtx/mtx.c writes PSMTXIdentity, PSMTXScale and PSMTXQuat as CodeWarrior asm functions (nofralloc): retail 0x80015B24..0x80015C1C stores and computes matrix rows with psq_l/psq_st, ps_merge, ps_madd/ps_nmsub/ps_sum and fres, paired-single code MWCC does not generate from C, with no compiler frames; the light projection matrices (C_MTXLightFrustum/C_MTXLightPerspective) are compiled C in the same TU. Rewritten as C functions with asm blocks (register f32 constants), the three bodies still match but MWCC GC/1.2.5n then schedules the following C_MTXLightFrustum/C_MTXLightPerspective differently (30+ differing words), so whole asm functions precede them in the original. The asm loads its constants as float literal operands (lfs f0, 0.0f), which share the TU pool with the C literals."
     },
     {
       "symbol": "PSMTXScale",
       "form": "asm-function",
-      "sha256": "73e0c8d70ab98fa26afca17202661b859f0bf9574bcd5d166d3b46162307b4d0",
-      "evidence": "Dolphin SDK mtx/mtx.c writes PSMTXIdentity, PSMTXScale and PSMTXQuat as CodeWarrior asm functions (nofralloc): retail 0x80015B24..0x80015C1C stores and computes matrix rows with psq_l/psq_st, ps_merge, ps_madd/ps_nmsub/ps_sum and fres, paired-single code MWCC does not generate from C, with no compiler frames; the light projection matrices (C_MTXLightFrustum/C_MTXLightPerspective) are compiled C in the same TU."
+      "sha256": "491f58781750180875604699599c041f6646bca2f85ca02fe8dcf02709bb657a",
+      "evidence": "Dolphin SDK mtx/mtx.c writes PSMTXIdentity, PSMTXScale and PSMTXQuat as CodeWarrior asm functions (nofralloc): retail 0x80015B24..0x80015C1C stores and computes matrix rows with psq_l/psq_st, ps_merge, ps_madd/ps_nmsub/ps_sum and fres, paired-single code MWCC does not generate from C, with no compiler frames; the light projection matrices (C_MTXLightFrustum/C_MTXLightPerspective) are compiled C in the same TU. Rewritten as C functions with asm blocks (register f32 constants), the three bodies still match but MWCC GC/1.2.5n then schedules the following C_MTXLightFrustum/C_MTXLightPerspective differently (30+ differing words), so whole asm functions precede them in the original. The asm loads its constants as float literal operands (lfs f0, 0.0f), which share the TU pool with the C literals."
     },
     {
       "symbol": "PSMTXQuat",
       "form": "asm-function",
-      "sha256": "1ec98cbdd31ffb92668b0bc618fdc5029190af424c51ae00ae188fff2417709d",
-      "evidence": "Dolphin SDK mtx/mtx.c writes PSMTXIdentity, PSMTXScale and PSMTXQuat as CodeWarrior asm functions (nofralloc): retail 0x80015B24..0x80015C1C stores and computes matrix rows with psq_l/psq_st, ps_merge, ps_madd/ps_nmsub/ps_sum and fres, paired-single code MWCC does not generate from C, with no compiler frames; the light projection matrices (C_MTXLightFrustum/C_MTXLightPerspective) are compiled C in the same TU."
+      "sha256": "1ce607b9ca568e9e11ab176dfcc122bc5522c9e5741adcd55a41d56e6e651bbc",
+      "evidence": "Dolphin SDK mtx/mtx.c writes PSMTXIdentity, PSMTXScale and PSMTXQuat as CodeWarrior asm functions (nofralloc): retail 0x80015B24..0x80015C1C stores and computes matrix rows with psq_l/psq_st, ps_merge, ps_madd/ps_nmsub/ps_sum and fres, paired-single code MWCC does not generate from C, with no compiler frames; the light projection matrices (C_MTXLightFrustum/C_MTXLightPerspective) are compiled C in the same TU. Rewritten as C functions with asm blocks (register f32 constants), the three bodies still match but MWCC GC/1.2.5n then schedules the following C_MTXLightFrustum/C_MTXLightPerspective differently (30+ differing words), so whole asm functions precede them in the original. The asm loads its constants as float literal operands (lfs f0, 0.0f), which share the TU pool with the C literals."
     }
   ],
   "src/dol/axfx/reverb_std.c": [
     {
       "symbol": "fn_800248D4",
       "form": "asm-function",
-      "sha256": "f37a1a72db19bbd1a4edaa96bd001db312acbd765660d122390b61d460f0d7e2",
+      "sha256": "c17a4161ce0e2096236026a83c954f144b53b79e0ffce3b2a3b787439ad49c56",
       "evidence": "Dolphin SDK axfx/reverb_std.c writes the reverb kernel (HandleReverb) as a CodeWarrior asm function: retail 0x800248D4..0x80024C88 builds its own frame with stwu/stmw r17 and stfd f14-f20, converts samples through the 0x43300000 bias word by hand and schedules the delay-line FPR arithmetic manually, with lis/@ha loads of its constants that MWCC never emits for small data; the create, free, settings, shutdown and callback functions are compiled C in the same TU."
     }
   ],
@@ -1173,6 +1173,20 @@
       "form": "asm-function",
       "sha256": "0ff2531e53d9391b04fade83d9f3333ec523f233d4f43e74f4c8cd2e3176351a",
       "evidence": "Evidenced original assembly (docs/findings/gfze01-assembly-origin-audit.md#movie-gqr): frameless li/oris/mtspr GQR7 leaf; MWCC has no mtspr intrinsic for it. DCT_FsriSetGqr in the CC0 MK Deception decomp is an asm block at this place in dct_fsri.c. It was a standalone .s unit that split dct_fsri.c; the 16 bytes are unchanged."
+    }
+  ],
+  "src/rel/movie_module/uty_ppc.c": [
+    {
+      "symbol": "fn_12_33664",
+      "form": "asm-function",
+      "sha256": "37277a853a51eda040354901049a9003e8b29e7e34ba14aac64c46e2c59a8280",
+      "evidence": "Retail movie_module 0x33664..0x33698: frameless GQR2..GQR7 restore in a single unrolled register sweep. The accepted standalone body is unchanged in the mapped CRI uty_ppc.c. See docs/findings/gfze01-assembly-origin-audit.md#movie-gqr."
+    },
+    {
+      "symbol": "fn_12_33698",
+      "form": "asm-function",
+      "sha256": "714afb8dc5e3a7220981f86a4c6258fe8c4ed8fa0d0b3c746e26dc4cfb14221c",
+      "evidence": "Retail movie_module 0x33698..0x336CC: frameless GQR2..GQR7 save in a single unrolled register sweep. The accepted standalone body is unchanged in the mapped CRI uty_ppc.c. See docs/findings/gfze01-assembly-origin-audit.md#movie-gqr."
     }
   ],
   "src/rel/movie_module/mpv_umc.c": [

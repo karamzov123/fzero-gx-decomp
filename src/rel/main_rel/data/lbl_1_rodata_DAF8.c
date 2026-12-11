@@ -11,7 +11,6 @@ extern const u16 lbl_1_rodata_DCD4[];
 extern const u16 lbl_1_rodata_DCDC[4][5][2];
 extern const u16 lbl_1_rodata_DD2C[4];
 extern const u16 lbl_1_rodata_DD34[6][3];
-extern const f32 lbl_1_rodata_DD58;
 
 
 #pragma explicit_zero_data on
@@ -88,9 +87,4 @@ __declspec(section ".rodata") const u16 lbl_1_rodata_DD2C[4] __attribute__((alig
 __declspec(section ".rodata") const u16 lbl_1_rodata_DD34[6][3] __attribute__((aligned(4))) = {
     0x0006U, 0x001CU, 0x0036U, 0x000CU, 0x0029U, 0x0041U, 0x0012U, 0x0027U, 0x003AU, 0x0018U, 0x002FU, 0x004AU, 0x0017U, 0x0024U, 0x003CU, 0x0000U, 0x0000U, 0x0000U
 };
-#pragma explicit_zero_data reset
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_1_rodata_DD58 __attribute__((aligned(4))) = 1000000.0f;
 #pragma explicit_zero_data reset

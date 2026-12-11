@@ -64,8 +64,8 @@ typedef struct {
 } AdxfPartitionEntry;
 
 extern s32 lbl_80186764;
-ADXFFile lbl_80186B68[16];
-u32 lbl_80186768[256];
+extern ADXFFile lbl_80186B68[16];
+extern u32 lbl_80186768[256];
 
 extern void fn_80046738(void);
 extern void fn_80046718(void);
@@ -246,3 +246,10 @@ void ADXF_Close(ADXFFile *file) {
         adxf_SetCmdHstry(3, 1, file, -1, -1);
     }
 }
+
+ADXFFile lbl_80186B68[16];
+u32 lbl_80186768[256];
+s32 lbl_80186764;
+ADXFCommandRecord lbl_80186664[16];
+u16 lbl_80186644[16];
+s32 lbl_80186640;

@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Make symbols.txt describe the data objects that one-unit TUs define (GFZE01).
 
-  sync_symbols.py [--apply] UNIT_SOURCE:SECTION...
+  sync_symbols.py [--apply] [--rename-map OUT.json] UNIT_SOURCE:SECTION...
 
 For each owned section, every global object of the compiled unit becomes a symbol with its real address and
 size (dtk's guess may span several objects or their padding). An object still named
 `OWNER__fzgx_offset_HEX` takes its address name in the TU and in symbols.txt. The last symbol ends with the section.
+An object the TU names differently from symbols.txt is reported (NAME); `--rename-map OUT.json` collects those whose
+symbols.txt name is a dtk address name ({old: new}), for `fzgx rename --map OUT.json` followed by
+`tools/consolidate/rename_regions.py OUT.json` (sources, units, every region's symbols.txt, TU maps).
 """
 import collections, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
@@ -16,9 +19,12 @@ import rel_define as R
 
 def main():
     apply = '--apply' in sys.argv
+    argv = sys.argv[1:]
+    rename_out = argv[argv.index('--rename-map') + 1] if '--rename-map' in argv else None
+    renames = {}
     units = json.load(open(A.UNITS)); nu = d.ninja_units()
     edits = {}
-    for arg in [a for a in sys.argv[1:] if not a.startswith('--')]:
+    for arg in [a for a in argv if not a.startswith('--') and a != rename_out]:
         src, sec = arg.split(':'); u = next(x for x in units if x['source'] == src and not x.get('data')); mod = u['module']
         tu = u.get('tu') or src
         lo, hi = A.ranges(open(A.splits_path(mod)).read())[src][sec]
@@ -46,7 +52,10 @@ def main():
             if a in at:
                 l = lines[at[a]]; have = re.match(r'(\S+) =', l)[1]
                 if have != name:
-                    print('NAME', hex(a), have, name); continue
+                    print('NAME', hex(a), have, name)
+                    if re.fullmatch(r'lbl_\w+_[0-9A-F]+', have) and not re.fullmatch(r'lbl_\w+_[0-9A-F]+', name):
+                        renames[have] = name
+                    continue
                 new = re.sub(r'size:0x\w+', f'size:0x{z:X}', l) if 'size:' in l else l.replace('type:object', f'type:object size:0x{z:X}')
                 if new != l: out.append((name, 'size', z)); lines[at[a]] = new
             else:
@@ -68,6 +77,9 @@ def main():
             for x in units:
                 if x is u and x.get('pool'):
                     pass
+    if rename_out:
+        pathlib.Path(rename_out).write_text(json.dumps(renames, indent=1) + '\n')
+        print('rename map:', renames)
     if apply:
         for p, lines in edits.items():
             pathlib.Path(p).write_text('\n'.join(lines))

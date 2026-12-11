@@ -5605,7 +5605,6 @@ static inline void sel_draw_player_icon(s16 player, const s16 *col, const s16 *r
     fn_1_4F734(&packet);
 }
 
-#pragma inline_max_size reset
 
 void fn_10_12024(void) {
     SelRow backup[6];

@@ -18,7 +18,7 @@ struct FSTEntry {
     uint nextEntryOrLength;
 };
 
-extern OSThreadQueue __DVDThreadQueue;
+OSThreadQueue __DVDThreadQueue;
 static char invalidShortName[] __attribute__((aligned(8))) =
     "DVDConvertEntrynumToPath(possibly DVDOpen or DVDChangeDir or DVDOpenDir): "
     "specified directory or file (%s) doesn't match standard 8.3 format. This "
@@ -336,7 +336,4 @@ u32 DVDGetTransferredSize(DVDCommandBlock *block) {
     case 1:
         return block->transferredSize + (block->currTransferSize - __DIRegs[6]);
     }
-}
-
-void fn_80017768(void) {
 }

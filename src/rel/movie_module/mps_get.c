@@ -45,7 +45,18 @@ typedef struct fn_12_6A18_MovieModule {
 extern s32 fn_12_6C78(u32 arg0);
 extern int fn_12_6D5C(int arg0, int arg1);
 
+typedef struct {
+    u8 pad_00[0xa0];
+    fn_12_68D4_MovieValues values;
+} fn_12_683C_MovieModule;
 
+int fn_12_683C(fn_12_683C_MovieModule *module, fn_12_68D4_MovieValues *result) {
+    if (fn_12_6C78((u32)module)) {
+        return fn_12_6D5C(0, 0xff020203);
+    }
+    *result = module->values;
+    return 0;
+}
 
 
 int fn_12_68D4(fn_12_68D4_MovieModule *module, fn_12_68D4_MovieValues *result) {

@@ -189,8 +189,8 @@ main_rel,fn_1_892CC,28,original-assembly,evidenced-assembly,24482d538 and config
 main_rel,fn_1_892E8,20,original-assembly,evidenced-assembly,24482d538 and config/original_assembly.json
 main_rel,fn_1_9DFB8,404,original-assembly,evidenced-assembly,19a2dbe0a and docs/findings/gfze01-main-rel-assembly-frontier.md#curve-evaluator-fn_1_9dfb8-origin-audit-evidenced-assembly
 movie_module,fn_12_12564,40,original-assembly,evidenced-assembly,209a5c4a3 and docs/findings/gfze01-assembly-origin-audit.md#movie-gqr
-movie_module,fn_12_33664,52,standalone-assembly,evidenced-assembly,docs/findings/gfze01-assembly-origin-audit.md#movie-gqr
-movie_module,fn_12_33698,52,standalone-assembly,evidenced-assembly,docs/findings/gfze01-assembly-origin-audit.md#movie-gqr
+movie_module,fn_12_33664,52,original-assembly,evidenced-assembly,docs/findings/gfze01-assembly-origin-audit.md#movie-gqr
+movie_module,fn_12_33698,52,original-assembly,evidenced-assembly,docs/findings/gfze01-assembly-origin-audit.md#movie-gqr
 movie_module,fn_12_3CB74,1488,standalone-assembly,mixed-review,docs/findings/gfze01-assembly-origin-audit.md#movie-middleware
 movie_module,fn_12_3D144,1248,standalone-assembly,mixed-review,docs/findings/gfze01-assembly-origin-audit.md#movie-middleware
 movie_module,fn_12_52E8,16,original-assembly,evidenced-assembly,4d45d5d99 and docs/findings/gfze01-assembly-origin-audit.md#movie-gqr

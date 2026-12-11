@@ -1006,7 +1006,7 @@ void fn_1_14A328(void) {
     }
     v17 = v16;
     if (fzgx_obj_lbl_1_bss_8E51D == 4) {
-    v1 = (u32)&lbl_1_bss_3C30;
+    v1 = (uintptr_t)&lbl_1_bss_3C30;
     v17 = *(u8 *)(v1 + 8);
     } else {
     v17 = p_lbl_1_bss_3C30->unk_9;
@@ -1069,10 +1069,10 @@ void fn_1_14A328(void) {
     }
     v33 = v32;
     if (fzgx_obj_lbl_1_bss_8E51D == 4) {
-    v1 = (u32)&lbl_1_bss_3C30;
+    v1 = (uintptr_t)&lbl_1_bss_3C30;
     v33 = *(u8 *)(v1 + 8);
     } else {
-    v1 = (u32)&lbl_1_bss_3C30;
+    v1 = (uintptr_t)&lbl_1_bss_3C30;
     v33 = *(u8 *)(v1 + 9);
     }
     v1 = 0x43300000;
@@ -1089,7 +1089,7 @@ case 6:
     if (lbl_1_bss_960 == 1) {
     fzgx_obj_lbl_1_bss_8E548 = 4;
     } else {
-    v1 = (u32)&lbl_1_bss_3C30;
+    v1 = (uintptr_t)&lbl_1_bss_3C30;
     v1 = *(u8 *)(v1 + 9);
     fzgx_obj_lbl_1_bss_8E548 = (u32)v1 < 6 ? v1 : 6;
     }
@@ -1132,10 +1132,10 @@ case 6:
     }
     v48 = v47;
     if (fzgx_obj_lbl_1_bss_8E51D == 4) {
-    v1 = (u32)&lbl_1_bss_3C30;
+    v1 = (uintptr_t)&lbl_1_bss_3C30;
     v48 = *(u8 *)(v1 + 8);
     } else {
-    v1 = (u32)&lbl_1_bss_3C30;
+    v1 = (uintptr_t)&lbl_1_bss_3C30;
     v48 = *(u8 *)(v1 + 9);
     }
     v1 = 0x43300000;
@@ -2344,7 +2344,6 @@ void fn_1_14B1FC(void) {
         fn_1_A2D84(0xA9010400);
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_1_14B1FC */
 
 /* fzgx:begin fn_1_14B4FC noprologue */
@@ -5566,6 +5565,7 @@ void fn_1_14E5E4(void *arg0, s16 arg1, f32 arg2) {
     drawKinds(arg0, a, b, arg1, 1, arg2);
     lbl_8006DC20();
 }
+#pragma opt_lifetimes reset
 /* fzgx:end fn_1_14E5E4 */
 
 /* fzgx:begin fn_1_14E8A4 */
@@ -5888,6 +5888,7 @@ char *fn_1_14EEC4(s16 index, char *obj, s16 subindex) {
 /* fzgx:end fn_1_14EEC4 */
 
 /* fzgx:begin fn_1_14EF40 */
+#pragma opt_lifetimes off
 typedef struct {
     u8 pad[4];
     f32 value;
@@ -5906,6 +5907,7 @@ s16 fn_1_14EF40(void *arg0, void *arg1, void *arg2) {
     fn_1_14E9E4( (int)(arg2), (Fn1_14EF40Value *)(&value));
     return (accum + value.value);
 }
+#pragma opt_lifetimes reset
 /* fzgx:end fn_1_14EF40 */
 
 /* fzgx:begin fn_1_14F014 */

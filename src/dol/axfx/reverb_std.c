@@ -103,9 +103,9 @@ typedef struct Fn80024D84_ReverbStdParam {
 } Fn80024D84_ReverbStdParam;
 
 extern void (*lbl_801A64FC)(void *);
-extern const f32 lbl_801A6FE8;
-extern const f32 lbl_801A6FEC;
-extern const f64 lbl_801A6FF0;
+static const f32 value0_3 = 0.3f;
+static const f32 value0_6 = 0.6f;
+static const f64 i2fMagic = 4503601774854144.0;
 
 /* Dolphin SDK axfx/reverb_std.c: the per-frame reverb kernel is a CodeWarrior asm function
  * in the original (hand-scheduled FPR code with its own stmw/stfd frame and the 2^52
@@ -121,12 +121,12 @@ asm void fn_800248D4(register s32 *input, register Fn800244C8_ReverbStd *rv) {
     stfd f18, 0x78(r1)
     stfd f19, 0x80(r1)
     stfd f20, 0x88(r1)
-    lis r31, lbl_801A6FE8@ha
-    lfs f6, lbl_801A6FE8@l(r31)
-    lis r31, lbl_801A6FEC@ha
-    lfs f9, lbl_801A6FEC@l(r31)
-    lis r31, lbl_801A6FF0@ha
-    lfd f5, lbl_801A6FF0@l(r31)
+    lis r31, value0_3@ha
+    lfs f6, value0_3@l(r31)
+    lis r31, value0_6@ha
+    lfs f9, value0_6@l(r31)
+    lis r31, i2fMagic@ha
+    lfd f5, i2fMagic@l(r31)
     lfs f2, 0xf0(r4)
     lfs f11, 0x11c(r4)
     lfs f8, 0x118(r4)

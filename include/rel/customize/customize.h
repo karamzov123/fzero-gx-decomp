@@ -45,9 +45,6 @@ typedef struct {
 } Obj_3_bss_7EBA4_Target;
 extern Obj_3_bss_7EBA4_Target *lbl_3_bss_7EBA4;
 
-// lbl_3_data_11DC: .data size 0x54, 3 refs from customize.c (own data block)
-extern u8 lbl_3_data_11DC[0x54];
-
 // lbl_3_bss_7EBA8: .bss size 0x4, 3 refs from customize.c
 extern u32 lbl_3_bss_7EBA8;
 

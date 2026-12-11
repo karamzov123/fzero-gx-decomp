@@ -67,7 +67,7 @@ extern const f64 lbl_1_rodata_5F8;
 extern const f32 lbl_1_rodata_600;
 extern const f32 lbl_1_rodata_604;
 extern const f32 lbl_1_rodata_608[13];
-extern const u32 lbl_1_rodata_63C[3];
+extern const u32 live_camera_up[3];
 extern const f32 lbl_1_rodata_648[26];
 #include "rel/main_rel/data/lbl_1_rodata_C08.h"
 #include "rel/main_rel/data/lbl_1_rodata_D80.h"

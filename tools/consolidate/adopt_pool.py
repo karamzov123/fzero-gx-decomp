@@ -65,7 +65,10 @@ def main():
     tus = {a for a in args if a.endswith('.c')}
     units = json.load(open(UNITS)); imports = json.load(open(IMPORTS)); nu = d.ninja_units()
     cnt = collections.Counter((u['module'], u.get('tu') or u['source']) for u in units if not u.get('data'))
-    objs = [str(p) for p in pathlib.Path('build/GFZE01').rglob('*.o') if '/obj/' not in str(p)]
+    # Only objects build.ninja still produces: build/ keeps stale objects of renamed or retired units.
+    ninja = pathlib.Path('build.ninja').read_text().replace('$\n', '')
+    built = {o for outs in re.findall(r'^build ([^:\n]*):', ninja, re.M) for o in outs.split() if o.endswith('.o')}
+    objs = [str(p) for p in pathlib.Path('build/GFZE01').rglob('*.o') if '/obj/' not in str(p) and str(p) in built]
     need = collections.defaultdict(set)
     for i in range(0, len(objs), 400):
         for line in subprocess.run(['build/binutils/powerpc-eabi-nm', '-u', '-A', *objs[i:i + 400]], capture_output=True, text=True).stdout.splitlines():

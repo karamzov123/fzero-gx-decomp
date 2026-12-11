@@ -66,6 +66,12 @@
  "live_camera": {
   "target": "LiveCamera"
  },
+ "lbl_1_data_44F4": {
+  "type": "s32"
+ },
+ "lbl_1_bss_17C4": {
+  "target": "Obj_1_bss_17C4_At0"
+ },
  "lbl_1_data_3FFBC": {
   "array": {
    "size": 4,
@@ -167,6 +173,109 @@
  },
  "lbl_1_bss_8FD68": {
   "type": "f32[4][4]"
+ },
+ "lbl_1_bss_77380": {
+  "array": {
+   "dims": [
+    256
+   ],
+   "size": 48
+  },
+  "fields": {
+   "24": "void *",
+   "2C": "void *"
+  }
+ },
+ "lbl_1_data_3E52C": {
+  "type": "s32"
+ },
+ "lbl_1_data_3E530": {
+  "type": "s32"
+ },
+ "lbl_1_data_3E538": {
+  "type": "s32"
+ },
+ "lbl_1_data_3E434": {
+  "type": "void (*[17])(void)"
+ },
+ "lbl_1_data_3E53C": {
+  "type": "s32[30]"
+ },
+ "lbl_1_data_3E5B4": {
+  "type": "u32[30]"
+ },
+ "lbl_1_data_3E894": {
+  "type": "char[6]"
+ },
+ "lbl_1_data_3E89C": {
+  "type": "char[4]"
+ },
+ "lbl_1_bss_6EAD0": {
+  "pointer_record": true,
+  "target_fields": {
+   "0": "struct ADXTHandle *",
+   "10": "u8[0x4A248]",
+   "4": "struct ADXTHandle *",
+   "4A258": "u8[0x4A248]"
+  }
+ },
+ "lbl_1_data_33F1C": {
+  "type": "char[8]"
+ },
+ "lbl_1_data_2A7E0": {
+  "arrays": {
+   "2": {
+    "size": 4
+   },
+   "8C": {
+    "size": 16
+   }
+  },
+  "elem_2": "BackgroundColor",
+  "elem_8C": "BackgroundFog",
+  "fields": {
+   "0": "s16",
+   "1C": "f32[4]",
+   "2C": "u32",
+   "30": "u32",
+   "34": "u32",
+   "38": "u32",
+   "40": "u32",
+   "44": "u32",
+   "48": "u32",
+   "4C": "u32",
+   "50": "u32",
+   "54": "u32",
+   "58": "u32",
+   "5C": "u32",
+   "6": "u8[4]",
+   "60": "u32",
+   "64": "s32",
+   "68": "u32",
+   "6C": "u32",
+   "70": "u8",
+   "74": "u32",
+   "78": "u32",
+   "7C": "u32",
+   "80": "u32",
+   "84": "s32",
+   "88": "u32",
+   "9C": "f32",
+   "A0": "u16",
+   "C": "u32[4]"
+  },
+  "fields_2": {
+   "0": "u8",
+   "1": "u8",
+   "2": "u8",
+   "3": "u8"
+  },
+  "fields_8C": {
+   "0": "s32",
+   "4": "s32",
+   "8": "f32",
+   "C": "f32"
+  }
  },
  "lbl_1_bss_7AE88": {
   "type": "u32",

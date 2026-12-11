@@ -43,7 +43,7 @@ void OSSetArenaHi(void *addr);
 void *memcpy(void *dest, const void *src, size_t n);
 
 
-extern u8 bb2Buf[((((u32)sizeof(DVDBB2) + 31) & ~31)) + 31];
+static u8 bb2Buf[((((u32)sizeof(DVDBB2) + 31) & ~31)) + 31];
 
 
 DVDDiskID *idTmp;

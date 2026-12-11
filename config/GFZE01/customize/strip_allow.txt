@@ -1,0 +1,20 @@
+# Local symbols that the dead-stripping link may remove (tools/rel_strip_check.py).
+# Static helpers inlined into customize.c whose out-of-line bodies are stripped:
+preload_archives               # customize.c, inlined into _prolog
+customize_save_panel           # customize.c, inlined into fn_3_4380
+message_position               # customize.c, inlined into dialog helpers
+# Layout stubs of customize.c (marked compiler-diff devices): their code is stripped, their literals and
+# first accesses fix the retail .rodata and .bss order.
+customize_layout_rodata_0      # customize.c, .rodata 0x0..0x27
+customize_layout_bss_order     # customize.c, .bss first-access order
+customize_layout_rodata_face   # customize.c, face/message literal order
+toolkit_layout_rodata_740      # toolkit.c, 0.0 (f64) at .rodata 0x740
+# toolkit_b.c: fn_3_2AAF4_frame is inlined into fn_3_2AAF4 (its out-of-line body is stripped); the rest are
+# layout stubs (marked compiler-diff devices) whose literals and first accesses fix the .rodata and .bss order.
+fn_3_2AAF4_frame               # toolkit_b.c, inlined into fn_3_2AAF4
+toolkit_b_turn_light           # toolkit_b.c, .rodata 0x768 (0.7f)
+toolkit_b_marker_colors        # toolkit_b.c, .rodata 0x76C..0x77B
+toolkit_b_reset_view           # toolkit_b.c, .rodata 0xA1C..0xA3F
+toolkit_b_reset_close_view     # toolkit_b.c, .rodata 0xA6C..0xA8F
+toolkit_b_layout_rodata_E10    # toolkit_b.c, .rodata 0xE10
+toolkit_b_layout_bss_order     # toolkit_b.c, .bss first-access order

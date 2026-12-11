@@ -1,3 +1,0 @@
-#include "types.h"
-
-u32 lbl_1_bss_DB0[2] __attribute__((aligned(16)));
