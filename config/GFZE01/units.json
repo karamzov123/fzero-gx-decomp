@@ -2826,7 +2826,7 @@
       "fn_80053BB4",
       "fn_80053BFC",
       "fn_80053DB4",
-      "lbl_80187380",
+      "ahxSynthSlots",
       "lbl_801873C0"
     ],
     "status": "matching",
@@ -4257,18 +4257,6 @@
     "source": "dol/data/lbl_80186630.c",
     "symbols": [
       "lbl_80186630"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_80187370.c",
-    "symbols": [
-      "lbl_80187370"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],

@@ -7847,42 +7847,6 @@
     "unit_size": 16,
     "unit_start": 2149082672
   },
-  "main:lbl_80187370": {
-    "address": 2149086064,
-    "align": 8,
-    "declarations": [
-      {
-        "declaration": "AdxtGlobal lbl_80187370",
-        "path": "src/dol/fn_80053A84.c"
-      },
-      {
-        "declaration": "u32 lbl_80187370[4]",
-        "path": "src/dol/fn_80053BB4.c"
-      },
-      {
-        "declaration": "u32 lbl_80187370[]",
-        "path": "src/dol/fn_80053BFC.c"
-      }
-    ],
-    "definition": "u32 lbl_80187370[4]",
-    "method": "declared-bss",
-    "module": "main",
-    "references": [
-      "fn_80053A84",
-      "fn_80053BB4",
-      "fn_80053BFC"
-    ],
-    "relocations": [],
-    "section": ".bss",
-    "section_size": 16,
-    "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
-    "size": 16,
-    "source": "dol/data/lbl_80187370.c",
-    "symbol": "lbl_80187370",
-    "unit_align": 8,
-    "unit_size": 16,
-    "unit_start": 2149086064
-  },
   "main:lbl_80192BD0": {
     "address": 2149133264,
     "align": 8,

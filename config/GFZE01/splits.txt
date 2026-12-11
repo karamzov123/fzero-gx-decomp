@@ -245,7 +245,7 @@ dol/ahx/ahx_synthobj.c:
 	.text       start:0x80053A38 end:0x80053EA0 align:4
 	.rodata     start:0x80091350 end:0x80091358 align:4
 	.data       start:0x8012B938 end:0x8012D9B8 align:4
-	.bss        start:0x80187380 end:0x801873D8 align:8
+	.bss        start:0x80187370 end:0x801873D8 align:8
 
 dol/ahx/ahx_player.c:
 	.text       start:0x80053EA0 end:0x8005466C align:4
@@ -1299,9 +1299,6 @@ dol/data/lbl_80178CB8.c:
 
 dol/data/lbl_80186630.c:
 	.bss        start:0x80186630 end:0x80186640 align:8
-
-dol/data/lbl_80187370.c:
-	.bss        start:0x80187370 end:0x80187380 align:8
 
 
 

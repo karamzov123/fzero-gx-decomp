@@ -3787,3 +3787,18 @@ different relocation labels. The linked DOL matches retail.
 `adx_stmc.c` owns the open-failure message at 0x80090990..0x800909C0
 (including alignment). Both files use GC/1.3.2 with read-only strings.
 This retires seven generated data units, leaving 28 in src/dol/data.
+
+### AHX synthesis state and coefficients (2026-12-11)
+
+`ahx_synthobj.c` now owns the whole GFZE01 .bss range
+0x80187370..0x801873D8. The reference count, initialization flag and two
+table pointers are separately zero-initialized statics. GC/1.3.2 places
+them before the 16 slots, so the allocator and release paths can access
+the same array directly. This removes the overlapping external struct
+view and the allocator's `opt_propagation off` device.
+
+The 0x2080-byte transform table at 0x8012B938 holds 2,048 big-endian
+single-precision coefficients and 32 floats of zeroed space. The initializer
+uses nine significant decimal digits and preserves negative zero. The
+initialization loop moves the coefficients to a 32-byte boundary in place.
+Retail objdiff matches .text, .rodata, .data and .bss in full.
