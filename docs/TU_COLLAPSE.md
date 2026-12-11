@@ -3824,3 +3824,20 @@ without the loop-invariant optimization pragma. MWCC instruction bytes
 match all 22 USA and Japan functions and all 14 PAL functions. Raw objdiff
 still distinguishes local string relocations and trailing string padding.
 All 48 linked hashes match.
+
+### EXI2 driver and debugger API are two files (2026-12-11)
+
+MetroTRK's EXI channel 2 code is two translation units. `trk/exi2_driver.c`
+(fn_8008E770..fn_8008ED70, the channel-2 EXIBios copy) owns the 0x18-byte
+`EXI2Control` in `.bss` (0x801A6398) and the `.sdata` pointer to it
+(0x801A6678). `trk/exi2.c` (fn_8008EDB0..fn_8008F450, the EXI2_* debugger
+API) owns its `.data` strings, the `.sdata` pointer to its input-pending byte
+(0x801A6680) and its `.sbss` state (0x801A6E18..). The evidence is the layout:
+each file's `.sdata` pointer sits at its own file's section start, eight bytes
+apart, which one TU could not produce. The shared interface is
+`include/dol/trk/exi2_driver.h`. The two standalone data units
+`dol/data/lbl_801A6678.c` and `lbl_801A6680.c` are retired, and the six objects
+are named (`exi2Control`, `exi2Channel`, `exi2InputPendingPtr`,
+`exi2InputPending`, `exi2ReadStarted`, `exi2Notify`) in all three regions.
+Both objects match retail in every section; all three regional builds pass
+their sixteen hashes and lint reports zero findings.

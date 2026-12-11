@@ -44374,7 +44374,7 @@
   {
    "symbol": "fn_8008E770",
    "module": "main",
-   "unit": "dol/trk/exi2.c",
+   "unit": "dol/trk/exi2_driver.c",
    "addr": 2148067184,
    "size": 580,
    "status": "matched",
@@ -44391,7 +44391,7 @@
   {
    "symbol": "fn_8008E9B4",
    "module": "main",
-   "unit": "dol/trk/exi2.c",
+   "unit": "dol/trk/exi2_driver.c",
    "addr": 2148067764,
    "size": 408,
    "status": "matched",
@@ -44408,7 +44408,7 @@
   {
    "symbol": "fn_8008EB4C",
    "module": "main",
-   "unit": "dol/trk/exi2.c",
+   "unit": "dol/trk/exi2_driver.c",
    "addr": 2148068172,
    "size": 64,
    "status": "matched",
@@ -44425,7 +44425,7 @@
   {
    "symbol": "fn_8008EB8C",
    "module": "main",
-   "unit": "dol/trk/exi2.c",
+   "unit": "dol/trk/exi2_driver.c",
    "addr": 2148068236,
    "size": 108,
    "status": "matched",
@@ -44442,7 +44442,7 @@
   {
    "symbol": "fn_8008EBF8",
    "module": "main",
-   "unit": "dol/trk/exi2.c",
+   "unit": "dol/trk/exi2_driver.c",
    "addr": 2148068344,
    "size": 128,
    "status": "matched",
@@ -44459,7 +44459,7 @@
   {
    "symbol": "fn_8008EC78",
    "module": "main",
-   "unit": "dol/trk/exi2.c",
+   "unit": "dol/trk/exi2_driver.c",
    "addr": 2148068472,
    "size": 104,
    "status": "matched",
@@ -44476,7 +44476,7 @@
   {
    "symbol": "fn_8008ECE0",
    "module": "main",
-   "unit": "dol/trk/exi2.c",
+   "unit": "dol/trk/exi2_driver.c",
    "addr": 2148068576,
    "size": 80,
    "status": "matched",
@@ -44493,7 +44493,7 @@
   {
    "symbol": "fn_8008ED30",
    "module": "main",
-   "unit": "dol/trk/exi2.c",
+   "unit": "dol/trk/exi2_driver.c",
    "addr": 2148068656,
    "size": 64,
    "status": "matched",
@@ -44510,7 +44510,7 @@
   {
    "symbol": "fn_8008ED70",
    "module": "main",
-   "unit": "dol/trk/exi2.c",
+   "unit": "dol/trk/exi2_driver.c",
    "addr": 2148068720,
    "size": 64,
    "status": "matched",

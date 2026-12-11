@@ -1,193 +1,18 @@
-#include "types.h"
-#include "dolphin/types.h"
-#include "dolphin/os/OSInterrupt.h"
-#include "dol/data/lbl_801A6678.h"
-#include "dol/data/lbl_801A6680.h"
+#include "dol/trk/exi2_driver.h"
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
 
-/* AMC EXI2: the debugger's EXI channel 2 link (an EXIBios copy for channel 2 plus the EXI2_* API). */
-
-typedef void (*EXI2Callback)(s32 chan, void *context);
-
-typedef struct EXI2Control {
-    EXI2Callback exiCallback;
-    EXI2Callback tcCallback;
-    EXI2Callback extCallback;
-    vu32 state;
-    int immLen;
-    u8 *immBuf;
-} EXI2Control;
-
-#define EXI_STATE_DMA 0x01
-#define EXI_STATE_IMM 0x02
-#define EXI_STATE_BUSY (EXI_STATE_DMA | EXI_STATE_IMM)
-#define EXI_STATE_SELECTED 0x04
-
-#define EXI_READ 0
-#define EXI_WRITE 1
-
-extern OSInterruptMask __OSMaskInterrupts(OSInterruptMask mask);
-extern OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask mask);
-extern void *__OSSetInterruptHandler(s16 interrupt, void *handler);
-extern void *memset(void *dst, int value, u32 size);
 extern int printf(const char *format, ...);
 
-EXI2Control lbl_801A6398;
-void (*lbl_801A6E20)(s32);
-s32 lbl_801A6E1C;
-u8 lbl_801A6E18;
+static u8 exi2InputPending;
+static BOOL exi2ReadStarted;
+static void (*exi2Notify)(s32);
+static u8 *exi2InputPendingPtr = &exi2InputPending;
 
-void fn_8008EB4C(s32 pi, s32 exi);
-
-BOOL fn_8008E770(void *arg0, s32 arg1, u32 arg2, EXI2Callback arg3) {
-    s32 chan = 2;
-    BOOL old;
-    vu32 *state;
-
-    old = OSDisableInterrupts();
-    state = &lbl_801A6678->state;
-    if ((*state & 3) || !(*state & 4)) {
-        OSRestoreInterrupts(old);
-        return 0;
-    }
-    lbl_801A6678->tcCallback = arg3;
-    if (lbl_801A6678->tcCallback != 0) {
-        fn_8008EB4C(0, 1);
-        __OSUnmaskInterrupts(0x200000u >> (chan * 3));
-    }
-    lbl_801A6678->state |= 2;
-    if (arg2 != 0) {
-        u32 data;
-        int i;
-        data = 0;
-        for (i = 0; i < arg1; i++) {
-            data |= ((u8 *)arg0)[i] << ((3 - i) * 8);
-        }
-        __EXIRegs[14] = data;
-    }
-    lbl_801A6678->immBuf = arg0;
-    lbl_801A6678->immLen = arg2 != 1 ? arg1 : 0;
-    __EXIRegs[13] = (arg2 << 2) | 1 | ((arg1 - 1) << 4);
-    OSRestoreInterrupts(old);
-    return 1;
-}
-
-void fn_8008E9B4(void) {
-    BOOL enabled;
-    s32 len;
-    s32 i;
-    u32 data;
-    u8 *buf;
-
-    while (lbl_801A6678->state & EXI_STATE_SELECTED) {
-        if (__EXIRegs[13] & 1) {
-            continue;
-        }
-        enabled = OSDisableInterrupts();
-        if (lbl_801A6678->state & EXI_STATE_BUSY) {
-            if (lbl_801A6678->state & EXI_STATE_IMM) {
-                len = lbl_801A6678->immLen;
-                if (len != 0) {
-                    buf = lbl_801A6678->immBuf;
-                    data = __EXIRegs[14];
-                    for (i = 0; i < len; i++) {
-                        *buf++ = data >> ((3 - i) * 8);
-                    }
-                }
-            }
-            lbl_801A6678->state &= ~EXI_STATE_BUSY;
-        }
-        OSRestoreInterrupts(enabled);
-        break;
-    }
-}
-
-void fn_8008EB4C(s32 pi, s32 exi) {
-    if (pi) {
-        __PIRegs[0] = (__PIRegs[0] & 0x1000) | 0x1000;
-    }
-    if (exi) {
-        __EXIRegs[10] = (__EXIRegs[10] & 0x7F5) | 0x8;
-    }
-}
-
-EXI2Callback fn_8008EB8C(EXI2Callback callback) {
-    BOOL enabled;
-    EXI2Callback prev;
-
-    enabled = OSDisableInterrupts();
-    if (callback) {
-        __OSUnmaskInterrupts(64);
-    } else {
-        __OSMaskInterrupts(64);
-    }
-    prev = lbl_801A6678->exiCallback;
-    lbl_801A6678->exiCallback = callback;
-    OSRestoreInterrupts(enabled);
-    return prev;
-}
-
-BOOL fn_8008EBF8(u32 freq) {
-    BOOL enabled;
-    u32 cpr;
-
-    enabled = OSDisableInterrupts();
-    if (lbl_801A6678->state & EXI_STATE_SELECTED) {
-        OSRestoreInterrupts(enabled);
-        return FALSE;
-    }
-    lbl_801A6678->state |= EXI_STATE_SELECTED;
-    cpr = __EXIRegs[10];
-    cpr &= 0x405;
-    cpr |= (freq << 4) | 0x80;
-    __EXIRegs[10] = cpr;
-    OSRestoreInterrupts(enabled);
-    return TRUE;
-}
-
-BOOL fn_8008EC78(void) {
-    BOOL enabled;
-    u32 cpr;
-
-    enabled = OSDisableInterrupts();
-    if (!(lbl_801A6678->state & EXI_STATE_SELECTED)) {
-        OSRestoreInterrupts(enabled);
-        return FALSE;
-    }
-    lbl_801A6678->state &= ~EXI_STATE_SELECTED;
-    cpr = __EXIRegs[10];
-    __EXIRegs[10] = cpr & 0x405;
-    OSRestoreInterrupts(enabled);
-    return TRUE;
-}
-
-void fn_8008ECE0(s16 interrupt, void *context) {
-    EXI2Callback callback;
-
-    __PIRegs[0] = (__PIRegs[0] & 0x1000) | 0x1000;
-    callback = lbl_801A6678->exiCallback;
-    if (callback != 0) {
-        callback(2, context);
-    }
-}
-
-OSInterruptMask fn_8008ED30(void) {
-    __OSMaskInterrupts(0x8000);
-    __OSSetInterruptHandler(25, fn_8008ECE0);
-    return __OSUnmaskInterrupts(64);
-}
-
-void fn_8008ED70(void) {
-    memset(&lbl_801A6398, 0, sizeof(EXI2Control));
-    __EXIRegs[10] = 0;
-    __SIRegs[15] = 0;
-}
-
-void fn_8008EDB0(void) {
-    *lbl_801A6680 = 1;
-    if (lbl_801A6E20 != 0) {
-        lbl_801A6E20(0);
+void fn_8008EDB0(s32 chan, void *context) {
+    *exi2InputPendingPtr = 1;
+    if (exi2Notify != 0) {
+        exi2Notify(0);
     }
 }
 
@@ -197,9 +22,9 @@ BOOL fn_8008EDF0(u8 **flag, void (*callback)(s32)) {
     u32 id;
     u32 cmd[3];
 
-    *flag = lbl_801A6680;
+    *flag = exi2InputPendingPtr;
     status = OSDisableInterrupts();
-    lbl_801A6E20 = callback;
+    exi2Notify = callback;
     OSRestoreInterrupts(status);
     fn_8008ED70();
     zero = 0;
@@ -219,7 +44,7 @@ BOOL fn_8008EDF0(u8 **flag, void (*callback)(s32)) {
 }
 
 void fn_8008EEAC(void) {
-    fn_8008EB8C((EXI2Callback)fn_8008EDB0);
+    fn_8008EB8C(fn_8008EDB0);
     fn_8008ED30();
 }
 
@@ -229,10 +54,10 @@ u32 fn_8008EED8(void) {
     u32 cmd[3];
     BOOL selected;
 
-    if ((__PIRegs[0] & 0x1000) == 0 && *lbl_801A6680 == 0) {
+    if ((__PIRegs[0] & 0x1000) == 0 && *exi2InputPendingPtr == 0) {
         length = 0;
     } else {
-        if (lbl_801A6E1C == 0) {
+        if (exi2ReadStarted == 0) {
             selected = FALSE;
             while (!selected) {
                 selected = fn_8008EBF8(5);
@@ -240,7 +65,7 @@ u32 fn_8008EED8(void) {
             if (!selected) {
                 printf("Can't select EXI2 port!\n");
             } else {
-                lbl_801A6E1C = 1;
+                exi2ReadStarted = 1;
                 cmd[0] = 0;
                 fn_8008E770(cmd, 2, EXI_WRITE, 0);
                 fn_8008E9B4();
@@ -250,17 +75,16 @@ u32 fn_8008EED8(void) {
         }
         fn_8008E770(&length, 4, EXI_READ, 0);
         fn_8008E9B4();
-        if (*lbl_801A6680 == 0) {
+        if (*exi2InputPendingPtr == 0) {
             u16 pi = __PIRegs[0];
-            *lbl_801A6680 = 1;
+            *exi2InputPendingPtr = 1;
             __PIRegs[0] = pi & 0x1000;
         }
     }
     return length;
 }
 
-
-s32 fn_8008EFE0(u8 *arg0, u32 arg1) {
+s32 fn_8008EFE0(u8 *buffer, u32 byteCount) {
     u32 data;
     u32 reply;
     /* Never referenced: retail's frame still holds its 8-byte home (MWCC 1.2.5 keeps homes for
@@ -276,7 +100,7 @@ s32 fn_8008EFE0(u8 *arg0, u32 arg1) {
     s32 n;
     u32 count;
 
-    if (lbl_801A6E1C != 0) {
+    if (exi2ReadStarted != 0) {
         status = 1;
     } else {
         BOOL selected = FALSE;
@@ -290,7 +114,7 @@ s32 fn_8008EFE0(u8 *arg0, u32 arg1) {
         } else {
             u32 cmd;
 
-            lbl_801A6E1C = 1;
+            exi2ReadStarted = 1;
             cmd = 0;
             fn_8008E770(&cmd, 2, EXI_WRITE, 0);
             fn_8008E9B4();
@@ -301,28 +125,28 @@ s32 fn_8008EFE0(u8 *arg0, u32 arg1) {
     if (status == 0) {
         return 1;
     }
-    count = (arg1 >> 2) + ((arg1 & 3) ? 1 : 0);
-    odd = (arg1 & 3) + (arg1 & 1);
-    rem = (s32)arg1 % 4;
-    for (off = 0, idx = 0; off < arg1; idx++, off += 4) {
+    count = (byteCount >> 2) + ((byteCount & 3) ? 1 : 0);
+    odd = (byteCount & 3) + (byteCount & 1);
+    rem = (s32)byteCount % 4;
+    for (off = 0, idx = 0; off < byteCount; idx++, off += 4) {
         if (idx < count - 1) size = 4;
         else if (odd == 2) size = 2;
         else size = 4;
         fn_8008E770(&data, size, EXI_READ, 0);
         fn_8008E9B4();
-        if (arg1 - off >= 4) n = 4;
+        if (byteCount - off >= 4) n = 4;
         else n = rem;
         for (i = 0; i < n; i++) {
-            (arg0 + off)[i] = data >> ((3 - i) * 8);
+            (buffer + off)[i] = data >> ((3 - i) * 8);
         }
     }
     fn_8008EC78();
-    lbl_801A6E1C = 0;
-    *lbl_801A6680 = 0;
+    exi2ReadStarted = 0;
+    *exi2InputPendingPtr = 0;
     return 0;
 }
 
-s32 fn_8008F29C(u8 *arg0, u32 arg1) {
+s32 fn_8008F29C(u8 *buffer, u32 byteCount) {
     u32 length;
     u32 reply;
     u32 cmd[3];
@@ -333,8 +157,8 @@ s32 fn_8008F29C(u8 *arg0, u32 arg1) {
     u32 size;
     BOOL selected;
 
-    length = arg1;
-    p = (u32 *)arg0;
+    length = byteCount;
+    p = (u32 *)buffer;
     selected = FALSE;
     while (!selected) {
         selected = fn_8008EBF8(5);

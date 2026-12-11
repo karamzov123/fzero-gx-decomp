@@ -4298,30 +4298,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_801A6678.c",
-    "symbols": [
-      "lbl_801A6678"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A6680.c",
-    "symbols": [
-      "lbl_801A6680"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/lbl_801A6D30.c",
     "symbols": [
       "lbl_801A6D30"
@@ -7066,7 +7042,7 @@
   },
   {
     "module": "main",
-    "source": "dol/trk/exi2.c",
+    "source": "dol/trk/exi2_driver.c",
     "symbols": [
       "fn_8008E770",
       "fn_8008E9B4",
@@ -7076,7 +7052,20 @@
       "fn_8008EC78",
       "fn_8008ECE0",
       "fn_8008ED30",
-      "fn_8008ED70",
+      "fn_8008ED70"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.2.5",
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
+    "collapsed": true
+  },
+  {
+    "module": "main",
+    "source": "dol/trk/exi2.c",
+    "symbols": [
       "fn_8008EDB0",
       "fn_8008EDF0",
       "fn_8008EEAC",
@@ -7084,8 +7073,7 @@
       "fn_8008EFE0",
       "fn_8008F29C",
       "fn_8008F44C",
-      "fn_8008F450",
-      "lbl_801A6E20"
+      "fn_8008F450"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5",
