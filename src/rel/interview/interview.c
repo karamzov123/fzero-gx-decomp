@@ -101121,14 +101121,12 @@ typedef struct fn_17_4E54_InterviewObject {
     u8 pad_394[0xc]; void *field_3a0; u8 pad_3a4[0x16]; s16 index_3ba;
 } fn_17_4E54_InterviewObject;
 typedef struct InterviewValue { void *value_0; } InterviewValue;
-typedef struct fn_17_4E54_InterviewEntry { u8 pad_000[0x334]; InterviewValue *value_334; } fn_17_4E54_InterviewEntry;
+typedef struct fn_17_4E54_InterviewEntry { InterviewValue *value_0; u8 pad_4[8]; } fn_17_4E54_InterviewEntry;
 
 extern void mathutil_mtxA_rotate_y(s16);
 extern void fn_80072558(void);
 extern void fn_1_556B8(void *);
 
-/* WARNING: compiler-diff device, not original code: without it 289 diff lines */
-#pragma opt_propagation off
 void fn_17_4E54(void) {
     fn_17_4E54_InterviewState *state = (fn_17_4E54_InterviewState *)&lbl_17_bss_0;
     fn_17_4E54_InterviewObject *object;
@@ -101156,8 +101154,8 @@ void fn_17_4E54(void) {
         } else {
             if (object->kind_328 >= 0x29)
                 OSPanic(lbl_17_data_63E50, 0xc20, lbl_17_data_64150);
-            entry = (fn_17_4E54_InterviewEntry *)((u8 *)state->object_308 + index * 0xc);
-            fn_1_556B8(entry->value_334->value_0);
+            entry = (fn_17_4E54_InterviewEntry *)((u8 *)state->object_308 + 0x334) + index;
+            fn_1_556B8(entry->value_0->value_0);
             lbl_8006DAEC();
             fn_1_87610(state->object_308, state->object_308);
             fn_1_875B4(state->object_308, 1.0f,
@@ -101170,7 +101168,6 @@ void fn_17_4E54(void) {
     }
     fn_1_56000(1, 3, 1);
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_17_4E54 */
 
 /* fzgx:begin fn_17_4FE0 */
