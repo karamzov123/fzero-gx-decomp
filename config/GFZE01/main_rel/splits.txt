@@ -444,9 +444,6 @@ rel/main_rel/sel_static_disp/fn_1_134EE4.c:
 rel/main_rel/phys/fn_1_E4A38.c:
 	.text       start:0x000E4A38 end:0x000E50F0 align:4
 
-rel/main_rel/phys/fn_1_E35F0.c:
-	.text       start:0x000E35F0 end:0x000E3778 align:4
-
 rel/main_rel/phys/fn_1_E7E00.c:
 	.text       start:0x000E7E00 end:0x000E7F88 align:4
 
@@ -722,9 +719,6 @@ rel/main_rel/ghost/fn_1_F0168.c:
 
 rel/main_rel/sel_static_disp/fn_1_141A80.c:
 	.text       start:0x00141A80 end:0x001420E0 align:4
-
-rel/main_rel/phys/fn_1_E3324.c:
-	.text       start:0x000E3324 end:0x000E35F0 align:4
 
 rel/main_rel/sel_static_disp/fn_1_13ABA8.c:
 	.text       start:0x0013ABA8 end:0x0013B24C align:4
@@ -1057,14 +1051,9 @@ rel/main_rel/bg_for.c:
 	.bss        start:0x0007ADE8 end:0x0007AE88 align:8
 
 rel/main_rel/phys/fn_1_DCFA4.c:
-	.text       start:0x000DCFA4 end:0x000E3324 align:4
+	.text       start:0x000DCFA4 end:0x000E3778 align:4
 	.data       start:0x0003DCE0 end:0x0003DDA8 align:8
-
-rel/main_rel/data/lbl_1_bss_7AE88.c:
-	.bss        start:0x0007AE88 end:0x0007AEB8 align:8
-
-rel/main_rel/data/lbl_1_bss_7AEB8.c:
-	.bss        start:0x0007AEB8 end:0x0007B180 align:8
+	.bss        start:0x0007AE88 end:0x0007B180 align:8
 
 rel/main_rel/data/lbl_1_bss_7E9E8.c:
 	.bss        start:0x0007E9E8 end:0x0007EA00 align:8

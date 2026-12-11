@@ -224,10 +224,10 @@ extern s16 fn_1_E5430(s16);
 extern void * fn_1_E54A8(s16, s16);
 extern void fn_1_E1A00(PhysObj *obj, u8 *str);
 extern void fn_1_E2DCC(void);
-extern void fn_1_E252C(u32 arg0, u32 arg1, PhysObj * arg2);
+extern void fn_1_E252C(s16 arg0, s16 arg1, PhysObj * arg2);
 extern void fn_1_E2AE8(void);
 extern s16 fn_1_7B054(void);
-extern void fn_1_E5930();
+extern void fn_1_E5930(void *base, u64 mask);
 extern Obj_1_bss_84428 *fn_1_FB0A8(void);
 extern void fn_1_E1C10(void);
 extern void fn_1_E87A4(f64, f64);
@@ -285,7 +285,6 @@ extern f32 lbl_1_rodata_69CC;
 extern void fn_1_4955C(f32 value1, f32 value2);
 extern void fn_1_A8EF8(u16 arg0, u16 arg1);
 extern f32 __fabsf(f32);
-extern u16 lbl_1_bss_7B14C[26];
 extern void fn_1_49514(u32 *value);
 extern u8 fn_1_E1A00__fzgx_offset_174[];
 extern u8 fn_1_E1A00__fzgx_offset_184[];
@@ -413,6 +412,26 @@ extern void *game_camera_get(void);
 
 /* fzgx:begin fn_1_DCFA4 */
 #include "dolphin/gx/GXStruct.h"
+
+/* The retail .bss of this TU, 0x7AE88..0x7B180, defined once in address order: the six {table pointer, entry
+ * count} pairs of the physics tables (explicit-zero scalars, emitted at their definition), then lbl_1_bss_7AEB8,
+ * one 0x294-byte object (flag word + block: retail addresses the block as 7AEB8 + 0x210 etc.) and the 7B14C
+ * counters. Both are tentatives: 7AEB8 is placed at its first use (fn_1_E1C10..E3324); 7B14C is unreferenced in this
+ * unit and is emitted at the end. */
+u32 lbl_1_bss_7AE88 = 0;
+s16 lbl_1_bss_7AE8C = 0;
+u32 lbl_1_bss_7AE90 = 0;
+s16 lbl_1_bss_7AE94 = 0;
+u32 lbl_1_bss_7AE98 = 0;
+s16 lbl_1_bss_7AE9C = 0;
+u32 lbl_1_bss_7AEA0 = 0;
+s16 lbl_1_bss_7AEA4 = 0;
+u32 lbl_1_bss_7AEA8 = 0;
+s16 lbl_1_bss_7AEAC = 0;
+u32 lbl_1_bss_7AEB0 = 0;
+s16 lbl_1_bss_7AEB4 = 0;
+u16 lbl_1_bss_7B14C[26];
+PhysScreenState lbl_1_bss_7AEB8;
 /* Plain static helpers defined ahead of every function of the TU: MWCC pools their literals (-1.0f and the
  * unit_sign limits) at the definition, which is where retail has them (pool 0x0..0x13). The calls are inlined and
  * the out-of-line copies are dead-stripped at link (strip_allow.txt). */
@@ -2587,26 +2606,6 @@ typedef struct {
     u8 pad_C[0x19C];
 } Elem1A8;
 
-typedef struct {
-    u32 unk_0;
-    s16 unk_4;
-    u8 pad_6[0x2];
-    u32 unk_8;
-    s16 unk_C;
-    u8 pad_E[0x2];
-    u32 unk_10;
-    s16 unk_14;
-    u8 pad_16[0x2];
-    u32 unk_18;
-    s16 unk_1C;
-    u8 pad_1E[0x2];
-    u32 unk_20;
-    s16 unk_24;
-    u8 pad_26[0x2];
-    u32 unk_28;
-    s16 unk_2C;
-    u8 pad_2E[0x2];
-} State7AE88;
 
 
 void fn_1_E1C10(void) {
@@ -2616,13 +2615,10 @@ void fn_1_E1C10(void) {
     s16 count;
     struct { Elem1A8 * value; } cursor;
     Elem1A8 *ptr;
-    State7AE88 *base;
     s16 *fzgx_value;
 
-    base = &(*((State7AE88 *)&lbl_1_bss_7AE88));
-
-    count = base->unk_4;
-    ptr = (Elem1A8 *)base->unk_0;
+    count = lbl_1_bss_7AE8C;
+    ptr = (Elem1A8 *)lbl_1_bss_7AE88;
     if ((count != 0) && (ptr == 0)) {
         ptr = (Elem1A8 *)fn_1_4630(lbl_801A6410, (count * 0x1A8),
                                    (((u8 *)&lbl_1_data_3DDB4)), 0x7b7);
@@ -2636,10 +2632,10 @@ void fn_1_E1C10(void) {
             cursor.value++;
         }
     }
-    base->unk_0 = (u32)ptr;
+    lbl_1_bss_7AE88 = (u32)ptr;
 
-    count = base->unk_C;
-    ptr = (Elem1A8 *)base->unk_8;
+    count = lbl_1_bss_7AE94;
+    ptr = (Elem1A8 *)lbl_1_bss_7AE90;
     if ((count != 0) && (ptr == 0)) {
         ptr = (Elem1A8 *)fn_1_4630(lbl_801A6410, (count * 0x1A8),
                                    (((u8 *)&lbl_1_data_3DDB4)), 0x7b7);
@@ -2654,10 +2650,10 @@ void fn_1_E1C10(void) {
             cursor.value++;
         }
     }
-    base->unk_8 = (u32)ptr;
+    lbl_1_bss_7AE90 = (u32)ptr;
 
-    count = base->unk_14;
-    ptr = (Elem1A8 *)base->unk_10;
+    count = lbl_1_bss_7AE9C;
+    ptr = (Elem1A8 *)lbl_1_bss_7AE98;
     if ((count != 0) && (ptr == 0)) {
         ptr = (Elem1A8 *)fn_1_4630(lbl_801A6410, (count * 0x1A8),
                                    (((u8 *)&lbl_1_data_3DDB4)), 0x7b7);
@@ -2671,10 +2667,10 @@ void fn_1_E1C10(void) {
             cursor.value++;
         }
     }
-    base->unk_10 = (u32)ptr;
+    lbl_1_bss_7AE98 = (u32)ptr;
 
-    count = base->unk_1C;
-    ptr = (Elem1A8 *)base->unk_18;
+    count = lbl_1_bss_7AEA4;
+    ptr = (Elem1A8 *)lbl_1_bss_7AEA0;
     if ((count != 0) && (ptr == 0)) {
         ptr = (Elem1A8 *)fn_1_4630(lbl_801A6410, (count * 0x1A8),
                                    (((u8 *)&lbl_1_data_3DDB4)), 0x7b7);
@@ -2689,10 +2685,10 @@ void fn_1_E1C10(void) {
             cursor.value++;
         }
     }
-    base->unk_18 = (u32)ptr;
+    lbl_1_bss_7AEA0 = (u32)ptr;
 
-    count = base->unk_24;
-    ptr = (Elem1A8 *)base->unk_20;
+    count = lbl_1_bss_7AEAC;
+    ptr = (Elem1A8 *)lbl_1_bss_7AEA8;
     if ((count != 0) && (ptr == 0)) {
         ptr = (Elem1A8 *)fn_1_4630(lbl_801A6410, (count * 0x1A8),
                                    (((u8 *)&lbl_1_data_3DDB4)), 0x7b7);
@@ -2706,10 +2702,10 @@ void fn_1_E1C10(void) {
             cursor.value++;
         }
     }
-    base->unk_20 = (u32)ptr;
+    lbl_1_bss_7AEA8 = (u32)ptr;
 
-    count = base->unk_2C;
-    ptr = (Elem1A8 *)base->unk_28;
+    count = lbl_1_bss_7AEB4;
+    ptr = (Elem1A8 *)lbl_1_bss_7AEB0;
     if ((count != 0) && (ptr == 0)) {
         ptr = (Elem1A8 *)fn_1_4630(lbl_801A6410, (count * 0x1A8),
                                    (((u8 *)&lbl_1_data_3DDB4)), 0x7b7);
@@ -2723,7 +2719,7 @@ void fn_1_E1C10(void) {
             cursor.value++;
         }
     }
-    base->unk_28 = (u32)ptr;
+    lbl_1_bss_7AEB0 = (u32)ptr;
 }
 /* fzgx:end fn_1_E1C10 */
 
@@ -3115,7 +3111,7 @@ if (obj->unk_10[j] != -1) {
 
 /* fzgx:begin fn_1_E252C */
 
-void fn_1_E252C(u32 arg0, u32 arg1, PhysObj * arg2) {
+void fn_1_E252C(s16 arg0, s16 arg1, PhysObj * arg2) {
     s16 v0;
     f32 unk_1;
     f32 v21;
@@ -3559,72 +3555,7 @@ void fn_1_E2DCC(void) {
 #pragma opt_propagation reset
 /* fzgx:end fn_1_E2DCC */
 
-/* fzgx:begin fn_1_E3324 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/bg_for.h"
-extern void OSPanic(const char *, int, const char *, ...);
-extern struct fn_1_DCE60_lbl_1_rodata_6750 lbl_1_rodata_6750;
-extern void lbl_8006DAEC(void);
-extern void lbl_8006DD14(void *, void *);
-extern void fn_1_A7024(f32, f32, f32, f32);
-extern void fn_8006F1F0(void *, void *, void *);
-extern void lbl_8006DB74(void *);
-extern void lbl_8006DCDC(void);
-extern void lbl_8006DB30(void);
-extern void fn_1_E1408(void *, void *);
-
-#include "rel/main_rel/spline.h"
-
-extern s16 fn_1_E5430(s16);
-extern void *fn_1_E54A8(s16, s16);
-extern void fn_1_E1A00(void *, void *);
-extern void fn_1_E2DCC(void);
-extern void fn_1_E252C(s16, s16, void *);
-extern void fn_1_E2AE8(void);
-extern s32 fn_1_7B054(void);
-extern void fn_1_E5930(void *, s64);
-extern Obj_1_bss_84428 *fn_1_FB0A8(void);
-extern void fn_1_E1C10(void);
-extern void fn_1_E87A4(f64, f64);
-extern const f32 lbl_1_rodata_6994;
-extern f32 lbl_1_rodata_6998[13];
-extern u8 lbl_1_bss_9C;
-
-/* the retail TU's .bss objects this function uses, at their retail offsets, so MWCC addresses them off one section base */
-u8 fzgx_obj_lbl_1_bss_7AE88[0xC];
-s16 lbl_1_bss_7AE88__fzgx_offset_C;
-u16 fzgx_pool_gap_7AE96;
-u32 fzgx_pool_gap_7AE98;
-s16 lbl_1_bss_7AE88__fzgx_offset_14;
-u16 fzgx_pool_gap_7AE9E;
-u32 fzgx_pool_gap_7AEA0[3];
-s16 lbl_1_bss_7AE88__fzgx_offset_24;
-u16 fzgx_pool_gap_7AEAE;
-u32 fzgx_pool_gap_7AEB0;
-s16 lbl_1_bss_7AE88__fzgx_offset_2C;
-u16 fzgx_pool_gap_7AEB6;
-u32 fzgx_obj_lbl_1_bss_7AEB8;
-
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_7AE88;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_C;
-    s = *(u8 *)&fzgx_pool_gap_7AE96;
-    s = *(u8 *)&fzgx_pool_gap_7AE98;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_14;
-    s = *(u8 *)&fzgx_pool_gap_7AE9E;
-    s = *(u8 *)&fzgx_pool_gap_7AEA0;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_24;
-    s = *(u8 *)&fzgx_pool_gap_7AEAE;
-    s = *(u8 *)&fzgx_pool_gap_7AEB0;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_2C;
-    s = *(u8 *)&fzgx_pool_gap_7AEB6;
-    s = *(u8 *)&fzgx_obj_lbl_1_bss_7AEB8;
-}
-#pragma section code_type ".text"
-
+/* fzgx:begin fn_1_E3324 */
 static inline void fn_1_E3324_loop2(void) {
     s16 j;
     s16 n;
@@ -3646,11 +3577,11 @@ static inline void fn_1_E3324_count_flagged_misc_triggers(void) {
     s16 n;
 
     n = lbl_1_bss_3BE0->unk_A4;
-    lbl_1_bss_7AE88__fzgx_offset_2C = i = 0;
+    lbl_1_bss_7AEB4 = i = 0;
     trigger = (u8 *)lbl_1_bss_3BE0->unk_A8;
     for (; i < n; i++, trigger += 0x24) {
         if (*(u32 *)(trigger + 0x20) & 0x80000000) {
-            lbl_1_bss_7AE88__fzgx_offset_2C++;
+            lbl_1_bss_7AEB4++;
         }
     }
 }
@@ -3678,23 +3609,23 @@ static inline s32 fn_1_E3324_count_story_triggers(void) {
 
 void fn_1_E3324(void) {
     s16 n;
-    struct { u8 *value; } name;
     void *p;
     s16 i;
+    struct { u8 *value; } name;
     s16 j;
 
     switch (lbl_1_data_2B0D4.pad_0[(s16)fn_1_7B054()]) {
     case 13:
-        lbl_1_bss_7AE88__fzgx_offset_24 = fn_1_FB0A8()->unk_A;
+        lbl_1_bss_7AEAC = fn_1_FB0A8()->unk_A;
         break;
     }
     fn_1_E3324_count_flagged_misc_triggers();
     if ((s16)fn_1_7B054() == 37) {
-        lbl_1_bss_7AE88__fzgx_offset_C = fn_1_E3324_count_story_triggers();
-        lbl_1_bss_7AE88__fzgx_offset_14 = 0;
+        lbl_1_bss_7AE94 = fn_1_E3324_count_story_triggers();
+        lbl_1_bss_7AE9C = 0;
     } else {
-        lbl_1_bss_7AE88__fzgx_offset_C = 0;
-        lbl_1_bss_7AE88__fzgx_offset_14 = lbl_1_bss_3BE0->unk_B4;
+        lbl_1_bss_7AE94 = 0;
+        lbl_1_bss_7AE9C = lbl_1_bss_3BE0->unk_B4;
     }
     fn_1_E1C10();
     name.value = lbl_1_data_3DDA8;
@@ -3710,111 +3641,21 @@ void fn_1_E3324(void) {
     fn_1_E2AE8();
     switch (lbl_1_data_2B0D4.pad_0[(s16)fn_1_7B054()]) {
     case 13:
-        for (j = 0; j < fn_1_E5430(4); j++) {
-            fn_1_E5930(fn_1_E54A8(4, j), 3);
+        for (i = 0; i < fn_1_E5430(4); i++) {
+            fn_1_E5930(fn_1_E54A8(4, i), 3);
         }
         break;
     }
     if (fn_1_E5430(2) != 0) {
         fn_1_E87A4(lbl_1_rodata_6994, lbl_1_rodata_6998[0]);
-        fzgx_obj_lbl_1_bss_7AEB8 |= 0x80000000;
+        lbl_1_bss_7AEB8.flags |= 0x80000000;
     } else {
-        fzgx_obj_lbl_1_bss_7AEB8 &= ~0x80000000;
+        lbl_1_bss_7AEB8.flags &= ~0x80000000;
     }
 }
 /* fzgx:end fn_1_E3324 */
 
-/* fzgx:begin fn_1_E35F0 noprologue */
-#include "game/main_rel/phys_types.h"
-#include "types.h"
-
-
-struct fn_1_E35F0_lbl_1_bss_7AE88 {
-    u32 unk_0;
-    u16 unk_4;
-    u8 pad_6[0x2];
-    u32 unk_8;
-    u16 unk_C;
-    u8 pad_E[0x2];
-    u32 unk_10;
-    u16 unk_14;
-    u8 pad_16[0x2];
-    u32 unk_18;
-    u16 unk_1C;
-    u8 pad_1E[0x2];
-    u32 unk_20;
-    u16 unk_24;
-    u8 pad_26[0x2];
-    u32 unk_28;
-    u16 unk_2C;
-    u8 pad_2E[0x2];
-    u32 unk_30;
-};
-struct fn_1_E35F0_lbl_801A6410 {
-    u32 unk_0;
-};
-
-extern struct fn_1_E35F0_lbl_801A6410 lbl_801A6410;
-extern u32 lbl_1_data_3DDB4;
-extern void fn_1_46B4(u32, u32, const char *, int);
-extern void fn_1_8D168(Sig_fn_1_8D168_Fn1_8D168State *);
-
-/* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
-u32 lbl_1_bss_7AE88;
-u16 lbl_1_bss_7AE88__fzgx_offset_4;
-u16 lbl_1_bss_7AE88__fzgx_offset_6;
-u32 lbl_1_bss_7AE88__fzgx_offset_8;
-u16 lbl_1_bss_7AE88__fzgx_offset_C;
-u16 lbl_1_bss_7AE88__fzgx_offset_E;
-u32 lbl_1_bss_7AE88__fzgx_offset_10;
-u16 lbl_1_bss_7AE88__fzgx_offset_14;
-u16 lbl_1_bss_7AE88__fzgx_offset_16;
-u32 lbl_1_bss_7AE88__fzgx_offset_18;
-u16 lbl_1_bss_7AE88__fzgx_offset_1C;
-u16 lbl_1_bss_7AE88__fzgx_offset_1E;
-u32 lbl_1_bss_7AE88__fzgx_offset_20;
-u16 lbl_1_bss_7AE88__fzgx_offset_24;
-u16 lbl_1_bss_7AE88__fzgx_offset_26;
-u32 lbl_1_bss_7AE88__fzgx_offset_28;
-u16 lbl_1_bss_7AE88__fzgx_offset_2C;
-u16 lbl_1_bss_7AE88__fzgx_offset_2E;
-u32 lbl_1_bss_7AEB8;
-u32 lbl_1_bss_7AEB8__fzgx_offset_4[164];
-u32 lbl_1_bss_7B14C[13];
-u32 lbl_1_bss_7B180[2];
-u32 lbl_1_bss_7B188[2];
-u32 lbl_1_bss_7B190[2];
-
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&lbl_1_bss_7AE88;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_4;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_6;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_8;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_C;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_E;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_10;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_14;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_16;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_18;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_1C;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_1E;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_20;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_24;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_26;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_28;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_2C;
-    s = *(u8 *)&lbl_1_bss_7AE88__fzgx_offset_2E;
-    s = *(u8 *)&lbl_1_bss_7AEB8;
-    s = *(u8 *)&lbl_1_bss_7AEB8__fzgx_offset_4;
-    s = *(u8 *)&lbl_1_bss_7B14C;
-    s = *(u8 *)&lbl_1_bss_7B180;
-    s = *(u8 *)&lbl_1_bss_7B188;
-    s = *(u8 *)&lbl_1_bss_7B190;
-}
-#pragma section code_type ".text"
-
+/* fzgx:begin fn_1_E35F0 */
 void fn_1_E35F0(void) {
     u32 v0;
     u32 v1;
@@ -3823,50 +3664,52 @@ void fn_1_E35F0(void) {
     u32 v4;
     u32 v5;
     
-    if ((lbl_1_bss_7AEB8 & ~0x7FFFFFFF) != 0) {
-    fn_1_8D168((Sig_fn_1_8D168_Fn1_8D168State *)(&lbl_1_bss_7AEB8 + 132));
-    lbl_1_bss_7AEB8 = (lbl_1_bss_7AEB8 & 0x7FFFFFFF);
+    if ((lbl_1_bss_7AEB8.flags & ~0x7FFFFFFF) != 0) {
+    fn_1_8D168((Sig_fn_1_8D168_Fn1_8D168State *)lbl_1_bss_7AEB8.block.unk_20C);
+    lbl_1_bss_7AEB8.flags = (lbl_1_bss_7AEB8.flags & 0x7FFFFFFF);
     }
     v0 = lbl_1_bss_7AE88;
     if (v0 != 0) {
-    fn_1_46B4(lbl_801A6410.unk_0, v0, (const char *)&lbl_1_data_3DDB4, 2647);
+    fn_1_46B4(lbl_801A6410, v0, (const char *)lbl_1_data_3DDB4, 2647);
     lbl_1_bss_7AE88 = 0;
-    lbl_1_bss_7AE88__fzgx_offset_4 = 0;
+    lbl_1_bss_7AE8C = 0;
     }
-    v1 = lbl_1_bss_7AE88__fzgx_offset_8;
+    v1 = lbl_1_bss_7AE90;
     if (v1 != 0) {
-    fn_1_46B4(lbl_801A6410.unk_0, v1, (const char *)&lbl_1_data_3DDB4, 2648);
-    lbl_1_bss_7AE88__fzgx_offset_8 = 0;
-    lbl_1_bss_7AE88__fzgx_offset_C = 0;
+    fn_1_46B4(lbl_801A6410, v1, (const char *)lbl_1_data_3DDB4, 2648);
+    lbl_1_bss_7AE90 = 0;
+    lbl_1_bss_7AE94 = 0;
     }
-    v2 = lbl_1_bss_7AE88__fzgx_offset_10;
+    v2 = lbl_1_bss_7AE98;
     if (v2 != 0) {
-    fn_1_46B4(lbl_801A6410.unk_0, v2, (const char *)&lbl_1_data_3DDB4, 2649);
-    lbl_1_bss_7AE88__fzgx_offset_10 = 0;
-    lbl_1_bss_7AE88__fzgx_offset_14 = 0;
+    fn_1_46B4(lbl_801A6410, v2, (const char *)lbl_1_data_3DDB4, 2649);
+    lbl_1_bss_7AE98 = 0;
+    lbl_1_bss_7AE9C = 0;
     }
-    v3 = lbl_1_bss_7AE88__fzgx_offset_18;
+    v3 = lbl_1_bss_7AEA0;
     if (v3 != 0) {
-    fn_1_46B4(lbl_801A6410.unk_0, v3, (const char *)&lbl_1_data_3DDB4, 2650);
-    lbl_1_bss_7AE88__fzgx_offset_18 = 0;
-    lbl_1_bss_7AE88__fzgx_offset_1C = 0;
+    fn_1_46B4(lbl_801A6410, v3, (const char *)lbl_1_data_3DDB4, 2650);
+    lbl_1_bss_7AEA0 = 0;
+    lbl_1_bss_7AEA4 = 0;
     }
-    v4 = lbl_1_bss_7AE88__fzgx_offset_20;
+    v4 = lbl_1_bss_7AEA8;
     if (v4 != 0) {
-    fn_1_46B4(lbl_801A6410.unk_0, v4, (const char *)&lbl_1_data_3DDB4, 2651);
-    lbl_1_bss_7AE88__fzgx_offset_20 = 0;
-    lbl_1_bss_7AE88__fzgx_offset_24 = 0;
+    fn_1_46B4(lbl_801A6410, v4, (const char *)lbl_1_data_3DDB4, 2651);
+    lbl_1_bss_7AEA8 = 0;
+    lbl_1_bss_7AEAC = 0;
     }
-    v5 = lbl_1_bss_7AE88__fzgx_offset_28;
+    v5 = lbl_1_bss_7AEB0;
     if (v5 != 0) {
-    fn_1_46B4(lbl_801A6410.unk_0, v5, (const char *)&lbl_1_data_3DDB4, 2652);
-    lbl_1_bss_7AE88__fzgx_offset_28 = 0;
-    lbl_1_bss_7AE88__fzgx_offset_2C = 0;
+    fn_1_46B4(lbl_801A6410, v5, (const char *)lbl_1_data_3DDB4, 2652);
+    lbl_1_bss_7AEB0 = 0;
+    lbl_1_bss_7AEB4 = 0;
     }
 }
 /* fzgx:end fn_1_E35F0 */
 
 /* fzgx:begin fn_1_E3778 noprologue */
+#include "game/main_rel/phys_types.h"
+extern PhysScreenState lbl_1_bss_7AEB8;
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/bg_for.h"
@@ -4173,13 +4016,13 @@ extern s16 fn_1_E5430(s16);
 
 void fn_1_E39F0(void) {
 
-    if (lbl_1_bss_7AEB8.unk_0 & (1U << 31)) {
+    if (lbl_1_bss_7AEB8.flags & (1U << 31)) {
         LocalStruct sp8 = lbl_1_rodata_26F8;
         sp8.unk_4 = (320.0f);
         sp8.unk_8 = (240.0f);
         sp8.unk_C = (255.0f);
-        sp8.unk_10 *= ((640.0f) / lbl_1_bss_7AEB8.unk_240);
-        sp8.unk_14 *= ((480.0f) / lbl_1_bss_7AEB8.unk_242);
+        sp8.unk_10 *= ((640.0f) / lbl_1_bss_7AEB8.block.unk_23C);
+        sp8.unk_14 *= ((480.0f) / lbl_1_bss_7AEB8.block.unk_23E);
         if (fn_1_A5DC4()) {
             sp8.unk_10 *= (1.27058828f);
             sp8.unk_14 *= (1.27058828f);
@@ -4187,9 +4030,9 @@ void fn_1_E39F0(void) {
         sp8.unk_38 = fzgx_pool_table18[0];
         sp8.unk_2C = (0.5f);
         sp8.unk_30 = 10;
-        fn_1_4E92C(&sp8, lbl_1_bss_7AEB8.unk_244,
-                   lbl_1_bss_7AEB8.unk_240, lbl_1_bss_7AEB8.unk_242,
-                   lbl_1_bss_7AEB8.unk_270);
+        fn_1_4E92C(&sp8, lbl_1_bss_7AEB8.block.unk_240,
+                   lbl_1_bss_7AEB8.block.unk_23C, lbl_1_bss_7AEB8.block.unk_23E,
+                   lbl_1_bss_7AEB8.block.unk_26C);
     }
 
     fn_1_9C724();
@@ -5121,22 +4964,25 @@ void fn_1_E52F8(Sig_fn_1_E52F8_Arg *arg0, void (*fmt)(const char *, ...))
 /* fzgx:end fn_1_E52F8 */
 
 /* fzgx:begin fn_1_E5430 */
+#include "game/main_rel/phys_types.h"
+/* Data-ownership blocker: this unit is scheduled against the declared aggregate (Obj_1_bss_*), which the other units in the file see as separate scalars; the TU collapse removes this redeclaration. */
+extern PhysTables lbl_1_bss_7AE88;
 s16 fn_1_E5430(s16 index) {
-    Obj_1_bss_7AE88 *obj = &lbl_1_bss_7AE88;
+    PhysTables *obj = &lbl_1_bss_7AE88;
 
     switch (index) {
     case 0:
-        return obj->unk_4;
+        return obj->slot[0].count;
     case 1:
-        return obj->unk_C;
+        return obj->slot[1].count;
     case 2:
-        return obj->unk_14;
+        return obj->slot[2].count;
     case 3:
-        return obj->unk_1C;
+        return obj->slot[3].count;
     case 4:
-        return obj->unk_24;
+        return obj->slot[4].count;
     case 5:
-        return obj->unk_2C;
+        return obj->slot[5].count;
     default:
         return -1;
     }
@@ -5145,21 +4991,21 @@ s16 fn_1_E5430(s16 index) {
 
 /* fzgx:begin fn_1_E54A8 */
 void * fn_1_E54A8(s16 type, s16 index) {
-    Obj_1_bss_7AE88 *base = &lbl_1_bss_7AE88;
+    PhysTables *base = &lbl_1_bss_7AE88;
 
     switch (type) {
     case 0:
-        return (void *)(base->unk_0 + index * 0x1a8);
+        return (void *)(base->slot[0].objs + index * 0x1a8);
     case 1:
-        return (void *)(base->unk_8 + index * 0x1a8);
+        return (void *)(base->slot[1].objs + index * 0x1a8);
     case 2:
-        return ((char *)base->unk_10 + index * 0x1a8);
+        return ((char *)base->slot[2].objs + index * 0x1a8);
     case 3:
-        return (void *)(base->unk_18 + index * 0x1a8);
+        return (void *)(base->slot[3].objs + index * 0x1a8);
     case 4:
-        return (void *)(base->unk_20 + index * 0x1a8);
+        return (void *)(base->slot[4].objs + index * 0x1a8);
     case 5:
-        return (void *)(base->unk_28 + index * 0x1a8);
+        return (void *)(base->slot[5].objs + index * 0x1a8);
     default:
         return (void *)0;
     }
@@ -5172,29 +5018,29 @@ extern void fn_1_8D1C8(void *object, void (*callback)(void), int arg);
 
 
 typedef struct { u8 pad[0x138]; u64 flags; u8 tail[0x68]; } E5568Entry;
-static inline s16 E5568Count(s16 id, Obj_1_bss_7AE88 *p) {
+static inline s16 E5568Count(s16 id, PhysTables *p) {
  switch(id) {
- case 0: return p->unk_4;
- case 1: return p->unk_C;
- case 2: return p->unk_14;
- case 3: return p->unk_1C;
- case 4: return p->unk_24;
- case 5: return p->unk_2C;
+ case 0: return p->slot[0].count;
+ case 1: return p->slot[1].count;
+ case 2: return p->slot[2].count;
+ case 3: return p->slot[3].count;
+ case 4: return p->slot[4].count;
+ case 5: return p->slot[5].count;
  default: return -1;
  }
 }
-static inline E5568Entry *E5568Base(s16 id, Obj_1_bss_7AE88 *p) {
+static inline E5568Entry *E5568Base(s16 id, PhysTables *p) {
  switch(id) {
- case 0: return (E5568Entry *)p->unk_0;
- case 1: return (E5568Entry *)p->unk_8;
- case 2: return (E5568Entry *)p->unk_10;
- case 3: return (E5568Entry *)p->unk_18;
- case 4: return (E5568Entry *)p->unk_20;
- case 5: return (E5568Entry *)p->unk_28;
+ case 0: return (E5568Entry *)p->slot[0].objs;
+ case 1: return (E5568Entry *)p->slot[1].objs;
+ case 2: return (E5568Entry *)p->slot[2].objs;
+ case 3: return (E5568Entry *)p->slot[3].objs;
+ case 4: return (E5568Entry *)p->slot[4].objs;
+ case 5: return (E5568Entry *)p->slot[5].objs;
  default: return 0;
  }
 }
-static inline s16 E5568FlagCount(s16 id, Obj_1_bss_7AE88 *p, u64 mask, u64 zero) {
+static inline s16 E5568FlagCount(s16 id, PhysTables *p, u64 mask, u64 zero) {
  s32 i;
  s16 count = 0;
  s16 n = E5568Count(id, p);
@@ -5205,7 +5051,7 @@ static inline s16 E5568FlagCount(s16 id, Obj_1_bss_7AE88 *p, u64 mask, u64 zero)
  return count;
 }
 s16 fn_1_E5568(s16 id) {
- Obj_1_bss_7AE88 *p = &lbl_1_bss_7AE88;
+ PhysTables *p = &lbl_1_bss_7AE88;
  s16 total = E5568Count(id, p);
  s16 count = E5568FlagCount(id, p, 0x800000000ULL, 0);
  return count == -1 ? count : (s16)(total - count);
@@ -5400,16 +5246,11 @@ void fn_1_E58CC(void *base, const void *value) {
 /* fzgx:end fn_1_E58CC */
 
 /* fzgx:begin fn_1_E5930 */
-void fn_1_E5930(base, unused, mask138, mask13c)
-void *base;
-u32 unused;
-u32 mask138;
-u32 mask13c;
-{
+void fn_1_E5930(void *base, u64 mask) {
     u32 value13c = *(u32 *)((char *)base + 0x13c);
     u32 value138 = *(u32 *)((char *)base + 0x138);
-    *(u32 *)((char *)base + 0x13c) = value13c | mask13c;
-    *(u32 *)((char *)base + 0x138) = value138 | mask138;
+    *(u32 *)((char *)base + 0x13c) = value13c | (u32)mask;
+    *(u32 *)((char *)base + 0x138) = value138 | (u32)(mask >> 32);
 }
 /* fzgx:end fn_1_E5930 */
 
@@ -6108,6 +5949,9 @@ void fn_1_E5CC4(PhysObj *objs, s16 count) {
 /* fzgx:end fn_1_E5CC4 */
 
 /* fzgx:begin fn_1_E733C noprologue */
+#include "game/main_rel/phys_types.h"
+/* Data-ownership blocker: this unit is scheduled against the declared aggregate (Obj_1_bss_*), which the other units in the file see as separate scalars; the TU collapse removes this redeclaration. */
+extern PhysTables lbl_1_bss_7AE88;
 #include "types.h"
 #include "game/pad.h"
 #include "rel/main_rel/globals.h"
@@ -6364,7 +6208,7 @@ static u8 fzgx_pool_native_lbl_1_data_3DC98_s66c[0x10] = {0x25, 0x33, 0x73, 0x3A
 #pragma opt_common_subs off
 void fn_1_E7524(PhysDebugObj *obj) {
     f32 fzgx_live;
-    PhysDebugState *state = (PhysDebugState *)((PhysDebugState *)&lbl_1_bss_7AE88);
+    PhysDebugState *state = (PhysDebugState *)&lbl_1_bss_7AE88;
     PhysDebugPool *pool = (PhysDebugPool *)&lbl_1_rodata_6780;
     PhysDebugWords words;
     u32 color0;
@@ -6978,6 +6822,8 @@ void fn_1_E7F88(void) {
 /* fzgx:end fn_1_E7F88 */
 
 /* fzgx:begin fn_1_E828C noprologue */
+#include "game/main_rel/phys_types.h"
+extern PhysScreenState lbl_1_bss_7AEB8;
 #include "game/vec3.h"
 #include "types.h"
 #include "game/pad.h"
@@ -7268,7 +7114,7 @@ void fn_1_E87A4(f64 value0, f64 value1) {
 
     converted0 = value0;
     converted1 = value1;
-    object = (u8*)&lbl_1_bss_7AEB8 + 0x210;
+    object = lbl_1_bss_7AEB8.block.unk_20C;
     fn_1_8CED0(object, converted0, converted1);
     fn_1_8D0A4(object);
 }
@@ -7284,27 +7130,20 @@ typedef struct {
 } E87FCObj;
 
 void fn_1_E87FC(E87FCObj *obj) {
-    u8 *entry;
     s16 i;
-    Obj_1_bss_7AEB8 *global;
     u8 work[0x30];
 
     fn_800734A8(obj->unk_C, obj->unk_10, obj->unk_18, 4);
     fn_80072EDC(obj->unk_C, 1);
     fn_800745A4(obj->unk_10, 0, 0, obj->unk_14, 0, 0x7d);
-    fn_80073778((u8 *)&lbl_1_bss_7AEB8 + 0x274, obj->unk_18);
-    global = &lbl_1_bss_7AEB8;
-
+    fn_80073778(lbl_1_bss_7AEB8.block.unk_270, obj->unk_18);
     i = 0;
-    entry = (u8 *)global;
-    while (i < global->unk_1E4) {
-        f32 value = global->unk_20C;
-        fn_80015C1C(work, global->unk_1EC, global->unk_1F0,
-                    global->unk_1F4, global->unk_1F8, global->unk_1FC,
-                    global->unk_200, global->unk_204, global->unk_208, value);
-        lbl_8006DFFC(work, entry + 4, work);
+    while (i < lbl_1_bss_7AEB8.block.count) {
+        fn_80015C1C(work, lbl_1_bss_7AEB8.block.unk_1E8, lbl_1_bss_7AEB8.block.unk_1EC,
+                    lbl_1_bss_7AEB8.block.unk_1F0, lbl_1_bss_7AEB8.block.unk_1F4, lbl_1_bss_7AEB8.block.unk_1F8,
+                    lbl_1_bss_7AEB8.block.unk_1FC, lbl_1_bss_7AEB8.block.unk_200, lbl_1_bss_7AEB8.block.unk_204, lbl_1_bss_7AEB8.block.unk_208);
+        lbl_8006DFFC(work, lbl_1_bss_7AEB8.block.mtx[i], work);
         GXLoadTexMtxImm(work, obj->unk_14, 0);
-        entry += 0x30;
         i++;
     }
 
@@ -7316,6 +7155,10 @@ void fn_1_E87FC(E87FCObj *obj) {
 /* fzgx:end fn_1_E87FC */
 
 /* fzgx:begin fn_1_E8938 */
+#include "game/main_rel/phys_types.h"
+/* Data-ownership blocker: this unit is scheduled against the declared aggregate (Obj_1_bss_*), which the other units in the file see as separate scalars; the TU collapse removes this redeclaration. */
+extern PhysTables lbl_1_bss_7AE88;
+extern PhysScreenState lbl_1_bss_7AEB8;
 /* (*((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)): .bss size 0x14C, referenced by 87 functions, shape {'object': 253} */
 /* object reached through ((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_A4 */
 typedef struct {
@@ -7452,54 +7295,6 @@ u32 unk_D4; /* 2 loads, 0 stores */
 
 /* Generated by `fzgx headers --module main_rel --tu phys.c`: globals of phys.c (referenced by its */
 /* functions or living in its .data block), layouts recovered from every access in the module. */
-/* (*((fn_1_E8938_Obj_1_bss_7AE88 *)&lbl_1_bss_7AE88)): .bss size 0x30, 11 refs from phys.c */
-/* one layout for every TU header that declares this symbol (librarian, typedefs.json) */
-typedef struct {
-u8 pad_0[0x554];
-f32 unk_554; /* 1 loads, 0 stores */
-u8 pad_558[0x24];
-f32 unk_57C; /* 1 loads, 0 stores */
-u8 pad_580[0x6C];
-f32 unk_5EC; /* 1 loads, 0 stores */
-u8 pad_5F0[0x14EC];
-f32 unk_1ADC; /* 1 loads, 0 stores */
-u8 pad_1AE0[0x24];
-f32 unk_1B04; /* 1 loads, 0 stores */
-u8 pad_1B08[0x6C];
-f32 unk_1B74; /* 1 loads, 0 stores */
-u8 pad_1B78[0xAFC];
-f32 unk_2674; /* 1 loads, 0 stores */
-u8 pad_2678[0x24];
-f32 unk_269C; /* 1 loads, 0 stores */
-u8 pad_26A0[0x6C];
-f32 unk_270C; /* 1 loads, 0 stores */
-u8 pad_2710[0x508C];
-f32 unk_779C; /* 2 loads, 0 stores */
-u8 pad_77A0[0x24];
-f32 unk_77C4; /* 2 loads, 0 stores */
-u8 pad_77C8[0x6C];
-f32 unk_7834; /* 2 loads, 0 stores */
-} fn_1_E8938_Obj_1_bss_7AE88_At10;
-typedef struct {
-u32 unk_0; /* 13 loads, 3 stores */
-s16 unk_4; /* 12 loads, 3 stores */
-u8 pad_6[0x2];
-u32 unk_8; /* 12 loads, 3 stores */
-s16 unk_C; /* 11 loads, 5 stores */
-u8 pad_E[0x2];
-fn_1_E8938_Obj_1_bss_7AE88_At10 *unk_10; /* 20 loads, 3 stores */
-s16 unk_14; /* 11 loads, 5 stores */
-u8 pad_16[0x2];
-u32 unk_18; /* 12 loads, 3 stores */
-s16 unk_1C; /* 11 loads, 3 stores */
-u8 pad_1E[0x2];
-u32 unk_20; /* 12 loads, 3 stores */
-s16 unk_24; /* 11 loads, 4 stores */
-u8 pad_26[0x2];
-u32 unk_28; /* 12 loads, 3 stores */
-s16 unk_2C; /* 12 loads, 5 stores */
-u8 pad_2E[0x2];
-} fn_1_E8938_Obj_1_bss_7AE88;
 
 /* lbl_1_data_3DC98: .data size 0x6, 4 refs from phys.c */
 
@@ -7538,25 +7333,25 @@ return &((E8938Entry *)((fn_1_E8938_Obj_1_bss_3BE0_Target *)lbl_1_bss_3BE0)->unk
 }
 return 0;
 }
-static inline E8938Phys *E8938_get_impl(fn_1_E8938_Obj_1_bss_7AE88 *groups,s16 group,s16 index) {
+static inline E8938Phys *E8938_get_impl(PhysTables *groups,s16 group,s16 index) {
 switch(group) {
-case 0: return &((E8938Phys *)groups->unk_0)[index];
-case 1: return &((E8938Phys *)groups->unk_8)[index];
-case 2: return &((E8938Phys *)groups->unk_10)[index];
-case 3: return &((E8938Phys *)groups->unk_18)[index];
-case 4: return &((E8938Phys *)groups->unk_20)[index];
-case 5: return &((E8938Phys *)groups->unk_28)[index];
+case 0: return &((E8938Phys *)groups->slot[0].objs)[index];
+case 1: return &((E8938Phys *)groups->slot[1].objs)[index];
+case 2: return &((E8938Phys *)groups->slot[2].objs)[index];
+case 3: return &((E8938Phys *)groups->slot[3].objs)[index];
+case 4: return &((E8938Phys *)groups->slot[4].objs)[index];
+case 5: return &((E8938Phys *)groups->slot[5].objs)[index];
 }
 return 0;
 }
-static inline s16 E8938_count_impl(fn_1_E8938_Obj_1_bss_7AE88 *groups,s16 group) {
+static inline s16 E8938_count_impl(PhysTables *groups,s16 group) {
 switch(group) {
-case 0: return groups->unk_4;
-case 1: return groups->unk_C;
-case 2: return groups->unk_14;
-case 3: return groups->unk_1C;
-case 4: return groups->unk_24;
-case 5: return groups->unk_2C;
+case 0: return groups->slot[0].count;
+case 1: return groups->slot[1].count;
+case 2: return groups->slot[2].count;
+case 3: return groups->slot[3].count;
+case 4: return groups->slot[4].count;
+case 5: return groups->slot[5].count;
 }
 return -1;
 }
@@ -7651,7 +7446,7 @@ return 0;
 s32 fn_1_E8938(u32 arg0, u32 arg1) {
 u8 *p_lbl_1_data_3DC98;
 u8 *pool;
-fn_1_E8938_Obj_1_bss_7AE88 *p_lbl_1_bss_7AE88;
+PhysTables *p_lbl_1_bss_7AE88;
 s32 v0;
 s32 v1;
 Sig_fn_1_24F10_Fn_1_24F10 *v2;
@@ -7683,7 +7478,7 @@ f32 size;
 f32 depth;
 f32 f;
 p_lbl_1_data_3DC98=(u8 *)&lbl_1_data_3DC98;
-p_lbl_1_bss_7AE88=(fn_1_E8938_Obj_1_bss_7AE88 *)&(*((fn_1_E8938_Obj_1_bss_7AE88 *)&lbl_1_bss_7AE88));
+p_lbl_1_bss_7AE88=&lbl_1_bss_7AE88;
 pool=(u8 *)(((const f32 *)((f32 *)&lbl_1_rodata_6780)));
 
 t0=((Sig_fn_1_24F10_Fn_1_24F10 *)fn_1_86254(((fn_1_E8938_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)->unk_9E));
@@ -7767,14 +7562,14 @@ lbl_8006E15C(size,size,depth);
 lbl_8006DB74(&matrix);
 lbl_8006DFE8(&matrix);
 fn_80072558();
-if(p->id==4 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[3],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
-if(p->id==15 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[16],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
-if(p->id==22 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[23],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
-if(p->id==63 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[72],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
-if(p->id==69 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[72],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
-if(p->id==103 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[117],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
-if(p->id==104 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[118],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
-if(p->id==115 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->unk_10)[116],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==4 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[3],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==15 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[16],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==22 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[23],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==63 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[72],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==69 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[72],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==103 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[117],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==104 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[118],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
+if(p->id==115 && E8938_overlap(p,&((E8938Phys *)p_lbl_1_bss_7AE88->slot[2].objs)[116],((u8 *)fzgx_pool_rodata_lbl_1_rodata_6780)) ) continue;
 fn_80074918(1,1,0);
 fn_800728A8(2,1,0,10);
 fn_80072864(1);
@@ -7794,32 +7589,26 @@ return 0;
 /* fzgx:begin fn_1_E95B4 */
 void fn_1_E95B4(void) {
     f32 *table = (((f32 *)&lbl_1_rodata_6780));
-    Obj_1_bss_7AEB8 *state;
-    Obj_1_bss_7AEB8 *state_after;
-    Obj_1_bss_7AEB8 *state_final;
     Camera *camera;
     f32 camera_y;
 
-    if ((lbl_1_bss_7AEB8.unk_0 & (0xFFFFFFFFu << 31)) == 0) {
+    if ((lbl_1_bss_7AEB8.flags & (0xFFFFFFFFu << 31)) == 0) {
         return;
     }
 
     camera = ((Camera *)game_camera_get());
-    state = &lbl_1_bss_7AEB8;
-    state->unk_254 = camera->unk_8;
+    lbl_1_bss_7AEB8.block.unk_250 = camera->unk_8;
     camera = ((Camera *)game_camera_get());
-    camera_y = state->unk_254;
-    state_after = &lbl_1_bss_7AEB8;
-    state_after->unk_258 = camera->unk_C;
+    camera_y = lbl_1_bss_7AEB8.block.unk_250;
+    lbl_1_bss_7AEB8.block.unk_254 = camera->unk_C;
 
     if (camera_y < table[10] || camera_y > table[233]) {
-        state->unk_254 = table[234];
-        state_after->unk_258 = fn_1_A6FE8();
+        lbl_1_bss_7AEB8.block.unk_250 = table[234];
+        lbl_1_bss_7AEB8.block.unk_254 = fn_1_A6FE8();
     }
 
-    state_final = &lbl_1_bss_7AEB8;
-    state_final->unk_25C = table[12];
-    state_final->unk_260 = table[235];
-    fn_1_8D1C8((u8 *)state_final + 0x210, fn_1_E8938, 0);
+    lbl_1_bss_7AEB8.block.unk_258 = table[12];
+    lbl_1_bss_7AEB8.block.unk_25C = table[235];
+    fn_1_8D1C8(lbl_1_bss_7AEB8.block.unk_20C, fn_1_E8938, 0);
 }
 /* fzgx:end fn_1_E95B4 */

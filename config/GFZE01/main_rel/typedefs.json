@@ -276,5 +276,65 @@
    "8": "f32",
    "C": "f32"
   }
+ },
+ "lbl_1_bss_7AE88": {
+  "type": "u32",
+  "omit": true
+ },
+ "lbl_1_bss_7AE8C": {
+  "type": "s16",
+  "omit": true
+ },
+ "lbl_1_bss_7AE90": {
+  "type": "u32",
+  "omit": true
+ },
+ "lbl_1_bss_7AE94": {
+  "type": "s16",
+  "omit": true
+ },
+ "lbl_1_bss_7AE98": {
+  "type": "u32",
+  "omit": true
+ },
+ "lbl_1_bss_7AE9C": {
+  "type": "s16",
+  "omit": true
+ },
+ "lbl_1_bss_7AEA0": {
+  "type": "u32",
+  "omit": true
+ },
+ "lbl_1_bss_7AEA4": {
+  "type": "s16",
+  "omit": true
+ },
+ "lbl_1_bss_7AEA8": {
+  "type": "u32",
+  "omit": true
+ },
+ "lbl_1_bss_7AEAC": {
+  "type": "s16",
+  "omit": true
+ },
+ "lbl_1_bss_7AEB0": {
+  "type": "u32",
+  "omit": true
+ },
+ "lbl_1_bss_7AEB4": {
+  "type": "s16",
+  "omit": true
+ },
+ "lbl_1_bss_7AEB8": {
+  "type": "u32",
+  "omit": true
+ },
+ "lbl_1_bss_7AEBC": {
+  "type": "u32[164]",
+  "omit": true
+ },
+ "lbl_1_bss_7B14C": {
+  "type": "u16[26]",
+  "omit": true
  }
 }

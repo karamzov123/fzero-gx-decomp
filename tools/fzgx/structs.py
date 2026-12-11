@@ -504,6 +504,7 @@ def header(p: Project, module: str, min_refs: int = 20, sections=(".data", ".bss
     names = typedef_names(p, module)
     order = [(name, n) for name, n in cnt.most_common() if n >= min_refs]
     order += [(name, cnt[name]) for name in force if name not in {o[0] for o in order}]
+    order = [o for o in order if not (names.get(o[0]) or {}).get("omit")]  # typedefs.json "omit": a TU defines it
     for name, n in order:
         sd = syms[name]
         info = analyze(p, module, name)
@@ -659,13 +660,16 @@ def tu_header(p: Project, module: str, tu: str, min_refs: int = 2, force: Tuple[
             if sd and sd.kind == "object" and sd.section in (".data", ".bss", ".sdata", ".sbss"):
                 cnt[r] += 1
     picks = []
+    omitted = {k for k, v in typedef_names(p, module).items() if isinstance(v, dict) and v.get("omit")}
     for name, n in cnt.most_common():
         sd = syms[name]
         own = sd.section == ".data" and d_lo <= sd.addr < d_hi
+        if name in omitted:
+            continue
         if (n >= min_refs or own) and not re.search(rf"\b{re.escape(name)}\s*(?:\[[^\]]*\]\s*)*;", shared_text):
             picks.append((name, n, own))
     for name in force:
-        if name not in {pk[0] for pk in picks}:
+        if name not in {pk[0] for pk in picks} and name not in omitted:
             sd = syms[name]
             picks.append((name, cnt[name], sd.section == ".data" and d_lo <= sd.addr < d_hi))
     guard = f"REL_{module.upper()}_{stem.upper()}_H"
@@ -801,6 +805,12 @@ def update_blocks(p, module: str, tu: Optional[str], symbols, min_refs: int = 20
     lines = old.split("\n")
     others = _module_typedef_names(out.parent, out)
     for sym in symbols:
+        if sym not in new_blocks:  # omitted in typedefs.json: the header no longer declares it
+            old_blocks = _blocks(chr(10).join(lines))
+            if sym in old_blocks:
+                oa, ob = old_blocks[sym]
+                del lines[oa:ob + 1]
+            continue
         a, b = new_blocks[sym]
         block = "\n".join(new_lines[a:b])
         old_blocks = _blocks("\n".join(lines))

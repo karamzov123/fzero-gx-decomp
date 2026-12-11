@@ -127,4 +127,52 @@ extern void fn_8006F828();
 extern void lbl_8006DCA4();
 extern void fn_1_E4A38(PhysObj *base, u16 x, u16 y, Cb cb);
 
+/* Retail holds the physics tables as separate scalars (lbl_1_bss_7AE88 .. lbl_1_bss_7AEB4: six {object array
+ * pointer u32, entry count s16} pairs, then the 0x294-byte lbl_1_bss_7AEB8 object) addressed off one base
+ * register. The units that are not yet merged into the TU reach them through
+ * these aggregate types. */
+typedef struct PhysTableSlot {
+    u32 objs;
+    s16 count;
+    u8 pad_6[0x2];
+} PhysTableSlot;
+
+typedef struct PhysTables {
+    PhysTableSlot slot[6];
+} PhysTables;
+
+/* The 0x290-byte block behind the lbl_1_bss_7AEB8 flag word. */
+typedef struct PhysScreenBlock {
+    f32 mtx[10][12];
+    s16 count;
+    u8 pad_1E2[0x6];
+    f32 unk_1E8;
+    f32 unk_1EC;
+    f32 unk_1F0;
+    f32 unk_1F4;
+    f32 unk_1F8;
+    f32 unk_1FC;
+    f32 unk_200;
+    f32 unk_204;
+    f32 unk_208;
+    u8 unk_20C[0x30];
+    u16 unk_23C;
+    u16 unk_23E;
+    u32 unk_240;
+    u8 pad_244[0xC];
+    f32 unk_250;
+    f32 unk_254;
+    f32 unk_258;
+    f32 unk_25C;
+    u8 pad_260[0xC];
+    u32 unk_26C;
+    u8 unk_270[0x20];
+} PhysScreenBlock;
+
+/* lbl_1_bss_7AEB8: the flag word and the block, one retail object. */
+typedef struct PhysScreenState {
+    u32 flags;
+    PhysScreenBlock block;
+} PhysScreenState;
+
 #endif  // GAME_MAIN_REL_PHYS_TYPES_H
