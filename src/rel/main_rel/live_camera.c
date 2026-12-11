@@ -2852,6 +2852,15 @@ f32 arg1;
 /* fzgx:end fn_1_FCB0 */
 
 /* fzgx:begin fn_1_10138 */
+/* GFZJ01 reads the packed live-camera table fields directly; the other releases pass them through fn_80008E30. */
+#if VERSION == VERSION_JPN
+static inline u32 LIVECAM_UNPACK(u32 x) {
+    return x;
+}
+#else
+#define LIVECAM_UNPACK(x) fn_80008E30(x)
+#endif
+
 void fn_1_10138() {
     Obj_1_bss_17C4_At0 *obj;
     u32 i;
@@ -2862,7 +2871,7 @@ void fn_1_10138() {
     obj = lbl_1_bss_17C4;
     i = 0;
     while (i < count) {
-        lbl_1_bss_17B0 += fn_80008E30(obj->unk_0);
+        lbl_1_bss_17B0 += LIVECAM_UNPACK(obj->unk_0);
         i++;
         obj++;
     }
@@ -2888,7 +2897,7 @@ void fn_1_101D0(Fn_1_101D0_State *self) {
         self->unk_10++;
         off = self->unk_10 * 0x54;
         if (self->unk_10 < count) {
-            self->unk_64 = fn_80008E30(*(u32 *)((u8 *)base + off));
+            self->unk_64 = LIVECAM_UNPACK(*(u32 *)((u8 *)base + off));
             self->unk_12 = 5;
             self->unk_14 = self->unk_10;
             self->unk_6 = 0;
@@ -2923,7 +2932,7 @@ void fn_1_10268(Camera_1_10268 *arg) {
     e = &lbl_1_bss_17C4[arg->unk_4];
     t = *(Copy_1_10268 *)((u8 *)e + 8);
 
-    n = fn_80008E30(e->unk_0);
+    n = LIVECAM_UNPACK(e->unk_0);
 
     lbl_1_bss_17D0.unk_0 = 0.0f;
     lbl_1_bss_17D0.unk_4 = 1.0f;
@@ -2933,7 +2942,7 @@ void fn_1_10268(Camera_1_10268 *arg) {
     lbl_1_bss_17D0.unk_C = a;
     lbl_1_bss_17D0.unk_8 = a;
 
-    arg->unk_64 = fn_80008E30(e->unk_0);
+    arg->unk_64 = LIVECAM_UNPACK(e->unk_0);
 
     arg->unk_1C = t.unk_4;
     arg->unk_20 = t.unk_8;
@@ -3003,7 +3012,7 @@ void fn_1_103B0(fn_1_103B0_LiveCamState *cam) {
         to = key->to;
         switch (key->mode) {
         case 0:
-            t = 1.0 - (f32)cam->unk_64 / fn_80008E30(key->duration);
+            t = 1.0 - (f32)cam->unk_64 / (s32)LIVECAM_UNPACK(key->duration);
             lbl_8006D5A4(&from.pos, &to.pos, &cam->pos, t);
             lbl_8006D5A4(&from.target, &to.target, &cam->target, t);
             cam->fov = from.fov + (f32)(t * (to.fov - from.fov));
