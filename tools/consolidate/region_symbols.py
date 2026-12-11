@@ -241,6 +241,8 @@ def main():
     ap.add_argument('--range', action='append', required=True, help='SECTION:LO-HI (USA hex addresses)')
     ap.add_argument('--text', help='LO-HI of the unit\'s USA .text: also name what its code and tables point at')
     ap.add_argument('--skip-text', action='append', default=[], help='LO-HI of USA .text whose code differs in the region: its sites are not paired')
+    ap.add_argument('--window', type=lambda x: int(x, 0), default=0x1000,
+                    help='how far (bytes) the region copy of a range may sit from its USA address')
     ap.add_argument('--apply', action='store_true')
     a = ap.parse_args()
     cfgdir = lambda v: pathlib.Path('config', v) / ('' if a.module == 'main' else a.module)
@@ -259,7 +261,7 @@ def main():
         if sec == '.bss':
             placed = place_bss(objs, anchors)
         else:
-            blocks = word_map(urel, rrel, sec, lo, hi)
+            blocks = word_map(urel, rrel, sec, lo, hi, a.window)
             blocks_by_sec.setdefault(sec, []).extend(blocks)
             placed = place_content(objs, blocks, anchors, urel.tokens(sec))
         kinds = {}
@@ -290,8 +292,14 @@ def main():
         if len(deltas) != 1:
             print(f'the unit\'s .text does not move by one delta: {sorted(deltas)}')
             return 1
-        pairs, clash = name_pairs(urel, rrel, (tlo, thi, deltas.pop()), blocks_by_sec,
+        dt = deltas.pop()
+        pairs, clash = name_pairs(urel, rrel, (tlo, thi, dt), blocks_by_sec,
                                    [tuple(int(x, 16) for x in k.split('-')) for k in a.skip_text])
+        # the unit's own functions: a call between two of them is a plain branch that no
+        # pairing sees, and a function nothing outside calls is not named at all
+        for n, e in uents.items():
+            if e[0] == '.text' and tlo <= e[1] < thi and not n.startswith('gap_'):
+                pairs.setdefault(('.text', e[1]), ('.text', e[1] + dt))
         ops, stats = plan_names(pairs, uents, rents, rlines)
         print(f'{a.version} names: {len(pairs)} targets, {clash} paired twice differently, {stats}')
         bad = bad or clash or stats['conflict']
@@ -322,6 +330,8 @@ def main():
             pos = next(i for i, l in enumerate(out) if (m := LINE.match(l)) and m[2] == sec)
         out.insert(pos, text)
     for kind, old, name, sec, addr in ops:
+        if name in byname:   # the range pass already places this object
+            continue
         if kind == 'rename':
             i = next(i for i, l in enumerate(out) if (m := LINE.match(l)) and m[1] == old)
             out[i] = out[i].replace(old + ' = ', name + ' = ', 1)
