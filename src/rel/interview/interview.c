@@ -103215,22 +103215,6 @@ void fn_17_802C(void) {
 /* fzgx:begin fn_17_849C */
 static const GXColor k_iv_849c_color = {0xFF, 0xC8, 0x00, 0xFF};
 
-
-typedef struct {
-    u32 word04;
-    f32 float08;
-    f32 float0c;
-    f32 float10;
-    f32 float14;
-    f32 float18;
-    u32 word1c[5];
-    f32 float30;
-    u32 word34;
-    u32 word38;
-    u32 word3c;
-    u32 word40[7];
-} fn_17_849C_InterviewParams;
-
 static inline f32 fn_17_849C_Clamp(f32 v, f32 lo, f32 hi) {
     return (v < lo) ? lo : ((v > hi) ? hi : v);
 }
@@ -103238,67 +103222,59 @@ static inline f32 fn_17_849C_Clamp(f32 v, f32 lo, f32 hi) {
 /* WARNING: compiler-diff device, not original code: without it 40 diff lines */
 #pragma opt_dead_assignments off
 void fn_17_849C(f32 value) {
-    f32 k_2;
     Data_lbl_17_data_63058 *data;
     s32 *counter;
-    fn_17_849C_InterviewParams params;
-    f32 v_2;
-    f64 t;
+    FontDrawPacket params;
     f32 k;
-    f32 v;
-    f64 step;
+    f64 t;
 
-    step = 0.02 * (2.0f - ((0)[lbl_17_bss_354]));
-    lbl_17_bss_354[0] = ((0)[lbl_17_bss_354]) + step;
+    lbl_17_bss_354[0] += 0.02 * (2.0f - lbl_17_bss_354[0]);
 
-    /* WARNING: compiler-diff device, not original code: font.h FontDrawPacket.color is u8[4]; retail stores the color as one word (word3c), so this block keeps a lookalike packet type */
-    params = *(fn_17_849C_InterviewParams *)(*(u32 (*)[])&lbl_1_rodata_26F8);
-    params.float08 = 320.0f;
-    params.float0c = 240.0f;
-    params.float10 = 20.0f;
-    params.word04 = 0x8c04;
-    params.word34 = 10;
-    params.float30 = value;
-    fn_1_4F734((FontDrawPacket *)&params);
+    params = lbl_1_rodata_26F8;
+    params.x = 320.0f;
+    params.y = 240.0f;
+    params.z = 20.0f;
+    params.image = 0x8c04;
+    params.flags = 10;
+    params.alpha = value;
+    fn_1_4F734(&params);
 
     counter = &lbl_17_bss_20;
     data = &lbl_17_data_63058;
-    params.float10 = 10.0f;
-    params.word04 = 0x8c06;
+    params.z = 10.0f;
+    params.image = 0x8c06;
     if (lbl_17_bss_20 > data->unk_30 + 20) {
         k = 2.0f;
-        t = k * ((0)[lbl_17_bss_354]);
-        params.float14 = t;
-        params.float18 = t;
-        if (params.float14 > k) {
-            v = k - ((k * ((0)[lbl_17_bss_354])) - k);
-            params.float18 = fn_17_849C_Clamp(v, 0.0f, k);
+        t = k * lbl_17_bss_354[0];
+        params.scale_x = t;
+        params.scale_y = t;
+        if (params.scale_x > k) {
+            params.scale_y = fn_17_849C_Clamp(k - (k * lbl_17_bss_354[0] - k), 0.0f, k);
         }
     } else {
-        params.float14 = 0.0f;
-        params.float18 = 0.0f;
+        params.scale_x = 0.0f;
+        params.scale_y = 0.0f;
     }
-    params.float30 = params.float18 / 2.0f;
-    fn_1_4F734((FontDrawPacket *)&params);
+    params.alpha = params.scale_y / 2.0f;
+    fn_1_4F734(&params);
 
-    params.float10 = 30.0f;
-    params.word04 = 0x8c06;
-    params.word3c = *(const u32 *)&k_iv_849c_color;
+    params.z = 30.0f;
+    params.image = 0x8c06;
+    params.color = k_iv_849c_color;
     if (lbl_17_bss_20 > data->unk_30 + 20) {
-        k_2 = 3.0f;
-        t = k_2 * ((0)[lbl_17_bss_354]);
-        params.float14 = t;
-        params.float18 = t;
-        if (params.float14 > k_2) {
-            v_2 = k_2 - ((k_2 * ((0)[lbl_17_bss_354])) - k_2);
-            params.float18 = fn_17_849C_Clamp(v_2, 0.0f, k_2);
+        k = 3.0f;
+        t = k * lbl_17_bss_354[0];
+        params.scale_x = t;
+        params.scale_y = t;
+        if (params.scale_x > k) {
+            params.scale_y = fn_17_849C_Clamp(k - (k * lbl_17_bss_354[0] - k), 0.0f, k);
         }
     } else {
-        params.float14 = 0.0f;
-        params.float18 = 0.0f;
+        params.scale_x = 0.0f;
+        params.scale_y = 0.0f;
     }
-    params.float30 = params.float18 / 3.0f;
-    fn_1_4F734((FontDrawPacket *)&params);
+    params.alpha = params.scale_y / 3.0f;
+    fn_1_4F734(&params);
 }
 #pragma opt_dead_assignments reset
 /* fzgx:end fn_17_849C */
@@ -103658,25 +103634,6 @@ void fn_17_8F84(void) {
 
 /* fzgx:begin fn_17_9314 */
 
-typedef struct fn_17_9314_InterviewColor {
-    u8 r, g, b, a;
-} fn_17_9314_InterviewColor;
-
-/* Text parameters passed to fn_1_4F734 ((FontDrawPacket *)(0x58 bytes)). */
-typedef struct fn_17_9314_InterviewTextParams {
-    s32 font;
-    f32 x;
-    f32 y;
-    f32 unk_0C;
-    f32 scale_x;
-    f32 scale_y;
-    u8 pad_18[0x18];
-    s32 unk_30;
-    u8 pad_34[4];
-    fn_17_9314_InterviewColor color;
-    u8 pad_3C[0x1C];
-} fn_17_9314_InterviewTextParams;
-
 extern u32 lbl_801A66A0;
 extern void fn_1_49410(void);
 extern void fn_1_4954C(f32);
@@ -103692,7 +103649,7 @@ void fn_17_9314(const char *text) {
     f32 width;
     f32 scroll;
     f32 x;
-    fn_17_9314_InterviewTextParams params;
+    FontDrawPacket params;
 
     fn_1_49410();
     fn_1_4954C(3.0f);
@@ -103710,39 +103667,37 @@ void fn_17_9314(const char *text) {
     fn_1_4A0D8(text);
     fn_1_49768(0);
     if (fn_1_A5DC4()) {
-        static const fn_17_9314_InterviewColor k_iv_shadow_black = {0, 0, 0, 0xFF};
+        static const GXColor k_iv_shadow_black = {0, 0, 0, 0xFF};
 
-        /* WARNING: compiler-diff device, not original code: font.h FontDrawPacket.color is u8[4]; retail copies the color as one 4-byte struct word, so this block keeps a lookalike packet type */
-        params = (*(fn_17_9314_InterviewTextParams *)&lbl_1_rodata_26F8);
-        params.font = 5;
+        params = lbl_1_rodata_26F8;
+        params.image = 5;
         params.x = -8.0f;
         params.y = 450.0f;
         params.color = k_iv_shadow_black;
-        params.scale_x *= 12.0f / fn_1_48690(params.font);
-        params.scale_y *= 12.0f / fn_1_486C4(params.font);
-        params.unk_0C = 1.0f;
-        params.unk_30 = 0x80000;
-        fn_1_4F734((FontDrawPacket *)&params);
+        params.scale_x *= 12.0f / fn_1_48690(params.image);
+        params.scale_y *= 12.0f / fn_1_486C4(params.image);
+        params.z = 1.0f;
+        params.flags = 0x80000;
+        fn_1_4F734(&params);
         params.x = 710.0f;
-        params.unk_30 = 0;
-        fn_1_4F734((FontDrawPacket *)&params);
+        params.flags = 0;
+        fn_1_4F734(&params);
     } else {
-        static const fn_17_9314_InterviewColor k_iv_shadow_black = {0, 0, 0, 0xFF};
+        static const GXColor k_iv_shadow_black = {0, 0, 0, 0xFF};
 
-        /* WARNING: compiler-diff device, not original code: font.h FontDrawPacket.color is u8[4]; retail copies the color as one 4-byte struct word, so this block keeps a lookalike packet type */
-        params = (*(fn_17_9314_InterviewTextParams *)&lbl_1_rodata_26F8);
-        params.font = 5;
+        params = lbl_1_rodata_26F8;
+        params.image = 5;
         params.x = -8.0f;
         params.y = 450.0f;
         params.color = k_iv_shadow_black;
-        params.scale_x *= 12.0f / fn_1_48690(params.font);
-        params.scale_y *= 12.0f / fn_1_486C4(params.font);
-        params.unk_0C = 1.0f;
-        params.unk_30 = 0x80000;
-        fn_1_4F734((FontDrawPacket *)&params);
+        params.scale_x *= 12.0f / fn_1_48690(params.image);
+        params.scale_y *= 12.0f / fn_1_486C4(params.image);
+        params.z = 1.0f;
+        params.flags = 0x80000;
+        fn_1_4F734(&params);
         params.x = 710.0f;
-        params.unk_30 = 0;
-        fn_1_4F734((FontDrawPacket *)&params);
+        params.flags = 0;
+        fn_1_4F734(&params);
     }
 }
 /* fzgx:end fn_17_9314 */
