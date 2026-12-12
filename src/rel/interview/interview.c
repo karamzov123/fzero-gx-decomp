@@ -102067,53 +102067,20 @@ void fn_17_66C0(Obj_17_bss_60 *interview) {
 /* fzgx:end fn_17_66C0 */
 
 /* fzgx:begin fn_17_67C4 */
-typedef struct fn_17_67C4_InterviewObject fn_17_67C4_InterviewObject;
-
-typedef struct fn_17_67C4_InterviewRef {
-    u8 padding[4];
-    fn_17_67C4_InterviewObject *object;
-} fn_17_67C4_InterviewRef;
-
-typedef struct fn_17_67C4_InterviewState {
-    u8 flags0[2];
-    u8 flag2;
-    u8 flag3;
-    u8 padding[0xd4];
-    fn_17_67C4_InterviewRef ref;
-} fn_17_67C4_InterviewState;
-
-struct fn_17_67C4_InterviewObject {
-    u8 padding[0x150];
-    void *data;
-};
-
-typedef struct fn_17_67C4_InterviewData {
-    u8 padding[0x4c];
-    f32 value_a;
-    f32 value_b;
-} fn_17_67C4_InterviewData;
-
-
-/* WARNING: compiler-diff device, not original code: without it 51 diff lines (58 with the slot read from the header field) */
-#pragma opt_propagation off
 void fn_17_67C4(void *arg) {
-    fn_17_67C4_InterviewState *state = (fn_17_67C4_InterviewState *)&lbl_17_bss_0;
-    fn_17_67C4_InterviewObject *object;
-    fn_17_67C4_InterviewData *data;
-    u32 ref;
+    Obj_17_bss_D8_Slot *object;
+    IvVec *data;
 
-    ref = (u32)state + 0xd8;
-    object = *(fn_17_67C4_InterviewObject **)(ref + 4);
-    data = (fn_17_67C4_InterviewData *)object->data;
-    if (data->value_a == data->value_b) {
-        fn_1_935E4((void *)object, (u8 *)object + 0x148, (const char *)arg, 30.0f);
-        if (state->flag2 != 0)
-            state->flag2 = 0;
-        if (state->flag3 != 0)
-            state->flag3 = 0;
+    object = lbl_17_bss_D8[1];
+    data = object->unk_148.unk_8;
+    if (data->unk_4C == data->unk_50) {
+        fn_1_935E4(object, &object->unk_148, (const char *)arg, 30.0f);
+        if (lbl_17_bss_2 != 0)
+            lbl_17_bss_2 = 0;
+        if (lbl_17_bss_3 != 0)
+            lbl_17_bss_3 = 0;
     }
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_17_67C4 */
 
 /* fzgx:begin fn_17_6848 */
