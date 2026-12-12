@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "dolphin/gx.h"
 #include "rel/sel/globals.h"
 #include "rel/sel/name_entry.h"
@@ -93,29 +94,50 @@ typedef struct {
 
 static const char *sEraseQuestion[6] __attribute__((aligned(4))) = {
     "OK to erase this course record?",
+#if VERSION == VERSION_PAL
+    "Streckenrekord l\xf6schen?",
+    "Voulez-vous effacer le\ntemps de cette course?",
+    "\xbfQuieres borrar el\nr\xe9" "cord de este circuito?",
+    "Cancellare il record\ndella pista?",
+#else
     "GER OK to erase this course record?",
     "FRE OK to erase this course record?",
     "SPA OK to erase this course record?",
     "ITA OK to erase this course record?",
+#endif
     "\x82\xb1\x82\xcc\x83R\x81[\x83X\x82\xcc\x83\x8c\x83R\x81[\x83h\x82\xf0\n"
     "\x83N\x83\x8a\x83\x41\x82\xb5\x82\xc4\x82\xe0\x82\xe6\x82\xeb\x82\xb5\x82\xa2\x82\xc5\x82\xb7\x82\xa9?",
 };
 
 static const char *sEraseYes[6] = {
     "YES",
+#if VERSION == VERSION_PAL
+    "JA",
+    "OUI",
+    "S\xcd",
+    "S\xcd",
+#else
     "GER YES",
     "FRE YES",
     "SPA YES",
     "ITA YES",
+#endif
     "\x82\xcd\x82\xa2",
 };
 
 static const char *sEraseNo[6] = {
     "NO",
+#if VERSION == VERSION_PAL
+    "NEIN",
+    "NON",
+    "NO",
+    "NO",
+#else
     "GER NO",
     "FRE NO",
     "SPA NO",
     "ITA NO",
+#endif
     "\x82\xa2\x82\xa2\x82\xa6",
 };
 
