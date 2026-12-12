@@ -384,6 +384,7 @@ dol/lg/lg.c:
 	.data       start:0x801327F8 end:0x80132820 align:8
 	.bss        start:0x80199670 end:0x8019E140 align:4
 	.sbss       start:0x801A6C88 end:0x801A6CA0 align:4
+	.sdata2     start:0x801A7370 end:0x801A7398 align:8
 
 dol/render/render_util.c:
 	.text       start:0x80007CDC end:0x80008E34 align:4
@@ -1329,21 +1330,6 @@ dol/runtime/errno.c:
 
 
 
-
-dol/data/lbl_801A7370.c:
-	.sdata2     start:0x801A7370 end:0x801A7378 align:8
-
-dol/data/lbl_801A7378.c:
-	.sdata2     start:0x801A7378 end:0x801A7380 align:8
-
-dol/data/lbl_801A7380.c:
-	.sdata2     start:0x801A7380 end:0x801A7388 align:8
-
-dol/data/lbl_801A7388.c:
-	.sdata2     start:0x801A7388 end:0x801A7390 align:8
-
-dol/data/lbl_801A7390.c:
-	.sdata2     start:0x801A7390 end:0x801A7398 align:8
 
 
 
