@@ -17,7 +17,7 @@ OSSramEx *__OSLockSramEx();
 s32 __CARDVerify(CARDControl *card);
 
 /* --- dol/IsCard.c --- */
-extern u16 lbl_801A6518;
+extern u16 __CARDVendorID;
 
 static u32 lbl_8012ABC0[8] = {
     0x00002000U, 0x00004000U, 0x00008000U, 0x00010000U, 0x00020000U, 0x00040000U, 0x00000000U, 0x00000000U
@@ -26,7 +26,7 @@ static u32 lbl_8012ABC0[8] = {
 BOOL IsCard(u32 id) {
     u32 size;
     s32 sectorSize;
-    if (id & (0xFFFF0000) && (id != 0x80000004 || lbl_801A6518 == 0xFFFF)) { // fzgx-allow: A1 CARD device identifier, not a pointer
+    if (id & (0xFFFF0000) && (id != 0x80000004 || __CARDVendorID == 0xFFFF)) { // fzgx-allow: A1 CARD device identifier, not a pointer
         return 0;
     }
     if ((id & 3) != 0) {
@@ -201,7 +201,7 @@ s32 DoMount(s32 chan) {
             sram = __OSLockSramEx();
             vendorID = *(u16 *)sram->flashID[chan];
             __OSUnlockSramEx(0);
-            if (lbl_801A6518 == 0xffff || vendorID != lbl_801A6518) {
+            if (__CARDVendorID == 0xffff || vendorID != __CARDVendorID) {
                 result = -2;
                 goto error; // fzgx-allow: S1 SDK error cleanup path
             }
