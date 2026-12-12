@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
 #include "rel/main_rel/globals.h"
@@ -74,6 +75,10 @@ u32 lbl_1_bss_8F578;
 s32 lbl_1_bss_8F57C;
 s32 lbl_1_bss_8F580;
 
+#if VERSION == VERSION_PAL
+/* Unknown retail object: four zero bytes that open this unit's .data in the PAL build, no reader found. */
+u32 lbl_1_data_557C0[1] = {0};
+#endif
 u32 lbl_1_data_4C788[3] = {(u32)lbl_1_data_4A430, (u32)lbl_1_data_4B368, (u32)lbl_1_data_4BDCC};
 
 f32 fn_1_1577D0(u32 arg0, u32 arg1, f32 arg2) {
@@ -275,6 +280,30 @@ void fn_1_157950(void) {
                 color = v4->unk_14; fn_1_49514(&color);
                 break;
             }
+#if VERSION == VERSION_PAL
+            case 7: {
+                u32 color;
+                fn_1_495B0(FONT_DRAW_FLAGS);
+                fn_1_49738(fn_1_5233C);
+                fn_1_49748(9.0f);
+                fn_1_495C8((s8)v4->unk_8);
+                fn_1_49590(0.5f);
+                fn_1_4955C(v4->unk_C/24.0f,v4->unk_E/24.0f);
+                color = v4->unk_14; fn_1_49514(&color);
+                break;
+            }
+            case 8: {
+                u32 color;
+                fn_1_495B0(FONT_DRAW_FLAGS);
+                fn_1_49738(fn_1_5233C);
+                fn_1_49748(7.0f);
+                fn_1_495C8((s8)v4->unk_8);
+                fn_1_49590(0.5f);
+                fn_1_4955C(v4->unk_C/24.0f,v4->unk_E/24.0f);
+                color = v4->unk_14; fn_1_49514(&color);
+                break;
+            }
+#endif
             case 6: {
                 u32 color;
                 fn_1_495B0(FONT_DRAW_FLAGS);
@@ -330,7 +359,11 @@ void fn_1_157950(void) {
         }
         v4 = (Obj_1_bss_8F574_At0*)((u8*)v4+0x1c);
     }
+#if VERSION == VERSION_PAL
+    if (v4->unk_2 < lbl_1_bss_8F56C * lbl_1_bss_8F570 / 0.75f)
+#else
     if (v4->unk_2 < lbl_1_bss_8F56C)
+#endif
         lbl_1_bss_8F57C = 1;
 }
 

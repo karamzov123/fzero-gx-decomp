@@ -13537,9 +13537,27 @@
       "fn_1_157FC8"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": null,
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_resize_for": {
+      "GFZP01": {
+        ".text": [
+          "fn_1_157950"
+        ]
+      }
+    },
+    "split_next_for": {
+      "GFZP01": {
+        ".data": "lbl_1_data_4C7D0",
+        ".rodata": "lbl_1_rodata_D958"
+      }
+    },
+    "split_start_for": {
+      "GFZP01": {
+        ".data": "lbl_1_data_557C0"
+      }
+    }
   },
   {
     "module": "main_rel",
