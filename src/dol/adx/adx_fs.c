@@ -1,57 +1,6 @@
 #include "types.h"
 
-typedef struct SJCK {
-    unsigned char *data;
-    int len;
-} SJCK;
-
-typedef struct SJ SJ;
-typedef struct SJInterface SJInterface;
-typedef void (*SJErrorCallback)(void *object, int error);
-
-struct SJInterface {
-    void *reserved[3];
-    void (*destroy)(SJ *sj);
-    const void *(*get_uuid)(SJ *sj);
-    void (*reset)(SJ *sj);
-    void (*get_chunk)(SJ *sj, int channel, int max_size, SJCK *chunk);
-    void (*unget_chunk)(SJ *sj, int channel, SJCK *chunk);
-    void (*put_chunk)(SJ *sj, int channel, SJCK *chunk);
-    int (*get_num_data)(SJ *sj, int channel);
-    int (*is_get_chunk)(SJ *sj, int channel, int size, int *available);
-    void (*entry_error_func)(SJ *sj, SJErrorCallback callback, void *object);
-};
-
-struct SJ {
-    const SJInterface *interface;
-};
-
-typedef struct ADXStream ADXStream;
-
-typedef struct ADXFCommandRecord {
-    u8 command;
-    u8 phase;
-    u16 sequence;
-    void *file;
-    s32 position;
-    s32 length;
-} ADXFCommandRecord;
-
-typedef struct ADXFFile {
-    s8 used;
-    s8 state;
-    s8 sjflag;
-    s8 stop_requested;
-    ADXStream *stm;
-    SJ *sj;
-    u8 reserved_0C[8];
-    s32 skpos;
-    u8 reserved_18[8];
-    s32 rdsct;
-    void *buf;
-    s32 bsize;
-    u8 reserved_2C[0x18];
-} ADXFFile;
+#include "dol/adx_fs.h"
 
 typedef struct {
     u8 pad0[8];
@@ -63,9 +12,6 @@ typedef struct {
     u32 field_114;
 } AdxfPartitionEntry;
 
-extern s32 lbl_80186764;
-extern ADXFFile lbl_80186B68[16];
-extern u32 lbl_80186768[256];
 
 extern void fn_80046738(void);
 extern void fn_80046718(void);
@@ -78,9 +24,6 @@ extern char *strncpy(char *, const char *, size_t);
 void ADXF_Ocbi(void *address, s32 size);
 
 void *memset(void *destination, int value, unsigned long size);
-extern s32 lbl_80186640;
-extern u16 lbl_80186644[16];
-extern ADXFCommandRecord lbl_80186664[16];
 extern void fn_8004AC58(ADXStream *stream);
 extern void fn_8004AEF0(ADXStream *stream);
 extern void fn_8004B1DC(ADXStream *stream);
@@ -247,9 +190,3 @@ void ADXF_Close(ADXFFile *file) {
     }
 }
 
-ADXFFile lbl_80186B68[16];
-u32 lbl_80186768[256];
-s32 lbl_80186764;
-ADXFCommandRecord lbl_80186664[16];
-u16 lbl_80186644[16];
-s32 lbl_80186640;

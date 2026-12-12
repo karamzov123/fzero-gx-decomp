@@ -1,6 +1,4 @@
 #include "types.h"
-extern const char lbl_80090018[];
-extern const char lbl_80090038[];
 
 typedef struct AdxXpndParams {
     int channel_count;
@@ -589,7 +587,7 @@ void fn_80041EF8(AdxSjdHandle *adxt) {
     }
     if (hdrlen < 0) {
         sj->interface->unget_chunk(sj, 1, &ck);
-        fn_80047464(lbl_80090018, lbl_80090038);
+        fn_80047464("E03010901 ADXB_DecodeHeader: ", "Can not decode this file format.");
         adxt->status = 4;
         return;
     }

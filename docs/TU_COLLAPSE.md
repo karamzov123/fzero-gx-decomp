@@ -3661,7 +3661,7 @@ the end of their file:
 
 `adx_fini.c` (`ADXF_Init`/`ADXF_Finish`) still reaches `lbl_80186630` (16 bytes, imported) and every `adx_fs.c` object
 through one `AdxfState` view: retail addresses them off one base, so `adx_fini.c`, `adx_fcch.c` and `adx_fs.c` are
-one TU (CRI's `adx_fs.c`); that merge is the next step for this range.
+one TU (CRI's `adx_fs.c`); that merge is the next step for this range. (Superseded below: they are two TUs.)
 
 5 data units retired. USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
 
@@ -3964,3 +3964,37 @@ All offsets below are main_rel section offsets in GFZE01.
   for that 408-byte section despite the matching linked bytes. Both duplicate literal primers and the imported constant and
   lane images are gone. The existing marked workarounds in fn_1_12F4A8
   still need a natural-C replacement.
+
+### ADXF, ADXT and RNARES state; `adx_sjd.c`'s strings (2026-12-12)
+
+| TU | now owns | form |
+|---|---|---|
+| `adx_fini.c` | `.bss` 0x80186630..0x80186FA8 | the reference count, three state words, the command index, counters, history, the invalidate flag, the partition table and `ADXFFile[16]`, defined ahead of `ADXF_Init`/`ADXF_Finish` (`include/dol/adx_fs.h` declares them for `adx_fs.c`) |
+| `adx_inis.c` | `.bss` 0x80178CA8..0x801798C0 | `ADXT_Init`'s reference count, an unused word, the main and file-system server ids, the V-sync count and `ADXTHandle[16]`, zero-initialized scalars ahead of the handle table, replacing the `adx_inisBss` view |
+| `rna_res.c` | `.bss` 0x80192BD0..0x80192D68 | the reference count, the external-area flag, buffer count, area size and address, then `RNAResource[32]`; `fn_8005BFB4` calls the inlined `fn_8005BE98` per used handle |
+| `adx_sjd.c` | `.rodata` 0x80090018..0x80090060 | the `fn_80047464` error message as two literals (`-str readonly`) |
+
+The earlier reading was wrong: `adx_fini.c` and `adx_fs.c` are two TUs, not one. MWCC addresses objects
+defined *before* a function off one section base when the function touches several of them, whether
+they are static or global; objects defined later (or extern) are addressed by name. Retail's
+`ADXF_Init`/`ADXF_Finish` use the base, `ADXF_Close`'s command history uses names, so the objects live
+in `adx_fini.c`. Merged into one TU, `ADXF_Close` and `fn_8004F818` change. The same rule closes
+`adx_inis.c` (its callee-saved base register is the section base, not a struct pointer) and `rna_res.c`.
+
+`.bss` order, measured again on GC/1.3.2 with `-sdata 0`: under `-inline deferred` objects defined
+before their code are laid out in reverse definition order; otherwise in first-reference order, with
+`= 0` objects first in definition order. `adx_fini.c` therefore builds with `-inline deferred` (it
+also puts `ADXF_Init` before `ADXF_Finish` in source, emitted in the reverse order as retail has them),
+and `adx_inis.c`/`rna_res.c` initialize their scalars to zero. `rna_res.c` takes `-sdata 0 -sdata2 0`
+like the rest of CRI's code; its existing `opt_propagation` pragma in `fn_8005C120` is now a marked
+device (a natural loop leaves 38 words of register permutation after 6,624 declaration orders).
+
+Every function is byte-identical. dtk's sizes counted padding (`lbl_80178CBC` 0xC00, `lbl_80192BE4`
+0x180) and hid word objects (`lbl_80186630`, `lbl_80178CA8`, `lbl_80192BD0` are split into words in
+all three symbol files). 4 data units retired and `lbl_8008FFE0.c` cut around `adx_sjd.c`'s strings
+(22 -> 19 in `src/dol/data`). USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+Measured and left: the ADXT version string and its pointer (0x8008FFE0..0x80090018) belong to
+`adx_inis.c` and `adx_bwav.c`'s eight tag strings to `adx_bwav.c`, but both TUs build in Japan and
+PAL, whose symbol files do not name the strings. `.sbss` 0x801A6D30 sits between `gxutil.c` and
+`gxcache.c`, neither of which references it.

@@ -1,56 +1,52 @@
 #include "types.h"
+#include "dol/adx_fs.h"
 
-typedef struct {
-    s32 counter;
-    s32 field_04;
-    s32 field_08;
-    s32 field_0c;
-    s32 field_10;
-    u8 field_14[0x20];
-    u8 field_34[0x100];
-    s32 field_134;
-    u8 field_138[0x400];
-    u8 field_538[0x440];
-} AdxfState;
-
-extern AdxfState lbl_80186630;
-
-// CRI build stamp: volatile keeps the pointer and its string in the image (ADXF_Init reads it).
-const char *const volatile lbl_80091250 = "\nADXF/GC Ver.7.07 Build:May  9 2003 17:10:05\n";
 extern void ADXF_CloseAll(void);
 extern void *memset(void *, int, u32);
 
-void ADXF_Finish(void) {
-    AdxfState *state = &lbl_80186630;
+/* GC/1.3.2 under -inline deferred lays these out in reverse definition order: the reference count
+ * first, the handle table last. */
+ADXFFile lbl_80186B68[16];
+u32 lbl_80186768[256];
+s32 lbl_80186764;
+ADXFCommandRecord lbl_80186664[16];
+u16 lbl_80186644[16];
+s32 lbl_80186640;
+s32 lbl_8018663C;
+s32 lbl_80186638;
+s32 lbl_80186634;
+s32 lbl_80186630;
 
-    if (--state->counter == 0) {
-        ADXF_CloseAll();
-        state->field_04 = -1;
-        state->field_08 = 0;
-        state->field_0c = 0;
-        state->field_134 = 0;
-        state->field_10 = 0;
-        memset(state->field_14, 0, 0x20);
-        memset(state->field_34, 0xff, 0x100);
-        memset(state->field_138, 0, 0x400);
-        memset(state->field_538, 0, 0x440);
-    }
-}
+/* CRI build stamp: volatile keeps the pointer and its string in the image (ADXF_Init reads it). */
+const char *const volatile lbl_80091250 = "\nADXF/GC Ver.7.07 Build:May  9 2003 17:10:05\n";
 
 void ADXF_Init(void) {
-    AdxfState *state = &lbl_80186630;
-
     lbl_80091250;
-    if (state->counter == 0) {
-        memset(state->field_538, 0, 0x440);
-        memset(state->field_138, 0, 0x400);
-        memset(state->field_34, 0xff, 0x100);
-        memset(state->field_14, 0, 0x20);
-        state->field_10 = 0;
-        state->field_134 = 0;
-        state->field_0c = 0;
-        state->field_08 = 0;
-        state->field_04 = -1;
+    if (lbl_80186630 == 0) {
+        memset(lbl_80186B68, 0, sizeof(lbl_80186B68));
+        memset(lbl_80186768, 0, sizeof(lbl_80186768));
+        memset(lbl_80186664, 0xff, sizeof(lbl_80186664));
+        memset(lbl_80186644, 0, sizeof(lbl_80186644));
+        lbl_80186640 = 0;
+        lbl_80186764 = 0;
+        lbl_8018663C = 0;
+        lbl_80186638 = 0;
+        lbl_80186634 = -1;
     }
-    state->counter++;
+    lbl_80186630++;
+}
+
+void ADXF_Finish(void) {
+    if (--lbl_80186630 == 0) {
+        ADXF_CloseAll();
+        lbl_80186634 = -1;
+        lbl_80186638 = 0;
+        lbl_8018663C = 0;
+        lbl_80186764 = 0;
+        lbl_80186640 = 0;
+        memset(lbl_80186644, 0, sizeof(lbl_80186644));
+        memset(lbl_80186664, 0xff, sizeof(lbl_80186664));
+        memset(lbl_80186768, 0, sizeof(lbl_80186768));
+        memset(lbl_80186B68, 0, sizeof(lbl_80186B68));
+    }
 }
