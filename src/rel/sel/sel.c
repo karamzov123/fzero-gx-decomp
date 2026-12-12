@@ -2518,6 +2518,7 @@ u8 lbl_10_bss_5566C;
 Obj_10_bss_55670 lbl_10_bss_55670;
 
 /* fzgx:begin fn_10_0 */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 s16 fn_10_0(s16 *first, s16 *second, s16 third, u32 fourth) {
     return fn_1_152970(second, first, third, fourth, lbl_10_bss_1C[0], lbl_10_bss_1A, lbl_10_bss_18);
 }

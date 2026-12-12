@@ -3030,6 +3030,7 @@ u32 lbl_10_bss_55B34[2];
 f32 lbl_10_bss_55B3C[0x67];
 
 /* fzgx:begin fn_10_D044 */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 void fn_10_D044(void) {
     u8 * p_lbl_1_rodata_26F8;
     struct fn_10_D044_lbl_1_bss_8B3A0 *p_lbl_1_bss_8B3A0;
