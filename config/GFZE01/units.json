@@ -886,7 +886,7 @@
       "fn_3_1BF08"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
@@ -894,6 +894,11 @@
     ],
     "split_next_for": {
       "GFZJ01": {
+        ".data": "lbl_3_data_3D50"
+      },
+      "GFZP01": {
+        ".text": "fn_3_1C278",
+        ".rodata": "lbl_3_rodata_768",
         ".data": "lbl_3_data_3D50"
       }
     }
