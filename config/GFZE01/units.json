@@ -1686,7 +1686,19 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "collapsed": true
+    "collapsed": true,
+    "extra_cflags": [
+      "-sdata",
+      "0",
+      "-sdata2",
+      "0",
+      "-str",
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "on,noauto"
+    ]
   },
   {
     "module": "main",
@@ -1702,8 +1714,16 @@
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
+      "-sdata",
+      "0",
+      "-sdata2",
+      "0",
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
-      "on"
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -1723,13 +1743,15 @@
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-sdata",
-      "8",
+      "0",
       "-sdata2",
-      "8",
+      "0",
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
       "on",
-      "-use_lmw_stmw",
-      "on"
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -1780,6 +1802,10 @@
       "0",
       "-sdata2",
       "0",
+      "-str",
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on",
       "-inline",
       "on,noauto"
     ],
@@ -1802,7 +1828,11 @@
       "-sdata2",
       "0",
       "-str",
-      "reuse,readonly"
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -1825,8 +1855,12 @@
       "0",
       "-sdata2",
       "0",
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
-      "on"
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -1849,12 +1883,16 @@
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
-      "-str",
-      "readonly",
       "-sdata",
       "0",
       "-sdata2",
-      "0"
+      "0",
+      "-str",
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -1874,8 +1912,12 @@
       "0",
       "-sdata2",
       "0",
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
-      "on"
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -1899,7 +1941,11 @@
       "-sdata2",
       "0",
       "-str",
-      "readonly"
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -1916,6 +1962,8 @@
       "0",
       "-sdata2",
       "0",
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
       "on",
       "-inline",
@@ -1938,7 +1986,11 @@
       "-sdata2",
       "0",
       "-str",
-      "reuse,readonly"
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -1958,12 +2010,12 @@
       "0",
       "-sdata2",
       "0",
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
       "on",
       "-inline",
-      "on,noauto",
-      "-str",
-      "reuse,readonly"
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -1988,8 +2040,12 @@
       "0",
       "-sdata2",
       "0",
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
-      "off"
+      "on",
+      "-inline",
+      "on,noauto"
     ]
   },
   {
@@ -2021,7 +2077,11 @@
       "-sdata2",
       "0",
       "-str",
-      "reuse,readonly"
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -2052,7 +2112,18 @@
     "status": "matching",
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-sdata",
+      "0",
+      "-sdata2",
+      "0",
+      "-str",
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "on,noauto"
+    ],
     "collapsed": true
   },
   {
@@ -2069,8 +2140,12 @@
       "0",
       "-sdata2",
       "0",
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
-      "on"
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -2121,9 +2196,11 @@
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-sdata",
-      "8",
+      "0",
       "-sdata2",
-      "8",
+      "0",
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
       "on",
       "-inline",
@@ -2165,12 +2242,8 @@
       "0",
       "-sdata2",
       "0",
-      "-use_lmw_stmw",
-      "on",
-      "-sdata",
-      "0",
-      "-sdata2",
-      "0",
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
       "on",
       "-inline",
@@ -2206,18 +2279,12 @@
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
+      "-sdata",
+      "0",
+      "-sdata2",
+      "0",
       "-str",
-      "readonly",
-      "-sdata",
-      "0",
-      "-sdata2",
-      "0",
-      "-use_lmw_stmw",
-      "off",
-      "-sdata",
-      "0",
-      "-sdata2",
-      "0",
+      "reuse,readonly",
       "-use_lmw_stmw",
       "on",
       "-inline",
@@ -2235,8 +2302,16 @@
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
+      "-sdata",
+      "0",
       "-sdata2",
-      "0"
+      "0",
+      "-str",
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -2283,6 +2358,8 @@
       "0",
       "-sdata2",
       "0",
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
       "on",
       "-inline",
@@ -2306,8 +2383,16 @@
     "matching_for": ["GFZE01", "GFZJ01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
+      "-sdata",
+      "0",
+      "-sdata2",
+      "0",
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
-      "on"
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -2339,8 +2424,12 @@
       "0",
       "-sdata2",
       "0",
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
-      "off"
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -2354,10 +2443,16 @@
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
-      "-inline",
-      "on,noauto",
+      "-sdata",
+      "0",
+      "-sdata2",
+      "0",
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
-      "on"
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -2386,6 +2481,8 @@
       "0",
       "-sdata2",
       "0",
+      "-str",
+      "reuse,readonly",
       "-use_lmw_stmw",
       "on",
       "-inline",
@@ -2458,10 +2555,10 @@
       "0",
       "-sdata2",
       "0",
-      "-use_lmw_stmw",
-      "on",
       "-str",
       "reuse,readonly",
+      "-use_lmw_stmw",
+      "on",
       "-inline",
       "on,noauto"
     ],
@@ -2484,7 +2581,9 @@
       "-str",
       "reuse,readonly",
       "-use_lmw_stmw",
-      "on"
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -2501,7 +2600,13 @@
       "-sdata",
       "0",
       "-sdata2",
-      "0"
+      "0",
+      "-str",
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -2555,8 +2660,16 @@
     "mw_version": "GC/1.3.2",
     "collapsed": true,
     "extra_cflags": [
+      "-sdata",
+      "0",
+      "-sdata2",
+      "0",
       "-str",
-      "reuse,readonly"
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "on,noauto"
     ]
   },
   {
@@ -2580,14 +2693,16 @@
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
-      "-inline",
-      "on,noauto",
       "-sdata",
       "0",
       "-sdata2",
       "0",
       "-str",
-      "readonly"
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -2616,14 +2731,16 @@
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
-      "-inline",
-      "on,noauto",
       "-sdata",
       "0",
       "-sdata2",
       "0",
       "-str",
-      "readonly"
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -2640,7 +2757,13 @@
       "-sdata",
       "0",
       "-sdata2",
-      "0"
+      "0",
+      "-str",
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on",
+      "-inline",
+      "on,noauto"
     ],
     "collapsed": true
   },
@@ -2687,7 +2810,9 @@
       "-str",
       "reuse,readonly",
       "-use_lmw_stmw",
-      "on"
+      "on",
+      "-inline",
+      "on,noauto"
     ]
   },
   {
