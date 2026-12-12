@@ -3933,9 +3933,7 @@
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [
       "-opt",
-      "nopeephole",
-      "-inline",
-      "on,noauto"
+      "nopeephole"
     ],
     "collapsed": true
   },
@@ -3951,10 +3949,7 @@
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
     "mw_version": "GC/1.2.5n",
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
+    "extra_cflags": [],
     "collapsed": true
   },
   {
@@ -3972,10 +3967,7 @@
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
     "mw_version": "GC/1.2.5n",
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
+    "extra_cflags": [],
     "collapsed": true
   },
   {
@@ -3994,9 +3986,7 @@
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [
       "-fp_contract",
-      "off",
-      "-inline",
-      "on,noauto"
+      "off"
     ],
     "collapsed": true
   },
