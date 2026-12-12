@@ -1482,9 +1482,6 @@ void fn_8_79C0(void) {
 #include "rel/title/operation.h"
 
 
-#pragma section code_type ".fzgxpool"
-/* pool +0x60 (the fn_8_7C4C_Color8 literal) and +0x64 (0.3f) are first used by fn_8_7C4C itself */
-#pragma section code_type ".text"
 
 typedef struct {
     u8 r, g, b, a;
