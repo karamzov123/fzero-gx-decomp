@@ -6,3 +6,10 @@ name_entry_add_letter        # name_entry.c, inlined in fn_8_FC5C (two times)
 # Layout stub of operation.c (marked compiler-diff device): code is stripped, its literals
 # fix the retail .rodata 0x160..0x18F first-use order.
 op_layout_rodata_page        # operation.c, .rodata 0x160..0x18F literal order
+# Layout stubs of title.c (marked compiler-diff devices): code is stripped, fixing
+# .rodata 0x0..0x160 literal order, section-base order, and .bss 0x0..0x2A8 layout.
+title_layout_order           # title.c, .rodata 0x0..0x44, .data/.bss base order, .bss 0x0..0x2A8
+title_layout_rodata_mid1     # title.c, .rodata 0x8C..0xAC literal order
+title_layout_rodata_mid2     # title.c, .rodata 0xB0..0xBC literal order
+title_layout_rodata_mid3     # title.c, .rodata 0xC0..0xC4 literal order
+title_layout_rodata_mid4     # title.c, .rodata 0xC8..0xEC literal order
