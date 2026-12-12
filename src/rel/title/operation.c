@@ -801,12 +801,8 @@ extern void fn_1_5233C(void);
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 u32 fzgx_obj_lbl_8_bss_3D0;
-u32 fzgx_pool_lbl_8_bss_3D0_fill_3D4[91];
 u8 lbl_8_bss_540;
-u8 fzgx_pool_lbl_8_bss_3D0_gap_541;
-u16 fzgx_pool_lbl_8_bss_3D0_gap_541_fill_542;
 u32 lbl_8_bss_544[3];
-u32 fzgx_obj_lbl_8_bss_550;
 
 
 typedef struct { u8 r, g, b, a; } Color_8_6C90;
