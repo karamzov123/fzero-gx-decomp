@@ -153,7 +153,7 @@ def sext(v, bits):
     return v - (1 << bits) if v >> (bits - 1) else v
 
 
-def name_pairs(urel, rrel, text, blocks_by_sec, skip=()):
+def name_pairs(urel, rrel, text, blocks_by_sec, skip=(), skip_data=()):
     """{(usa_section, usa_addr): (region_section, region_addr)} for the same-module targets the
     ranges point at, read from relocations and plain branches at corresponding sites.
 
@@ -191,7 +191,7 @@ def name_pairs(urel, rrel, text, blocks_by_sec, skip=()):
         i = urel.sec_index(sec)
         for off, x in urel.full[i].items():
             blk = next((b for b in blocks if b[0] <= off < b[1]), None)
-            if blk is None:
+            if blk is None or any(a <= off < b for a, b in skip_data):
                 continue
             y = rrel.full[i].get(off + blk[2])
             if y and x[0] == y[0] and x[1] == y[1] == mod:
@@ -241,6 +241,7 @@ def main():
     ap.add_argument('--range', action='append', required=True, help='SECTION:LO-HI (USA hex addresses)')
     ap.add_argument('--text', help='LO-HI of the unit\'s USA .text: also name what its code and tables point at')
     ap.add_argument('--skip-text', action='append', default=[], help='LO-HI of USA .text whose code differs in the region: its sites are not paired')
+    ap.add_argument('--skip-data', action='append', default=[], help='LO-HI of USA data/rodata whose pointers differ in the region: not paired')
     ap.add_argument('--window', type=lambda x: int(x, 0), default=0x1000,
                     help='how far (bytes) the region copy of a range may sit from its USA address')
     ap.add_argument('--apply', action='store_true')
@@ -294,7 +295,8 @@ def main():
             return 1
         dt = deltas.pop()
         pairs, clash = name_pairs(urel, rrel, (tlo, thi, dt), blocks_by_sec,
-                                   [tuple(int(x, 16) for x in k.split('-')) for k in a.skip_text])
+                                   [tuple(int(x, 16) for x in k.split('-')) for k in a.skip_text],
+                                   [tuple(int(x, 16) for x in k.split('-')) for k in a.skip_data])
         # the unit's own functions: a call between two of them is a plain branch that no
         # pairing sees, and a function nothing outside calls is not named at all
         for n, e in uents.items():
