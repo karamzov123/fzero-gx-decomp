@@ -437,30 +437,31 @@ extern void OSInitThreadQueue(OSThreadQueue *);
 extern void OSCreateAlarm(OSAlarm *);
 extern void OSRegisterResetFunction(OSResetFunctionInfo *);
 
-#pragma opt_dead_assignments off
 void CARDInit(void) {
-    CARDControl *card = lbl_80177960;
-    s32 i;
+    int chan;
 
-    card = lbl_80177960;
-    if (card[0].diskID == 0 || card[1].diskID == 0) {
-        lbl_801A6BC0 = OSGetFontEncode();
-        OSRegisterVersion(lbl_801A6508);
-        DSPInit();
-        OSInitAlarm();
-        i = 0;
-        do {
-            card->result = -3;
-            OSInitThreadQueue(&card->threadQueue);
-            OSCreateAlarm(&card->alarm);
-            i++;
-            card++;
-        } while (i < 2);
-        __CARDSetDiskID((const DVDDiskID *)0x80000000); /* fzgx-allow: A1,A2 OS lowmem disk ID */
-        OSRegisterResetFunction(&lbl_8012AA50);
+    if (lbl_80177960[0].diskID && lbl_80177960[1].diskID) {
+        return;
     }
+
+    lbl_801A6BC0 = OSGetFontEncode();
+
+    OSRegisterVersion(lbl_801A6508);
+
+    DSPInit();
+    OSInitAlarm();
+
+    for (chan = 0; chan < 2; ++chan) {
+        CARDControl *card = &lbl_80177960[chan];
+
+        card->result = -3;
+        OSInitThreadQueue(&card->threadQueue);
+        OSCreateAlarm(&card->alarm);
+    }
+    __CARDSetDiskID((const DVDDiskID *)0x80000000); /* fzgx-allow: A1,A2 OS lowmem disk ID */
+
+    OSRegisterResetFunction(&lbl_8012AA50);
 }
-#pragma opt_dead_assignments reset
 
 u16 fn_8002A744(void) {
     return lbl_801A6BC0;
