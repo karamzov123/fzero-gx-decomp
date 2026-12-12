@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "game/vec3.h"
@@ -40,12 +41,23 @@ struct E30 {
     u8 pad[0x30];
 };
 
+/* The Japanese object lays these two fields out in the opposite order (0x1C0 and 0x1D8);
+   the names keep the USA offsets they are read at. */
+#if VERSION == VERSION_JPN
+struct fn_1_129D9C_chain {
+    u8 pad_0[0x1C0];
+    u32 unk_48;
+    u8 pad_1C4[0x14];
+    u32 unk_38;
+};
+#else
 struct fn_1_129D9C_chain {
     u8 pad_0[0x38];
     u32 unk_38;
     u8 pad_3C[0xC];
     u32 unk_48;
 };
+#endif
 
 typedef struct {
     f32 value0, value1, value2;
@@ -488,9 +500,9 @@ void fn_1_12907C(void) {
     }
     packet = lbl_1_rodata_26F8;
     if (fn_1_485A8(0x94)) {
-        packet.image = 0x944F;
+        packet.image = VERSION_SELECT(0x944F, 0x944F, 0x944E);
     } else if (fn_1_485A8(0x97)) {
-        packet.image = 0x9732;
+        packet.image = VERSION_SELECT(0x9732, 0x9732, 0x9731);
     }
     if ((s32)packet.image != 0) {
         static const GXColor color = {0xFF, 0x88, 0x33, 0x88};
@@ -512,8 +524,13 @@ void fn_1_12907C(void) {
 
 void fn_1_12999C(void) {
  s32 i;
+#if VERSION == VERSION_JPN
+ u32 t3C[3] = {0x2F, 0x30, 0x31};
+ u32 t2C[4] = {0x33, 0x34, 0x35, 0x36};
+#else
  u32 t3C[3] = {1, 2, 5};
  u32 t2C[4] = {0, 3, 4, 6};
+#endif
  static const char staff_ghost[] = "Staff\nGhost";
  struct Vec3 v20;
  struct Vec3 v14;
