@@ -137,7 +137,8 @@ extern void fn_8004EF48(AdxErrorCallback callback, void *object);
 extern void fn_800566BC(AdxErrorCallback callback, void *object);
 extern int fn_8004E580(void);
 int lbl_8012B6E8 = 1;
-extern const f64 lbl_80090010;
+/* CRI's build banner; ADXT_Init reads the pointer once (retail keeps the load). */
+static const char *const volatile adxt_build = "\nADXT/GC Ver.8.84 Build:May  9 2003 17:11:01\n";
 extern u32 fn_80047608(void);
 extern u32 fn_8004BDD8(void);
 extern u32 fn_80056C64(void);
@@ -172,7 +173,7 @@ void ADXT_Finish(void) {
 }
 
 void fn_800411F4(void) {
-    *(volatile u32 *)&lbl_80090010; /* The SDK probes the pooled version word. */
+    adxt_build;
     if (lbl_80178CA8 == 0) {
         fn_80046758();
         fn_80046738();

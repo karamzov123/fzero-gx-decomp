@@ -3,7 +3,11 @@
 
 extern void OSRegisterVersion(const char *id);
 extern void ARRegisterDMACallback(void (*)(void));
-extern const char *lbl_801A64E0;
+#ifdef VERSION_GFZP01
+const char *__ARQVersion = "<< Dolphin SDK - ARQ\trelease build: Apr 17 2003 12:33:56 (0x2301) >>";
+#else
+const char *__ARQVersion = "<< Dolphin SDK - ARQ\trelease build: Sep  5 2002 05:34:29 (0x2301) >>";
+#endif
 struct ARQRequest;
 
 typedef void (*ARQCallback)(u32 pointerToARQRequest);
@@ -102,7 +106,7 @@ void __ARQInterruptServiceRoutine(void) {
 
 void ARQInit(void) {
     if (lbl_801A6A24 != 1) {
-        OSRegisterVersion(lbl_801A64E0);
+        OSRegisterVersion(__ARQVersion);
         lbl_801A6A08 = 0;
         lbl_801A6A00 = 0;
         lbl_801A6A20 = 4096;

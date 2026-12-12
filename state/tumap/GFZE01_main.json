@@ -1536,9 +1536,9 @@
         "80025D5C"
       ],
       "functions": [
-        "fn_80025D00",
-        "fn_80025D28",
-        "fn_80025D50"
+        "__AXFXAllocFunction",
+        "__AXFXFreeFunction",
+        "AXFXSetHooks"
       ],
       "how": {
         "sdk-order": 3

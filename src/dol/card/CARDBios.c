@@ -419,8 +419,7 @@ s32 __CARDEraseSector(s32 chan, u32 addr, CARDCallback callback) {
     return result;
 }
 
-extern const char *lbl_801A6508;
-char lbl_8012AA08[] = "<< Dolphin SDK - CARD\trelease build: Sep  5 2002 05:35:20 (0x2301) >>";
+const char *__CARDVersion = "<< Dolphin SDK - CARD\trelease build: Sep  5 2002 05:35:20 (0x2301) >>";
 
 s32 OnReset_CARDBios(u32 arg0);
 OSResetFunctionInfo lbl_8012AA50 = {
@@ -445,7 +444,7 @@ void CARDInit(void) {
     card = lbl_80177960;
     if (card[0].diskID == 0 || card[1].diskID == 0) {
         lbl_801A6BC0 = OSGetFontEncode();
-        OSRegisterVersion(lbl_801A6508);
+        OSRegisterVersion(__CARDVersion);
         DSPInit();
         OSInitAlarm();
         i = 0;

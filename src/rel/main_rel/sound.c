@@ -239,7 +239,7 @@ extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_80020724(void);
 extern void fn_80022014(u32 arg0);
 extern void fn_8002361C(u32 buffer, u32 count);
-extern void fn_80025D50(u32 arg0, u32 arg1);
+extern void AXFXSetHooks(u32 arg0, u32 arg1);
 extern void AXARTInit(void);
 extern void fn_800411F4(void);
 extern void fn_8004B7D4();
@@ -556,7 +556,7 @@ void fn_1_9FFD8(void) {
     AIInit(0);
     lbl_1_bss_6EAA5 = 0;
     lbl_1_bss_6EAA6 = 0;
-    fn_80025D50((u32)fn_1_9FE74, (u32)fn_1_9FEE8);
+    AXFXSetHooks((u32)fn_1_9FE74, (u32)fn_1_9FEE8);
     fn_80020778();
     AXARTInit();
     fn_80025E18();
@@ -704,7 +704,7 @@ void fn_1_A04C4(void) {
     u32 v4;
     u32 t1, t2, t15, t16, t17, t18, t19, t20;
     lbl_1_bss_6EAA6 = 0;
-    fn_80025D50((u32)fn_1_9FE74, (u32)fn_1_9FEE8);
+    AXFXSetHooks((u32)fn_1_9FE74, (u32)fn_1_9FEE8);
     fn_80022014((u32)fn_1_9FF58);
     fn_8004EC34(0);
     fn_8004E59C(0);

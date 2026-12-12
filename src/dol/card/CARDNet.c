@@ -24,6 +24,8 @@ extern u32 __CARDPutControlBlock(CARDControl *card, u32 result);
 s32 fn_8003043C(s32 chan, s32 fileNo, fn_8003043C_Entry *src, CARDCallback callback);
 
 /* --- dol/CARDNet.c --- */
+u16 __CARDVendorID = 0xFFFF;
+
 s32 CARDGetSerialNo(s32 chan, u64 *serialNo) {
     CARDControl *card;
     CARDID *id;

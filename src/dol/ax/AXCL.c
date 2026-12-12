@@ -76,7 +76,7 @@ typedef struct AXPB {
 
 void fn_8002123C(void *sbuffer, void *buffer);
 
-extern u16 lbl_80124800[3360];
+extern u16 __AXCompressorTable[3360];
 
 void fn_80020E4C(u32 *address);
 
@@ -222,8 +222,8 @@ void fn_8002123C(void *sbuffer, void *buffer) {
         __AXWriteToCommandList(0x12);
         __AXWriteToCommandList(0x8000);
         __AXWriteToCommandList(0xA);
-        __AXWriteToCommandList((unsigned long)lbl_80124800 >> 16);
-        __AXWriteToCommandList((unsigned long)lbl_80124800);
+        __AXWriteToCommandList((unsigned long)__AXCompressorTable >> 16);
+        __AXWriteToCommandList((unsigned long)__AXCompressorTable);
         __AXCommandListCycles += 0xBB8;
     }
     __AXWriteToCommandList(0xE);

@@ -29,13 +29,6 @@ void DSPSendMailToDSP(u32 mail) {
     __DSPRegs[1] = mail;
 }
 
-struct dspMessages {
-    char version[72];
-    char initFormat[32];
-    char buildDate[12];
-    char buildTime[12];
-};
-
 typedef enum {
     OS_INTR_MEM_0,
     OS_INTR_MEM_1,
@@ -72,12 +65,7 @@ typedef enum {
     OS_INTR_MAX
 } OSInterruptType;
 
-struct dspMessages lbl_8012A848 __attribute__((aligned(8))) = {
-    "<< Dolphin SDK - DSP\trelease build: Sep  5 2002 05:35:13 (0x2301) >>",
-    "DSPInit(): Build Date: %s %s\n",
-    "Sep  5 2002",
-    "05:35:13"
-};
+const char *__DSPVersion = "<< Dolphin SDK - DSP\trelease build: Sep  5 2002 05:35:13 (0x2301) >>";
 
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
@@ -92,21 +80,17 @@ extern u32 lbl_801A6BA8;
 
 void fn_80028F50(const char *fmt, ...);
 
-extern const char *lbl_801A6500;
-
 BOOL lbl_801A6BA0;
 
 extern void __DSPHandler(__OSInterrupt, OSContext *);
 
 void DSPInit(void) {
-    struct dspMessages *messages = &lbl_8012A848;
-
     BOOL old;
     u16 tmp;
-    fn_80028F50(messages->initFormat, messages->buildDate, messages->buildTime);
+    fn_80028F50("DSPInit(): Build Date: %s %s\n", "Sep  5 2002", "05:35:13");
     if (lbl_801A6BA0 == 1)
         return;
-    OSRegisterVersion(lbl_801A6500);
+    OSRegisterVersion(__DSPVersion);
     old = OSDisableInterrupts();
     __OSSetInterruptHandler(7, __DSPHandler);
     __OSUnmaskInterrupts((0x80000000u >> (OS_INTR_DSP_DSP)));

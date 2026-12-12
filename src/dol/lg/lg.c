@@ -223,16 +223,9 @@ volatile u32 lbl_801A6C94; /* fzgx-allow: S2 SDK asynchronous state */
 volatile u32 lbl_801A6C90; /* fzgx-allow: S2 SDK asynchronous state */
 u32 lbl_801A6C8C;
 s32 lbl_801A6C88;
-extern const f32 lbl_801A7370;
-extern const f32 lbl_801A7374;
-extern const f32 lbl_801A7378;
-extern const f32 lbl_801A737C;
-extern const f64 lbl_801A7380;
-extern const f32 lbl_801A738C; /* 1024.0f: fn_8006BCF8's own entry in the TU literal pool */
-extern u32 lbl_801A7390;
-/* retail reloads the scale on every iteration */
-/* WARNING: compiler-diff device, not original code: volatile scale so the loop reloads it each iteration; plain const f32 10 diff lines (load hoisted) */
-extern volatile const f32 lbl_801A7394; // fzgx-allow: S2 retail reloads the scale on every iteration
+/* WARNING: compiler-diff device, not original code: volatile scale so the loop reloads it each iteration (the
+ * retail scheduler kept literal loads behind stores); a plain 4096.0f literal is hoisted out of the loop */
+static volatile const f32 lg_4096 = 4096.0f; // fzgx-allow: S2 retail reloads the scale on every iteration
 u8 lbl_8019DF90[132];
 s16 lbl_8019E014[64];
 s16 lbl_8019E094[64];
@@ -246,7 +239,7 @@ extern void fn_800137C4(s32, void *);
 extern s32 fn_80013428(s32, void *);
 extern void fn_800139E8(u32, u32, s32);
 extern u32 PADSetSamplingCallback(u32);
-extern f64 fn_80088598(f64, f64);
+extern f64 fn_80088598(f32, f32);
 extern f64 fn_800883E8(f64);
 extern s32 OSGetTick(void);
 
@@ -786,7 +779,7 @@ void fn_8006B92C(LGFFData *arg0) {
 
 /* Power curve sample at x / 128; the conversions share one stack slot only when inlined. */
 static inline f32 curve(s32 x) {
-    return fn_80088598(x * lbl_801A7370, lbl_801A7374);
+    return fn_80088598(x / 128.0f, 0.6666667f);
 }
 
 void fn_8006B99C(void) {
@@ -794,9 +787,9 @@ void fn_8006B99C(void) {
     f32 v1;
     for (v0 = 0; v0 < 129; v0++) {
         if (v0 < 0) {
-            v1 = -(lbl_801A7378 + lbl_801A737C * curve(-v0));
+            v1 = -(0.5f + 128.0f * curve(-v0));
         } else {
-            v1 = lbl_801A7378 + lbl_801A737C * curve(v0);
+            v1 = 0.5f + 128.0f * curve(v0);
         }
         lbl_8019DF90[v0] = v1;
     }
@@ -952,6 +945,13 @@ static inline void ClearAligned(u32 *p, u32 n) {
     }
 }
 
+/* WARNING: compiler-diff device, not original code: the two literals of fn_8006BCF8 as objects. lg_1024 carries
+ * the scheduling device below; reading lg_pi through its address enters it in the literal pool ahead of
+ * lg_1024, as retail's pool has them, but only with the sine in its own statement (as plain literals they
+ * need no object and no temporary). */
+static const f32 lg_pi = 3.1415927f;
+static const f32 lg_1024 = 1024.0f;
+
 void fn_8006BCF8(void *arg0) {
     s32 j;
 
@@ -967,8 +967,10 @@ void fn_8006BCF8(void *arg0) {
              * marked below (the 1024.0f read and the ramp-table store) carry a qualifier that neither
              * object really has; the scheduler serialises such accesses against each other, which
              * rebuilds exactly that one edge. They add no instruction and change no operand. */
-            lbl_8019E014[j] = *(const volatile f32 *)&lbl_801A738C /* WARNING: device, see above */
-                              * (f32)fn_800883E8(3.1415927f * (f32)j / 128.0f);
+            {
+                f32 s = (f32)fn_800883E8(*(const f32 *)&lg_pi * (f32)j / 128.0f); /* WARNING: device, see above */
+                lbl_8019E014[j] = *(const volatile f32 *)&lg_1024 * s; /* WARNING: device, see above */
+            }
             *(volatile s16 *)&lbl_8019E094[j] = (j * 0x400) / 63; /* WARNING: device, see above */
         }
         lbl_801A6C98 = 1;
@@ -1307,10 +1309,9 @@ static inline void fn_8006C7E8_copy(LGFFData *arg0, s32 *src) {
 }
 
 void fn_8006C7E8(LGFFData *arg0, void *arg1) {
-    u32 local[2];
+    u32 local[1] = {0x1000};
     s32 i;
 
-    local[0] = lbl_801A7390;
     arg0->unk_4 = 0;
     arg0->unk_60 = 0;
     arg0->unk_E8 = 0;
@@ -1335,7 +1336,7 @@ void fn_8006C7E8(LGFFData *arg0, void *arg1) {
     {
         s32 j;
         for (j = 0; j < 10; j++) {
-            lbl_8019E114[j] = lbl_801327F8[j] * lbl_801A7394;
+            lbl_8019E114[j] = lbl_801327F8[j] * lg_4096;
         }
     }
 

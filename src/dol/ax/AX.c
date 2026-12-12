@@ -43,18 +43,18 @@ void fn_80020724(void) {
     lbl_801A6A28[0] = 0;
 }
 
-extern u32 OSRegisterVersion(u32);
+extern u32 OSRegisterVersion(const char *);
 extern u32 fn_80020874(u32);
 extern u32 fn_80020D58(u32);
 extern u32 fn_800218EC(u32);
 extern u32 fn_80021C7C(u32);
 extern u32 fn_80022420(u32);
 extern u32 fn_80022EA4(u32);
-extern u32 lbl_801A64E8;
+const char *__AXVersion = "<< Dolphin SDK - AX\trelease build: Mar 11 2003 11:19:39 (0x2301) >>";
 
 u32 fn_80020778(void) {
     u32 t0, t1, t2, t3, t4, t5;
-    t0 = OSRegisterVersion(lbl_801A64E8);
+    t0 = OSRegisterVersion(__AXVersion);
     t1 = fn_80020874(t0);
     t2 = fn_80022EA4(t1);
     t3 = fn_80022420(t2);

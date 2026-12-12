@@ -1,21 +1,7 @@
 #include "types.h"
 
-#if defined(VERSION_GFZE01)
-extern char lbl_80090060[];
-extern char lbl_80090068[];
-char *lbl_8012B6F0 = lbl_80090060;
-char *lbl_8012B6F4 = lbl_80090068;
-#elif defined(VERSION_GFZP01)
-extern char lbl_80091F20[];
-extern char lbl_80091F28[];
-char *lbl_8012B6F0 = lbl_80091F20;
-char *lbl_8012B6F4 = lbl_80091F28;
-#else
-extern char lbl_8008F6A0[];
-extern char lbl_8008F6A8[];
-char *lbl_8012B6F0 = lbl_8008F6A0;
-char *lbl_8012B6F4 = lbl_8008F6A8;
-#endif
+char *lbl_8012B6F0 = "fmt ";
+char *lbl_8012B6F4 = "data";
 
 typedef struct AdxXpndParams {
     int channel_count;
@@ -108,8 +94,6 @@ typedef struct {
 } WavFormat;
 
 extern s32 memcmp(const void *, const void *, u32);
-extern u32 lbl_80090070[];
-extern u32 lbl_80090078[];
 extern int ADXPD_GetStat(AdxXpnd *decoder);
 
 void ADXB_ExecOneWav4(AdxBasicDecoder *decoder);
@@ -131,8 +115,8 @@ void fn_8004251C(AdxBasicDecoder *arg0) {
 
 s32 fn_80042568(const void *arg0) {
     u32 v0;
-    if (memcmp(arg0, &lbl_80090070, 4) == 0 &&
-        memcmp((const u8 *)arg0 + 8, &lbl_80090078, 4) == 0) {
+    if (memcmp(arg0, "RIFF", 4) == 0 &&
+        memcmp((const u8 *)arg0 + 8, "WAVE", 4) == 0) {
         v0 = 1;
     } else {
         v0 = 0;

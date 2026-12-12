@@ -83,8 +83,6 @@ typedef struct AdxBasicDecoder {
 
 extern int ADXPD_GetStat(AdxXpnd *decoder);
 extern s32 memcmp(const void *, const void *, u32);
-extern u32 lbl_80090080[];
-extern u32 lbl_80090088[];
 
 void fn_80043460(AdxBasicDecoder *d);
 void fn_80043798(AdxBasicDecoder *d);
@@ -226,8 +224,8 @@ int fn_80043B48(AdxBasicDecoder *d, signed char *input, int length) {
 
 s32 fn_80043CCC(const u8 *arg0) {
     u32 v0;
-    if (memcmp(arg0, &lbl_80090080, 4) == 0 &&
-        memcmp(arg0 + 8, &lbl_80090088, 4) == 0) {
+    if (memcmp(arg0, "FORM", 4) == 0 &&
+        memcmp(arg0 + 8, "AIFF", 4) == 0) {
         v0 = 1;
     } else {
         v0 = 0;

@@ -3998,3 +3998,37 @@ Measured and left: the ADXT version string and its pointer (0x8008FFE0..0x800900
 `adx_inis.c` and `adx_bwav.c`'s eight tag strings to `adx_bwav.c`, but both TUs build in Japan and
 PAL, whose symbol files do not name the strings. `.sbss` 0x801A6D30 sits between `gxutil.c` and
 `gxcache.c`, neither of which references it.
+
+### SDK version strings, AX/AXFX/CARD/EXI data, ADX tags and `lg.c`'s pool (2026-12-12)
+
+| TU | now owns | form |
+|---|---|---|
+| `AXComp.c` (new) | `.data` 0x80124800..0x80126240 | `u16 __AXCompressorTable[3360]`, 32-aligned (AXVPB's data ends 0x18 bytes earlier) |
+| `DSPCode.c` (new) | `.data` 0x80126240..0x80128160, `.sdata` 0x801A64F0 | `u16 axDspSlaveLength = 3984 * 2; u16 axDspSlave[3984]` |
+| `axfx.c` (was `dol/fn_80025D00.c`) | `.sdata` 0x801A64F8..0x801A6500 | static `__AXFXAllocFunction`/`__AXFXFreeFunction`, the `__AXFXAlloc`/`__AXFXFree` hooks and `AXFXSetHooks` |
+| `dsp.c`, `CARDBios.c` | `.sdata` 0x801A6500, 0x801A6508 | `__DSPVersion`, `__CARDVersion` as string-literal pointers; `DSPInit`'s message and build date are literals (the struct view is gone) |
+| `CARDUnlock.c`, `CARDNet.c` (was `CARDGetSerialNo.c`) | `.sdata` 0x801A6510, 0x801A6518 | `static u32 next = 1`, `u16 __CARDVendorID = 0xFFFF` |
+| `perf.c` | `.data` from 0x8012B548, `.sdata` 0x801A6580..0x801A6590 | `__PERFVersion`, `static volatile s32 CurrAutoSample = -1`, `static volatile u32 CurrToken = 0xFFFF` |
+| `ai.c`, `arq.c`, `AX.c` | their version strings and pointers | `__AIVersion`, `__ARQVersion`, `__AXVersion` |
+| `SetExiInterruptMask.c` (EXIBios) | `.data` 0x80123D00..0x80123E10, `.sdata` 0x801A6460 | `__EXIVersion` and `EXIGetTypeString`, which retail dead-strips while keeping its twelve device-name strings; mwld strips it here too |
+| `adx_inis.c`, `adx_bwav.c`, `adx_baif.c`, `adx_bau.c` | `.rodata` 0x8008FFE0..0x80090018, 0x80090060..0x8009009C | the ADXT build banner behind a `const volatile` pointer; the RIFF/WAVE, FORM/AIFF and .snd/.sd tags as `memcmp` literals, fmt/data as pointer initializers; all four take `-str readonly`, `adx_baif`/`adx_bau` `-sdata2 0` |
+| `lg.c` | `.sdata2` 0x801A7370..0x801A7398 | literals instead of the pool map (below) |
+
+Japan and PAL: the earlier blocker ("the region symbol files name neither the strings nor anything near
+them") holds only for TUs with no other object in the section. `.data` 0x80123B20..0x80124800 and `.sdata`
+0x801A6400..0x801A6530 move by one delta in each region (Japan -0x7A0/-0x780, PAL +0x28C0/+0x34B0), and so does
+`.rodata` 0x8008FF40..0x800900A0 (-0x9C0/+0x1EC0); the AI, ARQ, AX and EXI strings get symbols at the USA
+address plus that delta. `perf.c` and the ADX TUs need none: their ranges hold symbols both regions name.
+
+`lg.c`: a float literal passed to a `double` prototype folds to a double constant, so `pow` is declared with
+the float parameters lg calls it with; `x / 128.0f` (not `* 0.0078125f`) is the spelling that keeps
+`fn_8006B99C` byte-identical, and `u32 local[1] = {0x1000}` supplies the pooled word. MWCC 2.0p1 enters a
+static whose address is read in the pool when it parses the read, and a plain literal when it generates the
+code, so `fn_8006BCF8`'s 1024 device (an object) would precede pi; reading pi through its address in a
+statement of its own restores retail's order (marked device). `lg.c`'s pool map is gone (73 -> 72).
+
+Every function is byte-identical. 17 data units retired (19 -> 3 in `src/dol/data`). USA-verified: 16/16
+hashes, lint clean; Japan and PAL configure. Left: `lbl_80095EC0` (the boot picture, a disc asset);
+`lbl_8012D9B8`, 18,600 bytes of AHX tables after `ahx_synthobj.c`'s data that interleave objects
+`ahx_bits.c`, `ahx_decode.c` and `ahx_synthobj.c` read (a data-only TU whose name is unknown); `.sbss`
+0x801A6D30, read by `avframe.c`/`avsystem.c` but between `gxutil.c` and `gxcache.c`, neither of which uses it.
