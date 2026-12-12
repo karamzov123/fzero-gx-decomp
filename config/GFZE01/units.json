@@ -16429,7 +16429,10 @@
     "status": "matching",
     "matching_for": ["GFZE01"],
     "mw_version": "GC/2.5",
-    "extra_cflags": []
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ]
   },
   {
     "module": "option",

@@ -1,8 +1,10 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "game/pad.h"
 #include "dolphin/hw_regs.h"
+#include "mathutil_sum_of_sq_2.h"
 
 /* fn_4_250 */
 struct fn_4_250_Copy88 { u32 a[22]; };
@@ -1668,24 +1670,9 @@ void fn_4_EF8(s32 port) {
         } else {
             i = (x < 0) ? 5 : 7;
         }
-        {
-            /* conversion order sets retail's stack slots */
-            f32 gy;
-            f32 fy;
-            f32 sy;
-            gy = lbl_4_bss_20[i].y;
-            gate_len = lbl_4_bss_20[i].x;
-            fy = lbl_4_bss_30[i].y;
-            far_len = lbl_4_bss_30[i].x;
-            sy = y;
-            len = x;
-            gate_len *= gate_len;
-            gate_len += gy * gy;
-            len *= len;
-            len += sy * sy;
-            far_len *= far_len;
-            far_len += fy * fy;
-        }
+        gate_len = mathutil_sum_of_sq_2(lbl_4_bss_20[i].x, lbl_4_bss_20[i].y);
+        far_len = mathutil_sum_of_sq_2(lbl_4_bss_30[i].x, lbl_4_bss_30[i].y);
+        len = mathutil_sum_of_sq_2(x, y);
         if (gate_len < len) {
             fn_4_EF8_set_gate(i, x, y);
         }
@@ -1977,9 +1964,6 @@ static inline void draw_marker(f32 ox, f32 x, f32 y) {
 }
 
 
-/* WARNING: compiler-diff device, not original code (carried from main). fn_4_18B8 needs fp_contract off.
-   It has no reset: fn_4_EF8 (before it) needs fp_contract on and no later function changes with it. */
-#pragma fp_contract off
 
 void fn_4_18B8(void) {
     GXColor c0 = {0x00, 0xFF, 0x00, 0xFF};
