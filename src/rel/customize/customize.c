@@ -1427,15 +1427,6 @@ typedef struct CustomizePool {
     f32 more[9];
 } CustomizePool;
 
-/* WARNING: compiler-diff device, not original code: opt_propagation/opt_common_subs off keep the table base as its own addi (133/168 diff lines without either) */
-/* integer address sums keep the table base as its own addi (lwzx form) */
-#pragma opt_propagation off
-#pragma opt_common_subs off
-#define PATH(data) (*(char **)(((u32)(data) + 0xe80) + (save_slot * 0x18 + lbl_801A66B4 * 4)))
-
-
-/* WARNING: compiler-diff device, not original code: opt_lifetimes off (8 diff lines without: r3/r4 swap) */
-#pragma opt_lifetimes off
 void fn_3_CB4(const char *name) {
     GXColor color = {255, 255, 255, 255};
     char buffer[0x400];
@@ -1460,9 +1451,6 @@ void fn_3_CB4(const char *name) {
     fn_1_4AEC0(0);
     fn_1_4AEB4(0.0f);
 }
-#pragma opt_lifetimes reset
-#pragma opt_common_subs reset
-#pragma opt_propagation reset
 
 /* centres the message text on line y */
 static void message_position(s32 y) {
