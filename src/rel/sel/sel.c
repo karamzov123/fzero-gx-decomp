@@ -717,23 +717,6 @@ u8 pad_D[0x7];
 s32 unk_14;
 } SelWork;
 
-/* fn_10_3F54 */
-typedef struct GameState {
-s16 unk_0;
-u8 pad_2[0x92];
-u32 unk_94;
-u32 unk_98;
-u8 pad_9C[0xA4];
-u32 unk_140;
-} GameState;
-
-/* fn_10_3F54 */
-typedef struct Entry9C8 {
-u8 pad_0[0xA];
-s8 unk_A;
-u8 pad_B;
-} Entry9C8;
-
 
 /* fn_10_436C */
 typedef struct {
@@ -4081,15 +4064,24 @@ void fn_10_3DE0(u8 index, fn_10_3DE0_SelEntry *entries, s16 slot) {
 
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
+static inline s16 fn_10_3F54_pressed(void) {
+    s16 pressed = 0;
+    if (lbl_1_bss_7180C == 1 && fn_1_B7E98(0) == 1) {
+        pressed |= 1;
+    }
+    if (lbl_1_bss_7180C == 1 && fn_1_B7E98(1) == 1) {
+        pressed |= 2;
+    }
+    return pressed;
+}
+
 void fn_10_3F54(void) {
 s16 final_selector;
 u8 * upper;
-GameState *gs;
 s16 selector;
-struct { s16 value; } pressed;
+s16 pressed;
 s16 count;
 s16 i;
-int skip;
 s32 next;
 s16 status;
 u32 mask;
@@ -4098,15 +4090,7 @@ u32 mask;
 if (lbl_10_bss_14 == -1) {
 fn_1_4C10();
 }
-if ((((GameState *)&lbl_1_bss_8B3A0)->unk_140 & 0x80000000) && !(((GameState *)&lbl_1_bss_8B3A0)->unk_140 & 0x40000000) &&
-!(((GameState *)&lbl_1_bss_8B3A0)->unk_94 & 8)) {
-skip = 1;
-} else if (fn_1_4C10() != 0) {
-skip = 1;
-} else {
-skip = 0;
-}
-if (skip) {
+if (is_busy()) {
 return;
 }
 if (((s32)lbl_10_bss_14) != -1) {
@@ -4118,26 +4102,19 @@ lbl_1_bss_8CA26 = !lbl_1_bss_8CA26;
 }
 return;
 }
-status = fn_10_B2C8( (fn_10_B2C8_Obj_1_bss_8B3A0 *)(&(*((GameState *)&lbl_1_bss_8B3A0))));
-gs = &(*((GameState *)&lbl_1_bss_8B3A0));
-if (!(gs->unk_94 & 0x40000000)) {
-pressed.value = 0;
-if (lbl_1_bss_7180C == 1 && fn_1_B7E98(0) == 1) {
-pressed.value |= 1;
-}
-if (lbl_1_bss_7180C == 1 && fn_1_B7E98(1) == 1) {
-pressed.value |= 2;
-}
-lbl_10_bss_A = pressed.value - lbl_10_bss_8;
-if (pressed.value != 0) {
-lbl_10_bss_A = pressed.value ;
-if (gs->unk_94 & 0x400) {
+status = fn_10_B2C8( (fn_10_B2C8_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0);
+if (!(lbl_1_bss_8B3A0.unk_94 & 0x40000000)) {
+pressed = fn_10_3F54_pressed();
+lbl_10_bss_A = pressed - lbl_10_bss_8;
+if (pressed != 0) {
+lbl_10_bss_A = pressed ;
+if (lbl_1_bss_8B3A0.unk_94 & 0x400) {
 fn_1_A2D84(0xA9010100);
 lbl_10_bss_14 = (20);
 fn_1_1280(1);
 fn_10_2323C();
 fn_1_FDFF4();
-lbl_10_bss_8 = pressed.value ;
+lbl_10_bss_8 = pressed ;
 if (lbl_10_bss_C == 0) {
 fn_1_46BFC();
 lbl_10_bss_C = 1;
@@ -4146,8 +4123,8 @@ fn_1_46B44(fn_10_C5E0, &lbl_10_data_578);
 } else if (status == 0) {
 count = 0;
 for (i = 0; i < 4; i++) {
-if ((*(Entry9C8 (*)[])&lbl_1_bss_9C8)[i].unk_A != -1 &&
-PPC_RLWNM(((GameState *)&lbl_1_bss_8B3A0)->unk_98, (i + 1) & 31, 31, 31)) {
+if (lbl_1_bss_9C8[i].unk_a != -1 &&
+PPC_RLWNM(lbl_1_bss_8B3A0.unk_98, (i + 1) & 31, 31, 31)) {
 if (PAD_BIT(lbl_1_bss_9F8[i].held.buttons, 11)) {
 count++;
 }
@@ -4162,7 +4139,7 @@ fn_10_2323C();
 fn_1_FDFF4();
 lbl_10_bss_14 = (20);
 fn_1_1280(1);
-lbl_10_bss_8 = pressed.value ;
+lbl_10_bss_8 = pressed ;
 if (lbl_10_bss_C == 0) {
 fn_1_46BFC();
 lbl_10_bss_C = 1;
@@ -4184,7 +4161,7 @@ if (lbl_10_bss_51B10 -- > 0) {
 return;
 }
 next = 18;
-if (gs->unk_94 & 0x400000) {
+if (lbl_1_bss_8B3A0.unk_94 & 0x400000) {
 next = 34;
 }
 selector = lbl_10_bss_4938C ;
@@ -4192,12 +4169,12 @@ lbl_10_bss_14 = next;
 fn_1_4A00(0, selector, (lbl_10_bss_49388));
 lbl_10_bss_51744 = (0);
 fn_1_12F17C();
-if (((GameState *)&lbl_1_bss_8B3A0)->unk_0 == 1) {
+if (lbl_1_bss_8B3A0.unk_0 == 1) {
 lbl_1_bss_6EAB4 |= 0x24;
 }
 } else if (status == -1) {
-if (gs->unk_94 & 0x2000000) {
-gs->unk_94 |= 0x4000000;
+if (lbl_1_bss_8B3A0.unk_94 & 0x2000000) {
+lbl_1_bss_8B3A0.unk_94 |= 0x4000000;
 }
 lbl_10_bss_14 = (15);
 selector = lbl_10_bss_4938C ;
