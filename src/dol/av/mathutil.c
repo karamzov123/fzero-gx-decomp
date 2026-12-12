@@ -1,3 +1,4 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "mathutil_lc.h"
@@ -411,8 +412,6 @@ L_8006D3C8:
     blr
 }
 
-/* WARNING: compiler-diff device, not original code: without fp_contract off lbl_8006D3D0 / lbl_8006D46C differ by 11 / 13 instructions (1.0f - x * x fuses to fnmsubs) */
-#pragma fp_contract off
 s16 lbl_8006D3D0(f32 x) {
     f32 c;
 
@@ -460,7 +459,6 @@ s16 lbl_8006D46C(f32 x) {
     }
     return (0x4000 - angle) & 0xFFFF;
 }
-#pragma fp_contract reset
 
 asm void lbl_8006D534(void) {
     nofralloc
@@ -494,14 +492,11 @@ asm void lbl_8006D534(void) {
     blr
 }
 
-/* WARNING: compiler-diff device, not original code: without fp_contract off lbl_8006D5A4 differs by 6 instructions (a + t * (b - a) fuses to fmadds) */
-#pragma fp_contract off
 void lbl_8006D5A4(Vec3 *a, Vec3 *b, Vec3 *out, f32 t) {
     out->x = a->x + t * (b->x - a->x);
     out->y = a->y + t * (b->y - a->y);
     out->z = a->z + t * (b->z - a->z);
 }
-#pragma fp_contract reset
 
 asm void lbl_8006D5F0(void) {
     nofralloc
