@@ -6442,6 +6442,7 @@ fn_1_B80F0 = .text:0x000B6A18; // type:function
 fn_1_B8170 = .text:0x000B6A98; // type:function
 fn_1_B8338 = .text:0x000B6C60; // type:function size:0x58C
 fn_1_B8E84 = .text:0x000B77AC; // type:function size:0x58
+fn_1_B8EDC = .text:0x000B7804; // type:function
 fn_1_B9BE0 = .text:0x000B83E4; // type:function size:0x2C
 fn_1_B9C0C = .text:0x000B8410; // type:function size:0x2C
 fn_1_B9C38 = .text:0x000B843C; // type:function size:0x94
