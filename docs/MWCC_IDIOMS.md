@@ -1093,3 +1093,158 @@ Also measured while installing phys.c as one unit:
   `void *` and `u8`).
 - **A compound-literal assignment `v = (Vec3){...}` keeps the image copy at its use**, where a
   declaration-time initializer moves it to the declaration.
+
+## Laws measured 2026-12-12 (overnight device campaign)
+
+Measured with probe compiles and allocator captures (waves 10-12). The optimizer rules were read from the recovered
+GC 2.x compiler source (`IrOptimizer.c`, `IroPropagate.c`, `IROUseDef.c`, `CodeGen.c`). `coli.c`, `car.c` and
+`sprite.c` compile the same under GC/2.0, 1.3.2 and 2.5 apart from the pragma-dependent functions, so the rules
+hold for the versions we use. Evidence is per function, as rows differing from retail.
+
+### Which pass forwards a single-use local (w11aq)
+
+- **The IRO pipeline at -O4 runs two passes.** Each pass is: scalarize members, constant/copy propagation,
+  expression propagation, use-def (dead stores), fold, (pass 0 only) loop invariants, copy propagation, CSE,
+  then a cleanup loop. **Expression propagation runs only at the start of each pass**; the later loops only copy
+  and constant propagate. `opt_propagation`, `opt_common_subs` and `opt_dead_assignments` switch these IRO steps.
+  The PCode optimizer (value numbering, code motion) ignores them.
+- **Constants** (`x = 4.0f`) are forwarded to every use on all paths. Only a redefinition, a join of two defs,
+  `volatile` or an unordered def in the use's own statement blocks it. Loop depth, call count and use count do not.
+- **Plain copies** (`x = y`) are forwarded globally only when `y` has the identical type (any conversion makes the
+  right side an expression), is not volatile, is not a global or address-taken local while `x` is a register
+  local, and is not redefined before the use.
+- **Expressions** (`x = E`) are forwarded only inside one flow node, and only when `x` has exactly one use after
+  the def, no use in another node is reached, nothing between kills `E`, and `E` has no call, assignment or
+  volatile access. An operand-valued `E` (an address, a symbol) skips the use-count test and is forwarded to every
+  use in the node. Any indirect store, call or storing asm instruction kills every pointer load.
+- **What forwarding leaves behind:**
+  - With dead assignments on, `x = E` is deleted and `E` is lowered at the use into a codegen temp. That temp has
+    the highest vreg and is coloured first.
+  - With dead assignments off and CSE off, the dead def stays and PCode value numbering merges the forwarded copy
+    into `x`'s def. The value stays in `x`'s named web, which is retail's look.
+  - With dead assignments off and CSE on, IRO CSE makes a temp `@N = E`. That web sits above every named local
+    and below every inline object.
+- **Consequence:** in straight-line code a single-use load local `x = p->f; ... use(x)` is always forwarded,
+  unless `x` is read twice in the node or in another reached node, or an indirect store, call or storing asm sits
+  between def and use. Retail's interleaved straight-line schedules in phys `fn_1_DEDC4`/`DFBBC`/`DF6AC`/`E07B8`,
+  coli `16BA0`/`16E68`/`210A8`/`216F0` and car `892FC` have none of these. Their named-web colouring is reachable
+  by switching the pass off, or by an embedded assignment whose value is used (`db = px * (n2x = sb->unk_28.x)`:
+  `fn_1_892FC` 16 rows -> 0), and only where dead assignments stay off, since a reffed dead store is deleted.
+  The embedded assignment writes a variable that is never read, so it is a steering construct, not a fix.
+  Measured on `fn_1_892FC`: moving the loads above the `psvec_set` kernel 32 rows, reusing one variable 47.
+  `fn_1_16BA0` with the reffed form and dead assignments on: 32, unchanged.
+- **`register`** changes none of these passes. Address-taken locals are not expression-forwarded but keep a stack
+  home, so they are not a lever.
+- **Late blockers do not count.** Forwarding is decided at the two expression-propagation points. A blocker that
+  disappears after that (a branch folded away in the cleanup loop) leaves the local named. That is the only way a
+  dead `bl` survives, as in coli `163BC`: the dead arm must only become constant during the IRO loop, not at
+  parse time (`if (1)` and an inline helper with a constant argument fold earlier).
+- **An inline asm instruction with side effects turns the whole IRO optimizer off for the function**
+  (`DisableDueToAsm`): `sync`, `isync`, `eieio`, the `dcb*`/`icbi` family, `mtmsr`, `mtfsf`/`mtfsb*`, `tw`/`twi`,
+  `sc`, `nop`, `lswi`/`lswx`, `tlb*`, and asm branches with unmodelled flow. That is propagation, CSE, dead stores,
+  lifetime splitting and loop optimizations at once. Before calling a multi-pragma function a device, check
+  whether retail holds such an instruction.
+
+### The vreg numbering ladder (w11aq, with w11w, w11aj and cap1)
+
+Virtual registers are numbered lowest first, and the highest are coloured first:
+
+    args < named locals (last declared lowest) < split-lifetime ranges < pass-1 CSE < pass-1 scalarized
+         < pass-0 CSE/loop temps < pass-0 scalarized < inline objects (deepest and latest lowest) < codegen temps
+
+Every local, user or compiler-made, is prepended to the list, so the last one created gets the lowest number.
+This one ladder is the source of "the first declared local is highest", "inline locals sit above CSE temps" and
+the two laws below.
+
+- **Inline nesting depth orders inline objects (w11w, `fn_1_DE180`).** Inline parameter and local objects are
+  numbered in reverse creation order, and expansion goes level by level, so an object two inline levels down is
+  created after every object one level down. Deeper means a lower vreg and a later (lower callee-saved)
+  colour. Evidence: with `-1.0f`, `side_scale` and damping all at inline depth 1, `-1.0f` took f31 (12-18 rows).
+  A `flip()` helper called from a `side()` helper (depth 3 for `-1.0f`, depth 2 for `side_scale * s`, depth 1
+  for the damping) gives f31/f30/f29 as in retail: 0 rows. **Lever:** a constant or expression fed to an asm
+  kernel is coloured too early: move its call one inline level deeper, into a helper the code could plausibly
+  have. Too late: move it shallower or into a declared local.
+- **A common subexpression of a declared copy is coloured last among inline locals (w11aj,
+  `fn_1_A0D7C`, 56 rows -> 0).** Write `len_bin = info.length;` and use `(len_bin + 31) & ~31` at both uses.
+  The rounded value becomes a pass CSE temp, below every inline object, so it takes r27 after the paths take
+  r28. A nested inline `round()` also lowers it (registers right) but moves the expression out of the call's
+  argument list and un-folds a global load in that call (70 rows). `len_bin = (len_bin + 31) & ~31` in the
+  call: 60 rows. Recomputing `(info.length + 31) & ~31` at both uses: 152.
+- **A struct delta built first, then read back, orders unnamed temps (w11ae, `fn_1_6AF70`, 4 rows -> 0).**
+  Unnamed minuend temps are numbered in statement order, so the first-written delta is coloured first. Write
+  `delta.x = a - b; delta.y = ...; delta.z = ...;` and then `dx = delta.x` etc. Store-forwarding turns the reads
+  into registers and the colours match. Declaring `dx`, `dy`, `dz` in the other order moves the temps but then
+  swaps dx/dy (6 rows).
+- **A chain through a call's argument or result is pinned to the argument register (w11ae, `fn_1_6B8A4`, 6 rows
+  -> 0).** A value that is also the argument or result of a call, and chains through it, is pinned to f1, which
+  can block another web from f1. Give the chain its own local and use the operand order retail has
+  (`vel.z + chain`, not `chain + vel.z`: 1 row).
+
+### Kernel parameters, lifetimes and constant bases (w11x)
+
+- **An inline asm kernel's parameter types must equal the argument types exactly, or the lifetime splits.**
+  `IRO_SplitLifetimes` skips any local that is read or written by an asm statement. A plain-variable argument is
+  copy-propagated into the asm operand only if the types are identical. With `const void *` parameters the
+  inline-argument copy is a conversion, so it is not propagated, and the walker is an ordinary local that gets
+  split. Retail kept the walker in one callee-saved register across two loops. Evidence: coli `fn_1_14F18` and
+  `fn_1_15248` (`opt_lifetimes off` removed) with `include/psvec_sub_vec3.h`, whose parameters are `Vec3 *`.
+  `const Vec3 *` is still a conversion (68 and 24 rows). **Lever:** any `opt_lifetimes off` where retail holds a
+  pointer or walker in one register across loops and passes it to a `psvec_*` or `mathutil_*` kernel: use a
+  kernel whose parameter type matches the argument.
+- **A constant base that is an asm operand stays one web.** Propagation forwards the constant into a late
+  temp (r5 for `fn_1_18784`, retail's base is the low web in r6). Putting the base in the asm
+  (`include/mathutil_mtxA_get_translate_vec.h`, with the merge in the same asm) keeps it one web, with the ternary
+  `p = cond ? &probes[total] : NULL` (4 rows without).
+
+### `.rodata` objects and literal pools (w11z, w10c)
+
+- **A `.rodata` aggregate that is only copied whole is a block-scope initializer, not a named object (w11z, car
+  `fn_1_862D4`, `fn_1_8658C`).** `Vec3 zero = {0.0f, 0.0f, 0.0f}; *out = zero;` in the fallback branch emits the
+  anonymous initializer at the retail offset and copies it with retail's `lwz r3,0 / lwz r0,4` order, replacing
+  `__declspec(section ".rodata") static Vec3`. At function scope it is copied to the stack first (67 rows).
+- **Retail data that is a run of 4-aligned strings in first-use order is the TU's function literal pool (w10c,
+  interview `.data` 0x63E50..0x64164).** Write the strings as real literals in the function bodies. MWCC emits the
+  pool in retail order and addresses it from the single `.data` base register, so base-offset views like
+  `(u8 *)&lbl_data_0 + 0x60000` disappear. Built `.data` was byte-identical (0 differing bytes of 0x6455E).
+  Two tables that look like one array may be two objects: `lbl_17_data_62C34[84]` was `s16[42]` at 62C34 and 62C88,
+  and indexing them separately matched `fn_17_66C0`, `6B2C` and `6D60` with no pragma.
+- **A literal-order placeholder can come from stripped code (w11z, car `3A50`).** MWCC creates literals in text
+  order, including local aggregate initializers. `fn_1_80294` reads its own `100.0f` through the pool base, but its
+  `ids[6]` initializer is read first, so the `100.0f` must have been created by earlier text in the original that
+  the link dropped, or by code optimized away. Rewriting the body cannot reorder it. The placeholder stays,
+  recorded as an unknown retail object.
+- **The `degree >= 29` early-claim rule (w11z, car `fn_1_8DBB0`).** A web whose interference degree is at least
+  K=29 stays out of the early simplify sweeps and is coloured among the first callee-saved claims. A
+  redundant-looking tail cast `lod = (u32)got` keeps `got` live past the row-index computation, which gives the
+  web degree 30 (r26). Without it, `lod = got` is removed as a redundant copy (58 rows). Forms that keep `got`
+  live naturally have degree 29 and colour late (r23, 53-61 rows).
+
+### Zeros, blocks and the scheduler (w11af, w11ah)
+
+- **A non-literal zero survives where `x + 0.0f` folds (w11af, font `fn_1_4A0D8` J, 110 -> 64 rows).** A literal
+  `+ 0.0f` folds in the front end. A zero that is not a literal at parse time survives to emit `fadds u, prod, 0`:
+  an `f32` local set to `0.0f`, an `s32` local set to 0, an inline returning `0.0f`. Retail's `fadds` is the
+  evidence that the original had such a zero. Operand order: a zero that becomes constant only after propagation
+  is placed first when `u` is a temp, and second (`prod, zero`) when `u` is a declared local. A declared `cell_w`
+  numbered below `u` (declared after it, assigned after `u = font->cell_w * col`) gives the last colour: 0 rows.
+- **`newstatement()` splits a basic block after 100 PCodes, counted at codegen (w11ah, sprite `fn_1_5233C`
+  P).** At each statement start, if the current block has more than 100 PCodes, codegen opens a new block. The
+  count is taken before the PCode optimizer, so it includes the per-store `lis` that CSE later removes. The
+  scheduler works one block at a time (`schedule_factor` 2, and again after allocation), so an instruction with
+  no dependences (`li r0,0`, call-argument `li`, an alpha `stb`) can move up only to the start of its own
+  block. **Lever:** when retail's late-schedule instructions sit at a different statement than ours, the block
+  split lands elsewhere. A direct `GXWGFifo.f32 = x` costs 2 PCodes (split at v7). A store through a pointer local
+  that is not propagated costs 1 (split at v11). A non-zero `&arg1[k]` pointer costs one `addi` each that is later
+  folded away. `fifo = &GXWGFifo` is forwarded into every use in its node, whatever the use count. A cast
+  `(volatile f32 *)&GXWGFifo` is not forwarded. Inline argument copies add no PCodes. Residue after this: 20
+  lines. Not landed, because the FIFO cast and the per-vertex pointer would be devices.
+
+### Capture addresses for GC/2.0 (w11an)
+
+The allocator capture works for GC/2.0 (`bg_win_c` J: replay colours 1363/1363, simplify 1361/1363). The
+addresses were byte-pattern matched from the GC/2.5 functions and their data references; every pattern matched one
+place. Layouts are the same as 1.3.2 and 2.5. The GC/2.5 profile (`wsl_cap.py`) is not on this branch, so the
+profile entry is recorded here for whoever adds it:
+
+    "GC/2.0": CLASS_BYTE=0x5EA299, COUNTS=0x5E9B04, AVAIL=0x5E9800, GRAPH=0x5E9858, BLOCKS=0x5E9838,
+              OPTAB=0x5BFF48, ALLOC=0x508680, SELECT=0x508900, FINAL=0x434078
