@@ -7,6 +7,7 @@
 #include "rel/main_rel/car_test.h"
 #include "rel/main_rel/screen_effect.h"
 #include "mathutil_lc.h"
+#include "version.h"
 // lbl_1_bss_84: .bss size 0x18, 2 refs from burner.c
 #ifndef FZGX_TYPEDEF_Obj_1_bss_84_At0
 #define FZGX_TYPEDEF_Obj_1_bss_84_At0
@@ -810,7 +811,11 @@ char *lbl_1_data_2AA24[22] = {
     "GREEN PLANT",
     "FIRE FIELD",
     "FIRE FIELD",
+#if VERSION == VERSION_JPN
+    "VEGAS PALACE",
+#else
     "CASINO PALACE",
+#endif
     "OUTER SPACE",
     "AEROPOLIS",
     "COSMO TERMINAL",
@@ -834,7 +839,11 @@ char *lbl_1_data_2AB54[22] = {
     "\203O\203\212\201[\203\223 \203v\203\211\203\223\203g",
     "\203t\203@\203C\203A \203t\203B\201[\203\213\203h",
     "\203t\203@\203C\203A \203t\203B\201[\203\213\203h",
+#if VERSION == VERSION_JPN
+    "\203x\203K\203X \203p\203\214\203X",
+#else
     "\203J\203W\203m \203p\203\214\203X",
+#endif
     "\203A\203E\203^\201[ \203X\203y\201[\203X",
     "\203G\203A\203\215\203|\203\212\203X",
     "\203R\203X\203\202 \203^\201[\203~\203i\203\213",
@@ -3072,9 +3081,16 @@ void fn_1_9DB04(void) {
             lbl_1_data_2A7E0.unk_74 = 0;
         }
         angle = (s16)(fn_1_9E14C(5, keys, x) * 182.04445f);
+#if VERSION == VERSION_JPN
+        /* GFZJ01 has no fn_1_3FC48 gate on this trigger. */
+        if (3.0 == x && (s16)fn_1_3F0C8() == 0x28) {
+            fn_1_A2D84(0xa9091700);
+        }
+#else
         if (3.0 == x && (s16)fn_1_3F0C8() == 0x28 && fn_1_3FC48() == 0) {
             fn_1_A2D84(0xa9091700);
         }
+#endif
     } else {
         angle = 0;
     }
