@@ -32,13 +32,6 @@ extern u8 lbl_8_data_434[0x44];
 // lbl_8_bss_238: .bss size 0x5, 3 refs from title.c
 extern u32 lbl_8_bss_238;
 
-// lbl_8_bss_242: .bss size 0x66, 2 refs from title.c
-typedef struct {
-    u8 unk_0;  // 0 loads, 2 stores
-    u8 pad_1[0x65];
-} Obj_8_bss_242;
-extern Obj_8_bss_242 lbl_8_bss_242;
-
 // lbl_8_bss_234: .bss size 0x4, 2 refs from title.c
 extern u32 lbl_8_bss_234;
 
@@ -50,9 +43,6 @@ extern u32 lbl_8_bss_2B0;
 
 // lbl_8_bss_2AC: .bss size 0x4, 2 refs from title.c
 extern u32 lbl_8_bss_2AC;
-
-// lbl_8_bss_23D: .bss size 0x1, 2 refs from title.c
-extern u8 lbl_8_bss_23D;
 
 // Each row contains English, German, French, Spanish, Italian and Japanese
 // pointers. Retail has 678 ADDR32 relocations; YES/NO consumers select rows 39/40.

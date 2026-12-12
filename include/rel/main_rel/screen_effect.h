@@ -40,13 +40,12 @@ typedef struct {
 } Obj_1_data_1D960;
 extern Obj_1_data_1D960 lbl_1_data_1D960;
 
-// lbl_1_bss_6D600: .bss size 0x20, 6 refs from screen_effect.c
+// lbl_1_bss_6D600: no longer in symbols.txt; its types stay for the sources that name them
 typedef struct {
     u8 unk_0;  // 1 loads, 0 stores
     u8 unk_1;  // 2 loads, 1 stores
     u8 pad_2[0x1E];
 } Obj_1_bss_6D600;
-extern Obj_1_bss_6D600 lbl_1_bss_6D600;
 
 // lbl_1_data_1DAC0: .data size 0x10, 6 refs from screen_effect.c (own data block)
 extern u8 lbl_1_data_1DAC0[0x10];
@@ -117,7 +116,7 @@ extern u32 lbl_1_bss_6D774;
 // lbl_1_data_4: .data size 0x4, 3 refs from screen_effect.c
 extern f32 lbl_1_data_4;
 
-// lbl_1_bss_6D778: .bss size 0x30, 3 refs from screen_effect.c
+// lbl_1_bss_6D778: no longer in symbols.txt; its types stay for the sources that name them
 typedef struct {
     u8 pad_0[0x18];
     u16 unk_18;  // 2 loads, 0 stores
@@ -128,7 +127,6 @@ typedef struct {
     Obj_1_bss_6D778_At0 *unk_0;  // 4 loads, 2 stores
     u8 pad_4[0x2C];
 } Obj_1_bss_6D778;
-extern Obj_1_bss_6D778 lbl_1_bss_6D778;
 
 // lbl_1_bss_6C8D8: .bss size 0x4, 3 refs from screen_effect.c
 extern u32 lbl_1_bss_6C8D8;

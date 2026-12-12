@@ -43,9 +43,6 @@ typedef struct {
 #endif
 extern Obj_1_data_2B0D4 lbl_1_data_2B0D4;
 
-// jumptable_1_data_3DCE0: .data size 0xC8, 1 refs from bg_for.c (own data block)
-extern u8 jumptable_1_data_3DCE0[0xC8];
-
 // lbl_1_data_3DC78: .data size 0x9, 1 refs from bg_for.c (own data block)
 extern u8 lbl_1_data_3DC78[0x9];
 
