@@ -12933,7 +12933,7 @@
       "fn_1_D31E0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "pool": {
       "...bss.0": "lbl_1_bss_7ACD8"
@@ -12941,7 +12941,12 @@
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_next_for": {
+      "GFZJ01": {
+        ".data": "lbl_1_data_3DBC0"
+      }
+    }
   },
   {
     "module": "main_rel",
