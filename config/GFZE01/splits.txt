@@ -713,7 +713,9 @@ dol/runtime/__ppc_eabi_init.c:
 
 dol/SetExiInterruptMask.c:
 	.text       start:0x80013A88 end:0x80015464 align:4
+	.data       start:0x80123D00 end:0x80123E10 align:8
 	.bss        start:0x8015CCB0 end:0x8015CD70 align:8
+	.sdata      start:0x801A6460 end:0x801A6468 align:8
 	.sbss       start:0x801A6838 end:0x801A6840 align:8
 
 dol/exi/EXIUart.c:
@@ -1312,9 +1314,6 @@ dol/runtime/errno.c:
 
 
 
-dol/data/lbl_80123D00.c:
-	.data       start:0x80123D00 end:0x80123E10 align:32
-
 
 
 
@@ -1357,9 +1356,6 @@ dol/data/lbl_8012D9B8.c:
 dol/locale.c:
 	.rodata     start:0x80094FB8 end:0x80094FC0 align:8
 	.data       start:0x8015B400 end:0x8015B438 align:8
-
-dol/data/__EXIVersion.c:
-	.sdata      start:0x801A6460 end:0x801A6468 align:8
 
 dol/thp/THPDec.c:
 	.text       start:0x80039C40 end:0x8003BE1C align:4

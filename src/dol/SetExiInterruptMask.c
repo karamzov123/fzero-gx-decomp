@@ -476,7 +476,7 @@ s32 EXIGetID(s32 chan, u32 dev, u32 *id);
 
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
-extern const char *__EXIVersion;
+const char *__EXIVersion = "<< Dolphin SDK - EXI\trelease build: Mar 11 2003 11:19:00 (0x2301) >>";
 
 BOOL __EXIProbe(s32 chan);
 
@@ -649,4 +649,39 @@ s32 EXIGetID(s32 chan, u32 dev, u32 *id) {
         return err ? 0 : exi->idTime;
     }
     return err ? 0 : !0;
+}
+
+/* Dead-stripped from the retail link; only its strings remain in .data. Cases follow the SDK. */
+char *EXIGetTypeString(u32 type) {
+    switch (type) {
+    case 0x00000004:
+        return "Memory Card 59";
+    case 0x00000008:
+        return "Memory Card 123";
+    case 0x00000010:
+        return "Memory Card 251";
+    case 0x00000020:
+        return "Memory Card 507";
+    case 0x00000040:
+        return "Memory Card 1019";
+    case 0x00000080:
+        return "Memory Card 2043";
+    case 0x01010000:
+        return "USB Adapter";
+    case 0x80000020: // fzgx-allow: A1 EXI device identifier, not a pointer
+    case 0x80000080: // fzgx-allow: A1 EXI device identifier, not a pointer
+    case 0x80000040: // fzgx-allow: A1 EXI device identifier, not a pointer
+    case 0x80000008: // fzgx-allow: A1 EXI device identifier, not a pointer
+    case 0x80000010: // fzgx-allow: A1 EXI device identifier, not a pointer
+    case 0x80000004: // fzgx-allow: A1 EXI device identifier, not a pointer
+        return "Net Card";
+    case 0x04220001:
+        return "Artist Ether";
+    case 0x04020200:
+        return "Broadband Adapter";
+    case 0x04130000:
+        return "Stream Hanger";
+    case 0x05070000:
+        return "IS-DOL-VIEWER";
+    }
 }

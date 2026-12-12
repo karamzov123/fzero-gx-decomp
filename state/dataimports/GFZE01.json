@@ -5583,44 +5583,6 @@
     "unit_size": 864,
     "unit_start": 2148911632
   },
-  "main:__EXIVersion": {
-    "address": 2149213280,
-    "align": 32,
-    "declarations": [
-      {
-        "declaration": "const char *__EXIVersion",
-        "path": "src/dol/EXIInit.c"
-      }
-    ],
-    "definition": "Data___EXIVersion __EXIVersion",
-    "header": {
-      "path": "dol/data/__EXIVersion.h",
-      "text": "#ifndef DATA___EXIVERSION_H\n#define DATA___EXIVERSION_H\n\n#include \"types.h\"\n\ntypedef struct {\n    u8 *at_0;\n} Data___EXIVersion;\nextern Data___EXIVersion __EXIVersion;\n\n#endif\n"
-    },
-    "method": "relocated-table",
-    "module": "main",
-    "references": [
-      "EXIInit"
-    ],
-    "relocations": [
-      {
-        "addend": 0,
-        "kind": 1,
-        "module": "main",
-        "offset": 0,
-        "symbol": "lbl_80123D00"
-      }
-    ],
-    "section": ".sdata",
-    "section_size": 8,
-    "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
-    "size": 4,
-    "source": "dol/data/__EXIVersion.c",
-    "symbol": "__EXIVersion",
-    "unit_align": 8,
-    "unit_size": 8,
-    "unit_start": 2149213280
-  },
   "main:lbl_8008FFE0": {
     "address": 2148073440,
     "align": 32,
@@ -6551,25 +6513,6 @@
     "unit_align": 8,
     "unit_size": 936,
     "unit_start": 2148094000
-  },
-  "main:lbl_80123D00": {
-    "address": 2148678912,
-    "align": 32,
-    "declarations": [],
-    "definition": "char lbl_80123D00[272]",
-    "method": "string-pool",
-    "module": "main",
-    "references": [],
-    "relocations": [],
-    "section": ".data",
-    "section_size": 272,
-    "sha256": "32db94ea9b1e8b7f916927cb6362865139eab2058e2d173f8fbb0de032b0ba15",
-    "size": 272,
-    "source": "dol/data/lbl_80123D00.c",
-    "symbol": "lbl_80123D00",
-    "unit_align": 32,
-    "unit_size": 272,
-    "unit_start": 2148678912
   },
   "main:lbl_8012D9B8": {
     "address": 2148719032,
