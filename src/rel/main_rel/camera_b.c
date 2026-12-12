@@ -935,6 +935,8 @@ v->x = x;
 v->y = y;
 v->z = z;
 }
+/* Remaining volatile-store spelling of mathutil_mtxA_set_translate: at these three sites the kernel changes
+ * the lis/stfs scheduling (lis r7 instead of r5), measured 2026-12-12. The other six sites use the kernel. */
 static inline void trans90(V90 *v) {
 struct { u32 value; } fzgx_lc;
 f32 x = v->x;
@@ -1130,9 +1132,9 @@ k = P32(fzgx_pool_rodata_lbl_1_rodata_200_C0) ;
 if (fn_1_8683C(arg0->unk_2) == 0)
 fn_80008DB4(&arg0->unk_34, &loc_E0, &arg0->unk_34, k);
 lbl_8006DC6C(&arg0->unk_34);
-trans90((V90 *)&loc_D4);
+mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
 lbl_8006E1B0(&arg0->unk_8C, &arg0->unk_10);
-trans90(&arg0->unk_10);
+mathutil_mtxA_set_translate((Vec3 *)&arg0->unk_10);
 mathutil_mtxA_rotate_x(arg0->unk_6);
 project90(&arg0->unk_28, *(f32 *)fzgx_pool_fzgx_camera_distance );
 if (fn_1_8683C(arg0->unk_2) != 0)
@@ -1210,7 +1212,7 @@ arg0->unk_7C += (f32)(P32(fzgx_pool_rodata_lbl_1_rodata_200_D0) * -arg0->unk_7C)
 arg0->unk_80 += (f32)(P32(fzgx_pool_rodata_lbl_1_rodata_200_D0) * -arg0->unk_80);
 }
 lbl_8006DC6C(&arg0->unk_34);
-trans90((V90 *)&loc_D4);
+mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
 loc_A4 = arg0->unk_8C;
 loc_A4.y -= arg0->unk_7C;
 lbl_8006E1B0(&loc_A4, &arg0->unk_10);
@@ -1228,7 +1230,7 @@ fn_1_ABAC((ABACObject *)arg0);
 entry = ((u8 *)lbl_1_data_37C4);
 entry += arg0->unk_A4 * 0x20;
 lbl_8006DC6C(&loc_134);
-trans90((V90 *)&loc_D4);
+mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
 lbl_8006E1B0(entry, &arg0->unk_10);
 lbl_8006E1B0(entry + 0xC, &arg0->unk_28);
 arg0->unk_8 = ((f32)((arg0->unk_8) + ((P64(fzgx_pool_rodata_lbl_1_rodata_200_158)) - (arg0->unk_8)) * (P64(fzgx_pool_rodata_lbl_1_rodata_200_150)))) ;
@@ -1261,9 +1263,9 @@ lbl_8006E1B0(&loc_80, &loc_BC);
 loc_C8 = PV(fzgx_pool_rodata_lbl_1_rodata_200_60) ;
 lbl_8006E1C0(&loc_C8, &loc_C8);
 lbl_8006DC6C(&loc_134);
-trans90((V90 *)&loc_D4);
+mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
 lbl_8006E1B0(&loc_80, &loc_8C);
-trans90(&loc_8C);
+mathutil_mtxA_set_translate((Vec3 *)&loc_8C);
 mathutil_mtxA_rotate_x(loc_110.a0);
 project90(&loc_98, *(f32 *)fzgx_pool_fzgx_camera_distance );
 if ((f32)(u32)(fn_1_8664C(arg0->unk_2) - 20) < P32(fzgx_pool_rodata_lbl_1_rodata_200_168) ) arg0->unk_1F4 -= P32(fzgx_pool_rodata_lbl_1_rodata_200_16C) ;
@@ -1855,9 +1857,6 @@ void fn_1_AFC8(fn_1_AFC8_Camera *cam) {
     f32 mtx[3][4];
     f32 t;
     u32 n;
-    f32 z;
-    f32 y;
-    f32 x;
     s32 index;
     f32 step;
     u32 elapsed;
@@ -1909,13 +1908,7 @@ void fn_1_AFC8(fn_1_AFC8_Camera *cam) {
         fn_1_863E4(cam->unk_2, mtx);
         fn_80008DB4(cam->unk_34, mtx, cam->unk_34, 0.1f);
         lbl_8006DC6C(cam->unk_34);
-        /* mtxA's translation column in the locked cache */
-        x = *(volatile f32 *)&pos.x;  /* fzgx-allow: S2 volatile view keeps the verified load order */
-        y = pos.y;
-        z = pos.z;
-        *(f32 *)(LC_BASE + 0xC) = x;
-        *(f32 *)(LC_BASE + 0x1C) = y;
-        *(f32 *)(LC_BASE + 0x2C) = z;
+        mathutil_mtxA_set_translate((Vec3 *)&pos);
         lbl_8006E1B0(&cam->unk_8C, &cam->unk_10);
         lbl_8006E1B0(&cam->unk_98, &cam->unk_28);
     }
