@@ -16290,24 +16290,6 @@
   },
   {
     "module": "profile",
-    "source": "rel/profile/data/lbl_16_bss_0.c",
-    "symbols": [
-      "lbl_16_bss_220",
-      "lbl_16_bss_B060",
-      "lbl_16_bss_B0B2",
-      "lbl_16_bss_B0B4",
-      "lbl_16_bss_B0B8",
-      "lbl_16_bss_860B8",
-      "lbl_16_bss_860C0"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "profile",
     "source": "rel/profile/profile_b.c",
     "symbols": [
       "fn_16_2560",
