@@ -6082,7 +6082,6 @@
       "OSClearStack"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
     "extra_cflags": [
