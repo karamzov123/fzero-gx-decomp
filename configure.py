@@ -407,6 +407,16 @@ def _split_symbols(path: Path) -> Dict[str, Tuple[str, int, int]]:
     return out
 
 
+def _split_symbols_all(path: Path) -> Dict[str, List[Tuple[str, int]]]:
+    """Every (section, address) of each name, including repeated MWCC local names."""
+    out: Dict[str, List[Tuple[str, int]]] = {}
+    for line in path.read_text().splitlines():
+        m = re.match(r"(\S+) = (\.\w+):0x([0-9A-Fa-f]+);", line)
+        if m:
+            out.setdefault(m.group(1), []).append((m.group(2), int(m.group(3), 16)))
+    return out
+
+
 def render_version_config(units: List[Dict[str, Any]]) -> Path:
     """build/<VERSION>/config.yml whose splits are the GFZE01 unit splits moved to this version.
 
@@ -498,6 +508,30 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                     deltas = {rg_syms[s][1] - a - sum(growth for _, end, growth in resizes if end <= a)
                               for s, (ssec, a, _) in us_syms.items()
                               if ssec == sec and lo <= a < hi and s in rg_syms and rg_syms[s][0] == sec}
+                    if len(deltas) != 1:
+                        # Repeated local names (@N) name the first object in each table, which may
+                        # belong to another unit. Place by the names each table holds only once, else by
+                        # the delta that some occurrence of every name allows.
+                        us_all = _split_symbols_all(module_dir(CANONICAL_VERSION, mod) / "symbols.txt")
+                        rg_all = _split_symbols_all(module_dir(version, mod) / "symbols.txt")
+                        cands = {rg_all[s][0][1] - occ[0][1] - sum(growth for _, end, growth in resizes
+                                                                       if end <= occ[0][1])
+                                 for s, occ in us_all.items()
+                                 if len(occ) == 1 and occ[0][0] == sec and lo <= occ[0][1] < hi
+                                 and len(rg_all.get(s, [])) == 1 and rg_all[s][0][0] == sec}
+                        if len(cands) != 1:
+                            # No unique name: the one delta every name can take through some
+                            # occurrence of it in both tables.
+                            cands = None
+                            for s, occ in us_all.items():
+                                here = [a for ssec, a in occ if ssec == sec and lo <= a < hi]
+                                there = [a for ssec, a in rg_all.get(s, []) if ssec == sec]
+                                if here and there:
+                                    ds = {b - a - sum(growth for _, end, growth in resizes if end <= a)
+                                          for a in here for b in there}
+                                    cands = ds if cands is None else cands & ds
+                        if cands is not None and len(cands) == 1:
+                            deltas = cands
                     if len(deltas) != 1:
                         sys.exit(f"{config.version}: {u['source']} {sec} cannot be placed "
                                  f"(its symbols in config/{config.version} do not move together)")
