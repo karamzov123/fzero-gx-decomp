@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "dolphin/types.h"
@@ -9418,12 +9419,24 @@ void fn_1_977BC(Rob *rob, RobView *arg1) {
 /* fzgx:end fn_1_977BC */
 
 /* fzgx:begin fn_1_97F1C */
+#if VERSION == VERSION_PAL
+extern u32 OSGetEuRgb60Mode(void);
+#endif
 /* Formats the indexed message and stores its parsed value in the object. */
 
 s16 fn_1_97F1C(Fn197F1CObject *object, s16 index) {
     char buffer[0x80];
 
+#if VERSION == VERSION_PAL
+    /* PAL looks for a 50 Hz variant of the lip archive. */
+    if (OSGetEuRgb60Mode()) {
+        sprintf((void *)buffer, (void *)"lip/%s.lip.arc", lbl_1_data_20D1C[index]);
+    } else {
+        sprintf((void *)buffer, (void *)"lip/%s_p.lip.arc", lbl_1_data_20D1C[index]);
+    }
+#else
     sprintf((void *)buffer, (void *)"lip/%s.lip.arc", lbl_1_data_20D1C[index]);
+#endif
     object->unk_4A4 = fn_1_12A32C((void *)buffer);
     return object->unk_4A4;
 }
@@ -9465,7 +9478,7 @@ u8 fn_1_97F80(Fn197F80Object *rob, const char *name) {
     rob->unk_4B0 = (u8 *)resource + 4;
     rob->unk_4B4 = fn_1_4630(lbl_801A6410,
                             (length + 0x20) & ~0x1f,
-                            (void *)((const char *)("rob.c")), 0xfa9);
+                            (void *)((const char *)("rob.c")), VERSION_SELECT(0xfa9, 0xfb0, 0xfa9));
     strcpy((void *)rob->unk_4B4, name);
     return 1;
 }
@@ -9482,7 +9495,7 @@ s16 fn_1_98104(Fn198104Obj *obj) {
 
     saved = ptr->value_1C;
     if (ptr->value_2C != 0) {
-        fn_1_46B4(lbl_801A6410, ptr->value_2C, (void *)"rob.c", 0xfc0);
+        fn_1_46B4(lbl_801A6410, ptr->value_2C, (void *)"rob.c", VERSION_SELECT(0xfc0, 0xfc7, 0xfc0));
         ptr->value_2C = 0;
     }
 

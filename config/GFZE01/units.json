@@ -13885,9 +13885,21 @@
       "fn_1_9818C"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_resize_for": {
+      "GFZP01": {
+        ".text": [
+          "fn_1_97F1C"
+        ]
+      }
+    },
+    "split_next_for": {
+      "GFZP01": {
+        ".data": "lbl_1_data_27DE0"
+      }
+    }
   },
   {
     "module": "main_rel",
