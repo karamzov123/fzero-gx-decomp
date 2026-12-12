@@ -4060,3 +4060,12 @@ without it. Eleven orphaned `include/rel/movie_module/data/` headers were remove
 Left: `.rodata` 0x2E10..0x2E78, the `CRI CFT/GC Ver.1.29` banner and the float pool shared by
 `cftyp422_ppc.c` and `fn_12_3D624.c`, with the paired-single units `fn_12_3CB74` and `fn_12_3D144`
 between them in `.text`. Owning it needs those two in the same object.
+
+### `profile_b.c` owns `.bss` 0x220..0x860C8 (2026-12-12)
+
+The 2026-12-10 entry kept the seven objects at 0x220..0x860C8 in a `.bss`-only unit because `profile_b.c`
+touches 0x860C0 first. The movie_module batch's law settles it: objects defined after the code take
+reverse definition order, so `profile_b.c` defines them after `fn_16_6CD8` in reverse address order
+(`rel_define.py profile rel/profile/profile_b.c .bss 0x220 0x860C8`, `tail` style; every function
+byte-identical). `lbl_16_bss_B0B4` is read only by `profile.c`, but `profile.c`'s base registers already
+exclude everything past 0x220. 1 data unit retired (`profile` 1 -> 0). USA-verified: 16/16 hashes, lint clean.
