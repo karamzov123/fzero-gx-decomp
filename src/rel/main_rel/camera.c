@@ -1470,19 +1470,9 @@ default: {
 
 typedef struct {
     u32 unk_0;
-    u8 unk_4;
-} F6DD0Entry;
-
-typedef struct {
-    u32 unk_0;
     u8 pad[8];
     u32 unk_C;
 } F6DD0Other;
-
-/* volatile: retail preserves the flag-byte read and write even with a zero mask. */
-static inline void F6DD0SetFlag(volatile F6DD0Entry *e, u8 flag) {
-    e->unk_4 = e->unk_4 | flag;
-}
 
 void fn_1_6DD0(u8 index) {
     
@@ -1502,8 +1492,10 @@ void fn_1_6DD0(u8 index) {
         ((F6DD0Other *)live_camera)->unk_C |= ((u32)1 << 31);
         break;
     default: {
-        /* volatile: retail preserves this byte read/modify/write for a zero mask. */
-        F6DD0SetFlag((F6DD0Entry *)((u8 *)game_camera_entries + index * 0x1FC), 0);
+        /* The entry's flag byte takes the low byte of the bit-31 flag (0): retail keeps the
+         * byte read/modify/write with a zero `ori`. */
+        u8 *row = (u8 *)game_camera_entries;
+        row[index * 0x1FC + 4] |= (u32)1 << 31;
         break;
     }
     }
