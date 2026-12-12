@@ -5488,7 +5488,8 @@
     "pool": {
       "@975": "lbl_1_rodata_8224",
       "@976": "lbl_1_rodata_822C",
-      "@1361": "lbl_1_rodata_82B4"
+      "@1357": "lbl_1_rodata_8230",
+      "@1362": "lbl_1_rodata_82B4"
     },
     "regional_split": [
       "\t.text       start:0x0012BB18 end:0x0012F028 align:4",

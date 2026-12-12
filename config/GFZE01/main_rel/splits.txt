@@ -323,9 +323,6 @@ rel/main_rel/sel_static_disp_c/fn_1_14A284.c:
 rel/main_rel/sel_static_disp/fn_1_13F72C.c:
 	.text       start:0x0013F72C end:0x0013FB24 align:4
 
-rel/main_rel/sel_static/fn_1_12F028.c:
-	.text       start:0x0012F028 end:0x0012F4A8 align:4
-
 rel/main_rel/sel_static_disp_c/fn_1_14F270.c:
 	.text       start:0x0014F270 end:0x0014F344 align:4
 
@@ -723,12 +720,6 @@ rel/main_rel/data/lbl_1_bss_7AC40.c:
 rel/main_rel/data/lbl_1_bss_7ACD8.c:
 	.bss        start:0x0007ACD8 end:0x0007ACE0 align:8
 
-rel/main_rel/data/lbl_1_bss_8B2E0.c:
-	.bss        start:0x0008B2E0 end:0x0008B3A0 align:32
-
-rel/main_rel/data/lbl_1_bss_8B3A0.c:
-	.bss        start:0x0008B3A0 end:0x0008B5F0 align:32
-
 rel/main_rel/data/lbl_1_bss_8CA28.c:
 	.bss        start:0x0008CA28 end:0x0008CA40 align:8
 
@@ -785,9 +776,6 @@ rel/main_rel/data/lbl_1_bss_8F428.c:
 
 rel/main_rel/data/lbl_1_bss_7ACE0.c:
 	.bss        start:0x0007ACE0 end:0x0007ACE8 align:32
-
-rel/main_rel/data/lbl_1_bss_8B5F0.c:
-	.bss        start:0x0008B5F0 end:0x0008CA20 align:16
 
 rel/main_rel/data/lbl_1_bss_8CA20.c:
 	.bss        start:0x0008CA20 end:0x0008CA28 align:32
@@ -959,9 +947,6 @@ rel/main_rel/bg_cas.c:
 	.data       start:0x0003EED0 end:0x0003EFA8 align:8
 	.bss        start:0x00084428 end:0x00084450 align:8
 
-rel/main_rel/data/lbl_1_rodata_8160.c:
-	.rodata     start:0x00008160 end:0x000083C0 align:8
-
 rel/main_rel/prog.c:
 	.text       start:0x000A5D88 end:0x000A6FE8 align:4
 	.rodata     start:0x000048C8 end:0x000049F8 align:8
@@ -1063,9 +1048,11 @@ rel/main_rel/archive.c:
 	.data       start:0x00040600 end:0x00040798 align:8
 	.bss        start:0x000897A0 end:0x0008B2E0 align:32
 
-rel/main_rel/sel_static/fn_1_12AF7C.c:
-	.text       start:0x0012AF7C end:0x0012F028 align:4
+rel/main_rel/sel_static.c:
+	.text       start:0x0012AF7C end:0x0012F4A8 align:4
+	.rodata     start:0x00008160 end:0x000083C0 align:8
 	.data       start:0x00040798 end:0x00040BD8 align:8
+	.bss        start:0x0008B2E0 end:0x0008CA20 align:32
 
 rel/main_rel/enemy_ctrl_d.c:
 	.text       start:0x0012F4A8 end:0x00130EE8 align:4

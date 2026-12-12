@@ -3936,14 +3936,24 @@ All offsets below are main_rel section offsets in GFZE01.
 * **sel_static.c** begins with the color table setup in fn_1_12AF7C.
   The table at .bss 0x8B2E0 is used by fn_1_12B5B4 and fn_1_12B664.
   The filename at .data 0x40AF0 is 0x358 bytes from the SEL_WAIT base
-  used by the allocation and release diagnostics. The first 33 functions
-  through 0x12F028 build together and own .data [0x40798, 0x40BD8),
+  used by the allocation and release diagnostics. All 47 functions
+  in [0x12AF7C, 0x12F4A8) build together and own .data [0x40798, 0x40BD8),
   including all 48 string-table pointers. The rebuilt archive and
   selection objects together reproduced the old 0x5B0-byte data import
   and all 48 relocation targets before the final three strings were added.
-  Japan and PAL compile the same blocks from 0x12BB18 with the same data.
-  The earlier regional fragment remains in archive_regional.c. The final
-  14 selection functions from 0x12F028 still use a separate build unit.
+  Japan and PAL compile [0x12BB18, 0x12F028) with the same data.
+  The earlier regional fragment remains in archive_regional.c.
+  The USA unit also owns .rodata [0x8160, 0x83C0) and .bss
+  [0x8B2E0, 0x8CA20). MWCC emits the same 604 read-only bytes as
+  the retired import, including three copies of the 11 by 6 machine
+  grid for lookup, reverse lookup and row length. A signed comparison
+  in fn_1_12F028 preserves the branch after the call to fn_1_F89E4.
+  Native state definitions replace the BSS primer in fn_1_12F358.
+  The two byte flags at 0x8B5F0 and 0x8B5F1 precede eight selection
+  handles at 0x8B5F4 and the profile REL's 0x140C-byte ProfileState
+  at 0x8B614. Placing the handles in a separate MWCC object rounded
+  their address up to 0x8B5F8. Their placement here is inferred from
+  alignment and use across the selection and profile screens.
 * **enemy_ctrl_d.c** is a descriptive name. In enemy_ctrl.c the CPU
   flags select fn_1_12F4A8 or fn_1_130C84. Both use fn_1_130B8C for
   steering. These three functions build together at [0x12F4A8, 0x130EE8).

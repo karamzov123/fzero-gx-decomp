@@ -3,6 +3,7 @@
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/sel_static.h"
+#include "rel/profile/profile_state.h"
 #include "dolphin/hw_regs.h"
 #include "psvec.h"
 #include "dolphin/os/OSTime.h"
@@ -41,9 +42,19 @@ typedef struct {
     u8 pad_0[0x9C0];
 } fn_1_12BB18_Car2;
 
-struct Table {
-    s16 values[66];
-};
+#define MACHINE_GRID { \
+        { -1, -1, -1, -1, -1, -1 }, \
+        { 1, 16, 26, 8, 5, -1 }, \
+        { 14, 7, 11, 13, 3, -1 }, \
+        { 15, 10, 29, 9, 27, -1 }, \
+        { 24, 25, 17, 21, 28, -1 }, \
+        { 31, 32, 33, 34, 35, 36 }, \
+        { 36, 31, 32, 33, 34, 35 }, \
+        { 82, 54, 55, 56, 57, 58 }, \
+        { 81, 85, 86, 87, 88, 89 }, \
+        { 1, 8, 7, 5, -1, -1 }, \
+        { 16, -1, -1, -1, -1, -1 }, \
+    }
 
 typedef struct Fn1_12F30CState {
     s32 value;
@@ -96,13 +107,6 @@ typedef struct { u8 pad0[8]; Sig_fn_1_933D8_Fn933D8Data *field_8; void *field_c;
 
 struct fn_1_12E468_Arg0 { u16 unk_0; };
 
-typedef struct {
-    s16 values[6];
-} fn_1_12F028_Entry;
-
-typedef struct {
-    fn_1_12F028_Entry entries[11];
-} EntryTable;
 extern s32 lbl_1_bss_897A4;
 extern void OSPanic(const char *file, int line, const char *format, ...);
 extern s32 fn_1_45730(void *arg0, void *arg1);
@@ -120,7 +124,6 @@ extern void fn_1_8D168(void *arg);
 extern void fn_1_14DB48(u32 *state, void *arg1, u32 arg2);
 extern void fn_1_14DBCC(void *arg);
 extern u32 fn_1_95120(void *arg);
-extern const struct Table lbl_1_rodata_8230;
 extern u32 lbl_801A66A0;
 extern void fn_1_7B2E8(u32 course);
 extern void fn_1_13C1A0(u8 *arg0);
@@ -143,9 +146,8 @@ extern char lbl_1_bss_8B4EC[128];
 extern char *strcpy(char *dst, const char *src);
 extern char *strcat(char *dest, const char *src);
 extern u32 fn_1_F89E4(u8 value);
-extern u32 lbl_1_rodata_8160[4];
+extern const u32 lbl_1_rodata_8160[4];
 extern void *fn_1_36AD0(void);
-extern f32 lbl_1_rodata_8170;
 extern void fn_1_12C0EC(fn_1_12C0EC_FnData *arg);
 extern u16 fn_1_A5D88(void);
 extern void fn_1_12BF7C(void *, s16, u32, u32);
@@ -179,7 +181,7 @@ extern void *fn_1_12AC00(void *arg0);
 extern void *lbl_1_bss_6D82C;
 extern void fn_80071718(void *arg);
 extern void fn_80008BEC(void *dest, int value, u32 size);
-extern MachineMapping lbl_1_rodata_8180;
+extern const MachineMapping lbl_1_rodata_8180;
 extern void fn_1_12D354(void *, void *, void *);
 extern void fn_1_8F198(void *, s32, u32, u32);
 extern void fn_1_8F45C(Fn1_8F45C_Object *obj, s32 idx, u32 mask, u32 mask2);
@@ -192,11 +194,27 @@ extern void fn_1_934CC(void *arg0, void *arg1, void *arg2);
 extern u8 lbl_1_bss_8B5CC[32];
 extern u8 fn_1_12E424(void *arg0, u8 *arg1);
 extern int fn_1_12E468(struct fn_1_12E468_Arg0 *, void *);
-extern EntryTable lbl_1_rodata_8338;
 extern u8 lbl_1_data_2B0D4[112];
 extern u8 fn_1_F8CF0(s32 shift);
 
 /* fzgx:begin fn_1_12AF7C */
+const u32 lbl_1_rodata_8160[4] = {
+    0x000000FFU, 0x8020C0FFU, 0xC08020FFU, 0x2080C0FFU
+};
+
+Obj_1_bss_8B2E0 lbl_1_bss_8B2E0;
+Obj_1_bss_8B3A0 lbl_1_bss_8B3A0;
+char lbl_1_bss_8B4EC[128];
+Obj_1_bss_8B56C lbl_1_bss_8B56C;
+u8 lbl_1_bss_8B5CC[32];
+u32 lbl_1_bss_8B5EC;
+u8 lbl_1_bss_8B5F0;
+u8 lbl_1_bss_8B5F1;
+
+/* Shared with the selection and profile RELs, which load independently. */
+struct ProfileState lbl_1_bss_8B614;
+u32 lbl_1_bss_8B5F4[8];
+
 typedef struct {
     u8 pad_0[0x81A8];
     u32 unk_81A8[3][2];
@@ -282,7 +300,7 @@ void fn_1_12B120(u8 *arg0, u32 arg1, u32 arg2, s32 *arg3, void *arg4, s32 *arg5,
             var_r31_2 = 2;
         }
         if ((*((struct fn_1_12B120_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)).unk_94 & 0x40000000) {
-            temp_r24 = ((*(f32 *)(&lbl_1_rodata_8170)) / var_r31_2);
+            temp_r24 = (480.0f / var_r31_2);
             fn_1_12BF7C((*(void **)((u8 *)(arg0) + 32)), var_r31_2, (fn_1_A5D88() / var_r31_2), temp_r24);
             fn_1_12BF7C(((u8 *)((*(void **)((u8 *)(arg0) + 32))) + 0x64), 3, (fn_1_A5D88() >> 2U) & 0x3FFF, 0x78U);
         } else if (var_r31_2 == 4) {
@@ -310,6 +328,14 @@ void fn_1_12B120(u8 *arg0, u32 arg1, u32 arg2, s32 *arg3, void *arg4, s32 *arg5,
     fn_1_12F1E8(0x1E0);
     (*((struct fn_1_12B120_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0)).unk_129 = 1;
 }
+const MachineMapping lbl_1_rodata_8180 = {{
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+    10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+    20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
+    30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
+    40
+}};
+
 /* fzgx:end fn_1_12B120 */
 
 /* fzgx:begin fn_1_12B3BC */
@@ -1613,15 +1639,15 @@ u8 fn_1_12E424(void *arg0, u8 *arg1) {
 /* fzgx:begin fn_1_12E468 */
 
 struct fn_1_12E468_Copy160 { u32 a[40]; };
-struct fn_1_12E468_Table { s32 a[41]; };
+
 typedef struct CarData { u8 pad0[0x24]; void *unk_24; } CarData;
-typedef struct Car {
+typedef struct SelectionCar {
     u8 pad0[0x18]; u32 unk_18;
     u8 pad1c[0x6c]; s32 unk_88;
     u8 pad8c[0xbc]; u8 unk_148[8];
     CarData *unk_150; u8 pad154[0x38c];
-} Car;
-typedef struct Cars { Car *first; Car *extra; } Cars;
+} SelectionCar;
+typedef struct Cars { SelectionCar *first; SelectionCar *extra; } Cars;
 
 typedef struct TypeRecord {
     u8 pad0[5]; u8 id;
@@ -1647,9 +1673,9 @@ static inline s16 resolve(s16 id) {
     return 6;
 }
 static inline s16 map_type(s16 id) {
-    struct fn_1_12E468_Table table = *(struct fn_1_12E468_Table *)(((u8 *)&lbl_1_rodata_8180));
+    MachineMapping table = lbl_1_rodata_8180;
     if (id < 0) return 1;
-    return table.a[resolve(id)];
+    return table.values[resolve(id)];
 }
 static inline s16 reverse_type(s32 type) {
     s16 i;
@@ -1808,27 +1834,15 @@ void fn_1_12ECA8(s16 arg0, s16 arg1, void *arg2, void *arg3, void *arg4) {
 /* fzgx:begin fn_1_12EF24 */
 
 s16 fn_1_12EF24(s16 row, s16 column) {
-    struct Table table = lbl_1_rodata_8230;
-    return *(s16 *)((u8 *)table.values + row * 12 + column * 2);
+    s16 table[11][6] = MACHINE_GRID;
+    return table[row][column];
 }
 /* fzgx:end fn_1_12EF24 */
 
 /* fzgx:begin fn_1_12EF80 */
 void fn_1_12EF80(s16 value, s16 *row, s16 *column)
 {
-    s16 table[11][6] = {
-        { -1, -1, -1, -1, -1, -1 },
-        { 1, 16, 26, 8, 5, -1 },
-        { 14, 7, 11, 13, 3, -1 },
-        { 15, 10, 29, 9, 27, -1 },
-        { 24, 25, 17, 21, 28, -1 },
-        { 31, 32, 33, 34, 35, 36 },
-        { 36, 31, 32, 33, 34, 35 },
-        { 82, 54, 55, 56, 57, 58 },
-        { 81, 85, 86, 87, 88, 89 },
-        { 1, 8, 7, 5, -1, -1 },
-        { 16, -1, -1, -1, -1, -1 },
-    };
+    s16 table[11][6] = MACHINE_GRID;
     s16 i;
     s16 j;
 
@@ -1846,80 +1860,17 @@ void fn_1_12EF80(s16 value, s16 *row, s16 *column)
 }
 /* fzgx:end fn_1_12EF80 */
 
-/* fzgx:begin fn_1_12F028 noprologue */
-#include "types.h"
-#include "rel/main_rel/globals.h"
-#include "rel/main_rel/sel_static.h"
-
-extern void OSPanic(u8 *arg0, s32 arg1, u8 *arg2, ...);
-extern void fn_1_12A350(void *arg0, s32 arg1);
-extern void *fn_1_12AC28(void *arg0, void **arg1, void **arg2);
-extern s32 fn_1_12ADC8(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void fn_1_12BB18(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4);
-extern void fn_1_8D168(void *arg);
-extern void fn_1_14DB48(void *arg0, void *arg1, u32 arg2);
-extern void fn_1_14DBCC(void *arg);
-extern u32 fn_1_95120(void *arg);
-extern const struct Table lbl_1_rodata_8230;
-extern u32 lbl_801A66A0;
-extern void fn_1_7B2E8(u8 value);
-extern void fn_1_13C1A0(void);
-extern void *fn_1_3F8C(void *table, void (*callback)(void), void *arg1, void *arg2);
-extern void fn_1_426C(s32 value);
-extern void fn_1_7B4C0(void);
-extern void fn_1_C2454(void);
-extern s32 fn_1_C24A4(void);
-extern u8 fn_1_B7C00(void);
-
-extern s32 lbl_1_bss_897A4;
-extern void *lbl_801A6410;
-extern void fn_1_46B4(void *arg0, void *arg1, unsigned char *arg2, s32 arg3);
-extern void OSPanic(u8 *arg0, s32 arg1, u8 *arg2, ...);
-
-extern void OSPanic(u8 *arg0, s32 arg1, u8 *arg2, ...);
-extern s32 lbl_1_bss_8CA44[10];
-
-extern void OSPanic(u8 *arg0, s32 arg1, u8 *arg2, ...);
-extern void fn_1_435C();
-extern s32 fn_1_45730(void *arg0, void *arg1);
-extern s32 fn_1_45B2C(void *arg0);
-extern void *fn_1_45D0(u32 arg0, u32 arg1, void *arg2, u32 arg3);
-extern void fn_1_458A0(void *arg0, void *arg1, u32 arg2, u32 arg3);
-extern void fn_1_45850(void *arg0);
-extern void fn_80006E10(void *arg0);
-extern u32 fn_1_12DAEC(u32, u32, u32, void *, u32, u32, u32);
-extern u32 fn_1_12C524(u32);
-extern void fn_1_12C000(void *arg, s16 count);
-extern void fn_1_8CED0(void *arg, u16 a, u16 b);
-extern void fn_1_8D0A4(void *arg);
-extern s16 fn_1_12C930(s16 arg);
-extern u8 lbl_1_data_20D1C[180];
-extern u8 lbl_1_bss_8B4EC[128];
-extern void strcpy(void *arg0, char *arg1);
-extern void strcat(void *arg0, void *arg1);
-extern s32 fn_1_F89E4(u8 value);
-
-typedef struct {
-    s16 values[6];
-} Entry;
-
-typedef struct {
-    Entry entries[11];
-} EntryTable;
-
-extern EntryTable lbl_1_rodata_8338;
-
+/* fzgx:begin fn_1_12F028 */
 s16 fn_1_12F028(s16 value) {
-    EntryTable table;
+    s16 table[11][6] = MACHINE_GRID;
     s16 count;
     s16 i;
 
-    table = lbl_1_rodata_8338;
     count = 0;
     if (value == 5) {
         i = 0;
         while (i < 6) {
-            if (fn_1_F89E4(i) != 0) {
+            if ((s32)fn_1_F89E4(i) != 0) {
                 count++;
             }
             i++;
@@ -1927,7 +1878,7 @@ s16 fn_1_12F028(s16 value) {
     } else {
         i = 0;
         while (i < 6) {
-            if (table.entries[value].values[i] != -1) {
+            if (table[value][i] != -1) {
                 count++;
             }
             i++;
@@ -1937,27 +1888,27 @@ s16 fn_1_12F028(s16 value) {
 }
 /* fzgx:end fn_1_12F028 */
 
-/* fzgx:begin fn_1_12F10C noprologue */
+/* fzgx:begin fn_1_12F10C */
 void fn_1_12F10C(u32 value) {
     lbl_1_bss_8B5EC = value;
 }
 /* fzgx:end fn_1_12F10C */
 
-/* fzgx:begin fn_1_12F118 noprologue */
-u32 fn_1_12F118(void) {
-    return lbl_1_bss_8B5EC;
+/* fzgx:begin fn_1_12F118 */
+void *fn_1_12F118(void) {
+    return (void *)lbl_1_bss_8B5EC;
 }
 /* fzgx:end fn_1_12F118 */
 
-/* fzgx:begin fn_1_12F128 noprologue */
-// Stores the current global value in the indexed archive slot.
+/* fzgx:begin fn_1_12F128 */
+// Stores the current global value in the indexed selection slot.
 void fn_1_12F128(s16 index) {
     lbl_1_bss_8B3A0.unk_E0[index] = lbl_801A66A0;
 }
 /* fzgx:end fn_1_12F128 */
 
-/* fzgx:begin fn_1_12F150 noprologue */
-// Store the timestamp and two values for one archive entry.
+/* fzgx:begin fn_1_12F150 */
+// Store the timestamp and two values for one selection entry.
 void fn_1_12F150(s16 index, u32 value_100, u32 value_110) {
     lbl_1_bss_8B3A0.unk_F0[index] = lbl_801A66A0;
     lbl_1_bss_8B3A0.unk_100[index] = value_100;
@@ -1965,14 +1916,14 @@ void fn_1_12F150(s16 index, u32 value_100, u32 value_110) {
 }
 /* fzgx:end fn_1_12F150 */
 
-/* fzgx:begin fn_1_12F17C noprologue */
+/* fzgx:begin fn_1_12F17C */
 void fn_1_12F17C(void) {
     lbl_1_bss_8B3A0.unk_120 = lbl_801A66A0;
 }
 /* fzgx:end fn_1_12F17C */
 
-/* fzgx:begin fn_1_12F194 noprologue */
-// Reset the archived state counters and values.
+/* fzgx:begin fn_1_12F194 */
+// Reset the selection state counters and values.
 void fn_1_12F194(void) {
     lbl_1_bss_8B3A0.unk_120 = 0;
     lbl_1_bss_8B3A0.unk_F0[0] = 0;
@@ -1994,7 +1945,7 @@ void fn_1_12F194(void) {
 }
 /* fzgx:end fn_1_12F194 */
 
-/* fzgx:begin fn_1_12F1E8 noprologue */
+/* fzgx:begin fn_1_12F1E8 */
 typedef struct {
     u8 pad_0[0x94];
     u32 unk_94;
@@ -2017,7 +1968,7 @@ void fn_1_12F1E8(s32 value) {
 }
 /* fzgx:end fn_1_12F1E8 */
 
-/* fzgx:begin fn_1_12F228 noprologue */
+/* fzgx:begin fn_1_12F228 */
 s32 fn_1_12F228(void) {
     if ((lbl_1_bss_8B3A0.unk_94 & 0x40000000) == 0) {
         return 0;
@@ -2026,7 +1977,7 @@ s32 fn_1_12F228(void) {
 }
 /* fzgx:end fn_1_12F228 */
 
-/* fzgx:begin fn_1_12F258 noprologue */
+/* fzgx:begin fn_1_12F258 */
 s32 fn_1_12F258(void) {
     s32 value = lbl_1_bss_8B3A0.unk_124;
 
@@ -2040,31 +1991,24 @@ s32 fn_1_12F258(void) {
 }
 /* fzgx:end fn_1_12F258 */
 
-/* fzgx:begin fn_1_12F28C noprologue */
-void fn_1_12F28C(void *arg0, void **result, void *arg2, u8 *arg3) {
+/* fzgx:begin fn_1_12F28C */
+void fn_1_12F28C(void *arg0, s32 *result, u32 arg2, u8 *arg3) {
     fn_1_7B2E8(*arg3);
     fn_1_435C(arg0);
-    *result = fn_1_3F8C(lbl_1_data_40BC0, fn_1_13C1A0, arg3, arg2);
+    *result = fn_1_3F8C(lbl_1_data_40BC0, (TaskCallback)fn_1_13C1A0, arg3, arg2);
 }
 /* fzgx:end fn_1_12F28C */
 
-/* fzgx:begin fn_1_12F308 noprologue */
+/* fzgx:begin fn_1_12F308 */
 // fn_1_12F308: empty in retail (single blr).
 void fn_1_12F308(void) {
 }
 /* fzgx:end fn_1_12F308 */
 
-/* fzgx:begin fn_1_12F30C noprologue */
-typedef struct Fn1_12F30CState {
-    s32 value;
-} Fn1_12F30CState;
-
-extern void fn_1_435C(void *arg0, Fn1_12F30CState *state);
-
-// Resets the active archive entry before advancing archive processing.
+/* fzgx:begin fn_1_12F30C */
 void fn_1_12F30C(void *arg0, Fn1_12F30CState *state) {
     if (state->value != -1) {
-        fn_1_435C(arg0, state);
+        fn_1_435C(arg0);
         fn_1_426C(state->value);
         state->value = -1;
     }
@@ -2072,41 +2016,9 @@ void fn_1_12F30C(void *arg0, Fn1_12F30CState *state) {
 }
 /* fzgx:end fn_1_12F30C */
 
-/* fzgx:begin fn_1_12F358 noprologue */
-#include "game/pad.h"
-extern GamePad lbl_1_bss_9F8[4];
-extern u8 lbl_1_data_2B0D4[112];
-extern u8 fn_1_F8CF0(s32);
-extern void fn_1_A2D84(u32);
+/* fzgx:begin fn_1_12F358 */
 
-struct fn_1_12F358_state {
-    u8 pad_0[0x9E];
-    u8 unk_9E;
-    u8 tail_9F[0xAD];
-};
-
-u32 fzgx_obj_lbl_1_bss_8B2E0[48];
-struct fn_1_12F358_state fzgx_obj_lbl_1_bss_8B3A0;
-u32 fzgx_obj_lbl_1_bss_8B4EC[32];
-u32 fzgx_obj_lbl_1_bss_8B56C[24];
-u32 fzgx_obj_lbl_1_bss_8B5CC[8];
-u32 fzgx_obj_lbl_1_bss_8B5EC;
-u8 fzgx_obj_lbl_1_bss_8B5F0;
-u8 fzgx_obj_lbl_1_bss_8B5F1;
-#pragma section code_type ".fzgxpool"
-__declspec(section ".fzgxpool") static void prime_native_selection_bss(void) {
-    void *volatile sink; /* Native BSS object order for the measured shared section base. */
-    sink = &fzgx_obj_lbl_1_bss_8B2E0;
-    sink = &fzgx_obj_lbl_1_bss_8B3A0;
-    sink = &fzgx_obj_lbl_1_bss_8B4EC;
-    sink = &fzgx_obj_lbl_1_bss_8B56C;
-    sink = &fzgx_obj_lbl_1_bss_8B5CC;
-    sink = &fzgx_obj_lbl_1_bss_8B5EC;
-    sink = &fzgx_obj_lbl_1_bss_8B5F0;
-    sink = &fzgx_obj_lbl_1_bss_8B5F1;
-}
-#pragma section code_type ".text"
-static inline u32 fn_1_12F358_flags(struct fn_1_12F358_state *state) {
+static inline u32 fn_1_12F358_flags(Obj_1_bss_8B3A0 *state) {
     GamePad *inputs = lbl_1_bss_9F8;
     u32 index = state->unk_9E;
     return (inputs[index].pressed.buttons >> 4) & 1;
@@ -2119,8 +2031,8 @@ void fn_1_12F358(u16 arg0) {
     v0 = (s16)arg0;
     selection_types = lbl_1_data_2B0D4;
     if ((selection_types[v0] == 1 || selection_types[v0] == 17) && fn_1_F8CF0(0)) {
-        if (fn_1_12F358_flags(&fzgx_obj_lbl_1_bss_8B3A0)) {
-            if ((fzgx_obj_lbl_1_bss_8B5F0 = (fzgx_obj_lbl_1_bss_8B5F0 != 1))) {
+        if (fn_1_12F358_flags(&lbl_1_bss_8B3A0)) {
+            if ((lbl_1_bss_8B5F0 = (lbl_1_bss_8B5F0 != 1))) {
                 lab_t0 = 0xA9010100;
                 fn_1_A2D84(lab_t0);
             } else {
@@ -2129,11 +2041,11 @@ void fn_1_12F358(u16 arg0) {
             }
         }
     } else {
-        fzgx_obj_lbl_1_bss_8B5F0 = 0;
+        lbl_1_bss_8B5F0 = 0;
     }
     if (selection_types[v0] == 4 && fn_1_F8CF0(1)) {
-        if (fn_1_12F358_flags(&fzgx_obj_lbl_1_bss_8B3A0)) {
-            if ((fzgx_obj_lbl_1_bss_8B5F1 = (fzgx_obj_lbl_1_bss_8B5F1 != 1))) {
+        if (fn_1_12F358_flags(&lbl_1_bss_8B3A0)) {
+            if ((lbl_1_bss_8B5F1 = (lbl_1_bss_8B5F1 != 1))) {
                 lab_t0 = 0xA9010100;
                 fn_1_A2D84(lab_t0);
             } else {
@@ -2142,7 +2054,7 @@ void fn_1_12F358(u16 arg0) {
             }
         }
     } else {
-        fzgx_obj_lbl_1_bss_8B5F1 = 0;
+        lbl_1_bss_8B5F1 = 0;
     }
     return;
 }
