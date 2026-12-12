@@ -4052,8 +4052,8 @@ gone. `lbl_12_bss_1B770` is 4 bytes in all three symbol files; `lbl_12_bss_1B774
 
 `fn_12_D0B8` (MPV initialization, `.text` 0xD0B8..0xD42C) is in `mpv_lib.c`'s TU but remains a
 standalone assembly unit (`dcbz_l`, `mfspr HID2`); it reaches the data by symbol, so the data moves
-without it. Eleven orphaned `include/rel/movie_module/data/` headers were removed. 6 data units retired
-(8 -> 2 in `movie_module`). USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+without it. Eleven orphaned `include/rel/movie_module/data/` headers were removed. 7 data units retired
+(8 -> 1 in `movie_module`). USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
 
 Left: `.rodata` 0x2E10..0x2E78, the `CRI CFT/GC Ver.1.29` banner and the float pool shared by
 `cftyp422_ppc.c` and `fn_12_3D624.c`, with the paired-single units `fn_12_3CB74` and `fn_12_3D144`
