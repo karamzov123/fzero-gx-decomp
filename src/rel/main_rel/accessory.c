@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
 #include "ppc_intrinsics.h"
@@ -10091,6 +10092,12 @@ static inline void fn_1_115BE8_sphere(Work_115B58 *arg0, f32 cx, f32 radius) {
  }
 }
 
+#if VERSION == VERSION_PAL
+#define ACCESSORY_IDLE_MODE 185
+#else
+#define ACCESSORY_IDLE_MODE 184
+#endif
+
 void fn_1_115BE8(Work_115B58 *arg0) {
  u32 i;
  u8 *model;
@@ -10101,7 +10108,7 @@ void fn_1_115BE8(Work_115B58 *arg0) {
  f32 dz;
  f32 dy;
  f32 len;
- if ((lbl_1_bss_962) != 184 && arg0 && arg0->obj) {
+ if ((lbl_1_bss_962) != ACCESSORY_IDLE_MODE && arg0 && arg0->obj) {
   fn_80077B14(arg0->obj);
   for (i = 0, n = arg0->nodes; i < arg0->count; i++, n++) {
    if (!(n->flags & 1)) {
@@ -10294,7 +10301,7 @@ void fn_1_11677C(void *arg0) {
     u32 v0;
     struct { u32 a[12]; } loc_CC;
     struct { u32 a[12]; } loc_9C;
-    if (lbl_1_bss_962 != 184 && arg0 != 0) {
+    if (lbl_1_bss_962 != ACCESSORY_IDLE_MODE && arg0 != 0) {
     v0 = *(u32 *)((u8 *)arg0 + 16);
     if (v0 != 0) {
     ((s32)fn_80077B14((void *)((struct Sig_fn_80077B14_fn_80077B14_Arg0_11677C *)v0)));
