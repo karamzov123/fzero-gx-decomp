@@ -503,7 +503,8 @@ def header(p: Project, module: str, min_refs: int = 20, sections=(".data", ".bss
            "// offsets and widths are facts, names are not. Regenerate rather than hand-edit padding.", ""]
     names = typedef_names(p, module)
     order = [(name, n) for name, n in cnt.most_common() if n >= min_refs]
-    order += [(name, cnt[name]) for name in force if name not in {o[0] for o in order}]
+    # a forced name that symbols.txt no longer defines (renamed or made local) has no block: update_blocks drops it
+    order += [(name, cnt[name]) for name in force if name in syms and name not in {o[0] for o in order}]
     order = [o for o in order if not (names.get(o[0]) or {}).get("omit")]  # typedefs.json "omit": a TU defines it
     for name, n in order:
         sd = syms[name]
@@ -669,6 +670,8 @@ def tu_header(p: Project, module: str, tu: str, min_refs: int = 2, force: Tuple[
         if (n >= min_refs or own) and not re.search(rf"\b{re.escape(name)}\s*(?:\[[^\]]*\]\s*)*;", shared_text):
             picks.append((name, n, own))
     for name in force:
+        if name not in syms:  # renamed or made local since the header was written: update_blocks drops its block
+            continue
         if name not in {pk[0] for pk in picks} and name not in omitted:
             sd = syms[name]
             picks.append((name, cnt[name], sd.section == ".data" and d_lo <= sd.addr < d_hi))
@@ -793,6 +796,41 @@ def _blocks(text: str) -> Dict[str, Tuple[int, int]]:
     return out
 
 
+def _named_typedefs(block: List[str], header: Path) -> List[str]:
+    """The typedefs of a block (with their FZGX_TYPEDEF guards) whose names another file under src/ or
+    include/ still uses: a renamed or TU-local symbol loses its extern, not the record types its
+    sources were written against."""
+    groups, i = [], 0
+    while i < len(block):
+        j = i + 2 if block[i].startswith("#ifndef FZGX_TYPEDEF_") else i
+        if j < len(block) and block[j].startswith("typedef struct {"):
+            k = j
+            while k < len(block) and not TYPEDEF_END_RE.match(block[k]):
+                k += 1
+            if k < len(block):
+                end = k + 2 if i != j and k + 1 < len(block) and block[k + 1] == "#endif" else k + 1
+                groups.append((TYPEDEF_END_RE.match(block[k]).group(1), block[i:end]))
+                i = end
+                continue
+        i += 1
+    if not groups:
+        return []
+    names = {n for n, _ in groups}
+    used = set()
+    root = Path(__file__).resolve().parent.parent.parent
+    for f in [*(root / "src").rglob("*.[ch]"), *(root / "include").rglob("*.h")]:
+        if f.resolve() == (root / header).resolve():
+            continue
+        text = f.read_text(errors="replace")
+        used |= {n for n in names - used if re.search(rf"\b{n}\b", text)}
+    while True:  # a kept record keeps the records its fields point to
+        text = "\n".join(line for n, g in groups if n in used for line in g)
+        more = {n for n in names - used if re.search(rf"\b{n}\b", text)}
+        if not more:
+            return [line for n, g in groups if n in used for line in g]
+        used |= more
+
+
 def update_blocks(p, module: str, tu: Optional[str], symbols, min_refs: int = 20) -> str:
     """Regenerate only the blocks of `symbols` inside the committed header, in place: every other line
     stays as committed (hand-owned edits and older generator output alike). A typedef the old block
@@ -804,12 +842,15 @@ def update_blocks(p, module: str, tu: Optional[str], symbols, min_refs: int = 20
     new_lines, new_blocks = new.split("\n"), _blocks(new)
     lines = old.split("\n")
     others = _module_typedef_names(out.parent, out)
+    syms = p.symbols(module)
     for sym in symbols:
-        if sym not in new_blocks:  # omitted in typedefs.json: the header no longer declares it
+        if sym not in new_blocks:  # omitted in typedefs.json or no longer a symbol: the header no longer declares it
             old_blocks = _blocks(chr(10).join(lines))
             if sym in old_blocks:
                 oa, ob = old_blocks[sym]
-                del lines[oa:ob + 1]
+                kept = _named_typedefs(lines[oa:ob], out) if sym not in syms else []
+                lines[oa:ob + 1] = ([f"// {sym}: no longer in symbols.txt; its types stay for the sources that name them"]
+                                    + kept + [""]) if kept else []
             continue
         a, b = new_blocks[sym]
         block = "\n".join(new_lines[a:b])
