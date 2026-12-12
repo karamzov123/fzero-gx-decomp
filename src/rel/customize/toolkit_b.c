@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "version.h"
 #include "game/pad.h"
 #include "rel/customize/globals.h"
 #include "rel/main_rel/globals.h"
@@ -1278,6 +1279,9 @@ extern void fn_1_133DBC(void *);
 extern void fn_1_8D1EC(void *, s32 (*)(u32), void *);
 extern void fn_1_134AD4(void);
 extern u32 fn_1_13ABA8(u32);
+/* The two screen-mode words of fn_1_13ABA8; GFZP01 passes 0x2400/0x2408 in place of 0x2800/0x2810. */
+#define TOOLKIT_B_MODE_A VERSION_SELECT(0x28000000, 0x24000000, 0x28000000)
+#define TOOLKIT_B_MODE_B VERSION_SELECT(0x28100000, 0x24080000, 0x28100000)
 extern void fn_1_138120(void *);
 extern void fn_1_49748(f32);
 extern char * fn_1_14EA74(s32, void *, s16);
@@ -1351,6 +1355,12 @@ extern void fn_80077B04(f32);
 void fn_3_2C290(fn_3_2C290_Arg *arg0);
 extern s16 fn_1_14EF40(s16, s16, s16);
 
+#if VERSION == VERSION_PAL
+#define TOOLKIT_B_EURO(de, fr, es, it) de, fr, es, it
+#else
+#define TOOLKIT_B_EURO(de, fr, es, it) "", "", "", ""
+#endif
+
 CustomizeMessage lbl_3_data_4648[55] = {
     {{
         "Really\077\n",
@@ -1362,18 +1372,12 @@ CustomizeMessage lbl_3_data_4648[55] = {
     }},
     {{
         "YES\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("JA", "OUI", "S\315", "S\354"),
         "\202\315\202\242\n",
     }},
     {{
         "NO\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("NEIN", "NON", "NO", "No"),
         "\202\242\202\242\202\246\n",
     }},
     {{
@@ -1442,234 +1446,147 @@ CustomizeMessage lbl_3_data_4648[55] = {
     }},
     {{
         "Change Parts\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Teile \344ndern", "Changer les\n\351l\351ments", "Cambiar\nm\363dulos", "Cambia pezzi"),
         "\203p\201[\203c\203`\203F\203\223\203W\n",
     }},
     {{
         "Change Color\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Farbe \344ndern", "Changer\nla couleur", "Cambiar\ncolor", "Cambia\ncolore"),
         "\203J\203\211\201[\203`\203F\203\223\203W\n",
     }},
     {{
         "Attach\nEmblem\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Abzeichen\nanbringen", "Poser un\nembl\350me", "Colocar\nescudo", "Applica\nsimbolo"),
         "\203G\203\223\203u\203\214\203\200\202\360\223\\\202\351\n",
     }},
     {{
         "Clear\nRegistration\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Anmeldung\nl\366schen", "Annuler\nl'enregistrement", "Borrar\nregistro", "Cancella\nimmatricolazione"),
         "\223o\230^\203N\203\212\203A\n",
     }},
     {{
         "No Data\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Keine Daten vorhanden", "Aucune donn\351e", "No hay datos.", "Vuoto"),
         "\203f\201[\203^\202\252\202\240\202\350\202\334\202\271\202\361\n",
     }},
     {{
         "Create and\nRegister an\nOriginal Machine\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Gestalte und\nmelde einen\nOriginalgleiter an.", "Cr\351er et\nenregister une\nmachine unique", "Crear y\nregistrar una\nnave original", "Crea e immatricola\nuna Vettura\nOriginale"),
         "\203I\203\212\203W\203i\203\213\203}\203V\203\223\202\360\215\354\220\254\202\265\202\304\223o" "\230^\n",
     }},
     {{
         "Register a\nPilot-Exclusive\nMachine\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Melde den\nGleiter eines\nPiloten an.\n", "Enregistrer la\nmachine exclusive\nd'un pilote\n", "Registrar una\nnave exclusiva\nde un piloto", "Immatricola una\nVettura Esclusiva"),
         "\203p\203C\203\215\203b\203g\220\352\227p\203}\203V\203\223\202\360\223o\230^\n",
     }},
     {{
         "Pilot-exclusive machine available!\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Gleiter der Piloten erh\344ltlich!", "Machines exclusives disponibles!", "\241Consigue naves de otros pilotos!", "Disponibili Vetture Esclusive!"),
         "\203p\203C\203\215\203b\203g\220\352\227p\203}\203V\203\223\202\360\216\350\202\311\223\374\202" "\352\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\n",
     }},
     {{
         "Original machine parts available!\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Original-Zubeh\366r erh\344ltlich!", "El\351ments personnalis\351s disponibles!", "\241Consigue m\363dulos originales!", "Disponibili Pezzi Vettura Originali!"),
         "\203I\203\212\203W\203i\203\213\203}\203V\203\223\220\352\227p\203p\201[\203c\202\360\216\350" "\202\311\223\374\202\352\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\n",
     }},
     {{
         "You can get various items\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Hier gibt es verschiedene Items!", "Vous pouvez acheter divers articles!", "\241Consigue nuevos objetos!", "Puoi ottenere vari oggetti!"),
         "\202\242\202\353\202\242\202\353\202\310\203A\203C\203e\203\200\202\360\216\350\202\311\223\374" "\202\352\202\351\202\261\202\306\202\252\202\305\202\253\202\334\202\267\n",
     }},
     {{
         "Item\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Items\n", "De nombreux articles F-ZERO.\n", "Art\355culos\n", "Oggetti\n"),
         "\203A\203C\203e\203\200",
     }},
     {{
         "Parts\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Teile\n", "El\351ments\n", "M\363dulos\n", "Pezzi\n"),
         "\203p\201[\203c",
     }},
     {{
         "Body Parts\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Panzerung\n", "Carrosserie\n", "Carrocer\355a\n", "Scocca\n"),
         "\203{\203f\203B\203p\201[\203c",
     }},
     {{
         "Cockpit Parts\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Cockpit\n", "Cockpit\n", "Cabina\n", "Abitacolo"),
         "\203R\203b\203N\203s\203b\203g\203p\201[\203c",
     }},
     {{
         "Booster Parts\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Turbo\n", "Booster\n", "Propulsi\363n\n", "Turbo\n"),
         "\203u\201[\203X\203^\201[\203p\201[\203c",
     }},
     {{
         "BODY",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Panzerung", "Carrosserie", "Carrocer\355a", "Scocca"),
         "\203{\203f\203B",
     }},
     {{
         "GRIP",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Haftung", "Adh\351rence", "Agarre", "Tenuta"),
         "\203O\203\212\203b\203v",
     }},
     {{
         "COCKPIT",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Cockpit", "Cockpit", "Cabina", "Abitacolo"),
         "\203R\203b\203N\203s\203b\203g",
     }},
     {{
         "BOOST",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Turbo", "Booster", "Turbo", "Turbo"),
         "\203u\201[\203X\203^\201[",
     }},
     {{
         "BOOSTER",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Turbo", "Booster", "Turbo", "Turbo"),
         "\203u\201[\203X\203^\201[",
     }},
     {{
         "Pilot\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Pilot\n", "Pilote\n", "Piloto\n", "Pilota\n"),
         "\203p\203C\203\215\203b\203g",
     }},
     {{
-        "Weight\n",
-        "",
-        "",
-        "",
-        "",
+        VERSION_SELECT("Weight\n", "Weight", "Weight\n"),
+        TOOLKIT_B_EURO("Gewicht", "Poids", "Peso", "Peso"),
         "\217d\227\312",
     }},
     {{
         "Strength",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("H\344rte", "R\351sistance", "Solidez", "Resistenza"),
         "\220\253\224\\",
     }},
     {{
         "Ticket\n",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Tickets", "Tickets", "Billetes", "Biglietti"),
         "\203`\203P\203b\203g",
     }},
     {{
         "R",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("R", "R", "R", "R"),
         "R",
     }},
     {{
         "G",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("G", "V", "V", "V"),
         "G",
     }},
     {{
         "B",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("B", "B", "A", "A"),
         "B",
     }},
     {{
         "Select a Pilot",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("W\344hle einen Piloten!", "S\351lectionner un pilote.", "Elige un piloto.", "Seleziona pilota."),
         "\203p\203C\203\215\203b\203g\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
     }},
     {{
         "Select Parts",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("W\344hle Teile!", "S\351lectionnez les \351l\351ments.", "Elige los m\363dulos.", "Seleziona pezzi."),
         "\203p\201[\203c\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B",
     }},
     {{
@@ -1690,18 +1607,12 @@ CustomizeMessage lbl_3_data_4648[55] = {
     }},
     {{
         "Registering a pilot-specific machine. ",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Anmeldung eines Piloten-Gleiters.", "Enregistrement de la machine d'un pilote.", "Registra la nave de un piloto.", "Immatricolazione Vettura Esclusiva."),
         "\203p\203C\203\215\203b\203g\220\352\227p\203}\203V\203\223\202\360\223o\230^\202\265\202\334" "\202\267\201B",
     }},
     {{
         "You can register Garage Data for up to four machines. ",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Du kannst bis zu vier Gleiter in deinem Fuhrpark anmelden.", "Jusqu'\340 4 machines peuvent \352tre enregistr\351es dans les donn\351es du garage.", "Puedes registrar hasta cuatro naves en el garaje.", "Puoi immatricolare fino a quattro vetture nei dati garage."),
         "\203K\203\214\201[\203W\203f\201[\203^\202\3114\221\344\202\334\202\305\203}\203V\203\223\202" "\360\223o\230^\202\305\202\253\202\334\202\267\201B",
     }},
     {{
@@ -1714,50 +1625,32 @@ CustomizeMessage lbl_3_data_4648[55] = {
     }},
     {{
         "You can change part colors. ",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Die Farbe der Gleiterteile kann ver\344ndert werden.", "Vous pouvez modifier la couleur des \351l\351ments.", "Puedes cambiar el color de los m\363dulos.", "Puoi cambiare i colori dei pezzi."),
         "\203p\201[\203c\202\314\220F\202\360\225\317\202\246\202\351\202\261\202\306\202\252\202\305\202" "\253\202\334\202\267\201B",
     }},
     {{
         "Garage",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Fuhrpark", "Garage", "Garaje", "Garage"),
         "\203K\203\214\201[\203W",
     }},
     {{
         "Emblem Editor",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Abzeichen-Editor", "Editeur d'embl\350me", "Editor de escudos", "Editor simbolo"),
         "\203G\203\223\203u\203\214\203\200\203G\203f\203B\203^",
     }},
     {{
         "F-ZERO Shop",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("F-ZERO Shop", "Magasin F-ZERO", "Tienda F-ZERO", "Negozio F-ZERO"),
         "F-ZERO\203V\203\207\203b\203v",
     }},
     {{
         "Use c0x83ad or c0x83b5 to select. ",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Dr\374cke c0x83ad oder c0x83b5 f\374r die Auswahl.", "Utilisez c0x83ad ou c0x83b5 pour choisir.", "Elige una opci\363n con c0x83ad o c0x83b5.", "Usa c0x83ad o c0x83b5 per scegliere."),
         "c0x83ad\202\251c0x83b5\202\305\215\200\226\332\202\360\221I\202\361\202\305\202\255\202\276\202" "\263\202\242\201B",
     }},
     {{
         "There is no item",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Es gibt kein Item.", "Aucun objet.", "No hay ning\372n objeto.", "Non c'\350 alcun oggetto."),
         "\203A\203C\203e\203\200\202\3151\202\302\202\340\202\240\202\350\202\334\202\271\202\361\n",
     }},
     {{
@@ -1770,28 +1663,19 @@ CustomizeMessage lbl_3_data_4648[55] = {
     }},
     {{
         "Accessing the Memory Card",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("Zugriff auf die Memory Card (Speicherkarte)", "Acc\350s \340 la Memory Card (carte m\351moire)", "Accediendo a la Memory Card (tarjeta de memoria)", "Accesso alla Memory Card (Scheda Memoria)"),
         "\203\201\203\202\203\212\201[\203J\201[\203h\202\311\203A\203N\203Z\203X\222\206\202\305\202\267" "\201B   ",
     }},
     {{
         "in Slot A.",
-        "",
-        "",
-        "",
-        "",
+        TOOLKIT_B_EURO("in Steckplatz A.", "dans le Slot A.", "de la Ranura A.", "nello Slot A"),
         "",
     }},
     {{
         "in Slot B.",
+        TOOLKIT_B_EURO("in Steckplatz B.", "dans le Slot B.", "de la Ranura B.", "nello Slot B"),
         "",
-        "",
-        "",
-        "",
-        ""
-    }},
+    }}
 };
 
 Obj_3_bss_A2460 lbl_3_bss_A2460;
@@ -1827,6 +1711,31 @@ fn_3_2C73C_Src lbl_3_bss_A24B0;
 /* Sprite packet as used here: the word at 0x50 carries the colour pointer. */
 
 /* 16-byte records of lbl_3_bss_6D8C0, viewed from their field at +8. */
+
+/* The stat labels of the machine list. GFZP01 indexes them by the language (the Japanese setting shows
+   the English column) and prints them through fn_1_4CF3C with a width; the weight line becomes
+   "%s %4dkg" and calls the four-scale gauge fn_1_136E04. */
+#if VERSION == VERSION_PAL
+extern void fn_1_4CF3C(const char *format, f32 x, ...);
+extern void fn_1_136E04(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, FontVertexCallback arg8);
+#define TOOLKIT_B_PRINT(text, width) fn_1_4CF3C((text), (width))
+#define TOOLKIT_B_NAME_X 446.0f
+#define TOOLKIT_B_LABEL_X 390.0f
+#define TOOLKIT_B_LABEL_SCALE 0.40625f
+#define TOOLKIT_B_LABEL(row) fn_1_4CF3C(fn_3_2B750((row), mode == 5 ? 0 : mode), 54.0f)
+#define TOOLKIT_B_WEIGHT(level) \
+    fn_1_4AE0C("%s %4dkg\n", fn_3_2B750(0x20, mode), (level)); \
+    fn_1_136E04(100.0f, 13.0f, 118.0f, alpha, (level), 300, 381, 2, color)
+#else
+#define TOOLKIT_B_PRINT(text, width) fn_1_4AE0C(text)
+#define TOOLKIT_B_NAME_X 441.0f
+#define TOOLKIT_B_LABEL_X 395.0f
+#define TOOLKIT_B_LABEL_SCALE 0.48749998f
+#define TOOLKIT_B_LABEL(row) fn_1_4AE0C(fn_3_2B750((row), 0))
+#define TOOLKIT_B_WEIGHT(level) \
+    fn_1_4AE0C("Weight %4dkg\n", (level)); \
+    fn_1_136714(100.0f, 13.0f, alpha, (level), 300, 381, 2, color)
+#endif
 
 void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha) {
     char text[0x40];
@@ -1889,12 +1798,12 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     }
     fn_1_495A0(alpha);
 
-    fn_1_496FC(441.0f, 332.0f);
+    fn_1_496FC(TOOLKIT_B_NAME_X, 332.0f);
     table = (fn_3_1C278_Fn3_1C278_Entry *)((u8 *)&lbl_3_bss_6D8C0 + 8);
     fn_1_4AE0C("%s\n", fn_1_14EE00(table[a].name, text, mode));
-    fn_1_496FC(441.0f, 345.0f);
+    fn_1_496FC(TOOLKIT_B_NAME_X, 345.0f);
     fn_1_4AE0C("%s\n", fn_1_14EE00(table[c].name, text, mode));
-    fn_1_496FC(441.0f, 358.0f);
+    fn_1_496FC(TOOLKIT_B_NAME_X, 358.0f);
     fn_1_4AE0C("%s\n", fn_1_14EE00(table[b].name, text, mode));
 
     count = fn_1_14EF40(a, b, c);
@@ -1905,17 +1814,17 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
     fn_1_495B0(0x80000000);
     fn_1_4965C(2);
     fn_1_4954C(100.0f);
-    fn_1_4955C(0.48749998f, 0.5416667f);
+    fn_1_4955C(TOOLKIT_B_LABEL_SCALE, 0.5416667f);
     if (color != NULL) {
         fn_1_49738(color);
     }
     fn_1_495A0(alpha);
-    fn_1_496FC(395.0f, 331.0f);
-    fn_1_4AE0C(fn_3_2B750(0x1A, 0));
-    fn_1_496FC(395.0f, 345.0f);
-    fn_1_4AE0C(fn_3_2B750(0x1D, 0));
-    fn_1_496FC(395.0f, 359.0f);
-    fn_1_4AE0C(fn_3_2B750(0x1B, 0));
+    fn_1_496FC(TOOLKIT_B_LABEL_X, 331.0f);
+    TOOLKIT_B_LABEL(0x1A);
+    fn_1_496FC(TOOLKIT_B_LABEL_X, 345.0f);
+    TOOLKIT_B_LABEL(0x1D);
+    fn_1_496FC(TOOLKIT_B_LABEL_X, 359.0f);
+    TOOLKIT_B_LABEL(0x1B);
 
     packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
     packet.image = 0x8903;
@@ -1941,8 +1850,7 @@ void fn_3_1C278(s16 id, s16 a, s16 b, s16 c, FontVertexCallback color, f32 alpha
         fn_1_49738(color);
     }
     fn_1_495A0(alpha);
-    fn_1_4AE0C("Weight %4dkg\n", count);
-    fn_1_136714(100.0f, 13.0f, alpha, count, 300, 381, 2, color);
+    TOOLKIT_B_WEIGHT(count);
 
     icon = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
     icon.image = 0x890F;
@@ -2099,13 +2007,13 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
         fn_1_495A0(alpha);
 
         SWAP_KIND(lbl_1_data_416B8[idx][0])
-        fn_1_496FC(441.0f, 331.0f);
+        fn_1_496FC(TOOLKIT_B_NAME_X, 331.0f);
         fn_1_4AE0C("%s\n", fn_1_14EE00(kind, text, mode));
         SWAP_KIND(lbl_1_data_416B8[idx][1])
-        fn_1_496FC(441.0f, 345.0f);
+        fn_1_496FC(TOOLKIT_B_NAME_X, 345.0f);
         fn_1_4AE0C("%s\n", fn_1_14EE00(kind, text, mode));
         SWAP_KIND(lbl_1_data_416B8[idx][2])
-        fn_1_496FC(441.0f, 359.0f);
+        fn_1_496FC(TOOLKIT_B_NAME_X, 359.0f);
         fn_1_4AE0C("%s\n", fn_1_14EE00(kind, text, mode));
 
         fn_1_49410();
@@ -2118,12 +2026,12 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
             fn_1_49738(color);
         }
         fn_1_495A0(alpha);
-        fn_1_496FC(395.0f, 331.0f);
-        fn_1_4AE0C(fn_3_2B750(0x1A, 0));
-        fn_1_496FC(395.0f, 345.0f);
-        fn_1_4AE0C(fn_3_2B750(0x1D, 0));
-        fn_1_496FC(395.0f, 359.0f);
-        fn_1_4AE0C(fn_3_2B750(0x1B, 0));
+        fn_1_496FC(TOOLKIT_B_LABEL_X, 331.0f);
+        TOOLKIT_B_LABEL(0x1A);
+        fn_1_496FC(TOOLKIT_B_LABEL_X, 345.0f);
+        TOOLKIT_B_LABEL(0x1D);
+        fn_1_496FC(TOOLKIT_B_LABEL_X, 359.0f);
+        TOOLKIT_B_LABEL(0x1B);
 
         BAR(0x8903, 320.0f, 362.0f, 200.0f, 10)
 
@@ -2138,8 +2046,7 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
             fn_1_49738(color);
         }
         fn_1_495A0(alpha);
-        fn_1_4AE0C("Weight %4dkg\n", level);
-        fn_1_136714(100.0f, 13.0f, alpha, level, 300, 381, 2, color);
+        TOOLKIT_B_WEIGHT(level);
 
         icon = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
         icon.image = 0x890F;
@@ -2423,8 +2330,16 @@ f30 = clamped;
         switch (lbl_3_bss_F0.unk_A) {
         case 5:
             break;
+#if VERSION == VERSION_PAL
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+#else
         case 0:
         default:
+#endif
             fn_1_49590(0.5f);
             fn_1_4955C(0.46666666865348816f, 0.6666666865348816f);
             break;
@@ -2439,7 +2354,7 @@ f30 = clamped;
         if (kind == 2) {
             fn_1_495A0(0.20000000298023224f);
         }
-        fn_1_4AE0C(fn_3_2B750(11, lbl_3_bss_F0.unk_A));
+        TOOLKIT_B_PRINT(fn_3_2B750(11, lbl_3_bss_F0.unk_A), 133.0f);
         if (!fn_1_A5DC4()) {
             fn_1_49738(fn_3_240DC);
         } else {
@@ -2450,7 +2365,7 @@ f30 = clamped;
         if (kind == 2) {
             fn_1_495A0(0.20000000298023224f);
         }
-        fn_1_4AE0C(fn_3_2B750(12, lbl_3_bss_F0.unk_A));
+        TOOLKIT_B_PRINT(fn_3_2B750(12, lbl_3_bss_F0.unk_A), 133.0f);
         if (!fn_1_A5DC4()) {
             fn_1_49738(fn_3_240DC);
         } else {
@@ -2459,7 +2374,7 @@ f30 = clamped;
         fn_1_496FC(400.0f, 216.0f);
         fn_1_4954C(80.0f);
         fn_1_495A0(1.0f);
-        fn_1_4AE0C(fn_3_2B750(13, lbl_3_bss_F0.unk_A));
+        TOOLKIT_B_PRINT(fn_3_2B750(13, lbl_3_bss_F0.unk_A), 133.0f);
         if (!fn_1_A5DC4()) {
             fn_1_49738(fn_3_240DC);
         } else {
@@ -2468,7 +2383,7 @@ f30 = clamped;
         fn_1_496FC(550.0f, 216.0f);
         fn_1_4954C(80.0f);
         fn_1_495A0(1.0f);
-        fn_1_4AE0C(fn_3_2B750(14, lbl_3_bss_F0.unk_A));
+        TOOLKIT_B_PRINT(fn_3_2B750(14, lbl_3_bss_F0.unk_A), 133.0f);
     }
 }
 
@@ -3335,7 +3250,11 @@ void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
     fn_1_49514(&loc_1C.rgba);
     fn_1_4AE0C(fn_3_2B750(22, v0));
     STATE();
+#if VERSION == VERSION_PAL
+    fn_1_496FC((v40 + 30), v42);
+#else
     fn_1_496FC((v40 + 41), v42);
+#endif
     fn_1_4954C(10.0f);
     fn_1_49748(1.0f);
     loc_18.rgba = (FontColor){0x00, 0xFF, 0x00, 0x00};
@@ -3343,6 +3262,17 @@ void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
     fn_1_4AE0C(fn_3_2B750(32, v0));
     STATE();
     switch (lbl_3_bss_F0.unk_A) {
+#if VERSION == VERSION_PAL
+    case 5:
+        fn_1_496FC((v40 + 98), v42);
+        break;
+    case 0:
+        fn_1_496FC((v40 + 92), v42);
+        break;
+    default:
+        fn_1_496FC((v40 + 87), v42);
+        break;
+#else
     default:
     case 5:
         fn_1_496FC((v40 + 98), v42);
@@ -3350,11 +3280,23 @@ void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
     case 0:
         fn_1_496FC((v40 + 92), v42);
         break;
+#endif
     }
     fn_1_4954C(10.0f);
     fn_1_49748(1.0f);
     loc_14.rgba = (FontColor){0x00, 0xFF, 0x00, 0x00};
     fn_1_49514(&loc_14.rgba);
+#if VERSION == VERSION_PAL
+    {
+        struct fn_3_21300_Entry *entry = (struct fn_3_21300_Entry *)&lbl_3_bss_7E6F0;
+        entry += lbl_3_bss_20.index;
+        switch (entry->unk_2) {
+        case 0: fn_1_4CF3C("%s(%s)", 111.0f, fn_3_2B750(33, v0), fn_3_2B750(26, v0 == 5 ? 0 : v0)); break;
+        case 1: fn_1_4CF3C("%s(%s)", 111.0f, fn_3_2B750(33, v0), fn_3_2B750(28, v0 == 5 ? 0 : v0)); break;
+        case 2: fn_1_4CF3C("%s(%s)", 111.0f, fn_3_2B750(33, v0), fn_3_2B750(30, v0 == 5 ? 0 : v0)); break;
+        }
+    }
+#else
     fn_1_4AE0C("%s", fn_3_2B750(33, v0));
     {
         struct fn_3_21300_Entry *entry = (struct fn_3_21300_Entry *)&lbl_3_bss_7E6F0;
@@ -3365,6 +3307,7 @@ void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
         case 2: fn_1_4AE0C("(%s)", fn_3_2B750(30, 0)); break;
         }
     }
+#endif
     STATE();
     switch (p_lbl_3_bss_F0->unk_A) {
     default:
@@ -3772,7 +3715,7 @@ void fn_3_225F8(s16 arg0, s16 arg1, s16 arg2) {
                 case 2: loc_54.a[0] = 0xA312; break;
                 case 3: loc_54.a[0] = 0xA314; break;
             }
-            fn_1_4AE0C((const char *)((fn_3_225F8_F_fn_1_F8DC4)fn_1_F8DC4)(category, v0, loc_14));
+            TOOLKIT_B_PRINT((const char *)((fn_3_225F8_F_fn_1_F8DC4)fn_1_F8DC4)(category, v0, loc_14), 73.0f);
             PF(4) = (s32)v54;
             PF(8) = textY;
             PF(12) = 11.0f;
@@ -3872,7 +3815,7 @@ void fn_3_23524(void) {
         t/(lbl_3_bss_7EBA0-F(0x188)),scale);
     ((fn_3_23524_F_fn_3_21300)fn_3_21300)(0x12f,0x13c,0xc8);
     fn_1_134AD4();
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(TOOLKIT_B_MODE_A);
     packet = (*((const Packet23524 *)&lbl_1_rodata_26F8));
     packet.id = 0xa310;
     packet.x = F(0x3a4);
@@ -3969,8 +3912,13 @@ void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4) {
   fn_1_49410();
   fn_1_495C8(1);
   switch(p_lbl_3_bss_F0->unk_A) {
+#if VERSION == VERSION_PAL
+  case 5: fn_1_4955C(0.5416666865348816f,0.5416666865348816f); break;
+  case 0: case 1: case 2: case 3: case 4: default: fn_1_4955C(0.4583333432674408f,0.5416666865348816f); break;
+#else
   case 5: default: fn_1_4955C(0.5416666865348816f,0.5416666865348816f); break;
   case 0: fn_1_4955C(0.4583333432674408f,0.5416666865348816f); break;
+#endif
   }
   fn_1_4966C(-2.0f,0.0f);
   color1.rgba=(FontColor){0xFF, 0xFF, 0xFF, 0x00};
@@ -3983,7 +3931,7 @@ void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4) {
   case 0: default: fn_1_49590(0.5f); break;
   case 5: break;
   }
-  fn_1_4AE0C(fn_3_2B750(loc_10.a[v4],v1));
+  TOOLKIT_B_PRINT(fn_3_2B750(loc_10.a[v4],v1), 99.0f);
   fn_1_49410();
   fn_1_495C8(1);
   fn_1_495B0(0x80000000);
@@ -4105,8 +4053,13 @@ void fn_3_24138(u32 arg0, u32 arg1, u32 arg2) {
         fn_1_4965C(2);
         fn_1_4955C(0.4583333432674408f, 0.4583333432674408f);
         switch (p_lbl_3_bss_F0->unk_A) {
+#if VERSION == VERSION_PAL
+        case 5: fn_1_496FC(216.0f, 127.0f); break;
+        case 0: default: fn_1_496FC(197.0f, 127.0f); break;
+#else
         case 5: default: fn_1_496FC(216.0f, 127.0f); break;
         case 0: fn_1_496FC(197.0f, 127.0f); break;
+#endif
         }
         fn_1_4954C(10.0f);
         fn_1_49738(fn_1_5233C);
@@ -4121,8 +4074,13 @@ void fn_3_24138(u32 arg0, u32 arg1, u32 arg2) {
         fn_1_4965C(2);
         fn_1_4955C(0.4583333432674408f, 0.4583333432674408f);
         switch (p_lbl_3_bss_F0->unk_A) {
+#if VERSION == VERSION_PAL
+        case 5: fn_1_496FC(269.0f, 127.0f); break;
+        case 0: default: fn_1_496FC(250.0f, 127.0f); break;
+#else
         case 5: default: fn_1_496FC(269.0f, 127.0f); break;
         case 0: fn_1_496FC(250.0f, 127.0f); break;
+#endif
         }
         fn_1_4954C(10.0f);
         fn_1_49738(fn_1_5233C);
@@ -4131,7 +4089,7 @@ void fn_3_24138(u32 arg0, u32 arg1, u32 arg2) {
             FontColor color2 = {25, 255, 25, 0};
             fn_1_49514(&color2);
         }
-        fn_1_4AE0C(fn_3_2B750(33, v0));
+        TOOLKIT_B_PRINT(fn_3_2B750(33, v0), 50.0f);
     }
     fn_3_7A08(&first, &last, 6);
     if (first > 0) {
@@ -4646,9 +4604,9 @@ void fn_3_255DC(void) {
     }
     fn_1_134AD4();
     if (fn_3_837C(lbl_3_bss_F0.unk_8) == 1) {
-        fn_1_13ABA8(0x28100000);
+        fn_1_13ABA8(TOOLKIT_B_MODE_B);
     } else {
-        fn_1_13ABA8(0x28000000);
+        fn_1_13ABA8(TOOLKIT_B_MODE_A);
     }
     packet = (*(fn_3_255DC_V_lbl_1_rodata_26F8 *)&lbl_1_rodata_26F8);
     packet.image = 0x890C;
@@ -4880,9 +4838,9 @@ lbl_3_bss_241E0.unk_C = h;
 fn_1_8D1EC( ((struct Sig_fn_1_8D1EC_fn_1_8D210_car *)&lbl_3_bss_241E0), (s32 (*)(u32))fn_3_1FF7C, 0);
 fn_1_134AD4();
 if (fn_3_837C(lbl_3_bss_F0.unk_8) == 1) {
-fn_1_13ABA8(0x28100000);
+fn_1_13ABA8(TOOLKIT_B_MODE_B);
 } else {
-fn_1_13ABA8(0x28000000);
+fn_1_13ABA8(TOOLKIT_B_MODE_A);
 }
 fn_1_138120(fn_3_2B750(45, state->unk_A));
 ((fn_3_273F4_F_fn_3_23A1C)fn_3_23A1C)(90, 90, 10, 151, 1);
@@ -4910,6 +4868,15 @@ fn_1_49514(&color);
 fn_1_4AE0C("%s", fn_1_14EEC4(cfg->unk_18, buf, mode));
 fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(0.45833334f, 0.45833334f) ;
 switch (state->unk_A) {
+#if VERSION == VERSION_PAL
+case 5:
+fn_1_496FC(214.0f, 128.0f);
+break;
+case 0:
+default:
+fn_1_496FC(194.0f, 128.0f);
+break;
+#else
 default:
 case 5:
 fn_1_496FC(214.0f, 128.0f);
@@ -4917,6 +4884,7 @@ break;
 case 0:
 fn_1_496FC(194.0f, 128.0f);
 break;
+#endif
 }
 fn_1_4954C(199.0f); fn_1_49738(fn_1_5233C); fn_1_49748(1.0f) ;
 {
@@ -4926,6 +4894,15 @@ fn_1_49514(&color);
 fn_1_4AE0C(fn_3_2B750(0x20, mode));
 fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(0.45833334f, 0.45833334f) ;
 switch (state->unk_A) {
+#if VERSION == VERSION_PAL
+case 5:
+fn_1_496FC(269.0f, 128.0f);
+break;
+case 0:
+default:
+fn_1_496FC(249.0f, 128.0f);
+break;
+#else
 default:
 case 5:
 fn_1_496FC(269.0f, 128.0f);
@@ -4933,13 +4910,14 @@ break;
 case 0:
 fn_1_496FC(249.0f, 128.0f);
 break;
+#endif
 }
 fn_1_4954C(199.0f); fn_1_49738(fn_1_5233C); fn_1_49748(1.0f) ;
 {
 FontColor color = {0x19, 0xFF, 0x19, 0x00};
 fn_1_49514(&color);
 }
-fn_1_4AE0C(fn_3_2B750(0x21, mode));
+TOOLKIT_B_PRINT(fn_3_2B750(0x21, mode), 52.0f);
 fn_1_49410(); fn_1_495B0(0x80000000); fn_1_4965C(2); fn_1_4955C(0.45833334f, 0.45833334f) ;
 fn_1_496FC(38.0f, 157.0f);
 fn_1_4954C(199.0f); fn_1_49738(fn_1_5233C); fn_1_49748(1.0f) ;
@@ -5295,7 +5273,7 @@ void fn_3_286BC(void) {
     }
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(TOOLKIT_B_MODE_A);
     packet2 = (*(struct fn_3_286BC_Copy88 *)&lbl_1_rodata_26F8);
     packet2.a[0] = 0xA310;
     PACKF(packet2,1) = 63.0f;
@@ -5548,7 +5526,7 @@ void fn_3_29508(void) {
     }
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
-    fn_1_13ABA8(0x28100000);
+    fn_1_13ABA8(TOOLKIT_B_MODE_B);
     fn_1_138120(fn_3_2B750(0x2A, lbl_3_bss_F0.unk_A));
     packet2 = (*(struct fn_3_29508_Copy88 *)&lbl_1_rodata_26F8);
     packet2.a[0] = 0x890C;
@@ -5662,7 +5640,7 @@ void fn_3_29C94(void) {
     lbl_3_bss_241E0.unk_48 = fn_1_A6FE8();
     fn_1_8D1EC(&lbl_3_bss_241E0, (s32 (*)(u32))fn_3_20B3C, p8 = &lbl_3_bss_F0.unk_8);
     fn_1_134AD4();
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(TOOLKIT_B_MODE_A);
     st2 = &lbl_3_bss_F0;
     fn_1_138120(fn_3_2B750(43, st2->unk_A));
     flags = *(u32 *)((u8 *)&lbl_3_bss_140 + *p8 * 0x81C0);
@@ -5969,15 +5947,15 @@ void fn_3_2AAF4(void) {
             break;
         }
         switch ((s16)v9) {
-        case 0: fn_1_4AE0C(fn_3_2B750(18, v0)); break;
-        case 1: fn_1_4AE0C(fn_3_2B750(19, v0)); break;
-        case 2: fn_1_4AE0C(fn_3_2B750(20, v0)); break;
+        case 0: TOOLKIT_B_PRINT(fn_3_2B750(18, v0), 322.0f); break;
+        case 1: TOOLKIT_B_PRINT(fn_3_2B750(19, v0), 322.0f); break;
+        case 2: TOOLKIT_B_PRINT(fn_3_2B750(20, v0), 322.0f); break;
         }
         v9++;
     }
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(TOOLKIT_B_MODE_A);
 }
 
 #undef FLT
@@ -6048,7 +6026,7 @@ void fn_3_2B268(void) {
     ((fn_3_2B268_F_fn_1_50164)fn_1_50164)(&loc_10, 12.0f, width, v3, v3, loc_10.y, center);
     ((fn_3_2B268_F_fn_3_225F8)fn_3_225F8)(303, 326, 200);
     fn_1_134AD4();
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(TOOLKIT_B_MODE_A);
     loc_68 = *(FontDrawPacket *)&lbl_1_rodata_26F8;
     loc_68.image = 0xA310;
     loc_68.x = 63.0f;
@@ -6263,7 +6241,7 @@ void fn_3_2BFB4(void) {
     packet.z = 10.0f;
     packet.flags = 10;
     fn_1_4F734(&packet);
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(TOOLKIT_B_MODE_A);
     if (lbl_801A66B4 == 0) {
         buttons = fn_1_B7C00();
         if (buttons & 1) {
@@ -6291,7 +6269,7 @@ void fn_3_2C164(void) {
     }
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(TOOLKIT_B_MODE_A);
     packet = *(FontDrawPacket *)&lbl_1_rodata_26F8;
     packet.image = 0x8503;
     packet.x = 167.0f;

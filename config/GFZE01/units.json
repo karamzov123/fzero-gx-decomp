@@ -950,12 +950,19 @@
       "fn_3_2C73C"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZP01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "0x2CC78",
+        ".rodata": "0xE74",
+        ".data": "0x8700"
+      }
+    }
   },
   {
     "module": "interview",

@@ -2405,8 +2405,7 @@
     },
     "tu": "rel/customize/toolkit_b_regional.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x00028378 end:0x000286BC align:4"
