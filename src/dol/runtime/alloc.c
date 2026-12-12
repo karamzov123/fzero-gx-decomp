@@ -335,12 +335,7 @@ static inline void FixBlock_construct(FixBlock *ths, FixBlock *prev, FixBlock *n
     ths->allocated = 0;
 }
 
-static inline FixBlock * fn_8007A440_read_pointer(FixStart * owner) { return owner->tail->next; }
-static inline FixBlock * fn_8007A440_read_pointer_(FixStart * owner) { return owner->head; }
-
 void *fn_8007A440(MemPoolObj *pool, unsigned long size) {
-    FixBlock * *fzgx_value;
-    FixBlock * fzgx_live;
     unsigned long i = 0;
     FixStart *fs;
     FixBlock *b;
@@ -373,24 +368,17 @@ void *fn_8007A440(MemPoolObj *pool, unsigned long size) {
         else
             bsize = (*(unsigned long *)((unsigned char *)b - 8) & ~7) - 8;
         if (fs->head == 0) {
-            fs->head = b;
-            fzgx_value = &(fs->tail);
-            *fzgx_value = b;
+            fs->tail = fs->head = b;
         }
-        fzgx_live = fn_8007A440_read_pointer_(fs);
-        FixBlock_construct(b, fs->tail, fzgx_live, i, bsize);
+        FixBlock_construct(b, fs->tail, fs->head, i, bsize);
         fs->head = b;
     }
-    fzgx_live = fs->head;
-    b = fzgx_live;
-    p = b->free;
-    b->free = p->next;
-    fzgx_live = fs->head;
-    fzgx_live->allocated++;
+    p = fs->head->free;
+    fs->head->free = p->next;
+    ++fs->head->allocated;
     if (fs->head->free == 0) {
-        fzgx_live = fs->head;
-        fs->head = fzgx_live->next;
-        fs->tail = fn_8007A440_read_pointer(fs);
+        fs->head = fs->head->next;
+        fs->tail = fs->tail->next;
     }
     return (unsigned char *)p + 4;
 }
