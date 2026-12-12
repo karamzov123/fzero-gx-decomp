@@ -71,38 +71,29 @@ void GXSetPointSize(u32 arg0, u32 arg1) {
     GXData *reg;
     u32 shifted;
     u32 command;
-    // The FIFO pointer is volatile because it names memory-mapped hardware.
-    volatile u8 *fifo;
     u16 zero;
 
     reg = gx;
     shifted = arg1 << 19;
     command = 0x61;
-    // The GX write-gather FIFO is memory-mapped hardware.
-    fifo = (volatile u8 *)((u8 *)0xCC010000 + -32768); /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
     reg->lpSize = ((reg->lpSize & 0xFFFF00FF) & ~0xFF00) | ((arg0 << 8) & 0xFF00);
     zero = 0;
     reg->lpSize = (reg->lpSize & 0xFFC7FFFF) | shifted;
-    *fifo = command;
-    // The FIFO write is volatile because it accesses memory-mapped hardware.
-    *(volatile u32 *)fifo = reg->lpSize;
+    GXWGFifo.u8 = command;
+    GXWGFifo.u32 = reg->lpSize;
     reg->bpSentNot = zero;
 }
 
 void fn_80034834(u32 arg0, u32 arg1, u32 arg2) {
     GXData *reg;
     u32 command;
-    // The GX write-gather FIFO is memory-mapped hardware.
-    volatile u8 *fifo;
 
     reg = gx;
     reg->suTs0[arg0] = (reg->suTs0[arg0] & 0xFFFBFFFF) | ((arg1 & 0xFF) << 18);
     reg->suTs0[arg0] = (reg->suTs0[arg0] & 0xFFF7FFFF) | ((arg2 & 0xFF) << 19);
     command = 0x61;
-    fifo = (volatile u8 *)((u8 *)0xCC010000 + -32768); /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *fifo = command;
-    // The FIFO data write is volatile because it accesses memory-mapped hardware.
-    *(volatile u32 *)fifo = *(u32 *)((u8 *)reg->suTs0 + arg0 * 4);
+    GXWGFifo.u8 = command;
+    GXWGFifo.u32 = *(u32 *)((u8 *)reg->suTs0 + arg0 * 4);
     reg->bpSentNot = 0;
 }
 
@@ -137,10 +128,10 @@ void GXSetCoPlanar(u32 arg0) {
     data = gx;
     value = (arg0 & 0xFF) << 19;
     data->genMode = (data->genMode & 0xFFF7FFFF) | value;
-    *(volatile u8 *)((u8 *)0xCC010000 + -32768) = 0x61; /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile u32 *)((u8 *)0xCC010000 + -32768) = 0xFE080000; /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile u8 *)((u8 *)0xCC010000 + -32768) = 0x61; /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
-    *(volatile u32 *)((u8 *)0xCC010000 + -32768) = data->genMode; /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
+    GXWGFifo.u8 = 0x61;
+    GXWGFifo.u32 = 0xFE080000;
+    GXWGFifo.u8 = 0x61;
+    GXWGFifo.u32 = data->genMode;
 }
 
 void __GXSetGenMode(void) {

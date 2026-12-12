@@ -20,7 +20,7 @@ typedef void (*AdxmIdleCallback)(u32);
 typedef struct AdxmState {
     void (*err_func)(void);      /* 0x000 */
     s32 init_level;              /* 0x004 */
-    volatile s32 lock_count;     /* 0x008 */
+    s32 lock_count;     /* 0x008 */
     s32 unk_C;                   /* 0x00C */
     s32 count_10;                /* 0x010 */
     s32 count_14;                /* 0x014 */

@@ -185,8 +185,8 @@ void fn_80037B68(u8 enable) {
     u32 reg = gx->cmode0;
 
     SET_REG_FIELD_RLWIMI(reg, 1, 3, enable);
-    *(volatile u8 *)GX_FIFO_BASE = 0x61;  /* fzgx-allow: A2,S2 GX write-gather FIFO (hw_regs.h) */
-    *(volatile u32 *)GX_FIFO_BASE = reg;  /* fzgx-allow: A2,S2 GX write-gather FIFO (hw_regs.h) */
+    GXWGFifo.u8 = 0x61;
+    GXWGFifo.u32 = reg;
     gx->cmode0 = reg;
     gx->bpSentNot = 0;
 }
@@ -195,8 +195,8 @@ void fn_80037B94(u8 enable) {
     u32 reg = gx->cmode0;
 
     SET_REG_FIELD_RLWIMI(reg, 1, 4, enable);
-    *(volatile u8 *)GX_FIFO_BASE = 0x61;  /* fzgx-allow: A2,S2 GX write-gather FIFO (hw_regs.h) */
-    *(volatile u32 *)GX_FIFO_BASE = reg;  /* fzgx-allow: A2,S2 GX write-gather FIFO (hw_regs.h) */
+    GXWGFifo.u8 = 0x61;
+    GXWGFifo.u32 = reg;
     gx->cmode0 = reg;
     gx->bpSentNot = 0;
 }
@@ -205,10 +205,10 @@ void fn_80037BC0(u8 compare_enable, s32 func, u8 update_enable) {
     u32 reg = gx->zmode;
 
     SET_REG_FIELD_RLWIMI(reg, 1, 0, compare_enable);
-    *(volatile u8 *)GX_FIFO_BASE = 0x61;  /* fzgx-allow: A2,S2 GX write-gather FIFO (hw_regs.h) */
+    GXWGFifo.u8 = 0x61;
     SET_REG_FIELD_RLWIMI(reg, 3, 1, func);
     SET_REG_FIELD_RLWIMI(reg, 1, 4, update_enable);
-    *(volatile u32 *)GX_FIFO_BASE = reg;  /* fzgx-allow: A2,S2 GX write-gather FIFO (hw_regs.h) */
+    GXWGFifo.u32 = reg;
     gx->zmode = reg;
     gx->bpSentNot = 0;
 }
@@ -259,8 +259,8 @@ void fn_80037D14(u8 enable) {
     u32 reg = gx->cmode0;
 
     SET_REG_FIELD_RLWIMI(reg, 1, 2, enable);
-    *(volatile u8 *)GX_FIFO_BASE = 0x61;  /* fzgx-allow: A2,S2 GX write-gather FIFO (hw_regs.h) */
-    *(volatile u32 *)GX_FIFO_BASE = reg;  /* fzgx-allow: A2,S2 GX write-gather FIFO (hw_regs.h) */
+    GXWGFifo.u8 = 0x61;
+    GXWGFifo.u32 = reg;
     gx->cmode0 = reg;
     gx->bpSentNot = 0;
 }
@@ -270,8 +270,8 @@ void fn_80037D40(u8 enable, u8 alpha) {
 
     SET_REG_FIELD_RLWIMI(reg, 8, 0, alpha);
     SET_REG_FIELD_RLWIMI(reg, 1, 8, enable);
-    *(volatile u8 *)GX_FIFO_BASE = 0x61;  /* fzgx-allow: A2,S2 GX write-gather FIFO (hw_regs.h) */
-    *(volatile u32 *)GX_FIFO_BASE = reg;  /* fzgx-allow: A2,S2 GX write-gather FIFO (hw_regs.h) */
+    GXWGFifo.u8 = 0x61;
+    GXWGFifo.u32 = reg;
     gx->cmode1 = reg;
     gx->bpSentNot = 0;
 }

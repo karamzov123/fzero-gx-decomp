@@ -50,9 +50,9 @@ static OSAlarm ResetAlarm;
 typedef void (*stateFunc)(DVDCommandBlock *block);
 const char *__DVDVersion = "<< Dolphin SDK - DVD\trelease build: Oct 29 2002 09:56:49 (0x2301) >>";
 stateFunc lbl_801A6904;
-volatile BOOL DVDInitialized; /* fzgx-allow: S2 SDK asynchronous state */
-volatile BOOL FirstTimeInBootrom; // fzgx-allow: S2 SDK asynchronous state
-volatile BOOL ResetRequired; /* fzgx-allow: S2 SDK asynchronous state */
+BOOL DVDInitialized;
+BOOL FirstTimeInBootrom;
+BOOL ResetRequired;
 vs32 lbl_801A68F4;
 u32 lbl_801A68F0;
 vu32 CancelLastError;
@@ -60,8 +60,8 @@ vu32 ResumeFromHere;
 DVDCBCallback lbl_801A68E4;
 vu32 lbl_801A68E0;
 vu32 CurrCommand;
-volatile BOOL FatalErrorFlag; /* fzgx-allow: S2 SDK asynchronous state */
-volatile BOOL lbl_801A68D4; /* fzgx-allow: S2 SDK asynchronous state */
+BOOL FatalErrorFlag;
+BOOL lbl_801A68D4;
 volatile BOOL PausingFlag; /* fzgx-allow: S2 SDK asynchronous state */
 volatile BOOL PauseFlag; /* fzgx-allow: S2 SDK asynchronous state */
 OSBootInfo *bootInfo;
@@ -134,7 +134,7 @@ void DVDReset(void);
 BOOL DVDCancelAsync(DVDCommandBlock *block, DVDCBCallback callback);
 void fn_80019C24(s32 result, DVDCommandBlock *block);
 
-volatile BOOL autoInvalidation = TRUE; /* fzgx-allow: S2 SDK asynchronous state */
+BOOL autoInvalidation = TRUE;
 static void defaultOptionalCommandChecker(DVDCommandBlock *block, DVDLowCallback cb) {
 }
 

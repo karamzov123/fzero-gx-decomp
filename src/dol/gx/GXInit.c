@@ -129,8 +129,8 @@ s32 fn_8003086C(s32 arg0) {
         GXWGFifo.u32 = 0;
         GXWGFifo.u32 = 0;
         PPCSync();
-        *(volatile u16 *)((u32)__cpReg + 2) = 0; /* hardware register */  /* fzgx-allow: S2 memory-mapped register */
-        *(volatile u16 *)((u32)__cpReg + 4) = 3; /* hardware register */  /* fzgx-allow: S2 memory-mapped register */
+        __cpReg[1] = 0;
+        __cpReg[2] = 3;
         gx->abtWaitPECopy = 1;
         fn_80033EB0();
     }
