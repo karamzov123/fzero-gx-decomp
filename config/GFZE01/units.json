@@ -7596,7 +7596,6 @@
       "fn_1_130C84"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [],
     "tu": "rel/main_rel/enemy_ctrl_d.c"
