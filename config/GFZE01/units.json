@@ -13191,7 +13191,8 @@
       "fn_1_F2740"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZP01"],
+    "split_next_for": {"GFZP01": {".data": "lbl_1_data_3E8C8"}},
     "mw_version": "GC/1.3.2",
     "extra_cflags": []
   },

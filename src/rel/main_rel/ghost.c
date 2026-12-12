@@ -1,5 +1,6 @@
 #include "msl/math.h"
 #include "types.h"
+#include "version.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
 #include "game/pad.h"
@@ -402,8 +403,10 @@ typedef s32 GV_EF0A0_fzgx_obj_lbl_1_bss_7B190;
 typedef u32 GV_EF0A0_fzgx_obj_lbl_1_bss_7B198;
 typedef Fn1EF0A8Record * GV_EF0A0_lbl_1_bss_7C85C__fzgx_offset_8;
 typedef Fn1EF0A8Obj GV_EF0A0_fzgx_obj_lbl_1_bss_7ECB4;
+/* GFZP01 holds the ghost labels in five languages: every .data object after them sits 0xDC later. */
+#define GHOST_DATA_GROWTH VERSION_SELECT(0, 0xDC, 0)
 typedef struct {
-    u8 pad_000[0x1D4];
+    u8 pad_000[0x1D4 + GHOST_DATA_GROWTH];
     s32 state;
     u8 pad_1D8[0x08];
     s32 saved_state;
@@ -1511,11 +1514,24 @@ void (*lbl_1_data_3E434[17])(void) = {
     fn_1_ECE00, fn_1_ECF68, fn_1_ED540, fn_1_EE530, fn_1_EF0A0, fn_1_EF5E0, fn_1_EF768, fn_1_EF860, fn_1_EF924,
     fn_1_EF97C, fn_1_EFA1C, fn_1_EF0A8, fn_1_EF488, fn_1_EF4F8, fn_1_EFA8C, ghost_reset, fn_1_F0168};
 
+#if VERSION == VERSION_PAL
+/* GFZP01 localises the ghost labels: EN, DE, FR, ES, IT, then the Japanese slot. */
+char *lbl_1_data_3E4A4[6] = {"Original Machine", "Original Gleiter", "Machine originale", "Nave original", "Vettura Originale", "\x83\x49\x83\x8a\x83\x57\x83\x69\x83\x8b\x83\x7d\x83\x56\x83\x93"};
+#else
 char *lbl_1_data_3E4A4[6] = {"Original Machine", "", "", "", "", "\x83\x49\x83\x8a\x83\x57\x83\x69\x83\x8b\x83\x7d\x83\x56\x83\x93"};
+#endif
 
+#if VERSION == VERSION_PAL
+char *lbl_1_data_3E4DC[6] = {"Staff Ghost", "Top-Geist", "Fant\364me des Cr\351ateurs", "Creadores", "Staff Fantasma", "\x83\x58\x83\x5e\x83\x62\x83\x74\x83\x53\x81\x5b\x83\x58\x83\x67"};
+#else
 char *lbl_1_data_3E4DC[6] = {"Staff Ghost", "", "", "", "", "\x83\x58\x83\x5e\x83\x62\x83\x74\x83\x53\x81\x5b\x83\x58\x83\x67"};
+#endif
 
+#if VERSION == VERSION_PAL
+char *lbl_1_data_3E514[6] = {"SELECT GHOST", "AUSWAHL GEIST", "SELECTION DU FANTOME", "ELIGE UNA NAVE FANTASMA", "SELEZIONA FANTASMA", "GHOST SELECT"};
+#else
 char *lbl_1_data_3E514[6] = {"SELECT GHOST", "", "", "", "", "GHOST SELECT"};
+#endif
 
 s32 lbl_1_data_3E52C = -1;
 
@@ -2153,10 +2169,10 @@ void fn_1_EB080(int mode) {
     }
 
     if (mode == 11) {
-        state[0x1e0 / 4] = state[0x1d4 / 4];
+        state[(0x1e0 + GHOST_DATA_GROWTH) / 4] = state[(0x1d4 + GHOST_DATA_GROWTH) / 4];
     }
 
-    state[0x1d8 / 4] = mode;
+    state[(0x1d8 + GHOST_DATA_GROWTH) / 4] = mode;
 }
 
 /* fzgx-tu: fn_1_EB0B0 */
@@ -2937,8 +2953,8 @@ void fn_1_EB8F4(void)
                         PW(badge,0x30) = 10;
                         PF(badge,0x18) = 0.5f;
                         PF(badge,0x20) = 0.75f;
-                        PF(badge,4) = 527.0f;
-                        PF(badge,8) = (row + 99);
+                        PF(badge,4) = VERSION_SELECT(527.0f, 485.0f, 527.0f);
+                        PF(badge,8) = (row + VERSION_SELECT(99, 112, 99));
                         pulse = PPC_FABS(lbl_8006D188(lbl_801A66A0 << 9)) < 0.1 ? 0.1
                               : PPC_FABS(lbl_8006D188(lbl_801A66A0 << 9)) > 1.0 ? 1.0
                               : PPC_FABS(lbl_8006D188(lbl_801A66A0 << 9));
