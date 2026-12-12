@@ -254,6 +254,7 @@ extern void fn_1_49778(s32, s32, s32, s32);
 extern void fn_1_49768(s32);
 
 /* fzgx:begin _prolog */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* interview.c .data in retail order, up to the strings and switch tables of fn_17_50F0 and fn_17_58E0 */
 
 extern Obj_17_data_0 lbl_17_data_0;
