@@ -167,6 +167,12 @@ extern struct fn_8_784_lbl_1_bss_6EAD0 lbl_1_bss_6EAD0;
 extern s8 fn_1_5370(s8 arg0, s32 arg1);
 extern void fn_1_A1588(void *h, u8 track);
 extern int fn_8_4D8(u32 *obj);
+#if VERSION == VERSION_PAL
+extern void fn_8_2454(void);
+extern void fn_8_2494(void);
+extern void fn_8_24DC(void);
+extern s32 fn_80008E30(u32);
+#endif
 extern int fn_8_6FC(void);
 extern int fn_8_704(void);
 extern s32 fn_8_754(void);
@@ -400,7 +406,7 @@ static inline s32 title_check_start(GamePad *pad, TitlePadStatus *status, s32 co
 }
 
 
-static u32 fzgx_pool_data_lbl_8_data_0[246] = {  /* fzgx-allow: A1 retail data bytes and bindings */
+static u32 fzgx_pool_data_lbl_8_data_0[VERSION_SELECT(246, 253, 246)] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x4E4F4E00, 0x4D415354, 0x45522052, 0x45435600, 0x4D415354, 0x45522053, 0x454E4400, 0x534C4156,
     0x45205345, 0x4E440000, 0x534C4156, 0x45205245, 0x43560000, 0x494E4954, 0x0, 0x54455354,
     0x0, 0x54455354, 0x454E4400, 0x53455455, 0x50000000, 0x53455455, 0x505F444F, 0x4E450000,
@@ -425,13 +431,20 @@ static u32 fzgx_pool_data_lbl_8_data_0[246] = {  /* fzgx-allow: A1 retail data b
     (u32)lbl_8_data_1D4, (u32)lbl_8_data_1E0, (u32)lbl_8_data_1E8, (u32)lbl_8_data_1F0, (u32)lbl_8_data_1F8, 0x70726F67, 0x0, 0x6D656D63,
     0x61726400, 0x7469746C, 0x65000000, 0x64656D6F, 0x0, 0x6D656E75, 0x0, 0x6C6F676F,
     0x0, 0x7761726E, 0x696E6700, 0x6F706572, 0x6174696F, 0x6E000000, 0x72617469, 0x6E670000,
-    0x63617264, 0x0, 0x72616E6B, 0x696E6700, 0x6D6F7669, 0x65000000, (u32)lbl_8_data_2B4, (u32)fn_8_1F74,
-    (u32)fn_8_1FB0, (u32)fn_8_2120, (u32)lbl_8_data_2BC, (u32)fn_8_25F8, (u32)fn_8_2660, (u32)fn_8_4E8C, (u32)lbl_8_data_2C4, (u32)fn_8_1C18,
-    (u32)fn_8_1C90, (u32)fn_8_1F64, (u32)lbl_8_data_2CC, (u32)fn_8_1344, (u32)fn_8_1394, (u32)fn_8_1C08, (u32)lbl_8_data_2D4, (u32)fn_8_1C0C,
-    (u32)fn_8_1C10, (u32)fn_8_1C14, (u32)lbl_8_data_2DC, (u32)fn_8_BE4, (u32)fn_8_EC4, (u32)fn_8_1304, (u32)lbl_8_data_2E4, (u32)fn_8_BD8,
-    (u32)fn_8_BDC, (u32)fn_8_BE0, (u32)lbl_8_data_2EC, (u32)fn_8_4E90, (u32)fn_8_4F64, (u32)fn_8_516C, (u32)lbl_8_data_2F8, (u32)fn_8_520C,
-    (u32)fn_8_5210, (u32)fn_8_5214, (u32)lbl_8_data_300, (u32)fn_8_5218, (u32)fn_8_530C, (u32)fn_8_5514, (u32)lbl_8_data_308, (u32)fn_8_55CC,
-    (u32)fn_8_5608, (u32)fn_8_5810, (u32)lbl_8_data_310, (u32)fn_8_5B44, (u32)fn_8_5C4C, (u32)fn_8_5C50
+    0x63617264, 0x0, 0x72616E6B, 0x696E6700, 0x6D6F7669, 0x65000000,
+#if VERSION == VERSION_PAL
+    0x73656C35, 0x305F3630, 0x0,
+#endif
+    (u32)lbl_8_data_2B4, (u32)fn_8_1F74, (u32)fn_8_1FB0, (u32)fn_8_2120, (u32)lbl_8_data_2BC, (u32)fn_8_25F8, (u32)fn_8_2660, (u32)fn_8_4E8C,
+    (u32)lbl_8_data_2C4, (u32)fn_8_1C18, (u32)fn_8_1C90, (u32)fn_8_1F64, (u32)lbl_8_data_2CC, (u32)fn_8_1344, (u32)fn_8_1394, (u32)fn_8_1C08,
+    (u32)lbl_8_data_2D4, (u32)fn_8_1C0C, (u32)fn_8_1C10, (u32)fn_8_1C14, (u32)lbl_8_data_2DC, (u32)fn_8_BE4, (u32)fn_8_EC4, (u32)fn_8_1304,
+    (u32)lbl_8_data_2E4, (u32)fn_8_BD8, (u32)fn_8_BDC, (u32)fn_8_BE0, (u32)lbl_8_data_2EC, (u32)fn_8_4E90, (u32)fn_8_4F64, (u32)fn_8_516C,
+    (u32)lbl_8_data_2F8, (u32)fn_8_520C, (u32)fn_8_5210, (u32)fn_8_5214, (u32)lbl_8_data_300, (u32)fn_8_5218, (u32)fn_8_530C, (u32)fn_8_5514,
+    (u32)lbl_8_data_308, (u32)fn_8_55CC, (u32)fn_8_5608, (u32)fn_8_5810, (u32)lbl_8_data_310, (u32)fn_8_5B44, (u32)fn_8_5C4C, (u32)fn_8_5C50
+#if VERSION == VERSION_PAL
+    ,
+    (u32)&fzgx_pool_data_lbl_8_data_0[198], (u32)fn_8_2454, (u32)fn_8_2494, (u32)fn_8_24DC
+#endif
 };
 static u32 fzgx_pool_data_lbl_8_data_0_3D8[2] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x2B200000, 0x12C0006
@@ -463,7 +476,11 @@ int fn_8_4D8(u32 *obj) {
         (lbl_8_bss_228)--;
     } else {
         (*((s32 *)&lbl_8_bss_22C))++;
+#if VERSION == VERSION_PAL
+        lbl_8_bss_228 = fn_80008E30(steps[(*((s32 *)&lbl_8_bss_22C)) * 2]);
+#else
         lbl_8_bss_228 = steps[(*((s32 *)&lbl_8_bss_22C)) * 2];
+#endif
     }
 
     cmds = &steps[1];
