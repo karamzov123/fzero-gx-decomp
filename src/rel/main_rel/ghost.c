@@ -267,9 +267,6 @@ typedef struct {
     u16 pad_1A;
     u32 w1C[3];       /* 0x1C */
 } GhostRecord;
-typedef struct { s16 value[5]; } GV_EC910_lbl_1_bss_7C94C__fzgx_offset_4;
-typedef struct { u32 value[5]; } GV_EC910_lbl_1_bss_7C94C__fzgx_offset_10;
-typedef struct { u8 value[5][3]; } GV_EC910_lbl_1_bss_7C94C__fzgx_offset_24;
 typedef struct {
     u32 w0;
     u32 w4;
@@ -3089,7 +3086,6 @@ void fn_1_ECF68(void) {
 
 /* Data-ownership blocker: this block is scheduled against a declared 0x3BDC-byte object, which the
    8-byte (*(GV_ECF68_lbl_1_bss_7B180 *)&lbl_1_bss_7B180) in globals.h cannot give it (step 2 splits the objects). */
-typedef GhostBss GV_ECF68_lbl_1_bss_7B180;
 
 /* begin game/main_rel/ghost_types.h (deltawave784/fzgx@13b0aeca (CC0)) */
 
@@ -3874,7 +3870,6 @@ void fn_1_EE3F4(void) {
 
 /* Data-ownership blocker: this block is scheduled against a declared 0x3BDC-byte object, which the
    8-byte (*(GV_EE530_lbl_1_bss_7B180 *)&lbl_1_bss_7B180) in globals.h cannot give it (step 2 splits the objects). */
-typedef GhostBss GV_EE530_lbl_1_bss_7B180;
 
 #ifndef FZGX_TYPEDEF_Sig_fn_1_87610_Fn187610Data
 
@@ -4035,7 +4030,6 @@ void fn_1_EE530(void) {
 
 /* Data-ownership blocker: this block is scheduled against a declared 0x3BDC-byte object, which the
    8-byte (*(GV_EEB44_lbl_1_bss_7B180 *)&lbl_1_bss_7B180) in globals.h cannot give it (step 2 splits the objects). */
-typedef GhostBss GV_EEB44_lbl_1_bss_7B180;
 
 #ifndef FZGX_TYPEDEF_Vec3
 
