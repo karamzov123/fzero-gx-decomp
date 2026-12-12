@@ -2268,8 +2268,7 @@
       "fn_8004C794",
       "fn_8004C980",
       "fn_8004CAC8",
-      "fn_8004CD70",
-      "fn_8004D18C"
+      "fn_8004CD70"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
@@ -2285,6 +2284,27 @@
       "on",
       "-inline",
       "on,noauto"
+    ],
+    "collapsed": true
+  },
+  {
+    "module": "main",
+    "source": "dol/adx/adx_tlk2.c",
+    "symbols": [
+      "fn_8004D18C"
+    ],
+    "status": "matching",
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-sdata",
+      "0",
+      "-sdata2",
+      "0",
+      "-str",
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on"
     ],
     "collapsed": true
   },
