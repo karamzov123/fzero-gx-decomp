@@ -21,7 +21,10 @@ typedef struct {
 typedef struct {
     u32 unk_0;  // 0 loads, 1 stores
     u8 unk_4;  // 0 loads, 1 stores
-    u8 pad_5[0xF];
+    u8 pad_5[0x3];
+    u32 unk_8;
+    u32 unk_C;
+    u32 unk_10;
     u8 unk_14;  // 1 loads, 0 stores
     u8 pad_15[0x1];
     s16 unk_16;
@@ -157,7 +160,7 @@ f32 x;
 f32 y;
 f32 z;
 } fn_1_EEB44_Vec3;
-typedef struct { f32 x, y, z; } GVec;
+typedef V3 GVec;
 typedef struct { u8 r, g, b, a; } GColor;
 typedef struct Sig_fn_1_87610_Fn187610Object {
  u8 pad_000[0x328]; s8 field_328; u8 pad_329[7]; void *field_330; u8 pad_334[0x86]; s16 field_3BA;
@@ -304,8 +307,6 @@ typedef struct {
     u32 w38b4;
     u32 w38b8;
 } PhysBlk;
-typedef void * GV_ECDFC_lbl_1_bss_7C914[5];
-typedef u8 GV_ECDFC_lbl_1_bss_7C914__fzgx_offset_14;
 typedef struct { f32 m[3][4]; } GMtx;
 typedef struct {
     void **model;
@@ -325,7 +326,6 @@ typedef struct GCar {
     u8 pad_3A8[0x3BA - 0x3A8];
     s16 unk_3BA;
 } GCar;
-typedef struct { u8 data[0x620]; } GObj;
 typedef struct { f32 x,y,z; } EEVec;
 typedef struct { void **model; u32 a,b; } EEModel;
 typedef struct { u8 pad[0x334]; EEModel models[3]; } EEObject;
@@ -374,10 +374,6 @@ typedef struct {
     u8 work[0x100];
 } MainRelData;
 typedef struct {
-    u32 unk_0;
-    u8 pad_4[0x2C0];
-} fn_1_EF4F8_Obj_1_bss_7C584;
-typedef struct {
     u32 unk_0[3];
 } Fn1EF5E0Words;
 typedef struct {
@@ -406,50 +402,12 @@ typedef union GhostSlot {
     Fn1EF5E0Entry init;
     GhostRow row;
 } GhostSlot;
-typedef s32 GV_EF5E0_lbl_1_bss_7C94C__fzgx_offset_54;
-typedef struct {
-    u8 pad_0[8];
-    u32 unk_8;
-    u32 unk_c;
-    u32 unk_10;
-} Obj_3B34;
-typedef struct {
-    u8 pad_0[0x1c];
-    u32 unk_1c;
-    u8 pad_20[0xc];
-    u8 unk_2c[0x28];
-    u8 pad_54[0x13b0];
-    u32 unk_1404[0x7f];
-    u8 pad_1600[0x2534];
-    Obj_3B34 unk_3b34;
-} GhostState;
-typedef struct lbl_1_bss_7B19C_t {
-    u32 unk_1c;
-    u8 pad_4[0x4];
-} lbl_1_bss_7B19C_t;
-typedef struct lbl_1_bss_7B1AC_t {
-    u8 unk_2c[0x28];
-    u8 pad_28[0x13b0];
-} lbl_1_bss_7B1AC_t;
-typedef struct lbl_1_bss_7C584_t {
-    u32 unk_1404[0x7f];
-    u8 pad_1FC[0xc8];
-} lbl_1_bss_7C584_t;
-typedef struct lbl_1_bss_7ECB4_t {
-    Obj_3B34 unk_3b34;
-    u8 pad_14[0x34];
-} lbl_1_bss_7ECB4_t;
-typedef lbl_1_bss_7B19C_t GV_EF768_lbl_1_bss_7B19C;
-typedef lbl_1_bss_7B1AC_t GV_EF768_fzgx_obj_lbl_1_bss_7B1AC;
-typedef lbl_1_bss_7C584_t GV_EF768_fzgx_obj_lbl_1_bss_7C584;
-typedef lbl_1_bss_7ECB4_t GV_EF768_fzgx_obj_lbl_1_bss_7ECB4;
 typedef struct {
     u16 index;    /* 0x0 */
     s16 id;       /* 0x2 */
     u32 kind;     /* 0x4 */
     u8 pad[0x18];
 } GhostEntry;
-typedef u16 GV_F0508_lbl_1_bss_7C94C__fzgx_offset_4[5];
 typedef struct {
     f32 *k[5];
     f32 *a_row0[5]; f32 * a_row1[5]; f32 * a_row2[5];
@@ -467,7 +425,6 @@ typedef struct {
     u16 h6;
     u8 pad8[8];
 } GhostKey;
-typedef u32 GV_F1300_lbl_1_bss_7C914[13];
 typedef struct {
 u32 unk_0;
 u32 unk_4;
@@ -718,7 +675,6 @@ typedef struct {
 typedef struct {
     f32 m[3][4];
 } GhostMtx;
-typedef GhostCamera GV_F1D60_lbl_1_bss_7CA58__fzgx_offset_F0[4];
 typedef void (*fn_1_E9680_F_OSReport)(const char *msg, ...);
 typedef void (*fn_1_E9680_F_fn_1_80130)(s16, void *);
 typedef void (*fn_1_E9680_F_fn_1_800C4)(s16, void *);
@@ -1403,7 +1359,7 @@ Obj1838 lbl_1_bss_7C9B8;
 
 GMtx lbl_1_bss_7CA58[5];
 
-GObj lbl_1_bss_7CB48[5];
+GhostCamera lbl_1_bss_7CB48[5];
 
 char *lbl_1_data_3E3A0[8] = {"OVERTAKE", "JUMP", "ENEMYHIT", "WALLHIT", "SIDEBYSIDE", "START", "GOAL", "LAP"};
 
@@ -3101,9 +3057,9 @@ void fn_1_ECE04(void)
     }
     {
         s32 *pd = lbl_1_bss_7C95C;
-        void **pa = (*(GV_ECDFC_lbl_1_bss_7C914 *)&lbl_1_bss_7C914);
+        void **pa = (void **)lbl_1_bss_7C914;
         u8 *pe = (u8 *)&lbl_1_bss_7CB48[0];
-        void **pc = (*(void * (*)[13])&(*(GV_ECDFC_lbl_1_bss_7C914__fzgx_offset_14 *)&lbl_1_bss_7C928));
+        void **pc = lbl_1_bss_7C928;
         u32 i;
         for (i = 0; i < lbl_1_bss_7C8CE; i++) {
             if (*pd == 0) {
@@ -4516,6 +4472,7 @@ void fn_1_EF4F8(void) {
     s32 i;
     MainRelData *data;
     u32 *global;
+
     s32 zero;
     s32 status;
 
@@ -4533,7 +4490,7 @@ void fn_1_EF4F8(void) {
 
     fn_1_BC29C((u8 *)&lbl_1_bss_7ECB4);
     fn_1_B9C0C();
-    entries.value = (u32 *)&(*(fn_1_EF4F8_Obj_1_bss_7C584 *)&lbl_1_bss_7C584);
+    entries.value = (u32 *)lbl_1_bss_7C584;
     global = &(*(u32 *)&lbl_801A6410);
     i = 0;
     zero = 0;
@@ -4730,7 +4687,7 @@ void fn_1_EF5E0(void) {
         value = lbl_1_data_3E534;
         lbl_1_bss_7B1AC[0].init.unk_0 = value;
         lbl_1_bss_7B1AC[0].init.unk_1 = lbl_1_bss_7C860[0];
-        lbl_1_bss_7B1AC[0].init.unk_18 = (*(GV_EF5E0_lbl_1_bss_7C94C__fzgx_offset_54 *)&lbl_1_bss_7C9A0);
+        lbl_1_bss_7B1AC[0].init.unk_18 = lbl_1_bss_7C9A0;
         lbl_1_bss_7B1AC[0].init.unk_1C = *(Fn1EF5E0Words *)(record + 0x1D8);
         lbl_1_bss_7B1AC[0].init.unk_8 = 0x46;
         lbl_1_bss_7B1AC[0].init.unk_9 = 0x5A;
@@ -4789,28 +4746,28 @@ void fn_1_EF764(void) {
 
 
 void fn_1_EF768(void) {
-    u32 *p;
+    void **p;
     u32 i;
-    u32 v;
+    void *v;
     u32 h;
-    Obj_3B34 *o;
+    Obj_1_bss_7ECB4 *o;
 
     
     fn_1_EE530();
     h = (u32)fn_1_4630(lbl_801A6410, 0x3ea8, (const char *)"ghost.c", 0xf14);
-    (*(GV_EF768_lbl_1_bss_7B19C *)&lbl_1_bss_7B19C).unk_1c = h;
-    fn_80008BA8((void *)h, (*(GV_EF768_fzgx_obj_lbl_1_bss_7B1AC *)&lbl_1_bss_7B1AC).unk_2c, 0x28);
-    fn_80008BA8((void *)((*(GV_EF768_lbl_1_bss_7B19C *)&lbl_1_bss_7B19C).unk_1c + 0x28), (const void *)(*(GV_EF768_fzgx_obj_lbl_1_bss_7C584 *)&lbl_1_bss_7C584).unk_1404[0], 0x3e80);
-    o = &(*(GV_EF768_fzgx_obj_lbl_1_bss_7ECB4 *)&lbl_1_bss_7ECB4).unk_3b34;
-    o->unk_8 = (*(GV_EF768_lbl_1_bss_7B19C *)&lbl_1_bss_7B19C).unk_1c;
-    o->unk_c = 0x3ea8;
+    lbl_1_bss_7B19C = h;
+    fn_80008BA8((void *)h, &lbl_1_bss_7B1AC[0], 0x28);
+    fn_80008BA8((void *)(lbl_1_bss_7B19C + 0x28), lbl_1_bss_7C584[0], 0x3e80);
+    o = &lbl_1_bss_7ECB4;
+    o->unk_8 = lbl_1_bss_7B19C;
+    o->unk_C = 0x3ea8;
     o->unk_10 = 2;
     fn_1_C0510(o);
-    p = (*(GV_EF768_fzgx_obj_lbl_1_bss_7C584 *)&lbl_1_bss_7C584).unk_1404;
+    p = lbl_1_bss_7C584;
     for (i = 0; i < 0x7f; i++) {
         v = p[i];
         if (v != 0) {
-            fn_1_46B4(lbl_801A6410, (void *)v, (const char *)"ghost.c", 0xf28);
+            fn_1_46B4(lbl_801A6410, v, (const char *)"ghost.c", 0xf28);
             p[i] = 0;
         }
     }
@@ -5759,7 +5716,7 @@ void fn_1_F0508(void) {
     fn_80008BA8(((GhostHeader *)lbl_1_bss_7C834[idx]), src, 0x28);
     buf = ((void *)fn_1_4630(lbl_801A6410, 0x3E80, (const char *)((((char *)"ghost.c"))), 0x106E));
     fn_80008BA8(buf, src + 0x28, 0x3E80);
-    (*(GV_F0508_lbl_1_bss_7C94C__fzgx_offset_4 *)&lbl_1_bss_7C950)[idx] = ((GhostHeader *)lbl_1_bss_7C834[idx])->unk_0;
+    lbl_1_bss_7C950[idx] = ((GhostHeader *)lbl_1_bss_7C834[idx])->unk_0;
 
     if (lbl_1_bss_7C780[idx] != NULL) {
         fn_1_46B4( (u32)(void *)(lbl_801A6410), (void *)(lbl_1_bss_7C780[idx]), (const char *)((((char *)"ghost.c"))), 0x1078);
@@ -5872,7 +5829,7 @@ s32 fn_1_F0B5C(s32 i, V3 *out) {
         *out = def;
         return 0;
     }
-    (*(V3 (*)[14])&lbl_1_bss_7C8D8[0])[i] = *out;
+    lbl_1_bss_7C8D8[i] = *out;
     return 1;
 }
 
@@ -6221,7 +6178,7 @@ void fn_1_F143C(FnObject *obj, s32 index, const f32 *a, const f32 *b, void *arg5
     f32 t;
 
     obj->field_4 = -2;
-    entry = (u32 *)(*(GV_F1300_lbl_1_bss_7C914 *)&lbl_1_bss_7C914)[index];
+    entry = (u32 *)lbl_1_bss_7C914[index];
     if (entry != 0) {
         obj->field_6 = *((s8 *)entry + 0x328);
     }
@@ -6899,7 +6856,7 @@ u32 fn_1_F2338(s32 value, u32 target) {
 
     value = value;
     fn_1_12EF80(value, &group, &entry);
-    packed = (*(u32 (*)[30])&lbl_1_data_3E5B4)[(group - 1) * 6 + entry];
+    packed = lbl_1_data_3E5B4[(group - 1) * 6 + entry];
     minute = (packed >> 12) & 0xff;
     hour = (packed >> 20) & 0xff;
     minute += 0xa;
@@ -6940,7 +6897,7 @@ void fn_1_F23D8(void) {
 #endif
 
 
-#define ghostCameras (*(GV_F1D60_lbl_1_bss_7CA58__fzgx_offset_F0 *)&lbl_1_bss_7CB48)
+#define ghostCameras lbl_1_bss_7CB48
 
 #define ghostEntry ((GhostEntry_F23E8 *)lbl_1_bss_7C914[0])
 
