@@ -11,6 +11,8 @@ Rules (docs/CODING_RULES.md):
   P1  a TU block (`fzgx:begin`..`fzgx:end`) must reset every optimizer pragma it sets: a leaked
       setting steers every later block once the TU compiles as one unit
       (tools/consolidate/pragma_reset.py --apply FILE fixes it without changing any object)
+  H1  a generated data-import header (include/rel/<module>/data/*.h, include/dol/data/*.h) that
+      no source or header includes: its data unit was retired, so delete it
 A line may opt out with `// fzgx-allow: <rule> <reason>`.
 """
 
@@ -108,6 +110,25 @@ def lint_file(path: Path) -> List[Tuple[str, int, str]]:
         if re.search(r"\bvolatile\b", code) and not justified and "S2" not in allow:
             findings.append(("S2", i, "volatile without a justification comment"))
     return findings
+
+
+DATA_HEADER_GLOBS = ("include/rel/*/data/*.h", "include/dol/data/*.h")
+INCLUDE_RE = re.compile(r'^[ \t]*#[ \t]*include[ \t]+"([^"]+)"', re.M)
+
+
+def orphan_data_headers() -> List[Tuple[str, str, int, str]]:
+    """H1 findings: generated data headers nothing includes any more."""
+    headers = {h.relative_to(ROOT / "include").as_posix(): h
+               for g in DATA_HEADER_GLOBS for h in ROOT.glob(g)}
+    if not headers:
+        return []
+    included = set()
+    for top in ("src", "include"):
+        for f in (ROOT / top).rglob("*"):
+            if f.suffix in (".c", ".h", ".inc", ".cpp"):
+                included.update(INCLUDE_RE.findall(f.read_text(errors="replace")))
+    return [(_rel(path), "H1", 1, "data header nothing includes; delete it with its retired data unit")
+            for name, path in sorted(headers.items()) if name not in included]
 
 
 def lint_paths(paths: Iterable[Path]) -> List[Tuple[str, str, int, str]]:
