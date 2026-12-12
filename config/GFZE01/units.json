@@ -144,9 +144,15 @@
       "fn_3_BD30"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.5",
     "split_next_for": {
+      "GFZJ01": {
+        ".text": "fn_3_BD98",
+        ".rodata": "lbl_3_rodata_270",
+        ".data": "lbl_3_data_1958",
+        ".bss": "lbl_3_bss_7ED58"
+      },
       "GFZP01": {
         ".rodata": "lbl_3_rodata_270",
         ".data": "lbl_3_data_1958"
