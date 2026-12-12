@@ -1,6 +1,6 @@
 fn_8_0 = .text:0x00000000; // type:function size:0x4D8
 lbl_8_bss_0 = .bss:0x00000000; // type:object
-lbl_8_data_0 = .data:0x00000000; // type:object
+lbl_8_data_0 = .data:0x00000000; // type:object size:0x4 data:string
 lbl_8_rodata_0 = .rodata:0x00000000; // type:object
 lbl_8_bss_2 = .bss:0x00000002; // type:object
 lbl_8_bss_C = .bss:0x0000000C; // type:object data:byte
