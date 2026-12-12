@@ -5873,24 +5873,13 @@ void fn_10_7FC0(void) {
 
 /* fzgx:begin fn_10_804C */
 void fn_10_804C(void) {
-    u32 flags;
-    s32 ready;
-    u16 *buttons;  /* fzgx-allow: S2 controller flags are sampled independently for each test (as main) */
     s16 j;
     s16 i;
 
     if (lbl_10_bss_14 == -1) {
         fn_1_4C10();
     }
-    flags = lbl_1_bss_8B3A0.unk_140;
-    if ((flags & 0x80000000) != 0 && (flags & 0x40000000) == 0 && (lbl_1_bss_8B3A0.unk_94 & 8) == 0) {
-        ready = 1;
-    } else if (fn_1_4C10() != 0) {
-        ready = 1;
-    } else {
-        ready = 0;
-    }
-    if (ready != 0) {
+    if (is_busy()) {
         return;
     }
     if (lbl_10_bss_14 != -1) {
@@ -5900,21 +5889,20 @@ void fn_10_804C(void) {
     }
     for (i = 0; i < 4; i++) {
         if (lbl_1_bss_9C8[i].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.unk_98, (i + 1) & 31, 31, 31) &&
-            ((lbl_1_bss_9F8[lbl_1_bss_8B3A0.unk_9E].pressed.buttons >> 8) & 1)) {
+            PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_8B3A0.unk_9E].pressed.buttons, 8)) {
             fn_1_12F150(i, 2, 1);
         }
     }
-    buttons = &lbl_1_bss_9F8[0].pressed.buttons;
-    if ((*(u16 *)((u8 *)buttons + lbl_1_bss_8B3A0.unk_9E * 20) >> 8) & 1) {  /* fzgx-allow: S2 see buttons */
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_8B3A0.unk_9E].pressed.buttons, 8)) {
         fn_1_12F1E8(0);
     }
     for (j = 0; j < 4; j++) {
         if (lbl_1_bss_9C8[j].unk_a != -1 && PPC_RLWNM(lbl_1_bss_8B3A0.unk_98, (j + 1) & 31, 31, 31) &&
-            ((lbl_1_bss_9F8[lbl_1_bss_8B3A0.unk_9E].pressed.buttons >> 12) & 1)) {
+            PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_8B3A0.unk_9E].pressed.buttons, 12)) {
             fn_1_12F150(j, 2, 1);
         }
     }
-    if (((*(u16 *)((u8 *)buttons + lbl_1_bss_8B3A0.unk_9E * 20) >> 12) & 1) || fn_1_12F228() != 0) {  /* fzgx-allow: S2 see buttons */
+    if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_8B3A0.unk_9E].pressed.buttons, 12) || fn_1_12F228() != 0) {
         lbl_10_bss_14 = 24;
         fn_1_12F1E8(0);
         fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
