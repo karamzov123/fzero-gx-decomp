@@ -4131,3 +4131,23 @@ and `lbl_8_data_7E54` previously parked at the tail of `title.c`), and `.bss` (`
 
 Title data units: 10 -> 4 (code units 19 -> 5, pool maps 15 -> 2, primers 135 -> 11). USA-verified:
 16/16 hashes, `fzgx lint` 0 findings; Japan and PAL configure.
+
+### `title`: `title.c` absorbs `_prolog.c` and owns the remaining 4 data units (2026-12-12)
+
+Merged `src/rel/title/_prolog.c` (`fn_8_0`..`fn_8_784`, `.text 0x0..0x82C`, `.bss 0x228..0x238`) into
+`src/rel/title/title.c` (now 50 functions, `.text 0x0..0x5C54`, `GC/1.3.2`) owning `.rodata`
+`0x0..0x160`, `.data` `0x0..0x7E50`, and `.bss` `0x0..0x2A8`.
+
+- Retires all 4 remaining `title` data units (`lbl_8_bss_0.c`, `lbl_8_bss_20.c`, `lbl_8_bss_238.c`,
+  `lbl_8_rodata_0.c`), 77 `state/dataimports/GFZE01.json` records, 3 orphaned
+  `include/rel/title/data/*.h` headers (`lbl_8_data_318.h`, `lbl_8_rodata_48.h`, `lbl_8_rodata_368.h`),
+  both remaining pool maps (`_prolog.c`, `title.c`), and all 11 `.fzgxpool` primers.
+- Splits `title_intro_steps` and the 5 intro strings (`0x3D8..0x434`) out of `lbl_8_data_318` so
+  `fn_8_4D8` addresses them off `.data` directly; replaces `struct TitleState`/`TitleRodata` pointer
+  casts with direct `.bss` globals and float literals.
+- Five marked layout stubs (`title_layout_order`, `title_layout_rodata_mid1..4` in
+  `config/GFZE01/title/strip_allow.txt`) fix `.rodata 0x0..0xEC`, section-base order, and
+  `.bss 0x0..0x2A8`.
+
+Title data units: 4 -> 0 (code units 5 -> 4, pool maps 2 -> 0, primers 11 -> 0). USA-verified:
+16/16 hashes, `fzgx lint` 0 findings; Japan and PAL configure.
