@@ -15363,51 +15363,6 @@
   },
   {
     "module": "movie_module",
-    "source": "rel/movie_module/data/lbl_12_bss_4DB8.c",
-    "symbols": [
-      "lbl_12_bss_4DB8"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/data/lbl_12_bss_4DC0.c",
-    "symbols": [
-      "lbl_12_bss_4DC0"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/data/lbl_12_bss_4E00.c",
-    "symbols": [
-      "lbl_12_bss_4E00"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/data/lbl_12_bss_4E78.c",
-    "symbols": [
-      "lbl_12_bss_4E78",
-      "lbl_12_bss_527C"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "movie_module",
     "source": "rel/movie_module/mpv_umc.c",
     "symbols": [
       "fn_12_112D4",
@@ -15431,18 +15386,6 @@
       "-use_lmw_stmw",
       "on"
     ]
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/data/lbl_12_rodata_768.c",
-    "symbols": [
-      "lbl_12_rodata_890",
-      "lbl_12_rodata_8E4"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
   },
   {
     "module": "movie_module",
@@ -17778,28 +17721,6 @@
       "-fp_contract",
       "off"
     ]
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/data/lbl_12_bss_1B770.c",
-    "symbols": [
-      "lbl_12_bss_1B770"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "movie_module",
-    "source": "rel/movie_module/data/lbl_12_bss_1B778.c",
-    "symbols": [
-      "lbl_12_bss_1B778"
-    ],
-    "status": "matching",
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
   },
   {
     "module": "movie_module",

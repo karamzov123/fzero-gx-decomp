@@ -4032,3 +4032,29 @@ hashes, lint clean; Japan and PAL configure. Left: `lbl_80095EC0` (the boot pict
 `lbl_8012D9B8`, 18,600 bytes of AHX tables after `ahx_synthobj.c`'s data that interleave objects
 `ahx_bits.c`, `ahx_decode.c` and `ahx_synthobj.c` read (a data-only TU whose name is unknown); `.sbss`
 0x801A6D30, read by `avframe.c`/`avsystem.c` but between `gxutil.c` and `gxcache.c`, neither of which uses it.
+
+### `movie_module`: `mps_lib`, `uty_tmr`, `fn_12_6ECC` and `mpv_lib` own their data (2026-12-12)
+
+| TU | now owns | form |
+|---|---|---|
+| `mps_lib.c` | `.bss` 0x4DB0..0x4DC0 | `lbl_12_bss_4DB0 = 0`, `lbl_12_bss_4DB4 = 0`, `u32 lbl_12_bss_4DB8[2]` (the `.data` declspec on 4DB0 is gone) |
+| `uty_tmr.c` | `.bss` 0x1B770..0x1B780 | three objects: channel, init flag and the `s64` timer unit; `fn_12_33604` assigns them by name |
+| `fn_12_6ECC.c` | `.bss` 0x4DC0..0x4E40 | the two 64-byte scan tables, defined after the code |
+| `mpv_lib.c` | `.rodata` 0x890..0x928, `.bss` 0x4E78..0x52F0 | the `CRI MPV/GC Ver.1.852` banner, the default configuration record (`fn_12_CBC4`, magic 0x5A5A5A5A) and the work area `fn_12_D0B8` addresses off 0x4E78 |
+
+`.bss` order on GC/1.3.2: objects defined before the code take first-reference order, `= 0` scalars first
+in definition order (`= {0}` arrays go to `.data`); objects defined after the code take reverse definition
+order. `mps_lib.c` uses the first, `fn_12_6ECC.c` and `mpv_lib.c` the second (`mpv_lib.c`'s 0x404-byte
+work area is only read by `fn_12_D0B8`, which is not in the object). `uty_tmr.c`'s `fn_12_33604` writes
+the channel, flag and unit through one base register: MWCC's section base for a function that touches
+several objects defined before it, so the old `s32 *state` view of a 16-byte `lbl_12_bss_1B770` is
+gone. `lbl_12_bss_1B770` is 4 bytes in all three symbol files; `lbl_12_bss_1B774` is new.
+
+`fn_12_D0B8` (MPV initialization, `.text` 0xD0B8..0xD42C) is in `mpv_lib.c`'s TU but remains a
+standalone assembly unit (`dcbz_l`, `mfspr HID2`); it reaches the data by symbol, so the data moves
+without it. Eleven orphaned `include/rel/movie_module/data/` headers were removed. 6 data units retired
+(8 -> 2 in `movie_module`). USA-verified: 16/16 hashes, lint clean; Japan and PAL configure.
+
+Left: `.rodata` 0x2E10..0x2E78, the `CRI CFT/GC Ver.1.29` banner and the float pool shared by
+`cftyp422_ppc.c` and `fn_12_3D624.c`, with the paired-single units `fn_12_3CB74` and `fn_12_3D144`
+between them in `.text`. Owning it needs those two in the same object.

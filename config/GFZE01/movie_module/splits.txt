@@ -25,7 +25,8 @@ rel/movie_module/mpv_hdec.c:
 
 rel/movie_module/mpv_lib.c:
 	.text       start:0x0000CAB4 end:0x0000D0B8 align:4
-	.bss        start:0x00005280 end:0x000052F0 align:32
+	.rodata     start:0x00000890 end:0x00000928 align:8
+	.bss        start:0x00004E78 end:0x000052F0 align:8
 
 rel/movie_module/mpv_vlc.c:
 	.text       start:0x0000E0F4 end:0x000112D4 align:4
@@ -57,7 +58,7 @@ rel/movie_module/sfx_set.c:
 rel/movie_module/mps_lib.c:
 	.text       start:0x00006A90 end:0x00006FEC align:4
 	.rodata     start:0x00000668 end:0x000006A0 align:8
-	.bss        start:0x00004DB0 end:0x00004DB8 align:16
+	.bss        start:0x00004DB0 end:0x00004DC0 align:16
 
 rel/movie_module/mpvabdec.c:
 	.text       start:0x000126B0 end:0x0001EF80 align:4
@@ -95,6 +96,7 @@ rel/movie_module/muldiv.c:
 
 rel/movie_module/uty_tmr.c:
 	.text       start:0x000335A4 end:0x00033664 align:4
+	.bss        start:0x0001B770 end:0x0001B780 align:16
 
 rel/movie_module/sud_lib.c:
 	.text       start:0x000004D4 end:0x0000068C align:4
@@ -145,6 +147,7 @@ rel/movie_module/mpv_dec.c:
 rel/movie_module/fn_12_6ECC.c:
 	.text       start:0x00006FEC end:0x00007870 align:4
 	.rodata     start:0x000006A0 end:0x00000768 align:8
+	.bss        start:0x00004DC0 end:0x00004E40 align:32
 
 rel/movie_module/fn_12_3D624.c:
 	.text       start:0x0003D624 end:0x0003D730 align:4
@@ -155,29 +158,8 @@ rel/movie_module/mpv_cdec.c:
 	.text       start:0x00007870 end:0x00008AEC align:4
 	.bss        start:0x00004E40 end:0x00004E60 align:32
 
-rel/movie_module/data/lbl_12_bss_4DB8.c:
-	.bss        start:0x00004DB8 end:0x00004DC0 align:8
-
-rel/movie_module/data/lbl_12_bss_4DC0.c:
-	.bss        start:0x00004DC0 end:0x00004E00 align:32
-
-rel/movie_module/data/lbl_12_bss_4E00.c:
-	.bss        start:0x00004E00 end:0x00004E40 align:32
-
-rel/movie_module/data/lbl_12_bss_4E78.c:
-	.bss        start:0x00004E78 end:0x00005280 align:8
-
-rel/movie_module/data/lbl_12_rodata_768.c:
-	.rodata     start:0x00000890 end:0x00000928 align:8
-
 rel/movie_module/data/lbl_12_rodata_2E10.c:
 	.rodata     start:0x00002E10 end:0x00002E78 align:4
-
-rel/movie_module/data/lbl_12_bss_1B770.c:
-	.bss        start:0x0001B770 end:0x0001B778 align:16
-
-rel/movie_module/data/lbl_12_bss_1B778.c:
-	.bss        start:0x0001B778 end:0x0001B780 align:8
 
 rel/movie_module/sfx_lib.c:
 	.text       start:0x0000307C end:0x000034A8 align:4
