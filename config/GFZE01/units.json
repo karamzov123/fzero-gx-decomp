@@ -16843,6 +16843,13 @@
         ".data": "0x6703",
         ".rodata": "0x1F34"
       }
+    },
+    "extra_cflags": [
+      "-inline",
+      "on,noauto"
+    ],
+    "extra_cflags_for": {
+      "GFZJ01": []
     }
   },
   {
