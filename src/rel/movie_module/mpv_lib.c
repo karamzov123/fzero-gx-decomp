@@ -4,16 +4,15 @@
 #include "ppc_lc.h"
 #include "rel/movie_module/mpv_state.h"
 
-u32 lbl_12_bss_528C[25] __attribute__((aligned(4)));
-MovieSelection lbl_12_bss_5280 __attribute__((aligned(32)));
+struct fn_12_CCC4_lbl_12_bss_527C {
+    u32 unk_0;
+};
+
+extern struct fn_12_CCC4_lbl_12_bss_527C lbl_12_bss_527C;
 
 struct fn_12_CCC4_lbl_12_bss_528C {
     u8 pad_0[0x50];
     u32 unk_50;
-};
-
-struct fn_12_CCC4_lbl_12_bss_527C {
-    u32 unk_0;
 };
 
 struct fn_12_CCC4_lbl_12_bss_6900 {
@@ -39,7 +38,6 @@ typedef struct MovieObject {
 extern void fn_12_CBC4(void);
 extern s32 fn_12_A660(s32, s32);
 extern void fn_12_20178();
-extern struct fn_12_CCC4_lbl_12_bss_527C lbl_12_bss_527C;
 extern struct fn_12_CCC4_lbl_12_bss_6900 lbl_12_bss_6900;
 extern struct fn_12_CCC4_lbl_12_bss_6904 lbl_12_bss_6904;
 extern struct fn_12_CCC4_lbl_12_bss_6908 lbl_12_bss_6908;
@@ -58,6 +56,24 @@ extern void fn_12_5548(void *dst);
 extern u32 fn_12_CCC4(u32 arg0);
 extern int fn_12_2017C(void);
 extern void fn_12_20184(void);
+
+typedef struct MovieDefaultConfig {
+    u32 unk_0[8];
+    void (*callback)(void);
+    u32 unk_24[7];
+    u32 magic; /* 0x5A5A5A5A, checked by fn_12_D0B8 */
+} MovieDefaultConfig;
+
+const char lbl_12_rodata_890[] =
+    "\nCRI MPV/GC Ver.1.852 Build:May  9 2003 15:17:54\n\0"
+    "Append: MW2407 GC05Sep2002Patch3\n";
+
+const MovieDefaultConfig lbl_12_rodata_8E4 = {
+    { 0, 1, 1, 0, 0, 0, 1, 0x7FFFFFFF },
+    fn_12_CBC4,
+    { 0, 0, 0, 0, 0, 0, 0 },
+    0x5A5A5A5A,
+};
 
 /* --- rel/movie_module/fn_12_CAB4.c --- */
 
@@ -338,3 +354,9 @@ void fn_12_D038(void) {
         }
     }
 }
+
+/* MWCC lays out .bss objects defined after the code in reverse definition order. */
+u32 lbl_12_bss_528C[25];
+MovieSelection lbl_12_bss_5280;
+struct fn_12_CCC4_lbl_12_bss_527C lbl_12_bss_527C;
+u8 lbl_12_bss_4E78[0x404];

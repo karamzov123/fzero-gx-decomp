@@ -1,0 +1,7 @@
+{
+  "mk-deception": {"repo": "https://github.com/ShulkMaster/mk-deception", "license": "licenses/mk-deception.txt"},
+  "mkdd": {"repo": "https://github.com/doldecomp/mkdd", "license": "licenses/mkdd.txt"},
+  "pikmin": {"repo": "https://github.com/doldecomp/pikmin", "license": "licenses/pikmin.txt"},
+  "sms": {"repo": "https://github.com/doldecomp/sms", "license": "licenses/sms.txt"},
+  "tww": {"repo": "https://github.com/zeldaret/tww", "license": "licenses/tww.txt"}
+}

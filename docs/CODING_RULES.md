@@ -1,7 +1,7 @@
 # Coding rules
 
 These rules keep the tree shiftable and readable. `fzgx lint` enforces A1, A2, A3,
-S1, S2, P1; `fzgx submit` refuses a unit that fails lint. Follow the source-faithful
+S1, S2, P1, H1; `fzgx submit` refuses a unit that fails lint. Follow the source-faithful
 forms in [ASM_POLICY.md](ASM_POLICY.md) and [RECONSTRUCTION_STANDARDS.md](RECONSTRUCTION_STANDARDS.md).
 
 ## A. Shiftability (hard rules)
@@ -38,6 +38,9 @@ forms in [ASM_POLICY.md](ASM_POLICY.md) and [RECONSTRUCTION_STANDARDS.md](RECONS
   count as a pair). A setting left on steers every later block once the TU compiles as one unit;
   per-function units hide it. `tools/consolidate/pragma_reset.py --apply FILE` adds the resets and
   states a setting a later block of the same unit inherited, without changing any object. No opt-out.
+- **H1** A generated data-import header (`include/rel/<module>/data/*.h`, `include/dol/data/*.h`)
+  that nothing includes is deleted with the data unit it described. Checked on a full `fzgx lint`
+  (no paths given). No opt-out.
 - **S5** Reference adaptation from Dolphin SDK decomps is allowed; credit goes in
   `docs/RESOURCES.md` at file level.
 

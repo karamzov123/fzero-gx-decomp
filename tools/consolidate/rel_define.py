@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Define a one-unit REL TU's extern data in the TU itself (GFZE01).
 
-  rel_define.py MODULE TU SECTION LO HI [--apply]
+  rel_define.py MODULE TU SECTION LO HI [--apply | --apply-only]
 
 LO..HI is a run of complete data-import units, adjacent to the TU's own range of SECTION if it has one.
 Each object is defined with the type of the TU's `extern` (local or header) or of the import, initialized
@@ -9,6 +9,15 @@ objects with the import's initializer, trying definition order, `static` and the
 emission. The edit is kept only if the compiled code is unchanged (bytes and the address of every
 relocation), every object lies at its retail address and initialized bytes and relocations equal the
 import units'. Run the three-region gate afterwards.
+
+.bss layout on GC/1.3.2 (measured; docs/TU_COLLAPSE.md, movie_module batch): objects defined before the
+code take first-reference order, `= 0` scalars first in definition order (`= {0}` arrays go to .data);
+objects defined after the code take reverse definition order. The search tries both (`zero` and the
+`tail` style, which keeps the TU's `extern` lines so codegen still sees their declared sizes).
+
+--apply-only: the TU already defines the objects (written by hand); check that each lies at its
+retail offset in SECTION, then do only the bookkeeping (splits, units.json, import records, donor files).
+The split row keeps the `align:` of the range that now starts the TU's section (if START honours it).
 """
 import itertools, json, pathlib, re, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); sys.path.insert(0, 'tools')
@@ -86,6 +95,7 @@ def main():
         raise SystemExit(f'{tu}: {len(target)} units')
     target = target[0]
     rng = lambda s: {a: (int(b, 16), int(c, 16)) for a, b, c in re.findall(r'\t(\S+)\s+start:0x(\w+) end:0x(\w+)', re.search(rf'^{re.escape(s)}:\n((?:\t.*\n)*)', st, re.M)[1])}
+    aligns = lambda s: dict(re.findall(rf'\t(\S+)\s+start:0x\w+ end:0x\w+ align:(\d+)', re.search(rf'^{re.escape(s)}:\n((?:\t.*\n)*)', st, re.M)[1]))
     donors = [u for u in units if u['module'] == mod and u.get('data') and sec in rng(u['source']) and lo <= rng(u['source'])[sec][0] < hi]
     donors.sort(key=lambda u: rng(u['source'])[sec][0])
     cur = lo
@@ -105,6 +115,18 @@ def main():
     mv, cf = nu[key]; pool = target.get('pool', {})
     path = pathlib.Path('src', tu); text = path.read_text()
     base0 = compile_text(text, mv, cf)
+    first = target['source'] if old and old[0] == start else donors[0]['source']
+    align = aligns(first).get(sec)
+    if not align or start % int(align):
+        align = '8' if start % 8 == 0 else '4'
+    if '--apply-only' in sys.argv:
+        got = {n: (s, v) for n, s, v, z, b in base0['defs']}
+        names = [n for u in donors for n in u['symbols']]
+        bad = [(n, got.get(n), hex(syms[n][1] - start)) for n in names if got.get(n) != (sec, syms[n][1] - start)]
+        if bad:
+            print(f'FAIL {tu} {sec} {lo:X}-{hi:X}: layout {bad[:3]}'); return 1
+        print(f'OK   {tu} {sec} {lo:X}-{hi:X}: {len(names)} objects already defined at their offsets')
+        return bookkeeping(mod, target, sec, start, end, align, donors, names, pool, st, splits, units, imports)
     bases = {s: own[s][0] if s in own else None for s in ('.rodata', '.data', '.bss')}
     before = code(base0, syms, pool, bases)
     # import definitions, includes, expected bytes
@@ -165,11 +187,12 @@ def main():
     begin = text.find('/* fzgx:begin')
     reason, won = None, None
     prefixes = ['', 'static '] if sec == '.bss' else ['']
+    zeros = [False, True] if sec == '.bss' else [False]
     names = [o['name'] for o in objs]
-    for style, pre, pick in itertools.product(['place', 'group', 'reverse'], prefixes, itertools.product(*[range(len(p[2])) for p in per])):
+    for style, zero, pre, pick in itertools.product(['place', 'group', 'reverse', 'tail'], zeros, prefixes, itertools.product(*[range(len(p[2])) for p in per])):
         new, defs = text, []
         for (o, lines, opts, hd), k in zip(per, pick):
-            init = f' = {o["init"]}' if o['init'] is not None else ''
+            init = f' = {o["init"]}' if o['init'] is not None else ' = 0' if zero and '[' not in opts[k] else ''
             al = f' __attribute__((aligned({o["align"]})))' if o['align'] > 4 and syms[o['name']][1] % 8 == 0 and sec == '.bss' and False else ''
             defs.append((pre if not hd else '') + opts[k] + al + init + ';\n')
         used = ' '.join(o['init'] or '' for o in objs)
@@ -192,6 +215,14 @@ def main():
             new = new[:first] + ''.join(t + '\n' for t in tmpl) + fwd + new[first:]
         elif style == 'place':
             continue
+        elif style == 'tail':
+            if pre or any(o['init'] for o in objs):
+                continue
+            b = new.find('/* fzgx:begin')
+            if b < 0:
+                m = re.search(r'^(?:static |asm )?\w[\w \*]*\([^;{]*\)\s*\{', new, re.M); b = m.start()
+            new = new[:b] + ''.join(t + '\n' for t in tmpl) + fwd + new[b:]
+            new = new.rstrip('\n') + '\n\n/* MWCC lays out .bss objects defined after the code in reverse definition order. */\n' + ''.join(defs[::-1])
         else:
             for o, lines, opts, hd in per:
                 for l in lines:
@@ -235,13 +266,18 @@ def main():
                 i1 = old[0] - start; ob = base0['sections'].get(sec, b'')
                 if blob[i1:i1 + len(ob)] != ob:
                     reason = reason or 'own bytes moved'; continue
-        won = (style, pre, defs); break
+        won = (style + (' zero' if zero else ''), pre, defs); break
     if not won:
         print(f'FAIL {tu} {sec} {lo:X}-{hi:X}: {reason}'); return 1
     print(f'OK   {tu} {sec} {lo:X}-{hi:X} {len(objs)} objects {won[0]} {won[1]}| ' + ' '.join(x.split('=')[0].strip()[:60] for x in won[2][:4]))
     if '--apply' not in sys.argv:
         return 0
     path.write_text(new)
+    return bookkeeping(mod, target, sec, start, end, align, donors, names, pool, st, splits, units, imports)
+
+
+def bookkeeping(mod, target, sec, start, end, align, donors, names, pool, st, splits, units, imports):
+    """Retire the donor data units into TARGET's SECTION range start..end."""
     gone = {u['source'] for u in donors}
     for u in donors:
         pathlib.Path('src', u['source']).unlink()
@@ -252,7 +288,7 @@ def main():
     if left: target['pool'] = left
     else: target.pop('pool', None)
     m = re.search(rf'^{re.escape(target["source"])}:\n((?:\t.*\n)*)', st, re.M)
-    rows = [l for l in m[1].splitlines(True) if l.split()[0] != sec] + [f'\t{sec:<11} start:0x{start:08X} end:0x{end:08X} align:{8 if start % 8 == 0 else 4}\n']
+    rows = [l for l in m[1].splitlines(True) if l.split()[0] != sec] + [f'\t{sec:<11} start:0x{start:08X} end:0x{end:08X} align:{align}\n']
     rows.sort(key=lambda l: ORDER.index(l.split()[0]))
     st = st[:m.start(1)] + ''.join(rows) + st[m.end(1):]
     pathlib.Path(splits).write_text(st.rstrip('\n') + '\n')
