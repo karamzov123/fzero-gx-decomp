@@ -72,14 +72,21 @@ typedef struct AdxBasicDecoderExt {
     s16 default_pan[2];
 } AdxBasicDecoderExt;
 
-s32 lbl_8017A288;
-void *lbl_8017A28C;
-void *lbl_8017A290;
-s16 lbl_8017A294;
-s16 lbl_8017A296;
-s16 lbl_8017A298;
+/* Zero-initialized as in CRI's adx_bsc.c (MK Deception decomp, CC0): MWCC places these six first in .bss, in
+ * definition order. */
+s32 lbl_8017A288 = 0;
+void *lbl_8017A28C = 0;
+void *lbl_8017A290 = 0;
+s16 lbl_8017A294 = 0;
+s16 lbl_8017A296 = 0;
+s16 lbl_8017A298 = 0;
 
-const char lbl_800900A0[] = "\nSKG/GC Ver.0.63 Build:May  9 2003 17:11:05\n";
+/* SKG_GetVersion and ADXB_GetSignature are CRI's (MK Deception decomp, CC0); nothing calls them, so the link strips
+ * them and their strings stay in .rodata at the place their definitions give them. */
+static const char *SKG_GetVersion(void) {
+    return "\nSKG/GC Ver.0.63 Build:May  9 2003 17:11:05\n";
+}
+
 const s16 lbl_800900D0[1024] = {
     0x401B, 0x4021, 0x4025, 0x402B, 0x4031, 0x403F, 0x4043, 0x4045,
     0x405D, 0x4061, 0x4067, 0x406D, 0x4087, 0x4091, 0x40A3, 0x40A9,
@@ -210,10 +217,6 @@ const s16 lbl_800900D0[1024] = {
     0x6779, 0x6781, 0x6785, 0x6791, 0x67AB, 0x67BD, 0x67C1, 0x67CD,
     0x67DF, 0x67E5, 0x6803, 0x6809, 0x6811, 0x6817, 0x682D, 0x6839
 };
-const char lbl_800908D0[] = "%08X";
-const char lbl_800908D8[] = "E1060101 ADXB_DecodeHeaderAdx: ";
-const char lbl_800908F8[] = "can't play AHX data by this handle";
-const char lbl_8009091C[] = "CRI-MW";
 
 AdxBasicDecoderExt lbl_8017A29C[16];
 
@@ -262,29 +265,7 @@ extern int ADX_DecodeInfoExLoop(s8 *input, s32 length, s32 *insert_samples, s16 
                                 s32 *end_sample, s32 *end_offset);
 extern s32 fn_8004683C(s8 *input, s32 length, s32 *ainf_length, u8 *ainf, s16 *volume, s16 *pan);
 
-/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) orders .bss: under
- * GC/1.3.2 .bss follows TU-wide first reference, and the retail order is not the order of the code in this file.
- * Without it 6 .bss objects move and 9 .text words differ. Honest form: the code that first referenced them
- * (absent from the TU, presumably linker-stripped).
- */
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s; // fzgx-allow: S2 BSS primer ordering
-    s = *(u8 *)&lbl_8017A288;
-    s = *(u8 *)&lbl_8017A28C;
-    s = *(u8 *)&lbl_8017A290;
-    s = *(u8 *)&lbl_8017A294;
-    s = *(u8 *)&lbl_8017A296;
-    s = *(u8 *)&lbl_8017A298;
-    s = *(u8 *)lbl_8017A29C;
-    s = *lbl_800900A0;
-    s = *(u8 *)lbl_800900D0;
-    s = *lbl_800908D0;
-    s = *lbl_800908D8;
-    s = *lbl_800908F8;
-    s = *lbl_8009091C;
-}
-#pragma section code_type ".text"
+
 
 void fn_80044EF8(AdxBasicDecoder *base);
 s32 fn_800456A0(AdxBasicDecoderExt *decoder, s8 *input, s32 length);
@@ -619,14 +600,14 @@ static inline void adxb_InitKeyGenerator(void) {
     lbl_8017A288++;
 }
 
-static inline s32 adxb_MakeEncryptionKey(s32 sample_count, s16 *state, s16 *multiplier, s16 *increment) {
+static s32 adxb_MakeEncryptionKey(s32 sample_count, s16 *state, s16 *multiplier, s16 *increment) {
     char key_text[16];
     s16 key;
     s16 state_key;
     s16 multiplier_key;
     s32 i;
 
-    sprintf(key_text, lbl_800908D0, sample_count);
+    sprintf(key_text, "%08X", sample_count);
     if (lbl_8017A288 == 0) {
         adxb_InitKeyGenerator();
     }
@@ -653,8 +634,8 @@ static inline s32 adxb_MakeEncryptionKey(s32 sample_count, s16 *state, s16 *mult
     return 0;
 }
 
-static inline s32 adxb_get_key(AdxBasicDecoderExt *decoder, u8 version, u8 revision, s32 sample_count,
-                               s16 *state, s16 *multiplier, s16 *increment) {
+static s32 adxb_get_key(AdxBasicDecoderExt *decoder, u8 version, u8 revision, s32 sample_count,
+                        s16 *state, s16 *multiplier, s16 *increment) {
     if (version < 4) {
         *state = 0;
         *multiplier = 0;
@@ -699,7 +680,7 @@ s32 fn_800456A0(AdxBasicDecoderExt *decoder, s8 *input, s32 length) {
     }
     if (base->encoding > 4) {
         if (decoder->ahx_decoder == 0) {
-            fn_80047464(lbl_800908D8, lbl_800908F8);
+            fn_80047464("E1060101 ADXB_DecodeHeaderAdx: ", "can't play AHX data by this handle");
             return -1;
         }
         base->bits_per_sample = 8;
@@ -748,6 +729,10 @@ s32 fn_800456A0(AdxBasicDecoderExt *decoder, s8 *input, s32 length) {
     base->decode.pcm_distance = base->pcm_distance;
     base->current_write_position = 0;
     return data_length;
+}
+
+static const char *ADXB_GetSignature(void) {
+    return "CRI-MW";
 }
 
 void fn_80045D3C(AdxBasicDecoderExt *decoder) {
