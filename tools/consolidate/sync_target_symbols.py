@@ -126,14 +126,16 @@ def matching_versions(src, name=None):
 
 
 def referenced(name, own):
-    """Source files other than the unit's own that use `name` (a bare `extern` declaration is not a use)."""
+    """Source files other than the unit's own that use `name` (a bare `extern` declaration or a
+    comment is not a use)."""
     out = subprocess.run(['git', 'grep', '-n', '-w', '-F', name, '--', 'src', 'include', 'asm'],
                          capture_output=True, text=True).stdout.splitlines()
     decl = re.compile(rf'^\s*extern\b[^;()]*\b{re.escape(name)}\b[^;()]*;\s*$')
     users = set()
     for l in out:
         path, _, text = l.split(':', 2)
-        if path not in own and path not in region_only_sources() and not decl.match(text):
+        if (path not in own and path not in region_only_sources() and not decl.match(text)
+                and not text.lstrip().startswith(('//', '/*', '*'))):
             users.add(path)
     return sorted(users)
 
