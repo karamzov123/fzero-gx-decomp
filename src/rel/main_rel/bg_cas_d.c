@@ -254,9 +254,6 @@ extern void fn_1_101BC4(u32 arg0);
 extern void *fn_80071484(u32 arg0);
 extern void * fn_80070F44();
 extern void GXInvalidateTexAll(void);
-extern u8 lbl_1_data_3F0C0__fzgx_offset_0[];
-extern u8 lbl_1_data_3F0DC__fzgx_offset_0[];
-extern u8 lbl_1_data_3F0F8__fzgx_offset_0[];
 extern CasVec lbl_1_rodata_77F8;
 extern CasVec lbl_1_rodata_7804;
 extern CasMtx *fn_80077B14(CasObj *);
@@ -305,26 +302,18 @@ typedef struct {
     s16 unk_1B1E4;
 } Obj_1_FE644_Ext;
 
-typedef union {
-    u32 unk_0;
-    struct {
-        u8 unk_0;
-        u8 unk_1;
-        u8 unk_2;
-    } unk_4;
-} Obj_1_FE644_Pack;
-
 typedef struct {
-    Obj_1_FE644_Pack unk_0;
-    u32 unk_4;
-} Obj_1_FE644_Out;
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} Obj_1_FE644_Color;
 
 void fn_1_FE644(void) {
     Obj_1_FE644_Ext *ext;
-    u32 *fzgx_value;
     Obj_1_data_2A7E0_At3C *obj;
-    Obj_1_FE644_Out out;
-    struct { f32 value; } f;
+    Obj_1_FE644_Color out;
+    f32 fade;
 
     obj = lbl_1_data_2A7E0.unk_3C;
     ext = (Obj_1_FE644_Ext *)obj;
@@ -333,20 +322,22 @@ void fn_1_FE644(void) {
         fn_1_FFE7C(obj);
     }
     fn_1_FED34(obj);
-    f.value = 0.0f;
+    fade = 0.0f;
     if (ext->unk_1B1E4 < 0x1E78) {
         ext->unk_1B1E4++;
     }
     if (ext->unk_1B1E4 > 0x4B0) {
-        f.value = BG_CAS_CLAMP(0.0f, 1.0f, (s16)(ext->unk_1B1E4 - 0x4B0) / 6600.0f);
+        fade = BG_CAS_CLAMP(0.0f, 1.0f, (s16)(ext->unk_1B1E4 - 0x4B0) / 6600.0f);
     }
-    { Obj_1_FE644_Pack zero = {0}; out.unk_0 = zero; }
-    out.unk_0.unk_4.unk_0 = (110.0f * f.value);
-    out.unk_0.unk_4.unk_1 = (60.0f * f.value);
-    out.unk_0.unk_4.unk_2 = (15.0f * f.value);
-    fzgx_value = &out.unk_4;
-    *fzgx_value = out.unk_0.unk_0;
-    fn_1_9A7A8( (u32 *)(void *)(&out.unk_4));
+    {
+        Obj_1_FE644_Color color = {0, 0, 0, 0};
+
+        color.r = (110.0f * fade);
+        color.g = (60.0f * fade);
+        color.b = (15.0f * fade);
+        out = color;
+    }
+    fn_1_9A7A8((u32 *)&out);
 }
 
 // fn_1_FE780: Empty return
@@ -776,10 +767,6 @@ struct fn_1_FD3A8_lbl_1_rodata_7600 {
     f32 unk_4C;
 };
 
-struct fn_1_FD3A8_lbl_801A6D00 {
-    u32 unk_0;
-};
-
 typedef struct Sig_GXInitTexObj__GXTexObj {
     u32 dummy[8];
 } Sig_GXInitTexObj_GXTexObj;
@@ -1164,18 +1151,6 @@ struct fn_1_FFE7C_lbl_1_rodata_76A8 {
     f32 unk_11C;
     f32 unk_120;
 };
-struct fn_1_FFE7C_lbl_801A6D00 {
-    u32 unk_0;
-};
-#define lbl_801A6D00 (*(struct fn_1_FFE7C_lbl_801A6D00 *)&lbl_801A6D00)
-#define lbl_801A66CC (*(u32 *)&lbl_801A66CC)
-/* Shared constant-pool zero and its alignment word. */
-
-#pragma force_active on
-#pragma force_active reset
-
-/* Prime the shared compiler literal pool used by neighbouring routines. */
-
 static inline f32 fn_1_FFE7C_clamp(f32 value, f32 minimum, f32 maximum) {
     if (value < minimum) return minimum;
     if (value > maximum) return maximum;
@@ -1218,7 +1193,7 @@ void fn_1_FFE7C(void *arg0) {
     f32 v71;
     u32 v80;
     f32 v81;
-    struct { f32 a[3]; } loc_20;
+    fn_1_9CCE8_Vec3 loc_20;
     fn_1_9CCE8_Vec3 loc_14;
     u32 loc_8[3];
     /* frame */
@@ -1229,11 +1204,11 @@ void fn_1_FFE7C(void *arg0) {
 
     lbl_8006DBAC((Vec3 *)lbl_801A66CC);
     fn_8006E294((fn_1_9CCE8_Vec3 *)&loc_14);
-    lbl_8006DBAC((Vec3 *)(lbl_801A6D00.unk_0 + 48));
-    fn_8006E294((fn_1_9CCE8_Vec3 *)&loc_20);
-    v0 = loc_20.a[0];
-    v2 = loc_20.a[1];
-    v1 = loc_20.a[2];
+    lbl_8006DBAC((Vec3 *)((u8 *)lbl_801A6D00 + 0x30));
+    fn_8006E294(&loc_20);
+    v0 = loc_20.x;
+    v2 = loc_20.y;
+    v1 = loc_20.z;
     v0 -= loc_14.x;
     v2 -= loc_14.y;
     v1 -= loc_14.z;
@@ -1361,8 +1336,6 @@ active:
     return;
 }
 
-#undef lbl_801A6D00
-#undef lbl_801A66CC
 
 #ifndef GAME_MAIN_REL_BURNER_TYPES_H
 #define GAME_MAIN_REL_BURNER_TYPES_H
