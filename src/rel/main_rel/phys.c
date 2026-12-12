@@ -495,8 +495,6 @@ typedef struct {
     void *p38;
 } DDModels;
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 24 disassembly lines (bg_for/fn_1_DCBF4.c) */
-#pragma opt_propagation off
 void fn_1_DD4DC(PhysObj *obj) {
     DDMtx matrix;
     s16 angle1[3];
@@ -508,15 +506,7 @@ void fn_1_DD4DC(PhysObj *obj) {
     if (obj->unk_8 > 100) return;
     lbl_8006D784(&matrix);
     lbl_8006DBAC(&obj->unk_C4);
-    {
-        f32 z, y, x;
-        x = mathutilData->mtxA[0][3];
-        y = mathutilData->mtxA[1][3];
-        z = mathutilData->mtxA[2][3];
-        matrix.m[0][3] = x;
-        matrix.m[1][3] = y;
-        matrix.m[2][3] = z;
-    }
+    mathutil_mtxA_load_translate(&mathutilData->mtxA[0][0], &matrix.m[0][3], &matrix.m[1][3], &matrix.m[2][3]);
     lbl_8006DFE8(&matrix);
     magnitude = obj->unk_50;
     if (!phys_dir_tiny(magnitude)) {
@@ -558,15 +548,7 @@ void fn_1_DD4DC(PhysObj *obj) {
     fn_1_DCFA4((u32)obj);
     lbl_8006D784(&matrix);
     lbl_8006DBAC(&obj->unk_C4);
-    {
-        f32 z, y, x;
-        x = mathutilData->mtxA[0][3];
-        y = mathutilData->mtxA[1][3];
-        z = mathutilData->mtxA[2][3];
-        matrix.m[0][3] = x;
-        matrix.m[1][3] = y;
-        matrix.m[2][3] = z;
-    }
+    mathutil_mtxA_load_translate(&mathutilData->mtxA[0][0], &matrix.m[0][3], &matrix.m[1][3], &matrix.m[2][3]);
     lbl_8006DFE8(&matrix);
     fn_1_56298(0.0f, 1.0f, 0.0f, 0.0f);
     {
@@ -610,7 +592,6 @@ void fn_1_DD4DC(PhysObj *obj) {
     fn_80072558();
     fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p28);
 }
-#pragma opt_propagation reset
 
 /* fzgx-tu: fn_1_DD890 */
 /* begin game/vec3.h (deltawave784/fzgx, CC0) */
