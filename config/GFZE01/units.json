@@ -496,7 +496,7 @@
       "fn_3_17854"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
@@ -12869,7 +12869,7 @@
       "fn_1_D31E0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "pool": {
       "...bss.0": "lbl_1_bss_7ACD8"
@@ -19404,7 +19404,7 @@
       "fn_1_A983C"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2"
   },
   {
