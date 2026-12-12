@@ -4886,8 +4886,6 @@ void fn_3_26A34(s16 x, s16 y, s16 z) {
 
 #pragma opt_propagation off
 
-#pragma opt_common_subs off
-
 void fn_3_273F4(void) {
 f32 h;
 f32 w;
@@ -5033,8 +5031,6 @@ fn_1_4F734(&pkt);
 fn_3_1C278(lbl_3_bss_20.machine, lbl_3_bss_20.parts[0].id, lbl_3_bss_20.parts[1].id,
 lbl_3_bss_20.parts[2].id, 0, 1.0f);
 }
-
-#pragma opt_common_subs reset
 
 #pragma opt_propagation reset
 
