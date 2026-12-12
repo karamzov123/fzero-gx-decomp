@@ -2338,6 +2338,7 @@ fn_1_17098 = .text:0x0001703C; // type:function size:0x888
 fn_1_17920 = .text:0x000178C4; // type:function size:0x17C
 fn_1_17A9C = .text:0x00017A40; // type:function size:0xC0
 fn_1_17B5C = .text:0x00017B00; // type:function size:0x110
+fn_1_17C6C = .text:0x00017C10; // type:function size:0x28
 fn_1_17D5C = .text:0x00017C38; // type:function size:0x270
 fn_1_17FCC = .text:0x00017EA8; // type:function size:0x128
 fn_1_180F4 = .text:0x00017FD0; // type:function size:0xD8
