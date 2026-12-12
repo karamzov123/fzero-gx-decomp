@@ -125,8 +125,7 @@ typedef struct ADXStream {
     u8 pad_46[6];
     char *filename;
     void *directory;
-    /* volatile: retail reloads this field from memory (lwz) after storing it */
-    volatile s32 position;
+    s32 position;
 } ADXStream;
 
 extern void fn_80047464(char *message, char *filename);
