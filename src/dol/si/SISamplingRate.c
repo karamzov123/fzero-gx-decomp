@@ -4,7 +4,6 @@
 #include <dolphin/types.h>
 #include "sdk_addresses.h"
 #include "dolphin/hw_regs.h"
-#pragma dont_inline on
 
 typedef struct XY {
     u16 line;

@@ -6536,8 +6536,6 @@ static inline void fn_3_2C73C_lerp(fn_3_2C73C_Vec *a, fn_3_2C73C_Vec *b,
 
 #pragma opt_lifetimes off
 
-#pragma opt_propagation off
-
 void fn_3_2C73C(u32 arg0, fn_3_2C73C_Obj **ctx, fn_3_2C73C_Vec *a, fn_3_2C73C_Vec *b,
                 const fn_3_2C73C_Src *src, f32 value, f32 max) {
     fn_3_2C73C_Obj *obj;
@@ -6565,8 +6563,6 @@ void fn_3_2C73C(u32 arg0, fn_3_2C73C_Obj **ctx, fn_3_2C73C_Vec *a, fn_3_2C73C_Ve
     }
     ((fn_3_2C73C_F_fn_1_8D1EC)fn_1_8D1EC)(&lbl_3_bss_241E0, (u32 (*)(void *))fn_3_2C290, ctx);
 }
-
-#pragma opt_propagation reset
 
 #pragma opt_lifetimes reset
 

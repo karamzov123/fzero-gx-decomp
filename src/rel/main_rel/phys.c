@@ -3827,9 +3827,8 @@ static inline void fn_1_E3C38_bounce(PhysObj *obj, Vec3 *v, Vec3 *c, f32 len, f3
     fn_80008BA8(&obj->unk_2C, c, 12);
 }
 
-/* the second pass's per-object step; inlined below a raised size limit, as retail inlines it (its scale
+/* the second pass's per-object step; inlined (under the TU's inline size limit), as retail inlines it (its scale
  * factors expand after the respawn scale, which gives retail's saved-FPR order) */
-#pragma inline_max_size(2000)
 static inline void fn_1_E3C38_move(PhysObj *obj) {
     f32 len;
     f32 dot;
@@ -4782,7 +4781,6 @@ static inline void E5CC4_floor_dist(PhysObj *e, Vec3 *n, f32 *dist) {
     E5CC4_plane_dist(&e->unk_54, (Vec3 *)&lbl_1_data_3E184, n, dist);
 }
 
-#pragma inline_max_size(2000)
 static inline void E5CC4_land(PhysObj *e, Vec3 *up, Vec3 *push) {
     f32 lim;
     f32 dot;
@@ -4815,7 +4813,6 @@ static inline void E5CC4_land(PhysObj *e, Vec3 *up, Vec3 *push) {
     }
 }
 
-#pragma inline_max_size(2000)
 static inline void E5CC4_move(PhysObj *e) {
     f32 len;
     f32 dot;
