@@ -14,6 +14,7 @@ char lbl_1_data_41928[] __attribute__((aligned(8))) = "NULL\n";
 char lbl_1_data_41930[] __attribute__((aligned(8))) = "%dP \x83\x4A\x83\x89\x81\x5B[%d]\n";
 
 /* fzgx:begin fn_1_13198C */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 typedef struct {
     f32 x;
     f32 y;
