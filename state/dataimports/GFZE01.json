@@ -7622,37 +7622,6 @@
     "unit_size": 32,
     "unit_start": 2149213440
   },
-  "main:lbl_801A6510": {
-    "address": 2149213456,
-    "align": 16,
-    "declarations": [
-      {
-        "declaration": "volatile u32 lbl_801A6510",
-        "path": "src/dol/DummyLen.c"
-      },
-      {
-        "declaration": "unsigned long int lbl_801A6510",
-        "path": "src/dol/__CARDUnlock.c"
-      }
-    ],
-    "definition": "u32 lbl_801A6510[2]",
-    "method": "typed-data",
-    "module": "main",
-    "references": [
-      "DummyLen",
-      "__CARDUnlock"
-    ],
-    "relocations": [],
-    "section": ".sdata",
-    "section_size": 32,
-    "sha256": "cbbc48750debb8535093b3deaf88ac7f4cff87425576a58de2bac754acdb4616",
-    "size": 8,
-    "source": "dol/data/lbl_801A6500.c",
-    "symbol": "lbl_801A6510",
-    "unit_align": 16,
-    "unit_size": 32,
-    "unit_start": 2149213440
-  },
   "main:lbl_801A6518": {
     "address": 2149213464,
     "align": 8,

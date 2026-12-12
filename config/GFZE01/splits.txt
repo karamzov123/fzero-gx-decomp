@@ -427,6 +427,7 @@ dol/axart/axart3d.c:
 dol/dsp/dsp.c:
 	.text       start:0x80028CC0 end:0x80028F50 align:4
 	.data       start:0x8012A848 end:0x8012A8C8 align:8
+	.sdata      start:0x801A6500 end:0x801A6508 align:8
 	.sbss       start:0x801A6BA0 end:0x801A6BA8 align:8
 
 dol/card/CARDBlock.c:
@@ -672,6 +673,7 @@ dol/card/CARDDelete.c:
 dol/card/CARDUnlock.c:
 	.text       start:0x8002ABC0 end:0x8002BE20 align:4
 	.data       start:0x8012AA60 end:0x8012ABC0 align:8
+	.sdata      start:0x801A6510 end:0x801A6518 align:8
 
 dol/WriteCallback_CARDDir.c:
 	.text       start:0x8002C4C4 end:0x8002C720 align:4
@@ -753,6 +755,7 @@ dol/card/CARDBios.c:
 	.text       start:0x80029828 end:0x8002ABC0 align:4
 	.data       start:0x8012AA08 end:0x8012AA60 align:8
 	.bss        start:0x80177960 end:0x80177BA0 align:8
+	.sdata      start:0x801A6508 end:0x801A6510 align:8
 	.sbss       start:0x801A6BC0 end:0x801A6BC8 align:4
 
 dol/ClampStick.c:
@@ -1128,8 +1131,9 @@ dol/ax/AXCL.c:
 	.bss        start:0x8015FF00 end:0x80160500 align:8
 	.sbss       start:0x801A6AF8 end:0x801A6B10 align:8
 
-dol/CARDGetSerialNo.c:
+dol/card/CARDNet.c:
 	.text       start:0x80030690 end:0x800307CC align:4
+	.sdata      start:0x801A6518 end:0x801A6520 align:8
 
 dol/si/SISamplingRate.c:
 	.text       start:0x800132D4 end:0x800133DC align:4
@@ -1364,9 +1368,6 @@ dol/data/lbl_801A64D0.c:
 
 dol/data/lbl_801A64E0.c:
 	.sdata      start:0x801A64E0 end:0x801A64F0 align:16
-
-dol/data/lbl_801A6500.c:
-	.sdata      start:0x801A6500 end:0x801A6520 align:16
 
 dol/data/lbl_801A6580.c:
 	.sdata      start:0x801A6580 end:0x801A6590 align:8
