@@ -6,6 +6,7 @@
 #include "game/vec3.h"
 #include "psvec.h"
 #include "mathutil_mtxA_translate_col.h"
+#include "mathutil_mtxA_translate_y.h"
 #include "mathutil_vec_dot_prod.h"
 #include "psvec_set_xyz.h"
 #include "mathutil_vec_distance_sq.h"
@@ -7031,24 +7032,6 @@ static inline void fn_1_1B2A4_axis_y(Vec3 *out, f32 scale)
     out->z = z;
 }
 
-static inline void fn_1_1B2A4_raise(f32 lift)
-{
-    f32 x, y, z;
-    x = LC[1];
-    y = LC[5];
-    z = LC[9];
-    x = x * lift + LC[3];
-    y = y * lift + LC[7];
-    z = z * lift + LC[11];
-    LC[3] = x;
-    LC[7] = y;
-    LC[11] = z;
-}
-
-/* retail's in-place fmadds translate in the rail blocks (x = x * lift + LC[3] in one register) needs opt_lifetimes off */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_lifetimes off
 
 void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, Ctx *ctx, void *arg6, s32 id, f32 arg8)
 {
@@ -7260,7 +7243,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
         y1 = p1.y;
         lift = child->unk_40 != NULL ? child->unk_40->unk_8 : seg->unk_30;
         lift *= scale->y;
-        fn_1_1B2A4_raise(lift);
+        mathutil_mtxA_translate_y(lift);
         p0.y -= lift;
         p1.y -= lift;
         if (-0.5f >= p0.x) rail &= 0x7FFFFFFF;
@@ -7277,7 +7260,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
         SegChild *child = seg->unk_4;
         lift2 = child->unk_40 != NULL ? child->unk_40[child->unk_1C - 1].unk_8 : seg->unk_30;
         lift2 *= scale->y;
-        fn_1_1B2A4_raise(lift2);
+        mathutil_mtxA_translate_y(lift2);
         p0.y -= lift2;
         p1.y -= lift2;
         if (0.5f <= p0.x) rail &= ~0x40000000;
@@ -7309,7 +7292,6 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
     }
 }
 
-#pragma opt_lifetimes reset
 #undef GAME_VEC3_H
 #undef LC
 /* fzgx:end fn_1_1B2A4 */
@@ -7324,38 +7306,6 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
 static inline int fn_1_1C0D0_finite(f32 x)
 {
     return (*(u32 *)&x & 0x7F800000) != 0x7F800000;
-}
-
-/* mtxA translated along its x or y axis */
-
-static inline void fn_1_1C0D0_translate_x(f32 offset)
-{
-    f32 x, y, z;
-
-    x = MTXA[0][0];
-    y = MTXA[1][0];
-    z = MTXA[2][0];
-    x = x * offset + MTXA[0][3];
-    y = y * offset + MTXA[1][3];
-    z = z * offset + MTXA[2][3];
-    MTXA[0][3] = x;
-    MTXA[1][3] = y;
-    MTXA[2][3] = z;
-}
-
-static inline void fn_1_1C0D0_translate_y(f32 offset)
-{
-    f32 x, y, z;
-
-    x = MTXA[0][1];
-    y = MTXA[1][1];
-    z = MTXA[2][1];
-    x = x * offset + MTXA[0][3];
-    y = y * offset + MTXA[1][3];
-    z = z * offset + MTXA[2][3];
-    MTXA[0][3] = x;
-    MTXA[1][3] = y;
-    MTXA[2][3] = z;
 }
 
 /* both points in the current frame, x divided by scale[0] */
@@ -7498,11 +7448,6 @@ static inline f32 fn_1_1C0D0_last(fn_1_1C0D0_Wall *wall)
     }
     return wall->unk_30;
 }
-
-/* retail keeps each mtxA column load and its fmadds result in one register (f4/f3/f2) */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_lifetimes off
 
 /* WARNING: compiler-diff device, not original code: the eight __rlwinm(hit, ...) bit tests. Retail
  * extracts the bit at every site; `(hit >> 29) & 1` or `hit & 0x20000000` matches at any one site alone, but two or
@@ -7743,14 +7688,14 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         }
         lbl_8006DAEC();
         dy = t * scale[1];
-        fn_1_1C0D0_translate_y(dy);
+        mathutil_mtxA_translate_y(dy);
         dx0 = -0.5f * scale[0];
-        fn_1_1C0D0_translate_x(dx0);
+        mathutil_mtxA_translate_x(dx0);
         if (angle_left != 0) {
             mathutil_mtxA_rotate_z(angle_left);
         }
         dx1 = 0.5f * scale[0];
-        fn_1_1C0D0_translate_x(dx1);
+        mathutil_mtxA_translate_x(dx1);
         fn_1_1C0D0_project(a, b, &pa, &pb, scale);
         if (-0.5f >= pa.x) {
             mask &= ~0x80000000;
@@ -7772,14 +7717,14 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         }
         lbl_8006DAEC();
         dy = t * scale[1];
-        fn_1_1C0D0_translate_y(dy);
+        mathutil_mtxA_translate_y(dy);
         dx0 = 0.5f * scale[0];
-        fn_1_1C0D0_translate_x(dx0);
+        mathutil_mtxA_translate_x(dx0);
         if (angle_right != 0) {
             mathutil_mtxA_rotate_z(angle_right);
         }
         dx1 = -0.5f * scale[0];
-        fn_1_1C0D0_translate_x(dx1);
+        mathutil_mtxA_translate_x(dx1);
         fn_1_1C0D0_project(a, b, &pa, &pb, scale);
         if (0.5f <= pa.x) {
             mask &= ~0x40000000;
@@ -7806,7 +7751,6 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
     }
 }
 
-#pragma opt_lifetimes reset
 #undef MTXA
 /* fzgx:end fn_1_1C0D0 */
 
@@ -8462,38 +8406,6 @@ static inline int fn_1_1EBD4_finite(f32 x)
     return (bits.u & 0x7F800000) != 0x7F800000;
 }
 
-static inline void fn_1_1EBD4_translate_x(f32 scale)
-{
-    f32 x, y, z;
-    f32 *axis;
-    f32 *pos;
-    /* retail holds the matrix base in its own saved register across loop 1 */
-    axis = pos = LC;
-    x = axis[0];
-    y = axis[4];
-    z = axis[8];
-    x = x * scale + pos[3];
-    y = y * scale + pos[7];
-    z = z * scale + pos[11];
-    pos[3] = x;
-    pos[7] = y;
-    pos[11] = z;
-}
-
-static inline void fn_1_1EBD4_translate_y(f32 scale)
-{
-    f32 x, y, z;
-    x = LC[1];
-    y = LC[5];
-    z = LC[9];
-    x = x * scale + LC[3];
-    y = y * scale + LC[7];
-    z = z * scale + LC[11];
-    LC[3] = x;
-    LC[7] = y;
-    LC[11] = z;
-}
-
 static inline void fn_1_1EBD4_axis_y(Vec3 *out, f32 scale)
 {
     f32 x, y, z;
@@ -8577,11 +8489,6 @@ static inline void fn_1_1EBD4_slip(ColiWork *g)
     }
 }
 
-/* retail translates the locked-cache matrix in place (fmadds into the loaded register) */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_lifetimes off
-
 void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx *ctx, void *arg6, int id, f32 arg8)
 {
     Vec3 a;
@@ -8645,7 +8552,7 @@ void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx
         found = 0;
         lbl_8006DAEC();
         off = radius * (side == 0 ? 0.5f : -0.5f);
-        fn_1_1EBD4_translate_x(off);
+        mathutil_mtxA_translate_x(off);
         fn_8006E250((void *)arg0, (void *)&a);
         a.x /= width;
         a.y /= width;
@@ -8724,9 +8631,9 @@ void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx
         lbl_8006DAEC();
         if (side2 == 3) mathutil_mtxA_rotate_z(COLI_DEG_TO_S16(180.0f));
         if (seg->unk_0 & 1) {
-            fn_1_1EBD4_translate_y(up);
+            mathutil_mtxA_translate_y(up);
         } else {
-            fn_1_1EBD4_translate_y(down);
+            mathutil_mtxA_translate_y(down);
         }
         fn_8006E250((void *)arg0, (void *)&a);
         a.x /= radius;
@@ -8803,7 +8710,6 @@ void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx
     }
 }
 
-#pragma opt_lifetimes reset
 #undef GAME_VEC3_H
 #undef LC
 /* fzgx:end fn_1_1EBD4 */
@@ -9076,24 +8982,7 @@ f32 fn_1_20258(Fn_1_20258 *self, f32 *out_ratio) {
 
 #define MTXA ((f32(*)[4])LC_BASE)
 
-/* mtxA translation along its y axis */
 
-static inline void fn_1_203E4_translate_y(f32 (*mtx)[4], f32 d) {
-    f32 x, y, z;
-    x = ((0)[mtx])[1];
-    y = ((1)[mtx])[1];
-    z = ((2)[mtx])[1];
-    x = x * d + mtx[0][3];
-    y = y * d + mtx[1][3];
-    z = z * d + mtx[2][3];
-    mtx[0][3] = x;
-    mtx[1][3] = y;
-    mtx[2][3] = z;
-}
-
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_lifetimes off
 
 void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f32 dir) {
     f32 distance;
@@ -9118,7 +9007,7 @@ void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f
     } else if (flags & 0x1800000) {
         lbl_8006E15C(1.0f, dir, 1.0f);
         mathutil_mtxA_rotate_z(32768.0 * (2.0 * pos * obj->unk_6C));
-        fn_1_203E4_translate_y(mtx = MTXA, 0.5 * -obj->unk_68);
+        mathutil_mtxA_translate_y(0.5 * -obj->unk_68);
         if (noOut == 0 && (obj->unk_7C & 1)) {
             mathutil_mtxA_rotate_z_s_c(0.0f, -1.0f);
         }
@@ -9141,7 +9030,7 @@ void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f
                 pos = (pos - (f32)(sign * half)) / (poolHalf - (f64)(2.0 * half));
                 mathutil_mtxA_translate_x(poolHalf * (sign * obj->unk_3C));
                 mathutil_mtxA_rotate_z(32768.0f * pos);
-                fn_1_203E4_translate_y(mtx = MTXA, 0.5 * -obj->unk_40);
+                mathutil_mtxA_translate_y(0.5 * -obj->unk_40);
             }
         }
         if (noOut == 0 && (obj->unk_7C & 1)) {
@@ -9157,7 +9046,6 @@ void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f
     }
 }
 
-#pragma opt_lifetimes reset
 
 #undef GAME_VEC3_H
 #undef MTXA
