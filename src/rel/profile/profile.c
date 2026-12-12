@@ -3153,24 +3153,20 @@ struct fn_16_18CC_lbl_16_bss_220_elem {
 #include "rel/profile/data/task_managers.h"
 
 #include "rel/main_rel/task_manager.h"
-extern void fn_1_8F494(Sig_fn_1_8F494_Fn1_8F494_Object *);
+extern void fn_1_8F494(void *);
 extern s32 fn_1_12CB04(s16);
 extern void fn_1_48140(int);
 extern void fn_1_80F1C(s32, void *);
 
 void fn_16_18CC(void) {
-    struct fn_16_18CC_Entry *p;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; plain s32 i gives 16 diff lines (callee-saved order), no declaration order of i/idx matches (72 tried) */
+    /* WARNING: compiler-diff device, not original code: one-field carrier; with plain s32 i, idx and the carried ent, callee-saved order differs (3 words) */
     struct { s32 value; } i;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; plain s16 idx gives 18 diff lines (callee-saved order) */
+    /* WARNING: compiler-diff device, not original code: one-field carrier; same: i, idx and ent must be numbered together */
     struct { s16 value; } idx;
-    struct fn_16_18CC_lbl_16_bss_220_elem *e;
-    /* one-member carriers: a constant address in a plain pointer is rematerialised */
-    /* WARNING: compiler-diff device, not original code: one-field carrier; a plain pointer rematerialises the constant address (1995 diff lines) */
+    /* WARNING: compiler-diff device, not original code: one-field carrier; a plain ent pointer gives `addi r0; mr` instead of retail's direct addi (98.8%) */
     struct { struct fn_16_18CC_Entry *value; } ent;
     s32 *handles;
-    /* WARNING: compiler-diff device, not original code: carrier; passing &p->obj directly gives 40 diff lines (callee-saved order) */
-    Sig_fn_1_8F494_Fn1_8F494_Object * lab_t0;
+    struct fn_16_18CC_lbl_16_bss_220_elem *e;
 
     if (lbl_16_data_82B00 != -1) {
         fn_1_435C(lbl_16_bss_150);
@@ -3178,11 +3174,9 @@ void fn_16_18CC(void) {
         lbl_16_data_82B00 = -1;
     }
     i.value = 0;
-    p = (struct fn_16_18CC_Entry *)&lbl_1_bss_8B614;
-    idx.value = p->unk_C;
-    if (p->unk_58 == 4) {
-        lab_t0 = &p->obj;
-        fn_1_8F494(lab_t0);
+    idx.value = lbl_1_bss_8B614.unk_C;
+    if (lbl_1_bss_8B614.busy == 4) {
+        fn_1_8F494(&lbl_1_bss_8B614.subs[0].car);
         if (lbl_16_data_82B04 != -1) {
             fn_1_435C(lbl_16_bss_14C);
             fn_1_426C(lbl_16_data_82B04);
@@ -3200,10 +3194,10 @@ void fn_16_18CC(void) {
             ent.value++;
             handles++;
         }
-        p->unk_58 = 0;
+        lbl_1_bss_8B614.busy = 0;
     }
-    fn_1_48140(lbl_16_data_82B54[p->unk_C]);
-    e = &((struct fn_16_18CC_lbl_16_bss_220_elem *)lbl_16_bss_220)[p->unk_C];
+    fn_1_48140(lbl_16_data_82B54[lbl_1_bss_8B614.unk_C]);
+    e = &((struct fn_16_18CC_lbl_16_bss_220_elem *)lbl_16_bss_220)[lbl_1_bss_8B614.unk_C];
     fn_1_80F1C((s16)e->unk_324, e);
 }
 /* fzgx:end fn_16_18CC */
