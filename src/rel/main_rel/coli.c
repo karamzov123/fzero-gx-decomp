@@ -6,6 +6,7 @@
 #include "game/vec3.h"
 #include "psvec.h"
 #include "psvec_sub_vec3.h"
+#include "mathutil_mtxA_get_translate_vec.h"
 #include "mathutil_mtxA_translate_col.h"
 #include "mathutil_mtxA_translate_y.h"
 #include "mathutil_vec_dot_prod.h"
@@ -5995,13 +5996,9 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
 
 /* fzgx:begin fn_1_18784 */
 #include "mathutil_lc.h"
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
-
 void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
 {
     ColiProbe *p;
-    ColiProbe *q;
     u32 mask;
     fn_1_18784_Cfg *cf;
     f64 tmp___fabs;
@@ -6012,12 +6009,7 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
     f32 sm;
     f32 px;
 
-    if ((arg0 & 0x800000) != 0) {
-        q = &lbl_801A66CC->state.probes[lbl_801A66CC->state.total];
-    } else {
-        q = NULL;
-    }
-    p = q;
+    p = (arg0 & 0x800000) ? &lbl_801A66CC->state.probes[lbl_801A66CC->state.total] : NULL;
     mask = a->f00 & 0x07E00C01;
     lbl_801A66CC->state.unk_1C8 |= mask;
     if ((a->f00 & 0x4000000) != 0) {
@@ -6035,12 +6027,10 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
     if ((a->f00 & 0x600000) == 0) {
         fn_1_18214((void *)a, (void *)b, (void *)c, d);
         if (p != 0) {
-            f32 *mtx;
             lbl_8006DB74((void *)p);
-            /* Locked cache: the current matrix at 0xE0000000 is not a data symbol. */
-            mtx = &mathutilData->mtxA[0][0];
             p->pos = *b;
-            psvec_set(&p->v0.x, mtx[11], mtx[7], mtx[3]);
+            /* Locked cache: the current matrix at 0xE0000000 is not a data symbol. */
+            mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &p->v0);
             p->e.x = -lbl_801A6D00[2];
             p->e.y = -lbl_801A6D00[6];
             p->e.z = -lbl_801A6D00[10];
@@ -6092,7 +6082,6 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
     }
 }
 
-#pragma opt_propagation reset
 /* fzgx:end fn_1_18784 */
 
 /* fzgx:begin fn_1_18B40 */
