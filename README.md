@@ -257,6 +257,14 @@ When the build succeeds, `ninja` links all 16 executables and checks their SHA-1
 16 files OK
 ```
 
+### 5. Enable the lint hook (contributors)
+
+```sh
+git config core.hooksPath tools/hooks
+```
+
+Every commit then runs `uv run tools/fzgx.py lint`, the same check CI runs on every push and pull request.
+
 ---
 
 ## Matching & Interactive Diffing
@@ -277,6 +285,12 @@ The repository includes a unified decompilation assistant CLI at `tools/fzgx.py`
 ```sh
 # View overall honest authored code progress
 uv run tools/fzgx.py honest
+
+# Recompilation-scope counters per module (data units, pool maps, primers, noprologue, devices)
+uv run tools/fzgx.py scope --list
+
+# Retail disassembly of one function from the active split (module:name for REL-local names)
+uv run tools/fzgx.py asm fn_12_33604
 
 # Find unmatched functions under a specific size
 uv run tools/fzgx.py inventory --module main_rel --status unmatched --max-size 256

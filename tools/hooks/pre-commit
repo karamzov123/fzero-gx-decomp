@@ -1,0 +1,10 @@
+#!/bin/sh
+# fzgx lint before every commit (about 2 s). Enable once per clone:
+#   git config core.hooksPath tools/hooks
+# The build and hash gate stay with `ninja` / tools/consolidate/gate.sh: too slow for a hook.
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+out=$(uv run tools/fzgx.py lint 2>&1) && exit 0
+printf '%s\n' "$out" | tail -20
+echo "pre-commit: fzgx lint failed" >&2
+exit 1

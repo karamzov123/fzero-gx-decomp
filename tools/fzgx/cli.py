@@ -402,6 +402,27 @@ def cmd_shapecensus(a, p):
     return shapecensus.main(argv)
 
 
+def cmd_scope(a, p):
+    """Recompilation-scope counters per module; see tools/fzgx/scope.py."""
+    from . import scope
+    report = scope.measure(a.module)
+    _print(report if a.json else scope.summary(report, a.list), a.json)
+    return 0
+
+
+def cmd_asm(a, p):
+    """Retail disassembly of one function from the active split."""
+    from . import asmview
+    found = asmview.function_asm(a.symbol, a.version)
+    if found is None:
+        print(f"{a.symbol}: not in any active split unit of {a.version} (run ninja first?)")
+        return 1
+    path, text = found
+    print(f"# {path}")
+    print(text)
+    return 0
+
+
 def cmd_snapshot(a, p):
     _print(api.snapshot(p), a.json); return 0
 
@@ -774,6 +795,14 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--words", action="store_true",
                    help="rank by differing word count instead of diff rows")
     s.add_argument("--top", type=int, default=20, help="how many to show in --words mode")
+    s = sub.add_parser("scope", help="per-module recompilation-scope counters (units, data units, pool maps, primers, noprologue, devices); quote these in docs and PRs")
+    s.set_defaults(fn=cmd_scope)
+    s.add_argument("--module", help="one module (main is the DOL)")
+    s.add_argument("--list", action="store_true", help="also list each module's remaining data units")
+    s.add_argument("--json", action="store_true")
+    s = sub.add_parser("asm", help="retail disassembly of one function from the active split (module:name for REL-local names)")
+    s.set_defaults(fn=cmd_asm)
+    s.add_argument("symbol"); s.add_argument("--version", default="GFZE01")
     s = sub.add_parser("snapshot", help="write state/ledger.json"); s.set_defaults(fn=cmd_snapshot)
     s = sub.add_parser("restore", help="load state/ledger.json into the local ledger"); s.set_defaults(fn=cmd_restore)
     s = sub.add_parser("lint", help="shiftability/style lint"); s.set_defaults(fn=cmd_lint); s.add_argument("paths", nargs="*")

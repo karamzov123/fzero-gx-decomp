@@ -66,7 +66,8 @@ distributing assets or binaries, changing retail behaviour, or completing other 
    named SDK interfaces and headers; replace punning with typed pointers.
 5. **Devices, natural C and naming** (R6, R7) continue alongside, using the measured tools.
 
-Every step keeps the 16-target hash gate, lint and the region builds green.
+Every step keeps the 16-target hash gate, lint and the region builds green. Current counters:
+`uv run tools/fzgx.py scope`; open items and blockers: [BACKLOG.md](BACKLOG.md).
 
 ## Reference input: F-Zero AX
 

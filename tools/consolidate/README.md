@@ -27,7 +27,7 @@ Run from the repository root; dry-run first.
 | `tu_define.py UNIT SECTION LO HI [--literals] [--apply]` | define a TU's extern data in the TU (or spell its literal pool) and hand the range to `tu_own_data.py` |
 | `data_strings.py MODULE [--apply]` | merge contiguous REL `.data` import units and restore their string literals |
 | `adopt_pool.py [--apply]` | one-unit TUs keep the private pool/strings/.bss that equal retail; import units and bindings go |
-| `rel_define.py MODULE TU SECTION LO HI [--apply]` | define a one-unit REL TU's extern data in the TU |
+| `rel_define.py MODULE TU SECTION LO HI [--apply \| --apply-only]` | define a one-unit REL TU's extern data in the TU (tries `= 0` scalars and definitions after the code for `.bss` order); `--apply-only` retires the import units into hand-written definitions after checking their offsets |
 | `sync_symbols.py [--apply] [--rename-map OUT.json] UNIT:SECTION...` | symbol table extents and names follow the objects a TU defines; `--rename-map` collects dtk names the TU's objects replace, for `fzgx rename --map` + `rename_regions.py` |
 | `data_split.py dol/data/U.c SYM... [--apply]` | splits a data-import unit at object boundaries (a unit is aligned to its most aligned object, so a trimmed unit can need splitting first) |
 | `rename_regions.py MAP.json` | after `fzgx rename --map`: restores units.json order and versions and renames in the region symbol files and TU maps |
