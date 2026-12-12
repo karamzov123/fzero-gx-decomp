@@ -10539,7 +10539,7 @@ void fn_10_2324C(void) {
 }
 /* fzgx:end fn_10_2324C */
 
-#if VERSION == VERSION_PAL
+#if VERSION != VERSION_USA
 /* Ownership gap, not original layout: these three objects belong to name_entry.c. That unit has no GFZP01 build
    yet (its code and alphabets differ), and the section split cannot leave the 8 bytes between sel_b's and
    record's .bss unowned, so this unit's GFZP01 .bss runs on to them. Move them into name_entry.c when it builds

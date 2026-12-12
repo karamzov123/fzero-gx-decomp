@@ -16832,15 +16832,16 @@
       "fn_10_266AC"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
     "split_next_for": {
       "GFZP01": {
         ".data": "0x6FA7"
+      },
+      "GFZJ01": {
+        ".text": "0x2680C",
+        ".data": "0x6703",
+        ".rodata": "0x1F34"
       }
     }
   },
@@ -17106,7 +17107,8 @@
       },
       "GFZJ01": {
         ".data": "lbl_10_data_68E0",
-        ".rodata": "lbl_10_rodata_1548"
+        ".rodata": "lbl_10_rodata_1548",
+        ".bss": "0x55CE0"
       }
     }
   },
