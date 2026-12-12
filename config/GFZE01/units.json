@@ -7347,12 +7347,17 @@
       "fn_1_1300"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-inline",
       "on,noauto"
-    ]
+    ],
+    "split_next_for": {
+      "GFZP01": {
+        ".data": "lbl_1_data_2A40"
+      }
+    }
   },
   {
     "module": "main_rel",
