@@ -7525,7 +7525,6 @@
       "fn_1_5104"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
     "mw_version": "GC/2.5",
     "extra_cflags": []
   },

@@ -1346,71 +1346,6 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/_prolog_b/fn_1_4404.c",
-    "symbols": [
-      "fn_1_4404"
-    ],
-    "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
-    "tu": "rel/main_rel/_prolog_b_regional.c",
-    "matching_for": [
-      "GFZJ01",
-      "GFZP01"
-    ],
-    "regional_split": [
-      "\t.text       start:0x00004404 end:0x00004438 align:4"
-    ]
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/_prolog_b/fn_1_4438.c",
-    "symbols": [
-      "fn_1_4438"
-    ],
-    "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
-    "tu": "rel/main_rel/_prolog_b_regional.c",
-    "matching_for": [
-      "GFZJ01",
-      "GFZP01"
-    ],
-    "regional_split": [
-      "\t.text       start:0x00004438 end:0x0000446C align:4"
-    ]
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/_prolog_b/fn_1_446C.c",
-    "symbols": [
-      "fn_1_446C",
-      "fn_1_44A4",
-      "fn_1_44B4"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
-    "tu": "rel/main_rel/_prolog_b_regional.c",
-    "matching_for": [
-      "GFZJ01",
-      "GFZP01"
-    ],
-    "regional_split": [
-      "\t.text       start:0x0000446C end:0x0000451C align:4"
-    ]
-  },
-  {
-    "module": "main_rel",
     "source": "rel/main_rel/sel_static_disp/fn_1_1332FC.c",
     "symbols": [
       "fn_1_1332FC",
@@ -2782,53 +2717,6 @@
     ],
     "regional_split": [
       "\t.text       start:0x0001B130 end:0x0001B4BC align:4"
-    ]
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/_prolog_b/fn_1_451C.c",
-    "symbols": [
-      "fn_1_451C"
-    ],
-    "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
-    "tu": "rel/main_rel/_prolog_b_regional.c",
-    "matching_for": [
-      "GFZJ01",
-      "GFZP01"
-    ],
-    "regional_split": [
-      "\t.text       start:0x0000451C end:0x000045D0 align:4"
-    ]
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/_prolog_b/fn_1_45D0.c",
-    "symbols": [
-      "fn_1_45D0",
-      "fn_1_4630",
-      "fn_1_46B4",
-      "fn_1_4730",
-      "fn_1_48B0",
-      "fn_1_48E8"
-    ],
-    "status": "matching",
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
-    "collapsed": true,
-    "tu": "rel/main_rel/_prolog_b_regional.c",
-    "matching_for": [
-      "GFZJ01",
-      "GFZP01"
-    ],
-    "regional_split": [
-      "\t.text       start:0x000045D0 end:0x00004928 align:4"
     ]
   },
   {
