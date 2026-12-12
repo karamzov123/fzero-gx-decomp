@@ -4111,3 +4111,23 @@ The other runs fail: `.rodata` runs between direct TUs are literal pools whose o
 reproduce (camera, game, ptclput, face, enemy_ctrl_d, rep_memcard, ranking_c); most `.data` runs hold objects
 the TU's header types do not match ("definitions do not match the units"); the remaining `.bss` runs need typed
 definitions of `Obj_*` views or sit next to TUs that are still split into block units.
+
+### `title`: `operation.c` builds whole and owns its data (2026-12-12)
+
+`src/rel/title/operation.c` collapses all 15 `rel/title/operation/fn_8_*.c` units plus the 9
+operation prologue functions (`fn_8_5C54`..`fn_8_67B0`) moved from `src/rel/title/title.c` into one
+whole `GC/1.3.2` `-fp_contract off` translation unit (52 functions, `.text` `0x5C54..0xCF58`). It
+owns its entire `.rodata` (`0x160..0x368`), `.data` (`0x7E50..0xA0C0`, including `lbl_8_data_7E50`
+and `lbl_8_data_7E54` previously parked at the tail of `title.c`), and `.bss` (`0x2A8..0x540`).
+
+- Retires 6 `title` data units (`lbl_8_bss_2A8`, `lbl_8_bss_2B0`, `lbl_8_bss_2B8`, `lbl_8_bss_2C0`,
+  `lbl_8_bss_3D0`, `lbl_8_data_8050`), trims `lbl_8_rodata_0.c` to `0x0..0x160`, retires 175
+  `state/dataimports/GFZE01.json` records, 50 orphaned `include/rel/title/data/*.h` headers, 13 pool
+  maps and 124 `.fzgxpool` primers.
+- One marked layout stub (`op_layout_rodata_page` in `config/GFZE01/title/strip_allow.txt`, fixing
+  the `.rodata` `0x160..0x18F` first-use order where `0.1f` is unread by any retail function).
+- Japan/PAL regional units (`fn_8_8C48`, `fn_8_8C80`, `fn_8_BAEC`, `fn_8_BC04`) are preserved in
+  `src/rel/title/operation_regional.c` via `config/GFZE01/regional_fragments.json`.
+
+Title data units: 10 -> 4 (code units 19 -> 5, pool maps 15 -> 2, primers 135 -> 11). USA-verified:
+16/16 hashes, `fzgx lint` 0 findings; Japan and PAL configure.

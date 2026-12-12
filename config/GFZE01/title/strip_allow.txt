@@ -3,3 +3,6 @@
 name_entry_glyph_size        # name_entry.c, inlined four times in fn_8_DD64
 name_entry_set_default_name  # name_entry.c, inlined in fn_8_FC5C
 name_entry_add_letter        # name_entry.c, inlined in fn_8_FC5C (two times)
+# Layout stub of operation.c (marked compiler-diff device): code is stripped, its literals
+# fix the retail .rodata 0x160..0x18F first-use order.
+op_layout_rodata_page        # operation.c, .rodata 0x160..0x18F literal order

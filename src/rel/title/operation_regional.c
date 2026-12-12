@@ -519,3 +519,175 @@ void fn_8_6C50(void) {
     }
 }
 /* fzgx:end fn_8_6C50 */
+
+/* fzgx:begin fn_8_8C48 noprologue */
+#include "types.h"
+
+struct fn_8_8C48_lbl_8_bss_2A8 {
+    u8 pad_0[0x124];
+    u32 unk_124;
+    u8 pad_128[0x4];
+    u32 unk_12C;
+    u32 unk_130;
+    u32 unk_134;
+    u32 unk_138;
+};
+
+extern struct fn_8_8C48_lbl_8_bss_2A8 lbl_8_bss_2A8;
+extern u32 lbl_1_bss_26C60;
+extern void fn_8_5FD4(void);
+
+void fn_8_8C48(void) {
+    struct fn_8_8C48_lbl_8_bss_2A8 *p_lbl_8_bss_2A8;
+    p_lbl_8_bss_2A8 = (struct fn_8_8C48_lbl_8_bss_2A8 *)&lbl_8_bss_2A8;
+    lbl_1_bss_26C60 = (u32)fn_8_5FD4;
+    p_lbl_8_bss_2A8->unk_12C = 0;
+    p_lbl_8_bss_2A8->unk_124 = 0;
+    p_lbl_8_bss_2A8->unk_130 = 0;
+    p_lbl_8_bss_2A8->unk_134 = -1;
+    p_lbl_8_bss_2A8->unk_138 = 0;
+}
+/* fzgx:end fn_8_8C48 */
+
+/* fzgx:begin fn_8_8C80 */
+struct fn_8_8C80_ctx {
+    u8 pad_0[0x13c];
+    u32 unk_13C[9];
+    u32 unk_160[9];
+    u32 unk_184[9];
+    u32 unk_1A8[9];
+    u32 unk_1CC[9][4];
+};
+
+struct fn_8_8C80_lbl_801A6410 {
+    u32 unk_0;
+};
+
+
+
+
+
+
+extern void fn_1_469BC(void);
+extern u32 fn_1_46EE8(void);
+extern void fn_1_46B4(u32, u32, const void *, s32);
+
+void fn_8_8C80(void) {
+    u8 *base;
+    u32 *v0;
+    u32 *v1;
+    u32 *v2;
+    u32 *v3;
+    u32 (*v4)[4];
+    s32 v5;
+    s32 v6;
+    u32 v7;
+
+    base = (u8 *)&(*(struct fn_8_8C80_ctx *)&lbl_8_bss_2A8);
+    fn_1_469BC();
+    fn_1_46EE8();
+    v0 = (u32 *)(base + 0x13c);
+    v1 = (u32 *)(base + 0x160);
+    v2 = (u32 *)(base + 0x184);
+    v3 = (u32 *)(base + 0x1a8);
+    v4 = (u32 (*)[4])(base + 0x1cc);
+    for (v5 = 0; v5 < 9; v5++) {
+        if (v0[0] != 0) {
+            fn_1_46B4((*(struct fn_8_8C80_lbl_801A6410 *)&lbl_801A6410).unk_0, v0[0], (const char *)&(*(u8 (*)[])&lbl_8_data_8AD4), 1975);
+            v0[0] = 0;
+        }
+        if (v1[0] != 0) {
+            fn_1_46B4((*(struct fn_8_8C80_lbl_801A6410 *)&lbl_801A6410).unk_0, v1[0], (const char *)&(*(u8 (*)[])&lbl_8_data_8AD4), 1979);
+            v1[0] = 0;
+        }
+        if (v2[0] != 0) {
+            fn_1_46B4((*(struct fn_8_8C80_lbl_801A6410 *)&lbl_801A6410).unk_0, v2[0], (const char *)&(*(u8 (*)[])&lbl_8_data_8AD4), 1983);
+            v2[0] = 0;
+        }
+        if (v3[0] != 0) {
+            fn_1_46B4((*(struct fn_8_8C80_lbl_801A6410 *)&lbl_801A6410).unk_0, v3[0], (const char *)&(*(u8 (*)[])&lbl_8_data_8AD4), 1987);
+            v3[0] = 0;
+        }
+        v7 = 0;
+        for (v6 = 0; v6 < 4; v6++) {
+            if (v4[0][v6] != 0) {
+                fn_1_46B4((*(struct fn_8_8C80_lbl_801A6410 *)&lbl_801A6410).unk_0, v4[0][v6], (const char *)&(*(u8 (*)[])&lbl_8_data_8AD4), 1992);
+                v4[0][v6] = v7;
+            }
+        }
+        v0++;
+        v1++;
+        v2++;
+        v3++;
+        v4++;
+    }
+}
+/* fzgx:end fn_8_8C80 */
+
+/* fzgx:begin fn_8_BAEC noprologue */
+#include "ppc_intrinsics.h"
+#include "types.h"
+
+struct fn_8_BAEC_lbl_8_bss_2A8 {
+    u8 pad_0[0x9C];
+    s16 unk_9C;
+    u8 pad_9E[0x86];
+    s32 unk_124;
+    s32 unk_128;
+};
+
+extern const f64 lbl_8_rodata_188;
+extern f32 lbl_8_rodata_198;
+extern u32 lbl_801A66A0;
+extern struct fn_8_BAEC_lbl_8_bss_2A8 lbl_8_bss_2A8;
+extern u32 fn_1_5370(s8, u32);
+extern void fn_80008BEC(void *, int, u32);
+extern void fn_8006CE1C(f32);
+
+void fn_8_BAEC(void) {
+    struct fn_8_BAEC_lbl_8_bss_2A8 *base;
+
+    base = (struct fn_8_BAEC_lbl_8_bss_2A8 *)&lbl_8_bss_2A8;
+    if (base->unk_124 == base->unk_128 / 2) {
+        fn_80008BEC((u8 *)base + 0x24, 0, 60);
+        fn_80008BEC((u8 *)base + 0x60, 0, 60);
+        fn_80008BEC((u8 *)base + 0x9C, 0, 60);
+        fn_80008BEC((u8 *)base + 0xD8, 0, 60);
+        fn_1_5370(1, 0);
+    }
+
+    base->unk_9C = lbl_801A66A0 * 512;
+    fn_8006CE1C(lbl_8_rodata_198 - (f32)PPC_FABS((f32)(base->unk_128 / 2 - base->unk_124)) / (base->unk_128 / 2));
+}
+/* fzgx:end fn_8_BAEC */
+
+/* fzgx:begin fn_8_BC04 */
+#include "types.h"
+
+struct fn_8_BC04_lbl_8_bss_2A8 {
+    u8 pad_0[0x124];
+    s32 unk_124;
+    s32 unk_128;
+};
+
+
+
+
+extern u32 fn_1_5370(s8, u32);
+extern void fn_80008BEC(void *, int, u32);
+extern void fn_8006CE1C(f32);
+
+void fn_8_BC04(void) {
+    struct fn_8_BC04_lbl_8_bss_2A8 *p;
+
+    p = &(*(struct fn_8_BC04_lbl_8_bss_2A8 *)&lbl_8_bss_2A8);
+    if (p->unk_124 == p->unk_128 / 2) {
+        fn_80008BEC((u8 *)p + 36, 0, 60);
+        fn_80008BEC((u8 *)p + 96, 0, 60);
+        fn_80008BEC((u8 *)p + 156, 0, 60);
+        fn_80008BEC((u8 *)p + 216, 0, 60);
+        fn_1_5370(1, 0);
+    }
+    fn_8006CE1C((*(f32 (*)[89])&lbl_8_rodata_198)[0] - (f32)PPC_FABS((f32)(p->unk_124 - p->unk_128 / 2)) / (p->unk_128 / 2));
+}
+/* fzgx:end fn_8_BC04 */
