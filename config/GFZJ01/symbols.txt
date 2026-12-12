@@ -2543,6 +2543,7 @@ lbl_8015AC68 = .data:0x8015A4C8; // type:object
 lbl_8015ACBC = .data:0x8015A51C; // type:object
 lbl_8015AD38 = .data:0x8015A598; // type:object
 lbl_8015AD48 = .data:0x8015A5A8; // type:object
+__ctype_map = .data:0x8015A960; // type:object size:0x100
 __lower_map = .data:0x8015AA60; // type:object
 jumptable_8015B7C0 = .data:0x8015B020; // type:object
 jumptable_8015B830 = .data:0x8015B090; // type:object
