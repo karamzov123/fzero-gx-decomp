@@ -8887,8 +8887,8 @@
     "pool": {
       "...rodata.0": "lbl_1_rodata_200",
       "mathutil_mtxA_rotate_x__fzgx_offset_C": "mathutil_mtxA_rotate_x+0xC",
-      "@582": "lbl_1_rodata_388",
-      "@753": "lbl_1_rodata_230"
+      "@606": "lbl_1_rodata_388",
+      "@777": "lbl_1_rodata_230"
     }
   },
   {

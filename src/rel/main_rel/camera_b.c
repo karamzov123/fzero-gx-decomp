@@ -402,6 +402,7 @@ void fn_1_8B10(fn_1_8B10_CameraObject *camera, CameraOutput *output) {
 /* fzgx:begin fn_1_8D08 */
 #include "mathutil_lc.h"
 #include "mathutil_mtxA_set_translate.h"
+#include "mathutil_mtxA_point_z.h"
 /* begin game/main_rel/car_test_types.h (deltawave784/windows-and-types@cf9407c75) */
 #ifndef GAME_MAIN_REL_CAR_TEST_TYPES_H
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -511,25 +512,13 @@ static void fzgx_pool_fzgx_camera_38(void) {
 #define camera_update_look(cam) { \
     /* Read the scale before the locked-cache matrix column. */ \
     dist = *(f32 *)fzgx_pool_fzgx_camera_distance; \
-    /* Preserve locked-cache matrix access order. */ \
-    x = mathutilDataV->mtxA[0][2]; \
-    x = __fmadds(x, dist, mathutilData->mtxA[0][3]); \
-    y = mathutilData->mtxA[1][2]; \
-    y = __fmadds(y, dist, mathutilData->mtxA[1][3]); \
-    z = mathutilData->mtxA[2][2]; \
-    z = __fmadds(z, dist, mathutilData->mtxA[2][3]); \
-    cam->look.x = x; \
-    cam->look.y = y; \
-    cam->look.z = z; \
+    mathutil_mtxA_point_z(dist, (Vec3 *)&cam->look); \
 }
 
 static inline f32 (* fn_1_8D08_read_pointer_(fn_1_8D08_Camera * owner))[4] { return owner->mtx; }
 static inline f32 (* fn_1_8D08_read_pointer__(fn_1_8D08_Camera * owner))[4] { return owner->mtx; }
 #pragma opt_lifetimes off
 void fn_1_8D08(fn_1_8D08_Camera *cam, f32 arg1) {
-    f32 z;
-    f32 y;
-    f32 x;
     f32 dist;
     Sig_fn_1_8B10_CameraOutput out;
     f32 mtx[3][4];
@@ -651,24 +640,7 @@ void fn_1_8D08(fn_1_8D08_Camera *cam, f32 arg1) {
         lbl_8006DC6C(fn_1_8D08_read_pointer__(cam));
         mathutil_mtxA_set_translate(&cam->pos);
         mathutil_mtxA_rotate_x(cam->angle);
-        {
-            f32 look_z;
-            /* Read the scale before the locked-cache matrix column. */
-            dist = *(f32 *)fzgx_pool_fzgx_camera_distance;
-            /* Preserve locked-cache matrix access order. */
-            x = mathutilDataV->mtxA[0][2];
-            x = __fmadds(x, dist, mathutilData->mtxA[0][3]);
-            y = mathutilData->mtxA[1][2];
-            /* Preserve matrix-column load order. */
-            /* Preserve locked-cache matrix access order. */
-            z = mathutilDataV->mtxA[1][3];
-            y = __fmadds(y, dist, z);
-            look_z = mathutilData->mtxA[2][2];
-            look_z = __fmadds(look_z, dist, mathutilData->mtxA[2][3]);
-            cam->look.x = x;
-            cam->look.y = y;
-            cam->look.z = look_z;
-        }
+        camera_update_look(cam);
     }
     fn_1_8A0C(((s32)fn_1_5910()));
 }
@@ -947,22 +919,6 @@ fzgx_lc.value = LC_BASE;
 ((volatile f32 *)fzgx_lc.value)[7] = y;  /* fzgx-allow: S2 volatile view keeps the verified load order */
 ((volatile f32 *)fzgx_lc.value)[11] = z;  /* fzgx-allow: S2 volatile view keeps the verified load order */
 }
-/* mtxA column 2 scaled plus the translation column */
-static inline void project90(V90 *v, f32 scale) {
-f32 x, cx, y, cy, z, cz;
-x = ((f32 *)LC_BASE)[2];
-cx = ((f32 *)LC_BASE)[3];
-y = ((f32 *)LC_BASE)[6];
-cy = ((f32 *)LC_BASE)[7];
-z = ((f32 *)LC_BASE)[10];
-cz = ((f32 *)LC_BASE)[11];
-x = __fmadds(x, scale, cx);
-y = __fmadds(y, scale, cy);
-z = __fmadds(z, scale, cz);
-v->x = x;
-v->y = y;
-v->z = z;
-}
 /* eased approach rate: shrinks as `cur` nears 3.0, clamped to [0.08, hi] */
 #define RATE90(cur) (0.2 - 0.04 * (f32)(P32(fzgx_pool_rodata_lbl_1_rodata_200_98) - (cur)))
 #define CLAMP90(cur, hi) ((RATE90(cur) < 0.08) ? 0.08 : (RATE90(cur) > (hi)) ? (hi) : RATE90(cur))
@@ -1136,7 +1092,7 @@ mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
 lbl_8006E1B0(&arg0->unk_8C, &arg0->unk_10);
 mathutil_mtxA_set_translate((Vec3 *)&arg0->unk_10);
 mathutil_mtxA_rotate_x(arg0->unk_6);
-project90(&arg0->unk_28, *(f32 *)fzgx_pool_fzgx_camera_distance );
+mathutil_mtxA_point_z(*(f32 *)fzgx_pool_fzgx_camera_distance, (Vec3 *)&arg0->unk_28);
 if (fn_1_8683C(arg0->unk_2) != 0)
 fn_1_869E0(arg0->unk_2, (u32 *)&loc_C8);
 else {
@@ -1267,7 +1223,7 @@ mathutil_mtxA_set_translate((Vec3 *)&loc_D4);
 lbl_8006E1B0(&loc_80, &loc_8C);
 mathutil_mtxA_set_translate((Vec3 *)&loc_8C);
 mathutil_mtxA_rotate_x(loc_110.a0);
-project90(&loc_98, *(f32 *)fzgx_pool_fzgx_camera_distance );
+mathutil_mtxA_point_z(*(f32 *)fzgx_pool_fzgx_camera_distance, (Vec3 *)&loc_98);
 if ((f32)(u32)(fn_1_8664C(arg0->unk_2) - 20) < P32(fzgx_pool_rodata_lbl_1_rodata_200_168) ) arg0->unk_1F4 -= P32(fzgx_pool_rodata_lbl_1_rodata_200_16C) ;
 else arg0->unk_1F4 += P32(fzgx_pool_rodata_lbl_1_rodata_200_16C) ;
 arg0->unk_1F0 += arg0->unk_1F4;
