@@ -13788,10 +13788,17 @@
       "lbl_1_data_3DBC8"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": null,
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_resize_for": {
+      "GFZJ01": {
+        ".text": [
+          "fn_1_D332C"
+        ]
+      }
+    }
   },
   {
     "module": "main_rel",
