@@ -8702,9 +8702,21 @@
       "fn_1_9A0A8"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": null,
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_resize_for": {
+      "GFZJ01": {
+        ".text": [
+          "fn_1_98F28"
+        ]
+      }
+    },
+    "split_next_for": {
+      "GFZJ01": {
+        ".data": "lbl_1_data_27E20"
+      }
+    }
   },
   {
     "module": "main_rel",
