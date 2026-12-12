@@ -3884,3 +3884,22 @@ volatile locked-cache reads, an f32 carrier, the two `fn_1_E1934` block externs,
 stripped-function stand-ins (`phys_stripped_*`, listed in `strip_allow.txt`, which the link removes).
 The emitted static helpers (`phys_vec_flip` etc.) were already listed there. `phys_stripped_DE9C4` cannot
 become a dead local in `fn_1_DE9C4`: there its image lands after that function's own literals.
+
+### main_rel archive.c through fn_1_12B664
+
+The USA range [0x12A290, 0x12BB18) now builds as one GC/2.5 object
+(28 functions, formerly three objects). Japan and PAL keep the eight
+functions starting at 0x12AF50 in archive_regional.c. The USA object
+still maps one literal to lbl_1_rodata_8178.
+
+The 64 slots searched in fn_1_12A350 have a 0x6C stride. The signed
+comparison at the start of each slot checks occupancy. The destination
+of fn_8006A3DC at +0x4C is an ARCHandle whose seven words end at the
+allocation pointer at +0x68. The DOL implementation and REL callers
+now share that layout and ARCFileInfo in dolphin/arc.h. The trailing
+0x14 bytes in the table are still unidentified.
+
+fn_1_12B664 reads the flags at lbl_1_bss_8B3A0 + 0x94 directly through
+the shared globals header. MWCC emits the same code without the five
+shadow BSS definitions or their ordering helper. The next separate
+object begins at fn_1_12BB18.

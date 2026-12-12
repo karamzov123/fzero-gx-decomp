@@ -1,33 +1,17 @@
-#include "types.h"
+#include "dolphin/arc.h"
 
-typedef struct ARCHeader {
+struct ARCHeader {
     u32 magic;
     u32 data_offset;
     u32 unk_8;
     u32 table_offset;
-} ARCHeader;
+};
 
 typedef struct ARCEntry {
     u32 isDirAndStringOff;
     u32 parentOrPosition;
     u32 nextEntryOrLength;
 } ARCEntry;
-
-typedef struct ARCHandle {
-    void *archiveStartAddr;
-    void *FSTStart;
-    void *fileStart;
-    u32 entryNum;
-    char *FSTStringStart;
-    u32 FSTLength;
-    u32 currDir;
-} ARCHandle;
-
-typedef struct ARCFileInfo {
-    ARCHandle *handle;
-    u32 startOffset;
-    u32 length;
-} ARCFileInfo;
 
 extern void OSPanic(const char *file, int line, const char *format, ...);
 extern void OSReport(const char *, ...);
@@ -36,7 +20,7 @@ extern s32 tolower(s32);
 s32 fn_8006A554(ARCHandle *arg0, u8 *p);
 BOOL fn_8006A8CC(ARCHandle *handle, char *path, u32 maxlen);
 
-u32 fn_8006A3DC(ARCHeader *src, ARCHandle *dst) {
+s32 fn_8006A3DC(ARCHeader *src, ARCHandle *dst) {
     u8 *data;
     if (src->magic != 0x55AA382D) {
         OSPanic("arc.c", 0x3b, "ARCInitHandle: bad archive format");

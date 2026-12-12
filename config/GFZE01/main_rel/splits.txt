@@ -169,11 +169,8 @@ rel/main_rel/get_line.c:
 	.bss        start:0x00086EC0 end:0x00086ED0 align:8
 
 rel/main_rel/archive/fn_1_12A290.c:
-	.text       start:0x0012A290 end:0x0012AF50 align:4
+	.text       start:0x0012A290 end:0x0012BB18 align:4
 	.bss        start:0x000897A0 end:0x0008B2E0 align:32
-
-rel/main_rel/archive/fn_1_12AF50.c:
-	.text       start:0x0012AF50 end:0x0012B664 align:4
 
 rel/main_rel/custom_memcard.c:
 	.text       start:0x00130EE8 end:0x0013198C align:4
@@ -550,9 +547,6 @@ rel/main_rel/sel_static_disp/fn_1_138E44.c:
 
 rel/main_rel/sel_static_disp/fn_1_138A04.c:
 	.text       start:0x00138A04 end:0x00138E44 align:4
-
-rel/main_rel/archive/fn_1_12B664.c:
-	.text       start:0x0012B664 end:0x0012BB18 align:4
 
 rel/main_rel/sel_static_disp/fn_1_136CC4.c:
 	.text       start:0x00136CC4 end:0x00137288 align:4
