@@ -13,8 +13,4 @@ toolkit_layout_rodata_740      # toolkit.c, 0.0 (f64) at .rodata 0x740
 # layout stubs (marked compiler-diff devices) whose literals and first accesses fix the .rodata and .bss order.
 fn_3_2AAF4_frame               # toolkit_b.c, inlined into fn_3_2AAF4
 toolkit_b_turn_light           # toolkit_b.c, .rodata 0x768 (0.7f)
-toolkit_b_marker_colors        # toolkit_b.c, .rodata 0x76C..0x77B
-toolkit_b_reset_view           # toolkit_b.c, .rodata 0xA1C..0xA3F
-toolkit_b_reset_close_view     # toolkit_b.c, .rodata 0xA6C..0xA8F
-toolkit_b_layout_rodata_E10    # toolkit_b.c, .rodata 0xE10
 toolkit_b_layout_bss_order     # toolkit_b.c, .bss first-access order

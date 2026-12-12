@@ -1,3 +1,4 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
 #include "game/pad.h"
 #include "rel/customize/globals.h"
@@ -1812,17 +1813,11 @@ static void toolkit_b_turn_light(void) {
     fn_1_F7870(&light);
 }
 
-static void toolkit_b_marker_colors(FontColor *colors) {
-    FontColor white = {0xFF, 0xFF, 0xFF, 0x00};
-    FontColor yellow = {0xFF, 0xFF, 0x00, 0x00};
-    FontColor red = {0xFF, 0x00, 0x00, 0x00};
-    FontColor blue = {0x00, 0x00, 0xFF, 0x00};
-
-    colors[0] = white;
-    colors[1] = yellow;
-    colors[2] = red;
-    colors[3] = blue;
-}
+/* Unknown retail object: .rodata 0x76C..0x77B holds four marker colours that no code in this TU reads. */
+const GXColor lbl_3_rodata_76C = {0xFF, 0xFF, 0xFF, 0x00};
+const GXColor lbl_3_rodata_770 = {0xFF, 0xFF, 0x00, 0x00};
+const GXColor lbl_3_rodata_774 = {0xFF, 0x00, 0x00, 0x00};
+const GXColor lbl_3_rodata_778 = {0x00, 0x00, 0xFF, 0x00};
 Obj_3_bss_A2460 lbl_3_bss_A248C;
 s16 lbl_3_bss_A2494;
 fn_3_2C73C_Vec lbl_3_bss_A2498;
@@ -2731,12 +2726,6 @@ static inline f32 uint_float(u32 x, f64 bias) {
  return (v.d-bias);
 }
 
-#pragma force_active on
-
-/* Preserve the shared retail literal-pool order; volatile keeps these primer reads. */
-
-#pragma force_active reset
-
 int fn_3_1F958(void) {
  u8 *v25;
  u32 v23;
@@ -3090,17 +3079,16 @@ static inline void fn_3_20B3C_model(void) {
     ((fn_3_20B3C_F_fn_1_55210)fn_1_55210)(model);
 }
 
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .rodata 0xA1C..0xA3F holds three
-   camera vectors that nothing in this TU loads: most likely a stripped camera-reset helper stood here. */
-static void toolkit_b_reset_view(fn_3_1EC2C_Vec3 *color) {
-    fn_3_1EC2C_Vec3 eye = {0.0f, 10.0f, -5.0f};
-    fn_3_1EC2C_Vec3 target = {0.0f, 0.0f, 0.0f};
-    fn_3_1EC2C_Vec3 black = {0.0f, 0.0f, 0.0f};
-
-    fn_80008BA8(&((BssA2468 *)&lbl_3_bss_A2468)->unk_4, &eye, 12);
-    fn_80008BA8(&((BssA2468 *)&lbl_3_bss_A2468)->unk_10, &target, 12);
-    *color = black;
-}
+/* Unknown retail object: .rodata 0xA1C..0xA3F holds three camera vectors that no code in this TU reads. */
+const f32 lbl_3_rodata_A1C = 0.0f;
+const f32 lbl_3_rodata_A20 = 10.0f;
+const f32 lbl_3_rodata_A24 = -5.0f;
+const f32 lbl_3_rodata_A28 = 0.0f;
+const f32 lbl_3_rodata_A2C = 0.0f;
+const f32 lbl_3_rodata_A30 = 0.0f;
+const f32 lbl_3_rodata_A34 = 0.0f;
+const f32 lbl_3_rodata_A38 = 0.0f;
+const f32 lbl_3_rodata_A3C = 0.0f;
 
 s32 fn_3_20B3C(s16 *arg0) {
     s16 order[4] = {0, 3, 2, 1};
@@ -3221,17 +3209,16 @@ s32 fn_3_20B3C(s16 *arg0) {
 
 #define TEXTSTATE() fn_1_4954C(10.0f); fn_1_49738(fn_3_240DC); fn_1_49748(1.0f)
 
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .rodata 0xA6C..0xA8F holds three
-   camera vectors that nothing in this TU loads: most likely a stripped camera-reset helper stood here. */
-static void toolkit_b_reset_close_view(fn_3_1EC2C_Vec3 *color) {
-    fn_3_1EC2C_Vec3 eye = {0.0f, 0.0f, -0.21176471f};
-    fn_3_1EC2C_Vec3 target = {0.0f, 0.0f, 0.0f};
-    fn_3_1EC2C_Vec3 black = {0.0f, 0.0f, 0.0f};
-
-    fn_80008BA8(&((BssA2468 *)&lbl_3_bss_A2468)->unk_4, &eye, 12);
-    fn_80008BA8(&((BssA2468 *)&lbl_3_bss_A2468)->unk_10, &target, 12);
-    *color = black;
-}
+/* Unknown retail object: .rodata 0xA6C..0xA8F holds three camera vectors that no code in this TU reads. */
+const f32 lbl_3_rodata_A6C = 0.0f;
+const f32 lbl_3_rodata_A70 = 0.0f;
+const f32 lbl_3_rodata_A74 = -0.21176471f;
+const f32 lbl_3_rodata_A78 = 0.0f;
+const f32 lbl_3_rodata_A7C = 0.0f;
+const f32 lbl_3_rodata_A80 = 0.0f;
+const f32 lbl_3_rodata_A84 = 0.0f;
+const f32 lbl_3_rodata_A88 = 0.0f;
+const f32 lbl_3_rodata_A8C = 0.0f;
 
 void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
     s16 v40;
@@ -3931,11 +3918,8 @@ void fn_3_23724(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, f32 
     fn_1_50164(12.0f, t2, 5.0f, 5.0f, &u);
 }
 
-#pragma pool_data on
 
 /* 3231711232u is -5.0f, 3245342720u is -15.0f (decimal so they are not read as addresses) */
-
-/* volatile: keeps each pooled word a real lwz from the pool instead of a folded li */
 
 void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4) {
  Obj_3_bss_F0 *p_lbl_3_bss_F0 = &lbl_3_bss_F0;
@@ -4030,9 +4014,7 @@ void fn_3_23A1C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s32 arg4) {
  }
 }
 
-#pragma pool_data reset
 
-#pragma pool_data on
 
 void fn_3_2406C(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
     (void)packet;
@@ -4041,9 +4023,7 @@ void fn_3_2406C(const struct FontDrawPacket *packet, struct FontVertex *vertices
                 (*(s16 (*)[4])&lbl_3_bss_A2460)[2], (*(s16 (*)[4])&lbl_3_bss_A2460)[3]);
 }
 
-#pragma pool_data reset
 
-#pragma pool_data on
 
 void fn_3_240A4(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
     (void)packet;
@@ -4052,9 +4032,7 @@ void fn_3_240A4(const struct FontDrawPacket *packet, struct FontVertex *vertices
                 (*(s16 (*)[21])&lbl_3_bss_A248C)[2], (*(s16 (*)[21])&lbl_3_bss_A248C)[3]);
 }
 
-#pragma pool_data reset
 
-#pragma pool_data on
 
 void fn_3_240DC(const struct FontDrawPacket *packet, struct FontVertex *vertices) {
     fn_80074188((*(s16 (*)[4])&lbl_3_bss_A2460)[0],
@@ -4064,7 +4042,6 @@ void fn_3_240DC(const struct FontDrawPacket *packet, struct FontVertex *vertices
     fn_1_5233C(packet, vertices);
 }
 
-#pragma pool_data reset
 
 /* Literal-pool primer: reproduces the TU's .rodata pool ahead of this
    function (other functions' literals and aggregate initializers). */
@@ -5398,10 +5375,6 @@ void fn_3_286BC(void) {
 #undef PACKF
 #undef SCROLL
 
-#pragma force_active on
-
-#pragma force_active reset
-
 static inline void finish_impl(struct fn_3_28EBC_Copy88 *p, FontVertexCallback cb) {
     if (cb) {
         p->callback = cb;
@@ -6124,19 +6097,11 @@ char *fn_3_2B750(s16 message, s16 language) {
 void fn_3_2B774(void) {
 }
 
-#pragma pool_data on
-
-#pragma force_active on
-
-#pragma force_active reset
 
 /* Pulsing colour channel: base + base * sin(phase of a 60-frame cycle). */
 
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .rodata 0xE10 holds a zero
-   colour that nothing in this TU loads: most likely a stripped static helper defined here. */
-static void toolkit_b_layout_rodata_E10(GXColor *color) {
-    *color = (GXColor){0, 0, 0, 0};
-}
+/* Unknown retail object: .rodata 0xE10 is a zero colour that no code in this TU reads. */
+const GXColor lbl_3_rodata_E10 = {0, 0, 0, 0};
 
 #define PULSE(base) \
     ((base) + ((base) * lbl_8006D188((s32)(16384.0f + 65536.0f * ((*(struct fn_3_2B778_lbl_801A66A8 *)&lbl_801A66A8).unk_0 % 60) / 60.0f))))
@@ -6282,11 +6247,8 @@ void fn_3_2B778(s32 x, s32 y, s16 z, s16 idx, s32 selected) {
     }
 }
 
-#pragma pool_data reset
 
 #undef PULSE
-
-#pragma opt_propagation off
 
 void fn_3_2BFB4(void) {
     char text[0x108];
@@ -6319,7 +6281,6 @@ void fn_3_2BFB4(void) {
     fn_1_138120(text);
 }
 
-#pragma opt_propagation reset
 
 void fn_3_2C164(void) {
     FontDrawPacket packet;
