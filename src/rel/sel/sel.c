@@ -1457,20 +1457,6 @@ typedef struct {
 
 /* fn_10_A25C */
 typedef struct {
-    u8 pad_0[0xA];
-    s8 unk_a;
-    u8 pad_1[1];
-} SelRowA25C;
-
-/* fn_10_A25C */
-typedef struct {
-    u8 pad_0[0x94];
-    u32 unk_94;
-    u32 unk_98;
-} SelGlobA25C;
-
-/* fn_10_A25C */
-typedef struct {
     s16 unk_0;
     s16 unk_2;
     s16 unk_4;
@@ -6943,51 +6929,41 @@ s16 fn_10_A0E8(SelState *state) {
 /* fzgx:begin fn_10_A25C */
 
 void fn_10_A25C(SelObjA25C *obj) {
-    struct { s16 value; } count;
-    struct { s16 value; } i;
+    s16 count;
     s16 delta = 0;
     s16 j;
-    s32 val;
     s32 t;
     s32 c;
-    count.value = 0;
-
-    for (i.value = 0; i.value < 4; i.value++) {
-        val = ((i.value)[lbl_1_bss_980]);
-        if (val == 0x9000000 || val == -0x78000000 || val == -0x74F00000 ||
-            val == 0x8000000) {
-            count.value++;
-        }
-    }
+    count = countControllers();
 
     for (j = 0; j < 4; j++) {
-        if (((j)[(*(SelRowA25C (*)[4])&(*(u8 (*)[])&lbl_1_bss_9C8))]).unk_a == -1) {
+        if (lbl_1_bss_9C8[j].unk_a == -1) {
             continue;
         }
 
-        if (PPC_RLWNM(((SelGlobA25C *)&lbl_1_bss_8B3A0.unk_0)->unk_98, ((((1) + j)) & 31), 31, 31) != 0) {
-            if (PAD_BIT((lbl_1_bss_9F8[(j)]).repeat.buttons, 3) ||
-                PAD_BIT((lbl_1_bss_9F8[(j)]).repeat.analog, 3)) {
+        if (PPC_RLWNM(lbl_1_bss_8B3A0.unk_98, (j + 1) & 31, 31, 31) != 0) {
+            if (PAD_BIT(lbl_1_bss_9F8[j].repeat.buttons, 3) ||
+                PAD_BIT(lbl_1_bss_9F8[j].repeat.analog, 3)) {
                 delta--;
             }
 
-            if (PAD_BIT((lbl_1_bss_9F8[(j)]).repeat.buttons, 2) ||
-                (((1) & (((lbl_1_bss_9F8[(j)]).repeat.analog >> 2))))) {
+            if (PAD_BIT(lbl_1_bss_9F8[j].repeat.buttons, 2) ||
+                (((1) & ((lbl_1_bss_9F8[j].repeat.analog >> 2))))) {
                 delta++;
             }
 
-            if (PAD_BIT((lbl_1_bss_9F8[(j)]).repeat.buttons, 2) ||
-                PAD_BIT((lbl_1_bss_9F8[(j)]).repeat.analog, 2)) {
+            if (PAD_BIT(lbl_1_bss_9F8[j].repeat.buttons, 2) ||
+                PAD_BIT(lbl_1_bss_9F8[j].repeat.analog, 2)) {
                 fn_1_12F128(j);
-            } else if (PAD_BIT((lbl_1_bss_9F8[(j)]).repeat.buttons, 3) ||
-                       PAD_BIT((lbl_1_bss_9F8[(j)]).repeat.analog, 3)) {
+            } else if (PAD_BIT(lbl_1_bss_9F8[j].repeat.buttons, 3) ||
+                       PAD_BIT(lbl_1_bss_9F8[j].repeat.analog, 3)) {
                 fn_1_12F128(j);
             }
         }
     }
 
-    if ((((SelGlobA25C *)&lbl_1_bss_8B3A0.unk_0)->unk_94 & 0x200) != 0) {
-        c = count.value;
+    if ((lbl_1_bss_8B3A0.unk_94 & 0x200) != 0) {
+        c = count;
         t = ((obj->unk_4) + delta);
         if (t > c) {
             t = 0;
@@ -6996,7 +6972,7 @@ void fn_10_A25C(SelObjA25C *obj) {
         }
         obj->unk_4 = t;
     } else {
-        c = count.value;
+        c = count;
         t = ((obj->unk_4) + delta);
         if (t > c) {
             t = 2;
