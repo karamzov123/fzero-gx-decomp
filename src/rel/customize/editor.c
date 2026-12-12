@@ -514,7 +514,7 @@ void fn_3_15F44(void) {
     if (p_lbl_3_bss_A23EC->unk_11 > 1)
         fn_1_517EC((FontDrawPacket *)&loc_C, v52 + (v30-v3), v54 + (v33-v5), v3<<1, v5<<1, 64, 64);
 #if VERSION == VERSION_JPN
-    fn_1_4FC50(&loc_C, 5, 64, 64, ((u32 *)&lbl_3_bss_A23EC)[1 + (lbl_3_bss_A23EC.unk_0 + 1) % 2]);
+    fn_1_4FC50(&loc_C, 5, 64, 64, (&lbl_3_bss_A23EC.unk_4)[(lbl_3_bss_A23EC.unk_0 + 1) % 2]);
 #else
     textures = &lbl_3_bss_A23EC.unk_4;
     fn_1_4FC50(&loc_C, 5, 64, 64, textures[(lbl_3_bss_A23EC.unk_0 + 1) % 2]);
@@ -535,7 +535,7 @@ void fn_3_15F44(void) {
         PB(0x3C) = PB(0x3D) = PB(0x3A) = 0;
     }
 #if VERSION == VERSION_JPN
-    fn_1_4FC50(&loc_C, 5, 64, 64, ((u32 *)&lbl_3_bss_A23EC)[1 + lbl_3_bss_A23EC.unk_0]);
+    fn_1_4FC50(&loc_C, 5, 64, 64, (&lbl_3_bss_A23EC.unk_4)[lbl_3_bss_A23EC.unk_0]);
 #else
     fn_1_4FC50(&loc_C, 5, 64, 64, textures[(lbl_3_bss_A23EC.unk_0 + 1) % 2]);
 #endif
