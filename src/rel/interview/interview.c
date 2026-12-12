@@ -21,11 +21,7 @@
 #include "rel/interview/data/lbl_4_data_630C0.h"
 #include "rel/interview/data/lbl_4_data_63150.h"
 extern void fn_1_935E4(void *, void *, const char *, f32);
-extern char lbl_17_data_64150[17];
 extern u32 lbl_17_data_64378;
-extern u8 lbl_17_data_6437C[0xD0];
-extern u8 lbl_17_data_64458[4];
-extern u8 lbl_17_data_6445C[0x78];
 extern void _prolog(void);
 extern void _epilog(void);
 extern void fn_17_23C(void);
@@ -97397,7 +97393,8 @@ extern char lbl_17_data_630B8[8];
 
 #pragma explicit_zero_data on
 __declspec(section ".data") u8 lbl_17_data_62A48[492] __attribute__((aligned(8))) = { 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x3EU, 0x61U, 0x47U, 0xAEU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x75U, 0xC2U, 0x8FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3CU, 0xF5U, 0xC2U, 0x8FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x8FU, 0x5CU, 0x29U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x8FU, 0x5CU, 0x29U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x3DU, 0xA3U, 0xD7U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xF5U, 0xC2U, 0x8FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U };
-__declspec(section ".data") s16 lbl_17_data_62C34[84] __attribute__((aligned(4))) = { 1, 1, 1, 1, 1, 4, 1, 2, 1, 1, 1, 1, 3, 1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 4, 1, 1, 1, 1, 3, 3, 2, 1, 0, 2, 0, 1, 1, 1, 1, 2, 0, -10, -35, -20, -20, -20, -40, -60, -20, -55, -30, -20, -45, -20, -20, -20, -40, -20, -20, -30, -20, -20, -20, -20, -20, -20, -20, -20, -20, -20, -20, -40, -20, -20, -20, -30, -20, -20, -50, -20, -30, -20, 0 };
+__declspec(section ".data") s16 lbl_17_data_62C34[42] __attribute__((aligned(4))) = { 1, 1, 1, 1, 1, 4, 1, 2, 1, 1, 1, 1, 3, 1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 4, 1, 1, 1, 1, 3, 3, 2, 1, 0, 2, 0, 1, 1, 1, 1, 2, 0 };
+__declspec(section ".data") s16 lbl_17_data_62C88[42] __attribute__((aligned(4))) = { -10, -35, -20, -20, -20, -40, -60, -20, -55, -30, -20, -45, -20, -20, -20, -40, -20, -20, -30, -20, -20, -20, -20, -20, -20, -20, -20, -20, -20, -20, -40, -20, -20, -20, -30, -20, -20, -50, -20, -30, -20, 0 };
 #pragma explicit_zero_data reset
 
 char lbl_17_data_62CDC[8] __attribute__((aligned(4))) = "ENGLISH";
@@ -98225,8 +98222,6 @@ char lbl_17_data_63E1C[5] __attribute__((aligned(4))) = "menu";
 
 char lbl_17_data_63E24[10] __attribute__((aligned(4))) = "interview";
 
-extern u8 lbl_17_data_63E50[0xC4];
-extern u8 lbl_17_data_640A0[0x58];
 
 extern char lbl_17_data_63E1C[];
 extern char lbl_17_data_63E24[];
@@ -98250,28 +98245,6 @@ __declspec(section ".data") Data_lbl_17_data_63E30 lbl_17_data_63E30 __attribute
 #pragma explicit_zero_data reset
 
 #pragma explicit_zero_data on
-__declspec(section ".data") u8 lbl_17_data_63E50[196] __attribute__((aligned(8))) = { 0x69U, 0x6EU, 0x74U, 0x65U, 0x72U, 0x76U, 0x69U, 0x65U, 0x77U, 0x2EU, 0x63U, 0x00U, 0x53U, 0x54U, 0x52U, 0x4CU, 0x00U, 0x00U, 0x00U, 0x00U, 0x57U, 0x41U, 0x49U, 0x54U, 0x5FU, 0x30U, 0x32U, 0x30U, 0x30U, 0x00U, 0x00U, 0x00U, 0x42U, 0x4DU, 0x50U, 0x25U, 0x30U, 0x32U, 0x64U, 0x5FU, 0x30U, 0x33U, 0x30U, 0x30U, 0x00U, 0x00U, 0x00U, 0x00U, 0x42U, 0x47U, 0x4DU, 0x49U, 0x4EU, 0x4DU, 0x30U, 0x31U, 0x32U, 0x30U, 0x5FU, 0x30U, 0x32U, 0x34U, 0x30U, 0x00U, 0x6DU, 0x6FU, 0x76U, 0x69U, 0x65U, 0x2FU, 0x65U, 0x6EU, 0x64U, 0x69U, 0x6EU, 0x67U, 0x2FU, 0x25U, 0x73U, 0x00U, 0x43U, 0x41U, 0x50U, 0x30U, 0x31U, 0x5FU, 0x30U, 0x39U, 0x30U, 0x30U, 0x00U, 0x00U, 0x43U, 0x41U, 0x50U, 0x30U, 0x32U, 0x5FU, 0x30U, 0x39U, 0x30U, 0x30U, 0x00U, 0x00U, 0x43U, 0x41U, 0x50U, 0x30U, 0x33U, 0x5FU, 0x30U, 0x39U, 0x30U, 0x30U, 0x00U, 0x00U, 0x43U, 0x41U, 0x50U, 0x30U, 0x34U, 0x5FU, 0x30U, 0x39U, 0x30U, 0x30U, 0x00U, 0x00U, 0x43U, 0x41U, 0x50U, 0x30U, 0x35U, 0x5FU, 0x30U, 0x39U, 0x30U, 0x30U, 0x00U, 0x00U, 0x43U, 0x41U, 0x50U, 0x30U, 0x36U, 0x5FU, 0x30U, 0x39U, 0x30U, 0x30U, 0x00U, 0x00U, 0x53U, 0x54U, 0x52U, 0x4CU, 0x57U, 0x41U, 0x49U, 0x54U, 0x00U, 0x00U, 0x00U, 0x00U, 0x42U, 0x47U, 0x4DU, 0x4FU, 0x55U, 0x5FU, 0x30U, 0x32U, 0x30U, 0x30U, 0x5FU, 0x30U, 0x35U, 0x30U, 0x30U, 0x00U, 0x57U, 0x41U, 0x49U, 0x54U, 0x5FU, 0x30U, 0x36U, 0x30U, 0x30U, 0x00U, 0x00U, 0x00U, 0x65U, 0x6EU, 0x64U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_63F14[24] __attribute__((aligned(4))) = { 0x50U, 0x75U, 0x73U, 0x68U, 0x20U, 0x41U, 0x20U, 0x20U, 0x20U, 0x20U, 0x3AU, 0x49U, 0x6EU, 0x74U, 0x65U, 0x72U, 0x76U, 0x69U, 0x65U, 0x77U, 0x0AU, 0x00U, 0x00U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_63F2C[20] __attribute__((aligned(4))) = { 0x50U, 0x75U, 0x73U, 0x68U, 0x20U, 0x4DU, 0x45U, 0x4EU, 0x55U, 0x20U, 0x3AU, 0x54U, 0x69U, 0x74U, 0x6CU, 0x65U, 0x0AU, 0x0AU, 0x00U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_63F40[16] __attribute__((aligned(4))) = { 0x57U, 0x49U, 0x4EU, 0x4EU, 0x45U, 0x52U, 0x20U, 0x54U, 0x59U, 0x50U, 0x45U, 0x3AU, 0x25U, 0x32U, 0x64U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_63F50[12] __attribute__((aligned(4))) = { 0x20U, 0x20U, 0x25U, 0x73U, 0x28U, 0x25U, 0x73U, 0x29U, 0x20U, 0x0AU, 0x00U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_63F5C[20] __attribute__((aligned(4))) = { 0x57U, 0x49U, 0x4EU, 0x4EU, 0x45U, 0x52U, 0x20U, 0x20U, 0x43U, 0x4FU, 0x4CU, 0x3AU, 0x25U, 0x32U, 0x64U, 0x20U, 0x0AU, 0x00U, 0x00U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_63F70[12] __attribute__((aligned(4))) = { 0x43U, 0x55U, 0x50U, 0x3AU, 0x25U, 0x73U, 0x20U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_63F7C[12] __attribute__((aligned(4))) = { 0x44U, 0x46U, 0x43U, 0x3AU, 0x25U, 0x73U, 0x20U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_63F88[24] __attribute__((aligned(4))) = { 0x51U, 0x3AU, 0x20U, 0x25U, 0x30U, 0x32U, 0x64U, 0x20U, 0x25U, 0x30U, 0x32U, 0x64U, 0x20U, 0x25U, 0x30U, 0x32U, 0x64U, 0x20U, 0x25U, 0x30U, 0x32U, 0x64U, 0x0AU, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_63FA0[12] __attribute__((aligned(4))) = { 0x4CU, 0x41U, 0x4EU, 0x47U, 0x3AU, 0x25U, 0x73U, 0x20U, 0x0AU, 0x00U, 0x00U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_63FAC[12] __attribute__((aligned(4))) = { 0x69U, 0x6EU, 0x74U, 0x5FU, 0x30U, 0x34U, 0x5FU, 0x66U, 0x65U, 0x61U, 0x72U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_63FB8[8] __attribute__((aligned(4))) = { 0x69U, 0x6EU, 0x74U, 0x5FU, 0x30U, 0x34U, 0x00U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_63FC0[12] __attribute__((aligned(4))) = { 0x69U, 0x6EU, 0x74U, 0x5FU, 0x30U, 0x35U, 0x5FU, 0x66U, 0x65U, 0x61U, 0x72U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_63FCC[8] __attribute__((aligned(4))) = { 0x69U, 0x6EU, 0x74U, 0x5FU, 0x30U, 0x32U, 0x00U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_63FD4[8] __attribute__((aligned(4))) = { 0x69U, 0x6EU, 0x74U, 0x5FU, 0x30U, 0x33U, 0x00U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_63FDC[132] __attribute__((aligned(4))) = { 0x8EU, 0xBFU, 0x5BU, 0x82U, 0xB5U, 0x82U, 0xC2U, 0x5DU, 0x96U, 0xE2U, 0x5BU, 0x82U, 0xE0U, 0x82U, 0xF1U, 0x5DU, 0x82U, 0xF0U, 0x91U, 0x49U, 0x5BU, 0x82U, 0xA6U, 0x82U, 0xE7U, 0x5DU, 0x82U, 0xF1U, 0x82U, 0xC5U, 0x82U, 0xADU, 0x82U, 0xBEU, 0x82U, 0xB3U, 0x82U, 0xA2U, 0x00U, 0x00U, 0x49U, 0x6EU, 0x74U, 0x65U, 0x72U, 0x76U, 0x69U, 0x65U, 0x77U, 0x43U, 0x61U, 0x6CU, 0x63U, 0x00U, 0x00U, 0x00U, 0x4CU, 0x69U, 0x67U, 0x68U, 0x74U, 0x4DU, 0x61U, 0x69U, 0x6EU, 0x00U, 0x00U, 0x00U, 0x6DU, 0x6FU, 0x74U, 0x5FU, 0x6CU, 0x69U, 0x67U, 0x68U, 0x74U, 0x5FU, 0x63U, 0x61U, 0x6CU, 0x63U, 0x00U, 0x00U, 0x49U, 0x6EU, 0x74U, 0x65U, 0x72U, 0x76U, 0x69U, 0x65U, 0x77U, 0x44U, 0x69U, 0x73U, 0x70U, 0x00U, 0x00U, 0x00U, 0x6DU, 0x6FU, 0x74U, 0x5FU, 0x6CU, 0x69U, 0x67U, 0x68U, 0x74U, 0x5FU, 0x64U, 0x69U, 0x73U, 0x70U, 0x00U, 0x00U, 0x74U, 0x76U, 0x5FU, 0x6CU, 0x6FU, 0x67U, 0x6FU, 0x5FU, 0x64U, 0x69U, 0x73U, 0x70U, 0x00U, 0x00U, 0x00U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_64060[16] __attribute__((aligned(4))) = { 0x49U, 0x4EU, 0x54U, 0x5FU, 0x57U, 0x41U, 0x49U, 0x54U, 0x5FU, 0x4BU, 0x4FU, 0x57U, 0x00U, 0x00U, 0x00U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_64070[12] __attribute__((aligned(4))) = { 0x52U, 0x6FU, 0x62U, 0x44U, 0x69U, 0x73U, 0x70U, 0x43U, 0x6CU, 0x69U, 0x70U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_6407C[8] __attribute__((aligned(4))) = { 0x52U, 0x6FU, 0x62U, 0x45U, 0x78U, 0x65U, 0x63U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_64084[16] __attribute__((aligned(4))) = { 0x73U, 0x70U, 0x5FU, 0x77U, 0x69U, 0x6EU, 0x6EU, 0x65U, 0x72U, 0x73U, 0x5FU, 0x73U, 0x65U, 0x74U, 0x00U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_64094[12] __attribute__((aligned(4))) = { 0x57U, 0x49U, 0x4EU, 0x5FU, 0x57U, 0x41U, 0x49U, 0x54U, 0x00U, 0x00U, 0x00U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_640A0[88] __attribute__((aligned(4))) = { 0x4FU, 0x43U, 0x54U, 0x5FU, 0x43U, 0x48U, 0x49U, 0x4CU, 0x44U, 0x00U, 0x00U, 0x00U, 0x53U, 0x74U, 0x61U, 0x67U, 0x65U, 0x43U, 0x61U, 0x6CU, 0x63U, 0x00U, 0x00U, 0x00U, 0x42U, 0x61U, 0x63U, 0x6BU, 0x47U, 0x72U, 0x6FU, 0x75U, 0x6EU, 0x64U, 0x43U, 0x61U, 0x6CU, 0x63U, 0x00U, 0x00U, 0x46U, 0x6FU, 0x67U, 0x4DU, 0x61U, 0x69U, 0x6EU, 0x00U, 0x46U, 0x6FU, 0x67U, 0x4FU, 0x66U, 0x66U, 0x00U, 0x00U, 0x53U, 0x74U, 0x61U, 0x67U, 0x65U, 0x44U, 0x69U, 0x73U, 0x70U, 0x00U, 0x00U, 0x00U, 0x42U, 0x61U, 0x63U, 0x6BU, 0x47U, 0x72U, 0x6FU, 0x75U, 0x6EU, 0x64U, 0x44U, 0x69U, 0x73U, 0x70U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x10U };
 #pragma explicit_zero_data reset
 
 
@@ -98508,7 +98481,6 @@ typedef struct {
 
 extern f32 lbl_17_rodata_0[];
 extern PrologState lbl_1_bss_525C;
-extern u8 lbl_17_data_63E50[];
 typedef struct { u32 unk_0; } L801A6410;
 extern s32 lbl_801A66B4;
 extern s16 lbl_1_bss_964;
@@ -98532,8 +98504,8 @@ void _prolog(void) {
 
     state = &lbl_1_bss_525C;
     lbl_17_bss_10 = (InterviewEntry *)state;
-    lbl_17_bss_14 = (u32)fn_1_45D0(lbl_801A6410, 0x173C, (const char *)lbl_17_data_63E50, 0x240);
-    lbl_17_bss_18 = (u32)fn_1_45D0(lbl_801A6410, 0x173C, (const char *)lbl_17_data_63E50, 0x241);
+    lbl_17_bss_14 = (u32)fn_1_45D0(lbl_801A6410, 0x173C, "interview.c", 0x240);
+    lbl_17_bss_18 = (u32)fn_1_45D0(lbl_801A6410, 0x173C, "interview.c", 0x241);
     fn_1_3CF0((void *)lbl_17_bss_14, 0x80);
     fn_1_3CF0((void *)lbl_17_bss_18, 0x80);
     fn_1_47F74(0x8C);
@@ -98676,40 +98648,38 @@ typedef struct {
 extern InterviewCfg lbl_1_bss_58;
 typedef struct { u8 pad_0[5]; u8 unk_5; } InterviewInfo;
 void fn_17_3F0(void) {
-    const u8 *base;
     InterviewInfo *info;
     InterviewCfg *cfg;
     u32 n;
     u32 t;
     s32 neg;
     u32 mode;
-    base = (const u8 *)&lbl_17_data_0 + 0x60000;
     info = (InterviewInfo *)lbl_17_bss_10;
-    strcpy(lbl_1_bss_198, (const char *)(base + 0x3e5c));
-    strcpy(lbl_1_bss_198 + 0x40, (const char *)(base + 0x3e64));
+    strcpy(lbl_1_bss_198, "STRL");
+    strcpy(lbl_1_bss_198 + 0x40, "WAIT_0200");
     n = info->unk_5;
     if (n == 30) { t = 0; } else { t = n + 1; if (n > 30) t = n; }
-    sprintf((char *)(lbl_1_bss_198 + 0x80), (const char *)(base + 0x3e70), t);
-    strcpy(lbl_1_bss_198 + 0xc0, (const char *)(base + 0x3e80));
+    sprintf((char *)(lbl_1_bss_198 + 0x80), "BMP%02d_0300", t);
+    strcpy(lbl_1_bss_198 + 0xc0, "BGMINM0120_0240");
     n = info->unk_5;
     if (n == 30) { t = 0; } else { t = n + 1; if (n > 30) t = n; }
-    sprintf((char *)(lbl_1_bss_198 + 0x100), (const char *)(base + 0x3e90), lbl_1_data_370[t]);
-    strcpy(lbl_1_bss_198 + 0x140, (const char *)(base + 0x3e64));
-    strcpy(lbl_1_bss_198 + 0x180, (const char *)(base + 0x3ea0));
-    strcpy(lbl_1_bss_198 + 0x1c0, (const char *)(base + 0x3e64));
-    strcpy(lbl_1_bss_198 + 0x200, (const char *)(base + 0x3eac));
-    strcpy(lbl_1_bss_198 + 0x240, (const char *)(base + 0x3e64));
-    strcpy(lbl_1_bss_198 + 0x280, (const char *)(base + 0x3eb8));
-    strcpy(lbl_1_bss_198 + 0x2c0, (const char *)(base + 0x3e64));
-    strcpy(lbl_1_bss_198 + 0x300, (const char *)(base + 0x3ec4));
-    strcpy(lbl_1_bss_198 + 0x340, (const char *)(base + 0x3e64));
-    strcpy(lbl_1_bss_198 + 0x380, (const char *)(base + 0x3ed0));
-    strcpy(lbl_1_bss_198 + 0x3c0, (const char *)(base + 0x3e64));
-    strcpy(lbl_1_bss_198 + 0x400, (const char *)(base + 0x3edc));
-    strcpy(lbl_1_bss_198 + 0x440, (const char *)(base + 0x3ee8));
-    strcpy(lbl_1_bss_198 + 0x480, (const char *)(base + 0x3ef4));
-    strcpy(lbl_1_bss_198 + 0x4c0, (const char *)(base + 0x3f04));
-    strcpy(lbl_1_bss_198 + 0x500, (const char *)(base + 0x3f10));
+    sprintf((char *)(lbl_1_bss_198 + 0x100), "movie/ending/%s", lbl_1_data_370[t]);
+    strcpy(lbl_1_bss_198 + 0x140, "WAIT_0200");
+    strcpy(lbl_1_bss_198 + 0x180, "CAP01_0900");
+    strcpy(lbl_1_bss_198 + 0x1c0, "WAIT_0200");
+    strcpy(lbl_1_bss_198 + 0x200, "CAP02_0900");
+    strcpy(lbl_1_bss_198 + 0x240, "WAIT_0200");
+    strcpy(lbl_1_bss_198 + 0x280, "CAP03_0900");
+    strcpy(lbl_1_bss_198 + 0x2c0, "WAIT_0200");
+    strcpy(lbl_1_bss_198 + 0x300, "CAP04_0900");
+    strcpy(lbl_1_bss_198 + 0x340, "WAIT_0200");
+    strcpy(lbl_1_bss_198 + 0x380, "CAP05_0900");
+    strcpy(lbl_1_bss_198 + 0x3c0, "WAIT_0200");
+    strcpy(lbl_1_bss_198 + 0x400, "CAP06_0900");
+    strcpy(lbl_1_bss_198 + 0x440, "STRLWAIT");
+    strcpy(lbl_1_bss_198 + 0x480, "BGMOU_0200_0500");
+    strcpy(lbl_1_bss_198 + 0x4c0, "WAIT_0600");
+    strcpy(lbl_1_bss_198 + 0x500, "end");
     mode = lbl_801A66B4;
     neg = -1;
     cfg = &lbl_1_bss_58;
@@ -99132,8 +99102,8 @@ void fn_17_DB4(void) {
         return;
     }
     fn_1_A8EB0(10, 10);
-    fn_1_A8E78(((char *)lbl_17_data_63F14));
-    fn_1_A8E78(((char *)lbl_17_data_63F2C));
+    fn_1_A8E78("Push A    :Interview\n");
+    fn_1_A8E78("Push MENU :Title\n\n");
     mode = (fn_17_DB4_Mode *)lbl_17_bss_10;
     if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_10, 3) ||
         PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_25E98].unk_12, 3)) {
@@ -99212,10 +99182,10 @@ void fn_17_DB4(void) {
         fn_1_A8F40(0xFF);
     }
     kind = mode->unk_4;
-    fn_1_A8DD4(((char *)lbl_17_data_63F40), (s16)kind);
+    fn_1_A8DD4("WINNER TYPE:%2d", (s16)kind);
     name = lbl_1_data_20B14[fn_1_12C930(kind)];
     fn_1_7F49C(fn_1_12C710((s16)kind), 0, (char *)buf);
-    fn_1_A8DD4(((char *)lbl_17_data_63F50), name, buf);
+    fn_1_A8DD4("  %s(%s) \n", name, buf);
     for (i = 1; i < 5; i++) {
         kind = mode->unk_4;
         if (i == lbl_17_bss_FC) {
@@ -99225,22 +99195,22 @@ void fn_17_DB4(void) {
         }
         switch (i - 1) {
         case 0:
-            fn_1_A8DD4(((char *)lbl_17_data_63F5C), lbl_17_bss_FE);
+            fn_1_A8DD4("WINNER  COL:%2d \n", lbl_17_bss_FE);
             break;
         case 1:
-            fn_1_A8DD4(((char *)lbl_17_data_63F70), lbl_4_data_628E8[lbl_17_bss_54][lbl_17_bss_100 + 1]);
+            fn_1_A8DD4("CUP:%s \n", lbl_4_data_628E8[lbl_17_bss_54][lbl_17_bss_100 + 1]);
             break;
         case 2:
-            fn_1_A8DD4(((char *)lbl_17_data_63F7C), lbl_4_data_629B8[lbl_17_bss_54][lbl_17_bss_F8]);
+            fn_1_A8DD4("DFC:%s \n", lbl_4_data_629B8[lbl_17_bss_54][lbl_17_bss_F8]);
             fn_1_A8F40(0xFF);
-            fn_1_A8DD4(((char *)lbl_17_data_63F88),
+            fn_1_A8DD4("Q: %02d %02d %02d %02d\n",
                        fn_17_DB4_entry(kind, lbl_17_bss_100, lbl_17_bss_F8, 0),
                        fn_17_DB4_entry(kind, lbl_17_bss_100, lbl_17_bss_F8, 1),
                        fn_17_DB4_entry(kind, lbl_17_bss_100, lbl_17_bss_F8, 2),
                        fn_17_DB4_entry(kind, lbl_17_bss_100, lbl_17_bss_F8, 3));
             break;
         case 3:
-            fn_1_A8DD4(((char *)lbl_17_data_63FA0), lbl_17_data_62D1C[lbl_17_bss_54]);
+            fn_1_A8DD4("LANG:%s \n", lbl_17_data_62D1C[lbl_17_bss_54]);
             break;
         }
     }
@@ -99381,11 +99351,11 @@ void fn_17_1798(void) {
             switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->unk_88]) {
             case 3:
             case 4:
-                fn_1_97204((void *)lbl_17_bss_D8[1], (const char *)lbl_17_data_63FAC);
+                fn_1_97204((void *)lbl_17_bss_D8[1], "int_04_fear");
                 fn_1_154ED0((void *)((u8 (*)[0x138])&lbl_17_data_615DC)[lbl_17_bss_54]);
                 break;
             default:
-                fn_1_97204((void *)lbl_17_bss_D8[1], (const char *)lbl_17_data_63FB8);
+                fn_1_97204((void *)lbl_17_bss_D8[1], "int_04");
                 fn_1_154ED0((void *)((u8 (*)[0x138])&lbl_17_data_60D18)[lbl_17_bss_54]);
                 break;
             }
@@ -99393,11 +99363,11 @@ void fn_17_1798(void) {
             switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->unk_88]) {
             case 3:
             case 4:
-                fn_1_97204((void *)lbl_17_bss_D8[1], (const char *)lbl_17_data_63FC0);
+                fn_1_97204((void *)lbl_17_bss_D8[1], "int_05_fear");
                 fn_1_154ED0((void *)((u8 (*)[0x138])&lbl_17_data_61E54)[lbl_17_bss_54]);
                 break;
             default:
-                fn_1_97204((void *)lbl_17_bss_D8[1], (const char *)lbl_17_data_63FCC);
+                fn_1_97204((void *)lbl_17_bss_D8[1], "int_02");
                 fn_1_154ED0((void *)((u8 (*)[0x138])&lbl_17_data_5FB90)[lbl_17_bss_54]);
                 break;
             }
@@ -99405,11 +99375,11 @@ void fn_17_1798(void) {
             switch (lbl_17_data_62C34[lbl_17_bss_D8[0]->unk_88]) {
             case 3:
             case 4:
-                fn_1_97204((void *)lbl_17_bss_D8[1], (const char *)lbl_17_data_63FC0);
+                fn_1_97204((void *)lbl_17_bss_D8[1], "int_05_fear");
                 fn_1_154ED0((void *)((u8 (*)[0x138])&lbl_17_data_61E54)[lbl_17_bss_54]);
                 break;
             default:
-                fn_1_97204((void *)lbl_17_bss_D8[1], (const char *)lbl_17_data_63FD4);
+                fn_1_97204((void *)lbl_17_bss_D8[1], "int_03");
                 fn_1_154ED0((void *)((u8 (*)[0x138])&lbl_17_data_60454)[lbl_17_bss_54]);
                 break;
             }
@@ -99715,7 +99685,7 @@ void fn_17_2414(void) {
     fn_1_496FC(320.0f, 205.0f);
     if (lbl_17_bss_54 == 5) {
         title_width = fn_1_4B068(((char *)lbl_17_data_5EED4));
-        text = ((char *)lbl_17_data_63FDC);
+        text = "\216\277[\202\265\202\302]\226\342[\202\340\202\361]\202\360\221I[\202\246\202\347]\202\361\202\305\202\255\202\276\202\263\202\242";
     } else {
         text = ((char **)lbl_17_data_5EEEC)[lbl_17_bss_54];
         title_width = fn_1_4B068(text);
@@ -99861,7 +99831,7 @@ void fn_17_2938(void) {
         }
         fn_1_154F1C();
         if (lbl_17_bss_60.unk_10 != 0) {
-            fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_60.unk_10, (const char *)lbl_17_data_63E50, 1337);
+            fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_60.unk_10, "interview.c", 1337);
         }
         lbl_17_bss_60.unk_8 = mode->unk_4;
         p = (void *)fn_17_72C0(lbl_17_bss_60.unk_8);
@@ -99973,8 +99943,6 @@ extern void *memset(void *,int,u32);
 
 void fn_17_2D5C(u32 arg0, u32 arg1) {
     u8 *owner;
-    /* WARNING: compiler-diff device, not original code: strings addressed off the .data base (lbl_17_data_0 is the first object); needs the TU string objects */
-    u8 *data = (*(u8 (*)[])&lbl_17_data_0) + 0x60000;
 
     lbl_17_bss_12C = 0;
     lbl_17_bss_130 = 0;
@@ -99991,16 +99959,16 @@ void fn_17_2D5C(u32 arg0, u32 arg1) {
     lbl_17_bss_150 = arg1;
     fn_17_3C5C();
     fn_17_424C();
-    lbl_17_bss_C = (u32)fn_1_45D0(lbl_801A6410, (s32)fn_1_7BA08(0x20, 0x20, 0x40), (const char *)(data + 0x3E50), 0x758);
+    lbl_17_bss_C = (u32)fn_1_45D0(lbl_801A6410, (s32)fn_1_7BA08(0x20, 0x20, 0x40), "interview.c", 0x758);
     fn_1_435C((void *)arg0);
-    fn_1_3F8C((const char *)(data + 0x4004), (TaskCallback)fn_17_3090, 0, 5);
+    fn_1_3F8C("InterviewCalc", (TaskCallback)fn_17_3090, 0, 5);
     fn_1_435C((void *)arg1);
     fn_1_7BA48(lbl_17_bss_C);
-    fn_1_3F8C((const char *)(data + 0x4014), (TaskCallback)fn_1_7BAF8, (void *)lbl_17_bss_C, 3);
-    fn_1_3F8C((const char *)(data + 0x4020), (TaskCallback)fn_17_71DC, 0, 5);
-    fn_1_3F8C((const char *)(data + 0x4030), (TaskCallback)fn_17_3160, 0, 0xB);
-    fn_1_3F8C((const char *)(data + 0x4040), (TaskCallback)fn_17_72BC, 0, 0xC);
-    fn_1_3F8C((const char *)(data + 0x4050), (TaskCallback)fn_17_38C4, 0, 0x1C);
+    fn_1_3F8C("LightMain", (TaskCallback)fn_1_7BAF8, (void *)lbl_17_bss_C, 3);
+    fn_1_3F8C("mot_light_calc", (TaskCallback)fn_17_71DC, 0, 5);
+    fn_1_3F8C("InterviewDisp", (TaskCallback)fn_17_3160, 0, 0xB);
+    fn_1_3F8C("mot_light_disp", (TaskCallback)fn_17_72BC, 0, 0xC);
+    fn_1_3F8C("tv_logo_disp", (TaskCallback)fn_17_38C4, 0, 0x1C);
     fn_17_334C();
     fn_17_48D0();
     fn_17_49DC();
@@ -100174,7 +100142,7 @@ void fn_17_3270(void *arg0, void *arg1) {
     fn_17_4FE0();
 
     if (lbl_17_bss_C != 0) {
-        fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_C, (const char *)lbl_17_data_63E50, 0x81d);
+        fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_C, "interview.c", 0x81d);
         lbl_17_bss_C = 0;
     }
 
@@ -100376,7 +100344,7 @@ void fn_17_3A28(s16 a, s16 b, s16 c) {
         break;
     }
 
-    ((u8 **)lbl_17_bss_D8)[b] = fn_1_4630(lbl_801A6410, 0x4E0, (const char *)(((u8 *)lbl_17_data_63E50)), 0x927);
+    ((u8 **)lbl_17_bss_D8)[b] = fn_1_4630(lbl_801A6410, 0x4E0, (const char *)("interview.c"), 0x927);
     obj = ((u8 **)lbl_17_bss_D8)[b];
     fn_1_8F198(obj, a, 0x80000000, mask);
 
@@ -100390,7 +100358,7 @@ void fn_17_3A28(s16 a, s16 b, s16 c) {
         switch (table[*(s32 *)(((u8 **)lbl_17_bss_D8)[0] + 0x88)]) {
         case 3:
         case 4:
-            fn_1_934CC(obj, obj + 0x148, (const char *)(((u8 *)lbl_17_data_64060)));
+            fn_1_934CC(obj, obj + 0x148, (const char *)("INT_WAIT_KOW"));
             break;
         default:
             fn_1_934CC(obj, obj + 0x148, (const char *)(((u8 *)lbl_17_data_6309C)));
@@ -100426,7 +100394,7 @@ void fn_17_3A28(s16 a, s16 b, s16 c) {
     }
 
     fn_1_435C((void *)lbl_17_bss_150);
-    fn_1_3F8C((const char *)(((u8 *)lbl_17_data_64070)), (TaskCallback)fn_1_92530, (void *)obj, 10);
+    fn_1_3F8C((const char *)("RobDispClip"), (TaskCallback)fn_1_92530, (void *)obj, 10);
 }
 /* fzgx:end fn_17_3A28 */
 
@@ -100591,7 +100559,7 @@ void fn_17_416C(void) {
         lbl_17_bss_34[i] = (u32)-1;
         if (lbl_17_bss_D8[i] != 0) {
             fn_1_8F494(lbl_17_bss_D8[i]);
-            fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_D8[i], (const char *)lbl_17_data_63E50, 0x9e8);
+            fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_D8[i], "interview.c", 0x9e8);
             lbl_17_bss_D8[i] = 0;
         }
     }
@@ -100686,7 +100654,7 @@ void fn_17_424C(void) {
     if (!(lbl_17_bss_58 & 0x400000)) {
         return;
     }
-    obj = (fn_17_424C_Object *)(lbl_17_bss_198 = fn_1_4630(lbl_801A6410, 0x4E0, (const char *)((char *)lbl_17_data_63E50), 2592));
+    obj = (fn_17_424C_Object *)(lbl_17_bss_198 = fn_1_4630(lbl_801A6410, 0x4E0, "interview.c", 2592));
     switch ((31 - PPC_CNTLZW(((fn_17_424C_Mode *)lbl_17_bss_10)->unk_6)) & 3) {
     case 0:
         mask = 0x80000000;
@@ -100715,15 +100683,15 @@ void fn_17_424C(void) {
         obj->unk_8C = 1;
         fn_1_934CC(obj, obj->unk_148, (const char *)lbl_17_data_6309C);
         fn_1_435C((void *)lbl_17_bss_14C);
-        fn_1_3F8C((const char *)lbl_17_data_6407C, (TaskCallback)fn_1_8F62C, (void *)obj, 10);
-        fn_1_3F8C((const char *)lbl_17_data_64084, (TaskCallback)fn_17_4214, (void *)obj, 11);
+        fn_1_3F8C("RobExec", (TaskCallback)fn_1_8F62C, (void *)obj, 10);
+        fn_1_3F8C("sp_winners_set", (TaskCallback)fn_17_4214, (void *)obj, 11);
         break;
     case 8:
         fn_1_8F45C(obj, 8, 0x10000000, mask);
         obj->unk_8C = 3;
-        fn_1_934CC(obj, obj->unk_148, (const char *)lbl_17_data_64094);
+        fn_1_934CC(obj, obj->unk_148, "WIN_WAIT");
         fn_1_435C((void *)lbl_17_bss_14C);
-        fn_1_3F8C((const char *)lbl_17_data_6407C, (TaskCallback)fn_1_8F62C, (void *)obj, 10);
+        fn_1_3F8C("RobExec", (TaskCallback)fn_1_8F62C, (void *)obj, 10);
         break;
     }
     if (obj->unk_98 != level) {
@@ -100794,7 +100762,6 @@ typedef struct {
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
 
-extern u8 lbl_17_data_640A0[0x58];
 
 extern void *fn_80071268(void *, char *);
 extern void lbl_8006D9D8(fn_17_456C_Vec3 *);
@@ -100817,7 +100784,7 @@ void fn_17_456C(void) {
     }
     if (mode == 7) {
         s32 i;
-        u8 *model = fn_80071268((void *)state->entries[state->index], (char *)lbl_17_data_640A0);
+        u8 *model = fn_80071268((void *)state->entries[state->index], "OCT_CHILD");
         if (model != NULL) {
             for (i = 0; i < 30; i++) {
                 s32 row = (s16)(i / 10);
@@ -100863,7 +100830,7 @@ void fn_17_4858(void) {
     if ((lbl_17_bss_58 & 0x00400000) != 0 &&
         lbl_17_bss_198 != 0) {
         fn_1_8F494((void *)lbl_17_bss_198);
-        fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_198, (const char *)lbl_17_data_63E50, 0xae9);
+        fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_198, "interview.c", 0xae9);
         lbl_17_bss_198 = 0;
     }
 }
@@ -100873,19 +100840,19 @@ void fn_17_4858(void) {
 
 
 void fn_17_48D0(void) {
-    /* WARNING: compiler-diff device, not original code: strings addressed off the .data base (lbl_17_data_0 is the first object); needs the TU string objects */
-    u8 *base = (*(u8 (*)[420])&lbl_17_data_0) + 0x60000;
 
     fn_1_435C((void *)lbl_17_bss_14C);
-    fn_1_3F8C((const char *)(base + 0x40ac), (TaskCallback)fn_1_789E8, 0, 0x15);
-    fn_1_3F8C((const char *)(base + 0x40b8), (TaskCallback)fn_1_9A5CC, 0, 0x17);
+    fn_1_3F8C("StageCalc", (TaskCallback)fn_1_789E8, 0, 0x15);
+    fn_1_3F8C("BackGroundCalc", (TaskCallback)fn_1_9A5CC, 0, 0x17);
     fn_1_435C((void *)lbl_17_bss_150);
-    fn_1_3F8C((const char *)(base + 0x40c8), (TaskCallback)fn_1_7E9C4, 0, 4);
-    fn_1_3F8C((const char *)(base + 0x40d0), (TaskCallback)fn_1_7EAE8, 0, 0x1d);
-    fn_1_3F8C((const char *)(base + 0x40d8), (TaskCallback)fn_1_78EBC, 0, 7);
-    fn_1_3F8C((const char *)(base + 0x40e4), (TaskCallback)fn_1_9A7BC, 0, 10);
+    fn_1_3F8C("FogMain", (TaskCallback)fn_1_7E9C4, 0, 4);
+    fn_1_3F8C("FogOff", (TaskCallback)fn_1_7EAE8, 0, 0x1d);
+    fn_1_3F8C("StageDisp", (TaskCallback)fn_1_78EBC, 0, 7);
+    fn_1_3F8C("BackGroundDisp", (TaskCallback)fn_1_9A7BC, 0, 10);
     fn_1_7ACDC(0x31);
 }
+/* Unknown retail object: .data 0x640F4, a word 0x10 between the fn_17_48D0 and fn_17_49DC string literals; no reader found. */
+__declspec(section ".data") u32 lbl_17_data_640F4 = 0x10;
 /* fzgx:end fn_17_48D0 */
 
 /* fzgx:begin fn_17_49B8 */
@@ -101034,17 +101001,17 @@ void fn_17_49DC(void) {
     fn_80008BEC(&lbl_17_bss_308, 0, 4);
     fn_80008BEC(&lbl_17_bss_30C, 0, 4);
     if (entry.unk_C & 0x04000000) {
-        lbl_17_bss_30C = fn_1_4630(lbl_801A6410, 0xA20, (const char *)lbl_17_data_63E50, 2936);
+        lbl_17_bss_30C = fn_1_4630(lbl_801A6410, 0xA20, "interview.c", 2936);
         fn_80006E10("vehicle_parts/");
         fn_1_14D728(&entry.unk_10, lbl_17_bss_30C);
         fn_80006E10("..");
-        lbl_17_bss_308 = fn_1_4630(lbl_801A6410, 0x440, (const char *)lbl_17_data_63E50, 2942);
+        lbl_17_bss_308 = fn_1_4630(lbl_801A6410, 0x440, "interview.c", 2942);
         ((fn_17_49DC_Model *)lbl_17_bss_308)->unk_3BA = 0;
         ((fn_17_49DC_Model *)lbl_17_bss_308)->unk_3A0 = lbl_17_bss_30C;
         ((fn_17_49DC_Model *)lbl_17_bss_308)->unk_390 = 0x04000000;
         ((fn_17_49DC_Model *)lbl_17_bss_308)->unk_324 = -1;
     } else {
-        lbl_17_bss_308 = fn_1_4630(lbl_801A6410, 0x440, (const char *)lbl_17_data_63E50, 2951);
+        lbl_17_bss_308 = fn_1_4630(lbl_801A6410, 0x440, "interview.c", 2951);
         ((fn_17_49DC_Model *)lbl_17_bss_308)->unk_3BA = 0;
         DCFlushRange(lbl_17_bss_308, 0x460);
         fn_1_7F518(entry.unk_2, name, 0);
@@ -101087,7 +101054,7 @@ void fn_17_49DC(void) {
         return;
     }
     /* retail stores a word at 0x8 (stw), though symbols.txt types lbl_17_bss_3 as byte data */
-    lbl_17_bss_8 = fn_1_45D0(lbl_801A6410, 0x10440, (const char *)lbl_17_data_63E50, 3043);
+    lbl_17_bss_8 = fn_1_45D0(lbl_801A6410, 0x10440, "interview.c", 3043);
     machine->unk_5 = machine->unk_81A0;
     lbl_17_bss_8->unk_10424 = 0;
     lbl_17_bss_8->unk_10428 = fn_1_FDC00;
@@ -101153,7 +101120,7 @@ void fn_17_4E54(void) {
             fn_1_14E5E4(object->field_3a0, 1.0f, index);
         } else {
             if (object->kind_328 >= 0x29)
-                OSPanic(lbl_17_data_63E50, 0xc20, lbl_17_data_64150);
+                OSPanic("interview.c", 0xc20, "type is invalid\n");
             entry = (fn_17_4E54_InterviewEntry *)((u8 *)state->object_308 + 0x334) + index;
             fn_1_556B8(entry->value_0->value_0);
             lbl_8006DAEC();
@@ -101215,7 +101182,7 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     v2 = p_lbl_17_bss_0->unk_308;
     v1 = lbl_801A6410;
     v3 = 3134;
-    fn_1_46B4(v1, (void *)v2, (const char *)&lbl_17_data_63E50, v3);
+    fn_1_46B4(v1, (void *)v2, "interview.c", v3);
     p_lbl_17_bss_0->unk_308 = 0;
     }
     v5 = p_lbl_17_bss_0->unk_30C;
@@ -101228,7 +101195,7 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     v6 = p_lbl_17_bss_0->unk_30C;
     v7 = lbl_801A6410;
     v8 = 3139;
-    fn_1_46B4(v7, (void *)v6, (const char *)&lbl_17_data_63E50, v8);
+    fn_1_46B4(v7, (void *)v6, "interview.c", v8);
     p_lbl_17_bss_0->unk_30C = 0;
     }
     v10 = lbl_1_bss_6D82C;
@@ -101241,7 +101208,7 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     if (p_lbl_17_bss_0->unk_8 != 0) {
     fn_1_FDFF4();
     v12 = lbl_801A6410;
-    fn_1_46B4(v12, (void *)p_lbl_17_bss_0->unk_8, (const char *)&lbl_17_data_63E50, 3152);
+    fn_1_46B4(v12, (void *)p_lbl_17_bss_0->unk_8, "interview.c", 3152);
     }
 }
 /* fzgx:end fn_17_4FE0 */
@@ -101249,7 +101216,6 @@ void fn_17_4FE0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 /* fzgx:begin fn_17_50F0 */
 
 /* the fn_17_4E54 message */
-char lbl_17_data_64150[] = "type is invalid\n";
 
 /* The interview objects and .bss that fn_17_50F0 (the debug menu input) and fn_17_58E0 (its display) share */
 typedef struct IvCamera {
@@ -101728,7 +101694,7 @@ void fn_17_5C24(void) {
     }
     if ((lbl_17_bss_58 & 0x800000) && obj->value == desc->unk_84 + 0x122) {
         object = (u8 *)lbl_17_bss_D8[1];
-        fn_1_935E4((void *)object, (void *)(object + 0x148), (const char *)(((u8 *)"INT_ADD")), 30.0f);
+        fn_1_935E4((void *)object, (void *)(object + 0x148), (const char *)("INT_ADD"), 30.0f);
         lbl_17_bss_3 = 1;
     }
     if (lbl_17_bss_1 == 1) {
@@ -101739,19 +101705,19 @@ void fn_17_5C24(void) {
         InterviewMode *mode = (InterviewMode *)lbl_17_bss_D8[0];
         switch (modes[mode->mode]) {
         case 2:
-            fn_17_67C4(((u8 *)"INT_MIKE_HI"));
+            fn_17_67C4("INT_MIKE_HI");
             break;
         case 1:
-            fn_17_67C4(((u8 *)"INT_MIKE"));
+            fn_17_67C4("INT_MIKE");
             break;
         case 0:
-            fn_17_67C4(((u8 *)"INT_MIKE_LOW"));
+            fn_17_67C4("INT_MIKE_LOW");
             break;
         case 3:
-            fn_17_67C4(((u8 *)"INT_MIKE_KOW_HI"));
+            fn_17_67C4("INT_MIKE_KOW_HI");
             break;
         case 4:
-            fn_17_67C4(((u8 *)"INT_MIKE_KOW"));
+            fn_17_67C4("INT_MIKE_KOW");
             break;
         }
     }
@@ -101761,7 +101727,7 @@ void fn_17_5C24(void) {
         switch (modes[mode->mode]) {
         case 3:
         case 4:
-            fn_17_67C4(((u8 *)lbl_17_data_64060));
+            fn_17_67C4("INT_WAIT_KOW");
             break;
         default:
             fn_17_67C4(((u8 *)lbl_17_data_6309C));
@@ -101775,7 +101741,6 @@ void fn_17_5C24(void) {
 }
 #pragma explicit_zero_data on
 __declspec(section ".data") u32 lbl_17_data_64378 __attribute__((aligned(4))) = 0xC7382A7EU;
-__declspec(section ".data") u8 lbl_17_data_6437C[208] __attribute__((aligned(4))) = { 0x5FU, 0x42U, 0x4FU, 0x41U, 0x52U, 0x44U, 0x00U, 0x00U, 0x49U, 0x4EU, 0x54U, 0x5FU, 0x57U, 0x41U, 0x49U, 0x54U, 0x5FU, 0x4DU, 0x49U, 0x4BU, 0x45U, 0x5FU, 0x48U, 0x49U, 0x00U, 0x00U, 0x00U, 0x00U, 0x49U, 0x4EU, 0x54U, 0x5FU, 0x57U, 0x41U, 0x49U, 0x54U, 0x5FU, 0x4DU, 0x49U, 0x4BU, 0x45U, 0x00U, 0x00U, 0x00U, 0x49U, 0x4EU, 0x54U, 0x5FU, 0x57U, 0x41U, 0x49U, 0x54U, 0x5FU, 0x4DU, 0x49U, 0x4BU, 0x45U, 0x5FU, 0x4CU, 0x4FU, 0x57U, 0x00U, 0x00U, 0x00U, 0x49U, 0x4EU, 0x54U, 0x5FU, 0x57U, 0x41U, 0x49U, 0x54U, 0x5FU, 0x4DU, 0x49U, 0x4BU, 0x45U, 0x5FU, 0x4BU, 0x4FU, 0x57U, 0x5FU, 0x48U, 0x49U, 0x00U, 0x00U, 0x00U, 0x00U, 0x49U, 0x4EU, 0x54U, 0x5FU, 0x57U, 0x41U, 0x49U, 0x54U, 0x5FU, 0x4DU, 0x49U, 0x4BU, 0x45U, 0x5FU, 0x4BU, 0x4FU, 0x57U, 0x00U, 0x00U, 0x00U, 0x49U, 0x4EU, 0x54U, 0x5FU, 0x4DU, 0x49U, 0x4BU, 0x45U, 0x5FU, 0x48U, 0x49U, 0x5FU, 0x57U, 0x41U, 0x49U, 0x54U, 0x00U, 0x00U, 0x00U, 0x00U, 0x49U, 0x4EU, 0x54U, 0x5FU, 0x4DU, 0x49U, 0x4BU, 0x45U, 0x5FU, 0x57U, 0x41U, 0x49U, 0x54U, 0x00U, 0x00U, 0x00U, 0x49U, 0x4EU, 0x54U, 0x5FU, 0x4DU, 0x49U, 0x4BU, 0x45U, 0x5FU, 0x4CU, 0x4FU, 0x57U, 0x5FU, 0x57U, 0x41U, 0x49U, 0x54U, 0x00U, 0x00U, 0x00U, 0x49U, 0x4EU, 0x54U, 0x5FU, 0x4DU, 0x49U, 0x4BU, 0x45U, 0x5FU, 0x4BU, 0x4FU, 0x57U, 0x5FU, 0x48U, 0x49U, 0x5FU, 0x57U, 0x41U, 0x49U, 0x54U, 0x00U, 0x00U, 0x00U, 0x00U, 0x49U, 0x4EU, 0x54U, 0x5FU, 0x4DU, 0x49U, 0x4BU, 0x45U, 0x5FU, 0x4BU, 0x4FU, 0x57U, 0x5FU, 0x57U, 0x41U, 0x49U, 0x54U, 0x00U, 0x00U, 0x00U };
 #pragma explicit_zero_data reset
 /* fzgx:end fn_17_5C24 */
 
@@ -101811,7 +101776,7 @@ void fn_17_602C(void) {
 
     value = lbl_17_bss_60.unk_10;
     if (value != 0) {
-        fn_1_46B4(lbl_801A6410, (void *)value, (const char *)lbl_17_data_63E50, 0xed7);
+        fn_1_46B4(lbl_801A6410, (void *)value, "interview.c", 0xed7);
     }
 }
 /* fzgx:end fn_17_602C */
@@ -101960,7 +101925,7 @@ void fn_17_613C(void) {
     for (i = 0; i < work->entry_counts[work->index]; i++) {
         entry = &work->entries[work->index][i];
         model = fn_80071268((void *)base, (char *)entry->name);
-        if (strcmp((const char *)entry->name, (char *)lbl_17_data_6437C) == 0) {
+        if (strcmp((const char *)entry->name, "_BOARD") == 0) {
         f32 rate = lbl_8006D21C(0x71C);
         fn_17_613C_InterviewVec pos;
         fn_17_613C_InterviewVec ofs = {0.0f, 0.0f, -0.01f};
@@ -102071,40 +102036,34 @@ void fn_17_65F4(void) {
 
 /* fzgx:begin fn_17_66C0 */
 
-/* WARNING: compiler-diff device, not original code: retail keeps table+0x2c34 in a register for lhax; without it the offset folds into lha (8 lines) */
-#pragma opt_propagation off
 void fn_17_66C0(Obj_17_bss_60 *interview) {
-    /* WARNING: compiler-diff device, not original code: strings addressed off the .data base (lbl_17_data_0 is the first object); needs the TU string objects */
-    u8 *table = (*(u8 (*)[420])&lbl_17_data_0) + 0x60000;
     s32 mode = lbl_17_bss_D8[0]->unk_88;
     u8 *object = (u8 *)lbl_17_bss_D8[1];
-    s16 *modes = (s16 *)(table + 0x2c34);
 
-    switch (modes[mode]) {
+    switch (lbl_17_data_62C34[mode]) {
     case 2:
         fn_1_935E4((void *)object, (void *)(object + 0x148),
-                   (const char *)(table + 0x4384), 30.0f);
+                   "INT_WAIT_MIKE_HI", 30.0f);
         break;
     case 1:
         fn_1_935E4((void *)object, (void *)(object + 0x148),
-                   (const char *)(table + 0x4398), 30.0f);
+                   "INT_WAIT_MIKE", 30.0f);
         break;
     case 0:
         fn_1_935E4((void *)object, (void *)(object + 0x148),
-                   (const char *)(table + 0x43a8), 30.0f);
+                   "INT_WAIT_MIKE_LOW", 30.0f);
         break;
     case 3:
         fn_1_935E4((void *)object, (void *)(object + 0x148),
-                   (const char *)(table + 0x43bc), 30.0f);
+                   "INT_WAIT_MIKE_KOW_HI", 30.0f);
         break;
     case 4:
         fn_1_935E4((void *)object, (void *)(object + 0x148),
-                   (const char *)(table + 0x43d4), 30.0f);
+                   "INT_WAIT_MIKE_KOW", 30.0f);
         break;
     }
     lbl_17_bss_2 = 1;
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_17_66C0 */
 
 /* fzgx:begin fn_17_67C4 */
@@ -102251,34 +102210,29 @@ void fn_17_69EC(void *arg0, f32 farg0) {
 /* fzgx:begin fn_17_6B2C */
 
 
-/* WARNING: compiler-diff device, not original code: retail keeps table+0x2c34 in a register for lhax; without it the offset folds into lha (8 lines) */
-#pragma opt_propagation off
 void fn_17_6B2C(Obj_17_bss_60 *interview) {
-    u8 *table = (u8 *)&lbl_17_data_0 + 0x60000;
     Obj_17_bss_D8 *globals = (Obj_17_bss_D8 *)lbl_17_bss_D8;
     u32 mode = globals->unk_0[0]->unk_88;
     u8 *object = (u8 *)globals->unk_0[1];
-    s16 *modes = (s16 *)(table + 0x2c34);
-    switch (modes[mode]) {
+    switch (lbl_17_data_62C34[mode]) {
     case 2:
-        fn_1_935E4((void *)object, (void *)(object + 0x148), (const char *)(table + 0x43e8), 30.0f);
+        fn_1_935E4((void *)object, (void *)(object + 0x148), "INT_MIKE_HI_WAIT", 30.0f);
         break;
     case 1:
-        fn_1_935E4((void *)object, (void *)(object + 0x148), (const char *)(table + 0x43fc), 30.0f);
+        fn_1_935E4((void *)object, (void *)(object + 0x148), "INT_MIKE_WAIT", 30.0f);
         break;
     case 0:
-        fn_1_935E4((void *)object, (void *)(object + 0x148), (const char *)(table + 0x440c), 30.0f);
+        fn_1_935E4((void *)object, (void *)(object + 0x148), "INT_MIKE_LOW_WAIT", 30.0f);
         break;
     case 3:
-        fn_1_935E4((void *)object, (void *)(object + 0x148), (const char *)(table + 0x4420), 30.0f);
+        fn_1_935E4((void *)object, (void *)(object + 0x148), "INT_MIKE_KOW_HI_WAIT", 30.0f);
         break;
     case 4:
-        fn_1_935E4((void *)object, (void *)(object + 0x148), (const char *)(table + 0x4438), 30.0f);
+        fn_1_935E4((void *)object, (void *)(object + 0x148), "INT_MIKE_KOW_WAIT", 30.0f);
         break;
     }
     lbl_17_bss_3 = 1;
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_17_6B2C */
 
 /* fzgx:begin fn_17_6C30 */
@@ -102434,12 +102388,12 @@ void fn_17_6C30(Obj_17_bss_60 *entry) {
         s16 *modes = (s16 *)(((u8 *)((u8 *)lbl_17_data_62C34)));
         s32 kind = modes[lbl_17_bss_D8[0]->unk_88];
         if (kind == 4 || kind == 3) {
-            sprintf((char *)buf, (const char *)(((u8 *)"int_com2_%d")), index + 1);
+            sprintf((char *)buf, (const char *)("int_com2_%d"), index + 1);
         } else {
-            sprintf((char *)buf, (const char *)(((u8 *)"int_com_%d")), index + 1);
+            sprintf((char *)buf, (const char *)("int_com_%d"), index + 1);
         }
     } else {
-        sprintf((char *)buf, (const char *)(((u8 *)"int_%s_%d")), name, index + 1);
+        sprintf((char *)buf, (const char *)("int_%s_%d"), name, index + 1);
     }
     fn_1_97204((void *)lbl_17_bss_D8[1], (const char *)buf);
     lbl_17_bss_D6 = -0x14;
@@ -102447,8 +102401,6 @@ void fn_17_6C30(Obj_17_bss_60 *entry) {
     fn_8004BF0C((void *)(((AdxPlayer *)lbl_1_bss_6EAD0)->handle), -0x14);
 }
 #pragma explicit_zero_data on
-__declspec(section ".data") u8 lbl_17_data_64458[4] __attribute__((aligned(4))) = { 0x00U, 0x00U, 0x00U, 0x00U };
-__declspec(section ".data") u8 lbl_17_data_6445C[120] __attribute__((aligned(4))) = { 0x69U, 0x6EU, 0x74U, 0x5FU, 0x35U, 0x30U, 0x00U, 0x00U, 0x64U, 0x6CU, 0x67U, 0x00U, 0x25U, 0x73U, 0x5FU, 0x69U, 0x6EU, 0x74U, 0x2EU, 0x62U, 0x69U, 0x6EU, 0x00U, 0x00U, 0x25U, 0x73U, 0x5FU, 0x69U, 0x6EU, 0x74U, 0x5FU, 0x65U, 0x2EU, 0x62U, 0x69U, 0x6EU, 0x00U, 0x00U, 0x00U, 0x00U, 0x25U, 0x73U, 0x5FU, 0x69U, 0x6EU, 0x74U, 0x5FU, 0x67U, 0x2EU, 0x62U, 0x69U, 0x6EU, 0x00U, 0x00U, 0x00U, 0x00U, 0x25U, 0x73U, 0x5FU, 0x69U, 0x6EU, 0x74U, 0x5FU, 0x66U, 0x2EU, 0x62U, 0x69U, 0x6EU, 0x00U, 0x00U, 0x00U, 0x00U, 0x25U, 0x73U, 0x5FU, 0x69U, 0x6EU, 0x74U, 0x5FU, 0x73U, 0x2EU, 0x62U, 0x69U, 0x6EU, 0x00U, 0x00U, 0x00U, 0x00U, 0x25U, 0x73U, 0x5FU, 0x69U, 0x6EU, 0x74U, 0x5FU, 0x69U, 0x2EU, 0x62U, 0x69U, 0x6EU, 0x00U, 0x00U, 0x00U, 0x00U, 0x66U, 0x61U, 0x6CU, 0x63U, 0x6FU, 0x6EU, 0x5FU, 0x69U, 0x6EU, 0x74U, 0x2EU, 0x62U, 0x69U, 0x6EU, 0x00U, 0x00U };
 #pragma explicit_zero_data reset
 /* fzgx:end fn_17_6C30 */
 
@@ -102466,30 +102418,24 @@ extern s16 fn_1_12CB04(s16);
 extern int sprintf(char *, const char *, ...);
 extern void fn_1_97204(void *, const char *);
 extern void fn_8004BF0C(void *, s32);
-#pragma push
-/* WARNING: compiler-diff device, not original code: without it (and the push/pop) 47 diff lines */
-#pragma opt_propagation off
 void fn_17_6D60(Event *event) {
- /* WARNING: compiler-diff device, not original code: strings addressed off the .data base (lbl_17_data_0 is the first object); needs the TU string objects */
- const char *data=(*(const char (*)[])&lbl_17_data_0)+0x60000;
  char name[0x80];
  Model *first=(Model *)lbl_17_bss_D8[0];
  s16 type=fn_1_12C710(first->index);
  const char *prefix=lbl_1_data_20D1C[fn_1_12C930(first->index)];
  Model *model=(Model *)lbl_17_bss_D8[0];
- sprintf((char *)name,(const char *)(data+0x417c),prefix,event->unk_C+1);
+ sprintf((char *)name,"%s_%d",prefix,event->unk_C+1);
  switch(fn_1_12CB04(type)) {
  case 2:{Model *p,*q;fn_1_97204((void *)model,(const char *)name);
- p=(Model *)lbl_17_bss_D8[2];sprintf((char *)name,(const char *)(data+0x4184),event->unk_C+1);fn_1_97204((void *)p,(const char *)name);
- {s16 index=event->unk_C;event=(Event*)lbl_17_bss_D8[3];sprintf((char *)name,(const char *)(data+0x418c),index+1);fn_1_97204((Model*)event,(const char *)name);}break;}
- case 1:{Model *p;fn_1_97204((void *)model,(const char *)name);{s16 index=event->unk_C;event=(Event*)lbl_17_bss_D8[2];sprintf((char *)name,(const char *)(data+0x4194),index+1);fn_1_97204((Model*)event,(const char *)name);}break;}
+ p=(Model *)lbl_17_bss_D8[2];sprintf((char *)name,"san_%d",event->unk_C+1);fn_1_97204((void *)p,(const char *)name);
+ {s16 index=event->unk_C;event=(Event*)lbl_17_bss_D8[3];sprintf((char *)name,"gen_%d",index+1);fn_1_97204((Model*)event,(const char *)name);}break;}
+ case 1:{Model *p;fn_1_97204((void *)model,(const char *)name);{s16 index=event->unk_C;event=(Event*)lbl_17_bss_D8[2];sprintf((char *)name,"goma_%d",index+1);fn_1_97204((Model*)event,(const char *)name);}break;}
  case 0:fn_1_97204((void *)model,(const char *)name);break;
  }
- {s32 offset=type*2;const char *times=data+0x2c88;s16 delay=*(const s16*)(times+offset);
+ {s16 delay=lbl_17_data_62C88[type];
  lbl_17_bss_D6=delay;lbl_1_bss_6EAB4&=~0x2c;
  fn_8004BF0C((void *)(((Chain *)lbl_1_bss_6EAD0)->handle),delay);}
 }
-#pragma pop
 /* fzgx:end fn_17_6D60 */
 
 /* fzgx:begin fn_17_6F30 */
@@ -102519,7 +102465,6 @@ typedef struct InterviewSubstate {
 /* interview.c file-scope objects, in retail order: MWCC addresses them off one section base. */
 
 
-extern u8 lbl_17_data_64458[4];
 
 extern void fn_1_97204(void *, const char *);
 extern int strcmp(const char *, const char *);
@@ -102527,7 +102472,7 @@ extern void fn_8004BF0C(void *, s32);
 
 void fn_17_6F30(fn_17_6F30_InterviewObject *object) {
     InterviewText *text;
-    u8 *value;
+    const char *value;
     u32 flags;
     s32 result;
     InterviewSubstate *substate;
@@ -102535,7 +102480,7 @@ void fn_17_6F30(fn_17_6F30_InterviewObject *object) {
 
     text = object->text;
     if (text->text[0] == 0) {
-        value = lbl_17_data_64458;
+        value = "";
     } else {
         u8 *cursor;
 
@@ -102544,11 +102489,11 @@ void fn_17_6F30(fn_17_6F30_InterviewObject *object) {
             cursor++;
         }
         *cursor = 0;
-        value = text->text;
+        value = (const char *)text->text;
     }
     substate = (InterviewSubstate *)lbl_17_bss_D8;
     fn_1_97204((void *)substate->field4, (const char *)value);
-    result = strcmp((const char *)value, (const char *)lbl_17_data_6445C);
+    result = strcmp((const char *)value, "int_50");
     flags = lbl_17_bss_58;
     if (result == 0) {
         flags = flags | 0x00800000;
@@ -102574,11 +102519,11 @@ extern void fn_1_97204(void *, const char *);
 
 void fn_17_7020(Obj_17_bss_60 *object) {
     fn_17_7020_InterviewText *text;
-    u8 *value;
+    const char *value;
 
     text = (fn_17_7020_InterviewText *)object->unk_14;
     if (text->text[0] == 0) {
-        value = lbl_17_data_64458;
+        value = "";
     } else {
         u8 *cursor;
 
@@ -102587,7 +102532,7 @@ void fn_17_7020(Obj_17_bss_60 *object) {
             cursor++;
         }
         *cursor = 0;
-        value = text->text;
+        value = (const char *)text->text;
     }
     fn_1_97204((void *)lbl_17_bss_D8[1], (const char *)value);
 }
@@ -102668,7 +102613,6 @@ extern void fn_1_458A0(File_72C0 *, u32, u32, u32);
 extern void fn_1_45850(File_72C0 *);
 
 u32 fn_17_72C0(u32 arg0) {
-    u8 *base = (u8 *)&lbl_17_data_0 + 0x60000;
     char buf[128];
     Entry_72C0 *q;
     Entry_72C0 *p;
@@ -102676,34 +102620,34 @@ u32 fn_17_72C0(u32 arg0) {
     char *name;
     int i;
 
-    fn_80006E10((char *)(base + 0x4464));
+    fn_80006E10("dlg");
     name = lbl_1_data_20D1C[(s16)fn_1_12C930(arg0)];
     switch (lbl_17_bss_54) {
     case 5:
-        sprintf((char *)buf, (char *)(base + 0x4468), name);
+        sprintf((char *)buf, "%s_int.bin", name);
         break;
     case 0:
-        sprintf((char *)buf, (char *)(base + 0x4474), name);
+        sprintf((char *)buf, "%s_int_e.bin", name);
         break;
     case 1:
-        sprintf((char *)buf, (char *)(base + 0x4484), name);
+        sprintf((char *)buf, "%s_int_g.bin", name);
         break;
     case 2:
-        sprintf((char *)buf, (char *)(base + 0x4494), name);
+        sprintf((char *)buf, "%s_int_f.bin", name);
         break;
     case 3:
-        sprintf((char *)buf, (char *)(base + 0x44a4), name);
+        sprintf((char *)buf, "%s_int_s.bin", name);
         break;
     case 4:
-        sprintf((char *)buf, (char *)(base + 0x44b4), name);
+        sprintf((char *)buf, "%s_int_i.bin", name);
         break;
     }
     if (fn_1_45730(buf, &file) == 0) {
-        fn_1_45730((char *)(base + 0x44c4), &file);
+        fn_1_45730("falcon_int.bin", &file);
     }
     {
         const u32 size = (fn_1_45B2C(&file) + 0x1f) & ~0x1f;
-        p = (Entry_72C0 *)fn_1_4630(lbl_801A6410, size, (char *)(base + 0x3e50), 0x118f);
+        p = (Entry_72C0 *)fn_1_4630(lbl_801A6410, size, "interview.c", 0x118f);
         fn_1_458A0(&file, (u32)p, size, 0);
     }
     fn_1_45850(&file);
@@ -102711,7 +102655,7 @@ u32 fn_17_72C0(u32 arg0) {
     for (i = 0; i < 16; i++, q++) {
         q->unk_134 += (u32)p;
     }
-    fn_80006E10((char *)(base + 0x4108));
+    fn_80006E10("..");
     return (u32)p;
 }
 /* fzgx:end fn_17_72C0 */
