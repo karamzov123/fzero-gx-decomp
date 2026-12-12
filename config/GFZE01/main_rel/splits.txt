@@ -128,7 +128,7 @@ rel/main_rel/background_d.c:
 
 rel/main_rel/sound/fn_1_9FE74.c:
 	.text       start:0x0009FE74 end:0x000A5C98 align:4
-	.data       start:0x00033EF0 end:0x00033FF0 align:8
+	.data       start:0x0002CD30 end:0x00033FF0 align:8
 	.bss        start:0x0006EA98 end:0x0006F520 align:8
 
 rel/main_rel/memcard.c:
@@ -991,7 +991,7 @@ rel/main_rel/data/lbl_1_data_27E20.c:
 	.data       start:0x00027E20 end:0x0002A0C0 align:8
 
 rel/main_rel/data/lbl_1_data_2CD20.c:
-	.data       start:0x0002CD20 end:0x00033EF0 align:8
+	.data       start:0x0002CD20 end:0x0002CD30 align:8
 
 rel/main_rel/data/lbl_1_data_3D670.c:
 	.data       start:0x0003D670 end:0x0003D680 align:8
