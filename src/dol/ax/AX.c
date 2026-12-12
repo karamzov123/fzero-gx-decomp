@@ -1,3 +1,4 @@
+/* dol/ax is built with the default flags: no per-unit extra_cflags (the five -inline on,noauto units match without it). */
 #include <types.h>
 #include <dolphin/os/OSInterrupt.h>
 #include "types.h"

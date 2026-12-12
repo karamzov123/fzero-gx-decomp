@@ -3705,10 +3705,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
+    "extra_cflags": [],
     "collapsed": true
   },
   {
@@ -3734,10 +3731,7 @@
     "status": "matching",
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.2.5n",
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
+    "extra_cflags": [],
     "collapsed": true
   },
   {
@@ -3787,10 +3781,7 @@
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ]
+    "extra_cflags": []
   },
   {
     "module": "main",
@@ -3816,10 +3807,7 @@
     "status": "matching",
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.2.5n",
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ],
+    "extra_cflags": [],
     "collapsed": true
   },
   {
@@ -4811,10 +4799,7 @@
     "status": "matching",
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.2.5n",
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ]
+    "extra_cflags": []
   },
   {
     "module": "main",
