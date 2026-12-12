@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
@@ -129,10 +130,18 @@ static const char *lbl_3_data_345C[10][6] = {
     {"Change Pen Size", "", "", "", "", "\x83y\x83\x93\x83T\x83" "C\x83Y\x82\xCC\x95\xCF\x8DX"},
     {"Display Grid", "", "", "", "", "\x83O\x83\x8A\x83" "b\x83h\x82\xCC\x95\\\x8E\xA6"},
     {"Syringe", "", "", "", "", "\x83X\x83|\x83" "C\x83g"},
+#if VERSION == VERSION_JPN
+    {"Choose", "", "", "", "", "\x8C\x88\x92\xE8"},
+#else
     {"Select", "", "", "", "", "\x8C\x88\x92\xE8"},
+#endif
     {"Back", "", "", "", "", "\x82\xE0\x82\xC7\x82\xE9"},
     {"Change Color", "", "", "", "", "\x90" "F\x82\xCC\x95\xCF\x8DX"},
+#if VERSION == VERSION_JPN
+    {"[EMBLEM EDITOR] MANUAL", "", "", "", "", "[EMBLEM EDITOR] MANUAL"},
+#else
     {"[EMBLEM EDITOR] HELP", "", "", "", "", "[EMBLEM EDITOR] MANUAL"},
+#endif
 };
 
 u32 lbl_3_bss_A1768 = 0;
@@ -191,7 +200,7 @@ void fn_3_130C8(void) {
     lbl_3_bss_A1784 = &lbl_3_bss_A17A0.unk_20;
     fn_1_47F74(0x86);
     fn_1_A176C(*lbl_1_bss_6EAD0[0], 8);
-    lbl_3_bss_A17A0.unk_20 = fn_1_45D0(lbl_801A6410, 0x2000, "emblem.c", 0x94);
+    lbl_3_bss_A17A0.unk_20 = fn_1_45D0(lbl_801A6410, 0x2000, "emblem.c", VERSION_SELECT(0x94, 0x94, 0x96));
     fn_80008BEC((void *)lbl_3_bss_A17A0.unk_20, 0, 0x2000);
     lbl_3_bss_A17A0.unk_C = 0;
     lbl_3_bss_A17A0.unk_E = 0;
@@ -205,7 +214,7 @@ void fn_3_130C8(void) {
     lbl_3_bss_A17A0.unk_14 = 0;
     lbl_3_bss_A17A0.unk_28 = 0;
     lbl_3_bss_A17CC = 0;
-    lbl_3_bss_A176C = (u32 *)fn_1_45D0(lbl_801A6410, 0x3b8, "emblem.c", 0xa6);
+    lbl_3_bss_A176C = (u32 *)fn_1_45D0(lbl_801A6410, 0x3b8, "emblem.c", VERSION_SELECT(0xa6, 0xa6, 0xa8));
     n = (s16)fn_3_13D98("./emblem/sample.bin", lbl_3_bss_A176C);
     lbl_3_bss_A17CC = n + fn_3_13EA4("./emblem/chara.bin", lbl_3_bss_A176C + n);
     for (i = lbl_3_bss_A17CC; i < 0xee; i++) {
@@ -231,14 +240,14 @@ void fn_3_1338C(void) {
     fn_3_1563C();
     fn_3_19C50();
     fn_3_142C4();
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_A17A0.unk_20, "emblem.c", 0xd1);
+    fn_1_46B4(lbl_801A6410, lbl_3_bss_A17A0.unk_20, "emblem.c", VERSION_SELECT(0xd1, 0xd1, 0xd3));
     for (i = 0; i < lbl_3_bss_A17CC; i++) {
         v = lbl_3_bss_A176C[i];
         if (v != 0) {
-            fn_1_46B4(lbl_801A6410, v, "emblem.c", 0xd6);
+            fn_1_46B4(lbl_801A6410, v, "emblem.c", VERSION_SELECT(0xd6, 0xd6, 0xd8));
         }
     }
-    fn_1_46B4(lbl_801A6410, (u32)lbl_3_bss_A176C, "emblem.c", 0xd8);
+    fn_1_46B4(lbl_801A6410, (u32)lbl_3_bss_A176C, "emblem.c", VERSION_SELECT(0xd8, 0xd8, 0xda));
     fn_1_48140(0x86);
 }
 
@@ -357,7 +366,7 @@ void fn_3_137AC(void) {
     }
 
     pkt = lbl_1_rodata_26F8;
-    pkt.image = 0x8606;
+    pkt.image = VERSION_SELECT(0x8606, 0x8606, 0x8605);
     pkt.x = 165.0f;
     pkt.y = 38.0f;
     pkt.z = 50.0f;
@@ -413,7 +422,7 @@ void fn_3_139F0(void) {
     fn_1_495C8(1);
     fn_1_4955C(0.8f, 0.8f);
     pkt = lbl_1_rodata_26F8;
-    pkt.image = 0x8602;
+    pkt.image = VERSION_SELECT(0x8602, 0x8602, 0x863F);
     pkt.x = 148.0f;
     pkt.y = 148.0f;
     pkt.z = 9.0f;
@@ -476,7 +485,7 @@ u32 fn_3_13D98(const char *path, u32 *out) {
         }
         if (size != 0) {
             for (i = 0; i < count; i++) {
-                lbl_3_bss_A176C[i] = fn_1_45D0(lbl_801A6410, 0x2000, "emblem.c", 0x236);
+                lbl_3_bss_A176C[i] = fn_1_45D0(lbl_801A6410, 0x2000, "emblem.c", VERSION_SELECT(0x236, 0x23b, 0x238));
                 fn_80008BEC((void *)lbl_3_bss_A176C[i], 0, 0x2000);
                 fn_1_458A0(header, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
                 fn_80008BA8((void *)lbl_3_bss_A176C[i], buffer, 0x2000);
@@ -510,7 +519,7 @@ u32 fn_3_13EA4(const char *path, u32 *output) {
                     (i == limit - 2 && fn_1_F7BE4(0x21) != 0) ||
                     (i == limit - 1 && fn_1_F7BE4(0x21) != 0) ||
                     (fn_1_F7BE4(i) != 0)) {
-                    out[(u8)count] = fn_1_45D0(lbl_801A6410, 0x2000, "emblem.c", 0x27b);
+                    out[(u8)count] = fn_1_45D0(lbl_801A6410, 0x2000, "emblem.c", VERSION_SELECT(0x27b, 0x280, 0x26a));
                     fn_80008BEC((void *)out[(u8)count], 0, 0x2000);
                     fn_1_458A0(header, buffer, 0x2000, ((i << 13) + 0x1f) & ~0x1f);
                     fn_80008BA8((void *)out[(u8)count], buffer, 0x2000);
@@ -551,10 +560,10 @@ void fn_3_14080(void) {
     EmblemEntry *entry;
 
     i = 0;
-    lbl_3_bss_A1770 = (u32 *)fn_1_45D0(lbl_801A6410, 0x200, "emblem.c", 0x2d1);
-    lbl_3_bss_A1774 = (u32 *)fn_1_45D0(lbl_801A6410, 0x200, "emblem.c", 0x2d2);
+    lbl_3_bss_A1770 = (u32 *)fn_1_45D0(lbl_801A6410, 0x200, "emblem.c", VERSION_SELECT(0x2d1, 0x2d6, 0x2c0));
+    lbl_3_bss_A1774 = (u32 *)fn_1_45D0(lbl_801A6410, 0x200, "emblem.c", VERSION_SELECT(0x2d2, 0x2d7, 0x2c1));
     for (; i < 0x80; i++) {
-        lbl_3_bss_A1770[i] = fn_1_45D0(lbl_801A6410, 0x2000, "emblem.c", 0x2d6);
+        lbl_3_bss_A1770[i] = fn_1_45D0(lbl_801A6410, 0x2000, "emblem.c", VERSION_SELECT(0x2d6, 0x2db, 0x2c5));
         lbl_3_bss_A1774[i] = 0;
         fn_80008BEC((void *)lbl_3_bss_A1770[i], 0, 0x2000);
         entry = lbl_3_bss_A17D4;
@@ -602,23 +611,23 @@ void fn_3_142C4(void) {
 
     for (i = 0; i < 0x80; i++) {
         if (lbl_3_bss_A1770[i] != 0) {
-            fn_1_46B4(lbl_801A6410, lbl_3_bss_A1770[i], "emblem.c", 0x321);
+            fn_1_46B4(lbl_801A6410, lbl_3_bss_A1770[i], "emblem.c", VERSION_SELECT(0x321, 0x326, 0x310));
             lbl_3_bss_A1770[i] = 0;
         }
 
         if (lbl_3_bss_A1774[i] != 0) {
-            fn_1_46B4(lbl_801A6410, lbl_3_bss_A1774[i], "emblem.c", 0x326);
+            fn_1_46B4(lbl_801A6410, lbl_3_bss_A1774[i], "emblem.c", VERSION_SELECT(0x326, 0x32b, 0x315));
             lbl_3_bss_A1774[i] = 0;
         }
     }
 
     if (lbl_3_bss_A1774 != 0) {
-        fn_1_46B4(lbl_801A6410, (u32)lbl_3_bss_A1774, "emblem.c", 0x32e);
+        fn_1_46B4(lbl_801A6410, (u32)lbl_3_bss_A1774, "emblem.c", VERSION_SELECT(0x32e, 0x333, 0x31d));
         lbl_3_bss_A1774 = 0;
     }
 
     if (lbl_3_bss_A1770 != 0) {
-        fn_1_46B4(lbl_801A6410, (u32)lbl_3_bss_A1770, "emblem.c", 0x334);
+        fn_1_46B4(lbl_801A6410, (u32)lbl_3_bss_A1770, "emblem.c", VERSION_SELECT(0x334, 0x339, 0x323));
         lbl_3_bss_A1770 = 0;
     }
 }

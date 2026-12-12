@@ -780,9 +780,14 @@
       "fn_3_146BC"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01"],
     "mw_version": null,
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_next_for": {
+      "GFZJ01": {
+        ".data": "lbl_3_data_35B0"
+      }
+    }
   },
   {
     "module": "customize",
