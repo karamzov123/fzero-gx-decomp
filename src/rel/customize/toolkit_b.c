@@ -5144,7 +5144,6 @@ void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, 
 }
 
 void fn_3_28378(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
-    u32 fzgx_value;
     s16 c = arg2;
     s32 d = arg3;
     FontVertexCallback fnptr = fn_3_2406C;
@@ -5181,8 +5180,7 @@ void fn_3_28378(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
     packet.x = (arg0 - 8);
     packet.y = (arg1 + 1);
     packet.z = c;
-    fzgx_value = 0x100007;
-    packet.unk30 = fzgx_value;
+    packet.unk30 = 0x100007;
     if (fnptr) {
         packet.unk50 = fnptr;
         packet.unk30 |= 0x4000000;
