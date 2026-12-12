@@ -4087,3 +4087,27 @@ remaining `src/rel/customize/data/*.c` units (128 records in `state/dataimports/
 
 Customize data units: 14 -> 0 (code units 20 -> 9, pool maps 9 -> 0). USA-verified: 16/16 hashes,
 `fzgx lint` 0 findings; Japan and PAL configure.
+
+### `main_rel`: seven one-unit TUs own their neighbouring data (2026-12-12)
+
+`rel_define.py` was run on both direct-unit neighbours of every run of `main_rel` data-import units. Seven
+runs pass for exactly one neighbour (the other fails on layout or code), and are applied:
+
+| TU | now owns | form | readers |
+|---|---|---|---|
+| `ranking_d.c` | `.rodata` 0xDA20..0xDAE8 | three `const u16` id lists ending in `0xFFFF` | none by name |
+| `mode.c` | `.bss` 0x970..0x978 | `u8 lbl_1_bss_970[8]` | `_prolog.c` and other modules |
+| `stcoli.c` | `.bss` 0x3BE8..0x3C00 | `u8 lbl_1_bss_3BE8[24]` | none by name |
+| `ptclput.c` | `.bss` 0x6EA90..0x6EA98 | three scalars after the code (reverse definition order) | `ptclput.c` only |
+| `prog_b.c` | `.bss` 0x6F638..0x6F640 | `u32 lbl_1_bss_6F638` | `driver.c` |
+| `reset.c` | `.bss` 0x7AD58..0x7AD60 | `u8 lbl_1_bss_7AD58` | `mdlload.c` |
+| `custom_memcard_b.c` | `.bss` 0x8E3D0..0x8E428 | five arrays, reverse definition order | `sel_static_disp.c` |
+
+Only `ptclput.c` is also its objects' sole reader; the others rest on adjacency plus the layout check. Every
+function is byte-identical. 8 data units retired (110 -> 102 in `main_rel`). USA-verified: 16/16 hashes, lint
+clean; Japan and PAL configure.
+
+The other runs fail: `.rodata` runs between direct TUs are literal pools whose order `rel_define` cannot
+reproduce (camera, game, ptclput, face, enemy_ctrl_d, rep_memcard, ranking_c); most `.data` runs hold objects
+the TU's header types do not match ("definitions do not match the units"); the remaining `.bss` runs need typed
+definitions of `Obj_*` views or sit next to TUs that are still split into block units.

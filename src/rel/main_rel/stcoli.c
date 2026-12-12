@@ -320,6 +320,8 @@ ColiRuntime *lbl_1_bss_3BE4;
 
 static s8 stcoli_debug_course = -1;
 
+u8 lbl_1_bss_3BE8[24];
+
 static inline Fn1_1384C_Found *fn_1_1384C_find(ColiElem *elem, Fn1_1384C_List **list) {
     u32 boff;
     u8 *str;

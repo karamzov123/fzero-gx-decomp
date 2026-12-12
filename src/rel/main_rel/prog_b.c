@@ -19,6 +19,8 @@ extern void fn_80072378(void);
 Perspective lbl_1_bss_6F608;
 Perspective lbl_1_bss_6F620;
 
+u32 lbl_1_bss_6F638;
+
 f32 fn_1_A6FE8(void) {
     if (fn_1_A5DC4()) {
         return 1.7777778f;
