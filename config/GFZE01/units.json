@@ -8454,12 +8454,23 @@
       "fn_1_4DCB8"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_resize_for": {
+      "GFZJ01": {
+        ".text": ["fn_1_4A0D8", "fn_1_4D784"]
+      }
+    },
+    "split_next_for": {
+      "GFZJ01": {
+        ".rodata": "lbl_1_rodata_26F8",
+        ".data": "lbl_1_data_1C500"
+      }
+    }
   },
   {
     "module": "main_rel",
