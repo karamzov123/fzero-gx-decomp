@@ -4068,7 +4068,6 @@ void fn_1_E49D4(void) {
 /* fzgx-tu: fn_1_E4A38 */
 
 
-#pragma opt_propagation off
 void fn_1_E4A38(PhysObj *arg0, s16 arg1, s16 arg2, Cb arg3) {
     u32 v0;
     u32 v1;
@@ -4169,7 +4168,6 @@ void fn_1_E4A38(PhysObj *arg0, s16 arg1, s16 arg2, Cb arg3) {
     }
 }
 
-#pragma opt_propagation reset
 
 /* fzgx-tu: fn_1_E50F0 */
 #include "game/main_rel/phys_types.h"
@@ -5142,7 +5140,6 @@ typedef struct {
     s16 unk_2F0;
 } PhysDebugState;
 
-#pragma opt_common_subs off
 void fn_1_E7524(PhysDebugObj *obj) {
     const char *words[5] = {"e", "m", "u", "mu", "k"};
     s16 i;
@@ -5194,7 +5191,6 @@ void fn_1_E7524(PhysDebugObj *obj) {
         }
     }
 }
-#pragma opt_common_subs reset
 
 /* fzgx-tu: fn_1_E7764 */
 #include "game/pad.h"
