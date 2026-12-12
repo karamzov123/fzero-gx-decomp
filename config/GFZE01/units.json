@@ -16561,9 +16561,21 @@
       "fn_4_ADF0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_resize_for": {
+      "GFZJ01": {
+        ".text": [
+          "fn_4_AC58"
+        ]
+      }
+    },
+    "split_next_for": {
+      "GFZJ01": {
+        ".data": "lbl_4_data_2F78"
+      }
+    }
   },
   {
     "module": "option",

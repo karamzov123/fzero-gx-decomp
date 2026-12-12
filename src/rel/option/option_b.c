@@ -34,7 +34,11 @@ void (*lbl_4_data_2F0C[3])(void) = {fn_4_AD44, fn_4_ADAC, fn_4_ADF0};
 s32 lbl_4_data_2F18 = -1;  /* current state */
 s32 lbl_4_data_2F1C = -1;  /* next state */
 char *lbl_4_data_2F60[6] = {
+#if VERSION == VERSION_JPN
+    "Please choice. ", "", "", "", "",
+#else
     "Use \x83\xad or \x83\xb5 to choose. ", "", "", "", "",
+#endif
     "\x83\xad\x82\xa9\x83\xb5\x82\xc5\x8d\x80\x96\xda\x82\xf0\x91I\x82\xf1\x82\xc5\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81" "B",
 };
 
@@ -77,6 +81,9 @@ u32 fn_4_ABB0(void) {
 
 void fn_4_AC58(void) {
     fn_1_1380F0(lbl_4_data_2F60[lbl_801A66B4]);
+#if VERSION == VERSION_JPN
+    fn_1_13ABA8(0x28000000);
+#else
     if ((u8)fn_1_B7C00() || (s32)lbl_4_bss_5630.unk_22 == 2) {
         fn_1_13ABA8(0);
     } else {
@@ -86,6 +93,7 @@ void fn_4_AC58(void) {
         fn_1_13ABA8(0x28000000);
 #endif
     }
+#endif
     if (lbl_4_data_2F18 >= 0) {
         lbl_4_data_2F0C[lbl_4_data_2F18]();
     }
