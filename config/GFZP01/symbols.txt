@@ -1633,6 +1633,7 @@ fn_8006E294 = .text:0x8006F880; // type:label
 mathutil_mtxA_rotate_x = .text:0x8006F910; // type:function size:0x74 force_active
 mathutil_mtxA_rotate_y = .text:0x8006F984; // type:function size:0x8C force_active
 mathutil_mtxA_rotate_z = .text:0x8006FA10; // type:function size:0x74 force_active
+mathutil_mtxA_rotate_z_s_c = .text:0x8006FA1C; // type:label
 mathutil_mtxA_from_quat = .text:0x8006FA84; // type:function size:0xA8 force_active
 mathutil_quat_mult = .text:0x8006FB2C; // type:function size:0x74 force_active
 func_80008378 = .text:0x8006FBA0; // type:function size:0x48 force_active
