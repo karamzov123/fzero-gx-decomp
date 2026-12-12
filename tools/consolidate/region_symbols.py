@@ -23,7 +23,7 @@ How an object is placed:
   Every region symbol that carries a USA name inside the range must land exactly where
   this tool puts it (the check that the mapping is right); a disagreement stops --apply.
 """
-import argparse, difflib, pathlib, re, struct, sys
+import argparse, difflib, glob, pathlib, re, struct, sys
 
 LINE = re.compile(r'^(\S+) = (\.\w+):0x([0-9A-Fa-f]+);(.*)$')
 SECNAMES = {1: '.text', 2: '.ctors', 3: '.dtors', 4: '.rodata', 5: '.data', 6: '.bss'}
@@ -250,8 +250,12 @@ def main():
     ulines, uents = parse(cfgdir(USA) / 'symbols.txt')
     rpath = cfgdir(a.version) / 'symbols.txt'
     rlines, rents = parse(rpath)
-    urel = Rel(f'orig/{USA}/files/enemy_line/main.rel')
-    rrel = Rel(f'orig/{a.version}/files/enemy_line/main.rel')
+    def rel_path(v):
+        if a.module == 'main_rel':
+            return f'orig/{v}/files/enemy_line/main.rel'
+        return glob.glob(f'orig/{v}/files/f*.{a.module}.rel')[0]
+    urel = Rel(rel_path(USA))
+    rrel = Rel(rel_path(a.version))
     edits, bad, blocks_by_sec = [], False, {}
     for spec in a.range:
         sec, rng = spec.split(':')

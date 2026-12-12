@@ -341,7 +341,8 @@ config.libs = [
 #   "split_end_for": {<VERSION>: {<section>: <first omitted USA symbol>}} (optional),
 #   "split_resize_for": {<VERSION>: {<section>: [<resized function>, ...]}} (optional),
 #   "split_next_for": {<VERSION>: {<section>: <USA symbol right after the section>}} (optional:
-#       the section spans its first symbol both tables place up to that symbol)}
+#       the section spans its first symbol both tables place up to that symbol; a "0x..." value
+#       is the region address of the section's end, for the last unit of a module)}
 # As in dtk-template: "matching" alone is Matching (every version); with "matching_for"
 # it is MatchingFor(*matching_for). Other versions build only the units that match them,
 # from their own symbols.txt (GFZE01 names at their addresses); their splits are the
@@ -474,8 +475,12 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                 if next_at is not None:
                     shared = sorted((a, rg_syms[s][1]) for s, (ssec, a, _) in us_syms.items()
                                     if ssec == sec and lo <= a < hi and s in rg_syms and rg_syms[s][0] == sec)
-                    us_sec, us_addr, _ = us_syms.get(next_at, (None, 0, 0))
-                    rg_sec, rg_addr, _ = rg_syms.get(next_at, (None, 0, 0))
+                    if next_at.startswith("0x"):
+                        # the last object of the module: its end is the region section's end
+                        us_sec, us_addr, rg_sec, rg_addr = sec, hi, sec, int(next_at, 16)
+                    else:
+                        us_sec, us_addr, _ = us_syms.get(next_at, (None, 0, 0))
+                        rg_sec, rg_addr, _ = rg_syms.get(next_at, (None, 0, 0))
                     if (resizes or not shared or us_sec != sec or rg_sec != sec or us_addr != hi
                             or any(x[1] >= y[1] for x, y in zip(shared, shared[1:]))
                             or shared[-1][1] >= rg_addr):
