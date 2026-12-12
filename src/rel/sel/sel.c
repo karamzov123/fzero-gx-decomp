@@ -1117,24 +1117,6 @@ typedef struct {
     u32 unk_8;
 } fn_10_6518_Bss9C;
 
-/* fn_10_73AC */
-struct S8B3A0 {
-    u8 pad0[0x94];
-    u32 unk_94;
-    u32 unk_98;
-    u8 pad_9C[2];
-    u8 unk_9E;
-    u8 pad_9F[0xA1];
-    u32 unk_140;
-};
-
-/* fn_10_73AC */
-struct fn_10_73AC_S9C8 {
-    u8 pad0[0xA];
-    s8 fA;
-    u8 pad1[0xC - 0xB];
-};
-
 /* fn_10_75D4 */
 typedef struct {
     u8 unk_0;
@@ -5529,9 +5511,6 @@ void fn_10_7320(void) {
 
 /* fzgx:begin fn_10_73AC */
 void fn_10_73AC(void) {
-    struct { struct fn_10_73AC_S9C8 *p; } rows;
-    /* volatile: the manager fields are re-read after each call in the loop */
-    volatile struct S8B3A0 *base;
     s16 count = 0;
     s16 i;
     s32 *sp;
@@ -5540,26 +5519,8 @@ void fn_10_73AC(void) {
     if (lbl_10_bss_14 == -1) {
         fn_1_4C10();
     }
-
-    {
-        u32 flags = ((struct S8B3A0 *)&lbl_1_bss_8B3A0)->unk_140;
-        s32 ready;
-
-        if ((flags & 0x80000000) != 0 &&
-            (flags & 0x40000000) == 0 &&
-            (((struct S8B3A0 *)&lbl_1_bss_8B3A0)->unk_94 & 8) == 0) {
-            ready = 1;
-        } else {
-            if (fn_1_4C10() != 0) {
-                ready = 1;
-            } else {
-                ready = 0;
-            }
-        }
-
-        if (ready != 0) {
-            return;
-        }
+    if (is_busy()) {
+        return;
     }
 
     sp = &lbl_10_bss_14;
@@ -5570,23 +5531,20 @@ void fn_10_73AC(void) {
         return;
     }
 
-    rows.p = &(*(struct fn_10_73AC_S9C8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9C8))[0];
-    base = (struct S8B3A0 *)&lbl_1_bss_8B3A0;
-    for (i = 0; i < 4;
-         rows.p = (struct fn_10_73AC_S9C8 *)((u8 *)rows.p + 0xC), i++) {
-        if (rows.p->fA == -1) {
+    for (i = 0; i < 4; i++) {
+        if (lbl_1_bss_9C8[i].unk_a == -1) {
             continue;
         }
 
-        if (PPC_RLWNM(base->unk_98, (i + 1) & 31, 31, 31) == 0) {
+        if (PPC_RLWNM(lbl_1_bss_8B3A0.unk_98, (i + 1) & 31, 31, 31) == 0) {
             continue;
         }
 
-        if (((lbl_1_bss_9F8[base->unk_9E].pressed.buttons >> 12) & 1) != 0) {
+        if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_8B3A0.unk_9E].pressed.buttons, 12) != 0) {
             count++;
         }
 
-        if (((lbl_1_bss_9F8[base->unk_9E].pressed.buttons >> 12) & 1) != 0) {
+        if (PAD_BIT(lbl_1_bss_9F8[lbl_1_bss_8B3A0.unk_9E].pressed.buttons, 12) != 0) {
             fn_1_12F150(i, 2, 1);
         }
     }
