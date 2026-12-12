@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
 #include "sofdec/sj.h"
@@ -4677,7 +4678,11 @@ void fn_10_4D78(void) {
     u32 filled;
 
     selected = lbl_1_bss_8B3A0.unk_9E;
-    if (lbl_1_bss_8B3A0.unk_94 & 0x30) {
+    if ((lbl_1_bss_8B3A0.unk_94 & 0x30)
+#if VERSION == VERSION_PAL
+        && lbl_1_bss_966 != 20 && lbl_1_bss_966 != 16
+#endif
+    ) {
         for (i = 0; i < 4; i++) {
             s16 id = lbl_1_bss_8B3A0.players[i].car;
             if (id != -1 && (id > 40 || (s16)fn_1_152840(id, (fn_10_4AE0_Sig_fn_1_152840_Entry *)lbl_10_bss_1C, lbl_10_bss_1A, lbl_10_bss_18) == 0)) {
