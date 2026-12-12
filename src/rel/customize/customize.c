@@ -3452,8 +3452,6 @@ void fn_3_5CE4(Vec3 *pos, Vec3 *target) {
 
 
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off (36 diff lines without) */
-#pragma opt_propagation off
 void fn_3_5D84(s16 index) {
     lbl_3_bss_20860[index].value = -1;
     if (lbl_3_bss_140[index].flags & 0x80000000) {
@@ -3469,7 +3467,6 @@ void fn_3_5D84(s16 index) {
         }
     }
 }
-#pragma opt_propagation reset
 
 /* ==== fn_3_5E88 ==== */
 
