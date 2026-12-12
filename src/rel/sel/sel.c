@@ -1382,15 +1382,7 @@ typedef struct {
 } fn_10_95A0_SelBlock;
 
 /* fn_10_9788 */
-struct fn_10_9788_lbl_1_bss_962 {
-    s16 unk_0;
-};
-
-/* fn_10_9788 */
 struct NavigationTable { s16 entry[12][8]; };
-
-/* fn_10_9788 */
-struct ControllerState { u8 pad_0[10]; s8 unk_A; u8 pad_B; };
 
 /* fn_10_A0E8 */
 struct SelState98 {
@@ -2115,7 +2107,7 @@ void fn_10_924C(SelCarEntry *arg0);
 void fn_10_948C(void *context, void *arg);
 void fn_10_95A0(fn_10_95A0_SelBlock *data);
 void fn_10_96F8(void *first, void *second);
-void fn_10_9788(void *argInput);
+void fn_10_9788(SelState *menu);
 s16 fn_10_A0E8(SelState *state);
 void fn_10_A25C(SelObjA25C *obj);
 void fn_10_A480(struct fn_10_A480_Arg0 *arg0);
@@ -6557,16 +6549,13 @@ static inline s16 countControllers(void) {
     s16 i;
     s16 count = 0;
     for (i = 0; i < 4; i++) {
-        if ((*(u32 (*)[])&lbl_1_bss_980)[i] == 0x09000000 || (*(u32 (*)[])&lbl_1_bss_980)[i] == 0x88000000 ||
-            (*(u32 (*)[])&lbl_1_bss_980)[i] == 0x8B100000 || (*(u32 (*)[])&lbl_1_bss_980)[i] == 0x08000000) count++;
+        if ((u32)lbl_1_bss_980[i] == 0x09000000 || (u32)lbl_1_bss_980[i] == 0x88000000 ||
+            (u32)lbl_1_bss_980[i] == 0x8B100000 || (u32)lbl_1_bss_980[i] == 0x08000000) count++;
     }
     return count;
 }
 
-void fn_10_9788(void *argInput) {
-    u32 v0;
-    s16 v1;
-    u32 v3;
+void fn_10_9788(SelState *menu) {
     static const struct NavigationTable nav = {{
         {-1, 4, 1, 2, -1, 3, -1, 7},
         {-1, 3, -1, 0, -1, -1, -1, 4},
@@ -6582,25 +6571,22 @@ void fn_10_9788(void *argInput) {
         {-1, -1, -1, -1, -1, -1, -1, -1},
     }};
     struct NavigationTable loc_4;
-    struct { u32 value; } v4;
+    SelCourse *course;
+    SelCourseSlot *slot;
     s16 movement;
     s16 i;
     s16 j;
-    u8 *state;
     s16 direction;
-    void *arg0 = argInput;
 
-    v0 = *(u32 *)((u8 *)arg0 + 164);
-    v1 = ((*((struct fn_10_9788_lbl_1_bss_962 *)&lbl_1_bss_962)).unk_0 - 14);
-    v3 = v0 + v1 * 148;
-    v4.value = *(s16 *)(v3 + 20) << 2;
+    course = &menu->unk_A4[(s16)(lbl_1_bss_962 - 14)];
+    slot = &course->unk_0[course->unk_14];
     loc_4 = nav;
 
     for (i = 0; i < 4; i++) {
         direction = -1;
-        if (((*(u32 (*)[])&lbl_1_bss_980)[i] == 0x09000000 || (*(u32 (*)[])&lbl_1_bss_980)[i] == 0x88000000 ||
-             (*(u32 (*)[])&lbl_1_bss_980)[i] == 0x8B100000 || (*(u32 (*)[])&lbl_1_bss_980)[i] == 0x08000000) &&
-            PPC_RLWNM(*(u32 *)((*(u8 (*)[])&lbl_1_bss_8B3A0) + 0x98), (i + 1) & 31, 31, 31)) {
+        if (((u32)lbl_1_bss_980[i] == 0x09000000 || (u32)lbl_1_bss_980[i] == 0x88000000 ||
+             (u32)lbl_1_bss_980[i] == 0x8B100000 || (u32)lbl_1_bss_980[i] == 0x08000000) &&
+            PPC_RLWNM(lbl_1_bss_8B3A0.unk_98, (i + 1) & 31, 31, 31)) {
             if ((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 3)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 3))) direction = 0;
             if ((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 2)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 2))) direction = 1;
             if ((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 0)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 0))) direction = 2;
@@ -6614,9 +6600,9 @@ void fn_10_9788(void *argInput) {
             if (((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 1)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 1))) &&
                 ((PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 2)) || (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 2)))) direction = 7;
             if (direction != -1) {
-                s16 next = loc_4.entry[*(s16 *)(v3 + v4.value)][direction];
+                s16 next = loc_4.entry[slot->value][direction];
                 if (next != -1) {
-                    *(s16 *)(v3 + v4.value) = next;
+                    slot->value = next;
                     fn_1_12F128(i);
                     fn_1_A2D84(0xA9010000);
                     lbl_801A66A8 = 0;
@@ -6626,8 +6612,8 @@ void fn_10_9788(void *argInput) {
     }
     movement = 0;
     for (j = 0; j < 4; j++) {
-        if ((*(struct ControllerState (*)[])&lbl_1_bss_9C8)[j].unk_A != -1 &&
-            PPC_RLWNM(*(u32 *)((*(u8 (*)[])&lbl_1_bss_8B3A0) + 0x98), (j + 1) & 31, 31, 31)) {
+        if (lbl_1_bss_9C8[j].unk_a != -1 &&
+            PPC_RLWNM(lbl_1_bss_8B3A0.unk_98, (j + 1) & 31, 31, 31)) {
             if (PAD_BIT(lbl_1_bss_9F8[j].pressed.buttons, 9)) movement--;
             if ((PAD_BIT(lbl_1_bss_9F8[j].pressed.buttons, 8)) || fn_1_12F228()) movement++;
             if ((PAD_BIT(lbl_1_bss_9F8[j].pressed.buttons, 8)) || fn_1_12F228()) {
@@ -6637,23 +6623,22 @@ void fn_10_9788(void *argInput) {
             }
         }
     }
-    state = (*(u8 (*)[])&lbl_1_bss_8B3A0);
-    if (*(u32 *)(state + 0x94) & 0x200) {
+    if (lbl_1_bss_8B3A0.unk_94 & 0x200) {
         if (movement > 0) {
-            *(s16 *)arg0 = *(s16 *)(v3 + v4.value);
+            menu->unk_0 = slot->value;
             fn_1_A2D84(0xA9010100);
-            switch (*(s16 *)arg0) {
+            switch (menu->unk_0) {
             case 10: fn_1_A2D84(0xA9100300); break;
             case 9: fn_1_A2D84(0xA9100200); break;
             }
             fn_1_12F1E8(0);
         }
     } else if (movement > 0) {
-        s16 value = *(s16 *)(v3 + v4.value);
+        s16 value = slot->value;
         if (value != 0 || countControllers() >= 2) {
-            *(s16 *)arg0 = value;
+            menu->unk_0 = value;
             fn_1_A2D84(0xA9010100);
-            switch (*(s16 *)arg0) {
+            switch (menu->unk_0) {
             case 10: fn_1_A2D84(0xA9100300); break;
             case 9: fn_1_A2D84(0xA9100200); break;
             }
@@ -6661,57 +6646,57 @@ void fn_10_9788(void *argInput) {
         }
     }
     if (movement < 0 &&
-        ((*(u32 *)(state + 0x94) & 0x40000000) == 0 ||
-         (*(u32 *)(state + 0x94) & 0x4000) != 0)) {
+        ((lbl_1_bss_8B3A0.unk_94 & 0x40000000) == 0 ||
+         (lbl_1_bss_8B3A0.unk_94 & 0x4000) != 0)) {
         fn_1_12F17C();
-        *(u32 *)(state + 0x94) |= 0x04000000;
+        lbl_1_bss_8B3A0.unk_94 |= 0x04000000;
         fn_1_4BB0();
         fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
         lbl_10_bss_51744 = 0;
         fn_1_A2D84(0xA9010200);
         lbl_1_bss_6EAB4 |= 0x24;
     }
-    switch (*(s16 *)arg0) {
+    switch (menu->unk_0) {
     case 3:
         lbl_10_bss_14 = 15;
         fn_1_4A00(0, lbl_10_bss_4938C, lbl_10_bss_49388);
         lbl_10_bss_51744 = 0;
         break;
     case 4:
-        *(u32 *)(state + 0x94) |= 0x08000000;
-        *(u32 *)(state + 0x94) |= 0x00200000;
+        lbl_1_bss_8B3A0.unk_94 |= 0x08000000;
+        lbl_1_bss_8B3A0.unk_94 |= 0x00200000;
         fn_1_4A00(0, 60, lbl_10_bss_49388);
         lbl_10_bss_51744 = 0;
         lbl_1_bss_6EAB4 |= 0x2C;
         fn_1_A2A70(44, 60);
         break;
     case 6:
-        *(u32 *)(state + 0x94) |= 0x08000000;
-        *(u32 *)(state + 0x94) |= 0x00100000;
+        lbl_1_bss_8B3A0.unk_94 |= 0x08000000;
+        lbl_1_bss_8B3A0.unk_94 |= 0x00100000;
         fn_1_4A00(0, 60, lbl_10_bss_49388);
         lbl_10_bss_51744 = 0;
         lbl_1_bss_6EAB4 |= 0x2C;
         fn_1_A2A70(44, 60);
         break;
     case 5:
-        *(u32 *)(state + 0x94) |= 0x08000000;
-        *(u32 *)(state + 0x94) |= 0x00080000;
+        lbl_1_bss_8B3A0.unk_94 |= 0x08000000;
+        lbl_1_bss_8B3A0.unk_94 |= 0x00080000;
         fn_1_4A00(0, 60, lbl_10_bss_49388);
         lbl_10_bss_51744 = 0;
         lbl_1_bss_6EAB4 |= 0x2C;
         fn_1_A2A70(44, 60);
         break;
     case 7:
-        *(u32 *)(state + 0x94) |= 0x08000000;
-        *(u32 *)(state + 0x94) |= 0x80;
+        lbl_1_bss_8B3A0.unk_94 |= 0x08000000;
+        lbl_1_bss_8B3A0.unk_94 |= 0x80;
         fn_1_4A00(0, 60, lbl_10_bss_49388);
         lbl_10_bss_51744 = 0;
         lbl_1_bss_6EAB4 |= 0x2C;
         fn_1_A2A70(44, 60);
         break;
     case 8:
-        *(u32 *)(state + 0x94) |= 0x08000000;
-        *(u32 *)(state + 0x94) |= 0x40;
+        lbl_1_bss_8B3A0.unk_94 |= 0x08000000;
+        lbl_1_bss_8B3A0.unk_94 |= 0x40;
         fn_1_4A00(0, 60, lbl_10_bss_49388);
         lbl_10_bss_51744 = 0;
         lbl_1_bss_6EAB4 |= 0x2C;
@@ -6733,11 +6718,11 @@ void fn_10_9788(void *argInput) {
         lbl_10_bss_51744 = 0;
         break;
     default:
-        switch (*(s16 *)arg0) {
+        switch (menu->unk_0) {
         case 0:
             fn_10_CFAC(1, 0, 30, 10);
-            *(s16 *)((u8 *)arg0 + 4) = *(s16 *)((u8 *)arg0 + 4) < 2 ? 2 :
-                (*(s16 *)((u8 *)arg0 + 4) > countControllers() ? countControllers() : *(s16 *)((u8 *)arg0 + 4));
+            menu->unk_4 = menu->unk_4 < 2 ? 2 :
+                (menu->unk_4 > countControllers() ? countControllers() : menu->unk_4);
             break;
         case 1:
         case 11:
