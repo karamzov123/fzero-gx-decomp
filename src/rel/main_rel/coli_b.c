@@ -6,6 +6,7 @@
 #include "game/vec3.h"
 #include "psvec.h"
 #include "mathutil_mtxA_set_translate.h"
+#include "mathutil_mtxA_translate_y.h"
 #include "mathutil_vec_cross_prod.h"
 #include "fpscr_floorf.h"
 #include "psvec_set_xyz.h"
@@ -7686,11 +7687,6 @@ static inline f32 fn_1_29A0C_length(Vec3 *p)
     return lbl_8006D0B4(v1);
 }
 
-/* retail's in-place fmadds translate (x = x * lift + LC[3] in one register) needs opt_lifetimes off */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_lifetimes off
-
 void fn_1_29A0C(Machine *m)
 {
     Mtx34 mtx;
@@ -7809,22 +7805,7 @@ void fn_1_29A0C(Machine *m)
         m->unk_18C = m->unk_18C - (f32)(0.05f * m->unk_18C);
     }
     /* and is raised along its y column by M+0x18C */
-    {
-        f32 z;
-        f32 y;
-        f32 x;
-        f32 lift;
-        x = LC[1];
-        y = LC[5];
-        z = LC[9];
-        lift = m->unk_18C;
-        x = x * lift + LC[3];
-        y = y * lift + LC[7];
-        z = z * lift + LC[11];
-        LC[3] = x;
-        LC[7] = y;
-        LC[11] = z;
-    }
+    mathutil_mtxA_translate_y(m->unk_18C);
     if ((m->unk_218 >> 29) & 1) {
         t = 0.1f + m->unk_17C / 900.0f;
         if (t > 1.0f) {
@@ -7845,7 +7826,6 @@ void fn_1_29A0C(Machine *m)
     lbl_8006DB30();
 }
 
-#pragma opt_lifetimes reset
 #undef GAME_VEC3_H
 #undef LC
 /* fzgx:end fn_1_29A0C */

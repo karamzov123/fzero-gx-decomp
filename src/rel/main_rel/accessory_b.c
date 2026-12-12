@@ -4,6 +4,7 @@
 #include "game/vec3.h"
 #include "psvec.h"
 #include "mathutil.h"
+#include "mathutil_mtxA_translate_y.h"
 #include "font.h"
 
 /* accessory_b.c: rear-view danger indicator and overhead name/marker tags (main.rel, one TU) */
@@ -218,30 +219,6 @@ void fn_1_128F54(void) {
 }
 
 #include "mathutil_lc.h"
-/* Translate the locked-cache matrix along its y column: m[i][3] += m[i][1] * y. */
-
-static inline void mtxA_translate_y(f32 y) {
-    f32 *mtx = &mathutilData->mtxA[0][0];
-    f32 s = y;
-    f32 x0, x1, y0, y1, z0, z1;
-    x0 = mtx[1];
-    x1 = mtx[3];
-    y0 = mtx[5];
-    y1 = mtx[7];
-    z0 = mtx[9];
-    z1 = mtx[11];
-    x0 = x0 * s + x1;
-    y0 = y0 * s + y1;
-    z0 = z0 * s + z1;
-    mtx[3] = x0;
-    mtx[7] = y0;
-    mtx[11] = z0;
-}
-
-#pragma opt_propagation off
-
-#pragma opt_lifetimes off
-
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
 /* base + x * rate, kept unfused. */
@@ -326,7 +303,7 @@ void fn_1_12907C(void) {
     fn_1_862D4(target, &pos);
     lbl_8006D9D8(&pos);
     lbl_8006D7B0();
-    mtxA_translate_y(0.2f);
+    mathutil_mtxA_translate_y_at(&mathutilData->mtxA[0][0], 0.2f);
     psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
     if (v.z > -1.0f) {
         v.z = -1.0f;
@@ -531,9 +508,7 @@ void fn_1_12907C(void) {
     }
 }
 
-#pragma opt_lifetimes reset
 
-#pragma opt_propagation reset
 
 void fn_1_12999C(void) {
  s32 i;
