@@ -9318,7 +9318,7 @@
       "fn_1_2C688"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
     "pool": {
@@ -9329,7 +9329,15 @@
     ],
     "export": [
       "lbl_1_rodata_84C"
-    ]
+    ],
+    "split_resize_for": {
+      "GFZJ01": {
+        ".text": [
+          "fn_1_248C0",
+          "fn_1_2BA48"
+        ]
+      }
+    }
   },
   {
     "module": "main_rel",
