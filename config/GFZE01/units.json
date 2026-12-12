@@ -4152,31 +4152,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_801245F0.c",
-    "symbols": [
-      "lbl_801245F0"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_80124680.c",
-    "symbols": [
-      "lbl_80124680",
-      "lbl_801246C8"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/lbl_8012D9B8.c",
     "symbols": [
       "lbl_8012D9B8",
@@ -4203,31 +4178,6 @@
     "source": "dol/data/__EXIVersion.c",
     "symbols": [
       "__EXIVersion"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A64D0.c",
-    "symbols": [
-      "lbl_801A64D0"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_801A64E0.c",
-    "symbols": [
-      "lbl_801A64E0",
-      "lbl_801A64E8"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
