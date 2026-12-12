@@ -1,3 +1,11 @@
+#include "version.h"
+
+/* A value only the PAL release changes; GFZJ01 does not build this unit yet and follows USA. */
+#if VERSION == VERSION_PAL
+#define SEL_PAL(usa, pal) (pal)
+#else
+#define SEL_PAL(usa, pal) (usa)
+#endif
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/sel/globals.h"
@@ -2871,11 +2879,27 @@ char *lbl_10_data_1E80[34][6] = {
     {"Your play data and your machine data. ", "", "", "", "", "\x82\xA0\x82\xC8\x82\xBD\x82\xCC\x83v\x83\x8C\x83" "C\x8F\xEE\x95\xF1\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xC5\x82\xB7\x81" "B"},
     {"", "", "", "", "", "\x91\xCE\x90\xED\x8E\xD2\x82\xF0\x95\xE5\x8FW\x92\x86\x82\xC5\x82\xB7\x81" "B\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x91\xD2\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
     {"Press start.  Waiting for challengers. ", "", "", "", "", "\x91\xCE\x90\xED\x8E\xD2\x82\xF0\x95\xE5\x8FW\x92\x86\x82\xC5\x82\xB7\x81" "B\x83X\x83^\x81[\x83g\x83{\x83^\x83\x93\x82\xF0\x89\x9F\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+#if VERSION == VERSION_PAL
+    {"Select Game Mode", "W\xE4hle Spiel-Modus!", "Choisissez un mode de jeu.", "Elige un modo de juego.", "Seleziona modalit\xE0 di gioco.", "\x83\x82\x81[\x83h\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+#else
     {"Select Game Mode. ", "", "", "", "", "\x83\x82\x81[\x83h\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Select a Cup", "W\xE4hle einen Cup!", "S\xE9lectionnez une coupe.", "Elige una competici\xF3n.", "Seleziona coppa.", "\x83J\x83" "b\x83v\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+#else
     {"Select a Cup. ", "", "", "", "", "\x83J\x83" "b\x83v\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Select Course", "W\xE4hle Strecke!", "S\xE9lectionnez une course.", "Selecciona un circuito.", "Seleziona pista.", "\x83R\x81[\x83X\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+#else
     {"Select a Course. ", "", "", "", "", "\x83R\x81[\x83X\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+#endif
     {"Select Course and Ghost. ", "", "", "", "", "\x83R\x81[\x83X\x82\xCC\x91I\x91\xF0\x82\xC6\x83S\x81[\x83X\x83g\x82\xCC\x90\xDD\x92\xE8\x82\xF0\x8Ds\x82\xC1\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+#if VERSION == VERSION_PAL
+    {"Select a Machine", "W\xE4hle einen Gleiter!", "S\xE9lectionnez une machine.", "Elige una nave.", "Seleziona vettura.", "\x83}\x83V\x83\x93\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+#else
     {"Select Your Machine. ", "", "", "", "", "\x83}\x83V\x83\x93\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+#endif
     {"You can select your machine from F-ZERO GX as you use your NINTENDO GAMECUBE Memory Card. ", "", "", "", "", "\x83j\x83\x93\x83" "e\x83\x93\x83h\x81[\x83Q\x81[\x83\x80\x83L\x83\x85\x81[\x83u\x81@\x83\x81\x83\x82\x83\x8A\x81[\x83J\x81[\x83h\x82\xF0\x8Eg\x97p\x82\xB7\x82\xE9\x82\xC6" "F-ZERO GX\x82\xC5\x93o\x98^\x82\xB5\x82\xBD\x83}\x83V\x83\x93\x82\xAA\x91I\x91\xF0\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B"},
     {"You can select the original machine as you purchase the F-ZERO LICENSE CARD. ", "", "", "", "", "F-ZERO\x83\x89\x83" "C\x83Z\x83\x93\x83X\x83J\x81[\x83h\x82\xF0\x8Dw\x93\xFC\x82\xB7\x82\xE9\x82\xC6\x81" "A\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xAA\x91I\x91\xF0\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B"},
     {"No Ghost", "", "", "", "", "\x83S\x81[\x83X\x83g\x82\xC6\x91\xCE\x90\xED\x82\xB5\x82\xDC\x82\xB9\x82\xF1"},
@@ -2891,16 +2915,52 @@ char *lbl_10_data_1E80[34][6] = {
     {"You can join the Internet Ranking with your password. \n", "", "", "", "", "\x83p\x83X\x83\x8F\x81[\x83h\x82\xC9\x82\xE6\x82\xE9/bcfff200/\x81u\x83l\x83" "b\x83g\x83\x89\x83\x93\x83L\x83\x93\x83O\x81v/bcffffff/\x82\xE0\x8AJ\x8D\xC3\x92\x86\x82\xC5\x82\xB7\x81" "B\n"},
     {"VS BATTLE\nNo computers. \n\tSingle play will be a normal race with computers. \n", "", "", "", "", "\x82u\x82r\x81@\x82" "a\x82`\x82s\x82s\x82k\x82" "d\x82\xC5\x82\xB7\x81" "B\n\x83R\x83\x93\x83s\x83\x85\x81[\x83^\x82\xCD\x8EQ\x89\xC1\x82\xB5\x82\xDC\x82\xB9\x82\xF1\x81" "B\n\t\x82P\x90l\x83v\x83\x8C\x83" "C\x82\xCD\x92\xCA\x8F\xED\x82\xCC\x83\x8C\x81[\x83X\x82\xC9\x82\xC8\x82\xE8\x82\xDC\x82\xB7\x81" "B\n"},
     {"EMPTY", "", "", "", "", "EMPTY"},
+#if VERSION == VERSION_PAL
+    {"Two or more Controllers are needed. ", "2 oder mehr Controller werden ben\xF6tigt.", "Au moins deux manettes sont n\xE9" "cessaires.", "Se necesitan dos o m\xE1s mandos.", "Sono necessari due o pi\xF9 controller.", "2\x82\xC2\x88\xC8\x8F\xE3\x82\xCC\x83R\x83\x93\x83g\x83\x8D\x81[\x83\x89\x82\xAA\x95K\x97v\x82\xC5\x82\xB7\x81" "B"},
+#else
     {"Two or more Controllers are needed. ", "", "", "", "", "2\x82\xC2\x88\xC8\x8F\xE3\x82\xCC\x83R\x83\x93\x83g\x83\x8D\x81[\x83\x89\x82\xAA\x95K\x97v\x82\xC5\x82\xB7\x81" "B"},
+#endif
     {"%dPlayers", "", "", "", "", "%d\x90l\x91\xCE\x90\xED"},
+#if VERSION == VERSION_PAL
+    {"RECORDS", "REKORD", "RECORD", "R\xC9" "CORDS", "RECORD", "RECORDS"},
+#else
     {"RECORDS", "", "", "", "", "RECORDS"},
+#endif
+#if VERSION == VERSION_PAL
+    {"This is a password for internet ranking.", "Dies ist ein Passwort f\xFCr die Internet-Bestenliste.", "Mot de passe pour le classement sur Internet.", "\xC9sta es una contrase\xF1" "a para la clasificaci\xF3n en Internet.", "Questa \xE8 una password per la classifica internet.", "\x82\xB1\x82\xEA\x82\xCD\x83" "C\x83\x93\x83^\x81[\x83l\x83" "b\x83g\x83\x89\x83\x93\x83L\x83\x93\x83O\x97p\x83p\x83X\x83\x8F\x81[\x83h\x82\xC5\x82\xB7"},
+#else
     {"This is a password for internet ranking.", "GER This is a password for internet ranking.", "FRE This is a password for internet ranking.", "SPA This is a password for internet ranking.", "ITA This is a password for internet ranking.", "\x82\xB1\x82\xEA\x82\xCD\x83" "C\x83\x93\x83^\x81[\x83l\x83" "b\x83g\x83\x89\x83\x93\x83L\x83\x93\x83O\x97p\x83p\x83X\x83\x8F\x81[\x83h\x82\xC5\x82\xB7"},
+#endif
+#if VERSION == VERSION_PAL
+    {"There is no data. ", "Keine Daten vorhanden.", "Aucune donn\xE9" "e.", "No hay datos.", "Non ci sono dati.", "\x83" "f\x81[\x83^\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1\x81" "B"},
+#else
     {"There is no data. ", "GER There is no data.", "FRE There is no data.", "SPA There is no data.", "ITA There is no data.", "\x83" "f\x81[\x83^\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1\x81" "B"},
+#endif
+#if VERSION == VERSION_PAL
+    {"This data is incorrect.", "Die Daten sind nicht korrekt.", "Les donn\xE9" "es sont incorrectes.", "Los datos no son v\xE1lidos.", "Questi dati non sono corretti.", "\x95s\x90\xB3\x82\xC8\x83" "f\x81[\x83^\x82\xC5\x82\xB7\x81" "B"},
+#else
     {"This data is incorrect.", "GER This data is incorrect.", "FRE This data is incorrect.", "SPA This data is incorrect.", "ITA This data is incorrect.", "\x95s\x90\xB3\x82\xC8\x83" "f\x81[\x83^\x82\xC5\x82\xB7\x81" "B"},
+#endif
+#if VERSION == VERSION_PAL
+    {"You haven't beaten the set time.", "Du hast die vorgegebene Zeit nicht unterboten.", "Vous n'avez pas battu le temps imparti.", "No has mejorado el tiempo establecido.", "Non hai battuto il tempo impostato.", "\x8BK\x92\xE8\x83^\x83" "C\x83\x80\x82\xC9\x92" "B\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81" "B"},
+#else
     {"You haven't beaten the set time.", "GER You haven't beaten the set time.", "FRE You haven't beaten the set time.", "SPA You haven't beaten the set time.", "ITA You haven't beaten the set time.", "\x8BK\x92\xE8\x83^\x83" "C\x83\x80\x82\xC9\x92" "B\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81" "B"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Machine", "Gleiter", "Machine", "Nave", "Vettura", "\x83}\x83V\x83\x93\x81@\x81@"},
+#else
     {"Machine", "GER Machine", "FRE Machine", "SPA Machine", "ITA Machine", "\x83}\x83V\x83\x93\x81@\x81@"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Pilot", "Pilot", "Pilote", "Piloto", "Pilota", "\x83p\x83" "C\x83\x8D\x83" "b\x83g"},
+#else
     {"Pilot", "GER Pilot", "FRE Pilot", "SPA Pilot", "ITA Pilot", "\x83p\x83" "C\x83\x8D\x83" "b\x83g"},
+#endif
+#if VERSION == VERSION_PAL
+    {"\x83\xB2 Clear \x83\xB4 Sort \x83\xA4 %s", "\x83\xB2 L\xF6schen \x83\xB4 Sortieren \x83\xA4 %s", "\x83\xB2 Effacer \x83\xB4 Trier \x83\xA4 %s", "\x83\xB2 Borrar \x83\xB4 Ordenar \x83\xA4 %s", "\x83\xB2 Cancella \x83\xB4 Scegli \x83\xA4 %s", "\x83\xB2 \x83N\x83\x8A\x83" "A \x83\xB4 \x83\\\x81[\x83g \x83\xA4 %s"},
+#else
     {"\x83\xB2 Clear \x83\xB4 Sort \x83\xA4 %s", "GER \x83\xB2 Clear \x83\xB4 Sort \x83\xA4 %s", "FRE \x83\xB2 Clear \x83\xB4 Sort \x83\xA4 %s", "SPA \x83\xB2 Clear \x83\xB4 Sort \x83\xA4 %s", "ITA \x83\xB2 Clear \x83\xB4 Sort \x83\xA4 %s", "\x83\xB2 \x83N\x83\x8A\x83" "A \x83\xB4 \x83\\\x81[\x83g \x83\xA4 %s"},
+#endif
 };
 char *lbl_10_data_21F8[6][6] = {
     {"MUTE CITY", "", "", "", "", "MUTE CITY"},
@@ -2911,15 +2971,51 @@ char *lbl_10_data_21F8[6][6] = {
     {"GREEN PLANT", "", "", "", "", "GREEN PLANT"},
 };
 char *lbl_10_data_2CDC[37][6] = {
+#if VERSION == VERSION_PAL
+    {"SELECT MODE", "W\xC4HLE MODUS!", "CHOIX DU MODE", "ELIGE MODO", "SELEZ. MODALIT\xC0", "\x83\x82\x81[\x83h\x83Z\x83\x8C\x83N\x83g"},
+#else
     {"Mode Select", "Mode Select GER", "Mode Select FRA", "Mode Select SPA", "Mode Select ITA", "\x83\x82\x81[\x83h\x83Z\x83\x8C\x83N\x83g"},
+#endif
+#if VERSION == VERSION_PAL
+    {"VS Battle", "VERSUS-MODUS", "VS.", "MULTIJUGADOR", "TESTA A TESTA", "VS\x83o\x83g\x83\x8B"},
+#else
     {"VS Battle", "VS Battle GER", "VS Battle FRA", "VS Battle SPA", "VS Battle ITA", "VS\x83o\x83g\x83\x8B"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Grand Prix", "GRAND PRIX", "GRAND PRIX", "GRAND PRIX", "GRAN PREMIO", "\x83O\x83\x89\x83\x93\x83v\x83\x8A"},
+#else
     {"Grand Prix", "Grand Prix GER", "Grand Prix FRA", "Grand Prix SPA", "Grand Prix ITA", "\x83O\x83\x89\x83\x93\x83v\x83\x8A"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Time Attack", "ZEITFAHREN", "CONTRE-LA-MONTRE", "CONTRARRELOJ", "SFIDA A TEMPO", "\x83^\x83" "C\x83\x80\x83" "A\x83^\x83" "b\x83N"},
+#else
     {"Time Attack", "Time Attack GER", "Time Attack FRA", "Time Attack SPA", "Time Attack ITA", "\x83^\x83" "C\x83\x80\x83" "A\x83^\x83" "b\x83N"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Practice", "TRAINING", "ENTRAINEMENT", "ENTRENAMIENTO", "PRATICA", "\x83v\x83\x89\x83N\x83" "e\x83" "B\x83X"},
+#else
     {"Practice", "Practice GER", "Practice FRA", "Practice SPA", "Practice ITA", "\x83v\x83\x89\x83N\x83" "e\x83" "B\x83X"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Story", "STORY", "AVENTURE", "HISTORIA", "STORIA", "\x83X\x83g\x81[\x83\x8A\x81["},
+#else
     {"Story", "Story GER", "Story FRA", "Story SPA", "Story ITA", "\x83X\x83g\x81[\x83\x8A\x81["},
+#endif
+#if VERSION == VERSION_PAL
+    {"Customize", "EXTRAS", "PERSONNALISATION", "PERSONALIZAR", "PERSONALIZZA", "\x83J\x83X\x83^\x83}\x83" "C\x83Y"},
+#else
     {"Customize", "Customize GER", "Customize FRA", "Customize SPA", "Customize ITA", "\x83J\x83X\x83^\x83}\x83" "C\x83Y"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Options", "OPTIONEN", "OPTIONS", "OPCIONES", "OPZIONI", "\x83I\x83v\x83V\x83\x87\x83\x93"},
+#else
     {"Options", "Options GER", "Options FRA", "Options SPA", "Options ITA", "\x83I\x83v\x83V\x83\x87\x83\x93"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Replay", "REPLAY", "REVOIR UNE COURSE", "REPETICI\xD3N", "REPLAY", "\x83\x8A\x83v\x83\x8C\x83" "C"},
+#else
     {"Replay", "Replay GER", "Replay FRA", "Replay SPA", "Replay ITA", "\x83\x8A\x83v\x83\x8C\x83" "C"},
+#endif
     {"Pilot Profiles", "Pilot Profiles GER", "Pilot Profiles FRA", "Pilot Profiles SPA", "Pilot Profiles ITA", "\x83v\x83\x8D\x83t\x83" "B\x81[\x83\x8B"},
     {"Race\x81iAC\x81j", "Race\x81iAC\x81j", "Race\x81iAC\x81j", "Race\x81iAC\x81j", "Race\x81iAC\x81j", "\x83\x8C\x81[\x83X\x81iAC\x81j"},
     {"TimeAttack\x81iAC\x81j", "TimeAttack\x81iAC\x81j", "TimeAttack\x81iAC\x81j", "TimeAttack\x81iAC\x81j", "TimeAttack\x81iAC\x81j", "\x83^\x83" "C\x83\x80\x83" "A\x83^\x83" "b\x83N\x81iAC\x81j"},
@@ -2928,18 +3024,54 @@ char *lbl_10_data_2CDC[37][6] = {
     {"", "", "", "", "", "VS\x83o\x83g\x83\x8B"},
     {"%d Players", "%d Players GER", "%d Players FRA", "%d Players SPA", "%d Players ITA", "\x83v\x83\x8C\x83" "C\x83\x84\x81[ %d"},
     {"%d Cars", "%d Cars GER", "%d Cars FRA", "%d Cars SPA", "%d Cars ITA", "\x83J\x81[\x83G\x83\x93\x83g\x83\x8A %d"},
+#if VERSION == VERSION_PAL
+    {"NOVICE CLASS", "EINSTEIGER-KLASSE", "CATEGORIE DEBUTANT", "CATEGOR\xED" "A PRINCIPIANTE", "CATEGORIA PRINCIPIANTE", "\x83m\x81[\x83r\x83X"},
+#else
     {"Novice", "Novice GER", "Novice FRA", "Novice SPA", "Novice ITA", "\x83m\x81[\x83r\x83X"},
+#endif
+#if VERSION == VERSION_PAL
+    {"STANDARD CLASS", "FORTGESCHRITTENER-KLASSE", "CATEGORIE STANDARD", "CATEGOR\xED" "A NORMAL", "CATEGORIA STANDARD", "\x83X\x83^\x83\x93\x83_\x81[\x83h"},
+#else
     {"Standard", "Standard GER", "Standard FRA", "Standard SPA", "Standard ITA", "\x83X\x83^\x83\x93\x83_\x81[\x83h"},
+#endif
+#if VERSION == VERSION_PAL
+    {"EXPERT CLASS", "PROFI-KLASSE", "CATEGORIE EXPERT", "CATEGOR\xED" "A EXPERTO", "CATEGORIA ESPERTO", "\x83G\x83L\x83X\x83p\x81[\x83g"},
+#else
     {"Expert", "Expert GER", "Expert FRA", "Expert SPA", "Expert ITA", "\x83G\x83L\x83X\x83p\x81[\x83g"},
+#endif
+#if VERSION == VERSION_PAL
+    {"MASTER CLASS", "EXPERTE-KLASSE", "CATEGORIE MAITRE", "CATEGOR\xED" "A CAMPE\xF3N", "CATEGORIA CAMPIONE", "\x83}\x83X\x83^\x81["},
+#else
     {"Master", "Master GER", "Master FRA", "Master SPA", "Master ITA", "\x83}\x83X\x83^\x81["},
+#endif
     {"Gachinko", "Gachinko GER", "Gachinko FRA", "Gachinko SPA", "Gachinko ITA", "\x83K\x83`\x83\x93\x83R"},
     {"Course Select", "Course Select GER", "Course Select FRA", "Course Select SPA", "Course Select ITA", "\x83R\x81[\x83X\x83Z\x83\x8C\x83N\x83g"},
     {"ALL Cup", "ALL Cup GER", "ALL Cup FRA", "ALL Cup SPA", "ALL Cup ITA", "\x82\xBA\x82\xF1\x82\xB9\x82\xF1\x82\xBD\x82\xAD\x83J\x83" "b\x83v"},
+#if VERSION == VERSION_PAL
+    {"Ruby Cup", "Rubin-Cup", "Coupe Rubis", "Copa Rub\xED", "Coppa Rubino", "\x83\x8B\x83r\x81[\x83J\x83" "b\x83v"},
+#else
     {"Ruby Cup", "Ruby Cup GER", "Ruby Cup FRA", "Ruby Cup SPA", "Ruby Cup ITA", "\x83\x8B\x83r\x81[\x83J\x83" "b\x83v"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Sapphire Cup", "Saphir-Cup", "Coupe Saphir", "Copa Zafiro", "Coppa Zaffiro", "\x83T\x83t\x83@\x83" "C\x83" "A\x83J\x83" "b\x83v"},
+#else
     {"Sapphire Cup", "Sapphire Cup GER", "Sapphire Cup FRA", "Sapphire Cup SPA", "Sapphire Cup ITA", "\x83T\x83t\x83@\x83" "C\x83" "A\x83J\x83" "b\x83v"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Emerald Cup", "Smaragd-Cup", "Coupe Emeraude", "Copa Esmeralda", "Coppa Smeraldo", "\x83G\x83\x81\x83\x89\x83\x8B\x83h\x83J\x83" "b\x83v"},
+#else
     {"Emerald Cup", "Emerald Cup GER", "Emerald Cup FRA", "Emerald Cup SPA", "Emerald Cup ITA", "\x83G\x83\x81\x83\x89\x83\x8B\x83h\x83J\x83" "b\x83v"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Diamond Cup", "Diamant-Cup", "Coupe Diamant", "Copa Diamante", "Coppa Diamante", "\x83_\x83" "C\x83\x84\x83\x82\x83\x93\x83h\x83J\x83" "b\x83v"},
+#else
     {"Diamond Cup", "Diamond Cup GER", "Diamond Cup FRA", "Diamond Cup SPA", "Diamond Cup ITA", "\x83_\x83" "C\x83\x84\x83\x82\x83\x93\x83h\x83J\x83" "b\x83v"},
+#endif
+#if VERSION == VERSION_PAL
+    {"AX Cup", "AX-Cup", "Coupe AX", "Copa AX", "Coppa AX", "AX\x83J\x83" "b\x83v"},
+#else
     {"AX Cup", "AX GER", "AX FRA", "AX SPA", "AX ITA", "AX\x83J\x83" "b\x83v"},
+#endif
     {"Ac Cup", "Ac Cup GER", "Ac Cup FRA", "Ac Cup SPA", "Ac Cup ITA", "\x83" "A\x81[\x83P\x81[\x83h\x83J\x83" "b\x83v80"},
     {"Ac Cup", "Ac Cup GER", "Ac Cup FRA", "Ac Cup SPA", "Ac Cup ITA", "\x83" "A\x81[\x83P\x81[\x83h\x83J\x83" "b\x83v50"},
     {"Ac", "Ac GER", "Ac FRA", "Ac SPA", "Ac ITA", "\x83" "A\x81[\x83P\x81[\x83h\x83J\x83" "b\x83v30"},
@@ -3590,10 +3722,10 @@ void fn_10_E45C(void) {
             fn_1_496FC((3.2e+02f), (431.0f));
             fn_1_4AE0C((const char *)fn_10_21C20(0x18, (s16)lbl_801A66B4));
         } else {
-            fn_1_13ABA8(0x28000000);
+            fn_1_13ABA8(SEL_PAL(0x28000000, 0x24000000));
         }
     } else {
-        fn_1_13ABA8(0x28000000);
+        fn_1_13ABA8(SEL_PAL(0x28000000, 0x24000000));
     }
 }
 /* fzgx:end fn_10_E45C */
@@ -3952,8 +4084,8 @@ void fn_10_F57C(void) {
     } else {
         switch (mode) {
         case 0:
-            if (state->flags & 0x20) fn_1_13ABA8(0x08000000);
-            else fn_1_13ABA8(0x28000000);
+            if (state->flags & 0x20) fn_1_13ABA8(SEL_PAL(0x08000000, 0x04000000));
+            else fn_1_13ABA8(SEL_PAL(0x28000000, 0x24000000));
             fn_10_14FDC( (SelCupState *)(void *)(&(*(fn_10_F57C_SelState *)&(*((s16 *)&lbl_1_bss_8B3A0)))));
             fn_10_10CA8();
             fn_1_1380F0((void *)fn_10_21C20(5, (s16)lbl_801A66B4));
@@ -3963,11 +4095,11 @@ void fn_10_F57C(void) {
             if (flag == 0 && lbl_1_data_2B0D4[state->unk_90] == 4) fn_1_F8CF0(1);
             if (((fn_10_F57C_SelState *)&lbl_1_bss_8B3A0)->unk_0 == 2) {
                 u32 out;
-                if ((fn_1_B7E98(0) != 0 || fn_1_B7E98(1) != 0) && fn_1_EC900() != 0 && fn_1_EB85C() != 0) out = 0x28C00000;
-                else if (fn_1_B7E98(0) != 0 || fn_1_B7E98(1) != 0) out = 0x28800000;
-                else out = 0x28000000;
+                if ((fn_1_B7E98(0) != 0 || fn_1_B7E98(1) != 0) && fn_1_EC900() != 0 && fn_1_EB85C() != 0) out = SEL_PAL(0x28C00000, 0x24200000);
+                else if (fn_1_B7E98(0) != 0 || fn_1_B7E98(1) != 0) out = SEL_PAL(0x28800000, 0x24400000);
+                else out = SEL_PAL(0x28000000, 0x24000000);
                 fn_1_13ABA8(out);
-            } else fn_1_13ABA8(0x28000000);
+            } else fn_1_13ABA8(SEL_PAL(0x28000000, 0x24000000));
             fn_10_15B20( (struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *)(void *)(&(*(fn_10_F57C_SelState *)&(*((s16 *)&lbl_1_bss_8B3A0)))), (u32)ready);
             fn_10_10D2C();
             fn_1_1380F0((void *)fn_10_21C20(6, (s16)lbl_801A66B4));
@@ -4244,8 +4376,8 @@ end_panel:
     fn_10_10DB0();
     fn_1_1380F0((void *)fn_10_21C20(8, (s16)lbl_801A66B4));
     if (state->flags & 0x20000000) {
-        variant = 0x28000000;
-        if (fn_1_B7E98(0) != 0 || fn_1_B7E98(1) != 0) variant |= 0x80000;
+        variant = SEL_PAL(0x28000000, 0x24000000);
+        if (fn_1_B7E98(0) != 0 || fn_1_B7E98(1) != 0) variant |= SEL_PAL(0x80000, 0x40000);
         fn_1_13ABA8(variant);
     }
     if ((state->flags & 0x20000000) && !(state->flags & 0x80000000)) fn_10_18DD0();
@@ -9006,12 +9138,14 @@ int fn_10_1E57C(int arg0, int arg1, int arg2) {
 /* fzgx:end fn_10_1E57C */
 
 /* fzgx:begin fn_10_1E67C */
+/* Unknown retail object: .rodata 0x111C..0x11B0, initializers of a function the link stripped. No surviving reader. */
+static const u32 unknown_retail_rodata_111C[37] = {0x00000000, 0x606060FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0x43A20000, 0x43EC8000, 0x439B8000, 0x43990000, 0x439C0000, 0x43CE0000, 0x43D10000, 0x43988000, 0x43C58000, 0x43C90000};
 void fn_10_1E67C(const char *text) {
     fn_1_49410();
     fn_1_496FC(320.0f, 27.0f);
     fn_1_495B0(0x80000000);
     fn_1_495C8((void *)1);
-    fn_1_4955C(0.6666667f, 0.6666667f);
+    fn_1_4955C(SEL_PAL(0.6666667f, 0.8333333f), SEL_PAL(0.6666667f, 0.75f));
     fn_1_49590(0.5f);
     fn_1_4AE0C(text);
 }
@@ -9077,8 +9211,6 @@ s32 fn_10_1E6F4(s32 arg0, Obj *arg1) {
 /* fzgx:end fn_10_1E6F4 */
 
 /* fzgx:begin fn_10_1E9CC */
-/* Unknown retail object: .rodata 0x111C..0x11B0, initializers of a function the link stripped. No surviving reader. */
-static const u32 unknown_retail_rodata_111C[37] = {0x00000000, 0x606060FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0xA0FF00FF, 0xFFFFFF00, 0xA0FF00FF, 0x43A20000, 0x43EC8000, 0x439B8000, 0x43990000, 0x439C0000, 0x43CE0000, 0x43D10000, 0x43988000, 0x43C58000, 0x43C90000};
 
 #define FZ_CLAMP01(x) ((x) < 0.0f ? 0.0f : ((x) > 1.0f ? 1.0f : (x)))
 
@@ -9934,7 +10066,7 @@ void fn_10_21E30(void) {
     fn_1_50164(116.0f, 92.0f, 32.0f, 28.0f, &packet);
     fn_1_141338(rank, 320, 240, 45, 1.0f);
     }
-    sprintf(text, "[ %s CLASS ]", lbl_10_data_2CDC[classRows[cls]][lang]);
+    sprintf(text, SEL_PAL("[ %s CLASS ]", "[ %s ]"), lbl_10_data_2CDC[classRows[cls]][lang]);
     fn_1_49410();
     fn_1_494DC(8);
     fn_1_49738(fn_1_5233C);
@@ -10355,3 +10487,13 @@ void fn_10_2324C(void) {
     lbl_10_bss_55680 = 0;
 }
 /* fzgx:end fn_10_2324C */
+
+#if VERSION == VERSION_PAL
+/* Ownership gap, not original layout: these three objects belong to name_entry.c. That unit has no GFZP01 build
+   yet (its code and alphabets differ), and the section split cannot leave the 8 bytes between sel_b's and
+   record's .bss unowned, so this unit's GFZP01 .bss runs on to them. Move them into name_entry.c when it builds
+   GFZP01. They are listed in reverse so the bytes land as in retail. */
+Obj_10_bss_55CD8_Target *lbl_10_bss_55CD8 = 0;
+u8 lbl_10_bss_55CDD;
+u8 lbl_10_bss_55CDC;
+#endif

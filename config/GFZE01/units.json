@@ -17103,12 +17103,25 @@
       "fn_10_2324C"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZP01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_resize_for": {
+      "GFZP01": {
+        ".text": [
+          "fn_10_21E30"
+        ]
+      }
+    },
+    "split_next_for": {
+      "GFZP01": {
+        ".data": "lbl_10_data_68E0",
+        ".bss": "0x55CE0"
+      }
+    }
   },
   {
     "module": "story",
