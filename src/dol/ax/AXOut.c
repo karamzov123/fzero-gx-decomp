@@ -42,7 +42,7 @@ typedef struct AXPROFILE {
     u32 axNumVoices;
 } AXPROFILE;
 
-extern u8 lbl_80126240[7968];
+extern u16 axDspSlave[3984];
 
 static u32 __AXOutBuffer[2][160];
 static u32 __AXOutSBuffer[160];
@@ -50,7 +50,7 @@ static DSPTaskInfo task;
 static u16 __AXDramImage[8192];
 static AXPROFILE __AXLocalProfile;
 
-extern u16 lbl_801A64F0[4];
+extern u16 axDspSlaveLength;
 /* AI/DSP interrupt callbacks read and update this AXOut state variable asynchronously. */
 /* AI/DSP interrupt callbacks read and update this AXOut state variable asynchronously. */
 /* AI/DSP interrupt callbacks read and update this AXOut state variable asynchronously. */
@@ -165,8 +165,8 @@ void cbForCancelAllSync(void) {
 }
 
 void fn_80021BB0(void) {
-    task.iramMemoryAddress = (unsigned short *)lbl_80126240;
-    task.iramLength = lbl_801A64F0[0];
+    task.iramMemoryAddress = axDspSlave;
+    task.iramLength = axDspSlaveLength;
     task.iramAddress = 0;
     task.dramMemoryAddress = __AXDramImage;
     task.dramLength = 0x2000;

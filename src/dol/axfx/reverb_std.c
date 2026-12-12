@@ -23,7 +23,7 @@ typedef struct Fn800244C8_ReverbStd {
 } Fn800244C8_ReverbStd;
 
 extern void *memset(void *, int, u32);
-extern void *(*lbl_801A64F8)(u32);
+extern void *(*__AXFXAlloc)(u32);
 extern f32 fn_800885B8(f32 x, f32 y);
 static u32 lbl_80128180[4] = {
     0x000006FDU, 0x000007CFU, 0x000001B1U, 0x00000095U
@@ -38,7 +38,7 @@ static inline void fn_800244C8_SetDelay(Fn800244C8_DelayLine *dl, s32 lag) {
 
 static inline void fn_800244C8_Create(Fn800244C8_DelayLine *dl, s32 len) {
     dl->length = len * sizeof(f32);
-    dl->inputs = lbl_801A64F8(len * sizeof(f32));
+    dl->inputs = __AXFXAlloc(len * sizeof(f32));
     memset(dl->inputs, 0, len * sizeof(f32));
     dl->last_output = 0.0f;
     fn_800244C8_SetDelay(dl, len >> 1);
@@ -80,7 +80,7 @@ BOOL fn_800244C8(Fn800244C8_ReverbStd *rv, f32 coloration, f32 time, f32 mix, f3
     if (predelay != 0.0f) {
         rv->pre_delay_time = 32000.0f * predelay;
         for (k = 0; k < 3; k++) {
-            rv->pre_delay_line[k] = lbl_801A64F8(rv->pre_delay_time << 2);
+            rv->pre_delay_line[k] = __AXFXAlloc(rv->pre_delay_time << 2);
             memset(rv->pre_delay_line[k], 0, rv->pre_delay_time << 2);
             rv->pre_delay_ptr[k] = rv->pre_delay_line[k];
         }
@@ -104,7 +104,7 @@ typedef struct Fn80024D84_ReverbStdParam {
     f32 predelay;
 } Fn80024D84_ReverbStdParam;
 
-extern void (*lbl_801A64FC)(void *);
+extern void (*__AXFXFree)(void *);
 static const f32 value0_3 = 0.3f;
 static const f32 value0_6 = 0.6f;
 static const f64 i2fMagic = 4503601774854144.0;
@@ -377,14 +377,14 @@ void fn_80024C88(Fn800244C8_ReverbStd *rv) {
     u8 i;
 
     for (i = 0; i < 6; i++) {
-        lbl_801A64FC(rv->all_pass[i].inputs);
+        __AXFXFree(rv->all_pass[i].inputs);
     }
     for (i = 0; i < 6; i++) {
-        lbl_801A64FC(rv->comb[i].inputs);
+        __AXFXFree(rv->comb[i].inputs);
     }
     if (rv->pre_delay_time != 0) {
         for (i = 0; i < 3; i++) {
-            lbl_801A64FC(rv->pre_delay_line[i]);
+            __AXFXFree(rv->pre_delay_line[i]);
         }
     }
 }
