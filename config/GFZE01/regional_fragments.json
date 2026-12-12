@@ -1245,8 +1245,7 @@
     "extra_cflags": [],
     "tu": "rel/customize/_prolog_regional.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x000033A0 end:0x00003438"
@@ -1819,8 +1818,7 @@
     "extra_cflags": [],
     "tu": "rel/customize/_prolog_regional_2.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x00006D2C end:0x00006E14 align:4"
@@ -1837,8 +1835,7 @@
     "extra_cflags": [],
     "tu": "rel/customize/_prolog_regional_2.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x00006F90 end:0x00007038 align:4"
@@ -1855,8 +1852,7 @@
     "extra_cflags": [],
     "tu": "rel/customize/_prolog_regional.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x00003438 end:0x0000368C align:4"
@@ -2126,8 +2122,7 @@
     "extra_cflags": [],
     "tu": "rel/customize/_prolog_regional_2.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x00000000 end:0x0000042C align:4"
@@ -2144,8 +2139,7 @@
     "extra_cflags": [],
     "tu": "rel/customize/_prolog_regional_2.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x00003F20 end:0x000041B0 align:4"
@@ -2163,8 +2157,7 @@
     "extra_cflags": [],
     "tu": "rel/customize/_prolog_regional_2.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x000041B0 end:0x00004380 align:4"
@@ -2180,8 +2173,7 @@
     "tu": "rel/customize/_prolog_regional_2.c",
     "mw_version": "GC/2.5",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x00004538 end:0x000048E0 align:4"
@@ -2200,8 +2192,7 @@
     "collapsed": true,
     "mw_version": "GC/2.5",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x00004A84 end:0x00004F08 align:4"
@@ -2219,8 +2210,7 @@
     "tu": "rel/customize/_prolog_regional_2.c",
     "pool": null,
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x00005E88 end:0x00005F28 align:4"
@@ -2237,8 +2227,7 @@
     "extra_cflags": [],
     "tu": "rel/customize/_prolog_regional_2.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x00000844 end:0x000008F8"
@@ -2255,8 +2244,7 @@
     "extra_cflags": [],
     "tu": "rel/customize/_prolog_regional_2.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x000008F8 end:0x00000944"
@@ -2274,8 +2262,7 @@
     "tu": "rel/customize/_prolog_regional_2.c",
     "collapsed": true,
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x0000968C end:0x00009800 align:4"
@@ -2292,8 +2279,7 @@
     "extra_cflags": [],
     "tu": "rel/customize/_prolog_regional_2.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x0000AC4C end:0x0000ACF4 align:4"

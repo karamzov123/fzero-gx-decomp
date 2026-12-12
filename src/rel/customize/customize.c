@@ -5,6 +5,14 @@
 #include "rel/main_rel/task.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/vec3.h"
+#include "version.h"
+
+/* The message tables hold English, German, French, Spanish, Italian and Japanese; the other releases leave the four European columns empty. */
+#if VERSION == VERSION_PAL
+#define CUSTOMIZE_EURO(de, fr, es, it) de, fr, es, it
+#else
+#define CUSTOMIZE_EURO(de, fr, es, it) "", "", "", ""
+#endif
 
 /* ---- other TUs (prototypes from their definitions) ---- */
 void fn_3_1308C(u32 *, void *, void *); /* rel/customize/emblem.c */
@@ -652,104 +660,104 @@ u32 lbl_3_data_BC[2] = {-1, -1};
 s16 lbl_3_data_C4 = -1;
 
 char *lbl_3_data_160[6] = {
-    "Return to previous screen\nwithout saving changes. OK?", "", "", "", "", "\214\273[\202\260\202\361]\215\335[\202\264\202\242]\202\314\225\317[\202\326\202\361]\215X[\202\261\202\244]\202\360\203Z\201[\203u\202\271\202\270\202\311\n\221O\202\314\211\346\226\312\202\311\226\337[\202\340\202\307]\202\350\202\334\202\267\201B\202\346\202\353\202\265\202\242\202\305\202\267\202\251?\n",
+    "Return to previous screen\nwithout saving changes. OK?", CUSTOMIZE_EURO("Ohne Speichern zur\374ck zum\n vorherigen Bildschirm. Einverstanden?", "Voulez-vous retourner \340 l'\351cran\n pr\351c\351dent sans sauvegarder les changements?", "\277Deseas volver a la pantalla\n anterior sin guardar los cambios?", "Vuoi tornare allo schermo\n precedente senza salvare?"), "\214\273[\202\260\202\361]\215\335[\202\264\202\242]\202\314\225\317[\202\326\202\361]\215X[\202\261\202\244]\202\360\203Z\201[\203u\202\271\202\270\202\311\n\221O\202\314\211\346\226\312\202\311\226\337[\202\340\202\307]\202\350\202\334\202\267\201B\202\346\202\353\202\265\202\242\202\305\202\267\202\251?\n",
 };
 
 char *lbl_3_data_228[6] = {
-    "Selected parts and pilot.\nSave and return to\nthe previous screen. OK?", "", "", "", "", "\214\273[\202\260\202\361]\215\335[\202\264\202\242]\202\314\203p\201[\203c\201A\203p\203C\203\215\203b\203g\202\311\214\210\222\350\202\265\202\334\202\267\201B\n\203Z\201[\203u\202\265\202\304\221O\202\314\211\346\226\312\202\311\226\337[\202\340\202\307]\202\350\202\334\202\267\201B\202\346\202\353\202\265\202\242\202\305\202\267\202\251?\n",
+    "Selected parts and pilot.\nSave and return to\nthe previous screen. OK?", CUSTOMIZE_EURO("Zubeh\366r und Pilot wurden ausgew\344hlt.\n Speichern und zum vorherigen\n Bildschirm zur\374ckkehren?", "Le pilote et les \351l\351ments ont\n \351t\351 s\351lectionn\351s. Voulez-vous\n sauvegarder et retourner \340 l'\351cran pr\351c\351dent?", "Has seleccionado m\363dulos y un\n piloto. \277Deseas guardar los\n datos y volver a la pantalla anterior?", "Selezionati pezzi e pilota.\n Vuoi salvare e tornare\n allo schermo precedente?"), "\214\273[\202\260\202\361]\215\335[\202\264\202\242]\202\314\203p\201[\203c\201A\203p\203C\203\215\203b\203g\202\311\214\210\222\350\202\265\202\334\202\267\201B\n\203Z\201[\203u\202\265\202\304\221O\202\314\211\346\226\312\202\311\226\337[\202\340\202\307]\202\350\202\334\202\267\201B\202\346\202\353\202\265\202\242\202\305\202\267\202\251?\n",
 };
 
 char *lbl_3_data_2E4[6] = {
-    "Select the current color.\nSave and return to\nthe previous screen. OK?", "", "", "", "", "\214\273[\202\260\202\361]\215\335[\202\264\202\242]\202\314\203J\203\211\201[\202\311\214\210\222\350\202\265\202\334\202\267\201B\n\203Z\201[\203u\202\265\202\304\221O\202\314\211\346\226\312\202\311\226\337[\202\340\202\307]\202\350\202\334\202\267\201B\202\346\202\353\202\265\202\242\202\305\202\267\202\251?\n",
+    "Select the current color.\nSave and return to\nthe previous screen. OK?", CUSTOMIZE_EURO("Aktuelle Farbe ausw\344hlen.\n Speichern und zum vorherigen\n Bildschirm zur\374ckkehren?", "La couleur actuelle a \351t\351\n s\351lectionn\351e. Voulez-vous sauvegarder\n et retourner \340 l'\351cran pr\351c\351dent?", "Han combiado los colores. \277Deseas\n guardar los datos y volver\n a la pantalla anterior?", "Colore attuale selezionato.\n Vuoi salvare e tornare allo\n schermo precedente?"), "\214\273[\202\260\202\361]\215\335[\202\264\202\242]\202\314\203J\203\211\201[\202\311\214\210\222\350\202\265\202\334\202\267\201B\n\203Z\201[\203u\202\265\202\304\221O\202\314\211\346\226\312\202\311\226\337[\202\340\202\307]\202\350\202\334\202\267\201B\202\346\202\353\202\265\202\242\202\305\202\267\202\251?\n",
 };
 
 char *lbl_3_data_35C[6] = {
-    "Save current changes. OK?", "", "", "", "", "\214\273[\202\260\202\361]\215\335[\202\264\202\242]\202\314\225\317[\202\326\202\361]\215X[\202\261\202\244]\202\360\203Z\201[\203u\202\265\202\334\202\267\201B\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
+    "Save current changes. OK?", CUSTOMIZE_EURO("Aktuelle \304nderungen speichern?", "Voulez-vous sauvegarder\n les derniers changements?", "\277Deseas guardar los cambios?", "Vuoi salvare i cambiamenti attuali?"), "\214\273[\202\260\202\361]\215\335[\202\264\202\242]\202\314\225\317[\202\326\202\361]\215X[\202\261\202\244]\202\360\203Z\201[\203u\202\265\202\334\202\267\201B\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
 };
 
 char *lbl_3_data_3EC[6] = {
-    "There are %d free blocks of space\non the Memory Card in SLOT.", "", "", "", "", "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\n%d\203u\203\215\203b\203N\202\314\213\363[\202\240]\202\253\202\252\202\240\202\350\202\334\202\267",
+    "There are %d free blocks of space\non the Memory Card in SLOT.", CUSTOMIZE_EURO("Auf der Memory Card (Speicherkarte)\n in SLOT stehen %d Bl\366cke zur Verf\374gung.", "Il y a %d blocs libres sur la Memory\n Card (carte m\351moire) dans le SLOT. ", "El n\372mero de bloques libres que hay en la\nMemory Card (tarjeta de memoria) de la SLOT es %d.", "Blocchi liberi nella Memory Card\n (Scheda Memoria) nello SLOT: %d."), "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\n%d\203u\203\215\203b\203N\202\314\213\363[\202\240]\202\253\202\252\202\240\202\350\202\334\202\267",
 };
 
 char *lbl_3_data_448[6] = {
-    "Garage Data was not saved.", "", "", "", "", "\203K\203\214\201[\203W\203f\201[\203^\202\315\203Z\201[\203u\202\263\202\352\202\334\202\271\202\361\202\305\202\265\202\275",
+    "Garage Data was not saved.", CUSTOMIZE_EURO("Fuhrpark-Daten wurden nicht\n gespeichert.", "Les donn\351es du garage n'ont\n pas \351t\351 sauvegard\351es.", "No se han guardado los\n datos del garaje.", "I dati garage non sono\n stati salvati."), "\203K\203\214\201[\203W\203f\201[\203^\202\315\203Z\201[\203u\202\263\202\352\202\334\202\271\202\361\202\305\202\265\202\275",
 };
 
 char *lbl_3_data_630[6] = {
-    "There is not enough free space on the Memory Card in SLOT.\nTo save F-ZERO GX Garage Data, you need at least 1 free file and\n18 free blocks. (To manage files on the Memory Card, please go to\nthe Nintendo GameCube Memory Card management screen.)", "", "", "", "", "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\213\363\202\253\227e\227\312\202\252\202\310\202\242\202\251\201A\203t\203@\203C\203\213\220\224\202\314\220\247\214\300\202\360\n\211z\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\203Z\201[\203u\202\267\202\351\202\311\202\315\217\255\202\310\202\255\202\306\202\340\203t\203@\203C\203\2131\202\302\202\306\n18\203u\203\215\203b\203N\225K\227v\202\305\202\267\201B(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340\227e\202\360\220\256\227\235\202\267\202\351\202\311\202\315\201A\n\226{\221\314\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346\226\312\202\305\215s\202\310\202\301\202\304\202\255\202\276\202\263\202\242)",
+    "There is not enough free space on the Memory Card in SLOT.\nTo save F-ZERO GX Garage Data, you need at least 1 free file and\n18 free blocks. (To manage files on the Memory Card, please go to\nthe Nintendo GameCube Memory Card management screen.)", CUSTOMIZE_EURO("Es befindet sich nicht gen\374gend freier Platz auf der Memory Card\n(Speicherkarte) in Steckplatz A. F-ZERO GX Fuhrpark-Daten ben\366tigen\nzum Speichern 1 Datei und 18 Bl\366cke. (Bitte rufe den Memory Card\n(Speicherkarten)-Bildschirm auf, um die Inhalte deiner Memory Card\n(Speicherkarte) zu verwalten.)", "Il n'y a pas assez d'espace libre sur la Memory Card (carte\nm\351moire) dans le Slot A. F-ZERO GX n\351cessite au moins 1 fichier\net 18 blocs pour \352tre sauvegard\351. Pour g\351rer le contenu de\nvotre Memory Card (carte m\351moire), utilisez l'Ecran Memory\nCard (carte m\351moire).", "No hay espacio libre suficiente en la Memory Card (tarjeta de\nmemoria) de la Ranura A. Para guardar datos del garaje de F-ZERO GX,\nse requiere al menos 1 archivo y 18 bloques libres. Para reorganizar\nel contenido de la Memory Card (tarjeta de memoria), ve a la pantalla\nMemory Card (tarjeta de memoria) de la consola Nintendo GameCube. ", "Lo spazio libero nella Memory Card (Scheda Memoria) nello Slot A\n\350 insufficiente. Per salvare i dati garage di F-ZERO GX sono\nnecessari 1 file e 18 blocchi. Per organizzare i file nella Memory\nCard (Scheda Memoria) utilizza lo schermo Memory Card\n(Scheda Memoria) del Nintendo GameCube."), "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\213\363\202\253\227e\227\312\202\252\202\310\202\242\202\251\201A\203t\203@\203C\203\213\220\224\202\314\220\247\214\300\202\360\n\211z\202\246\202\304\202\265\202\334\202\242\202\334\202\267\201B\203Z\201[\203u\202\267\202\351\202\311\202\315\217\255\202\310\202\255\202\306\202\340\203t\203@\203C\203\2131\202\302\202\306\n18\203u\203\215\203b\203N\225K\227v\202\305\202\267\201B(\203\201\203\202\203\212\201[\203J\201[\203h\202\314\223\340\227e\202\360\220\256\227\235\202\267\202\351\202\311\202\315\201A\n\226{\221\314\202\314\203\201\203\202\203\212\201[\203J\201[\203h\211\346\226\312\202\305\215s\202\310\202\301\202\304\202\255\202\276\202\263\202\242)",
 };
 
 char *lbl_3_data_6A0[6] = {
-    "The Memory Card in SLOT\nis corrupted and cannot be used.", "", "", "", "", "\203G\203\223\203R\201[\203h\202\252\202\250\202\251\202\265\202\242\202\305\202\267\202\346",
+    "The Memory Card in SLOT\nis corrupted and cannot be used.", CUSTOMIZE_EURO("Die Memory Card (Speicherkarte) in SLOT\nist besch\344digt und kann\nnicht verwendet werden.", "La Memory Card (carte m\351moire) dans\nle SLOT est endommag\351e et ne\npeut pas \352tre utilis\351e.", "La Memory Card (tarjeta de memoria) de la\nSLOT est\341 da\361ada y no\npuede utilizarse.", "I dati nella Memory Card (Scheda\nMemoria) nello SLOT sono danneggiati\ne non possono essere utilizzati."), "\203G\203\223\203R\201[\203h\202\252\202\250\202\251\202\265\202\242\202\305\202\267\202\346",
 };
 
 char *lbl_3_data_73C[6] = {
-    "The Memory Card in SLOT\nis damaged and cannot be used.", "", "", "", "", "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\201A\203f\201[\203^\202\252\n\202\261\202\355\202\352\202\304\202\242\202\351\202\314\202\305\216g[\202\265]\227p[\202\346\202\244]\202\305\202\253\202\334\202\271\202\361\201B",
+    "The Memory Card in SLOT\nis damaged and cannot be used.", CUSTOMIZE_EURO("Die Memory Card (Speicherkarte) in SLOT\nist besch\344digt und kann\nnicht verwendet werden.", "La Memory Card (carte m\351moire) dans\nle SLOT est endommag\351e et ne\npeut pas \352tre utilis\351e.", "La Memory Card (tarjeta de memoria) de la\nSLOT est\341 da\361ada y no\npuede utilizarse.", "I dati nella Memory Card (Scheda\nMemoria) nello SLOT sono danneggiati\ne non possono essere utilizzati."), "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\315\201A\203f\201[\203^\202\252\n\202\261\202\355\202\352\202\304\202\242\202\351\202\314\202\305\216g[\202\265]\227p[\202\346\202\244]\202\305\202\253\202\334\202\271\202\361\201B",
 };
 
 char *lbl_3_data_7BC[6] = {
-    "Please insert a functional Memory Card in SLOT.", "", "", "", "", "SLOT\202\311\216g[\202\265]\227p[\202\346\202\244]\202\267\202\351\203\201\203\202\203\212\201[\203J\201[\203h\202\360\202\263\202\265\202\304\202\255\202\276\202\263\202\242",
+    "Please insert a functional Memory Card in SLOT.", CUSTOMIZE_EURO("Bitte stecke eine funktionierende\nMemory Card (Speicherkarte) in SLOT.", "Veuillez ins\351rer une Memory Card\n(carte m\351moire) valide dans le SLOT.", "Inserta una Memory Card (tarjeta de\nmemoria) v\341lida en la SLOT.", "Inserisci una Memory Card\n(Scheda Memoria) idonea nello SLOT."), "SLOT\202\311\216g[\202\265]\227p[\202\346\202\244]\202\267\202\351\203\201\203\202\203\212\201[\203J\201[\203h\202\360\202\263\202\265\202\304\202\255\202\276\202\263\202\242",
 };
 
 char *lbl_3_data_858[6] = {
-    "The device in SLOT is not supported.\nPlease insert a Memory Card.", "", "", "", "", "SLOT\202\311\202\315\203\201\203\202\203\212\201[\203J\201[\203h\210\310[\202\242]\212O[\202\252\202\242]\202\314\202\340\202\314\202\252\n\202\263\202\263\202\301\202\304\202\242\202\334\202\267\201B",
+    "The device in SLOT is not supported.\nPlease insert a Memory Card.", CUSTOMIZE_EURO("Das Objekt in SLOT wird nicht als Memory Card\n(Speicherkarte) anerkannt. Bitte\nstecke eine Memory Card (Speicherkarte) ein.", "L'objet ins\351r\351 dans le SLOT\nn'est pas valide. Remplacez-le par\nune Memory Card (carte m\351moire).", "El objeto insertado en la SLOT no\nes v\341lido. Inserta una\nMemory Card (tarjeta de memoria).", "L'oggetto presente nello SLOT non \350 idoneo.\nInserisci una Memory Card (Scheda Memoria) idonea."), "SLOT\202\311\202\315\203\201\203\202\203\212\201[\203J\201[\203h\210\310[\202\242]\212O[\202\252\202\242]\202\314\202\340\202\314\202\252\n\202\263\202\263\202\301\202\304\202\242\202\334\202\267\201B",
 };
 
 char *lbl_3_data_8E0[6] = {
-    "Please select the Memory Card Slot to be used.", "", "", "", "", "\216g[\202\265]\227p[\202\346\202\244]\202\267\202\351\203\201\203\202\203\212\201[\203J\201[\203h\203X\203\215\203b\203g\202\360\n\221I[\202\246\202\347]\202\361\202\305\202\255\202\276\202\263\202\242",
+    "Please select the Memory Card Slot to be used.", CUSTOMIZE_EURO("Bitte w\344hle einen Steckplatz f\374r\ndie Memory Card (Speicherkarte) aus.", "Veuillez s\351lectionner le\nSlot que vous voulez utiliser.", "Selecciona la ranura que\nvas a utilizar.", "Seleziona lo Slot per Memory Card\n(Scheda Memoria) da utilizzare."), "\216g[\202\265]\227p[\202\346\202\244]\202\267\202\351\203\201\203\202\203\212\201[\203J\201[\203h\203X\203\215\203b\203g\202\360\n\221I[\202\246\202\347]\202\361\202\305\202\255\202\276\202\263\202\242",
 };
 
 char *lbl_3_data_924[6] = {
-    "\203\237\201cContinue without saving\n\203\262\201cTry again", "", "", "", "", "",
+    "\203\237\201cContinue without saving\n\203\262\201cTry again", CUSTOMIZE_EURO("\203\237-Knopf: Ohne Speichern fortfahren\n \203\262-Knopf: Wiederholen", "Bouton \203\237: Continuer sans sauvegarder\n Bouton \203\262: R\351essayer", "Bot\363n \203\237: continuar sin guardar\n Bot\363n \203\262: volver a intentarlo", "Pulsante \203\237: Prosegui senza salvare Pulsante\n \203\262: Riprova"), "",
 };
 
 char *lbl_3_data_9B8[6] = {
-    "Garage Data cannot be saved.\nContinue without saving?", "", "", "", "", "\202\261\202\314\202\334\202\334\202\305\202\315\201A\203K\203\214\201[\203W\203f\201[\203^\202\360\n\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361\202\252\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
+    "Garage Data cannot be saved.\nContinue without saving?", CUSTOMIZE_EURO("Fuhrpark-Daten k\366nnen nicht\ngespeichert werden.\nFortfahren ohne Speichern?", "Les donn\351es du garage n'ont\npas pu \352tre sauvegard\351es.\nVoulez-vous continuer sans sauvegarder?", "No se pueden guardar los datos del garaje.\n\277Deseas continuar sin guardar?", "Non \350 possibile salvare i dati garage.\nContinuare senza salvare?"), "\202\261\202\314\202\334\202\334\202\305\202\315\201A\203K\203\214\201[\203W\203f\201[\203^\202\360\n\203Z\201[\203u\202\305\202\253\202\334\202\271\202\361\202\252\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
 };
 
 char *lbl_3_data_A60[6] = {
-    "No Memory Card was detected.\nGarage Data could not be loaded.", "", "", "", "", "\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\203K\203\214\201[\203W\203f\201[\203^\202\360\203\215\201[\203h\202\305\202\253\202\334\202\271\202\361\202\305\202\265\202\275\201B",
+    "No Memory Card was detected.\nGarage Data could not be loaded.", CUSTOMIZE_EURO("Es wurde keine Memory Card (Speicherkarte)\ngefunden. Fuhrpark-Daten k\366nnen\nnicht geladen werden.", "Aucune Memory Card (carte m\351moire)\nn'est d\351tect\351e. Les donn\351es du\ngarage ne peuvent pas \352tre charg\351es.", "No se ha detectado ninguna Memory\nCard (tarjeta de memoria).\nNo se han cargado los datos del garaje.", "Non \350 stata trovata alcuna Memory\nCard (Scheda Memoria).\nImpossibile caricare i dati garage."), "\203\201\203\202\203\212\201[\203J\201[\203h\202\252\214\251[\202\335]\202\302\202\251\202\350\202\334\202\271\202\361\201B\n\203K\203\214\201[\203W\203f\201[\203^\202\360\203\215\201[\203h\202\305\202\253\202\334\202\271\202\361\202\305\202\265\202\275\201B",
 };
 
 char *lbl_3_data_AC0[6] = {
-    "Garage Data was not loaded.", "", "", "", "", "\203K\203\214\201[\203W\203f\201[\203^\202\315\203\215\201[\203h\202\263\202\352\202\334\202\271\202\361\202\305\202\265\202\275\201B",
+    "Garage Data was not loaded.", CUSTOMIZE_EURO("Fuhrpark-Daten wurden nicht geladen.", "Les donn\351es du garage\nn'ont pas \351t\351 charg\351es.", "No se han cargado los datos del garaje.", "I dati garage non sono stati caricati."), "\203K\203\214\201[\203W\203f\201[\203^\202\315\203\215\201[\203h\202\263\202\352\202\334\202\271\202\361\202\305\202\265\202\275\201B",
 };
 
 char *lbl_3_data_B2C[6] = {
-    "Garage Data was not created.", "", "", "", "", "\203K\203\214\201[\203W\203f\201[\203^\202\315\215\354[\202\263\202\255]\220\254[\202\271\202\242]\202\263\202\352\202\334\202\271\202\361\202\305\202\265\202\275\201B",
+    "Garage Data was not created.", CUSTOMIZE_EURO("Fuhrpark-Daten wurden nicht erstellt.", "Les donn\351es du garage\nn'ont pas \351t\351 cr\351\351es.", "No se han creado los datos del garaje.", "I dati garage non sono stati creati."), "\203K\203\214\201[\203W\203f\201[\203^\202\315\215\354[\202\263\202\255]\220\254[\202\271\202\242]\202\263\202\352\202\334\202\271\202\361\202\305\202\265\202\275\201B",
 };
 
 char *lbl_3_data_C8C[6] = {
-    "There is no Garage Data on the Memory\nCard in SLOT. Would you like to create\nGarage Data on the Memory Card in SLOT?\n(1 free file and 18 free blocks are required.)", "", "", "", "", "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\203K\203\214\201[\203W\203f\201[\203^\202\252\n\202\240\202\350\202\334\202\271\202\361\201BSLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\n\203K\203\214\201[\203W\203f\201[\203^\202\360\215\354[\202\263\202\255]\220\254[\202\271\202\242]\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251?\n(18\203u\203\215\203b\203N\216g[\202\265]\227p[\202\346\202\244]\202\265\202\334\202\267)",
+    "There is no Garage Data on the Memory\nCard in SLOT. Would you like to create\nGarage Data on the Memory Card in SLOT?\n(1 free file and 18 free blocks are required.)", CUSTOMIZE_EURO("Es befinden sich keine Fuhrpark-Daten auf der\nMemory Card (Speicherkarte) in SLOT. Sollen jetzt\nFuhrpark-Daten auf der Memory Card (Speicherkarte)\nin SLOT erstellt werden? (Dazu werden 1 Datei und\n 18 Bl\366cke ben\366tigt.)", "Il n'y a pas de donn\351es de garage sur la Memory Card\n(carte m\351moire) dans le SLOT. Voulez-vous cr\351er\ndes donn\351es de garage sur la Memory Card (carte\nm\351moire) dans le SLOT? (1 fichier libre et\n18 blocs libres sont n\351cessaires)", "No hay ning\372n archivo de datos del garaje en la\nMemory Card (tarjeta de memoria) de la SLOT.\n\277Quieres crear uno? (Se requiere 1 archivo\ny 18 bloques libres).", "Nella Memory Card (Scheda Memoria) nello SLOT non\nsono presenti dati garage. Vuoi creare i dati garage\nnella Memory Card (Scheda Memoria) nello SLOT?\nSono necessari 1 file e 18 blocchi liberi."), "SLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\202\315\203K\203\214\201[\203W\203f\201[\203^\202\252\n\202\240\202\350\202\334\202\271\202\361\201BSLOT\202\314\203\201\203\202\203\212\201[\203J\201[\203h\202\311\n\203K\203\214\201[\203W\203f\201[\203^\202\360\215\354[\202\263\202\255]\220\254[\202\271\202\242]\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251?\n(18\203u\203\215\203b\203N\216g[\202\265]\227p[\202\346\202\244]\202\265\202\334\202\267)",
 };
 
 char *lbl_3_data_D38[6] = {
-    "Once you're ready, press the \203\237 Button.\nPress the \203\240 Button to cancel.", "", "", "", "", "\217\200[\202\266\202\343]\224\365[\202\361\202\321]\202\252\202\305\202\253\202\275\202\347\203\237\202\360\211\237[\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\203\240\202\305\203L\203\203\203\223\203Z\203\213\202\265\202\334\202\267\201B",
+    "Once you're ready, press the \203\237 Button.\nPress the \203\240 Button to cancel.", CUSTOMIZE_EURO("Sobald du bereit bist, dr\374cke \203\237-Knopf.\nDr\374cke \203\240-Knopf, um den Vorgang abzubrechen.", "Appuyez sur \203\237 lorsque vous \352tes pr\352t.\nAppuyez sur \203\240 pour annuler.", "Pulsa \203\237 para empezar.\nPulsa \203\240 para cancelar.", "Una volta terminato premi \203\237.\n Premi \203\240 per annullare."), "\217\200[\202\266\202\343]\224\365[\202\361\202\321]\202\252\202\305\202\253\202\275\202\347\203\237\202\360\211\237[\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B\n\203\240\202\305\203L\203\203\203\223\203Z\203\213\202\265\202\334\202\267\201B",
 };
 
 char *lbl_3_data_DA8[6] = {
-    "Cancel Memory Card operations.", "", "", "", "", "\203\201\203\202\203\212\201[\203J\201[\203h\202\314\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\360\203L\203\203\203\223\203Z\203\213\202\265\202\334\202\265\202\275\201B",
+    "Cancel Memory Card operations.", CUSTOMIZE_EURO("Memory Card (Speicherkarten)-Vorg\344nge\n abgebrochen.", "Annuler les op\351rations sur\n la Memory Card (carte m\351moire).", "Cancelar las operaciones de la\n Memory Card (tarjeta de memoria)", "Annulla le operazioni nella\n Memory Card (Scheda Memoria)."), "\203\201\203\202\203\212\201[\203J\201[\203h\202\314\215\354[\202\263\202\254]\213\306[\202\345\202\244]\202\360\203L\203\203\203\223\203Z\203\213\202\265\202\334\202\265\202\275\201B",
 };
 
 char *lbl_3_data_DF8[6] = {
-    "Please Press the \203\237 Button.", "", "", "", "", "\203\237\202\360\211\237[\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B",
+    "Please Press the \203\237 Button.", CUSTOMIZE_EURO("Bitte dr\374cke \203\237.", "Veuillez appuyer sur \203\237.", "Pulsa \203\237. ", "Premi \203\237."), "\203\237\202\360\211\237[\202\250]\202\265\202\304\202\255\202\276\202\263\202\242\201B",
 };
 
 char *lbl_3_data_E1C[6] = {
-    "YES", "", "", "", "", "\202\315\202\242",
+    "YES", CUSTOMIZE_EURO("JA", "OUI", "S\315", "S\315"), "\202\315\202\242",
 };
 
 char *lbl_3_data_E40[6] = {
-    "NO", "", "", "", "", "\202\242\202\242\202\246",
+    VERSION_SELECT("NO", "NO\n", "NO"), CUSTOMIZE_EURO("NEIN", "NON", "NO", "NO"), "\202\242\202\242\202\246",
 };
 
 const char *lbl_3_data_E80[2][6] = {
-    {"Slot A", "", "", "", "", "\203X\203\215\203b\203gA"},
-    {"Slot B", "", "", "", "", "\203X\203\215\203b\203gB"},
+    {"Slot A", CUSTOMIZE_EURO("Steckplatz A", "Slot A", "Ranura A", "Slot A"), "\203X\203\215\203b\203gA"},
+    {"Slot B", CUSTOMIZE_EURO("Steckplatz B", "Slot B", "Ranura B", "Slot B"), "\203X\203\215\203b\203gB"},
 };
 
 char *lbl_3_data_F00[6] = {
-    "Clearing registration. OK?", "", "", "", "", "\223o[\202\306\202\244]\230^[\202\353\202\255]\202\360\203N\203\212\203A\202\265\202\334\202\267\201B\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
+    "Clearing registration. OK?", CUSTOMIZE_EURO("Anmeldung l\366schen?", "Voulez-vous annuler l'enregistrement?", "\277Deseas borrar el registro?", "Vuoi cancellare la registrazione?"), "\223o[\202\306\202\244]\230^[\202\353\202\255]\202\360\203N\203\212\203A\202\265\202\334\202\267\201B\n\202\346\202\353\202\265\202\242\202\305\202\267\202\251?",
 };
 
 
@@ -1178,8 +1186,8 @@ void _prolog(void) {
     fn_80008BEC(&lbl_3_bss_20844, 0, 2);
     lbl_3_bss_20848 = 1;
     fn_1_A0680();
-    lbl_3_bss_2084C = fn_1_45D0(lbl_801A6410, 0x9BC, "customize.c", 0x3BA);
-    lbl_3_bss_20850 = fn_1_45D0(lbl_801A6410, 0x9BC, "customize.c", 0x3BB);
+    lbl_3_bss_2084C = fn_1_45D0(lbl_801A6410, 0x9BC, "customize.c", VERSION_SELECT(0x3BA, 0x3E1, 0x3BA));
+    lbl_3_bss_20850 = fn_1_45D0(lbl_801A6410, 0x9BC, "customize.c", VERSION_SELECT(0x3BB, 0x3E2, 0x3BB));
     fn_1_3CF0(lbl_3_bss_2084C, 0x20);
     fn_1_3CF0(lbl_3_bss_20850, 0x20);
     lbl_1_bss_970.unk_0 = 0;
@@ -1195,7 +1203,7 @@ void _prolog(void) {
     lbl_1_bss_7167C = fn_3_844;
     lbl_1_bss_71680 = fn_3_8F8;
     lbl_1_bss_71684 = fn_3_BA0;
-    lbl_3_bss_20854 = fn_1_45D0(lbl_801A6410, 0xAE40, "customize.c", 0x3ED);
+    lbl_3_bss_20854 = fn_1_45D0(lbl_801A6410, 0xAE40, "customize.c", VERSION_SELECT(0x3ED, 0x414, 0x3ED));
     for (i = 0; i < 0x29; i++) {
         memset(&lbl_3_bss_20854[i], 0, sizeof(CustomizeEntry));
         lbl_3_bss_20854[i].value = -1;
@@ -1217,7 +1225,7 @@ void _prolog(void) {
     fn_1_47F74(0x89);
     fn_1_411A4(1);
     fn_1_411A4(3);
-    lbl_3_bss_10 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(0x20, 0x20, 0x40), "customize.c", 0x40F);
+    lbl_3_bss_10 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(0x20, 0x20, 0x40), "customize.c", VERSION_SELECT(0x40F, 0x436, 0x40F));
     fn_1_7BA48(lbl_3_bss_10);
     fn_1_435C(lbl_3_bss_20850);
     fn_1_3F8C("LightMain", (TaskCallback)fn_1_7BAF8, lbl_3_bss_10, 2);
@@ -1288,12 +1296,12 @@ void _epilog(void) {
     fn_1_435C(lbl_3_bss_20850);
     fn_1_41A8();
     fn_1_6400();
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_10, "customize.c", 0x45E);
+    fn_1_46B4(lbl_801A6410, lbl_3_bss_10, "customize.c", VERSION_SELECT(0x45E, 0x483, 0x45E));
     lbl_3_bss_10 = 0;
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_2084C, "customize.c", 0x461);
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_20850, "customize.c", 0x462);
+    fn_1_46B4(lbl_801A6410, lbl_3_bss_2084C, "customize.c", VERSION_SELECT(0x461, 0x486, 0x461));
+    fn_1_46B4(lbl_801A6410, lbl_3_bss_20850, "customize.c", VERSION_SELECT(0x462, 0x487, 0x462));
     OSReport("End   Customize : %d\n", lbl_801A66C8[0]);
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_20854, "customize.c", 0x465);
+    fn_1_46B4(lbl_801A6410, lbl_3_bss_20854, "customize.c", VERSION_SELECT(0x465, 0x48A, 0x465));
     lbl_3_bss_20854 = 0;
     for (i = 0; i < 4; i++) {
         fn_1_8D168(&lbl_3_bss_241E0[i]);
@@ -1407,7 +1415,7 @@ void fn_3_BFC(char *destination, const char *text, const char *source, const cha
 /* the white dialog panel; small enough that -inline auto also emits it out of line (mwld strips that copy) */
 static void customize_save_panel(void) {
     GXColor color = {255, 255, 255, 255};
-    fn_1_53BD8(&color, 320.0f, 240.0f, 500.0f, 300.0f, 0.1f);
+    fn_1_53BD8(&color, 320.0f, 240.0f, VERSION_SELECT(500.0f, 600.0f, 500.0f), VERSION_SELECT(300.0f, 350.0f, 300.0f), 0.1f);
 }
 
 /* ==== fn_3_CB4 ==== */
@@ -5030,8 +5038,8 @@ void fn_3_990C(void) {
     fn_1_151BDC(&lbl_3_bss_140[lbl_3_bss_F0.index]);
     lbl_3_bss_120 = -1;
     i = lbl_3_bss_F0.index;
-    lbl_3_bss_7EBA4 = fn_1_45D0(lbl_801A6410, 0x440, "customize.c", 0x108F);
-    lbl_3_bss_7EBA8 = fn_1_45D0(lbl_801A6410, 0xA20, "customize.c", 0x1090);
+    lbl_3_bss_7EBA4 = fn_1_45D0(lbl_801A6410, 0x440, "customize.c", VERSION_SELECT(0x108F, 0x10B4, 0x108F));
+    lbl_3_bss_7EBA8 = fn_1_45D0(lbl_801A6410, 0xA20, "customize.c", VERSION_SELECT(0x1090, 0x10B5, 0x1090));
     fn_80008BEC(lbl_3_bss_7EBA4, 0, 0x440);
     fn_80008BEC(lbl_3_bss_7EBA8, 0, 0xA20);
     lbl_3_bss_7EBA4->unk_3A0 = lbl_3_bss_7EBA8;
@@ -5446,10 +5454,10 @@ void fn_3_ACF4(void) {
         fn_1_7F3AC(lbl_3_bss_7EBA4);
     }
     if (lbl_3_bss_7EBA4 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_3_bss_7EBA4, "customize.c", 0x11b3);
+        fn_1_46B4(lbl_801A6410, lbl_3_bss_7EBA4, "customize.c", VERSION_SELECT(0x11b3, 0x11D8, 0x11b3));
     }
     if (lbl_3_bss_7EBA8 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_3_bss_7EBA8, "customize.c", 0x11b5);
+        fn_1_46B4(lbl_801A6410, lbl_3_bss_7EBA8, "customize.c", VERSION_SELECT(0x11b5, 0x11DA, 0x11b5));
     }
     lbl_3_bss_7EBA4 = 0;
     lbl_3_bss_7EBA8 = 0;
@@ -5731,8 +5739,8 @@ void fn_3_BA74(void) {
     u8 i;
 
     idx = lbl_3_bss_F0.index;
-    lbl_3_bss_7EBA4 = fn_1_45D0(lbl_801A6410, sizeof(CustomizeEntry), "customize.c", 0x1281);
-    lbl_3_bss_7EBA8 = fn_1_45D0(lbl_801A6410, 0xA20, "customize.c", 0x1282);
+    lbl_3_bss_7EBA4 = fn_1_45D0(lbl_801A6410, sizeof(CustomizeEntry), "customize.c", VERSION_SELECT(0x1281, 0x12A6, 0x1281));
+    lbl_3_bss_7EBA8 = fn_1_45D0(lbl_801A6410, 0xA20, "customize.c", VERSION_SELECT(0x1282, 0x12A7, 0x1282));
     fn_80008BEC(lbl_3_bss_7EBA4, 0, sizeof(CustomizeEntry));
     fn_80008BEC(lbl_3_bss_7EBA8, 0, 0xA20);
     lbl_3_bss_7EBA4->unk_3A0 = lbl_3_bss_7EBA8;
@@ -5760,10 +5768,10 @@ void fn_3_BC60(void) {
         fn_1_7F3AC(lbl_3_bss_7EBA4);
     }
     if (lbl_3_bss_7EBA8 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_3_bss_7EBA8, "customize.c", 0x12ad);
+        fn_1_46B4(lbl_801A6410, lbl_3_bss_7EBA8, "customize.c", VERSION_SELECT(0x12ad, 0x12D2, 0x12ad));
     }
     if (lbl_3_bss_7EBA4 != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_3_bss_7EBA4, "customize.c", 0x12af);
+        fn_1_46B4(lbl_801A6410, lbl_3_bss_7EBA4, "customize.c", VERSION_SELECT(0x12af, 0x12D4, 0x12af));
     }
     lbl_3_bss_7EBA4 = 0;
     lbl_3_bss_7EBA8 = 0;
