@@ -1256,17 +1256,17 @@ void fn_1_104730(int index, int use_matrix);
 static void bg_common_start_records(void) {
     s32 count;
     fn_1_104730_Entry *rec;
-    struct { s32 value; } i;
+    s32 i;
 
     u32 seed = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
     lbl_801A63C0 = seed;
     lbl_1_bss_85294 = (seed >> 16) & 0x7FFF;
     count = fn_1_58C4();
-    for (i.value = 0; i.value < count; i.value++) {
-        rec = &lbl_1_bss_85298[i.value];
-        if ((s16)fn_1_6514(i.value) == 1) {
-            fn_1_104730(i.value, 1);
-            fn_1_5948(i.value);
+    for (i = 0; i < count; i++) {
+        rec = &lbl_1_bss_85298[i];
+        if ((s16)fn_1_6514(i) == 1) {
+            fn_1_104730(i, 1);
+            fn_1_5948(i);
             switch (lbl_1_bss_85294 % 2) {
             case 0:
                 rec->unk_82 = 600;
@@ -1284,7 +1284,7 @@ static void bg_common_start_records(void) {
             { struct VecWords { u32 a, b, c; };
               *(struct VecWords *)&rec->pos = *(struct VecWords *)&rec->near_; }
             rec->unk_7F = 0;
-            fn_1_627C(i.value);
+            fn_1_627C(i);
         }
     }
 }
@@ -1425,7 +1425,7 @@ extern void ARQPostRequest(ARQRequest *, u32, u32, u32, u32, u32, u32, ARQCallba
 void fn_1_1049E0(void *arg0, f32 arg1) {
     s32 count;
     fn_1_104730_Entry *rec;
-    struct { s32 value; } i;
+    s32 i;
     s32 count2;
     s32 j;
     u8 phase;

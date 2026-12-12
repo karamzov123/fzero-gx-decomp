@@ -2372,7 +2372,7 @@ void fn_8_8E00(void) {
     void *save_f, *save_g;
     TitleCue *cue;
     s32 j;
-    struct { TitleMotion *p; } motion;
+    TitleMotion *motion;
     s32 next_count;
     s32 mode;
     void *model0, *model1, *model2, *model3, *model4, *model5, *model6, *model7;
@@ -2464,12 +2464,12 @@ void fn_8_8E00(void) {
     {
         src=&lbl_1_data_1E5C0;
         mode=lbl_801A66B4;
-        motion.p=&lbl_1_bss_C70;
+        motion=&lbl_1_bss_C70;
         count = ctx->unk_12C;
         next_count = count + 1;
         ctx->unk_12C = next_count;
         view=*src;
-        a=motion.p->a; b=motion.p->b; c=motion.p->c; d=motion.p->d; e=motion.p->e;
+        a=motion->a; b=motion->b; c=motion->c; d=motion->d; e=motion->e;
     }
     if (mode==5 && !lbl_1_bss_38460.a) return;
     if (mode!=5 && !lbl_1_bss_38460.b) return;

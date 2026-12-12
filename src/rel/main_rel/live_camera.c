@@ -3188,6 +3188,7 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
             }
         }
         /* n is first the changed flag, then the count of tied records; mode becomes the none-found flag */
+        /* n is first the changed flag, then the count of tied records */
         n = 0;
         if (lbl_1_bss_17B8 != best) {
             lbl_1_bss_17B8 = best;
@@ -3300,13 +3301,11 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
     Vec3 *ball;
     u32 i;
     Vec3 *b;
-    /* WARNING: compiler-diff device, not original code: one-field counter; a plain u32 changes 4 disassembly lines (retail sets the second loop's i from n's zero: li r7,0; mr r4,r7; k = n, chained and statement-order forms all load li 0) */
-    struct { u32 value; } n;
+    s32 n;
     s32 best;
     s32 *p;
     LiveCamRecord *r;
     f32 dy;
-    s32 changed;
     f32 dx;
     /* WARNING: compiler-diff device, not original code: one-field flag; a plain u8 changes 16 disassembly lines */
     struct { u8 value; } none;
@@ -3383,13 +3382,13 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
                 best = i;
             }
         }
-        changed = 0;
+        n = 0;
         if (lbl_1_bss_17B8 != best) {
             lbl_1_bss_17B8 = best;
-            changed = 1;
+            n = 1;
         }
-        if (changed) {
-            n.value = 0;
+        if (n) {
+            n = 0;
             p = list;
             none.value = 1;
             for (i = 0; i < nrec; r++, i++) {
@@ -3397,14 +3396,14 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
                     *p = i;
                     none.value = 0;
                     p++;
-                    n.value++;
+                    n++;
                 }
             }
             if (none.value) {
                 lbl_1_bss_17BC = 0;
             } else {
                 lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-                lbl_1_bss_17BC = list[((lbl_801A63C0 >> 16) & 0x7FFF) % n.value];
+                lbl_1_bss_17BC = list[((lbl_801A63C0 >> 16) & 0x7FFF) % n];
             }
             cam->unk_18 = 1;
         }
