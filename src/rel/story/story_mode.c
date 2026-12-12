@@ -4085,6 +4085,7 @@ u32 lbl_7_bss_2A0;
 u32 lbl_7_bss_2A4[0x5AF];
 
 /* fzgx:begin _prolog */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 void _prolog(void) {
     lbl_7_bss_10 = &lbl_1_bss_9C;
     lbl_7_bss_14 = &lbl_7_rodata_0[lbl_7_bss_10->chapter];

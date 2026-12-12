@@ -197,6 +197,7 @@ u8 lbl_4_bss_5684;
 u8 lbl_4_bss_5685;
 
 /* fzgx:begin fn_4_ADF4 */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #pragma pack(1)
 struct fn_8_D630_obj {
 u8 unk_0;

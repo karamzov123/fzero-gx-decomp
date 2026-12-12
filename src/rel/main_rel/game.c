@@ -5925,6 +5925,7 @@ u32 lbl_1_bss_38214;
 u8 lbl_1_bss_38218[0x238];
 
 /* fzgx:begin fn_1_2C768 */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 /* WARNING: compiler-diff device, not original code (NEW, not on main, owner accepted 2026-11-23).
  * A function that no retail code calls. It holds four debug strings and it must be the first function of the file.
  * Retail evidence: (1) .data 0x5F0C..0x5F5B holds these four strings before the first string of fn_1_2C97C, and no

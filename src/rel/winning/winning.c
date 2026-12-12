@@ -496,6 +496,7 @@ void fn_15_5460(f32 alpha);
 void fn_15_5730(f32 alpha);
 
 /* fzgx:begin _prolog */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 char *lbl_15_data_20[4] = {"WIN_1ST", "WIN_2ND", "WIN_3RD", "WIN_4TH"};
 char *lbl_15_data_50[4] = {"BLACK", "GRAY", "BLUE", "WHITE?"};
 WinningScene lbl_15_data_70[2] = {

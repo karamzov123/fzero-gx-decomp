@@ -124,6 +124,7 @@ u8 lbl_8_bss_554;
 u8 lbl_8_bss_555;
 
 /* fzgx:begin fn_8_D630 */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 extern void fn_1_495A0(f32);
 
 #pragma pack(1)

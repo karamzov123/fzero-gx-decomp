@@ -41,6 +41,7 @@ extern void strcat(void *, const void *);
 
 
 /* fzgx:begin fn_1_D1780 */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 void fn_1_D1780(void) {
     u32 result;
 

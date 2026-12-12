@@ -1283,6 +1283,7 @@ Obj_1_bss_7ACA0 lbl_1_bss_7ACA0[4];
 struct fn_1_D07E0_lbl_1_bss_7ACD0 lbl_1_bss_7ACD0;
 
 /* fzgx:begin fn_1_C6F8C */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 static const fn_1_C6F8C_Msg lbl_1_rodata_59C0 = {24, 24, 72.0f, 18, 24, 24, 102, 64.0f, 18, 102, 24, 172, 64.0f, 18, 172, 24, 242, 56.0f, 20, 242, 24, 304, 56.0f, 20, 304, 24, 366, 56.0f, 20, 366};
 static const fn_1_C6F8C_Msg lbl_1_rodata_5A08 = {20, 21, 72.0f, 18, 21, 20, 100, 58.0f, 17, 100, 20, 164, 58.0f, 17, 164, 20, 228, 50.0f, 19, 228, 20, 284, 50.0f, 19, 284, 20, 339, 50.0f, 19, 339};
 
