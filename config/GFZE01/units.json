@@ -5391,8 +5391,6 @@
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
     "extra_cflags": [
-      "-use_lmw_stmw",
-      "on",
       "-fp",
       "fmadd",
       "-fp_contract",
@@ -5478,10 +5476,7 @@
     "matching_for": ["GFZE01", "GFZJ01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
-    "extra_cflags": [
-      "-inline",
-      "on,noauto"
-    ]
+    "extra_cflags": []
   },
   {
     "module": "main",
