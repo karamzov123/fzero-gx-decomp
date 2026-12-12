@@ -1343,13 +1343,6 @@ typedef struct {
     u8 pad[0x17];
 } SelEnt;
 
-/* fn_10_924C */
-typedef struct {
-    u8 pad324[0x324];
-    u32 f324;
-    u8 pad[0x118];
-} fn_10_924C_SelCell;
-
 /* fn_10_948C */
 typedef struct {
     u32 flags;
@@ -2113,7 +2106,7 @@ void fn_10_8DFC(void);
 void fn_10_8F0C(void);
 void fn_10_9154(void);
 int fn_10_91E8(void);
-void fn_10_924C(u8 *arg0);
+void fn_10_924C(SelCarEntry *arg0);
 void fn_10_948C(void *context, void *arg);
 void fn_10_95A0(fn_10_95A0_SelBlock *data);
 void fn_10_96F8(void *first, void *second);
@@ -3772,7 +3765,7 @@ count = 4;
 fn_1_48140(159);
 g = &(*((Global *)&lbl_1_bss_8B3A0));
 if (!(g->flags & 0x80000000) && lbl_1_bss_966 != 20) {
-fn_10_924C( (u8 *)(lbl_10_bss_49380));
+fn_10_924C(lbl_10_bss_49380);
 }
 if (lbl_1_bss_966 != 20 && lbl_1_bss_966 != 16) {
 for (j = 0; j < 4; j++) {
@@ -4449,29 +4442,29 @@ u32 fn_10_4AE0(u32 arg0, u32 initial_count) {
     slot = (s16 *)(base + v0 * 32);
     selected = *(slot += 7);
     if (selected == -1) {
-        if (*(u32 *)((u8 *)&(lbl_1_bss_8B3A0.unk_0) + 0x94) & 0x40000000)
-            selected = (*(s16 (*)[0x4])&lbl_10_data_55C)[v0];
+        if (lbl_1_bss_8B3A0.unk_94 & 0x40000000)
+            selected = lbl_10_data_55C[v0];
         else
-            selected = (&(*((s16 *)&lbl_10_data_554)))[v0];
+            selected = lbl_10_data_554[v0];
     }
     mask = &masks[v0];
     *mask = 0;
     for (i = 0; i < 4; i++) {
         if ((s16)arg0 != i) {
-            if ((s16)fn_1_152840(*(s16 *)((u8 *)&(lbl_1_bss_8B3A0.unk_0) + i * 32 + 14),
+            if ((s16)fn_1_152840(lbl_1_bss_8B3A0.players[i].car,
                  (fn_10_4AE0_Sig_fn_1_152840_Entry *)lbl_10_bss_1C,
                  lbl_10_bss_1A, lbl_10_bss_18) == 1) {
-                *mask |= (s32)(1 << *(s16 *)((u8 *)&lbl_1_bss_8B3A0.unk_0 + i * 32 + 14));
+                *mask |= (s32)(1 << lbl_1_bss_8B3A0.players[i].car);
             }
         }
     }
-    if ((*(u32 (*)[])&lbl_1_bss_980)[v0] == 0x09000000 ||
-        (*(u32 (*)[])&lbl_1_bss_980)[v0] == 0x88000000 ||
-        (*(u32 (*)[])&lbl_1_bss_980)[v0] == 0x8B100000 ||
-        (*(u32 (*)[])&lbl_1_bss_980)[v0] == 0x08000000 ||
-        (s16)arg0 == *((u8 *)&(lbl_1_bss_8B3A0.unk_0) + 0x9E)) {
-        if (*(s16 *)((u8 *)&(lbl_1_bss_8B3A0.unk_0) + 4) > (s16)arg1) {
-            if (*(u32 *)((u8 *)&(lbl_1_bss_8B3A0.unk_0) + 0x94) & 0x10000000) {
+    if (lbl_1_bss_980[v0] == 0x09000000 ||
+        (u32)lbl_1_bss_980[v0] == 0x88000000 ||
+        (u32)lbl_1_bss_980[v0] == 0x8B100000 ||
+        lbl_1_bss_980[v0] == 0x08000000 ||
+        (s16)arg0 == lbl_1_bss_8B3A0.unk_9E) {
+        if (lbl_1_bss_8B3A0.unk_4 > (s16)arg1) {
+            if (lbl_1_bss_8B3A0.unk_94 & 0x10000000) {
                 while (!(s16)fn_1_152840(selected,
                        (fn_10_4AE0_Sig_fn_1_152840_Entry *)lbl_10_bss_1C,
                        lbl_10_bss_1A, lbl_10_bss_18) ||
@@ -4483,13 +4476,11 @@ u32 fn_10_4AE0(u32 arg0, u32 initial_count) {
             arg1++;
         } else {
             *slot = -1;
-            fn_1_12C0EC( (Sig_fn_1_12C0EC_FnData *)((Sig_fn_1_12C0EC_FnData *)(*(u8 **)((u8 *)&(lbl_1_bss_8B3A0.unk_0) + 0xA4) +
-                (lbl_1_bss_962 - 14) * 0x94 + v0 * 0x1C + 0x24)));
+            fn_1_12C0EC( (Sig_fn_1_12C0EC_FnData *)&lbl_1_bss_8B3A0.unk_A4[lbl_1_bss_962 - 14].unk_24[v0]);
         }
     } else {
         *slot = -1;
-        fn_1_12C0EC( (Sig_fn_1_12C0EC_FnData *)((Sig_fn_1_12C0EC_FnData *)(*(u8 **)((u8 *)&(lbl_1_bss_8B3A0.unk_0) + 0xA4) +
-            (lbl_1_bss_962 - 14) * 0x94 + v0 * 0x1C + 0x24)));
+        fn_1_12C0EC( (Sig_fn_1_12C0EC_FnData *)&lbl_1_bss_8B3A0.unk_A4[lbl_1_bss_962 - 14].unk_24[v0]);
     }
     return arg1;
 }
@@ -6400,10 +6391,10 @@ int fn_10_91E8(void) {
 /* fzgx:end fn_10_91E8 */
 
 /* fzgx:begin fn_10_924C */
-void fn_10_924C(u8 *arg0) {
+void fn_10_924C(SelCarEntry *arg0) {
     s16 i;
 
-    if (*(u32 *)((u8 *)(*(u32 (*)[])&lbl_1_bss_8B3A0) + 0x94) & 0x2000000u) {
+    if (lbl_1_bss_8B3A0.unk_94 & 0x2000000u) {
         if (lbl_10_data_564[0] == -1) {
             char out[0x20];
             u8 str[0x20];
@@ -6424,10 +6415,10 @@ void fn_10_924C(u8 *arg0) {
             }
             fn_1_12A2B8(1);
             fn_1_12AB38("vehicle/");
-            fn_1_80270(buf, arg0 + 0x1980);
+            fn_1_80270(buf, (u8 *)&arg0[6]);
             fn_1_12AB38("..");
             fn_1_12A2B8(0);
-            *(u32 *)(((0x1ca4) + (arg0))) = lbl_10_data_564[0];
+            arg0[6].unk_324 = lbl_10_data_564[0];
         }
     } else if (lbl_10_data_564[0] == -1) {
         SelEnt entries[41];
@@ -6448,20 +6439,10 @@ void fn_10_924C(u8 *arg0) {
             }
             lbl_10_data_564[0] = fn_1_12A32C("vehicle/vehicle_sel.arc.lz");
             fn_1_12A2B8(1);
-            fn_1_80C18(arg0, (u8 *)entries, 41);
+            fn_1_80C18((u8 *)arg0, (u8 *)entries, 41);
             fn_1_12A2B8(0);
-            for (i = 0; i < 33; i += 8) {
-                ((fn_10_924C_SelCell *)arg0 + i)->f324 = lbl_10_data_564[0];
-                ((fn_10_924C_SelCell *)arg0 + i + 1)->f324 = lbl_10_data_564[0];
-                ((fn_10_924C_SelCell *)arg0 + i + 2)->f324 = lbl_10_data_564[0];
-                ((fn_10_924C_SelCell *)arg0 + i + 3)->f324 = lbl_10_data_564[0];
-                ((fn_10_924C_SelCell *)arg0 + i + 4)->f324 = lbl_10_data_564[0];
-                ((fn_10_924C_SelCell *)arg0 + i + 5)->f324 = lbl_10_data_564[0];
-                ((fn_10_924C_SelCell *)arg0 + i + 6)->f324 = lbl_10_data_564[0];
-                ((fn_10_924C_SelCell *)arg0 + i + 7)->f324 = lbl_10_data_564[0];
-            }
-            for (; i < 41; i++) {
-                ((fn_10_924C_SelCell *)arg0 + i)->f324 = lbl_10_data_564[0];
+            for (i = 0; i < 41; i++) {
+                arg0[i].unk_324 = lbl_10_data_564[0];
             }
         }
     }
@@ -6474,7 +6455,7 @@ void fn_10_948C(void *context, void *arg) {
     s16 i;
     u32 one;
 
-    if (*(u32 *)((u8 *)(*(u32 (*)[])&lbl_1_bss_8B3A0.unk_0) + 0x94) & ((u32)1 << 31)) {
+    if (lbl_1_bss_8B3A0.unk_94 & ((u32)1 << 31)) {
         return;
     }
 
