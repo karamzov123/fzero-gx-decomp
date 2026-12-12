@@ -34,8 +34,8 @@ typedef struct AXFXChorus {
     u32 unk_98;
 } AXFXChorus;
 
-extern void *(*lbl_801A64F8)(u32);
-extern u32 (*lbl_801A64FC)(void *);
+extern void *(*__AXFXAlloc)(u32);
+extern u32 (*__AXFXFree)(void *);
 extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL);
 const f64 lbl_801A6FF8 = 4503601774854144.0;
@@ -300,7 +300,7 @@ s32 fn_800251F0(AXFXChorus *c) {
     BOOL old;
 
     old = OSDisableInterrupts();
-    c->lastLeft[0] = lbl_801A64F8(0x1680);
+    c->lastLeft[0] = __AXFXAlloc(0x1680);
     if (c->lastLeft[0] != NULL) {
         c->lastRight[0] = c->lastLeft[0] + 480;
         c->lastSur[0] = c->lastRight[0] + 480;
@@ -333,7 +333,7 @@ s32 fn_800251F0(AXFXChorus *c) {
 s32 fn_800253F0(AXFXChorus *arg0) {
     u32 t0;
     t0 = OSDisableInterrupts();
-    lbl_801A64FC(arg0->lastLeft[0]);
+    __AXFXFree(arg0->lastLeft[0]);
     OSRestoreInterrupts(t0);
     return 1;
 }

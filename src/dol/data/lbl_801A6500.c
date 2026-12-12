@@ -3,8 +3,6 @@
 #include "dol/data/lbl_801A64D0.h"
 #include "dol/data/lbl_801A64E0.h"
 #include "dol/data/lbl_801A64E8.h"
-#include "dol/data/lbl_801A64F8.h"
-#include "dol/data/lbl_801A64FC.h"
 #include "dol/data/lbl_801A6500.h"
 #include "dol/data/lbl_801A6508.h"
 #include "dol/data/lbl_801A6580.h"
@@ -12,8 +10,6 @@
 #include "dol/data/lbl_801A64D0.h"
 #include "dol/data/lbl_801A64E0.h"
 #include "dol/data/lbl_801A64E8.h"
-#include "dol/data/lbl_801A64F8.h"
-#include "dol/data/lbl_801A64FC.h"
 #include "dol/data/lbl_801A6500.h"
 #include "dol/data/lbl_801A6508.h"
 extern u32 lbl_801A6510[2];
@@ -28,7 +24,7 @@ extern char lbl_80124680[];
 
 extern char lbl_801246C8[];
 
-extern void fn_80025D00(void);
+extern void __AXFXAllocFunction(void);
 extern struct dspMessages lbl_8012A848;
 #pragma explicit_zero_data on
 __declspec(section ".sdata") Data_lbl_801A6500 lbl_801A6500 __attribute__((aligned(16))) = {

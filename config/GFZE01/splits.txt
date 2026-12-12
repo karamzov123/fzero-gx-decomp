@@ -59,8 +59,9 @@ dol/ax/AXVPB.c:
 	.sbss       start:0x801A6B60 end:0x801A6B70 align:4
 	.sdata2     start:0x801A6F78 end:0x801A6F80 align:8
 
-dol/fn_80025D00.c:
+dol/axfx/axfx.c:
 	.text       start:0x80025D00 end:0x80025D5C align:4
+	.sdata      start:0x801A64F8 end:0x801A6500 align:8
 
 dol/mix/mix.c:
 	.text       start:0x80025D5C end:0x8002805C
@@ -1363,9 +1364,6 @@ dol/data/lbl_801A64D0.c:
 
 dol/data/lbl_801A64E0.c:
 	.sdata      start:0x801A64E0 end:0x801A64F0 align:16
-
-dol/data/lbl_801A64F8.c:
-	.sdata      start:0x801A64F8 end:0x801A6500 align:8
 
 dol/data/lbl_801A6500.c:
 	.sdata      start:0x801A6500 end:0x801A6520 align:16

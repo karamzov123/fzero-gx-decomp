@@ -4249,19 +4249,6 @@
   },
   {
     "module": "main",
-    "source": "dol/data/lbl_801A64F8.c",
-    "symbols": [
-      "lbl_801A64F8",
-      "lbl_801A64FC"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
     "source": "dol/data/lbl_801A6500.c",
     "symbols": [
       "lbl_801A6500",
@@ -4639,11 +4626,11 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80025D00.c",
+    "source": "dol/axfx/axfx.c",
     "symbols": [
-      "fn_80025D00",
-      "fn_80025D28",
-      "fn_80025D50"
+      "__AXFXAllocFunction",
+      "__AXFXFreeFunction",
+      "AXFXSetHooks"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
