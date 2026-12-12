@@ -46,34 +46,6 @@ extern f32 fn_1_51B84(f32 value);
 extern f32 fn_1_51BFC(f32 value);
 extern const f64 lbl_1_rodata_2758;
 
-/* fzgx:begin fn_1_4DC20 */
-typedef struct {
-    u32 words[23];
-} FontStateCopy;
-
-void fn_1_4DC20(void) {
-    *(FontStateCopy *)&lbl_1_bss_4BB40 =
-        *(FontStateCopy *)&lbl_1_bss_4B9CC;
-    lbl_1_bss_4BB3C = 1;
-}
-/* fzgx:end fn_1_4DC20 */
-
-/* fzgx:begin fn_1_4DC6C */
-void fn_1_4DC6C(void) {
-    lbl_1_bss_4B9CC = *(Obj_1_bss_4B9CC *)&lbl_1_bss_4BB40;
-    lbl_1_bss_4BB3C = 0;
-}
-/* fzgx:end fn_1_4DC6C */
-
-/* fzgx:begin fn_1_4DCB8 */
-// Replaces the stored font state value and returns its previous value.
-u32 fn_1_4DCB8(u32 value) {
-    u32 old_value = lbl_1_bss_4B9CC.unk_58;
-    lbl_1_bss_4B9CC.unk_58 = value;
-    return old_value;
-}
-/* fzgx:end fn_1_4DCB8 */
-
 /* fzgx:begin fn_1_4EC74 noprologue */
 #include "types.h"
 #include "rel/main_rel/font.h"
