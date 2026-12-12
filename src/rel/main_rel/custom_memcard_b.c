@@ -13,6 +13,12 @@ char lbl_1_data_41928[] __attribute__((aligned(8))) = "NULL\n";
 /* Shift-JIS: カラー. */
 char lbl_1_data_41930[] __attribute__((aligned(8))) = "%dP \x83\x4A\x83\x89\x81\x5B[%d]\n";
 
+u8 lbl_1_bss_8E424[4];
+u8 lbl_1_bss_8E404[0x20];
+u8 lbl_1_bss_8E3E4[0x20];
+u8 lbl_1_bss_8E3E0[4];
+u8 lbl_1_bss_8E3D0[16];
+
 /* fzgx:begin fn_1_13198C */
 typedef struct {
     f32 x;

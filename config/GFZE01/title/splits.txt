@@ -6,45 +6,17 @@ Sections:
 	.data       type:data align:8
 	.bss        type:bss align:32
 
-rel/title/operation/fn_8_8C48.c:
-	.text       start:0x00008C48 end:0x00008C80 align:4
-
-rel/title/operation/fn_8_67F8.c:
-	.text       start:0x000067F8 end:0x00008C48 align:4
-
-rel/title/operation/fn_8_8C80.c:
-	.text       start:0x00008C80 end:0x00008E00 align:4
-
-rel/title/operation/fn_8_BC04.c:
-	.text       start:0x0000BC04 end:0x0000BD08 align:4
-
-rel/title/operation/fn_8_BAEC.c:
-	.text       start:0x0000BAEC end:0x0000BC04 align:4
-
 rel/title/title.c:
-	.text       start:0x0000082C end:0x000067F8 align:4
-	.data       start:0x00000000 end:0x00007E60 align:8
+	.text       start:0x00000000 end:0x00005C54 align:4
+	.rodata     start:0x00000000 end:0x00000160 align:8
+	.data       start:0x00000000 end:0x00007E50 align:8
+	.bss        start:0x00000000 end:0x000002A8 align:32
 
-rel/title/operation/fn_8_988C.c:
-	.text       start:0x0000988C end:0x00009FB4 align:4
-
-rel/title/operation/fn_8_A954.c:
-	.text       start:0x0000A954 end:0x0000ADF4 align:4
-
-rel/title/operation/fn_8_ADF4.c:
-	.text       start:0x0000ADF4 end:0x0000B380 align:4
-
-rel/title/operation/fn_8_B840.c:
-	.text       start:0x0000B840 end:0x0000BAEC align:4
-
-rel/title/operation/fn_8_BD08.c:
-	.text       start:0x0000BD08 end:0x0000C038 align:4
-
-rel/title/operation/fn_8_A3A4.c:
-	.text       start:0x0000A3A4 end:0x0000A954 align:4
-
-rel/title/operation/fn_8_9FB4.c:
-	.text       start:0x00009FB4 end:0x0000A3A4 align:4
+rel/title/operation.c:
+	.text       start:0x00005C54 end:0x0000CF58 align:4
+	.rodata     start:0x00000160 end:0x00000368 align:8
+	.data       start:0x00007E50 end:0x0000A0C0 align:8
+	.bss        start:0x000002A8 end:0x00000540 align:8
 
 rel/title/operation_b.c:
 	.text       start:0x0000CF58 end:0x0000D630 align:4
@@ -52,51 +24,8 @@ rel/title/operation_b.c:
 	.data       start:0x0000A0C0 end:0x0000A1E8 align:8
 	.bss        start:0x00000540 end:0x00000550 align:8
 
-rel/title/operation/fn_8_C038.c:
-	.text       start:0x0000C038 end:0x0000CF58 align:4
-
-rel/title/operation/fn_8_B380.c:
-	.text       start:0x0000B380 end:0x0000B840 align:4
-
-rel/title/operation/fn_8_8E00.c:
-	.text       start:0x00008E00 end:0x0000988C align:4
-
-rel/title/data/lbl_8_bss_0.c:
-	.bss        start:0x00000000 end:0x00000020 align:32
-
-rel/title/data/lbl_8_bss_20.c:
-	.bss        start:0x00000020 end:0x00000228 align:32
-
-rel/title/data/lbl_8_bss_2A8.c:
-	.bss        start:0x000002A8 end:0x000002B0 align:8
-
-rel/title/data/lbl_8_bss_2B0.c:
-	.bss        start:0x000002B0 end:0x000002B8 align:16
-
-rel/title/data/lbl_8_bss_2B8.c:
-	.bss        start:0x000002B8 end:0x000002C0 align:8
-
-rel/title/data/lbl_8_bss_2C0.c:
-	.bss        start:0x000002C0 end:0x000003D0 align:32
-
-rel/title/data/lbl_8_bss_3D0.c:
-	.bss        start:0x000003D0 end:0x00000540 align:16
-
-rel/title/_prolog.c:
-	.text       start:0x00000000 end:0x0000082C align:4
-	.bss        start:0x00000228 end:0x00000238 align:8
-
 rel/title/name_entry.c:
 	.text       start:0x0000D630 end:0x000100C4 align:4
 	.rodata     start:0x00000408 end:0x00000C2C align:8
 	.data       start:0x0000A1E8 end:0x0000A350 align:8
 	.bss        start:0x00000550 end:0x00000556 align:8
-
-rel/title/data/lbl_8_rodata_0.c:
-	.rodata     start:0x00000000 end:0x00000368 align:8
-
-rel/title/data/lbl_8_bss_238.c:
-	.bss        start:0x00000238 end:0x000002A8 align:8
-
-rel/title/data/lbl_8_data_8050.c:
-	.data       start:0x00007E60 end:0x0000A0C0 align:8

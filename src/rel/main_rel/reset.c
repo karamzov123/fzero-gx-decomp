@@ -32,6 +32,8 @@ extern void fn_80071100(void);
 
 Obj_1_bss_7AD48 lbl_1_bss_7AD48;
 
+u8 lbl_1_bss_7AD58;
+
 /* fzgx:begin fn_1_D3214 */
 #define RESET_AREA ((u8 *)((u32)0x8070 << 16))
 

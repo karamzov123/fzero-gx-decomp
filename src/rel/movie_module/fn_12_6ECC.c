@@ -406,3 +406,7 @@ void fn_12_77F4(MovieObject *movie, void *arg1, int *out, const Scale *scale) {
     out[0] = (first << 3) * x + (second << 3);
     out[1] = (first << 4) * y + (second << 4);
 }
+
+/* MWCC lays out .bss objects defined after the code in reverse definition order. */
+u8 lbl_12_bss_4E00[64];
+u8 lbl_12_bss_4DC0[64];

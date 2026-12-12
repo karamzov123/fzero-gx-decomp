@@ -278,3 +278,8 @@ void fn_1_9FA18(void) {
     mgr->unk_E = 0;
 }
 /* fzgx:end fn_1_9FA18 */
+
+/* MWCC lays out .bss objects defined after the code in reverse definition order. */
+u16 lbl_1_bss_6EA96;
+u16 lbl_1_bss_6EA94;
+u32 lbl_1_bss_6EA90;

@@ -27,7 +27,7 @@ extern void *memset(void *, int, u32);
 static s32 lbl_80128160[8] = {
     1789, 1999, 2333, 433, 149, 47, 73, 67
 };
-extern void *(*lbl_801A64F8)(u32);
+extern void *(*__AXFXAlloc)(u32);
 extern f32 fn_800885B8(f32, f32);
 
 static inline void delay_set(Delay *d, s32 n) {
@@ -40,7 +40,7 @@ static inline void delay_set(Delay *d, s32 n) {
 static inline void delay_alloc(Delay *d, s32 n) {
     s32 * fzgx_live;
     d->size = n * 4;
-    d->buf = lbl_801A64F8(n * 4);
+    d->buf = __AXFXAlloc(n * 4);
     fzgx_live = d->buf;
     memset(fzgx_live, 0, n * 4);
     d->val = 0.0f;
@@ -93,7 +93,7 @@ s32 fn_80023684(Reverb *r, f32 room, f32 time, f32 mix, f32 damp, f32 pre, f32 w
     if (0.0f != pre) {
         r->preLen = (32000.0f * pre);
         for (k = 0; k < 3; k++) {
-            r->preBuf[k] = lbl_801A64F8(r->preLen * 4);
+            r->preBuf[k] = __AXFXAlloc(r->preLen * 4);
             memset(r->preBuf[k], 0, r->preLen * 4);
             r->prePos[k] = r->preBuf[k];
         }
@@ -126,7 +126,7 @@ struct ReverbHiBuf {
     u32 surround;
 };
 
-extern void (*lbl_801A64FC)(void *);
+extern void (*__AXFXFree)(void *);
 /* The SDK's constants for the asm kernels below (the int-to-float magic, 1.0, 0.3 and 0.6). */
 static const f64 lbl_801A6FA8 = 4503601774854144.0;
 static const f32 lbl_801A6FB0 = 1.0f;
@@ -602,16 +602,16 @@ void fn_8002420C(Reverb *rv) {
     u8 i;
 
     for (i = 0; i < 9; i++) {
-        lbl_801A64FC(rv->comb[i].buf);
+        __AXFXFree(rv->comb[i].buf);
     }
 
     for (i = 0; i < 9; i++) {
-        lbl_801A64FC(rv->ap[i].buf);
+        __AXFXFree(rv->ap[i].buf);
     }
 
     if (rv->preLen != 0) {
         for (i = 0; i < 3; i++) {
-            lbl_801A64FC(rv->preBuf[i]);
+            __AXFXFree(rv->preBuf[i]);
         }
     }
 }
