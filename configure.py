@@ -339,6 +339,7 @@ config.libs = [
 #   "mw_version": null|"GC/1.3", "extra_cflags": [...],
 #   "pool_for": {<VERSION>: <replacement pool map>} (optional),
 #   "split_end_for": {<VERSION>: {<section>: <first omitted USA symbol>}} (optional),
+#   "extra_cflags_for": {<VERSION>: [...]} (optional: replaces "extra_cflags" in that version only),
 #   "split_resize_for": {<VERSION>: {<section>: [<resized function>, ...]}} (optional),
 #   "split_next_for": {<VERSION>: {<section>: <USA symbol right after the section>}} (optional:
 #       the section spans its first symbol both tables place up to that symbol; a "0x..." value
@@ -533,7 +534,7 @@ def load_generated_units() -> None:
         from fzgx import tufile as _tufile  # scoped: same
         _tufile.regenerate(_Project(config.version), units)
     for u in units:
-        extra = list(u.get("extra_cflags") or [])
+        extra = list(u.get("extra_cflags_for", {}).get(config.version, u.get("extra_cflags")) or [])
         opts: Dict[str, Any] = {"extra_cflags": [f for f in extra if not f.startswith("-O")]}
         olevel = [f for f in extra if f.startswith("-O")]
         if olevel:  # mwcc keeps the first -O it sees: an override must replace the module's
