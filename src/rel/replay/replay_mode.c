@@ -1,4 +1,5 @@
 #include "version.h"
+#include "scene_id.h"
 #include "types.h"
 
 /* replay_mode.c: the replay scene (fze.replay.rel, one translation unit) */
@@ -401,7 +402,7 @@ void _prolog(void) {
     lbl_1_bss_7167C = fn_13_AFC;
     lbl_1_bss_71680 = fn_13_B00;
     lbl_1_bss_71684 = fn_13_B08;
-    lbl_1_bss_96A = VERSION_SELECT(0xA7, 0xA8, 0xA7);
+    lbl_1_bss_96A = SCENE_ID(0xA7);
     fn_1_A8F78();
     lbl_13_bss_3C = 0;
 }
@@ -435,7 +436,7 @@ ReplayScene lbl_13_data_18[3] = {
 void fn_13_B08(void) {
     ReplayScene *scene = lbl_13_data_18;
 
-    scene += lbl_1_bss_962 - VERSION_SELECT(0xA7, 0xA8, 0xA7);
+    scene += lbl_1_bss_962 - SCENE_ID(0xA7);
     lbl_1_bss_71688 = scene->main;
     lbl_1_bss_7168C = scene->disp;
     scene->init();
@@ -458,8 +459,8 @@ void fn_13_B78(void) {
 void fn_13_B7C(void) {
     if ((s32)fn_1_3F038() != 0) {
         lbl_13_bss_3C = 1;
-        lbl_1_bss_96A = VERSION_SELECT(0xA9, 0xAA, 0xA9);
-        lbl_13_bss_40 = VERSION_SELECT(0xA7, 0xA8, 0xA7);
+        lbl_1_bss_96A = SCENE_ID(0xA9);
+        lbl_13_bss_40 = SCENE_ID(0xA7);
     }
 }
 /* fzgx:end fn_13_B7C */
@@ -538,8 +539,8 @@ void fn_13_CDC(void) {
             lbl_13_bss_48 -= 1;
             return;
         } else {
-            lbl_1_bss_96A = VERSION_SELECT(0xA9, 0xAA, 0xA9);
-            lbl_13_bss_40 = VERSION_SELECT(0xA8, 0xA9, 0xA8);
+            lbl_1_bss_96A = SCENE_ID(0xA9);
+            lbl_13_bss_40 = SCENE_ID(0xA8);
         }
         fn_1_3CC4();
         fn_1_435C(lbl_13_bss_44);
@@ -568,7 +569,7 @@ void fn_13_EF0(void) {
 /* fzgx:begin fn_13_F00 */
 void fn_13_F00(void) {
     if (lbl_13_bss_50-- <= 0) {
-        if (lbl_1_bss_968 != 1 && lbl_13_bss_40 != VERSION_SELECT(0xA7, 0xA8, 0xA7)) {
+        if (lbl_1_bss_968 != 1 && lbl_13_bss_40 != SCENE_ID(0xA7)) {
             fn_13_0();
         }
         if (lbl_13_bss_44 != 0) {
