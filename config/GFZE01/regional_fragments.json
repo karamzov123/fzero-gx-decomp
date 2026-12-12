@@ -1192,30 +1192,6 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/bg_win/fn_1_15BE38.c",
-    "symbols": [
-      "fn_1_15BE38",
-      "fn_1_15BEBC",
-      "fn_1_15C0AC",
-      "fn_1_15C35C"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.0",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/main_rel/bg_win_regional.c",
-    "matching_for": [
-      "GFZJ01",
-      "GFZP01"
-    ],
-    "regional_split": [
-      "\t.text       start:0x0015BE38 end:0x0015C36C align:4"
-    ]
-  },
-  {
-    "module": "main_rel",
     "source": "rel/main_rel/sound/fn_1_A2D84.c",
     "symbols": [
       "fn_1_A2D84",
@@ -1799,27 +1775,6 @@
     ],
     "regional_split": [
       "\t.text       start:0x0014D5CC end:0x0014D994 align:4"
-    ]
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/bg_win/fn_1_15BCDC.c",
-    "symbols": [
-      "fn_1_15BCDC"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.0",
-    "extra_cflags": [
-      "-fp_contract",
-      "off"
-    ],
-    "tu": "rel/main_rel/bg_win_regional.c",
-    "matching_for": [
-      "GFZJ01",
-      "GFZP01"
-    ],
-    "regional_split": [
-      "\t.text       start:0x0015BCDC end:0x0015BE38 align:4"
     ]
   },
   {
@@ -2624,8 +2579,7 @@
     },
     "tu": "rel/main_rel/bg_win_regional.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x0015C4EC end:0x0015C6C0 align:4"
@@ -2645,8 +2599,7 @@
     ],
     "tu": "rel/main_rel/bg_win_regional.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x0015E1D0 end:0x0015E1E8 align:4"
@@ -2674,8 +2627,7 @@
     },
     "tu": "rel/main_rel/bg_win_regional.c",
     "matching_for": [
-      "GFZJ01",
-      "GFZP01"
+      "GFZJ01"
     ],
     "regional_split": [
       "\t.text       start:0x0015E44C end:0x0015E540 align:4"
