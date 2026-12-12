@@ -97,35 +97,12 @@ typedef struct ADXTHandle {
 typedef int (*SVMServerFunction)(void *object);
 typedef void (*AdxErrorCallback)(void *object, const char *message);
 
-struct adx_inisBss {
-    union {
-        unsigned char padding_extent[3096];
-        struct {
-            int adxt_init_cnt;
-        } view_sdk_adxt_init_cnt;
-        struct {
-            unsigned char padding_sdk_adxt_svr_main_id[8];
-            int adxt_svr_main_id;
-        } view_sdk_adxt_svr_main_id;
-        struct {
-            unsigned char padding_sdk_adxt_svr_fs_id[12];
-            int adxt_svr_fs_id;
-        } view_sdk_adxt_svr_fs_id;
-        struct {
-            unsigned char padding_sdk_adxt_vsync_cnt[16];
-            int adxt_vsync_cnt;
-        } view_sdk_adxt_vsync_cnt;
-        struct {
-            unsigned char padding_sdk_cri_verstr_ptr[20];
-            const char *cri_verstr_ptr;
-        } view_sdk_cri_verstr_ptr;
-        struct {
-            unsigned char padding_sdk_adxt_obj[20];
-            ADXTHandle adxt_obj[16];
-        } view_sdk_adxt_obj;
-    } fields;
-};
-extern struct adx_inisBss lbl_80178CA8;
+s32 lbl_80178CA8 = 0;          /* ADXT_Init reference count */
+s32 lbl_80178CAC = 0;
+s32 lbl_80178CB0 = 0;          /* main server id */
+s32 lbl_80178CB4 = 0;          /* file system server id */
+s32 lbl_80178CB8 = 0;          /* V-sync count */
+ADXTHandle lbl_80178CBC[16];   /* ADXT handles */
 
 extern void fn_80058630(void);
 extern void fn_80058B54(void);
@@ -174,18 +151,16 @@ void fn_800413C8(void *object, const char *message);
 void fn_800413EC(void *object, const char *message);
 
 void ADXT_Finish(void) {
-    struct adx_inisBss *bss = &lbl_80178CA8;
-
-    (bss->fields.view_sdk_adxt_init_cnt.adxt_init_cnt)--;
-    if (bss->fields.view_sdk_adxt_init_cnt.adxt_init_cnt == 0) {
+    lbl_80178CA8--;
+    if (lbl_80178CA8 == 0) {
         fn_8004EF68();
         ADXF_Finish();
         fn_8004B79C();
         fn_80057378();
         fn_80046738();
         fn_800592E0(2, 1);
-        fn_800592E0(4, bss->fields.view_sdk_adxt_svr_fs_id.adxt_svr_fs_id);
-        fn_800592E0(5, bss->fields.view_sdk_adxt_svr_main_id.adxt_svr_main_id);
+        fn_800592E0(4, lbl_80178CB4);
+        fn_800592E0(5, lbl_80178CB0);
         fn_80058B54();
         fn_800424B8();
         fn_80047578();
@@ -197,10 +172,8 @@ void ADXT_Finish(void) {
 }
 
 void fn_800411F4(void) {
-    struct adx_inisBss *bss = &lbl_80178CA8;
-
     *(volatile u32 *)&lbl_80090010; /* The SDK probes the pooled version word. */
-    if (bss->fields.view_sdk_adxt_init_cnt.adxt_init_cnt == 0) {
+    if (lbl_80178CA8 == 0) {
         fn_80046758();
         fn_80046738();
         fn_80058754();
@@ -215,22 +188,19 @@ void fn_800411F4(void) {
         fn_80058BFC();
         fn_8004EF48(fn_800413EC, 0);
         fn_800566BC(fn_800413C8, 0);
-        memset(bss->fields.view_sdk_adxt_obj.adxt_obj, 0,
-               sizeof(bss->fields.view_sdk_adxt_obj.adxt_obj));
+        memset(lbl_80178CBC, 0, sizeof(lbl_80178CBC));
         if (fn_8004E580() == 1 && lbl_8012B6E8 == 1) {
             fn_8005912C(2, 1, fn_80041354, 0);
-            bss->fields.view_sdk_adxt_svr_fs_id.adxt_svr_fs_id = fn_80059428(4, fn_80041330, 0);
-            bss->fields.view_sdk_adxt_svr_main_id.adxt_svr_main_id =
-                fn_80059428(5, fn_800413A4, 0);
+            lbl_80178CB4 = fn_80059428(4, fn_80041330, 0);
+            lbl_80178CB0 = fn_80059428(5, fn_800413A4, 0);
         } else {
-            bss->fields.view_sdk_adxt_svr_main_id.adxt_svr_main_id =
-                fn_80059428(5, fn_80041378, 0);
+            lbl_80178CB0 = fn_80059428(5, fn_80041378, 0);
         }
-        bss->fields.view_sdk_adxt_vsync_cnt.adxt_vsync_cnt = 0;
+        lbl_80178CB8 = 0;
 
         fn_80046718();
     }
-    (bss->fields.view_sdk_adxt_init_cnt.adxt_init_cnt)++;
+    lbl_80178CA8++;
 }
 
 int fn_80041330(void *object) {
