@@ -239,7 +239,6 @@ typedef struct Obj_1A8 {
     u64 unk_138;
     u8 pad_140[0x1A8 - 0x140];
 } Obj_1A8;
-typedef s32 GV_EB330_fzgx_obj_lbl_1_bss_7B1A4;
 typedef struct {
 	u32 unk_0[9];
 	u8 unk_24;
@@ -266,7 +265,6 @@ typedef struct {
     u8 course;
     u8 rest[38];
 } GhostRow;
-typedef s32 GV_EB8F4_fzgx_obj_lbl_1_bss_7B1A4;
 typedef struct {
     u8 kind;          /* 0x00 */
     u8 pad_1[0x3];
@@ -279,7 +277,6 @@ typedef struct {
     u16 pad_1A;
     u32 w1C[3];       /* 0x1C */
 } GhostRecord;
-typedef s32 GV_EC910_lbl_1_bss_7B1A4__fzgx_offset_0;
 typedef GhostRecord GV_EC910_lbl_1_bss_7B1AC__fzgx_offset_0[127];
 typedef void * GV_EC910_lbl_1_bss_7C584__fzgx_offset_0[127];
 typedef void * GV_EC910_lbl_1_bss_7C584__fzgx_offset_1FC[5];
@@ -331,7 +328,6 @@ typedef struct {
     u32 w38b4;
     u32 w38b8;
 } PhysBlk;
-typedef u32 GV_ECDFC_lbl_1_bss_7B188__fzgx_offset_4;
 typedef u32 GV_ECDFC_lbl_1_bss_7C85C__fzgx_offset_8;
 typedef u32 GV_ECDFC_lbl_1_bss_7C85C__fzgx_offset_C;
 typedef void * GV_ECDFC_lbl_1_bss_7C914[5];
@@ -357,9 +353,6 @@ typedef struct GCar {
     s16 unk_3BA;
 } GCar;
 typedef struct { u8 data[0x620]; } GObj;
-typedef s32 GV_ED540_lbl_1_bss_7C854__fzgx_offset_0;
-typedef s32 GV_ED540_lbl_1_bss_7C93C__fzgx_offset_0;
-typedef s32 GV_ED540_lbl_1_bss_7C948__fzgx_offset_0;
 typedef struct { f32 x,y,z; } EEVec;
 typedef struct { void **model; u32 a,b; } EEModel;
 typedef struct { u8 pad[0x334]; EEModel models[3]; } EEObject;
@@ -399,8 +392,6 @@ typedef struct {
     s16 unk_16;
     u8 pad_18[0x30];
 } Fn1EF0A8Obj;
-typedef s32 GV_EF0A0_fzgx_obj_lbl_1_bss_7B190;
-typedef u32 GV_EF0A0_fzgx_obj_lbl_1_bss_7B198;
 typedef Fn1EF0A8Record * GV_EF0A0_lbl_1_bss_7C85C__fzgx_offset_8;
 typedef Fn1EF0A8Obj GV_EF0A0_fzgx_obj_lbl_1_bss_7ECB4;
 /* GFZP01 holds the ghost labels in five languages: every .data object after them sits 0xDC later. */
@@ -743,7 +734,6 @@ typedef struct {
     u8 unk_3B80[1][0x11];
 } GhostState_F1C54;
 typedef Obj_1_bss_7E9E8 GV_F1D60_lbl_1_bss_7E9E8;
-typedef u32 GV_F1D60_lbl_1_bss_7B190[2];
 typedef struct {
     u8 unk_00[0x328];
     s8 unk_328;
@@ -915,40 +905,6 @@ extern u32 lbl_1_rodata_6B84;
 extern u32 lbl_1_rodata_6B88;
 extern u32 lbl_1_rodata_6B8C;
 extern u32 lbl_1_rodata_6B90;
-extern u8 fn_1_ECDFC__fzgx_offset_0[];
-extern u8 fn_1_ECE00__fzgx_offset_0[];
-extern u8 fn_1_ECE04__fzgx_offset_0[];
-extern u8 fn_1_ECF68__fzgx_offset_0[];
-extern u8 fn_1_ECF88__fzgx_offset_0[];
-extern u8 fn_1_ED540__fzgx_offset_0[];
-extern u8 fn_1_EE3F4__fzgx_offset_0[];
-extern u8 fn_1_EE530__fzgx_offset_0[];
-extern u8 fn_1_EEB44__fzgx_offset_0[];
-extern u8 fn_1_EF0A0__fzgx_offset_0[];
-extern u8 fn_1_EF0A4__fzgx_offset_0[];
-extern u8 fn_1_EF0A8__fzgx_offset_0[];
-extern u8 fn_1_EF484__fzgx_offset_0[];
-extern u8 fn_1_EF488__fzgx_offset_0[];
-extern u8 fn_1_EF4F4__fzgx_offset_0[];
-extern u8 fn_1_EF4F8__fzgx_offset_0[];
-extern u8 fn_1_EF5DC__fzgx_offset_0[];
-extern u8 fn_1_EF5E0__fzgx_offset_0[];
-extern u8 fn_1_EF764__fzgx_offset_0[];
-extern u8 fn_1_EF768__fzgx_offset_0[];
-extern u8 fn_1_EF85C__fzgx_offset_0[];
-extern u8 fn_1_EF860__fzgx_offset_0[];
-extern u8 fn_1_EF920__fzgx_offset_0[];
-extern u8 fn_1_EF924__fzgx_offset_0[];
-extern u8 fn_1_EF978__fzgx_offset_0[];
-extern u8 fn_1_EF97C__fzgx_offset_0[];
-extern u8 fn_1_EFA18__fzgx_offset_0[];
-extern u8 fn_1_EFA1C__fzgx_offset_0[];
-extern u8 fn_1_EFA4C__fzgx_offset_0[];
-extern u8 fn_1_EFA88__fzgx_offset_0[];
-extern u8 fn_1_EFA8C__fzgx_offset_0[];
-extern u8 fn_1_F0164__fzgx_offset_0[];
-extern u8 fn_1_F0168__fzgx_offset_0[];
-extern u8 ghost_reset__fzgx_offset_0[];
 extern const GVec lbl_1_rodata_6CBC;
 extern const GColor lbl_1_rodata_6CC8;
 extern const GColor lbl_1_rodata_6CCC;
@@ -1384,7 +1340,7 @@ s32 lbl_1_bss_7B188 = 0;
 
 s32 lbl_1_bss_7B18C = 0;
 
-u32 lbl_1_bss_7B190 = 0;
+s32 lbl_1_bss_7B190 = 0;
 
 u32 lbl_1_bss_7B194 = 0;
 
@@ -1394,7 +1350,7 @@ u32 lbl_1_bss_7B19C = 0;
 
 s32 lbl_1_bss_7B1A0 = 0;
 
-u32 lbl_1_bss_7B1A4 = 0;
+s32 lbl_1_bss_7B1A4 = 0;
 
 u32 lbl_1_bss_7B1A8 = 0;
 
@@ -1428,7 +1384,7 @@ u8 lbl_1_bss_7C84C[4];
 
 u32 lbl_1_bss_7C850;
 
-u32 lbl_1_bss_7C854;
+s32 lbl_1_bss_7C854;
 
 u32 lbl_1_bss_7C858;
 
@@ -1472,13 +1428,13 @@ Obj440 *lbl_1_bss_7C914[5];
 
 void *lbl_1_bss_7C928[5];
 
-u32 lbl_1_bss_7C93C;
+s32 lbl_1_bss_7C93C;
 
 u32 lbl_1_bss_7C940;
 
 u32 lbl_1_bss_7C944;
 
-u32 lbl_1_bss_7C948;
+s32 lbl_1_bss_7C948;
 
 s32 lbl_1_bss_7C94C;
 
@@ -2443,7 +2399,7 @@ void fn_1_EB330(void) {
     }
 
     lbl_1_bss_7E9F8 = -1;
-    (*(GV_EB330_fzgx_obj_lbl_1_bss_7B1A4 *)&lbl_1_bss_7B1A4) = 1;
+    lbl_1_bss_7B1A4 = 1;
     fn_80008BEC(&lbl_1_bss_7B1AC[0][0], 0, 0x13d8);
     fn_80008BEC(&lbl_1_bss_7C584[0], 0, 0x1fc);
 
@@ -2681,7 +2637,7 @@ int fn_1_EB85C(void) {
         return 0;
     }
 
-    if ((s32)lbl_1_bss_7B1A4 == 0) {
+    if (lbl_1_bss_7B1A4 == 0) {
         return 0;
     }
 
@@ -2769,7 +2725,7 @@ void fn_1_EB8F4(void)
 
     panelColor = (PanelColor){0xFF, 0xFF, 0xFF, 0xFF};
     if (fn_1_B7C00()) return;
-    if (((*(GV_EB8F4_fzgx_obj_lbl_1_bss_7B1A4 *)&lbl_1_bss_7B1A4)) == 0) return;
+    if ((lbl_1_bss_7B1A4) == 0) return;
     if (fn_1_B7E98(0) == 0 && fn_1_B7E98(1) == 0) {
         fn_1_EC910();
         return;
@@ -2796,7 +2752,7 @@ void fn_1_EB8F4(void)
         hasStaff = 0;
         count = 0;
     }
-    if (((*(GV_EB8F4_fzgx_obj_lbl_1_bss_7B1A4 *)&lbl_1_bss_7B1A4)) != 0) {
+    if ((lbl_1_bss_7B1A4) != 0) {
         for (i = 0; i < 127; i++) {
             if (lbl_1_bss_8B3A0.unk_90 == ((GhostRow *)(&lbl_1_bss_7B1AC[0][0]))[i].course) count++;
         }
@@ -3045,7 +3001,7 @@ u32 fn_1_EC900(void) {
 
 #define ghostFile    "ghost.c"
 
-#define ghostPending (*(GV_EC910_lbl_1_bss_7B1A4__fzgx_offset_0 *)&lbl_1_bss_7B1A4)
+#define ghostPending lbl_1_bss_7B1A4
 
 #define ghostRecords (*(GV_EC910_lbl_1_bss_7B1AC__fzgx_offset_0 *)&lbl_1_bss_7B1AC)
 
@@ -3056,12 +3012,6 @@ u32 fn_1_EC900(void) {
 #define ghostCount   lbl_1_bss_7C8CE
 
 #define ghostLoaded  lbl_1_bss_7C8D4[0]
-
-#define ghostKinds   (*(GV_EC910_lbl_1_bss_7C94C__fzgx_offset_4 *)&lbl_1_bss_7C950).value
-
-#define ghostVals    (*(GV_EC910_lbl_1_bss_7C94C__fzgx_offset_10 *)&lbl_1_bss_7C95C).value
-
-#define ghostAttrs   (*(GV_EC910_lbl_1_bss_7C94C__fzgx_offset_24 *)&lbl_1_bss_7C970).value
 
 #define FREE_BUF(arr, line)                                         \
     if (arr[i] != NULL) {                                           \
@@ -3106,22 +3056,22 @@ void fn_1_EC910(void)
 
     ghostCount = 0;
     for (i = 0; i < 5; i++) {
-        ghostKinds[i] = -1;
-        ghostVals[i] = 0;
-        ghostAttrs[i][0] = 0;
-        ghostAttrs[i][1] = 0;
-        ghostAttrs[i][2] = 0;
+        lbl_1_bss_7C950[i] = -1;
+        lbl_1_bss_7C95C[i] = 0;
+        lbl_1_bss_7C970.unk_0[i][0] = 0;
+        lbl_1_bss_7C970.unk_0[i][1] = 0;
+        lbl_1_bss_7C970.unk_0[i][2] = 0;
     }
 
     for (i = 0; i < 127; i++) {
         if (ghost_test_flag(i + 1) != 0) {
             rec = &ghostRecords[i];
             n = ghostCount;
-            ghostAttrs[n][0] = rec->b5;
-            ghostAttrs[n][1] = rec->b6;
-            ghostKinds[n] = rec->kind;
-            ghostVals[n] = rec->b4;
-            ghostAttrs[n][2] = rec->b7;
+            lbl_1_bss_7C970.unk_0[n][0] = rec->b5;
+            lbl_1_bss_7C970.unk_0[n][1] = rec->b6;
+            lbl_1_bss_7C950[n] = rec->kind;
+            lbl_1_bss_7C95C[n] = rec->b4;
+            lbl_1_bss_7C970.unk_0[n][2] = rec->b7;
             p = fn_1_4630(lbl_801A6410, 0x3ec0, (const char *)ghostFile, 0x87f);
             fn_80008BEC(p, 0, 0x3ea8);
             *(GhostRecord *)p = *rec;
@@ -3155,9 +3105,6 @@ void fn_1_EC910(void)
 #undef ghostId
 #undef ghostCount
 #undef ghostLoaded
-#undef ghostKinds
-#undef ghostVals
-#undef ghostAttrs
 #undef FREE_BUF
 
 /* fzgx-tu: fn_1_ECDFC */
@@ -3195,7 +3142,7 @@ void fn_1_ECE04(void)
         lbl_1_bss_7C9A0 = 0;
         lbl_1_bss_7EA2C = (*(GV_ECDFC_lbl_1_bss_7C85C__fzgx_offset_8 *)&lbl_1_bss_7C864);
         lbl_1_bss_7EA30 = (*(GV_ECDFC_lbl_1_bss_7C85C__fzgx_offset_C *)&lbl_1_bss_7C868);
-        (*(GV_ECDFC_lbl_1_bss_7B188__fzgx_offset_4 *)&lbl_1_bss_7B18C) = 0;
+        lbl_1_bss_7B18C = 0;
         lbl_1_bss_7B180 = 0;
         lbl_1_bss_7B194 = 0;
         fn_1_ECF88();
@@ -3452,7 +3399,7 @@ packed_flag:
                 }
                 fn_1_F0D10(v28, lbl_1_bss_7EB84[v28]);
                 fn_1_F0B5C(v28, (V3 *)lbl_1_bss_7EC74[v28]);
-                if ((s32)lbl_1_bss_7C948 != 0) {
+                if (lbl_1_bss_7C948 != 0) {
                     fn_1_F143C((FnObject *)&lbl_1_bss_7CB48[v28], v28, (const f32 *)lbl_1_bss_7EC74[v28], (const f32 *)&lbl_1_bss_7EB34[v28], lbl_1_bss_7EB84[v28]);
                 } else {
                     fn_80008BEC(&lbl_1_bss_7CB48[v28], 0, 1568);
@@ -3475,7 +3422,7 @@ packed_flag:
                             }
                         }
                         lbl_1_bss_7ECB0 = v46;
-                        if ((s32)lbl_1_bss_7C854 != 0) {
+                        if (lbl_1_bss_7C854 != 0) {
                             lbl_1_bss_7ECB0 = v46 + lbl_1_bss_7C854;
                         }
                     }
@@ -3593,8 +3540,8 @@ void fn_1_ED540(void) {
         }
         frames = lbl_1_bss_7C980[i];
         if (frames > 1 && !(lbl_1_bss_7C780[i][lbl_1_bss_7C9A4[i] - 1] <= frames)) {
-            if (lbl_1_bss_7C780[i][lbl_1_bss_7C9A4[i] - 1] <= (frames + 1) && (*(GV_ED540_lbl_1_bss_7C854__fzgx_offset_0 *)&lbl_1_bss_7C854) == 0) {
-                (*(GV_ED540_lbl_1_bss_7C854__fzgx_offset_0 *)&lbl_1_bss_7C854) = 1;
+            if (lbl_1_bss_7C780[i][lbl_1_bss_7C9A4[i] - 1] <= (frames + 1) && lbl_1_bss_7C854 == 0) {
+                lbl_1_bss_7C854 = 1;
             }
             d = 0.0f;
             fn_1_56298(d, d, d, d);
@@ -3731,14 +3678,14 @@ next:
         shadow++;
     }
 
-    if ((*(GV_ED540_lbl_1_bss_7C948__fzgx_offset_0 *)&lbl_1_bss_7C948) != 0 && (lbl_1_bss_960 == 2 || lbl_1_bss_960 == 9)) {
-        if ((*(GV_ED540_lbl_1_bss_7C854__fzgx_offset_0 *)&lbl_1_bss_7C854) != 0) {
-            (*(GV_ED540_lbl_1_bss_7C93C__fzgx_offset_0 *)&lbl_1_bss_7C93C) = (*(GV_ED540_lbl_1_bss_7C854__fzgx_offset_0 *)&lbl_1_bss_7C854) + best;
+    if (lbl_1_bss_7C948 != 0 && (lbl_1_bss_960 == 2 || lbl_1_bss_960 == 9)) {
+        if (lbl_1_bss_7C854 != 0) {
+            lbl_1_bss_7C93C = lbl_1_bss_7C854 + best;
             if (fn_1_3F164() == 0) {
-                (*(GV_ED540_lbl_1_bss_7C854__fzgx_offset_0 *)&lbl_1_bss_7C854) += 16;
+                lbl_1_bss_7C854 += 16;
             }
         } else {
-            (*(GV_ED540_lbl_1_bss_7C93C__fzgx_offset_0 *)&lbl_1_bss_7C93C) = best;
+            lbl_1_bss_7C93C = best;
         }
         if (lbl_1_bss_7C8CE != 0) {
             fn_1_49410();
@@ -3746,11 +3693,11 @@ next:
             fn_1_495C8(2);
             fn_1_494DC(10);
             fn_1_495B0(0x80000000);
-            if ((*(GV_ED540_lbl_1_bss_7C854__fzgx_offset_0 *)&lbl_1_bss_7C854) != 0) {
-                if ((*(GV_ED540_lbl_1_bss_7C93C__fzgx_offset_0 *)&lbl_1_bss_7C93C) > 0) {
+            if (lbl_1_bss_7C854 != 0) {
+                if (lbl_1_bss_7C93C > 0) {
                     GColor color = {0xBF, 0x40, 0x40, 0x00};
                     fn_1_49514(&color);
-                } else if ((*(GV_ED540_lbl_1_bss_7C93C__fzgx_offset_0 *)&lbl_1_bss_7C93C) == 0) {
+                } else if (lbl_1_bss_7C93C == 0) {
                     GColor color = {0xBF, 0xBF, 0xBF, 0x00};
                     fn_1_49514(&color);
                 } else {
@@ -3758,10 +3705,10 @@ next:
                     fn_1_49514(&color);
                 }
             } else {
-                if ((*(GV_ED540_lbl_1_bss_7C93C__fzgx_offset_0 *)&lbl_1_bss_7C93C) > 0) {
+                if (lbl_1_bss_7C93C > 0) {
                     GColor color = {0xFF, 0x80, 0x80, 0x00};
                     fn_1_49514(&color);
-                } else if ((*(GV_ED540_lbl_1_bss_7C93C__fzgx_offset_0 *)&lbl_1_bss_7C93C) == 0) {
+                } else if (lbl_1_bss_7C93C == 0) {
                     GColor color = {0xFF, 0xFF, 0xFF, 0x00};
                     fn_1_49514(&color);
                 } else {
@@ -3771,8 +3718,8 @@ next:
             }
             fn_1_4955C(0.5f * SCREEN_SCALE, 0.5f * SCREEN_SCALE);
             fn_1_496FC(fn_1_519FC(617.0f), fn_1_51AC0(2.7e+02f));
-            fn_1_4AE0C("%c%02d<%02d=%03d", SIGN_CHAR((*(GV_ED540_lbl_1_bss_7C93C__fzgx_offset_0 *)&lbl_1_bss_7C93C)),
-                       PPC_ABS((*(GV_ED540_lbl_1_bss_7C93C__fzgx_offset_0 *)&lbl_1_bss_7C93C)) / 60000, PPC_ABS((*(GV_ED540_lbl_1_bss_7C93C__fzgx_offset_0 *)&lbl_1_bss_7C93C)) % 60000 / 1000, PPC_ABS((*(GV_ED540_lbl_1_bss_7C93C__fzgx_offset_0 *)&lbl_1_bss_7C93C)) % 1000);
+            fn_1_4AE0C("%c%02d<%02d=%03d", SIGN_CHAR(lbl_1_bss_7C93C),
+                       PPC_ABS(lbl_1_bss_7C93C) / 60000, PPC_ABS(lbl_1_bss_7C93C) % 60000 / 1000, PPC_ABS(lbl_1_bss_7C93C) % 1000);
         }
     }
     if (lbl_1_bss_7C8CE != 0 && lbl_1_bss_7EA28 != 0) {
@@ -4550,7 +4497,7 @@ void fn_1_EF0A8(void) {
     }
 
     if (step > 40) {
-        (*(GV_EF0A0_fzgx_obj_lbl_1_bss_7B190 *)&lbl_1_bss_7B190) = 1;
+        lbl_1_bss_7B190 = 1;
     } else if (step != 1) {
         dst = (*(GV_EF0A0_lbl_1_bss_7C85C__fzgx_offset_8 *)&lbl_1_bss_7C864);
         sum = 0;
@@ -4571,8 +4518,8 @@ void fn_1_EF0A8(void) {
         lbl_1_bss_7C9A0 = kept;
     }
 
-    (*(GV_EF0A0_fzgx_obj_lbl_1_bss_7B198 *)&lbl_1_bss_7B198) = 0;
-    if ((*(GV_EF0A0_fzgx_obj_lbl_1_bss_7B190 *)&lbl_1_bss_7B190) != 0) {
+    lbl_1_bss_7B198 = 0;
+    if (lbl_1_bss_7B190 != 0) {
         lbl_1_data_3E52C = 9;
     } else {
         fn_80008BEC(&(*(GV_EF0A0_fzgx_obj_lbl_1_bss_7ECB4 *)&lbl_1_bss_7ECB4), 0, 0x48);
@@ -6982,7 +6929,7 @@ s32 fn_1_F2280(s32 arg) {
 /* fzgx-tu: fn_1_F22D4 */
 
 u32 fn_1_F22D4(void) {
-    return (*(GV_F1D60_lbl_1_bss_7B190 *)&lbl_1_bss_7B190)[0];
+    return lbl_1_bss_7B190;
 }
 
 /* fzgx-tu: fn_1_F22E4 */
