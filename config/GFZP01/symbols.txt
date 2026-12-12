@@ -1600,6 +1600,7 @@ fn_8006D830 = .text:0x8006EE1C; // type:function size:0x60 force_active
 lbl_8006D848 = .text:0x8006EE34; // type:label
 lbl_8006D860 = .text:0x8006EE4C; // type:label
 lbl_8006D890 = .text:0x8006EE7C; // type:function size:0x48
+lbl_8006D89C = .text:0x8006EE88; // type:label
 lbl_8006D8D8 = .text:0x8006EEC4; // type:function size:0x44 force_active
 lbl_8006D8E4 = .text:0x8006EED0; // type:label
 lbl_8006D91C = .text:0x8006EF08; // type:function size:0x40 force_active

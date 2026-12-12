@@ -7555,7 +7555,6 @@ rgn_lbl_1_data_41B24 = .data:0x00041B24; // type:object
 rgn_lbl_1_data_41B3C = .data:0x00041B3C; // type:object
 rgn_lbl_1_data_4244C = .data:0x0004244C; // type:object
 rgn_lbl_1_data_424A0 = .data:0x000424A0; // type:object
-rgn_lbl_1_bss_7AC48 = .bss:0x0007AC48; // type:object
 rgn_lbl_1_bss_7AC90 = .bss:0x0007AC90; // type:object
 rgn_lbl_1_bss_7AD78 = .bss:0x0007AD78; // type:object
 rgn_lbl_1_bss_7B178 = .bss:0x0007B178; // type:object
