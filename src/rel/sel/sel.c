@@ -1698,15 +1698,6 @@ fn_10_A634_f32 x, y, z;
 } fn_10_A634_FontVertex;
 
 /* fn_10_A634 */
-struct fn_10_A634_E9C8 { fn_10_A634_u8 pad[10]; fn_10_A634_s8 id; fn_10_A634_u8 pad2; };
-
-/* fn_10_A634 */
-struct fn_10_A634_lbl_1_bss_8B3A0 {
-fn_10_A634_u8 pad_0[0x98];
-fn_10_A634_u32 unk_98;
-};
-
-/* fn_10_A634 */
 
 /* fn_10_A7DC */
 struct fn_10_A7DC_SelState {
@@ -2178,7 +2169,7 @@ void fn_10_9788(void *argInput);
 s16 fn_10_A0E8(SelState *state);
 void fn_10_A25C(SelObjA25C *obj);
 void fn_10_A480(struct fn_10_A480_Arg0 *arg0);
-void fn_10_A634(void *arg0);
+void fn_10_A634(SelState *state);
 int fn_10_A7DC(s16 mode);
 void fn_10_A90C(SelState *state);
 void fn_10_AB98(fn_10_AB98_fn_10_AB98_SelCursor *cursor);
@@ -7063,18 +7054,18 @@ fn_1_A2D84(0xA9010000);
 
 /* fzgx:begin fn_10_A634 */
 
-void fn_10_A634(void *arg0) {
-struct { fn_10_A634_s32 value; } v0;
+void fn_10_A634(SelState *state) {
+fn_10_A634_s32 v0;
 fn_10_A634_s16 v2;
 fn_10_A634_s16 v1;
 fn_10_A634_s32 out;
 fn_10_A634_s32 v8;
 fn_10_A634_s32 v9;
-v0.value = ((fn_10_A634_u32)fn_1_F9FEC()) != 0;
+v0 = SelLastRowVisible();
 v2 = 0;
 for (v1 = 0; v1 < 4; v1++) {
-if ((((struct fn_10_A634_E9C8 *)&(*(fn_10_A634_u8 (*)[])&(*(u8 (*)[])&lbl_1_bss_9C8))))[v1].id != -1 &&
-PPC_RLWNM(((struct fn_10_A634_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0.unk_0)->unk_98, (v1 + 1) & 31, 31, 31)) {
+if (lbl_1_bss_9C8[v1].unk_a != -1 &&
+PPC_RLWNM(lbl_1_bss_8B3A0.unk_98, (v1 + 1) & 31, 31, 31)) {
 if (PAD_BIT(lbl_1_bss_9F8[v1].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[v1].repeat.analog, 3)) {
 v2--;
 }
@@ -7088,27 +7079,27 @@ fn_1_12F128(v1);
 }
 }
 }
-if (v0.value) {
-v8 = *(fn_10_A634_s16 *)((fn_10_A634_u8 *)arg0 + 8) + v2;
+if (v0) {
+v8 = state->unk_8 + v2;
 if (v8 > 3) out = 0;
 else {
 out = 3;
 if (v8 >= 0) out = v8;
 }
-*(fn_10_A634_s16 *)((fn_10_A634_u8 *)arg0 + 8) = out;
+state->unk_8 = out;
 } else {
-v9 = *(fn_10_A634_s16 *)((fn_10_A634_u8 *)arg0 + 8) + v2;
+v9 = state->unk_8 + v2;
 if (v9 > 2) out = 0;
 else {
 out = 2;
 if (v9 >= 0) out = v9;
 }
-*(fn_10_A634_s16 *)((fn_10_A634_u8 *)arg0 + 8) = out;
+state->unk_8 = out;
 }
-*(fn_10_A634_s16 *)((fn_10_A634_u8 *)arg0 + 10) = *(fn_10_A634_s16 *)((fn_10_A634_u8 *)arg0 + 8);
+state->unk_A = state->unk_8;
 if (v2 != 0) {
 fn_1_A2D84(0xA9010000);
-(*(fn_10_A634_u32 *)&lbl_801A66A8) = 0;
+lbl_801A66A8 = 0;
 }
 }
 
