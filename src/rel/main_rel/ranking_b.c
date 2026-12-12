@@ -216,7 +216,7 @@ extern void fn_1_51678(FontDrawPacket*,u32,s16,s16,s16,s16);
 extern int fn_1_4F734(FontDrawPacket*);
 extern void fn_1_496FC(f32,f32);
 extern void fn_1_495A0(f32);
-extern void fn_1_4CF3C(const char*,f32,...);
+extern void fn_1_4CF3C(f32,const char*,...);
 extern void fn_1_4AE0C(const char*,...);
 
 void fn_1_157950(void) {
@@ -325,7 +325,7 @@ void fn_1_157950(void) {
             }
             fn_1_496FC(v4->unk_4,pos);
             fn_1_495A0(alpha);
-            if ((s32)v4->unk_10 != 6) fn_1_4CF3C((const char*)v4->unk_18,284.0f-v4->unk_4);
+            if ((s32)v4->unk_10 != 6) fn_1_4CF3C(284.0f-v4->unk_4, (const char*)v4->unk_18);
             else fn_1_4AE0C((const char*)v4->unk_18);
         }
         v4 = (Obj_1_bss_8F574_At0*)((u8*)v4+0x1c);

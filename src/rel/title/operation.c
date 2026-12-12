@@ -5360,7 +5360,7 @@ extern void fn_1_495C8(u8);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_4954C(f32);
 extern void fn_1_4955C(f32, f32);
-extern void fn_1_4CF3C(const char *, f32, ...);
+extern void fn_1_4CF3C(f32, const char *, ...);
 extern int fn_1_3F038(void);
 extern u32 fn_1_A1588(void *, u32);
 extern void fn_8006CE1C(f32);
@@ -5404,11 +5404,11 @@ void fn_8_BD08(void) {
     fn_1_4954C(0.09f);
     fn_1_4955C(1.1111112f, 1.1111112f);
     if (bss->unk_20 < 0x96F) {
-        fn_1_4CF3C(data->str0, 620.0f);
+        fn_1_4CF3C(620.0f, data->str0);
     } else if (bss->unk_20 < 0xBE5) {
-        fn_1_4CF3C(data->str1, 620.0f);
+        fn_1_4CF3C(620.0f, data->str1);
     } else if (bss->unk_20 < 0xFB4) {
-        fn_1_4CF3C(data->str2, 620.0f);
+        fn_1_4CF3C(620.0f, data->str2);
     }
     if (fn_1_3F038() != 0) {
         lbl_1_bss_96A = 0xA3;

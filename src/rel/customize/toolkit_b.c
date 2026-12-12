@@ -1724,13 +1724,13 @@ fn_3_2C73C_Src lbl_3_bss_A24B0;
    the English column) and prints them through fn_1_4CF3C with a width; the weight line becomes
    "%s %4dkg" and calls the four-scale gauge fn_1_136E04. */
 #if VERSION == VERSION_PAL
-extern void fn_1_4CF3C(const char *format, f32 x, ...);
+extern void fn_1_4CF3C(f32 x, const char *format, ...);
 extern void fn_1_136E04(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, FontVertexCallback arg8);
-#define TOOLKIT_B_PRINT(text, width) fn_1_4CF3C((text), (width))
+#define TOOLKIT_B_PRINT(text, width) fn_1_4CF3C((width), (text))
 #define TOOLKIT_B_NAME_X 446.0f
 #define TOOLKIT_B_LABEL_X 390.0f
 #define TOOLKIT_B_LABEL_SCALE 0.40625f
-#define TOOLKIT_B_LABEL(row) fn_1_4CF3C(fn_3_2B750((row), mode == 5 ? 0 : mode), 54.0f)
+#define TOOLKIT_B_LABEL(row) fn_1_4CF3C(54.0f, fn_3_2B750((row), mode == 5 ? 0 : mode))
 #define TOOLKIT_B_WEIGHT(level) \
     fn_1_4AE0C("%s %4dkg\n", fn_3_2B750(TOOLKIT_B_MSG(0x20), mode), (level)); \
     fn_1_136E04(100.0f, 13.0f, 118.0f, alpha, (level), 300, 381, 2, color)
@@ -3329,9 +3329,9 @@ void fn_3_21300(s16 arg0, s16 arg1, s16 arg2) {
         struct fn_3_21300_Entry *entry = (struct fn_3_21300_Entry *)&lbl_3_bss_7E6F0;
         entry += lbl_3_bss_20.index;
         switch (entry->unk_2) {
-        case 0: fn_1_4CF3C("%s(%s)", 111.0f, fn_3_2B750(TOOLKIT_B_MSG(33), v0), fn_3_2B750(26, v0 == 5 ? 0 : v0)); break;
-        case 1: fn_1_4CF3C("%s(%s)", 111.0f, fn_3_2B750(TOOLKIT_B_MSG(33), v0), fn_3_2B750(28, v0 == 5 ? 0 : v0)); break;
-        case 2: fn_1_4CF3C("%s(%s)", 111.0f, fn_3_2B750(TOOLKIT_B_MSG(33), v0), fn_3_2B750(TOOLKIT_B_MSG_BOOSTER, v0 == 5 ? 0 : v0)); break;
+        case 0: fn_1_4CF3C(111.0f, "%s(%s)", fn_3_2B750(TOOLKIT_B_MSG(33), v0), fn_3_2B750(26, v0 == 5 ? 0 : v0)); break;
+        case 1: fn_1_4CF3C(111.0f, "%s(%s)", fn_3_2B750(TOOLKIT_B_MSG(33), v0), fn_3_2B750(28, v0 == 5 ? 0 : v0)); break;
+        case 2: fn_1_4CF3C(111.0f, "%s(%s)", fn_3_2B750(TOOLKIT_B_MSG(33), v0), fn_3_2B750(TOOLKIT_B_MSG_BOOSTER, v0 == 5 ? 0 : v0)); break;
         }
     }
 #else
