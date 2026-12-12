@@ -650,8 +650,8 @@ u32 fn_80026E2C(struct fn_80026E2C_Arg0 *arg0, u32 arg1) {
 
 void fn_80026E54(AXVPB *p) {
     struct MIXChannel *c = &lbl_80176160[p->index];
-    *(volatile u32 *)&c->mode &= 0xFFFFFFFD; /* fzgx-allow: S2 two-step flag update */
-    *(volatile u32 *)&c->mode |= 0x40000000; /* fzgx-allow: S2 two-step flag update */
+    c->mode &= ~2;
+    c->mode |= 0x40000000;
 }
 
 struct fn_80026E84_Arg0 {
