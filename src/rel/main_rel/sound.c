@@ -408,10 +408,72 @@ typedef struct {
 
 
 /* fzgx:begin fn_1_9FE74 */
-char lbl_1_data_2CD30[24] __attribute__((aligned(8))) = "/snd/adx_bgm/adv_ac.adx";
+#if VERSION == VERSION_PAL
+/* GFZP01 only: link-play state and event names, the first objects of the TU's .data. */
+#pragma explicit_zero_data on
+__declspec(section ".data") const char *lbl_1_data_2D260[45] = {
+    "NON",
+    "MASTER RECV",
+    "MASTER SEND",
+    "SLAVE SEND",
+    "SLAVE RECV",
+    "INIT",
+    "TEST",
+    "TESTEND",
+    "SETUP",
+    "SETUP_DONE",
+    "SETUP_COUNTER",
+    "SETUP_CNT_DONE",
+    "UNLINK",
+    "COIN",
+    "ENTRY_WAIT",
+    "CHALLENGER",
+    "CHALLENGER_OK",
+    "ENTRY",
+    "ENTRY_OK",
+    "SINGLECHECK",
+    "SINGLECHECK_OK",
+    "COURSE",
+    "COURSE_OK",
+    "COURSE_DATA",
+    "COURSE_DATA_OK",
+    "MACHINE",
+    "MACHINE_OK",
+    "CONFIG",
+    "CONFIG_OK",
+    "COUNTERADJUST",
+    "LINKWAIT",
+    "LINKWAITOK",
+    "LINKSEL",
+    "LINKDELIVERYSTART",
+    "LINKDELIVERY",
+    "LINKDELIVERYOK",
+    "LINKSELOK",
+    "COURSEVIEW",
+    "COURSEVIEW_OK",
+    "LINKREQ",
+    "LINKSTANDBY",
+    "LINKOK",
+    "LINK",
+    "PAUSE",
+    "ERROR",
+};
+__declspec(section ".data") const char *lbl_1_data_2D35C[8] = {
+    "OVERTAKE",
+    "JUMP",
+    "ENEMYHIT",
+    "WALLHIT",
+    "SIDEBYSIDE",
+    "START",
+    "GOAL",
+    "LAP",
+};
+#pragma explicit_zero_data reset
+#endif
+char lbl_1_data_2CD30[24] = "/snd/adx_bgm/adv_ac.adx";
 
 #pragma explicit_zero_data on
-__declspec(section ".data") const char *lbl_1_data_2D7B8[0x61] __attribute__((aligned(8))) = {
+__declspec(section ".data") const char *lbl_1_data_2D7B8[0x61] = {
     lbl_1_data_2CD30,
     "/snd/adx_bgm/adv_gc.adx",
     "/snd/adx_bgm/bblue.adx",
@@ -513,13 +575,13 @@ __declspec(section ".data") const char *lbl_1_data_2D7B8[0x61] __attribute__((al
 #pragma explicit_zero_data reset
 
 #pragma explicit_zero_data on
-__declspec(section ".data") s16 lbl_1_data_2D93C[0x62] __attribute__((aligned(4))) = {
+__declspec(section ".data") s16 lbl_1_data_2D93C[0x62] = {
     -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -75, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -40, -80, -80, -80, -80, -65, -65, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -84, -80, 0, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, 0
 };
 #pragma explicit_zero_data reset
 
 #pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_1_data_32FD0 lbl_1_data_32FD0 __attribute__((aligned(8))) = {
+__declspec(section ".data") Data_lbl_1_data_32FD0 lbl_1_data_32FD0 = {
     (u8 *)"snd/ahx/arrow_1.ahx",
     (u8 *)"snd/ahx/arrow_10.ahx",
     (u8 *)"snd/ahx/arrow_11.ahx",
@@ -1470,11 +1532,11 @@ __declspec(section ".data") Data_lbl_1_data_32FD0 lbl_1_data_32FD0 __attribute__
 };
 #pragma explicit_zero_data reset
 
-char lbl_1_data_33E9C[25] __attribute__((aligned(4))) = "/snd/normal_se/PACK0.bin";
+char lbl_1_data_33E9C[25] = "/snd/normal_se/PACK0.bin";
 
-char lbl_1_data_33EB8[25] __attribute__((aligned(8))) = "/snd/normal_se/PACK1.bin";
+char lbl_1_data_33EB8[25] = "/snd/normal_se/PACK1.bin";
 
-char lbl_1_data_33ED4[25] __attribute__((aligned(4))) = "/snd/normal_se/PACK2.bin";
+char lbl_1_data_33ED4[25] = "/snd/normal_se/PACK2.bin";
 /* sound.c .bss 6EA98..6F520 in retail order */
 u32 lbl_1_bss_6EA98 = 0;
 u32 lbl_1_bss_6EA9C = 0;
@@ -2119,6 +2181,21 @@ Obj_1_data_33F0C lbl_1_data_33F0C = {
     (u32)lbl_1_data_33ED4,
     (u32)lbl_1_data_33EF0
 };
+#if VERSION == VERSION_PAL
+/* GFZP01 only: one table-file path per language pack and two 0x40-byte settings blocks. */
+char lbl_1_data_34568[25] = "/snd/normal_se/PACK0.tbl";
+char lbl_1_data_34584[25] = "/snd/normal_se/PACK1.tbl";
+char lbl_1_data_345A0[25] = "/snd/normal_se/PACK2.tbl";
+char lbl_1_data_345BC[25] = "/snd/normal_se/PACK3.tbl";
+Obj_1_data_33F0C lbl_1_data_345D8 = {
+    (u32)lbl_1_data_34568,
+    (u32)lbl_1_data_34584,
+    (u32)lbl_1_data_345A0,
+    (u32)lbl_1_data_345BC
+};
+s32 lbl_1_data_345E8[16] = {0x10000, 0x10000};
+s32 lbl_1_data_34628[16] = {0x7A140, 0x635F00};
+#endif
 char lbl_1_data_33F1C[8] = "sound.c";
 void fn_1_A0D7C(void) {
     DVDFileInfo loc_134;
