@@ -1,3 +1,4 @@
+#include "version.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -5540,6 +5541,12 @@ int fn_1_17B5C(int a, int b, int count, f32 threshold) {
 /* fzgx:end fn_1_17B5C */
 
 /* fzgx:begin fn_1_17C6C */
+#if VERSION == VERSION_JPN
+/* GFZJ01 has no 0x8b special case here: this slot is a thin wrapper over fn_1_17B5C. */
+int fn_1_17C6C(int current, int next, int limit) {
+    return fn_1_17B5C(current, next, limit, 0.0f);
+}
+#else
 int fn_1_17C6C(int current, int next, int limit) {
     int end;
     int count;
@@ -5591,6 +5598,7 @@ int fn_1_17C6C(int current, int next, int limit) {
     }
     return result;
 }
+#endif
 /* fzgx:end fn_1_17C6C */
 
 /* fzgx:begin fn_1_17D5C */
@@ -8914,7 +8922,7 @@ f32 fn_1_20258(Fn_1_20258 *self, f32 *out_ratio) {
         ratio = 1.0f;
     } else {
         OSReport("ERROR in coli.c (0) m_search: %08x\n", flags);
-        OSPanic("coli.c", 0x1650,
+        OSPanic("coli.c", VERSION_SELECT(0x1650, 0x1650, 0x1611),
                     "???");
     }
 
@@ -8935,7 +8943,7 @@ f32 fn_1_20258(Fn_1_20258 *self, f32 *out_ratio) {
         scale = prod + (1.0f + t) * (self->field68 - self->field3c);
     } else {
         OSReport("ERROR in coli.c (1) m_search: %08x\n", self->flags);
-        OSPanic("coli.c", 0x1661,
+        OSPanic("coli.c", VERSION_SELECT(0x1661, 0x1661, 0x1622),
                     "???\n");
     }
 
@@ -9020,7 +9028,7 @@ void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f
         }
     } else {
         OSReport("ERROR in coli.c (2) m_search: %08x\n", flags);
-        OSPanic("coli.c", 0x16A5, "???\n");
+        OSPanic("coli.c", VERSION_SELECT(0x16A5, 0x16A5, 0x1666), "???\n");
     }
     if (noOut) {
         mtx = MTXA;
@@ -9059,7 +9067,7 @@ void fn_1_207DC(struct fn_1_207DC_obj *obj, void *out, f32 x) {
         t = 1.0f;
     } else {
         OSReport("ERROR in coli.c (0) m_search: %08x\n", flags);
-        OSPanic("coli.c", 0x1650, "???");
+        OSPanic("coli.c", VERSION_SELECT(0x1650, 0x1650, 0x1611), "???");
     }
 
     flags2 = obj->unk_7C;
@@ -9074,7 +9082,7 @@ void fn_1_207DC(struct fn_1_207DC_obj *obj, void *out, f32 x) {
         val = d2 + (1.0f + prod) * (obj->unk_68 - obj->unk_3C);
     } else {
         OSReport("ERROR in coli.c (1) m_search: %08x\n", flags2);
-        OSPanic("coli.c", 0x1661, "???\n");
+        OSPanic("coli.c", VERSION_SELECT(0x1661, 0x1661, 0x1622), "???\n");
     }
 
     set_f32(&arg6, t);
