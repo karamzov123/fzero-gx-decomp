@@ -4069,3 +4069,21 @@ reverse definition order, so `profile_b.c` defines them after `fn_16_6CD8` in re
 (`rel_define.py profile rel/profile/profile_b.c .bss 0x220 0x860C8`, `tail` style; every function
 byte-identical). `lbl_16_bss_B0B4` is read only by `profile.c`, but `profile.c`'s base registers already
 exclude everything past 0x220. 1 data unit retired (`profile` 1 -> 0). USA-verified: 16/16 hashes, lint clean.
+
+### `emb_paste_editor.c` builds whole and owns its `.rodata`, `.data` and `.bss` (2026-12-12)
+
+Merged 12 code units (43 functions, `.text` 0xC400..0x1307C) into a single GC/2.5 `-fp_contract off` unit
+owning `.rodata` 0x288..0x4E0, `.data` 0x1A40..0x3360 and `.bss` 0x7EDC0..0xA1768, retiring all 14
+remaining `src/rel/customize/data/*.c` units (128 records in `state/dataimports/GFZE01.json`, 19 orphaned
+`include/rel/customize/data/*.h` headers), its `.fzgxpool` primers and its pool maps.
+
+- `emb_paste_draw_confirm` is auto-inlined into `fn_3_E6F8` (`strip_allow.txt`).
+- Two marked layout stubs (`emb_paste_layout_bss_order` for `.bss` first-access/anchor order,
+  `emb_paste_layout_data_file` for `"emb_paste_editor.c"` ahead of the card row states, both in
+  `strip_allow.txt`), plus the inherited per-function pragmas and volatile snapshot device.
+- Japan/PAL units (`fn_3_1180C`..`fn_3_11994`, `fn_3_11F60`..`fn_3_11FD0`, and the three existing
+  regional units) stay in `src/rel/customize/emb_paste_editor_regional.c` via `regional_fragments.json`.
+- `tools/consolidate/declfix.py`: fix multi-line MWCC error joining and non-greedy signature match.
+
+Customize data units: 14 -> 0 (code units 20 -> 9, pool maps 9 -> 0). USA-verified: 16/16 hashes,
+`fzgx lint` 0 findings; Japan and PAL configure.
