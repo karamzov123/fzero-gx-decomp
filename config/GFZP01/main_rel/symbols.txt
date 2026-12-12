@@ -8159,3 +8159,5 @@ rgn_fn_1_AD1AC = .text:0x000AD1AC; // type:function
 fn_1_FE7D4 = .text:0x000FED34; // type:function
 fn_1_105768 = .text:0x00105CC8; // type:function
 lbl_1_data_0 = .data:0x00000000; // type:object size:0x4 align:32
+lbl_1_data_370 = .data:0x00000370; // type:object size:0xA4
+fn_1_97F1C = .text:0x00098888; // type:function size:0x64
