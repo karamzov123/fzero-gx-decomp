@@ -868,20 +868,3 @@ ADXTHandle *fn_8004CD70(s32 arg0, void *arg1, s32 arg2) {
     v2->used = 1;
     return v2;
 }
-
-void fn_8004D18C(ADXTHandle *arg0, char *arg1) {
-    if (arg0 == 0 || arg1 == 0) {
-        fn_800474E4("E02080807 ADXT_StartFname: parameter error");
-    } else {
-        ADXT_Stop(arg0);
-        strcpy(arg0->work_end, arg1);
-        arg0->pending_filename = (const char *)arg0->work_end;
-        arg0->pending_directory = 0;
-        arg0->pending_file_offset = 0;
-        arg0->pending_file_sectors = 0xFFFFF;
-        arg0->status = 1;
-        arg0->pending_stream_start = 1;
-        arg0->stream_type = 0;
-        arg0->link_enabled = 0;
-    }
-}

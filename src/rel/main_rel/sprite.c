@@ -3,6 +3,7 @@
  * not have (289 and 80 words off), and no function of the TU needs it on. font.c shows the same in five
  * functions (fn_1_492F0, fn_1_4A0D8, fn_1_4B6D4, fn_1_4B788, fn_1_4C16C). */
 #include "types.h"
+#include "version.h"
 #include "dolphin/types.h"
 #define lbl_1_bss_4C688 globals_h_lbl_1_bss_4C688
 #include "rel/main_rel/globals.h"
@@ -514,6 +515,11 @@ s16 lbl_1_bss_646DE;
 s32 lbl_1_bss_646E0;
 s32 lbl_1_bss_646E4;
 GXTexObj lbl_1_bss_646E8;
+#if VERSION == VERSION_JPN
+/* Unknown retail object: 8 bytes of .bss padding after the last object. GFZE01 gets them from the 16-byte
+ * alignment of the next unit (ord_tbl.c); GFZJ01's next object is a retail split aligned to 8. */
+u8 lbl_1_bss_64708[8];
+#endif
 extern FontDrawPacket *lbl_1_data_1C504;
 
 /* TU B .rodata: the default sprite packet */
@@ -2145,12 +2151,14 @@ void fn_1_52968(s32 x, s32 y, f32 depth, const char *format, ...) {
         fn_1_4A0D8(buffer);
     }
 
+#if VERSION != VERSION_JPN
     if ((s32)(lbl_801A66B4) != 5) {
         fn_1_496FC(x, (y + 3));
         fn_1_49738(fn_1_530C8);
         fn_1_4954C(0.5f + depth);
         fn_1_4A0D8(buffer);
     }
+#endif
 }
 /* fzgx:end fn_1_52968 */
 
@@ -2181,11 +2189,34 @@ void fn_1_52BD4(const FontDrawPacket *arg0, FontVertex *arg1) {
 /* fzgx:begin fn_1_52BF8 */
 void fn_1_52BF8(const FontDrawPacket *arg0, FontVertex *arg1, s16 arg2) {
     s16 s = arg2;
+#if VERSION == VERSION_JPN
     s32 t1;
     s32 t2;
+    s32 t3;
+#else
+    s32 t1;
+    s32 t2;
+#endif
 
     (void)arg1;
     lbl_8006D758();
+#if VERSION == VERSION_JPN
+    (*(f32 *)(((u32)lbl_801A6D00) + 12)) = ((arg0->unk_54) * lbl_8006D188(s + lbl_801A66A0 * 50 + 0x4000));
+    (*(f32 *)(((u32)lbl_801A6D00) + 28)) = ((arg0->unk_54) * lbl_8006D188(s + lbl_801A66A0 * 50));
+    GXLoadTexMtxImm(lbl_801A6D00, (0x1EU), (1U));
+    t1 = s + 0x4000;
+    (*(f32 *)(((u32)lbl_801A6D00) + 12)) = ((arg0->unk_54) * lbl_8006D188(t1 + lbl_801A66A0 * 50 + 0x4000));
+    (*(f32 *)(((u32)lbl_801A6D00) + 28)) = ((arg0->unk_54) * lbl_8006D188(t1 + lbl_801A66A0 * 50));
+    GXLoadTexMtxImm(lbl_801A6D00, (0x21U), (1U));
+    t2 = s + 0x8000;
+    (*(f32 *)(((u32)lbl_801A6D00) + 12)) = ((arg0->unk_54) * lbl_8006D188(t2 + lbl_801A66A0 * 50 + 0x4000));
+    (*(f32 *)(((u32)lbl_801A6D00) + 28)) = ((arg0->unk_54) * lbl_8006D188(t2 + lbl_801A66A0 * 50));
+    GXLoadTexMtxImm(lbl_801A6D00, (0x24U), (1U));
+    t3 = s + 0xC000;
+    (*(f32 *)(((u32)lbl_801A6D00) + 12)) = ((arg0->unk_54) * lbl_8006D188(t3 + lbl_801A66A0 * 50 + 0x4000));
+    (*(f32 *)(((u32)lbl_801A6D00) + 28)) = ((arg0->unk_54) * lbl_8006D188(t3 + lbl_801A66A0 * 50));
+    GXLoadTexMtxImm(lbl_801A6D00, (0x27U), (1U));
+#else
     t1 = s + 0x4000;
     (*(f32 *)(((u32)lbl_801A6D00) + 12)) = ((arg0->unk_54) * lbl_8006D188(t1));
     (*(f32 *)(((u32)lbl_801A6D00) + 28)) = ((arg0->unk_54) * lbl_8006D188(arg2));
@@ -2201,6 +2232,7 @@ void fn_1_52BF8(const FontDrawPacket *arg0, FontVertex *arg1, s16 arg2) {
     (*(f32 *)(((u32)lbl_801A6D00) + 12)) = ((arg0->unk_54) * lbl_8006D188((s + 0x10000)));
     (*(f32 *)(((u32)lbl_801A6D00) + 28)) = ((arg0->unk_54) * lbl_8006D188(t1));
     GXLoadTexMtxImm(lbl_801A6D00, (0x27U), (1U));
+#endif
     fn_8007245C((0x2200U));
     fn_80073678((5U));
     fn_80074660((4U));
@@ -2242,6 +2274,7 @@ void fn_1_52BF8(const FontDrawPacket *arg0, FontVertex *arg1, s16 arg2) {
 }
 /* fzgx:end fn_1_52BF8 */
 
+#if VERSION != VERSION_JPN
 /* fzgx:begin fn_1_530C8 */
 void fn_1_530C8(const FontDrawPacket *arg0, FontVertex *vertices) {
     (void)vertices;
@@ -2298,6 +2331,7 @@ void fn_1_530C8(const FontDrawPacket *arg0, FontVertex *vertices) {
     fn_80074918(1, 3, 1);
 }
 /* fzgx:end fn_1_530C8 */
+#endif
 
 /* fzgx:begin fn_1_535A0 */
 

@@ -41,42 +41,37 @@ char *strcpy(char *dst, const char *src);
 u32 fn_80059B44(void);
 void fn_80059AE0(void);
 
-/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) fixes the .bss order
- * and the .rodata string order (both first-use order under GC/1.3.2). Without it 152 .rodata and 68 .text words
- * differ. Honest form: the code that used them first, which this TU does not have.
- */
-#pragma section code_type ".fzgxpool"
-static const void *fzgx_pool_layout(int x) {
-    volatile u8 s; // fzgx-allow: S2 BSS primer ordering
-    s = *(u8 *)&lbl_80190178;
-    s = *(u8 *)&lbl_8019017C;
-    s = *(u8 *)&sMfCiErrorMessage;
-    s = *(u8 *)&sMfCiHandles;
-    if (x == 0) return lbl_80092528;
-    if (x == 1) return "E1041001:invalid entry number.(mfCiOpenEntry)";
-    if (x == 2) return "E1041002:rw is illigal.(mfCiOpenEntry)";
-    if (x == 3) return "E1041002:not enough handle resource.(mfCiOpenEntry)";
-    if (x == 4) return "E01100308:length of '%s' is not 17 bytes.(mfci_get_adr_size)";
-    if (x == 5) return "E01100309:illegal file name format '%s'(mfci_get_adr_size)";
-    if (x == 6) return "E0092912:handl is null.";
-    if (x == 7) return "E0040302:handl is null.";
-    if (x == 8) return "E0040301:handl is null.";
-    if (x == 9) return "E01100307:handl is null.";
-    if (x == 10) return "E01100308:nsct < 0.(mfCiReqRd)";
-    if (x == 11) return "E01100309:buf is null.(mfCiReqRd)";
-    if (x == 12) return "E01100306:handl is null.";
-    if (x == 13) return "E01100305:handl is null.";
-    if (x == 14) return "E01100301:fname is null.(mfCiOpen)";
-    if (x == 15) return "E01100302:rw is illigal.(mfCiOpen)";
-    if (x == 16) return "E01100303:not enough handle resource.(mfCiOpen)";
-    return 0;
-}
-#pragma section code_type ".text"
 
-static inline void mfci_call_errfn(const char *message, void *handle) {
+
+static void mfci_call_errfn(const char *message, void *handle) {
     if (lbl_80190178 != 0) {
         lbl_80190178(lbl_8019017C, message, handle);
     }
+}
+
+/* mfCiOpenEntry as in CRI's mfci.c (MK Deception decomp, CC0; that later version also sets an init flag this build's
+ * .bss does not have). Nothing in this build calls it, so the link strips it; its messages stay in .rodata. */
+MfCiObject *mfCiOpenEntry(int entry, int mode) {
+    MfCiObject *handle;
+
+    if (entry < 0 || entry >= MFCI_MAX_HANDLES) {
+        sprintf(sMfCiErrorMessage, "E1041001:invalid entry number.(mfCiOpenEntry)");
+        mfci_call_errfn(sMfCiErrorMessage, 0);
+        return 0;
+    }
+    if (mode != 0) {
+        sprintf(sMfCiErrorMessage, "E1041002:rw is illigal.(mfCiOpenEntry)");
+        mfci_call_errfn(sMfCiErrorMessage, 0);
+        return 0;
+    }
+    handle = &sMfCiHandles[entry];
+    if (handle->used != 0) {
+        sprintf(sMfCiErrorMessage, "E1041002:not enough handle resource.(mfCiOpenEntry)");
+        mfci_call_errfn(sMfCiErrorMessage, 0);
+        return 0;
+    }
+    handle->used = 1;
+    return handle;
 }
 
 static inline int mfci_ByteToSct(int sector_length, int byte_count) {
@@ -87,7 +82,7 @@ static inline int mfci_ByteToSct(int sector_length, int byte_count) {
     return (sector_count - 1) / sector_length;
 }
 
-static inline MfCiObject *mfci_alloc(void) {
+static MfCiObject *mfci_alloc(void) {
     MfCiObject *handle = 0;
     int index;
 
@@ -100,7 +95,7 @@ static inline MfCiObject *mfci_alloc(void) {
     return handle;
 }
 
-static inline unsigned char *mfci_get_adr_size(const char *filename, int *file_size) {
+static unsigned char *mfci_get_adr_size(const char *filename, int *file_size) {
     char *end;
     unsigned long address;
 

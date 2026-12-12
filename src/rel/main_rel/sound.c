@@ -12,6 +12,31 @@
 #include "game/vec3.h"
 #include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/car_test.h"
+#include "version.h"
+#include "rel/main_rel/data/lbl_1_data_32FD0.h"
+
+/* Sound channel passed to the channel calls: GFZP01 uses channel 1 where the other releases use 2 or 3. */
+#if VERSION == VERSION_PAL
+#define SOUND_CH(usa) 1
+#else
+#define SOUND_CH(usa) (usa)
+#endif
+
+/* Player slots the reset code walks (lbl_1_bss_6F248 and the channel setup): GFZP01 has two, the other releases four. */
+#if VERSION == VERSION_PAL
+#define SOUND_SLOTS 2
+#else
+#define SOUND_SLOTS 4
+#endif
+
+/* Source line passed to the allocator and its error reports: the Japanese release differs. */
+#if VERSION == VERSION_JPN
+#define SOUND_LINE(usa, jpn, pal) (jpn)
+#elif VERSION == VERSION_PAL
+#define SOUND_LINE(usa, jpn, pal) (pal)
+#else
+#define SOUND_LINE(usa, jpn, pal) (usa)
+#endif
 
 
 
@@ -283,6 +308,13 @@ extern u32 fn_80023638(void);
 extern void fn_1_A04C4(void);
 extern void fn_1_446C(void);
 extern u32 fn_80067DE4(void);
+#if VERSION == VERSION_PAL
+extern void fn_800678E4(s32 *a, s32 *b);
+extern void fn_800686C4(void *tbl, void *bin, u32 n);
+extern void fn_80067EC0(u32 n);
+extern s32 lbl_1_data_345E8[16];
+extern s32 lbl_1_data_34628[16];
+#endif
 extern u32 ARFree(u32 *arg0);
 extern void fn_8004BF0C(ADXTHandle *arg0, s32 arg1);
 extern void ADXT_Stop(ADXTHandle *handle);
@@ -309,9 +341,6 @@ extern s32 DVDClose();
 extern s32 fn_800658B4(s32 arg0, u32 arg1);
 extern u32 fn_80006354(void *arg0, u32 arg1, u32 arg2, u32 arg3);
 extern u32 fn_80066C14(void *, u32);
-extern char lbl_1_data_33E9C[];
-extern char lbl_1_data_33EB8[];
-extern char lbl_1_data_33ED4[];
 extern s32 fn_1_F2F34(void);
 extern u8 lbl_1_rodata_437C[48];
 extern s8 lbl_1_rodata_43AC[8];
@@ -402,13 +431,1167 @@ typedef struct {
 
 
 /* fzgx:begin fn_1_9FE74 */
+#if VERSION == VERSION_PAL
+/* GFZP01 only: link-play state and event names, the first objects of the TU's .data. */
+#pragma explicit_zero_data on
+__declspec(section ".data") const char *lbl_1_data_2D260[45] = {
+    "NON",
+    "MASTER RECV",
+    "MASTER SEND",
+    "SLAVE SEND",
+    "SLAVE RECV",
+    "INIT",
+    "TEST",
+    "TESTEND",
+    "SETUP",
+    "SETUP_DONE",
+    "SETUP_COUNTER",
+    "SETUP_CNT_DONE",
+    "UNLINK",
+    "COIN",
+    "ENTRY_WAIT",
+    "CHALLENGER",
+    "CHALLENGER_OK",
+    "ENTRY",
+    "ENTRY_OK",
+    "SINGLECHECK",
+    "SINGLECHECK_OK",
+    "COURSE",
+    "COURSE_OK",
+    "COURSE_DATA",
+    "COURSE_DATA_OK",
+    "MACHINE",
+    "MACHINE_OK",
+    "CONFIG",
+    "CONFIG_OK",
+    "COUNTERADJUST",
+    "LINKWAIT",
+    "LINKWAITOK",
+    "LINKSEL",
+    "LINKDELIVERYSTART",
+    "LINKDELIVERY",
+    "LINKDELIVERYOK",
+    "LINKSELOK",
+    "COURSEVIEW",
+    "COURSEVIEW_OK",
+    "LINKREQ",
+    "LINKSTANDBY",
+    "LINKOK",
+    "LINK",
+    "PAUSE",
+    "ERROR",
+};
+__declspec(section ".data") const char *lbl_1_data_2D35C[8] = {
+    "OVERTAKE",
+    "JUMP",
+    "ENEMYHIT",
+    "WALLHIT",
+    "SIDEBYSIDE",
+    "START",
+    "GOAL",
+    "LAP",
+};
+#pragma explicit_zero_data reset
+#endif
+char lbl_1_data_2CD30[24] = "/snd/adx_bgm/adv_ac.adx";
+
+#pragma explicit_zero_data on
+__declspec(section ".data") const char *lbl_1_data_2D7B8[0x61] = {
+    lbl_1_data_2CD30,
+    "/snd/adx_bgm/adv_gc.adx",
+    "/snd/adx_bgm/bblue.adx",
+    "/snd/adx_bgm/cardcheck.adx",
+    "/snd/adx_bgm/casino.adx",
+    "/snd/adx_bgm/casino_b.adx",
+    "/snd/adx_bgm/course_view.adx",
+    "/snd/adx_bgm/course_view_ac.adx",
+    "/snd/adx_bgm/customize.adx",
+    "/snd/adx_bgm/elev.adx",
+    "/snd/adx_bgm/elev_b.adx",
+    "/snd/adx_bgm/fire.adx",
+    "/snd/adx_bgm/fire_b.adx",
+    "/snd/adx_bgm/forest.adx",
+    "/snd/adx_bgm/forest_b.adx",
+    "/snd/adx_bgm/garage.adx",
+    "/snd/adx_bgm/goal.adx",
+    "/snd/adx_bgm/hyosho_ac.adx",
+    "/snd/adx_bgm/interview.adx",
+    "/snd/adx_bgm/interview_out.adx",
+    "/snd/adx_bgm/lightning.adx",
+    "/snd/adx_bgm/lightning_b.adx",
+    "/snd/adx_bgm/meteor.adx",
+    "/snd/adx_bgm/meteor_b.adx",
+    "/snd/adx_bgm/missionclear.adx",
+    "/snd/adx_bgm/mutecity.adx",
+    "/snd/adx_bgm/mutecity_b.adx",
+    "/snd/adx_bgm/ocean.adx",
+    "/snd/adx_bgm/ocean_b.adx",
+    "/snd/adx_bgm/openflag.adx",
+    "/snd/adx_bgm/over.adx",
+    "/snd/adx_bgm/point.adx",
+    "/snd/adx_bgm/profile.adx",
+    "/snd/adx_bgm/ptown.adx",
+    "/snd/adx_bgm/ptown_b.adx",
+    "/snd/adx_bgm/rainbow.adx",
+    "/snd/adx_bgm/rainbow_b.adx",
+    "/snd/adx_bgm/redcanyon.adx",
+    "/snd/adx_bgm/replay.adx",
+    "/snd/adx_bgm/retire.adx",
+    "/snd/adx_bgm/roll.adx",
+    "/snd/adx_bgm/sand.adx",
+    "/snd/adx_bgm/sand_b.adx",
+    "/snd/adx_bgm/secret_bb.adx",
+    "/snd/adx_bgm/secret_mc.adx",
+    "/snd/adx_bgm/selector.adx",
+    "/snd/adx_bgm/selector_yobi.adx",
+    "/snd/adx_bgm/story7.adx",
+    "/snd/adx_bgm/story9.adx",
+    "/snd/adx_bgm/storyend.adx",
+    "/snd/adx_bgm/tower.adx",
+    "/snd/adx_bgm/tower_b.adx",
+    "/snd/adx_bgm/tutorial.adx",
+    "/snd/adx_bgm/winingrun.adx",
+    "/snd/adx_bgm/yobi1.adx",
+    "/snd/adx_bgm/yobi2.adx",
+    "/snd/char_bgm/antonio_t.adx",
+    "/snd/char_bgm/arbingordon_t.adx",
+    "/snd/char_bgm/arrowm_t.adx",
+    "/snd/char_bgm/arrows_t.adx",
+    "/snd/char_bgm/baba_t.adx",
+    "/snd/char_bgm/beastman_t.adx",
+    "/snd/char_bgm/billy_t.adx",
+    "/snd/char_bgm/biorex_t.adx",
+    "/snd/char_bgm/blackshadow_t.adx",
+    "/snd/char_bgm/bloodfalcon_t.adx",
+    "/snd/char_bgm/captainfalcon_t.adx",
+    "/snd/char_bgm/clash_t.adx",
+    "/snd/char_bgm/daigoroh_t.adx",
+    "/snd/char_bgm/daisangen_t.adx",
+    "/snd/char_bgm/deathbone_t.adx",
+    "/snd/char_bgm/digiboy_t.adx",
+    "/snd/char_bgm/don_t.adx",
+    "/snd/char_bgm/draq_t.adx",
+    "/snd/char_bgm/ead_t.adx",
+    "/snd/char_bgm/gazelle_t.adx",
+    "/snd/char_bgm/gommer_t.adx",
+    "/snd/char_bgm/jacklevin_t.adx",
+    "/snd/char_bgm/jamesmcloud_t.adx",
+    "/snd/char_bgm/jodysummer_t.adx",
+    "/snd/char_bgm/kate_t.adx",
+    "/snd/char_bgm/leon_t.adx",
+    "/snd/char_bgm/lily_t.adx",
+    "/snd/char_bgm/michaelchain_t.adx",
+    "/snd/char_bgm/octman_t.adx",
+    "/snd/char_bgm/pico_t.adx",
+    "/snd/char_bgm/pj_t.adx",
+    "/snd/char_bgm/prisia_t.adx",
+    "/snd/char_bgm/qqq_t.adx",
+    "/snd/char_bgm/rogerbuster_t.adx",
+    "/snd/char_bgm/samuraigoroh_t.adx",
+    "/snd/char_bgm/sharock_t.adx",
+    "/snd/char_bgm/silverneelsen_t.adx",
+    "/snd/char_bgm/spade_t.adx",
+    "/snd/char_bgm/stewart_t.adx",
+    "/snd/char_bgm/tanaka_t.adx",
+    "/snd/char_bgm/zoda_t.adx"
+};
+#pragma explicit_zero_data reset
+
+#pragma explicit_zero_data on
+__declspec(section ".data") s16 lbl_1_data_2D93C[0x62] = {
+    -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -75, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -40, -80, -80, -80, -80, -65, -65, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -84, -80, 0, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, -80, 0
+};
+#pragma explicit_zero_data reset
+
+#pragma explicit_zero_data on
+__declspec(section ".data") Data_lbl_1_data_32FD0 lbl_1_data_32FD0 = {
+    (u8 *)"snd/ahx/arrow_1.ahx",
+    (u8 *)"snd/ahx/arrow_10.ahx",
+    (u8 *)"snd/ahx/arrow_11.ahx",
+    (u8 *)"snd/ahx/arrow_12.ahx",
+    (u8 *)"snd/ahx/arrow_13.ahx",
+    (u8 *)"snd/ahx/arrow_14.ahx",
+    (u8 *)"snd/ahx/arrow_15.ahx",
+    (u8 *)"snd/ahx/arrow_16.ahx",
+    (u8 *)"snd/ahx/arrow_2.ahx",
+    (u8 *)"snd/ahx/arrow_3.ahx",
+    (u8 *)"snd/ahx/arrow_4.ahx",
+    (u8 *)"snd/ahx/arrow_5.ahx",
+    (u8 *)"snd/ahx/arrow_6.ahx",
+    (u8 *)"snd/ahx/arrow_7.ahx",
+    (u8 *)"snd/ahx/arrow_8.ahx",
+    (u8 *)"snd/ahx/arrow_9.ahx",
+    (u8 *)"snd/ahx/baba_1.ahx",
+    (u8 *)"snd/ahx/baba_10.ahx",
+    (u8 *)"snd/ahx/baba_11.ahx",
+    (u8 *)"snd/ahx/baba_12.ahx",
+    (u8 *)"snd/ahx/baba_13.ahx",
+    (u8 *)"snd/ahx/baba_14.ahx",
+    (u8 *)"snd/ahx/baba_15.ahx",
+    (u8 *)"snd/ahx/baba_16.ahx",
+    (u8 *)"snd/ahx/baba_2.ahx",
+    (u8 *)"snd/ahx/baba_3.ahx",
+    (u8 *)"snd/ahx/baba_4.ahx",
+    (u8 *)"snd/ahx/baba_5.ahx",
+    (u8 *)"snd/ahx/baba_6.ahx",
+    (u8 *)"snd/ahx/baba_7.ahx",
+    (u8 *)"snd/ahx/baba_8.ahx",
+    (u8 *)"snd/ahx/baba_9.ahx",
+    (u8 *)"snd/ahx/beastman_1.ahx",
+    (u8 *)"snd/ahx/beastman_10.ahx",
+    (u8 *)"snd/ahx/beastman_11.ahx",
+    (u8 *)"snd/ahx/beastman_12.ahx",
+    (u8 *)"snd/ahx/beastman_13.ahx",
+    (u8 *)"snd/ahx/beastman_14.ahx",
+    (u8 *)"snd/ahx/beastman_15.ahx",
+    (u8 *)"snd/ahx/beastman_16.ahx",
+    (u8 *)"snd/ahx/beastman_2.ahx",
+    (u8 *)"snd/ahx/beastman_3.ahx",
+    (u8 *)"snd/ahx/beastman_4.ahx",
+    (u8 *)"snd/ahx/beastman_5.ahx",
+    (u8 *)"snd/ahx/beastman_6.ahx",
+    (u8 *)"snd/ahx/beastman_7.ahx",
+    (u8 *)"snd/ahx/beastman_8.ahx",
+    (u8 *)"snd/ahx/beastman_9.ahx",
+    (u8 *)"snd/ahx/billy_1.ahx",
+    (u8 *)"snd/ahx/billy_10.ahx",
+    (u8 *)"snd/ahx/billy_11.ahx",
+    (u8 *)"snd/ahx/billy_12.ahx",
+    (u8 *)"snd/ahx/billy_13.ahx",
+    (u8 *)"snd/ahx/billy_14.ahx",
+    (u8 *)"snd/ahx/billy_15.ahx",
+    (u8 *)"snd/ahx/billy_16.ahx",
+    (u8 *)"snd/ahx/billy_2.ahx",
+    (u8 *)"snd/ahx/billy_3.ahx",
+    (u8 *)"snd/ahx/billy_4.ahx",
+    (u8 *)"snd/ahx/billy_5.ahx",
+    (u8 *)"snd/ahx/billy_6.ahx",
+    (u8 *)"snd/ahx/billy_7.ahx",
+    (u8 *)"snd/ahx/billy_8.ahx",
+    (u8 *)"snd/ahx/billy_9.ahx",
+    (u8 *)"snd/ahx/blood_1.ahx",
+    (u8 *)"snd/ahx/blood_10.ahx",
+    (u8 *)"snd/ahx/blood_11.ahx",
+    (u8 *)"snd/ahx/blood_12.ahx",
+    (u8 *)"snd/ahx/blood_13.ahx",
+    (u8 *)"snd/ahx/blood_14.ahx",
+    (u8 *)"snd/ahx/blood_15.ahx",
+    (u8 *)"snd/ahx/blood_16.ahx",
+    (u8 *)"snd/ahx/blood_2.ahx",
+    (u8 *)"snd/ahx/blood_3.ahx",
+    (u8 *)"snd/ahx/blood_4.ahx",
+    (u8 *)"snd/ahx/blood_5.ahx",
+    (u8 *)"snd/ahx/blood_6.ahx",
+    (u8 *)"snd/ahx/blood_7.ahx",
+    (u8 *)"snd/ahx/blood_8.ahx",
+    (u8 *)"snd/ahx/blood_9.ahx",
+    (u8 *)"snd/ahx/boss_1.ahx",
+    (u8 *)"snd/ahx/boss_10.ahx",
+    (u8 *)"snd/ahx/boss_11.ahx",
+    (u8 *)"snd/ahx/boss_12.ahx",
+    (u8 *)"snd/ahx/boss_13.ahx",
+    (u8 *)"snd/ahx/boss_14.ahx",
+    (u8 *)"snd/ahx/boss_15.ahx",
+    (u8 *)"snd/ahx/boss_16.ahx",
+    (u8 *)"snd/ahx/boss_2.ahx",
+    (u8 *)"snd/ahx/boss_3.ahx",
+    (u8 *)"snd/ahx/boss_4.ahx",
+    (u8 *)"snd/ahx/boss_5.ahx",
+    (u8 *)"snd/ahx/boss_6.ahx",
+    (u8 *)"snd/ahx/boss_7.ahx",
+    (u8 *)"snd/ahx/boss_8.ahx",
+    (u8 *)"snd/ahx/boss_9.ahx",
+    (u8 *)"snd/ahx/clash_1.ahx",
+    (u8 *)"snd/ahx/clash_10.ahx",
+    (u8 *)"snd/ahx/clash_11.ahx",
+    (u8 *)"snd/ahx/clash_12.ahx",
+    (u8 *)"snd/ahx/clash_13.ahx",
+    (u8 *)"snd/ahx/clash_14.ahx",
+    (u8 *)"snd/ahx/clash_15.ahx",
+    (u8 *)"snd/ahx/clash_16.ahx",
+    (u8 *)"snd/ahx/clash_2.ahx",
+    (u8 *)"snd/ahx/clash_3.ahx",
+    (u8 *)"snd/ahx/clash_4.ahx",
+    (u8 *)"snd/ahx/clash_5.ahx",
+    (u8 *)"snd/ahx/clash_6.ahx",
+    (u8 *)"snd/ahx/clash_7.ahx",
+    (u8 *)"snd/ahx/clash_8.ahx",
+    (u8 *)"snd/ahx/clash_9.ahx",
+    (u8 *)"snd/ahx/daigoroh_1.ahx",
+    (u8 *)"snd/ahx/daigoroh_10.ahx",
+    (u8 *)"snd/ahx/daigoroh_11.ahx",
+    (u8 *)"snd/ahx/daigoroh_12.ahx",
+    (u8 *)"snd/ahx/daigoroh_13.ahx",
+    (u8 *)"snd/ahx/daigoroh_14.ahx",
+    (u8 *)"snd/ahx/daigoroh_15.ahx",
+    (u8 *)"snd/ahx/daigoroh_16.ahx",
+    (u8 *)"snd/ahx/daigoroh_2.ahx",
+    (u8 *)"snd/ahx/daigoroh_3.ahx",
+    (u8 *)"snd/ahx/daigoroh_4.ahx",
+    (u8 *)"snd/ahx/daigoroh_5.ahx",
+    (u8 *)"snd/ahx/daigoroh_6.ahx",
+    (u8 *)"snd/ahx/daigoroh_7.ahx",
+    (u8 *)"snd/ahx/daigoroh_8.ahx",
+    (u8 *)"snd/ahx/daigoroh_9.ahx",
+    (u8 *)"snd/ahx/daisangen_1.ahx",
+    (u8 *)"snd/ahx/daisangen_10.ahx",
+    (u8 *)"snd/ahx/daisangen_11.ahx",
+    (u8 *)"snd/ahx/daisangen_12.ahx",
+    (u8 *)"snd/ahx/daisangen_13.ahx",
+    (u8 *)"snd/ahx/daisangen_14.ahx",
+    (u8 *)"snd/ahx/daisangen_15.ahx",
+    (u8 *)"snd/ahx/daisangen_16.ahx",
+    (u8 *)"snd/ahx/daisangen_2.ahx",
+    (u8 *)"snd/ahx/daisangen_3.ahx",
+    (u8 *)"snd/ahx/daisangen_4.ahx",
+    (u8 *)"snd/ahx/daisangen_5.ahx",
+    (u8 *)"snd/ahx/daisangen_6.ahx",
+    (u8 *)"snd/ahx/daisangen_7.ahx",
+    (u8 *)"snd/ahx/daisangen_8.ahx",
+    (u8 *)"snd/ahx/daisangen_9.ahx",
+    (u8 *)"snd/ahx/digiboy_1.ahx",
+    (u8 *)"snd/ahx/digiboy_10.ahx",
+    (u8 *)"snd/ahx/digiboy_11.ahx",
+    (u8 *)"snd/ahx/digiboy_12.ahx",
+    (u8 *)"snd/ahx/digiboy_13.ahx",
+    (u8 *)"snd/ahx/digiboy_14.ahx",
+    (u8 *)"snd/ahx/digiboy_15.ahx",
+    (u8 *)"snd/ahx/digiboy_16.ahx",
+    (u8 *)"snd/ahx/digiboy_2.ahx",
+    (u8 *)"snd/ahx/digiboy_3.ahx",
+    (u8 *)"snd/ahx/digiboy_4.ahx",
+    (u8 *)"snd/ahx/digiboy_5.ahx",
+    (u8 *)"snd/ahx/digiboy_6.ahx",
+    (u8 *)"snd/ahx/digiboy_7.ahx",
+    (u8 *)"snd/ahx/digiboy_8.ahx",
+    (u8 *)"snd/ahx/digiboy_9.ahx",
+    (u8 *)"snd/ahx/don_1.ahx",
+    (u8 *)"snd/ahx/don_10.ahx",
+    (u8 *)"snd/ahx/don_11.ahx",
+    (u8 *)"snd/ahx/don_12.ahx",
+    (u8 *)"snd/ahx/don_13.ahx",
+    (u8 *)"snd/ahx/don_14.ahx",
+    (u8 *)"snd/ahx/don_15.ahx",
+    (u8 *)"snd/ahx/don_16.ahx",
+    (u8 *)"snd/ahx/don_2.ahx",
+    (u8 *)"snd/ahx/don_3.ahx",
+    (u8 *)"snd/ahx/don_4.ahx",
+    (u8 *)"snd/ahx/don_5.ahx",
+    (u8 *)"snd/ahx/don_6.ahx",
+    (u8 *)"snd/ahx/don_7.ahx",
+    (u8 *)"snd/ahx/don_8.ahx",
+    (u8 *)"snd/ahx/don_9.ahx",
+    (u8 *)"snd/ahx/draq_1.ahx",
+    (u8 *)"snd/ahx/draq_10.ahx",
+    (u8 *)"snd/ahx/draq_11.ahx",
+    (u8 *)"snd/ahx/draq_12.ahx",
+    (u8 *)"snd/ahx/draq_13.ahx",
+    (u8 *)"snd/ahx/draq_14.ahx",
+    (u8 *)"snd/ahx/draq_15.ahx",
+    (u8 *)"snd/ahx/draq_16.ahx",
+    (u8 *)"snd/ahx/draq_2.ahx",
+    (u8 *)"snd/ahx/draq_3.ahx",
+    (u8 *)"snd/ahx/draq_4.ahx",
+    (u8 *)"snd/ahx/draq_5.ahx",
+    (u8 *)"snd/ahx/draq_6.ahx",
+    (u8 *)"snd/ahx/draq_7.ahx",
+    (u8 *)"snd/ahx/draq_8.ahx",
+    (u8 *)"snd/ahx/draq_9.ahx",
+    (u8 *)"snd/ahx/ead_1.ahx",
+    (u8 *)"snd/ahx/ead_10.ahx",
+    (u8 *)"snd/ahx/ead_11.ahx",
+    (u8 *)"snd/ahx/ead_12.ahx",
+    (u8 *)"snd/ahx/ead_13.ahx",
+    (u8 *)"snd/ahx/ead_14.ahx",
+    (u8 *)"snd/ahx/ead_15.ahx",
+    (u8 *)"snd/ahx/ead_16.ahx",
+    (u8 *)"snd/ahx/ead_2.ahx",
+    (u8 *)"snd/ahx/ead_3.ahx",
+    (u8 *)"snd/ahx/ead_4.ahx",
+    (u8 *)"snd/ahx/ead_5.ahx",
+    (u8 *)"snd/ahx/ead_6.ahx",
+    (u8 *)"snd/ahx/ead_7.ahx",
+    (u8 *)"snd/ahx/ead_8.ahx",
+    (u8 *)"snd/ahx/ead_9.ahx",
+    (u8 *)"snd/ahx/falcon_1.ahx",
+    (u8 *)"snd/ahx/falcon_10.ahx",
+    (u8 *)"snd/ahx/falcon_11.ahx",
+    (u8 *)"snd/ahx/falcon_12.ahx",
+    (u8 *)"snd/ahx/falcon_13.ahx",
+    (u8 *)"snd/ahx/falcon_14.ahx",
+    (u8 *)"snd/ahx/falcon_15.ahx",
+    (u8 *)"snd/ahx/falcon_16.ahx",
+    (u8 *)"snd/ahx/falcon_2.ahx",
+    (u8 *)"snd/ahx/falcon_3.ahx",
+    (u8 *)"snd/ahx/falcon_4.ahx",
+    (u8 *)"snd/ahx/falcon_5.ahx",
+    (u8 *)"snd/ahx/falcon_6.ahx",
+    (u8 *)"snd/ahx/falcon_7.ahx",
+    (u8 *)"snd/ahx/falcon_8.ahx",
+    (u8 *)"snd/ahx/falcon_9.ahx",
+    (u8 *)"snd/ahx/gazelle_1.ahx",
+    (u8 *)"snd/ahx/gazelle_10.ahx",
+    (u8 *)"snd/ahx/gazelle_11.ahx",
+    (u8 *)"snd/ahx/gazelle_12.ahx",
+    (u8 *)"snd/ahx/gazelle_13.ahx",
+    (u8 *)"snd/ahx/gazelle_14.ahx",
+    (u8 *)"snd/ahx/gazelle_15.ahx",
+    (u8 *)"snd/ahx/gazelle_16.ahx",
+    (u8 *)"snd/ahx/gazelle_2.ahx",
+    (u8 *)"snd/ahx/gazelle_3.ahx",
+    (u8 *)"snd/ahx/gazelle_4.ahx",
+    (u8 *)"snd/ahx/gazelle_5.ahx",
+    (u8 *)"snd/ahx/gazelle_6.ahx",
+    (u8 *)"snd/ahx/gazelle_7.ahx",
+    (u8 *)"snd/ahx/gazelle_8.ahx",
+    (u8 *)"snd/ahx/gazelle_9.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_1.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_10.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_11.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_12.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_13.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_14.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_15.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_16.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_2.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_3.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_4.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_5.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_6.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_7.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_8.ahx",
+    (u8 *)"snd/ahx/gomar_shioh_9.ahx",
+    (u8 *)"snd/ahx/gordon_1.ahx",
+    (u8 *)"snd/ahx/gordon_10.ahx",
+    (u8 *)"snd/ahx/gordon_11.ahx",
+    (u8 *)"snd/ahx/gordon_12.ahx",
+    (u8 *)"snd/ahx/gordon_13.ahx",
+    (u8 *)"snd/ahx/gordon_14.ahx",
+    (u8 *)"snd/ahx/gordon_15.ahx",
+    (u8 *)"snd/ahx/gordon_16.ahx",
+    (u8 *)"snd/ahx/gordon_2.ahx",
+    (u8 *)"snd/ahx/gordon_3.ahx",
+    (u8 *)"snd/ahx/gordon_4.ahx",
+    (u8 *)"snd/ahx/gordon_5.ahx",
+    (u8 *)"snd/ahx/gordon_6.ahx",
+    (u8 *)"snd/ahx/gordon_7.ahx",
+    (u8 *)"snd/ahx/gordon_8.ahx",
+    (u8 *)"snd/ahx/gordon_9.ahx",
+    (u8 *)"snd/ahx/goroh_1.ahx",
+    (u8 *)"snd/ahx/goroh_10.ahx",
+    (u8 *)"snd/ahx/goroh_11.ahx",
+    (u8 *)"snd/ahx/goroh_12.ahx",
+    (u8 *)"snd/ahx/goroh_13.ahx",
+    (u8 *)"snd/ahx/goroh_14.ahx",
+    (u8 *)"snd/ahx/goroh_15.ahx",
+    (u8 *)"snd/ahx/goroh_16.ahx",
+    (u8 *)"snd/ahx/goroh_2.ahx",
+    (u8 *)"snd/ahx/goroh_3.ahx",
+    (u8 *)"snd/ahx/goroh_4.ahx",
+    (u8 *)"snd/ahx/goroh_5.ahx",
+    (u8 *)"snd/ahx/goroh_6.ahx",
+    (u8 *)"snd/ahx/goroh_7.ahx",
+    (u8 *)"snd/ahx/goroh_8.ahx",
+    (u8 *)"snd/ahx/goroh_9.ahx",
+    (u8 *)"snd/ahx/guster_1.ahx",
+    (u8 *)"snd/ahx/guster_10.ahx",
+    (u8 *)"snd/ahx/guster_11.ahx",
+    (u8 *)"snd/ahx/guster_12.ahx",
+    (u8 *)"snd/ahx/guster_13.ahx",
+    (u8 *)"snd/ahx/guster_14.ahx",
+    (u8 *)"snd/ahx/guster_15.ahx",
+    (u8 *)"snd/ahx/guster_16.ahx",
+    (u8 *)"snd/ahx/guster_2.ahx",
+    (u8 *)"snd/ahx/guster_3.ahx",
+    (u8 *)"snd/ahx/guster_4.ahx",
+    (u8 *)"snd/ahx/guster_5.ahx",
+    (u8 *)"snd/ahx/guster_6.ahx",
+    (u8 *)"snd/ahx/guster_7.ahx",
+    (u8 *)"snd/ahx/guster_8.ahx",
+    (u8 *)"snd/ahx/guster_9.ahx",
+    (u8 *)"snd/ahx/int_02.ahx",
+    (u8 *)"snd/ahx/int_03.ahx",
+    (u8 *)"snd/ahx/int_04.ahx",
+    (u8 *)"snd/ahx/int_04_fear.ahx",
+    (u8 *)"snd/ahx/int_05_fear.ahx",
+    (u8 *)"snd/ahx/int_14.ahx",
+    (u8 *)"snd/ahx/int_15.ahx",
+    (u8 *)"snd/ahx/int_16.ahx",
+    (u8 *)"snd/ahx/int_18.ahx",
+    (u8 *)"snd/ahx/int_20.ahx",
+    (u8 *)"snd/ahx/int_21.ahx",
+    (u8 *)"snd/ahx/int_23.ahx",
+    (u8 *)"snd/ahx/int_24.ahx",
+    (u8 *)"snd/ahx/int_27.ahx",
+    (u8 *)"snd/ahx/int_28.ahx",
+    (u8 *)"snd/ahx/int_31.ahx",
+    (u8 *)"snd/ahx/int_32.ahx",
+    (u8 *)"snd/ahx/int_33.ahx",
+    (u8 *)"snd/ahx/int_34.ahx",
+    (u8 *)"snd/ahx/int_35.ahx",
+    (u8 *)"snd/ahx/int_36.ahx",
+    (u8 *)"snd/ahx/int_37.ahx",
+    (u8 *)"snd/ahx/int_50.ahx",
+    (u8 *)"snd/ahx/int_51.ahx",
+    (u8 *)"snd/ahx/int_52.ahx",
+    (u8 *)"snd/ahx/int_arrow_11.ahx",
+    (u8 *)"snd/ahx/int_arrow_12.ahx",
+    (u8 *)"snd/ahx/int_arrow_13.ahx",
+    (u8 *)"snd/ahx/int_arrow_14.ahx",
+    (u8 *)"snd/ahx/int_arrow_15.ahx",
+    (u8 *)"snd/ahx/int_arrow_16.ahx",
+    (u8 *)"snd/ahx/int_baba_11.ahx",
+    (u8 *)"snd/ahx/int_baba_12.ahx",
+    (u8 *)"snd/ahx/int_baba_13.ahx",
+    (u8 *)"snd/ahx/int_baba_14.ahx",
+    (u8 *)"snd/ahx/int_baba_15.ahx",
+    (u8 *)"snd/ahx/int_baba_16.ahx",
+    (u8 *)"snd/ahx/int_beastman_11.ahx",
+    (u8 *)"snd/ahx/int_beastman_12.ahx",
+    (u8 *)"snd/ahx/int_beastman_13.ahx",
+    (u8 *)"snd/ahx/int_beastman_14.ahx",
+    (u8 *)"snd/ahx/int_beastman_15.ahx",
+    (u8 *)"snd/ahx/int_beastman_16.ahx",
+    (u8 *)"snd/ahx/int_billy_11.ahx",
+    (u8 *)"snd/ahx/int_billy_12.ahx",
+    (u8 *)"snd/ahx/int_billy_13.ahx",
+    (u8 *)"snd/ahx/int_billy_14.ahx",
+    (u8 *)"snd/ahx/int_billy_15.ahx",
+    (u8 *)"snd/ahx/int_billy_16.ahx",
+    (u8 *)"snd/ahx/int_blood_11.ahx",
+    (u8 *)"snd/ahx/int_blood_12.ahx",
+    (u8 *)"snd/ahx/int_blood_13.ahx",
+    (u8 *)"snd/ahx/int_blood_14.ahx",
+    (u8 *)"snd/ahx/int_blood_15.ahx",
+    (u8 *)"snd/ahx/int_blood_16.ahx",
+    (u8 *)"snd/ahx/int_boss_11.ahx",
+    (u8 *)"snd/ahx/int_boss_12.ahx",
+    (u8 *)"snd/ahx/int_boss_13.ahx",
+    (u8 *)"snd/ahx/int_boss_14.ahx",
+    (u8 *)"snd/ahx/int_boss_15.ahx",
+    (u8 *)"snd/ahx/int_boss_16.ahx",
+    (u8 *)"snd/ahx/int_clash_11.ahx",
+    (u8 *)"snd/ahx/int_clash_12.ahx",
+    (u8 *)"snd/ahx/int_clash_13.ahx",
+    (u8 *)"snd/ahx/int_clash_14.ahx",
+    (u8 *)"snd/ahx/int_clash_15.ahx",
+    (u8 *)"snd/ahx/int_clash_16.ahx",
+    (u8 *)"snd/ahx/int_com2_1.ahx",
+    (u8 *)"snd/ahx/int_com2_10.ahx",
+    (u8 *)"snd/ahx/int_com2_2.ahx",
+    (u8 *)"snd/ahx/int_com2_3.ahx",
+    (u8 *)"snd/ahx/int_com2_4.ahx",
+    (u8 *)"snd/ahx/int_com2_5.ahx",
+    (u8 *)"snd/ahx/int_com2_6.ahx",
+    (u8 *)"snd/ahx/int_com2_7.ahx",
+    (u8 *)"snd/ahx/int_com2_8.ahx",
+    (u8 *)"snd/ahx/int_com2_9.ahx",
+    (u8 *)"snd/ahx/int_com_1.ahx",
+    (u8 *)"snd/ahx/int_com_10.ahx",
+    (u8 *)"snd/ahx/int_com_2.ahx",
+    (u8 *)"snd/ahx/int_com_3.ahx",
+    (u8 *)"snd/ahx/int_com_4.ahx",
+    (u8 *)"snd/ahx/int_com_5.ahx",
+    (u8 *)"snd/ahx/int_com_6.ahx",
+    (u8 *)"snd/ahx/int_com_7.ahx",
+    (u8 *)"snd/ahx/int_com_8.ahx",
+    (u8 *)"snd/ahx/int_com_9.ahx",
+    (u8 *)"snd/ahx/int_dai_11.ahx",
+    (u8 *)"snd/ahx/int_dai_12.ahx",
+    (u8 *)"snd/ahx/int_dai_13.ahx",
+    (u8 *)"snd/ahx/int_dai_14.ahx",
+    (u8 *)"snd/ahx/int_dai_15.ahx",
+    (u8 *)"snd/ahx/int_dai_16.ahx",
+    (u8 *)"snd/ahx/int_daigoroh_11.ahx",
+    (u8 *)"snd/ahx/int_daigoroh_12.ahx",
+    (u8 *)"snd/ahx/int_daigoroh_13.ahx",
+    (u8 *)"snd/ahx/int_daigoroh_14.ahx",
+    (u8 *)"snd/ahx/int_daigoroh_15.ahx",
+    (u8 *)"snd/ahx/int_daigoroh_16.ahx",
+    (u8 *)"snd/ahx/int_digiboy_11.ahx",
+    (u8 *)"snd/ahx/int_digiboy_12.ahx",
+    (u8 *)"snd/ahx/int_digiboy_13.ahx",
+    (u8 *)"snd/ahx/int_digiboy_14.ahx",
+    (u8 *)"snd/ahx/int_digiboy_15.ahx",
+    (u8 *)"snd/ahx/int_digiboy_16.ahx",
+    (u8 *)"snd/ahx/int_don_11.ahx",
+    (u8 *)"snd/ahx/int_don_12.ahx",
+    (u8 *)"snd/ahx/int_don_13.ahx",
+    (u8 *)"snd/ahx/int_don_14.ahx",
+    (u8 *)"snd/ahx/int_don_15.ahx",
+    (u8 *)"snd/ahx/int_don_16.ahx",
+    (u8 *)"snd/ahx/int_draq_11.ahx",
+    (u8 *)"snd/ahx/int_draq_12.ahx",
+    (u8 *)"snd/ahx/int_draq_13.ahx",
+    (u8 *)"snd/ahx/int_draq_14.ahx",
+    (u8 *)"snd/ahx/int_draq_15.ahx",
+    (u8 *)"snd/ahx/int_draq_16.ahx",
+    (u8 *)"snd/ahx/int_ead_11.ahx",
+    (u8 *)"snd/ahx/int_ead_12.ahx",
+    (u8 *)"snd/ahx/int_ead_13.ahx",
+    (u8 *)"snd/ahx/int_ead_14.ahx",
+    (u8 *)"snd/ahx/int_ead_15.ahx",
+    (u8 *)"snd/ahx/int_ead_16.ahx",
+    (u8 *)"snd/ahx/int_falcon_11.ahx",
+    (u8 *)"snd/ahx/int_falcon_12.ahx",
+    (u8 *)"snd/ahx/int_falcon_13.ahx",
+    (u8 *)"snd/ahx/int_falcon_14.ahx",
+    (u8 *)"snd/ahx/int_falcon_15.ahx",
+    (u8 *)"snd/ahx/int_falcon_16.ahx",
+    (u8 *)"snd/ahx/int_gazelle_11.ahx",
+    (u8 *)"snd/ahx/int_gazelle_12.ahx",
+    (u8 *)"snd/ahx/int_gazelle_13.ahx",
+    (u8 *)"snd/ahx/int_gazelle_14.ahx",
+    (u8 *)"snd/ahx/int_gazelle_15.ahx",
+    (u8 *)"snd/ahx/int_gazelle_16.ahx",
+    (u8 *)"snd/ahx/int_gordon_11.ahx",
+    (u8 *)"snd/ahx/int_gordon_12.ahx",
+    (u8 *)"snd/ahx/int_gordon_13.ahx",
+    (u8 *)"snd/ahx/int_gordon_14.ahx",
+    (u8 *)"snd/ahx/int_gordon_15.ahx",
+    (u8 *)"snd/ahx/int_gordon_16.ahx",
+    (u8 *)"snd/ahx/int_goroh_11.ahx",
+    (u8 *)"snd/ahx/int_goroh_12.ahx",
+    (u8 *)"snd/ahx/int_goroh_13.ahx",
+    (u8 *)"snd/ahx/int_goroh_14.ahx",
+    (u8 *)"snd/ahx/int_goroh_15.ahx",
+    (u8 *)"snd/ahx/int_goroh_16.ahx",
+    (u8 *)"snd/ahx/int_guster_11.ahx",
+    (u8 *)"snd/ahx/int_guster_12.ahx",
+    (u8 *)"snd/ahx/int_guster_13.ahx",
+    (u8 *)"snd/ahx/int_guster_14.ahx",
+    (u8 *)"snd/ahx/int_guster_15.ahx",
+    (u8 *)"snd/ahx/int_guster_16.ahx",
+    (u8 *)"snd/ahx/int_jack_11.ahx",
+    (u8 *)"snd/ahx/int_jack_12.ahx",
+    (u8 *)"snd/ahx/int_jack_13.ahx",
+    (u8 *)"snd/ahx/int_jack_14.ahx",
+    (u8 *)"snd/ahx/int_jack_15.ahx",
+    (u8 *)"snd/ahx/int_jack_16.ahx",
+    (u8 *)"snd/ahx/int_james_11.ahx",
+    (u8 *)"snd/ahx/int_james_12.ahx",
+    (u8 *)"snd/ahx/int_james_13.ahx",
+    (u8 *)"snd/ahx/int_james_14.ahx",
+    (u8 *)"snd/ahx/int_james_15.ahx",
+    (u8 *)"snd/ahx/int_james_16.ahx",
+    (u8 *)"snd/ahx/int_jody_11.ahx",
+    (u8 *)"snd/ahx/int_jody_12.ahx",
+    (u8 *)"snd/ahx/int_jody_13.ahx",
+    (u8 *)"snd/ahx/int_jody_14.ahx",
+    (u8 *)"snd/ahx/int_jody_15.ahx",
+    (u8 *)"snd/ahx/int_jody_16.ahx",
+    (u8 *)"snd/ahx/int_kate_11.ahx",
+    (u8 *)"snd/ahx/int_kate_12.ahx",
+    (u8 *)"snd/ahx/int_kate_13.ahx",
+    (u8 *)"snd/ahx/int_kate_14.ahx",
+    (u8 *)"snd/ahx/int_kate_15.ahx",
+    (u8 *)"snd/ahx/int_kate_16.ahx",
+    (u8 *)"snd/ahx/int_leon_11.ahx",
+    (u8 *)"snd/ahx/int_leon_12.ahx",
+    (u8 *)"snd/ahx/int_leon_13.ahx",
+    (u8 *)"snd/ahx/int_leon_14.ahx",
+    (u8 *)"snd/ahx/int_leon_15.ahx",
+    (u8 *)"snd/ahx/int_leon_16.ahx",
+    (u8 *)"snd/ahx/int_lily_11.ahx",
+    (u8 *)"snd/ahx/int_lily_12.ahx",
+    (u8 *)"snd/ahx/int_lily_13.ahx",
+    (u8 *)"snd/ahx/int_lily_14.ahx",
+    (u8 *)"snd/ahx/int_lily_15.ahx",
+    (u8 *)"snd/ahx/int_lily_16.ahx",
+    (u8 *)"snd/ahx/int_michael_11.ahx",
+    (u8 *)"snd/ahx/int_michael_12.ahx",
+    (u8 *)"snd/ahx/int_michael_13.ahx",
+    (u8 *)"snd/ahx/int_michael_14.ahx",
+    (u8 *)"snd/ahx/int_michael_15.ahx",
+    (u8 *)"snd/ahx/int_michael_16.ahx",
+    (u8 *)"snd/ahx/int_mrs_11.ahx",
+    (u8 *)"snd/ahx/int_mrs_12.ahx",
+    (u8 *)"snd/ahx/int_mrs_13.ahx",
+    (u8 *)"snd/ahx/int_mrs_14.ahx",
+    (u8 *)"snd/ahx/int_mrs_15.ahx",
+    (u8 *)"snd/ahx/int_mrs_16.ahx",
+    (u8 *)"snd/ahx/int_neelsen_11.ahx",
+    (u8 *)"snd/ahx/int_neelsen_12.ahx",
+    (u8 *)"snd/ahx/int_neelsen_13.ahx",
+    (u8 *)"snd/ahx/int_neelsen_14.ahx",
+    (u8 *)"snd/ahx/int_neelsen_15.ahx",
+    (u8 *)"snd/ahx/int_neelsen_16.ahx",
+    (u8 *)"snd/ahx/int_octman_11.ahx",
+    (u8 *)"snd/ahx/int_octman_12.ahx",
+    (u8 *)"snd/ahx/int_octman_13.ahx",
+    (u8 *)"snd/ahx/int_octman_14.ahx",
+    (u8 *)"snd/ahx/int_octman_15.ahx",
+    (u8 *)"snd/ahx/int_octman_16.ahx",
+    (u8 *)"snd/ahx/int_pico_11.ahx",
+    (u8 *)"snd/ahx/int_pico_12.ahx",
+    (u8 *)"snd/ahx/int_pico_13.ahx",
+    (u8 *)"snd/ahx/int_pico_14.ahx",
+    (u8 *)"snd/ahx/int_pico_15.ahx",
+    (u8 *)"snd/ahx/int_pico_16.ahx",
+    (u8 *)"snd/ahx/int_pj_11.ahx",
+    (u8 *)"snd/ahx/int_pj_12.ahx",
+    (u8 *)"snd/ahx/int_pj_13.ahx",
+    (u8 *)"snd/ahx/int_pj_14.ahx",
+    (u8 *)"snd/ahx/int_pj_15.ahx",
+    (u8 *)"snd/ahx/int_pj_16.ahx",
+    (u8 *)"snd/ahx/int_prisia_11.ahx",
+    (u8 *)"snd/ahx/int_prisia_12.ahx",
+    (u8 *)"snd/ahx/int_prisia_13.ahx",
+    (u8 *)"snd/ahx/int_prisia_14.ahx",
+    (u8 *)"snd/ahx/int_prisia_15.ahx",
+    (u8 *)"snd/ahx/int_prisia_16.ahx",
+    (u8 *)"snd/ahx/int_qqq_11.ahx",
+    (u8 *)"snd/ahx/int_qqq_12.ahx",
+    (u8 *)"snd/ahx/int_qqq_13.ahx",
+    (u8 *)"snd/ahx/int_qqq_14.ahx",
+    (u8 *)"snd/ahx/int_qqq_15.ahx",
+    (u8 *)"snd/ahx/int_qqq_16.ahx",
+    (u8 *)"snd/ahx/int_rex_11.ahx",
+    (u8 *)"snd/ahx/int_rex_12.ahx",
+    (u8 *)"snd/ahx/int_rex_13.ahx",
+    (u8 *)"snd/ahx/int_rex_14.ahx",
+    (u8 *)"snd/ahx/int_rex_15.ahx",
+    (u8 *)"snd/ahx/int_rex_16.ahx",
+    (u8 *)"snd/ahx/int_roger_11.ahx",
+    (u8 *)"snd/ahx/int_roger_12.ahx",
+    (u8 *)"snd/ahx/int_roger_13.ahx",
+    (u8 *)"snd/ahx/int_roger_14.ahx",
+    (u8 *)"snd/ahx/int_roger_15.ahx",
+    (u8 *)"snd/ahx/int_roger_16.ahx",
+    (u8 *)"snd/ahx/int_shadow_11.ahx",
+    (u8 *)"snd/ahx/int_shadow_12.ahx",
+    (u8 *)"snd/ahx/int_shadow_13.ahx",
+    (u8 *)"snd/ahx/int_shadow_14.ahx",
+    (u8 *)"snd/ahx/int_shadow_15.ahx",
+    (u8 *)"snd/ahx/int_shadow_16.ahx",
+    (u8 *)"snd/ahx/int_sherlock_11.ahx",
+    (u8 *)"snd/ahx/int_sherlock_12.ahx",
+    (u8 *)"snd/ahx/int_sherlock_13.ahx",
+    (u8 *)"snd/ahx/int_sherlock_14.ahx",
+    (u8 *)"snd/ahx/int_sherlock_15.ahx",
+    (u8 *)"snd/ahx/int_sherlock_16.ahx",
+    (u8 *)"snd/ahx/int_shio_11.ahx",
+    (u8 *)"snd/ahx/int_shio_12.ahx",
+    (u8 *)"snd/ahx/int_shio_13.ahx",
+    (u8 *)"snd/ahx/int_shio_14.ahx",
+    (u8 *)"snd/ahx/int_shio_15.ahx",
+    (u8 *)"snd/ahx/int_shio_16.ahx",
+    (u8 *)"snd/ahx/int_spade_11.ahx",
+    (u8 *)"snd/ahx/int_spade_12.ahx",
+    (u8 *)"snd/ahx/int_spade_13.ahx",
+    (u8 *)"snd/ahx/int_spade_14.ahx",
+    (u8 *)"snd/ahx/int_spade_15.ahx",
+    (u8 *)"snd/ahx/int_spade_16.ahx",
+    (u8 *)"snd/ahx/int_stewart_11.ahx",
+    (u8 *)"snd/ahx/int_stewart_12.ahx",
+    (u8 *)"snd/ahx/int_stewart_13.ahx",
+    (u8 *)"snd/ahx/int_stewart_14.ahx",
+    (u8 *)"snd/ahx/int_stewart_15.ahx",
+    (u8 *)"snd/ahx/int_stewart_16.ahx",
+    (u8 *)"snd/ahx/int_tanaka_11.ahx",
+    (u8 *)"snd/ahx/int_tanaka_12.ahx",
+    (u8 *)"snd/ahx/int_tanaka_13.ahx",
+    (u8 *)"snd/ahx/int_tanaka_14.ahx",
+    (u8 *)"snd/ahx/int_tanaka_15.ahx",
+    (u8 *)"snd/ahx/int_tanaka_16.ahx",
+    (u8 *)"snd/ahx/int_zoda_11.ahx",
+    (u8 *)"snd/ahx/int_zoda_12.ahx",
+    (u8 *)"snd/ahx/int_zoda_13.ahx",
+    (u8 *)"snd/ahx/int_zoda_14.ahx",
+    (u8 *)"snd/ahx/int_zoda_15.ahx",
+    (u8 *)"snd/ahx/int_zoda_16.ahx",
+    (u8 *)"snd/ahx/jack_1.ahx",
+    (u8 *)"snd/ahx/jack_10.ahx",
+    (u8 *)"snd/ahx/jack_11.ahx",
+    (u8 *)"snd/ahx/jack_12.ahx",
+    (u8 *)"snd/ahx/jack_13.ahx",
+    (u8 *)"snd/ahx/jack_14.ahx",
+    (u8 *)"snd/ahx/jack_15.ahx",
+    (u8 *)"snd/ahx/jack_16.ahx",
+    (u8 *)"snd/ahx/jack_2.ahx",
+    (u8 *)"snd/ahx/jack_3.ahx",
+    (u8 *)"snd/ahx/jack_4.ahx",
+    (u8 *)"snd/ahx/jack_5.ahx",
+    (u8 *)"snd/ahx/jack_6.ahx",
+    (u8 *)"snd/ahx/jack_7.ahx",
+    (u8 *)"snd/ahx/jack_8.ahx",
+    (u8 *)"snd/ahx/jack_9.ahx",
+    (u8 *)"snd/ahx/james_1.ahx",
+    (u8 *)"snd/ahx/james_10.ahx",
+    (u8 *)"snd/ahx/james_11.ahx",
+    (u8 *)"snd/ahx/james_12.ahx",
+    (u8 *)"snd/ahx/james_13.ahx",
+    (u8 *)"snd/ahx/james_14.ahx",
+    (u8 *)"snd/ahx/james_15.ahx",
+    (u8 *)"snd/ahx/james_16.ahx",
+    (u8 *)"snd/ahx/james_2.ahx",
+    (u8 *)"snd/ahx/james_3.ahx",
+    (u8 *)"snd/ahx/james_4.ahx",
+    (u8 *)"snd/ahx/james_5.ahx",
+    (u8 *)"snd/ahx/james_6.ahx",
+    (u8 *)"snd/ahx/james_7.ahx",
+    (u8 *)"snd/ahx/james_8.ahx",
+    (u8 *)"snd/ahx/james_9.ahx",
+    (u8 *)"snd/ahx/jody_1.ahx",
+    (u8 *)"snd/ahx/jody_10.ahx",
+    (u8 *)"snd/ahx/jody_11.ahx",
+    (u8 *)"snd/ahx/jody_12.ahx",
+    (u8 *)"snd/ahx/jody_13.ahx",
+    (u8 *)"snd/ahx/jody_14.ahx",
+    (u8 *)"snd/ahx/jody_15.ahx",
+    (u8 *)"snd/ahx/jody_16.ahx",
+    (u8 *)"snd/ahx/jody_2.ahx",
+    (u8 *)"snd/ahx/jody_3.ahx",
+    (u8 *)"snd/ahx/jody_4.ahx",
+    (u8 *)"snd/ahx/jody_5.ahx",
+    (u8 *)"snd/ahx/jody_6.ahx",
+    (u8 *)"snd/ahx/jody_7.ahx",
+    (u8 *)"snd/ahx/jody_8.ahx",
+    (u8 *)"snd/ahx/jody_9.ahx",
+    (u8 *)"snd/ahx/kate_1.ahx",
+    (u8 *)"snd/ahx/kate_10.ahx",
+    (u8 *)"snd/ahx/kate_11.ahx",
+    (u8 *)"snd/ahx/kate_12.ahx",
+    (u8 *)"snd/ahx/kate_13.ahx",
+    (u8 *)"snd/ahx/kate_14.ahx",
+    (u8 *)"snd/ahx/kate_15.ahx",
+    (u8 *)"snd/ahx/kate_16.ahx",
+    (u8 *)"snd/ahx/kate_2.ahx",
+    (u8 *)"snd/ahx/kate_3.ahx",
+    (u8 *)"snd/ahx/kate_4.ahx",
+    (u8 *)"snd/ahx/kate_5.ahx",
+    (u8 *)"snd/ahx/kate_6.ahx",
+    (u8 *)"snd/ahx/kate_7.ahx",
+    (u8 *)"snd/ahx/kate_8.ahx",
+    (u8 *)"snd/ahx/kate_9.ahx",
+    (u8 *)"snd/ahx/leon_1.ahx",
+    (u8 *)"snd/ahx/leon_10.ahx",
+    (u8 *)"snd/ahx/leon_11.ahx",
+    (u8 *)"snd/ahx/leon_12.ahx",
+    (u8 *)"snd/ahx/leon_13.ahx",
+    (u8 *)"snd/ahx/leon_14.ahx",
+    (u8 *)"snd/ahx/leon_15.ahx",
+    (u8 *)"snd/ahx/leon_16.ahx",
+    (u8 *)"snd/ahx/leon_2.ahx",
+    (u8 *)"snd/ahx/leon_3.ahx",
+    (u8 *)"snd/ahx/leon_4.ahx",
+    (u8 *)"snd/ahx/leon_5.ahx",
+    (u8 *)"snd/ahx/leon_6.ahx",
+    (u8 *)"snd/ahx/leon_7.ahx",
+    (u8 *)"snd/ahx/leon_8.ahx",
+    (u8 *)"snd/ahx/leon_9.ahx",
+    (u8 *)"snd/ahx/lily_1.ahx",
+    (u8 *)"snd/ahx/lily_10.ahx",
+    (u8 *)"snd/ahx/lily_11.ahx",
+    (u8 *)"snd/ahx/lily_12.ahx",
+    (u8 *)"snd/ahx/lily_13.ahx",
+    (u8 *)"snd/ahx/lily_14.ahx",
+    (u8 *)"snd/ahx/lily_15.ahx",
+    (u8 *)"snd/ahx/lily_16.ahx",
+    (u8 *)"snd/ahx/lily_2.ahx",
+    (u8 *)"snd/ahx/lily_3.ahx",
+    (u8 *)"snd/ahx/lily_4.ahx",
+    (u8 *)"snd/ahx/lily_5.ahx",
+    (u8 *)"snd/ahx/lily_6.ahx",
+    (u8 *)"snd/ahx/lily_7.ahx",
+    (u8 *)"snd/ahx/lily_8.ahx",
+    (u8 *)"snd/ahx/lily_9.ahx",
+    (u8 *)"snd/ahx/michael_1.ahx",
+    (u8 *)"snd/ahx/michael_10.ahx",
+    (u8 *)"snd/ahx/michael_11.ahx",
+    (u8 *)"snd/ahx/michael_12.ahx",
+    (u8 *)"snd/ahx/michael_13.ahx",
+    (u8 *)"snd/ahx/michael_14.ahx",
+    (u8 *)"snd/ahx/michael_15.ahx",
+    (u8 *)"snd/ahx/michael_16.ahx",
+    (u8 *)"snd/ahx/michael_2.ahx",
+    (u8 *)"snd/ahx/michael_3.ahx",
+    (u8 *)"snd/ahx/michael_4.ahx",
+    (u8 *)"snd/ahx/michael_5.ahx",
+    (u8 *)"snd/ahx/michael_6.ahx",
+    (u8 *)"snd/ahx/michael_7.ahx",
+    (u8 *)"snd/ahx/michael_8.ahx",
+    (u8 *)"snd/ahx/michael_9.ahx",
+    (u8 *)"snd/ahx/mrs_1.ahx",
+    (u8 *)"snd/ahx/mrs_10.ahx",
+    (u8 *)"snd/ahx/mrs_11.ahx",
+    (u8 *)"snd/ahx/mrs_12.ahx",
+    (u8 *)"snd/ahx/mrs_13.ahx",
+    (u8 *)"snd/ahx/mrs_14.ahx",
+    (u8 *)"snd/ahx/mrs_15.ahx",
+    (u8 *)"snd/ahx/mrs_16.ahx",
+    (u8 *)"snd/ahx/mrs_2.ahx",
+    (u8 *)"snd/ahx/mrs_3.ahx",
+    (u8 *)"snd/ahx/mrs_4.ahx",
+    (u8 *)"snd/ahx/mrs_5.ahx",
+    (u8 *)"snd/ahx/mrs_6.ahx",
+    (u8 *)"snd/ahx/mrs_7.ahx",
+    (u8 *)"snd/ahx/mrs_8.ahx",
+    (u8 *)"snd/ahx/mrs_9.ahx",
+    (u8 *)"snd/ahx/neelsen_1.ahx",
+    (u8 *)"snd/ahx/neelsen_10.ahx",
+    (u8 *)"snd/ahx/neelsen_11.ahx",
+    (u8 *)"snd/ahx/neelsen_12.ahx",
+    (u8 *)"snd/ahx/neelsen_13.ahx",
+    (u8 *)"snd/ahx/neelsen_14.ahx",
+    (u8 *)"snd/ahx/neelsen_15.ahx",
+    (u8 *)"snd/ahx/neelsen_16.ahx",
+    (u8 *)"snd/ahx/neelsen_2.ahx",
+    (u8 *)"snd/ahx/neelsen_3.ahx",
+    (u8 *)"snd/ahx/neelsen_4.ahx",
+    (u8 *)"snd/ahx/neelsen_5.ahx",
+    (u8 *)"snd/ahx/neelsen_6.ahx",
+    (u8 *)"snd/ahx/neelsen_7.ahx",
+    (u8 *)"snd/ahx/neelsen_8.ahx",
+    (u8 *)"snd/ahx/neelsen_9.ahx",
+    (u8 *)"snd/ahx/octman_1.ahx",
+    (u8 *)"snd/ahx/octman_10.ahx",
+    (u8 *)"snd/ahx/octman_11.ahx",
+    (u8 *)"snd/ahx/octman_12.ahx",
+    (u8 *)"snd/ahx/octman_13.ahx",
+    (u8 *)"snd/ahx/octman_14.ahx",
+    (u8 *)"snd/ahx/octman_15.ahx",
+    (u8 *)"snd/ahx/octman_16.ahx",
+    (u8 *)"snd/ahx/octman_2.ahx",
+    (u8 *)"snd/ahx/octman_3.ahx",
+    (u8 *)"snd/ahx/octman_4.ahx",
+    (u8 *)"snd/ahx/octman_5.ahx",
+    (u8 *)"snd/ahx/octman_6.ahx",
+    (u8 *)"snd/ahx/octman_7.ahx",
+    (u8 *)"snd/ahx/octman_8.ahx",
+    (u8 *)"snd/ahx/octman_9.ahx",
+    (u8 *)"snd/ahx/pico_1.ahx",
+    (u8 *)"snd/ahx/pico_10.ahx",
+    (u8 *)"snd/ahx/pico_11.ahx",
+    (u8 *)"snd/ahx/pico_12.ahx",
+    (u8 *)"snd/ahx/pico_13.ahx",
+    (u8 *)"snd/ahx/pico_14.ahx",
+    (u8 *)"snd/ahx/pico_15.ahx",
+    (u8 *)"snd/ahx/pico_16.ahx",
+    (u8 *)"snd/ahx/pico_2.ahx",
+    (u8 *)"snd/ahx/pico_3.ahx",
+    (u8 *)"snd/ahx/pico_4.ahx",
+    (u8 *)"snd/ahx/pico_5.ahx",
+    (u8 *)"snd/ahx/pico_6.ahx",
+    (u8 *)"snd/ahx/pico_7.ahx",
+    (u8 *)"snd/ahx/pico_8.ahx",
+    (u8 *)"snd/ahx/pico_9.ahx",
+    (u8 *)"snd/ahx/pj_1.ahx",
+    (u8 *)"snd/ahx/pj_10.ahx",
+    (u8 *)"snd/ahx/pj_11.ahx",
+    (u8 *)"snd/ahx/pj_12.ahx",
+    (u8 *)"snd/ahx/pj_13.ahx",
+    (u8 *)"snd/ahx/pj_14.ahx",
+    (u8 *)"snd/ahx/pj_15.ahx",
+    (u8 *)"snd/ahx/pj_16.ahx",
+    (u8 *)"snd/ahx/pj_2.ahx",
+    (u8 *)"snd/ahx/pj_3.ahx",
+    (u8 *)"snd/ahx/pj_4.ahx",
+    (u8 *)"snd/ahx/pj_5.ahx",
+    (u8 *)"snd/ahx/pj_6.ahx",
+    (u8 *)"snd/ahx/pj_7.ahx",
+    (u8 *)"snd/ahx/pj_8.ahx",
+    (u8 *)"snd/ahx/pj_9.ahx",
+    (u8 *)"snd/ahx/prisia_1.ahx",
+    (u8 *)"snd/ahx/prisia_10.ahx",
+    (u8 *)"snd/ahx/prisia_11.ahx",
+    (u8 *)"snd/ahx/prisia_12.ahx",
+    (u8 *)"snd/ahx/prisia_13.ahx",
+    (u8 *)"snd/ahx/prisia_14.ahx",
+    (u8 *)"snd/ahx/prisia_15.ahx",
+    (u8 *)"snd/ahx/prisia_16.ahx",
+    (u8 *)"snd/ahx/prisia_2.ahx",
+    (u8 *)"snd/ahx/prisia_3.ahx",
+    (u8 *)"snd/ahx/prisia_4.ahx",
+    (u8 *)"snd/ahx/prisia_5.ahx",
+    (u8 *)"snd/ahx/prisia_6.ahx",
+    (u8 *)"snd/ahx/prisia_7.ahx",
+    (u8 *)"snd/ahx/prisia_8.ahx",
+    (u8 *)"snd/ahx/prisia_9.ahx",
+    (u8 *)"snd/ahx/qqq_1.ahx",
+    (u8 *)"snd/ahx/qqq_10.ahx",
+    (u8 *)"snd/ahx/qqq_11.ahx",
+    (u8 *)"snd/ahx/qqq_12.ahx",
+    (u8 *)"snd/ahx/qqq_13.ahx",
+    (u8 *)"snd/ahx/qqq_14.ahx",
+    (u8 *)"snd/ahx/qqq_15.ahx",
+    (u8 *)"snd/ahx/qqq_16.ahx",
+    (u8 *)"snd/ahx/qqq_2.ahx",
+    (u8 *)"snd/ahx/qqq_3.ahx",
+    (u8 *)"snd/ahx/qqq_4.ahx",
+    (u8 *)"snd/ahx/qqq_5.ahx",
+    (u8 *)"snd/ahx/qqq_6.ahx",
+    (u8 *)"snd/ahx/qqq_7.ahx",
+    (u8 *)"snd/ahx/qqq_8.ahx",
+    (u8 *)"snd/ahx/qqq_9.ahx",
+    (u8 *)"snd/ahx/rex_1.ahx",
+    (u8 *)"snd/ahx/rex_10.ahx",
+    (u8 *)"snd/ahx/rex_11.ahx",
+    (u8 *)"snd/ahx/rex_12.ahx",
+    (u8 *)"snd/ahx/rex_13.ahx",
+    (u8 *)"snd/ahx/rex_14.ahx",
+    (u8 *)"snd/ahx/rex_15.ahx",
+    (u8 *)"snd/ahx/rex_16.ahx",
+    (u8 *)"snd/ahx/rex_2.ahx",
+    (u8 *)"snd/ahx/rex_3.ahx",
+    (u8 *)"snd/ahx/rex_4.ahx",
+    (u8 *)"snd/ahx/rex_5.ahx",
+    (u8 *)"snd/ahx/rex_6.ahx",
+    (u8 *)"snd/ahx/rex_7.ahx",
+    (u8 *)"snd/ahx/rex_8.ahx",
+    (u8 *)"snd/ahx/rex_9.ahx",
+    (u8 *)"snd/ahx/roger_1.ahx",
+    (u8 *)"snd/ahx/roger_10.ahx",
+    (u8 *)"snd/ahx/roger_11.ahx",
+    (u8 *)"snd/ahx/roger_12.ahx",
+    (u8 *)"snd/ahx/roger_13.ahx",
+    (u8 *)"snd/ahx/roger_14.ahx",
+    (u8 *)"snd/ahx/roger_15.ahx",
+    (u8 *)"snd/ahx/roger_16.ahx",
+    (u8 *)"snd/ahx/roger_2.ahx",
+    (u8 *)"snd/ahx/roger_3.ahx",
+    (u8 *)"snd/ahx/roger_4.ahx",
+    (u8 *)"snd/ahx/roger_5.ahx",
+    (u8 *)"snd/ahx/roger_6.ahx",
+    (u8 *)"snd/ahx/roger_7.ahx",
+    (u8 *)"snd/ahx/roger_8.ahx",
+    (u8 *)"snd/ahx/roger_9.ahx",
+    (u8 *)"snd/ahx/shadow_1.ahx",
+    (u8 *)"snd/ahx/shadow_10.ahx",
+    (u8 *)"snd/ahx/shadow_11.ahx",
+    (u8 *)"snd/ahx/shadow_12.ahx",
+    (u8 *)"snd/ahx/shadow_13.ahx",
+    (u8 *)"snd/ahx/shadow_14.ahx",
+    (u8 *)"snd/ahx/shadow_15.ahx",
+    (u8 *)"snd/ahx/shadow_16.ahx",
+    (u8 *)"snd/ahx/shadow_2.ahx",
+    (u8 *)"snd/ahx/shadow_3.ahx",
+    (u8 *)"snd/ahx/shadow_4.ahx",
+    (u8 *)"snd/ahx/shadow_5.ahx",
+    (u8 *)"snd/ahx/shadow_6.ahx",
+    (u8 *)"snd/ahx/shadow_7.ahx",
+    (u8 *)"snd/ahx/shadow_8.ahx",
+    (u8 *)"snd/ahx/shadow_9.ahx",
+    (u8 *)"snd/ahx/sherlock_1.ahx",
+    (u8 *)"snd/ahx/sherlock_10.ahx",
+    (u8 *)"snd/ahx/sherlock_11.ahx",
+    (u8 *)"snd/ahx/sherlock_12.ahx",
+    (u8 *)"snd/ahx/sherlock_13.ahx",
+    (u8 *)"snd/ahx/sherlock_14.ahx",
+    (u8 *)"snd/ahx/sherlock_15.ahx",
+    (u8 *)"snd/ahx/sherlock_16.ahx",
+    (u8 *)"snd/ahx/sherlock_2.ahx",
+    (u8 *)"snd/ahx/sherlock_3.ahx",
+    (u8 *)"snd/ahx/sherlock_4.ahx",
+    (u8 *)"snd/ahx/sherlock_5.ahx",
+    (u8 *)"snd/ahx/sherlock_6.ahx",
+    (u8 *)"snd/ahx/sherlock_7.ahx",
+    (u8 *)"snd/ahx/sherlock_8.ahx",
+    (u8 *)"snd/ahx/sherlock_9.ahx",
+    (u8 *)"snd/ahx/spade_1.ahx",
+    (u8 *)"snd/ahx/spade_10.ahx",
+    (u8 *)"snd/ahx/spade_11.ahx",
+    (u8 *)"snd/ahx/spade_12.ahx",
+    (u8 *)"snd/ahx/spade_13.ahx",
+    (u8 *)"snd/ahx/spade_14.ahx",
+    (u8 *)"snd/ahx/spade_15.ahx",
+    (u8 *)"snd/ahx/spade_16.ahx",
+    (u8 *)"snd/ahx/spade_2.ahx",
+    (u8 *)"snd/ahx/spade_3.ahx",
+    (u8 *)"snd/ahx/spade_4.ahx",
+    (u8 *)"snd/ahx/spade_5.ahx",
+    (u8 *)"snd/ahx/spade_6.ahx",
+    (u8 *)"snd/ahx/spade_7.ahx",
+    (u8 *)"snd/ahx/spade_8.ahx",
+    (u8 *)"snd/ahx/spade_9.ahx",
+    (u8 *)"snd/ahx/stewart_1.ahx",
+    (u8 *)"snd/ahx/stewart_10.ahx",
+    (u8 *)"snd/ahx/stewart_11.ahx",
+    (u8 *)"snd/ahx/stewart_12.ahx",
+    (u8 *)"snd/ahx/stewart_13.ahx",
+    (u8 *)"snd/ahx/stewart_14.ahx",
+    (u8 *)"snd/ahx/stewart_15.ahx",
+    (u8 *)"snd/ahx/stewart_16.ahx",
+    (u8 *)"snd/ahx/stewart_2.ahx",
+    (u8 *)"snd/ahx/stewart_3.ahx",
+    (u8 *)"snd/ahx/stewart_4.ahx",
+    (u8 *)"snd/ahx/stewart_5.ahx",
+    (u8 *)"snd/ahx/stewart_6.ahx",
+    (u8 *)"snd/ahx/stewart_7.ahx",
+    (u8 *)"snd/ahx/stewart_8.ahx",
+    (u8 *)"snd/ahx/stewart_9.ahx",
+    (u8 *)"snd/ahx/tanaka_1.ahx",
+    (u8 *)"snd/ahx/tanaka_10.ahx",
+    (u8 *)"snd/ahx/tanaka_11.ahx",
+    (u8 *)"snd/ahx/tanaka_12.ahx",
+    (u8 *)"snd/ahx/tanaka_13.ahx",
+    (u8 *)"snd/ahx/tanaka_14.ahx",
+    (u8 *)"snd/ahx/tanaka_15.ahx",
+    (u8 *)"snd/ahx/tanaka_16.ahx",
+    (u8 *)"snd/ahx/tanaka_2.ahx",
+    (u8 *)"snd/ahx/tanaka_3.ahx",
+    (u8 *)"snd/ahx/tanaka_4.ahx",
+    (u8 *)"snd/ahx/tanaka_5.ahx",
+    (u8 *)"snd/ahx/tanaka_6.ahx",
+    (u8 *)"snd/ahx/tanaka_7.ahx",
+    (u8 *)"snd/ahx/tanaka_8.ahx",
+    (u8 *)"snd/ahx/tanaka_9.ahx",
+    (u8 *)"snd/ahx/zoda_1.ahx",
+    (u8 *)"snd/ahx/zoda_10.ahx",
+    (u8 *)"snd/ahx/zoda_11.ahx",
+    (u8 *)"snd/ahx/zoda_12.ahx",
+    (u8 *)"snd/ahx/zoda_13.ahx",
+    (u8 *)"snd/ahx/zoda_14.ahx",
+    (u8 *)"snd/ahx/zoda_15.ahx",
+    (u8 *)"snd/ahx/zoda_16.ahx",
+    (u8 *)"snd/ahx/zoda_2.ahx",
+    (u8 *)"snd/ahx/zoda_3.ahx",
+    (u8 *)"snd/ahx/zoda_4.ahx",
+    (u8 *)"snd/ahx/zoda_5.ahx",
+    (u8 *)"snd/ahx/zoda_6.ahx",
+    (u8 *)"snd/ahx/zoda_7.ahx",
+    (u8 *)"snd/ahx/zoda_8.ahx",
+    (u8 *)"snd/ahx/zoda_9.ahx"
+};
+#pragma explicit_zero_data reset
+
+char lbl_1_data_33E9C[25] = "/snd/normal_se/PACK0.bin";
+
+char lbl_1_data_33EB8[25] = "/snd/normal_se/PACK1.bin";
+
+char lbl_1_data_33ED4[25] = "/snd/normal_se/PACK2.bin";
+char lbl_1_data_33EF0[25] = "/snd/normal_se/PACK3.bin";
+Obj_1_data_33F0C lbl_1_data_33F0C = {
+    (u32)lbl_1_data_33E9C,
+    (u32)lbl_1_data_33EB8,
+    (u32)lbl_1_data_33ED4,
+    (u32)lbl_1_data_33EF0
+};
+#if VERSION == VERSION_PAL
+/* GFZP01 only: one table-file path per language pack and two 0x40-byte settings blocks. */
+char lbl_1_data_34568[25] = "/snd/normal_se/PACK0.tbl";
+char lbl_1_data_34584[25] = "/snd/normal_se/PACK1.tbl";
+char lbl_1_data_345A0[25] = "/snd/normal_se/PACK2.tbl";
+char lbl_1_data_345BC[25] = "/snd/normal_se/PACK3.tbl";
+Obj_1_data_33F0C lbl_1_data_345D8 = {
+    (u32)lbl_1_data_34568,
+    (u32)lbl_1_data_34584,
+    (u32)lbl_1_data_345A0,
+    (u32)lbl_1_data_345BC
+};
+s32 lbl_1_data_345E8[16] = {0x10000, 0x10000};
+s32 lbl_1_data_34628[16] = {0x7A140, 0x635F00};
+#endif
+char lbl_1_data_33F1C[8] = "sound.c";
 /* sound.c .bss 6EA98..6F520 in retail order */
 u32 lbl_1_bss_6EA98 = 0;
 u32 lbl_1_bss_6EA9C = 0;
 /* volatile: the wait loop's start tick and flag; the flag is cleared by the fn_1_9FF58 callback (fn_1_A04C4 registers it) */
 volatile OSTick lbl_1_bss_6EAA0 = 0;
 volatile u8 lbl_1_bss_6EAA4 = 0; /* fzgx-allow: S2 cleared by the fn_1_9FF58 callback */
-u8 lbl_1_bss_6EAA5 = 0;
+#if VERSION != VERSION_JPN
+u8 lbl_1_bss_6EAA5 = 0; /* sound-disable flag; the Japanese release has none */
+#endif
 s8 lbl_1_bss_6EAA6 = 0;
 u32 lbl_1_bss_6EAA8[2];
 u8 lbl_1_bss_6EAB0;
@@ -465,7 +1648,7 @@ u32 fn_1_9FE74(void *arg) {
 
     fn_1_44A4();
     lbl_1_bss_6EA9C = (u32)fn_80008E84();
-    result = ((u32)fn_1_45D0(lbl_801A6410, arg, lbl_1_data_33F1C, 0x94));
+    result = ((u32)fn_1_45D0(lbl_801A6410, arg, lbl_1_data_33F1C, SOUND_LINE(0x94, 0x92, 185)));
     fn_80008E84(lbl_1_bss_6EA9C);
     return result;
 }
@@ -476,7 +1659,7 @@ u32 fn_1_9FE74(void *arg) {
 void fn_1_9FEE8(void *arg) {
     fn_1_44A4();
     lbl_1_bss_6EA9C = (u32)fn_80008E84();
-    fn_1_46B4((u32)lbl_801A6410, (u32)(void *)(arg), (const char *)(void *)(lbl_1_data_33F1C), 0x9c);
+    fn_1_46B4((u32)lbl_801A6410, (u32)(void *)(arg), (const char *)(void *)(lbl_1_data_33F1C), SOUND_LINE(0x9c, 0x9a, 193));
     fn_80008E84(lbl_1_bss_6EA9C);
 }
 /* fzgx:end fn_1_9FEE8 */
@@ -488,9 +1671,11 @@ void fn_1_9FF50(void) {
 /* fzgx:end fn_1_9FF50 */
 
 /* fzgx:begin fn_1_9FF54 */
-// fn_1_9FF54: empty in retail (single blr).
+// fn_1_9FF54: empty in retail (single blr). GFZP01 has no such function.
+#if VERSION != VERSION_PAL
 void fn_1_9FF54(void) {
 }
+#endif
 /* fzgx:end fn_1_9FF54 */
 
 /* fzgx:begin fn_1_9FF58 */
@@ -554,7 +1739,9 @@ void fn_1_9FFD8(void) {
     u32 t23;
     
     AIInit(0);
+#if VERSION != VERSION_JPN
     lbl_1_bss_6EAA5 = 0;
+#endif
     lbl_1_bss_6EAA6 = 0;
     AXFXSetHooks((u32)fn_1_9FE74, (u32)fn_1_9FEE8);
     fn_80020778();
@@ -576,17 +1763,22 @@ void fn_1_9FFD8(void) {
     lbl_1_bss_6EAC5 = 0;
     lbl_1_bss_6EAC6 = 0;
     fn_1_4438();
-    t11 = fn_1_45D0(lbl_801A6410, 0x28000, lbl_1_data_33F1C, 0xf4);
+    t11 = fn_1_45D0(lbl_801A6410, 0x28000, lbl_1_data_33F1C, SOUND_LINE(0xf4, 0xf0, 281));
     lbl_1_bss_6EAC8 = t11;
     t12 = ARAlloc(0x6be000);
     lbl_1_bss_6EACC = t12;
     fn_80008BEC((void *)lbl_1_bss_6EAC8, 0, 0x28000);
     fn_80068BFC(1, 0x28000, 0x6be000, lbl_1_bss_6EAC8, lbl_1_bss_6EACC);
+#if VERSION == VERSION_PAL
+    fn_800678E4(lbl_1_data_345E8, lbl_1_data_34628);
+    fn_80065890((u32)fn_1_A04AC);
+#else
     fn_800658A8((u32)fn_1_A04AC);
     fn_8006589C((u32)fn_1_9FF54);
     t17 = fn_1_44A4();
     fn_80065890(t17);
-    t19 = fn_1_45D0(lbl_801A6410, 0x974a0, lbl_1_data_33F1C, 0x10b);
+#endif
+    t19 = fn_1_45D0(lbl_801A6410, 0x974a0, lbl_1_data_33F1C, SOUND_LINE(0x10b, 0x107, 305));
     lbl_1_bss_6EAD0.unk_0 = (void *)t19;
     fn_80008BEC((void *)t19, 0, 0x974a0);
     t21 = fn_8004CD70(2, ((u32)lbl_1_bss_6EAD0.unk_0 + 16), 0x4a248);
@@ -616,15 +1808,20 @@ void fn_1_A0214(void) {
     u32 i;
     u32 count;
 
-    if (lbl_1_bss_6EAA5 == 0) {
-        fn_1_A266C();
-        lbl_1_bss_6F1D8 = fn_1_3F1AC() != 0;
-        if (lbl_1_bss_6EAD0.unk_0 != NULL) {
-            fn_8004EBF4();
-            count = fn_80023638();
-            for (i = 0; i < count; i++) {
-                lbl_1_bss_6F1DC = lbl_1_bss_6EAD8[i].unk_30;
-            }
+#if VERSION == VERSION_JPN
+    fn_80022014((u32)fn_1_9FF58);
+#else
+    if (lbl_1_bss_6EAA5 != 0) {
+        return;
+    }
+#endif
+    fn_1_A266C();
+    lbl_1_bss_6F1D8 = fn_1_3F1AC() != 0;
+    if (lbl_1_bss_6EAD0.unk_0 != NULL) {
+        fn_8004EBF4();
+        count = fn_80023638();
+        for (i = 0; i < count; i++) {
+            lbl_1_bss_6F1DC = lbl_1_bss_6EAD8[i].unk_30;
         }
     }
 }
@@ -641,7 +1838,9 @@ static inline void fn_1_A02F0_wait(void) {
     while (lbl_1_bss_6EAA4 != 0) {
         if (OSGetTick() - lbl_1_bss_6EAA0 >= OS_TIMER_CLOCK / 1000 * 100) {
             lbl_1_bss_6EAA4 = 0;
+#if VERSION != VERSION_JPN
             lbl_1_bss_6EAA5 = 1;
+#endif
             fn_1_A04C4();
         }
     }
@@ -654,7 +1853,7 @@ void fn_1_A02F0(void) {
     fn_1_A02F0_wait();
     fn_80065D70(0);
     fn_1_4438();
-    fn_1_46B4((u32)lbl_801A6410, (u32)(void *)(lbl_1_bss_6EAC8), (const char *)(void *)(lbl_1_data_33F1C), 0x1BF);
+    fn_1_46B4((u32)lbl_801A6410, (u32)(void *)(lbl_1_bss_6EAC8), (const char *)(void *)(lbl_1_data_33F1C), SOUND_LINE(0x1BF, 0x1BD, 485));
     fn_1_446C();
     fn_80067DE4();
     ARFree(&lbl_1_bss_6EACC);
@@ -662,25 +1861,44 @@ void fn_1_A02F0(void) {
         return;
     }
     fn_1_4438();
-    if (lbl_1_bss_6EAD0.unk_0->unk_0 != NULL) {
-        fn_8004BF0C( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0), -999);
-        ADXT_Stop( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0));
-        if (fn_1_D357C() == 0) {
+#if VERSION == VERSION_PAL
+    if (lbl_1_bss_6EAA5 == 0)
+#endif
+    {
+        if (lbl_1_bss_6EAD0.unk_0->unk_0 != NULL) {
+            fn_8004BF0C( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0), -999);
+            ADXT_Stop( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0));
+    #if VERSION == VERSION_JPN
             fn_8004CAC8( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0));
+    #else
+            if (fn_1_D357C() == 0) {
+                fn_8004CAC8( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0));
+            }
+    #endif
         }
-    }
-    if (lbl_1_bss_6EAD0.unk_0->unk_4 != NULL) {
-        fn_8004BF0C( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4), -999);
-        ADXT_Stop( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4));
-        if (fn_1_D357C() == 0) {
+        if (lbl_1_bss_6EAD0.unk_0->unk_4 != NULL) {
+            fn_8004BF0C( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4), -999);
+            ADXT_Stop( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4));
+    #if VERSION == VERSION_JPN
             fn_8004CAC8( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4));
+    #else
+            if (fn_1_D357C() == 0) {
+                fn_8004CAC8( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4));
+            }
+    #endif
         }
     }
     lbl_1_bss_6EAD0.unk_0->unk_0 = NULL;
     lbl_1_bss_6EAD0.unk_0->unk_4 = NULL;
+#if VERSION == VERSION_PAL
+    if (lbl_1_bss_6EAA5 == 0) {
+        ADXT_Finish();
+    }
+#else
     ADXT_Finish();
+#endif
     fn_8004E4DC();
-    fn_1_46B4((u32)lbl_801A6410, (u32)(void *)(lbl_1_bss_6EAD0.unk_0), (const char *)(void *)(lbl_1_data_33F1C), 0x1DA);
+    fn_1_46B4((u32)lbl_801A6410, (u32)(void *)(lbl_1_bss_6EAD0.unk_0), (const char *)(void *)(lbl_1_data_33F1C), SOUND_LINE(0x1DA, 0x1D8, 516));
     lbl_1_bss_6EAD0.unk_0 = NULL;
     fn_1_446C();
     AXARTQuit();
@@ -716,10 +1934,14 @@ void fn_1_A04C4(void) {
     lbl_1_bss_6EAC4 = 255;
     lbl_1_bss_6EAC5 = 0;
     fn_80008BEC((void *)lbl_1_bss_6EAC8, 0, (0x30000 + -32768));
+#if VERSION == VERSION_PAL
+    fn_80065890((u32)fn_1_A04AC);
+#else
     fn_800658A8((u32)fn_1_A04AC);
     fn_8006589C((u32)fn_1_9FF54);
     fn_1_44A4();
     fn_80065890();
+#endif
     ADXT_Stop(lbl_1_bss_6EAD0.unk_0->unk_0);
     fn_8004CAC8(lbl_1_bss_6EAD0.unk_0->unk_0);
     ADXT_Stop(lbl_1_bss_6EAD0.unk_0->unk_4);
@@ -749,7 +1971,9 @@ void fn_1_A04C4(void) {
     v4 = t20;
     }
     lbl_1_bss_6EAB0 = 1;
+#if VERSION != VERSION_JPN
     lbl_1_bss_6EAA5 = 0;
+#endif
 }
 /* fzgx:end fn_1_A04C4 */
 
@@ -785,7 +2009,9 @@ static inline void fn_1_A0680_wait(void) {
     while (lbl_1_bss_6EAA4 != 0) {
         if (OSGetTick() - lbl_1_bss_6EAA0 >= OS_TIMER_CLOCK / 1000 * 100) {
             lbl_1_bss_6EAA4 = 0;
+#if VERSION != VERSION_JPN
             lbl_1_bss_6EAA5 = 1;
+#endif
             fn_1_A04C4();
         }
     }
@@ -796,9 +2022,11 @@ static inline void fn_1_A0680_wait(void) {
 void fn_1_A0680(void) {
     s32 i;
 
+#if VERSION != VERSION_JPN
     if (lbl_1_bss_6EAA5 != 0) {
         return;
     }
+#endif
     fn_1_A0680_wait();
     fn_1_A0D7C();
     fn_1_A0680_wait();
@@ -848,7 +2076,7 @@ void fn_1_A0680(void) {
     fn_1_A0680_send(7, 0xA6000000, 0);
     fn_1_A0680_send(5, 0xA6000000, 0);
     fn_1_A0680_send(4, 0xA6000000, 0);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < SOUND_SLOTS; i++) {
         lbl_1_bss_6F248[i] = 9;
     }
 }
@@ -861,7 +2089,11 @@ void fn_1_A0978(void) {
     s32 id;
     u32 flags;
 
-    if (fn_1_3F864() == 0 || lbl_1_bss_6EAA5 != 0) {
+    if (fn_1_3F864() == 0
+#if VERSION != VERSION_JPN
+        || lbl_1_bss_6EAA5 != 0
+#endif
+        ) {
         return;
     }
     fn_1_A3A1C();
@@ -915,16 +2147,20 @@ static inline void fn_1_A0AA4_wait(void) {
     while (lbl_1_bss_6EAA4 != 0) {
         if (OSGetTick() - lbl_1_bss_6EAA0 >= OS_TIMER_CLOCK / 1000 * 100) {
             lbl_1_bss_6EAA4 = 0;
+#if VERSION != VERSION_JPN
             lbl_1_bss_6EAA5 = 1;
+#endif
             fn_1_A04C4();
         }
     }
 }
 
 void fn_1_A0AA4(void) {
+#if VERSION != VERSION_JPN
     if (lbl_1_bss_6EAA5 != 0) {
         return;
     }
+#endif
     if (lbl_1_bss_6EAC6 != 0) {
         fn_1_A0AA4_send(0x10, 0xA6000000, 0);
         fn_1_A0AA4_send(0x10, 0xA5100000, 0);
@@ -938,21 +2174,28 @@ void fn_1_A0AA4(void) {
     if (lbl_1_bss_6EAD0.unk_0 == NULL) {
         return;
     }
+#if VERSION != VERSION_JPN
     if (fn_1_D357C() != 0) {
         return;
     }
+#endif
     if (lbl_1_bss_960 == 1 && lbl_1_bss_962 == 0x10) {
         return;
     }
-    if (lbl_1_bss_6EAD0.unk_0->unk_0 != NULL) {
-        fn_8004BF0C( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0), -999);
-        ADXT_Stop( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0));
-        fn_8004CAC8( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0));
-    }
-    if (lbl_1_bss_6EAD0.unk_0->unk_4 != NULL) {
-        fn_8004BF0C( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4), -999);
-        ADXT_Stop( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4));
-        fn_8004CAC8( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4));
+#if VERSION == VERSION_PAL
+    if (lbl_1_bss_6EAA5 == 0)
+#endif
+    {
+        if (lbl_1_bss_6EAD0.unk_0->unk_0 != NULL) {
+            fn_8004BF0C( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0), -999);
+            ADXT_Stop( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0));
+            fn_8004CAC8( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0));
+        }
+        if (lbl_1_bss_6EAD0.unk_0->unk_4 != NULL) {
+            fn_8004BF0C( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4), -999);
+            ADXT_Stop( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4));
+            fn_8004CAC8( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4));
+        }
     }
     lbl_1_bss_6EAD0.unk_0->unk_0 = NULL;
     lbl_1_bss_6EAD0.unk_0->unk_4 = NULL;
@@ -977,7 +2220,7 @@ void fn_1_A0C68(void) {
         fn_1_A2DF4(0x10, (void *)ADDR_A6000000, 0);
         fn_1_A2DF4(0x10, (void *)ADDR_A5100000, 0);
 
-        for (i = 1; i < 4; i++) {
+        for (i = 1; i < SOUND_SLOTS; i++) {
             fn_1_A2E24(i, ADDR_A0000300, 0);
         }
 
@@ -1004,14 +2247,62 @@ void fn_1_A0D20(void) {
 /* fzgx:end fn_1_A0D20 */
 
 /* fzgx:begin fn_1_A0D7C */
-char lbl_1_data_33EF0[25] = "/snd/normal_se/PACK3.bin";
-Obj_1_data_33F0C lbl_1_data_33F0C = {
-    (u32)lbl_1_data_33E9C,
-    (u32)lbl_1_data_33EB8,
-    (u32)lbl_1_data_33ED4,
-    (u32)lbl_1_data_33EF0
-};
-char lbl_1_data_33F1C[8] = "sound.c";
+#if VERSION == VERSION_PAL
+/* Loads one sound-effect pack (its .bin and .tbl files) for player slot `slot` and passes both buffers to fn_800686C4.
+ * The rounded .bin length is spelled out at both uses: that common subexpression, not a declared local,
+ * is what retail keeps in r27 (a CSE value is numbered below every inline local and coloured last). */
+static inline void fn_1_A0D7C_load(const char *bin_path, const char *tbl_path, u32 slot) {
+    DVDFileInfo info_bin;
+    DVDFileInfo info_tbl;
+    void *buf_bin;
+    void *buf_tbl;
+    u32 len_tbl;
+    u32 len_bin;
+
+    DVDOpen(bin_path, &info_bin);
+    DVDOpen(tbl_path, &info_tbl);
+    len_bin = info_bin.length;
+    len_tbl = (info_tbl.length + 31) & ~31;
+    buf_bin = (void *)fn_1_45D0(lbl_801A6410, (len_bin + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 815));
+    buf_tbl = (void *)fn_1_45D0(lbl_801A6410, len_tbl, lbl_1_data_33F1C, SOUND_LINE(766, 757, 816));
+    if (buf_bin && buf_tbl) {
+        fn_80006354(&info_bin, (u32)buf_bin, (len_bin + 31) & ~31, 0);
+        fn_80006354(&info_tbl, (u32)buf_tbl, len_tbl, 0);
+        DVDClose((DVDCommandBlock *)&info_bin);
+        DVDClose((DVDCommandBlock *)&info_tbl);
+        fn_800686C4(buf_tbl, buf_bin, slot);
+        fn_1_46B4((u32)lbl_801A6410, (u32)buf_bin, lbl_1_data_33F1C, SOUND_LINE(791, 782, 849));
+        fn_1_46B4((u32)lbl_801A6410, (u32)buf_tbl, lbl_1_data_33F1C, SOUND_LINE(791, 782, 850));
+    }
+    fn_80067EC0(slot);
+}
+
+void fn_1_A0D7C(void) {
+    switch (lbl_1_bss_960) {
+    case 7:
+        fn_1_A0D7C_load((const char *)lbl_1_data_33F0C.unk_0, (const char *)lbl_1_data_345D8.unk_0, 0);
+        fn_800658B4(0xA4000000, 0);
+        break;
+    case 10:
+        fn_1_A0D7C_load((const char *)lbl_1_data_33F0C.unk_0, (const char *)lbl_1_data_345D8.unk_0, 0);
+        fn_800658B4(0xA4000000, 0);
+        break;
+    case 2: case 8: case 9: case 12:
+        fn_1_A0D7C_load((const char *)lbl_1_data_33F0C.unk_4, (const char *)lbl_1_data_345D8.unk_4, 1);
+        break;
+    case 1: case 5: case 13:
+        fn_1_A0D7C_load((const char *)lbl_1_data_33F0C.unk_8, (const char *)lbl_1_data_345D8.unk_8, 1);
+        break;
+    case 4:
+        if (lbl_1_bss_962 == 61) break;
+        fn_1_A0D7C_load((const char *)lbl_1_data_33F0C.unk_C, (const char *)lbl_1_data_345D8.unk_C, 1);
+        break;
+    case 14: case 16:
+        fn_1_A0D7C_load((const char *)lbl_1_data_33F0C.unk_C, (const char *)lbl_1_data_345D8.unk_C, 1);
+        break;
+    }
+}
+#else
 void fn_1_A0D7C(void) {
     DVDFileInfo loc_134;
     DVDFileInfo loc_F8;
@@ -1035,74 +2326,75 @@ void fn_1_A0D7C(void) {
     case 7:
         DVDOpen((const char *)lbl_1_data_33F0C.unk_0, &loc_134);
         length_134 = loc_134.length;
-        buffer_134 = (void *)fn_1_45D0(lbl_801A6410, length_134 = (length_134 + 31) & ~31, lbl_1_data_33F1C, 766);
+        buffer_134 = (void *)fn_1_45D0(lbl_801A6410, length_134 = (length_134 + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_134) {
             fn_80006354(&loc_134, (u32)buffer_134, length_134, 0);
             DVDClose((DVDCommandBlock *)&loc_134);
             fn_80066C14(buffer_134, 0);
-            fn_1_46B4((u32)lbl_801A6410, (u32)buffer_134, lbl_1_data_33F1C, 791);
+            fn_1_46B4((u32)lbl_801A6410, (u32)buffer_134, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
         }
         fn_800658B4(0xA4000000, 0);
         break;
     case 10:
         DVDOpen((const char *)lbl_1_data_33F0C.unk_0, &loc_F8);
         length_F8 = loc_F8.length;
-        buffer_F8 = (void *)fn_1_45D0(lbl_801A6410, length_F8 = (length_F8 + 31) & ~31, lbl_1_data_33F1C, 766);
+        buffer_F8 = (void *)fn_1_45D0(lbl_801A6410, length_F8 = (length_F8 + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_F8) {
             fn_80006354(&loc_F8, (u32)buffer_F8, length_F8, 0);
             DVDClose((DVDCommandBlock *)&loc_F8);
             fn_80066C14(buffer_F8, 0);
-            fn_1_46B4((u32)lbl_801A6410, (u32)buffer_F8, lbl_1_data_33F1C, 791);
+            fn_1_46B4((u32)lbl_801A6410, (u32)buffer_F8, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
         }
         fn_800658B4(0xA4000000, 0);
         break;
     case 2: case 8: case 9: case 12:
         DVDOpen((const char *)lbl_1_data_33F0C.unk_4, &loc_BC);
         length_BC = loc_BC.length;
-        buffer_BC = (void *)fn_1_45D0(lbl_801A6410, length_BC = (length_BC + 31) & ~31, lbl_1_data_33F1C, 766);
+        buffer_BC = (void *)fn_1_45D0(lbl_801A6410, length_BC = (length_BC + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_BC) {
             fn_80006354(&loc_BC, (u32)buffer_BC, length_BC, 0);
             DVDClose((DVDCommandBlock *)&loc_BC);
             fn_80066C14(buffer_BC, 1);
-            fn_1_46B4((u32)lbl_801A6410, (u32)buffer_BC, lbl_1_data_33F1C, 791);
+            fn_1_46B4((u32)lbl_801A6410, (u32)buffer_BC, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
         }
         break;
     case 1: case 5: case 13:
         DVDOpen((const char *)lbl_1_data_33F0C.unk_8, &loc_80);
         length_80 = loc_80.length;
-        buffer_80 = (void *)fn_1_45D0(lbl_801A6410, length_80 = (length_80 + 31) & ~31, lbl_1_data_33F1C, 766);
+        buffer_80 = (void *)fn_1_45D0(lbl_801A6410, length_80 = (length_80 + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_80) {
             fn_80006354(&loc_80, (u32)buffer_80, length_80, 0);
             DVDClose((DVDCommandBlock *)&loc_80);
             fn_80066C14(buffer_80, 2);
-            fn_1_46B4((u32)lbl_801A6410, (u32)buffer_80, lbl_1_data_33F1C, 791);
+            fn_1_46B4((u32)lbl_801A6410, (u32)buffer_80, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
         }
         break;
     case 4:
         if (lbl_1_bss_962 == 61) break;
         DVDOpen((const char *)lbl_1_data_33F0C.unk_C, &loc_44);
         length_44 = loc_44.length;
-        buffer_44 = (void *)fn_1_45D0(lbl_801A6410, length_44 = (length_44 + 31) & ~31, lbl_1_data_33F1C, 766);
+        buffer_44 = (void *)fn_1_45D0(lbl_801A6410, length_44 = (length_44 + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_44) {
             fn_80006354(&loc_44, (u32)buffer_44, length_44, 0);
             DVDClose((DVDCommandBlock *)&loc_44);
             fn_80066C14(buffer_44, 3);
-            fn_1_46B4((u32)lbl_801A6410, (u32)buffer_44, lbl_1_data_33F1C, 791);
+            fn_1_46B4((u32)lbl_801A6410, (u32)buffer_44, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
         }
         break;
     case 14: case 16:
         DVDOpen((const char *)lbl_1_data_33F0C.unk_C, &loc_8);
         length_8 = loc_8.length;
-        buffer_8 = (void *)fn_1_45D0(lbl_801A6410, length_8 = (length_8 + 31) & ~31, lbl_1_data_33F1C, 766);
+        buffer_8 = (void *)fn_1_45D0(lbl_801A6410, length_8 = (length_8 + 31) & ~31, lbl_1_data_33F1C, SOUND_LINE(766, 757, 766));
         if (buffer_8) {
             fn_80006354(&loc_8, (u32)buffer_8, length_8, 0);
             DVDClose((DVDCommandBlock *)&loc_8);
             fn_80066C14(buffer_8, 3);
-            fn_1_46B4((u32)lbl_801A6410, (u32)buffer_8, lbl_1_data_33F1C, 791);
+            fn_1_46B4((u32)lbl_801A6410, (u32)buffer_8, lbl_1_data_33F1C, SOUND_LINE(791, 782, 791));
         }
         break;
     }
 }
+#endif
 /* fzgx:end fn_1_A0D7C */
 
 /* fzgx:begin fn_1_A116C */
@@ -1117,16 +2409,16 @@ void fn_1_A116C(void) {
     case 1:
     case 5:
     case 13:
-        fn_80065D70(2);
+        fn_80065D70(SOUND_CH(2));
         break;
     case 4:
         if (lbl_1_bss_962 != 0x3D) {
-            fn_80065D70(3);
+            fn_80065D70(SOUND_CH(3));
         }
         break;
     case 14:
     case 16:
-        fn_80065D70(3);
+        fn_80065D70(SOUND_CH(3));
         break;
     }
 }
@@ -1145,9 +2437,11 @@ static inline void sound_send_command(s32 channel, u32 command, s32 value) {
 void fn_1_A11EC(void) {
     s32 i;
 
+#if VERSION != VERSION_JPN
     if (lbl_1_bss_6EAA5 != 0) {
         return;
     }
+#endif
     for (i = 0; i < 4; i++) {
         lbl_1_bss_6F1E4[i].unk_2 = 0;
     }
@@ -1176,7 +2470,7 @@ void fn_1_A11EC(void) {
     sound_send_command(5, 0xA6000000, 0);
     sound_send_command(4, 0xA6000000, 0);
     fn_1_A2E24(0x10, 0xA0100000, 0x7F);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < SOUND_SLOTS; i++) {
         lbl_1_bss_6F248[i] = 9;
     }
 }
@@ -1202,16 +2496,20 @@ static inline void fn_1_A1364_wait(void) {
     while (lbl_1_bss_6EAA4 != 0) {
         if (OSGetTick() - lbl_1_bss_6EAA0 >= OS_TIMER_CLOCK / 1000 * 100) {
             lbl_1_bss_6EAA4 = 0;
+#if VERSION != VERSION_JPN
             lbl_1_bss_6EAA5 = 1;
+#endif
             fn_1_A04C4();
         }
     }
 }
 
 void fn_1_A1364(void) {
+#if VERSION != VERSION_JPN
     if (lbl_1_bss_6EAA5 != 0) {
         return;
     }
+#endif
     if (lbl_1_bss_6EAC6 != 0) {
         sound_send_command(0x10, 0xA6000000, 0);
         sound_send_command(0x10, 0xA5100000, 0);
@@ -1225,21 +2523,28 @@ void fn_1_A1364(void) {
     if (lbl_1_bss_6EAD0.unk_0 == NULL) {
         return;
     }
+#if VERSION != VERSION_JPN
     if (fn_1_D357C() != 0) {
         return;
     }
+#endif
     if (lbl_1_bss_960 == 1 && lbl_1_bss_962 == 0x10) {
         return;
     }
-    if (lbl_1_bss_6EAD0.unk_0->unk_0 != NULL) {
-        fn_8004BF0C( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0), -999);
-        ADXT_Stop( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0));
-        fn_8004CAC8( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0));
-    }
-    if (lbl_1_bss_6EAD0.unk_0->unk_4 != NULL) {
-        fn_8004BF0C( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4), -999);
-        ADXT_Stop( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4));
-        fn_8004CAC8( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4));
+#if VERSION == VERSION_PAL
+    if (lbl_1_bss_6EAA5 == 0)
+#endif
+    {
+        if (lbl_1_bss_6EAD0.unk_0->unk_0 != NULL) {
+            fn_8004BF0C( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0), -999);
+            ADXT_Stop( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0));
+            fn_8004CAC8( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_0));
+        }
+        if (lbl_1_bss_6EAD0.unk_0->unk_4 != NULL) {
+            fn_8004BF0C( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4), -999);
+            ADXT_Stop( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4));
+            fn_8004CAC8( (ADXTHandle *)(void *)(lbl_1_bss_6EAD0.unk_0->unk_4));
+        }
     }
     lbl_1_bss_6EAD0.unk_0->unk_0 = NULL;
     lbl_1_bss_6EAD0.unk_0->unk_4 = NULL;
@@ -1910,7 +3215,7 @@ void fn_1_A266C(void) {
     fadedOut = 0;
     silent = 0;
     if (flags & 0x80) {
-        for (i = 1; (s32)i < 4; i++) {
+        for (i = 1; (s32)i < SOUND_SLOTS; i++) {
             d = fn_800672E4(i, 0xa0100000) - lbl_1_bss_6F248[i];
             if (d < 0) {
                 d = 0;
@@ -1920,21 +3225,21 @@ void fn_1_A266C(void) {
         i = 1;
         silent = 1;
         fadedOut = 1;
-        for (; (s32)i < 4; i++) {
+        for (; (s32)i < SOUND_SLOTS; i++) {
             if (fn_800672E4(i, 0xa0100000) == 0) {
                 silent++;
             }
         }
         lbl_1_bss_6F244 = 0;
     } else {
-        for (i = 0; (s32)i < 4; i++) {
+        for (i = 0; (s32)i < SOUND_SLOTS; i++) {
             d = fn_800672E4(i, 0xa0100000) - lbl_1_bss_6F248[i];
             if (d < 0) {
                 d = 0;
             }
             fn_1_A2E24(i, 0xa0100000, d);
         }
-        for (i = 0; (s32)i < 4; i++) {
+        for (i = 0; (s32)i < SOUND_SLOTS; i++) {
             if (fn_800672E4(i, 0xa0100000) == 0) {
                 silent++;
             }
@@ -1960,7 +3265,7 @@ void fn_1_A266C(void) {
         fadedOut = 4;
     }
 
-    if (silent >= 4 && fadedOut >= 4) {
+    if (silent >= SOUND_SLOTS && fadedOut >= 4) {
         fn_1_A2E24(0x10, 0xa0000300, 0);
         fn_1_A2E24(0x10, 0xa0000100, 0);
         fn_1_A2E24(0x10, 0xa0100000, 0x7f);
@@ -2029,7 +3334,7 @@ void fn_1_A2A70(u32 arg0, s32 arg1) {
         }
         i = 0;
         v11 = lbl_1_bss_6F248;
-        for (; i < 4; i++) {
+        for (; i < SOUND_SLOTS; i++) {
             v0_2 = fn_800672E4(i, 0xA0100000) / arg1;
             if (v0_2 <= 0) v0_2 = 0;
             *v11++ = v0_2 + 1;
@@ -2171,7 +3476,11 @@ void fn_1_A2FC8(s32 arg0, f32 arg1, u32 unused2, u32 unused3, u32 unused4) {
         /* fzgx-allow: S1 already counting: join the shared counter-update tail */
         goto tail;
     }
-    if (fn_1_864E8(id) & 0x880) {
+    if (fn_1_864E8(id) & (0x800
+#if VERSION != VERSION_JPN
+                          | 0x80
+#endif
+                          )) {
         return;
     }
     fn_80067344(1, 0x10, 0xB0270000, snd);
@@ -2439,6 +3748,9 @@ void fn_1_A3A1C(void) {
             if (volume != 0) {
                 slot = (u8 *)&lbl_1_bss_6F368[id];
                 if ((s8)slot[0] == 0) {
+#if VERSION == VERSION_PAL
+                    fn_80067344(1, 0x10, 0xB0270000, volume);
+#endif
                     if (flags & 0x200) {
                         fn_80067344(1, 0x10, 0xB0270000, volume);
                         if (lbl_1_bss_6F1D8 == 0 && lbl_1_bss_6F1DC <= 0x2D) {
@@ -2666,11 +3978,16 @@ static inline u8 fn_1_A4268_CountUnits(void *id) {
 }
 
 void fn_1_A4268(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
+#if VERSION == VERSION_JPN
+    u8 v23;
+#endif
     s32 v0;
     f32 v1;
     u32 j;
+#if VERSION != VERSION_JPN
     u8 v23;
     u32 v19;
+#endif
     u8 v12;
     u8 v13;
     u8 v4;
@@ -2758,10 +4075,12 @@ void fn_1_A4268(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
             }
         }
     }
+#if VERSION != VERSION_JPN
     v19 = (arg1 & 0x80);
     if (v19 != 0) {
         return;
     }
+#endif
     FN_1_A4268_COUNT(v23, v14);
     if (v23 != 0) {
         v40 = lbl_1_rodata_4564 * lbl_1_bss_6F3A4[(u32)arg0];
@@ -2793,7 +4112,13 @@ void fn_1_A4268(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
     if (v23 != 0) {
         v0 = (arg3 & 0xFF) + 50;
         arg3 = ((v0 < 1) ? 1 : ((v0 > 127) ? 127 : v0)) & 0xFF;
-        if (v19 != 0 && (lbl_1_bss_6F1E4[arg2].flags & 0x10) != 0) {
+                if (
+#if VERSION == VERSION_JPN
+            (arg1 & 0x80) != 0
+#else
+            v19 != 0
+#endif
+            && (lbl_1_bss_6F1E4[arg2].flags & 0x10) != 0) {
             if (lbl_1_bss_6EAC6 != 0) {
                 fn_80063094(7, (s32)((void *)0xA6000000), 0); /* fzgx-allow: A2 sound command code */
             }
@@ -3090,7 +4415,7 @@ void fn_1_A50C8(s32 index) {
         value = lbl_1_rodata_45D0[index * 2];
     }
 
-    fn_80067344(2, 0xF, 0xB0270000, 0x7F);
+    fn_80067344(SOUND_CH(2), 0xF, 0xB0270000, 0x7F);
 
     if (!lbl_1_bss_6F1D8 && lbl_1_bss_6F1DC <= 0x2D) {
         fn_80067898(value);
@@ -3104,7 +4429,7 @@ void fn_1_A514C(s32 index) {
 
     if (index <= 0x28) {
         value = lbl_1_rodata_45D0[index * 2 + 1];
-        fn_80067344(2, 0xf, 0xb0270000, 0x7f);
+        fn_80067344(SOUND_CH(2), 0xf, 0xb0270000, 0x7f);
         if (lbl_1_bss_6F1D8 == 0 && lbl_1_bss_6F1DC <= 0x2d) {
             fn_80067898(value);
         }
@@ -3118,7 +4443,7 @@ void fn_1_A51C8(s16 index) {
 
     if (index <= 6) {
         value = lbl_1_rodata_4718[index];
-        fn_80067344(2, 0xF, 0xB0270000, 0x7F);
+        fn_80067344(SOUND_CH(2), 0xF, 0xB0270000, 0x7F);
 
         if (!lbl_1_bss_6F1D8 && lbl_1_bss_6F1DC <= 0x2D) {
             fn_80067898(value);
@@ -3212,8 +4537,11 @@ void fn_1_A5470(s32 value) {
 
 /* fzgx:begin fn_1_A54FC */
 void fn_1_A54FC(void) {
-    if ((lbl_1_bss_6F23C & 1) == 0 ||
-        lbl_1_bss_6F1D8 != 0) {
+    if ((lbl_1_bss_6F23C & 1) == 0
+#if VERSION != VERSION_JPN
+        || lbl_1_bss_6F1D8 != 0
+#endif
+        ) {
         return;
     }
 

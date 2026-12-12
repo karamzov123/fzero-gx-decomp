@@ -1,3 +1,4 @@
+/* dol/perf is built with the default flags: no per-unit extra_cflags. */
 #include "types.h"
 #include "dolphin/hw_regs.h"
 

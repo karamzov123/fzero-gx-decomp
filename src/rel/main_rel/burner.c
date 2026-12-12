@@ -1,3 +1,4 @@
+#include "version.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -110,10 +111,6 @@ void fn_1_98804(BurnerObj *obj);
 void fn_1_98840(BurnerObj *obj);
 void fn_1_98640(BurnerObj *src);
 
-/* WARNING: compiler-diff device, not original code. The "burner.c" string stays in its data unit, which also
-   holds the .data padding before the next unit. */
-extern char lbl_1_data_27E08[];
-
 BurnerType lbl_1_data_27DE0[2] = {
     {fn_1_9885C, fn_1_988D8, fn_1_988DC, fn_1_98E18, fn_1_9A0A4},
 };
@@ -124,7 +121,7 @@ u32 lbl_1_bss_6EA08;
 s32 lbl_1_bss_6EA0C;
 
 void fn_1_981C4(void) {
-    lbl_1_bss_6EA04 = fn_1_4630(lbl_801A6410, sizeof(BurnerPool), lbl_1_data_27E08, 378);
+    lbl_1_bss_6EA04 = fn_1_4630(lbl_801A6410, sizeof(BurnerPool), "burner.c", 378);
     lbl_1_bss_6EA04->next = NULL;
     lbl_1_bss_6EA04->prev = NULL;
     lbl_1_bss_6EA08 = 0;
@@ -193,7 +190,7 @@ void fn_1_982C4(void) {
         node = next;
     }
 
-    fn_1_46B4(lbl_801A6410, lbl_1_bss_6EA04, lbl_1_data_27E08, 0x1d0);
+    fn_1_46B4(lbl_801A6410, lbl_1_bss_6EA04, "burner.c", 0x1d0);
 }
 
 typedef struct BurnerNode_9835C BurnerNode_9835C;
@@ -1048,8 +1045,10 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
     fn_80072E20(0, 0, 0, 0, 1, 0);
     fn_80073678(1);
     fn_80074660(1);
+#if VERSION != VERSION_JPN
     fn_80073898(0);
     fn_80073C6C(0);
+#endif
     fn_80074918(1, 3, 0);
     fn_800720B0(0);
     fn_800728A8(1, 4, 1, 0);
@@ -1059,7 +1058,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         }
     }
 
-    emit = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + 0x88);
+    emit = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x88, 0x88, 0x28));
     if (b->speed > 1.0f) {
         lbl_8006DCA4();
         lbl_8006DFC4(b->mtx);
@@ -1090,7 +1089,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
     }
 
     if ((1.0f + fwd.z) * b->speed > 0.0f) {
-        emit = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + 0x70);
+        emit = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x70, 0x70, 0x10));
         lbl_8006D7B0(lbl_8006D9D8(&b->pos));
         sz = (1.7f * fade) * size;
         if (owner->kind == 4) {
@@ -1125,7 +1124,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
         speed = b->speed;
         if (speed > 1.2f) {
             f32 ex = speed - 1.2f;
-            emit = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + 0xb8);
+            emit = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0xb8, 0xb8, 0x50));
             lbl_8006D7B0(lbl_8006D9D8(&b->pos));
             sz = 0.24f + (f32)(0.64f * fwd.z);
             psvec_set(&pos, LC_MTX[11], LC_MTX[7], LC_MTX[3]);
@@ -1195,7 +1194,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
             cz = color.z;
             sz = 0.11313709f * (1.0f + (f32)(0.9f * rem));
             sz *= size;
-            em = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + 0x168);
+            em = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x168, 0x168, 0xA0));
             c.x = bright * (color.x * g);
             c.y = bright * (cy * g);
             c.z = bright * (cz * g);
@@ -1273,7 +1272,7 @@ void fn_1_98F28(fn_1_98F28_Event *event) {
                         lbl_8006E1B0(&b->pos, &pos);
                         rem = b->speed;
                         g = 1.0f;
-                        em = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + 0x168);
+                        em = *(fn_1_98F28_Emitter **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x168, 0x168, 0xA0));
                         sz = 0.11313709f * (1.0f + (f32)(0.9f * rem));
             sz *= size;
                         if (i < (s32)lbl_1_bss_6EA08) {
@@ -1403,17 +1402,13 @@ f32 fn_1_9A0A8(u8 *p)
 }
 #pragma opt_propagation reset
 
-extern char lbl_1_data_27E08[9];
+#if VERSION != VERSION_JPN
+/* Unknown retail object: 12 zero bytes after the "burner.c" literal in GFZE01/GFZP01 .data; GFZJ01 has none. */
 extern u8 lbl_1_data_27E14[12];
-
-
-
-char lbl_1_data_27E08[9] __attribute__((aligned(8))) = "burner.c";
-
-
 
 #pragma explicit_zero_data on
 __declspec(section ".data") u8 lbl_1_data_27E14[12] __attribute__((aligned(4))) = {
     0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U
 };
 #pragma explicit_zero_data reset
+#endif

@@ -1217,65 +1217,6 @@ extern void fn_1_C489C(void *arg0);
 extern void fn_1_CB424();
 extern void fn_1_CC280();
 
-/* main scaffold aliases (temporary) */
-extern u8 lbl_1_data_3D290__fzgx_offset_0[];
-extern u8 lbl_1_data_3D294__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2A0__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2AC__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2B8__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2C4__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2CC__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2D4__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2DC__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2E4__fzgx_offset_0[];
-extern u8 lbl_1_data_3D2F0__fzgx_offset_0[];
-extern u8 lbl_1_data_3D300__fzgx_offset_0[];
-extern u8 lbl_1_data_3D310__fzgx_offset_0[];
-extern u8 lbl_1_data_3D318__fzgx_offset_0[];
-extern u8 lbl_1_data_3D320__fzgx_offset_0[];
-extern u8 lbl_1_data_3D32C__fzgx_offset_0[];
-extern u8 lbl_1_data_3D338__fzgx_offset_0[];
-extern u8 lbl_1_data_3D348__fzgx_offset_0[];
-extern u8 lbl_1_data_3D350__fzgx_offset_0[];
-extern u8 lbl_1_data_3D35C__fzgx_offset_0[];
-extern u8 lbl_1_data_3D368__fzgx_offset_0[];
-extern u8 lbl_1_data_3D378__fzgx_offset_0[];
-extern u8 lbl_1_data_3D380__fzgx_offset_0[];
-extern u8 lbl_1_data_3D38C__fzgx_offset_0[];
-extern u8 lbl_1_data_3D398__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3A8__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3B0__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3BC__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3C4__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3D0__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3E0__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3EC__fzgx_offset_0[];
-extern u8 lbl_1_data_3D3F8__fzgx_offset_0[];
-extern u8 lbl_1_data_3D400__fzgx_offset_0[];
-extern u8 lbl_1_data_3D414__fzgx_offset_0[];
-extern u8 lbl_1_data_3D424__fzgx_offset_0[];
-extern u8 lbl_1_data_3D434__fzgx_offset_0[];
-extern u8 lbl_1_data_3D440__fzgx_offset_0[];
-extern u8 lbl_1_data_3D44C__fzgx_offset_0[];
-extern u8 lbl_1_data_3D45C__fzgx_offset_0[];
-extern u8 lbl_1_data_3D464__fzgx_offset_0[];
-extern u8 lbl_1_data_3D470__fzgx_offset_0[];
-extern u8 lbl_1_data_3D478__fzgx_offset_0[];
-extern u8 lbl_1_data_3D480__fzgx_offset_0[];
-extern u8 lbl_1_data_3D488__fzgx_offset_0[];
-extern u8 fn_1_CB6D8__fzgx_offset_34C[];
-extern u8 fn_1_CB6D8__fzgx_offset_364[];
-extern u8 fn_1_CB6D8__fzgx_offset_37C[];
-extern u8 fn_1_CB6D8__fzgx_offset_388[];
-extern u8 fn_1_CB6D8__fzgx_offset_394[];
-extern u8 fn_1_CB6D8__fzgx_offset_3A0[];
-extern u8 fn_1_CB6D8__fzgx_offset_3AC[];
-extern u8 fn_1_CB6D8__fzgx_offset_3B8[];
-extern u8 fn_1_CB6D8__fzgx_offset_3C4[];
-extern u8 fn_1_CB6D8__fzgx_offset_3D0[];
-extern u8 fn_1_CB6D8__fzgx_offset_3E0[];
-extern u8 fn_1_CB6D8__fzgx_offset_3F0[];
-
 /* names of the link states (retail code does not read this table) */
 char *lbl_1_data_3D490[45] = {
     "NON",
@@ -1342,6 +1283,7 @@ Obj_1_bss_7ACA0 lbl_1_bss_7ACA0[4];
 struct fn_1_D07E0_lbl_1_bss_7ACD0 lbl_1_bss_7ACD0;
 
 /* fzgx:begin fn_1_C6F8C */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 static const fn_1_C6F8C_Msg lbl_1_rodata_59C0 = {24, 24, 72.0f, 18, 24, 24, 102, 64.0f, 18, 102, 24, 172, 64.0f, 18, 172, 24, 242, 56.0f, 20, 242, 24, 304, 56.0f, 20, 304, 24, 366, 56.0f, 20, 366};
 static const fn_1_C6F8C_Msg lbl_1_rodata_5A08 = {20, 21, 72.0f, 18, 21, 20, 100, 58.0f, 17, 100, 20, 164, 58.0f, 17, 164, 20, 228, 50.0f, 19, 228, 20, 284, 50.0f, 19, 284, 20, 339, 50.0f, 19, 339};
 

@@ -201,37 +201,35 @@ static inline u8 *SndSkipOffsets(u8 *base, u32 n) {
     return base + *(u16 *)q;
 }
 
-void fn_800643F4(u16 cmd) {
-    /* WARNING: compiler-diff device, not original code: one-field carrier for cmd; switch (cmd) directly 54 diff lines, plain s32 c 58 (register allocation of the whole loop) */
-    struct { s32 value; } c;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; plain u32 value2 34 diff lines (register allocation) */
-    struct { u32 value; } value2;
+/* sasnd_voice.c declares this with a u16 parameter (its callers' u16 extension is retail's); the
+ * definition takes u32 and narrows into `command`, which reproduces the entry clrlwi. */
+void fn_800643F4(u32 cmd) {
+    u16 command;
+    u8 value2;
     u8 ch;
     u32 chOffset;
     u32 group;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; plain u32 value 72 diff lines (register allocation) */
-    struct { u32 data; } value;
+    u8 value;
     u32 i;
     u32 slot;
     u32 flags;
-    /* WARNING: compiler-diff device, not original code: copy carriers lab_t1/lab_t1_ keep ch in one callee-saved web; passing ch directly 60 diff lines (ch splits into r4 + r23 copy) */
+    /* WARNING: compiler-diff device, not original code: copy carriers lab_t1/lab_t1_ keep ch in one callee-saved web; passing ch directly with fn_8005DCEC's real (u16 *, u8) prototype is 2 diff lines (first call: retail addi r3,r3,8 before mr r4,r26) */
     u8 lab_t1;
     s16 lab_t1_;
 
-    c.value = cmd;
+    command = cmd;
     flags = lbl_801A6C80->command;
     slot = flags & 0xF;
     group = (flags >> 24) & 0xF;
-    value2.value = 0;
-    value.data = (flags >> 8) & 0x7F;
-    value2.value = (flags >> 16) & 0x7F;
+    value = (flags >> 8) & 0x7F;
+    value2 = (flags >> 16) & 0x7F;
     for (i = 0; i < 4; i++) {
         ch = lbl_801A6C80->voiceMap[slot][group][i];
         if ((s32)ch == 0xFF) {
             continue;
         }
         lbl_801A6C80->curChan = slot;
-        switch (c.value) {
+        switch (command) {
         case 0x9000: {
             chOffset = ((u8)ch) << 5;
             if ((*(u8 *)((u8 *)lbl_801A6C80 + chOffset + 0x589) & 0x80) && (*(u8 **)((u8 *)lbl_801A6C80 + chOffset + 0x5A4)) != NULL) {
@@ -252,7 +250,7 @@ void fn_800643F4(u16 cmd) {
             u8 *hdr;
 
             chOffset = ((u8)ch) << 5;
-            *(u8 *)((u8 *)lbl_801A6C80 + chOffset + 0x58C) = value.data;
+            *(u8 *)((u8 *)lbl_801A6C80 + chOffset + 0x58C) = value;
             chan = (SndState *)((u8 *)lbl_801A6C80 + chOffset);
             hdr = (u8 *)lbl_801A6C80->chan[slot].bank;
             if (chan->slot[0].unk_1 & 2) {
@@ -289,35 +287,35 @@ void fn_800643F4(u16 cmd) {
             break;
         }
         case 0xB001:
-            lbl_801A6C80->slot[ch].unk_13 = value.data;
+            lbl_801A6C80->slot[ch].unk_13 = value;
             break;
         case 0xB002:
-            lbl_801A6C80->slot[ch].unk_14 = value.data;
+            lbl_801A6C80->slot[ch].unk_14 = value;
             break;
         case 0xB007:
-            lbl_801A6C80->slot[ch].unk_7 = value.data;
+            lbl_801A6C80->slot[ch].unk_7 = value;
             break;
         case 0xB00A:
-            lbl_801A6C80->slot[ch].unk_8 = value.data;
+            lbl_801A6C80->slot[ch].unk_8 = value;
             break;
         case 0xB00D:
-            lbl_801A6C80->slot[ch].unk_B = value.data;
+            lbl_801A6C80->slot[ch].unk_B = value;
             break;
         case 0xB00E:
-            lbl_801A6C80->slot[ch].unk_C = value.data;
+            lbl_801A6C80->slot[ch].unk_C = value;
             break;
         case 0xB040:
-            if (value.data >= 0x40) {
-                lbl_801A6C80->slot[ch].unk_12 = value.data;
+            if (value >= 0x40) {
+                lbl_801A6C80->slot[ch].unk_12 = value;
             } else {
                 lbl_801A6C80->slot[ch].unk_12 = 0;
             }
             break;
         case 0xC000:
-            lbl_801A6C80->slot[ch].unk_3[2] = value2.value;
+            lbl_801A6C80->slot[ch].unk_3[2] = value2;
             break;
         case 0xE000:
-            lbl_801A6C80->slot[ch].unk_11 = value.data;
+            lbl_801A6C80->slot[ch].unk_11 = value;
             break;
         }
     }

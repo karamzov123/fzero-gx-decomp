@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ptclput.h"
 #include "psvec.h"
@@ -187,7 +188,11 @@ typedef struct {
 typedef struct {
     u8 pad_0[0x8];
     struct {
+#if VERSION == VERSION_JPN
+        u8 pad_0[0x40];
+#else
         u8 pad_0[0xA0];
+#endif
         fn_1_9FA18_Model *unk_A0;
     } *unk_8;
 } fn_1_9FA18_Obj38458;

@@ -1,4 +1,6 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "version.h"
 #include "dolphin/types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/screen_effect.h"
@@ -1116,8 +1118,24 @@ typedef struct {
 } ScreenEffectTable;
 
 #pragma opt_common_subs off
+/* Finds the entry whose name has the C??_MAP form. */
+static inline void screen_effect_find_map(ScreenEffectTable *table) {
+    s32 i;
+
+    for (i = 0; i < table->count; i++) {
+        if (table->entries[i].unk_4[0] == 'C' &&
+            table->entries[i].unk_4[3] == '_' &&
+            table->entries[i].unk_4[4] == 'M' &&
+            table->entries[i].unk_4[5] == 'A' &&
+            table->entries[i].unk_4[6] == 'P' &&
+            table->entries[i].unk_4[7] == '\0') {
+            s_bss_6D778 = table->entries[i].unk_0;
+            return;
+        }
+    }
+}
+
 void fn_1_791B0(void) {
-    struct { s32 value; } i;
     ScreenEffectTable *table;
 
     s_bss_6D778 = 0;
@@ -1129,18 +1147,7 @@ void fn_1_791B0(void) {
     if (table == 0) {
         return;
     }
-
-    for (i.value = 0; i.value < table->count; i.value++) {
-        if (((ScreenEffectEntry *)(table->entries))[i.value].unk_4[0] == 'C' &&
-            ((ScreenEffectEntry *)(table->entries))[i.value].unk_4[3] == '_' &&
-            ((ScreenEffectEntry *)(table->entries))[i.value].unk_4[4] == 'M' &&
-            ((ScreenEffectEntry *)(table->entries))[i.value].unk_4[5] == 'A' &&
-            ((ScreenEffectEntry *)(table->entries))[i.value].unk_4[6] == 'P' &&
-            ((ScreenEffectEntry *)(table->entries))[i.value].unk_4[7] == '\0') {
-            s_bss_6D778 = ((ScreenEffectEntry *)(table->entries))[i.value].unk_0;
-            return;
-        }
-    }
+    screen_effect_find_map(table);
 }
 #pragma opt_common_subs reset
 
@@ -1182,7 +1189,7 @@ void fn_1_7926C(s32 arg0) {
 
     if (arg0 != 0) {
         packet = lbl_1_rodata_26F8;
-        packet.image = 0x9458;
+        packet.image = VERSION_SELECT(0x9458, 0x9458, 0x9457);
         packet.x = 320.0f;
         packet.y = 240.0f;
         packet.z += 0.03f;
@@ -2614,10 +2621,12 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     struct { s32 value; s32 offset; } i;
     void *model;
 
+#if VERSION != VERSION_JPN
     if (fn_1_A5DC4() != 0) {
         x = __cvt_fp2unsigned(320.0f - (320.0f * (320.0f - x)) / 427.0f);
         w = __cvt_fp2unsigned((640.0f * w) / 854.0f);
     }
+#endif
     if (lbl_1_bss_6D770 == 0 || lbl_1_bss_6D774 == 0) {
         return;
     }

@@ -1,3 +1,4 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "font.h"
@@ -1108,7 +1109,7 @@ void fn_1_15EC40(struct fn_1_15EC40_Arg0 *arg0) {
 void fn_1_15EFEC(s32 arg0) {
  u32 *p_lbl_1_data_3D544;
  s32 v4 = 1;
- struct { BgWinPlayer *p; } player;
+ BgWinPlayer *player;
  s32 index;
  u32 v2;
  f32 v9,v10,v12,v14,v15,v16,v17,v23,v24,v25,v26,v29,v30,v31,v32,v39,v46;
@@ -1122,17 +1123,17 @@ void fn_1_15EFEC(s32 arg0) {
  FontDrawPacket loc_60;
  FontDrawPacket loc_8;
  index = arg0;
- player.p = &lbl_1_bss_8FDA8[index];
+ player = &lbl_1_bss_8FDA8[index];
  fn_1_49410();
  fn_1_495FC();
  fn_1_495C8(9);
  v2 = index;
  p_lbl_1_data_3D544 = (u32 *)&lbl_1_data_3D544;
  if (p_lbl_1_data_3D544[v2] & 4) {
- if (player.p->unk_A != 0) {
- if (player.p->unk_A == 255) {
+ if (player->unk_A != 0) {
+ if (player->unk_A == 255) {
  if (fn_1_3F864()) { fn_1_A2D84(0xA9061A00); fn_1_A2D84(0xA9092800); }
- player.p->unk_A = 120;
+ player->unk_A = 120;
  }
  loc_60 = lbl_1_rodata_26F8;
  loc_60.x = fn_1_519FC(320.0f);
@@ -1145,7 +1146,7 @@ void fn_1_15EFEC(s32 arg0) {
  v9 = fn_1_58C4() == 1 ? 1.0f : 0.8f;
  loc_60.scale_x *= v9;
  v10 = fn_1_58C4() == 1 ? 1.0f : 0.8f;
- v11 = player.p->unk_A;
+ v11 = player->unk_A;
  v12 = loc_60.scale_y * v10;
  loc_60.scale_y = v12;
  if (v11 > 90) {
@@ -1167,11 +1168,11 @@ void fn_1_15EFEC(s32 arg0) {
  v4=0;
  }
  if (v4) {
- if (player.p->unk_2) { fn_1_15E7F4(player.p,index); }
- else if (player.p->unk_1) {
- if (player.p->unk_1==255) {
+ if (player->unk_2) { fn_1_15E7F4(player,index); }
+ else if (player->unk_1) {
+ if (player->unk_1==255) {
  if (fn_1_3F864()) fn_1_A2D84(0xA9061600);
- player.p->unk_1=120;
+ player->unk_1=120;
  }
  loc_8 = lbl_1_rodata_26F8;
  loc_8.x = fn_1_519FC(320.0f);
@@ -1191,7 +1192,7 @@ void fn_1_15EFEC(s32 arg0) {
  loc_8.scale_x = v26;
  loc_8.scale_y *= v25;
  }
- v27 = player.p->unk_1;
+ v27 = player->unk_1;
  if (v27>90) {
  t21 = lbl_8006D188((s16)((120-v27)*1092));
  v28 = (255.0f*t21);
@@ -1209,7 +1210,7 @@ void fn_1_15EFEC(s32 arg0) {
  }
  }
  }
- v33=player.p->unk_3;
+ v33=player->unk_3;
  if (v33 && (p_lbl_1_data_3D544[v2]&0x1000000)) {
  if (v33>75) {
  v34=(90-v33)/15.0f;
@@ -1227,14 +1228,14 @@ void fn_1_15EFEC(s32 arg0) {
  v35=fn_1_51AC0(300.0f);
  t30=fn_1_519FC(320.0f);
  fn_1_496FC(t30,v35);
- v40=player.p->unk_4;
+ v40=player->unk_4;
  fn_1_4AE0C("%02d<%02d=%03d",(v40>>20)&255,(v40>>12)&255,v40&4095);
  }
- if (player.p->unk_9 && (p_lbl_1_data_3D544[v2]&0x400000)) fn_1_15EC40( (struct fn_1_15EC40_Arg0 *)(void*)(player.p));
- else player.p->unk_0 &= ~0x18;
- v34=player.p->unk_3/15.0f;
+ if (player->unk_9 && (p_lbl_1_data_3D544[v2]&0x400000)) fn_1_15EC40( (struct fn_1_15EC40_Arg0 *)(void*)(player));
+ else player->unk_0 &= ~0x18;
+ v34=player->unk_3/15.0f;
  if (v34>1.0f) v34=1.0f;
- player.p->unk_30 = player.p->unk_8-v34;
+ player->unk_30 = player->unk_8-v34;
  fn_1_49728(0);
 }
 

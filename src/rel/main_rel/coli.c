@@ -1,3 +1,4 @@
+#include "version.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -5,7 +6,10 @@
 #include "dolphin/hw_regs.h"
 #include "game/vec3.h"
 #include "psvec.h"
+#include "psvec_sub_vec3.h"
+#include "mathutil_mtxA_get_translate_vec.h"
 #include "mathutil_mtxA_translate_col.h"
+#include "mathutil_mtxA_translate_y.h"
 #include "mathutil_vec_dot_prod.h"
 #include "psvec_set_xyz.h"
 #include "mathutil_vec_distance_sq.h"
@@ -4045,9 +4049,6 @@ static inline s32 FZGX_NONFINITE(f32 f) {
 }
 
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_lifetimes off
-
 s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT,
                fn_1_14F18_Poly *poly, s32 count, u32 flags, f32 radius) {
     Vec3 *edges[5];
@@ -4104,7 +4105,7 @@ s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT,
     n = verts + count;
     v = verts;
     for (i = 0; i < count;) {
-        psvec_sub(&hit, v, &lbl_801A66CC->delta);
+        psvec_sub_vec3(&hit, v, &lbl_801A66CC->delta);
         d = &lbl_801A66CC->delta;
         if (mathutil_vec_dot_prod(d, n) < 0.0f) {
             if (fn_1_1FFA0((void *)pos, (void *)arg1, (void *)v, (void *)e[1], (void *)&out0, (void *)&out1) > radius * radius) {
@@ -4124,7 +4125,6 @@ s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT,
     *outT = 1.0f - tOut;
     return 1;
 }
-#pragma opt_lifetimes reset
 /* fzgx:end fn_1_14F18 */
 
 /* fzgx:begin fn_1_15248 */
@@ -4133,9 +4133,6 @@ s32 fn_1_14F18(Vec3 *pos, void *arg1, Vec3 *dir, f32 *outT,
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
 
 /* reloaded on every access in retail, including after the paired-single stores */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_lifetimes off
 
 static inline void fn_1_15248_cross(Vec3 *a, Vec3 *b, Vec3 *out)
 {
@@ -4178,7 +4175,7 @@ s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius)
         return 0;
     }
 
-    psvec_sub(&poly->verts[1], &poly->verts[0], &edge);
+    psvec_sub_vec3(&poly->verts[1], &poly->verts[0], &edge);
     fn_1_15248_cross(&edge, &poly->normal, &side);
     {
         f32 z, y, x;
@@ -4232,7 +4229,7 @@ s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius)
     for (i = 0; i < n; i++, verts++, nrm++) {
         Vec3 *delta;
         f32 d;
-        psvec_sub(pos, verts, &lbl_801A66CC->delta);
+        psvec_sub_vec3(pos, verts, &lbl_801A66CC->delta);
         delta = &lbl_801A66CC->delta;
         d = mathutil_vec_dot_prod(delta, nrm);
         if (d < zero) {
@@ -4263,7 +4260,6 @@ s32 fn_1_15248(Vec3 *pos, Vec3 *arg1, fn_1_15248_Poly *poly, s32 n, f32 radius)
     return 0;
 }
 
-#pragma opt_lifetimes reset
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
 /* fzgx:end fn_1_15248 */
 
@@ -4350,7 +4346,7 @@ static inline s32 ray_poly(Vec3 *pos, Vec3 *dir, fn_1_14F18_Poly *poly, s32 coun
     v = poly->verts;
     n = v + count;
     for (i = 0; i < count; i++, v++, n++) {
-        psvec_sub(&hit, v, &lbl_801A66CC->delta);
+        psvec_sub_vec3(&hit, v, &lbl_801A66CC->delta);
         if (dot3_cached(&lbl_801A66CC->delta, n) < 0.0f) {
             return 0;
         }
@@ -4456,7 +4452,7 @@ s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *
                     }
                     if (lists && best < 0) {
                         save = a;
-                        psvec_sub(&a, &b, &d);
+                        psvec_sub_vec3(&a, &b, &d);
                         for (bit = 0; bit < 11; bit++) {
                             if (flags & (1 << bit)) {
                                 slot = bit;
@@ -4612,7 +4608,7 @@ s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *
                 fn_8006E250(arg1, &b);
             }
             lbl_8006DB30();
-            psvec_sub(&a, &b, &d2);
+            psvec_sub_vec3(&a, &b, &d2);
             save2 = a;
             pp = model->polys70;
             for (j = 0; j < model->n70; j++, pp += 0x70) {
@@ -4652,7 +4648,7 @@ s32 fn_1_15578(Vec3 *arg0, Vec3 *arg1, f32 *outT, Vec3 *outNrm, u32 flags, s32 *
         }
     }
     if (w->flags) {
-        psvec_sub(&p0, hitPos, &lbl_801A66CC->delta);
+        psvec_sub_vec3(&p0, hitPos, &lbl_801A66CC->delta);
         len = lbl_8006D6FC(&lbl_801A66CC->delta, hitNrm);
         if (!is_nonfinite(len)) {
             psvec_scale(&lbl_801A66CC->delta, len, &lbl_801A66CC->delta);
@@ -4889,7 +4885,7 @@ s32 fn_1_163BC(Vec3 *arg0, Vec3 *arg1, s32 mask, s32 arg3) {
             }
             lbl_8006DB30();
             save2 = a;
-            psvec_sub(&a, &b, &sp18);
+            psvec_sub_vec3(&a, &b, &sp18);
             pp = model->polys70;
             for (j = 0; j < model->n70; j++, pp += 0x70) {
                 if (fn_1_15248((void *)&a, (void *)&b, (void *)pp, 4, 2.5f)) {
@@ -5545,6 +5541,12 @@ int fn_1_17B5C(int a, int b, int count, f32 threshold) {
 /* fzgx:end fn_1_17B5C */
 
 /* fzgx:begin fn_1_17C6C */
+#if VERSION == VERSION_JPN
+/* GFZJ01 has no 0x8b special case here: this slot is a thin wrapper over fn_1_17B5C. */
+int fn_1_17C6C(int current, int next, int limit) {
+    return fn_1_17B5C(current, next, limit, 0.0f);
+}
+#else
 int fn_1_17C6C(int current, int next, int limit) {
     int end;
     int count;
@@ -5596,6 +5598,7 @@ int fn_1_17C6C(int current, int next, int limit) {
     }
     return result;
 }
+#endif
 /* fzgx:end fn_1_17C6C */
 
 /* fzgx:begin fn_1_17D5C */
@@ -6001,13 +6004,9 @@ void fn_1_18214(Entity *arg0, f32 *arg1, Stack *arg2, f32 t) {
 
 /* fzgx:begin fn_1_18784 */
 #include "mathutil_lc.h"
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
-
 void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
 {
     ColiProbe *p;
-    ColiProbe *q;
     u32 mask;
     fn_1_18784_Cfg *cf;
     f64 tmp___fabs;
@@ -6018,12 +6017,7 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
     f32 sm;
     f32 px;
 
-    if ((arg0 & 0x800000) != 0) {
-        q = &lbl_801A66CC->state.probes[lbl_801A66CC->state.total];
-    } else {
-        q = NULL;
-    }
-    p = q;
+    p = (arg0 & 0x800000) ? &lbl_801A66CC->state.probes[lbl_801A66CC->state.total] : NULL;
     mask = a->f00 & 0x07E00C01;
     lbl_801A66CC->state.unk_1C8 |= mask;
     if ((a->f00 & 0x4000000) != 0) {
@@ -6041,12 +6035,10 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
     if ((a->f00 & 0x600000) == 0) {
         fn_1_18214((void *)a, (void *)b, (void *)c, d);
         if (p != 0) {
-            f32 *mtx;
             lbl_8006DB74((void *)p);
-            /* Locked cache: the current matrix at 0xE0000000 is not a data symbol. */
-            mtx = &mathutilData->mtxA[0][0];
             p->pos = *b;
-            psvec_set(&p->v0.x, mtx[11], mtx[7], mtx[3]);
+            /* Locked cache: the current matrix at 0xE0000000 is not a data symbol. */
+            mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &p->v0);
             p->e.x = -lbl_801A6D00[2];
             p->e.y = -lbl_801A6D00[6];
             p->e.z = -lbl_801A6D00[10];
@@ -6098,7 +6090,6 @@ void fn_1_18784(u32 arg0, Motion *a, Vec3 *b, void *c, f32 d)
     }
 }
 
-#pragma opt_propagation reset
 /* fzgx:end fn_1_18784 */
 
 /* fzgx:begin fn_1_18B40 */
@@ -6851,9 +6842,9 @@ void fn_1_1ACC0(Vec3 *arg0, Vec3 *arg1, fn_1_1ACC0_Seg *arg2, f32 *arg3, f32 arg
         if (!fn_1_1ACC0_finite(t)) {
             t = 0.0f;
         }
-        psvec_sub(&a, &b, &d);
+        psvec_sub_vec3(&a, &b, &d);
         psvec_scale_add(&b, &d, t, &out);
-        psvec_sub(arg0, arg1, &d);
+        psvec_sub_vec3(arg0, arg1, &d);
         psvec_scale_add(arg1, &d, t, &c->point);
         c->normal.x = lbl_801A6D00[1];
         c->normal.y = lbl_801A6D00[5];
@@ -7031,24 +7022,6 @@ static inline void fn_1_1B2A4_axis_y(Vec3 *out, f32 scale)
     out->z = z;
 }
 
-static inline void fn_1_1B2A4_raise(f32 lift)
-{
-    f32 x, y, z;
-    x = LC[1];
-    y = LC[5];
-    z = LC[9];
-    x = x * lift + LC[3];
-    y = y * lift + LC[7];
-    z = z * lift + LC[11];
-    LC[3] = x;
-    LC[7] = y;
-    LC[11] = z;
-}
-
-/* retail's in-place fmadds translate in the rail blocks (x = x * lift + LC[3] in one register) needs opt_lifetimes off */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_lifetimes off
 
 void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, Ctx *ctx, void *arg6, s32 id, f32 arg8)
 {
@@ -7260,7 +7233,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
         y1 = p1.y;
         lift = child->unk_40 != NULL ? child->unk_40->unk_8 : seg->unk_30;
         lift *= scale->y;
-        fn_1_1B2A4_raise(lift);
+        mathutil_mtxA_translate_y(lift);
         p0.y -= lift;
         p1.y -= lift;
         if (-0.5f >= p0.x) rail &= 0x7FFFFFFF;
@@ -7277,7 +7250,7 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
         SegChild *child = seg->unk_4;
         lift2 = child->unk_40 != NULL ? child->unk_40[child->unk_1C - 1].unk_8 : seg->unk_30;
         lift2 *= scale->y;
-        fn_1_1B2A4_raise(lift2);
+        mathutil_mtxA_translate_y(lift2);
         p0.y -= lift2;
         p1.y -= lift2;
         if (0.5f <= p0.x) rail &= ~0x40000000;
@@ -7309,7 +7282,6 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
     }
 }
 
-#pragma opt_lifetimes reset
 #undef GAME_VEC3_H
 #undef LC
 /* fzgx:end fn_1_1B2A4 */
@@ -7324,38 +7296,6 @@ void fn_1_1B2A4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Seg_1B2A4 *seg, Vec3 *scale, C
 static inline int fn_1_1C0D0_finite(f32 x)
 {
     return (*(u32 *)&x & 0x7F800000) != 0x7F800000;
-}
-
-/* mtxA translated along its x or y axis */
-
-static inline void fn_1_1C0D0_translate_x(f32 offset)
-{
-    f32 x, y, z;
-
-    x = MTXA[0][0];
-    y = MTXA[1][0];
-    z = MTXA[2][0];
-    x = x * offset + MTXA[0][3];
-    y = y * offset + MTXA[1][3];
-    z = z * offset + MTXA[2][3];
-    MTXA[0][3] = x;
-    MTXA[1][3] = y;
-    MTXA[2][3] = z;
-}
-
-static inline void fn_1_1C0D0_translate_y(f32 offset)
-{
-    f32 x, y, z;
-
-    x = MTXA[0][1];
-    y = MTXA[1][1];
-    z = MTXA[2][1];
-    x = x * offset + MTXA[0][3];
-    y = y * offset + MTXA[1][3];
-    z = z * offset + MTXA[2][3];
-    MTXA[0][3] = x;
-    MTXA[1][3] = y;
-    MTXA[2][3] = z;
 }
 
 /* both points in the current frame, x divided by scale[0] */
@@ -7498,11 +7438,6 @@ static inline f32 fn_1_1C0D0_last(fn_1_1C0D0_Wall *wall)
     }
     return wall->unk_30;
 }
-
-/* retail keeps each mtxA column load and its fmadds result in one register (f4/f3/f2) */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_lifetimes off
 
 /* WARNING: compiler-diff device, not original code: the eight __rlwinm(hit, ...) bit tests. Retail
  * extracts the bit at every site; `(hit >> 29) & 1` or `hit & 0x20000000` matches at any one site alone, but two or
@@ -7743,14 +7678,14 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         }
         lbl_8006DAEC();
         dy = t * scale[1];
-        fn_1_1C0D0_translate_y(dy);
+        mathutil_mtxA_translate_y(dy);
         dx0 = -0.5f * scale[0];
-        fn_1_1C0D0_translate_x(dx0);
+        mathutil_mtxA_translate_x(dx0);
         if (angle_left != 0) {
             mathutil_mtxA_rotate_z(angle_left);
         }
         dx1 = 0.5f * scale[0];
-        fn_1_1C0D0_translate_x(dx1);
+        mathutil_mtxA_translate_x(dx1);
         fn_1_1C0D0_project(a, b, &pa, &pb, scale);
         if (-0.5f >= pa.x) {
             mask &= ~0x80000000;
@@ -7772,14 +7707,14 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
         }
         lbl_8006DAEC();
         dy = t * scale[1];
-        fn_1_1C0D0_translate_y(dy);
+        mathutil_mtxA_translate_y(dy);
         dx0 = 0.5f * scale[0];
-        fn_1_1C0D0_translate_x(dx0);
+        mathutil_mtxA_translate_x(dx0);
         if (angle_right != 0) {
             mathutil_mtxA_rotate_z(angle_right);
         }
         dx1 = -0.5f * scale[0];
-        fn_1_1C0D0_translate_x(dx1);
+        mathutil_mtxA_translate_x(dx1);
         fn_1_1C0D0_project(a, b, &pa, &pb, scale);
         if (0.5f <= pa.x) {
             mask &= ~0x40000000;
@@ -7806,7 +7741,6 @@ void fn_1_1C0D0(Vec3 *a, Vec3 *b, u32 flags, fn_1_1C0D0_Wall *wall, f32 *scale,
     }
 }
 
-#pragma opt_lifetimes reset
 #undef MTXA
 /* fzgx:end fn_1_1C0D0 */
 
@@ -7968,7 +7902,7 @@ void fn_1_1D0CC(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *arg3, Vec3 *arg4, Col
     second = &lbl_801A66CC->state.hits[1];
     contact = &lbl_801A66CC->state.hits[0];
     sign = bit0 ? 1.0f : -1.0f;
-    psvec_sub(&v0, &v1, &d);
+    psvec_sub_vec3(&v0, &v1, &d);
     inside = !(sign * ((v0.x * v0.x) + (v0.y * v0.y) - 0.25f) >= 0.0f);
     /* WARNING: compiler-diff device, not original code: retail clears bit 29 with rlwinm from a freshly
      * loaded 0x20000000, which `&= ~0x20000000` does not give (the constant is hoisted: 654 words) */
@@ -8274,7 +8208,7 @@ void fn_1_1DCD8(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment_1DCD8 *arg3, Vec3 *arg
     second = &lbl_801A66CC->state.hits[1];
     contact = &lbl_801A66CC->state.hits[0];
     sign = closed ? 1.0f : -1.0f;
-    psvec_sub(&v0, &v1, &d);
+    psvec_sub_vec3(&v0, &v1, &d);
     inside = !(sign * (fn_1_1DCD8_dot2(&v0, &v0) - 0.25f) >= 0.0f);
     if (inside) edge = 0;
     ok[0] = fn_1_1DCD8_allowed(arg5, arg3, arg7, 2);
@@ -8462,38 +8396,6 @@ static inline int fn_1_1EBD4_finite(f32 x)
     return (bits.u & 0x7F800000) != 0x7F800000;
 }
 
-static inline void fn_1_1EBD4_translate_x(f32 scale)
-{
-    f32 x, y, z;
-    f32 *axis;
-    f32 *pos;
-    /* retail holds the matrix base in its own saved register across loop 1 */
-    axis = pos = LC;
-    x = axis[0];
-    y = axis[4];
-    z = axis[8];
-    x = x * scale + pos[3];
-    y = y * scale + pos[7];
-    z = z * scale + pos[11];
-    pos[3] = x;
-    pos[7] = y;
-    pos[11] = z;
-}
-
-static inline void fn_1_1EBD4_translate_y(f32 scale)
-{
-    f32 x, y, z;
-    x = LC[1];
-    y = LC[5];
-    z = LC[9];
-    x = x * scale + LC[3];
-    y = y * scale + LC[7];
-    z = z * scale + LC[11];
-    LC[3] = x;
-    LC[7] = y;
-    LC[11] = z;
-}
-
 static inline void fn_1_1EBD4_axis_y(Vec3 *out, f32 scale)
 {
     f32 x, y, z;
@@ -8577,11 +8479,6 @@ static inline void fn_1_1EBD4_slip(ColiWork *g)
     }
 }
 
-/* retail translates the locked-cache matrix in place (fmadds into the loaded register) */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_lifetimes off
-
 void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx *ctx, void *arg6, int id, f32 arg8)
 {
     Vec3 a;
@@ -8645,14 +8542,14 @@ void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx
         found = 0;
         lbl_8006DAEC();
         off = radius * (side == 0 ? 0.5f : -0.5f);
-        fn_1_1EBD4_translate_x(off);
+        mathutil_mtxA_translate_x(off);
         fn_8006E250((void *)arg0, (void *)&a);
         a.x /= width;
         a.y /= width;
         fn_8006E250((void *)arg1, (void *)&b);
         b.x /= width;
         b.y /= width;
-        psvec_sub(&a, &b, &d);
+        psvec_sub_vec3(&a, &b, &d);
         ra = (a.x * a.x) + (a.y * a.y) - quarter;
         rb = (b.x * b.x) + (b.y * b.y) - quarter;
         inside = sgn * ra <= zero;
@@ -8687,7 +8584,7 @@ void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx
         }
         if (found) {
             psvec_scale_add(&b, &d, t, &q);
-            psvec_sub(arg0, arg1, &e);
+            psvec_sub_vec3(arg0, arg1, &e);
             psvec_scale_add(arg1, &e, t, &c->point);
             c->normal.x = e.x = sgn * q.x;
             c->normal.y = e.y = sgn * q.y;
@@ -8724,9 +8621,9 @@ void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx
         lbl_8006DAEC();
         if (side2 == 3) mathutil_mtxA_rotate_z(COLI_DEG_TO_S16(180.0f));
         if (seg->unk_0 & 1) {
-            fn_1_1EBD4_translate_y(up);
+            mathutil_mtxA_translate_y(up);
         } else {
-            fn_1_1EBD4_translate_y(down);
+            mathutil_mtxA_translate_y(down);
         }
         fn_8006E250((void *)arg0, (void *)&a);
         a.x /= radius;
@@ -8803,7 +8700,6 @@ void fn_1_1EBD4(Vec3 *arg0, Vec3 *arg1, u32 arg2, Segment *seg, Vec3 *scale, Ctx
     }
 }
 
-#pragma opt_lifetimes reset
 #undef GAME_VEC3_H
 #undef LC
 /* fzgx:end fn_1_1EBD4 */
@@ -8988,7 +8884,7 @@ f32 fn_1_1FFA0(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4,
         t = 0.0f;
     }
 
-    psvec_sub(p2, p1, outA);
+    psvec_sub_vec3(p2, p1, outA);
     if (s < 0.0f) {
         s = 0.0f;
     } else if (s > 1.0f) {
@@ -8997,7 +8893,7 @@ f32 fn_1_1FFA0(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4,
     psvec_scale(outA, s, outA);
     psvec_add(p1, outA, outA);
 
-    psvec_sub(p4, p3, outB);
+    psvec_sub_vec3(p4, p3, outB);
     if (t < 0.0f) {
         t = 0.0f;
     } else if (t > 1.0f) {
@@ -9006,7 +8902,7 @@ f32 fn_1_1FFA0(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4,
     psvec_scale(outB, t, outB);
     psvec_add(p3, outB, outB);
 
-    psvec_sub(outB, outA, &diff);
+    psvec_sub_vec3(outB, outA, &diff);
     return fn_1_1FFA0_squared_length(diff.x, diff.y, diff.z);
 }
 /* fzgx:end fn_1_1FFA0 */
@@ -9026,7 +8922,7 @@ f32 fn_1_20258(Fn_1_20258 *self, f32 *out_ratio) {
         ratio = 1.0f;
     } else {
         OSReport("ERROR in coli.c (0) m_search: %08x\n", flags);
-        OSPanic("coli.c", 0x1650,
+        OSPanic("coli.c", VERSION_SELECT(0x1650, 0x1650, 0x1611),
                     "???");
     }
 
@@ -9047,7 +8943,7 @@ f32 fn_1_20258(Fn_1_20258 *self, f32 *out_ratio) {
         scale = prod + (1.0f + t) * (self->field68 - self->field3c);
     } else {
         OSReport("ERROR in coli.c (1) m_search: %08x\n", self->flags);
-        OSPanic("coli.c", 0x1661,
+        OSPanic("coli.c", VERSION_SELECT(0x1661, 0x1661, 0x1622),
                     "???\n");
     }
 
@@ -9076,24 +8972,7 @@ f32 fn_1_20258(Fn_1_20258 *self, f32 *out_ratio) {
 
 #define MTXA ((f32(*)[4])LC_BASE)
 
-/* mtxA translation along its y axis */
 
-static inline void fn_1_203E4_translate_y(f32 (*mtx)[4], f32 d) {
-    f32 x, y, z;
-    x = ((0)[mtx])[1];
-    y = ((1)[mtx])[1];
-    z = ((2)[mtx])[1];
-    x = x * d + mtx[0][3];
-    y = y * d + mtx[1][3];
-    z = z * d + mtx[2][3];
-    mtx[0][3] = x;
-    mtx[1][3] = y;
-    mtx[2][3] = z;
-}
-
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_lifetimes off
 
 void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f32 dir) {
     f32 distance;
@@ -9118,7 +8997,7 @@ void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f
     } else if (flags & 0x1800000) {
         lbl_8006E15C(1.0f, dir, 1.0f);
         mathutil_mtxA_rotate_z(32768.0 * (2.0 * pos * obj->unk_6C));
-        fn_1_203E4_translate_y(mtx = MTXA, 0.5 * -obj->unk_68);
+        mathutil_mtxA_translate_y(0.5 * -obj->unk_68);
         if (noOut == 0 && (obj->unk_7C & 1)) {
             mathutil_mtxA_rotate_z_s_c(0.0f, -1.0f);
         }
@@ -9141,7 +9020,7 @@ void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f
                 pos = (pos - (f32)(sign * half)) / (poolHalf - (f64)(2.0 * half));
                 mathutil_mtxA_translate_x(poolHalf * (sign * obj->unk_3C));
                 mathutil_mtxA_rotate_z(32768.0f * pos);
-                fn_1_203E4_translate_y(mtx = MTXA, 0.5 * -obj->unk_40);
+                mathutil_mtxA_translate_y(0.5 * -obj->unk_40);
             }
         }
         if (noOut == 0 && (obj->unk_7C & 1)) {
@@ -9149,7 +9028,7 @@ void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f
         }
     } else {
         OSReport("ERROR in coli.c (2) m_search: %08x\n", flags);
-        OSPanic("coli.c", 0x16A5, "???\n");
+        OSPanic("coli.c", VERSION_SELECT(0x16A5, 0x16A5, 0x1666), "???\n");
     }
     if (noOut) {
         mtx = MTXA;
@@ -9157,7 +9036,6 @@ void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f
     }
 }
 
-#pragma opt_lifetimes reset
 
 #undef GAME_VEC3_H
 #undef MTXA
@@ -9189,7 +9067,7 @@ void fn_1_207DC(struct fn_1_207DC_obj *obj, void *out, f32 x) {
         t = 1.0f;
     } else {
         OSReport("ERROR in coli.c (0) m_search: %08x\n", flags);
-        OSPanic("coli.c", 0x1650, "???");
+        OSPanic("coli.c", VERSION_SELECT(0x1650, 0x1650, 0x1611), "???");
     }
 
     flags2 = obj->unk_7C;
@@ -9204,7 +9082,7 @@ void fn_1_207DC(struct fn_1_207DC_obj *obj, void *out, f32 x) {
         val = d2 + (1.0f + prod) * (obj->unk_68 - obj->unk_3C);
     } else {
         OSReport("ERROR in coli.c (1) m_search: %08x\n", flags2);
-        OSPanic("coli.c", 0x1661, "???\n");
+        OSPanic("coli.c", VERSION_SELECT(0x1661, 0x1661, 0x1622), "???\n");
     }
 
     set_f32(&arg6, t);
@@ -9402,8 +9280,8 @@ s32 fn_1_20A5C(Vec3 *pos, f32 *out_t) {
                 in0 = -thr <= d0;
             }
             if (in0 && in1) {
-                psvec_sub(&rec->b, &rec->a, &d);
-                psvec_sub(&rec->a, pos, &e);
+                psvec_sub_vec3(&rec->b, &rec->a, &d);
+                psvec_sub_vec3(&rec->a, pos, &e);
                 de = fn_1_20A5C_dot(&d, &e);
                 dd = fn_1_20A5C_dot(&d, &d);
                 t = -de / dd;
@@ -9421,7 +9299,7 @@ s32 fn_1_20A5C(Vec3 *pos, f32 *out_t) {
                     ee = e.z * e.z + ee;
                     dist = lbl_8006D0B4(ee);
                 } else {
-                    psvec_sub(&rec->b, pos, &f);
+                    psvec_sub_vec3(&rec->b, pos, &f);
                     ee = fn_1_20A5C_dot(&e, &e);
                     ff = fn_1_20A5C_dot(&f, &f);
                     if (ee < ff) {
@@ -9568,7 +9446,7 @@ s32 fn_1_210A8(Vec3 *pos, f32 *out_t, s32 index, s32 mode, Vec3 *out_pos) {
             result = cur;
             *out_t = d0 / (d0 + d1);
             if (out_pos != NULL) {
-                psvec_sub(&rec->unk_34, &rec->unk_18, &lbl_801A66CC->delta);
+                psvec_sub_vec3(&rec->unk_34, &rec->unk_18, &lbl_801A66CC->delta);
                 psvec_scale_add(&rec->unk_18, &lbl_801A66CC->delta, *out_t, out_pos);
             }
             break;
@@ -10137,7 +10015,7 @@ s32 fn_1_224F8(Vec3 *start, Vec3 *end, u32 *mask) {
         p0.y /= sy;
         p1.x /= sx;
         p1.y /= sy;
-        psvec_sub(&p0, &p1, &delta);
+        psvec_sub_vec3(&p0, &p1, &delta);
         t = -(p0.z / delta.z);
         psvec_scale_add(&p0, &delta, t, &hit);
         if (gate->round) {

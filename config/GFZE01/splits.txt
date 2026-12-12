@@ -1015,10 +1015,14 @@ dol/os/OSThread.c:
 	.sbss       start:0x801A67F8 end:0x801A6808 align:4
 
 dol/adx/adx_tlk.c:
-	.text       start:0x8004B7F4 end:0x8004D220 align:4
-	.rodata     start:0x800909C0 end:0x80091098 align:8
+	.text       start:0x8004B7F4 end:0x8004D18C align:4
+	.rodata     start:0x800909C0 end:0x80091068 align:8
 	.data       start:0x8012B910 end:0x8012B918 align:4
 	.bss        start:0x8017E568 end:0x8017E5A8 align:8
+
+dol/adx/adx_tlk2.c:
+	.text       start:0x8004D18C end:0x8004D220 align:4
+	.rodata     start:0x80091068 end:0x80091098 align:8
 
 dol/trk/msghndlr.c:
 	.text       start:0x8008983C end:0x8008A80C align:4

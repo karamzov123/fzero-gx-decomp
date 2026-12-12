@@ -1,3 +1,4 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
 #include "rel/customize/globals.h"
 #include "rel/customize/toolkit_render.h"
@@ -5,6 +6,21 @@
 #include "rel/customize/toolkit.h"
 #include "font.h"
 #include "game/pad.h"
+#include "version.h"
+
+#if VERSION == VERSION_JPN
+#define TOOLKIT_IMAGE(id) ((id) - 1)
+#define TOOLKIT_TEXT(usa, jpn) jpn
+#else
+#define TOOLKIT_IMAGE(id) (id)
+#define TOOLKIT_TEXT(usa, jpn) usa
+#endif
+
+#if VERSION == VERSION_PAL
+#define TOOLKIT_EURO(de, fr, es, it) de, fr, es, it
+#else
+#define TOOLKIT_EURO(de, fr, es, it) "", "", "", ""
+#endif
 
 
 
@@ -277,24 +293,24 @@ void fn_3_1A068();
 void fn_3_1A2EC();
 
 Tool lbl_3_data_3618[18] = {
-    { 0x00000000, 0x8629, 0x8617, {0}, 0 },
-    { 0x00010000, 0x8624, 0x8612, {0}, 0 },
-    { 0x00020000, 0x8628, 0x8616, {0}, 0 },
-    { 0x00030000, 0x8625, 0x8613, {0}, 0 },
-    { 0x00040000, 0x8620, 0x860E, {0}, 0 },
-    { 0x00050000, 0x8631, 0x861D, {0}, 0 },
-    { 0x00060000, 0x8627, 0x8615, {0}, 0 },
-    { 0x00070000, 0x8621, 0x860F, {0}, 0 },
-    { 0x00080000, 0x8632, 0x861E, {0}, 0 },
-    { 0x00090000, 0x862E, 0x861A, {0}, 0 },
-    { 0x000A0000, 0x862D, 0x8619, {0}, 0 },
-    { 0x000B0000, 0x862F, 0x861B, {0}, 0 },
-    { 0x000C0000, 0x8622, 0x8610, {0}, 0 },
-    { 0x000D0000, 0x8633, 0x861F, {0}, 0 },
-    { 0x000E0000, 0x862C, 0x8618, {0}, 0 },
-    { 0x000F0000, 0x8626, 0x8614, {0}, 0 },
-    { 0x00100000, 0x8630, 0x861C, {0}, 0 },
-    { 0x00110000, 0x8623, 0x8611, {0}, 0 },
+    { 0x00000000, TOOLKIT_IMAGE(0x8629), TOOLKIT_IMAGE(0x8617), {0}, 0 },
+    { 0x00010000, TOOLKIT_IMAGE(0x8624), TOOLKIT_IMAGE(0x8612), {0}, 0 },
+    { 0x00020000, TOOLKIT_IMAGE(0x8628), TOOLKIT_IMAGE(0x8616), {0}, 0 },
+    { 0x00030000, TOOLKIT_IMAGE(0x8625), TOOLKIT_IMAGE(0x8613), {0}, 0 },
+    { 0x00040000, TOOLKIT_IMAGE(0x8620), TOOLKIT_IMAGE(0x860E), {0}, 0 },
+    { 0x00050000, TOOLKIT_IMAGE(0x8631), TOOLKIT_IMAGE(0x861D), {0}, 0 },
+    { 0x00060000, TOOLKIT_IMAGE(0x8627), TOOLKIT_IMAGE(0x8615), {0}, 0 },
+    { 0x00070000, TOOLKIT_IMAGE(0x8621), TOOLKIT_IMAGE(0x860F), {0}, 0 },
+    { 0x00080000, TOOLKIT_IMAGE(0x8632), TOOLKIT_IMAGE(0x861E), {0}, 0 },
+    { 0x00090000, TOOLKIT_IMAGE(0x862E), TOOLKIT_IMAGE(0x861A), {0}, 0 },
+    { 0x000A0000, TOOLKIT_IMAGE(0x862D), TOOLKIT_IMAGE(0x8619), {0}, 0 },
+    { 0x000B0000, TOOLKIT_IMAGE(0x862F), TOOLKIT_IMAGE(0x861B), {0}, 0 },
+    { 0x000C0000, TOOLKIT_IMAGE(0x8622), TOOLKIT_IMAGE(0x8610), {0}, 0 },
+    { 0x000D0000, TOOLKIT_IMAGE(0x8633), TOOLKIT_IMAGE(0x861F), {0}, 0 },
+    { 0x000E0000, TOOLKIT_IMAGE(0x862C), TOOLKIT_IMAGE(0x8618), {0}, 0 },
+    { 0x000F0000, TOOLKIT_IMAGE(0x8626), TOOLKIT_IMAGE(0x8614), {0}, 0 },
+    { 0x00100000, TOOLKIT_IMAGE(0x8630), TOOLKIT_IMAGE(0x861C), {0}, 0 },
+    { 0x00110000, TOOLKIT_IMAGE(0x8623), TOOLKIT_IMAGE(0x8611), {0}, 0 },
 };
 
 void (*lbl_3_data_3738[18])() = {
@@ -304,32 +320,32 @@ void (*lbl_3_data_3738[18])() = {
 };
 
 char *lbl_3_data_3A24[18][6] = {
-    {"Draw", "", "", "", "", "\223_\202\360\202\251\202\253\202\334\202\267"},
-    {"Erase", "", "", "", "", "\223_\202\360\217\301\202\265\202\334\202\267"},
-    {"Fill", "", "", "", "", "\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
-    {"Draw a Line", "", "", "", "", "\220\374\202\360\210\370\202\253\202\334\202\267"},
-    {"Draw a Circle", "", "", "", "", "\211~\202\360\202\251\202\253\202\334\202\267"},
-    {"Draw a Rectangle", "", "", "", "", "\216l\212p\214`\202\360\202\251\202\253\202\334\202\267"},
-    {"Enlarge the Edit Screen", "", "", "", "", "\203G\203f\203B\203b\203g\211\346\226\312\202\360\212g\221\345\202\265\202\334\202\267"},
-    {"Draw and Fill a Circle", "", "", "", "", "\211~\202\360\202\251\202\242\202\304\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
-    {"Draw and Fill a Rectangle", "", "", "", "", "\216l\212p\214`\202\360\202\251\202\242\202\304\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
-    {"Rotate Emblem", "", "", "", "", "\203G\203\223\203u\203\214\203\200\202\360\211\361\223]\202\265\202\334\202\267"},
-    {"Invert Emblem", "", "", "", "", "\203G\203\223\203u\203\214\203\200\202\360\224\275\223]\202\265\202\334\202\267"},
-    {"Load a Sample", "", "", "", "", "\203T\203\223\203v\203\213\202\360\203\215\201[\203h\202\265\202\334\202\267"},
-    {"Clear Emblem", "", "", "", "", "\203G\203\223\203u\203\214\203\200\202\360\217\301\202\265\202\334\202\267"},
-    {"Undo Operation", "", "", "", "", "\221\200\215\354\202\360\216\346\202\350\217\301\202\265\202\334\202\267"},
-    {"Redo Operation", "", "", "", "", "\221\200\215\354\216\346\202\350\217\301\202\265\202\360\226\337\202\265\202\334\202\267"},
-    {"Load Emblem", "", "", "", "", "\203G\203\223\203u\203\214\203\200\202\360\203\215\201[\203h\202\265\202\334\202\267"},
-    {"Save Emblem", "", "", "", "", "\203G\203\223\203u\203\214\203\200\202\360\203Z\201[\203u\202\265\202\334\202\267"},
-    {"Close the Editor", "", "", "", "", "\203G\203f\203B\203^\202\360\217I\227\271\202\265\202\334\202\267"}
+    {TOOLKIT_TEXT("Draw", "Plot Points"), TOOLKIT_EURO("Zeichnen", "Dessiner", "Dibujar", "Disegna"), VERSION_SELECT("\223_\202\360\202\251\202\253\202\334\202\267", "\223_\202\360\225`\202\253\202\334\202\267", "\223_\202\360\202\251\202\253\202\334\202\267")},
+    {TOOLKIT_TEXT("Erase", "Delete Points"), TOOLKIT_EURO("L\366schen", "Effacer", "Borrar", "Cancella"), "\223_\202\360\217\301\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Fill", "Paint"), TOOLKIT_EURO("Ausf\374llen", "Remplir", "Rellenar", "Riempi"), "\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
+    {"Draw a Line", TOOLKIT_EURO("Linie zeichnen", "Tracer une ligne", "Dibujar una l\355nea", "Disegna una linea"), "\220\374\202\360\210\370\202\253\202\334\202\267"},
+    {"Draw a Circle", TOOLKIT_EURO("Kreis zeichnen", "Tracer un cercle", "Dibujar un c\355rculo", "Disegna un cerchio"), "\211~\202\360\202\251\202\253\202\334\202\267"},
+    {TOOLKIT_TEXT("Draw a Rectangle", "Draw Geometrically"), TOOLKIT_EURO("Rechteck zeichnen", "Tracer un rectangle", "Dibujar un rect\341ngulo", "Disegna un rettangolo"), "\216l\212p\214`\202\360\202\251\202\253\202\334\202\267"},
+    {"Enlarge the Edit Screen", TOOLKIT_EURO("Entwurfsfenster vergr\366\337ern", "Agrandir l'\351cran de l'\351diteur", "Acercar pantalla", "Zooma sulla finestra di lavoro"), "\203G\203f\203B\203b\203g\211\346\226\312\202\360\212g\221\345\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Draw and Fill a Circle", "Draw and Paint a Circle"), TOOLKIT_EURO("Kreis zeichnen und ausf\374llen", "Tracer et remplir un cercle", "Dibujar y rellenar un c\355rculo", "Disegna e Riempi un cerchio"), "\211~\202\360\202\251\202\242\202\304\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Draw and Fill a Rectangle", "Draw Geometrically and Paint"), TOOLKIT_EURO("Rechteck zeichnen und ausf\374llen", "Tracer et remplir un rectangle", "Dibujar y rellenar un rect\341ngulo", "Disegna e Riempi un rettangolo"), "\216l\212p\214`\202\360\202\251\202\242\202\304\202\312\202\350\202\302\202\324\202\265\202\334\202\267"},
+    {"Rotate Emblem", TOOLKIT_EURO("Abzeichen drehen", "Pivoter l'embl\350me", "Girar el escudo", "Ruota simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\211\361\223]\202\265\202\334\202\267"},
+    {"Invert Emblem", TOOLKIT_EURO("Abzeichen umdrehen", "Inverser l'embl\350me", "Invertir escudo", "Rovescia simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\224\275\223]\202\265\202\334\202\267"},
+    {"Load a Sample", TOOLKIT_EURO("Beispiel laden", "Charger un embl\350me original", "Cargar una muestra", "Carica un campione"), "\203T\203\223\203v\203\213\202\360\203\215\201[\203h\202\265\202\334\202\267"},
+    {"Clear Emblem", TOOLKIT_EURO("Abzeichen l\366schen", "Effacer l'embl\350me", "Borrar escudo", "Cancella simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\217\301\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Undo Operation", "Cancel Operation"), TOOLKIT_EURO("R\374ckg\344ngig machen", "Annuler l'op\351ration", "Deshacer", "Annulla operazione"), "\221\200\215\354\202\360\216\346\202\350\217\301\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Redo Operation", "Undo Operation Cancel"), TOOLKIT_EURO("Neu", "Refaire l'op\351ration", "Rehacer", "Ripeti operazione"), "\221\200\215\354\216\346\202\350\217\301\202\265\202\360\226\337\202\265\202\334\202\267"},
+    {"Load Emblem", TOOLKIT_EURO("Abzeichen laden", "Charger un embl\350me", "Cargar escudo", "Carica simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\203\215\201[\203h\202\265\202\334\202\267"},
+    {"Save Emblem", TOOLKIT_EURO("Abzeichen speichern", "Sauvegarder l'embl\350me", "Guardar escudo", "Salva simbolo"), "\203G\203\223\203u\203\214\203\200\202\360\203Z\201[\203u\202\265\202\334\202\267"},
+    {TOOLKIT_TEXT("Close the Editor", "Close Emblem Editor"), TOOLKIT_EURO("Editor schlie\337en", "Quitter l'\351diteur", "Cerrar el editor", "Esci dall'Editor"), "\203G\203f\203B\203^\202\360\217I\227\271\202\265\202\334\202\267"}
 };
 
 char *lbl_3_data_3C94[5][6] = {
-    {"Is it OK to quit\077", "", "", "", "", "\217I\227\271\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H"},
-    {"OK to erase the emblem\077", "", "", "", "", "\203G\203\223\203u\203\214\203\200\202\360\217\301\202\265\202\304\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H"},
-    {"Load a sample\077", "", "", "", "", "\203T\203\223\203v\203\213\202\360\203\215\201[\203h\202\265\202\334\202\267\202\251\201H"},
-    {"YES", "", "", "", "", "\202\315\202\242"},
-    {"NO", "", "", "", "", "\202\242\202\242\202\246"}
+    {"Is it OK to quit\077", TOOLKIT_EURO("Editor verlassen\077", "Voulez-vous vraiment quitter\077", "\277Quieres salir\077", "Uscire\077"), "\217I\227\271\202\265\202\304\202\340\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H"},
+    {"OK to erase the emblem\077", TOOLKIT_EURO("Abzeichen l\366schen\077", "Voulez-vous effacer l'embl\350me\077", "\277Quieres borrar el escudo\077", "Cancellare simbolo\077"), "\203G\203\223\203u\203\214\203\200\202\360\217\301\202\265\202\304\202\346\202\353\202\265\202\242\202\305\202\267\202\251\201H"},
+    {TOOLKIT_TEXT("Load a sample\077", ""), TOOLKIT_EURO("Beispiel laden\077", "Voulez-vous charger cet embl\350me\077", "\277Quieres cargar una muestra\077", "Carica un campione\077"), "\203T\203\223\203v\203\213\202\360\203\215\201[\203h\202\265\202\334\202\267\202\251\201H"},
+    {TOOLKIT_TEXT("YES", "Yes"), TOOLKIT_EURO("JA", "OUI", "S\315", "S\315"), "\202\315\202\242"},
+    {TOOLKIT_TEXT("NO", "No"), TOOLKIT_EURO("NEIN", "NON", "NO", "NO"), "\202\242\202\242\202\246"}
 };
 
 Obj_3_bss_A2438 lbl_3_bss_A2438;
@@ -353,7 +369,7 @@ static inline void InitCustomizeState(Obj_3_bss_A2438 *p) {
 void fn_3_1857C(void) {
     InitCustomizeState(&lbl_3_bss_A2438);
     lbl_3_bss_A2438.unk_0 = 0;
-    lbl_3_bss_A2454 = fn_1_45D0(lbl_801A6410, 0x2000, "toolkit.c", 0x8C);
+    lbl_3_bss_A2454 = fn_1_45D0(lbl_801A6410, 0x2000, "toolkit.c", VERSION_SELECT(0x8C, 0x8D, 0x8C));
     lbl_3_bss_A2458[0] = 1;
 }
 
@@ -535,6 +551,9 @@ static inline void fade_set(u16 *value, int updated) { *value = clamp(updated, 4
 #define fade_add(value, delta) fade_set(value, *(value) + (delta))
 typedef struct { char *line[6]; } MessageRow;
 typedef struct { char *quit; u8 pad_4[20]; char *erase; u8 pad_1C[20]; char *load; u8 pad_34[20]; char *yes; u8 pad_4C[20]; char *no; } MessageColumn;
+#if VERSION == VERSION_PAL
+void fn_3_1C364(Obj_3_bss_A2438 *state, f32 scale_x, f32 scale_y, s32 language);
+#endif
 void fn_3_18960(u32 arg0) {
 
 Obj_3_bss_A2438 *state;
@@ -554,23 +573,23 @@ lbl_3_bss_A2438.unk_16 = clamp(lbl_3_bss_A2438.unk_16 - 1, 10);
 else
 lbl_3_bss_A2438.unk_16 = clamp(lbl_3_bss_A2438.unk_16 + 1, 10);
 p = lbl_1_rodata_26F8 ;
-p.image = 0x863e; p.x = 24.0f; p.y = 86.0f; p.z = 100.0f; p.flags = 5; fn_1_4F734(&p) ;
+p.image = TOOLKIT_IMAGE(0x863e); p.x = 24.0f; p.y = 86.0f; p.z = 100.0f; p.flags = 5; fn_1_4F734(&p) ;
 for (i = 0; i < 6; i++) {
 p = lbl_1_rodata_26F8 ;
-p.image = 0x8608; p.x = 24.0f; p.y = (i * 46 + 113);
+p.image = TOOLKIT_IMAGE(0x8608); p.x = 24.0f; p.y = (i * 46 + 113);
 p.z = 100.0f; p.flags = 5; fn_1_4F734(&p) ;
 }
 p = lbl_1_rodata_26F8 ;
-p.image = 0x863f; p.x = 24.0f; p.y = 385.0f; p.z = 100.0f; p.flags = 5; fn_1_4F734(&p) ;
+p.image = TOOLKIT_IMAGE(0x863f); p.x = 24.0f; p.y = 385.0f; p.z = 100.0f; p.flags = 5; fn_1_4F734(&p) ;
 p = lbl_1_rodata_26F8 ;
-p.image = 0x863b; p.x = 170.0f; p.y = 104.0f; p.z = 100.0f; p.flags = 5; fn_1_4F734(&p) ;
+p.image = TOOLKIT_IMAGE(0x863b); p.x = 170.0f; p.y = 104.0f; p.z = 100.0f; p.flags = 5; fn_1_4F734(&p) ;
 p = lbl_1_rodata_26F8 ;
-p.image = 0x860c; p.x = 40.0f; p.y = 96.0f; p.z = 90.0f; p.flags = 5; fn_1_4F734(&p) ;
+p.image = TOOLKIT_IMAGE(0x860c); p.x = 40.0f; p.y = 96.0f; p.z = 90.0f; p.flags = 5; fn_1_4F734(&p) ;
 state = &lbl_3_bss_A2438;
 xoff = (state->unk_F % 3) * 48;
 p = lbl_1_rodata_26F8 ;
 yoff = (state->unk_F / 3) * 46;
-p.image = 0x8604;
+p.image = TOOLKIT_IMAGE(0x8604);
 p.x = xoff + 19; p.y = yoff + 104;
 p.alpha = 0.5f + lbl_3_bss_A2438.unk_16 / 20.0f;
 p.z = 90.0f; p.flags = 5; fn_1_4F734(&p) ;
@@ -620,10 +639,18 @@ if (fn_3_19C94() == 17) {
 p = lbl_1_rodata_26F8 ;
 p.image = 12; p.x = 320.0f; p.y = 248.0f; p.z = 20.0f; p.alpha = 1.0f; p.flags = 10;
 fn_1_50A90(&p,7,7,360,68);
-fn_1_49410(); fn_1_4955C(0.8f,0.8f); fn_1_496FC(320.0f,240.0f);
+fn_1_49410(); fn_1_4955C(0.8f,0.8f);
+#if VERSION == VERSION_PAL
+if (lbl_801A66B4 == 4) fn_1_496FC(330.0f,240.0f); else fn_1_496FC(320.0f,240.0f);
+#else
+fn_1_496FC(320.0f,240.0f);
+#endif
 fn_1_495C8(9); fn_1_495B0(0x80000000);
 if (lbl_801A66B4 != 5) fn_1_49590(0.5f);
 fn_1_4AE0C(((char *)(((u8 *)"%s\n"))) , ((MessageRow *)lbl_3_data_3C94)[0].line[lbl_801A66B4] );
+#if VERSION == VERSION_PAL
+fn_3_1C364(&lbl_3_bss_A2438, 0.8f, 0.8f, lbl_801A66B4);
+#else
 fn_1_4AE0C((char *)"%s%s%s   %s%s%s\n",
 lbl_3_bss_A2438.unk_10 ? (char *)"/bcfff200/" : (char *)"/bcffffff/",
 (char *)lbl_3_data_3C94[3][lbl_801A66B4],
@@ -631,15 +658,25 @@ lbl_3_bss_A2438.unk_10 ? (char *)"/bcfff200/" : (char *)"/bcffffff/",
 lbl_3_bss_A2438.unk_10 ? (char *)"/bcffffff/" : (char *)"/bcfff200/",
 (char *)lbl_3_data_3C94[4][lbl_801A66B4],
 (char *)"/bcffffff/");
+#endif
 }
 if (fn_3_19C94() == 12) {
 p = lbl_1_rodata_26F8 ;
 p.image = 12; p.x = 320.0f; p.y = 248.0f; p.z = 20.0f; p.alpha = 1.0f; p.flags = 10;
 fn_1_50A90(&p,7,7,400,68);
-fn_1_49410(); fn_1_4955C(0.8f,0.8f); fn_1_496FC(320.0f,240.0f); fn_1_495B0(0x80000000);
+fn_1_49410(); fn_1_4955C(0.8f,0.8f); fn_1_496FC(320.0f,240.0f);
+#if VERSION == VERSION_PAL
+fn_1_495C8(9); fn_1_495B0(0x80000000);
+if (lbl_801A66B4 != 5) fn_1_49590(0.5f);
+#else
+fn_1_495B0(0x80000000);
 if (lbl_801A66B4 != 5) fn_1_49590(0.5f);
 fn_1_495C8(9);
+#endif
 fn_1_4AE0C(((char *)(((u8 *)"%s\n"))) , (char *)lbl_3_data_3C94[1][lbl_801A66B4] );
+#if VERSION == VERSION_PAL
+fn_3_1C364(&lbl_3_bss_A2438, 0.8f, 0.8f, lbl_801A66B4);
+#else
 fn_1_4AE0C((char *)"%s%s%s   %s%s%s\n",
 lbl_3_bss_A2438.unk_10 ? (char *)"/bcfff200/" : (char *)"/bcffffff/",
 (char *)lbl_3_data_3C94[3][lbl_801A66B4],
@@ -647,6 +684,7 @@ lbl_3_bss_A2438.unk_10 ? (char *)"/bcfff200/" : (char *)"/bcffffff/",
 lbl_3_bss_A2438.unk_10 ? (char *)"/bcffffff/" : (char *)"/bcfff200/",
 (char *)lbl_3_data_3C94[4][lbl_801A66B4],
 (char *)"/bcffffff/");
+#endif
 }
 if (fn_3_19C94() == 15 || fn_3_19C94() == 16) {
 if (lbl_3_bss_A2458[0] || ((s32)lbl_3_bss_A179C != 0)) lbl_3_bss_A1798 = 0;
@@ -676,7 +714,7 @@ yoff = lbl_3_bss_A2438.unk_15 * 72;
 p = lbl_1_rodata_26F8 ;
 xoff = lbl_3_bss_A2438.unk_14;
 xoff *= 75;
-p.image = 0x8604; p.x = xoff + 125; p.y = yoff + 86; p.z = 20.0f; p.flags = 5; fn_1_4F734(&p) ;
+p.image = TOOLKIT_IMAGE(0x8604); p.x = xoff + 125; p.y = yoff + 86; p.z = 20.0f; p.flags = 5; fn_1_4F734(&p) ;
 p.x = xoff + 188; p.y = yoff + 86; p.z = 20.0f; p.flags = 0x80005; fn_1_4F734(&p) ;
 p.x = xoff + 125; p.y = yoff + 151; p.z = 20.0f; p.flags = 0x100005; fn_1_4F734(&p) ;
 p.x = xoff + 188; p.y = yoff + 151; p.z = 20.0f; p.flags |= 0x80000; fn_1_4F734(&p) ;
@@ -700,8 +738,20 @@ p.image = 12; p.x = 320.0f; p.y = 248.0f; p.z = 18.0f; p.alpha = 1.0f; p.flags =
 fn_1_50A90(&p,7,7,360,68);
 fn_1_49410(); fn_1_4955C(0.8f,0.8f); fn_1_496FC(320.0f,240.0f); fn_1_4954C(12.0f);
 fn_1_495C8(9); fn_1_495B0(0x80000000);
+#if VERSION == VERSION_PAL
+if (lbl_801A66B4 != 5) {
+fn_1_49590(0.5f);
+if (lbl_801A66B4 == 2) {
+fn_1_496FC(320.0f,232.0f); fn_1_4955C(0.65f,0.65f);
+}
+}
+#else
 if (lbl_801A66B4 != 5) fn_1_49590(0.5f);
+#endif
 fn_1_4AE0C(((char *)(((u8 *)"%s\n"))) ,(char *)lbl_3_data_3C94[2][lbl_801A66B4] );
+#if VERSION == VERSION_PAL
+fn_3_1C364(&lbl_3_bss_A2438, 0.8f, 0.8f, lbl_801A66B4);
+#else
 fn_1_4AE0C((char *)"%s%s%s   %s%s%s\n",
 lbl_3_bss_A2438.unk_10 ? (char *)"/bcfff200/" : (char *)"/bcffffff/",
 (char *)lbl_3_data_3C94[3][lbl_801A66B4],
@@ -709,6 +759,7 @@ lbl_3_bss_A2438.unk_10 ? (char *)"/bcfff200/" : (char *)"/bcffffff/",
 lbl_3_bss_A2438.unk_10 ? (char *)"/bcffffff/" : (char *)"/bcfff200/",
 (char *)lbl_3_data_3C94[4][lbl_801A66B4],
 (char *)"/bcffffff/");
+#endif
 }
 }
 }
@@ -719,7 +770,7 @@ if (fn_3_19C94() == 13 || fn_3_19C94() == 14) fn_3_146BC(arg0);
 
 
 void fn_3_19C50(void) {
-    fn_1_46B4(lbl_801A6410, lbl_3_bss_A2454, "toolkit.c", 0x294);
+    fn_1_46B4(lbl_801A6410, lbl_3_bss_A2454, "toolkit.c", VERSION_SELECT(0x294, 0x297, 0x294));
 }
 
 u8 fn_3_19C94(void) {
@@ -2024,3 +2075,19 @@ d2 = d2 + (2.0f + ((fn_3_1BF08_f32)(4.0f * y) - (fn_3_1BF08_f32)(4.0f * x)));
 }
 }
 }
+
+#if VERSION == VERSION_PAL
+/* GFZP01 only: the yes/no line of the confirm box, which GFZE01 prints inline in fn_3_18960. */
+void fn_3_1C364(Obj_3_bss_A2438 *state, f32 scale_x, f32 scale_y, s32 language) {
+if (language != 5) fn_1_496FC(320.0f, 260.0f);
+fn_1_495C8(9);
+fn_1_4955C(scale_x, scale_y);
+fn_1_4AE0C((char *)"%s%s%s   %s%s%s\n",
+state->unk_10 ? (char *)"/bcfff200/" : (char *)"/bcffffff/",
+(char *)lbl_3_data_3C94[3][lbl_801A66B4],
+(char *)"/bcffffff/",
+state->unk_10 ? (char *)"/bcffffff/" : (char *)"/bcfff200/",
+(char *)lbl_3_data_3C94[4][lbl_801A66B4],
+(char *)"/bcffffff/");
+}
+#endif

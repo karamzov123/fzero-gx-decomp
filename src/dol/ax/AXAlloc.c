@@ -33,11 +33,6 @@ struct AXAllocBlock {
     u32 unk_3C;
 };
 
-struct AXAllocStack {
-    AXVPBNode *head[32];
-    AXVPBNode *tail[32];
-};
-
 static AXVPBNode *__AXStackHead[32];
 static AXVPBNode *__AXStackTail[32];
 u32 lbl_801A6AB8;
@@ -227,82 +222,75 @@ void fn_80020ABC(AXVPBNode *arg0) {
     OSRestoreInterrupts(v0);
 }
 
-static inline AXVPBNode **fn_80020B3C_array_read(AXVPBNode **array) { return array; }
-#pragma opt_common_subs off
-u32 fn_80020B3C(u32 arg0, u32 arg1, u32 arg2) {
-    AXVPBNode *node;
-    struct AXAllocStack *p;
-    AXVPBNode *a;
-    AXVPBNode *r;
-    AXVPBNode **hp;
-    AXVPBNode **tp;
-    AXVPBNode *b;
-    AXVPBNode **slot;
-    u32 idx;
-    u32 i;
-    BOOL irq;
+static inline AXVPBNode *__AXPopFreeStack(void) {
+    AXVPBNode *voice;
 
-    idx = arg0;
-    p = (struct AXAllocStack *)__AXStackHead;
-    irq = OSDisableInterrupts();
-    r = fn_80020B3C_array_read(p->head)[0];
-    if (r != 0) {
-        p->head[0] = r->next;
+    voice = __AXStackHead[0];
+    if (voice) {
+        __AXStackHead[0] = voice->next;
     }
-    node = r;
-    if (node == 0) {
-        hp = &p->head[1];
-        tp = &p->tail[1];
-        for (i = 1; i < idx; i++) {
-            a = *hp;
-            r = 0;
-            if (a != 0) {
-                b = *tp;
-                if (a == b) {
-                    r = a;
-                    *tp = 0;
-                    *hp = 0;
-                } else if (b != 0) {
-                    r = b;
-                    *tp = b->prev;
-                    (*tp)->next = 0;
+    return voice;
+}
+
+static inline void __AXPushStackHead(AXVPBNode *voice, u32 priority) {
+    voice->next = __AXStackHead[priority];
+    voice->prev = 0;
+    if (voice->next) {
+        __AXStackHead[priority]->prev = voice;
+        __AXStackHead[priority] = voice;
+    } else {
+        __AXStackTail[priority] = voice;
+        __AXStackHead[priority] = voice;
+    }
+    voice->index = priority;
+}
+
+static inline AXVPBNode *__AXPopStackFromBottom(u32 priority) {
+    AXVPBNode *voice = 0;
+
+    if (__AXStackHead[priority]) {
+        if (__AXStackHead[priority] == __AXStackTail[priority]) {
+            voice = __AXStackHead[priority];
+            __AXStackHead[priority] = __AXStackTail[priority] = 0;
+        } else if (__AXStackTail[priority]) {
+            voice = __AXStackTail[priority];
+            __AXStackTail[priority] = voice->prev;
+            __AXStackTail[priority]->next = 0;
+        }
+    }
+    return voice;
+}
+
+u32 fn_80020B3C(u32 priority, u32 callback, u32 user_context) {
+    u32 interrupts;
+    AXVPBNode *voice;
+    u32 i;
+
+    interrupts = OSDisableInterrupts();
+    voice = __AXPopFreeStack();
+    if (voice == 0) {
+        for (i = 1; i < priority; i++) {
+            voice = __AXPopStackFromBottom(i);
+            if (voice) {
+                if (voice->unk_146 == 1) {
+                    voice->unk_20 = 1;
                 }
-            }
-            node = r;
-            if (r != 0) {
-                if (r->unk_146 == 1) {
-                    r->unk_20 = 1;
-                }
-                if (r->unk_10 != 0) {
-                    ((void (*)(AXVPBNode *))r->unk_10)(node);
+                if (voice->unk_10 != 0) {
+                    ((void (*)(AXVPBNode *))voice->unk_10)(voice);
                 }
                 break;
             }
-            hp++;
-            tp++;
         }
     }
-    if (node != 0) {
-        slot = &p->head[idx];
-        (void) slot;  /* fzgx: keeps the web at its definition */
-        node->next = *slot;
-        node->prev = 0;
-        if (node->next != 0) {
-            (*slot)->prev = node;
-            *slot = node;
-        } else {
-            p->tail[idx] = node;
-            *slot = node;
-        }
-        node->index = idx;
-        node->unk_10 = arg1;
-        node->unk_14 = arg2;
-        fn_80022E68(node);
+    if (voice) {
+        __AXPushStackHead(voice, priority);
+        voice->unk_10 = callback;
+        voice->unk_14 = user_context;
+        fn_80022E68(voice);
     }
-    OSRestoreInterrupts(irq);
-    return (u32)node;
+    OSRestoreInterrupts(interrupts);
+    return (u32)voice;
 }
-#pragma opt_common_subs reset
 
 void fn_80020CB0(AXVPBNode *arg0, u32 arg1) {
     BOOL v0;

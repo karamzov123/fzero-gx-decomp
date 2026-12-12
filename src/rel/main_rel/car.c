@@ -8688,12 +8688,11 @@ u32 fn_1_862A8(u32 arg0, struct fn_1_862A8_Arg1 *arg1) {
 /* fzgx:end fn_1_862A8 */
 
 /* fzgx:begin fn_1_862D4 */
-/* WARNING: compiler-diff device, not original code */
-__declspec(section ".rodata") static Vec3 zero_7C = {0.0f, 0.0f, 0.0f};
-
 void fn_1_862D4(int index, Vec3 *out) {
     if ((int)fn_80007CDC((f32 *)&lbl_1_bss_6D838[index].pos) != 0) {
-        *out = zero_7C;
+        Vec3 zero = {0.0f, 0.0f, 0.0f};
+
+        *out = zero;
     } else {
         *out = lbl_1_bss_6D838[index].pos;
     }
@@ -8795,12 +8794,11 @@ f32 fn_1_86574(int index) {
 /* fzgx:end fn_1_86574 */
 
 /* fzgx:begin fn_1_8658C */
-/* WARNING: compiler-diff device, not original code */
-__declspec(section ".rodata") static Vec3 zero_88 = {0.0f, 0.0f, 0.0f};
-
 void fn_1_8658C(int index, Vec3 *out) {
     if ((int)fn_80007CDC((f32 *)&lbl_1_bss_6D838[index].unk_88) != 0) {
-        *out = zero_88;
+        Vec3 zero = {0.0f, 0.0f, 0.0f};
+
+        *out = zero;
     } else {
         *out = lbl_1_bss_6D838[index].unk_88;
     }

@@ -228,7 +228,7 @@ extern void fn_1_49738(void *);
 extern void fn_1_49748(f32);
 extern void fn_1_5233C(void);
 extern void fn_1_4AF64(const char *, ...);
-extern void fn_1_4CF3C(const char *, f32, ...);
+extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_50A90(FontDrawPacket *, u32, u32, u32, u32);
 extern void fn_1_51678(FontDrawPacket *, u32, s16, s16, s16, s16);
 extern char *strstr(const char *, const char *);
@@ -4085,6 +4085,7 @@ u32 lbl_7_bss_2A0;
 u32 lbl_7_bss_2A4[0x5AF];
 
 /* fzgx:begin _prolog */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 void _prolog(void) {
     lbl_7_bss_10 = &lbl_1_bss_9C;
     lbl_7_bss_14 = &lbl_7_rodata_0[lbl_7_bss_10->chapter];
@@ -5251,7 +5252,7 @@ void fn_7_2538(void) {
     fn_1_4955C(1.0f, 1.1666666f);
     fn_1_49590(0.25f);
     fn_1_496FC(320.0f, 200.0f);
-    fn_1_4CF3C("%s", 480.0f, lbl_7_rodata_0[chapter].title[lbl_801A66B4]);
+    fn_1_4CF3C(480.0f, "%s", lbl_7_rodata_0[chapter].title[lbl_801A66B4]);
     if (!(lbl_1_data_414 & (0x8000 >> chapter)) && fn_1_F9CA0(0, chapter)) {
         fn_1_49410();
         fn_1_4965C(2);

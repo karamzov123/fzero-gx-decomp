@@ -9,6 +9,7 @@ extern GamePad lbl_1_bss_9F8[4];
 #include "psvec.h"
 #include "dolphin/os/OSFastCast.h"
 #include "mathutil_lc.h"
+#include "version.h"
 
 
 struct fn_1_6400_lbl_801A6410 {
@@ -1469,19 +1470,9 @@ default: {
 
 typedef struct {
     u32 unk_0;
-    u8 unk_4;
-} F6DD0Entry;
-
-typedef struct {
-    u32 unk_0;
     u8 pad[8];
     u32 unk_C;
 } F6DD0Other;
-
-/* volatile: retail preserves the flag-byte read and write even with a zero mask. */
-static inline void F6DD0SetFlag(volatile F6DD0Entry *e, u8 flag) {
-    e->unk_4 = e->unk_4 | flag;
-}
 
 void fn_1_6DD0(u8 index) {
     
@@ -1501,8 +1492,10 @@ void fn_1_6DD0(u8 index) {
         ((F6DD0Other *)live_camera)->unk_C |= ((u32)1 << 31);
         break;
     default: {
-        /* volatile: retail preserves this byte read/modify/write for a zero mask. */
-        F6DD0SetFlag((F6DD0Entry *)((u8 *)game_camera_entries + index * 0x1FC), 0);
+        /* The entry's flag byte takes the low byte of the bit-31 flag (0): retail keeps the
+         * byte read/modify/write with a zero `ori`. */
+        u8 *row = (u8 *)game_camera_entries;
+        row[index * 0x1FC + 4] |= (u32)1 << 31;
         break;
     }
     }
@@ -1857,7 +1850,9 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
     u8 slotA;
     u8 slotB;
     f32 speed;
+#if VERSION != VERSION_JPN
     s8 m;
+#endif
     s8 done;
     u8 gain;
     u32 n;
@@ -2024,7 +2019,11 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                     if (((fn_1_86514(id) >> 29) & 1) && !(flags & 0x80)) {
                         fn_1_A2DF4(4, 0xa5100000, level);
                         fn_1_A2DF4(4, 0xa6000000, vol);
+#if VERSION == VERSION_JPN
+                    } else if ((lbl_801A66C8[0] & 1) == 0) {
+#else
                     } else if (((lbl_801A66C8[0] + 1) & 7) == 0) {
+#endif
                         fn_1_A2DF4(4, 0xa6000000, 0);
                     }
                 }
@@ -2032,7 +2031,11 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                     if (((fn_1_86514(id) >> 25) & 1) && !(flags & 0x80)) {
                         fn_1_A2DF4(5, 0xa5100000, level);
                         fn_1_A2DF4(5, 0xa6000000, vol);
+#if VERSION == VERSION_JPN
+                    } else if (lbl_801A66C8[0] & 1) {
+#else
                     } else if (((lbl_801A66C8[0] + 2) & 7) == 0) {
+#endif
                         fn_1_A2DF4(5, 0xa6000000, 0);
                     }
                 }
@@ -2049,12 +2052,19 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                     fn_1_A2DF4(me, 0xa7100000, echoB);
                     break;
                 default:
+#if VERSION == VERSION_JPN
+                    if ((lbl_801A66C8[0] & 7) == 0) {
+                        fn_1_A2DF4(me, 0xa7000000, 0);
+                        fn_1_A2DF4(me, 0xa7100000, 0);
+                    }
+#else
                     if (((lbl_801A66C8[0] + 3) & 7) == 0) {
                         fn_1_A2DF4(me, 0xa7000000, 0);
                     }
                     if (((lbl_801A66C8[0] + 4) & 7) == 0) {
                         fn_1_A2DF4(me, 0xa7100000, 0);
                     }
+#endif
                     break;
                 }
             }
@@ -2079,12 +2089,19 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
                         fn_80067344(1, 0x10, 0xb02d0000, 0x3d);
                         fn_1_A2DF4(0, 0xa5400000, pitch);
                     } else {
+#if VERSION == VERSION_JPN
+                        if ((lbl_801A66C8[0] & 1) == 0) {
+                            fn_80067344(1, 0x10, 0xb02d0000, 0);
+                            fn_1_A2DF4(0, 0xa5400000, 0);
+                        }
+#else
                         if (((lbl_801A66C8[0] + 5) & 7) == 0) {
                             fn_80067344(1, 0x10, 0xb02d0000, 0);
                         }
                         if (((lbl_801A66C8[0] + 6) & 7) == 0) {
                             fn_1_A2DF4(0, 0xa5400000, 0);
                         }
+#endif
                     }
                 }
                 lbl_1_bss_6F520[me] = target->unk_118;
@@ -2093,7 +2110,12 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
         }
     }
 
-    for (done = 0, m = 0, n = 0; done < others; n++, m++) {
+#if VERSION == VERSION_JPN
+    for (done = 0, n = 0; done < others; n++)
+#else
+    for (done = 0, m = 0, n = 0; done < others; n++, m++)
+#endif
+    {
         if (id == lbl_1_bss_6F59C[n]) {
             continue;
         }
@@ -2157,7 +2179,10 @@ void fn_1_739C(Vec *pos, u8 count, u8 max) {
         fn_1_A358C(lbl_1_bss_6F59C[n]);
         flags = fn_1_864E8(lbl_1_bss_6F59C[n]);
         if (gain != 0 && !(flags & 0x880)) {
-            if (((lbl_801A66C8[0] + m) & 3) == 0) {
+#if VERSION != VERSION_JPN
+            if (((lbl_801A66C8[0] + m) & 3) == 0)
+#endif
+            {
                 fn_1_A2DF4(first, 0xa5100000, gain);
                 fn_1_A2DF4(first, 0xa5200000, pan);
                 fn_1_A2DF4(first, 0xa7000000, echoA);
@@ -2214,6 +2239,15 @@ void fn_1_8298(s8 arg0) {
         game_camera_entries[i].unk_2 = -1;
     }
 
+#if VERSION == VERSION_JPN
+    if (lbl_1_bss_F74 != 0) {
+        for (i = 0; i < lbl_1_bss_F74; i++) {
+            game_camera_entries[i].unk_2 = i;
+        }
+        found = lbl_1_bss_F74;
+        lbl_1_bss_F74 = 0;
+    } else
+#endif
     for (i = 0; i < count; i++) {
         s8 index = ((s8)fn_1_86634(i));
 
@@ -2225,7 +2259,7 @@ void fn_1_8298(s8 arg0) {
 
     switch (found) {
     case 0:
-        OSPanic("camera.c", 0x7d2, "no car camera set.");
+        OSPanic("camera.c", VERSION_SELECT(0x7d2, 0x7d2, 0x7cc), "no car camera set.");
         break;
     case 1:
         lbl_1_bss_F68->unk_48 = 0;
@@ -2442,7 +2476,7 @@ void live_camera_set_shake(s32 value, f32 *delta) {
     LiveCamera *state;
 
     if (live_camera == 0) {
-        OSPanic("camera.c", 0x89a, "live_camera is NULL at set shake.\n");
+        OSPanic("camera.c", VERSION_SELECT(0x89a, 0x89a, 0x894), "live_camera is NULL at set shake.\n");
     }
 
     state = live_camera;
@@ -2464,7 +2498,7 @@ void fn_1_8840(void) {
     f32 value;
 
     if (live_camera == 0) {
-        OSPanic("camera.c", 0x8b6, "live_camera is NULL at stop shake.\n");
+        OSPanic("camera.c", VERSION_SELECT(0x8b6, 0x8b6, 0x8b0), "live_camera is NULL at stop shake.\n");
     }
 
     state = live_camera;
@@ -2498,7 +2532,7 @@ void game_camera_set_shake(s16 index, s16 mode, s32 value, f32 *delta) {
     }
 
     if (game_camera_entries + index == 0) {
-        OSPanic("camera.c", 0x8d1, "game_camera is NULL at set shake.\n");
+        OSPanic("camera.c", VERSION_SELECT(0x8d1, 0x8d1, 0x8cb), "game_camera is NULL at set shake.\n");
     }
 
     camera = game_camera_entries + index;
@@ -2529,7 +2563,7 @@ void fn_1_8A0C(s16 index) {
 
     if (index >= 0) {
         if (game_camera_entries + index == 0) {
-            OSPanic("camera.c", 0x8f8, "game_camera is NULL at set shake.\n");
+            OSPanic("camera.c", VERSION_SELECT(0x8f8, 0x8f8, 0x8f2), "game_camera is NULL at set shake.\n");
         }
         entry = game_camera_entries + index;
         value = 0.0f;

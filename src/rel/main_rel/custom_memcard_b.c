@@ -20,6 +20,7 @@ u8 lbl_1_bss_8E3E0[4];
 u8 lbl_1_bss_8E3D0[16];
 
 /* fzgx:begin fn_1_13198C */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 typedef struct {
     f32 x;
     f32 y;

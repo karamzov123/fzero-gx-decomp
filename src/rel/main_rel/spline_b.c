@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/burner.h"
@@ -88,7 +89,7 @@ typedef struct {
 } NodeTarget;
 
 typedef struct {
-    u8 pad[0xA0];
+    u8 pad[VERSION_SELECT(0xA0, 0xA0, 0x40)];
     NodeTarget *unk_A0;
 } NodeContainer;
 

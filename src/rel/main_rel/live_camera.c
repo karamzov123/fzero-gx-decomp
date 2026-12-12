@@ -1085,6 +1085,14 @@ typedef struct {
 #define LIVECAM_IMAGE_B 0x941F
 #endif
 
+/* The source line numbers fn_1_F6A8 hands to its allocator: GFZP01's live_camera.c is 0x45 lines
+   longer before them (the localised camera-name tables). */
+#if VERSION == VERSION_PAL
+#define LIVECAM_SRC_LINE(n) ((n) + 0x45)
+#else
+#define LIVECAM_SRC_LINE(n) (n)
+#endif
+
 extern u32 *fn_1_1289C(u32 *);
 extern int sprintf(char *, const char *, ...);
 
@@ -1160,6 +1168,51 @@ s32 lbl_1_data_44FC = -1;
 s16 lbl_1_data_4500 = 0x2A;
 s16 lbl_1_data_4502 = 0x2A;
 s16 lbl_1_data_4504 = 0x3C;
+#if VERSION == VERSION_PAL
+/* GFZP01 localises the camera names: five languages (EN, DE, FR, ES, IT) per message, and a table
+ * of six slots per mode (the sixth repeats English), indexed by the language number. */
+char rgn_lbl_1_data_45A8[12] = "Game camera";
+char rgn_lbl_1_data_45B4[12] = "Spielkamera";
+char rgn_lbl_1_data_45C0[14] = "Camera de jeu";
+char rgn_lbl_1_data_45D0[17] = "C\xE1mara del juego";
+char rgn_lbl_1_data_45E4[17] = "Visuale di gioco";
+char *rgn_lbl_1_data_45F8[6] = {
+    rgn_lbl_1_data_45A8, rgn_lbl_1_data_45B4, rgn_lbl_1_data_45C0, rgn_lbl_1_data_45D0, rgn_lbl_1_data_45E4,
+};
+char rgn_lbl_1_data_4610[12] = "Auto camera";
+char rgn_lbl_1_data_461C[12] = "Auto-Kamera";
+char rgn_lbl_1_data_4628[19] = "Cam\xE9ra automatique";
+char rgn_lbl_1_data_463C[18] = "C\xE1mara autom\xE1tica";
+char rgn_lbl_1_data_4650[19] = "Visuale automatica";
+char rgn_lbl_1_data_4664[14] = "Course camera";
+char rgn_lbl_1_data_4674[15] = "Streckenkamera";
+char rgn_lbl_1_data_4684[12] = "Cam\xE9ra fixe";
+char rgn_lbl_1_data_4690[12] = "C\xE1mara fija";
+char rgn_lbl_1_data_469C[14] = "Visuale pista";
+char rgn_lbl_1_data_46AC[15] = "Machine camera";
+char rgn_lbl_1_data_46BC[14] = "Gleiterkamera";
+char rgn_lbl_1_data_46CC[19] = "Cam\xE9ra sur machine";
+char rgn_lbl_1_data_46E0[15] = "C\xE1mara de nave";
+char rgn_lbl_1_data_46F0[16] = "Visuale vettura";
+char rgn_lbl_1_data_4700[14] = "Select camera";
+char rgn_lbl_1_data_4710[14] = "Kamera w\xE4hlen";
+char rgn_lbl_1_data_4720[19] = "Choix de la camera";
+char rgn_lbl_1_data_4734[13] = "Elige c\xE1mara";
+char rgn_lbl_1_data_4744[15] = "Scegli visuale";
+char lbl_1_data_4540[17] = "LIVECAM MODE MAX";
+char rgn_lbl_1_data_4768[1] = "";
+char lbl_1_data_4554[18] = "OLD RANDOM CAMERA";
+char lbl_1_data_4568[12] = "TABLE MODE";
+char *lbl_1_data_4574[7][6] = {
+    {rgn_lbl_1_data_4610, rgn_lbl_1_data_461C, rgn_lbl_1_data_4628, rgn_lbl_1_data_463C, rgn_lbl_1_data_4650, rgn_lbl_1_data_4610},
+    {rgn_lbl_1_data_4664, rgn_lbl_1_data_4674, rgn_lbl_1_data_4684, rgn_lbl_1_data_4690, rgn_lbl_1_data_469C, rgn_lbl_1_data_4664},
+    {rgn_lbl_1_data_46AC, rgn_lbl_1_data_46BC, rgn_lbl_1_data_46CC, rgn_lbl_1_data_46E0, rgn_lbl_1_data_46F0, rgn_lbl_1_data_46AC},
+    {rgn_lbl_1_data_4700, rgn_lbl_1_data_4710, rgn_lbl_1_data_4720, rgn_lbl_1_data_4734, rgn_lbl_1_data_4744, rgn_lbl_1_data_4700},
+    {lbl_1_data_4540, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768},
+    {lbl_1_data_4554, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768},
+    {lbl_1_data_4568, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768, rgn_lbl_1_data_4768},
+};
+#else
 char lbl_1_data_4508[12] = "AUTO CAMERA";
 char lbl_1_data_4514[14] = "COURSE CAMERA";
 char lbl_1_data_4524[11] = "CAR CAMERA";
@@ -1171,6 +1224,7 @@ char *lbl_1_data_4574[7] = {
     lbl_1_data_4508, lbl_1_data_4514, lbl_1_data_4524, lbl_1_data_4530,
     lbl_1_data_4540, lbl_1_data_4554, lbl_1_data_4568,
 };
+#endif
 char lbl_1_data_4590[8] = "\x81\xF4%s";
 char lbl_1_data_4598[16] = "\x81\xF4" "Brain Cleaner";
 char lbl_1_data_45A8[32] = "\x81\xF4" "Cover of Mute City's theme";
@@ -1184,12 +1238,17 @@ char lbl_1_data_45F0[8] = "\t\n\v\f\r";
 char lbl_1_data_45F8[20] = "GAMECAMERA MODE\n";
 char lbl_1_data_4608[24] = "LIVE WITH GAME MODE\n";
 char lbl_1_data_4620[16] = "SELECT MODE\n";
+#elif VERSION == VERSION_PAL
+char rgn_lbl_1_data_489C[4] = "%s\n";
+char lbl_1_data_4608[24] = "LIVE WITH GAME CAMERA\n";
 #else
 char lbl_1_data_45F8[16] = "GAME CAMERA\n";
 char lbl_1_data_4608[24] = "LIVE WITH GAME CAMERA\n";
 char lbl_1_data_4620[16] = "SELECT CAMERA\n";
 #endif
+#if VERSION != VERSION_PAL
 char lbl_1_data_4630[4] = "%s\n";
+#endif
 char lbl_1_data_4634[4] = "%4d";
 char lbl_1_data_4638[4] = "cam";
 char lbl_1_data_463C[28] = "livecam_stage_demo_%d.bin";
@@ -2502,6 +2561,10 @@ typedef struct {
     s16 unk_12;
 } fn_1_F3D0_Arg;
 
+#if VERSION == VERSION_PAL
+extern u32 lbl_801A66B4; /* language number: 0 = English .. 4 = Italian */
+#endif
+
 void fn_1_F3D0(fn_1_F3D0_Arg *arg) {
     f32 alpha;
     s32 value;
@@ -2513,13 +2576,33 @@ void fn_1_F3D0(fn_1_F3D0_Arg *arg) {
         fn_1_E688(lbl_1_bss_1150);
         alpha = lbl_1_bss_1160[0];
         fn_1_49410();
+#if VERSION != VERSION_PAL
         fn_1_494DC(6);
+#endif
         fn_1_495B0((u32)0xC0 << 24);  /* colour/flag word, not an address */
         fn_1_495C8(9);
         fn_1_49590(0.5f);
         fn_1_496FC(320.0f, 32.0f);
         fn_1_495A0(alpha);
 
+#if VERSION == VERSION_PAL
+        if (arg->unk_1 != 0) {
+            switch (arg->unk_1) {
+            case 1:
+                fn_1_4AE0C(rgn_lbl_1_data_489C, rgn_lbl_1_data_45F8[lbl_801A66B4]);
+                break;
+            case 2:
+                fn_1_4AE0C(lbl_1_data_4608);
+                break;
+            case 0:
+                break;
+            }
+        } else {
+            fn_1_A8F40(0x33);
+            fn_1_4AE0C(rgn_lbl_1_data_489C, lbl_1_data_4574[arg->unk_0][lbl_801A66B4]);
+            fn_1_A8F40(0xFF);
+        }
+#else
         if (arg->unk_1 != 0) {
             switch (arg->unk_1) {
             case 1:
@@ -2543,6 +2626,8 @@ void fn_1_F3D0(fn_1_F3D0_Arg *arg) {
                 break;
             }
         }
+
+#endif
 
         alpha = lbl_1_bss_1160[1];
         value = fn_1_8652C(arg->unk_6);
@@ -2644,7 +2729,7 @@ void fn_1_F6A8(void) {
     lbl_1_data_44F4 = fn_1_45B2C(&file) / 84;
     n = ALIGN32(fn_1_45B2C(&file));
     size = n;
-    lbl_1_bss_17C4 = (Obj_1_bss_17C4_At0 *)fn_1_4630(lbl_801A6410, size, (const char *)lbl_1_data_4420, 0x58D);
+    lbl_1_bss_17C4 = (Obj_1_bss_17C4_At0 *)fn_1_4630(lbl_801A6410, size, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(0x58D));
     fn_1_458A0(&file, (void *)lbl_1_bss_17C4, size, 0);
     fn_1_45850(&file);
 
@@ -2661,7 +2746,7 @@ void fn_1_F6A8(void) {
     lbl_1_data_44F8 = fn_1_45B2C(&file) / 40;
     n = ALIGN32(fn_1_45B2C(&file));
     size = n;
-    lbl_1_bss_17C8 = (LiveCamRecord *)fn_1_4630(lbl_801A6410, size, (const char *)lbl_1_data_4420, 0x5A5);
+    lbl_1_bss_17C8 = (LiveCamRecord *)fn_1_4630(lbl_801A6410, size, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(0x5A5));
     fn_1_458A0(&file, (void *)lbl_1_bss_17C8, size, 0);
     fn_1_45850(&file);
 
@@ -2673,7 +2758,7 @@ void fn_1_F6A8(void) {
     lbl_1_data_44FC = fn_1_45B2C(&file) / 12;
     n = ALIGN32(fn_1_45B2C(&file));
     size = n;
-    lbl_1_bss_17CC = (Vec3 *)fn_1_4630(lbl_801A6410, size, (const char *)lbl_1_data_4420, 0x5B6);
+    lbl_1_bss_17CC = (Vec3 *)fn_1_4630(lbl_801A6410, size, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(0x5B6));
     fn_1_458A0(&file, (void *)lbl_1_bss_17CC, size, 0);
     fn_1_45850(&file);
 
@@ -2685,15 +2770,15 @@ void fn_1_F6A8(void) {
 void fn_1_FA84(void) {
     if (lbl_1_data_44F4 > 0) {
         lbl_1_data_44F4 = -1;
-        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17C4, (const char *)lbl_1_data_4420, 1472);
+        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17C4, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(1472));
     }
     if (lbl_1_data_44F8 > 0) {
         lbl_1_data_44F8 = -1;
-        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17C8, (const char *)lbl_1_data_4420, 1473);
+        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17C8, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(1473));
     }
     if (lbl_1_data_44FC > 0) {
         lbl_1_data_44FC = -1;
-        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17CC, (const char *)lbl_1_data_4420, 1474);
+        fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17CC, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(1474));
     }
 }
 /* fzgx:end fn_1_FA84 */
@@ -2852,6 +2937,15 @@ f32 arg1;
 /* fzgx:end fn_1_FCB0 */
 
 /* fzgx:begin fn_1_10138 */
+/* GFZJ01 reads the packed live-camera table fields directly; the other releases pass them through fn_80008E30. */
+#if VERSION == VERSION_JPN
+static inline u32 LIVECAM_UNPACK(u32 x) {
+    return x;
+}
+#else
+#define LIVECAM_UNPACK(x) fn_80008E30(x)
+#endif
+
 void fn_1_10138() {
     Obj_1_bss_17C4_At0 *obj;
     u32 i;
@@ -2862,7 +2956,7 @@ void fn_1_10138() {
     obj = lbl_1_bss_17C4;
     i = 0;
     while (i < count) {
-        lbl_1_bss_17B0 += fn_80008E30(obj->unk_0);
+        lbl_1_bss_17B0 += LIVECAM_UNPACK(obj->unk_0);
         i++;
         obj++;
     }
@@ -2888,7 +2982,7 @@ void fn_1_101D0(Fn_1_101D0_State *self) {
         self->unk_10++;
         off = self->unk_10 * 0x54;
         if (self->unk_10 < count) {
-            self->unk_64 = fn_80008E30(*(u32 *)((u8 *)base + off));
+            self->unk_64 = LIVECAM_UNPACK(*(u32 *)((u8 *)base + off));
             self->unk_12 = 5;
             self->unk_14 = self->unk_10;
             self->unk_6 = 0;
@@ -2923,7 +3017,7 @@ void fn_1_10268(Camera_1_10268 *arg) {
     e = &lbl_1_bss_17C4[arg->unk_4];
     t = *(Copy_1_10268 *)((u8 *)e + 8);
 
-    n = fn_80008E30(e->unk_0);
+    n = LIVECAM_UNPACK(e->unk_0);
 
     lbl_1_bss_17D0.unk_0 = 0.0f;
     lbl_1_bss_17D0.unk_4 = 1.0f;
@@ -2933,7 +3027,7 @@ void fn_1_10268(Camera_1_10268 *arg) {
     lbl_1_bss_17D0.unk_C = a;
     lbl_1_bss_17D0.unk_8 = a;
 
-    arg->unk_64 = fn_80008E30(e->unk_0);
+    arg->unk_64 = LIVECAM_UNPACK(e->unk_0);
 
     arg->unk_1C = t.unk_4;
     arg->unk_20 = t.unk_8;
@@ -3003,7 +3097,7 @@ void fn_1_103B0(fn_1_103B0_LiveCamState *cam) {
         to = key->to;
         switch (key->mode) {
         case 0:
-            t = 1.0 - (f32)cam->unk_64 / fn_80008E30(key->duration);
+            t = 1.0 - (f32)cam->unk_64 / (s32)LIVECAM_UNPACK(key->duration);
             lbl_8006D5A4(&from.pos, &to.pos, &cam->pos, t);
             lbl_8006D5A4(&from.target, &to.target, &cam->target, t);
             cam->fov = from.fov + (f32)(t * (to.fov - from.fov));
@@ -3044,19 +3138,12 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
     Vec3 *ball;
     u32 i;
     Vec3 *b;
-    /* WARNING: compiler-diff device, not original code: one-field counter; a plain u32 changes 4 disassembly lines (retail sets the
-     * second loop's counter from n's zero, `li r7,0; mr r4,r7`; with a plain n the zero folds into `li r4,0` through every copy,
-     * chained or signedness-changing form) */
-    struct { u32 value; } n;
+    s32 n;
     s32 best;
     s32 *p;
     LiveCamRecord *r;
     f32 dy;
-    s32 changed;
     f32 dx;
-    /* WARNING: compiler-diff device, not original code: one-field flag; a plain u8 changes 12 disassembly lines (none and the
-     * counter swap r3/r4; every declaration position, s32 and BOOL: 12-16) */
-    struct { u8 value; } none;
     f32 d;
     f32 bestd;
     Vec3 target;
@@ -3100,29 +3187,31 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
                 best = i;
             }
         }
-        changed = 0;
+        /* n is first the changed flag, then the count of tied records; mode becomes the none-found flag */
+        /* n is first the changed flag, then the count of tied records */
+        n = 0;
         if (lbl_1_bss_17B8 != best) {
             lbl_1_bss_17B8 = best;
-            changed = 1;
+            n = 1;
         }
-        if (changed) {
+        if (n) {
             /* pick one of the records tied to that point at random */
-            n.value = 0;
+            n = 0;
             p = list;
-            none.value = 1;
+            mode = 1;
             for (i = 0; i < nrec; r++, i++) {
                 if (best == r->unk_0) {
                     *p = i;
-                    none.value = 0;
+                    mode = 0;
                     p++;
-                    n.value++;
+                    n++;
                 }
             }
-            if (none.value) {
+            if (mode) {
                 lbl_1_bss_17BC = 0;
             } else {
                 lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-                lbl_1_bss_17BC = list[((lbl_801A63C0 >> 16) & 0x7FFF) % n.value];
+                lbl_1_bss_17BC = list[((lbl_801A63C0 >> 16) & 0x7FFF) % n];
             }
             cam->unk_18 = 1;
         }
@@ -3187,10 +3276,18 @@ static inline void fn_1_10AF0_approach(Vec3 *cur, Vec3 *target, f32 t) {
     cur->y = cur->y + (f32)(t * (0.01f * (target->y - cur->y)));
     cur->z = cur->z + (f32)(t * (0.01f * (target->z - cur->z)));
 }
-/* WARNING: compiler-diff device, not original code: retail pools the case-3 shake literals of fn_1_10AF0 (7.0f, 32767.0f, 0.0, 0.5,
- * 0.875, -0.125f, 30.0f) ahead of case 0's; the function written in retail's code order creates them after. This stub (stripped by
- * the link) creates them first. */
-static void live_camera_layout_rodata_cc(f32 *f, f64 *d) { f[0] = 7.0f; f[1] = 32767.0f; d[0] = 0.0; d[1] = 0.5; d[2] = 0.875; f[2] = -0.125f; f[3] = 30.0f; }
+/* Shakes the camera when it passes close to the point at distance d. The two scratch vectors belong to the caller's frame. */
+static void fn_1_10AF0_shake(f32 d, Vec3 *tmp, Vec3 *shake) {
+    if (d < 7.0f) {
+        *tmp = live_camera_zero;
+        tmp->x = RAND_FLOAT();
+        tmp->y = RAND_FLOAT();
+        tmp->z = RAND_FLOAT();
+        *shake = *tmp;
+        lbl_8006D5F0(shake, shake, CLAMP(0.875 + -0.125f * d, 0.0, 0.5));
+        live_camera_set_shake((30.0f * (1.0f + RAND_FLOAT())), (const f32 *)(Vec3 *)shake);
+    }
+}
 
 void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
     f32 dz;
@@ -3204,13 +3301,11 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
     Vec3 *ball;
     u32 i;
     Vec3 *b;
-    /* WARNING: compiler-diff device, not original code: one-field counter; a plain u32 changes 4 disassembly lines (retail sets the second loop's i from n's zero: li r7,0; mr r4,r7; k = n, chained and statement-order forms all load li 0) */
-    struct { u32 value; } n;
+    s32 n;
     s32 best;
     s32 *p;
     LiveCamRecord *r;
     f32 dy;
-    s32 changed;
     f32 dx;
     /* WARNING: compiler-diff device, not original code: one-field flag; a plain u8 changes 16 disassembly lines */
     struct { u8 value; } none;
@@ -3287,13 +3382,13 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
                 best = i;
             }
         }
-        changed = 0;
+        n = 0;
         if (lbl_1_bss_17B8 != best) {
             lbl_1_bss_17B8 = best;
-            changed = 1;
+            n = 1;
         }
-        if (changed) {
-            n.value = 0;
+        if (n) {
+            n = 0;
             p = list;
             none.value = 1;
             for (i = 0; i < nrec; r++, i++) {
@@ -3301,14 +3396,14 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
                     *p = i;
                     none.value = 0;
                     p++;
-                    n.value++;
+                    n++;
                 }
             }
             if (none.value) {
                 lbl_1_bss_17BC = 0;
             } else {
                 lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-                lbl_1_bss_17BC = list[((lbl_801A63C0 >> 16) & 0x7FFF) % n.value];
+                lbl_1_bss_17BC = list[((lbl_801A63C0 >> 16) & 0x7FFF) % n];
             }
             cam->unk_18 = 1;
         }
@@ -3352,15 +3447,7 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
             d += dy * dy;
             d += dz * dz;
             d = lbl_8006D0B4(d);
-            if (d < 7.0f) {
-                tmp = live_camera_zero;
-                tmp.x = RAND_FLOAT();
-                tmp.y = RAND_FLOAT();
-                tmp.z = RAND_FLOAT();
-                shake = tmp;
-                lbl_8006D5F0(&shake, &shake, CLAMP(0.875 + -0.125f * d, 0.0, 0.5));
-                live_camera_set_shake((30.0f * (1.0f + RAND_FLOAT())), (const f32 *)(Vec3 *)(&shake));
-            }
+            fn_1_10AF0_shake(d, &tmp, &shake);
         }
         break;
     case 1:
@@ -3731,15 +3818,10 @@ static inline f32 fn_1_11E98_dist2(Cam11E98Vec *a, Cam11E98Vec *b) {
 // Write a translation into the current (locked-cache) matrix.
 
 // Pick the camera point nearest to the current target point and aim the camera from it.
-/* WARNING: compiler-diff device, not original code: a non-const object in .rodata; retail copies it after the locked-cache stores,
- * as from an object that may alias them (a const one is copied first: 10 lines) */
-__declspec(section ".rodata") Cam11E98Vec live_camera_up = {0.0f, 1.5f, 0.0f};
-
 void fn_1_11E98(Cam11E98 *cam) {
     u8 mtx[0x30];
     Cam11E98Vec target;
     Cam11E98Vec point;
-    Cam11E98Vec up;
     f32 best;
     f32 dist;
     f32 dx, dy, dz;
@@ -3779,8 +3861,11 @@ void fn_1_11E98(Cam11E98 *cam) {
     fn_1_862D4(lbl_1_bss_17F8, (Vec3 *)(void *)(&point));
     lbl_8006DC6C(mtx);
     mathutil_mtxA_set_translate((Vec3 *)&point);
-    up = live_camera_up;
-    lbl_8006E1B0( (void *)(Cam11E98Vec *)(&up), (void *)(Cam11E98Vec *)(&cam->pos));
+    {
+        Cam11E98Vec up = {0.0f, 1.5f, 0.0f};
+
+        lbl_8006E1B0( (void *)(Cam11E98Vec *)(&up), (void *)(Cam11E98Vec *)(&cam->pos));
+    }
     cam->unk_4C = target;
 }
 /* fzgx:end fn_1_11E98 */

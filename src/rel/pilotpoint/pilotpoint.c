@@ -1,4 +1,6 @@
+#include "scene_id.h"
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "game/pad.h"
@@ -141,7 +143,7 @@ extern void fn_1_495B0(u32);
 extern void fn_1_495C8(u8);
 extern void fn_1_4965C(u8);
 extern void fn_1_496FC(f32, f32);
-extern void fn_1_4CF3C(const char *, f32, ...);
+extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_51564(u16, u16, u16, u16, u16, u16);
 extern void fn_1_5158C(FontDrawPacket *, u32, s16, s16);
 extern void fn_1_4FD64(void);
@@ -659,6 +661,7 @@ s32 lbl_14_bss_92F8;
 PPReward lbl_14_bss_92FC[54];
 
 /* fzgx:begin _prolog */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 void _prolog(void) {
     u32 buffer[1328];
 
@@ -684,7 +687,7 @@ void _prolog(void) {
     fn_1_479F0(1);
     fn_1_159440(2, 0);
 
-    lbl_1_bss_96A = 0xAC;
+    lbl_1_bss_96A = SCENE_ID(0xAC);
     fn_8006CE1C(0.0f);
 
     fn_1_A8F78();
@@ -740,7 +743,7 @@ void fn_14_2A0(void) {
 
     scene = lbl_14_data_308;
     index = lbl_1_bss_962;
-    scene += index - 172;
+    scene += index - SCENE_ID(172);
     lbl_1_bss_71688 = scene->main;
     lbl_1_bss_7168C = scene->exit;
     scene->init();
@@ -911,7 +914,7 @@ void fn_14_380(void) {
         lbl_14_bss_34--;
     }
     if (lbl_14_bss_0 < 0) {
-        lbl_1_bss_96A = 173;
+        lbl_1_bss_96A = SCENE_ID(173);
     }
 }
 /* fzgx:end fn_14_380 */
@@ -1213,7 +1216,7 @@ void fn_14_1090(void) {
         fn_14_1090_Color c = {0xFF, 0xFF, 0xFF, 0x00};
         fn_1_49514(&c);
     }
-    fn_1_4CF3C("%s", 108.0f, lbl_14_bss_58);
+    fn_1_4CF3C(108.0f, "%s", lbl_14_bss_58);
     fn_1_495A0(1.0f);
 
     fn_1_4955C(0.5f, 0.5f);
@@ -1222,7 +1225,7 @@ void fn_14_1090(void) {
         fn_1_49514(&c);
     }
     fn_1_496FC(300.0f, 96.0f);
-    fn_1_4CF3C("%s ", 80.0f, lbl_14_data_AC0[lbl_801A66B4]);
+    fn_1_4CF3C(80.0f, "%s ", lbl_14_data_AC0[lbl_801A66B4]);
     fn_1_4955C(0.5f, 0.55f);
     {
         fn_14_1090_Color c = {0xFF, 0xFF, 0xFF, 0x00};
@@ -1230,7 +1233,7 @@ void fn_14_1090(void) {
     }
     fn_1_495A0(alpha);
     fn_1_496FC(400.0f, 96.0f);
-    fn_1_4CF3C("%s", 108.0f, lbl_14_bss_6C);
+    fn_1_4CF3C(108.0f, "%s", lbl_14_bss_6C);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x9500;
     fn_1_51564(0, 0, 20, 20, 10, 4);
@@ -1249,7 +1252,7 @@ void fn_14_1090(void) {
         fn_1_49514(&c);
     }
     fn_1_496FC(300.0f, 96.0f);
-    fn_1_4CF3C("%s ", 80.0f, lbl_14_data_AC0[lbl_801A66B4]);
+    fn_1_4CF3C(80.0f, "%s ", lbl_14_data_AC0[lbl_801A66B4]);
     fn_1_4955C(0.5f, 0.55f);
     {
         fn_14_1090_Color c = {0xFF, 0xFF, 0xFF, 0x00};
@@ -1258,7 +1261,7 @@ void fn_14_1090(void) {
     alpha = 1.0f - alpha;
     fn_1_495A0(alpha);
     fn_1_496FC(400.0f, 96.0f);
-    fn_1_4CF3C("%s", 108.0f, lbl_14_bss_AC);
+    fn_1_4CF3C(108.0f, "%s", lbl_14_bss_AC);
     pkt = lbl_1_rodata_26F8;
     pkt.image = 0x9500;
     fn_1_51564(0, 0, 20, 20, 10, 4);
@@ -1502,19 +1505,19 @@ void fn_14_1090(void) {
     }
     if (lbl_14_bss_4 != 0 || lbl_14_bss_0 <= 0) {
         if (lbl_14_bss_4C != 0) {
-            lbl_1_bss_96A = 0xAE;
+            lbl_1_bss_96A = SCENE_ID(0xAE);
         } else {
             fn_14_1090_Result result;
             result.unk_4 = 0;
             result.unk_0 = 0;
             if (lbl_1_bss_7180C != 0 && fn_1_B7F58(&result) != 0) {
-                lbl_1_bss_96A = 0xB0;
+                lbl_1_bss_96A = SCENE_ID(0xB0);
                 lbl_1_bss_6EAB4 |= 0x28;
             } else if (fn_14_DF70() == 0) {
-                lbl_1_bss_96A = 0xB2;
+                lbl_1_bss_96A = SCENE_ID(0xB2);
                 lbl_1_bss_6EAB4 |= 0x28;
             } else {
-                lbl_1_bss_96A = 0xAF;
+                lbl_1_bss_96A = SCENE_ID(0xAF);
                 lbl_1_bss_6EAB4 |= 0x20;
             }
         }
@@ -3486,12 +3489,12 @@ void fn_14_7EAC(void) {
                 }
             }
             if (lbl_1_bss_7180C != 0 && fn_1_B7F58(&local) != 0) {
-                lbl_14_bss_92F8 = 0xB0;
+                lbl_14_bss_92F8 = SCENE_ID(0xB0);
                 lbl_1_bss_6EAB4 |= 0x2C;
             } else if ((fn_14_DF70() & 0xFF) == 0) {
-                lbl_1_bss_96A = 0xB2;
+                lbl_1_bss_96A = SCENE_ID(0xB2);
             } else {
-                lbl_1_bss_96A = 0xAF;
+                lbl_1_bss_96A = SCENE_ID(0xAF);
             }
             fn_1_12F1E8(0);
         }
@@ -3557,7 +3560,6 @@ void fn_14_80B4(void) {
 void fn_14_82E4(s16 arg0, s16 arg1, s16 arg2) {
     f32 x;
     s32 n;
-    struct { f32 value; } y; /* WARNING: compiler-diff device, not original code (one-field carrier, carried from main) */
     f32 t;
     s32 d;
 
@@ -3565,14 +3567,13 @@ void fn_14_82E4(s16 arg0, s16 arg1, s16 arg2) {
     n = arg2 / 60;
     fn_1_49410();
     x = 320.0f + arg0;
-    y.value = 240.0f + arg1;
-    fn_1_496FC(x, y.value);
+    fn_1_496FC(x, 240.0f + arg1);
     fn_1_494DC(0x17);
     fn_1_495C8(9);
     fn_1_4954C(5.0f);
     fn_1_4955C(0.7f, 0.7f);
     fn_1_4AE0C("%d", d = n / 10);
-    fn_1_496FC(x, y.value);
+    fn_1_496FC(x, 240.0f + arg1);
     {
         fn_14_1090_Color c = {0x00, 0x00, 0xFA, 0x00};
         fn_1_49514(&c);
@@ -3586,7 +3587,7 @@ void fn_14_82E4(s16 arg0, s16 arg1, s16 arg2) {
     fn_1_4AE0C("%d", d);
     fn_1_49410();
     x = 20.0f + x;
-    fn_1_496FC(x, y.value);
+    fn_1_496FC(x, 240.0f + arg1);
     {
         fn_14_1090_Color c = {0xFA, 0xFA, 0xFA, 0xFF};
         fn_1_49514(&c);
@@ -3596,7 +3597,7 @@ void fn_14_82E4(s16 arg0, s16 arg1, s16 arg2) {
     fn_1_4955C(0.7f, 0.7f);
     fn_1_4954C(5.0f);
     fn_1_4AE0C("%d", d = n % 10);
-    fn_1_496FC(x, y.value);
+    fn_1_496FC(x, 240.0f + arg1);
     {
         fn_14_1090_Color c = {0x00, 0x00, 0xFA, 0x00};
         fn_1_49514(&c);
@@ -3854,9 +3855,9 @@ void fn_14_8A54(void) {
                 fn_1_4AE0C(MSG(11));
             }
         } else if (fn_14_DF70() == 0) {
-            lbl_1_bss_96A = 0xB2;
+            lbl_1_bss_96A = SCENE_ID(0xB2);
         } else {
-            lbl_1_bss_96A = 0xAF;
+            lbl_1_bss_96A = SCENE_ID(0xAF);
         }
         if (pp_timer > 0) {
             pp_timer--;
@@ -3883,7 +3884,7 @@ void fn_14_8A54(void) {
             draw_box(n);
             FN_14_8A54_DRAW_MODEL(&eye, 0.23f * pp_fade);
         } else {
-            lbl_1_bss_96A = 0xB1;
+            lbl_1_bss_96A = SCENE_ID(0xB1);
         }
     }
     if (pp_closed != 0) {
@@ -4178,7 +4179,7 @@ void fn_14_A2A4(void) {
         return;
     }
     if (fn_1_12F228()) {
-        lbl_1_bss_96A = fn_14_DF70() ? 0xaf : 0xb2;
+        lbl_1_bss_96A = fn_14_DF70() ? SCENE_ID(0xaf) : SCENE_ID(0xb2);
         return;
     }
     if (fn_1_B7E98(1)) {
@@ -4514,7 +4515,7 @@ void fn_14_B400(void) {
     fn_14_B484();
     fn_14_DC90(1.0f);
     if (lbl_14_bss_0 < 420 && ((lbl_1_bss_D58.unk_8 >> 8 & 1) != 0 || lbl_14_bss_0 < 0)) {
-        lbl_1_bss_96A = 178;
+        lbl_1_bss_96A = SCENE_ID(178);
         lbl_1_bss_6EAB4 |= 44;
     }
 }
@@ -4839,7 +4840,7 @@ void fn_14_BCF8(void) {
     }
     fn_1_4F734(&pkt);
     if (lbl_14_bss_0 < 0) {
-        lbl_1_bss_96A = 179;
+        lbl_1_bss_96A = SCENE_ID(179);
     }
 }
 /* fzgx:end fn_14_BCF8 */
@@ -5044,7 +5045,11 @@ void fn_14_CC70(s32 frame) {
             t = 0.5 - PPC_FABS(t - 0.5f);
             t *= 2.0f;
             pkt = lbl_1_rodata_26F8;
+#if VERSION == VERSION_JPN
+            pkt.image = 0x944C;
+#else
             pkt.image = 0x944D;
+#endif
             pkt.x = 320.0f;
             pkt.y = 264.0f;
             pkt.flags = 10;
@@ -5392,7 +5397,7 @@ const fn_14_1090_Color lbl_14_rodata_4F4[9] = {
 void fn_14_DC90(f32 alpha) {
     FontDrawPacket pkt;
 
-    if (lbl_1_bss_962 != 0xAF) {
+    if (lbl_1_bss_962 != SCENE_ID(0xAF)) {
         fn_1_4D0A0();
     } else {
         pkt = lbl_1_rodata_26F8;
@@ -5446,7 +5451,7 @@ void fn_14_DC90(f32 alpha) {
         fn_1_4AE0C(lbl_14_data_3370[lbl_801A66B4]);
         fn_1_4AE0C(lbl_14_data_33F0[lbl_801A66B4]);
     }
-    if ((lbl_14_bss_9460.unk_0 != 0 || fn_1_B7E98(1) != 0) && lbl_1_bss_962 != 0xAF) {
+    if ((lbl_14_bss_9460.unk_0 != 0 || fn_1_B7E98(1) != 0) && lbl_1_bss_962 != SCENE_ID(0xAF)) {
         fn_14_1090_Color out;
         fn_14_1090_Color c = {0xFF, 0xFF, 0xFF, 0x00};
 

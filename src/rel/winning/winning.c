@@ -2,6 +2,7 @@
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "game/pad.h"
+#include "scene_id.h"
 
 /* winning.c: the winning run and the award scene (fze.winning.rel, one translation unit) */
 
@@ -241,7 +242,7 @@ typedef struct ResultAnimation {
     f32 x;
     f32 y;
     s16 unk_14;
-    char label[20];
+    char label[VERSION_SELECT(20, 50, 20)];
     char value[50];
 } ResultAnimation;
 
@@ -324,6 +325,7 @@ extern void fn_1_495B0(u32);
 extern void fn_1_495C8(u8);
 extern void fn_1_495FC(void);
 extern void fn_1_4962C(void);
+extern void fn_1_49644(void);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_50A90(FontDrawPacket *, s32, s32, s32, s32);
 extern void fn_1_52070(u32);
@@ -494,6 +496,7 @@ void fn_15_5460(f32 alpha);
 void fn_15_5730(f32 alpha);
 
 /* fzgx:begin _prolog */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 char *lbl_15_data_20[4] = {"WIN_1ST", "WIN_2ND", "WIN_3RD", "WIN_4TH"};
 char *lbl_15_data_50[4] = {"BLACK", "GRAY", "BLUE", "WHITE?"};
 WinningScene lbl_15_data_70[2] = {
@@ -573,7 +576,7 @@ void _prolog(void) {
     lbl_15_bss_21 = 0;
     lbl_15_bss_22 = 0;
     lbl_15_bss_23 = 0;
-    lbl_1_bss_96A = 0xB7;
+    lbl_1_bss_96A = SCENE_ID(0xB7);
     fn_1_4A00(1, 30, lbl_15_bss_10);
     fn_1_C2454();
     lbl_1_bss_7167C = fn_15_1F4;
@@ -661,7 +664,7 @@ void fn_15_260(void) {
 void fn_15_350(void) {
     WinningScene *scene = lbl_15_data_70;
 
-    scene += lbl_1_bss_962 - 0xB7;
+    scene += lbl_1_bss_962 - SCENE_ID(0xB7);
 
     lbl_1_bss_71688 = scene->main;
     lbl_1_bss_7168C = scene->exit;
@@ -744,7 +747,7 @@ void fn_15_3AC(void) {
             }
         }
         lbl_15_bss_3A = (lbl_15_bss_14 & 0x40) ? 1 : 3;
-        lbl_1_bss_96A = 0xB8;
+        lbl_1_bss_96A = SCENE_ID(0xB8);
     }
 }
 /* fzgx:end fn_15_3AC */
@@ -872,14 +875,14 @@ void fn_15_644(void) {
         case 1:
             lbl_15_bss_14 |= 9;
             lbl_1_bss_525C.unk_191 |= 1;
-            lbl_1_bss_96A = 0xB8;
+            lbl_1_bss_96A = SCENE_ID(0xB8);
             lbl_15_bss_20 = 1;
             break;
         case 2:
             lbl_15_bss_14 |= 0x81;
             lbl_1_bss_525C.unk_191 |= 2;
             lbl_15_bss_38 = lbl_15_bss_2C->unk_192;
-            lbl_1_bss_96A = 0xB8;
+            lbl_1_bss_96A = SCENE_ID(0xB8);
             lbl_15_bss_20 = 1;
             for (i = 0; i < lbl_15_bss_38; i++) {
                 lbl_15_bss_2C->order[i] = i;
@@ -887,13 +890,13 @@ void fn_15_644(void) {
             break;
         case 3:
             lbl_15_bss_14 |= 5;
-            lbl_1_bss_96A = 0xB8;
+            lbl_1_bss_96A = SCENE_ID(0xB8);
             lbl_15_bss_20 = 1;
             break;
         case 4:
             lbl_15_bss_14 |= 3;
             lbl_1_bss_525C.unk_191 |= 1;
-            lbl_1_bss_96A = 0xB8;
+            lbl_1_bss_96A = SCENE_ID(0xB8);
             lbl_15_bss_20 = 0;
             break;
         default:
@@ -906,10 +909,10 @@ void fn_15_644(void) {
         } else {
             fn_1_4A00(0, 0, lbl_15_bss_10);
         }
-        lbl_1_bss_96A = 0xB8;
+        lbl_1_bss_96A = SCENE_ID(0xB8);
     }
     if (((lbl_1_bss_D58.unk_8 >> 12) & 1) && !fn_1_B7C00() && lbl_15_bss_20 &&
-        (lbl_15_bss_14 & 0x20000000) && lbl_1_bss_962 == 0xB7) {
+        (lbl_15_bss_14 & 0x20000000) && lbl_1_bss_962 == SCENE_ID(0xB7)) {
         lbl_1_bss_968 = 10;
     }
 }
@@ -955,7 +958,7 @@ void fn_15_B90(void) {
             }
         }
     } else if (flags & 0x80) {
-        lbl_1_bss_96A = 0xB7;
+        lbl_1_bss_96A = SCENE_ID(0xB7);
     } else if (lbl_15_bss_40 < 1) {
         lbl_15_bss_40 = 1;
         lbl_15_bss_18 = lbl_15_data_90.results_start;
@@ -970,7 +973,7 @@ void fn_15_B90(void) {
         }
         fn_1_4A00(1, 30, lbl_15_bss_10);
     } else {
-        lbl_1_bss_96A = 0xB7;
+        lbl_1_bss_96A = SCENE_ID(0xB7);
     }
 }
 /* fzgx:end fn_15_B90 */
@@ -1321,7 +1324,7 @@ void fn_15_11DC(void) {
             fn_1_4F734(&packet);
             if (lbl_15_bss_18 == timeline->results_start + 60) {
                 fn_8004BF0C(lbl_1_bss_6EAD0->adxt1, 0);
-                fn_800674FC(3, 0xA0100000, 0x7F);
+                fn_800674FC(VERSION_SELECT(3, 1, 3), 0xA0100000, 0x7F);
                 fn_1_A2D84(0xA91A0600);
             }
         } else {
@@ -2485,6 +2488,64 @@ void fn_15_4568(void) {
 /* fzgx:end fn_15_4568 */
 
 /* fzgx:begin fn_15_4578 */
+#if VERSION == VERSION_PAL
+ResultRow lbl_15_data_36C[6][7] = {
+    {
+        {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "MUTECITY", ""}},
+        {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "RANK", "1"}},
+        {0xFFFFFFFF, {0.08f, 0.09f, 0.0f, 700.0f, 90.0f, -1, "TIME", "01'59\"980"}},
+        {0xFFFFFFFF, {0.075f, 0.1f, 0.0f, 700.0f, 120.0f, -1, "BEST LAP", "00'12\"882"}},
+        {0xFFFFFFFF, {0.07f, 0.11f, 0.0f, 700.0f, 150.0f, -1, "MAX SPEED", "1024"}},
+        {0xFFFFFFFF, {0.065f, 0.13f, 0.0f, 700.0f, 180.0f, -1, "POINTS", "98"}},
+        {0xFFFFFFFF, {0.06f, 0.16f, 0.0f, 700.0f, 210.0f, -1, "ATTACK", "NONE"}},
+    },
+    {
+        {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "MUTECITY", ""}},
+        {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "PLATZ", "1"}},
+        {0xFFFFFFFF, {0.08f, 0.09f, 0.0f, 700.0f, 90.0f, -1, "ZEIT", "01'59\"980"}},
+        {0xFFFFFFFF, {0.075f, 0.1f, 0.0f, 700.0f, 120.0f, -1, "BESTE RUNDE", "00'12\"882"}},
+        {0xFFFFFFFF, {0.07f, 0.11f, 0.0f, 700.0f, 150.0f, -1, "MAX. TEMPO", "1024"}},
+        {0xFFFFFFFF, {0.065f, 0.13f, 0.0f, 700.0f, 180.0f, -1, "PUNKTE", "98"}},
+        {0xFFFFFFFF, {0.06f, 0.16f, 0.0f, 700.0f, 210.0f, -1, "ATTACKEN", "NONE"}},
+    },
+    {
+        {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "MUTECITY", ""}},
+        {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "POSITION", "1"}},
+        {0xFFFFFFFF, {0.08f, 0.09f, 0.0f, 700.0f, 90.0f, -1, "TEMPS", "01'59\"980"}},
+        {0xFFFFFFFF, {0.075f, 0.1f, 0.0f, 700.0f, 120.0f, -1, "MEILLEUR TOUR", "00'12\"882"}},
+        {0xFFFFFFFF, {0.07f, 0.11f, 0.0f, 700.0f, 150.0f, -1, "VITESSE MAX.", "1024"}},
+        {0xFFFFFFFF, {0.065f, 0.13f, 0.0f, 700.0f, 180.0f, -1, "POINTS", "98"}},
+        {0xFFFFFFFF, {0.06f, 0.16f, 0.0f, 700.0f, 210.0f, -1, "ATTAQUE", "NONE"}},
+    },
+    {
+        {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "MUTECITY", ""}},
+        {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "PUESTO", "1"}},
+        {0xFFFFFFFF, {0.08f, 0.09f, 0.0f, 700.0f, 90.0f, -1, "TIEMPO", "01'59\"980"}},
+        {0xFFFFFFFF, {0.075f, 0.1f, 0.0f, 700.0f, 120.0f, -1, "MEJOR VUELTA", "00'12\"882"}},
+        {0xFFFFFFFF, {0.07f, 0.11f, 0.0f, 700.0f, 150.0f, -1, "VELOCIDAD M\xC1X", "1024"}},
+        {0xFFFFFFFF, {0.065f, 0.13f, 0.0f, 700.0f, 180.0f, -1, "PUNTOS", "98"}},
+        {0xFFFFFFFF, {0.06f, 0.16f, 0.0f, 700.0f, 210.0f, -1, "ATAQUES", "NONE"}},
+    },
+    {
+        {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "MUTECITY", ""}},
+        {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "POSIZIONE", "1"}},
+        {0xFFFFFFFF, {0.08f, 0.09f, 0.0f, 700.0f, 90.0f, -1, "TEMPO", "01'59\"980"}},
+        {0xFFFFFFFF, {0.075f, 0.1f, 0.0f, 700.0f, 120.0f, -1, "MIGLIOR GIRO", "00'12\"882"}},
+        {0xFFFFFFFF, {0.07f, 0.11f, 0.0f, 700.0f, 150.0f, -1, "VELOCIT\xC0 MAX", "1024"}},
+        {0xFFFFFFFF, {0.065f, 0.13f, 0.0f, 700.0f, 180.0f, -1, "PUNTI", "98"}},
+        {0xFFFFFFFF, {0.06f, 0.16f, 0.0f, 700.0f, 210.0f, -1, "ATTACCHI", "NONE"}},
+    },
+    {
+        {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "MUTECITY", ""}},
+        {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "RANK", "1"}},
+        {0xFFFFFFFF, {0.08f, 0.09f, 0.0f, 700.0f, 90.0f, -1, "TIME", "01'59\"980"}},
+        {0xFFFFFFFF, {0.075f, 0.1f, 0.0f, 700.0f, 120.0f, -1, "BEST LAP", "00'12\"882"}},
+        {0xFFFFFFFF, {0.07f, 0.11f, 0.0f, 700.0f, 150.0f, -1, "MAX SPEED", "1024"}},
+        {0xFFFFFFFF, {0.065f, 0.13f, 0.0f, 700.0f, 180.0f, -1, "POINTS", "98"}},
+        {0xFFFFFFFF, {0.06f, 0.16f, 0.0f, 700.0f, 210.0f, -1, "ATTACK", "NONE"}},
+    },
+};
+#else
 ResultRow lbl_15_data_36C[6][7] = {
     {
         {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "MUTECITY", ""}},
@@ -2541,6 +2602,47 @@ ResultRow lbl_15_data_36C[6][7] = {
         {0xFFFFFFFF, {0.06f, 0.16f, 0.0f, 700.0f, 210.0f, -1, "ATTACK", "NONE"}},
     },
 };
+#endif
+#if VERSION == VERSION_PAL
+ResultRow lbl_15_data_132C[6][4] = {
+    {
+        {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "RUBY CUP", ""}},
+        {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "TOTAL RANK", "1"}},
+        {0xFFFFFFFF, {0.08f, 0.09f, 0.0f, 700.0f, 90.0f, -1, "TOTAL POINTS", "230"}},
+        {0xFFFFFFFF, {0.06f, 0.16f, 0.0f, 700.0f, 120.0f, -1, "TOTAL ATTACK", "NONE"}},
+    },
+    {
+        {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "RUBY CUP", ""}},
+        {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "GES.-RESULTAT", "1"}},
+        {0xFFFFFFFF, {0.08f, 0.09f, 0.0f, 700.0f, 90.0f, -1, "GESAMTPUNKTE", "230"}},
+        {0xFFFFFFFF, {0.06f, 0.16f, 0.0f, 700.0f, 120.0f, -1, "ATTACKEN-ANZ.", "NONE"}},
+    },
+    {
+        {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "RUBY CUP", ""}},
+        {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "CLASSEMENT", "1"}},
+        {0xFFFFFFFF, {0.08f, 0.09f, 0.0f, 700.0f, 90.0f, -1, "TOTAL DES POINTS", "230"}},
+        {0xFFFFFFFF, {0.06f, 0.16f, 0.0f, 700.0f, 120.0f, -1, "ATT. TOTALE", "NONE"}},
+    },
+    {
+        {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "RUBY CUP", ""}},
+        {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "PUESTO FINAL", "1"}},
+        {0xFFFFFFFF, {0.08f, 0.09f, 0.0f, 700.0f, 90.0f, -1, "TOTAL PUNTOS", "230"}},
+        {0xFFFFFFFF, {0.06f, 0.16f, 0.0f, 700.0f, 120.0f, -1, "TOTAL ATAQUES", "NONE"}},
+    },
+    {
+        {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "RUBY CUP", ""}},
+        {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "CLASSIFICA GP", "1"}},
+        {0xFFFFFFFF, {0.08f, 0.09f, 0.0f, 700.0f, 90.0f, -1, "PUNTI TOTALI", "230"}},
+        {0xFFFFFFFF, {0.06f, 0.16f, 0.0f, 700.0f, 120.0f, -1, "ATTACCHI TOTALI", "NONE"}},
+    },
+    {
+        {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "RUBY CUP", ""}},
+        {0xFFFFFFFF, {0.09f, 0.08f, 0.0f, 700.0f, 60.0f, -1, "TOTAL RANK", "1"}},
+        {0xFFFFFFFF, {0.08f, 0.09f, 0.0f, 700.0f, 90.0f, -1, "TOTAL POINTS", "230"}},
+        {0xFFFFFFFF, {0.06f, 0.16f, 0.0f, 700.0f, 120.0f, -1, "TOTAL ATTACK", "NONE"}},
+    },
+};
+#else
 ResultRow lbl_15_data_132C[6][4] = {
     {
         {0x006400C8, {0.1f, 0.07f, 0.0f, 700.0f, 0.0f, -1, "RUBY CUP", ""}},
@@ -2579,6 +2681,17 @@ ResultRow lbl_15_data_132C[6][4] = {
         {0xFFFFFFFF, {0.06f, 0.16f, 0.0f, 700.0f, 120.0f, -1, "TOTAL ATTACK", "NONE"}},
     },
 };
+#endif
+#if VERSION == VERSION_PAL
+char *lbl_15_data_1C80[6][6] = {
+    {"ALL CUP", "RUBY CUP", "SAPPHIRE CUP", "EMERALD CUP", "DIAMOND CUP", "AX CUP"},
+    {"ALL CUP GER", "Rubin-Cup", "Saphir-Cup", "Smaragd-Cup", "Diamant-Cup", "AX-Cup"},
+    {"ALL CUP FRA", "Coupe Rubis", "Coupe Saphir", "Coupe Emeraude", "Coupe Diamant", "Coupe AX"},
+    {"ALL CUP SPA", "Copa Rub\xED", "Copa Zafiro", "Copa Esmeralda", "Copa Diamante", "Copa AX"},
+    {"ALL CUP ITA", "Coppa Rubino", "Coppa Zaffiro", "Coppa Smeraldo", "Coppa Diamante", "Coppa AX"},
+    {"ALL CUP", "RUBY CUP", "SAPPHIRE CUP", "EMERALD CUP", "DIAMOND CUP", "AX CUP"},
+};
+#else
 char *lbl_15_data_1C80[6][6] = {
     {"ALL CUP", "RUBY CUP", "SAPPHIRE CUP", "EMERALD CUP", "DIAMOND CUP", "AX CUP"},
     {"GER", "GER", "GER", "GER", "GER", NULL},
@@ -2587,6 +2700,17 @@ char *lbl_15_data_1C80[6][6] = {
     {"ITA", "ITA", "ITA", "ITA", "ITA", NULL},
     {"ALL CUP", "RUBY CUP", "SAPPHIRE CUP", "EMERALD CUP", "DIAMOND CUP", "AX CUP"},
 };
+#endif
+#if VERSION == VERSION_PAL
+char *lbl_15_data_1D50[6][4] = {
+    {"NOVICE", "STANDARD", "EXPERT", "MASTER"},
+    {"Einsteiger", "Fortgeschrittener", "Profi", "Experte"},
+    {"D\xE9" "butant", "Standard", "Expert", "Ma\xEEtre"},
+    {"Principiante", "Normal", "Experto", "Campe\xF3n"},
+    {"Principiante", "Standard", "Esperto", "Campione"},
+    {"NOVICE", "STANDARD", "EXPERT", "MASTER"},
+};
+#else
 char *lbl_15_data_1D50[6][4] = {
     {"NOVICE CLASS", "STANDARD CLASS", "EXPERT CLASS", "MASTER CLASS"},
     {"GER", "GER", "GER", "GER"},
@@ -2595,11 +2719,30 @@ char *lbl_15_data_1D50[6][4] = {
     {"ITA", "ITA", "ITA", "ITA"},
     {"NOVICE CLASS", "STANDARD CLASS", "EXPERT CLASS", "MASTER CLASS"},
 };
+#endif
+#if VERSION == VERSION_PAL
+char *lbl_15_data_1DB4[6] = {"PTS", "PKT.", "PTS", "PUNTOS", "PT.", "PTS"};
+#else
 char *lbl_15_data_1DB4[6] = {"PTS", "PTS", "PTS", "PTS", "PTS", "PTS"};
+#endif
+#if VERSION == VERSION_PAL
 char *lbl_15_data_1DD4[6] = {"KM/H", "KM/H", "KM/H", "KM/H", "KM/H", "KM/H"};
+#else
+char *lbl_15_data_1DD4[6] = {"KM/H", "KM/H", "KM/H", "KM/H", "KM/H", "KM/H"};
+#endif
 s16 lbl_15_data_1DEC[6] = {700, 1100, 1500, 1900, 2300, 2700};
+#if VERSION == VERSION_PAL
+char *lbl_15_data_1E6C[6] = {"CONGRATULATIONS!!", "GL\xDC" "CKWUNSCH!", "F\xE9licitations!!", "\xA1\xA1" "FELICIDADES!!", "CONGRATULAZIONI!", "CONGRATULATIONS!!"};
+#else
 char *lbl_15_data_1E6C[6] = {"CONGRATULATIONS!!", "CONGRATULATIONS!!(GER)", "CONGRATULATIONS!!(FRA)", "CONGRATULATIONS!!(SPA)", "CONGRATULATIONS!!(ITA)", "CONGRATULATIONS!!"};
+#endif
+#if VERSION == VERSION_PAL
+char *lbl_15_data_1ECC[6] = {"YOU GOT", "", "VOUS AVEZ TERMINE LA CATEGORIE", "\xA1TIENES LA CATEGOR\xCD" "A", "OTTENUTA CATEGORIA", "YOU GOT"};
+char *lbl_15_data_28F4[6] = {" CLASS!", "-KLASSE\nFREIGESCHALTET!", "!", "!", "!", " CLASS!"};
+
+#else
 char *lbl_15_data_1ECC[6] = {"YOU GOT", "YOU GOT(GER)", "YOU GOT(FRA)", "YOU GOT(SPA)", "YOU GOT(ITA)", "YOU GOT"};
+#endif
 /* WARNING: compiler-diff device, not original code (carried from main: opt_lifetimes off, struct carriers) */
 /* Keep phase-local coordinate homes; the scan, easing and clamp inputs are separate locals. */
 #pragma opt_lifetimes off
@@ -2680,10 +2823,16 @@ void fn_15_4578(void) {
         fn_1_4A0D8("F-ZERO GRAND PRIX\n");
         fn_1_496FC(320.0f, 296.0f);
         fn_1_4955C(1.5f, 1.5f);
+#if VERSION == VERSION_PAL
+        fn_1_4962C();
+#endif
         fn_1_4AE0C("%s\n", lbl_15_data_1C80[lbl_801A66B4][racer]);
         fn_1_496FC(320.0f, 324.0f);
         fn_1_4955C(0.8f, 0.8f);
         fn_1_4AE0C("%s", lbl_15_data_1D50[lbl_801A66B4][lbl_15_bss_3C]);
+#if VERSION == VERSION_PAL
+        fn_1_49644();
+#endif
         packet = lbl_1_rodata_26F8;
         packet.x = 320.0f;
         packet.y = 240.0f;
@@ -2754,6 +2903,9 @@ void fn_15_4578(void) {
             height = anim->x;
             if (lbl_15_bss_154 == 5) {
                 fn_1_49410();
+#if VERSION == VERSION_PAL
+                fn_1_4962C();
+#endif
                 fn_1_494DC(6);
                 fn_1_495B0(0xC0000000U); 
                 fn_1_495C8(9);
@@ -2768,6 +2920,9 @@ void fn_15_4578(void) {
                 fn_1_4955C(0.84f, 0.84f);
                 fn_1_496FC(offset_2,x);
                 fn_1_4AE0C("%s", lbl_15_data_1D50[lbl_801A66B4][lbl_15_bss_3C]);
+#if VERSION == VERSION_PAL
+                fn_1_49644();
+#endif
             } else {
                 switch (lbl_1_data_2B0D4[fn_1_12EF24(racer,lbl_15_bss_154)]) {
                 case 1: case 17: case 18: icon = 0; break;
@@ -2942,6 +3097,9 @@ void fn_15_5460(f32 alpha) {
     fn_1_141360(4, packet.x, packet.y, 2, 1.0f, alpha);
     fn_1_520CC();
     fn_1_49410();
+#if VERSION == VERSION_PAL
+    fn_1_4962C();
+#endif
     fn_1_494DC(6);
     fn_1_495B0(0xC0000000U);
     fn_1_495C8(1);
@@ -2957,17 +3115,41 @@ void fn_15_5460(f32 alpha) {
     fn_1_496FC(320.0f, offset);
     fn_1_4955C(1.2f, 1.2f);
     if (lbl_15_bss_35) {
+#if VERSION == VERSION_PAL
+        fn_1_496FC(320.0f, lbl_801A66B4 == 1 ? 285.0f : 308.0f);
+        fn_1_4955C(1.5f, 1.5f);
+        fn_1_4AE0C("%s%s", lbl_15_data_1D50[lbl_801A66B4][3], lbl_15_data_28F4[lbl_801A66B4]);
+        fn_1_496FC(320.0f, 340.0f);
+        fn_1_4955C(1.5f, 1.5f);
+        if (lbl_801A66B4 == 3) {
+            fn_1_4AE0C("\xA1\xA1%s!!\n", lbl_15_data_1C80[lbl_801A66B4][4]);
+        } else {
+            fn_1_4AE0C("%s!!\n", lbl_15_data_1C80[lbl_801A66B4][4]);
+        }
+#else
         fn_1_496FC(320.0f, 308.0f);
         fn_1_4955C(1.5f, 1.5f);
         fn_1_4AE0C("%s!!\n", lbl_15_data_1C80[lbl_801A66B4][4]);
         fn_1_496FC(320.0f, 340.0f);
         fn_1_4955C(1.5f, 1.5f);
         fn_1_4AE0C("%s!!", lbl_15_data_1D50[lbl_801A66B4][3]);
+#endif
     } else {
         fn_1_496FC(320.0f, 330.0f);
         fn_1_4955C(1.5f, 1.5f);
+#if VERSION == VERSION_PAL
+        if (lbl_801A66B4 == 3) {
+            fn_1_4AE0C("\xA1\xA1%s!!\n", lbl_15_data_1C80[lbl_801A66B4][4]);
+        } else {
+            fn_1_4AE0C("%s!!\n", lbl_15_data_1C80[lbl_801A66B4][4]);
+        }
+#else
         fn_1_4AE0C("%s!!\n", lbl_15_data_1C80[lbl_801A66B4][4]);
+#endif
     }
+#if VERSION == VERSION_PAL
+    fn_1_49644();
+#endif
 }
 /* fzgx:end fn_15_5460 */
 
@@ -2977,6 +3159,9 @@ void fn_15_5730(f32 alpha) {
     fn_1_494DC(6);
     fn_1_495B0(0xC0000000U);
     fn_1_495C8(1);
+#if VERSION == VERSION_PAL
+    fn_1_4962C();
+#endif
     fn_1_49590(0.5f);
     fn_1_4955C(1.4f, 1.4f);
     fn_1_496FC(320.0f, 185.0f);
@@ -2987,7 +3172,12 @@ void fn_15_5730(f32 alpha) {
     fn_1_4AE0C("%s", lbl_15_data_1ECC[lbl_801A66B4]);
     fn_1_496FC(320.0f, 270.0f);
     fn_1_4955C(1.5f, 1.5f);
+#if VERSION == VERSION_PAL
+    fn_1_4AE0C("%s%s", lbl_15_data_1D50[lbl_801A66B4][3], lbl_15_data_28F4[lbl_801A66B4]);
+    fn_1_49644();
+#else
     fn_1_4AE0C("%s!!", lbl_15_data_1D50[lbl_801A66B4][3]);
+#endif
 }
 /* fzgx:end fn_15_5730 */
 

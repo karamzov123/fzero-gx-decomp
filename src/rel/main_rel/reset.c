@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/reset.h"
 
@@ -69,7 +70,7 @@ void fn_1_D3214(void) {
             memcpy(RESET_AREA, lbl_801A66B0, 4);
             state->unk_0 = 0;
             OSResetSystem(0, state->unk_8, 0);
-            OSPanic("reset.c", 0x76, "NANDEYANEN!\077\n");
+            OSPanic("reset.c", VERSION_SELECT(0x76, 0x76, 0xAC), "NANDEYANEN!\077\n");
         }
     }
 }
@@ -109,6 +110,7 @@ void fn_1_D332C(u16 *data) {
         state->unk_A = 0;
     }
 
+#if VERSION != VERSION_JPN
     if (state->unk_0 != 0 &&
         fn_1_A6F2C() != 0 &&
         fn_80006AF4() == 0) {
@@ -119,6 +121,7 @@ void fn_1_D332C(u16 *data) {
             fn_1_A6FA0();
         }
     }
+#endif
 }
 /* fzgx:end fn_1_D332C */
 
@@ -156,7 +159,7 @@ void fn_1_D3474(void) {
         memcpy(RESET_AREA, lbl_801A66B0, 4);
         state->unk_0 = 0;
         OSResetSystem(0, state->unk_8, 0);
-        OSPanic("reset.c", 0x76, "NANDEYANEN!\077\n");
+        OSPanic("reset.c", VERSION_SELECT(0x76, 0x76, 0xAC), "NANDEYANEN!\077\n");
     }
 }
 /* fzgx:end fn_1_D3474 */

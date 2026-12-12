@@ -6,6 +6,7 @@
 #include "rel/main_rel/bg_for.h"
 #include "rel/main_rel/spline.h"
 #include "mathutil_lc.h"
+#include "mathutil_mtxA_get_translate_cols.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/car_test.h"
 #include "game/vec3.h"
@@ -386,17 +387,7 @@ static void phys_draw_color(u32 first) {
 
 typedef struct DCFA4Mtx { f32 m[3][4]; } DCFA4Mtx;
 static inline void matrix_translation(DCFA4Mtx *m) {
-    f32 x, y, z;
-    u32 locked_cache_base = LC_BASE;
-    /* WARNING: compiler-diff device, not original code: volatile locked-cache translation read; plain loads change 24 disassembly lines (no get-translate kernel) */
-    x = *(volatile f32 *)(locked_cache_base + 0xC); /* volatile: locked-cache current matrix */
-    /* WARNING: compiler-diff device, not original code: volatile locked-cache translation read; plain loads change 24 disassembly lines (no get-translate kernel) */
-    y = *(f32 *)(locked_cache_base + 0x1C); /* volatile: locked-cache current matrix */
-    /* WARNING: compiler-diff device, not original code: volatile locked-cache translation read; plain loads change 24 disassembly lines (no get-translate kernel) */
-    z = *(f32 *)(locked_cache_base + 0x2C); /* volatile: locked-cache current matrix */
-    m->m[0][3] = x;
-    m->m[1][3] = y;
-    m->m[2][3] = z;
+    mathutil_mtxA_load_translate(&mathutilData->mtxA[0][0], &m->m[0][3], &m->m[1][3], &m->m[2][3]);
 }
 static inline void draw_vec(Vec3 *v, s16 *angles) {
     f32 x;
@@ -504,8 +495,6 @@ typedef struct {
     void *p38;
 } DDModels;
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 24 disassembly lines (bg_for/fn_1_DCBF4.c) */
-#pragma opt_propagation off
 void fn_1_DD4DC(PhysObj *obj) {
     DDMtx matrix;
     s16 angle1[3];
@@ -517,15 +506,7 @@ void fn_1_DD4DC(PhysObj *obj) {
     if (obj->unk_8 > 100) return;
     lbl_8006D784(&matrix);
     lbl_8006DBAC(&obj->unk_C4);
-    {
-        f32 z, y, x;
-        x = mathutilData->mtxA[0][3];
-        y = mathutilData->mtxA[1][3];
-        z = mathutilData->mtxA[2][3];
-        matrix.m[0][3] = x;
-        matrix.m[1][3] = y;
-        matrix.m[2][3] = z;
-    }
+    mathutil_mtxA_load_translate(&mathutilData->mtxA[0][0], &matrix.m[0][3], &matrix.m[1][3], &matrix.m[2][3]);
     lbl_8006DFE8(&matrix);
     magnitude = obj->unk_50;
     if (!phys_dir_tiny(magnitude)) {
@@ -567,15 +548,7 @@ void fn_1_DD4DC(PhysObj *obj) {
     fn_1_DCFA4((u32)obj);
     lbl_8006D784(&matrix);
     lbl_8006DBAC(&obj->unk_C4);
-    {
-        f32 z, y, x;
-        x = mathutilData->mtxA[0][3];
-        y = mathutilData->mtxA[1][3];
-        z = mathutilData->mtxA[2][3];
-        matrix.m[0][3] = x;
-        matrix.m[1][3] = y;
-        matrix.m[2][3] = z;
-    }
+    mathutil_mtxA_load_translate(&mathutilData->mtxA[0][0], &matrix.m[0][3], &matrix.m[1][3], &matrix.m[2][3]);
     lbl_8006DFE8(&matrix);
     fn_1_56298(0.0f, 1.0f, 0.0f, 0.0f);
     {
@@ -619,7 +592,6 @@ void fn_1_DD4DC(PhysObj *obj) {
     fn_80072558();
     fn_1_556B8(((DDModels *)lbl_1_bss_38454->unk_8)->p28);
 }
-#pragma opt_propagation reset
 
 /* fzgx-tu: fn_1_DD890 */
 /* begin game/vec3.h (deltawave784/fzgx, CC0) */
@@ -989,11 +961,20 @@ static inline BOOL fn_1_DE180_clamp(Vec3 *v, f32 r) {
     return FALSE;
 }
 
+static inline void fn_1_DE180_flip(Vec3 *v) {
+    psvec_scale(v, -1.0f, v);
+}
+
+/* the side half of fn_1_DFBBC's split(): perpendicular of pos in the plane of dir, facing pos, scaled */
+static inline void fn_1_DE180_side(Vec3 *pos, Vec3 *dir, Vec3 *side, f32 side_scale, f32 s) {
+    fn_1_DE180_perp(pos, dir, side);
+    if (!(fn_1_DE180_dot(pos, side) > 0.0f)) {
+        fn_1_DE180_flip(side);
+    }
+    psvec_scale(side, side_scale * s, side);
+}
+
 void fn_1_DE180(fn_1_DE180_Obj *obj, Vec3 *dir, f32 radius) {
-    f32 damping;
-    f32 side_scale;
-    /* WARNING: compiler-diff device, not original code: f32 constant carrier; passing -1.0f directly changes 18 disassembly lines */
-    f32 fzgx_live;
     f32 scale;
     Vec3 push;
     Vec3 side;
@@ -1016,13 +997,7 @@ void fn_1_DE180(fn_1_DE180_Obj *obj, Vec3 *dir, f32 radius) {
     lbl_8006D5F0( ((Vec3 *)(&push)), ((Vec3 *)(&push)), scale * dist);
     fn_80008BA8(&pos, &obj->pos, sizeof(Vec3));
 
-    fn_1_DE180_perp(&pos, dir, &side);
-    if (!(fn_1_DE180_dot(&pos, &side) > 0.0f)) {
-        fzgx_live = -1.0f;
-        psvec_scale(&side, fzgx_live, &side);
-    }
-    side_scale = k * s;
-    psvec_scale(&side, side_scale, &side);
+    fn_1_DE180_side(&pos, dir, &side, k, s);
     if (fn_1_DE180_clamp(&push, radius) == TRUE) {
         obj->flags |= 0x8000;
         if ((obj->flags & 0x8000000) == 0) {
@@ -1030,8 +1005,7 @@ void fn_1_DE180(fn_1_DE180_Obj *obj, Vec3 *dir, f32 radius) {
         }
     }
     psvec_add(&push, &side, &obj->pos);
-    damping = 1.0f - obj->unk_20;
-    psvec_scale(&obj->vel, damping, &obj->vel);
+    psvec_scale(&obj->vel, 1.0f - obj->unk_20, &obj->vel);
 }
 
 /* fzgx-tu: fn_1_DE4B0 */
@@ -2233,8 +2207,6 @@ s32 fn_1_E07B8(PhysObj *obj) {
 /* fzgx-tu: fn_1_E1408 */
 #include "mathutil.h"
 /* Earliest time t at which two moving spheres of combined radius r touch. */
-/* WARNING: compiler-diff device, not original code: opt_lifetimes off; removal changes 38 disassembly lines (bg_for/fn_1_E1408.c) */
-#pragma opt_lifetimes off
 static inline s32 E1408_sweep(Vec3 *dp, Vec3 *dv, f32 r, f32 *t) {
     f32 B;
     f32 A;
@@ -2287,12 +2259,11 @@ static inline s32 E1408_sweep(Vec3 *dp, Vec3 *dv, f32 r, f32 *t) {
 
 /* Whether `me` may push `other` out of the way. */
 
-static inline u64 E1408_flags(u32 pb, u32 pa, u32 fb, u64 fa) {
-    fa = (u32)fa;
-    if (((fa & 0x80000) != 0 && ((u64)fb & 0x80000) == 0) || ((fa & 0x40000) == 0 && ((u64)fb & 0x40000) != 0)) {
+static inline u64 E1408_flags(u32 pb, u32 pa, u32 fb, u32 fa) {
+    if (((fa & 0x80000ULL) != 0 && (fb & 0x80000ULL) == 0) || ((fa & 0x40000ULL) == 0 && (fb & 0x40000ULL) != 0)) {
         pa = 1;
     }
-    if ((((u64)fb & 0x80000) != 0 && (fa & 0x80000) == 0) || (((u64)fb & 0x40000) == 0 && (fa & 0x40000) != 0)) {
+    if (((fb & 0x80000ULL) != 0 && (fa & 0x80000ULL) == 0) || ((fb & 0x40000ULL) == 0 && (fa & 0x40000ULL) != 0)) {
         pb = 1;
     }
     return pb | ((u64)pa << 32);
@@ -2337,7 +2308,7 @@ s32 fn_1_E1408(PhysObj *a, PhysObj *b) {
     lbl_8006D5A4( (Vec3 *)(void *)(&b->unk_60), (Vec3 *)(void *)(&b->unk_54), (Vec3 *)(void *)(&b->unk_54), t);
     psvec_sub(&b->unk_54, &a->unk_54, &n);
 
-    fa = E1408_flags(0, 0, b->unk_138, (u64)(u32)a->unk_138);
+    fa = E1408_flags(0, 0, b->unk_138, a->unk_138);
     pushA = (fa >> 32);
     pushB = fa;
 
@@ -2363,7 +2334,6 @@ s32 fn_1_E1408(PhysObj *a, PhysObj *b) {
     b->unk_144 = a;
     return 1;
 }
-#pragma opt_lifetimes reset
 
 /* fzgx-tu: fn_1_E1934 */
 struct PhysObj;
@@ -3857,9 +3827,8 @@ static inline void fn_1_E3C38_bounce(PhysObj *obj, Vec3 *v, Vec3 *c, f32 len, f3
     fn_80008BA8(&obj->unk_2C, c, 12);
 }
 
-/* the second pass's per-object step; inlined below a raised size limit, as retail inlines it (its scale
+/* the second pass's per-object step; inlined (under the TU's inline size limit), as retail inlines it (its scale
  * factors expand after the respawn scale, which gives retail's saved-FPR order) */
-#pragma inline_max_size(2000)
 static inline void fn_1_E3C38_move(PhysObj *obj) {
     f32 len;
     f32 dot;
@@ -4077,7 +4046,6 @@ void fn_1_E49D4(void) {
 /* fzgx-tu: fn_1_E4A38 */
 
 
-#pragma opt_propagation off
 void fn_1_E4A38(PhysObj *arg0, s16 arg1, s16 arg2, Cb arg3) {
     u32 v0;
     u32 v1;
@@ -4178,7 +4146,6 @@ void fn_1_E4A38(PhysObj *arg0, s16 arg1, s16 arg2, Cb arg3) {
     }
 }
 
-#pragma opt_propagation reset
 
 /* fzgx-tu: fn_1_E50F0 */
 #include "game/main_rel/phys_types.h"
@@ -4814,7 +4781,6 @@ static inline void E5CC4_floor_dist(PhysObj *e, Vec3 *n, f32 *dist) {
     E5CC4_plane_dist(&e->unk_54, (Vec3 *)&lbl_1_data_3E184, n, dist);
 }
 
-#pragma inline_max_size(2000)
 static inline void E5CC4_land(PhysObj *e, Vec3 *up, Vec3 *push) {
     f32 lim;
     f32 dot;
@@ -4847,7 +4813,6 @@ static inline void E5CC4_land(PhysObj *e, Vec3 *up, Vec3 *push) {
     }
 }
 
-#pragma inline_max_size(2000)
 static inline void E5CC4_move(PhysObj *e) {
     f32 len;
     f32 dot;
@@ -5151,7 +5116,6 @@ typedef struct {
     s16 unk_2F0;
 } PhysDebugState;
 
-#pragma opt_common_subs off
 void fn_1_E7524(PhysDebugObj *obj) {
     const char *words[5] = {"e", "m", "u", "mu", "k"};
     s16 i;
@@ -5203,7 +5167,6 @@ void fn_1_E7524(PhysDebugObj *obj) {
         }
     }
 }
-#pragma opt_common_subs reset
 
 /* fzgx-tu: fn_1_E7764 */
 #include "game/pad.h"

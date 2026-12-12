@@ -134,8 +134,12 @@ u32 fn_80049BF4(struct fn_80049BF4_Arg0 *);
 void fn_800478C0(AdxSjeHandle *encoder);
 void fn_80047A50(void *);
 
-/* file-scope objects of the retail TU, in retail order */
-u32 lbl_8017B5A8[4];
+/* file-scope objects of the retail TU, in retail order. The three zero-initialized statics come first in .bss
+ * (MWCC lays out initialized objects in definition order, ahead of the uninitialized ones); names and
+ * initializers as in CRI's adx_sje.c (MK Deception decomp, CC0). */
+static s32 skg_init_count = 0;
+static void (*skg_err_func)(void *) = 0;
+static void *skg_err_obj = 0;
 struct AdxSjePredictorFilter lbl_8017B5B8[ADXSJE_MAX_FILTERS];
 struct AdxSjeIirFilter lbl_8017BEB8[ADXSJE_MAX_FILTERS];
 AdxSjeHandle lbl_8017BF78[ADXSJE_MAX_HANDLES];
@@ -144,19 +148,12 @@ AdxSjeHandle lbl_8017BF78[ADXSJE_MAX_HANDLES];
 #define adxsje_iirflt_obj lbl_8017BEB8
 #define adxsje_obj lbl_8017BF78
 
-/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) orders .bss
- * (GC/1.3.2 lays out .bss by TU-wide first reference). Without it 4 .bss objects move and 5 .text words differ.
- * Honest form: the code that first referenced them, which this TU does not have.
- */
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s; /* fzgx-allow: S2 BSS primer ordering */
-    s = *(u8 *)&lbl_8017B5A8;
-    s = *(u8 *)&lbl_8017B5B8;
-    s = *(u8 *)&lbl_8017BEB8;
-    s = *(u8 *)&lbl_8017BF78;
+/* CRI's filter-pool reset (MK Deception decomp, CC0). Nothing in this build calls it, so the link strips it; its
+ * memsets are the first references to the two filter pools, which gives .bss its retail order. */
+static void adxsje_flt_init(void) {
+    memset(adxsje_prdflt_obj, 0, sizeof(adxsje_prdflt_obj));
+    memset(adxsje_iirflt_obj, 0, sizeof(adxsje_iirflt_obj));
 }
-#pragma section code_type ".text"
 
 
 void ADXSJE_ExecServer(void) {
@@ -461,16 +458,12 @@ AdxSjeHandle* fn_80047C94(s32 input_count, struct SJ** input, struct SJ* output)
 }
 
 void fn_800482B8(void) {
-    u32 v0;
-    v0 = lbl_8017B5A8[0];
-    lbl_8017B5A8[0] = (v0 - 1);
+    skg_init_count--;
     memset(lbl_8017BF78, 0, 6016);
 }
 
 void fn_800482FC(void) {
-    u32 v0;
-    v0 = lbl_8017B5A8[0];
-    lbl_8017B5A8[0] = (v0 + 1);
+    skg_init_count++;
     memset(lbl_8017BF78, 0, 6016);
 }
 

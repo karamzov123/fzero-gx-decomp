@@ -3153,25 +3153,20 @@ struct fn_16_18CC_lbl_16_bss_220_elem {
 #include "rel/profile/data/task_managers.h"
 
 #include "rel/main_rel/task_manager.h"
-extern void fn_1_8F494(Sig_fn_1_8F494_Fn1_8F494_Object *);
+extern void fn_1_8F494(void *);
 extern s32 fn_1_12CB04(s16);
 extern void fn_1_48140(int);
 extern void fn_1_80F1C(s32, void *);
 
-/* WARNING: compiler-diff device, not original code: 0 diff lines without it for fn_16_18CC itself (remeasured in the merged unit); it stays on because fn_16_1A24 (20 diff lines) and fn_16_1D18 (114) compile under it until fn_16_1F1C resets it */
 void fn_16_18CC(void) {
-    struct fn_16_18CC_Entry *p;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; plain s32 i gives 16 diff lines (callee-saved order), no declaration order of i/idx matches (72 tried) */
+    /* WARNING: compiler-diff device, not original code: one-field carrier; with plain s32 i, idx and the carried ent, callee-saved order differs (3 words) */
     struct { s32 value; } i;
-    /* WARNING: compiler-diff device, not original code: one-field carrier; plain s16 idx gives 18 diff lines (callee-saved order) */
+    /* WARNING: compiler-diff device, not original code: one-field carrier; same: i, idx and ent must be numbered together */
     struct { s16 value; } idx;
-    struct fn_16_18CC_lbl_16_bss_220_elem *e;
-    /* one-member carriers: a constant address in a plain pointer is rematerialised */
-    /* WARNING: compiler-diff device, not original code: one-field carrier; a plain pointer rematerialises the constant address (1995 diff lines) */
+    /* WARNING: compiler-diff device, not original code: one-field carrier; a plain ent pointer gives `addi r0; mr` instead of retail's direct addi (98.8%) */
     struct { struct fn_16_18CC_Entry *value; } ent;
     s32 *handles;
-    /* WARNING: compiler-diff device, not original code: carrier; passing &p->obj directly gives 40 diff lines (callee-saved order) */
-    Sig_fn_1_8F494_Fn1_8F494_Object * lab_t0;
+    struct fn_16_18CC_lbl_16_bss_220_elem *e;
 
     if (lbl_16_data_82B00 != -1) {
         fn_1_435C(lbl_16_bss_150);
@@ -3179,11 +3174,9 @@ void fn_16_18CC(void) {
         lbl_16_data_82B00 = -1;
     }
     i.value = 0;
-    p = (struct fn_16_18CC_Entry *)&lbl_1_bss_8B614;
-    idx.value = p->unk_C;
-    if (p->unk_58 == 4) {
-        lab_t0 = &p->obj;
-        fn_1_8F494(lab_t0);
+    idx.value = lbl_1_bss_8B614.unk_C;
+    if (lbl_1_bss_8B614.busy == 4) {
+        fn_1_8F494(&lbl_1_bss_8B614.subs[0].car);
         if (lbl_16_data_82B04 != -1) {
             fn_1_435C(lbl_16_bss_14C);
             fn_1_426C(lbl_16_data_82B04);
@@ -3201,105 +3194,100 @@ void fn_16_18CC(void) {
             ent.value++;
             handles++;
         }
-        p->unk_58 = 0;
+        lbl_1_bss_8B614.busy = 0;
     }
-    fn_1_48140(lbl_16_data_82B54[p->unk_C]);
-    e = &((struct fn_16_18CC_lbl_16_bss_220_elem *)lbl_16_bss_220)[p->unk_C];
+    fn_1_48140(lbl_16_data_82B54[lbl_1_bss_8B614.unk_C]);
+    e = &((struct fn_16_18CC_lbl_16_bss_220_elem *)lbl_16_bss_220)[lbl_1_bss_8B614.unk_C];
     fn_1_80F1C((s16)e->unk_324, e);
 }
 /* fzgx:end fn_16_18CC */
 
 /* fzgx:begin fn_16_1A24 */
-#pragma opt_propagation off
+#include "game/pad.h"
 #include "rel/profile/profile_state.h"
-/* --- rel/profile/fn_16_1A24.c --- */
-typedef struct Sig_fn_1_95120_Fn195120Data Sig_fn_1_95120_Fn195120Data;
-typedef struct Sig_fn_1_95120_Fn195120Owner Sig_fn_1_95120_Fn195120Owner;
-struct Sig_fn_1_95120_Fn195120Data { u8 unk_00[0x4C]; f32 value_50; f32 value_4C; };
-struct Sig_fn_1_95120_Fn195120Owner { u8 unk_00[8]; Sig_fn_1_95120_Fn195120Data *data; };
 extern int fn_1_41488(StringTable *, const char *);
 extern s16 lbl_16_bss_860B8[4];
-extern s32 fn_1_95120(Sig_fn_1_95120_Fn195120Owner *);
+extern s32 fn_1_95120(Slot *);
 extern s32 fn_1_FA1A8(u32);
 extern void fn_1_933D8(void *, Slot *, u16);
 extern void fn_1_A2D84(u32);
-/* WARNING: compiler-diff device, not original code: 69 diff lines without it (fn_16_1A24 also compiles under fn_16_18CC's opt_propagation off: 20 diff lines without) */
-#pragma opt_common_subs off
+extern GamePad lbl_1_bss_9F8[4];
+extern char *lbl_16_data_82B34[8];
 s32 fn_16_1A24(void) {
-    struct ProfileState *p_lbl_1_bss_8B614;
-    s32 v0;
-    u16 *v1;
-    u16 *v8;
-    s32 v3;
-    s32 v4;
-    s16 v5;
-    s16 v6;
-    u8 *v14;
-    int v12;
-    s32 v13;
-    u8 *v10;
-    v3 = 0;
-    v1 = (u16 *)&lbl_1_bss_9F8;
-    v0 = lbl_1_bss_8B614.unk_8 * 20;
-    v1 = (u16 *)((u8 *)v1 + v0);
-    if (((*(v1 += 4) >> 9) & 1) != 0) {
+    s16 idx;
+    s32 dir;
+    s32 sel;
+    s16 max;
+    s16 prev;
+    s32 i;
+    s32 name;
+    Car *car;
+    struct ProfileState *state;
+
+    idx = lbl_1_bss_8B614.unk_8;
+    dir = 0;
+    if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 9)) {
         fn_1_A2D84(0xA9010200);
         return -1;
     }
-    if (((*v1 >> 10) & 1) != 0) {
+    if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 10)) {
         fn_1_A2D84(0xA9010100);
         return 1;
     }
-    if (((*v1 >> 11) & 1) != 0 && fn_1_FA1A8(lbl_1_bss_8B614.unk_C) == 1) {
+    if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 11) && fn_1_FA1A8(lbl_1_bss_8B614.unk_C) == 1) {
         fn_1_A2D84(0xA9010100);
         return 2;
     }
-    v8 = (u16 *)((u8 *)&lbl_1_bss_9F8 + v0);
-    if (((*(v8 += 9) >> 8) & 1) != 0) v3 = 1;
-    if (((*v8 >> 9) & 1) != 0) v3--;
-    p_lbl_1_bss_8B614 = &lbl_1_bss_8B614;
-    v4 = p_lbl_1_bss_8B614->unk_30 + (s16)v3;
-    { s32 result;
-      if (v4 > 3) result = 0;
-      else { result = 3; if (v4 >= 0) result = v4; }
-      p_lbl_1_bss_8B614->unk_30 = result;
+    if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 8)) {
+        dir = 1;
     }
-    if ((s16)v3 != 0) fn_1_A2D84(0xA9010000);
-    v6 = lbl_16_bss_860B8[0] - 10;
-    p_lbl_1_bss_8B614 = &lbl_1_bss_8B614;
-    v5 = p_lbl_1_bss_8B614->unk_E;
-    if (v6 > 0) {
-        v3 = 0;
-        v1 = (u16 *)((u8 *)&lbl_1_bss_9F8 + v0);
-        if (((*(v1 += 8) >> 2) & 1) != 0 || ((*v8 >> 2) & 1) != 0) v3 = 1;
-        if (((*v1 >> 3) & 1) != 0 || ((*v8 >> 3) & 1) != 0) v3--;
-        v4 = p_lbl_1_bss_8B614->unk_E + (s16)v3;
-        if (v4 < 0) v4 = 0;
-        else if (v4 > v6) v4 = v6;
-        p_lbl_1_bss_8B614->unk_E = v4;
-    } else p_lbl_1_bss_8B614->unk_E = 0;
-    if (v5 != p_lbl_1_bss_8B614->unk_E) {
+    if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 9)) {
+        dir--;
+    }
+    sel = lbl_1_bss_8B614.unk_30 + (s16)dir;
+    lbl_1_bss_8B614.unk_30 = (sel > 3) ? 0 : ((sel < 0) ? 3 : sel);
+    if ((s16)dir != 0) {
+        fn_1_A2D84(0xA9010000);
+    }
+    max = lbl_16_bss_860B8[0] - 10;
+    prev = lbl_1_bss_8B614.unk_E;
+    if (max > 0) {
+        dir = 0;
+        if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 2)) {
+            dir = 1;
+        }
+        if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 3)) {
+            dir--;
+        }
+        sel = lbl_1_bss_8B614.unk_E + (s16)dir;
+        if (sel < 0) {
+            sel = 0;
+        } else if (sel > max) {
+            sel = max;
+        }
+        lbl_1_bss_8B614.unk_E = sel;
+    } else {
+        lbl_1_bss_8B614.unk_E = 0;
+    }
+    if (prev != lbl_1_bss_8B614.unk_E) {
         if ((lbl_1_bss_8B614.unk_4C & 0x80000000) == 0) {
-            lbl_1_bss_8B614.unk_50u = v3;
+            lbl_1_bss_8B614.unk_50 = dir;
             lbl_1_bss_8B614.unk_4C = 0;
             lbl_1_bss_8B614.unk_4C |= 0x80000000;
             lbl_1_bss_8B614.unk_4C |= 0x02000001;
-            lbl_1_bss_8B614.unk_52u = 0;
-            lbl_1_bss_8B614.unk_54u = v3 * 5;
+            lbl_1_bss_8B614.unk_52 = 0;
+            lbl_1_bss_8B614.unk_54 = dir * 5;
         }
         fn_1_A2D84(0xA9010000);
     }
-    if (*(s16 *)((u8 *)&lbl_1_bss_8B614 + 0x58) == 4) {
-        v10 = (u8 *)&lbl_1_bss_8B614 + 0x74;
-        if (fn_1_95120((Sig_fn_1_95120_Fn195120Owner *)(v10 + 0x148)) != 0) {
-            v12 = fn_1_41488((*(Course **)(v10 + 0x150))->table,
-                (const char *)lbl_16_data_82B34[lbl_1_bss_8B614.unk_0]);
-            fn_1_933D8((void *)v10, (Slot *)(v10 + 0x148), v12);
-            p_lbl_1_bss_8B614 = &lbl_1_bss_8B614;
-            v14 = (u8 *)p_lbl_1_bss_8B614;
-            for (v13 = 0; (s16)v13 < (s16)fn_1_12CB04(p_lbl_1_bss_8B614->unk_C); v13++) {
-                fn_1_933D8((void *)(v14 + 0x55c), (Slot *)(v14 + 0x6a4), v12);
-                v14 += 0x4e8;
+    if (lbl_1_bss_8B614.busy == 4) {
+        car = &lbl_1_bss_8B614.subs[0].car;
+        if (fn_1_95120(&car->slot) != 0) {
+            name = fn_1_41488(car->slot.field_8->table, lbl_16_data_82B34[lbl_1_bss_8B614.unk_0]);
+            fn_1_933D8(car, &car->slot, name);
+            state = &lbl_1_bss_8B614;
+            for (i = 0; (s16)i < (s16)fn_1_12CB04(state->unk_C); i++) {
+                fn_1_933D8(&(&state->subs[1])[i].car, &(&state->subs[1])[i].car.slot, name);
             }
             lbl_1_bss_8B614.unk_0++;
             lbl_1_bss_8B614.unk_0 &= 7;
@@ -3307,11 +3295,10 @@ s32 fn_16_1A24(void) {
     }
     return 0;
 }
-#pragma opt_common_subs reset
-#pragma opt_propagation reset
 /* fzgx:end fn_16_1A24 */
 
 /* fzgx:begin fn_16_1D18 */
+/* WARNING: compiler-diff device, not original code: 116 diff lines without it (remeasured 2026-12-11 with opt_common_subs off kept) */
 #pragma opt_propagation off
 #include "rel/profile/profile_modes.h"
 
@@ -3330,7 +3317,7 @@ extern void fn_1_80270(void *,void *);
 extern void fn_800713E0(void *,u32);
 extern void fn_1_8019C(void *);
 extern void fn_1_47F74(s32);
-/* WARNING: compiler-diff device, not original code: 53 diff lines without it: retail recomputes lbl_16_bss_220 + offset for the handle store after the call instead of reusing entry (fn_16_1D18 also compiles under fn_16_18CC's opt_propagation off: resetting it gives 114 diff lines) */
+/* WARNING: compiler-diff device, not original code: 53 diff lines without it: retail recomputes lbl_16_bss_220 + offset for the handle store after the call instead of reusing entry */
 #pragma opt_common_subs off
 void fn_16_1D18(void) {
 struct ProfileState *state;

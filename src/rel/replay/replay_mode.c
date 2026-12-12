@@ -1,3 +1,5 @@
+#include "version.h"
+#include "scene_id.h"
 #include "types.h"
 
 /* replay_mode.c: the replay scene (fze.replay.rel, one translation unit) */
@@ -265,7 +267,9 @@ void fn_13_0(void) {
                 }
                 src = fn_1_36AD0()[i].unk_4;
                 fn_80008BA8(&lbl_13_bss_8[idx], src, 0xC);
+#if VERSION != VERSION_JPN
                 fn_1_12F10C(fn_1_36AD0());
+#endif
             } else {
                 lbl_13_bss_8[idx].unk_1 = lbl_1_bss_26B80[i].unk_1;
                 e = &lbl_13_bss_8[idx];
@@ -356,7 +360,7 @@ void fn_13_3FC(void) {
         REPLAY->entries[i].v74.y = replay_read_f32();
         REPLAY->entries[i].v74.z = replay_read_f32();
     }
-    REPLAY->count = replay_read(14);
+    REPLAY->count = replay_read(VERSION_SELECT(14, 14, 13));
     for (i = 0; i <= REPLAY->count; i++) {
         REPLAY->rec[i][0] = replay_read(8);
         REPLAY->rec[i][3] = replay_read(8);
@@ -398,7 +402,7 @@ void _prolog(void) {
     lbl_1_bss_7167C = fn_13_AFC;
     lbl_1_bss_71680 = fn_13_B00;
     lbl_1_bss_71684 = fn_13_B08;
-    lbl_1_bss_96A = 0xA7;
+    lbl_1_bss_96A = SCENE_ID(0xA7);
     fn_1_A8F78();
     lbl_13_bss_3C = 0;
 }
@@ -432,7 +436,7 @@ ReplayScene lbl_13_data_18[3] = {
 void fn_13_B08(void) {
     ReplayScene *scene = lbl_13_data_18;
 
-    scene += lbl_1_bss_962 - 0xA7;
+    scene += lbl_1_bss_962 - SCENE_ID(0xA7);
     lbl_1_bss_71688 = scene->main;
     lbl_1_bss_7168C = scene->disp;
     scene->init();
@@ -455,8 +459,8 @@ void fn_13_B78(void) {
 void fn_13_B7C(void) {
     if ((s32)fn_1_3F038() != 0) {
         lbl_13_bss_3C = 1;
-        lbl_1_bss_96A = 0xA9;
-        lbl_13_bss_40 = 0xA7;
+        lbl_1_bss_96A = SCENE_ID(0xA9);
+        lbl_13_bss_40 = SCENE_ID(0xA7);
     }
 }
 /* fzgx:end fn_13_B7C */
@@ -468,7 +472,7 @@ static void menu_panel(void) {
     PanelTemplate panel;
 
     panel = lbl_1_rodata_26F8;
-    panel.unk_0 = 0x9604;
+    panel.unk_0 = VERSION_SELECT(0x9604, 0x9604, 0x9602);
     panel.unk_4 = 167.0f;
     panel.unk_8 = 38.0f;
     panel.unk_C = 90.0f;
@@ -477,7 +481,7 @@ static void menu_panel(void) {
 }
 
 void fn_13_BCC(void) {
-    lbl_13_bss_44 = fn_1_45D0(lbl_801A6410, 0x173C, "replay_mode.c", 0x244);
+    lbl_13_bss_44 = fn_1_45D0(lbl_801A6410, 0x173C, "replay_mode.c", VERSION_SELECT(0x244, 0x244, 0x23F));
     fn_1_3CF0(lbl_13_bss_44, 0x80);
     fn_1_A8F78();
     if (lbl_13_bss_3C != 0) {
@@ -502,7 +506,7 @@ void fn_13_BCC(void) {
 /* fzgx:begin fn_13_CDC */
 /* the help line of each replay menu row */
 char *lbl_13_data_98[6] = {
-    "Use \x83\xAD or \x83\xB5 to choose. ",
+    VERSION_SELECT("Use \x83\xAD or \x83\xB5 to choose. ", "Use \x83\xAD or \x83\xB5 to choose. ", "Please choice. "),
     "",
     "",
     "",
@@ -516,7 +520,7 @@ void fn_13_CDC(void) {
     fn_1_134AD4();
     menu_panel();
     fn_1_1380F0(lbl_13_data_98[lbl_801A66B4]);
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
     fn_1_435C(lbl_13_bss_44);
     fn_1_407C();
     if (fn_1_154C84() == 0) {
@@ -535,8 +539,8 @@ void fn_13_CDC(void) {
             lbl_13_bss_48 -= 1;
             return;
         } else {
-            lbl_1_bss_96A = 0xA9;
-            lbl_13_bss_40 = 0xA8;
+            lbl_1_bss_96A = SCENE_ID(0xA9);
+            lbl_13_bss_40 = SCENE_ID(0xA8);
         }
         fn_1_3CC4();
         fn_1_435C(lbl_13_bss_44);
@@ -565,13 +569,13 @@ void fn_13_EF0(void) {
 /* fzgx:begin fn_13_F00 */
 void fn_13_F00(void) {
     if (lbl_13_bss_50-- <= 0) {
-        if (lbl_1_bss_968 != 1 && lbl_13_bss_40 != 0xA7) {
+        if (lbl_1_bss_968 != 1 && lbl_13_bss_40 != SCENE_ID(0xA7)) {
             fn_13_0();
         }
         if (lbl_13_bss_44 != 0) {
             fn_1_435C(lbl_13_bss_44);
             fn_1_41A8();
-            fn_1_46B4(lbl_801A6410, lbl_13_bss_44, "replay_mode.c", 713);
+            fn_1_46B4(lbl_801A6410, lbl_13_bss_44, "replay_mode.c", VERSION_SELECT(713, 713, 708));
             lbl_13_bss_44 = 0;
         }
         lbl_1_bss_96A = lbl_13_bss_40;

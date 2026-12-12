@@ -3,6 +3,7 @@
 #include "dolphin/hw_regs.h"
 #include "mathutil_lc.h"
 #include "mathutil_mtxA_set_translate.h"
+#include "mathutil_mtxA_set_translate_at.h"
 #include "mathutil_mtxA_translate_col.h"
 #include "mathutil_vec_cross_prod.h"
 #include "psvec.h"
@@ -884,12 +885,9 @@ void fn_1_433A4(Fn1433A4Object *dst, Fn1433A4Object *src) {
 
 static inline void mtxA_clear_translation(void) {
     f32 *m = MTXA;
-    m[3] = 0.0f;
-    m[7] = 0.0f;
-    m[11] = 0.0f;
+    mathutil_mtxA_set_translate_at(m, 0.0f, 0.0f, 0.0f);
 }
 
-#pragma opt_propagation off
 void fn_1_433E0(void *arg) {
     Fn1433E0Object *object = (Fn1433E0Object *)arg;
     f32 *mtxA;
@@ -1019,15 +1017,14 @@ void fn_1_433E0(void *arg) {
         y = vec.y;
         z = vec.z;
         mtxA = MTXA;
-        mtxA[3] = x;
-        mtxA[7] = y;
-        mtxA[11] = z;
+        mathutil_mtxA_set_translate_at(mtxA, z, y, x);
         lbl_8006E15C(entry->scale.x, entry->scale.y, entry->scale.z);
         lbl_8006DB74(entry->mtx);
         entry++;
     }
 }
 
+#pragma opt_propagation off
 static inline void fn_1_438AC_set_translate(MotVec3 *v) {
     f32 x = v->x;
     f32 y = v->y;

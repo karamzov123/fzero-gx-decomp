@@ -1,3 +1,4 @@
+/* dol/adx is one library built with one flag set: -sdata 0 -sdata2 0 -str reuse,readonly -use_lmw_stmw on (config/GFZE01/units.json extra_cflags, identical on every adx unit), with the base -inline auto. */
 #include "types.h"
 
 typedef void (*fn_8005A5BC_Fn0)(u32, u32);
@@ -353,32 +354,39 @@ void AXRNA_SetNumChan(u8 *ptr, u8 value) {
 void AXRNA_ExecHndl(AXRNAHandle *handle);
 
 
-u32 axrna_init_cnt;
-u8 *lbl_80190C7C;
-int lbl_80190C80;
-int lbl_80190C84;
-int axrna_update_pos;
+/* The five zero-initialized scalars come first in .bss, in definition order (initializers as in CRI's ax_rna.c). */
+u32 axrna_init_cnt = 0;
+u8 *lbl_80190C7C = 0;
+int lbl_80190C80 = 0;
+int lbl_80190C84 = 0;
+int axrna_update_pos = 0;
 int axrna_update_hist[32];
 u8 lbl_80190D0C[0x103E];
 AXRNAHandle axrna_obj[16];
 
-/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) orders .bss
- * (GC/1.3.2 lays out .bss by TU-wide first reference). Without it 8 .bss objects move and 6 .text words differ.
- * Honest form: the code that first referenced them, which this TU does not have.
- */
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s; // fzgx-allow: S2 BSS primer ordering
-    s = *(u8 *)&axrna_init_cnt;
-    s = *(u8 *)&lbl_80190C7C;
-    s = *(u8 *)&lbl_80190C80;
-    s = *(u8 *)&lbl_80190C84;
-    s = *(u8 *)&axrna_update_pos;
-    s = *(u8 *)&axrna_update_hist;
-    s = *(u8 *)&lbl_80190D0C;
-    s = *(u8 *)&axrna_obj;
+static inline int axrna_get_play_switch(const AXRNAHandle *handle) {
+    if (handle == 0) {
+        return -1;
+    }
+    return (handle->switches >> 1) & 1;
 }
-#pragma section code_type ".text"
+
+void fn_8005A5BC(const char *message);
+
+/* AXRNA_DbgDump, as in CRI's ax_rna.c (MK Deception decomp, CC0), where it follows AXRNA_SetAdjsfreqFlg. Nothing in
+ * this build calls it, so the link strips it. It is the only reader of the "OFF"/"ON " table, and its loads are the
+ * first references to axrna_update_hist, lbl_80190D0C and axrna_obj, which gives .bss its retail order. */
+void AXRNA_DbgDump(void) {
+    int i;
+
+    for (i = 0; i < 32; i++) {
+        lbl_80190C84 += axrna_update_hist[i];
+    }
+    lbl_80190D0C[0] = 0;
+    for (i = 0; i < 16; i++) {
+        fn_8005A5BC(lbl_800927C8[axrna_get_play_switch(&axrna_obj[i])]);
+    }
+}
 
 void AXRNA_ExecServer(void) {
     unsigned int i;
@@ -403,13 +411,6 @@ void axrna_end_trans(unsigned long request_address);
 
 void axrna_update_play(AXRNAHandle *handle);
 
-
-static inline int axrna_get_play_switch(const AXRNAHandle *handle) {
-    if (handle == 0) {
-        return -1;
-    }
-    return (handle->switches >> 1) & 1;
-}
 
 static inline int axrna_get_transfer_switch(const AXRNAHandle *handle) {
     if (handle == 0) {

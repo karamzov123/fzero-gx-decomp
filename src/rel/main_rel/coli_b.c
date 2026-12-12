@@ -1,3 +1,4 @@
+#include "version.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
@@ -6,6 +7,7 @@
 #include "game/vec3.h"
 #include "psvec.h"
 #include "mathutil_mtxA_set_translate.h"
+#include "mathutil_mtxA_translate_y.h"
 #include "mathutil_vec_cross_prod.h"
 #include "fpscr_floorf.h"
 #include "psvec_set_xyz.h"
@@ -5171,9 +5173,15 @@ int fn_1_248C0(Fn_1_248C0 *self, int arg) {
             result = 1;
         }
         if (!(self->unk_00 & 0x10000) && self->unk_4b3 == 0) {
+#if VERSION != VERSION_JPN
             if (lbl_1_bss_960 == 9 && lbl_1_bss_9C == 5) {
             } else if (lbl_1_bss_9C == 6) {
-            } else if (self->unk_475 != -1 && !(self->unk_00 & 0x04000200)) {
+            } else
+#else
+            if (lbl_1_bss_960 == 9 && lbl_1_bss_9C == 6) {
+            } else
+#endif
+            if (self->unk_475 != -1 && !(self->unk_00 & 0x04000200)) {
                 fn_1_A2D84(0xA9072100);
             }
             self->unk_4b3 = 1;
@@ -7686,11 +7694,6 @@ static inline f32 fn_1_29A0C_length(Vec3 *p)
     return lbl_8006D0B4(v1);
 }
 
-/* retail's in-place fmadds translate (x = x * lift + LC[3] in one register) needs opt_lifetimes off */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_lifetimes off
-
 void fn_1_29A0C(Machine *m)
 {
     Mtx34 mtx;
@@ -7809,22 +7812,7 @@ void fn_1_29A0C(Machine *m)
         m->unk_18C = m->unk_18C - (f32)(0.05f * m->unk_18C);
     }
     /* and is raised along its y column by M+0x18C */
-    {
-        f32 z;
-        f32 y;
-        f32 x;
-        f32 lift;
-        x = LC[1];
-        y = LC[5];
-        z = LC[9];
-        lift = m->unk_18C;
-        x = x * lift + LC[3];
-        y = y * lift + LC[7];
-        z = z * lift + LC[11];
-        LC[3] = x;
-        LC[7] = y;
-        LC[11] = z;
-    }
+    mathutil_mtxA_translate_y(m->unk_18C);
     if ((m->unk_218 >> 29) & 1) {
         t = 0.1f + m->unk_17C / 900.0f;
         if (t > 1.0f) {
@@ -7845,7 +7833,6 @@ void fn_1_29A0C(Machine *m)
     lbl_8006DB30();
 }
 
-#pragma opt_lifetimes reset
 #undef GAME_VEC3_H
 #undef LC
 /* fzgx:end fn_1_29A0C */
@@ -8570,15 +8557,17 @@ void fn_1_2B684(Fn2B684Obj *obj) {
 
 /* fzgx:begin fn_1_2BA48 */
 void fn_1_2BA48(St *p) {
-	s32 v = 0x3c;
+	s32 v = VERSION_SELECT(0x3c, 0x3c, 0xf0);
 	Other *g;
 	f32 z;
 	u32 n;
 	U24 c;
 
+#if VERSION != VERSION_JPN
 	if (lbl_1_bss_960 != 9) {
 		v = 0xf0;
 	}
+#endif
 	if (!(p->unk_0 & 0x2)) {
 		fn_1_2B684((void *)((u32)p));
 	}
@@ -8587,7 +8576,7 @@ void fn_1_2BA48(St *p) {
 	}
 	n = p->unk_50d + 1;
 	p->unk_50d = n;
-	if ((u8)n >= (u16)v) {
+	if ((u8)n >= VERSION_SELECT((u16)v, (u16)v, 0xf0)) {
 		if (!(p->unk_0 & 0x2)) {
 			z = 0.0f;
 			p->unk_94 = z;
@@ -8953,8 +8942,13 @@ s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
                             fn_1_8A168(m);
                             lbl_8006DB74(&m->mtx_594);
                             lbl_8006DB30();
+#if VERSION != VERSION_JPN
                             return 1;
+#endif
                         }
+#if VERSION == VERSION_JPN
+                        return 0;
+#endif
                     } else {
                         m->mtx_14c.unk_0[0][3] = m->pos.x;
                         m->mtx_14c.unk_0[1][3] = m->pos.y;

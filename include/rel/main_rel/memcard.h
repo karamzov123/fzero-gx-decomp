@@ -101,7 +101,7 @@ extern Obj_1_bss_77380 lbl_1_bss_77380;
 // lbl_1_data_3C7C4: .data size 0xD8, 5 refs from memcard.c (own data block)
 extern u8 lbl_1_data_3C7C4[0xD8];
 
-// lbl_1_bss_718C0: .bss size 0x20, 4 refs from memcard.c
+// lbl_1_bss_718C0: .bss size 0x18, 4 refs from memcard.c
 typedef struct {
     u32 unk_0;  // 1 loads, 0 stores
     u8 unk_4;  // 0 loads, 1 stores
@@ -127,7 +127,7 @@ typedef struct {
 } Obj_1_bss_718C0_At0;
 typedef struct {
     Obj_1_bss_718C0_At0 *unk_0;  // 8 loads, 1 stores
-    u8 pad_4[0x1C];
+    u8 pad_4[0x14];
 } Obj_1_bss_718C0;
 extern Obj_1_bss_718C0 lbl_1_bss_718C0;
 

@@ -206,7 +206,7 @@ typedef struct LGFFData {
     s32 unk_E8;
     s32 unk_EC;
     /* volatile: retail orders this pointer load before the generation load in fn_8006BC84. */
-    /* WARNING: compiler-diff device, not original code: volatile pointer member orders the values load before the generation load in fn_8006BC84; plain u32 * 10 diff lines */
+    /* WARNING: compiler-diff device, not original code: volatile pointer member orders the values load before the generation load in fn_8006BC84; plain u32 * 4 diff lines (the scheduler issues the lbl_801A6C94 load first) */
     u32 *volatile values;
     LGEffect *items[64];
     u8 pad_1F4[0x1000];
@@ -891,7 +891,6 @@ s32 fn_8006BC50(LGFFData *data) {
 }
 
 /* WARNING: compiler-diff device, not original code: opt_propagation off around fn_8006BC84; without it 10 diff lines */
-#pragma opt_propagation off
 u32 fn_8006BC84(LGFFData *data) {
     u32 count;
     u32 result;
@@ -900,24 +899,17 @@ u32 fn_8006BC84(LGFFData *data) {
     count = lbl_801A6C90;
     result = -1;
     for (i = 0; i < 0x40; i++) {
-        u32 index;
-        u32 packed;
-        u32 *values;
+        u32 index = (i + count) & 0x3f;
 
-        index = (i + count) & 0x3f;
-        if (data->items[index] != 0) {
-            continue;
+        if (data->items[index] == 0) {
+            lbl_801A6C90 = index + 1;
+            lbl_801A6C90 &= 0x3f;
+            result = (index & 0x3f) | (((*data->values << 16) | ((lbl_801A6C94 & 0xff) << 8)) & ~0x3f);
+            break;
         }
-        lbl_801A6C90 = index + 1;
-        lbl_801A6C90 &= 0x3f;
-        values = data->values;
-        packed = (lbl_801A6C94 & 0xff) << 8;
-        result = (((index & 0x3f)) | (((((((*values << 16) & 0xffff0000)) | ((packed & ~0xffff0000)))) & ~0x3f)));
-        break;
     }
     return result;
 }
-#pragma opt_propagation reset
 
 /* Word-aligned clear: eight words per pass, then the byte tail. */
 static inline void ClearAligned(u32 *p, u32 n) {

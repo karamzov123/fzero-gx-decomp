@@ -44,11 +44,9 @@ flush_line:
 
 void __init_cpp(void);
 
-#pragma dont_inline on
 void __init_user(void) {
     __init_cpp();
 }
-#pragma dont_inline reset
 
 void __init_cpp(void) {
     __init_cpp_Fn *p = (__init_cpp_Fn *)&_ctors;

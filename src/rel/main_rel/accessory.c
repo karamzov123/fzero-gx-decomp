@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
 #include "ppc_intrinsics.h"
@@ -10091,6 +10092,12 @@ static inline void fn_1_115BE8_sphere(Work_115B58 *arg0, f32 cx, f32 radius) {
  }
 }
 
+#if VERSION == VERSION_PAL
+#define ACCESSORY_IDLE_MODE 185
+#else
+#define ACCESSORY_IDLE_MODE 184
+#endif
+
 void fn_1_115BE8(Work_115B58 *arg0) {
  u32 i;
  u8 *model;
@@ -10101,7 +10108,7 @@ void fn_1_115BE8(Work_115B58 *arg0) {
  f32 dz;
  f32 dy;
  f32 len;
- if ((lbl_1_bss_962) != 184 && arg0 && arg0->obj) {
+ if ((lbl_1_bss_962) != ACCESSORY_IDLE_MODE && arg0 && arg0->obj) {
   fn_80077B14(arg0->obj);
   for (i = 0, n = arg0->nodes; i < arg0->count; i++, n++) {
    if (!(n->flags & 1)) {
@@ -10294,7 +10301,7 @@ void fn_1_11677C(void *arg0) {
     u32 v0;
     struct { u32 a[12]; } loc_CC;
     struct { u32 a[12]; } loc_9C;
-    if (lbl_1_bss_962 != 184 && arg0 != 0) {
+    if (lbl_1_bss_962 != ACCESSORY_IDLE_MODE && arg0 != 0) {
     v0 = *(u32 *)((u8 *)arg0 + 16);
     if (v0 != 0) {
     ((s32)fn_80077B14((void *)((struct Sig_fn_80077B14_fn_80077B14_Arg0_11677C *)v0)));
@@ -11553,13 +11560,11 @@ void fn_1_118D90(u32 arg0, f32 arg1) {
             struct { u32 value; } val26;
             struct { u32 value; } val25;
             struct { u32 value; } val24;
-            struct { u32 value; } index;
 #define v26 val26.value
 #define v25 val25.value
 #define v24 val24.value
             u32 v23;
             u32 v3;
-#define v4 index.value
         v26 = 0;
         v25 = 0;
         v24 = 0;
@@ -11617,7 +11622,6 @@ void fn_1_118D90(u32 arg0, f32 arg1) {
 #undef v26
 #undef v25
 #undef v24
-#undef v4
 
 /* VIEWS */
 #define GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -12529,10 +12533,10 @@ void fn_1_11B958(Work_11B958 *arg0) {
 /* rel/main_rel/accessory.h: inlined above */
 
 void fn_1_11BFCC(Obj11BFCC *obj) {
-    struct { s32 v; } i1;
-    struct { Node11BFCC *v; } a1;
+    s32 i1;
+    Node11BFCC *a1;
     struct { u32 v; } g;
-    struct { Node11BFCC *v; } back;
+    Node11BFCC *back;
     struct { Node11BFCC *v; } front;
     Row11BFCC tmp;
     Node11BFCC *b1;
@@ -12589,17 +12593,17 @@ void fn_1_11BFCC(Obj11BFCC *obj) {
             }
         }
         front.v = tmp.n;
-        back.v = front.v;
-        *back.v = row[0];
+        back = front.v;
+        *back = row[0];
         scan = row + 1;
-        front.v = (back.v += 7) - 6;
+        front.v = (back += 7) - 6;
         for (part_i = 1; part_i < 8; part_i++, scan++) {
             if (scan->unk_18 > 0.0f) {
                 *front.v = *scan;
                 front.v++;
             } else {
-                *back.v = *scan;
-                back.v--;
+                *back = *scan;
+                back--;
             }
         }
         for (copy_i = 0, dest = row, src = tmp.n; copy_i < 8; copy_i++, src++, dest++) {

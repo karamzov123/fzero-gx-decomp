@@ -23,7 +23,7 @@ How an object is placed:
   Every region symbol that carries a USA name inside the range must land exactly where
   this tool puts it (the check that the mapping is right); a disagreement stops --apply.
 """
-import argparse, difflib, pathlib, re, struct, sys
+import argparse, difflib, glob, pathlib, re, struct, sys
 
 LINE = re.compile(r'^(\S+) = (\.\w+):0x([0-9A-Fa-f]+);(.*)$')
 SECNAMES = {1: '.text', 2: '.ctors', 3: '.dtors', 4: '.rodata', 5: '.data', 6: '.bss'}
@@ -153,7 +153,7 @@ def sext(v, bits):
     return v - (1 << bits) if v >> (bits - 1) else v
 
 
-def name_pairs(urel, rrel, text, blocks_by_sec):
+def name_pairs(urel, rrel, text, blocks_by_sec, skip=(), skip_data=()):
     """{(usa_section, usa_addr): (region_section, region_addr)} for the same-module targets the
     ranges point at, read from relocations and plain branches at corresponding sites.
 
@@ -172,6 +172,8 @@ def name_pairs(urel, rrel, text, blocks_by_sec):
         lo, hi, dt = text
         ufull, rfull = urel.full[1], rrel.full[1]
         for s in range(lo, hi, 4):
+            if any(a <= s < b for a, b in skip):
+                continue
             r = s + dt
             ur = [(o, ufull[o]) for o in range(s, s + 4) if o in ufull]
             rr = [(o, rfull[o]) for o in range(r, r + 4) if o in rfull]
@@ -189,7 +191,7 @@ def name_pairs(urel, rrel, text, blocks_by_sec):
         i = urel.sec_index(sec)
         for off, x in urel.full[i].items():
             blk = next((b for b in blocks if b[0] <= off < b[1]), None)
-            if blk is None:
+            if blk is None or any(a <= off < b for a, b in skip_data):
                 continue
             y = rrel.full[i].get(off + blk[2])
             if y and x[0] == y[0] and x[1] == y[1] == mod:
@@ -212,7 +214,10 @@ def plan_names(pairs, uents, rents, rlines):
         if name is None:
             stats['interior'] += 1
             continue
-        if name in rents:
+        # compiler-numbered literals (@333) repeat across TUs, in USA too: the first one in
+        # symbols.txt order names the symbol, so a second region object of that name is placed
+        # by address like any other
+        if name in rents and not (name.startswith('@') and (rents[name][0], rents[name][1]) != (rsec, raddr)):
             if rents[name][0] == rsec and rents[name][1] == raddr:
                 stats['ok'] += 1
             else:
@@ -235,14 +240,22 @@ def main():
     ap.add_argument('--module', default='main_rel')
     ap.add_argument('--range', action='append', required=True, help='SECTION:LO-HI (USA hex addresses)')
     ap.add_argument('--text', help='LO-HI of the unit\'s USA .text: also name what its code and tables point at')
+    ap.add_argument('--skip-text', action='append', default=[], help='LO-HI of USA .text whose code differs in the region: its sites are not paired')
+    ap.add_argument('--skip-data', action='append', default=[], help='LO-HI of USA data/rodata whose pointers differ in the region: not paired')
+    ap.add_argument('--window', type=lambda x: int(x, 0), default=0x1000,
+                    help='how far (bytes) the region copy of a range may sit from its USA address')
     ap.add_argument('--apply', action='store_true')
     a = ap.parse_args()
     cfgdir = lambda v: pathlib.Path('config', v) / ('' if a.module == 'main' else a.module)
     ulines, uents = parse(cfgdir(USA) / 'symbols.txt')
     rpath = cfgdir(a.version) / 'symbols.txt'
     rlines, rents = parse(rpath)
-    urel = Rel(f'orig/{USA}/files/enemy_line/main.rel')
-    rrel = Rel(f'orig/{a.version}/files/enemy_line/main.rel')
+    def rel_path(v):
+        if a.module == 'main_rel':
+            return f'orig/{v}/files/enemy_line/main.rel'
+        return glob.glob(f'orig/{v}/files/f*.{a.module}.rel')[0]
+    urel = Rel(rel_path(USA))
+    rrel = Rel(rel_path(a.version))
     edits, bad, blocks_by_sec = [], False, {}
     for spec in a.range:
         sec, rng = spec.split(':')
@@ -253,7 +266,7 @@ def main():
         if sec == '.bss':
             placed = place_bss(objs, anchors)
         else:
-            blocks = word_map(urel, rrel, sec, lo, hi)
+            blocks = word_map(urel, rrel, sec, lo, hi, a.window)
             blocks_by_sec.setdefault(sec, []).extend(blocks)
             placed = place_content(objs, blocks, anchors, urel.tokens(sec))
         kinds = {}
@@ -284,7 +297,15 @@ def main():
         if len(deltas) != 1:
             print(f'the unit\'s .text does not move by one delta: {sorted(deltas)}')
             return 1
-        pairs, clash = name_pairs(urel, rrel, (tlo, thi, deltas.pop()), blocks_by_sec)
+        dt = deltas.pop()
+        pairs, clash = name_pairs(urel, rrel, (tlo, thi, dt), blocks_by_sec,
+                                   [tuple(int(x, 16) for x in k.split('-')) for k in a.skip_text],
+                                   [tuple(int(x, 16) for x in k.split('-')) for k in a.skip_data])
+        # the unit's own functions: a call between two of them is a plain branch that no
+        # pairing sees, and a function nothing outside calls is not named at all
+        for n, e in uents.items():
+            if e[0] == '.text' and tlo <= e[1] < thi and not n.startswith('gap_'):
+                pairs.setdefault(('.text', e[1]), ('.text', e[1] + dt))
         ops, stats = plan_names(pairs, uents, rents, rlines)
         print(f'{a.version} names: {len(pairs)} targets, {clash} paired twice differently, {stats}')
         bad = bad or clash or stats['conflict']
@@ -315,6 +336,8 @@ def main():
             pos = next(i for i, l in enumerate(out) if (m := LINE.match(l)) and m[2] == sec)
         out.insert(pos, text)
     for kind, old, name, sec, addr in ops:
+        if name in byname:   # the range pass already places this object
+            continue
         if kind == 'rename':
             i = next(i for i, l in enumerate(out) if (m := LINE.match(l)) and m[1] == old)
             out[i] = out[i].replace(old + ' = ', name + ' = ', 1)

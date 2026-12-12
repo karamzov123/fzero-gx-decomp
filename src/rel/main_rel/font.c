@@ -1,7 +1,7 @@
-/* Compile settings (units.json): GC/2.5 with -fp_contract off. The flag is this TU's measured setting, not
- * per-function steering: with contraction on, fn_1_492F0, fn_1_4A0D8, fn_1_4B6D4, fn_1_4B788 and
- * fn_1_4C16C fuse multiply-adds that retail does not have (57, 646, 36, 36 and 709 words off), and no
- * function of the TU needs it on. sprite.c shows the same (fn_1_530C8, fn_1_539CC). */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
+/* Compile settings (units.json): GC/2.5 with -fp_contract off. With contraction on, fn_1_492F0, fn_1_4A0D8,
+ * fn_1_4B6D4, fn_1_4B788 and fn_1_4C16C fuse multiply-adds that retail does not have (57, 646, 36, 36 and
+ * 709 words off), and no function of the TU needs it on. sprite.c shows the same (fn_1_530C8, fn_1_539CC). */
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
@@ -15,6 +15,14 @@
 #include "mathutil_mtxA_translate_col.h"
 
 #include "font_color.h"
+#include "version.h"
+
+/* GFZJ01 differs from GFZE01 in a few constants of font.c: assert line numbers, font ids and two kerning entries. */
+#if VERSION == VERSION_JPN
+#define FONT_J(usa, jpn) (jpn)
+#else
+#define FONT_J(usa, jpn) (usa)
+#endif
 
 /* fn_1_487EC */
 typedef struct { u32 dummy[8]; } GXTexObj;
@@ -384,7 +392,7 @@ void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2);
 void fn_1_4C16C(void);
 void fn_1_4CDE4(f32 *x, f32 *y);
 void fn_1_4CE48(f32 limit, const char *text);
-void fn_1_4CF3C(const char *format, f32 x, ...);
+void fn_1_4CF3C(f32 x, const char *format, ...);
 void fn_1_4D0A0(void);
 void fn_1_4D0D4(FontColor color, f32 value);
 void fn_1_4D10C(FontColor *color, f32 p1, f32 p2);
@@ -392,7 +400,11 @@ void fn_1_4D274(FontColor color, f32 value);
 void fn_1_4D2AC(FontColor arg0, f32 arg1, f32 arg2);
 void fn_1_4D494(void);
 void fn_1_4D4C8(FontColor *color, f32 z, f32 ofs);
+#if VERSION == VERSION_JPN
+u8 *fn_1_4D784(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, ...);
+#else
 u8 *fn_1_4D784(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, ...);
+#endif
 void fn_1_4DC20(void);
 void fn_1_4DC6C(void);
 u32 fn_1_4DCB8(u32 value);
@@ -562,29 +574,29 @@ FontInfo lbl_1_data_1AEA8[44] = {
     {0x3, 12, 16, 0x20, 0x7A, 12, 8, 0.083333336f, 0.125f, 0.0069444445f, 0.0078125f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
     {0x4, 24, 24, 0x20, 0x7A, 12, 8, 0.083333336f, 0.125f, 0.0034722222f, 0.0052083335f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
     {0x890E, 8, 10, 0x41, 0x5A, 8, 4, 0.125f, 0.25f, 0.015625f, 0.025f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x944E, 24, 32, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.010416667f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9452, 24, 24, 0x31, 0x36, 3, 2, 0.33333334f, 0.5f, 0.013888889f, 0.020833334f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9427, 44, 56, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0045454544f, 0.008928572f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9428, 16, 20, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0125f, 0.025f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9433, 20, 20, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.01f, 0.016666668f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x942C, 24, 32, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.008333334f, 0.015625f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x942E, 60, 52, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0033333334f, 0.009615385f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x943D, 72, 64, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0027777778f, 0.0078125f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x944E, 0x944D), 24, 32, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.010416667f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x9452, 0x9451), 24, 24, 0x31, 0x36, 3, 2, 0.33333334f, 0.5f, 0.013888889f, 0.020833334f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x9427, 0x9426), 44, 56, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0045454544f, 0.008928572f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x9428, 0x9427), 16, 20, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0125f, 0.025f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x9433, 0x9432), 20, 20, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.01f, 0.016666668f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x942C, 0x942B), 24, 32, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.008333334f, 0.015625f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x942E, 0x942D), 60, 52, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0033333334f, 0.009615385f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x943D, 0x943C), 72, 64, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0027777778f, 0.0078125f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
     {0x9703, 16, 20, 0x30, 0x3B, 12, 1, 0.083333336f, 1.0f, 0.0052083335f, 0.05f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9731, 24, 32, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.010416667f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9733, 24, 24, 0x31, 0x36, 3, 2, 0.33333334f, 0.5f, 0.013888889f, 0.020833334f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x971A, 18, 20, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0046296297f, 0.0125f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x971B, 12, 12, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.020833334f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x972D, 32, 36, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.00625f, 0.013888889f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x972E, 40, 44, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.005f, 0.011363637f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x9731, 0x9730), 24, 32, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.008333334f, 0.010416667f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x9733, 0x9732), 24, 24, 0x31, 0x36, 3, 2, 0.33333334f, 0.5f, 0.013888889f, 0.020833334f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x971A, 0x9719), 18, 20, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0046296297f, 0.0125f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x971B, 0x971A), 12, 12, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.020833334f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x972D, 0x972C), 32, 36, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.00625f, 0.013888889f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x972E, 0x972D), 40, 44, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.005f, 0.011363637f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
     {0x9811, 32, 24, 0x30, 0x3C, 5, 3, 0.2f, 0.33333334f, 0.00625f, 0.013888889f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
     {0x9902, 8, 12, 0x30, 0x39, 10, 1, 0.1f, 1.0f, 0.0125f, 0.083333336f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
     {0x9905, 10, 16, 0x30, 0x39, 10, 1, 0.08928572f, 1.0f, 0.008928572f, 0.0625f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9906, 12, 26, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.009615385f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x990A, 24, 32, 0x41, 0x5A, 10, 3, 0.1f, 0.33333334f, 0.004166667f, 0.010416667f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x990B, 12, 16, 0x41, 0x5A, 10, 4, 0.1f, 0.25f, 0.008333334f, 0.015625f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x990D, 8, 12, 0x30, 0x39, 10, 1, 0.1f, 1.0f, 0.0125f, 0.083333336f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
-    {0x9725, 20, 20, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.01f, 0.016666668f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x9906, 0x990D), 12, 26, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.009615385f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x990A, 0x9909), 24, 32, 0x41, 0x5A, 10, 3, 0.1f, 0.33333334f, 0.004166667f, 0.010416667f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x990B, 0x990A), 12, 16, 0x41, 0x5A, 10, 4, 0.1f, 0.25f, 0.008333334f, 0.015625f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x990D, 0x990C), 8, 12, 0x30, 0x39, 10, 1, 0.1f, 1.0f, 0.0125f, 0.083333336f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x9725, 0x9724), 20, 20, 0x30, 0x3D, 5, 3, 0.2f, 0.33333334f, 0.01f, 0.016666668f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
     {0x9A1E, 16, 16, 0x41, 0x5A, 8, 4, 0.125f, 0.25f, 0.0078125f, 0.015625f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
     {0x9A26, 16, 16, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.0125f, 0.03125f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
     {0x9A07, 12, 26, 0x2C, 0x5A, 12, 4, 0.083333336f, 0.25f, 0.0069444445f, 0.009615385f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
@@ -595,7 +607,7 @@ FontInfo lbl_1_data_1AEA8[44] = {
     {0xBB02, 48, 36, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.004166667f, 0.013888889f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
     {0xBB04, 32, 24, 0x30, 0x3C, 5, 3, 0.2f, 0.33333334f, 0.00625f, 0.013888889f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
     {0xFFFFFFFF, 24, 24, 0x0, 0x0, 1, 1, 1.0f, 1.0f, 0.041666668f, 0.041666668f, "asc_24x24", 0x120, lbl_1_data_1A3B8, lbl_1_bss_4BBA0, 1.0f},
-    {0x9603, 24, 32, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.008333334f, 0.015625f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
+    {FONT_J(0x9603, 0x9607), 24, 32, 0x30, 0x39, 5, 2, 0.2f, 0.5f, 0.008333334f, 0.015625f, "NULL", 0x0, lbl_1_data_1AE90, lbl_1_bss_4BB9C, 1.0f},
 };
 char *lbl_1_data_1BBC4[44] = {
     "FONT_ADVAC_CREDIT_NUM",
@@ -746,10 +758,10 @@ int fn_1_48A0C(int ch, s32 idx, FontInfo *font, int noLoad) {
     if (noLoad) {
         lbl_1_bss_3E060[tex] = OSAllocFromArenaLo(font->tex_size, 0x20);
     } else {
-        lbl_1_bss_3E060[tex] = fn_1_45D0((void *)lbl_801A6410, (void *)font->tex_size, "font.c", 0x14E);
+        lbl_1_bss_3E060[tex] = fn_1_45D0((void *)lbl_801A6410, (void *)font->tex_size, "font.c", FONT_J(0x14E, 0x14D));
     }
     if (lbl_1_bss_3E060[tex] == 0) {
-        OSPanic("font.c", 0x150, "cannot OSAlloc at font_test_init\n");
+        OSPanic("font.c", FONT_J(0x150, 0x14F), "cannot OSAlloc at font_test_init\n");
     }
     fn_1_4BA24(idx, ch, (void *)lbl_1_bss_3E060[tex]);
 
@@ -798,7 +810,7 @@ void fn_1_48C28(int index) {
             if (found != 0) {
                 entry->kana_image[j] = -1;
             } else {
-                fn_1_46B4(lbl_801A6410, lbl_1_bss_3E060[id], "font.c", 0x217);
+                fn_1_46B4(lbl_801A6410, lbl_1_bss_3E060[id], "font.c", FONT_J(0x217, 0x216));
                 id = entry->kana_image[j];
                 lbl_1_bss_3E060[id] = 0;
                 entry->kana_image[j] = -1;
@@ -954,7 +966,7 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
         if (sprite->draw != NULL) {
             sprite->draw(sprite, &v0);
         } else {
-            OSPanic("font.c", 740, "TEXSprPut_Sub : No registration of CALL_BACK.\n");
+            OSPanic("font.c", FONT_J(740, 739), "TEXSprPut_Sub : No registration of CALL_BACK.\n");
         }
     }
 
@@ -1491,6 +1503,21 @@ static f32 font_int_to_float(s32 value) {
 /* The advance of character c: the font width, scaled for a space; with flag bit 31 the entry of c in the
  * spacing table of the current font, as (x << 16) | width. */
 u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
+#if VERSION == VERSION_JPN
+    static const FontKern lbl_1_rodata_1100[] = {
+        {" ", 0, 13}, {"'", 7, 13}, {"\201A", 1, 11}, {"\201B", 1, 12}, {"\201C", 2, 7}, {"\201D", 2, 7},
+        {"\201E", 8, 9}, {"\201L", 8, 9}, {"\201e", 16, 8}, {"\201f", 1, 8}, {"\201g", 13, 11}, {"\201h", 1, 11},
+        {"\202\201", 5, 16}, {"\202\202", 5, 15}, {"\202\203", 5, 15}, {"\202\204", 4, 16}, {"\202\205", 5, 15}, {"\202\206", 7, 11},
+        {"\202\207", 4, 16}, {"\202\210", 5, 15}, {"\202\211", 9, 7}, {"\202\212", 6, 10}, {"\202\213", 6, 15}, {"\202\214", 9, 7},
+        {"\202\215", 2, 20}, {"\202\216", 5, 15}, {"\202\217", 4, 16}, {"\202\220", 5, 15}, {"\202\221", 4, 16}, {"\202\222", 7, 11},
+        {"\202\223", 5, 14}, {"\202\224", 7, 11}, {"\202\225", 5, 15}, {"\202\226", 5, 15}, {"\202\227", 2, 21}, {"\202\230", 5, 15},
+        {"\202\231", 5, 15}, {"\202\232", 5, 15}, {"\202`", 3, 19}, {"\202a", 5, 16}, {"\202b", 3, 18}, {"\202c", 4, 18},
+        {"\202d", 5, 16}, {"\202e", 5, 15}, {"\202f", 3, 18}, {"\202g", 4, 17}, {"\202h", 9, 7}, {"\202i", 5, 12},
+        {"\202j", 5, 17}, {"\202k", 6, 14}, {"\202l", 2, 20}, {"\202m", 4, 17}, {"\202n", 3, 19}, {"\202o", 5, 16},
+        {"\202p", 3, 19}, {"\202q", 5, 17}, {"\202r", 4, 17}, {"\202s", 4, 17}, {"\202t", 4, 17}, {"\202u", 3, 19},
+        {"\202v", 1, 23}, {"\202w", 3, 18}, {"\202x", 4, 17}, {"\202y", 4, 16}, {"", 0, 0},
+    };
+#else
     static const FontKern lbl_1_rodata_1100[] = {
         {" ", 0, 13}, {"'", 7, 13}, {"\201A", 1, 11}, {"\201B", 1, 12}, {"\201C", 2, 7}, {"\201D", 2, 7},
         {"\201E", 8, 9}, {"\201L", 8, 9}, {"\201e", 16, 8}, {"\201f", 1, 8}, {"\201g", 13, 11}, {"\201h", 1, 11},
@@ -1505,6 +1532,7 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
         {"\202s", 6, 14}, {"\202t", 4, 17}, {"\202u", 5, 17}, {"\202v", 1, 23}, {"\202w", 3, 18}, {"\202x", 4, 17},
         {"\202y", 4, 16}, {"", 0, 0},
     };
+#endif
     static const FontKern lbl_1_rodata_1320[] = {
         {"0", 0, 22}, {"1", 0, 22}, {"2", 0, 22}, {"3", 0, 22}, {"4", 0, 22}, {"5", 0, 22},
         {"6", 0, 22}, {"7", 0, 22}, {"8", 0, 22}, {"9", 0, 22}, {":", 0, 22}, {";", 0, 22},
@@ -1625,9 +1653,9 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
         {"P", 1, 16}, {"Q", 1, 16}, {"R", 1, 16}, {"S", 1, 16}, {"T", 1, 16}, {"U", 1, 16},
         {"V", 1, 16}, {"W", 1, 16}, {"X", 1, 16}, {"Y", 1, 16}, {"Z", 1, 16}, {" ", 0, 18},
         {" ", 0, 18}, {" ", 0, 18}, {" ", 0, 18}, {" ", 0, 18}, {" ", 0, 18}, {"a", 0, 18},
-        {"b", 0, 18}, {"c", 4, 10}, {"d", 0, 18}, {"e", 0, 18}, {"f", 0, 18}, {"g", 0, 18},
+        {"b", 0, 18}, {"c", FONT_J(4, 1), 10}, {"d", 0, 18}, {"e", 0, 18}, {"f", 0, 18}, {"g", 0, 18},
         {"h", 0, 18}, {"i", 6, 6}, {"j", 0, 18}, {"k", 0, 18}, {"l", 0, 18}, {"m", 0, 18},
-        {"n", 4, 10}, {"o", 0, 18}, {"p", 0, 18}, {"q", 0, 18}, {"r", 0, 18}, {"s", 0, 18},
+        {"n", FONT_J(4, 1), 10}, {"o", 0, 18}, {"p", 0, 18}, {"q", 0, 18}, {"r", 0, 18}, {"s", 0, 18},
         {"", 0, 0},
     };
     static const FontKern lbl_1_rodata_23C0[] = {
@@ -1642,9 +1670,9 @@ u32 fn_1_49F08(u32 c, FontState *state, const FontInfo *font) {
         {"P", 1, 16}, {"Q", 1, 16}, {"R", 1, 16}, {"S", 1, 16}, {"T", 1, 16}, {"U", 1, 16},
         {"V", 1, 16}, {"W", 1, 16}, {"X", 1, 16}, {"Y", 1, 16}, {"Z", 1, 16}, {" ", 0, 18},
         {" ", 0, 18}, {" ", 0, 18}, {" ", 0, 18}, {" ", 0, 18}, {" ", 0, 18}, {"a", 0, 18},
-        {"b", 0, 18}, {"c", 4, 10}, {"d", 0, 18}, {"e", 0, 18}, {"f", 0, 18}, {"g", 0, 18},
+        {"b", 0, 18}, {"c", FONT_J(4, 1), 10}, {"d", 0, 18}, {"e", 0, 18}, {"f", 0, 18}, {"g", 0, 18},
         {"h", 0, 18}, {"i", 7, 4}, {"j", 0, 18}, {"k", 0, 18}, {"l", 0, 18}, {"m", 0, 18},
-        {"n", 4, 10}, {"o", 0, 18}, {"p", 0, 18}, {"q", 0, 18}, {"r", 0, 18}, {"s", 0, 18},
+        {"n", FONT_J(4, 1), 10}, {"o", 0, 18}, {"p", 0, 18}, {"q", 0, 18}, {"r", 0, 18}, {"s", 0, 18},
         {"", 0, 0},
     };
     const FontKern *entry;
@@ -1737,10 +1765,16 @@ void fn_1_4A0D8(const char *s) {
     f32 lastY;
     f32 x;
     f32 y;
+#if VERSION != VERSION_JPN
     f32 offset;
     f32 advance;
+#endif
     f32 u;
     f32 v;
+#if VERSION == VERSION_JPN
+    f32 cell_w;
+    f32 u_ofs = 0.0f;
+#endif
     u32 c;
     u16 ch;
     u32 adv;
@@ -1941,6 +1975,19 @@ void fn_1_4A0D8(const char *s) {
             }
             pkt.y = state->y;
             y = state->y;
+#if VERSION == VERSION_JPN
+            /* GFZJ01 adds a U offset that is 0.0f in this build (retail keeps the unfolded fadds of the
+             * 0.0f literal) and reads the cell width into a local after computing u; the USA build has neither. */
+            pkt.x -= (s16)(adv >> 16) * state->scale_x;
+            x = pkt.x + 0.5f * (state->scale_x * (s32)(adv & 0xFFFF));
+            u = font->cell_w * col;
+            cell_w = font->cell_w;
+            v = font->cell_h * row;
+            pkt.v0 = v;
+            pkt.u0 = u + u_ofs;
+            pkt.u1 = cell_w + pkt.u0;
+            pkt.v1 = v + font->cell_h;
+#else
             offset = (s16)(adv >> 16) * state->scale_x;
             advance = (s32)(adv & 0xFFFF);
             pkt.x -= offset;
@@ -1951,6 +1998,7 @@ void fn_1_4A0D8(const char *s) {
             pkt.v0 = v;
             pkt.u1 = u + font->cell_w;
             pkt.v1 = v + font->cell_h;
+#endif
             pkt.scale_x = state->scale_x * font->cell_w;
             pkt.scale_y = state->scale_y * font->cell_h;
             if (state->vertex_callback != 0) {
@@ -1958,6 +2006,14 @@ void fn_1_4A0D8(const char *s) {
                 pkt.unk_54 = state->unk_50;
                 pkt.flags |= 0x4000000;
             }
+#if VERSION == VERSION_JPN
+            if (lbl_1_bss_4BA30.enabled != 0) {
+                fn_1_4B6D4(&pkt, state, font, (s32)(adv & 0xFFFF));
+            }
+            if (lbl_1_bss_4BA44.enabled != 0) {
+                fn_1_4B788(&pkt, state, font, (s32)(adv & 0xFFFF));
+            }
+#else
             if (lbl_1_bss_4BA30.enabled != 0) {
                 pkt.x += offset;
                 fn_1_4B6D4(&pkt, state, font, advance);
@@ -1968,6 +2024,7 @@ void fn_1_4A0D8(const char *s) {
                 fn_1_4B788(&pkt, state, font, advance);
                 pkt.x -= offset;
             }
+#endif
             if (p != NULL && *p >= 0x839F && *p <= 0x83B8) {
                 pkt.flags |= 0x10000000;
             } else {
@@ -2385,7 +2442,7 @@ void fn_1_4B8DC(void)
     tmp_call2 = fn_80006B70(src, &msg);
     if (tmp_call2 == 0) {
         OSReport("dvdopen err %s\n", src);
-        OSPanic("font.c", 0xA77, "Stopped...\n");
+        OSPanic("font.c", FONT_J(0xA77, 0xA87), "Stopped...\n");
     }
 
     size = (fn_80006DE8(&msg) + 0x1F) & ~0x1F;
@@ -2418,7 +2475,7 @@ void fn_1_4BA24(u8 arg0, s32 arg1, void *arg2)
 
     if (arg0 >= 0x2C) {
         OSReport("Type = %d (Max %d)\n", arg0, 0x2C);
-        OSPanic("font.c", 0xAB4, "Font Type Error");
+        OSPanic("font.c", FONT_J(0xAB4, 0xAC4), "Font Type Error");
     }
 
     len = lbl_1_data_1AEA8[arg0 & 0xFF].tex_size;
@@ -2869,7 +2926,7 @@ void fn_1_4CE48(f32 limit, const char *text) {
     lbl_1_bss_4B9CC.scale_x = saved;
 }
 
-void fn_1_4CF3C(const char *format, f32 x, ...) {
+void fn_1_4CF3C(f32 x, const char *format, ...) {
     FontState *p_lbl_1_bss_4B9CC;
     char buffer[512];
     __va_list list;
@@ -3024,6 +3081,100 @@ void fn_1_4D4C8(FontColor *color, f32 z, f32 ofs) {
     fn_1_50164(16.0f + x, 8.0f + y, 2.0f, 2.0f, &s);
 }
 
+#if VERSION == VERSION_JPN
+static inline s32 fn_1_4D784_isAlnumPair(s32 a, s32 b) {
+    if ((__ctype_map[a] & 0xd0) && (__ctype_map[b] & 0xd0)) {
+        return 1;
+    }
+    return 0;
+}
+
+/* GFZJ01: no word-wrap parameter and no kinsoku handling of ASCII . and , */
+u8 *fn_1_4D784(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, ...) {
+    __va_list args;
+    u8 line[0x200];
+    u8 text[0x400];
+    u8 *p;
+    s16 i;
+    u8 *q;
+    s16 start;
+    s16 len;
+    s32 hyphen;
+    s32 flag;
+    s16 single;
+    u8 c;
+
+    __builtin_va_info(&args);
+    fn_8008077C((char *)text, fmt, args);
+    q = line;
+    i = 0;
+    while ((c = *(p = text + i)) != 0) {
+        start = i;
+        hyphen = 0;
+        flag = 0;
+        if (c < 0x80) {
+            len = 1;
+            *q++ = c;
+            if (hyphenate == 1 && i > 0) {
+                if (fn_1_4D784_isAlnumPair(text[i - 1], *p)) {
+                    hyphen = 1;
+                }
+            }
+        } else {
+            if (kinsoku == 1) {
+                if (strncmp((char *)p, "\201B", 2) == 0 || strncmp((char *)p, "\201A", 2) == 0 ||
+                    strncmp((char *)p, "\201v", 2) == 0) {
+                    q[0] = text[i++];
+                    flag = 1;
+                    q[1] = text[i++];
+                    q += 2;
+                }
+            }
+            q[0] = text[i++];
+            len = 2;
+            q[1] = text[i];
+            q += 2;
+        }
+        *q = 0;
+        if (fn_1_4B1D4(1, (char *)line) > (s16)width) {
+            q -= len;
+            if (hyphen == 1) {
+                *q++ = '-';
+            }
+            q[0] = '\n';
+            q[1] = 0;
+            strcpy((char *)out, (char *)line);
+            out += strlen((char *)line);
+            q = line;
+            c = text[start];
+            single = c < 0x80 ? 1 : 0;
+            if (single) {
+                if (!(__ctype_map[c] & 6)) {
+                    *q++ = c;
+                    start++;
+                }
+            } else {
+                if (flag == 1) {
+                    start += 2;
+                }
+                q[0] = text[start++];
+                q[1] = text[start++];
+                q += 2;
+            }
+            if (text[start] == 0) {
+                *q = 0;
+                break;
+            }
+        }
+        i++;
+    }
+    strcpy((char *)out, (char *)line);
+    out += strlen((char *)line);
+    out[1] = 0;
+    return out;
+}
+
+#else
 /* both characters are alphanumeric or one of - " ' ( ) */
 
 static inline s32 fn_1_4D784_isJoined(u8 a, u8 b) {
@@ -3144,6 +3295,8 @@ u8 *fn_1_4D784(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, con
     return out;
 }
 
+#endif
+
 /* the saved-state flag, inlined in fn_1_4DC20 and fn_1_4DC6C. Evidence is the .bss order only: 4BB3C precedes
  * 4BB40, and .bss is laid out in first-access order, so a function writing 4BB3C precedes fn_1_4DC20 in the file
  * (a static helper, stripped after inlining; strip_allow entry). */
@@ -3169,6 +3322,7 @@ u32 fn_1_4DCB8(u32 value) {
     return old_value;
 }
 
+#if VERSION != VERSION_JPN /* GFZJ01 has no font_test traces in .rodata/.data */
 /* WARNING: compiler-diff device, not original code. Stripped placeholder for literal order; a bulk explicit-data replacement failed the retail hash. */
 /* Its traces: .rodata 26E8 (a magenta FontColor) 240.0f 0.09f 0.095f and .data "%s" "It's Font\nTest." */
 static void font_test(void) {
@@ -3180,3 +3334,4 @@ static void font_test(void) {
     fn_1_4955C(0.09f, 0.095f);
     fn_1_4AE0C("%s", "It's Font\nTest.");
 }
+#endif

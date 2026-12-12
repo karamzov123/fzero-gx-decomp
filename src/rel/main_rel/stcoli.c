@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "psvec_set_xyz.h"
 
@@ -782,7 +783,9 @@ typedef struct StcoliEntry {
     s8 unk_9;
 } StcoliEntry;
 
+#if VERSION != VERSION_JPN /* GFZJ01 has no table for the courses 0x8B/0x8C */
 StcoliEntry lbl_1_data_51F0[] = { {0x8B, 0, 0, 1}, {0x8C, 0, 1, 0}, {-1, 0, 0, 0} };
+#endif
 StcoliEntry lbl_1_data_5214[] = {
     {0x20, 0, 1, 0}, {0x21, 0, 1, 0}, {0x22, 0, 1, 0}, {0x23, 0, 1, 0}, {0x24, 0, 1, 0}, {0x25, 0, 1, 0},
     {0x26, 0, 1, 0}, {0x27, 0, 1, 0}, {0x28, 0, 1, 0}, {0x29, 0, 1, 0}, {0x2A, 0, 1, 0}, {-1, 0, 0, 0},
@@ -807,7 +810,12 @@ StcoliEntry lbl_1_data_53AC[] = {
 StcoliEntry lbl_1_data_5478[] = { {0x9, 0, 0, 1}, {0xA, 0, 1, 0}, {0x13, 0, 0, 1}, {0x14, 0, 1, 0}, {-1, 0, 0, 0} };
 
 StcoliEntry *lbl_1_data_54B4[36] = {
-    NULL, NULL, NULL, lbl_1_data_51F0, NULL, NULL, NULL, lbl_1_data_5214, NULL, NULL, NULL, NULL,
+#if VERSION == VERSION_JPN
+    NULL, NULL, NULL, NULL,
+#else
+    NULL, NULL, NULL, lbl_1_data_51F0,
+#endif
+    NULL, NULL, NULL, lbl_1_data_5214, NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL, lbl_1_data_52A4, NULL, NULL, NULL, NULL, lbl_1_data_5310, NULL, NULL,
     NULL, NULL, NULL, lbl_1_data_5364, lbl_1_data_53AC, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
 };
