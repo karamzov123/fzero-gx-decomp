@@ -8606,7 +8606,8 @@
       "fn_1_542B8"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01"],
+    "split_next_for": {"GFZJ01": {".text": "fn_1_542C4"}},
     "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
