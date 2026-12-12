@@ -2209,18 +2209,6 @@ typedef struct {
     u32 lang[6];
 } QStruct;
 
-/* fn_1_B7F08 */
-typedef struct {
-    u8 pad_0[0x48];
-    u32 unk_48;
-    u32 unk_4C;
-    u32 unk_50;
-    u8 pad_54[0x94];
-    u32 unk_E8;
-    u32 unk_EC;
-    u32 unk_F0;
-} MemcardResetView;
-
 /* fn_1_B8338 */
 typedef struct {
     u8 pad_0;
@@ -3379,7 +3367,7 @@ void fn_1_C0510(Fn1C0510Obj *obj);
 void fn_1_C062C(SaveReq *req, Slot_C062C *first, Slot_C062C *second);
 void fn_1_C0B0C(MemcardRequest_C0B0C *req, void *unused1, void *unused2);
 void fn_1_C0E00(SaveReq *req, Slot_C0E00 *first, Slot_C0E00 *second);
-void fn_1_C132C(Fn1C132CObject *object, u8 *data, void *unused2);
+void fn_1_C132C(Fn1C132CObject *object, McFile *data, void *unused2);
 void fn_1_C1394(McState *state);
 void fn_1_C17CC(void *unused0, void *unused1, void *unused2);
 void fn_1_C17D0(void *arg0, MemCardFile *file, MemCardFile *prev);
@@ -11442,14 +11430,12 @@ u32 fn_1_B7F08(void) {
 // Clear the operation state and mark the memory card as unavailable.
 
 void fn_1_B7F24(void) {
-#define reset_state (*(MemcardResetView *)&lbl_1_bss_716C8)
-
-    reset_state.unk_50 = 0;
-    reset_state.unk_F0 = 0;
-    reset_state.unk_4C = 0;
-    reset_state.unk_48 = 0;
-    reset_state.unk_EC = 0;
-    reset_state.unk_E8 = 0;
+    lbl_1_bss_716C8[0].unk_50 = 0;
+    lbl_1_bss_716C8[1].unk_50 = 0;
+    lbl_1_bss_716C8[0].unk_4C = 0;
+    lbl_1_bss_716C8[0].unk_48 = 0;
+    lbl_1_bss_716C8[1].unk_4C = 0;
+    lbl_1_bss_716C8[1].unk_48 = 0;
     lbl_1_bss_7730A = -1;
 }
 
@@ -11524,7 +11510,6 @@ void fn_1_B80F0(s32 index) {
         entry->unk_C = 0;
     }
 }
-#undef reset_state
 
 /* VIEWS */
 static inline s32 wait_card(s32 card, void *work, void *entry) {
@@ -11552,7 +11537,7 @@ u32 fn_1_B8170(s32 card) {
     u32 flags;
     u8 *entry;
 
-    entry = (u8 *)&lbl_1_bss_716C8 + card * 0xa0;
+    entry = (u8 *)&lbl_1_bss_716C8[card];
     table = lbl_1_rodata_4AE0[1].name;
     flags = 0;
 
@@ -12052,23 +12037,21 @@ void fn_1_B9C0C(void) {
 // Saves populated slots before resetting each slot for reuse.
 
 void fn_1_B9C38(s32 index) {
-    Obj_1_bss_77380 *slot;
-    u8 *slot_bytes;
+    McFile *slot;
     s32 slot_index;
 
-    slot = (Obj_1_bss_77380 *)((u8 *)&lbl_1_bss_77380 + index * 0x1800);
+    slot = lbl_1_bss_77380[index];
     for (slot_index = 0; slot_index < 0x7f; slot_index++) {
-        slot_bytes = (u8 *)slot;
-        if (slot->unk_2C != 0) {
-            fn_1_46B4(lbl_801A6410, slot->unk_2C, "memcard.c", MC_LINE(0x2776));
+        if (slot->info != 0) {
+            fn_1_46B4(lbl_801A6410, slot->info, "memcard.c", MC_LINE(0x2776));
         }
 
-        slot_bytes[1] = 0;
-        slot_bytes[2] = 0;
-        slot->unk_24 = 0;
-        slot->unk_28 = 0;
-        slot->unk_2C = 0;
-        slot = (Obj_1_bss_77380 *)(slot_bytes + 0x30);
+        slot->type = 0;
+        slot->name[0] = 0;
+        slot->size = 0;
+        slot->time = 0;
+        slot->info = 0;
+        slot++;
     }
 }
 
@@ -14639,12 +14622,12 @@ void fn_1_C0E00(SaveReq *req, Slot_C0E00 *first, Slot_C0E00 *second) {
     fn_1_AA6D8(0, req->unk_16, (void *)&info);
 }
 
-void fn_1_C132C(Fn1C132CObject *object, u8 *data, void *unused2) {
+void fn_1_C132C(Fn1C132CObject *object, McFile *data, void *unused2) {
     u8 local[0x24];
 
     fn_80008BEC(local, 0, 0x24);
-    local[0] = data[1];
-    *(u8 **)(local + 0x14) = data + 2;
+    local[0] = data->type;
+    *(char **)(local + 0x14) = data->name;
     fn_1_AA6D8(5, (u8)object->unk16, (void *)local);
 }
 
