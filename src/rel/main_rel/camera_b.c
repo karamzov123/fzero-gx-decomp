@@ -1,3 +1,4 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/camera.h"
@@ -512,11 +513,11 @@ static void fzgx_pool_fzgx_camera_38(void) {
     dist = *(f32 *)fzgx_pool_fzgx_camera_distance; \
     /* Preserve locked-cache matrix access order. */ \
     x = mathutilDataV->mtxA[0][2]; \
-    x = x * dist + mathutilData->mtxA[0][3]; \
+    x = __fmadds(x, dist, mathutilData->mtxA[0][3]); \
     y = mathutilData->mtxA[1][2]; \
-    y = y * dist + mathutilData->mtxA[1][3]; \
+    y = __fmadds(y, dist, mathutilData->mtxA[1][3]); \
     z = mathutilData->mtxA[2][2]; \
-    z = z * dist + mathutilData->mtxA[2][3]; \
+    z = __fmadds(z, dist, mathutilData->mtxA[2][3]); \
     cam->look.x = x; \
     cam->look.y = y; \
     cam->look.z = z; \
@@ -656,14 +657,14 @@ void fn_1_8D08(fn_1_8D08_Camera *cam, f32 arg1) {
             dist = *(f32 *)fzgx_pool_fzgx_camera_distance;
             /* Preserve locked-cache matrix access order. */
             x = mathutilDataV->mtxA[0][2];
-            x = x * dist + mathutilData->mtxA[0][3];
+            x = __fmadds(x, dist, mathutilData->mtxA[0][3]);
             y = mathutilData->mtxA[1][2];
             /* Preserve matrix-column load order. */
             /* Preserve locked-cache matrix access order. */
             z = mathutilDataV->mtxA[1][3];
-            y = y * dist + z;
+            y = __fmadds(y, dist, z);
             look_z = mathutilData->mtxA[2][2];
-            look_z = look_z * dist + mathutilData->mtxA[2][3];
+            look_z = __fmadds(look_z, dist, mathutilData->mtxA[2][3]);
             cam->look.x = x;
             cam->look.y = y;
             cam->look.z = look_z;
@@ -1265,7 +1266,6 @@ lbl_8006E1B0(&loc_80, &loc_8C);
 trans90(&loc_8C);
 mathutil_mtxA_rotate_x(loc_110.a0);
 project90(&loc_98, *(f32 *)fzgx_pool_fzgx_camera_distance );
-#pragma fp_contract off
 if ((f32)(u32)(fn_1_8664C(arg0->unk_2) - 20) < P32(fzgx_pool_rodata_lbl_1_rodata_200_168) ) arg0->unk_1F4 -= P32(fzgx_pool_rodata_lbl_1_rodata_200_16C) ;
 else arg0->unk_1F4 += P32(fzgx_pool_rodata_lbl_1_rodata_200_16C) ;
 arg0->unk_1F0 += arg0->unk_1F4;
