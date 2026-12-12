@@ -7,6 +7,7 @@
 #include "game/vec3.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_vec_cross_prod.h"
+#include "mathutil_mtxA_get_translate_vec.h"
 
 typedef Vec3 ShadowVec;
 
@@ -467,16 +468,6 @@ void fn_1_571E8(ShadowQuad *quad) {
     GXSetAlphaCompare(7, 0, 0, 7, 0);
 }
 
-/* The locked cache holds the transform; the active camera is shared render state. */
-/* WARNING: compiler-diff device, not original code. The volatile camera read keeps the retail lwzu form. */
-static inline void ShadowCam_set_lc(void) {
-    ShadowCam *cam;
-    psvec_set(&cam->pos,
-              (cam = *(ShadowCam *volatile *)&lbl_801A66CC, *(f32 *)(LC_BASE + 0x2C)),  /* fzgx-allow: S2 volatile keeps the verified access order */
-              *(f32 *)(LC_BASE + 0x1C),
-              *(f32 *)(LC_BASE + 0x0C));
-}
-
 /* WARNING: compiler-diff device, not original code. */
 #pragma opt_common_subs off
 void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
@@ -507,8 +498,8 @@ void fn_1_5745C(ShadowMap *src, ShadowColor *color) {
     lbl_8006DFC4(src->mtx);
     list = fn_1_54384(lbl_801A6D00[0][2][3]);
     quad->draw = fn_1_571E8;
-    /* The active camera is shared render state. */
-    ShadowCam_set_lc();
+    /* The camera position is the locked-cache matrix's translation. */
+    mathutil_mtxA_get_translate_vec((f32 *)LC_BASE, &lbl_801A66CC->pos);
     lbl_801A66CC->pos.z = -lbl_801A66CC->pos.z;
     if (lbl_801A66CC->pos.z > 6.1) {
         lbl_8006DB74(lbl_801A6D00[2]);
