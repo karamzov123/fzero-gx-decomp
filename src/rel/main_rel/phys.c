@@ -6,6 +6,7 @@
 #include "rel/main_rel/bg_for.h"
 #include "rel/main_rel/spline.h"
 #include "mathutil_lc.h"
+#include "mathutil_mtxA_get_translate_cols.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/car_test.h"
 #include "game/vec3.h"
@@ -386,17 +387,7 @@ static void phys_draw_color(u32 first) {
 
 typedef struct DCFA4Mtx { f32 m[3][4]; } DCFA4Mtx;
 static inline void matrix_translation(DCFA4Mtx *m) {
-    f32 x, y, z;
-    u32 locked_cache_base = LC_BASE;
-    /* WARNING: compiler-diff device, not original code: volatile locked-cache translation read; plain loads change 24 disassembly lines (no get-translate kernel) */
-    x = *(volatile f32 *)(locked_cache_base + 0xC); /* volatile: locked-cache current matrix */
-    /* WARNING: compiler-diff device, not original code: volatile locked-cache translation read; plain loads change 24 disassembly lines (no get-translate kernel) */
-    y = *(f32 *)(locked_cache_base + 0x1C); /* volatile: locked-cache current matrix */
-    /* WARNING: compiler-diff device, not original code: volatile locked-cache translation read; plain loads change 24 disassembly lines (no get-translate kernel) */
-    z = *(f32 *)(locked_cache_base + 0x2C); /* volatile: locked-cache current matrix */
-    m->m[0][3] = x;
-    m->m[1][3] = y;
-    m->m[2][3] = z;
+    mathutil_mtxA_load_translate(&mathutilData->mtxA[0][0], &m->m[0][3], &m->m[1][3], &m->m[2][3]);
 }
 static inline void draw_vec(Vec3 *v, s16 *angles) {
     f32 x;
