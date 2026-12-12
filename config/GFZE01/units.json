@@ -7488,7 +7488,6 @@
       "fn_1_12AF64"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [],
     "tu": "rel/main_rel/archive.c"
@@ -7584,7 +7583,6 @@
       "fn_1_12F358"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
     "mw_version": "GC/2.5",
     "tu": "rel/main_rel/sel_static.c",
     "extra_cflags": []
