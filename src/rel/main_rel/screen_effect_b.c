@@ -1118,8 +1118,24 @@ typedef struct {
 } ScreenEffectTable;
 
 #pragma opt_common_subs off
+/* Finds the entry whose name has the C??_MAP form. */
+static inline void screen_effect_find_map(ScreenEffectTable *table) {
+    s32 i;
+
+    for (i = 0; i < table->count; i++) {
+        if (table->entries[i].unk_4[0] == 'C' &&
+            table->entries[i].unk_4[3] == '_' &&
+            table->entries[i].unk_4[4] == 'M' &&
+            table->entries[i].unk_4[5] == 'A' &&
+            table->entries[i].unk_4[6] == 'P' &&
+            table->entries[i].unk_4[7] == '\0') {
+            s_bss_6D778 = table->entries[i].unk_0;
+            return;
+        }
+    }
+}
+
 void fn_1_791B0(void) {
-    struct { s32 value; } i;
     ScreenEffectTable *table;
 
     s_bss_6D778 = 0;
@@ -1131,18 +1147,7 @@ void fn_1_791B0(void) {
     if (table == 0) {
         return;
     }
-
-    for (i.value = 0; i.value < table->count; i.value++) {
-        if (((ScreenEffectEntry *)(table->entries))[i.value].unk_4[0] == 'C' &&
-            ((ScreenEffectEntry *)(table->entries))[i.value].unk_4[3] == '_' &&
-            ((ScreenEffectEntry *)(table->entries))[i.value].unk_4[4] == 'M' &&
-            ((ScreenEffectEntry *)(table->entries))[i.value].unk_4[5] == 'A' &&
-            ((ScreenEffectEntry *)(table->entries))[i.value].unk_4[6] == 'P' &&
-            ((ScreenEffectEntry *)(table->entries))[i.value].unk_4[7] == '\0') {
-            s_bss_6D778 = ((ScreenEffectEntry *)(table->entries))[i.value].unk_0;
-            return;
-        }
-    }
+    screen_effect_find_map(table);
 }
 #pragma opt_common_subs reset
 
