@@ -55,6 +55,7 @@ extern void fn_1_55FF0(f32);
 extern u32 fn_1_D0790(void);
 
 /* fzgx:begin fn_8_67F8 */
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 struct fn_8_67F8_lbl_8_bss_2B8 {
     u32 unk_0;
 };
