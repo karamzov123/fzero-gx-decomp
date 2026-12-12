@@ -3903,3 +3903,23 @@ fn_1_12B664 reads the flags at lbl_1_bss_8B3A0 + 0x94 directly through
 the shared globals header. MWCC emits the same code without the five
 shadow BSS definitions or their ordering helper. The next separate
 object begins at fn_1_12BB18.
+
+### main_rel archive.c machine selection, 0x12BB18 through 0x12D404 exclusive
+
+GC/2.5 builds the 18 functions in this range as one unit in all three
+regions, reducing archive.c from ten units to eight. The normal inline
+settings reproduce the calls to fn_1_12C7B8 in fn_1_12C930, fn_1_12CB04
+and fn_1_12CCB0. The three callers previously contained separate copies
+of the ID lookup. Disabling automatic inlining changes their relocations.
+
+The machine menu has four 0x20-byte slots. fn_1_12B664 and fn_1_12BB18
+agree on the ID at +0xE, and fn_1_12B664 writes the selection at +0x14.
+fn_1_12C110 and fn_1_12C7B8 read the same 0x81C0-byte records returned by
+fn_1_12F118. The shared 0x60-byte BSS object at 0x8B56C has twelve
+key/handle pairs, as shown by registration in fn_1_12D354 and fn_1_12D404
+and by lookup and clearing in fn_1_12DAEC.
+
+The existing dead-assignment pragma and loop temporaries in fn_1_12CEA8
+remain. A direct loop with a 0x4E0 object stride and a signed 32-bit item
+matched relocation sites but differed in 35 instruction words. Combining
+this range with the preceding USA unit also changes fn_1_12C110's calls.

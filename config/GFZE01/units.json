@@ -7538,16 +7538,7 @@
     "module": "main_rel",
     "source": "rel/main_rel/archive/fn_1_12BB18.c",
     "symbols": [
-      "fn_1_12BB18"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "tu": "rel/main_rel/archive.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/archive/fn_1_12BF7C.c",
-    "symbols": [
+      "fn_1_12BB18",
       "fn_1_12BF7C",
       "fn_1_12C000",
       "fn_1_12C060",
@@ -7560,18 +7551,7 @@
       "fn_1_12C710",
       "fn_1_12C7B8",
       "fn_1_12C930",
-      "fn_1_12CB04"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/archive.c",
-    "collapsed": true
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/archive/fn_1_12CCB0.c",
-    "symbols": [
+      "fn_1_12CB04",
       "fn_1_12CCB0",
       "fn_1_12CEA8",
       "fn_1_12D254",
@@ -7579,8 +7559,8 @@
     ],
     "status": "matching",
     "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/archive.c"
+    "tu": "rel/main_rel/archive.c",
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
