@@ -1685,8 +1685,12 @@
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
+      "-sdata2",
+      "0",
       "-use_lmw_stmw",
-      "on"
+      "on",
+      "-str",
+      "readonly"
     ],
     "collapsed": true
   },
@@ -1708,11 +1712,11 @@
       "-sdata",
       "8",
       "-sdata2",
-      "8",
+      "0",
       "-use_lmw_stmw",
       "on",
-      "-use_lmw_stmw",
-      "on"
+      "-str",
+      "readonly"
     ],
     "collapsed": true
   },
@@ -1809,7 +1813,9 @@
       "-sdata2",
       "0",
       "-use_lmw_stmw",
-      "on"
+      "on",
+      "-str",
+      "readonly"
     ],
     "collapsed": true
   },
@@ -1974,7 +1980,9 @@
       "-sdata2",
       "0",
       "-use_lmw_stmw",
-      "off"
+      "off",
+      "-str",
+      "readonly"
     ]
   },
   {
@@ -4093,38 +4101,6 @@
     "status": "matching",
     "mw_version": "GC/1.2.5n",
     "collapsed": true
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_8008FFE0.c",
-    "symbols": [
-      "lbl_8008FFE0",
-      "lbl_80090010"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_80090060.c",
-    "symbols": [
-      "lbl_80090060",
-      "lbl_80090068",
-      "lbl_80090070",
-      "lbl_80090078",
-      "lbl_80090080",
-      "lbl_80090088",
-      "lbl_80090090",
-      "lbl_80090098"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
   },
   {
     "module": "main",

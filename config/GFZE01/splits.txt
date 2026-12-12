@@ -112,6 +112,7 @@ dol/adx/adx_stmc.c:
 
 dol/adx/adx_inis.c:
 	.text       start:0x80041164 end:0x80041410 align:4
+	.rodata     start:0x8008FFE0 end:0x80090018 align:8
 	.data       start:0x8012B6E8 end:0x8012B6F0 align:4
 	.bss        start:0x80178CA8 end:0x801798C0 align:8
 
@@ -262,6 +263,7 @@ dol/render/render_clear.c:
 
 dol/adx/adx_bwav.c:
 	.text       start:0x8004251C end:0x800433A4 align:4
+	.rodata     start:0x80090060 end:0x80090080 align:8
 	.data       start:0x8012B6F0 end:0x8012B6F8 align:16
 
 dol/adx/adx_mgc.c:
@@ -440,6 +442,7 @@ dol/fn_800433A4.c:
 
 dol/adx/adx_baif.c:
 	.text       start:0x8004342C end:0x80043FA4 align:4
+	.rodata     start:0x80090080 end:0x80090090 align:8
 
 dol/adx/adx_fini.c:
 	.text       start:0x8004F6B0 end:0x8004F7F8 align:4
@@ -1199,6 +1202,7 @@ dol/TRKTargetContinue.c:
 
 dol/adx/adx_bau.c:
 	.text       start:0x80043FA4 end:0x80044E7C align:4
+	.rodata     start:0x80090090 end:0x8009009C align:8
 	.data       start:0x8012B6F8 end:0x8012B8F8 align:4
 
 dol/adx/svm.c:
@@ -1278,12 +1282,6 @@ dol/gx/GXDisplayList.c:
 
 dol/data/lbl_80095EC0.c:
 	.data       start:0x80095EC0 end:0x80121EC0 align:32
-
-dol/data/lbl_8008FFE0.c:
-	.rodata     start:0x8008FFE0 end:0x80090018 align:32
-
-dol/data/lbl_80090060.c:
-	.rodata     start:0x80090060 end:0x8009009C align:32
 
 
 

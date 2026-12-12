@@ -117,8 +117,6 @@ short lbl_8012B6F8[256] = {
     56, 48, 40, 32, 24, 16, 8, 0,
 };
 extern s32 memcmp(const void *, const void *, u32);
-extern u32 lbl_80090090[];
-extern u32 lbl_80090098[];
 
 void ADXB_ExecOneAuUlaw(AdxBasicDecoder *d);
 void fn_800443AC(AdxBasicDecoder *d);
@@ -294,8 +292,8 @@ int fn_80044A94(AdxBasicDecoder *d, signed char *input, int length) {
 
 s32 fn_80044C0C(const void *arg0) {
     u32 v0;
-    if (memcmp(arg0, &lbl_80090090, 4) == 0 ||
-        memcmp(arg0, &lbl_80090098, 4) == 0) {
+    if (memcmp(arg0, ".snd", 4) == 0 ||
+        memcmp(arg0, ".sd", 4) == 0) {
         v0 = 1;
     } else {
         v0 = 0;
