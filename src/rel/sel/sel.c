@@ -21,10 +21,15 @@ typedef struct {
     u8 pad_2[0x1A];
 } SelRecord;
 
+/* one cursor slot of a course entry: SelCourse.unk_14 selects the active one */
+typedef struct {
+    s16 value;
+    u8 pad_2[2];
+} SelCourseSlot;
+
 /* one course entry of the table at SelState.unk_A4 */
 typedef struct {
-    s16 unk_0;
-    u8 pad_2[0x12];
+    SelCourseSlot unk_0[5];
     s16 unk_14;
     u8 unk_16;
     u8 unk_17;
@@ -2559,7 +2564,7 @@ void _prolog(void) {
         } else if (state->unk_94 & 0x10) {
             lbl_1_bss_96A = 0x10;
         } else {
-            lbl_1_bss_8B3A0.unk_A4->unk_0 = -1;
+            lbl_1_bss_8B3A0.unk_A4->unk_0[0].value = -1;
             fn_10_5780((struct Fn105780 *)&lbl_1_bss_8B3A0);
         }
     }
@@ -2935,24 +2940,24 @@ void fn_10_12D8(void) {
     lbl_1_bss_8B3A0.unk_94 = flags & 0xFFBFFFFF;
     if (0x40000000 & flags) {
         course = &lbl_1_bss_8B3A0.unk_A4[lbl_1_bss_962 - 14];
-        value = course->unk_0;
+        value = course->unk_0[0].value;
         if (value < 9) {
             result = 9;
         } else {
             result = 10;
             if (value <= 10) result = value;
         }
-        course->unk_0 = result;
+        course->unk_0[0].value = result;
     } else {
         course = &lbl_1_bss_8B3A0.unk_A4[lbl_1_bss_962 - 14];
-        if (course->unk_0 < 0 || course->unk_0 > 8) {
-            course->unk_0 = 1;
+        if (course->unk_0[0].value < 0 || course->unk_0[0].value > 8) {
+            course->unk_0[0].value = 1;
             switch (lbl_1_bss_964) {
-            case 12: course->unk_0 = 7; break;
-            case 15: course->unk_0 = 8; break;
-            case 3: course->unk_0 = 6; break;
-            case 5: course->unk_0 = 5; break;
-            case 9: course->unk_0 = 4; break;
+            case 12: course->unk_0[0].value = 7; break;
+            case 15: course->unk_0[0].value = 8; break;
+            case 3: course->unk_0[0].value = 6; break;
+            case 5: course->unk_0[0].value = 5; break;
+            case 9: course->unk_0[0].value = 4; break;
             }
         }
     }
@@ -2963,7 +2968,7 @@ void fn_10_12D8(void) {
     previous = lbl_1_bss_8B3A0.unk_2;
     lbl_1_bss_8B3A0.unk_94 &= 0xFFFFFFFB;
     if (previous != -1) {
-        lbl_1_bss_8B3A0.unk_A4[lbl_1_bss_962 - 14].unk_0 = previous;
+        lbl_1_bss_8B3A0.unk_A4[lbl_1_bss_962 - 14].unk_0[0].value = previous;
     }
 }
 /* fzgx:end fn_10_12D8 */
