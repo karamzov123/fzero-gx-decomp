@@ -961,11 +961,20 @@ static inline BOOL fn_1_DE180_clamp(Vec3 *v, f32 r) {
     return FALSE;
 }
 
+static inline void fn_1_DE180_flip(Vec3 *v) {
+    psvec_scale(v, -1.0f, v);
+}
+
+/* the side half of fn_1_DFBBC's split(): perpendicular of pos in the plane of dir, facing pos, scaled */
+static inline void fn_1_DE180_side(Vec3 *pos, Vec3 *dir, Vec3 *side, f32 side_scale, f32 s) {
+    fn_1_DE180_perp(pos, dir, side);
+    if (!(fn_1_DE180_dot(pos, side) > 0.0f)) {
+        fn_1_DE180_flip(side);
+    }
+    psvec_scale(side, side_scale * s, side);
+}
+
 void fn_1_DE180(fn_1_DE180_Obj *obj, Vec3 *dir, f32 radius) {
-    f32 damping;
-    f32 side_scale;
-    /* WARNING: compiler-diff device, not original code: f32 constant carrier; passing -1.0f directly changes 18 disassembly lines */
-    f32 fzgx_live;
     f32 scale;
     Vec3 push;
     Vec3 side;
@@ -988,13 +997,7 @@ void fn_1_DE180(fn_1_DE180_Obj *obj, Vec3 *dir, f32 radius) {
     lbl_8006D5F0( ((Vec3 *)(&push)), ((Vec3 *)(&push)), scale * dist);
     fn_80008BA8(&pos, &obj->pos, sizeof(Vec3));
 
-    fn_1_DE180_perp(&pos, dir, &side);
-    if (!(fn_1_DE180_dot(&pos, &side) > 0.0f)) {
-        fzgx_live = -1.0f;
-        psvec_scale(&side, fzgx_live, &side);
-    }
-    side_scale = k * s;
-    psvec_scale(&side, side_scale, &side);
+    fn_1_DE180_side(&pos, dir, &side, k, s);
     if (fn_1_DE180_clamp(&push, radius) == TRUE) {
         obj->flags |= 0x8000;
         if ((obj->flags & 0x8000000) == 0) {
@@ -1002,8 +1005,7 @@ void fn_1_DE180(fn_1_DE180_Obj *obj, Vec3 *dir, f32 radius) {
         }
     }
     psvec_add(&push, &side, &obj->pos);
-    damping = 1.0f - obj->unk_20;
-    psvec_scale(&obj->vel, damping, &obj->vel);
+    psvec_scale(&obj->vel, 1.0f - obj->unk_20, &obj->vel);
 }
 
 /* fzgx-tu: fn_1_DE4B0 */
