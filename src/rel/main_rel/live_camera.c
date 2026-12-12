@@ -3138,19 +3138,12 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
     Vec3 *ball;
     u32 i;
     Vec3 *b;
-    /* WARNING: compiler-diff device, not original code: one-field counter; a plain u32 changes 4 disassembly lines (retail sets the
-     * second loop's counter from n's zero, `li r7,0; mr r4,r7`; with a plain n the zero folds into `li r4,0` through every copy,
-     * chained or signedness-changing form) */
-    struct { u32 value; } n;
+    s32 n;
     s32 best;
     s32 *p;
     LiveCamRecord *r;
     f32 dy;
-    s32 changed;
     f32 dx;
-    /* WARNING: compiler-diff device, not original code: one-field flag; a plain u8 changes 12 disassembly lines (none and the
-     * counter swap r3/r4; every declaration position, s32 and BOOL: 12-16) */
-    struct { u8 value; } none;
     f32 d;
     f32 bestd;
     Vec3 target;
@@ -3194,29 +3187,30 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
                 best = i;
             }
         }
-        changed = 0;
+        /* n is first the changed flag, then the count of tied records; mode becomes the none-found flag */
+        n = 0;
         if (lbl_1_bss_17B8 != best) {
             lbl_1_bss_17B8 = best;
-            changed = 1;
+            n = 1;
         }
-        if (changed) {
+        if (n) {
             /* pick one of the records tied to that point at random */
-            n.value = 0;
+            n = 0;
             p = list;
-            none.value = 1;
+            mode = 1;
             for (i = 0; i < nrec; r++, i++) {
                 if (best == r->unk_0) {
                     *p = i;
-                    none.value = 0;
+                    mode = 0;
                     p++;
-                    n.value++;
+                    n++;
                 }
             }
-            if (none.value) {
+            if (mode) {
                 lbl_1_bss_17BC = 0;
             } else {
                 lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
-                lbl_1_bss_17BC = list[((lbl_801A63C0 >> 16) & 0x7FFF) % n.value];
+                lbl_1_bss_17BC = list[((lbl_801A63C0 >> 16) & 0x7FFF) % n];
             }
             cam->unk_18 = 1;
         }

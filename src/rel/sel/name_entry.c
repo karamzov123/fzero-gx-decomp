@@ -1142,7 +1142,6 @@ f32 unk_708;
 void fn_10_25610(u32 arg0, u32 arg1, u8 arg2) {
 Node *n;
 u32 i;
-struct { u32 value; } j;
 u16 *clear;
 lbl_10_bss_55CD8 = (Obj_4_bss_5680_Target *)fn_1_45D0(lbl_801A6410, 0x40, "name_entry.c", 0x4ef);
 fn_800793D4(lbl_10_bss_55CD8, 0, 0x40);
@@ -1192,11 +1191,11 @@ fn_1_3F8C("name_entry_line", (TaskCallback)fn_10_23990, n, 0xb);
 i++;
 }
 lbl_10_bss_55CD8->unk_C = arg2;
-j.value = 0;
+i = 0;
 clear = (u16 *)lbl_10_bss_55CD8->unk_3C;
-while (j.value < lbl_10_bss_55CD8->unk_3B) {
+while (i < lbl_10_bss_55CD8->unk_3B) {
 *clear = 0;
-j.value++;
+i++;
 }
 lbl_10_bss_55CD8->unk_12 = 0x62;
 fn_1_A2D84(0xa9100000U);
