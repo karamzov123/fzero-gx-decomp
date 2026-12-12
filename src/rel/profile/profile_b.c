@@ -1398,3 +1398,12 @@ void fn_16_6CD8(void *context) {
     fn_1_4AE0C("\203\200\201[\203r\201[\203v\203\215\203t\203B\201[\203\213\n");
     fn_1_133DBC(0);
 }
+
+/* MWCC lays out .bss objects defined after the code in reverse definition order. */
+ProfileRect lbl_16_bss_860C0;
+s16 lbl_16_bss_860B8[4];
+ProfileBiographyBuffer lbl_16_bss_B0B8;
+u32 lbl_16_bss_B0B4;
+s16 lbl_16_bss_B0B2;
+s16 lbl_16_bss_B060[41];
+u8 lbl_16_bss_220[41][0x440];

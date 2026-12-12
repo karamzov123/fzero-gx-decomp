@@ -37,7 +37,7 @@ def compile_errs(code, mv, cf, td):
     if r.returncode == 0: return None
     m = re.search(r'#\s+(\d+): (.*)\n#\s+Error:.*\n((?:#   .*\n)+)', r.stdout)
     if not m: return ('?', 0, r.stdout[-300:])
-    return (m.group(3), int(m.group(1)), m.group(2))
+    return (re.sub(r'\s*\n#\s*', ' ', m.group(3)), int(m.group(1)), m.group(2))
 
 def fix(prologue, body, mv, cf, max_iter=40):
     """Yield candidate bodies (minimal, then with views for every dropped/retyped symbol)."""
@@ -49,7 +49,7 @@ def fix(prologue, body, mv, cf, max_iter=40):
             e = compile_errs(prologue + '\n\n' + body + '\n', mv, cf, td)
             if e is None: break
             msg, line, src = e
-            m = re.search(r"identifier '([A-Za-z_]\w*)(\(.*\))?' redeclared", msg)
+            m = re.search(r"identifier '([A-Za-z_]\w*)(\(.*?\))?' redeclared", msg)
             if m:
                 name = m.group(1)
                 bl = body.split('\n')

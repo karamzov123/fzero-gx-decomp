@@ -18,3 +18,8 @@ toolkit_b_reset_view           # toolkit_b.c, .rodata 0xA1C..0xA3F
 toolkit_b_reset_close_view     # toolkit_b.c, .rodata 0xA6C..0xA8F
 toolkit_b_layout_rodata_E10    # toolkit_b.c, .rodata 0xE10
 toolkit_b_layout_bss_order     # toolkit_b.c, .bss first-access order
+# emb_paste_editor.c: emb_paste_draw_confirm is inlined into fn_3_E6F8 (its out-of-line body is stripped); the
+# other two are layout stubs (marked compiler-diff devices) fixing the .bss order/base registers and .data order.
+emb_paste_draw_confirm         # emb_paste_editor.c, inlined into fn_3_E6F8
+emb_paste_layout_bss_order     # emb_paste_editor.c, .bss first-access order and anchor register order
+emb_paste_layout_data_file     # emb_paste_editor.c, "emb_paste_editor.c" literal ahead of the card row states

@@ -4060,3 +4060,94 @@ without it. Eleven orphaned `include/rel/movie_module/data/` headers were remove
 Left: `.rodata` 0x2E10..0x2E78, the `CRI CFT/GC Ver.1.29` banner and the float pool shared by
 `cftyp422_ppc.c` and `fn_12_3D624.c`, with the paired-single units `fn_12_3CB74` and `fn_12_3D144`
 between them in `.text`. Owning it needs those two in the same object.
+
+### `profile_b.c` owns `.bss` 0x220..0x860C8 (2026-12-12)
+
+The 2026-12-10 entry kept the seven objects at 0x220..0x860C8 in a `.bss`-only unit because `profile_b.c`
+touches 0x860C0 first. The movie_module batch's law settles it: objects defined after the code take
+reverse definition order, so `profile_b.c` defines them after `fn_16_6CD8` in reverse address order
+(`rel_define.py profile rel/profile/profile_b.c .bss 0x220 0x860C8`, `tail` style; every function
+byte-identical). `lbl_16_bss_B0B4` is read only by `profile.c`, but `profile.c`'s base registers already
+exclude everything past 0x220. 1 data unit retired (`profile` 1 -> 0). USA-verified: 16/16 hashes, lint clean.
+
+### `emb_paste_editor.c` builds whole and owns its `.rodata`, `.data` and `.bss` (2026-12-12)
+
+Merged 12 code units (43 functions, `.text` 0xC400..0x1307C) into a single GC/2.5 `-fp_contract off` unit
+owning `.rodata` 0x288..0x4E0, `.data` 0x1A40..0x3360 and `.bss` 0x7EDC0..0xA1768, retiring all 14
+remaining `src/rel/customize/data/*.c` units (128 records in `state/dataimports/GFZE01.json`, 19 orphaned
+`include/rel/customize/data/*.h` headers), its `.fzgxpool` primers and its pool maps.
+
+- `emb_paste_draw_confirm` is auto-inlined into `fn_3_E6F8` (`strip_allow.txt`).
+- Two marked layout stubs (`emb_paste_layout_bss_order` for `.bss` first-access/anchor order,
+  `emb_paste_layout_data_file` for `"emb_paste_editor.c"` ahead of the card row states, both in
+  `strip_allow.txt`), plus the inherited per-function pragmas and volatile snapshot device.
+- Japan/PAL units (`fn_3_1180C`..`fn_3_11994`, `fn_3_11F60`..`fn_3_11FD0`, and the three existing
+  regional units) stay in `src/rel/customize/emb_paste_editor_regional.c` via `regional_fragments.json`.
+- `tools/consolidate/declfix.py`: fix multi-line MWCC error joining and non-greedy signature match.
+
+Customize data units: 14 -> 0 (code units 20 -> 9, pool maps 9 -> 0). USA-verified: 16/16 hashes,
+`fzgx lint` 0 findings; Japan and PAL configure.
+
+### `main_rel`: seven one-unit TUs own their neighbouring data (2026-12-12)
+
+`rel_define.py` was run on both direct-unit neighbours of every run of `main_rel` data-import units. Seven
+runs pass for exactly one neighbour (the other fails on layout or code), and are applied:
+
+| TU | now owns | form | readers |
+|---|---|---|---|
+| `ranking_d.c` | `.rodata` 0xDA20..0xDAE8 | three `const u16` id lists ending in `0xFFFF` | none by name |
+| `mode.c` | `.bss` 0x970..0x978 | `u8 lbl_1_bss_970[8]` | `_prolog.c` and other modules |
+| `stcoli.c` | `.bss` 0x3BE8..0x3C00 | `u8 lbl_1_bss_3BE8[24]` | none by name |
+| `ptclput.c` | `.bss` 0x6EA90..0x6EA98 | three scalars after the code (reverse definition order) | `ptclput.c` only |
+| `prog_b.c` | `.bss` 0x6F638..0x6F640 | `u32 lbl_1_bss_6F638` | `driver.c` |
+| `reset.c` | `.bss` 0x7AD58..0x7AD60 | `u8 lbl_1_bss_7AD58` | `mdlload.c` |
+| `custom_memcard_b.c` | `.bss` 0x8E3D0..0x8E428 | five arrays, reverse definition order | `sel_static_disp.c` |
+
+Only `ptclput.c` is also its objects' sole reader; the others rest on adjacency plus the layout check. Every
+function is byte-identical. 8 data units retired (110 -> 102 in `main_rel`). USA-verified: 16/16 hashes, lint
+clean; Japan and PAL configure.
+
+The other runs fail: `.rodata` runs between direct TUs are literal pools whose order `rel_define` cannot
+reproduce (camera, game, ptclput, face, enemy_ctrl_d, rep_memcard, ranking_c); most `.data` runs hold objects
+the TU's header types do not match ("definitions do not match the units"); the remaining `.bss` runs need typed
+definitions of `Obj_*` views or sit next to TUs that are still split into block units.
+
+### `title`: `operation.c` builds whole and owns its data (2026-12-12)
+
+`src/rel/title/operation.c` collapses all 15 `rel/title/operation/fn_8_*.c` units plus the 9
+operation prologue functions (`fn_8_5C54`..`fn_8_67B0`) moved from `src/rel/title/title.c` into one
+whole `GC/1.3.2` `-fp_contract off` translation unit (52 functions, `.text` `0x5C54..0xCF58`). It
+owns its entire `.rodata` (`0x160..0x368`), `.data` (`0x7E50..0xA0C0`, including `lbl_8_data_7E50`
+and `lbl_8_data_7E54` previously parked at the tail of `title.c`), and `.bss` (`0x2A8..0x540`).
+
+- Retires 6 `title` data units (`lbl_8_bss_2A8`, `lbl_8_bss_2B0`, `lbl_8_bss_2B8`, `lbl_8_bss_2C0`,
+  `lbl_8_bss_3D0`, `lbl_8_data_8050`), trims `lbl_8_rodata_0.c` to `0x0..0x160`, retires 175
+  `state/dataimports/GFZE01.json` records, 50 orphaned `include/rel/title/data/*.h` headers, 13 pool
+  maps and 124 `.fzgxpool` primers.
+- One marked layout stub (`op_layout_rodata_page` in `config/GFZE01/title/strip_allow.txt`, fixing
+  the `.rodata` `0x160..0x18F` first-use order where `0.1f` is unread by any retail function).
+- Japan/PAL regional units (`fn_8_8C48`, `fn_8_8C80`, `fn_8_BAEC`, `fn_8_BC04`) are preserved in
+  `src/rel/title/operation_regional.c` via `config/GFZE01/regional_fragments.json`.
+
+Title data units: 10 -> 4 (code units 19 -> 5, pool maps 15 -> 2, primers 135 -> 11). USA-verified:
+16/16 hashes, `fzgx lint` 0 findings; Japan and PAL configure.
+
+### `title`: `title.c` absorbs `_prolog.c` and owns the remaining 4 data units (2026-12-12)
+
+Merged `src/rel/title/_prolog.c` (`fn_8_0`..`fn_8_784`, `.text 0x0..0x82C`, `.bss 0x228..0x238`) into
+`src/rel/title/title.c` (now 50 functions, `.text 0x0..0x5C54`, `GC/1.3.2`) owning `.rodata`
+`0x0..0x160`, `.data` `0x0..0x7E50`, and `.bss` `0x0..0x2A8`.
+
+- Retires all 4 remaining `title` data units (`lbl_8_bss_0.c`, `lbl_8_bss_20.c`, `lbl_8_bss_238.c`,
+  `lbl_8_rodata_0.c`), 77 `state/dataimports/GFZE01.json` records, 3 orphaned
+  `include/rel/title/data/*.h` headers (`lbl_8_data_318.h`, `lbl_8_rodata_48.h`, `lbl_8_rodata_368.h`),
+  both remaining pool maps (`_prolog.c`, `title.c`), and all 11 `.fzgxpool` primers.
+- Splits `title_intro_steps` and the 5 intro strings (`0x3D8..0x434`) out of `lbl_8_data_318` so
+  `fn_8_4D8` addresses them off `.data` directly; replaces `struct TitleState`/`TitleRodata` pointer
+  casts with direct `.bss` globals and float literals.
+- Five marked layout stubs (`title_layout_order`, `title_layout_rodata_mid1..4` in
+  `config/GFZE01/title/strip_allow.txt`) fix `.rodata 0x0..0xEC`, section-base order, and
+  `.bss 0x0..0x2A8`.
+
+Title data units: 4 -> 0 (code units 5 -> 4, pool maps 2 -> 0, primers 11 -> 0). USA-verified:
+16/16 hashes, `fzgx lint` 0 findings; Japan and PAL configure.
