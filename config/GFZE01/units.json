@@ -18183,14 +18183,30 @@
       "fn_15_5864"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-inline",
       "on,noauto",
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_resize_for": {
+      "GFZP01": {
+        ".text": [
+          "fn_15_4578",
+          "fn_15_5460",
+          "fn_15_5730"
+        ]
+      }
+    },
+    "split_next_for": {
+      "GFZP01": {
+        ".rodata": "0x1F0",
+        ".data": "0x29AE",
+        ".bss": "0x560"
+      }
+    }
   },
   {
     "module": "movie_module",
