@@ -22,14 +22,10 @@ extern double ldexp(double, int);
 #define __HI(x) *(int *)&x
 #define __LO(x) *(1 + (int *)&x)
 
-static const double lbl_800953D8[] = {1.0, 1.5};
-static const double lbl_800953D8__fzgx_offset_10[] = {0.0, 5.84962487220764160156e-01};
-static const double lbl_800953D8__fzgx_offset_20[] = {0.0, 1.35003920212974897128e-08};
-#define bp lbl_800953D8
-#define dp_h lbl_800953D8__fzgx_offset_10
-#define dp_l lbl_800953D8__fzgx_offset_20
-
 static const double
+bp[] = {1.0, 1.5,},
+dp_h[] = { 0.0, 5.84962487220764160156e-01,}, /* 0x3FE2B803, 0x40000000 */
+dp_l[] = { 0.0, 1.35003920212974897128e-08,}, /* 0x3E4CFDEB, 0x43CFD006 */
 zero    =  0.0,
 two	=  2.0,
 two53	=  9007199254740992.0,
