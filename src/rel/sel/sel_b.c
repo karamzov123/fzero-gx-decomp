@@ -1,6 +1,12 @@
 #include "version.h"
 
-/* A value only the PAL release changes; GFZJ01 does not build this unit yet and follows USA. */
+/* Image ids of the F-ZERO emblem icons: GFZJ01 numbers them one lower than the other releases. */
+#define SEL_ICON(id) VERSION_SELECT(id, id, (id) - 1)
+/* The one icon GFZJ01 moved: it sits at the end of the numbering and every id above it moved down. */
+#define SEL_ICON_MOVED(id, jpn) VERSION_SELECT(id, id, jpn)
+
+/* A value only the PAL release changes; GFZJ01 keeps the USA value (where it differs, the code says
+   VERSION_SELECT or tests VERSION_JPN). */
 #if VERSION == VERSION_PAL
 #define SEL_PAL(usa, pal) (pal)
 #else
@@ -2874,29 +2880,37 @@ char *lbl_10_data_F00[45] = {
     "PAUSE",
     "ERROR",
 };
-char *lbl_10_data_1E80[34][6] = {
+char *lbl_10_data_1E80[VERSION_SELECT(34, 34, 27)][6] = {
     {"This is your original machine. \nEarn your Pilot Points by playing\nand exchange them for the parts. \nCustomize it in your own way. ", "", "", "", "", "\x82\xA0\x82\xC8\x82\xBD\x82\xBE\x82\xAF\x82\xCC\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x82\xC5\x82\xB7\x81" "B\n\x91\x96\x8Ds\x82\xC5\x82\xE0\x82\xE7\x82\xA6\x82\xE9\x83p\x83" "C\x83\x8D\x83" "b\x83g\x83|\x83" "C\x83\x93\x83g\x82\xF0\x8FW\x82\xDF\x82\xE9\x82\xC6\n\x83p\x81[\x83" "c\x82\xCC\x8C\xF0\x8A\xB7\x82\xAA\x82\xC5\x82\xAB\x82\xDC\x82\xB7\x81" "B\n\x8E\xA9\x95\xAA\x82\xBE\x82\xAF\x82\xCC\x83}\x83V\x83\x93\x82\xC9\x83J\x83X\x83^\x83}\x83" "C\x83Y\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
     {"Your play data and your machine data. ", "", "", "", "", "\x82\xA0\x82\xC8\x82\xBD\x82\xCC\x83v\x83\x8C\x83" "C\x8F\xEE\x95\xF1\x82\xC6\x83I\x83\x8A\x83W\x83i\x83\x8B\x83}\x83V\x83\x93\x8F\xEE\x95\xF1\x82\xC5\x82\xB7\x81" "B"},
     {"", "", "", "", "", "\x91\xCE\x90\xED\x8E\xD2\x82\xF0\x95\xE5\x8FW\x92\x86\x82\xC5\x82\xB7\x81" "B\x82\xB5\x82\xCE\x82\xE7\x82\xAD\x82\xA8\x91\xD2\x82\xBF\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
     {"Press start.  Waiting for challengers. ", "", "", "", "", "\x91\xCE\x90\xED\x8E\xD2\x82\xF0\x95\xE5\x8FW\x92\x86\x82\xC5\x82\xB7\x81" "B\x83X\x83^\x81[\x83g\x83{\x83^\x83\x93\x82\xF0\x89\x9F\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
 #if VERSION == VERSION_PAL
     {"Select Game Mode", "W\xE4hle Spiel-Modus!", "Choisissez un mode de jeu.", "Elige un modo de juego.", "Seleziona modalit\xE0 di gioco.", "\x83\x82\x81[\x83h\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+#elif VERSION == VERSION_JPN
+    {"Select Mode. ", "", "", "", "", "\x83\x82\x81[\x83h\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
 #else
     {"Select Game Mode. ", "", "", "", "", "\x83\x82\x81[\x83h\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
 #endif
 #if VERSION == VERSION_PAL
     {"Select a Cup", "W\xE4hle einen Cup!", "S\xE9lectionnez une coupe.", "Elige una competici\xF3n.", "Seleziona coppa.", "\x83J\x83" "b\x83v\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+#elif VERSION == VERSION_JPN
+    {"", "", "", "", "", "\x83J\x83" "b\x83v\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
 #else
     {"Select a Cup. ", "", "", "", "", "\x83J\x83" "b\x83v\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
 #endif
 #if VERSION == VERSION_PAL
     {"Select Course", "W\xE4hle Strecke!", "S\xE9lectionnez une course.", "Selecciona un circuito.", "Seleziona pista.", "\x83R\x81[\x83X\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+#elif VERSION == VERSION_JPN
+    {"Select Course. ", "", "", "", "", "\x83R\x81[\x83X\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
 #else
     {"Select a Course. ", "", "", "", "", "\x83R\x81[\x83X\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
 #endif
     {"Select Course and Ghost. ", "", "", "", "", "\x83R\x81[\x83X\x82\xCC\x91I\x91\xF0\x82\xC6\x83S\x81[\x83X\x83g\x82\xCC\x90\xDD\x92\xE8\x82\xF0\x8Ds\x82\xC1\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
 #if VERSION == VERSION_PAL
     {"Select a Machine", "W\xE4hle einen Gleiter!", "S\xE9lectionnez une machine.", "Elige una nave.", "Seleziona vettura.", "\x83}\x83V\x83\x93\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
+#elif VERSION == VERSION_JPN
+    {"Select your machine. ", "", "", "", "", "\x83}\x83V\x83\x93\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
 #else
     {"Select Your Machine. ", "", "", "", "", "\x83}\x83V\x83\x93\x82\xF0\x91I\x91\xF0\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\x81" "B"},
 #endif
@@ -2917,48 +2931,52 @@ char *lbl_10_data_1E80[34][6] = {
     {"EMPTY", "", "", "", "", "EMPTY"},
 #if VERSION == VERSION_PAL
     {"Two or more Controllers are needed. ", "2 oder mehr Controller werden ben\xF6tigt.", "Au moins deux manettes sont n\xE9" "cessaires.", "Se necesitan dos o m\xE1s mandos.", "Sono necessari due o pi\xF9 controller.", "2\x82\xC2\x88\xC8\x8F\xE3\x82\xCC\x83R\x83\x93\x83g\x83\x8D\x81[\x83\x89\x82\xAA\x95K\x97v\x82\xC5\x82\xB7\x81" "B"},
+#elif VERSION == VERSION_JPN
+    {"Need at least 2 Controllers", "", "", "", "", "2\x82\xC2\x88\xC8\x8F\xE3\x82\xCC\x83R\x83\x93\x83g\x83\x8D\x81[\x83\x89\x82\xAA\x95K\x97v\x82\xC5\x82\xB7\x81" "B"},
 #else
     {"Two or more Controllers are needed. ", "", "", "", "", "2\x82\xC2\x88\xC8\x8F\xE3\x82\xCC\x83R\x83\x93\x83g\x83\x8D\x81[\x83\x89\x82\xAA\x95K\x97v\x82\xC5\x82\xB7\x81" "B"},
 #endif
     {"%dPlayers", "", "", "", "", "%d\x90l\x91\xCE\x90\xED"},
 #if VERSION == VERSION_PAL
     {"RECORDS", "REKORD", "RECORD", "R\xC9" "CORDS", "RECORD", "RECORDS"},
+#elif VERSION == VERSION_JPN
+    {"RECORDS", "", "", "", "", "RECORDS"},
 #else
     {"RECORDS", "", "", "", "", "RECORDS"},
 #endif
 #if VERSION == VERSION_PAL
     {"This is a password for internet ranking.", "Dies ist ein Passwort f\xFCr die Internet-Bestenliste.", "Mot de passe pour le classement sur Internet.", "\xC9sta es una contrase\xF1" "a para la clasificaci\xF3n en Internet.", "Questa \xE8 una password per la classifica internet.", "\x82\xB1\x82\xEA\x82\xCD\x83" "C\x83\x93\x83^\x81[\x83l\x83" "b\x83g\x83\x89\x83\x93\x83L\x83\x93\x83O\x97p\x83p\x83X\x83\x8F\x81[\x83h\x82\xC5\x82\xB7"},
-#else
+#elif VERSION == VERSION_USA
     {"This is a password for internet ranking.", "GER This is a password for internet ranking.", "FRE This is a password for internet ranking.", "SPA This is a password for internet ranking.", "ITA This is a password for internet ranking.", "\x82\xB1\x82\xEA\x82\xCD\x83" "C\x83\x93\x83^\x81[\x83l\x83" "b\x83g\x83\x89\x83\x93\x83L\x83\x93\x83O\x97p\x83p\x83X\x83\x8F\x81[\x83h\x82\xC5\x82\xB7"},
 #endif
 #if VERSION == VERSION_PAL
     {"There is no data. ", "Keine Daten vorhanden.", "Aucune donn\xE9" "e.", "No hay datos.", "Non ci sono dati.", "\x83" "f\x81[\x83^\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1\x81" "B"},
-#else
+#elif VERSION == VERSION_USA
     {"There is no data. ", "GER There is no data.", "FRE There is no data.", "SPA There is no data.", "ITA There is no data.", "\x83" "f\x81[\x83^\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1\x81" "B"},
 #endif
 #if VERSION == VERSION_PAL
     {"This data is incorrect.", "Die Daten sind nicht korrekt.", "Les donn\xE9" "es sont incorrectes.", "Los datos no son v\xE1lidos.", "Questi dati non sono corretti.", "\x95s\x90\xB3\x82\xC8\x83" "f\x81[\x83^\x82\xC5\x82\xB7\x81" "B"},
-#else
+#elif VERSION == VERSION_USA
     {"This data is incorrect.", "GER This data is incorrect.", "FRE This data is incorrect.", "SPA This data is incorrect.", "ITA This data is incorrect.", "\x95s\x90\xB3\x82\xC8\x83" "f\x81[\x83^\x82\xC5\x82\xB7\x81" "B"},
 #endif
 #if VERSION == VERSION_PAL
     {"You haven't beaten the set time.", "Du hast die vorgegebene Zeit nicht unterboten.", "Vous n'avez pas battu le temps imparti.", "No has mejorado el tiempo establecido.", "Non hai battuto il tempo impostato.", "\x8BK\x92\xE8\x83^\x83" "C\x83\x80\x82\xC9\x92" "B\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81" "B"},
-#else
+#elif VERSION == VERSION_USA
     {"You haven't beaten the set time.", "GER You haven't beaten the set time.", "FRE You haven't beaten the set time.", "SPA You haven't beaten the set time.", "ITA You haven't beaten the set time.", "\x8BK\x92\xE8\x83^\x83" "C\x83\x80\x82\xC9\x92" "B\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81" "B"},
 #endif
 #if VERSION == VERSION_PAL
     {"Machine", "Gleiter", "Machine", "Nave", "Vettura", "\x83}\x83V\x83\x93\x81@\x81@"},
-#else
+#elif VERSION == VERSION_USA
     {"Machine", "GER Machine", "FRE Machine", "SPA Machine", "ITA Machine", "\x83}\x83V\x83\x93\x81@\x81@"},
 #endif
 #if VERSION == VERSION_PAL
     {"Pilot", "Pilot", "Pilote", "Piloto", "Pilota", "\x83p\x83" "C\x83\x8D\x83" "b\x83g"},
-#else
+#elif VERSION == VERSION_USA
     {"Pilot", "GER Pilot", "FRE Pilot", "SPA Pilot", "ITA Pilot", "\x83p\x83" "C\x83\x8D\x83" "b\x83g"},
 #endif
 #if VERSION == VERSION_PAL
     {"\x83\xB2 Clear \x83\xB4 Sort \x83\xA4 %s", "\x83\xB2 L\xF6schen \x83\xB4 Sortieren \x83\xA4 %s", "\x83\xB2 Effacer \x83\xB4 Trier \x83\xA4 %s", "\x83\xB2 Borrar \x83\xB4 Ordenar \x83\xA4 %s", "\x83\xB2 Cancella \x83\xB4 Scegli \x83\xA4 %s", "\x83\xB2 \x83N\x83\x8A\x83" "A \x83\xB4 \x83\\\x81[\x83g \x83\xA4 %s"},
-#else
+#elif VERSION == VERSION_USA
     {"\x83\xB2 Clear \x83\xB4 Sort \x83\xA4 %s", "GER \x83\xB2 Clear \x83\xB4 Sort \x83\xA4 %s", "FRE \x83\xB2 Clear \x83\xB4 Sort \x83\xA4 %s", "SPA \x83\xB2 Clear \x83\xB4 Sort \x83\xA4 %s", "ITA \x83\xB2 Clear \x83\xB4 Sort \x83\xA4 %s", "\x83\xB2 \x83N\x83\x8A\x83" "A \x83\xB4 \x83\\\x81[\x83g \x83\xA4 %s"},
 #endif
 };
@@ -3257,13 +3275,13 @@ void fn_10_D044(void) {
     v14 = (f32)(v32 * v3);
     v15 = (320.0f);
     v16 = (f32)((0.5f) * v3);
-    v18 = (0x10000 - 24279);
+    v18 = SEL_ICON(0x10000 - 24279);
     v19 = (3.0f);
     v20 = (323.0f);
     v22 = (4.0f);
     p_lbl_1_bss_8B3A0 = (struct fn_10_D044_lbl_1_bss_8B3A0 *)&(*(struct fn_10_D044_lbl_1_bss_8B3A0 *)&(*((s16 *)&lbl_1_bss_8B3A0)));
     v24 = (5.0f);
-    v26 = (0x10000 - 24278);
+    v26 = SEL_ICON(0x10000 - 24278);
     v27 = 0;
     v30 = 0x43300000;
     while ((s16)v27 < 3) {
@@ -3310,7 +3328,7 @@ void fn_10_D044(void) {
     v35 = *(s16 *)((u8 *)p_lbl_1_bss_8B3A0 + 4);
     if ((s32)v34 == (s32)(*(s16 *)((u8 *)p_lbl_1_bss_8B3A0 + 4) - 1)) {
     loc_8 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
-    loc_8.image = 0xA127;
+    loc_8.image = SEL_ICON(0xA127);
     loc_8.flags = 10;
     loc_8.x = 320.0f;
     loc_8.y = (f32)(s32)(198 + v27 * 40);
@@ -3401,40 +3419,40 @@ void fn_10_D5D4(void) {
         }
 
         packet = (*((const FontDrawPacket *)&(*((FontDrawPacket *)&lbl_1_rodata_26F8))));
-        packet.image = 0xA113;
+        packet.image = SEL_ICON(0xA113);
         packet.flags = 0xA;
         packet.x = 320.0f;
         packet.y = (f32)(0xC6 + i * 0x28);
         packet.z = 3.0f;
         packet.alpha = alpha;
-        fn_1_51678(&packet, packet.image, 0, i * 0x18, fn_1_48690(0xA113), 0x18);
+        fn_1_51678(&packet, packet.image, 0, i * 0x18, fn_1_48690(SEL_ICON(0xA113)), 0x18);
         fn_1_4F734(&packet);
 
         packet = (*((const FontDrawPacket *)&(*((FontDrawPacket *)&lbl_1_rodata_26F8))));
-        packet.image = 0xA113;
+        packet.image = SEL_ICON(0xA113);
         packet.flags = 0xA;
         packet.x = 323.0f;
         packet.y = (f32)(0xC9 + i * 0x28);
         packet.z = 4.0f;
         packet.alpha = alpha_small;
         packet.color = clear;
-        fn_1_51678(&packet, packet.image, 0, i * 0x18, fn_1_48690(0xA113), 0x18);
+        fn_1_51678(&packet, packet.image, 0, i * 0x18, fn_1_48690(SEL_ICON(0xA113)), 0x18);
         fn_1_4F734(&packet);
 
         packet = (*((const FontDrawPacket *)&(*((FontDrawPacket *)&lbl_1_rodata_26F8))));
-        packet.image = 0xA114;
+        packet.image = SEL_ICON(0xA114);
         packet.flags = 0xA;
         packet.x = 320.0f;
         packet.y = (f32)(0xC6 + i * 0x28);
         packet.z = 5.0f;
         packet.alpha = alpha_half;
         packet.color = cyan;
-        fn_1_51678(&packet, packet.image, 0, i * 0x28, fn_1_48690(0xA114), 0x28);
+        fn_1_51678(&packet, packet.image, 0, i * 0x28, fn_1_48690(SEL_ICON(0xA114)), 0x28);
         fn_1_4F734(&packet);
 
         if (i == ((fn_10_D5D4_SelState *)&lbl_1_bss_8B3A0)->unk_8) {
             packet = (*((const FontDrawPacket *)&(*((FontDrawPacket *)&lbl_1_rodata_26F8))));
-            packet.image = 0xA127;
+            packet.image = SEL_ICON(0xA127);
             packet.flags = 0xA;
             packet.x = 320.0f;
             packet.y = (f32)(0xC6 + i * 0x28);
@@ -3480,7 +3498,7 @@ void fn_10_DAF8(void) {
 
     for (i = 0; i < 2; i++) {
         pkt = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
-        pkt.image = 0xA12D;
+        pkt.image = SEL_ICON(0xA12D);
         pkt.flags = 10;
         pkt.x = 320.0f;
         pkt.y = 218 + i * 40;
@@ -3490,7 +3508,7 @@ void fn_10_DAF8(void) {
         fn_1_4F734(&pkt);
 
         pkt = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
-        pkt.image = 0xA12D;
+        pkt.image = SEL_ICON(0xA12D);
         pkt.flags = 10;
         pkt.x = 323.0f;
         pkt.y = 221 + i * 40;
@@ -3504,7 +3522,7 @@ void fn_10_DAF8(void) {
         fn_1_4F734(&pkt);
 
         pkt = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
-        pkt.image = 0xA12E;
+        pkt.image = SEL_ICON(0xA12E);
         pkt.flags = 10;
         pkt.x = 320.0f;
         pkt.y = 218 + i * 40;
@@ -3520,7 +3538,7 @@ void fn_10_DAF8(void) {
         if (i == ((SelDrawState *)&lbl_1_bss_8B3A0)->unk_92) {
             f32 s;
             pkt = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
-            pkt.image = 0xA127;
+            pkt.image = SEL_ICON(0xA127);
             pkt.flags = 10;
             pkt.x = 320.0f;
             pkt.y = 218 + i * 40;
@@ -4084,8 +4102,12 @@ void fn_10_F57C(void) {
     } else {
         switch (mode) {
         case 0:
+#if VERSION == VERSION_JPN
+            fn_1_13ABA8(0x28000000);
+#else
             if (state->flags & 0x20) fn_1_13ABA8(SEL_PAL(0x08000000, 0x04000000));
             else fn_1_13ABA8(SEL_PAL(0x28000000, 0x24000000));
+#endif
             fn_10_14FDC( (SelCupState *)(void *)(&(*(fn_10_F57C_SelState *)&(*((s16 *)&lbl_1_bss_8B3A0)))));
             fn_10_10CA8();
             fn_1_1380F0((void *)fn_10_21C20(5, (s16)lbl_801A66B4));
@@ -4425,22 +4447,22 @@ void fn_10_107D4(void) {
  fn_10_139E4();
  if (fn_1_A5DC4()) {
  pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
- pkt.image = 0x9D11;
+ pkt.image = SEL_ICON(0x9D11);
  pkt.x = -106.0f;
  pkt.y = 318.0f;
  fn_1_508C4( &pkt, 106.0f, 5.0f);
  pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
- pkt.image = 0x9D11;
+ pkt.image = SEL_ICON(0x9D11);
  pkt.x = -106.0f;
  pkt.y = 333.0f;
  fn_1_508C4( &pkt, 106.0f, 5.0f);
  pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
- pkt.image = 0x9D11;
+ pkt.image = SEL_ICON(0x9D11);
  pkt.x = 640.0f;
  pkt.y = 318.0f;
  fn_1_508C4( &pkt, 106.0f, 5.0f);
  pkt = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
- pkt.image = 0x9D11;
+ pkt.image = SEL_ICON(0x9D11);
  pkt.x = 640.0f;
  pkt.y = 333.0f;
  fn_1_508C4( &pkt, 106.0f, 5.0f);
@@ -4468,7 +4490,7 @@ void fn_10_107D4(void) {
  pkt.z = v14;
  fn_1_4F734(&pkt);
  pkt = *font;
- pkt.image = 0x9D0F;
+ pkt.image = SEL_ICON(0x9D0F);
  pkt.y = v10;
  pkt.x = (f32)v13;
  pkt.z = v15;
@@ -5453,7 +5475,7 @@ s32 fn_10_13128(fn_10_13128_SelVec *arg0, f32 arg1) {
 void fn_10_139E4(void) {
     FontDrawPacket packet;
     s32 i;
-    u16 id = 0x9D0B;
+    u16 id = SEL_ICON(0x9D0B);
     for (i = 0; i < 4; i++) {
         fn_1_51564( (u16)(0), (u16)(0), (u16)(24), (u16)(20), (u16)(2), (u16)(2));
         packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
@@ -5480,7 +5502,7 @@ void fn_10_13B24(s16 arg0, u8 arg1, s32 arg2) {
     x = (u32)arg1 * 150;
     id = lbl_1_bss_8B3A0.unk_C[(s16)arg0].unk_2;
     packet = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
-    packet.image = 0x9D10;
+    packet.image = SEL_ICON(0x9D10);
     packet.x = (f32)((s32)x + 0x12);
     packet.y = 337.0f;
     packet.z = 80.0f;
@@ -5573,13 +5595,13 @@ typedef struct SelIconLayout {
     u8 index;
 } SelIconLayout;
 static SelIconLayout sel_icon_layout[7] = {
-    {0x1A0, 0x84, 0xA125, 0xA126, 1},
-    {0xE0, 0x84, 0xA117, 0xA118, 0},
-    {0x80, 0xEE, 0xA123, 0xA124, 2},
-    {0x200, 0xEE, 0xA11B, 0xA11C, 4},
-    {0x140, 0xEE, 0xA121, 0xA122, 3},
-    {0xE0, 0x158, 0xA115, 0xA116, 5},
-    {0x1A0, 0x158, 0xA119, 0xA11A, 6},
+    {0x1A0, 0x84, SEL_ICON(0xA125), SEL_ICON(0xA126), 1},
+    {0xE0, 0x84, SEL_ICON(0xA117), SEL_ICON(0xA118), 0},
+    {0x80, 0xEE, SEL_ICON(0xA123), SEL_ICON(0xA124), 2},
+    {0x200, 0xEE, SEL_ICON(0xA11B), SEL_ICON(0xA11C), 4},
+    {0x140, 0xEE, SEL_ICON(0xA121), SEL_ICON(0xA122), 3},
+    {0xE0, 0x158, SEL_ICON(0xA115), SEL_ICON(0xA116), 5},
+    {0x1A0, 0x158, SEL_ICON(0xA119), SEL_ICON(0xA11A), 6},
 };
 /* WARNING: compiler-diff device, not original code (carried from main: .fzgxpool primer filler).
  * Pool 0x4A0..0x4A4: constants of a function the linker stripped. No retail code reads them. fn_10_13ECC later reads 44.0 from here. */
@@ -5639,15 +5661,15 @@ void fn_10_13ECC(void) {
     s32 v28;
     s32 v76;
     struct fn_10_13ECC_Copy144 loc_C4 = {{
-        0x00010000, 0x0000A117, 0x0000A118, 0x00000000,
-        0x00000000, 0x0000A125, 0x0000A126, 0x00010000,
-        0x00020000, 0x0000A123, 0x0000A124, 0x00020000,
-        0x00030000, 0x0000A11B, 0x0000A11C, 0x00040000,
-        0x00040000, 0x0000A121, 0x0000A122, 0x00030000,
-        0x00070000, 0x0000A11F, 0x0000A120, 0x00070000,
-        0x00050000, 0x0000A115, 0x0000A116, 0x00050000,
-        0x00060000, 0x0000A119, 0x0000A11A, 0x00060000,
-        0x00080000, 0x0000A11D, 0x0000A11E, 0x00040000
+        0x00010000, SEL_ICON(0xA117), SEL_ICON(0xA118), 0x00000000,
+        0x00000000, SEL_ICON(0xA125), SEL_ICON(0xA126), 0x00010000,
+        0x00020000, SEL_ICON(0xA123), SEL_ICON(0xA124), 0x00020000,
+        0x00030000, SEL_ICON(0xA11B), SEL_ICON(0xA11C), 0x00040000,
+        0x00040000, SEL_ICON(0xA121), SEL_ICON(0xA122), 0x00030000,
+        0x00070000, SEL_ICON(0xA11F), SEL_ICON(0xA120), 0x00070000,
+        0x00050000, SEL_ICON(0xA115), SEL_ICON(0xA116), 0x00050000,
+        0x00060000, SEL_ICON(0xA119), SEL_ICON(0xA11A), 0x00060000,
+        0x00080000, SEL_ICON(0xA11D), SEL_ICON(0xA11E), 0x00040000
     }};
     static const GXColor shadow_color = {0, 0, 0, 0};
     static const GXColor text_color = {0, 0xF0, 0xF0, 0xFF};
@@ -5894,7 +5916,7 @@ void fn_10_14C84(s32 x, s32 y, s32 w, s32 h, f32 alpha) {
     packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
     left = x - w;
     top = y - h;
-    packet.image = 0xA12B;
+    packet.image = SEL_ICON(0xA12B);
     packet.alpha = alpha;
     packet.z = 0.1f;
     packet.x = left;
@@ -5917,7 +5939,7 @@ void fn_10_14C84(s32 x, s32 y, s32 w, s32 h, f32 alpha) {
     fn_1_4F734(&packet);
 
     packet = (*(FontDrawPacket *)&lbl_1_rodata_26F8);
-    fn_10_14C84_init(&packet, 10, 0xA12C);
+    fn_10_14C84_init(&packet, 10, SEL_ICON(0xA12C));
     packet.alpha = alpha;
     packet.z = 0.6f;
     packet.x = left;
@@ -6163,11 +6185,11 @@ void fn_10_14FDC(SelCupState *state) {
     fn_1_4F734(&packet);
 
     packet = (*(const FontDrawPacket *)&lbl_1_rodata_26F8);
-    packet.image = 0xA111;
+    packet.image = SEL_ICON_MOVED(0xA111, 0xA130);
     packet.x = 320.0f;
     packet.y = 240.0f;
     packet.z = 95.0f;
-    w = fn_1_48690(0xA111);
+    w = fn_1_48690(SEL_ICON_MOVED(0xA111, 0xA130));
     w = 640.0f / w;
     packet.scale_x *= w;
     h = fn_1_486C4(packet.image);
@@ -6269,7 +6291,7 @@ void fn_10_15B20(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *input, u32 arg1) {
     fn_1_51564(0, 0, 72, 72, 7, 2);
     fn_1_5158C(&loc_14, loc_14.image, (s16)(((s32)v19 - 1) % 7), (s16)(((s32)v19 - 1) / 7));
     } else {
-    loc_14.image = (0x10000 - 24272);
+    loc_14.image = SEL_ICON(0x10000 - 24272);
     }
     loc_14.x = (f32)(s32)v11;
     loc_14.y = (366.0f);
@@ -6290,7 +6312,7 @@ void fn_10_15B20(struct Sig_fn_10_18A50_fn_10_18A50_Arg0 *input, u32 arg1) {
     }
     fn_1_4F734(&loc_14);
     loc_14 = *(const FontDrawPacket *)&lbl_1_rodata_26F8;
-    loc_14.image = 0xA12F;
+    loc_14.image = SEL_ICON(0xA12F);
     loc_14.y = (366.0f);
     loc_14.x = (f32)(s32)v11;
     loc_14.z = (4e+01f);
@@ -7577,7 +7599,7 @@ static void sel_draw_wide_bar(u8 player, f32 t, s16 x, f32 y) {
     lbl_10_bss_55AE4[player].w = fn_1_521B8(144);
     lbl_10_bss_55AE4[player].h = 116.0f * scale;
     packet = *(FontDrawPacket *)&lbl_1_rodata_26F8;
-    packet.image = 0x9D0D;
+    packet.image = SEL_ICON(0x9D0D);
     packet.x = (f32)x - slide;
     packet.y = y;
     packet.z = 5.0f;
@@ -7586,7 +7608,7 @@ static void sel_draw_wide_bar(u8 player, f32 t, s16 x, f32 y) {
     packet.unk_54 = (f32)player;
     fn_1_4F734(&packet);
     packet = *(FontDrawPacket *)&lbl_1_rodata_26F8;
-    packet.image = 0x9D0E;
+    packet.image = SEL_ICON(0x9D0E);
     packet.x = (f32)(x + 144) + slide;
     packet.y = y;
     packet.z = 5.0f;
@@ -9935,7 +9957,7 @@ void fn_10_21978(void) {
 
 /* fzgx:begin fn_10_21C20 */
 u32 fn_10_21C20(s16 row, s16 column) {
-    return ((u32 (*)[6])(*(u8 (*)[816])&lbl_10_data_1E80))[row][column];
+    return ((u32 (*)[6])(*(u8 (*)[sizeof(lbl_10_data_1E80)])&lbl_10_data_1E80))[row][column];
 }
 /* fzgx:end fn_10_21C20 */
 
@@ -10105,7 +10127,9 @@ void fn_10_2228C(void) {
 
 /* fzgx:begin fn_10_22330 */
 void fn_10_22330(s32 show) {
+#if VERSION != VERSION_JPN
     char buf[256];
+#endif
     s16 slot;
     s16 page;
     f32 time;
@@ -10116,10 +10140,18 @@ void fn_10_22330(s32 show) {
     fn_1_14108C(slot, 0x44, 0x39);
 
     if (show != 0) {
+#if VERSION == VERSION_JPN
+        char *names[2] = {"\x83}\x83V\x83\x93\x81@\x81@", "\x83p\x83" "C\x83\x8D\x83" "b\x83g"};
+        char buf[256] = "                   ";
+#endif
         time = (f32)lbl_801A66C0;
         if (time > 45.0f) {
+#if VERSION == VERSION_JPN
+            sprintf(buf, "\x83\xB2 \x83N\x83\x8A\x83" "A \x83\xB4 \x83\\\x81[\x83g \x83\xA4 %s", lbl_1_bss_8E52C ? names[0] : names[1]);
+#else
             sprintf(buf, lbl_10_data_1E80[33][(s16)lbl_801A66B4],
                     lbl_1_bss_8E52C ? lbl_10_data_1E80[31][(s16)lbl_801A66B4] : lbl_10_data_1E80[32][(s16)lbl_801A66B4]);
+#endif
         }
         if (time > 40.0f) {
             fn_1_49410();
@@ -10348,8 +10380,13 @@ void fn_10_22998(u32 * arg0) {
     fn_1_495B0(0x80000000);
     v8 = (0.5f);
     fn_1_4955C(v8, v8);
+#if VERSION == VERSION_JPN
+    if (lbl_801A66B4 == 5) fn_1_4AE0C("\x82\xB1\x82\xEA\x82\xCD\x83" "C\x83\x93\x83^\x81[\x83l\x83" "b\x83g\x83\x89\x83\x93\x83L\x83\x93\x83O\x97p\x83p\x83X\x83\x8F\x81[\x83h\x82\xC5\x82\xB7");
+    else fn_1_4AE0C("Enter your password at the F-ZERO official website\n(/bcffff00/http://f-zero.jp/bcff8000/) to join the Internet Ranking! ");
+#else
     v9 = lbl_10_data_1E80[27][(s16)lbl_801A66B4];
     fn_1_4AE0C((const char *)v9);
+#endif
     fn_1_53B14( (s32)((void *)0), (3.2e+02f), (426.0f), (504.0f), (32.0f), (0.101f));
     fn_1_49410();
     fn_1_495FC();
@@ -10395,24 +10432,38 @@ void fn_10_22998(u32 * arg0) {
         }
         break;
     }
+#if VERSION != VERSION_JPN
     fn_1_49590((0.5f));
+#endif
     if (arg0 == 0) {
+#if VERSION == VERSION_JPN
+        fn_1_4AE0C("\x83" "f\x81[\x83^\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1\x81" "B");
+#else
         v13 = lbl_10_data_1E80[28][(s16)lbl_801A66B4];
         fn_1_4CE48((5.2e+02f), (Obj_1_bss_4B9CC *)v13);
+#endif
         return;
     }
     if ((v10 == 0 && v1 < 20000U) ||
         (v10 == 1 && v1 < 80000U) ||
         (v10 == 2 && v1 < 140000U)) {
+#if VERSION == VERSION_JPN
+        fn_1_4AE0C("\x95s\x90\xB3\x82\xC8\x83" "f\x81[\x83^\x82\xC5\x82\xB7\x81" "B");
+#else
         v14 = lbl_10_data_1E80[29][(s16)lbl_801A66B4];
         fn_1_4CE48((5.2e+02f), (Obj_1_bss_4B9CC *)v14);
+#endif
         return;
     }
     if ((v10 == 0 && v1 > 282143U) ||
         (v10 == 1 && v1 > 342143U) ||
         (v10 == 2 && v1 > 402143U)) {
+#if VERSION == VERSION_JPN
+        fn_1_4AE0C("\x8BK\x92\xE8\x83^\x83" "C\x83\x80\x82\xC9\x92" "B\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81" "B");
+#else
         v15 = lbl_10_data_1E80[30][(s16)lbl_801A66B4];
         fn_1_4CE48((5.2e+02f), (Obj_1_bss_4B9CC *)v15);
+#endif
         return;
     }
     {

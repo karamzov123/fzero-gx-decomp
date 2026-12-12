@@ -17103,7 +17103,7 @@
       "fn_10_2324C"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
@@ -17114,12 +17114,23 @@
         ".text": [
           "fn_10_21E30"
         ]
+      },
+      "GFZJ01": {
+        ".text": [
+          "fn_10_F57C",
+          "fn_10_22330",
+          "fn_10_22998"
+        ]
       }
     },
     "split_next_for": {
       "GFZP01": {
         ".data": "lbl_10_data_68E0",
         ".bss": "0x55CE0"
+      },
+      "GFZJ01": {
+        ".data": "lbl_10_data_68E0",
+        ".rodata": "lbl_10_rodata_1548"
       }
     }
   },
