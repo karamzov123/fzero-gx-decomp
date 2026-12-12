@@ -1117,19 +1117,6 @@ typedef struct {
     u32 unk_8;
 } fn_10_6518_Bss9C;
 
-/* fn_10_7130 */
-typedef struct {
-    u8 pad[0xe];
-    s16 value;
-} fn_10_7130_SelEntry;
-
-/* fn_10_7130 */
-typedef struct {
-    s16 state;
-    u8 pad[0x92];
-    u32 flags_94;
-} fn_10_7130_SelGlobals;
-
 /* fn_10_73AC */
 struct S8B3A0 {
     u8 pad0[0x94];
@@ -5469,29 +5456,24 @@ void fn_10_6518(void) {
 
 
 void fn_10_7130(void) {
-    struct { fn_10_7130_SelEntry *value; } entry;
     s16 value;
-    s32 offset;
     s32 off;
     u32 flags;
     s16 i;
 
     fn_10_C594();
     fn_10_C084((fn_10_C084_SelState *)&lbl_1_bss_8B3A0.unk_0);
-    i = 0;
-    entry.value = (fn_10_7130_SelEntry *)&lbl_1_bss_8B3A0.unk_0;
-    offset = 0;
-    while (i < 4) {
-        value = entry.value->value;
+    for (i = 0; i < 4; i++) {
+        value = lbl_1_bss_8B3A0.players[i].car;
         if (value < 0 || value > 0x28) {
-            u8 *p = fn_1_36AD0() + offset;
+            u8 *p = fn_1_36AD0() + i * 0x81c0;
             flags = *(u32 *)p;
             if ((flags & 0x80000000) == 0)
-                goto skip; /* skip this entry: shared loop tail advances to the next one */
+                continue;
             if (lbl_1_bss_96A == 0x10)
                 *(u32 *)p = flags & 0x3fffffff;
             if ((*(u32 *)p & 0x40000000) != 0)
-                goto skip; /* skip this entry: shared loop tail advances to the next one */
+                continue;
             value = ((p)[0x81a0]);
         }
         off = value * 0x440;
@@ -5508,10 +5490,6 @@ void fn_10_7130(void) {
             *(s16 *)((u8 *)((u32)lbl_10_bss_49380) + off + 0x3b8) =
                 lbl_10_data_45A;
         }
-skip:
-        offset += 0x81c0;
-        i++;
-        entry.value = (fn_10_7130_SelEntry *)((u8 *)entry.value + 0x20);
     }
     fn_1_12B3F8((*(u8 (*)[0x14])&lbl_10_bss_51B14),
                 lbl_10_bss_49384,
@@ -5522,11 +5500,11 @@ skip:
     {
         fn_1_12C6BC(((u32 *)(*(u8 (*)[0x14])&lbl_10_bss_51B14))[4]);
     }
-    if ((((fn_10_7130_SelGlobals *)&lbl_1_bss_8B3A0.unk_0)->flags_94 & 0x40000000) != 0) {
+    if ((lbl_1_bss_8B3A0.unk_94 & 0x40000000) != 0) {
         fn_1_13F8C4();
         fn_1_13F9F0();
     } else {
-        value = ((fn_10_7130_SelGlobals *)&lbl_1_bss_8B3A0.unk_0)->state;
+        value = lbl_1_bss_8B3A0.unk_0;
         if ((u16)(value - 2) <= 1 || value == 0) {
             fn_1_FDFF4();
             fn_1_13F9F0();
