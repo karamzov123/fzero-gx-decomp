@@ -89,20 +89,7 @@ static const char sGcCiSizeNullName[44] = "E0092901:fname is null.(gcCiGetFileSi
 static const char sGcCiSizeOpenFailed[48] = "E0040201:can't open a file.(gcCiGetFileSize)";
 static const char sGcCiSizeCloseFailed[48] = "E0040202:can't close a file.(gcCiGetFileSize)";
 
-/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) orders .bss
- * (GC/1.3.2 lays out .bss by TU-wide first reference). Without it 3 .bss objects move and 38 .text words differ.
- * Honest form: the code that first referenced them, which this TU does not have.
- */
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s; // fzgx-allow: S2 BSS primer ordering
-    s = *(u8 *)&lbl_801878B8;
-    s = *(u8 *)&lbl_801878C4;
-    s = *(u8 *)&lbl_801878C8;
-    s = *(u8 *)&lbl_801878CC;
-    s = (u8)sGcCiStartupWord;
-}
-#pragma section code_type ".text"
+
 
 static inline void gcci_call_error(const char *message, void *handle) {
     if (lbl_801878C8 != 0) {
@@ -263,6 +250,15 @@ static inline GcCiObject *gcci_find_unused_handle(void) {
     return handle;
 }
 
+
+/* gcCiInit as in CRI's gcci.c (MK Deception decomp, CC0), where it precedes gcci_rd_cbfn. Nothing in this build
+ * calls it, so the link strips it; its stores are the first references to the debug record and the error callback
+ * pair, which gives .bss its retail order. */
+void gcCiInit(void) {
+    lbl_801878B8.transfer_status = 0;
+    lbl_801878C4 = 0;
+    lbl_801878C8 = 0;
+}
 
 void fn_800555C0(s32 result, DVDFileInfo *file_info) {
 }
