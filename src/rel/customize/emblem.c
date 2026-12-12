@@ -124,20 +124,56 @@ u8 fn_3_14600(void);
 /* help text: [row][language] */
 /* string table: [row][language] */
 static const char *lbl_3_data_345C[10][6] = {
+#if VERSION == VERSION_PAL
+    {"Move Cursor", "Cursor bewegen", "D\xE9placer le\ncurseur", "Mover el cursor", "Muovi cursore", "\x83J\x81[\x83\\\x83\x8B\x82\xCC\x88\xDA\x93\xAE"},
+#else
     {"Move Cursor", "", "", "", "", "\x83J\x81[\x83\\\x83\x8B\x82\xCC\x88\xDA\x93\xAE"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Help", "Hilfe", "Aide", "Ayuda", "Aiuto", "\x90\xE0\x96\xBE\x95\xB6\x82\xCC\x95\\\x8E\xA6"},
+#else
     {"Help", "", "", "", "", "\x90\xE0\x96\xBE\x95\xB6\x82\xCC\x95\\\x8E\xA6"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Move Cursor", "Cursor bewegen", "D\xE9placer le\ncurseur", "Mover el cursor", "Muovi cursore", "\x83J\x81[\x83\\\x83\x8B\x82\xCC\x88\xDA\x93\xAE"},
+#else
     {"Move Cursor", "", "", "", "", "\x83J\x81[\x83\\\x83\x8B\x82\xCC\x88\xDA\x93\xAE"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Change Pen Size", "Stiftgr\xF6\xDF" "e \xE4ndern", "Changer la taille\ndu crayon", "Cambiar grosor", "Modifica dimensioni\npenna", "\x83y\x83\x93\x83T\x83" "C\x83Y\x82\xCC\x95\xCF\x8DX"},
+#else
     {"Change Pen Size", "", "", "", "", "\x83y\x83\x93\x83T\x83" "C\x83Y\x82\xCC\x95\xCF\x8DX"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Display Grid", "Gitter anzeigen", "Afficher la grille", "Mostrar rejilla", "Mostra griglia", "\x83O\x83\x8A\x83" "b\x83h\x82\xCC\x95\\\x8E\xA6"},
+#else
     {"Display Grid", "", "", "", "", "\x83O\x83\x8A\x83" "b\x83h\x82\xCC\x95\\\x8E\xA6"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Syringe", "D\xFCse", "Pipette", "Cuentagotas", "Spruzza", "\x83X\x83|\x83" "C\x83g"},
+#else
     {"Syringe", "", "", "", "", "\x83X\x83|\x83" "C\x83g"},
-#if VERSION == VERSION_JPN
+#endif
+#if VERSION == VERSION_PAL
+    {"Select", "W\xE4hlen", "S\xE9lectionner", "Seleccionar", "Seleziona", "\x8C\x88\x92\xE8"},
+#elif VERSION == VERSION_JPN
     {"Choose", "", "", "", "", "\x8C\x88\x92\xE8"},
 #else
     {"Select", "", "", "", "", "\x8C\x88\x92\xE8"},
 #endif
+#if VERSION == VERSION_PAL
+    {"Back", "Zur\xFC" "ck", "Retour", "Volver", "Indietro", "\x82\xE0\x82\xC7\x82\xE9"},
+#else
     {"Back", "", "", "", "", "\x82\xE0\x82\xC7\x82\xE9"},
+#endif
+#if VERSION == VERSION_PAL
+    {"Change Color", "Farbe \xE4ndern", "Changer la couleur", "Cambiar color", "Cambia colore", "\x90" "F\x82\xCC\x95\xCF\x8DX"},
+#else
     {"Change Color", "", "", "", "", "\x90" "F\x82\xCC\x95\xCF\x8DX"},
-#if VERSION == VERSION_JPN
+#endif
+#if VERSION == VERSION_PAL
+    {"CONTROLS", "BELEGUNG", "COMMANDES", "CONTROLES", "COMANDI", "[EMBLEM EDITOR] MANUAL"},
+#elif VERSION == VERSION_JPN
     {"[EMBLEM EDITOR] MANUAL", "", "", "", "", "[EMBLEM EDITOR] MANUAL"},
 #else
     {"[EMBLEM EDITOR] HELP", "", "", "", "", "[EMBLEM EDITOR] MANUAL"},
@@ -347,21 +383,21 @@ void fn_3_137AC(void) {
     } else {
         if (fn_3_19C94() == 9) {
             if ((u8)fn_3_19CE0() == 0) {
-                fn_1_13ABA8(0x2A200000);
+                fn_1_13ABA8(VERSION_SELECT(0x2A200000, 0x25100000, 0x2A200000));
             } else {
-                fn_1_13ABA8(0x28200000);
+                fn_1_13ABA8(VERSION_SELECT(0x28200000, 0x24100000, 0x28200000));
             }
         } else if (fn_3_19C94() == 10) {
             if ((u8)fn_3_19CE0() == 0) {
-                fn_1_13ABA8(0x29200000);
+                fn_1_13ABA8(VERSION_SELECT(0x29200000, 0x24900000, 0x29200000));
             } else {
-                fn_1_13ABA8(0x28200000);
+                fn_1_13ABA8(VERSION_SELECT(0x28200000, 0x24100000, 0x28200000));
             }
         } else if (fn_3_19C94() == 16 || fn_3_19C94() == 15
                    || fn_3_19C94() == 12 || fn_3_19C94() == 17) {
-            fn_1_13ABA8(0x28000000);
+            fn_1_13ABA8(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
         } else {
-            fn_1_13ABA8(0x28200000);
+            fn_1_13ABA8(VERSION_SELECT(0x28200000, 0x24100000, 0x28200000));
         }
     }
 
@@ -438,7 +474,15 @@ void fn_3_139F0(void) {
         fn_1_495B0(0x80000000);
         if (lbl_801A66B4 != 5) {
             fn_1_49590(0.5f);
+#if VERSION == VERSION_PAL
+            if (i == 0 || i == 2) {
+                fn_1_4955C(0.55f, 0.55f);
+            } else {
+                fn_1_4955C(0.6f, 0.6f);
+            }
+#else
             fn_1_4955C(0.6f, 0.6f);
+#endif
             fn_1_496FC(49.0f, 0x91 + i * 99 + i * 3);
         } else {
             fn_1_496FC(49.0f, i * 100 + 0x93);
@@ -467,7 +511,11 @@ void fn_3_139F0(void) {
     fn_1_495C8(1);
     fn_1_4954C(7.0f);
     fn_1_496FC(320.0f, 110.0f);
+#if VERSION == VERSION_PAL
+    fn_1_4A0D8(lbl_3_data_345C[9][lbl_801A66B4]);
+#else
     fn_1_4AE0C("%s", lbl_3_data_345C[9][lbl_801A66B4]);
+#endif
 }
 
 u32 fn_3_13D98(const char *path, u32 *out) {

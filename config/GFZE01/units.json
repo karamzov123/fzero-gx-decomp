@@ -780,12 +780,23 @@
       "fn_3_146BC"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZP01", "GFZJ01"],
     "mw_version": null,
     "extra_cflags": [],
     "split_next_for": {
       "GFZJ01": {
         ".data": "lbl_3_data_35B0"
+      },
+      "GFZP01": {
+        ".data": "lbl_3_data_35B0",
+        ".rodata": "lbl_3_rodata_538"
+      }
+    },
+    "split_resize_for": {
+      "GFZP01": {
+        ".text": [
+          "fn_3_139F0"
+        ]
       }
     }
   },
