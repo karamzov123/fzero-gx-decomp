@@ -366,8 +366,9 @@ dol/os/heap.c:
 
 dol/perf/perf.c:
 	.text       start:0x8003D4E0 end:0x8003E9EC align:4
-	.data       start:0x8012B590 end:0x8012B658 align:8
+	.data       start:0x8012B548 end:0x8012B658 align:8
 	.bss        start:0x80178BF0 end:0x80178C18 align:4
+	.sdata      start:0x801A6580 end:0x801A6590 align:8
 	.sbss       start:0x801A6C30 end:0x801A6C60 align:4
 	.sdata2     start:0x801A71B8 end:0x801A71C8 align:8
 
@@ -1308,9 +1309,6 @@ dol/runtime/errno.c:
 dol/data/lbl_80123D00.c:
 	.data       start:0x80123D00 end:0x80123E10 align:32
 
-dol/data/lbl_8012B548.c:
-	.data       start:0x8012B548 end:0x8012B590 align:8
-
 
 
 
@@ -1368,9 +1366,6 @@ dol/data/lbl_801A64D0.c:
 
 dol/data/lbl_801A64E0.c:
 	.sdata      start:0x801A64E0 end:0x801A64F0 align:16
-
-dol/data/lbl_801A6580.c:
-	.sdata      start:0x801A6580 end:0x801A6590 align:8
 
 dol/thp/THPDec.c:
 	.text       start:0x80039C40 end:0x8003BE1C align:4

@@ -3,12 +3,10 @@
 #include "dol/data/lbl_801A64D0.h"
 #include "dol/data/lbl_801A64E0.h"
 #include "dol/data/lbl_801A64E8.h"
-#include "dol/data/lbl_801A6580.h"
 
 #include "dol/data/lbl_801A64D0.h"
 #include "dol/data/lbl_801A64E0.h"
 #include "dol/data/lbl_801A64E8.h"
-#include "dol/data/lbl_801A6580.h"
 
 
 extern void SPEC2_MakeStatus(void);
@@ -36,5 +34,4 @@ extern char lbl_8012AA08[];
 
 extern char lbl_8012AC00[];
 
-extern char lbl_8012B548[];
 
