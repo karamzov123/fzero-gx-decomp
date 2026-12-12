@@ -8649,7 +8649,6 @@
       "fn_1_550E0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
     "mw_version": "GC/2.5",
     "extra_cflags": []
   },
@@ -8702,7 +8701,6 @@
       "fn_1_56724"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
     "mw_version": "GC/2.5",
     "extra_cflags": []
   },
