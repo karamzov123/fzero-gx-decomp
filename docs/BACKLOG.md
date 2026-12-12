@@ -16,7 +16,7 @@ for every newly measured blocker.
 | main | `dol/data/lbl_801A6D30.c` | `.sbss`, read by `avframe.c`/`avsystem.c` but placed between `gxutil.c` and `gxcache.c`, neither of which uses it |
 | movie_module | `rel/movie_module/data/lbl_12_rodata_2E10.c` | CFT banner and float pool shared by `cftyp422_ppc.c` and `fn_12_3D624.c`; the paired-single units `fn_12_3CB74`/`fn_12_3D144` sit between them in `.text`, so one object needs those two as C |
 | main_rel | see `fzgx scope --list` | `rel_define` on direct neighbours applied where it passes (TU_COLLAPSE 2026-12-12); the rest need pool-order work, typed `.data` definitions or their neighbour TU collapsed first |
-| title | see `fzgx scope --list` | not yet surveyed |
+| title | see `fzgx scope --list` | `operation.c` collapsed (10 -> 4 data units); remaining 4 are `_prolog.c`/`title.c` `.bss` (`0x0..0x228`, `0x238..0x2A8`) and `.rodata` (`0x0..0x160`) |
 
 `main`'s fourth data unit, `dol/locale.c`, is a real TU whose functions are all data.
 
