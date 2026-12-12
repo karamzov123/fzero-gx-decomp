@@ -13724,9 +13724,16 @@
       "fn_1_15530C"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZP01"],
     "mw_version": null,
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_resize_for": {
+      "GFZP01": {
+        ".text": [
+          "fn_1_15530C"
+        ]
+      }
+    }
   },
   {
     "module": "main_rel",

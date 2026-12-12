@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 
 /* replay data loaded from or saved to the memory card, 0x4C bytes */
 typedef struct {
@@ -45,6 +46,9 @@ extern s16 lbl_1_bss_960;
 
 extern void *memset(void *dest, int value, u32 size);
 extern s32 atoi(u8 *text);
+#if VERSION == VERSION_PAL
+extern s32 fn_80008E30(u32); /* GFZP01: frame-rate conversion; the USA build has an empty stub */
+#endif
 extern void fn_80008BA8(void *dest, void *src, u32 size);
 extern f64 fn_80083E84(u8 *text);
 extern s32 fn_1_3F8C(void *name, void (*func)(void), s32 arg2, s32 arg3);
@@ -475,14 +479,22 @@ u8 *fn_1_15530C(u8 *text) {
         while ((*text >= '0' && *text <= '9') || *text == '.') {
             text++;
         }
+#if VERSION == VERSION_PAL
+        obj->unk_4 = (s16)fn_80008E30((s32)(60.0f * value));
+#else
         obj->unk_4 = (s16)(60.0f * value);
+#endif
         break;
     }
     case 't':
     {
         s32 value;
         text++;
+#if VERSION == VERSION_PAL
+        value = fn_80008E30(atoi(text));
+#else
         value = atoi(text);
+#endif
         while ((*text >= '0' && *text <= '9') || *text == '.') {
             text++;
         }
