@@ -1066,10 +1066,6 @@
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
-      "-sdata",
-      "8",
-      "-sdata2",
-      "8",
       "-use_lmw_stmw",
       "on"
     ],
@@ -1269,8 +1265,6 @@
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [
-      "-use_lmw_stmw",
-      "on",
       "-fp",
       "fmadd",
       "-fp_contract",
@@ -1295,8 +1289,6 @@
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [
-      "-use_lmw_stmw",
-      "on",
       "-fp",
       "fmadd",
       "-fp_contract",
@@ -1341,8 +1333,6 @@
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [
-      "-use_lmw_stmw",
-      "on",
       "-fp",
       "fmadd",
       "-fp_contract",
@@ -1363,10 +1353,6 @@
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
-      "-sdata",
-      "8",
-      "-sdata2",
-      "8",
       "-use_lmw_stmw",
       "on"
     ],
@@ -1417,9 +1403,7 @@
       "-sdata",
       "0",
       "-sdata2",
-      "0",
-      "-use_lmw_stmw",
-      "off"
+      "0"
     ],
     "collapsed": true
   },
@@ -1492,8 +1476,6 @@
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [
-      "-use_lmw_stmw",
-      "on",
       "-fp",
       "fmadd",
       "-fp_contract",
@@ -1570,14 +1552,7 @@
     "status": "matching",
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-sdata",
-      "8",
-      "-sdata2",
-      "8",
-      "-use_lmw_stmw",
-      "on"
-    ],
+    "extra_cflags": [],
     "collapsed": true
   },
   {
@@ -1639,10 +1614,6 @@
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
-      "-sdata",
-      "8",
-      "-sdata2",
-      "8",
       "-use_lmw_stmw",
       "on"
     ],
@@ -4886,9 +4857,7 @@
       "-sdata",
       "0",
       "-sdata2",
-      "0",
-      "-use_lmw_stmw",
-      "on"
+      "0"
     ],
     "collapsed": true
   },
@@ -4927,14 +4896,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-sdata",
-      "0",
-      "-sdata2",
-      "0",
-      "-use_lmw_stmw",
-      "on"
-    ],
+    "extra_cflags": [],
     "collapsed": true
   },
   {
@@ -4946,14 +4908,8 @@
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
-      "-sdata",
-      "0",
-      "-sdata2",
-      "0",
       "-str",
-      "reuse,readonly",
-      "-use_lmw_stmw",
-      "on"
+      "reuse,readonly"
     ],
     "collapsed": true
   },
@@ -4970,11 +4926,7 @@
       "-sdata",
       "0",
       "-sdata2",
-      "0",
-      "-str",
-      "reuse,readonly",
-      "-use_lmw_stmw",
-      "on"
+      "0"
     ],
     "collapsed": true
   },
@@ -4986,14 +4938,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-sdata",
-      "8",
-      "-sdata2",
-      "8",
-      "-use_lmw_stmw",
-      "on"
-    ],
+    "extra_cflags": [],
     "collapsed": true
   },
   {
@@ -5022,10 +4967,7 @@
     "status": "matching",
     "matching_for": ["GFZE01", "GFZP01"],
     "mw_version": "GC/2.5",
-    "extra_cflags": [
-      "-use_lmw_stmw",
-      "on"
-    ],
+    "extra_cflags": [],
     "collapsed": true
   },
   {
@@ -5094,14 +5036,7 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-sdata",
-      "8",
-      "-sdata2",
-      "8",
-      "-use_lmw_stmw",
-      "on"
-    ],
+    "extra_cflags": [],
     "collapsed": true
   },
   {
@@ -5211,14 +5146,7 @@
     "status": "matching",
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [
-      "-sdata",
-      "0",
-      "-sdata2",
-      "0",
-      "-use_lmw_stmw",
-      "off"
-    ],
+    "extra_cflags": [],
     "collapsed": true
   },
   {
@@ -5292,8 +5220,6 @@
     "matching_for": ["GFZE01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [
-      "-use_lmw_stmw",
-      "on",
       "-fp",
       "fmadd",
       "-fp_contract",
@@ -5788,8 +5714,6 @@
     "data": true,
     "mw_version": "GC/2.6",
     "extra_cflags": [
-      "-use_lmw_stmw",
-      "on",
       "-str",
       "reuse,pool,readonly"
     ]
@@ -6345,9 +6269,7 @@
     "mw_version": "GC/2.6",
     "extra_cflags": [
       "-use_lmw_stmw",
-      "on",
-      "-str",
-      "reuse,pool,readonly"
+      "on"
     ],
     "collapsed": true
   },
