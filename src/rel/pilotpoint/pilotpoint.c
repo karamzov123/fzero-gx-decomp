@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "game/pad.h"
@@ -5043,7 +5044,11 @@ void fn_14_CC70(s32 frame) {
             t = 0.5 - PPC_FABS(t - 0.5f);
             t *= 2.0f;
             pkt = lbl_1_rodata_26F8;
+#if VERSION == VERSION_JPN
+            pkt.image = 0x944C;
+#else
             pkt.image = 0x944D;
+#endif
             pkt.x = 320.0f;
             pkt.y = 264.0f;
             pkt.flags = 10;

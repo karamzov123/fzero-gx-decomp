@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 
 typedef struct {
     u32 unk_0;
@@ -79,7 +80,11 @@ void fn_4_AC58(void) {
     if ((u8)fn_1_B7C00() || (s32)lbl_4_bss_5630.unk_22 == 2) {
         fn_1_13ABA8(0);
     } else {
+#if VERSION == VERSION_PAL
+        fn_1_13ABA8(0x24000000);
+#else
         fn_1_13ABA8(0x28000000);
+#endif
     }
     if (lbl_4_data_2F18 >= 0) {
         lbl_4_data_2F0C[lbl_4_data_2F18]();
