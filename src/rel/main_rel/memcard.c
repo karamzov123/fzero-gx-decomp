@@ -3432,7 +3432,8 @@ static u8 lbl_1_bss_718B8;
 static u8 lbl_1_bss_718B9;
 static s32 lbl_1_bss_718BC;
 Obj_1_bss_718C0 lbl_1_bss_718C0;
-GhostRegs lbl_1_bss_718E0;
+/* 32-byte aligned like lbl_1_bss_77380: the card transfer buffer at +0x55C2 is handed to CARD */
+GhostRegs lbl_1_bss_718E0 __attribute__((aligned(32)));
 static s32 lbl_1_bss_772C0[2];
 static u8 lbl_1_bss_772C8[0x40];
 static u8 lbl_1_bss_77308;
@@ -3453,7 +3454,7 @@ static u32 lbl_1_bss_7733C[2];
 static s32 lbl_1_bss_77344[2][6];
 /* 32-byte aligned (retail leaves 12 bytes after lbl_1_bss_77344): CARD transfers need 32-byte aligned buffers */
 McFile lbl_1_bss_77380[2][128] __attribute__((aligned(32)));
-static void * lbl_1_bss_7A380[2];
+static void *lbl_1_bss_7A380;
 static u64 lbl_1_bss_7A388[2];
 static u8 lbl_1_bss_7A398;
 static McFileKey lbl_1_bss_7A39C[2][127];
@@ -12186,7 +12187,7 @@ static inline void fn_1_B9DE8_unmount(void *data, s32 chan) {
 void fn_1_B9DE8(MemcardArg_B9DE8 *arg0) {
     void *data = &lbl_1_data_35AC8;
     s32 *lang = &lbl_801A66B4;
-    void **flag = lbl_1_bss_7A380;
+    void **flag = &lbl_1_bss_7A380;
     u64 *serial;
     fn_80008BEC((void *)arg0, 0, 0x48);
     arg0->unk_22 = 3;
@@ -12831,9 +12832,9 @@ void fn_1_BB974(void *unused) {
 // Completes the pending memory-card operation and resets the card state when needed.
 
 void fn_1_BC29C(void) {
-    if (lbl_1_bss_7A380[0] != 0) {
-        fn_1_46B4(lbl_801A6410, lbl_1_bss_7A380[0], "memcard.c", MC_LINE(0x2ad4));
-        lbl_1_bss_7A380[0] = 0;
+    if (lbl_1_bss_7A380 != 0) {
+        fn_1_46B4(lbl_801A6410, lbl_1_bss_7A380, "memcard.c", MC_LINE(0x2ad4));
+        lbl_1_bss_7A380 = 0;
     }
     if (lbl_1_bss_960 != 2) {
         fn_1_1596DC(2);
@@ -14442,12 +14443,12 @@ void fn_1_C062C(SaveReq *req, Slot_C062C *first, Slot_C062C *second) {
     size = (req->unk_C + 0x405F) & ~0x1FFF;
     if (size >= 0x6000) {
         small = 0;
-        lbl_1_bss_7A380[0] = ((void *)fn_1_4630((void *)lbl_801A6410, size, (void *)((const char *)"memcard.c"), MC_LINE(0x316F)));
+        lbl_1_bss_7A380 = ((void *)fn_1_4630((void *)lbl_801A6410, size, (void *)((const char *)"memcard.c"), MC_LINE(0x316F)));
     } else {
         small = 1;
-        lbl_1_bss_7A380[0] = ((void *)fn_1_4630((void *)lbl_801A6410, 0x6000, (void *)((const char *)"memcard.c"), MC_LINE(0x3172)));
+        lbl_1_bss_7A380 = ((void *)fn_1_4630((void *)lbl_801A6410, 0x6000, (void *)((const char *)"memcard.c"), MC_LINE(0x3172)));
     }
-    buf = lbl_1_bss_7A380[0];
+    buf = lbl_1_bss_7A380;
     OSTicksToCalendarTime(OSGetTime(), (void *)&ct);
 
     switch (req->unk_10) {
@@ -14508,7 +14509,7 @@ void fn_1_C062C(SaveReq *req, Slot_C062C *first, Slot_C062C *second) {
     fn_80008BEC((void *)&info, 0, 0x24);
     info.kind = req->unk_10;
     info.size = size2;
-    info.buffer = lbl_1_bss_7A380[0];
+    info.buffer = lbl_1_bss_7A380;
     info.name = lbl_1_bss_7AB94;
     info.date = date;
     fn_1_AA6D8(0, req->unk_16, (void *)&info);
@@ -14577,7 +14578,7 @@ void fn_1_C0E00(SaveReq *req, Slot_C0E00 *first, Slot_C0E00 *second) {
     CalTime ct;
 
     size = second->unk_24 >= 0x6000 ? second->unk_24 : 0x6000;
-    lbl_1_bss_7A380[0] = buf = ((void *)fn_1_4630((void *)lbl_801A6410, size, (void *)((const char *)"memcard.c"), MC_LINE(0x320C)));
+    lbl_1_bss_7A380 = buf = ((void *)fn_1_4630((void *)lbl_801A6410, size, (void *)((const char *)"memcard.c"), MC_LINE(0x320C)));
     OSTicksToCalendarTime(OSGetTime(), (void *)&ct);
 
     if (second->unk_1 == 2) {
@@ -14632,7 +14633,7 @@ void fn_1_C0E00(SaveReq *req, Slot_C0E00 *first, Slot_C0E00 *second) {
     fn_80008BEC((void *)&info, 0, 0x24);
     info.kind = second->unk_1;
     info.size = size;
-    info.buffer = lbl_1_bss_7A380[0];
+    info.buffer = lbl_1_bss_7A380;
     info.name = name;
     info.date = date;
     fn_1_AA6D8(0, req->unk_16, (void *)&info);
@@ -14714,9 +14715,9 @@ void fn_1_C1394(McState *state) {
     state->unk_1C = -1;
     state->unk_22 = 3;
 
-    if (lbl_1_bss_7A380[0] != NULL) {
-        fn_1_46B4((u32)lbl_801A6410, (u32)lbl_1_bss_7A380[0], "memcard.c", MC_LINE(0x3291));
-        lbl_1_bss_7A380[0] = NULL;
+    if (lbl_1_bss_7A380 != NULL) {
+        fn_1_46B4((u32)lbl_801A6410, (u32)lbl_1_bss_7A380, "memcard.c", MC_LINE(0x3291));
+        lbl_1_bss_7A380 = NULL;
     }
 
     if ((s32)lbl_1_bss_718B8 == 0) {
