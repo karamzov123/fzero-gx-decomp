@@ -112,6 +112,7 @@ dol/adx/adx_stmc.c:
 dol/adx/adx_inis.c:
 	.text       start:0x80041164 end:0x80041410 align:4
 	.data       start:0x8012B6E8 end:0x8012B6F0 align:4
+	.bss        start:0x80178CA8 end:0x801798C0 align:8
 
 dol/trk/UDP_Stubs.c:
 	.text       start:0x8008D7B0 end:0x8008DDD0 align:4
@@ -223,6 +224,7 @@ dol/av/avload.c:
 
 dol/adx/adx_sjd.c:
 	.text       start:0x80041410 end:0x8004251C align:4
+	.rodata     start:0x80090018 end:0x80090060 align:8
 	.bss        start:0x801798C0 end:0x8017A280 align:4
 
 dol/fn_8004ED18.c:
@@ -432,6 +434,7 @@ dol/adx/adx_baif.c:
 dol/adx/adx_fini.c:
 	.text       start:0x8004F6B0 end:0x8004F7F8 align:4
 	.rodata     start:0x80091220 end:0x80091258 align:4
+	.bss        start:0x80186630 end:0x80186FA8 align:8
 
 dol/fn_800566F0.c:
 	.text       start:0x800566F0 end:0x80056730 align:4
@@ -980,7 +983,6 @@ dol/adx/adx_fcch.c:
 dol/adx/adx_fs.c:
 	.text       start:0x8004F818 end:0x8004FF68 align:4
 	.rodata     start:0x80091258 end:0x800912F0 align:4
-	.bss        start:0x80186640 end:0x80186FA8 align:8
 
 dol/os/OSThread.c:
 	.text       start:0x80010140 end:0x8001140C align:4
@@ -1200,6 +1202,7 @@ dol/__va_arg.c:
 dol/adx/rna_res.c:
 	.text       start:0x8005BE68 end:0x8005C298 align:4
 	.rodata     start:0x80092988 end:0x800929D8 align:4
+	.bss        start:0x80192BD0 end:0x80192D68 align:8
 
 dol/sasnd/sasnd_voice.c:
 	.text       start:0x8005C298 end:0x8006060C align:4
@@ -1256,7 +1259,10 @@ dol/data/lbl_80095EC0.c:
 	.data       start:0x80095EC0 end:0x80121EC0 align:32
 
 dol/data/lbl_8008FFE0.c:
-	.rodata     start:0x8008FFE0 end:0x8009009C align:32
+	.rodata     start:0x8008FFE0 end:0x80090018 align:32
+
+dol/data/lbl_80090060.c:
+	.rodata     start:0x80090060 end:0x8009009C align:32
 
 
 
@@ -1281,22 +1287,10 @@ dol/data/lbl_801A6D30.c:
 dol/runtime/errno.c:
 	.sbss       start:0x801A6DE0 end:0x801A6DE8 align:4
 
-dol/data/lbl_80178CA8.c:
-	.bss        start:0x80178CA8 end:0x80178CB8 align:8
-
-dol/data/lbl_80178CB8.c:
-	.bss        start:0x80178CB8 end:0x801798C0 align:8
-
-
-dol/data/lbl_80186630.c:
-	.bss        start:0x80186630 end:0x80186640 align:8
 
 
 
 
-
-dol/data/lbl_80192BD0.c:
-	.bss        start:0x80192BD0 end:0x80192D68 align:8
 
 
 dol/data/lbl_80123D00.c:

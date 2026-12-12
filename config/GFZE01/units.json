@@ -1920,6 +1920,8 @@
       "0",
       "-sdata2",
       "0",
+      "-inline",
+      "deferred",
       "-str",
       "reuse,readonly"
     ],
@@ -2110,7 +2112,9 @@
       "-use_lmw_stmw",
       "on",
       "-inline",
-      "on,noauto"
+      "on,noauto",
+      "-str",
+      "readonly"
     ],
     "collapsed": true
   },
@@ -2538,6 +2542,10 @@
     "mw_version": "GC/1.3.2",
     "collapsed": true,
     "extra_cflags": [
+      "-sdata",
+      "0",
+      "-sdata2",
+      "0",
       "-str",
       "reuse,readonly"
     ]
@@ -4073,9 +4081,18 @@
     "source": "dol/data/lbl_8008FFE0.c",
     "symbols": [
       "lbl_8008FFE0",
-      "lbl_80090010",
-      "lbl_80090018",
-      "lbl_80090038",
+      "lbl_80090010"
+    ],
+    "status": "matching",
+    "matching_for": ["GFZE01"],
+    "data": true,
+    "mw_version": null,
+    "extra_cflags": []
+  },
+  {
+    "module": "main",
+    "source": "dol/data/lbl_80090060.c",
+    "symbols": [
       "lbl_80090060",
       "lbl_80090068",
       "lbl_80090070",
@@ -4181,56 +4198,6 @@
       "lbl_80130C60",
       "lbl_80130DE0",
       "lbl_801319E0"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_80178CA8.c",
-    "symbols": [
-      "lbl_80178CA8"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_80178CB8.c",
-    "symbols": [
-      "lbl_80178CB8",
-      "lbl_80178CBC"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_80186630.c",
-    "symbols": [
-      "lbl_80186630"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main",
-    "source": "dol/data/lbl_80192BD0.c",
-    "symbols": [
-      "lbl_80192BD0",
-      "lbl_80192BE4"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
