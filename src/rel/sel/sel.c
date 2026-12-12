@@ -56,7 +56,11 @@ typedef struct {
     u8 unk_9F[4];
     u8 pad_A3[0x1];
     SelCourse *unk_A4;
-    u8 pad_A8[0x7C];
+    u8 pad_A8[0x8];
+    s16 unk_B0[4][2];
+    u8 unk_C0[0x10];
+    u8 unk_D0[0x10];
+    u8 pad_E0[0x44];
     u32 unk_124;
     u8 unk_128;
     u8 unk_129;
@@ -807,23 +811,6 @@ typedef struct {
     u32 unk14;
     u32 unk18;
 } Sig_fn_1_12C0EC_FnData;
-
-/* fn_10_4D78 */
-typedef struct Sig_fn_1_152840_Entry { s16 id; u8 pad[2]; u32 flags; } Sig_fn_1_152840_Entry;
-
-/* fn_10_4D78 */
-typedef struct { s16 key; u16 pad; u32 mask; } Sig_fn_1_152970_Fn152970Entry;
-
-/* fn_10_4D78 */
-struct fn_10_4D78_lbl_10_bss_0 { u8 pad[0x18]; s16 unk_18; s16 unk_1A; Sig_fn_1_152840_Entry unk_1C[1]; };
-
-/* fn_10_4D78 */
-struct fn_10_4D78_lbl_1_bss_8B3A0 {
-u8 pad_0[4]; s16 unk_4; u8 pad_6[8]; s16 unk_E;
-u8 pad_10[0x1E]; s16 unk_2E; u8 pad_30[0x1E]; s16 unk_4E;
-u8 pad_50[0x1E]; s16 unk_6E; u8 pad_70[0x24]; u32 unk_94;
-u8 pad_98[6]; u8 unk_9E;
-};
 
 /* fn_10_5230 */
 typedef struct {
@@ -4680,112 +4667,96 @@ u32 fn_10_4AE0(u32 arg0, u32 initial_count) {
 
 /* fzgx:begin fn_10_4D78 */
 void fn_10_4D78(void) {
-struct fn_10_4D78_lbl_10_bss_0 *p_lbl_10_bss_0;
-struct { struct fn_10_4D78_lbl_1_bss_8B3A0 *value; } main_storage;
-struct {u8 *value;} v4_storage;
-s32 v0;
-u8 *final_ptr;
-u8 *v5;
-u8 *v6;
-u8 *v18;
-s32 final_index;
-s16 *v13;
-s32 v7;
-s16 v16;
-s16 v8;
-s16 v11;
-s32 v15;
-u32 v17;
-s32 v19;
-struct {u8 *value;} v2_storage;
-struct {u8 *value;} v3_storage;
-p_lbl_10_bss_0 = (struct fn_10_4D78_lbl_10_bss_0 *)&(*((Obj_10_bss_0 *)&lbl_10_bss_0));
-main_storage.value = &(*((struct fn_10_4D78_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0));
-v0 = main_storage.value ->unk_9E;
-if (main_storage.value ->unk_94 & 0x30) {
-struct {s16 *value;} defaults;
-struct {u8 *value;} flags;
-defaults.value = &(*((s16 *)&lbl_10_data_554));
-flags.value = (u8 *)main_storage.value ;
-for(v8=0; v8<4; main_storage.value =(struct fn_10_4D78_lbl_1_bss_8B3A0 *)((u8 *)main_storage.value +32), defaults.value++, flags.value++, v8++) {
-s16 v1 = main_storage.value ->unk_E;
-if(v1 != -1 && (v1 > 40 || (s16)fn_1_152840(v1, (fn_10_4AE0_Sig_fn_1_152840_Entry *)(Sig_fn_1_152840_Entry *)(p_lbl_10_bss_0->unk_1C), *(s16 *)((u8 *)p_lbl_10_bss_0+26), *(s16 *)((u8 *)p_lbl_10_bss_0+24)) == 0)) {
-main_storage.value ->unk_E = *defaults.value;
-*(flags.value+159) = 50;
-fn_1_A5330(50,v8);
-}
-}
-} else {
-if(main_storage.value ->unk_4 == 0) {
-v13=&main_storage.value ->unk_E;
-v13[0]=-1;
-v13[16]=-1;
-v13[32]=-1;
-v13[48]=-1;
-v13[(s16)v0 * 16]=6;
-}
-v4_storage.value = (u8 *)&(*((struct fn_10_4D78_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0));
-v3_storage.value =v4_storage.value ;
-v2_storage.value =v4_storage.value ;
-for(v11=0;v11<4;v3_storage.value +=32,v2_storage.value ++,v11++) {
-if((s16)fn_1_152840(*(s16 *)(v3_storage.value +14), (fn_10_4AE0_Sig_fn_1_152840_Entry *)(Sig_fn_1_152840_Entry *)(p_lbl_10_bss_0->unk_1C), *(s16 *)((u8 *)p_lbl_10_bss_0+26), *(s16 *)((u8 *)p_lbl_10_bss_0+24))==0) {
-if((lbl_1_bss_966 == 20 || lbl_1_bss_966 == 16) && *(s16 *)(v3_storage.value +14)>=54 && *(s16 *)(v3_storage.value +14)<=57) continue;
-*(s16 *)(v3_storage.value +14)=-1;
-*(v2_storage.value +159)=50;
-fn_1_A5330(50,v11);
-} else fn_1_A5330(*(v2_storage.value +159),v11);
-}
-{ s32 selected = (s16)v0;
-v13=(s16 *)&(*((struct fn_10_4D78_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0));
-v13 += selected * 16;
-if(*(v13 += 7) == -1) {
-if(main_storage.value ->unk_94 & 0x40000000) *v13=(*(s16 (*)[4])&lbl_10_data_55C)[(s16)v0];
-else *v13=(&(*((s16 *)&lbl_10_data_554)))[(s16)v0];
-*((u8 *)&(*((struct fn_10_4D78_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0))+selected+159)=50;
-fn_1_A5330(50,(u8)v0);
-}
-}
-v3_storage.value =v4_storage.value ;
-v2_storage.value =v4_storage.value ;
-v15=1;
-for(v16=0;v16<4;v3_storage.value +=32,v2_storage.value ++,v16++) {
-if(v16 != (s16)v0 && *(s16 *)(v3_storage.value +14) != -1) {
-if(main_storage.value ->unk_4 <= (s16)v15) {
-*(s16 *)(v3_storage.value +14)=-1;
-*(v2_storage.value +159)=50;
-fn_1_A5330(50,v16);
-}
-v15++;
-}
-}
-v17=fn_10_4AE0(v0,0);
-for(v7=0;(s16)v7<4;v7++) {
-if((s16)v7 != (s16)v0) v17=fn_10_4AE0(v7,v17);
-}
-while((s16)v17 < main_storage.value ->unk_4) {
-for(v19=0;(s16)v19<4;v19++) {
-if(*(s16 *)(v4_storage.value +v19*32+14)==-1) {
-*(s16 *)((u8 *)&(*((struct fn_10_4D78_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0))+((s16)v19<<5)+14)=(&(*((s16 *)&lbl_10_data_554)))[(s16)v19];
-v17++;
-break;
-}
-}
-}
-if(main_storage.value ->unk_94 & 0x18000) {
-v5=(u8 *)&(*((struct fn_10_4D78_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0))+192;
-v6=(u8 *)&(*((struct fn_10_4D78_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0))+176;
-v18=(u8 *)&(*((struct fn_10_4D78_lbl_1_bss_8B3A0 *)&lbl_1_bss_8B3A0))+208;
-final_ptr=v4_storage.value ;
-for(final_index=0;(s16)final_index<4;v4_storage.value +=32,final_ptr+=4,final_index++) {
-s16 v21=*(s16 *)(v4_storage.value +14);
-if(v21 != -1) {
-fn_1_152970((s16 *)(final_ptr+176),(s16 *)(final_ptr+178),v21,(3u << 30), (SelCell *)((Sig_fn_1_152970_Fn152970Entry *)p_lbl_10_bss_0->unk_1C),*(s16 *)((u8 *)p_lbl_10_bss_0+26),*(s16 *)((u8 *)p_lbl_10_bss_0+24));
-fn_80008BEC(v5,0,16);
-fn_80008BA8(v18,v6,16);
-}
-}
-}
-}
+    s16 *slot;
+    s32 j;
+    s16 m;
+    s16 i;
+    s16 k;
+    s32 selected;
+    s16 count;
+    u32 filled;
+
+    selected = lbl_1_bss_8B3A0.unk_9E;
+    if (lbl_1_bss_8B3A0.unk_94 & 0x30) {
+        for (i = 0; i < 4; i++) {
+            s16 id = lbl_1_bss_8B3A0.players[i].car;
+            if (id != -1 && (id > 40 || (s16)fn_1_152840(id, (fn_10_4AE0_Sig_fn_1_152840_Entry *)lbl_10_bss_1C, lbl_10_bss_1A, lbl_10_bss_18) == 0)) {
+                lbl_1_bss_8B3A0.players[i].car = lbl_10_data_554[i];
+                lbl_1_bss_8B3A0.unk_9F[i] = 50;
+                fn_1_A5330(50, i);
+            }
+        }
+    } else {
+        if (lbl_1_bss_8B3A0.unk_4 == 0) {
+            slot = &lbl_1_bss_8B3A0.players[0].car;
+            slot[0] = -1;
+            slot[16] = -1;
+            slot[32] = -1;
+            slot[48] = -1;
+            slot[(s16)selected * 16] = 6;
+        }
+        for (k = 0; k < 4; k++) {
+            if ((s16)fn_1_152840(lbl_1_bss_8B3A0.players[k].car, (fn_10_4AE0_Sig_fn_1_152840_Entry *)lbl_10_bss_1C, lbl_10_bss_1A, lbl_10_bss_18) == 0) {
+                if ((lbl_1_bss_966 == 20 || lbl_1_bss_966 == 16) && lbl_1_bss_8B3A0.players[k].car >= 54 && lbl_1_bss_8B3A0.players[k].car <= 57) {
+                    continue;
+                }
+                lbl_1_bss_8B3A0.players[k].car = -1;
+                lbl_1_bss_8B3A0.unk_9F[k] = 50;
+                fn_1_A5330(50, k);
+            } else {
+                fn_1_A5330(lbl_1_bss_8B3A0.unk_9F[k], k);
+            }
+        }
+        {
+            s32 idx = (s16)selected;
+            slot = &lbl_1_bss_8B3A0.unk_0;
+            slot += idx * 16;
+            if (*(slot += 7) == -1) {
+                if (lbl_1_bss_8B3A0.unk_94 & 0x40000000) {
+                    *slot = lbl_10_data_55C[idx];
+                } else {
+                    *slot = lbl_10_data_554[idx];
+                }
+                lbl_1_bss_8B3A0.unk_9F[idx] = 50;
+                fn_1_A5330(50, (u8)selected);
+            }
+        }
+        count = 1;
+        for (m = 0; m < 4; m++) {
+            if (m != (s16)selected && lbl_1_bss_8B3A0.players[m].car != -1) {
+                if (lbl_1_bss_8B3A0.unk_4 <= count) {
+                    lbl_1_bss_8B3A0.players[m].car = -1;
+                    lbl_1_bss_8B3A0.unk_9F[m] = 50;
+                    fn_1_A5330(50, m);
+                }
+                count++;
+            }
+        }
+        filled = fn_10_4AE0(selected, 0);
+        for (j = 0; (s16)j < 4; j++) {
+            if ((s16)j != (s16)selected) {
+                filled = fn_10_4AE0(j, filled);
+            }
+        }
+        while ((s16)filled < lbl_1_bss_8B3A0.unk_4) {
+            for (j = 0; (s16)j < 4; j++) {
+                if (lbl_1_bss_8B3A0.players[j].car == -1) {
+                    lbl_1_bss_8B3A0.players[(s16)j].car = lbl_10_data_554[(s16)j];
+                    filled++;
+                    break;
+                }
+            }
+        }
+        if (lbl_1_bss_8B3A0.unk_94 & 0x18000) {
+            for (i = 0; i < 4; i++) {
+                if (lbl_1_bss_8B3A0.players[i].car != -1) {
+                    fn_1_152970(&lbl_1_bss_8B3A0.unk_B0[i][0], &lbl_1_bss_8B3A0.unk_B0[i][1], lbl_1_bss_8B3A0.players[i].car, (3u << 30), lbl_10_bss_1C[0], lbl_10_bss_1A, lbl_10_bss_18);
+                    fn_80008BEC(lbl_1_bss_8B3A0.unk_C0, 0, 16);
+                    fn_80008BA8(lbl_1_bss_8B3A0.unk_D0, lbl_1_bss_8B3A0.unk_B0, 16);
+                }
+            }
+        }
+    }
 }
 /* fzgx:end fn_10_4D78 */
 
