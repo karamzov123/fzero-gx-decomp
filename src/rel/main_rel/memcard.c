@@ -2950,7 +2950,7 @@ extern u32 fn_1_4AEC0(u32);
 extern f32 fn_1_4B068(const char *);
 extern void fn_1_4B16C(char *text);
 extern void fn_1_4CE48(Obj_1_bss_4B9CC *, f32);
-extern void fn_1_4CF3C(const char *, f32, ...);
+extern void fn_1_4CF3C(f32, const char *, ...);
 extern void fn_1_4D0A0(void);
 extern void fn_1_4D274(Color color, f32 arg1);
 extern void fn_1_4D2AC(void *, f32, f32);
@@ -12657,7 +12657,7 @@ void fn_1_BC310(McMenu *menu) {
         Color grey = {0x80, 0x80, 0x80, 0x00};
         fn_1_49514(grey);
     }
-    fn_1_4CF3C(MSG(37), 73.0f);
+    fn_1_4CF3C(73.0f, MSG(37));
     if (lbl_801A66B4 != 5) {
         fn_1_496FC(203.0f, 80.0f);
     } else {
@@ -12670,7 +12670,7 @@ void fn_1_BC310(McMenu *menu) {
         Color grey = {0x80, 0x80, 0x80, 0x00};
         fn_1_49514(grey);
     }
-    fn_1_4CF3C(MSG(38), 73.0f);
+    fn_1_4CF3C(73.0f, MSG(38));
     fn_1_495C8(0);
     fn_1_4955C(0.7f, 0.7f);
 
@@ -12697,7 +12697,7 @@ void fn_1_BC310(McMenu *menu) {
                 fn_1_49514(white);
             }
             if (lbl_1_bss_716C8[menu->card].unk_3C >= 0) {
-                fn_1_4CF3C(MSG(110), 300.0f, blocks, lbl_1_bss_716C8[menu->card].unk_3C);
+                fn_1_4CF3C(300.0f, MSG(110), blocks, lbl_1_bss_716C8[menu->card].unk_3C);
             }
         } else {
             fn_1_496FC(300.0f, 80.0f);
@@ -12706,7 +12706,7 @@ void fn_1_BC310(McMenu *menu) {
                 fn_1_49514(white);
             }
             if (lbl_1_bss_716C8[menu->card].unk_3C >= 0) {
-                fn_1_4CF3C(MSG(109), 300.0f, lbl_1_bss_716C8[menu->card].unk_3C);
+                fn_1_4CF3C(300.0f, MSG(109), lbl_1_bss_716C8[menu->card].unk_3C);
             }
         }
     }
@@ -12861,7 +12861,7 @@ void fn_1_BC310(McMenu *menu) {
                 fn_1_49514(pink);
             }
             fn_1_496FC(86.0f, ROW_Y(i));
-            fn_1_4CF3C(MSG(111), 100.0f);
+            fn_1_4CF3C(100.0f, MSG(111));
             {
                 Color white = {0xFF, 0xFF, 0xFF, 0xFF};
                 fn_1_49514(white);
@@ -12874,7 +12874,7 @@ void fn_1_BC310(McMenu *menu) {
                 fn_1_496FC(73.0f, ROW_Y(i) + 8.399999999999999);
                 fn_1_4955C(0.54f, 0.54f);
                 fn_1_4966C(-4.0f, 0.0f);
-                fn_1_4CF3C("%d", 16.0f, (file->size + 0x1FFF) >> 13);
+                fn_1_4CF3C(16.0f, "%d", (file->size + 0x1FFF) >> 13);
                 fn_1_4966C(-2.0f, 0.0f);
                 fn_1_495C8(0);
                 fn_1_4955C(0.7f, 0.7f);
@@ -12927,7 +12927,7 @@ void fn_1_BC310(McMenu *menu) {
                 Color tint = {0xFF, 0xFF, 0xA0, 0xFF};
                 fn_1_49514(tint);
             }
-            fn_1_4CF3C(MSG(83), 55.0f);
+            fn_1_4CF3C(55.0f, MSG(83));
             if (lbl_1_bss_960 == 2) {
                 ghost_a = file->info;
                 ghost_b = NULL;
@@ -12951,7 +12951,7 @@ void fn_1_BC310(McMenu *menu) {
                 fn_1_49514(tint);
             }
             fn_1_4955C(0.7f, 0.7f);
-            fn_1_4CF3C(MSG(82), 55.0f);
+            fn_1_4CF3C(55.0f, MSG(82));
             if (file->info != NULL) {
                 packet = lbl_1_rodata_26F8;
                 packet.x = 190.0f;
@@ -12967,7 +12967,7 @@ void fn_1_BC310(McMenu *menu) {
                 Color tint = {0xFF, 0xA0, 0xA0, 0xFF};
                 fn_1_49514(tint);
             }
-            fn_1_4CF3C(MSG(81), 55.0f);
+            fn_1_4CF3C(55.0f, MSG(81));
             key = &lbl_1_bss_7A39C[menu->card][index];
             fn_1_C00EC(key->unk_1, key->unk_2, 0xBE, ROW_Y(i) + 2, 0.55f);
             fn_1_BFBF4(key->unk_0, 0x152, ROW_Y(i) + 3, 0.8f, 0.08f);
@@ -13001,7 +13001,7 @@ void fn_1_BC310(McMenu *menu) {
             fn_1_496FC(73.0f, ROW_Y(i) + 8.399999999999999);
             fn_1_4955C(0.54f, 0.54f);
             fn_1_4966C(-4.0f, 0.0f);
-            fn_1_4CF3C("%d", 16.0f, (file->size + 0x1FFF) >> 13);
+            fn_1_4CF3C(16.0f, "%d", (file->size + 0x1FFF) >> 13);
             fn_1_4966C(-2.0f, 0.0f);
             fn_1_495C8(0);
             fn_1_4955C(0.7f, 0.7f);
@@ -13016,7 +13016,7 @@ void fn_1_BC310(McMenu *menu) {
         fn_1_496FC(460.0f, ROW_Y(i) + 2);
         fn_1_4955C(1.0f, 0.65f);
         if (file->type != 0) {
-            fn_1_4CF3C("%04d/%02d/%02d %02d:%02d", 130.0f, date.year, date.mon + 1, date.mday, date.hour,
+            fn_1_4CF3C(130.0f, "%04d/%02d/%02d %02d:%02d", date.year, date.mon + 1, date.mday, date.hour,
                        date.min);
         }
     }
@@ -13138,7 +13138,7 @@ void fn_1_BC310(McMenu *menu) {
                     } else if ((1 << i) & 4) {
                         fn_1_4AE0C("%s\n", MSG(92));
                     } else if ((1 << i) & 8) {
-                        fn_1_4CF3C("%s\n", 53.0f, MSG(93));
+                        fn_1_4CF3C(53.0f, "%s\n", MSG(93));
                     }
                     y += 18;
                 }
@@ -13804,17 +13804,9 @@ void fn_1_BFE20(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 
 
 /* per language: "Novice", "Standard", "Expert", "Master" */
 
-/* retail allocates the size of the second call apart from its table lookup: a temporary kept by
- * opt_propagation off */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
-
 void fn_1_C00EC(u8 a, u8 b, s32 x, s32 y, f32 scale) {
     static char *lbl_1_data_3CF9C[6][3] = {"VS BATTLE", "GRAND PRIX", "TIME ATTACK", "", "", "", "", "", "", "", "", "", "", "", "", "VS\203o\203g\203\213", "\203O\203\211\203\223\203v\203\212", "\203^\203C\203\200\203A\203^\203b\203N"};
     static char *lbl_1_data_3D040[6][4] = {"Novice", "Standard", "Expert", "Master", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "\203m\201[\203r\203X", "\203X\203^\203\223\203_\201[\203h", "\203G\203L\203X\203p\201[\203g", "\203}\203X\203^\201["};
-    f32 size;
-
     if (a <= 2 && b <= 3) {
         fn_1_496FC(x, y);
         {
@@ -13823,15 +13815,13 @@ void fn_1_C00EC(u8 a, u8 b, s32 x, s32 y, f32 scale) {
         }
         fn_1_4955C(scale, scale);
         if (a == 1) {
-            fn_1_4CF3C("%s(%s)", 117.0f, lbl_1_data_3CF9C[lbl_801A66B4][a], lbl_1_data_3D040[lbl_801A66B4][b]);
+            fn_1_4CF3C(117.0f, "%s(%s)", lbl_1_data_3CF9C[lbl_801A66B4][a], lbl_1_data_3D040[lbl_801A66B4][b]);
         } else {
-            size = 117.0f;
-            fn_1_4CF3C(lbl_1_data_3CF9C[lbl_801A66B4][a], size);
+            fn_1_4CF3C(117.0f, lbl_1_data_3CF9C[lbl_801A66B4][a]);
         }
     }
 }
 
-#pragma opt_propagation reset
 #undef lbl_1_rodata_26F8
 #undef CLAMP01
 #undef X
@@ -13852,10 +13842,10 @@ void fn_1_C023C(s32 a, s32 b, f32 value, s32 c, s32 d, s32 e, s32 f, s32 g, f32 
 
     if ((u8)c >= 0x29 && (u8)d != 0) {
         fn_1_14FEAC(e, f, g, local_b.w, lbl_801A66B4);
-        fn_1_4CF3C((void *)local_b.w, 100.0f);
+        fn_1_4CF3C(100.0f, (void *)local_b.w);
     } else {
         fn_1_7F49C(c, lbl_801A66B4, local_b.w);
-        fn_1_4CF3C((void *)local_b.w, 100.0f);
+        fn_1_4CF3C(100.0f, (void *)local_b.w);
     }
 }
 
@@ -13892,10 +13882,10 @@ void fn_1_C0374(s32 arg0, s32 arg1, f32 value, u32 arg2, u32 arg3, u32 arg4, u32
 
     if ((u8)arg2 >= 0x29 && (u8)arg3 != 0) {
         fn_1_14FEAC((u8)arg4, (u8)arg5, (u8)arg6, (void *)buffer, lbl_801A66B4);
-        fn_1_4CF3C((void *)buffer, 120.0f);
+        fn_1_4CF3C(120.0f, (void *)buffer);
     } else {
         fn_1_7F49C((u8)arg2, lbl_801A66B4, (void *)buffer);
-        fn_1_4CF3C((void *)buffer, 120.0f);
+        fn_1_4CF3C(120.0f, (void *)buffer);
     }
 }
 

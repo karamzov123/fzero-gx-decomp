@@ -392,7 +392,7 @@ void fn_1_4BD4C(u32 unused0, u32 unused1, u32 unused2);
 void fn_1_4C16C(void);
 void fn_1_4CDE4(f32 *x, f32 *y);
 void fn_1_4CE48(f32 limit, const char *text);
-void fn_1_4CF3C(const char *format, f32 x, ...);
+void fn_1_4CF3C(f32 x, const char *format, ...);
 void fn_1_4D0A0(void);
 void fn_1_4D0D4(FontColor color, f32 value);
 void fn_1_4D10C(FontColor *color, f32 p1, f32 p2);
@@ -2926,7 +2926,7 @@ void fn_1_4CE48(f32 limit, const char *text) {
     lbl_1_bss_4B9CC.scale_x = saved;
 }
 
-void fn_1_4CF3C(const char *format, f32 x, ...) {
+void fn_1_4CF3C(f32 x, const char *format, ...) {
     FontState *p_lbl_1_bss_4B9CC;
     char buffer[512];
     __va_list list;
