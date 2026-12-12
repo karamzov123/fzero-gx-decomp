@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ranking.h"
@@ -1308,6 +1309,9 @@ void fn_1_157200(RankingState_7200 *state) {
         request.value0c = 330;
         request.value10 = 0;
         request.value14 = 240;
+#if VERSION == VERSION_JPN
+        request.value16 = 90;
+#else
         if (state->value > 5.0f) {
             request.value16 = 90;
         } else if (state->value < -5.0f) {
@@ -1315,6 +1319,7 @@ void fn_1_157200(RankingState_7200 *state) {
         } else {
             request.value16 = 0;
         }
+#endif
 
         request.value18 = 40;
         request.value1a = 0;
