@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "dolphin/hw_regs.h"
 #include "dolphin/GXVert.h"
 
@@ -24,7 +25,8 @@ typedef struct DebugDraw {
     f32 proj_1;
     f32 proj_2;
     f32 proj_3;
-    u8 pad_14[0x1C];
+    /* Unknown retail object: the bytes up to the next object (memcard.c's first static) differ per region. */
+    u8 pad_14[VERSION_SELECT(0x1C, 0xC, 4)];
 } DebugDraw;
 
 extern u32 *lbl_801A6D00;

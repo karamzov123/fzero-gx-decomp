@@ -12522,9 +12522,17 @@
       "fn_1_AA538"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.5",
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_next_for": {
+      "GFZJ01": {
+        ".bss": "lbl_1_bss_716C0"
+      },
+      "GFZP01": {
+        ".bss": "lbl_1_bss_716C0"
+      }
+    }
   },
   {
     "module": "main_rel",
