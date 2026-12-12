@@ -5445,5 +5445,54 @@
     "regional_split": [
       "\t.text       start:0x0012AF50 end:0x0012B664 align:4"
     ]
+  },
+  {
+    "module": "main_rel",
+    "source": "rel/main_rel/sel_static/fn_1_12BB18.c",
+    "symbols": [
+      "fn_1_12BB18",
+      "fn_1_12BF7C",
+      "fn_1_12C000",
+      "fn_1_12C060",
+      "fn_1_12C0EC",
+      "fn_1_12C110",
+      "fn_1_12C47C",
+      "fn_1_12C524",
+      "fn_1_12C5E4",
+      "fn_1_12C6BC",
+      "fn_1_12C710",
+      "fn_1_12C7B8",
+      "fn_1_12C930",
+      "fn_1_12CB04",
+      "fn_1_12CCB0",
+      "fn_1_12CEA8",
+      "fn_1_12D254",
+      "fn_1_12D354",
+      "fn_1_12D404",
+      "fn_1_12DAEC",
+      "fn_1_12E0B8",
+      "fn_1_12E424",
+      "fn_1_12E468",
+      "fn_1_12ECA8",
+      "fn_1_12EF24",
+      "fn_1_12EF80"
+    ],
+    "status": "matching",
+    "mw_version": "GC/2.5",
+    "tu": "rel/main_rel/sel_static.c",
+    "extra_cflags": [],
+    "matching_for": [
+      "GFZJ01",
+      "GFZP01"
+    ],
+    "pool": {
+      "@975": "lbl_1_rodata_8224",
+      "@976": "lbl_1_rodata_822C",
+      "@1361": "lbl_1_rodata_82B4"
+    },
+    "regional_split": [
+      "\t.text       start:0x0012BB18 end:0x0012F028 align:4",
+      "\t.data       start:0x00040798 end:0x00040BD8 align:8"
+    ]
   }
 ]

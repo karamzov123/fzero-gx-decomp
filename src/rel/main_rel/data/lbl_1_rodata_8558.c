@@ -25,7 +25,6 @@
 #include "rel/main_rel/data/lbl_1_rodata_CB98.h"
 #include "rel/main_rel/data/lbl_1_rodata_CE10.h"
 
-extern const f32 lbl_1_rodata_83C0[102];
 extern const u8 lbl_1_rodata_8558[84];
 extern const u8 lbl_1_rodata_85AC[60];
 extern const f32 lbl_1_rodata_85E8;
@@ -376,14 +375,6 @@ extern const f32 lbl_1_rodata_92B8[2];
 #include "rel/main_rel/data/lbl_1_rodata_B884.h"
 #include "rel/main_rel/data/lbl_1_rodata_CB98.h"
 #include "rel/main_rel/data/lbl_1_rodata_CE10.h"
-
-
-
-#pragma explicit_zero_data on
-__declspec(section ".rodata") const f32 lbl_1_rodata_83C0[102] __attribute__((aligned(4))) = {
-    1.0f, 0.0f, 0.5f, 0.0f, 3.0625f, 0.0f, 0.300000012f, -0.419999987f, 0.839999974f, -0.224999994f, 0.150000006f, 0.349999994f, 0.0231481474f, -0.100000001f, 2.0f, 9.99999975e-06f, 10.0f, 0.0500000007f, 1000.0f, 50.0f, 3000.0f, 0.0f, 1.52499998f, 2.0f, 20.0f, 5.0f, 0.800000012f, 0.0f, 1.69999993f, -1.08420217e-19f, 600.0f, 0.600000024f, 1.29999995f, -0.479999989f, 0.479999989f, 1.5f, 1.75f, 1.20000005f, 1.9124999f, -107374184.0f, 0.0166666675f, -0.125f, 0.125f, 0.100000001f, 2.5f, -0.449999988f, 0.449999988f, 100.0f, -0.0500000007f, 800.0f, 0.949999988f, 500.0f, 2.5625f, 0.0f, -0.400000006f, 0.400000006f, 120.0f, 40.0f, 4.4765625f, 0.0f, -0.379999995f, 0.75999999f, 1.67499995f, 3.68934881e+19f, 0.25f, 0.0f, 1.875f, 0.0f, 1.15999997f, 89128.9609f, 1.87624991f, -2.0f, 1.87749994f, -0.0f, 1.04999995f, 0.0f, 1.87874997f, 2.0f, 3.140625f, 0.0f, 2.890625f, 0.0f, 1.88749993f, -1.08420217e-19f, 1.32499993f, -1.58818684e-23f, -2.0f, 0.0f, 2.3125f, 0.0f, 176.0f, -0.0f, -1.0f, 2048.0f, 0.200000003f, 0.0f, 176.0f, 0.0f, 4.0f, 3.0f, 0.519999981f, 0.0f
-};
-#pragma explicit_zero_data reset
 
 
 

@@ -7456,7 +7456,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/archive/fn_1_12A290.c",
+    "source": "rel/main_rel/archive.c",
     "symbols": [
       "fn_1_12A290",
       "fn_1_12A2B8",
@@ -7478,23 +7478,13 @@
       "fn_1_12ADA0",
       "fn_1_12ADC8",
       "fn_1_12AF50",
-      "fn_1_12AF64",
-      "fn_1_12AF7C",
-      "fn_1_12B120",
-      "fn_1_12B3BC",
-      "fn_1_12B3F8",
-      "fn_1_12B4EC",
-      "fn_1_12B5B4",
-      "fn_1_12B664"
+      "fn_1_12AF64"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [],
-    "tu": "rel/main_rel/archive.c",
-    "pool": {
-      "@304": "lbl_1_rodata_8178"
-    }
+    "tu": "rel/main_rel/archive.c"
   },
   {
     "module": "main_rel",
@@ -7536,8 +7526,15 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/archive/fn_1_12BB18.c",
+    "source": "rel/main_rel/sel_static/fn_1_12AF7C.c",
     "symbols": [
+      "fn_1_12AF7C",
+      "fn_1_12B120",
+      "fn_1_12B3BC",
+      "fn_1_12B3F8",
+      "fn_1_12B4EC",
+      "fn_1_12B5B4",
+      "fn_1_12B664",
       "fn_1_12BB18",
       "fn_1_12BF7C",
       "fn_1_12C000",
@@ -7555,43 +7552,9 @@
       "fn_1_12CCB0",
       "fn_1_12CEA8",
       "fn_1_12D254",
-      "fn_1_12D354"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "tu": "rel/main_rel/archive.c",
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/archive/fn_1_12D404.c",
-    "symbols": [
-      "fn_1_12D404"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/archive.c",
-    "pool": {
-      "...data.0": "lbl_1_data_40798",
-      "lbl_1_data_40798": "lbl_1_data_40798"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/archive/fn_1_12DAEC.c",
-    "symbols": [
-      "fn_1_12DAEC"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/archive.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/archive/fn_1_12E0B8.c",
-    "symbols": [
+      "fn_1_12D354",
+      "fn_1_12D404",
+      "fn_1_12DAEC",
       "fn_1_12E0B8",
       "fn_1_12E424",
       "fn_1_12E468",
@@ -7600,18 +7563,20 @@
       "fn_1_12EF80"
     ],
     "status": "matching",
+    "matching_for": ["GFZE01"],
     "mw_version": "GC/2.5",
+    "tu": "rel/main_rel/sel_static.c",
     "extra_cflags": [],
-    "tu": "rel/main_rel/archive.c",
     "pool": {
-      "@59": "lbl_1_rodata_8224",
-      "@60": "lbl_1_rodata_822C",
-      "@445": "lbl_1_rodata_82B4"
+      "@90": "lbl_1_rodata_8178",
+      "@1278": "lbl_1_rodata_8224",
+      "@1279": "lbl_1_rodata_822C",
+      "@1664": "lbl_1_rodata_82B4"
     }
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/archive/fn_1_12F028.c",
+    "source": "rel/main_rel/sel_static/fn_1_12F028.c",
     "symbols": [
       "fn_1_12F028",
       "fn_1_12F10C",
@@ -7631,7 +7596,7 @@
     "status": "matching",
     "matching_for": ["GFZE01"],
     "mw_version": "GC/2.5",
-    "tu": "rel/main_rel/archive.c",
+    "tu": "rel/main_rel/sel_static.c",
     "collapsed": true,
     "pool": {
       "...bss.0": "lbl_1_bss_8B2E0"
@@ -7639,23 +7604,9 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/archive/fn_1_12F4A8.c",
+    "source": "rel/main_rel/enemy_ctrl_d.c",
     "symbols": [
-      "fn_1_12F4A8"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/archive.c",
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_83C0"
-    }
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/archive/fn_1_130B8C.c",
-    "symbols": [
+      "fn_1_12F4A8",
       "fn_1_130B8C",
       "fn_1_130C84"
     ],
@@ -7663,11 +7614,7 @@
     "matching_for": ["GFZE01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [],
-    "tu": "rel/main_rel/archive.c",
-    "pool": {
-      "...rodata.0": "lbl_1_rodata_83C0"
-    },
-    "collapsed": true
+    "tu": "rel/main_rel/enemy_ctrl_d.c"
   },
   {
     "module": "main_rel",
@@ -10923,55 +10870,6 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_40600.c",
-    "symbols": [
-      "lbl_1_data_40600",
-      "lbl_1_data_40604",
-      "lbl_1_data_40608",
-      "lbl_1_data_40614",
-      "lbl_1_data_40720",
-      "lbl_1_data_40750",
-      "lbl_1_data_4076C",
-      "lbl_1_data_40798",
-      "lbl_1_data_407BC",
-      "lbl_1_data_409C8",
-      "lbl_1_data_40A7C",
-      "lbl_1_data_40BA0"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_40BB0.c",
-    "symbols": [
-      "lbl_1_data_40BB0",
-      "lbl_1_data_40BB8",
-      "lbl_1_data_40BC0"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_data_40BD8.c",
-    "symbols": [
-      "lbl_1_data_40BD8"
-    ],
-    "status": "matching",
-    "matching_for": ["GFZE01"],
-    "data": true,
-    "mw_version": null,
-    "extra_cflags": []
-  },
-  {
-    "module": "main_rel",
     "source": "rel/main_rel/data/lbl_1_data_40F58.c",
     "symbols": [
       "lbl_1_data_40F58",
@@ -12240,9 +12138,8 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/data/lbl_1_rodata_83C0.c",
+    "source": "rel/main_rel/data/lbl_1_rodata_8558.c",
     "symbols": [
-      "lbl_1_rodata_83C0",
       "lbl_1_rodata_8558",
       "lbl_1_rodata_85AC",
       "lbl_1_rodata_85E8",

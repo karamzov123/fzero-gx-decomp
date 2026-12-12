@@ -3,6 +3,7 @@
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/archive.h"
+#include "rel/main_rel/sel_static.h"
 #include "dolphin/hw_regs.h"
 #include "psvec.h"
 #include "dolphin/os/OSTime.h"
@@ -417,7 +418,7 @@ void fn_1_12AF7C(void) {
                     r = (u8)((tbl[j] >> 24) + (LD >> 24));
                     g = (u8)(((tbl[j] >> 16) & 0xFF) + ((LD >> 16) & 0xFF));
                     b = ((tbl[j] >> 8) & 0xFF) + ((LD >> 8) & 0xFF);
-                    ((u32 (*)[4][3][1])&lbl_1_bss_8B2E0.unk_0)[i][j][k][l] =
+                    *(&lbl_1_bss_8B2E0.colors[i][j][k] + l) =
                         a | ((r << 24) | (g << 16) | ((b << 8) & 0xFF00));
                 }
             }
@@ -603,7 +604,7 @@ void fn_1_12B5B4(s16 arg0, s16 arg1)
     s16 i = 0;
     while (i < 3) {
         data->unk_81A8[i].unk_0 =
-            ((u32 (*)[4][3])&lbl_1_bss_8B2E0.unk_0)[arg0][(s16)(arg1 % 4)][i];
+            lbl_1_bss_8B2E0.colors[arg0][(s16)(arg1 % 4)][i];
         i++;
     }
 }

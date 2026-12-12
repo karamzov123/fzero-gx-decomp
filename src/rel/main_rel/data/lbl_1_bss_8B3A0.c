@@ -1,5 +1,5 @@
 #include "types.h"
-#include "rel/main_rel/archive.h"
+#include "rel/main_rel/sel_static.h"
 #include "rel/main_rel/globals.h"
 
 u32 lbl_1_bss_8B5EC __attribute__((aligned(4)));

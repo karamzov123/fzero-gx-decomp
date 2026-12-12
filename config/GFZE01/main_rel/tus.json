@@ -4410,12 +4410,12 @@
       "file": "archive.c",
       "text": [
         1221264,
-        1249000
+        1224572
       ],
       "data_sec": 5,
       "data": [
         263680,
-        265552
+        264088
       ],
       "anchor_refs": [
         1221328,
@@ -4448,7 +4448,32 @@
         "fn_1_12ADA0",
         "fn_1_12ADC8",
         "fn_1_12AF50",
-        "fn_1_12AF64",
+        "fn_1_12AF64"
+      ],
+      "confidence": {
+        "text+data": 6,
+        "text-range": 15,
+        "data-vote": 0
+      },
+      "notes": "Archive diagnostics end at 0x40794. The last two functions exchange lbl_1_data_40600. The next function starts the selection color table at .bss 0x8B2E0."
+    },
+    {
+      "file": "sel_static.c",
+      "text": [
+        1224572,
+        1242280
+      ],
+      "data_sec": 5,
+      "data": [
+        264088,
+        265176
+      ],
+      "anchor_refs": [
+        1233748,
+        1233924,
+        1235692
+      ],
+      "functions": [
         "fn_1_12AF7C",
         "fn_1_12B120",
         "fn_1_12B3BC",
@@ -4495,14 +4520,36 @@
         "fn_1_12F28C",
         "fn_1_12F308",
         "fn_1_12F30C",
-        "fn_1_12F358",
+        "fn_1_12F358"
+      ],
+      "confidence": {
+        "text+data": 6,
+        "text-range": 41,
+        "data-vote": 0
+      },
+      "notes": "The retail .data base at 0x40798 starts SEL_WAIT. The file name sel_static.c at +0x358 (0x40AF0) is passed to OSPanic with lines 0x388, 0x394, 0x39D and 0x3B2. fn_1_12AF7C populates the color table read by fn_1_12B5B4 and fn_1_12B664, starting a new .rodata group at 0x8160 and .bss group at 0x8B2E0."
+    },
+    {
+      "file": "enemy_ctrl_d.c",
+      "text": [
+        1242280,
+        1249000
+      ],
+      "data_sec": 5,
+      "data": [
+        265176,
+        265552
+      ],
+      "anchor_refs": [],
+      "functions": [
         "fn_1_12F4A8",
         "fn_1_130B8C",
         "fn_1_130C84"
       ],
+      "notes": "Descriptive file name. enemy_ctrl.c dispatches CPU flags 1 and 2 to fn_1_12F4A8 and fn_1_130C84. They share steering helper fn_1_130B8C. Together they emit the literal pool at 0x83C0, the 30 lane pairs at 0x40BD8 and the switch table at 0x40CC8.",
       "confidence": {
-        "text+data": 19,
-        "text-range": 63,
+        "text+data": 1,
+        "text-range": 2,
         "data-vote": 0
       }
     },

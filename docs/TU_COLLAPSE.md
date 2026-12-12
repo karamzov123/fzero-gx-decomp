@@ -3923,3 +3923,34 @@ The existing dead-assignment pragma and loop temporaries in fn_1_12CEA8
 remain. A direct loop with a 0x4E0 object stride and a signed 32-bit item
 matched relocation sites but differed in 35 instruction words. Combining
 this range with the preceding USA unit also changes fn_1_12C110's calls.
+
+### Correct the archive.c boundary and recover sel_static.c and the CPU driving unit
+
+The December 12 split supersedes the archive boundaries described above.
+All offsets below are main_rel section offsets in GFZE01.
+
+* **archive.c** ends at 0x12AF7C. Its 21 functions now own .data
+  [0x40600, 0x40798) and .bss [0x897A0, 0x8B2E0). The last two
+  functions exchange the word at 0x40600. The filename, errors and
+  compression suffix now have C definitions in the same object.
+* **sel_static.c** begins with the color table setup in fn_1_12AF7C.
+  The table at .bss 0x8B2E0 is used by fn_1_12B5B4 and fn_1_12B664.
+  The filename at .data 0x40AF0 is 0x358 bytes from the SEL_WAIT base
+  used by the allocation and release diagnostics. The first 33 functions
+  through 0x12F028 build together and own .data [0x40798, 0x40BD8),
+  including all 48 string-table pointers. The rebuilt archive and
+  selection objects together reproduced the old 0x5B0-byte data import
+  and all 48 relocation targets before the final three strings were added.
+  Japan and PAL compile the same blocks from 0x12BB18 with the same data.
+  The earlier regional fragment remains in archive_regional.c. The final
+  14 selection functions from 0x12F028 still use a separate build unit.
+* **enemy_ctrl_d.c** is a descriptive name. In enemy_ctrl.c the CPU
+  flags select fn_1_12F4A8 or fn_1_130C84. Both use fn_1_130B8C for
+  steering. These three functions build together at [0x12F4A8, 0x130EE8).
+  MWCC emits 404 bytes of .rodata at 0x83C0, the 30 lane pairs at
+  .data 0x40BD8 and the 34 switch targets at 0x40CC8. The first 404
+  bytes match the retail object directly. The linker supplies the four
+  trailing zeros before 0x8558, so objdiff gives no matched-data credit
+  for that 408-byte section despite the matching linked bytes. Both duplicate literal primers and the imported constant and
+  lane images are gone. The existing marked workarounds in fn_1_12F4A8
+  still need a natural-C replacement.
