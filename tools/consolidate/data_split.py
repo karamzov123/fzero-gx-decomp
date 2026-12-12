@@ -75,7 +75,7 @@ def main():
         entries.append(dict(old, source=dest, symbols=[s for s in old['symbols'] if s in syms]))
         blocks_txt += f'{dest}:\n\t{sec:<11} start:0x{a:08X} end:0x{b:08X} align:{align}\n\n'
         for v in imports.values():
-            if v.get('source') == unit and v.get('symbol') in syms:
+            if isinstance(v, dict) and v.get('source') == unit and v.get('symbol') in syms:
                 v.update(source=dest, unit_start=a, unit_size=b - a, section_size=b - a, unit_align=align)
     units[at:at + 1] = entries
     splits = splits[:m.start()] + blocks_txt + splits[m.end():].lstrip('\n')

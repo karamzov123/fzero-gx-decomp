@@ -4,8 +4,6 @@
 extern char lbl_80124680[69];
 extern char lbl_801246C8[68];
 extern u8 lbl_80124710[];
-extern u16 lbl_80124800[3360];
-extern u8 lbl_80126240[7968];
 extern s32 lbl_80128160[8];
 extern u32 lbl_80128180[4];
 extern f32 lbl_80128190[512];

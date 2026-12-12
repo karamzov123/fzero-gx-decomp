@@ -12,13 +12,10 @@
 #include "dol/data/lbl_801A64D0.h"
 #include "dol/data/lbl_801A64E0.h"
 #include "dol/data/lbl_801A64E8.h"
-extern u16 lbl_801A64F0[4];
 #include "dol/data/lbl_801A64F8.h"
 #include "dol/data/lbl_801A64FC.h"
 #include "dol/data/lbl_801A6500.h"
 #include "dol/data/lbl_801A6508.h"
-extern u32 lbl_801A6510[2];
-extern u16 lbl_801A6518[4];
 #include "dol/data/lbl_801A6580.h"
 
 extern void SPEC2_MakeStatus(void);
@@ -41,53 +38,13 @@ __declspec(section ".sdata") Data_lbl_801A64E8 lbl_801A64E8 __attribute__((align
 };
 #pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".sdata") u16 lbl_801A64F0[4] __attribute__((aligned(16))) = {
-    0x1F20U, 0x0000U, 0x0000U, 0x0000U
-};
-#pragma explicit_zero_data reset
-
 extern void fn_80025D00(void);
-#pragma explicit_zero_data on
-__declspec(section ".sdata") Data_lbl_801A64F8 lbl_801A64F8 __attribute__((aligned(8))) = {
-    fn_80025D00
-};
-#pragma explicit_zero_data reset
 
 extern void fn_80025D28(void);
-#pragma explicit_zero_data on
-__declspec(section ".sdata") Data_lbl_801A64FC lbl_801A64FC __attribute__((aligned(4))) = {
-    fn_80025D28
-};
-#pragma explicit_zero_data reset
 
 extern struct dspMessages lbl_8012A848;
-#pragma explicit_zero_data on
-__declspec(section ".sdata") Data_lbl_801A6500 lbl_801A6500 __attribute__((aligned(16))) = {
-    (u8 *)&lbl_8012A848,
-    0x00000000U
-};
-#pragma explicit_zero_data reset
 
 extern char lbl_8012AA08[];
-#pragma explicit_zero_data on
-__declspec(section ".sdata") Data_lbl_801A6508 lbl_801A6508 __attribute__((aligned(8))) = {
-    (u8 *)&lbl_8012AA08,
-    0x00000000U
-};
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".sdata") u32 lbl_801A6510[2] __attribute__((aligned(16))) = {
-    0x00000001U, 0x00000000U
-};
-#pragma explicit_zero_data reset
-
-#pragma explicit_zero_data on
-__declspec(section ".sdata") u16 lbl_801A6518[4] __attribute__((aligned(8))) = {
-    0xFFFFU, 0x0000U, 0x0000U, 0x0000U
-};
-#pragma explicit_zero_data reset
 
 extern char lbl_8012AC00[];
 
