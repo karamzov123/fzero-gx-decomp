@@ -1,12 +1,12 @@
 /* Frame loop: GP sync and time-out, frame-buffer swap and the common vertex formats. */
 #include "types.h"
+#include "dol/av_display.h"
 #include "dolphin/hw_regs.h"
 #include "dolphin/os/OSTime.h"
 #include "dol/av_vertex_format.h"
 
 extern u32 lbl_801A6CE0;
 extern u32 lbl_801A6CE4;
-extern u32 *lbl_801A6D30;
 
 extern u32 VISetBlack(u32);
 extern void VISetNextFrameBuffer(u32);
@@ -96,14 +96,14 @@ void fn_8006FD1C(void) {
         fn_80032360();
         fn_80031FF4();
         fn_800700B4();
-        GXSetGPFifo((void *)lbl_801A6D30[(u32)fn_80070068() + 5]);
+        GXSetGPFifo(lbl_801A6D30->fifos[(u32)fn_80070068()]);
     }
 
     GXGetFifoPtrs(fn_80032360(), &value_c, &value_8);
     lbl_801A6CD8 = value_8;
     fn_80072B28(1);
     fn_8007001C();
-    fn_80035110((void *)lbl_801A6D30[0], 1);
+    fn_80035110((void *)lbl_801A6D30->currentBuffer, 1);
     fn_80070100();
     lbl_801A6CCC = fn_8001BE6C();
     lbl_801A6CC8 = OSGetTick();
@@ -151,16 +151,16 @@ void fn_8006FEFC(void) {
     while (fn_8001BE6C() - lbl_801A6CCC < lbl_801A6CD0 - 1) {
     }
 
-    VISetNextFrameBuffer(*lbl_801A6D30);
+    VISetNextFrameBuffer(lbl_801A6D30->currentBuffer);
     VIFlush();
     VIWaitForRetrace();
 
     if ((lbl_801A6CE0 & 0x20) == 0) {
-        lbl_801A6D30[0] = lbl_801A6D30[1 + lbl_801A6D30[4]];
-        lbl_801A6D30[4] ^= 1;
+        lbl_801A6D30->currentBuffer = lbl_801A6D30->frameBuffers[lbl_801A6D30->nextBuffer];
+        lbl_801A6D30->nextBuffer ^= 1;
     }
 
-    lbl_801A6D30[3]++;
+    lbl_801A6D30->frameCount++;
 }
 
 void fn_8006FF8C(s32 value) {
@@ -205,12 +205,12 @@ s32 fn_80070068(void) {
     void *v0;
     void *t0;
     t0 = (void *)fn_80032360();
-    v0 = (void *)lbl_801A6D30[5];
+    v0 = lbl_801A6D30->fifos[0];
     if (t0 != v0) {
         GXSetCPUFifo(v0);
         return 1;
     } else {
-        GXSetCPUFifo((void *)lbl_801A6D30[6]);
+        GXSetCPUFifo(lbl_801A6D30->fifos[1]);
         return 0;
     }
 }

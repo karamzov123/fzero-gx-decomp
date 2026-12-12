@@ -4151,3 +4151,18 @@ Merged `src/rel/title/_prolog.c` (`fn_8_0`..`fn_8_784`, `.text 0x0..0x82C`, `.bs
 
 Title data units: 4 -> 0 (code units 5 -> 4, pool maps 2 -> 0, primers 11 -> 0). USA-verified:
 16/16 hashes, `fzgx lint` 0 findings; Japan and PAL configure.
+
+### 2026-12-12 — AV display state and USA data symbols after PRs 495–500
+
+The locked-cache allocation in avsystem.c reserves 0x1C bytes. The frame swap in
+fn_8006FEFC identifies the current buffer, two buffer addresses, frame counter
+and next index. GX setup and the FIFO calls identify the final two pointers.
+The progressive scan prompt uses the same buffer pair. All three consumers now
+share AvDisplay. MWCC emits a four-byte pointer at lbl_801A6D30. The remaining
+four bytes before lbl_801A6D38 are alignment space. The defining TU is still
+unknown, so the pointer remains in its own data unit.
+
+After linking the combined tree against retail, running
+`python3 tools/consolidate/sync_target_symbols.py --apply` synchronized the AV
+pointer and EXI, DSP, customize and title objects. The USA report credits
+5,068,413 of 5,068,413 data bytes. All three regional builds pass 16 hashes each.

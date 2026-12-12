@@ -1,5 +1,6 @@
 /* AV system: locked-cache blocks, arenas, video mode and GX start-up. */
 #include "types.h"
+#include "dol/av_display.h"
 #include "dolphin/os/OSTime.h"
 #include "dol/av_vertex_format.h"
 #include "dol/globals.h"
@@ -54,7 +55,6 @@ extern AvSysRenderMode GXNtsc480Int;
 extern AvSysRenderMode GXNtsc480Prog;
 extern AvSysRenderMode GXMpal480IntDf;
 extern AvSysRenderMode GXPal528IntDf;
-extern u32 *lbl_801A6D30;
 
 extern void VISetNextFrameBuffer(u32);
 extern void VIFlush(void);
@@ -135,7 +135,7 @@ void fn_80070158(s32 useLC) {
     }
     lbl_801A6CEC = 0;
     lbl_801A6D00 = (AvSysState *)LCAlloc(0x1C0);
-    lbl_801A6D30 = (u32 *)LCAlloc(0x1C);
+    lbl_801A6D30 = (AvDisplay *)LCAlloc(sizeof(AvDisplay));
     lbl_801A6CEC = (((lbl_801A6CEC - 1) >> 5) + 1) << 5;
     lbl_801A6D38 = LCAlloc(0xCA0);
     lbl_801A6CEC = (lbl_801A6CEC + 0x3FF) & ~0x3FF;
@@ -325,23 +325,23 @@ void fn_80070774(u32 arg0, u32 arg1, u32 arg2) {
     t4 = (u32)fn_80070CF8(arg1);
     lbl_801A6CE4 = arg1;
     t5 = GXInit(t4, arg1);
-    lbl_801A6D30[5] = (u32)t5;
+    lbl_801A6D30->fifos[0] = t5;
     if ((s32)arg0 != 0) {
         lbl_801A6CE0 = (lbl_801A6CE0 | 4);
-        lbl_801A6D30[6] = (u32)lbl_8019E18C;
+        lbl_801A6D30->fifos[1] = lbl_8019E18C;
         t4 = (u32)fn_80070CF8(arg1);
         GXInitFifoBase(lbl_8019E18C, t4, arg1);
         GXInitFifoPtrs(lbl_8019E18C, t4, t4);
     }
-    lbl_801A6D30[1] = t0;
+    lbl_801A6D30->frameBuffers[0] = t0;
     if ((lbl_801A6CE0 & 0x10) != 0) {
-        lbl_801A6D30[2] = t0;
+        lbl_801A6D30->frameBuffers[1] = t0;
     } else {
-        lbl_801A6D30[2] = v2;
+        lbl_801A6D30->frameBuffers[1] = v2;
     }
-    lbl_801A6D30[0] = lbl_801A6D30[2];
-    lbl_801A6D30[3] = 0;
-    lbl_801A6D30[4] = 0;
+    lbl_801A6D30->currentBuffer = lbl_801A6D30->frameBuffers[1];
+    lbl_801A6D30->frameCount = 0;
+    lbl_801A6D30->nextBuffer = 0;
     fn_80071D30();
     fn_80038EEC(0.0f, 0.0f, lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_6, 0.0f, 1.0f);
     fn_80074188(0, 0, lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_6);
@@ -358,9 +358,9 @@ void fn_80070774(u32 arg0, u32 arg1, u32 arg2) {
         fn_80037D14(0);
     }
     fn_800744F8((GXColor){0, 0, 0, 0}, 0xFFFFFF);
-    fn_80035110((void *)lbl_801A6D30[1], 1);
-    fn_80035110((void *)lbl_801A6D30[2], 0);
-    fn_80035110((void *)lbl_801A6D30[1], 0);
+    fn_80035110((void *)lbl_801A6D30->frameBuffers[0], 1);
+    fn_80035110((void *)lbl_801A6D30->frameBuffers[1], 0);
+    fn_80035110((void *)lbl_801A6D30->frameBuffers[0], 0);
     GXSetDispCopyGamma(0);
     VIConfigure(lbl_801A6CF4);
     VISetNextFrameBuffer(t0);

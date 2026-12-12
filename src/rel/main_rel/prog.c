@@ -1,4 +1,5 @@
 #include "types.h"
+#include "dol/av_display.h"
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/hw_regs.h"
@@ -24,12 +25,6 @@ typedef struct {
 } ProgPad;
 
 typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-} ProgDisplay;
-
-typedef struct {
     u8 r;
     u8 g;
     u8 b;
@@ -38,7 +33,6 @@ typedef struct {
 
 extern GXRenderModeObj *lbl_801A6CF4;
 extern GXRenderModeObj lbl_8019E150;
-extern ProgDisplay *lbl_801A6D30;
 extern u8 lbl_801A66B0[];
 extern s32 lbl_801A66B4;
 extern GamePad lbl_1_bss_9F8[4];
@@ -411,9 +405,9 @@ void fn_1_A6870(u32 *mode) {
 
     fn_8007423C(0, 0, lbl_801A6CF4->fbWidth, lbl_801A6CF4->efbHeight);
     fn_800743C4(lbl_801A6CF4->fbWidth, lbl_801A6CF4->xfbHeight);
-    fn_80035110((void *)lbl_801A6D30->unk_4, 1);
-    fn_80035110((void *)lbl_801A6D30->unk_8, 0);
-    fn_80035110((void *)lbl_801A6D30->unk_4, 0);
+    fn_80035110((void *)lbl_801A6D30->frameBuffers[0], 1);
+    fn_80035110((void *)lbl_801A6D30->frameBuffers[1], 0);
+    fn_80035110((void *)lbl_801A6D30->frameBuffers[0], 0);
 
     fn_1_54DCC(loc_18.unk_0);
     fn_1_549F4(loc_18.unk_0, loc_18.unk_6c, loc_18.unk_6c[2], fn_1_A6FE8(), loc_18.unk_6c[4], loc_18.unk_6c[5]);
