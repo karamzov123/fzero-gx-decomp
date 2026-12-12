@@ -29,17 +29,16 @@ typedef struct fn_12_6DE8_MovieObject {
     s32 count;
     MovieItem items[];
 } fn_12_6DE8_MovieObject;
-extern u32 lbl_12_bss_4DB0;
-extern u32 lbl_12_bss_4DB8[2];
 extern void fn_12_33428(u32 *dst, u32 value, u32 count);
 extern void fn_12_6704(void);
 extern void fn_12_6A88(void);
 
-const char *lbl_12_bss_4DB4;
 
 
 
-__declspec(section ".data") u32 lbl_12_bss_4DB0 __attribute__((aligned(16)));
+u32 lbl_12_bss_4DB0 = 0;
+const char *lbl_12_bss_4DB4 = 0;
+u32 lbl_12_bss_4DB8[2];
 
 /* --- rel/movie_module/fn_12_6A90.c --- */
 typedef struct fn_12_6A90_MovieModule_u1 {
