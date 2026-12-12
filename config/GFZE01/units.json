@@ -8132,7 +8132,7 @@
       "fn_1_D6C10"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": []
   },
@@ -8171,7 +8171,7 @@
       "fn_1_DA6A8"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": []
   },
@@ -8218,7 +8218,7 @@
       "fn_1_DC1C0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": []
   },
@@ -13699,7 +13699,7 @@
       "fn_1_F4810"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": []
   },

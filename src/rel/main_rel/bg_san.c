@@ -1,3 +1,4 @@
+#include "version.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
@@ -499,7 +500,7 @@ void fn_1_D7C44(LigEvt *arg0) {
 	u32 handle;
 
 	src = arg0->unk_8;
-	unk = *(u32 **)(lbl_1_bss_38458->unk_8 + 0x170);
+	unk = *(u32 **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x170, 0x170, 0xC8));
 	lbl_8006DCA4();
 	lbl_8006E1B0(src, stackbuf);
 	lbl_8006D7DC(stackbuf);
@@ -973,7 +974,7 @@ void fn_1_D8878(LigSource *src) {
     s16 fade;
 
     env = lbl_1_data_2A7E0.unk_3C;
-    scene = *(void **)(lbl_1_bss_38458->unk_8 + 0x170);
+    scene = *(void **)(lbl_1_bss_38458->unk_8 + VERSION_SELECT(0x170, 0x170, 0xC8));
     src = ((LigObject *)src)->source;
 
     lbl_8006DCA4();

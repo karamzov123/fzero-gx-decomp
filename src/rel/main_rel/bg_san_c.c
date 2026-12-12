@@ -1,3 +1,4 @@
+#include "version.h"
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
@@ -408,7 +409,7 @@ typedef struct DB53CTexHolder {
 } DB53CTexHolder;
 
 typedef struct DB53CScene {
-    u8 pad_0[0x1C0];
+    u8 pad_0[VERSION_SELECT(0x1C0, 0x1C0, 0x130)];
     DB53CTexHolder *holder;
 } DB53CScene;
 
