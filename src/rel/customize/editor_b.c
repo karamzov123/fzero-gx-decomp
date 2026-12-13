@@ -52,6 +52,9 @@ extern GamePad lbl_1_bss_9F8[4];
 extern void fn_1_A2D84(u32);
 extern u8 lbl_1_rodata_26F8[];
 extern u32 lbl_801A66A0;
+#if VERSION == VERSION_PAL
+extern s32 lbl_801A66B4; /* the language */
+#endif
 extern f32 lbl_8006D188(s32);
 extern void fn_1_49410(void);
 extern void fn_1_4954C(f32);
@@ -277,6 +280,23 @@ void fn_3_17830(void) {
 #define EDITOR_B_IMAGE(id) (id)
 #endif
 
+#if VERSION == VERSION_PAL
+/* The letters of the green and blue sliders: PAL shows them in the menu's language. */
+static inline u8 green_label(void) {
+    if (lbl_801A66B4 == 2 || lbl_801A66B4 == 3 || lbl_801A66B4 == 4) {
+        return 'V';
+    }
+    return 'G';
+}
+
+static inline u8 blue_label(void) {
+    if (lbl_801A66B4 == 3) {
+        return 'A';
+    }
+    return 'B';
+}
+#endif
+
 void fn_3_17854(void) {
     FontDrawPacket pkt;
     u8 step;
@@ -425,14 +445,22 @@ void fn_3_17854(void) {
     fn_1_4955C(0.5f, 0.5f);
     fn_1_495C8(0);
     fn_1_495B0(0x80000000);
+#if VERSION == VERSION_PAL
+    fn_1_4AE0C("%c%3u", green_label(), EDITOR.unk_12);
+#else
     fn_1_4AE0C("G%3u", EDITOR.unk_12);
+#endif
     fn_1_49410();
     fn_1_4954C(30.0f);
     fn_1_496FC(484.0f, 255.0f);
     fn_1_495B0(0x80000000);
     fn_1_495C8(0);
     fn_1_4955C(0.5f, 0.5f);
+#if VERSION == VERSION_PAL
+    fn_1_4AE0C("%c%3u", blue_label(), EDITOR.unk_14);
+#else
     fn_1_4AE0C("B%3u", EDITOR.unk_14);
+#endif
 
     pkt.image = EDITOR_B_IMAGE(0x863A);
     pkt.z = 30.0f;

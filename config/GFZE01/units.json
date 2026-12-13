@@ -224,12 +224,24 @@
       "fn_3_17854"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_next_for": {
+      "GFZP01": {
+        ".data": "lbl_3_data_3618"
+      }
+    },
+    "split_resize_for": {
+      "GFZP01": {
+        ".text": [
+          "fn_3_17854"
+        ]
+      }
+    }
   },
   {
     "module": "customize",
