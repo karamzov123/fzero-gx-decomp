@@ -289,13 +289,6 @@ typedef struct Vec3 {
     f32 y;
     f32 z;
 } Vec3;
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    Vec3 pos;
-    u32 unk_18[7];
-} Fn3_1FF7C_Camera;
 typedef struct Vec3f {
     f32 x, y, z;
 } Vec3f;
@@ -443,9 +436,6 @@ struct QView {
     u8 pad_F[0x1];
     u8 unk_10;
 };
-struct fn_3_20374_lbl_1_data_1E5C0 {
-u32 unk_0,unk_4,unk_8; f32 unk_C,unk_10,unk_14; u32 unk_18,unk_1C,unk_20,unk_24,unk_28,unk_2C,unk_30;
-};
 typedef struct { u32 id; f32 x,y,z; u32 rest[18]; } Packet23524;
 typedef struct Rgba {
     u8 r, g, b, a;
@@ -513,20 +503,6 @@ typedef struct Light1E5C0 {
     u32 unk_30;
 } Light1E5C0;
 typedef struct {
-    u32 unk_0[3];
-    f32 x;
-    f32 y;
-    f32 z;
-    u32 unk_18[7];
-} fn_3_2C290_Light;
-typedef struct {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    fn_3_20B3C_Vec unk_C;
-    u32 unk_18[7];
-} fn_3_20B3C_Camera;
-typedef struct {
     u32 flags;
     u8 pad_4[0x1C];
 } fn_3_2C290_Entry;
@@ -547,21 +523,6 @@ typedef struct {
 struct fn_3_1EFE4_lbl_1_bss_38460 {
     u8 pad_0[0xC];
     u32 unk_C;
-};
-struct fn_3_1EFE4_lbl_1_data_1E5C0 {
-    u32 unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    f32 unk_C;
-    f32 unk_10;
-    f32 unk_14;
-    u32 unk_18;
-    u32 unk_1C;
-    u32 unk_20;
-    u32 unk_24;
-    u32 unk_28;
-    u32 unk_2C;
-    u32 unk_30;
 };
 typedef struct { u32 a, b, c; } fn_3_2C73C_Word3;
 struct fn_3_2C73C_Pool {
@@ -725,10 +686,6 @@ typedef struct {
     u8 pad0[0xc];
     fn_3_1F81C_CustomizeManager *manager;
 } fn_3_1F81C_CustomizeRoot;
-struct fn_3_1F958_lbl_1_data_1E5C0 {
- u32 unk_0,unk_4,unk_8; f32 unk_C,unk_10,unk_14;
- u32 unk_18,unk_1C,unk_20,unk_24,unk_28,unk_2C,unk_30;
-};
 struct fn_3_1F958_lbl_801A66A0 {u32 unk_0;};
 struct fn_3_1F958_lbl_1_bss_38460 {u8 pad_0[12]; u32 unk_C;};
 typedef struct Sig_fn_8006F038_Vec3 { f32 x,y,z; } Sig_fn_8006F038_Vec3;
@@ -983,7 +940,6 @@ typedef void (*fn_3_1D338_F_fn_1_495C8)(s32);
 typedef f32 (*fn_3_1D338_F_lbl_8006D188)(s32);
 typedef u8  fn_3_1EC2C_V_lbl_801A66B4[0x4];
 typedef void (*fn_3_1EC2C_F_fn_8006F038)(fn_3_1EC2C_Vec3 *, fn_3_1EC2C_Vec3 *, s16);
-typedef void (*fn_3_1EC2C_F_fn_1_F7870)(Light1E5C0 *);
 typedef s16 (*fn_3_1EC2C_F_fn_1_14F118)(s16, s16);
 typedef u8  fn_3_1F81C_V_lbl_801A66B4[0x4];
 typedef f32 (*fn_3_1F81C_F_lbl_8006D188)(s16);
@@ -997,11 +953,9 @@ typedef u32 (*fn_3_1F958_F_mathutil_mtxA_rotate_y)(u32);
 typedef u32 (*fn_3_1F958_F_lbl_8006D784)(u32);
 typedef void (*fn_3_1F958_F_fn_1_151BDC)(void *);
 typedef struct { u8 pad_0[0xC]; u8 *unk_C; }  fn_3_1FF7C_V_lbl_1_bss_38460;
-typedef Fn3_1FF7C_Camera  fn_3_1FF7C_V_lbl_1_data_1E5C0;
 typedef Fn3_1FF7C_Mtx * fn_3_1FF7C_V_lbl_801A6D00;
 typedef f32 (*fn_3_1FF7C_F_lbl_8006D188)(s16);
 typedef void (*fn_3_1FF7C_F_fn_8006F038)(Vec3 *, Vec3 *, s16);
-typedef void (*fn_3_1FF7C_F_fn_1_F7870)(Fn3_1FF7C_Camera *);
 typedef void (*fn_3_1FF7C_F_mathutil_mtxA_rotate_x)(s16);
 typedef void (*fn_3_1FF7C_F_mathutil_mtxA_rotate_y)(s16);
 typedef void (*fn_3_1FF7C_F_fn_1_56018)(s32);
@@ -1012,7 +966,6 @@ typedef void (*fn_3_1FF7C_F_lbl_8006DB74)(Vec3 *);
 typedef void (*fn_3_1FF7C_F_fn_1_151BDC)(void *);
 typedef void (*fn_3_1FF7C_F_lbl_8006DBAC)(Vec3 *);
 typedef CustomizeRoot  fn_3_20374_V_lbl_1_bss_38460;
-typedef struct fn_3_20374_lbl_1_data_1E5C0  fn_3_20374_V_lbl_1_data_1E5C0;
 typedef CustomizeObject * fn_3_20374_V_lbl_801A6D00;
 typedef struct fn_3_2BFB4_lbl_801A66B4  fn_3_20374_V_lbl_801A66B4;
 typedef void (*fn_3_20374_F_fn_3_1B130)(void *data, s16 x, s16 y, Rgba color);
@@ -1035,7 +988,6 @@ typedef s32 (*fn_3_20374_F_fn_3_1EC2C)(u32);
 typedef void (*fn_3_20374_F_fn_3_23724)(u32 arg0, u32 arg1, u32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
 typedef u32 (*fn_3_20374_F_fn_3_21300)(u32, u32, u32);
 typedef CustomizeRoot  fn_3_20748_V_lbl_1_bss_38460;
-typedef struct fn_3_20374_lbl_1_data_1E5C0  fn_3_20748_V_lbl_1_data_1E5C0;
 typedef CustomizeObject * fn_3_20748_V_lbl_801A6D00;
 typedef struct fn_3_2BFB4_lbl_801A66B4  fn_3_20748_V_lbl_801A66B4;
 typedef void (*fn_3_20748_F_fn_3_1B130)(void *data, s16 x, s16 y, Rgba color);
@@ -1058,11 +1010,9 @@ typedef s32 (*fn_3_20748_F_fn_3_1EC2C)(u32);
 typedef void (*fn_3_20748_F_fn_3_23724)(u32 arg0, u32 arg1, u32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
 typedef u32 (*fn_3_20748_F_fn_3_21300)(u32, u32, u32);
 typedef struct { u8 pad_0[0xC]; u8 *unk_C; }  fn_3_20B3C_V_lbl_1_bss_38460;
-typedef fn_3_20B3C_Camera  fn_3_20B3C_V_lbl_1_data_1E5C0;
 typedef fn_3_20B3C_Mtx * fn_3_20B3C_V_lbl_801A6D00;
 typedef f32 (*fn_3_20B3C_F_lbl_8006D188)(s16);
 typedef void (*fn_3_20B3C_F_fn_8006F038)(fn_3_20B3C_Vec *, fn_3_20B3C_Vec *, s16);
-typedef void (*fn_3_20B3C_F_fn_1_F7870)(fn_3_20B3C_Camera *);
 typedef void (*fn_3_20B3C_F_fn_1_870BC)(void *, s8, void *, s32, u8, f32);
 typedef void (*fn_3_20B3C_F_fn_1_56018)(s32);
 typedef void (*fn_3_20B3C_F_lbl_8006D784)(fn_3_20B3C_Vec *);
@@ -1144,11 +1094,9 @@ typedef u32 (*fn_3_2C164_F_fn_1_134AD4)(void);
 typedef u32 (*fn_3_2C164_F_fn_3_2B778)(s16, u32, u32, u32, u32);
 typedef fn_1_568F8_Pool  fn_3_2C290_V_lbl_1_rodata_28B0;
 typedef fn_3_2C290_Bss38460  fn_3_2C290_V_lbl_1_bss_38460;
-typedef fn_3_2C290_Light  fn_3_2C290_V_lbl_1_data_1E5C0;
 typedef fn_3_2C290_Fx * fn_3_2C290_V_lbl_801A6D00;
 typedef f32 (*fn_3_2C290_F_lbl_8006D188)(s16);
 typedef void (*fn_3_2C290_F_fn_8006F038)(fn_3_2C290_Vec *, fn_3_2C290_Vec *, s16);
-typedef void (*fn_3_2C290_F_fn_1_F7870)(fn_3_2C290_Light *);
 typedef void (*fn_3_2C290_F_mathutil_mtxA_rotate_y)(s16);
 typedef void (*fn_3_2C290_F_fn_1_870BC)(fn_1_568F8_Data *, s8, fn_1_568F8_Data *, s32, u8, f32);
 typedef void (*fn_3_2C290_F_fn_800725DC)(fn_1_568F8_Color);
@@ -1689,19 +1637,22 @@ CustomizeMessage lbl_3_data_4648[VERSION_SELECT(55, 55, 51)] = {
 Obj_3_bss_A2460 lbl_3_bss_A2460;
 Obj_3_bss_A2468 lbl_3_bss_A2468;
 
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .rodata 0x768..0x77B (0.7f and four
-   marker colours) precedes every literal of fn_3_1C278 and nothing in this TU loads it in that order: most
-   likely stripped static helpers stood here (the light turn mirrors the one in fn_3_1EC2C). */
+/* Loads the scene light turned 45 degrees about the vertical axis. */
 static void toolkit_b_turn_light(void) {
-    fn_3_2C290_Light light;
+    Light1E5C0 *src;
+    Light1E5C0 light;
+    f32 k;
     f32 a;
     f32 b;
 
-    light = *(fn_3_2C290_Light *)&lbl_1_data_1E5C0;
-    a = light.x * 0.7f;
-    b = light.y * 0.7f;
-    light.x = a - b;
-    light.y = a + b;
+    src = (Light1E5C0 *)&lbl_1_data_1E5C0;
+    k = 0.7f;
+    a = src->unk_C * k;
+    b = src->unk_10 * k;
+    light = *src;
+    light.unk_C = a - b;
+    light.unk_10 = a + b;
+    light.unk_14 = src->unk_14;
     fn_1_F7870(&light);
 }
 
@@ -2128,8 +2079,6 @@ void fn_3_1C8D0(s16 id, FontVertexCallback color, f32 alpha) {
         sprite.color.b = 80.0f + 80.0f * TOOLKIT_B_PULSE();                   \
     } while (0)
 
-#pragma opt_propagation off
-
 /* Colours of the unlit slot markers drawn by fn_3_1D338. */
 static const GXColor toolkit_b_dim_color0 = {0, 0, 0, 0};
 static const GXColor toolkit_b_dim_color1 = {0, 0, 0, 0};
@@ -2138,7 +2087,7 @@ static const GXColor toolkit_b_dim_color3 = {0, 0, 0, 0};
 static const GXColor toolkit_b_dim_color4 = {0, 0, 0, 0};
 static const GXColor toolkit_b_dim_color5 = {0, 0, 0, 0};
 
-static inline f32 fn_3_1D338_operand(f32 right, f32 left) { return left * right; }
+#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void fn_3_1D338(s16 kind) {
     struct fn_3_1D338_sprite sprite;
@@ -2146,9 +2095,6 @@ void fn_3_1D338(s16 kind) {
     f32 f31;
     f32 f30;
     f32 f29;
-    f32 v;
-    f32 w;
-    f32 clamped;
     f32 lab_t0;
 
     v29 = 640;
@@ -2163,18 +2109,9 @@ void fn_3_1D338(s16 kind) {
         (lbl_3_bss_F0.unk_24 & 0x20000000)) {
         if (lbl_3_bss_F0.unk_2A < 8.0f) {
             f29 = 8.0f;
-            {
-                f32 product = ((((s16)v29 * (f32)lbl_3_bss_F0.unk_2A)));
-                product *= ((0.125f));
-                v = product;
-            }
-clamped = 8.0f;
-clamped = (v < clamped) ? clamped : ((v > ( (s16)v29)) ? ( (s16)v29) : v);
-f30 = clamped;
+            f30 = CLAMP((s16)v29 * (f32)lbl_3_bss_F0.unk_2A / 8.0f, 8.0f, (s16)v29);
         } else if (lbl_3_bss_F0.unk_2A < 16) {
-            v = fn_3_1D338_operand((0.125f), ((62.0f * (lbl_3_bss_F0.unk_2A - 8.0f))));
-clamped = (v < ( 8.0f)) ? ( 8.0f) : ((v > ( 62.0f)) ? ( 62.0f) : v);
-f29 = clamped;
+            f29 = CLAMP(62.0f * (lbl_3_bss_F0.unk_2A - 8.0f) / 8.0f, 8.0f, 62.0f);
             f30 = (s16)v29;
         } else {
             f29 = 62.0f;
@@ -2183,15 +2120,11 @@ f29 = clamped;
     } else if ((lbl_3_bss_F0.unk_24 & 0x80000000) &&
                (lbl_3_bss_F0.unk_24 & 0x10000000)) {
         if (lbl_3_bss_F0.unk_2A < 8.0f) {
-            v = 62.0f * (1.0f - (lbl_3_bss_F0.unk_2A / 8.0f));
-clamped = (v < ( 8.0f)) ? ( 8.0f) : ((v > ( 62.0f)) ? ( 62.0f) : v);
-f29 = clamped;
+            f29 = CLAMP(62.0f * (1.0f - lbl_3_bss_F0.unk_2A / 8.0f), 8.0f, 62.0f);
             f30 = (s16)v29;
         } else if (lbl_3_bss_F0.unk_2A < 16) {
             f29 = 8.0f;
-            v = (s16)v29 * (1.0f - ((lbl_3_bss_F0.unk_2A - 8.0f) / 8.0f));
-clamped = (v < ( 8.0f)) ? ( 8.0f) : ((v > ( (s16)v29)) ? ( (s16)v29) : v);
-f30 = clamped;
+            f30 = CLAMP((s16)v29 * (1.0f - (lbl_3_bss_F0.unk_2A - 8.0f) / 8.0f), 8.0f, (s16)v29);
         } else {
             f30 = 8.0f;
             f29 = 8.0f;
@@ -2421,8 +2354,6 @@ f30 = clamped;
     }
 }
 
-#pragma opt_propagation reset
-
 #undef SETUP_SPRITE
 #undef SET_COLOR
 
@@ -2437,12 +2368,7 @@ static inline void set_target(void) {
 }
 
 s32 fn_3_1EC2C(void) {
-    Light1E5C0 *src;
     Entry7E6F0 *entry;
-    Light1E5C0 light;
-    f32 k;
-    f32 a;
-    f32 b;
 
     entry = &(*(Entry7E6F0 (*)[])&lbl_3_bss_7E6F0)[((Bss20 *)&lbl_3_bss_20)->unk_C2];
     fn_80008BEC(&((BssA2468 *)&lbl_3_bss_A2468)->unk_4, 0, 12);
@@ -2452,15 +2378,7 @@ s32 fn_3_1EC2C(void) {
     ((fn_3_1EC2C_F_fn_8006F038)fn_8006F038)(&((BssA2468 *)&lbl_3_bss_A2468)->unk_4, &((BssA2468 *)&lbl_3_bss_A2468)->unk_10, 0);
     lbl_8006DCDC();
 
-    src = &(*(Light1E5C0 *)&lbl_1_data_1E5C0);
-    k = 0.7f;
-    a = src->unk_C * k;
-    b = src->unk_10 * k;
-    light = *src;
-    light.unk_C = a - b;
-    light.unk_10 = a + b;
-    light.unk_14 = src->unk_14;
-    ((fn_3_1EC2C_F_fn_1_F7870)fn_1_F7870)(&light);
+    toolkit_b_turn_light();
 
     lbl_8006DCA4();
     lbl_8006E0B4(0.0f, -0.5f, 0.0f);
@@ -2496,11 +2414,7 @@ s32 fn_3_1EC2C(void) {
 }
 
 s32 fn_3_1EFE4(void) {
-    struct fn_3_1EFE4_lbl_1_data_1E5C0 *p_lbl_1_data_1E5C0;
     void *v0;
-    u32 v1, v2, v3, v4;
-    f32 v5, v6, v7;
-    f32 v9, v10;
     f32 v17;
     u32 v18;
     s16 v23;
@@ -2520,7 +2434,6 @@ s32 fn_3_1EFE4(void) {
     u32 v44;
     s16 part;
     f32 t28;
-    struct fn_3_1EFE4_lbl_1_data_1E5C0 loc_20;
     u32 loc_14[3];
     u32 loc_8[3];
     v0 = ((u8 *)&lbl_3_bss_7E084 + (*(s16 *)((u8 *)&lbl_3_bss_20 + 0xc2) * 10));
@@ -2536,17 +2449,7 @@ s32 fn_3_1EFE4(void) {
     }
     fn_8006F038( (Vec3 *)((fn_3_1EFE4_Sig_fn_8006F038_Vec3 *)((u8 *)&lbl_3_bss_A2468 + 4)), (Vec3 *)((fn_3_1EFE4_Sig_fn_8006F038_Vec3 *)((u8 *)&lbl_3_bss_A2468 + 16)), 0);
     lbl_8006DCDC();
-    v5 = 0.7f;
-    p_lbl_1_data_1E5C0 = &(*((struct fn_3_1EFE4_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0));
-    v6 = p_lbl_1_data_1E5C0->unk_C * v5;
-    v7 = p_lbl_1_data_1E5C0->unk_10 * v5;
-    v9 = v6 - v7;
-    v10 = v6 + v7;
-    loc_20 = *p_lbl_1_data_1E5C0;
-    loc_20.unk_C = v9;
-    loc_20.unk_10 = v10;
-    loc_20.unk_14 = p_lbl_1_data_1E5C0->unk_14;
-    fn_1_F7870(&loc_20);
+    toolkit_b_turn_light();
     lbl_8006DCA4();
     v17 = 0.0f;
     lbl_8006E0B4(v17, -0.5f, v17);
@@ -2686,22 +2589,14 @@ int fn_3_1F958(void) {
  u8 *key1;
  u8 *key2;
  u8 *entry;
- struct fn_3_1F958_lbl_1_data_1E5C0 *p_lbl_1_data_1E5C0;
  s32 i;
  s16 v0;
  s32 enabled;
  s32 flag;
- f32 v6;
- f32 v7;
- f32 v8;
- f32 v10;
- f32 v11;
- u32 v12,v13,v14,v15,v16,v17;
  f32 v18;
  u32 v19;
  f32 amount,alpha;
  f32 matrix[12];
- struct fn_3_1F958_lbl_1_data_1E5C0 loc_28;
  void *part1,*part2;
  v0=lbl_3_bss_F0.unk_8;
  v1=lbl_3_bss_F0.unk_6;
@@ -2717,14 +2612,7 @@ int fn_3_1F958(void) {
  }
  ((fn_3_1F958_F_fn_8006F038)fn_8006F038)((fn_3_1F958_Sig_fn_8006F038_Vec3 *)((u8 *)&lbl_3_bss_A2468+4),(fn_3_1F958_Sig_fn_8006F038_Vec3 *)((u8 *)&lbl_3_bss_A2468+16),0);
  lbl_8006DCDC();
- v6=0.7f;
- p_lbl_1_data_1E5C0=(struct fn_3_1F958_lbl_1_data_1E5C0 *)&(*(struct fn_3_1F958_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0);
- v7=p_lbl_1_data_1E5C0->unk_C*v6;
- v8=p_lbl_1_data_1E5C0->unk_10*v6;
- v10=v7-v8;v11=v7+v8;
- loc_28=*p_lbl_1_data_1E5C0;
- loc_28.unk_C=v10;loc_28.unk_10=v11;loc_28.unk_14=p_lbl_1_data_1E5C0->unk_14;
- fn_1_F7870(&loc_28);
+    toolkit_b_turn_light();
  lbl_8006DCA4();
  v18=0.0f;
  lbl_8006E0B4(v18,-0.5f,v18);
@@ -2793,11 +2681,6 @@ int fn_3_1F958(void) {
 
 s32 fn_3_1FF7C(void) {
     Obj_3_bss_F0 *state = &lbl_3_bss_F0;
-    Fn3_1FF7C_Camera cam;
-    Fn3_1FF7C_Camera *src;
-    f32 k;
-    f32 x;
-    f32 y;
     Fn3_1FF7C_Entry *entries;
     Fn3_1FF7C_Model *model;
     s16 i;
@@ -2818,15 +2701,7 @@ s32 fn_3_1FF7C(void) {
     ((fn_3_1FF7C_F_fn_8006F038)fn_8006F038)((Vec3 *)&lbl_3_bss_A2468.pad_0[4], (Vec3 *)&lbl_3_bss_A2468.pad_0[0x10], 0);
 
     lbl_8006DCDC();
-    src = &(*(fn_3_1FF7C_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0);
-    k = 0.7f;
-    x = src->pos.x * k;
-    y = src->pos.y * k;
-    cam = *src;
-    cam.pos.x = x - y;
-    cam.pos.y = x + y;
-    cam.pos.z = src->pos.z;
-    ((fn_3_1FF7C_F_fn_1_F7870)fn_1_F7870)(&cam);
+    toolkit_b_turn_light();
 
     lbl_8006DCA4();
     lbl_8006E0B4(0.0f, -0.5f, 0.0f);
@@ -2860,15 +2735,13 @@ s32 fn_3_1FF7C(void) {
 }
 
 s32 fn_3_20374(struct fn_3_20374_Arg0 *arg0) {
-struct fn_3_20374_lbl_1_data_1E5C0 *p_lbl_1_data_1E5C0;
 Entry *v14,*v16;
 s16 v13,v15,v17;
 s32 v20;
 u32 v19,v28,v25;
-f32 v1,v2,v3,v18;
+f32 v18;
 
 f32 loc_54[12];
-struct fn_3_20374_lbl_1_data_1E5C0 loc_20;
 struct fn_3_20374_Arg0 loc_14;
 f32 loc_8[3];
 loc_14=*arg0;
@@ -2877,15 +2750,7 @@ fn_80008BEC(&lbl_3_bss_A2468.pad_0[16],0,12);
 lbl_3_bss_A2468.unk_14=loc_14.unk_4;
 ((fn_3_20374_F_fn_8006F038)fn_8006F038)( (Vec3 *)((Sig_fn_8006F038_Vec3*)&lbl_3_bss_A2468.pad_0[4]), (Vec3 *)((Sig_fn_8006F038_Vec3*)&lbl_3_bss_A2468.pad_0[16]),0);
 lbl_8006DCDC();
-v1=0.7f;
-p_lbl_1_data_1E5C0=&(*(fn_3_20374_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0);
-v2=(p_lbl_1_data_1E5C0->unk_C*v1);
-v3=(p_lbl_1_data_1E5C0->unk_10*v1);
-loc_20=*p_lbl_1_data_1E5C0;
-loc_20.unk_C=v2-v3;
-loc_20.unk_10=v2+v3;
-loc_20.unk_14=p_lbl_1_data_1E5C0->unk_14;
-fn_1_F7870(&loc_20);
+    toolkit_b_turn_light();
 for(v13=0;v13<7;v13++) {
 f32 row;
 f32 index=v13;
@@ -2937,13 +2802,11 @@ return 0;
 }
 
 s32 fn_3_20748(struct fn_3_20748_Arg0 *arg0) {
-struct fn_3_20374_lbl_1_data_1E5C0 *p_lbl_1_data_1E5C0;
 fn_3_20748_Entry *v14,*v16;
 s16 v13,v15,v17;
 u32 v19,v28,v25;
-f32 v1,v2,v3,v18;
+f32 v18;
 f32 loc_54[12];
-struct fn_3_20374_lbl_1_data_1E5C0 loc_20;
 struct fn_3_20748_Arg0 loc_14;
 f32 loc_8[3];
 s16 lo, hi;
@@ -2953,15 +2816,7 @@ fn_80008BEC(&lbl_3_bss_A2468.pad_0[16],0,12);
 lbl_3_bss_A2468.unk_14=loc_14.unk_4;
 ((fn_3_20748_F_fn_8006F038)fn_8006F038)( (Vec3 *)((Sig_fn_8006F038_Vec3*)&lbl_3_bss_A2468.pad_0[4]), (Vec3 *)((Sig_fn_8006F038_Vec3*)&lbl_3_bss_A2468.pad_0[16]),0);
 lbl_8006DCDC();
-v1=0.7f;
-p_lbl_1_data_1E5C0=&(*(fn_3_20748_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0);
-v2=(p_lbl_1_data_1E5C0->unk_C*v1);
-v3=(p_lbl_1_data_1E5C0->unk_10*v1);
-loc_20=*p_lbl_1_data_1E5C0;
-loc_20.unk_C=v2-v3;
-loc_20.unk_10=v2+v3;
-loc_20.unk_14=p_lbl_1_data_1E5C0->unk_14;
-fn_1_F7870(&loc_20);
+    toolkit_b_turn_light();
 for(v13=0;v13<7;v13++) {
 f32 index=v13;
 f32 spacing=3.5999999046325684f;
@@ -3042,12 +2897,9 @@ const f32 lbl_3_rodata_A3C = 0.0f;
 s32 fn_3_20B3C(s16 *arg0) {
     s16 order[4] = {0, 3, 2, 1};
     s16 base[4] = {0, 1, 2, 3};
-    fn_3_20B3C_Camera *src;
     f32 mtx[12];
-    fn_3_20B3C_Camera cam;
     fn_3_20B3C_Vec pos;
     Obj_3_bss_140_Elem0 *entry;
-    f32 k;
     f32 x;
     f32 y;
     f32 r;
@@ -3071,15 +2923,7 @@ s32 fn_3_20B3C(s16 *arg0) {
     ((fn_3_20B3C_F_fn_8006F038)fn_8006F038)((fn_3_20B3C_Vec *)&lbl_3_bss_A2468.pad_0[4], (fn_3_20B3C_Vec *)&lbl_3_bss_A2468.pad_0[0x10], 0);
 
     lbl_8006DCDC();
-    src = &(*(fn_3_20B3C_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0);
-    k = 0.7f;
-    x = src->unk_C.x * k;
-    y = src->unk_C.y * k;
-    cam = *src;
-    cam.unk_C.x = x - y;
-    cam.unk_C.y = x + y;
-    cam.unk_C.z = src->unk_C.z;
-    ((fn_3_20B3C_F_fn_1_F7870)fn_1_F7870)(&cam);
+    toolkit_b_turn_light();
 
     r = 5.211764812469482f;
     for (i = 0; i < 4; i++) {
@@ -4052,10 +3896,6 @@ void fn_3_240DC(const struct FontDrawPacket *packet, struct FontVertex *vertices
     fn_1_5233C(packet, vertices);
 }
 
-
-/* Literal-pool primer: reproduces the TU's .rodata pool ahead of this
-   function (other functions' literals and aggregate initializers). */
-
 static inline void fn_3_24138_print_weight(const char *format, const s32 *value) {
     union {
         s32 value;
@@ -4358,8 +4198,6 @@ void fn_3_24BC0(s16 arg0, u32 arg1, u32 arg2, u32 arg3, f32 arg4, f32 arg5, f32 
 #undef PW
 #undef RF
 #undef RW
-
-#define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
 void fn_3_255DC(void) {
     s16 mode;
@@ -4698,8 +4536,6 @@ void fn_3_255DC(void) {
     fn_3_1C278(lbl_3_bss_20.machine, lbl_3_bss_20.parts[0].id, lbl_3_bss_20.parts[1].id, lbl_3_bss_20.parts[2].id, NULL, 1.0f);
 }
 
-#undef CLAMP
-
 void fn_3_268D0(fn_3_268D0_CustomizeObject *self) {
     Color color;
     u32 value;
@@ -4884,13 +4720,7 @@ void fn_3_26A34(s16 x, s16 y, s16 z) {
     }
 }
 
-#pragma opt_propagation off
-
 void fn_3_273F4(void) {
-f32 h;
-f32 w;
-f32 y;
-f32 x;
 fn_3_273F4_Pool *pool;
 s16 mode;
 Obj_3_bss_20_273F4 *cfg;
@@ -4903,16 +4733,12 @@ FontDrawPacket pkt;
 state = (Obj_3_bss_F0_273F4 *)&lbl_3_bss_F0;
 mode = state->unk_A;
 ((fn_3_273F4_F_fn_1_133DBC)fn_1_133DBC)((void *)1);
-x = 147.0f;
-y = 0.0f;
-w = lbl_3_bss_241E0.unk_20;
-h = lbl_3_bss_241E0.unk_24;
 lbl_3_bss_241E0.unk_38 = 0;
 lbl_3_bss_241E0.unk_58 = 0;
-lbl_3_bss_241E0.unk_0 = x;
-lbl_3_bss_241E0.unk_4 = y;
-lbl_3_bss_241E0.unk_8 = w;
-lbl_3_bss_241E0.unk_C = h;
+lbl_3_bss_241E0.unk_0 = 147.0f;
+lbl_3_bss_241E0.unk_4 = 0.0f;
+lbl_3_bss_241E0.unk_8 = lbl_3_bss_241E0.unk_20;
+lbl_3_bss_241E0.unk_C = lbl_3_bss_241E0.unk_24;
 fn_1_8D1EC( ((struct Sig_fn_1_8D1EC_fn_1_8D210_car *)&lbl_3_bss_241E0), (s32 (*)(u32))fn_3_1FF7C, 0);
 fn_1_134AD4();
 if (fn_3_837C(lbl_3_bss_F0.unk_8) == 1) {
@@ -5031,8 +4857,6 @@ fn_1_4F734(&pkt);
 fn_3_1C278(lbl_3_bss_20.machine, lbl_3_bss_20.parts[0].id, lbl_3_bss_20.parts[1].id,
 lbl_3_bss_20.parts[2].id, 0, 1.0f);
 }
-
-#pragma opt_propagation reset
 
 void fn_3_278F8(s16 x, s16 y, s16 z, s16 value, s16 id, s16 enabled, s16 level, s16 special,
                 u32 icon, s16 left, s16 right) {
@@ -6401,25 +6225,19 @@ void fn_3_2C164(void) {
     fn_1_138120(fn_3_2B750(TOOLKIT_B_MSG(49), lbl_3_bss_F0.unk_A));
 }
 
-#pragma opt_propagation off
-
-/* WARNING: compiler-diff device, not original code: layout stub. Retail .bss keeps the fade counter
-   (0x34) ahead of the two light vectors and the saved position, but fn_3_2C290 reaches the vectors
-   first: most likely a stripped static reset helper stood here. */
-static void toolkit_b_layout_bss_order(void) {
-    lbl_3_bss_A2494 = 0;
-    lbl_3_bss_A2498.x = 0.0f;
-    lbl_3_bss_A24A4.a = 0;
-    lbl_3_bss_A24B0.x = 0;
+/* Fade level of the machine view, 0 to 15, from the negated frame counter. */
+static s32 toolkit_b_fade(void) {
+    return CLAMP(-lbl_3_bss_A2494, 0, 15);
 }
 
 static inline void fn_3_2C290_place(fn_3_2C290_Vec *pos) {
     f32 angle;
-    s32 deg;
+    s16 deg;
 
-    deg = 0;
+    deg = 0; /* retail wraps the fixed angle at run time */
+    deg %= 360;
     pos->y = 0.0f;
-    angle = 182.04445f * (s16)(deg % 360);
+    angle = 182.04445f * deg;
     {
         f32 radius;
         f32 sine = ((fn_3_2C290_F_lbl_8006D188)lbl_8006D188)(angle);
@@ -6441,40 +6259,18 @@ void fn_3_2C290(fn_3_2C290_Arg *arg0) {
     fn_3_2C290_Model *model;
     s16 i;
     fn_3_2C290_Vec pos;
-    f32 angle;
-    f32 factor;
-    f32 sourceX;
-    f32 a;
-    f32 b;
-    s32 fade;
     fn_3_2C290_Racer *racer;
 
     racer = arg0->racer;
     ((fn_3_2C290_F_fn_8006F038)fn_8006F038)((fn_3_2C290_Vec *)&lbl_3_bss_A2498, (fn_3_2C290_Vec *)&lbl_3_bss_A24A4, 0);
     lbl_8006DCDC();
 
-{
-    fn_3_2C290_Light light;
-    /* rotate the light direction by 45 degrees */
-    light = (*(fn_3_2C290_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0);
-    {
-        factor = 0.7f;
-        sourceX = (*(fn_3_2C290_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0).x;
-        a = sourceX * factor;
-        b = (*(fn_3_2C290_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0).y * factor;
-    }
-    light.x = a - b;
-    light.y = a + b;
-    light.z = (*(fn_3_2C290_V_lbl_1_data_1E5C0 *)&lbl_1_data_1E5C0).z;
-    ((fn_3_2C290_F_fn_1_F7870)fn_1_F7870)(&light);
-}
+    toolkit_b_turn_light();
 
     fn_3_2C290_place(&pos);
     ((fn_3_2C290_F_mathutil_mtxA_rotate_y)mathutil_mtxA_rotate_y)(182.04445f * (360 - lbl_801A66A0 % 360));
 
-    fade = -lbl_3_bss_A2494;
-    fade = (fade < 0) ? 0 : ((fade > 15) ? 15 : fade);
-    fn_80077B04(1.0f - fade / 15.0f);
+    fn_80077B04(1.0f - toolkit_b_fade() / 15.0f);
 
     if (lbl_3_bss_A2494 >= -1) {
         model = *(*(fn_3_2C290_V_lbl_1_bss_38460 *)&lbl_1_bss_38460).holder->model;
@@ -6507,11 +6303,6 @@ void fn_3_2C290(fn_3_2C290_Arg *arg0) {
     }
 }
 
-#pragma opt_propagation reset
-
-
-#define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
-
 static const fn_3_2C73C_Word3 fn_3_2C73C_init = {0, 0, 0};
 
 static inline void fn_3_2C73C_set(fn_3_2C73C_Vec *out, f32 z, f32 y, f32 x) {
@@ -6529,8 +6320,6 @@ static inline void fn_3_2C73C_lerp(fn_3_2C73C_Vec *a, fn_3_2C73C_Vec *b,
     lbl_3_bss_A24B0 = *src;
     fn_3_2C73C_set(&lbl_3_bss_A2498, z, y, x);
 }
-
-#pragma opt_lifetimes off
 
 void fn_3_2C73C(u32 arg0, fn_3_2C73C_Obj **ctx, fn_3_2C73C_Vec *a, fn_3_2C73C_Vec *b,
                 const fn_3_2C73C_Src *src, f32 value, f32 max) {
@@ -6559,6 +6348,3 @@ void fn_3_2C73C(u32 arg0, fn_3_2C73C_Obj **ctx, fn_3_2C73C_Vec *a, fn_3_2C73C_Ve
     }
     ((fn_3_2C73C_F_fn_1_8D1EC)fn_1_8D1EC)(&lbl_3_bss_241E0, (u32 (*)(void *))fn_3_2C290, ctx);
 }
-
-#pragma opt_lifetimes reset
-
