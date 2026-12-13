@@ -531,6 +531,12 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                                     ds = {b - a - sum(growth for _, end, growth in resizes if end <= a)
                                           for a in here for b in there}
                                     cands = ds if cands is None else cands & ds
+                            if cands is not None and len(cands) > 1:
+                                # Several occurrences fit: the one beside the symbol that follows
+                                # the section in both tables.
+                                cands &= {rg_syms[s][1] - a for s, (ssec, a, _) in us_syms.items()
+                                          if ssec == sec and a == hi and s in rg_syms
+                                          and rg_syms[s][0] == sec}
                         if cands is not None and len(cands) == 1:
                             deltas = cands
                     if len(deltas) != 1:

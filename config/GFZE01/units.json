@@ -935,7 +935,7 @@
       "TRK_main"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-str",
@@ -3098,7 +3098,7 @@
       "AXRegisterCallback"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true
   },
@@ -3120,7 +3120,7 @@
     "source": "dol/ax/AXComp.c",
     "symbols": [],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": []
   },
@@ -3129,7 +3129,7 @@
     "source": "dol/ax/DSPCode.c",
     "symbols": [],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": []
   },
@@ -3170,7 +3170,7 @@
       "AXSetVoiceAdpcmLoop"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
     "collapsed": true
@@ -3585,7 +3585,7 @@
       "lbl_80095EC0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "data": true,
     "mw_version": null,
     "extra_cflags": []
@@ -3608,7 +3608,7 @@
       "lbl_801319E0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "data": true,
     "mw_version": null,
     "extra_cflags": []
@@ -3620,7 +3620,7 @@
       "lbl_801A6D30"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01"],
     "data": true,
     "mw_version": null,
     "extra_cflags": []
@@ -3885,7 +3885,7 @@
       "AXGetMode"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": []
   },
@@ -3898,7 +3898,7 @@
       "AXFXSetHooks"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true
   },
@@ -3936,7 +3936,7 @@
       "fn_8003BD78"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
     "collapsed": true
@@ -5308,7 +5308,7 @@
       "AIRegisterDMACallback"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01"],
     "mw_version": "GC/1.2.5n"
   },
   {
@@ -5372,7 +5372,7 @@
       "parse_format"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZP01"],
     "mw_version": "GC/2.6",
     "extra_cflags": [
       "-use_lmw_stmw",
