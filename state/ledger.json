@@ -41416,7 +41416,7 @@
   {
    "symbol": "__kernel_rem_pio2",
    "module": "main",
-   "unit": "dol/__kernel_rem_pio2.c",
+   "unit": "dol/runtime/k_rem_pio2.c",
    "addr": 2148035920,
    "size": 3668,
    "status": "matched",

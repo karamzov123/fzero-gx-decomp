@@ -1096,7 +1096,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__kernel_rem_pio2.c",
+    "source": "dol/runtime/k_rem_pio2.c",
     "symbols": [
       "__kernel_rem_pio2"
     ],
