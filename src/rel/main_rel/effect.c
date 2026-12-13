@@ -953,7 +953,7 @@ struct Fn1_5C83CObject {
 struct fn_1_5CA00_Arg0 { u8 pad_0[0x18]; s16 unk_18; u8 pad_1A[0x22]; Fn183D28Vec3 unk_3C; };
 
 /* fn_1_5CA00 */
-struct Draw5CA { f32 width,height; u32 mtx[12]; u32 flags; s8 r; u8 g,b,a; };
+struct Draw5CA { f32 width,height; u32 mtx[12]; u32 flags; u8 color[4]; };
 
 /* fn_1_5D014 */
 typedef struct Fn1_5D014Object {
@@ -5549,13 +5549,9 @@ static inline void load_car_matrix(struct fn_1_5CA00_Arg0 *car) {
 
 static inline f32 draw_max(f32 a, f32 b) { a = (a > b) ? a : b; return a; }
 
-/* Keep the metadata commit after the alpha write, but allow its read to hoist. */
-/* WARNING: compiler-diff device, not original code: volatile stores order the metadata writes (2 words without) */
-static inline void init_draw_metadata(struct Draw5CA *d) { *(volatile u8 *)&d->a=255; *(volatile u32 *)&d->flags=d->flags|2; }
-
 #define CLAMP255(v) ((v) < 0.0 ? 0.0 : (v) > 255.0 ? 255.0 : (v))
 
-#define COLORS(R) { d.r=(u8)CLAMP255(1.5*(u32)(R)); d.g=(u8)CLAMP255(1.5*(u32)d.g); d.b=(u8)CLAMP255(1.5*(u32)d.b); }
+#define COLORS(R) { d.color[0]=(u8)CLAMP255(1.5*(u32)(R)); d.color[1]=(u8)CLAMP255(1.5*(u32)d.color[1]); d.color[2]=(u8)CLAMP255(1.5*(u32)d.color[2]); }
 
 void fn_1_5CA00(struct fn_1_5CA00_Arg0 *arg0) {
  u32 model;
@@ -5568,7 +5564,6 @@ void fn_1_5CA00(struct fn_1_5CA00_Arg0 *arg0) {
  Triple loc_C;
  s16 ax,ay;
  f32 z,y,x,t;
- s32 red;
  fn_1_862D4(arg0->unk_18,&loc_C);
  model=*(u32 *)((u8 *)arg0+52);
  lbl_8006DC6C((u8 *)arg0+184);
@@ -5584,8 +5579,12 @@ void fn_1_5CA00(struct fn_1_5CA00_Arg0 *arg0) {
  memset(&d,0,64);
  scale=FIELD(40);
  d.width=0.7071067690849304f*scale;
- red=(255.0f*FIELD(28)); d.r=red; d.g=(255.0f*FIELD(32)); d.b=(255.0f*FIELD(36)); init_draw_metadata(&d);
- if(mode==1) COLORS((u8)d.r) else COLORS((u8)d.r)
+ d.color[0]=255.0f*FIELD(28);
+ d.color[1]=255.0f*FIELD(32);
+ d.color[2]=255.0f*FIELD(36);
+ d.color[3]=255;
+ d.flags|=2;
+ if(mode==1) COLORS(d.color[0]) else COLORS(d.color[0])
  zero=0.0f; half=0.5f;
  draw_mtx=d.mtx;
  for(i=mode;i!=0;i--) {
