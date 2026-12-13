@@ -537,7 +537,7 @@ dol/trk/MWCriticalSection_gc.c:
 dol/amcstubs/AmcExi2Stubs.c:
 	.text       start:0x8008FED4 end:0x8008FEDC align:4
 
-dol/Hu_IsStub.c:
+dol/odenotstub/odenotstub.c:
 	.text       start:0x8008FEDC end:0x8008FEE4 align:4
 
 dol/trk/notify.c:

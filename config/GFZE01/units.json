@@ -749,7 +749,7 @@
   },
   {
     "module": "main",
-    "source": "dol/Hu_IsStub.c",
+    "source": "dol/odenotstub/odenotstub.c",
     "symbols": [
       "Hu_IsStub"
     ],
