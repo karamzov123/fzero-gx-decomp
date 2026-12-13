@@ -1,9 +1,7 @@
 #include "dol/gcci.h"
 
 /* gcci_sub.c: the mode word is set here and tested by GCCI's DVD reader. */
-#pragma explicit_zero_data on
 GcCiReadMode lbl_801322C8 = {0, 0};
-#pragma explicit_zero_data reset
 
 char lbl_80188870[256];
 

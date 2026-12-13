@@ -167,8 +167,6 @@ s32 ADXT_GetNumChan(ADXTHandle *handle);
 s32 ADXT_GetSfreq(ADXTHandle *handle);
 void ADXT_Destroy(ADXTHandle *arg0);
 
-#pragma readonly_strings on
-#pragma section sconst_type ".rodata" ".rodata" data_mode=far_abs
 
 
 s32 ADXT_InsertSilence(ADXTHandle *handle, s32 channels, s32 samples) {
