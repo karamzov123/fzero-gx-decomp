@@ -582,12 +582,6 @@ static inline void toggleSubtitles(void) {
 }
 #endif
 
-static inline u16 padWord(u16 *field, s32 port) {
-    port *= sizeof(PadInput) / sizeof(u16);
-    field += port;
-    return *field;
-}
-
 void fn_5_4C8(void) {
     u32 flags;
     s32 a;
@@ -607,21 +601,19 @@ void fn_5_4C8(void) {
             b = 0;
             a = 0;
         } else if (!(sPadPort < 0 || sPadPort >= 4)) {
-            u16 buttons = padWord(&lbl_1_bss_9F8[0].pressed.buttons, sPadPort);
-            a = (buttons >> 8) & 1;
-            b = (buttons >> 9) & 1;
+            a = PAD_BIT(lbl_1_bss_9F8[sPadPort].pressed.buttons, 8);
+            b = PAD_BIT(lbl_1_bss_9F8[sPadPort].pressed.buttons, 9);
 #if VERSION != VERSION_JPN
-            x = (buttons >> 4) & 1;
+            x = PAD_BIT(lbl_1_bss_9F8[sPadPort].pressed.buttons, 4);
 #endif
-            y = (buttons >> 12) & 1;
+            y = PAD_BIT(lbl_1_bss_9F8[sPadPort].pressed.buttons, 12);
         } else {
-            u16 buttons = lbl_1_bss_9F8[0].pressed.buttons;
-            a = (buttons >> 8) & 1;
-            b = (buttons >> 9) & 1;
+            a = PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8);
+            b = PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 9);
 #if VERSION != VERSION_JPN
-            x = (buttons >> 4) & 1;
+            x = PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 4);
 #endif
-            y = (buttons >> 12) & 1;
+            y = PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 12);
         }
         if ((sSkipMask & 1) && a != 0) {
             flags |= 1;
@@ -635,6 +627,7 @@ void fn_5_4C8(void) {
             toggleSubtitles();
         }
 #elif VERSION == VERSION_PAL
+        /* the other languages always keep their subtitles on */
         if (x != 0 && sLanguage == 0) {
             toggleSubtitles();
         }
