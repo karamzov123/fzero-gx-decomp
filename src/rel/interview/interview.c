@@ -995,16 +995,13 @@ extern char lbl_17_data_6287C[13];
 extern char lbl_17_data_628A4[8];
 extern char lbl_17_data_628AC[9];
 
-#pragma explicit_zero_data on
-__declspec(section ".data") Obj_17_data_0 lbl_17_data_0 __attribute__((aligned(8))) = {
+Obj_17_data_0 lbl_17_data_0 = {
     {0x00U, 0x00U, 0x00U, 0xFAU, 0x3CU, 0x23U, 0xD7U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0xBFU, 0x5BU, 0x64U, 0x5AU, 0x3FU, 0x15U, 0xC2U, 0x8FU, 0xBFU, 0xBEU, 0x14U, 0x7BU, 0xBEU, 0x53U, 0xF7U, 0xCFU},
     0.782000005f,
     {0x3DU, 0xDDU, 0x2FU, 0x1BU, 0x41U, 0xF0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0xBFU, 0x37U, 0x4BU, 0xC7U, 0x3FU, 0x20U, 0xC4U, 0x9CU, 0xBFU, 0x92U, 0x0CU, 0x4AU, 0xBEU, 0x53U, 0xF7U, 0xCFU, 0x3FU, 0x48U, 0x31U, 0x27U, 0x3DU, 0xDDU, 0x2FU, 0x1BU, 0x41U, 0xF0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0xC8U, 0x3CU, 0x23U, 0xD7U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3FU, 0x80U, 0x41U, 0x89U, 0x3FU, 0x87U, 0xAEU, 0x14U, 0xBEU, 0xE1U, 0x47U, 0xAEU, 0x3BU, 0xC4U, 0x9BU, 0xA6U, 0x3FU, 0x4AU, 0x3DU, 0x71U, 0xBDU, 0x23U, 0xD7U, 0x0AU, 0x41U, 0xE8U, 0xCCU, 0xCDU, 0xFFU, 0xFFU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0xACU, 0x08U, 0x31U, 0x3FU, 0x05U, 0xE3U, 0x54U, 0xBFU, 0x12U, 0xF1U, 0xAAU, 0xBDU, 0x0FU, 0x5CU, 0x29U, 0x3FU, 0x52U, 0xB0U, 0x21U, 0xBCU, 0xACU, 0x08U, 0x31U, 0x41U, 0xE8U, 0xCCU, 0xCDU, 0xFFU, 0xFFU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0xC8U, 0x3CU, 0x23U, 0xD7U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0xBDU, 0x65U, 0x60U, 0x42U, 0x3FU, 0x41U, 0x06U, 0x25U, 0xBFU, 0x86U, 0x87U, 0x2BU, 0xBCU, 0xBCU, 0x6AU, 0x7FU, 0x3FU, 0x3DU, 0xF3U, 0xB6U, 0xBEU, 0xF6U, 0x45U, 0xA2U, 0x41U, 0xE8U, 0x00U, 0x00U, 0xFFU, 0xFFU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0xBDU, 0x65U, 0x60U, 0x42U, 0x3FU, 0x41U, 0x06U, 0x25U, 0xBFU, 0x86U, 0x87U, 0x2BU, 0xBCU, 0xBCU, 0x6AU, 0x7FU, 0x3FU, 0x3DU, 0xF3U, 0xB6U, 0xBEU, 0xF6U, 0x45U, 0xA2U, 0x41U, 0xE8U, 0x00U, 0x00U, 0xFFU, 0xFFU, 0x00U, 0x00U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0xC8U, 0x3CU, 0x23U, 0xD7U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0xBEU, 0x34U, 0x39U, 0x58U, 0x3FU, 0x50U, 0xA3U, 0xD7U, 0xBFU, 0x98U, 0x31U, 0x27U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3FU, 0x49U, 0xBAU, 0x5EU, 0xBAU, 0x83U, 0x12U, 0x6FU, 0x41U, 0xF0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0xBFU, 0x43U, 0xD7U, 0x0AU, 0x3FU, 0x1BU, 0x64U, 0x5AU, 0xBFU, 0x99U, 0xDBU, 0x23U, 0xBEU, 0x5BU, 0x22U, 0xD1U, 0x3FU, 0x3EU, 0x35U, 0x3FU, 0x3BU, 0xA3U, 0xD7U, 0x0AU, 0x41U, 0xF0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0xFFU, 0xFFU, 0xFFU, 0xFFU, 0x3CU, 0x23U, 0xD7U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0xBFU, 0x0FU, 0x1AU, 0xA0U, 0x3FU, 0x35U, 0xC2U, 0x8FU, 0xBFU, 0xBDU, 0xB2U, 0x2DU, 0xBFU, 0x13U, 0x74U, 0xBCU, 0x3FU, 0x2FU, 0x9DU, 0xB2U, 0x3EU, 0x0AU, 0x3DU, 0x71U, 0x41U, 0xA8U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0xBDU, 0xD2U, 0xF1U, 0xAAU, 0x3FU, 0x25U, 0xA1U, 0xCBU, 0xBFU, 0x90U, 0x83U, 0x12U, 0x3CU, 0x54U, 0xFDU, 0xF4U, 0x3FU, 0x56U, 0x87U, 0x2BU, 0x3EU, 0x4FU, 0xDFU, 0x3BU, 0x41U, 0xA8U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U}
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1A4[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1A4[4] = {
 {
     260,
     0.00999999978f,
@@ -1082,10 +1079,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1A4[4] __attribute__
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2F4[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2F4[7] = {
 {
     160,
     0.00999999978f,
@@ -1220,10 +1215,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2F4[7] __attribute__
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_540[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_540[5] = {
 {
     210,
     0.00999999978f,
@@ -1320,10 +1313,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_540[5] __attribute__
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_6E4[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_6E4[6] = {
 {
     110,
     0.00999999978f,
@@ -1439,10 +1430,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_6E4[6] __attribute__
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_8DC[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_8DC[8] = {
 {
     150,
     0.00999999978f,
@@ -1596,10 +1585,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_8DC[8] __attribute__
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_B7C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_B7C[6] = {
 {
     160,
     0.00999999978f,
@@ -1715,10 +1702,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_B7C[6] __attribute__
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_D74[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_D74[8] = {
 {
     180,
     0.00999999978f,
@@ -1872,10 +1857,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_D74[8] __attribute__
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1014[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1014[7] = {
 {
     110,
     0.00999999978f,
@@ -2010,10 +1993,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1014[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1260[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1260[7] = {
 {
     180,
     0.00999999978f,
@@ -2148,10 +2129,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1260[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_14AC[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_14AC[8] = {
 {
     130,
     0.00999999978f,
@@ -2305,10 +2284,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_14AC[8] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_174C[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_174C[9] = {
 {
     160,
     0.00999999978f,
@@ -2481,10 +2458,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_174C[9] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1A40[12] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1A40[12] = {
 {
     150,
     0.00999999978f,
@@ -2714,10 +2689,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1A40[12] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1E30[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1E30[9] = {
 {
     130,
     0.00999999978f,
@@ -2890,10 +2863,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1E30[9] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2124[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2124[10] = {
 {
     160,
     0.00999999978f,
@@ -3085,10 +3056,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2124[10] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_246C[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_246C[9] = {
 {
     160,
     0.00999999978f,
@@ -3261,10 +3230,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_246C[9] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2760[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2760[9] = {
 {
     160,
     0.00999999978f,
@@ -3437,10 +3404,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2760[9] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2A54[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2A54[7] = {
 {
     160,
     0.00999999978f,
@@ -3575,10 +3540,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2A54[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2CA0[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2CA0[6] = {
 {
     160,
     0.00999999978f,
@@ -3694,10 +3657,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2CA0[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2E98[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2E98[7] = {
 {
     120,
     0.00999999978f,
@@ -3832,10 +3793,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2E98[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_30E4[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_30E4[7] = {
 {
     120,
     0.00999999978f,
@@ -3970,10 +3929,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_30E4[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3330[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3330[6] = {
 {
     160,
     0.00999999978f,
@@ -4089,10 +4046,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3330[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3528[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3528[7] = {
 {
     160,
     0.00999999978f,
@@ -4227,10 +4182,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3528[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3774[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3774[9] = {
 {
     190,
     0.00999999978f,
@@ -4403,10 +4356,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3774[9] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3A68[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3A68[7] = {
 {
     220,
     0.00999999978f,
@@ -4541,10 +4492,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3A68[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3CB4[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3CB4[7] = {
 {
     200,
     0.00999999978f,
@@ -4679,10 +4628,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3CB4[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3F00[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3F00[6] = {
 {
     210,
     0.00999999978f,
@@ -4798,10 +4745,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3F00[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_40F8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_40F8[7] = {
 {
     220,
     0.00999999978f,
@@ -4936,10 +4881,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_40F8[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4344[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4344[8] = {
 {
     160,
     0.00999999978f,
@@ -5093,10 +5036,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4344[8] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_45E4[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_45E4[8] = {
 {
     200,
     0.00999999978f,
@@ -5250,10 +5191,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_45E4[8] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4884[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4884[9] = {
 {
     140,
     0.00999999978f,
@@ -5426,10 +5365,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4884[9] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4B78[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4B78[6] = {
 {
     220,
     0.00999999978f,
@@ -5545,10 +5482,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4B78[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4D70[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4D70[7] = {
 {
     220,
     0.00999999978f,
@@ -5683,10 +5618,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4D70[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4FBC[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4FBC[4] = {
 {
     260,
     0.00999999978f,
@@ -5764,10 +5697,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4FBC[4] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_510C[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_510C[4] = {
 {
     260,
     0.00999999978f,
@@ -5845,10 +5776,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_510C[4] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_525C[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_525C[5] = {
 {
     210,
     0.00999999978f,
@@ -5945,10 +5874,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_525C[5] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5400[4] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5400[4] = {
 {
     210,
     0.00999999978f,
@@ -6026,10 +5953,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5400[4] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5550[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5550[5] = {
 {
     210,
     0.00999999978f,
@@ -6126,10 +6051,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5550[5] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_56F4[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_56F4[5] = {
 {
     260,
     0.00999999978f,
@@ -6226,10 +6149,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_56F4[5] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5898[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5898[6] = {
 {
     310,
     0.00999999978f,
@@ -6345,10 +6266,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5898[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5A90[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5A90[5] = {
 {
     210,
     0.00999999978f,
@@ -6445,10 +6364,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5A90[5] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5C34[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5C34[5] = {
 {
     310,
     0.00999999978f,
@@ -6545,10 +6462,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5C34[5] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5DD8[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5DD8[5] = {
 {
     240,
     0.00999999978f,
@@ -6645,10 +6560,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5DD8[5] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5F7C[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5F7C[9] = {
 {
     240,
     0.00999999978f,
@@ -6821,10 +6734,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5F7C[9] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_6270[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_6270[6] = {
 {
     240,
     0.00999999978f,
@@ -6940,10 +6851,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_6270[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_6468[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_6468[8] = {
 {
     260,
     0.00999999978f,
@@ -7097,10 +7006,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_6468[8] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_6708[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_6708[6] = {
 {
     VERSION_SELECT(180, 180, 200),
     0.00999999978f,
@@ -7216,10 +7123,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_6708[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_6900[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_6900[6] = {
 {
     210,
     0.00999999978f,
@@ -7335,10 +7240,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_6900[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_6AF8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_6AF8[7] = {
 {
     260,
     0.00999999978f,
@@ -7473,10 +7376,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_6AF8[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_6D44[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_6D44[7] = {
 {
     130,
     0.00999999978f,
@@ -7611,10 +7512,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_6D44[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_6F90[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_6F90[7] = {
 {
     150,
     0.00999999978f,
@@ -7749,10 +7648,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_6F90[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_71DC[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_71DC[8] = {
 {
     130,
     0.00999999978f,
@@ -7906,10 +7803,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_71DC[8] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_747C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_747C[7] = {
 {
     130,
     0.00999999978f,
@@ -8044,10 +7939,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_747C[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_76C8[11] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_76C8[11] = {
 {
     120,
     0.00999999978f,
@@ -8258,10 +8151,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_76C8[11] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_7A64[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_7A64[7] = {
 {
     140,
     0.00999999978f,
@@ -8396,10 +8287,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_7A64[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_7CB0[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_7CB0[6] = {
 {
     170,
     0.00999999978f,
@@ -8515,10 +8404,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_7CB0[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_7EA8[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_7EA8[8] = {
 {
     130,
     0.00999999978f,
@@ -8672,10 +8559,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_7EA8[8] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_8148[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_8148[8] = {
 {
     180,
     0.00999999978f,
@@ -8829,10 +8714,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_8148[8] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_83E8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_83E8[7] = {
 {
     120,
     0.00999999978f,
@@ -8967,10 +8850,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_83E8[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_8634[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_8634[9] = {
 {
     150,
     0.00999999978f,
@@ -9143,10 +9024,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_8634[9] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_8928[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_8928[10] = {
 {
     120,
     0.00999999978f,
@@ -9338,10 +9217,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_8928[10] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_8C70[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_8C70[9] = {
 {
     140,
     0.00999999978f,
@@ -9514,10 +9391,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_8C70[9] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_8F64[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_8F64[9] = {
 {
     140,
     0.00999999978f,
@@ -9690,10 +9565,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_8F64[9] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_9258[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_9258[10] = {
 {
     120,
     0.00999999978f,
@@ -9885,10 +9758,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_9258[10] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_95A0[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_95A0[10] = {
 {
     110,
     0.00999999978f,
@@ -10080,10 +9951,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_95A0[10] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_98E8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_98E8[7] = {
 {
     130,
     0.00999999978f,
@@ -10218,10 +10087,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_98E8[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_9B34[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_9B34[5] = {
 {
     130,
     0.00999999978f,
@@ -10318,10 +10185,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_9B34[5] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_9CD8[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_9CD8[6] = {
 {
     100,
     0.00999999978f,
@@ -10437,10 +10302,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_9CD8[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_9ED0[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_9ED0[6] = {
 {
     100,
     0.00999999978f,
@@ -10556,10 +10419,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_9ED0[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_A0C8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_A0C8[7] = {
 {
     120,
     0.00999999978f,
@@ -10694,10 +10555,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_A0C8[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_A314[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_A314[8] = {
 {
     130,
     0.00999999978f,
@@ -10851,10 +10710,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_A314[8] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_A5B4[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_A5B4[8] = {
 {
     150,
     0.00999999978f,
@@ -11008,10 +10865,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_A5B4[8] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_A854[11] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_A854[11] = {
 {
     100,
     0.00999999978f,
@@ -11222,10 +11077,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_A854[11] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_ABF0[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_ABF0[7] = {
 {
     150,
     0.00999999978f,
@@ -11360,10 +11213,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_ABF0[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_AE3C[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_AE3C[10] = {
 {
     100,
     0.00999999978f,
@@ -11555,10 +11406,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_AE3C[10] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_B184[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_B184[8] = {
 {
     150,
     0.00999999978f,
@@ -11712,10 +11561,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_B184[8] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_B424[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_B424[6] = {
 {
     110,
     0.00999999978f,
@@ -11831,10 +11678,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_B424[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_B61C[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_B61C[9] = {
 {
     130,
     0.00999999978f,
@@ -12007,10 +11852,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_B61C[9] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_B910[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_B910[9] = {
 {
     100,
     0.00999999978f,
@@ -12183,10 +12026,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_B910[9] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_BC04[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_BC04[8] = {
 {
     130,
     0.00999999978f,
@@ -12340,10 +12181,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_BC04[8] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_BEA4[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_BEA4[10] = {
 {
     160,
     0.00999999978f,
@@ -12535,10 +12374,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_BEA4[10] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_C1EC[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_C1EC[6] = {
 {
     290,
     0.00999999978f,
@@ -12654,10 +12491,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_C1EC[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_C3E4[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_C3E4[6] = {
 {
     280,
     0.00999999978f,
@@ -12773,10 +12608,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_C3E4[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_C5DC[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_C5DC[8] = {
 {
     230,
     0.00999999978f,
@@ -12930,10 +12763,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_C5DC[8] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_C87C[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_C87C[5] = {
 {
     250,
     0.00999999978f,
@@ -13030,10 +12861,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_C87C[5] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_CA20[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_CA20[7] = {
 {
     240,
     0.00999999978f,
@@ -13168,10 +12997,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_CA20[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_CC6C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_CC6C[6] = {
 {
     310,
     0.00999999978f,
@@ -13287,10 +13114,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_CC6C[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_CE64[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_CE64[6] = {
 {
     270,
     0.00999999978f,
@@ -13406,10 +13231,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_CE64[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_D05C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_D05C[6] = {
 {
     210,
     0.00999999978f,
@@ -13525,10 +13348,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_D05C[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_D254[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_D254[6] = {
 {
     290,
     0.00999999978f,
@@ -13644,10 +13465,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_D254[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_D44C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_D44C[6] = {
 {
     240,
     0.00999999978f,
@@ -13763,10 +13582,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_D44C[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_D644[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_D644[5] = {
 {
     260,
     0.00999999978f,
@@ -13863,10 +13680,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_D644[5] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_D7E8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_D7E8[7] = {
 {
     220,
     0.00999999978f,
@@ -14001,10 +13816,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_D7E8[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_DA34[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_DA34[6] = {
 {
     250,
     0.00999999978f,
@@ -14120,10 +13933,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_DA34[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_DC2C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_DC2C[6] = {
 {
     290,
     0.00999999978f,
@@ -14239,10 +14050,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_DC2C[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_DE24[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_DE24[8] = {
 {
     200,
     0.00999999978f,
@@ -14396,10 +14205,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_DE24[8] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_E0C4[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_E0C4[8] = {
 {
     200,
     0.00999999978f,
@@ -14553,10 +14360,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_E0C4[8] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_E364[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_E364[7] = {
 {
     220,
     0.00999999978f,
@@ -14691,10 +14496,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_E364[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_E5B0[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_E5B0[7] = {
 {
     260,
     0.00999999978f,
@@ -14829,10 +14632,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_E5B0[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_E7FC[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_E7FC[5] = {
 {
     220,
     0.00999999978f,
@@ -14929,10 +14730,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_E7FC[5] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_E9A0[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_E9A0[6] = {
 {
     210,
     0.00999999978f,
@@ -15048,10 +14847,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_E9A0[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_EB98[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_EB98[7] = {
 {
     240,
     0.00999999978f,
@@ -15186,10 +14983,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_EB98[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_EDE4[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_EDE4[4] = {
 {
     240,
     0.00999999978f,
@@ -15267,10 +15062,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_EDE4[4] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_EF34[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_EF34[7] = {
 {
     310,
     0.00999999978f,
@@ -15405,10 +15198,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_EF34[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_F180[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_F180[6] = {
 {
     210,
     0.00999999978f,
@@ -15524,10 +15315,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_F180[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_F378[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_F378[5] = {
 {
     310,
     0.00999999978f,
@@ -15624,10 +15413,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_F378[5] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_F51C[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_F51C[5] = {
 {
     220,
     0.00999999978f,
@@ -15724,10 +15511,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_F51C[5] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_F6C0[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_F6C0[7] = {
 {
     290,
     0.00999999978f,
@@ -15862,10 +15647,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_F6C0[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_F90C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_F90C[6] = {
 {
     250,
     0.00999999978f,
@@ -15981,10 +15764,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_F90C[6] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_FB04[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_FB04[5] = {
 {
     200,
     0.00999999978f,
@@ -16081,10 +15862,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_FB04[5] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_FCA8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_FCA8[7] = {
 {
     180,
     0.00999999978f,
@@ -16219,10 +15998,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_FCA8[7] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_FEF4[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_FEF4[5] = {
 {
     220,
     0.00999999978f,
@@ -16319,10 +16096,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_FEF4[5] __attribute_
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_10098[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_10098[7] = {
 {
     210,
     0.00999999978f,
@@ -16457,10 +16232,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_10098[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_102E4[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_102E4[9] = {
 {
     140,
     0.00999999978f,
@@ -16633,10 +16406,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_102E4[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_105D8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_105D8[7] = {
 {
     160,
     0.00999999978f,
@@ -16771,10 +16542,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_105D8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_10824[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_10824[6] = {
 {
     140,
     0.00999999978f,
@@ -16890,10 +16659,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_10824[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_10A1C[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_10A1C[9] = {
 {
     140,
     0.00999999978f,
@@ -17066,10 +16833,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_10A1C[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_10D10[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_10D10[7] = {
 {
     140,
     0.00999999978f,
@@ -17204,10 +16969,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_10D10[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_10F5C[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_10F5C[9] = {
 {
     140,
     0.00999999978f,
@@ -17380,10 +17143,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_10F5C[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_11250[11] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_11250[11] = {
 {
     140,
     0.00999999978f,
@@ -17594,10 +17355,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_11250[11] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_115EC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_115EC[7] = {
 {
     130,
     0.00999999978f,
@@ -17732,10 +17491,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_115EC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_11838[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_11838[7] = {
 {
     160,
     0.00999999978f,
@@ -17870,10 +17627,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_11838[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_11A84[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_11A84[8] = {
 {
     130,
     0.00999999978f,
@@ -18027,10 +17782,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_11A84[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_11D24[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_11D24[6] = {
 {
     160,
     0.00999999978f,
@@ -18146,10 +17899,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_11D24[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_11F1C[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_11F1C[10] = {
 {
     140,
     0.00999999978f,
@@ -18341,10 +18092,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_11F1C[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_12264[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_12264[6] = {
 {
     210,
     0.00999999978f,
@@ -18460,10 +18209,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_12264[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1245C[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1245C[10] = {
 {
     180,
     0.00999999978f,
@@ -18655,10 +18402,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1245C[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_127A4[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_127A4[8] = {
 {
     120,
     0.00999999978f,
@@ -18812,10 +18557,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_127A4[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_12A44[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_12A44[8] = {
 {
     150,
     0.00999999978f,
@@ -18969,10 +18712,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_12A44[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_12CE4[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_12CE4[6] = {
 {
     100,
     0.00999999978f,
@@ -19088,10 +18829,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_12CE4[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_12EDC[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_12EDC[5] = {
 {
     100,
     0.00999999978f,
@@ -19188,10 +18927,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_12EDC[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_13080[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_13080[6] = {
 {
     100,
     0.00999999978f,
@@ -19307,10 +19044,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_13080[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_13278[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_13278[7] = {
 {
     100,
     0.00999999978f,
@@ -19445,10 +19180,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_13278[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_134C4[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_134C4[7] = {
 {
     100,
     0.00999999978f,
@@ -19583,10 +19316,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_134C4[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_13710[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_13710[8] = {
 {
     100,
     0.00999999978f,
@@ -19740,10 +19471,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_13710[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_139B0[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_139B0[10] = {
 {
     150,
     0.00999999978f,
@@ -19935,10 +19664,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_139B0[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_13CF8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_13CF8[7] = {
 {
     100,
     0.00999999978f,
@@ -20073,10 +19800,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_13CF8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_13F44[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_13F44[7] = {
 {
     150,
     0.00999999978f,
@@ -20211,10 +19936,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_13F44[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_14190[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_14190[7] = {
 {
     100,
     0.00999999978f,
@@ -20349,10 +20072,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_14190[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_143DC[13] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_143DC[13] = {
 {
     100,
     0.00999999978f,
@@ -20601,10 +20322,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_143DC[13] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_14820[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_14820[7] = {
 {
     100,
     0.00999999978f,
@@ -20739,10 +20458,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_14820[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_14A6C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_14A6C[7] = {
 {
     100,
     0.00999999978f,
@@ -20877,10 +20594,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_14A6C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_14CB8[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_14CB8[8] = {
 {
     80,
     0.00999999978f,
@@ -21034,10 +20749,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_14CB8[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_14F58[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_14F58[9] = {
 {
     80,
     0.00999999978f,
@@ -21210,10 +20923,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_14F58[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1524C[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1524C[9] = {
 {
     80,
     0.00999999978f,
@@ -21386,10 +21097,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1524C[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_15540[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_15540[5] = {
 {
     260,
     0.00999999978f,
@@ -21486,10 +21195,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_15540[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_156E4[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_156E4[4] = {
 {
     260,
     0.00999999978f,
@@ -21567,10 +21274,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_156E4[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_15834[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_15834[5] = {
 {
     210,
     0.00999999978f,
@@ -21667,10 +21372,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_15834[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_159D8[4] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_159D8[4] = {
 {
     210,
     0.00999999978f,
@@ -21748,10 +21451,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_159D8[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_15B28[4] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_15B28[4] = {
 {
     260,
     0.00999999978f,
@@ -21829,10 +21530,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_15B28[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_15C78[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_15C78[7] = {
 {
     260,
     0.00999999978f,
@@ -21967,10 +21666,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_15C78[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_15EC4[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_15EC4[5] = {
 {
     310,
     0.00999999978f,
@@ -22067,10 +21764,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_15EC4[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_16068[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_16068[6] = {
 {
     210,
     0.00999999978f,
@@ -22186,10 +21881,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_16068[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_16260[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_16260[5] = {
 {
     310,
     0.00999999978f,
@@ -22286,10 +21979,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_16260[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_16404[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_16404[5] = {
 {
     200,
     0.00999999978f,
@@ -22386,10 +22077,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_16404[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_165A8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_165A8[7] = {
 {
     260,
     0.00999999978f,
@@ -22524,10 +22213,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_165A8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_167F4[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_167F4[8] = {
 {
     260,
     0.00999999978f,
@@ -22681,10 +22368,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_167F4[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_16A94[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_16A94[8] = {
 {
     VERSION_SELECT(240, 240, 210),
     0.00999999978f,
@@ -22838,10 +22523,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_16A94[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_16D34[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_16D34[5] = {
 {
     240,
     0.00999999978f,
@@ -22938,10 +22621,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_16D34[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_16ED8[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_16ED8[6] = {
 {
     260,
     0.00999999978f,
@@ -23057,10 +22738,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_16ED8[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_170D0[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_170D0[7] = {
 {
     260,
     0.00999999978f,
@@ -23195,10 +22874,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_170D0[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1731C[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1731C[8] = {
 {
     140,
     0.00999999978f,
@@ -23352,10 +23029,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1731C[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_175BC[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_175BC[5] = {
 {
     260,
     0.00999999978f,
@@ -23452,10 +23127,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_175BC[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_17760[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_17760[5] = {
 {
     210,
     0.00999999978f,
@@ -23552,10 +23225,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_17760[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_17904[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_17904[4] = {
 {
     210,
     0.00999999978f,
@@ -23633,10 +23304,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_17904[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_17A54[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_17A54[5] = {
 {
     240,
     0.00999999978f,
@@ -23733,10 +23402,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_17A54[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_17BF8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_17BF8[7] = {
 {
     130,
     0.00999999978f,
@@ -23871,10 +23538,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_17BF8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_17E44[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_17E44[8] = {
 {
     310,
     0.00999999978f,
@@ -24028,10 +23693,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_17E44[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_180E4[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_180E4[6] = {
 {
     200,
     0.00999999978f,
@@ -24147,10 +23810,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_180E4[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_182DC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_182DC[7] = {
 {
     140,
     0.00999999978f,
@@ -24285,10 +23946,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_182DC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_18528[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_18528[10] = {
 {
     120,
     0.00999999978f,
@@ -24480,10 +24139,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_18528[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_18870[11] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_18870[11] = {
 {
     100,
     0.00999999978f,
@@ -24694,10 +24351,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_18870[11] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_18C0C[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_18C0C[8] = {
 {
     220,
     0.00999999978f,
@@ -24851,10 +24506,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_18C0C[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_18EAC[12] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_18EAC[12] = {
 {
     200,
     0.00999999978f,
@@ -25084,10 +24737,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_18EAC[12] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1929C[13] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1929C[13] = {
 {
     140,
     0.00999999978f,
@@ -25336,10 +24987,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1929C[13] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_196E0[13] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_196E0[13] = {
 {
     140,
     0.00999999978f,
@@ -25588,10 +25237,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_196E0[13] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_19B24[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_19B24[8] = {
 {
     146,
     0.00999999978f,
@@ -25745,10 +25392,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_19B24[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_19DC4[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_19DC4[4] = {
 {
     260,
     0.00999999978f,
@@ -25826,10 +25471,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_19DC4[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_19F14[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_19F14[4] = {
 {
     260,
     0.00999999978f,
@@ -25907,10 +25550,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_19F14[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1A064[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1A064[5] = {
 {
     250,
     0.00999999978f,
@@ -26007,10 +25648,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1A064[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1A208[4] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1A208[4] = {
 {
     VERSION_SELECT(240, 240, 210),
     0.00999999978f,
@@ -26088,10 +25727,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1A208[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1A358[4] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1A358[4] = {
 {
     240,
     0.00999999978f,
@@ -26169,10 +25806,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1A358[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1A4A8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1A4A8[7] = {
 {
     260,
     0.00999999978f,
@@ -26307,10 +25942,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1A4A8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1A6F4[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1A6F4[5] = {
 {
     310,
     0.00999999978f,
@@ -26407,10 +26040,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1A6F4[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1A898[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1A898[6] = {
 {
     200,
     0.00999999978f,
@@ -26526,10 +26157,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1A898[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1AA90[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1AA90[5] = {
 {
     320,
     0.00999999978f,
@@ -26626,10 +26255,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1AA90[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1AC34[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1AC34[8] = {
 {
     100,
     0.00999999978f,
@@ -26783,10 +26410,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1AC34[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1AED4[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1AED4[9] = {
 {
     120,
     0.00999999978f,
@@ -26959,10 +26584,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1AED4[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1B1C8[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1B1C8[9] = {
 {
     150,
     0.00999999978f,
@@ -27135,10 +26758,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1B1C8[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1B4BC[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1B4BC[9] = {
 {
     210,
     0.00999999978f,
@@ -27311,10 +26932,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1B4BC[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1B7B0[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1B7B0[7] = {
 {
     140,
     0.00999999978f,
@@ -27449,10 +27068,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1B7B0[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1B9FC[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1B9FC[8] = {
 {
     150,
     0.00999999978f,
@@ -27606,10 +27223,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1B9FC[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1BC9C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1BC9C[7] = {
 {
     200,
     0.00999999978f,
@@ -27744,10 +27359,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1BC9C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1BEE8[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1BEE8[6] = {
 {
     260,
     0.00999999978f,
@@ -27863,10 +27476,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1BEE8[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1C0E0[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1C0E0[6] = {
 {
     260,
     0.00999999978f,
@@ -27982,10 +27593,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1C0E0[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1C2D8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1C2D8[7] = {
 {
     220,
     0.00999999978f,
@@ -28120,10 +27729,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1C2D8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1C524[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1C524[6] = {
 {
     220,
     0.00999999978f,
@@ -28239,10 +27846,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1C524[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1C71C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1C71C[7] = {
 {
     220,
     0.00999999978f,
@@ -28377,10 +27982,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1C71C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1C968[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1C968[5] = {
 {
     320,
     0.00999999978f,
@@ -28477,10 +28080,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1C968[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1CB0C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1CB0C[6] = {
 {
     280,
     0.00999999978f,
@@ -28596,10 +28197,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1CB0C[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1CD04[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1CD04[5] = {
 {
     210,
     0.00999999978f,
@@ -28696,10 +28295,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1CD04[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1CEA8[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1CEA8[6] = {
 {
     290,
     0.00999999978f,
@@ -28815,10 +28412,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1CEA8[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1D0A0[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1D0A0[5] = {
 {
     230,
     0.00999999978f,
@@ -28915,10 +28510,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1D0A0[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1D244[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1D244[7] = {
 {
     220,
     0.00999999978f,
@@ -29053,10 +28646,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1D244[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1D490[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1D490[8] = {
 {
     210,
     0.00999999978f,
@@ -29210,10 +28801,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1D490[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1D730[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1D730[10] = {
 {
     220,
     0.00999999978f,
@@ -29405,10 +28994,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1D730[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1DA78[13] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1DA78[13] = {
 {
     290,
     0.00999999978f,
@@ -29657,10 +29244,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1DA78[13] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1DEBC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1DEBC[7] = {
 {
     280,
     0.00999999978f,
@@ -29795,10 +29380,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1DEBC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1E108[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1E108[9] = {
 {
     260,
     0.00999999978f,
@@ -29971,10 +29554,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1E108[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1E3FC[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1E3FC[5] = {
 {
     140,
     0.00999999978f,
@@ -30071,10 +29652,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1E3FC[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1E5A0[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1E5A0[5] = {
 {
     140,
     0.00999999978f,
@@ -30171,10 +29750,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1E5A0[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1E744[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1E744[6] = {
 {
     110,
     0.00999999978f,
@@ -30290,10 +29867,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1E744[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1E93C[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1E93C[5] = {
 {
     120,
     0.00999999978f,
@@ -30390,10 +29965,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1E93C[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1EAE0[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1EAE0[6] = {
 {
     110,
     0.00999999978f,
@@ -30509,10 +30082,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1EAE0[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1ECD8[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1ECD8[6] = {
 {
     170,
     0.00999999978f,
@@ -30628,10 +30199,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1ECD8[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1EED0[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1EED0[7] = {
 {
     160,
     0.00999999978f,
@@ -30766,10 +30335,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1EED0[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1F11C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1F11C[7] = {
 {
     110,
     0.00999999978f,
@@ -30904,10 +30471,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1F11C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1F368[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1F368[7] = {
 {
     170,
     0.00999999978f,
@@ -31042,10 +30607,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1F368[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1F5B4[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1F5B4[8] = {
 {
     120,
     0.00999999978f,
@@ -31199,10 +30762,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1F5B4[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1F854[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1F854[7] = {
 {
     140,
     0.00999999978f,
@@ -31337,10 +30898,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1F854[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1FAA0[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1FAA0[9] = {
 {
     150,
     0.00999999978f,
@@ -31513,10 +31072,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1FAA0[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1FD94[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_1FD94[7] = {
 {
     220,
     0.00999999978f,
@@ -31651,10 +31208,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1FD94[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_1FFE0[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_1FFE0[8] = {
 {
     120,
     0.00999999978f,
@@ -31808,10 +31363,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_1FFE0[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_20280[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_20280[7] = {
 {
     90,
     0.00999999978f,
@@ -31946,10 +31499,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_20280[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_204CC[11] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_204CC[11] = {
 {
     120,
     0.00999999978f,
@@ -32160,10 +31711,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_204CC[11] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_20868[4] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_20868[4] = {
 {
     260,
     0.00999999978f,
@@ -32241,10 +31790,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_20868[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_209B8[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_209B8[5] = {
 {
     260,
     0.00999999978f,
@@ -32341,10 +31888,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_209B8[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_20B5C[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_20B5C[5] = {
 {
     210,
     0.00999999978f,
@@ -32441,10 +31986,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_20B5C[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_20D00[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_20D00[5] = {
 {
     210,
     0.00999999978f,
@@ -32541,10 +32084,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_20D00[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_20EA4[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_20EA4[5] = {
 {
     210,
     0.00999999978f,
@@ -32641,10 +32182,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_20EA4[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_21048[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_21048[5] = {
 {
     260,
     0.00999999978f,
@@ -32741,10 +32280,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_21048[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_211EC[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_211EC[5] = {
 {
     310,
     0.00999999978f,
@@ -32841,10 +32378,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_211EC[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_21390[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_21390[7] = {
 {
     50,
     0.00999999978f,
@@ -32979,10 +32514,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_21390[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_215DC[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_215DC[8] = {
 {
     50,
     0.00999999978f,
@@ -33136,10 +32669,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_215DC[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2187C[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2187C[8] = {
 {
     60,
     0.00999999978f,
@@ -33293,10 +32824,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2187C[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_21B1C[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_21B1C[9] = {
 {
     60,
     0.00999999978f,
@@ -33469,10 +32998,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_21B1C[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_21E10[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_21E10[9] = {
 {
     60,
     0.00999999978f,
@@ -33645,10 +33172,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_21E10[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_22104[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_22104[6] = {
 {
     60,
     0.00999999978f,
@@ -33764,10 +33289,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_22104[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_222FC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_222FC[7] = {
 {
     60,
     0.00999999978f,
@@ -33902,10 +33425,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_222FC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_22548[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_22548[9] = {
 {
     260,
     0.00999999978f,
@@ -34078,10 +33599,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_22548[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2283C[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2283C[8] = {
 {
     60,
     0.00999999978f,
@@ -34235,10 +33754,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2283C[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_22ADC[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_22ADC[4] = {
 {
     260,
     0.00999999978f,
@@ -34316,10 +33833,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_22ADC[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_22C2C[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_22C2C[4] = {
 {
     260,
     0.00999999978f,
@@ -34397,10 +33912,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_22C2C[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_22D7C[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_22D7C[9] = {
 {
     210,
     0.00999999978f,
@@ -34573,10 +34086,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_22D7C[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_23070[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_23070[6] = {
 {
     210,
     0.00999999978f,
@@ -34692,10 +34203,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_23070[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_23268[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_23268[6] = {
 {
     220,
     0.00999999978f,
@@ -34811,10 +34320,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_23268[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_23460[4] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_23460[4] = {
 {
     260,
     0.00999999978f,
@@ -34892,10 +34399,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_23460[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_235B0[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_235B0[7] = {
 {
     310,
     0.00999999978f,
@@ -35030,10 +34535,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_235B0[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_237FC[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_237FC[5] = {
 {
     210,
     0.00999999978f,
@@ -35130,10 +34633,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_237FC[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_239A0[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_239A0[8] = {
 {
     310,
     0.00999999978f,
@@ -35287,10 +34788,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_239A0[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_23C40[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_23C40[6] = {
 {
     210,
     0.00999999978f,
@@ -35406,10 +34905,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_23C40[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_23E38[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_23E38[6] = {
 {
     210,
     0.00999999978f,
@@ -35525,10 +35022,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_23E38[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_24030[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_24030[8] = {
 {
     210,
     0.00999999978f,
@@ -35682,10 +35177,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_24030[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_242D0[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_242D0[10] = {
 {
     210,
     0.00999999978f,
@@ -35877,10 +35370,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_242D0[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_24618[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_24618[6] = {
 {
     310,
     0.00999999978f,
@@ -35996,10 +35487,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_24618[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_24810[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_24810[6] = {
 {
     250,
     0.00999999978f,
@@ -36115,10 +35604,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_24810[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_24A08[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_24A08[6] = {
 {
     200,
     0.00999999978f,
@@ -36234,10 +35721,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_24A08[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_24C00[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_24C00[5] = {
 {
     260,
     0.00999999978f,
@@ -36334,10 +35819,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_24C00[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_24DA4[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_24DA4[4] = {
 {
     260,
     0.00999999978f,
@@ -36415,10 +35898,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_24DA4[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_24EF4[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_24EF4[5] = {
 {
     210,
     0.00999999978f,
@@ -36515,10 +35996,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_24EF4[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_25098[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_25098[5] = {
 {
     210,
     0.00999999978f,
@@ -36615,10 +36094,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_25098[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2523C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2523C[7] = {
 {
     100,
     0.00999999978f,
@@ -36753,10 +36230,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2523C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_25488[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_25488[6] = {
 {
     120,
     0.00999999978f,
@@ -36872,10 +36347,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_25488[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_25680[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_25680[8] = {
 {
     120,
     0.00999999978f,
@@ -37029,10 +36502,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_25680[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_25920[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_25920[6] = {
 {
     210,
     0.00999999978f,
@@ -37148,10 +36619,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_25920[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_25B18[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_25B18[5] = {
 {
     310,
     0.00999999978f,
@@ -37248,10 +36717,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_25B18[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_25CBC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_25CBC[7] = {
 {
     100,
     0.00999999978f,
@@ -37386,10 +36853,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_25CBC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_25F08[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_25F08[7] = {
 {
     100,
     0.00999999978f,
@@ -37524,10 +36989,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_25F08[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_26154[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_26154[7] = {
 {
     80,
     0.00999999978f,
@@ -37662,10 +37125,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_26154[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_263A0[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_263A0[6] = {
 {
     210,
     0.00999999978f,
@@ -37781,10 +37242,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_263A0[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_26598[11] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_26598[11] = {
 {
     80,
     0.00999999978f,
@@ -37995,10 +37454,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_26598[11] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_26934[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_26934[8] = {
 {
     100,
     0.00999999978f,
@@ -38152,10 +37609,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_26934[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_26BD4[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_26BD4[7] = {
 {
     210,
     0.00999999978f,
@@ -38290,10 +37745,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_26BD4[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_26E20[4] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_26E20[4] = {
 {
     270,
     0.00999999978f,
@@ -38371,10 +37824,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_26E20[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_26F70[4] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_26F70[4] = {
 {
     260,
     0.00999999978f,
@@ -38452,10 +37903,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_26F70[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_270C0[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_270C0[5] = {
 {
     210,
     0.00999999978f,
@@ -38552,10 +38001,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_270C0[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_27264[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_27264[6] = {
 {
     210,
     0.00999999978f,
@@ -38671,10 +38118,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_27264[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2745C[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2745C[5] = {
 {
     240,
     0.00999999978f,
@@ -38771,10 +38216,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2745C[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_27600[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_27600[6] = {
 {
     260,
     0.00999999978f,
@@ -38890,10 +38333,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_27600[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_277F8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_277F8[7] = {
 {
     300,
     0.00999999978f,
@@ -39028,10 +38469,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_277F8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_27A44[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_27A44[7] = {
 {
     200,
     0.00999999978f,
@@ -39166,10 +38605,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_27A44[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_27C90[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_27C90[7] = {
 {
     310,
     0.00999999978f,
@@ -39304,10 +38741,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_27C90[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_27EDC[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_27EDC[10] = {
 {
     210,
     0.00999999978f,
@@ -39499,10 +38934,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_27EDC[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_28224[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_28224[6] = {
 {
     340,
     0.00999999978f,
@@ -39618,10 +39051,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_28224[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2841C[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2841C[8] = {
 {
     250,
     0.00999999978f,
@@ -39775,10 +39206,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2841C[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_286BC[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_286BC[6] = {
 {
     290,
     0.00999999978f,
@@ -39894,10 +39323,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_286BC[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_288B4[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_288B4[8] = {
 {
     240,
     0.00999999978f,
@@ -40051,10 +39478,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_288B4[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_28B54[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_28B54[6] = {
 {
     260,
     0.00999999978f,
@@ -40170,10 +39595,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_28B54[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_28D4C[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_28D4C[5] = {
 {
     210,
     0.00999999978f,
@@ -40270,10 +39693,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_28D4C[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_28EF0[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_28EF0[8] = {
 {
     120,
     0.00999999978f,
@@ -40427,10 +39848,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_28EF0[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_29190[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_29190[5] = {
 {
     120,
     0.00999999978f,
@@ -40527,10 +39946,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_29190[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_29334[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_29334[6] = {
 {
     100,
     0.00999999978f,
@@ -40646,10 +40063,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_29334[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2952C[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2952C[5] = {
 {
     100,
     0.00999999978f,
@@ -40746,10 +40161,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2952C[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_296D0[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_296D0[8] = {
 {
     100,
     0.00999999978f,
@@ -40903,10 +40316,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_296D0[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_29970[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_29970[6] = {
 {
     140,
     0.00999999978f,
@@ -41022,10 +40433,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_29970[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_29B68[13] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_29B68[13] = {
 {
     180,
     0.00999999978f,
@@ -41274,10 +40683,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_29B68[13] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_29FAC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_29FAC[7] = {
 {
     110,
     0.00999999978f,
@@ -41412,10 +40819,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_29FAC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2A1F8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2A1F8[7] = {
 {
     170,
     0.00999999978f,
@@ -41550,10 +40955,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2A1F8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2A444[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2A444[9] = {
 {
     100,
     0.00999999978f,
@@ -41726,10 +41129,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2A444[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2A738[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2A738[8] = {
 {
     140,
     0.00999999978f,
@@ -41883,10 +41284,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2A738[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2A9D8[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2A9D8[8] = {
 {
     120,
     0.00999999978f,
@@ -42040,10 +41439,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2A9D8[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2AC78[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2AC78[6] = {
 {
     VERSION_SELECT(90, 90, 100),
     0.00999999978f,
@@ -42159,10 +41556,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2AC78[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2AE70[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2AE70[7] = {
 {
     160,
     0.00999999978f,
@@ -42297,10 +41692,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2AE70[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2B0BC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2B0BC[7] = {
 {
     100,
     0.00999999978f,
@@ -42435,10 +41828,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2B0BC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2B308[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2B308[7] = {
 {
     210,
     0.00999999978f,
@@ -42573,10 +41964,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2B308[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2B554[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2B554[10] = {
 {
     160,
     0.00999999978f,
@@ -42768,10 +42157,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2B554[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2B89C[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2B89C[5] = {
 {
     160,
     0.00999999978f,
@@ -42868,10 +42255,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2B89C[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2BA40[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2BA40[6] = {
 {
     210,
     0.00999999978f,
@@ -42987,10 +42372,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2BA40[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2BC38[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2BC38[5] = {
 {
     210,
     0.00999999978f,
@@ -43087,10 +42470,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2BC38[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2BDDC[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2BDDC[10] = {
 {
     160,
     0.00999999978f,
@@ -43282,10 +42663,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2BDDC[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2C124[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2C124[8] = {
 {
     160,
     0.00999999978f,
@@ -43439,10 +42818,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2C124[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2C3C4[11] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2C3C4[11] = {
 {
     200,
     0.00999999978f,
@@ -43653,10 +43030,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2C3C4[11] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2C760[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2C760[8] = {
 {
     120,
     0.00999999978f,
@@ -43810,10 +43185,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2C760[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2CA00[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2CA00[8] = {
 {
     200,
     0.00999999978f,
@@ -43967,10 +43340,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2CA00[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2CCA0[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2CCA0[6] = {
 {
     120,
     0.00999999978f,
@@ -44086,10 +43457,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2CCA0[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2CE98[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2CE98[8] = {
 {
     140,
     0.00999999978f,
@@ -44243,10 +43612,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2CE98[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2D138[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2D138[6] = {
 {
     120,
     0.00999999978f,
@@ -44362,10 +43729,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2D138[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2D330[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2D330[5] = {
 {
     160,
     0.00999999978f,
@@ -44462,10 +43827,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2D330[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2D4D4[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2D4D4[10] = {
 {
     110,
     0.00999999978f,
@@ -44657,10 +44020,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2D4D4[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2D81C[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2D81C[9] = {
 {
     150,
     0.00999999978f,
@@ -44833,10 +44194,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2D81C[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2DB10[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2DB10[7] = {
 {
     200,
     0.00999999978f,
@@ -44971,10 +44330,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2DB10[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2DD5C[11] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2DD5C[11] = {
 {
     160,
     0.00999999978f,
@@ -45185,10 +44542,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2DD5C[11] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2E0F8[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2E0F8[6] = {
 {
     140,
     0.00999999978f,
@@ -45304,10 +44659,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2E0F8[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2E2F0[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2E2F0[6] = {
 {
     120,
     0.00999999978f,
@@ -45423,10 +44776,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2E2F0[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2E4E8[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2E4E8[6] = {
 {
     120,
     0.00999999978f,
@@ -45542,10 +44893,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2E4E8[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2E6E0[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2E6E0[6] = {
 {
     160,
     0.00999999978f,
@@ -45661,10 +45010,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2E6E0[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2E8D8[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2E8D8[5] = {
 {
     140,
     0.00999999978f,
@@ -45761,10 +45108,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2E8D8[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2EA7C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2EA7C[6] = {
 {
     180,
     0.00999999978f,
@@ -45880,10 +45225,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2EA7C[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2EC74[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2EC74[6] = {
 {
     210,
     0.00999999978f,
@@ -45999,10 +45342,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2EC74[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2EE6C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2EE6C[7] = {
 {
     180,
     0.00999999978f,
@@ -46137,10 +45478,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2EE6C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2F0B8[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2F0B8[9] = {
 {
     130,
     0.00999999978f,
@@ -46313,10 +45652,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2F0B8[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2F3AC[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2F3AC[9] = {
 {
     180,
     0.00999999978f,
@@ -46489,10 +45826,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2F3AC[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2F6A0[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2F6A0[8] = {
 {
     160,
     0.00999999978f,
@@ -46646,10 +45981,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2F6A0[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2F940[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2F940[9] = {
 {
     200,
     0.00999999978f,
@@ -46822,10 +46155,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2F940[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2FC34[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_2FC34[9] = {
 {
     140,
     0.00999999978f,
@@ -46998,10 +46329,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2FC34[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_2FF28[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_2FF28[9] = {
 {
     130,
     0.00999999978f,
@@ -47174,10 +46503,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_2FF28[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3021C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3021C[7] = {
 {
     180,
     0.00999999978f,
@@ -47312,10 +46639,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3021C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_30468[4] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_30468[4] = {
 {
     260,
     0.00999999978f,
@@ -47393,10 +46718,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_30468[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_305B8[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_305B8[6] = {
 {
     260,
     0.00999999978f,
@@ -47512,10 +46835,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_305B8[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_307B0[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_307B0[6] = {
 {
     200,
     0.00999999978f,
@@ -47631,10 +46952,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_307B0[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_309A8[4] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_309A8[4] = {
 {
     210,
     0.00999999978f,
@@ -47712,10 +47031,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_309A8[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_30AF8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_30AF8[7] = {
 {
     260,
     0.00999999978f,
@@ -47850,10 +47167,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_30AF8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_30D44[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_30D44[5] = {
 {
     260,
     0.00999999978f,
@@ -47950,10 +47265,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_30D44[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_30EE8[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_30EE8[9] = {
 {
     150,
     0.00999999978f,
@@ -48126,10 +47439,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_30EE8[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_311DC[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_311DC[5] = {
 {
     210,
     0.00999999978f,
@@ -48226,10 +47537,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_311DC[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_31380[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_31380[7] = {
 {
     310,
     0.00999999978f,
@@ -48364,10 +47673,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_31380[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_315CC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_315CC[7] = {
 {
     100,
     0.00999999978f,
@@ -48502,10 +47809,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_315CC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_31818[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_31818[7] = {
 {
     210,
     0.00999999978f,
@@ -48640,10 +47945,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_31818[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_31A64[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_31A64[8] = {
 {
     100,
     0.00999999978f,
@@ -48797,10 +48100,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_31A64[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_31D04[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_31D04[6] = {
 {
     100,
     0.00999999978f,
@@ -48916,10 +48217,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_31D04[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_31EFC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_31EFC[7] = {
 {
     120,
     0.00999999978f,
@@ -49054,10 +48353,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_31EFC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_32148[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_32148[7] = {
 {
     90,
     0.00999999978f,
@@ -49192,10 +48489,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_32148[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_32394[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_32394[9] = {
 {
     100,
     0.00999999978f,
@@ -49368,10 +48663,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_32394[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_32688[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_32688[6] = {
 {
     260,
     0.00999999978f,
@@ -49487,10 +48780,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_32688[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_32880[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_32880[5] = {
 {
     260,
     0.00999999978f,
@@ -49587,10 +48878,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_32880[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_32A24[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_32A24[5] = {
 {
     210,
     0.00999999978f,
@@ -49687,10 +48976,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_32A24[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_32BC8[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_32BC8[8] = {
 {
     210,
     0.00999999978f,
@@ -49844,10 +49131,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_32BC8[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_32E68[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_32E68[6] = {
 {
     260,
     0.00999999978f,
@@ -49963,10 +49248,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_32E68[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_33060[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_33060[5] = {
 {
     260,
     0.00999999978f,
@@ -50063,10 +49346,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_33060[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_33204[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_33204[7] = {
 {
     310,
     0.00999999978f,
@@ -50201,10 +49482,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_33204[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_33450[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_33450[6] = {
 {
     210,
     0.00999999978f,
@@ -50320,10 +49599,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_33450[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_33648[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_33648[5] = {
 {
     310,
     0.00999999978f,
@@ -50420,10 +49697,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_33648[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_337EC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_337EC[7] = {
 {
     210,
     0.00999999978f,
@@ -50558,10 +49833,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_337EC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_33A38[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_33A38[7] = {
 {
     260,
     0.00999999978f,
@@ -50696,10 +49969,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_33A38[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_33C84[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_33C84[7] = {
 {
     310,
     0.00999999978f,
@@ -50834,10 +50105,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_33C84[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_33ED0[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_33ED0[7] = {
 {
     300,
     0.00999999978f,
@@ -50972,10 +50241,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_33ED0[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3411C[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3411C[5] = {
 {
     360,
     0.00999999978f,
@@ -51072,10 +50339,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3411C[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_342C0[11] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_342C0[11] = {
 {
     260,
     0.00999999978f,
@@ -51286,10 +50551,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_342C0[11] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3465C[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3465C[8] = {
 {
     210,
     0.00999999978f,
@@ -51443,10 +50706,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3465C[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_348FC[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_348FC[4] = {
 {
     260,
     0.00999999978f,
@@ -51524,10 +50785,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_348FC[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_34A4C[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_34A4C[4] = {
 {
     260,
     0.00999999978f,
@@ -51605,10 +50864,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_34A4C[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_34B9C[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_34B9C[5] = {
 {
     210,
     0.00999999978f,
@@ -51705,10 +50962,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_34B9C[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_34D40[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_34D40[6] = {
 {
     50,
     0.00999999978f,
@@ -51824,10 +51079,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_34D40[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_34F38[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_34F38[7] = {
 {
     260,
     0.00999999978f,
@@ -51962,10 +51215,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_34F38[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_35184[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_35184[5] = {
 {
     260,
     0.00999999978f,
@@ -52062,10 +51313,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_35184[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_35328[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_35328[7] = {
 {
     50,
     0.00999999978f,
@@ -52200,10 +51449,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_35328[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_35574[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_35574[9] = {
 {
     60,
     0.00999999978f,
@@ -52376,10 +51623,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_35574[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_35868[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_35868[8] = {
 {
     310,
     0.00999999978f,
@@ -52533,10 +51778,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_35868[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_35B08[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_35B08[6] = {
 {
     60,
     0.00999999978f,
@@ -52652,10 +51895,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_35B08[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_35D00[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_35D00[8] = {
 {
     60,
     0.00999999978f,
@@ -52809,10 +52050,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_35D00[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_35FA0[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_35FA0[7] = {
 {
     210,
     0.00999999978f,
@@ -52947,10 +52186,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_35FA0[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_361EC[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_361EC[9] = {
 {
     210,
     0.00999999978f,
@@ -53123,10 +52360,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_361EC[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_364E0[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_364E0[9] = {
 {
     60,
     0.00999999978f,
@@ -53299,10 +52534,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_364E0[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_367D4[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_367D4[7] = {
 {
     310,
     0.00999999978f,
@@ -53437,10 +52670,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_367D4[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_36A20[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_36A20[9] = {
 {
     60,
     0.00999999978f,
@@ -53613,10 +52844,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_36A20[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_36D14[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_36D14[7] = {
 {
     150,
     0.00999999978f,
@@ -53751,10 +52980,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_36D14[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_36F60[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_36F60[5] = {
 {
     310,
     0.00999999978f,
@@ -53851,10 +53078,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_36F60[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_37104[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_37104[8] = {
 {
     260,
     0.00999999978f,
@@ -54008,10 +53233,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_37104[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_373A4[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_373A4[8] = {
 {
     260,
     0.00999999978f,
@@ -54165,10 +53388,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_373A4[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_37644[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_37644[6] = {
 {
     260,
     0.00999999978f,
@@ -54284,10 +53505,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_37644[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3783C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3783C[6] = {
 {
     310,
     0.00999999978f,
@@ -54403,10 +53622,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3783C[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_37A34[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_37A34[7] = {
 {
     260,
     0.00999999978f,
@@ -54541,10 +53758,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_37A34[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_37C80[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_37C80[5] = {
 {
     210,
     0.00999999978f,
@@ -54641,10 +53856,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_37C80[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_37E24[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_37E24[10] = {
 {
     150,
     0.00999999978f,
@@ -54836,10 +54049,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_37E24[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3816C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3816C[7] = {
 {
     120,
     0.00999999978f,
@@ -54974,10 +54185,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3816C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_383B8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_383B8[7] = {
 {
     130,
     0.00999999978f,
@@ -55112,10 +54321,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_383B8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_38604[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_38604[9] = {
 {
     140,
     0.00999999978f,
@@ -55288,10 +54495,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_38604[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_388F8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_388F8[7] = {
 {
     140,
     0.00999999978f,
@@ -55426,10 +54631,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_388F8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_38B44[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_38B44[8] = {
 {
     140,
     0.00999999978f,
@@ -55583,10 +54786,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_38B44[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_38DE4[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_38DE4[8] = {
 {
     160,
     0.00999999978f,
@@ -55740,10 +54941,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_38DE4[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_39084[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_39084[8] = {
 {
     140,
     0.00999999978f,
@@ -55897,10 +55096,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_39084[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_39324[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_39324[5] = {
 {
     140,
     0.00999999978f,
@@ -55997,10 +55194,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_39324[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_394C8[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_394C8[5] = {
 {
     140,
     0.00999999978f,
@@ -56097,10 +55292,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_394C8[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3966C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3966C[7] = {
 {
     110,
     0.00999999978f,
@@ -56235,10 +55428,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3966C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_398B8[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_398B8[5] = {
 {
     110,
     0.00999999978f,
@@ -56335,10 +55526,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_398B8[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_39A5C[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_39A5C[10] = {
 {
     160,
     0.00999999978f,
@@ -56530,10 +55719,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_39A5C[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_39DA4[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_39DA4[6] = {
 {
     140,
     0.00999999978f,
@@ -56649,10 +55836,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_39DA4[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_39F9C[12] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_39F9C[12] = {
 {
     180,
     0.00999999978f,
@@ -56882,10 +56067,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_39F9C[12] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3A38C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3A38C[6] = {
 {
     120,
     0.00999999978f,
@@ -57001,10 +56184,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3A38C[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3A584[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3A584[6] = {
 {
     170,
     0.00999999978f,
@@ -57120,10 +56301,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3A584[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3A77C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3A77C[7] = {
 {
     120,
     0.00999999978f,
@@ -57258,10 +56437,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3A77C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3A9C8[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3A9C8[9] = {
 {
     140,
     0.00999999978f,
@@ -57434,10 +56611,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3A9C8[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3ACBC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3ACBC[7] = {
 {
     120,
     0.00999999978f,
@@ -57572,10 +56747,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3ACBC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3AF08[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3AF08[7] = {
 {
     140,
     0.00999999978f,
@@ -57710,10 +56883,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3AF08[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3B154[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3B154[6] = {
 {
     140,
     0.00999999978f,
@@ -57829,10 +57000,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3B154[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3B34C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3B34C[7] = {
 {
     120,
     0.00999999978f,
@@ -57967,10 +57136,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3B34C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3B598[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3B598[6] = {
 {
     180,
     0.00999999978f,
@@ -58086,10 +57253,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3B598[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3B790[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3B790[6] = {
 {
     120,
     0.00999999978f,
@@ -58205,10 +57370,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3B790[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3B988[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3B988[6] = {
 {
     120,
     0.00999999978f,
@@ -58324,10 +57487,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3B988[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3BB80[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3BB80[6] = {
 {
     100,
     0.00999999978f,
@@ -58443,10 +57604,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3BB80[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3BD78[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3BD78[9] = {
 {
     120,
     0.00999999978f,
@@ -58619,10 +57778,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3BD78[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3C06C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3C06C[7] = {
 {
     100,
     0.00999999978f,
@@ -58757,10 +57914,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3C06C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3C2B8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3C2B8[7] = {
 {
     100,
     0.00999999978f,
@@ -58895,10 +58050,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3C2B8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3C504[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3C504[7] = {
 {
     130,
     0.00999999978f,
@@ -59033,10 +58186,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3C504[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3C750[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3C750[8] = {
 {
     100,
     0.00999999978f,
@@ -59190,10 +58341,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3C750[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3C9F0[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3C9F0[7] = {
 {
     170,
     0.00999999978f,
@@ -59328,10 +58477,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3C9F0[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3CC3C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3CC3C[7] = {
 {
     190,
     0.00999999978f,
@@ -59466,10 +58613,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3CC3C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3CE88[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3CE88[8] = {
 {
     110,
     0.00999999978f,
@@ -59623,10 +58768,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3CE88[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3D128[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3D128[10] = {
 {
     120,
     0.00999999978f,
@@ -59818,10 +58961,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3D128[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3D470[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3D470[8] = {
 {
     120,
     0.00999999978f,
@@ -59975,10 +59116,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3D470[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3D710[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3D710[9] = {
 {
     110,
     0.00999999978f,
@@ -60151,10 +59290,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3D710[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3DA04[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3DA04[6] = {
 {
     100,
     0.00999999978f,
@@ -60270,10 +59407,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3DA04[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3DBFC[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3DBFC[9] = {
 {
     120,
     0.00999999978f,
@@ -60446,10 +59581,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3DBFC[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3DEF0[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3DEF0[5] = {
 {
     100,
     0.00999999978f,
@@ -60546,10 +59679,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3DEF0[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3E094[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3E094[5] = {
 {
     100,
     0.00999999978f,
@@ -60646,10 +59777,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3E094[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3E238[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3E238[8] = {
 {
     90,
     0.00999999978f,
@@ -60803,10 +59932,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3E238[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3E4D8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3E4D8[7] = {
 {
     100,
     0.00999999978f,
@@ -60941,10 +60068,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3E4D8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3E724[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3E724[10] = {
 {
     90,
     0.00999999978f,
@@ -61136,10 +60261,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3E724[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3EA6C[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3EA6C[10] = {
 {
     100,
     0.00999999978f,
@@ -61331,10 +60454,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3EA6C[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3EDB4[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3EDB4[7] = {
 {
     140,
     0.00999999978f,
@@ -61469,10 +60590,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3EDB4[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3F000[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3F000[7] = {
 {
     100,
     0.00999999978f,
@@ -61607,10 +60726,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3F000[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3F24C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3F24C[7] = {
 {
     140,
     0.00999999978f,
@@ -61745,10 +60862,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3F24C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3F498[11] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3F498[11] = {
 {
     120,
     0.00999999978f,
@@ -61959,10 +61074,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3F498[11] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3F834[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_3F834[7] = {
 {
     150,
     0.00999999978f,
@@ -62097,10 +61210,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3F834[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3FA80[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3FA80[10] = {
 {
     150,
     0.00999999978f,
@@ -62292,10 +61403,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3FA80[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_3FDC8[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_3FDC8[9] = {
 {
     140,
     0.00999999978f,
@@ -62468,10 +61577,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_3FDC8[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_400BC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_400BC[7] = {
 {
     140,
     0.00999999978f,
@@ -62606,10 +61713,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_400BC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_40308[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_40308[7] = {
 {
     100,
     0.00999999978f,
@@ -62744,10 +61849,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_40308[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_40554[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_40554[5] = {
 {
     180,
     0.00999999978f,
@@ -62844,10 +61947,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_40554[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_406F8[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_406F8[5] = {
 {
     260,
     0.00999999978f,
@@ -62944,10 +62045,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_406F8[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4089C[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4089C[4] = {
 {
     260,
     0.00999999978f,
@@ -63025,10 +62124,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4089C[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_409EC[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_409EC[6] = {
 {
     120,
     0.00999999978f,
@@ -63144,10 +62241,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_409EC[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_40BE4[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_40BE4[6] = {
 {
     210,
     0.00999999978f,
@@ -63263,10 +62358,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_40BE4[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_40DDC[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_40DDC[6] = {
 {
     100,
     0.00999999978f,
@@ -63382,10 +62475,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_40DDC[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_40FD4[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_40FD4[5] = {
 {
     260,
     0.00999999978f,
@@ -63482,10 +62573,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_40FD4[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_41178[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_41178[6] = {
 {
     310,
     0.00999999978f,
@@ -63601,10 +62690,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_41178[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_41370[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_41370[7] = {
 {
     210,
     0.00999999978f,
@@ -63739,10 +62826,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_41370[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_415BC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_415BC[7] = {
 {
     310,
     0.00999999978f,
@@ -63877,10 +62962,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_415BC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_41808[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_41808[8] = {
 {
     120,
     0.00999999978f,
@@ -64034,10 +63117,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_41808[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_41AA8[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_41AA8[10] = {
 {
     120,
     0.00999999978f,
@@ -64229,10 +63310,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_41AA8[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_41DF0[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_41DF0[7] = {
 {
     310,
     0.00999999978f,
@@ -64367,10 +63446,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_41DF0[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4203C[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4203C[8] = {
 {
     310,
     0.00999999978f,
@@ -64524,10 +63601,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4203C[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_422DC[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_422DC[8] = {
 {
     180,
     0.00999999978f,
@@ -64681,10 +63756,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_422DC[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4257C[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4257C[8] = {
 {
     220,
     0.00999999978f,
@@ -64838,10 +63911,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4257C[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4281C[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4281C[9] = {
 {
     320,
     0.00999999978f,
@@ -65014,10 +64085,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4281C[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_42B10[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_42B10[5] = {
 {
     280,
     0.00999999978f,
@@ -65114,10 +64183,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_42B10[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_42CB4[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_42CB4[5] = {
 {
     310,
     0.00999999978f,
@@ -65214,10 +64281,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_42CB4[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_42E58[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_42E58[7] = {
 {
     40,
     0.00999999978f,
@@ -65352,10 +64417,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_42E58[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_430A4[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_430A4[5] = {
 {
     260,
     0.00999999978f,
@@ -65452,10 +64515,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_430A4[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_43248[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_43248[6] = {
 {
     260,
     0.00999999978f,
@@ -65571,10 +64632,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_43248[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_43440[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_43440[5] = {
 {
     310,
     0.00999999978f,
@@ -65671,10 +64730,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_43440[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_435E4[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_435E4[5] = {
 {
     260,
     0.00999999978f,
@@ -65771,10 +64828,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_435E4[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_43788[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_43788[7] = {
 {
     40,
     0.00999999978f,
@@ -65909,10 +64964,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_43788[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_439D4[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_439D4[5] = {
 {
     310,
     0.00999999978f,
@@ -66009,10 +65062,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_439D4[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_43B78[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_43B78[6] = {
 {
     40,
     0.00999999978f,
@@ -66128,10 +65179,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_43B78[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_43D70[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_43D70[5] = {
 {
     210,
     0.00999999978f,
@@ -66228,10 +65277,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_43D70[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_43F14[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_43F14[8] = {
 {
     40,
     0.00999999978f,
@@ -66385,10 +65432,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_43F14[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_441B4[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_441B4[8] = {
 {
     40,
     0.00999999978f,
@@ -66542,10 +65587,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_441B4[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_44454[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_44454[7] = {
 {
     40,
     0.00999999978f,
@@ -66680,10 +65723,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_44454[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_446A0[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_446A0[7] = {
 {
     40,
     0.00999999978f,
@@ -66818,10 +65859,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_446A0[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_448EC[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_448EC[8] = {
 {
     40,
     0.00999999978f,
@@ -66975,10 +66014,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_448EC[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_44B8C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_44B8C[6] = {
 {
     310,
     0.00999999978f,
@@ -67094,10 +66131,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_44B8C[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_44D84[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_44D84[6] = {
 {
     310,
     0.00999999978f,
@@ -67213,10 +66248,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_44D84[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_44F7C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_44F7C[6] = {
 {
     260,
     0.00999999978f,
@@ -67332,10 +66365,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_44F7C[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_45174[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_45174[6] = {
 {
     260,
     0.00999999978f,
@@ -67451,10 +66482,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_45174[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4536C[11] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4536C[11] = {
 {
     260,
     0.00999999978f,
@@ -67665,10 +66694,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4536C[11] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_45708[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_45708[6] = {
 {
     310,
     0.00999999978f,
@@ -67784,10 +66811,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_45708[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_45900[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_45900[10] = {
 {
     260,
     0.00999999978f,
@@ -67979,10 +67004,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_45900[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_45C48[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_45C48[6] = {
 {
     210,
     0.00999999978f,
@@ -68098,10 +67121,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_45C48[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_45E40[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_45E40[5] = {
 {
     310,
     0.00999999978f,
@@ -68198,10 +67219,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_45E40[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_45FE4[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_45FE4[7] = {
 {
     260,
     0.00999999978f,
@@ -68336,10 +67355,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_45FE4[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_46230[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_46230[9] = {
 {
     360,
     0.00999999978f,
@@ -68512,10 +67529,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_46230[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_46524[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_46524[6] = {
 {
     260,
     0.00999999978f,
@@ -68631,10 +67646,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_46524[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4671C[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4671C[10] = {
 {
     260,
     0.00999999978f,
@@ -68826,10 +67839,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4671C[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_46A64[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_46A64[6] = {
 {
     360,
     0.00999999978f,
@@ -68945,10 +67956,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_46A64[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_46C5C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_46C5C[6] = {
 {
     260,
     0.00999999978f,
@@ -69064,10 +68073,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_46C5C[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_46E54[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_46E54[8] = {
 {
     360,
     0.00999999978f,
@@ -69221,10 +68228,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_46E54[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_470F4[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_470F4[4] = {
 {
     260,
     0.00999999978f,
@@ -69302,10 +68307,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_470F4[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_47244[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_47244[4] = {
 {
     260,
     0.00999999978f,
@@ -69383,10 +68386,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_47244[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_47394[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_47394[9] = {
 {
     120,
     0.00999999978f,
@@ -69559,10 +68560,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_47394[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_47688[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_47688[5] = {
 {
     210,
     0.00999999978f,
@@ -69659,10 +68658,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_47688[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4782C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4782C[6] = {
 {
     120,
     0.00999999978f,
@@ -69778,10 +68775,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4782C[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_47A24[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_47A24[9] = {
 {
     120,
     0.00999999978f,
@@ -69954,10 +68949,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_47A24[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_47D18[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_47D18[8] = {
 {
     310,
     0.00999999978f,
@@ -70111,10 +69104,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_47D18[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_47FB8[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_47FB8[6] = {
 {
     210,
     0.00999999978f,
@@ -70230,10 +69221,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_47FB8[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_481B0[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_481B0[7] = {
 {
     310,
     0.00999999978f,
@@ -70368,10 +69357,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_481B0[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_483FC[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_483FC[8] = {
 {
     120,
     0.00999999978f,
@@ -70525,10 +69512,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_483FC[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4869C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4869C[6] = {
 {
     210,
     0.00999999978f,
@@ -70644,10 +69629,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4869C[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_48894[11] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_48894[11] = {
 {
     140,
     0.00999999978f,
@@ -70858,10 +69841,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_48894[11] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_48C30[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_48C30[10] = {
 {
     140,
     0.00999999978f,
@@ -71053,10 +70034,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_48C30[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_48F78[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_48F78[10] = {
 {
     140,
     0.00999999978f,
@@ -71248,10 +70227,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_48F78[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_492C0[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_492C0[6] = {
 {
     280,
     0.00999999978f,
@@ -71367,10 +70344,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_492C0[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_494B8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_494B8[7] = {
 {
     150,
     0.00999999978f,
@@ -71505,10 +70480,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_494B8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_49704[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_49704[6] = {
 {
     140,
     0.00999999978f,
@@ -71624,10 +70597,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_49704[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_498FC[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_498FC[6] = {
 {
     140,
     0.00999999978f,
@@ -71743,10 +70714,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_498FC[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_49AF4[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_49AF4[7] = {
 {
     110,
     0.00999999978f,
@@ -71881,10 +70850,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_49AF4[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_49D40[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_49D40[5] = {
 {
     110,
     0.00999999978f,
@@ -71981,10 +70948,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_49D40[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_49EE4[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_49EE4[6] = {
 {
     140,
     0.00999999978f,
@@ -72100,10 +71065,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_49EE4[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4A0DC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4A0DC[7] = {
 {
     140,
     0.00999999978f,
@@ -72238,10 +71201,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4A0DC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4A328[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4A328[8] = {
 {
     170,
     0.00999999978f,
@@ -72395,10 +71356,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4A328[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4A5C8[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4A5C8[8] = {
 {
     110,
     0.00999999978f,
@@ -72552,10 +71511,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4A5C8[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4A868[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4A868[7] = {
 {
     160,
     0.00999999978f,
@@ -72690,10 +71647,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4A868[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4AAB4[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4AAB4[6] = {
 {
     100,
     0.00999999978f,
@@ -72809,10 +71764,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4AAB4[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4ACAC[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4ACAC[8] = {
 {
     140,
     0.00999999978f,
@@ -72966,10 +71919,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4ACAC[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4AF4C[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4AF4C[10] = {
 {
     90,
     0.00999999978f,
@@ -73161,10 +72112,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4AF4C[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4B294[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4B294[8] = {
 {
     110,
     0.00999999978f,
@@ -73318,10 +72267,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4B294[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4B534[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4B534[8] = {
 {
     90,
     0.00999999978f,
@@ -73475,10 +72422,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4B534[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4B7D4[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4B7D4[8] = {
 {
     110,
     0.00999999978f,
@@ -73632,10 +72577,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4B7D4[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4BA74[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4BA74[8] = {
 {
     90,
     0.00999999978f,
@@ -73789,10 +72732,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4BA74[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4BD14[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4BD14[9] = {
 {
     240,
     0.00999999978f,
@@ -73965,10 +72906,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4BD14[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4C008[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4C008[6] = {
 {
     300,
     0.00999999978f,
@@ -74084,10 +73023,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4C008[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4C200[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4C200[5] = {
 {
     210,
     0.00999999978f,
@@ -74184,10 +73121,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4C200[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4C3A4[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4C3A4[8] = {
 {
     210,
     0.00999999978f,
@@ -74341,10 +73276,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4C3A4[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4C644[11] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4C644[11] = {
 {
     100,
     0.00999999978f,
@@ -74555,10 +73488,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4C644[11] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4C9E0[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4C9E0[10] = {
 {
     260,
     0.00999999978f,
@@ -74750,10 +73681,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4C9E0[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4CD28[12] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4CD28[12] = {
 {
     110,
     0.00999999978f,
@@ -74983,10 +73912,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4CD28[12] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4D118[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4D118[6] = {
 {
     210,
     0.00999999978f,
@@ -75102,10 +74029,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4D118[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4D310[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4D310[6] = {
 {
     310,
     0.00999999978f,
@@ -75221,10 +74146,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4D310[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4D508[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4D508[10] = {
 {
     90,
     0.00999999978f,
@@ -75416,10 +74339,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4D508[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4D850[12] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4D850[12] = {
 {
     210,
     0.00999999978f,
@@ -75649,10 +74570,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4D850[12] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4DC40[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4DC40[5] = {
 {
     210,
     0.00999999978f,
@@ -75749,10 +74668,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4DC40[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4DDE4[12] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4DDE4[12] = {
 {
     120,
     0.00999999978f,
@@ -75982,10 +74899,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4DDE4[12] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4E1D4[12] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4E1D4[12] = {
 {
     160,
     0.00999999978f,
@@ -76215,10 +75130,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4E1D4[12] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4E5C4[11] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4E5C4[11] = {
 {
     210,
     0.00999999978f,
@@ -76429,10 +75342,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4E5C4[11] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4E960[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4E960[8] = {
 {
     90,
     0.00999999978f,
@@ -76586,10 +75497,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4E960[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4EC00[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4EC00[5] = {
 {
     160,
     0.00999999978f,
@@ -76686,10 +75595,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4EC00[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4EDA4[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4EDA4[6] = {
 {
     160,
     0.00999999978f,
@@ -76805,10 +75712,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4EDA4[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4EF9C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4EF9C[7] = {
 {
     130,
     0.00999999978f,
@@ -76943,10 +75848,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4EF9C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4F1E8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4F1E8[7] = {
 {
     130,
     0.00999999978f,
@@ -77081,10 +75984,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4F1E8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4F434[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4F434[6] = {
 {
     140,
     0.00999999978f,
@@ -77200,10 +76101,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4F434[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4F62C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4F62C[6] = {
 {
     140,
     0.00999999978f,
@@ -77319,10 +76218,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4F62C[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4F824[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_4F824[7] = {
 {
     180,
     0.00999999978f,
@@ -77457,10 +76354,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4F824[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4FA70[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4FA70[10] = {
 {
     130,
     0.00999999978f,
@@ -77652,10 +76547,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4FA70[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_4FDB8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_4FDB8[7] = {
 {
     180,
     0.00999999978f,
@@ -77790,10 +76683,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_4FDB8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_50004[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_50004[8] = {
 {
     130,
     0.00999999978f,
@@ -77947,10 +76838,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_50004[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_502A4[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_502A4[8] = {
 {
     160,
     0.00999999978f,
@@ -78104,10 +76993,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_502A4[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_50544[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_50544[7] = {
 {
     200,
     0.00999999978f,
@@ -78242,10 +77129,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_50544[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_50790[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_50790[7] = {
 {
     130,
     0.00999999978f,
@@ -78380,10 +77265,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_50790[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_509DC[12] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_509DC[12] = {
 {
     130,
     0.00999999978f,
@@ -78613,10 +77496,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_509DC[12] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_50DCC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_50DCC[7] = {
 {
     210,
     0.00999999978f,
@@ -78751,10 +77632,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_50DCC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_51018[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_51018[8] = {
 {
     150,
     0.00999999978f,
@@ -78908,10 +77787,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_51018[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_512B8[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_512B8[5] = {
 {
     140,
     0.00999999978f,
@@ -79008,10 +77885,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_512B8[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5145C[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5145C[8] = {
 {
     140,
     0.00999999978f,
@@ -79165,10 +78040,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5145C[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_516FC[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_516FC[6] = {
 {
     100,
     0.00999999978f,
@@ -79284,10 +78157,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_516FC[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_518F4[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_518F4[7] = {
 {
     120,
     0.00999999978f,
@@ -79422,10 +78293,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_518F4[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_51B40[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_51B40[8] = {
 {
     140,
     0.00999999978f,
@@ -79579,10 +78448,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_51B40[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_51DE0[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_51DE0[8] = {
 {
     140,
     0.00999999978f,
@@ -79736,10 +78603,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_51DE0[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_52080[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_52080[6] = {
 {
     170,
     0.00999999978f,
@@ -79855,10 +78720,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_52080[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_52278[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_52278[9] = {
 {
     120,
     0.00999999978f,
@@ -80031,10 +78894,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_52278[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5256C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5256C[6] = {
 {
     170,
     0.00999999978f,
@@ -80150,10 +79011,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5256C[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_52764[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_52764[10] = {
 {
     120,
     0.00999999978f,
@@ -80345,10 +79204,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_52764[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_52AAC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_52AAC[7] = {
 {
     140,
     0.00999999978f,
@@ -80483,10 +79340,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_52AAC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_52CF8[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_52CF8[6] = {
 {
     180,
     0.00999999978f,
@@ -80602,10 +79457,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_52CF8[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_52EF0[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_52EF0[10] = {
 {
     120,
     0.00999999978f,
@@ -80797,10 +79650,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_52EF0[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_53238[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_53238[6] = {
 {
     110,
     0.00999999978f,
@@ -80916,10 +79767,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_53238[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_53430[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_53430[9] = {
 {
     120,
     0.00999999978f,
@@ -81092,10 +79941,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_53430[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_53724[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_53724[8] = {
 {
     110,
     0.00999999978f,
@@ -81249,10 +80096,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_53724[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_539C4[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_539C4[7] = {
 {
     160,
     0.00999999978f,
@@ -81387,10 +80232,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_539C4[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_53C10[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_53C10[5] = {
 {
     160,
     0.00999999978f,
@@ -81487,10 +80330,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_53C10[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_53DB4[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_53DB4[7] = {
 {
     130,
     0.00999999978f,
@@ -81625,10 +80466,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_53DB4[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_54000[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_54000[5] = {
 {
     130,
     0.00999999978f,
@@ -81725,10 +80564,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_54000[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_541A4[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_541A4[6] = {
 {
     140,
     0.00999999978f,
@@ -81844,10 +80681,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_541A4[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5439C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5439C[6] = {
 {
     160,
     0.00999999978f,
@@ -81963,10 +80798,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5439C[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_54594[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_54594[8] = {
 {
     160,
     0.00999999978f,
@@ -82120,10 +80953,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_54594[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_54834[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_54834[7] = {
 {
     130,
     0.00999999978f,
@@ -82258,10 +81089,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_54834[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_54A80[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_54A80[8] = {
 {
     180,
     0.00999999978f,
@@ -82415,10 +81244,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_54A80[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_54D20[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_54D20[8] = {
 {
     110,
     0.00999999978f,
@@ -82572,10 +81399,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_54D20[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_54FC0[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_54FC0[8] = {
 {
     130,
     0.00999999978f,
@@ -82729,10 +81554,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_54FC0[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_55260[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_55260[10] = {
 {
     130,
     0.00999999978f,
@@ -82924,10 +81747,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_55260[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_555A8[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_555A8[10] = {
 {
     100,
     0.00999999978f,
@@ -83119,10 +81940,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_555A8[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_558F0[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_558F0[9] = {
 {
     150,
     0.00999999978f,
@@ -83295,10 +82114,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_558F0[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_55BE4[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_55BE4[10] = {
 {
     150,
     0.00999999978f,
@@ -83490,10 +82307,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_55BE4[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_55F2C[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_55F2C[9] = {
 {
     130,
     0.00999999978f,
@@ -83666,10 +82481,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_55F2C[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_56220[4] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_56220[4] = {
 {
     260,
     0.00999999978f,
@@ -83747,10 +82560,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_56220[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_56370[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_56370[5] = {
 {
     260,
     0.00999999978f,
@@ -83847,10 +82658,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_56370[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_56514[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_56514[5] = {
 {
     210,
     0.00999999978f,
@@ -83947,10 +82756,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_56514[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_566B8[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_566B8[5] = {
 {
     210,
     0.00999999978f,
@@ -84047,10 +82854,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_566B8[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5685C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5685C[6] = {
 {
     260,
     0.00999999978f,
@@ -84166,10 +82971,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5685C[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_56A54[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_56A54[4] = {
 {
     260,
     0.00999999978f,
@@ -84247,10 +83050,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_56A54[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_56BA4[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_56BA4[6] = {
 {
     310,
     0.00999999978f,
@@ -84366,10 +83167,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_56BA4[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_56D9C[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_56D9C[5] = {
 {
     210,
     0.00999999978f,
@@ -84466,10 +83265,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_56D9C[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_56F40[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_56F40[6] = {
 {
     310,
     0.00999999978f,
@@ -84585,10 +83382,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_56F40[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_57138[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_57138[6] = {
 {
     210,
     0.00999999978f,
@@ -84704,10 +83499,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_57138[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_57330[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_57330[5] = {
 {
     205,
     0.00999999978f,
@@ -84804,10 +83597,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_57330[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_574D4[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_574D4[5] = {
 {
     210,
     0.00999999978f,
@@ -84904,10 +83695,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_574D4[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_57678[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_57678[6] = {
 {
     260,
     0.00999999978f,
@@ -85023,10 +83812,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_57678[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_57870[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_57870[7] = {
 {
     210,
     0.00999999978f,
@@ -85161,10 +83948,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_57870[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_57ABC[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_57ABC[7] = {
 {
     210,
     0.00999999978f,
@@ -85299,10 +84084,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_57ABC[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_57D08[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_57D08[7] = {
 {
     270,
     0.00999999978f,
@@ -85437,10 +84220,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_57D08[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_57F54[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_57F54[4] = {
 {
     260,
     0.00999999978f,
@@ -85518,10 +84299,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_57F54[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_580A4[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_580A4[4] = {
 {
     260,
     0.00999999978f,
@@ -85599,10 +84378,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_580A4[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_581F4[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_581F4[6] = {
 {
     210,
     0.00999999978f,
@@ -85718,10 +84495,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_581F4[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_583EC[4] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_583EC[4] = {
 {
     210,
     0.00999999978f,
@@ -85799,10 +84574,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_583EC[4] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5853C[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5853C[7] = {
 {
     260,
     0.00999999978f,
@@ -85937,10 +84710,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5853C[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_58788[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_58788[7] = {
 {
     260,
     0.00999999978f,
@@ -86075,10 +84846,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_58788[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_589D4[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_589D4[6] = {
 {
     310,
     0.00999999978f,
@@ -86194,10 +84963,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_589D4[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_58BCC[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_58BCC[5] = {
 {
     210,
     0.00999999978f,
@@ -86294,10 +85061,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_58BCC[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_58D70[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_58D70[6] = {
 {
     310,
     0.00999999978f,
@@ -86413,10 +85178,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_58D70[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_58F68[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_58F68[6] = {
 {
     100,
     0.00999999978f,
@@ -86532,10 +85295,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_58F68[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_59160[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_59160[8] = {
 {
     180,
     0.00999999978f,
@@ -86689,10 +85450,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_59160[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_59400[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_59400[7] = {
 {
     170,
     0.00999999978f,
@@ -86827,10 +85586,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_59400[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5964C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5964C[6] = {
 {
     160,
     0.00999999978f,
@@ -86946,10 +85703,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5964C[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_59844[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_59844[7] = {
 {
     160,
     0.00999999978f,
@@ -87084,10 +85839,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_59844[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_59A90[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_59A90[7] = {
 {
     140,
     0.00999999978f,
@@ -87222,10 +85975,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_59A90[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_59CDC[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_59CDC[8] = {
 {
     120,
     0.00999999978f,
@@ -87379,10 +86130,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_59CDC[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_59F7C[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_59F7C[5] = {
 {
     140,
     0.00999999978f,
@@ -87479,10 +86228,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_59F7C[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5A120[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5A120[5] = {
 {
     140,
     0.00999999978f,
@@ -87579,10 +86326,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5A120[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5A2C4[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5A2C4[6] = {
 {
     110,
     0.00999999978f,
@@ -87698,10 +86443,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5A2C4[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5A4BC[5] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5A4BC[5] = {
 {
     110,
     0.00999999978f,
@@ -87798,10 +86541,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5A4BC[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5A660[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5A660[5] = {
 {
     130,
     0.00999999978f,
@@ -87898,10 +86639,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5A660[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5A804[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5A804[6] = {
 {
     140,
     0.00999999978f,
@@ -88017,10 +86756,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5A804[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5A9FC[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5A9FC[8] = {
 {
     170,
     0.00999999978f,
@@ -88174,10 +86911,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5A9FC[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5AC9C[10] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5AC9C[10] = {
 {
     120,
     0.00999999978f,
@@ -88369,10 +87104,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5AC9C[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5AFE4[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5AFE4[7] = {
 {
     170,
     0.00999999978f,
@@ -88507,10 +87240,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5AFE4[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5B230[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5B230[8] = {
 {
     120,
     0.00999999978f,
@@ -88664,10 +87395,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5B230[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5B4D0[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5B4D0[8] = {
 {
     110,
     0.00999999978f,
@@ -88821,10 +87550,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5B4D0[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5B770[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5B770[8] = {
 {
     120,
     0.00999999978f,
@@ -88978,10 +87705,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5B770[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5BA10[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5BA10[8] = {
 {
     160,
     0.00999999978f,
@@ -89135,10 +87860,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5BA10[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5BCB0[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5BCB0[8] = {
 {
     170,
     0.00999999978f,
@@ -89292,10 +88015,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5BCB0[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5BF50[10] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5BF50[10] = {
 {
     140,
     0.00999999978f,
@@ -89487,10 +88208,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5BF50[10] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5C298[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5C298[6] = {
 {
     110,
     0.00999999978f,
@@ -89606,10 +88325,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5C298[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5C490[5] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5C490[5] = {
 {
     140,
     0.00999999978f,
@@ -89706,10 +88423,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5C490[5] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5C634[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5C634[6] = {
 {
     140,
     0.00999999978f,
@@ -89825,10 +88540,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5C634[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5C82C[6] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5C82C[6] = {
 {
     130,
     0.00999999978f,
@@ -89944,10 +88657,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5C82C[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5CA24[7] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5CA24[7] = {
 {
     130,
     0.00999999978f,
@@ -90082,10 +88793,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5CA24[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5CC70[6] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5CC70[6] = {
 {
     160,
     0.00999999978f,
@@ -90201,10 +88910,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5CC70[6] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5CE68[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5CE68[8] = {
 {
     160,
     0.00999999978f,
@@ -90358,10 +89065,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5CE68[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5D108[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5D108[8] = {
 {
     170,
     0.00999999978f,
@@ -90515,10 +89220,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5D108[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5D3A8[9] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5D3A8[9] = {
 {
     130,
     0.00999999978f,
@@ -90691,10 +89394,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5D3A8[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5D69C[8] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5D69C[8] = {
 {
     170,
     0.00999999978f,
@@ -90848,10 +89549,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5D69C[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5D93C[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5D93C[9] = {
 {
     120,
     0.00999999978f,
@@ -91024,10 +89723,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5D93C[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5DC30[13] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5DC30[13] = {
 {
     120,
     0.00999999978f,
@@ -91276,10 +89973,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5DC30[13] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5E074[9] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5E074[9] = {
 {
     180,
     0.00999999978f,
@@ -91452,10 +90147,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5E074[9] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5E368[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5E368[8] = {
 {
     120,
     0.00999999978f,
@@ -91609,10 +90302,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5E368[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5E608[8] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5E608[8] = {
 {
     160,
     0.00999999978f,
@@ -91766,10 +90457,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5E608[8] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5E8A8[7] __attribute__((aligned(8))) = {
+InterviewCameraMove lbl_17_data_5E8A8[7] = {
 {
     180,
     0.00999999978f,
@@ -91904,10 +90593,8 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5E8A8[7] __attribute
     3
 }
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") InterviewCameraMove lbl_17_data_5EAF4[11] __attribute__((aligned(4))) = {
+InterviewCameraMove lbl_17_data_5EAF4[11] = {
 {
     160,
     0.00999999978f,
@@ -92118,7 +90805,6 @@ __declspec(section ".data") InterviewCameraMove lbl_17_data_5EAF4[11] __attribut
     3
 }
 };
-#pragma explicit_zero_data reset
 
 /* One scripted line of the interview. The dlg/*_int.bin files hold arrays of these records too (fn_17_72C0). */
 typedef struct {
@@ -92147,34 +90833,33 @@ typedef struct {
     {0, 0, 0, 0, {{0, ""}, {-1, ""}, {-1, ""}, {-1, ""}, {-1, ""}}, 0.0f, 0, "", 0, 0, "", 1.0f, 1.0f, "", (char *)text}
 
 #if VERSION != VERSION_JPN
-char lbl_17_data_5EE90[18] __attribute__((aligned(4))) = "Select a Question";
+char lbl_17_data_5EE90[18] = "Select a Question";
 
 #if VERSION == VERSION_PAL
-char lbl_17_data_P5EEA4[22] __attribute__((aligned(4))) = "Interviewe den Sieger";
-char lbl_17_data_P5EEBC[27] __attribute__((aligned(4))) = "S\351lectionnez une question.";
-char lbl_17_data_P5EED8[20] __attribute__((aligned(4))) = "Elige una pregunta.";
-char lbl_17_data_P5EEEC[19] __attribute__((aligned(4))) = "Scegli una domanda";
+char lbl_17_data_P5EEA4[22] = "Interviewe den Sieger";
+char lbl_17_data_P5EEBC[27] = "S\351lectionnez une question.";
+char lbl_17_data_P5EED8[20] = "Elige una pregunta.";
+char lbl_17_data_P5EEEC[19] = "Scegli una domanda";
 #endif
 #if VERSION != VERSION_PAL
-char lbl_17_data_5EEA4[12] __attribute__((aligned(4))) = "Select(GER)";
+char lbl_17_data_5EEA4[12] = "Select(GER)";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_5EEB0[12] __attribute__((aligned(4))) = "Select(FRA)";
+char lbl_17_data_5EEB0[12] = "Select(FRA)";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_5EEBC[12] __attribute__((aligned(4))) = "Select(SPA)";
+char lbl_17_data_5EEBC[12] = "Select(SPA)";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_5EEC8[12] __attribute__((aligned(4))) = "Select(ITA)";
+char lbl_17_data_5EEC8[12] = "Select(ITA)";
 #endif
 
-#pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_17_data_5EED4[6] __attribute__((aligned(4))) = { 0x8EBF96E2U, 0x82F09149U, 0x82F182C5U, 0x82AD82BEU, 0x82B382A2U, 0x00000000U };
+u32 lbl_17_data_5EED4[6] = { 0x8EBF96E2U, 0x82F09149U, 0x82F182C5U, 0x82AD82BEU, 0x82B382A2U, 0x00000000U };
 #if VERSION == VERSION_PAL
-u8 *lbl_17_data_5EEEC[6] __attribute__((aligned(4))) = {
+u8 *lbl_17_data_5EEEC[6] = {
     (u8 *)&lbl_17_data_5EE90,
     (u8 *)&lbl_17_data_P5EEA4,
     (u8 *)&lbl_17_data_P5EEBC,
@@ -92184,7 +90869,7 @@ u8 *lbl_17_data_5EEEC[6] __attribute__((aligned(4))) = {
 };
 #endif
 #if VERSION != VERSION_PAL
-__declspec(section ".data") u8 *lbl_17_data_5EEEC[6] __attribute__((aligned(4))) = {
+u8 *lbl_17_data_5EEEC[6] = {
     (u8 *)&lbl_17_data_5EE90,
     (u8 *)&lbl_17_data_5EEA4,
     (u8 *)&lbl_17_data_5EEB0,
@@ -92193,36 +90878,34 @@ __declspec(section ".data") u8 *lbl_17_data_5EEEC[6] __attribute__((aligned(4)))
     (u8 *)&lbl_17_data_5EED4
 };
 #endif
-#pragma explicit_zero_data reset
 
-char lbl_17_data_5EF04[35] __attribute__((aligned(4))) = "is the F-ZERO Grand Prix Champion!";
+char lbl_17_data_5EF04[35] = "is the F-ZERO Grand Prix Champion!";
 
 #if VERSION == VERSION_PAL
-char lbl_17_data_P5EF54[41] __attribute__((aligned(4))) = "ist der neue F-ZERO Grand Prix Champion!";
-char lbl_17_data_P5EF80[38] __attribute__((aligned(4))) = "est le champion du Grand Prix F-ZERO!";
-char lbl_17_data_P5EFA8[35] __attribute__((aligned(4))) = "ha ganado el Grand Prix de F-Zero!";
-char lbl_17_data_P5EFCC[40] __attribute__((aligned(4))) = "\350 il campione del Gran Premio F-ZERO!";
+char lbl_17_data_P5EF54[41] = "ist der neue F-ZERO Grand Prix Champion!";
+char lbl_17_data_P5EF80[38] = "est le champion du Grand Prix F-ZERO!";
+char lbl_17_data_P5EFA8[35] = "ha ganado el Grand Prix de F-Zero!";
+char lbl_17_data_P5EFCC[40] = "\350 il campione del Gran Premio F-ZERO!";
 #endif
 #if VERSION != VERSION_PAL
-char lbl_17_data_5EF28[14] __attribute__((aligned(4))) = "Champion(GER)";
+char lbl_17_data_5EF28[14] = "Champion(GER)";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_5EF38[14] __attribute__((aligned(4))) = "Champion(FRA)";
+char lbl_17_data_5EF38[14] = "Champion(FRA)";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_5EF48[14] __attribute__((aligned(4))) = "Champion(SPA)";
+char lbl_17_data_5EF48[14] = "Champion(SPA)";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_5EF58[14] __attribute__((aligned(4))) = "Champion(ITA)";
+char lbl_17_data_5EF58[14] = "Champion(ITA)";
 #endif
 
-#pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_17_data_5EF68[8] __attribute__((aligned(4))) = { 0x82AA2046U, 0x2D5A4552U, 0x4F204752U, 0x414E4420U, 0x50524958U, 0x20918D8DU, 0x8797448FU, 0x9F814200U };
+u32 lbl_17_data_5EF68[8] = { 0x82AA2046U, 0x2D5A4552U, 0x4F204752U, 0x414E4420U, 0x50524958U, 0x20918D8DU, 0x8797448FU, 0x9F814200U };
 #if VERSION == VERSION_PAL
-u8 *lbl_17_data_5EF88[6] __attribute__((aligned(4))) = {
+u8 *lbl_17_data_5EF88[6] = {
     (u8 *)&lbl_17_data_5EF04,
     (u8 *)&lbl_17_data_P5EF54,
     (u8 *)&lbl_17_data_P5EF80,
@@ -92230,12 +90913,12 @@ u8 *lbl_17_data_5EF88[6] __attribute__((aligned(4))) = {
     (u8 *)&lbl_17_data_P5EFCC,
     (u8 *)&lbl_17_data_5EF68
 };
-char lbl_17_data_P5F02C[7] __attribute__((aligned(4))) = "Topics";
-char lbl_17_data_P5F034[7] __attribute__((aligned(4))) = "Themen";
-char lbl_17_data_P5F03C[7] __attribute__((aligned(4))) = "Sujets";
-char lbl_17_data_P5F044[6] __attribute__((aligned(4))) = "Temas";
-char lbl_17_data_P5F04C[10] __attribute__((aligned(4))) = "Argomento";
-u8 *lbl_17_data_P5F058[6] __attribute__((aligned(4))) = {
+char lbl_17_data_P5F02C[7] = "Topics";
+char lbl_17_data_P5F034[7] = "Themen";
+char lbl_17_data_P5F03C[7] = "Sujets";
+char lbl_17_data_P5F044[6] = "Temas";
+char lbl_17_data_P5F04C[10] = "Argomento";
+u8 *lbl_17_data_P5F058[6] = {
     (u8 *)&lbl_17_data_P5F02C,
     (u8 *)&lbl_17_data_P5F034,
     (u8 *)&lbl_17_data_P5F03C,
@@ -92243,12 +90926,12 @@ u8 *lbl_17_data_P5F058[6] __attribute__((aligned(4))) = {
     (u8 *)&lbl_17_data_P5F04C,
     (u8 *)&lbl_17_data_P5F02C
 };
-char lbl_17_data_P5F070[14] __attribute__((aligned(4))) = "Headline News";
-char lbl_17_data_P5F080[13] __attribute__((aligned(4))) = "Schlagzeilen";
-char lbl_17_data_P5F090[25] __attribute__((aligned(4))) = "Informations principales";
-char lbl_17_data_P5F0AC[10] __attribute__((aligned(4))) = "Titulares";
-char lbl_17_data_P5F0B8[22] __attribute__((aligned(4))) = "Notizia straordinaria";
-u8 *lbl_17_data_P5F0D0[6] __attribute__((aligned(4))) = {
+char lbl_17_data_P5F070[14] = "Headline News";
+char lbl_17_data_P5F080[13] = "Schlagzeilen";
+char lbl_17_data_P5F090[25] = "Informations principales";
+char lbl_17_data_P5F0AC[10] = "Titulares";
+char lbl_17_data_P5F0B8[22] = "Notizia straordinaria";
+u8 *lbl_17_data_P5F0D0[6] = {
     (u8 *)&lbl_17_data_P5F070,
     (u8 *)&lbl_17_data_P5F080,
     (u8 *)&lbl_17_data_P5F090,
@@ -92258,7 +90941,7 @@ u8 *lbl_17_data_P5F0D0[6] __attribute__((aligned(4))) = {
 };
 #endif
 #if VERSION != VERSION_PAL
-__declspec(section ".data") u8 *lbl_17_data_5EF88[6] __attribute__((aligned(4))) = {
+u8 *lbl_17_data_5EF88[6] = {
     (u8 *)&lbl_17_data_5EF04,
     (u8 *)&lbl_17_data_5EF28,
     (u8 *)&lbl_17_data_5EF38,
@@ -92267,106 +90950,82 @@ __declspec(section ".data") u8 *lbl_17_data_5EF88[6] __attribute__((aligned(4)))
     (u8 *)&lbl_17_data_5EF68
 };
 #endif
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5EFA0[60] __attribute__((aligned(4))) = "\201EThe F-ZERO Carnival is now going on all over Mute City!\000\000";
-#pragma explicit_zero_data reset
+char lbl_17_data_5EFA0[60] = "\201EThe F-ZERO Carnival is now going on all over Mute City!\000\000";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5EFDC[88] __attribute__((aligned(4))) = "\201EBIG BLUE Research Group has announced the cessation of their ocean floor research.\000\000"
+char lbl_17_data_5EFDC[88] = "\201EBIG BLUE Research Group has announced the cessation of their ocean floor research.\000\000"
     "\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F034[76] __attribute__((aligned(4))) = "\201ESevere weather warning in LIGHTNING... All residents should seek refuge.\000";
-#pragma explicit_zero_data reset
+char lbl_17_data_5F034[76] = "\201ESevere weather warning in LIGHTNING... All residents should seek refuge.\000";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F080[84] __attribute__((aligned(4))) = "\201EThe number of immigration applicants to GREEN PLANT is approaching one million.\000\000";
-#pragma explicit_zero_data reset
+char lbl_17_data_5F080[84] = "\201EThe number of immigration applicants to GREEN PLANT is approaching one million.\000\000";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F0D4[96] __attribute__((aligned(4))) = "\201EThe COSMO TERMINAL elevator system is malfunctioning, perhaps due to a meteorite collision."
+char lbl_17_data_5F0D4[96] = "\201EThe COSMO TERMINAL elevator system is malfunctioning, perhaps due to a meteorite collision."
     "..";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F134[76] __attribute__((aligned(4))) = "\201EThe number of spectators at this F-ZERO Grand Prix exceeds 200,000,000!\000\000";
-#pragma explicit_zero_data reset
+char lbl_17_data_5F134[76] = "\201EThe number of spectators at this F-ZERO Grand Prix exceeds 200,000,000!\000\000";
 
 #if VERSION == VERSION_PAL
-char lbl_17_data_P5F2C8[62] __attribute__((aligned(4))) = "\201EDas F-ZERO Spektakel findet nun \374berall in Mute City statt!";
-char lbl_17_data_P5F308[90] __attribute__((aligned(4))) = "\201EDie BIG BLUE Forschungsgruppe teilt das Ende ihrer Forschungen auf dem Meeresgrund mit.";
-char lbl_17_data_P5F364[95] __attribute__((aligned(4))) = "\201EUnwetterwarnung f\374r LIGHTNING! Alle Einwohner sind angewiesen, in Geb\344uden Schutz zu suchen!";
-char lbl_17_data_P5F3C4[68] __attribute__((aligned(4))) = "\201EDie Zahl der Neueinwanderer in GREEN PLANT erreicht eine Million.";
-char lbl_17_data_P5F408[134] __attribute__((aligned(4))) = "\201EBeim Aufzugsystem in COSMO TERMINAL ist eine Fehlfunktion aufgetreten. Vermutlich ist der Einschlag eines Meteoriten die Ursache...";
-char lbl_17_data_P5F490[78] __attribute__((aligned(4))) = "\201EDie Anzahl der Zuschauer beim F-ZERO Grand Prix \374bersteigt die 200.000.000!";
-char lbl_17_data_P5F4E0[53] __attribute__((aligned(4))) = "\201ELe carnaval F-ZERO est dans les rues de Mute City!";
-char lbl_17_data_P5F518[82] __attribute__((aligned(4))) = "\201ELe BIG BLUE Research Group a annonc\351 l'arr\352t de ses explorations du fond marin.";
-char lbl_17_data_P5F56C[73] __attribute__((aligned(4))) = "\201EAlerte m\351t\351o \340 LIGHTNING... Tous les habitants doivent trouver refuge.";
-char lbl_17_data_P5F5B8[79] __attribute__((aligned(4))) = "\201ELe nombre de demande de permis de s\351jour \340 GREEN  PLANT approche le million.";
-char lbl_17_data_P5F608[99] __attribute__((aligned(4))) = "\201EL'ascenseur pour COSMO TERMINAL est hors service, probablement \340 cause d'une chute de m\351t\351orite.";
-char lbl_17_data_P5F66C[81] __attribute__((aligned(4))) = "\201ELe nombre de spectateurs pour ce Grand Prix F-ZERO a d\351pass\351 les 200 millions!";
-char lbl_17_data_P5F6C0[44] __attribute__((aligned(4))) = "\201E\241Toda Mute City celebra la fiesta F-ZERO!";
-char lbl_17_data_P5F6EC[100] __attribute__((aligned(4))) = "\201EEl grupo de investigaci\363n BIG BLUE ha anunciado el cese de sus experimentos en el fondo oce\341nico.";
-char lbl_17_data_P5F750[85] __attribute__((aligned(4))) = "\201EAlerta clim\341tica en LIGHTNING. Se recomienda a los residentes que busquen refugio.";
-char lbl_17_data_P5F7A8[76] __attribute__((aligned(4))) = "\201EEl n\372mero de solicitudes de visados para GREEN PLANT se acerca al mill\363n.";
-char lbl_17_data_P5F7F4[109] __attribute__((aligned(4))) = "\201ESe ha averiado el sistema de ascensores COSMO TERMINAL, probablemente debido al impacto de un meteorito...";
-char lbl_17_data_P5F864[87] __attribute__((aligned(4))) = "\201E\241Se han superado los 200.000.000 espectadores en esta edici\363n del Grand Prix F-ZERO!";
-char lbl_17_data_P5F8BC[49] __attribute__((aligned(4))) = "\201EIl Circo di F-Zero sta sconvolgendo Mute City!";
-char lbl_17_data_P5F8F0[102] __attribute__((aligned(4))) = "\201EIl gruppo di ricerche BIG BLUE ha annunciato la cessazione dei loro esperimenti sul fondo oceanico.";
-char lbl_17_data_P5F958[93] __attribute__((aligned(4))) = "\201ECondizioni climatiche in rapido peggioramento a LIGHTNING... Gli abitanti cerchino riparo.";
-char lbl_17_data_P5F9B8[92] __attribute__((aligned(4))) = "\201EIl numero di richieste d'immigrazione per GREEN PLANET sta raggiungendo quota un milione.";
-char lbl_17_data_P5FA14[105] __attribute__((aligned(4))) = "\201EIl sistema di ascensori di COSMO TERMINAL \350 malfunzionante. Causa probabile: impatto con un meteorite\205";
-char lbl_17_data_P5FA80[86] __attribute__((aligned(4))) = "\201EIl numero di spettatori di questo Gran Premio F-ZERO ha superato quota 200.000.000!";
+char lbl_17_data_P5F2C8[62] = "\201EDas F-ZERO Spektakel findet nun \374berall in Mute City statt!";
+char lbl_17_data_P5F308[90] = "\201EDie BIG BLUE Forschungsgruppe teilt das Ende ihrer Forschungen auf dem Meeresgrund mit.";
+char lbl_17_data_P5F364[95] = "\201EUnwetterwarnung f\374r LIGHTNING! Alle Einwohner sind angewiesen, in Geb\344uden Schutz zu suchen!";
+char lbl_17_data_P5F3C4[68] = "\201EDie Zahl der Neueinwanderer in GREEN PLANT erreicht eine Million.";
+char lbl_17_data_P5F408[134] = "\201EBeim Aufzugsystem in COSMO TERMINAL ist eine Fehlfunktion aufgetreten. Vermutlich ist der Einschlag eines Meteoriten die Ursache...";
+char lbl_17_data_P5F490[78] = "\201EDie Anzahl der Zuschauer beim F-ZERO Grand Prix \374bersteigt die 200.000.000!";
+char lbl_17_data_P5F4E0[53] = "\201ELe carnaval F-ZERO est dans les rues de Mute City!";
+char lbl_17_data_P5F518[82] = "\201ELe BIG BLUE Research Group a annonc\351 l'arr\352t de ses explorations du fond marin.";
+char lbl_17_data_P5F56C[73] = "\201EAlerte m\351t\351o \340 LIGHTNING... Tous les habitants doivent trouver refuge.";
+char lbl_17_data_P5F5B8[79] = "\201ELe nombre de demande de permis de s\351jour \340 GREEN  PLANT approche le million.";
+char lbl_17_data_P5F608[99] = "\201EL'ascenseur pour COSMO TERMINAL est hors service, probablement \340 cause d'une chute de m\351t\351orite.";
+char lbl_17_data_P5F66C[81] = "\201ELe nombre de spectateurs pour ce Grand Prix F-ZERO a d\351pass\351 les 200 millions!";
+char lbl_17_data_P5F6C0[44] = "\201E\241Toda Mute City celebra la fiesta F-ZERO!";
+char lbl_17_data_P5F6EC[100] = "\201EEl grupo de investigaci\363n BIG BLUE ha anunciado el cese de sus experimentos en el fondo oce\341nico.";
+char lbl_17_data_P5F750[85] = "\201EAlerta clim\341tica en LIGHTNING. Se recomienda a los residentes que busquen refugio.";
+char lbl_17_data_P5F7A8[76] = "\201EEl n\372mero de solicitudes de visados para GREEN PLANT se acerca al mill\363n.";
+char lbl_17_data_P5F7F4[109] = "\201ESe ha averiado el sistema de ascensores COSMO TERMINAL, probablemente debido al impacto de un meteorito...";
+char lbl_17_data_P5F864[87] = "\201E\241Se han superado los 200.000.000 espectadores en esta edici\363n del Grand Prix F-ZERO!";
+char lbl_17_data_P5F8BC[49] = "\201EIl Circo di F-Zero sta sconvolgendo Mute City!";
+char lbl_17_data_P5F8F0[102] = "\201EIl gruppo di ricerche BIG BLUE ha annunciato la cessazione dei loro esperimenti sul fondo oceanico.";
+char lbl_17_data_P5F958[93] = "\201ECondizioni climatiche in rapido peggioramento a LIGHTNING... Gli abitanti cerchino riparo.";
+char lbl_17_data_P5F9B8[92] = "\201EIl numero di richieste d'immigrazione per GREEN PLANET sta raggiungendo quota un milione.";
+char lbl_17_data_P5FA14[105] = "\201EIl sistema di ascensori di COSMO TERMINAL \350 malfunzionante. Causa probabile: impatto con un meteorite\205";
+char lbl_17_data_P5FA80[86] = "\201EIl numero di spettatori di questo Gran Premio F-ZERO ha superato quota 200.000.000!";
 #endif
 #if VERSION != VERSION_PAL
-char lbl_17_data_5F180[4] __attribute__((aligned(4))) = "GER";
+char lbl_17_data_5F180[4] = "GER";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_5F184[4] __attribute__((aligned(4))) = "FRA";
+char lbl_17_data_5F184[4] = "FRA";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_5F188[4] __attribute__((aligned(4))) = "SPA";
+char lbl_17_data_5F188[4] = "SPA";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_5F18C[4] __attribute__((aligned(4))) = "ITA";
+char lbl_17_data_5F18C[4] = "ITA";
 #endif
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F190[48] __attribute__((aligned(4))) = "\201EMUTE CITY\221S\210\346\202\305\201uF-ZERO\203J\201[\203j\203o\203\213\201v\202\252\212J\215"
+char lbl_17_data_5F190[48] = "\201EMUTE CITY\221S\210\346\202\305\201uF-ZERO\203J\201[\203j\203o\203\213\201v\202\252\212J\215"
     "\303\222\206\201B";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F1C0[60] __attribute__((aligned(4))) = "\201EBIG BLUE\222\262\215\270\222c\201A\213L\216\322\211\357\214\251\202\311\202\304\212C\222"
+char lbl_17_data_5F1C0[60] = "\201EBIG BLUE\222\262\215\270\222c\201A\213L\216\322\211\357\214\251\202\311\202\304\212C\222"
     "\352\222T\215\270\202\360\222f\224O\202\267\202\351\202\306\220\351\214\276\201B\000\000\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F1FC[48] __attribute__((aligned(4))) = "\201ELIGHTNING\202\311\227\213\214x\225\361\224\255\227\337\201A\225t\213\337\202\314\217Z\226"
+char lbl_17_data_5F1FC[48] = "\201ELIGHTNING\202\311\227\213\214x\225\361\224\255\227\337\201A\225t\213\337\202\314\217Z\226"
     "\257\202\311\224\360\223\357\212\251\215\220\201B";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F22C[48] __attribute__((aligned(4))) = "\201EGREEN PLANT\202\314\210\332\226\257\212\363\226]\216\322\220\224\201A100\226\234\220l\202"
+char lbl_17_data_5F22C[48] = "\201EGREEN PLANT\202\314\210\332\226\257\212\363\226]\216\322\220\224\201A100\226\234\220l\202"
     "\311\223\236\222B\201B\000\000\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F25C[72] __attribute__((aligned(4))) = "\201ECOSMO TERMINAL\202\314\203G\203\214\203x\201[\203^\201[\203V\203X\203e\203\200\202\311\203g"
+char lbl_17_data_5F25C[72] = "\201ECOSMO TERMINAL\202\314\203G\203\214\203x\201[\203^\201[\203V\203X\203e\203\200\202\311\203g"
     "\203\211\203u\203\213\201B\350\246\220\316\202\314\217\325\223\313\202\252\214\264\210\366\202"
     "\251\201H\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_17_data_5F2A4[13] __attribute__((aligned(4))) = { 0x81458DA1U, 0x89F182CCU, 0x462D5A45U, 0x524F834FU, 0x83898393U, 0x8376838AU, 0x81418ACFU, 0x8B7193AEU, 0x88F59094U, 0x3289AD90U, 0x6C82F093U, 0xCB946A81U, 0x42000000U };
+u32 lbl_17_data_5F2A4[13] = { 0x81458DA1U, 0x89F182CCU, 0x462D5A45U, 0x524F834FU, 0x83898393U, 0x8376838AU, 0x81418ACFU, 0x8B7193AEU, 0x88F59094U, 0x3289AD90U, 0x6C82F093U, 0xCB946A81U, 0x42000000U };
 #if VERSION == VERSION_PAL
-u8 *lbl_17_data_5F2D8[36] __attribute__((aligned(4))) = {
+u8 *lbl_17_data_5F2D8[36] = {
     (u8 *)&lbl_17_data_5EFA0,
     (u8 *)&lbl_17_data_5EFDC,
     (u8 *)&lbl_17_data_5F034,
@@ -92406,7 +91065,7 @@ u8 *lbl_17_data_5F2D8[36] __attribute__((aligned(4))) = {
 };
 #endif
 #if VERSION != VERSION_PAL
-__declspec(section ".data") u8 *lbl_17_data_5F2D8[36] __attribute__((aligned(4))) = {
+u8 *lbl_17_data_5F2D8[36] = {
     (u8 *)&lbl_17_data_5EFA0,
     (u8 *)&lbl_17_data_5EFDC,
     (u8 *)&lbl_17_data_5F034,
@@ -92445,78 +91104,58 @@ __declspec(section ".data") u8 *lbl_17_data_5F2D8[36] __attribute__((aligned(4))
     (u8 *)&lbl_17_data_5F2A4
 };
 #endif
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F368[76] __attribute__((aligned(4))) = "\201EThe AEROPOLIS mother computer is temporarily down. The cause is unknown.\000";
-#pragma explicit_zero_data reset
+char lbl_17_data_5F368[76] = "\201EThe AEROPOLIS mother computer is temporarily down. The cause is unknown.\000";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F3B4[92] __attribute__((aligned(4))) = "\201EThe existence of a huge black hole has been confirmed with the Fox universal telescope.\000"
+char lbl_17_data_5F3B4[92] = "\201EThe existence of a huge black hole has been confirmed with the Fox universal telescope.\000"
     "\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F410[88] __attribute__((aligned(4))) = "\201EThe commando unit-for-hire \"Galaxy Dog\" will depart for the planet Corneria tomorrow.";
-#pragma explicit_zero_data reset
+char lbl_17_data_5F410[88] = "\201EThe commando unit-for-hire \"Galaxy Dog\" will depart for the planet Corneria tomorrow.";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F468[68] __attribute__((aligned(4))) = "\201EIt's been said that the F-ZERO project was the best Grand Prix...";
-#pragma explicit_zero_data reset
+char lbl_17_data_5F468[68] = "\201EIt's been said that the F-ZERO project was the best Grand Prix...";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F4AC[92] __attribute__((aligned(4))) = "\201ESpace Dynamics has announced its plan to develop a new model engine for F-ZERO machines."
+char lbl_17_data_5F4AC[92] = "\201ESpace Dynamics has announced its plan to develop a new model engine for F-ZERO machines."
     "\000";
-#pragma explicit_zero_data reset
 
 #if VERSION == VERSION_PAL
-char lbl_17_data_P5FE50[88] __attribute__((aligned(4))) = "\201EDer Hauptcomputer in AEROPOLIS ist momentan au\337er Betrieb. Die Ursache ist unbekannt.";
-char lbl_17_data_P5FEA8[98] __attribute__((aligned(4))) = "\201EDie Existenz eines gro\337en Schwarzen Lochs wurde mit Hilfe des Foy Universal Teleskops bewiesen.";
-char lbl_17_data_P5FF0C[83] __attribute__((aligned(4))) = "\201EDas buchbare Kommando \"Galaxy Dog\" wird morgen zum Planeten Corneria aufbrechen.";
-char lbl_17_data_P5FF60[97] __attribute__((aligned(4))) = "\201EDie F-ZERO Verantwortlichen sprechen davon, dass dies der beste Grand Prix aller Zeiten war...";
-char lbl_17_data_P5FFC4[98] __attribute__((aligned(4))) = "\201ESpace Dynamics gibt bekannt, dass sie einen neuen Antrieb f\374r F-ZERO Gleiter entwickeln werden.";
-char lbl_17_data_P60028[96] __attribute__((aligned(4))) = "\201EL'ordinateur principal d'AEROPOLIS est momentan\351ment hors service. La raison en est inconnue.";
-char lbl_17_data_P60088[86] __attribute__((aligned(4))) = "\201EL'existence d'un \351norme trou noir a \351t\351 confirm\351e gr\342ce au t\351l\351scope universel Fox.";
-char lbl_17_data_P600E0[87] __attribute__((aligned(4))) = "\201ELe groupe de mercenaires \"Galaxy Dog\" va partir pour la plan\350te Corneria d\350s demain.";
-char lbl_17_data_P60138[82] __attribute__((aligned(4))) = "\201ELe projet F-ZERO annonce que ce fut le meilleur Grand Prix de tous les temps...";
-char lbl_17_data_P6018C[109] __attribute__((aligned(4))) = "\201ESpace Dynamics a annonc\351 sa volont\351 de d\351velopper un tout nouveau type de moteur pour les machines F-ZERO.";
-char lbl_17_data_P601FC[98] __attribute__((aligned(4))) = "\201EEl ordenador central de AEROPOLIS est\341 temporalmente fuera de servicio por causas desconocidas.";
-char lbl_17_data_P60260[90] __attribute__((aligned(4))) = "\201EEl telescopio universal Fox ha confirmado la existencia de un gigantesco agujero negro.";
-char lbl_17_data_P602BC[81] __attribute__((aligned(4))) = "\201EEl escuadr\363n mercenario \"Galaxy Dog\" partir\341 hacia el planeta Corneria ma\361ana.";
-char lbl_17_data_P60310[84] __attribute__((aligned(4))) = "\201EEl Proyecto F-ZERO afirma que ha sido el mejor Grand Prix de todos los tiempos...";
-char lbl_17_data_P60364[111] __attribute__((aligned(4))) = "\201ESpace Dynamics ha desvelado sus planes para dise\361ar un nuevo modelo de motor especial para las naves F-ZERO.";
-char lbl_17_data_P603D4[87] __attribute__((aligned(4))) = "\201EIl Terminale Madre di AEROPOLIS \350 temporaneamente fuori servizio. Causa sconosciuta.";
-char lbl_17_data_P6042C[93] __attribute__((aligned(4))) = "\201EGrazie al telescopio universale Fox \350 stata confermata l'esistenza di un enorme buco nero.";
-char lbl_17_data_P6048C[89] __attribute__((aligned(4))) = "\201EDomani, l'unit\340 di commando mercenaria \"Galaxy Dog\" partir\340 verso il pianeta Corneria.";
-char lbl_17_data_P604E8[79] __attribute__((aligned(4))) = "\201ELa comunit\340 F-ZERO dice che questo \350 stato il miglior Gran Premio di sempre\205";
-char lbl_17_data_P60538[108] __attribute__((aligned(4))) = "\201ESpace Dynamics ha annunciato di avere in progetto lo sviluppo di un nuovo motore per le vetture F-ZERO.";
+char lbl_17_data_P5FE50[88] = "\201EDer Hauptcomputer in AEROPOLIS ist momentan au\337er Betrieb. Die Ursache ist unbekannt.";
+char lbl_17_data_P5FEA8[98] = "\201EDie Existenz eines gro\337en Schwarzen Lochs wurde mit Hilfe des Foy Universal Teleskops bewiesen.";
+char lbl_17_data_P5FF0C[83] = "\201EDas buchbare Kommando \"Galaxy Dog\" wird morgen zum Planeten Corneria aufbrechen.";
+char lbl_17_data_P5FF60[97] = "\201EDie F-ZERO Verantwortlichen sprechen davon, dass dies der beste Grand Prix aller Zeiten war...";
+char lbl_17_data_P5FFC4[98] = "\201ESpace Dynamics gibt bekannt, dass sie einen neuen Antrieb f\374r F-ZERO Gleiter entwickeln werden.";
+char lbl_17_data_P60028[96] = "\201EL'ordinateur principal d'AEROPOLIS est momentan\351ment hors service. La raison en est inconnue.";
+char lbl_17_data_P60088[86] = "\201EL'existence d'un \351norme trou noir a \351t\351 confirm\351e gr\342ce au t\351l\351scope universel Fox.";
+char lbl_17_data_P600E0[87] = "\201ELe groupe de mercenaires \"Galaxy Dog\" va partir pour la plan\350te Corneria d\350s demain.";
+char lbl_17_data_P60138[82] = "\201ELe projet F-ZERO annonce que ce fut le meilleur Grand Prix de tous les temps...";
+char lbl_17_data_P6018C[109] = "\201ESpace Dynamics a annonc\351 sa volont\351 de d\351velopper un tout nouveau type de moteur pour les machines F-ZERO.";
+char lbl_17_data_P601FC[98] = "\201EEl ordenador central de AEROPOLIS est\341 temporalmente fuera de servicio por causas desconocidas.";
+char lbl_17_data_P60260[90] = "\201EEl telescopio universal Fox ha confirmado la existencia de un gigantesco agujero negro.";
+char lbl_17_data_P602BC[81] = "\201EEl escuadr\363n mercenario \"Galaxy Dog\" partir\341 hacia el planeta Corneria ma\361ana.";
+char lbl_17_data_P60310[84] = "\201EEl Proyecto F-ZERO afirma que ha sido el mejor Grand Prix de todos los tiempos...";
+char lbl_17_data_P60364[111] = "\201ESpace Dynamics ha desvelado sus planes para dise\361ar un nuevo modelo de motor especial para las naves F-ZERO.";
+char lbl_17_data_P603D4[87] = "\201EIl Terminale Madre di AEROPOLIS \350 temporaneamente fuori servizio. Causa sconosciuta.";
+char lbl_17_data_P6042C[93] = "\201EGrazie al telescopio universale Fox \350 stata confermata l'esistenza di un enorme buco nero.";
+char lbl_17_data_P6048C[89] = "\201EDomani, l'unit\340 di commando mercenaria \"Galaxy Dog\" partir\340 verso il pianeta Corneria.";
+char lbl_17_data_P604E8[79] = "\201ELa comunit\340 F-ZERO dice che questo \350 stato il miglior Gran Premio di sempre\205";
+char lbl_17_data_P60538[108] = "\201ESpace Dynamics ha annunciato di avere in progetto lo sviluppo di un nuovo motore per le vetture F-ZERO.";
 #endif
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F508[68] __attribute__((aligned(4))) = "\201EAEROPOLIS\202\314\203}\203U\201[\203R\203\223\203s\203\205\201[\203^\201A\210\352\216\236"
+char lbl_17_data_5F508[68] = "\201EAEROPOLIS\202\314\203}\203U\201[\203R\203\223\203s\203\205\201[\203^\201A\210\352\216\236"
     "\213@\224\\\202\360\203X\203g\203b\203v\201B\214\264\210\366\202\315\225s\226\276\201B\000\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F54C[60] __attribute__((aligned(4))) = "\201E\203t\203H\203b\203N\203X\211F\222\210\226]\211\223\213\276\201A\213\220\221\345\203u\203"
+char lbl_17_data_5F54C[60] = "\201E\203t\203H\203b\203N\203X\211F\222\210\226]\211\223\213\276\201A\213\220\221\345\203u\203"
     "\211\203b\203N\203z\201[\203\213\202\314\221\266\215\335\202\360\212m\224F\201B\000\000\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F588[80] __attribute__((aligned(4))) = "\201E\202\342\202\306\202\355\202\352\227V\214\202\221\340\201u\203M\203\203\203\211\203N\203V"
+char lbl_17_data_5F588[80] = "\201E\202\342\202\306\202\355\202\352\227V\214\202\221\340\201u\203M\203\203\203\211\203N\203V"
     "\201[\203h\203b\203O\201v\201A\226\276\223\372\230f\220\257\201u\203R\201[\203l\203\212\203A\201"
     "v\202\311\214\374\202\257\202\304\217o\224\255\201B\000\000\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F5D8[68] __attribute__((aligned(4))) = "\201EF-ZERO\216\300\215s\203v\203\215\203W\203F\203N\203g\201A\201u\215\305\215\202\202\314\203O"
+char lbl_17_data_5F5D8[68] = "\201EF-ZERO\216\300\215s\203v\203\215\203W\203F\203N\203g\201A\201u\215\305\215\202\202\314\203O"
     "\203\211\203\223\203v\203\212\202\276\202\301\202\275\201v\202\306\203R\203\201\203\223\203g\201"
     "B\000\000\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_17_data_5F61C[18] __attribute__((aligned(4))) = { 0x81458358U, 0x8379815BU, 0x8358835FU, 0x83438369U, 0x837E834EU, 0x83588ED0U, 0x8141462DU, 0x5A45524FU, 0x837D8356U, 0x83939770U, 0x82CC9056U, 0x8C5E8347U, 0x83938357U, 0x83938A4AU, 0x94AD8C76U, 0x89E682F0U, 0x94AD955CU, 0x81420000U };
+u32 lbl_17_data_5F61C[18] = { 0x81458358U, 0x8379815BU, 0x8358835FU, 0x83438369U, 0x837E834EU, 0x83588ED0U, 0x8141462DU, 0x5A45524FU, 0x837D8356U, 0x83939770U, 0x82CC9056U, 0x8C5E8347U, 0x83938357U, 0x83938A4AU, 0x94AD8C76U, 0x89E682F0U, 0x94AD955CU, 0x81420000U };
 #if VERSION == VERSION_PAL
-u8 *lbl_17_data_5F664[30] __attribute__((aligned(4))) = {
+u8 *lbl_17_data_5F664[30] = {
     (u8 *)&lbl_17_data_5F368,
     (u8 *)&lbl_17_data_5F3B4,
     (u8 *)&lbl_17_data_5F410,
@@ -92550,7 +91189,7 @@ u8 *lbl_17_data_5F664[30] __attribute__((aligned(4))) = {
 };
 #endif
 #if VERSION != VERSION_PAL
-__declspec(section ".data") u8 *lbl_17_data_5F664[30] __attribute__((aligned(4))) = {
+u8 *lbl_17_data_5F664[30] = {
     (u8 *)&lbl_17_data_5F368,
     (u8 *)&lbl_17_data_5F3B4,
     (u8 *)&lbl_17_data_5F410,
@@ -92583,78 +91222,58 @@ __declspec(section ".data") u8 *lbl_17_data_5F664[30] __attribute__((aligned(4))
     (u8 *)&lbl_17_data_5F61C
 };
 #endif
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F6DC[88] __attribute__((aligned(4))) = "\201EThe universal gang \"Bloody Chain\" is causing a disturbance in PORT TOWN Terminal 3.\000"
+char lbl_17_data_5F6DC[88] = "\201EThe universal gang \"Bloody Chain\" is causing a disturbance in PORT TOWN Terminal 3.\000"
     "\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F734[64] __attribute__((aligned(4))) = "\201EKate Alen has just released her first album in four years.\000\000\000";
-#pragma explicit_zero_data reset
+char lbl_17_data_5F734[64] = "\201EKate Alen has just released her first album in four years.\000\000\000";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F774[68] __attribute__((aligned(4))) = "\201EJack Levin's new book of private photographs is now available.\000\000\000";
-#pragma explicit_zero_data reset
+char lbl_17_data_5F774[68] = "\201EJack Levin's new book of private photographs is now available.\000\000\000";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F7B8[112] __attribute__((aligned(4))) = "\201EThe documentary \"Survival of the Fittest - A Traveler's Journal from SAND OCEAN\" will air"
+char lbl_17_data_5F7B8[112] = "\201EThe documentary \"Survival of the Fittest - A Traveler's Journal from SAND OCEAN\" will air"
     " tonight at 10:00.\000\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F828[72] __attribute__((aligned(4))) = "\201EViewer participation for the F-ZERO Grand Prix was 93%, a new record.";
-#pragma explicit_zero_data reset
+char lbl_17_data_5F828[72] = "\201EViewer participation for the F-ZERO Grand Prix was 93%, a new record.";
 
 #if VERSION == VERSION_PAL
-char lbl_17_data_P6090C[73] __attribute__((aligned(4))) = "\201EDie Bande \"Bloody Chain\" sorgt in PORT TOWN am Terminal 3 f\374r Tumulte.";
-char lbl_17_data_P60958[78] __attribute__((aligned(4))) = "\201EKate Alen hat nach einer vierj\344hrigen Pause ein neues Album ver\366ffentlicht.";
-char lbl_17_data_P609A8[74] __attribute__((aligned(4))) = "\201EJack Levins Buch mit privaten Fotografien ist nun im Handel erh\344ltlich.";
-char lbl_17_data_P609F4[119] __attribute__((aligned(4))) = "\201EHeute Abend um 22h wird die Dokumentation \"Das \334berleben \374berleben - Ein Reisetagebuch aus SAND OCEAN\" ausgestrahlt.";
-char lbl_17_data_P60A6C[83] __attribute__((aligned(4))) = "\201EDie Teilnahme der Zuschauer am F-ZERO Grand Prix lag bei 93 %. Ein neuer Rekord!";
-char lbl_17_data_P60AC0[89] __attribute__((aligned(4))) = "\201ELe gang \"Bloody Chain\" trouble en ce moment l'ordre public au terminal 3 de PORT TOWN.";
-char lbl_17_data_P60B1C[71] __attribute__((aligned(4))) = "\201EKate Alen vient tout juste de sortir son premier album depuis 4 ans.";
-char lbl_17_data_P60B64[65] __attribute__((aligned(4))) = "\201ELe nouveau livre de photos de Jack Levin est enfin disponible.";
-char lbl_17_data_P60BA8[94] __attribute__((aligned(4))) = "\201ELe documentaire \"Le Journal d'un voyageur de SAND OCEAN\" sera diffus\351 ce soir \340 22 heures. ";
-char lbl_17_data_P60C08[74] __attribute__((aligned(4))) = "\201EL'audience du Grand Prix F-ZERO a atteint 93%, c'est un nouveau record!";
-char lbl_17_data_P60C54[81] __attribute__((aligned(4))) = "\201ELa banda \"Bloody Chain\" est\341 causando problemas en la Terminal 3 de PORT TOWN.";
-char lbl_17_data_P60CA8[57] __attribute__((aligned(4))) = "\201EKate Alen ha publicado su primer disco en cuatro a\361os.";
-char lbl_17_data_P60CE4[74] __attribute__((aligned(4))) = "\201EYa puedes comprar el nuevo libro con fotograf\355as \355ntimas de Jack Levin.";
-char lbl_17_data_P60D30[124] __attribute__((aligned(4))) = "\201EEsta noche, a las 22.00, se emitir\341 el documental \"La supervivencia del m\341s apto: el diario de un viajero de SAND OCEAN\".";
-char lbl_17_data_P60DAC[83] __attribute__((aligned(4))) = "\201ELa cuota de pantalla de este Grand Prix F-Zero ha sido del 93%. \241Todo un r\351cord!";
-char lbl_17_data_P60E00[93] __attribute__((aligned(4))) = "\201ELa banda di malviventi \"Bloody Chain\" sta portando scompiglio nel Terminal 3 di PORT TOWN.";
-char lbl_17_data_P60E60[71] __attribute__((aligned(4))) = "\201EKate Alen ha appena rilasciato il suo primo album dopo quattro anni.";
-char lbl_17_data_P60EA8[77] __attribute__((aligned(4))) = "\201EFinalmente disponibile il nuovo libro di fotografie private di Jack Levin.";
-char lbl_17_data_P60EF8[123] __attribute__((aligned(4))) = "\201EStasera alle 10:00 andr\340 in onda il documentario: \"La legge del pi\371 forte - Diario di un viaggio nell'OCEANO DI SABBIA\".";
-char lbl_17_data_P60F74[72] __attribute__((aligned(4))) = "\201ENuovo record di ascolti per il Gran Premio F-Zero: 93% di pubblico!";
+char lbl_17_data_P6090C[73] = "\201EDie Bande \"Bloody Chain\" sorgt in PORT TOWN am Terminal 3 f\374r Tumulte.";
+char lbl_17_data_P60958[78] = "\201EKate Alen hat nach einer vierj\344hrigen Pause ein neues Album ver\366ffentlicht.";
+char lbl_17_data_P609A8[74] = "\201EJack Levins Buch mit privaten Fotografien ist nun im Handel erh\344ltlich.";
+char lbl_17_data_P609F4[119] = "\201EHeute Abend um 22h wird die Dokumentation \"Das \334berleben \374berleben - Ein Reisetagebuch aus SAND OCEAN\" ausgestrahlt.";
+char lbl_17_data_P60A6C[83] = "\201EDie Teilnahme der Zuschauer am F-ZERO Grand Prix lag bei 93 %. Ein neuer Rekord!";
+char lbl_17_data_P60AC0[89] = "\201ELe gang \"Bloody Chain\" trouble en ce moment l'ordre public au terminal 3 de PORT TOWN.";
+char lbl_17_data_P60B1C[71] = "\201EKate Alen vient tout juste de sortir son premier album depuis 4 ans.";
+char lbl_17_data_P60B64[65] = "\201ELe nouveau livre de photos de Jack Levin est enfin disponible.";
+char lbl_17_data_P60BA8[94] = "\201ELe documentaire \"Le Journal d'un voyageur de SAND OCEAN\" sera diffus\351 ce soir \340 22 heures. ";
+char lbl_17_data_P60C08[74] = "\201EL'audience du Grand Prix F-ZERO a atteint 93%, c'est un nouveau record!";
+char lbl_17_data_P60C54[81] = "\201ELa banda \"Bloody Chain\" est\341 causando problemas en la Terminal 3 de PORT TOWN.";
+char lbl_17_data_P60CA8[57] = "\201EKate Alen ha publicado su primer disco en cuatro a\361os.";
+char lbl_17_data_P60CE4[74] = "\201EYa puedes comprar el nuevo libro con fotograf\355as \355ntimas de Jack Levin.";
+char lbl_17_data_P60D30[124] = "\201EEsta noche, a las 22.00, se emitir\341 el documental \"La supervivencia del m\341s apto: el diario de un viajero de SAND OCEAN\".";
+char lbl_17_data_P60DAC[83] = "\201ELa cuota de pantalla de este Grand Prix F-Zero ha sido del 93%. \241Todo un r\351cord!";
+char lbl_17_data_P60E00[93] = "\201ELa banda di malviventi \"Bloody Chain\" sta portando scompiglio nel Terminal 3 di PORT TOWN.";
+char lbl_17_data_P60E60[71] = "\201EKate Alen ha appena rilasciato il suo primo album dopo quattro anni.";
+char lbl_17_data_P60EA8[77] = "\201EFinalmente disponibile il nuovo libro di fotografie private di Jack Levin.";
+char lbl_17_data_P60EF8[123] = "\201EStasera alle 10:00 andr\340 in onda il documentario: \"La legge del pi\371 forte - Diario di un viaggio nell'OCEANO DI SABBIA\".";
+char lbl_17_data_P60F74[72] = "\201ENuovo record di ascolti per il Gran Premio F-Zero: 93% di pubblico!";
 #endif
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F870[72] __attribute__((aligned(4))) = "\201E\211F\222\210\226\\\221\226\221\260\201u\203u\203\211\203f\203B\201[\203`\203F\201[\203\223"
+char lbl_17_data_5F870[72] = "\201E\211F\222\210\226\\\221\226\221\260\201u\203u\203\211\203f\203B\201[\203`\203F\201[\203\223"
     "\201v\201APORT TOWN \221\3463\203^\201[\203~\203i\203\213\202\305\226\\\221\226\222\206\201B\000"
     "\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F8B8[52] __attribute__((aligned(4))) = "\201E\203P\203C\203g \203A\203\214\203\223\201A4\224N\202\324\202\350\202\311\203j\203\205\201["
+char lbl_17_data_5F8B8[52] = "\201E\203P\203C\203g \203A\203\214\203\223\201A4\224N\202\324\202\350\202\311\203j\203\205\201["
     "\203A\203\213\203o\203\200\202\360\224\255\224\204\201B\000\000\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F8EC[56] __attribute__((aligned(4))) = "\201E\203W\203\203\203b\203N \203\214\203r\203\223\201A\226\242\214\366\212J\216\312\220^\202"
+char lbl_17_data_5F8EC[56] = "\201E\203W\203\203\203b\203N \203\214\203r\203\223\201A\226\242\214\366\212J\216\312\220^\202"
     "\311\202\346\202\351\215\305\220V\216\312\220^\217W\202\360\224\255\224\204\201B\000\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5F924[68] __attribute__((aligned(4))) = "\201E\203h\203L\203\205\203\201\203\223\203g\224\324\221g\201u\216\343\223\367\213\255\220H\201E"
+char lbl_17_data_5F924[68] = "\201E\203h\203L\203\205\203\201\203\223\203g\224\324\221g\201u\216\343\223\367\213\255\220H\201E"
     "SAND OCEAN\213I\215s\201v\201A\215\241\226\35110\216\236\202\251\202\347\225\372\221\227\201B"
     "\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_17_data_5F968[13] __attribute__((aligned(4))) = { 0x8145462DU, 0x5A45524FU, 0x834F8389U, 0x83938376U, 0x838A82CCU, 0x8F758AD4U, 0x8DC58D82U, 0x8E8B92AEU, 0x97A68141U, 0x39338193U, 0x82F08B4CU, 0x985E8142U, 0x00000000U };
+u32 lbl_17_data_5F968[13] = { 0x8145462DU, 0x5A45524FU, 0x834F8389U, 0x83938376U, 0x838A82CCU, 0x8F758AD4U, 0x8DC58D82U, 0x8E8B92AEU, 0x97A68141U, 0x39338193U, 0x82F08B4CU, 0x985E8142U, 0x00000000U };
 #if VERSION == VERSION_PAL
-u8 *lbl_17_data_5F99C[30] __attribute__((aligned(4))) = {
+u8 *lbl_17_data_5F99C[30] = {
     (u8 *)&lbl_17_data_5F6DC,
     (u8 *)&lbl_17_data_5F734,
     (u8 *)&lbl_17_data_5F774,
@@ -92688,7 +91307,7 @@ u8 *lbl_17_data_5F99C[30] __attribute__((aligned(4))) = {
 };
 #endif
 #if VERSION != VERSION_PAL
-__declspec(section ".data") u8 *lbl_17_data_5F99C[30] __attribute__((aligned(4))) = {
+u8 *lbl_17_data_5F99C[30] = {
     (u8 *)&lbl_17_data_5F6DC,
     (u8 *)&lbl_17_data_5F734,
     (u8 *)&lbl_17_data_5F774,
@@ -92721,46 +91340,34 @@ __declspec(section ".data") u8 *lbl_17_data_5F99C[30] __attribute__((aligned(4))
     (u8 *)&lbl_17_data_5F968
 };
 #endif
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_5FA14[133] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8Now I'd like to get up close and personal \nwith the champion.\n\\p0\\t210\\l\\"
+char lbl_17_data_5FA14[133] = "\\p0\\t1\\l\\s0.8Now I'd like to get up close and personal \nwith the champion.\n\\p0\\t210\\l\\"
     "s0.8Champion!\\t260 I'd like to interview you!\n";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
 #if VERSION == VERSION_PAL
-char lbl_17_data_P611E8[146] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8Und nun werde ich dem Champion ein paar pers\366nliche \nFragen stellen.\n\\p0\\t210\\l\\s0.8Hallo Champion!\\t260 Sch\366n, dass Sie hier sind!\n";
-char lbl_17_data_P6127C[163] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8Et maintenant, place \340 une interview exclusive \navec notre champion en chair et en os.\n\\p0\\t210\\l\\s0.8Champion,\\t260 j'ai une question \340 vous poser!\n";
-char lbl_17_data_P61320[132] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8Estamos con lo mejorcito del Grand Prix y me \ngustar\355a hacer alguna pregunta m\341s personal.\\p0\\t210\\l\\s0.8\241Vamos all\341!\n";
-char lbl_17_data_P613A4[78] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8E ora andiamo sul personale. \n\\p0\\t210\\l\\s0.8Ecco la domanda...\n";
+char lbl_17_data_P611E8[146] = "\\p0\\t1\\l\\s0.8Und nun werde ich dem Champion ein paar pers\366nliche \nFragen stellen.\n\\p0\\t210\\l\\s0.8Hallo Champion!\\t260 Sch\366n, dass Sie hier sind!\n";
+char lbl_17_data_P6127C[163] = "\\p0\\t1\\l\\s0.8Et maintenant, place \340 une interview exclusive \navec notre champion en chair et en os.\n\\p0\\t210\\l\\s0.8Champion,\\t260 j'ai une question \340 vous poser!\n";
+char lbl_17_data_P61320[132] = "\\p0\\t1\\l\\s0.8Estamos con lo mejorcito del Grand Prix y me \ngustar\355a hacer alguna pregunta m\341s personal.\\p0\\t210\\l\\s0.8\241Vamos all\341!\n";
+char lbl_17_data_P613A4[78] = "\\p0\\t1\\l\\s0.8E ora andiamo sul personale. \n\\p0\\t210\\l\\s0.8Ecco la domanda...\n";
 #endif
 #if VERSION != VERSION_PAL
-__declspec(section ".data") char lbl_17_data_5FA9C[26] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s1.0GERMAN TEST\n";
+char lbl_17_data_5FA9C[26] = "\\p0\\t1\\l\\s1.0GERMAN TEST\n";
 #endif
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
 #if VERSION != VERSION_PAL
-__declspec(section ".data") char lbl_17_data_5FAB8[26] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s1.0FRENCH TEST\n";
+char lbl_17_data_5FAB8[26] = "\\p0\\t1\\l\\s1.0FRENCH TEST\n";
 #endif
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
 #if VERSION != VERSION_PAL
-__declspec(section ".data") char lbl_17_data_5FAD4[27] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s1.0SPANISH TEST\n";
+char lbl_17_data_5FAD4[27] = "\\p0\\t1\\l\\s1.0SPANISH TEST\n";
 #endif
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
 #if VERSION != VERSION_PAL
-__declspec(section ".data") char lbl_17_data_5FAF0[27] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s1.0ITALIAN TEST\n";
+char lbl_17_data_5FAF0[27] = "\\p0\\t1\\l\\s1.0ITALIAN TEST\n";
 #endif
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_17_data_5FB0C[33] __attribute__((aligned(4))) = { 0x5C70305CU, 0x74315C6CU, 0x5C73312EU, 0x3082B182U, 0xEA82A982U, 0xE7836083U, 0x83839383U, 0x73834983U, 0x9382C993U, 0xCB5B82C6U, 0x82C25D8CU, 0x825B82B0U, 0x82AB5D83U, 0x43839383U, 0x5E837283U, 0x85815B82U, 0xB782E982U, 0xBC81490AU, 0x5C70305CU, 0x74323130U, 0x5C6C5C73U, 0x312E3083U, 0x60838383U, 0x93837383U, 0x49839381U, 0x495C7432U, 0x36308343U, 0x8393835EU, 0x83728385U, 0x815B82A2U, 0x82A282A9U, 0x82C83F0AU, 0x00000000U };
-__declspec(section ".data") InterviewScript lbl_17_data_5FB90[6] = {
+u32 lbl_17_data_5FB0C[33] = { 0x5C70305CU, 0x74315C6CU, 0x5C73312EU, 0x3082B182U, 0xEA82A982U, 0xE7836083U, 0x83839383U, 0x73834983U, 0x9382C993U, 0xCB5B82C6U, 0x82C25D8CU, 0x825B82B0U, 0x82AB5D83U, 0x43839383U, 0x5E837283U, 0x85815B82U, 0xB782E982U, 0xBC81490AU, 0x5C70305CU, 0x74323130U, 0x5C6C5C73U, 0x312E3083U, 0x60838383U, 0x93837383U, 0x49839381U, 0x495C7432U, 0x36308343U, 0x8393835EU, 0x83728385U, 0x815B82A2U, 0x82A282A9U, 0x82C83F0AU, 0x00000000U };
+InterviewScript lbl_17_data_5FB90[6] = {
     IV_SCRIPT(lbl_17_data_5FA14),
     IV_SCRIPT(VERSION_SELECT(lbl_17_data_5FA9C, lbl_17_data_P611E8, lbl_17_data_5FA9C)),
     IV_SCRIPT(VERSION_SELECT(lbl_17_data_5FAB8, lbl_17_data_P6127C, lbl_17_data_5FAB8)),
@@ -92768,23 +91375,19 @@ __declspec(section ".data") InterviewScript lbl_17_data_5FB90[6] = {
     IV_SCRIPT(VERSION_SELECT(lbl_17_data_5FAF0, lbl_17_data_P613A4, lbl_17_data_5FAF0)),
     IV_SCRIPT(lbl_17_data_5FB0C)
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_602E0[194] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8F-ZERO TV who has brought you heated race after \nheated race\\p0\\t240\\l\\s0."
+char lbl_17_data_602E0[194] = "\\p0\\t1\\l\\s0.8F-ZERO TV who has brought you heated race after \nheated race\\p0\\t240\\l\\s0."
     "8will now present an interview with the champion.\\p0\\t400\\l\\s0.8Okay then, I'd like to ask y"
     "ou something.\n";
-#pragma explicit_zero_data reset
 
 #if VERSION == VERSION_PAL
-char lbl_17_data_P61C8C[185] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.7Nachdem nun ein hei\337es Rennen das n\344chste gejagt hat,\nbringt F-ZERO TV jetzt exklusiv ein Interview mit dem Champion.\\p0\\t400\\l\\s0.8Hallo! Sch\366n, dass Sie kommen konnten.\n";
-char lbl_17_data_P61D48[175] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8F-ZERO TV, le plaisir de la course en direct,\nvous pr\351sente une interview exclusive avec le champion.\\p0\\t400\\l\\s0.8OK, je voudrais vous demander quelque chose.\n";
-char lbl_17_data_P61DF8[236] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8F-ZERO TV, que os ha retransmitido toda la emoci\363n\nde la competici\363n carrera tras carrera,\n\\p0\\t240\\los presenta ahora una entrevista con la elite del \nGrand Prix.\\p0\\t400\\l\\s0.8Muy bien, me gustar\355a hacer una pregunta...\n";
-char lbl_17_data_P61EE4[137] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8Ecco un\201faltra intervista da F-ZERO TV, \nche vi ha mostrato tutte le corse pi\371 infuocate. \\p0\\t400\\l\\s0.8Via alle domande.\n";
+char lbl_17_data_P61C8C[185] = "\\p0\\t1\\l\\s0.7Nachdem nun ein hei\337es Rennen das n\344chste gejagt hat,\nbringt F-ZERO TV jetzt exklusiv ein Interview mit dem Champion.\\p0\\t400\\l\\s0.8Hallo! Sch\366n, dass Sie kommen konnten.\n";
+char lbl_17_data_P61D48[175] = "\\p0\\t1\\l\\s0.8F-ZERO TV, le plaisir de la course en direct,\nvous pr\351sente une interview exclusive avec le champion.\\p0\\t400\\l\\s0.8OK, je voudrais vous demander quelque chose.\n";
+char lbl_17_data_P61DF8[236] = "\\p0\\t1\\l\\s0.8F-ZERO TV, que os ha retransmitido toda la emoci\363n\nde la competici\363n carrera tras carrera,\n\\p0\\t240\\los presenta ahora una entrevista con la elite del \nGrand Prix.\\p0\\t400\\l\\s0.8Muy bien, me gustar\355a hacer una pregunta...\n";
+char lbl_17_data_P61EE4[137] = "\\p0\\t1\\l\\s0.8Ecco un\201faltra intervista da F-ZERO TV, \nche vi ha mostrato tutte le corse pi\371 infuocate. \\p0\\t400\\l\\s0.8Via alle domande.\n";
 #endif
-#pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_17_data_603A4[44] __attribute__((aligned(4))) = { 0x5C70305CU, 0x74315C6CU, 0x5C73312EU, 0x30944D5BU, 0x82CB82C1U, 0x5D90ED5BU, 0x82B982F1U, 0x5D82F082U, 0xA891975BU, 0x82A882ADU, 0x5D82E882U, 0xB582C482U, 0xAB82BD46U, 0x2D5A4552U, 0x4F205456U, 0x81490A5CU, 0x70305C74U, 0x3236305CU, 0x6C5C7331U, 0x2E3082B1U, 0x82EA82A9U, 0x82E78360U, 0x83838393U, 0x83738349U, 0x839382C9U, 0x83438393U, 0x835E8372U, 0x8385815BU, 0x82B782E9U, 0x82BC8149U, 0x0A5C7030U, 0x5C743433U, 0x305C6C5CU, 0x73312E30U, 0x82BB82EAU, 0x82B682E1U, 0x82A082B3U, 0x82C182BBU, 0x82AD95B7U, 0x5B82AB5DU, 0x82A282C4U, 0x82DD82E6U, 0x82A48149U, 0x0A000000U };
-__declspec(section ".data") InterviewScript lbl_17_data_60454[6] = {
+u32 lbl_17_data_603A4[44] = { 0x5C70305CU, 0x74315C6CU, 0x5C73312EU, 0x30944D5BU, 0x82CB82C1U, 0x5D90ED5BU, 0x82B982F1U, 0x5D82F082U, 0xA891975BU, 0x82A882ADU, 0x5D82E882U, 0xB582C482U, 0xAB82BD46U, 0x2D5A4552U, 0x4F205456U, 0x81490A5CU, 0x70305C74U, 0x3236305CU, 0x6C5C7331U, 0x2E3082B1U, 0x82EA82A9U, 0x82E78360U, 0x83838393U, 0x83738349U, 0x839382C9U, 0x83438393U, 0x835E8372U, 0x8385815BU, 0x82B782E9U, 0x82BC8149U, 0x0A5C7030U, 0x5C743433U, 0x305C6C5CU, 0x73312E30U, 0x82BB82EAU, 0x82B682E1U, 0x82A082B3U, 0x82C182BBU, 0x82AD95B7U, 0x5B82AB5DU, 0x82A282C4U, 0x82DD82E6U, 0x82A48149U, 0x0A000000U };
+InterviewScript lbl_17_data_60454[6] = {
     IV_SCRIPT(lbl_17_data_602E0),
     IV_SCRIPT(VERSION_SELECT(lbl_17_data_5FA9C, lbl_17_data_P61C8C, lbl_17_data_5FA9C)),
     IV_SCRIPT(VERSION_SELECT(lbl_17_data_5FAB8, lbl_17_data_P61D48, lbl_17_data_5FAB8)),
@@ -92792,22 +91395,18 @@ __declspec(section ".data") InterviewScript lbl_17_data_60454[6] = {
     IV_SCRIPT(VERSION_SELECT(lbl_17_data_5FAF0, lbl_17_data_P61EE4, lbl_17_data_5FAF0)),
     IV_SCRIPT(lbl_17_data_603A4)
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_60BA4[173] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8From the special F-ZERO GP venue, \\t190we're broadcasting \nan interview with "
+char lbl_17_data_60BA4[173] = "\\p0\\t1\\l\\s0.8From the special F-ZERO GP venue, \\t190we're broadcasting \nan interview with "
     "the Grand Prix Champion.\n\\p0\\t400\\l\\s0.8Okay then, I'd like to ask you something.\n";
-#pragma explicit_zero_data reset
 
 #if VERSION == VERSION_PAL
-char lbl_17_data_P62820[170] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8Exklusiv vom F-ZERO GP Austragungsort zeigen wir\nIhnen nun ein Interview mit dem Grand Prix Champion.\n\\p0\\t400\\l\\s0.8Hallo! Sch\366n, dass Sie kommen konnten.\n";
-char lbl_17_data_P628CC[151] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.65En direct du Grand Prix F-ZERO, nous allons interviewer\nle champion.\n\\p0\\t400\\l\\s0.8Tr\350s bien, je voudrais vous demander quelque chose.\n";
-char lbl_17_data_P62964[179] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.7Desde el plat\363 del GP de F-ZERO estamos\nretransmitiendo una entrevista con la flor y nata del Grand Prix.\n\\p0\\t400\\l\\s0.8Muy bien, me gustar\355a hacer una pregunta...\n";
-char lbl_17_data_P62A18[98] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8Trasmettiamo dal luogo della gara. \\p0\\t400\\l\\s0.8Mi piacerebbe fare una domanda...\n";
+char lbl_17_data_P62820[170] = "\\p0\\t1\\l\\s0.8Exklusiv vom F-ZERO GP Austragungsort zeigen wir\nIhnen nun ein Interview mit dem Grand Prix Champion.\n\\p0\\t400\\l\\s0.8Hallo! Sch\366n, dass Sie kommen konnten.\n";
+char lbl_17_data_P628CC[151] = "\\p0\\t1\\l\\s0.65En direct du Grand Prix F-ZERO, nous allons interviewer\nle champion.\n\\p0\\t400\\l\\s0.8Tr\350s bien, je voudrais vous demander quelque chose.\n";
+char lbl_17_data_P62964[179] = "\\p0\\t1\\l\\s0.7Desde el plat\363 del GP de F-ZERO estamos\nretransmitiendo una entrevista con la flor y nata del Grand Prix.\n\\p0\\t400\\l\\s0.8Muy bien, me gustar\355a hacer una pregunta...\n";
+char lbl_17_data_P62A18[98] = "\\p0\\t1\\l\\s0.8Trasmettiamo dal luogo della gara. \\p0\\t400\\l\\s0.8Mi piacerebbe fare una domanda...\n";
 #endif
-#pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_17_data_60C54[49] __attribute__((aligned(4))) = { 0x5C70305CU, 0x74315C6CU, 0x5C73312EU, 0x3082B182U, 0xB1814146U, 0x2D5A4552U, 0x4F834F83U, 0x89839383U, 0x76838A93U, 0xC15B82C6U, 0x82AD205DU, 0x95CA5B82U, 0xD782C220U, 0x5D89EF5BU, 0x82A982A2U, 0x205D8FEAU, 0x5B82B682U, 0xE582A45DU, 0x82A982E7U, 0x0A5C7030U, 0x5C743139U, 0x305C6C5CU, 0x73312E30U, 0x83608383U, 0x83938373U, 0x83498393U, 0x82CC8343U, 0x8393835EU, 0x83728385U, 0x815B82F0U, 0x82A89197U, 0x5B82A882U, 0xAD5D82E8U, 0x82B782E9U, 0x82BC8149U, 0x0A5C7030U, 0x5C743430U, 0x305C6C5CU, 0x73312E30U, 0x82BB82EAU, 0x82B682E1U, 0x82A082B3U, 0x82C182BBU, 0x82AD95B7U, 0x5B82AB5DU, 0x82A282C4U, 0x82DD82E6U, 0x82A48149U, 0x0A000000U };
-__declspec(section ".data") InterviewScript lbl_17_data_60D18[6] = {
+u32 lbl_17_data_60C54[49] = { 0x5C70305CU, 0x74315C6CU, 0x5C73312EU, 0x3082B182U, 0xB1814146U, 0x2D5A4552U, 0x4F834F83U, 0x89839383U, 0x76838A93U, 0xC15B82C6U, 0x82AD205DU, 0x95CA5B82U, 0xD782C220U, 0x5D89EF5BU, 0x82A982A2U, 0x205D8FEAU, 0x5B82B682U, 0xE582A45DU, 0x82A982E7U, 0x0A5C7030U, 0x5C743139U, 0x305C6C5CU, 0x73312E30U, 0x83608383U, 0x83938373U, 0x83498393U, 0x82CC8343U, 0x8393835EU, 0x83728385U, 0x815B82F0U, 0x82A89197U, 0x5B82A882U, 0xAD5D82E8U, 0x82B782E9U, 0x82BC8149U, 0x0A5C7030U, 0x5C743430U, 0x305C6C5CU, 0x73312E30U, 0x82BB82EAU, 0x82B682E1U, 0x82A082B3U, 0x82C182BBU, 0x82AD95B7U, 0x5B82AB5DU, 0x82A282C4U, 0x82DD82E6U, 0x82A48149U, 0x0A000000U };
+InterviewScript lbl_17_data_60D18[6] = {
     IV_SCRIPT(lbl_17_data_60BA4),
     IV_SCRIPT(VERSION_SELECT(lbl_17_data_5FA9C, lbl_17_data_P62820, lbl_17_data_5FA9C)),
     IV_SCRIPT(VERSION_SELECT(lbl_17_data_5FAB8, lbl_17_data_P628CC, lbl_17_data_5FAB8)),
@@ -92815,20 +91414,16 @@ __declspec(section ".data") InterviewScript lbl_17_data_60D18[6] = {
     IV_SCRIPT(VERSION_SELECT(lbl_17_data_5FAF0, lbl_17_data_P62A18, lbl_17_data_5FAF0)),
     IV_SCRIPT(lbl_17_data_60C54)
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_61468[173] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8From the special F-ZERO GP venue, \\t180we're broadcasting \nan interview with "
+char lbl_17_data_61468[173] = "\\p0\\t1\\l\\s0.8From the special F-ZERO GP venue, \\t180we're broadcasting \nan interview with "
     "the Grand Prix Champion.\n\\p0\\t380\\l\\s0.8Okay then, I'd like to ask you something.\n";
-#pragma explicit_zero_data reset
 
 #if VERSION == VERSION_PAL
-char lbl_17_data_P63340[186] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.7Desde el punto especial del GP de F-ZERO estamos\nretransmitiendo una entrevista con el campe\363n del Grand Prix.\n\\p0\\t400\\l\\s0.8Muy bien, me gustar\355a hacerte unas preguntas.\n";
-char lbl_17_data_P633FC[128] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8Dal luogo della gara trasmettiamo un'intervista\ncon il campione del GP F-ZERO.\\p0\\t400\\l\\s0.8Via con le domande.\n";
+char lbl_17_data_P63340[186] = "\\p0\\t1\\l\\s0.7Desde el punto especial del GP de F-ZERO estamos\nretransmitiendo una entrevista con el campe\363n del Grand Prix.\n\\p0\\t400\\l\\s0.8Muy bien, me gustar\355a hacerte unas preguntas.\n";
+char lbl_17_data_P633FC[128] = "\\p0\\t1\\l\\s0.8Dal luogo della gara trasmettiamo un'intervista\ncon il campione del GP F-ZERO.\\p0\\t400\\l\\s0.8Via con le domande.\n";
 #endif
-#pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_17_data_61518[49] __attribute__((aligned(4))) = { 0x5C70305CU, 0x74315C6CU, 0x5C73312EU, 0x30834783U, 0x62814146U, 0x2D5A4552U, 0x4F834F83U, 0x89839383U, 0x76838A93U, 0xC15B82C6U, 0x82AD205DU, 0x95CA5B82U, 0xD782C220U, 0x5D89EF5BU, 0x82A982A2U, 0x205D8FEAU, 0x5B82B682U, 0xE582A45DU, 0x82A982E7U, 0x0A5C7030U, 0x5C743139U, 0x305C6C5CU, 0x73312E30U, 0x83608383U, 0x81418360U, 0x83838393U, 0x83738349U, 0x839382CCU, 0x83438393U, 0x835E8372U, 0x8385815BU, 0x82F082A8U, 0x91975B82U, 0xA882AD5DU, 0x82E882B7U, 0x82E982BCU, 0x81630A5CU, 0x70305C74U, 0x3430305CU, 0x6C5C7331U, 0x2E3082BBU, 0x814182BBU, 0x82EA82B6U, 0x82E182A0U, 0x95B75B82U, 0xAB5D82A2U, 0x82C482DDU, 0x82E682A4U, 0x0A000000U };
-__declspec(section ".data") InterviewScript lbl_17_data_615DC[6] = {
+u32 lbl_17_data_61518[49] = { 0x5C70305CU, 0x74315C6CU, 0x5C73312EU, 0x30834783U, 0x62814146U, 0x2D5A4552U, 0x4F834F83U, 0x89839383U, 0x76838A93U, 0xC15B82C6U, 0x82AD205DU, 0x95CA5B82U, 0xD782C220U, 0x5D89EF5BU, 0x82A982A2U, 0x205D8FEAU, 0x5B82B682U, 0xE582A45DU, 0x82A982E7U, 0x0A5C7030U, 0x5C743139U, 0x305C6C5CU, 0x73312E30U, 0x83608383U, 0x81418360U, 0x83838393U, 0x83738349U, 0x839382CCU, 0x83438393U, 0x835E8372U, 0x8385815BU, 0x82F082A8U, 0x91975B82U, 0xA882AD5DU, 0x82E882B7U, 0x82E982BCU, 0x81630A5CU, 0x70305C74U, 0x3430305CU, 0x6C5C7331U, 0x2E3082BBU, 0x814182BBU, 0x82EA82B6U, 0x82E182A0U, 0x95B75B82U, 0xAB5D82A2U, 0x82C482DDU, 0x82E682A4U, 0x0A000000U };
+InterviewScript lbl_17_data_615DC[6] = {
     IV_SCRIPT(lbl_17_data_61468),
     IV_SCRIPT(VERSION_SELECT(lbl_17_data_5FA9C, lbl_17_data_P62820, lbl_17_data_5FA9C)),
     IV_SCRIPT(VERSION_SELECT(lbl_17_data_5FAB8, lbl_17_data_P628CC, lbl_17_data_5FAB8)),
@@ -92836,22 +91431,18 @@ __declspec(section ".data") InterviewScript lbl_17_data_615DC[6] = {
     IV_SCRIPT(VERSION_SELECT(lbl_17_data_5FAF0, lbl_17_data_P633FC, lbl_17_data_5FAF0)),
     IV_SCRIPT(lbl_17_data_61518)
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_61D2C[146] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8Next on F-ZERO TV,\nwe'll risk our lives to interview the champion.\\p0\\t360\\"
+char lbl_17_data_61D2C[146] = "\\p0\\t1\\l\\s0.8Next on F-ZERO TV,\nwe'll risk our lives to interview the champion.\\p0\\t360\\"
     "l\\s0.8Champion,\\t460 could we have a few words with you!\n";
-#pragma explicit_zero_data reset
 
 #if VERSION == VERSION_PAL
-char lbl_17_data_P63D24[174] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8Als N\344chstes riskieren wir hier auf F-ZERO TV \nKopf und Kragen, um mit einem Champion zu sprechen.\\p0\\t360\\l\\s0.8Champion!\\t460 Sch\366n, dass Sie kommen konnten!\n";
-char lbl_17_data_P63DD4[175] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8A pr\351sent sur F-ZERO TV, nous allons risquer nos vies \npour interviewer le champion.\\p0\\t360\\l\\s0.8Champion,\\t460 pouvons-nous \351changer quelques mots \navec vous\077";
-char lbl_17_data_P63E84[158] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8A continuaci\363n, en F-ZERO TV arriesgaremos nuestras \nvidas para entrevistar al campe\363n.\\p0\\t360\\l\\s0.8Campe\363n,\\t460 \277podr\355amos preguntarte algo\077";
-char lbl_17_data_P63F24[137] __attribute__((aligned(4))) = "\\p0\\t1\\l\\s0.8Su F-ZERO TV, stiamo rischiando la vita per intervistare \nil campione.\\p0\\t360\\l\\s0.8Campione,\\t460 hai un minuto per noi\077\n";
+char lbl_17_data_P63D24[174] = "\\p0\\t1\\l\\s0.8Als N\344chstes riskieren wir hier auf F-ZERO TV \nKopf und Kragen, um mit einem Champion zu sprechen.\\p0\\t360\\l\\s0.8Champion!\\t460 Sch\366n, dass Sie kommen konnten!\n";
+char lbl_17_data_P63DD4[175] = "\\p0\\t1\\l\\s0.8A pr\351sent sur F-ZERO TV, nous allons risquer nos vies \npour interviewer le champion.\\p0\\t360\\l\\s0.8Champion,\\t460 pouvons-nous \351changer quelques mots \navec vous\077";
+char lbl_17_data_P63E84[158] = "\\p0\\t1\\l\\s0.8A continuaci\363n, en F-ZERO TV arriesgaremos nuestras \nvidas para entrevistar al campe\363n.\\p0\\t360\\l\\s0.8Campe\363n,\\t460 \277podr\355amos preguntarte algo\077";
+char lbl_17_data_P63F24[137] = "\\p0\\t1\\l\\s0.8Su F-ZERO TV, stiamo rischiando la vita per intervistare \nil campione.\\p0\\t360\\l\\s0.8Campione,\\t460 hai un minuto per noi\077\n";
 #endif
-#pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_17_data_61DC0[37] __attribute__((aligned(4))) = { 0x5C70305CU, 0x74315C6CU, 0x5C73312EU, 0x30462D5AU, 0x45524F20U, 0x545682AAU, 0x96BD5B82U, 0xA282CC82U, 0xBF5D82AAU, 0x82AF82CCU, 0x83438393U, 0x835E8372U, 0x8385815BU, 0x82F082A8U, 0x91975B82U, 0xA882AD5DU, 0x82E882B7U, 0x82E982BCU, 0x0A5C7030U, 0x5C743430U, 0x305C6C5CU, 0x73312E30U, 0x83608383U, 0x83938373U, 0x83498393U, 0x82B782DCU, 0x82C882A2U, 0x82AF82C7U, 0x5C743436U, 0x30834381U, 0x41834383U, 0x93835E83U, 0x72838581U, 0x5B82A282U, 0xA282A982U, 0xC881630AU, 0x00000000U };
-__declspec(section ".data") InterviewScript lbl_17_data_61E54[6] = {
+u32 lbl_17_data_61DC0[37] = { 0x5C70305CU, 0x74315C6CU, 0x5C73312EU, 0x30462D5AU, 0x45524F20U, 0x545682AAU, 0x96BD5B82U, 0xA282CC82U, 0xBF5D82AAU, 0x82AF82CCU, 0x83438393U, 0x835E8372U, 0x8385815BU, 0x82F082A8U, 0x91975B82U, 0xA882AD5DU, 0x82E882B7U, 0x82E982BCU, 0x0A5C7030U, 0x5C743430U, 0x305C6C5CU, 0x73312E30U, 0x83608383U, 0x83938373U, 0x83498393U, 0x82B782DCU, 0x82C882A2U, 0x82AF82C7U, 0x5C743436U, 0x30834381U, 0x41834383U, 0x93835E83U, 0x72838581U, 0x5B82A282U, 0xA282A982U, 0xC881630AU, 0x00000000U };
+InterviewScript lbl_17_data_61E54[6] = {
     IV_SCRIPT(lbl_17_data_61D2C),
     IV_SCRIPT(VERSION_SELECT(lbl_17_data_5FA9C, lbl_17_data_P63D24, lbl_17_data_5FA9C)),
     IV_SCRIPT(VERSION_SELECT(lbl_17_data_5FAB8, lbl_17_data_P63DD4, lbl_17_data_5FAB8)),
@@ -92859,80 +91450,48 @@ __declspec(section ".data") InterviewScript lbl_17_data_61E54[6] = {
     IV_SCRIPT(VERSION_SELECT(lbl_17_data_5FAF0, lbl_17_data_P63F24, lbl_17_data_5FAF0)),
     IV_SCRIPT(lbl_17_data_61DC0)
 };
-#pragma explicit_zero_data reset
 
 #endif
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_625A4[32] __attribute__((aligned(4))) = "\227D[\202\344\202\244\201@]\217\237[\202\265\202\345\202\244]\202\250\202\337\202\305\202\306"
+char lbl_17_data_625A4[32] = "\227D[\202\344\202\244\201@]\217\237[\202\265\202\345\202\244]\202\250\202\337\202\305\202\306"
     "\202\244\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_625C4[40] __attribute__((aligned(4))) = "\202\310\202\272\202e\201|\202y\202d\202q\202n\203\214\201[\203T\201[\202\311\202\310\202\301"
+char lbl_17_data_625C4[40] = "\202\310\202\272\202e\201|\202y\202d\202q\202n\203\214\201[\203T\201[\202\311\202\310\202\301"
     "\202\275\202\314\201H\000\000\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_625EC[32] __attribute__((aligned(4))) = "\202\242\202\242\203}\203V\203\223\202\360\216\235[\202\340]\202\301\202\304\202\351\202\346\202"
+char lbl_17_data_625EC[32] = "\202\242\202\242\203}\203V\203\223\202\360\216\235[\202\340]\202\301\202\304\202\351\202\346\202"
     "\313\000\000\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_6260C[44] __attribute__((aligned(4))) = "\217\237[\201@\202\265\202\345\202\244]\227\230[\201@\202\350]\202\314\224\351[\202\320]\214\215"
+char lbl_17_data_6260C[44] = "\217\237[\201@\202\265\202\345\202\244]\227\230[\201@\202\350]\202\314\224\351[\202\320]\214\215"
     "[\202\257\202\302]\202\315\201H\000\000\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62638[28] __attribute__((aligned(4))) = "\203\211\203C\203o\203\213\202\275\202\277\202\326\203\201\203b\203Z\201[\203W\202\360\000";
-#pragma explicit_zero_data reset
+char lbl_17_data_62638[28] = "\203\211\203C\203o\203\213\202\275\202\277\202\326\203\201\203b\203Z\201[\203W\202\360\000";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62654[40] __attribute__((aligned(4))) = "\203e\203\214\203r\202\314\221O[\202\334\202\246]\202\314\202\335\202\361\202\310\202\311\203"
+char lbl_17_data_62654[40] = "\203e\203\214\203r\202\314\221O[\202\334\202\246]\202\314\202\335\202\361\202\310\202\311\203"
     "\201\203b\203Z\201[\203W\202\360\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_6267C[52] __attribute__((aligned(4))) = "\203G\203L\203X\203p\201[\203g\203N\203\211\203X\227D[\202\344\202\244\201@]\217\237[\202\265"
+char lbl_17_data_6267C[52] = "\203G\203L\203X\203p\201[\203g\203N\203\211\203X\227D[\202\344\202\244\201@]\217\237[\202\265"
     "\202\345\202\244]\202\250\202\337\202\305\202\306\202\244\000\000\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_626B0[36] __attribute__((aligned(4))) = "\202\261\202\314\214\343[\202\240\202\306]\202\314\227\\[\202\346]\222\350[\202\304\202\242]\202"
+char lbl_17_data_626B0[36] = "\202\261\202\314\214\343[\202\240\202\306]\202\314\227\\[\202\346]\222\350[\202\304\202\242]\202"
     "\315\201H\000\000\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_626D4[44] __attribute__((aligned(4))) = "\217\334[\202\265\202\345\202\244]\213\340[\201@\202\253\202\361]\202\360\211\275[\202\310\202"
+char lbl_17_data_626D4[44] = "\217\334[\202\265\202\345\202\244]\213\340[\201@\202\253\202\361]\202\360\211\275[\202\310\202"
     "\311]\202\311\202\302\202\251\202\244\202\314\201H\000";
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62700[24] __attribute__((aligned(4))) = "\203T\203C\203\223\202\360\227\212[\202\275\202\314]\202\336\202\346\000\000\000";
-#pragma explicit_zero_data reset
+char lbl_17_data_62700[24] = "\203T\203C\203\223\202\360\227\212[\202\275\202\314]\202\336\202\346\000\000\000";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62718[16] __attribute__((aligned(4))) = "11\224\324\226\332\202\314\216\277\226\342\000\000\000";
-#pragma explicit_zero_data reset
+char lbl_17_data_62718[16] = "11\224\324\226\332\202\314\216\277\226\342\000\000\000";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62728[16] __attribute__((aligned(4))) = "12\224\324\226\332\202\314\216\277\226\342\000\000\000";
-#pragma explicit_zero_data reset
+char lbl_17_data_62728[16] = "12\224\324\226\332\202\314\216\277\226\342\000\000\000";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62738[16] __attribute__((aligned(4))) = "13\224\324\226\332\202\314\216\277\226\342\000\000\000";
-#pragma explicit_zero_data reset
+char lbl_17_data_62738[16] = "13\224\324\226\332\202\314\216\277\226\342\000\000\000";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62748[16] __attribute__((aligned(4))) = "14\224\324\226\332\202\314\216\277\226\342\000\000\000";
-#pragma explicit_zero_data reset
+char lbl_17_data_62748[16] = "14\224\324\226\332\202\314\216\277\226\342\000\000\000";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62758[16] __attribute__((aligned(4))) = "15\224\324\226\332\202\314\216\277\226\342\000\000\000";
-#pragma explicit_zero_data reset
+char lbl_17_data_62758[16] = "15\224\324\226\332\202\314\216\277\226\342\000\000\000";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_17_data_62768[4] __attribute__((aligned(4))) = { 0x313694D4U, 0x96DA82CCU, 0x8EBF96E2U, 0x00000000U };
-__declspec(section ".data") u8 *lbl_17_data_62778[16] __attribute__((aligned(4))) = {
+u32 lbl_17_data_62768[4] = { 0x313694D4U, 0x96DA82CCU, 0x8EBF96E2U, 0x00000000U };
+u8 *lbl_17_data_62778[16] = {
     (u8 *)&lbl_17_data_625A4,
     (u8 *)&lbl_17_data_625C4,
     (u8 *)&lbl_17_data_625EC,
@@ -92950,17 +91509,16 @@ __declspec(section ".data") u8 *lbl_17_data_62778[16] __attribute__((aligned(4))
     (u8 *)&lbl_17_data_62758,
     (u8 *)&lbl_17_data_62768
 };
-#pragma explicit_zero_data reset
 
 #if VERSION != VERSION_JPN
-char lbl_17_data_627B8[18] __attribute__((aligned(4))) = "CONGRATULATIONS!!";
+char lbl_17_data_627B8[18] = "CONGRATULATIONS!!";
 
 #if VERSION == VERSION_PAL
-char lbl_17_data_P649BC[13] __attribute__((aligned(4))) = "GL\334CKWUNSCH!";
-char lbl_17_data_P649CC[16] __attribute__((aligned(4))) = "F\351licitations!!";
-char lbl_17_data_P649DC[16] __attribute__((aligned(4))) = "\241\241FELICIDADES!!";
-char lbl_17_data_P649EC[17] __attribute__((aligned(4))) = "CONGRATULAZIONI!";
-u8 *lbl_17_data_6282C[6] __attribute__((aligned(4))) = {
+char lbl_17_data_P649BC[13] = "GL\334CKWUNSCH!";
+char lbl_17_data_P649CC[16] = "F\351licitations!!";
+char lbl_17_data_P649DC[16] = "\241\241FELICIDADES!!";
+char lbl_17_data_P649EC[17] = "CONGRATULAZIONI!";
+u8 *lbl_17_data_6282C[6] = {
     (u8 *)&lbl_17_data_627B8,
     (u8 *)&lbl_17_data_P649BC,
     (u8 *)&lbl_17_data_P649CC,
@@ -92970,19 +91528,19 @@ u8 *lbl_17_data_6282C[6] __attribute__((aligned(4))) = {
 };
 #endif
 #if VERSION != VERSION_PAL
-char lbl_17_data_627CC[23] __attribute__((aligned(4))) = "CONGRATULATIONS!!(GER)";
+char lbl_17_data_627CC[23] = "CONGRATULATIONS!!(GER)";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_627E4[23] __attribute__((aligned(4))) = "CONGRATULATIONS!!(FRA)";
+char lbl_17_data_627E4[23] = "CONGRATULATIONS!!(FRA)";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_627FC[23] __attribute__((aligned(4))) = "CONGRATULATIONS!!(SPA)";
+char lbl_17_data_627FC[23] = "CONGRATULATIONS!!(SPA)";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_62814[23] __attribute__((aligned(4))) = "CONGRATULATIONS!!(ITA)";
+char lbl_17_data_62814[23] = "CONGRATULATIONS!!(ITA)";
 #endif
 
 #if VERSION != VERSION_PAL
@@ -92991,14 +91549,14 @@ char *lbl_17_data_6282C[6] = {
 };
 #endif
 
-char lbl_17_data_62844[8] __attribute__((aligned(4))) = "YOU GOT";
+char lbl_17_data_62844[8] = "YOU GOT";
 
 #if VERSION == VERSION_PAL
-char lbl_17_data_P64A20[1] __attribute__((aligned(4))) = "";
-char lbl_17_data_P64A24[31] __attribute__((aligned(4))) = "VOUS AVEZ TERMINE LA CATEGORIE";
-char lbl_17_data_P64A44[21] __attribute__((aligned(4))) = "\241TIENES LA CATEGOR\315A";
-char lbl_17_data_P64A5C[19] __attribute__((aligned(4))) = "OTTENUTA CATEGORIA";
-u8 *lbl_17_data_6288C[6] __attribute__((aligned(4))) = {
+char lbl_17_data_P64A20[1] = "";
+char lbl_17_data_P64A24[31] = "VOUS AVEZ TERMINE LA CATEGORIE";
+char lbl_17_data_P64A44[21] = "\241TIENES LA CATEGOR\315A";
+char lbl_17_data_P64A5C[19] = "OTTENUTA CATEGORIA";
+u8 *lbl_17_data_6288C[6] = {
     (u8 *)&lbl_17_data_62844,
     (u8 *)&lbl_17_data_P64A20,
     (u8 *)&lbl_17_data_P64A24,
@@ -93006,10 +91564,10 @@ u8 *lbl_17_data_6288C[6] __attribute__((aligned(4))) = {
     (u8 *)&lbl_17_data_P64A5C,
     (u8 *)&lbl_17_data_62844
 };
-char lbl_17_data_P64A88[8] __attribute__((aligned(4))) = " CLASS!";
-char lbl_17_data_P64A90[24] __attribute__((aligned(4))) = "-KLASSE\nFREIGESCHALTET!";
-char lbl_17_data_P64AA8[2] __attribute__((aligned(4))) = "!";
-u8 *lbl_17_data_P64AAC[6] __attribute__((aligned(4))) = {
+char lbl_17_data_P64A88[8] = " CLASS!";
+char lbl_17_data_P64A90[24] = "-KLASSE\nFREIGESCHALTET!";
+char lbl_17_data_P64AA8[2] = "!";
+u8 *lbl_17_data_P64AAC[6] = {
     (u8 *)&lbl_17_data_P64A88,
     (u8 *)&lbl_17_data_P64A90,
     (u8 *)&lbl_17_data_P64AA8,
@@ -93019,19 +91577,19 @@ u8 *lbl_17_data_P64AAC[6] __attribute__((aligned(4))) = {
 };
 #endif
 #if VERSION != VERSION_PAL
-char lbl_17_data_6284C[13] __attribute__((aligned(4))) = "YOU GOT(GER)";
+char lbl_17_data_6284C[13] = "YOU GOT(GER)";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_6285C[13] __attribute__((aligned(4))) = "YOU GOT(FRA)";
+char lbl_17_data_6285C[13] = "YOU GOT(FRA)";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_6286C[13] __attribute__((aligned(4))) = "YOU GOT(SPA)";
+char lbl_17_data_6286C[13] = "YOU GOT(SPA)";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_6287C[13] __attribute__((aligned(4))) = "YOU GOT(ITA)";
+char lbl_17_data_6287C[13] = "YOU GOT(ITA)";
 #endif
 
 #if VERSION != VERSION_PAL
@@ -93040,24 +91598,24 @@ char *lbl_17_data_6288C[6] = {
 };
 #endif
 
-char lbl_17_data_628A4[8] __attribute__((aligned(4))) = "ALL CUP";
+char lbl_17_data_628A4[8] = "ALL CUP";
 
-char lbl_17_data_628AC[9] __attribute__((aligned(4))) = "RUBY CUP";
+char lbl_17_data_628AC[9] = "RUBY CUP";
 
 extern char lbl_17_data_628B8[13];
 
-char lbl_17_data_628B8[13] __attribute__((aligned(4))) = "SAPPHIRE CUP";
+char lbl_17_data_628B8[13] = "SAPPHIRE CUP";
 
 extern char lbl_17_data_628C8[12];
 extern char lbl_17_data_628D4[12];
 
-char lbl_17_data_628C8[12] __attribute__((aligned(4))) = "EMERALD CUP";
+char lbl_17_data_628C8[12] = "EMERALD CUP";
 
-char lbl_17_data_628D4[12] __attribute__((aligned(4))) = "DIAMOND CUP";
+char lbl_17_data_628D4[12] = "DIAMOND CUP";
 
 extern char lbl_17_data_628E0[7];
 
-char lbl_17_data_628E0[7] __attribute__((aligned(4))) = "AX CUP";
+char lbl_17_data_628E0[7] = "AX CUP";
 
 extern char lbl_17_data_5F180[];
 extern char lbl_17_data_5F184[];
@@ -93070,31 +91628,31 @@ extern char lbl_17_data_628C8[];
 extern char lbl_17_data_628D4[];
 extern char lbl_17_data_628E0[];
 #if VERSION == VERSION_PAL
-char lbl_17_data_P64B08[12] __attribute__((aligned(4))) = "ALL CUP GER";
-char lbl_17_data_P64B14[10] __attribute__((aligned(4))) = "Rubin-Cup";
-char lbl_17_data_P64B20[11] __attribute__((aligned(4))) = "Saphir-Cup";
-char lbl_17_data_P64B2C[12] __attribute__((aligned(4))) = "Smaragd-Cup";
-char lbl_17_data_P64B38[12] __attribute__((aligned(4))) = "Diamant-Cup";
-char lbl_17_data_P64B44[7] __attribute__((aligned(4))) = "AX-Cup";
-char lbl_17_data_P64B4C[12] __attribute__((aligned(4))) = "ALL CUP FRA";
-char lbl_17_data_P64B58[12] __attribute__((aligned(4))) = "Coupe Rubis";
-char lbl_17_data_P64B64[13] __attribute__((aligned(4))) = "Coupe Saphir";
-char lbl_17_data_P64B74[15] __attribute__((aligned(4))) = "Coupe Emeraude";
-char lbl_17_data_P64B84[14] __attribute__((aligned(4))) = "Coupe Diamant";
-char lbl_17_data_P64B94[9] __attribute__((aligned(4))) = "Coupe AX";
-char lbl_17_data_P64BA0[12] __attribute__((aligned(4))) = "ALL CUP SPA";
-char lbl_17_data_P64BAC[10] __attribute__((aligned(4))) = "Copa Rub\355";
-char lbl_17_data_P64BB8[12] __attribute__((aligned(4))) = "Copa Zafiro";
-char lbl_17_data_P64BC4[15] __attribute__((aligned(4))) = "Copa Esmeralda";
-char lbl_17_data_P64BD4[14] __attribute__((aligned(4))) = "Copa Diamante";
-char lbl_17_data_P64BE4[8] __attribute__((aligned(4))) = "Copa AX";
-char lbl_17_data_P64BEC[12] __attribute__((aligned(4))) = "ALL CUP ITA";
-char lbl_17_data_P64BF8[13] __attribute__((aligned(4))) = "Coppa Rubino";
-char lbl_17_data_P64C08[14] __attribute__((aligned(4))) = "Coppa Zaffiro";
-char lbl_17_data_P64C18[15] __attribute__((aligned(4))) = "Coppa Smeraldo";
-char lbl_17_data_P64C28[15] __attribute__((aligned(4))) = "Coppa Diamante";
-char lbl_17_data_P64C38[9] __attribute__((aligned(4))) = "Coppa AX";
-char *lbl_4_data_628E8[6][6] __attribute__((aligned(4))) = {
+char lbl_17_data_P64B08[12] = "ALL CUP GER";
+char lbl_17_data_P64B14[10] = "Rubin-Cup";
+char lbl_17_data_P64B20[11] = "Saphir-Cup";
+char lbl_17_data_P64B2C[12] = "Smaragd-Cup";
+char lbl_17_data_P64B38[12] = "Diamant-Cup";
+char lbl_17_data_P64B44[7] = "AX-Cup";
+char lbl_17_data_P64B4C[12] = "ALL CUP FRA";
+char lbl_17_data_P64B58[12] = "Coupe Rubis";
+char lbl_17_data_P64B64[13] = "Coupe Saphir";
+char lbl_17_data_P64B74[15] = "Coupe Emeraude";
+char lbl_17_data_P64B84[14] = "Coupe Diamant";
+char lbl_17_data_P64B94[9] = "Coupe AX";
+char lbl_17_data_P64BA0[12] = "ALL CUP SPA";
+char lbl_17_data_P64BAC[10] = "Copa Rub\355";
+char lbl_17_data_P64BB8[12] = "Copa Zafiro";
+char lbl_17_data_P64BC4[15] = "Copa Esmeralda";
+char lbl_17_data_P64BD4[14] = "Copa Diamante";
+char lbl_17_data_P64BE4[8] = "Copa AX";
+char lbl_17_data_P64BEC[12] = "ALL CUP ITA";
+char lbl_17_data_P64BF8[13] = "Coppa Rubino";
+char lbl_17_data_P64C08[14] = "Coppa Zaffiro";
+char lbl_17_data_P64C18[15] = "Coppa Smeraldo";
+char lbl_17_data_P64C28[15] = "Coppa Diamante";
+char lbl_17_data_P64C38[9] = "Coppa AX";
+char *lbl_4_data_628E8[6][6] = {
     {lbl_17_data_628A4, lbl_17_data_628AC, lbl_17_data_628B8, lbl_17_data_628C8, lbl_17_data_628D4, lbl_17_data_628E0},
     {lbl_17_data_P64B08, lbl_17_data_P64B14, lbl_17_data_P64B20, lbl_17_data_P64B2C, lbl_17_data_P64B38, lbl_17_data_P64B44},
     {lbl_17_data_P64B4C, lbl_17_data_P64B58, lbl_17_data_P64B64, lbl_17_data_P64B74, lbl_17_data_P64B84, lbl_17_data_P64B94},
@@ -93102,25 +91660,25 @@ char *lbl_4_data_628E8[6][6] __attribute__((aligned(4))) = {
     {lbl_17_data_P64BEC, lbl_17_data_P64BF8, lbl_17_data_P64C08, lbl_17_data_P64C18, lbl_17_data_P64C28, lbl_17_data_P64C38},
     {lbl_17_data_628A4, lbl_17_data_628AC, lbl_17_data_628B8, lbl_17_data_628C8, lbl_17_data_628D4, lbl_17_data_628E0}
 };
-char lbl_17_data_P64CD4[7] __attribute__((aligned(4))) = "NOVICE";
-char lbl_17_data_P64CDC[9] __attribute__((aligned(4))) = "STANDARD";
-char lbl_17_data_P64CE8[7] __attribute__((aligned(4))) = "EXPERT";
-char lbl_17_data_P64CF0[7] __attribute__((aligned(4))) = "MASTER";
-char lbl_17_data_P64CF8[11] __attribute__((aligned(4))) = "Einsteiger";
-char lbl_17_data_P64D04[18] __attribute__((aligned(4))) = "Fortgeschrittener";
-char lbl_17_data_P64D18[6] __attribute__((aligned(4))) = "Profi";
-char lbl_17_data_P64D20[8] __attribute__((aligned(4))) = "Experte";
-char lbl_17_data_P64D28[9] __attribute__((aligned(4))) = "D\351butant";
-char lbl_17_data_P64D34[9] __attribute__((aligned(4))) = "Standard";
-char lbl_17_data_P64D40[7] __attribute__((aligned(4))) = "Expert";
-char lbl_17_data_P64D48[7] __attribute__((aligned(4))) = "Ma\356tre";
-char lbl_17_data_P64D50[13] __attribute__((aligned(4))) = "Principiante";
-char lbl_17_data_P64D60[7] __attribute__((aligned(4))) = "Normal";
-char lbl_17_data_P64D68[8] __attribute__((aligned(4))) = "Experto";
-char lbl_17_data_P64D70[8] __attribute__((aligned(4))) = "Campe\363n";
-char lbl_17_data_P64D78[8] __attribute__((aligned(4))) = "Esperto";
-char lbl_17_data_P64D80[9] __attribute__((aligned(4))) = "Campione";
-char *lbl_4_data_629B8[6][4] __attribute__((aligned(4))) = {
+char lbl_17_data_P64CD4[7] = "NOVICE";
+char lbl_17_data_P64CDC[9] = "STANDARD";
+char lbl_17_data_P64CE8[7] = "EXPERT";
+char lbl_17_data_P64CF0[7] = "MASTER";
+char lbl_17_data_P64CF8[11] = "Einsteiger";
+char lbl_17_data_P64D04[18] = "Fortgeschrittener";
+char lbl_17_data_P64D18[6] = "Profi";
+char lbl_17_data_P64D20[8] = "Experte";
+char lbl_17_data_P64D28[9] = "D\351butant";
+char lbl_17_data_P64D34[9] = "Standard";
+char lbl_17_data_P64D40[7] = "Expert";
+char lbl_17_data_P64D48[7] = "Ma\356tre";
+char lbl_17_data_P64D50[13] = "Principiante";
+char lbl_17_data_P64D60[7] = "Normal";
+char lbl_17_data_P64D68[8] = "Experto";
+char lbl_17_data_P64D70[8] = "Campe\363n";
+char lbl_17_data_P64D78[8] = "Esperto";
+char lbl_17_data_P64D80[9] = "Campione";
+char *lbl_4_data_629B8[6][4] = {
     {lbl_17_data_P64CD4, lbl_17_data_P64CDC, lbl_17_data_P64CE8, lbl_17_data_P64CF0},
     {lbl_17_data_P64CF8, lbl_17_data_P64D04, lbl_17_data_P64D18, lbl_17_data_P64D20},
     {lbl_17_data_P64D28, lbl_17_data_P64D34, lbl_17_data_P64D40, lbl_17_data_P64D48},
@@ -93130,7 +91688,7 @@ char *lbl_4_data_629B8[6][4] __attribute__((aligned(4))) = {
 };
 #endif
 #if VERSION != VERSION_PAL
-char *lbl_4_data_628E8[6][6] __attribute__((aligned(4))) = {
+char *lbl_4_data_628E8[6][6] = {
     {lbl_17_data_628A4, lbl_17_data_628AC, lbl_17_data_628B8, lbl_17_data_628C8, lbl_17_data_628D4, lbl_17_data_628E0},
     {lbl_17_data_5F180, lbl_17_data_5F180, lbl_17_data_5F180, lbl_17_data_5F180, lbl_17_data_5F180, 0},
     {lbl_17_data_5F184, lbl_17_data_5F184, lbl_17_data_5F184, lbl_17_data_5F184, lbl_17_data_5F184, 0},
@@ -93146,19 +91704,19 @@ extern char lbl_17_data_62998[13];
 extern char lbl_17_data_629A8[13];
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_62978[13] __attribute__((aligned(4))) = "NOVICE CLASS";
+char lbl_17_data_62978[13] = "NOVICE CLASS";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_62988[15] __attribute__((aligned(4))) = "STANDARD CLASS";
+char lbl_17_data_62988[15] = "STANDARD CLASS";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_62998[13] __attribute__((aligned(4))) = "EXPERT CLASS";
+char lbl_17_data_62998[13] = "EXPERT CLASS";
 #endif
 
 #if VERSION != VERSION_PAL
-char lbl_17_data_629A8[13] __attribute__((aligned(4))) = "MASTER CLASS";
+char lbl_17_data_629A8[13] = "MASTER CLASS";
 #endif
 
 extern char lbl_17_data_5F180[];
@@ -93170,7 +91728,7 @@ extern char lbl_17_data_62988[];
 extern char lbl_17_data_62998[];
 extern char lbl_17_data_629A8[];
 #if VERSION != VERSION_PAL
-char *lbl_4_data_629B8[6][4] __attribute__((aligned(4))) = {
+char *lbl_4_data_629B8[6][4] = {
     {lbl_17_data_62978, lbl_17_data_62988, lbl_17_data_62998, lbl_17_data_629A8},
     {lbl_17_data_5F180, lbl_17_data_5F180, lbl_17_data_5F180, lbl_17_data_5F180},
     {lbl_17_data_5F184, lbl_17_data_5F184, lbl_17_data_5F184, lbl_17_data_5F184},
@@ -93186,15 +91744,13 @@ extern char lbl_17_data_62A20[5];
 extern char lbl_17_data_62A28[5];
 extern char lbl_17_data_62A30[7];
 
-char lbl_17_data_62A18[6] __attribute__((aligned(4))) = "BLACK";
+char lbl_17_data_62A18[6] = "BLACK";
 
-char lbl_17_data_62A20[5] __attribute__((aligned(4))) = "GRAY";
+char lbl_17_data_62A20[5] = "GRAY";
 
-char lbl_17_data_62A28[5] __attribute__((aligned(4))) = "BLUE";
+char lbl_17_data_62A28[5] = "BLUE";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62A30[7] __attribute__((aligned(4))) = "WHITE\077";
-#pragma explicit_zero_data reset
+char lbl_17_data_62A30[7] = "WHITE\077";
 
 /* the colour names that fn_17_58E0 shows */
 char *lbl_4_data_62A38[4] = {lbl_17_data_62A18, lbl_17_data_62A20, lbl_17_data_62A28, lbl_17_data_62A30};
@@ -93245,64 +91801,56 @@ s16 lbl_17_data_62D38[5][4][4] = {
     {{1, 2, 3, 14}, {4, 5, 6, 15}, {7, 8, 9, 16}, {10, 11, 12, 13}}
 };
 #else
-#pragma explicit_zero_data on
-__declspec(section ".data") u8 lbl_17_data_62A48[492] __attribute__((aligned(4))) = { 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x3EU, 0x61U, 0x47U, 0xAEU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x75U, 0xC2U, 0x8FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3CU, 0xF5U, 0xC2U, 0x8FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x8FU, 0x5CU, 0x29U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x8FU, 0x5CU, 0x29U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x3DU, 0xA3U, 0xD7U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xF5U, 0xC2U, 0x8FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U };
-__declspec(section ".data") s16 lbl_17_data_62C34[42] __attribute__((aligned(4))) = { 1, 1, 1, 1, 1, 4, 1, 2, 1, 1, 1, 1, 3, 1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 4, 1, 1, 1, 1, 3, 3, 2, 1, 0, 2, 0, 1, 1, 1, 1, 2, 0 };
-__declspec(section ".data") s16 lbl_17_data_62C88[42] __attribute__((aligned(4))) = { -10, -35, -20, -20, -20, -40, -60, -20, -55, -30, -20, -45, -20, -20, -20, -40, -20, -20, -30, -20, -20, -20, -20, -20, -20, -20, -20, -20, -20, -20, -40, -20, -20, -20, -30, -20, -20, -50, -20, -30, -20, 0 };
-#pragma explicit_zero_data reset
+u8 lbl_17_data_62A48[492] = { 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x3EU, 0x61U, 0x47U, 0xAEU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x75U, 0xC2U, 0x8FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3CU, 0xF5U, 0xC2U, 0x8FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x8FU, 0x5CU, 0x29U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x8FU, 0x5CU, 0x29U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x3DU, 0xA3U, 0xD7U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xF5U, 0xC2U, 0x8FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U };
+s16 lbl_17_data_62C34[42] = { 1, 1, 1, 1, 1, 4, 1, 2, 1, 1, 1, 1, 3, 1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 4, 1, 1, 1, 1, 3, 3, 2, 1, 0, 2, 0, 1, 1, 1, 1, 2, 0 };
+s16 lbl_17_data_62C88[42] = { -10, -35, -20, -20, -20, -40, -60, -20, -55, -30, -20, -45, -20, -20, -20, -40, -20, -20, -30, -20, -20, -20, -20, -20, -20, -20, -20, -20, -20, -20, -40, -20, -20, -20, -30, -20, -20, -50, -20, -30, -20, 0 };
 
-char lbl_17_data_62CDC[8] __attribute__((aligned(4))) = "ENGLISH";
+char lbl_17_data_62CDC[8] = "ENGLISH";
 
-char lbl_17_data_62CE4[7] __attribute__((aligned(4))) = "GERMAN";
+char lbl_17_data_62CE4[7] = "GERMAN";
 
-char lbl_17_data_62CEC[7] __attribute__((aligned(4))) = "FRENCH";
+char lbl_17_data_62CEC[7] = "FRENCH";
 
-char lbl_17_data_62CF4[8] __attribute__((aligned(4))) = "SPANISH";
+char lbl_17_data_62CF4[8] = "SPANISH";
 
-char lbl_17_data_62CFC[8] __attribute__((aligned(4))) = "ITALIAN";
+char lbl_17_data_62CFC[8] = "ITALIAN";
 
-char lbl_17_data_62D04[9] __attribute__((aligned(4))) = "JAPANESE";
+char lbl_17_data_62D04[9] = "JAPANESE";
 
-#pragma explicit_zero_data on
-__declspec(section ".data") char lbl_17_data_62D10[12] __attribute__((aligned(4))) = "LANG_MAX";
-__declspec(section ".data") char *lbl_17_data_62D1C[7] __attribute__((aligned(4))) = {
+char lbl_17_data_62D10[12] = "LANG_MAX";
+char *lbl_17_data_62D1C[7] = {
     lbl_17_data_62CDC, lbl_17_data_62CE4, lbl_17_data_62CEC, lbl_17_data_62CF4,
     lbl_17_data_62CFC, lbl_17_data_62D04, lbl_17_data_62D10
 };
-__declspec(section ".data") s16 lbl_17_data_62D38[5][4][4] __attribute__((aligned(4))) = { {{1, 2, 3, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 3, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 3, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 3, 10}, {4, 5, 6, 11}, {7, 8, 9, 12}, {13, 14, 15, 16}}, {{1, 2, 3, 14}, {4, 5, 6, 15}, {7, 8, 9, 16}, {10, 11, 12, 13}} };
-__declspec(section ".data") s16 lbl_17_data_62DD8[5][4][4] __attribute__((aligned(4))) = { {{1, 2, 4, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 4, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 4, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 4, 10}, {4, 5, 6, 11}, {7, 8, 9, 12}, {13, 14, 15, 16}}, {{1, 2, 4, 14}, {4, 5, 6, 15}, {7, 8, 9, 16}, {10, 11, 12, 13}} };
-__declspec(section ".data") s16 lbl_17_data_62E78[5][4][4] __attribute__((aligned(4))) = { {{1, 2, 3, -1}, {4, 5, 6, -1}, {8, 9, 14, -1}, {12, 14, 15, 16}}, {{1, 2, 3, -1}, {4, 5, 6, -1}, {8, 9, 14, -1}, {12, 14, 15, 16}}, {{1, 2, 3, -1}, {4, 5, 6, -1}, {8, 9, 14, -1}, {12, 14, 15, 16}}, {{1, 2, 3, 10}, {4, 5, 6, 11}, {8, 9, 12, 14}, {12, 14, 15, 16}}, {{1, 2, 3, 14}, {4, 5, 6, 15}, {8, 9, 14, 16}, {10, 11, 12, -1}} };
-__declspec(section ".data") s16 lbl_17_data_62F18[5][4][4] __attribute__((aligned(4))) = { {{1, 2, 3, -1}, {4, 6, 13, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 3, -1}, {4, 6, 13, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 3, -1}, {4, 6, 13, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 3, 10}, {4, 6, 11, 13}, {7, 8, 9, 12}, {13, 14, 15, 16}}, {{1, 2, 3, 14}, {4, 6, 13, 15}, {7, 8, 9, 16}, {10, 11, 12, 13}} };
-__declspec(section ".data") s16 lbl_17_data_62FB8[5][4][4] __attribute__((aligned(4))) = { {{1, 2, 3, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {12, 13, 15, 16}}, {{1, 2, 3, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {12, 13, 15, 16}}, {{1, 2, 3, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {12, 13, 15, 16}}, {{1, 2, 3, 10}, {4, 5, 6, 11}, {7, 8, 9, 12}, {12, 13, 15, 16}}, {{1, 2, 3, 12}, {4, 5, 6, 15}, {7, 8, 9, 16}, {10, 11, 12, 13}} };
-#pragma explicit_zero_data reset
+s16 lbl_17_data_62D38[5][4][4] = { {{1, 2, 3, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 3, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 3, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 3, 10}, {4, 5, 6, 11}, {7, 8, 9, 12}, {13, 14, 15, 16}}, {{1, 2, 3, 14}, {4, 5, 6, 15}, {7, 8, 9, 16}, {10, 11, 12, 13}} };
+s16 lbl_17_data_62DD8[5][4][4] = { {{1, 2, 4, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 4, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 4, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 4, 10}, {4, 5, 6, 11}, {7, 8, 9, 12}, {13, 14, 15, 16}}, {{1, 2, 4, 14}, {4, 5, 6, 15}, {7, 8, 9, 16}, {10, 11, 12, 13}} };
+s16 lbl_17_data_62E78[5][4][4] = { {{1, 2, 3, -1}, {4, 5, 6, -1}, {8, 9, 14, -1}, {12, 14, 15, 16}}, {{1, 2, 3, -1}, {4, 5, 6, -1}, {8, 9, 14, -1}, {12, 14, 15, 16}}, {{1, 2, 3, -1}, {4, 5, 6, -1}, {8, 9, 14, -1}, {12, 14, 15, 16}}, {{1, 2, 3, 10}, {4, 5, 6, 11}, {8, 9, 12, 14}, {12, 14, 15, 16}}, {{1, 2, 3, 14}, {4, 5, 6, 15}, {8, 9, 14, 16}, {10, 11, 12, -1}} };
+s16 lbl_17_data_62F18[5][4][4] = { {{1, 2, 3, -1}, {4, 6, 13, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 3, -1}, {4, 6, 13, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 3, -1}, {4, 6, 13, -1}, {7, 8, 9, -1}, {13, 14, 15, 16}}, {{1, 2, 3, 10}, {4, 6, 11, 13}, {7, 8, 9, 12}, {13, 14, 15, 16}}, {{1, 2, 3, 14}, {4, 6, 13, 15}, {7, 8, 9, 16}, {10, 11, 12, 13}} };
+s16 lbl_17_data_62FB8[5][4][4] = { {{1, 2, 3, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {12, 13, 15, 16}}, {{1, 2, 3, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {12, 13, 15, 16}}, {{1, 2, 3, -1}, {4, 5, 6, -1}, {7, 8, 9, -1}, {12, 13, 15, 16}}, {{1, 2, 3, 10}, {4, 5, 6, 11}, {7, 8, 9, 12}, {12, 13, 15, 16}}, {{1, 2, 3, 12}, {4, 5, 6, 15}, {7, 8, 9, 16}, {10, 11, 12, 13}} };
 #endif
 
-#pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_17_data_63058 lbl_17_data_63058 __attribute__((aligned(4))) = {
+Data_lbl_17_data_63058 lbl_17_data_63058 = {
     0, 0x1A4, 0x26C, 0x2A8, 0x4EC, -1, -1, -1, -1, 0x32, 0x190, -1, 0x230, 0x276, 0x2E4, 0x366, 0x4CE
 };
-#pragma explicit_zero_data reset
 
-char lbl_17_data_6309C[9] __attribute__((aligned(4))) = "INT_WAIT";
+char lbl_17_data_6309C[9] = "INT_WAIT";
 
-char lbl_17_data_630A8[8] __attribute__((aligned(4))) = "WIN_2ND";
+char lbl_17_data_630A8[8] = "WIN_2ND";
 
-char lbl_17_data_630B0[8] __attribute__((aligned(4))) = "WIN_3RD";
+char lbl_17_data_630B0[8] = "WIN_3RD";
 
-char lbl_17_data_630B8[8] __attribute__((aligned(4))) = "WIN_4TH";
+char lbl_17_data_630B8[8] = "WIN_4TH";
 
 extern char lbl_17_data_6309C[];
 extern char lbl_17_data_630A8[];
 extern char lbl_17_data_630B0[];
 extern char lbl_17_data_630B8[];
-#pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_4_data_630C0 lbl_4_data_630C0 __attribute__((aligned(4))) = {
+Data_lbl_4_data_630C0 lbl_4_data_630C0 = {
     (u8 *)&lbl_17_data_6309C,
     (u8 *)&lbl_17_data_630A8,
     (u8 *)&lbl_17_data_630B0,
     (u8 *)&lbl_17_data_630B8
 };
-#pragma explicit_zero_data reset
 
 extern char lbl_17_data_630D0[7];
 extern char lbl_17_data_630D8[7];
@@ -93321,37 +91869,37 @@ extern char lbl_17_data_63138[7];
 extern char lbl_17_data_63140[7];
 extern char lbl_17_data_63148[7];
 
-char lbl_17_data_630D0[7] __attribute__((aligned(4))) = "INT_01";
+char lbl_17_data_630D0[7] = "INT_01";
 
-char lbl_17_data_630D8[7] __attribute__((aligned(4))) = "INT_02";
+char lbl_17_data_630D8[7] = "INT_02";
 
-char lbl_17_data_630E0[7] __attribute__((aligned(4))) = "INT_03";
+char lbl_17_data_630E0[7] = "INT_03";
 
-char lbl_17_data_630E8[7] __attribute__((aligned(4))) = "INT_04";
+char lbl_17_data_630E8[7] = "INT_04";
 
-char lbl_17_data_630F0[7] __attribute__((aligned(4))) = "INT_05";
+char lbl_17_data_630F0[7] = "INT_05";
 
-char lbl_17_data_630F8[7] __attribute__((aligned(4))) = "INT_06";
+char lbl_17_data_630F8[7] = "INT_06";
 
-char lbl_17_data_63100[7] __attribute__((aligned(4))) = "INT_07";
+char lbl_17_data_63100[7] = "INT_07";
 
-char lbl_17_data_63108[7] __attribute__((aligned(4))) = "INT_08";
+char lbl_17_data_63108[7] = "INT_08";
 
-char lbl_17_data_63110[7] __attribute__((aligned(4))) = "INT_09";
+char lbl_17_data_63110[7] = "INT_09";
 
-char lbl_17_data_63118[7] __attribute__((aligned(4))) = "INT_10";
+char lbl_17_data_63118[7] = "INT_10";
 
-char lbl_17_data_63120[7] __attribute__((aligned(4))) = "INT_11";
+char lbl_17_data_63120[7] = "INT_11";
 
-char lbl_17_data_63128[7] __attribute__((aligned(4))) = "INT_12";
+char lbl_17_data_63128[7] = "INT_12";
 
-char lbl_17_data_63130[7] __attribute__((aligned(4))) = "INT_13";
+char lbl_17_data_63130[7] = "INT_13";
 
-char lbl_17_data_63138[7] __attribute__((aligned(4))) = "INT_14";
+char lbl_17_data_63138[7] = "INT_14";
 
-char lbl_17_data_63140[7] __attribute__((aligned(4))) = "INT_15";
+char lbl_17_data_63140[7] = "INT_15";
 
-char lbl_17_data_63148[7] __attribute__((aligned(4))) = "INT_16";
+char lbl_17_data_63148[7] = "INT_16";
 
 extern char lbl_17_data_630D0[];
 extern char lbl_17_data_630D8[];
@@ -93369,8 +91917,7 @@ extern char lbl_17_data_63130[];
 extern char lbl_17_data_63138[];
 extern char lbl_17_data_63140[];
 extern char lbl_17_data_63148[];
-#pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_4_data_63150 lbl_4_data_63150 __attribute__((aligned(4))) = {
+Data_lbl_4_data_63150 lbl_4_data_63150 = {
     (u8 *)&lbl_17_data_630D0,
     (u8 *)&lbl_17_data_630D8,
     (u8 *)&lbl_17_data_630E0,
@@ -93388,14 +91935,11 @@ __declspec(section ".data") Data_lbl_4_data_63150 lbl_4_data_63150 __attribute__
     (u8 *)&lbl_17_data_63140,
     (u8 *)&lbl_17_data_63148
 };
-#pragma explicit_zero_data reset
 
 #if VERSION == VERSION_JPN
-#pragma explicit_zero_data on
-__declspec(section ".data") u8 lbl_17_data_62A48[492] __attribute__((aligned(4))) = { 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x3EU, 0x61U, 0x47U, 0xAEU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x75U, 0xC2U, 0x8FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3CU, 0xF5U, 0xC2U, 0x8FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x8FU, 0x5CU, 0x29U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x8FU, 0x5CU, 0x29U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x3DU, 0xA3U, 0xD7U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xF5U, 0xC2U, 0x8FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U };
-__declspec(section ".data") s16 lbl_17_data_62C34[42] __attribute__((aligned(4))) = { 1, 1, 1, 1, 1, 4, 1, 2, 1, 1, 1, 1, 3, 1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 4, 1, 1, 1, 1, 3, 3, 2, 1, 0, 2, 0, 1, 1, 1, 1, 2, 0 };
-__declspec(section ".data") s16 lbl_17_data_62C88[42] __attribute__((aligned(4))) = { -10, -35, -20, -20, -20, -40, -60, -20, -55, -30, -20, -45, -20, -20, -20, -40, -20, -20, -30, -20, -20, -20, -20, -20, -20, -20, -20, -20, -20, -20, -40, -20, -20, -20, -30, -20, -20, -50, -20, -30, -20, 0 };
-#pragma explicit_zero_data reset
+u8 lbl_17_data_62A48[492] = { 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x3EU, 0x61U, 0x47U, 0xAEU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x75U, 0xC2U, 0x8FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3CU, 0xF5U, 0xC2U, 0x8FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x8FU, 0x5CU, 0x29U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x8FU, 0x5CU, 0x29U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x3DU, 0xA3U, 0xD7U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x3DU, 0xCCU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0x4CU, 0xCCU, 0xCDU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3DU, 0xF5U, 0xC2U, 0x8FU, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x19U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U };
+s16 lbl_17_data_62C34[42] = { 1, 1, 1, 1, 1, 4, 1, 2, 1, 1, 1, 1, 3, 1, 2, 1, 1, 1, 2, 2, 1, 1, 1, 1, 4, 1, 1, 1, 1, 3, 3, 2, 1, 0, 2, 0, 1, 1, 1, 1, 2, 0 };
+s16 lbl_17_data_62C88[42] = { -10, -35, -20, -20, -20, -40, -60, -20, -55, -30, -20, -45, -20, -20, -20, -40, -20, -20, -30, -20, -20, -20, -20, -20, -20, -20, -20, -20, -20, -20, -40, -20, -20, -20, -30, -20, -20, -50, -20, -30, -20, 0 };
 /* the three headline groups of the news ticker */
 char lbl_17_data_J5F5C4[] = "\201EMUTE CITY\221S\210\346\202\305\201uF-ZERO\203J\201[\203j\203o\203\213\201v\202\252\212J\215\303\222\206\201B";
 char lbl_17_data_J5F5F4[] = "\201EBIG BLUE\222\262\215\270\222c\201A\213L\216\322\211\357\214\251\202\311\202\304\212C\222\352\222T\215\270\202\360\222f\224O\202\267\202\351\202\306\220\351\214\276\201B";
@@ -93437,8 +91981,7 @@ char *lbl_17_data_5F99C[5] = {
 };
 #endif
 
-#pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_17_data_63190 lbl_17_data_63190 __attribute__((aligned(4))) = {
+Data_lbl_17_data_63190 lbl_17_data_63190 = {
     (u8 *)&lbl_17_data_1A4,
     (u8 *)&lbl_17_data_2F4,
     (u8 *)&lbl_17_data_540,
@@ -94096,33 +92639,28 @@ __declspec(section ".data") Data_lbl_17_data_63190 lbl_17_data_63190 __attribute
     (u8 *)&lbl_17_data_5E8A8,
     (u8 *)&lbl_17_data_5EAF4
 };
-#pragma explicit_zero_data reset
 
 extern Data_lbl_17_data_63BD0 lbl_17_data_63BD0;
 
-#pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_17_data_63BD0 lbl_17_data_63BD0 __attribute__((aligned(4))) = {
+Data_lbl_17_data_63BD0 lbl_17_data_63BD0 = {
     {0x00U, 0x00U, 0x01U, 0xA4U, 0x3CU, 0x23U, 0xD7U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x44U, 0x42U, 0x43U, 0x96U, 0x42U, 0xB4U, 0x8AU, 0xC1U, 0xC2U, 0x57U, 0x0BU, 0x44U, 0x44U, 0x6AU, 0x4FU, 0x3BU, 0x43U, 0x9BU, 0x30U, 0xA4U, 0xC0U, 0x6DU, 0x0EU, 0x56U, 0x42U, 0x5CU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x44U, 0x1CU, 0x19U, 0xAAU, 0xC2U, 0x9AU, 0x96U, 0x04U, 0x43U, 0x82U, 0x4EU, 0x14U, 0x44U, 0x3EU, 0xB9U, 0x58U, 0x41U, 0xEFU, 0xB6U, 0x46U, 0x43U, 0xECU, 0x61U, 0xCBU, 0x42U, 0x5CU, 0x00U, 0x00U, 0x08U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0xC8U, 0x3BU, 0xC4U, 0x9BU, 0xA6U, 0x00U, 0x00U, 0x00U, 0x00U, 0xBFU, 0xB2U, 0xD0U, 0xE5U, 0x3FU, 0x8BU, 0x22U, 0xD1U, 0xC0U, 0x3EU, 0x76U, 0xC9U, 0xBEU, 0x69U, 0x78U, 0xD5U, 0x3FU, 0x03U, 0x12U, 0x6FU, 0x3BU, 0x44U, 0x9BU, 0xA6U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3EU, 0x6CU, 0x8BU, 0x44U, 0x3FU, 0x29U, 0xFBU, 0xE7U, 0xC0U, 0x50U, 0x20U, 0xC5U, 0xBEU, 0xEFU, 0x9DU, 0xB2U, 0x3FU, 0x03U, 0x12U, 0x6FU, 0xBCU, 0xD4U, 0xFDU, 0xF4U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x02U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0xC8U, 0x3BU, 0x83U, 0x12U, 0x6FU},
     {0x0U, {-0.575999975f, 0.716000021f, -1.34300005f}, {-0.513000011f, 0.72299999f, 1.09899998f}, 23.0f, 0x0, {0, 0}},
     {0x00U, 0x00U, 0x00U, 0x00U, 0xBFU, 0x13U, 0x74U, 0xBCU, 0x3FU, 0x37U, 0x4BU, 0xC7U, 0xBFU, 0xABU, 0xE7U, 0x6DU, 0xBFU, 0x03U, 0x53U, 0xF8U, 0x3FU, 0x39U, 0x16U, 0x87U, 0x3FU, 0x8CU, 0xACU, 0x08U, 0x41U, 0xB8U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0xFFU, 0xFFU, 0xFFU, 0xFFU, 0x3BU, 0x83U, 0x12U, 0x6FU, 0x00U, 0x00U, 0x00U, 0x00U, 0xBFU, 0x13U, 0x74U, 0xBCU, 0x3FU, 0x37U, 0x4BU, 0xC7U, 0xBFU, 0xABU, 0xE7U, 0x6DU, 0xBFU, 0x03U, 0x53U, 0xF8U, 0x3FU, 0x39U, 0x16U, 0x87U, 0x3FU, 0x8CU, 0xACU, 0x08U, 0x41U, 0xB8U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0xBFU, 0x13U, 0x74U, 0xBCU, 0x3FU, 0x37U, 0x4BU, 0xC7U, 0xBFU, 0xABU, 0xE7U, 0x6DU, 0xBFU, 0x03U, 0x53U, 0xF8U, 0x3FU, 0x39U, 0x16U, 0x87U, 0x3FU, 0x8CU, 0xACU, 0x08U, 0x41U, 0xB8U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U}
 };
-#pragma explicit_zero_data reset
 
 extern Data_lbl_17_data_63D20 lbl_17_data_63D20;
 extern char lbl_17_data_63E1C[5];
 extern char lbl_17_data_63E24[10];
 
-#pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_17_data_63D20 lbl_17_data_63D20 __attribute__((aligned(4))) = {
+Data_lbl_17_data_63D20 lbl_17_data_63D20 = {
     {0x00U, 0x00U, 0x00U, 0xE5U, 0x3CU, 0x23U, 0xD7U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0xBFU, 0x5BU, 0x64U, 0x5AU, 0x3EU, 0xF1U, 0xA9U, 0xFCU, 0xC0U, 0x08U, 0xA3U, 0xD7U, 0xBEU, 0xC9U, 0x37U, 0x4CU, 0x3EU, 0x32U, 0x2DU, 0x0EU, 0xBDU, 0x2CU, 0x08U, 0x31U, 0x42U, 0x5CU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x3FU, 0xABU, 0xC6U, 0xA8U, 0x3FU, 0xD1U, 0xEBU, 0x85U, 0xC0U, 0x1CU, 0xEDU, 0x91U, 0xBEU, 0xB9U, 0x58U, 0x10U, 0x3EU, 0xD1U, 0xEBU, 0x85U, 0x3DU, 0xF3U, 0xB6U, 0x46U, 0x42U, 0x28U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0xC2U, 0x3CU, 0x23U, 0xD7U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x40U, 0x33U, 0x85U, 0x1FU, 0x40U, 0x4FU, 0x3BU, 0x64U, 0xC1U, 0xA8U, 0x85U, 0x1FU, 0x80U, 0x00U, 0x00U, 0x00U, 0x3FU, 0x59U, 0x99U, 0x9AU, 0x00U, 0x00U, 0x00U, 0x00U, 0x41U, 0xF0U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U},
     {0x0U, {14.1420002f, 18.3740005f, -10.7379999f}, {-55.2400017f, 184.384995f, 69.0660019f}, 51.0f, 0x800, {0, 0}},
     {0x00U, 0x03U, 0x00U, 0x00U, 0xFFU, 0xFFU, 0xFFU, 0xFFU, 0x3CU, 0x23U, 0xD7U, 0x0AU, 0x00U, 0x00U, 0x00U, 0x00U, 0xBFU, 0xD9U, 0x99U, 0x9AU, 0x40U, 0x99U, 0x16U, 0x87U, 0xC0U, 0x34U, 0xEDU, 0x91U, 0xC0U, 0x41U, 0xCAU, 0xC1U, 0x40U, 0xE0U, 0x93U, 0x75U, 0xBFU, 0xF6U, 0x66U, 0x66U, 0x42U, 0x1CU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0xBFU, 0xD9U, 0x99U, 0x9AU, 0x40U, 0x99U, 0x16U, 0x87U, 0xC0U, 0x34U, 0xEDU, 0x91U, 0xC0U, 0x41U, 0xCAU, 0xC1U, 0x40U, 0xE0U, 0x93U, 0x75U, 0xBFU, 0xF6U, 0x66U, 0x66U, 0x42U, 0x1CU, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x03U, 0x00U, 0x00U}
 };
-#pragma explicit_zero_data reset
 
-char lbl_17_data_63E1C[5] __attribute__((aligned(4))) = "menu";
+char lbl_17_data_63E1C[5] = "menu";
 
-char lbl_17_data_63E24[10] __attribute__((aligned(4))) = "interview";
+char lbl_17_data_63E24[10] = "interview";
 
 
 extern char lbl_17_data_63E1C[];
@@ -94133,8 +92671,7 @@ extern void fn_17_2B9C(void);
 extern void fn_17_2D24(void);
 extern void fn_17_C9C(void);
 extern void fn_17_DB4(void);
-#pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_17_data_63E30 lbl_17_data_63E30 __attribute__((aligned(4))) = {
+Data_lbl_17_data_63E30 lbl_17_data_63E30 = {
     (u8 *)&lbl_17_data_63E1C,
     fn_17_C9C,
     fn_17_DB4,
@@ -94144,10 +92681,7 @@ __declspec(section ".data") Data_lbl_17_data_63E30 lbl_17_data_63E30 __attribute
     fn_17_2B9C,
     fn_17_2D24
 };
-#pragma explicit_zero_data reset
 
-#pragma explicit_zero_data on
-#pragma explicit_zero_data reset
 
 
 /* interview.c .bss 0x000..0x370 in retail order */
@@ -96677,7 +95211,7 @@ void fn_17_48D0(void) {
     fn_1_7ACDC(0x31);
 }
 /* Unknown retail object: .data 0x640F4, a word 0x10 between the fn_17_48D0 and fn_17_49DC string literals; no reader found. */
-__declspec(section ".data") u32 lbl_17_data_640F4 = 0x10;
+u32 lbl_17_data_640F4 = 0x10;
 
 // fn_17_49B8: empty in retail (single blr).
 void fn_17_49B8(void) {
@@ -97499,9 +96033,7 @@ void fn_17_5C24(void) {
         obj->value++;
     }
 }
-#pragma explicit_zero_data on
-__declspec(section ".data") u32 lbl_17_data_64378 __attribute__((aligned(4))) = 0xC7382A7EU;
-#pragma explicit_zero_data reset
+u32 lbl_17_data_64378 = 0xC7382A7EU;
 
 
 typedef struct fn_17_5FA8_InterviewState {
@@ -98103,8 +96635,6 @@ void fn_17_6C30(Obj_17_bss_60 *entry) {
     lbl_1_bss_6EAB4 &= ~0x2c;
     ADXT_SetOutVol((void *)(((AdxPlayer *)lbl_1_bss_6EAD0)->handle), -0x14);
 }
-#pragma explicit_zero_data on
-#pragma explicit_zero_data reset
 
 // Builds event model names and starts the corresponding animation.
 
