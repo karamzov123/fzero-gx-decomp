@@ -1262,12 +1262,12 @@
       ],
       "functions": [
         "__ARQServiceQueueLo",
-        "fn_80020460",
+        "__ARQCallbackHack",
         "__ARQInterruptServiceRoutine",
         "ARQInit",
         "ARQPostRequest",
-        "fn_800206FC",
-        "fn_8002071C"
+        "ARQSetChunkSize",
+        "ARQGetChunkSize"
       ],
       "how": {
         "data-evidence": 7

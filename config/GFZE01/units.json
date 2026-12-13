@@ -2461,12 +2461,12 @@
     "source": "dol/ar/arq.c",
     "symbols": [
       "__ARQServiceQueueLo",
-      "fn_80020460",
+      "__ARQCallbackHack",
       "__ARQInterruptServiceRoutine",
       "ARQInit",
       "ARQPostRequest",
-      "fn_800206FC",
-      "fn_8002071C"
+      "ARQSetChunkSize",
+      "ARQGetChunkSize"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",

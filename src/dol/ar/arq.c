@@ -64,8 +64,8 @@ void __ARQServiceQueueLo(void) {
     }
 }
 
-// fn_80020460: empty in retail (single blr).
-void fn_80020460(void) {
+// __ARQCallbackHack: empty in retail (single blr).
+void __ARQCallbackHack(void) {
 }
 
 void ARStartDMA(u32 type, u32 mainmem_addr, u32 aram_addr, u32 length);
@@ -130,7 +130,7 @@ void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, u32 
     if (callback) {
         request->callback = callback;
     } else {
-        request->callback = (ARQCallback)&fn_80020460;
+        request->callback = (ARQCallback)&__ARQCallbackHack;
     }
     enabled = OSDisableInterrupts();
     switch (priority) {
@@ -160,7 +160,7 @@ void ARQPostRequest(ARQRequest *request, u32 owner, u32 type, u32 priority, u32 
     OSRestoreInterrupts(enabled);
 }
 
-void fn_800206FC(u32 size) {
+void ARQSetChunkSize(u32 size) {
     if ((size & 0x1F) != 0) {
         lbl_801A6A20 = size + (32 - (size & 0x1F));
         return;
@@ -168,6 +168,6 @@ void fn_800206FC(u32 size) {
     lbl_801A6A20 = size;
 }
 
-u32 fn_8002071C(void) {
+u32 ARQGetChunkSize(void) {
     return lbl_801A6A20;
 }

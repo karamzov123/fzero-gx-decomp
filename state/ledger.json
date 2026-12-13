@@ -15778,7 +15778,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020460",
+   "symbol": "__ARQCallbackHack",
    "module": "main",
    "unit": "dol/ar/arq.c",
    "addr": 2147615840,
@@ -15846,7 +15846,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800206FC",
+   "symbol": "ARQSetChunkSize",
    "module": "main",
    "unit": "dol/ar/arq.c",
    "addr": 2147616508,
@@ -15863,7 +15863,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002071C",
+   "symbol": "ARQGetChunkSize",
    "module": "main",
    "unit": "dol/ar/arq.c",
    "addr": 2147616540,
@@ -125776,7 +125776,7 @@
   },
   {
    "id": 32,
-   "symbol": "fn_80020460",
+   "symbol": "__ARQCallbackHack",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -223195,7 +223195,7 @@
   },
   {
    "id": 4671,
-   "symbol": "fn_8002071C",
+   "symbol": "ARQGetChunkSize",
    "agent": "dol1-codex-7",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -256018,7 +256018,7 @@
   },
   {
    "id": 6234,
-   "symbol": "fn_800206FC",
+   "symbol": "ARQSetChunkSize",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",

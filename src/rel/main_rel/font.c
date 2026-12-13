@@ -311,8 +311,8 @@ extern u32 fn_80006D1C(MsgData *, void *, u32, u32);
 extern u32 fn_80006DE8(MsgData *);
 extern void *fn_80008BA8(void *, const void *, u32);
 extern void fn_80008BEC(void *dst, int value, u32 size);
-extern u32 fn_800206FC(u32);
-extern u32 fn_8002071C(void);
+extern u32 ARQSetChunkSize(u32);
+extern u32 ARQGetChunkSize(void);
 extern void fn_8003462C(u32, u32, u32);
 extern void fn_800371F8(u32, FontColor);
 extern void fn_80073778(void *, s32);
@@ -2449,12 +2449,12 @@ void fn_1_4B8DC(void)
     p = (void *)OSAllocFromArenaHi(size, 0x20);
     fn_80006D1C(&msg, p, size, 0);
     flag = 1;
-    q = fn_8002071C();
+    q = ARQGetChunkSize();
 
     while (ARGetDMAStatus() != 0) {
     }
 
-    fn_800206FC(size);
+    ARQSetChunkSize(size);
     lbl_1_bss_4BA58 = 1;
     DCFlushRange(p, size);
     ARQPostRequest((ARQRequest *)&lbl_1_bss_4BA60[0], 1, 0, 1, p, 0xF96000,
@@ -2463,7 +2463,7 @@ void fn_1_4B8DC(void)
     while (flag == 1 && lbl_1_bss_4BA58 != 0) {
     }
 
-    fn_800206FC(q);
+    ARQSetChunkSize(q);
     OSSetArenaHi(arenaHi);
 }
 
@@ -2481,8 +2481,8 @@ void fn_1_4BA24(u8 arg0, s32 arg1, void *arg2)
     len = lbl_1_data_1AEA8[arg0 & 0xFF].tex_size;
     dest = lbl_1_bss_4BA80[arg0 & 0xFF] + 0xF96000 + len * arg1;
 
-    saved = fn_8002071C();
-    fn_800206FC(0x20);
+    saved = ARQGetChunkSize();
+    ARQSetChunkSize(0x20);
 
     lbl_1_bss_4BA5C = 1;
 
@@ -2496,7 +2496,7 @@ void fn_1_4BA24(u8 arg0, s32 arg1, void *arg2)
     while (lbl_1_bss_4BA5C != 0) {
     }
 
-    fn_800206FC(saved);
+    ARQSetChunkSize(saved);
 }
 
 /* one 0x38-byte record of the lbl_1_data_1AEA8 font table */

@@ -1027,8 +1027,8 @@ extern void fn_1_B9DE8(Obj_1_bss_7ECB4 *obj);
 extern s32 fn_1_B7C5C(void);
 extern void fn_1_C1394(void);
 void fn_1_F1950(void);
-extern u32 fn_8002071C(void);
-extern void fn_800206FC(u32);
+extern u32 ARQGetChunkSize(void);
+extern void ARQSetChunkSize(u32);
 extern u32 ARGetDMAStatus(void);
 extern void lbl_8006D7DC(void *a);
 extern f64 fn_80088598(f64, f64);
@@ -6395,8 +6395,8 @@ void fn_1_F1960(u32 aramAddr, void *buf, u32 len) {
     // The completion flag is updated asynchronously by the callback.
     volatile u32 *flag;
 
-    result = fn_8002071C();
-    fn_800206FC(len);
+    result = ARQGetChunkSize();
+    ARQSetChunkSize(len);
     lbl_1_bss_7ECFC = 0;
     while (ARGetDMAStatus() != 0) {
     }
@@ -6405,7 +6405,7 @@ void fn_1_F1960(u32 aramAddr, void *buf, u32 len) {
     flag = &lbl_1_bss_7ECFC;
     while ((s32)*flag == 0) {
     }
-    fn_800206FC(result);
+    ARQSetChunkSize(result);
 }
 
 #undef FZGX_TYPEDEF_GhostVec4
@@ -6425,8 +6425,8 @@ static inline void fn_1_F1A24_read(void *buf, u32 addr, u32 len) {
     s8 work[0x18];
     u32 old;
 
-    old = fn_8002071C();
-    fn_800206FC(len);
+    old = ARQGetChunkSize();
+    ARQSetChunkSize(len);
     lbl_1_bss_7ECFC = 0;
     while (ARGetDMAStatus() != 0) {
     }
@@ -6435,7 +6435,7 @@ static inline void fn_1_F1A24_read(void *buf, u32 addr, u32 len) {
     // The completion flag is set asynchronously by fn_1_F1950.
     while (*(volatile s32 *)&lbl_1_bss_7ECFC == 0) {
     }
-    fn_800206FC(old);
+    ARQSetChunkSize(old);
 }
 
 void fn_1_F1A24(void) {
