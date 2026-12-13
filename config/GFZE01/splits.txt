@@ -161,7 +161,7 @@ dol/adx/ax_rna.c:
 	.data       start:0x80132558 end:0x801325D8 align:8
 	.bss        start:0x80190C78 end:0x80192BD0 align:4
 
-dol/fn_80046718.c:
+dol/adx/adx_crs.c:
 	.text       start:0x80046718 end:0x80046768 align:4
 	.bss        start:0x8017B020 end:0x8017B028 align:4
 

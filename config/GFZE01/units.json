@@ -3986,7 +3986,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80046718.c",
+    "source": "dol/adx/adx_crs.c",
     "symbols": [
       "fn_80046718",
       "fn_80046738",
