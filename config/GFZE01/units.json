@@ -586,7 +586,7 @@
       "fn_17_9314"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
@@ -598,6 +598,12 @@
         ".rodata": "0x328",
         ".data": "0x66958",
         ".bss": "0x370"
+      },
+      "GFZJ01": {
+        ".text": "0x891C",
+        ".rodata": "0x30C",
+        ".data": "0x61728",
+        ".bss": "0x36C"
       }
     }
   },
