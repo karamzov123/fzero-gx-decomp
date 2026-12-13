@@ -657,7 +657,7 @@
   },
   {
     "module": "main",
-    "source": "dol/CARDCheck.c",
+    "source": "dol/card/CARDCheck.c",
     "symbols": [
       "__CARDCheckSum",
       "VerifyID",

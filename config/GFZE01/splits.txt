@@ -695,7 +695,7 @@ dol/card/CARDStat.c:
 dol/card/CARDRename.c:
 	.text       start:0x8003013C end:0x80030380 align:4
 
-dol/CARDCheck.c:
+dol/card/CARDCheck.c:
 	.text       start:0x8002C720 end:0x8002D6B0 align:4
 
 dol/card/CARDMount.c:
