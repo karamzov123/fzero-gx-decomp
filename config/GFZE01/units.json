@@ -15608,7 +15608,7 @@
       "fn_4_A82C"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
@@ -15619,6 +15619,12 @@
         ".text": "fn_4_AB30",
         ".rodata": "lbl_4_rodata_410",
         ".data": "lbl_4_data_2F00"
+      },
+      "GFZP01": {
+        ".text": "fn_4_AB30",
+        ".rodata": "lbl_4_rodata_410",
+        ".data": "lbl_4_data_2F00",
+        ".bss": "lbl_4_bss_5628"
       }
     }
   },

@@ -949,6 +949,13 @@ void fn_4_9C14(void);
 void fn_4_A734(void);
 void fn_4_A78C(u8 *arg0);
 u8 *fn_4_A82C(u8 *s);
+#if VERSION == VERSION_PAL
+void option_language_init(void);
+void option_language_main(void);
+void option_language_exit(void);
+void rgn_fn_1_A08(s32 language);
+extern u32 lbl_1_bss_84420;
+#endif
 
 /* name_entry.c (the next translation unit of the module) */
 void fn_4_AB30(void);
@@ -1031,7 +1038,18 @@ u32 lbl_4_bss_561C;
 u8 lbl_4_bss_5620;
 u8 lbl_4_bss_5621;
 u8 lbl_4_bss_5622;
+#if VERSION == VERSION_PAL
+u8 *option_wide_upper;
+u8 *option_wide_lower;
+u8 *option_narrow_upper;
+u8 *option_narrow_lower;
+u8 option_language_before;
+u8 option_language_confirm;
+u8 option_language_confirm_index;
+u8 option_language_index;
+#else
 u32 lbl_4_bss_5624;
+#endif
 
 /* option .data 0x0-0x2974: the message tables (English, four empty languages,
    Japanese), the scene table and the strings and statics of the functions
@@ -1381,6 +1399,12 @@ char *lbl_4_data_DA0[6] = {
 #endif
 };
 
+#if VERSION == VERSION_PAL
+char *option_language_title[6] = {
+    "Please select the language", "W\344hle eine Sprache aus!", "Veuillez s\351lectionner votre langue.", "Selecciona el idioma.", "Seleziona la lingua", "\214\276\214\352\202\360\225\317\215X\202\265\202\334\202\267\201B",
+};
+#endif
+
 char *lbl_4_data_E30[6] = {
 #if VERSION == VERSION_PAL
     "Game Data Controls\n Insert a Memory Card into Slot A.", "Spielstand-Daten-Verwaltung. Bitte stecke eine\nMemory Card (Speicherkarte) in Steckplatz A.", "Contr\364le des donn\351es de jeu. Ins\351rez une\nMemory Card (carte m\351moire) dans le Slot A.", "Controles de datos del juego.\nInserta una Memory Card (tarjeta\nde memoria) en la Ranura A.", "Gestione dati di gioco della\nMemory Card (Scheda Memoria) nello Slot A.", "\203Q\201[\203\200\203f\201[\203^\202\314\221\200\215\354\n\203\201\203\202\203\212\201[\203J\201[\203h\202\360\203X\203\215\203b\203g\202`\202\311\223\374\202\352\202\304\202\255\202\276\202\263\202\242\201B",
@@ -1467,10 +1491,20 @@ s16 lbl_4_data_120E = -1;
 
 char lbl_4_data_1210[3] = "%s";
 
+#if VERSION == VERSION_PAL
+u8 option_list_last = 0xFFU;
+
+s16 option_list_last_scene = -1;
+#endif
+
 u8 lbl_4_data_1213 = 0xFFU;
 
 s16 lbl_4_data_1214 = -1;
 
+
+/* Button guide flags of fn_1_13ABA8. PAL uses another guide entry for the A Button. */
+#define OPTION_GUIDE_A VERSION_SELECT(0x28000000, 0x24000000, 0x28000000)
+#define OPTION_GUIDE_AB VERSION_SELECT(0x48000000, 0x44000000, 0x48000000)
 
 /* Print with a half-scale drop shadow, except in Japanese. The Japanese version has no other language. */
 #if VERSION == VERSION_JPN
@@ -1552,7 +1586,7 @@ static void option_draw_mark(f32 x, f32 y, f32 z, f32 w) {
     fn_1_4F734(&packet);
 }
 
-static void option_draw_menu(OptionMenuItem *rows, u32 count, u8 *index) {
+static void option_draw_menu(OptionMenuItem *rows, u32 count, u8 *index, s32 y) {
     OptionMenuItem *entry;
     u32 row;
     u32 cursor;
@@ -1568,7 +1602,7 @@ static void option_draw_menu(OptionMenuItem *rows, u32 count, u8 *index) {
     fn_1_49748(5.0f);
     width = 0.0f;
     for (i = 0, row = 0, entry = rows; i < count; i++, row += 2, entry++) {
-        fn_1_496FC(320.0f, (row - (count - 1)) * 24 + 240);
+        fn_1_496FC(320.0f, (row - (count - 1)) * 24 + y);
         OPTION_FONT_SHADOW();
         fn_1_4AE0C(lbl_4_data_1210, OPTION_ROW_TEXT(entry->name));
         w = fn_1_4B040(OPTION_ROW_TEXT(entry->name));
@@ -1581,10 +1615,58 @@ static void option_draw_menu(OptionMenuItem *rows, u32 count, u8 *index) {
         lbl_4_data_120C = cursor;
         lbl_4_data_120E = lbl_1_bss_962;
     }
-    option_draw_cursor(320.0f, (cursor * 2 - (count - 1)) * 24 + 240, 0.15f, width, 0.0f, 1.0f);
+    option_draw_cursor(320.0f, (cursor * 2 - (count - 1)) * 24 + y, 0.15f, width, 0.0f, 1.0f);
     height = (count * 2 - 1) * 24;
+#if VERSION == VERSION_PAL
+    fn_1_53BD8(0, 320.0f, y, 96.0 + width, 48.0 + height, 0.25f);
+#else
     fn_1_53BD8(0, 320.0f, 240.0f, 96.0 + width, 48.0 + height, 0.25f);
+#endif
 }
+
+#if VERSION == VERSION_PAL
+/* Draws a centred list of texts around y 240 + offset, with a blinking cursor while the list is active. */
+void option_list_disp(u32 index, u32 count, s32 offset, char **texts, s32 dim) {
+    u32 row;
+    u32 i;
+    f32 width;
+    f32 w;
+    f32 height;
+
+    fn_1_49410();
+    fn_1_495C8(9);
+    fn_1_49738(fn_1_5233C);
+    fn_1_49748(5.0f);
+    {
+        char **entry = texts;
+        s32 y = offset + 240;
+        height = (count - 1) * 48 + 24;
+        width = 0.0f;
+        for (i = 0, row = 0; i < count; i++) {
+            fn_1_496FC(320.0f, (row - (count - 1)) * 24 + y);
+            OPTION_FONT_SHADOW();
+            fn_1_4AE0C(lbl_4_data_1210, *entry);
+            w = fn_1_4B040(*entry);
+            if (w > width) {
+                width = w;
+            }
+            row += 2;
+            entry++;
+        }
+        if (option_list_last != index || option_list_last_scene != lbl_1_bss_962) {
+            lbl_4_bss_2 = 0;
+            option_list_last = index;
+            option_list_last_scene = lbl_1_bss_962;
+        }
+        if (dim) {
+            option_draw_cursor_dim(320.0f, (index * 2 - (count - 1)) * 24 + y, 0.15f, width, 0.0f, 1.0f);
+        } else {
+            option_draw_cursor(320.0f, (index * 2 - (count - 1)) * 24 + y, 0.15f, width, 0.0f, 1.0f);
+        }
+        fn_1_53BD8(0, 320.0f, y, 96.0 + width, 48.0 + height, 0.25f);
+    }
+}
+#endif
 
 static void fn_4_2D4(u32 arg0, char *arg1) {
     f32 width;
@@ -1627,8 +1709,8 @@ static void fn_4_2D4(u32 arg0, char *arg1) {
 }
 
 void _prolog(void) {
-    lbl_4_bss_4 = fn_1_45D0(lbl_801A6410, 0xE3C, (u32)"option.c", VERSION_SELECT(0x320, 0x320, 0x2E4));
-    lbl_4_bss_8 = fn_1_45D0(lbl_801A6410, 0xE3C, (u32)"option.c", VERSION_SELECT(0x321, 0x321, 0x2E5));
+    lbl_4_bss_4 = fn_1_45D0(lbl_801A6410, 0xE3C, (u32)"option.c", VERSION_SELECT(0x320, 0x3B9, 0x2E4));
+    lbl_4_bss_8 = fn_1_45D0(lbl_801A6410, 0xE3C, (u32)"option.c", VERSION_SELECT(0x321, 0x3BA, 0x2E5));
     fn_1_3CF0(lbl_4_bss_4, 0x40);
     fn_1_3CF0(lbl_4_bss_8, 0x40);
     fn_1_435C(lbl_4_bss_4);
@@ -1660,12 +1742,15 @@ void _prolog(void) {
     }
 }
 
-OptionScene lbl_4_data_1260[10] = {
+OptionScene lbl_4_data_1260[VERSION_SELECT(10, 11, 10)] = {
     {"SMD_OPTION_MENU", {fn_4_D10, fn_4_D7C, fn_4_EA0}},
     {"SMD_OPTION_SAVE_WAIT", {(void (*)(void))fn_4_9B20, (void (*)(void))fn_4_9C14, fn_4_A734}},
     {"SMD_OPTION_CTRL_MENU", {fn_4_7C38, fn_4_7CA4, fn_4_7D94}},
     {"SMD_OPTION_CARD_MENU", {fn_4_80EC, fn_4_8158, fn_4_8248}},
     {"SMD_OPTION_WIDE", {fn_4_869C, fn_4_8720, fn_4_898C}},
+#if VERSION == VERSION_PAL
+    {"SMD_OPTION_LANGUAGE", {option_language_init, option_language_main, option_language_exit}},
+#endif
     {"SMD_OPTION_CALIB", {fn_4_347C, fn_4_3568, fn_4_406C}},
     {"SMD_OPTION_RUMBLE", {fn_4_4784, fn_4_4834, fn_4_4B10}},
     {"SMD_OPTION_PCUST", {fn_4_6678, fn_4_6720, fn_4_78E0}},
@@ -1785,9 +1870,9 @@ void fn_4_A0C(void) {
     fn_1_49748(5.0f);
     OPTION_FONT_SHADOW();
     option_draw_title(110.0f, 1.0f, lbl_4_data_5F8[lbl_801A66B4]);
-    option_draw_menu(lbl_4_data_144C, 3, &lbl_1_bss_970.unk_4);
+    option_draw_menu(lbl_4_data_144C, VERSION_SELECT(3, 4, 3), &lbl_1_bss_970.unk_4, VERSION_SELECT(240, 270, 240));
     fn_1_1380F0(lbl_4_data_E8[lbl_801A66B4]);
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(OPTION_GUIDE_A);
 }
 
 void fn_4_D10(void) {
@@ -1811,7 +1896,7 @@ void fn_4_D7C(void) {
                 lbl_4_bss_10 = 0;
             }
         } else {
-            p->unk_4 = fn_4_0(p->unk_4, 0, 2, -1, 0);
+            p->unk_4 = fn_4_0(p->unk_4, 0, VERSION_SELECT(2, 3, 2), -1, 0);
             if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
                 fn_1_A2D84(0xA9010200);
                 q = (struct fn_4_D7C_lbl_1_bss_6EAB4 *)&lbl_1_bss_6EAB4;
@@ -2131,7 +2216,9 @@ void fn_4_1444(u16 depth, s32 left, GXColor border, GXColor fill, const char *te
     fn_1_495C8(1);
     fn_1_49738(fn_1_5233C);
     fn_1_49748(5.0f);
+#if VERSION != VERSION_PAL
     fn_1_4955C(0.8f, 0.8f);
+#endif
     OPTION_FONT_SHADOW();
     halfW = 0.5f * (20.0f + fn_1_4B068(text));
     height = 10.0f + fn_1_4B090(text);
@@ -2421,6 +2508,13 @@ fn_1_4A0D8(buf);
 } else {
 fn_1_495C8(8);
 OPTION_FONT_SHADOW();
+#if VERSION == VERSION_PAL
+if (lbl_801A66B4 != 0) {
+fn_1_4955C(0.6f, 0.8f);
+} else {
+fn_1_4955C(0.8f, 0.8f);
+}
+#endif
 fn_1_496FC(192.0f, x);
 fn_1_4A0D8(buf);
 fn_1_496FC(380.0f, x);
@@ -2709,6 +2803,9 @@ void fn_4_3128(void) {
     u32 flags;
     u8 count;
     char buf[512];
+#if VERSION == VERSION_PAL
+    f32 scale;
+#endif
 
     guide = lbl_4_data_1A4[lbl_801A66B4];
     flags = 0x20000000;
@@ -2719,7 +2816,7 @@ void fn_4_3128(void) {
     OPTION_FONT_SHADOW();
     switch (lbl_4_bss_5A) {
     case 0:
-        flags = 0x28000000;
+        flags = OPTION_GUIDE_A;
         guide = lbl_4_data_23C[lbl_801A66B4];
         option_draw_title(240.0f, 1.0f, lbl_4_data_6BC[lbl_801A66B4]);
         break;
@@ -2728,7 +2825,7 @@ void fn_4_3128(void) {
             flags = 0;
             guide = lbl_4_data_1A4[lbl_801A66B4];
         } else {
-            flags = 0x48000000;
+            flags = OPTION_GUIDE_AB;
             guide = lbl_4_data_E8[lbl_801A66B4];
             fn_4_2D4(lbl_4_bss_5C & 1, lbl_4_data_884[lbl_801A66B4]);
         }
@@ -2736,21 +2833,46 @@ void fn_4_3128(void) {
     case 2:
         switch (lbl_4_bss_12) {
         case 0:
-            flags = 0x48000000;
+#if VERSION == VERSION_PAL
+            switch (lbl_801A66B4) {
+            case 1:
+                scale = 0.55f;
+                break;
+            case 2:
+                scale = 0.65f;
+                break;
+            default:
+                scale = 0.62f;
+                break;
+            }
+            flags = OPTION_GUIDE_AB;
+            guide = lbl_4_data_2B4[lbl_801A66B4];
+            fn_1_53E40(0, 320.0f, 368.8f, 0.05f, 38.4f, scale, lbl_4_data_C00[lbl_801A66B4]);
+#else
+            flags = OPTION_GUIDE_AB;
             guide = lbl_4_data_2B4[lbl_801A66B4];
             fn_1_53E40(0, 320.0f, 368.8f, 0.05f, 38.4f, VERSION_SELECT(0.7f, 0.7f, 0.8f), lbl_4_data_C00[lbl_801A66B4]);
+#endif
             fn_4_18B8();
             break;
         case 1:
-            flags = 0x28000000;
+            flags = OPTION_GUIDE_A;
             guide = lbl_4_data_314[lbl_801A66B4];
+#if VERSION == VERSION_PAL
+            if (lbl_801A66B4 == 1) {
+                fn_1_53E40(0, 320.0f, 136.7f, 0.05f, 38.4f, 0.7f, lbl_4_data_D38[lbl_801A66B4]);
+            } else {
+                fn_1_53E40(0, 320.0f, 136.7f, 0.05f, 38.4f, 0.8f, lbl_4_data_D38[lbl_801A66B4]);
+            }
+#else
             fn_1_53E40(0, 320.0f, 136.7f, 0.05f, 38.4f, 0.8f, lbl_4_data_D38[lbl_801A66B4]);
+#endif
             fn_4_28FC();
             break;
         }
         break;
     case 3:
-        flags = 0x48000000;
+        flags = OPTION_GUIDE_AB;
         guide = lbl_4_data_E8[lbl_801A66B4];
         fn_4_2D4(lbl_4_bss_5C, lbl_4_data_8C0[lbl_801A66B4]);
         switch (lbl_4_bss_12) {
@@ -2774,7 +2896,7 @@ void fn_4_3128(void) {
         option_draw_title(240.0f, 0.8f, buf);
         break;
     case 5:
-        flags = 0x48000000;
+        flags = OPTION_GUIDE_AB;
         guide = lbl_4_data_E8[lbl_801A66B4];
         fn_4_2D4(lbl_4_bss_5C, lbl_4_data_364[lbl_801A66B4]);
         switch (lbl_4_bss_12) {
@@ -3061,6 +3183,9 @@ void fn_4_40C4(u32 arg0, char *arg1) {
 
         y = 280 + (i * 2 - 3) * 24;
         fn_1_496FC(320.0f, y);
+#if VERSION == VERSION_PAL
+        fn_1_4955C(0.8f, 0.8f);
+#endif
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(lbl_4_bss_BA, (32 - i) & 31, 31, 31)) {
             text = lbl_4_data_8E0[lbl_801A66B4];
@@ -3076,8 +3201,32 @@ void fn_4_40C4(u32 arg0, char *arg1) {
             sprintf(buf, lbl_4_data_14E8, lbl_4_data_20[lbl_801A66B4], i + 1, text);
             fn_1_4AE0C(lbl_4_data_1210, buf);
             fn_1_4954C(0.105000004f);
+#if VERSION == VERSION_PAL
+            switch (lbl_801A66B4) {
+            case 1:
+                fn_1_496FC(408.0f, y);
+                break;
+            case 0:
+                fn_1_496FC(397.0f, y);
+                break;
+            case 2:
+                fn_1_496FC(397.0f, y);
+                fn_1_4955C(0.6f, 0.8f);
+                break;
+            case 3:
+                fn_1_496FC(375.0f, y);
+                break;
+            case 4:
+                fn_1_496FC(390.0f, y);
+                break;
+            }
+#else
             fn_1_496FC(416.0f, y);
+#endif
             fn_1_4AE0C(lbl_4_data_1210, text);
+#if VERSION == VERSION_PAL
+            fn_1_4955C(0.8f, 0.8f);
+#endif
         } else {
             sprintf(buf, lbl_4_data_14F4, lbl_4_data_20[lbl_801A66B4], i + 1, text);
             fn_1_4AE0C(lbl_4_data_1210, buf);
@@ -3094,19 +3243,80 @@ void fn_4_40C4(u32 arg0, char *arg1) {
         lbl_4_data_14E4 = lbl_4_bss_BB;
     }
     if (lbl_4_bss_BB == 1) {
+#if VERSION == VERSION_PAL
+        s16 offset = 0;
+
+        if (lbl_801A66B4 == 2) {
+            option_draw_cursor_dim(335.0f, (arg0 * 2 - 3) * 24 + 280, 0.15f, max, 0.0f, 1.0f);
+        } else {
+            option_draw_cursor_dim(320.0f, (arg0 * 2 - 3) * 24 + 280, 0.15f, max, 0.0f, 1.0f);
+        }
+#else
         option_draw_cursor_dim(320.0f, (arg0 * 2 - 3) * 24 + 280, 0.15f, max, 0.0f, 1.0f);
+#endif
         /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
         if (PPC_RLWNM(lbl_4_bss_BA, (32 - arg0) & 31, 31, 31)) {
             scale = 2.0f;
         } else {
             scale = 3.0f;
         }
+#if VERSION == VERSION_PAL
+        /* The mark covers the translated word, whose place and width differ per language. */
+        switch (lbl_801A66B4) {
+        case 1:
+            scale = 2.0f;
+            offset = -21;
+            break;
+        case 4:
+            scale = 2.0f;
+            offset = -38;
+            break;
+        case 0:
+            if (PPC_RLWNM(lbl_4_bss_BA, (32 - arg0) & 31, 31, 31)) {
+                scale = 2.0f;
+            } else {
+                scale = 3.0f;
+            }
+            offset = -23;
+            break;
+        case 2:
+            if (PPC_RLWNM(lbl_4_bss_BA, (32 - arg0) & 31, 31, 31)) {
+                scale = 3.5f;
+            } else {
+                scale = 3.0f;
+            }
+            offset = -19;
+            break;
+        case 3:
+            scale = 2.0f;
+            offset = -55;
+            break;
+        }
+        option_draw_mark(320.0 + 24.0 * (5.5 - scale) + offset, (arg0 * 2 - 3) * 24 + 280, 0.1f, 24.0f * scale);
+#else
         option_draw_mark(320.0 + 24.0 * (5.5 - scale), (arg0 * 2 - 3) * 24 + 280, 0.1f, 24.0f * scale);
+#endif
     } else if (lbl_4_bss_BB == 0) {
+#if VERSION == VERSION_PAL
+        if (lbl_801A66B4 == 2) {
+            option_draw_cursor(335.0f, (arg0 * 2 - 3) * 24 + 280, 0.15f, max, 0.0f, 1.0f);
+        } else {
+            option_draw_cursor(320.0f, (arg0 * 2 - 3) * 24 + 280, 0.15f, max, 0.0f, 1.0f);
+        }
+#else
         option_draw_cursor(320.0f, (arg0 * 2 - 3) * 24 + 280, 0.15f, max, 0.0f, 1.0f);
+#endif
     }
     height = 168.0f;
+#if VERSION == VERSION_PAL
+    if (lbl_801A66B4 == 2) {
+        fn_1_53BD8(0, 335.0f, 280.0f, 96.0 + max, 48.0 + height, 0.25f);
+    } else {
+        fn_1_53BD8(0, 320.0f, 280.0f, 96.0 + max, 48.0 + height, 0.25f);
+    }
+#else
     fn_1_53BD8(0, 320.0f, 280.0f, 96.0 + max, 48.0 + height, 0.25f);
+#endif
 }
 
 void fn_4_467C(void) {
@@ -3119,7 +3329,7 @@ void fn_4_467C(void) {
     default:
         t0 = lbl_4_data_3E8[lbl_801A66B4];
         t1 = lbl_4_data_82C[lbl_801A66B4];
-        t2 = 0x28000000;
+        t2 = OPTION_GUIDE_A;
         break;
     case 1:
         t0 = lbl_4_data_468[lbl_801A66B4];
@@ -3131,7 +3341,7 @@ void fn_4_467C(void) {
         t1 = lbl_4_data_884[lbl_801A66B4];
         fn_4_2D4(lbl_4_bss_BC, t1);
         t1 = lbl_4_data_82C[lbl_801A66B4];
-        t2 = 0x48000000;
+        t2 = OPTION_GUIDE_AB;
         break;
     }
 
@@ -3290,6 +3500,55 @@ char *lbl_4_data_15E8[5][6] = {
 #endif
 
 #if VERSION != VERSION_JPN
+#if VERSION == VERSION_PAL
+OptionLabel lbl_4_data_16B4[9][5] = {
+    {{164, 160, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {112, 160, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {124, 160, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {126, 160, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {126, 160, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"}},
+    {{248, 180, "\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {196, 180, "\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {210, 180, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {266, 180, "\201\143"},
+     {252, 180, "\201\143"}},
+    {{332, 200, "\201\143"},
+     {224, 200, "\201\143\201\143\201\143\201\143"},
+     {294, 200, "\201\143"},
+     {210, 200, "\201\143\201\143\201\143\201\143\201\143"},
+     {224, 200, "\201\143\201\143\201\143"}},
+    {{214, 220, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {210, 220, "\201\143\201\143\201\143\201\143\201\143"},
+     {168, 220, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {154, 220, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {168, 220, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143"}},
+    {{214, 240, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {168, 240, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {126, 240, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {126, 240, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {126, 240, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"}},
+    {{198, 260, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {140, 260, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {126, 260, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {112, 260, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {168, 260, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143"}},
+    {{214, 280, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {154, 280, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {168, 280, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {168, 280, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {168, 280, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143"}},
+    {{214, 300, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {168, 300, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {182, 300, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {168, 300, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {168, 300, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143"}},
+    {{164, 320, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {98, 320, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {98, 320, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {98, 320, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"},
+     {98, 320, "\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143\201\143"}},
+};
+#else
 OptionLabel lbl_4_data_16B4[9] = {
     {164, 160, "\201c\201c\201c\201c\201c\201c\201c\201c\201c\201c\201c"},
     {248, 180, "\201c\201c\201c\201c\201c\201c"},
@@ -3301,6 +3560,7 @@ OptionLabel lbl_4_data_16B4[9] = {
     {214, 300, "\201c\201c\201c\201c\201c\201c\201c\201c"},
     {164, 320, "\201c\201c\201c\201c\201c\201c\201c\201c\201c\201c\201c"},
 };
+#endif
 #endif
 
 #if VERSION == VERSION_JPN
@@ -3859,7 +4119,7 @@ void fn_4_4DF8(void) {
 
     {
         GXColor bg = {0xFF, 0xFF, 0xFF, 0xA0};
-        fn_1_53BD8(&bg, 320.0f, 274.0f, VERSION_SELECT(573.0f, 573.0f, 489.0f), 271.0f, 0.15f);
+        fn_1_53BD8(&bg, 320.0f, 274.0f, VERSION_SELECT(573.0f, 610.0f, 489.0f), 271.0f, 0.15f);
     }
     kind = fn_1_3BB0(lbl_4_bss_118);
     fn_1_49410();
@@ -3870,6 +4130,15 @@ void fn_4_4DF8(void) {
 #if VERSION == VERSION_JPN
     sprintf(buf, "\203R\203\223\203g\203\215\201[\203\211\203|\201[\203g%d\201c%s", lbl_4_bss_118 + 1,
             lbl_4_data_15E8[kind]);
+#elif VERSION == VERSION_PAL
+    if (lbl_801A66B4 == 3) {
+        sprintf(buf, "%s %d", lbl_4_data_60[lbl_801A66B4], lbl_4_bss_118 + 1);
+    } else if (lbl_801A66B4 == 1) {
+        sprintf(buf, "%s%d : ", lbl_4_data_60[lbl_801A66B4], lbl_4_bss_118 + 1);
+    } else {
+        sprintf(buf, "%s%d\201F%s", lbl_4_data_60[lbl_801A66B4], lbl_4_bss_118 + 1,
+                OPTION_ROW_TEXT(lbl_4_data_15E8[kind]));
+    }
 #else
     sprintf(buf, lbl_4_data_14F4, lbl_4_data_60[lbl_801A66B4], lbl_4_bss_118 + 1,
             OPTION_ROW_TEXT(lbl_4_data_15E8[kind]));
@@ -3897,14 +4166,14 @@ void fn_4_4DF8(void) {
         } else {
             y = 10.0 + (160.0 + 20.0 * (0.5 + lbl_4_bss_11A));
         }
-        width = VERSION_SELECT(500.0f, 500.0f, 400.0f);
+        width = VERSION_SELECT(500.0f, 536.0f, 400.0f);
         if (lbl_4_bss_11B == 2) {
             option_draw_cursor(320.0f, y, 0.1f, width, 0.0f, 0.8333333f);
         } else {
             option_draw_cursor_dim(320.0f, y, 0.1f, width, 0.0f, 0.8333333f);
         }
     }
-    fn_1_496FC(VERSION_SELECT(62.0f, 62.0f, 100.0f), 160.0f);
+    fn_1_496FC(VERSION_SELECT(62.0f, 32.0f, 100.0f), 160.0f);
     OPTION_FONT_SHADOW();
     for (i = 0; i < 11; i++) {
         if (i < 9) {
@@ -3930,6 +4199,27 @@ void fn_4_4DF8(void) {
             }
 #if VERSION == VERSION_JPN
             fn_1_4AE0C("%s%s\n", lbl_4_data_182C[i], name);
+#elif VERSION == VERSION_PAL
+            if (lbl_801A66B4 == 5) {
+                fn_1_4AE0C("%s%s\n", OPTION_ROW_TEXT(lbl_4_data_182C[i]), name);
+            } else {
+                if (lbl_801A66B4 != 0) {
+                    fn_1_4955C(0.58f, 0.8333333f);
+                } else {
+                    fn_1_4955C(0.7f, 0.8333333f);
+                }
+                fn_1_4AE0C(lbl_4_data_1210, OPTION_ROW_TEXT(lbl_4_data_182C[i]));
+                if (lbl_801A66B4 != 0) {
+                    fn_1_496FC(lbl_4_data_16B4[i][lbl_801A66B4].x, lbl_4_data_16B4[i][lbl_801A66B4].y);
+                } else {
+                    fn_1_496FC(lbl_4_data_16B4[i][lbl_801A66B4].x - 43, lbl_4_data_16B4[i][lbl_801A66B4].y);
+                }
+                fn_1_4AE0C(lbl_4_data_1210, lbl_4_data_16B4[i][lbl_801A66B4].text);
+                fn_1_4AE0C("%s\n", name);
+                fn_1_4955C(0.7f, 0.8333333f);
+                fn_1_496FC(32.0f, (i + 1) * 20 + 160);
+                fn_1_4954C(0.05f);
+            }
 #else
             if (lbl_801A66B4 == 5) {
                 fn_1_4AE0C("%s%s\n", OPTION_ROW_TEXT(lbl_4_data_182C[i]), name);
@@ -3959,7 +4249,7 @@ void fn_4_4DF8(void) {
             } else {
                 sel = 1 - lbl_4_bss_11D;
             }
-            fn_1_496FC(VERSION_SELECT(62.0f, 62.0f, 100.0f), 350.0f);
+            fn_1_496FC(VERSION_SELECT(62.0f, 32.0f, 100.0f), 350.0f);
             OPTION_FONT_SHADOW();
             if (kind == 1) {
                 static const GXColor c = {0x80, 0x80, 0x80, 0x00};
@@ -3973,6 +4263,14 @@ void fn_4_4DF8(void) {
             }
 #if VERSION == VERSION_JPN
             fn_1_4AE0C("\202`\202w\221\200\215\354\201c\201c%s", sel == 0 ? "\202n\202m\201@" : "\202n\202e\202e");
+#elif VERSION == VERSION_PAL
+            fn_1_4955C(0.6f, 0.6f);
+            if (lbl_801A66B4 == 3) {
+                fn_1_4AE0C("%s: %s", lbl_4_data_281C[lbl_801A66B4], lbl_4_data_80[sel][lbl_801A66B4]);
+            } else {
+                fn_1_4AE0C("%s\x81\x63%s", lbl_4_data_281C[lbl_801A66B4], lbl_4_data_80[sel][lbl_801A66B4]);
+            }
+            fn_1_4955C(0.8f, 0.8f);
 #else
             fn_1_4AE0C("%s\x81\x63%s", lbl_4_data_281C[lbl_801A66B4], lbl_4_data_80[sel][lbl_801A66B4]);
 #endif
@@ -4005,7 +4303,7 @@ void fn_4_4DF8(void) {
                 fn_1_4DC6C();
             }
         } else if (i == 10) {
-            fn_1_496FC(VERSION_SELECT(62.0f, 62.0f, 100.0f), 370.0f);
+            fn_1_496FC(VERSION_SELECT(62.0f, 32.0f, 100.0f), 370.0f);
             if (lbl_4_bss_11B == 5 && lbl_4_bss_11A == i) {
                 fn_1_49748(3.0f);
                 {
@@ -4016,6 +4314,9 @@ void fn_4_4DF8(void) {
 #if VERSION == VERSION_JPN
             fn_1_4A0D8("\217\211\212\372\220\335\222\350\202\311\226\337\202\267");
 #else
+#if VERSION == VERSION_PAL
+            fn_1_4955C(0.52f, 0.8333333f);
+#endif
             fn_1_4A0D8(lbl_4_data_2858[lbl_801A66B4]);
 #endif
             if (lbl_4_bss_11B == 5 && lbl_4_bss_11A == i) {
@@ -4025,6 +4326,9 @@ void fn_4_4DF8(void) {
                     fn_1_49514(c);
                 }
             }
+#if VERSION == VERSION_PAL
+            fn_1_4955C(0.8333333f, 0.8333333f);
+#endif
         }
     }
 
@@ -4411,7 +4715,7 @@ fn_1_495C8(1);
 OPTION_FONT_SHADOW();
 switch (lbl_4_bss_11B) {
 case 0:
-flags = 0x28000000;
+flags = OPTION_GUIDE_A;
 str = lbl_4_data_23C[lbl_801A66B4];
 fn_1_49738(fn_1_5233C);
 fn_1_49748(5.0f);
@@ -4422,30 +4726,30 @@ if (lbl_4_bss_11E == 0) {
 flags = 0;
 str = lbl_4_data_1A4[lbl_801A66B4];
 } else {
-flags = 0x48000000;
+flags = OPTION_GUIDE_AB;
 str = lbl_4_data_E8[lbl_801A66B4];
 fn_4_2D4(lbl_4_bss_11C & 1, lbl_4_data_884[lbl_801A66B4]);
 }
 break;
 case 2:
-flags = 0x28000000;
+flags = OPTION_GUIDE_A;
 str = lbl_4_data_E8[lbl_801A66B4];
 fn_4_4DF8();
 break;
 case 3:
 case 4:
-flags = 0x48000000;
+flags = OPTION_GUIDE_AB;
 str = lbl_4_data_158[lbl_801A66B4];
 fn_4_4DF8();
 break;
 case 5:
-flags = 0x48000000;
+flags = OPTION_GUIDE_AB;
 str = lbl_4_data_E8[lbl_801A66B4];
 fn_4_2D4(lbl_4_bss_11C, lbl_4_data_364[lbl_801A66B4]);
 fn_4_4DF8();
 break;
 case 6:
-flags = 0x48000000;
+flags = OPTION_GUIDE_AB;
 str = lbl_4_data_E8[lbl_801A66B4];
 fn_4_2D4(lbl_4_bss_11C, lbl_4_data_8C0[lbl_801A66B4]);
 fn_4_4DF8();
@@ -4842,9 +5146,9 @@ void fn_4_7938(void) {
     fn_1_49748(5.0f);
     OPTION_FONT_SHADOW();
     option_draw_title(110.0f, 1.0f, lbl_4_data_958[lbl_801A66B4]);
-    option_draw_menu(lbl_4_data_2C58, 3, &lbl_4_bss_C);
+    option_draw_menu(lbl_4_data_2C58, 3, &lbl_4_bss_C, 240);
     fn_1_1380F0(lbl_4_data_E8[lbl_801A66B4]);
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(OPTION_GUIDE_A);
 }
 
 void fn_4_7C38(void) {
@@ -4906,10 +5210,10 @@ void fn_4_7DEC(void) {
     fn_1_49738(fn_1_5233C);
     fn_1_49748(5.0f);
     OPTION_FONT_SHADOW();
-    option_draw_title(110.0f, 1.0f, lbl_4_data_9A8[lbl_801A66B4]);
-    option_draw_menu(lbl_4_data_2D24, 2, &lbl_4_bss_D);
+    option_draw_title(110.0f, VERSION_SELECT(1.0f, 0.9f, 1.0f), lbl_4_data_9A8[lbl_801A66B4]);
+    option_draw_menu(lbl_4_data_2D24, 2, &lbl_4_bss_D, 240);
     fn_1_1380F0(lbl_4_data_E8[lbl_801A66B4]);
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(OPTION_GUIDE_A);
 }
 
 void fn_4_80EC(void) {
@@ -4978,16 +5282,28 @@ void fn_4_82A0(void) {
     guide = lbl_4_data_E8[lbl_801A66B4];
     if (lbl_4_bss_280 != 0) {
         fn_4_2D4(lbl_4_bss_281, lbl_4_data_884[lbl_801A66B4]);
-        flags = 0x48000000;
+        flags = OPTION_GUIDE_AB;
     } else {
         fn_1_49410();
         fn_1_495C8(9);
         fn_1_4954C(0.05f);
         fn_1_49738(fn_1_5233C);
         fn_1_49748(5.0f);
+#if VERSION == VERSION_PAL
+        if (lbl_801A66B4 == 1) {
+            fn_1_4955C(0.75f, 0.75f);
+        }
+#endif
         OPTION_FONT_SHADOW();
         fn_1_496FC(320.0f, 216.0f);
         fn_1_4AE0C(lbl_4_data_1210, lbl_4_data_A58[lbl_801A66B4]);
+#if VERSION == VERSION_PAL
+        if (lbl_801A66B4 == 1) {
+            fn_1_4955C(0.8f, 0.8f);
+        } else if (lbl_801A66B4 == 3) {
+            fn_1_4955C(0.8f, 0.8f);
+        }
+#endif
         width = fn_1_4B040(lbl_4_data_A58[lbl_801A66B4]);
         left = fn_1_4B040(lbl_4_data_A88[lbl_801A66B4]);
         right = fn_1_4B040(lbl_4_data_ABC[lbl_801A66B4]);
@@ -5010,7 +5326,7 @@ void fn_4_82A0(void) {
         option_draw_cursor(320.0 + (f64)(span * (lbl_4_bss_282 == 0 ? -0.5 : 0.5)), 264.0f, 0.060000002f, right, 0.0f, 1.0f);
         height = 72.0f;
         fn_1_53BD8(0, 320.0f, 240.0f, 96.0 + width, 48.0 + height, 0.07f);
-        flags = 0x28000000;
+        flags = OPTION_GUIDE_A;
     }
     fn_1_1380F0(guide);
     fn_1_13ABA8(flags);
@@ -5222,6 +5538,9 @@ void fn_4_8B3C(void) {
             fn_1_49738(fn_1_5233C);
             fn_1_49748(5.0f);
             OPTION_FONT_SHADOW();
+#if VERSION == VERSION_PAL
+            fn_1_4955C(0.75f, 0.75f);
+#endif
             fn_1_4D0A0();
             fn_1_496FC(320.0f, 110.0f);
             fn_1_4A0D8(lbl_4_data_E30[lbl_801A66B4]);
@@ -5230,6 +5549,13 @@ void fn_4_8B3C(void) {
                 fn_1_4D274(&shadow, 40.0f);
             }
             if (lbl_4_bss_285 == 0) {
+#if VERSION == VERSION_PAL
+                if (lbl_801A66B4 == 2 || lbl_801A66B4 == 3) {
+                    fn_1_4955C(0.75f, 0.75f);
+                } else {
+                    fn_1_4955C(0.8f, 0.8f);
+                }
+#endif
                 fn_1_496FC(320.0f, 220.0f);
                 fn_1_4A0D8(lbl_4_data_E70[lbl_801A66B4]);
                 fn_1_496FC(320.0f, 260.0f);
@@ -5238,7 +5564,7 @@ void fn_4_8B3C(void) {
                 option_card_select(&lbl_4_bss_286);
                 option_draw_cursor(320.0f, lbl_4_bss_286 * 40 + 220, 0.09f, 254.0f, 0.0f, 1.0f);
                 message = lbl_4_data_E8[lbl_801A66B4];
-                flags = 0x28000000;
+                flags = OPTION_GUIDE_A;
             }
         }
     }
@@ -5657,6 +5983,13 @@ void fn_4_A734(void) {
     }
 }
 
+/* A one-byte character, not the first byte of a two-byte one. The PAL font has accented letters above 0xA0. */
+#if VERSION == VERSION_PAL
+#define OPTION_IS_ONE_BYTE(c) ((c) < 0x80 || (u8)(c) >= 0xA0)
+#else
+#define OPTION_IS_ONE_BYTE(c) ((c) < 0x80)
+#endif
+
 void fn_4_A78C(u8 *arg0) {
     u8 loc_8[32];
     u8 *p;
@@ -5667,7 +6000,8 @@ void fn_4_A78C(u8 *arg0) {
         p = loc_8;
         out = arg0;
         while (*p != 0) {
-            if (*p < 0x80) {
+            u32 c = *p;
+            if (OPTION_IS_ONE_BYTE(c)) {
                 *out = *p;
                 p++;
                 out++;
@@ -5686,16 +6020,41 @@ void fn_4_A78C(u8 *arg0) {
 
 /* Maps a two-byte (SJIS) character to its one-byte equivalent. */
 u8 *fn_4_A82C(u8 *s) {
+#if VERSION == VERSION_PAL
+    static u8 wide_upper_en[] = "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\201\347\201\350";
+    static u8 wide_lower_en[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\201\347\201\350";
+    static u8 narrow_upper_en[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    static u8 narrow_lower_en[] = "abcdefghijklmnopqrstuvwxyz";
+    static u8 wide_upper_de[] = "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\206\304\206\326\206\334\201\347\201\350";
+    static u8 wide_lower_de[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\337\206\344\206\366\206\374\201\347\201\350";
+    static u8 narrow_upper_de[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\304\326\334";
+    static u8 narrow_lower_de[] = "abcdefghijklmnopqrstuvwxyz\337\344\366\374";
+    static u8 wide_upper_fr[] = "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\206\302\206\300\206\304\206\307\206\311\206\310\206\312\206\313\206\316\206\317\206\324\206\275\206\326\206\331\206\333\206\334\201\347\201\350";
+    static u8 wide_lower_fr[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\342\206\340\206\344\206\347\206\351\206\350\206\352\206\353\206\356\206\357\206\364\206\276\206\366\206\371\206\373\206\374\201\347\201\350";
+    static u8 narrow_upper_fr[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\302\300\304\307\311\310\312\313\316\317\324\275\326\331\333\334";
+    static u8 narrow_lower_fr[] = "abcdefghijklmnopqrstuvwxyz\342\340\344\347\351\350\352\353\356\357\364\276\366\371\373\374";
+    static u8 wide_upper_es[] = "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\206\301\206\311\206\315\206\321\206\323\206\332\206\334\201\347\201\350";
+    static u8 wide_lower_es[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\341\206\351\206\355\206\361\206\363\206\372\206\374\201\347\201\350";
+    static u8 narrow_upper_es[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\301\311\315\321\323\332\334";
+    static u8 narrow_lower_es[] = "abcdefghijklmnopqrstuvwxyz\341\351\355\361\363\372\374";
+    static u8 wide_upper_it[] = "\202\140\202\141\202\142\202\143\202\144\202\145\202\146\202\147\202\150\202\151\202\152\202\153\202\154\202\155\202\156\202\157\202\160\202\161\202\162\202\163\202\164\202\165\202\166\202\167\202\170\202\171\206\300\206\310\206\311\206\314\206\322\206\331\201\347\201\350";
+    static u8 wide_lower_it[] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\206\340\206\350\206\351\206\354\206\362\206\371\201\347\201\350";
+    static u8 narrow_upper_it[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\300\310\311\314\322\331";
+    static u8 narrow_lower_it[] = "abcdefghijklmnopqrstuvwxyz\340\350\351\354\362\371";
+#else
     static u8 wide_upper[] = "\x82\x60\x82\x61\x82\x62\x82\x63\x82\x64\x82\x65\x82\x66\x82\x67\x82\x68\x82\x69\x82\x6A\x82\x6B\x82\x6C\x82\x6D\x82\x6E\x82\x6F\x82\x70\x82\x71\x82\x72\x82\x73\x82\x74\x82\x75\x82\x76\x82\x77\x82\x78\x82\x79";
     static u8 wide_lower[] = "\x82\x81\x82\x82\x82\x83\x82\x84\x82\x85\x82\x86\x82\x87\x82\x88\x82\x89\x82\x8A\x82\x8B\x82\x8C\x82\x8D\x82\x8E\x82\x8F\x82\x90\x82\x91\x82\x92\x82\x93\x82\x94\x82\x95\x82\x96\x82\x97\x82\x98\x82\x99\x82\x9A";
+#endif
 #if VERSION == VERSION_JPN
     static u8 wide_symbol[] = "\x81\x43\x81\x44\x81\x48\x81\x49\x81\x7B\x81\x7C\x81\x5E\x81\x5F\x81\x81\x81\x83\x81\x84\x81\x46\x81\x47\x81\x4C\x81\x4D\x81\x4F\x81\x51\x81\x62\x81\x69\x81\x6A\x81\x6D\x81\x6E\x81\x6F\x81\x70\x81\x90\x81\x93\x81\x94\x81\x95\x81\x96\x81\x97\x81\xE7\x81\xE8";
 #else
     static u8 wide_symbol[] = "\x81\x43\x81\x44\x81\x48\x81\x49\x81\x7B\x81\x7C\x81\x5E\x81\x5F\x81\x81\x81\x83\x81\x84\x81\x46\x81\x47\x81\x4C\x81\x4D\x81\x4F\x81\x51\x81\x62\x81\x69\x81\x6A\x81\x6D\x81\x6E\x81\x6F\x81\x70\x81\x90\x81\x93\x81\x94\x81\x95\x81\x96\x81\x97\x81\x40";
 #endif
     static u8 wide_digit[] = "\x82\x4F\x82\x50\x82\x51\x82\x52\x82\x53\x82\x54\x82\x55\x82\x56\x82\x57\x82\x58";
+#if VERSION != VERSION_PAL
     static u8 narrow_upper[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     static u8 narrow_lower[] = "abcdefghijklmnopqrstuvwxyz";
+#endif
 #if VERSION == VERSION_JPN
     static u8 narrow_symbol[] = ",.?!+-/\\=<>:;'`^_|()[]{}$%#&*@";
 #else
@@ -5703,6 +6062,64 @@ u8 *fn_4_A82C(u8 *s) {
 #endif
     static u8 narrow_digit[] = "0123456789";
     s32 i;
+#if VERSION == VERSION_PAL
+    s32 upper_size;
+    s32 lower_size;
+
+    switch (lbl_801A66B4) {
+    default:
+    case 0:
+        option_wide_upper = wide_upper_en;
+        option_wide_lower = wide_lower_en;
+        option_narrow_upper = narrow_upper_en;
+        option_narrow_lower = narrow_lower_en;
+        upper_size = sizeof(wide_upper_en);
+        lower_size = sizeof(wide_lower_en);
+        break;
+    case 1:
+        option_wide_upper = wide_upper_de;
+        option_wide_lower = wide_lower_de;
+        option_narrow_upper = narrow_upper_de;
+        option_narrow_lower = narrow_lower_de;
+        upper_size = sizeof(wide_upper_de);
+        lower_size = sizeof(wide_lower_de);
+        break;
+    case 2:
+        option_wide_upper = wide_upper_fr;
+        option_wide_lower = wide_lower_fr;
+        option_narrow_upper = narrow_upper_fr;
+        option_narrow_lower = narrow_lower_fr;
+        upper_size = sizeof(wide_upper_fr);
+        lower_size = sizeof(wide_lower_fr);
+        break;
+    case 3:
+        option_wide_upper = wide_upper_es;
+        option_wide_lower = wide_lower_es;
+        option_narrow_upper = narrow_upper_es;
+        option_narrow_lower = narrow_lower_es;
+        upper_size = sizeof(wide_upper_es);
+        lower_size = sizeof(wide_lower_es);
+        break;
+    case 4:
+        option_wide_upper = wide_upper_it;
+        option_wide_lower = wide_lower_it;
+        option_narrow_upper = narrow_upper_it;
+        option_narrow_lower = narrow_lower_it;
+        upper_size = sizeof(wide_upper_it);
+        lower_size = sizeof(wide_lower_it);
+        break;
+    }
+    for (i = 0; i < upper_size; i += 2) {
+        if (s[0] == option_wide_upper[i] && s[1] == option_wide_upper[i + 1]) {
+            return &option_narrow_upper[i / 2];
+        }
+    }
+    for (i = 0; i < lower_size; i += 2) {
+        if (s[0] == option_wide_lower[i] && s[1] == option_wide_lower[i + 1]) {
+            return &option_narrow_lower[i / 2];
+        }
+    }
+#else
 
     for (i = 0; i < 54; i += 2) {
         if (s[0] == wide_upper[i] && s[1] == wide_upper[i + 1]) {
@@ -5714,6 +6131,7 @@ u8 *fn_4_A82C(u8 *s) {
             return &narrow_lower[i / 2];
         }
     }
+#endif
     for (i = 0; i < VERSION_SELECT(64, 64, 66); i += 2) {
         if (s[0] == wide_symbol[i] && s[1] == wide_symbol[i + 1]) {
             return &narrow_symbol[i / 2];
@@ -5726,3 +6144,105 @@ u8 *fn_4_A82C(u8 *s) {
     }
     return 0;
 }
+
+#if VERSION == VERSION_PAL
+void option_language_disp(void) {
+    char *names[5] = {"English", "Deutsch", "Fran\347ais", "Espa\361ol", "Italiano"};
+    char *guide;
+    u32 flags;
+
+    fn_1_49410();
+    fn_1_49738(fn_1_5233C);
+    fn_1_49748(5.0f);
+    OPTION_FONT_SHADOW();
+    option_draw_title(110.0f, 1.0f, option_language_title[lbl_801A66B4]);
+    guide = lbl_4_data_E8[lbl_801A66B4];
+    flags = lbl_801A66B4 != option_language_before ? 0x0C000000 : OPTION_GUIDE_AB;
+    if (option_language_confirm != 0) {
+        fn_4_2D4(option_language_confirm_index, lbl_4_data_884[lbl_801A66B4]);
+    }
+    option_list_disp(option_language_index, 5, 40, names, option_language_confirm);
+    fn_1_1380F0(guide);
+    fn_1_13ABA8(flags);
+}
+
+void option_language_init(void) {
+    option_language_before = lbl_801A66B4;
+    option_language_index = lbl_801A66B4;
+    fn_1_435C(lbl_4_bss_8);
+    lbl_4_bss_0 = fn_1_3F8C((u32)"option_language_disp", (u32)option_language_disp, 0, 5);
+    option_language_confirm = 0;
+    lbl_4_bss_10 = 0;
+    fn_1_4A00(1, 15, lbl_4_bss_8);
+}
+
+/* Picks one of the five PAL languages. Leaving with a changed language asks whether to save it. */
+void option_language_main(void) {
+    if (lbl_4_bss_10 != 0) {
+        if (fn_1_4C10() == 0) {
+            fn_1_1280(1);
+            lbl_1_bss_96A = lbl_4_bss_10;
+            lbl_4_bss_10 = 0;
+        }
+    } else if (option_language_confirm != 0) {
+        option_language_confirm_index = fn_4_0(option_language_confirm_index, 0, 1, -1, 1);
+        if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
+            fn_1_A2D84(0xA9010200);
+            option_language_confirm = 0;
+        } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
+            fn_1_A2D84(0xA9010100);
+            if (option_language_confirm_index == 0) {
+                lbl_4_bss_E = 1;
+                ((u8 *)lbl_1_bss_84420)[0x86] = lbl_801A66B4;
+            } else {
+                rgn_fn_1_A08(option_language_index);
+            }
+            if (lbl_4_bss_E != 0) {
+                lbl_4_bss_B8 = 0x4B;
+                lbl_4_bss_10 = 0x4C;
+            } else {
+                lbl_4_bss_10 = 0x4B;
+                fn_1_4A00(0, 15, lbl_4_bss_8);
+            }
+        }
+    } else {
+        if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 3) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 3)) {
+            fn_1_A2D84(0xA9010000);
+            if (option_language_index != 0) {
+                option_language_index--;
+            } else {
+                option_language_index = 4;
+            }
+        } else if (PAD_BIT(lbl_1_bss_9F8[0].repeat.buttons, 2) || PAD_BIT(lbl_1_bss_9F8[0].repeat.analog, 2)) {
+            fn_1_A2D84(0xA9010000);
+            if (option_language_index < 4) {
+                option_language_index++;
+            } else {
+                option_language_index = 0;
+            }
+        }
+        if (((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) && option_language_index != lbl_801A66B4) {
+            fn_1_A2D84(0xA9010100);
+            rgn_fn_1_A08(option_language_index);
+        }
+        if ((lbl_1_bss_9F8[0].pressed.buttons >> 9) & 1) {
+            fn_1_A2D84(0xA9010200);
+            if (lbl_801A66B4 != option_language_before) {
+                option_language_confirm = 1;
+                option_language_confirm_index = 0;
+            } else {
+                lbl_4_bss_10 = 0x4B;
+                fn_1_4A00(0, 15, lbl_4_bss_8);
+            }
+        }
+    }
+}
+
+void option_language_exit(void) {
+    if (lbl_4_bss_0 != 0) {
+        fn_1_435C(lbl_4_bss_8);
+        fn_1_426C(lbl_4_bss_0);
+        lbl_4_bss_0 = 0;
+    }
+}
+#endif
