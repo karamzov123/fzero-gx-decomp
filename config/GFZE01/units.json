@@ -6440,9 +6440,16 @@
       "fn_1_E78"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "fn_1_E9C",
+        ".data": "0x470",
+        ".bss": "lbl_1_bss_A8"
+      }
+    }
   },
   {
     "module": "main_rel",
