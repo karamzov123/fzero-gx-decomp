@@ -3,7 +3,7 @@
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
 #include "sofdec/sj.h"
-#include "rel/main_rel/task.h"
+#include "rel/main_rel/__AXDSPTask.h"
 #include "rel/main_rel/task_manager.h"
 
 /* ---- sel.c: character, course and machine select (fze.sel.rel, first translation unit) ---- */

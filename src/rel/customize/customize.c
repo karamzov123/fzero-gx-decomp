@@ -2,7 +2,7 @@
 #include "ppc_intrinsics.h"
 #include "game/pad.h"
 #include "rel/main_rel/heap.h"
-#include "rel/main_rel/task.h"
+#include "rel/main_rel/__AXDSPTask.h"
 #include "dolphin/gx/GXStruct.h"
 #include "game/vec3.h"
 #include "version.h"
@@ -986,7 +986,7 @@ static void customize_default_parts(CustomizePanel *bss20) {
     lbl_3_bss_20.machine = 6;
 }
 
-/* 1 while a fade or another task keeps the scenes from reading the pads */
+/* 1 while a fade or another __AXDSPTask keeps the scenes from reading the pads */
 static s32 customize_input_blocked(void) {
     if ((lbl_3_bss_F0.status & 0x80000000) && !(lbl_3_bss_F0.status & 1) && !(lbl_3_bss_F0.flags & 2)) {
         return 1;

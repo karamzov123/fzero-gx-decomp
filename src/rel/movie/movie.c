@@ -520,13 +520,13 @@ MovieMenuEntry lbl_5_data_F0[63] = {
 
 /* fzgx:begin fn_5_320 */
 void fn_5_320(void) {
-    MovieTask *task;
+    MovieTask *__AXDSPTask;
 
-    task = lbl_5_data_40;
-    task += lbl_1_bss_962 - 129;
-    lbl_1_bss_71688 = (u32)task->main;
-    lbl_1_bss_7168C = (u32)task->disp;
-    task->init();
+    __AXDSPTask = lbl_5_data_40;
+    __AXDSPTask += lbl_1_bss_962 - 129;
+    lbl_1_bss_71688 = (u32)__AXDSPTask->main;
+    lbl_1_bss_7168C = (u32)__AXDSPTask->disp;
+    __AXDSPTask->init();
 }
 /* fzgx:end fn_5_320 */
 

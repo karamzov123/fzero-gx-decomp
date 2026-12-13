@@ -533,7 +533,7 @@ s32 TRKDoReadMemory(TRKBuffer *buffer) {
 
 
 extern void __TRK_copy_vectors(void);
-extern void __TRK_reset(void);
+extern void gTRKInterruptVectorTableEnd(void);
 extern void TRKConstructEvent(void *value, s32 arg);
 extern void TRKPostEvent(void *value);
 
@@ -565,7 +565,7 @@ int TRKDoOverride(void) {
 
 int TRKDoReset(void) {
     TRKReplyOK();
-    __TRK_reset();
+    gTRKInterruptVectorTableEnd();
     return 0;
 }
 

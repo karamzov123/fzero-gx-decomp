@@ -117,35 +117,35 @@ u32 DSPCheckInit(void) {
     return lbl_801A6BA0;
 }
 
-DSPTaskInfo *DSPAddTask(DSPTaskInfo *task) {
+DSPTaskInfo *DSPAddTask(DSPTaskInfo *__AXDSPTask) {
     BOOL enabled = OSDisableInterrupts();
-    __DSP_insert_task(task);
-    task->state = 0;
-    task->flags = 1;
+    __DSP_insert_task(__AXDSPTask);
+    __AXDSPTask->state = 0;
+    __AXDSPTask->flags = 1;
     OSRestoreInterrupts(enabled);
-    if (task == lbl_801A6BB8) {
-        __DSP_boot_task(task);
+    if (__AXDSPTask == lbl_801A6BB8) {
+        __DSP_boot_task(__AXDSPTask);
     }
-    return task;
+    return __AXDSPTask;
 }
 
-DSPTaskInfo *DSPCancelTask(DSPTaskInfo *task) {
+DSPTaskInfo *DSPCancelTask(DSPTaskInfo *__AXDSPTask) {
     BOOL enabled = OSDisableInterrupts();
-    task->flags |= 2;
+    __AXDSPTask->flags |= 2;
     OSRestoreInterrupts(enabled);
-    return task;
+    return __AXDSPTask;
 }
 
-DSPTaskInfo *DSPAssertTask(DSPTaskInfo *task) {
+DSPTaskInfo *DSPAssertTask(DSPTaskInfo *__AXDSPTask) {
     BOOL enabled = OSDisableInterrupts();
-    if (lbl_801A6BBC == task) {
-        lbl_801A6BAC = task;
+    if (lbl_801A6BBC == __AXDSPTask) {
+        lbl_801A6BAC = __AXDSPTask;
         lbl_801A6BA8 = 1;
         OSRestoreInterrupts(enabled);
-        return task;
+        return __AXDSPTask;
     }
-    if (task->priority < lbl_801A6BBC->priority) {
-        lbl_801A6BAC = task;
+    if (__AXDSPTask->priority < lbl_801A6BBC->priority) {
+        lbl_801A6BAC = __AXDSPTask;
         lbl_801A6BA8 = 1;
         if (lbl_801A6BBC->state == 1) {
             BOOL inner = OSDisableInterrupts();
@@ -153,7 +153,7 @@ DSPTaskInfo *DSPAssertTask(DSPTaskInfo *task) {
             OSRestoreInterrupts(inner);
         }
         OSRestoreInterrupts(enabled);
-        return task;
+        return __AXDSPTask;
     }
     OSRestoreInterrupts(enabled);
     return 0;

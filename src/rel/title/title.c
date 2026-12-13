@@ -380,8 +380,8 @@ s32 lbl_8_bss_25C;   /* last memory card result */
 u8 lbl_8_bss_260;   /* yes/no cursor, 1 = no */
 s32 lbl_8_bss_264;
 u8 lbl_8_bss_268[0x20];  /* the entered name */
-s32 lbl_8_bss_288;  /* light task */
-s32 lbl_8_bss_28C;  /* operation card display task */
+s32 lbl_8_bss_288;  /* light __AXDSPTask */
+s32 lbl_8_bss_28C;  /* operation card display __AXDSPTask */
 #if VERSION == VERSION_PAL
 /* The letter tables fn_8_5840 uses for the selected language. */
 char *title_wide_upper;

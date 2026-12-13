@@ -11,7 +11,7 @@ void PPCMtdec(u32 val);
 s32 OSDisableScheduler();
 s32 OSEnableScheduler();
 extern void *__OSGetExceptionHandler(u32 exception);
-extern void __OSSetExceptionHandler(u32 exception, void *handler);
+extern void __OSDBJUMPEND(u32 exception, void *handler);
 static void DecrementerExceptionHandler(register __OSException exception, register OSContext *context);
 
 struct OSAlarmQueue {
@@ -41,7 +41,7 @@ static inline void SetTimer(OSAlarm *alarm) {
 void OSInitAlarm(void) {
     if (__OSGetExceptionHandler(8) != (void *)DecrementerExceptionHandler) {
         AlarmQueue.head = AlarmQueue.tail = 0;
-        __OSSetExceptionHandler(8, (void *)DecrementerExceptionHandler);
+        __OSDBJUMPEND(8, (void *)DecrementerExceptionHandler);
 #if VERSION == VERSION_PAL
         OSRegisterResetFunction(&ResetFunctionInfo_OSAlarm);
 #endif

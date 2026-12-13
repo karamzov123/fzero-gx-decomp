@@ -25,7 +25,7 @@ volatile OSContext *__OSFPUContext : FZGX_ADDR___OSFPUContext; // fzgx-allow: S2
 void OSClearContext(register OSContext *context);
 
 typedef void (*__OSExceptionHandler)(__OSException exception, OSContext *context);
-__OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler);
+__OSExceptionHandler __OSDBJUMPEND(__OSException exception, __OSExceptionHandler handler);
 
 static asm void __OSLoadFPUContext(register u32 dummy, register OSContext *fpuContext) {
     nofralloc
@@ -467,7 +467,7 @@ L_8000C390:
 }
 
 void __OSContextInit(void) {
-    __OSSetExceptionHandler(7, OSSwitchFPUContext);
+    __OSDBJUMPEND(7, OSSwitchFPUContext);
     __OSFPUContext = ((void *)0);
     DBPrintf("FPU-unavailable handler installed\n");
 }

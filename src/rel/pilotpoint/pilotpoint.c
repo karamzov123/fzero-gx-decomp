@@ -1720,7 +1720,7 @@ void fn_14_2AFC(void) {
 
 /* sets up what fn_14_80B4 tears down: five fn_1_4630 blocks (pilotpoint.c lines 0x888-0x88D) sized by the
  * lbl_14_bss_160 counts, the slot table fn_1_14D8DC reads, and the elements at lbl_14_bss_8354 and *lbl_14_bss_8350
- * for each machine id (fn_1_12C930 gives its pilot's picture), each with a "RobExec" task (task_add, fn_1_3F8C).
+ * for each machine id (fn_1_12C930 gives its pilot's picture), each with a "RobExec" __AXDSPTask (task_add, fn_1_3F8C).
  * The lbl_14_bss_8354 loop moves elem on by j + 1 elements per pass, as retail's accumulating add does. */
 
 void fn_14_2C80(void) {

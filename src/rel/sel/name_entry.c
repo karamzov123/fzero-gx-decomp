@@ -4,10 +4,10 @@
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
 
-/* The name-entry screen of the mode select menus: the character pages, the letter tasks, the input and the draw task. */
+/* The name-entry screen of the mode select menus: the character pages, the letter tasks, the input and the draw __AXDSPTask. */
 
 #include "font.h"
-#include "rel/main_rel/task.h"
+#include "rel/main_rel/__AXDSPTask.h"
 
 /* lbl_10_bss_55CD8: the name-entry work area */
 typedef struct {

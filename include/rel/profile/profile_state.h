@@ -26,7 +26,7 @@ typedef struct {
     u8 pad[0x4E0 - 0x148 - sizeof(Slot)];
 } Car;
 
-/* one 0x4E8-byte record per player panel: a handle and task id, then the car's data (0x74 into the state) */
+/* one 0x4E8-byte record per player panel: a handle and __AXDSPTask id, then the car's data (0x74 into the state) */
 struct ProfileSub {
     u8 *handle;
     s16 id;

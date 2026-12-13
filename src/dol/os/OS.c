@@ -86,7 +86,7 @@ void __OSDBINTEND(void);
 
 void __OSDBJUMPEND(void);
 
-__OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler);
+__OSExceptionHandler __OSDBJUMPEND(__OSException exception, __OSExceptionHandler handler);
 
 void OSDefaultExceptionHandler(register __OSException exception, register OSContext *context);
 
@@ -448,7 +448,7 @@ void OSExceptionInit(void) {
     }
     OSExceptionTable = ((void *)((u32)(0x3000) + (0x8000 << 16)));
     for (exception = 0; exception < (14 + 1); exception++) {
-        __OSSetExceptionHandler(exception, OSDefaultExceptionHandler);
+        __OSDBJUMPEND(exception, OSDefaultExceptionHandler);
     }
     *opCodeAddr = oldOpCode;
     DBPrintf("Exceptions initialized...\n");
@@ -483,7 +483,7 @@ asm void __OSDBJump(void) {
 entry __OSDBJUMPEND
 }
 
-__OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {
+__OSExceptionHandler __OSDBJUMPEND(__OSException exception, __OSExceptionHandler handler) {
     __OSExceptionHandler oldHandler;
     oldHandler = OSExceptionTable[exception];
     OSExceptionTable[exception] = handler;

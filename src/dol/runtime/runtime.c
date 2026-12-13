@@ -195,7 +195,7 @@ entry _restfpr_31
     blr
 }
 
-asm void __save_gpr(void) {
+asm void _savegpr_14(void) {
     nofralloc
 entry _savegpr_14
     stw r14, -0x48(r11)
@@ -236,7 +236,7 @@ entry _savegpr_31
     blr
 }
 
-asm void __restore_gpr(void) {
+asm void _restgpr_14(void) {
     nofralloc
 entry _restgpr_14
     lwz r14, -0x48(r11)

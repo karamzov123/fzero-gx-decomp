@@ -190,8 +190,8 @@ extern u8 jumptable_1_data_1C304[0x98];
 // lbl_1_data_1C5DC: .data size 0x4, 1 refs from font.c (own data block)
 extern u32 lbl_1_data_1C5DC;
 
-// lbl_1_data_1C5EC: .data size 0x64, 1 refs from font.c (own data block)
-extern u8 lbl_1_data_1C5EC[0x64];
+// font_ordinal_suffix: .data size 0x64, 1 refs from font.c (own data block)
+extern u8 font_ordinal_suffix[0x64];
 
 // lbl_1_data_1BCC8: .data size 0xBC, 1 refs from font.c (own data block)
 extern u8 lbl_1_data_1BCC8[0xBC];

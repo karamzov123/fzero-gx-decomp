@@ -16,7 +16,7 @@ void DSPSendMailToDSP(u32 mail);
 
 void __DSP_exec_task(DSPTaskInfo *, DSPTaskInfo *);
 
-void __DSP_remove_task(DSPTaskInfo *task);
+void __DSP_remove_task(DSPTaskInfo *__AXDSPTask);
 
 
 void __DSP_exec_task(DSPTaskInfo *curr, DSPTaskInfo *next);
@@ -168,15 +168,15 @@ void __DSPHandler(__OSInterrupt, OSContext *context) {
     OSSetCurrentContext(context);
 }
 
-void __DSP_exec_task(DSPTaskInfo *task, DSPTaskInfo *next) {
-    if (task != 0) {
-        DSPSendMailToDSP((u32)task->dram_mmem_addr);
+void __DSP_exec_task(DSPTaskInfo *__AXDSPTask, DSPTaskInfo *next) {
+    if (__AXDSPTask != 0) {
+        DSPSendMailToDSP((u32)__AXDSPTask->dram_mmem_addr);
         while (DSPCheckMailToDSP() != 0) {
         }
-        DSPSendMailToDSP(task->dram_length);
+        DSPSendMailToDSP(__AXDSPTask->dram_length);
         while (DSPCheckMailToDSP() != 0) {
         }
-        DSPSendMailToDSP(task->dram_addr);
+        DSPSendMailToDSP(__AXDSPTask->dram_addr);
         while (DSPCheckMailToDSP() != 0) {
         }
     } else {
@@ -235,7 +235,7 @@ typedef volatile u32 vu32;
 
 typedef s64 OSTime;
 
-typedef void (*DSPCallback)(void *task);
+typedef void (*DSPCallback)(void *__AXDSPTask);
 
 typedef struct STRUCT_DSP_TASK_u1 {
     vu32 state;
@@ -278,18 +278,18 @@ struct DSPTaskMessages {
 };
 
 struct DSPTaskMessages lbl_8012A8C8 __attribute__((aligned(8))) = {
-    "DSP is booting task: 0x%08X\n",
+    "DSP is booting __AXDSPTask: 0x%08X\n",
     "__DSP_boot_task()  : IRAM MMEM ADDR: 0x%08X\n",
     "__DSP_boot_task()  : IRAM DSP ADDR : 0x%08X\n",
     "__DSP_boot_task()  : IRAM LENGTH   : 0x%08X\n",
     "__DSP_boot_task()  : DRAM MMEM ADDR: 0x%08X\n",
     "__DSP_boot_task()  : Start Vector  : 0x%08X\n",
-    "__DSP_add_task() : Added task    : 0x%08X\n",
+    "__DSP_add_task() : Added __AXDSPTask    : 0x%08X\n",
 };
 
 void __DSP_debug_printf(const char *fmt, ...);
 
-void __DSP_boot_task(DSPTaskInfo_u1 *task) {
+void __DSP_boot_task(DSPTaskInfo_u1 *__AXDSPTask) {
 // Hardware or OS state can change asynchronously.
     volatile u32 mail;
     while (!DSPCheckMailFromDSP())
@@ -298,19 +298,19 @@ void __DSP_boot_task(DSPTaskInfo_u1 *task) {
     DSPSendMailToDSP(0x80F30000 | 0xA001); // fzgx-allow: A1 DSP mailbox command, not an address
     while (DSPCheckMailToDSP()) {
     }
-    DSPSendMailToDSP((u32)(task->iram_mmem_addr));
+    DSPSendMailToDSP((u32)(__AXDSPTask->iram_mmem_addr));
     while (DSPCheckMailToDSP()) {
     }
     DSPSendMailToDSP(0x80F30000 | 0xC002); // fzgx-allow: A1 DSP mailbox command, not an address
     while (DSPCheckMailToDSP()) {
     }
-    DSPSendMailToDSP((u32)(task->iram_addr & 0xffff));
+    DSPSendMailToDSP((u32)(__AXDSPTask->iram_addr & 0xffff));
     while (DSPCheckMailToDSP()) {
     }
     DSPSendMailToDSP(0x80F30000 | 0xA002); // fzgx-allow: A1 DSP mailbox command, not an address
     while (DSPCheckMailToDSP()) {
     }
-    DSPSendMailToDSP(task->iram_length);
+    DSPSendMailToDSP(__AXDSPTask->iram_length);
     while (DSPCheckMailToDSP()) {
     }
     DSPSendMailToDSP(0x80F30000 | 0xB002); // fzgx-allow: A1 DSP mailbox command, not an address
@@ -322,65 +322,65 @@ void __DSP_boot_task(DSPTaskInfo_u1 *task) {
     DSPSendMailToDSP(0x80F30000 | 0xD001); // fzgx-allow: A1 DSP mailbox command, not an address
     while (DSPCheckMailToDSP()) {
     }
-    DSPSendMailToDSP((u32)(0xffff & task->dsp_init_vector));
+    DSPSendMailToDSP((u32)(0xffff & __AXDSPTask->dsp_init_vector));
     while (DSPCheckMailToDSP()) {
     }
-    __DSP_debug_printf(lbl_8012A8C8.booting, task);
-    __DSP_debug_printf(lbl_8012A8C8.iramMemoryAddress, (u32)(task->iram_mmem_addr));
-    __DSP_debug_printf(lbl_8012A8C8.iramDspAddress, (u32)(task->iram_addr));
-    __DSP_debug_printf(lbl_8012A8C8.iramLength, (u32)(task->iram_length));
-    __DSP_debug_printf(lbl_8012A8C8.dramMemoryAddress, (u32)(task->dram_length));
-    __DSP_debug_printf(lbl_8012A8C8.startVector, (u32)(task->dsp_init_vector));
+    __DSP_debug_printf(lbl_8012A8C8.booting, __AXDSPTask);
+    __DSP_debug_printf(lbl_8012A8C8.iramMemoryAddress, (u32)(__AXDSPTask->iram_mmem_addr));
+    __DSP_debug_printf(lbl_8012A8C8.iramDspAddress, (u32)(__AXDSPTask->iram_addr));
+    __DSP_debug_printf(lbl_8012A8C8.iramLength, (u32)(__AXDSPTask->iram_length));
+    __DSP_debug_printf(lbl_8012A8C8.dramMemoryAddress, (u32)(__AXDSPTask->dram_length));
+    __DSP_debug_printf(lbl_8012A8C8.startVector, (u32)(__AXDSPTask->dsp_init_vector));
 }
 
-void __DSP_insert_task(DSPTaskInfo *task) {
+void __DSP_insert_task(DSPTaskInfo *__AXDSPTask) {
     DSPTaskInfo *temp;
     if (lbl_801A6BB8 == 0) {
-        lbl_801A6BB8 = lbl_801A6BB4 = lbl_801A6BBC = task;
-        task->next = task->prev = 0;
+        lbl_801A6BB8 = lbl_801A6BB4 = lbl_801A6BBC = __AXDSPTask;
+        __AXDSPTask->next = __AXDSPTask->prev = 0;
     } else {
         temp = lbl_801A6BB8;
         while (temp) {
-            if (task->priority < temp->priority) {
-                task->prev = temp->prev;
-                temp->prev = task;
-                task->next = temp;
-                if (task->prev == 0) {
-                    lbl_801A6BB8 = task;
+            if (__AXDSPTask->priority < temp->priority) {
+                __AXDSPTask->prev = temp->prev;
+                temp->prev = __AXDSPTask;
+                __AXDSPTask->next = temp;
+                if (__AXDSPTask->prev == 0) {
+                    lbl_801A6BB8 = __AXDSPTask;
                 } else {
-                    (task->prev)->next = task;
+                    (__AXDSPTask->prev)->next = __AXDSPTask;
                 }
                 break;
             }
             temp = temp->next;
         }
         if (temp == 0) {
-            lbl_801A6BB4->next = task;
-            task->next = 0;
-            task->prev = lbl_801A6BB4;
-            lbl_801A6BB4 = task;
+            lbl_801A6BB4->next = __AXDSPTask;
+            __AXDSPTask->next = 0;
+            __AXDSPTask->prev = lbl_801A6BB4;
+            lbl_801A6BB4 = __AXDSPTask;
         }
     }
 }
 
-void __DSP_remove_task(DSPTaskInfo *task) {
-    task->flags = 0x00000000;
-    task->state = 3;
-    if (lbl_801A6BB8 == task) {
-        if (task->next) {
-            lbl_801A6BB8 = (task->next);
-            task->next->prev = 0;
+void __DSP_remove_task(DSPTaskInfo *__AXDSPTask) {
+    __AXDSPTask->flags = 0x00000000;
+    __AXDSPTask->state = 3;
+    if (lbl_801A6BB8 == __AXDSPTask) {
+        if (__AXDSPTask->next) {
+            lbl_801A6BB8 = (__AXDSPTask->next);
+            __AXDSPTask->next->prev = 0;
         } else {
             lbl_801A6BB8 = lbl_801A6BB4 = lbl_801A6BBC = 0;
         }
-    } else if (lbl_801A6BB4 == task) {
-        lbl_801A6BB4 = (task->prev);
-        task->prev->next = 0;
+    } else if (lbl_801A6BB4 == __AXDSPTask) {
+        lbl_801A6BB4 = (__AXDSPTask->prev);
+        __AXDSPTask->prev->next = 0;
         lbl_801A6BBC = lbl_801A6BB8;
     } else {
-        lbl_801A6BBC = task->next;
-        task->prev->next = task->next;
-        task->next->prev = task->prev;
+        lbl_801A6BBC = __AXDSPTask->next;
+        __AXDSPTask->prev->next = __AXDSPTask->next;
+        __AXDSPTask->next->prev = __AXDSPTask->prev;
     }
 }
 

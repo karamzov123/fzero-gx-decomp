@@ -83,15 +83,15 @@ s32 fn_8_CF70(void) {
     return 0;
 }
 
-void fn_8_CF94(ScreenTask *task) {
-    task->handler_A8 = (u32)fn_8_CF58;
-    task->handler_C4 = (u32)fn_8_CF68;
-    task->handler_CC = (u32)fn_8_CF60;
-    task->handler_AC = (u32)fn_8_CF70;
-    task->flags = task->flags | 513;
-    task->flags = (task->flags | 0x200000) | 256;
-    task->flags = task->flags | 32768;
-    task->flags = task->flags | 0x1000000;
+void fn_8_CF94(ScreenTask *__AXDSPTask) {
+    __AXDSPTask->handler_A8 = (u32)fn_8_CF58;
+    __AXDSPTask->handler_C4 = (u32)fn_8_CF68;
+    __AXDSPTask->handler_CC = (u32)fn_8_CF60;
+    __AXDSPTask->handler_AC = (u32)fn_8_CF70;
+    __AXDSPTask->flags = __AXDSPTask->flags | 513;
+    __AXDSPTask->flags = (__AXDSPTask->flags | 0x200000) | 256;
+    __AXDSPTask->flags = __AXDSPTask->flags | 32768;
+    __AXDSPTask->flags = __AXDSPTask->flags | 0x1000000;
     fn_1_5370(1, 0);
 }
 

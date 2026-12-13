@@ -1,5 +1,5 @@
 #include "types.h"
-#include "rel/main_rel/task.h"
+#include "rel/main_rel/__AXDSPTask.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/sel_static.h"
