@@ -1617,7 +1617,6 @@
       "fn_800424E8"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-sdata",
@@ -16368,7 +16367,6 @@
       "fn_8_CC4C"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-fp_contract",
