@@ -1,6 +1,6 @@
 #include "types.h"
 
-/* --- dol/fn_800137C4.c --- */
+/* --- dol/SIReadSteering.c --- */
 extern u8 lbl_8015CC10[160];
 extern u32 OSDisableInterrupts(void);
 extern u32 OSRestoreInterrupts(u32);
@@ -29,7 +29,7 @@ struct SIOutput {
 u32 lbl_801A6834;
 u32 lbl_801A6830;
 
-u32 fn_800137C4(u32 channel, struct SIOutput *response) {
+u32 SIReadSteering(u32 channel, struct SIOutput *response) {
     u32 interrupts;
     u32 mask;
     struct SIEntry *entry;
@@ -107,11 +107,11 @@ u32 PADSetSamplingCallback(u32 arg0) {
     return v0;
 }
 
-/* --- dol/fn_800139E8.c --- */
+/* --- dol/SIControlSteering.c --- */
 extern void SISetCommand(u32 channel, u32 command);
 extern void SITransferCommands(void);
 
-void fn_800139E8(u32 channel, u32 command, s32 repeat) {
+void SIControlSteering(u32 channel, u32 command, s32 repeat) {
     u32 state;
     u32 value;
     u32 mask;

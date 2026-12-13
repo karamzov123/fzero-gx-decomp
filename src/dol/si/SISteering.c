@@ -23,29 +23,29 @@ extern void OSSetCurrentContext(OSContext *);
 extern void __OSReschedule(void);
 extern void SISetCommand(s32 chan, u32 command);
 
-u32 fn_800136E8(u32 channel, u32 outputBytes, u32 inputBytes, void (*proc)(s32));
-void fn_8001375C(u32 channel);
+u32 __SISteeringTransfer(u32 channel, u32 outputBytes, u32 inputBytes, void (*proc)(s32));
+void __SISteeringEnable(u32 channel);
 
 s32 lbl_801A6828;
 
-void fn_800133DC(void) {
+void DefaultCallback(void) {
 }
 
-void fn_800133E0(s32 chan) {
+void ResetProc(s32 chan) {
     SISteeringControl *entry = &lbl_8015CC10[chan];
     if (entry->ret == 0 && lbl_801A6828 == 0) {
-        fn_8001375C(chan);
+        __SISteeringEnable(chan);
     }
 }
 
-s32 fn_80013428(u32 channel, void (*callback)(s32, s32)) {
+s32 SIResetSteeringAsync(u32 channel, void (*callback)(s32, s32)) {
     BOOL interrupts;
     u32 unused[2];
     s32 result;
     SISteeringControl *entry;
 
     entry = &lbl_8015CC10[channel];
-    result = callback != 0 ? (s32)callback : (s32)(u32)fn_800133DC;
+    result = callback != 0 ? (s32)callback : (s32)(u32)DefaultCallback;
     interrupts = OSDisableInterrupts();
     if (entry->callback != 0) {
         result = -2;
@@ -58,10 +58,10 @@ s32 fn_80013428(u32 channel, void (*callback)(s32, s32)) {
         return result;
     }
     entry->output[0] = 0xff;
-    fn_800136E8(channel, 1, 3, fn_800133E0);
+    __SISteeringTransfer(channel, 1, 3, ResetProc);
 }
 
-void fn_800134DC(s32 arg0, u32 arg1, OSContext *arg2) {
+void __SISteeringHandler(s32 arg0, u32 arg1, OSContext *arg2) {
     SISteeringControl *entry;
     u32 unused[2];
     OSContext context;
@@ -94,7 +94,7 @@ void fn_800134DC(s32 arg0, u32 arg1, OSContext *arg2) {
     }
 }
 
-void fn_800135CC(s32 chan, u32 type) {
+void TypeAndStatusCallback(s32 chan, u32 type) {
     SISteeringControl *entry;
 
     entry = &lbl_8015CC10[chan];
@@ -103,7 +103,7 @@ void fn_800135CC(s32 chan, u32 type) {
     }
     if ((type & 0xFFFF0000) == 0x08000000) {
         if (SITransfer(chan, entry->output, entry->outputBytes, entry->input, entry->inputBytes,
-                       (SICallback)fn_800134DC, 0) != 0) {
+                       (SICallback)__SISteeringHandler, 0) != 0) {
             return;
         }
         entry->ret = -2;
@@ -132,7 +132,7 @@ void fn_800135CC(s32 chan, u32 type) {
     }
 }
 
-u32 fn_800136E8(u32 channel, u32 outputBytes, u32 inputBytes, void (*proc)(s32)) {
+u32 __SISteeringTransfer(u32 channel, u32 outputBytes, u32 inputBytes, void (*proc)(s32)) {
     BOOL interrupts;
     SISteeringControl *entry;
 
@@ -141,12 +141,12 @@ u32 fn_800136E8(u32 channel, u32 outputBytes, u32 inputBytes, void (*proc)(s32))
     entry->proc = proc;
     entry->outputBytes = outputBytes;
     entry->inputBytes = inputBytes;
-    SIGetTypeAsync(channel, (SITypeAndStatusCallback)fn_800135CC);
+    SIGetTypeAsync(channel, (SITypeAndStatusCallback)TypeAndStatusCallback);
     OSRestoreInterrupts(interrupts);
     return 0;
 }
 
-void fn_8001375C(u32 channel) {
+void __SISteeringEnable(u32 channel) {
     u32 mask;
     u32 command;
     u32 response;

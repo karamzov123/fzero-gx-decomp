@@ -235,9 +235,9 @@ f32 lbl_801327F8[10] __attribute__((aligned(8))) = {
 };
 s32 lbl_8019E114[11];
 
-extern void fn_800137C4(s32, void *);
-extern s32 fn_80013428(s32, void *);
-extern void fn_800139E8(u32, u32, s32);
+extern void SIReadSteering(s32, void *);
+extern s32 SIResetSteeringAsync(s32, void *);
+extern void SIControlSteering(u32, u32, s32);
 extern u32 PADSetSamplingCallback(u32);
 extern f64 fn_80088598(f32, f32);
 extern f64 fn_800883E8(f64);
@@ -425,7 +425,7 @@ void fn_8006AF94(void) {
         entry = (Fn8006B048Entry *)(base + i * 0x1248);
         if (entry->flags.flag7) {
             out = (Fn8006AF94Out *)((u8 *)entry + 0xc);
-            fn_800137C4(i, out);
+            SIReadSteering(i, out);
             switch (out->status) {
             case -1:
                 entry->status.unk_9 = -1;
@@ -499,8 +499,8 @@ void fn_8006B188(void) {
             entry = (Fn8006B048Entry *)(base + i * 0x1248);
             fn_8006B92C((LGFFData *)entry->data_50);
             fn_8006B048(entry, i);
-            fn_80013428(i, fn_8006AA20);
-            fn_800137C4(i, (u8 *)entry + 0xc);
+            SIResetSteeringAsync(i, fn_8006AA20);
+            SIReadSteering(i, (u8 *)entry + 0xc);
             i++;
             off += 0x1248;
         } while (i < 4);
@@ -518,7 +518,7 @@ void fn_8006B224(void) {
         base = (u8 *)lbl_80199670;
         for (i = 0; i < 4; i++) {
             fn_8006B3F0((Fn8006B048Entry *)(base + i * 0x1248));
-            fn_800139E8(i, 0x400, 0);
+            SIControlSteering(i, 0x400, 0);
         }
         lbl_801A6C88 = 0;
     }
@@ -546,10 +546,10 @@ s32 fn_8006B294(s32 index, u32 *out) {
         *out = entry->value;
         return -3;
     }
-    if (fn_80013428(index, fn_8006AA20) != -1) {
+    if (SIResetSteeringAsync(index, fn_8006AA20) != -1) {
         fn_8006B048(entry, index);
         data = (u8 *)entry + 0xc;
-        fn_800137C4(index, data);
+        SIReadSteering(index, data);
         state = ((u8 *)lbl_80199670)[offset + 0x14];
         switch (state) {
         case -1:
@@ -1494,9 +1494,9 @@ s32 fn_8006C92C(LGFFData *arg0) {
     if (arg0->unk_EC != r) {
         arg0->unk_EC = r;
         if (r == 0) {
-            fn_800139E8(((LGSub *)arg0->unk_0->values)->unk_0, 0x400, 0);
+            SIControlSteering(((LGSub *)arg0->unk_0->values)->unk_0, 0x400, 0);
         } else {
-            fn_800139E8(((LGSub *)arg0->unk_0->values)->unk_0, 0x600, r);
+            SIControlSteering(((LGSub *)arg0->unk_0->values)->unk_0, 0x600, r);
         }
     }
     return r;

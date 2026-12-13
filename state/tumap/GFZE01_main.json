@@ -735,7 +735,7 @@
         "SIGetTypeAsync",
         "SIDecodeType",
         "SIProbe",
-        "fn_8001317C"
+        "SIGetTypeString"
       ],
       "how": {
         "donor-name": 8,
@@ -767,13 +767,13 @@
         "800137C4"
       ],
       "functions": [
-        "fn_800133DC",
-        "fn_800133E0",
-        "fn_80013428",
-        "fn_800134DC",
-        "fn_800135CC",
-        "fn_800136E8",
-        "fn_8001375C"
+        "DefaultCallback",
+        "ResetProc",
+        "SIResetSteeringAsync",
+        "__SISteeringHandler",
+        "TypeAndStatusCallback",
+        "__SISteeringTransfer",
+        "__SISteeringEnable"
       ],
       "how": {
         "sdk-order": 7
@@ -787,10 +787,10 @@
         "80013A88"
       ],
       "functions": [
-        "fn_800137C4",
+        "SIReadSteering",
         "SamplingHandler",
         "PADSetSamplingCallback",
-        "fn_800139E8"
+        "SIControlSteering"
       ],
       "how": {
         "sdk-order": 4

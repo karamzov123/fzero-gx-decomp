@@ -836,7 +836,7 @@
       "SIGetTypeAsync",
       "SIDecodeType",
       "SIProbe",
-      "fn_8001317C"
+      "SIGetTypeString"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3864,10 +3864,10 @@
     "module": "main",
     "source": "dol/si/SISteeringAuto.c",
     "symbols": [
-      "fn_800137C4",
+      "SIReadSteering",
       "SamplingHandler",
       "PADSetSamplingCallback",
-      "fn_800139E8"
+      "SIControlSteering"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -5966,13 +5966,13 @@
     "module": "main",
     "source": "dol/si/SISteering.c",
     "symbols": [
-      "fn_800133DC",
-      "fn_800133E0",
-      "fn_80013428",
-      "fn_800134DC",
-      "fn_800135CC",
-      "fn_800136E8",
-      "fn_8001375C"
+      "DefaultCallback",
+      "ResetProc",
+      "SIResetSteeringAsync",
+      "__SISteeringHandler",
+      "TypeAndStatusCallback",
+      "__SISteeringTransfer",
+      "__SISteeringEnable"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",

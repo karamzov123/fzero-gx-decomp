@@ -634,7 +634,7 @@ u32 SIDecodeType(u32 type) {
 
 u32 SIProbe(s32 chan) { return SIDecodeType(SIGetType(chan)); }
 
-char *fn_8001317C(u32 type) {
+char *SIGetTypeString(u32 type) {
     switch (SIDecodeType(type)) {
     case 0x0008:
         return "No response";

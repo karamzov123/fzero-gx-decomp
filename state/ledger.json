@@ -12106,7 +12106,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8001317C",
+   "symbol": "SIGetTypeString",
    "module": "main",
    "unit": "dol/si/SIBios.c",
    "addr": 2147561852,
@@ -12157,7 +12157,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800133DC",
+   "symbol": "DefaultCallback",
    "module": "main",
    "unit": "dol/si/SISteering.c",
    "addr": 2147562460,
@@ -12174,7 +12174,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_800133E0",
+   "symbol": "ResetProc",
    "module": "main",
    "unit": "dol/si/SISteering.c",
    "addr": 2147562464,
@@ -12191,7 +12191,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80013428",
+   "symbol": "SIResetSteeringAsync",
    "module": "main",
    "unit": "dol/si/SISteering.c",
    "addr": 2147562536,
@@ -12208,7 +12208,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800134DC",
+   "symbol": "__SISteeringHandler",
    "module": "main",
    "unit": "dol/si/SISteering.c",
    "addr": 2147562716,
@@ -12225,7 +12225,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800135CC",
+   "symbol": "TypeAndStatusCallback",
    "module": "main",
    "unit": "dol/si/SISteering.c",
    "addr": 2147562956,
@@ -12242,7 +12242,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800136E8",
+   "symbol": "__SISteeringTransfer",
    "module": "main",
    "unit": "dol/si/SISteering.c",
    "addr": 2147563240,
@@ -12259,7 +12259,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8001375C",
+   "symbol": "__SISteeringEnable",
    "module": "main",
    "unit": "dol/si/SISteering.c",
    "addr": 2147563356,
@@ -12276,7 +12276,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800137C4",
+   "symbol": "SIReadSteering",
    "module": "main",
    "unit": "dol/si/SISteeringAuto.c",
    "addr": 2147563460,
@@ -12327,7 +12327,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800139E8",
+   "symbol": "SIControlSteering",
    "module": "main",
    "unit": "dol/si/SISteeringAuto.c",
    "addr": 2147564008,
@@ -125734,7 +125734,7 @@
   },
   {
    "id": 30,
-   "symbol": "fn_800133DC",
+   "symbol": "DefaultCallback",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -261730,7 +261730,7 @@
   },
   {
    "id": 6506,
-   "symbol": "fn_800133E0",
+   "symbol": "ResetProc",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -265930,7 +265930,7 @@
   },
   {
    "id": 6706,
-   "symbol": "fn_800136E8",
+   "symbol": "__SISteeringTransfer",
    "agent": "stmw1-codex-6",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -268030,7 +268030,7 @@
   },
   {
    "id": 6806,
-   "symbol": "fn_800137C4",
+   "symbol": "SIReadSteering",
    "agent": "stmw1-codex-110",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -275926,7 +275926,7 @@
   },
   {
    "id": 7182,
-   "symbol": "fn_80013428",
+   "symbol": "SIResetSteeringAsync",
    "agent": "small1-codex-135",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -275947,7 +275947,7 @@
   },
   {
    "id": 7183,
-   "symbol": "fn_800134DC",
+   "symbol": "__SISteeringHandler",
    "agent": "small1-codex-136",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -275968,7 +275968,7 @@
   },
   {
    "id": 7184,
-   "symbol": "fn_8001375C",
+   "symbol": "__SISteeringEnable",
    "agent": "small1-codex-137",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -276010,7 +276010,7 @@
   },
   {
    "id": 7186,
-   "symbol": "fn_800139E8",
+   "symbol": "SIControlSteering",
    "agent": "small1-codex-139",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -300811,7 +300811,7 @@
   },
   {
    "id": 8367,
-   "symbol": "fn_8001375C",
+   "symbol": "__SISteeringEnable",
    "agent": "luna128c-codex-115",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -318010,7 +318010,7 @@
   },
   {
    "id": 9186,
-   "symbol": "fn_8001375C",
+   "symbol": "__SISteeringEnable",
    "agent": "near95-under500-20260910-001452-codex-61",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -318094,7 +318094,7 @@
   },
   {
    "id": 9190,
-   "symbol": "fn_800137C4",
+   "symbol": "SIReadSteering",
    "agent": "near95-under500-20260910-001452-codex-66",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -322399,7 +322399,7 @@
   },
   {
    "id": 9395,
-   "symbol": "fn_80013428",
+   "symbol": "SIResetSteeringAsync",
    "agent": "near95-under500-20260910-001452-codex-271",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -324520,7 +324520,7 @@
   },
   {
    "id": 9496,
-   "symbol": "fn_8001375C",
+   "symbol": "__SISteeringEnable",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-61",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -324646,7 +324646,7 @@
   },
   {
    "id": 9502,
-   "symbol": "fn_800137C4",
+   "symbol": "SIReadSteering",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-66",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -329749,7 +329749,7 @@
   },
   {
    "id": 9745,
-   "symbol": "fn_80013428",
+   "symbol": "SIResetSteeringAsync",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-271",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -330274,7 +330274,7 @@
   },
   {
    "id": 9770,
-   "symbol": "fn_8001375C",
+   "symbol": "__SISteeringEnable",
    "agent": "shadow-deepseek-near95-retry-20260910-084656-codex-30",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -334117,7 +334117,7 @@
   },
   {
    "id": 9953,
-   "symbol": "fn_80013428",
+   "symbol": "SIResetSteeringAsync",
    "agent": "shadow-deepseek-near95-isolated-20260910-090055-codex-64",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -336196,7 +336196,7 @@
   },
   {
    "id": 10052,
-   "symbol": "fn_800135CC",
+   "symbol": "TypeAndStatusCallback",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-32",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -345919,7 +345919,7 @@
   },
   {
    "id": 10515,
-   "symbol": "fn_800134DC",
+   "symbol": "__SISteeringHandler",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-317",
    "harness": null,
    "model": null,
@@ -347452,7 +347452,7 @@
   },
   {
    "id": 10588,
-   "symbol": "fn_800134DC",
+   "symbol": "__SISteeringHandler",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-317",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -351610,7 +351610,7 @@
   },
   {
    "id": 10786,
-   "symbol": "fn_8001375C",
+   "symbol": "__SISteeringEnable",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-540",
    "harness": null,
    "model": null,
@@ -352744,7 +352744,7 @@
   },
   {
    "id": 10840,
-   "symbol": "fn_8001375C",
+   "symbol": "__SISteeringEnable",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-540",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -371266,7 +371266,7 @@
   },
   {
    "id": 11722,
-   "symbol": "fn_800139E8",
+   "symbol": "SIControlSteering",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-365",
    "harness": null,
    "model": null,
@@ -383173,7 +383173,7 @@
   },
   {
    "id": 12289,
-   "symbol": "fn_800139E8",
+   "symbol": "SIControlSteering",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-265",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -406378,7 +406378,7 @@
   },
   {
    "id": 13394,
-   "symbol": "fn_8001317C",
+   "symbol": "SIGetTypeString",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-578",
    "harness": "codex",
    "model": "deepseek-flash",
