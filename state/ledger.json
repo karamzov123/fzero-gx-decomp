@@ -12975,7 +12975,7 @@
   {
    "symbol": "C_MTXFrustum",
    "module": "main",
-   "unit": "dol/C_MTXFrustum.c",
+   "unit": "dol/mtx/mtx44.c",
    "addr": 2147573116,
    "size": 156,
    "status": "matched",
@@ -12992,7 +12992,7 @@
   {
    "symbol": "C_MTXPerspective",
    "module": "main",
-   "unit": "dol/C_MTXFrustum.c",
+   "unit": "dol/mtx/mtx44.c",
    "addr": 2147573272,
    "size": 208,
    "status": "matched",
@@ -13009,7 +13009,7 @@
   {
    "symbol": "C_MTXOrtho",
    "module": "main",
-   "unit": "dol/C_MTXFrustum.c",
+   "unit": "dol/mtx/mtx44.c",
    "addr": 2147573480,
    "size": 152,
    "status": "matched",

@@ -1104,7 +1104,7 @@ dol/axart/axart.c:
 	.sbss       start:0x801A6B90 end:0x801A6B98 align:4
 	.sdata2     start:0x801A7000 end:0x801A7028 align:8
 
-dol/C_MTXFrustum.c:
+dol/mtx/mtx44.c:
 	.text       start:0x80015D7C end:0x80015F80 align:4
 	.sdata2     start:0x801A6F60 end:0x801A6F78 align:8
 

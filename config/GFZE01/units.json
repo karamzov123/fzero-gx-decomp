@@ -715,7 +715,7 @@
   },
   {
     "module": "main",
-    "source": "dol/C_MTXFrustum.c",
+    "source": "dol/mtx/mtx44.c",
     "symbols": [
       "C_MTXFrustum",
       "C_MTXPerspective",
