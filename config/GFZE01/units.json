@@ -7978,7 +7978,9 @@
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
-      "-inline on,noauto"
+      "-inline on,noauto",
+      "-fp_contract",
+      "off"
     ]
   },
   {
