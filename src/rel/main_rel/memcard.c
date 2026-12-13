@@ -10498,15 +10498,9 @@ typedef void (*MemcardChannelFunc)(fn_1_B4AC0_Channel *);
  * WARNING: compiler-diff device, not original code. Super Monkey Ball's game code uses no such intrinsic. Retail inserts each field into a
  * fresh zero that plain masks fold away and that bit-field stores share between the two arms; GXTev.c's register
  * field macro is built on the same intrinsic. No retail name proves it. */
-#ifdef __MWERKS__
-#define PAD_FIELD_INSERT(reg, val, rot, mb, me) ((reg) = __rlwimi((reg), (val), (rot), (mb), (me)))
+#define PAD_FIELD_INSERT(reg, val, rot, mb, me) ((reg) = PPC_RLWIMI((reg), (val), (rot), (mb), (me)))
 #define SET_DIRS_LOW(val) PAD_FIELD_INSERT(lbl_1_bss_77309, (val), 0, 28, 31)
 #define SET_DIRS_HIGH(buttons) PAD_FIELD_INSERT(lbl_1_bss_77309, (buttons), 28, 24, 27)
-#else
-/* Other compilers (ports): the same fields with masks. */
-#define SET_DIRS_LOW(val) (lbl_1_bss_77309 = (lbl_1_bss_77309 & 0xF0) | ((val) & 0xF))
-#define SET_DIRS_HIGH(buttons) (lbl_1_bss_77309 = (lbl_1_bss_77309 & 0x0F) | (((buttons) >> 4) & 0xF0))
-#endif
 
 static inline void fn_1_B4AC0_closeChannel(fn_1_B4AC0_Channel *c) {
     s32 r;
@@ -12333,7 +12327,7 @@ fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(85)][lbl_801A66B4]);
 #endif
 #if VERSION == VERSION_JPN
 fn_1_496FC((slide + 255), y);
-fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], __abs(*a));
+fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(*a));
 #else
 fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
 fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
@@ -12351,7 +12345,7 @@ fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(84)][lbl_801A66B4]);
 #endif
 #if VERSION == VERSION_JPN
 fn_1_496FC((slide + 255), y);
-fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], __abs(*b));
+fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(*b));
 #else
 fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
 fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
@@ -12369,7 +12363,7 @@ fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(83)][lbl_801A66B4]);
 #endif
 #if VERSION == VERSION_JPN
 fn_1_496FC((slide + 255), y);
-fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], __abs(*c));
+fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(*c));
 #else
 fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
 fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
@@ -12387,7 +12381,7 @@ fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(82)][lbl_801A66B4]);
 #endif
 #if VERSION == VERSION_JPN
 fn_1_496FC((slide + 255), y);
-fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], __abs(*d));
+fn_1_4AE0C(lbl_1_data_3B74C[83][lbl_801A66B4], PPC_ABS(*d));
 #else
 fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
 fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);
@@ -12405,7 +12399,7 @@ fn_1_4AE0C(lbl_1_data_3B74C[MC_RAW(81)][lbl_801A66B4]);
 #endif
 #if VERSION == VERSION_JPN
 fn_1_496FC((slide + 255), y);
-fn_1_4AE0C(lbl_1_data_3B74C[84][lbl_801A66B4], __abs(*e));
+fn_1_4AE0C(lbl_1_data_3B74C[84][lbl_801A66B4], PPC_ABS(*e));
 #else
 fn_1_496FC((slide + VERSION_SELECT(255, 285, 255)), y);
 fn_1_4AE0C(lbl_1_data_3B74C[MC_ID(87)][lbl_801A66B4]);

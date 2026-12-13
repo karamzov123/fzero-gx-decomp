@@ -19,6 +19,7 @@
 #define PPC_CNTLZW(x) __cntlzw(x)
 #define PPC_RLWINM(x, sh, mb, me) __rlwinm((x), (sh), (mb), (me))
 #define PPC_RLWNM(x, sh, mb, me) __rlwnm((x), (sh), (mb), (me))
+#define PPC_RLWIMI(dst, src, sh, mb, me) __rlwimi((dst), (src), (sh), (mb), (me))
 #define PPC_LWBRX(base, off) __lwbrx((base), (off))
 #define PPC_LHBRX(base, off) __lhbrx((base), (off))
 #define PPC_STWBRX(val, base, off) __stwbrx((val), (base), (off))
@@ -69,6 +70,11 @@ static inline u32 ppc_rlwnm(u32 x, u32 sh, u32 mb, u32 me) {
     return rot & mask;
 }
 
+static inline u32 ppc_rlwimi(u32 dst, u32 src, u32 sh, u32 mb, u32 me) {
+    u32 mask = ppc_rlwnm(0xFFFFFFFFU, 0, mb, me);
+    return (dst & ~mask) | ppc_rlwnm(src, sh, mb, me);
+}
+
 static inline u32 ppc_lwbrx(const void *base, s32 off) {
     const u8 *p = (const u8 *)base + off;
     return ((u32)p[0]) | ((u32)p[1] << 8) | ((u32)p[2] << 16) | ((u32)p[3] << 24);
@@ -104,6 +110,7 @@ static inline void ppc_dcbt(const void *base, s32 off) {
 #define PPC_CNTLZW(x) ppc_cntlzw((u32)(x))
 #define PPC_RLWINM(x, sh, mb, me) ppc_rlwnm((u32)(x), (u32)(sh), (u32)(mb), (u32)(me))
 #define PPC_RLWNM(x, sh, mb, me) ppc_rlwnm((u32)(x), (u32)(sh), (u32)(mb), (u32)(me))
+#define PPC_RLWIMI(dst, src, sh, mb, me) ppc_rlwimi((dst), (src), (sh), (mb), (me))
 #define PPC_LWBRX(base, off) ppc_lwbrx((base), (off))
 #define PPC_LHBRX(base, off) ppc_lhbrx((base), (off))
 #define PPC_STWBRX(val, base, off) ppc_stwbrx((u32)(val), (base), (off))
