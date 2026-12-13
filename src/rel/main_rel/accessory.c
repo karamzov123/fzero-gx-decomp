@@ -1,6 +1,7 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "types.h"
+#include "rel/main_rel/part_display.h"
 #include "version.h"
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
@@ -3962,7 +3963,6 @@ extern void fn_1_10688C(void);
 extern void fn_1_106B68(void);
 extern void fn_1_106DB4(void);
 extern u32 fn_1_1071E8(u8 *, u32, void *, void *, void *);
-extern s32 fn_1_14D670(void);
 extern u8 *fn_1_14F04(void);
 extern void fn_1_3EF14(void *);
 extern s16 fn_1_3F0C8(void);
@@ -4199,7 +4199,6 @@ void fn_1_128884(void *arg0, void *arg1, int type);
 f32 fn_1_1289BC(const Point1024C4 *a, const Point1024C4 *b);
 f32 fn_1_1289F0(Vec3 *a, Vec3 *b, Vec3 *c);
 f32 fn_1_128AAC(s32 exponent, f32 value);
-s32 fn_1_128B00(s16 value);
 void fn_1_128B60(u8 *a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4, u8 *a5, u8 *a6, u8 *a7, u8 *a8, u8 *a9);
 u8 fn_1_128DD8(u8 value);
 u8 fn_1_128E10(u8 value);
@@ -16490,7 +16489,7 @@ f32 fn_1_128AAC(s32 exponent, f32 value) {
     return 1.0f / result;
 }
 
-s32 fn_1_128B00(s16 value) {
+s16 fn_1_128B00(s16 value) {
     switch (value) {
     case 0:
         return 7;

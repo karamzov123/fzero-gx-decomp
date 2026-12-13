@@ -15014,17 +15014,7 @@
     "module": "main_rel",
     "source": "rel/main_rel/sel_static_disp_c/fn_1_14BCBC.c",
     "symbols": [
-      "fn_1_14BCBC"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/sel_static_disp_c.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp_c/fn_1_14BD44.c",
-    "symbols": [
+      "fn_1_14BCBC",
       "fn_1_14BD44",
       "fn_1_14BD74"
     ],
@@ -15295,28 +15285,8 @@
     "module": "main_rel",
     "source": "rel/main_rel/sel_static_disp_c/fn_1_14F118.c",
     "symbols": [
-      "fn_1_14F118"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/sel_static_disp_c.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp_c/fn_1_14F19C.c",
-    "symbols": [
-      "fn_1_14F19C"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/sel_static_disp_c.c"
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp_c/fn_1_14F270.c",
-    "symbols": [
+      "fn_1_14F118",
+      "fn_1_14F19C",
       "fn_1_14F270"
     ],
     "status": "matching",

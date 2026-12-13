@@ -202,9 +202,6 @@ rel/main_rel/sel_static_disp_c/fn_1_14AE94.c:
 rel/main_rel/sel_static_disp_c/fn_1_14B4FC.c:
 	.text       start:0x0014B4FC end:0x0014B93C align:4
 
-rel/main_rel/sel_static_disp_c/fn_1_14BD44.c:
-	.text       start:0x0014BD44 end:0x0014BD94 align:4
-
 rel/main_rel/sel_static_disp_c/fn_1_14C7F4.c:
 	.text       start:0x0014C7F4 end:0x0014CEB8 align:4
 
@@ -215,10 +212,7 @@ rel/main_rel/sel_static_disp_c/fn_1_14E198.c:
 	.text       start:0x0014E198 end:0x0014E1E0 align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14F118.c:
-	.text       start:0x0014F118 end:0x0014F19C
-
-rel/main_rel/sel_static_disp_c/fn_1_14F19C.c:
-	.text       start:0x0014F19C end:0x0014F270
+	.text       start:0x0014F118 end:0x0014F344 align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14F344.c:
 	.text       start:0x0014F344 end:0x0014F608 align:4
@@ -260,7 +254,7 @@ rel/main_rel/sel_static_disp_c/fn_1_14BE30.c:
 	.text       start:0x0014BE30 end:0x0014BED0 align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14BCBC.c:
-	.text       start:0x0014BCBC end:0x0014BD44 align:4
+	.text       start:0x0014BCBC end:0x0014BD94 align:4
 
 rel/main_rel/burner.c:
 	.text       start:0x000981C4 end:0x0009A1E8 align:4
@@ -322,9 +316,6 @@ rel/main_rel/sel_static_disp_c/fn_1_14A284.c:
 
 rel/main_rel/sel_static_disp/fn_1_13F72C.c:
 	.text       start:0x0013F72C end:0x0013FB24 align:4
-
-rel/main_rel/sel_static_disp_c/fn_1_14F270.c:
-	.text       start:0x0014F270 end:0x0014F344 align:4
 
 rel/main_rel/sel_static_disp_c/fn_1_14A1AC.c:
 	.text       start:0x0014A1AC end:0x0014A284 align:4

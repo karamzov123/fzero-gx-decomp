@@ -1,6 +1,7 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
 #include "types.h"
+#include "rel/main_rel/part_display.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/gx.h"
@@ -145,9 +146,6 @@ extern u8 lbl_1_bss_7EFD8[];
 
 extern void fn_1_14D728(void *, u32);
 extern void fn_1_14DBCC(void *);
-extern void fn_1_14DE80(void *, void **, void **, s32, f32);
-extern void fn_1_14E054(void *, void *, s32, f32);
-extern void fn_1_14E198(void *, void *, s32, f32);
 extern void fn_1_2C688(void *);
 extern void fn_1_3308(void);
 extern u8 *fn_1_36AD0(void);

@@ -1,5 +1,6 @@
 #include "scene_id.h"
 #include "types.h"
+#include "rel/main_rel/part_display.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
@@ -77,9 +78,6 @@ extern void fn_1_F7870(PPLight *);
 extern void fn_1_151BDC(void *);
 extern void mathutil_mtxA_rotate_x(s16);
 extern void mathutil_mtxA_rotate_y(s16);
-extern void fn_1_14DE80(void *, void *, void *, s16, f32);
-extern void fn_1_14E054(void *, void *, s16, f32);
-extern void fn_1_14E198(void *, void *, s16, f32);
 extern void fn_1_A514C(s32);
 extern Obj_1_bss_8B3A0 lbl_1_bss_8B3A0;
 extern s16 lbl_1_bss_962;
@@ -260,11 +258,9 @@ typedef struct fn_14_1090_Row {
 } fn_14_1090_Row;
 extern u8 fn_14_DF70(void);
 extern u32 lbl_801A63C0;
-extern s16 fn_1_128B00(s16);
 extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12CB04(s16);
 extern s16 fn_1_12CCB0(s16, s16);
-extern s16 fn_1_14F270(s16, s16, u32);
 extern u16 fn_1_A5D88(void);
 extern u32 fn_1_41488(void *, const char *);
 extern u8 *fn_1_36AD0(void);
@@ -279,7 +275,6 @@ extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_128B60(u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *);
 extern s16 fn_1_14F19C(s16, s16, u32);
 extern s16 fn_1_14D5CC(s16, u32, u32);
-extern s16 fn_1_14D670(void);
 extern u32 fn_1_14D6D8(s16);
 extern u32 fn_1_151BE8(s16, s16);
 extern void fn_1_12B4EC(s16, s16);
@@ -2165,8 +2160,8 @@ s32 fn_14_3AE8(s16 *arg0) {
     mathutil_mtxA_rotate_y(182.04445f * ang);
     {
         static const PPVec zero = {0.0f, 0.0f, 0.0f};
-        u32 zc = 0;
-        u32 z8 = 0;
+        void *zc = 0;
+        void *z8 = 0;
 
         rot = zero;
 
@@ -2244,8 +2239,8 @@ s32 fn_14_4008(void) {
     f32 y;
     f32 x;
     f32 scale;
-    s32 sel0;
-    s32 sel1;
+    void *sel0;
+    void *sel1;
     s16 a;
     s16 b;
     s16 c;
@@ -2295,7 +2290,7 @@ s32 fn_14_4008(void) {
     } else {
         fn_1_151BDC(&lbl_14_bss_180);
     }
-    fn_1_14E054(&((PPPart (*)[3])lbl_14_bss_8340)[b], (void *)sel0, lbl_14_data_2F36, 1.0f);
+    fn_1_14E054(&((PPPart (*)[3])lbl_14_bss_8340)[b], sel0, lbl_14_data_2F36, 1.0f);
     lbl_8006DBE4();
 
     if (((PPPart (*)[3])lbl_14_bss_8340)[c][2].id == fn_1_14F270(fn_1_128B00(2), 2, 0x80000000)) {
@@ -2303,7 +2298,7 @@ s32 fn_14_4008(void) {
     } else {
         fn_1_151BDC(&lbl_14_bss_180);
     }
-    fn_1_14E198(&((PPPart (*)[3])lbl_14_bss_8340)[c], (void *)sel1, lbl_14_data_2F36, 1.0f);
+    fn_1_14E198(&((PPPart (*)[3])lbl_14_bss_8340)[c], sel1, lbl_14_data_2F36, 1.0f);
     lbl_8006DC20();
     return 0;
 }

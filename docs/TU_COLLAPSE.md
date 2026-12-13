@@ -4184,3 +4184,35 @@ The tool compared affected MWCC objects in their matching regions before writing
 Four compiler-local pool names changed in two units, with the same defining
 section and offset and the same retail targets. USA, Japan and PAL each passed
 16/16 retail hashes and lint reported zero findings.
+
+## 2026-12-13 — Selection display part interfaces and adjacent units
+
+Starting at `68f14c51b`, the six-argument declaration of `fn_1_14A9D0` in
+`sel_static_disp_b.c` agrees with all its calls. Its old K&R definition had an
+unused seventh parameter. The missing prototype in the shared prologue added a
+byte mask to the calls in four units. The selection count in `fn_1_14B93C`
+comes from byte loads. The name entry code uses the game record at offsets
+0xE0 and 0xE2 and passes the encoded name to the unsigned-byte validator.
+
+The body, cockpit and booster wrapper pairs pass alpha through f1. See calls in
+`bg_cas_c.c`, `toolkit_b.c` and `operation.c`, the comparisons in
+`fn_1_14DEC8`, `fn_1_14E09C`, `fn_1_14E1E0` and the scale argument to
+`fn_1_55FF0` in `objput.c`. The part record accesses at +0x344, +8, +0
+now use one model slot type. The selection table numbers passed to
+`fn_1_14F118` and `fn_1_14F270` are signed halfword indices. The default
+part ordinal in `fn_1_128B00` comes from constants or `fn_1_14D670`.
+Declaring the result as a byte in sel added a mask in `fn_10_3954` and
+`fn_10_75D4` when switching to the shared table interface.
+
+Use `tools/consolidate/nopro_retire.py --fix --apply` after reconciling the
+declarations, with `rel/main_rel/sel_static_disp_c.c` as the TU. Before merging,
+`tools/consolidate/decl_prune.py --blocks --apply` on the two display files
+removed 1,301 declarations in sel_static_disp_c and 1,054 in sel_static_disp.
+The pass retains static primers and compares MWCC objects for every matching
+region. Replayed the former from its intermediate source in a fresh worktree.
+With `relmerge.py --keep` excluding units outside each range, merged
+0x14BCBC..0x14BD94 (two units) and 0x14F118..0x14F344 (three units) into
+one object each across all regions. No new fragments or pool maps.
+
+Project scope changed from 554 to 551 code units and 121 to 91 noprologue
+blocks. All three regions passed 16/16 hashes and lint reported zero findings.

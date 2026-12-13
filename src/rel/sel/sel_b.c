@@ -13,6 +13,7 @@
 #define SEL_PAL(usa, pal) (usa)
 #endif
 #include "types.h"
+#include "rel/main_rel/part_display.h"
 #include "ppc_intrinsics.h"
 #include "rel/sel/globals.h"
 #include "rel/customize/toolkit_render.h"
@@ -2402,8 +2403,6 @@ extern u8 lbl_10_bss_51748[6];
 extern void fn_1_EC910(void);
 extern void fn_1_7B4C0(void);
 extern void fn_10_BEF0();
-extern s32 fn_1_128B00(s16 value);
-extern s16 fn_1_14F270(s16 wanted, void *arg, u32 mask);
 extern u32 fn_1_151BE8(s16 arg0, s16 arg1);
 extern void fn_1_152970(s16 *, s16 *, s32, s32, fn_10_3A98_SelSlot *, s16, s16);
 extern int fn_1_B7E98(int index);
@@ -2639,7 +2638,6 @@ extern void fn_1_144F40(int, u8 *);
 extern void fn_10_266AC(void);
 extern u32 *fn_1_156198(u32 arg0);
 extern u64 fn_1_15AC10(void);
-extern s16 fn_1_14F118(s16 value, void *table);
 extern void fn_1_1598C4(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, u32 arg7, u64 arg8, u8 arg10);
 extern void fn_1_159AE0(void);
 extern void fn_10_22998(u32 * arg0);
@@ -10201,9 +10199,9 @@ void fn_10_2287C(void) {
         fn_10_22998( (u32 *)(fn_10_2287C_SelObject *)(object));
     } else {
         if (object->type >= 0x29) {
-            a = fn_1_14F118(object->field_1d, (void *)(int)(0));
-            b = fn_1_14F118(object->field_1e, (void *)(int)(1));
-            c = fn_1_14F118(object->field_1f, (void *)(int)(2));
+            a = fn_1_14F118(object->field_1d, 0);
+            b = fn_1_14F118(object->field_1e, 1);
+            c = fn_1_14F118(object->field_1f, 2);
         } else {
             a = b = c = 0;
         }

@@ -13,6 +13,7 @@ Run from the repository root; dry-run first.
 | `apply_reloc_derived_multi_primer.py [--dry-run]` | pooled REL merges; pool maps re-derived from relocations |
 | `apply_reloc_derived_dol_mm.py [--dry-run]` | the same for dol/ and movie_module/ |
 | `apply_multisection_rels.py`, `apply_multisection_dol_mm.py` | merges whose `.data/.rodata/.bss` must also be contiguous |
+| `decl_prune.py --blocks [--apply] TU...` | After configuring GFZE01 and running `ninja build.ninja`, drop unused declarations inside blocks. Keep functions and references from other blocks in the same unit. Check each affected object's sections, relocations, definitions and pool bindings across matching regions before writing the file. |
 | `nopro_retire.py [--fix] [--prune] [--apply] [TU...]` | drops `noprologue` when the prologue-deduped block leaves the unit's object identical; `--fix` reconciles duplicate/retyped declarations (`declfix.py`, cast views disabled). With `--prune`, discard shared declarations unused by blocks that include the prologue. Apply checks every affected object in its matching regions and updates literal names by section and offset. |
 | `devprobe.py` | removes each pragma device's pragma and reports whether the unit's object is unchanged |
 | `devprobe_tokens.py` | the same for `volatile` and one-member-carrier devices |

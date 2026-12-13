@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/part_display.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
 #include "psvec.h"
@@ -232,9 +233,6 @@ extern void mathutil_mtxA_rotate_y(s16);
 extern void fn_80072558(void);
 extern void lbl_8006DB74(void *);
 extern void lbl_8006DBAC(void *);
-extern void fn_1_14DE80(void *, void **, void **, s32, f32);
-extern void fn_1_14E054(void *, Vec *, s32, f32);
-extern void fn_1_14E198(void *, Vec *, s32, f32);
 extern void fn_1_55210(void *);
 extern void fn_1_FCFA4(void *);
 extern void fn_1_FD388(void *, f32);

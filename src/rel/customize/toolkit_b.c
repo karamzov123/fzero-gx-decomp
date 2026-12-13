@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "rel/main_rel/part_display.h"
 #include "version.h"
 #include "game/pad.h"
 #include "rel/customize/globals.h"
@@ -940,7 +941,6 @@ typedef void (*fn_3_1D338_F_fn_1_495C8)(s32);
 typedef f32 (*fn_3_1D338_F_lbl_8006D188)(s32);
 typedef u8  fn_3_1EC2C_V_lbl_801A66B4[0x4];
 typedef void (*fn_3_1EC2C_F_fn_8006F038)(fn_3_1EC2C_Vec3 *, fn_3_1EC2C_Vec3 *, s16);
-typedef s16 (*fn_3_1EC2C_F_fn_1_14F118)(s16, s16);
 typedef u8  fn_3_1F81C_V_lbl_801A66B4[0x4];
 typedef f32 (*fn_3_1F81C_F_lbl_8006D188)(s16);
 typedef void (*fn_3_1F81C_F_fn_1_56018)(s32);
@@ -1177,10 +1177,6 @@ extern void mathutil_mtxA_rotate_x(s32);
 extern void mathutil_mtxA_rotate_y(s32);
 void fn_3_1F81C(void);
 extern void fn_1_55FF0(f32);
-extern s16 fn_1_14F118(s16, void *);
-extern void fn_1_14DE80(void *, void *, void *, s16, f32);
-extern void fn_1_14E054(void *, fn_3_1EC2C_Vec3 *, s16, f32);
-extern void fn_1_14E198(void *, fn_3_1EC2C_Vec3 *, s16, f32);
 extern void fn_1_870BC(fn_1_568F8_Data *, s8, void *, s32, u8, f32);
 extern void C_MTXOrtho(fn_1_568F8_Mtx44 *, f32, f32, f32, f32, f32, f32);
 extern void fn_800737E4(fn_1_568F8_Mtx44 *, s32);
@@ -1198,11 +1194,8 @@ extern void fn_80072558(void);
 extern void lbl_8006E14C(f32);
 extern void lbl_8006DB74(void *);
 extern void fn_1_151BDC(u32);
-extern void fn_1_14DEA4(void *,void **,void **,s16,f32);
 extern void lbl_8006DAEC(void);
-extern void fn_1_14E078(void *,void *,s16,f32);
 extern void lbl_8006DB30(void);
-extern void fn_1_14E1BC(void *,void *,s16,f32);
 extern void lbl_8006DBAC(void *);
 extern void fn_1_FCFA4(void *);
 extern void fn_1_14E2DC(void *, s16, f32);
@@ -2391,21 +2384,21 @@ s32 fn_3_1EC2C(void) {
     fn_1_55FF0(lbl_3_bss_18 / 10.0f);
 
     {
-    u32 out1 = 0;
-    u32 out0 = 0;
+    void *out1 = 0;
+    void *out0 = 0;
     fn_3_1EC2C_Vec3 color = {0.0f, 0.0f, 0.0f};
     s16 kind = entry->unk_2;
     switch (kind) {
     case 0:
-        fn_1_14DE80(&(*(u8 (*)[])&lbl_3_bss_6DE20)[((fn_3_1EC2C_F_fn_1_14F118)fn_1_14F118)(entry->unk_0, kind) * 0xA20], &out1, &out0,
+        fn_1_14DE80(&(*(u8 (*)[])&lbl_3_bss_6DE20)[fn_1_14F118(entry->unk_0, kind) * 0xA20], &out1, &out0,
                     lbl_3_bss_20848, 1.0f);
         break;
     case 1:
-        fn_1_14E054(&(*(u8 (*)[])&lbl_3_bss_6DE20)[((fn_3_1EC2C_F_fn_1_14F118)fn_1_14F118)(entry->unk_0, kind) * 0xA20], &color,
+        fn_1_14E054(&(*(u8 (*)[])&lbl_3_bss_6DE20)[fn_1_14F118(entry->unk_0, kind) * 0xA20], &color,
                     lbl_3_bss_20848, 1.0f);
         break;
     case 2:
-        fn_1_14E198(&(*(u8 (*)[])&lbl_3_bss_6DE20)[((fn_3_1EC2C_F_fn_1_14F118)fn_1_14F118)(entry->unk_0, kind) * 0xA20], &color,
+        fn_1_14E198(&(*(u8 (*)[])&lbl_3_bss_6DE20)[fn_1_14F118(entry->unk_0, kind) * 0xA20], &color,
                     lbl_3_bss_20848, 1.0f);
         break;
     }

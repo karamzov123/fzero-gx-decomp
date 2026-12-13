@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/part_display.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/hw_regs.h"
 #include "mathutil_lc.h"
@@ -179,9 +180,6 @@ extern f32 fn_1_843BC(void *);
 extern void fn_1_87238(void *car, s8, f32);
 extern void *fn_1_14DD68(void *arg0);
 extern void *fn_1_14DDF4(void *arg0);
-extern void fn_1_14DE80(void *, void *, void *, s32, f32);
-extern void fn_1_14E054(void *, void *, s32, f32);
-extern void fn_1_14E198(void *, void *, s32, f32);
 
 void fn_1_FC4E0(void *arg0, int arg1);
 void fn_1_FC51C(void);
@@ -841,8 +839,8 @@ void fn_1_FDC00(CasRacerObj **arg0, struct fn_1_FDC00_Arg1 *arg1, f32 arg2) {
     s8 v3;
     s16 v4;
     CasTriple loc_10;
-    u32 loc_C;
-    u32 loc_8;
+    void *loc_C;
+    void *loc_8;
     if (arg0 != 0) {
         v0 = *arg0;
         v3 = (s8)v0->unk_3BA;

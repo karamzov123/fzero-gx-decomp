@@ -1,4 +1,5 @@
 #include "types.h"
+#include "rel/main_rel/part_display.h"
 #include "version.h"
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
@@ -2227,8 +2228,6 @@ extern void fn_1_13F81C(void);
 extern void fn_1_13F948(void);
 extern void fn_1_FE004(void);
 extern void fn_10_2324C(void);
-extern u8 fn_1_128B00(s16);
-extern s16 fn_1_14F270(u8, s16, u32);
 extern u32 fn_1_151BE8(u8, s32);
 extern int lbl_1_bss_7180C;
 extern int fn_1_B7E98(int);
