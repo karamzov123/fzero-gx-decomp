@@ -759,7 +759,7 @@
   },
   {
     "module": "main",
-    "source": "dol/MWTRACE.c",
+    "source": "dol/trk/MWTrace.c",
     "symbols": [
       "MWTRACE"
     ],

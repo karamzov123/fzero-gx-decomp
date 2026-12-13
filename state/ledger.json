@@ -44391,7 +44391,7 @@
   {
    "symbol": "MWTRACE",
    "module": "main",
-   "unit": "dol/MWTRACE.c",
+   "unit": "dol/trk/MWTrace.c",
    "addr": 2148067016,
    "size": 80,
    "status": "matched",

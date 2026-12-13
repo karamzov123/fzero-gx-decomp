@@ -528,7 +528,7 @@ dol/runtime/w_log10.c:
 dol/runtime/w_pow.c:
 	.text       start:0x80088598 end:0x800885B8 align:4
 
-dol/MWTRACE.c:
+dol/trk/MWTrace.c:
 	.text       start:0x8008E6C8 end:0x8008E718 align:4
 
 dol/trk/MWCriticalSection_gc.c:
