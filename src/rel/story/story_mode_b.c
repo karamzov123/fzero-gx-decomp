@@ -138,7 +138,7 @@ extern void fn_1_8B880(void);
 extern void *fn_1_214C4(void *,u32,f32);
 extern u32 fn_1_17920(void *,u32,f32);
 extern u8 *fn_1_14F04(void);
-extern void fn_1_207DC(void *,void *,f32);
+extern void fn_1_207DC(void *,f32,void *);
 extern void fn_1_25004(void *);
 extern void fn_1_8D988(void);
 extern void fn_1_8DAB4(void);
@@ -1049,7 +1049,7 @@ for(i=first;i<=end;i++) {
         flags=fn_1_864E8(index);
         entry=fn_1_214C4(&result,0,x);
         fn_1_17920(entry,0,result);
-        fn_1_207DC((fn_1_14F04()+0x400),&pos,z);
+        fn_1_207DC((fn_1_14F04()+0x400),z,&pos);
         fn_1_85F90(car,entry,y,pos.x,pos.y,pos.z);
         fn_1_8B880();
         car->flags=flags|(car->flags&0x400);
