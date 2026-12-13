@@ -10485,6 +10485,9 @@ asm void fn_1_892E8(register u32 *p, register u32 val) {
 
 /* fzgx:begin fn_1_892FC */
 #include "mathutil_lc.h"
+#include "mathutil_dot_3.h"
+#include "mathutil_mtxA_get_translate_vec.h"
+#include "mathutil_mtxA_set_translate_at.h"
 /* Unknown retail function: the retail link removed it and no surviving code holds a copy of it.
    Its literals are .rodata 3C34..3C38 (200.0f, 40000.0f), created before fn_1_892FC's local initializer table (.rodata 3C3C).
    The retail body is not known: this placeholder only recreates the literals 3C34..3C38 in retail order.
@@ -10510,23 +10513,6 @@ static inline s32 fn_1_892FC_nonfinite(f32 x) {
     return !((*(s32 *)&x & 0x7F800000) != 0x7F800000);
 }
 
-/* translation column of the current matrix in the locked cache */
-
-static inline void fn_1_892FC_set_translate(Vec3 *v) {
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-
-    mathutilData->mtxA[0][3] = x;
-    mathutilData->mtxA[1][3] = y;
-    mathutilData->mtxA[2][3] = z;
-}
-
-/* retail reads the matrix base through addi; lwz for the up vector: opt_dead_assignments off */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_dead_assignments off
-
 void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
     u32 k;
     u32 mask;
@@ -10551,16 +10537,17 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
     u32 bits;
     s32 bad;
     f32 *m;
-    Vec3 *pos;
-    f32 py;
-    f32 px;
-    f32 pz;
-    f32 n1x;
-    f32 n1y;
-    f32 n1z;
-    f32 n2x;
-    f32 n2y;
-    f32 n2z;
+    register f32 n1x;
+    register f32 n1y;
+    register f32 n1z;
+    register f32 py;
+    register f32 px;
+    register f32 pz;
+    register f32 n2x;
+    register f32 n2y;
+    register f32 n2z;
+    register f32 dot1;
+    register f32 dot2;
     u32 tb;
     s32 i;
     f32 dist;
@@ -10742,7 +10729,7 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
 
         if (hit != 0) {
             lbl_8006DC6C(frame->unk_400[frame->unk_10C]);
-            fn_1_892FC_set_translate(&v[0]);
+            mathutil_mtxA_set_translate_at(&mathutilData->mtxA[0][0], v[0].z, v[0].y, v[0].x);
             p->unk_140 = frame->unk_110;
             p->unk_144 = frame->unk_114;
             {
@@ -10831,29 +10818,21 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
             tb = lbl_1_bss_3BE0->unk_C + 4;
             s0 = *(Seg892FC **)(tb + cp0 * 0xC);
             sb = *(Seg892FC **)(tb + cp1 * 0xC);
-            pos = &lbl_801A66CC->unk_D4;
-            m = &mathutilData->mtxA[0][0];
-            psvec_set(pos, m[11], m[7], m[3]);
+            mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &lbl_801A66CC->unk_D4);
             px = lbl_801A66CC->unk_D4.x;
             py = lbl_801A66CC->unk_D4.y;
             pz = lbl_801A66CC->unk_D4.z;
-            /* WARNING: compiler-diff device, not original code */
-            n1x = *(volatile f32 *)&s0->unk_C.x;  /* real local, loaded first (retail) */
+            n1x = s0->unk_C.x;
             n1y = s0->unk_C.y;
             n1z = s0->unk_C.z;
-            /* WARNING: compiler-diff device, not original code */
-            n2x = *(volatile f32 *)&sb->unk_28.x;  /* real local (retail f4) */
-            /* WARNING: compiler-diff device, not original code */
-            n2y = *(volatile f32 *)&sb->unk_28.y;  /* real local (retail f3) */
+            n2x = sb->unk_28.x;
+            n2y = sb->unk_28.y;
             n2z = sb->unk_28.z;
-            da = px * n1x;
-            db = px * n2x;
-            da += py * n1y;
-            db += py * n2y;
-            da += pz * n1z;
-            db += lbl_801A66CC->unk_D4.z * n2z;
-            da = s0->unk_8 + da;
-            db = sb->unk_24 + db;
+            /* distances of the point to the two planes */
+            MATHUTIL_DOT_3(dot1, px, py, pz, n1x, n1y, n1z);
+            MATHUTIL_DOT_3(dot2, px, py, pz, n2x, n2y, n2z);
+            da = s0->unk_8 + dot1;
+            db = sb->unk_24 + dot2;
             t = da / (da + db);
             if (t < 0.0f) {
                 t = 0.0f;
@@ -10866,7 +10845,6 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
     lbl_8006E0B4(x, (lbl_1_bss_960 == 9 && !(car->unk_0 & 0x400)) ? 0.1f : 1.0f, 0.0f);
 }
 
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_892FC */
 
 /* fzgx:begin fn_1_8A168 */
