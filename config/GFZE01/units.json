@@ -689,7 +689,7 @@
     "source": "dol/card/CARDNet.c",
     "symbols": [
       "CARDGetSerialNo",
-      "fn_80030754"
+      "CARDSetAttributesAsync"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -706,7 +706,7 @@
       "__CARDGetFileNo",
       "CARDOpen",
       "CARDClose",
-      "fn_8002EDA0"
+      "__CARDIsOpened"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3408,11 +3408,11 @@
       "__CARDWritePage",
       "__CARDEraseSector",
       "CARDInit",
-      "fn_8002A744",
-      "fn_8002A74C",
+      "__CARDGetFontEncode",
+      "__CARDSetFontEncode",
       "__CARDSetDiskID",
-      "fn_8002A7AC",
-      "fn_8002A7C4",
+      "CARDGetDiskID",
+      "CARDSetDiskID",
       "__CARDGetControlBlock",
       "__CARDPutControlBlock",
       "CARDGetResultCode",
@@ -3448,7 +3448,7 @@
       "DeleteCallback",
       "CARDFastDeleteAsync",
       "CARDDeleteAsync",
-      "fn_8002FC14"
+      "CARDDelete"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -3476,7 +3476,7 @@
       "DoMount",
       "__CARDMountCallback",
       "CARDMountAsync",
-      "fn_8002DFE0",
+      "CARDMount",
       "DoUnmount",
       "CARDUnmount"
     ],
@@ -3492,8 +3492,8 @@
       "__CARDRead",
       "BlockWriteCallback",
       "__CARDWrite",
-      "fn_8002C0A0",
-      "fn_8002C0B8"
+      "CARDGetXferredBytes",
+      "__CARDGetFatBlock"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -3506,7 +3506,7 @@
       "__CARDSeek",
       "ReadCallback",
       "CARDReadAsync",
-      "fn_8002F570"
+      "CARDRead"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3518,7 +3518,7 @@
     "source": "dol/card/CARDRename.c",
     "symbols": [
       "CARDRenameAsync",
-      "fn_80030338"
+      "CARDRename"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -3531,7 +3531,7 @@
       "UpdateIconOffsets",
       "CARDGetStatus",
       "CARDSetStatusAsync",
-      "fn_800300F4"
+      "CARDSetStatus"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3542,8 +3542,8 @@
     "module": "main",
     "source": "dol/card/CARDStatEx.c",
     "symbols": [
-      "fn_80030380",
-      "fn_8003043C"
+      "__CARDGetStatusEx",
+      "__CARDSetStatusExAsync"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3573,7 +3573,7 @@
       "WriteCallback_CARDWrite",
       "EraseCallback_CARDWrite",
       "CARDWriteAsync",
-      "fn_8002F8EC"
+      "CARDWrite"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -3678,7 +3678,7 @@
       "__DSP_boot_task",
       "__DSP_insert_task",
       "__DSP_remove_task",
-      "fn_80029824"
+      "__CARDDefaultApiCallback"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",

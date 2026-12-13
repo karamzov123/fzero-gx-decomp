@@ -21,7 +21,7 @@ s32 __CARDClearStatus(s32 chan);
 s32 __CARDStart(s32 chan, CARDCallback txCallback, CARDCallback exiCallback);
 s32 Retry(s32 chan);
 s32 CARDUnmount(s32 chan);
-u16 *fn_8002C0B8(CARDControl *card);
+u16 *__CARDGetFatBlock(CARDControl *card);
 CARDDir *fn_8002C4BC(CARDControl *card);
 void __CARDSetDiskID(const DVDDiskID *id);
 
@@ -462,11 +462,11 @@ void CARDInit(void) {
     OSRegisterResetFunction(&lbl_8012AA50);
 }
 
-u16 fn_8002A744(void) {
+u16 __CARDGetFontEncode(void) {
     return lbl_801A6BC0;
 }
 
-u16 fn_8002A74C(u16 encode) {
+u16 __CARDSetFontEncode(u16 encode) {
     u16 prev = lbl_801A6BC0;
     switch (encode) {
     case 0:
@@ -483,11 +483,11 @@ void __CARDSetDiskID(const DVDDiskID *id) {
     storage[1].diskID = id ? id : (const DVDDiskID *)&storage[2];
 }
 
-const DVDDiskID *fn_8002A7AC(s32 chan) {
+const DVDDiskID *CARDGetDiskID(s32 chan) {
     return lbl_80177960[chan].diskID;
 }
 
-s32 fn_8002A7C4(s32 chan, const DVDDiskID *diskID) {
+s32 CARDSetDiskID(s32 chan, const DVDDiskID *diskID) {
     CARDControl *card;
     BOOL enabled;
 
@@ -558,7 +558,7 @@ s32 CARDFreeBlocks(s32 chan, s32 *byteNotUsed, s32 *filesNotUsed) {
     if (result < 0) {
         return result;
     }
-    fat = fn_8002C0B8(card);
+    fat = __CARDGetFatBlock(card);
     dir = fn_8002C4BC(card);
     if (fat == 0 || dir == 0) {
         return __CARDPutControlBlock(card, -6);

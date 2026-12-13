@@ -43,7 +43,7 @@ error:
 /* --- dol/__CARDFormatRegionAsync.c --- */
 OSTime OSGetTime(void);
 void DCStoreRange(void *addr, u32 nBytes);
-void fn_80029824(s32 chan, s32 result);
+void __CARDDefaultApiCallback(s32 chan, s32 result);
 
 OSSram *__OSLockSram();
 OSSramEx *__OSLockSramEx();
@@ -102,7 +102,7 @@ s32 __CARDFormatRegionAsync(s32 chan, u16 encode, CARDCallback callback) {
         fat[0x0004u] = 5 - 1;
         __CARDCheckSum(&fat[0x0002u], (8 * 1024) - sizeof(u32), &fat[0x0000u], &fat[0x0001u]);
     }
-    card->apiCallback = callback ? callback : fn_80029824;
+    card->apiCallback = callback ? callback : __CARDDefaultApiCallback;
     DCStoreRange(card->workArea, (5 * 8 * 1024));
     card->formatStep = 0;
     result = __CARDEraseSector(chan, (u32)card->sectorSize * card->formatStep, FormatCallback);
@@ -112,8 +112,8 @@ s32 __CARDFormatRegionAsync(s32 chan, u16 encode, CARDCallback callback) {
     return result;
 }
 
-extern u16 fn_8002A744(s32 chan, CARDCallback callback);
+extern u16 __CARDGetFontEncode(s32 chan, CARDCallback callback);
 
 s32 CARDFormatAsync(s32 chan, CARDCallback callback) {
-    return __CARDFormatRegionAsync(chan, fn_8002A744(chan, callback), callback);
+    return __CARDFormatRegionAsync(chan, __CARDGetFontEncode(chan, callback), callback);
 }

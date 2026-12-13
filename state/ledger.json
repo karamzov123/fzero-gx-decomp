@@ -18481,7 +18481,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80029824",
+   "symbol": "__CARDDefaultApiCallback",
    "module": "main",
    "unit": "dol/dsp/dsp_task.c",
    "addr": 2147653668,
@@ -18770,7 +18770,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002A744",
+   "symbol": "__CARDGetFontEncode",
    "module": "main",
    "unit": "dol/card/CARDBios.c",
    "addr": 2147657540,
@@ -18787,7 +18787,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002A74C",
+   "symbol": "__CARDSetFontEncode",
    "module": "main",
    "unit": "dol/card/CARDBios.c",
    "addr": 2147657548,
@@ -18821,7 +18821,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002A7AC",
+   "symbol": "CARDGetDiskID",
    "module": "main",
    "unit": "dol/card/CARDBios.c",
    "addr": 2147657644,
@@ -18838,7 +18838,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002A7C4",
+   "symbol": "CARDSetDiskID",
    "module": "main",
    "unit": "dol/card/CARDBios.c",
    "addr": 2147657668,
@@ -19127,7 +19127,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002C0A0",
+   "symbol": "CARDGetXferredBytes",
    "module": "main",
    "unit": "dol/card/CARDRdwr.c",
    "addr": 2147664032,
@@ -19144,7 +19144,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002C0B8",
+   "symbol": "__CARDGetFatBlock",
    "module": "main",
    "unit": "dol/card/CARDRdwr.c",
    "addr": 2147664056,
@@ -19535,7 +19535,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002DFE0",
+   "symbol": "CARDMount",
    "module": "main",
    "unit": "dol/card/CARDMount.c",
    "addr": 2147672032,
@@ -19739,7 +19739,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002EDA0",
+   "symbol": "__CARDIsOpened",
    "module": "main",
    "unit": "dol/card/CARDOpen.c",
    "addr": 2147675552,
@@ -19858,7 +19858,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002F570",
+   "symbol": "CARDRead",
    "module": "main",
    "unit": "dol/card/CARDRead.c",
    "addr": 2147677552,
@@ -19926,7 +19926,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002F8EC",
+   "symbol": "CARDWrite",
    "module": "main",
    "unit": "dol/card/CARDWrite.c",
    "addr": 2147678444,
@@ -19994,7 +19994,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002FC14",
+   "symbol": "CARDDelete",
    "module": "main",
    "unit": "dol/card/CARDDelete.c",
    "addr": 2147679252,
@@ -20062,7 +20062,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800300F4",
+   "symbol": "CARDSetStatus",
    "module": "main",
    "unit": "dol/card/CARDStat.c",
    "addr": 2147680500,
@@ -20096,7 +20096,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80030338",
+   "symbol": "CARDRename",
    "module": "main",
    "unit": "dol/card/CARDRename.c",
    "addr": 2147681080,
@@ -20113,7 +20113,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80030380",
+   "symbol": "__CARDGetStatusEx",
    "module": "main",
    "unit": "dol/card/CARDStatEx.c",
    "addr": 2147681152,
@@ -20130,7 +20130,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003043C",
+   "symbol": "__CARDSetStatusExAsync",
    "module": "main",
    "unit": "dol/card/CARDStatEx.c",
    "addr": 2147681340,
@@ -20164,7 +20164,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80030754",
+   "symbol": "CARDSetAttributesAsync",
    "module": "main",
    "unit": "dol/CARDGetSerialNo.c",
    "addr": 2147682132,
@@ -125881,7 +125881,7 @@
   },
   {
    "id": 37,
-   "symbol": "fn_80029824",
+   "symbol": "__CARDDefaultApiCallback",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -125902,7 +125902,7 @@
   },
   {
    "id": 38,
-   "symbol": "fn_8002EDA0",
+   "symbol": "__CARDIsOpened",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -224497,7 +224497,7 @@
   },
   {
    "id": 4733,
-   "symbol": "fn_8002A74C",
+   "symbol": "__CARDSetFontEncode",
    "agent": "dol1-codex-77",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -225442,7 +225442,7 @@
   },
   {
    "id": 4778,
-   "symbol": "fn_80030338",
+   "symbol": "CARDRename",
    "agent": "dol1-codex-118",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -226387,7 +226387,7 @@
   },
   {
    "id": 4823,
-   "symbol": "fn_8002A7C4",
+   "symbol": "CARDSetDiskID",
    "agent": "dol1-codex-169",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -239890,7 +239890,7 @@
   },
   {
    "id": 5466,
-   "symbol": "fn_8002A744",
+   "symbol": "__CARDGetFontEncode",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -239911,7 +239911,7 @@
   },
   {
    "id": 5467,
-   "symbol": "fn_8002C0B8",
+   "symbol": "__CARDGetFatBlock",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -258811,7 +258811,7 @@
   },
   {
    "id": 6367,
-   "symbol": "fn_8002A7AC",
+   "symbol": "CARDGetDiskID",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -258832,7 +258832,7 @@
   },
   {
    "id": 6368,
-   "symbol": "fn_8002C0A0",
+   "symbol": "CARDGetXferredBytes",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -269794,7 +269794,7 @@
   },
   {
    "id": 6890,
-   "symbol": "fn_8003043C",
+   "symbol": "__CARDSetStatusExAsync",
    "agent": "stmw1-codex-193",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -279202,7 +279202,7 @@
   },
   {
    "id": 7338,
-   "symbol": "fn_8002DFE0",
+   "symbol": "CARDMount",
    "agent": "small1-codex-292",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -279349,7 +279349,7 @@
   },
   {
    "id": 7345,
-   "symbol": "fn_8002F570",
+   "symbol": "CARDRead",
    "agent": "small1-codex-299",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -279391,7 +279391,7 @@
   },
   {
    "id": 7347,
-   "symbol": "fn_8002F8EC",
+   "symbol": "CARDWrite",
    "agent": "small1-codex-301",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -279433,7 +279433,7 @@
   },
   {
    "id": 7349,
-   "symbol": "fn_8002FC14",
+   "symbol": "CARDDelete",
    "agent": "small1-codex-303",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -279454,7 +279454,7 @@
   },
   {
    "id": 7350,
-   "symbol": "fn_800300F4",
+   "symbol": "CARDSetStatus",
    "agent": "small1-codex-304",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -279475,7 +279475,7 @@
   },
   {
    "id": 7351,
-   "symbol": "fn_80030380",
+   "symbol": "__CARDGetStatusEx",
    "agent": "small1-codex-305",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -279496,7 +279496,7 @@
   },
   {
    "id": 7352,
-   "symbol": "fn_80030754",
+   "symbol": "CARDSetAttributesAsync",
    "agent": "small1-codex-306",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -294028,7 +294028,7 @@
   },
   {
    "id": 8044,
-   "symbol": "fn_8002A74C",
+   "symbol": "__CARDSetFontEncode",
    "agent": "luna128b-codex-11",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -296674,7 +296674,7 @@
   },
   {
    "id": 8170,
-   "symbol": "fn_8002DFE0",
+   "symbol": "CARDMount",
    "agent": "luna128b-codex-137",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -296695,7 +296695,7 @@
   },
   {
    "id": 8171,
-   "symbol": "fn_8002F8EC",
+   "symbol": "CARDWrite",
    "agent": "luna128b-codex-139",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -296737,7 +296737,7 @@
   },
   {
    "id": 8173,
-   "symbol": "fn_8002FC14",
+   "symbol": "CARDDelete",
    "agent": "luna128b-codex-140",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -296758,7 +296758,7 @@
   },
   {
    "id": 8174,
-   "symbol": "fn_800300F4",
+   "symbol": "CARDSetStatus",
    "agent": "luna128b-codex-141",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -296779,7 +296779,7 @@
   },
   {
    "id": 8175,
-   "symbol": "fn_80030338",
+   "symbol": "CARDRename",
    "agent": "luna128b-codex-142",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -302869,7 +302869,7 @@
   },
   {
    "id": 8465,
-   "symbol": "fn_80030754",
+   "symbol": "CARDSetAttributesAsync",
    "agent": "luna128c-codex-214",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -305032,7 +305032,7 @@
   },
   {
    "id": 8568,
-   "symbol": "fn_8002F8EC",
+   "symbol": "CARDWrite",
    "agent": "reuse",
    "harness": "fzgx",
    "model": "reuse",
@@ -305053,7 +305053,7 @@
   },
   {
    "id": 8569,
-   "symbol": "fn_8002DFE0",
+   "symbol": "CARDMount",
    "agent": "reuse",
    "harness": "fzgx",
    "model": "reuse",
@@ -305074,7 +305074,7 @@
   },
   {
    "id": 8570,
-   "symbol": "fn_80030338",
+   "symbol": "CARDRename",
    "agent": "reuse",
    "harness": "fzgx",
    "model": "reuse",
@@ -319207,7 +319207,7 @@
   },
   {
    "id": 9243,
-   "symbol": "fn_80030380",
+   "symbol": "__CARDGetStatusEx",
    "agent": "near95-under500-20260910-001452-codex-118",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -320866,7 +320866,7 @@
   },
   {
    "id": 9322,
-   "symbol": "fn_80030754",
+   "symbol": "CARDSetAttributesAsync",
    "agent": "near95-under500-20260910-001452-codex-199",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -325864,7 +325864,7 @@
   },
   {
    "id": 9560,
-   "symbol": "fn_80030380",
+   "symbol": "__CARDGetStatusEx",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-118",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -327901,7 +327901,7 @@
   },
   {
    "id": 9657,
-   "symbol": "fn_80030754",
+   "symbol": "CARDSetAttributesAsync",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-199",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -332353,7 +332353,7 @@
   },
   {
    "id": 9869,
-   "symbol": "fn_80030754",
+   "symbol": "CARDSetAttributesAsync",
    "agent": "shadow-deepseek-near95-retry-20260910-084656-codex-107",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -332899,7 +332899,7 @@
   },
   {
    "id": 9895,
-   "symbol": "fn_80030754",
+   "symbol": "CARDSetAttributesAsync",
    "agent": "shadow-deepseek-near95-isolated-20260910-090055-codex-18",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -351106,7 +351106,7 @@
   },
   {
    "id": 10762,
-   "symbol": "fn_80030754",
+   "symbol": "CARDSetAttributesAsync",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-520",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -361459,7 +361459,7 @@
   },
   {
    "id": 11255,
-   "symbol": "fn_80030754",
+   "symbol": "CARDSetAttributesAsync",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-409",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -364252,7 +364252,7 @@
   },
   {
    "id": 11388,
-   "symbol": "fn_8002A74C",
+   "symbol": "__CARDSetFontEncode",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-31",
    "harness": null,
    "model": null,
@@ -367738,7 +367738,7 @@
   },
   {
    "id": 11554,
-   "symbol": "fn_80030754",
+   "symbol": "CARDSetAttributesAsync",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-197",
    "harness": null,
    "model": null,
@@ -377965,7 +377965,7 @@
   },
   {
    "id": 12041,
-   "symbol": "fn_8002A74C",
+   "symbol": "__CARDSetFontEncode",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-18",
    "harness": null,
    "model": null,
@@ -380317,7 +380317,7 @@
   },
   {
    "id": 12153,
-   "symbol": "fn_80030754",
+   "symbol": "CARDSetAttributesAsync",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-129",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -393589,7 +393589,7 @@
   },
   {
    "id": 12785,
-   "symbol": "fn_8002A74C",
+   "symbol": "__CARDSetFontEncode",
    "agent": "deepseek-start-stop-20260911-020749-codex-5",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -394282,7 +394282,7 @@
   },
   {
    "id": 12818,
-   "symbol": "fn_8002A74C",
+   "symbol": "__CARDSetFontEncode",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-1",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -417739,7 +417739,7 @@
   },
   {
    "id": 13935,
-   "symbol": "fn_8002A74C",
+   "symbol": "__CARDSetFontEncode",
    "agent": "all-none-20260911-codex-26",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -420532,7 +420532,7 @@
   },
   {
    "id": 14068,
-   "symbol": "fn_80030754",
+   "symbol": "CARDSetAttributesAsync",
    "agent": "all-none-20260911-codex-156",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -429457,7 +429457,7 @@
   },
   {
    "id": 14493,
-   "symbol": "fn_8002A74C",
+   "symbol": "__CARDSetFontEncode",
    "agent": "all-none-fixed-20260911-codex-23",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -455602,7 +455602,7 @@
   },
   {
    "id": 15738,
-   "symbol": "fn_8003043C",
+   "symbol": "__CARDSetStatusExAsync",
    "agent": "all-none-fixed-20260911-codex-1268",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -462406,7 +462406,7 @@
   },
   {
    "id": 16062,
-   "symbol": "fn_8003043C",
+   "symbol": "__CARDSetStatusExAsync",
    "agent": "all-none-workers-20260911-codex-90",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -495145,7 +495145,7 @@
   },
   {
    "id": 17621,
-   "symbol": "fn_8003043C",
+   "symbol": "__CARDSetStatusExAsync",
    "agent": "claude-probe",
    "harness": null,
    "model": null,
@@ -497728,7 +497728,7 @@
   },
   {
    "id": 17744,
-   "symbol": "fn_8002A74C",
+   "symbol": "__CARDSetFontEncode",
    "agent": "deterministic-fixup",
    "harness": "fixup",
    "model": null,

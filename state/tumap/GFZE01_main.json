@@ -1735,7 +1735,7 @@
         "__DSP_boot_task",
         "__DSP_insert_task",
         "__DSP_remove_task",
-        "fn_80029824"
+        "__CARDDefaultApiCallback"
       ],
       "how": {
         "sdkimport": 4,
@@ -1767,11 +1767,11 @@
         "__CARDWritePage",
         "__CARDEraseSector",
         "CARDInit",
-        "fn_8002A744",
-        "fn_8002A74C",
+        "__CARDGetFontEncode",
+        "__CARDSetFontEncode",
         "__CARDSetDiskID",
-        "fn_8002A7AC",
-        "fn_8002A7C4",
+        "CARDGetDiskID",
+        "CARDSetDiskID",
         "__CARDGetControlBlock",
         "__CARDPutControlBlock",
         "CARDGetResultCode",
@@ -1818,8 +1818,8 @@
         "__CARDRead",
         "BlockWriteCallback",
         "__CARDWrite",
-        "fn_8002C0A0",
-        "fn_8002C0B8"
+        "CARDGetXferredBytes",
+        "__CARDGetFatBlock"
       ],
       "how": {
         "donor-name": 4,
@@ -1897,7 +1897,7 @@
         "DoMount",
         "__CARDMountCallback",
         "CARDMountAsync",
-        "fn_8002DFE0",
+        "CARDMount",
         "DoUnmount",
         "CARDUnmount"
       ],
@@ -1938,7 +1938,7 @@
         "__CARDGetFileNo",
         "CARDOpen",
         "CARDClose",
-        "fn_8002EDA0"
+        "__CARDIsOpened"
       ],
       "how": {
         "donor-name": 3,
@@ -1974,7 +1974,7 @@
         "__CARDSeek",
         "ReadCallback",
         "CARDReadAsync",
-        "fn_8002F570"
+        "CARDRead"
       ],
       "how": {
         "sdkimport": 3,
@@ -1992,7 +1992,7 @@
         "WriteCallback_CARDWrite",
         "EraseCallback_CARDWrite",
         "CARDWriteAsync",
-        "fn_8002F8EC"
+        "CARDWrite"
       ],
       "how": {
         "sdkimport": 2,
@@ -2011,7 +2011,7 @@
         "DeleteCallback",
         "CARDFastDeleteAsync",
         "CARDDeleteAsync",
-        "fn_8002FC14"
+        "CARDDelete"
       ],
       "how": {
         "donor-name": 1,
@@ -2030,7 +2030,7 @@
         "UpdateIconOffsets",
         "CARDGetStatus",
         "CARDSetStatusAsync",
-        "fn_800300F4"
+        "CARDSetStatus"
       ],
       "how": {
         "sdkimport": 3,
@@ -2046,7 +2046,7 @@
       ],
       "functions": [
         "CARDRenameAsync",
-        "fn_80030338"
+        "CARDRename"
       ],
       "how": {
         "sdkimport": 1,
@@ -2061,8 +2061,8 @@
         "80030690"
       ],
       "functions": [
-        "fn_80030380",
-        "fn_8003043C"
+        "__CARDGetStatusEx",
+        "__CARDSetStatusExAsync"
       ],
       "how": {
         "data-evidence": 2
@@ -2078,7 +2078,7 @@
       ],
       "functions": [
         "CARDGetSerialNo",
-        "fn_80030754"
+        "CARDSetAttributesAsync"
       ],
       "how": {
         "sdkimport": 1,

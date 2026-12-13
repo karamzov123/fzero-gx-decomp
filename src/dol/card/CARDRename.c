@@ -63,7 +63,7 @@ s32 CARDRenameAsync(s32 chan, const char *old, const char *new, CARDCallback cal
     return result;
 }
 
-s32 fn_80030338(u32 arg0, u32 arg1, u32 arg2) {
+s32 CARDRename(u32 arg0, u32 arg1, u32 arg2) {
     s32 status;
 
     status = CARDRenameAsync(arg0, (void *)arg1, (void *)arg2, __CARDSyncCallback);

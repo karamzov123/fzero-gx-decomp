@@ -101,8 +101,8 @@ s32 CARDClose(CARDFileInfo *fileInfo) {
     return __CARDPutControlBlock(card, 0);
 }
 
-/* --- dol/fn_8002EDA0.c --- */
-// fn_8002EDA0: returns a constant.
-int fn_8002EDA0(void) {
+/* --- dol/__CARDIsOpened.c --- */
+// __CARDIsOpened: returns a constant.
+int __CARDIsOpened(void) {
     return 0;
 }

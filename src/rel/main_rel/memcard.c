@@ -3069,13 +3069,13 @@ extern u32 OSSetCurrentHeap(u32 arg0);
 extern const char *DVDGetCurrentDiskID(void);
 extern void VISetPreRetraceCallback(void (*func)(void));
 extern void VISetPostRetraceCallback(void (*func)(void));
-extern int fn_8002A744(void);
-extern void fn_8002A74C(u16 value);
-extern s32 fn_8002C0A0(s32);
-extern s32 fn_8002DFE0(s32, void *, CARDCallback);
-extern s32 fn_8002FC14(s32 chan, void *fileName);
-extern s32 fn_80030338(s32 chan, void *oldName, void *newName);
-extern void fn_80030754(u8 value, void *data, int size, int mode);
+extern int __CARDGetFontEncode(void);
+extern void __CARDSetFontEncode(u16 value);
+extern s32 CARDGetXferredBytes(s32);
+extern s32 CARDMount(s32, void *, CARDCallback);
+extern s32 CARDDelete(s32 chan, void *fileName);
+extern s32 CARDRename(s32 chan, void *oldName, void *newName);
+extern void CARDSetAttributesAsync(u8 value, void *data, int size, int mode);
 extern void GXBegin(u32 arg0, u32 arg1, u32 arg2);
 extern void GXCopyTex(u32, u8);
 extern u32 GXSetViewport(void);
@@ -5098,7 +5098,7 @@ void fn_1_AB64C(MemcardArg *arg) {
 
 void fn_1_AB75C(fn_1_AB75C_ArgStruct *arg) {
     arg->ptr_0x24->field_0x2 = 0x12c;
-    arg->field_0x30 = fn_8002C0A0(arg->byte_0);
+    arg->field_0x30 = CARDGetXferredBytes(arg->byte_0);
     arg->field_0x38 = 0.0f;
     arg->flags_0x2a |= 2;
     CARDFormatAsync(arg->byte_0, 0);
@@ -5106,7 +5106,7 @@ void fn_1_AB75C(fn_1_AB75C_ArgStruct *arg) {
 
 void fn_1_AB7C4(fn_1_AB7C4_ArgStruct *arg) {
     arg->ptr_0x24->field_0x4 = CARDGetResultCode(arg->byte_0);
-    arg->field_0x38 = (fn_8002C0A0(arg->byte_0) - arg->field_0x30) / 40960.0f;
+    arg->field_0x38 = (CARDGetXferredBytes(arg->byte_0) - arg->field_0x30) / 40960.0f;
     if (arg->ptr_0x24->field_0x4 != -1) {
         arg->flags_0x2a &= ~2;
         arg->ptr_0x24->field_0x2 = 0;
@@ -5303,7 +5303,7 @@ void fn_1_ABDB8(fn_1_ABDB8_ArgStruct *arg) {
 
 void fn_1_ABE14(Fn1ABE14Arg *arg) {
     arg->sub->value = 300;
-    arg->result = ((s32)fn_8002C0A0(arg->id));
+    arg->result = ((s32)CARDGetXferredBytes(arg->id));
     arg->value = 0.0f;
     arg->flags |= 2;
     CARDWriteAsync((CARDFileInfo *)((u8 *)arg + 0x10), (const void *)arg->sub->arg_0x94, (s32)arg->sub->arg_0xC, 0, 0);
@@ -5312,7 +5312,7 @@ void fn_1_ABE14(Fn1ABE14Arg *arg) {
 /* VIEWS */
 void fn_1_ABE88(void *arg0) {
     (*(u32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 4)) = CARDGetResultCode(((*(u8 *)(arg0))));
-    (*(f32 *)((u8 *)(arg0) + 56)) = (f32) (s32) (fn_8002C0A0(((*(u8 *)(arg0)))) - (*(s32 *)((u8 *)(arg0) + 48))) / (u32) ((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 12)) + 0x2000);
+    (*(f32 *)((u8 *)(arg0) + 56)) = (f32) (s32) (CARDGetXferredBytes(((*(u8 *)(arg0)))) - (*(s32 *)((u8 *)(arg0) + 48))) / (u32) ((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 12)) + 0x2000);
     if ((s32) (*(u32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 4)) != -1) {
         (*((u8 *)(arg0) + 42)) = ((*((u8 *)(arg0) + 42)) & 0xFFFFFFFD);
         (*(s16 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 2)) = 0;
@@ -5330,7 +5330,7 @@ void fn_1_ABF44(Fn1ABF44Object *arg) {
     strcat(work, ".dat");
     value = CARDOpen(arg->id, (const char *)work, (CARDFileInfo *)arg->data_0x10);
     arg->state->field_0x4 = value;
-    arg->value_0x30 = fn_8002C0A0(arg->id);
+    arg->value_0x30 = CARDGetXferredBytes(arg->id);
     arg->value_0x38 = 0.0f;
     arg->flags_0x2a |= 2;
     size = arg->state->field_0x94 +
@@ -5352,7 +5352,7 @@ void fn_1_AC000(Fn1AC000Target *target) {
     denominator = (((target->state->table->value_0x48 + 0x1fff) & ~0x1fff) + 0x4000);
     ratio = ratio / denominator;
 
-    numerator = (s32)(fn_8002C0A0(target->id) - target->start);
+    numerator = (s32)(CARDGetXferredBytes(target->id) - target->start);
     denominator = (((target->state->table->value_0x48 + 0x1fff) & ~0x1fff) + 0x2000);
     target->ratio = ratio * numerator / denominator;
 
@@ -5366,7 +5366,7 @@ void fn_1_AC000(Fn1AC000Target *target) {
 
 void fn_1_AC12C(fn_1_AC12C_MemcardRequest *request) {
     request->state->value = 300;
-    request->result = ((void *)fn_8002C0A0(request->id));
+    request->result = ((void *)CARDGetXferredBytes(request->id));
     CARDWriteAsync((CARDFileInfo *)request->buffer, (const void *)request->state->data, 0x4000, 0, 0);
 }
 
@@ -5380,7 +5380,7 @@ void fn_1_AC188(Fn1AC188Target *target) {
     fraction = fraction / (u32)(rounded + 0x4000);
     target->state->result = CARDGetResultCode(target->id);
     target->value = fraction + (1.0f - fraction) *
-        (s32)(fn_8002C0A0(target->id) - target->start) / 24576.0f;
+        (s32)(CARDGetXferredBytes(target->id) - target->start) / 24576.0f;
     if (target->state->result != -1) {
         target->flags = target->flags & ~2;
         target->state->value = 0;
@@ -5931,7 +5931,7 @@ void fn_1_AD164(void) {
 
 void fn_1_AD168(Fn1AD168Obj *obj) {
     if (obj->field24[0] == 1) {
-        fn_80030754(obj->field0, obj->field14, 0x1c, 0);
+        CARDSetAttributesAsync(obj->field0, obj->field14, 0x1c, 0);
     }
 }
 
@@ -11464,9 +11464,9 @@ u32 fn_1_B7FC8(void) {
 // Toggles the low 16-bit status value and stores the result.
 
 void fn_1_B7FDC(u8 unused) {
-    u16 value = fn_8002A744();
+    u16 value = __CARDGetFontEncode();
     value = (value ^ 1);
-    fn_8002A74C(value);
+    __CARDSetFontEncode(value);
 }
 
 // Loads a memory-card slot, retrying transient operations and cleaning up failures.
@@ -11478,7 +11478,7 @@ int fn_1_B800C(s32 index) {
     card = &lbl_1_bss_716C8[index];
     card->unk_C = (fn_1_45D0((u32)lbl_801A6410, 0xA000, (void *)"memcard.c", MC_LINE(0x256D)));
     do {
-        status = fn_8002DFE0(index, card->unk_C, 0);
+        status = CARDMount(index, card->unk_C, 0);
     } while (status == -1);
     if (status != 0 && status != -6) {
         if (card->unk_C != 0) {
@@ -11619,7 +11619,7 @@ s32 fn_1_B8338(s32 chan)
     }
     c = &lbl_1_bss_716C8[chan];
     c->unk_C = fn_1_45D0(lbl_801A6410, 0xA000, "memcard.c", MC_LINE(0x256D));
-    while ((result = fn_8002DFE0(chan, c->unk_C, NULL)) == -1) {
+    while ((result = CARDMount(chan, c->unk_C, NULL)) == -1) {
     }
     if (result != 0 && result != -6) {
         if (c->unk_C != NULL) {
@@ -11731,7 +11731,7 @@ int fn_1_B88C4(void) {
  if((u32)chan.value>1)return 0;
  p=lbl_1_bss_716C8; p+=chan.value;
  p->work=fn_1_45D0(lbl_801A6410,0xa000,"memcard.c",MC_LINE(0x256d));
- do {result=fn_8002DFE0(chan.value,p->work,0);}while(result==-1);
+ do {result=CARDMount(chan.value,p->work,0);}while(result==-1);
  if(result!=0 && result!=-6) {cleanup(p,MC_LINE(0x2573));}
  else { s32 check; do{check=CARDCheck(chan.value);}while(check==-1); result=check; }
  if(result!=0) {
@@ -12125,7 +12125,7 @@ static inline s32 fn_1_B9DE8_mount(void *data, s32 chan) {
     MemcardSlot_B9DE8 *slot = (MemcardSlot_B9DE8 *)&lbl_1_bss_716C8 + chan;
     slot->unk_C = fn_1_45D0(lbl_801A6410, 0xA000, FILE_STR, 0x256D);
     do {
-        result = fn_8002DFE0(chan, slot->unk_C, 0);
+        result = CARDMount(chan, slot->unk_C, 0);
     } while (result == -1);
     if (result != 0 && result != -6) {
         if (slot->unk_C != 0) {
@@ -12187,7 +12187,7 @@ void fn_1_B9DE8(MemcardArg_B9DE8 *arg0) {
         s32 result;
         lbl_1_bss_716C8[0].unk_C = fn_1_45D0(lbl_801A6410, 0xA000, FILE_STR, 10251);
         do {
-            result = fn_8002DFE0(0, lbl_1_bss_716C8[0].unk_C, 0);
+            result = CARDMount(0, lbl_1_bss_716C8[0].unk_C, 0);
         } while (result == -1);
         serial = &lbl_1_bss_716C8[0].unk_98;
         card_read_serial(0, serial);
@@ -12199,7 +12199,7 @@ void fn_1_B9DE8(MemcardArg_B9DE8 *arg0) {
         ((u64 *)lbl_1_bss_7A388)[0] = *serial;
         lbl_1_bss_716C8[1].unk_C = fn_1_45D0(lbl_801A6410, 0xA000, FILE_STR, 10268);
         do {
-            result = fn_8002DFE0(1, lbl_1_bss_716C8[1].unk_C, 0);
+            result = CARDMount(1, lbl_1_bss_716C8[1].unk_C, 0);
         } while (result == -1);
         serial = &lbl_1_bss_716C8[1].unk_98;
         card_read_serial(1, serial);
@@ -12261,7 +12261,7 @@ static inline s32 BA_start_mount(s32 chan) {
 s32 result;
 fn_1_AAB98_Entry *port = &lbl_1_bss_716C8[chan];
 port->unk_C = fn_1_45D0(lbl_801A6410, 0xA000, "memcard.c", MC_LINE(0x256D));
-do { result = fn_8002DFE0(chan, port->unk_C, 0); } while (result == -1);
+do { result = CARDMount(chan, port->unk_C, 0); } while (result == -1);
 if (result != 0 && result != -6) {
 if (port->unk_C) {
 fn_1_46B4(lbl_801A6410, (u32)port->unk_C, "memcard.c", MC_LINE(0x2573));
@@ -12289,7 +12289,7 @@ static inline void BA_mount_into(u64_L **serialp, s32 chan, s32 line_a, s32 line
 s32 result;
 u64_L *s;
 lbl_1_bss_716C8[chan].unk_C = fn_1_45D0(lbl_801A6410, 0xA000, "memcard.c", line_a);
-do { result = fn_8002DFE0(chan, lbl_1_bss_716C8[chan].unk_C, 0); } while (result == -1);
+do { result = CARDMount(chan, lbl_1_bss_716C8[chan].unk_C, 0); } while (result == -1);
 s = (u64_L *)((u8 *)lbl_1_bss_716C8 + (0x98 + chan * sizeof(fn_1_AAB98_Entry)));
 card_read_serial(chan, (u64 *)s);
 do { result = CARDUnmount(chan); } while (result == -1);
@@ -15510,7 +15510,7 @@ void fn_1_C37A0(void) {
     } while (res == -1);
 
     do {
-        res = ((int)fn_8002DFE0(chan, (void *)workArea, 0));
+        res = ((int)CARDMount(chan, (void *)workArea, 0));
     } while (res == -1);
 
     if (res != 0) {
@@ -15551,13 +15551,13 @@ void fn_1_C37A0(void) {
         strcpy(sp28, lbl_1_bss_772C8);
         strcat(sp28, ".000");
 
-        while (fn_8002FC14(chan, sp28) == -1) {
+        while (CARDDelete(chan, sp28) == -1) {
         }
     } else if (res == -4) {
         strcpy(sp8, lbl_1_bss_772C8);
         strcat(sp8, ".000");
 
-        while (fn_80030338(chan, sp8, sp28) == -1) {
+        while (CARDRename(chan, sp8, sp28) == -1) {
         }
     }
 

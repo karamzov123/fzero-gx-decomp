@@ -10,7 +10,7 @@ BOOL OSDisableInterrupts(void);
 
 BOOL OSRestoreInterrupts(BOOL level);
 
-u16 fn_8002A744();
+u16 __CARDGetFontEncode();
 
 extern CARDControl lbl_80177960[2];
 
@@ -65,7 +65,7 @@ s32 VerifyID(CARDControl *card) {
         rand = ((rand * 1103515245 + 12345) >> 16) & 0x7FFF;
     }
     __OSUnlockSramEx(0);
-    if (id->encode != fn_8002A744()) {
+    if (id->encode != __CARDGetFontEncode()) {
         return -13;
     }
     return 0;

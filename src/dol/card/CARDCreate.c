@@ -7,11 +7,11 @@ u32 __OSBusClock : FZGX_ADDR___OSBusClock;
 
 OSTime OSGetTime(void);
 
-void fn_80029824(s32 chan, s32 result);
+void __CARDDefaultApiCallback(s32 chan, s32 result);
 
 CARDDir *fn_8002C4BC(CARDControl *card);
 
-u16 *fn_8002C0B8(CARDControl *card);
+u16 *__CARDGetFatBlock(CARDControl *card);
 
 extern CARDControl lbl_80177960[2];
 
@@ -92,11 +92,11 @@ s32 CARDCreateAsync(s32 chan, const char *fileName, u32 size, CARDFileInfo *file
     if (freeNo == (u16)-1) {
         return __CARDPutControlBlock(card, -8);
     }
-    fat = fn_8002C0B8(card);
+    fat = __CARDGetFatBlock(card);
     if (card->sectorSize * fat[0x0003u] < size) {
         return __CARDPutControlBlock(card, -9);
     }
-    card->apiCallback = callback ? callback : fn_80029824;
+    card->apiCallback = callback ? callback : __CARDDefaultApiCallback;
     card->freeNo = freeNo;
     ent = &dir[freeNo];
     ent->length = (u16)(size / card->sectorSize);

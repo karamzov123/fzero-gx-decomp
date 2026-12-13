@@ -24,13 +24,13 @@ extern void CARDSetStatusAsync(u8 id, void *arg, void *data, int zero);
 extern void CARDRenameAsync(u8 id, void *data1, void *data2, int zero);
 extern void CARDReadAsync(void *arg0, void *arg1, void *arg2, int arg3, int arg4);
 extern const f64 lbl_1_rodata_4CC8;
-extern void fn_80030754(u8 value, void *data, int size, int mode);
+extern void CARDSetAttributesAsync(u8 value, void *data, int size, int mode);
 extern u8 lbl_1_bss_71810[161];
 extern u8 lbl_1_bss_718B8;
 extern u8 lbl_1_bss_718B8__fzgx_offset_1[7];
-extern int fn_8002A744(void);
-extern void fn_8002A74C(u16 value);
-extern int fn_8002DFE0(int arg0, u32 arg1, int arg2);
+extern int __CARDGetFontEncode(void);
+extern void __CARDSetFontEncode(u16 value);
+extern int CARDMount(int arg0, u32 arg1, int arg2);
 extern int CARDCheck(int arg0);
 extern void fn_1_B9C38(s32 index);
 extern void fn_1_1596DC(u32);
@@ -47,8 +47,8 @@ extern u32 lbl_1_bss_77310[28];
 extern u32 lbl_1_bss_7730C;
 extern u8 lbl_1_bss_772C8[66];
 extern u32 fn_1_4630(void *heap, u32 size, void *file, s32 line);
-extern s32 fn_8002FC14(s32 chan, void *fileName);
-extern s32 fn_80030338(s32 chan, void *oldName, void *newName);
+extern s32 CARDDelete(s32 chan, void *fileName);
+extern s32 CARDRename(s32 chan, void *oldName, void *newName);
 extern const f64 lbl_1_rodata_4CB8;
 extern void fn_1_C36EC(void);
 
@@ -280,12 +280,12 @@ typedef struct Fn1ABE14Arg {
     u8 pad_3C[0x58];
 } Fn1ABE14Arg;
 
-extern s32 fn_8002C0A0(u8 id);
+extern s32 CARDGetXferredBytes(u8 id);
 extern void CARDWriteAsync(void *data, void *arg_0x94, void *arg_0xC, int zero_1, int zero_2);
 
 void fn_1_ABE14(Fn1ABE14Arg *arg) {
     arg->sub->value = 300;
-    arg->result = fn_8002C0A0(arg->id);
+    arg->result = CARDGetXferredBytes(arg->id);
     arg->value = lbl_1_rodata_4CA8;
     arg->flags |= 2;
     CARDWriteAsync((u8 *)arg + 0x10, arg->sub->arg_0x94, arg->sub->arg_0xC, 0, 0);
@@ -303,12 +303,12 @@ struct fn_1_ABE88_Arg0 {
 
 
 extern u32 CARDGetResultCode(u32);
-extern u32 fn_8002C0A0(u32);
+extern u32 CARDGetXferredBytes(u32);
 
 
 void fn_1_ABE88(void *arg0) {
     (*(u32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 4)) = CARDGetResultCode(((*(u8 *)(arg0))));
-    (*(f32 *)((u8 *)(arg0) + 56)) = (f32) (s32) (fn_8002C0A0(((*(u8 *)(arg0)))) - (*(s32 *)((u8 *)(arg0) + 48))) / (u32) ((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 12)) + 0x2000);
+    (*(f32 *)((u8 *)(arg0) + 56)) = (f32) (s32) (CARDGetXferredBytes(((*(u8 *)(arg0)))) - (*(s32 *)((u8 *)(arg0) + 48))) / (u32) ((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 12)) + 0x2000);
     if ((s32) (*(u32 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 4)) != -1) {
         (*((u8 *)(arg0) + 42)) = ((*((u8 *)(arg0) + 42)) & 0xFFFFFFFD);
         (*(s16 *)((u8 *)((*(void **)((u8 *)(arg0) + 36))) + 2)) = 0;
@@ -352,7 +352,7 @@ void fn_1_ABF44(Fn1ABF44Object *arg) {
     strcat(work, lbl_1_data_3C7C4);
     value = CARDOpen(arg->id, work, arg->data_0x10);
     arg->state->field_0x4 = value;
-    arg->value_0x30 = fn_8002C0A0(arg->id);
+    arg->value_0x30 = CARDGetXferredBytes(arg->id);
     arg->value_0x38 = lbl_1_rodata_4CA8;
     arg->flags_0x2a |= 2;
     size = arg->state->field_0x94 +
@@ -394,7 +394,7 @@ typedef struct Fn1AC000Target {
 
 
 extern u32 CARDGetResultCode(u32);
-extern u32 fn_8002C0A0(u32);
+extern u32 CARDGetXferredBytes(u32);
 
 void fn_1_AC000(Fn1AC000Target *target) {
     f32 numerator;
@@ -407,7 +407,7 @@ void fn_1_AC000(Fn1AC000Target *target) {
     denominator = (((target->state->table->value_0x48 + 0x1fff) & ~0x1fff) + 0x4000);
     ratio = ratio / denominator;
 
-    numerator = (s32)(fn_8002C0A0(target->id) - target->start);
+    numerator = (s32)(CARDGetXferredBytes(target->id) - target->start);
     denominator = (((target->state->table->value_0x48 + 0x1fff) & ~0x1fff) + 0x2000);
     target->ratio = ratio * numerator / denominator;
 
@@ -430,7 +430,7 @@ extern void strcat(void *dst, void *src);
 extern s32 CARDOpen(u8 byte_val, void *arg1, void *arg2);
 extern void CARDFastDeleteAsync(u8 byte_val, void *arg, s32 zero);
 extern void CARDCreateAsync(u8 byte_val, void *arg1, void *arg2, void *arg3, u32 arg4);
-extern void fn_8002A74C(u16 value);
+extern void __CARDSetFontEncode(u16 value);
 extern int CARDCheck(int arg0);
 extern void fn_80008BEC(void *dst, s32 value, s32 size);
 extern void fn_1_AA6D8(s32 arg0, u32 arg1, void *arg2);
@@ -456,13 +456,13 @@ typedef struct fn_1_AC12C_MemcardRequest {
     void *result;
 } fn_1_AC12C_MemcardRequest;
 
-extern void *fn_8002C0A0(u8 id);
+extern void *CARDGetXferredBytes(u8 id);
 extern void CARDWriteAsync(void *dst, void *src, int size, int zero, int flags);
 
 // Initializes the request state, records the backing resource, and starts its transfer.
 void fn_1_AC12C(fn_1_AC12C_MemcardRequest *request) {
     request->state->value = 300;
-    request->result = fn_8002C0A0(request->id);
+    request->result = CARDGetXferredBytes(request->id);
     CARDWriteAsync(request->buffer, request->state->data, 0x4000, 0, 0);
 }
 /* fzgx:end fn_1_AC12C */

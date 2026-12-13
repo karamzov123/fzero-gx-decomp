@@ -384,6 +384,6 @@ void __DSP_remove_task(DSPTaskInfo *task) {
     }
 }
 
-// fn_80029824: empty in retail (single blr).
-void fn_80029824(void) {
+// __CARDDefaultApiCallback: empty in retail (single blr).
+void __CARDDefaultApiCallback(void) {
 }
