@@ -4169,3 +4169,18 @@ After linking the combined tree against retail, running
 `python3 tools/consolidate/sync_target_symbols.py --apply` synchronized the AV
 pointer and EXI, DSP, customize and title objects. The USA report credits
 5,068,413 of 5,068,413 data bytes. All three regional builds pass 16 hashes each.
+
+## 2026-12-13 — Shared declarations for the main_rel selection display
+
+From `2bde3b251`, configure GFZE01 and run
+`python3 tools/consolidate/nopro_retire.py --prune --fix --apply rel/main_rel/sel_static_disp.c rel/main_rel/sel_static_disp_c.c`.
+The shared prologues still declared types and externs used only by independent blocks.
+Using the blocks that actually include each prologue as roots removed 365 and 270
+unused declarations respectively. This let 14 and 2 more functions share their
+file's prologue. The project-wide noprologue count fell from 137 to 121.
+A repeat pass found zero further candidates in the two files.
+
+The tool compared affected MWCC objects in their matching regions before writing.
+Four compiler-local pool names changed in two units, with the same defining
+section and offset and the same retail targets. USA, Japan and PAL each passed
+16/16 retail hashes and lint reported zero findings.

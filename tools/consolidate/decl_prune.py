@@ -114,7 +114,7 @@ def enumerators(s):
     return {x.split('=')[0].strip() for x in m[1].split(',') if x.split('=')[0].strip()} if m else set()
 
 
-def prune(text):
+def prune(text, roots=()):
     its = items(text)
     info = [(a, b) + classify(k, text[a:b]) for a, b, k in its]
     keep = [not rem for _, _, rem, _ in info]
@@ -122,7 +122,7 @@ def prune(text):
     changed = True
     while changed:
         changed = False
-        need = set().union(*(refs[k] for k in range(len(info)) if keep[k]))
+        need = set(roots).union(*(refs[k] for k in range(len(info)) if keep[k]))
         for k, (_, _, rem, names) in enumerate(info):
             if not keep[k] and names & need:
                 keep[k] = changed = True

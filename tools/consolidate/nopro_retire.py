@@ -1,6 +1,8 @@
 """Retire `noprologue` flags: per unit, replace a noprologue block by its prologue-deduped form
 when the unit's compiled object stays semantically identical (sections, relocations, defined
-symbols). Usage: nopro_retire.py [--apply]"""
+symbols). Usage: nopro_retire.py [--apply] [--prune] [TU...]
+--prune removes unused shared declarations before reconciliation. Apply only after
+checking the affected objects and literal bindings in every matching region."""
 import json, re, sys, pathlib, tempfile, subprocess, shlex, concurrent.futures, collections, importlib.util
 SD = str(pathlib.Path(__file__).parent)
 sys.path.insert(0, SD); sys.path.insert(0, 'tools')
@@ -69,17 +71,71 @@ def candidates(fn, body, pro, info):
         for r in declfix.fix(pro, c2, mv, cf):
             if r != c: yield r
 
+def prune_prologue(text):
+    from decl_prune import IDENT, prune
+    tf = tufile.parse(text)
+    roots = set()
+    for block in tf.blocks:
+        if 'noprologue' not in block.flags:
+            roots.update(IDENT.findall(block.body))
+    pro, count = prune(tf.prologue, roots)
+    if not count:
+        return text
+    assert text.startswith(tf.prologue)
+    return pro.rstrip() + '\n\n' + text[len(tf.prologue):]
+
+
+def check_regions(unit, profile, before, after):
+    """Prove each changed object and resolve numbered locals by defining location."""
+    mv, cf = profile
+    src = unit['source']
+    maps = {}
+    with tempfile.TemporaryDirectory(prefix='npr_') as td:
+        for version in d.versions_of(unit):
+            number = {'GFZE01': 0, 'GFZP01': 1, 'GFZJ01': 2}[version]
+            flags = cf.replace('GFZE01', version).replace('-DBUILD_VERSION=0', f'-DBUILD_VERSION={number}')
+            old, new = [compile_sig(code, mv, flags, td) for code in (before, after)]
+            if old is None or new is None:
+                raise ValueError(f'{src} {version}: compile failed')
+            a, locations = objsig.canon(old)
+            b, targets = objsig.canon(new)
+            if a != b:
+                raise ValueError(f'{src} {version}: object changed')
+            pool = unit.get('pool_for', {}).get(version, unit.get('pool', {}))
+            mapped = {}
+            for key, value in pool.items():
+                if key in locations and targets.get(key) != locations[key]:
+                    names = [n for n, loc in targets.items() if loc == locations[key]]
+                    if len(names) != 1:
+                        raise ValueError(f'{src} {version}: ambiguous literal {key}')
+                    key = names[0]
+                if key in mapped:
+                    raise ValueError(f'{src} {version}: pool collision at {key}')
+                mapped[key] = value
+            maps[version] = mapped
+    if not maps:
+        raise ValueError(f'{src}: no matching region')
+    for version, pool in maps.items():
+        if version in unit.get('pool_for', {}):
+            unit['pool_for'][version] = pool
+        elif version == 'GFZE01' and pool != unit.get('pool', {}):
+            unit['pool'] = pool
+        elif pool != unit.get('pool', {}):
+            unit.setdefault('pool_for', {})[version] = pool
+
+
 def process(task):
     tu, u, (mv, cf) = task
     MVCF['v'] = (mv, cf)
     text = pathlib.Path('src', tu).read_text()
+    if '--prune' in sys.argv:
+        text = prune_prologue(text)
     tf = tufile.parse(text)
     info = np.parse_prologue_info(tf.prologue)
     with tempfile.TemporaryDirectory(prefix='npr_') as td:
         base0 = compile_sig(gen(tf, u['symbols']), mv, cf, td)
         if base0 is None: return (tu, u['source'], [], 'BASE-FAIL')
-        base, baseloc = objsig.canon(base0)
-        lastloc = baseloc
+        base = objsig.canon(base0)[0]
         accepted = []
         # 1. every noprologue block of the unit at once (the prologue then leads the whole unit)
         nps = [tf.get(fn) for fn in u['symbols'] if tf.get(fn) is not None and 'noprologue' in tf.get(fn).flags]
@@ -88,11 +144,9 @@ def process(task):
             b.body = next(candidates(b.name, b.body, tf.prologue, info))
             b.flags = [f for f in b.flags if f != 'noprologue']
         s0 = compile_sig(gen(tf, u['symbols']), mv, cf, td)
-        s, loc = objsig.canon(s0) if s0 else (None, None)
+        s = objsig.canon(s0)[0] if s0 else None
         if s == base and len(nps) > 1:
-            inv = {v: k for k, v in loc.items()}
-            rename = {old: inv[l] for old, l in baseloc.items() if inv.get(l, old) != old}
-            return (tu, u['source'], [(b.name, b.body) for b in nps], 'ok', rename)
+            return (tu, u['source'], [(b.name, b.body) for b in nps], 'ok')
         for b, (bd, fl) in zip(nps, saved):
             b.body, b.flags = bd, fl
         # 2. one block at a time
@@ -105,14 +159,12 @@ def process(task):
                 b.body = cand.rstrip('\n') + '\n' if b.body.endswith('\n') else cand.rstrip('\n')
                 b.flags = [f for f in old[1] if f != 'noprologue']
                 s0 = compile_sig(gen(tf, u['symbols']), mv, cf, td)
-                s, loc = objsig.canon(s0) if s0 else (None, None)
+                s = objsig.canon(s0)[0] if s0 else None
                 if s == base:
-                    ok = True; accepted.append((fn, b.body)); lastloc = loc; break
+                    ok = True; accepted.append((fn, b.body)); break
             if not ok:
                 b.body, b.flags = old
-        inv = {v: k for k, v in lastloc.items()}
-        rename = {old: inv[l] for old, l in baseloc.items() if inv.get(l, old) != old}
-        return (tu, u['source'], accepted, 'ok', rename)
+        return (tu, u['source'], accepted, 'ok')
 
 def main():
     apply = '--apply' in sys.argv
@@ -134,48 +186,36 @@ def main():
     tot = sum(len(r[2]) for r in results)
     print('retirable blocks:', tot, 'base-fail units:', sum(1 for r in results if r[3] != 'ok'))
     by_tu = collections.defaultdict(list)
-    for tu, src, acc, st, *_ in results:
+    for tu, src, acc, st in results:
         for fn, body in acc: by_tu[tu].append((fn, body))
     for tu, acc in sorted(by_tu.items(), key=lambda x: -len(x[1]))[:15]: print(f'  {len(acc):4d} {tu}')
     if not apply: return
-    # The comparison canonicalizes compiler-private literal names. Carry the
-    # measured old-to-new names into the affected unit's pool bindings too.
-    # Do not guess bindings for other regions from a GFZE01-only compile.
-    by_source = {u['source']: u for u in units}
-    pool_updates = 0
-    for tu, src, acc, st, *extra in results:
-        if not acc:
-            continue
-        rename = extra[0]
-        unit = by_source[src]
-        pool = unit.get('pool', {})
-        regional_pools = unit.get('pool_for', {})
-        if any(k in rename for p in regional_pools.values() for k in p):
-            raise ValueError(f'{src}: regional pool mappings require separate evidence')
-        changed = {k: rename[k] for k in pool if k in rename}
-        if not changed:
-            continue
-        if regional_pools or set(unit.get('matching_for', [])) != {'GFZE01'}:
-            raise ValueError(f'{src}: regional pool mappings require separate evidence')
-        new_pool = {rename.get(k, k): v for k, v in pool.items()}
-        if len(new_pool) != len(pool):
-            raise ValueError(f'{src}: literal rename collides with an existing binding')
-        unit['pool'] = new_pool
-        pool_updates += 1
-        print(src, 'pool renames', changed)
+    pending = {}
+    original = json.dumps(units)
     for tu, acc in by_tu.items():
         p = pathlib.Path('src', tu); txt = p.read_text()
+        before = tufile.parse(txt)
+        if '--prune' in sys.argv:
+            txt = prune_prologue(txt)
         for fn, body in acc:
             pat = re.compile(rf'^/\* fzgx:begin {fn}((?: [a-z]+)*) \*/\n.*?^/\* fzgx:end {fn} \*/$', re.S | re.M)
             m = pat.search(txt); assert m and 'noprologue' in m.group(1).split(), fn
             flags = ''.join(' ' + f for f in m.group(1).split() if f != 'noprologue')
             body = body if body.endswith('\n') else body + '\n'
             txt = txt[:m.start()] + f'/* fzgx:begin {fn}{flags} */\n' + body + f'/* fzgx:end {fn} */' + txt[m.end():]
+        after = tufile.parse(txt)
+        for unit in units:
+            if unit.get('tu') != tu or unit.get('data'):
+                continue
+            old, new = [gen(tf, unit['symbols']) for tf in (before, after)]
+            if old != new:
+                check_regions(unit, nu["build/GFZE01/gen/" + unit['source']], old, new)
+        pending[p] = txt
+    if json.dumps(units) != original:
+        from fzgx.project import dump_units
+        pathlib.Path('config/GFZE01/units.json').write_text(dump_units(units))
+    for p, txt in pending.items():
         p.write_text(txt)
-    if pool_updates:
-        out = json.dumps(units, indent=2) + '\n'
-        out = re.sub(r'"matching_for": \[\n\s+([^\]]+?)\n\s+\]', lambda mm: '"matching_for": [' + ', '.join(x.strip() for x in mm.group(1).split(',')) + ']', out)
-        pathlib.Path('config/GFZE01/units.json').write_text(out)
     print('applied', tot)
 
 if __name__ == '__main__':

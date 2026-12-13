@@ -14187,9 +14187,9 @@
     "mw_version": "GC/2.5",
     "tu": "rel/main_rel/sel_static_disp.c",
     "pool": {
-      "@54": "lbl_1_rodata_8600",
-      "@12": "lbl_1_rodata_8860",
-      "@13": "lbl_1_rodata_8878"
+      "@57": "lbl_1_rodata_8600",
+      "@15": "lbl_1_rodata_8860",
+      "@16": "lbl_1_rodata_8878"
     },
     "collapsed": true,
     "extra_cflags": [
@@ -14663,7 +14663,7 @@
     ],
     "tu": "rel/main_rel/sel_static_disp.c",
     "pool": {
-      "@14": "lbl_1_rodata_8600"
+      "@17": "lbl_1_rodata_8600"
     },
     "collapsed": true
   },
