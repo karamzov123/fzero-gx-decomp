@@ -15595,8 +15595,8 @@ void fn_1_125DF0(Work_125DF0 *arg0) {
 #define GAME_MAIN_REL_SHARED_TYPES_H
 
 void fn_1_1262A4(ClothObj1262A4 *obj) {
+    u32 i2;
     u32 c0;
-    ClothNode1262A4 *e4;
     ClothNode1262A4 *e0;
     ClothNode1262A4 *nodes;
     ClothNode1262A4 *e2;
@@ -15611,7 +15611,7 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     ClothNode1262A4 *e3;
     ClothNode1262A4 * ring_2;
     ClothNode1262A4 sorted[8];
-    struct { u32 value; } i;
+    u32 i;
     u32 ja;
     u32 jb;
     u32 g;
@@ -15651,7 +15651,7 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     /* move the first raised pinned node to the end */
     nodes = obj->nodes;
     e2 = nodes;
-    for (i.value = 0; i.value < obj->nodeCount; i.value++, e2++) {
+    for (i = 0; i < obj->nodeCount; i++, e2++) {
         if (e2->height > 0.05f && (e2->flags & 1)) {
             pb = e2;
             break;
@@ -15664,8 +15664,8 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     /* order each ring of eight */
     ring = obj->nodes;
     for (g = 0; g < obj->nodeCount / 8; g++, ring += 8) {
-        for (i.value = 0, pb = ring; i.value < 8; i.value++, pb++) {
-            jb = i.value + 1;
+        for (i = 0, pb = ring; i < 8; i++, pb++) {
+            jb = i + 1;
             pc = pb + 1;
             for (; jb < 8; jb++, pc++) {
                 if (pb->order < pc->order) {
@@ -15704,7 +15704,7 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     ring_2 = obj->nodes;
     for (g = 0; g < obj->nodeCount / 8 - 1; g++, ring_2 += 8) {
         e3 = ring_2;
-        for (i.value = 0; i.value < 7; i.value++, e3++) {
+        for (ja = 0; ja < 7; ja++, e3++) {
             obj->links[idx].a = e3;
             obj->links[idx].b = e3 + 1;
             obj->links[idx].len = fn_1_1289BC((Point1024C4 *)e3, (Point1024C4 *)(e3 + 1));
@@ -15717,11 +15717,11 @@ void fn_1_1262A4(ClothObj1262A4 *obj) {
     }
     ring_2 = obj->nodes;
     for (g = 0; g < obj->nodeCount / 8 - 1; g++, ring_2 += 8) {
-        e4 = ring_2;
-        for (i.value = 0; i.value < 8; i.value++, e4++) {
-            obj->links[idx].a = e4;
-            obj->links[idx].b = e4 + 8;
-            obj->links[idx].len = fn_1_1289BC((Point1024C4 *)e4, (Point1024C4 *)(e4 + 8));
+        e2 = ring_2;
+        for (i2 = 0; i2 < 8; i2++, e2++) {
+            obj->links[idx].a = e2;
+            obj->links[idx].b = e2 + 8;
+            obj->links[idx].len = fn_1_1289BC((Point1024C4 *)e2, (Point1024C4 *)(e2 + 8));
             idx++;
         }
     }
