@@ -490,9 +490,13 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                 # runs from its first symbol that both tables place to the region address of
                 # the USA object that follows it.
                 next_at = u.get("split_next_for", {}).get(config.version, {}).get(sec)
+                anchors = [(s, a, rg_syms[s][1]) for s, (ssec, a, _) in us_syms.items()
+                           if ssec == sec and lo <= a < hi and s in rg_syms and rg_syms[s][0] == sec]
+                # MWCC's numbered locals (@142) repeat across units and change number when the
+                # regional source differs: they place a section only when nothing else does.
+                anchors = [x for x in anchors if not x[0].startswith("@")] or anchors
                 if next_at is not None:
-                    shared = sorted((a, rg_syms[s][1]) for s, (ssec, a, _) in us_syms.items()
-                                    if ssec == sec and lo <= a < hi and s in rg_syms and rg_syms[s][0] == sec)
+                    shared = sorted((a, b) for _, a, b in anchors)
                     if next_at.startswith("0x"):
                         # the last object of the module: its end is the region section's end
                         us_sec, us_addr, rg_sec, rg_addr = sec, hi, sec, int(next_at, 16)
@@ -515,9 +519,8 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                     else:
                         d = shared[0][1] - lo
                 else:
-                    deltas = {rg_syms[s][1] - a - sum(growth for _, end, growth in resizes if end <= a)
-                              for s, (ssec, a, _) in us_syms.items()
-                              if ssec == sec and lo <= a < hi and s in rg_syms and rg_syms[s][0] == sec}
+                    deltas = {b - a - sum(growth for _, end, growth in resizes if end <= a)
+                              for _, a, b in anchors}
                     if len(deltas) != 1:
                         # Repeated local names (@N) name the first object in each table, which may
                         # belong to another unit. Place by the names each table holds only once, else by
