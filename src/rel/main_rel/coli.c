@@ -9,6 +9,7 @@
 #include "psvec_sub_vec3.h"
 #include "mathutil_mtxA_get_translate_vec.h"
 #include "mathutil_mtxA_translate_col.h"
+#include "mathutil_dot_3.h"
 #include "mathutil_mtxA_translate_y.h"
 #include "mathutil_vec_dot_prod.h"
 #include "psvec_set_xyz.h"
@@ -4935,25 +4936,22 @@ s32 fn_1_163BC(Vec3 *arg0, Vec3 *arg1, s32 mask, s32 arg3) {
 
 /* end game/vec3.h */
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
-
 s32 fn_1_16BA0(Vec3 *pos, f32 *ratio, s32 idx, s32 *sub, s32 strict) {
     f32 thr;
     f32 neg;
     f32 a;
     f32 b;
-    f32 z;
-    f32 bz;
-    f32 az;
-    f32 ay;
-    f32 y;
-    f32 by;
-    f32 ax;
-    f32 x;
-    f32 bx;
-    f32 sb;
-    f32 sa;
+    register f32 z;
+    register f32 bz;
+    register f32 az;
+    register f32 ay;
+    register f32 y;
+    register f32 by;
+    register f32 ax;
+    register f32 x;
+    register f32 bx;
+    register f32 sb;
+    register f32 sa;
     s32 result;
     s32 flag;
     s32 i;
@@ -5006,17 +5004,13 @@ s32 fn_1_16BA0(Vec3 *pos, f32 *ratio, s32 idx, s32 *sub, s32 strict) {
         y = pos->y;
         z = pos->z;
         ax = p->ax;
-        bx = p->bx;
-        sa = x * ax;
         ay = p->ay;
-        sb = x * bx;
-        by = p->by;
         az = p->az;
-        sa += y * ay;
-        sb += y * by;
+        bx = p->bx;
+        by = p->by;
         bz = p->bz;
-        sa += z * az;
-        sb += z * bz;
+        MATHUTIL_DOT_3(sa, x, y, z, ax, ay, az);
+        MATHUTIL_DOT_3(sb, x, y, z, bx, by, bz);
         a = p->a0 + sa;
         b = p->b0 + sb;
         if (j == 0) {
@@ -5055,49 +5049,52 @@ s32 fn_1_16BA0(Vec3 *pos, f32 *ratio, s32 idx, s32 *sub, s32 strict) {
     return result;
 }
 
-#pragma opt_propagation reset
 #undef GAME_VEC3_H
 /* fzgx:end fn_1_16BA0 */
 
 /* fzgx:begin fn_1_16E68 */
-/* signed distances of the point to the segment's two boundary planes */
-
-#define PLANE1(v, p) ny = (p)->n1y; nz = (p)->n1z; dot = x * (p)->n1x; dot = y * ny + dot; dot = z * nz + dot; v = (p)->d1 + dot
-
-#define PLANE2(v, p) ny = (p)->n2y; nz = (p)->n2z; dot = x * (p)->n2x; dot = y * ny + dot; dot = z * nz + dot; v = (p)->d2 + dot
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
+/* Where the point lies between the segment's two boundary planes, 0 to 1. The first and last segments test the
+ * sign of z in place of one plane; each case loads its own components (_s first, _e last, _m middle). */
 
 f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub) {
     f32 thresh;
     s32 count;
     StcoliPlanePair *p;
     StcoliSegment *seg;
-    f32 nz20;
-    f32 ny20;
-    f32 y0;
-    f32 x0;
-    f32 dot20;
-    f32 nz10;
-    f32 ny10;
-    f32 dot10;
-    f32 nz11;
-    f32 ny11;
-    f32 dot11;
-    f32 nz21;
-    f32 ny21;
-    f32 y1;
-    f32 x1;
-    f32 dot21;
-    f32 z2;
-    f32 y2;
-    f32 x2;
-    f32 dot22;
+    register f32 n2z_s;
+    register f32 n2y_s;
+    register f32 z_s;
+    register f32 y_s;
+    register f32 x_s;
+    register f32 dot2_s;
+    register f32 n2x_s;
+    register f32 n1z_s;
+    register f32 n1y_s;
+    register f32 dot1_s;
+    register f32 n1x_s;
+    register f32 n1z_e;
+    register f32 n1y_e;
+    register f32 z_e;
+    register f32 y_e;
+    register f32 x_e;
+    register f32 dot1_e;
+    register f32 n1x_e;
+    register f32 n2z_e;
+    register f32 n2y_e;
+    register f32 dot2_e;
+    register f32 n2x_e;
+    register f32 n2z_m;
+    register f32 n2y_m;
+    register f32 z_m;
+    register f32 y_m;
+    register f32 x_m;
+    register f32 dot2_m;
+    register f32 n2x_m;
     f32 negThresh;
-    f32 nz12;
-    f32 ny12;
-    f32 dot12;
+    register f32 n1z_m;
+    register f32 n1y_m;
+    register f32 dot1_m;
+    register f32 n1x_m;
     f32 a;
     f32 b;
 
@@ -5117,62 +5114,60 @@ f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub) {
         if (!(pos->z < 0.0f)) {
             return 0.0f;
         }
-        x0 = pos->x;
-        y0 = pos->y;
-        ny20 = p->n2y;
-        nz20 = p->n2z;
-        dot20 = x0 * p->n2x;
-        dot20 = y0 * ny20 + dot20;
-        dot20 = pos->z * nz20 + dot20;
-        b = p->d2 + dot20;
+        x_s = pos->x;
+        y_s = pos->y;
+        z_s = pos->z;
+        n2x_s = p->n2x;
+        n2y_s = p->n2y;
+        n2z_s = p->n2z;
+        MATHUTIL_DOT_3(dot2_s, x_s, y_s, z_s, n2x_s, n2y_s, n2z_s);
+        b = p->d2 + dot2_s;
         if (!(-thresh <= b)) {
             return 1.0f;
         }
-        ny10 = p->n1y;
-        nz10 = p->n1z;
-        dot10 = x0 * p->n1x;
-        dot10 = y0 * ny10 + dot10;
-        dot10 = pos->z * nz10 + dot10;
-        a = p->d1 + dot10;
+        n1x_s = p->n1x;
+        n1y_s = p->n1y;
+        n1z_s = p->n1z;
+        MATHUTIL_DOT_3(dot1_s, x_s, y_s, z_s, n1x_s, n1y_s, n1z_s);
+        a = p->d1 + dot1_s;
     } else if (idx == count - 1) {
         if (!(pos->z >= 0.0f)) {
             return 1.0f;
         }
-        x1 = pos->x;
-        y1 = pos->y;
-        ny21 = p->n1y;
-        nz21 = p->n1z;
-        dot21 = x1 * p->n1x;
-        dot21 = y1 * ny21 + dot21;
-        dot21 = pos->z * nz21 + dot21;
-        a = p->d1 + dot21;
+        x_e = pos->x;
+        y_e = pos->y;
+        z_e = pos->z;
+        n1x_e = p->n1x;
+        n1y_e = p->n1y;
+        n1z_e = p->n1z;
+        MATHUTIL_DOT_3(dot1_e, x_e, y_e, z_e, n1x_e, n1y_e, n1z_e);
+        a = p->d1 + dot1_e;
         if (!(-thresh <= a)) {
             return 0.0f;
         }
-        ny11 = p->n2y;
-        nz11 = p->n2z;
-        dot11 = x1 * p->n2x;
-        dot11 = y1 * ny11 + dot11;
-        dot11 = pos->z * nz11 + dot11;
-        b = p->d2 + dot11;
+        n2x_e = p->n2x;
+        n2y_e = p->n2y;
+        n2z_e = p->n2z;
+        MATHUTIL_DOT_3(dot2_e, x_e, y_e, z_e, n2x_e, n2y_e, n2z_e);
+        b = p->d2 + dot2_e;
     } else {
-        x2 = pos->x;
-        y2 = pos->y;
-        z2 = pos->z;
+        x_m = pos->x;
+        y_m = pos->y;
+        z_m = pos->z;
         negThresh = -thresh;
-        dot22 = x2 * p->n2x;
-        dot22 = y2 * p->n2y + dot22;
-        dot22 = z2 * p->n2z + dot22;
-        b = p->d2 + dot22;
+        n2x_m = p->n2x;
+        n2y_m = p->n2y;
+        n2z_m = p->n2z;
+        MATHUTIL_DOT_3(dot2_m, x_m, y_m, z_m, n2x_m, n2y_m, n2z_m);
+        b = p->d2 + dot2_m;
         if (!(negThresh <= b)) {
             return 1.0f;
         }
-        ny12 = p->n1y;
-        nz12 = p->n1z;
-        dot12 = x2 * p->n1x;
-        dot12 = y2 * ny12 + dot12;
-        dot12 = z2 * nz12 + dot12;
-        a = p->d1 + dot12;
+        n1x_m = p->n1x;
+        n1y_m = p->n1y;
+        n1z_m = p->n1z;
+        MATHUTIL_DOT_3(dot1_m, x_m, y_m, z_m, n1x_m, n1y_m, n1z_m);
+        a = p->d1 + dot1_m;
         if (!(negThresh <= a)) {
             return 0.0f;
         }
@@ -5180,9 +5175,6 @@ f32 fn_1_16E68(Vec3 *pos, s32 idx, s32 sub) {
     return a / (a + b);
 }
 
-#pragma opt_propagation reset
-#undef PLANE1
-#undef PLANE2
 /* fzgx:end fn_1_16E68 */
 
 /* fzgx:begin fn_1_17098 */
@@ -9343,12 +9335,15 @@ s32 fn_1_20A5C(Vec3 *pos, f32 *out_t) {
 
 /* the course header's segment table (header +0xC, header +0x8 entries) */
 
-/* retail loads every component into its own register before the products: opt_propagation off
- * keeps the component locals (as fn_1_216F0 does) */
+static inline s32 is_odd(s32 k) {
+    if (k & 1) {
+        return 1;
+    }
+    return 0;
+}
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
-
+/* Search the segments outward from `index`, alternating forward (side 0) and backward (side 1), or only forward
+ * when the header's unk_7D is set. */
 s32 fn_1_210A8(Vec3 *pos, f32 *out_t, s32 index, s32 mode, Vec3 *out_pos) {
     s32 single;
     s32 k;
@@ -9367,17 +9362,19 @@ s32 fn_1_210A8(Vec3 *pos, f32 *out_t, s32 index, s32 mode, Vec3 *out_pos) {
     s32 prev0[2];
     s32 prev1[2];
     f32 thr;
-    f32 n1z;
-    f32 n1y;
-    f32 n1x;
-    f32 z;
-    f32 y;
-    f32 x;
-    f32 n2z;
-    f32 n2y;
-    f32 n2x;
-    f32 d1;
+    register f32 n1z;
+    register f32 n1y;
+    register f32 n1x;
+    register f32 z;
+    register f32 y;
+    register f32 x;
+    register f32 n2z;
+    register f32 n2y;
+    register f32 n2x;
     f32 d0;
+    f32 d1;
+    register f32 dot1;
+    register f32 dot0;
 
     thr = (fn_1_7B054() == 25) ? 1.7f : 0.001f;
     *out_t = 0.0f;
@@ -9405,9 +9402,7 @@ s32 fn_1_210A8(Vec3 *pos, f32 *out_t, s32 index, s32 mode, Vec3 *out_pos) {
     ref = segs[index].unk_8->unk_0;
     refid = segs[index].unk_0;
     for (k = 0; k < count; k++) {
-        /* WARNING: compiler-diff device, not original code: `k & 1` changes the function under
-         * opt_propagation off (225 words) */
-        side = single ? 0 : PPC_RLWINM(k, 0, 31, 31);
+        side = single ? 0 : is_odd(k);
         cur = (index + step[side] + count) % count;
         if (mode != 0 && (ref != segs[cur].unk_8->unk_0 || refid != segs[cur].unk_0)) {
             skip[side] = 1;
@@ -9430,14 +9425,10 @@ s32 fn_1_210A8(Vec3 *pos, f32 *out_t, s32 index, s32 mode, Vec3 *out_pos) {
         n2x = rec->unk_28;
         n2y = rec->unk_2C;
         n2z = rec->unk_30;
-        d0 = x * n1x;
-        d1 = x * n2x;
-        d0 += y * n1y;
-        d1 += y * n2y;
-        d0 += z * n1z;
-        d1 += z * n2z;
-        d0 = rec->unk_8 + d0;
-        d1 = rec->unk_24 + d1;
+        MATHUTIL_DOT_3(dot0, x, y, z, n1x, n1y, n1z);
+        MATHUTIL_DOT_3(dot1, x, y, z, n2x, n2y, n2z);
+        d0 = rec->unk_8 + dot0;
+        d1 = rec->unk_24 + dot1;
         if (cur == 0) {
             in1 = -thr <= d1;
             in0 = pos->z < 0.0f;
@@ -9473,7 +9464,6 @@ s32 fn_1_210A8(Vec3 *pos, f32 *out_t, s32 index, s32 mode, Vec3 *out_pos) {
     return result;
 }
 
-#pragma opt_propagation reset
 /* fzgx:end fn_1_210A8 */
 
 /* fzgx:begin fn_1_214C4 */
@@ -9577,12 +9567,6 @@ void fn_1_216C0(void *arg0, void *arg1, void *arg2) {
 
 /* a 12-byte entry of the course header's unk_C table */
 
-/* retail loads every component into its own register before the products: opt_propagation off
- * keeps the component locals (as fn_1_16E68 does) */
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_propagation off
-
 s32 fn_1_216F0(Vec3 *pos, s32 idx, s32 sub) {
     fn_1_216F0_Rec *p;
     fn_1_216F0_Seg *seg;
@@ -9591,17 +9575,19 @@ s32 fn_1_216F0(Vec3 *pos, s32 idx, s32 sub) {
     s32 ok_b;
     s32 flag;
     f32 thresh;
-    f32 n1z;
-    f32 n1y;
-    f32 n1x;
-    f32 z;
-    f32 y;
-    f32 x;
-    f32 n2z;
-    f32 n2y;
-    f32 n2x;
-    f32 b;
+    register f32 n1z;
+    register f32 n1y;
+    register f32 n1x;
+    register f32 z;
+    register f32 y;
+    register f32 x;
+    register f32 n2z;
+    register f32 n2y;
+    register f32 n2x;
     f32 a;
+    f32 b;
+    register f32 dot_b;
+    register f32 dot_a;
 
     if (fn_1_7B054() == 25) {
         thresh = 1.7f;
@@ -9630,14 +9616,10 @@ s32 fn_1_216F0(Vec3 *pos, s32 idx, s32 sub) {
     n2x = p->unk_28.x;
     n2y = p->unk_28.y;
     n2z = p->unk_28.z;
-    a = x * n1x;
-    b = x * n2x;
-    a += y * n1y;
-    b += y * n2y;
-    a += z * n1z;
-    b += z * n2z;
-    a = p->unk_8 + a;
-    b = p->unk_24 + b;
+    MATHUTIL_DOT_3(dot_a, x, y, z, n1x, n1y, n1z);
+    MATHUTIL_DOT_3(dot_b, x, y, z, n2x, n2y, n2z);
+    a = p->unk_8 + dot_a;
+    b = p->unk_24 + dot_b;
     if (idx == 0) {
         ok_b = -thresh <= b;
         ok_a = pos->z < 0.0f;
@@ -9665,7 +9647,6 @@ s32 fn_1_216F0(Vec3 *pos, s32 idx, s32 sub) {
     return idx;
 }
 
-#pragma opt_propagation reset
 /* fzgx:end fn_1_216F0 */
 
 /* fzgx:begin fn_1_2192C */
