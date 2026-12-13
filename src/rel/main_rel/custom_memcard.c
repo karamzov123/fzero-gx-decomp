@@ -346,9 +346,11 @@ u32 fn_1_1317B4(void) {
     return lbl_1_bss_8CA6C;
 }
 
-/* WARNING: compiler-diff device, not original code: places lbl_1_bss_8E380 at .bss 0x8E380 before lbl_1_bss_8E384 (0x8E384) without altering fn_1_1317C4 (strip_allow.txt). */
-static void custom_memcard_bss_order(void) {
-    lbl_1_bss_8E380 = 0;
+/* Marks whether the custom-machine list has been loaded.
+ * REVIEW NOTE: inferred helper. Both writes of the flag go through it, it is inlined at both, and its stripped copy
+ * (strip_allow.txt) gives the flag its .bss place before the buffer that fn_1_1317C4 touches first. */
+static void custom_memcard_set_loaded(u8 loaded) {
+    lbl_1_bss_8E380 = loaded;
 }
 
 void fn_1_1317C4(void) {
@@ -372,7 +374,7 @@ void fn_1_1317C4(void) {
         fn_1_AA6D8(2, 0, &request);
     }
 
-    lbl_1_bss_8E380 = 1;
+    custom_memcard_set_loaded(1);
 }
 
 u8 fn_1_1318B8(void) {
@@ -400,6 +402,6 @@ s32 fn_1_1318D4(void) {
         lbl_1_bss_8E384.unk_0 = 0;
     }
 
-    lbl_1_bss_8E380 = 0;
+    custom_memcard_set_loaded(0);
     return 1;
 }
