@@ -4228,7 +4228,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_800883E8.c",
+    "source": "dol/runtime/s_sin.c",
     "symbols": [
       "fn_800883E8"
     ],

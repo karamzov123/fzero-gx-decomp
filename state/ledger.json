@@ -41569,7 +41569,7 @@
   {
    "symbol": "fn_800883E8",
    "module": "main",
-   "unit": "dol/fn_800883E8.c",
+   "unit": "dol/runtime/s_sin.c",
    "addr": 2148041704,
    "size": 216,
    "status": "matched",
