@@ -8,6 +8,9 @@ extern void fn_8005C478(u32);
 extern void fn_8005C5C8(u32);
 extern void fn_8005C7C0(u32);
 extern void fn_8005C9D8(u32);
+#if VERSION == VERSION_PAL
+extern void fn_8005E128(u32);
+#endif
 extern void fn_8005DCEC(u16 *, u32);
 extern void fn_8005FBDC(u32);
 extern void fn_8005FCD8(u32);
@@ -247,17 +250,18 @@ void fn_800643F4(u32 cmd) {
         }
         case 0xB000: {
             SndState *chan;
+            SndBank *bank;
             u8 *hdr;
 
             chOffset = ((u8)ch) << 5;
             *(u8 *)((u8 *)lbl_801A6C80 + chOffset + 0x58C) = value;
             chan = (SndState *)((u8 *)lbl_801A6C80 + chOffset);
-            hdr = (u8 *)lbl_801A6C80->chan[slot].bank;
+            bank = lbl_801A6C80->chan[slot].bank;
             if (chan->slot[0].unk_1 & 2) {
-                u32 off = *(u32 *)(hdr + 0x28);
+                u32 off = bank->commonOffset;
 
                 if (off != 0) {
-                    chan->slot[0].seq = hdr + off;
+                    chan->slot[0].seq = (u8 *)bank + off;
                 } else {
                     chan->slot[0].seq = NULL;
                 }
@@ -269,7 +273,7 @@ void fn_800643F4(u32 cmd) {
                 u16 v;
 
                 n = chan->slot[0].unk_3[1];
-                base = hdr + *(u32 *)(hdr + 0x1C);
+                base = (u8 *)bank + bank->programOffset;
                 hdr = SndSkipOffsets(base, n);
                 n = chan->slot[0].unk_3[2];
 
@@ -298,6 +302,11 @@ void fn_800643F4(u32 cmd) {
         case 0xB00A:
             lbl_801A6C80->slot[ch].unk_8 = value;
             break;
+#if VERSION == VERSION_PAL
+        case 0xB00B:
+            lbl_801A6C80->slot[ch].unk_9 = value;
+            break;
+#endif
         case 0xB00D:
             lbl_801A6C80->slot[ch].unk_B = value;
             break;
@@ -451,6 +460,13 @@ void fn_80064A30(u16 event, u32 mask) {
                 fn_8005C7C0(i);
             }
             break;
+#if VERSION == VERSION_PAL
+        case 0xB00B:
+            if (lbl_801A6C80->voice[i].note->unk_7 & 0x80) {
+                fn_8005E128(i);
+            }
+            break;
+#endif
         case 0xB00D:
             if (lbl_801A6C80->voice[i].note->unk_15 != 0) {
                 fn_8005C5C8(i);
@@ -536,20 +552,21 @@ static inline u8 *SndOffset(s32 offset, u8 *base) {
 }
 
 void fn_80064E84(u8 channel, u8 index) {
+    SndBank *bank;
     u8 *a;
     u32 i;
     u16 v;
 
-    a = (u8 *)lbl_801A6C80->chan[channel].bank;
+    bank = lbl_801A6C80->chan[channel].bank;
     if (lbl_801A6C80->slot[index].unk_1 & 2) {
-        if (*(u32 *)(a + 0x28) != 0) {
-            lbl_801A6C80->slot[index].seq = a + *(u32 *)(a + 0x28);
+        if (bank->commonOffset != 0) {
+            lbl_801A6C80->slot[index].seq = (u8 *)bank + bank->commonOffset;
         } else {
             lbl_801A6C80->slot[index].seq = 0;
         }
         return;
     }
-    a += *(u32 *)(a + 0x1C);
+    a = (u8 *)bank + bank->programOffset;
     {
         u8 *b;
 
@@ -585,7 +602,7 @@ void fn_80064FDC(u8 arg0, u8 *arg1) {
     struct { u8 value; } volume;
     s32 v11_2;
     s16 v15;
-    u8 *v18;
+    SndBank *bank;
     u32 v19;
     u8 *v23;
     u8 n;
@@ -652,14 +669,14 @@ void fn_80064FDC(u8 arg0, u8 *arg1) {
             else if (v15 > 127) v15 = 127;
             *(u8 *)(((u32)lbl_801A6C80) + v7 + 0x598) = v15;
             v17 = (u8 *)(((u32)lbl_801A6C80) + v8);
-            v18 = *(u8 **)(v1 + ((u32)lbl_801A6C80) + 8);
+            bank = *(SndBank **)(v1 + ((u32)lbl_801A6C80) + 8);
             if (((v17)[0x589]) & 2) {
-                v19 = *(u32 *)(v18 + 40);
-                if (v19 != 0) *(u8 **)(v17 + 0x5a4) = v18 + v19;
+                v19 = bank->commonOffset;
+                if (v19 != 0) *(u8 **)(v17 + 0x5a4) = (u8 *)bank + v19;
                 else *(u8 **)(v17 + 0x5a4) = 0;
             } else {
                 v22 = (*(v17 + 0x58c));
-                v23 = v18 + *(u32 *)(v18 + 28);
+                v23 = (u8 *)bank + bank->programOffset;
                 v30 = SndSkipOffsets(v23, v22);
                 v29 = ((v17)[0x58d]);
                 v31 = (u16 *)v30;
@@ -723,16 +740,16 @@ static inline void SndStopHeldVoices(u8 channel) {
 
 void fn_80065390(void) {
     u8 idx;
-    u8 *bank;
+    SndBank *bank;
     u8 *data;
     u8 *ptr;
 
     idx = lbl_801A6C80->command & 0xF;
-    bank = (u8 *)lbl_801A6C80->chan[idx].bank;
-    data = bank + *(u32 *)(bank + 0x18);
-    if (*(u16 *)(bank + 0x3E) != 0) {
+    bank = lbl_801A6C80->chan[idx].bank;
+    data = (u8 *)bank + bank->listOffset;
+    if (bank->list[1] != 0) {
         SndStopHeldVoices(idx);
-        lbl_801A6C80->mix[idx].unk_4 = (u32)(data + *(u16 *)(bank + 0x3E));
+        lbl_801A6C80->mix[idx].unk_4 = (u32)(data + bank->list[1]);
         ptr = (u8 *)lbl_801A6C80->mix[idx].unk_4;
         if (ptr[1] != 0x80) {
             lbl_801A6C80->mix[idx].unk_B = ptr[1];
@@ -787,7 +804,7 @@ void fn_80065528(u32 force) {
     u8 j;
     u32 slot;
     SndState *state;
-    u8 *bank;
+    SndBank *bank;
     u32 selected;
     u32 packed;
     u8 *command;
@@ -797,14 +814,14 @@ void fn_80065528(u32 force) {
     packed = state->command;
     slot = packed & 15;
     selected = (packed >> 8) & 255;
-    bank = (u8 *)state->chan[slot].bank;
+    bank = state->chan[slot].bank;
     if (bank && (selected != state->mix[slot].unk_8 || force)) {
         u8 *data;
         u8 n;
         u16 *table;
 
-        table = (u16 *)(bank + 0x3C);
-        data = bank + *(u32 *)(bank + 0x18);
+        table = bank->list;
+        data = (u8 *)bank + bank->listOffset;
         if (selected > ((*table >> 8) - 1)) {
             return;
         }
@@ -844,13 +861,13 @@ void fn_80065528(u32 force) {
 }
 
 void fn_800657F4(u8 channel) {
-    u8 *bank = (u8 *)lbl_801A6C80->chan[channel].bank;
-    u8 *data = bank + *(u32 *)(bank + 0x18);
+    SndBank *bank = lbl_801A6C80->chan[channel].bank;
+    u8 *data = (u8 *)bank + bank->listOffset;
     u16 entry;
 
     lbl_801A6C80->mix[channel].unk_8 = 0xFF;
     lbl_801A6C80->mix[channel].unk_9 = 0x7F;
-    entry = *(u16 *)(bank + 0x3E);
+    entry = bank->list[1];
     if (entry != 0) {
         u8 *list;
 
@@ -865,6 +882,12 @@ void fn_800657F4(u8 channel) {
     }
 }
 
+#if VERSION == VERSION_PAL
+/* The only setter 1.30 kept; it is the older versions' fn_800658A8. */
+void fn_80065890(void (*callback)(u32, u32)) {
+    lbl_801A6C80->unk_5B18 = callback;
+}
+#else
 void fn_80065890(s32 value) {
     lbl_801A6C80->unk_5B20 = value;
 }
@@ -876,3 +899,4 @@ void fn_8006589C(void (*callback)(s32, u32)) {
 void fn_800658A8(void (*callback)(u32, u32)) {
     lbl_801A6C80->unk_5B18 = callback;
 }
+#endif

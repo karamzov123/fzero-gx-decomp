@@ -6785,7 +6785,7 @@
       "fn_800658A8"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-use_lmw_stmw",
@@ -6793,7 +6793,12 @@
       "-inline",
       "on,noauto"
     ],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "fn_800658B4"
+      }
+    }
   },
   {
     "module": "main",
@@ -6802,10 +6807,20 @@
       "fn_8006331C"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "fn_80063EF4"
+      }
+    },
+    "split_start_for": {
+      "GFZP01": {
+        ".text": "fn_80064F74"
+      }
+    }
   },
   {
     "module": "main",
@@ -6840,10 +6855,16 @@
       "fn_800631EC"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "0x80064F74",
+        ".sdata2": "0x801AA840"
+      }
+    }
   },
   {
     "module": "main",
