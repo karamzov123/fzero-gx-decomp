@@ -1291,45 +1291,32 @@ static inline void releaseObjects(fn_1_12DAEC_Object *objs, s16 n, s32 tracked) 
     }
 }
 
-void fn_1_12DAEC(fn_1_12DAEC_Object *objs, fn_1_12DAEC_Object *subObjs, u32 arg2, void *owner, s32 *handles, s32 *subHandles, s32 tracked) {
-    struct { MachineMenuSlot *value; } slot;
-    s32 *handle;
-    fn_1_12DAEC_Object *obj0;
-    s32 *subHandle;
-    fn_1_12DAEC_Object *subObj;
-    s16 i;
-    s16 n_2;
+/* REVIEW NOTE: releaseHandles is inferred, the counterpart of releaseObjects (retail inlines it). */
+static inline void releaseHandles(void *owner, s32 *handles, s16 n) {
     s16 j;
+
+    for (j = 0; j < n; j++) {
+        releaseHandle(owner, &handles[j]);
+    }
+}
+
+void fn_1_12DAEC(fn_1_12DAEC_Object *objs, fn_1_12DAEC_Object *subObjs, u32 arg2, void *owner, s32 *handles, s32 *subHandles, s32 tracked) {
+    s16 i;
     s16 id;
     s16 n;
-    s32 *h;
 
-    slot.value = (MachineMenuSlot *)&lbl_1_bss_8B3A0;
-    handle = handles;
-    obj0 = objs;
-    subHandle = subHandles;
-    subObj = subObjs;
     for (i = 0; i < 4; i++) {
-        id = slot.value->id;
+        id = ((MachineMenuSlot *)&lbl_1_bss_8B3A0)[i].id;
         if (id != -1) {
-            releaseHandle(owner, handle);
-            releaseObject(obj0, tracked);
+            releaseHandle(owner, &handles[i]);
+            releaseObject(&objs[i], tracked);
 
             n = fn_1_12CB04(id);
-            h = subHandle;
-            for (j = 0; j < n; j++) {
-                releaseHandle(owner, h);
-                h++;
-            }
+            releaseHandles(owner, &subHandles[i * 2], n);
 
-            n_2 = fn_1_12CB04(id);
-            releaseObjects(subObj, n_2, tracked);
+            n = fn_1_12CB04(id);
+            releaseObjects(&subObjs[i * 2], n, tracked);
         }
-        slot.value++;
-        handle++;
-        obj0++;
-        subHandle += 2;
-        subObj += 2;
     }
 }
 
@@ -1624,7 +1611,6 @@ static inline s16 fn_1_12ECA8_map(s16 arg) {
 }
 
 void fn_1_12ECA8(s16 arg0, s16 arg1, void *arg2, void *arg3, void *arg4) {
-    struct { void * value; } scan;
     s16 index;
     void *table;
     s16 count;
@@ -1640,13 +1626,11 @@ void fn_1_12ECA8(s16 arg0, s16 arg1, void *arg2, void *arg3, void *arg4) {
         index = arg1;
         p = *(void **)((u8 *)arg2 + 0x150);
         *(u16 *)((u8 *)p + 0x40) |= 1;
-        count = 0;
-        scan.value = arg3;
-        while (count < fn_1_12ECA8_map(index)) {
-            fn_1_934CC(scan.value, (u8 *)scan.value + 0x148, table);
-            p = *(void **)((u8 *)scan.value + 0x150);
-            scan.value = (((0x4e0) + ((u8 *)scan.value)));
-            count++;
+        for (count = 0; count < fn_1_12ECA8_map(index); count++) {
+            u8 *scan = (u8 *)arg3 + count * 0x4e0;
+
+            fn_1_934CC(scan, scan + 0x148, table);
+            p = *(void **)(scan + 0x150);
             *(u16 *)((u8 *)p + 0x40) |= 1;
         }
     }
