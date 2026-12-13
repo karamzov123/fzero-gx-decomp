@@ -4990,7 +4990,20 @@
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"]
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXCPInterruptHandler",
+        ".data": "jumptable_8012AD40",
+        ".bss": "lbl_80178118"
+      }
+    },
+    "split_start_for": {
+      "GFZP01": {
+        ".data": "rgn_8012D500",
+        ".bss": "FifoObj"
+      }
+    }
   },
   {
     "module": "main",

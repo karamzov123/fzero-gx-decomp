@@ -7,9 +7,63 @@
 /* WARNING: compiler-diff device, not original code: peephole off for the whole file (the other GX files build with the -O4,p default); removing every peephole pragma differs over 2821 dump lines */
 #pragma peephole off
 
+u32 PPCMfhid2(void);
+void PPCMthid2(u32 value);
+void PPCMtwpar(u32 value);
+void PPCSync(void);
+OSTime OSGetTime(void);
+void OSRegisterResetFunction(OSResetFunctionInfo *info);
+void OSRegisterVersion(const char *id);
+void GXInitFifoBase(GXFifoObj *fifo, void *base, u32 size);
+void GXSetCPUFifo(GXFifoObj *fifo);
+void GXSetGPFifo(GXFifoObj *fifo);
+GXBreakPtCallback GXSetBreakPtCallback(GXBreakPtCallback callback);
+GXDrawSyncCallback GXSetDrawSyncCallback(GXDrawSyncCallback callback);
+GXDrawDoneCallback GXSetDrawDoneCallback(GXDrawDoneCallback callback);
+void GXInitTexCacheRegion(GXTexRegion *region, u8 is_32b_mipmap, u32 tmem_even, s32 size_even, u32 tmem_odd,
+                          s32 size_odd);
+void GXInitTlutRegion(GXTlutRegion *region, u32 tmem_addr, u32 tlut_size);
 GXTexFmt GXGetTexObjFmt(const GXTexObj *to);
+void GXInitTexObj(GXTexObj *obj, void *image_ptr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrap_s,
+                  GXTexWrapMode wrap_t, GXBool mipmap);
+void GXLoadTexObj(GXTexObj *obj, GXTexMapID id);
+GXBool GXGetTexObjMipMap(const GXTexObj *to);
+void GXSetMisc(u32 token, u32 val);
+void __GXFifoInit(void);
+void __GXAbort(void);
+void __GXFlushTextureState(void);
+void __GXPEInit(void);
+void __GXSetIndirectMask(u32 mask);
+void __GXSetTmemConfig(u32 config);
 
-GXTexRegion *__GXDefaultTexRegionCallback(const GXTexObj *t_obj, GXTexMapID unused) {
+#if VERSION == VERSION_PAL
+static GXTexRegion *__GXDefaultTexRegionCallback(const GXTexObj *t_obj, GXTexMapID id) {
+    GXTexFmt fmt;
+    u8 mm;
+
+    fmt = GXGetTexObjFmt(t_obj);
+    mm = GXGetTexObjMipMap(t_obj);
+    id = (GXTexMapID)(id % GX_MAX_TEXMAP);
+
+    switch (fmt) {
+    case GX_TF_RGBA8:
+        if (mm) {
+            return &gx->TexRegions2[id];
+        }
+        return &gx->TexRegions1[id];
+    case GX_TF_C4:
+    case GX_TF_C8:
+    case GX_TF_C14X2:
+        return &gx->TexRegions0[id];
+    default:
+        if (mm) {
+            return &gx->TexRegions1[id];
+        }
+        return &gx->TexRegions0[id];
+    }
+}
+#else
+static GXTexRegion *__GXDefaultTexRegionCallback(const GXTexObj *t_obj, GXTexMapID unused) {
     GXTexFmt fmt = GXGetTexObjFmt(t_obj);
     if (fmt != GX_TF_C4 && fmt != GX_TF_C8 && fmt != GX_TF_C14X2) {
         return &gx->TexRegions0[gx->nextTexRgn++ & 7];
@@ -17,46 +71,33 @@ GXTexRegion *__GXDefaultTexRegionCallback(const GXTexObj *t_obj, GXTexMapID unus
         return &gx->TexRegions1[gx->nextTexRgnCI++ & 3];
     }
 }
+#endif
 
-GXTlutRegion *__GXDefaultTlutRegionCallback(u32 index) {
-    if (index >= 0x14) {
-        return 0;
+static GXTlutRegion *__GXDefaultTlutRegionCallback(u32 idx) {
+    if (idx >= 20) {
+        return NULL;
     }
-    return &gx->TlutRegions[index];
+    return &gx->TlutRegions[idx];
 }
 
-extern u32 GXSetCPUFifo(u32);
-extern u32 PPCMfhid2(void);
-extern u32 __GXFifoInit(void);
 void __GXInitGX(void);
+#if VERSION == VERSION_PAL
+const char *__GXVersion = "<< Dolphin SDK - GX\trelease build: Jul 23 2003 11:27:39 (0x2301) >>";
+#else
 const char *__GXVersion = "<< Dolphin SDK - GX\trelease build: Feb  7 2003 04:01:13 (0x2301) >>";
+#endif
 void *__piReg = 0;
 void *__cpReg = 0;
 void *__peReg = 0;
 void *__memReg = 0;
-static u8 gxData[1272];
+#if VERSION == VERSION_PAL
 static GXFifoObj FifoObj;
-GXData *const gx = (GXData *)gxData;
-extern void GXInitFifoBase(struct __GXFifoObj *, u32, u32);
-extern void GXInitTexCacheRegion(GXTexRegion *, u8, u32, s32, u32, s32);
-extern void GXInitTlutRegion(GXTlutRegion *, u32, u32);
-extern void GXSetGPFifo(struct __GXFifoObj *);
-extern void GXSetMisc(u32, u32);
-extern void OSRegisterResetFunction(OSResetFunctionInfo *);
-extern void OSRegisterVersion(const char *);
-extern void PPCMthid2(u32);
-extern void PPCMtwpar(u32);
-extern void __GXFlushTextureState(void);
-extern void __GXPEInit(void);
-extern void __GXSetTmemConfig(u32);
-extern vu32 __CPRegs[];
-extern OSTime OSGetTime(void);
-
-extern u32 PPCSync(void);
-extern u32 GXSetBreakPtCallback(u32);
-extern u32 __GXAbort(void);
-extern u32 GXSetDrawSyncCallback(u32);
-extern u32 GXSetDrawDoneCallback(u32);
+static GXData gxData;
+#else
+static GXData gxData;
+static GXFifoObj FifoObj;
+#endif
+GXData *const gx = &gxData;
 
 static inline u32 __GXReadMEMCounterU32(u32 regAddrL, u32 regAddrH) {
     u32 ctrH0;
@@ -72,50 +113,71 @@ static inline u32 __GXReadMEMCounterU32(u32 regAddrL, u32 regAddrH) {
     return (ctrH0 << 16) | ctrL;
 }
 
-s32 __GXShutdown(s32 arg0) {
+static int __GXShutdown(BOOL final) {
     static u32 peCount;
     static OSTime time;
     static u32 calledOnce;
-    OSTime now;
-    u32 v;
+    u32 reg;
+    u32 peCountNew;
+    OSTime timeNew;
 
-    if (arg0 == 0) {
-        if (calledOnce == 0) {
+    if (!final) {
+        if (!calledOnce) {
             peCount = __GXReadMEMCounterU32(0x28, 0x27);
             time = OSGetTime();
             calledOnce = 1;
             return 0;
         }
-        now = OSGetTime();
-        v = __GXReadMEMCounterU32(0x28, 0x27);
-        if ((now - time) < 10) {
+
+        timeNew = OSGetTime();
+        peCountNew = __GXReadMEMCounterU32(0x28, 0x27);
+
+        if (timeNew - time < 10) {
             return 0;
         }
-        if (v != peCount) {
-            time = now;
-            peCount = v;
+
+        if (peCountNew != peCount) {
+            peCount = peCountNew;
+            time = timeNew;
             return 0;
         }
+
     } else {
-        GXSetBreakPtCallback(0);
-        GXSetDrawSyncCallback(0);
-        GXSetDrawDoneCallback(0);
-        GXWGFifo.u32 = 0;
-        GXWGFifo.u32 = 0;
-        GXWGFifo.u32 = 0;
-        GXWGFifo.u32 = 0;
-        GXWGFifo.u32 = 0;
-        GXWGFifo.u32 = 0;
-        GXWGFifo.u32 = 0;
-        GXWGFifo.u32 = 0;
+        GXSetBreakPtCallback(NULL);
+        GXSetDrawSyncCallback(NULL);
+        GXSetDrawDoneCallback(NULL);
+
+        GX_WRITE_U32(0);
+        GX_WRITE_U32(0);
+        GX_WRITE_U32(0);
+        GX_WRITE_U32(0);
+        GX_WRITE_U32(0);
+        GX_WRITE_U32(0);
+        GX_WRITE_U32(0);
+        GX_WRITE_U32(0);
+
         PPCSync();
-        GX_SET_CP_REG(1, 0);
-        GX_SET_CP_REG(2, 3);
+
+        reg = 0;
+        GX_SET_CP_REG(1, reg);
+
+        reg = 3;
+        GX_SET_CP_REG(2, reg);
+
         gx->abtWaitPECopy = 1;
+
         __GXAbort();
     }
+
     return 1;
 }
+
+#if VERSION == VERSION_PAL
+static u16 DefaultTexData[] __attribute__((aligned(32))) = {
+    0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
+    0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
+};
+#endif
 
 /* Defined ahead of GXResetFuncInfo: initialized .data is laid out in definition order. */
 static GXVtxAttrFmtList lbl_8012AC44[] = {
@@ -134,142 +196,200 @@ static GXVtxAttrFmtList lbl_8012AC44[] = {
     {GX_VA_NULL, 0, 0, 0},
 };
 static f32 lbl_8012AD14[] = {1.0f, 0.0f, 1.0f, 0.0f, -1.0f, -2.0f, 0.0f};
+#if VERSION == VERSION_PAL
+static u32 GXTexRegionAddrTable[] = {
+    0x00000, 0x10000, 0x20000, 0x30000, 0x40000, 0x50000, 0x60000, 0x70000, 0x08000, 0x18000,
+    0x28000, 0x38000, 0x48000, 0x58000, 0x68000, 0x78000, 0x00000, 0x90000, 0x20000, 0xB0000,
+    0x40000, 0x98000, 0x60000, 0xB8000, 0x80000, 0x10000, 0xA0000, 0x30000, 0x88000, 0x50000,
+    0xA8000, 0x70000, 0x00000, 0x90000, 0x20000, 0xB0000, 0x40000, 0x90000, 0x60000, 0xB0000,
+    0x80000, 0x10000, 0xA0000, 0x30000, 0x80000, 0x50000, 0xA0000, 0x70000,
+};
+#endif
 static OSResetFunctionInfo GXResetFuncInfo = {(OSResetFunction)__GXShutdown, 127};
 
-void * GXInit(u32 arg0, u32 arg1, u32 arg2) {
+static void EnableWriteGatherPipe(void) {
+    u32 hid2 = PPCMfhid2();
+
+    PPCMtwpar(OSUncachedToPhysical((void *)GX_FIFO_BASE));
+    hid2 |= 0x40000000;
+    PPCMthid2(hid2);
+}
+
+GXFifoObj *GXInit(void *base, u32 size) {
+    u32 i;
+    u32 reg;
+    u32 freqBase;
     static u32 resetFuncRegistered;
-    u32 v1;
-    u32 v2;
-    u32 v4;
-    s32 v11;
-    u32 v5;
-    u32 v6;
-    u32 v12;
-    u32 v30;
-    s32 v34;
-    s32 v66;
-    u32 v63;
-    u32 v65;
-    s32 v88;
-    s32 v94;
-    s32 v101;
-    s32 v106;
-    u32 v109;
-    u32 v110;
-    u32 v111;
-    u32 t8;
+
     OSRegisterVersion(__GXVersion);
-    gx->inDispList = 0;
-    gx->dlSaveContext = 1;
+
+    gx->inDispList = FALSE;
+    gx->dlSaveContext = TRUE;
     gx->abtWaitPECopy = 1;
-    gx->tcsManEnab = 0;
-    gx->tevTcEnab = 0;
-    GXSetMisc(1, 0);
+    gx->tcsManEnab = FALSE;
+    gx->tevTcEnab = FALSE;
+
+    GXSetMisc(GX_MT_XF_FLUSH, 0);
+
     __piReg = OSPhysicalToUncached(0xC003000);
     __cpReg = OSPhysicalToUncached(0xC000000);
     __peReg = OSPhysicalToUncached(0xC001000);
     __memReg = OSPhysicalToUncached(0xC004000);
     __GXFifoInit();
-    GXInitFifoBase((struct __GXFifoObj *)&FifoObj, arg0, arg1);
-    GXSetCPUFifo((u32)&FifoObj);
-    GXSetGPFifo((struct __GXFifoObj *)&FifoObj);
-    if (resetFuncRegistered == 0) {
-        OSRegisterResetFunction((OSResetFunctionInfo *)&GXResetFuncInfo);
+    GXInitFifoBase(&FifoObj, base, size);
+    GXSetCPUFifo(&FifoObj);
+    GXSetGPFifo(&FifoObj);
+
+    if (!resetFuncRegistered) {
+        OSRegisterResetFunction(&GXResetFuncInfo);
         resetFuncRegistered = 1;
     }
+
     __GXPEInit();
-    t8 = PPCMfhid2();
-    PPCMtwpar((0xC010000 + -32768));
-    PPCMthid2((t8 | 0x40000000));
+    EnableWriteGatherPipe();
+
     gx->genMode = 0;
-    v4 = ((u32)gx + 516);
-    v5 = ((u32)gx + 292);
-    v6 = ((u32)gx + 124);
-    *(u32 *)v4 = (*(u32 *)v4 & 0xFFFFFF);
+    SET_REG_FIELD(gx->genMode, 8, 24, 0);
     gx->bpMask = 255;
-    *(u32 *)v5 = ((*(u32 *)v5 & 0xFFFFFF) | 0xF000000);
+    SET_REG_FIELD(gx->bpMask, 8, 24, 0x0F);
     gx->lpSize = 0;
-    *(u32 *)v6 = ((*(u32 *)v6 & 0xFFFFFF) | 0x22000000);
-    for (v11 = 0; (u32)v11 < 16; v11++) {
-        gx->tevc[v11] = 0;
-        gx->teva[v11] = 0;
-        gx->tref[(u32)v11 >> 1] = 0;
-        gx->texmapId[v11] = 255;
-        gx->tevc[v11] = (gx->tevc[v11] & 0xFFFFFF) | ((0xC0 + v11 * 2) << 24);
-        gx->teva[v11] = (gx->teva[v11] & 0xFFFFFF) | ((0xC1 + v11 * 2) << 24);
-        gx->tevKsel[(u32)v11 >> 1] = (gx->tevKsel[(u32)v11 >> 1] & 0xFFFFFF) | ((((u32)v11 >> 1) + 0xF6) << 24);
-        gx->tref[(u32)v11 >> 1] = (gx->tref[(u32)v11 >> 1] & 0xFFFFFF) | ((((u32)v11 >> 1) + 0x28) << 24);
+    SET_REG_FIELD(gx->lpSize, 8, 24, 0x22);
+
+    for (i = 0; i < 16; ++i) {
+        gx->tevc[i] = 0;
+        gx->teva[i] = 0;
+        gx->tref[i / 2] = 0;
+        gx->texmapId[i] = GX_TEXMAP_NULL;
+        SET_REG_FIELD(gx->tevc[i], 8, 24, 0xC0 + i * 2);
+        SET_REG_FIELD(gx->teva[i], 8, 24, 0xC1 + i * 2);
+        SET_REG_FIELD(gx->tevKsel[i / 2], 8, 24, 0xF6 + i / 2);
+        SET_REG_FIELD(gx->tref[i / 2], 8, 24, 0x28 + i / 2);
     }
+
     gx->iref = 0;
-    v30 = ((u32)gx + 288);
-    *(u32 *)v30 = ((*(u32 *)v30 & 0xFFFFFF) | 0x27000000);
-    for (v34 = 0; (u32)v34 < 8; v34++) {
-        gx->suTs0[v34] = 0;
-        gx->suTs1[v34] = 0;
-        gx->suTs0[v34] = (gx->suTs0[v34] & 0xFFFFFF) | ((0x30 + v34 * 2) << 24);
-        gx->suTs1[v34] = (gx->suTs1[v34] & 0xFFFFFF) | ((0x31 + v34 * 2) << 24);
+    SET_REG_FIELD(gx->iref, 8, 24, 0x27);
+
+    for (i = 0; i < 8; ++i) {
+        gx->suTs0[i] = 0;
+        gx->suTs1[i] = 0;
+        SET_REG_FIELD(gx->suTs0[i], 8, 24, 0x30 + i * 2);
+        SET_REG_FIELD(gx->suTs1[i], 8, 24, 0x31 + i * 2);
     }
-    gx->suScis0 = (gx->suScis0 & 0xFFFFFF) | 0x20000000;
-    gx->suScis1 = (gx->suScis1 & 0xFFFFFF) | 0x21000000;
-    gx->cmode0 = (gx->cmode0 & 0xFFFFFF) | 0x41000000;
-    gx->cmode1 = (gx->cmode1 & 0xFFFFFF) | 0x42000000;
-    gx->zmode = (gx->zmode & 0xFFFFFF) | 0x40000000;
-    gx->peCtrl = (gx->peCtrl & 0xFFFFFF) | 0x43000000;
-    v63 = (u32)gx + 508;
-    *(u32 *)v63 = *(u32 *)v63 & 0xFFFFFE7F;
+
+    SET_REG_FIELD(gx->suScis0, 8, 24, 0x20);
+    SET_REG_FIELD(gx->suScis1, 8, 24, 0x21);
+    SET_REG_FIELD(gx->cmode0, 8, 24, 0x41);
+    SET_REG_FIELD(gx->cmode1, 8, 24, 0x42);
+    SET_REG_FIELD(gx->zmode, 8, 24, 0x40);
+    SET_REG_FIELD(gx->peCtrl, 8, 24, 0x43);
+    SET_REG_FIELD(gx->cpTex, 2, 7, 0);
+
+#if VERSION == VERSION_PAL
+    gx->zScale = 1.6777216E7f;
+    gx->zOffset = 0.0f;
+#endif
     gx->dirtyState = 0;
-    gx->dirtyVAT = 0;
-    v65 = OS_BUS_CLOCK / 500;
+    gx->dirtyVAT = FALSE;
+
+    freqBase = __OSBusClock / 500;
     __GXFlushTextureState();
-    GXWGFifo.u8 = 97;
-    GXWGFifo.u32 = (v65 >> 11) | 0x69000400;
+    reg = (freqBase >> 11) | 0x400 | 0x69000000;
+    GX_WRITE_RAS_REG(reg);
+
     __GXFlushTextureState();
-    GXWGFifo.u8 = 97;
-    GXWGFifo.u32 = (v65 / 4224) | 0x46000200;
-    for (v11 = 0; (u32)v11 < 8; v11++) {
-        gx->vatA[v11] = (gx->vatA[v11] & 0xBFFFFFFF) | 0x40000000;
-        gx->vatB[v11] = (gx->vatB[v11] & 0x7FFFFFFF) | 0x80000000;
-        GXWGFifo.u8 = 8;
-        GXWGFifo.u8 = v11 | 0x80;
-        GXWGFifo.u32 = gx->vatB[v11];
+    reg = (freqBase / 0x1080) | 0x200 | 0x46000000;
+    GX_WRITE_RAS_REG(reg);
+
+    for (i = 0; i < 8; i++) {
+        SET_REG_FIELD(gx->vatA[i], 1, 30, 1);
+        SET_REG_FIELD(gx->vatB[i], 1, 31, 1);
+
+        GX_WRITE_CP_REG(CP_VAT_B, i, gx->vatB[i]);
     }
-    GXWGFifo.u8 = 16;
-    GXWGFifo.u32 = 4096;
-    GXWGFifo.u32 = 63;
-    GXWGFifo.u8 = 16;
-    GXWGFifo.u32 = 4114;
-    GXWGFifo.u32 = 1;
-    GXWGFifo.u8 = 97;
-    GXWGFifo.u32 = 0x5800000F;
-    for (v88 = 0; (u32)v88 < 8; v88++) {
-        GXInitTexCacheRegion(&gx->TexRegions0[v88], 0, v88 << 15, 0, (v88 << 15) + 0x80000, 0);
+
+    {
+        u32 reg1 = 0;
+        u32 reg2 = 0;
+
+        SET_REG_FIELD(reg1, 1, 0, 1);
+        SET_REG_FIELD(reg1, 1, 1, 1);
+        SET_REG_FIELD(reg1, 1, 2, 1);
+        SET_REG_FIELD(reg1, 1, 3, 1);
+        SET_REG_FIELD(reg1, 1, 4, 1);
+        SET_REG_FIELD(reg1, 1, 5, 1);
+        GX_WRITE_XF_REG(0, reg1);
+
+        SET_REG_FIELD(reg2, 1, 0, 1);
+        GX_WRITE_XF_REG(0x12, reg2);
     }
-    for (v94 = 0; (u32)v94 < 4; v94++) {
-        GXInitTexCacheRegion(&gx->TexRegions1[v94], 0, (v94 * 2 + 8) << 15, 0, (v94 * 2 + 9) << 15, 0);
+
+    {
+        u32 reg = 0;
+        SET_REG_FIELD(reg, 1, 0, 1);
+        SET_REG_FIELD(reg, 1, 1, 1);
+        SET_REG_FIELD(reg, 1, 2, 1);
+        SET_REG_FIELD(reg, 1, 3, 1);
+        SET_REG_FIELD(reg, 8, 24, 0x58);
+        GX_WRITE_RAS_REG(reg);
     }
-    for (v101 = 0; (u32)v101 < 16; v101++) {
-        GXInitTlutRegion(&gx->TlutRegions[v101], (v101 << 13) + 0xC0000, 16);
+
+#if VERSION == VERSION_PAL
+    for (i = 0; i < 8; i++) {
+        GXInitTexCacheRegion(&gx->TexRegions0[i], FALSE, GXTexRegionAddrTable[i],
+                             GX_TEXCACHE_32K, GXTexRegionAddrTable[i + 8], GX_TEXCACHE_32K);
+        GXInitTexCacheRegion(&gx->TexRegions1[i], FALSE, GXTexRegionAddrTable[i + 16],
+                             GX_TEXCACHE_32K, GXTexRegionAddrTable[i + 24], GX_TEXCACHE_32K);
+        GXInitTexCacheRegion(&gx->TexRegions2[i], TRUE, GXTexRegionAddrTable[i + 32],
+                             GX_TEXCACHE_32K, GXTexRegionAddrTable[i + 40], GX_TEXCACHE_32K);
     }
-    for (v106 = 0; (u32)v106 < 4; v106++) {
-        GXInitTlutRegion(&gx->TlutRegions[v106 + 16], (v106 << 15) + 0xE0000, 64);
+#else
+    for (i = 0; i < 8; i++) {
+        GXInitTexCacheRegion(&gx->TexRegions0[i], FALSE, 0x8000 * i, GX_TEXCACHE_32K, 0x80000 + 0x8000 * i,
+                             GX_TEXCACHE_32K);
     }
-    GX_SET_CP_REG(3, 0);
-    v110 = (u32)gx + 1260;
-    *(u32 *)v110 = *(u32 *)v110 & 0xFFFFFF0F;
-    GXWGFifo.u8 = 8;
-    GXWGFifo.u8 = 32;
-    GXWGFifo.u32 = gx->perfSel;
-    GXWGFifo.u8 = 16;
-    GXWGFifo.u32 = 4102;
-    GXWGFifo.u32 = 0;
-    GXWGFifo.u8 = 97;
-    GXWGFifo.u32 = 0x23000000;
-    GXWGFifo.u8 = 97;
-    GXWGFifo.u32 = 0x24000000;
-    GXWGFifo.u8 = 97;
-    GXWGFifo.u32 = 0x67000000;
+
+    for (i = 0; i < 4; i++) {
+        GXInitTexCacheRegion(&gx->TexRegions1[i], FALSE, 0x8000 * (i * 2 + 8), GX_TEXCACHE_32K,
+                             0x8000 * (i * 2 + 9), GX_TEXCACHE_32K);
+    }
+#endif
+
+    for (i = 0; i < 16; i++) {
+        GXInitTlutRegion(&gx->TlutRegions[i], 0xC0000 + 0x2000 * i, GX_TLUT_256);
+    }
+
+    for (i = 0; i < 4; i++) {
+        GXInitTlutRegion(&gx->TlutRegions[i + 16], 0xE0000 + 0x8000 * i, GX_TLUT_1K);
+    }
+
+    {
+        u32 reg = 0;
+        GX_SET_CP_REG(3, reg);
+
+        SET_REG_FIELD(gx->perfSel, 4, 4, 0);
+        GX_WRITE_CP_REG(CP_PERF_SEL, 0, gx->perfSel);
+
+        reg = 0;
+        GX_WRITE_XF_REG(6, reg);
+
+        reg = 0x23000000;
+        GX_WRITE_RAS_REG(reg);
+
+        reg = 0x24000000;
+        GX_WRITE_RAS_REG(reg);
+
+        reg = 0x67000000;
+        GX_WRITE_RAS_REG(reg);
+    }
+
+#if VERSION == VERSION_PAL
+    __GXSetIndirectMask(0);
+    __GXSetTmemConfig(2);
+#else
     __GXSetTmemConfig(0);
+#endif
     __GXInitGX();
+
     return &FifoObj;
 }
 
@@ -511,56 +631,64 @@ u32 VIGetTvFormat(void);
 
 GXTlutRegion *__GXDefaultTlutRegionCallback(u32 idx);
 
-void __GXInitGX() {
+/* VIGetTvFormat results */
+#define VI_NTSC 0
+#define VI_PAL 1
+#define VI_MPAL 2
+#define VI_EURGB60 5
+
+void __GXInitGX(void) {
     GXRenderModeObj *rmode;
+#if VERSION == VERSION_PAL
+    GXTexObj tex_obj;
+#endif
     f32 identity_mtx[3][4];
     GXColor clear = {64, 64, 64, 255};
     GXColor black = {0, 0, 0, 0};
     GXColor white = {255, 255, 255, 255};
     u32 i;
+
     switch (VIGetTvFormat()) {
-    case 0:
-        rmode = &GXNtsc480IntDf;
-        break;
-    case 1:
-        rmode = &GXPal528IntDf;
-        break;
-    case 5:
-        rmode = &GXEurgb60Hz480IntDf;
-        break;
-    case 2:
-        rmode = &GXMpal480IntDf;
-        break;
+    case VI_NTSC:    rmode = &GXNtsc480IntDf; break;
+    case VI_PAL:     rmode = &GXPal528IntDf;  break;
+    case VI_EURGB60: rmode = &GXEurgb60Hz480IntDf; break;
+    case VI_MPAL:    rmode = &GXMpal480IntDf; break;
     default:
         rmode = &GXNtsc480IntDf;
         break;
     }
+
     GXSetCopyClear(clear, 0xFFFFFF);
-    GXSetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, 0x3CU);
-    GXSetTexCoordGen(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX1, 0x3CU);
-    GXSetTexCoordGen(GX_TEXCOORD2, GX_TG_MTX2x4, GX_TG_TEX2, 0x3CU);
-    GXSetTexCoordGen(GX_TEXCOORD3, GX_TG_MTX2x4, GX_TG_TEX3, 0x3CU);
-    GXSetTexCoordGen(GX_TEXCOORD4, GX_TG_MTX2x4, GX_TG_TEX4, 0x3CU);
-    GXSetTexCoordGen(GX_TEXCOORD5, GX_TG_MTX2x4, GX_TG_TEX5, 0x3CU);
-    GXSetTexCoordGen(GX_TEXCOORD6, GX_TG_MTX2x4, GX_TG_TEX6, 0x3CU);
-    GXSetTexCoordGen(GX_TEXCOORD7, GX_TG_MTX2x4, GX_TG_TEX7, 0x3CU);
+    GXSetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, 0x3C);
+    GXSetTexCoordGen(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX1, 0x3C);
+    GXSetTexCoordGen(GX_TEXCOORD2, GX_TG_MTX2x4, GX_TG_TEX2, 0x3C);
+    GXSetTexCoordGen(GX_TEXCOORD3, GX_TG_MTX2x4, GX_TG_TEX3, 0x3C);
+    GXSetTexCoordGen(GX_TEXCOORD4, GX_TG_MTX2x4, GX_TG_TEX4, 0x3C);
+    GXSetTexCoordGen(GX_TEXCOORD5, GX_TG_MTX2x4, GX_TG_TEX5, 0x3C);
+    GXSetTexCoordGen(GX_TEXCOORD6, GX_TG_MTX2x4, GX_TG_TEX6, 0x3C);
+    GXSetTexCoordGen(GX_TEXCOORD7, GX_TG_MTX2x4, GX_TG_TEX7, 0x3C);
     GXSetNumTexGens(1);
     GXClearVtxDesc();
     GXInvalidateVtxCache();
-    for (i = GX_VA_POS; i <= GX_LIGHT_ARRAY; ++i)
+
+    for (i = GX_VA_POS; i <= GX_LIGHT_ARRAY; i++) {
         GXSetArray(i, gx, 0);
-    for (i = 0; i < 8; ++i)
+    }
+
+    for (i = GX_VTXFMT0; i < GX_MAX_VTXFMT; i++) {
         GXSetVtxAttrFmtv(i, lbl_8012AC44);
-    GXSetLineWidth(6, 0);
-    GXSetPointSize(6, 0);
-    GXEnableTexOffsets(0, 0, 0);
-    GXEnableTexOffsets(1, 0, 0);
-    GXEnableTexOffsets(2, 0, 0);
-    GXEnableTexOffsets(3, 0, 0);
-    GXEnableTexOffsets(4, 0, 0);
-    GXEnableTexOffsets(5, 0, 0);
-    GXEnableTexOffsets(6, 0, 0);
-    GXEnableTexOffsets(7, 0, 0);
+    }
+
+    GXSetLineWidth(6, GX_TO_ZERO);
+    GXSetPointSize(6, GX_TO_ZERO);
+    GXEnableTexOffsets(GX_TEXCOORD0, 0, 0);
+    GXEnableTexOffsets(GX_TEXCOORD1, 0, 0);
+    GXEnableTexOffsets(GX_TEXCOORD2, 0, 0);
+    GXEnableTexOffsets(GX_TEXCOORD3, 0, 0);
+    GXEnableTexOffsets(GX_TEXCOORD4, 0, 0);
+    GXEnableTexOffsets(GX_TEXCOORD5, 0, 0);
+    GXEnableTexOffsets(GX_TEXCOORD6, 0, 0);
+    GXEnableTexOffsets(GX_TEXCOORD7, 0, 0);
     identity_mtx[0][0] = 1.0f;
     identity_mtx[0][1] = 0.0f;
     identity_mtx[0][2] = 0.0f;
@@ -580,28 +708,38 @@ void __GXInitGX() {
     GXLoadTexMtxImm(identity_mtx, GX_PTIDENTITY, GX_MTX3x4);
     GXSetViewport(0.0f, 0.0f, rmode->fbWidth, rmode->xfbHeight, 0.0f, 1.0f);
     GXSetProjectionv(lbl_8012AD14);
-    GXSetCoPlanar(((GXBool)0));
+    GXSetCoPlanar(FALSE);
     GXSetCullMode(GX_CULL_BACK);
     GXSetClipMode(GX_CLIP_ENABLE);
     GXSetScissor(0, 0, rmode->fbWidth, rmode->efbHeight);
     GXSetScissorBoxOffset(0, 0);
     GXSetNumChans(0);
-    GXSetChanCtrl(GX_COLOR0A0, ((GXBool)0), GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE,
-                GX_AF_NONE);
+    GXSetChanCtrl(GX_COLOR0A0, FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     GXSetChanAmbColor(GX_COLOR0A0, black);
     GXSetChanMatColor(GX_COLOR0A0, white);
-    GXSetChanCtrl(GX_COLOR1A1, ((GXBool)0), GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE,
-                GX_AF_NONE);
+    GXSetChanCtrl(GX_COLOR1A1, FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     GXSetChanAmbColor(GX_COLOR1A1, black);
     GXSetChanMatColor(GX_COLOR1A1, white);
     GXInvalidateTexAll();
-    {
-        GXData *p = gx;
-        p->nextTexRgn = 0;
-        p->nextTexRgnCI = 0;
-    }
+#if VERSION != VERSION_PAL
+    gx->nextTexRgn = 0;
+    gx->nextTexRgnCI = 0;
+#endif
     GXSetTexRegionCallback(__GXDefaultTexRegionCallback);
     GXSetTlutRegionCallback(__GXDefaultTlutRegionCallback);
+
+#if VERSION == VERSION_PAL
+    GXInitTexObj(&tex_obj, DefaultTexData, 4, 4, GX_TF_IA8, GX_CLAMP, GX_CLAMP, 0);
+    GXLoadTexObj(&tex_obj, GX_TEXMAP0);
+    GXLoadTexObj(&tex_obj, GX_TEXMAP1);
+    GXLoadTexObj(&tex_obj, GX_TEXMAP2);
+    GXLoadTexObj(&tex_obj, GX_TEXMAP3);
+    GXLoadTexObj(&tex_obj, GX_TEXMAP4);
+    GXLoadTexObj(&tex_obj, GX_TEXMAP5);
+    GXLoadTexObj(&tex_obj, GX_TEXMAP6);
+    GXLoadTexObj(&tex_obj, GX_TEXMAP7);
+#endif
+
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
     GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR0A0);
     GXSetTevOrder(GX_TEVSTAGE2, GX_TEXCOORD2, GX_TEXMAP2, GX_COLOR0A0);
@@ -618,55 +756,64 @@ void __GXInitGX() {
     GXSetTevOrder(GX_TEVSTAGE13, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
     GXSetTevOrder(GX_TEVSTAGE14, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
     GXSetTevOrder(GX_TEVSTAGE15, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
+
     GXSetNumTevStages(1);
     GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
     GXSetZTexture(GX_ZT_DISABLE, GX_TF_Z8, 0);
+
     for (i = GX_TEVSTAGE0; i < GX_MAX_TEVSTAGE; i++) {
         GXSetTevKColorSel((GXTevStageID)i, GX_TEV_KCSEL_1_4);
         GXSetTevKAlphaSel((GXTevStageID)i, GX_TEV_KASEL_1);
         GXSetTevSwapMode((GXTevStageID)i, GX_TEV_SWAP0, GX_TEV_SWAP0);
     }
+
     GXSetTevSwapModeTable(GX_TEV_SWAP0, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA);
     GXSetTevSwapModeTable(GX_TEV_SWAP1, GX_CH_RED, GX_CH_RED, GX_CH_RED, GX_CH_ALPHA);
     GXSetTevSwapModeTable(GX_TEV_SWAP2, GX_CH_GREEN, GX_CH_GREEN, GX_CH_GREEN, GX_CH_ALPHA);
     GXSetTevSwapModeTable(GX_TEV_SWAP3, GX_CH_BLUE, GX_CH_BLUE, GX_CH_BLUE, GX_CH_ALPHA);
+
     for (i = GX_TEVSTAGE0; i < GX_MAX_TEVSTAGE; i++)
         GXSetTevDirect((GXTevStageID)i);
+
     GXSetNumIndStages(0);
     GXSetIndTexCoordScale(GX_INDTEXSTAGE0, GX_ITS_1, GX_ITS_1);
     GXSetIndTexCoordScale(GX_INDTEXSTAGE1, GX_ITS_1, GX_ITS_1);
     GXSetIndTexCoordScale(GX_INDTEXSTAGE2, GX_ITS_1, GX_ITS_1);
     GXSetIndTexCoordScale(GX_INDTEXSTAGE3, GX_ITS_1, GX_ITS_1);
+
     GXSetFog(GX_FOG_NONE, 0.0f, 1.0f, 0.1f, 1.0f, black);
-    GXSetFogRangeAdj(((GXBool)0), 0, 0);
+    GXSetFogRangeAdj(FALSE, 0, NULL);
     GXSetBlendMode(GX_BM_NONE, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
-    GXSetColorUpdate(((GXBool)1));
-    GXSetAlphaUpdate(((GXBool)1));
-    GXSetZMode(((GXBool)1), GX_LEQUAL, ((GXBool)1));
-    GXSetZCompLoc(((GXBool)1));
-    GXSetDither(((GXBool)1));
-    GXSetDstAlpha(((GXBool)0), 0);
+    GXSetColorUpdate(TRUE);
+    GXSetAlphaUpdate(TRUE);
+    GXSetZMode(TRUE, GX_LEQUAL, TRUE);
+    GXSetZCompLoc(TRUE);
+    GXSetDither(TRUE);
+    GXSetDstAlpha(FALSE, 0);
     GXSetPixelFmt(GX_PF_RGB8_Z24, GX_ZC_LINEAR);
-    GXSetFieldMask(((GXBool)1), ((GXBool)1));
+    GXSetFieldMask(TRUE, TRUE);
     GXSetFieldMode(rmode->field_rendering,
-                ((rmode->viHeight == 2 * rmode->xfbHeight) ? ((GXBool)1) : ((GXBool)0)));
+                   ((rmode->viHeight == 2 * rmode->xfbHeight) ? (GXBool)1 : (GXBool)0));
+
     GXSetDispCopySrc(0, 0, rmode->fbWidth, rmode->efbHeight);
     GXSetDispCopyDst(rmode->fbWidth, rmode->efbHeight);
     GXSetDispCopyYScale((f32)(rmode->xfbHeight) / (f32)(rmode->efbHeight));
     GXSetCopyClamp((GXFBClamp)(GX_CLAMP_TOP | GX_CLAMP_BOTTOM));
-    GXSetCopyFilter(rmode->aa, rmode->sample_pattern, ((GXBool)1), rmode->vfilter);
+    GXSetCopyFilter(rmode->aa, rmode->sample_pattern, TRUE, rmode->vfilter);
     GXSetDispCopyGamma(GX_GM_1_0);
     GXSetDispCopyFrame2Field(GX_COPY_PROGRESSIVE);
     GXClearBoundingBox();
-    GXPokeColorUpdate(((GXBool)1));
-    GXPokeAlphaUpdate(((GXBool)1));
-    GXPokeDither(((GXBool)0));
+
+    GXPokeColorUpdate(TRUE);
+    GXPokeAlphaUpdate(TRUE);
+    GXPokeDither(FALSE);
     GXPokeBlendMode(GX_BM_NONE, GX_BL_ZERO, GX_BL_ONE, GX_LO_SET);
     GXPokeAlphaMode(GX_ALWAYS, 0);
     GXPokeAlphaRead(GX_READ_FF);
-    GXPokeDstAlpha(((GXBool)0), 0);
-    GXPokeZMode(((GXBool)1), GX_ALWAYS, ((GXBool)1));
-    GXSetGPMetric(0x23, 0x16);
+    GXPokeDstAlpha(FALSE, 0);
+    GXPokeZMode(TRUE, GX_ALWAYS, TRUE);
+
+    GXSetGPMetric(GX_PERF0_NONE, GX_PERF1_NONE);
     GXClearGPMetric();
 }
