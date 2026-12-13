@@ -12273,7 +12273,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/live_camera/fn_1_103B0.c",
+    "source": "rel/main_rel/live_camera.c",
     "symbols": [
       "fn_1_DA34",
       "fn_1_DA6C",
@@ -12334,8 +12334,7 @@
       }
     },
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/live_camera.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
