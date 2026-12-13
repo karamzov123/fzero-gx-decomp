@@ -1,6 +1,7 @@
 /* Materials: turns model materials and texture layers into TEV, texture-matrix and lighting state. */
 #include "types.h"
 #include "mathutil_lc.h"
+#include "mathutil_mtxA_set_translate_at.h"
 #include "ppc_intrinsics.h"
 #include "game/vec3.h"
 #include "dol/av_material.h"
@@ -228,26 +229,17 @@ void fn_80074D78(s32 disabled) {
     lbl_801A6D58 = disabled == 0;
 }
 
-/* WARNING: compiler-diff device, not original code: without opt_propagation off and the one/matrix locals
- * fn_80074D88 differs by 7 instructions (the constants and the locked-cache base swap registers). */
-#pragma opt_propagation off
 void fn_80074D88(AvMaterial *material, AvTevState *tev, AvTevInput *input) {
-    f32 one;
-    f32 *matrix;
     f32 scale;
     f32 indirect[2][3];
 
     if (lbl_801A6D54 != 0) {
         lbl_8006DAEC();
         GXLoadTexMtxImm(lbl_801A6D00, 30, 0);
-        one = 1.0f;
         lbl_801A6D00[2][0] = 0.0f;
         lbl_801A6D00[2][1] = 0.0f;
         lbl_801A6D00[2][2] = 0.0f;
-        matrix = mathutilData->mtxA[0];
-        matrix[3] = 0.0f;
-        matrix[7] = 0.0f;
-        matrix[11] = one;
+        mathutil_mtxA_set_translate_at(mathutilData->mtxA[0], 1.0f, 0.0f, 0.0f);
         GXLoadTexMtxImm(lbl_801A6D00, 45, 0);
         lbl_8006D758();
         lbl_801A6D00[0][0] = 0.5f * -lbl_8019F008[1];
@@ -292,7 +284,6 @@ void fn_80074D88(AvMaterial *material, AvTevState *tev, AvTevInput *input) {
         tev->map++;
     }
 }
-#pragma opt_propagation reset
 
 void fn_80075080(AvMaterial *material) {
     GXStateColor color;
