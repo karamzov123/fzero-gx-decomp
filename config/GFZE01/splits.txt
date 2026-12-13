@@ -906,7 +906,7 @@ dol/__kernel_rem_pio2.c:
 	.rodata     start:0x80095590 end:0x800955E0 align:8
 	.sdata2     start:0x801A77F8 end:0x801A7838 align:8
 
-dol/fn_80087BA4.c:
+dol/runtime/k_sin.c:
 	.text       start:0x80087BA4 end:0x80087C44 align:4
 	.sdata2     start:0x801A7838 end:0x801A7870 align:8
 

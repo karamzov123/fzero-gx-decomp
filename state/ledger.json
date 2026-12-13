@@ -41433,7 +41433,7 @@
   {
    "symbol": "fn_80087BA4",
    "module": "main",
-   "unit": "dol/fn_80087BA4.c",
+   "unit": "dol/runtime/k_sin.c",
    "addr": 2148039588,
    "size": 160,
    "status": "matched",

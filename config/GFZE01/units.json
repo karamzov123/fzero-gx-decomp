@@ -4187,7 +4187,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80087BA4.c",
+    "source": "dol/runtime/k_sin.c",
     "symbols": [
       "fn_80087BA4"
     ],
