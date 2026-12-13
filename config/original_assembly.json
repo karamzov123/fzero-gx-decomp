@@ -1,5 +1,5 @@
 {
-  "src/dol/OS.c": [
+  "src/dol/os/OS.c": [
     {
       "symbol": "__OSFPRInit",
       "form": "asm-function",

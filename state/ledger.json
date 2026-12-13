@@ -8929,7 +8929,7 @@
   {
    "symbol": "__OSFPRInit",
    "module": "main",
-   "unit": "dol/OS.c",
+   "unit": "dol/os/OS.c",
    "addr": 2147524860,
    "size": 296,
    "status": "asm",
@@ -8946,7 +8946,7 @@
   {
    "symbol": "OSGetConsoleType",
    "module": "main",
-   "unit": "dol/OS.c",
+   "unit": "dol/os/OS.c",
    "addr": 2147525156,
    "size": 40,
    "status": "matched",
@@ -8963,7 +8963,7 @@
   {
    "symbol": "ClearArena",
    "module": "main",
-   "unit": "dol/OS.c",
+   "unit": "dol/os/OS.c",
    "addr": 2147525196,
    "size": 296,
    "status": "matched",
@@ -8980,7 +8980,7 @@
   {
    "symbol": "InquiryCallback",
    "module": "main",
-   "unit": "dol/OS.c",
+   "unit": "dol/os/OS.c",
    "addr": 2147525492,
    "size": 60,
    "status": "matched",
@@ -8997,7 +8997,7 @@
   {
    "symbol": "OSInit",
    "module": "main",
-   "unit": "dol/OS.c",
+   "unit": "dol/os/OS.c",
    "addr": 2147525552,
    "size": 984,
    "status": "matched",
@@ -9014,7 +9014,7 @@
   {
    "symbol": "OSExceptionInit",
    "module": "main",
-   "unit": "dol/OS.c",
+   "unit": "dol/os/OS.c",
    "addr": 2147526536,
    "size": 640,
    "status": "matched",
@@ -9031,7 +9031,7 @@
   {
    "symbol": "__OSDBIntegrator",
    "module": "main",
-   "unit": "dol/OS.c",
+   "unit": "dol/os/OS.c",
    "addr": 2147527176,
    "size": 36,
    "status": "asm",
@@ -9048,7 +9048,7 @@
   {
    "symbol": "__OSDBJump",
    "module": "main",
-   "unit": "dol/OS.c",
+   "unit": "dol/os/OS.c",
    "addr": 2147527212,
    "size": 4,
    "status": "asm",
@@ -9065,7 +9065,7 @@
   {
    "symbol": "__OSSetExceptionHandler",
    "module": "main",
-   "unit": "dol/OS.c",
+   "unit": "dol/os/OS.c",
    "addr": 2147527216,
    "size": 28,
    "status": "matched",
@@ -9082,7 +9082,7 @@
   {
    "symbol": "__OSGetExceptionHandler",
    "module": "main",
-   "unit": "dol/OS.c",
+   "unit": "dol/os/OS.c",
    "addr": 2147527244,
    "size": 20,
    "status": "matched",
@@ -9099,7 +9099,7 @@
   {
    "symbol": "OSExceptionVector",
    "module": "main",
-   "unit": "dol/OS.c",
+   "unit": "dol/os/OS.c",
    "addr": 2147527264,
    "size": 156,
    "status": "asm",
@@ -9116,7 +9116,7 @@
   {
    "symbol": "OSDefaultExceptionHandler",
    "module": "main",
-   "unit": "dol/OS.c",
+   "unit": "dol/os/OS.c",
    "addr": 2147527420,
    "size": 88,
    "status": "asm",
@@ -9133,7 +9133,7 @@
   {
    "symbol": "__OSPSInit",
    "module": "main",
-   "unit": "dol/OS.c",
+   "unit": "dol/os/OS.c",
    "addr": 2147527508,
    "size": 84,
    "status": "asm",
@@ -9150,7 +9150,7 @@
   {
    "symbol": "__OSGetDIConfig",
    "module": "main",
-   "unit": "dol/OS.c",
+   "unit": "dol/os/OS.c",
    "addr": 2147527592,
    "size": 20,
    "status": "matched",
@@ -9167,7 +9167,7 @@
   {
    "symbol": "OSRegisterVersion",
    "module": "main",
-   "unit": "dol/OS.c",
+   "unit": "dol/os/OS.c",
    "addr": 2147527612,
    "size": 44,
    "status": "matched",

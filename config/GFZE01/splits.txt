@@ -556,7 +556,7 @@ dol/av/mmu.c:
 	.sdata      start:0x801A6400 end:0x801A6408 align:8
 	.sbss       start:0x801A6710 end:0x801A6728 align:4
 
-dol/OS.c:
+dol/os/OS.c:
 	.text       start:0x8000A0FC end:0x8000ABE8 align:4
 	.data       start:0x801225B0 end:0x801227A8 align:8
 	.bss        start:0x8015BF00 end:0x8015BF50 align:4

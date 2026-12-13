@@ -770,7 +770,7 @@
   },
   {
     "module": "main",
-    "source": "dol/OS.c",
+    "source": "dol/os/OS.c",
     "symbols": [
       "__OSFPRInit",
       "OSGetConsoleType",
