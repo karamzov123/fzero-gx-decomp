@@ -21,7 +21,7 @@ extern u32 CBGetBytesAvailableForRead(CircleBuffer *cb);
 extern u32 DBClose(void);
 extern u32 DBOpen(void);
 extern s32 DBWrite(void *, s32);
-extern s32 DBRead(void *buf, s32 value);
+extern s32 DBRead(void *buf, u32 count);
 extern s32 DBQueryData(void);
 extern u32 DBInitInterrupts(void);
 extern u32 DBInitComm(u32, u32);
@@ -85,37 +85,37 @@ u32 gdev_cc_write(void *buffer, s32 size) {
     return 0;
 }
 
-#pragma opt_loop_invariants off
-s32 gdev_cc_read(u32 arg0, s32 arg1) {
+s32 gdev_cc_read(u32 data, int size) {
     u8 buffer[0x500];
-    struct { CircleBuffer *value; } table;
-    u32 result = 0;
-    struct { u32 value; } size;
+    int original_size;
+    u32 result;
+    int expected_size;
+    s32 polled_size;
 
+    result = 0;
     if (lbl_801A6E10 == 0) {
         return -10001;
     }
-    MWTRACE(1, "Expected packet size : 0x%08x (%ld)\n", arg1, arg1);
-    table.value = &lbl_801A6378;
-    size.value = arg1;
-    while (CBGetBytesAvailableForRead(table.value) < size.value) {
-        s32 value;
+    MWTRACE(1, "Expected packet size : 0x%08x (%ld)\n", size, size);
+    original_size = size;
+    expected_size = size;
+    while (CBGetBytesAvailableForRead(&lbl_801A6378) < expected_size) {
         result = 0;
-        value = DBQueryData();
-        if (value != 0) {
-            if ((result = DBRead(buffer, size.value)) == 0) {
-                CircleBufferWriteBytes(table.value, buffer, value);
+        polled_size = DBQueryData();
+        if (polled_size != 0) {
+            result = DBRead(buffer, expected_size);
+            if (result == 0) {
+                CircleBufferWriteBytes(&lbl_801A6378, buffer, polled_size);
             }
         }
     }
     if (result == 0) {
-        CircleBufferReadBytes(&lbl_801A6378, arg0, arg1);
+        CircleBufferReadBytes(&lbl_801A6378, data, original_size);
     } else {
         MWTRACE(8, "cc_read : error reading bytes from EXI2 %ld\n", result);
     }
     return result;
 }
-#pragma opt_loop_invariants reset
 
 int gdev_cc_close(void) {
     return 0;
