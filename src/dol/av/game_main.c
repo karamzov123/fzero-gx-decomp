@@ -46,7 +46,7 @@ extern void fn_800721FC(f32, f32, f32, f32);
 extern u32 fn_80072BD0(u32);
 extern u32 fn_800728A8(s32, s32, s32, s32);
 extern u32 GXSetAlphaCompare(u32, u32, u32, u32, u32);
-extern u32 fn_80037D40(u32, u32);
+extern u32 GXSetDstAlpha(u32, u32);
 extern void fn_80007A44(void);
 extern void fn_8006CDFC(GXColor);
 extern void fn_8006CE1C(f32);
@@ -57,7 +57,7 @@ extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
 extern s32 DVDOpen(char *, DVDFileInfo *);
 extern void *OSAllocFromArenaHi(u32, u32);
-extern void fn_8000DD68(void *);
+extern void OSSetStringTable(void *);
 extern s32 DVDClose(DVDFileInfo *);
 extern u32 PADInit(void);
 extern u32 PADSetAnalogMode(u32);
@@ -179,7 +179,7 @@ void fn_80005738(void) {
     fn_80072BD0(1);
     fn_800728A8(1, 4, 5, 0);
     GXSetAlphaCompare(4, 0, 0, 4, 0);
-    fn_80037D40(0, 0);
+    GXSetDstAlpha(0, 0);
     fn_80007A44();
     fn_8006CDFC(color);
     fn_8006CE1C(0.0f);
@@ -214,7 +214,7 @@ void fn_80005858(void) {
         size = (info.size + 0x1f) & ~0x1f;
         buffer = OSAllocFromArenaHi(size, 0x20);
         if (fn_80006354((DVDFileInfo *)&info, buffer, size, 0)) {
-            fn_8000DD68(buffer);
+            OSSetStringTable(buffer);
         }
         DVDClose((DVDFileInfo *)&info);
     }

@@ -11,17 +11,17 @@ typedef enum _GXPrimitive {
     GX_POINTS = 0xB8,
 } GXPrimitive;
 
-extern f32 fn_80088624(f32);
-extern f32 fn_80088600(f32);
+extern f32 cosf(f32);
+extern f32 sinf(f32);
 extern void GXSetVtxDesc(GXAttr attr, GXAttrType type);
 extern void GXGetVtxDesc(GXAttr attr, GXAttrType *type);
 extern void GXSetVtxDescv(GXVtxDescList *list);
-extern void fn_80032EB8(GXVtxDescList *attrPtr);
+extern void GXGetVtxDescv(GXVtxDescList *attrPtr);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxAttrFmt(GXVtxFmt fmt, GXAttr attr, GXCompCnt cnt, GXCompType type, u8 frac);
 extern void GXSetVtxAttrFmtv(GXVtxFmt fmt, GXVtxAttrFmtList *list);
 extern void GXGetVtxAttrFmtv(GXVtxFmt param_0, GXVtxAttrFmtList *param_1);
-extern void fn_8003462C(GXPrimitive type, GXVtxFmt fmt, u16 vert_num);
+extern void GXBegin(GXPrimitive type, GXVtxFmt fmt, u16 vert_num);
 
 static GXVtxDescList lbl_80178118[27];
 static GXVtxAttrFmtList lbl_801781F0[27];
@@ -41,7 +41,7 @@ static inline void GXNormal3f32(f32 x, f32 y, f32 z) {
 static inline void GXEnd(void) {}
 
 static inline void GetVertState(void) {
-    fn_80032EB8(lbl_80178118);
+    GXGetVtxDescv(lbl_80178118);
     GXGetVtxAttrFmtv(GX_VTXFMT3, lbl_801781F0);
     GXClearVtxDesc();
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
@@ -55,13 +55,13 @@ static inline void RestoreVertState(void) {
     GXSetVtxAttrFmtv(GX_VTXFMT3, lbl_801781F0);
 }
 
-/* WARNING: compiler-diff device, not original code: the literal pool opens with 0.0f ahead of fn_80037E30's
+/* WARNING: compiler-diff device, not original code: the literal pool opens with 0.0f ahead of GXDrawCylinder's
  * 1.0f, the order of code the linker stripped. This uncalled stub stands in for it and is stripped the same way. */
 static void GXDraw_stripped_layout(void) {
     GXPosition3f32(0.0f, 0.0f, 0.0f);
 }
 
-void fn_80037E30(u8 numEdges) {
+void GXDrawCylinder(u8 numEdges) {
     f32 temp_f29;
     f32 temp_f30;
     f32 temp_f31;
@@ -73,10 +73,10 @@ void fn_80037E30(u8 numEdges) {
     GetVertState();
     for (i = 0; i <= numEdges; i++) {
         temp_f29 = (i * 2.0f * 3.1415927410125732f) / numEdges;
-        sp1A0[i] = fn_80088624(temp_f29);
-        sp10[i] = fn_80088600(temp_f29);
+        sp1A0[i] = cosf(temp_f29);
+        sp10[i] = sinf(temp_f29);
     }
-    fn_8003462C(GX_TRIANGLESTRIP, GX_VTXFMT3, (numEdges + 1) * 2);
+    GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT3, (numEdges + 1) * 2);
     for (i = 0; i <= numEdges; i++) {
         GXPosition3f32(sp1A0[i], sp10[i], temp_f30);
         GXNormal3f32(sp1A0[i], sp10[i], 0.0f);
@@ -84,7 +84,7 @@ void fn_80037E30(u8 numEdges) {
         GXNormal3f32(sp1A0[i], sp10[i], 0.0f);
     }
     GXEnd();
-    fn_8003462C(GX_TRIANGLEFAN, GX_VTXFMT3, numEdges + 2);
+    GXBegin(GX_TRIANGLEFAN, GX_VTXFMT3, numEdges + 2);
     GXPosition3f32(0.0f, 0.0f, temp_f31);
     GXNormal3f32(0.0f, 0.0f, 1.0f);
     for (i = 0; i <= numEdges; i++) {
@@ -92,7 +92,7 @@ void fn_80037E30(u8 numEdges) {
         GXNormal3f32(0.0f, 0.0f, 1.0f);
     }
     GXEnd();
-    fn_8003462C(GX_TRIANGLEFAN, GX_VTXFMT3, numEdges + 2);
+    GXBegin(GX_TRIANGLEFAN, GX_VTXFMT3, numEdges + 2);
     GXPosition3f32(0.0f, 0.0f, temp_f30);
     GXNormal3f32(0.0f, 0.0f, -1.0f);
     for (i = 0; i <= numEdges; i++) {
@@ -105,7 +105,7 @@ void fn_80037E30(u8 numEdges) {
 
 #define PI 3.14159265358979323846F
 
-void fn_800384FC(u8 numMajor, u8 numMinor) {
+void GXDrawSphere(u8 numMajor, u8 numMinor) {
     GXAttrType ttype;
     f32 radius = 1.0F;
     f32 majorStep = PI / numMajor;
@@ -123,7 +123,7 @@ void fn_800384FC(u8 numMajor, u8 numMinor) {
     f32 y;
 
     GXGetVtxDesc(GX_VA_TEX0, &ttype);
-    fn_80032EB8(lbl_80178118);
+    GXGetVtxDescv(lbl_80178118);
     GXGetVtxAttrFmtv(GX_VTXFMT3, lbl_801781F0);
 
     GXClearVtxDesc();
@@ -140,16 +140,16 @@ void fn_800384FC(u8 numMajor, u8 numMinor) {
         a = i * majorStep;
         b = a + majorStep;
 
-        r0 = radius * fn_80088600(a);
-        r1 = radius * fn_80088600(b);
-        z0 = radius * fn_80088624(a);
-        z1 = radius * fn_80088624(b);
+        r0 = radius * sinf(a);
+        r1 = radius * sinf(b);
+        z0 = radius * cosf(a);
+        z1 = radius * cosf(b);
 
-        fn_8003462C(GX_TRIANGLESTRIP, GX_VTXFMT3, ((numMinor + 1) * 2));
+        GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT3, ((numMinor + 1) * 2));
         for (j = 0; j <= numMinor; j++) {
             c = j * minorStep;
-            x = fn_80088624(c);
-            y = fn_80088600(c);
+            x = cosf(c);
+            y = sinf(c);
 
             GXWGFifo.f32 = x * r1;
             GXWGFifo.f32 = y * r1;

@@ -1,5 +1,5 @@
 {
-  "src/dol/OS.c": [
+  "src/dol/os/OS.c": [
     {
       "symbol": "__OSFPRInit",
       "form": "asm-function",
@@ -397,9 +397,9 @@
       "evidence": "Dolphin SDK os/OSContext.c writes context and FPU switching as CodeWarrior asm functions (nofralloc): retail 0x8000BBAC..0x8000C3D4 saves and restores the register file with stmw/lmw, psq_l/psq_st and GQR mfspr/mtspr, writes SRR0/SRR1 and returns with rfi from the FPU-unavailable handler, and has no compiler frames; OSGetCurrentContext, OSClearContext, OSDumpContext and __OSContextInit are compiled C in the same TU, as in every published Dolphin SDK decomp."
     },
     {
-      "symbol": "fn_8000BFC0",
+      "symbol": "OSGetStackPointer",
       "form": "asm-function",
-      "sha256": "230ed8b431ab743ddcec4d6515f3ba7561214b5a320874b8ac3bb66398b0ef41",
+      "sha256": "6a8e6dbe7db813554419461af30ed86241c76b89e7067a95b8523158e191bd26",
       "evidence": "Dolphin SDK os/OSContext.c writes context and FPU switching as CodeWarrior asm functions (nofralloc): retail 0x8000BBAC..0x8000C3D4 saves and restores the register file with stmw/lmw, psq_l/psq_st and GQR mfspr/mtspr, writes SRR0/SRR1 and returns with rfi from the FPU-unavailable handler, and has no compiler frames; OSGetCurrentContext, OSClearContext, OSDumpContext and __OSContextInit are compiled C in the same TU, as in every published Dolphin SDK decomp."
     },
     {
@@ -531,37 +531,37 @@
   ],
   "src/dol/axfx/reverb_std.c": [
     {
-      "symbol": "fn_800248D4",
+      "symbol": "HandleReverb_reverb_std",
       "form": "asm-function",
-      "sha256": "c17a4161ce0e2096236026a83c954f144b53b79e0ffce3b2a3b787439ad49c56",
+      "sha256": "34a5da3f9049cc070c5050330ba24f670c884cec6e42f8019813583d6cf2e27b",
       "evidence": "Dolphin SDK axfx/reverb_std.c writes the reverb kernel (HandleReverb) as a CodeWarrior asm function: retail 0x800248D4..0x80024C88 builds its own frame with stwu/stmw r17 and stfd f14-f20, converts samples through the 0x43300000 bias word by hand and schedules the delay-line FPR arithmetic manually, with lis/@ha loads of its constants that MWCC never emits for small data; the create, free, settings, shutdown and callback functions are compiled C in the same TU."
     }
   ],
   "src/dol/axfx/chorus.c": [
     {
-      "symbol": "fn_80024E6C",
+      "symbol": "do_src1",
       "form": "asm-function",
-      "sha256": "4634ffc02d020ad25d04e531fd207a8ae3cdefc215a647ae6daf139fe1837702",
+      "sha256": "8c952a52832af2fb2273a4238693a56a4340faebb288fb046f55168fa2de65c7",
       "evidence": "Dolphin SDK axfx/chorus.c writes the two chorus delay-line kernels (DoSrc1/DoSrc2) as CodeWarrior asm functions: retail 0x80024E6C..0x800251F0 builds their own frames, converts samples through the 0x43300000 bias by hand, walks the src coefficient table with lis/addi and schedules the FPR interpolation manually, which MWCC does not emit from C; the init, shutdown, settings and callback functions are compiled C in the same TU."
     },
     {
-      "symbol": "fn_80025004",
+      "symbol": "do_src2",
       "form": "asm-function",
-      "sha256": "ed154fca38e8288c45ca895d4fff48590547789290959beeceb1d480e09991f1",
+      "sha256": "3bada89d80271e57afdee4b7c2506045104140ed59f4e56c032d19970d2339e4",
       "evidence": "Dolphin SDK axfx/chorus.c writes the two chorus delay-line kernels (DoSrc1/DoSrc2) as CodeWarrior asm functions: retail 0x80024E6C..0x800251F0 builds their own frames, converts samples through the 0x43300000 bias by hand, walks the src coefficient table with lis/addi and schedules the FPR interpolation manually, which MWCC does not emit from C; the init, shutdown, settings and callback functions are compiled C in the same TU."
     }
   ],
   "src/dol/axfx/reverb_hi.c": [
     {
-      "symbol": "fn_80023B70",
+      "symbol": "DoCrossTalk",
       "form": "asm-function",
-      "sha256": "174d02dd9490a95c0554063db4861fa871eee6448b49374df82a91a282076d8b",
+      "sha256": "4acb511d46bce87dfd215c2d3f0340976a52311d3dba2e2f4387d0270cefc874",
       "evidence": "Dolphin SDK axfx/reverb_hi.c writes the cross-talk and reverb kernels (DoCrossTalk/HandleReverb) as CodeWarrior asm functions: retail 0x80023B70..0x8002420C builds their own frames with stwu/stmw and stfd, converts samples through the 0x43300000 bias by hand and schedules the FPR arithmetic manually, with lis/@ha loads of their constants that MWCC never emits for small data; the create, free, settings, shutdown and callback functions are compiled C in the same TU."
     },
     {
-      "symbol": "fn_80023D00",
+      "symbol": "HandleReverb_reverb_hi",
       "form": "asm-function",
-      "sha256": "88a0d50d6df1fa57a7f23464a774397f1a9125c3b64414b1eb49ec1dbd3a163c",
+      "sha256": "2d284a51ff2cf5095e5b3392a0f704cabb9cca32a2715e413c2762164c2f7db0",
       "evidence": "Dolphin SDK axfx/reverb_hi.c writes the cross-talk and reverb kernels (DoCrossTalk/HandleReverb) as CodeWarrior asm functions: retail 0x80023B70..0x8002420C builds their own frames with stwu/stmw and stfd, converts samples through the 0x43300000 bias by hand and schedules the FPR arithmetic manually, with lis/@ha loads of their constants that MWCC never emits for small data; the create, free, settings, shutdown and callback functions are compiled C in the same TU."
     }
   ],
@@ -603,21 +603,21 @@
   ],
   "src/dol/trk/targimpl.c": [
     {
-      "symbol": "fn_8008B0E0",
+      "symbol": "__TRK_get_MSR",
       "form": "asm-function",
-      "sha256": "bf57142cf45e6ed339aa0522e350ac10f01dc315768a52972c5a676faa1bbd8b",
+      "sha256": "12acd362be17bb2cf6bc79c17a04c39016ddf16089f5f666396d37ef0b436fcd",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
-      "symbol": "fn_8008B0E8",
+      "symbol": "__TRK_set_MSR",
       "form": "asm-function",
-      "sha256": "984f44e04861bb06bb530ba2531b8ee04338e372831d0b4490bbc2e9f8b6e139",
+      "sha256": "9e3dbe8ca4a226ea750236b68788122b8fac8c4bd14904fd5266361575450f34",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
-      "symbol": "fn_8008B0F0",
+      "symbol": "TRK_ppc_memcpy",
       "form": "asm-function",
-      "sha256": "db1b320d576e4431e1f8aa729aa1971c625c737da0e2eb62f798324077abfab2",
+      "sha256": "614a9cc21d5faa946b22c067241cec7b471d7c9c36f29b9898616a0fc049ae27",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
@@ -645,27 +645,27 @@
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
-      "symbol": "fn_8008CB20",
+      "symbol": "TRKAccessFile",
       "form": "asm-function",
-      "sha256": "8dfa8088ad0013fb5e5d703efd43298a7919e8eae69be042b62cbca0959dfbac",
+      "sha256": "c7a4d9000a0990334ef8ef27b5818eb5de2ca4eb0a2be746c7036935701bda90",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
-      "symbol": "fn_8008CB28",
+      "symbol": "TRKOpenFile",
       "form": "asm-function",
-      "sha256": "5f80c97ca28c7561bc1284032ae1b964a4ec9e5f2296a7b305fa15d04b5d3012",
+      "sha256": "a217661a4cb685fc3f17f6b26753b3d6f688973a8d02d055ca5b64c414ffebd6",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
-      "symbol": "fn_8008CB30",
+      "symbol": "TRKCloseFile",
       "form": "asm-function",
-      "sha256": "532203718532c0d32f077912a80f6bcbd53ec8107453e275c3f0374000e98e6c",
+      "sha256": "cf1036e388b7ca864b26733f2771f58d3105cdb640234c979e31b0f6ab3c0d9b",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
-      "symbol": "fn_8008CB38",
+      "symbol": "TRKPositionFile",
       "form": "asm-function",
-      "sha256": "3b7cc0d87b689e2e1c0f05ef97216242d55c7e5acc9718ff7e3ed98da32a8473",
+      "sha256": "9038a670bc7f1dd9d9e599e2d687d62794fb6c91eaf6d109089d78e8446ee820",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     }
   ],
@@ -1233,6 +1233,14 @@
       "form": "asm-function",
       "sha256": "5a16839bbd68f04778689e7aa4d4921dd030d9f37a6beffb4cf5b72161e3d6a4",
       "evidence": "Retail 0x8003BD78..0x8003BE1C, the alpha variant of fn_8003BCE4 (same frameless paired-single shape); previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#hvqm4-ps)."
+    }
+  ],
+  "src/dol/trk/flush_cache.c": [
+    {
+      "symbol": "TRK_flush_cache",
+      "form": "asm-function",
+      "sha256": "97ce2a2b651763f91f08ba53a35251a8866d260c6452445f22f9da4ace8e765c",
+      "evidence": "MetroTRK flush_cache.c writes TRK_flush_cache as a CodeWarrior asm function (nofralloc): retail 0x8008AFF0..0x8008B028 aligns the range down to 8 bytes and runs dcbst/dcbf/sync/icbi per line, then isync, with no compiler frame (cache-control instructions MWCC never emits from C). It was a standalone .s unit; the TU holds only this function."
     }
   ]
 }

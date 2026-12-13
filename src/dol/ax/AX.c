@@ -45,37 +45,37 @@ void fn_80020724(void) {
 }
 
 extern u32 OSRegisterVersion(const char *);
-extern u32 fn_80020874(u32);
-extern u32 fn_80020D58(u32);
-extern u32 fn_800218EC(u32);
-extern u32 fn_80021C7C(u32);
-extern u32 fn_80022420(u32);
-extern u32 fn_80022EA4(u32);
+extern u32 __AXAllocInit(u32);
+extern u32 __AXAuxInit(u32);
+extern u32 __AXClInit(u32);
+extern u32 __AXOutInit(u32);
+extern u32 __AXSPBInit(u32);
+extern u32 __AXVPBInit(u32);
 const char *__AXVersion = "<< Dolphin SDK - AX\trelease build: Mar 11 2003 11:19:39 (0x2301) >>";
 
-u32 fn_80020778(void) {
+u32 AXInit(void) {
     u32 t0, t1, t2, t3, t4, t5;
     t0 = OSRegisterVersion(__AXVersion);
-    t1 = fn_80020874(t0);
-    t2 = fn_80022EA4(t1);
-    t3 = fn_80022420(t2);
-    t4 = fn_80020D58(t3);
-    t5 = fn_800218EC(t4);
-    return fn_80021C7C(t5);
+    t1 = __AXAllocInit(t0);
+    t2 = __AXVPBInit(t1);
+    t3 = __AXSPBInit(t2);
+    t4 = __AXAuxInit(t3);
+    t5 = __AXClInit(t4);
+    return __AXOutInit(t5);
 }
 
-extern void fn_80020928(void);
-extern void fn_800230A0(void);
-extern void fn_8002244C(void);
-extern void fn_80020E3C(void);
-extern void fn_80021910(void);
-extern void fn_80021FBC(void);
+extern void __AXAllocQuit(void);
+extern void __AXVPBQuit(void);
+extern void __AXSPBQuit(void);
+extern void __AXAuxQuit(void);
+extern void __AXClQuit(void);
+extern void __AXOutQuit(void);
 
-void fn_800207B4(void) {
-    fn_80020928();
-    fn_800230A0();
-    fn_8002244C();
-    fn_80020E3C();
-    fn_80021910();
-    fn_80021FBC();
+void AXQuit(void) {
+    __AXAllocQuit();
+    __AXVPBQuit();
+    __AXSPBQuit();
+    __AXAuxQuit();
+    __AXClQuit();
+    __AXOutQuit();
 }

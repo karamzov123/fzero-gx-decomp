@@ -22,7 +22,7 @@ extern CARDDir *fn_8002C4BC(CARDControl *card);
 extern void *memcpy(void *, const void *, u32);
 extern s32 memcmp(u32, u32, u32);
 
-s32 fn_80030380(s32 chan, s32 fileNo, void *out) {
+s32 __CARDGetStatusEx(s32 chan, s32 fileNo, void *out) {
     CARDControl *card;
     s32 result;
     s32 access;
@@ -47,7 +47,7 @@ s32 fn_80030380(s32 chan, s32 fileNo, void *out) {
     return __CARDPutControlBlock(card, access);
 }
 
-s32 fn_8003043C(s32 chan, s32 fileNo, CARDStatExEntry *src, CARDCallback callback) {
+s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, CARDStatExEntry *src, CARDCallback callback) {
     CARDControl *card;
     CARDStatExEntry *base;
     s32 ret;

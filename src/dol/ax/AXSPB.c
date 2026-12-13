@@ -15,9 +15,9 @@ s32 lbl_801A6B44;
 s32 lbl_801A6B40;
 s32 lbl_801A6B3C;
 s32 lbl_801A6B38;
-/* --- dol/fn_8002201C.c --- */
+/* --- dol/__AXGetStudio.c --- */
 
-u32 fn_8002201C(void) {
+u32 __AXGetStudio(void) {
     return (u32)&lbl_80164D20;
 }
 
@@ -47,7 +47,7 @@ static inline void update(struct Entry *e, s32 *src) {
     }
 }
 
-void fn_80022028(void) {
+void __AXPrintStudio(void) {
     struct { struct Entry *value; } p;
     p.value = lbl_80164D20.entries;
     update(p.value + 0, &lbl_801A6B38);
@@ -64,10 +64,10 @@ void fn_80022028(void) {
 
 
 
-/* --- dol/fn_80022420.c --- */
-/* --- dol/fn_80022420.c --- */
+/* --- dol/__AXSPBInit.c --- */
+/* --- dol/__AXSPBInit.c --- */
 
-void fn_80022420(void) {
+void __AXSPBInit(void) {
     lbl_801A6B58 = 0;
     lbl_801A6B54 = 0;
     lbl_801A6B50 = 0;
@@ -79,12 +79,12 @@ void fn_80022420(void) {
     lbl_801A6B38 = 0;
 }
 
-/* --- dol/fn_8002244C.c --- */
-// fn_8002244C: empty in retail (single blr).
-void fn_8002244C(void) {
+/* --- dol/__AXSPBQuit.c --- */
+// __AXSPBQuit: empty in retail (single blr).
+void __AXSPBQuit(void) {
 }
 
-/* --- dol/fn_80022450.c --- */
+/* --- dol/__AXDepopVoice.c --- */
 struct fn_80022450_Arg0 {
     u8 pad_0[0x52];
     s16 unk_52;
@@ -98,7 +98,7 @@ struct fn_80022450_Arg0 {
     s16 unk_62;
 };
 
-void fn_80022450(struct fn_80022450_Arg0 *arg0) {
+void __AXDepopVoice(struct fn_80022450_Arg0 *arg0) {
     lbl_801A6B38 = (lbl_801A6B38 + arg0->unk_52);
     lbl_801A6B44 = (lbl_801A6B44 + arg0->unk_54);
     lbl_801A6B50 = (lbl_801A6B50 + arg0->unk_56);

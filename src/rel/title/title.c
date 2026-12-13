@@ -101,7 +101,7 @@ extern void fn_1_14D728(void *, u32);
 extern u32 fn_1_3F8C0(void);
 extern u32 fn_1_4630(u32, u32, void *, u32);
 extern u32 fn_80006E10(u32);
-extern u32 fn_80008E84(u32);
+extern u32 OSSetCurrentHeap(u32);
 
 extern s32 fn_1_4C10(void);
 extern u32 fn_1_5370(s8, u32);

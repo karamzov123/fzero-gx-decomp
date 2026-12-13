@@ -491,7 +491,7 @@
   },
   {
     "module": "interview",
-    "source": "rel/interview/fn_17_1794.c",
+    "source": "rel/interview/interview.c",
     "symbols": [
       "_prolog",
       "_epilog",
@@ -580,7 +580,6 @@
       "-fp_contract",
       "off"
     ],
-    "tu": "rel/interview/interview.c",
     "split_next_for": {
       "GFZP01": {
         ".text": "0x9CA0",
@@ -592,7 +591,7 @@
   },
   {
     "module": "main",
-    "source": "dol/ADXT_InsertHdrSfa.c",
+    "source": "dol/adx/adx_insh.c",
     "symbols": [
       "ADXT_InsertHdrSfa"
     ],
@@ -606,7 +605,7 @@
   },
   {
     "module": "main",
-    "source": "dol/AMC_IsStub.c",
+    "source": "dol/amcstubs/AmcExi2Stubs.c",
     "symbols": [
       "AMC_IsStub"
     ],
@@ -658,7 +657,7 @@
   },
   {
     "module": "main",
-    "source": "dol/CARDCheck.c",
+    "source": "dol/card/CARDCheck.c",
     "symbols": [
       "__CARDCheckSum",
       "VerifyID",
@@ -675,7 +674,7 @@
   },
   {
     "module": "main",
-    "source": "dol/CARDCreate.c",
+    "source": "dol/card/CARDCreate.c",
     "symbols": [
       "CreateCallbackFat",
       "CARDCreateAsync",
@@ -690,7 +689,7 @@
     "source": "dol/card/CARDNet.c",
     "symbols": [
       "CARDGetSerialNo",
-      "fn_80030754"
+      "CARDSetAttributesAsync"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -699,7 +698,7 @@
   },
   {
     "module": "main",
-    "source": "dol/CARDOpen.c",
+    "source": "dol/card/CARDOpen.c",
     "symbols": [
       "__CARDCompareFileName",
       "__CARDAccess",
@@ -707,7 +706,7 @@
       "__CARDGetFileNo",
       "CARDOpen",
       "CARDClose",
-      "fn_8002EDA0"
+      "__CARDIsOpened"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -716,7 +715,7 @@
   },
   {
     "module": "main",
-    "source": "dol/C_MTXFrustum.c",
+    "source": "dol/mtx/mtx44.c",
     "symbols": [
       "C_MTXFrustum",
       "C_MTXPerspective",
@@ -729,7 +728,7 @@
   },
   {
     "module": "main",
-    "source": "dol/ClampStick.c",
+    "source": "dol/pad/Padclamp.c",
     "symbols": [
       "ClampStick",
       "PADClamp"
@@ -740,7 +739,7 @@
   },
   {
     "module": "main",
-    "source": "dol/DVDCompareDiskID.c",
+    "source": "dol/dvd/dvdidutils.c",
     "symbols": [
       "DVDCompareDiskID"
     ],
@@ -750,7 +749,7 @@
   },
   {
     "module": "main",
-    "source": "dol/Hu_IsStub.c",
+    "source": "dol/odenotstub/odenotstub.c",
     "symbols": [
       "Hu_IsStub"
     ],
@@ -760,7 +759,7 @@
   },
   {
     "module": "main",
-    "source": "dol/MWTRACE.c",
+    "source": "dol/trk/MWTrace.c",
     "symbols": [
       "MWTRACE"
     ],
@@ -771,7 +770,7 @@
   },
   {
     "module": "main",
-    "source": "dol/OS.c",
+    "source": "dol/os/OS.c",
     "symbols": [
       "__OSFPRInit",
       "OSGetConsoleType",
@@ -797,7 +796,7 @@
   },
   {
     "module": "main",
-    "source": "dol/OSError.c",
+    "source": "dol/os/OSError.c",
     "symbols": [
       "OSReport",
       "OSPanic",
@@ -811,7 +810,7 @@
   },
   {
     "module": "main",
-    "source": "dol/SIBios.c",
+    "source": "dol/si/SIBios.c",
     "symbols": [
       "SIBusy",
       "SIIsChanBusy",
@@ -837,7 +836,7 @@
       "SIGetTypeAsync",
       "SIDecodeType",
       "SIProbe",
-      "fn_8001317C"
+      "SIGetTypeString"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -846,10 +845,10 @@
   },
   {
     "module": "main",
-    "source": "dol/SJ_SearchTag.c",
+    "source": "dol/adx/sj_utl.c",
     "symbols": [
       "SJ_SearchTag",
-      "fn_800589BC"
+      "SJ_SplitChunk"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -861,7 +860,7 @@
   },
   {
     "module": "main",
-    "source": "dol/SetExiInterruptMask.c",
+    "source": "dol/exi/EXIBios.c",
     "symbols": [
       "SetExiInterruptMask",
       "EXIImm",
@@ -893,7 +892,7 @@
   },
   {
     "module": "main",
-    "source": "dol/TRKNubMainLoop.c",
+    "source": "dol/trk/mainloop.c",
     "symbols": [
       "TRKNubMainLoop"
     ],
@@ -909,7 +908,7 @@
   },
   {
     "module": "main",
-    "source": "dol/TRKTargetContinue.c",
+    "source": "dol/trk/targcont.c",
     "symbols": [
       "TRKTargetContinue"
     ],
@@ -922,8 +921,8 @@
     "module": "main",
     "source": "dol/trk/mem_TRK.c",
     "symbols": [
-      "fn_80003590",
-      "fn_800035C0",
+      "TRK_memset",
+      "TRK_memcpy",
       "TRK_fill_mem"
     ],
     "status": "matching",
@@ -931,7 +930,7 @@
   },
   {
     "module": "main",
-    "source": "dol/TRK_main.c",
+    "source": "dol/trk/main_TRK.c",
     "symbols": [
       "TRK_main"
     ],
@@ -949,11 +948,11 @@
   },
   {
     "module": "main",
-    "source": "dol/VI.c",
+    "source": "dol/vi/vi.c",
     "symbols": [
       "__VIRetraceHandler",
-      "fn_8001A78C",
-      "fn_8001A7D0",
+      "VISetPreRetraceCallback",
+      "VISetPostRetraceCallback",
       "getTiming",
       "__VIInit",
       "VIInit",
@@ -964,7 +963,7 @@
       "VIFlush",
       "VISetNextFrameBuffer",
       "VISetBlack",
-      "fn_8001BE6C",
+      "VIGetRetraceCount",
       "getCurrentFieldEvenOdd",
       "VIGetNextField",
       "VIGetCurrentLine",
@@ -978,7 +977,7 @@
   },
   {
     "module": "main",
-    "source": "dol/WriteCallback_CARDDir.c",
+    "source": "dol/card/CARDDir.c",
     "symbols": [
       "WriteCallback_CARDDir",
       "EraseCallback_CARDDir",
@@ -990,7 +989,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__DVDPrintFatalMessage.c",
+    "source": "dol/dvd/dvdFatal.c",
     "symbols": [
       "__DVDPrintFatalMessage"
     ],
@@ -1000,7 +999,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__OSInitAudioSystem.c",
+    "source": "dol/os/OSAudioSystem.c",
     "symbols": [
       "__OSInitAudioSystem",
       "__OSStopAudioSystem"
@@ -1011,7 +1010,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__OSUnlockAllMutex.c",
+    "source": "dol/os/OSMutex.c",
     "symbols": [
       "__OSUnlockAllMutex"
     ],
@@ -1021,7 +1020,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__destroy_global_chain.c",
+    "source": "dol/runtime/global_destructor_chain.c",
     "symbols": [
       "__destroy_global_chain",
       "__global_destructor_chain"
@@ -1033,7 +1032,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__end_critical_region.c",
+    "source": "dol/runtime/critical_regions.gamecube.c",
     "symbols": [
       "__end_critical_region",
       "__begin_critical_region",
@@ -1059,7 +1058,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__ieee754_log.c",
+    "source": "dol/runtime/e_log.c",
     "symbols": [
       "__ieee754_log",
       "lbl_801A6DF0"
@@ -1069,7 +1068,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__ieee754_log10.c",
+    "source": "dol/runtime/e_log10.c",
     "symbols": [
       "__ieee754_log10",
       "lbl_801A6DF8"
@@ -1079,7 +1078,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__ieee754_rem_pio2.c",
+    "source": "dol/runtime/e_rem_pio2.c",
     "symbols": [
       "__ieee754_rem_pio2"
     ],
@@ -1088,7 +1087,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__kernel_cos.c",
+    "source": "dol/runtime/k_cos.c",
     "symbols": [
       "__kernel_cos"
     ],
@@ -1097,7 +1096,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__kernel_rem_pio2.c",
+    "source": "dol/runtime/k_rem_pio2.c",
     "symbols": [
       "__kernel_rem_pio2"
     ],
@@ -1140,10 +1139,10 @@
     "module": "main",
     "source": "dol/adx/adx_amp.c",
     "symbols": [
-      "fn_80046508",
-      "fn_80046510",
+      "ADXAMP_SetSfreq",
+      "ADXAMP_Stop",
       "ADXAMP_Start",
-      "fn_800466D4"
+      "ADXAMP_Destroy"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -1163,12 +1162,12 @@
     "module": "main",
     "source": "dol/adx/adx_baif.c",
     "symbols": [
-      "fn_8004342C",
-      "fn_80043460",
-      "fn_80043798",
-      "fn_80043B48",
-      "fn_80043CCC",
-      "fn_80043D34"
+      "ADXB_ExecOneAiff",
+      "ADXB_ExecOneAiff8",
+      "ADXB_ExecOneAiff16",
+      "ADXB_DecodeHeaderAiff",
+      "ADXB_CheckAiff",
+      "AIFF_GetInfo"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -1186,13 +1185,13 @@
     "module": "main",
     "source": "dol/adx/adx_bau.c",
     "symbols": [
-      "fn_80043FA4",
+      "ADXB_ExecOneAu",
       "ADXB_ExecOneAuUlaw",
-      "fn_800443AC",
-      "fn_800446E4",
-      "fn_80044A94",
-      "fn_80044C0C",
-      "fn_80044C74"
+      "ADXB_ExecOneAu8",
+      "ADXB_ExecOneAu16",
+      "ADXB_DecodeHeaderAu",
+      "ADXB_CheckAu",
+      "AU_GetInfo"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -1212,40 +1211,40 @@
     "module": "main",
     "source": "dol/adx/adx_bsc.c",
     "symbols": [
-      "fn_80044E7C",
-      "fn_80044EF8",
-      "fn_800452FC",
-      "fn_80045304",
-      "fn_8004530C",
-      "fn_80045354",
-      "fn_8004538C",
-      "fn_800453A4",
-      "fn_80045414",
-      "fn_8004541C",
-      "fn_80045468",
-      "fn_800454B4",
-      "fn_800454C4",
-      "fn_800454CC",
-      "fn_800454D4",
-      "fn_800454DC",
-      "fn_800454E4",
-      "fn_800454FC",
-      "fn_80045504",
-      "fn_8004550C",
-      "fn_80045514",
-      "fn_8004551C",
-      "fn_80045588",
-      "fn_80045594",
-      "fn_8004559C",
-      "fn_800455A4",
-      "fn_800455AC",
-      "fn_800455B8",
-      "fn_800456A0",
+      "ADXB_ExecHndl",
+      "ADXB_ExecOneAdx",
+      "ADXB_GetDecNumSmpl",
+      "ADXB_GetDecDtLen",
+      "ADXB_Reset",
+      "ADXB_Stop",
+      "ADXB_Start",
+      "ADXB_EntryData",
+      "ADXB_GetStat",
+      "ADXB_RestoreSnapshot",
+      "ADXB_TakeSnapshot",
+      "ADXB_GetDefPan",
+      "ADXB_GetDefOutVol",
+      "ADXB_GetAinfLen",
+      "ADXB_GetLpEndOfst",
+      "ADXB_GetLpEndPos",
+      "ADXB_GetLpStartOfst",
+      "ADXB_GetLpStartPos",
+      "ADXB_GetNumLoop",
+      "ADXB_GetTotalNumSmpl",
+      "ADXB_GetBlkSmpl",
+      "ADXB_GetOutBps",
+      "ADXB_GetNumChan",
+      "ADXB_GetSfreq",
+      "ADXB_GetFormat",
+      "ADXB_GetPcmBuf",
+      "ADXB_EntryGetWrFunc",
+      "ADXB_DecodeHeader",
+      "ADXB_DecodeHeaderAdx",
       "fn_80045D3C",
       "ADXB_Create",
-      "fn_80045F58",
-      "fn_80045F74",
-      "fn_80045FA4"
+      "adxb_DefAddWr",
+      "adxb_DefGetWr",
+      "ADXB_Init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -1288,13 +1287,13 @@
     "module": "main",
     "source": "dol/adx/adx_bwav.c",
     "symbols": [
-      "fn_8004251C",
-      "fn_80042568",
+      "ADXB_ExecOneWav",
+      "ADXB_CheckWav",
       "ADXB_ExecOneWav4",
       "ADXB_ExecOneWav8",
-      "fn_80042D24",
-      "fn_80043050",
-      "fn_8004313C"
+      "ADXB_ExecOneWav16",
+      "ADXB_DecodeHeaderWav",
+      "ADX_DecodeInfoWav"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -1314,16 +1313,16 @@
     "module": "main",
     "source": "dol/adx/adx_dcd.c",
     "symbols": [
-      "fn_80046768",
-      "fn_80046804",
-      "fn_8004683C",
+      "ADX_CalcHdrInfoLen",
+      "ADX_DecodeFooter",
+      "ADX_DecodeInfoAinf",
       "ADX_DecodeInfoExLoop",
-      "fn_80046AC0",
-      "fn_80046B90",
-      "fn_80046BE0",
-      "fn_80046C28",
+      "ADX_DecodeInfoExIdly",
+      "ADX_DecodeInfoExVer",
+      "ADX_DecodeInfoExADPCM2",
+      "ADX_DecodeInfo",
       "ADX_ScanInfoCode",
-      "fn_80046D94",
+      "ADX_GetCoefficient",
       "fn_80046F7C"
     ],
     "status": "matching",
@@ -1344,10 +1343,10 @@
     "module": "main",
     "source": "dol/adx/adx_dcd5.c",
     "symbols": [
-      "fn_8004EFA8",
-      "fn_8004F00C",
-      "fn_8004F26C",
-      "fn_8004F55C"
+      "ADX_DecodeSte4",
+      "ADX_DecodeSte4AsSte",
+      "ADX_DecodeSte4AsMono",
+      "ADX_DecodeMono4"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -1367,12 +1366,12 @@
     "module": "main",
     "source": "dol/adx/adx_errs.c",
     "symbols": [
-      "fn_80046F88",
-      "fn_80047464",
-      "fn_800474E4",
+      "ADXERR_ItoA2",
+      "ADXERR_CallErrFunc2",
+      "ADXERR_CallErrFunc1",
       "fn_80047548",
-      "fn_80047578",
-      "fn_800475C0",
+      "ADXERR_Finish",
+      "ADXERR_Init",
       "lbl_8017B038"
     ],
     "status": "matching",
@@ -1458,13 +1457,13 @@
     "source": "dol/adx/adx_inis.c",
     "symbols": [
       "ADXT_Finish",
-      "fn_800411F4",
-      "fn_80041330",
-      "fn_80041354",
-      "fn_80041378",
-      "fn_800413A4",
-      "fn_800413C8",
-      "fn_800413EC"
+      "ADXT_Init",
+      "adxt_exec_fssvr",
+      "adxt_exec_tsvr",
+      "adxt_exec_main_nothrd",
+      "adxt_exec_main_thrd",
+      "adxini_lscerr_cbfn",
+      "adxini_rnaerr_cbfn"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -1484,21 +1483,21 @@
     "module": "main",
     "source": "dol/adx/adx_mgc.c",
     "symbols": [
-      "fn_8004E4DC",
-      "fn_8004E580",
-      "fn_8004E59C",
-      "fn_8004E7B4",
-      "fn_8004E7D4",
-      "fn_8004E8A0",
-      "fn_8004E8F8",
-      "fn_8004E9A8",
-      "fn_8004E9D8",
-      "fn_8004EA94",
-      "fn_8004EB00",
+      "ADXM_ShutdownThrd",
+      "ADXM_IsSetupThrd",
+      "ADXM_SetupThrd",
+      "ADXM_SetCbErr",
+      "adxm_mwidle_proc",
+      "adxm_fs_proc",
+      "adxm_vsync_proc",
+      "adxm_safe_proc",
+      "adxm_goto_mwidle_border",
+      "adxm_unlock",
+      "adxm_lock",
       "fn_8004EBB4",
       "fn_8004EBD4",
-      "fn_8004EBF4",
-      "fn_8004EC14"
+      "ADXM_ExecMain",
+      "ADXM_WaitVsync"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -1518,25 +1517,25 @@
     "module": "main",
     "source": "dol/adx/adx_rnaa.c",
     "symbols": [
-      "fn_8004ED3C",
-      "fn_8004ED5C",
-      "fn_8004ED80",
-      "fn_8004ED84",
-      "fn_8004EDA4",
-      "fn_8004EDC4",
-      "fn_8004EDE4",
-      "fn_8004EE04",
-      "fn_8004EE24",
-      "fn_8004EE44",
-      "fn_8004EE64",
-      "fn_8004EE84",
-      "fn_8004EEA4",
-      "fn_8004EEC4",
-      "fn_8004EEE4",
-      "fn_8004EF28",
-      "fn_8004EF48",
-      "fn_8004EF68",
-      "fn_8004EF88"
+      "ADXRNA_SetAdjsfreqFlg",
+      "ADXRNA_SetStmHdInfo",
+      "ADXRNA_SetTotalNumSmpl",
+      "ADXRNA_DiscardData",
+      "ADXRNA_SetBitPerSmpl",
+      "ADXRNA_SetOutPan",
+      "ADXRNA_SetOutVol",
+      "ADXRNA_SetSfreq",
+      "ADXRNA_SetNumChan",
+      "ADXRNA_ExecServer",
+      "ADXRNA_GetNumRoom",
+      "ADXRNA_GetNumData",
+      "ADXRNA_SetPlaySw",
+      "ADXRNA_SetTransSw",
+      "ADXRNA_Destroy",
+      "ADXRNA_Create",
+      "ADXRNA_EntryErrFunc",
+      "ADXRNA_Finish",
+      "ADXRNA_Init"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
@@ -1557,8 +1556,8 @@
     "module": "main",
     "source": "dol/adx/adx_sfa.c",
     "symbols": [
-      "fn_80047834",
-      "fn_8004784C"
+      "SFA_Finish",
+      "SFA_Init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -1578,43 +1577,43 @@
     "module": "main",
     "source": "dol/adx/adx_sjd.c",
     "symbols": [
-      "fn_80041410",
-      "fn_80041434",
-      "fn_80041458",
-      "fn_80041460",
-      "fn_800414D0",
-      "fn_80041530",
-      "fn_80041554",
-      "fn_80041578",
-      "fn_800415AC",
-      "fn_800415D0",
-      "fn_800415F4",
-      "fn_80041618",
-      "fn_8004163C",
-      "fn_80041660",
-      "fn_80041684",
-      "fn_800416A8",
-      "fn_800416CC",
-      "fn_800416D4",
-      "fn_800416DC",
-      "fn_800416E4",
-      "fn_800416F0",
-      "fn_800416F8",
-      "fn_80041700",
-      "fn_80041990",
-      "fn_80041BF8",
+      "ADXSJD_RestoreSnapshot",
+      "ADXSJD_TakeSnapshot",
+      "ADXSJD_GetSpsdInfo",
+      "ADXSJD_GetDefPan",
+      "ADXSJD_GetDefOutVol",
+      "ADXSJD_GetLpEndOfst",
+      "ADXSJD_GetLpEndPos",
+      "ADXSJD_GetLpStartOfst",
+      "ADXSJD_GetLpStartPos",
+      "ADXSJD_GetNumLoop",
+      "ADXSJD_GetTotalNumSmpl",
+      "ADXSJD_GetBlkSmpl",
+      "ADXSJD_GetOutBps",
+      "ADXSJD_GetNumChan",
+      "ADXSJD_GetSfreq",
+      "ADXSJD_GetFormat",
+      "ADXSJD_SetTrapDtLen",
+      "ADXSJD_SetTrapCnt",
+      "ADXSJD_SetTrapNumSmpl",
+      "ADXSJD_EntryTrapFunc",
+      "ADXSJD_SetLnkSw",
+      "ADXSJD_SetDecPos",
+      "ADXSJD_ExecServer",
+      "ADXSJD_ExecHndl",
+      "adxsjd_decexec_start",
       "adxsjd_get_wr",
-      "fn_80041EF8",
-      "fn_800420F4",
-      "fn_8004212C",
-      "fn_8004216C",
-      "fn_80042170",
-      "fn_80042198",
-      "fn_800421C0",
-      "fn_800421CC",
-      "fn_80042228",
-      "fn_800424B8",
-      "fn_800424E8"
+      "adxsjd_decode_prep",
+      "ADXSJD_Stop",
+      "ADXSJD_Start",
+      "ADXSJD_TermSupply",
+      "ADXSJD_SetMaxDecSmpl",
+      "ADXSJD_SetInSj",
+      "ADXSJD_GetStat",
+      "ADXSJD_Destroy",
+      "ADXSJD_Create",
+      "ADXSJD_Finish",
+      "ADXSJD_Init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -1637,21 +1636,21 @@
     "source": "dol/adx/adx_sje.c",
     "symbols": [
       "ADXSJE_ExecServer",
-      "fn_800478C0",
-      "fn_80047A50",
-      "fn_80047ADC",
-      "fn_80047AF8",
+      "ADXSJE_ExecHndl",
+      "adxsje_encode_exec",
+      "ADXSJE_SetConfigSfa",
+      "ADXSJE_Stop",
       "ADXSJE_Start",
-      "fn_80047C08",
-      "fn_80047C94",
-      "fn_800482B8",
-      "fn_800482FC",
-      "fn_80048340",
-      "fn_80049728",
-      "fn_80049958",
-      "fn_80049BF4",
-      "fn_80049E34",
-      "fn_8004A068",
+      "ADXSJE_Destroy",
+      "ADXSJE_Create",
+      "ADXSJE_Finish",
+      "ADXSJE_Init",
+      "adxsje_output_header",
+      "adxsje_write_end_code",
+      "adxsje_encode_data",
+      "adxsje_output_sdata",
+      "adxsje_set_rsig",
+      "adxsje_calc_rsig",
       "fn_8004A530",
       "fn_8004A53C",
       "fn_8004A544",
@@ -1677,23 +1676,23 @@
     "source": "dol/adx/adx_stmc.c",
     "symbols": [
       "ADXSTM_ExecServer",
-      "fn_8004A5F4",
-      "fn_8004A80C",
-      "fn_8004AC04",
-      "fn_8004AC4C",
-      "fn_8004AC58",
-      "fn_8004AD84",
-      "fn_8004ADF4",
-      "fn_8004AE78",
-      "fn_8004AE94",
-      "fn_8004AEE4",
-      "fn_8004AEF0",
-      "fn_8004B0EC",
-      "fn_8004B180",
-      "fn_8004B1DC",
-      "fn_8004B4E0",
-      "fn_8004B79C",
-      "fn_8004B7A0",
+      "ADXSTMF_ExecHndl",
+      "adxstmf_stat_exec",
+      "ADXSTM_SetEos",
+      "ADXSTM_EntryEosFunc",
+      "ADXSTM_Stop",
+      "ADXSTM_StopNw",
+      "ADXSTM_Start",
+      "ADXSTM_Tell",
+      "ADXSTM_Seek",
+      "ADXSTM_GetStat",
+      "ADXSTM_ReleaseFile",
+      "ADXSTM_ReleaseFileNw",
+      "ADXSTM_BindFileNw",
+      "ADXSTM_Destroy",
+      "ADXSTM_Create",
+      "ADXSTM_Finish",
+      "ADXSTM_Init",
       "fn_8004B7D4"
     ],
     "status": "matching",
@@ -1714,8 +1713,8 @@
     "module": "main",
     "source": "dol/adx/adx_sugc.c",
     "symbols": [
-      "fn_8004EC34",
-      "fn_8004ECF4"
+      "ADXGC_SetupDvdFs",
+      "adxgc_err_dvd"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -1739,31 +1738,31 @@
       "ADXT_IsEndcode",
       "ADXT_IsHeader",
       "ADXT_SetTimeOfst",
-      "fn_8004BA40",
+      "ADXT_DiscardSmpl",
       "fn_8004BBA4",
-      "fn_8004BBC4",
-      "fn_8004BBC8",
-      "fn_8004BBCC",
+      "ADXT_GetTranspose",
+      "ADXT_SetTranspose",
+      "ADXT_GetStatPause",
       "ADXT_Pause",
-      "fn_8004BD5C",
-      "fn_8004BD9C",
-      "fn_8004BDD8",
-      "fn_8004BE90",
-      "fn_8004BE98",
-      "fn_8004BED0",
-      "fn_8004BF0C",
-      "fn_8004BF68",
+      "ADXT_IsReadyPlayStart",
+      "ADXT_GetErrCode",
+      "ADXT_ExecServer",
+      "ADXT_SetAutoRcvr",
+      "ADXT_SetSvrFreq",
+      "ADXT_GetOutVol",
+      "ADXT_SetOutVol",
+      "ADXT_GetOutPan",
       "ADXT_SetOutPan",
-      "fn_8004C05C",
-      "fn_8004C0B4",
-      "fn_8004C10C",
-      "fn_8004C164",
-      "fn_8004C658",
+      "ADXT_GetNumChan",
+      "ADXT_GetSfreq",
+      "ADXT_GetNumSmpl",
+      "ADXT_GetTime",
+      "ADXT_GetStat",
       "ADXT_Stop",
-      "fn_8004C794",
-      "fn_8004C980",
-      "fn_8004CAC8",
-      "fn_8004CD70"
+      "ADXT_StartSj",
+      "adxt_start_stm",
+      "ADXT_Destroy",
+      "ADXT_Create"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
@@ -1784,13 +1783,13 @@
     "module": "main",
     "source": "dol/adx/adx_tsvr.c",
     "symbols": [
-      "fn_8004D220",
-      "fn_8004D528",
-      "fn_8004D8DC",
+      "ADXT_ExecHndl",
+      "adxt_stat_decinfo",
+      "adxt_nlp_trap_entry",
       "adxt_set_outpan",
       "adxt_eos_entry",
-      "fn_8004DE70",
-      "fn_8004DFF0"
+      "adxt_trap_entry",
+      "adxt_trap_entry_lps"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
@@ -1812,21 +1811,21 @@
     "source": "dol/adx/adx_xpnd.c",
     "symbols": [
       "ADXPD_ExecHndl",
-      "fn_8004E190",
-      "fn_8004E198",
-      "fn_8004E1B0",
-      "fn_8004E1E4",
-      "fn_8004E204",
-      "fn_8004E238",
+      "ADXPD_GetNumBlk",
+      "ADXPD_Reset",
+      "ADXPD_Stop",
+      "ADXPD_Start",
+      "ADXPD_EntrySte",
+      "ADXPD_EntryMono",
       "ADXPD_GetStat",
-      "fn_8004E278",
-      "fn_8004E2B0",
-      "fn_8004E2CC",
-      "fn_8004E2DC",
-      "fn_8004E300",
-      "fn_8004E324",
+      "ADXPD_Destroy",
+      "ADXPD_GetExtPrm",
+      "ADXPD_SetExtPrm",
+      "ADXPD_GetDly",
+      "ADXPD_SetDly",
+      "ADXPD_SetCoef",
       "ADXPD_Create",
-      "fn_8004E4AC"
+      "ADXPD_Init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -1844,10 +1843,10 @@
   },
   {
     "module": "main",
-    "source": "dol/adx/ax_rna_controls.c",
+    "source": "dol/adx/rna_crs.c",
     "symbols": [
-      "fn_8005A628",
-      "fn_8005A648"
+      "GCRNA_UnlockCs",
+      "GCRNA_LockCs"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -1868,18 +1867,18 @@
     "source": "dol/adx/cri_cvfs.c",
     "status": "matching",
     "symbols": [
-      "fn_8005466C",
-      "fn_800546A0",
+      "cvFsEntryErrFunc",
+      "cvFsGetStat",
       "cvFsExecServer",
-      "fn_800547C8",
-      "fn_80054870",
-      "fn_80054930",
-      "fn_800549F0",
-      "fn_80054AB0",
-      "fn_80054B6C",
-      "fn_800551D0",
-      "fn_80055304",
-      "fn_80055580"
+      "cvFsStopTr",
+      "cvFsReqRd",
+      "cvFsSeek",
+      "cvFsTell",
+      "cvFsClose",
+      "cvFsOpen",
+      "cvFsSetDefDev",
+      "cvFsAddDev",
+      "cvFsCallUsrErrFn"
     ],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
@@ -1898,21 +1897,21 @@
     "source": "dol/adx/gcci.c",
     "status": "matching",
     "symbols": [
-      "fn_800555C0",
-      "fn_800555C4",
-      "fn_80055624",
-      "fn_80055708",
-      "fn_80055768",
-      "fn_800557CC",
-      "fn_8005596C",
-      "fn_80055D94",
-      "fn_80055DF4",
-      "fn_80055EC0",
-      "fn_80056084",
-      "fn_80056294",
-      "fn_800563F8",
-      "fn_8005640C",
-      "fn_80056584"
+      "gcci_rd_cbfn",
+      "gcCiGetNumTr",
+      "gcCiSetSctLen",
+      "gcCiGetSctLen",
+      "gcCiGetStat",
+      "gcCiStopTr",
+      "gcCiReqRd",
+      "gcCiTell",
+      "gcCiSeek",
+      "gcCiClose",
+      "gcCiOpen",
+      "gcCiGetFileSize",
+      "gcCiEntryErrFunc",
+      "gcCiExecServer",
+      "gcCiGetInterface"
     ],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
@@ -1930,24 +1929,24 @@
     "module": "main",
     "source": "dol/adx/lsc.c",
     "symbols": [
-      "fn_80056730",
-      "fn_8005676C",
+      "LSC_SetLpFlg",
+      "LSC_CallStatFunc",
       "fn_800567AC",
-      "fn_800567EC",
+      "LSC_SetFlowLimit",
       "fn_80056850",
       "fn_80056950",
       "fn_80056A50",
       "fn_80056B50",
-      "fn_80056BE0",
-      "fn_80056C20",
-      "fn_80056C64",
+      "LSC_GetNumStm",
+      "LSC_GetStat",
+      "LSC_ExecServer",
       "fn_80056CD0",
       "LSC_Start",
-      "fn_80056E9C",
-      "fn_800570DC",
-      "fn_8005710C",
-      "fn_80057114",
-      "fn_800571EC"
+      "LSC_EntryFileRange",
+      "LSC_EntryFname",
+      "LSC_SetStmHndl",
+      "LSC_Destroy",
+      "LSC_Create"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -1965,10 +1964,10 @@
   },
   {
     "module": "main",
-    "source": "dol/adx/lsc_crs.c",
+    "source": "dol/adx/lsc_ini.c",
     "symbols": [
-      "fn_80057378",
-      "fn_8005741C"
+      "LSC_Finish",
+      "LSC_Init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -1988,8 +1987,8 @@
     "module": "main",
     "source": "dol/adx/lsc_err.c",
     "symbols": [
-      "fn_800565FC",
-      "fn_800566BC"
+      "LSC_CallErrFunc",
+      "LSC_EntryErrFunc"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -2010,18 +2009,18 @@
     "source": "dol/adx/mfci.c",
     "status": "matching",
     "symbols": [
-      "fn_80059BAC",
-      "fn_80059C0C",
-      "fn_80059CA4",
-      "fn_80059D04",
+      "mfCiGetNumTr",
+      "mfCiSetSctLen",
+      "mfCiGetSctLen",
+      "mfCiGetStat",
       "fn_80059D68",
-      "fn_80059DD8",
-      "fn_8005A060",
-      "fn_8005A0C0",
-      "fn_8005A24C",
-      "fn_8005A588",
-      "fn_8005A59C",
-      "fn_8005A5A8",
+      "mfCiReqRd",
+      "mfCiTell",
+      "mfCiSeek",
+      "mfCiOpen",
+      "mfCiEntryErrFunc",
+      "mfCiExecServer",
+      "mfCiGetInterface",
       "mfCiClose",
       "mfCiGetFileSize"
     ],
@@ -2041,12 +2040,12 @@
     "module": "main",
     "source": "dol/adx/rna_res.c",
     "symbols": [
-      "fn_8005BE68",
-      "fn_8005BE80",
-      "fn_8005BE98",
+      "RNARES_GetBufSize",
+      "RNARES_GetBuf",
+      "RNARES_Destroy",
       "RNARES_Create",
-      "fn_8005BFB4",
-      "fn_8005C120"
+      "RNARES_Finish",
+      "RNARES_Init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -2064,19 +2063,19 @@
     "module": "main",
     "source": "dol/adx/sj_mem.c",
     "symbols": [
-      "fn_80057774",
-      "fn_8005782C",
-      "fn_8005795C",
-      "fn_800579F0",
-      "fn_80057AD8",
-      "fn_80057B34",
-      "fn_80057B48",
-      "fn_80057B54",
-      "fn_80057B5C",
-      "fn_80057B9C",
-      "fn_80057CC4",
-      "fn_80057D0C",
-      "fn_80057D60"
+      "SJMEM_IsGetChunk",
+      "SJMEM_UngetChunk",
+      "SJMEM_PutChunk",
+      "SJMEM_GetChunk",
+      "SJMEM_GetNumData",
+      "SJMEM_Reset",
+      "SJMEM_EntryErrFunc",
+      "SJMEM_GetUuid",
+      "SJMEM_Destroy",
+      "SJMEM_Create",
+      "SJMEM_Finish",
+      "SJMEM_Init",
+      "SJMEM_Error"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -2096,23 +2095,23 @@
     "module": "main",
     "source": "dol/adx/sj_rbf.c",
     "symbols": [
-      "fn_80057D88",
-      "fn_80057DA0",
-      "fn_80057DA8",
-      "fn_80057DB0",
-      "fn_80057DB8",
-      "fn_80057EC4",
-      "fn_80058070",
-      "fn_800581CC",
-      "fn_80058380",
-      "fn_800583DC",
-      "fn_80058434",
-      "fn_80058440",
-      "fn_80058448",
-      "fn_80058498",
-      "fn_80058630",
-      "fn_80058680",
-      "fn_800586E4"
+      "SJRBF_GetFlowCnt",
+      "SJRBF_GetXtrSize",
+      "SJRBF_GetBufSize",
+      "SJRBF_GetBufPtr",
+      "SJRBF_IsGetChunk",
+      "SJRBF_UngetChunk",
+      "SJRBF_PutChunk",
+      "SJRBF_GetChunk",
+      "SJRBF_GetNumData",
+      "SJRBF_Reset",
+      "SJRBF_EntryErrFunc",
+      "SJRBF_GetUuid",
+      "SJRBF_Destroy",
+      "SJRBF_Create",
+      "SJRBF_Finish",
+      "SJRBF_Init",
+      "SJRBF_Error"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -2132,8 +2131,8 @@
     "module": "main",
     "source": "dol/adx/sj_uni.c",
     "symbols": [
-      "fn_8005870C",
-      "fn_80058754"
+      "SJUNI_Finish",
+      "SJUNI_Init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -2153,22 +2152,22 @@
     "module": "main",
     "source": "dol/adx/svm.c",
     "symbols": [
-      "fn_80058A40",
-      "fn_80058B54",
-      "fn_80058BFC",
-      "fn_80058C94",
-      "fn_80058D24",
-      "fn_80058DB4",
-      "fn_80058E44",
-      "fn_80058ED4",
-      "fn_80058EE4",
-      "fn_80058EF4",
-      "fn_80058FE4",
-      "fn_80059028",
-      "fn_8005912C",
-      "fn_800592E0",
-      "fn_80059428",
-      "fn_800595A4",
+      "SVM_TestAndSet",
+      "SVM_Finish",
+      "SVM_Init",
+      "SVM_ExecSvrMwIdle",
+      "SVM_ExecSvrMain",
+      "SVM_ExecSvrFs",
+      "SVM_ExecSvrVsync",
+      "SVM_SetCbUnlock",
+      "SVM_SetCbLock",
+      "SVM_SetCbErr",
+      "SVM_GotoSvrBorder",
+      "SVM_SetCbBdr",
+      "SVM_SetCbSvrId",
+      "SVM_DelCbSvr",
+      "SVM_SetCbSvr",
+      "SVM_CallErr1",
       "SVM_CallErr",
       "fn_800596D4",
       "fn_80059764",
@@ -2178,8 +2177,8 @@
       "fn_8005997C",
       "fn_800599E4",
       "fn_80059A4C",
-      "fn_80059AB4",
-      "fn_80059B44"
+      "SVM_Unlock",
+      "SVM_Lock"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -2461,12 +2460,12 @@
     "source": "dol/ar/arq.c",
     "symbols": [
       "__ARQServiceQueueLo",
-      "fn_80020460",
+      "__ARQCallbackHack",
       "__ARQInterruptServiceRoutine",
       "ARQInit",
       "ARQPostRequest",
-      "fn_800206FC",
-      "fn_8002071C"
+      "ARQSetChunkSize",
+      "ARQGetChunkSize"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -2478,8 +2477,8 @@
     "source": "dol/ax/AX.c",
     "symbols": [
       "fn_80020724",
-      "fn_80020778",
-      "fn_800207B4"
+      "AXInit",
+      "AXQuit"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3042,17 +3041,17 @@
     "module": "main",
     "source": "dol/ax/AXAlloc.c",
     "symbols": [
-      "fn_800207E8",
-      "fn_80020800",
-      "fn_80020874",
-      "fn_80020928",
-      "fn_800209DC",
-      "fn_800209FC",
-      "fn_80020A0C",
-      "fn_80020A28",
-      "fn_80020ABC",
-      "fn_80020B3C",
-      "fn_80020CB0"
+      "__AXGetStackHead",
+      "__AXServiceCallbackStack",
+      "__AXAllocInit",
+      "__AXAllocQuit",
+      "__AXPushFreeStack",
+      "__AXPushCallbackStack",
+      "__AXPopCallbackStack",
+      "__AXRemoveFromStack",
+      "AXFreeVoice",
+      "AXAcquireVoice",
+      "AXSetVoicePriority"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -3063,21 +3062,21 @@
     "module": "main",
     "source": "dol/ax/AXAux.c",
     "symbols": [
-      "fn_80020D58",
-      "fn_80020E3C",
-      "fn_80020E4C",
-      "fn_80020E80",
-      "fn_80020EA0",
-      "fn_80020EBC",
-      "fn_80020EDC",
-      "fn_80020EFC",
-      "fn_80020F1C",
-      "fn_80020F50",
-      "fn_80020F6C",
-      "fn_80020F88",
-      "fn_80020FA4",
-      "fn_800211E0",
-      "fn_800211EC"
+      "__AXAuxInit",
+      "__AXAuxQuit",
+      "__AXGetAuxAInput",
+      "__AXGetAuxAInputDpl2",
+      "__AXGetAuxAOutput",
+      "__AXGetAuxAOutputDpl2R",
+      "__AXGetAuxAOutputDpl2Ls",
+      "__AXGetAuxAOutputDpl2Rs",
+      "__AXGetAuxBInput",
+      "__AXGetAuxBOutput",
+      "__AXGetAuxBForDPL2",
+      "__AXGetAuxBOutputDPL2",
+      "__AXProcessAux",
+      "AXRegisterAuxACallback",
+      "AXRegisterAuxBCallback"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -3088,15 +3087,15 @@
     "module": "main",
     "source": "dol/ax/AXOut.c",
     "symbols": [
-      "fn_80021930",
-      "fn_80021AB8",
-      "fn_80021B20",
-      "fn_80021B2C",
+      "__AXOutNewFrame",
+      "__AXOutAiCallback",
+      "__AXDSPInitCallback",
+      "__AXDSPResumeCallback",
       "cbForCancelAllSync",
-      "fn_80021BB0",
-      "fn_80021C7C",
-      "fn_80021FBC",
-      "fn_80022014"
+      "__AXOutInitDSP",
+      "__AXOutInit",
+      "__AXOutQuit",
+      "AXRegisterCallback"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -3107,9 +3106,9 @@
     "module": "main",
     "source": "dol/ax/AXProf.c",
     "symbols": [
-      "fn_800235D4",
-      "fn_8002361C",
-      "fn_80023638"
+      "__AXGetCurrentProfile",
+      "AXInitProfile",
+      "AXGetProfile"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -3138,11 +3137,11 @@
     "module": "main",
     "source": "dol/ax/AXSPB.c",
     "symbols": [
-      "fn_8002201C",
-      "fn_80022028",
-      "fn_80022420",
-      "fn_8002244C",
-      "fn_80022450"
+      "__AXGetStudio",
+      "__AXPrintStudio",
+      "__AXSPBInit",
+      "__AXSPBQuit",
+      "__AXDepopVoice"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -3153,22 +3152,22 @@
     "module": "main",
     "source": "dol/ax/AXVPB.c",
     "symbols": [
-      "fn_800224E4",
-      "fn_800224EC",
-      "fn_80022BF4",
-      "fn_80022E5C",
-      "fn_80022E68",
-      "fn_80022EA4",
-      "fn_800230A0",
-      "fn_800230A4",
-      "fn_80023168",
-      "fn_800231C4",
-      "fn_80023228",
-      "fn_80023284",
-      "fn_80023394",
-      "fn_80023438",
-      "fn_800234D0",
-      "fn_80023568"
+      "__AXGetNumVoices",
+      "__AXServiceVPB",
+      "__AXSyncPBs",
+      "__AXGetPBs",
+      "__AXSetPBDefault",
+      "__AXVPBInit",
+      "__AXVPBQuit",
+      "AXSetVoiceSrcType",
+      "AXSetVoiceState",
+      "AXSetVoiceItdOn",
+      "AXSetVoiceItdTarget",
+      "AXSetVoiceAddr",
+      "AXSetVoiceAdpcm",
+      "AXSetVoiceSrc",
+      "AXSetVoiceSrcRatio",
+      "AXSetVoiceAdpcmLoop"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -3285,12 +3284,12 @@
     "module": "main",
     "source": "dol/axfx/chorus.c",
     "symbols": [
-      "fn_80024E6C",
-      "fn_80025004",
-      "fn_800251F0",
-      "fn_800253F0",
-      "fn_80025440",
-      "fn_80025504"
+      "do_src1",
+      "do_src2",
+      "AXFXChorusInit",
+      "AXFXChorusShutdown",
+      "AXFXChorusSettings",
+      "AXFXChorusCallback"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3302,10 +3301,10 @@
     "module": "main",
     "source": "dol/axfx/delay.c",
     "symbols": [
-      "fn_80025854",
-      "fn_80025A24",
-      "fn_80025C28",
-      "fn_80025C70"
+      "AXFXDelayCallback",
+      "AXFXDelaySettings",
+      "AXFXDelayInit",
+      "AXFXDelayShutdown"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3317,13 +3316,13 @@
     "module": "main",
     "source": "dol/axfx/reverb_hi.c",
     "symbols": [
-      "fn_80023684",
-      "fn_80023B70",
-      "fn_80023D00",
-      "fn_8002420C",
-      "fn_80024308",
-      "fn_80024378",
-      "fn_800243C4"
+      "ReverbHICreate",
+      "DoCrossTalk",
+      "HandleReverb_reverb_hi",
+      "ReverbHIFree",
+      "AXFXReverbHiInit",
+      "AXFXReverbHiShutdown",
+      "AXFXReverbHiCallback"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3335,12 +3334,12 @@
     "module": "main",
     "source": "dol/axfx/reverb_std.c",
     "symbols": [
-      "fn_800244C8",
-      "fn_800248D4",
-      "fn_80024C88",
-      "fn_80024D84",
-      "fn_80024DF0",
-      "fn_80024E3C"
+      "ReverbSTDCreate",
+      "HandleReverb_reverb_std",
+      "ReverbSTDFree",
+      "AXFXReverbStdInit",
+      "AXFXReverbStdShutdown",
+      "AXFXReverbStdCallback"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3408,11 +3407,11 @@
       "__CARDWritePage",
       "__CARDEraseSector",
       "CARDInit",
-      "fn_8002A744",
-      "fn_8002A74C",
+      "__CARDGetFontEncode",
+      "__CARDSetFontEncode",
       "__CARDSetDiskID",
-      "fn_8002A7AC",
-      "fn_8002A7C4",
+      "CARDGetDiskID",
+      "CARDSetDiskID",
       "__CARDGetControlBlock",
       "__CARDPutControlBlock",
       "CARDGetResultCode",
@@ -3448,7 +3447,7 @@
       "DeleteCallback",
       "CARDFastDeleteAsync",
       "CARDDeleteAsync",
-      "fn_8002FC14"
+      "CARDDelete"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -3476,7 +3475,7 @@
       "DoMount",
       "__CARDMountCallback",
       "CARDMountAsync",
-      "fn_8002DFE0",
+      "CARDMount",
       "DoUnmount",
       "CARDUnmount"
     ],
@@ -3492,8 +3491,8 @@
       "__CARDRead",
       "BlockWriteCallback",
       "__CARDWrite",
-      "fn_8002C0A0",
-      "fn_8002C0B8"
+      "CARDGetXferredBytes",
+      "__CARDGetFatBlock"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -3506,7 +3505,7 @@
       "__CARDSeek",
       "ReadCallback",
       "CARDReadAsync",
-      "fn_8002F570"
+      "CARDRead"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3518,7 +3517,7 @@
     "source": "dol/card/CARDRename.c",
     "symbols": [
       "CARDRenameAsync",
-      "fn_80030338"
+      "CARDRename"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -3531,7 +3530,7 @@
       "UpdateIconOffsets",
       "CARDGetStatus",
       "CARDSetStatusAsync",
-      "fn_800300F4"
+      "CARDSetStatus"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3542,8 +3541,8 @@
     "module": "main",
     "source": "dol/card/CARDStatEx.c",
     "symbols": [
-      "fn_80030380",
-      "fn_8003043C"
+      "__CARDGetStatusEx",
+      "__CARDSetStatusExAsync"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3573,7 +3572,7 @@
       "WriteCallback_CARDWrite",
       "EraseCallback_CARDWrite",
       "CARDWriteAsync",
-      "fn_8002F8EC"
+      "CARDWrite"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -3658,10 +3657,10 @@
       "DSPReadMailFromDSP",
       "DSPSendMailToDSP",
       "DSPInit",
-      "fn_80028DD0",
+      "DSPCheckInit",
       "DSPAddTask",
-      "fn_80028E48",
-      "fn_80028E88"
+      "DSPCancelTask",
+      "DSPAssertTask"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -3678,7 +3677,7 @@
       "__DSP_boot_task",
       "__DSP_insert_task",
       "__DSP_remove_task",
-      "fn_80029824"
+      "__CARDDefaultApiCallback"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -3692,14 +3691,14 @@
       "AlarmHandler",
       "DVDCancelAsync",
       "DVDCancel",
-      "fn_80019C24",
-      "fn_80019C48",
+      "cbForCancelSync",
+      "DVDGetCurrentDiskID",
       "DVDCheckDisk",
       "__DVDPrepareResetAsync",
       "DVDGetCommandBlockStatus",
       "DVDGetDriveStatus",
       "DVDInit",
-      "fn_80017838",
+      "stateReadingFST",
       "DVDReadAbsAsyncPrio",
       "DVDReadAbsAsyncForBS",
       "DVDReadDiskID",
@@ -3710,7 +3709,7 @@
       "cbForStateCheckID2a",
       "cbForStateCheckID3",
       "cbForStateCoverClosed",
-      "fn_800186C0",
+      "stateMotorStopped",
       "cbForStateError",
       "cbForStateGettingError",
       "cbForStateGoToRetry",
@@ -3718,11 +3717,11 @@
       "cbForStateReadingFST",
       "cbForUnrecoveredError",
       "cbForUnrecoveredErrorRetry",
-      "fn_80017EA8",
-      "fn_80018108",
-      "fn_8001813C",
-      "fn_80018330",
-      "fn_8001989C",
+      "stateGoToRetry",
+      "stateCheckID3",
+      "stateCheckID2a",
+      "cbForStateCheckID2",
+      "DVDSetAutoInvalidation",
       "DVDResume",
       "stateBusy",
       "stateCheckID",
@@ -3768,9 +3767,9 @@
       "DVDGetCurrentDir",
       "DVDChangeDir",
       "DVDReadAsyncPrio",
-      "fn_80017590",
+      "cbForReadAsync",
       "DVDReadPrio",
-      "fn_800176D8",
+      "cbForReadSync",
       "DVDGetTransferredSize"
     ],
     "status": "matching",
@@ -3836,7 +3835,7 @@
   },
   {
     "module": "main",
-    "source": "dol/exit.c",
+    "source": "dol/runtime/abort_exit.c",
     "symbols": [
       "exit",
       "__atexit_funcs",
@@ -3852,7 +3851,7 @@
   },
   {
     "module": "main",
-    "source": "dol/floor.c",
+    "source": "dol/runtime/s_floor.c",
     "symbols": [
       "floor"
     ],
@@ -3862,12 +3861,12 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_800137C4.c",
+    "source": "dol/si/SISteeringAuto.c",
     "symbols": [
-      "fn_800137C4",
+      "SIReadSteering",
       "SamplingHandler",
       "PADSetSamplingCallback",
-      "fn_800139E8"
+      "SIControlSteering"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -3877,13 +3876,13 @@
     "module": "main",
     "source": "dol/ax/AXCL.c",
     "symbols": [
-      "fn_800211F8",
-      "fn_80021200",
-      "fn_8002123C",
-      "fn_800218EC",
-      "fn_80021910",
-      "fn_80021914",
-      "fn_80021928"
+      "__AXGetCommandListCycles",
+      "__AXGetCommandListAddress",
+      "__AXNextFrame",
+      "__AXClInit",
+      "__AXClQuit",
+      "AXSetMode",
+      "AXGetMode"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -3905,9 +3904,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80028F50.c",
+    "source": "dol/dsp/dsp_debug.c",
     "symbols": [
-      "fn_80028F50"
+      "__DSP_debug_printf"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -3944,7 +3943,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8003D42C.c",
+    "source": "dol/thp/THPBits.c",
     "symbols": [
       "fn_8003D42C"
     ],
@@ -3967,11 +3966,11 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_800433A4.c",
+    "source": "dol/adx/adx_bahx.c",
     "symbols": [
-      "fn_800433A4",
-      "fn_800433D0",
-      "fn_800433F4"
+      "ADXB_ExecOneAhx",
+      "ADXB_SetAhxDecSmpl",
+      "ADXB_SetAhxInSj"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -3985,11 +3984,11 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80046718.c",
+    "source": "dol/adx/adx_crs.c",
     "symbols": [
-      "fn_80046718",
-      "fn_80046738",
-      "fn_80046758"
+      "ADXCRS_Unlock",
+      "ADXCRS_Lock",
+      "ADXCRS_Init"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4003,9 +4002,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80047608.c",
+    "source": "dol/adx/adx_fsvr.c",
     "symbols": [
-      "fn_80047608"
+      "ADXT_ExecFsSvr"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4019,9 +4018,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8004ED18.c",
+    "source": "dol/adx/adx_gc.c",
     "symbols": [
-      "fn_8004ED18"
+      "ADXGC_SetAdjsfreqFlg"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4030,9 +4029,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_800565F0.c",
+    "source": "dol/adx/gcci_sub.c",
     "symbols": [
-      "fn_800565F0"
+      "gcCiSetRdMode"
     ],
     "status": "matching",
     "mw_version": null,
@@ -4045,10 +4044,10 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_800566F0.c",
+    "source": "dol/adx/lsc_crs.c",
     "symbols": [
-      "fn_800566F0",
-      "fn_80056710"
+      "LSC_UnlockCrs",
+      "LSC_LockCrs"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4057,9 +4056,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80057494.c",
+    "source": "dol/adx/lsc_svr.c",
     "symbols": [
-      "fn_80057494"
+      "lsc_ExecHndl"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4071,10 +4070,10 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_800576DC.c",
+    "source": "dol/adx/sj_crs.c",
     "symbols": [
-      "fn_800576DC",
-      "fn_80057728"
+      "SJCRS_Unlock",
+      "SJCRS_Lock"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4088,9 +4087,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80058A20.c",
+    "source": "dol/adx/sj_err.c",
     "symbols": [
-      "fn_80058A20"
+      "SJERR_CallErr"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4099,10 +4098,10 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8005A5BC.c",
+    "source": "dol/adx/rna_err.c",
     "symbols": [
-      "fn_8005A5BC",
-      "fn_8005A614"
+      "RNAERR_CallErrFunc",
+      "RNAERR_EntryErrFunc"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4116,9 +4115,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8007E914.c",
+    "source": "dol/runtime/arith.c",
     "symbols": [
-      "fn_8007E914"
+      "div"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZP01"],
@@ -4128,9 +4127,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8007E96C.c",
+    "source": "dol/runtime/bsearch.c",
     "symbols": [
-      "fn_8007E96C"
+      "bsearch"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZP01"],
@@ -4151,10 +4150,10 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8008580C.c",
+    "source": "dol/runtime/uart_console_io.c",
     "symbols": [
-      "fn_8008580C",
-      "fn_80085814",
+      "__close_console",
+      "__write_console",
       "lbl_801A6DE8"
     ],
     "status": "matching",
@@ -4164,9 +4163,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8008596C.c",
+    "source": "dol/runtime/e_acos.c",
     "symbols": [
-      "fn_8008596C"
+      "__ieee754_acos"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -4175,9 +4174,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80086008.c",
+    "source": "dol/runtime/e_pow.c",
     "symbols": [
-      "fn_80086008"
+      "__ieee754_pow"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -4186,9 +4185,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80087BA4.c",
+    "source": "dol/runtime/k_sin.c",
     "symbols": [
-      "fn_80087BA4"
+      "__kernel_sin"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4197,9 +4196,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80087C44.c",
+    "source": "dol/runtime/k_tan.c",
     "symbols": [
-      "fn_80087C44"
+      "__kernel_tan"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4207,9 +4206,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80087E58.c",
+    "source": "dol/runtime/s_copysign.c",
     "symbols": [
-      "fn_80087E58"
+      "copysign"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4217,7 +4216,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80087E80.c",
+    "source": "dol/runtime/s_cos.c",
     "symbols": [
       "fn_80087E80"
     ],
@@ -4227,9 +4226,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_800883E8.c",
+    "source": "dol/runtime/s_sin.c",
     "symbols": [
-      "fn_800883E8"
+      "sin"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4237,20 +4236,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_800884C0.c",
+    "source": "dol/runtime/s_tan.c",
     "symbols": [
-      "fn_800884C0"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "collapsed": true
-  },
-  {
-    "module": "main",
-    "source": "dol/fn_80088538.c",
-    "symbols": [
-      "fn_80088538"
+      "tan"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4259,9 +4247,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80088558.c",
+    "source": "dol/runtime/w_acos.c",
     "symbols": [
-      "fn_80088558"
+      "acos"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4270,9 +4258,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80088578.c",
+    "source": "dol/runtime/w_log.c",
     "symbols": [
-      "fn_80088578"
+      "log"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4281,9 +4269,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80088598.c",
+    "source": "dol/runtime/w_log10.c",
     "symbols": [
-      "fn_80088598"
+      "log10"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4292,12 +4280,23 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_800885B8.c",
+    "source": "dol/runtime/w_pow.c",
     "symbols": [
-      "fn_800885B8",
-      "fn_800885DC",
-      "fn_80088600",
-      "fn_80088624"
+      "pow"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [],
+    "collapsed": true
+  },
+  {
+    "module": "main",
+    "source": "dol/runtime/math_ppc.c",
+    "symbols": [
+      "powf",
+      "tanf",
+      "sinf",
+      "cosf"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
@@ -4307,11 +4306,11 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8008AF40.c",
+    "source": "dol/trk/mutex_TRK.c",
     "symbols": [
-      "fn_8008AF40",
-      "fn_8008AF48",
-      "fn_8008AF50"
+      "TRKReleaseMutex",
+      "TRKAcquireMutex",
+      "TRKInitializeMutex"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4320,9 +4319,9 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8008AF58.c",
+    "source": "dol/trk/notify.c",
     "symbols": [
-      "fn_8008AF58"
+      "TRKDoNotifyStopped"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4330,22 +4329,21 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8008AFF0.c",
+    "source": "dol/trk/flush_cache.c",
     "symbols": [
-      "fn_8008AFF0"
+      "TRK_flush_cache"
     ],
     "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [],
-    "asm": true
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": []
   },
   {
     "module": "main",
-    "source": "dol/fn_8008E718.c",
+    "source": "dol/trk/MWCriticalSection_gc.c",
     "symbols": [
-      "fn_8008E718",
-      "fn_8008E73C",
-      "fn_8008E76C"
+      "MWExitCriticalSection",
+      "MWEnterCriticalSection",
+      "MWInitializeCriticalSection"
     ],
     "status": "matching",
     "extra_cflags": [],
@@ -4354,7 +4352,7 @@
   },
   {
     "module": "main",
-    "source": "dol/frexp.c",
+    "source": "dol/runtime/s_frexp.c",
     "symbols": [
       "frexp"
     ],
@@ -4377,7 +4375,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fwide.c",
+    "source": "dol/runtime/wchar_io.c",
     "symbols": [
       "fwide"
     ],
@@ -4388,7 +4386,7 @@
   },
   {
     "module": "main",
-    "source": "dol/gTRKInterruptVectorTable.c",
+    "source": "dol/trk/__exception.c",
     "symbols": [
       "gTRKInterruptVectorTable"
     ],
@@ -4408,11 +4406,11 @@
       "__GXSetVCD",
       "__GXCalculateVLim",
       "GXGetVtxDesc",
-      "fn_80032EB8",
+      "GXGetVtxDescv",
       "GXClearVtxDesc",
       "GXSetVtxAttrFmt",
       "GXSetVtxAttrFmtv",
-      "fn_80033650",
+      "__GXSetVAT",
       "GXGetVtxAttrFmt",
       "GXGetVtxAttrFmtv",
       "GXSetArray",
@@ -4431,12 +4429,12 @@
     "source": "dol/gx/GXBump.c",
     "symbols": [
       "GXSetTevIndirect",
-      "fn_80036AC4",
+      "GXSetIndTexMtx",
       "GXSetIndTexCoordScale",
       "GXSetIndTexOrder",
       "GXSetNumIndStages",
-      "fn_80036EDC",
-      "fn_80036F24",
+      "GXSetTevDirect",
+      "__GXUpdateBPMask",
       "__GXFlushTextureState"
     ],
     "status": "matching",
@@ -4452,8 +4450,8 @@
     "source": "dol/gx/GXDisplayList.c",
     "module": "main",
     "symbols": [
-      "fn_8003887C",
-      "fn_80038944",
+      "GXBeginDisplayList",
+      "GXEndDisplayList",
       "GXCallDisplayList"
     ],
     "mw_version": "GC/1.2.5n",
@@ -4465,8 +4463,8 @@
     "source": "dol/gx/GXDraw.c",
     "module": "main",
     "symbols": [
-      "fn_80037E30",
-      "fn_800384FC"
+      "GXDrawCylinder",
+      "GXDrawSphere"
     ],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
@@ -4479,22 +4477,22 @@
       "GXCPInterruptHandler",
       "GXInitFifoBase",
       "GXInitFifoPtrs",
-      "fn_80031D60",
+      "GXInitFifoLimits",
       "GXSetCPUFifo",
       "GXSetGPFifo",
-      "fn_80031FF4",
+      "GXSaveCPUFifo",
       "__GXSaveCPUFifoAux",
       "GXGetGPStatus",
       "GXGetFifoPtrs",
-      "fn_800321D8",
+      "GXSetBreakPtCallback",
       "__GXFifoInit",
       "__GXFifoReadEnable",
       "__GXFifoReadDisable",
       "__GXFifoLink",
       "__GXWriteFifoIntEnable",
       "__GXWriteFifoIntReset",
-      "fn_80032360",
-      "fn_80032368"
+      "GXGetCPUFifo",
+      "GXGetGPFifo"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -4509,16 +4507,16 @@
       "GXAdjustForOverscan",
       "GXSetDispCopySrc",
       "GXSetTexCopySrc",
-      "fn_80034B7C",
-      "fn_80034BB8",
+      "GXSetDispCopyDst",
+      "GXSetTexCopyDst",
       "GXSetDispCopyFrame2Field",
-      "fn_80034D34",
+      "GXSetCopyClamp",
       "GXSetDispCopyYScale",
       "GXSetCopyClear",
-      "fn_80034ECC",
+      "GXSetCopyFilter",
       "GXSetDispCopyGamma",
-      "fn_80035110",
-      "fn_8003526C",
+      "GXCopyDisp",
+      "GXCopyTex",
       "GXClearBoundingBox"
     ],
     "status": "matching",
@@ -4530,13 +4528,13 @@
     "module": "main",
     "source": "dol/gx/GXGeometry.c",
     "symbols": [
-      "fn_8003458C",
-      "fn_8003462C",
+      "__GXSetDirtyState",
+      "GXBegin",
       "__GXSendFlushPrim",
       "GXSetLineWidth",
       "GXSetPointSize",
-      "fn_80034834",
-      "fn_80034890",
+      "GXEnableTexOffsets",
+      "GXSetCullMode",
       "GXSetCoPlanar",
       "__GXSetGenMode"
     ],
@@ -4550,8 +4548,8 @@
     "module": "main",
     "symbols": [
       "__GXDefaultTexRegionCallback",
-      "fn_80030848",
-      "fn_8003086C",
+      "__GXDefaultTlutRegionCallback",
+      "__GXShutdown",
       "GXInit",
       "__GXInitGX"
     ],
@@ -4564,16 +4562,16 @@
     "module": "main",
     "source": "dol/gx/GXLight.c",
     "symbols": [
-      "fn_80035420",
+      "GXInitLightSpot",
       "GXInitLightDistAttn",
-      "fn_80035680",
-      "fn_80035690",
-      "fn_800356AC",
-      "fn_800356B8",
-      "fn_80035734",
-      "fn_80035828",
-      "fn_8003591C",
-      "fn_80035960"
+      "GXInitLightPos",
+      "GXInitLightDir",
+      "GXInitLightColor",
+      "GXLoadLightObjImm",
+      "GXSetChanAmbColor",
+      "GXSetChanMatColor",
+      "GXSetNumChans",
+      "GXSetChanCtrl"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -4587,9 +4585,9 @@
     "symbols": [
       "GXSetMisc",
       "GXFlush",
-      "fn_80033E7C",
-      "fn_80033EB0",
-      "fn_8003401C",
+      "GXResetWriteGatherPipe",
+      "__GXAbort",
+      "GXSetDrawSync",
       "GXSetDrawDone",
       "GXDrawDone",
       "GXPokeAlphaMode",
@@ -4600,11 +4598,11 @@
       "GXPokeDstAlpha",
       "GXPokeDither",
       "GXPokeZMode",
-      "fn_8003432C",
+      "GXPeekARGB",
       "GXPeekZ",
-      "fn_80034378",
+      "GXSetDrawSyncCallback",
       "GXTokenInterruptHandler",
-      "fn_80034444",
+      "GXSetDrawDoneCallback",
       "GXFinishInterruptHandler",
       "__GXPEInit"
     ],
@@ -4619,10 +4617,10 @@
     "source": "dol/gx/GXPerf.c",
     "symbols": [
       "GXSetGPMetric",
-      "fn_80039954",
+      "GXReadGPMetric",
       "GXClearGPMetric",
-      "fn_80039B0C",
-      "fn_80039B38",
+      "GXReadGP1Metric",
+      "GXInitXfRasMetric",
       "GXReadXfRasMetric"
     ],
     "status": "matching",
@@ -4635,16 +4633,16 @@
     "module": "main",
     "source": "dol/gx/GXPixel.c",
     "symbols": [
-      "fn_800377F8",
+      "GXSetFog",
       "GXSetFogRangeAdj",
-      "fn_80037B14",
-      "fn_80037B68",
-      "fn_80037B94",
-      "fn_80037BC0",
+      "GXSetBlendMode",
+      "GXSetColorUpdate",
+      "GXSetAlphaUpdate",
+      "GXSetZMode",
       "GXSetZCompLoc",
-      "fn_80037C2C",
-      "fn_80037D14",
-      "fn_80037D40",
+      "GXSetPixelFmt",
+      "GXSetDither",
+      "GXSetDstAlpha",
       "GXSetFieldMask",
       "GXSetFieldMode"
     ],
@@ -4658,7 +4656,7 @@
     "source": "dol/gx/GXStubs.c",
     "module": "main",
     "symbols": [
-      "fn_80038878"
+      "__GXSetRange"
     ],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
@@ -4670,13 +4668,13 @@
     "source": "dol/gx/GXTev.c",
     "symbols": [
       "GXSetTevOp",
-      "fn_800370A0",
-      "fn_800370E4",
-      "fn_80037128",
-      "fn_80037190",
-      "fn_800371F8",
-      "fn_8003726C",
-      "fn_800372E0",
+      "GXSetTevColorIn",
+      "GXSetTevAlphaIn",
+      "GXSetTevColorOp",
+      "GXSetTevAlphaOp",
+      "GXSetTevColor",
+      "GXSetTevColorS10",
+      "GXSetTevKColor",
       "GXSetTevKColorSel",
       "GXSetTevKAlphaSel",
       "GXSetTevSwapMode",
@@ -4699,21 +4697,21 @@
       "__GetImageTileCount",
       "GXInitTexObj",
       "GXInitTexObjLOD",
-      "fn_80036058",
-      "fn_80036070",
-      "fn_800360D8",
+      "GXInitTexObjData",
+      "GXGetTexObjAll",
+      "GXGetTexObjData",
       "GXGetTexObjWidth",
       "GXGetTexObjHeight",
-      "fn_80036104",
-      "fn_8003610C",
-      "fn_800361F0",
+      "GXGetTexObjFmt",
+      "GXGetTexObjLODAll",
+      "GXLoadTexObjPreLoaded",
       "GXLoadTexObj",
       "GXInitTexCacheRegion",
       "GXInitTlutRegion",
       "GXInvalidateTexAll",
       "GXSetTexRegionCallback",
       "GXSetTlutRegionCallback",
-      "fn_800365B4",
+      "__SetSURegs",
       "__GXSetSUTexRegs",
       "__GXSetTmemConfig"
     ],
@@ -4737,9 +4735,9 @@
       "GXLoadNrmMtxImm",
       "GXSetCurrentMtx",
       "GXLoadTexMtxImm",
-      "fn_80038DE8",
-      "fn_80038EEC",
-      "fn_80038F10",
+      "GXSetViewportJitter",
+      "GXSetViewport",
+      "GXGetViewportv",
       "GXSetScissor",
       "GXGetScissor",
       "GXSetScissorBoxOffset",
@@ -4753,7 +4751,7 @@
   },
   {
     "module": "main",
-    "source": "dol/ldexp.c",
+    "source": "dol/runtime/s_ldexp.c",
     "symbols": [
       "ldexp"
     ],
@@ -4852,7 +4850,7 @@
     "source": "dol/misc_io.c",
     "symbols": [
       "__stdio_atexit",
-      "fn_8008068C"
+      "clearerr"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZP01"],
@@ -4863,25 +4861,25 @@
     "module": "main",
     "source": "dol/mix/mix.c",
     "symbols": [
-      "fn_80025D5C",
-      "fn_80025E18",
-      "fn_80025EE0",
-      "fn_80025EE4",
-      "fn_80025EEC",
-      "fn_80025EF4",
-      "fn_80026D70",
-      "fn_80026D90",
-      "fn_80026DB8",
-      "fn_80026DD4",
-      "fn_80026E04",
-      "fn_80026E2C",
-      "fn_80026E54",
-      "fn_80026E84",
-      "fn_80026EAC",
-      "fn_80026EE0",
-      "fn_80026F4C",
-      "fn_80026FB8",
-      "fn_80026FE0"
+      "__MIXSetPan",
+      "MIXInit",
+      "MIXQuit",
+      "MIXSetSoundMode",
+      "MIXGetSoundMode",
+      "MIXInitChannel",
+      "MIXReleaseChannel",
+      "MIXSetInput",
+      "MIXGetInput",
+      "MIXAuxAPostFader",
+      "MIXAuxAPreFader",
+      "MIXSetAuxA",
+      "MIXAuxBPostFader",
+      "MIXAuxBPreFader",
+      "MIXSetAuxB",
+      "MIXSetPan",
+      "MIXSetSPan",
+      "MIXSetFader",
+      "MIXUpdateSettings"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
@@ -4889,7 +4887,7 @@
   },
   {
     "module": "main",
-    "source": "dol/modf.c",
+    "source": "dol/runtime/s_modf.c",
     "symbols": [
       "modf"
     ],
@@ -4904,7 +4902,7 @@
       "PSMTXIdentity",
       "PSMTXScale",
       "PSMTXQuat",
-      "fn_80015C1C",
+      "C_MTXLightFrustum",
       "C_MTXLightPerspective"
     ],
     "status": "matching",
@@ -4935,20 +4933,20 @@
     "module": "main",
     "source": "dol/odemuexi2/DebuggerDriver.c",
     "symbols": [
-      "fn_8008F454",
-      "fn_8008F458",
-      "fn_8008F45C",
-      "fn_8008F6BC",
-      "fn_8008F748",
-      "fn_8008F7E4",
-      "fn_8008F838",
-      "fn_8008F8B0",
-      "fn_8008F8F0",
-      "fn_8008F92C",
-      "fn_8008F9D8",
-      "fn_8008FAB4",
-      "fn_8008FB90",
-      "fn_8008FC3C",
+      "DBClose",
+      "DBOpen",
+      "DBWrite",
+      "DBRead",
+      "DBQueryData",
+      "DBInitInterrupts",
+      "DBInitComm",
+      "DBGHandler",
+      "MWCallback",
+      "DBGReadStatus",
+      "DBGWrite",
+      "DBGRead",
+      "DBGReadMailbox",
+      "DBGEXIImm",
       "lbl_801A6E28",
       "lbl_801A6E2C",
       "lbl_801A6E30",
@@ -5030,10 +5028,10 @@
       "__OSSaveFPUContext",
       "OSSaveFPUContext",
       "OSSetCurrentContext",
-      "fn_8000BE5C",
+      "OSGetCurrentContext",
       "OSSaveContext",
       "OSLoadContext",
-      "fn_8000BFC0",
+      "OSGetStackPointer",
       "OSClearContext",
       "OSInitContext",
       "OSDumpContext",
@@ -5052,9 +5050,9 @@
       "GetFontCode",
       "Decode",
       "OSGetFontEncode",
-      "fn_8000CE30",
-      "fn_8000CEBC",
-      "fn_8000D1F0"
+      "ReadROM",
+      "OSLoadFont",
+      "OSGetFontTexel"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n"
@@ -5084,9 +5082,9 @@
     "module": "main",
     "source": "dol/os/OSLink.c",
     "symbols": [
-      "fn_8000DD60",
-      "fn_8000DD64",
-      "fn_8000DD68",
+      "OSNotifyLink",
+      "OSNotifyUnlink",
+      "OSSetStringTable",
       "Relocate",
       "Link",
       "OSLink",
@@ -5125,7 +5123,7 @@
     "source": "dol/os/OSReboot.c",
     "symbols": [
       "Run",
-      "fn_8000EB04",
+      "Callback_OSReboot",
       "__OSReboot",
       "OSSetSaveRegion",
       "OSGetSavedRegion"
@@ -5157,7 +5155,7 @@
     "symbols": [
       "__OSResetSWInterruptHandler",
       "OSGetResetButtonState",
-      "fn_8000F5F0"
+      "OSGetResetSwitchState"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -5226,7 +5224,7 @@
       "OSSleepThread",
       "OSWakeupThread",
       "OSSetThreadPriority",
-      "fn_80011358",
+      "OSGetThreadPriority",
       "OSClearStack"
     ],
     "status": "matching",
@@ -5257,15 +5255,15 @@
     "module": "main",
     "source": "dol/os/heap.c",
     "symbols": [
-      "fn_80008E34",
-      "fn_80008E5C",
-      "fn_80008E84",
-      "fn_80008EC8",
-      "fn_80008F60",
+      "OSAllocFromHeap",
+      "OSFreeToHeap",
+      "OSSetCurrentHeap",
+      "OSInitAlloc",
+      "OSCreateHeap",
       "fn_80008F88",
       "fn_80008FB0",
-      "fn_80009064",
-      "fn_800090A4",
+      "OSDestroyHeap",
+      "OSCheckHeap",
       "fn_80009468",
       "fn_8000951C",
       "fn_800095A4",
@@ -5296,7 +5294,7 @@
       "PADRecalibrate",
       "PADInit",
       "PADRead",
-      "fn_8001D32C",
+      "PADControlAllMotors",
       "PADControlMotor",
       "PADSetSpec",
       "SPEC0_MakeStatus",
@@ -5307,7 +5305,7 @@
       "SamplingHandler_Pad",
       "PADSetSamplingCallback_Pad",
       "__PADDisableRecalibration",
-      "fn_8001DF00"
+      "AIRegisterDMACallback"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -5317,21 +5315,21 @@
     "module": "main",
     "source": "dol/perf/perf.c",
     "symbols": [
-      "fn_8003D4E0",
-      "fn_8003D588",
-      "fn_8003D690",
-      "fn_8003D698",
-      "fn_8003D918",
-      "fn_8003DB54",
-      "fn_8003DBA0",
-      "fn_8003DC50",
-      "fn_8003DD48",
-      "fn_8003DFF8",
-      "fn_8003E13C",
-      "fn_8003E284",
-      "fn_8003E344",
-      "fn_8003E8CC",
-      "fn_8003E958"
+      "PERFResetAllMemMetrics",
+      "PERFGetAllMemMetrics",
+      "PERFSetDrawSyncCallback",
+      "PERFTokenCallback",
+      "PERFInit",
+      "PERFSetEvent",
+      "PERFStartFrame",
+      "PERFEndFrame",
+      "PERFEventStart",
+      "PERFEventEnd",
+      "PERFStartAutoSample",
+      "PERFEndAutoSample",
+      "PERFTimerCallback",
+      "PERFStartAutoSampling",
+      "PERFStopAutoSampling"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -5342,13 +5340,13 @@
     "module": "main",
     "source": "dol/perf/perfdraw.c",
     "symbols": [
-      "fn_8003E9EC",
-      "fn_8003EAE4",
-      "fn_8003EC44",
-      "fn_8003F834",
-      "fn_8003FF88",
-      "fn_800410A4",
-      "fn_8004115C"
+      "__PERFDrawInit",
+      "PERFPreDraw",
+      "DrawBWBar",
+      "DrawKey",
+      "PERFDumpScreen",
+      "PERFPostDraw",
+      "PERFSetDrawBWBarKey"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -5360,14 +5358,14 @@
     "source": "dol/printf.c",
     "symbols": [
       "sprintf",
-      "fn_8008077C",
+      "vsprintf",
       "vprintf",
       "printf",
-      "fn_80080974",
+      "__StringWrite",
       "__FileWrite",
       "__pformatter",
       "float2str",
-      "fn_800818C8",
+      "round_decimal",
       "double2hex",
       "longlong2str",
       "long2str",
@@ -5466,8 +5464,8 @@
     "module": "main",
     "source": "dol/runtime/GCN_Mem_Alloc.c",
     "symbols": [
-      "fn_80079EF0",
-      "fn_80079FA8"
+      "__sys_free",
+      "__sys_alloc"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -5497,18 +5495,18 @@
     "module": "main",
     "source": "dol/runtime/alloc.c",
     "symbols": [
-      "fn_8007A150",
-      "fn_8007A1C0",
-      "fn_8007A23C",
-      "fn_8007A294",
+      "free",
+      "malloc",
+      "__pool_free",
+      "__pool_alloc",
       "deallocate_from_fixed_pools",
-      "fn_8007A440",
-      "fn_8007A710",
-      "fn_8007A9A4",
-      "fn_8007AA7C",
-      "fn_8007AB58",
-      "fn_8007AC0C",
-      "fn_8007ADF0",
+      "allocate_from_fixed_pools",
+      "deallocate_from_var_pools",
+      "soft_allocate_from_var_pools",
+      "allocate_from_var_pools",
+      "link_new_block",
+      "Block_subBlock",
+      "Block_construct",
       "lbl_801A3380",
       "lbl_801A6DD8"
     ],
@@ -5525,11 +5523,11 @@
     "module": "main",
     "source": "dol/runtime/ansi_files.c",
     "symbols": [
-      "fn_8007B028",
-      "fn_8007B0B4",
+      "__flush_line_buffered_output_files",
+      "__flush_all",
       "__close_all",
-      "fn_8007B1CC",
-      "fn_8007B2A8",
+      "__init_file",
+      "__find_unopened_file",
       "__files",
       "lbl_801A33B8",
       "lbl_801A34B8",
@@ -5548,13 +5546,13 @@
     "module": "main",
     "source": "dol/runtime/ansi_fp.c",
     "symbols": [
-      "fn_8007B338",
+      "__dec2num",
       "__num2dec",
       "__num2dec_internal",
-      "fn_8007C910",
+      "__minus_dec",
       "__equals_dec",
-      "fn_8007CF18",
-      "fn_8007E69C",
+      "__two_exp",
+      "__timesdec",
       "lbl_8015AF98"
     ],
     "status": "matching",
@@ -5574,7 +5572,7 @@
     "symbols": [
       "setvbuf",
       "__flush_buffer",
-      "fn_8007EC80",
+      "__load_buffer",
       "__prep_buffer"
     ],
     "status": "matching",
@@ -5594,8 +5592,8 @@
     "symbols": [
       "__fwrite",
       "fwrite",
-      "fn_8007F13C",
-      "fn_8007F48C"
+      "__fread",
+      "fread"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZP01"],
@@ -5612,7 +5610,7 @@
     "module": "main",
     "source": "dol/runtime/file_io.c",
     "symbols": [
-      "fn_8007F508",
+      "__get_file_modes",
       "fopen",
       "fflush",
       "fclose"
@@ -5721,8 +5719,8 @@
     "symbols": [
       "sscanf",
       "__StringRead",
-      "fn_80082A7C",
-      "fn_80083428"
+      "__sformatter",
+      "parse_format_scanf"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZP01"],
@@ -5766,8 +5764,8 @@
     "module": "main",
     "source": "dol/runtime/strtold.c",
     "symbols": [
-      "fn_80083E84",
-      "fn_80083F10"
+      "atof",
+      "__strtold"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZP01"],
@@ -5967,13 +5965,13 @@
     "module": "main",
     "source": "dol/si/SISteering.c",
     "symbols": [
-      "fn_800133DC",
-      "fn_800133E0",
-      "fn_80013428",
-      "fn_800134DC",
-      "fn_800135CC",
-      "fn_800136E8",
-      "fn_8001375C"
+      "DefaultCallback",
+      "ResetProc",
+      "SIResetSteeringAsync",
+      "__SISteeringHandler",
+      "TypeAndStatusCallback",
+      "__SISteeringTransfer",
+      "__SISteeringEnable"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5n",
@@ -5998,10 +5996,10 @@
     "module": "main",
     "source": "dol/trk/CircleBuffer.c",
     "symbols": [
-      "fn_8008E114",
-      "fn_8008E21C",
-      "fn_8008E324",
-      "fn_8008E374"
+      "CircleBufferReadBytes",
+      "CircleBufferWriteBytes",
+      "CircleBufferInitialize",
+      "CBGetBytesAvailableForRead"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -6012,15 +6010,15 @@
     "module": "main",
     "source": "dol/trk/UDP_Stubs.c",
     "symbols": [
-      "fn_8008D7B0",
-      "fn_8008D7C0",
-      "fn_8008D7CC",
-      "fn_8008D8A8",
-      "fn_8008D92C",
-      "fn_8008DAA8",
-      "fn_8008DB5C",
-      "fn_8008DC10",
-      "fn_8008DCCC",
+      "GetUseSerialIO",
+      "SetUseSerialIO",
+      "__position_file",
+      "__close_file",
+      "__open_file",
+      "__write_file",
+      "__read_file",
+      "__TRK_write_console",
+      "__read_console",
       "udp_cc_post_stop",
       "udp_cc_pre_continue",
       "udp_cc_peek",
@@ -6083,11 +6081,11 @@
     "module": "main",
     "source": "dol/trk/dolphin_trk.c",
     "symbols": [
-      "fn_80005518",
+      "__TRK_reset",
       "InitMetroTRK",
       "InitMetroTRK_BBA",
       "TRKInitializeTarget",
-      "fn_8008D028",
+      "__TRK_copy_vectors",
       "fn_8008D154",
       "EnableMetroTRKInterrupts"
     ],
@@ -6112,10 +6110,10 @@
       "TRK_board_display",
       "UnreserveEXI2Port",
       "ReserveEXI2Port",
-      "fn_8008D398",
-      "fn_8008D3D4",
-      "fn_8008D410",
-      "fn_8008D440",
+      "TRKWriteUARTN",
+      "TRKReadUARTN",
+      "TRKPollUART",
+      "EnableEXI2Interrupts",
       "TRKInitializeIntDrivenUART",
       "InitMetroTRKCommTable",
       "TRKEXICallBack"
@@ -6134,15 +6132,15 @@
     "module": "main",
     "source": "dol/trk/exi2_driver.c",
     "symbols": [
-      "fn_8008E770",
-      "fn_8008E9B4",
-      "fn_8008EB4C",
-      "fn_8008EB8C",
-      "fn_8008EBF8",
-      "fn_8008EC78",
-      "fn_8008ECE0",
-      "fn_8008ED30",
-      "fn_8008ED70"
+      "AmcEXIImm",
+      "AmcEXISync",
+      "AmcEXIClearInterrupts",
+      "AmcEXISetExiCallback",
+      "AmcEXISelect",
+      "AmcEXIDeselect",
+      "AmcDebugIntHandler",
+      "AmcEXIEnableInterrupts",
+      "AmcEXIInit"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5",
@@ -6153,14 +6151,14 @@
     "module": "main",
     "source": "dol/trk/exi2.c",
     "symbols": [
-      "fn_8008EDB0",
-      "fn_8008EDF0",
-      "fn_8008EEAC",
-      "fn_8008EED8",
-      "fn_8008EFE0",
-      "fn_8008F29C",
-      "fn_8008F44C",
-      "fn_8008F450"
+      "EXI2_CallBack",
+      "EXI2_Init",
+      "EXI2_EnableInterrupts",
+      "EXI2_Poll",
+      "EXI2_ReadN",
+      "EXI2_WriteN",
+      "EXI2_Reserve",
+      "EXI2_Unreserve"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5",
@@ -6209,7 +6207,7 @@
     "module": "main",
     "source": "dol/trk/msg.c",
     "symbols": [
-      "fn_80088B00"
+      "TRKMessageSend"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -6231,11 +6229,11 @@
       "TRKAppendBuffer1_ui64",
       "TRKReadBuffer",
       "TRKAppendBuffer",
-      "fn_80089144",
-      "fn_80089174",
-      "fn_800891B4",
+      "TRKSetBufferPosition",
+      "TRKResetBuffer",
+      "TRKReleaseBuffer",
       "TRKGetBuffer",
-      "fn_80089244",
+      "TRKGetFreeBuffer",
       "TRKInitializeMessageBuffers",
       "lbl_801A36E8"
     ],
@@ -6255,23 +6253,23 @@
     "module": "main",
     "source": "dol/trk/msghndlr.c",
     "symbols": [
-      "fn_8008983C",
-      "fn_800898E4",
-      "fn_8008998C",
-      "fn_80089BAC",
-      "fn_80089C5C",
-      "fn_80089EEC",
-      "fn_8008A1CC",
-      "fn_8008A3C0",
-      "fn_8008A5AC",
-      "fn_8008A5B4",
-      "fn_8008A5BC",
-      "fn_8008A614",
-      "fn_8008A66C",
-      "fn_8008A6E4",
-      "fn_8008A748",
-      "fn_8008A754",
-      "fn_8008A764"
+      "TRKDoSetOption",
+      "TRKDoStop",
+      "TRKDoStep",
+      "TRKDoContinue",
+      "TRKDoWriteRegisters",
+      "TRKDoReadRegisters",
+      "TRKDoWriteMemory",
+      "TRKDoReadMemory",
+      "TRKDoSupportMask",
+      "TRKDoVersions",
+      "TRKDoOverride",
+      "TRKDoReset",
+      "TRKDoDisconnect",
+      "TRKDoConnect",
+      "SetTRKConnected",
+      "GetTRKConnected",
+      "OutputData"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -6293,7 +6291,7 @@
     "source": "dol/trk/nubevent.c",
     "symbols": [
       "TRKDestructEvent",
-      "fn_80088764",
+      "TRKConstructEvent",
       "TRKPostEvent",
       "TRKGetNextEvent",
       "TRKInitializeEventQueue",
@@ -6307,11 +6305,11 @@
     "module": "main",
     "source": "dol/trk/serpoll.c",
     "symbols": [
-      "fn_80089380",
+      "TRKTerminateSerialHandler",
       "TRKInitializeSerialHandler",
-      "fn_8008944C",
+      "TRKProcessInput",
       "TRKGetInput",
-      "fn_800894FC",
+      "TRKTestForPacket",
       "lbl_801A5098"
     ],
     "status": "matching",
@@ -6326,17 +6324,17 @@
     "module": "main",
     "source": "dol/trk/support.c",
     "symbols": [
-      "fn_8008A80C",
-      "fn_8008A91C",
-      "fn_8008AA04",
-      "fn_8008AB20",
-      "fn_8008AD00"
+      "HandlePositionFileSupportRequest",
+      "HandleCloseFileSupportRequest",
+      "HandleOpenFileSupportRequest",
+      "TRKRequestSend",
+      "TRKSuppAccessFile"
     ],
     "status": "matching",
     "split_resize_for": {
       "GFZP01": {
         ".text": [
-          "fn_8008AD00"
+          "TRKSuppAccessFile"
         ]
       }
     },
@@ -6353,36 +6351,36 @@
     "module": "main",
     "source": "dol/trk/targimpl.c",
     "symbols": [
-      "fn_8008B0E0",
-      "fn_8008B0E8",
-      "fn_8008B0F0",
+      "__TRK_get_MSR",
+      "__TRK_set_MSR",
+      "TRK_ppc_memcpy",
       "TRKInterruptHandler",
       "TRKExceptionHandler",
       "TRKSwapAndGo",
       "TRKInterruptHandlerEnableInterrupts",
       "TRKTargetSetInputPendingPtr",
-      "fn_8008B484",
+      "TRKTargetStop",
       "TRKTargetSetStopped",
       "TRKTargetStopped",
       "TRKTargetSupportRequest",
-      "fn_8008B6BC",
-      "fn_8008B6CC",
-      "fn_8008B784",
-      "fn_8008B830",
-      "fn_8008B8B4",
+      "TRKTargetGetPC",
+      "TRKTargetStepOutOfRange",
+      "TRKTargetSingleStep",
+      "TRKTargetAddExceptionInfo",
+      "TRKTargetAddStopInfo",
       "TRKTargetInterrupt",
       "TRKPostInterruptEvent",
-      "fn_8008BB7C",
-      "fn_8008BFB4",
-      "fn_8008C124",
+      "TRKTargetAccessExtended2",
+      "TRKTargetAccessExtended1",
+      "TRKTargetAccessFP",
       "TRKTargetAccessDefault",
-      "fn_8008C6E4",
-      "fn_8008C730",
-      "fn_8008C87C",
-      "fn_8008CB20",
-      "fn_8008CB28",
-      "fn_8008CB30",
-      "fn_8008CB38"
+      "TRKTargetReadInstruction",
+      "TRKTargetAccessMemory",
+      "TRKValidMemory32",
+      "TRKAccessFile",
+      "TRKOpenFile",
+      "TRKCloseFile",
+      "TRKPositionFile"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -6404,7 +6402,7 @@
     "source": "dol/trk/usr_put.c",
     "symbols": [
       "usr_put_initialize",
-      "fn_8008963C"
+      "usr_puts_serial"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -7962,7 +7960,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/camera_b/fn_1_8B10.c",
+    "source": "rel/main_rel/camera_b.c",
     "symbols": [
       "fn_1_8B10",
       "fn_1_8D08",
@@ -7993,7 +7991,6 @@
       "-fp_contract",
       "off"
     ],
-    "tu": "rel/main_rel/camera_b.c",
     "pool": {
       "...rodata.0": "lbl_1_rodata_200",
       "mathutil_mtxA_rotate_x__fzgx_offset_C": "mathutil_mtxA_rotate_x+0xC",
@@ -12275,7 +12272,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/live_camera/fn_1_103B0.c",
+    "source": "rel/main_rel/live_camera.c",
     "symbols": [
       "fn_1_DA34",
       "fn_1_DA6C",
@@ -12336,8 +12333,7 @@
       }
     },
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/live_camera.c"
+    "extra_cflags": []
   },
   {
     "module": "main_rel",
@@ -14286,7 +14282,7 @@
   },
   {
     "module": "main_rel",
-    "source": "rel/main_rel/sound/fn_1_9FE74.c",
+    "source": "rel/main_rel/sound.c",
     "symbols": [
       "fn_1_9FE74",
       "fn_1_9FEE8",
@@ -14453,7 +14449,6 @@
     },
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
-    "tu": "rel/main_rel/sound.c",
     "pool": {
       "@1524": "lbl_1_rodata_42F0",
       "@1987": "lbl_1_rodata_4470",
@@ -17820,7 +17815,7 @@
     "module": "main",
     "source": "dol/adx/adx_tlk2.c",
     "symbols": [
-      "fn_8004D18C"
+      "ADXT_StartFname"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],

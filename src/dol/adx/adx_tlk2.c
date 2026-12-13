@@ -72,13 +72,13 @@ typedef struct ADXTHandle {
     s32 pending_file_sectors;
 } ADXTHandle;
 
-extern void fn_800474E4(const char *message);
+extern void ADXERR_CallErrFunc1(const char *message);
 extern void strcpy(void *, void *);
 void ADXT_Stop(ADXTHandle *handle);
 
-void fn_8004D18C(ADXTHandle *arg0, char *arg1) {
+void ADXT_StartFname(ADXTHandle *arg0, char *arg1) {
     if (arg0 == 0 || arg1 == 0) {
-        fn_800474E4("E02080807 ADXT_StartFname: parameter error");
+        ADXERR_CallErrFunc1("E02080807 ADXT_StartFname: parameter error");
     } else {
         ADXT_Stop(arg0);
         strcpy(arg0->work_end, arg1);

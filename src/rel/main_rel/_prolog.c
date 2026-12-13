@@ -98,9 +98,9 @@ extern void fn_80074CF4(f32, f32, f32);
 extern void fn_1_4502C(void);
 extern void fn_1_9E1B8(void);
 extern void fn_1_40F78(void);
-extern void *fn_8002A7AC(s32);
+extern void *CARDGetDiskID(s32);
 extern void fn_80008BA8(void *, void *, u32);
-extern s32 fn_8002A7C4(s32, CardSlot);
+extern s32 CARDSetDiskID(s32, CardSlot);
 extern void fn_8006FEFC(void);
 extern u32 fn_1_A8DC4(void);
 extern void fn_8006FFC4(s32);
@@ -148,7 +148,7 @@ extern void fn_80007C60(s32);
 extern void fn_1_D3474(void);
 extern void fn_1_4928(void);
 extern void fn_1_9E1D0(void);
-extern void fn_80039954(u32 *, u32 *);
+extern void GXReadGPMetric(u32 *, u32 *);
 extern u32 fn_8006FFBC(void);
 extern s32 fn_1_3F164(void);
 extern void fn_1_14FCE4(void *data, s32 value);
@@ -366,14 +366,14 @@ void _prolog(void) {
         CARDInit();
     }
     if (lbl_1_bss_7180C != 0) {
-        fn_80008BA8(&s_card_slot0, fn_8002A7AC(0), 0x20);
+        fn_80008BA8(&s_card_slot0, CARDGetDiskID(0), 0x20);
         s_card_slot0.unk_4 = 0x38;
         s_card_slot0.unk_5 = 0x50;
-        fn_8002A7C4(0, s_card_slot0);
-        fn_80008BA8(&s_card_slot1, fn_8002A7AC(1), 0x20);
+        CARDSetDiskID(0, s_card_slot0);
+        fn_80008BA8(&s_card_slot1, CARDGetDiskID(1), 0x20);
         s_card_slot1.unk_4 = 0x38;
         s_card_slot1.unk_5 = 0x50;
-        fn_8002A7C4(1, s_card_slot1);
+        CARDSetDiskID(1, s_card_slot1);
     }
     fn_8006FEFC();
     s_prev_tick = fn_1_A8DC4();
@@ -463,7 +463,7 @@ void _prolog(void) {
         fn_1_9E1D0();
         start = OSGetTick();
         fn_8006FEFC();
-        fn_80039954(&s_bss_78, &s_bss_7C);
+        GXReadGPMetric(&s_bss_78, &s_bss_7C);
         lbl_1_bss_4 = ((OSGetTick() - start) * 8) / (OS_TIMER_CLOCK / 125000);
         s_bss_8 = 0xC0000 - fn_8006FFBC();
         now = fn_1_A8DC4();

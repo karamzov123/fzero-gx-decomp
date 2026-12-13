@@ -795,10 +795,10 @@ extern u32 fn_80007F70(GXColor *, GXColor *, u8, f32);
 extern GXColor fn_800081C8(GXColor, GXColor, f32);
 extern void fn_80008BA8(void *, void *, u32);
 extern void fn_80008BEC(void *, int, u32);
-extern void fn_8003462C(u32, u32, u32);
-extern void fn_800371F8(s32, GXColor);
-extern void fn_8004BF0C(u32, s32);
-extern u32 fn_8004CD70(u32, u32, u32);
+extern void GXBegin(u32, u32, u32);
+extern void GXSetTevColor(s32, GXColor);
+extern void ADXT_SetOutVol(u32, s32);
+extern u32 ADXT_Create(u32, u32, u32);
 extern void fn_8006CD20(f32, f32);
 extern void fn_8006CD2C(f32 *, f32 *);
 extern void fn_8006CD50(void);
@@ -1381,10 +1381,10 @@ void _prolog(void) {
     fn_1_159440(2, 0);
     if (lbl_1_bss_6EAD0.unk_0 != 0) {
         if (*(u32 *)lbl_1_bss_6EAD0.unk_0 == 0) {
-            *(u32 *)lbl_1_bss_6EAD0.unk_0 = fn_8004CD70(2, lbl_1_bss_6EAD0.unk_0 + 0x10, 0x25124);
+            *(u32 *)lbl_1_bss_6EAD0.unk_0 = ADXT_Create(2, lbl_1_bss_6EAD0.unk_0 + 0x10, 0x25124);
         }
         if (*(u32 *)(lbl_1_bss_6EAD0.unk_0 + 4) == 0) {
-            *(u32 *)(lbl_1_bss_6EAD0.unk_0 + 4) = fn_8004CD70(2, lbl_1_bss_6EAD0.unk_0 + 0x4A258, 0x25124);
+            *(u32 *)(lbl_1_bss_6EAD0.unk_0 + 4) = ADXT_Create(2, lbl_1_bss_6EAD0.unk_0 + 0x4A258, 0x25124);
         }
         fn_1_A176C(*(u32 *)lbl_1_bss_6EAD0.unk_0, 0x37);
     }
@@ -1456,8 +1456,8 @@ void _epilog(void) {
     fn_1_435C(((struct OptHandle *)&lbl_4_bss_8)->unk_0);
     fn_1_41A8();
     if (((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0 != 0) {
-        fn_8004BF0C(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_0, -999);
-        fn_8004BF0C(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_4, -999);
+        ADXT_SetOutVol(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_0, -999);
+        ADXT_SetOutVol(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_4, -999);
         ADXT_Stop(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_0);
         ADXT_Stop(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_4);
     }
@@ -1735,7 +1735,7 @@ void fn_4_EF8(s32 port) {
    the member whose width the command needs. Declared as an MWCC absolute object: every store is
    emitted in order, addressed by literal (`lis rX, 0xCC01; stb rY, -0x8000(rX)`) with no
    relocation, and the named object cannot alias the `gx` context, which keeps retail's schedule.
-   Proven by GXSetViewportJitter (fn_80038DE8) and GXSetFog (fn_800377F8). */
+   Proven by GXSetViewportJitter (GXSetViewportJitter) and GXSetFog (GXSetFog). */
 
 /* FILE-SCOPE */ volatile PPCWGPipe GXWGFifo : GX_FIFO_BASE;
 
@@ -1860,8 +1860,8 @@ void fn_4_1444(u16 depth, s32 left, GXColor border, GXColor fill, const char *te
     frameW = 140.0f;
     frameH = 110.0f;
 
-    fn_800371F8(1, fill);
-    fn_8003462C(0x80, 7, 4);
+    GXSetTevColor(1, fill);
+    GXBegin(0x80, 7, 4);
     x0 = x - halfW;
     /* height becomes the top edge, halfW the right edge */
     height = (y - frameH) - height;
@@ -1873,40 +1873,40 @@ void fn_4_1444(u16 depth, s32 left, GXColor border, GXColor fill, const char *te
     POS3(x0, y - frameH, zz);
     fn_800746A8(10, 0);
 
-    fn_800371F8(1, border);
-    fn_8003462C(0xA8, 7, 2);
+    GXSetTevColor(1, border);
+    GXBegin(0xA8, 7, 2);
     POS3(x0, height, zz);
     POS3(x1, height, zz);
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     POS3(x1, height, zz);
     POS3(x1, y - frameH, zz);
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     POS3(x1, y - frameH, zz);
     POS3(x0, y - frameH, zz);
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     POS3(x0, y - frameH, zz);
     POS3(x0, height, zz);
     fn_1_496FC(x, 5.0f + height);
     fn_1_4A0D8(text);
 
-    fn_800371F8(1, fill);
-    fn_8003462C(0x80, 7, 4);
+    GXSetTevColor(1, fill);
+    GXBegin(0x80, 7, 4);
     POS3(x - frameW, y - frameH, z - 0.001f);
     POS3(x + frameW, y - frameH, z - 0.001f);
     POS3(x + frameW, y + frameH, z - 0.001f);
     POS3(x - frameW, y + frameH, z - 0.001f);
 
-    fn_800371F8(1, border);
-    fn_8003462C(0xA8, 7, 2);
+    GXSetTevColor(1, border);
+    GXBegin(0xA8, 7, 2);
     POS3(x - frameW, y - frameH, z);
     POS3(x + frameW, y - frameH, z);
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     POS3(x + frameW, y - frameH, z);
     POS3(x + frameW, y + frameH, z);
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     POS3(x + frameW, y + frameH, z);
     POS3(x - frameW, y + frameH, z);
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     POS3(x - frameW, y + frameH, z);
     POS3(x - frameW, y - frameH, z);
 }
@@ -1927,7 +1927,7 @@ static void option_print_stick(s32 left, s32 vx, s32 vy) {
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
 static inline void set_color(GXColor c) {
-    fn_800371F8(1, c);
+    GXSetTevColor(1, c);
 }
 
 static inline void draw_fan(GXColor c, f32 *xs, f32 *ys, f32 z) {
@@ -1935,7 +1935,7 @@ static inline void draw_fan(GXColor c, f32 *xs, f32 *ys, f32 z) {
     f32 cx;
     f32 cy;
     set_color(c);
-    fn_8003462C(0xA0, 7, 10);
+    GXBegin(0xA0, 7, 10);
     cx = 160.0f;
     cy = 210.0f;
     GXWGFifo.f32 = cx;
@@ -2016,7 +2016,7 @@ void fn_4_18B8(void) {
         y1 *= 0.8f;
         set_color(c0);
         fn_800746A8(6, 0);
-        fn_8003462C(0xA8, 7, 2);
+        GXBegin(0xA8, 7, 2);
         GXWGFifo.f32 = 160.0f + 1.4f * x0;
         GXWGFifo.f32 = 210.0f - 1.1f * y0;
         GXWGFifo.f32 = -0.04f;
@@ -2084,8 +2084,8 @@ x -= 50.0f + halfW;
 } else {
 x += 50.0f + halfW;
 }
-fn_800371F8(1, fill);
-fn_8003462C(0x80, 7, 4);
+GXSetTevColor(1, fill);
+GXBegin(0x80, 7, 4);
 left = x - halfW;
 edge_r = x + halfW;
 top = 320.0f - halfH;
@@ -2103,29 +2103,29 @@ GXWGFifo.f32 = top;
 GXWGFifo.f32 = edge_r;
 GXWGFifo.f32 = z;
 fn_800746A8(10, 0);
-fn_800371F8(1, outline);
-fn_8003462C(0xA8, 7, 2);
+GXSetTevColor(1, outline);
+GXBegin(0xA8, 7, 2);
 GXWGFifo.f32 = top;
 GXWGFifo.f32 = left;
 GXWGFifo.f32 = z;
 GXWGFifo.f32 = edge_b;
 GXWGFifo.f32 = left;
 GXWGFifo.f32 = z;
-fn_8003462C(0xA8, 7, 2);
+GXBegin(0xA8, 7, 2);
 GXWGFifo.f32 = edge_b;
 GXWGFifo.f32 = left;
 GXWGFifo.f32 = z;
 GXWGFifo.f32 = edge_b;
 GXWGFifo.f32 = edge_r;
 GXWGFifo.f32 = z;
-fn_8003462C(0xA8, 7, 2);
+GXBegin(0xA8, 7, 2);
 GXWGFifo.f32 = edge_b;
 GXWGFifo.f32 = edge_r;
 GXWGFifo.f32 = z;
 GXWGFifo.f32 = top;
 GXWGFifo.f32 = edge_r;
 GXWGFifo.f32 = z;
-fn_8003462C(0xA8, 7, 2);
+GXBegin(0xA8, 7, 2);
 GXWGFifo.f32 = top;
 GXWGFifo.f32 = edge_r;
 GXWGFifo.f32 = z;
@@ -2169,8 +2169,8 @@ void fn_4_2700(u16 depth, GXColor outline, GXColor fill, f32 width, f32 height) 
 
     width = width * scale;
     height = height * scale;
-    fn_800371F8(1, fill);
-    fn_8003462C(0x80, 7, 4);
+    GXSetTevColor(1, fill);
+    GXBegin(0x80, 7, 4);
     top = 280.0f;
     bottom = 320.0f;
     left = bottom - width;
@@ -2190,30 +2190,30 @@ void fn_4_2700(u16 depth, GXColor outline, GXColor fill, f32 width, f32 height) 
     GXWGFifo.f32 = bottom;
     GXWGFifo.f32 = zFill;
 
-    fn_800371F8(1, outline);
+    GXSetTevColor(1, outline);
     fn_800746A8(10, 0);
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     GXWGFifo.f32 = left;
     GXWGFifo.f32 = top;
     GXWGFifo.f32 = z;
     GXWGFifo.f32 = right;
     GXWGFifo.f32 = top;
     GXWGFifo.f32 = z;
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     GXWGFifo.f32 = right;
     GXWGFifo.f32 = top;
     GXWGFifo.f32 = z;
     GXWGFifo.f32 = right;
     GXWGFifo.f32 = bottom;
     GXWGFifo.f32 = z;
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     GXWGFifo.f32 = right;
     GXWGFifo.f32 = bottom;
     GXWGFifo.f32 = z;
     GXWGFifo.f32 = left;
     GXWGFifo.f32 = bottom;
     GXWGFifo.f32 = z;
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     GXWGFifo.f32 = left;
     GXWGFifo.f32 = bottom;
     GXWGFifo.f32 = z;
@@ -2254,8 +2254,8 @@ static inline void bar_marker(f32 pos, s32 below, GXColor fill, GXColor line) {
         y -= 32.0f;
         d = 10.0f;
     }
-    fn_800371F8(1, fill);
-    fn_8003462C(0x90, 7, 3);
+    GXSetTevColor(1, fill);
+    GXBegin(0x90, 7, 3);
     GXWGFifo.f32 = x - d;
     GXWGFifo.f32 = y - d;
     GXWGFifo.f32 = -0.031f;
@@ -2266,23 +2266,23 @@ static inline void bar_marker(f32 pos, s32 below, GXColor fill, GXColor line) {
     GXWGFifo.f32 = y + d;
     GXWGFifo.f32 = -0.031f;
 
-    fn_800371F8(1, line);
+    GXSetTevColor(1, line);
     fn_800746A8(10, 0);
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     GXWGFifo.f32 = x - d;
     GXWGFifo.f32 = y - d;
     GXWGFifo.f32 = -0.03f;
     GXWGFifo.f32 = x + d;
     GXWGFifo.f32 = y - d;
     GXWGFifo.f32 = -0.03f;
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     GXWGFifo.f32 = x + d;
     GXWGFifo.f32 = y - d;
     GXWGFifo.f32 = -0.03f;
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y + d;
     GXWGFifo.f32 = -0.03f;
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y + d;
     GXWGFifo.f32 = -0.03f;
@@ -2296,8 +2296,8 @@ static inline void bar_marker2(f32 pos, s32 below, GXColor fill, GXColor line) {
     f32 x;
     f32 d;
     option_marker_pos(pos, below, &x, &y, &d);
-    fn_800371F8(1, fill);
-    fn_8003462C(0x90, 7, 3);
+    GXSetTevColor(1, fill);
+    GXBegin(0x90, 7, 3);
     GXWGFifo.f32 = x - d;
     GXWGFifo.f32 = y - d;
     GXWGFifo.f32 = -0.031f;
@@ -2308,23 +2308,23 @@ static inline void bar_marker2(f32 pos, s32 below, GXColor fill, GXColor line) {
     GXWGFifo.f32 = y + d;
     GXWGFifo.f32 = -0.031f;
 
-    fn_800371F8(1, line);
+    GXSetTevColor(1, line);
     fn_800746A8(10, 0);
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     GXWGFifo.f32 = x - d;
     GXWGFifo.f32 = y - d;
     GXWGFifo.f32 = -0.03f;
     GXWGFifo.f32 = x + d;
     GXWGFifo.f32 = y - d;
     GXWGFifo.f32 = -0.03f;
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     GXWGFifo.f32 = x + d;
     GXWGFifo.f32 = y - d;
     GXWGFifo.f32 = -0.03f;
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y + d;
     GXWGFifo.f32 = -0.03f;
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y + d;
     GXWGFifo.f32 = -0.03f;
@@ -2334,8 +2334,8 @@ static inline void bar_marker2(f32 pos, s32 below, GXColor fill, GXColor line) {
 }
 
 static inline void bar_panel(f32 x0, f32 y0, f32 x1, f32 y1, GXColor fill, GXColor line) {
-    fn_800371F8(1, fill);
-    fn_8003462C(0x80, 7, 4);
+    GXSetTevColor(1, fill);
+    GXBegin(0x80, 7, 4);
     GXWGFifo.f32 = x0;
     GXWGFifo.f32 = y0;
     GXWGFifo.f32 = -0.06f;
@@ -2349,30 +2349,30 @@ static inline void bar_panel(f32 x0, f32 y0, f32 x1, f32 y1, GXColor fill, GXCol
     GXWGFifo.f32 = y1;
     GXWGFifo.f32 = -0.06f;
 
-    fn_800371F8(1, line);
+    GXSetTevColor(1, line);
     fn_800746A8(10, 0);
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     GXWGFifo.f32 = x0;
     GXWGFifo.f32 = y0;
     GXWGFifo.f32 = -0.01f;
     GXWGFifo.f32 = x1;
     GXWGFifo.f32 = y0;
     GXWGFifo.f32 = -0.01f;
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     GXWGFifo.f32 = x1;
     GXWGFifo.f32 = y0;
     GXWGFifo.f32 = -0.01f;
     GXWGFifo.f32 = x1;
     GXWGFifo.f32 = y1;
     GXWGFifo.f32 = -0.01f;
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     GXWGFifo.f32 = x1;
     GXWGFifo.f32 = y1;
     GXWGFifo.f32 = -0.01f;
     GXWGFifo.f32 = x0;
     GXWGFifo.f32 = y1;
     GXWGFifo.f32 = -0.01f;
-    fn_8003462C(0xA8, 7, 2);
+    GXBegin(0xA8, 7, 2);
     GXWGFifo.f32 = x0;
     GXWGFifo.f32 = y1;
     GXWGFifo.f32 = -0.01f;

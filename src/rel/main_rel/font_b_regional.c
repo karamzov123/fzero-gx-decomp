@@ -25,7 +25,7 @@ extern u8 *lbl_801A66CC;
 extern s32 fn_1_4EC74(FontParams *);
 extern u16 fn_1_48690(u32 unused);
 extern u16 fn_1_486C4(u32 value);
-extern void fn_80038F10(f32* out);
+extern void GXGetViewportv(f32* out);
 extern u16 fn_1_A5D88(void);
 extern u16 fn_1_A5DB0(void);
 extern const f32 lbl_1_rodata_2770;
@@ -248,7 +248,7 @@ f32 fn_1_519FC(f32 value) {
     f32 width;
     f32 height;
 
-    fn_80038F10( (f32*)(&viewport));
+    GXGetViewportv( (f32*)(&viewport));
 
     width = viewport.width;
     height = viewport.height;
@@ -276,7 +276,7 @@ f32 fn_1_51AC0(f32 value) {
     f32 result;
     FnData data;
 
-    fn_80038F10( (f32*)(&data));
+    GXGetViewportv( (f32*)(&data));
     value0 = data.value0;
     value1 = data.value1;
     denom = ((u32)fn_1_A5DB0() & 0xffff);
@@ -299,7 +299,7 @@ f32 fn_1_51B84(f32 value) {
     f32 factor;
     f32 input;
     input = value;
-    fn_80038F10( (f32*)(&tmp));
+    GXGetViewportv( (f32*)(&tmp));
     factor = tmp.value;
     return input * factor / fn_1_A5D88();
 }
@@ -316,7 +316,7 @@ f32 fn_1_51BFC(f32 value) {
     Fn51BFCData data;
     f32 factor;
 
-    fn_80038F10( (f32*)(&data));
+    GXGetViewportv( (f32*)(&data));
     factor = data.value;
     return value * factor / ((u32)fn_1_A5DB0() & 0xffff);
 }
@@ -367,7 +367,7 @@ void fn_1_51C74(fn_1_51C74_FontData *obj) {
     fzgx_live___ = obj->x;
     fzgx_live = fzgx_live___;
     x = fzgx_live;
-    fn_80038F10( (f32*)(Vec4 *)(&t0.value));
+    GXGetViewportv( (f32*)(Vec4 *)(&t0.value));
     fzgx_live__ = t0.value.x;
     fzgx_live_ = fzgx_live__;
     a0 = fzgx_live_;
@@ -378,20 +378,20 @@ void fn_1_51C74(fn_1_51C74_FontData *obj) {
         + lbl_1_rodata_2770 * a0 / ((u32)fn_1_A5D88() & 0xffff);
 
     y = obj->y;
-    fn_80038F10( (f32*)(Vec4 *)(&t1.value));
+    GXGetViewportv( (f32*)(Vec4 *)(&t1.value));
     a1 = t1.value.y;
     b1 = t1.value.w;
     obj->y = ((y) * b1) / ((u32)fn_1_A5DB0() & 0xffff)
         + lbl_1_rodata_276C * a1 / ((u32)fn_1_A5DB0() & 0xffff);
 
     z = obj->z;
-    fn_80038F10( (f32*)(Vec4 *)(&t2.value));
+    GXGetViewportv( (f32*)(Vec4 *)(&t2.value));
     a2 = t2.value.z;
     obj->z = z * a2 / ((u32)fn_1_A5D88() & 0xffff);
 }
 
     w = obj->w;
-    fn_80038F10( (f32*)(Vec4 *)(&t3.value));
+    GXGetViewportv( (f32*)(Vec4 *)(&t3.value));
     b2 = t3.value.w;
     obj->w = w * b2 / ((u32)fn_1_A5DB0() & 0xffff);
 }
@@ -500,7 +500,7 @@ static inline f32 fn_1_51E60_x(f32 x) {
     f32 left;
     f32 width;
 
-    fn_80038F10(viewport);
+    GXGetViewportv(viewport);
     left = viewport[0];
     width = viewport[2];
     return x * width / fn_1_A5D88() + 640.0f * left / fn_1_A5D88();
@@ -511,7 +511,7 @@ static inline f32 fn_1_51E60_y(f32 y) {
     f32 top;
     f32 height;
 
-    fn_80038F10(viewport);
+    GXGetViewportv(viewport);
     top = viewport[1];
     height = viewport[3];
     return y * height / fn_1_A5DB0() + 480.0f * top / fn_1_A5DB0();
@@ -521,7 +521,7 @@ static inline f32 fn_1_51E60_w(f32 w) {
     f32 viewport[6];
     f32 width;
 
-    fn_80038F10(viewport);
+    GXGetViewportv(viewport);
     width = viewport[2];
     return w * width / fn_1_A5D88();
 }
@@ -530,7 +530,7 @@ static inline f32 fn_1_51E60_h(f32 h) {
     f32 viewport[6];
     f32 height;
 
-    fn_80038F10(viewport);
+    GXGetViewportv(viewport);
     height = viewport[3];
     return h * height / fn_1_A5DB0();
 }
@@ -641,7 +641,7 @@ struct Color {
     u8 r, g, b, a;
 };
 
-extern void fn_800371F8(s32 id, struct Color color);
+extern void GXSetTevColor(s32 id, struct Color color);
 
 /* the packet is only read: a const parameter lets MWCC load its fields before the LR save, as retail does */
 void fn_1_52270(const FontDrawPacket *packet) {
@@ -656,8 +656,8 @@ void fn_1_52270(const FontDrawPacket *packet) {
     add.g = packet->color_add.g;
     add.b = packet->color_add.b;
     add.a = 0;
-    fn_800371F8(1, color);
-    fn_800371F8(2, add);
+    GXSetTevColor(1, color);
+    GXSetTevColor(2, add);
     fn_80072C24(0, 4, 2, 8, 15);
     fn_80072CC4(0, 7, 7, 7, 1);
 }

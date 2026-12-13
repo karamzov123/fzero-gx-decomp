@@ -57,15 +57,15 @@ void fn_8000951C(int heap);
 void fn_800095A4(void);
 int fn_80008FB0(void *start, void *end);
 
-void *fn_80008E34(int heap, u32 size) {
+void *OSAllocFromHeap(int heap, u32 size) {
     return fn_80009830(heap, size, "", 0);
 }
 
-void fn_80008E5C(int heap, void *ptr) {
+void OSFreeToHeap(int heap, void *ptr) {
     fn_80009AA8(heap, ptr, "", 0);
 }
 
-int fn_80008E84(int heap) {
+int OSSetCurrentHeap(int heap) {
     int prev;
 
     fn_8000951C(heap);
@@ -75,7 +75,7 @@ int fn_80008E84(int heap) {
     return prev;
 }
 
-void *fn_80008EC8(void *arenaStart, void *arenaEnd, int maxHeaps) {
+void *OSInitAlloc(void *arenaStart, void *arenaEnd, int maxHeaps) {
     u32 arraySize;
     int i;
     HeapDesc *hd;
@@ -99,7 +99,7 @@ void *fn_80008EC8(void *arenaStart, void *arenaEnd, int maxHeaps) {
     return start;
 }
 
-int fn_80008F60(void *start, void *end) {
+int OSCreateHeap(void *start, void *end) {
     lbl_801A6734 = 0;
     return fn_80008FB0(start, end);
 }
@@ -138,7 +138,7 @@ int fn_80008FB0(void *start, void *end) {
     return -1;
 }
 
-void fn_80009064(int heap) {
+void OSDestroyHeap(int heap) {
     fn_8000951C(heap);
     HeapArray[heap].size = -1;
     fn_800095A4();
@@ -151,7 +151,7 @@ void fn_80009064(int heap) {
         return -1;                                                      \
     }
 
-long fn_800090A4(int heap) {
+long OSCheckHeap(int heap) {
     HeapDesc *hd;
     Cell *cell;
     long atotal = 0;

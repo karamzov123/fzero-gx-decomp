@@ -4603,19 +4603,19 @@ extern void fn_80008204(void *);
 extern u32 fn_800084E8(Sig_fn_80036070_Fn80036070Data *, void *);
 extern void fn_80008BA8(void *dst, const void *src, int size);
 extern void fn_80008BEC(void *, int, u32);
-extern u32 fn_80008E84(u32);
+extern u32 OSSetCurrentHeap(u32);
 extern void fn_80009CAC(void *, u32);
 extern u32 fn_80009FB4(void *);
-extern void fn_8003462C(u32, u32, u32);
-extern void fn_8003526C(u32, u8);
-extern void fn_80035420(GXLightObj *lt, f32 cutoff, s32 fn);
-extern void fn_80035680(GXLightObj *lt, f32 x, f32 y, f32 z);
-extern void fn_80035690(GXLightObj *lt, f32 x, f32 y, f32 z);
-extern void fn_800356AC(GXLightObj *lt, GXColor *c);
-extern void fn_80036070(Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
-extern u32 fn_80038EEC();
-extern void fn_80038F10(f32* out);
-extern void fn_8004D18C(ADXTHandle *, u32);
+extern void GXBegin(u32, u32, u32);
+extern void GXCopyTex(u32, u8);
+extern void GXInitLightSpot(GXLightObj *lt, f32 cutoff, s32 fn);
+extern void GXInitLightPos(GXLightObj *lt, f32 x, f32 y, f32 z);
+extern void GXInitLightDir(GXLightObj *lt, f32 x, f32 y, f32 z);
+extern void GXInitLightColor(GXLightObj *lt, GXColor *c);
+extern void GXGetTexObjAll(Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
+extern u32 GXSetViewport();
+extern void GXGetViewportv(f32* out);
+extern void ADXT_StartFname(ADXTHandle *, u32);
 extern void fn_8006E250(void *, void *);
 extern s16 fn_8006F394(void);
 extern s32 fn_8006FDEC(void);
@@ -9016,7 +9016,7 @@ void fn_1_96C40(void *arg0) {
                 }
                 z0 = (cz + j) - 0.5f;
                 z1 = 0.5f + (cz + j);
-                fn_8003462C(0x80, 7, 4);
+                GXBegin(0x80, 7, 4);
                 GXPosition3f32(x0, 0.0f, z0);
                 GXTexCoord2f32(0.0f, 0.0f);
                 GXPosition3f32(x1, 0.0f, z0);
@@ -9211,7 +9211,7 @@ void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {
         } else {
             sprintf(path, "snd/ahx/%s.ahx", arg0->name);
         }
-        fn_8004D18C((ADXTHandle *)lbl_1_bss_6EAD0.unk_0->unk_4, (u32)path);
+        ADXT_StartFname((ADXTHandle *)lbl_1_bss_6EAD0.unk_0->unk_4, (u32)path);
         arg0->start = 0;
         arg0->kind = arg0->prevKind = arg0->track[arg0->index].kind;
         arg0->count = 0;

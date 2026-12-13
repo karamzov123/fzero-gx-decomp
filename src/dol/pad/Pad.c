@@ -63,7 +63,7 @@ BOOL PADReset(u32 mask);
 BOOL PADRecalibrate(u32 mask);
 BOOL PADInit(void);
 u32 PADRead(PADStatus *status);
-void fn_8001D32C(u32 *commands);
+void PADControlAllMotors(u32 *commands);
 void PADControlMotor(u32 channel, u32 command);
 void PADSetSpec(u32 spec);
 void SPEC0_MakeStatus(s32 chan, PADStatus *status, u32 data[2]);
@@ -84,7 +84,7 @@ static OSResetFunctionInfo ResetFunctionInfo = {OnReset_Pad, 127};
 void SamplingHandler_Pad(__OSInterrupt interrupt, OSContext *context);
 PADSamplingCallback PADSetSamplingCallback_Pad(PADSamplingCallback callback);
 BOOL __PADDisableRecalibration(BOOL disable);
-BOOL fn_8001DF00(BOOL disable);
+BOOL AIRegisterDMACallback(BOOL disable);
 
 static inline void PADEnable(s32 chan) {
     u32 cmd;
@@ -401,7 +401,7 @@ u32 PADRead(PADStatus *status) {
     return motor;
 }
 
-void fn_8001D32C(u32 *commands) {
+void PADControlAllMotors(u32 *commands) {
     u32 state;
     s32 channel;
     s32 transferred;
@@ -670,7 +670,7 @@ BOOL __PADDisableRecalibration(BOOL disable) {
     return prev;
 }
 
-BOOL fn_8001DF00(BOOL disable) {
+BOOL AIRegisterDMACallback(BOOL disable) {
     BOOL enabled;
     BOOL prev;
     prev = lbl_801A69A4;

@@ -12,7 +12,7 @@
       "__DSPHandler": "__DSPHandler",
       "__DSPVersion": "lbl_801A6500",
       "__DSP_curr_task": "lbl_801A6BBC",
-      "__DSP_debug_printf": "fn_80028F50",
+      "__DSP_debug_printf": "__DSP_debug_printf",
       "__DSP_first_task": "lbl_801A6BB8",
       "__DSP_init_flag": "lbl_801A6BA0",
       "__DSP_last_task": "lbl_801A6BB4",

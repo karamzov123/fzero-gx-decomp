@@ -321,7 +321,6 @@ extern f32 lbl_1_rodata_2E0[32];
 extern f32 lbl_8006D6FC(f32 *value, void *target);
 extern s32 fn_1_6514(s32 value);
 
-/* fzgx:begin fn_1_8B10 */
 
 
 typedef struct CameraData {
@@ -397,9 +396,7 @@ void fn_1_8B10(fn_1_8B10_CameraObject *camera, CameraOutput *output) {
         }
     }
 }
-/* fzgx:end fn_1_8B10 */
 
-/* fzgx:begin fn_1_8D08 */
 #include "mathutil_lc.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_mtxA_point_z.h"
@@ -645,9 +642,7 @@ void fn_1_8D08(fn_1_8D08_Camera *cam, f32 arg1) {
     fn_1_8A0C(((s32)fn_1_5910()));
 }
 #pragma opt_lifetimes reset
-/* fzgx:end fn_1_8D08 */
 
-/* fzgx:begin fn_1_90E0 */
 typedef struct {
     u32 x;
     u32 y;
@@ -1370,9 +1365,7 @@ u8 lbl_1_data_3A2C[0x1A4] = {
     0x3EU, 0xCFU, 0xDFU, 0x3BU, 0x3FU, 0xBEU, 0x14U, 0x7BU, 0x42U, 0xA0U, 0x00U, 0x00U, 0x08U, 0x00U, 0x00U, 0x00U,
     0x00U, 0x02U, 0x00U, 0x00U
 };
-/* fzgx:end fn_1_90E0 */
 
-/* fzgx:begin fn_1_A888 */
 #pragma section code_type ".fzgxpool"
 __declspec(section ".fzgxpool") static void fzgx_pool_prime_tail(void) {
     volatile f32 s; volatile f64 d;  /* fzgx-allow: S2 pool primer sinks */
@@ -1501,9 +1494,7 @@ f32 fn_1_A888(void *arg0) {
     lbl_8006DB30();
     return res;
 }
-/* fzgx:end fn_1_A888 */
 
-/* fzgx:begin fn_1_AA54 */
 struct fn_1_AA54_Arg0 {
     u8 pad_0[0x2];
     s16 unk_2;
@@ -1551,9 +1542,7 @@ block_7:
         }
     }
 }
-/* fzgx:end fn_1_AA54 */
 
-/* fzgx:begin fn_1_ABAC */
 #include "game/pad.h"
 extern GamePad lbl_1_bss_9F8[4];
 
@@ -1639,9 +1628,7 @@ void fn_1_ABAC(ABACObject *arg0) {
         }
     }
 }
-/* fzgx:end fn_1_ABAC */
 
-/* fzgx:begin camera_get_position_delta */
 // Computes the displacement between two camera positions.
 void camera_get_position_delta(u32 index, camera_get_position_delta_Vec3 *out) {
     u8 idx = index;
@@ -1654,17 +1641,13 @@ void camera_get_position_delta(u32 index, camera_get_position_delta_Vec3 *out) {
     out->y = first.y - second.y;
     out->z = first.z - second.z;
 }
-/* fzgx:end camera_get_position_delta */
 
-/* fzgx:begin camera_reset_transition */
 // Resets the camera transition state before refreshing the camera.
 void camera_reset_transition(camera_reset_transition_Camera *camera) {
     camera->unk_A4 = 0;
     fn_1_AEB8(camera);
 }
-/* fzgx:end camera_reset_transition */
 
-/* fzgx:begin camera_update_transition */
 
 
 // Advances the camera's transition state and updates its active view.
@@ -1683,9 +1666,7 @@ void camera_update_transition(camera_update_transition_Camera *camera) {
         camera->unk_78--;
     }
 }
-/* fzgx:end camera_update_transition */
 
-/* fzgx:begin fn_1_AEB8 */
 extern s32 fn_80008E30(u32);
 #if VERSION == VERSION_PAL
 #define CAMERA_B_UNPACK(x) fn_80008E30(x)
@@ -1759,9 +1740,7 @@ camera->unk_1FA = config.count;
 camera->unk_8 = config.value;
 camera->unk_1FA = config.count;
 }
-/* fzgx:end fn_1_AEB8 */
 
-/* fzgx:begin fn_1_AFC8 */
 extern s32 fn_80008E30(u32);
 #if VERSION == VERSION_PAL
 #define CAMERA_B_UNPACK(x) fn_80008E30(x)
@@ -1868,9 +1847,7 @@ void fn_1_AFC8(fn_1_AFC8_Camera *cam) {
         lbl_8006E1B0(&cam->unk_98, &cam->unk_28);
     }
 }
-/* fzgx:end fn_1_AFC8 */
 
-/* fzgx:begin camera_get_target_orientation */
 // Updates the camera orientation from the active target transform.
 f32 camera_get_target_orientation(camera_get_target_orientation_CameraObject *camera) {
     Transform *target = camera->unk_49C;
@@ -1887,9 +1864,7 @@ f32 camera_get_target_orientation(camera_get_target_orientation_CameraObject *ca
     lbl_801A66CC->unk_DC = -lbl_801A6D00->unk_28;
     return lbl_8006D6FC(&lbl_801A66CC->unk_D4, &target->unk_50);
 }
-/* fzgx:end camera_get_target_orientation */
 
-/* fzgx:begin fn_1_B4D4 */
 void fn_1_B4D4(LiveCamera_fn_1_B4D4 *camera) {
     const LiveCameraPool *pool = (const LiveCameraPool *)&lbl_1_rodata_200;
     f64 damping;
@@ -1954,4 +1929,3 @@ for (fzgx_loop_i_7616 = 0; fzgx_loop_i_7616 < 3; fzgx_loop_i_7616++) {
         }
     }
 }
-/* fzgx:end fn_1_B4D4 */

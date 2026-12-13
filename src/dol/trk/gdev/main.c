@@ -12,25 +12,25 @@ typedef struct CircleBuffer {
 
 extern void MWTRACE(s32 level, const char *format, ...);
 
-extern s32 fn_8008E114(CircleBuffer *cb, u32 data, u32 size);
-extern s32 fn_8008E21C(CircleBuffer *cb, void *data, u32 size);
-extern void fn_8008E324(CircleBuffer *cb, u32 buffer, u32 size);
-extern u32 fn_8008E374(CircleBuffer *cb);
+extern s32 CircleBufferReadBytes(CircleBuffer *cb, u32 data, u32 size);
+extern s32 CircleBufferWriteBytes(CircleBuffer *cb, void *data, u32 size);
+extern void CircleBufferInitialize(CircleBuffer *cb, u32 buffer, u32 size);
+extern u32 CBGetBytesAvailableForRead(CircleBuffer *cb);
 
-extern u32 fn_8008F454(void);
-extern u32 fn_8008F458(void);
-extern s32 fn_8008F45C(void *, s32);
-extern s32 fn_8008F6BC(void *buf, s32 value);
-extern s32 fn_8008F748(void);
-extern u32 fn_8008F7E4(void);
-extern u32 fn_8008F838(u32, u32);
+extern u32 DBClose(void);
+extern u32 DBOpen(void);
+extern s32 DBWrite(void *, s32);
+extern s32 DBRead(void *buf, s32 value);
+extern s32 DBQueryData(void);
+extern u32 DBInitInterrupts(void);
+extern u32 DBInitComm(u32, u32);
 
 s32 lbl_801A6E10 __attribute__((aligned(16)));
 extern u8 lbl_801A5E78[0x500];
 extern CircleBuffer lbl_801A6378;
 
 s32 gdev_cc_initinterrupts(void) {
-    fn_8008F7E4();
+    DBInitInterrupts();
     return 0;
 }
 
@@ -38,12 +38,12 @@ s32 gdev_cc_peek(void) {
     u8 buf[0x500];
     s32 value;
 
-    value = fn_8008F748();
+    value = DBQueryData();
     if (value <= 0) {
         return 0;
     }
-    if (fn_8008F6BC(buf, value) == 0) {
-        fn_8008E21C(&lbl_801A6378, buf, value);
+    if (DBRead(buf, value) == 0) {
+        CircleBufferWriteBytes(&lbl_801A6378, buf, value);
     } else {
         return -0x2719;
     }
@@ -51,12 +51,12 @@ s32 gdev_cc_peek(void) {
 }
 
 s32 gdev_cc_post_stop(void) {
-    fn_8008F458();
+    DBOpen();
     return 0;
 }
 
 s32 gdev_cc_pre_continue(void) {
-    fn_8008F454();
+    DBClose();
     return 0;
 }
 
@@ -73,7 +73,7 @@ u32 gdev_cc_write(void *buffer, s32 size) {
     while (current_size > 0) {
         MWTRACE(1, "cc_write sending %ld bytes\n", current_size);
         {
-            s32 written = fn_8008F45C(current_buffer, current_size);
+            s32 written = DBWrite(current_buffer, current_size);
             if (written == 0) {
                 break;
             }
@@ -97,18 +97,18 @@ s32 gdev_cc_read(u32 arg0, s32 arg1) {
     MWTRACE(1, "Expected packet size : 0x%08x (%ld)\n", arg1, arg1);
     table.value = &lbl_801A6378;
     size.value = arg1;
-    while (fn_8008E374(table.value) < size.value) {
+    while (CBGetBytesAvailableForRead(table.value) < size.value) {
         s32 value;
         result = 0;
-        value = fn_8008F748();
+        value = DBQueryData();
         if (value != 0) {
-            if ((result = fn_8008F6BC(buffer, size.value)) == 0) {
-                fn_8008E21C(table.value, buffer, value);
+            if ((result = DBRead(buffer, size.value)) == 0) {
+                CircleBufferWriteBytes(table.value, buffer, value);
             }
         }
     }
     if (result == 0) {
-        fn_8008E114(&lbl_801A6378, arg0, arg1);
+        CircleBufferReadBytes(&lbl_801A6378, arg0, arg1);
     } else {
         MWTRACE(8, "cc_read : error reading bytes from EXI2 %ld\n", result);
     }
@@ -138,9 +138,9 @@ int gdev_cc_shutdown(void) {
 
 s32 gdev_cc_initialize(u32 arg0, u32 arg1) {
     MWTRACE(1, "CALLING EXI2_Init\n");
-    fn_8008F838(arg0, arg1);
+    DBInitComm(arg0, arg1);
     MWTRACE(1, "DONE CALLING EXI2_Init\n");
-    fn_8008E324(&lbl_801A6378, (u32)lbl_801A5E78, 1280);
+    CircleBufferInitialize(&lbl_801A6378, (u32)lbl_801A5E78, 1280);
     return 0;
 }
 

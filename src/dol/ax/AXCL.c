@@ -74,33 +74,33 @@ typedef struct AXPB {
     unsigned short pad[25];
 } AXPB;
 
-void fn_8002123C(void *sbuffer, void *buffer);
+void __AXNextFrame(void *sbuffer, void *buffer);
 
 extern u16 __AXCompressorTable[3360];
 
-void fn_80020E4C(u32 *address);
+void __AXGetAuxAInput(u32 *address);
 
-void fn_80020E80(u32 *address);
+void __AXGetAuxAInputDpl2(u32 *address);
 
-void fn_80020EA0(u32 *address);
+void __AXGetAuxAOutput(u32 *address);
 
-void fn_80020EBC(u32 *address);
+void __AXGetAuxAOutputDpl2R(u32 *address);
 
-void fn_80020EDC(u32 *address);
+void __AXGetAuxAOutputDpl2Ls(u32 *address);
 
-void fn_80020EFC(u32 *address);
+void __AXGetAuxAOutputDpl2Rs(u32 *address);
 
-void fn_80020F1C(u32 *address);
+void __AXGetAuxBInput(u32 *address);
 
-void fn_80020F50(u32 *address);
+void __AXGetAuxBOutput(u32 *address);
 
-void fn_80020F6C(u32 *address);
+void __AXGetAuxBForDPL2(u32 *address);
 
-void fn_80020F88(u32 *address);
+void __AXGetAuxBOutputDPL2(u32 *address);
 
-u32 fn_8002201C(void);
+u32 __AXGetStudio(void);
 
-AXPB *fn_80022E5C(void);
+AXPB *__AXGetPBs(void);
 
 void DCFlushRange(void *address, unsigned long length);
 
@@ -113,11 +113,11 @@ static unsigned long __AXCommandListCycles;
 static unsigned long __AXCompressor;
 unsigned long __AXClMode;
 
-u32 fn_800211F8(void) {
+u32 __AXGetCommandListCycles(void) {
     return __AXCommandListCycles;
 }
 
-u8 *fn_80021200(void) {
+u8 *__AXGetCommandListAddress(void) {
     u32 index = __AXCommandListPosition;
     u8 *base = (u8 *)__AXCommandList;
     u8 *old = base;
@@ -134,12 +134,12 @@ static inline void __AXWriteToCommandList(unsigned short data) {
     __AXClWrite++;
 }
 
-void fn_8002123C(void *sbuffer, void *buffer) {
+void __AXNextFrame(void *sbuffer, void *buffer) {
     unsigned long data;
     unsigned short *command_list;
     __AXCommandListCycles = 0x1A9;
     command_list = __AXClWrite;
-    data = fn_8002201C();
+    data = __AXGetStudio();
     __AXWriteToCommandList(0);
     __AXWriteToCommandList((unsigned short)(data >> 16));
     __AXWriteToCommandList((unsigned short)data);
@@ -160,60 +160,60 @@ void fn_8002123C(void *sbuffer, void *buffer) {
     case 2:
         break;
     }
-    data = (unsigned long)fn_80022E5C();
+    data = (unsigned long)__AXGetPBs();
     __AXWriteToCommandList(2);
     __AXWriteToCommandList((unsigned short)(data >> 16));
     __AXWriteToCommandList((unsigned short)data);
     __AXWriteToCommandList(3);
     if (__AXClMode == 2) {
-        fn_80020E4C(&data);
+        __AXGetAuxAInput(&data);
         if (data != 0) {
             __AXWriteToCommandList(0x13);
             __AXWriteToCommandList(data >> 16);
             __AXWriteToCommandList((unsigned short)data);
-            fn_80020E80(&data);
+            __AXGetAuxAInputDpl2(&data);
             __AXWriteToCommandList(data >> 16);
             __AXWriteToCommandList((unsigned short)data);
-            fn_80020EA0(&data);
+            __AXGetAuxAOutput(&data);
             __AXWriteToCommandList(data >> 16);
             __AXWriteToCommandList((unsigned short)data);
-            fn_80020EBC(&data);
+            __AXGetAuxAOutputDpl2R(&data);
             __AXWriteToCommandList(data >> 16);
             __AXWriteToCommandList((unsigned short)data);
-            fn_80020EDC(&data);
+            __AXGetAuxAOutputDpl2Ls(&data);
             __AXWriteToCommandList(data >> 16);
             __AXWriteToCommandList((unsigned short)data);
-            fn_80020EFC(&data);
+            __AXGetAuxAOutputDpl2Rs(&data);
             __AXWriteToCommandList(data >> 16);
             __AXWriteToCommandList((unsigned short)data);
             __AXCommandListCycles += 0xDED;
         }
         __AXWriteToCommandList(0x10);
-        fn_80020F6C(&data);
+        __AXGetAuxBForDPL2(&data);
         __AXWriteToCommandList(data >> 16);
         __AXWriteToCommandList((unsigned short)data);
-        fn_80020F88(&data);
+        __AXGetAuxBOutputDPL2(&data);
         __AXWriteToCommandList(data >> 16);
         __AXWriteToCommandList((unsigned short)data);
         __AXCommandListCycles += 0xDED;
     } else {
-        fn_80020E4C(&data);
+        __AXGetAuxAInput(&data);
         if (data != 0) {
             __AXWriteToCommandList(4);
             __AXWriteToCommandList((unsigned short)(data >> 16));
             __AXWriteToCommandList((unsigned short)data);
-            fn_80020EA0(&data);
+            __AXGetAuxAOutput(&data);
             __AXWriteToCommandList((unsigned short)(data >> 16));
             __AXWriteToCommandList((unsigned short)data);
             __AXCommandListCycles += 0xDED;
         }
-        fn_80020F1C(&data);
+        __AXGetAuxBInput(&data);
         if (data != 0) {
             __AXWriteToCommandList(5);
             __AXCommandListCycles += 0xDED;
             __AXWriteToCommandList((unsigned short)(data >> 16));
             __AXWriteToCommandList((unsigned short)data);
-            fn_80020F50(&data);
+            __AXGetAuxBOutput(&data);
             __AXWriteToCommandList((unsigned short)(data >> 16));
             __AXWriteToCommandList((unsigned short)data);
         }
@@ -237,24 +237,24 @@ void fn_8002123C(void *sbuffer, void *buffer) {
     DCFlushRange(command_list, 0x300);
 }
 
-void fn_800218EC(void) {
+void __AXClInit(void) {
     __AXClMode = 0;
     __AXCommandListPosition = 0;
     __AXClWrite = (unsigned short *)__AXCommandList;
     __AXCompressor = 1;
 }
 
-// fn_80021910: empty in retail (single blr).
-void fn_80021910(void) {
+// __AXClQuit: empty in retail (single blr).
+void __AXClQuit(void) {
 }
 
-void fn_80021914(u32 arg0) {
+void AXSetMode(u32 arg0) {
     if (__AXClMode == arg0) {
         return;
     }
     __AXClMode = arg0;
 }
 
-u32 fn_80021928(void) {
+u32 AXGetMode(void) {
     return __AXClMode;
 }

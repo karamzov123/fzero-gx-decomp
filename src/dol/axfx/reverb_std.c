@@ -24,7 +24,7 @@ typedef struct Fn800244C8_ReverbStd {
 
 extern void *memset(void *, int, u32);
 extern void *(*__AXFXAlloc)(u32);
-extern f32 fn_800885B8(f32 x, f32 y);
+extern f32 powf(f32 x, f32 y);
 static u32 lbl_80128180[4] = {
     0x000006FDU, 0x000007CFU, 0x000001B1U, 0x00000095U
 };
@@ -46,7 +46,7 @@ static inline void fn_800244C8_Create(Fn800244C8_DelayLine *dl, s32 len) {
     dl->out_point = 0;
 }
 
-BOOL fn_800244C8(Fn800244C8_ReverbStd *rv, f32 coloration, f32 time, f32 mix, f32 damping, f32 predelay) {
+BOOL ReverbSTDCreate(Fn800244C8_ReverbStd *rv, f32 coloration, f32 time, f32 mix, f32 damping, f32 predelay) {
     u8 i;
     u8 k;
 
@@ -60,7 +60,7 @@ BOOL fn_800244C8(Fn800244C8_ReverbStd *rv, f32 coloration, f32 time, f32 mix, f3
         for (i = 0; i < 2; i++) {
             fn_800244C8_Create(&rv->comb[i + k * 2], lbl_80128180[i] + 2);
             fn_800244C8_SetDelay(&rv->comb[i + k * 2], lbl_80128180[i]);
-            rv->comb_coef[i + k * 2] = fn_800885B8(10.0f, (s32)(lbl_80128180[i] * -3) / (32000.0f * time));
+            rv->comb_coef[i + k * 2] = powf(10.0f, (s32)(lbl_80128180[i] * -3) / (32000.0f * time));
         }
         for (i = 0; i < 2; i++) {
             fn_800244C8_Create(&rv->all_pass[i + k * 2], lbl_80128180[i + 2] + 2);
@@ -112,7 +112,7 @@ static const f64 i2fMagic = 4503601774854144.0;
 /* Dolphin SDK axfx/reverb_std.c: the per-frame reverb kernel is a CodeWarrior asm function
  * in the original (hand-scheduled FPR code with its own stmw/stfd frame and the 2^52
  * int-to-float bias); the rest is C. */
-asm void fn_800248D4(register s32 *input, register Fn800244C8_ReverbStd *rv) {
+asm void HandleReverb_reverb_std(register s32 *input, register Fn800244C8_ReverbStd *rv) {
     nofralloc
     stwu r1, -0x90(r1)
     stmw r17, 0x8(r1)
@@ -373,7 +373,7 @@ L_80024C04:
     blr
 }
 
-void fn_80024C88(Fn800244C8_ReverbStd *rv) {
+void ReverbSTDFree(Fn800244C8_ReverbStd *rv) {
     u8 i;
 
     for (i = 0; i < 6; i++) {
@@ -389,27 +389,27 @@ void fn_80024C88(Fn800244C8_ReverbStd *rv) {
     }
 }
 
-BOOL fn_80024D84(Fn80024D84_ReverbStdParam *reverb) {
+BOOL AXFXReverbStdInit(Fn80024D84_ReverbStdParam *reverb) {
     BOOL result;
     BOOL old;
 
     old = OSDisableInterrupts();
     reverb->active = 0;
-    result = fn_800244C8(&reverb->rv, reverb->coloration, reverb->time, reverb->mix, reverb->damping, reverb->predelay);
+    result = ReverbSTDCreate(&reverb->rv, reverb->coloration, reverb->time, reverb->mix, reverb->damping, reverb->predelay);
     OSRestoreInterrupts(old);
     return result;
 }
 
-BOOL fn_80024DF0(Fn80024D84_ReverbStdParam *reverb) {
+BOOL AXFXReverbStdShutdown(Fn80024D84_ReverbStdParam *reverb) {
     BOOL old;
     old = OSDisableInterrupts();
-    fn_80024C88(&reverb->rv);
+    ReverbSTDFree(&reverb->rv);
     OSRestoreInterrupts(old);
     return TRUE;
 }
 
-void fn_80024E3C(s32 **buffer, Fn80024D84_ReverbStdParam *reverb) {
+void AXFXReverbStdCallback(s32 **buffer, Fn80024D84_ReverbStdParam *reverb) {
     if (reverb->active == 0) {
-        fn_800248D4(*buffer, &reverb->rv);
+        HandleReverb_reverb_std(*buffer, &reverb->rv);
     }
 }

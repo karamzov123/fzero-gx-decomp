@@ -26,8 +26,8 @@ DVDFileInfo lbl_8019E210;
 extern u32 lbl_801A6410;
 
 extern void fn_800718BC(AvDispTexObject *, void *, AvDispTexEntry *);
-extern u32 fn_80008E34(u32, u32);
-extern u32 fn_80008E5C(u32, u32);
+extern u32 OSAllocFromHeap(u32, u32);
+extern u32 OSFreeToHeap(u32, u32);
 extern u32 DVDOpen(void);
 extern u32 DVDReadPrio(u32, u32, u32, u32, u32);
 extern u32 DVDClose(void);
@@ -43,11 +43,11 @@ void fn_80071C04(AvDispTexObject *obj, AvDispTexEntry *entry) {
 }
 
 void fn_80071C64(u32 arg0) {
-    fn_80008E34(lbl_801A6410, arg0);
+    OSAllocFromHeap(lbl_801A6410, arg0);
 }
 
 void fn_80071C8C(u32 arg0) {
-    fn_80008E5C(lbl_801A6410, arg0);
+    OSFreeToHeap(lbl_801A6410, arg0);
 }
 
 DVDFileInfo *fn_80071CB4(void) {

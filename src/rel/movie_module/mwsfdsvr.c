@@ -4,9 +4,9 @@
  * inlining, so this file is in the opposite order of the retail code. The call that retail does
  * not keep is marked; its message is in the retail .rodata of this file. */
 
-extern int fn_8004E580(void);                                    /* ADXM_IsSetupThrd */
-extern void fn_8004EC14(void);                                   /* ADXM_WaitVsync */
-extern int fn_80056BE0(LSC *loader);                             /* LSC_GetNumStm */
+extern int ADXM_IsSetupThrd(void);                                    /* ADXM_IsSetupThrd */
+extern void ADXM_WaitVsync(void);                                   /* ADXM_WaitVsync */
+extern int LSC_GetNumStm(LSC *loader);                             /* LSC_GetNumStm */
 extern int fn_12_23280(SfdHandle *sfd);                          /* SFD_SetConcatPlay */
 extern int fn_12_2B2E4(SfdHandle *sfd);                          /* SFD_TermSupply */
 extern int fn_12_2CC24(SfdHandle *sfd);                          /* SFD_ExecOne */
@@ -117,7 +117,7 @@ int fn_12_3AE84(MwsPlayer *player) {
     case 2:
         sfd = player->sfd;
         if (player->terminating_supply == 1) {
-            if (fn_80056BE0(player->loader) == 0) {
+            if (LSC_GetNumStm(player->loader) == 0) {
                 if (fn_12_2B2E4(sfd) != 0) {
                     MWSFSVM_Error("E99072102 mwlSfdExecDecSvrPlaying: can't term");
                 }
@@ -161,7 +161,7 @@ static inline void mwsfsvr_Vsync(void) {
 int fn_12_3ADC4(void *object) {
     int state;
 
-    if (fn_8004E580() == 1) {
+    if (ADXM_IsSetupThrd() == 1) {
         state = fn_12_34CC8();
         mwsfsvr_Vsync();
         fn_12_34CA8(state);
@@ -175,7 +175,7 @@ int fn_12_3ACD0(void *object) {
     int state;
     int result = 0;
 
-    if (fn_8004E580() == 1) {
+    if (ADXM_IsSetupThrd() == 1) {
         if (fn_12_38DBC()->server_mode == 1) {
             result = fn_12_3AB00(object);
         }
@@ -192,7 +192,7 @@ int fn_12_3ACD0(void *object) {
 int fn_12_3AC70(void *object) {
     int result = 0;
 
-    if (fn_8004E580() == 1 && fn_12_38DBC()->server_mode != 1) {
+    if (ADXM_IsSetupThrd() == 1 && fn_12_38DBC()->server_mode != 1) {
         result = fn_12_3AB00(object);
     }
     return result;
@@ -347,7 +347,7 @@ static inline void mwsfsvr_WaitServer(MwsPlayer *player) {
 
     for (i = 0; i < 10; i++) {
         mwsfsvr_SetSleepBdr(player, 1);
-        fn_8004EC14();
+        ADXM_WaitVsync();
         mwsfsvr_ClearSleepBdr(player);
         if (player->in_mwply_server == 0) {
             break;

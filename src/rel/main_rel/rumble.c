@@ -3,7 +3,7 @@
 #include "rel/main_rel/spline.h"
 
 extern void fn_80008BEC(void *dst, s32 value, u32 size);
-extern void fn_8001D32C(u32 *);
+extern void PADControlAllMotors(u32 *);
 extern void PADControlMotor(int index, int value);
 extern u32 lbl_801A66A0;
 extern int fn_1_866B4(s8);
@@ -202,7 +202,7 @@ void fn_1_F7578(void) {
     values[1] = 2;
     values[2] = 2;
     values[3] = 2;
-    fn_8001D32C(values);
+    PADControlAllMotors(values);
     fn_80008BEC(&lbl_1_bss_7F02C, 0, 0x10);
     fn_80008BEC(&lbl_1_bss_7F03C, 0, 0x10);
 }

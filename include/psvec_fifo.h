@@ -12,7 +12,7 @@
  * write-gather port. Locals declared in load order give retail's descending f5..f0. Pass
  * `&GXWGFifo` as dest: the absolute object reuses the `lis` the header write materialized.
  *
- * Validated byte-exact 2026-11-07: GXLoadTexMtxImm (4x3, 4x2), fn_800356B8 (light object);
+ * Validated byte-exact 2026-11-07: GXLoadTexMtxImm (4x3, 4x2), GXLoadLightObjImm (light object);
  * 2026-11-08: GXLoadPosMtxImm (4x3), GXLoadNrmMtxImm (3x3 from 3x4). */
 
 #ifdef __MWERKS__

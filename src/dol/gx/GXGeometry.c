@@ -5,19 +5,19 @@
 #include <dolphin/gx/GXPriv.h>
 
 void __GXSetSUTexRegs(void);
-void fn_80036F24(void);
+void __GXUpdateBPMask(void);
 void __GXSetGenMode(void);
 void __GXSetVCD(void);
-void fn_80033650(void);
+void __GXSetVAT(void);
 void __GXCalculateVLim(void);
 void __GXSendFlushPrim(void);
 
-void fn_8003458C(void) {
+void __GXSetDirtyState(void) {
     if (gx->dirtyState & 1) {
         __GXSetSUTexRegs();
     }
     if (gx->dirtyState & 2) {
-        fn_80036F24();
+        __GXUpdateBPMask();
     }
     if (gx->dirtyState & 4) {
         __GXSetGenMode();
@@ -26,7 +26,7 @@ void fn_8003458C(void) {
         __GXSetVCD();
     }
     if (gx->dirtyState & 0x10) {
-        fn_80033650();
+        __GXSetVAT();
     }
     if (gx->dirtyState & 0x18) {
         __GXCalculateVLim();
@@ -34,9 +34,9 @@ void fn_8003458C(void) {
     gx->dirtyState = 0;
 }
 
-void fn_8003462C(u32 type, u32 vtxfmt, u16 nverts) {
+void GXBegin(u32 type, u32 vtxfmt, u16 nverts) {
     if (gx->dirtyState != 0) {
-        fn_8003458C();
+        __GXSetDirtyState();
     }
     if (*(u32 *)&gx->vNumNot == 0) {
         __GXSendFlushPrim();
@@ -84,7 +84,7 @@ void GXSetPointSize(u32 arg0, u32 arg1) {
     reg->bpSentNot = zero;
 }
 
-void fn_80034834(u32 arg0, u32 arg1, u32 arg2) {
+void GXEnableTexOffsets(u32 arg0, u32 arg1, u32 arg2) {
     GXData *reg;
     u32 command;
 
@@ -104,7 +104,7 @@ typedef struct {
     u32 field4f4;
 } GxState;
 
-void fn_80034890(s32 mode) {
+void GXSetCullMode(s32 mode) {
     GxState *state;
 
     switch (mode) {

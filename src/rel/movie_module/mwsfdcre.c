@@ -75,11 +75,11 @@ extern const SfdTransportInterface lbl_12_rodata_A80; /* SFD_tr_ao_auto_p */
 extern const SfdTransportInterface lbl_12_rodata_E90; /* SFD_tr_uo */
 
 extern void *memset(void *destination, int value, u32 size);
-extern SJ *fn_80057B9C(void *buffer, int size);                              /* SJMEM_Create */
-extern SJ *fn_80058498(void *buffer, int size, int extra_size);              /* SJRBF_Create */
-extern void fn_8005710C(LSC *loader, ADXStream *stream);                     /* LSC_SetStmHndl */
-extern void fn_80057114(LSC *loader);                                        /* LSC_Destroy */
-extern LSC *fn_800571EC(SJ *sj);                                             /* LSC_Create */
+extern SJ *SJMEM_Create(void *buffer, int size);                              /* SJMEM_Create */
+extern SJ *SJRBF_Create(void *buffer, int size, int extra_size);              /* SJRBF_Create */
+extern void LSC_SetStmHndl(LSC *loader, ADXStream *stream);                     /* LSC_SetStmHndl */
+extern void LSC_Destroy(LSC *loader);                                        /* LSC_Destroy */
+extern LSC *LSC_Create(SJ *sj);                                             /* LSC_Create */
 extern void fn_12_2145C(SfdAdxtParameters *parameters);                      /* SFD_SetAdxtPara */
 extern void fn_12_23E0C(const void *data, int size, SfdHeaderInf *inf);      /* SFD_GetHdrInf */
 extern int fn_12_249BC(SfdHandle *sfd, void (*callback)(MwsPlayer *player, int error), MwsPlayer *player); /* SFD_SetErrFn */
@@ -741,14 +741,14 @@ MwsPlayer *fn_12_364CC(MwsCreateParams *params) {
     }
     mwsfcre_SetSfdCond(player, work);
 
-    player->input_sj = fn_80058498(player->input_buffer, player->input_buffer_size,
+    player->input_sj = SJRBF_Create(player->input_buffer, player->input_buffer_size,
                                    player->input_buffer_extra_size);
     if (player->input_sj == 0) {
         MWSFSVM_Error("E2013 mwPlyCreate:can't create SJ");
         mwSfdDestroy(player);
         return 0;
     }
-    player->memory_sj = fn_80057B9C(0, 0);
+    player->memory_sj = SJMEM_Create(0, 0);
     if (player->memory_sj == 0) {
         MWSFSVM_Error("E2020 mwPlyCreate:can't create SJ");
         mwSfdDestroy(player);
@@ -781,9 +781,9 @@ MwsPlayer *fn_12_364CC(MwsCreateParams *params) {
         return 0;
     }
     fn_12_38DC8(player);
-    player->loader = fn_800571EC(player->input_sj);
+    player->loader = LSC_Create(player->input_sj);
     player->entry_count = 0;
-    fn_8005710C(player->loader, player->stream);
+    LSC_SetStmHndl(player->loader, player->stream);
     if (fn_12_36208(player) == -1) {
         mwSfdDestroy(player);
         return 0;
@@ -867,7 +867,7 @@ void mwSfdDestroy(void *handle) {
 /* Not in the retail code. */
 void MWSFCRE_DestroySfd(MwsPlayer *player) {
     if (player->loader != 0) {
-        fn_80057114(player->loader);
+        LSC_Destroy(player->loader);
     }
     if (player->stream != 0) {
         fn_12_34F64(player->stream);

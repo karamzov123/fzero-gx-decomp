@@ -1,7 +1,7 @@
 #include "dolphin/card/CARDPriv.h"
 #include <dolphin/card/CARDPriv.h>
 
-/* --- dol/fn_8003043C.c --- */
+/* --- dol/__CARDSetStatusExAsync.c --- */
 typedef struct fn_8003043C_Entry {
     u8 name[4];
     u8 company[2];
@@ -21,7 +21,7 @@ typedef struct fn_8003043C_Entry {
 extern s32 __CARDGetControlBlock(s32 chan, CARDControl **card);
 extern u32 __CARDPutControlBlock(CARDControl *card, u32 result);
 
-s32 fn_8003043C(s32 chan, s32 fileNo, fn_8003043C_Entry *src, CARDCallback callback);
+s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, fn_8003043C_Entry *src, CARDCallback callback);
 
 /* --- dol/CARDNet.c --- */
 u16 __CARDVendorID = 0xFFFF;
@@ -52,15 +52,15 @@ struct fn_80030754_Local {
     u8 unk_34;
     u8 pad_35[0x0B];
 };
-extern s32 fn_80030380(s32 chan, s32 fileNo, void *stat);
+extern s32 __CARDGetStatusEx(s32 chan, s32 fileNo, void *stat);
 
-s32 fn_80030754(s32 chan, s32 fileNo, u8 attr, CARDCallback callback) {
+s32 CARDSetAttributesAsync(s32 chan, s32 fileNo, u8 attr, CARDCallback callback) {
     struct fn_80030754_Local local;
     s32 result;
-    result = fn_80030380(chan, fileNo, &local);
+    result = __CARDGetStatusEx(chan, fileNo, &local);
     if (result < 0) {
         return result;
     }
     local.unk_34 = attr;
-    return fn_8003043C(chan, fileNo, (fn_8003043C_Entry *)&local, callback);
+    return __CARDSetStatusExAsync(chan, fileNo, (fn_8003043C_Entry *)&local, callback);
 }

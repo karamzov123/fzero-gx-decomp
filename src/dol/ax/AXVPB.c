@@ -55,7 +55,7 @@ struct fn_80022EA4_Entry {
 
 /* DSP cycle cost tables (the 0x1C bytes after them are alignment padding).
    The SDK declares them static. They stay global (force_active in symbols.txt) while
-   fn_80022BF4 reads all three through __AXSrcCycles, which would let mwld strip the other two. */
+   __AXSyncPBs reads all three through __AXSrcCycles, which would let mwld strip the other two. */
 u32 __AXSrcCycles[5] = {
     0x00000DF8, 0x00000F78, 0x000014B8, 0x000019F8, 0x000019F8,
 };
@@ -84,7 +84,7 @@ extern void DCFlushRange(void *, u32);
 extern void DCInvalidateRange(void *, u32);
 
 
-u32 fn_800224E4(void) {
+u32 __AXGetNumVoices(void) {
     return lbl_801A6B68;
 }
 
@@ -104,7 +104,7 @@ struct fn_800224EC_Copy16 { u32 a[4]; };
 struct fn_800224EC_Copy40 { u32 a[10]; };
 struct fn_800224EC_Copy208 { u32 a[52]; };
 
-void fn_800224EC(struct fn_800224EC_Arg0 *arg0) {
+void __AXServiceVPB(struct fn_800224EC_Arg0 *arg0) {
     void *v2;
     u32 v1;
     u32 v0;
@@ -361,13 +361,13 @@ struct Sig_fn_800209FC_fn_800209FC_Arg0 {
 struct Table54 { u8 pad[0x54]; u32 value; };
 struct Table14 { u8 pad[0x14]; u32 value; };
 
-extern u32 fn_800207E8(u32);
-extern u32 fn_800211F8(void);
-extern void fn_80022450(struct Sig_fn_80022450_fn_80022450_Arg0 *);
-extern void fn_800209FC(struct Sig_fn_800209FC_fn_800209FC_Arg0 *);
+extern u32 __AXGetStackHead(u32);
+extern u32 __AXGetCommandListCycles(void);
+extern void __AXDepopVoice(struct Sig_fn_80022450_fn_80022450_Arg0 *);
+extern void __AXPushCallbackStack(struct Sig_fn_800209FC_fn_800209FC_Arg0 *);
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-void fn_80022BF4(u32 arg0) {
+void __AXSyncPBs(u32 arg0) {
     struct { u8 *value; } base;
     u32 node2;
     u8 *tbl;
@@ -387,12 +387,12 @@ void fn_80022BF4(u32 arg0) {
     lbl_801A6B68 = 0;
     DCInvalidateRange(base.value, 0x3b00);
     DCInvalidateRange(base.value + 0x3b00, 0x1000);
-    acc = fn_800211F8() + 0x10000 + arg0 - 0x55f0;
+    acc = __AXGetCommandListCycles() + 0x10000 + arg0 - 0x55f0;
     for (i = 31; i != 0; i--) {
-        node = fn_800207E8(i);
+        node = __AXGetStackHead(i);
         while (node != 0) {
             if (*(u32 *)(node + 0x20) != 0)
-                fn_80022450((struct Sig_fn_80022450_fn_80022450_Arg0 *)(base.value + *(u32 *)(0x18 + node) * 0xec));
+                __AXDepopVoice((struct Sig_fn_80022450_fn_80022450_Arg0 *)(base.value + *(u32 *)(0x18 + node) * 0xec));
             if (*(u16 *)(node + 0x146) == 1 || *(u32 *)(node + 0x28) != 0) {
                 if (*(u16 *)(node + 0x140) != 2)
                     acc += ((u32 *)tbl)[*(u16 *)(node + 0x1de)];
@@ -404,11 +404,11 @@ void fn_80022BF4(u32 arg0) {
                 pc = (struct Table14 *)(tbl + ((f & 15) << 2));
                 acc = ((pc->value) + acc);
                 if (lbl_801A6B60 > acc) {
-                    fn_800224EC((struct fn_800224EC_Arg0 *)node);
+                    __AXServiceVPB((struct fn_800224EC_Arg0 *)node);
                 } else {
                     u8 *e = base.value + *(u32 *)(node + 0x18) * 0xec;
                     if (*(u16 *)(e + 0xe) == 1)
-                        fn_80022450((struct Sig_fn_80022450_fn_80022450_Arg0 *)e);
+                        __AXDepopVoice((struct Sig_fn_80022450_fn_80022450_Arg0 *)e);
                     *(u16 *)(e + 0x4c) = 0;
                     *(u16 *)(e + 0x4a) = 0;
                     *(u16 *)(e + 0x48) = 0;
@@ -416,10 +416,10 @@ void fn_80022BF4(u32 arg0) {
                     *(u16 *)(e + 0x44) = 0;
                     *(u16 *)(e + 0xe) = 0;
                     *(u16 *)(node + 0x146) = 0;
-                    fn_800209FC((struct Sig_fn_800209FC_fn_800209FC_Arg0 *)node);
+                    __AXPushCallbackStack((struct Sig_fn_800209FC_fn_800209FC_Arg0 *)node);
                 }
             } else {
-                fn_800224EC((struct fn_800224EC_Arg0 *)node);
+                __AXServiceVPB((struct fn_800224EC_Arg0 *)node);
             }
             z = 0;
             *(u32 *)(node + 0x1c) = z;
@@ -433,11 +433,11 @@ void fn_80022BF4(u32 arg0) {
         }
     }
     lbl_801A6B64 = acc;
-    v6 = fn_800207E8(0);
+    v6 = __AXGetStackHead(0);
     node2 = v6;
     while (node2 != 0) {
         if (*(u32 *)(node2 + 0x20) != 0)
-            fn_80022450((struct Sig_fn_80022450_fn_80022450_Arg0 *)(base.value + *(u32 *)(node2 + 0x18) * 0xec));
+            __AXDepopVoice((struct Sig_fn_80022450_fn_80022450_Arg0 *)(base.value + *(u32 *)(node2 + 0x18) * 0xec));
         *(u32 *)(node2 + 0x20) = 0;
         *(u16 *)((((base.value) + (*(u32 *)(node2 + 0x18) * 0xec)) + (0x4c))) = 0;
         *(u16 *)(base.value + *(u32 *)(node2 + 0x18) * 0xec + 0x4a) = 0;
@@ -455,7 +455,7 @@ void fn_80022BF4(u32 arg0) {
 
 #pragma opt_propagation reset
 
-u32 fn_80022E5C(void) {
+u32 __AXGetPBs(void) {
     return (u32)__AXPB;
 }
 
@@ -479,7 +479,7 @@ struct fn_80022E68_Arg0 {
     u16 unk_184;
 };
 
-void fn_80022E68(struct fn_80022E68_Arg0 *arg0) {
+void __AXSetPBDefault(struct fn_80022E68_Arg0 *arg0) {
     arg0->unk_146 = 0;
     arg0->unk_16E = 0;
     arg0->unk_1C = 164;
@@ -494,8 +494,8 @@ void fn_80022E68(struct fn_80022E68_Arg0 *arg0) {
 }
 
 
-extern void fn_800209DC(struct fn_80022EA4_Entry *entry);
-/* fn_80022E68, which retail inlines here */
+extern void __AXPushFreeStack(struct fn_80022EA4_Entry *entry);
+/* __AXSetPBDefault, which retail inlines here */
 static inline void fn_80022E68_inline(struct fn_80022EA4_Entry *entry) {
     entry->unk_146 = 0;
     entry->unk_16E = 0;
@@ -510,7 +510,7 @@ static inline void fn_80022E68_inline(struct fn_80022EA4_Entry *entry) {
     entry->unk_17C = 0;
 }
 
-void fn_80022EA4(void) {
+void __AXVPBInit(void) {
     u32 i;
     s32 j;
     struct fn_80022EA4_Block *block;
@@ -565,16 +565,16 @@ void fn_80022EA4(void) {
         block->unk_4E = (u32)buf100 >> 16;
         block->unk_50 = (u32)buf100;
         entry->unk_C = 1;
-        fn_800209DC(entry);
+        __AXPushFreeStack(entry);
     }
     DCFlushRange(__AXPB, sizeof(__AXPB));
 }
 
-// fn_800230A0: empty in retail (single blr).
-void fn_800230A0(void) {
+// __AXVPBQuit: empty in retail (single blr).
+void __AXVPBQuit(void) {
 }
 
-void fn_800230A4(void *arg0, s32 arg1) {
+void AXSetVoiceSrcType(void *arg0, s32 arg1) {
     s32 temp_r3;
     void *temp_r4;
 
@@ -612,7 +612,7 @@ typedef struct Fn80023168State {
     u16 value;
 } Fn80023168State;
 
-void fn_80023168(Fn80023168State *state, u16 value) {
+void AXSetVoiceState(Fn80023168State *state, u16 value) {
     u32 level = OSDisableInterrupts();
 
     state->value = value;
@@ -636,7 +636,7 @@ typedef struct Fn800231C4Work {
     s16 field_17a;
 } Fn800231C4Work;
 
-void fn_800231C4(Fn800231C4Work *work) {
+void AXSetVoiceItdOn(Fn800231C4Work *work) {
     u32 interrupts = OSDisableInterrupts();
     work->field_16e = 1;
     work->field_17a = 0;
@@ -656,7 +656,7 @@ typedef struct Fn80023228Work {
     s16 field_17a;
 } Fn80023228Work;
 
-void fn_80023228(Fn80023228Work *work, s16 field_178, s16 field_17a) {
+void AXSetVoiceItdTarget(Fn80023228Work *work, s16 field_178, s16 field_17a) {
     u32 interrupts;
     interrupts = OSDisableInterrupts();
     work->field_178 = field_178;
@@ -670,7 +670,7 @@ typedef struct fn_80023284_Work {
     u32 flags;
 } fn_80023284_Work;
 
-void fn_80023284(fn_80023284_Work *work, u8 *src) {
+void AXSetVoiceAddr(fn_80023284_Work *work, u8 *src) {
     BOOL old;
     u8 *dst;
     dst = (u8 *)work + 0x1a6;
@@ -715,7 +715,7 @@ void fn_80023284(fn_80023284_Work *work, u8 *src) {
     OSRestoreInterrupts(old);
 }
 
-void fn_80023394(u32 arg0, u32 arg1) {
+void AXSetVoiceAdpcm(u32 arg0, u32 arg1) {
     BOOL level;
     u32 *v0;
     u32 *v1;
@@ -737,7 +737,7 @@ void fn_80023394(u32 arg0, u32 arg1) {
     OSRestoreInterrupts(level);
 }
 
-void fn_80023438(u32 arg0, u32 arg1) {
+void AXSetVoiceSrc(u32 arg0, u32 arg1) {
     BOOL level;
     s32 v0;
     u32 v2;
@@ -770,7 +770,7 @@ typedef struct Fn800234D0State {
     u16 value_low;
 } Fn800234D0State;
 
-void fn_800234D0(Fn800234D0State *state, f32 value) {
+void AXSetVoiceSrcRatio(Fn800234D0State *state, f32 value) {
     f32 scaled;
     u32 value_high;
     u32 value_low;
@@ -789,7 +789,7 @@ void fn_800234D0(Fn800234D0State *state, f32 value) {
     OSRestoreInterrupts(level);
 }
 
-void fn_80023568(u32 arg0, u32 arg1) {
+void AXSetVoiceAdpcmLoop(u32 arg0, u32 arg1) {
     BOOL level;
     s32 v0;
     u32 v2;

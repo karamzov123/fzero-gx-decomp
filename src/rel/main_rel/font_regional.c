@@ -94,7 +94,7 @@ extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern void GXInitTexObjLOD(void *, u32, u32, f32, f32, f32, u8, u8, u32);
 extern void OSReport(const char *format, ...);
 extern f32 fn_1_4B1D4(s32 mode, u8 *text);
-extern s32 fn_8008077C(u32 arg0, u32 arg1, u32 arg2);
+extern s32 vsprintf(u32 arg0, u32 arg1, u32 arg2);
 extern u8 lbl_1_rodata_FD0[];
 extern u8 *lbl_801A66CC;
 extern void fn_1_4E500(void);
@@ -460,7 +460,7 @@ void fn_1_4AE0C(const char* format, ...) {
     char buffer[512];
     __va_list args;
     __builtin_va_info(&args);
-    fn_8008077C( (u32)(buffer), (u32)(format), (u32)(args));
+    vsprintf( (u32)(buffer), (u32)(format), (u32)(args));
     fn_1_4A0D8(buffer);
 }
 /* fzgx:end fn_1_4AE0C */
@@ -495,7 +495,7 @@ extern void OSPanic(const unsigned char *, ...);
 extern int fn_1_45D0(int, int, const unsigned char *, int);
 extern int fn_80008F88(int, int);
 extern void fn_8006FDEC(void);
-extern void fn_80009064(u32 value);
+extern void OSDestroyHeap(u32 value);
 extern void fn_1_46B4(u32 arg0, u32 arg1, char *arg2, s32 arg3);
 extern void *fn_1_48730(u32 value);
 extern void fn_1_47AD4(BitmapResource *obj, u8 value, int arg2, int arg3);

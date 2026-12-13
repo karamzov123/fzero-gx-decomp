@@ -55,7 +55,7 @@ struct fn_80020D58_entry_b {
     u32 unk_3C;
 };
 
-void fn_80020D58(void) {
+void __AXAuxInit(void) {
     struct fn_80020D58_entry_a *entry_a;
     struct fn_80020D58_entry_b *entry_b;
     u32 i;
@@ -109,7 +109,7 @@ void fn_80020D58(void) {
     }
 }
 
-void fn_80020E3C(void) {
+void __AXAuxQuit(void) {
     lbl_801A6AC0 = 0;
     lbl_801A6AC4 = 0;
 }
@@ -118,7 +118,7 @@ struct fn_80020E4C_Arg0 {
     u32 unk_0;
 };
 
-u32 fn_80020E4C(struct fn_80020E4C_Arg0 *arg0) {
+u32 __AXGetAuxAInput(struct fn_80020E4C_Arg0 *arg0) {
     if (lbl_801A6AC0 != 0) {
     arg0->unk_0 = (u32)((u8 *)__AXBufferAuxA + (lbl_801A6AE0 * 1920));
     return (u32)arg0;
@@ -127,7 +127,7 @@ u32 fn_80020E4C(struct fn_80020E4C_Arg0 *arg0) {
 }
 
 
-void fn_80020E80(u32 *out) {
+void __AXGetAuxAInputDpl2(u32 *out) {
     *out = (u32)((u8 *)__AXBufferAuxB + lbl_801A6AE0 * 0x780 + 0x500);
 }
 
@@ -136,7 +136,7 @@ struct fn_80020EA0_Arg0 {
 };
 
 
-void fn_80020EA0(struct fn_80020EA0_Arg0 *arg0) {
+void __AXGetAuxAOutput(struct fn_80020EA0_Arg0 *arg0) {
     arg0->unk_0 = (u32)((u8 *)__AXBufferAuxA + (lbl_801A6AE4 * 1920));
 }
 
@@ -145,7 +145,7 @@ struct fn_80020EBC_Arg0 {
 };
 
 
-void fn_80020EBC(struct fn_80020EBC_Arg0 *arg0) {
+void __AXGetAuxAOutputDpl2R(struct fn_80020EBC_Arg0 *arg0) {
     arg0->unk_0 = (u32)(((u8 *)__AXBufferAuxA + (lbl_801A6AE4 * 1920)) + 640);
 }
 
@@ -154,7 +154,7 @@ struct fn_80020EDC_Arg0 {
 };
 
 
-void fn_80020EDC(struct fn_80020EDC_Arg0 *arg0) {
+void __AXGetAuxAOutputDpl2Ls(struct fn_80020EDC_Arg0 *arg0) {
     arg0->unk_0 = (u32)(((u8 *)__AXBufferAuxA + (lbl_801A6AE4 * 1920)) + 1280);
 }
 
@@ -163,7 +163,7 @@ struct fn_80020EFC_Arg0 {
 };
 
 
-void fn_80020EFC(struct fn_80020EFC_Arg0 *arg0) {
+void __AXGetAuxAOutputDpl2Rs(struct fn_80020EFC_Arg0 *arg0) {
     arg0->unk_0 = (u32)(((u8 *)__AXBufferAuxB + (lbl_801A6AE4 * 1920)) + 1280);
 }
 
@@ -171,7 +171,7 @@ struct fn_80020F1C_Arg0 {
     u32 unk_0;
 };
 
-u32 fn_80020F1C(struct fn_80020F1C_Arg0 *arg0) {
+u32 __AXGetAuxBInput(struct fn_80020F1C_Arg0 *arg0) {
     if (lbl_801A6AC4 != 0) {
     arg0->unk_0 = (u32)((u8 *)__AXBufferAuxB + (lbl_801A6AE0 * 1920));
     return (u32)arg0;
@@ -184,7 +184,7 @@ struct fn_80020F50_Arg0 {
 };
 
 
-void fn_80020F50(struct fn_80020F50_Arg0 *arg0) {
+void __AXGetAuxBOutput(struct fn_80020F50_Arg0 *arg0) {
     arg0->unk_0 = (u32)((u8 *)__AXBufferAuxB + (lbl_801A6AE4 * 1920));
 }
 
@@ -193,7 +193,7 @@ struct fn_80020F6C_Arg0 {
 };
 
 
-void fn_80020F6C(struct fn_80020F6C_Arg0 *arg0) {
+void __AXGetAuxBForDPL2(struct fn_80020F6C_Arg0 *arg0) {
     arg0->unk_0 = (u32)((u8 *)__AXBufferAuxB + (lbl_801A6AE8 * 1920));
 }
 
@@ -202,7 +202,7 @@ struct fn_80020F88_Arg0 {
 };
 
 
-void fn_80020F88(struct fn_80020F88_Arg0 *arg0) {
+void __AXGetAuxBOutputDPL2(struct fn_80020F88_Arg0 *arg0) {
     arg0->unk_0 = (u32)((u8 *)__AXBufferAuxB + (lbl_801A6AEC * 1920));
 }
 
@@ -213,7 +213,7 @@ extern void DCFlushRangeNoSync(void *, u32);
 typedef struct AX_AUX_DATA { s32 *l; s32 *r; s32 *s; } AX_AUX_DATA;
 typedef struct AX_AUX_DATA_DPL2 { s32 *l; s32 *r; s32 *ls; s32 *rs; } AX_AUX_DATA_DPL2;
 
-void fn_80020FA4(void) {
+void __AXProcessAux(void) {
     lbl_801A6AD0 = (u8 *)&__AXBufferAuxA[lbl_801A6AE0][0];
     lbl_801A6AD4 = (u8 *)&__AXBufferAuxA[lbl_801A6AE4][0];
     lbl_801A6AD8 = (u8 *)&__AXBufferAuxB[lbl_801A6AE0][0];
@@ -264,12 +264,12 @@ void fn_80020FA4(void) {
     lbl_801A6AF0 %= 3;
 }
 
-void fn_800211E0(u32 arg0, u32 arg1) {
+void AXRegisterAuxACallback(u32 arg0, u32 arg1) {
     lbl_801A6AC0 = (void (*)(void *, u32))arg0;
     lbl_801A6AC8 = arg1;
 }
 
-void fn_800211EC(u32 arg0, u32 arg1) {
+void AXRegisterAuxBCallback(u32 arg0, u32 arg1) {
     lbl_801A6AC4 = (void (*)(void *, u32))arg0;
     lbl_801A6ACC = arg1;
 }

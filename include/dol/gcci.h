@@ -9,21 +9,21 @@ typedef struct GcCiReadMode {
 } GcCiReadMode;
 
 extern GcCiReadMode lbl_801322C8;
-void fn_800565F0(u32 unused0, u32 unused1, u32 unused2, s32 synchronous);
+void gcCiSetRdMode(u32 unused0, u32 unused1, u32 unused2, s32 synchronous);
 
-CvFsInterface* fn_80056584(void);
-void fn_8005640C(void);
-void fn_800563F8(CvFsErrorCallback callback, void* object);
-int fn_80056294(const char* filename);
-void* fn_80056084(const char* filename, void* parameter, int mode);
-void fn_80055EC0(void* object);
-int fn_80055DF4(void* object, int offset, int origin);
-int fn_80055D94(void* object);
-int fn_8005596C(void* object, int sectors, void* buffer);
-void fn_800557CC(void* object);
-CvFsStatus fn_80055768(void* object);
-int fn_80055708(void* object);
-void fn_80055624(void* object, int sector_length);
-int fn_800555C4(void* object);
+CvFsInterface* gcCiGetInterface(void);
+void gcCiExecServer(void);
+void gcCiEntryErrFunc(CvFsErrorCallback callback, void* object);
+int gcCiGetFileSize(const char* filename);
+void* gcCiOpen(const char* filename, void* parameter, int mode);
+void gcCiClose(void* object);
+int gcCiSeek(void* object, int offset, int origin);
+int gcCiTell(void* object);
+int gcCiReqRd(void* object, int sectors, void* buffer);
+void gcCiStopTr(void* object);
+CvFsStatus gcCiGetStat(void* object);
+int gcCiGetSctLen(void* object);
+void gcCiSetSctLen(void* object, int sector_length);
+int gcCiGetNumTr(void* object);
 
 #endif

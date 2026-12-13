@@ -3257,10 +3257,10 @@ extern void fn_1_AFC8(camera_update_transition_Camera *);
 extern void fn_1_B81C(Vec3f_635BC *, Vec3f_635BC *, s32);
 extern void fn_80008BA8(void *, void *, int);
 extern void fn_80008BEC(void *dest, int value, u32 size);
-extern void fn_8003462C(u32,u32,u32);
-extern void fn_8003526C(void *, u8);
-extern void fn_80038EEC(f32, f32, f32, f32, f32, f32);
-extern void fn_80038F10(void *);
+extern void GXBegin(u32,u32,u32);
+extern void GXCopyTex(void *, u8);
+extern void GXSetViewport(f32, f32, f32, f32, f32, f32);
+extern void GXGetViewportv(void *);
 extern void fn_8006E250(void *, void *);
 extern void fn_8006E294(void *);
 extern void fn_8006E2B0(Fn5D91CVec *, Fn5D91CVec *);
@@ -7771,12 +7771,12 @@ void fn_1_620C8(void *arg0)
     f32 col;
     f32 vp[6];
 
-    fn_80038F10(vp);
+    GXGetViewportv(vp);
     w = ((vp[2] < 40.0f) ? vp[2] : 40.0f);
     h = ((vp[3] < 28.0f) ? vp[3] : 28.0f);
     hw = w >> 1;
     hh = h >> 1;
-    fn_80038EEC(vp[0], vp[1], w, h, 0.0f, 1.0f);
+    GXSetViewport(vp[0], vp[1], w, h, 0.0f, 1.0f);
     fn_80074188((s32)vp[0], (s32)vp[1], w, h);
     col = *(f32 *)((u8 *)arg0 + 0xB4);
     obj = *(void **)((u8 *)arg0 + 0x34);
@@ -7796,9 +7796,9 @@ void fn_1_620C8(void *arg0)
     fn_80074918(1, 3, 1);
     fn_80074300((s32)vp[0], (s32)vp[1], w, h);
     fn_80074438(hw, hh, 0, 1);
-    fn_8003526C(*(void **)((u8 *)tex + 0x20), 1);
+    GXCopyTex(*(void **)((u8 *)tex + 0x20), 1);
     GXInitTexObj((Sig_GXInitTexObj_GXTexObj *)tex, *(void **)((u8 *)tex + 0x20), hw, hh, 0, 0, 0, 0);
-    fn_80038EEC(vp[0], vp[1], vp[2], vp[3], vp[4], vp[5]);
+    GXSetViewport(vp[0], vp[1], vp[2], vp[3], vp[4], vp[5]);
     fn_80074188((s32)vp[0], (s32)vp[1], (s32)vp[2], (s32)vp[3]);
 }
 /* fzgx:end fn_1_620C8 */
@@ -7829,7 +7829,7 @@ fn_800724C8();
 fn_8007245C(0xa00);
 fn_80074918(1,7,0);
 GXLoadPosMtxImm(lbl_801A6D00,0);
-fn_8003462C(0x98,0,42);
+GXBegin(0x98,0,42);
 center=0.0f;
 for(i=0;i<=20;i++){
  inneralpha=((u8)center);
@@ -7845,7 +7845,7 @@ GXWGFifo.f32=y2;
 GXWGFifo.f32=0.0f;
 GXColor4u8(0, 0, 0, (alpha & 0xFF));
 }
-fn_8003462C(0x98,0,42);
+GXBegin(0x98,0,42);
 center=0.0f;
 
 for(i=0;i<=20;i++){
@@ -7879,12 +7879,12 @@ void fn_1_62794(void *arg0) {
     f32 loc_10[6];
 
     buf = lbl_801A63D0;
-    fn_80038F10(loc_44);
+    GXGetViewportv(loc_44);
     w = (s32)((2)[loc_44]) >> 1;
     h = (s32)((3)[loc_44]) >> 1;
     fn_80074300((s32)((0)[loc_44]), (s32)((1)[loc_44]), (s32)((2)[loc_44]), (s32)((3)[loc_44]));
     fn_80074438(w, h, 4, 1);
-    fn_8003526C(buf, 0);
+    GXCopyTex(buf, 0);
     GXInitTexObj(&loc_5C, buf, w, h, 4, 0, 0, 0);
     fn_80072864(0);
     GXGetProjectionv(loc_28);

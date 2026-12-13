@@ -37,7 +37,7 @@
       "ARStartDMA": "ARStartDMA",
       "OSDisableInterrupts": "OSDisableInterrupts",
       "OSRestoreInterrupts": "OSRestoreInterrupts",
-      "__ARQCallbackHack": "fn_80020460",
+      "__ARQCallbackHack": "__ARQCallbackHack",
       "__ARQCallbackHi": "lbl_801A6A18",
       "__ARQRequestPendingHi": "lbl_801A6A10",
       "__ARQRequestPendingLo": "lbl_801A6A14",

@@ -267,7 +267,7 @@ static u8 __MIXAIVolumeTable[50] = {
     227, 255,
 };
 
-void fn_80025D5C(struct MIXChannel *channel);
+void __MIXSetPan(struct MIXChannel *channel);
 
 static inline u32 __MIXGetVolume(s32 attenuation) {
     u32 volume;
@@ -350,7 +350,7 @@ typedef struct SoundEntry {
 
 
 
-void fn_80025D5C(struct MIXChannel *channel) {
+void __MIXSetPan(struct MIXChannel *channel) {
     Fn80025D5CObject *obj = (Fn80025D5CObject *)channel;
     u32 x = obj->x;
     u32 y = obj->y;
@@ -392,7 +392,7 @@ typedef struct {
 
 
 
-void fn_80025E18(void) {
+void MIXInit(void) {
     s32 i;
 
     for (i = 0; i < 64; i++) {
@@ -413,25 +413,25 @@ void fn_80025E18(void) {
         lbl_80176160[i].vR = 0;
         lbl_80176160[i].vL = 0;
         lbl_80176160[i].v = 0;
-        fn_80025D5C(&lbl_80176160[i]);
+        __MIXSetPan(&lbl_80176160[i]);
     }
     lbl_801A6B80 = 0;
     lbl_801A6B84 = 0;
     lbl_801A6B88 = 1;
 }
 
-void fn_80025EE0(void) {
+void MIXQuit(void) {
 }
 
-void fn_80025EE4(u32 arg0) {
+void MIXSetSoundMode(u32 arg0) {
     lbl_801A6B88 = arg0;
 }
 
-u32 fn_80025EEC(void) {
+u32 MIXGetSoundMode(void) {
     return lbl_801A6B88;
 }
 
-void fn_80025EF4(AXVPB *voice, u32 mode, int input, int aux_a, int aux_b, int pan, int surround_pan,
+void MIXInitChannel(AXVPB *voice, u32 mode, int input, int aux_a, int aux_b, int pan, int surround_pan,
                  int fader) {
     struct MIXChannel *channel;
     BOOL enabled;
@@ -446,7 +446,7 @@ void fn_80025EF4(AXVPB *voice, u32 mode, int input, int aux_a, int aux_b, int pa
     channel->pan = pan;
     channel->surround_pan = surround_pan;
     channel->fader = fader;
-    fn_80025D5C(channel);
+    __MIXSetPan(channel);
     if (channel->mode & 4) {
         channel->v = 0;
     } else {
@@ -591,14 +591,14 @@ struct fn_80026DB8_Arg0 {
     u32 unk_18;
 };
 
-u32 fn_80026D70(struct fn_80026D70_Arg0 *arg0) {
+u32 MIXReleaseChannel(struct fn_80026D70_Arg0 *arg0) {
     u32 v0;
     v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     *(u32 *)((u8 *)v0 + 0) = 0;
     return v0;
 }
 
-u32 fn_80026D90(struct fn_80026D90_Arg0 *arg0, u32 arg1) {
+u32 MIXSetInput(struct fn_80026D90_Arg0 *arg0, u32 arg1) {
     u32 v0;
     v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     *(u32 *)((u8 *)v0 + 8) = arg1;
@@ -606,7 +606,7 @@ u32 fn_80026D90(struct fn_80026D90_Arg0 *arg0, u32 arg1) {
     return v0;
 }
 
-u32 fn_80026DB8(struct fn_80026DB8_Arg0 *arg0) {
+u32 MIXGetInput(struct fn_80026DB8_Arg0 *arg0) {
     return *(u32 *)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96) + 8);
 }
 
@@ -615,7 +615,7 @@ struct fn_80026DD4_Arg0 {
     u32 unk_18;
 };
 
-u32 fn_80026DD4(struct fn_80026DD4_Arg0 *arg0) {
+u32 MIXAuxAPostFader(struct fn_80026DD4_Arg0 *arg0) {
     u32 v0;
     v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     *(u32 *)((u8 *)v0 + 4) = (lbl_80176160[arg0->unk_18].mode & ~0x1);
@@ -628,7 +628,7 @@ struct fn_80026E04_Arg0 {
     u32 unk_18;
 };
 
-u32 fn_80026E04(struct fn_80026E04_Arg0 *arg0) {
+u32 MIXAuxAPreFader(struct fn_80026E04_Arg0 *arg0) {
     u32 v0;
     v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     *(u32 *)((u8 *)v0 + 4) = ((lbl_80176160[arg0->unk_18].mode | 0x40000000) | 1);
@@ -640,7 +640,7 @@ struct fn_80026E2C_Arg0 {
     u32 unk_18;
 };
 
-u32 fn_80026E2C(struct fn_80026E2C_Arg0 *arg0, u32 arg1) {
+u32 MIXSetAuxA(struct fn_80026E2C_Arg0 *arg0, u32 arg1) {
     u32 v0;
     v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     *(u32 *)((u8 *)v0 + 12) = arg1;
@@ -648,7 +648,7 @@ u32 fn_80026E2C(struct fn_80026E2C_Arg0 *arg0, u32 arg1) {
     return v0;
 }
 
-void fn_80026E54(AXVPB *p) {
+void MIXAuxBPostFader(AXVPB *p) {
     struct MIXChannel *c = &lbl_80176160[p->index];
     c->mode &= ~2;
     c->mode |= 0x40000000;
@@ -659,7 +659,7 @@ struct fn_80026E84_Arg0 {
     u32 unk_18;
 };
 
-u32 fn_80026E84(struct fn_80026E84_Arg0 *arg0) {
+u32 MIXAuxBPreFader(struct fn_80026E84_Arg0 *arg0) {
     u32 v0;
     v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     *(u32 *)((u8 *)v0 + 4) = ((lbl_80176160[arg0->unk_18].mode | 0x40000000) | 2);
@@ -671,7 +671,7 @@ struct fn_80026EAC_Arg0 {
     u32 unk_18;
 };
 
-u32 fn_80026EAC(struct fn_80026EAC_Arg0 *arg0, u32 arg1) {
+u32 MIXSetAuxB(struct fn_80026EAC_Arg0 *arg0, u32 arg1) {
     u32 v0;
     if (lbl_801A6B88 == 3) { return (u32)arg0; }
     v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
@@ -695,7 +695,7 @@ struct fn_80026FB8_Arg0 {
     u32 unk_18;
 };
 
-void fn_80026EE0(struct fn_80026EE0_Arg0 *arg0, s32 arg1) {
+void MIXSetPan(struct fn_80026EE0_Arg0 *arg0, s32 arg1) {
     u32 v0;
     v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     if (arg1 < 0) {
@@ -704,11 +704,11 @@ void fn_80026EE0(struct fn_80026EE0_Arg0 *arg0, s32 arg1) {
         arg1 = 127;
     }
     *(u32 *)((u8 *)v0 + 20) = arg1;
-    fn_80025D5C((struct MIXChannel *)v0);
+    __MIXSetPan((struct MIXChannel *)v0);
     *(u32 *)((u8 *)v0 + 4) = (*(u32 *)((u8 *)v0 + 4) | 0x40000000);
 }
 
-void fn_80026F4C(struct fn_80026F4C_Arg0 *arg0, s32 arg1) {
+void MIXSetSPan(struct fn_80026F4C_Arg0 *arg0, s32 arg1) {
     u32 v0;
 
     v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
@@ -718,11 +718,11 @@ void fn_80026F4C(struct fn_80026F4C_Arg0 *arg0, s32 arg1) {
         arg1 = 0x7f;
     }
     *(s32 *)((u8 *)v0 + 24) = arg1;
-    fn_80025D5C((struct MIXChannel *)v0);
+    __MIXSetPan((struct MIXChannel *)v0);
     *(u32 *)((u8 *)v0 + 4) = (*(u32 *)((u8 *)v0 + 4) | 0x40000000);
 }
 
-u32 fn_80026FB8(struct fn_80026FB8_Arg0 *arg0, u32 arg1) {
+u32 MIXSetFader(struct fn_80026FB8_Arg0 *arg0, u32 arg1) {
     u32 v0;
     v0 = (u32)((u8 *)&lbl_80176160 + (arg0->unk_18 * 96));
     *(u32 *)((u8 *)v0 + 28) = arg1;
@@ -742,7 +742,7 @@ static inline s32 get_curve(s32 idx) {
     return r;
 }
 
-void fn_80026FE0(void) {
+void MIXUpdateSettings(void) {
     SoundEntry *e;
     s32 f6;
     SoundChan *c;

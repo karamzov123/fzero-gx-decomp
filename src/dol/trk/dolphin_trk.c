@@ -20,9 +20,9 @@ u32 lbl_8015B898[16] = {
 };
 extern u8 gTRKInterruptVectorTable[];
 
-extern u32 fn_8008B0E0(void);
-extern void fn_8008AFF0(u32, u32);
-extern u32 fn_8008D440(void);
+extern u32 __TRK_get_MSR(void);
+extern void TRK_flush_cache(u32, u32);
+extern u32 EnableEXI2Interrupts(void);
 
 void TRKSaveExtended1Block(void);
 void InitMetroTRKCommTable(int hwId);
@@ -122,13 +122,13 @@ L_8008CFD4:
 s32 TRKInitializeTarget(void) {
     u32 t0;
     gTRKState.unk_98 = 1;
-    t0 = fn_8008B0E0();
+    t0 = __TRK_get_MSR();
     gTRKState.unk_8C = t0;
     lbl_801A5638[0].unk_0 = 0xE0000000;
     return 0;
 }
 
-/* WARNING: compiler-diff device, not original code: use_lmw_stmw on for fn_8008D028 only. Without it the
+/* WARNING: compiler-diff device, not original code: use_lmw_stmw on for __TRK_copy_vectors only. Without it the
  * prologue/epilogue differ (264 diff lines); it is the only function in this TU that saves several
  * GPRs, so it may be MetroTRK's real build setting (other projects build MetroTRK with -use_lmw_stmw on). */
 #pragma use_lmw_stmw on
@@ -146,11 +146,11 @@ static inline u32 TRKTargetTranslate(u32 address) {
 static inline void TRK_copy_vector(u32 offset) {
     void *destination = (void *)TRKTargetTranslate(offset);
 
-    fn_800035C0(destination, gTRKInterruptVectorTable + offset, 0x100);
-    fn_8008AFF0((u32)destination, 0x100);
+    TRK_memcpy(destination, gTRKInterruptVectorTable + offset, 0x100);
+    TRK_flush_cache((u32)destination, 0x100);
 }
 
-void fn_8008D028(void) {
+void __TRK_copy_vectors(void) {
     u32 mask_address;
     u32 *offsets;
     s32 index;
@@ -198,12 +198,12 @@ u32 fn_8008D154(u32 arg0) {
 }
 
 void EnableMetroTRKInterrupts(void) {
-    fn_8008D440();
+    EnableEXI2Interrupts();
 }
 
 extern void OSResetSystem(int, u32, int);
 
 /* MetroTRK reset entry reached from the .init vector table. */
-__declspec(section ".init") void fn_80005518(void) {
+__declspec(section ".init") void __TRK_reset(void) {
     OSResetSystem(0, 0, 0);
 }

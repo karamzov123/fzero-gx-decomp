@@ -73,7 +73,7 @@
       },
       {
         "declaration": "EXIControl Ecb[3]",
-        "path": "src/dol/SetExiInterruptMask.c"
+        "path": "src/dol/exi/EXIBios.c"
       },
       {
         "declaration": "EXIControl Ecb[3]",
@@ -1645,7 +1645,7 @@
       },
       {
         "declaration": "u8 lbl_8015CC10[160]",
-        "path": "src/dol/fn_800137C4.c"
+        "path": "src/dol/si/SISteeringAuto.c"
       }
     ],
     "definition": "u8 lbl_8015CC10[160]",

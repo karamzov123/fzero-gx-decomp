@@ -111,12 +111,12 @@ extern void C_MTXFrustum(void *, f32, f32, f32, f32, f32, f32);
 extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_80007C2C(void);
-extern void fn_80015C1C(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
-extern void fn_8003462C(u32 type, u32 vtxfmt, u16 nverts);
-extern void fn_8003526C(void *, u8);
-extern u32 fn_800371F8(u32, void *);
-extern void fn_80038EEC(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z);
-extern void fn_80038F10(f32 *out);
+extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
+extern void GXBegin(u32 type, u32 vtxfmt, u16 nverts);
+extern void GXCopyTex(void *, u8);
+extern u32 GXSetTevColor(u32, void *);
+extern void GXSetViewport(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z);
+extern void GXGetViewportv(f32 *out);
 extern void fn_8006F1F0(CasVec *, CasVec *, CasVec *);
 extern void fn_800720B0(s32 arg0);
 extern void fn_80072270(void *);
@@ -274,13 +274,13 @@ void fn_1_FC760(CasManager *arg0, CasView *arg1) {
     u32 loc_20, loc_1C, loc_18, loc_14;
     CasColor loc_10;
 
-    fn_80038F10(loc_40);
+    GXGetViewportv(loc_40);
     GXGetScissor(&loc_20, &loc_1C, &loc_18, &loc_14);
     GXGetProjectionv(loc_24);
     v0 = 0.5f;
     v1 = arg1->unk_40E4;
     v2 = arg1->unk_40E8;
-    fn_80015C1C(loc_88.m, -v2, v2, -v1, v1, lbl_1_bss_850D4, v0, v0, v0, v0);
+    C_MTXLightFrustum(loc_88.m, -v2, v2, -v1, v1, lbl_1_bss_850D4, v0, v0, v0, v0);
     near = lbl_1_bss_850D4;
     far = lbl_1_bss_850D8;
     range = far - near;
@@ -296,7 +296,7 @@ void fn_1_FC760(CasManager *arg0, CasView *arg1) {
     lbl_8006DFFC(&loc_58, &arg1->unk_A0, &arg1->unk_70);
     C_MTXFrustum(loc_B8, arg1->unk_40E8, -arg1->unk_40E8, -arg1->unk_40E4, arg1->unk_40E4, lbl_1_bss_850D4, lbl_1_bss_850D8);
     fn_800737E4(loc_B8, 0);
-    fn_80038EEC(0.0f, 0.0f, 128.0f, 128.0f, 0.0f, 1.0f);
+    GXSetViewport(0.0f, 0.0f, 128.0f, 128.0f, 0.0f, 1.0f);
     fn_80074188(0, 0, 128, 128);
     fn_80074300(0, 0, 128, 128);
     fn_80074438(128, 128, 17, 0);
@@ -305,16 +305,16 @@ void fn_1_FC760(CasManager *arg0, CasView *arg1) {
         loc_10 = black;
     }
     fn_800744F8(&loc_10, 0xffffff);
-    fn_8003526C(arg1->unk_E0, 1);
+    GXCopyTex(arg1->unk_E0, 1);
     fn_80007C2C();
     lbl_8006DBAC(&arg1->unk_A0);
     arg0->render(arg0, arg1);
     DCInvalidateRange(arg1->unk_E0, lbl_1_bss_85200);
-    fn_8003526C(arg1->unk_E0, 1);
+    GXCopyTex(arg1->unk_E0, 1);
     GXInitTexObj(arg1, arg1->unk_E0, 128, 128, 1, 0, 0, 0);
     GXInitTexObjLOD(arg1, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     GXInvalidateTexAll();
-    fn_80038EEC(loc_40[0], loc_40[1], loc_40[2], loc_40[3], loc_40[4], loc_40[5]);
+    GXSetViewport(loc_40[0], loc_40[1], loc_40[2], loc_40[3], loc_40[4], loc_40[5]);
     fn_80074188(loc_20, loc_1C, loc_18, loc_14);
     fn_80072270(loc_24);
 }
@@ -508,7 +508,7 @@ allowed:
         fn_800747D0(4, 0, 0, 0, 0, 2, 2);
         c = white;
     }
-    fn_800371F8(0, &c);
+    GXSetTevColor(0, &c);
     fn_80074918(1, 7, 0);
     fn_800720B0(0);
     fn_80072864(2);
@@ -638,7 +638,7 @@ void fn_1_FD3A8(CasTex *arg0, f32 arg1) {
     lbl_8006DBAC(&loc_78);
     mathutil_mtxA_translate_z(-v9);
     lbl_8006DB74(&loc_48); lbl_8006DCA4(); lbl_8006DFC4(&loc_48); fn_80072558();
-    { f32 h = 0.5f; fn_80015C1C(loc_18.m, v5, v6, v4, v3, lbl_1_bss_850D4, h, h, h, h); }
+    { f32 h = 0.5f; C_MTXLightFrustum(loc_18.m, v5, v6, v4, v3, lbl_1_bss_850D4, h, h, h, h); }
     lbl_8006DBAC(&loc_18); lbl_8006DFC4(&lbl_801A6D00[2]);
     mathutil_mtxA_translate_z(5.0f - v9);
     GXInitTexObj(lbl_1_data_3EFA8[0]->texobj2, arg0->image, 64, 64, 5, 0, 0, 0);
@@ -648,7 +648,7 @@ void fn_1_FD3A8(CasTex *arg0, f32 arg1) {
         CasColor grey = {0x80, 0x80, 0x80, 0x80};
         loc_10[0] = grey;
     }
-    fn_80074788(1); fn_800747D0(4, 0, 0, 0, 0, 2, 2); loc_10[1] = loc_10[0]; fn_800371F8(1, &loc_10[1]);
+    fn_80074788(1); fn_800747D0(4, 0, 0, 0, 0, 2, 2); loc_10[1] = loc_10[0]; GXSetTevColor(1, &loc_10[1]);
     fn_80074918(1, 7, 0); fn_800728A8(1, 4, 5, 0); fn_800720B0(0); fn_80072864(2);
     fn_80073778(lbl_1_data_3EFA8[0]->texobj2, 0);
     GXLoadTexMtxImm(lbl_801A6D00, 30, 0);
@@ -656,7 +656,7 @@ void fn_1_FD3A8(CasTex *arg0, f32 arg1) {
     fn_80072AB0(0, 0, 0); fn_800734A8(0, 0, 0, 4); fn_80072C24(0, 2, 8, 3, 15);
     fn_80072D64(0, 0, 0, 0, 1, 0); fn_80072CC4(0, 7, 4, 1, 7); fn_80072E20(0, 0, 0, 0, 1, 0);
     v9 = cas_depth(v9) / lbl_1_bss_850D4;
-    fn_8003462C(128, 0, 4);
+    GXBegin(128, 0, 4);
     {
         f32 a = v9 * v4; f32 c = v9 * v6; f32 d = v9 * v3; f32 b = v9 * v5;
         GXPosition3f32(a, b, 0.0f);

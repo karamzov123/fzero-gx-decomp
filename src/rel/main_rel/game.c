@@ -11,7 +11,7 @@
  * s32 result where the other file returns u32 (fn_1_467F4, fn_1_13018, ghost_test_record_flag0, fn_1_F9D44,
  * fn_1_F22D4), u8 fn_1_F45B4, s8 parameter of fn_1_86900 (each call sign-extends the argument), int parameter of
  * fn_1_8627C, GXColor * parameter of fn_1_49F0 and fn_1_49514, char * result of fn_1_7F58C, typed parameters of
- * fn_1_3F8C, fn_1_45D0, fn_1_12F28C, fn_1_12F30C, fn_800713E0 and fn_8004CD70. */
+ * fn_1_3F8C, fn_1_45D0, fn_1_12F28C, fn_1_12F30C, fn_800713E0 and ADXT_Create. */
 typedef struct GameCar GameCar;
 typedef struct RaceBuf RaceBuf;
 typedef struct BurnerSlot BurnerSlot;
@@ -5189,13 +5189,13 @@ extern u32 fn_800075AC(u32, u32, u32);
 extern void fn_80007AB4(u32 *arg0);
 extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern void fn_80008BEC(void *dest, int value, u32 size);
-extern u32 fn_80008E84(u32);
+extern u32 OSSetCurrentHeap(u32);
 extern u32 fn_80008F88(u32 start, u32 end);
-extern void fn_80009064(u32);
-extern u32 fn_800090A4(u32 heap);
-extern void fn_8003462C(u32 arg0, u32 arg1, u32 arg2);
-extern s32 fn_8004BD5C(struct Sig_fn_8004BD5C_fn_8004BD5C_Arg0 *);
-extern u32 fn_8004CD70(int arg0, void* arg1, u32 size);
+extern void OSDestroyHeap(u32);
+extern u32 OSCheckHeap(u32 heap);
+extern void GXBegin(u32 arg0, u32 arg1, u32 arg2);
+extern s32 ADXT_IsReadyPlayStart(struct Sig_fn_8004BD5C_fn_8004BD5C_Arg0 *);
+extern u32 ADXT_Create(int arg0, void* arg1, u32 size);
 extern void fn_80067344(int arg0, int arg1, u32 arg2, int arg3);
 extern void fn_8006CE1C(f32);
 extern void fn_8006E250(void *arg0, void *arg1);
@@ -5367,8 +5367,8 @@ extern void lbl_8006E1D8(void *arg0, f32 arg1, f32 arg2, f32 arg3);
 extern void lbl_8006E1F0(void *, f32, f32, f32);
 extern u32 lbl_801A63C0;
 extern void *lbl_801A63D0;
-/* The current heap handle of the DOL's allocator (a locked copy of the SDK's OSAlloc.c: fn_80008EC8 = OSInitAlloc sets it
-   to -1, fn_80008E84 = OSSetCurrentHeap). The SDK declares its __OSCurrHeap with the same qualifier. Every real use is
+/* The current heap handle of the DOL's allocator (a locked copy of the SDK's OSAlloc.c: OSInitAlloc = OSInitAlloc sets it
+   to -1, OSSetCurrentHeap = OSSetCurrentHeap). The SDK declares its __OSCurrHeap with the same qualifier. Every real use is
    the load `lis; addi; lwz 0(rX)`. */
 /* fzgx-allow: S2 the SDK's OSAlloc.c declares the current heap handle volatile */
 extern volatile u32 lbl_801A6410;
@@ -7757,7 +7757,7 @@ void fn_1_2FDBC(struct fn_1_2FDBC_arg *arg0) {
    lbl_1_bss_25C84 here, between 25C48 (fn_1_2FDBC) and 25CA4 (fn_1_30054), as retail has it. */
 static void game_save_heap_free(u32 heap)
 {
-    lbl_1_bss_25C84[heap] = fn_800090A4(heap);
+    lbl_1_bss_25C84[heap] = OSCheckHeap(heap);
 }
 /* fzgx:end fn_1_2FDBC */
 
@@ -7822,10 +7822,10 @@ void fn_1_30054(void)
 
     fn_1_411A4(2);
     game_heap_report(lbl_801A6410);
-    t = fn_80008E84(lbl_1_bss_25CCC);
+    t = OSSetCurrentHeap(lbl_1_bss_25CCC);
     fn_1_7ACDC(lbl_1_bss_3C30.unk_6);
     game_heap_report(lbl_801A6410);
-    fn_80008E84(t);
+    OSSetCurrentHeap(t);
 
     fn_1_12EF80(lbl_1_bss_3C30.unk_6, &a, &b);
     if (a != -1) {
@@ -8312,11 +8312,11 @@ void fn_1_3181C(void)
             }
         }
     }
-    heap = fn_80008E84(lbl_1_bss_262F8);
+    heap = OSSetCurrentHeap(lbl_1_bss_262F8);
     res = fn_1_83070(lbl_1_bss_25B88, lbl_1_bss_25CA4, lbl_1_bss_25E9C,
                      lbl_1_bss_3C30.unk_9);
     game_heap_report(lbl_801A6410);
-    fn_80008E84(heap);
+    OSSetCurrentHeap(heap);
     for (i = 0; i < lbl_1_bss_3C30.unk_9; i++) {
         pl = &lbl_1_bss_3C30.unk_D4[i];
         pl->unk_0 = (u32)res[i].unk_3C;
@@ -9519,10 +9519,10 @@ void fn_1_34F38(InitObj *obj)
 
     if (obj != NULL) {
         if (obj->unk_0 == 0) {
-            obj->unk_0 = fn_8004CD70(2, obj->unk_10, sizeof(obj->unk_10));
+            obj->unk_0 = ADXT_Create(2, obj->unk_10, sizeof(obj->unk_10));
         }
         if (obj->unk_4 == 0) {
-            obj->unk_4 = fn_8004CD70(2, obj->unk_4A258, sizeof(obj->unk_4A258));
+            obj->unk_4 = ADXT_Create(2, obj->unk_4A258, sizeof(obj->unk_4A258));
         }
     }
     fn_1_A2E24(0x10, 0xA0100000, 0x7F);
@@ -9606,7 +9606,7 @@ static void game_start_burner(void)
 {
     u32 saved;
 
-    saved = fn_80008E84(lbl_1_bss_262F8);
+    saved = OSSetCurrentHeap(lbl_1_bss_262F8);
     fn_1_981C4();
     game_heap_report(lbl_801A6410);
     fn_1_435C(lbl_1_bss_25B88);
@@ -9618,7 +9618,7 @@ static void game_start_burner(void)
     fn_1_12AF64();
     fn_1_835E0(&lbl_1_bss_3C30, lbl_1_bss_25B88, fn_1_32A40);
     fn_1_8176C(fn_1_331EC);
-    fn_80008E84(saved);
+    OSSetCurrentHeap(saved);
     fn_1_14A00C();
     fn_1_435C(lbl_1_bss_25B88);
     fn_1_3F8C("GameResultCtrl", fn_1_14A028, &lbl_1_bss_3C30, 25);
@@ -10545,11 +10545,11 @@ void fn_1_37E98(void) {
                 fn_1_D1F88();
                 lbl_1_bss_25E88 = 0;
             }
-            saved = fn_80008E84(lbl_1_bss_262F8);
+            saved = OSSetCurrentHeap(lbl_1_bss_262F8);
             fn_1_85878();
             fn_1_982C4();
-            fn_80008E84(saved);
-            fn_80009064(lbl_1_bss_262F8);
+            OSSetCurrentHeap(saved);
+            OSDestroyHeap(lbl_1_bss_262F8);
             fn_1_46B4(lbl_801A6410, lbl_1_bss_26C18, "game.c", 5986);
             fn_1_58854();
             if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12 && !(lbl_1_bss_3C30.unk_0 & 0x400000)) {
@@ -10569,9 +10569,9 @@ void fn_1_37E98(void) {
             lbl_1_bss_3C18 = 0;
         }
         fn_1_C6F80(0);
-        saved = fn_80008E84(lbl_1_bss_25CCC);
+        saved = OSSetCurrentHeap(lbl_1_bss_25CCC);
         fn_1_79100();
-        fn_80008E84(saved);
+        OSSetCurrentHeap(saved);
         fn_1_412A0(2);
         fn_1_E35F0();
         fn_1_435C(lbl_1_bss_25CA4);
@@ -10603,7 +10603,7 @@ void fn_1_37E98(void) {
             lbl_1_bss_3C1C = 0;
         }
         fn_1_410A0();
-        fn_80009064(lbl_1_bss_25CCC);
+        OSDestroyHeap(lbl_1_bss_25CCC);
         fn_1_46B4(lbl_801A6410, lbl_1_bss_26C40, "game.c", 7392);
         fn_1_D17E8();
         if (lbl_1_bss_3C10 == 0) {
@@ -10669,7 +10669,7 @@ void fn_1_382C4(void) {
     fn_1_47E54(0xA1);
     fn_1_41104(1);
     fn_1_3F75C();
-    saved = fn_80008E84(lbl_1_bss_25CCC);
+    saved = OSSetCurrentHeap(lbl_1_bss_25CCC);
     fn_1_47F74(0x9A);
     if (lbl_1_bss_3C30.unk_8 == 1) {
         fn_1_47F74(0x9B);
@@ -10680,7 +10680,7 @@ void fn_1_382C4(void) {
     fn_1_47F74(fn_1_402A4(lbl_1_bss_3C30.unk_6));
     fn_1_411A4(1);
     fn_1_12F28C(lbl_1_bss_25CA4, &lbl_1_bss_26C6C, 7, &lbl_1_bss_3C30.unk_6);
-    fn_80008E84(saved);
+    OSSetCurrentHeap(saved);
     fn_1_159478(2, 0, 1);
     fn_1_4310(-0x89);
     fn_1_3F5F8();
@@ -10719,7 +10719,7 @@ void fn_1_385A4(void)
 
     fn_1_A8F78();
     fn_1_1596DC(2);
-    saved = fn_80008E84(lbl_1_bss_25CCC);
+    saved = OSSetCurrentHeap(lbl_1_bss_25CCC);
     fn_1_12F30C(lbl_1_bss_25CA4, &lbl_1_bss_26C6C);
     fn_1_412A0(1);
     fn_1_48140(0xa1);
@@ -10730,7 +10730,7 @@ void fn_1_385A4(void)
         fn_1_48140(0x9d);
     }
     fn_1_48140(0x9a);
-    fn_80008E84(saved);
+    OSSetCurrentHeap(saved);
     fn_1_3F75C();
     if (lbl_1_data_5B7C == 1) {
         lbl_1_bss_26C6A = 1;
@@ -10822,7 +10822,7 @@ void fn_1_3867C(void) {
             }
         }
     }
-    saved = fn_80008E84(lbl_1_bss_25CCC);
+    saved = OSSetCurrentHeap(lbl_1_bss_25CCC);
     fn_1_12B120(&lbl_1_bss_26C70, lbl_1_bss_25B88, lbl_1_bss_25CA4,
                 lbl_1_bss_381C0, lbl_1_bss_381D0,
                 &lbl_1_bss_381F0);
@@ -10833,7 +10833,7 @@ void fn_1_3867C(void) {
         fn_1_47F74(0x9D);
     }
     fn_1_411A4(1);
-    fn_80008E84(saved);
+    OSSetCurrentHeap(saved);
     fn_1_159478(2, 0, 1);
     fn_1_3F75C();
     if (lbl_1_bss_26C6A != 0) {
@@ -10961,10 +10961,10 @@ void fn_1_38CF4(void) {
         }
     }
 
-    save = fn_80008E84(lbl_1_bss_25CCC);
+    save = OSSetCurrentHeap(lbl_1_bss_25CCC);
     fn_1_12B3F8(&lbl_1_bss_26C70, lbl_1_bss_25B88, lbl_1_bss_25CA4,
                 lbl_1_bss_381C0, lbl_1_bss_381D0, &lbl_1_bss_381F0);
-    fn_80008E84(save);
+    OSSetCurrentHeap(save);
 
     for (i = 0; i < 4; i++) {
         car = fn_1_86900(i);
@@ -10993,7 +10993,7 @@ void fn_1_38CF4(void) {
 
     fn_1_1596DC(2);
     fn_1_48140(0xA1);
-    save2 = fn_80008E84(lbl_1_bss_25CCC);
+    save2 = OSSetCurrentHeap(lbl_1_bss_25CCC);
     fn_1_412A0(1);
     if (single) {
         fn_1_48140(0x9B);
@@ -11001,7 +11001,7 @@ void fn_1_38CF4(void) {
         fn_1_48140(0x9D);
     }
     fn_1_48140(0x9A);
-    fn_80008E84(save2);
+    OSSetCurrentHeap(save2);
     fn_1_A8F78();
     if (lbl_1_bss_25E70 != 0) {
         fn_1_30054();
@@ -11081,7 +11081,7 @@ void fn_1_391F0(void)
     if (lbl_1_bss_6F31A != 0) {
         done = 1;
     } else {
-        done = fn_8004BD5C(lbl_1_bss_6EAD0.unk_0->unk_0);
+        done = ADXT_IsReadyPlayStart(lbl_1_bss_6EAD0.unk_0->unk_0);
     }
     if (done == 0 && (s8)lbl_1_bss_381F5 != 0) {
         return;
@@ -11337,9 +11337,9 @@ void fn_1_3A044(void) {
             lbl_1_bss_3C18 = 0;
         }
         fn_1_C6F80(0);
-        v = fn_80008E84(lbl_1_bss_25CCC);
+        v = OSSetCurrentHeap(lbl_1_bss_25CCC);
         fn_1_79100();
-        fn_80008E84(v);
+        OSSetCurrentHeap(v);
         fn_1_412A0(2);
         fn_1_E35F0();
         fn_1_435C(lbl_1_bss_25B88);
@@ -11538,9 +11538,9 @@ static inline void game_stage_release(void)
 {
     u32 saved;
 
-    saved = fn_80008E84(lbl_1_bss_25CCC);
+    saved = OSSetCurrentHeap(lbl_1_bss_25CCC);
     fn_1_79100();
-    fn_80008E84(saved);
+    OSSetCurrentHeap(saved);
 }
 
 void fn_1_3AEC4(void) {

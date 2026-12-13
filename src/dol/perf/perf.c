@@ -117,9 +117,9 @@ extern u32 PPCMfpmc1(void);
 extern u32 PPCMfpmc3(void);
 extern u32 PPCMfpmc4(void);
 extern void OSRegisterVersion(const char *);
-extern void fn_80034378(void (*func)(u32));
-extern s32 fn_8003401C(u32);
-extern void fn_80039B38(void);
+extern void GXSetDrawSyncCallback(void (*func)(u32));
+extern s32 GXSetDrawSync(u32);
+extern void GXInitXfRasMetric(void);
 extern u32 OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(u32 level);
 extern void OSReport(const char *, ...);
@@ -127,14 +127,14 @@ extern void *memcpy(void *, const void *, u32);
 extern u64 OSGetTime(void);
 extern void OSSetPeriodicAlarm(void *, u64, u32, u32, void (*)(void));
 extern void OSCancelAlarm(void *);
-extern void fn_8003E9EC(u32 arg0);
+extern void __PERFDrawInit(u32 arg0);
 
-void fn_8003D588(PerfEntry *s, u32 i);
-void fn_8003D698(u32 arg0);
-void fn_8003E13C(void);
-void fn_8003E284(void);
+void PERFGetAllMemMetrics(PerfEntry *s, u32 i);
+void PERFTokenCallback(u32 arg0);
+void PERFStartAutoSample(void);
+void PERFEndAutoSample(void);
 
-void fn_8003D4E0(void) {
+void PERFResetAllMemMetrics(void) {
     __memReg->unk_32 = 0;
     __memReg->unk_34 = 0;
     __memReg->unk_36 = 0;
@@ -157,7 +157,7 @@ void fn_8003D4E0(void) {
     __memReg->unk_56 = 0;
 }
 
-void fn_8003D588(PerfEntry *s, u32 i) {
+void PERFGetAllMemMetrics(PerfEntry *s, u32 i) {
     u32 ctrl;
     u32 ctrh;
 
@@ -204,11 +204,11 @@ void fn_8003D588(PerfEntry *s, u32 i) {
     s->fiReq[i] = ((ctrh << 16) | ctrl);
 }
 
-void fn_8003D690(void (*arg0)(u32)) {
+void PERFSetDrawSyncCallback(void (*arg0)(u32)) {
     lbl_801A6C3C = arg0;
 }
 
-void fn_8003D698(u32 arg0) {
+void PERFTokenCallback(u32 arg0) {
     s32 idx;
     s32 cur;
 
@@ -221,8 +221,8 @@ void fn_8003D698(u32 arg0) {
     }
     if ((arg0 & 0xFFFF) >= 0xf000) {
         if (CurrToken == 0xffff) {
-            fn_8003E284();
-            fn_8003E13C();
+            PERFEndAutoSample();
+            PERFStartAutoSample();
             return;
         }
         idx = (u8)(arg0 & 0xFFFF);
@@ -232,33 +232,33 @@ void fn_8003D698(u32 arg0) {
         lbl_801A6C4C[lbl_801A6C44].entries[idx].unk10 = PPCMfpmc4();
         lbl_801A6C4C[lbl_801A6C44].entries[idx].unk24 = PPCMfpmc3();
         lbl_801A6C4C[lbl_801A6C44].entries[idx].unk34 = PPCMfpmc1();
-        fn_8003D588(&lbl_801A6C4C[lbl_801A6C44].entries[idx], 1);
+        PERFGetAllMemMetrics(&lbl_801A6C4C[lbl_801A6C44].entries[idx], 1);
         if (CurrAutoSample >= 0) {
-            fn_8003E284();
+            PERFEndAutoSample();
         }
         CurrToken = 0xffff;
-        fn_8003E13C();
+        PERFStartAutoSample();
     } else {
         if (CurrToken < 0xffff) {
             cur = (u8)CurrToken;
             lbl_801A6C4C[lbl_801A6C44].entries[cur].unk10 = PPCMfpmc4();
             lbl_801A6C4C[lbl_801A6C44].entries[cur].unk24 = PPCMfpmc3();
             lbl_801A6C4C[lbl_801A6C44].entries[cur].unk34 = PPCMfpmc1();
-            fn_8003D588(&lbl_801A6C4C[lbl_801A6C44].entries[cur], 1);
+            PERFGetAllMemMetrics(&lbl_801A6C4C[lbl_801A6C44].entries[cur], 1);
         } else {
-            fn_8003E284();
+            PERFEndAutoSample();
         }
         cur = (u8)(arg0 & 0xFFFF);
         lbl_801A6C4C[lbl_801A6C44].entries[cur].unk20 = PPCMfpmc3();
         lbl_801A6C4C[lbl_801A6C44].entries[cur].unk30 = PPCMfpmc1();
         lbl_801A6C4C[lbl_801A6C44].entries[cur].unk0C =
             lbl_801A6C4C[lbl_801A6C44].entries[cur].unk1C = PPCMfpmc4();
-        fn_8003D588(&lbl_801A6C4C[lbl_801A6C44].entries[cur], 0);
+        PERFGetAllMemMetrics(&lbl_801A6C4C[lbl_801A6C44].entries[cur], 0);
         CurrToken = (u16)arg0;
     }
 }
 
-u32 fn_8003D918(u32 arg0, u32 arg1, u32 arg2, PerfAllocFn arg3, u32 arg4, u32 arg5) {
+u32 PERFInit(u32 arg0, u32 arg1, u32 arg2, PerfAllocFn arg3, u32 arg4, u32 arg5) {
     u32 size;
     u32 i;
 
@@ -280,13 +280,13 @@ u32 fn_8003D918(u32 arg0, u32 arg1, u32 arg2, PerfAllocFn arg3, u32 arg4, u32 ar
         lbl_801A6C48[i].unk00 = 0;
         lbl_801A6C48[i].unk08 = -1;
     }
-    fn_8003E9EC(arg5);
-    fn_80034378(fn_8003D698);
-    fn_80039B38();
+    __PERFDrawInit(arg5);
+    GXSetDrawSyncCallback(PERFTokenCallback);
+    GXInitXfRasMetric();
     return size;
 }
 
-void fn_8003DB54(u8 arg0, u32 arg1, s32 arg2) {
+void PERFSetEvent(u8 arg0, u32 arg1, s32 arg2) {
     PerfColor c = {255, 25, 0, 200};
 
     lbl_801A6C48[arg0].unk00 = arg1;
@@ -295,15 +295,15 @@ void fn_8003DB54(u8 arg0, u32 arg1, s32 arg2) {
     lbl_801A6C48[arg0].unk0C = c;
 }
 
-void fn_8003DBA0(void) {
+void PERFStartFrame(void) {
     u32 level;
 
     level = OSDisableInterrupts();
     lbl_801A6C40 = 0;
     CurrToken = 0xffff;
-    fn_80034378(fn_8003D698);
+    GXSetDrawSyncCallback(PERFTokenCallback);
     lbl_801A6C4C[lbl_801A6C44].unk04 = 0;
-    fn_8003D4E0();
+    PERFResetAllMemMetrics();
     GXClearGPMetric();
     PPCMtpmc1(0);
     PPCMtpmc2(0);
@@ -311,18 +311,18 @@ void fn_8003DBA0(void) {
     PPCMtpmc4(0);
     PPCMtmmcr0(0x8b);
     PPCMtmmcr1(0x78400000);
-    fn_8003E13C();
+    PERFStartAutoSample();
     OSRestoreInterrupts(level);
 }
 
-void fn_8003DC50(void) {
+void PERFEndFrame(void) {
     u32 interrupts;
     u32 offset;
     u32 count;
 
     interrupts = OSDisableInterrupts();
-    fn_8003E284();
-    fn_80034378(lbl_801A6C3C);
+    PERFEndAutoSample();
+    GXSetDrawSyncCallback(lbl_801A6C3C);
     lbl_801A6C4C[lbl_801A6C44].unk08 = PPCMfpmc4();
     lbl_801A6C4C[lbl_801A6C44].unk04 = lbl_801A6C40;
     lbl_801A6C4C[lbl_801A6C44].unk0C = PPCMfpmc3();
@@ -349,7 +349,7 @@ static inline s32 PERFGetNewSample(void) {
     return lbl_801A6C40++;
 }
 
-void fn_8003DD48(u8 arg0) {
+void PERFEventStart(u8 arg0) {
     BOOL enabled;
     s32 sample;
 
@@ -366,14 +366,14 @@ void fn_8003DD48(u8 arg0) {
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk30 = 0;
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk0C = 0;
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk10 = 0;
-            fn_8003401C((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x2000);
+            GXSetDrawSync((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x2000);
             break;
         case 1:
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk0C = 0;
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk10 = 0;
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk20 = PPCMfpmc3();
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk30 = PPCMfpmc1();
-            fn_8003401C((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x2000);
+            GXSetDrawSync((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x2000);
         case 0:
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk28 = PPCMfpmc3();
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk38 = PPCMfpmc1();
@@ -389,7 +389,7 @@ void fn_8003DD48(u8 arg0) {
     OSRestoreInterrupts(enabled);
 }
 
-void fn_8003DFF8(u8 arg0) {
+void PERFEventEnd(u8 arg0) {
     BOOL enabled;
     s32 sample;
 
@@ -402,10 +402,10 @@ void fn_8003DFF8(u8 arg0) {
     }
     switch (lbl_801A6C48[arg0].unk04) {
     case 2:
-        fn_8003401C((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x1000);
+        GXSetDrawSync((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x1000);
         break;
     case 1:
-        fn_8003401C((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x1000);
+        GXSetDrawSync((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x1000);
     case 0:
         lbl_801A6C4C[lbl_801A6C44].entries[sample].unk08 = PPCMfpmc4();
         lbl_801A6C4C[lbl_801A6C44].entries[sample].unk2C = PPCMfpmc3();
@@ -416,7 +416,7 @@ void fn_8003DFF8(u8 arg0) {
     OSRestoreInterrupts(enabled);
 }
 
-void fn_8003E13C(void) {
+void PERFStartAutoSample(void) {
     u32 max = lbl_801A6C50 - 1;
     u32 idx;
 
@@ -431,24 +431,24 @@ void fn_8003E13C(void) {
 
     lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk00 = 0xff;
     lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk14 = 0;
-    fn_8003D588(&lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample], 0);
+    PERFGetAllMemMetrics(&lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample], 0);
     lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk0C = PPCMfpmc4();
     lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk10 = 0;
     lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk20 = PPCMfpmc3();
     lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk30 = PPCMfpmc1();
 }
 
-void fn_8003E284(void) {
+void PERFEndAutoSample(void) {
     if (CurrAutoSample >= 0) {
         lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk10 = PPCMfpmc4();
-        fn_8003D588(&lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample], 1);
+        PERFGetAllMemMetrics(&lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample], 1);
         lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk24 = PPCMfpmc3();
         lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk34 = PPCMfpmc1();
     }
     CurrAutoSample = -1;
 }
 
-void fn_8003E344(void) {
+void PERFTimerCallback(void) {
     u32 v0;
     u32 v16;
     struct { u32 source; } v18;
@@ -459,7 +459,7 @@ void fn_8003E344(void) {
             if ((s32)((v0 >> 8) & 0xF) != lbl_801A6C30) {
                 if (CurrAutoSample >= 0) {
                     lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk10 = PPCMfpmc4();
-                    fn_8003D588(&lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample], 1);
+                    PERFGetAllMemMetrics(&lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample], 1);
                     lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk24 = PPCMfpmc3();
                     lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk34 = PPCMfpmc1();
                 }
@@ -475,7 +475,7 @@ void fn_8003E344(void) {
                 CurrAutoSample = v0;
                 lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk00 = 255;
                 lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk14 = 0;
-                fn_8003D588(&lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample], 0);
+                PERFGetAllMemMetrics(&lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample], 0);
                 lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk0C = PPCMfpmc4();
                 lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk10 = 0;
                 lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk20 = PPCMfpmc3();
@@ -494,12 +494,12 @@ void fn_8003E344(void) {
                 lbl_801A6C4C[lbl_801A6C44].entries[v16].unk10 = PPCMfpmc4();
                 lbl_801A6C4C[lbl_801A6C44].entries[v16].unk24 = PPCMfpmc3();
                 lbl_801A6C4C[lbl_801A6C44].entries[v16].unk34 = PPCMfpmc1();
-                fn_8003D588(&lbl_801A6C4C[lbl_801A6C44].entries[v16], 1);
+                PERFGetAllMemMetrics(&lbl_801A6C4C[lbl_801A6C44].entries[v16], 1);
                 lbl_801A6C4C[lbl_801A6C44].entries[v16].unk00 = 255;
                 lbl_801A6C4C[lbl_801A6C44].entries[v18.source].unk0C = PPCMfpmc4();
                 lbl_801A6C4C[lbl_801A6C44].entries[v18.source].unk20 = PPCMfpmc3();
                 lbl_801A6C4C[lbl_801A6C44].entries[v18.source].unk30 = PPCMfpmc1();
-                fn_8003D588(&lbl_801A6C4C[lbl_801A6C44].entries[v18.source], 0);
+                PERFGetAllMemMetrics(&lbl_801A6C4C[lbl_801A6C44].entries[v18.source], 0);
                 lbl_801A6C4C[lbl_801A6C44].entries[v18.source].unk14 = 1;
                 CurrAutoSample = -1;
             }
@@ -509,7 +509,7 @@ void fn_8003E344(void) {
             } else {
                 if (CurrAutoSample >= 0) {
                     lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk10 = PPCMfpmc4();
-                    fn_8003D588(&lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample], 1);
+                    PERFGetAllMemMetrics(&lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample], 1);
                     lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk24 = PPCMfpmc3();
                     lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk34 = PPCMfpmc1();
                 }
@@ -525,7 +525,7 @@ void fn_8003E344(void) {
                 CurrAutoSample = v0;
                 lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk00 = 255;
                 lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk14 = 0;
-                fn_8003D588(&lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample], 0);
+                PERFGetAllMemMetrics(&lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample], 0);
                 lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk0C = PPCMfpmc4();
                 lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk10 = 0;
                 lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk20 = PPCMfpmc3();
@@ -535,22 +535,22 @@ void fn_8003E344(void) {
     }
 }
 
-void fn_8003E8CC(f32 arg0) {
+void PERFStartAutoSampling(f32 arg0) {
     u32 v0;
     u32 period;
 
     v0 = OS_BUS_CLOCK;
     period = (arg0 * ((v0 >> 2) / 1000));
-    OSSetPeriodicAlarm(lbl_80178BF0, OSGetTime(), 0, period, fn_8003E344);
+    OSSetPeriodicAlarm(lbl_80178BF0, OSGetTime(), 0, period, PERFTimerCallback);
 }
 
-void fn_8003E958(void) {
+void PERFStopAutoSampling(void) {
     u32 level;
 
     level = OSDisableInterrupts();
     if (CurrAutoSample >= 0) {
         lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample].unk10 = PPCMfpmc4();
-        fn_8003D588(&lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample], 1);
+        PERFGetAllMemMetrics(&lbl_801A6C4C[lbl_801A6C44].entries[CurrAutoSample], 1);
     }
     OSCancelAlarm(lbl_80178BF0);
     OSRestoreInterrupts(level);

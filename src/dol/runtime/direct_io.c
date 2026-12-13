@@ -64,24 +64,24 @@ void *memcpy(void *destination, const void *source, unsigned long size);
 extern void *__memrchr(const void *memory, int character, size_t count);
 extern void __begin_critical_region(int);
 extern void __end_critical_region(int);
-extern s32 fn_8007B028(void);
-extern s32 fn_8007EC80(FILE *, unsigned int *, s32);
+extern s32 __flush_line_buffered_output_files(void);
+extern s32 __load_buffer(FILE *, unsigned int *, s32);
 
 size_t __fwrite(const void *data, size_t member_size, size_t member_count, FILE *file);
 size_t fwrite(const void *ptr, size_t size, size_t count, FILE *file);
-int fn_8007F13C(void *dst, unsigned long size, unsigned long count, FILE *file);
-int fn_8007F48C(void *dst, unsigned long size, unsigned long count, FILE *file);
+int __fread(void *dst, unsigned long size, unsigned long count, FILE *file);
+int fread(void *dst, unsigned long size, unsigned long count, FILE *file);
 
-int fn_8007F48C(void *dst, unsigned long size, unsigned long count, FILE *file) {
+int fread(void *dst, unsigned long size, unsigned long count, FILE *file) {
     int result;
 
     __begin_critical_region(2);
-    result = fn_8007F13C(dst, size, count, file);
+    result = __fread(dst, size, count, file);
     __end_critical_region(2);
     return result;
 }
 
-int fn_8007F13C(void *dst, unsigned long size, unsigned long count, FILE *file) {
+int __fread(void *dst, unsigned long size, unsigned long count, FILE *file) {
     int flag;
     char *cursor;
     unsigned long total;
@@ -116,7 +116,7 @@ int fn_8007F13C(void *dst, unsigned long size, unsigned long count, FILE *file) 
         return 0;
     }
 
-    if ((file->mode.bits.buffer_mode & 1) != 0 && fn_8007B028() != 0) {
+    if ((file->mode.bits.buffer_mode & 1) != 0 && __flush_line_buffered_output_files() != 0) {
         file->state.error = 1;
         file->buffer_length = 0;
         return 0;
@@ -150,7 +150,7 @@ int fn_8007F13C(void *dst, unsigned long size, unsigned long count, FILE *file) 
     if (total != 0 && (file->buffer_length != 0 || flag != 0)) {
         do {
             if (file->buffer_length == 0) {
-                r = fn_8007EC80(file, 0, 0);
+                r = __load_buffer(file, 0, 0);
                 if (r != 0) {
                     if (r == 1) {
                         file->state.error = 1;
@@ -182,7 +182,7 @@ int fn_8007F13C(void *dst, unsigned long size, unsigned long count, FILE *file) 
         savedsize = file->buffer_size;
         file->buffer = (u8 *)cursor;
         file->buffer_size = total;
-        r = fn_8007EC80(file, &chunk, 1);
+        r = __load_buffer(file, &chunk, 1);
         if (r != 0) {
             if (r == 1) {
                 file->state.error = 1;

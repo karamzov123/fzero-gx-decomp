@@ -49,8 +49,8 @@ extern const s32 lbl_12_rodata_C78[100];
 
 void fn_8004EBB4(void);
 void fn_8004EBD4(void);
-void fn_80058630(void);
-void fn_80058680(void);
+void SJRBF_Finish(void);
+void SJRBF_Init(void);
 void fn_12_22FB4(s32 *work);
 void fn_12_22FB8(s32 *work);
 void fn_12_24904(void);
@@ -174,7 +174,7 @@ s32 fn_12_24B80(void) {
     fn_12_22FB4(&lbl_12_bss_7C64.buffer_work);
     transport_error = fn_12_2F730(&lbl_12_bss_7C64.transport_registry);
     fn_12_24904();
-    fn_80058630();
+    SJRBF_Finish();
     if (transport_error != 0) {
         return transport_error;
     }
@@ -193,7 +193,7 @@ s32 fn_12_24C48(SfdLibraryConfig *config) {
 
     lbl_12_bss_7C58 = sizeof(SfdHandle);
     lbl_12_bss_7C60 = lbl_12_rodata_B00;
-    fn_80058680();
+    SJRBF_Init();
     fn_12_33428(&lbl_12_bss_7C64, 0, sizeof(lbl_12_bss_7C64) / sizeof(u32));
     fn_12_57F0(lbl_12_bss_7C64.default_conditions, lbl_12_rodata_C78, sizeof(lbl_12_bss_7C64.default_conditions));
     timer_source = config->timer_source;

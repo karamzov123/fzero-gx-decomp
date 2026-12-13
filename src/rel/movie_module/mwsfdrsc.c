@@ -2,10 +2,10 @@
 
 /* mwsfdrsc.c (CRI MWPLY): resource saving, empty in the GX version. */
 
-extern void fn_8004EC14(void); /* ADXM_WaitVsync */
+extern void ADXM_WaitVsync(void); /* ADXM_WaitVsync */
 
 void fn_12_341C4(void) {
-    fn_8004EC14();
+    ADXM_WaitVsync();
 }
 
 /* mwPlySaveRsc */

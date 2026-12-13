@@ -61,7 +61,7 @@ u32 OSGetTick(void);
 void DCInvalidateRange(void *addr, u32 nBytes);
 void DCStoreRange(void *addr, u32 nBytes);
 s32 DVDGetTransferredSize(DVDFileInfo *fileinfo);
-void fn_800555C0(s32 result, DVDFileInfo *file_info);
+void gcci_rd_cbfn(s32 result, DVDFileInfo *file_info);
 s32 DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, void (*callback)(s32, DVDFileInfo *), s32 prio);
 s32 DVDReadPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, s32 prio);
 s32 DVDClose(DVDFileInfo *fileInfo);
@@ -260,10 +260,10 @@ void gcCiInit(void) {
     lbl_801878C8 = 0;
 }
 
-void fn_800555C0(s32 result, DVDFileInfo *file_info) {
+void gcci_rd_cbfn(s32 result, DVDFileInfo *file_info) {
 }
 
-int fn_800555C4(void *object) {
+int gcCiGetNumTr(void *object) {
     const GcCiObject *handle = object;
     if (handle == NULL) {
         if (lbl_801878C8 != NULL) {
@@ -274,7 +274,7 @@ int fn_800555C4(void *object) {
     return handle->transfer_length;
 }
 
-void fn_80055624(void *object, int sector_length) {
+void gcCiSetSctLen(void *object, int sector_length) {
     GcCiObject *handle = object;
     s32 old_sector_length;
     u32 sector_position;
@@ -301,7 +301,7 @@ void fn_80055624(void *object, int sector_length) {
     }
 }
 
-int fn_80055708(void *object) {
+int gcCiGetSctLen(void *object) {
     const GcCiObject *handle = object;
     if (handle == NULL) {
         if (lbl_801878C8 != NULL) {
@@ -312,7 +312,7 @@ int fn_80055708(void *object) {
     return handle->sector_length;
 }
 
-CvFsStatus fn_80055768(void *object) {
+CvFsStatus gcCiGetStat(void *object) {
     const GcCiObject *handle = object;
     if (handle == NULL) {
         if (lbl_801878C8 != NULL) {
@@ -323,7 +323,7 @@ CvFsStatus fn_80055768(void *object) {
     return handle->status;
 }
 
-void fn_800557CC(void *object) {
+void gcCiStopTr(void *object) {
     GcCiObject *handle;
     int cancel_result;
     unsigned long start;
@@ -364,7 +364,7 @@ void fn_800557CC(void *object) {
     DVDGetDriveStatus();
 }
 
-int fn_8005596C(void *object, int sectors, void *buffer) {
+int gcCiReqRd(void *object, int sectors, void *buffer) {
     int aligned_length;
     GcCiObject *handle = object;
     int offset;
@@ -420,7 +420,7 @@ int fn_8005596C(void *object, int sectors, void *buffer) {
     aligned_length = (length + 31) & ~31;
     DCInvalidateRange(buffer, aligned_length);
     if (lbl_801322C8.synchronous == 0) {
-        result = DVDReadAsyncPrio(&handle->file_info, buffer, aligned_length, offset, fn_800555C0, GCCI_DVD_PRIORITY);
+        result = DVDReadAsyncPrio(&handle->file_info, buffer, aligned_length, offset, gcci_rd_cbfn, GCCI_DVD_PRIORITY);
     } else {
         result = DVDReadPrio(&handle->file_info, buffer, aligned_length, offset, GCCI_DVD_PRIORITY);
     }
@@ -432,7 +432,7 @@ int fn_8005596C(void *object, int sectors, void *buffer) {
     return handle->request_sectors;
 }
 
-int fn_80055D94(void *object) {
+int gcCiTell(void *object) {
     const GcCiObject *handle = object;
     if (handle == NULL) {
         if (lbl_801878C8 != NULL) {
@@ -443,7 +443,7 @@ int fn_80055D94(void *object) {
     return handle->sector_position;
 }
 
-int fn_80055DF4(void *object, int offset, int origin) {
+int gcCiSeek(void *object, int offset, int origin) {
     GcCiObject *handle = object;
     s32 value;
     s32 max_value;
@@ -474,7 +474,7 @@ int fn_80055DF4(void *object, int offset, int origin) {
     return handle->sector_position;
 }
 
-void fn_80055EC0(void *object) {
+void gcCiClose(void *object) {
     GcCiObject *handle;
 
     handle = object;
@@ -487,7 +487,7 @@ void fn_80055EC0(void *object) {
     memset(handle, 0, sizeof(GcCiObject));
 }
 
-void *fn_80056084(const char *filename, void *parameter, int mode) {
+void *gcCiOpen(const char *filename, void *parameter, int mode) {
     char path[256];
     GcCiObject *handle;
     int file_size;
@@ -527,7 +527,7 @@ void *fn_80056084(const char *filename, void *parameter, int mode) {
     return handle;
 }
 
-int fn_80056294(const char *filename) {
+int gcCiGetFileSize(const char *filename) {
     char buf[260];
     DVDFileInfo info;
     char *p;
@@ -569,8 +569,8 @@ int fn_80056294(const char *filename) {
     return size;
 }
 
-/* --- dol/fn_800563F8.c --- */
-void fn_800563F8(CvFsErrorCallback callback, void *object) {
+/* --- dol/gcCiEntryErrFunc.c --- */
+void gcCiEntryErrFunc(CvFsErrorCallback callback, void *object) {
     lbl_801878C8 = callback;
     lbl_801878C4 = object;
 }
@@ -585,27 +585,27 @@ static inline void gcci_update_transfers(void) {
     } while (index < 40);
 }
 
-void fn_8005640C(void) { gcci_update_transfers(); }
+void gcCiExecServer(void) { gcci_update_transfers(); }
 
 CvFsInterface lbl_80132260 = {
-    fn_8005640C,
-    fn_800563F8,
-    fn_80056294,
+    gcCiExecServer,
+    gcCiEntryErrFunc,
+    gcCiGetFileSize,
     NULL,
-    fn_80056084,
-    fn_80055EC0,
-    fn_80055DF4,
-    fn_80055D94,
-    fn_8005596C,
+    gcCiOpen,
+    gcCiClose,
+    gcCiSeek,
+    gcCiTell,
+    gcCiReqRd,
     NULL,
-    fn_800557CC,
-    fn_80055768,
-    fn_80055708,
-    fn_80055624,
-    fn_800555C4,
+    gcCiStopTr,
+    gcCiGetStat,
+    gcCiGetSctLen,
+    gcCiSetSctLen,
+    gcCiGetNumTr,
 };
 
-CvFsInterface *fn_80056584(void) {
+CvFsInterface *gcCiGetInterface(void) {
     sGcCiStartupWord = sGcCiStartupWord;
     memset(lbl_80188870, 0, sizeof(lbl_80188870));
     lbl_801878C8 = 0;

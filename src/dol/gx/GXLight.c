@@ -28,9 +28,9 @@ struct __GXLightObjInt_struct {
     f32 ldir[3];
 };
 
-extern f32 fn_80088624(f32);
+extern f32 cosf(f32);
 
-void fn_80035420(GXLightObj *lt_obj, f32 cutoff, GXSpotFn spot_func) {
+void GXInitLightSpot(GXLightObj *lt_obj, f32 cutoff, GXSpotFn spot_func) {
     f32 a0, a1, a2;
     f32 d, cr;
     struct __GXLightObjInt_struct *obj;
@@ -38,7 +38,7 @@ void fn_80035420(GXLightObj *lt_obj, f32 cutoff, GXSpotFn spot_func) {
     if (cutoff <= 0.0f || cutoff > 90.0f)
         spot_func = GX_SP_OFF;
 
-    cr = fn_80088624((3.14159265358979323846f * cutoff) / 180.0f);
+    cr = cosf((3.14159265358979323846f * cutoff) / 180.0f);
 
     obj = (struct __GXLightObjInt_struct *)lt_obj;
 
@@ -142,7 +142,7 @@ struct fn_80035680_Arg1 {
     f32 unk_30;
 };
 
-void fn_80035680(f32 arg0, struct fn_80035680_Arg1 *arg1, f32 arg2, f32 arg3) {
+void GXInitLightPos(f32 arg0, struct fn_80035680_Arg1 *arg1, f32 arg2, f32 arg3) {
     arg1->unk_28 = arg0;
     arg1->unk_2C = arg2;
     arg1->unk_30 = arg3;
@@ -155,7 +155,7 @@ struct fn_80035690_Arg3 {
     f32 unk_3C;
 };
 
-f32 fn_80035690(f32 arg0, f32 arg1, f32 arg2, struct fn_80035690_Arg3 *arg3) {
+f32 GXInitLightDir(f32 arg0, f32 arg1, f32 arg2, struct fn_80035690_Arg3 *arg3) {
     arg3->unk_34 = (-arg0);
     arg3->unk_38 = (-arg1);
     arg3->unk_3C = (-arg2);
@@ -170,11 +170,11 @@ struct fn_800356AC_Arg1 {
     u32 unk_0;
 };
 
-void fn_800356AC(struct fn_800356AC_Arg0 *arg0, struct fn_800356AC_Arg1 *arg1) {
+void GXInitLightColor(struct fn_800356AC_Arg0 *arg0, struct fn_800356AC_Arg1 *arg1) {
     arg0->unk_C = arg1->unk_0;
 }
 
-void fn_800356B8(void *light_obj, u32 light_id) {
+void GXLoadLightObjImm(void *light_obj, u32 light_id) {
     u32 index;
     u32 addr;
 
@@ -189,7 +189,7 @@ void fn_800356B8(void *light_obj, u32 light_id) {
 #define SET_REG_FIELD(reg, size, shift, val) \
     ((reg) = ((reg) & ~(((1 << (size)) - 1) << (shift))) | ((val) << (shift)))
 
-void fn_80035734(s32 chan, GXColor color) {
+void GXSetChanAmbColor(s32 chan, GXColor color) {
     u32 reg;
     u32 rgb;
     u32 index;
@@ -235,7 +235,7 @@ void fn_80035734(s32 chan, GXColor color) {
     gx->ambColor[index] = reg;
 }
 
-void fn_80035828(s32 chan, GXColor color) {
+void GXSetChanMatColor(s32 chan, GXColor color) {
     u32 reg;
     u32 rgb;
     u32 index;
@@ -282,7 +282,7 @@ void fn_80035828(s32 chan, GXColor color) {
 }
 
 
-void fn_8003591C(u8 value) {
+void GXSetNumChans(u8 value) {
     GXData * context = gx;
     context->genMode = (context->genMode & 0xffffff8fu) | ((u32)value << 4);
     GXWGFifo.u8 = 0x10;
@@ -292,7 +292,7 @@ void fn_8003591C(u8 value) {
 }
 
 
-void fn_80035960(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, s32 arg6) {
+void GXSetChanCtrl(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, s32 arg6) {
     u32 idx = arg0 & 3;
     u32 b1;
     u32 b2;

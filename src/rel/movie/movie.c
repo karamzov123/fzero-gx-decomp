@@ -249,7 +249,7 @@ extern void fn_8006CE1C(f32);
 extern f32 fn_8006CD40(f32);
 extern void fn_8006CD50(void);
 extern void fn_80070704(s32);
-extern void fn_80036058(GXTexObj *, void *);
+extern void GXInitTexObjData(GXTexObj *, void *);
 extern void fn_80074660(u32);
 extern void fn_800745A4(u32, s32, s32, u32, u32, u32);
 extern void fn_80073678(u32);
@@ -262,7 +262,7 @@ extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
 extern void fn_800735C8(s32, s32);
 extern void fn_80073620(s32, s32);
 extern void fn_80072AB0(s32, s32, s32);
-extern void fn_8003726C(u32, GXColorS10 *);
+extern void GXSetTevColorS10(u32, GXColorS10 *);
 extern void fn_800736C0(u32, GXColor *);
 extern void fn_800729B0(s32, s32, s32, s32, s32);
 extern void fn_80074788(u32);
@@ -274,7 +274,7 @@ extern void fn_800724C8(void);
 extern void fn_8007245C(u32);
 extern void fn_8007264C(u32, s32, s32, s32, u8);
 extern void fn_80072864(u32);
-extern void fn_8003462C(u32, u32, u32);
+extern void GXBegin(u32, u32, u32);
 extern void fn_80072808(void);
 
 void fn_5_200(void);
@@ -1322,8 +1322,8 @@ void fn_5_20FC(void) {
         }
         if (sFrame.valid != 0) {
             GXInvalidateTexAll();
-            fn_80036058(&sTexY, sPlaneY[sBufIndex]);
-            fn_80036058(&sTexUV, sPlaneUV[sBufIndex]);
+            GXInitTexObjData(&sTexY, sPlaneY[sBufIndex]);
+            GXInitTexObjData(&sTexUV, sPlaneUV[sBufIndex]);
             lbl_1_bss_E4(sPlayer, &sFrame, sPlaneY[sBufIndex], sPlaneUV[sBufIndex]);
             DCFlushRangeNoSync(sPlaneY[sBufIndex], sTexSizeY);
             DCFlushRangeNoSync(sPlaneUV[sBufIndex], sTexSizeUV);
@@ -1576,7 +1576,7 @@ void fn_5_2E00(void) {
             fn_80072AB0(3, 0, 0);
             fn_800735C8(3, 15);
             { GXColorS10 color_18 = {-111, 0, -138, 68};
-              fn_8003726C(1, &color_18); }
+              GXSetTevColorS10(1, &color_18); }
             { GXColor color_14 = {102, 0, 255, 50};
               fn_800736C0(0, &color_14); }
             { GXColor color_10 = {148, 0, 148, 148};
@@ -1599,7 +1599,7 @@ void fn_5_2E00(void) {
             fn_8007264C(0, 9, 1, 4, 0);
             fn_8007264C(0, 13, 1, 3, 0);
             fn_80072864(2);
-            fn_8003462C(128, 0, 4);
+            GXBegin(128, 0, 4);
             h = sHeight;
             left = sPosX + (f32)((screenW - (sWidth * sScaleX)) / 2.0f);
             top = sPosY + (f32)((screenH - (f32)(h * sScaleX)) / 2.0f);

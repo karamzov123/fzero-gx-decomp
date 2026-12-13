@@ -46,7 +46,7 @@ typedef struct MwsYccPlane {
 
 extern void *memcpy(void *destination, const void *source, u32 size);
 extern u8 *SJ_SearchTag(const SJCK *source, const char *tag, const char *terminator, SJCK *result);
-extern SJ *fn_80058498(void *buffer, int size, int extra_size);              /* SJRBF_Create */
+extern SJ *SJRBF_Create(void *buffer, int size, int extra_size);              /* SJRBF_Create */
 extern void fn_12_750(SFXHandle *sfx, int adjustment);                       /* SFX_SetColAdj */
 extern void fn_12_758(SFXHandle *sfx, int *value_a, int *value_b, int *flag);
 extern void fn_12_77C(SFXHandle *sfx, int value_a, int value_b, int flag);
@@ -472,7 +472,7 @@ SJ *fn_12_354BC(MwsPlayer *player) {
     if (fn_12_35548(&player->create) == 0) {
         return 0;
     }
-    sj = fn_80058498(player->additional_info_buffer, player->additional_info_buffer_size, 0);
+    sj = SJRBF_Create(player->additional_info_buffer, player->additional_info_buffer_size, 0);
     if (sj == 0) {
         MWSFSVM_Error("E201211 mwPlyCreate: can't create AddInfSJ");
         mwSfdDestroy(player);

@@ -3542,19 +3542,19 @@ extern void fn_80008204(void *);
 extern u32 fn_800084E8(Sig_fn_80036070_Fn80036070Data *, void *);
 extern void fn_80008BA8(void *dst, const void *src, int size);
 extern void fn_80008BEC(void *, int, u32);
-extern u32 fn_80008E84(u32);
+extern u32 OSSetCurrentHeap(u32);
 extern void fn_80009CAC(void *, u32);
 extern u32 fn_80009FB4(void *);
-extern void fn_8003462C(u32, u32, u32);
-extern void fn_8003526C(u32, u8);
-extern void fn_80035420(GXLightObj *lt, f32 cutoff, s32 fn);
-extern void fn_80035680(GXLightObj *lt, f32 x, f32 y, f32 z);
-extern void fn_80035690(GXLightObj *lt, f32 x, f32 y, f32 z);
-extern void fn_800356AC(GXLightObj *lt, GXColor *c);
-extern void fn_80036070(Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
-extern u32 fn_80038EEC();
-extern void fn_80038F10(f32* out);
-extern void fn_8004D18C(ADXTHandle *, u32);
+extern void GXBegin(u32, u32, u32);
+extern void GXCopyTex(u32, u8);
+extern void GXInitLightSpot(GXLightObj *lt, f32 cutoff, s32 fn);
+extern void GXInitLightPos(GXLightObj *lt, f32 x, f32 y, f32 z);
+extern void GXInitLightDir(GXLightObj *lt, f32 x, f32 y, f32 z);
+extern void GXInitLightColor(GXLightObj *lt, GXColor *c);
+extern void GXGetTexObjAll(Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
+extern u32 GXSetViewport();
+extern void GXGetViewportv(f32* out);
+extern void ADXT_StartFname(ADXTHandle *, u32);
 extern void fn_8006E250(void *, void *);
 extern s16 fn_8006F394(void);
 extern s32 fn_8006FDEC(void);
@@ -8298,10 +8298,10 @@ void fn_1_854D4(void) {
     car = lbl_1_bss_6D838;
     for (i = 0; i < lbl_1_bss_6D84A; i++, car++) {
         if (car->unk_484 != 0) {
-            t = fn_80008E84(*(u32 *)(car->unk_484 + 0x40));
+            t = OSSetCurrentHeap(*(u32 *)(car->unk_484 + 0x40));
             fn_1_46B4(lbl_801A6410, car->unk_484, (void *)(((char *)(((u8 *)lbl_1_data_1FFF0)))), 0xdd2);
             car->unk_484 = 0;
-            fn_80008E84(t);
+            OSSetCurrentHeap(t);
         }
         for (j = 0; j < 4; j++) {
             if (car->unk_488[j] != 0) {
@@ -12511,7 +12511,7 @@ void fn_1_8CC04(CarDbgObj *obj, s8 sel, s16 x, s16 y, u32 value, f32 scale) {
         } else if (e->flags & 0x200000) {
             fn_1_A8DD4("CmnTex\n");
         } else {
-            fn_80036070(e->data, &w20, &width, &height, &w1C, &w18, &w14, &b0C);
+            GXGetTexObjAll(e->data, &w20, &width, &height, &w1C, &w18, &w14, &b0C);
             rect.x0 = cx;
             rect.y0 = cy;
             t = scale * ((f32)width / height);
@@ -12644,13 +12644,13 @@ s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 e
     s32 result;
 
     lbl_8006DD14(lbl_801A6D00 + 0x30, local_8c);
-    fn_80038F10( (f32*)(local_34));
+    GXGetViewportv( (f32*)(local_34));
     GXGetScissor( (u32 *)(local_14), (u32 *)(local_10), (u32 *)(local_c), (u32 *)(local_8));
     GXGetProjectionv( (f32*)(local_18));
     fn_1_550A8();
     C_MTXPerspective( (f32 *)(local_4c), car->field_44, car->field_48, car->field_4c, car->field_50);
     fn_800737E4(local_4c, 0);
-    fn_80038EEC(car->position[0], car->position[1], car->position[2], car->position[3], car->position[4], car->position[5]);
+    GXSetViewport(car->position[0], car->position[1], car->position[2], car->position[3], car->position[4], car->position[5]);
     fn_80074188(__cvt_fp2unsigned(car->scale_z), __cvt_fp2unsigned(car->scale_y),
                 __cvt_fp2unsigned(car->scale_x), __cvt_fp2unsigned(car->field_24));
     lbl_8006D758();
@@ -12663,13 +12663,13 @@ s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 e
     if (enable != 0) {
         fn_80074300(car->field_28, car->field_2a, car->field_2c, car->field_2e);
         fn_80074438(car->field_30, car->field_32, car->field_34, car->field_39);
-        fn_8003526C(car->field_60, car->field_38);
+        GXCopyTex(car->field_60, car->field_38);
         GXInvalidateTexAll();
     }
     fn_80074918(1, 3, 0);
     fn_1_550E0();
     lbl_8006DD14(local_8c, lbl_801A6D00 + 0x30);
-    fn_80038EEC(*(f32 *)&local_34[0], *(f32 *)&local_34[4], *(f32 *)&local_34[8], *(f32 *)&local_34[12],
+    GXSetViewport(*(f32 *)&local_34[0], *(f32 *)&local_34[4], *(f32 *)&local_34[8], *(f32 *)&local_34[12],
                 *(f32 *)&local_34[16], *(f32 *)&local_34[20]);
     fn_80074188(*(s32 *)&local_14[0], *(s32 *)&local_10[0], *(s32 *)&local_c[0], *(s32 *)&local_8[0]);
     fn_80072270(local_18);
@@ -12690,13 +12690,13 @@ u32 fn_1_8D3F8(Fn1_8D3F8Car *car, u32 arg1, u32 (*callback)(u32), u32 arg3) {
     u32 result;
 
     lbl_8006DD14(lbl_801A6D00 + 0x30, local_4c);
-    fn_80038F10(local_18);
+    GXGetViewportv(local_18);
     GXGetScissor( &local_08, &local_0c, &local_10, &local_14);
     GXGetProjectionv((f32 *)local_30);
     fn_1_550A8();
     C_MTXPerspective( (f32 *)(local_7c), car->field_44, car->field_48, car->field_4c, car->field_50);
     fn_800737E4(local_7c, 0);
-    fn_80038EEC(car->field_00, car->field_04, car->field_08, car->field_0c, car->field_10, car->field_14);
+    GXSetViewport(car->field_00, car->field_04, car->field_08, car->field_0c, car->field_10, car->field_14);
     fn_80074188(__cvt_fp2unsigned(car->field_18), __cvt_fp2unsigned(car->field_1c),
                 __cvt_fp2unsigned(car->field_20), __cvt_fp2unsigned(car->field_24));
     lbl_8006D758();
@@ -12710,12 +12710,12 @@ u32 fn_1_8D3F8(Fn1_8D3F8Car *car, u32 arg1, u32 (*callback)(u32), u32 arg3) {
     }
     fn_80074300(car->field_28, car->field_2a, car->field_2c, car->field_2e);
     fn_80074438(car->field_30, car->field_32, car->field_34, car->field_39);
-    fn_8003526C(car->field_60, car->field_38);
+    GXCopyTex(car->field_60, car->field_38);
     GXInvalidateTexAll();
     fn_80074918(1, 3, 0);
     fn_1_550E0();
     lbl_8006DD14(local_4c, lbl_801A6D00 + 0x30);
-    fn_80038EEC(local_18[0], local_18[1], local_18[2], local_18[3], local_18[4], local_18[5]);
+    GXSetViewport(local_18[0], local_18[1], local_18[2], local_18[3], local_18[4], local_18[5]);
     fn_80074188(local_08, local_0c, local_10, local_14);
     fn_80072270(local_30);
     fn_1_4FC50(arg1, car->field_34, car->field_30, car->field_32, car->field_60);
@@ -12877,10 +12877,10 @@ void fn_1_8DAB4(void) {
             object->unk_0 = flags;
             object->unk_474 = i;
             if (object->unk_484 != 0) {
-                value = (void *)fn_80008E84(*(u32 *)(object->unk_484 + 0x40));
+                value = (void *)OSSetCurrentHeap(*(u32 *)(object->unk_484 + 0x40));
                 fn_1_46B4(lbl_801A6410, object->unk_484, (const char *)lbl_1_data_1FFF0, 0x1ced);
                 object->unk_484 = 0;
-                fn_80008E84( (u32)(value));
+                OSSetCurrentHeap( (u32)(value));
             }
             if (*handles != -1) {
                 fn_1_426C(*handles);

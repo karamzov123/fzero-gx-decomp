@@ -34,15 +34,15 @@ TRKBuffer lbl_801A36E8[3] __attribute__((aligned(8)));
 const char lbl_800956A0[29] = "ERROR : No buffer available\n";
 extern u32 lbl_80095678[];
 extern u32 MWTRACE(u32, ...);
-extern u32 fn_8008D398(u32, u32);
-extern u32 fn_8008AF40(void *);
-extern u32 fn_8008AF48(void *);
-extern void fn_8008963C(const char *);
+extern u32 TRKWriteUARTN(u32, u32);
+extern u32 TRKReleaseMutex(void *);
+extern u32 TRKAcquireMutex(void *);
+extern void usr_puts_serial(const char *);
 
 DSError TRKReadBuffer(TRKBuffer *msg, void *data, size_t length);
 DSError TRKAppendBuffer(TRKBuffer *msg, const void *data, size_t length);
 
-s32 fn_80088B00(TRKBuffer *arg0);
+s32 TRKMessageSend(TRKBuffer *arg0);
 
 static inline DSError TRKReadBuffer_inline(TRKBuffer *msg, void *data, size_t length) {
     DSError error = DS_NoError;
@@ -55,7 +55,7 @@ static inline DSError TRKReadBuffer_inline(TRKBuffer *msg, void *data, size_t le
         error = DS_MessageBufferReadError;
         length = bytesLeft;
     }
-    fn_800035C0(data, msg->data + msg->position, length);
+    TRK_memcpy(data, msg->data + msg->position, length);
     msg->position += length;
     return error;
 }
@@ -142,7 +142,7 @@ static inline DSError TRKAppendBuffer_inline(TRKBuffer *msg, const void *data, s
     if (length == 1) {
         msg->data[msg->position] = ((u8 *)data)[0];
     } else {
-        fn_800035C0(msg->data + msg->position, data, length);
+        TRK_memcpy(msg->data + msg->position, data, length);
     }
     msg->position += length;
     msg->length = msg->position;
@@ -225,7 +225,7 @@ DSError TRKReadBuffer(TRKBuffer *msg, void *data, size_t length) {
         error = DS_MessageBufferReadError;
         length = bytesLeft;
     }
-    fn_800035C0(data, msg->data + msg->position, length);
+    TRK_memcpy(data, msg->data + msg->position, length);
     msg->position += length;
     return error;
 }
@@ -244,14 +244,14 @@ DSError TRKAppendBuffer(TRKBuffer *msg, const void *data, size_t length) {
     if (length == 1) {
         msg->data[msg->position] = ((u8 *)data)[0];
     } else {
-        fn_800035C0(msg->data + msg->position, data, length);
+        TRK_memcpy(msg->data + msg->position, data, length);
     }
     msg->position += length;
     msg->length = msg->position;
     return error;
 }
 
-s32 fn_80089144(TRKBuffer *arg0, u32 arg1) {
+s32 TRKSetBufferPosition(TRKBuffer *arg0, u32 arg1) {
     s32 v0;
     v0 = 0;
     if (arg1 > 2176) {
@@ -265,16 +265,16 @@ s32 fn_80089144(TRKBuffer *arg0, u32 arg1) {
     return v0;
 }
 
-u32 fn_80089174(TRKBuffer *arg0, u32 arg1) {
+u32 TRKResetBuffer(TRKBuffer *arg0, u32 arg1) {
     arg0->length = 0;
     arg0->position = 0;
     if ((s32)arg1 == 0) {
-        return (u32)fn_80003590(arg0->data, 0, sizeof(arg0->data));
+        return (u32)TRK_memset(arg0->data, 0, sizeof(arg0->data));
     }
     return (u32)arg0;
 }
 
-u32 fn_800891B4(u32 arg0) {
+u32 TRKReleaseBuffer(u32 arg0) {
     u32 v0;
     s32 v1;
     u32 t0, t1;
@@ -284,11 +284,11 @@ u32 fn_800891B4(u32 arg0) {
             if ((s32)v0 < 3) {
                 v1 = (v0 * 2192);
                 v0 = (u32)((u8 *)&lbl_801A36E8 + v1);
-                t0 = fn_8008AF48((void *)v0);
+                t0 = TRKAcquireMutex((void *)v0);
                 v0 = t0;
                 v0 = (u32)((u8 *)&lbl_801A36E8 + v1);
                 *(u32 *)((u8 *)((u8 *)&lbl_801A36E8 + v1) + 4) = 0;
-                t1 = fn_8008AF40((void *)v0);
+                t1 = TRKReleaseMutex((void *)v0);
                 v0 = t1;
             }
         }
@@ -306,7 +306,7 @@ u32 TRKGetBuffer(s32 arg0) {
     return v0;
 }
 
-u32 fn_80089244(u32 *arg0, u32 *arg1) {
+u32 TRKGetFreeBuffer(u32 *arg0, u32 *arg1) {
     TRKBuffer *v2;
     s32 v0;
     s32 v1;
@@ -319,7 +319,7 @@ u32 fn_80089244(u32 *arg0, u32 *arg1) {
         if (v1 >= 0 && v1 < 3) {
             v2 = (TRKBuffer *)((u8 *)&lbl_801A36E8 + v1 * 0x890);
         }
-        fn_8008AF48((void *)v2);
+        TRKAcquireMutex((void *)v2);
         if (v2->isInUse == 0) {
             v2->length = 0;
             v0 = 0;
@@ -329,26 +329,26 @@ u32 fn_80089244(u32 *arg0, u32 *arg1) {
             *arg0 = v1;
             v1 = 3;
         }
-        fn_8008AF40((void *)v2);
+        TRKReleaseMutex((void *)v2);
         v1++;
     }
     if (v0 == 0x300) {
-        fn_8008963C(lbl_800956A0);
+        usr_puts_serial(lbl_800956A0);
     }
     return v0;
 }
 
-extern DSError fn_8008AF50(void *mutex);
+extern DSError TRKInitializeMutex(void *mutex);
 
 static inline void TRKSetBufferUsed(TRKBuffer *msg, BOOL state) { msg->isInUse = state; }
 
 DSError TRKInitializeMessageBuffers(void) {
     int i;
     for (i = 0; i < 3; i++) {
-        fn_8008AF50(&lbl_801A36E8[i]);
-        fn_8008AF48(&lbl_801A36E8[i]);
+        TRKInitializeMutex(&lbl_801A36E8[i]);
+        TRKAcquireMutex(&lbl_801A36E8[i]);
         TRKSetBufferUsed(&lbl_801A36E8[i], 0);
-        fn_8008AF40(&lbl_801A36E8[i]);
+        TRKReleaseMutex(&lbl_801A36E8[i]);
     }
     return 0;
 }

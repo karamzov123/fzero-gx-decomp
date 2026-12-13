@@ -105,7 +105,7 @@ extern size_t strlen(const char *str);
 extern s32 fn_8006FC1C(const char *a, const char *b);
 extern void fn_1_15E1E8(u8 *value);
 extern u32 fn_1_5910(void);
-extern void fn_80038F10(f32* out);
+extern void GXGetViewportv(f32* out);
 extern void fn_1_15EFEC(s32);
 extern void fn_1_15DFD4(int index, int flags);
 extern u32 fn_1_485A8(s32 index);

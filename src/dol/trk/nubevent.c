@@ -49,20 +49,20 @@ typedef struct TRKEventQueue {
 
 TRKEventQueue lbl_801A36B8 __attribute__((aligned(8)));
 
-extern u32 fn_800891B4(u32);
-DSError fn_8008AF50(void *);
-DSError fn_8008AF48(void *);
-DSError fn_8008AF40(void *);
+extern u32 TRKReleaseBuffer(u32);
+DSError TRKInitializeMutex(void *);
+DSError TRKAcquireMutex(void *);
+DSError TRKReleaseMutex(void *);
 
 static inline void TRKCopyEvent(TRKEvent *dstEvent, const TRKEvent *srcEvent) {
-    fn_800035C0(dstEvent, srcEvent, sizeof(TRKEvent));
+    TRK_memcpy(dstEvent, srcEvent, sizeof(TRKEvent));
 }
 
 void TRKDestructEvent(TRKEvent *event) {
-    fn_800891B4((u32)event->msgBufID);
+    TRKReleaseBuffer((u32)event->msgBufID);
 }
 
-void fn_80088764(TRKEvent *event, NubEventType type) {
+void TRKConstructEvent(TRKEvent *event, NubEventType type) {
     event->eventType = type;
     event->eventID = 0;
     event->msgBufID = -1;
@@ -71,7 +71,7 @@ void fn_80088764(TRKEvent *event, NubEventType type) {
 DSError TRKPostEvent(TRKEvent *event) {
     DSError ret = DS_NoError;
     int nextEventID;
-    fn_8008AF48(&lbl_801A36B8);
+    TRKAcquireMutex(&lbl_801A36B8);
     if (lbl_801A36B8.count == 2) {
         ret = DS_EventQueueFull;
     } else {
@@ -83,13 +83,13 @@ DSError TRKPostEvent(TRKEvent *event) {
             lbl_801A36B8.eventID = 0x100;
         lbl_801A36B8.count++;
     }
-    fn_8008AF40(&lbl_801A36B8);
+    TRKReleaseMutex(&lbl_801A36B8);
     return ret;
 }
 
 BOOL TRKGetNextEvent(TRKEvent *event) {
     BOOL status = 0;
-    fn_8008AF48(&lbl_801A36B8);
+    TRKAcquireMutex(&lbl_801A36B8);
     if (0 < lbl_801A36B8.count) {
         TRKCopyEvent(event, &lbl_801A36B8.events[lbl_801A36B8.next]);
         lbl_801A36B8.count--;
@@ -98,16 +98,16 @@ BOOL TRKGetNextEvent(TRKEvent *event) {
             lbl_801A36B8.next = 0;
         status = 1;
     }
-    fn_8008AF40(&lbl_801A36B8);
+    TRKReleaseMutex(&lbl_801A36B8);
     return status;
 }
 
 DSError TRKInitializeEventQueue(void) {
-    fn_8008AF50(&lbl_801A36B8);
-    fn_8008AF48(&lbl_801A36B8);
+    TRKInitializeMutex(&lbl_801A36B8);
+    TRKAcquireMutex(&lbl_801A36B8);
     lbl_801A36B8.count = 0;
     lbl_801A36B8.next = 0;
     lbl_801A36B8.eventID = 0x100;
-    fn_8008AF40(&lbl_801A36B8);
+    TRKReleaseMutex(&lbl_801A36B8);
     return DS_NoError;
 }

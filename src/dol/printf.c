@@ -126,25 +126,25 @@ void *__va_arg(__va_list args, int type);
 
 int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg,
                  const char *format_str, va_list arg);
-void *fn_80080974(void *pCtrl, const char *pBuffer, size_t char_num);
+void *__StringWrite(void *pCtrl, const char *pBuffer, size_t char_num);
 void *__FileWrite(void *pFile, const char *pBuffer, size_t char_num);
 const char *parse_format(const char *format_string, va_list *arg, print_format *format);
 char *long2str(long num, char *buff, print_format format);
 char *longlong2str(long long num, char *buff, print_format format);
 char *double2hex(long double num, char *buff, print_format format);
 /* round_decimal */
-void fn_800818C8(decimal *dec, int new_length);
+void round_decimal(decimal *dec, int new_length);
 char *float2str(long double num, char *buff, print_format format);
 
 int sprintf(char *s, const char *format, ...);
-int fn_8008077C(char *s, const char *format, va_list arg);
+int vsprintf(char *s, const char *format, va_list arg);
 int vprintf(const char *format, va_list arg);
 int printf(const char *format, ...);
-void *fn_80080974(void *pCtrl, const char *pBuffer, size_t char_num);
+void *__StringWrite(void *pCtrl, const char *pBuffer, size_t char_num);
 void *__FileWrite(void *pFile, const char *pBuffer, size_t char_num);
 int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg, const char *format_str, va_list arg);
 char *float2str(long double num, char *buff, print_format format);
-void fn_800818C8(decimal *dec, int new_length);
+void round_decimal(decimal *dec, int new_length);
 char *double2hex(long double num, char *buff, print_format format);
 char *longlong2str(long long num, char *buff, print_format format);
 char *long2str(long num, char *buff, print_format format);
@@ -654,7 +654,7 @@ char *double2hex(long double num, char *buff, print_format format) {
     return p;
 }
 
-void fn_800818C8(decimal *dec, int new_length) {
+void round_decimal(decimal *dec, int new_length) {
     char c;
     char *p;
     int carry;
@@ -763,7 +763,7 @@ char *float2str(long double num, char *buff, print_format format) {
     case 'g':
     case 'G':
         if (dec.sig.length > format.precision) {
-            fn_800818C8(&dec, format.precision);
+            round_decimal(&dec, format.precision);
         }
         if (dec.exp < -4 || dec.exp >= format.precision) {
             if (format.alternate_form) {
@@ -788,7 +788,7 @@ char *float2str(long double num, char *buff, print_format format) {
     case 'E':
     e_format:
         if (dec.sig.length > format.precision + 1) {
-            fn_800818C8(&dec, format.precision + 1);
+            round_decimal(&dec, format.precision + 1);
         }
         n = dec.exp;
         sign = '+';
@@ -830,7 +830,7 @@ char *float2str(long double num, char *buff, print_format format) {
         if ((frac_digits = -dec.exp + dec.sig.length - 1) < 0)
             frac_digits = 0;
         if (frac_digits > format.precision) {
-            fn_800818C8(&dec, dec.sig.length - (frac_digits - format.precision));
+            round_decimal(&dec, dec.sig.length - (frac_digits - format.precision));
             if ((frac_digits = -dec.exp + dec.sig.length - 1) < 0)
                 frac_digits = 0;
         }
@@ -1091,7 +1091,7 @@ void *__FileWrite(void *pFile, const char *pBuffer, size_t char_num) {
 }
 
 /* __StringWrite */
-void *fn_80080974(void *pCtrl, const char *pBuffer, size_t char_num) {
+void *__StringWrite(void *pCtrl, const char *pBuffer, size_t char_num) {
     size_t chars;
     __OutStrCtrl *ctrl = (__OutStrCtrl *)pCtrl;
     chars = ((ctrl->CharsWritten + char_num) <= ctrl->MaxCharCount) ? char_num
@@ -1127,7 +1127,7 @@ int vprintf(const char *format, va_list arg) {
 }
 
 /* vsprintf */
-int fn_8008077C(char *s, const char *format, va_list arg) {
+int vsprintf(char *s, const char *format, va_list arg) {
     return vsnprintf(s, 0xFFFFFFFF, format, arg);
 }
 
@@ -1143,7 +1143,7 @@ static inline int vsnprintf(char *s, size_t n, const char *format, va_list arg) 
     osc.CharStr = s;
     osc.MaxCharCount = n;
     osc.CharsWritten = 0;
-    end = __pformatter(&fn_80080974, &osc, format, arg);
+    end = __pformatter(&__StringWrite, &osc, format, arg);
     if (s) {
         s[(end < n) ? end : n - 1] = '\0';
     }

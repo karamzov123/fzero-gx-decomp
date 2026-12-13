@@ -132,7 +132,7 @@
     },
     "bindings": {
       "Link": "Link",
-      "OSNotifyLink": "fn_8000DD60",
+      "OSNotifyLink": "OSNotifyLink",
       "Relocate": "Relocate",
       "memset": "memset"
     },
@@ -238,7 +238,7 @@
     },
     "bindings": {
       "OSClearStack": "OSClearStack",
-      "OSGetStackPointer": "fn_8000BFC0"
+      "OSGetStackPointer": "OSGetStackPointer"
     },
     "mw": "GC/1.2.5n",
     "pragmas": [],
@@ -568,7 +568,7 @@
     "bindings": {
       "...data.0": "OSErrorData_80122C30",
       "OSDisableInterrupts": "OSDisableInterrupts",
-      "OSGetStackPointer": "fn_8000BFC0",
+      "OSGetStackPointer": "OSGetStackPointer",
       "OSPanic": "OSPanic",
       "OSReport": "OSReport",
       "PPCHalt": "PPCHalt",
@@ -739,7 +739,7 @@
       "__OSStringTable": 2147496144
     },
     "bindings": {
-      "OSNotifyUnlink": "fn_8000DD64",
+      "OSNotifyUnlink": "OSNotifyUnlink",
       "OSUnlink": "OSUnlink",
       "Undo": "Undo"
     },

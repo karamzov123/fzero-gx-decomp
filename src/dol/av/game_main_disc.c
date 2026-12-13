@@ -73,7 +73,7 @@ u8 lbl_801A66D9;
 u8 lbl_801A66D8;
 
 extern u32 GXLoadPosMtxImm(u32, u32);
-extern u32 fn_800371F8(u32, GXColor);
+extern u32 GXSetTevColor(u32, GXColor);
 extern void fn_80071ED4(u32, f32, f32);
 extern u32 fn_80072CC4(u32, u32, u32, u32, u32);
 extern u32 fn_80072D64(u32, u32, u32, u32, u32, u32);
@@ -98,14 +98,14 @@ extern void lbl_8006D758(void);
 extern void GXInitTexObj(GXTexObj *, void *, u16, u16, s32, s32, s32, u8);
 extern void GXInvalidateTexAll(void);
 extern void fn_80073778(GXTexObj *, s32);
-extern void fn_8003462C(s32, s32, u16);
+extern void GXBegin(s32, s32, u16);
 extern u32 DVDReadAsyncPrio(u32, u32, u32, u32, u32, u32);
 extern u32 OSGetArenaHi(void);
 extern u32 OSGetFontEncode(void);
 extern void *OSAllocFromArenaHi(u32, u32);
-extern u32 fn_8000CEBC(OSFontHeader *, void *);
+extern u32 OSLoadFont(OSFontHeader *, void *);
 extern void *OSAllocFromArenaLo(u32, u32);
-extern void fn_8000D1F0(u8 *, void *, u32, u32, u32 *);
+extern void OSGetFontTexel(u8 *, void *, u32, u32, u32 *);
 extern void DCStoreRange(void *, u32);
 extern void OSSetArenaHi(u32);
 extern s32 DVDGetDriveStatus(void);
@@ -114,7 +114,7 @@ extern void fn_80007B68(void);
 extern s32 fn_8006FDEC(void);
 extern void fn_8006FEFC(void);
 extern void fn_8006FD1C(void);
-extern s32 fn_8000F5F0(void);
+extern s32 OSGetResetSwitchState(void);
 extern void PADRead(void *);
 extern void fn_8006B470(void *);
 extern u32 fn_8006FFCC(u32);
@@ -203,7 +203,7 @@ void fn_80005EDC(void) {
     fn_80072CC4(0, 7, 1, 4, 2);
     fn_80072E20(0, 0, 0, 0, 1, 0);
     fn_800747D0(4, 0, 0, 0, 0, 2, 2);
-    fn_800371F8(1, color);
+    GXSetTevColor(1, color);
     fn_80074918(1, 7, 0);
     fn_800728A8(1, 4, 5, 0);
     fn_80071ED4(0, 0.0f, 100.0f);
@@ -216,12 +216,12 @@ void fn_80005EDC(void) {
     color.g = 255;
     color.b = 255;
     color.a = 255;
-    fn_800371F8(1, color);
+    GXSetTevColor(1, color);
     color.r = 0;
     color.g = 0;
     color.b = 0;
     color.a = 0;
-    fn_800371F8(2, color);
+    GXSetTevColor(2, color);
 }
 
 void fn_800060D8(f32 x, f32 y, f32 z, u8 *str) {
@@ -254,7 +254,7 @@ void fn_800060D8(f32 x, f32 y, f32 z, u8 *str) {
         fn_80073778(&obj, 0);
         y2 = 24.0 + y;
         x2 = x + glyph->width;
-        fn_8003462C(0x80, 7, 4);
+        GXBegin(0x80, 7, 4);
         GX_WRITE_F32(x);
         GX_WRITE_F32(y);
         GX_WRITE_F32(nz);
@@ -331,7 +331,7 @@ static inline void InitFontCache(void) {
         font = OSAllocFromArenaHi(0x10120, 32);
         temp = OSAllocFromArenaHi(0x3000, 32);
     }
-    fn_8000CEBC((OSFontHeader *)font, temp);
+    OSLoadFont((OSFontHeader *)font, temp);
     group = lbl_801A66F4;
     for (groupIndex = 0; groupIndex < (s32)lbl_801A66F0; groupIndex++, group++) {
         strings = group->lines;
@@ -354,7 +354,7 @@ static inline void InitFontCache(void) {
                 if (i < count) continue;
                 glyph->code = code;
                 glyph->image = OSAllocFromArenaLo(0x120, 32);
-                fn_8000D1F0(start, glyph->image, 0, 6, &width);
+                OSGetFontTexel(start, glyph->image, 0, 6, &width);
                 DCStoreRange(glyph->image, 0x120);
                 glyph->width = width;
                 count++;
@@ -533,10 +533,10 @@ void fn_8000691C(void) {
         }
     }
 
-    if (lbl_801A66DA == 1 && fn_8000F5F0() == 0) {
+    if (lbl_801A66DA == 1 && OSGetResetSwitchState() == 0) {
         lbl_801A66D9 = 255;
     }
-    if (fn_8000F5F0() != 0) {
+    if (OSGetResetSwitchState() != 0) {
         lbl_801A66DA = 1;
     }
 

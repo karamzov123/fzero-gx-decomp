@@ -51,9 +51,9 @@ extern void VIConfigure(GXRenderModeObj *rmode);
 extern void VIWaitForRetrace(void);
 extern void VIFlush(void);
 extern void GXAdjustForOverscan(GXRenderModeObj *rmIn, GXRenderModeObj *rmOut, u16 hor, u16 ver);
-extern void fn_80034ECC(u8 aa, u8 *pattern, u8 vf, u8 *filter);
-extern void fn_80035110(void *buf, u8 flag);
-extern void fn_80038EEC(f32 x, f32 y, f32 w, f32 h, f32 nearZ, f32 farZ);
+extern void GXSetCopyFilter(u8 aa, u8 *pattern, u8 vf, u8 *filter);
+extern void GXCopyDisp(void *buf, u8 flag);
+extern void GXSetViewport(f32 x, f32 y, f32 w, f32 h, f32 nearZ, f32 farZ);
 extern void fn_8006CE1C(f32 value);
 extern void fn_80070620(s32 value);
 extern void fn_80074188(u32 x, u32 y, u32 w, u32 h);
@@ -405,9 +405,9 @@ void fn_1_A6870(u32 *mode) {
 
     fn_8007423C(0, 0, lbl_801A6CF4->fbWidth, lbl_801A6CF4->efbHeight);
     fn_800743C4(lbl_801A6CF4->fbWidth, lbl_801A6CF4->xfbHeight);
-    fn_80035110((void *)lbl_801A6D30->frameBuffers[0], 1);
-    fn_80035110((void *)lbl_801A6D30->frameBuffers[1], 0);
-    fn_80035110((void *)lbl_801A6D30->frameBuffers[0], 0);
+    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[0], 1);
+    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[1], 0);
+    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[0], 0);
 
     fn_1_54DCC(loc_18.unk_0);
     fn_1_549F4(loc_18.unk_0, loc_18.unk_6c, loc_18.unk_6c[2], fn_1_A6FE8(), loc_18.unk_6c[4], loc_18.unk_6c[5]);
@@ -415,9 +415,9 @@ void fn_1_A6870(u32 *mode) {
     fn_1_A7024(loc_14, fn_1_A6FE8(), loc_C, loc_8);
 
     rmode = lbl_801A6CF4;
-    fn_80038EEC(0.0f, 0.0f, rmode->fbWidth, rmode->efbHeight, 0.0f, 1.0f);
+    GXSetViewport(0.0f, 0.0f, rmode->fbWidth, rmode->efbHeight, 0.0f, 1.0f);
     fn_80074188(0, 0, lbl_801A6CF4->fbWidth, lbl_801A6CF4->efbHeight);
-    fn_80034ECC(lbl_801A6CF4->aa, lbl_801A6CF4->sample_pattern[0], 1, lbl_801A6CF4->vfilter);
+    GXSetCopyFilter(lbl_801A6CF4->aa, lbl_801A6CF4->sample_pattern[0], 1, lbl_801A6CF4->vfilter);
 
     tv = lbl_1_bss_6F5F0;
     if (tv == 1 || tv == 2) {

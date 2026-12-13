@@ -36,12 +36,12 @@ extern void fn_1_4060(void);
 extern u16 fn_1_3F8C();
 extern void *OSGetArenaLo(void);
 extern void *OSGetArenaHi(void);
-extern int fn_80008E84(int heap);
-extern void *fn_80008EC8(void *arenaStart, void *arenaEnd, int maxHeaps);
-extern int fn_80008F60(void *start, void *end);
-extern u32 fn_80009064(u32);
+extern int OSSetCurrentHeap(int heap);
+extern void *OSInitAlloc(void *arenaStart, void *arenaEnd, int maxHeaps);
+extern int OSCreateHeap(void *start, void *end);
+extern u32 OSDestroyHeap(u32);
 extern long fn_80009FA4(int heap);
-extern long fn_800090A4(int heap);
+extern long OSCheckHeap(int heap);
 extern void *fn_80009830(int heap, s32 size, const char *file, int line);
 extern void fn_1_481E8(int arg0);
 extern u32 fn_1_566DC(void);
@@ -71,15 +71,15 @@ u32 lbl_1_bss_DC8;
 DelayFreeEntry lbl_1_bss_DCC[33];
 
 void fn_1_4404(void) {
-    lbl_1_data_2C70 = fn_80008E84(lbl_1_bss_DC0);
+    lbl_1_data_2C70 = OSSetCurrentHeap(lbl_1_bss_DC0);
 }
 
 void fn_1_4438(void) {
-    lbl_1_data_2C70 = fn_80008E84(lbl_1_bss_DC4);
+    lbl_1_data_2C70 = OSSetCurrentHeap(lbl_1_bss_DC4);
 }
 
 void fn_1_446C(void) {
-    fn_80008E84(lbl_1_data_2C70);
+    OSSetCurrentHeap(lbl_1_data_2C70);
     lbl_1_data_2C70 = -1;
 }
 
@@ -90,8 +90,8 @@ int fn_1_44A4(void) {
 void fn_1_44B4(void) {
     void *hi = OSGetArenaHi();
     void *lo = OSGetArenaLo();
-    lbl_1_bss_DC8 = (u32)fn_80008EC8(lo, hi, 8);
-    lbl_1_bss_DC4 = fn_80008F60((void *)lbl_1_bss_DC8, (void *)(lbl_1_bss_DC8 + 0xE0000 - 2848));
+    lbl_1_bss_DC8 = (u32)OSInitAlloc(lo, hi, 8);
+    lbl_1_bss_DC4 = OSCreateHeap((void *)lbl_1_bss_DC8, (void *)(lbl_1_bss_DC8 + 0xE0000 - 2848));
     lbl_1_bss_DC0 = -1;
 }
 
@@ -102,11 +102,11 @@ s32 fn_1_451C(void) {
     fn_1_481E8(188);
     for (heap = lbl_1_bss_DC4 + 1; heap < 8; heap++) {
         if ((u32)fn_80009FA4(heap) != 0xFFFFFFFF) {
-            fn_80009064(heap);
+            OSDestroyHeap(heap);
         }
     }
-    lbl_1_bss_DC0 = fn_80008F60((void *)(lbl_1_bss_DC8 + 0xE0000 - 2848), hi);
-    fn_80008E84(lbl_1_bss_DC0);
+    lbl_1_bss_DC0 = OSCreateHeap((void *)(lbl_1_bss_DC8 + 0xE0000 - 2848), hi);
+    OSSetCurrentHeap(lbl_1_bss_DC0);
     fn_80077848();
     fn_8007785C(fn_1_566DC(), 0);
     return lbl_1_bss_DC0;
@@ -121,7 +121,7 @@ void *fn_1_45D0(int heap, s32 size, const char *file, int line) {
     }
     allocation = fn_80009830(heap, size, file, line);
     if (allocation == NULL) {
-        fn_800090A4(heap);
+        OSCheckHeap(heap);
         return NULL;
     }
     return allocation;

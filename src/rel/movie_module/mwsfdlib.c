@@ -26,17 +26,17 @@ extern int lbl_12_bss_1CC5C; /* mwg_vcnt */
 
 extern void *memset(void *destination, int value, u32 size);
 extern int sprintf(char *buffer, const char *format, ...);
-extern void fn_800411F4(void);               /* ADXT_Init */
+extern void ADXT_Init(void);               /* ADXT_Init */
 extern void ADXT_Finish(void);
-extern void fn_8005741C(void);               /* LSC_Init */
-extern void fn_80057378(void);               /* LSC_Finish */
-extern void fn_800566BC(void (*callback)(void *object, const char *message), void *object); /* LSC_EntryErrFunc */
-extern void fn_80057D0C(void);               /* SJMEM_Init */
-extern void fn_80057CC4(void);               /* SJMEM_Finish */
-extern void fn_80058680(void);               /* SJRBF_Init */
-extern void fn_80058630(void);               /* SJRBF_Finish */
-extern void fn_80058754(void);               /* SJUNI_Init */
-extern void fn_8005870C(void);               /* SJUNI_Finish */
+extern void LSC_Init(void);               /* LSC_Init */
+extern void LSC_Finish(void);               /* LSC_Finish */
+extern void LSC_EntryErrFunc(void (*callback)(void *object, const char *message), void *object); /* LSC_EntryErrFunc */
+extern void SJMEM_Init(void);               /* SJMEM_Init */
+extern void SJMEM_Finish(void);               /* SJMEM_Finish */
+extern void SJRBF_Init(void);               /* SJRBF_Init */
+extern void SJRBF_Finish(void);               /* SJRBF_Finish */
+extern void SJUNI_Init(void);               /* SJUNI_Init */
+extern void SJUNI_Finish(void);               /* SJUNI_Finish */
 extern int fn_12_24D68(const char *version, int handle_size);                   /* SFD_IsVersionCompatible */
 extern int fn_12_24C48(SfdLibraryConfig *config);                               /* SFD_Init */
 extern int fn_12_24B80(void);                                                   /* SFD_Finish */
@@ -106,10 +106,10 @@ void fn_12_38AF0(MwsInitParam *parameter) {
         parameter->frame_pool = 0;
     }
     if (lbl_12_bss_1B9D8 == 0) {
-        fn_800411F4();
-        fn_80058680();
-        fn_80057D0C();
-        fn_80058754();
+        ADXT_Init();
+        SJRBF_Init();
+        SJMEM_Init();
+        SJUNI_Init();
         if (fn_12_35004() != 0) {
             fn_12_38A0C(-0x65);
             MWSFSVM_Error("E2005 mwPlyInitSfdFx: can't init GSC");
@@ -122,8 +122,8 @@ void fn_12_38AF0(MwsInitParam *parameter) {
         lbl_12_bss_1B9DC = 1;
         fn_12_3A3CC(0, 0x1B, parameter->frame_rate);
         fn_12_3A3CC(0, 7, 1);
-        fn_8005741C();
-        fn_800566BC(fn_12_38D94, 0);
+        LSC_Init();
+        LSC_EntryErrFunc(fn_12_38D94, 0);
         fn_12_35E04();
         fn_12_34DE4(2, fn_12_3ADC4, 0);
         fn_12_34D1C(fn_12_3ACD0, 0);
@@ -203,13 +203,13 @@ void fn_12_38A2C(void) {
         fn_12_34CEC();
         fn_12_34D50();
         fn_12_35DBC();
-        fn_80057378();
+        LSC_Finish();
         fn_12_24B80();
         ADXT_Finish();
         fn_12_34FFC();
-        fn_8005870C();
-        fn_80057CC4();
-        fn_80058630();
+        SJUNI_Finish();
+        SJMEM_Finish();
+        SJRBF_Finish();
         fn_12_34E2C();
     }
 }

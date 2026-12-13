@@ -143,17 +143,17 @@ extern void GXSetTevOrder(u32, u32, u32, u32);
 extern void GXSetTevOp(u32, u32);
 extern void GXSetVtxDesc(u32, u32);
 extern void GXSetVtxAttrFmt(u32, u32, u32, u32, u8);
-extern u32 fn_80035960(u32, u32, u32, u32, u32, u32, u32);
+extern u32 GXSetChanCtrl(u32, u32, u32, u32, u32, u32, u32);
 extern void GXSetNumTexGens(u32);
-extern void fn_8003591C(u8);
+extern void GXSetNumChans(u8);
 extern void GXSetNumTevStages(u32);
-extern void fn_80037B14(s32, s32, s32, s32);
-extern void fn_80037BC0(u8, s32, u8);
+extern void GXSetBlendMode(s32, s32, s32, s32);
+extern void GXSetZMode(u8, s32, u8);
 extern void GXSetZCompLoc(u32);
 extern void GXGetProjectionv(f32 *);
 extern void GXLoadPosMtxImm(void *, u32);
-extern void fn_80035828();
-extern void fn_8003462C(u32, u32, u32);
+extern void GXSetChanMatColor();
+extern void GXBegin(u32, u32, u32);
 extern void GXSetLineWidth(u8, u32);
 
 /* fzgx-allow: A1 SDK absolute-addressed OS clock globals */
@@ -162,7 +162,7 @@ u32 __OSCoreClock : (0x80000000 + 0xFC);
 /* fzgx-allow: A1 SDK absolute-addressed GX write-gather pipe */
 volatile PerfWGPipe __GXWGFifo : FZGX_ADDR_GXFIFO;
 
-void fn_8003E9EC(u32 arg0) {
+void __PERFDrawInit(u32 arg0) {
     u32 counter;
 
     PSMTXIdentity(&lbl_80178C18);
@@ -186,7 +186,7 @@ void fn_8003E9EC(u32 arg0) {
 }
 
 
-void fn_8003EAE4(void) {
+void PERFPreDraw(void) {
     u32 i;
     u32 j;
     PerfDrawState *p = &lbl_80178C18;
@@ -206,15 +206,15 @@ void fn_8003EAE4(void) {
     GXSetProjection(p->mProj, 1);
     GXClearVtxDesc();
     GXInvalidateVtxCache();
-    fn_80037B14(1, 4, 5, 0);
+    GXSetBlendMode(1, 4, 5, 0);
     GXSetZCompLoc(0);
-    fn_8003591C(1);
-    fn_80035960(4, 0, 0, 0, 0, 0, 2);
+    GXSetNumChans(1);
+    GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
     GXSetTevOrder(0, 0xff, 0xff, 4);
     GXSetTevOp(0, 4);
     GXSetNumTexGens(0);
     GXSetNumTevStages(1);
-    fn_80037BC0(0, 7, 0);
+    GXSetZMode(0, 7, 0);
     GXSetVtxDesc(9, 1);
     GXSetVtxAttrFmt(0, 9, 1, 4, 0);
 }
@@ -234,8 +234,8 @@ static inline f32 fn_8003EC44_Fabs(f32 x) {
 
 #define PERF_DRAW_RECT(x1, x2, y1, y2, color) \
     do {                                      \
-        fn_80035828(4, color);                \
-        fn_8003462C(128, 0, 4);               \
+        GXSetChanMatColor(4, color);                \
+        GXBegin(128, 0, 4);               \
         __GXWGFifo.F32 = (x1);                \
         __GXWGFifo.F32 = (y1);                \
         __GXWGFifo.F32 = -1.0f;        \
@@ -250,7 +250,7 @@ static inline f32 fn_8003EC44_Fabs(f32 x) {
         __GXWGFifo.F32 = -1.0f;        \
     } while (0)
 
-void fn_8003EC44(PerfRecord *s) {
+void DrawBWBar(PerfRecord *s) {
     u32 delta;
     u32 interval;
     f32 bwscale;
@@ -351,8 +351,8 @@ void fn_8003EC44(PerfRecord *s) {
         if (height > 1.0f) {
             PERF_DRAW_RECT(x1, x2, lastY, lastY + height, lbl_801A65BC);
         }
-        fn_80035828(4, lbl_801A65A8);
-        fn_8003462C(128, 0, 4);
+        GXSetChanMatColor(4, lbl_801A65A8);
+        GXBegin(128, 0, 4);
         height = (50.0f * (f32)misses) / (f32)interval;
         __GXWGFifo.F32 = x1;
         __GXWGFifo.F32 = (50.0f + lastY) - height;
@@ -394,7 +394,7 @@ void fn_8003EC44(PerfRecord *s) {
 }
 
 
-void fn_8003F834(void) {
+void DrawKey(void) {
     u32 delta;
     u32 foo[2];
     f32 bwscale;
@@ -489,7 +489,7 @@ static inline void position(f32 x, f32 y, f32 z) {
 
 #define DATA(n) (*(f32 *)(p_lbl_8012B658 + (n)))
 
-void fn_8003FF88(void) {
+void PERFDumpScreen(void) {
     u8 *p_lbl_8012B658;
     PerfRecord *records;
     PerfRecord *record;
@@ -514,15 +514,15 @@ void fn_8003FF88(void) {
         lbl_801A6594 = 616.0f / lbl_801A6590;
         total = fn_8003EC44_Coord(lbl_801A6C4C[lbl_801A6C44].ticks);
         GXLoadPosMtxImm(&lbl_80178C18, 0);
-        fn_80035828(4, lbl_801A6598);
-        fn_8003462C(0x80, 0, 4);
+        GXSetChanMatColor(4, lbl_801A6598);
+        GXBegin(0x80, 0, 4);
         position(0.0f, 0.0f, -1.0f);
         position(0.0f, lbl_801A6C64, -1.0f);
         position(616.0f, lbl_801A6C64, -1.0f);
         position(616.0f, 0.0f, -1.0f);
-        fn_80035828(4, lbl_801A659C);
+        GXSetChanMatColor(4, lbl_801A659C);
         GXSetLineWidth(12, 0);
-        fn_8003462C(0xA8, 0, 8);
+        GXBegin(0xA8, 0, 8);
         position(DATA(0), DATA(4), -1.0f);
         position(DATA(8), DATA(12), -1.0f);
         position(DATA(16), DATA(20), -1.0f);
@@ -532,26 +532,26 @@ void fn_8003FF88(void) {
         position(DATA(48), DATA(52), -1.0f);
         position(DATA(56), DATA(60), -1.0f);
         if (lbl_801A6590 > 1) {
-            fn_8003462C(0xA8, 0, (u16)((lbl_801A6590 - 1) * 2));
+            GXBegin(0xA8, 0, (u16)((lbl_801A6590 - 1) * 2));
             for (j = 1; j < lbl_801A6590; j++) {
                 x = fn_8003EC44_Coord(j * (__OSCoreClock / 60));
                 position(x, DATA(0x44), -1.0f);
                 position(x, DATA(0x4C), -1.0f);
             }
         }
-        fn_80035828(4, lbl_801A65A0);
+        GXSetChanMatColor(4, lbl_801A65A0);
         GXSetLineWidth(32, 0);
-        fn_8003462C(0xA8, 0, 2);
+        GXBegin(0xA8, 0, 2);
         position(0.0f, 0.0f, -1.0f);
         position(total, 0.0f, -1.0f);
-        fn_80035828(4, lbl_801A65A8);
-        fn_8003462C(0xA8, 0, 2);
+        GXSetChanMatColor(4, lbl_801A65A8);
+        GXBegin(0xA8, 0, 2);
         position(0.0f, 0.0f, -1.0f);
         position(fn_8003EC44_Coord(lbl_801A6C4C[lbl_801A6C44].other), 0.0f, -1.0f);
         if ((s32)lbl_801A65F4 != 0) {
             height = 7.0f + lbl_801A6C64;
-            fn_80035828(4, lbl_801A65B0);
-            fn_8003462C(0x80, 0, 4);
+            GXSetChanMatColor(4, lbl_801A65B0);
+            GXBegin(0x80, 0, 4);
             position(0.0f, height, -1.0f);
             position(0.0f, 140.0f + height, -1.0f);
             position(total, 140.0f + height, -1.0f);
@@ -559,22 +559,22 @@ void fn_8003FF88(void) {
         }
         if ((s32)lbl_801A65F8 != 0) {
             height = 7.0f + (140.0f + (7.0f + lbl_801A6C64));
-            fn_80035828(4, lbl_801A65B4);
-            fn_8003462C(0x80, 0, 4);
+            GXSetChanMatColor(4, lbl_801A65B4);
+            GXBegin(0x80, 0, 4);
             position(0.0f, height, -1.0f);
             position(0.0f, 50.0f + height, -1.0f);
             position(total, 50.0f + height, -1.0f);
             position(total, height, -1.0f);
-            fn_80035828(4, lbl_801A65AC);
+            GXSetChanMatColor(4, lbl_801A65AC);
             GXSetLineWidth(6, 0);
-            fn_8003462C(0xA8, 0, 2);
+            GXBegin(0xA8, 0, 2);
             position(0.0f, 25.0f + height, -1.0f);
             position(total, 25.0f + height, -1.0f);
         }
         if ((s32)lbl_801A65FC != 0) {
             height = 14.0f + (50.0f + (140.0f + (7.0f + lbl_801A6C64)));
-            fn_80035828(4, lbl_801A65B8);
-            fn_8003462C(0x80, 0, 4);
+            GXSetChanMatColor(4, lbl_801A65B8);
+            GXBegin(0x80, 0, 4);
             position(0.0f, height, -1.0f);
             position(0.0f, 50.0f + height, -1.0f);
             position(total, 50.0f + height, -1.0f);
@@ -582,8 +582,8 @@ void fn_8003FF88(void) {
         }
         if ((s32)lbl_801A6600[0] != 0) {
             height = 50.0f + (21.0f + (50.0f + (140.0f + (7.0f + lbl_801A6C64))));
-            fn_80035828(4, lbl_801A65B8);
-            fn_8003462C(0x80, 0, 4);
+            GXSetChanMatColor(4, lbl_801A65B8);
+            GXBegin(0x80, 0, 4);
             position(0.0f, height, -1.0f);
             position(0.0f, 50.0f + height, -1.0f);
             position(total, 50.0f + height, -1.0f);
@@ -594,14 +594,14 @@ void fn_8003FF88(void) {
             record = &records[i];
             id = record->id;
             if (id == 0xFF) {
-                fn_8003EC44(record);
+                DrawBWBar(record);
             } else {
                 desc = &lbl_801A6C48[id];
                 switch (desc->type) {
                 case 1:
-                    fn_80035828(4, desc->color);
+                    GXSetChanMatColor(4, desc->color);
                     GXSetLineWidth(32, 0);
-                    fn_8003462C(0xA8, 0, 2);
+                    GXBegin(0xA8, 0, 2);
                     y = (id + 1) * 7;
                     position(fn_8003EC44_Coord(record->start), y, -1.0f);
                     position(fn_8003EC44_Coord(record->end), y, -1.0f);
@@ -609,36 +609,36 @@ void fn_8003FF88(void) {
                     if (delta != 0) {
                         e = delta + record->start;
                         x = fn_8003EC44_Coord(e);
-                        fn_80035828(4, lbl_801A65A8);
-                        fn_8003462C(0xA8, 0, 2);
+                        GXSetChanMatColor(4, lbl_801A65A8);
+                        GXBegin(0xA8, 0, 2);
                         position(fn_8003EC44_Coord(record->start), y, -1.0f);
                         position(x, y, -1.0f);
                     }
                     if (record->value10 != 0) {
                         if (record->flag == 0) {
-                            fn_80035828(4, lbl_801A65A4);
+                            GXSetChanMatColor(4, lbl_801A65A4);
                             GXSetLineWidth(32, 0);
-                            fn_8003462C(0xA8, 0, 2);
+                            GXBegin(0xA8, 0, 2);
                             position(fn_8003EC44_Coord(record->valueC), lbl_801A6C64, -1.0f);
                             position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
-                            fn_8003EC44(record);
-                            fn_80035828(4, lbl_801A65AC);
+                            DrawBWBar(record);
+                            GXSetChanMatColor(4, lbl_801A65AC);
                             GXSetLineWidth(6, 0);
-                            fn_8003462C(0xA8, 0, 4);
+                            GXBegin(0xA8, 0, 4);
                             position(fn_8003EC44_Coord(record->valueC), lbl_801A6C64, -1.0f);
                             position(fn_8003EC44_Coord(record->start), y, -1.0f);
                             position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
                             position(fn_8003EC44_Coord(record->end), y, -1.0f);
                         } else {
-                            fn_80035828(4, lbl_801A65A4);
+                            GXSetChanMatColor(4, lbl_801A65A4);
                             GXSetLineWidth(32, 0);
-                            fn_8003462C(0xA8, 0, 2);
+                            GXBegin(0xA8, 0, 2);
                             position(fn_8003EC44_Coord(record->value1C), lbl_801A6C64, -1.0f);
                             position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
-                            fn_8003EC44(record);
-                            fn_80035828(4, lbl_801A65AC);
+                            DrawBWBar(record);
+                            GXSetChanMatColor(4, lbl_801A65AC);
                             GXSetLineWidth(6, 0);
-                            fn_8003462C(0xA8, 0, 4);
+                            GXBegin(0xA8, 0, 4);
                             position(fn_8003EC44_Coord(record->value1C), lbl_801A6C64, -1.0f);
                             position(fn_8003EC44_Coord(record->value18), y, -1.0f);
                             position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
@@ -647,9 +647,9 @@ void fn_8003FF88(void) {
                     }
                     break;
                 case 0:
-                    fn_80035828(4, desc->color);
+                    GXSetChanMatColor(4, desc->color);
                     GXSetLineWidth(32, 0);
-                    fn_8003462C(0xA8, 0, 2);
+                    GXBegin(0xA8, 0, 2);
                     y = (id + 1) * 7;
                     position(fn_8003EC44_Coord(record->start), y, -1.0f);
                     position(fn_8003EC44_Coord(record->end), y, -1.0f);
@@ -657,39 +657,39 @@ void fn_8003FF88(void) {
                     if (delta != 0) {
                         e = delta + record->start;
                         x = fn_8003EC44_Coord(e);
-                        fn_80035828(4, lbl_801A65A8);
-                        fn_8003462C(0xA8, 0, 2);
+                        GXSetChanMatColor(4, lbl_801A65A8);
+                        GXBegin(0xA8, 0, 2);
                         position(fn_8003EC44_Coord(record->start), y, -1.0f);
                         position(x, y, -1.0f);
                     }
                     break;
                 case 2:
                     if (record->flag == 0) {
-                        fn_80035828(4, lbl_801A65A4);
+                        GXSetChanMatColor(4, lbl_801A65A4);
                         GXSetLineWidth(32, 0);
-                        fn_8003462C(0xA8, 0, 2);
+                        GXBegin(0xA8, 0, 2);
                         position(fn_8003EC44_Coord(record->valueC), lbl_801A6C64, -1.0f);
                         position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
-                        fn_8003EC44(record);
+                        DrawBWBar(record);
                     } else {
-                        fn_80035828(4, lbl_801A65A4);
+                        GXSetChanMatColor(4, lbl_801A65A4);
                         GXSetLineWidth(32, 0);
-                        fn_8003462C(0xA8, 0, 2);
+                        GXBegin(0xA8, 0, 2);
                         position(fn_8003EC44_Coord(record->value1C), lbl_801A6C64, -1.0f);
                         position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
-                        fn_8003EC44(record);
+                        DrawBWBar(record);
                     }
                     break;
                 }
             }
         }
         if ((s32)lbl_801A6C6C != 0) {
-            fn_8003F834();
+            DrawKey();
         }
     }
 }
 
-void fn_800410A4(void) {
+void PERFPostDraw(void) {
     PerfDrawState *p = &lbl_80178C18;
 
     p->mProj[0][0] = 0.0f;
@@ -719,6 +719,6 @@ void fn_800410A4(void) {
     lbl_801A6C74();
 }
 
-void fn_8004115C(u32 arg0) {
+void PERFSetDrawBWBarKey(u32 arg0) {
     lbl_801A6C6C = arg0;
 }

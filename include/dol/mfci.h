@@ -3,6 +3,6 @@
 
 #include "dol/cri_cvfs.h"
 
-CvFsInterface *fn_8005A5A8(void);
+CvFsInterface *mfCiGetInterface(void);
 
 #endif

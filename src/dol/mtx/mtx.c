@@ -7,7 +7,7 @@
 typedef f32 Mtx[3][4];
 typedef struct Quaternion { f32 x, y, z, w; } Quaternion;
 
-extern f32 fn_800885DC(f32);
+extern f32 tanf(f32);
 
 
 /* WARNING: compiler-diff device, not original code: the pool opens with 1.0f, 0.0f, 0.5f and 2.0f, the
@@ -94,7 +94,7 @@ asm void PSMTXQuat(register Mtx m, register const Quaternion *q) {
     blr
 }
 
-void fn_80015C1C(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
+void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
                  f32 arg6, f32 arg7, f32 arg8, f32 arg9) {
     f32 t;
     struct { f32 value; } s;
@@ -125,7 +125,7 @@ void C_MTXLightPerspective(f32 *out, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) {
 
     a = 0.5f * a;
     a = 0.0174532924f * a;
-    a = fn_800885DC(a);
+    a = tanf(a);
 
     inv = 1.0f / a;
     out[0] = c * (inv / b);

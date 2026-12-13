@@ -22,11 +22,11 @@ typedef enum _GXCITexFmt {
 
 
 
-GXTexFmt fn_80036104(const GXTexObj *to);
+GXTexFmt GXGetTexObjFmt(const GXTexObj *to);
 
 
 GXTexRegion *__GXDefaultTexRegionCallback(const GXTexObj *t_obj, GXTexMapID unused) {
-    GXTexFmt fmt = fn_80036104(t_obj);
+    GXTexFmt fmt = GXGetTexObjFmt(t_obj);
     if (fmt != GX_TF_C4 && fmt != GX_TF_C8 && fmt != GX_TF_C14X2) {
         return &gx->TexRegions0[gx->nextTexRgn++ & 7];
     } else {
@@ -34,7 +34,7 @@ GXTexRegion *__GXDefaultTexRegionCallback(const GXTexObj *t_obj, GXTexMapID unus
     }
 }
 
-GXTlutRegion *fn_80030848(u32 index) {
+GXTlutRegion *__GXDefaultTlutRegionCallback(u32 index) {
     if (index >= 0x14) {
         return 0;
     }
@@ -70,10 +70,10 @@ extern OSTime OSGetTime(void);
 
 
 extern u32 PPCSync(void);
-extern u32 fn_800321D8(u32);
-extern u32 fn_80033EB0(void);
-extern u32 fn_80034378(u32);
-extern u32 fn_80034444(u32);
+extern u32 GXSetBreakPtCallback(u32);
+extern u32 __GXAbort(void);
+extern u32 GXSetDrawSyncCallback(u32);
+extern u32 GXSetDrawDoneCallback(u32);
 
 /* volatile: each counter read must reach the memory-interface registers. */
 #define GX_GET_MEM_REG(reg) (*(volatile u16 *)(__memReg + (reg) * 2))
@@ -92,7 +92,7 @@ static inline u32 __GXReadMEMCounterU32(u32 regAddrL, u32 regAddrH) {
     return (ctrH0 << 16) | ctrL;
 }
 
-s32 fn_8003086C(s32 arg0) {
+s32 __GXShutdown(s32 arg0) {
     static u32 peCount;
     static OSTime time;
     static u32 calledOnce;
@@ -117,9 +117,9 @@ s32 fn_8003086C(s32 arg0) {
             return 0;
         }
     } else {
-        fn_800321D8(0);
-        fn_80034378(0);
-        fn_80034444(0);
+        GXSetBreakPtCallback(0);
+        GXSetDrawSyncCallback(0);
+        GXSetDrawDoneCallback(0);
         GXWGFifo.u32 = 0;
         GXWGFifo.u32 = 0;
         GXWGFifo.u32 = 0;
@@ -132,7 +132,7 @@ s32 fn_8003086C(s32 arg0) {
         __cpReg[1] = 0;
         __cpReg[2] = 3;
         gx->abtWaitPECopy = 1;
-        fn_80033EB0();
+        __GXAbort();
     }
     return 1;
 }
@@ -154,7 +154,7 @@ static GXVtxAttrFmtList lbl_8012AC44[] = {
     {GX_VA_NULL, 0, 0, 0},
 };
 static f32 lbl_8012AD14[] = {1.0f, 0.0f, 1.0f, 0.0f, -1.0f, -2.0f, 0.0f};
-static OSResetFunctionInfo GXResetFuncInfo = {(OSResetFunction)fn_8003086C, 127};
+static OSResetFunctionInfo GXResetFuncInfo = {(OSResetFunction)__GXShutdown, 127};
 
 
 
@@ -574,7 +574,7 @@ void GXSetIndTexCoordScale(GXIndTexStageID ind_state, GXIndTexScale scale_s, GXI
 
 void GXSetNumIndStages(u8 nIndStages);
 
-void fn_80036EDC(GXTevStageID tev_stage);
+void GXSetTevDirect(GXTevStageID tev_stage);
 
 void GXPokeAlphaMode(GXCompare func, u8 threshold);
 
@@ -595,7 +595,7 @@ void GXPokeZMode(GXBool compare_enable, GXCompare func, GXBool update_enable);
 
 void GXSetScissor(u32 left, u32 top, u32 wd, u32 ht);
 
-void fn_80034890(GXCullMode mode);
+void GXSetCullMode(GXCullMode mode);
 
 void GXSetCoPlanar(GXBool enable);
 
@@ -613,17 +613,17 @@ extern GXRenderModeObj GXEurgb60Hz480IntDf;
 
 void GXSetDispCopySrc(u16 left, u16 top, u16 wd, u16 ht);
 
-void fn_80034B7C(u16 wd, u16 ht);
+void GXSetDispCopyDst(u16 wd, u16 ht);
 
 void GXSetDispCopyFrame2Field(GXCopyMode mode);
 
-void fn_80034D34(GXFBClamp clamp);
+void GXSetCopyClamp(GXFBClamp clamp);
 
 u32 GXSetDispCopyYScale(f32 vscale);
 
 void GXSetCopyClear(GXColor clear_clr, u32 clear_z);
 
-void fn_80034ECC(GXBool aa, const u8 sample_pattern[12][2], GXBool vf, const u8 vfilter[7]);
+void GXSetCopyFilter(GXBool aa, const u8 sample_pattern[12][2], GXBool vf, const u8 vfilter[7]);
 
 void GXSetDispCopyGamma(GXGamma gamma);
 
@@ -649,41 +649,41 @@ void GXSetLineWidth(u8 width, GXTexOffset texOffsets);
 
 void GXSetPointSize(u8 pointSize, GXTexOffset texOffsets);
 
-void fn_80034834(GXTexCoordID coord, u8 line_enable, u8 point_enable);
+void GXEnableTexOffsets(GXTexCoordID coord, u8 line_enable, u8 point_enable);
 
-void fn_80035734(GXChannelID chan, GXColor amb_color);
+void GXSetChanAmbColor(GXChannelID chan, GXColor amb_color);
 
-void fn_80035828(GXChannelID chan, GXColor mat_color);
+void GXSetChanMatColor(GXChannelID chan, GXColor mat_color);
 
-void fn_8003591C(u8 nChans);
+void GXSetNumChans(u8 nChans);
 
-void fn_80035960(GXChannelID chan, GXBool enable, GXColorSrc amb_src, GXColorSrc mat_src,
+void GXSetChanCtrl(GXChannelID chan, GXBool enable, GXColorSrc amb_src, GXColorSrc mat_src,
                  u32 light_mask, GXDiffuseFn diff_fn, GXAttnFn attn_fn);
 
 void GXSetGPMetric(GXPerf0 perf0, GXPerf1 perf1);
 
 void GXClearGPMetric(void);
 
-void fn_800377F8(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color);
+void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color);
 
 void GXSetFogRangeAdj(GXBool enable, u16 center, GXFogAdjTable *table);
 
-void fn_80037B14(GXBlendMode type, GXBlendFactor src_factor, GXBlendFactor dst_factor,
+void GXSetBlendMode(GXBlendMode type, GXBlendFactor src_factor, GXBlendFactor dst_factor,
                  GXLogicOp op);
 
-void fn_80037B68(GXBool update_enable);
+void GXSetColorUpdate(GXBool update_enable);
 
-void fn_80037B94(GXBool update_enable);
+void GXSetAlphaUpdate(GXBool update_enable);
 
-void fn_80037BC0(GXBool compare_enable, GXCompare func, GXBool update_enable);
+void GXSetZMode(GXBool compare_enable, GXCompare func, GXBool update_enable);
 
 void GXSetZCompLoc(GXBool before_tex);
 
-void fn_80037C2C(GXPixelFmt pix_fmt, GXZFmt16 z_fmt);
+void GXSetPixelFmt(GXPixelFmt pix_fmt, GXZFmt16 z_fmt);
 
-void fn_80037D14(GXBool dither);
+void GXSetDither(GXBool dither);
 
-void fn_80037D40(GXBool enable, u8 alpha);
+void GXSetDstAlpha(GXBool enable, u8 alpha);
 
 void GXSetFieldMask(GXBool odd_mask, GXBool even_mask);
 
@@ -722,7 +722,7 @@ void GXSetCurrentMtx(u32 id);
 
 void GXLoadTexMtxImm(f32 mtx[][4], u32 id, GXTexMtxType type);
 
-void fn_80038EEC(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz);
+void GXSetViewport(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz);
 
 void GXSetScissorBoxOffset(s32 x_off, s32 y_off);
 
@@ -734,7 +734,7 @@ u32 VIGetTvFormat(void);
 
 
 
-GXTlutRegion *fn_80030848(u32 idx);
+GXTlutRegion *__GXDefaultTlutRegionCallback(u32 idx);
 
 void __GXInitGX() {
     GXRenderModeObj *rmode;
@@ -778,14 +778,14 @@ void __GXInitGX() {
         GXSetVtxAttrFmtv(i, lbl_8012AC44);
     GXSetLineWidth(6, 0);
     GXSetPointSize(6, 0);
-    fn_80034834(0, 0, 0);
-    fn_80034834(1, 0, 0);
-    fn_80034834(2, 0, 0);
-    fn_80034834(3, 0, 0);
-    fn_80034834(4, 0, 0);
-    fn_80034834(5, 0, 0);
-    fn_80034834(6, 0, 0);
-    fn_80034834(7, 0, 0);
+    GXEnableTexOffsets(0, 0, 0);
+    GXEnableTexOffsets(1, 0, 0);
+    GXEnableTexOffsets(2, 0, 0);
+    GXEnableTexOffsets(3, 0, 0);
+    GXEnableTexOffsets(4, 0, 0);
+    GXEnableTexOffsets(5, 0, 0);
+    GXEnableTexOffsets(6, 0, 0);
+    GXEnableTexOffsets(7, 0, 0);
     identity_mtx[0][0] = 1.0f;
     identity_mtx[0][1] = 0.0f;
     identity_mtx[0][2] = 0.0f;
@@ -803,22 +803,22 @@ void __GXInitGX() {
     GXSetCurrentMtx(GX_PNMTX0);
     GXLoadTexMtxImm(identity_mtx, GX_IDENTITY, GX_MTX3x4);
     GXLoadTexMtxImm(identity_mtx, GX_PTIDENTITY, GX_MTX3x4);
-    fn_80038EEC(0.0f, 0.0f, rmode->fbWidth, rmode->xfbHeight, 0.0f, 1.0f);
+    GXSetViewport(0.0f, 0.0f, rmode->fbWidth, rmode->xfbHeight, 0.0f, 1.0f);
     GXSetProjectionv(lbl_8012AD14);
     GXSetCoPlanar(((GXBool)0));
-    fn_80034890(GX_CULL_BACK);
+    GXSetCullMode(GX_CULL_BACK);
     GXSetClipMode(GX_CLIP_ENABLE);
     GXSetScissor(0, 0, rmode->fbWidth, rmode->efbHeight);
     GXSetScissorBoxOffset(0, 0);
-    fn_8003591C(0);
-    fn_80035960(GX_COLOR0A0, ((GXBool)0), GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE,
+    GXSetNumChans(0);
+    GXSetChanCtrl(GX_COLOR0A0, ((GXBool)0), GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE,
                 GX_AF_NONE);
-    fn_80035734(GX_COLOR0A0, black);
-    fn_80035828(GX_COLOR0A0, white);
-    fn_80035960(GX_COLOR1A1, ((GXBool)0), GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE,
+    GXSetChanAmbColor(GX_COLOR0A0, black);
+    GXSetChanMatColor(GX_COLOR0A0, white);
+    GXSetChanCtrl(GX_COLOR1A1, ((GXBool)0), GX_SRC_REG, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE,
                 GX_AF_NONE);
-    fn_80035734(GX_COLOR1A1, black);
-    fn_80035828(GX_COLOR1A1, white);
+    GXSetChanAmbColor(GX_COLOR1A1, black);
+    GXSetChanMatColor(GX_COLOR1A1, white);
     GXInvalidateTexAll();
     {
         GXData *p = gx;
@@ -826,7 +826,7 @@ void __GXInitGX() {
         p->nextTexRgnCI = 0;
     }
     GXSetTexRegionCallback(__GXDefaultTexRegionCallback);
-    GXSetTlutRegionCallback(fn_80030848);
+    GXSetTlutRegionCallback(__GXDefaultTlutRegionCallback);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
     GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR0A0);
     GXSetTevOrder(GX_TEVSTAGE2, GX_TEXCOORD2, GX_TEXMAP2, GX_COLOR0A0);
@@ -857,30 +857,30 @@ void __GXInitGX() {
     GXSetTevSwapModeTable(GX_TEV_SWAP2, GX_CH_GREEN, GX_CH_GREEN, GX_CH_GREEN, GX_CH_ALPHA);
     GXSetTevSwapModeTable(GX_TEV_SWAP3, GX_CH_BLUE, GX_CH_BLUE, GX_CH_BLUE, GX_CH_ALPHA);
     for (i = GX_TEVSTAGE0; i < GX_MAX_TEVSTAGE; i++)
-        fn_80036EDC((GXTevStageID)i);
+        GXSetTevDirect((GXTevStageID)i);
     GXSetNumIndStages(0);
     GXSetIndTexCoordScale(GX_INDTEXSTAGE0, GX_ITS_1, GX_ITS_1);
     GXSetIndTexCoordScale(GX_INDTEXSTAGE1, GX_ITS_1, GX_ITS_1);
     GXSetIndTexCoordScale(GX_INDTEXSTAGE2, GX_ITS_1, GX_ITS_1);
     GXSetIndTexCoordScale(GX_INDTEXSTAGE3, GX_ITS_1, GX_ITS_1);
-    fn_800377F8(GX_FOG_NONE, 0.0f, 1.0f, 0.1f, 1.0f, black);
+    GXSetFog(GX_FOG_NONE, 0.0f, 1.0f, 0.1f, 1.0f, black);
     GXSetFogRangeAdj(((GXBool)0), 0, 0);
-    fn_80037B14(GX_BM_NONE, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
-    fn_80037B68(((GXBool)1));
-    fn_80037B94(((GXBool)1));
-    fn_80037BC0(((GXBool)1), GX_LEQUAL, ((GXBool)1));
+    GXSetBlendMode(GX_BM_NONE, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
+    GXSetColorUpdate(((GXBool)1));
+    GXSetAlphaUpdate(((GXBool)1));
+    GXSetZMode(((GXBool)1), GX_LEQUAL, ((GXBool)1));
     GXSetZCompLoc(((GXBool)1));
-    fn_80037D14(((GXBool)1));
-    fn_80037D40(((GXBool)0), 0);
-    fn_80037C2C(GX_PF_RGB8_Z24, GX_ZC_LINEAR);
+    GXSetDither(((GXBool)1));
+    GXSetDstAlpha(((GXBool)0), 0);
+    GXSetPixelFmt(GX_PF_RGB8_Z24, GX_ZC_LINEAR);
     GXSetFieldMask(((GXBool)1), ((GXBool)1));
     GXSetFieldMode(rmode->field_rendering,
                 ((rmode->viHeight == 2 * rmode->xfbHeight) ? ((GXBool)1) : ((GXBool)0)));
     GXSetDispCopySrc(0, 0, rmode->fbWidth, rmode->efbHeight);
-    fn_80034B7C(rmode->fbWidth, rmode->efbHeight);
+    GXSetDispCopyDst(rmode->fbWidth, rmode->efbHeight);
     GXSetDispCopyYScale((f32)(rmode->xfbHeight) / (f32)(rmode->efbHeight));
-    fn_80034D34((GXFBClamp)(GX_CLAMP_TOP | GX_CLAMP_BOTTOM));
-    fn_80034ECC(rmode->aa, rmode->sample_pattern, ((GXBool)1), rmode->vfilter);
+    GXSetCopyClamp((GXFBClamp)(GX_CLAMP_TOP | GX_CLAMP_BOTTOM));
+    GXSetCopyFilter(rmode->aa, rmode->sample_pattern, ((GXBool)1), rmode->vfilter);
     GXSetDispCopyGamma(GX_GM_1_0);
     GXSetDispCopyFrame2Field(GX_COPY_PROGRESSIVE);
     GXClearBoundingBox();

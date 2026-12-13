@@ -457,7 +457,7 @@ extern u16 lbl_1_bss_8E7E4[722];
 extern char * fn_1_14EBF8(s16, char *, s16);
 extern char * fn_1_14EA74(s16, char *, s16);
 extern s32 fn_1_14ED00(s32 arg0, void *arg1, s32 arg2);
-extern u32 fn_8007E96C(const void *, const void *, u32, u32, Sig_fn_8007E96C_fn_8007E96C_Compare);
+extern u32 bsearch(const void *, const void *, u32, u32, Sig_fn_8007E96C_fn_8007E96C_Compare);
 extern u8 fn_1_14E8A4__fzgx_offset_0[];
 extern u8 fn_1_14E8CC__fzgx_offset_0[];
 extern u8 fn_1_14E8F4__fzgx_offset_0[];
@@ -6391,7 +6391,7 @@ extern u16 lbl_1_bss_8E7E4[722];
 extern char * fn_1_14EBF8(s16, char *, s16);
 extern char * fn_1_14EA74(s16, char *, s16);
 extern s32 fn_1_14ED00(s32 arg0, void *arg1, s32 arg2);
-extern u32 fn_8007E96C(const void *, const void *, u32, u32, Sig_fn_8007E96C_fn_8007E96C_Compare);
+extern u32 bsearch(const void *, const void *, u32, u32, Sig_fn_8007E96C_fn_8007E96C_Compare);
 extern u8 fn_1_14E8A4__fzgx_offset_0[];
 extern u8 fn_1_14E8CC__fzgx_offset_0[];
 extern u8 fn_1_14E8F4__fzgx_offset_0[];
@@ -7105,7 +7105,7 @@ extern u16 lbl_1_bss_8E7E4[722];
 extern char * fn_1_14EBF8(s16, char *, s16);
 extern char * fn_1_14EA74(s16, char *, s16);
 extern s32 fn_1_14ED00(s32 arg0, void *arg1, s32 arg2);
-extern u32 fn_8007E96C(const void *, const void *, u32, u32, Sig_fn_8007E96C_fn_8007E96C_Compare);
+extern u32 bsearch(const void *, const void *, u32, u32, Sig_fn_8007E96C_fn_8007E96C_Compare);
 extern u8 fn_1_14E8A4__fzgx_offset_0[];
 extern u8 fn_1_14E8CC__fzgx_offset_0[];
 extern u8 fn_1_14E8F4__fzgx_offset_0[];
@@ -7937,7 +7937,7 @@ extern u16 lbl_1_bss_8E7E4[722];
 extern char * fn_1_14EBF8(s16, char *, s16);
 extern char * fn_1_14EA74(s16, char *, s16);
 extern s32 fn_1_14ED00(s32 arg0, void *arg1, s32 arg2);
-extern u32 fn_8007E96C(const void *, const void *, u32, u32, Sig_fn_8007E96C_fn_8007E96C_Compare);
+extern u32 bsearch(const void *, const void *, u32, u32, Sig_fn_8007E96C_fn_8007E96C_Compare);
 extern u8 fn_1_14E8A4__fzgx_offset_0[];
 extern u8 fn_1_14E8CC__fzgx_offset_0[];
 extern u8 fn_1_14E8F4__fzgx_offset_0[];
@@ -8710,7 +8710,7 @@ extern u16 lbl_1_bss_8E7E4[722];
 extern char *fn_1_14EBF8(s16, char *, s16);
 extern char *fn_1_14EA74(s16, char *, s16);
 extern s32 fn_1_14ED00(s16, char *, s16);
-extern u32 fn_8007E96C(const void *, const void *, u32, u32, Sig_fn_8007E96C_fn_8007E96C_Compare);
+extern u32 bsearch(const void *, const void *, u32, u32, Sig_fn_8007E96C_fn_8007E96C_Compare);
 extern int sprintf(char *, const char *, ...);
 
 typedef struct {
@@ -9244,7 +9244,7 @@ char *fn_1_14FEAC(s16 arg0, s16 arg1, s16 arg2, char *out, s16 arg4) {
     code = (arg0 << 10) | ((arg1 - 25) << 5) | (arg2 - 50);
     key = (s16)code;
     
-    found = fn_8007E96C(&key, lbl_1_bss_8E6B0, 77, 4, (Sig_fn_8007E96C_fn_8007E96C_Compare)fn_1_14FD6C);
+    found = bsearch(&key, lbl_1_bss_8E6B0, 77, 4, (Sig_fn_8007E96C_fn_8007E96C_Compare)fn_1_14FD6C);
     if (found == 0) {
         idx = -1;
     } else {

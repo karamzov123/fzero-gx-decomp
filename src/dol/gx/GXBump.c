@@ -37,7 +37,7 @@ void GXSetTevIndirect(GXTevStageID tevStage, GXIndTexStageID texStage, GXIndTexF
 #define SET_REG_FIELD(reg, size, shift, val) \
     ((reg) = ((reg) & ~(((1 << (size)) - 1) << (shift))) | ((val) << (shift)))
 
-void fn_80036AC4(GXIndTexMtxID mtx_id, const f32 offset[2][3], s8 scale_exp) {
+void GXSetIndTexMtx(GXIndTexMtxID mtx_id, const f32 offset[2][3], s8 scale_exp) {
     s32 mtx[6];
     u32 reg;
     u32 id;
@@ -203,14 +203,14 @@ void GXSetTevIndirect(GXTevStageID tevStage, GXIndTexStageID texStage, GXIndTexF
                       GXIndTexBiasSel biasSel, GXIndTexMtxID mtxID, GXIndTexWrap wrapS,
                       GXIndTexWrap wrapT, u8 addPrev, u8 utcLod, GXIndTexAlphaSel alphaSel);
 
-void fn_80036EDC(GXTevStageID tevStage) {
+void GXSetTevDirect(GXTevStageID tevStage) {
     GXSetTevIndirect(tevStage, GX_INDTEXSTAGE0, GX_ITF_8, GX_ITB_NONE, GX_ITM_OFF, GX_ITW_OFF,
                      GX_ITW_OFF, 0, 0, GX_ITBA_OFF);
 }
 
 #define GET_REG_FIELD(reg, size, shift) (((reg) >> (shift)) & ((1 << (size)) - 1))
 
-void fn_80036F24(void) {
+void __GXUpdateBPMask(void) {
     u32 stage_count;
     u32 i;
     u32 tex_map;

@@ -161,7 +161,7 @@ u16 OSGetFontEncode(void) {
     return FontEncode;
 }
 
-void fn_8000CE30(void *dst, s32 length, u32 offset) {
+void ReadROM(void *dst, s32 length, u32 offset) {
     s32 chunk;
 
     while (length > 0) {
@@ -187,14 +187,14 @@ static inline u32 GetFontSize(u8 *buf) {
 
 static inline u32 ReadFont(void *img) {
     if (OSGetFontEncode() == OS_FONT_ENCODE_SJIS) {
-        fn_8000CE30(img, 0x4D000, 0x1AFF00);
+        ReadROM(img, 0x4D000, 0x1AFF00);
     } else {
-        fn_8000CE30(img, 0x03000, 0x1FCF00);
+        ReadROM(img, 0x03000, 0x1FCF00);
     }
     return GetFontSize(img);
 }
 
-u32 fn_8000CEBC(OSFontHeader *fontData, void *temp) {
+u32 OSLoadFont(OSFontHeader *fontData, void *temp) {
     u16 enc;
     u32 size;
     lbl_801A679C = ((void *)0);
@@ -279,7 +279,7 @@ static inline u16 OSGetFontEncode_inline(void) {
     return FontEncode;
 }
 
-char *fn_8000D1F0(char *string, void *image, s32 pos, s32 stride, s32 *width) {
+char *OSGetFontTexel(char *string, void *image, s32 pos, s32 stride, s32 *width) {
     u16 code;
     u8 *src;
     u8 *dst;

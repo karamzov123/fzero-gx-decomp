@@ -836,13 +836,13 @@ extern void fn_800734A8(s32 stage, s32 coord, s32 map, s32 color);
 extern void fn_80072EDC(s32 stage, s32 mode);
 extern void fn_800745A4(u32 coord, s32 func, s32 source, u32 matrix, u8 normalize, u32 postMatrix);
 extern void fn_80073778(void *object, s32 index);
-extern void fn_80015C1C(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
+extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
 extern void lbl_8006DFFC(void *, void *, void *);
 extern void GXLoadTexMtxImm(void *, u32, s32);
 extern f32 fn_1_A6FE8(void);
 extern s32 fn_1_E8938(u32 arg0, u32 arg1);
 extern u32 fn_1_3F8C0(void);
-extern int fn_80008E84(int heap);
+extern int OSSetCurrentHeap(int heap);
 void fn_1_EE530(void);
 extern void fn_1_BC29C(u8 *);
 extern void fn_1_B9C0C(void);
@@ -1027,11 +1027,11 @@ extern void fn_1_B9DE8(Obj_1_bss_7ECB4 *obj);
 extern s32 fn_1_B7C5C(void);
 extern void fn_1_C1394(void);
 void fn_1_F1950(void);
-extern u32 fn_8002071C(void);
-extern void fn_800206FC(u32);
+extern u32 ARQGetChunkSize(void);
+extern void ARQSetChunkSize(u32);
 extern u32 ARGetDMAStatus(void);
 extern void lbl_8006D7DC(void *a);
-extern f64 fn_80088598(f64, f64);
+extern f64 pow(f64, f64);
 extern s32 fn_1_465D0(char *, s32);
 extern void fn_1_14F46C(GhostDisplayState *, void *);
 extern void fn_1_F4F08(u32, void *, f32 *, void *);
@@ -1487,7 +1487,7 @@ void fn_1_E9770(u32 a, u32 b, u8 race_type, u8 course) {
         return;
     }
     if (mode == 9) {
-        lbl_1_bss_7C85C = ((u32)fn_80008E84(fn_1_3F8C0()));
+        lbl_1_bss_7C85C = ((u32)OSSetCurrentHeap(fn_1_3F8C0()));
     }
     lbl_1_bss_7C860[0] = course;
     lbl_1_bss_7B188 = 1;
@@ -1556,7 +1556,7 @@ void fn_1_E9770(u32 a, u32 b, u8 race_type, u8 course) {
     lbl_1_bss_7C944 = 0;
     lbl_1_bss_7C948 = 1;
     if (lbl_1_bss_960 == 9) {
-        fn_80008E84(lbl_1_bss_7C85C);
+        OSSetCurrentHeap(lbl_1_bss_7C85C);
     }
     lbl_1_bss_7C94C = 1;
     lbl_1_bss_7B18C = 0;
@@ -1571,7 +1571,7 @@ void fn_1_E9BA8(void) {
     if ((s32)lbl_1_bss_7B188 == 0) return;
     if (fn_1_4C10() != 0) return;
     if (lbl_1_bss_960 == 9) {
-        lbl_1_bss_7C85C = ((u32)fn_80008E84(fn_1_3F8C0()));
+        lbl_1_bss_7C85C = ((u32)OSSetCurrentHeap(fn_1_3F8C0()));
     }
     next = lbl_1_data_3E530;
     if (next >= 0) {
@@ -1582,7 +1582,7 @@ void fn_1_E9BA8(void) {
         lbl_1_data_3E3F0[lbl_1_data_3E52C]();
     }
     if (lbl_1_bss_960 == 9) {
-        fn_80008E84(lbl_1_bss_7C85C);
+        OSSetCurrentHeap(lbl_1_bss_7C85C);
     }
 }
 
@@ -1598,7 +1598,7 @@ void fn_1_E9C68(void) {
     }
 
     if (lbl_1_bss_960 == 9) {
-        value = ((u32)fn_80008E84(fn_1_3F8C0()));
+        value = ((u32)OSSetCurrentHeap(fn_1_3F8C0()));
         lbl_1_bss_7C85C = value;
     }
 
@@ -1607,7 +1607,7 @@ void fn_1_E9C68(void) {
     }
 
     if (lbl_1_bss_960 == 9) {
-        fn_80008E84(lbl_1_bss_7C85C);
+        OSSetCurrentHeap(lbl_1_bss_7C85C);
     }
 }
 
@@ -1636,7 +1636,7 @@ void fn_1_E9CFC(void) {
         return;
     }
     if (lbl_1_bss_960 == 9) {
-        lbl_1_bss_7C85C = ((u32)fn_80008E84(fn_1_3F8C0()));
+        lbl_1_bss_7C85C = ((u32)OSSetCurrentHeap(fn_1_3F8C0()));
     }
     lbl_1_bss_7B188 = 0;
     free_entry_E9CFC((void **)&lbl_1_bss_7C864, GHOST_LINE(0x353));
@@ -1684,10 +1684,10 @@ void fn_1_E9CFC(void) {
         free_entry_E9CFC((void **)&lbl_1_bss_7C834[i], GHOST_LINE(0x395));
     }
     if (lbl_1_bss_6D82C != 0) {
-        tick = ((u32)fn_80008E84(fn_1_3F8C0()));
+        tick = ((u32)OSSetCurrentHeap(fn_1_3F8C0()));
         fn_80071718(lbl_1_bss_6D82C);
         lbl_1_bss_6D82C = 0;
-        fn_80008E84(tick);
+        OSSetCurrentHeap(tick);
     }
     lbl_1_data_3E530 = -1;
     lbl_1_data_3E52C = -1;
@@ -1698,7 +1698,7 @@ void fn_1_E9CFC(void) {
     lbl_1_bss_7B190 = 0;
     lbl_1_bss_7C84C[0] = 0xFF;
     if (lbl_1_bss_960 == 9) {
-        fn_80008E84(lbl_1_bss_7C85C);
+        OSSetCurrentHeap(lbl_1_bss_7C85C);
     }
     fn_1_435C( (void *)(u32)(lbl_1_bss_7C8C4));
     if (lbl_1_bss_7C8BC != 0) {
@@ -1779,7 +1779,7 @@ void fn_1_EA314(s32 arg) {
 
     if (lbl_1_bss_7B188 != 0) {
         if (lbl_1_bss_960 == 9) {
-            lbl_1_bss_7C85C = fn_80008E84(fn_1_3F8C0());
+            lbl_1_bss_7C85C = OSSetCurrentHeap(fn_1_3F8C0());
         }
         lbl_1_bss_7C854 = 0;
         lbl_1_bss_7B190 = 0;
@@ -2021,7 +2021,7 @@ void fn_1_EA314(s32 arg) {
         lbl_1_data_3E530 = 0;
         lbl_1_data_3E52C = 0;
         if (lbl_1_bss_960 == 9) {
-            fn_80008E84(lbl_1_bss_7C85C);
+            OSSetCurrentHeap(lbl_1_bss_7C85C);
         }
     }
 }
@@ -6300,7 +6300,7 @@ f32 fn_1_F1650(const u32 *value) {
         place *= 0.5f;
     }
 
-    fraction *= fn_80088598(2.0, (s32)exponent);
+    fraction *= pow(2.0, (s32)exponent);
 
     if (sign != 0) {
         fraction *= -1.0f;
@@ -6395,8 +6395,8 @@ void fn_1_F1960(u32 aramAddr, void *buf, u32 len) {
     // The completion flag is updated asynchronously by the callback.
     volatile u32 *flag;
 
-    result = fn_8002071C();
-    fn_800206FC(len);
+    result = ARQGetChunkSize();
+    ARQSetChunkSize(len);
     lbl_1_bss_7ECFC = 0;
     while (ARGetDMAStatus() != 0) {
     }
@@ -6405,7 +6405,7 @@ void fn_1_F1960(u32 aramAddr, void *buf, u32 len) {
     flag = &lbl_1_bss_7ECFC;
     while ((s32)*flag == 0) {
     }
-    fn_800206FC(result);
+    ARQSetChunkSize(result);
 }
 
 #undef FZGX_TYPEDEF_GhostVec4
@@ -6425,8 +6425,8 @@ static inline void fn_1_F1A24_read(void *buf, u32 addr, u32 len) {
     s8 work[0x18];
     u32 old;
 
-    old = fn_8002071C();
-    fn_800206FC(len);
+    old = ARQGetChunkSize();
+    ARQSetChunkSize(len);
     lbl_1_bss_7ECFC = 0;
     while (ARGetDMAStatus() != 0) {
     }
@@ -6435,7 +6435,7 @@ static inline void fn_1_F1A24_read(void *buf, u32 addr, u32 len) {
     // The completion flag is set asynchronously by fn_1_F1950.
     while (*(volatile s32 *)&lbl_1_bss_7ECFC == 0) {
     }
-    fn_800206FC(old);
+    ARQSetChunkSize(old);
 }
 
 void fn_1_F1A24(void) {

@@ -61,8 +61,8 @@ f32 lbl_80152860[8192] = {
 extern void lbl_8006E0C8(Vec3 *value);
 extern void lbl_8006E1C0(void *, void *);
 extern void fn_8006E2B0(void *, void *);
-extern f64 fn_800883E8(f64);
-extern f64 fn_80088538(f64);
+extern f64 sin(f64);
+extern f64 acos(f64);
 extern s16 lbl_8006D2AC(f32);
 void _return_zero(void);
 void _return_inf(void);

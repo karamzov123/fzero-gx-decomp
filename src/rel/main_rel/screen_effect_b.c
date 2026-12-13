@@ -386,7 +386,7 @@ extern void fn_1_4E6F4(void);
 extern void fn_80073778(void *obj, s32 index);
 extern u16 fn_1_A5D9C(void);
 extern const f32 lbl_1_rodata_31AC;
-extern int fn_80008E84(int heap);
+extern int OSSetCurrentHeap(int heap);
 extern void fn_1_77238(void);
 extern void fn_1_772E0(void);
 extern void fn_1_77384(void *arg);
@@ -428,7 +428,7 @@ extern void fn_1_14D5C(char *arg0, int arg1);
 extern void fn_1_46EA8(u32 value);
 extern void fn_1_12620(s32 arg0);
 extern s32 fn_1_46DC4(s32 value);
-extern u32 fn_8003526C(u32, u32);
+extern u32 GXCopyTex(u32, u32);
 extern void fn_80074300(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u32 lab_unused0);
 extern void fn_80074438(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 extern s32 fn_1_8D210(fn_1_8D210_car *car, fn_1_8D210_callback callback, u32 arg, s32 enable);
@@ -485,9 +485,9 @@ extern FontDrawPacket lbl_1_rodata_26F8;
 extern void fn_1_51914(const FontDrawPacket *src);
 extern void fn_1_51990(void *obj);
 extern void fn_1_D07E0(f32 arg0, f32 arg1, f32 arg2);
-extern void fn_80038EEC(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z);
+extern void GXSetViewport(f32 left, f32 top, f32 width, f32 height, f32 near_z, f32 far_z);
 extern u32 fn_80074188(u32 arg0, u32 arg1, u32 arg2, u32 arg3);
-extern void fn_80036070(const Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
+extern void GXGetTexObjAll(const Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
 extern void fn_8006F120(Vec3 *arg0, Vec3 *arg1);
 extern f32 fn_8006F774(f32 arg0, f32 arg1);
 extern CameraLike *lbl_801A6D00;
@@ -497,7 +497,7 @@ extern void fn_1_550A8(void);
 extern void fn_1_7926C(s32 arg0);
 extern void fn_1_550E0(void);
 extern void lbl_8006DD14(void *, void *);
-extern void fn_80038F10(f32* out);
+extern void GXGetViewportv(f32* out);
 extern void GXGetScissor(u32 *left, u32 *top, u32 *width, u32 *height);
 extern void GXGetProjectionv(f32* out);
 extern void fn_80072270(f32 *);
@@ -1183,7 +1183,7 @@ void fn_1_7926C(s32 arg0) {
     f32 dy;
     s32 idx;
 
-    fn_80038EEC(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
+    GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     fn_80074188(0, 0, 640, 480);
     fn_1_4E638(0);
 
@@ -1198,7 +1198,7 @@ void fn_1_7926C(s32 arg0) {
     }
 
     if (s_bss_6D778->unk_18 > 1) {
-        fn_80036070((const Sig_fn_80036070_Fn80036070Data *)(s_bss_6D778->unk_24 + 0x20),
+        GXGetTexObjAll((const Sig_fn_80036070_Fn80036070Data *)(s_bss_6D778->unk_24 + 0x20),
                     &texture2, &width, &height, &format, &unused14, &unused10, &flag);
         texture2 += 0x80000000;
         packet2 = lbl_1_rodata_26F8;
@@ -1212,7 +1212,7 @@ void fn_1_7926C(s32 arg0) {
         packet2.pixels = (void *)texture2;
     }
 
-    fn_80036070((const Sig_fn_80036070_Fn80036070Data *)s_bss_6D778->unk_24,
+    GXGetTexObjAll((const Sig_fn_80036070_Fn80036070Data *)s_bss_6D778->unk_24,
                 &texture, &width, &height, &format, &unused14, &unused10, &flag);
     texture += 0x80000000;
     packet = lbl_1_rodata_26F8;
@@ -1295,7 +1295,7 @@ void fn_1_79654(void) {
         }
         if (mode == 1 || (u8)(mode - 3) <= 1) {
             lbl_8006DD14(((Cam_801A6D00 **)&lbl_801A6D00)[0]->mtx, mtx);
-            fn_80038F10(proj);
+            GXGetViewportv(proj);
             GXGetScissor(&a, &b, &c, &d);
             GXGetProjectionv(vp);
             fn_1_550A8();
@@ -1307,7 +1307,7 @@ void fn_1_79654(void) {
             fn_1_550E0();
             fn_80072270(vp);
             fn_80074188(a, b, c, d);
-            fn_80038EEC(proj[0], proj[1], proj[2], proj[3], proj[4], proj[5]);
+            GXSetViewport(proj[0], proj[1], proj[2], proj[3], proj[4], proj[5]);
             lbl_8006DD14(mtx, ((Cam_801A6D00 **)&lbl_801A6D00)[0]->mtx);
         }
     }
@@ -2638,7 +2638,7 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
         lbl_1_bss_6D7A0 = lbl_1_bss_6D7A0 + 1;
     }
     lbl_8006DD14((*(f32 (**)[4])&lbl_801A6D00) + 3, mtx);
-    fn_80038F10(viewport);
+    GXGetViewportv(viewport);
     GXGetScissor(&sx, &sy, &sw, &sh);
     fn_1_A71CC();
     fn_1_550A8();
@@ -2651,7 +2651,7 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     at.y = 0.0f;
     at.z = 0.0f;
     fn_1_A7024(55.0f, 1.2f, 0.1f, 90000.0f);
-    fn_80038EEC(x, y, w, h, 0.0f, 1.0f);
+    GXSetViewport(x, y, w, h, 0.0f, 1.0f);
     fn_80074188(x, y, w, h);
     fov = 5006.22216796875f;
     dist = (scale * radius) / lbl_8006D21C(fov);
@@ -2688,7 +2688,7 @@ void fn_1_7B558(s32 arg0, s32 arg1, u32 x, u32 y, u32 w, u32 h, f32 scale) {
     fn_1_550E0();
     fn_1_A722C();
     fn_80074188(sx, sy, sw, sh);
-    fn_80038EEC(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
+    GXSetViewport(viewport[0], viewport[1], viewport[2], viewport[3], viewport[4], viewport[5]);
     lbl_8006DD14(mtx, (*(f32 (**)[4])&lbl_801A6D00) + 3);
 }
 

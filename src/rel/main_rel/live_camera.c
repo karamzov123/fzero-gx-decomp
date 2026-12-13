@@ -1070,7 +1070,6 @@ typedef struct {
     f32 unk_14;
 } LiveCamSway;
 
-/* fzgx:begin fn_1_DA34 */
 /* Texture ids of the live-camera overlay: GFZJ01 packs its own texture table (0x9605, 0x9606,
    0x9601, 0x945A where the other builds use 0x9607, 0x9601, 0x9602, 0x941F). */
 #if VERSION == VERSION_JPN
@@ -1753,9 +1752,7 @@ __declspec(section ".data") LiveCameraPreset lbl_1_data_4AA0[55] __attribute__((
 void fn_1_DA34(void) {
     OSPanic((const char *)lbl_1_data_4420, 0x34, (const char *)lbl_1_data_4430);
 }
-/* fzgx:end fn_1_DA34 */
 
-/* fzgx:begin fn_1_DA6C */
 typedef struct {
     u8 pad_0[6];
     s16 unk_6;
@@ -1885,9 +1882,7 @@ void fn_1_DA6C(DA6CArg *arg0) {
     arg0->unk_8 = arg0->unk_6;
     camera_set_result(arg0->unk_6);
 }
-/* fzgx:end fn_1_DA6C */
 
-/* fzgx:begin fn_1_DE14 */
 typedef struct {
     u8 unk_0;
     u8 unk_1;
@@ -1954,9 +1949,7 @@ void fn_1_DE14(Fn1DE14State *state) {
     state->unk_C &= ~0x00200000;
     fn_1_6DD0(0);
 }
-/* fzgx:end fn_1_DE14 */
 
-/* fzgx:begin fn_1_DF74 */
 typedef struct {
     f32 x;
     f32 y;
@@ -2014,9 +2007,7 @@ void fn_1_DF74(void) {
         *v = 0.0f;
     }
 }
-/* fzgx:end fn_1_DF74 */
 
-/* fzgx:begin fn_1_E174 */
 void fn_1_E174(f32 arg0) {
     f32 *level;
     s16 sel;
@@ -2169,9 +2160,7 @@ void fn_1_E174(f32 arg0) {
         }
     }
 }
-/* fzgx:end fn_1_E174 */
 
-/* fzgx:begin fn_1_E688 */
 /* retail keeps every product separate (fmuls; fadds), with no fused multiply-add */
 /* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 347 disassembly lines (live_camera/fn_1_E688.c) */
 #pragma fp_contract off
@@ -2269,9 +2258,7 @@ void fn_1_E688(f32 alpha) {
     fn_1_50190(&packet, fn_1_A5DC4() ? 940.0f : 650.0f, 36.0f, 0.0f, 0.0f, 3.0f, 3.0f);
 }
 #pragma fp_contract reset
-/* fzgx:end fn_1_E688 */
 
-/* fzgx:begin fn_1_EBE4 */
 struct fn_1_EBE4_Arg0 {
     u8 pad_0[0xC];
     u32 unk_C;
@@ -2368,9 +2355,7 @@ u32 fn_1_EBE4(struct fn_1_EBE4_Arg0 *arg0, s32 arg1, u32 arg2, f32 arg3) {
     }
     return v6;
 }
-/* fzgx:end fn_1_EBE4 */
 
-/* fzgx:begin fn_1_EE04 */
 typedef struct {
     u8 pad[2];
     s16 state;
@@ -2384,9 +2369,7 @@ void fn_1_EE04(Fn1EE04Context *context) {
         context, &lbl_1_data_4440);
     fn_1_6DD0(0);
 }
-/* fzgx:end fn_1_EE04 */
 
-/* fzgx:begin fn_1_EE44 */
 struct fn_1_EE44_Arg0 {
     u8 unk_0;
     u8 pad_1;
@@ -2549,9 +2532,7 @@ mode_done:
         0.0f, 0.0f);
     fn_1_54DCC(arg0->unk_15C);
 }
-/* fzgx:end fn_1_EE44 */
 
-/* fzgx:begin fn_1_F3D0 */
 typedef struct {
     u8 unk_0;
     u8 unk_1;
@@ -2664,9 +2645,7 @@ void fn_1_F3D0(fn_1_F3D0_Arg *arg) {
         fn_1_520CC();
     }
 }
-/* fzgx:end fn_1_F3D0 */
 
-/* fzgx:begin fn_1_F6A8 */
 #define ALIGN32(n) (((n) + 0x1F) & ~0x1F)
 
 /* Retail rematerialises the __FILE__ string address (dat + 0x68) at each
@@ -2764,9 +2743,7 @@ void fn_1_F6A8(void) {
 
     fn_80006E10(lbl_1_data_4708);
 }
-/* fzgx:end fn_1_F6A8 */
 
-/* fzgx:begin fn_1_FA84 */
 void fn_1_FA84(void) {
     if (lbl_1_data_44F4 > 0) {
         lbl_1_data_44F4 = -1;
@@ -2781,9 +2758,7 @@ void fn_1_FA84(void) {
         fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_17CC, (const char *)lbl_1_data_4420, LIVECAM_SRC_LINE(1474));
     }
 }
-/* fzgx:end fn_1_FA84 */
 
-/* fzgx:begin fn_1_FB50 */
 void fn_1_FB50(fn_1_FB50_LiveCamera *camera) {
     f64 product;
     f64 damping;
@@ -2818,9 +2793,7 @@ void fn_1_FB50(fn_1_FB50_LiveCamera *camera) {
         }
     }
 }
-/* fzgx:end fn_1_FB50 */
 
-/* fzgx:begin fn_1_FCB0 */
 void fn_1_FCB0(arg0, arg1)
 fn_1_FCB0_Sig_fn_1_101D0_Fn_1_101D0_State * arg0;
 f32 arg1;
@@ -2934,9 +2907,7 @@ f32 arg1;
         *(u16 *)((u8 *)arg0 + 8) = arg0->unk_6;
     }
 }
-/* fzgx:end fn_1_FCB0 */
 
-/* fzgx:begin fn_1_10138 */
 /* GFZJ01 reads the packed live-camera table fields directly; the other releases pass them through fn_80008E30. */
 #if VERSION == VERSION_JPN
 static inline u32 LIVECAM_UNPACK(u32 x) {
@@ -2961,15 +2932,11 @@ void fn_1_10138() {
         obj++;
     }
 }
-/* fzgx:end fn_1_10138 */
 
-/* fzgx:begin fn_1_101C0 */
 u32 fn_1_101C0(void) {
     return lbl_1_bss_17B0;
 }
-/* fzgx:end fn_1_101C0 */
 
-/* fzgx:begin fn_1_101D0 */
 void fn_1_101D0(Fn_1_101D0_State *self) {
     Obj_1_bss_17C4_At0 *base;
     u32 count;
@@ -2992,9 +2959,7 @@ void fn_1_101D0(Fn_1_101D0_State *self) {
     }
     self->unk_18 = 0;
 }
-/* fzgx:end fn_1_101D0 */
 
-/* fzgx:begin fn_1_10268 */
 
 typedef struct {
     u32 unk_0;
@@ -3038,9 +3003,7 @@ void fn_1_10268(Camera_1_10268 *arg) {
     arg->unk_5C = t.unk_20;
     arg->unk_58 = t.unk_1C;
 }
-/* fzgx:end fn_1_10268 */
 
-/* fzgx:begin fn_1_103B0 */
 
 
 /* one keyframe endpoint: position/target pair plus fov and roll */
@@ -3125,9 +3088,7 @@ void fn_1_103B0(fn_1_103B0_LiveCamState *cam) {
         }
     }
 }
-/* fzgx:end fn_1_103B0 */
 
-/* fzgx:begin fn_1_107B8 */
 /* one livecam_N.bin record (0x28 bytes); fn_1_F6A8 loads them to lbl_1_bss_17C4+0x4 */
 
 void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
@@ -3260,9 +3221,7 @@ void fn_1_107B8(fn_1_107B8_Sig_fn_1_101D0_Fn_1_101D0_State *cam) {
         break;
     }
 }
-/* fzgx:end fn_1_107B8 */
 
-/* fzgx:begin fn_1_10AF0 */
 /* one livecam_N.bin record (0x28 bytes) */
 
 #define RAND_FLOAT() ((s32)((lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB) >> 16 & 0x7FFF) / 32767.0f)
@@ -3494,9 +3453,7 @@ void fn_1_10AF0(fn_1_10AF0_LiveCamState *cam) {
         break;
     }
 }
-/* fzgx:end fn_1_10AF0 */
 
-/* fzgx:begin fn_1_1138C */
 static inline void fn_1_1138C_read_pointer(fn_1_1138C_Cam *c, Obj_1_data_4754 *base, s32 index)
 {
     u8 *row = (u8 *)base;
@@ -3539,9 +3496,7 @@ void fn_1_1138C(fn_1_1138C_Cam *c)
         fn_1_1138C_read_pointer(c, base, c->unk_4);
     }
 }
-/* fzgx:end fn_1_1138C */
 
-/* fzgx:begin fn_1_11544 */
 /* WARNING: compiler-diff device, not original code: fp_contract off; removal changes 89 disassembly lines (live_camera/fn_1_11544.c) */
 #pragma fp_contract off
 
@@ -3594,9 +3549,7 @@ void fn_1_11544(LiveCam *cam) {
     lbl_8006DB30();
 }
 #pragma fp_contract reset
-/* fzgx:end fn_1_11544 */
 
-/* fzgx:begin fn_1_11748 */
 /* WARNING: compiler-diff device, not original code: retail .rodata 0x130..0x14F (17.0, -1.0, 0.4f, 0.4) is read by no function of
  * the TU: it belongs to code the link removed. This stub (stripped too) puts those literals at their retail offsets. */
 static void live_camera_layout_rodata_130(f64 *d, f32 *f) { d[0] = 17.0; d[1] = -1.0; *f = 0.4f; d[2] = 0.4; }
@@ -3633,9 +3586,7 @@ void fn_1_11748(fn_1_11748_Cam *c)
         lbl_8006E1B0(&lbl_1_data_47B4[c->unk_4], c->unk_1C);
     }
 }
-/* fzgx:end fn_1_11748 */
 
-/* fzgx:begin fn_1_1189C */
 
 
 void fn_1_1189C(LcState *state) {
@@ -3683,9 +3634,7 @@ void fn_1_1189C(LcState *state) {
     fn_1_15578(&state->unk_1C, &target, &buf10, buf18, 0x40005, &id, 1, 0, 0, 0);
     lbl_8006DB30();
 }
-/* fzgx:end fn_1_1189C */
 
-/* fzgx:begin fn_1_11ABC */
 typedef struct {
     Vec3 v;              /* 0x00 */
     u8 pad_C[0x14];
@@ -3724,9 +3673,7 @@ void fn_1_11ABC(fn_1_11ABC_LiveCamera *camera) {
     camera->unk_5C = (s16)-lbl_8006D24C(second.x, second.y);
     camera->unk_58 = 55.0f;
 }
-/* fzgx:end fn_1_11ABC */
 
-/* fzgx:begin fn_1_11C08 */
 /* local view of the live camera record, fields as this function uses them */
 
 /* fp_contract off: retail keeps each product separate (fmuls; fadds). opt_propagation off, with the x/y/z
@@ -3782,9 +3729,7 @@ void fn_1_11C08(fn_1_11C08_Camera *cam) {
     lbl_8006DB30();
 }
 #pragma fp_contract reset
-/* fzgx:end fn_1_11C08 */
 
-/* fzgx:begin fn_1_11E98 */
 #ifndef REL_MAIN_REL_LIVE_CAMERA_H
 #define REL_MAIN_REL_LIVE_CAMERA_H
 #ifndef REL_MAIN_REL_GLOBALS_H
@@ -3868,9 +3813,7 @@ void fn_1_11E98(Cam11E98 *cam) {
     }
     cam->unk_4C = target;
 }
-/* fzgx:end fn_1_11E98 */
 
-/* fzgx:begin fn_1_1212C */
 
 
 /* Squared distance between two points. */
@@ -4028,9 +3971,7 @@ void fn_1_1212C(Lc1212C *cam) {
     fn_1_15578(&cam->pos, (fn_1_11544_LiveCamVec *)(Lc1212CVec *)(&pos), &info, &out, 0x40005, &handle, 1, 0, 0, 0);
     lbl_8006DB30();
 }
-/* fzgx:end fn_1_1212C */
 
-/* fzgx:begin fn_1_12620 */
 // Prints the live-camera status text for the current camera event.
 void fn_1_12620(s32 arg0) {
     char buf[0x74];
@@ -4085,15 +4026,11 @@ void fn_1_12620(s32 arg0) {
     }
     fn_80006E10(lbl_1_data_4708);
 }
-/* fzgx:end fn_1_12620 */
 
-/* fzgx:begin fn_1_12850 */
 u8 fn_1_12850(void) {
     return lbl_1_bss_17B4;
 }
-/* fzgx:end fn_1_12850 */
 
-/* fzgx:begin fn_1_12860 */
 // Initializes the live-camera state before returning the active camera result.
 u32 fn_1_12860(u32 arg0, u32 arg1) {
     u32 *state = (u32 *)lbl_1_bss_1800;
@@ -4103,9 +4040,7 @@ u32 fn_1_12860(u32 arg0, u32 arg1) {
     state[2] = 0;
     return fn_1_1289C(state)[0];
 }
-/* fzgx:end fn_1_12860 */
 
-/* fzgx:begin fn_1_1289C */
 typedef struct LiveCameraLzssArgs {
     u8 *src;
     u8 *dst;
@@ -4186,9 +4121,7 @@ u32 *fn_1_1289C(u32 *raw_args) {
      * Preserve the original lifetime bug rather than inventing static storage. */
     return &size;
 }
-/* fzgx:end fn_1_1289C */
 
-/* fzgx:begin fn_1_12B88 */
 /* begin game/main_rel/live_camera_types.h (deltawave784/fzgx, CC0) */
 #ifndef GAME_MAIN_REL_LIVE_CAMERA_TYPES_H
 #define GAME_MAIN_REL_LIVE_CAMERA_TYPES_H
@@ -4299,18 +4232,14 @@ u32 fn_1_12B88(char *path, u8 *out, u8 *ctx) {
     fn_1_45850(&file);
     return size;
 }
-/* fzgx:end fn_1_12B88 */
 
-/* fzgx:begin fn_1_12F78 */
 u32 fn_1_12F78(void *arg0, u32 arg1) {
     strcpy((char *)&lbl_1_bss_3B30, (const char *)arg0);
     lbl_1_bss_3B30.unk_80 = arg1;
     lbl_1_bss_3B30.unk_84 = 0;
     return *fn_1_1304C(&lbl_1_bss_3B30, 0);
 }
-/* fzgx:end fn_1_12F78 */
 
-/* fzgx:begin fn_1_12FD4 */
 /* lbl_1_bss_3B30 as this function writes it: a byte flag ahead of the request fields. */
 typedef struct {
     u8 unk_0;
@@ -4331,9 +4260,7 @@ u32 fn_1_12FD4(u32 arg0, u32 arg1, u32 arg2) {
     t0 = fn_1_1304C(&lbl_1_bss_3B30, arg0);
     return *t0;
 }
-/* fzgx:end fn_1_12FD4 */
 
-/* fzgx:begin fn_1_13018 */
 u32 fn_1_13018(void) {
     fn_8000659C();
     return OSIsThreadTerminated(lbl_1_bss_1810) == 0;
@@ -4342,4 +4269,3 @@ u32 fn_1_13018(void) {
 /* WARNING: compiler-diff device, not original code: retail .rodata 0x1C8 (0.03) is read by no function of the TU (removed code); this
  * stripped stub puts it last. */
 static void live_camera_layout_rodata_1c8(f64 *d) { *d = 0.03; }
-/* fzgx:end fn_1_13018 */

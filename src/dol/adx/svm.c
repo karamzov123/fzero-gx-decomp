@@ -8,7 +8,7 @@ typedef struct MkVaListState {
     char *reg_save_area;
 } __va_list[1];
 
-int fn_8008077C(char *output, const char *format, __va_list args);
+int vsprintf(char *output, const char *format, __va_list args);
 
 typedef void (*SVMCallbackFunction)(void *object);
 typedef void (*SVMErrorFunction)(void *object, const char *message);
@@ -168,7 +168,7 @@ static int svm_exec_svr(int server_type) {
 }
 
 
-unsigned int fn_80058A40(int *value) {
+unsigned int SVM_TestAndSet(int *value) {
     unsigned int result;
     int previous;
     if (lbl_8018FEDC != 0) {
@@ -199,7 +199,7 @@ static void svm_clear(void) {
     lbl_8018FEDC = 0;
 }
 
-void fn_80058B54(void) {
+void SVM_Finish(void) {
     lbl_8018FEB0--;
     if (lbl_8018FEB0 == 0) {
         svm_clear();
@@ -211,7 +211,7 @@ void fn_80058B54(void) {
 
 
 
-void fn_80058BFC(void) {
+void SVM_Init(void) {
     if (lbl_8018FEB0 == 0) {
         svm_clear();
     }
@@ -221,29 +221,29 @@ void fn_80058BFC(void) {
 
 
 
-int fn_80058C94(void) { return svm_exec_svr(6); }
+int SVM_ExecSvrMwIdle(void) { return svm_exec_svr(6); }
 
 
 
 
-int fn_80058D24(void) { return svm_exec_svr(5); }
+int SVM_ExecSvrMain(void) { return svm_exec_svr(5); }
 
 
 
 
-int fn_80058DB4(void) { return svm_exec_svr(4); }
+int SVM_ExecSvrFs(void) { return svm_exec_svr(4); }
 
 
 
 
-int fn_80058E44(void) { return svm_exec_svr(2); }
+int SVM_ExecSvrVsync(void) { return svm_exec_svr(2); }
 
-void fn_80058ED4(SVMCallbackFunction func, void *obj) {
+void SVM_SetCbUnlock(SVMCallbackFunction func, void *obj) {
     lbl_8018FF68.function = func;
     lbl_8018FF68.object = obj;
 }
 
-void fn_80058EE4(SVMCallbackFunction func, void *obj) {
+void SVM_SetCbLock(SVMCallbackFunction func, void *obj) {
     lbl_8018FF70.function = func;
     lbl_8018FF70.object = obj;
 }
@@ -251,14 +251,14 @@ void fn_80058EE4(SVMCallbackFunction func, void *obj) {
 
 
 
-void fn_80058EF4(SVMErrorFunction function, void *object) {
+void SVM_SetCbErr(SVMErrorFunction function, void *object) {
     svm_lock(1);
     lbl_8018FF60.function = function;
     lbl_8018FF60.object = object;
     svm_unlock(1);
 }
 
-void fn_80058FE4(int idx) {
+void SVM_GotoSvrBorder(int idx) {
     if (lbl_8018FF78[idx].function != 0) {
         lbl_8018FF78[idx].function(lbl_8018FF78[idx].object);
     }
@@ -267,7 +267,7 @@ void fn_80058FE4(int idx) {
 
 
 
-void fn_80059028(int server_id, SVMCallbackFunction function, void *object) {
+void SVM_SetCbBdr(int server_id, SVMCallbackFunction function, void *object) {
     svm_lock(1);
     lbl_8018FF78[server_id].function = function;
     lbl_8018FF78[server_id].object = object;
@@ -277,7 +277,7 @@ void fn_80059028(int server_id, SVMCallbackFunction function, void *object) {
 
 
 
-void fn_8005912C(int server_type, int id, SVMServerFunction function, void *object) {
+void SVM_SetCbSvrId(int server_type, int id, SVMServerFunction function, void *object) {
     struct SVMServerCallback *callback;
 
     if (id < 0 || id >= 6) {
@@ -299,7 +299,7 @@ void fn_8005912C(int server_type, int id, SVMServerFunction function, void *obje
 
 
 
-void fn_800592E0(int server_type, int id) {
+void SVM_DelCbSvr(int server_type, int id) {
     if (id < 0 || id >= 6) {
         svm_call_err1("1051002:SVM_DelCbSvr:illegal id");
     }
@@ -312,7 +312,7 @@ void fn_800592E0(int server_type, int id) {
 
 
 
-int fn_80059428(int server_type, SVMServerFunction function, void *object) {
+int SVM_SetCbSvr(int server_type, SVMServerFunction function, void *object) {
     int id;
     struct SVMServerCallback *callback;
 
@@ -335,7 +335,7 @@ int fn_80059428(int server_type, SVMServerFunction function, void *object) {
     return id;
 }
 
-void fn_800595A4(const char *msg) {
+void SVM_CallErr1(const char *msg) {
     strncpy(lbl_8018FEE0, msg, 127);
     if (lbl_8018FF60.function != 0) {
         lbl_8018FF60.function(lbl_8018FF60.object, lbl_8018FEE0);
@@ -346,7 +346,7 @@ void SVM_CallErr(const char *message, ...) {
     __va_list arguments;
     memset(lbl_8018FEE0, 0, sizeof(lbl_8018FEE0));
     ((void)(message), __builtin_va_info(&(arguments)));
-    fn_8008077C(lbl_8018FEE0, message, arguments);
+    vsprintf(lbl_8018FEE0, message, arguments);
     if (lbl_8018FF60.function != 0) {
         lbl_8018FF60.function(lbl_8018FF60.object, lbl_8018FEE0);
     }
@@ -396,11 +396,11 @@ void fn_80059A4C(void) { svm_lock(2); }
 
 
 
-void fn_80059AB4(void) { svm_unlock(1); }
+void SVM_Unlock(void) { svm_unlock(1); }
 
 
 
 
-void fn_80059B44(void) { svm_lock(1); }
+void SVM_Lock(void) { svm_lock(1); }
 
 const char lbl_800924F4[] = " ";

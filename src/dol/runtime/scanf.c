@@ -45,7 +45,7 @@ typedef struct {
     char_map char_set;
 } scan_format;
 
-int fn_80082A7C(int (*ReadProc)(void *, int, int), void *ReadProcArg, const char *format_str,
+int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const char *format_str,
                 va_list arg);
 int __StringRead(void *context, int character, int action);
 
@@ -55,7 +55,7 @@ extern const u8 __ctype_map[256];
 
 int mbtowc(wchar_t *pwc, const char *s, size_t n);
 
-extern f128 fn_80083F10(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
+extern f128 __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
                         int *chars_scanned, int *overflow);
 
 extern u32 __strtoul(int base, int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
@@ -65,14 +65,14 @@ extern u64 __strtoull(int base, int max_width, int (*ReadProc)(void *, int, int)
                       int *chars_scanned, int *negative, int *overflow);
 
 void exit(int);
-const char *fn_80083428(const char *format_string, scan_format *format);
+const char *parse_format_scanf(const char *format_string, scan_format *format);
 
 int sscanf(const char *input, const char *format_string, ...);
 int __StringRead(void *context, int character, int action);
-int fn_80082A7C(int (*ReadProc)(void *, int, int), void *ReadProcArg, const char *format_str, va_list arg);
-const char *fn_80083428(const char *format_string, scan_format *format);
+int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const char *format_str, va_list arg);
+const char *parse_format_scanf(const char *format_string, scan_format *format);
 
-const char *fn_80083428(const char *format_string, scan_format *format) {
+const char *parse_format_scanf(const char *format_string, scan_format *format) {
     const char *cursor = format_string;
     int character;
     int flag_found;
@@ -224,7 +224,7 @@ const char *fn_80083428(const char *format_string, scan_format *format) {
     return cursor + 1;
 }
 
-int fn_80082A7C(int (*ReadProc)(void *, int, int), void *ReadProcArg, const char *format_str,
+int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const char *format_str,
                 va_list arg) {
     int terminate = 0;
     int num_chars, chars_read, items_assigned, conversions;
@@ -263,7 +263,7 @@ int fn_80082A7C(int (*ReadProc)(void *, int, int), void *ReadProcArg, const char
             format_ptr++;
             continue;
         }
-        format_ptr = fn_80083428(format_ptr, &format);
+        format_ptr = parse_format_scanf(format_ptr, &format);
         if (!format.suppress_assignment && format.conversion_char != '%') {
             arg_ptr = (*((char **)__va_arg(arg, _var_arg_typeof(char *))));
         } else {
@@ -389,7 +389,7 @@ int fn_80082A7C(int (*ReadProc)(void *, int, int), void *ReadProcArg, const char
         case 'G':
         flt: {
             long_double_num =
-                fn_80083F10(format.field_width, ReadProc, ReadProcArg, &num_chars, &overflow);
+                __strtold(format.field_width, ReadProc, ReadProcArg, &num_chars, &overflow);
             if (!num_chars) {
                 /* Justification: no digits were consumed, the conversion failed. */
                 goto exit; /* justification: failed conversion ends the scan */
@@ -591,5 +591,5 @@ int sscanf(const char *input, const char *format_string, ...) {
         return -1;
     }
     control.state = 0;
-    return fn_80082A7C(__StringRead, &control, format_string, arguments);
+    return __sformatter(__StringRead, &control, format_string, arguments);
 }

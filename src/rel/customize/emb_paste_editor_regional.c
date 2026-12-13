@@ -1044,10 +1044,10 @@ void fn_3_11FB4(u8 value_47, u8 value_46, u32 value_7EDC0) {
 /* fzgx:end fn_3_11FB4 */
 
 /* fzgx:begin fn_3_11FD0 noprologue */
-extern void fn_80035680(struct GXLightObj *, f32, f32, f32);
-extern void fn_80035690(struct GXLightObj *, f32, f32, f32);
-extern void fn_80035420(struct GXLightObj *, f32, int);
-extern void fn_800356AC(struct GXLightObj *, u32 *);
+extern void GXInitLightPos(struct GXLightObj *, f32, f32, f32);
+extern void GXInitLightDir(struct GXLightObj *, f32, f32, f32);
+extern void GXInitLightSpot(struct GXLightObj *, f32, int);
+extern void GXInitLightColor(struct GXLightObj *, u32 *);
 extern void GXInitLightDistAttn(struct GXLightObj *, f32, f32, int);
 extern void fn_1_7BB80(struct GXLightObj *, int);
 
@@ -1141,10 +1141,10 @@ extern u32 lbl_3_rodata_288[60];
 extern void lbl_8006DCA4(void);
 extern void lbl_8006E1D8(struct Vec3 *, f32, f32, f32);
 extern void fn_1_7BCCC(struct Vec3 *);
-extern void fn_80035680(struct GXLightObj *, f32, f32, f32);
-extern void fn_80035690(struct GXLightObj *, f32, f32, f32);
-extern void fn_80035420(struct GXLightObj *, f32, int);
-extern void fn_800356AC(struct GXLightObj *, u32 *);
+extern void GXInitLightPos(struct GXLightObj *, f32, f32, f32);
+extern void GXInitLightDir(struct GXLightObj *, f32, f32, f32);
+extern void GXInitLightSpot(struct GXLightObj *, f32, int);
+extern void GXInitLightColor(struct GXLightObj *, u32 *);
 extern void GXInitLightDistAttn(struct GXLightObj *, f32, f32, int);
 extern void fn_1_7BB80(struct GXLightObj *, int);
 extern void fn_1_7BD6C(int);
@@ -1220,10 +1220,10 @@ extern u32 lbl_3_rodata_288[60];
 extern void lbl_8006DCA4(void);
 extern void lbl_8006E1D8(struct Vec3 *, f32, f32, f32);
 extern void fn_1_7BCCC(struct Vec3 *);
-extern void fn_80035680(struct GXLightObj *, f32, f32, f32);
-extern void fn_80035690(struct GXLightObj *, f32, f32, f32);
-extern void fn_80035420(struct GXLightObj *, f32, int);
-extern void fn_800356AC(struct GXLightObj *, u32 *);
+extern void GXInitLightPos(struct GXLightObj *, f32, f32, f32);
+extern void GXInitLightDir(struct GXLightObj *, f32, f32, f32);
+extern void GXInitLightSpot(struct GXLightObj *, f32, int);
+extern void GXInitLightColor(struct GXLightObj *, u32 *);
 extern void GXInitLightDistAttn(struct GXLightObj *, f32, f32, int);
 extern void fn_1_7BB80(struct GXLightObj *, int);
 extern void fn_1_7BD6C(int);

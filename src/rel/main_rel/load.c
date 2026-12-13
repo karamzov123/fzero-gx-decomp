@@ -92,8 +92,8 @@ extern void fn_80072E20(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 ou
 extern void fn_800728A8(s32 type, s32 source, s32 dest, s32 op);
 extern void fn_80072864(s32 mode);
 extern void fn_8007245C(u32 value);
-extern u32 fn_800371F8(u32, void *);
-extern void fn_8003462C(u32 type, u32 vtxfmt, u16 nverts);
+extern u32 GXSetTevColor(u32, void *);
+extern void GXBegin(u32 type, u32 vtxfmt, u16 nverts);
 
 extern void fn_1_47EE4(s32 index);
 extern void fn_1_485C8(u32 arg0);
@@ -1209,9 +1209,9 @@ void fn_1_47330(Pos *pos, f32 width, f32 height) {
     fn_8007245C(512);
     {
         Color color = { 0x00, 0x00, 0x00, 0xFF };
-        fn_800371F8(1, &color);
+        GXSetTevColor(1, &color);
     }
-    fn_8003462C(128, 7, 4);
+    GXBegin(128, 7, 4);
     VERT(pos->x, pos->y, pos->z);
     VERT(pos->x + width, pos->y, pos->z);
     VERT(pos->x + width, pos->y + height, pos->z);
@@ -1222,18 +1222,18 @@ void fn_1_47330(Pos *pos, f32 width, f32 height) {
     pos->y += 1.0f;
     {
         Color color = { 0x7F, 0x7F, 0x7F, 0xFF };
-        fn_800371F8(1, &color);
+        GXSetTevColor(1, &color);
     }
-    fn_8003462C(128, 7, 4);
+    GXBegin(128, 7, 4);
     VERT(pos->x, pos->y, pos->z - 0.001f);
     VERT(pos->x + width, pos->y, pos->z - 0.001f);
     VERT(pos->x + width, pos->y + height, pos->z - 0.001f);
     VERT(pos->x, pos->y + height, pos->z - 0.001f);
     {
         Color color = { 0x00, 0x00, 0xFF, 0xFF };
-        fn_800371F8(1, &color);
+        GXSetTevColor(1, &color);
     }
-    fn_8003462C(128, 7, 4);
+    GXBegin(128, 7, 4);
     VERT(pos->x + lbl_1_bss_3DCDC * width / 16777216.0f, pos->y, pos->z - 0.002f);
     VERT(pos->x + lbl_1_bss_3DFF4 * width / 16777216.0f, pos->y, pos->z - 0.002f);
     VERT(pos->x + lbl_1_bss_3DFF4 * width / 16777216.0f, pos->y + height, pos->z - 0.002f);
@@ -1244,43 +1244,43 @@ void fn_1_47330(Pos *pos, f32 width, f32 height) {
         draw = 0;
         if (slot->flags == 0x40000000) {
             Color color = { 0xFF, 0x00, 0x00, 0xFF };
-            fn_800371F8(1, &color);
+            GXSetTevColor(1, &color);
             draw = 1;
         } else if (slot->flags == 0x50000000) {
             Color color = { 0xFF, 0x7F, 0xFF, 0xFF };
-            fn_800371F8(1, &color);
+            GXSetTevColor(1, &color);
             draw = 1;
         } else if (slot->flags == 0x20000000) {
             Color color = { 0x7F, 0x00, 0x00, 0xFF };
-            fn_800371F8(1, &color);
+            GXSetTevColor(1, &color);
             draw = 1;
         } else if (slot->flags == 0x30000000) {
             Color color = { 0x7F, 0x3F, 0x7F, 0xFF };
-            fn_800371F8(1, &color);
+            GXSetTevColor(1, &color);
             draw = 1;
         } else if (slot->flags == 0x80000000) {
             Color color = { 0xFF, 0xFF, 0x00, 0xFF };
-            fn_800371F8(1, &color);
+            GXSetTevColor(1, &color);
             draw = 1;
         } else if (slot->flags == 0x04000000) {
             Color color = { 0x7F, 0x7F, 0x7F, 0xFF };
-            fn_800371F8(1, &color);
+            GXSetTevColor(1, &color);
             draw = 1;
         } else if (slot->flags == 0x14000000) {
             Color color = { 0xFF, 0xFF, 0xFF, 0xFF };
-            fn_800371F8(1, &color);
+            GXSetTevColor(1, &color);
             draw = 1;
         } else if (slot->flags == 0x48000000) {
             Color color = { 0x4F, 0xFF, 0x4F, 0xFF };
-            fn_800371F8(1, &color);
+            GXSetTevColor(1, &color);
             draw = 1;
         } else if (slot->flags == 0x58000000) {
             Color color = { 0xAF, 0xFF, 0x4F, 0xFF };
-            fn_800371F8(1, &color);
+            GXSetTevColor(1, &color);
             draw = 1;
         }
         if (draw) {
-            fn_8003462C(128, 7, 4);
+            GXBegin(128, 7, 4);
             VERT(pos->x + slot->addr * width / 16777216.0f, pos->y, pos->z - 0.002f);
             VERT(pos->x + width * (slot->addr + slot->size) / 16777216.0f, pos->y, pos->z - 0.002f);
             VERT(pos->x + width * (slot->addr + slot->size) / 16777216.0f, pos->y + height, pos->z - 0.002f);

@@ -8,7 +8,7 @@ struct SjUniCounter lbl_8018F2A8[1];
 u32 lbl_8018F2AC[769];
 extern void *memset(void *, int, u32);
 
-void fn_8005870C(void) {
+void SJUNI_Finish(void) {
     struct SjUniCounter *p;
 
     p = (struct SjUniCounter *)&lbl_8018F2A8;
@@ -17,7 +17,7 @@ void fn_8005870C(void) {
     }
 }
 
-u32 fn_80058754(u32 arg0, u32 arg1) {
+u32 SJUNI_Init(u32 arg0, u32 arg1) {
     u32 v0;
     if ((s32)lbl_8018F2A8[0].unk_0 == 0) {
         memset(lbl_8018F2AC, 0, 3072);

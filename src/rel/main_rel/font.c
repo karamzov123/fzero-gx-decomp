@@ -311,13 +311,13 @@ extern u32 fn_80006D1C(MsgData *, void *, u32, u32);
 extern u32 fn_80006DE8(MsgData *);
 extern void *fn_80008BA8(void *, const void *, u32);
 extern void fn_80008BEC(void *dst, int value, u32 size);
-extern u32 fn_800206FC(u32);
-extern u32 fn_8002071C(void);
-extern void fn_8003462C(u32, u32, u32);
-extern void fn_800371F8(u32, FontColor);
+extern u32 ARQSetChunkSize(u32);
+extern u32 ARQGetChunkSize(void);
+extern void GXBegin(u32, u32, u32);
+extern void GXSetTevColor(u32, FontColor);
 extern void fn_80073778(void *, s32);
 extern u32 fn_80074188(u32, u32, u32, u32);
-extern int fn_8008077C(char *buf, const char *format, __va_list args);
+extern int vsprintf(char *buf, const char *format, __va_list args);
 extern u16 lbl_1_bss_96A;
 extern u16 lbl_1_bss_D58[12];
 extern void lbl_8006D7F4(f32, f32, f32);
@@ -943,8 +943,8 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
         color.g = sprite->color.g;
         color.b = sprite->color.b;
         color.a = 255.0f * sprite->alpha;
-        fn_800371F8(1, color);
-        fn_800371F8(2, sprite->addColor);
+        GXSetTevColor(1, color);
+        GXSetTevColor(2, sprite->addColor);
     } else {
         color.r = 0;
         color.g = 0;
@@ -954,8 +954,8 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
         addColor.g = sprite->color.g + sprite->addColor.g;
         addColor.b = sprite->color.b + sprite->addColor.b;
         addColor.a = 0;
-        fn_800371F8(1, color);
-        fn_800371F8(2, addColor);
+        GXSetTevColor(1, color);
+        GXSetTevColor(2, addColor);
     }
 
     u0 = sprite->u0;
@@ -970,7 +970,7 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
         }
     }
 
-    fn_8003462C(0x80, 7, 4);
+    GXBegin(0x80, 7, 4);
     /* WARNING: compiler-diff device, not original code (carried from main): the two volatile reads
      * order the first coordinate and the flag snapshot with the FIFO submission. */
     {
@@ -2105,7 +2105,7 @@ void fn_1_4AE0C(const char* format, ...) {
     char buffer[512];
     __va_list args;
     __builtin_va_info(&args);
-    fn_8008077C(buffer, format, args);
+    vsprintf(buffer, format, args);
     fn_1_4A0D8(buffer);
 }
 
@@ -2146,7 +2146,7 @@ void fn_1_4AF64(const char *format, ...) {
     u32 previous = lbl_1_bss_3E058;
 
     __builtin_va_info(&args);
-    fn_8008077C(buffer, format, args);
+    vsprintf(buffer, format, args);
 
     lbl_1_bss_3E058 = 1;
     lbl_1_bss_3E05C = 0.0f;
@@ -2449,12 +2449,12 @@ void fn_1_4B8DC(void)
     p = (void *)OSAllocFromArenaHi(size, 0x20);
     fn_80006D1C(&msg, p, size, 0);
     flag = 1;
-    q = fn_8002071C();
+    q = ARQGetChunkSize();
 
     while (ARGetDMAStatus() != 0) {
     }
 
-    fn_800206FC(size);
+    ARQSetChunkSize(size);
     lbl_1_bss_4BA58 = 1;
     DCFlushRange(p, size);
     ARQPostRequest((ARQRequest *)&lbl_1_bss_4BA60[0], 1, 0, 1, p, 0xF96000,
@@ -2463,7 +2463,7 @@ void fn_1_4B8DC(void)
     while (flag == 1 && lbl_1_bss_4BA58 != 0) {
     }
 
-    fn_800206FC(q);
+    ARQSetChunkSize(q);
     OSSetArenaHi(arenaHi);
 }
 
@@ -2481,8 +2481,8 @@ void fn_1_4BA24(u8 arg0, s32 arg1, void *arg2)
     len = lbl_1_data_1AEA8[arg0 & 0xFF].tex_size;
     dest = lbl_1_bss_4BA80[arg0 & 0xFF] + 0xF96000 + len * arg1;
 
-    saved = fn_8002071C();
-    fn_800206FC(0x20);
+    saved = ARQGetChunkSize();
+    ARQSetChunkSize(0x20);
 
     lbl_1_bss_4BA5C = 1;
 
@@ -2496,7 +2496,7 @@ void fn_1_4BA24(u8 arg0, s32 arg1, void *arg2)
     while (lbl_1_bss_4BA5C != 0) {
     }
 
-    fn_800206FC(saved);
+    ARQSetChunkSize(saved);
 }
 
 /* one 0x38-byte record of the lbl_1_data_1AEA8 font table */
@@ -2937,7 +2937,7 @@ void fn_1_4CF3C(f32 x, const char *format, ...) {
 
     __builtin_va_info(&list);
 
-    fn_8008077C(buffer, format, list);
+    vsprintf(buffer, format, list);
 
     p_lbl_1_bss_4B9CC = &lbl_1_bss_4B9CC;
     saved = p_lbl_1_bss_4B9CC->scale_x;
@@ -3105,7 +3105,7 @@ u8 *fn_1_4D784(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, 
     u8 c;
 
     __builtin_va_info(&args);
-    fn_8008077C((char *)text, fmt, args);
+    vsprintf((char *)text, fmt, args);
     q = line;
     i = 0;
     while ((c = *(p = text + i)) != 0) {
@@ -3207,7 +3207,7 @@ u8 *fn_1_4D784(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, con
     s16 count;
 
     __builtin_va_info(&args);
-    fn_8008077C((char *)text, fmt, args);
+    vsprintf((char *)text, fmt, args);
     q = line;
     i = 0;
     while ((c = *(p = text + i)) != 0) {

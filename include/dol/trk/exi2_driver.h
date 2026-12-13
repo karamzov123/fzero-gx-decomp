@@ -10,12 +10,12 @@ typedef void (*EXI2Callback)(s32 chan, void *context);
 #define EXI_READ 0
 #define EXI_WRITE 1
 
-BOOL fn_8008E770(void *buffer, s32 length, u32 mode, EXI2Callback callback);
-void fn_8008E9B4(void);
-EXI2Callback fn_8008EB8C(EXI2Callback callback);
-BOOL fn_8008EBF8(u32 freq);
-BOOL fn_8008EC78(void);
-OSInterruptMask fn_8008ED30(void);
-void fn_8008ED70(void);
+BOOL AmcEXIImm(void *buffer, s32 length, u32 mode, EXI2Callback callback);
+void AmcEXISync(void);
+EXI2Callback AmcEXISetExiCallback(EXI2Callback callback);
+BOOL AmcEXISelect(u32 freq);
+BOOL AmcEXIDeselect(void);
+OSInterruptMask AmcEXIEnableInterrupts(void);
+void AmcEXIInit(void);
 
 #endif

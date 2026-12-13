@@ -229,9 +229,9 @@ extern int sprintf(char *, const char *, ...);
 extern void fn_80006E10(u32);
 extern void fn_80008BA8(void *, const void *, u32);
 extern void fn_80008BEC(void *, int, u32);
-extern u32 fn_80008E84(u32);
-extern void fn_8003462C(u32, u32, u32);
-extern u32 fn_800371F8(u32, void *);
+extern u32 OSSetCurrentHeap(u32);
+extern void GXBegin(u32, u32, u32);
+extern u32 GXSetTevColor(u32, void *);
 extern void fn_8006CE1C(f32);
 extern void fn_8006E978(f32 *, OpVec *, OpVec *);
 #if VERSION == VERSION_JPN
@@ -672,9 +672,9 @@ void fn_8_6594(u32 arg0) {
     *(u32 *)((u8 *)arg0 + 0) = v0;
     lbl_8_bss_2B4 = 0;
     t1 = fn_1_3F8C0();
-    t2 = fn_80008E84(t1);
+    t2 = OSSetCurrentHeap(t1);
     fn_1_47F74(148);
-    fn_80008E84(t2);
+    OSSetCurrentHeap(t2);
 }
 
 typedef struct {
@@ -714,7 +714,7 @@ void fn_8_663C(void *arg0) {
     lbl_8_bss_2B4 = 0;
     fn_1_5370(1, 0);
     t1 = fn_1_3F8C0();
-    t2 = fn_80008E84(t1);
+    t2 = OSSetCurrentHeap(t1);
     lbl_8_bss_2B8 = (void *)fn_1_4630(lbl_801A6410, 2592, "operation.c", 985);
     lbl_8_bss_2BC = (void *)fn_1_4630(lbl_801A6410, 2592, "operation.c", 986);
     light1.unk_8 = 2;
@@ -729,15 +729,15 @@ void fn_8_663C(void *arg0) {
     fn_1_14D728(&light1, (u32)lbl_8_bss_2B8);
     fn_1_14D728(&light0, (u32)lbl_8_bss_2BC);
     fn_80006E10((u32)"..");
-    fn_80008E84(t2);
+    OSSetCurrentHeap(t2);
 }
 
 void fn_8_67B0(void) {
     u32 t0, t1, t3;
     t0 = fn_1_3F8C0();
-    t1 = fn_80008E84(t0);
+    t1 = OSSetCurrentHeap(t0);
     fn_1_48140(148);
-    t3 = fn_80008E84(t1);
+    t3 = OSSetCurrentHeap(t1);
     fn_8_8C80();
 }
 
@@ -745,7 +745,7 @@ void fn_8_67F8(void) {
     u32 t0, t1;
 
     t0 = fn_1_3F8C0();
-    t1 = fn_80008E84(t0);
+    t1 = OSSetCurrentHeap(t0);
     fn_1_48140(148);
     if (lbl_8_bss_2B8 != 0) {
         fn_1_14DBCC(lbl_8_bss_2B8);
@@ -757,7 +757,7 @@ void fn_8_67F8(void) {
         fn_1_46B4(lbl_801A6410, (u32)lbl_8_bss_2BC, "operation.c", 1040);
         lbl_8_bss_2BC = 0;
     }
-    fn_80008E84(t1);
+    OSSetCurrentHeap(t1);
     fn_8_8C80();
 }
 
@@ -2955,8 +2955,8 @@ void fn_8_C7B0(OpColor *color, f32 top, f32 bottom, f32 left, f32 right) {
     fn_80072864(2);
     fn_8007245C(512);
     c = *color;
-    fn_800371F8(1, &c);
-    fn_8003462C(128, 7, 4);
+    GXSetTevColor(1, &c);
+    GXBegin(128, 7, 4);
     GXPosition3f32(left, top, -1.0f);
     GXPosition3f32(right, top, -1.0f);
     GXPosition3f32(right, bottom, -1.0f);

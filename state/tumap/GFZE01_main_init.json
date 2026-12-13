@@ -36,8 +36,8 @@
     {
       "file": "debugger/embedded/MetroTRK/Portable/mem_TRK.c",
       "init": ["80003590", "800035E4"],
-      "symbols": ["fn_80003590", "fn_800035C0"],
-      "reference_names": {"fn_80003590": "TRK_memset", "fn_800035C0": "TRK_memcpy"},
+      "symbols": ["TRK_memset", "TRK_memcpy"],
+      "reference_names": {"TRK_memset": "TRK_memset", "TRK_memcpy": "TRK_memcpy"},
       "text_map_file": "mem_TRK.c",
       "evidence": "Matching adjacent entry sizes (0x30 and 0x24). The first GX routine calls TRK_fill_mem, the matching 0xB8 .text sibling; the second is a byte-copy loop."
     },
@@ -50,8 +50,8 @@
     {
       "file": "debugger/embedded/MetroTRK/Os/dolphin/dolphin_trk.c",
       "init": ["80005518", "80005544"],
-      "symbols": ["fn_80005518"],
-      "reference_names": {"fn_80005518": "__TRK_reset"},
+      "symbols": ["__TRK_reset"],
+      "reference_names": {"__TRK_reset": "__TRK_reset"},
       "text_map_file": "dolphin_trk.c",
       "evidence": "Same reset address and size (0x2C); the GX entry is the reset-vector target and calls OSResetSystem(0, 0, 0). The reference independently places the entry in the same object as the Dolphin TRK text group."
     }

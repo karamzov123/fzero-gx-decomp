@@ -56,8 +56,8 @@ typedef struct FILE {
 } FILE;
 
 extern int fflush(FILE *file);
-extern void *fn_8007A1C0(unsigned long size);
-extern void fn_8007A150(void *allocation);
+extern void *malloc(unsigned long size);
+extern void free(void *allocation);
 extern u8 __lower_map[256];
 
 void __begin_critical_region(int region);
@@ -65,7 +65,7 @@ void __end_critical_region(int region);
 
 int setvbuf(FILE *file, char *buffer, int mode, size_t size);
 int __flush_buffer(FILE *file, size_t *bytes_flushed);
-s32 fn_8007EC80(FILE *arg0, u32 *arg1, s32 arg2);
+s32 __load_buffer(FILE *arg0, u32 *arg1, s32 arg2);
 void __prep_buffer(FILE *buffer);
 
 void __prep_buffer(FILE *buffer) {
@@ -75,7 +75,7 @@ void __prep_buffer(FILE *buffer) {
     buffer->buffer_position = buffer->position;
 }
 
-s32 fn_8007EC80(FILE *arg0, u32 *arg1, s32 arg2) {
+s32 __load_buffer(FILE *arg0, u32 *arg1, s32 arg2) {
     s32 result;
 
     arg0->buffer_ptr = arg0->buffer;
@@ -130,7 +130,7 @@ int setvbuf(FILE *file, char *buffer, int mode, size_t size) {
     if (mode != 0 && mode != 1 && mode != 2)
         return -1;
     if (file->buffer != 0 && file->state.free_buffer)
-        fn_8007A150(file->buffer);
+        free(file->buffer);
     __begin_critical_region(2);
     file->mode.bits.buffer_mode = mode;
     file->state.free_buffer = 0;
@@ -145,7 +145,7 @@ int setvbuf(FILE *file, char *buffer, int mode, size_t size) {
         return 0;
     }
     if (buffer == 0) {
-        buffer = fn_8007A1C0(size);
+        buffer = malloc(size);
         if (buffer == 0) {
             __end_critical_region(2);
             return -1;

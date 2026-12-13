@@ -235,8 +235,8 @@ extern char *strstr(const char *, const char *);
 
 extern int sprintf(char *, const char *, ...);
 extern void VIWaitForRetrace(void);
-extern u32 fn_80008E84(u32);
-extern u32 fn_800090A4(u32);
+extern u32 OSSetCurrentHeap(u32);
+extern u32 OSCheckHeap(u32);
 extern void fn_80006E10(const char *);
 extern void strcpy(char *, const char *);
 extern void fn_8006CE1C(f32);
@@ -4260,7 +4260,7 @@ void fn_7_520(void) {
         u32 heap = fn_1_4404();
 
         if (lbl_1_bss_9C.cleared != 1) {
-            u32 size = fn_800090A4(lbl_801A6410) - 0x10000;
+            u32 size = OSCheckHeap(lbl_801A6410) - 0x10000;
 
             lbl_7_data_12E74 = fn_1_45D0(lbl_801A6410, size, "story_mode.c", 607);
             fn_1_46BA0(lbl_7_data_12E74, size);
@@ -4274,7 +4274,7 @@ void fn_7_520(void) {
             fn_1_46BFC();
             fn_1_46B44(fn_7_4094, (u32 *)&lbl_7_data_12E74);
         }
-        fn_80008E84(heap);
+        OSSetCurrentHeap(heap);
     }
     sprintf(buf, "movie/story00.txt");
     fn_1_465D0(buf, 1);
@@ -5651,7 +5651,7 @@ void fn_7_4094(u32 *handle) {
         fn_1_46B4(lbl_801A6410, *handle, "story_mode.c", 2443);
         *handle = -1;
     }
-    fn_80008E84(heap);
+    OSSetCurrentHeap(heap);
 }
 /* Unknown retail object: .data 0x13F74, 0x67 bytes. No code or data in any REL refers to it. */
 /* "Accessing the memory card. Do not touch the memory card or the power." */

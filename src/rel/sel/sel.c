@@ -163,7 +163,7 @@ extern void fn_1_159440(int, int);
 extern void fn_1_47F74(s32);
 extern void fn_1_52070(u32);
 extern u32 fn_1_4404(void);
-extern u32 fn_800090A4(u32);
+extern u32 OSCheckHeap(u32);
 extern void fn_1_46BA0(void *, u32);
 extern u32 fn_1_46ED8(void);
 extern void fn_1_46A8C(u32);
@@ -172,7 +172,7 @@ extern void fn_1_46B44(void *, volatile void *);  /* fzgx-allow: S2 the queued c
 extern void fn_1_41104(u32);
 extern void fn_1_47E54(s32);
 extern void fn_1_46BFC(void);
-extern void fn_80008E84(u32);
+extern void OSSetCurrentHeap(u32);
 extern void fn_8006CE1C(f32);
 extern void fn_1_7BAF8(void);
 extern void fn_1_A5330(u8, s16);
@@ -189,7 +189,7 @@ extern void fn_1_A2D84(u32);
 extern void fn_1_41A8(void);
 extern void fn_1_6400(void);
 extern void fn_1_46DC4(s32);
-extern void fn_8004BF0C(void *, u32);
+extern void ADXT_SetOutVol(void *, u32);
 extern void ADXT_Stop(void *);
 extern void fn_1_A0AA4(void);
 extern void fn_1_1596DC(int);
@@ -2175,7 +2175,7 @@ extern void fn_1_3F834(u8);
 extern void fn_1_3F844(u16);
 extern s16 lbl_1_bss_964;
 extern void fn_1_4A00(s32, u8, u32);
-extern u32 fn_8004CD70(u32, void *, u32);
+extern u32 ADXT_Create(u32, void *, u32);
 extern void fn_1_A176C(void *, u32);
 extern void fn_1_12F1E8(s32);
 extern void fn_10_E294(void);
@@ -2482,7 +2482,7 @@ void _prolog(void) {
     fn_1_52070(0x140);
     if (!(state->unk_94 & 0x02000000) && !(state->unk_94 & 0x80000000)) {
         heap = fn_1_4404();
-        size = fn_800090A4(lbl_801A6410) - 0x10000;
+        size = OSCheckHeap(lbl_801A6410) - 0x10000;
         lbl_10_data_578 = (void *)fn_1_45D0(lbl_801A6410, size, lbl_10_data_57C, 0x2ED);
         fn_1_46BA0(lbl_10_data_578, size);
         fn_1_46A8C((fn_1_46ED8() & ~0x1F) - lbl_10_bss_10);
@@ -2499,7 +2499,7 @@ void _prolog(void) {
         fn_1_46BFC();
         lbl_10_bss_C = 1;
         fn_1_46B44(fn_10_C5E0, &lbl_10_data_578);
-        fn_80008E84(heap);
+        OSSetCurrentHeap(heap);
     }
     lbl_1_bss_970.unk_0 = 0;
     lbl_1_bss_970.unk_4 = 13;
@@ -2703,8 +2703,8 @@ void _epilog(void) {
 
     if (lbl_1_bss_960 != 1 || lbl_1_bss_962 != 0x10) {
         if (lbl_1_bss_6EAD0 != 0) {
-            fn_8004BF0C(lbl_1_bss_6EAD0->a, -999);
-            fn_8004BF0C(lbl_1_bss_6EAD0->b, -999);
+            ADXT_SetOutVol(lbl_1_bss_6EAD0->a, -999);
+            ADXT_SetOutVol(lbl_1_bss_6EAD0->b, -999);
             ADXT_Stop(lbl_1_bss_6EAD0->a);
             ADXT_Stop(lbl_1_bss_6EAD0->b);
         }
@@ -2921,10 +2921,10 @@ void fn_10_12D8(void) {
     lbl_10_bss_51744 = 0;
     if (audio != 0) {
         if (*(u32 *)audio == 0) {
-            *(u32 *)((u8 *)lbl_1_bss_6EAD0) = fn_8004CD70(2, audio + 0x10, 0x25124);
+            *(u32 *)((u8 *)lbl_1_bss_6EAD0) = ADXT_Create(2, audio + 0x10, 0x25124);
         }
         if (*(u32 *)(((u8 *)lbl_1_bss_6EAD0) + 4) == 0) {
-            *(u32 *)(((u8 *)lbl_1_bss_6EAD0) + 4) = fn_8004CD70(2, ((u8 *)lbl_1_bss_6EAD0) + 0x4A258, 0x25124);
+            *(u32 *)(((u8 *)lbl_1_bss_6EAD0) + 4) = ADXT_Create(2, ((u8 *)lbl_1_bss_6EAD0) + 0x4A258, 0x25124);
         }
         fn_1_A176C( (void *)(*(u32 *)(lbl_1_bss_6EAD0)), 45);
     }
@@ -4708,7 +4708,7 @@ void fn_10_5230(void) {
         fn_1_FE004();
     }
     heap = fn_1_4404();
-    size = fn_800090A4(lbl_801A6410) - 0x10000;
+    size = OSCheckHeap(lbl_801A6410) - 0x10000;
     lbl_10_data_578 = (void *)fn_1_45D0(lbl_801A6410, size, lbl_10_data_57C, 0xC60);
     fn_1_46BA0(lbl_10_data_578, size);
     if (gs->unk_94 & 0x02000000) {
@@ -4746,7 +4746,7 @@ void fn_10_5230(void) {
     fn_1_46BFC();
     lbl_10_bss_C = (1);
     fn_1_46B44(fn_10_C5E0, &lbl_10_data_578);
-    fn_80008E84(heap);
+    OSSetCurrentHeap(heap);
 }
 /* fzgx:end fn_10_5230 */
 
@@ -7531,13 +7531,13 @@ s16 fn_10_B2C8(fn_10_B2C8_Obj_1_bss_8B3A0 *arg0) {
             fn_1_A2D84(0xA9010100);
             if (lbl_10_data_578 == (void *)-1) {
                 heap = fn_1_4404();
-                size = fn_800090A4(lbl_801A6410) - 0x10000;
+                size = OSCheckHeap(lbl_801A6410) - 0x10000;
                 lbl_10_data_578 = (void *)fn_1_45D0(lbl_801A6410, size, lbl_10_data_57C, 0x16AD);
                 if (size > 0x1E000) {
                     fn_1_46BA0(lbl_10_data_578, size);
                     lbl_10_bss_C = 0;
                 }
-                fn_80008E84(heap);
+                OSSetCurrentHeap(heap);
             }
             if (((fn_10_B2C8_Obj_1_bss_8B3A0 *)&lbl_1_bss_8B3A0.unk_0)->u.hdr.unk_0 != 1) {
                 vehicle = arg0->u.players[i].unk_E;
@@ -7931,7 +7931,7 @@ void fn_10_C5E0(void **handle) {
         fn_1_46B4(lbl_801A6410, *handle, lbl_10_data_57C, 0x181E);
         *handle = (void *)-1;
     }
-    fn_80008E84(level);
+    OSSetCurrentHeap(level);
 }
 /* fzgx:end fn_10_C5E0 */
 
