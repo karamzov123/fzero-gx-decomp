@@ -3836,7 +3836,7 @@
   },
   {
     "module": "main",
-    "source": "dol/exit.c",
+    "source": "dol/runtime/abort_exit.c",
     "symbols": [
       "exit",
       "__atexit_funcs",

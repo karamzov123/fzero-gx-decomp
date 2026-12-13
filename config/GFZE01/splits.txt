@@ -1060,7 +1060,7 @@ dol/gx/GXTexture.c:
 	.sdata      start:0x801A6538 end:0x801A6580 align:8
 	.sdata2     start:0x801A70B8 end:0x801A70F0 align:8
 
-dol/exit.c:
+dol/runtime/abort_exit.c:
 	.text       start:0x8007A060 end:0x8007A150 align:4
 	.bss        start:0x801A3280 end:0x801A3380 align:8
 	.sbss       start:0x801A6DC8 end:0x801A6DD8 align:8

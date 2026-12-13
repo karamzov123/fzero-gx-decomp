@@ -39631,7 +39631,7 @@
   {
    "symbol": "exit",
    "module": "main",
-   "unit": "dol/exit.c",
+   "unit": "dol/runtime/abort_exit.c",
    "addr": 2147983456,
    "size": 240,
    "status": "matched",
