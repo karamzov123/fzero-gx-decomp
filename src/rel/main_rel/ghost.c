@@ -1229,7 +1229,9 @@ typedef struct Rec10 {
 
 /* Unknown retail objects: the second words of the 8-byte objects and the unread 0x7B198/0x7B1A4 words. */
 
-u32 lbl_1_bss_7B180 = 0;
+/* The run starts on 32 bytes in every region; Japan leaves 24 bytes after fn_1_E6B28.c for it. The object
+ * that asks for the alignment is not known. */
+u32 lbl_1_bss_7B180 __attribute__((aligned(32))) = 0;
 
 u32 lbl_1_bss_7B184 = 0;
 

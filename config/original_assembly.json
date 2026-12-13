@@ -565,6 +565,14 @@
       "evidence": "Dolphin SDK axfx/reverb_hi.c writes the cross-talk and reverb kernels (DoCrossTalk/HandleReverb) as CodeWarrior asm functions: retail 0x80023B70..0x8002420C builds their own frames with stwu/stmw and stfd, converts samples through the 0x43300000 bias by hand and schedules the FPR arithmetic manually, with lis/@ha loads of their constants that MWCC never emits for small data; the create, free, settings, shutdown and callback functions are compiled C in the same TU."
     }
   ],
+  "src/dol/axfx/reverb_hi_4ch.c": [
+    {
+      "symbol": "HandleReverbDpl2",
+      "form": "asm-function",
+      "sha256": "1cb5070ad92a66c0564163f590357a810fd825a067ef4d0e3a7a575bb3940367",
+      "evidence": "Dolphin SDK axfx/reverb_hi_4ch.c writes the four-channel reverb kernel (HandleReverb) as a CodeWarrior asm function, as CC0 zeldaret/tp reconstructs it: PAL retail 0x8002727C..0x80027788 builds its own frame with stwu/stmw r14 and stfd f14-f25, stores arguments at fixed frame offsets, converts samples through the 0x43300000 bias by hand and schedules the FPR arithmetic manually, with lis/@ha loads of its constants that MWCC never emits for small data; the other functions of the TU are compiled C."
+    }
+  ],
   "src/dol/trk/mpc_7xx_603e.c": [
     {
       "symbol": "TRKSaveExtended1Block",
@@ -1105,14 +1113,14 @@
     {
       "symbol": "u_gxutil_upload_some_mtx",
       "form": "asm-function",
-      "sha256": "e3100e85541b62533dcae2997258ecd77e73648027b086839b988e9310c3f824",
-      "evidence": "Retail 0x800724CC..0x80072558: frameless leaf that loads a 3x4 matrix with psq_l and streams it to the write-gather FIFO twice with psq_st (position matrix, then the 3x3 normal part with single-lane stores), lis/ori FIFO base in r6; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil)."
+      "sha256": "96a73b8cba98a694da5128b628416176b12915d922dceadd055e835477e6c028",
+      "evidence": "Retail 0x800724CC..0x80072558: frameless leaf that loads a 3x4 matrix with psq_l and streams it to the write-gather FIFO twice with psq_st (position matrix, then the 3x3 normal part with single-lane stores), lis/ori FIFO base in r6; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil). GFZP01 0x80073BB0..0x80073C6C adds three inline write-gather waits (sync; mfspr r8,WPAR; clrlwi. r9,r8,31; bne) under VERSION_PAL."
     },
     {
       "symbol": "fn_80072558",
       "form": "asm-function",
-      "sha256": "a52eb0a983a85af1b6f91d2b5600ab178b32d283f49a90836d56618a073b32fa",
-      "evidence": "Retail 0x80072558..0x800725DC: the same psq_l/psq_st FIFO burst from the locked cache at 0xE0000000 for matrix 0, with xor r3,r3,r3 to clear the index; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil)."
+      "sha256": "3f4f6425e7fc419cdfeb7f5c821ca482d2b369277bf429eaf63941b215358c2f",
+      "evidence": "Retail 0x80072558..0x800725DC: the same psq_l/psq_st FIFO burst from the locked cache at 0xE0000000 for matrix 0, with xor r3,r3,r3 to clear the index; previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#av-gxutil). GFZP01 0x80073C6C..0x80073D20 adds three inline write-gather waits (sync; mfspr r8,WPAR; clrlwi. r9,r8,31; bne) under VERSION_PAL."
     }
   ],
   "src/dol/av/avdisp.c": [
@@ -1229,6 +1237,14 @@
       "form": "asm-function",
       "sha256": "97ce2a2b651763f91f08ba53a35251a8866d260c6452445f22f9da4ace8e765c",
       "evidence": "MetroTRK flush_cache.c writes TRK_flush_cache as a CodeWarrior asm function (nofralloc): retail 0x8008AFF0..0x8008B028 aligns the range down to 8 bytes and runs dcbst/dcbf/sync/icbi per line, then isync, with no compiler frame (cache-control instructions MWCC never emits from C). It was a standalone .s unit; the TU holds only this function."
+    }
+  ],
+  "src/dol/gx/GXInit.c": [
+    {
+      "symbol": "IsWriteGatherBufferEmpty",
+      "form": "asm-function",
+      "sha256": "a6a4697a6d13dcea6718d1f32aa03b8d452fcabaf806ed208e4a5ff58483097d",
+      "evidence": "Dolphin SDK gx/GXInit.c defines IsWriteGatherBufferEmpty as an unguarded CodeWarrior asm function ahead of the region callbacks (CC0 zeldaret/tp, libs/dolphin/src/gx/GXInit.c): sync, a read of the supervisor register WPAR and andi., instructions MWCC does not emit from C. No retail DOL keeps or calls it, so the linker stripped it. Indirect retail evidence: GC/1.2.5n compiles the rest of a file without the peephole pass after an asm function, and __GXShutdown, GXInit and __GXInitGX of all three discs do not match with the pass on."
     }
   ]
 }

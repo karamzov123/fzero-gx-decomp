@@ -870,3 +870,9 @@ void fn_1_E78(void) {
     fn_1_3BC0(t0);
 }
 
+
+#if VERSION == VERSION_PAL
+/* Unknown retail objects: the names of the PAL disc's languages and a format string; nothing reads them. */
+char *language_names[6] = {"ENGLISH", "GERMAN", "FRENCH", "SPANISH", "ITALIAN", "JAPANESE"};
+char language_name_format[] = "%s";
+#endif

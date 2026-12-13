@@ -8,19 +8,24 @@
 #include "layout_check.h"
 #include "version.h"
 
-/* PAL's bank header keeps the level table offset 0x40 bytes later than USA and Japan. */
+/* Offsets in the bank header are from its start. PAL's version 1.30 has 0x40 more bytes ahead
+ * of them. */
 typedef struct SndBank {
 #if VERSION == VERSION_PAL
-    u8 pad_0[0x38];
-    u32 waveOffset;
-    u8 pad_3C[0x60 - 0x3C];
-    u32 levelOffset;
+    u8 pad_0[0x58];
 #else
-    u8 pad_0[0x20];
-    u32 levelOffset;
-    u8 pad_24[0x38 - 0x24];
-    u32 waveOffset;
+    u8 pad_0[0x18];
 #endif
+    u32 listOffset;
+    u32 programOffset;
+    u32 levelOffset;
+    u32 eventOffset;
+    u32 commonOffset;
+    u32 trackOffset;
+    u32 fxOffset;
+    u8 pad_34[4];
+    u32 waveOffset;
+    u16 list[2]; /* [0] holds the count in its high byte, [1] the default list */
 } SndBank;
 
 typedef struct SndChan {
@@ -64,14 +69,20 @@ typedef struct SndRegion {
     u16 sample;
     u8 lo;
     u8 hi;
+#if VERSION == VERSION_PAL
+    u8 pad_6[2];
+    u16 release;
+    u8 fader;
+    u8 flags;
+    u8 srcType;
+    u8 pad_D[3];
+#else
     u8 pad_6;
-    u8 unk_7;
+    u8 release;
     u8 fader;
     u8 pad_9;
     u8 flags;
     u8 pad_B;
-#if VERSION == VERSION_PAL
-    u8 pad_C[4];
 #endif
     SndZoneList zone[6]; /* volume, pan, surround pan, pitch, aux A, aux B */
 } SndRegion;
@@ -106,6 +117,15 @@ typedef struct SndTrack {
     u8 voices[16][SND_STEP_SIZE];
 } SndTrack;
 
+#if VERSION == VERSION_PAL
+typedef struct SndLpf { /* AXPBLPF, a voice's low-pass filter */
+    u16 on;
+    u16 yn1;
+    u16 a0;
+    u16 b0;
+} SndLpf;
+#endif
+
 typedef struct SndNote {
     u8 key;
     u8 flags;
@@ -137,7 +157,14 @@ typedef struct SndNote {
     u16 unk_28;
     u16 unk_2A;
     u8 unk_2C;
+#if VERSION == VERSION_PAL
+    u8 pad_2D[2];
+    u8 srcType;
+    SndLpf lpf;
+    u8 pad_38[8];
+#else
     u8 pad_2D[3];
+#endif
 } SndNote;
 
 typedef struct SndHeader {
@@ -222,6 +249,13 @@ typedef struct SndWave {
     u8 pad_3E[2];
     u32 offset2;
 } SndWave;
+
+/* Address of a wave's last sample. 1.30 stores the wave's length in loop_end. */
+#if VERSION == VERSION_PAL
+#define LOOP_END(start, wave) ((wave)->loop_end - 1 + (start))
+#else
+#define LOOP_END(start, wave) ((start) + (wave)->loop_end)
+#endif
 
 typedef struct SndVoiceParams {
     u16 loop;
@@ -380,52 +414,62 @@ typedef struct SndState {
     s16 trackLevelInit[16];
     u32 lastTick;
     void (*unk_5B18)(u32, u32);
+#if VERSION != VERSION_PAL
     void (*callback)(s32, u32);
     s32 unk_5B20;
     u8 pad_5B24[4];
+#endif
 } SndState;
 
-/* The four AX effect work areas; only the parameters sasnd writes are named. */
-typedef struct SndFx0 {
+/* The AXFX library's effect work areas; only the parameters sasnd writes are named. */
+typedef struct SndFx0 { /* AXFX_REVERBSTD */
     u8 pad_0[0x13C];
-    u8 unk_13C;
-    f32 unk_140;
-    f32 unk_144;
-    f32 unk_148;
-    f32 unk_14C;
-    f32 unk_150;
+    u8 tempDisableFX;
+    f32 coloration;
+    f32 mix;
+    f32 time;
+    f32 damping;
+    f32 preDelay;
 } SndFx0;
 
-typedef struct SndFx1 {
+typedef struct SndFx1 { /* AXFX_REVERBHI */
     u8 pad_0[0x1C4];
-    u8 unk_1C4;
-    f32 unk_1C8;
-    f32 unk_1CC;
-    f32 unk_1D0;
-    f32 unk_1D4;
-    f32 unk_1D8;
-    f32 unk_1DC;
+    u8 tempDisableFX;
+    f32 coloration;
+    f32 mix;
+    f32 time;
+    f32 damping;
+    f32 preDelay;
+    f32 crosstalk;
 } SndFx1;
 
-typedef struct SndFx2 {
+typedef struct SndFx2 { /* AXFX_CHORUS */
     u8 pad_0[0x90];
-    u32 unk_90;
-    u32 unk_94;
-    u32 unk_98;
+    u32 baseDelay;
+    u32 variation;
+    u32 period;
 } SndFx2;
 
-typedef struct SndFx3 {
+typedef struct SndFx3 { /* AXFX_DELAY */
     u8 pad_0[0x3C];
-    u32 unk_3C;
-    u32 unk_40;
-    u32 unk_44;
-    u32 unk_48;
-    u32 unk_4C;
-    u32 unk_50;
-    u32 unk_54;
-    u32 unk_58;
-    u32 unk_5C;
+    u32 delay[3];
+    u32 feedback[3];
+    u32 output[3];
 } SndFx3;
+
+#if VERSION == VERSION_PAL
+typedef struct SndFxDpl2 { /* AXFX_REVERBHI_DPL2, the four-channel reverb */
+    u8 pad_0[0x254];
+    u8 tempDisableFX;
+    f32 coloration;
+    f32 mix;
+    f32 time;
+    f32 damping;
+    f32 preDelay;
+} SndFxDpl2;
+
+CHECK_SIZE(SndFxDpl2, 0x26C);
+#endif
 
 CHECK_SIZE(SndFx0, 0x154);
 CHECK_SIZE(SndFx1, 0x1E0);
@@ -440,7 +484,7 @@ CHECK_SIZE(SndSlot, 0x20);
 CHECK_SIZE(SndWave, 0x44);
 CHECK_SIZE(SndVoice, 0x118);
 CHECK_SIZE(SndSeq, 0x28);
-CHECK_SIZE(SndState, 0x5B28);
+CHECK_SIZE(SndState, VERSION_SELECT(0x5B28, 0x5B1C, 0x5B28));
 CHECK_OFFSET(SndNote, unk_2C, 0x2C);
 CHECK_OFFSET(SndHeader, min, 0x20);
 CHECK_OFFSET(SndSlot, split, 0x18);
@@ -468,7 +512,9 @@ CHECK_OFFSET(SndState, volume, 0x5A08);
 CHECK_OFFSET(SndState, chanLevel, 0x5A14);
 CHECK_OFFSET(SndState, trackLevel, 0x5A74);
 CHECK_OFFSET(SndState, trackLevelInit, 0x5AF4);
+#if VERSION != VERSION_PAL
 CHECK_OFFSET(SndState, callback, 0x5B1C);
+#endif
 
 /* ARAM request block; layout of the SDK's ARQRequest. */
 typedef void (*ARQCallback)(u32 pointerToARQRequest);
@@ -484,6 +530,9 @@ typedef struct ARQRequest {
 } ARQRequest;
 
 /* Effect work areas of the two aux sends, defined in sasnd_core.c. */
+#if VERSION == VERSION_PAL
+extern SndFxDpl2 lbl_801964A8;
+#endif
 extern SndFx3 lbl_801932A8;
 extern SndFx3 lbl_80193308;
 extern SndFx2 lbl_80193368;

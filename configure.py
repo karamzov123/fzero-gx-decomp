@@ -358,6 +358,8 @@ CANONICAL_UNITS = Path("config") / CANONICAL_VERSION / "units.json"
 REGIONAL_FRAGMENTS = CANONICAL_UNITS.with_name("regional_fragments.json")
 # Fragments use the standard unit schema plus `regional_split` (canonical
 # addresses) and, for a retained whole object, an optional `compile_source`.
+# A file that only the region's SDK release has takes an empty `regional_split` and gives every
+# section in `split_start_for`/`split_next_for`.
 
 
 def unit_matches(u: Dict[str, Any], version: str) -> bool:
@@ -377,7 +379,7 @@ def version_units() -> List[Dict[str, Any]]:
             versions = u.get("matching_for", [])
             if (u.get("status") != "matching" or not versions or
                     not set(versions) <= set(VERSIONS) - {CANONICAL_VERSION} or
-                    not u.get("regional_split")):
+                    not (u.get("regional_split") or u.get("split_start_for"))):
                 sys.exit(f"Invalid regional fragment: {u['source']}")
         units.extend(fragments)
     seen = set()
@@ -465,8 +467,11 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                 end_at = u.get("split_end_for", {}).get(config.version, {}).get(sec)
                 if end_at is not None:
                     end_sec, end, _ = us_syms.get(end_at, (None, 0, 0))
+                    # the release may define the omitted object in another file, whose split starts there
+                    elsewhere = [o.get("split_start_for", {}).get(config.version, {}).get(sec)
+                                 for o in units if o is not u]
                     if (end_sec != sec or not lo < end < hi or any(
-                        s in rg_syms for s, (ssec, a, _) in us_syms.items()
+                        s in rg_syms and s not in elsewhere for s, (ssec, a, _) in us_syms.items()
                         if ssec == sec and end <= a < hi
                     )):
                         sys.exit(f"{config.version}: {u['source']} {sec} cannot omit tail at {end_at}")
@@ -488,29 +493,37 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                 # runs from its first symbol that both tables place to the region address of
                 # the USA object that follows it.
                 next_at = u.get("split_next_for", {}).get(config.version, {}).get(sec)
+                anchors = [(s, a, rg_syms[s][1]) for s, (ssec, a, _) in us_syms.items()
+                           if ssec == sec and lo <= a < hi and s in rg_syms and rg_syms[s][0] == sec]
+                # MWCC's numbered locals (@142) repeat across units and change number when the
+                # regional source differs: they place a section only when nothing else does.
+                anchors = [x for x in anchors if not x[0].startswith("@")] or anchors
                 if next_at is not None:
-                    shared = sorted((a, rg_syms[s][1]) for s, (ssec, a, _) in us_syms.items()
-                                    if ssec == sec and lo <= a < hi and s in rg_syms and rg_syms[s][0] == sec)
+                    shared = sorted((a, b) for _, a, b in anchors)
                     if next_at.startswith("0x"):
                         # the last object of the module: its end is the region section's end
                         us_sec, us_addr, rg_sec, rg_addr = sec, hi, sec, int(next_at, 16)
                     else:
                         us_sec, us_addr, _ = us_syms.get(next_at, (None, 0, 0))
                         rg_sec, rg_addr, _ = rg_syms.get(next_at, (None, 0, 0))
-                    if (resizes or not shared or us_sec != sec or rg_sec != sec or us_addr != hi
-                            or any(x[1] >= y[1] for x, y in zip(shared, shared[1:]))
-                            or shared[-1][1] >= rg_addr):
-                        sys.exit(f"{config.version}: {u['source']} {sec} cannot end at {next_at}")
-                    d, end = shared[0][1] - lo, rg_addr
+                    # A named start also admits a release that defines the shared objects in another order
+                    # or shares none of them.
                     start_at = u.get("split_start_for", {}).get(config.version, {}).get(sec)
+                    if (resizes or not (shared or start_at) or us_sec != sec or rg_sec != sec or us_addr != hi
+                            or (start_at is None and any(x[1] >= y[1] for x, y in zip(shared, shared[1:])))
+                            or any(x[1] >= rg_addr for x in shared)):
+                        sys.exit(f"{config.version}: {u['source']} {sec} cannot end at {next_at}")
+                    end = rg_addr
                     if start_at is not None:
-                        if start_at not in rg_syms or rg_syms[start_at][0] != sec or rg_syms[start_at][1] > shared[0][1]:
+                        if (start_at not in rg_syms or rg_syms[start_at][0] != sec
+                                or any(rg_syms[start_at][1] > x[1] for x in shared)):
                             sys.exit(f"{config.version}: {u['source']} {sec} cannot start at {start_at}")
                         d = rg_syms[start_at][1] - lo
+                    else:
+                        d = shared[0][1] - lo
                 else:
-                    deltas = {rg_syms[s][1] - a - sum(growth for _, end, growth in resizes if end <= a)
-                              for s, (ssec, a, _) in us_syms.items()
-                              if ssec == sec and lo <= a < hi and s in rg_syms and rg_syms[s][0] == sec}
+                    deltas = {b - a - sum(growth for _, end, growth in resizes if end <= a)
+                              for _, a, b in anchors}
                     if len(deltas) != 1:
                         # Repeated local names (@N) name the first object in each table, which may
                         # belong to another unit. Place by the names each table holds only once, else by
