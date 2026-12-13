@@ -41586,7 +41586,7 @@
   {
    "symbol": "fn_800884C0",
    "module": "main",
-   "unit": "dol/fn_800884C0.c",
+   "unit": "dol/runtime/s_tan.c",
    "addr": 2148041920,
    "size": 120,
    "status": "matched",

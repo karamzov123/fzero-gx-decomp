@@ -512,7 +512,7 @@ dol/fn_800885B8.c:
 dol/TRKNubMainLoop.c:
 	.text       start:0x80088648 end:0x80088740 align:4
 
-dol/fn_800884C0.c:
+dol/runtime/s_tan.c:
 	.text       start:0x800884C0 end:0x80088538 align:4
 	.sdata2     start:0x801A78F8 end:0x801A7900 align:8
 
