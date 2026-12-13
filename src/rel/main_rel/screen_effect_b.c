@@ -926,7 +926,6 @@ void fn_1_78EBC(void) {
     u8 *v18;
     Obj_1_data_2A7E0 *v2;
     u32 v14;
-    struct { u32 value; } v19;
     f32 v6,v16,v20;
     if(lbl_1_data_1DFA4.unk_8 != -1) {
         v0=&lbl_1_bss_3BE0;
@@ -966,8 +965,8 @@ void fn_1_78EBC(void) {
                 }
                 v18=*(u8 **)(((u8 *)(*v0)->unk_1C + 216) + v4*1200);
                 lbl_8006DAEC();
-                v19.value=0;
-                while(v19.value < ((Rec_D4 *)(*v0)->unk_1C)[v4].count) {
+                v11=0;
+                while(v11 < ((Rec_D4 *)(*v0)->unk_1C)[v4].count) {
                     lbl_8006DBE4();
                     lbl_8006E0A4((u32)(v18+4));
                     mathutil_mtxA_rotate_z(*(s16 *)(v18+20));
@@ -979,7 +978,7 @@ void fn_1_78EBC(void) {
                     fn_1_55FC4(v20);
                     {u32 v8=fn_1_79C88(*(EffectManager **)v18, 0, 0, v20);
                     if(v8) fn_1_5575C((Sig_fn_1_5575C_Fn1_5575CObject *)v8);}
-                    v19.value++; v18+=36;
+                    v11++; v18+=36;
                 }
                 lbl_8006DC20();
                 v4++; v3+=160; v1+=1200;

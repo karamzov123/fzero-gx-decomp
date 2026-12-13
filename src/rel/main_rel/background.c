@@ -3075,8 +3075,6 @@ void fn_1_9DB04(void) {
     f32 arr[30];
     s16 angle;
     s32 i;
-    struct { s32 value; } j;
-    f32 zero;
     f32 x;
 
     if ((s32)lbl_1_data_2A7E0.unk_74 != 0) {
@@ -3129,16 +3127,15 @@ void fn_1_9DB04(void) {
         }
     }
 
-    zero = 0.0f;
     if (lbl_1_data_2A7E0.unk_80 != 0 && (s32)lbl_1_data_2A7E0.unk_74 != 0) {
-        for (j.value = 0; j.value < (s8)lbl_1_data_2A7E0.unk_70; j.value++) {
-            if (arr[j.value] <= zero) {
+        for (i = 0; i < (s8)lbl_1_data_2A7E0.unk_70; i++) {
+            if (arr[i] <= 0.0f) {
                 continue;
             }
-            lbl_8006DFE8((Fn183D28Vec3 *)(lbl_1_data_2A7E0.unk_78 + ((0x30) * j.value)));
+            lbl_8006DFE8((Fn183D28Vec3 *)(lbl_1_data_2A7E0.unk_78 + ((0x30) * i)));
             lbl_8006E0B4(0.0f, 0.05f, 2.75f);
             mathutil_mtxA_rotate_x(angle);
-            fn_1_55FF0(arr[j.value]);
+            fn_1_55FF0(arr[i]);
             fn_1_555D0((Sig_fn_1_555D0_Object *)lbl_1_data_2A7E0.unk_80);
         }
     }
