@@ -1772,15 +1772,15 @@
     "module": "main",
     "source": "dol/trk/msghndlr.c",
     "symbols": [
-      "fn_8008A5AC",
-      "fn_8008A5B4",
-      "fn_8008A5BC",
-      "fn_8008A614",
-      "fn_8008A66C",
-      "fn_8008A6E4",
-      "fn_8008A748",
-      "fn_8008A754",
-      "fn_8008A764"
+      "TRKDoSupportMask",
+      "TRKDoVersions",
+      "TRKDoOverride",
+      "TRKDoReset",
+      "TRKDoDisconnect",
+      "TRKDoConnect",
+      "SetTRKConnected",
+      "GetTRKConnected",
+      "OutputData"
     ],
     "status": "matching",
     "matching_for": [

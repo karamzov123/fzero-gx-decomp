@@ -5260,7 +5260,7 @@
     "source_sha256": "84238c5422766e99dc33d4a32d78f2c7a75896bd916ebea3bce821f9a099303d",
     "symbol": "fn_800175C0"
   },
-  "fn_8002123C": {
+  "__AXNextFrame": {
     "bindings": {
       "ADXAMP_Start": "ADXAMP_Start",
       "ADXB_Create": "ADXB_Create",
@@ -5373,7 +5373,7 @@
     "source_sha256": "db5080bcbf3bd674606d678927d61884689474b23c021f8dbde940adb9cbdbc0",
     "symbol": "__AXNextFrame"
   },
-  "fn_80021B2C": {
+  "__AXDSPResumeCallback": {
     "bindings": {
       "ADXAMP_Start": "ADXAMP_Start",
       "ADXB_Create": "ADXB_Create",
@@ -5473,7 +5473,7 @@
     "source_sha256": "a429177e1f935e7365ffe798a227709a996a38c06264d329013ffdaca3d1694a",
     "symbol": "__AXDSPResumeCallback"
   },
-  "fn_80033EB0": {
+  "__GXAbort": {
     "bindings": {
       "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
       "ADXSJE_ExecHndl": "ADXSJE_ExecHndl",
@@ -5533,7 +5533,7 @@
     "source_sha256": "0e454a8a54042cacfed1e01697d36a25984432eda8fbf25b85f02236d0dec5ad",
     "symbol": "__GXAbort"
   },
-  "fn_80042D24": {
+  "ADXB_ExecOneWav16": {
     "bindings": {
       "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
       "ADXPD_GetStat": "fn_8004E270",
@@ -5565,7 +5565,7 @@
     "source_sha256": "07dd1a3652f31b74ef4aef197ac2d6913beb8479a18854dbac29b6faa4ad80b8",
     "symbol": "ADXB_ExecOneWav16"
   },
-  "fn_80043460": {
+  "ADXB_ExecOneAiff8": {
     "bindings": {
       "ADXB_ExecOneAu8": "ADXB_ExecOneAiff8",
       "ADXPD_GetStat": "fn_8004E270"
@@ -5592,7 +5592,7 @@
     "source_sha256": "4cbd8df0b86a0094d458410dfe3a2a798ff1b0acc29e8c538c9a54ed6c27f627",
     "symbol": "ADXB_ExecOneAiff8"
   },
-  "fn_80043798": {
+  "ADXB_ExecOneAiff16": {
     "bindings": {
       "ADXB_ExecOneAu16": "ADXB_ExecOneAiff16",
       "ADXPD_GetStat": "fn_8004E270",
@@ -5624,7 +5624,7 @@
     "source_sha256": "a9046ac567b8278deb30d6a9b11d7115e058a6e69f82222000af90b232d8d7fd",
     "symbol": "ADXB_ExecOneAiff16"
   },
-  "fn_80043D34": {
+  "AIFF_GetInfo": {
     "bindings": {
       "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
       "AIFF_GetInfo": "AIFF_GetInfo",
@@ -5657,7 +5657,7 @@
     "source_sha256": "4f396efb3dd3e8a67d23dac74eab4926cc67a91f63aee4c168a18676391274bd",
     "symbol": "AIFF_GetInfo"
   },
-  "fn_800443AC": {
+  "ADXB_ExecOneAu8": {
     "bindings": {
       "ADXB_ExecOneAu8": "ADXB_ExecOneAu8",
       "ADXPD_GetStat": "fn_8004E270"
@@ -5684,7 +5684,7 @@
     "source_sha256": "4cbd8df0b86a0094d458410dfe3a2a798ff1b0acc29e8c538c9a54ed6c27f627",
     "symbol": "ADXB_ExecOneAu8"
   },
-  "fn_800446E4": {
+  "ADXB_ExecOneAu16": {
     "bindings": {
       "ADXB_ExecOneAu16": "ADXB_ExecOneAu16",
       "ADXPD_GetStat": "fn_8004E270",
@@ -5716,7 +5716,7 @@
     "source_sha256": "a9046ac567b8278deb30d6a9b11d7115e058a6e69f82222000af90b232d8d7fd",
     "symbol": "ADXB_ExecOneAu16"
   },
-  "fn_800478C0": {
+  "ADXSJE_ExecHndl": {
     "bindings": {
       "@668": "lbl_80090980",
       "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
@@ -5762,7 +5762,7 @@
     "source_sha256": "d56b79775095f73738b88246813501d62d7c01f8257aecf69b704816e2f61b2f",
     "symbol": "ADXSJE_ExecHndl"
   },
-  "fn_80049728": {
+  "adxsje_write_end_code": {
     "bindings": {
       "@668": "lbl_80090980",
       "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
@@ -5803,7 +5803,7 @@
     "source_sha256": "d56b79775095f73738b88246813501d62d7c01f8257aecf69b704816e2f61b2f",
     "symbol": "adxsje_write_end_code"
   },
-  "fn_80049958": {
+  "adxsje_encode_data": {
     "bindings": {
       "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
       "DBGRead": "DBGRead",
@@ -5840,7 +5840,7 @@
     "source_sha256": "d56b79775095f73738b88246813501d62d7c01f8257aecf69b704816e2f61b2f",
     "symbol": "adxsje_encode_data"
   },
-  "fn_80049E34": {
+  "adxsje_set_rsig": {
     "bindings": {
       "@668": "lbl_80090980",
       "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
@@ -5880,7 +5880,7 @@
     "source_sha256": "d56b79775095f73738b88246813501d62d7c01f8257aecf69b704816e2f61b2f",
     "symbol": "adxsje_set_rsig"
   },
-  "fn_80054870": {
+  "cvFsReqRd": {
     "bindings": {
       "cvFsSeek": "cvFsReqRd",
       "cvfs_errfn": "lbl_80187430",
@@ -5922,7 +5922,7 @@
     "source_sha256": "3cfb92e91bcd3d37f7736cad18bd8c7971407417d7506d60aa82f9ff8f9ac7f1",
     "symbol": "cvFsReqRd"
   },
-  "fn_80054930": {
+  "cvFsSeek": {
     "bindings": {
       "cvFsSeek": "cvFsSeek",
       "cvfs_errfn": "lbl_80187430",
@@ -5952,7 +5952,7 @@
     "source_sha256": "3cfb92e91bcd3d37f7736cad18bd8c7971407417d7506d60aa82f9ff8f9ac7f1",
     "symbol": "cvFsSeek"
   },
-  "fn_8005640C": {
+  "gcCiExecServer": {
     "bindings": {
       "ADXB_ExecOneWav16": "ADXB_ExecOneWav16",
       "ADXSJE_ExecHndl": "ADXSJE_ExecHndl",
@@ -6042,7 +6042,7 @@
     "source_sha256": "1684160f4e3212069736c25423f2b0e5c68ed9216e9f59d5645b595ee5ab7026",
     "symbol": "fn_8005B0C4"
   },
-  "fn_80083F10": {
+  "__strtold": {
     "bindings": {
       "ADXAMP_Start": "ADXAMP_Start",
       "ADXB_Create": "ADXB_Create",
@@ -6145,7 +6145,7 @@
     "source_sha256": "38768f0a0ae7f0519da24ad48a00d7ea7fd27f4911bbf3368857a3c737286ae6",
     "symbol": "__strtold"
   },
-  "fn_8008983C": {
+  "TRKDoSetOption": {
     "bindings": {
       "...data.0": "lbl_80095890",
       "DBGRead": "DBGRead",
@@ -6179,7 +6179,7 @@
     "source_sha256": "a810b47413e586529dfd7e1c5824ae5fbb8b7a611b3da0ed085decdcc9567b50",
     "symbol": "TRKDoSetOption"
   },
-  "fn_8008F92C": {
+  "DBGReadStatus": {
     "bindings": {
       "DBGEXIImm": "DBGEXIImm",
       "DBGRead": "DBGRead",
@@ -6211,7 +6211,7 @@
     "source_sha256": "8189dd9d89c620c5dd853b1442202e40dc7c1edb412435e16c92473148b595a1",
     "symbol": "DBGReadStatus"
   },
-  "fn_8008F9D8": {
+  "DBGWrite": {
     "bindings": {
       "DBGEXIImm": "DBGEXIImm",
       "DBGWrite": "DBGWrite",
@@ -6241,7 +6241,7 @@
     "source_sha256": "8189dd9d89c620c5dd853b1442202e40dc7c1edb412435e16c92473148b595a1",
     "symbol": "DBGWrite"
   },
-  "fn_8008FAB4": {
+  "DBGRead": {
     "bindings": {
       "DBGEXIImm": "DBGEXIImm",
       "DBGRead": "DBGRead",
@@ -6272,7 +6272,7 @@
     "source_sha256": "8189dd9d89c620c5dd853b1442202e40dc7c1edb412435e16c92473148b595a1",
     "symbol": "DBGRead"
   },
-  "fn_8008FB90": {
+  "DBGReadMailbox": {
     "bindings": {
       "DBGEXIImm": "DBGEXIImm",
       "DBGRead": "DBGRead",
