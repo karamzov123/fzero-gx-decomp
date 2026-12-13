@@ -2,6 +2,7 @@
  * Retail has no fused multiply-add anywhere in this file. */
 #include "rel/profile/profile_modes.h"
 #include "types.h"
+#include "version.h"
 #include "rel/profile/profile_state.h"
 #include "rel/profile/profile_modes.h"
 #include "rel/profile/data/lbl_16_bss_B0B8.h"
@@ -62,8 +63,18 @@ extern void fn_1_8D0A4(void *);
 extern void fn_1_545B8(void);
 extern void fn_1_7BAF8(u8 *buf);
 
+/* wording of a string literal in the USA and the Japanese release */
+#if VERSION == VERSION_JPN
+#define TEXT(usa, jpn) jpn
+#else
+#define TEXT(usa, jpn) usa
+#endif
+/* the sex and age line of a biography; the Japanese release has no such line */
+#define BIO_HEAD(text) TEXT(text, "")
+
 static char bio00[6][2048] = {
-"Sex:Male Age:37\nFour years ago, Mighty Gazelle was the pilot who took the worst damage in the h"
+BIO_HEAD("Sex:Male Age:37\n")
+    "Four years ago, Mighty Gazelle was the pilot who took the worst damage in the h"
     "uge accident that led to the temporary suspension of the F-ZERO Grand Prix races. He just barely"
     " escaped death and was resurrected as a cyborg primarily made up of mechanical body parts. Livin"
     "g only for F-ZERO, he ignores the complaints of those who oppose his race participation-no prote"
@@ -93,7 +104,8 @@ static char bio00[6][2048] = {
     "\214\201[\203h\203A\203b\203v\202\265\202\304\202\242\202\351\201B"
 };
 static char bio01[6][2048] = {
-"Sex:Female Age:25\nJody Summer is a combat-machine pilot affiliated with the Galactic Space Fede"
+BIO_HEAD("Sex:Female Age:25\n")
+    "Jody Summer is a combat-machine pilot affiliated with the Galactic Space Fede"
     "ration. Her ability is highly regarded, and she is recognized as a hero by both her peers and su"
     "periors. For these reasons she was chosen as the spokesperson for the Federation. She wasn't abl"
     "e to win the last Grand Prix championship but was praised for her bravery and subsequently chose"
@@ -118,7 +130,8 @@ static char bio01[6][2048] = {
     "\311\202\315\210\352\226\332\222u\202\255\203\211\203C\203o\203\213\202\340\221\275\202\242\201B"
 };
 static char bio02[6][2048] = {
-"Sex:Male Age:42\nHis real name is Robert Stewart. A long time ago, he was a charismatic surgeon "
+BIO_HEAD("Sex:Male Age:42\n")
+    "His real name is Robert Stewart. A long time ago, he was a charismatic surgeon "
     "with legendary surgical skills. However, the death of his father, professor Kevin Stewart, provi"
     "ded him with the opportunity to become a pilot. A regular racer with already over ten years of e"
     "xperience, he is still considered a top-class pilot. As a racer, he\201fs known for his refined "
@@ -148,13 +161,14 @@ static char bio02[6][2048] = {
     "\352\202\304\202\242\202\351\201B"
 };
 static char bio03[6][2048] = {
-"Sex:Male Age:19\nThis \201gwild child\201h was born and raised amid the natural beauty of Giant,"
+BIO_HEAD("Sex:Male Age:19\n")
+    "This \201gwild child\201h was born and raised amid the natural beauty of Giant,"
     " a planet with expansive tracts of green land. He has preternatural animal instincts and a resil"
     "ient, well-toned physique, both of which factored into his recruitment by the F-ZERO Pilot Selec"
     "tion Committee. He left his home and underwent a great deal of training in order to make his F-Z"
     "ERO Grand Prix debut last year. He didn't win, unfortunately, and knowing he still had much to l"
-    "earn, he set out on a spiritual journey. As a result, his physical strength has increased twofol"
-    "d. However, he is also a bit overconfident now and is considered somewhat of a big mouth. ",
+    "earn, he set out on " TEXT("a ", "") "spiritual journey. As a result, his physical strength has increased twofol"
+    "d. However, he is also a bit overconfident now and is considered somewhat of " TEXT("a ", "") "big mouth. ",
 "",
 "",
 "",
@@ -178,10 +192,11 @@ static char bio03[6][2048] = {
     "\202\324\202\350\202\340\203p\203\217\201[\203A\203b\203v\202\265\202\275\201B"
 };
 static char bio04[6][2048] = {
-"Sex:Male Age:45\nIn outward appearance, Goroh is a bounty hunter just like Falcon, but in actual"
+BIO_HEAD("Sex:Male Age:45\n")
+    "In outward appearance, Goroh is a bounty hunter just like Falcon, but in actual"
     "ity, he is the boss of an intergalactic group of bandits with a terrible reputation. This group "
     "of cutthroats is said to use the Red Canyon for a hideout. Exactly what Goroh has plundered and "
-    "extorted over the years is unknown. As a bounty hunter, he travels from planet to planet evaluat"
+    "extorted over the years is unknown." TEXT(" ", "") "As a bounty hunter, he travels from planet to planet evaluat"
     "ing the value of possible spoils. He actually dreams of performing notorious deeds as a bounty h"
     "unter, but Falcon always seems to beat him to the punch in the newest and most profitable projec"
     "ts-Goroh is very bitter about this. He enters every Grand Prix without fail and is known as a ri"
@@ -211,7 +226,8 @@ static char bio04[6][2048] = {
     "A\202\305\202\240\202\351\201B"
 };
 static char bio05[6][2048] = {
-"Sex:Male Age:124\nPico was a member of a special unit of the Poripoto army and carried out a num"
+BIO_HEAD("Sex:Male Age:124\n")
+    "Pico was a member of a special unit of the Poripoto army and carried out a num"
     "ber of dangerous missions. He is very aggressive, yet cool-headed enough to do what needs to be "
     "done to the bitter end. Individuals who mess with him often don't live to do anything else. Afte"
     "r retirement, Pico opened a small shop near the military base, but he still operates as a notori"
@@ -246,7 +262,8 @@ static char bio05[6][2048] = {
     "\337\201A\203\214\201[\203X\202\311\216Q\220\355\202\265\221\261\202\257\202\351\201B"
 };
 static char bio06[6][2048] = {
-"Sex:Male Age:37\nCaptain Falcon was the winner of the previous F-ZERO Grand Prix, an achievement"
+BIO_HEAD("Sex:Male Age:37\n")
+    "Captain Falcon was the winner of the previous F-ZERO Grand Prix, an achievement"
     " that boosted his already high popularity even higher. Beyond racing, he is quite well-known as "
     "an extremely capable bounty hunter-just how many criminals he's brought in is unknown, but the n"
     "umber is said to be astronomic. Aside from the fact that he hails from Port Town, his past is a "
@@ -269,7 +286,8 @@ static char bio06[6][2048] = {
     "\202\361\202\310\215\242\223\357\202\360\202\340\217\346\202\350\211z\202\246\202\351\201B"
 };
 static char bio07[6][2048] = {
-"Sex:Male Age:88\nOctoman is a representative of Takora, a planet currently at odds with the Milk"
+BIO_HEAD("Sex:Male Age:88\n")
+    "Octoman is a representative of Takora, a planet currently at odds with the Milk"
     "y Way Space Federation. The confrontation between the Federation and Takora grows more long and "
     "drawn out by the day. The Takoraians are surrounded by enemies and are in a very unstable econom"
     "ic state. Due to this, Octoman wants to win the Grand Prix so that he can pay the education cost"
@@ -298,7 +316,8 @@ static char bio07[6][2048] = {
     "\202\351\202\314\202\276\201B"
 };
 static char bio08[6][2048] = {
-"Sex:Male Age:Unknown\nMr. EAD is an android created by the mysterious development group EAD. His"
+BIO_HEAD("Sex:Male Age:Unknown\n")
+    "Mr. EAD is an android created by the mysterious development group EAD. His"
     " objective in this Grand Prix is to complete the final testing phase for his IQ and AI programmi"
     "ng. After his run on the last F-ZERO Grand Prix, he endured many trials-combat training, spy act"
     "ivities, college exams, and many others. If all of his capabilities function as calculated, ther"
@@ -325,7 +344,8 @@ static char bio08[6][2048] = {
     "\202\261\202\306\202\360\210\323\226\241\202\267\202\351\202\314\202\276\201B"
 };
 static char bio09[6][2048] = {
-"Sex:Male Age:32\nMcCloud is the leader of the flight squad Galaxy Dog. He had his combat plane c"
+BIO_HEAD("Sex:Male Age:32\n")
+    "McCloud is the leader of the flight squad Galaxy Dog" TEXT("", "s") ". He had his combat plane c"
     "onverted into an F-ZERO machine in order to compete in the Grand Prix. During peacetime there is"
     " very little work available, so McCloud has entered his second race in an attempt to take home t"
     "he big prize money. He is motivated to become the new champion by thoughts of his wife and young"
@@ -348,7 +368,8 @@ static char bio09[6][2048] = {
     "\203\212\227D\217\237\202\360\221_\202\301\202\304\202\242\202\351\201B"
 };
 static char bio10[6][2048] = {
-"Sex:Male Age:7\nOne of Billy's ancestors was a trained rocket pilot and the first monkey in spac"
+BIO_HEAD("Sex:Male Age:7\n")
+    "One of Billy's ancestors was a trained rocket pilot and the first monkey in spac"
     "e. Whether by genetic predisposition or not, Billy's ability as a pilot is truly exceptional, an"
     "d he's the first monkey to enter the F-ZERO Grand Prix. He was raised in a special lab where he "
     "was educated in human literacy and communication skills. The lab concurrently developed an F-ZER"
@@ -380,7 +401,8 @@ static char bio10[6][2048] = {
     "\214\201[\203X\202\311\216Q\220\355\202\265\202\304\202\242\202\351\201B"
 };
 static char bio11[6][2048] = {
-"Sex:Female Age:30\nKate is the megastar singer who was chosen to sing at the opening ceremonies "
+BIO_HEAD("Sex:Female Age:30\n")
+    "Kate is the megastar singer who was chosen to sing at the opening ceremonies "
     "of the past several F-ZERO Grand Prix races. Her fans are wild about her powerful dance moves an"
     "d soulful vocals. Completely allured by the extreme speed of the race, Kate chose to pursue F-ZE"
     "RO racing rather than continue furthering her musical career. Taking full advantage of her sense"
@@ -404,7 +426,8 @@ static char bio11[6][2048] = {
     "\201[\203X\202\311\222\247\202\336\201B"
 };
 static char bio12[6][2048] = {
-"Sex:Male Age:Unknown\nZoda is in a long dispute with the hero of justice, Super Arrow. He has al"
+BIO_HEAD("Sex:Male Age:Unknown\n")
+    "Zoda is in a long dispute with the hero of justice, Super Arrow. He has al"
     "so been marked by Captain Falcon, and once was almost captured for his bounty. Zoda's crazed ten"
     "dencies come from a special device that pumps adrenaline and dopamine into his body. He enters t"
     "he Grand Prix races to raise funding for his sinister plots, and during this latest race, he pla"
@@ -432,7 +455,8 @@ static char bio12[6][2048] = {
     "\225\216E\202\265\202\346\202\244\202\306\215l\202\246\202\304\202\242\202\351\201B"
 };
 static char bio13[6][2048] = {
-"Sex:Male Age:19\nJack is a former pop-group member who set the entertainment industry on fire by"
+BIO_HEAD("Sex:Male Age:19\n")
+    "Jack is a former pop-group member who set the entertainment industry on fire by"
     " pursuing his dream to become an F-ZERO pilot, and he now wins the hearts of many female fans on"
     " the F-ZERO scene. Any merchandise bearing Jack's face is an instant sellout. While most people "
     "speak only of his good looks and popularity, his racing skills are also worthy of comment. ",
@@ -458,7 +482,8 @@ static char bio13[6][2048] = {
     "\311\213\223\202\260\202\347\202\352\202\351\202\306\202\253\202\340\202\240\202\351\201B"
 };
 static char bio14[6][2048] = {
-"Sex:Male Age:9\nUtilizing advanced biotechnologies, Bio Rex was created from a fossilized dinosa"
+BIO_HEAD("Sex:Male Age:9\n")
+    "Utilizing advanced bio" TEXT("", "-") "technologies, Bio Rex was created from a fossilized dinosa"
     "ur egg. Genetic design allowed for the development of higher brain functions equivalent to that "
     "of a human, but as a carnivorous predator, he is still as aggressive as Pico. He first entered t"
     "he Grand Prix to prove his superiority over humans, but this time around he has entered to satis"
@@ -492,7 +517,8 @@ static char bio14[6][2048] = {
     "\202\244\202\276\201B"
 };
 static char bio15[6][2048] = {
-"Sex:Male Age:241\nThe Skull was once the greatest driver in the F-MAX Grand Prix, a competition "
+BIO_HEAD("Sex:Male Age:241\n")
+    "The Skull was once the greatest driver in the F-MAX Grand Prix, a competition "
     "that predates the coming of F-ZERO by some 200 years. Thanks to the inexplicable powers of scien"
     "ce and black magic, he has returned to this world to compete once again. With his remarkable tec"
     "hnique and decision-making powers, he now has a chance to extend his legacy into a new generatio"
@@ -517,7 +543,8 @@ static char bio15[6][2048] = {
     "\335\202\273\202\244\202\310\220\250\202\242\202\305\202\240\202\351\201B"
 };
 static char bio16[6][2048] = {
-"Sex:Male Age:36\nAntonio was the right-hand man of Samurai Goroh, but Goroh betrayed and abandon"
+BIO_HEAD("Sex:Male Age:36\n")
+    "Antonio was the right-hand man of Samurai Goroh, but Goroh betrayed and abandon"
     "ed him into the hands of the Galactic Space Allies. After his release, he became a solo bandit, "
     "and now his only purpose in life is to have his revenge on Goroh, ideally in front of millions o"
     "f fans on the F-ZERO circuit. ",
@@ -540,8 +567,9 @@ static char bio16[6][2048] = {
     "\215l\202\246\202\304\202\242\202\351\201B"
 };
 static char bio17[6][2048] = {
-"Sex:Male Age:30\nBeastman became a beast hunter after a nasty encounter with a gigantic crocodil"
-    "e on the planet White. After surviving the ordeal, he decided that he wanted to protect people f"
+BIO_HEAD("Sex:Male Age:30\n")
+    "Beastman became a beast hunter after a nasty encounter with a gigantic crocodil"
+    "e on the planet White" TEXT(". A", "-a") "fter surviving the ordeal, he decided that he wanted to protect people f"
     "rom such dangerous creatures. He is actually quite shy and in order to keep his bashful nature f"
     "rom being discovered, he adorned himself in the imposing outfit of a dinosaur. Before long, due "
     "to his heroic deeds and growing popularity, he became known as the Beastman. Having dealt with a"
@@ -575,9 +603,10 @@ static char bio17[6][2048] = {
     "\202\244\202\306\216Q\220\355\202\360\214\210\210\323\202\265\202\275\201B"
 };
 static char bio18[6][2048] = {
-"Sex:Male Age:16\nLeon is from the war-torn planet of Zou, where he lost both of his parents duri"
+BIO_HEAD("Sex:Male Age:16\n")
+    "Leon is from the war-torn planet of Zou, where he lost both of his parents duri"
     "ng the big war 12 years ago. As the planet suffered through the aftereffects of the war, it was "
-    "decided that one F-ZERO machine should be sent to the Grand Prix with Leon as its pilot; a symbo"
+    "decided that one F-ZERO machine should be sent to the Grand Prix with Leon as its pilot" TEXT("; ", "-") "a symbo"
     "l of hope for the ailing planet. Leon has a great track record in the F-ZERO races as a result o"
     "f his well-balanced abilities, and he desperately wishes to become champion in order to save the"
     " children of Zou from poverty. ",
@@ -608,7 +637,8 @@ static char bio18[6][2048] = {
     "\202\346\202\244\202\306\216v\202\301\202\304\202\242\202\351\201B"
 };
 static char bio19[6][2048] = {
-"Sex:Male Age:35\nSuper Arrow is a superhero who defends peace on Earth. He entered the last F-ZE"
+BIO_HEAD("Sex:Male Age:35\n")
+    "Super Arrow is a superhero who defends peace on Earth. He entered the last F-ZE"
     "RO race to chase his old enemy, Zoda. At the time, Super Arrow had never even driven before, so "
     "he had to hurriedly register for an F-ZERO license just so that he could enter the race. Even so"
     ", he managed to race competitively by utilizing his superpowers. Zoda has entered the race again"
@@ -637,7 +667,8 @@ static char bio19[6][2048] = {
     "\310\202\242\213\260\215\310\211\306\202\305\202\240\202\351\201B"
 };
 static char bio20[6][2048] = {
-"Sex:Female Age:27\nMrs. Arrow strives to defend her husband, Super Arrow, in and out of the home"
+BIO_HEAD("Sex:Female Age:27\n")
+    "Mrs. Arrow strives to defend her husband, Super Arrow, in and out of the home"
     ". She entered the last F-ZERO race to assist her husband, who had no previous experience as a pi"
     "lot. An F-ZERO circuit model before marriage, she was the first former circuit model to compete "
     "as a pilot. ",
@@ -659,7 +690,8 @@ static char bio20[6][2048] = {
     "\235\202\301\202\304\202\242\202\351\202\314\202\276\202\301\202\275\201B"
 };
 static char bio21[6][2048] = {
-"Sex:Male & Male\nAge:102\nOn the planet Huckmine, the Furikake people have an odd custom-they pa"
+BIO_HEAD("Sex:Male & Male\nAge:102\n")
+    "On the planet Huckmine, the Furikake people have an odd custom-they pa"
     "ir up with a partner as soon as they're born and do everything together. The intelligent Gomar i"
     "s very short and envies the stature of Shioh, while Shioh is a tall creature who admires Gomar g"
     "reatly and depends entirely on his decision-making. This peculiar pair work together, deftly man"
@@ -696,11 +728,12 @@ static char bio21[6][2048] = {
     "\242\202\244\202\347\202\265\202\242\201B"
 };
 static char bio22[6][2048] = {
-"Sex:Male Age:98\nPeople call Neelsen \"Ironman Silver.\" Despite holding the record for the most"
+BIO_HEAD("Sex:Male Age:98\n")
+    "People call " TEXT("Neelsen", "Neelson") " " TEXT("\"", "&quot;") "Ironman Silver." TEXT("\"", "&quot;") " Despite holding the record for the most"
     " F-ZERO races entered by a single pilot, he has yet to win a Grand Prix. He turns 99 next year a"
     "nd is debating retirement, but he also considers it a good possibility that he'll continue his r"
     "ace career even after he turns 100. Silver still loves the old-school machines, and he's become "
-    "quite crotchety in his old age. He often criticizes the newfangled machines that other pilots ar"
+    "quite crotchety in his old age" TEXT(". H", "-h") "e often criticizes the newfangled machines that other pilots ar"
     "e racing. ",
 "",
 "",
@@ -722,8 +755,9 @@ static char bio22[6][2048] = {
     "\203`\202\360\202\302\202\257\202\351\202\261\202\306\202\252\221\275\202\242\201B"
 };
 static char bio23[6][2048] = {
-"Sex:Male Age:39\nMichael is the head of the racing clan known as Bloody Chain, whose membership "
-    "up until a few years ago exceeded ten thousand racers. He enters the F-ZERO to showcase his skil"
+BIO_HEAD("Sex:Male Age:39\n")
+    "Michael is the head of the racing clan known as Bloody Chain, whose membership "
+    "up until a few years ago exceeded ten" TEXT(" ", "-") "thousand " TEXT("racers", "members") ". He enters the F-ZERO to showcase his skil"
     "ls and to represent the entire crew, but his efforts are falling short and members have begun to"
     " leave the organization. The Bloody Chain member numbers have now fallen well below ten thousand"
     ", and it's rumored that the crew could be totally dissolved in the next several years. ",
@@ -748,7 +782,8 @@ static char bio23[6][2048] = {
     "\202\351\201B"
 };
 static char bio24[6][2048] = {
-"Sex:Male Age:37\nAlthough listed in the race literature as 37 years old, Blood Falcon is actuall"
+BIO_HEAD("Sex:Male Age:37\n")
+    "Although listed in the race literature as 37 years old, Blood Falcon is actuall"
     "y a clone created from Captain Falcon's DNA, which was stolen while he was hospitalized after th"
     "e huge accident four years ago. With that in mind, Blood Falcon is technically only four years o"
     "ld. He is capable of everything Captain Falcon can do, but he has been strictly taught to obey a"
@@ -773,7 +808,8 @@ static char bio24[6][2048] = {
     "\222S\202\265\202\304\202\242\202\351\201B"
 };
 static char bio25[6][2048] = {
-"Sex:Male Age:31\nJohn, the mechanic of the Galactic Space Federation, is in the same unit as Jod"
+BIO_HEAD("Sex:Male Age:31\n")
+    "John, the mechanic of the Galactic Space Federation, is in the same unit as Jod"
     "y Summers. Secretly harboring feelings for her, he entered the race to protect her from danger. "
     "If, by a stroke of luck, he wins the Grand Prix, he's even considering proposing. ",
 "",
@@ -795,7 +831,8 @@ static char bio25[6][2048] = {
     "\306\215l\202\246\202\304\202\242\202\351\201B"
 };
 static char bio26[6][2048] = {
-"Sex:Male Age:137\nDraq works with Roger Buster, managing a portion of their cargo-shipping busin"
+BIO_HEAD("Sex:Male Age:137\n")
+    "Draq works with Roger Buster, managing a portion of their cargo-shipping busin"
     "ess. He is an absolutely gigantic fan of F-ZERO and has dreamed of entering the circuit himself "
     "since he was small. Roughly one year ago, Draq and Roger came across two F-ZERO machines tagged "
     "with an unknown recipient and no return address. Draq quickly convinced Roger to let them enter "
@@ -831,8 +868,9 @@ static char bio26[6][2048] = {
     "\304\202\242\202\351\201B"
 };
 static char bio27[6][2048] = {
-"Sex:Male Age:41\nRoger is a galactic deliveryman famous for his policy of \"No consignment too d"
-    "angerous!\" He's set to enter the race again with Draq in machines of unknown ownership. While D"
+BIO_HEAD("Sex:Male Age:41\n")
+    "Roger is a galactic deliveryman famous for his policy of " TEXT("\"", "&quot;") "No consignment too d"
+    "angerous!" TEXT("\"", "&quot;") " He's set to enter the race again with Draq in machines of unknown ownership. While D"
     "raq is a huge F-ZERO fan, Roger himself isn't too interested in it. For Roger, finding the prope"
     "r owner of the machines so that he can complete his deliveries is the overall goal of the compet"
     "ition. ",
@@ -858,8 +896,9 @@ static char bio27[6][2048] = {
     "\202\305\202\240\202\351\201B"
 };
 static char bio28[6][2048] = {
-"Sex:Male Age:55\nDr. Clash is an F-ZERO engineer unable to give up his dream of becoming an F-ZE"
-    "RO pilot. He created a special gadget to compensate for his limited athletic abilities and, afte"
+BIO_HEAD("Sex:Male Age:55\n")
+    "Dr. Clash is an F-ZERO engineer unable to give up his dream of becoming an F-ZE"
+    "RO pilot. He created a special gadget to compensate for his limited athletic abilities" TEXT("", ",") " and, afte"
     "r spending years of research to customize his F-ZERO machine, finally got to race. ",
 "",
 "",
@@ -878,7 +917,8 @@ static char bio28[6][2048] = {
     "\227D\217\237\202\360\221_\202\244\201B"
 };
 static char bio29[6][2048] = {
-"Sex:Male Age:Unknown\nBlack Shadow is a cold-blooded king of evil feared by all. However, Captai"
+BIO_HEAD("Sex:Male Age:Unknown\n")
+    "Black Shadow is a cold-blooded king of evil feared by all. However, Captai"
     "n Falcon has seen much success capturing his foot soldiers, and Black Shadow wants nothing more "
     "than to see the end of this meddling bounty hunter, preferably in front of millions of fans. ",
 "",
@@ -909,15 +949,16 @@ static char bio29[6][2048] = {
     "\201B"
 };
 static char bio30[6][2048] = {
-"Sex:Male Age:Unknown\nThis mysterious pilot makes even Black Shadow, the evil emperor, shudder w"
-    "ith fear. Since the huge accident four years ago, several F-ZERO pilots have turned up missing: "
+BIO_HEAD("Sex:Male Age:Unknown\n")
+    "This mysterious pilot makes even Black Shadow, the evil emperor, shudder w"
+    "ith fear. Since the huge accident four years ago, several F-ZERO pilots have turned up missing" TEXT(": ", "-")
     "in all of the missing-persons investigations conducted by the Space Police, Deathborn was the pr"
     "imary suspect. Deathborn has died three times, but each time was brought back to life by exchang"
     "ing his real body parts for mechanical ones. Through these procedures, he has become essentially"
     " immortal. A device installed within his body allows him to travel freely through space, making "
-    "it possible for him to mysteriously appear anywhere at any time. He banishes those he dislikes t"
+    "it possible for him to mysteriously appear anywhere at any" TEXT(" ", "") "time. He banishes those he dislikes t"
     "o the outer limits of space where they become drifting vagabonds for all eternity. Deathborn is "
-    "plotting to take over the universe. His plan is to obtain the ultimate power that would allow hi"
+    "plotting to take over the universe" TEXT(". H", "-h") "is plan is to obtain the ultimate power that would allow hi"
     "m to determine life and death on every star as he sees fit. ",
 "",
 "",
@@ -947,12 +988,13 @@ static char bio30[6][2048] = {
     "\242\202\351\201B"
 };
 static char bio31[6][2048] = {
-"Sex:Male Age:65\nDon Genie is the famous mogul head of the universal traders. He has been arrest"
+BIO_HEAD("Sex:Male Age:65\n")
+    "Don Genie is the famous mogul head of the universal traders. He has been arrest"
     "ed countless times for secretly trading in energy resources and weapons. Each time he's arrested"
     ", he's forced to pay a small fortune in bail to get himself free. At this time, it's unknown whe"
     "ther Don is participating in the F-ZERO races because he wants to publicize his trading company "
-    "or whether it's just for fun. One thing is for sure, though: it must be related to some sinister"
-    " gambling ploy he's put together. It's also rumored that Don Genie has some connection with Blac"
+    "or whether it's just for fun. One thing is for sure, though" TEXT(": ", "-") "it must be related to some sinister"
+    " gambling ploy he's put together. It's also rumored that Don Genie has some connection with " TEXT("", "the ") "Blac"
     "k Shadow, the emperor of evil. ",
 "",
 "",
@@ -975,7 +1017,8 @@ static char bio31[6][2048] = {
     "\355\202\352\202\351\202\261\202\306\202\315\212\324\210\341\202\242\202\310\202\242\201B"
 };
 static char bio32[6][2048] = {
-"Sex:Male Age:8\nDigi-boy's real name is Terry Getter, and he's a young genius currently attendin"
+BIO_HEAD("Sex:Male Age:8\n")
+    "Digi-boy's real name is Terry Getter, and he's a young genius currently attendin"
     "g Einstein Academy. While he's still just a kid, he's been dubbed Digi-boy because there's no di"
     "gital device he can't deftly use-he's even invented many of his own. He's also analyzed every pa"
     "st F-ZERO race and has subsequently devised a perfect equation to work with his self-built machi"
@@ -1004,7 +1047,8 @@ static char bio32[6][2048] = {
     "\214\276\227t\202\315\202\310\202\242\201B"
 };
 static char bio33[6][2048] = {
-"Sex:Male/Female/Male Age:64\nThese triplets come from the planet Shinar. The average lifespan of"
+BIO_HEAD("Sex:Male/Female/Male Age:64\n")
+    "These triplets come from the planet Shinar. The average lifespan of"
     " the beings on Shinar is 200 years, extremely long compared to that of earthlings. However, even"
     " after reaching adulthood, they remain quite small. Using telepathy, they don't need to speak to"
     " communicate. Dai, San, and Gen have incredible teamwork skills and an amazing ability to operat"
@@ -1032,7 +1076,8 @@ static char bio33[6][2048] = {
     "\242\202\351\201B"
 };
 static char bio34[6][2048] = {
-"Sex:Male Age:Unknown\nSpade is a circus performer and an accomplished magician. He has decided t"
+BIO_HEAD("Sex:Male Age:Unknown\n")
+    "Spade is a circus performer and an accomplished magician. He has decided t"
     "o take up racing in order to win enough money to rescue the circus from its financial difficulti"
     "es. His racing techniques are risky and sometimes amazing, but he's quite fickle and will someti"
     "mes drop out of a race suddenly or not run it seriously. As a result, his overall record isn't t"
@@ -1056,7 +1101,8 @@ static char bio34[6][2048] = {
     "\275\202\277\202\340\212\334\202\337\202\304\222N\202\340\222m\202\347\202\310\202\242\201B"
 };
 static char bio35[6][2048] = {
-"Sex:Male Age:10\nDaigoroh is the only son of Samurai Goroh. He's so bad that even his father can"
+BIO_HEAD("Sex:Male Age:10\n")
+    "Daigoroh is the only son of Samurai Goroh. He's so bad that even his father can"
     "'t keep him under control. Daigoroh is a master swordsman and loves to run riot with his sword w"
     "hipping through the air. He has immense respect for his father and will boast about him regardin"
     "g any subject. He hopes to earn the praise of his father by defeating Captain Falcon, his father"
@@ -1082,7 +1128,8 @@ static char bio35[6][2048] = {
     "\202\310\221\266\215\335\202\305\202\240\202\351\201B"
 };
 static char bio36[6][2048] = {
-"Sex:Female Age:16\nPrincia Ramode is the princess of the Desert Kingdom on the Planet Magica, a "
+BIO_HEAD("Sex:Female Age:16\n")
+    "Princia Ramode is the princess of the Desert Kingdom on the Planet Magica, a "
     "society with highly advanced scientific knowledge. Her characteristic curiosity often leads her "
     "into mischief and often gets her into dangerous predicaments. In order to increase her wisdom an"
     "d life experience before becoming queen, she secretly ran off with her servants on an adventure "
@@ -1115,7 +1162,8 @@ static char bio36[6][2048] = {
     "\223\202\360\227p\210\323\202\265\202\275\202\314\202\276\202\301\202\275\201B"
 };
 static char bio37[6][2048] = {
-"Sex:Female Age:14\nLily is affiliated with the reserves of the Galactic Space Forces and has rec"
+BIO_HEAD("Sex:Female Age:14\n")
+    "Lily is affiliated with the reserves of the Galactic Space Forces and has rec"
     "eived extensive warfare training since shortly after she was born. She has always received excel"
     "lent marks in her training classes and has even participated in recent skirmishes as emergency s"
     "upport. While she sometimes displays the air of a naive little girl, she strictly obeys every co"
@@ -1143,12 +1191,13 @@ static char bio37[6][2048] = {
     "\314\210\352\212\302\202\306\202\265\202\304\215s\202\355\202\352\202\304\202\242\202\351\201B"
 };
 static char bio38[6][2048] = {
-"Sex:Male Age:35\nPJ works as a cabbie for Galaxy Cab, a company whose taxis travel from planet t"
+BIO_HEAD("Sex:Male Age:35\n")
+    "PJ works as a cabbie for Galaxy Cab, a company whose taxis travel from planet t"
     "o planet all over the universe. As the biggest earner at Galaxy Cab, he demanded an increase in "
     "wages, which resulted in a fight with the owner of the company and wound up earning him a tempor"
     "ary suspension. PJ then saw an article about the F-ZERO races, and it changed his life. He took "
     "all of his savings and transformed his taxi into an F-ZERO machine. Can he really take the drivi"
-    "ng skills that he forged as a taxi driver and use them to win the Grand Prix\077 ",
+    "ng skills that he forged as " TEXT("a ", "") "taxi driver and use them to win the Grand Prix\077 ",
 "",
 "",
 "",
@@ -1172,7 +1221,8 @@ static char bio38[6][2048] = {
     "\227p\202\267\202\351\202\314\202\305\202\240\202\353\202\244\202\251!\077"
 };
 static char bio39[6][2048] = {
-"Sex:Unknown Age:Unknown\nQQQ is a junk robot that was found buried in a scrap pile in a galactic"
+BIO_HEAD("Sex:Unknown Age:Unknown\n")
+    "QQQ is a junk robot that was found buried in a scrap pile in a galactic"
     " waste-management facility. It's still unclear why it was discarded there, but it was coincident"
     "ally picked from the heap and repaired by a very able space-police detective named Phoenix and q"
     "uickly became his partner. For a robot, QQQ\201fs construction is quite obsolete, but its artifi"
@@ -1180,7 +1230,7 @@ static char bio39[6][2048] = {
     " that some very important data lies somewhere in its AI programming. Since the robot was damaged"
     " when it was thrown away, its memory cannot currently access it. The truth of the mystery data i"
     "s this: QQQ was brought from the future by Phoenix and has the necessary navigation hardware nee"
-    "ded to traverse time. However, if its AI is not repaired (thereby restoring its memory), it will"
+    "ded to traverse time. However, if its AI is not repaired " TEXT("(", "\201i") "thereby restoring its memory" TEXT(")", "\201j") ", it will"
     " never be able to return to the future. ",
 "",
 "",
@@ -1213,7 +1263,8 @@ static char bio39[6][2048] = {
     "\252\202\305\202\253\202\310\202\242\202\314\202\276\201B\201j"
 };
 static char bio40[6][2048] = {
-"Sex:Male Age:26\nPhoenix is a time traveler who has come back in time from the future. His role "
+BIO_HEAD("Sex:Male Age:26\n")
+    "Phoenix is" TEXT(" a", "") " time traveler who has come back in time from the future. His role "
     "is that of a space detective dispatched to protect the natural progression of time and history. "
     "He came to this era after receiving information that an event would occur in this next F-ZERO Gr"
     "and Prix that would change the history of the entire universe. He's now busy running around in h"
@@ -1302,7 +1353,7 @@ static char machine03[2][6][64] = {
 "RF-2E-SD\201~2"
 },
 {
-"F-ZERO Pilot Training School - Machine Design Committee",
+"F-ZERO Pilot Training School " TEXT("-", "&#8211;") " Machine Design Committee",
 "",
 "",
 "",
@@ -1465,7 +1516,7 @@ static char machine12[2][6][64] = {
 "ZZ-2236\201~1"
 },
 {
-"The Secret Society Deathriddle",
+"The Secret Society " TEXT("Deathriddle", "Nazodeath"),
 "",
 "",
 "",
@@ -2126,14 +2177,14 @@ void _prolog(void) {
     lbl_16_bss_A8[40] = machine40[0][0];
     fn_1_4BB0();
     fn_8006CE1C(0.0f);
-    lbl_16_bss_14C = fn_1_45D0(lbl_801A6410, 0x9BC, "profile.c", 162);
-    lbl_16_bss_150 = fn_1_45D0(lbl_801A6410, 0x9BC, "profile.c", 163);
+    lbl_16_bss_14C = fn_1_45D0(lbl_801A6410, 0x9BC, "profile.c", VERSION_SELECT(162, 162, 159));
+    lbl_16_bss_150 = fn_1_45D0(lbl_801A6410, 0x9BC, "profile.c", VERSION_SELECT(163, 163, 160));
     fn_1_3CF0(lbl_16_bss_14C, 0x20);
     fn_1_3CF0(lbl_16_bss_150, 0x20);
     fn_1_435C(lbl_16_bss_14C);
     fn_1_435C(lbl_16_bss_150);
     fn_1_3F8C("DrawOrdSys", fn_1_545B8, 0, 14);
-    lbl_16_bss_0 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(0x20, 0x20, 0x40), "profile.c", 171);
+    lbl_16_bss_0 = fn_1_45D0(lbl_801A6410, fn_1_7BA08(0x20, 0x20, 0x40), "profile.c", VERSION_SELECT(171, 171, 168));
     fn_1_7BA48(lbl_16_bss_0);
     fn_1_435C(lbl_16_bss_150);
     fn_1_3F8C("LightMain", fn_1_7BAF8, lbl_16_bss_0, 2);
@@ -2308,7 +2359,7 @@ void _epilog(void) {
     fn_1_435C(lbl_16_bss_150);
     fn_1_41A8();
     fn_1_46B4(lbl_801A6410, lbl_16_bss_0,
-              "profile.c", 0xda);
+              "profile.c", VERSION_SELECT(218, 221, 215));
     fn_1_469BC();
     while (fn_1_467F4() != 0) {
         fn_1_451E4();
@@ -2718,7 +2769,11 @@ extern void fn_1_495B0(u32);
 extern void fn_1_4965C(u8);
 extern void fn_1_4955C(f32, f32);
 extern void fn_1_49590(f32);
+#if VERSION == VERSION_JPN
+extern void fn_1_4D784(s32, s32, s32, char *, ...);
+#else
 extern void fn_1_4D784(s32, s32, s32, s32, char *, ...);
+#endif
 extern char *strcpy(char *, const char *);
 extern s32 fn_1_4B16C(s32);
 extern s32 fn_1_12CB04(s16);
@@ -2893,6 +2948,14 @@ void fn_16_1038(void) {
     fn_1_495B0(0x80000000);
     fn_1_4965C(2);
     fn_1_4955C(0.625f, 0.625f);
+#if VERSION == VERSION_JPN
+    /* language 5 is Japanese; this release has no word wrap argument */
+    if (lbl_1_bss_8B614.unk_A == 5) {
+        fn_1_4D784(0, 1, 0xE4, buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
+    } else {
+        fn_1_4D784(1, 0, 0xE4, buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
+    }
+#else
     switch (lbl_1_bss_8B614.unk_A) {
     case 0:
         fn_1_49590(0.5f);
@@ -2905,6 +2968,7 @@ void fn_16_1038(void) {
     } else {
         fn_1_4D784(1, 0, 1, 0xE4, buf, lbl_16_bss_4[lbl_1_bss_8B614.unk_C] + (lbl_1_bss_8B614.unk_A << 11));
     }
+#endif
     strcpy(lbl_16_bss_B0B8.biographies[lbl_1_bss_8B614.unk_C][lbl_1_bss_8B614.unk_A], buf);
     lbl_1_bss_8B614.unk_E = 0;
     lbl_16_bss_860B8[0] = fn_1_4B16C((s32)lbl_16_bss_B0B8.biographies[lbl_1_bss_8B614.unk_C][lbl_1_bss_8B614.unk_A]);
