@@ -5410,7 +5410,7 @@
       ],
       "functions": [
         "TRKDestructEvent",
-        "fn_80088764",
+        "TRKConstructEvent",
         "TRKPostEvent",
         "TRKGetNextEvent",
         "TRKInitializeEventQueue"
@@ -5445,7 +5445,7 @@
         "80088B44"
       ],
       "functions": [
-        "fn_80088B00"
+        "TRKMessageSend"
       ],
       "how": {
         "donor-size": 1
@@ -5468,11 +5468,11 @@
         "TRKAppendBuffer1_ui64",
         "TRKReadBuffer",
         "TRKAppendBuffer",
-        "fn_80089144",
-        "fn_80089174",
-        "fn_800891B4",
+        "TRKSetBufferPosition",
+        "TRKResetBuffer",
+        "TRKReleaseBuffer",
         "TRKGetBuffer",
-        "fn_80089244",
+        "TRKGetFreeBuffer",
         "TRKInitializeMessageBuffers"
       ],
       "how": {
@@ -5488,11 +5488,11 @@
         "80089638"
       ],
       "functions": [
-        "fn_80089380",
+        "TRKTerminateSerialHandler",
         "TRKInitializeSerialHandler",
-        "fn_8008944C",
+        "TRKProcessInput",
         "TRKGetInput",
-        "fn_800894FC"
+        "TRKTestForPacket"
       ],
       "how": {
         "donor-name": 2,
@@ -5511,7 +5511,7 @@
       ],
       "functions": [
         "usr_put_initialize",
-        "fn_8008963C"
+        "usr_puts_serial"
       ],
       "how": {
         "donor-name": 1,
@@ -5542,14 +5542,14 @@
         "8008A5AC"
       ],
       "functions": [
-        "fn_8008983C",
-        "fn_800898E4",
-        "fn_8008998C",
-        "fn_80089BAC",
-        "fn_80089C5C",
-        "fn_80089EEC",
-        "fn_8008A1CC",
-        "fn_8008A3C0"
+        "TRKDoSetOption",
+        "TRKDoStop",
+        "TRKDoStep",
+        "TRKDoContinue",
+        "TRKDoWriteRegisters",
+        "TRKDoReadRegisters",
+        "TRKDoWriteMemory",
+        "TRKDoReadMemory"
       ],
       "how": {
         "sdkimport": 1,
@@ -5565,20 +5565,20 @@
         "8008AF40"
       ],
       "functions": [
-        "fn_8008A5AC",
-        "fn_8008A5B4",
-        "fn_8008A5BC",
-        "fn_8008A614",
-        "fn_8008A66C",
-        "fn_8008A6E4",
-        "fn_8008A748",
-        "fn_8008A754",
-        "fn_8008A764",
-        "fn_8008A80C",
-        "fn_8008A91C",
-        "fn_8008AA04",
-        "fn_8008AB20",
-        "fn_8008AD00"
+        "TRKDoSupportMask",
+        "TRKDoVersions",
+        "TRKDoOverride",
+        "TRKDoReset",
+        "TRKDoDisconnect",
+        "TRKDoConnect",
+        "SetTRKConnected",
+        "GetTRKConnected",
+        "OutputData",
+        "HandlePositionFileSupportRequest",
+        "HandleCloseFileSupportRequest",
+        "HandleOpenFileSupportRequest",
+        "TRKRequestSend",
+        "TRKSuppAccessFile"
       ],
       "how": {
         "sdk-order": 14
@@ -5592,9 +5592,9 @@
         "8008AF58"
       ],
       "functions": [
-        "fn_8008AF40",
-        "fn_8008AF48",
-        "fn_8008AF50"
+        "TRKReleaseMutex",
+        "TRKAcquireMutex",
+        "TRKInitializeMutex"
       ],
       "how": {
         "sdk-order": 3
@@ -5608,7 +5608,7 @@
         "8008AFF0"
       ],
       "functions": [
-        "fn_8008AF58"
+        "TRKDoNotifyStopped"
       ],
       "how": {
         "sdk-order": 1
@@ -5622,7 +5622,7 @@
         "8008B028"
       ],
       "functions": [
-        "fn_8008AFF0"
+        "TRK_flush_cache"
       ],
       "how": {
         "sdk-order": 1
@@ -5650,36 +5650,36 @@
         "8008CB40"
       ],
       "functions": [
-        "fn_8008B0E0",
-        "fn_8008B0E8",
-        "fn_8008B0F0",
+        "__TRK_get_MSR",
+        "__TRK_set_MSR",
+        "TRK_ppc_memcpy",
         "TRKInterruptHandler",
         "TRKExceptionHandler",
         "TRKSwapAndGo",
         "TRKInterruptHandlerEnableInterrupts",
         "TRKTargetSetInputPendingPtr",
-        "fn_8008B484",
+        "TRKTargetStop",
         "TRKTargetSetStopped",
         "TRKTargetStopped",
         "TRKTargetSupportRequest",
-        "fn_8008B6BC",
-        "fn_8008B6CC",
-        "fn_8008B784",
-        "fn_8008B830",
-        "fn_8008B8B4",
+        "TRKTargetGetPC",
+        "TRKTargetStepOutOfRange",
+        "TRKTargetSingleStep",
+        "TRKTargetAddExceptionInfo",
+        "TRKTargetAddStopInfo",
         "TRKTargetInterrupt",
         "TRKPostInterruptEvent",
-        "fn_8008BB7C",
-        "fn_8008BFB4",
-        "fn_8008C124",
+        "TRKTargetAccessExtended2",
+        "TRKTargetAccessExtended1",
+        "TRKTargetAccessFP",
         "TRKTargetAccessDefault",
-        "fn_8008C6E4",
-        "fn_8008C730",
-        "fn_8008C87C",
-        "fn_8008CB20",
-        "fn_8008CB28",
-        "fn_8008CB30",
-        "fn_8008CB38"
+        "TRKTargetReadInstruction",
+        "TRKTargetAccessMemory",
+        "TRKValidMemory32",
+        "TRKAccessFile",
+        "TRKOpenFile",
+        "TRKCloseFile",
+        "TRKPositionFile"
       ],
       "how": {
         "sdkimport": 1,
@@ -5712,7 +5712,7 @@
         "InitMetroTRK",
         "InitMetroTRK_BBA",
         "TRKInitializeTarget",
-        "fn_8008D028",
+        "__TRK_copy_vectors",
         "fn_8008D154",
         "EnableMetroTRKInterrupts"
       ],
@@ -5749,10 +5749,10 @@
         "TRK_board_display",
         "UnreserveEXI2Port",
         "ReserveEXI2Port",
-        "fn_8008D398",
-        "fn_8008D3D4",
-        "fn_8008D410",
-        "fn_8008D440",
+        "TRKWriteUARTN",
+        "TRKReadUARTN",
+        "TRKPollUART",
+        "EnableEXI2Interrupts",
         "TRKInitializeIntDrivenUART",
         "InitMetroTRKCommTable",
         "TRKEXICallBack"
@@ -5786,15 +5786,15 @@
         "8008DDD0"
       ],
       "functions": [
-        "fn_8008D7B0",
-        "fn_8008D7C0",
-        "fn_8008D7CC",
-        "fn_8008D8A8",
-        "fn_8008D92C",
-        "fn_8008DAA8",
-        "fn_8008DB5C",
-        "fn_8008DC10",
-        "fn_8008DCCC",
+        "GetUseSerialIO",
+        "SetUseSerialIO",
+        "__position_file",
+        "__close_file",
+        "__open_file",
+        "__write_file",
+        "__read_file",
+        "__TRK_write_console",
+        "__read_console",
         "udp_cc_post_stop",
         "udp_cc_pre_continue",
         "udp_cc_peek",
@@ -5841,10 +5841,10 @@
         "8008E37C"
       ],
       "functions": [
-        "fn_8008E114",
-        "fn_8008E21C",
-        "fn_8008E324",
-        "fn_8008E374"
+        "CircleBufferReadBytes",
+        "CircleBufferWriteBytes",
+        "CircleBufferInitialize",
+        "CBGetBytesAvailableForRead"
       ],
       "how": {
         "between": 4
@@ -5897,9 +5897,9 @@
         "8008E770"
       ],
       "functions": [
-        "fn_8008E718",
-        "fn_8008E73C",
-        "fn_8008E76C"
+        "MWExitCriticalSection",
+        "MWEnterCriticalSection",
+        "MWInitializeCriticalSection"
       ],
       "how": {
         "sdk-order": 3
@@ -5913,23 +5913,23 @@
         "8008F454"
       ],
       "functions": [
-        "fn_8008E770",
-        "fn_8008E9B4",
-        "fn_8008EB4C",
-        "fn_8008EB8C",
-        "fn_8008EBF8",
-        "fn_8008EC78",
-        "fn_8008ECE0",
-        "fn_8008ED30",
-        "fn_8008ED70",
-        "fn_8008EDB0",
-        "fn_8008EDF0",
-        "fn_8008EEAC",
-        "fn_8008EED8",
-        "fn_8008EFE0",
-        "fn_8008F29C",
-        "fn_8008F44C",
-        "fn_8008F450"
+        "AmcEXIImm",
+        "AmcEXISync",
+        "AmcEXIClearInterrupts",
+        "AmcEXISetExiCallback",
+        "AmcEXISelect",
+        "AmcEXIDeselect",
+        "AmcDebugIntHandler",
+        "AmcEXIEnableInterrupts",
+        "AmcEXIInit",
+        "EXI2_CallBack",
+        "EXI2_Init",
+        "EXI2_EnableInterrupts",
+        "EXI2_Poll",
+        "EXI2_ReadN",
+        "EXI2_WriteN",
+        "EXI2_Reserve",
+        "EXI2_Unreserve"
       ],
       "how": {
         "data-evidence": 17

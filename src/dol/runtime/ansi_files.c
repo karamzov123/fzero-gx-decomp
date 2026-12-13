@@ -53,13 +53,13 @@ u8 lbl_801A33B8[256] __attribute__((aligned(8)));
 AnsiFile __files[4] __attribute__((aligned(8))) = {
     {0, {0, 1, 1, 2, 0, 0}, {0}, 0, 0, 0, {0}, {0}, 0,
      lbl_801A35B8, sizeof(lbl_801A35B8), lbl_801A35B8, 0, 0, 0, 0,
-     0, fn_8008DCCC, fn_80085814, fn_8008580C, 0, &__files[1]},
+     0, __read_console, fn_80085814, fn_8008580C, 0, &__files[1]},
     {1, {0, 2, 1, 2, 0, 0}, {0}, 0, 0, 0, {0}, {0}, 0,
      lbl_801A34B8, sizeof(lbl_801A34B8), lbl_801A34B8, 0, 0, 0, 0,
-     0, fn_8008DCCC, fn_80085814, fn_8008580C, 0, &__files[2]},
+     0, __read_console, fn_80085814, fn_8008580C, 0, &__files[2]},
     {2, {0, 2, 0, 2, 0, 0}, {0}, 0, 0, 0, {0}, {0}, 0,
      lbl_801A33B8, sizeof(lbl_801A33B8), lbl_801A33B8, 0, 0, 0, 0,
-     0, fn_8008DCCC, fn_80085814, fn_8008580C, 0, &__files[3]},
+     0, __read_console, fn_80085814, fn_8008580C, 0, &__files[3]},
     {0}
 };
 
@@ -118,10 +118,10 @@ void fn_8007B1CC(AnsiFile *file, FileMode mode, char *buf, u32 size) {
     file->buffer_ptr = file->buffer;
     file->buffer_length = 0;
     if (file->mode.file_kind == 1) {
-        file->position_proc = fn_8008D7CC;
-        file->read_proc = fn_8008DB5C;
-        file->write_proc = fn_8008DAA8;
-        file->close_proc = fn_8008D8A8;
+        file->position_proc = __position_file;
+        file->read_proc = __read_file;
+        file->write_proc = __write_file;
+        file->close_proc = __close_file;
     }
     file->idle_proc = 0;
 }

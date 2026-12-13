@@ -214,17 +214,17 @@ const ASMTemplate lbl_80095B30 = {0x60000000, 0x60000000, 0x60000000, 0x60000000
 const ASMTemplate lbl_80095B58 = {0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000};
 const ASMTemplate lbl_80095B80 = {0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000};
 
-extern void fn_80088764(TRKEvent *, NubEventType);
+extern void TRKConstructEvent(TRKEvent *, NubEventType);
 extern DSError TRKPostEvent(TRKEvent *);
-extern u32 fn_8008AA04(u32, u32, u32, s32 *);
-extern s32 fn_8008A91C(u32, s32 *);
-extern u32 fn_8008A80C(u32, s32 *, u32, s32 *);
-extern u32 fn_8008AD00(u32, u32, u32 *, s32 *, u32, u32);
-extern void fn_8008AFF0(u32, u32);
+extern u32 HandleOpenFileSupportRequest(u32, u32, u32, s32 *);
+extern s32 HandleCloseFileSupportRequest(u32, s32 *);
+extern u32 HandlePositionFileSupportRequest(u32, s32 *, u32, s32 *);
+extern u32 TRKSuppAccessFile(u32, u32, u32 *, s32 *, u32, u32);
+extern void TRK_flush_cache(u32, u32);
 extern u32 MWTRACE(u32, ...);
 extern void *memset(void *, s32, u32);
 extern void TRKAppendBuffer_ui8(u32, void *, u32);
-extern s32 fn_8008AF58(s32);
+extern s32 TRKDoNotifyStopped(s32);
 extern int TRKAppendBuffer1_ui64(TRKBuffer *, u64);
 extern int TRKReadBuffer1_ui64(TRKBuffer *, u64 *);
 extern DSError TRKAppendBuffer_ui32(TRKBuffer *buffer, const u32 *data, int count);
@@ -243,19 +243,19 @@ void TRKExceptionHandler(void);
  * the interrupt/exception entry points, TRKSwapAndGo and the trap stubs are CodeWarrior asm
  * functions in the original (mfmsr/mtmsr, SPRG and SRR access, rfi, tw traps, no compiler
  * frames); the target support routines are C. */
-asm u32 fn_8008B0E0(void) {
+asm u32 __TRK_get_MSR(void) {
     nofralloc
     mfmsr r3
     blr
 }
 
-asm void fn_8008B0E8(register u32 msr) {
+asm void __TRK_set_MSR(register u32 msr) {
     nofralloc
     mtmsr r3
     blr
 }
 
-asm void fn_8008B0F0(register u32 dst, register u32 src, register u32 n, register u32 writeMsr, register u32 readMsr) {
+asm void TRK_ppc_memcpy(register u32 dst, register u32 src, register u32 n, register u32 writeMsr, register u32 readMsr) {
     nofralloc
     mfmsr r8
     li r10, 0x0
@@ -507,15 +507,15 @@ asm void TRKInterruptHandlerEnableInterrupts(void) {
     b TRKPostInterruptEvent
 }
 
-DSError fn_8008C6E4(void *data, u32 start);
-s32 fn_8008C730(u32 arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg4);
-DSError fn_8008C87C(const void *addr, size_t length, ValidMemoryOptions readWriteable);
+DSError TRKTargetReadInstruction(void *data, u32 start);
+s32 TRKTargetAccessMemory(u32 arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg4);
+DSError TRKValidMemory32(const void *addr, size_t length, ValidMemoryOptions readWriteable);
 
 void TRKTargetSetInputPendingPtr(void *ptr) {
     gTRKState.inputPendingPtr = ptr;
 }
 
-s32 fn_8008B484(void) {
+s32 TRKTargetStop(void) {
     gTRKState.isStopped = 1;
     return 0;
 }
@@ -538,26 +538,26 @@ s32 TRKTargetSupportRequest(void) {
 
     state = gTRKCPUState.Default.GPR[3];
     if (state != 0xD1 && state != 0xD0 && state != 0xD2 && state != 0xD3 && state != 0xD4) {
-        fn_80088764(&event, NUBEVENT_Exception);
+        TRKConstructEvent(&event, NUBEVENT_Exception);
         TRKPostEvent(&event);
         return 0;
     }
 
     if (state == 0xD2) {
-        result = fn_8008AA04(gTRKCPUState.Default.GPR[4], gTRKCPUState.Default.GPR[5] & 0xFF, gTRKCPUState.Default.GPR[6], &local_c);
+        result = HandleOpenFileSupportRequest(gTRKCPUState.Default.GPR[4], gTRKCPUState.Default.GPR[5] & 0xFF, gTRKCPUState.Default.GPR[6], &local_c);
         if (local_c == 0 && result != 0) {
             local_c = 1;
         }
         gTRKCPUState.Default.GPR[3] = local_c;
     } else if (state == 0xD3) {
-        result = fn_8008A91C(gTRKCPUState.Default.GPR[4], &local_c);
+        result = HandleCloseFileSupportRequest(gTRKCPUState.Default.GPR[4], &local_c);
         if (local_c == 0 && result != 0) {
             local_c = 1;
         }
         gTRKCPUState.Default.GPR[3] = local_c;
     } else if (state == 0xD4) {
         local_8 = *(s32 *)gTRKCPUState.Default.GPR[5];
-        result = fn_8008A80C(gTRKCPUState.Default.GPR[4], &local_8, gTRKCPUState.Default.GPR[6] & 0xFF, &local_c);
+        result = HandlePositionFileSupportRequest(gTRKCPUState.Default.GPR[4], &local_8, gTRKCPUState.Default.GPR[6] & 0xFF, &local_c);
         if (local_c == 0 && result != 0) {
             local_c = 1;
         }
@@ -565,13 +565,13 @@ s32 TRKTargetSupportRequest(void) {
         *(s32 *)gTRKCPUState.Default.GPR[5] = local_8;
     } else {
         p14 = (u32 *)gTRKCPUState.Default.GPR[5];
-        result = fn_8008AD00(gTRKCPUState.Default.GPR[4], gTRKCPUState.Default.GPR[6], p14, &local_c, 1, state == 0xD1 ? 1 : 0);
+        result = TRKSuppAccessFile(gTRKCPUState.Default.GPR[4], gTRKCPUState.Default.GPR[6], p14, &local_c, 1, state == 0xD1 ? 1 : 0);
         if (local_c == 0 && result != 0) {
             local_c = 1;
         }
         gTRKCPUState.Default.GPR[3] = local_c;
         if (state == 0xD1) {
-            fn_8008AFF0(gTRKCPUState.Default.GPR[6], *p14);
+            TRK_flush_cache(gTRKCPUState.Default.GPR[6], *p14);
         }
     }
 
@@ -579,11 +579,11 @@ s32 TRKTargetSupportRequest(void) {
     return result;
 }
 
-u32 fn_8008B6BC(void) {
+u32 TRKTargetGetPC(void) {
     return gTRKCPUState.Default.PC;
 }
 
-s32 fn_8008B6CC(u32 arg0, u32 arg1, u32 arg2) {
+s32 TRKTargetStepOutOfRange(u32 arg0, u32 arg1, u32 arg2) {
     struct { u32 unk_0, unk_4, unk_8, unk_c, unk_10; } *p;
     u32 v0;
     u32 v1;
@@ -614,7 +614,7 @@ s32 fn_8008B6CC(u32 arg0, u32 arg1, u32 arg2) {
     return v0;
 }
 
-s32 fn_8008B784(u32 arg0, u32 arg1) {
+s32 TRKTargetSingleStep(u32 arg0, u32 arg1) {
     TRKStepStatus *p;
     u32 v0;
     u32 v1;
@@ -643,7 +643,7 @@ s32 fn_8008B784(u32 arg0, u32 arg1) {
     return v0;
 }
 
-void fn_8008B830(u32 arg0) {
+void TRKTargetAddExceptionInfo(u32 arg0) {
     struct { u32 unk_0; } header;
     struct {
         u32 length;
@@ -663,13 +663,13 @@ void fn_8008B830(u32 arg0) {
     data.type = 0x91;
     status = gTRKExceptionStatus.exceptionInfo.PC;
     data.status = status;
-    fn_8008C6E4(&header, status);
+    TRKTargetReadInstruction(&header, status);
     data.header = header.unk_0;
     data.exception = gTRKExceptionStatus.exceptionInfo.exceptionID;
     TRKAppendBuffer_ui8(saved_arg, &data, 0x40);
 }
 
-void fn_8008B8B4(u32 arg0) {
+void TRKTargetAddStopInfo(u32 arg0) {
     struct {
         u32 length;
         u8 type;
@@ -685,7 +685,7 @@ void fn_8008B8B4(u32 arg0) {
     data.length = 0x40;
     data.type = 0x90;
     data.state = gTRKCPUState.Default.PC;
-    fn_8008C6E4(&header, gTRKCPUState.Default.PC);
+    TRKTargetReadInstruction(&header, gTRKCPUState.Default.PC);
     data.header = header;
     data.cpu = gTRKCPUState.Extended1.exceptionID & 0xffff;
     TRKAppendBuffer_ui8(arg0, &data, 0x40);
@@ -735,7 +735,7 @@ s32 TRKTargetInterrupt(TRKEvent *arg0) {
         }
         if (lbl_8015B884.active == 0) {
             gTRKState.isStopped = 1;
-            v0 = fn_8008AF58(0x90);
+            v0 = TRKDoNotifyStopped(0x90);
         }
         break;
     }
@@ -752,7 +752,7 @@ void TRKPostInterruptEvent(void) {
         switch (gTRKCPUState.Extended1.exceptionID & 0xFFFF) {
         case 0xd00:
         case 0x700:
-            fn_8008C6E4(&inst, gTRKCPUState.Default.PC);
+            TRKTargetReadInstruction(&inst, gTRKCPUState.Default.PC);
             if (inst == 0xfe00000) {
                 eventType = NUBEVENT_Support;
             } else {
@@ -763,12 +763,12 @@ void TRKPostInterruptEvent(void) {
             eventType = NUBEVENT_Exception;
             break;
         }
-        fn_80088764(&event, eventType);
+        TRKConstructEvent(&event, eventType);
         TRKPostEvent(&event);
     }
 }
 
-s32 fn_8008BB7C(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, u32 *bytesReadOrWritten, BOOL readRegisters) {
+s32 TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, u32 *bytesReadOrWritten, BOOL readRegisters) {
     TRKExceptionStatus *status;
     u32 sprVal;
     u32 val[2];
@@ -793,7 +793,7 @@ s32 fn_8008BB7C(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, u32 *byt
     buf1.code[0] = 0x7C98E2A6;
     buf1.code[1] = 0x90830000;
     buf1.code[9] = 0x4E800020;
-    fn_8008AFF0((u32)&buf1, 0x28);
+    TRK_flush_cache((u32)&buf1, 0x28);
     ((void (*)(void *, void *))&buf1)(&sprVal, lbl_801A5624);
 
     sprVal |= 0xA0000000;
@@ -802,7 +802,7 @@ s32 fn_8008BB7C(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, u32 *byt
     buf2.code[0] = (0x8083U << 16);
     buf2.code[1] = 0x7C98E3A6;
     buf2.code[9] = 0x4E800020;
-    fn_8008AFF0((u32)&buf2, 0x28);
+    TRK_flush_cache((u32)&buf2, 0x28);
     ((void (*)(void *, void *))&buf2)(&sprVal, lbl_801A5624);
 
     sprVal = 0;
@@ -811,7 +811,7 @@ s32 fn_8008BB7C(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, u32 *byt
     buf3.code[0] = (0x8083U << 16);
     buf3.code[1] = 0x7C90E3A6;
     buf3.code[9] = 0x4E800020;
-    fn_8008AFF0((u32)&buf3, 0x28);
+    TRK_flush_cache((u32)&buf3, 0x28);
     ((void (*)(void *, void *))&buf3)(&sprVal, lbl_801A5624);
 
     *bytesReadOrWritten = 0;
@@ -821,7 +821,7 @@ s32 fn_8008BB7C(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, u32 *byt
             buf_write = lbl_80095B58;
             buf_write.code[0] = readRegisters ? ((reg << 21) | 0xF0030000) : ((reg << 21) | 0xE0030000);
             buf_write.code[9] = 0x4E800020;
-            fn_8008AFF0((u32)&buf_write, 0x28);
+            TRK_flush_cache((u32)&buf_write, 0x28);
             ((void (*)(void *, void *))&buf_write)(val, lbl_801A5624);
             err = TRKAppendBuffer1_ui64(buffer, *(u64 *)val);
         } else {
@@ -829,7 +829,7 @@ s32 fn_8008BB7C(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, u32 *byt
             buf_read = lbl_80095B58;
             buf_read.code[0] = readRegisters ? ((reg << 21) | 0xF0030000) : ((reg << 21) | 0xE0030000);
             buf_read.code[9] = 0x4E800020;
-            fn_8008AFF0((u32)&buf_read, 0x28);
+            TRK_flush_cache((u32)&buf_read, 0x28);
             ((void (*)(void *, void *))&buf_read)(val, lbl_801A5624);
             err = 0;
         }
@@ -844,7 +844,7 @@ s32 fn_8008BB7C(u32 firstRegister, u32 lastRegister, TRKBuffer *buffer, u32 *byt
     return err;
 }
 
-DSError fn_8008BFB4(u32 firstRegister, u32 lastRegister, TRKBuffer *b, size_t *registersLengthPtr,
+DSError TRKTargetAccessExtended1(u32 firstRegister, u32 lastRegister, TRKBuffer *b, size_t *registersLengthPtr,
                     BOOL read) {
     TRKExceptionStatus tempExceptionStatus;
     int error;
@@ -884,7 +884,7 @@ DSError fn_8008BFB4(u32 firstRegister, u32 lastRegister, TRKBuffer *b, size_t *r
 
 static inline s32 ExecuteInstructions(u64 *value, ASMTemplate *instructions) {
     instructions->code[9] = 0x4E800020;
-    fn_8008AFF0((u32)instructions, 40);
+    TRK_flush_cache((u32)instructions, 40);
     ((void (*)(u64 *, void *))instructions)(value, lbl_801A5624);
     return 0;
 }
@@ -919,7 +919,7 @@ static inline s32 AccessFP(u32 reg, u64 *value, s32 read) {
     return result;
 }
 
-s32 fn_8008C124(u32 arg0, u32 arg1, TRKBuffer *arg2, u32 *arg3, s32 arg4) {
+s32 TRKTargetAccessFP(u32 arg0, u32 arg1, TRKBuffer *arg2, u32 *arg3, s32 arg4) {
     TRKExceptionStatus *p_status;
     TRKExceptionStatus save;
     u64 value;
@@ -929,7 +929,7 @@ s32 fn_8008C124(u32 arg0, u32 arg1, TRKBuffer *arg2, u32 *arg3, s32 arg4) {
     p_status = &gTRKExceptionStatus;
     save = *p_status;
     p_status->exceptionDetected = 0;
-    fn_8008B0E8(fn_8008B0E0() | 0x2000);
+    __TRK_set_MSR(__TRK_get_MSR() | 0x2000);
     *arg3 = 0;
     reg = arg0;
     result = 0;
@@ -979,12 +979,12 @@ DSError TRKTargetAccessDefault(u32 firstRegister, u32 lastRegister, TRKBuffer *b
     return error;
 }
 
-DSError fn_8008C6E4(void *data, u32 start) {
+DSError TRKTargetReadInstruction(void *data, u32 start) {
     u32 v0;
     u32 loc_8[2];
     u32 t0;
     loc_8[0] = 4;
-    t0 = fn_8008C730((u32)data, start, loc_8, 0, 1);
+    t0 = TRKTargetAccessMemory((u32)data, start, loc_8, 0, 1);
     v0 = t0;
     if ((s32)t0 == 0) {
         if (loc_8[0] != 4) {
@@ -994,7 +994,7 @@ DSError fn_8008C6E4(void *data, u32 start) {
     return (DSError)v0;
 }
 
-s32 fn_8008C730(u32 arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg4) {
+s32 TRKTargetAccessMemory(u32 arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg4) {
     TRKExceptionStatus *status;
     TRKExceptionStatus save;
     u32 v0;
@@ -1005,21 +1005,21 @@ s32 fn_8008C730(u32 arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg4) {
     status->exceptionDetected = 0;
 
     v0 = fn_8008D154(arg1);
-    v1 = fn_8008C87C((const void *)v0, *arg2, (ValidMemoryOptions)(arg4 == 0));
+    v1 = TRKValidMemory32((const void *)v0, *arg2, (ValidMemoryOptions)(arg4 == 0));
     if (v1 != 0) {
         *arg2 = 0;
     } else {
         u32 v2;
         u32 f;
-        v2 = fn_8008B0E0();
+        v2 = __TRK_get_MSR();
         f = v2 | (gTRKCPUState.Extended1.MSR & 0x10);
         if (arg4 != 0) {
-            fn_8008B0F0(arg0, v0, *arg2, v2, f);
+            TRK_ppc_memcpy(arg0, v0, *arg2, v2, f);
         } else {
-            fn_8008B0F0(v0, arg0, *arg2, f, v2);
-            fn_8008AFF0(v0, *arg2);
+            TRK_ppc_memcpy(v0, arg0, *arg2, f, v2);
+            TRK_flush_cache(v0, *arg2);
             if (arg1 != v0) {
-                fn_8008AFF0(arg1, *arg2);
+                TRK_flush_cache(arg1, *arg2);
             }
         }
     }
@@ -1031,7 +1031,7 @@ s32 fn_8008C730(u32 arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg4) {
     return v1;
 }
 
-DSError fn_8008C87C(const void *addr, size_t length, ValidMemoryOptions readWriteable) {
+DSError TRKValidMemory32(const void *addr, size_t length, ValidMemoryOptions readWriteable) {
     DSError err = DS_InvalidMemory;
     const u8 *start;
     const u8 *end;
@@ -1049,10 +1049,10 @@ DSError fn_8008C87C(const void *addr, size_t length, ValidMemoryOptions readWrit
             } else {
                 err = DS_NoError;
                 if (start < lbl_80095B20[i].start)
-                    err = fn_8008C87C(start, (lbl_80095B20[i].start - start),
+                    err = TRKValidMemory32(start, (lbl_80095B20[i].start - start),
                                       readWriteable);
                 if ((err == DS_NoError) && (end > lbl_80095B20[i].end))
-                    err = fn_8008C87C(lbl_80095B20[i].end,
+                    err = TRKValidMemory32(lbl_80095B20[i].end,
                                       (end - lbl_80095B20[i].end), readWriteable);
             }
             break;
@@ -1062,25 +1062,25 @@ DSError fn_8008C87C(const void *addr, size_t length, ValidMemoryOptions readWrit
 }
 #pragma auto_inline reset
 
-asm void fn_8008CB20(void) {
+asm void TRKAccessFile(void) {
     nofralloc
     twi 31, r0, 0x0
     blr
 }
 
-asm void fn_8008CB28(void) {
+asm void TRKOpenFile(void) {
     nofralloc
     twi 31, r0, 0x0
     blr
 }
 
-asm void fn_8008CB30(void) {
+asm void TRKCloseFile(void) {
     nofralloc
     twi 31, r0, 0x0
     blr
 }
 
-asm void fn_8008CB38(void) {
+asm void TRKPositionFile(void) {
     nofralloc
     twi 31, r0, 0x0
     blr

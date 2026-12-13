@@ -6887,7 +6887,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80003590",
+   "symbol": "TRK_memset",
    "module": "main",
    "unit": "dol/trk/mem_TRK.c",
    "addr": 2147497360,
@@ -6904,7 +6904,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800035C0",
+   "symbol": "TRK_memcpy",
    "module": "main",
    "unit": "dol/trk/mem_TRK.c",
    "addr": 2147497408,
@@ -6938,7 +6938,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80005518",
+   "symbol": "__TRK_reset",
    "module": "main",
    "unit": "dol/trk/dolphin_trk.c",
    "addr": 2147505432,
@@ -41771,7 +41771,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80088764",
+   "symbol": "TRKConstructEvent",
    "module": "main",
    "unit": "dol/trk/nubevent.c",
    "addr": 2148042596,
@@ -41890,7 +41890,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80088B00",
+   "symbol": "TRKMessageSend",
    "module": "main",
    "unit": "dol/trk/msg.c",
    "addr": 2148043520,
@@ -42043,7 +42043,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80089144",
+   "symbol": "TRKSetBufferPosition",
    "module": "main",
    "unit": "dol/trk/msgbuf.c",
    "addr": 2148045124,
@@ -42060,7 +42060,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80089174",
+   "symbol": "TRKResetBuffer",
    "module": "main",
    "unit": "dol/trk/msgbuf.c",
    "addr": 2148045172,
@@ -42077,7 +42077,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800891B4",
+   "symbol": "TRKReleaseBuffer",
    "module": "main",
    "unit": "dol/trk/msgbuf.c",
    "addr": 2148045236,
@@ -42111,7 +42111,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80089244",
+   "symbol": "TRKGetFreeBuffer",
    "module": "main",
    "unit": "dol/trk/msgbuf.c",
    "addr": 2148045380,
@@ -42145,7 +42145,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80089380",
+   "symbol": "TRKTerminateSerialHandler",
    "module": "main",
    "unit": "dol/trk/serpoll.c",
    "addr": 2148045696,
@@ -42179,7 +42179,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008944C",
+   "symbol": "TRKProcessInput",
    "module": "main",
    "unit": "dol/trk/serpoll.c",
    "addr": 2148045900,
@@ -42213,7 +42213,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800894FC",
+   "symbol": "TRKTestForPacket",
    "module": "main",
    "unit": "dol/trk/serpoll.c",
    "addr": 2148046076,
@@ -42247,7 +42247,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_8008963C",
+   "symbol": "usr_puts_serial",
    "module": "main",
    "unit": "dol/trk/usr_put.c",
    "addr": 2148046396,
@@ -42298,7 +42298,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_8008983C",
+   "symbol": "TRKDoSetOption",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148046908,
@@ -42315,7 +42315,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800898E4",
+   "symbol": "TRKDoStop",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148047076,
@@ -42332,7 +42332,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008998C",
+   "symbol": "TRKDoStep",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148047244,
@@ -42349,7 +42349,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80089BAC",
+   "symbol": "TRKDoContinue",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148047788,
@@ -42366,7 +42366,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80089C5C",
+   "symbol": "TRKDoWriteRegisters",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148047964,
@@ -42383,7 +42383,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80089EEC",
+   "symbol": "TRKDoReadRegisters",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148048620,
@@ -42400,7 +42400,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008A1CC",
+   "symbol": "TRKDoWriteMemory",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148049356,
@@ -42417,7 +42417,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008A3C0",
+   "symbol": "TRKDoReadMemory",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148049856,
@@ -42434,7 +42434,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008A5AC",
+   "symbol": "TRKDoSupportMask",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148050348,
@@ -42451,7 +42451,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_8008A5B4",
+   "symbol": "TRKDoVersions",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148050356,
@@ -42468,7 +42468,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_8008A5BC",
+   "symbol": "TRKDoOverride",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148050364,
@@ -42485,7 +42485,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008A614",
+   "symbol": "TRKDoReset",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148050452,
@@ -42502,7 +42502,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008A66C",
+   "symbol": "TRKDoDisconnect",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148050540,
@@ -42519,7 +42519,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008A6E4",
+   "symbol": "TRKDoConnect",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148050660,
@@ -42536,7 +42536,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008A748",
+   "symbol": "SetTRKConnected",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148050760,
@@ -42553,7 +42553,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008A754",
+   "symbol": "GetTRKConnected",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148050772,
@@ -42570,7 +42570,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008A764",
+   "symbol": "OutputData",
    "module": "main",
    "unit": "dol/trk/msghndlr.c",
    "addr": 2148050788,
@@ -42587,7 +42587,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008A80C",
+   "symbol": "HandlePositionFileSupportRequest",
    "module": "main",
    "unit": "dol/trk/support.c",
    "addr": 2148050956,
@@ -42604,7 +42604,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008A91C",
+   "symbol": "HandleCloseFileSupportRequest",
    "module": "main",
    "unit": "dol/trk/support.c",
    "addr": 2148051228,
@@ -42621,7 +42621,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008AA04",
+   "symbol": "HandleOpenFileSupportRequest",
    "module": "main",
    "unit": "dol/trk/support.c",
    "addr": 2148051460,
@@ -42638,7 +42638,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008AB20",
+   "symbol": "TRKRequestSend",
    "module": "main",
    "unit": "dol/trk/support.c",
    "addr": 2148051744,
@@ -42655,7 +42655,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008AD00",
+   "symbol": "TRKSuppAccessFile",
    "module": "main",
    "unit": "dol/trk/support.c",
    "addr": 2148052224,
@@ -42672,7 +42672,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008AF40",
+   "symbol": "TRKReleaseMutex",
    "module": "main",
    "unit": "dol/trk/mutex_TRK.c",
    "addr": 2148052800,
@@ -42689,7 +42689,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_8008AF48",
+   "symbol": "TRKAcquireMutex",
    "module": "main",
    "unit": "dol/trk/mutex_TRK.c",
    "addr": 2148052808,
@@ -42706,7 +42706,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_8008AF50",
+   "symbol": "TRKInitializeMutex",
    "module": "main",
    "unit": "dol/trk/mutex_TRK.c",
    "addr": 2148052816,
@@ -42723,7 +42723,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_8008AF58",
+   "symbol": "TRKDoNotifyStopped",
    "module": "main",
    "unit": "dol/trk/notify.c",
    "addr": 2148052824,
@@ -42740,7 +42740,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008AFF0",
+   "symbol": "TRK_flush_cache",
    "module": "main",
    "unit": "dol/trk/flush_cache.c",
    "addr": 2148052976,
@@ -42774,7 +42774,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008B0E0",
+   "symbol": "__TRK_get_MSR",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148053216,
@@ -42791,7 +42791,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008B0E8",
+   "symbol": "__TRK_set_MSR",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148053224,
@@ -42808,7 +42808,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008B0F0",
+   "symbol": "TRK_ppc_memcpy",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148053232,
@@ -42910,7 +42910,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008B484",
+   "symbol": "TRKTargetStop",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148054148,
@@ -42978,7 +42978,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008B6BC",
+   "symbol": "TRKTargetGetPC",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148054716,
@@ -42995,7 +42995,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008B6CC",
+   "symbol": "TRKTargetStepOutOfRange",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148054732,
@@ -43012,7 +43012,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008B784",
+   "symbol": "TRKTargetSingleStep",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148054916,
@@ -43029,7 +43029,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008B830",
+   "symbol": "TRKTargetAddExceptionInfo",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148055088,
@@ -43046,7 +43046,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008B8B4",
+   "symbol": "TRKTargetAddStopInfo",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148055220,
@@ -43097,7 +43097,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008BB7C",
+   "symbol": "TRKTargetAccessExtended2",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148055932,
@@ -43114,7 +43114,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008BFB4",
+   "symbol": "TRKTargetAccessExtended1",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148057012,
@@ -43131,7 +43131,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008C124",
+   "symbol": "TRKTargetAccessFP",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148057380,
@@ -43165,7 +43165,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008C6E4",
+   "symbol": "TRKTargetReadInstruction",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148058852,
@@ -43182,7 +43182,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008C730",
+   "symbol": "TRKTargetAccessMemory",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148058928,
@@ -43199,7 +43199,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008C87C",
+   "symbol": "TRKValidMemory32",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148059260,
@@ -43216,7 +43216,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008CB20",
+   "symbol": "TRKAccessFile",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148059936,
@@ -43233,7 +43233,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008CB28",
+   "symbol": "TRKOpenFile",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148059944,
@@ -43250,7 +43250,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008CB30",
+   "symbol": "TRKCloseFile",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148059952,
@@ -43267,7 +43267,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008CB38",
+   "symbol": "TRKPositionFile",
    "module": "main",
    "unit": "dol/trk/targimpl.c",
    "addr": 2148059960,
@@ -43369,7 +43369,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008D028",
+   "symbol": "__TRK_copy_vectors",
    "module": "main",
    "unit": "dol/trk/dolphin_trk.c",
    "addr": 2148061224,
@@ -43539,7 +43539,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008D398",
+   "symbol": "TRKWriteUARTN",
    "module": "main",
    "unit": "dol/trk/dolphin_trk_glue.c",
    "addr": 2148062104,
@@ -43556,7 +43556,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008D3D4",
+   "symbol": "TRKReadUARTN",
    "module": "main",
    "unit": "dol/trk/dolphin_trk_glue.c",
    "addr": 2148062164,
@@ -43573,7 +43573,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008D410",
+   "symbol": "TRKPollUART",
    "module": "main",
    "unit": "dol/trk/dolphin_trk_glue.c",
    "addr": 2148062224,
@@ -43590,7 +43590,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008D440",
+   "symbol": "EnableEXI2Interrupts",
    "module": "main",
    "unit": "dol/trk/dolphin_trk_glue.c",
    "addr": 2148062272,
@@ -43675,7 +43675,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008D7B0",
+   "symbol": "GetUseSerialIO",
    "module": "main",
    "unit": "dol/trk/UDP_Stubs.c",
    "addr": 2148063152,
@@ -43692,7 +43692,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008D7C0",
+   "symbol": "SetUseSerialIO",
    "module": "main",
    "unit": "dol/trk/UDP_Stubs.c",
    "addr": 2148063168,
@@ -43709,7 +43709,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008D7CC",
+   "symbol": "__position_file",
    "module": "main",
    "unit": "dol/trk/UDP_Stubs.c",
    "addr": 2148063180,
@@ -43726,7 +43726,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008D8A8",
+   "symbol": "__close_file",
    "module": "main",
    "unit": "dol/trk/UDP_Stubs.c",
    "addr": 2148063400,
@@ -43743,7 +43743,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008D92C",
+   "symbol": "__open_file",
    "module": "main",
    "unit": "dol/trk/UDP_Stubs.c",
    "addr": 2148063532,
@@ -43760,7 +43760,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008DAA8",
+   "symbol": "__write_file",
    "module": "main",
    "unit": "dol/trk/UDP_Stubs.c",
    "addr": 2148063912,
@@ -43777,7 +43777,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008DB5C",
+   "symbol": "__read_file",
    "module": "main",
    "unit": "dol/trk/UDP_Stubs.c",
    "addr": 2148064092,
@@ -43794,7 +43794,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008DC10",
+   "symbol": "__TRK_write_console",
    "module": "main",
    "unit": "dol/trk/UDP_Stubs.c",
    "addr": 2148064272,
@@ -43811,7 +43811,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008DCCC",
+   "symbol": "__read_console",
    "module": "main",
    "unit": "dol/trk/UDP_Stubs.c",
    "addr": 2148064460,
@@ -44151,7 +44151,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008E114",
+   "symbol": "CircleBufferReadBytes",
    "module": "main",
    "unit": "dol/trk/CircleBuffer.c",
    "addr": 2148065556,
@@ -44168,7 +44168,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008E21C",
+   "symbol": "CircleBufferWriteBytes",
    "module": "main",
    "unit": "dol/trk/CircleBuffer.c",
    "addr": 2148065820,
@@ -44185,7 +44185,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008E324",
+   "symbol": "CircleBufferInitialize",
    "module": "main",
    "unit": "dol/trk/CircleBuffer.c",
    "addr": 2148066084,
@@ -44202,7 +44202,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008E374",
+   "symbol": "CBGetBytesAvailableForRead",
    "module": "main",
    "unit": "dol/trk/CircleBuffer.c",
    "addr": 2148066164,
@@ -44406,7 +44406,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008E718",
+   "symbol": "MWExitCriticalSection",
    "module": "main",
    "unit": "dol/trk/MWCriticalSection_gc.c",
    "addr": 2148067096,
@@ -44423,7 +44423,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008E73C",
+   "symbol": "MWEnterCriticalSection",
    "module": "main",
    "unit": "dol/trk/MWCriticalSection_gc.c",
    "addr": 2148067132,
@@ -44440,7 +44440,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008E76C",
+   "symbol": "MWInitializeCriticalSection",
    "module": "main",
    "unit": "dol/trk/MWCriticalSection_gc.c",
    "addr": 2148067180,
@@ -44457,7 +44457,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_8008E770",
+   "symbol": "AmcEXIImm",
    "module": "main",
    "unit": "dol/trk/exi2_driver.c",
    "addr": 2148067184,
@@ -44474,7 +44474,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008E9B4",
+   "symbol": "AmcEXISync",
    "module": "main",
    "unit": "dol/trk/exi2_driver.c",
    "addr": 2148067764,
@@ -44491,7 +44491,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008EB4C",
+   "symbol": "AmcEXIClearInterrupts",
    "module": "main",
    "unit": "dol/trk/exi2_driver.c",
    "addr": 2148068172,
@@ -44508,7 +44508,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008EB8C",
+   "symbol": "AmcEXISetExiCallback",
    "module": "main",
    "unit": "dol/trk/exi2_driver.c",
    "addr": 2148068236,
@@ -44525,7 +44525,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008EBF8",
+   "symbol": "AmcEXISelect",
    "module": "main",
    "unit": "dol/trk/exi2_driver.c",
    "addr": 2148068344,
@@ -44542,7 +44542,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008EC78",
+   "symbol": "AmcEXIDeselect",
    "module": "main",
    "unit": "dol/trk/exi2_driver.c",
    "addr": 2148068472,
@@ -44559,7 +44559,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008ECE0",
+   "symbol": "AmcDebugIntHandler",
    "module": "main",
    "unit": "dol/trk/exi2_driver.c",
    "addr": 2148068576,
@@ -44576,7 +44576,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008ED30",
+   "symbol": "AmcEXIEnableInterrupts",
    "module": "main",
    "unit": "dol/trk/exi2_driver.c",
    "addr": 2148068656,
@@ -44593,7 +44593,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008ED70",
+   "symbol": "AmcEXIInit",
    "module": "main",
    "unit": "dol/trk/exi2_driver.c",
    "addr": 2148068720,
@@ -44610,7 +44610,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008EDB0",
+   "symbol": "EXI2_CallBack",
    "module": "main",
    "unit": "dol/trk/exi2.c",
    "addr": 2148068784,
@@ -44627,7 +44627,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008EDF0",
+   "symbol": "EXI2_Init",
    "module": "main",
    "unit": "dol/trk/exi2.c",
    "addr": 2148068848,
@@ -44644,7 +44644,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008EEAC",
+   "symbol": "EXI2_EnableInterrupts",
    "module": "main",
    "unit": "dol/trk/exi2.c",
    "addr": 2148069036,
@@ -44661,7 +44661,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008EED8",
+   "symbol": "EXI2_Poll",
    "module": "main",
    "unit": "dol/trk/exi2.c",
    "addr": 2148069080,
@@ -44678,7 +44678,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008EFE0",
+   "symbol": "EXI2_ReadN",
    "module": "main",
    "unit": "dol/trk/exi2.c",
    "addr": 2148069344,
@@ -44695,7 +44695,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008F29C",
+   "symbol": "EXI2_WriteN",
    "module": "main",
    "unit": "dol/trk/exi2.c",
    "addr": 2148070044,
@@ -44712,7 +44712,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008F44C",
+   "symbol": "EXI2_Reserve",
    "module": "main",
    "unit": "dol/trk/exi2.c",
    "addr": 2148070476,
@@ -44729,7 +44729,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_8008F450",
+   "symbol": "EXI2_Unreserve",
    "module": "main",
    "unit": "dol/trk/exi2.c",
    "addr": 2148070480,
@@ -126301,7 +126301,7 @@
   },
   {
    "id": 57,
-   "symbol": "fn_80089380",
+   "symbol": "TRKTerminateSerialHandler",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -126364,7 +126364,7 @@
   },
   {
    "id": 60,
-   "symbol": "fn_8008A5AC",
+   "symbol": "TRKDoSupportMask",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -126385,7 +126385,7 @@
   },
   {
    "id": 61,
-   "symbol": "fn_8008A5B4",
+   "symbol": "TRKDoVersions",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -126406,7 +126406,7 @@
   },
   {
    "id": 62,
-   "symbol": "fn_8008AF40",
+   "symbol": "TRKReleaseMutex",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -126427,7 +126427,7 @@
   },
   {
    "id": 63,
-   "symbol": "fn_8008AF48",
+   "symbol": "TRKAcquireMutex",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -126448,7 +126448,7 @@
   },
   {
    "id": 64,
-   "symbol": "fn_8008AF50",
+   "symbol": "TRKInitializeMutex",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -126763,7 +126763,7 @@
   },
   {
    "id": 79,
-   "symbol": "fn_8008E76C",
+   "symbol": "MWInitializeCriticalSection",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -126784,7 +126784,7 @@
   },
   {
    "id": 80,
-   "symbol": "fn_8008F44C",
+   "symbol": "EXI2_Reserve",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -126805,7 +126805,7 @@
   },
   {
    "id": 81,
-   "symbol": "fn_8008F450",
+   "symbol": "EXI2_Unreserve",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -223426,7 +223426,7 @@
   },
   {
    "id": 4682,
-   "symbol": "fn_8008B0E8",
+   "symbol": "__TRK_set_MSR",
    "agent": "dol1-codex-17",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -224539,7 +224539,7 @@
   },
   {
    "id": 4735,
-   "symbol": "fn_80003590",
+   "symbol": "TRK_memset",
    "agent": "dol1-codex-85",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -224707,7 +224707,7 @@
   },
   {
    "id": 4743,
-   "symbol": "fn_8008EEAC",
+   "symbol": "EXI2_EnableInterrupts",
    "agent": "dol1-codex-83",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -225778,7 +225778,7 @@
   },
   {
    "id": 4794,
-   "symbol": "fn_8008944C",
+   "symbol": "TRKProcessInput",
    "agent": "dol1-codex-131",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -225820,7 +225820,7 @@
   },
   {
    "id": 4796,
-   "symbol": "fn_8008A614",
+   "symbol": "TRKDoReset",
    "agent": "dol1-codex-141",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -226156,7 +226156,7 @@
   },
   {
    "id": 4812,
-   "symbol": "fn_8008EC78",
+   "symbol": "AmcEXIDeselect",
    "agent": "dol1-codex-156",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -227521,7 +227521,7 @@
   },
   {
    "id": 4877,
-   "symbol": "fn_8008DCCC",
+   "symbol": "__read_console",
    "agent": "dol1-codex-223",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -240583,7 +240583,7 @@
   },
   {
    "id": 5499,
-   "symbol": "fn_8008E374",
+   "symbol": "CBGetBytesAvailableForRead",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -242242,7 +242242,7 @@
   },
   {
    "id": 5578,
-   "symbol": "fn_8008A748",
+   "symbol": "SetTRKConnected",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -242263,7 +242263,7 @@
   },
   {
    "id": 5579,
-   "symbol": "fn_8008D7C0",
+   "symbol": "SetUseSerialIO",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -242389,7 +242389,7 @@
   },
   {
    "id": 5585,
-   "symbol": "fn_80088764",
+   "symbol": "TRKConstructEvent",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -242767,7 +242767,7 @@
   },
   {
    "id": 5603,
-   "symbol": "fn_8008ED30",
+   "symbol": "AmcEXIEnableInterrupts",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -243313,7 +243313,7 @@
   },
   {
    "id": 5629,
-   "symbol": "fn_8008A754",
+   "symbol": "GetTRKConnected",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -243376,7 +243376,7 @@
   },
   {
    "id": 5632,
-   "symbol": "fn_8008B6BC",
+   "symbol": "TRKTargetGetPC",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -243397,7 +243397,7 @@
   },
   {
    "id": 5633,
-   "symbol": "fn_8008D7B0",
+   "symbol": "GetUseSerialIO",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -247051,7 +247051,7 @@
   },
   {
    "id": 5807,
-   "symbol": "fn_80089144",
+   "symbol": "TRKSetBufferPosition",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -255976,7 +255976,7 @@
   },
   {
    "id": 6232,
-   "symbol": "fn_8008B484",
+   "symbol": "TRKTargetStop",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -257614,7 +257614,7 @@
   },
   {
    "id": 6310,
-   "symbol": "fn_8008E718",
+   "symbol": "MWExitCriticalSection",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -257887,7 +257887,7 @@
   },
   {
    "id": 6323,
-   "symbol": "fn_8008E73C",
+   "symbol": "MWEnterCriticalSection",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -258244,7 +258244,7 @@
   },
   {
    "id": 6340,
-   "symbol": "fn_80089174",
+   "symbol": "TRKResetBuffer",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -258433,7 +258433,7 @@
   },
   {
    "id": 6349,
-   "symbol": "fn_8008C6E4",
+   "symbol": "TRKTargetReadInstruction",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -258496,7 +258496,7 @@
   },
   {
    "id": 6352,
-   "symbol": "fn_8008E324",
+   "symbol": "CircleBufferInitialize",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -260554,7 +260554,7 @@
   },
   {
    "id": 6450,
-   "symbol": "fn_80088B00",
+   "symbol": "TRKMessageSend",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -260848,7 +260848,7 @@
   },
   {
    "id": 6464,
-   "symbol": "fn_800891B4",
+   "symbol": "TRKReleaseBuffer",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -262003,7 +262003,7 @@
   },
   {
    "id": 6519,
-   "symbol": "fn_8008D8A8",
+   "symbol": "__close_file",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -262024,7 +262024,7 @@
   },
   {
    "id": 6520,
-   "symbol": "fn_8008B784",
+   "symbol": "TRKTargetSingleStep",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -266539,7 +266539,7 @@
   },
   {
    "id": 6735,
-   "symbol": "fn_8008A764",
+   "symbol": "OutputData",
    "agent": "stmw1-codex-26",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -266560,7 +266560,7 @@
   },
   {
    "id": 6736,
-   "symbol": "fn_80089244",
+   "symbol": "TRKGetFreeBuffer",
    "agent": "stmw1-codex-38",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -267379,7 +267379,7 @@
   },
   {
    "id": 6775,
-   "symbol": "fn_8008AA04",
+   "symbol": "HandleOpenFileSupportRequest",
    "agent": "stmw1-codex-78",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -267484,7 +267484,7 @@
   },
   {
    "id": 6780,
-   "symbol": "fn_8008D028",
+   "symbol": "__TRK_copy_vectors",
    "agent": "stmw1-codex-83",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -267715,7 +267715,7 @@
   },
   {
    "id": 6791,
-   "symbol": "fn_8008C730",
+   "symbol": "TRKTargetAccessMemory",
    "agent": "stmw1-codex-95",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -268765,7 +268765,7 @@
   },
   {
    "id": 6841,
-   "symbol": "fn_8008AB20",
+   "symbol": "TRKRequestSend",
    "agent": "stmw1-codex-144",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -268912,7 +268912,7 @@
   },
   {
    "id": 6848,
-   "symbol": "fn_8008A3C0",
+   "symbol": "TRKDoReadMemory",
    "agent": "stmw1-codex-151",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -268933,7 +268933,7 @@
   },
   {
    "id": 6849,
-   "symbol": "fn_8008A1CC",
+   "symbol": "TRKDoWriteMemory",
    "agent": "stmw1-codex-152",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -269353,7 +269353,7 @@
   },
   {
    "id": 6869,
-   "symbol": "fn_8008998C",
+   "symbol": "TRKDoStep",
    "agent": "stmw1-codex-172",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -269668,7 +269668,7 @@
   },
   {
    "id": 6884,
-   "symbol": "fn_8008AD00",
+   "symbol": "TRKSuppAccessFile",
    "agent": "stmw1-codex-187",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -269710,7 +269710,7 @@
   },
   {
    "id": 6886,
-   "symbol": "fn_8008E770",
+   "symbol": "AmcEXIImm",
    "agent": "stmw1-codex-188",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -270550,7 +270550,7 @@
   },
   {
    "id": 6926,
-   "symbol": "fn_8008C87C",
+   "symbol": "TRKValidMemory32",
    "agent": "stmw1-codex-227",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -270676,7 +270676,7 @@
   },
   {
    "id": 6932,
-   "symbol": "fn_8008EFE0",
+   "symbol": "EXI2_ReadN",
    "agent": "stmw1-codex-235",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -272125,7 +272125,7 @@
   },
   {
    "id": 7001,
-   "symbol": "fn_8008BB7C",
+   "symbol": "TRKTargetAccessExtended2",
    "agent": "stmw1-codex-304",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -272209,7 +272209,7 @@
   },
   {
    "id": 7005,
-   "symbol": "fn_8008C124",
+   "symbol": "TRKTargetAccessFP",
    "agent": "stmw1-codex-308",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -273217,7 +273217,7 @@
   },
   {
    "id": 7053,
-   "symbol": "fn_800035C0",
+   "symbol": "TRK_memcpy",
    "agent": "small1-codex-9",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -273343,7 +273343,7 @@
   },
   {
    "id": 7059,
-   "symbol": "fn_80005518",
+   "symbol": "__TRK_reset",
    "agent": "small1-codex-10",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287812,7 +287812,7 @@
   },
   {
    "id": 7748,
-   "symbol": "fn_8008963C",
+   "symbol": "usr_puts_serial",
    "agent": "small1-codex-708",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287833,7 +287833,7 @@
   },
   {
    "id": 7749,
-   "symbol": "fn_8008983C",
+   "symbol": "TRKDoSetOption",
    "agent": "small1-codex-709",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287854,7 +287854,7 @@
   },
   {
    "id": 7750,
-   "symbol": "fn_800898E4",
+   "symbol": "TRKDoStop",
    "agent": "small1-codex-710",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287875,7 +287875,7 @@
   },
   {
    "id": 7751,
-   "symbol": "fn_8008A5BC",
+   "symbol": "TRKDoOverride",
    "agent": "small1-codex-712",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287896,7 +287896,7 @@
   },
   {
    "id": 7752,
-   "symbol": "fn_80089BAC",
+   "symbol": "TRKDoContinue",
    "agent": "small1-codex-711",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287917,7 +287917,7 @@
   },
   {
    "id": 7753,
-   "symbol": "fn_8008A66C",
+   "symbol": "TRKDoDisconnect",
    "agent": "small1-codex-713",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287938,7 +287938,7 @@
   },
   {
    "id": 7754,
-   "symbol": "fn_8008A6E4",
+   "symbol": "TRKDoConnect",
    "agent": "small1-codex-714",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287959,7 +287959,7 @@
   },
   {
    "id": 7755,
-   "symbol": "fn_8008A91C",
+   "symbol": "HandleCloseFileSupportRequest",
    "agent": "small1-codex-715",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287980,7 +287980,7 @@
   },
   {
    "id": 7756,
-   "symbol": "fn_8008AF58",
+   "symbol": "TRKDoNotifyStopped",
    "agent": "small1-codex-716",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288001,7 +288001,7 @@
   },
   {
    "id": 7757,
-   "symbol": "fn_8008AFF0",
+   "symbol": "TRK_flush_cache",
    "agent": "small1-codex-717",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288043,7 +288043,7 @@
   },
   {
    "id": 7759,
-   "symbol": "fn_8008B6CC",
+   "symbol": "TRKTargetStepOutOfRange",
    "agent": "small1-codex-722",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288064,7 +288064,7 @@
   },
   {
    "id": 7760,
-   "symbol": "fn_8008B830",
+   "symbol": "TRKTargetAddExceptionInfo",
    "agent": "small1-codex-723",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288085,7 +288085,7 @@
   },
   {
    "id": 7761,
-   "symbol": "fn_8008B8B4",
+   "symbol": "TRKTargetAddStopInfo",
    "agent": "small1-codex-724",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288127,7 +288127,7 @@
   },
   {
    "id": 7763,
-   "symbol": "fn_8008CB20",
+   "symbol": "TRKAccessFile",
    "agent": "small1-codex-727",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288169,7 +288169,7 @@
   },
   {
    "id": 7765,
-   "symbol": "fn_8008CB28",
+   "symbol": "TRKOpenFile",
    "agent": "small1-codex-728",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288190,7 +288190,7 @@
   },
   {
    "id": 7766,
-   "symbol": "fn_8008CB38",
+   "symbol": "TRKPositionFile",
    "agent": "small1-codex-730",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288211,7 +288211,7 @@
   },
   {
    "id": 7767,
-   "symbol": "fn_8008CB30",
+   "symbol": "TRKCloseFile",
    "agent": "small1-codex-729",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288295,7 +288295,7 @@
   },
   {
    "id": 7771,
-   "symbol": "fn_8008D398",
+   "symbol": "TRKWriteUARTN",
    "agent": "small1-codex-735",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288316,7 +288316,7 @@
   },
   {
    "id": 7772,
-   "symbol": "fn_8008D3D4",
+   "symbol": "TRKReadUARTN",
    "agent": "small1-codex-736",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288337,7 +288337,7 @@
   },
   {
    "id": 7773,
-   "symbol": "fn_8008D410",
+   "symbol": "TRKPollUART",
    "agent": "small1-codex-737",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288358,7 +288358,7 @@
   },
   {
    "id": 7774,
-   "symbol": "fn_8008D440",
+   "symbol": "EnableEXI2Interrupts",
    "agent": "small1-codex-738",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288400,7 +288400,7 @@
   },
   {
    "id": 7776,
-   "symbol": "fn_8008DAA8",
+   "symbol": "__write_file",
    "agent": "small1-codex-741",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288421,7 +288421,7 @@
   },
   {
    "id": 7777,
-   "symbol": "fn_8008DB5C",
+   "symbol": "__read_file",
    "agent": "small1-codex-742",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288463,7 +288463,7 @@
   },
   {
    "id": 7779,
-   "symbol": "fn_8008D7CC",
+   "symbol": "__position_file",
    "agent": "small1-codex-740",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288484,7 +288484,7 @@
   },
   {
    "id": 7780,
-   "symbol": "fn_8008DC10",
+   "symbol": "__TRK_write_console",
    "agent": "small1-codex-743",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288589,7 +288589,7 @@
   },
   {
    "id": 7785,
-   "symbol": "fn_8008EB8C",
+   "symbol": "AmcEXISetExiCallback",
    "agent": "small1-codex-750",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288610,7 +288610,7 @@
   },
   {
    "id": 7786,
-   "symbol": "fn_8008EB4C",
+   "symbol": "AmcEXIClearInterrupts",
    "agent": "small1-codex-749",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288631,7 +288631,7 @@
   },
   {
    "id": 7787,
-   "symbol": "fn_8008EBF8",
+   "symbol": "AmcEXISelect",
    "agent": "small1-codex-751",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288652,7 +288652,7 @@
   },
   {
    "id": 7788,
-   "symbol": "fn_8008ECE0",
+   "symbol": "AmcDebugIntHandler",
    "agent": "small1-codex-752",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288673,7 +288673,7 @@
   },
   {
    "id": 7789,
-   "symbol": "fn_8008EDB0",
+   "symbol": "EXI2_CallBack",
    "agent": "small1-codex-754",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288694,7 +288694,7 @@
   },
   {
    "id": 7790,
-   "symbol": "fn_8008EDF0",
+   "symbol": "EXI2_Init",
    "agent": "small1-codex-755",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288736,7 +288736,7 @@
   },
   {
    "id": 7792,
-   "symbol": "fn_8008ED70",
+   "symbol": "AmcEXIInit",
    "agent": "small1-codex-753",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -290752,7 +290752,7 @@
   },
   {
    "id": 7888,
-   "symbol": "fn_8008944C",
+   "symbol": "TRKProcessInput",
    "agent": "spell",
    "harness": "fzgx",
    "model": "spell",
@@ -290878,7 +290878,7 @@
   },
   {
    "id": 7894,
-   "symbol": "fn_8008A614",
+   "symbol": "TRKDoReset",
    "agent": "spell",
    "harness": "fzgx",
    "model": "spell",
@@ -292705,7 +292705,7 @@
   },
   {
    "id": 7981,
-   "symbol": "fn_8008CB38",
+   "symbol": "TRKPositionFile",
    "agent": "luna128-codex-7",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -292747,7 +292747,7 @@
   },
   {
    "id": 7983,
-   "symbol": "fn_8008CB20",
+   "symbol": "TRKAccessFile",
    "agent": "luna128-codex-4",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -292852,7 +292852,7 @@
   },
   {
    "id": 7988,
-   "symbol": "fn_8008CB30",
+   "symbol": "TRKCloseFile",
    "agent": "luna128-codex-6",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -292936,7 +292936,7 @@
   },
   {
    "id": 7992,
-   "symbol": "fn_8008CB28",
+   "symbol": "TRKOpenFile",
    "agent": "luna128-codex-5",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -293692,7 +293692,7 @@
   },
   {
    "id": 8028,
-   "symbol": "fn_800035C0",
+   "symbol": "TRK_memcpy",
    "agent": "luna128-codex-52",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -294154,7 +294154,7 @@
   },
   {
    "id": 8050,
-   "symbol": "fn_80003590",
+   "symbol": "TRK_memset",
    "agent": "luna128b-codex-38",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -294427,7 +294427,7 @@
   },
   {
    "id": 8063,
-   "symbol": "fn_80005518",
+   "symbol": "__TRK_reset",
    "agent": "luna128b-codex-22",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -295309,7 +295309,7 @@
   },
   {
    "id": 8105,
-   "symbol": "fn_8008AFF0",
+   "symbol": "TRK_flush_cache",
    "agent": "luna128b-codex-72",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -295834,7 +295834,7 @@
   },
   {
    "id": 8130,
-   "symbol": "fn_8008ED70",
+   "symbol": "AmcEXIInit",
    "agent": "luna128b-codex-98",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -295876,7 +295876,7 @@
   },
   {
    "id": 8132,
-   "symbol": "fn_8008EB4C",
+   "symbol": "AmcEXIClearInterrupts",
    "agent": "luna128b-codex-97",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -297388,7 +297388,7 @@
   },
   {
    "id": 8204,
-   "symbol": "fn_8008ECE0",
+   "symbol": "AmcDebugIntHandler",
    "agent": "luna128b-codex-178",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -299131,7 +299131,7 @@
   },
   {
    "id": 8287,
-   "symbol": "fn_800035C0",
+   "symbol": "TRK_memcpy",
    "agent": "luna128c-codex-5",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -299194,7 +299194,7 @@
   },
   {
    "id": 8290,
-   "symbol": "fn_8008ECE0",
+   "symbol": "AmcDebugIntHandler",
    "agent": "luna128c-codex-22",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -299530,7 +299530,7 @@
   },
   {
    "id": 8306,
-   "symbol": "fn_8008A5BC",
+   "symbol": "TRKDoOverride",
    "agent": "luna128c-codex-56",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -300601,7 +300601,7 @@
   },
   {
    "id": 8357,
-   "symbol": "fn_8008A6E4",
+   "symbol": "TRKDoConnect",
    "agent": "luna128c-codex-105",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -301588,7 +301588,7 @@
   },
   {
    "id": 8404,
-   "symbol": "fn_8008EC78",
+   "symbol": "AmcEXIDeselect",
    "agent": "luna128c-codex-133",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -301735,7 +301735,7 @@
   },
   {
    "id": 8411,
-   "symbol": "fn_8008EB8C",
+   "symbol": "AmcEXISetExiCallback",
    "agent": "luna128c-codex-159",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -302932,7 +302932,7 @@
   },
   {
    "id": 8468,
-   "symbol": "fn_8008A66C",
+   "symbol": "TRKDoDisconnect",
    "agent": "luna128c-codex-218",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -304150,7 +304150,7 @@
   },
   {
    "id": 8526,
-   "symbol": "fn_8008EBF8",
+   "symbol": "AmcEXISelect",
    "agent": "luna128c-codex-278",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -304591,7 +304591,7 @@
   },
   {
    "id": 8547,
-   "symbol": "fn_80005518",
+   "symbol": "__TRK_reset",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -304633,7 +304633,7 @@
   },
   {
    "id": 8549,
-   "symbol": "fn_80003590",
+   "symbol": "TRK_memset",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -315826,7 +315826,7 @@
   },
   {
    "id": 9082,
-   "symbol": "fn_8008C87C",
+   "symbol": "TRKValidMemory32",
    "agent": "sdk90-luna-20260909-235835-codex-22",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -316078,7 +316078,7 @@
   },
   {
    "id": 9094,
-   "symbol": "fn_8008BFB4",
+   "symbol": "TRKTargetAccessExtended1",
    "agent": "sdk90-luna-20260909-235835-codex-44",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -316981,7 +316981,7 @@
   },
   {
    "id": 9137,
-   "symbol": "fn_8008EB4C",
+   "symbol": "AmcEXIClearInterrupts",
    "agent": "near95-under500-20260910-001452-codex-1",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -317422,7 +317422,7 @@
   },
   {
    "id": 9158,
-   "symbol": "fn_8008B830",
+   "symbol": "TRKTargetAddExceptionInfo",
    "agent": "near95-under500-20260910-001452-codex-40",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -319354,7 +319354,7 @@
   },
   {
    "id": 9250,
-   "symbol": "fn_8008AA04",
+   "symbol": "HandleOpenFileSupportRequest",
    "agent": "near95-under500-20260910-001452-codex-126",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -322756,7 +322756,7 @@
   },
   {
    "id": 9412,
-   "symbol": "fn_8008EB4C",
+   "symbol": "AmcEXIClearInterrupts",
    "agent": "deterministic-repair",
    "harness": null,
    "model": null,
@@ -323281,7 +323281,7 @@
   },
   {
    "id": 9437,
-   "symbol": "fn_8008EB4C",
+   "symbol": "AmcEXIClearInterrupts",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-1",
    "harness": null,
    "model": null,
@@ -323806,7 +323806,7 @@
   },
   {
    "id": 9462,
-   "symbol": "fn_8008B830",
+   "symbol": "TRKTargetAddExceptionInfo",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-40",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -324877,7 +324877,7 @@
   },
   {
    "id": 9513,
-   "symbol": "fn_8008EB4C",
+   "symbol": "AmcEXIClearInterrupts",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-1",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -325339,7 +325339,7 @@
   },
   {
    "id": 9535,
-   "symbol": "fn_8008B830",
+   "symbol": "TRKTargetAddExceptionInfo",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-40",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -326074,7 +326074,7 @@
   },
   {
    "id": 9570,
-   "symbol": "fn_8008AA04",
+   "symbol": "HandleOpenFileSupportRequest",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-126",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -330526,7 +330526,7 @@
   },
   {
    "id": 9782,
-   "symbol": "fn_8008B830",
+   "symbol": "TRKTargetAddExceptionInfo",
    "agent": "shadow-deepseek-near95-retry-20260910-084656-codex-19",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -330715,7 +330715,7 @@
   },
   {
    "id": 9791,
-   "symbol": "fn_8008EB4C",
+   "symbol": "AmcEXIClearInterrupts",
    "agent": "shadow-deepseek-near95-retry-20260910-084656-codex-1",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -334369,7 +334369,7 @@
   },
   {
    "id": 9965,
-   "symbol": "fn_8008EB4C",
+   "symbol": "AmcEXIClearInterrupts",
    "agent": "shadow-deepseek-near95-final-20260910-091420-codex-1",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -335377,7 +335377,7 @@
   },
   {
    "id": 10013,
-   "symbol": "fn_8008AA04",
+   "symbol": "HandleOpenFileSupportRequest",
    "agent": "deepseek-import-fn_8008AA04",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -336301,7 +336301,7 @@
   },
   {
    "id": 10057,
-   "symbol": "fn_8008E21C",
+   "symbol": "CircleBufferWriteBytes",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-21",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -336889,7 +336889,7 @@
   },
   {
    "id": 10085,
-   "symbol": "fn_8008A80C",
+   "symbol": "HandlePositionFileSupportRequest",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-28",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -337246,7 +337246,7 @@
   },
   {
    "id": 10102,
-   "symbol": "fn_8008EED8",
+   "symbol": "EXI2_Poll",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-22",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -337330,7 +337330,7 @@
   },
   {
    "id": 10106,
-   "symbol": "fn_8008F29C",
+   "symbol": "EXI2_WriteN",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-126",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -337876,7 +337876,7 @@
   },
   {
    "id": 10132,
-   "symbol": "fn_800894FC",
+   "symbol": "TRKTestForPacket",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-53",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -337981,7 +337981,7 @@
   },
   {
    "id": 10137,
-   "symbol": "fn_8008D92C",
+   "symbol": "__open_file",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-100",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -338149,7 +338149,7 @@
   },
   {
    "id": 10145,
-   "symbol": "fn_8008E114",
+   "symbol": "CircleBufferReadBytes",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-20",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -340879,7 +340879,7 @@
   },
   {
    "id": 10275,
-   "symbol": "fn_8008F29C",
+   "symbol": "EXI2_WriteN",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-124",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -342706,7 +342706,7 @@
   },
   {
    "id": 10362,
-   "symbol": "fn_8008D92C",
+   "symbol": "__open_file",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-166",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -343966,7 +343966,7 @@
   },
   {
    "id": 10422,
-   "symbol": "fn_800894FC",
+   "symbol": "TRKTestForPacket",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-228",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -345373,7 +345373,7 @@
   },
   {
    "id": 10489,
-   "symbol": "fn_8008EED8",
+   "symbol": "EXI2_Poll",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-292",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -347515,7 +347515,7 @@
   },
   {
    "id": 10591,
-   "symbol": "fn_8008EDF0",
+   "symbol": "EXI2_Init",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-383",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -348775,7 +348775,7 @@
   },
   {
    "id": 10651,
-   "symbol": "fn_8008983C",
+   "symbol": "TRKDoSetOption",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-433",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -350581,7 +350581,7 @@
   },
   {
    "id": 10737,
-   "symbol": "fn_8008EBF8",
+   "symbol": "AmcEXISelect",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-497",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -354214,7 +354214,7 @@
   },
   {
    "id": 10910,
-   "symbol": "fn_8008F29C",
+   "symbol": "EXI2_WriteN",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-64",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -355705,7 +355705,7 @@
   },
   {
    "id": 10981,
-   "symbol": "fn_8008D92C",
+   "symbol": "__open_file",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-135",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -357952,7 +357952,7 @@
   },
   {
    "id": 11088,
-   "symbol": "fn_8008EED8",
+   "symbol": "EXI2_Poll",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-242",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -359401,7 +359401,7 @@
   },
   {
    "id": 11157,
-   "symbol": "fn_8008EDF0",
+   "symbol": "EXI2_Init",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-311",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -360136,7 +360136,7 @@
   },
   {
    "id": 11192,
-   "symbol": "fn_8008983C",
+   "symbol": "TRKDoSetOption",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-346",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -361081,7 +361081,7 @@
   },
   {
    "id": 11237,
-   "symbol": "fn_8008EBF8",
+   "symbol": "AmcEXISelect",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-391",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -363622,7 +363622,7 @@
   },
   {
    "id": 11358,
-   "symbol": "fn_8008CB30",
+   "symbol": "TRKCloseFile",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-5",
    "harness": null,
    "model": null,
@@ -363643,7 +363643,7 @@
   },
   {
    "id": 11359,
-   "symbol": "fn_8008CB38",
+   "symbol": "TRKPositionFile",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-6",
    "harness": null,
    "model": null,
@@ -363685,7 +363685,7 @@
   },
   {
    "id": 11361,
-   "symbol": "fn_8008CB28",
+   "symbol": "TRKOpenFile",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-4",
    "harness": null,
    "model": null,
@@ -363706,7 +363706,7 @@
   },
   {
    "id": 11362,
-   "symbol": "fn_8008CB20",
+   "symbol": "TRKAccessFile",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-3",
    "harness": null,
    "model": null,
@@ -364126,7 +364126,7 @@
   },
   {
    "id": 11382,
-   "symbol": "fn_800035C0",
+   "symbol": "TRK_memcpy",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-24",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -364714,7 +364714,7 @@
   },
   {
    "id": 11410,
-   "symbol": "fn_8008AFF0",
+   "symbol": "TRK_flush_cache",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-53",
    "harness": null,
    "model": null,
@@ -365071,7 +365071,7 @@
   },
   {
    "id": 11427,
-   "symbol": "fn_8008ED70",
+   "symbol": "AmcEXIInit",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-70",
    "harness": null,
    "model": null,
@@ -365785,7 +365785,7 @@
   },
   {
    "id": 11461,
-   "symbol": "fn_8008ECE0",
+   "symbol": "AmcDebugIntHandler",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-104",
    "harness": null,
    "model": null,
@@ -367087,7 +367087,7 @@
   },
   {
    "id": 11523,
-   "symbol": "fn_8008EB8C",
+   "symbol": "AmcEXISetExiCallback",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-166",
    "harness": null,
    "model": null,
@@ -368410,7 +368410,7 @@
   },
   {
    "id": 11586,
-   "symbol": "fn_8008EBF8",
+   "symbol": "AmcEXISelect",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-229",
    "harness": null,
    "model": null,
@@ -369040,7 +369040,7 @@
   },
   {
    "id": 11616,
-   "symbol": "fn_8008963C",
+   "symbol": "usr_puts_serial",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-259",
    "harness": null,
    "model": null,
@@ -369460,7 +369460,7 @@
   },
   {
    "id": 11636,
-   "symbol": "fn_8008B8B4",
+   "symbol": "TRKTargetAddStopInfo",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-279",
    "harness": null,
    "model": null,
@@ -372085,7 +372085,7 @@
   },
   {
    "id": 11761,
-   "symbol": "fn_8008983C",
+   "symbol": "TRKDoSetOption",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-404",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -372106,7 +372106,7 @@
   },
   {
    "id": 11762,
-   "symbol": "fn_800898E4",
+   "symbol": "TRKDoStop",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-405",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -372127,7 +372127,7 @@
   },
   {
    "id": 11763,
-   "symbol": "fn_8008A764",
+   "symbol": "OutputData",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-406",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -373072,7 +373072,7 @@
   },
   {
    "id": 11808,
-   "symbol": "fn_8008DB5C",
+   "symbol": "__read_file",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-451",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -373765,7 +373765,7 @@
   },
   {
    "id": 11841,
-   "symbol": "fn_8008DC10",
+   "symbol": "__TRK_write_console",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-484",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -373786,7 +373786,7 @@
   },
   {
    "id": 11842,
-   "symbol": "fn_8008DCCC",
+   "symbol": "__read_console",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-485",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -373807,7 +373807,7 @@
   },
   {
    "id": 11843,
-   "symbol": "fn_8008EDF0",
+   "symbol": "EXI2_Init",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-486",
    "harness": null,
    "model": null,
@@ -376159,7 +376159,7 @@
   },
   {
    "id": 11955,
-   "symbol": "fn_8008D7CC",
+   "symbol": "__position_file",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-598",
    "harness": null,
    "model": null,
@@ -376999,7 +376999,7 @@
   },
   {
    "id": 11995,
-   "symbol": "fn_8008A91C",
+   "symbol": "HandleCloseFileSupportRequest",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-638",
    "harness": null,
    "model": null,
@@ -377629,7 +377629,7 @@
   },
   {
    "id": 12025,
-   "symbol": "fn_8008CB20",
+   "symbol": "TRKAccessFile",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-1",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -377650,7 +377650,7 @@
   },
   {
    "id": 12026,
-   "symbol": "fn_8008CB28",
+   "symbol": "TRKOpenFile",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-2",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -377671,7 +377671,7 @@
   },
   {
    "id": 12027,
-   "symbol": "fn_8008CB30",
+   "symbol": "TRKCloseFile",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-3",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -377734,7 +377734,7 @@
   },
   {
    "id": 12030,
-   "symbol": "fn_8008CB38",
+   "symbol": "TRKPositionFile",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-4",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -378259,7 +378259,7 @@
   },
   {
    "id": 12055,
-   "symbol": "fn_8008AFF0",
+   "symbol": "TRK_flush_cache",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-31",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -378427,7 +378427,7 @@
   },
   {
    "id": 12063,
-   "symbol": "fn_8008ED70",
+   "symbol": "AmcEXIInit",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-39",
    "harness": null,
    "model": null,
@@ -378868,7 +378868,7 @@
   },
   {
    "id": 12084,
-   "symbol": "fn_8008ECE0",
+   "symbol": "AmcDebugIntHandler",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-60",
    "harness": null,
    "model": null,
@@ -379834,7 +379834,7 @@
   },
   {
    "id": 12130,
-   "symbol": "fn_8008EB8C",
+   "symbol": "AmcEXISetExiCallback",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-106",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -380800,7 +380800,7 @@
   },
   {
    "id": 12176,
-   "symbol": "fn_8008EBF8",
+   "symbol": "AmcEXISelect",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-152",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -381367,7 +381367,7 @@
   },
   {
    "id": 12203,
-   "symbol": "fn_8008963C",
+   "symbol": "usr_puts_serial",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-179",
    "harness": null,
    "model": null,
@@ -381724,7 +381724,7 @@
   },
   {
    "id": 12220,
-   "symbol": "fn_8008B8B4",
+   "symbol": "TRKTargetAddStopInfo",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-196",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -384769,7 +384769,7 @@
   },
   {
    "id": 12365,
-   "symbol": "fn_8008EDF0",
+   "symbol": "EXI2_Init",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-341",
    "harness": null,
    "model": null,
@@ -386701,7 +386701,7 @@
   },
   {
    "id": 12457,
-   "symbol": "fn_8008D7CC",
+   "symbol": "__position_file",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-433",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -387541,7 +387541,7 @@
   },
   {
    "id": 12497,
-   "symbol": "fn_8008A91C",
+   "symbol": "HandleCloseFileSupportRequest",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-473",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -389410,7 +389410,7 @@
   },
   {
    "id": 12586,
-   "symbol": "fn_8008EED8",
+   "symbol": "EXI2_Poll",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-562",
    "harness": null,
    "model": null,
@@ -391762,7 +391762,7 @@
   },
   {
    "id": 12698,
-   "symbol": "fn_8008D028",
+   "symbol": "__TRK_copy_vectors",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-674",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -393463,7 +393463,7 @@
   },
   {
    "id": 12779,
-   "symbol": "fn_8008C730",
+   "symbol": "TRKTargetAccessMemory",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-755",
    "harness": null,
    "model": null,
@@ -393631,7 +393631,7 @@
   },
   {
    "id": 12787,
-   "symbol": "fn_8008CB38",
+   "symbol": "TRKPositionFile",
    "agent": "deepseek-start-stop-20260911-020749-codex-1",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -393925,7 +393925,7 @@
   },
   {
    "id": 12801,
-   "symbol": "fn_8008ED70",
+   "symbol": "AmcEXIInit",
    "agent": "deepseek-start-stop-20260911-020749-codex-17",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -394240,7 +394240,7 @@
   },
   {
    "id": 12816,
-   "symbol": "fn_8008ECE0",
+   "symbol": "AmcDebugIntHandler",
    "agent": "deepseek-start-stop-20260911-020749-codex-32",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -394261,7 +394261,7 @@
   },
   {
    "id": 12817,
-   "symbol": "fn_8008CB38",
+   "symbol": "TRKPositionFile",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-3",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -394597,7 +394597,7 @@
   },
   {
    "id": 12833,
-   "symbol": "fn_8008ED70",
+   "symbol": "AmcEXIInit",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-17",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -394912,7 +394912,7 @@
   },
   {
    "id": 12848,
-   "symbol": "fn_8008ECE0",
+   "symbol": "AmcDebugIntHandler",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-32",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -396172,7 +396172,7 @@
   },
   {
    "id": 12908,
-   "symbol": "fn_8008EBF8",
+   "symbol": "AmcEXISelect",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-92",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -396508,7 +396508,7 @@
   },
   {
    "id": 12924,
-   "symbol": "fn_8008963C",
+   "symbol": "usr_puts_serial",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-107",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -398629,7 +398629,7 @@
   },
   {
    "id": 13025,
-   "symbol": "fn_8008EDF0",
+   "symbol": "EXI2_Init",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-209",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -401947,7 +401947,7 @@
   },
   {
    "id": 13183,
-   "symbol": "fn_8008EED8",
+   "symbol": "EXI2_Poll",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-367",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -404005,7 +404005,7 @@
   },
   {
    "id": 13281,
-   "symbol": "fn_8008D028",
+   "symbol": "__TRK_copy_vectors",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-466",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -405727,7 +405727,7 @@
   },
   {
    "id": 13363,
-   "symbol": "fn_8008C730",
+   "symbol": "TRKTargetAccessMemory",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-547",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -410557,7 +410557,7 @@
   },
   {
    "id": 13593,
-   "symbol": "fn_8008E9B4",
+   "symbol": "AmcEXISync",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-777",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -411544,7 +411544,7 @@
   },
   {
    "id": 13640,
-   "symbol": "fn_8008F29C",
+   "symbol": "EXI2_WriteN",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-824",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -413434,7 +413434,7 @@
   },
   {
    "id": 13730,
-   "symbol": "fn_8008AB20",
+   "symbol": "TRKRequestSend",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-914",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -413980,7 +413980,7 @@
   },
   {
    "id": 13756,
-   "symbol": "fn_8008A3C0",
+   "symbol": "TRKDoReadMemory",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-940",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -414232,7 +414232,7 @@
   },
   {
    "id": 13768,
-   "symbol": "fn_8008A1CC",
+   "symbol": "TRKDoWriteMemory",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-952",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -416731,7 +416731,7 @@
   },
   {
    "id": 13887,
-   "symbol": "fn_8008D028",
+   "symbol": "__TRK_copy_vectors",
    "agent": "deterministic-fixup",
    "harness": "fixup",
    "model": null,
@@ -417277,7 +417277,7 @@
   },
   {
    "id": 13913,
-   "symbol": "fn_8008CB20",
+   "symbol": "TRKAccessFile",
    "agent": "all-none-20260911-codex-2",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -417319,7 +417319,7 @@
   },
   {
    "id": 13915,
-   "symbol": "fn_8008CB28",
+   "symbol": "TRKOpenFile",
    "agent": "all-none-20260911-codex-3",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -417340,7 +417340,7 @@
   },
   {
    "id": 13916,
-   "symbol": "fn_8008CB30",
+   "symbol": "TRKCloseFile",
    "agent": "all-none-20260911-codex-4",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -417382,7 +417382,7 @@
   },
   {
    "id": 13918,
-   "symbol": "fn_8008CB38",
+   "symbol": "TRKPositionFile",
    "agent": "all-none-20260911-codex-5",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -418180,7 +418180,7 @@
   },
   {
    "id": 13956,
-   "symbol": "fn_8008AFF0",
+   "symbol": "TRK_flush_cache",
    "agent": "all-none-20260911-codex-44",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -418453,7 +418453,7 @@
   },
   {
    "id": 13969,
-   "symbol": "fn_8008ED70",
+   "symbol": "AmcEXIInit",
    "agent": "all-none-20260911-codex-57",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -419041,7 +419041,7 @@
   },
   {
    "id": 13997,
-   "symbol": "fn_8008ECE0",
+   "symbol": "AmcDebugIntHandler",
    "agent": "all-none-20260911-codex-85",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -420994,7 +420994,7 @@
   },
   {
    "id": 14090,
-   "symbol": "fn_8008EBF8",
+   "symbol": "AmcEXISelect",
    "agent": "all-none-20260911-codex-178",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -421477,7 +421477,7 @@
   },
   {
    "id": 14113,
-   "symbol": "fn_8008963C",
+   "symbol": "usr_puts_serial",
    "agent": "all-none-20260911-codex-201",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -423703,7 +423703,7 @@
   },
   {
    "id": 14219,
-   "symbol": "fn_8008983C",
+   "symbol": "TRKDoSetOption",
    "agent": "all-none-20260911-codex-307",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -423724,7 +423724,7 @@
   },
   {
    "id": 14220,
-   "symbol": "fn_8008A764",
+   "symbol": "OutputData",
    "agent": "all-none-20260911-codex-308",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -424900,7 +424900,7 @@
   },
   {
    "id": 14276,
-   "symbol": "fn_8008EDF0",
+   "symbol": "EXI2_Init",
    "agent": "all-none-20260911-codex-364",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -428533,7 +428533,7 @@
   },
   {
    "id": 14449,
-   "symbol": "fn_8008EED8",
+   "symbol": "EXI2_Poll",
    "agent": "all-none-20260911-codex-537",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -429037,7 +429037,7 @@
   },
   {
    "id": 14473,
-   "symbol": "fn_8008CB28",
+   "symbol": "TRKOpenFile",
    "agent": "all-none-fixed-20260911-codex-3",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -429058,7 +429058,7 @@
   },
   {
    "id": 14474,
-   "symbol": "fn_8008CB30",
+   "symbol": "TRKCloseFile",
    "agent": "all-none-fixed-20260911-codex-4",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -429079,7 +429079,7 @@
   },
   {
    "id": 14475,
-   "symbol": "fn_8008CB38",
+   "symbol": "TRKPositionFile",
    "agent": "all-none-fixed-20260911-codex-6",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -429100,7 +429100,7 @@
   },
   {
    "id": 14476,
-   "symbol": "fn_8008CB20",
+   "symbol": "TRKAccessFile",
    "agent": "all-none-fixed-20260911-codex-1",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -429835,7 +429835,7 @@
   },
   {
    "id": 14511,
-   "symbol": "fn_8008AFF0",
+   "symbol": "TRK_flush_cache",
    "agent": "all-none-fixed-20260911-codex-42",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -430129,7 +430129,7 @@
   },
   {
    "id": 14525,
-   "symbol": "fn_8008ED70",
+   "symbol": "AmcEXIInit",
    "agent": "all-none-fixed-20260911-codex-55",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -430717,7 +430717,7 @@
   },
   {
    "id": 14553,
-   "symbol": "fn_8008ECE0",
+   "symbol": "AmcDebugIntHandler",
    "agent": "all-none-fixed-20260911-codex-83",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -432586,7 +432586,7 @@
   },
   {
    "id": 14642,
-   "symbol": "fn_8008EBF8",
+   "symbol": "AmcEXISelect",
    "agent": "all-none-fixed-20260911-codex-172",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -433069,7 +433069,7 @@
   },
   {
    "id": 14665,
-   "symbol": "fn_8008963C",
+   "symbol": "usr_puts_serial",
    "agent": "all-none-fixed-20260911-codex-195",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -435190,7 +435190,7 @@
   },
   {
    "id": 14766,
-   "symbol": "fn_8008983C",
+   "symbol": "TRKDoSetOption",
    "agent": "all-none-fixed-20260911-codex-296",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -435211,7 +435211,7 @@
   },
   {
    "id": 14767,
-   "symbol": "fn_8008A764",
+   "symbol": "OutputData",
    "agent": "all-none-fixed-20260911-codex-297",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -436345,7 +436345,7 @@
   },
   {
    "id": 14821,
-   "symbol": "fn_8008EDF0",
+   "symbol": "EXI2_Init",
    "agent": "all-none-fixed-20260911-codex-351",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -439873,7 +439873,7 @@
   },
   {
    "id": 14989,
-   "symbol": "fn_8008EED8",
+   "symbol": "EXI2_Poll",
    "agent": "all-none-fixed-20260911-codex-519",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -447601,7 +447601,7 @@
   },
   {
    "id": 15357,
-   "symbol": "fn_8008E9B4",
+   "symbol": "AmcEXISync",
    "agent": "all-none-fixed-20260911-codex-887",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -448462,7 +448462,7 @@
   },
   {
    "id": 15398,
-   "symbol": "fn_8008F29C",
+   "symbol": "EXI2_WriteN",
    "agent": "all-none-fixed-20260911-codex-928",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -450247,7 +450247,7 @@
   },
   {
    "id": 15483,
-   "symbol": "fn_8008AB20",
+   "symbol": "TRKRequestSend",
    "agent": "all-none-fixed-20260911-codex-1013",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -450772,7 +450772,7 @@
   },
   {
    "id": 15508,
-   "symbol": "fn_8008A3C0",
+   "symbol": "TRKDoReadMemory",
    "agent": "all-none-fixed-20260911-codex-1038",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -451024,7 +451024,7 @@
   },
   {
    "id": 15520,
-   "symbol": "fn_8008A1CC",
+   "symbol": "TRKDoWriteMemory",
    "agent": "all-none-fixed-20260911-codex-1050",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -453397,7 +453397,7 @@
   },
   {
    "id": 15633,
-   "symbol": "fn_8008998C",
+   "symbol": "TRKDoStep",
    "agent": "all-none-fixed-20260911-codex-1163",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -454909,7 +454909,7 @@
   },
   {
    "id": 15705,
-   "symbol": "fn_8008AD00",
+   "symbol": "TRKSuppAccessFile",
    "agent": "all-none-fixed-20260911-codex-1235",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -455035,7 +455035,7 @@
   },
   {
    "id": 15711,
-   "symbol": "fn_8008E770",
+   "symbol": "AmcEXIImm",
    "agent": "all-none-fixed-20260911-codex-1241",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -458122,7 +458122,7 @@
   },
   {
    "id": 15858,
-   "symbol": "fn_80089C5C",
+   "symbol": "TRKDoWriteRegisters",
    "agent": "all-none-fixed-20260911-codex-1388",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -459613,7 +459613,7 @@
   },
   {
    "id": 15929,
-   "symbol": "fn_8008EFE0",
+   "symbol": "EXI2_ReadN",
    "agent": "all-none-fixed-20260911-codex-1459",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -462049,7 +462049,7 @@
   },
   {
    "id": 16045,
-   "symbol": "fn_8008AD00",
+   "symbol": "TRKSuppAccessFile",
    "agent": "all-none-workers-20260911-codex-74",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -462133,7 +462133,7 @@
   },
   {
    "id": 16049,
-   "symbol": "fn_8008E770",
+   "symbol": "AmcEXIImm",
    "agent": "all-none-workers-20260911-codex-77",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -463624,7 +463624,7 @@
   },
   {
    "id": 16120,
-   "symbol": "fn_80089C5C",
+   "symbol": "TRKDoWriteRegisters",
    "agent": "all-none-workers-20260911-codex-148",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -464800,7 +464800,7 @@
   },
   {
    "id": 16176,
-   "symbol": "fn_8008EFE0",
+   "symbol": "EXI2_ReadN",
    "agent": "all-none-workers-20260911-codex-204",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -466039,7 +466039,7 @@
   },
   {
    "id": 16235,
-   "symbol": "fn_80089EEC",
+   "symbol": "TRKDoReadRegisters",
    "agent": "all-none-workers-20260911-codex-263",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -473410,7 +473410,7 @@
   },
   {
    "id": 16586,
-   "symbol": "fn_8008BB7C",
+   "symbol": "TRKTargetAccessExtended2",
    "agent": "all-none-workers-20260911-codex-614",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -475342,7 +475342,7 @@
   },
   {
    "id": 16678,
-   "symbol": "fn_8008C124",
+   "symbol": "TRKTargetAccessFP",
    "agent": "all-none-workers-20260911-codex-706",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -495187,7 +495187,7 @@
   },
   {
    "id": 17623,
-   "symbol": "fn_8008EDF0",
+   "symbol": "EXI2_Init",
    "agent": "claude-probe",
    "harness": null,
    "model": null,
@@ -510832,7 +510832,7 @@
   },
   {
    "id": 18368,
-   "symbol": "fn_8008E9B4",
+   "symbol": "AmcEXISync",
    "agent": "fleet-v2-cline-1790879509323764486-cline-1",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -518329,7 +518329,7 @@
   },
   {
    "id": 18725,
-   "symbol": "fn_8008983C",
+   "symbol": "TRKDoSetOption",
    "agent": "fleet-v2-cline-1790886934450554281-cline-5",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -518560,7 +518560,7 @@
   },
   {
    "id": 18736,
-   "symbol": "fn_8008EBF8",
+   "symbol": "AmcEXISelect",
    "agent": "fleet-v2-agy-1790887106712388821-agy-1",
    "harness": "agy",
    "model": null,
@@ -523369,7 +523369,7 @@
   },
   {
    "id": 18965,
-   "symbol": "fn_8008983C",
+   "symbol": "TRKDoSetOption",
    "agent": "fleet-v2-cline-1790908993271855256-cline-14",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -525616,7 +525616,7 @@
   },
   {
    "id": 19072,
-   "symbol": "fn_8008983C",
+   "symbol": "TRKDoSetOption",
    "agent": "fleet-v2-cline-1790913000062709625-cline-15",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -526267,7 +526267,7 @@
   },
   {
    "id": 19103,
-   "symbol": "fn_8008EBF8",
+   "symbol": "AmcEXISelect",
    "agent": "fleet-v2-gpt-1790914505119165620-codex-1",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -527821,7 +527821,7 @@
   },
   {
    "id": 19177,
-   "symbol": "fn_8008EBF8",
+   "symbol": "AmcEXISelect",
    "agent": "fleet-v2-claude-1790917231859919957-claude-1",
    "harness": "claude",
    "model": "claude-opus-5-5",
@@ -530446,7 +530446,7 @@
   },
   {
    "id": 19302,
-   "symbol": "fn_8008F29C",
+   "symbol": "EXI2_WriteN",
    "agent": "fleet-v2-gpt-1790922962168791085-codex-1",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -530740,7 +530740,7 @@
   },
   {
    "id": 19316,
-   "symbol": "fn_8008EFE0",
+   "symbol": "EXI2_ReadN",
    "agent": "fleet-v2-cline-1790923878033981391-cline-1",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -533995,7 +533995,7 @@
   },
   {
    "id": 19471,
-   "symbol": "fn_8008E9B4",
+   "symbol": "AmcEXISync",
    "agent": "fleet-v2-gpt-1790935712643459569-codex-1",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -537649,7 +537649,7 @@
   },
   {
    "id": 19645,
-   "symbol": "fn_8008ED70",
+   "symbol": "AmcEXIInit",
    "agent": "fleet-v2-oc3-1790949624789743168-opencode-1",
    "harness": "opencode",
    "model": "opencode/space-bunny-free",
@@ -538951,7 +538951,7 @@
   },
   {
    "id": 19707,
-   "symbol": "fn_8008A764",
+   "symbol": "OutputData",
    "agent": "fleet-v2-cline-1790954667723763916-cline-10",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -539308,7 +539308,7 @@
   },
   {
    "id": 19724,
-   "symbol": "fn_8008E770",
+   "symbol": "AmcEXIImm",
    "agent": "fleet-v2-oc4-1790957031565494450-opencode-1",
    "harness": "opencode",
    "model": null,
@@ -540673,7 +540673,7 @@
   },
   {
    "id": 19789,
-   "symbol": "fn_8008A1CC",
+   "symbol": "TRKDoWriteMemory",
    "agent": "fleet-v2-cline-1790961443355749780-cline-8",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -541366,7 +541366,7 @@
   },
   {
    "id": 19822,
-   "symbol": "fn_8008AB20",
+   "symbol": "TRKRequestSend",
    "agent": "fleet-v2-gpt-1790962859163322410-codex-1",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -542164,7 +542164,7 @@
   },
   {
    "id": 19860,
-   "symbol": "fn_8008AD00",
+   "symbol": "TRKSuppAccessFile",
    "agent": "fleet-v2-oc1-1790965189960166878-opencode-2",
    "harness": "opencode",
    "model": "opencode/space-bunny-free",
@@ -545020,7 +545020,7 @@
   },
   {
    "id": 19996,
-   "symbol": "fn_8008EBF8",
+   "symbol": "AmcEXISelect",
    "agent": "fleet-v2-cline-1790974639777879595-cline-7",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -547939,7 +547939,7 @@
   },
   {
    "id": 20135,
-   "symbol": "fn_8008EED8",
+   "symbol": "EXI2_Poll",
    "agent": "fleet-v2-gpt-1790981872199328284-codex-1",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -548065,7 +548065,7 @@
   },
   {
    "id": 20141,
-   "symbol": "fn_8008EFE0",
+   "symbol": "EXI2_ReadN",
    "agent": "fleet-v2-gpt-1790982050545723385-codex-2",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -551341,7 +551341,7 @@
   },
   {
    "id": 20297,
-   "symbol": "fn_8008E9B4",
+   "symbol": "AmcEXISync",
    "agent": "fleet-v2-oc2-1790993036893941442-opencode-1",
    "harness": "opencode",
    "model": "opencode/space-bunny-free",
@@ -553588,7 +553588,7 @@
   },
   {
    "id": 20404,
-   "symbol": "fn_8008AD00",
+   "symbol": "TRKSuppAccessFile",
    "agent": "fleet-v2-cline-1790997072643187027-cline-5",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -553987,7 +553987,7 @@
   },
   {
    "id": 20423,
-   "symbol": "fn_8008A1CC",
+   "symbol": "TRKDoWriteMemory",
    "agent": "fleet-v2-cline-1791000378256497558-cline-5",
    "harness": null,
    "model": null,
@@ -554617,7 +554617,7 @@
   },
   {
    "id": 20453,
-   "symbol": "fn_8008ECE0",
+   "symbol": "AmcDebugIntHandler",
    "agent": "fleet-v2-gpt-1791001061796032364-codex-3",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -558754,7 +558754,7 @@
   },
   {
    "id": 20650,
-   "symbol": "fn_8008ED70",
+   "symbol": "AmcEXIInit",
    "agent": "fleet-v2-gpt-1791014130855092582-codex-4",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -559048,7 +559048,7 @@
   },
   {
    "id": 20664,
-   "symbol": "fn_8008A764",
+   "symbol": "OutputData",
    "agent": "fleet-v2-gpt-1791014659841491670-codex-3",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -560035,7 +560035,7 @@
   },
   {
    "id": 20711,
-   "symbol": "fn_8008EED8",
+   "symbol": "EXI2_Poll",
    "agent": "fleet-v2-cline-1791016886359526820-cline-11",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -561127,7 +561127,7 @@
   },
   {
    "id": 20763,
-   "symbol": "fn_8008E9B4",
+   "symbol": "AmcEXISync",
    "agent": "fleet-v2-cline-1791023825915284458-cline-1",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -561967,7 +561967,7 @@
   },
   {
    "id": 20803,
-   "symbol": "fn_80089C5C",
+   "symbol": "TRKDoWriteRegisters",
    "agent": "fleet-v2-cline-1791030388710975970-cline-6",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -562261,7 +562261,7 @@
   },
   {
    "id": 20817,
-   "symbol": "fn_8008998C",
+   "symbol": "TRKDoStep",
    "agent": "fleet-v2-gpt-1791031538464136987-codex-2",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -564634,7 +564634,7 @@
   },
   {
    "id": 20930,
-   "symbol": "fn_8008A1CC",
+   "symbol": "TRKDoWriteMemory",
    "agent": "fleet-v2-cline-1791042875201099860-cline-3",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -565390,7 +565390,7 @@
   },
   {
    "id": 20966,
-   "symbol": "fn_8008A1CC",
+   "symbol": "TRKDoWriteMemory",
    "agent": "fleet-v2-cline-1791044730479711500-cline-3",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -568456,7 +568456,7 @@
   },
   {
    "id": 21112,
-   "symbol": "fn_8008E9B4",
+   "symbol": "AmcEXISync",
    "agent": "fleet-v2-cline-1791051662767289014-cline-10",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -571417,7 +571417,7 @@
   },
   {
    "id": 21253,
-   "symbol": "fn_8008EED8",
+   "symbol": "EXI2_Poll",
    "agent": "fleet-v2-cline-1791056754015595120-cline-5",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -573811,7 +573811,7 @@
   },
   {
    "id": 21367,
-   "symbol": "fn_80089EEC",
+   "symbol": "TRKDoReadRegisters",
    "agent": "fleet-v2-gpt-1791067642273825263-codex-2",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -577696,7 +577696,7 @@
   },
   {
    "id": 21552,
-   "symbol": "fn_8008E9B4",
+   "symbol": "AmcEXISync",
    "agent": "fleet-v2-cline-1791089045277703586-cline-6",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -581245,7 +581245,7 @@
   },
   {
    "id": 21721,
-   "symbol": "fn_8008983C",
+   "symbol": "TRKDoSetOption",
    "agent": "fleet-v2-gpt-1791113703864016851-codex-2",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -596743,7 +596743,7 @@
   },
   {
    "id": 22459,
-   "symbol": "fn_8008BB7C",
+   "symbol": "TRKTargetAccessExtended2",
    "agent": "fleet-v2-agy-1791213696954286919-agy-1",
    "harness": "agy",
    "model": "gemini-3.8-flash-high",
@@ -605878,7 +605878,7 @@
   },
   {
    "id": 22894,
-   "symbol": "fn_80089EEC",
+   "symbol": "TRKDoReadRegisters",
    "agent": "fleet-v2-gpt-1791479134024192829-codex-2",
    "harness": "codex",
    "model": "gpt-6-luna",
@@ -606508,7 +606508,7 @@
   },
   {
    "id": 22924,
-   "symbol": "fn_8008AD00",
+   "symbol": "TRKSuppAccessFile",
    "agent": "fleet-v2-gpt-1791483637636032859-codex-2",
    "harness": "codex",
    "model": "gpt-6-luna",
@@ -608524,7 +608524,7 @@
   },
   {
    "id": 23020,
-   "symbol": "fn_8008E770",
+   "symbol": "AmcEXIImm",
    "agent": "fleet-v2-agy-1791496625235573351-agy-2",
    "harness": "agy",
    "model": null,
@@ -609742,7 +609742,7 @@
   },
   {
    "id": 23078,
-   "symbol": "fn_8008ECE0",
+   "symbol": "AmcDebugIntHandler",
    "agent": "fleet-v2-agy-1791501964927215395-agy-1",
    "harness": "agy",
    "model": "gemini-3.8-flash-high",
@@ -615412,7 +615412,7 @@
   },
   {
    "id": 23348,
-   "symbol": "fn_8008C124",
+   "symbol": "TRKTargetAccessFP",
    "agent": "fleet-v2-oc3-1791645306312574193-opencode-4",
    "harness": "opencode",
    "model": null,
@@ -617323,7 +617323,7 @@
   },
   {
    "id": 23439,
-   "symbol": "fn_8008983C",
+   "symbol": "TRKDoSetOption",
    "agent": "classified-onerow-20261011b-opencode-5",
    "harness": "opencode",
    "model": null,
@@ -617932,7 +617932,7 @@
   },
   {
    "id": 23468,
-   "symbol": "fn_8008983C",
+   "symbol": "TRKDoSetOption",
    "agent": "pinned-onerow-hermes-ultra-20261011-hermes-3",
    "harness": "hermes",
    "model": "stepfun/step-5-preview:free",
@@ -623371,7 +623371,7 @@
   },
   {
    "id": 23727,
-   "symbol": "fn_8008983C",
+   "symbol": "TRKDoSetOption",
    "agent": "claude-sweep",
    "harness": null,
    "model": null,
@@ -648445,7 +648445,7 @@
   },
   {
    "id": 24921,
-   "symbol": "fn_8008EBF8",
+   "symbol": "AmcEXISelect",
    "agent": "claude",
    "harness": null,
    "model": null,
@@ -648487,7 +648487,7 @@
   },
   {
    "id": 24923,
-   "symbol": "fn_80089EEC",
+   "symbol": "TRKDoReadRegisters",
    "agent": "claude",
    "harness": null,
    "model": null,
@@ -648529,7 +648529,7 @@
   },
   {
    "id": 24925,
-   "symbol": "fn_8008ED70",
+   "symbol": "AmcEXIInit",
    "agent": "claude",
    "harness": null,
    "model": null,
@@ -650839,7 +650839,7 @@
   },
   {
    "id": 25035,
-   "symbol": "fn_8008983C",
+   "symbol": "TRKDoSetOption",
    "agent": "sourcealign",
    "harness": "fzgx",
    "model": "none",
@@ -659806,7 +659806,7 @@
   },
   {
    "id": 25462,
-   "symbol": "fn_8008EED8",
+   "symbol": "EXI2_Poll",
    "agent": "hermes-inline",
    "harness": null,
    "model": null,
@@ -661339,7 +661339,7 @@
   },
   {
    "id": 25535,
-   "symbol": "fn_8008AD00",
+   "symbol": "TRKSuppAccessFile",
    "agent": "claude-opus",
    "harness": null,
    "model": null,
@@ -661360,7 +661360,7 @@
   },
   {
    "id": 25536,
-   "symbol": "fn_8008E770",
+   "symbol": "AmcEXIImm",
    "agent": "claude-opus",
    "harness": null,
    "model": null,
@@ -661864,7 +661864,7 @@
   },
   {
    "id": 25560,
-   "symbol": "fn_8008E770",
+   "symbol": "AmcEXIImm",
    "agent": "claude-opus",
    "harness": null,
    "model": null,
@@ -665035,7 +665035,7 @@
   },
   {
    "id": 25711,
-   "symbol": "fn_8008E770",
+   "symbol": "AmcEXIImm",
    "agent": "fork-deltawave784",
    "harness": "fork-harvest",
    "model": "deltawave784/fzgx@13b0aeca (CC0)",
@@ -668605,7 +668605,7 @@
   },
   {
    "id": 25881,
-   "symbol": "fn_8008C124",
+   "symbol": "TRKTargetAccessFP",
    "agent": "fork-deltawave784",
    "harness": "fork-harvest",
    "model": "deltawave784/fzgx@13b0aeca (CC0)",
@@ -675787,7 +675787,7 @@
   },
   {
    "id": 26223,
-   "symbol": "fn_8008EED8",
+   "symbol": "EXI2_Poll",
    "agent": "manual-0",
    "harness": null,
    "model": null,
@@ -688534,7 +688534,7 @@
   },
   {
    "id": 26830,
-   "symbol": "fn_8008EED8",
+   "symbol": "EXI2_Poll",
    "agent": "buffy-hand",
    "harness": null,
    "model": null,
@@ -690172,7 +690172,7 @@
   },
   {
    "id": 26908,
-   "symbol": "fn_8008ECE0",
+   "symbol": "AmcDebugIntHandler",
    "agent": "claude-karamzov",
    "harness": "claude-code",
    "model": "claude-opus-5-5",
@@ -690403,7 +690403,7 @@
   },
   {
    "id": 26919,
-   "symbol": "fn_8008EED8",
+   "symbol": "EXI2_Poll",
    "agent": "claude-karamzov",
    "harness": "claude-code",
    "model": "claude-opus-5-5",

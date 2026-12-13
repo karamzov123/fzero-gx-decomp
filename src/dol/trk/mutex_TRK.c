@@ -1,6 +1,6 @@
 #include "types.h"
 
-/* --- dol/fn_8008AD00.c --- */
+/* --- dol/TRKSuppAccessFile.c --- */
 /*types*/
 
 typedef int DSError;
@@ -20,14 +20,14 @@ typedef struct MessageBuffer {
     u32 position;
     u8 data[0x880];
 } MessageBuffer;
-DSError fn_80089244(MessageBufferID *buffer_id, MessageBuffer **buffer);
+DSError TRKGetFreeBuffer(MessageBufferID *buffer_id, MessageBuffer **buffer);
 MessageBuffer *TRKGetBuffer(MessageBufferID buffer_id);
-void fn_800891B4(MessageBufferID buffer_id);
-DSError fn_80089144(MessageBuffer *buffer, u32 position);
+void TRKReleaseBuffer(MessageBufferID buffer_id);
+DSError TRKSetBufferPosition(MessageBuffer *buffer, u32 position);
 DSError TRKAppendBuffer_ui8(MessageBuffer *buffer, const u8 *data, int count);
 DSError TRKReadBuffer_ui8(MessageBuffer *buffer, u8 *data, int count);
-DSError fn_80088B00(MessageBuffer *message);
-DSError fn_8008AB20(MessageBuffer *request, MessageBufferID *reply_id, int retries, int timeout,
+DSError TRKMessageSend(MessageBuffer *message);
+DSError TRKRequestSend(MessageBuffer *request, MessageBufferID *reply_id, int retries, int timeout,
                        BOOL blocking);
 void *memset(void *destination, int value, unsigned int size);
 struct TRKAccessFileRequest {
@@ -54,27 +54,27 @@ enum {
     TRK_WRITE_FILE_RETRIES = 5,
 };
 
-DSError fn_8008AB20(MessageBuffer *request, MessageBufferID *reply_id, int retries, int timeout,
+DSError TRKRequestSend(MessageBuffer *request, MessageBufferID *reply_id, int retries, int timeout,
                        BOOL blocking);
 
-DSError fn_8008AD00(u32 file_handle, u8 *data, u32 *count, DSIOResult *io_result, BOOL need_reply,
+DSError TRKSuppAccessFile(u32 file_handle, u8 *data, u32 *count, DSIOResult *io_result, BOOL need_reply,
                     BOOL read);
 
-/* --- dol/fn_8008AF40.c --- */
-/* --- dol/fn_8008AF40.c --- */
-// fn_8008AF40: returns a constant.
-int fn_8008AF40(void) {
+/* --- dol/TRKReleaseMutex.c --- */
+/* --- dol/TRKReleaseMutex.c --- */
+// TRKReleaseMutex: returns a constant.
+int TRKReleaseMutex(void) {
     return 0;
 }
 
-/* --- dol/fn_8008AF48.c --- */
-// fn_8008AF48: returns a constant.
-int fn_8008AF48(void) {
+/* --- dol/TRKAcquireMutex.c --- */
+// TRKAcquireMutex: returns a constant.
+int TRKAcquireMutex(void) {
     return 0;
 }
 
-/* --- dol/fn_8008AF50.c --- */
-// fn_8008AF50: returns a constant.
-int fn_8008AF50(void) {
+/* --- dol/TRKInitializeMutex.c --- */
+// TRKInitializeMutex: returns a constant.
+int TRKInitializeMutex(void) {
     return 0;
 }

@@ -603,21 +603,21 @@
   ],
   "src/dol/trk/targimpl.c": [
     {
-      "symbol": "fn_8008B0E0",
+      "symbol": "__TRK_get_MSR",
       "form": "asm-function",
-      "sha256": "bf57142cf45e6ed339aa0522e350ac10f01dc315768a52972c5a676faa1bbd8b",
+      "sha256": "12acd362be17bb2cf6bc79c17a04c39016ddf16089f5f666396d37ef0b436fcd",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
-      "symbol": "fn_8008B0E8",
+      "symbol": "__TRK_set_MSR",
       "form": "asm-function",
-      "sha256": "984f44e04861bb06bb530ba2531b8ee04338e372831d0b4490bbc2e9f8b6e139",
+      "sha256": "9e3dbe8ca4a226ea750236b68788122b8fac8c4bd14904fd5266361575450f34",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
-      "symbol": "fn_8008B0F0",
+      "symbol": "TRK_ppc_memcpy",
       "form": "asm-function",
-      "sha256": "db1b320d576e4431e1f8aa729aa1971c625c737da0e2eb62f798324077abfab2",
+      "sha256": "614a9cc21d5faa946b22c067241cec7b471d7c9c36f29b9898616a0fc049ae27",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
@@ -645,27 +645,27 @@
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
-      "symbol": "fn_8008CB20",
+      "symbol": "TRKAccessFile",
       "form": "asm-function",
-      "sha256": "8dfa8088ad0013fb5e5d703efd43298a7919e8eae69be042b62cbca0959dfbac",
+      "sha256": "c7a4d9000a0990334ef8ef27b5818eb5de2ca4eb0a2be746c7036935701bda90",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
-      "symbol": "fn_8008CB28",
+      "symbol": "TRKOpenFile",
       "form": "asm-function",
-      "sha256": "5f80c97ca28c7561bc1284032ae1b964a4ec9e5f2296a7b305fa15d04b5d3012",
+      "sha256": "a217661a4cb685fc3f17f6b26753b3d6f688973a8d02d055ca5b64c414ffebd6",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
-      "symbol": "fn_8008CB30",
+      "symbol": "TRKCloseFile",
       "form": "asm-function",
-      "sha256": "532203718532c0d32f077912a80f6bcbd53ec8107453e275c3f0374000e98e6c",
+      "sha256": "cf1036e388b7ca864b26733f2771f58d3105cdb640234c979e31b0f6ab3c0d9b",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     },
     {
-      "symbol": "fn_8008CB38",
+      "symbol": "TRKPositionFile",
       "form": "asm-function",
-      "sha256": "3b7cc0d87b689e2e1c0f05ef97216242d55c7e5acc9718ff7e3ed98da32a8473",
+      "sha256": "9038a670bc7f1dd9d9e599e2d687d62794fb6c91eaf6d109089d78e8446ee820",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
     }
   ],
@@ -1237,9 +1237,9 @@
   ],
   "src/dol/trk/flush_cache.c": [
     {
-      "symbol": "fn_8008AFF0",
+      "symbol": "TRK_flush_cache",
       "form": "asm-function",
-      "sha256": "a16343de035e0908503df120fd358c0e49cba035ac20854ed3b0e52c9f39bf87",
+      "sha256": "97ce2a2b651763f91f08ba53a35251a8866d260c6452445f22f9da4ace8e765c",
       "evidence": "MetroTRK flush_cache.c writes TRK_flush_cache as a CodeWarrior asm function (nofralloc): retail 0x8008AFF0..0x8008B028 aligns the range down to 8 bytes and runs dcbst/dcbf/sync/icbi per line, then isync, with no compiler frame (cache-control instructions MWCC never emits from C). It was a standalone .s unit; the TU holds only this function."
     }
   ]

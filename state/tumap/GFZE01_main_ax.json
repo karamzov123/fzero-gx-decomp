@@ -5813,7 +5813,7 @@
    "ax": "801BEE30",
    "files": []
   },
-  "fn_80088764": {
+  "TRKConstructEvent": {
    "gx": "80088764",
    "ax": "801BEF4C",
    "files": []
@@ -5838,7 +5838,7 @@
    "ax": "801BF19C",
    "files": []
   },
-  "fn_80088B00": {
+  "TRKMessageSend": {
    "gx": "80088B00",
    "ax": "801BF2E8",
    "files": []
@@ -5883,17 +5883,17 @@
    "ax": "801BF888",
    "files": []
   },
-  "fn_80089144": {
+  "TRKSetBufferPosition": {
    "gx": "80089144",
    "ax": "801BF92C",
    "files": []
   },
-  "fn_80089174": {
+  "TRKResetBuffer": {
    "gx": "80089174",
    "ax": "801BF95C",
    "files": []
   },
-  "fn_800891B4": {
+  "TRKReleaseBuffer": {
    "gx": "800891B4",
    "ax": "801BF99C",
    "files": []
@@ -5903,7 +5903,7 @@
    "ax": "801BFA00",
    "files": []
   },
-  "fn_80089244": {
+  "TRKGetFreeBuffer": {
    "gx": "80089244",
    "ax": "801BFA2C",
    "files": []
@@ -5918,7 +5918,7 @@
    "ax": "801BFB70",
    "files": []
   },
-  "fn_8008944C": {
+  "TRKProcessInput": {
    "gx": "8008944C",
    "ax": "801BFC34",
    "files": []
@@ -5928,12 +5928,12 @@
    "ax": "801BFC84",
    "files": []
   },
-  "fn_800894FC": {
+  "TRKTestForPacket": {
    "gx": "800894FC",
    "ax": "801BFCE4",
    "files": []
   },
-  "fn_8008963C": {
+  "usr_puts_serial": {
    "gx": "8008963C",
    "ax": "801BFE24",
    "files": []
@@ -5943,92 +5943,92 @@
    "ax": "801BFEAC",
    "files": []
   },
-  "fn_8008983C": {
+  "TRKDoSetOption": {
    "gx": "8008983C",
    "ax": "801C0024",
    "files": []
   },
-  "fn_800898E4": {
+  "TRKDoStop": {
    "gx": "800898E4",
    "ax": "801C00CC",
    "files": []
   },
-  "fn_8008998C": {
+  "TRKDoStep": {
    "gx": "8008998C",
    "ax": "801C0174",
    "files": []
   },
-  "fn_80089BAC": {
+  "TRKDoContinue": {
    "gx": "80089BAC",
    "ax": "801C0394",
    "files": []
   },
-  "fn_80089C5C": {
+  "TRKDoWriteRegisters": {
    "gx": "80089C5C",
    "ax": "801C0444",
    "files": []
   },
-  "fn_80089EEC": {
+  "TRKDoReadRegisters": {
    "gx": "80089EEC",
    "ax": "801C06D4",
    "files": []
   },
-  "fn_8008A1CC": {
+  "TRKDoWriteMemory": {
    "gx": "8008A1CC",
    "ax": "801C09B4",
    "files": []
   },
-  "fn_8008A3C0": {
+  "TRKDoReadMemory": {
    "gx": "8008A3C0",
    "ax": "801C0BA8",
    "files": []
   },
-  "fn_8008A66C": {
+  "TRKDoDisconnect": {
    "gx": "8008A66C",
    "ax": "801C0E54",
    "files": []
   },
-  "fn_8008A6E4": {
+  "TRKDoConnect": {
    "gx": "8008A6E4",
    "ax": "801C0ECC",
    "files": []
   },
-  "fn_8008A764": {
+  "OutputData": {
    "gx": "8008A764",
    "ax": "801C0F4C",
    "files": []
   },
-  "fn_8008A80C": {
+  "HandlePositionFileSupportRequest": {
    "gx": "8008A80C",
    "ax": "801C0FF4",
    "files": []
   },
-  "fn_8008A91C": {
+  "HandleCloseFileSupportRequest": {
    "gx": "8008A91C",
    "ax": "801C1104",
    "files": []
   },
-  "fn_8008AA04": {
+  "HandleOpenFileSupportRequest": {
    "gx": "8008AA04",
    "ax": "801C11EC",
    "files": []
   },
-  "fn_8008AB20": {
+  "TRKRequestSend": {
    "gx": "8008AB20",
    "ax": "801C1308",
    "files": []
   },
-  "fn_8008AD00": {
+  "TRKSuppAccessFile": {
    "gx": "8008AD00",
    "ax": "801C14E8",
    "files": []
   },
-  "fn_8008AF58": {
+  "TRKDoNotifyStopped": {
    "gx": "8008AF58",
    "ax": "801C1740",
    "files": []
   },
-  "fn_8008AFF0": {
+  "TRK_flush_cache": {
    "gx": "8008AFF0",
    "ax": "801C17D8",
    "files": []
@@ -6038,7 +6038,7 @@
    "ax": "801C1810",
    "files": []
   },
-  "fn_8008B0F0": {
+  "TRK_ppc_memcpy": {
    "gx": "8008B0F0",
    "ax": "801C18D8",
    "files": []
@@ -6063,7 +6063,7 @@
    "ax": "801C1C08",
    "files": []
   },
-  "fn_8008B484": {
+  "TRKTargetStop": {
    "gx": "8008B484",
    "ax": "801C1C6C",
    "files": []
@@ -6073,22 +6073,22 @@
    "ax": "801C1CA4",
    "files": []
   },
-  "fn_8008B6CC": {
+  "TRKTargetStepOutOfRange": {
    "gx": "8008B6CC",
    "ax": "801C1EB4",
    "files": []
   },
-  "fn_8008B784": {
+  "TRKTargetSingleStep": {
    "gx": "8008B784",
    "ax": "801C1F6C",
    "files": []
   },
-  "fn_8008B830": {
+  "TRKTargetAddExceptionInfo": {
    "gx": "8008B830",
    "ax": "801C2018",
    "files": []
   },
-  "fn_8008B8B4": {
+  "TRKTargetAddStopInfo": {
    "gx": "8008B8B4",
    "ax": "801C209C",
    "files": []
@@ -6103,17 +6103,17 @@
    "ax": "801C22B8",
    "files": []
   },
-  "fn_8008BB7C": {
+  "TRKTargetAccessExtended2": {
    "gx": "8008BB7C",
    "ax": "801C2364",
    "files": []
   },
-  "fn_8008BFB4": {
+  "TRKTargetAccessExtended1": {
    "gx": "8008BFB4",
    "ax": "801C279C",
    "files": []
   },
-  "fn_8008C124": {
+  "TRKTargetAccessFP": {
    "gx": "8008C124",
    "ax": "801C290C",
    "files": []
@@ -6123,17 +6123,17 @@
    "ax": "801C2DD8",
    "files": []
   },
-  "fn_8008C6E4": {
+  "TRKTargetReadInstruction": {
    "gx": "8008C6E4",
    "ax": "801C2ECC",
    "files": []
   },
-  "fn_8008C730": {
+  "TRKTargetAccessMemory": {
    "gx": "8008C730",
    "ax": "801C2F18",
    "files": []
   },
-  "fn_8008C87C": {
+  "TRKValidMemory32": {
    "gx": "8008C87C",
    "ax": "801C3064",
    "files": []
@@ -6158,7 +6158,7 @@
    "ax": "801C37CC",
    "files": []
   },
-  "fn_8008D028": {
+  "__TRK_copy_vectors": {
    "gx": "8008D028",
    "ax": "801C3818",
    "files": []
@@ -6188,7 +6188,7 @@
    "ax": "801C3AF8",
    "files": []
   },
-  "fn_8008D440": {
+  "EnableEXI2Interrupts": {
    "gx": "8008D440",
    "ax": "801C3C30",
    "files": []
@@ -6213,12 +6213,12 @@
    "ax": "801C3F6C",
    "files": []
   },
-  "fn_8008D7CC": {
+  "__position_file": {
    "gx": "8008D7CC",
    "ax": "801C3FBC",
    "files": []
   },
-  "fn_8008D92C": {
+  "__open_file": {
    "gx": "8008D92C",
    "ax": "801C411C",
    "files": []
@@ -6228,17 +6228,17 @@
    "ax": "801C47E0",
    "files": []
   },
-  "fn_8008E114": {
+  "CircleBufferReadBytes": {
    "gx": "8008E114",
    "ax": "801C4988",
    "files": []
   },
-  "fn_8008E21C": {
+  "CircleBufferWriteBytes": {
    "gx": "8008E21C",
    "ax": "801C4A90",
    "files": []
   },
-  "fn_8008E324": {
+  "CircleBufferInitialize": {
    "gx": "8008E324",
    "ax": "801C4B98",
    "files": []
@@ -6248,82 +6248,82 @@
    "ax": "801C4D8C",
    "files": []
   },
-  "fn_8008E73C": {
+  "MWEnterCriticalSection": {
    "gx": "8008E73C",
    "ax": "801C4FB0",
    "files": []
   },
-  "fn_8008E770": {
+  "AmcEXIImm": {
    "gx": "8008E770",
    "ax": "801BD6CC",
    "files": []
   },
-  "fn_8008E9B4": {
+  "AmcEXISync": {
    "gx": "8008E9B4",
    "ax": "801BD910",
    "files": []
   },
-  "fn_8008EB4C": {
+  "AmcEXIClearInterrupts": {
    "gx": "8008EB4C",
    "ax": "801BDAA8",
    "files": []
   },
-  "fn_8008EB8C": {
+  "AmcEXISetExiCallback": {
    "gx": "8008EB8C",
    "ax": "801BDAE8",
    "files": []
   },
-  "fn_8008EBF8": {
+  "AmcEXISelect": {
    "gx": "8008EBF8",
    "ax": "801BDB54",
    "files": []
   },
-  "fn_8008EC78": {
+  "AmcEXIDeselect": {
    "gx": "8008EC78",
    "ax": "801BDBD4",
    "files": []
   },
-  "fn_8008ECE0": {
+  "AmcDebugIntHandler": {
    "gx": "8008ECE0",
    "ax": "801BDC3C",
    "files": []
   },
-  "fn_8008ED30": {
+  "AmcEXIEnableInterrupts": {
    "gx": "8008ED30",
    "ax": "801BDC8C",
    "files": []
   },
-  "fn_8008ED70": {
+  "AmcEXIInit": {
    "gx": "8008ED70",
    "ax": "801BDCCC",
    "files": []
   },
-  "fn_8008EDB0": {
+  "EXI2_CallBack": {
    "gx": "8008EDB0",
    "ax": "801BDD0C",
    "files": []
   },
-  "fn_8008EDF0": {
+  "EXI2_Init": {
    "gx": "8008EDF0",
    "ax": "801BDD4C",
    "files": []
   },
-  "fn_8008EEAC": {
+  "EXI2_EnableInterrupts": {
    "gx": "8008EEAC",
    "ax": "801BDE08",
    "files": []
   },
-  "fn_8008EED8": {
+  "EXI2_Poll": {
    "gx": "8008EED8",
    "ax": "801BDE34",
    "files": []
   },
-  "fn_8008EFE0": {
+  "EXI2_ReadN": {
    "gx": "8008EFE0",
    "ax": "801BDF3C",
    "files": []
   },
-  "fn_8008F29C": {
+  "EXI2_WriteN": {
    "gx": "8008F29C",
    "ax": "801BE1F8",
    "files": []

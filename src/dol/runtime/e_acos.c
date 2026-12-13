@@ -12,7 +12,7 @@
 extern u32 OSGetConsoleType(void *arg);
 extern s32 InitializeUART(u32 arg);
 extern s32 WriteUARTN(void *arg0, u32 arg1);
-extern void fn_8008DC10(void *arg0, void *arg1, u32 *arg2, void *arg3);
+extern void __TRK_write_console(void *arg0, void *arg1, u32 *arg2, void *arg3);
 
 
 /* --- dol/wchar_io.c --- */

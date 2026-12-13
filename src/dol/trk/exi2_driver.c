@@ -25,9 +25,9 @@ extern void *memset(void *dst, int value, u32 size);
 static EXI2Control exi2Control;
 static EXI2Control *exi2Channel = &exi2Control;
 
-void fn_8008EB4C(s32 pi, s32 exi);
+void AmcEXIClearInterrupts(s32 pi, s32 exi);
 
-BOOL fn_8008E770(void *buffer, s32 length, u32 mode, EXI2Callback callback) {
+BOOL AmcEXIImm(void *buffer, s32 length, u32 mode, EXI2Callback callback) {
     s32 chan = 2;
     BOOL old;
     vu32 *state;
@@ -40,7 +40,7 @@ BOOL fn_8008E770(void *buffer, s32 length, u32 mode, EXI2Callback callback) {
     }
     exi2Channel->tcCallback = callback;
     if (exi2Channel->tcCallback != 0) {
-        fn_8008EB4C(0, 1);
+        AmcEXIClearInterrupts(0, 1);
         __OSUnmaskInterrupts(0x200000u >> (chan * 3));
     }
     exi2Channel->state |= EXI_STATE_IMM;
@@ -60,7 +60,7 @@ BOOL fn_8008E770(void *buffer, s32 length, u32 mode, EXI2Callback callback) {
     return 1;
 }
 
-void fn_8008E9B4(void) {
+void AmcEXISync(void) {
     BOOL enabled;
     s32 len;
     s32 i;
@@ -90,7 +90,7 @@ void fn_8008E9B4(void) {
     }
 }
 
-void fn_8008EB4C(s32 pi, s32 exi) {
+void AmcEXIClearInterrupts(s32 pi, s32 exi) {
     if (pi) {
         __PIRegs[0] = (__PIRegs[0] & 0x1000) | 0x1000;
     }
@@ -99,7 +99,7 @@ void fn_8008EB4C(s32 pi, s32 exi) {
     }
 }
 
-EXI2Callback fn_8008EB8C(EXI2Callback callback) {
+EXI2Callback AmcEXISetExiCallback(EXI2Callback callback) {
     BOOL enabled;
     EXI2Callback prev;
 
@@ -115,7 +115,7 @@ EXI2Callback fn_8008EB8C(EXI2Callback callback) {
     return prev;
 }
 
-BOOL fn_8008EBF8(u32 freq) {
+BOOL AmcEXISelect(u32 freq) {
     BOOL enabled;
     u32 cpr;
 
@@ -133,7 +133,7 @@ BOOL fn_8008EBF8(u32 freq) {
     return TRUE;
 }
 
-BOOL fn_8008EC78(void) {
+BOOL AmcEXIDeselect(void) {
     BOOL enabled;
     u32 cpr;
 
@@ -149,7 +149,7 @@ BOOL fn_8008EC78(void) {
     return TRUE;
 }
 
-void fn_8008ECE0(__OSInterrupt interrupt, OSContext *context) {
+void AmcDebugIntHandler(__OSInterrupt interrupt, OSContext *context) {
     EXI2Callback callback;
 
     __PIRegs[0] = (__PIRegs[0] & 0x1000) | 0x1000;
@@ -159,13 +159,13 @@ void fn_8008ECE0(__OSInterrupt interrupt, OSContext *context) {
     }
 }
 
-OSInterruptMask fn_8008ED30(void) {
+OSInterruptMask AmcEXIEnableInterrupts(void) {
     __OSMaskInterrupts(0x8000);
-    __OSSetInterruptHandler(25, fn_8008ECE0);
+    __OSSetInterruptHandler(25, AmcDebugIntHandler);
     return __OSUnmaskInterrupts(64);
 }
 
-void fn_8008ED70(void) {
+void AmcEXIInit(void) {
     memset(&exi2Control, 0, sizeof(EXI2Control));
     __EXIRegs[10] = 0;
     __SIRegs[15] = 0;

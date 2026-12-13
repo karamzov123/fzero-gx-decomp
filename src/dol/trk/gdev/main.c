@@ -12,10 +12,10 @@ typedef struct CircleBuffer {
 
 extern void MWTRACE(s32 level, const char *format, ...);
 
-extern s32 fn_8008E114(CircleBuffer *cb, u32 data, u32 size);
-extern s32 fn_8008E21C(CircleBuffer *cb, void *data, u32 size);
-extern void fn_8008E324(CircleBuffer *cb, u32 buffer, u32 size);
-extern u32 fn_8008E374(CircleBuffer *cb);
+extern s32 CircleBufferReadBytes(CircleBuffer *cb, u32 data, u32 size);
+extern s32 CircleBufferWriteBytes(CircleBuffer *cb, void *data, u32 size);
+extern void CircleBufferInitialize(CircleBuffer *cb, u32 buffer, u32 size);
+extern u32 CBGetBytesAvailableForRead(CircleBuffer *cb);
 
 extern u32 fn_8008F454(void);
 extern u32 fn_8008F458(void);
@@ -43,7 +43,7 @@ s32 gdev_cc_peek(void) {
         return 0;
     }
     if (fn_8008F6BC(buf, value) == 0) {
-        fn_8008E21C(&lbl_801A6378, buf, value);
+        CircleBufferWriteBytes(&lbl_801A6378, buf, value);
     } else {
         return -0x2719;
     }
@@ -97,18 +97,18 @@ s32 gdev_cc_read(u32 arg0, s32 arg1) {
     MWTRACE(1, "Expected packet size : 0x%08x (%ld)\n", arg1, arg1);
     table.value = &lbl_801A6378;
     size.value = arg1;
-    while (fn_8008E374(table.value) < size.value) {
+    while (CBGetBytesAvailableForRead(table.value) < size.value) {
         s32 value;
         result = 0;
         value = fn_8008F748();
         if (value != 0) {
             if ((result = fn_8008F6BC(buffer, size.value)) == 0) {
-                fn_8008E21C(table.value, buffer, value);
+                CircleBufferWriteBytes(table.value, buffer, value);
             }
         }
     }
     if (result == 0) {
-        fn_8008E114(&lbl_801A6378, arg0, arg1);
+        CircleBufferReadBytes(&lbl_801A6378, arg0, arg1);
     } else {
         MWTRACE(8, "cc_read : error reading bytes from EXI2 %ld\n", result);
     }
@@ -140,7 +140,7 @@ s32 gdev_cc_initialize(u32 arg0, u32 arg1) {
     MWTRACE(1, "CALLING EXI2_Init\n");
     fn_8008F838(arg0, arg1);
     MWTRACE(1, "DONE CALLING EXI2_Init\n");
-    fn_8008E324(&lbl_801A6378, (u32)lbl_801A5E78, 1280);
+    CircleBufferInitialize(&lbl_801A6378, (u32)lbl_801A5E78, 1280);
     return 0;
 }
 

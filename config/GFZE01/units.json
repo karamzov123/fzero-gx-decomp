@@ -921,8 +921,8 @@
     "module": "main",
     "source": "dol/trk/mem_TRK.c",
     "symbols": [
-      "fn_80003590",
-      "fn_800035C0",
+      "TRK_memset",
+      "TRK_memcpy",
       "TRK_fill_mem"
     ],
     "status": "matching",
@@ -4309,9 +4309,9 @@
     "module": "main",
     "source": "dol/trk/mutex_TRK.c",
     "symbols": [
-      "fn_8008AF40",
-      "fn_8008AF48",
-      "fn_8008AF50"
+      "TRKReleaseMutex",
+      "TRKAcquireMutex",
+      "TRKInitializeMutex"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4322,7 +4322,7 @@
     "module": "main",
     "source": "dol/trk/notify.c",
     "symbols": [
-      "fn_8008AF58"
+      "TRKDoNotifyStopped"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4332,7 +4332,7 @@
     "module": "main",
     "source": "dol/trk/flush_cache.c",
     "symbols": [
-      "fn_8008AFF0"
+      "TRK_flush_cache"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4342,9 +4342,9 @@
     "module": "main",
     "source": "dol/trk/MWCriticalSection_gc.c",
     "symbols": [
-      "fn_8008E718",
-      "fn_8008E73C",
-      "fn_8008E76C"
+      "MWExitCriticalSection",
+      "MWEnterCriticalSection",
+      "MWInitializeCriticalSection"
     ],
     "status": "matching",
     "extra_cflags": [],
@@ -5997,10 +5997,10 @@
     "module": "main",
     "source": "dol/trk/CircleBuffer.c",
     "symbols": [
-      "fn_8008E114",
-      "fn_8008E21C",
-      "fn_8008E324",
-      "fn_8008E374"
+      "CircleBufferReadBytes",
+      "CircleBufferWriteBytes",
+      "CircleBufferInitialize",
+      "CBGetBytesAvailableForRead"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -6011,15 +6011,15 @@
     "module": "main",
     "source": "dol/trk/UDP_Stubs.c",
     "symbols": [
-      "fn_8008D7B0",
-      "fn_8008D7C0",
-      "fn_8008D7CC",
-      "fn_8008D8A8",
-      "fn_8008D92C",
-      "fn_8008DAA8",
-      "fn_8008DB5C",
-      "fn_8008DC10",
-      "fn_8008DCCC",
+      "GetUseSerialIO",
+      "SetUseSerialIO",
+      "__position_file",
+      "__close_file",
+      "__open_file",
+      "__write_file",
+      "__read_file",
+      "__TRK_write_console",
+      "__read_console",
       "udp_cc_post_stop",
       "udp_cc_pre_continue",
       "udp_cc_peek",
@@ -6082,11 +6082,11 @@
     "module": "main",
     "source": "dol/trk/dolphin_trk.c",
     "symbols": [
-      "fn_80005518",
+      "__TRK_reset",
       "InitMetroTRK",
       "InitMetroTRK_BBA",
       "TRKInitializeTarget",
-      "fn_8008D028",
+      "__TRK_copy_vectors",
       "fn_8008D154",
       "EnableMetroTRKInterrupts"
     ],
@@ -6111,10 +6111,10 @@
       "TRK_board_display",
       "UnreserveEXI2Port",
       "ReserveEXI2Port",
-      "fn_8008D398",
-      "fn_8008D3D4",
-      "fn_8008D410",
-      "fn_8008D440",
+      "TRKWriteUARTN",
+      "TRKReadUARTN",
+      "TRKPollUART",
+      "EnableEXI2Interrupts",
       "TRKInitializeIntDrivenUART",
       "InitMetroTRKCommTable",
       "TRKEXICallBack"
@@ -6133,15 +6133,15 @@
     "module": "main",
     "source": "dol/trk/exi2_driver.c",
     "symbols": [
-      "fn_8008E770",
-      "fn_8008E9B4",
-      "fn_8008EB4C",
-      "fn_8008EB8C",
-      "fn_8008EBF8",
-      "fn_8008EC78",
-      "fn_8008ECE0",
-      "fn_8008ED30",
-      "fn_8008ED70"
+      "AmcEXIImm",
+      "AmcEXISync",
+      "AmcEXIClearInterrupts",
+      "AmcEXISetExiCallback",
+      "AmcEXISelect",
+      "AmcEXIDeselect",
+      "AmcDebugIntHandler",
+      "AmcEXIEnableInterrupts",
+      "AmcEXIInit"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5",
@@ -6152,14 +6152,14 @@
     "module": "main",
     "source": "dol/trk/exi2.c",
     "symbols": [
-      "fn_8008EDB0",
-      "fn_8008EDF0",
-      "fn_8008EEAC",
-      "fn_8008EED8",
-      "fn_8008EFE0",
-      "fn_8008F29C",
-      "fn_8008F44C",
-      "fn_8008F450"
+      "EXI2_CallBack",
+      "EXI2_Init",
+      "EXI2_EnableInterrupts",
+      "EXI2_Poll",
+      "EXI2_ReadN",
+      "EXI2_WriteN",
+      "EXI2_Reserve",
+      "EXI2_Unreserve"
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5",
@@ -6208,7 +6208,7 @@
     "module": "main",
     "source": "dol/trk/msg.c",
     "symbols": [
-      "fn_80088B00"
+      "TRKMessageSend"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -6230,11 +6230,11 @@
       "TRKAppendBuffer1_ui64",
       "TRKReadBuffer",
       "TRKAppendBuffer",
-      "fn_80089144",
-      "fn_80089174",
-      "fn_800891B4",
+      "TRKSetBufferPosition",
+      "TRKResetBuffer",
+      "TRKReleaseBuffer",
       "TRKGetBuffer",
-      "fn_80089244",
+      "TRKGetFreeBuffer",
       "TRKInitializeMessageBuffers",
       "lbl_801A36E8"
     ],
@@ -6254,23 +6254,23 @@
     "module": "main",
     "source": "dol/trk/msghndlr.c",
     "symbols": [
-      "fn_8008983C",
-      "fn_800898E4",
-      "fn_8008998C",
-      "fn_80089BAC",
-      "fn_80089C5C",
-      "fn_80089EEC",
-      "fn_8008A1CC",
-      "fn_8008A3C0",
-      "fn_8008A5AC",
-      "fn_8008A5B4",
-      "fn_8008A5BC",
-      "fn_8008A614",
-      "fn_8008A66C",
-      "fn_8008A6E4",
-      "fn_8008A748",
-      "fn_8008A754",
-      "fn_8008A764"
+      "TRKDoSetOption",
+      "TRKDoStop",
+      "TRKDoStep",
+      "TRKDoContinue",
+      "TRKDoWriteRegisters",
+      "TRKDoReadRegisters",
+      "TRKDoWriteMemory",
+      "TRKDoReadMemory",
+      "TRKDoSupportMask",
+      "TRKDoVersions",
+      "TRKDoOverride",
+      "TRKDoReset",
+      "TRKDoDisconnect",
+      "TRKDoConnect",
+      "SetTRKConnected",
+      "GetTRKConnected",
+      "OutputData"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],
@@ -6292,7 +6292,7 @@
     "source": "dol/trk/nubevent.c",
     "symbols": [
       "TRKDestructEvent",
-      "fn_80088764",
+      "TRKConstructEvent",
       "TRKPostEvent",
       "TRKGetNextEvent",
       "TRKInitializeEventQueue",
@@ -6306,11 +6306,11 @@
     "module": "main",
     "source": "dol/trk/serpoll.c",
     "symbols": [
-      "fn_80089380",
+      "TRKTerminateSerialHandler",
       "TRKInitializeSerialHandler",
-      "fn_8008944C",
+      "TRKProcessInput",
       "TRKGetInput",
-      "fn_800894FC",
+      "TRKTestForPacket",
       "lbl_801A5098"
     ],
     "status": "matching",
@@ -6325,17 +6325,17 @@
     "module": "main",
     "source": "dol/trk/support.c",
     "symbols": [
-      "fn_8008A80C",
-      "fn_8008A91C",
-      "fn_8008AA04",
-      "fn_8008AB20",
-      "fn_8008AD00"
+      "HandlePositionFileSupportRequest",
+      "HandleCloseFileSupportRequest",
+      "HandleOpenFileSupportRequest",
+      "TRKRequestSend",
+      "TRKSuppAccessFile"
     ],
     "status": "matching",
     "split_resize_for": {
       "GFZP01": {
         ".text": [
-          "fn_8008AD00"
+          "TRKSuppAccessFile"
         ]
       }
     },
@@ -6352,36 +6352,36 @@
     "module": "main",
     "source": "dol/trk/targimpl.c",
     "symbols": [
-      "fn_8008B0E0",
-      "fn_8008B0E8",
-      "fn_8008B0F0",
+      "__TRK_get_MSR",
+      "__TRK_set_MSR",
+      "TRK_ppc_memcpy",
       "TRKInterruptHandler",
       "TRKExceptionHandler",
       "TRKSwapAndGo",
       "TRKInterruptHandlerEnableInterrupts",
       "TRKTargetSetInputPendingPtr",
-      "fn_8008B484",
+      "TRKTargetStop",
       "TRKTargetSetStopped",
       "TRKTargetStopped",
       "TRKTargetSupportRequest",
-      "fn_8008B6BC",
-      "fn_8008B6CC",
-      "fn_8008B784",
-      "fn_8008B830",
-      "fn_8008B8B4",
+      "TRKTargetGetPC",
+      "TRKTargetStepOutOfRange",
+      "TRKTargetSingleStep",
+      "TRKTargetAddExceptionInfo",
+      "TRKTargetAddStopInfo",
       "TRKTargetInterrupt",
       "TRKPostInterruptEvent",
-      "fn_8008BB7C",
-      "fn_8008BFB4",
-      "fn_8008C124",
+      "TRKTargetAccessExtended2",
+      "TRKTargetAccessExtended1",
+      "TRKTargetAccessFP",
       "TRKTargetAccessDefault",
-      "fn_8008C6E4",
-      "fn_8008C730",
-      "fn_8008C87C",
-      "fn_8008CB20",
-      "fn_8008CB28",
-      "fn_8008CB30",
-      "fn_8008CB38"
+      "TRKTargetReadInstruction",
+      "TRKTargetAccessMemory",
+      "TRKValidMemory32",
+      "TRKAccessFile",
+      "TRKOpenFile",
+      "TRKCloseFile",
+      "TRKPositionFile"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -6403,7 +6403,7 @@
     "source": "dol/trk/usr_put.c",
     "symbols": [
       "usr_put_initialize",
-      "fn_8008963C"
+      "usr_puts_serial"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01"],

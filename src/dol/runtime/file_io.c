@@ -86,7 +86,7 @@ int __flush_buffer(FILE *file, size_t *bytes_flushed);
 int fn_8007B0B4(void);
 void fn_8007B1CC(FILE *file, const FileMode *mode, char *buffer, size_t buffer_size);
 FILE *fn_8007B2A8(void);
-int fn_8008D92C(const char *name, FileMode *mode, FILE *file);
+int __open_file(const char *name, FileMode *mode, FILE *file);
 int fseek(FILE *file, u32 offset, int origin);
 long ftell(FILE *file);
 void fn_8008068C(FILE *file);
@@ -157,7 +157,7 @@ FILE *fopen(const char *name, const char *mode_string) {
             init_mode = mode;
             fn_8007B1CC(file, &init_mode, 0, 0x400);
             open_mode = mode;
-            if (fn_8008D92C(name, &open_mode, file) != 0) {
+            if (__open_file(name, &open_mode, file) != 0) {
                 file->mode.bits.file_kind = FILE_KIND_CLOSED;
                 if (file->state.free_buffer) {
                     fn_8007A150(file->buffer);
