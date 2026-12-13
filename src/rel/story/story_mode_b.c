@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "game/pad.h"
 #include "font.h"
@@ -155,17 +156,26 @@ extern SoundHandles *lbl_1_bss_6EAD0;
 typedef struct { u32 unk_0; u8 pad_4[0xE]; } SoundFlags;
 extern SoundFlags lbl_1_bss_6EAB4;
 
+#if VERSION != VERSION_JPN
 const GXColor black = {0, 0, 0, 0};
 
 u8 lbl_7_bss_1960 = 0;
+#endif
 StoryCourse *lbl_7_bss_1964 = NULL;
 u8 lbl_7_bss_1968 = 0;
 u32 lbl_7_bss_196C = 0;
+/* screen fade: color, state (0 is off), alpha and alpha step; Japan has a single black one */
+#if VERSION == VERSION_JPN
+u8 lbl_7_bss_1978;
+f32 lbl_7_bss_197C;
+f32 lbl_7_bss_1984;
+#else
 GXColor lbl_7_bss_1970[2];
 u8 lbl_7_bss_1978[2];
 f32 lbl_7_bss_197C[2];
 f32 lbl_7_bss_1984[2];
 u8 lbl_7_bss_198C;
+#endif
 StoryTrigger *lbl_7_bss_1990;
 u8 lbl_7_bss_1994;
 u8 lbl_7_bss_1995;
@@ -186,7 +196,9 @@ u32 lbl_7_bss_19F8[30];
 u8 lbl_7_bss_1A70;
 
 void fn_7_4108(StoryContext *context, StoryTrigger *triggers, StoryCourse *course) {
+#if VERSION != VERSION_JPN
     GXColor colors[2];
+#endif
     u32 *p;
     u8 i;
 
@@ -209,6 +221,10 @@ void fn_7_4108(StoryContext *context, StoryTrigger *triggers, StoryCourse *cours
     lbl_7_bss_1964 = course;
     lbl_7_bss_1968 = 0;
     lbl_7_bss_196C = 0;
+#if VERSION == VERSION_JPN
+    lbl_7_bss_1978 = 0;
+    lbl_7_bss_197C = lbl_7_bss_1984 = 0.0f;
+#else
     lbl_7_bss_1960 = 0;
     colors[1] = colors[0] = black;
     for (i = 0; i < 2; i++) {
@@ -217,6 +233,7 @@ void fn_7_4108(StoryContext *context, StoryTrigger *triggers, StoryCourse *cours
         lbl_7_bss_197C[i] = lbl_7_bss_1984[i] = 0.0f;
     }
     lbl_7_bss_198C = 0;
+#endif
     lbl_7_bss_1990 = triggers;
 }
 
@@ -236,7 +253,9 @@ void fn_7_41FC(StoryContext *context) {
     u32 i;
     u32 n;
     s32 ok;
+#if VERSION != VERSION_JPN
     u8 k;
+#endif
 
     t = lbl_7_bss_1990;
     timer = context->timers;
@@ -294,14 +313,42 @@ void fn_7_41FC(StoryContext *context) {
             }
         }
     }
+#if VERSION == VERSION_JPN
+    if (lbl_7_bss_1978) {
+        lbl_7_bss_197C += lbl_7_bss_1984;
+        lbl_7_bss_197C = clamp01(lbl_7_bss_197C);
+    }
+#else
     for (k = 0; k < 2; k++) {
         if (lbl_7_bss_1978[k]) {
             lbl_7_bss_197C[k] += lbl_7_bss_1984[k];
             lbl_7_bss_197C[k] = clamp01(lbl_7_bss_197C[k]);
         }
     }
+#endif
 }
 
+#if VERSION == VERSION_JPN
+void fn_7_44DC(void) {
+    FontDrawPacket packet;
+
+    if (lbl_7_bss_1978 != 0) {
+        static const GXColor black = {0, 0, 0, 0};
+
+        packet = lbl_1_rodata_26F8;
+        packet.image = 18;
+        packet.x = 0.0f;
+        packet.y = 0.0f;
+        packet.z = 300.0f;
+        packet.flags = 5;
+        packet.scale_x *= 640.0f / fn_1_48690(18);
+        packet.scale_y *= 480.0f / fn_1_48690(18);
+        packet.color = black;
+        packet.alpha = lbl_7_bss_197C;
+        fn_1_4F734(&packet);
+    }
+}
+#else
 void fn_7_44DC(void) {
     FontDrawPacket packet;
     u8 i;
@@ -322,6 +369,7 @@ void fn_7_44DC(void) {
         }
     }
 }
+#endif
 
 static inline s32 storyButtonEither(u16 buttons) {
     switch (PAD_BIT(buttons, 8) | PAD_BIT(buttons, 9)) {
@@ -695,8 +743,10 @@ void fn_7_4FD0(StoryContext *arg0,StoryTrigger *arg1) {
     s32 index;
     s32 value;
     s32 extra;
+#if VERSION != VERSION_JPN
     if ((fn_1_4C10()!=0 && fn_1_4CAC()==0) || fn_1_40F44()!=0)
         lbl_7_bss_198C=1;
+#endif
     switch (arg1->opcode) {
     case 0:
         op=arg1->unk_4; index=arg1->unk_8; value=arg1->unk_C;
@@ -878,8 +928,8 @@ for(j=0;j<fn_1_E5430(index);j++) {
         else if(first==98) {end=lbl_7_bss_1998-1;first=1;}
         else end=first;
         {
-for(j=first;j<=end;j++) {
-            ActionCar *car=(ActionCar *)fn_1_86254(j);
+for(i=first;i<=end;i++) {
+            ActionCar *car=(ActionCar *)fn_1_86254(i);
             CarSpec *spec=&lbl_1_data_28060[car->field6];
             switch(index) {
             case 9:
@@ -921,19 +971,17 @@ for(j=first;j<=end;j++) {
         break;
     }
     case 9: {
-        u32 mask;
         s32 selector, first, op, value, end;
         selector=arg1->unk_4; op=arg1->unk_8; value=arg1->unk_C;
         if(selector==99) {end=lbl_7_bss_1998-1;first=0;}
         else if(selector==98) {end=lbl_7_bss_1998-1;first=1;}
         else {end=selector;first=selector;}
-        mask=0x80000000U>>value;
-        for(i=first;i<=end;i++) {
-            ActionCar *car=(ActionCar *)fn_1_86254(i);
+        for(j=first;j<=end;j++) {
+            ActionCar *car=(ActionCar *)fn_1_86254(j);
             switch(op) {
             case 0: car->flags=value; break;
-            case 1: car->flags|=mask; break;
-            case 2: car->flags&=~mask; break;
+            case 1: car->flags|=0x80000000U>>value; break;
+            case 2: car->flags&=~(0x80000000U>>value); break;
             case 3: car->flags|=value; break;
             case 4: car->flags&=~value; break;
             default: OSReport("Action Error\n"); break;
@@ -942,19 +990,17 @@ for(j=first;j<=end;j++) {
         break;
     }
     case 10: {
-        u32 mask;
         s32 selector, first, op, value, end;
         selector=arg1->unk_4; op=arg1->unk_8; value=arg1->unk_C;
         if(selector==99) {end=lbl_7_bss_1998-1;first=0;}
         else if(selector==98) {end=lbl_7_bss_1998-1;first=1;}
         else {end=selector;first=selector;}
-        mask=0x80000000U>>value;
-        for(i=first;i<=end;i++) {
-            Racer *racer=(Racer *)fn_1_868C0(i);
+        for(j=first;j<=end;j++) {
+            Racer *racer=(Racer *)fn_1_868C0(j);
             switch(op) {
             case 0: racer->flags390=value; break;
-            case 1: racer->flags390|=mask; break;
-            case 2: racer->flags390&=~mask; break;
+            case 1: racer->flags390|=0x80000000U>>value; break;
+            case 2: racer->flags390&=~(0x80000000U>>value); break;
             case 3: racer->flags390|=value; break;
             case 4: racer->flags390&=~value; break;
             default: OSReport("Action Error\n"); break;
@@ -1104,10 +1150,16 @@ for(i=first;i<=end;i++) {
         else handle=lbl_1_bss_6EAD0->unk_4;
         switch(op) {
         case 0:
-            if(!lbl_7_bss_198C && !fn_1_3F1AC()) fn_1_A2D84(value);
+#if VERSION != VERSION_JPN
+            if(!lbl_7_bss_198C && !fn_1_3F1AC())
+#endif
+                fn_1_A2D84(value);
             break;
         case 1:
-            if(!lbl_7_bss_198C && !fn_1_3F1AC()) fn_1_A1588((void *)handle,(u8)value);
+#if VERSION != VERSION_JPN
+            if(!lbl_7_bss_198C && !fn_1_3F1AC())
+#endif
+                fn_1_A1588((void *)handle,(u8)value);
             break;
         case 2: lbl_1_bss_6EAB4.unk_0|=value;break;
         }
@@ -1117,6 +1169,24 @@ for(i=first;i<=end;i++) {
         s32 op;
         f32 amount;
         op=arg1->unk_4;amount=arg1->unk_14;
+#if VERSION == VERSION_JPN
+        switch(op) {
+        case 0:
+            lbl_7_bss_1978=0;
+            lbl_7_bss_197C=lbl_7_bss_1984=0.0f;
+            break;
+        case 1:
+            lbl_7_bss_1978=2;
+            lbl_7_bss_197C=0.0f;
+            lbl_7_bss_1984=amount;
+            break;
+        case 2:
+            lbl_7_bss_1978=1;
+            lbl_7_bss_197C=1.0f;
+            lbl_7_bss_1984=-amount;
+            break;
+        }
+#else
         switch(op) {
         case 0: {
             static const GXColor color={0, 0, 0, 0};
@@ -1166,10 +1236,13 @@ for(i=first;i<=end;i++) {
         }
         lbl_7_bss_1960++;
         if(lbl_7_bss_1960>=2) lbl_7_bss_1960--;
+#endif
         break;
     }
     case 24: *(s16 *)(lbl_1_bss_8B3A0 + 8)=arg1->unk_4;break;
     }
+#if VERSION != VERSION_JPN
     if(lbl_7_bss_198C) lbl_1_bss_6F23C&=~1;
+#endif
 }
 #pragma opt_dead_assignments reset

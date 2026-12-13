@@ -16315,9 +16315,17 @@
       "fn_7_4FD0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": null,
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "0x6334",
+        ".rodata": "0x490",
+        ".data": "0x143EC",
+        ".bss": "0x1A59"
+      }
+    }
   },
   {
     "module": "title",
