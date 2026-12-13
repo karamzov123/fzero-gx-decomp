@@ -2741,32 +2741,70 @@ extern void fn_1_47F74(s32);
 extern u32 fn_1_A1964(u32);
 
 
-/* WARNING: compiler-diff device, not original code. Layout stub: retail .rodata 0x4..0x4C holds a zero
-   word, 320/240 (screen size), 0.001, 0.01, 480, 2.0, the unsigned int-to-float bias and the camera and
-   colour constants of fn_16_1038/fn_16_1D18 ahead of fn_16_1038's own 0.625: most likely a stripped static
-   helper defined here. Retail has no copy; the link strips it (strip_allow.txt). */
-static void profile_layout_rodata_4(volatile f32 *o, volatile u32 *w, u32 u) { /* volatile keeps every stub store and its literal */
+/* WARNING: compiler-diff device, not original code. Layout stub for .rodata 0x4..0x2C: a zero word, 320/240
+   (screen centre), 0.001, 0.01, 0.5, 480, 2.0 and the unsigned int-to-float bias. Nothing in retail reads them
+   except 0.5 (fn_16_1038). customize.c and sel.c start with the same run (sel with 1e-5 and 1e-4), so the
+   original was a static helper copied into each file; no module kept its code. Retail has no copy; the link
+   strips this one (strip_allow.txt). */
+static void profile_layout_rodata_4(f32 *o, u32 *w, u32 u) {
     static const u32 zero[1] = { 0 };
     w[0] = zero[0];
     o[0] = 320.0f;
-    o[0] = 240.0f;
-    o[0] = 0.001f;
-    o[0] = 0.01f;
-    o[0] = 0.5f;
-    o[0] = 480.0f;
-    o[0] = 2.0f;
-    o[0] = (f32)u;
+    o[1] = 240.0f;
+    o[2] = 0.001f;
+    o[3] = 0.01f;
+    o[4] = 0.5f;
+    o[5] = 480.0f;
+    o[6] = 2.0f;
+    o[7] = (f32)u;
 }
 
-/* WARNING: compiler-diff device, not original code. Layout stub for .rodata 0x30..0x4C (see above). */
-static void profile_layout_rodata_30(volatile f32 *o) { /* volatile keeps every stub store and its literal */
-    o[0] = -4.5f;
-    o[0] = -17.5f;
-    o[0] = -2.9f;
-    o[0] = 30.0f;
-    o[0] = 0.87843137f;
-    o[0] = -11.0f;
-    o[0] = 1.0f;
+struct Screen {
+    u8 a, b, c, d;
+    s16 w, h;
+    s16 x, y;
+    f32 sx, sy;
+    u8 e;
+    u8 pad15;
+    u8 f;
+    s8 g;
+    s16 i;
+    u8 pad1A[2];
+    u32 j;
+};
+
+extern u32 lbl_801A66B4;
+extern struct Screen lbl_1_bss_58;
+
+/* camera of the pilot page */
+static void profileSetPilotView(void) {
+    lbl_1_bss_8B614.unk_10 = 0.5f;
+    lbl_1_bss_8B614.unk_14 = -4.5f;
+    lbl_1_bss_8B614.unk_18 = -17.5f;
+    lbl_1_bss_8B614.unk_1C = 0.5f;
+    lbl_1_bss_8B614.unk_20 = 0.0f;
+    lbl_1_bss_8B614.unk_24 = 0.0f;
+    lbl_1_bss_8B614.unk_28 = 330;
+    lbl_1_bss_8B614.unk_2A = 330;
+    lbl_1_bss_8B614.unk_34 = 0.0f;
+    lbl_1_bss_8B614.unk_38 = 0.5f;
+    lbl_1_bss_8B614.unk_3C = -2.9f;
+    lbl_1_bss_8B614.unk_40 = 0.0f;
+    lbl_1_bss_8B614.unk_44 = 0.5f;
+    lbl_1_bss_8B614.unk_48 = 0.0f;
+    ((struct Panel *)lbl_16_bss_154)->depth = 30.0f;
+}
+
+/* camera of the machine page */
+static void profileSetMachineView(void) {
+    lbl_1_bss_8B614.unk_10 = 0.0f;
+    lbl_1_bss_8B614.unk_14 = 0.87843137f;
+    lbl_1_bss_8B614.unk_18 = -11.0f;
+    lbl_1_bss_8B614.unk_1C = 0.0f;
+    lbl_1_bss_8B614.unk_20 = 0.87843137f;
+    lbl_1_bss_8B614.unk_24 = 0.0f;
+    lbl_1_bss_8B614.unk_28 = 330;
+    lbl_1_bss_8B614.unk_2A = 330;
 }
 
 /* Ending-movie path setup. Defined ahead of fn_16_1038 in the original: its three string
@@ -2780,6 +2818,25 @@ static void profile_ending_movie(struct ProfileState *state) {
     sprintf(lbl_1_bss_198, "BMP%02d_0300", NEXT_INDEX(state->unk_C));
     sprintf(lbl_1_bss_198 + 0x40, "movie/ending/%s", lbl_1_data_370[NEXT_INDEX(state->unk_C)]);
     strcpy(lbl_1_bss_198 + 0x80, "end");
+    lbl_1_bss_58.a = lbl_801A66B4;
+    lbl_1_bss_58.b = 1;
+    lbl_1_bss_58.c = 0;
+    lbl_1_bss_58.w = 640;
+    lbl_1_bss_58.h = 336;
+    lbl_1_bss_58.e = 7;
+    lbl_1_bss_58.d = 0;
+    lbl_1_bss_58.x = 0;
+    lbl_1_bss_58.y = 0;
+    lbl_1_bss_58.sx = 1.0f;
+    lbl_1_bss_58.sy = 1.0f;
+    lbl_1_bss_58.f = 0;
+    lbl_1_bss_58.g = 0xFF;
+    lbl_1_bss_58.i = -1;
+    lbl_1_bss_58.j = 0;
+    lbl_1_bss_58.w = 320;
+    lbl_1_bss_58.h = 240;
+    lbl_1_bss_58.e = 2;
+    lbl_1_bss_58.c = 1;
 }
 
 /* loads machine index into its table entry and draws it once with its default parameters */
@@ -2864,21 +2921,7 @@ void fn_16_1038(void) {
                 ((struct Entry *)lbl_16_bss_220)[lbl_1_bss_8B614.unk_C].items[lbl_1_bss_8B614.unk_30]);
     fn_1_8019C(objects[lbl_1_bss_8B614.unk_C][lbl_1_bss_8B614.unk_5Cs * 3]);
     fn_1_47F74(lbl_16_data_82B54[lbl_1_bss_8B614.unk_C]);
-    lbl_1_bss_8B614.unk_10 = 0.5f;
-    lbl_1_bss_8B614.unk_14 = -4.5f;
-    lbl_1_bss_8B614.unk_18 = -17.5f;
-    lbl_1_bss_8B614.unk_1C = 0.5f;
-    lbl_1_bss_8B614.unk_20 = 0.0f;
-    lbl_1_bss_8B614.unk_24 = 0.0f;
-    lbl_1_bss_8B614.unk_28 = 330;
-    lbl_1_bss_8B614.unk_2A = 330;
-    lbl_1_bss_8B614.unk_34 = 0.0f;
-    lbl_1_bss_8B614.unk_38 = 0.5f;
-    lbl_1_bss_8B614.unk_3C = -2.9f;
-    lbl_1_bss_8B614.unk_40 = 0.0f;
-    lbl_1_bss_8B614.unk_44 = 0.5f;
-    lbl_1_bss_8B614.unk_48 = 0.0f;
-    ((struct Panel *)lbl_16_bss_154)->depth = 30.0f;
+    profileSetPilotView();
     lbl_1_bss_8B614.unk_4C = 0;
     lbl_1_bss_8B614.unk_4C |= 0x80000000;
     lbl_1_bss_8B614.unk_4C |= 0x10000000;
@@ -2905,21 +2948,6 @@ struct Bss0 {
     u8 pad154[0x21C - 0x154];
     s32 next21C;
 };
-
-struct Screen {
-    u8 a, b, c, d;
-    s16 w, h;
-    s16 x, y;
-    f32 sx, sy;
-    u8 e;
-    u8 pad15;
-    u8 f;
-    s8 g;
-    s16 i;
-    u8 pad1A[2];
-    u32 j;
-};
-
 
 extern u32 lbl_801A66C0;
 extern u32 lbl_801A66B4;
@@ -3026,25 +3054,6 @@ void fn_16_14D4(void) {
         lbl_16_bss_21C = 0xC1;
     } else if ((s16)res == 2) {
         profile_ending_movie(state);
-        lbl_1_bss_58.a = lbl_801A66B4;
-        lbl_1_bss_58.b = 1;
-        lbl_1_bss_58.c = 0;
-        lbl_1_bss_58.w = 640;
-        lbl_1_bss_58.h = 336;
-        lbl_1_bss_58.e = 7;
-        lbl_1_bss_58.d = 0;
-        lbl_1_bss_58.x = 0;
-        lbl_1_bss_58.y = 0;
-        lbl_1_bss_58.sx = 1.0f;
-        lbl_1_bss_58.sy = 1.0f;
-        lbl_1_bss_58.f = 0;
-        lbl_1_bss_58.g = 0xFF;
-        lbl_1_bss_58.i = -1;
-        lbl_1_bss_58.j = 0;
-        lbl_1_bss_58.w = 320;
-        lbl_1_bss_58.h = 240;
-        lbl_1_bss_58.e = 2;
-        lbl_1_bss_58.c = 1;
         lbl_1_bss_8B614.unk_4 |= 0x40000000;
     }
 }
@@ -3273,14 +3282,7 @@ void fn_16_1D18(void) {
     lbl_16_data_82B00 = fn_1_3F8C("MachineProfileDisp", fn_16_6B24, NULL, 8);
     state = &lbl_1_bss_8B614;
     lbl_16_bss_21C = -1;
-    state->unk_10 = 0.0f;
-    state->unk_14 = 0.87843137f;
-    state->unk_18 = -11.0f;
-    state->unk_1C = 0.0f;
-    state->unk_20 = 0.87843137f;
-    state->unk_24 = 0.0f;
-    state->unk_28 = 330;
-    state->unk_2A = 330;
+    profileSetMachineView();
     profileLoadMachine(state->unk_C);
     objects = (void *(*)[sizeof(struct Entry) / sizeof(void *)])(lbl_16_bss_220 + 0x338);
     fn_800713E0(objects[state->unk_C][lbl_1_bss_8B614.unk_5Cs * 3],
