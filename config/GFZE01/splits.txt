@@ -69,7 +69,7 @@ dol/mix/mix.c:
 	.bss        start:0x80176160 end:0x80177960 align:8
 	.sbss       start:0x801A6B80 end:0x801A6B90 align:4
 
-dol/fn_80028F50.c:
+dol/dsp/dsp_debug.c:
 	.text       start:0x80028F50 end:0x80028FA0 align:4
 
 dol/gx/GXAttr.c:

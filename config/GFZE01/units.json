@@ -3906,7 +3906,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80028F50.c",
+    "source": "dol/dsp/dsp_debug.c",
     "symbols": [
       "fn_80028F50"
     ],

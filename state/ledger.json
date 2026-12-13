@@ -18381,7 +18381,7 @@
   {
    "symbol": "fn_80028F50",
    "module": "main",
-   "unit": "dol/fn_80028F50.c",
+   "unit": "dol/dsp/dsp_debug.c",
    "addr": 2147651408,
    "size": 80,
    "status": "matched",
