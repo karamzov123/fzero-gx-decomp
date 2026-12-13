@@ -982,9 +982,15 @@
       "VIGetDTVStatus"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "ClampStick",
+        ".sbss": "Initialized"
+      }
+    }
   },
   {
     "module": "main",
