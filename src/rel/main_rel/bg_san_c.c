@@ -444,10 +444,10 @@ extern void u_gxutil_upload_some_mtx(u32, u32);
 extern void fn_80072864(s32);
 extern void fn_800728A8(s32, s32, s32, s32);
 extern void fn_80073778(void *, s32);
-extern u32 fn_80036104(void *);
+extern u32 GXGetTexObjFmt(void *);
 extern u16 GXGetTexObjHeight(void *);
 extern u16 GXGetTexObjWidth(void *);
-extern void *fn_800360D8(void *);
+extern void *GXGetTexObjData(void *);
 extern void GXInitTexObj(void *, void *, u16, u16, u32, u32, u32, u8);
 extern void fn_8007245C(u32);
 extern void fn_800747D0(u32, u32, s32, s32, u32, s32, s32);
@@ -489,8 +489,8 @@ void fn_1_DB53C(void *arg0, f32 arg1) {
     fn_80072864(0);
     fn_800728A8(1, 4, 1, 0);
     fn_80073778(tex, 0);
-    GXInitTexObj(tex, fn_800360D8(tex), GXGetTexObjWidth(tex), GXGetTexObjHeight(tex),
-                 fn_80036104(tex), 0, 1, 0);
+    GXInitTexObj(tex, GXGetTexObjData(tex), GXGetTexObjWidth(tex), GXGetTexObjHeight(tex),
+                 GXGetTexObjFmt(tex), 0, 1, 0);
     fn_8007245C(0x2A00);
     fn_800747D0(4, 0, 1, 1, 0, 2, 2);
     fn_80073C6C(0);
@@ -599,7 +599,7 @@ extern f32 lbl_8006D534(Vec3 *, Vec3 *);
 extern u32 lbl_8006D46C(f32);
 extern void lbl_8006D5F0(Vec3 *, Vec3 *, f32);
 extern void fn_1_681C(u8, void *);
-extern void fn_8003462C(u32 arg0, u32 arg1, u32 arg2);
+extern void GXBegin(u32 arg0, u32 arg1, u32 arg2);
 
 s32 fn_1_5948();
 
@@ -650,7 +650,7 @@ void fn_1_DB9B0(void *arg0) {
         v0 = (u8 *)arg0 + 24;
         v1 = *(Sig_fn_1_DB9B0_DB53CObj **)arg0;
         if (*(s32 *)((u8 *)arg0 + 16) >= 128) {
-            fn_8003462C(152, 0, 30);
+            GXBegin(152, 0, 30);
             {
             Vec3 loc_8C, loc_80;
             s32 v19 = (*(s16 *)v0 + 1) % 128;
@@ -691,7 +691,7 @@ void fn_1_DB9B0(void *arg0) {
                 }
             }
             }
-            fn_8003462C(152, 0, 30);
+            GXBegin(152, 0, 30);
             {
             Vec3 loc_44, loc_38;
             s32 v13 = (*(s16 *)v0 + 1) % 128;

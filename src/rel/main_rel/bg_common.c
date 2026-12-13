@@ -1523,7 +1523,7 @@ void fn_1_1049E0(void *arg0, f32 arg1) {
    the member whose width the command needs. Declared as an MWCC absolute object: every store is
    emitted in order, addressed by literal (`lis rX, 0xCC01; stb rY, -0x8000(rX)`) with no
    relocation, and the named object cannot alias the `gx` context, which keeps retail's schedule.
-   Proven by GXSetViewportJitter (fn_80038DE8) and GXSetFog (fn_800377F8). */
+   Proven by GXSetViewportJitter (GXSetViewportJitter) and GXSetFog (GXSetFog). */
 typedef union PPCWGPipe {
     u8 u8;
     u16 u16;
@@ -1578,7 +1578,7 @@ extern void mathutil_mtxA_rotate_y(s32);
 extern void fn_1_556B8(void *);
 extern void fn_1_56000(u8, u8, u8);
 extern void fn_1_560F0(s32, void *);
-extern void fn_8003462C(u32, u32, u32);
+extern void GXBegin(u32, u32, u32);
 extern void fn_8007245C(u32);
 extern void fn_800724C8(void);
 extern void fn_80072558(void);
@@ -1633,7 +1633,7 @@ void fn_1_1050D0(void) {
         loc[1] = p_lbl_1_data_3F2EC[p_lbl_1_data_3F28C->vtx[1]];
         loc[2] = p_lbl_1_data_3F2EC[p_lbl_1_data_3F28C->vtx[2]];
         loc[3] = p_lbl_1_data_3F2EC[p_lbl_1_data_3F28C->vtx[3]];
-        fn_8003462C(128, 0, 4);
+        GXBegin(128, 0, 4);
         __WGPIPE = loc[0].x;
         __WGPIPE = loc[0].y;
         __WGPIPE = loc[0].z;

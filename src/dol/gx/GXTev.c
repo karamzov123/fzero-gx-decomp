@@ -47,7 +47,7 @@ void GXSetTevOp(GXTevStageID stage, GXTevMode mode) {
 #define SET_REG_FIELD_RLWIMI(reg, size, shift, val) \
     ((reg) = __rlwimi((reg), (val), (shift), 32 - (shift) - (size), 31 - (shift)))
 
-void fn_800370A0(s32 stage, s32 a, s32 b, s32 c, s32 d) {
+void GXSetTevColorIn(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     u32 reg = gx->tevc[stage];
 
     SET_REG_FIELD_RLWIMI(reg, 4, 12, a);
@@ -60,7 +60,7 @@ void fn_800370A0(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     gx->bpSentNot = 0;
 }
 
-void fn_800370E4(s32 stage, s32 a, s32 b, s32 c, s32 d) {
+void GXSetTevAlphaIn(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     u32 reg = gx->teva[stage];
 
     SET_REG_FIELD_RLWIMI(reg, 3, 13, a);
@@ -72,7 +72,7 @@ void fn_800370E4(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     gx->bpSentNot = 0;
 }
 
-void fn_80037128(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out_reg) {
+void GXSetTevColorOp(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out_reg) {
     u32 reg = gx->tevc[stage];
 
     SET_REG_FIELD_RLWIMI(reg, 1, 18, op & 1);
@@ -90,7 +90,7 @@ void fn_80037128(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out_reg) 
     gx->bpSentNot = 0;
 }
 
-void fn_80037190(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out_reg) {
+void GXSetTevAlphaOp(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out_reg) {
     u32 reg = gx->teva[stage];
 
     SET_REG_FIELD_RLWIMI(reg, 1, 18, op & 1);
@@ -111,7 +111,7 @@ void fn_80037190(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out_reg) 
 #define SET_REG_FIELD(reg, size, shift, val) \
     ((reg) = ((reg) & ~(((1 << (size)) - 1) << (shift))) | ((val) << (shift)))
 
-void fn_800371F8(s32 id, GXColor color) {
+void GXSetTevColor(s32 id, GXColor color) {
     u32 reg_ra = 0;
     u32 reg_bg = 0;
 
@@ -128,7 +128,7 @@ void fn_800371F8(s32 id, GXColor color) {
     gx->bpSentNot = 0;
 }
 
-void fn_8003726C(s32 id, GXColorS10 color) {
+void GXSetTevColorS10(s32 id, GXColorS10 color) {
     u32 reg_ra = 0;
     u32 reg_bg = 0;
 
@@ -145,7 +145,7 @@ void fn_8003726C(s32 id, GXColorS10 color) {
     gx->bpSentNot = 0;
 }
 
-void fn_800372E0(s32 id, GXColor color) {
+void GXSetTevKColor(s32 id, GXColor color) {
     u32 reg_ra = 0;
     u32 reg_bg = 0;
 

@@ -50,11 +50,11 @@ void GXSetMisc(u32 arg0, u32 arg1) {
 }
 
 extern u32 PPCSync(void);
-extern u32 fn_8003458C(void);
+extern u32 __GXSetDirtyState(void);
 
 void GXFlush(void) {
     if (gx->dirtyState != 0) {
-    fn_8003458C();
+    __GXSetDirtyState();
     }
     *(u32 *)((u8 *)0xCC010000 + -32768) = 0;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
     *(u32 *)((u8 *)0xCC010000 + -32768) = 0;  /* fzgx-allow: A1,A2 unnamed OS/hardware memory */
@@ -70,7 +70,7 @@ void GXFlush(void) {
 extern u32 PPCMfwpar(void);
 extern void PPCMtwpar(u32);
 
-void fn_80033E7C(void) {
+void GXResetWriteGatherPipe(void) {
     u32 status;
 
     do {
@@ -82,9 +82,9 @@ void fn_80033E7C(void) {
 
 typedef signed long long OSTime;
 
-void fn_80033EB0(void);
+void __GXAbort(void);
 
-GXFifoObj *fn_80032368(void);
+GXFifoObj *GXGetGPFifo(void);
 
 OSTime OSGetTime(void);
 
@@ -127,8 +127,8 @@ static inline void __GXAbortWaitPECopyDone(void) {
     } while (peCnt0 != peCnt1);
 }
 
-void fn_80033EB0(void) {
-    if (gx->abtWaitPECopy && fn_80032368() != ((void *)0)) {
+void __GXAbort(void) {
+    if (gx->abtWaitPECopy && GXGetGPFifo() != ((void *)0)) {
         __GXAbortWaitPECopyDone();
     }
     __PIRegs[0x18 / 4] = 1;
@@ -141,7 +141,7 @@ void fn_80033EB0(void) {
     ((reg) = ((reg) & ~(((1 << (size)) - 1) << (shift))) | ((val) << (shift)))
 #define GET_REG_FIELD(reg, size, shift) (((reg) >> (shift)) & ((1 << (size)) - 1))
 
-void fn_8003401C(u16 token) {
+void GXSetDrawSync(u16 token) {
     s32 enabled;
     u32 reg;
 
@@ -302,7 +302,7 @@ struct fn_8003432C_Arg2 {
     u32 unk_0;
 };
 
-u32 fn_8003432C(u32 arg0, u32 arg1, struct fn_8003432C_Arg2 *arg2) {
+u32 GXPeekARGB(u32 arg0, u32 arg1, struct fn_8003432C_Arg2 *arg2) {
     u32 v0;
     v0 = ((((((arg0 & 0xFFFF) << 2) | 0xC8000000) & 0xFFC00FFF) | ((arg1 & 0xFFFF) << 12)) & 0xFF3FFFFF);
     arg2->unk_0 = *(u32 *)((u8 *)v0 + 0);
@@ -321,7 +321,7 @@ u32 GXPeekZ(u32 arg0, u32 arg1, struct GXPeekZ_Arg2 *arg2) {
 }
 
 
-GXDrawSyncCallback fn_80034378(GXDrawSyncCallback callback) {
+GXDrawSyncCallback GXSetDrawSyncCallback(GXDrawSyncCallback callback) {
     GXDrawSyncCallback old = lbl_801A6C10;
     BOOL enabled = OSDisableInterrupts();
 
@@ -348,7 +348,7 @@ void GXTokenInterruptHandler(s16 interrupt, OSContext *context) {
 }
 
 
-GXDrawDoneCallback fn_80034444(GXDrawDoneCallback callback) {
+GXDrawDoneCallback GXSetDrawDoneCallback(GXDrawDoneCallback callback) {
     GXDrawDoneCallback old = lbl_801A6C14;
     BOOL enabled = OSDisableInterrupts();
 

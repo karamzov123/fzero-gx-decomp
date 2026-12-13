@@ -234,10 +234,10 @@ extern u32 fn_1_56018(s32);
 extern void fn_1_5616C(s32, f32, f32);
 extern u32 lbl_17_rodata_25C[50];
 extern void fn_1_7BCCC(f32 *value);
-extern void fn_80035680(u8 *value, f32 a, f32 b, f32 c);
-extern void fn_80035690(u8 *value, f32 a, f32 b, f32 c);
-extern void fn_80035420(u8 *value, int index, f32 value2);
-extern void fn_800356AC(u8 *value, u32 *data);
+extern void GXInitLightPos(u8 *value, f32 a, f32 b, f32 c);
+extern void GXInitLightDir(u8 *value, f32 a, f32 b, f32 c);
+extern void GXInitLightSpot(u8 *value, int index, f32 value2);
+extern void GXInitLightColor(u8 *value, u32 *data);
 extern void GXInitLightDistAttn(u8 *value, int index, f32 a, f32 b);
 extern void fn_1_7BB80(u8 *value, int index);
 extern void fn_1_7BD6C(int value);
@@ -102891,10 +102891,10 @@ void fn_17_71C0(Obj_17_bss_60 *self) {
 void fn_17_71DC(void) {
 
     fn_1_7BCCC(&lbl_17_bss_160.x);
-    fn_80035680(lbl_17_bss_314, lbl_17_bss_160.x, lbl_17_bss_160.y, lbl_17_bss_160.z);
-    fn_80035690(lbl_17_bss_314, lbl_17_bss_160.x, lbl_17_bss_160.y, lbl_17_bss_160.z);
-    fn_80035420(lbl_17_bss_314, 0, 0.0f);
-    { GXColor data = {0xFF, 0xFF, 0xFF, 0xFF}; fn_800356AC(lbl_17_bss_314, (u32 *)&data); }
+    GXInitLightPos(lbl_17_bss_314, lbl_17_bss_160.x, lbl_17_bss_160.y, lbl_17_bss_160.z);
+    GXInitLightDir(lbl_17_bss_314, lbl_17_bss_160.x, lbl_17_bss_160.y, lbl_17_bss_160.z);
+    GXInitLightSpot(lbl_17_bss_314, 0, 0.0f);
+    { GXColor data = {0xFF, 0xFF, 0xFF, 0xFF}; GXInitLightColor(lbl_17_bss_314, (u32 *)&data); }
     GXInitLightDistAttn(lbl_17_bss_314, 0, 0.0f, 0.0f);
     fn_1_7BB80(lbl_17_bss_314, 1);
     fn_1_7BD6C(1);

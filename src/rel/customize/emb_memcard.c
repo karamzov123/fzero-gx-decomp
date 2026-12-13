@@ -44,8 +44,8 @@ extern void fn_1_C0510(MemcardWork *);
 extern void fn_1_C1394(MemcardWork *);
 extern u32 fn_3_1307C(void);
 extern void fn_80008BA8(u32, u32, u32);
-extern void fn_8003462C(s32, s32, s32);
-extern void fn_800371F8(s32, EmbColor);
+extern void GXBegin(s32, s32, s32);
+extern void GXSetTevColor(s32, EmbColor);
 extern void fn_8007245C(s32);
 extern void fn_80072864(s32);
 extern void fn_800728A8(s32, s32, s32, s32);
@@ -154,9 +154,9 @@ void fn_3_BF1C(void) {
     {
         EmbColor color = {0x00, 0x00, 0x00, 0xA0};
 
-        fn_800371F8(1, color);
+        GXSetTevColor(1, color);
     }
-    fn_8003462C(0x80, 7, 4);
+    GXBegin(0x80, 7, 4);
     GXWGFifo.f32 = 0.0f;
     GXWGFifo.f32 = 0.0f;
     GXWGFifo.f32 = -1.0f;

@@ -145,8 +145,8 @@ extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
 extern void fn_800728A8(s32, s32, s32, s32);
 extern void fn_80072864(u32);
 extern void fn_8007245C(u32);
-extern u32 fn_800371F8(u32, void *);
-extern void fn_8003462C(u32, u32, u32);
+extern u32 GXSetTevColor(u32, void *);
+extern void GXBegin(u32, u32, u32);
 typedef struct HeapBlock {
 struct HeapBlock *prev;
 struct HeapBlock *next;
@@ -185,9 +185,9 @@ fn_80072864(2);
 fn_8007245C(512);
 {
 HeapColor color = { 0x00, 0x00, 0x00, 0xFF };
-fn_800371F8(1, &color);
+GXSetTevColor(1, &color);
 }
-fn_8003462C(128, 7, 4);
+GXBegin(128, 7, 4);
 VERT(pos->x, pos->y, pos->z);
 VERT(pos->x+width, pos->y, pos->z);
 VERT(pos->x+width, pos->y+height, pos->z);
@@ -198,18 +198,18 @@ pos->x += 1.0f;
 pos->y += 1.0f;
 {
 HeapColor color = { 0x7F, 0x7F, 0x7F, 0xFF };
-fn_800371F8(1, &color);
+GXSetTevColor(1, &color);
 }
-fn_8003462C(128, 7, 4);
+GXBegin(128, 7, 4);
 VERT(pos->x, pos->y, pos->z-0.001f);
 VERT(pos->x+width, pos->y, pos->z-0.001f);
 VERT(pos->x+width, pos->y+height, pos->z-0.001f);
 VERT(pos->x, pos->y+height, pos->z-0.001f);
 {
 HeapColor color = { 0x00, 0xFF, 0x00, 0xFF };
-fn_800371F8(1, &color);
+GXSetTevColor(1, &color);
 }
-fn_8003462C(128, 7, 4);
+GXBegin(128, 7, 4);
 depth = 0.002f;
 VERT(pos->x+(((lo) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
 VERT(pos->x+(((hi) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
@@ -219,8 +219,8 @@ if (head) {
 block = (HeapBlock *)head->size;
 while (block) {
 HeapColor color = { 0xFF, 0x00, 0x00, 0xFF };
-fn_800371F8(1, &color);
-fn_8003462C(128, 7, 4);
+GXSetTevColor(1, &color);
+GXBegin(128, 7, 4);
 VERT(pos->x+(((u32)(block) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
 VERT(pos->x+width*((((u32)block+block->size) + 0x80000000)) /25165824.0f , pos->y, pos->z-depth);
 VERT(pos->x+width*((((u32)block+block->size) + 0x80000000)) /25165824.0f , pos->y+height, pos->z-depth);
@@ -239,15 +239,15 @@ count++;
 index = 0;
 while (head) {
 HeapColor color = { 0x00, 0x00, 0xFF, 0xFF };
-fn_800371F8(1, &color);
+GXSetTevColor(1, &color);
 if (head->next) {
 if (index == (lbl_801A66C8 >> 7) % count) {
 HeapColor blink = { 0xFF, 0xFF, 0x00, 0xFF };
-fn_800371F8(1, &blink);
+GXSetTevColor(1, &blink);
 }
 index++;
 }
-fn_8003462C(128, 7, 4);
+GXBegin(128, 7, 4);
 VERT(pos->x+(((u32)(head) + 0x80000000)) *width/25165824.0f , pos->y, pos->z-depth);
 VERT(pos->x+width*((((u32)head+head->size) + 0x80000000)) /25165824.0f , pos->y, pos->z-depth);
 VERT(pos->x+width*((((u32)head+head->size) + 0x80000000)) /25165824.0f , pos->y+height, pos->z-depth);

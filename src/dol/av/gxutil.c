@@ -61,12 +61,12 @@ u32 lbl_8015ACBC[21] __attribute__((aligned(4))) = {
 extern u32 fn_800793D4(void *, u32, u32);
 void fn_800725DC(GXStateColor color);
 void fn_80072614(GXStateColor color);
-extern void fn_800377F8(s32, f32, f32, f32, f32, GXStateColor);
+extern void GXSetFog(s32, f32, f32, f32, f32, GXStateColor);
 extern void C_MTXPerspective(void *, f32, f32, f32, f32);
 extern void GXSetProjectionv();
 extern void *memcpy(void *, const void *, u32);
-extern u32 fn_8003887C(void);
-extern u32 fn_80038944(void);
+extern u32 GXBeginDisplayList(void);
+extern u32 GXEndDisplayList(void);
 extern void GXClearVtxDesc(u32 value);
 extern void GXSetVtxDesc(u32 index, u32 value);
 extern void GXSetVtxAttrFmt(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits);
@@ -171,7 +171,7 @@ void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2) {
     lbl_8019E250.unk_18 = v1;
     lbl_8019E250.unk_1C = v0;
     lbl_8019E250.unk_2C = lbl_8019E250.unk_2C | 1;
-    fn_800377F8(arg2, arg0, arg1, v0, v1, lbl_8019E250.unk_20);
+    GXSetFog(arg2, arg0, arg1, v0, v1, lbl_8019E250.unk_20);
     if (arg0 == arg1) {
         t = 0.0f;
     } else {
@@ -329,11 +329,11 @@ void fn_80072378(void) {
 }
 
 void fn_800723B8(void) {
-    fn_8003887C();
+    GXBeginDisplayList();
 }
 
 void fn_800723D8(void) {
-    fn_80038944();
+    GXEndDisplayList();
 }
 
 void fn_800723F8(void) {

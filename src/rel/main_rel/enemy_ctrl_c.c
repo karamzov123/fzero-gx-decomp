@@ -1022,7 +1022,7 @@ extern int fn_1_EB0B0(void);
 extern void *fn_1_EB0D8(u32 i);
 extern void fn_80006E10(u32 arg0);
 extern u32 fn_80008E84(u32 arg0);
-extern void fn_8003432C(u16 x, u16 y, u32 *color);
+extern void GXPeekARGB(u16 x, u16 y, u32 *color);
 extern void fn_8006E250(f32 *src, f32 *dst);
 extern void fn_8006E2B0(f32 *src, f32 *dst);
 extern void fn_8006F78C(Fn183D28Vec3 *, Sig_fn_8006F78C_Fn8006F78CData *, f32);
@@ -1211,7 +1211,7 @@ u8* fn_1_D0E64(void) {
 
 void fn_1_D0E74(void) {
     GXPokeAlphaRead((2U));
-    fn_8003432C(((*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648).unk_4), ((*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648).unk_6), (u32 *)((struct Sig_fn_8003432C_fn_8003432C_Arg2 *)((struct Sig_fn_8003432C_fn_8003432C_Arg2 *) (((u8 *)(&(*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648)) + 28)))));
+    GXPeekARGB(((*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648).unk_4), ((*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648).unk_6), (u32 *)((struct Sig_fn_8003432C_fn_8003432C_Arg2 *)((struct Sig_fn_8003432C_fn_8003432C_Arg2 *) (((u8 *)(&(*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648)) + 28)))));
     (*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648).unk_20 = ((*(u32 *)((u8 *)(&(*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648)) + 28)) >> 0x18U);
     (*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648).unk_21 = ((*(u32 *)((u8 *)(&(*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648)) + 28)) >> 0x10U);
     (*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648).unk_22 = ((*(u32 *)((u8 *)(&(*(struct fn_1_D0E74_lbl_1_data_3D648 *)&lbl_1_data_3D648)) + 28)) >> 8U);
@@ -1221,7 +1221,7 @@ void fn_1_D0E74(void) {
 }
 
 /* Debug EFB magnifier: reads the (cols+1) x (rows+1) framebuffer pixels around (unk_4, unk_6)
- * with GXPeekARGB (fn_8003432C) and draws each as a cell_w x cell_h square at (x0, y0), outlining
+ * with GXPeekARGB (GXPeekARGB) and draws each as a cell_w x cell_h square at (x0, y0), outlining
  * the centre cell and the sampled area in white. Off-screen pixels are skipped. */
 
 void fn_1_D0F60(void) {
@@ -1252,7 +1252,7 @@ void fn_1_D0F60(void) {
         for (j = -hh; j <= hh; j++) {
             if (((lbl_1_data_3D648.unk_4 + i) > 639.0f ? 0 : (lbl_1_data_3D648.unk_4 + i) >= 0)
                 && ((y = lbl_1_data_3D648.unk_6 + j) > fn_1_A5DB0() - 1 ? 0 : y >= 0)) {
-                fn_8003432C(lbl_1_data_3D648.unk_4 + i, y, &argb);
+                GXPeekARGB(lbl_1_data_3D648.unk_4 + i, y, &argb);
                 c.a = (argb & 0xFF000000) >> 24;
                 c.r = (argb & 0xFF0000) >> 16;
                 c.g = (argb & 0xFF00) >> 8;

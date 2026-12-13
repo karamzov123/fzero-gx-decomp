@@ -53,7 +53,7 @@ extern void fn_800746A8(u8 value, s32 arg);
 extern void fn_80074718(u8 value, s32 arg);
 extern void fn_80074788(u32 arg0);
 extern void fn_800747D0(u32 arg0, u32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5, s32 arg6);
-extern void fn_8003462C(u32 arg0, u32 arg1, u32 arg2);
+extern void GXBegin(u32 arg0, u32 arg1, u32 arg2);
 
 void fn_1_A9FFC(s16 x, s16 y, s16 w, s16 h, GXColor color);
 
@@ -99,7 +99,7 @@ void fn_1_A9868(void) {
  * while lbl_1_bss_71690.unk_0 is set. */
 void fn_1_A9A28(s16 x0, s16 y0, s16 x1, s16 y1, GXColor color) {
     if (lbl_1_bss_71690.active != 0) {
-        fn_8003462C(0xA8, 0, 2);
+        GXBegin(0xA8, 0, 2);
         GXPosition3f32(0.5f + x0, 0.5f + y0, 0.0f);
         GXColor4u8(color.r, color.g, color.b, color.a);
         GXPosition3f32(0.5f + x1, 0.5f + y1, 0.0f);
@@ -131,7 +131,7 @@ void fn_1_A9B70(s16 x, s16 y, s16 w, s16 h, GXColor color) {
  * by 0.5, while lbl_1_bss_71690.unk_0 is set. */
 void fn_1_A9FFC(s16 x, s16 y, s16 w, s16 h, GXColor color) {
     if (lbl_1_bss_71690.active != 0) {
-        fn_8003462C(0x80, 0, 4);
+        GXBegin(0x80, 0, 4);
         GXPosition3f32(0.5f + x, 0.5f + y, 0.0f);
         GXColor4u8(color.r, color.g, color.b, color.a);
         GXPosition3f32(0.5f + (x + w), 0.5f + y, 0.0f);
@@ -149,7 +149,7 @@ void fn_1_A9FFC(s16 x, s16 y, s16 w, s16 h, GXColor color) {
  * (x, y)), each coordinate offset by 0.5, while lbl_1_bss_71690.unk_0 is set. */
 void fn_1_AA188(s16 x, s16 y, s16 w, s16 h, GXColor c0, GXColor c1, GXColor c2, GXColor c3) {
     if (lbl_1_bss_71690.active != 0) {
-        fn_8003462C(0x80, 0, 4);
+        GXBegin(0x80, 0, 4);
         GXPosition3f32(0.5f + x, 0.5f + y, 0.0f);
         GXColor4u8(c0.r, c0.g, c0.b, c0.a);
         GXPosition3f32(0.5f + (x + w), 0.5f + y, 0.0f);
@@ -165,7 +165,7 @@ void fn_1_AA188(s16 x, s16 y, s16 w, s16 h, GXColor c0, GXColor c1, GXColor c2, 
 void fn_1_AA350(s16 *x, s16 *y, u8 *color, u32 n) {
     u32 i;
     if (lbl_1_bss_71690.active != 0) {
-        fn_8003462C(0x98, 0, (u16)n);
+        GXBegin(0x98, 0, (u16)n);
         for (i = 0; i < n; i++) {
             GXPosition3f32(*x++, *y++, 0.0f);
             GXColor4u8(color[0], color[1], color[2], color[3]);

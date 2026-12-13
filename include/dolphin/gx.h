@@ -8,7 +8,7 @@
    the member whose width the command needs. Declared as an MWCC absolute object: every store is
    emitted in order (volatile), addressed by literal (`lis rX, 0xCC01; stb rY, -0x8000(rX)`) with no
    relocation, and the named object cannot alias the `gx` context, which keeps retail's schedule.
-   Proven by GXSetViewportJitter (fn_80038DE8) and GXSetFog (fn_800377F8). */
+   Proven by GXSetViewportJitter (GXSetViewportJitter) and GXSetFog (GXSetFog). */
 typedef union PPCWGPipe {
     u8 u8;
     u16 u16;

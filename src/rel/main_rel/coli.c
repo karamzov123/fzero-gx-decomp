@@ -3716,7 +3716,7 @@ extern void fn_1_F9D68(u32 arg);
 extern void fn_1_F9DE8(u32 param);
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_80008DB4(void *, f32, void *, void *);
-extern void fn_8003462C(u32, u32, u32);
+extern void GXBegin(u32, u32, u32);
 extern void fn_8006E250(void *, void *);
 extern void fn_8006E2B0(void *, Vec3 *);
 extern void fn_8006E5FC(Quat_29A0C *);
@@ -9709,7 +9709,7 @@ void fn_1_21950(u32 arg0, f32 left, f32 right) {
     lbl_8006DAEC();
     lbl_8006DCA4();
     fn_80072558();
-    fn_8003462C(0xb0, 0, 2);
+    GXBegin(0xb0, 0, 2);
     GX_FIFO = a.x;
     GX_FIFO = a.y;
     GX_FIFO = a.z;
@@ -9717,12 +9717,12 @@ void fn_1_21950(u32 arg0, f32 left, f32 right) {
     GX_FIFO = b.y;
     GX_FIFO = b.z;
     if (hasLeft) {
-        fn_8003462C(0xb0, 0, 2);
+        GXBegin(0xb0, 0, 2);
         gx_pos3(c.x, c.y, c.z);
         gx_pos3(d.x, d.y, d.z);
     }
     if (hasRight) {
-        fn_8003462C(0xb0, 0, 2);
+        GXBegin(0xb0, 0, 2);
         gx_pos3(e.x, e.y, e.z);
         gx_pos3(f.x, f.y, f.z);
     }
@@ -9803,7 +9803,7 @@ void fn_1_21CFC(void *entity, Vec3 *scale, f32 t) {
     lbl_8006DCA4();
     fn_80072558();
     point = points;
-    fn_8003462C(0xB0, 0, 17);
+    GXBegin(0xB0, 0, 17);
     for (i = 0; i < 16; i++) {
         GXPosition3f32(point->x, point->y, point->z);
         point++;
@@ -9849,7 +9849,7 @@ void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
     lbl_8006DCA4();
     fn_80072558();
     p = pts;
-    fn_8003462C(0xb0, 0, 17);
+    GXBegin(0xb0, 0, 17);
     for (i = 0; i < 16; i++) {
         GXPosition3f32(p->x, p->y, p->z);
         p++;
@@ -9877,7 +9877,7 @@ void fn_1_21F18(StcoliDrawEntity *entity, f32 *scale, f32 time) {
         lbl_8006DAEC();
         lbl_8006DCA4();
         fn_80072558();
-        fn_8003462C(0xb0, 0, 2);
+        GXBegin(0xb0, 0, 2);
         GXPosition3f32(pts[0].x, pts[0].y, pts[0].z);
         GXPosition3f32(pts[1].x, pts[1].y, pts[1].z);
         lbl_8006DB30();
@@ -9949,7 +9949,7 @@ void fn_1_2221C(fn_1_2221C_Obj *obj, Vec3 *scale, f32 t) {
     lbl_8006DCA4();
     fn_80072558();
     p = buf;
-    fn_8003462C(0xB0, 0, 19);
+    GXBegin(0xB0, 0, 19);
     for (i = 0; i < 18; i++) {
         GXPosition3f32(p->x, p->y, p->z);
         p++;

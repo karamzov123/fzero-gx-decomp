@@ -16,7 +16,7 @@ static u8 GX2HWFiltConv[6] = {0x00, 0x04, 0x01, 0x05, 0x02, 0x06};
 static u8 HW2GXFiltConv[8] = {0x00, 0x02, 0x04, 0x00, 0x01, 0x03, 0x05, 0x00};
 
 
-void fn_80035960(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, s32 arg6);
+void GXSetChanCtrl(s32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, s32 arg6);
 
 typedef enum _GXCITexFmt { GX_TF_C4 = 8, GX_TF_C8, GX_TF_C14X2 } GXCITexFmt;
 
@@ -289,11 +289,11 @@ void GXInitTexObjLOD(GXTexObj *obj, GXTexFilter minFilter, GXTexFilter maxFilter
                               ((int)(reg2) << (31 - (16) - ((23 - 16 + 1)) + 1));
 }
 
-void fn_80036058(struct fn_80036058_Arg0 *arg0, u32 arg1) {
+void GXInitTexObjData(struct fn_80036058_Arg0 *arg0, u32 arg1) {
     arg0->unk_C = ((arg0->unk_C & ~0x1FFFFF) | ((arg1 >> 5) & 0x1FFFFFF));
 }
 
-void fn_80036070(const Fn80036070Data *data, u32 *out_scaled, u16 *out_width, u16 *out_height,
+void GXGetTexObjAll(const Fn80036070Data *data, u32 *out_scaled, u16 *out_width, u16 *out_height,
                  u32 *out_value, u32 *out_flags_low, u32 *out_flags_high, u8 *out_enabled) {
     *out_scaled = (data->scaled_value & 0x001FFFFFu) << 5;
     *out_width = (u16)((data->dimensions & 0x3FFu) + 1);
@@ -304,7 +304,7 @@ void fn_80036070(const Fn80036070Data *data, u32 *out_scaled, u16 *out_width, u1
     *out_enabled = (u8)(!((data->enabled & 1u) - 1u));
 }
 
-u32 fn_800360D8(struct fn_800360D8_Arg0 *arg0) {
+u32 GXGetTexObjData(struct fn_800360D8_Arg0 *arg0) {
     return ((arg0->unk_C & 0x1FFFFF) << 5);
 }
 
@@ -316,11 +316,11 @@ u32 GXGetTexObjHeight(struct GXGetTexObjHeight_Arg0 *arg0) {
     return (((arg0->unk_8 >> 10) & 0x3FF) + 1);
 }
 
-u32 fn_80036104(struct fn_80036104_Arg0 *arg0) {
+u32 GXGetTexObjFmt(struct fn_80036104_Arg0 *arg0) {
     return arg0->unk_14;
 }
 
-void fn_8003610C(const Fn8003610CData *data, u32 *out_table, u32 *out_bit,
+void GXGetTexObjLODAll(const Fn8003610CData *data, u32 *out_table, u32 *out_bit,
                  f32 *out_low, f32 *out_high, f32 *out_signed,
                  u8 *out_flag, u8 *out_inverse, u32 *out_bits) {
     int sign;
@@ -335,9 +335,9 @@ void fn_8003610C(const Fn8003610CData *data, u32 *out_table, u32 *out_bit,
     *out_bits = (data->flags >> 19) & 3u;
 }
 
-void fn_800361F0(GXTexObj *obj, GXTexRegion *region, GXTexMapID map);
+void GXLoadTexObjPreLoaded(GXTexObj *obj, GXTexRegion *region, GXTexMapID map);
 
-void fn_800361F0(GXTexObj *obj, GXTexRegion *region, GXTexMapID map) {
+void GXLoadTexObjPreLoaded(GXTexObj *obj, GXTexRegion *region, GXTexMapID map) {
     GXTexObj *internalObj = (GXTexObj *)obj;
     GXTexRegion *internalRegion = (GXTexRegion *)region;
     (internalObj->texture_filter) =
@@ -397,7 +397,7 @@ void fn_800361F0(GXTexObj *obj, GXTexRegion *region, GXTexMapID map) {
 void GXLoadTexObj(GXTexObj *obj, GXTexMapID id) {
     GXTexRegion *region = gx->texRegionCallback(obj, id);
 
-    fn_800361F0(obj, region, id);
+    GXLoadTexObjPreLoaded(obj, region, id);
 }
 
 void GXInitTexCacheRegion(GXTexRegion *region, u8 enable, u32 tmem_even, s32 size_even,
@@ -491,7 +491,7 @@ GXTlutRegionCallback GXSetTlutRegionCallback(GXTlutRegionCallback callback) {
     ((reg) = ((reg) & ~(((1 << (size)) - 1) << (shift))) | ((val) << (shift)))
 #define GET_REG_FIELD(reg, size, shift) (((reg) >> (shift)) & ((1 << (size)) - 1))
 
-void fn_800365B4(u32 tex_map, u32 tex_coord) {
+void __SetSURegs(u32 tex_map, u32 tex_coord) {
     u32 width;
     u32 height;
     u8 s_bias;
@@ -546,7 +546,7 @@ void __GXSetSUTexRegs(void) {
                 break;
             }
             if (!(gx->tcsManEnab & (1 << d))) {
-                fn_800365B4(c, d);
+                __SetSURegs(c, d);
             }
         }
         for (i = 0; i < a; i++) {
@@ -558,7 +558,7 @@ void __GXSetSUTexRegs(void) {
                 d = ((*g) >> (31 - (26) - ((28 - 26 + 1)) + 1) & ((1 << ((28 - 26 + 1))) - 1));
             }
             if (c != 0xff && !(gx->tcsManEnab & (1 << d)) && gx->tevTcEnab & (1 << i)) {
-                fn_800365B4(c, d);
+                __SetSURegs(c, d);
             }
         }
     }

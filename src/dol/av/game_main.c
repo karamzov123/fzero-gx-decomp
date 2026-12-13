@@ -46,7 +46,7 @@ extern void fn_800721FC(f32, f32, f32, f32);
 extern u32 fn_80072BD0(u32);
 extern u32 fn_800728A8(s32, s32, s32, s32);
 extern u32 GXSetAlphaCompare(u32, u32, u32, u32, u32);
-extern u32 fn_80037D40(u32, u32);
+extern u32 GXSetDstAlpha(u32, u32);
 extern void fn_80007A44(void);
 extern void fn_8006CDFC(GXColor);
 extern void fn_8006CE1C(f32);
@@ -179,7 +179,7 @@ void fn_80005738(void) {
     fn_80072BD0(1);
     fn_800728A8(1, 4, 5, 0);
     GXSetAlphaCompare(4, 0, 0, 4, 0);
-    fn_80037D40(0, 0);
+    GXSetDstAlpha(0, 0);
     fn_80007A44();
     fn_8006CDFC(color);
     fn_8006CE1C(0.0f);

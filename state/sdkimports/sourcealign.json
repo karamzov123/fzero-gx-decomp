@@ -2026,7 +2026,7 @@
     "bindings": {
       "Decode": "Decode",
       "GXGetFifoPtrs": "GXGetFifoPtrs",
-      "GXGetTexObjFmt": "fn_80036104",
+      "GXGetTexObjFmt": "GXGetTexObjFmt",
       "GXInitLightDistAttn": "GXInitLightDistAttn",
       "GXInitTexObj": "GXInitTexObj",
       "GetFontCode": "GetFontCode",
@@ -5484,11 +5484,11 @@
       "DBGReadStatus": "DBGReadStatus",
       "DBGWrite": "DBGWrite",
       "DBWrite": "DBWrite",
-      "GXGetGPFifo": "fn_80032368",
+      "GXGetGPFifo": "GXGetGPFifo",
       "GXWGFifo": "__GXFifo",
       "OSGetTime": "OSGetTime",
       "TRKDoSetOption": "TRKDoSetOption",
-      "__GXAbort": "fn_80033EB0",
+      "__GXAbort": "__GXAbort",
       "__GXData": "gx",
       "__OSBusClock": "__OSBusClock",
       "__OSDeviceCode": "__OSDeviceCode",
@@ -5531,7 +5531,7 @@
     "size": 364,
     "source": "src/dolphin/gx/GXMisc.c",
     "source_sha256": "0e454a8a54042cacfed1e01697d36a25984432eda8fbf25b85f02236d0dec5ad",
-    "symbol": "fn_80033EB0"
+    "symbol": "__GXAbort"
   },
   "fn_80042D24": {
     "bindings": {

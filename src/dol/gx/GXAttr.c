@@ -7,11 +7,11 @@
 
 extern u32 lbl_801A6BF0;
 
-u32 fn_80032360(void);
+u32 GXGetCPUFifo(void);
 
 extern u32 lbl_801A6BF4;
 
-u32 fn_80032368(void);
+u32 GXGetGPFifo(void);
 
 void __GXXfVtxSpecs(void) {
     u32 nCols = 0;
@@ -447,7 +447,7 @@ void GXGetVtxDesc(GXAttr attr, GXAttrType *type) {
     *type = cpType;
 }
 
-void fn_80032EB8(GXVtxDescList *vcd) {
+void GXGetVtxDescv(GXVtxDescList *vcd) {
     GXAttr attr;
 
     for (attr = GX_VA_PNMTXIDX; attr <= GX_VA_TEX7; attr++) {
@@ -792,7 +792,7 @@ void GXSetVtxAttrFmtv(GXVtxFmt format, GXVtxAttrFmtList *list) {
     gx->dirtyVAT |= (u8)(1 << (u8)format);
 }
 
-void fn_80033650(void) {
+void __GXSetVAT(void) {
     u8 i;
 
     for (i = 0; i < 8; i++) {

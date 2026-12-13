@@ -138,7 +138,7 @@ void GXSetTexCopySrc(u16 left, u16 top, u16 width, u16 height) {
     ((reg) = ((reg) & ~(((1 << (size)) - 1) << (shift))) | ((val) << (shift)))
 
 #define OLD_SET(reg, size, shift, val) ((reg) = ((u32)(reg) & ~(((1 << (size)) - 1) << (shift))) | ((u32)(val) << (shift)))
-void fn_80034B7C(u16 value) {
+void GXSetDispCopyDst(u16 value) {
     GXData *state = gx;
     u32 *reg;
     state->cpDispStride = 0;
@@ -149,7 +149,7 @@ void fn_80034B7C(u16 value) {
 
 extern void __GetImageTileCount(s32 fmt, u16 width, u16 height, u32 *row_tiles, u32 *col_tiles, u32 *cmp_tiles);
 
-void fn_80034BB8(u16 width, u16 height, s32 fmt, u8 mipmap) {
+void GXSetTexCopyDst(u16 width, u16 height, s32 fmt, u8 mipmap) {
     u32 row_tiles;
     u32 col_tiles;
     u32 cmp_tiles;
@@ -192,7 +192,7 @@ void GXSetDispCopyFrame2Field(GXCopyMode arg0) {
                   ((int)(0) << (31 - (18) - (2) + 1));
 }
 
-void fn_80034D34(u32 flags) {
+void GXSetCopyClamp(u32 flags) {
     u8 first = (flags & 1) == 1;
     u8 second = (flags & 2) == 2;
 
@@ -275,9 +275,9 @@ void GXSetCopyClear(GXColor color, u32 clear_z) {
     gx->bpSentNot = 0;
 }
 
-void fn_80034ECC(GXBool useAA, u8 samplePattern[12][2], GXBool doVertFilt, u8 vFilt[7]);
+void GXSetCopyFilter(GXBool useAA, u8 samplePattern[12][2], GXBool doVertFilt, u8 vFilt[7]);
 
-void fn_80034ECC(GXBool useAA, u8 samplePattern[12][2], GXBool doVertFilt, u8 vFilt[7]) {
+void GXSetCopyFilter(GXBool useAA, u8 samplePattern[12][2], GXBool doVertFilt, u8 vFilt[7]) {
     u32 vals[4];
     u32 unk1;
     u32 unk2;
@@ -419,9 +419,9 @@ void GXSetDispCopyGamma(u32 arg0) {
     *reg = (*reg & 0xFFFFFE7F) | (arg0 << 7);
 }
 
-void fn_80035110(void *dest, GXBool doClear);
+void GXCopyDisp(void *dest, GXBool doClear);
 
-void fn_80035110(void *dest, GXBool doClear) {
+void GXCopyDisp(void *dest, GXBool doClear) {
     u32 newDest;
     GXBool check;
     if (doClear) {
@@ -496,9 +496,9 @@ void fn_80035110(void *dest, GXBool doClear) {
     gx->bpSentNot = ((GXBool)0);
 }
 
-void fn_8003526C(void *dest, GXBool doClear);
+void GXCopyTex(void *dest, GXBool doClear);
 
-void fn_8003526C(void *dest, GXBool doClear) {
+void GXCopyTex(void *dest, GXBool doClear) {
     u32 reg;
     u32 reg2;
     u32 newDest;

@@ -67,7 +67,7 @@ extern u32 GXSetDispCopyYScale(f32);
 extern void GXInitFifoBase(void *, u32, u32);
 extern void GXInitFifoPtrs(void *, u32, u32);
 extern void GXSetDispCopyGamma(u32);
-extern void fn_80035110(void *, u8);
+extern void GXCopyDisp(void *, u8);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void *OSGetArenaLo(void);
 extern void *OSGetArenaHi(void);
@@ -77,9 +77,9 @@ extern u32 LCEnable(void);
 extern void DCFlushRange(void *, u32);
 extern u32 OSGetConsoleSimulatedMemSize(void);
 extern u32 OSGetPhysicalMemSize(void);
-extern void fn_80034ECC(u8, u8 *, u32, u8 *);
-extern u32 fn_80037D40(u32, u32);
-extern u32 fn_80038EEC(f32, f32, f32, f32, f32, f32);
+extern void GXSetCopyFilter(u8, u8 *, u32, u8 *);
+extern u32 GXSetDstAlpha(u32, u32);
+extern u32 GXSetViewport(f32, f32, f32, f32, f32, f32);
 extern void fn_80071D30(void);
 extern void fn_80074188(u32, u32, u32, u32);
 extern void fn_8007423C(u32, u32, u32, u32);
@@ -89,8 +89,8 @@ typedef struct GXColor {
 } GXColor;
 
 extern void fn_800744F8(GXColor, u32);
-extern void fn_80037C2C(AvSysPixelFmt, AvSysZFmt16);
-extern void fn_80037D14(u8);
+extern void GXSetPixelFmt(AvSysPixelFmt, AvSysZFmt16);
+extern void GXSetDither(u8);
 extern void lbl_8006D758(void);
 extern void lbl_8006DCDC(void);
 
@@ -296,7 +296,7 @@ void fn_80070704(s32 arg0) {
     } else {
         table = (u8 *)&GXNtsc480Int;
     }
-    fn_80034ECC(table[0x19], table + 0x1a, 1, table + 0x32);
+    GXSetCopyFilter(table[0x19], table + 0x1a, 1, table + 0x32);
 }
 
 void fn_8007075C(u32 arg0) {
@@ -343,24 +343,24 @@ void fn_80070774(u32 arg0, u32 arg1, u32 arg2) {
     lbl_801A6D30->frameCount = 0;
     lbl_801A6D30->nextBuffer = 0;
     fn_80071D30();
-    fn_80038EEC(0.0f, 0.0f, lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_6, 0.0f, 1.0f);
+    GXSetViewport(0.0f, 0.0f, lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_6, 0.0f, 1.0f);
     fn_80074188(0, 0, lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_6);
     fn_8007423C(0, 0, lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_6);
     fn_800743C4(lbl_801A6CF4->unk_4, lbl_801A6CF4->unk_8);
     GXSetDispCopyYScale((f32)lbl_801A6CF4->unk_8 / lbl_801A6CF4->unk_6);
-    fn_80034ECC(lbl_801A6CF4->unk_19, lbl_801A6CF4->unk_1A, 1, lbl_801A6CF4->unk_32);
+    GXSetCopyFilter(lbl_801A6CF4->unk_19, lbl_801A6CF4->unk_1A, 1, lbl_801A6CF4->unk_32);
     if ((s32)arg2 != 0) {
-        fn_80037C2C(AVSYS_GX_PF_RGBA6_Z24, AVSYS_GX_ZC_LINEAR);
-        fn_80037D14(1);
-        fn_80037D40(1, 0);
+        GXSetPixelFmt(AVSYS_GX_PF_RGBA6_Z24, AVSYS_GX_ZC_LINEAR);
+        GXSetDither(1);
+        GXSetDstAlpha(1, 0);
     } else {
-        fn_80037C2C(AVSYS_GX_PF_RGB8_Z24, AVSYS_GX_ZC_LINEAR);
-        fn_80037D14(0);
+        GXSetPixelFmt(AVSYS_GX_PF_RGB8_Z24, AVSYS_GX_ZC_LINEAR);
+        GXSetDither(0);
     }
     fn_800744F8((GXColor){0, 0, 0, 0}, 0xFFFFFF);
-    fn_80035110((void *)lbl_801A6D30->frameBuffers[0], 1);
-    fn_80035110((void *)lbl_801A6D30->frameBuffers[1], 0);
-    fn_80035110((void *)lbl_801A6D30->frameBuffers[0], 0);
+    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[0], 1);
+    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[1], 0);
+    GXCopyDisp((void *)lbl_801A6D30->frameBuffers[0], 0);
     GXSetDispCopyGamma(0);
     VIConfigure(lbl_801A6CF4);
     VISetNextFrameBuffer(t0);

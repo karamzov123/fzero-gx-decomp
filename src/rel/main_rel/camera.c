@@ -131,7 +131,7 @@ extern void camera_get_extended_state_storage(Obj_1_bss_F68_Target *);
 extern Obj_1_bss_F68_Target *camera_get_state_object(void);
 extern void camera_update_state(Obj_1_bss_F68_Target *);
 extern void lbl_8006DD14(void *, void *);
-extern u32 fn_80038EEC(f32, f32, f32, f32, f32, f32);
+extern u32 GXSetViewport(f32, f32, f32, f32, f32, f32);
 extern u32 fn_80074188(u32, u32, u32, u32);
 extern u16 fn_1_A5D88(void);
 extern u16 fn_1_A5DB0(void);
@@ -733,7 +733,7 @@ void fn_1_5948(u32 arg0) {
         viewport->unk_58 = 1.0f;
         viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + arg0 * 8);
         viewport->unk_5C = 1.0f;
-        fn_80038EEC(0.0f, 0.0f, v9, v10, 0.0f, 1.0f);
+        GXSetViewport(0.0f, 0.0f, v9, v10, 0.0f, 1.0f);
         fn_80074188(0, 0, v9, v10);
     } else {
         Obj_1_bss_F68_Target *viewport;
@@ -747,7 +747,7 @@ void fn_1_5948(u32 arg0) {
         viewport = (Obj_1_bss_F68_Target *)((u8 *)lbl_1_bss_F68 + viewportOffset);
         viewport->unk_5C = v13;
         v13 *= v10;
-        fn_80038EEC(v14, v11, v12, v13, v15, v16);
+        GXSetViewport(v14, v11, v12, v13, v15, v16);
         fn_80074188(v14, v11, v12, v13);
     }
     if ((arg0 == 0 && (CAM_MODE == 9 || (u8)(CAM_MODE - 9) <= 1)) ||
@@ -846,7 +846,7 @@ void fn_1_627C(void) {
     }
     width = fn_1_A5D88();
     height = fn_1_A5DB0();
-    fn_80038EEC(0.0f, 0.0f, width, height, 0.0f, 1.0f);
+    GXSetViewport(0.0f, 0.0f, width, height, 0.0f, 1.0f);
     fn_80074188(0, 0, width, height);
 }
 

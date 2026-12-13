@@ -248,7 +248,7 @@ void fn_80072E20(s32, s32, s32, s32, u8, s32); /* dol/av/gxcache.c */
 void fn_800728A8(s32, s32, s32, s32); /* dol/av/gxcache.c */
 void fn_80072864(s32); /* dol/av/gxcache.c */
 void fn_8007245C(u32); /* dol/av/gxutil.c */
-void fn_8003462C(u32, u32, u16); /* dol/gx/GXGeometry.c */
+void GXBegin(u32, u32, u16); /* dol/gx/GXGeometry.c */
 void fn_1_BC310(void *); /* rel/main_rel/memcard.c */
 s32 fn_1_BA144(void *); /* rel/main_rel/memcard.c */
 void fn_1_C0510(void *); /* rel/main_rel/memcard.c */

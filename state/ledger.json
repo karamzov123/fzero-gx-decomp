@@ -20198,7 +20198,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80030848",
+   "symbol": "__GXDefaultTlutRegionCallback",
    "module": "main",
    "unit": "dol/gx/GXInit.c",
    "addr": 2147682376,
@@ -20215,7 +20215,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003086C",
+   "symbol": "__GXShutdown",
    "module": "main",
    "unit": "dol/gx/GXInit.c",
    "addr": 2147682412,
@@ -20317,7 +20317,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80031D60",
+   "symbol": "GXInitFifoLimits",
    "module": "main",
    "unit": "dol/gx/GXFifo.c",
    "addr": 2147687776,
@@ -20368,7 +20368,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80031FF4",
+   "symbol": "GXSaveCPUFifo",
    "module": "main",
    "unit": "dol/gx/GXFifo.c",
    "addr": 2147688436,
@@ -20436,7 +20436,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800321D8",
+   "symbol": "GXSetBreakPtCallback",
    "module": "main",
    "unit": "dol/gx/GXFifo.c",
    "addr": 2147688920,
@@ -20555,7 +20555,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80032360",
+   "symbol": "GXGetCPUFifo",
    "module": "main",
    "unit": "dol/gx/GXFifo.c",
    "addr": 2147689312,
@@ -20572,7 +20572,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80032368",
+   "symbol": "GXGetGPFifo",
    "module": "main",
    "unit": "dol/gx/GXFifo.c",
    "addr": 2147689320,
@@ -20691,7 +20691,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80032EB8",
+   "symbol": "GXGetVtxDescv",
    "module": "main",
    "unit": "dol/gx/GXAttr.c",
    "addr": 2147692216,
@@ -20759,7 +20759,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80033650",
+   "symbol": "__GXSetVAT",
    "module": "main",
    "unit": "dol/gx/GXAttr.c",
    "addr": 2147694160,
@@ -20912,7 +20912,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80033E7C",
+   "symbol": "GXResetWriteGatherPipe",
    "module": "main",
    "unit": "dol/gx/GXMisc.c",
    "addr": 2147696252,
@@ -20929,7 +20929,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80033EB0",
+   "symbol": "__GXAbort",
    "module": "main",
    "unit": "dol/gx/GXMisc.c",
    "addr": 2147696304,
@@ -20946,7 +20946,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003401C",
+   "symbol": "GXSetDrawSync",
    "module": "main",
    "unit": "dol/gx/GXMisc.c",
    "addr": 2147696668,
@@ -21133,7 +21133,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003432C",
+   "symbol": "GXPeekARGB",
    "module": "main",
    "unit": "dol/gx/GXMisc.c",
    "addr": 2147697452,
@@ -21167,7 +21167,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80034378",
+   "symbol": "GXSetDrawSyncCallback",
    "module": "main",
    "unit": "dol/gx/GXMisc.c",
    "addr": 2147697528,
@@ -21201,7 +21201,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80034444",
+   "symbol": "GXSetDrawDoneCallback",
    "module": "main",
    "unit": "dol/gx/GXMisc.c",
    "addr": 2147697732,
@@ -21252,7 +21252,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003458C",
+   "symbol": "__GXSetDirtyState",
    "module": "main",
    "unit": "dol/gx/GXGeometry.c",
    "addr": 2147698060,
@@ -21269,7 +21269,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003462C",
+   "symbol": "GXBegin",
    "module": "main",
    "unit": "dol/gx/GXGeometry.c",
    "addr": 2147698220,
@@ -21337,7 +21337,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80034834",
+   "symbol": "GXEnableTexOffsets",
    "module": "main",
    "unit": "dol/gx/GXGeometry.c",
    "addr": 2147698740,
@@ -21354,7 +21354,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80034890",
+   "symbol": "GXSetCullMode",
    "module": "main",
    "unit": "dol/gx/GXGeometry.c",
    "addr": 2147698832,
@@ -21456,7 +21456,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80034B7C",
+   "symbol": "GXSetDispCopyDst",
    "module": "main",
    "unit": "dol/gx/GXFrameBuf.c",
    "addr": 2147699580,
@@ -21473,7 +21473,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80034BB8",
+   "symbol": "GXSetTexCopyDst",
    "module": "main",
    "unit": "dol/gx/GXFrameBuf.c",
    "addr": 2147699640,
@@ -21507,7 +21507,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80034D34",
+   "symbol": "GXSetCopyClamp",
    "module": "main",
    "unit": "dol/gx/GXFrameBuf.c",
    "addr": 2147700020,
@@ -21558,7 +21558,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80034ECC",
+   "symbol": "GXSetCopyFilter",
    "module": "main",
    "unit": "dol/gx/GXFrameBuf.c",
    "addr": 2147700428,
@@ -21592,7 +21592,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80035110",
+   "symbol": "GXCopyDisp",
    "module": "main",
    "unit": "dol/gx/GXFrameBuf.c",
    "addr": 2147701008,
@@ -21609,7 +21609,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003526C",
+   "symbol": "GXCopyTex",
    "module": "main",
    "unit": "dol/gx/GXFrameBuf.c",
    "addr": 2147701356,
@@ -21643,7 +21643,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80035420",
+   "symbol": "GXInitLightSpot",
    "module": "main",
    "unit": "dol/gx/GXLight.c",
    "addr": 2147701792,
@@ -21677,7 +21677,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80035680",
+   "symbol": "GXInitLightPos",
    "module": "main",
    "unit": "dol/gx/GXLight.c",
    "addr": 2147702400,
@@ -21694,7 +21694,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80035690",
+   "symbol": "GXInitLightDir",
    "module": "main",
    "unit": "dol/gx/GXLight.c",
    "addr": 2147702416,
@@ -21711,7 +21711,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800356AC",
+   "symbol": "GXInitLightColor",
    "module": "main",
    "unit": "dol/gx/GXLight.c",
    "addr": 2147702444,
@@ -21728,7 +21728,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800356B8",
+   "symbol": "GXLoadLightObjImm",
    "module": "main",
    "unit": "dol/gx/GXLight.c",
    "addr": 2147702456,
@@ -21745,7 +21745,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80035734",
+   "symbol": "GXSetChanAmbColor",
    "module": "main",
    "unit": "dol/gx/GXLight.c",
    "addr": 2147702580,
@@ -21762,7 +21762,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80035828",
+   "symbol": "GXSetChanMatColor",
    "module": "main",
    "unit": "dol/gx/GXLight.c",
    "addr": 2147702824,
@@ -21779,7 +21779,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003591C",
+   "symbol": "GXSetNumChans",
    "module": "main",
    "unit": "dol/gx/GXLight.c",
    "addr": 2147703068,
@@ -21796,7 +21796,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80035960",
+   "symbol": "GXSetChanCtrl",
    "module": "main",
    "unit": "dol/gx/GXLight.c",
    "addr": 2147703136,
@@ -21881,7 +21881,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80036058",
+   "symbol": "GXInitTexObjData",
    "module": "main",
    "unit": "dol/gx/GXTexture.c",
    "addr": 2147704920,
@@ -21898,7 +21898,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80036070",
+   "symbol": "GXGetTexObjAll",
    "module": "main",
    "unit": "dol/gx/GXTexture.c",
    "addr": 2147704944,
@@ -21915,7 +21915,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800360D8",
+   "symbol": "GXGetTexObjData",
    "module": "main",
    "unit": "dol/gx/GXTexture.c",
    "addr": 2147705048,
@@ -21966,7 +21966,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80036104",
+   "symbol": "GXGetTexObjFmt",
    "module": "main",
    "unit": "dol/gx/GXTexture.c",
    "addr": 2147705092,
@@ -21983,7 +21983,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003610C",
+   "symbol": "GXGetTexObjLODAll",
    "module": "main",
    "unit": "dol/gx/GXTexture.c",
    "addr": 2147705100,
@@ -22000,7 +22000,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800361F0",
+   "symbol": "GXLoadTexObjPreLoaded",
    "module": "main",
    "unit": "dol/gx/GXTexture.c",
    "addr": 2147705328,
@@ -22119,7 +22119,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800365B4",
+   "symbol": "__SetSURegs",
    "module": "main",
    "unit": "dol/gx/GXTexture.c",
    "addr": 2147706292,
@@ -22187,7 +22187,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80036AC4",
+   "symbol": "GXSetIndTexMtx",
    "module": "main",
    "unit": "dol/gx/GXBump.c",
    "addr": 2147707588,
@@ -22255,7 +22255,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80036EDC",
+   "symbol": "GXSetTevDirect",
    "module": "main",
    "unit": "dol/gx/GXBump.c",
    "addr": 2147708636,
@@ -22272,7 +22272,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80036F24",
+   "symbol": "__GXUpdateBPMask",
    "module": "main",
    "unit": "dol/gx/GXBump.c",
    "addr": 2147708708,
@@ -22323,7 +22323,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800370A0",
+   "symbol": "GXSetTevColorIn",
    "module": "main",
    "unit": "dol/gx/GXTev.c",
    "addr": 2147709088,
@@ -22340,7 +22340,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800370E4",
+   "symbol": "GXSetTevAlphaIn",
    "module": "main",
    "unit": "dol/gx/GXTev.c",
    "addr": 2147709156,
@@ -22357,7 +22357,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80037128",
+   "symbol": "GXSetTevColorOp",
    "module": "main",
    "unit": "dol/gx/GXTev.c",
    "addr": 2147709224,
@@ -22374,7 +22374,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80037190",
+   "symbol": "GXSetTevAlphaOp",
    "module": "main",
    "unit": "dol/gx/GXTev.c",
    "addr": 2147709328,
@@ -22391,7 +22391,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800371F8",
+   "symbol": "GXSetTevColor",
    "module": "main",
    "unit": "dol/gx/GXTev.c",
    "addr": 2147709432,
@@ -22408,7 +22408,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003726C",
+   "symbol": "GXSetTevColorS10",
    "module": "main",
    "unit": "dol/gx/GXTev.c",
    "addr": 2147709548,
@@ -22425,7 +22425,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800372E0",
+   "symbol": "GXSetTevKColor",
    "module": "main",
    "unit": "dol/gx/GXTev.c",
    "addr": 2147709664,
@@ -22578,7 +22578,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800377F8",
+   "symbol": "GXSetFog",
    "module": "main",
    "unit": "dol/gx/GXPixel.c",
    "addr": 2147710968,
@@ -22612,7 +22612,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80037B14",
+   "symbol": "GXSetBlendMode",
    "module": "main",
    "unit": "dol/gx/GXPixel.c",
    "addr": 2147711764,
@@ -22629,7 +22629,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80037B68",
+   "symbol": "GXSetColorUpdate",
    "module": "main",
    "unit": "dol/gx/GXPixel.c",
    "addr": 2147711848,
@@ -22646,7 +22646,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80037B94",
+   "symbol": "GXSetAlphaUpdate",
    "module": "main",
    "unit": "dol/gx/GXPixel.c",
    "addr": 2147711892,
@@ -22663,7 +22663,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80037BC0",
+   "symbol": "GXSetZMode",
    "module": "main",
    "unit": "dol/gx/GXPixel.c",
    "addr": 2147711936,
@@ -22697,7 +22697,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80037C2C",
+   "symbol": "GXSetPixelFmt",
    "module": "main",
    "unit": "dol/gx/GXPixel.c",
    "addr": 2147712044,
@@ -22714,7 +22714,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80037D14",
+   "symbol": "GXSetDither",
    "module": "main",
    "unit": "dol/gx/GXPixel.c",
    "addr": 2147712276,
@@ -22731,7 +22731,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80037D40",
+   "symbol": "GXSetDstAlpha",
    "module": "main",
    "unit": "dol/gx/GXPixel.c",
    "addr": 2147712320,
@@ -22782,7 +22782,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80037E30",
+   "symbol": "GXDrawCylinder",
    "module": "main",
    "unit": "dol/gx/GXDraw.c",
    "addr": 2147712560,
@@ -22799,7 +22799,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800384FC",
+   "symbol": "GXDrawSphere",
    "module": "main",
    "unit": "dol/gx/GXDraw.c",
    "addr": 2147714300,
@@ -22816,7 +22816,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80038878",
+   "symbol": "__GXSetRange",
    "module": "main",
    "unit": "dol/gx/GXStubs.c",
    "addr": 2147715192,
@@ -22833,7 +22833,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_8003887C",
+   "symbol": "GXBeginDisplayList",
    "module": "main",
    "unit": "dol/gx/GXDisplayList.c",
    "addr": 2147715196,
@@ -22850,7 +22850,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "module": "main",
    "unit": "dol/gx/GXDisplayList.c",
    "addr": 2147715396,
@@ -23003,7 +23003,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80038DE8",
+   "symbol": "GXSetViewportJitter",
    "module": "main",
    "unit": "dol/gx/GXTransform.c",
    "addr": 2147716584,
@@ -23020,7 +23020,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80038EEC",
+   "symbol": "GXSetViewport",
    "module": "main",
    "unit": "dol/gx/GXTransform.c",
    "addr": 2147716844,
@@ -23037,7 +23037,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80038F10",
+   "symbol": "GXGetViewportv",
    "module": "main",
    "unit": "dol/gx/GXTransform.c",
    "addr": 2147716880,
@@ -23156,7 +23156,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80039954",
+   "symbol": "GXReadGPMetric",
    "module": "main",
    "unit": "dol/gx/GXPerf.c",
    "addr": 2147719508,
@@ -23190,7 +23190,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80039B0C",
+   "symbol": "GXReadGP1Metric",
    "module": "main",
    "unit": "dol/gx/GXPerf.c",
    "addr": 2147719948,
@@ -23207,7 +23207,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80039B38",
+   "symbol": "GXInitXfRasMetric",
    "module": "main",
    "unit": "dol/gx/GXPerf.c",
    "addr": 2147719992,
@@ -125923,7 +125923,7 @@
   },
   {
    "id": 39,
-   "symbol": "fn_80038878",
+   "symbol": "__GXSetRange",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -223153,7 +223153,7 @@
   },
   {
    "id": 4669,
-   "symbol": "fn_800360D8",
+   "symbol": "GXGetTexObjData",
    "agent": "dol1-codex-21",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -224266,7 +224266,7 @@
   },
   {
    "id": 4722,
-   "symbol": "fn_80030848",
+   "symbol": "__GXDefaultTlutRegionCallback",
    "agent": "dol1-codex-66",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -224560,7 +224560,7 @@
   },
   {
    "id": 4736,
-   "symbol": "fn_80033E7C",
+   "symbol": "GXResetWriteGatherPipe",
    "agent": "dol1-codex-92",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -224812,7 +224812,7 @@
   },
   {
    "id": 4748,
-   "symbol": "fn_80037B68",
+   "symbol": "GXSetColorUpdate",
    "agent": "dol1-codex-82",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -224875,7 +224875,7 @@
   },
   {
    "id": 4751,
-   "symbol": "fn_80038F10",
+   "symbol": "GXGetViewportv",
    "agent": "dol1-codex-97",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -225274,7 +225274,7 @@
   },
   {
    "id": 4770,
-   "symbol": "fn_8003591C",
+   "symbol": "GXSetNumChans",
    "agent": "dol1-codex-112",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -226051,7 +226051,7 @@
   },
   {
    "id": 4807,
-   "symbol": "fn_80036070",
+   "symbol": "GXGetTexObjAll",
    "agent": "dol1-codex-153",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -227752,7 +227752,7 @@
   },
   {
    "id": 4888,
-   "symbol": "fn_8003887C",
+   "symbol": "GXBeginDisplayList",
    "agent": "dol1-codex-232",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -227794,7 +227794,7 @@
   },
   {
    "id": 4890,
-   "symbol": "fn_80036F24",
+   "symbol": "__GXUpdateBPMask",
    "agent": "dol1-codex-234",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -228025,7 +228025,7 @@
   },
   {
    "id": 4901,
-   "symbol": "fn_8003610C",
+   "symbol": "GXGetTexObjLODAll",
    "agent": "dol1-codex-246",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -228151,7 +228151,7 @@
   },
   {
    "id": 4907,
-   "symbol": "fn_8003462C",
+   "symbol": "GXBegin",
    "agent": "dol1-codex-251",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -228739,7 +228739,7 @@
   },
   {
    "id": 4935,
-   "symbol": "fn_80034BB8",
+   "symbol": "GXSetTexCopyDst",
    "agent": "dol1-codex-280",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -239932,7 +239932,7 @@
   },
   {
    "id": 5468,
-   "symbol": "fn_80032360",
+   "symbol": "GXGetCPUFifo",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -239953,7 +239953,7 @@
   },
   {
    "id": 5469,
-   "symbol": "fn_80032368",
+   "symbol": "GXGetGPFifo",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -239974,7 +239974,7 @@
   },
   {
    "id": 5470,
-   "symbol": "fn_80036104",
+   "symbol": "GXGetTexObjFmt",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -241024,7 +241024,7 @@
   },
   {
    "id": 5520,
-   "symbol": "fn_80035680",
+   "symbol": "GXInitLightPos",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -241570,7 +241570,7 @@
   },
   {
    "id": 5546,
-   "symbol": "fn_80031FF4",
+   "symbol": "GXSaveCPUFifo",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -241633,7 +241633,7 @@
   },
   {
    "id": 5549,
-   "symbol": "fn_80038EEC",
+   "symbol": "GXSetViewport",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -242053,7 +242053,7 @@
   },
   {
    "id": 5569,
-   "symbol": "fn_80031D60",
+   "symbol": "GXInitFifoLimits",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -242074,7 +242074,7 @@
   },
   {
    "id": 5570,
-   "symbol": "fn_800356AC",
+   "symbol": "GXInitLightColor",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -243166,7 +243166,7 @@
   },
   {
    "id": 5622,
-   "symbol": "fn_800360D8",
+   "symbol": "GXGetTexObjData",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -243733,7 +243733,7 @@
   },
   {
    "id": 5649,
-   "symbol": "fn_80036058",
+   "symbol": "GXInitTexObjData",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -243817,7 +243817,7 @@
   },
   {
    "id": 5653,
-   "symbol": "fn_80035690",
+   "symbol": "GXInitLightDir",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -245665,7 +245665,7 @@
   },
   {
    "id": 5741,
-   "symbol": "fn_800321D8",
+   "symbol": "GXSetBreakPtCallback",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -245686,7 +245686,7 @@
   },
   {
    "id": 5742,
-   "symbol": "fn_80034378",
+   "symbol": "GXSetDrawSyncCallback",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -245707,7 +245707,7 @@
   },
   {
    "id": 5743,
-   "symbol": "fn_80034444",
+   "symbol": "GXSetDrawDoneCallback",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -259315,7 +259315,7 @@
   },
   {
    "id": 6391,
-   "symbol": "fn_8003432C",
+   "symbol": "GXPeekARGB",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -261037,7 +261037,7 @@
   },
   {
    "id": 6473,
-   "symbol": "fn_80039B0C",
+   "symbol": "GXReadGP1Metric",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -268009,7 +268009,7 @@
   },
   {
    "id": 6805,
-   "symbol": "fn_80033EB0",
+   "symbol": "__GXAbort",
    "agent": "stmw1-codex-108",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -269374,7 +269374,7 @@
   },
   {
    "id": 6870,
-   "symbol": "fn_80034ECC",
+   "symbol": "GXSetCopyFilter",
    "agent": "stmw1-codex-173",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -271600,7 +271600,7 @@
   },
   {
    "id": 6976,
-   "symbol": "fn_800384FC",
+   "symbol": "GXDrawSphere",
    "agent": "stmw1-codex-279",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -272650,7 +272650,7 @@
   },
   {
    "id": 7026,
-   "symbol": "fn_80037E30",
+   "symbol": "GXDrawCylinder",
    "agent": "stmw1-codex-330",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -279748,7 +279748,7 @@
   },
   {
    "id": 7364,
-   "symbol": "fn_80032EB8",
+   "symbol": "GXGetVtxDescv",
    "agent": "small1-codex-317",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -279769,7 +279769,7 @@
   },
   {
    "id": 7365,
-   "symbol": "fn_80033650",
+   "symbol": "__GXSetVAT",
    "agent": "small1-codex-319",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -279853,7 +279853,7 @@
   },
   {
    "id": 7369,
-   "symbol": "fn_8003401C",
+   "symbol": "GXSetDrawSync",
    "agent": "small1-codex-323",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280063,7 +280063,7 @@
   },
   {
    "id": 7379,
-   "symbol": "fn_8003458C",
+   "symbol": "__GXSetDirtyState",
    "agent": "small1-codex-332",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280105,7 +280105,7 @@
   },
   {
    "id": 7381,
-   "symbol": "fn_80034834",
+   "symbol": "GXEnableTexOffsets",
    "agent": "small1-codex-335",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280126,7 +280126,7 @@
   },
   {
    "id": 7382,
-   "symbol": "fn_80034890",
+   "symbol": "GXSetCullMode",
    "agent": "small1-codex-336",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280231,7 +280231,7 @@
   },
   {
    "id": 7387,
-   "symbol": "fn_80034B7C",
+   "symbol": "GXSetDispCopyDst",
    "agent": "small1-codex-341",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280273,7 +280273,7 @@
   },
   {
    "id": 7389,
-   "symbol": "fn_80034D34",
+   "symbol": "GXSetCopyClamp",
    "agent": "small1-codex-343",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280399,7 +280399,7 @@
   },
   {
    "id": 7395,
-   "symbol": "fn_800356B8",
+   "symbol": "GXLoadLightObjImm",
    "agent": "small1-codex-349",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280420,7 +280420,7 @@
   },
   {
    "id": 7396,
-   "symbol": "fn_80035734",
+   "symbol": "GXSetChanAmbColor",
    "agent": "small1-codex-350",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280441,7 +280441,7 @@
   },
   {
    "id": 7397,
-   "symbol": "fn_80035828",
+   "symbol": "GXSetChanMatColor",
    "agent": "small1-codex-351",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280483,7 +280483,7 @@
   },
   {
    "id": 7399,
-   "symbol": "fn_80035960",
+   "symbol": "GXSetChanCtrl",
    "agent": "small1-codex-352",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280567,7 +280567,7 @@
   },
   {
    "id": 7403,
-   "symbol": "fn_800365B4",
+   "symbol": "__SetSURegs",
    "agent": "small1-codex-357",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280630,7 +280630,7 @@
   },
   {
    "id": 7406,
-   "symbol": "fn_80036EDC",
+   "symbol": "GXSetTevDirect",
    "agent": "small1-codex-360",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280672,7 +280672,7 @@
   },
   {
    "id": 7408,
-   "symbol": "fn_800370A0",
+   "symbol": "GXSetTevColorIn",
    "agent": "small1-codex-362",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280693,7 +280693,7 @@
   },
   {
    "id": 7409,
-   "symbol": "fn_800370E4",
+   "symbol": "GXSetTevAlphaIn",
    "agent": "small1-codex-363",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280714,7 +280714,7 @@
   },
   {
    "id": 7410,
-   "symbol": "fn_80037190",
+   "symbol": "GXSetTevAlphaOp",
    "agent": "small1-codex-365",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280735,7 +280735,7 @@
   },
   {
    "id": 7411,
-   "symbol": "fn_80037128",
+   "symbol": "GXSetTevColorOp",
    "agent": "small1-codex-364",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280756,7 +280756,7 @@
   },
   {
    "id": 7412,
-   "symbol": "fn_800371F8",
+   "symbol": "GXSetTevColor",
    "agent": "small1-codex-366",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280777,7 +280777,7 @@
   },
   {
    "id": 7413,
-   "symbol": "fn_8003726C",
+   "symbol": "GXSetTevColorS10",
    "agent": "small1-codex-367",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280798,7 +280798,7 @@
   },
   {
    "id": 7414,
-   "symbol": "fn_800372E0",
+   "symbol": "GXSetTevKColor",
    "agent": "small1-codex-368",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280945,7 +280945,7 @@
   },
   {
    "id": 7421,
-   "symbol": "fn_80037B14",
+   "symbol": "GXSetBlendMode",
    "agent": "small1-codex-375",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280966,7 +280966,7 @@
   },
   {
    "id": 7422,
-   "symbol": "fn_80037B94",
+   "symbol": "GXSetAlphaUpdate",
    "agent": "small1-codex-376",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -280987,7 +280987,7 @@
   },
   {
    "id": 7423,
-   "symbol": "fn_80037BC0",
+   "symbol": "GXSetZMode",
    "agent": "small1-codex-377",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -281029,7 +281029,7 @@
   },
   {
    "id": 7425,
-   "symbol": "fn_80037C2C",
+   "symbol": "GXSetPixelFmt",
    "agent": "small1-codex-379",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -281050,7 +281050,7 @@
   },
   {
    "id": 7426,
-   "symbol": "fn_80037D14",
+   "symbol": "GXSetDither",
    "agent": "small1-codex-380",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -281071,7 +281071,7 @@
   },
   {
    "id": 7427,
-   "symbol": "fn_80037D40",
+   "symbol": "GXSetDstAlpha",
    "agent": "small1-codex-381",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -281134,7 +281134,7 @@
   },
   {
    "id": 7430,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "small1-codex-384",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -281428,7 +281428,7 @@
   },
   {
    "id": 7444,
-   "symbol": "fn_80039B38",
+   "symbol": "GXInitXfRasMetric",
    "agent": "small1-codex-398",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -293776,7 +293776,7 @@
   },
   {
    "id": 8032,
-   "symbol": "fn_80030848",
+   "symbol": "__GXDefaultTlutRegionCallback",
    "agent": "luna128-codex-57",
    "harness": null,
    "model": null,
@@ -294070,7 +294070,7 @@
   },
   {
    "id": 8046,
-   "symbol": "fn_80037D14",
+   "symbol": "GXSetDither",
    "agent": "luna128b-codex-31",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -294196,7 +294196,7 @@
   },
   {
    "id": 8052,
-   "symbol": "fn_80037B68",
+   "symbol": "GXSetColorUpdate",
    "agent": "luna128b-codex-29",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -294364,7 +294364,7 @@
   },
   {
    "id": 8060,
-   "symbol": "fn_80037B94",
+   "symbol": "GXSetAlphaUpdate",
    "agent": "luna128b-codex-30",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -294889,7 +294889,7 @@
   },
   {
    "id": 8085,
-   "symbol": "fn_80037BC0",
+   "symbol": "GXSetZMode",
    "agent": "luna128b-codex-52",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -295582,7 +295582,7 @@
   },
   {
    "id": 8118,
-   "symbol": "fn_80037D40",
+   "symbol": "GXSetDstAlpha",
    "agent": "luna128b-codex-87",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -295666,7 +295666,7 @@
   },
   {
    "id": 8122,
-   "symbol": "fn_80034B7C",
+   "symbol": "GXSetDispCopyDst",
    "agent": "luna128b-codex-86",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -296212,7 +296212,7 @@
   },
   {
    "id": 8148,
-   "symbol": "fn_800370A0",
+   "symbol": "GXSetTevColorIn",
    "agent": "luna128b-codex-115",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -296233,7 +296233,7 @@
   },
   {
    "id": 8149,
-   "symbol": "fn_800370E4",
+   "symbol": "GXSetTevAlphaIn",
    "agent": "luna128b-codex-116",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -296254,7 +296254,7 @@
   },
   {
    "id": 8150,
-   "symbol": "fn_80039B38",
+   "symbol": "GXInitXfRasMetric",
    "agent": "luna128b-codex-117",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -297871,7 +297871,7 @@
   },
   {
    "id": 8227,
-   "symbol": "fn_80037B14",
+   "symbol": "GXSetBlendMode",
    "agent": "luna128b-codex-197",
    "harness": null,
    "model": null,
@@ -298480,7 +298480,7 @@
   },
   {
    "id": 8256,
-   "symbol": "fn_80030848",
+   "symbol": "__GXDefaultTlutRegionCallback",
    "agent": "luna128c-codex-10",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -298879,7 +298879,7 @@
   },
   {
    "id": 8275,
-   "symbol": "fn_80037B14",
+   "symbol": "GXSetBlendMode",
    "agent": "luna128c-codex-36",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -299845,7 +299845,7 @@
   },
   {
    "id": 8321,
-   "symbol": "fn_80034834",
+   "symbol": "GXEnableTexOffsets",
    "agent": "luna128c-codex-69",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -300853,7 +300853,7 @@
   },
   {
    "id": 8369,
-   "symbol": "fn_80034D34",
+   "symbol": "GXSetCopyClamp",
    "agent": "luna128c-codex-120",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -300916,7 +300916,7 @@
   },
   {
    "id": 8372,
-   "symbol": "fn_80037128",
+   "symbol": "GXSetTevColorOp",
    "agent": "luna128c-codex-122",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -301021,7 +301021,7 @@
   },
   {
    "id": 8377,
-   "symbol": "fn_80037190",
+   "symbol": "GXSetTevAlphaOp",
    "agent": "luna128c-codex-123",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -302365,7 +302365,7 @@
   },
   {
    "id": 8441,
-   "symbol": "fn_800371F8",
+   "symbol": "GXSetTevColor",
    "agent": "luna128c-codex-193",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -302470,7 +302470,7 @@
   },
   {
    "id": 8446,
-   "symbol": "fn_8003726C",
+   "symbol": "GXSetTevColorS10",
    "agent": "luna128c-codex-194",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -302554,7 +302554,7 @@
   },
   {
    "id": 8450,
-   "symbol": "fn_800372E0",
+   "symbol": "GXSetTevKColor",
    "agent": "luna128c-codex-195",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -303415,7 +303415,7 @@
   },
   {
    "id": 8491,
-   "symbol": "fn_800356B8",
+   "symbol": "GXLoadLightObjImm",
    "agent": "luna128c-codex-241",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -312508,7 +312508,7 @@
   },
   {
    "id": 8924,
-   "symbol": "fn_8003458C",
+   "symbol": "__GXSetDirtyState",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -315637,7 +315637,7 @@
   },
   {
    "id": 9073,
-   "symbol": "fn_8003526C",
+   "symbol": "GXCopyTex",
    "agent": "sdk90-luna-20260909-235835-codex-42",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -315889,7 +315889,7 @@
   },
   {
    "id": 9085,
-   "symbol": "fn_800361F0",
+   "symbol": "GXLoadTexObjPreLoaded",
    "agent": "sdk90-luna-20260909-235835-codex-36",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -315931,7 +315931,7 @@
   },
   {
    "id": 9087,
-   "symbol": "fn_80034ECC",
+   "symbol": "GXSetCopyFilter",
    "agent": "sdk90-luna-20260909-235835-codex-31",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -316183,7 +316183,7 @@
   },
   {
    "id": 9099,
-   "symbol": "fn_80035110",
+   "symbol": "GXCopyDisp",
    "agent": "sdk90-luna-20260909-235835-codex-48",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -317464,7 +317464,7 @@
   },
   {
    "id": 9160,
-   "symbol": "fn_80035110",
+   "symbol": "GXCopyDisp",
    "agent": "near95-under500-20260910-001452-codex-30",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -319585,7 +319585,7 @@
   },
   {
    "id": 9261,
-   "symbol": "fn_80036F24",
+   "symbol": "__GXUpdateBPMask",
    "agent": "near95-under500-20260910-001452-codex-137",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -319900,7 +319900,7 @@
   },
   {
    "id": 9276,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "near95-under500-20260910-001452-codex-154",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -321013,7 +321013,7 @@
   },
   {
    "id": 9329,
-   "symbol": "fn_8003462C",
+   "symbol": "GXBegin",
    "agent": "near95-under500-20260910-001452-codex-205",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -322903,7 +322903,7 @@
   },
   {
    "id": 9419,
-   "symbol": "fn_80030848",
+   "symbol": "__GXDefaultTlutRegionCallback",
    "agent": "deterministic-repair",
    "harness": null,
    "model": null,
@@ -324079,7 +324079,7 @@
   },
   {
    "id": 9475,
-   "symbol": "fn_80035110",
+   "symbol": "GXCopyDisp",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-30",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -326368,7 +326368,7 @@
   },
   {
    "id": 9584,
-   "symbol": "fn_80036F24",
+   "symbol": "__GXUpdateBPMask",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-137",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -326746,7 +326746,7 @@
   },
   {
    "id": 9602,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-154",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -328090,7 +328090,7 @@
   },
   {
    "id": 9666,
-   "symbol": "fn_8003462C",
+   "symbol": "GXBegin",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-205",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -330862,7 +330862,7 @@
   },
   {
    "id": 9798,
-   "symbol": "fn_80035110",
+   "symbol": "GXCopyDisp",
    "agent": "shadow-deepseek-near95-retry-20260910-084656-codex-13",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -331618,7 +331618,7 @@
   },
   {
    "id": 9834,
-   "symbol": "fn_80036F24",
+   "symbol": "__GXUpdateBPMask",
    "agent": "shadow-deepseek-near95-retry-20260910-084656-codex-72",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -331828,7 +331828,7 @@
   },
   {
    "id": 9844,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "shadow-deepseek-near95-retry-20260910-084656-codex-82",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -332437,7 +332437,7 @@
   },
   {
    "id": 9873,
-   "symbol": "fn_8003462C",
+   "symbol": "GXBegin",
    "agent": "shadow-deepseek-near95-retry-20260910-084656-codex-111",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -333277,7 +333277,7 @@
   },
   {
    "id": 9913,
-   "symbol": "fn_8003462C",
+   "symbol": "GXBegin",
    "agent": "shadow-deepseek-near95-isolated-20260910-090055-codex-22",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -333403,7 +333403,7 @@
   },
   {
    "id": 9919,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "shadow-deepseek-near95-isolated-20260910-090055-codex-9",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -334558,7 +334558,7 @@
   },
   {
    "id": 9974,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "shadow-deepseek-near95-catalog-20260910-091802-codex-4",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -334873,7 +334873,7 @@
   },
   {
    "id": 9989,
-   "symbol": "fn_80035110",
+   "symbol": "GXCopyDisp",
    "agent": "deepseek-import-fn_80035110",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -336028,7 +336028,7 @@
   },
   {
    "id": 10044,
-   "symbol": "fn_80038DE8",
+   "symbol": "GXSetViewportJitter",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-14",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -336931,7 +336931,7 @@
   },
   {
    "id": 10087,
-   "symbol": "fn_80035420",
+   "symbol": "GXInitLightSpot",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-117",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -336952,7 +336952,7 @@
   },
   {
    "id": 10088,
-   "symbol": "fn_8003086C",
+   "symbol": "__GXShutdown",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-116",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -337204,7 +337204,7 @@
   },
   {
    "id": 10100,
-   "symbol": "fn_80039954",
+   "symbol": "GXReadGPMetric",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-121",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -342181,7 +342181,7 @@
   },
   {
    "id": 10337,
-   "symbol": "fn_8003086C",
+   "symbol": "__GXShutdown",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-141",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -345436,7 +345436,7 @@
   },
   {
    "id": 10492,
-   "symbol": "fn_80038DE8",
+   "symbol": "GXSetViewportJitter",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-295",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -346675,7 +346675,7 @@
   },
   {
    "id": 10551,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-351",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -346801,7 +346801,7 @@
   },
   {
    "id": 10557,
-   "symbol": "fn_80036F24",
+   "symbol": "__GXUpdateBPMask",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-356",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -349846,7 +349846,7 @@
   },
   {
    "id": 10702,
-   "symbol": "fn_80032EB8",
+   "symbol": "GXGetVtxDescv",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-473",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -355306,7 +355306,7 @@
   },
   {
    "id": 10962,
-   "symbol": "fn_8003086C",
+   "symbol": "__GXShutdown",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-116",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -358015,7 +358015,7 @@
   },
   {
    "id": 11091,
-   "symbol": "fn_80038DE8",
+   "symbol": "GXSetViewportJitter",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-245",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -358834,7 +358834,7 @@
   },
   {
    "id": 11130,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-284",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -358939,7 +358939,7 @@
   },
   {
    "id": 11135,
-   "symbol": "fn_80036F24",
+   "symbol": "__GXUpdateBPMask",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-289",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -360661,7 +360661,7 @@
   },
   {
    "id": 11217,
-   "symbol": "fn_80032EB8",
+   "symbol": "GXGetVtxDescv",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-371",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -364336,7 +364336,7 @@
   },
   {
    "id": 11392,
-   "symbol": "fn_80037B68",
+   "symbol": "GXSetColorUpdate",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-35",
    "harness": null,
    "model": null,
@@ -364357,7 +364357,7 @@
   },
   {
    "id": 11393,
-   "symbol": "fn_80037B94",
+   "symbol": "GXSetAlphaUpdate",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-36",
    "harness": null,
    "model": null,
@@ -364378,7 +364378,7 @@
   },
   {
    "id": 11394,
-   "symbol": "fn_80037D14",
+   "symbol": "GXSetDither",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-37",
    "harness": null,
    "model": null,
@@ -364546,7 +364546,7 @@
   },
   {
    "id": 11402,
-   "symbol": "fn_80037BC0",
+   "symbol": "GXSetZMode",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-45",
    "harness": null,
    "model": null,
@@ -364819,7 +364819,7 @@
   },
   {
    "id": 11415,
-   "symbol": "fn_80034B7C",
+   "symbol": "GXSetDispCopyDst",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-58",
    "harness": null,
    "model": null,
@@ -364840,7 +364840,7 @@
   },
   {
    "id": 11416,
-   "symbol": "fn_80037D40",
+   "symbol": "GXSetDstAlpha",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-59",
    "harness": null,
    "model": null,
@@ -365239,7 +365239,7 @@
   },
   {
    "id": 11435,
-   "symbol": "fn_800370A0",
+   "symbol": "GXSetTevColorIn",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-78",
    "harness": null,
    "model": null,
@@ -365260,7 +365260,7 @@
   },
   {
    "id": 11436,
-   "symbol": "fn_800370E4",
+   "symbol": "GXSetTevAlphaIn",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-79",
    "harness": null,
    "model": null,
@@ -365281,7 +365281,7 @@
   },
   {
    "id": 11437,
-   "symbol": "fn_80039B38",
+   "symbol": "GXInitXfRasMetric",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-80",
    "harness": null,
    "model": null,
@@ -365953,7 +365953,7 @@
   },
   {
    "id": 11469,
-   "symbol": "fn_80037B14",
+   "symbol": "GXSetBlendMode",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-112",
    "harness": null,
    "model": null,
@@ -366268,7 +366268,7 @@
   },
   {
    "id": 11484,
-   "symbol": "fn_80034834",
+   "symbol": "GXEnableTexOffsets",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-127",
    "harness": null,
    "model": null,
@@ -366709,7 +366709,7 @@
   },
   {
    "id": 11505,
-   "symbol": "fn_80034D34",
+   "symbol": "GXSetCopyClamp",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-148",
    "harness": null,
    "model": null,
@@ -366730,7 +366730,7 @@
   },
   {
    "id": 11506,
-   "symbol": "fn_80037128",
+   "symbol": "GXSetTevColorOp",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-149",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -366751,7 +366751,7 @@
   },
   {
    "id": 11507,
-   "symbol": "fn_80037190",
+   "symbol": "GXSetTevAlphaOp",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-150",
    "harness": null,
    "model": null,
@@ -367402,7 +367402,7 @@
   },
   {
    "id": 11538,
-   "symbol": "fn_800371F8",
+   "symbol": "GXSetTevColor",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-181",
    "harness": null,
    "model": null,
@@ -367423,7 +367423,7 @@
   },
   {
    "id": 11539,
-   "symbol": "fn_8003726C",
+   "symbol": "GXSetTevColorS10",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-182",
    "harness": null,
    "model": null,
@@ -367444,7 +367444,7 @@
   },
   {
    "id": 11540,
-   "symbol": "fn_800372E0",
+   "symbol": "GXSetTevKColor",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-183",
    "harness": null,
    "model": null,
@@ -368179,7 +368179,7 @@
   },
   {
    "id": 11575,
-   "symbol": "fn_800356B8",
+   "symbol": "GXLoadLightObjImm",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-218",
    "harness": null,
    "model": null,
@@ -369796,7 +369796,7 @@
   },
   {
    "id": 11652,
-   "symbol": "fn_80032EB8",
+   "symbol": "GXGetVtxDescv",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-295",
    "harness": null,
    "model": null,
@@ -371014,7 +371014,7 @@
   },
   {
    "id": 11710,
-   "symbol": "fn_80033650",
+   "symbol": "__GXSetVAT",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-353",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -373282,7 +373282,7 @@
   },
   {
    "id": 11818,
-   "symbol": "fn_8003401C",
+   "symbol": "GXSetDrawSync",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-461",
    "harness": null,
    "model": null,
@@ -373303,7 +373303,7 @@
   },
   {
    "id": 11819,
-   "symbol": "fn_800365B4",
+   "symbol": "__SetSURegs",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-462",
    "harness": null,
    "model": null,
@@ -374752,7 +374752,7 @@
   },
   {
    "id": 11888,
-   "symbol": "fn_8003887C",
+   "symbol": "GXBeginDisplayList",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-531",
    "harness": null,
    "model": null,
@@ -375193,7 +375193,7 @@
   },
   {
    "id": 11909,
-   "symbol": "fn_80035960",
+   "symbol": "GXSetChanCtrl",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-552",
    "harness": null,
    "model": null,
@@ -375214,7 +375214,7 @@
   },
   {
    "id": 11910,
-   "symbol": "fn_80036F24",
+   "symbol": "__GXUpdateBPMask",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-553",
    "harness": null,
    "model": null,
@@ -375613,7 +375613,7 @@
   },
   {
    "id": 11929,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-572",
    "harness": null,
    "model": null,
@@ -376621,7 +376621,7 @@
   },
   {
    "id": 11977,
-   "symbol": "fn_8003610C",
+   "symbol": "GXGetTexObjLODAll",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-620",
    "harness": null,
    "model": null,
@@ -376957,7 +376957,7 @@
   },
   {
    "id": 11993,
-   "symbol": "fn_80037C2C",
+   "symbol": "GXSetPixelFmt",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-636",
    "harness": null,
    "model": null,
@@ -378028,7 +378028,7 @@
   },
   {
    "id": 12044,
-   "symbol": "fn_80037D14",
+   "symbol": "GXSetDither",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-22",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -378049,7 +378049,7 @@
   },
   {
    "id": 12045,
-   "symbol": "fn_80037B94",
+   "symbol": "GXSetAlphaUpdate",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-21",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -378091,7 +378091,7 @@
   },
   {
    "id": 12047,
-   "symbol": "fn_80037B68",
+   "symbol": "GXSetColorUpdate",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-20",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -378154,7 +378154,7 @@
   },
   {
    "id": 12050,
-   "symbol": "fn_80037BC0",
+   "symbol": "GXSetZMode",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-27",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -378280,7 +378280,7 @@
   },
   {
    "id": 12056,
-   "symbol": "fn_80034B7C",
+   "symbol": "GXSetDispCopyDst",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-32",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -378343,7 +378343,7 @@
   },
   {
    "id": 12059,
-   "symbol": "fn_80037D40",
+   "symbol": "GXSetDstAlpha",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-33",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -378511,7 +378511,7 @@
   },
   {
    "id": 12067,
-   "symbol": "fn_800370A0",
+   "symbol": "GXSetTevColorIn",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-43",
    "harness": null,
    "model": null,
@@ -378532,7 +378532,7 @@
   },
   {
    "id": 12068,
-   "symbol": "fn_800370E4",
+   "symbol": "GXSetTevAlphaIn",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-44",
    "harness": null,
    "model": null,
@@ -378553,7 +378553,7 @@
   },
   {
    "id": 12069,
-   "symbol": "fn_80039B38",
+   "symbol": "GXInitXfRasMetric",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-45",
    "harness": null,
    "model": null,
@@ -378973,7 +378973,7 @@
   },
   {
    "id": 12089,
-   "symbol": "fn_80037B14",
+   "symbol": "GXSetBlendMode",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-65",
    "harness": null,
    "model": null,
@@ -379204,7 +379204,7 @@
   },
   {
    "id": 12100,
-   "symbol": "fn_80034834",
+   "symbol": "GXEnableTexOffsets",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-76",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -379498,7 +379498,7 @@
   },
   {
    "id": 12114,
-   "symbol": "fn_80034D34",
+   "symbol": "GXSetCopyClamp",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-90",
    "harness": null,
    "model": null,
@@ -379519,7 +379519,7 @@
   },
   {
    "id": 12115,
-   "symbol": "fn_80037190",
+   "symbol": "GXSetTevAlphaOp",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-91",
    "harness": null,
    "model": null,
@@ -380044,7 +380044,7 @@
   },
   {
    "id": 12140,
-   "symbol": "fn_800371F8",
+   "symbol": "GXSetTevColor",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-116",
    "harness": null,
    "model": null,
@@ -380065,7 +380065,7 @@
   },
   {
    "id": 12141,
-   "symbol": "fn_8003726C",
+   "symbol": "GXSetTevColorS10",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-117",
    "harness": null,
    "model": null,
@@ -380086,7 +380086,7 @@
   },
   {
    "id": 12142,
-   "symbol": "fn_800372E0",
+   "symbol": "GXSetTevKColor",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-118",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -380611,7 +380611,7 @@
   },
   {
    "id": 12167,
-   "symbol": "fn_800356B8",
+   "symbol": "GXLoadLightObjImm",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-143",
    "harness": null,
    "model": null,
@@ -381997,7 +381997,7 @@
   },
   {
    "id": 12233,
-   "symbol": "fn_80032EB8",
+   "symbol": "GXGetVtxDescv",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-209",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -384433,7 +384433,7 @@
   },
   {
    "id": 12349,
-   "symbol": "fn_8003401C",
+   "symbol": "GXSetDrawSync",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-325",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -384454,7 +384454,7 @@
   },
   {
    "id": 12350,
-   "symbol": "fn_800365B4",
+   "symbol": "__SetSURegs",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-326",
    "harness": null,
    "model": null,
@@ -385504,7 +385504,7 @@
   },
   {
    "id": 12400,
-   "symbol": "fn_8003887C",
+   "symbol": "GXBeginDisplayList",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-376",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -385840,7 +385840,7 @@
   },
   {
    "id": 12416,
-   "symbol": "fn_80035960",
+   "symbol": "GXSetChanCtrl",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-392",
    "harness": null,
    "model": null,
@@ -385861,7 +385861,7 @@
   },
   {
    "id": 12417,
-   "symbol": "fn_80036F24",
+   "symbol": "__GXUpdateBPMask",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-393",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -386197,7 +386197,7 @@
   },
   {
    "id": 12433,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-409",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -387163,7 +387163,7 @@
   },
   {
    "id": 12479,
-   "symbol": "fn_8003610C",
+   "symbol": "GXGetTexObjLODAll",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-455",
    "harness": null,
    "model": null,
@@ -387499,7 +387499,7 @@
   },
   {
    "id": 12495,
-   "symbol": "fn_80037C2C",
+   "symbol": "GXSetPixelFmt",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-471",
    "harness": null,
    "model": null,
@@ -388318,7 +388318,7 @@
   },
   {
    "id": 12534,
-   "symbol": "fn_80035734",
+   "symbol": "GXSetChanAmbColor",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-510",
    "harness": null,
    "model": null,
@@ -388339,7 +388339,7 @@
   },
   {
    "id": 12535,
-   "symbol": "fn_80035828",
+   "symbol": "GXSetChanMatColor",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-511",
    "harness": null,
    "model": null,
@@ -389221,7 +389221,7 @@
   },
   {
    "id": 12577,
-   "symbol": "fn_80038DE8",
+   "symbol": "GXSetViewportJitter",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-553",
    "harness": null,
    "model": null,
@@ -393715,7 +393715,7 @@
   },
   {
    "id": 12791,
-   "symbol": "fn_80037B94",
+   "symbol": "GXSetAlphaUpdate",
    "agent": "deepseek-start-stop-20260911-020749-codex-7",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -393904,7 +393904,7 @@
   },
   {
    "id": 12800,
-   "symbol": "fn_80034B7C",
+   "symbol": "GXSetDispCopyDst",
    "agent": "deepseek-start-stop-20260911-020749-codex-13",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -393967,7 +393967,7 @@
   },
   {
    "id": 12803,
-   "symbol": "fn_800370A0",
+   "symbol": "GXSetTevColorIn",
    "agent": "deepseek-start-stop-20260911-020749-codex-19",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -393988,7 +393988,7 @@
   },
   {
    "id": 12804,
-   "symbol": "fn_800370E4",
+   "symbol": "GXSetTevAlphaIn",
    "agent": "deepseek-start-stop-20260911-020749-codex-20",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -394009,7 +394009,7 @@
   },
   {
    "id": 12805,
-   "symbol": "fn_80039B38",
+   "symbol": "GXInitXfRasMetric",
    "agent": "deepseek-start-stop-20260911-020749-codex-21",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -394408,7 +394408,7 @@
   },
   {
    "id": 12824,
-   "symbol": "fn_80037B94",
+   "symbol": "GXSetAlphaUpdate",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-7",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -394555,7 +394555,7 @@
   },
   {
    "id": 12831,
-   "symbol": "fn_80034B7C",
+   "symbol": "GXSetDispCopyDst",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-16",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -394639,7 +394639,7 @@
   },
   {
    "id": 12835,
-   "symbol": "fn_800370E4",
+   "symbol": "GXSetTevAlphaIn",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-20",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -394660,7 +394660,7 @@
   },
   {
    "id": 12836,
-   "symbol": "fn_800370A0",
+   "symbol": "GXSetTevColorIn",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-19",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -394702,7 +394702,7 @@
   },
   {
    "id": 12838,
-   "symbol": "fn_80039B38",
+   "symbol": "GXInitXfRasMetric",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-21",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -394954,7 +394954,7 @@
   },
   {
    "id": 12850,
-   "symbol": "fn_80037B14",
+   "symbol": "GXSetBlendMode",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-35",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -395164,7 +395164,7 @@
   },
   {
    "id": 12860,
-   "symbol": "fn_80034834",
+   "symbol": "GXEnableTexOffsets",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-44",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -395332,7 +395332,7 @@
   },
   {
    "id": 12868,
-   "symbol": "fn_80034D34",
+   "symbol": "GXSetCopyClamp",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-52",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -395353,7 +395353,7 @@
   },
   {
    "id": 12869,
-   "symbol": "fn_80037190",
+   "symbol": "GXSetTevAlphaOp",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-53",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -395668,7 +395668,7 @@
   },
   {
    "id": 12884,
-   "symbol": "fn_800371F8",
+   "symbol": "GXSetTevColor",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-68",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -395689,7 +395689,7 @@
   },
   {
    "id": 12885,
-   "symbol": "fn_8003726C",
+   "symbol": "GXSetTevColorS10",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-69",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -395710,7 +395710,7 @@
   },
   {
    "id": 12886,
-   "symbol": "fn_800372E0",
+   "symbol": "GXSetTevKColor",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-70",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -395983,7 +395983,7 @@
   },
   {
    "id": 12899,
-   "symbol": "fn_800356B8",
+   "symbol": "GXLoadLightObjImm",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-84",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -398440,7 +398440,7 @@
   },
   {
    "id": 13016,
-   "symbol": "fn_800365B4",
+   "symbol": "__SetSURegs",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-200",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -399154,7 +399154,7 @@
   },
   {
    "id": 13050,
-   "symbol": "fn_8003887C",
+   "symbol": "GXBeginDisplayList",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-234",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -399406,7 +399406,7 @@
   },
   {
    "id": 13062,
-   "symbol": "fn_80035960",
+   "symbol": "GXSetChanCtrl",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-246",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -399427,7 +399427,7 @@
   },
   {
    "id": 13063,
-   "symbol": "fn_80036F24",
+   "symbol": "__GXUpdateBPMask",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-247",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -399637,7 +399637,7 @@
   },
   {
    "id": 13073,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-257",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -400267,7 +400267,7 @@
   },
   {
    "id": 13103,
-   "symbol": "fn_8003610C",
+   "symbol": "GXGetTexObjLODAll",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-287",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -400498,7 +400498,7 @@
   },
   {
    "id": 13114,
-   "symbol": "fn_80037C2C",
+   "symbol": "GXSetPixelFmt",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-298",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -401149,7 +401149,7 @@
   },
   {
    "id": 13145,
-   "symbol": "fn_80035734",
+   "symbol": "GXSetChanAmbColor",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-329",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -401170,7 +401170,7 @@
   },
   {
    "id": 13146,
-   "symbol": "fn_80035828",
+   "symbol": "GXSetChanMatColor",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-330",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -401800,7 +401800,7 @@
   },
   {
    "id": 13176,
-   "symbol": "fn_80038DE8",
+   "symbol": "GXSetViewportJitter",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-360",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -406126,7 +406126,7 @@
   },
   {
    "id": 13382,
-   "symbol": "fn_80034BB8",
+   "symbol": "GXSetTexCopyDst",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-566",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -406861,7 +406861,7 @@
   },
   {
    "id": 13417,
-   "symbol": "fn_80036AC4",
+   "symbol": "GXSetIndTexMtx",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-601",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -407953,7 +407953,7 @@
   },
   {
    "id": 13469,
-   "symbol": "fn_80033EB0",
+   "symbol": "__GXAbort",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-653",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -409990,7 +409990,7 @@
   },
   {
    "id": 13566,
-   "symbol": "fn_8003086C",
+   "symbol": "__GXShutdown",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-750",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -411250,7 +411250,7 @@
   },
   {
    "id": 13626,
-   "symbol": "fn_80039954",
+   "symbol": "GXReadGPMetric",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-810",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -417886,7 +417886,7 @@
   },
   {
    "id": 13942,
-   "symbol": "fn_80037B68",
+   "symbol": "GXSetColorUpdate",
    "agent": "all-none-20260911-codex-30",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -417907,7 +417907,7 @@
   },
   {
    "id": 13943,
-   "symbol": "fn_80037B94",
+   "symbol": "GXSetAlphaUpdate",
    "agent": "all-none-20260911-codex-31",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -417928,7 +417928,7 @@
   },
   {
    "id": 13944,
-   "symbol": "fn_80037D14",
+   "symbol": "GXSetDither",
    "agent": "all-none-20260911-codex-32",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -418033,7 +418033,7 @@
   },
   {
    "id": 13949,
-   "symbol": "fn_80037BC0",
+   "symbol": "GXSetZMode",
    "agent": "all-none-20260911-codex-37",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -418285,7 +418285,7 @@
   },
   {
    "id": 13961,
-   "symbol": "fn_80034B7C",
+   "symbol": "GXSetDispCopyDst",
    "agent": "all-none-20260911-codex-49",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -418306,7 +418306,7 @@
   },
   {
    "id": 13962,
-   "symbol": "fn_80037D40",
+   "symbol": "GXSetDstAlpha",
    "agent": "all-none-20260911-codex-50",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -418621,7 +418621,7 @@
   },
   {
    "id": 13977,
-   "symbol": "fn_800370A0",
+   "symbol": "GXSetTevColorIn",
    "agent": "all-none-20260911-codex-65",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -418642,7 +418642,7 @@
   },
   {
    "id": 13978,
-   "symbol": "fn_800370E4",
+   "symbol": "GXSetTevAlphaIn",
    "agent": "all-none-20260911-codex-66",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -418663,7 +418663,7 @@
   },
   {
    "id": 13979,
-   "symbol": "fn_80039B38",
+   "symbol": "GXInitXfRasMetric",
    "agent": "all-none-20260911-codex-67",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -419167,7 +419167,7 @@
   },
   {
    "id": 14003,
-   "symbol": "fn_80037B14",
+   "symbol": "GXSetBlendMode",
    "agent": "all-none-20260911-codex-92",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -419776,7 +419776,7 @@
   },
   {
    "id": 14032,
-   "symbol": "fn_80034D34",
+   "symbol": "GXSetCopyClamp",
    "agent": "all-none-20260911-codex-120",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -419797,7 +419797,7 @@
   },
   {
    "id": 14033,
-   "symbol": "fn_80037128",
+   "symbol": "GXSetTevColorOp",
    "agent": "all-none-20260911-codex-121",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -419818,7 +419818,7 @@
   },
   {
    "id": 14034,
-   "symbol": "fn_80037190",
+   "symbol": "GXSetTevAlphaOp",
    "agent": "all-none-20260911-codex-122",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -420217,7 +420217,7 @@
   },
   {
    "id": 14053,
-   "symbol": "fn_800371F8",
+   "symbol": "GXSetTevColor",
    "agent": "all-none-20260911-codex-141",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -420238,7 +420238,7 @@
   },
   {
    "id": 14054,
-   "symbol": "fn_8003726C",
+   "symbol": "GXSetTevColorS10",
    "agent": "all-none-20260911-codex-142",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -420259,7 +420259,7 @@
   },
   {
    "id": 14055,
-   "symbol": "fn_800372E0",
+   "symbol": "GXSetTevKColor",
    "agent": "all-none-20260911-codex-143",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -420826,7 +420826,7 @@
   },
   {
    "id": 14082,
-   "symbol": "fn_800356B8",
+   "symbol": "GXLoadLightObjImm",
    "agent": "all-none-20260911-codex-170",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -422968,7 +422968,7 @@
   },
   {
    "id": 14184,
-   "symbol": "fn_80033650",
+   "symbol": "__GXSetVAT",
    "agent": "all-none-20260911-codex-272",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -424543,7 +424543,7 @@
   },
   {
    "id": 14259,
-   "symbol": "fn_8003401C",
+   "symbol": "GXSetDrawSync",
    "agent": "all-none-20260911-codex-347",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -424564,7 +424564,7 @@
   },
   {
    "id": 14260,
-   "symbol": "fn_800365B4",
+   "symbol": "__SetSURegs",
    "agent": "all-none-20260911-codex-348",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -425509,7 +425509,7 @@
   },
   {
    "id": 14305,
-   "symbol": "fn_8003887C",
+   "symbol": "GXBeginDisplayList",
    "agent": "all-none-20260911-codex-393",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -425761,7 +425761,7 @@
   },
   {
    "id": 14317,
-   "symbol": "fn_80036F24",
+   "symbol": "__GXUpdateBPMask",
    "agent": "all-none-20260911-codex-405",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -426034,7 +426034,7 @@
   },
   {
    "id": 14330,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "all-none-20260911-codex-418",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -426979,7 +426979,7 @@
   },
   {
    "id": 14375,
-   "symbol": "fn_80037C2C",
+   "symbol": "GXSetPixelFmt",
    "agent": "all-none-20260911-codex-463",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -427630,7 +427630,7 @@
   },
   {
    "id": 14406,
-   "symbol": "fn_80035734",
+   "symbol": "GXSetChanAmbColor",
    "agent": "all-none-20260911-codex-494",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -427651,7 +427651,7 @@
   },
   {
    "id": 14407,
-   "symbol": "fn_80035828",
+   "symbol": "GXSetChanMatColor",
    "agent": "all-none-20260911-codex-495",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -428365,7 +428365,7 @@
   },
   {
    "id": 14441,
-   "symbol": "fn_80038DE8",
+   "symbol": "GXSetViewportJitter",
    "agent": "all-none-20260911-codex-529",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -429604,7 +429604,7 @@
   },
   {
    "id": 14500,
-   "symbol": "fn_80037B68",
+   "symbol": "GXSetColorUpdate",
    "agent": "all-none-fixed-20260911-codex-30",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -429625,7 +429625,7 @@
   },
   {
    "id": 14501,
-   "symbol": "fn_80037D14",
+   "symbol": "GXSetDither",
    "agent": "all-none-fixed-20260911-codex-32",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -429646,7 +429646,7 @@
   },
   {
    "id": 14502,
-   "symbol": "fn_80037B94",
+   "symbol": "GXSetAlphaUpdate",
    "agent": "all-none-fixed-20260911-codex-31",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -429751,7 +429751,7 @@
   },
   {
    "id": 14507,
-   "symbol": "fn_80037BC0",
+   "symbol": "GXSetZMode",
    "agent": "all-none-fixed-20260911-codex-37",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -429961,7 +429961,7 @@
   },
   {
    "id": 14517,
-   "symbol": "fn_80034B7C",
+   "symbol": "GXSetDispCopyDst",
    "agent": "all-none-fixed-20260911-codex-47",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -429982,7 +429982,7 @@
   },
   {
    "id": 14518,
-   "symbol": "fn_80037D40",
+   "symbol": "GXSetDstAlpha",
    "agent": "all-none-fixed-20260911-codex-48",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -430297,7 +430297,7 @@
   },
   {
    "id": 14533,
-   "symbol": "fn_800370A0",
+   "symbol": "GXSetTevColorIn",
    "agent": "all-none-fixed-20260911-codex-63",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -430318,7 +430318,7 @@
   },
   {
    "id": 14534,
-   "symbol": "fn_800370E4",
+   "symbol": "GXSetTevAlphaIn",
    "agent": "all-none-fixed-20260911-codex-64",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -430339,7 +430339,7 @@
   },
   {
    "id": 14535,
-   "symbol": "fn_80039B38",
+   "symbol": "GXInitXfRasMetric",
    "agent": "all-none-fixed-20260911-codex-65",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -430801,7 +430801,7 @@
   },
   {
    "id": 14557,
-   "symbol": "fn_80037B14",
+   "symbol": "GXSetBlendMode",
    "agent": "all-none-fixed-20260911-codex-88",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -431389,7 +431389,7 @@
   },
   {
    "id": 14585,
-   "symbol": "fn_80034D34",
+   "symbol": "GXSetCopyClamp",
    "agent": "all-none-fixed-20260911-codex-116",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -431431,7 +431431,7 @@
   },
   {
    "id": 14587,
-   "symbol": "fn_80037128",
+   "symbol": "GXSetTevColorOp",
    "agent": "all-none-fixed-20260911-codex-117",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -431452,7 +431452,7 @@
   },
   {
    "id": 14588,
-   "symbol": "fn_80037190",
+   "symbol": "GXSetTevAlphaOp",
    "agent": "all-none-fixed-20260911-codex-118",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -431830,7 +431830,7 @@
   },
   {
    "id": 14606,
-   "symbol": "fn_800371F8",
+   "symbol": "GXSetTevColor",
    "agent": "all-none-fixed-20260911-codex-136",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -431851,7 +431851,7 @@
   },
   {
    "id": 14607,
-   "symbol": "fn_8003726C",
+   "symbol": "GXSetTevColorS10",
    "agent": "all-none-fixed-20260911-codex-137",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -431872,7 +431872,7 @@
   },
   {
    "id": 14608,
-   "symbol": "fn_800372E0",
+   "symbol": "GXSetTevKColor",
    "agent": "all-none-fixed-20260911-codex-138",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -432418,7 +432418,7 @@
   },
   {
    "id": 14634,
-   "symbol": "fn_800356B8",
+   "symbol": "GXLoadLightObjImm",
    "agent": "all-none-fixed-20260911-codex-164",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -434476,7 +434476,7 @@
   },
   {
    "id": 14732,
-   "symbol": "fn_80033650",
+   "symbol": "__GXSetVAT",
    "agent": "all-none-fixed-20260911-codex-262",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -435988,7 +435988,7 @@
   },
   {
    "id": 14804,
-   "symbol": "fn_8003401C",
+   "symbol": "GXSetDrawSync",
    "agent": "all-none-fixed-20260911-codex-335",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -436030,7 +436030,7 @@
   },
   {
    "id": 14806,
-   "symbol": "fn_800365B4",
+   "symbol": "__SetSURegs",
    "agent": "all-none-fixed-20260911-codex-336",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -436954,7 +436954,7 @@
   },
   {
    "id": 14850,
-   "symbol": "fn_8003887C",
+   "symbol": "GXBeginDisplayList",
    "agent": "all-none-fixed-20260911-codex-380",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -437206,7 +437206,7 @@
   },
   {
    "id": 14862,
-   "symbol": "fn_80036F24",
+   "symbol": "__GXUpdateBPMask",
    "agent": "all-none-fixed-20260911-codex-392",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -437458,7 +437458,7 @@
   },
   {
    "id": 14874,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "all-none-fixed-20260911-codex-404",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -438340,7 +438340,7 @@
   },
   {
    "id": 14916,
-   "symbol": "fn_80037C2C",
+   "symbol": "GXSetPixelFmt",
    "agent": "all-none-fixed-20260911-codex-446",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -438970,7 +438970,7 @@
   },
   {
    "id": 14946,
-   "symbol": "fn_80035734",
+   "symbol": "GXSetChanAmbColor",
    "agent": "all-none-fixed-20260911-codex-476",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -438991,7 +438991,7 @@
   },
   {
    "id": 14947,
-   "symbol": "fn_80035828",
+   "symbol": "GXSetChanMatColor",
    "agent": "all-none-fixed-20260911-codex-477",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -439705,7 +439705,7 @@
   },
   {
    "id": 14981,
-   "symbol": "fn_80038DE8",
+   "symbol": "GXSetViewportJitter",
    "agent": "all-none-fixed-20260911-codex-511",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -443548,7 +443548,7 @@
   },
   {
    "id": 15164,
-   "symbol": "fn_80034BB8",
+   "symbol": "GXSetTexCopyDst",
    "agent": "all-none-fixed-20260911-codex-694",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -444220,7 +444220,7 @@
   },
   {
    "id": 15196,
-   "symbol": "fn_80036AC4",
+   "symbol": "GXSetIndTexMtx",
    "agent": "all-none-fixed-20260911-codex-726",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -445207,7 +445207,7 @@
   },
   {
    "id": 15243,
-   "symbol": "fn_80033EB0",
+   "symbol": "__GXAbort",
    "agent": "all-none-fixed-20260911-codex-773",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -447118,7 +447118,7 @@
   },
   {
    "id": 15334,
-   "symbol": "fn_8003086C",
+   "symbol": "__GXShutdown",
    "agent": "all-none-fixed-20260911-codex-863",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -448210,7 +448210,7 @@
   },
   {
    "id": 15386,
-   "symbol": "fn_80039954",
+   "symbol": "GXReadGPMetric",
    "agent": "all-none-fixed-20260911-codex-916",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -453124,7 +453124,7 @@
   },
   {
    "id": 15620,
-   "symbol": "fn_800377F8",
+   "symbol": "GXSetFog",
    "agent": "all-none-fixed-20260911-codex-1150",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -461524,7 +461524,7 @@
   },
   {
    "id": 16020,
-   "symbol": "fn_800377F8",
+   "symbol": "GXSetFog",
    "agent": "all-none-workers-20260911-codex-48",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -470197,7 +470197,7 @@
   },
   {
    "id": 16433,
-   "symbol": "fn_800384FC",
+   "symbol": "GXDrawSphere",
    "agent": "all-none-workers-20260911-codex-461",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -480361,7 +480361,7 @@
   },
   {
    "id": 16917,
-   "symbol": "fn_80037E30",
+   "symbol": "GXDrawCylinder",
    "agent": "all-none-workers-20260911-codex-945",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -493003,7 +493003,7 @@
   },
   {
    "id": 17519,
-   "symbol": "fn_8003086C",
+   "symbol": "__GXShutdown",
    "agent": "fixup",
    "harness": "fzgx",
    "model": "fixup",
@@ -519736,7 +519736,7 @@
   },
   {
    "id": 18792,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "fleet-v2-agy-1790901155787153663-agy-1",
    "harness": "agy",
    "model": "gemini-3.8-flash-high",
@@ -520387,7 +520387,7 @@
   },
   {
    "id": 18823,
-   "symbol": "fn_8003887C",
+   "symbol": "GXBeginDisplayList",
    "agent": "fleet-v2-cline-1790901592054111674-cline-14",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -528325,7 +528325,7 @@
   },
   {
    "id": 19201,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "fleet-v2-oc3-1790917844260550503-opencode-1",
    "harness": "opencode",
    "model": "opencode/space-bunny-free",
@@ -530572,7 +530572,7 @@
   },
   {
    "id": 19308,
-   "symbol": "fn_80033EB0",
+   "symbol": "__GXAbort",
    "agent": "fleet-v2-oc1-1790922993657347452-opencode-2",
    "harness": "opencode",
    "model": null,
@@ -546259,7 +546259,7 @@
   },
   {
    "id": 20055,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "fleet-v2-cline-1790977849232153382-cline-4",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -546595,7 +546595,7 @@
   },
   {
    "id": 20071,
-   "symbol": "fn_8003887C",
+   "symbol": "GXBeginDisplayList",
    "agent": "fleet-v2-cline-1790978318192605383-cline-7",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -547960,7 +547960,7 @@
   },
   {
    "id": 20136,
-   "symbol": "fn_80033EB0",
+   "symbol": "__GXAbort",
    "agent": "fleet-v2-oc3-1790981891129558750-opencode-1",
    "harness": "opencode",
    "model": null,
@@ -558271,7 +558271,7 @@
   },
   {
    "id": 20627,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "fleet-v2-gpt-1791013080199531522-codex-4",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -558964,7 +558964,7 @@
   },
   {
    "id": 20660,
-   "symbol": "fn_80039954",
+   "symbol": "GXReadGPMetric",
    "agent": "fleet-v2-cline-1791014487950011472-cline-5",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -560056,7 +560056,7 @@
   },
   {
    "id": 20712,
-   "symbol": "fn_80033EB0",
+   "symbol": "__GXAbort",
    "agent": "fleet-v2-cline-1791016886359526820-cline-12",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -561925,7 +561925,7 @@
   },
   {
    "id": 20801,
-   "symbol": "fn_800377F8",
+   "symbol": "GXSetFog",
    "agent": "fleet-v2-cline-1791030388710975970-cline-1",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -564970,7 +564970,7 @@
   },
   {
    "id": 20946,
-   "symbol": "fn_80033EB0",
+   "symbol": "__GXAbort",
    "agent": "fleet-v2-cline-1791042922911861657-cline-11",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -569842,7 +569842,7 @@
   },
   {
    "id": 21178,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "lint-batch",
    "harness": null,
    "model": null,
@@ -571501,7 +571501,7 @@
   },
   {
    "id": 21257,
-   "symbol": "fn_80033EB0",
+   "symbol": "__GXAbort",
    "agent": "fleet-v2-cline-1791056754015595120-cline-7",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -574567,7 +574567,7 @@
   },
   {
    "id": 21403,
-   "symbol": "fn_800384FC",
+   "symbol": "GXDrawSphere",
    "agent": "fleet-v2-oc1-1791068660868335605-opencode-2",
    "harness": "opencode",
    "model": null,
@@ -575302,7 +575302,7 @@
   },
   {
    "id": 21438,
-   "symbol": "fn_80039954",
+   "symbol": "GXReadGPMetric",
    "agent": "fleet-v2-cline-1791073378391264155-cline-5",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -582379,7 +582379,7 @@
   },
   {
    "id": 21775,
-   "symbol": "fn_8003887C",
+   "symbol": "GXBeginDisplayList",
    "agent": "fleet-v2-agy-1791115978518481443-agy-1",
    "harness": "agy",
    "model": "gemini-3.8-flash-high",
@@ -594328,7 +594328,7 @@
   },
   {
    "id": 22344,
-   "symbol": "fn_80037E30",
+   "symbol": "GXDrawCylinder",
    "agent": "fleet-v2-gpt-1791198171874232709-codex-5",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -613984,7 +613984,7 @@
   },
   {
    "id": 23280,
-   "symbol": "fn_800377F8",
+   "symbol": "GXSetFog",
    "agent": "deterministic-fixup",
    "harness": "fixup",
    "model": null,
@@ -622405,7 +622405,7 @@
   },
   {
    "id": 23681,
-   "symbol": "fn_80037E30",
+   "symbol": "GXDrawCylinder",
    "agent": "fleet-v2-gpt-1791754542421009826-codex-8",
    "harness": "codex",
    "model": "gpt-6-luna",
@@ -624904,7 +624904,7 @@
   },
   {
    "id": 23800,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -624925,7 +624925,7 @@
   },
   {
    "id": 23801,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -624946,7 +624946,7 @@
   },
   {
    "id": 23802,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -625429,7 +625429,7 @@
   },
   {
    "id": 23825,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -625450,7 +625450,7 @@
   },
   {
    "id": 23826,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -625471,7 +625471,7 @@
   },
   {
    "id": 23827,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -626500,7 +626500,7 @@
   },
   {
    "id": 23876,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -626521,7 +626521,7 @@
   },
   {
    "id": 23877,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -626542,7 +626542,7 @@
   },
   {
    "id": 23878,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -627256,7 +627256,7 @@
   },
   {
    "id": 23912,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -627277,7 +627277,7 @@
   },
   {
    "id": 23913,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -627298,7 +627298,7 @@
   },
   {
    "id": 23914,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -628096,7 +628096,7 @@
   },
   {
    "id": 23952,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -628117,7 +628117,7 @@
   },
   {
    "id": 23953,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -628138,7 +628138,7 @@
   },
   {
    "id": 23954,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -630343,7 +630343,7 @@
   },
   {
    "id": 24059,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "hermes-manual",
    "harness": null,
    "model": null,
@@ -630406,7 +630406,7 @@
   },
   {
    "id": 24062,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "hermes-manual",
    "harness": null,
    "model": null,
@@ -630637,7 +630637,7 @@
   },
   {
    "id": 24073,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -630658,7 +630658,7 @@
   },
   {
    "id": 24074,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -630679,7 +630679,7 @@
   },
   {
    "id": 24075,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -631183,7 +631183,7 @@
   },
   {
    "id": 24099,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -631204,7 +631204,7 @@
   },
   {
    "id": 24100,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -631225,7 +631225,7 @@
   },
   {
    "id": 24101,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -631666,7 +631666,7 @@
   },
   {
    "id": 24122,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "hermes-manual",
    "harness": null,
    "model": null,
@@ -651343,7 +651343,7 @@
   },
   {
    "id": 25059,
-   "symbol": "fn_80033EB0",
+   "symbol": "__GXAbort",
    "agent": "sourcealign",
    "harness": "fzgx",
    "model": "none",
@@ -651595,7 +651595,7 @@
   },
   {
    "id": 25071,
-   "symbol": "fn_80039954",
+   "symbol": "GXReadGPMetric",
    "agent": "sweep-membercopy-20261018",
    "harness": null,
    "model": null,
@@ -659827,7 +659827,7 @@
   },
   {
    "id": 25463,
-   "symbol": "fn_8003887C",
+   "symbol": "GXBeginDisplayList",
    "agent": "hermes-inline",
    "harness": null,
    "model": null,
@@ -662242,7 +662242,7 @@
   },
   {
    "id": 25578,
-   "symbol": "fn_8003887C",
+   "symbol": "GXBeginDisplayList",
    "agent": "claude-opus",
    "harness": null,
    "model": null,
@@ -662956,7 +662956,7 @@
   },
   {
    "id": 25612,
-   "symbol": "fn_8003887C",
+   "symbol": "GXBeginDisplayList",
    "agent": "fork-deltawave784",
    "harness": "fork-harvest",
    "model": "deltawave784/fzgx@13b0aeca (CC0)",
@@ -664237,7 +664237,7 @@
   },
   {
    "id": 25673,
-   "symbol": "fn_80039954",
+   "symbol": "GXReadGPMetric",
    "agent": "fork-deltawave784",
    "harness": "fork-harvest",
    "model": "deltawave784/fzgx@13b0aeca (CC0)",
@@ -671398,7 +671398,7 @@
   },
   {
    "id": 26014,
-   "symbol": "fn_800384FC",
+   "symbol": "GXDrawSphere",
    "agent": "fork-deltawave784",
    "harness": null,
    "model": null,
@@ -673708,7 +673708,7 @@
   },
   {
    "id": 26124,
-   "symbol": "fn_800384FC",
+   "symbol": "GXDrawSphere",
    "agent": "fork-deltawave784",
    "harness": "fork-harvest",
    "model": "deltawave784/fzgx@13b0aeca (CC0)",
@@ -677845,7 +677845,7 @@
   },
   {
    "id": 26321,
-   "symbol": "fn_80036AC4",
+   "symbol": "GXSetIndTexMtx",
    "agent": "harvest-fork-pabloski2300",
    "harness": "harvest",
    "model": "fork-pabloski2300/pablo-claude/matches-2026-10-05@ced1e6b5",
@@ -679504,7 +679504,7 @@
   },
   {
    "id": 26400,
-   "symbol": "fn_800384FC",
+   "symbol": "GXDrawSphere",
    "agent": "deterministic-fixup",
    "harness": "fixup",
    "model": null,
@@ -687274,7 +687274,7 @@
   },
   {
    "id": 26770,
-   "symbol": "fn_80037E30",
+   "symbol": "GXDrawCylinder",
    "agent": "solo-sdk-cylinder",
    "harness": "manual",
    "model": null,
@@ -687295,7 +687295,7 @@
   },
   {
    "id": 26771,
-   "symbol": "fn_80037E30",
+   "symbol": "GXDrawCylinder",
    "agent": "solo-sdk-cylinder",
    "harness": "manual",
    "model": null,
@@ -695128,7 +695128,7 @@
   },
   {
    "id": 27144,
-   "symbol": "fn_80038944",
+   "symbol": "GXEndDisplayList",
    "agent": "manual-0",
    "harness": null,
    "model": null,
@@ -696514,7 +696514,7 @@
   },
   {
    "id": 27210,
-   "symbol": "fn_800356B8",
+   "symbol": "GXLoadLightObjImm",
    "agent": "armando",
    "harness": null,
    "model": null,

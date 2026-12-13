@@ -27,7 +27,7 @@ void __GXFifoLink(u8 en);
 void __GXWriteFifoIntEnable(u8 hiWatermarkEn, u8 loWatermarkEn);
 void __GXWriteFifoIntReset(u8 hiWatermarkClr, u8 loWatermarkClr);
 void GXInitFifoPtrs(GXFifoObj *fifo, void *readPtr, void *writePtr);
-void fn_80031D60(GXFifoObj *fifo, u32 hiWatermark, u32 loWatermark);
+void GXInitFifoLimits(GXFifoObj *fifo, u32 hiWatermark, u32 loWatermark);
 void __GXSaveCPUFifoAux(GXFifoObj *fifo);
 OSThread *fn_800102AC(void);
 void *__OSSetInterruptHandler(s16 interrupt, void (*handler)(s16, OSContext *));
@@ -79,7 +79,7 @@ void GXInitFifoBase(GXFifoObj *fifo, void *base, u32 size) {
     fifo->end = (void *)((u32)base + size - 4);
     fifo->size = size;
     fifo->rw_dst = 0;
-    fn_80031D60(fifo, size - 0x4000, (size >> 1) & ~0x1F);
+    GXInitFifoLimits(fifo, size - 0x4000, (size >> 1) & ~0x1F);
     GXInitFifoPtrs(fifo, base, base);
 }
 
@@ -95,7 +95,7 @@ void GXInitFifoPtrs(GXFifoObj *fifo, void *readPtr, void *writePtr) {
     OSRestoreInterrupts(enabled);
 }
 
-void fn_80031D60(GXFifoObj *fifo, u32 hiWatermark, u32 loWatermark) {
+void GXInitFifoLimits(GXFifoObj *fifo, u32 hiWatermark, u32 loWatermark) {
     fifo->high_wtrmark = hiWatermark;
     fifo->low_wtrmark = loWatermark;
 }
@@ -163,7 +163,7 @@ void GXSetGPFifo(GXFifoObj *fifo) {
     OSRestoreInterrupts(interrupts);
 }
 
-void fn_80031FF4(GXFifoObj *fifo) {
+void GXSaveCPUFifo(GXFifoObj *fifo) {
     __GXSaveCPUFifoAux(fifo);
 }
 
@@ -229,7 +229,7 @@ void GXGetFifoPtrs(GXFifoObj *fifo, void **readPtr, void **writePtr) {
     *writePtr = fifo->write_ptr;
 }
 
-GXBreakPtCallback fn_800321D8(GXBreakPtCallback callback) {
+GXBreakPtCallback GXSetBreakPtCallback(GXBreakPtCallback callback) {
     GXBreakPtCallback old = lbl_801A6C04;
     BOOL enabled = OSDisableInterrupts();
 
@@ -274,10 +274,10 @@ void __GXWriteFifoIntReset(u8 hiWatermarkClr, u8 loWatermarkClr) {
     __cpReg[2] = gx->cpClr;
 }
 
-GXFifoObj *fn_80032360(void) {
+GXFifoObj *GXGetCPUFifo(void) {
     return lbl_801A6BF0;
 }
 
-GXFifoObj *fn_80032368(void) {
+GXFifoObj *GXGetGPFifo(void) {
     return lbl_801A6BF4;
 }

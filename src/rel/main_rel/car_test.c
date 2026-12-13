@@ -127,10 +127,10 @@ extern void fn_1_57810(s32 n, Vec3 *pts, GXColor *c);
 extern void fn_80077F8C(void *);
 extern void *memcpy(void *dst, const void *src, u32 n);
 extern void fn_1_7BCCC(Vec3 *v);
-extern void fn_80035680(GXLightObj *lt, f32 x, f32 y, f32 z);
-extern void fn_80035690(GXLightObj *lt, f32 x, f32 y, f32 z);
-extern void fn_80035420(GXLightObj *lt, f32 cutoff, s32 fn);
-extern void fn_800356AC(GXLightObj *lt, GXColor *c);
+extern void GXInitLightPos(GXLightObj *lt, f32 x, f32 y, f32 z);
+extern void GXInitLightDir(GXLightObj *lt, f32 x, f32 y, f32 z);
+extern void GXInitLightSpot(GXLightObj *lt, f32 cutoff, s32 fn);
+extern void GXInitLightColor(GXLightObj *lt, GXColor *c);
 extern void GXInitLightDistAttn(GXLightObj *lt, f32 ref_dist, f32 ref_br, s32 fn);
 extern void fn_1_7BB80(GXLightObj *lt, s32 id);
 extern void fn_1_7BD6C(s32);
@@ -1173,12 +1173,12 @@ void fn_1_7E1DC(void) {
     lbl_8006DCA4();
     lbl_8006E1B0(&v, &v);
     fn_1_7BCCC(&v);
-    fn_80035680(&light, v.x, v.y, v.z);
-    fn_80035690(&light, v.x, v.y, v.z);
-    fn_80035420(&light, 0.0f, 0);
+    GXInitLightPos(&light, v.x, v.y, v.z);
+    GXInitLightDir(&light, v.x, v.y, v.z);
+    GXInitLightSpot(&light, 0.0f, 0);
     {
         GXColor c = *(GXColor *)lbl_1_bss_6D7E8->lights->color;
-        fn_800356AC(&light, &c);
+        GXInitLightColor(&light, &c);
     }
     GXInitLightDistAttn(&light, 0.0f, 0.0f, 0);
     fn_1_7BB80(&light, 1);

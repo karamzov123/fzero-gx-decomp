@@ -1981,12 +1981,12 @@
    "ax": "801A4438",
    "files": []
   },
-  "fn_80030848": {
+  "__GXDefaultTlutRegionCallback": {
    "gx": "80030848",
    "ax": "801A44B4",
    "files": []
   },
-  "fn_8003086C": {
+  "__GXShutdown": {
    "gx": "8003086C",
    "ax": "801A44D8",
    "files": []
@@ -2101,7 +2101,7 @@
    "ax": "801A6A70",
    "files": []
   },
-  "fn_80032EB8": {
+  "GXGetVtxDescv": {
    "gx": "80032EB8",
    "ax": "801A6C24",
    "files": []
@@ -2121,7 +2121,7 @@
    "ax": "801A7044",
    "files": []
   },
-  "fn_80033650": {
+  "__GXSetVAT": {
    "gx": "80033650",
    "ax": "801A73BC",
    "files": []
@@ -2166,17 +2166,17 @@
    "ax": "801A7B8C",
    "files": []
   },
-  "fn_80033E7C": {
+  "GXResetWriteGatherPipe": {
    "gx": "80033E7C",
    "ax": "801A7BE8",
    "files": []
   },
-  "fn_80033EB0": {
+  "__GXAbort": {
    "gx": "80033EB0",
    "ax": "801A7C1C",
    "files": []
   },
-  "fn_8003401C": {
+  "GXSetDrawSync": {
    "gx": "8003401C",
    "ax": "801A7EF8",
    "files": []
@@ -2231,7 +2231,7 @@
    "ax": "801A81E0",
    "files": []
   },
-  "fn_8003432C": {
+  "GXPeekARGB": {
    "gx": "8003432C",
    "ax": "801A8208",
    "files": []
@@ -2256,12 +2256,12 @@
    "ax": "801A83E8",
    "files": []
   },
-  "fn_8003458C": {
+  "__GXSetDirtyState": {
    "gx": "8003458C",
    "ax": "801A8468",
    "files": []
   },
-  "fn_8003462C": {
+  "GXBegin": {
    "gx": "8003462C",
    "ax": "801A8508",
    "files": []
@@ -2281,12 +2281,12 @@
    "ax": "801A86C8",
    "files": []
   },
-  "fn_80034834": {
+  "GXEnableTexOffsets": {
    "gx": "80034834",
    "ax": "801A8710",
    "files": []
   },
-  "fn_80034890": {
+  "GXSetCullMode": {
    "gx": "80034890",
    "ax": "801A876C",
    "files": []
@@ -2301,12 +2301,12 @@
    "ax": "801A8818",
    "files": []
   },
-  "fn_80034B7C": {
+  "GXSetDispCopyDst": {
    "gx": "80034B7C",
    "ax": "801A8A58",
    "files": []
   },
-  "fn_80034BB8": {
+  "GXSetTexCopyDst": {
    "gx": "80034BB8",
    "ax": "801A8A94",
    "files": []
@@ -2316,7 +2316,7 @@
    "ax": "801A8BE8",
    "files": []
   },
-  "fn_80034D34": {
+  "GXSetCopyClamp": {
    "gx": "80034D34",
    "ax": "801A8C10",
    "files": []
@@ -2331,7 +2331,7 @@
    "ax": "801A8D40",
    "files": []
   },
-  "fn_80034ECC": {
+  "GXSetCopyFilter": {
    "gx": "80034ECC",
    "ax": "801A8DA8",
    "files": []
@@ -2341,12 +2341,12 @@
    "ax": "801A8FD0",
    "files": []
   },
-  "fn_80035110": {
+  "GXCopyDisp": {
    "gx": "80035110",
    "ax": "801A8FEC",
    "files": []
   },
-  "fn_8003526C": {
+  "GXCopyTex": {
    "gx": "8003526C",
    "ax": "801A9148",
    "files": []
@@ -2356,7 +2356,7 @@
    "ax": "801A92C4",
    "files": []
   },
-  "fn_80035420": {
+  "GXInitLightSpot": {
    "gx": "80035420",
    "ax": "801A92FC",
    "files": []
@@ -2366,27 +2366,27 @@
    "ax": "801A948C",
    "files": []
   },
-  "fn_80035680": {
+  "GXInitLightPos": {
    "gx": "80035680",
    "ax": "801A955C",
    "files": []
   },
-  "fn_80035690": {
+  "GXInitLightDir": {
    "gx": "80035690",
    "ax": "801A956C",
    "files": []
   },
-  "fn_800356B8": {
+  "GXLoadLightObjImm": {
    "gx": "800356B8",
    "ax": "801A9594",
    "files": []
   },
-  "fn_8003591C": {
+  "GXSetNumChans": {
    "gx": "8003591C",
    "ax": "801A97F8",
    "files": []
   },
-  "fn_80035960": {
+  "GXSetChanCtrl": {
    "gx": "80035960",
    "ax": "801A983C",
    "files": []
@@ -2411,12 +2411,12 @@
    "ax": "801A9DA0",
    "files": []
   },
-  "fn_80036058": {
+  "GXInitTexObjData": {
    "gx": "80036058",
    "ax": "801A9F34",
    "files": []
   },
-  "fn_80036070": {
+  "GXGetTexObjAll": {
    "gx": "80036070",
    "ax": "801A9F4C",
    "files": []
@@ -2431,12 +2431,12 @@
    "ax": "801A9FD0",
    "files": []
   },
-  "fn_8003610C": {
+  "GXGetTexObjLODAll": {
    "gx": "8003610C",
    "ax": "801A9FE8",
    "files": []
   },
-  "fn_800361F0": {
+  "GXLoadTexObjPreLoaded": {
    "gx": "800361F0",
    "ax": "801AA0CC",
    "files": []
@@ -2461,7 +2461,7 @@
    "ax": "801AA420",
    "files": []
   },
-  "fn_800365B4": {
+  "__SetSURegs": {
    "gx": "800365B4",
    "ax": "801AA490",
    "files": []
@@ -2481,7 +2481,7 @@
    "ax": "801AA904",
    "files": []
   },
-  "fn_80036AC4": {
+  "GXSetIndTexMtx": {
    "gx": "80036AC4",
    "ax": "801AA9A0",
    "files": []
@@ -2501,12 +2501,12 @@
    "ax": "801AAD90",
    "files": []
   },
-  "fn_80036EDC": {
+  "GXSetTevDirect": {
    "gx": "80036EDC",
    "ax": "801AADB8",
    "files": []
   },
-  "fn_80036F24": {
+  "__GXUpdateBPMask": {
    "gx": "80036F24",
    "ax": "801AAE00",
    "files": []
@@ -2516,27 +2516,27 @@
    "ax": "801AAEF0",
    "files": []
   },
-  "fn_800370A0": {
+  "GXSetTevColorIn": {
    "gx": "800370A0",
    "ax": "801AAF7C",
    "files": []
   },
-  "fn_800370E4": {
+  "GXSetTevAlphaIn": {
    "gx": "800370E4",
    "ax": "801AAFC0",
    "files": []
   },
-  "fn_800371F8": {
+  "GXSetTevColor": {
    "gx": "800371F8",
    "ax": "801AB0D4",
    "files": []
   },
-  "fn_8003726C": {
+  "GXSetTevColorS10": {
    "gx": "8003726C",
    "ax": "801AB148",
    "files": []
   },
-  "fn_800372E0": {
+  "GXSetTevKColor": {
    "gx": "800372E0",
    "ax": "801AB1BC",
    "files": []
@@ -2581,7 +2581,7 @@
    "ax": "801AB6A4",
    "files": []
   },
-  "fn_800377F8": {
+  "GXSetFog": {
    "gx": "800377F8",
    "ax": "801AB6D4",
    "files": []
@@ -2591,22 +2591,22 @@
    "ax": "801AB8F0",
    "files": []
   },
-  "fn_80037B14": {
+  "GXSetBlendMode": {
    "gx": "80037B14",
    "ax": "801AB9F0",
    "files": []
   },
-  "fn_80037B68": {
+  "GXSetColorUpdate": {
    "gx": "80037B68",
    "ax": "801ABA44",
    "files": []
   },
-  "fn_80037B94": {
+  "GXSetAlphaUpdate": {
    "gx": "80037B94",
    "ax": "801ABA70",
    "files": []
   },
-  "fn_80037BC0": {
+  "GXSetZMode": {
    "gx": "80037BC0",
    "ax": "801ABA9C",
    "files": []
@@ -2616,17 +2616,17 @@
    "ax": "801ABAD0",
    "files": []
   },
-  "fn_80037C2C": {
+  "GXSetPixelFmt": {
    "gx": "80037C2C",
    "ax": "801ABB08",
    "files": []
   },
-  "fn_80037D14": {
+  "GXSetDither": {
    "gx": "80037D14",
    "ax": "801ABBF0",
    "files": []
   },
-  "fn_80037D40": {
+  "GXSetDstAlpha": {
    "gx": "80037D40",
    "ax": "801ABC1C",
    "files": []
@@ -2641,17 +2641,17 @@
    "ax": "801ABC90",
    "files": []
   },
-  "fn_800384FC": {
+  "GXDrawSphere": {
    "gx": "800384FC",
    "ax": "801ABD0C",
    "files": []
   },
-  "fn_8003887C": {
+  "GXBeginDisplayList": {
    "gx": "8003887C",
    "ax": "801AC08C",
    "files": []
   },
-  "fn_80038944": {
+  "GXEndDisplayList": {
    "gx": "80038944",
    "ax": "801AC154",
    "files": []
@@ -2686,17 +2686,17 @@
    "ax": "801AC420",
    "files": []
   },
-  "fn_80038DE8": {
+  "GXSetViewportJitter": {
    "gx": "80038DE8",
    "ax": "801AC4D4",
    "files": []
   },
-  "fn_80038EEC": {
+  "GXSetViewport": {
    "gx": "80038EEC",
    "ax": "801AC5D8",
    "files": []
   },
-  "fn_80038F10": {
+  "GXGetViewportv": {
    "gx": "80038F10",
    "ax": "801AC5FC",
    "files": []
@@ -2731,7 +2731,7 @@
    "ax": "801AC7F8",
    "files": []
   },
-  "fn_80039954": {
+  "GXReadGPMetric": {
    "gx": "80039954",
    "ax": "801AD040",
    "files": []
@@ -2741,7 +2741,7 @@
    "ax": "801AD1E8",
    "files": []
   },
-  "fn_80039B0C": {
+  "GXReadGP1Metric": {
    "gx": "80039B0C",
    "ax": "801AD1F8",
    "files": []

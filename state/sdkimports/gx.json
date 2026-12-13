@@ -342,7 +342,7 @@
       "OSDisableInterrupts": "OSDisableInterrupts",
       "OSRestoreInterrupts": "OSRestoreInterrupts",
       "PPCSync": "PPCSync",
-      "__GXSetDirtyState": "fn_8003458C",
+      "__GXSetDirtyState": "__GXSetDirtyState",
       "gx": "gx"
     },
     "mw": "GC/1.2.5n",
@@ -832,7 +832,7 @@
     "absolutes": {},
     "bindings": {
       "__GXSetSUTexRegs": "__GXSetSUTexRegs",
-      "__SetSURegs": "fn_800365B4",
+      "__SetSURegs": "__SetSURegs",
       "gx": "gx"
     },
     "mw": "GC/1.2.5n",

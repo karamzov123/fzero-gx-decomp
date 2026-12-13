@@ -17,8 +17,8 @@ f32 lbl_801A6CA0;
 
 extern void GXLoadPosMtxImm(void *, u32);
 extern void C_MTXOrtho(void *, f32, f32, f32, f32, f32, f32);
-extern void fn_8003462C(u32, u32, u32);
-extern u32 fn_800371F8(u32, void *);
+extern void GXBegin(u32, u32, u32);
+extern u32 GXSetTevColor(u32, void *);
 extern void lbl_8006D758(void);
 extern void fn_8007245C(u32);
 extern void fn_80072864(u32);
@@ -136,8 +136,8 @@ void fn_8006CE44(void) {
     fn_80072864(2);
     fn_8007245C(512);
     color = lbl_801A6CA8;
-    fn_800371F8(1, &color);
-    fn_8003462C(128, 7, 4);
+    GXSetTevColor(1, &color);
+    GXBegin(128, 7, 4);
 
     GX_WRITE_F32(0.0f);
     GX_WRITE_F32(0.0f);

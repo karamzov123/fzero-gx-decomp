@@ -2094,8 +2094,8 @@
       ],
       "functions": [
         "__GXDefaultTexRegionCallback",
-        "fn_80030848",
-        "fn_8003086C",
+        "__GXDefaultTlutRegionCallback",
+        "__GXShutdown",
         "GXInit",
         "__GXInitGX"
       ],
@@ -2115,22 +2115,22 @@
         "GXCPInterruptHandler",
         "GXInitFifoBase",
         "GXInitFifoPtrs",
-        "fn_80031D60",
+        "GXInitFifoLimits",
         "GXSetCPUFifo",
         "GXSetGPFifo",
-        "fn_80031FF4",
+        "GXSaveCPUFifo",
         "__GXSaveCPUFifoAux",
         "GXGetGPStatus",
         "GXGetFifoPtrs",
-        "fn_800321D8",
+        "GXSetBreakPtCallback",
         "__GXFifoInit",
         "__GXFifoReadEnable",
         "__GXFifoReadDisable",
         "__GXFifoLink",
         "__GXWriteFifoIntEnable",
         "__GXWriteFifoIntReset",
-        "fn_80032360",
-        "fn_80032368"
+        "GXGetCPUFifo",
+        "GXGetGPFifo"
       ],
       "how": {
         "sdkimport": 5,
@@ -2153,11 +2153,11 @@
         "__GXSetVCD",
         "__GXCalculateVLim",
         "GXGetVtxDesc",
-        "fn_80032EB8",
+        "GXGetVtxDescv",
         "GXClearVtxDesc",
         "GXSetVtxAttrFmt",
         "GXSetVtxAttrFmtv",
-        "fn_80033650",
+        "__GXSetVAT",
         "GXGetVtxAttrFmt",
         "GXGetVtxAttrFmtv",
         "GXSetArray",
@@ -2181,9 +2181,9 @@
       "functions": [
         "GXSetMisc",
         "GXFlush",
-        "fn_80033E7C",
-        "fn_80033EB0",
-        "fn_8003401C",
+        "GXResetWriteGatherPipe",
+        "__GXAbort",
+        "GXSetDrawSync",
         "GXSetDrawDone",
         "GXDrawDone",
         "GXPokeAlphaMode",
@@ -2194,11 +2194,11 @@
         "GXPokeDstAlpha",
         "GXPokeDither",
         "GXPokeZMode",
-        "fn_8003432C",
+        "GXPeekARGB",
         "GXPeekZ",
-        "fn_80034378",
+        "GXSetDrawSyncCallback",
         "GXTokenInterruptHandler",
-        "fn_80034444",
+        "GXSetDrawDoneCallback",
         "GXFinishInterruptHandler",
         "__GXPEInit"
       ],
@@ -2217,13 +2217,13 @@
         "8003493C"
       ],
       "functions": [
-        "fn_8003458C",
-        "fn_8003462C",
+        "__GXSetDirtyState",
+        "GXBegin",
         "__GXSendFlushPrim",
         "GXSetLineWidth",
         "GXSetPointSize",
-        "fn_80034834",
-        "fn_80034890",
+        "GXEnableTexOffsets",
+        "GXSetCullMode",
         "GXSetCoPlanar",
         "__GXSetGenMode"
       ],
@@ -2245,16 +2245,16 @@
         "GXAdjustForOverscan",
         "GXSetDispCopySrc",
         "GXSetTexCopySrc",
-        "fn_80034B7C",
-        "fn_80034BB8",
+        "GXSetDispCopyDst",
+        "GXSetTexCopyDst",
         "GXSetDispCopyFrame2Field",
-        "fn_80034D34",
+        "GXSetCopyClamp",
         "GXSetDispCopyYScale",
         "GXSetCopyClear",
-        "fn_80034ECC",
+        "GXSetCopyFilter",
         "GXSetDispCopyGamma",
-        "fn_80035110",
-        "fn_8003526C",
+        "GXCopyDisp",
+        "GXCopyTex",
         "GXClearBoundingBox"
       ],
       "how": {
@@ -2270,16 +2270,16 @@
         "80035A2C"
       ],
       "functions": [
-        "fn_80035420",
+        "GXInitLightSpot",
         "GXInitLightDistAttn",
-        "fn_80035680",
-        "fn_80035690",
-        "fn_800356AC",
-        "fn_800356B8",
-        "fn_80035734",
-        "fn_80035828",
-        "fn_8003591C",
-        "fn_80035960"
+        "GXInitLightPos",
+        "GXInitLightDir",
+        "GXInitLightColor",
+        "GXLoadLightObjImm",
+        "GXSetChanAmbColor",
+        "GXSetChanMatColor",
+        "GXSetNumChans",
+        "GXSetChanCtrl"
       ],
       "how": {
         "sdkimport": 1,
@@ -2298,21 +2298,21 @@
         "__GetImageTileCount",
         "GXInitTexObj",
         "GXInitTexObjLOD",
-        "fn_80036058",
-        "fn_80036070",
-        "fn_800360D8",
+        "GXInitTexObjData",
+        "GXGetTexObjAll",
+        "GXGetTexObjData",
         "GXGetTexObjWidth",
         "GXGetTexObjHeight",
-        "fn_80036104",
-        "fn_8003610C",
-        "fn_800361F0",
+        "GXGetTexObjFmt",
+        "GXGetTexObjLODAll",
+        "GXLoadTexObjPreLoaded",
         "GXLoadTexObj",
         "GXInitTexCacheRegion",
         "GXInitTlutRegion",
         "GXInvalidateTexAll",
         "GXSetTexRegionCallback",
         "GXSetTlutRegionCallback",
-        "fn_800365B4",
+        "__SetSURegs",
         "__GXSetSUTexRegs",
         "__GXSetTmemConfig"
       ],
@@ -2330,12 +2330,12 @@
       ],
       "functions": [
         "GXSetTevIndirect",
-        "fn_80036AC4",
+        "GXSetIndTexMtx",
         "GXSetIndTexCoordScale",
         "GXSetIndTexOrder",
         "GXSetNumIndStages",
-        "fn_80036EDC",
-        "fn_80036F24",
+        "GXSetTevDirect",
+        "__GXUpdateBPMask",
         "__GXFlushTextureState"
       ],
       "how": {
@@ -2353,13 +2353,13 @@
       ],
       "functions": [
         "GXSetTevOp",
-        "fn_800370A0",
-        "fn_800370E4",
-        "fn_80037128",
-        "fn_80037190",
-        "fn_800371F8",
-        "fn_8003726C",
-        "fn_800372E0",
+        "GXSetTevColorIn",
+        "GXSetTevAlphaIn",
+        "GXSetTevColorOp",
+        "GXSetTevAlphaOp",
+        "GXSetTevColor",
+        "GXSetTevColorS10",
+        "GXSetTevKColor",
         "GXSetTevKColorSel",
         "GXSetTevKAlphaSel",
         "GXSetTevSwapMode",
@@ -2383,16 +2383,16 @@
         "80037E30"
       ],
       "functions": [
-        "fn_800377F8",
+        "GXSetFog",
         "GXSetFogRangeAdj",
-        "fn_80037B14",
-        "fn_80037B68",
-        "fn_80037B94",
-        "fn_80037BC0",
+        "GXSetBlendMode",
+        "GXSetColorUpdate",
+        "GXSetAlphaUpdate",
+        "GXSetZMode",
         "GXSetZCompLoc",
-        "fn_80037C2C",
-        "fn_80037D14",
-        "fn_80037D40",
+        "GXSetPixelFmt",
+        "GXSetDither",
+        "GXSetDstAlpha",
         "GXSetFieldMask",
         "GXSetFieldMode"
       ],
@@ -2411,8 +2411,8 @@
         "80038878"
       ],
       "functions": [
-        "fn_80037E30",
-        "fn_800384FC"
+        "GXDrawCylinder",
+        "GXDrawSphere"
       ],
       "how": {
         "sdk-order": 2
@@ -2426,7 +2426,7 @@
         "8003887C"
       ],
       "functions": [
-        "fn_80038878"
+        "__GXSetRange"
       ],
       "how": {
         "sdk-order": 1
@@ -2440,8 +2440,8 @@
         "80038A88"
       ],
       "functions": [
-        "fn_8003887C",
-        "fn_80038944",
+        "GXBeginDisplayList",
+        "GXEndDisplayList",
         "GXCallDisplayList"
       ],
       "how": {
@@ -2464,9 +2464,9 @@
         "GXLoadNrmMtxImm",
         "GXSetCurrentMtx",
         "GXLoadTexMtxImm",
-        "fn_80038DE8",
-        "fn_80038EEC",
-        "fn_80038F10",
+        "GXSetViewportJitter",
+        "GXSetViewport",
+        "GXGetViewportv",
         "GXSetScissor",
         "GXGetScissor",
         "GXSetScissorBoxOffset",
@@ -2488,10 +2488,10 @@
       ],
       "functions": [
         "GXSetGPMetric",
-        "fn_80039954",
+        "GXReadGPMetric",
         "GXClearGPMetric",
-        "fn_80039B0C",
-        "fn_80039B38",
+        "GXReadGP1Metric",
+        "GXInitXfRasMetric",
         "GXReadXfRasMetric"
       ],
       "how": {

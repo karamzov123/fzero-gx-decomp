@@ -290,7 +290,7 @@ extern void fn_80074918(u8 enable, s32 func, u8 update);
 extern void fn_1_681C(u32 index, u32 *output);
 extern void fn_800728A8(s32 type, s32 source, s32 dest, s32 op);
 extern void fn_80072864(s32 mode);
-extern void fn_80037E30(u8 numEdges);
+extern void GXDrawCylinder(u8 numEdges);
 extern void *game_camera_get(void);
 
 char *lbl_1_data_3DCC8[6] = {"PYLON", "FLAG0", "ROCK", "SROCK", "COIN", "ETANK"};
@@ -6012,10 +6012,10 @@ if(p->id==115 && E8938_overlap(p,&((E8938Phys *)lbl_1_bss_7AE98)[116]) ) continu
 fn_80074918(1,1,0);
 fn_800728A8(2,1,0,10);
 fn_80072864(1);
-fn_80037E30(mode);
+GXDrawCylinder(mode);
 fn_800728A8(2,1,0,10);
 fn_80072864(2);
-fn_80037E30(mode);
+GXDrawCylinder(mode);
 }
 }
 fn_80072864(2);

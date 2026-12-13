@@ -5193,7 +5193,7 @@ extern u32 fn_80008E84(u32);
 extern u32 fn_80008F88(u32 start, u32 end);
 extern void fn_80009064(u32);
 extern u32 fn_800090A4(u32 heap);
-extern void fn_8003462C(u32 arg0, u32 arg1, u32 arg2);
+extern void GXBegin(u32 arg0, u32 arg1, u32 arg2);
 extern s32 ADXT_IsReadyPlayStart(struct Sig_fn_8004BD5C_fn_8004BD5C_Arg0 *);
 extern u32 ADXT_Create(int arg0, void* arg1, u32 size);
 extern void fn_80067344(int arg0, int arg1, u32 arg2, int arg3);

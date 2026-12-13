@@ -117,9 +117,9 @@ extern u32 PPCMfpmc1(void);
 extern u32 PPCMfpmc3(void);
 extern u32 PPCMfpmc4(void);
 extern void OSRegisterVersion(const char *);
-extern void fn_80034378(void (*func)(u32));
-extern s32 fn_8003401C(u32);
-extern void fn_80039B38(void);
+extern void GXSetDrawSyncCallback(void (*func)(u32));
+extern s32 GXSetDrawSync(u32);
+extern void GXInitXfRasMetric(void);
 extern u32 OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(u32 level);
 extern void OSReport(const char *, ...);
@@ -281,8 +281,8 @@ u32 PERFInit(u32 arg0, u32 arg1, u32 arg2, PerfAllocFn arg3, u32 arg4, u32 arg5)
         lbl_801A6C48[i].unk08 = -1;
     }
     __PERFDrawInit(arg5);
-    fn_80034378(PERFTokenCallback);
-    fn_80039B38();
+    GXSetDrawSyncCallback(PERFTokenCallback);
+    GXInitXfRasMetric();
     return size;
 }
 
@@ -301,7 +301,7 @@ void PERFStartFrame(void) {
     level = OSDisableInterrupts();
     lbl_801A6C40 = 0;
     CurrToken = 0xffff;
-    fn_80034378(PERFTokenCallback);
+    GXSetDrawSyncCallback(PERFTokenCallback);
     lbl_801A6C4C[lbl_801A6C44].unk04 = 0;
     PERFResetAllMemMetrics();
     GXClearGPMetric();
@@ -322,7 +322,7 @@ void PERFEndFrame(void) {
 
     interrupts = OSDisableInterrupts();
     PERFEndAutoSample();
-    fn_80034378(lbl_801A6C3C);
+    GXSetDrawSyncCallback(lbl_801A6C3C);
     lbl_801A6C4C[lbl_801A6C44].unk08 = PPCMfpmc4();
     lbl_801A6C4C[lbl_801A6C44].unk04 = lbl_801A6C40;
     lbl_801A6C4C[lbl_801A6C44].unk0C = PPCMfpmc3();
@@ -366,14 +366,14 @@ void PERFEventStart(u8 arg0) {
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk30 = 0;
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk0C = 0;
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk10 = 0;
-            fn_8003401C((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x2000);
+            GXSetDrawSync((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x2000);
             break;
         case 1:
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk0C = 0;
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk10 = 0;
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk20 = PPCMfpmc3();
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk30 = PPCMfpmc1();
-            fn_8003401C((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x2000);
+            GXSetDrawSync((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x2000);
         case 0:
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk28 = PPCMfpmc3();
             lbl_801A6C4C[lbl_801A6C44].entries[sample].unk38 = PPCMfpmc1();
@@ -402,10 +402,10 @@ void PERFEventEnd(u8 arg0) {
     }
     switch (lbl_801A6C48[arg0].unk04) {
     case 2:
-        fn_8003401C((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x1000);
+        GXSetDrawSync((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x1000);
         break;
     case 1:
-        fn_8003401C((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x1000);
+        GXSetDrawSync((u16)sample + 0x10000 + ((lbl_801A6C30 << 8) & 0xFF00) - 0x1000);
     case 0:
         lbl_801A6C4C[lbl_801A6C44].entries[sample].unk08 = PPCMfpmc4();
         lbl_801A6C4C[lbl_801A6C44].entries[sample].unk2C = PPCMfpmc3();

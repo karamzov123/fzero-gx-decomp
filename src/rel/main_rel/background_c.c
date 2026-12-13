@@ -5,7 +5,7 @@
 
 extern void GXPeekZ(u32, u32, void *);
 extern void GXPokeAlphaRead(u32);
-extern void fn_8003432C(u32, u32, u32 *);
+extern void GXPeekARGB(u32, u32, u32 *);
 
 Obj_1_bss_6EA80_Target *lbl_1_bss_6EA80;
 void *lbl_1_bss_6EA84;
@@ -54,7 +54,7 @@ void fn_1_9E1D0(void) {
             if (entry->unk_4 == 0) {
                 GXPeekZ((u16)entry->unk_0, (u16)entry->unk_2, &entry->unk_4);
                 GXPokeAlphaRead(2);
-                fn_8003432C((u16)entry->unk_0, (u16)entry->unk_2, &result);
+                GXPeekARGB((u16)entry->unk_0, (u16)entry->unk_2, &result);
                 entry->unk_8 = (result >> 24);
             }
             count--;
@@ -78,7 +78,7 @@ typedef struct {
 } ScreenPoint;
 
 extern void GXGetProjectionv(f32 *);
-extern void fn_80038F10(f32 *);
+extern void GXGetViewportv(f32 *);
 
 /* Projects camera-space points to clamped screen coordinates. */
 #pragma push
@@ -93,7 +93,7 @@ void fn_1_9E29C(s32 count, Vec3f *src, ScreenPoint *dst) {
     s32 i;
 
     GXGetProjectionv(proj);
-    fn_80038F10(vp);
+    GXGetViewportv(vp);
     halfW = 0.5f * vp[2];
     halfH = 0.5f * vp[3];
     cx = vp[0] + halfW;

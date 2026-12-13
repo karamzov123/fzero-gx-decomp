@@ -91,7 +91,7 @@ extern void fn_1_15E220(u8 *value);
 extern void fn_1_3F8C(void *, void *, void *, s32);
 extern void fn_1_15E1E8(u8 *value);
 extern u32 fn_1_5910(void);
-extern void fn_80038F10(void *);
+extern void GXGetViewportv(void *);
 extern void fn_1_15EFEC(s32);
 extern void fn_1_15DFD4(int, int);
 extern u32 fn_1_485A8(s32);
@@ -155,7 +155,7 @@ void fn_1_15C36C(void) {
         return;
     }
 
-    ((fn_1_15C36C_F_fn_80038F10)fn_80038F10)(values);
+    ((fn_1_15C36C_F_fn_80038F10)GXGetViewportv)(values);
     *((f32 *)&lbl_1_bss_8FD68 + ((4) * (index))) = (*((0) + (values)));
     output = (f32 *)&lbl_1_bss_8FD68;
     *(output + ((4) * (index)) + 1) = (*((1) + (values)));

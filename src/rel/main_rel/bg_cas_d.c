@@ -167,8 +167,8 @@ extern int fn_1_FCF50(void);
 extern void fn_80008BA8(void *dst, void *src, u32 size);
 extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void C_MTXLightFrustum(f32 *out, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9);
-extern void fn_8003462C(u32 type, u32 vtxfmt, u16 nverts);
-extern u32 fn_800371F8(u32, void *);
+extern void GXBegin(u32 type, u32 vtxfmt, u16 nverts);
+extern u32 GXSetTevColor(u32, void *);
 extern void fn_8006E294(void *);
 extern void fn_8006EDBC(Vec3 *arg0, Vec3 *arg1, s16 *arg2, s16 *arg3);
 extern void fn_800720B0(s32 arg0);
@@ -1476,7 +1476,7 @@ void fn_1_10069C(void *obj_raw) {
     CUR(2) = 76;
     CUR(3) = 255;
     fn_800736C0(0, cur);
-    fn_8003462C(0x90, 0, 8);
+    GXBegin(0x90, 0, 8);
     F65_DUMMY_QUADS();
 
     lbl_8006DBAC((Vec3 *)((u8 *)lbl_801A6D00 + 0x30));
@@ -1603,10 +1603,10 @@ void fn_1_10069C(void *obj_raw) {
                     if (CUR(0) != newColor.r || CUR(1) != newColor.g || CUR(2) != newColor.b) {
                         newColor.a = 255;
                         fn_800736C0(0, F65AssignColor(&cur, newColor));
-                        fn_8003462C(0x90, 0, 8);
+                        GXBegin(0x90, 0, 8);
                         F65_DUMMY_QUADS();
                     }
-                    fn_8003462C(0x80, 0, 4);
+                    GXBegin(0x80, 0, 4);
                     GXWGFifo.f32 = quad[0].x;
                     GXWGFifo.f32 = quad[0].y;
                     GXWGFifo.f32 = quad[0].z;

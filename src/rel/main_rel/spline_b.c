@@ -409,7 +409,7 @@ extern u32 lbl_8006D7DC(void *);
 extern u32 lbl_8006DB74(void *);
 extern u32 lbl_8006E0C8(void *);
 extern u32 mathutil_mtxA_rotate_z(s16);
-extern void fn_8003462C(u32, u32, u32);
+extern void GXBegin(u32, u32, u32);
 extern void fn_8007245C(u32);
 extern void fn_800724C8(void);
 extern void fn_80072864(u32);
@@ -529,7 +529,7 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
     CUR(2) = 76;
     CUR(3) = 255;
     fn_800736C0(0, cur);
-    fn_8003462C(0x90, 0, 8);
+    GXBegin(0x90, 0, 8);
     F65_DUMMY_QUADS();
 
     lbl_8006DBAC((Vec3 *)((u8 *)lbl_801A6D00 + 0x30));
@@ -656,10 +656,10 @@ void fn_1_F65A0(struct fn_1_F65A0_Arg0 *obj) {
                     if (CUR(0) != newColor.r || CUR(1) != newColor.g || CUR(2) != newColor.b) {
                         newColor.a = 255;
                         fn_800736C0(0, F65AssignColor(&cur, newColor));
-                        fn_8003462C(0x90, 0, 8);
+                        GXBegin(0x90, 0, 8);
                         F65_DUMMY_QUADS();
                     }
-                    fn_8003462C(0x80, 0, 4);
+                    GXBegin(0x80, 0, 4);
                     GXWGFifo.f32 = quad[0].x;
                     GXWGFifo.f32 = quad[0].y;
                     GXWGFifo.f32 = quad[0].z;

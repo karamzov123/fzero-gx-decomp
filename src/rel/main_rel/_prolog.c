@@ -148,7 +148,7 @@ extern void fn_80007C60(s32);
 extern void fn_1_D3474(void);
 extern void fn_1_4928(void);
 extern void fn_1_9E1D0(void);
-extern void fn_80039954(u32 *, u32 *);
+extern void GXReadGPMetric(u32 *, u32 *);
 extern u32 fn_8006FFBC(void);
 extern s32 fn_1_3F164(void);
 extern void fn_1_14FCE4(void *data, s32 value);
@@ -463,7 +463,7 @@ void _prolog(void) {
         fn_1_9E1D0();
         start = OSGetTick();
         fn_8006FEFC();
-        fn_80039954(&s_bss_78, &s_bss_7C);
+        GXReadGPMetric(&s_bss_78, &s_bss_7C);
         lbl_1_bss_4 = ((OSGetTick() - start) * 8) / (OS_TIMER_CLOCK / 125000);
         s_bss_8 = 0xC0000 - fn_8006FFBC();
         now = fn_1_A8DC4();

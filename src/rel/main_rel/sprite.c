@@ -359,9 +359,9 @@ extern f32 fn_1_A6FE8(void);
 extern void fn_1_A71CC(void);
 extern void fn_1_A722C(void);
 extern void *fn_80008BA8(void *, const void *, u32);
-extern void fn_8003462C(u32, u32, u32);
-extern void fn_800371F8(u32, GXColor);
-extern void fn_80038F10(f32* out);
+extern void GXBegin(u32, u32, u32);
+extern void GXSetTevColor(u32, GXColor);
+extern void GXGetViewportv(f32* out);
 extern void fn_800720B0(int);
 extern void fn_8007245C(u32 value);
 extern void fn_800724C8(void);
@@ -1137,22 +1137,22 @@ void fn_1_4EDAC(FontDrawPacket *arg0, f32 arg1, f32 arg2) {
         sum = packet->color.b + packet->add_color.b;
         add_color.b = draw_min255(sum);
         add_color.a = 0;
-        fn_800371F8(1, color);
-        fn_800371F8(2, add_color);
+        GXSetTevColor(1, color);
+        GXSetTevColor(2, add_color);
     } else {
         color.r = packet->color.r;
         color.g = packet->color.g;
         color.b = packet->color.b;
         color.a = (255.0f * packet->alpha);
-        fn_800371F8(1, color);
-        fn_800371F8(2, packet->add_color);
+        GXSetTevColor(1, color);
+        GXSetTevColor(2, packet->add_color);
     }
     if ((arg0->flags & 0x4000000) && packet->callback)
         packet->callback(arg0, v2);
     if (!perspective) {
         v2[0].z = v2[1].z = v2[2].z = v2[3].z = depth;
     }
-    fn_8003462C(0x80, 7, 4);
+    GXBegin(0x80, 7, 4);
     draw_vertex(&v2[0], u0, t0);
     draw_vertex(&v2[1], u1, t0);
     draw_vertex(&v2[3], u1, t1);
@@ -1832,7 +1832,7 @@ f32 fn_1_519FC(f32 x) {
     f32 left;
     f32 width;
 
-    fn_80038F10(viewport);
+    GXGetViewportv(viewport);
     left = viewport[0];
     width = viewport[2];
     return x * width / fn_1_A5D88() + 640.0f * left / fn_1_A5D88();
@@ -1845,7 +1845,7 @@ f32 fn_1_51AC0(f32 y) {
     f32 top;
     f32 height;
 
-    fn_80038F10(viewport);
+    GXGetViewportv(viewport);
     top = viewport[1];
     height = viewport[3];
     return y * height / fn_1_A5DB0() + 480.0f * top / fn_1_A5DB0();
@@ -1857,7 +1857,7 @@ f32 fn_1_51B84(f32 w) {
     f32 viewport[6];
     f32 width;
 
-    fn_80038F10(viewport);
+    GXGetViewportv(viewport);
     width = viewport[2];
     return w * width / fn_1_A5D88();
 }
@@ -1868,7 +1868,7 @@ f32 fn_1_51BFC(f32 h) {
     f32 viewport[6];
     f32 height;
 
-    fn_80038F10(viewport);
+    GXGetViewportv(viewport);
     height = viewport[3];
     return h * height / fn_1_A5DB0();
 }
@@ -1988,8 +1988,8 @@ void fn_1_52270(const FontDrawPacket *packet) {
     add.g = packet->color_add.g;
     add.b = packet->color_add.b;
     add.a = 0;
-    fn_800371F8(1, color);
-    fn_800371F8(2, add);
+    GXSetTevColor(1, color);
+    GXSetTevColor(2, add);
     fn_80072C24(0, 4, 2, 8, 15);
     fn_80072CC4(0, 7, 7, 7, 1);
 }
@@ -2027,8 +2027,8 @@ void fn_1_5233C(const struct FontDrawPacket *arg0, struct FontVertex *arg1) {
         c0 = entry->color;
         dx = entry->x;
         dy = entry->y;
-        fn_800371F8(2, c0);
-        fn_8003462C(0x80,7,16);
+        GXSetTevColor(2, c0);
+        GXBegin(0x80,7,16);
         xy(p[0],p[1]-dy);
         z = -(0.1f+*(f32 *)((u8 *)&copy+0xc)); GXWGFifo.f32=z;
         u0=*(f32 *)((u8 *)&copy+0x18); GXWGFifo.f32=u0;
@@ -2055,7 +2055,7 @@ void fn_1_5233C(const struct FontDrawPacket *arg0, struct FontVertex *arg1) {
         color.g=*((u8 *)&copy+0x39);
         color.b=*((u8 *)&copy+0x3a);
         c1=color;
-        fn_800371F8(2, c1);
+        GXSetTevColor(2, c1);
     }
 }
 /* fzgx:end fn_1_5233C */
@@ -2079,8 +2079,8 @@ void fn_1_52718(const FontDrawPacket *packet) {
     color.g = packet->color.g;
     color.b = packet->color.b;
     color.a = 255.0f * packet->alpha;
-    fn_800371F8(1, color);
-    fn_800371F8(2, packet->color_add);
+    GXSetTevColor(1, color);
+    GXSetTevColor(2, packet->color_add);
     fn_800728A8(1, 1, 1, 0);
 }
 /* fzgx:end fn_1_52718 */

@@ -500,7 +500,7 @@ static inline u32 __GXReadCPCounterU32(u32 regAddrL, u32 regAddrH) {
     return (ctrH0 << 16) | ctrL;
 }
 
-void fn_80039954(u32 *cnt0, u32 *cnt1) {
+void GXReadGPMetric(u32 *cnt0, u32 *cnt1) {
     u32 cpCtr0;
     u32 cpCtr1;
     u32 cpCtr2;
@@ -610,18 +610,18 @@ void GXClearGPMetric(void) {
     __cpReg[2] = 4;
 }
 
-u32 fn_80039B0C(void) {
+u32 GXReadGP1Metric(void) {
     u32 loc_C;
     u32 loc_8;
     /* frame */
-    fn_80039954(&loc_C, &loc_8);
+    GXReadGPMetric(&loc_C, &loc_8);
     return loc_8;
 }
 
 #define SET_REG_FIELD(reg, size, shift, val) \
     ((reg) = ((reg) & ~(((1 << (size)) - 1) << (shift))) | ((val) << (shift)))
 
-void fn_80039B38(void) {
+void GXInitXfRasMetric(void) {
     GX_WRITE_RAS_REG(0x2402c022);
     GXWGFifo.u8 = 0x10;
     GXWGFifo.u32 = 0x1006;

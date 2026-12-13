@@ -313,8 +313,8 @@ extern void *fn_80008BA8(void *, const void *, u32);
 extern void fn_80008BEC(void *dst, int value, u32 size);
 extern u32 ARQSetChunkSize(u32);
 extern u32 ARQGetChunkSize(void);
-extern void fn_8003462C(u32, u32, u32);
-extern void fn_800371F8(u32, FontColor);
+extern void GXBegin(u32, u32, u32);
+extern void GXSetTevColor(u32, FontColor);
 extern void fn_80073778(void *, s32);
 extern u32 fn_80074188(u32, u32, u32, u32);
 extern int fn_8008077C(char *buf, const char *format, __va_list args);
@@ -943,8 +943,8 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
         color.g = sprite->color.g;
         color.b = sprite->color.b;
         color.a = 255.0f * sprite->alpha;
-        fn_800371F8(1, color);
-        fn_800371F8(2, sprite->addColor);
+        GXSetTevColor(1, color);
+        GXSetTevColor(2, sprite->addColor);
     } else {
         color.r = 0;
         color.g = 0;
@@ -954,8 +954,8 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
         addColor.g = sprite->color.g + sprite->addColor.g;
         addColor.b = sprite->color.b + sprite->addColor.b;
         addColor.a = 0;
-        fn_800371F8(1, color);
-        fn_800371F8(2, addColor);
+        GXSetTevColor(1, color);
+        GXSetTevColor(2, addColor);
     }
 
     u0 = sprite->u0;
@@ -970,7 +970,7 @@ void fn_1_48D80(fn_1_48D80_Sprite *sprite) {
         }
     }
 
-    fn_8003462C(0x80, 7, 4);
+    GXBegin(0x80, 7, 4);
     /* WARNING: compiler-diff device, not original code (carried from main): the two volatile reads
      * order the first coordinate and the flag snapshot with the FIFO submission. */
     {

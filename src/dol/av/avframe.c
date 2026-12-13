@@ -20,17 +20,17 @@ extern u32 GXSetCPUFifo(void *);
 extern void GXGetGPStatus(u8 *, u8 *, u8 *, u8 *, u8 *);
 extern void GXClearVtxDesc(void);
 extern u32 GXSetAlphaCompare(u32, u32, u32, u32, u32);
-extern u32 fn_80034444(u32);
-extern u32 fn_80032368(void);
-extern u32 fn_80032360(void);
-extern void fn_80031FF4(void);
+extern u32 GXSetDrawDoneCallback(u32);
+extern u32 GXGetGPFifo(void);
+extern u32 GXGetCPUFifo(void);
+extern void GXSaveCPUFifo(void);
 extern void fn_80072B28(u32);
-extern void fn_80035110(void *, u8);
+extern void GXCopyDisp(void *, u8);
 extern u32 VIGetRetraceCount(void);
 extern u32 OSGetTick(void);
 extern OSTime OSGetTime(void);
 extern void OSReport(const char *, ...);
-extern s32 fn_8003401C(u16);
+extern s32 GXSetDrawSync(u16);
 extern u32 fn_80072BD0(u32);
 extern u32 fn_80074918(u32, u32, u32);
 extern void fn_800723F8(void);
@@ -72,7 +72,7 @@ AvVertexAttrFormat avVertexAttrsPositionNormal[3] = {
 
 void fn_8006FCB4(void) {
     VISetBlack(0);
-    fn_80034444((u32)fn_800700F4);
+    GXSetDrawDoneCallback((u32)fn_800700F4);
     lbl_801A6CB4 = 0;
     GXDrawDone();
     lbl_801A6CD0 = 1;
@@ -92,18 +92,18 @@ void fn_8006FD1C(void) {
     GXSetDrawDone();
 
     if ((lbl_801A6CE0 & 0x04) != 0) {
-        GXGetFifoPtrs(fn_80032368(), &value_c, &value_8);
-        fn_80032360();
-        fn_80031FF4();
+        GXGetFifoPtrs(GXGetGPFifo(), &value_c, &value_8);
+        GXGetCPUFifo();
+        GXSaveCPUFifo();
         fn_800700B4();
         GXSetGPFifo(lbl_801A6D30->fifos[(u32)fn_80070068()]);
     }
 
-    GXGetFifoPtrs(fn_80032360(), &value_c, &value_8);
+    GXGetFifoPtrs(GXGetCPUFifo(), &value_c, &value_8);
     lbl_801A6CD8 = value_8;
     fn_80072B28(1);
     fn_8007001C();
-    fn_80035110((void *)lbl_801A6D30->currentBuffer, 1);
+    GXCopyDisp((void *)lbl_801A6D30->currentBuffer, 1);
     fn_80070100();
     lbl_801A6CCC = VIGetRetraceCount();
     lbl_801A6CC8 = OSGetTick();
@@ -136,7 +136,7 @@ s32 fn_8006FDEC(void) {
         }
     }
 
-    GXGetFifoPtrs(fn_80032360(), &value_c, &value_8);
+    GXGetFifoPtrs(GXGetCPUFifo(), &value_c, &value_8);
 
     if (lbl_801A6CD8 > value_8) {
         lbl_801A6CD4 = lbl_801A6CE4 + value_8 - lbl_801A6CD8;
@@ -190,7 +190,7 @@ u16 fn_8006FFDC(void) {
     u16 temp_r31;
 
     temp_r31 = lbl_801A6CC4;
-    fn_8003401C(lbl_801A6CC4);
+    GXSetDrawSync(lbl_801A6CC4);
     (lbl_801A6CC4) += 1;
     return temp_r31;
 }
@@ -204,7 +204,7 @@ void fn_8007001C(void) {
 s32 fn_80070068(void) {
     void *v0;
     void *t0;
-    t0 = (void *)fn_80032360();
+    t0 = (void *)GXGetCPUFifo();
     v0 = lbl_801A6D30->fifos[0];
     if (t0 != v0) {
         GXSetCPUFifo(v0);

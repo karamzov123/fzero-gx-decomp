@@ -37,16 +37,16 @@ extern void fn_80072D64(s32, s32, s32, s32, u8, s32);
 extern void fn_80072CC4(s32, s32, s32, s32, s32);
 extern void fn_80072E20(s32, s32, s32, s32, u8, s32);
 extern void fn_800747D0(u32, u32, s32, s32, u32, s32, s32);
-extern void fn_800371F8(s32, GXColor);
+extern void GXSetTevColor(s32, GXColor);
 extern void fn_80074918(u8, s32, u8);
-extern void fn_800377F8(s32, f32, f32, f32, f32, GXColor);
+extern void GXSetFog(s32, f32, f32, f32, f32, GXColor);
 extern void fn_80072864(u32);
 extern void lbl_8006D758(void);
 extern void GXLoadPosMtxImm(void *, u32);
 extern void C_MTXOrtho(Mtx44, f32, f32, f32, f32, f32, f32);
 extern void fn_800737E4(Mtx44, s32);
 extern void fn_80073778(void *, s32);
-extern void fn_8003462C(u32, u32, u32);
+extern void GXBegin(u32, u32, u32);
 
 void fn_80005AD0(u32 arg0);
 void fn_80005B10(void *arg0);
@@ -121,13 +121,13 @@ void fn_80005B10(void *arg0) {
     fn_80072CC4(0, 7, 1, 4, 2);
     fn_80072E20(0, 0, 0, 0, 1, 0);
     fn_800747D0(4, 0, 0, 0, 0, 2, 2);
-    fn_800371F8(1, color);
+    GXSetTevColor(1, color);
     fn_80074918(1, 1, 1);
     fn_800728A8(1, 4, 5, 0);
     {
         GXColor fog = {0, 0, 0, 0};
 
-        fn_800377F8(0, 0.0f, 100.0f, 0.0f, 100.0f, fog);
+        GXSetFog(0, 0.0f, 100.0f, 0.0f, 100.0f, fog);
     }
     fn_80072864(2);
     lbl_8006D758();
@@ -138,14 +138,14 @@ void fn_80005B10(void *arg0) {
     color.g = 255;
     color.b = 255;
     color.a = 255;
-    fn_800371F8(1, color);
+    GXSetTevColor(1, color);
     color.r = 0;
     color.g = 0;
     color.b = 0;
     color.a = 0;
-    fn_800371F8(2, color);
+    GXSetTevColor(2, color);
     fn_80073778(arg0, 0);
-    fn_8003462C(128, 7, 4);
+    GXBegin(128, 7, 4);
 
     l = cx - 320.0;
     r = 320.0 + cx;

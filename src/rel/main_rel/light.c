@@ -40,7 +40,7 @@ typedef struct {
 
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 extern void fn_800793D4(void *dst, int value, u32 size);
-extern void fn_800356B8(void *obj, u32 mask);
+extern void GXLoadLightObjImm(void *obj, u32 mask);
 extern void fn_80074D28(void *spec);
 extern u32 fn_80074D08(u32 mask);
 
@@ -190,7 +190,7 @@ void fn_1_7BB80(LightObj *obj, u32 mask) {
     lbl_1_bss_6D7C4[lbl_1_bss_6D7BC] = *obj;
     bit = light_highest_bit(mask);
     lbl_1_bss_6D7D0[bit] = lbl_1_bss_6D7BC;
-    fn_800356B8(obj, mask);
+    GXLoadLightObjImm(obj, mask);
     lbl_1_bss_6D7BC++;
 }
 
@@ -243,7 +243,7 @@ void fn_1_7BEAC(u16 index) {
 
     for (i = 0; i < 8; i++) {
         if (set->lights[i] != lbl_1_bss_6D7D0[i]) {
-            fn_800356B8(&lbl_1_bss_6D7C4[set->lights[i]], 1 << i);
+            GXLoadLightObjImm(&lbl_1_bss_6D7C4[set->lights[i]], 1 << i);
             changed = 1;
             lbl_1_bss_6D7D0[i] = set->lights[i];
         }
