@@ -140,7 +140,7 @@ u8 lbl_801A6608[4] = {0xFF, 0xFF, 0xFF, 0xFF};
 
 void fn_80065AC4(u32 request);
 void fn_80065AD0(u32 request);
-s32 fn_80065B08(u32 arg0);
+s32 fn_80065B08(u32 *size);
 void fn_80068EB4(void);
 void fn_800692A4(u32 arg0);
 void fn_8006953C(u32 cmd);
@@ -707,55 +707,51 @@ s32 fn_800686C4(SndFileHeader *hdr, SndFileHeader *wave, u32 arg2) {
     return ret;
 }
 #else
-#pragma opt_dead_assignments off
-s32 fn_80065B08(u32 arg0) {
- u32 v0; s32 v1; u32 v2; s32 v3; s32 v4;
- u32 v5; u32 v6; u32 v7; s32 v8; u32 v9; u32 v10; u32 v11; u32 v12;
- u32 v13; u32 v14; u32 v15; u32 v16; u32 v17; u32 v18;
- u32 v19; u32 v20; s32 v21; s32 v22;
- u32 v23; u32 v24; u32 v25; u32 v26; u32 v27; u32 v28; u32 v29; u32 v30;
- s32 result;
- u32 v31; u32 v32; u32 v33; u32 v34;
- result = 0; v1 = 0; v2 = arg0; v4 = 1;
- for(v4=1;v4<16;v4++) {
- v5 = *(u32 *)v2;
- v1 += v5;
- v6 = (u32)lbl_801A6C80 + v4 * 4;
- v7 = *(u32 *)(v6 + 256);
- v8 = v7;
- *(u32 *)((u8 *)v6 + 320) = v5;
- v8 = v8 + v5;
- if(v8 <= lbl_801A6C80->unk_104[0] + lbl_801A6C80->unk_194)
- *(u32 *)((u8 *)lbl_801A6C80 + v4 * 4 + 260) = v8;
- else {result=-1; break;}
- v2+=4;
- }
- first_done:
- if(result==0) {
- v17=*(u32 *)v2; v1+=v17;
- lbl_801A6C80->unk_144[15]=v17;
- lbl_801A6C80->unk_198=(u8 *)(lbl_801A6C80->unk_104[0]+v1);
- v2+=4; v22=1;
- lbl_801A6C80->unk_19C=lbl_801A6C80->unk_194-v1;
- for(v22=1;v22<16;v22++) {
- v23=*(u32 *)v2;
- v24=(u32)lbl_801A6C80+v22*4;
- v25=*(u32 *)(v24+424);
- v26=v25;
- *(u32 *)((u8 *)v24+488)=v23;
- v26=v26+v23;
- if(v26<=lbl_801A6C80->unk_1AC[0]+lbl_801A6C80->unk_23C)
- *(u32 *)(((v22*4) + (((u8 *)lbl_801A6C80) + (428))))=v26;
- else {result=-1; break;}
- v2+=4;
- }
- second_done:
- if(result==0) lbl_801A6C80->unk_1EC[15]=*(u32 *)v2;
- }
- if(result==0) lbl_801A6C80->unk_45F=1;
- return result;
+/* Divides the bank memory and the wave memory into 16 areas each; 1.30 does it in fn_800678E4. */
+s32 fn_80065B08(u32 *size) {
+    s32 ret = 0;
+    s32 i;
+    u32 next;
+    u32 total = 0;
+
+    for (i = 1; i < 16; i++) {
+        total += *size;
+        next = lbl_801A6C80->unk_104[i - 1] + *size;
+        lbl_801A6C80->unk_144[i - 1] = *size;
+        if (next <= lbl_801A6C80->unk_104[0] + lbl_801A6C80->unk_194) {
+            lbl_801A6C80->unk_104[i] = next;
+        } else {
+            ret = -1;
+            break;
+        }
+        size++;
+    }
+    if (ret == 0) {
+        total += *size;
+        lbl_801A6C80->unk_144[15] = *size;
+        size++;
+        lbl_801A6C80->unk_198 = (u8 *)(lbl_801A6C80->unk_104[0] + total);
+        lbl_801A6C80->unk_19C = lbl_801A6C80->unk_194 - total;
+        for (i = 1; i < 16; i++) {
+            next = lbl_801A6C80->unk_1AC[i - 1] + *size;
+            lbl_801A6C80->unk_1EC[i - 1] = *size;
+            if (next <= lbl_801A6C80->unk_1AC[0] + lbl_801A6C80->unk_23C) {
+                lbl_801A6C80->unk_1AC[i] = next;
+            } else {
+                ret = -1;
+                break;
+            }
+            size++;
+        }
+        if (ret == 0) {
+            lbl_801A6C80->unk_1EC[15] = *size;
+        }
+    }
+    if (ret == 0) {
+        lbl_801A6C80->unk_45F = 1;
+    }
+    return ret;
 }
-#pragma opt_dead_assignments reset
 
 
 s32 fn_80065D70(u32 arg0) {
@@ -867,7 +863,7 @@ s32 fn_80065F34(char *name, u32 slot) {
                         n.value = DVDReadPrio(&fi, hdr, 0x80, off, 2);
                         off += n.value;
                         DCInvalidateRange(hdr, n.value);
-                        if (fn_80065B08((u32)hdr) != 0) {
+                        if (fn_80065B08(hdr) != 0) {
                             ret = -4;
                         }
                     } else {
@@ -1105,7 +1101,7 @@ s32 fn_80066C14(SndFileHeader *data, u32 arg1) {
                 if (data->unk_8 >= 0x2280000) {
                     if (lbl_801A6C80->unk_45F == 0) {
                         off = 0xA0;
-                        if (fn_80065B08((u32)data + 0x20) != 0) {
+                        if (fn_80065B08((u32 *)((u8 *)data + 0x20)) != 0) {
                             ret = -4;
                         }
                     } else {
