@@ -195,9 +195,9 @@ u8 lbl_1_bss_AA0[0x150] __attribute__((aligned(8)));
 f32 lbl_1_bss_BF0[32];
 PadAnalog lbl_1_bss_C70[4];
 u8 lbl_1_bss_CC0[4] __attribute__((aligned(8)));
-static u8 lbl_1_bss_CC4[0x34];
-static u8 lbl_1_bss_CF8[0x30];
-static u8 lbl_1_bss_D28[0x30];
+static u8 lbl_1_bss_CC4[4][13];
+static u8 lbl_1_bss_CF8[4][12];
+static u8 lbl_1_bss_D28[4][12];
 InputPortButtons lbl_1_bss_D58 __attribute__((aligned(8)));
 static u8 lbl_1_bss_D6C;
 u8 lbl_1_bss_D70[8] __attribute__((aligned(8)));
@@ -1039,12 +1039,6 @@ static void input_update_replay(void) {
 
 
 void fn_1_2F04(void) {
-/* one-member carriers: each address is a single CSE'd materialisation */
-struct { Fn1_2F04_Slot *value; } slot;
-struct { u8 *value; } timer0;
-struct { u8 *value; } timer1;
-struct { u8 *value; } level_p;
-struct { u8 *value; } mode;
 Fn1_2F04_Bits *bits;
 s8 *axes;
 u32 i;
@@ -1063,16 +1057,11 @@ u8 old;
 u8 level;
 bits = (Fn1_2F04_Bits *)(lbl_1_bss_9F8);
 axes = (s8 *)(&lbl_1_bss_A48);
-slot.value = (Fn1_2F04_Slot *)(&lbl_1_bss_9C8);
-timer0.value = ((void *)lbl_1_bss_CC4);
-timer1.value = ((void *)lbl_1_bss_CF8);
-level_p.value = ((void *)lbl_1_bss_D28);
-mode.value = lbl_1_data_2B78;
-for (i = 0; i < 4; i++) {
-if (slot.value->state == -1) {
+for (i = 0; i < 4; i++, bits++, axes += 16) {
+if (lbl_1_bss_9C8[i].err == -1) {
 fn_80008BEC(bits, 0, 20);
 } else {
-t = timer0.value;
+t = lbl_1_bss_CC4[i];
 for (j = 0; j < 13; t++, j++) {
 sh = 31 - j;
 if (sh == 24) {
@@ -1098,8 +1087,8 @@ if (held) {
 bits->out0 |= 0x80000000 >> sh;
 }
 }
-t2 = timer1.value;
-lv = level_p.value;
+t2 = lbl_1_bss_CF8[i];
+lv = lbl_1_bss_D28[i];
 for (k = 0; k < 12; t2++, lv++, k++) {
 if (PPC_RLWNM(bits->held1, (32 - k) & 31, 31, 31) ) {
 *t2 = 0;
@@ -1141,7 +1130,7 @@ break;
 if (held2) {
 *t2 = 20;
 } else if (level >= 30 && level >= old) {
-if (*mode.value == 1) {
+if (lbl_1_data_2B78[i] == 1) {
 *t2 = (level * -4 + 340) / 13;
 } else {
 *t2 = (level * -17 + 1350) / 42;
@@ -1153,13 +1142,6 @@ bits->out1 |= mask;
 }
 }
 }
-slot.value++;
-timer0.value += 13;
-timer1.value += 12;
-level_p.value += 12;
-mode.value++;
-bits++;
-axes += 16;
 }
 }
 
