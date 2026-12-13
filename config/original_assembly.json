@@ -1230,5 +1230,13 @@
       "sha256": "97ce2a2b651763f91f08ba53a35251a8866d260c6452445f22f9da4ace8e765c",
       "evidence": "MetroTRK flush_cache.c writes TRK_flush_cache as a CodeWarrior asm function (nofralloc): retail 0x8008AFF0..0x8008B028 aligns the range down to 8 bytes and runs dcbst/dcbf/sync/icbi per line, then isync, with no compiler frame (cache-control instructions MWCC never emits from C). It was a standalone .s unit; the TU holds only this function."
     }
+  ],
+  "src/dol/gx/GXInit.c": [
+    {
+      "symbol": "IsWriteGatherBufferEmpty",
+      "form": "asm-function",
+      "sha256": "a6a4697a6d13dcea6718d1f32aa03b8d452fcabaf806ed208e4a5ff58483097d",
+      "evidence": "Dolphin SDK gx/GXInit.c defines IsWriteGatherBufferEmpty as an unguarded CodeWarrior asm function ahead of the region callbacks (CC0 zeldaret/tp, libs/dolphin/src/gx/GXInit.c): sync, a read of the supervisor register WPAR and andi., instructions MWCC does not emit from C. No retail DOL keeps or calls it, so the linker stripped it. Indirect retail evidence: GC/1.2.5n compiles the rest of a file without the peephole pass after an asm function, and __GXShutdown, GXInit and __GXInitGX of all three discs do not match with the pass on."
+    }
   ]
 }
