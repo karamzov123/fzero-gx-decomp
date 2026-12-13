@@ -3212,13 +3212,19 @@
       "AXARTInitArtVolumeMod"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [
       "-fp_contract",
       "off"
     ],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "AXARTServiceSound",
+        ".data": "jumptable_80129598"
+      }
+    }
   },
   {
     "module": "main",
@@ -3288,13 +3294,19 @@
       "AXARTAddArticulator"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [
       "-fp_contract",
       "off"
     ],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "AXARTCents",
+        ".data": "lbl_801295E0"
+      }
+    }
   },
   {
     "module": "main",
@@ -3308,10 +3320,15 @@
       "AXFXChorusCallback"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "AXFXDelayCallback"
+      }
+    }
   },
   {
     "module": "main",
@@ -3323,10 +3340,15 @@
       "AXFXDelayShutdown"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "__AXFXAllocFunction"
+      }
+    }
   },
   {
     "module": "main",
@@ -3341,10 +3363,15 @@
       "AXFXReverbHiCallback"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "ReverbSTDCreate"
+      }
+    }
   },
   {
     "module": "main",
@@ -3358,13 +3385,18 @@
       "AXFXReverbStdCallback"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [
       "-fp_contract",
       "off"
     ],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "do_src1"
+      }
+    }
   },
   {
     "module": "main",

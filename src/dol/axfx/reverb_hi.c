@@ -1,132 +1,182 @@
 #include "types.h"
+#include "version.h"
 #include <dolphin/os.h>
 
-typedef struct Delay {
-    s32 wpos;
-    s32 rpos;
-    s32 size;
-    s32 *buf;
-    f32 val;
-} Delay;
+/* The C follows zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt). */
 
-typedef struct Reverb {
-    Delay comb[9];      /* 0x000 */
-    Delay ap[9];        /* 0x0B4 */
-    f32 room;           /* 0x168 */
-    f32 gain[9];        /* 0x16C */
-    f32 lp[3];          /* 0x190 */
-    f32 mix;            /* 0x19C */
-    f32 damp;           /* 0x1A0 */
-    s32 preLen;         /* 0x1A4 */
-    f32 width;          /* 0x1A8 */
-    s32 *preBuf[3];     /* 0x1AC */
-    s32 *prePos[3];     /* 0x1B8 */
-} Reverb;
+typedef struct AXFX_REVHI_DELAYLINE {
+    /* 0x00 */ s32 inPoint;
+    /* 0x04 */ s32 outPoint;
+    /* 0x08 */ s32 length;
+    /* 0x0C */ f32* inputs;
+    /* 0x10 */ f32 lastOutput;
+} AXFX_REVHI_DELAYLINE;
 
+typedef struct AXFX_REVHI_WORK {
+    /* 0x000 */ AXFX_REVHI_DELAYLINE AP[9];
+    /* 0x0B4 */ AXFX_REVHI_DELAYLINE C[9];
+    /* 0x168 */ f32 allPassCoeff;
+    /* 0x16C */ f32 combCoef[9];
+    /* 0x190 */ f32 lpLastout[3];
+    /* 0x19C */ f32 level;
+    /* 0x1A0 */ f32 damping;
+    /* 0x1A4 */ s32 preDelayTime;
+    /* 0x1A8 */ f32 crosstalk;
+    /* 0x1AC */ f32* preDelayLine[3];
+    /* 0x1B8 */ f32* preDelayPtr[3];
+} AXFX_REVHI_WORK;
+
+typedef struct AXFX_REVERBHI {
+    /* 0x000 */ AXFX_REVHI_WORK rv;
+    /* 0x1C4 */ u8 tempDisableFX;
+    /* 0x1C8 */ f32 coloration;
+    /* 0x1CC */ f32 mix;
+    /* 0x1D0 */ f32 time;
+    /* 0x1D4 */ f32 damping;
+    /* 0x1D8 */ f32 preDelay;
+    /* 0x1DC */ f32 crosstalk;
+} AXFX_REVERBHI;
+
+typedef struct AXFX_BUFFERUPDATE {
+    /* 0x00 */ s32* left;
+    /* 0x04 */ s32* right;
+    /* 0x08 */ s32* surround;
+} AXFX_BUFFERUPDATE;
+
+extern void *(*__AXFXAlloc)(u32 bytes);
+extern void (*__AXFXFree)(void *p);
 extern void *memset(void *, int, u32);
-static s32 lbl_80128160[8] = {
-    1789, 1999, 2333, 433, 149, 47, 73, 67
-};
-extern void *(*__AXFXAlloc)(u32);
 extern f32 powf(f32, f32);
 
-static inline void delay_set(Delay *d, s32 n) {
-    d->rpos = d->wpos - n * 4;
-    while (d->rpos < 0) {
-        d->rpos += d->size;
+static void ReverbHIFree(AXFX_REVHI_WORK* rv);
+
+static s32 lbl_80128160[8] = {
+    0x000006FD,
+    0x000007CF,
+    0x0000091D,
+    0x000001B1,
+    0x00000095,
+    0x0000002F,
+    0x00000049,
+    0x00000043
+};
+
+static void DLsetdelay(AXFX_REVHI_DELAYLINE* dl, s32 lag) {
+    dl->outPoint = dl->inPoint - (lag * 4);
+    while (dl->outPoint < 0) {
+        dl->outPoint += dl->length;
     }
 }
 
-static inline void delay_alloc(Delay *d, s32 n) {
-    s32 * fzgx_live;
-    d->size = n * 4;
-    d->buf = __AXFXAlloc(n * 4);
-    fzgx_live = d->buf;
-    memset(fzgx_live, 0, n * 4);
-    d->val = 0.0f;
-    delay_set(d, n >> 1);
-}
-
-static inline void delay_init(Delay *d, s32 *len) {
-    delay_alloc(d, *len + 2);
-    d->wpos = 0;
-    d->rpos = 0;
-    delay_set(d, *len);
-}
-
-s32 ReverbHICreate(Reverb *r, f32 room, f32 time, f32 mix, f32 damp, f32 pre, f32 width) {
-    u8 i;
-    Reverb *self;
-    u8 j;
-    u8 k;
-    f32 rate;
-
-    if (room < 0.0f || room > 1.0f || time < 0.01f || time > 10.0f || mix < 0.0f || mix > 1.0f ||
-        width < 0.0f || width > 1.0f || damp < 0.0f || damp > 1.0f || pre < 0.0f || pre > 0.1f) {
+static int DLcreate(AXFX_REVHI_DELAYLINE* dl, s32 max_length) {
+    dl->length = (max_length * 4);
+    dl->inputs = __AXFXAlloc(max_length << 2);
+#if VERSION == VERSION_PAL
+    if (dl->inputs == NULL) {
         return 0;
     }
+#endif
 
-    memset(r, 0, sizeof(Reverb));
-    rate = 32000.0f * time;
-
-    for (i = 0; i < 3; i++) {
-        for (j = 0; j < 3; j++) {
-            delay_init(&r->ap[i * 3 + j], &lbl_80128160[j]);
-            r->gain[i * 3 + j] = powf(10.0f, (lbl_80128160[j] * -3) / rate);
-        }
-        for (j = 0; j < 2; j++) {
-            delay_init(&r->comb[i * 3 + j], &lbl_80128160[3 + j]);
-        }
-        delay_init(&r->comb[i * 3 + 2], &lbl_80128160[5 + i]);
-        r->lp[i] = 0.0f;
-    }
-
-    r->room = room;
-    r->mix = mix;
-    r->width = width;
-    r->damp = damp;
-    if (r->damp < 0.05f) {
-        r->damp = 0.05f;
-    }
-    r->damp = 1.0f - (0.05f + (f32)(0.8f * r->damp));
-
-    if (0.0f != pre) {
-        r->preLen = (32000.0f * pre);
-        for (k = 0; k < 3; k++) {
-            r->preBuf[k] = __AXFXAlloc(r->preLen * 4);
-            memset(r->preBuf[k], 0, r->preLen * 4);
-            r->prePos[k] = r->preBuf[k];
-        }
-    } else {
-        r->preLen = 0;
-        r->prePos[0] = 0;
-        r->preBuf[0] = 0;
-        r->prePos[1] = 0;
-        r->preBuf[1] = 0;
-        r->prePos[2] = 0;
-        r->preBuf[2] = 0;
-    }
+    memset(dl->inputs, 0, max_length << 2);
+    dl->lastOutput = 0.0f;
+    DLsetdelay(dl, max_length >> 1);
+    dl->inPoint = 0;
+    dl->outPoint = 0;
     return 1;
 }
 
-struct ReverbHiParam {
-    Reverb rv;
-    u8 active;
-    f32 coloration;
-    f32 mix;
-    f32 time;
-    f32 damping;
-    f32 predelay;
-    f32 crosstalk_param;
-};
+static void DLdelete(AXFX_REVHI_DELAYLINE* dl) {
+    __AXFXFree(dl->inputs);
+}
 
-struct ReverbHiBuf {
-    u32 left;
-    s32 right;
-    u32 surround;
-};
+static int ReverbHICreate(AXFX_REVHI_WORK* rv, f32 coloration, f32 time, f32 mix, f32 damping, f32 preDelay, f32 crosstalk) {
+    u8 i;
+    u8 k;
 
-extern void (*__AXFXFree)(void *);
+    if ((coloration < 0.0f ) || (coloration > 1.0f )
+     || (time       < 0.01f) || (time       > 10.0f)
+     || (mix        < 0.0f ) || (mix        > 1.0f )
+     || (crosstalk  < 0.0f ) || (crosstalk  > 1.0f )
+     || (damping    < 0.0f ) || (damping    > 1.0f )
+     || (preDelay   < 0.0f ) || (preDelay   > 0.1f )) {
+        return 0;
+    }
+
+    memset(rv, 0, sizeof(AXFX_REVHI_WORK));
+
+    for (k = 0; k < 3; k++) {
+        for (i = 0; i < 3; i++) {
+#if VERSION == VERSION_PAL
+            if (DLcreate(&rv->C[i + (k * 3)], lbl_80128160[i] + 2) == 0) {
+                ReverbHIFree(rv);
+                return 0;
+            }
+#else
+            DLcreate(&rv->C[i + (k * 3)], lbl_80128160[i] + 2);
+#endif
+
+            DLsetdelay(&rv->C[i + (k * 3)], lbl_80128160[i]);
+            rv->combCoef[i + (k * 3)] = powf(10.0f, (lbl_80128160[i] * -3) / (32000.0f * time));
+        }
+
+        for (i = 0; i < 2; i++) {
+#if VERSION == VERSION_PAL
+            if (DLcreate(&rv->AP[i + (k * 3)], lbl_80128160[i + 3] + 2) == 0) {
+                ReverbHIFree(rv);
+                return 0;
+            }
+#else
+            DLcreate(&rv->AP[i + (k * 3)], lbl_80128160[i + 3] + 2);
+#endif
+            DLsetdelay(&rv->AP[i + (k * 3)], lbl_80128160[i + 3]);
+        }
+
+#if VERSION == VERSION_PAL
+        if (DLcreate(&rv->AP[2 + (k * 3)], lbl_80128160[k + 5] + 2) == 0) {
+            ReverbHIFree(rv);
+            return 0;
+        }
+#else
+        DLcreate(&rv->AP[2 + (k * 3)], lbl_80128160[k + 5] + 2);
+#endif
+        DLsetdelay(&rv->AP[2 + (k * 3)], lbl_80128160[k + 5]);
+        rv->lpLastout[k] = 0.0f;
+    }
+
+    rv->allPassCoeff = coloration;
+    rv->level = mix;
+    rv->crosstalk = crosstalk;
+    rv->damping = damping;
+    if (rv->damping < 0.05f) {
+        rv->damping = 0.05f;
+    }
+    rv->damping = (1.0f - (0.05f + (f32)(0.8f * rv->damping)));
+
+    if (0.0f != preDelay) {
+        rv->preDelayTime = (32000.0f * preDelay);
+        for(i = 0; i < 3; i++) {
+            rv->preDelayLine[i] = __AXFXAlloc(rv->preDelayTime * 4);
+#if VERSION == VERSION_PAL
+            if (rv->preDelayLine[i] == NULL) {
+                ReverbHIFree(rv);
+                return 0;
+            }
+#endif
+
+            memset(rv->preDelayLine[i], 0, rv->preDelayTime * 4);
+            rv->preDelayPtr[i] = rv->preDelayLine[i];
+        }
+    } else {
+        rv->preDelayTime = 0;
+        for(i = 0; i < 3; i++) {
+            rv->preDelayPtr[i] = 0;
+            rv->preDelayLine[i] = 0;
+        }
+    }
+
+    return 1;
+}
+
 /* The SDK's constants for the asm kernels below (the int-to-float magic, 1.0, 0.3 and 0.6). */
 static const f64 lbl_801A6FA8 = 4503601774854144.0;
 static const f32 lbl_801A6FB0 = 1.0f;
@@ -597,67 +647,96 @@ L_80024164:
     blr
 }
 
-
-void ReverbHIFree(Reverb *rv) {
+#if VERSION == VERSION_PAL
+static void ReverbHIFree(AXFX_REVHI_WORK* rv) {
     u8 i;
 
     for (i = 0; i < 9; i++) {
-        __AXFXFree(rv->comb[i].buf);
+        if (rv->AP[i].inputs != 0) {
+            DLdelete(&rv->AP[i]);
+            rv->AP[i].inputs = NULL;
+        }
     }
 
     for (i = 0; i < 9; i++) {
-        __AXFXFree(rv->ap[i].buf);
+        if (rv->C[i].inputs != 0) {
+            DLdelete(&rv->C[i]);
+            rv->C[i].inputs = NULL;
+        }
     }
 
-    if (rv->preLen != 0) {
+    if (rv->preDelayTime) {
         for (i = 0; i < 3; i++) {
-            __AXFXFree(rv->preBuf[i]);
+            if (rv->preDelayLine[i] != 0) {
+                __AXFXFree(rv->preDelayLine[i]);
+                rv->preDelayLine[i] = NULL;
+            }
         }
     }
 }
+#else
+static void ReverbHIFree(AXFX_REVHI_WORK* rv) {
+    u8 i;
 
-s32 AXFXReverbHiInit(struct ReverbHiParam *arg0) {
-    s32 v1;
-    BOOL v0;
+    for (i = 0; i < 9; i++) {
+        DLdelete(&rv->AP[i]);
+    }
 
-    v0 = OSDisableInterrupts();
-    arg0->active = 0;
-    v1 = ReverbHICreate(&arg0->rv, arg0->coloration, arg0->time, arg0->mix, arg0->damping, arg0->predelay, arg0->crosstalk_param);
-    OSRestoreInterrupts(v0);
-    return v1;
+    for (i = 0; i < 9; i++) {
+        DLdelete(&rv->C[i]);
+    }
+
+    if (rv->preDelayTime) {
+        for (i = 0; i < 3; i++) {
+            __AXFXFree(rv->preDelayLine[i]);
+        }
+    }
+}
+#endif
+
+int AXFXReverbHiInit(AXFX_REVERBHI* rev) {
+    int ret;
+    BOOL old;
+
+    old = OSDisableInterrupts();
+    rev->tempDisableFX = 0;
+    ret = ReverbHICreate(&rev->rv, rev->coloration, rev->time, rev->mix, rev->damping, rev->preDelay, rev->crosstalk);
+    OSRestoreInterrupts(old);
+    return ret;
 }
 
-BOOL AXFXReverbHiShutdown(struct ReverbHiParam *arg0) {
-    BOOL t0;
-    t0 = OSDisableInterrupts();
-    ReverbHIFree(&arg0->rv);
-    OSRestoreInterrupts(t0);
+int AXFXReverbHiShutdown(AXFX_REVERBHI* rev) {
+    BOOL old;
+
+    old = OSDisableInterrupts();
+    ReverbHIFree(&rev->rv);
+    OSRestoreInterrupts(old);
     return 1;
 }
 
-static inline void ReverbHICallback(u32 left, u32 right, u32 sur, struct ReverbHiParam *rev) {
-    u8 i;
+static void ReverbHICallback(s32* left, s32* right, s32* surround, AXFX_REVHI_WORK* rv) {
+    u8 k;
 
-    for (i = 0; i < 3; i++) {
-        switch (i) {
+    for (k = 0; k < 3; k++) {
+        switch(k) {
         case 0:
-            if (rev->rv.width != 0.0f) {
-                DoCrossTalk(left, right, rev->rv.width * 0.5f, 1.0f - rev->rv.width * 0.5f);
+            if (0.0f != rv->crosstalk) {
+                DoCrossTalk((u32)left, (u32)right, 0.5f * rv->crosstalk, 1.0f - (0.5f * rv->crosstalk));
             }
-            HandleReverb_reverb_hi(left, (u32)rev, 0);
+            HandleReverb_reverb_hi((u32)left, (u32)rv, 0);
             break;
         case 1:
-            HandleReverb_reverb_hi(right, (u32)rev, 1);
+            HandleReverb_reverb_hi((u32)right, (u32)rv, 1);
             break;
         case 2:
-            HandleReverb_reverb_hi(sur, (u32)rev, 2);
+            HandleReverb_reverb_hi((u32)surround, (u32)rv, 2);
             break;
         }
     }
 }
 
-void AXFXReverbHiCallback(struct ReverbHiBuf *arg0, struct ReverbHiParam *arg1) {
-    if (!arg1->active) {
-        ReverbHICallback(arg0->left, arg0->right, arg0->surround, arg1);
+void AXFXReverbHiCallback(AXFX_BUFFERUPDATE* bufferUpdate, AXFX_REVERBHI* reverb) {
+    if (reverb->tempDisableFX == 0) {
+        ReverbHICallback(bufferUpdate->left, bufferUpdate->right, bufferUpdate->surround, &reverb->rv);
     }
 }
