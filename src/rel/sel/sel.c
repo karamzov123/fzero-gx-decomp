@@ -4723,7 +4723,7 @@ void fn_10_5230(void) {
         fn_1_FE004();
     }
     heap = fn_1_4404();
-    size = fn_800090A4(lbl_801A6410) - 0x10000;
+    size = OSCheckHeap(lbl_801A6410) - 0x10000;
     lbl_10_data_578 = (void *)fn_1_45D0(lbl_801A6410, size, lbl_10_data_57C, VERSION_SELECT(0xC60, 0xC60, 0xC59));
     fn_1_46BA0(lbl_10_data_578, size);
     if (gs->unk_94 & 0x02000000) {
@@ -7540,7 +7540,7 @@ s16 fn_10_B2C8(fn_10_B2C8_Obj_1_bss_8B3A0 *arg0) {
             fn_1_A2D84(0xA9010100);
             if (lbl_10_data_578 == (void *)-1) {
                 heap = fn_1_4404();
-                size = fn_800090A4(lbl_801A6410) - 0x10000;
+                size = OSCheckHeap(lbl_801A6410) - 0x10000;
                 lbl_10_data_578 = (void *)fn_1_45D0(lbl_801A6410, size, lbl_10_data_57C, SEL_LATE_LINE(0x16AD));
                 if (size > 0x1E000) {
                     fn_1_46BA0(lbl_10_data_578, size);

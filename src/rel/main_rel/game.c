@@ -10738,8 +10738,8 @@ void fn_1_37E98(void) {
             saved = OSSetCurrentHeap(lbl_1_bss_262F8);
             fn_1_85878();
             fn_1_982C4();
-            fn_80008E84(saved);
-            fn_80009064(lbl_1_bss_262F8);
+            OSSetCurrentHeap(saved);
+            OSDestroyHeap(lbl_1_bss_262F8);
             fn_1_46B4(lbl_801A6410, lbl_1_bss_26C18, "game.c", VERSION_SELECT(5986, 5999, 5939));
             fn_1_58854();
             if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12 && !(lbl_1_bss_3C30.unk_0 & 0x400000)) {
@@ -10793,7 +10793,7 @@ void fn_1_37E98(void) {
             lbl_1_bss_3C1C = 0;
         }
         fn_1_410A0();
-        fn_80009064(lbl_1_bss_25CCC);
+        OSDestroyHeap(lbl_1_bss_25CCC);
         fn_1_46B4(lbl_801A6410, lbl_1_bss_26C40, "game.c", VERSION_SELECT(7392, 7405, 7341));
         fn_1_D17E8();
         if (lbl_1_bss_3C10 == 0) {

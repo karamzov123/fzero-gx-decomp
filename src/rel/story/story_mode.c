@@ -240,8 +240,8 @@ extern char *strstr(const char *, const char *);
 
 extern int sprintf(char *, const char *, ...);
 extern void VIWaitForRetrace(void);
-extern u32 fn_80008E84(u32);
-extern s32 fn_800090A4(u32);
+extern u32 OSSetCurrentHeap(u32);
+extern s32 OSCheckHeap(u32);
 extern void fn_80006E10(const char *);
 extern void strcpy(char *, const char *);
 extern void fn_8006CE1C(f32);
@@ -4750,7 +4750,7 @@ void fn_7_520(void) {
         u32 heap = fn_1_4404();
 
         if (lbl_1_bss_9C.cleared != 1) {
-            s32 size = fn_800090A4(lbl_801A6410) - 0x10000;
+            s32 size = OSCheckHeap(lbl_801A6410) - 0x10000;
 
 #if VERSION == VERSION_PAL
             if (size > 0x1E000) {
