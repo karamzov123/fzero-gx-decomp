@@ -1,10 +1,12 @@
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
 #include "font.h"
 #include "dolphin/hw_regs.h"
 #include "psvec.h"
 #include "game/pad.h"
+#include "scene_id.h"
 
 /* Accepted shortcut (for now): the prototypes of functions of other translation units in this file follow the
  * retail call sites of game.c. Some differ from the definition that main has in the other file:
@@ -4951,6 +4953,7 @@ extern void fn_1_495B0(u32 value);
 extern void fn_1_495C8(u8 value);
 extern void fn_1_495FC(void);
 extern void fn_1_49614(void);
+extern void fn_1_4966C(f32, f32);
 extern void fn_1_496FC(f32, f32);
 extern void fn_1_49F0(GXColor *color);
 extern void fn_1_4A00(s32 enabled, u8 mode, u32 value);
@@ -6472,6 +6475,18 @@ void fn_1_2D524(Obj5138 *arg0) {
         fn_1_F2008(lbl_1_bss_3C30.unk_6);
     } else if (v0 == 2) {
         char *tbl[10][5] = {
+#if VERSION == VERSION_PAL
+            {"/bc7fffff/Prologue/bcffffff/   Black Shadow's Disgrace", "/bc7fffff/Prolog/bcffffff/   Black Shadows Schande", "/bc7fffff/Prologue/bcffffff/   La disgr\xE2" "ce de Black Shadow", "/bc7fffff/Pr\xF3logo/bcffffff/   La ca\xED" "da en desgracia de Black Shadow", "/bc7fffff/Prologo/bcffffff/   La vergogna di Black Shadow"},
+            {"/bc7fffff/Chapter 1/bcffffff/   Captain Falcon Trains", "/bc7fffff/Kapitel 1/bcffffff/   Captain Falcons Training", "/bc7fffff/Chapitre 1/bcffffff/   L'entra\xEEnement de Captain Falcon", "/bc7fffff/Cap\xEDtulo 1/bcffffff/   El entrenamiento de Captain Falcon", "/bc7fffff/Capitolo 1/bcffffff/   Captain Falcon si allena"},
+            {"/bc7fffff/Chapter 2/bcffffff/   Goroh: The Vengeful Samurai", "/bc7fffff/Kapitel 2/bcffffff/   Goroh: Der rachs\xFC" "chtige Samurai", "/bc7fffff/Chapitre 2/bcffffff/   Goroh: le samoura\xEF vindicatif", "/bc7fffff/Cap\xEDtulo 2/bcffffff/   Goroh: el samurai rencoroso", "/bc7fffff/Capitolo 2/bcffffff/   Goroh: il Samurai Vendicativo"},
+            {"/bc7fffff/Chapter 3/bcffffff/   High Stakes in Mute City", "/bc7fffff/Kapitel 3/bcffffff/   Hohe Ziele in Mute City", "/bc7fffff/Chapitre 3/bcffffff/   Rien ne va plus \xE0 Mute City", "/bc7fffff/Cap\xEDtulo 3/bcffffff/   Doble o nada en Mute City", "/bc7fffff/Capitolo 3/bcffffff/   Posta alta a Mute City"},
+            {"/bc7fffff/Chapter 4/bcffffff/   Challenge of the Bloody Chain", "/bc7fffff/Kapitel 4/bcffffff/   Herausforderung der Bloody Chain", "/bc7fffff/Chapitre 4/bcffffff/   Le d\xE9" "fi de Bloody Chain", "/bc7fffff/Cap\xEDtulo 4/bcffffff/   El desaf\xEDo de Bloody Chain", "/bc7fffff/Capitolo 4/bcffffff/   La sfida dei Bloody Chain"},
+            {"/bc7fffff/Chapter 5/bcffffff/   Save Jody!", "/bc7fffff/Kapitel 5/bcffffff/   Rette Jody!", "/bc7fffff/Chapitre 5/bcffffff/   Sauvez Jody!", "/bc7fffff/Cap\xEDtulo 5/bcffffff/   Falcon salva a Jody", "/bc7fffff/Capitolo 5/bcffffff/   Salva Jody!"},
+            {"/bc7fffff/Chapter 6/bcffffff/   Black Shadow's Trap", "/bc7fffff/Kapitel 6/bcffffff/   Black Shadows Falle", "/bc7fffff/Chapitre 6/bcffffff/   Le pi\xE8ge de Black Shadow", "/bc7fffff/Cap\xEDtulo 6/bcffffff/   La trampa de Black Shadow", "/bc7fffff/Capitolo 6/bcffffff/   La trappola di Black Shadow"},
+            {"/bc7fffff/Chapter 7/bcffffff/   The F-ZERO Grand Prix", "/bc7fffff/Kapitel 7/bcffffff/   Der F-ZERO Grand Prix", "/bc7fffff/Chapitre 7/bcffffff/   Le Grand Prix F-ZERO", "/bc7fffff/Cap\xEDtulo 7/bcffffff/   El Grand Prix de F-ZERO", "/bc7fffff/Capitolo 7/bcffffff/   Il Gran Premio F-ZERO"},
+            {"/bc7fffff/Chapter 8/bcffffff/   Secrets of the Champion Belt", "/bc7fffff/Kapitel 8/bcffffff/   Die Geheimnisse des Siegerg\xFCrtels", "/bc7fffff/Chapitre 8/bcffffff/   Le secret des ceintures", "/bc7fffff/Cap\xEDtulo 8/bcffffff/   El secreto de los cinturones", "/bc7fffff/Capitolo 8/bcffffff/   I segreti della cintura del campione"},
+            {"/bc7fffff/Chapter 9/bcffffff/   Finale: Enter the Creators", "/bc7fffff/Kapitel 9/bcffffff/   Finale: Die Sch\xF6pfer warten auf dich", "/bc7fffff/Chapitre 9/bcffffff/   Finale: l'arriv\xE9" "e des cr\xE9" "ateurs", "/bc7fffff/Cap\xEDtulo 9/bcffffff/   Desenlace: los Creadores", "/bc7fffff/Capitolo 9/bcffffff/   Finale: arrivano i creatori"},
+#else
             {"/bc7fffff/Prologue/bcffffff/     Black Shadow's Disgrace", "/bc7fffff/Prologue/bcffffff/     Black Shadow's Disgrace", "/bc7fffff/Prologue/bcffffff/     Black Shadow's Disgrace", "/bc7fffff/Prologue/bcffffff/     Black Shadow's Disgrace", "/bc7fffff/Prologue/bcffffff/     Black Shadow's Disgrace"},
             {"/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains", "/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains", "/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains", "/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains", "/bc7fffff/Chapter 1/bcffffff/     Captain Falcon Trains"},
             {"/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai", "/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai", "/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai", "/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai", "/bc7fffff/Chapter 2/bcffffff/     Goroh: The Vengeful Samurai"},
@@ -6482,6 +6497,7 @@ void fn_1_2D524(Obj5138 *arg0) {
             {"/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix", "/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix", "/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix", "/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix", "/bc7fffff/Chapter 7/bcffffff/     The F-ZERO Grand Prix"},
             {"/bc7fffff/Chapter 8/bcffffff/     Secrets of the Champion Belt", "/bc7fffff/Chapter 8/bcffffff/     Secrets of the Champion Belt", "/bc7fffff/Chapter 8/bcffffff/     Secrets of the Champion Belt", "/bc7fffff/Chapter 8/bcffffff/     Secrets of the Champion Belt", "/bc7fffff/Chapter 8/bcffffff/     Secrets of the Champion Belt"},
             {"/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators", "/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators", "/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators", "/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators", "/bc7fffff/Chapter 9/bcffffff/     Finale: Enter the Creators"},
+#endif
         };
 
         sprintf(arg0->unk_20, fn_1_15BA78(lbl_1_data_5DC4), tbl[arg0->unk_E5 & 0xF][lbl_801A66B4]);
@@ -7240,7 +7256,7 @@ s32 fn_1_2EBB8(u32 flags, u8 kind) {
     if (width < 200.0f) {
         width = 200.0f;
     }
-    lbl_1_bss_25C30 = 40.0f + width;
+    lbl_1_bss_25C30 = VERSION_SELECT(40.0f, 80.0f, 40.0f) + width;
     lbl_1_bss_25C34 = 30.0f + (count * 24);
     lbl_1_data_5B70 -= (count * 10);
     return lbl_1_bss_25C34;
@@ -7397,7 +7413,6 @@ void fn_1_2F294(void) {
     f32 alpha;
     f32 width;
     f32 height;
-    f32 shift;
     s32 w;
 
     if (lbl_1_bss_25C40 != NULL) {
@@ -7518,6 +7533,11 @@ void fn_1_2F294(void) {
         fn_1_50A90(&packet, 18, w, (s32)width, (s32)(fade * (80.0f + (n * 24))));
 
         if (lbl_1_bss_25BFC > 0.0f) {
+#if VERSION == VERSION_PAL
+            u8 *confirm;
+            char *question;
+#endif
+
             fn_1_494DC(0x2A);
             fn_1_4955C(0.75f, 0.75f * lbl_1_bss_25BFC);
             fn_1_495C8(1);
@@ -7531,11 +7551,29 @@ void fn_1_2F294(void) {
                 fn_1_49514(&white);
             }
             fn_1_495A0(fade);
-            shift = 1.0f - fade;
-            fn_1_496FC(lbl_1_data_5B74, (30.0f + lbl_1_data_5B78) + 50.0f * shift);
+#if VERSION == VERSION_PAL
+            /* the European text table can leave this line blank, and long questions start 10 units higher */
+            confirm = (u8 *)fn_1_15BA78("Is this OK?");
+            if (*confirm != ' ') {
+                fn_1_496FC(lbl_1_data_5B74, (60.0f + lbl_1_data_5B78) + 20.0f * (1.0f - fade));
+                fn_1_4A0D8((char *)confirm);
+            } else {
+                fn_1_4966C(0.0f, 10.0f);
+            }
+            question = fn_1_15BA78(lbl_1_bss_25C3C);
+            if (strlen(question) < 50) {
+                fn_1_496FC(lbl_1_data_5B74, (30.0f + lbl_1_data_5B78) + 50.0f * (1.0f - fade));
+            } else {
+                fn_1_496FC(lbl_1_data_5B74, (20.0f + lbl_1_data_5B78) + 50.0f * (1.0f - fade));
+            }
+            fn_1_4A0D8(question);
+            fn_1_4966C(0.0f, 0.0f);
+#else
+            fn_1_496FC(lbl_1_data_5B74, (30.0f + lbl_1_data_5B78) + 50.0f * (1.0f - fade));
             fn_1_4A0D8(fn_1_15BA78(lbl_1_bss_25C3C));
-            fn_1_496FC(lbl_1_data_5B74, (60.0f + lbl_1_data_5B78) + 20.0f * shift);
+            fn_1_496FC(lbl_1_data_5B74, (60.0f + lbl_1_data_5B78) + 20.0f * (1.0f - fade));
             fn_1_4A0D8(fn_1_15BA78("Is this OK?"));
+#endif
             for (i = 0; i < 2; i++) {
                 char *answers[2] = {"YES", "NO"};
                 GXColor color = lbl_1_bss_25C28[i];
@@ -7632,7 +7670,7 @@ void fn_1_2FAA0(void) {
     lbl_1_bss_25BEC = -2;
     lbl_1_bss_25C44 = 1;
     if (lbl_1_bss_25BE6 == 0) {
-        OSPanic("game.c", 2983, "GAME: menu mask is zero.\n");
+        OSPanic("game.c", VERSION_SELECT(2983, 2996, 2949), "GAME: menu mask is zero.\n");
     }
     if (lbl_1_bss_25BA0 == 0) {
         if (lbl_1_bss_25BF4 != 0) {
@@ -9732,7 +9770,7 @@ void fn_1_3522C(void) {
         game_heap_report(lbl_801A6410);
     }
     created = fn_1_7BA08(32, 32, 64);
-    lbl_1_bss_3C24 = fn_1_45D0(lbl_801A6410, created, "game.c", 0x17af);
+    lbl_1_bss_3C24 = fn_1_45D0(lbl_801A6410, created, "game.c", VERSION_SELECT(6063, 6076, 6016));
     fn_1_7BA48();
     fn_1_435C(lbl_1_bss_25CA4);
     fn_1_3F8C("LightMain", fn_1_7BAF8, (void *)lbl_1_bss_3C24, 3);
@@ -9989,9 +10027,9 @@ void fn_1_36330(void) {
     heap = lbl_1_bss_26C30;
     game_save_heap_free(heap);
     fn_1_A8F78();
-    lbl_1_bss_25B88 = fn_1_45D0(lbl_801A6410, 0x215C, "game.c", 0x1991);
-    lbl_1_bss_25CA4 = fn_1_45D0(lbl_801A6410, 0x161C, "game.c", 0x1992);
-    lbl_1_bss_5100 = fn_1_45D0(lbl_801A6410, 0x80C, "game.c", 0x1993);
+    lbl_1_bss_25B88 = fn_1_45D0(lbl_801A6410, 0x215C, "game.c", VERSION_SELECT(6545, 6558, 6498));
+    lbl_1_bss_25CA4 = fn_1_45D0(lbl_801A6410, 0x161C, "game.c", VERSION_SELECT(6546, 6559, 6499));
+    lbl_1_bss_5100 = fn_1_45D0(lbl_801A6410, 0x80C, "game.c", VERSION_SELECT(6547, 6560, 6500));
     fn_1_3CF0(lbl_1_bss_5100, 20);
     fn_1_3CF0(lbl_1_bss_25B88, 200);
     fn_1_4310(0x2C0);
@@ -10001,7 +10039,7 @@ void fn_1_36330(void) {
     game_heap_report(lbl_801A6410);
     if (lbl_1_data_5B7C == 1) {
         lbl_1_bss_26C34 = (GXGetTexBufferSize(320, 224, 1, 0, 0) + 0x1F) & ~0x1F;
-        lbl_1_bss_3C1C = (void *)fn_1_45D0(lbl_801A6410, lbl_1_bss_26C34, "game.c", 0x19A4);
+        lbl_1_bss_3C1C = (void *)fn_1_45D0(lbl_801A6410, lbl_1_bss_26C34, "game.c", VERSION_SELECT(6564, 6577, 6517));
         DCInvalidateRange(lbl_1_bss_3C1C, lbl_1_bss_26C34);
     }
     heap = fn_1_44A4();
@@ -10018,7 +10056,7 @@ void fn_1_36330(void) {
     } else {
         lbl_1_bss_26C3C = 0x630000;
     }
-    lbl_1_bss_26C40 = fn_1_4630(lbl_801A6410, lbl_1_bss_26C3C, "game.c", 0x19C4);
+    lbl_1_bss_26C40 = fn_1_4630(lbl_801A6410, lbl_1_bss_26C3C, "game.c", VERSION_SELECT(6596, 6609, 6549));
     heap = lbl_1_bss_25CCC =
         fn_80008F88(lbl_1_bss_26C40, lbl_1_bss_26C40 + lbl_1_bss_26C3C);
     game_heap_report(lbl_801A6410);
@@ -10036,7 +10074,7 @@ void fn_1_36330(void) {
     } else {
         lbl_1_bss_26C44 = 0x601100;
     }
-    lbl_1_bss_26C18 = fn_1_45D0(lbl_801A6410, lbl_1_bss_26C44, "game.c", 0x19E2);
+    lbl_1_bss_26C18 = fn_1_45D0(lbl_801A6410, lbl_1_bss_26C44, "game.c", VERSION_SELECT(6626, 6639, 6579));
     heap = lbl_1_bss_262F8 =
         fn_80008F88(lbl_1_bss_26C18, lbl_1_bss_26C18 + lbl_1_bss_26C44);
     game_heap_report(lbl_801A6410);
@@ -10529,7 +10567,7 @@ void fn_1_37E98(void) {
             camera_set_state_flag(0);
             fn_1_F7308();
             fn_1_6400();
-            fn_1_46B4(lbl_801A6410, lbl_1_bss_3C24, "game.c", 6148);
+            fn_1_46B4(lbl_801A6410, lbl_1_bss_3C24, "game.c", VERSION_SELECT(6148, 6161, 6101));
             lbl_1_bss_3C24 = 0;
             if (lbl_1_bss_25E88 != 0) {
                 fn_1_435C(lbl_1_bss_25B88);
@@ -10550,7 +10588,7 @@ void fn_1_37E98(void) {
             fn_1_982C4();
             fn_80008E84(saved);
             fn_80009064(lbl_1_bss_262F8);
-            fn_1_46B4(lbl_801A6410, lbl_1_bss_26C18, "game.c", 5986);
+            fn_1_46B4(lbl_801A6410, lbl_1_bss_26C18, "game.c", VERSION_SELECT(5986, 5999, 5939));
             fn_1_58854();
             if (lbl_1_bss_960 != 10 && lbl_1_bss_960 != 12 && !(lbl_1_bss_3C30.unk_0 & 0x400000)) {
                 fn_80008BEC(lbl_1_bss_5480, 0, 0x20700);
@@ -10580,9 +10618,9 @@ void fn_1_37E98(void) {
         fn_1_41A8();
         fn_1_435C(lbl_1_bss_5100);
         fn_1_41A8();
-        fn_1_46B4(lbl_801A6410, lbl_1_bss_5100, "game.c", 7345);
-        fn_1_46B4(lbl_801A6410, lbl_1_bss_25B88, "game.c", 7346);
-        fn_1_46B4(lbl_801A6410, lbl_1_bss_25CA4, "game.c", 7347);
+        fn_1_46B4(lbl_801A6410, lbl_1_bss_5100, "game.c", VERSION_SELECT(7345, 7358, 7294));
+        fn_1_46B4(lbl_801A6410, lbl_1_bss_25B88, "game.c", VERSION_SELECT(7346, 7359, 7295));
+        fn_1_46B4(lbl_801A6410, lbl_1_bss_25CA4, "game.c", VERSION_SELECT(7347, 7360, 7296));
         if (lbl_1_bss_3C30.unk_0 & 0x800000) {
             fn_1_F2DDC();
             lbl_1_bss_3C30.unk_0 &= ~0x800000;
@@ -10599,12 +10637,12 @@ void fn_1_37E98(void) {
         fn_1_4DE04();
         fn_1_A7024(lbl_1_bss_26C48, lbl_1_bss_26C4C, lbl_1_bss_26C50, lbl_1_bss_26C54);
         if (lbl_1_bss_3C1C != 0) {
-            fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_3C1C, "game.c", 7380);
+            fn_1_46B4(lbl_801A6410, (u32)lbl_1_bss_3C1C, "game.c", VERSION_SELECT(7380, 7393, 7329));
             lbl_1_bss_3C1C = 0;
         }
         fn_1_410A0();
         fn_80009064(lbl_1_bss_25CCC);
-        fn_1_46B4(lbl_801A6410, lbl_1_bss_26C40, "game.c", 7392);
+        fn_1_46B4(lbl_801A6410, lbl_1_bss_26C40, "game.c", VERSION_SELECT(7392, 7405, 7341));
         fn_1_D17E8();
         if (lbl_1_bss_3C10 == 0) {
             fn_1_2DE00(0);
@@ -10618,7 +10656,7 @@ void fn_1_37E98(void) {
         lbl_1_bss_3C12 = 0;
         fn_1_15555C();
         if (lbl_1_bss_3C30.unk_0 & 0x400000) {
-            lbl_1_bss_96A = 184;
+            lbl_1_bss_96A = SCENE_ID(184);
         }
     }
 }
@@ -12754,7 +12792,7 @@ void fn_1_3F2A0(void)
 
 s32 fn_1_3F440(u8 index) {
     if (index > 0x1d) {
-        OSPanic("game.c", 0x2654, "Error: Rank is wrong.\n");
+        OSPanic("game.c", VERSION_SELECT(9812, 9825, 9747), "Error: Rank is wrong.\n");
     }
 
     if (lbl_1_bss_3C30.unk_8 > lbl_1_bss_3C30.unk_E[index]) {
