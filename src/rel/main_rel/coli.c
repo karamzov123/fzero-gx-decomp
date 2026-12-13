@@ -3919,7 +3919,7 @@ f32 fn_1_1FDB0(struct fn_1_1FDB0_Arg0 *arg0, struct fn_1_1FDB0_Arg1 *arg1, struc
 f32 fn_1_1FFA0(Vec3 *p1, Vec3 *p2, Vec3 *p3, Vec3 *p4, Vec3 *outA, Vec3 *outB);
 f32 fn_1_20258(Fn_1_20258 *self, f32 *out_ratio);
 void fn_1_203E4(fn_1_203E4_Obj *obj, s32 noOut, Vec3 *out, f32 pos, f32 scale, f32 dir);
-void fn_1_207DC(struct fn_1_207DC_obj *obj, void *out, f32 x);
+void fn_1_207DC(struct fn_1_207DC_obj *obj, f32 x, void *out);
 int fn_1_20994(void *arg, f32 *out);
 s32 fn_1_20A5C(Vec3 *pos, f32 *out_t);
 s32 fn_1_210A8(Vec3 *pos, f32 *out_t, s32 index, s32 mode, Vec3 *out_pos);
@@ -8902,7 +8902,7 @@ static inline void set_f32(f32 *dst, f32 v) {
     }
 }
 
-void fn_1_207DC(struct fn_1_207DC_obj *obj, void *out, f32 x) {
+void fn_1_207DC(struct fn_1_207DC_obj *obj, f32 x, void *out) {
     u32 flags = obj->unk_7C;
     u32 flags2;
     f32 t;

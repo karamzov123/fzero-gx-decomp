@@ -200,7 +200,7 @@ extern void fn_1_46B4(u32 heap, u32 ptr, const char *file, s32 line);
 extern void fn_1_17920(u32 a, s32 b, f32 c);
 extern void *fn_1_14DC4(void);
 extern void *fn_1_14F04(void);
-extern void fn_1_207DC(struct Sig_fn_1_207DC_A *lane, f32 *dst, f32 t);
+extern void fn_1_207DC(struct Sig_fn_1_207DC_A *lane, f32 t, f32 *dst);
 extern u32 fn_1_214C4(f32 *out, f32 pos, u32 prev);
 extern s32 fn_1_3F164(void);
 extern u8 fn_1_3F1F8(void);
@@ -571,28 +571,11 @@ static inline void SetCourse(CpuLevel *p, u32 course) {
     SetFlags(&lbl_1_bss_7AC64, v);
 }
 
-static inline f32 LineMidpoint(f32 start, f32 end) {
-    f32 mid;
-    if (start > end) {
-        end = 1.0 + end;
-        mid = 0.5 * (start + end);
-        if (mid > 0.5) {
-            mid -= 1.0;
-        }
-    } else {
-        mid = 0.5 * (start + end);
-    }
-    return mid;
-}
-
-static inline void MakePoint(EnemyTrack *track, s32 lane, u32 index, s8 offset) {
-    fn_1_207DC(&track->lanes[lane], lbl_1_bss_7AC58[index], offset / 256.0);
-}
-
-#pragma opt_dead_assignments off
 static inline void GenerateLines(s32 index) {
     CpuZone *e;
     s32 k;
+    f32 start;
+    f32 end;
     f32 mid;
     f32 *dest;
     u32 sublane;
@@ -603,10 +586,16 @@ static inline void GenerateLines(s32 index) {
         if (e->type == 1) {
             continue;
         }
-        {
-            f32 start = e->left;
-            f32 end = e->right;
-            mid = LineMidpoint(start, end);
+        start = e->left;
+        end = e->right;
+        if (start > end) {
+            end = 1.0 + end;
+            mid = 0.5 * (start + end);
+            if (mid > 0.5) {
+                mid -= 1.0;
+            }
+        } else {
+            mid = 0.5 * (start + end);
         }
         dest = ((CpuSlot *)((u8 *)lbl_1_bss_7AC48 + k))->pos;
         sublane = e->group;
@@ -615,7 +604,7 @@ static inline void GenerateLines(s32 index) {
         if (sublane == 0 && t->laneCount > 1) {
             sublane = 1;
         }
-        fn_1_207DC(&t->lanes[sublane], dest, mid);
+        fn_1_207DC(&t->lanes[sublane], mid, dest);
         ((CpuSlot *)((u8 *)lbl_1_bss_7AC48 + k))->zone = index;
         ((CpuSlot *)((u8 *)lbl_1_bss_7AC48 + k))->mask = 0;
         k += sizeof(CpuSlot);
@@ -676,11 +665,7 @@ void fn_1_C3A0C(Machine *arg0, f32 arg1) {
             } else {
                 lane = j % (track->laneCount - 1) + 1;
             }
-            {
-                u32 point = j * 512 + i;
-                s8 offset = (lbl_1_bss_7AC54 + j * 512)[i];
-                MakePoint(track, lane, point, offset);
-            }
+            fn_1_207DC(&track->lanes[lane], lbl_1_bss_7AC54[j * 512 + i] / 256.0, lbl_1_bss_7AC58[j * 512 + i]);
         }
     }
 
@@ -722,7 +707,6 @@ void fn_1_C3A0C(Machine *arg0, f32 arg1) {
     }
     fn_1_C40A0(arg0);
 }
-#pragma opt_dead_assignments reset
 
 void fn_1_C40A0(Machine *racer) {
     CpuBlock *sub;
