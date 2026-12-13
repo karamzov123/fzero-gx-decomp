@@ -41603,7 +41603,7 @@
   {
    "symbol": "fn_80088538",
    "module": "main",
-   "unit": "dol/fn_80088538.c",
+   "unit": "dol/runtime/w_acos.c",
    "addr": 2148042040,
    "size": 32,
    "status": "matched",

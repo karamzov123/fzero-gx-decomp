@@ -516,7 +516,7 @@ dol/runtime/s_tan.c:
 	.text       start:0x800884C0 end:0x80088538 align:4
 	.sdata2     start:0x801A78F8 end:0x801A7900 align:8
 
-dol/fn_80088538.c:
+dol/runtime/w_acos.c:
 	.text       start:0x80088538 end:0x80088558 align:4
 
 dol/fn_80088558.c:

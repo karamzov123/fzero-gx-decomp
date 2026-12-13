@@ -5314,7 +5314,7 @@
       "lib": "runtime"
     },
     {
-      "file": "w_asin.c",
+      "file": "w_acos.c",
       "text": [
         "80088538",
         "80088558"

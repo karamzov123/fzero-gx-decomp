@@ -4249,7 +4249,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80088538.c",
+    "source": "dol/runtime/w_acos.c",
     "symbols": [
       "fn_80088538"
     ],
