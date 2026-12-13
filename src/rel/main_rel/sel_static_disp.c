@@ -845,15 +845,6 @@ void fn_1_133DE0(void* arg0) {
 /* fzgx:end fn_1_133DE0 */
 
 /* fzgx:begin fn_1_133E04 */
-
-
-#pragma section code_type ".fzgxpool"
-/* primes the TU conversion constants in retail order (signed before unsigned) */
-f32 fzgx_pool_conversions(s32 a, u32 b) {
-    return (f32)a + b;
-}
-#pragma section code_type ".text"
-
 #pragma pool_data off
 void fn_1_133E04(s32 arg0, s32 arg1) {
     u32 *p_lbl_1_bss_38460;

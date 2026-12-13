@@ -13176,13 +13176,13 @@
       "@30": "lbl_1_rodata_8600",
       "@85": "lbl_1_rodata_86F8",
       "@86": "lbl_1_rodata_86FC",
-      "@136": "lbl_1_rodata_8608",
-      "@195": "lbl_1_rodata_87E4",
-      "@196": "lbl_1_rodata_87E8",
-      "@197": "lbl_1_rodata_87F4",
-      "@198": "lbl_1_rodata_87F8",
-      "@199": "lbl_1_rodata_87FC",
-      "@200": "lbl_1_rodata_880C"
+      "@188": "lbl_1_rodata_87E4",
+      "@189": "lbl_1_rodata_87E8",
+      "@190": "lbl_1_rodata_87F4",
+      "@191": "lbl_1_rodata_87F8",
+      "@192": "lbl_1_rodata_87FC",
+      "@193": "lbl_1_rodata_880C",
+      "@195": "lbl_1_rodata_8608"
     }
   },
   {
