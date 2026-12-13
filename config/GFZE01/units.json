@@ -4376,7 +4376,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fwide.c",
+    "source": "dol/runtime/wchar_io.c",
     "symbols": [
       "fwide"
     ],

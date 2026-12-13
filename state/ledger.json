@@ -41297,7 +41297,7 @@
   {
    "symbol": "fwide",
    "module": "main",
-   "unit": "dol/fwide.c",
+   "unit": "dol/runtime/wchar_io.c",
    "addr": 2148030692,
    "size": 136,
    "status": "matched",
