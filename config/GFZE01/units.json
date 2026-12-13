@@ -7739,7 +7739,7 @@
       "fn_1_548EC"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.5",
     "extra_cflags": []
   },

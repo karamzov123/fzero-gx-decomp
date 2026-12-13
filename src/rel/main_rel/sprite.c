@@ -515,11 +515,10 @@ s16 lbl_1_bss_646DE;
 s32 lbl_1_bss_646E0;
 s32 lbl_1_bss_646E4;
 GXTexObj lbl_1_bss_646E8;
-#if VERSION == VERSION_JPN
-/* Unknown retail object: 8 bytes of .bss padding after the last object. GFZE01 gets them from the 16-byte
- * alignment of the next unit (ord_tbl.c); GFZJ01's next object is a retail split aligned to 8. */
+/* Unknown retail object: 8 bytes of .bss that nothing reads. The next object (ord_tbl.c's table) starts 8 bytes
+ * past the end of lbl_1_bss_646E8 in all three regions; in GFZP01 that address is not 16-byte aligned, so these
+ * bytes are not padding. */
 u8 lbl_1_bss_64708[8];
-#endif
 extern FontDrawPacket *lbl_1_data_1C504;
 
 /* TU B .rodata: the default sprite packet */

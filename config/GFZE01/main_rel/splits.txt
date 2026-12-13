@@ -74,7 +74,7 @@ rel/main_rel/sprite.c:
 rel/main_rel/ord_tbl.c:
 	.text       start:0x000542C4 end:0x000549F4 align:4
 	.rodata     start:0x00002870 end:0x00002880 align:8
-	.bss        start:0x00064710 end:0x0006C710 align:16
+	.bss        start:0x00064710 end:0x0006C710 align:8
 
 rel/main_rel/frustum.c:
 	.text       start:0x000549F4 end:0x00055118 align:4

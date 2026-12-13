@@ -859,34 +859,17 @@
       "fn_1_5428C",
       "fn_1_54298",
       "fn_1_542A8",
-      "fn_1_542B8",
-      "fn_1_542C4",
-      "fn_1_54320",
-      "fn_1_54384",
-      "fn_1_54448",
-      "fn_1_5448C",
-      "fn_1_545B8",
-      "fn_1_54668",
-      "fn_1_547F8",
-      "fn_1_54848",
-      "fn_1_54868",
-      "fn_1_5489C",
-      "fn_1_548AC",
-      "fn_1_548EC"
+      "fn_1_542B8"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
     "tu": "rel/main_rel/font_c_regional.c",
     "collapsed": true,
-    "pool": {
-      "@77": "lbl_1_rodata_2878",
-      "@117": "lbl_1_rodata_2870"
-    },
     "matching_for": [
       "GFZP01"
     ],
     "regional_split": [
-      "\t.text       start:0x0005415C end:0x000549F4 align:4"
+      "\t.text       start:0x0005415C end:0x000542C4 align:4"
     ]
   },
   {
@@ -1749,39 +1732,6 @@
     ],
     "regional_split": [
       "\t.text       start:0x0000BC04 end:0x0000BD08 align:4"
-    ]
-  },
-  {
-    "module": "main_rel",
-    "source": "rel/main_rel/font_c/fn_1_542C4.c",
-    "symbols": [
-      "fn_1_542C4",
-      "fn_1_54320",
-      "fn_1_54384",
-      "fn_1_54448",
-      "fn_1_5448C",
-      "fn_1_545B8",
-      "fn_1_54668",
-      "fn_1_547F8",
-      "fn_1_54848",
-      "fn_1_54868",
-      "fn_1_5489C",
-      "fn_1_548AC",
-      "fn_1_548EC"
-    ],
-    "status": "matching",
-    "mw_version": "GC/1.3.2",
-    "tu": "rel/main_rel/font_c_regional.c",
-    "collapsed": true,
-    "pool": {
-      "@24": "lbl_1_rodata_2878",
-      "@64": "lbl_1_rodata_2870"
-    },
-    "matching_for": [
-      "GFZJ01"
-    ],
-    "regional_split": [
-      "\t.text       start:0x000542C4 end:0x000549F4 align:4"
     ]
   }
 ]
