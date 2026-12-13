@@ -1481,26 +1481,29 @@ void fn_1_508C4(fn_1_508C4_FontObject *obj, f32 dx, f32 dy) {
 
 #define DRAW() fn_1_4F734((FontDrawPacket *)&packet)
 
-/* WARNING: compiler-diff device, not original code (carried from main: 3 words in fn_1_50A90 without it) */
-#pragma opt_lifetimes off
-
 void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+    f32 texBottom;
     u32 v6;
+    f32 ratioX;
     u32 v4;
     s32 v0;
     u32 v1;
     u32 v3;
     u32 v2;
+    f32 posX;
+    f32 posRX;
     u32 v5;
     f32 texRight;
     f32 rightX;
     f32 bottomY;
     f32 innerX;
     f32 innerY;
+    f32 remainderX;
     f32 endTex;
     f32 v13;
     f32 ratioY;
     f32 endTexY;
+    f32 posRY;
     f32 v8;
     u32 v9;
     u32 v10;
@@ -1511,13 +1514,8 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     f32 v17;
     f32 v18;
     f32 y;
-    f32 texBottom;
-    f32 ratioX;
     f32 remainderY;
-    f32 posX;
-    f32 posRX;
     f32 posY;
-    f32 posRY;
     s16 i;
     s16 count;
     struct fn_1_50A90_Copy88 packet;
@@ -1624,16 +1622,16 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
             DRAW();
             i++;
         }
-        texRight = v16 - (f32)(v14 * count);
+        remainderX = v16 - (f32)(v14 * count);
         COPY();
-        SETUP(v1, 0, texRight, v3);
+        SETUP(v1, 0, remainderX, v3);
         posRX = innerX + (f32)(i * v14);
         PF(4) = posRX;
         PF(8) = y;
         FLAGS &= ~15;
         DRAW();
         COPY();
-        SETUP(v1, endTex, texRight, v3);
+        SETUP(v1, endTex, remainderX, v3);
         PF(4) = posRX;
         PF(8) = bottomY;
         FLAGS &= ~15;
@@ -1677,7 +1675,6 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
         DRAW();
     }
 }
-#pragma opt_lifetimes reset
 /* fzgx:end fn_1_50A90 */
 
 /* fzgx:begin fn_1_51564 */
