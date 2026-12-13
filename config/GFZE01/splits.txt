@@ -229,7 +229,7 @@ dol/adx/adx_sjd.c:
 	.rodata     start:0x80090018 end:0x80090060 align:8
 	.bss        start:0x801798C0 end:0x8017A280 align:4
 
-dol/fn_8004ED18.c:
+dol/adx/adx_gc.c:
 	.text       start:0x8004ED18 end:0x8004ED3C align:4
 
 dol/trk/nubevent.c:

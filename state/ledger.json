@@ -28190,7 +28190,7 @@
   {
    "symbol": "fn_8004ED18",
    "module": "main",
-   "unit": "dol/fn_8004ED18.c",
+   "unit": "dol/adx/adx_gc.c",
    "addr": 2147806488,
    "size": 36,
    "status": "matched",

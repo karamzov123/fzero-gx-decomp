@@ -4020,7 +4020,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8004ED18.c",
+    "source": "dol/adx/adx_gc.c",
     "symbols": [
       "fn_8004ED18"
     ],
