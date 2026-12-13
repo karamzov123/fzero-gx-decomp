@@ -16575,7 +16575,7 @@
       "fn_15_5864"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-inline",
@@ -16590,6 +16590,13 @@
           "fn_15_5460",
           "fn_15_5730"
         ]
+      },
+      "GFZJ01": {
+        ".text": [
+          "fn_15_4578",
+          "fn_15_5460",
+          "fn_15_5730"
+        ]
       }
     },
     "split_next_for": {
@@ -16597,6 +16604,11 @@
         ".rodata": "0x1F0",
         ".data": "0x29AE",
         ".bss": "0x560"
+      },
+      "GFZJ01": {
+        ".data": "0x940",
+        ".rodata": "0x1EC",
+        ".bss": "0x480"
       }
     }
   },
