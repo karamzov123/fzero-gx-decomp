@@ -7580,7 +7580,7 @@
       "fn_1_4DCB8"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
@@ -7598,6 +7598,12 @@
       "GFZJ01": {
         ".rodata": "lbl_1_rodata_26F8",
         ".data": "lbl_1_data_1C500"
+      },
+      "GFZP01": {
+        ".text": "fn_1_4DCD0",
+        ".rodata": "lbl_1_rodata_26F8",
+        ".data": "lbl_1_data_1C500",
+        ".bss": "lbl_1_bss_4C678"
       }
     }
   },
