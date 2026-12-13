@@ -41484,7 +41484,7 @@
   {
    "symbol": "fn_80087E80",
    "module": "main",
-   "unit": "dol/fn_80087E80.c",
+   "unit": "dol/runtime/s_cos.c",
    "addr": 2148040320,
    "size": 212,
    "status": "matched",

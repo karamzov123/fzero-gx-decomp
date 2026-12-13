@@ -4218,7 +4218,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80087E80.c",
+    "source": "dol/runtime/s_cos.c",
     "symbols": [
       "fn_80087E80"
     ],
