@@ -7460,12 +7460,19 @@
       "fn_1_15F618"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.0",
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_resize_for": {
+      "GFZJ01": {
+        ".text": [
+          "fn_1_15EC40"
+        ]
+      }
+    }
   },
   {
     "module": "main_rel",
