@@ -3350,7 +3350,7 @@ void fn_1_AD1AC(Fn1AD1ACObject *object);
 void fn_1_AD1E4(Fn1AD1E4State *state, Fn1AD1E4Object *object);
 void fn_1_AD264(CardTask *a);
 void fn_1_AEC34(Fn1AEC34A *request, Fn1AEC34B *operation);
-void fn_1_AECCC(MemcardObj *arg0, u32 unused);
+void fn_1_AECCC(MemcardObj *arg0);
 void fn_1_B03A8(void *arg0, void *arg1);
 void fn_1_B03CC(B03CC_State *arg0);
 void fn_1_B1710(int unused, void *ptr);
@@ -7281,10 +7281,7 @@ void fn_1_AEC34(Fn1AEC34A *request, Fn1AEC34B *operation) {
 
 /* VIEWS */
 /* VIEWS */
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_common_subs off
-
-void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
+void fn_1_AECCC(MemcardObj *arg0) {
     s32 delayed;
     s32 res;
 
@@ -7292,7 +7289,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
         if (lbl_1_bss_77310 != 0) {
             switch (arg0->unk_4) {
             default:
-                OSReport("submode    : %d\n");
+                OSReport("submode    : %d\n", arg0->unk_4);
                 OSReport("submode req: %d\n", arg0->unk_3);
                 OSPanic("memcard.c", MC_LINE(3575), "submode error!!\n");
                 break;
@@ -7302,8 +7299,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
                 if (arg0->unk_24->unk_8 & 0x8000) {
                     arg0->unk_3 = 0x15;
                 } else {
-                    GamePad *dvd = &lbl_1_bss_9F8[0];
-                    if (((dvd->pressed.buttons >> 8) & 1) && (arg0->unk_24->unk_8 & 0x800)) {
+                    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8) && (arg0->unk_24->unk_8 & 0x800)) {
                         arg0->unk_3 = 0xC;
                         arg0->unk_24->unk_8 &= ~0x800;
                         arg0->unk_24->unk_8 &= ~0x2;
@@ -7311,12 +7307,12 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
                         arg0->unk_2A &= ~0x4;
                         arg0->unk_8 = -1;
                         arg0->unk_A = -1;
-                    } else if ((dvd->pressed.buttons >> 8) & 1) {
-                        if ((dvd->pressed.buttons >> 8) & 1)
+                    } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
+                        if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8))
                             arg0->unk_3 = 0x15;
                         else
                             arg0->unk_3 = 0x20;
-                    } else if (((dvd->pressed.buttons >> 11) & 1) && (arg0->unk_24->unk_8 & 2) == 0) {
+                    } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11) && (arg0->unk_24->unk_8 & 2) == 0) {
                         if (arg0->unk_5 == 3 && arg0->unk_C != 0) {
                             do {
                                 res = CARDUnmount(arg0->unk_0);
@@ -7339,7 +7335,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
                         arg0->unk_8 = -1;
                         arg0->unk_A = -1;
                         arg0->unk_2A &= ~0x4;
-                    } else if (((dvd->pressed.buttons >> 10) & 1) && (arg0->unk_24->unk_8 & 0x400)) {
+                    } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 10) && (arg0->unk_24->unk_8 & 0x400)) {
                         arg0->unk_3 = 5;
                         arg0->unk_24->unk_8 &= ~0x400;
                         arg0->unk_24->unk_8 |= 0x200;
@@ -7353,7 +7349,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
             case 21:
                 if (arg0->unk_24->unk_8 & 0x8000)
                     arg0->unk_2 = 0xFE;
-                else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1)
+                else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8))
                     arg0->unk_2 = 0xFE;
                 break;
 
@@ -7501,7 +7497,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
             }
 
             case 22:
-                if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
+                if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
                     arg0->unk_3 = 0x15;
                     arg0->unk_24->unk_4 = -0x79;
                 }
@@ -7791,7 +7787,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
         } else {
             switch (arg0->unk_4) {
             default:
-                OSReport("submode    : %d\n");
+                OSReport("submode    : %d\n", arg0->unk_4);
                 OSReport("submode req: %d\n", arg0->unk_3);
                 OSPanic("memcard.c", MC_LINE(4203), "submode error!!\n");
                 break;
@@ -7801,10 +7797,9 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
                 if (arg0->unk_24->unk_8 & 0x8000) {
                     arg0->unk_3 = 2;
                 } else {
-                    GamePad *dvd = &lbl_1_bss_9F8[0];
-                    if ((dvd->pressed.buttons >> 8) & 1) {
+                    if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
                         arg0->unk_3 = 2;
-                    } else if (((dvd->pressed.buttons >> 11) & 1) && (arg0->unk_24->unk_8 & 2) == 0) {
+                    } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 11) && (arg0->unk_24->unk_8 & 2) == 0) {
                         if (arg0->unk_5 == 3 && arg0->unk_C != 0) {
                             do {
                                 res = CARDUnmount(arg0->unk_0);
@@ -7827,7 +7822,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
                         arg0->unk_8 = -1;
                         arg0->unk_A = -1;
                         arg0->unk_2A &= ~0x4;
-                    } else if (((dvd->pressed.buttons >> 10) & 1) && (arg0->unk_24->unk_8 & 0x400)) {
+                    } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 10) && (arg0->unk_24->unk_8 & 0x400)) {
                         arg0->unk_3 = 5;
                         arg0->unk_24->unk_8 &= ~0x400;
                         arg0->unk_24->unk_8 |= 0x200;
@@ -7841,7 +7836,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
             case 2:
                 if (arg0->unk_24->unk_8 & 0x8000)
                     arg0->unk_2 = 0xFE;
-                else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1)
+                else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8))
                     arg0->unk_2 = 0xFE;
                 break;
 
@@ -8130,7 +8125,7 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
                     arg0->unk_2A &= ~0x4;
                     lbl_1_bss_772C8[0] = 0;
                     lbl_1_bss_718B8 = 1;
-                } else if ((lbl_1_bss_9F8[0].pressed.buttons >> 8) & 1) {
+                } else if (PAD_BIT(lbl_1_bss_9F8[0].pressed.buttons, 8)) {
                     lbl_1_bss_718B4 = arg0->unk_24->unk_4;
                     fn_1_46B4((u32)lbl_801A6410, (u32)arg0->unk_24, "memcard.c", MC_LINE(1004));
                     arg0->unk_24 = 0;
@@ -8158,7 +8153,6 @@ void fn_1_AECCC(MemcardObj *arg0, u32 unused) {
     }
 }
 
-#pragma opt_common_subs reset
 
 void fn_1_B03A8(void *arg0, void *arg1) {
     void *child = *(void **)((u8 *)arg1 + 0x24);
