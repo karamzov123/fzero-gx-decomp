@@ -7791,7 +7791,9 @@ GXWGFifo.f32=0.0f;
 GXColor4u8(0, 0, 0, (endalpha & 0xFF));
 }
 fn_80074788(0);
+#if VERSION != VERSION_JPN
 fn_80073898(0);fn_80073C6C(0);
+#endif
 }
 /* fzgx:end fn_1_62360 */
 
@@ -7816,6 +7818,9 @@ void fn_1_62794(void *arg0) {
     fn_80074438(w, h, 4, 1);
     fn_8003526C(buf, 0);
     GXInitTexObj(&loc_5C, buf, w, h, 4, 0, 0, 0);
+#if VERSION == VERSION_JPN
+    fn_80074788(0);
+#endif
     fn_80072864(0);
     GXGetProjectionv(loc_28);
     lbl_8006DAEC();
@@ -7845,8 +7850,12 @@ void fn_1_62794(void *arg0) {
     loc_10[5] = zero;
     fn_80073A58(1, loc_10, 0);
     fn_80074788(1);
+#if VERSION == VERSION_JPN
+    fn_800747D0(2, 0, 1, 1, 0, 0, 2);
+#else
     fn_800747D0(0, 0, 0, 0, 0, 0, 2);
     fn_800747D0(2, 0, 0, 1, 0, 0, 2);
+#endif
     fn_80073778(&loc_5C, 0);
     fn_80073778(arg0, 1);
     fn_800745A4(0, 0, 0, 30, 0, 125);
@@ -7870,7 +7879,9 @@ void fn_1_62794(void *arg0) {
 
 /* fzgx:begin fn_1_62AF8 */
 /* Unknown retail object: .rodata 2C28, no retail code reads it. */
+#if VERSION != VERSION_JPN
 const u32 lbl_1_rodata_2C28[2] = {0xFFFFFFFF, 0xFFFFFFFF};
+#endif
 
 void fn_1_62AF8(struct fn_1_62AF8_obj *obj) {
     u32 random;
