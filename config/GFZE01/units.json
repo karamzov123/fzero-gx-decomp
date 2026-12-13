@@ -6762,6 +6762,20 @@
   },
   {
     "module": "main",
+    "source": "dol/sasnd/sasnd_table.c",
+    "symbols": [
+      "lbl_80092C38",
+      "lbl_80092D40",
+      "lbl_801A7348"
+    ],
+    "status": "matching",
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
+    "data": true,
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": []
+  },
+  {
+    "module": "main",
     "source": "dol/sasnd/sasnd_ctrl.c",
     "symbols": [
       "fn_80063EF4",
