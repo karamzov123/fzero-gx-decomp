@@ -575,10 +575,6 @@ u8 unk_129;
 } Global;
 
 /* fn_10_3350 */
-typedef struct {
-s32 a;
-s32 b;
-} Pair;
 
 /* fn_10_3350 */
 typedef struct {
@@ -2212,7 +2208,7 @@ extern void fn_1_EC910(void);
 extern void fn_1_7B4C0(void);
 u8 lbl_10_bss_51754;
 s32 lbl_10_bss_51758[4];
-Pair lbl_10_bss_51768[4];
+s32 lbl_10_bss_51768[4][2];
 u8 lbl_10_bss_51788[0x64];
 u8 lbl_10_bss_517EC[0x190];
 u8 lbl_10_bss_5197C[0x190];
@@ -3756,8 +3752,6 @@ void fn_10_3268(void) {
 /* fzgx:end fn_10_3268 */
 
 /* fzgx:begin fn_10_3350 */
-#pragma opt_unroll_loops off
-
 void fn_10_3350(void) {
 Global *g;
 s16 j;
@@ -3811,9 +3805,10 @@ fn_10_3B44();
 fn_10_3C14();
 fn_1_12F10C(lbl_10_bss_3C0 );
 for (i = 0; i < 4; i++) {
-(*(s32 (*)[4])&lbl_10_bss_51758)[i] = -1;
-lbl_10_bss_51768[i].a = -1;
-lbl_10_bss_51768[i].b = -1;
+lbl_10_bss_51758[i] = -1;
+for (j = 0; j < 2; j++) {
+lbl_10_bss_51768[i][j] = -1;
+}
 }
 {
 u32 table[5] = {0x80000000, 0x80000000, 0x40000000, 0x20000000, 0x20000000};
@@ -3896,7 +3891,6 @@ fn_1_FE004();
 fn_10_2324C();
 return;
 }
-#pragma opt_unroll_loops reset
 /* fzgx:end fn_10_3350 */
 
 /* fzgx:begin fn_10_3954 */
