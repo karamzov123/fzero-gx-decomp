@@ -1,7 +1,9 @@
 /* GX helpers: fog, projection, vertex descriptors and matrix upload. */
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/gx.h"
+#include "dolphin/gx/GXPriv.h"
 #include "dol/av_vertex_format.h"
 #include "dol/gx_state_cache.h"
 
@@ -27,11 +29,6 @@ typedef struct AvDispState {
     GXStateColor unk_34;
 } AvDispState;
 
-typedef struct AvDispGXData {
-    u16 vNumNot;
-    u16 bpSentNot;
-} AvDispGXData;
-
 typedef struct AvDispProj {
     f32 unk_0;
     f32 unk_4;
@@ -46,7 +43,6 @@ AvDispState lbl_8019E250;
 AvDispEntry8 lbl_8019E288[16];
 AvVertexAttrFormat lbl_8019E308[8][26];
 
-extern AvDispGXData *gx;
 AvDispEntry8 *lbl_801A6D2C;
 f32 lbl_8019F008[7];
 f32 lbl_8019F024[7];
@@ -57,6 +53,15 @@ u32 lbl_8015AC68[21] __attribute__((aligned(8))) = {
 u32 lbl_8015ACBC[21] __attribute__((aligned(4))) = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 6, 6, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
 };
+
+#if VERSION == VERSION_PAL
+/* The PAL build waits for the write-gather pipe to drain around FIFO work. */
+#define WAIT_GATHER_PIPE() \
+    while (PPCMfwpar() & 1) { \
+    }
+#else
+#define WAIT_GATHER_PIPE()
+#endif
 
 extern u32 fn_800793D4(void *, u32, u32);
 void fn_800725DC(GXStateColor color);
@@ -189,18 +194,20 @@ void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2) {
     lbl_8019E250.unk_24 = (lbl_8019E250.unk_24 & 0xFFFFFF) | 0xF1000000;
 }
 
-#define SET_REG_FIELD(reg, size, shift, val) ((reg) = ((u32)(val) << (shift)) | ((reg) & ~(((1 << (size)) - 1) << (shift))))
-
-/* WARNING: compiler-diff device, not original code: without opt_lifetimes off / opt_propagation off fn_80072014 differs by 20 / 14 instructions */
-#pragma opt_lifetimes off
-#pragma opt_propagation off
+/* Writes one BP register and records the write in the GX context, as the GX library does. */
 static inline void WriteBPReg(u32 value) {
-    u8 command = 0x61; /* GX_LOAD_BP_REG */
+    GXFifoCmd command;
+
     gx->bpSentNot = 0;
+    WAIT_GATHER_PIPE();
+    command = GX_FIFO_CMD_LOAD_BP_REG;
     GXWGFifo.u8 = command;
     GXWGFifo.u32 = value;
+    WAIT_GATHER_PIPE();
 }
 
+/* WARNING: compiler-diff device, not original code: without opt_lifetimes off fn_80072014 differs by 24 instructions */
+#pragma opt_lifetimes off
 void fn_80072014(GXStateColor color) {
     u32 reg;
 
@@ -211,18 +218,13 @@ void fn_80072014(GXStateColor color) {
     lbl_8019E250.unk_20.g = color.g;
     lbl_8019E250.unk_20.b = color.b;
     reg = color.b;
-    SET_REG_FIELD(reg, 8, 8, color.g);
-    SET_REG_FIELD(reg, 8, 16, color.r);
-    SET_REG_FIELD(reg, 8, 24, 0xF2);
+    SET_REG_FIELD_MASK(reg, 8, 8, color.g);
+    SET_REG_FIELD_MASK(reg, 8, 16, color.r);
+    SET_REG_FIELD_MASK(reg, 8, 24, 0xF2);
     lbl_8019E250.colorReg = reg;
     WriteBPReg(reg);
 }
-#pragma opt_propagation reset
 #pragma opt_lifetimes reset
-
-/* WARNING: compiler-diff device, not original code: without opt_common_subs off / opt_propagation off fn_800720B0 differs by 9 / 25 and fn_80072168 by 19 instructions */
-#pragma opt_common_subs off
-#pragma opt_propagation off
 
 void fn_800720B0(s32 arg0) {
     u32 flags;
@@ -255,7 +257,6 @@ void fn_800720B0(s32 arg0) {
         WriteBPReg(p->unk_24 = v & 0xFF1FFFFF);
     }
 }
-#pragma opt_common_subs reset
 
 void fn_80072168(s32 arg0) {
     u32 mode;
@@ -280,7 +281,6 @@ void fn_80072168(s32 arg0) {
         WriteBPReg(p->unk_24 = v & 0xFF1FFFFF);
     }
 }
-#pragma opt_propagation reset
 
 void fn_800721FC(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 v0;
@@ -401,12 +401,26 @@ asm void u_gxutil_upload_some_mtx(void *matrix, s32 id) {
     psq_l f3, 0x18(r3), 0, 0
     psq_l f4, 0x20(r3), 0, 0
     psq_l f5, 0x28(r3), 0, 0
+#if VERSION == VERSION_PAL
+wait1:
+    sync
+    mfspr r8, WPAR
+    clrlwi. r9, r8, 31
+    bne wait1
+#endif
     psq_st f0, 0x0(r6), 0, 0
     psq_st f1, 0x0(r6), 0, 0
     psq_st f2, 0x0(r6), 0, 0
     psq_st f3, 0x0(r6), 0, 0
     psq_st f4, 0x0(r6), 0, 0
     psq_st f5, 0x0(r6), 0, 0
+#if VERSION == VERSION_PAL
+wait2:
+    sync
+    mfspr r8, WPAR
+    clrlwi. r9, r8, 31
+    bne wait2
+#endif
     addis r4, r4, 0x8
     addi r4, r4, 0x400
     stb r7, 0x0(r6)
@@ -417,6 +431,13 @@ asm void u_gxutil_upload_some_mtx(void *matrix, s32 id) {
     psq_st f3, 0x0(r6), 1, 0
     psq_st f4, 0x0(r6), 0, 0
     psq_st f5, 0x0(r6), 1, 0
+#if VERSION == VERSION_PAL
+wait3:
+    sync
+    mfspr r8, WPAR
+    clrlwi. r9, r8, 31
+    bne wait3
+#endif
     blr
 }
 
@@ -438,12 +459,26 @@ asm void fn_80072558(void) {
     psq_l f3, 0x18(r4), 0, 0
     psq_l f4, 0x20(r4), 0, 0
     psq_l f5, 0x28(r4), 0, 0
+#if VERSION == VERSION_PAL
+wait1:
+    sync
+    mfspr r8, WPAR
+    clrlwi. r9, r8, 31
+    bne wait1
+#endif
     psq_st f0, 0x0(r6), 0, 0
     psq_st f1, 0x0(r6), 0, 0
     psq_st f2, 0x0(r6), 0, 0
     psq_st f3, 0x0(r6), 0, 0
     psq_st f4, 0x0(r6), 0, 0
     psq_st f5, 0x0(r6), 0, 0
+#if VERSION == VERSION_PAL
+wait2:
+    sync
+    mfspr r8, WPAR
+    clrlwi. r9, r8, 31
+    bne wait2
+#endif
     addis r3, r3, 0x8
     addi r3, r3, 0x400
     stb r7, 0x0(r6)
@@ -454,6 +489,13 @@ asm void fn_80072558(void) {
     psq_st f3, 0x0(r6), 1, 0
     psq_st f4, 0x0(r6), 0, 0
     psq_st f5, 0x0(r6), 1, 0
+#if VERSION == VERSION_PAL
+wait3:
+    sync
+    mfspr r8, WPAR
+    clrlwi. r9, r8, 31
+    bne wait3
+#endif
     blr
 }
 
@@ -465,9 +507,11 @@ void fn_800725DC(GXStateColor color) {
         return;
     }
     *(u32 *)&lbl_8019E250.unk_30 = value;
+    WAIT_GATHER_PIPE();
     fifo->u8 = 0x10;
     fifo->u32 = 0x100C;
     fifo->u32 = value;
+    WAIT_GATHER_PIPE();
 }
 
 void fn_80072614(GXStateColor color) {
@@ -478,9 +522,11 @@ void fn_80072614(GXStateColor color) {
         return;
     }
     *(u32 *)&lbl_8019E250.unk_34 = value;
+    WAIT_GATHER_PIPE();
     fifo->u8 = 0x10;
     fifo->u32 = 0x100A;
     fifo->u32 = value;
+    WAIT_GATHER_PIPE();
 }
 
 void fn_8007264C(u32 format, s32 attr, s32 count, s32 type, u8 fractionalBits) {
