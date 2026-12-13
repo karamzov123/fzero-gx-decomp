@@ -7460,6 +7460,7 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
 }
 
 
+/* WARNING: compiler-diff device, not original code: opt_propagation off (262 rows without it). */
 #pragma opt_propagation off
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
@@ -7912,6 +7913,8 @@ void fn_1_110008(fn_1_10D2F0_Obj *obj) {
 /* end rel/main_rel/accessory.h */
 
 
+/* WARNING: compiler-diff device, not original code: opt_propagation off. Without it 40 rows
+ * of float registers differ: the sphere centres' constants. */
 #pragma opt_propagation off
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])
@@ -8322,6 +8325,7 @@ void fn_1_111510(fn_1_10D2F0_Obj *obj) {
 /* end rel/main_rel/accessory.h */
 
 
+/* WARNING: compiler-diff device, not original code: opt_propagation off (103 rows without it). */
 #pragma opt_propagation off
 
 #define INDEX(i) (lbl_1_data_3FFBC[i])

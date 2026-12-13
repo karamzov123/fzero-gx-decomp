@@ -377,6 +377,8 @@ static inline f32 mot_vec_sq_len(const MotVec3 *v) {
     return mathutil_sum_of_sq_3(x, y, z);
 }
 
+/* WARNING: compiler-diff device, not original code: opt_propagation off (23 rows of fn_1_4247C
+ * without it). With the stream read through p++, 3 rows are left: retail adds (p + length) + 1 in that order. */
 #pragma opt_propagation off
 static inline void fn_1_4247C_set(MotVec3 *v) {
     v->x = 1.0f;
@@ -1027,6 +1029,8 @@ void fn_1_433E0(void *arg) {
     }
 }
 
+/* WARNING: compiler-diff device, not original code: opt_propagation off. Without it 12 rows
+ * differ in fn_1_438AC: the register of the zero stored into rot. */
 #pragma opt_propagation off
 static inline void fn_1_438AC_set_translate(MotVec3 *v) {
     f32 x = v->x;

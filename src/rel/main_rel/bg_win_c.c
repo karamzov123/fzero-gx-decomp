@@ -278,6 +278,8 @@ static inline s32 fn_1_15C6C0_ordinal(s32 n) {
     return teen ? 3 : last - 1;
 }
 
+/* WARNING: compiler-diff device, not original code: opt_lifetimes off (123 rows of register numbers
+ * in fn_1_15C6C0 without it). */
 #pragma opt_lifetimes off
 
 void fn_1_15C6C0(s32 arg0, s32 arg1) {
