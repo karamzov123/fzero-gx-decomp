@@ -892,7 +892,7 @@ dol/runtime/e_log10.c:
 	.sbss       start:0x801A6DF8 end:0x801A6E00 align:8
 	.sdata2     start:0x801A7618 end:0x801A7648 align:8
 
-dol/__ieee754_rem_pio2.c:
+dol/runtime/e_rem_pio2.c:
 	.text       start:0x800868BC end:0x80086C5C align:4
 	.rodata     start:0x80095408 end:0x80095590 align:8
 	.sdata2     start:0x801A7758 end:0x801A77B0 align:8

@@ -1078,7 +1078,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__ieee754_rem_pio2.c",
+    "source": "dol/runtime/e_rem_pio2.c",
     "symbols": [
       "__ieee754_rem_pio2"
     ],
