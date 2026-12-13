@@ -908,7 +908,7 @@
   },
   {
     "module": "main",
-    "source": "dol/TRKTargetContinue.c",
+    "source": "dol/trk/targcont.c",
     "symbols": [
       "TRKTargetContinue"
     ],
