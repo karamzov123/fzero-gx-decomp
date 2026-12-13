@@ -16270,12 +16270,24 @@
       "fn_7_4094"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": null,
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "fn_7_4108",
+        ".rodata": "lbl_7_rodata_780",
+        ".data": "lbl_7_data_13FE0"
+      },
+      "GFZP01": {
+        ".text": "fn_7_4108",
+        ".rodata": "lbl_7_rodata_780",
+        ".data": "lbl_7_data_13FE0"
+      }
+    }
   },
   {
     "module": "story",
