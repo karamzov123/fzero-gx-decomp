@@ -1980,59 +1980,49 @@ static inline void draw(void *obj, s16 start, s16 base, DrawColor *items) {
     }
 }
 
-#pragma opt_propagation off
 void fn_3_1BA20(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s32 *arg5) {
-    s32 v7, v1, v4, v3, v5;
-    s16 v10;
-    f32 loc_28;
-    f32 t0;
-    s16 v24, v22;
-    s32 v21, v20, v19, v18;
-    s16 v27, v28, v36, v44;
-    s32 v26, v35, v43, v51;
-    u16 v25, v34, v42, v50;
-    s16 v32, v39, v47, v55;
-    s32 v31, v40, v48, v54;
-    u32 v23, v33, v41, v49;
-    DrawColor loc_14, loc_10, loc_C, loc_8;
-    f32 v59, v62, v68;
+    s32 dx = arg3 - arg1;
+    s32 dy = arg4 - arg2;
+    s16 radius;
+    f32 scale;
+    f32 k;
+    s16 x;
+    s16 y;
+    s16 d1;
+    s16 d2;
+    DrawColor c0, c1, c2, c3;
 
-    v1 = arg3 - arg1;
-    v4 = arg4 - arg2;
-    v10 = PPC_ABS(v1) > PPC_ABS(v4) ? PPC_ABS(v1) : PPC_ABS(v4);
-    t0 = lbl_8006D118(&loc_28, 1.0f);
-    v21 = (v10 * t0);
-    v19 = (2.0f + (1.0f + ((-2.0f * loc_28) * v10)));
-    v18 = (1.0f + (2.0f + ((-4.0f * loc_28) * v10)));
-    v20 = 0;
-    while ((s16)v21 >= 0) {
-        v22 = v20;
-        v24 = v21;
-        loc_14 = *(DrawColor *)arg5;
-        draw(arg0, arg1 + v24, arg2 + v22, &loc_14);
-        loc_10 = *(DrawColor *)arg5;
-        draw(arg0, arg1 - v24, arg2 + v22, &loc_10);
-        loc_C = *(DrawColor *)arg5;
-        draw(arg0, arg1 + v24, arg2 - v22, &loc_C);
-        loc_8 = *(DrawColor *)arg5;
-        draw(arg0, arg1 - v24, arg2 - v22, &loc_8);
-        if ((s16)v19 < 0) {
-            v20++;
-            v19 = ((s16)v19 + (2.0f + (4.0f * (s16)v20)));
-            v18 = ((s16)v18 + (4.0f * (s16)v20));
-        } else if ((s16)v18 >= 0) {
-            v21--;
-            v19 = ((s16)v19 - (4.0f * (s16)v21));
-            v18 = ((s16)v18 - ((4.0f * (s16)v21) - 2.0f));
+    radius = PPC_ABS(dx) > PPC_ABS(dy) ? PPC_ABS(dx) : PPC_ABS(dy);
+    k = lbl_8006D118(&scale, 1.0f);
+    x = radius * k;
+    d1 = 2.0f + (1.0f + -2.0f * scale * radius);
+    d2 = 1.0f + (2.0f + -4.0f * scale * radius);
+    y = 0;
+    while (x >= 0) {
+        c0 = *(DrawColor *)arg5;
+        draw(arg0, arg1 + x, arg2 + y, &c0);
+        c1 = *(DrawColor *)arg5;
+        draw(arg0, arg1 - x, arg2 + y, &c1);
+        c2 = *(DrawColor *)arg5;
+        draw(arg0, arg1 + x, arg2 - y, &c2);
+        c3 = *(DrawColor *)arg5;
+        draw(arg0, arg1 - x, arg2 - y, &c3);
+        if (d1 < 0) {
+            y++;
+            d1 = d1 + (2.0f + 4.0f * y);
+            d2 = d2 + 4.0f * y;
+        } else if (d2 >= 0) {
+            x--;
+            d1 = d1 - 4.0f * x;
+            d2 = d2 - (4.0f * x - 2.0f);
         } else {
-            v20++;
-            v21--;
-            v19 = ((s16)v19 + (2.0f + ((4.0f * (s16)v20) - (4.0f * (s16)v21))));
-            v18 = ((s16)v18 + (2.0f + ((4.0f * (s16)v20) - (4.0f * (s16)v21))));
+            y++;
+            x--;
+            d1 = d1 + (2.0f + (4.0f * y - 4.0f * x));
+            d2 = d2 + (2.0f + (4.0f * y - 4.0f * x));
         }
     }
 }
-#pragma opt_propagation reset
 
 
 void fn_3_1BF08(void *data, fn_3_1BF08_s16 x1, fn_3_1BF08_s16 y1, fn_3_1BF08_s16 x2, fn_3_1BF08_s16 y2, fn_3_1BF08_u32 *color) {
