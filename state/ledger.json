@@ -41331,7 +41331,7 @@
   {
    "symbol": "__ieee754_log",
    "module": "main",
-   "unit": "dol/__ieee754_log.c",
+   "unit": "dol/runtime/e_log.c",
    "addr": 2148031612,
    "size": 636,
    "status": "matched",

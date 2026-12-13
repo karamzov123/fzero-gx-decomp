@@ -1058,7 +1058,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__ieee754_log.c",
+    "source": "dol/runtime/e_log.c",
     "symbols": [
       "__ieee754_log",
       "lbl_801A6DF0"
