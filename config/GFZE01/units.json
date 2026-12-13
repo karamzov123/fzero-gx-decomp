@@ -1966,7 +1966,7 @@
   },
   {
     "module": "main",
-    "source": "dol/adx/lsc_crs.c",
+    "source": "dol/adx/lsc_ini.c",
     "symbols": [
       "fn_80057378",
       "fn_8005741C"
