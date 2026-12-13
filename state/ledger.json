@@ -47553,7 +47553,7 @@
   {
    "symbol": "fn_1_8B10",
    "module": "main_rel",
-   "unit": "rel/main_rel/camera_b/fn_1_8B10.c",
+   "unit": "rel/main_rel/camera_b.c",
    "addr": 35600,
    "size": 504,
    "status": "matched",
@@ -47570,7 +47570,7 @@
   {
    "symbol": "fn_1_8D08",
    "module": "main_rel",
-   "unit": "rel/main_rel/camera_b/fn_1_8B10.c",
+   "unit": "rel/main_rel/camera_b.c",
    "addr": 36104,
    "size": 984,
    "status": "matched",
@@ -47587,7 +47587,7 @@
   {
    "symbol": "fn_1_90E0",
    "module": "main_rel",
-   "unit": "rel/main_rel/camera_b/fn_1_8B10.c",
+   "unit": "rel/main_rel/camera_b.c",
    "addr": 37088,
    "size": 6056,
    "status": "matched",
@@ -47604,7 +47604,7 @@
   {
    "symbol": "fn_1_A888",
    "module": "main_rel",
-   "unit": "rel/main_rel/camera_b/fn_1_8B10.c",
+   "unit": "rel/main_rel/camera_b.c",
    "addr": 43144,
    "size": 460,
    "status": "matched",
@@ -47621,7 +47621,7 @@
   {
    "symbol": "fn_1_AA54",
    "module": "main_rel",
-   "unit": "rel/main_rel/camera_b/fn_1_8B10.c",
+   "unit": "rel/main_rel/camera_b.c",
    "addr": 43604,
    "size": 344,
    "status": "matched",
@@ -47638,7 +47638,7 @@
   {
    "symbol": "fn_1_ABAC",
    "module": "main_rel",
-   "unit": "rel/main_rel/camera_b/fn_1_8B10.c",
+   "unit": "rel/main_rel/camera_b.c",
    "addr": 43948,
    "size": 488,
    "status": "matched",
@@ -47655,7 +47655,7 @@
   {
    "symbol": "camera_get_position_delta",
    "module": "main_rel",
-   "unit": "rel/main_rel/camera_b/fn_1_8B10.c",
+   "unit": "rel/main_rel/camera_b.c",
    "addr": 44436,
    "size": 124,
    "status": "matched",
@@ -47672,7 +47672,7 @@
   {
    "symbol": "camera_reset_transition",
    "module": "main_rel",
-   "unit": "rel/main_rel/camera_b/fn_1_8B10.c",
+   "unit": "rel/main_rel/camera_b.c",
    "addr": 44560,
    "size": 40,
    "status": "matched",
@@ -47689,7 +47689,7 @@
   {
    "symbol": "camera_update_transition",
    "module": "main_rel",
-   "unit": "rel/main_rel/camera_b/fn_1_8B10.c",
+   "unit": "rel/main_rel/camera_b.c",
    "addr": 44600,
    "size": 128,
    "status": "matched",
@@ -47706,7 +47706,7 @@
   {
    "symbol": "fn_1_AEB8",
    "module": "main_rel",
-   "unit": "rel/main_rel/camera_b/fn_1_8B10.c",
+   "unit": "rel/main_rel/camera_b.c",
    "addr": 44728,
    "size": 272,
    "status": "matched",
@@ -47723,7 +47723,7 @@
   {
    "symbol": "fn_1_AFC8",
    "module": "main_rel",
-   "unit": "rel/main_rel/camera_b/fn_1_8B10.c",
+   "unit": "rel/main_rel/camera_b.c",
    "addr": 45000,
    "size": 1124,
    "status": "matched",
@@ -47740,7 +47740,7 @@
   {
    "symbol": "camera_get_target_orientation",
    "module": "main_rel",
-   "unit": "rel/main_rel/camera_b/fn_1_8B10.c",
+   "unit": "rel/main_rel/camera_b.c",
    "addr": 46124,
    "size": 168,
    "status": "matched",
@@ -47757,7 +47757,7 @@
   {
    "symbol": "fn_1_B4D4",
    "module": "main_rel",
-   "unit": "rel/main_rel/camera_b/fn_1_8B10.c",
+   "unit": "rel/main_rel/camera_b.c",
    "addr": 46292,
    "size": 592,
    "status": "matched",
