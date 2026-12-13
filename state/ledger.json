@@ -12278,7 +12278,7 @@
   {
    "symbol": "fn_800137C4",
    "module": "main",
-   "unit": "dol/fn_800137C4.c",
+   "unit": "dol/si/SISteeringAuto.c",
    "addr": 2147563460,
    "size": 368,
    "status": "matched",
@@ -12295,7 +12295,7 @@
   {
    "symbol": "SamplingHandler",
    "module": "main",
-   "unit": "dol/fn_800137C4.c",
+   "unit": "dol/si/SISteeringAuto.c",
    "addr": 2147563828,
    "size": 96,
    "status": "matched",
@@ -12312,7 +12312,7 @@
   {
    "symbol": "PADSetSamplingCallback",
    "module": "main",
-   "unit": "dol/fn_800137C4.c",
+   "unit": "dol/si/SISteeringAuto.c",
    "addr": 2147563924,
    "size": 84,
    "status": "matched",
@@ -12329,7 +12329,7 @@
   {
    "symbol": "fn_800139E8",
    "module": "main",
-   "unit": "dol/fn_800137C4.c",
+   "unit": "dol/si/SISteeringAuto.c",
    "addr": 2147564008,
    "size": 160,
    "status": "matched",

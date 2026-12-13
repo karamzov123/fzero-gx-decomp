@@ -3863,7 +3863,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_800137C4.c",
+    "source": "dol/si/SISteeringAuto.c",
     "symbols": [
       "fn_800137C4",
       "SamplingHandler",

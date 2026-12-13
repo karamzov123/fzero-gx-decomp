@@ -967,7 +967,7 @@ dol/ahx/ahx_bits.c:
 	.text       start:0x8004FF68 end:0x80050698 align:4
 	.bss        start:0x80186FA8 end:0x8018710C align:4
 
-dol/fn_800137C4.c:
+dol/si/SISteeringAuto.c:
 	.text       start:0x800137C4 end:0x80013A88 align:4
 	.sbss       start:0x801A6830 end:0x801A6838 align:8
 
