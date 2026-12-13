@@ -775,7 +775,10 @@
       "MWTRACE"
     ],
     "status": "matching",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true,
     "mw_version": "GC/2.0p1"
   },
@@ -913,7 +916,9 @@
       "-sdata",
       "0",
       "-sdata2",
-      "0"
+      "0",
+      "-use_lmw_stmw",
+      "on"
     ],
     "collapsed": true
   },
@@ -925,7 +930,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {
@@ -937,7 +945,11 @@
       "TRK_fill_mem"
     ],
     "status": "matching",
-    "mw_version": "GC/1.3.2"
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ]
   },
   {
     "module": "main",
@@ -954,7 +966,9 @@
       "-sdata",
       "0",
       "-sdata2",
-      "0"
+      "0",
+      "-use_lmw_stmw",
+      "on"
     ]
   },
   {
@@ -4421,7 +4435,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {
@@ -4432,7 +4449,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": []
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ]
   },
   {
     "module": "main",
@@ -4442,7 +4462,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": []
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ]
   },
   {
     "module": "main",
@@ -4453,7 +4476,10 @@
       "MWInitializeCriticalSection"
     ],
     "status": "matching",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true,
     "mw_version": "GC/2.0p1"
   },
@@ -6205,7 +6231,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {
@@ -6237,7 +6266,9 @@
       "-sdata",
       "0",
       "-sdata2",
-      "0"
+      "0",
+      "-use_lmw_stmw",
+      "on"
     ],
     "collapsed": true
   },
@@ -6276,7 +6307,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {
@@ -6298,7 +6332,9 @@
       "-sdata",
       "0",
       "-sdata2",
-      "0"
+      "0",
+      "-use_lmw_stmw",
+      "on"
     ],
     "collapsed": true
   },
@@ -6326,7 +6362,9 @@
       "-sdata",
       "0",
       "-sdata2",
-      "0"
+      "0",
+      "-use_lmw_stmw",
+      "on"
     ],
     "collapsed": true
   },
@@ -6346,7 +6384,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {
@@ -6364,7 +6405,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {
@@ -6402,7 +6446,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {
@@ -6415,7 +6462,9 @@
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-str",
-      "reuse,readonly"
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on"
     ],
     "collapsed": true
   },
@@ -6509,7 +6558,11 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "collapsed": true
+    "collapsed": true,
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ]
   },
   {
     "module": "main",
@@ -6526,7 +6579,9 @@
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-str",
-      "readonly"
+      "readonly",
+      "-use_lmw_stmw",
+      "on"
     ],
     "collapsed": true
   },
@@ -6636,7 +6691,10 @@
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {

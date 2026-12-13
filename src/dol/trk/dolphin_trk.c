@@ -1,3 +1,4 @@
+/* Built with -use_lmw_stmw on (MetroTRK's library setting, on every C unit in src/dol/trk). */
 #include "dol/trk_memory.h"
 
 struct gTRKState_t {
@@ -128,10 +129,6 @@ s32 TRKInitializeTarget(void) {
     return 0;
 }
 
-/* WARNING: compiler-diff device, not original code: use_lmw_stmw on for __TRK_copy_vectors only. Without it the
- * prologue/epilogue differ (264 diff lines); it is the only function in this TU that saves several
- * GPRs, so it may be MetroTRK's real build setting (other projects build MetroTRK with -use_lmw_stmw on). */
-#pragma use_lmw_stmw on
 static inline u32 TRKTargetTranslate(u32 address) {
     if (address >= lbl_801A5638[0].unk_0 && address < lbl_801A5638[0].unk_0 + 0x4000 &&
         (gTRKCPUState[0x238 / 4] & 3) != 0) {
@@ -174,7 +171,6 @@ void __TRK_copy_vectors(void) {
         index++;
     } while (index <= 14);
 }
-#pragma use_lmw_stmw reset
 
 u32 fn_8008D154(u32 arg0) {
     u32 v0;
