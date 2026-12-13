@@ -5295,7 +5295,7 @@
       "PADRecalibrate",
       "PADInit",
       "PADRead",
-      "fn_8001D32C",
+      "PADControlAllMotors",
       "PADControlMotor",
       "PADSetSpec",
       "SPEC0_MakeStatus",
@@ -5306,7 +5306,7 @@
       "SamplingHandler_Pad",
       "PADSetSamplingCallback_Pad",
       "__PADDisableRecalibration",
-      "fn_8001DF00"
+      "AIRegisterDMACallback"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],

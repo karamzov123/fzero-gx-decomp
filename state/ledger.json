@@ -15098,7 +15098,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8001D32C",
+   "symbol": "PADControlAllMotors",
    "module": "main",
    "unit": "dol/pad/Pad.c",
    "addr": 2147603244,
@@ -15285,7 +15285,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8001DF00",
+   "symbol": "AIRegisterDMACallback",
    "module": "main",
    "unit": "dol/pad/Pad.c",
    "addr": 2147606272,
@@ -245644,7 +245644,7 @@
   },
   {
    "id": 5740,
-   "symbol": "fn_8001DF00",
+   "symbol": "AIRegisterDMACallback",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -266161,7 +266161,7 @@
   },
   {
    "id": 6717,
-   "symbol": "fn_8001D32C",
+   "symbol": "PADControlAllMotors",
    "agent": "stmw1-codex-33",
    "harness": "codex",
    "model": "gpt-5.6-luna",

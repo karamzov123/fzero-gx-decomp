@@ -85,7 +85,7 @@ extern s32 DSPCheckInit(void);
 extern void DSPInit(void);
 extern void DSPAddTask(void *);
 extern void DCFlushRange(void *, u32);
-extern s32 fn_8001DF00(u32);
+extern s32 AIRegisterDMACallback(u32);
 
 
 void __AXOutNewFrame(u32 arg0) {
@@ -213,7 +213,7 @@ void __AXOutInit(void) {
     }
     DCFlushRange(__AXOutSBuffer, sizeof(__AXOutSBuffer));
     __AXOutInitDSP();
-    fn_8001DF00((u32)__AXOutAiCallback);
+    AIRegisterDMACallback((u32)__AXOutAiCallback);
     __AXNextFrame((u32)__AXOutSBuffer, (u32)__AXOutBuffer[1]);
     lbl_801A6B14 = 1;
     lbl_801A6B20 = 0;
