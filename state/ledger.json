@@ -41450,7 +41450,7 @@
   {
    "symbol": "fn_80087C44",
    "module": "main",
-   "unit": "dol/fn_80087C44.c",
+   "unit": "dol/runtime/k_tan.c",
    "addr": 2148039748,
    "size": 532,
    "status": "matched",

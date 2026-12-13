@@ -1173,7 +1173,7 @@ dol/gx/GXPixel.c:
 	.data       start:0x8012B3E0 end:0x8012B400 align:8
 	.sdata2     start:0x801A70F8 end:0x801A7130 align:8
 
-dol/fn_80087C44.c:
+dol/runtime/k_tan.c:
 	.text       start:0x80087C44 end:0x80087E58 align:4
 	.rodata     start:0x800955E0 end:0x80095648 align:8
 	.sdata2     start:0x801A7870 end:0x801A78A8 align:8

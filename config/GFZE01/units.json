@@ -4198,7 +4198,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80087C44.c",
+    "source": "dol/runtime/k_tan.c",
     "symbols": [
       "fn_80087C44"
     ],
