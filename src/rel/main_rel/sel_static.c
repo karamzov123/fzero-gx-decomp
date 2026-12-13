@@ -439,18 +439,6 @@ void fn_1_12B5B4(s16 arg0, s16 arg1)
 /* fzgx:begin fn_1_12B664 */
 #include "game/pad.h"
 
-typedef struct {
-    u8 unk_0;
-    u8 pad_1[3];
-    u32 unk_4[1];
-} Pair_12B664;
-
-typedef struct {
-    u8 pad_0[0x81A4];
-    Pair_12B664 pairs[3];
-    u8 pad_81BC[0x4];
-} Big_12B664;
-
 #define WRAP(v) ((v) > 3 ? 0 : ((v) < 0 ? 3 : (v)))
 
 void fn_1_12B664(s16 idx, MachineMenu *obj, MachinePlayerState *slots)
@@ -463,11 +451,6 @@ void fn_1_12B664(s16 idx, MachineMenu *obj, MachinePlayerState *slots)
     s16 k;
     s32 t;
     s32 n;
-    Big_12B664 *big;
-    u32 *src;
-    u8 c;
-    struct { s16 value; } m;
-    u16 *buttons;
 
     if (obj->flags & 0x02000000) {
         return;
@@ -481,13 +464,11 @@ void fn_1_12B664(s16 idx, MachineMenu *obj, MachinePlayerState *slots)
                 sel = i;
             }
         }
-        buttons = &lbl_1_bss_9F8[0].held.buttons;
-        buttons += (s32)idx * 10;
-        if ((*(buttons += 5) >> 4) & 1) {
+        if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.analog, 4)) {
             t = sel + 1;
             sel = WRAP(t);
             fn_1_A2D84(0xA9010000);
-        } else if ((*buttons >> 5) & 1) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.analog, 5)) {
             t = sel - 1;
             sel = WRAP(t);
             fn_1_A2D84(0xA9010000);
@@ -500,13 +481,11 @@ void fn_1_12B664(s16 idx, MachineMenu *obj, MachinePlayerState *slots)
             }
         }
         old = sel;
-        buttons = &lbl_1_bss_9F8[0].held.buttons;
-        buttons += (s32)idx * 10;
-        if ((*(buttons += 9) >> 8) & 1) {
+        if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 8)) {
             t = sel + 1;
             sel = WRAP(t);
         }
-        if ((*buttons >> 9) & 1) {
+        if (PAD_BIT(lbl_1_bss_9F8[idx].repeat.analog, 9)) {
             t = sel - 1;
             sel = WRAP(t);
         }
@@ -541,37 +520,12 @@ void fn_1_12B664(s16 idx, MachineMenu *obj, MachinePlayerState *slots)
     }
 
     if (obj->slots[idx].id == 0x31) {
-        n = (s16)(fn_1_8623C());
-        big = (Big_12B664 *)fn_1_36AD0();
-        c = sel % 4;
-        {
-            struct { s16 value; } outer;
-            for (outer.value = 0; outer.value < 3; outer.value++) {
-                for (m.value = 0; m.value < 1; m.value++) {
-                    big[n].pairs[outer.value].unk_4[m.value] = fn_1_151BE8(big[n].pairs[outer.value].unk_0, c + m.value);
-                }
-            }
-        }
+        fn_1_12B4EC(fn_1_8623C(), sel);
     } else if (obj->slots[idx].id > 0x28) {
         if (obj->flags & 0x40000000) {
-            n = (s16)(fn_1_8623C());
-            big = (Big_12B664 *)fn_1_36AD0();
-            big += n;
-            src = lbl_1_bss_8B2E0.colors[n][(s16)(sel % 4)];
-            for (k = 0; k < 3; k++) {
-                for (m.value = 0; m.value < 1; m.value++) {
-                    big->pairs[k].unk_4[m.value] = src[k];
-                }
-            }
+            fn_1_12B5B4(fn_1_8623C(), sel);
         } else {
-            big = (Big_12B664 *)fn_1_36AD0();
-            big += idx;
-            src = lbl_1_bss_8B2E0.colors[idx][(s16)(sel % 4)];
-            for (k = 0; k < 3; k++) {
-                for (m.value = 0; m.value < 1; m.value++) {
-                    big->pairs[k].unk_4[m.value] = src[k];
-                }
-            }
+            fn_1_12B5B4(idx, sel);
         }
     }
     obj->slots[idx].selection = 1 << sel;
@@ -654,22 +608,11 @@ char lbl_1_data_40BC0[] = "SelS_MiniStageDisp";
 #include "game/pad.h"
 
 typedef struct {
-    u8 pad_0[0x8];
-    /* re-read at every test: the pad state is refreshed asynchronously */
-    volatile u16 held;
-    u8 pad_A[0x6];
-    u16 repeat;
-    u16 trigger;
-} fn_1_12BB18_Input;
-
-typedef struct {
     s8 x;
     u8 pad_1[0xF];
 } fn_1_12BB18_Stick;
 
-#define FN_1_12BB18_INPUT ((fn_1_12BB18_Input *)&lbl_1_bss_9F8)
 #define FN_1_12BB18_STICK ((fn_1_12BB18_Stick *)lbl_1_bss_A48)
-#define FN_1_12BB18_BIT(v, n) (((v) >> (n)) & 1)
 
 s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, MachineMenu *data,
                 MachinePlayerState *states, s32 force) {
@@ -697,7 +640,7 @@ s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, MachineMenu *data,
         }
         if (st->state == 0) {
             if (PPC_RLWNM(data->mask, (i + 1) & 31, 31, 31) &&
-                FN_1_12BB18_BIT(FN_1_12BB18_INPUT[i].held, 9) &&
+                PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 9) &&
                 (!(lbl_1_bss_8B3A0.unk_94 & 0x40000000) || (lbl_1_bss_8B3A0.unk_94 & 0x4000))) {
                 if (lbl_1_bss_960 == 1) {
                     fn_1_A2D84(0xA9010200);
@@ -707,7 +650,7 @@ s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, MachineMenu *data,
             fn_1_12E0B8(i, id, car, (Fn12E0B8_Car *)car2, 1, lbl_1_data_407BC, 3);
         } else {
             lbl_1_bss_8B3A0.unk_129 = 0;
-            if (FN_1_12BB18_BIT(FN_1_12BB18_INPUT[i].held, 9) &&
+            if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 9) &&
                 (!(lbl_1_bss_8B3A0.unk_94 & 0x40000000) || (lbl_1_bss_8B3A0.unk_94 & 0x4000))) {
                 fn_1_12E0B8(i, id, car, (Fn12E0B8_Car *)car2, 0, lbl_1_data_407BC, 3);
                 fn_1_12C0EC((fn_1_12C0EC_FnData *)st);
@@ -720,11 +663,11 @@ s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, MachineMenu *data,
                 continue;
             } else if (st->state == 1) {
                 if (!(lbl_1_bss_8B3A0.unk_94 & 0x80000000)) {
-                    if (FN_1_12BB18_BIT(FN_1_12BB18_INPUT[i].held, 8) &&
+                    if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 8) &&
                         (force != 0 || fn_1_467F4() == 0)) {
                         st->state = 2;
                     }
-                } else if (FN_1_12BB18_BIT(FN_1_12BB18_INPUT[i].held, 8)) {
+                } else if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 8)) {
                     st->state = 2;
                 }
                 if (st->state == 2) {
@@ -741,26 +684,26 @@ s32 fn_1_12BB18(Fn12E0B8_Car *cars, fn_1_12BB18_Car2 *cars2, MachineMenu *data,
             delta = (x < 0) ? -2 : 2;
         } else if (PPC_ABS(x) > 40) {
             delta = (x < 0) ? -1 : 1;
-        } else if (FN_1_12BB18_BIT(FN_1_12BB18_INPUT[i].trigger, 0)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 0)) {
             delta = -1;
-        } else if (FN_1_12BB18_BIT(FN_1_12BB18_INPUT[i].trigger, 1)) {
+        } else if (PAD_BIT(lbl_1_bss_9F8[i].repeat.analog, 1)) {
             delta = 1;
         } else {
             delta = 0;
         }
         level = data->level[i] + delta;
         (&lbl_1_bss_8B3A0.unk_9F)[i] = (level < 0) ? 0 : ((level > 100) ? 100 : level);
-        if (FN_1_12BB18_BIT(FN_1_12BB18_INPUT[i].repeat, 0)) {
+        if (PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 0)) {
             level = (&lbl_1_bss_8B3A0.unk_9F)[i] - 1;
             (&lbl_1_bss_8B3A0.unk_9F)[i] = (level < 0) ? 0 : ((level > 100) ? 100 : level);
         }
-        if (FN_1_12BB18_BIT(FN_1_12BB18_INPUT[i].repeat, 1)) {
+        if (PAD_BIT(lbl_1_bss_9F8[i].repeat.buttons, 1)) {
             level = (&lbl_1_bss_8B3A0.unk_9F)[i] + 1;
             (&lbl_1_bss_8B3A0.unk_9F)[i] = (level < 0) ? 0 : ((level > 100) ? 100 : level);
         }
         fn_1_A5344((&lbl_1_bss_8B3A0.unk_9F)[i], i);
         fn_1_12B664(i, data, st);
-        if (FN_1_12BB18_BIT(FN_1_12BB18_INPUT[i].held, 8) || fn_1_12F228() != 0) {
+        if (PAD_BIT(lbl_1_bss_9F8[i].pressed.buttons, 8) || fn_1_12F228() != 0) {
             if (st->state == 0) {
                 fn_1_12F1E8(0);
                 st->state = 1;
