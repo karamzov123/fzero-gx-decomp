@@ -429,145 +429,93 @@ static void draw_press_start(void) {
     fn_1_52088();
 }
 
-/* Tiled 16x16 I8 offset; out-of-range tile bases select byte zero. */
-inline static s32 fire_texel_offset(u32 x, u32 y, u32 buf)
-{
-  u32 t = ((x / 8) + ((y / 4) * 2)) * 32;
-  u32 column = x % 8;
-  return (t > 255) ? (0) : (((((y % 4) * 8) + t) + column) + (buf * 256));
+/* Byte offset of a texel in the tiled 16x16 I8 fire texture; buf picks the buffer.
+   Tiles past the end of a buffer give texel zero. */
+static inline u32 fire_offset(u32 x, u32 y, u32 buf) {
+    u32 tile = ((x / 8) + (y / 4) * 2) * 32;
+    u32 tile_x = x % 8;
+    u32 tile_y = y % 4;
+
+    return tile > 255 ? 0 : tile + tile_y * 8 + tile_x + buf * 256;
 }
 
-inline static s32 fire_row_offset(u32 x, u32 tile_y, u32 row, u32 buf)
-{
-  u32 t;
-  u32 column;
-  t = ((x / 8) + tile_y) * 32;
-  column = x % 8;
-  return (t > 255) ? (0) : (((t + row) + column) + (buf * 256));
-}
+/* Advances the fire texture one frame and sets up the stages that draw it over the logo. */
+void fn_8_0(const FontDrawPacket *packet, FontVertex *vertices) {
+    u32 y;
+    u32 x;
+    s32 heat;
+    u32 i;
+    u32 texel;
+    u32 next;
+    u32 tex_obj[8];
 
-inline static s32 fire_row_byte_offset(u32 x, u32 tile_y, u32 row, u32 buf)
-{
-  u32 t;
-  u32 column;
-  t = ((x / 8) + tile_y) * 32;
-  column = x % 8;
-  return (t > 255) ? (0) : (((t + row) + column) + buf);
-}
+    fn_80074660(2);
+    fn_80073678(3);
+    fn_80073898(0);
+    fn_800729B0(0, 0, 1, 2, 3);
+    fn_800729B0(1, 0, 0, 0, 2);
+    fn_80073C6C(1);
+    fn_800745A4(0, 1, 4, 60, 0, 125);
+    fn_80072AB0(1, 0, 1);
+    fn_800734A8(1, 0, 0, 4);
+    fn_80072C24(1, 8, 9, 8, 15);
+    fn_80072D64(1, 8, 0, 0, 1, 3);
+    fn_80072CC4(1, 7, 7, 7, 0);
+    fn_80072E20(1, 0, 0, 0, 1, 0);
+    next = (lbl_8_bss_C ^ 1) * 256;
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_loop_invariants off
-void fn_8_0(const FontDrawPacket *packet, FontVertex *vertices)
-{
-  u32 src;
-  s32 v;
-  u32 y;
-  struct
-  {
-    u32 value;
-  } tile_below;  /* WARNING: compiler-diff device, not original code (one-field carrier) */
-  struct
-  {
-    u32 value;
-  } tile_above;  /* WARNING: compiler-diff device, not original code (one-field carrier) */
-  struct
-  {
-    u32 value;
-  } tile_y;  /* WARNING: compiler-diff device, not original code (one-field carrier) */
-  struct
-  {
-    u32 value;
-  } i;  /* WARNING: compiler-diff device, not original code (one-field carrier) */
-  u32 next;
-  u32 tex_obj[8];
-  fn_80074660(2);
-  fn_80073678(3);
-  fn_80073898(0);
-  fn_800729B0(0, 0, 1, 2, 3);
-  fn_800729B0(1, 0, 0, 0, 2);
-  fn_80073C6C(1);
-  fn_800745A4(0, 1, 4, 60, 0, 125);
-  fn_80072AB0(1, 0, 1);
-  fn_800734A8(1, 0, 0, 4);
-  fn_80072C24(1, 8, 9, 8, 15);
-  fn_80072D64(1, 8, 0, 0, 1, 3);
-  fn_80072CC4(1, 7, 7, 7, 0);
-  fn_80072E20(1, 0, 0, 0, 1, 0);
-  next = (lbl_8_bss_C ^ 1) * 256;
-  {
-    u32 seed_x;
-    for (seed_x = 0; seed_x < 16; seed_x++)
-    {
-      i.value = fire_texel_offset(seed_x, 14, lbl_8_bss_C);
-      if ((seed_x % 8) == (OSGetTick() & 7))
-      {
-        v = 255;
-      }
-      else
-        if (i.value[lbl_8_bss_20] > 40)
-      {
-        v = i.value[lbl_8_bss_20] - 40;
-      }
-      else
-      {
-        v = 0;
-      }
-      lbl_8_bss_20[i.value] = v;
-      lbl_8_bss_20[fire_texel_offset(seed_x, 15, lbl_8_bss_C)] = 0;
-    }
-
-  }
-  {
-    src = lbl_8_bss_C;
-    for (y = 1; y < 15; y++)
-    {
-      tile_y.value = (y / 4) * 2;
-      tile_below.value = ((y + 1) / 4) * 2;
-      tile_above.value = ((y - 1) / 4) * 2;
-      {
-        u32 col;
-        for (col = 0; col < 16; col++)
-        {
-          u32 center = fire_row_offset(col, tile_y.value, (y % 4) * 8, src);
-          u32 right = fire_row_offset(col + 1, tile_y.value, (y % 4) * 8, src);
-          u32 left = fire_row_offset(col - 1, tile_y.value, (y % 4) * 8, src);
-          u32 below = fire_row_offset(col, tile_below.value, ((y + 1) % 4) * 8, src);
-          u32 above = fire_row_offset(col, tile_above.value, ((y - 1) % 4) * 8, src);
-          v = (lbl_8_bss_20[center] + lbl_8_bss_20[right] + lbl_8_bss_20[left]) * 2;
-          v += lbl_8_bss_20[below] + lbl_8_bss_20[above];
-          v = (v * 9) / 64;
-          if (v > 255)
-          {
-            v = 255;
-          }
-          lbl_8_bss_20[fire_row_offset(col, tile_above.value, ((y - 1) % 4) * 8, src ^ 1)] = v;
+    /* the bottom rows: one hot texel in eight, the others cool down */
+    for (i = 0; i < 16; i++) {
+        texel = fire_offset(i, 14, lbl_8_bss_C);
+        if (i % 8 == (OSGetTick() & 7)) {
+            heat = 255;
+        } else if (lbl_8_bss_20[texel] > 40) {
+            heat = lbl_8_bss_20[texel] - 40;
+        } else {
+            heat = 0;
         }
-
-      }
+        lbl_8_bss_20[texel] = heat;
+        lbl_8_bss_20[fire_offset(i, 15, lbl_8_bss_C)] = 0;
     }
 
-  }
-  DCFlushRange(lbl_8_bss_20 + next, 256);
-  GXInitTexObj(tex_obj, lbl_8_bss_20 + next, 16, 16, 1, 2, 2, 0);
-  fn_80073778(tex_obj, 1);
-  lbl_8_bss_C ^= 1;
-  lbl_8006DAEC();
-  lbl_8006D7F4(0.0f, 0.4f, 0.0f);
-  lbl_8006E15C(3.5f, 0.67f, 1.0f);
-  GXLoadTexMtxImm(lbl_801A6D00, 30, 1);
-  GXLoadTexMtxImm(lbl_801A6D00, 64, 0);
-  lbl_8006DB30();
-  fn_80072AB0(2, 0, 0);
-  fn_800745A4(1, 1, 4, 30, 0, 125);
-  fn_80073C6C(2);
-  fn_800734A8(2, 1, 1, 4);
-  fn_80072C24(2, 15, 8, 6, 0);
-  fn_80072D64(2, 1, 0, 0, 1, 0);
-  fn_80072CC4(2, 7, 7, 7, 0);
-  fn_80072E20(2, 0, 0, 0, 1, 0);
-}
+    /* every texel becomes the weighted mean of its neighbours, one row up in the other buffer */
+    for (y = 1; y < 15; y++) {
+        for (x = 0; x < 16; x++) {
+            s32 center = fire_offset(x, y, lbl_8_bss_C);
+            s32 right = fire_offset(x + 1, y, lbl_8_bss_C);
+            s32 left = fire_offset(x - 1, y, lbl_8_bss_C);
+            s32 below = fire_offset(x, y + 1, lbl_8_bss_C);
+            s32 above = fire_offset(x, y - 1, lbl_8_bss_C);
 
-#pragma opt_loop_invariants reset
+            heat = (lbl_8_bss_20[center] + lbl_8_bss_20[right] + lbl_8_bss_20[left]) * 2;
+            heat += lbl_8_bss_20[below] + lbl_8_bss_20[above];
+            heat = heat * 9 / 64;
+            if (heat > 255) {
+                heat = 255;
+            }
+            lbl_8_bss_20[fire_offset(x, y - 1, lbl_8_bss_C ^ 1)] = heat;
+        }
+    }
+
+    DCFlushRange(lbl_8_bss_20 + next, 256);
+    GXInitTexObj(tex_obj, lbl_8_bss_20 + next, 16, 16, 1, 2, 2, 0);
+    fn_80073778(tex_obj, 1);
+    lbl_8_bss_C ^= 1;
+    lbl_8006DAEC();
+    lbl_8006D7F4(0.0f, 0.4f, 0.0f);
+    lbl_8006E15C(3.5f, 0.67f, 1.0f);
+    GXLoadTexMtxImm(lbl_801A6D00, 30, 1);
+    GXLoadTexMtxImm(lbl_801A6D00, 64, 0);
+    lbl_8006DB30();
+    fn_80072AB0(2, 0, 0);
+    fn_800745A4(1, 1, 4, 30, 0, 125);
+    fn_80073C6C(2);
+    fn_800734A8(2, 1, 1, 4);
+    fn_80072C24(2, 15, 8, 6, 0);
+    fn_80072D64(2, 1, 0, 0, 1, 0);
+    fn_80072CC4(2, 7, 7, 7, 0);
+    fn_80072E20(2, 0, 0, 0, 1, 0);
+}
 
 /* The fire logo: the burning pass, then the plain logo over it. */
 static void draw_logo(f32 alpha) {
