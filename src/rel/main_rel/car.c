@@ -829,6 +829,7 @@ typedef struct {
     u8 unk_81A0;
     u8 pad_81A1[0x3];
     Fn1_82C70_Part unk_81A4[3];
+    u8 pad_81BC[0x4];
 } Fn1_82C70_Record;
 
 /* fn_1_82C70 */
@@ -7159,6 +7160,13 @@ void *fn_1_82EDC(s16 arg0, s16 arg1, void *arg2) {
 /* fzgx:end fn_1_82EDC */
 
 /* fzgx:begin fn_1_83070 */
+/* the name of a custom machine, built from its three parts */
+
+static inline char *machine_name(Fn1_82C70_Record *record, char *name)
+{
+    return fn_1_14FEAC(record->unk_81A4[0].unk_0, record->unk_81A4[1].unk_0, record->unk_81A4[2].unk_0, name, 0);
+}
+
 CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
 {
     s8 selection[4];
@@ -7168,7 +7176,7 @@ CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
     CarBody *car;
     u32 j;
     s16 playerIndex;
-    u8 *savedata;
+    Fn1_82C70_Record *savedata;
     u32 size;
 
     lbl_1_bss_6D864 = 0;
@@ -7194,7 +7202,7 @@ CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
         }
         car->unk_498 = fn_1_45D0((void *)lbl_801A6410, 0x194, lbl_1_data_1FFF0, 0x8EF);
         car->unk_49C = fn_1_45D0((void *)lbl_801A6410, 0x1FC, lbl_1_data_1FFF0, 0x8F0);
-        savedata = ((u8 *)fn_1_36AD0());
+        savedata = fn_1_36AD0();
         playerIndex = 0;
         fn_1_81808(selection);
         for (j = 0; j < 4; j++) {
@@ -7207,11 +7215,11 @@ CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
         fn_1_2277C(car, &desc);
         if (items[i].type >= 41) {
 #if VERSION == VERSION_JPN
-            u8 *machine = savedata + i * 0x81C0; /* the car index, not the player's: fixed in the later versions */
+            /* the car index, not the player's: fixed in the later versions */
+            strncpy(car->name, machine_name(&savedata[i], name), 31);
 #else
-            u8 *machine = savedata + playerIndex * 0x81C0;
+            strncpy(car->name, machine_name(&savedata[playerIndex], name), 31);
 #endif
-            strncpy(car->name, fn_1_14FEAC(machine[0x81A4], machine[0x81AC], machine[0x81B4], name, 0), 31);
             car->name[31] = 0;
         }
         for (j = 0; j < 4; j++) {
@@ -10547,7 +10555,6 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
     f32 *m;
     s32 bad;
     s32 corner;
-    CarCorner *c;
     s32 count;
     s32 cp0;
     s32 cp1;
@@ -10556,7 +10563,6 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
     u32 k;
     s32 hit;
     u32 j;
-    u8 *q;
     s32 next;
     s32 n;
     u32 tb;
@@ -10574,6 +10580,8 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
     register f32 dot2;
     u32 bits;
     s32 branch;
+    u8 *q;
+    CarCorner *c;
     f32 dist;
     f32 x;
     f32 len;
