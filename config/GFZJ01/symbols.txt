@@ -1997,6 +1997,7 @@ sscanf = .text:0x80081324; // type:function
 strstr = .text:0x80082428; // type:function
 strtok = .text:0x800824A4; // type:function
 strrchr = .text:0x800826FC; // type:function
+strchr = .text:0x80082760; // type:function size:0x30 scope:global
 strncmp = .text:0x800827CC; // type:function
 strcmp = .text:0x80082834; // type:function
 strncat = .text:0x8008297C; // type:function
