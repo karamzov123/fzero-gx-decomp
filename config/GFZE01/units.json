@@ -3259,9 +3259,14 @@
     "source": "dol/ax/DSPCode.c",
     "symbols": [],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_next_for": {
+      "GFZP01": {
+        ".data": "lbl_80128160"
+      }
+    }
   },
   {
     "module": "main",
@@ -3594,7 +3599,12 @@
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".data": "lbl_8012AA60"
+      }
+    }
   },
   {
     "module": "main",
@@ -3807,7 +3817,7 @@
       "lbl_801A6D30"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "data": true,
     "mw_version": null,
     "extra_cflags": []
