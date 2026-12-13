@@ -41263,7 +41263,7 @@
   {
    "symbol": "fn_8008580C",
    "module": "main",
-   "unit": "dol/fn_8008580C.c",
+   "unit": "dol/runtime/uart_console_io.c",
    "addr": 2148030476,
    "size": 8,
    "status": "matched",
@@ -41280,7 +41280,7 @@
   {
    "symbol": "fn_80085814",
    "module": "main",
-   "unit": "dol/fn_8008580C.c",
+   "unit": "dol/runtime/uart_console_io.c",
    "addr": 2148030484,
    "size": 208,
    "status": "matched",

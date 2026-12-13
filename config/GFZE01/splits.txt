@@ -84,7 +84,7 @@ dol/adx/adx_bsps.c:
 dol/adx/adx_amp.c:
 	.text       start:0x80046508 end:0x80046718 align:4
 
-dol/fn_8008580C.c:
+dol/runtime/uart_console_io.c:
 	.text       start:0x8008580C end:0x800858E4 align:4
 	.sbss       start:0x801A6DE8 end:0x801A6DF0 align:8
 

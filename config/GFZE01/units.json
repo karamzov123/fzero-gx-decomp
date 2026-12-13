@@ -4152,7 +4152,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8008580C.c",
+    "source": "dol/runtime/uart_console_io.c",
     "symbols": [
       "fn_8008580C",
       "fn_80085814",
