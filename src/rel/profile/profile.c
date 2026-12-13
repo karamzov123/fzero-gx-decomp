@@ -3300,8 +3300,6 @@ s32 fn_16_1A24(void) {
 /* fzgx:end fn_16_1A24 */
 
 /* fzgx:begin fn_16_1D18 */
-/* WARNING: compiler-diff device, not original code: 116 diff lines without it (remeasured 2026-12-11 with opt_common_subs off kept) */
-#pragma opt_propagation off
 #include "rel/profile/profile_modes.h"
 
 /* --- rel/profile/fn_16_1D18.c --- */
@@ -3319,60 +3317,57 @@ extern void fn_1_80270(void *,void *);
 extern void fn_800713E0(void *,u32);
 extern void fn_1_8019C(void *);
 extern void fn_1_47F74(s32);
-/* WARNING: compiler-diff device, not original code: 53 diff lines without it: retail recomputes lbl_16_bss_220 + offset for the handle store after the call instead of reusing entry */
-#pragma opt_common_subs off
+/* loads machine index into its table entry and draws it once with its default parameters */
+static inline void profileLoadMachine(s16 index) {
+    struct Entry *machines = (struct Entry *)lbl_16_bss_220;
+    struct Entry *entry;
+    struct Params params;
+
+    entry = &((struct Entry *)lbl_16_bss_220)[index];
+    machines[index].handle = (s16)fn_1_80CC4(index, 0, 0, entry);
+    fn_80008BEC(&params, 0, sizeof(params));
+    params.b = index;
+    params.c = 0;
+    params.d = 15;
+    params.a = index;
+    fn_1_12AB38(lbl_16_data_82D24);
+    fn_1_80270(&params, entry);
+    fn_1_12AB38(lbl_16_data_82D30);
+}
+
 void fn_16_1D18(void) {
-struct ProfileState *state;
-struct Entry *entry;
-s16 index;
-s32 offset;
-struct Params params;
-fn_1_435C(lbl_16_bss_150);
-fn_1_4A00(1,15,lbl_16_bss_150);
-lbl_16_bss_B0B4=0;
-lbl_16_data_82B00=fn_1_3F8C("MachineProfileDisp",fn_16_6B24,NULL,8);
-state=&lbl_1_bss_8B614;
-index=state->unk_C;
-lbl_16_bss_21C=-1;
-state->unk_10=0.0f;
-state->unk_14=0.87843137f;
-state->unk_18=-11.0f;
-state->unk_1C=0.0f;
-state->unk_20=0.87843137f;
-state->unk_24=0.0f;
-state->unk_28=330;
-state->unk_2A=330;
-offset=index*0x440;
-entry=(struct Entry *)((u8 *)lbl_16_bss_220+offset);
-((struct Entry *)((u8 *)lbl_16_bss_220+offset))->handle=(s16)fn_1_80CC4(index,0,0,entry);
-fn_80008BEC(&params,0,32);
-params.b=index;
-params.c=0;
-params.d=15;
-params.a=index;
-fn_1_12AB38(lbl_16_data_82D24);
-fn_1_80270(&params,entry);
-fn_1_12AB38(lbl_16_data_82D30);
-{
-struct ProfileState *second = &lbl_1_bss_8B614;
-s32 off = state->unk_C*0x440;
-u8 *objects = (u8 *)lbl_16_bss_220+0x338;
-fn_800713E0(*(void **)(objects+off+second->unk_5Cs*12),((struct Entry *)((u8 *)lbl_16_bss_220+off))->items[second->unk_30]);
-fn_1_8019C(*(void **)(objects+state->unk_C*0x440+second->unk_5Cs*12));
+    struct ProfileState *state;
+    /* the model columns of the machine table, one table entry apart */
+    void *(*objects)[sizeof(struct Entry) / sizeof(void *)];
+
+    fn_1_435C(lbl_16_bss_150);
+    fn_1_4A00(1, 15, lbl_16_bss_150);
+    lbl_16_bss_B0B4 = 0;
+    lbl_16_data_82B00 = fn_1_3F8C("MachineProfileDisp", fn_16_6B24, NULL, 8);
+    state = &lbl_1_bss_8B614;
+    lbl_16_bss_21C = -1;
+    state->unk_10 = 0.0f;
+    state->unk_14 = 0.87843137f;
+    state->unk_18 = -11.0f;
+    state->unk_1C = 0.0f;
+    state->unk_20 = 0.87843137f;
+    state->unk_24 = 0.0f;
+    state->unk_28 = 330;
+    state->unk_2A = 330;
+    profileLoadMachine(state->unk_C);
+    objects = (void *(*)[sizeof(struct Entry) / sizeof(void *)])(lbl_16_bss_220 + 0x338);
+    fn_800713E0(objects[state->unk_C][lbl_1_bss_8B614.unk_5Cs * 3],
+                ((struct Entry *)lbl_16_bss_220)[state->unk_C].items[lbl_1_bss_8B614.unk_30]);
+    fn_1_8019C(objects[state->unk_C][lbl_1_bss_8B614.unk_5Cs * 3]);
+    fn_1_47F74(lbl_16_data_82B54[state->unk_C]);
+    lbl_1_bss_8B614.unk_4C = 0;
+    lbl_1_bss_8B614.unk_4C |= 0x80000000;
+    lbl_1_bss_8B614.unk_4C |= 0x10000000;
+    lbl_1_bss_8B614.unk_50u = 1;
+    lbl_1_bss_8B614.unk_52u = 0;
+    lbl_1_bss_8B614.unk_54u = 15;
+    lbl_1_bss_8B614.unk_2C = 0;
 }
-{
-fn_1_47F74(lbl_16_data_82B54[state->unk_C]);
-}
-lbl_1_bss_8B614.unk_4C=0;
-lbl_1_bss_8B614.unk_4C|=0x80000000;
-lbl_1_bss_8B614.unk_4C|=0x10000000;
-lbl_1_bss_8B614.unk_50u=1;
-lbl_1_bss_8B614.unk_52u=0;
-lbl_1_bss_8B614.unk_54u=15;
-lbl_1_bss_8B614.unk_2C=0;
-}
-#pragma opt_common_subs reset
-#pragma opt_propagation reset
 /* fzgx:end fn_16_1D18 */
 
 /* fzgx:begin fn_16_1F1C */
