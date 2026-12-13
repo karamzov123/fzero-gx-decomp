@@ -41467,7 +41467,7 @@
   {
    "symbol": "fn_80087E58",
    "module": "main",
-   "unit": "dol/fn_80087E58.c",
+   "unit": "dol/runtime/s_copysign.c",
    "addr": 2148040280,
    "size": 40,
    "status": "matched",

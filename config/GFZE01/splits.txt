@@ -1178,7 +1178,7 @@ dol/runtime/k_tan.c:
 	.rodata     start:0x800955E0 end:0x80095648 align:8
 	.sdata2     start:0x801A7870 end:0x801A78A8 align:8
 
-dol/fn_80087E58.c:
+dol/runtime/s_copysign.c:
 	.text       start:0x80087E58 end:0x80087E80 align:4
 
 dol/fn_80087E80.c:
