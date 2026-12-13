@@ -384,8 +384,7 @@ void fn_1_FBEA8(void) {
 
 
 typedef struct {
-    /* WARNING: compiler-diff device, not original code */
-    volatile s32 count;  // 0x0: snapshot count must be read before configuring layers
+    s32 count;  // 0x0
     s32 x;      // 0x4
     s32 tex;    // 0x8
     s32 y;      // 0xc
@@ -418,8 +417,7 @@ void fn_1_FBFE4(CasState *state) {
     u8 i;
     CasOwner *owner;
     s32 j;
-    /* WARNING: compiler-diff device, not original code */
-    struct { s32 value; } count;
+    int count;
     CasEntry *entry;
     s32 k;
     CasLayer *layer;
@@ -437,9 +435,9 @@ void fn_1_FBFE4(CasState *state) {
         if (owner->id != entry->id) {
             continue;
         }
-        count.value = base.count;
+        count = base.count;
         for (j = 0; j < 3; j++) {
-            k = count.value - j - 1;
+            k = count - j - 1;
             if (k < 0) {
                 continue;
             }

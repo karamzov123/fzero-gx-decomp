@@ -334,7 +334,7 @@ void fn_1_FAB40(void) {
                 (record->flags & lbl_1_data_2A7E0.unk_4C)) {
                 if (mathutil_vec_distance_sq(&pos, &record->origin) < 490000.0f && fn_1_54E34(&record->origin, 20.0f)) {
                     selected = 0;
-                    goto done;
+                    goto done; /* goto: leaves both loops at the first near object */
                 }
             }
         }
