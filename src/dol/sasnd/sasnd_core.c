@@ -77,6 +77,8 @@ extern void fn_800657F4(u8);
 extern s32 fn_80069CE4(u32, s32, s16);
 extern void fn_8006A1F8(void);
 
+extern const u16 lbl_80092C38[132];
+extern const s16 *const lbl_801A7348;
 extern u32 lbl_801A6410;
 SndFx3 lbl_801932A8;
 SndFx3 lbl_80193308;
@@ -95,24 +97,6 @@ BOOL lbl_801A6C78;
 static const char lbl_80092BD8[] = "\nsasnd Ver 1.13h Build:Jul  1 2003 21:06:15\n";
 static const char lbl_80092C08[] = "Cannot open %s";
 static const char lbl_80092C18[] = "Not Sound Allocation Size %d";
-static const u16 lbl_80092C38[132] = {
-    0xA3D7, 0x6D3A, 0x51EB, 0x4189, 0x369D, 0x2ECF, 0x28F5, 0x2468, 0x20C4, 0x1DCA, 0x1B4E, 0x1934,
-    0x1767, 0x15D8, 0x147A, 0x1346, 0x1234, 0x113F, 0x1062, 0x0F9A, 0x0EE5, 0x0E3F, 0x0DA7, 0x0D1B,
-    0x0C9A, 0x0C22, 0x0BB3, 0x0B4C, 0x0AEC, 0x0A92, 0x0A3D, 0x09EE, 0x09A3, 0x095C, 0x091A, 0x08D8,
-    0x089F, 0x0866, 0x0831, 0x07EE, 0x07CD, 0x079E, 0x0772, 0x0748, 0x071F, 0x06F8, 0x06D3, 0x06AF,
-    0x068D, 0x066C, 0x064D, 0x062E, 0x0611, 0x05F5, 0x05D9, 0x05BF, 0x05A6, 0x058D, 0x0576, 0x055F,
-    0x0549, 0x0533, 0x051E, 0x050A, 0x04F7, 0x04E4, 0x04D1, 0x04BF, 0x04AE, 0x049D, 0x048D, 0x047D,
-    0x046D, 0x045E, 0x044F, 0x0441, 0x0433, 0x0425, 0x0418, 0x040B, 0x03FF, 0x03F2, 0x03E6, 0x03DA,
-    0x03CF, 0x03C4, 0x03B9, 0x03AE, 0x03A4, 0x0399, 0x038F, 0x0386, 0x037C, 0x0373, 0x0369, 0x0360,
-    0x0357, 0x034F, 0x0346, 0x033E, 0x0336, 0x032E, 0x0326, 0x031E, 0x0317, 0x030F, 0x0308, 0x0301,
-    0x02FA, 0x02F3, 0x02EC, 0x02E6, 0x02DF, 0x02D9, 0x02D3, 0x02CC, 0x02C6, 0x02C0, 0x02BB, 0x02B5,
-    0x02AF, 0x02AA, 0x02A4, 0x029F, 0x0299, 0x0294, 0x028F, 0x028A, 0x0000, 0x0000, 0x0000, 0x0000
-};
-/* 4,200 signed 16-bit samples of concatenated oscillator waveforms: a 64-sample sine cycle at the
- * start, a sawtooth ramp at +0x440, noise, and a constant tail. It is copied to ARAM at init. */
-static const s16 lbl_80092D40[4200] = {
-#include "sasnd/wave_table.inc"
-};
 const char *const lbl_801A7328 = lbl_80092BD8;
 u8 lbl_801A6608[4] = {0xFF, 0xFF, 0xFF, 0xFF};
 
@@ -1166,8 +1150,6 @@ void fn_80067F68(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
     fn_8006A1F8();
 }
 
-const s16 *const lbl_801A7348 = lbl_80092D40;
-
 s32 fn_80068BFC(u32 arg0,u32 arg1,u32 arg2,u32 arg3,u32 arg4,u32 arg5) {
     BOOL enabled;
     u32 *buffer;
@@ -1437,7 +1419,18 @@ void fn_800692A4(u32 arg0) {
     }
 }
 
-static inline void fn_8006953C_loop1(u32 cmd) {
+static inline void PauseSeq(u32 cmd) {
+    u8 i;
+
+    for (i = 0; i < 16; i++) {
+        if ((cmd & 0xF) == lbl_801A6C80->seq[i].chan && (s32)lbl_801A6C80->seq[i].flags != 0 &&
+            !(lbl_801A6C80->seq[i].flags2 & 0x80)) {
+            lbl_801A6C80->seq[i].flags |= 1;
+        }
+    }
+}
+
+static inline void ResumeSeq(u32 cmd) {
     u8 i;
             for (i = 0; i < 16; i++) {
                 if ((cmd & 0xF) == lbl_801A6C80->seq[i].chan && (s32)lbl_801A6C80->seq[i].flags != 0 &&
@@ -1447,7 +1440,7 @@ static inline void fn_8006953C_loop1(u32 cmd) {
             }
 }
 
-static inline void fn_8006953C_loop2(u32 cmd) {
+static inline void FadeOutSeq(u32 cmd) {
     u8 i;
     for (i = 0; i < 16; i++) {
         if ((s32)lbl_801A6C80->seq[i].flags != 0 && (lbl_801A6C80->seq[i].flags2 & 0x80) &&
@@ -1460,19 +1453,18 @@ static inline void fn_8006953C_loop2(u32 cmd) {
 }
 
 void fn_8006953C(u32 cmd) {
-    SndChan *fzgx_live;
     u8 idx;
     u8 *d;
     s8 found;
-    struct { u8 value; } i;
+    u8 i;
     u8 j;
     u8 hit;
     u32 *p;
     u32 ofs;
     u32 off;
     u8 *rec;
-    u32 sub;
     u8 *tbl;
+    u32 sub;
     u8 flags;
     u8 * rec_2;
 
@@ -1487,15 +1479,10 @@ void fn_8006953C(u32 cmd) {
             fn_800692A4(cmd);
             break;
         case 0x20000:
-            for (i.value = 0; i.value < 16; i.value++) {
-                if ((cmd & 0xF) == lbl_801A6C80->seq[i.value].chan && (s32)lbl_801A6C80->seq[i.value].flags != 0 &&
-                    !(lbl_801A6C80->seq[i.value].flags2 & 0x80)) {
-                    lbl_801A6C80->seq[i.value].flags |= 1;
-                }
-            }
+            PauseSeq(cmd);
             break;
         case 0x30000:
-            fn_8006953C_loop1(cmd);
+            ResumeSeq(cmd);
             break;
         case 0x60000:
             break;
@@ -1504,20 +1491,19 @@ void fn_8006953C(u32 cmd) {
             lbl_801A6C80->unk_448 = lbl_80092C38[((0x7F) & ((cmd >> 8)))];
             break;
         case 0xA0000:
-            fn_8006953C_loop2(cmd);
+            FadeOutSeq(cmd);
             break;
         }
         return;
     }
 
     hit = 0;
-    for (i.value = 0; i.value < 16; i.value++) {
-        fzgx_live = lbl_801A6C80->chan;
-        d = (u8 *)fzgx_live[i.value].bank;
+    for (i = 0; i < 16; i++) {
+        d = (u8 *)lbl_801A6C80->chan[i].bank;
         if (d == NULL) {
             continue;
         }
-        p = (u32 *)(d + 0x24);
+        p = &((SndBank *)d)->eventOffset;
         ofs = 4;
         tbl = (u8 *)(*p + (u32)d);
         for (j = 0; j <= tbl[0]; ofs += 4, j++) {
@@ -1528,7 +1514,7 @@ void fn_8006953C(u32 cmd) {
             }
         }
         if (hit) {
-            found = i.value;
+            found = i;
             break;
         }
     }
@@ -1547,33 +1533,33 @@ void fn_8006953C(u32 cmd) {
     idx = 0x7F;
     flags = rec_2[0];
     if (!(flags & 0x80)) {
-        for (i.value = 0; i.value < 16; i.value++) {
-            if ((s32)lbl_801A6C80->seq[i.value].flags != 0 && lbl_801A6C80->seq[i.value].chan == found &&
-                !(lbl_801A6C80->seq[i.value].flags2 & 0x80)) {
-                idx = i.value;
+        for (i = 0; i < 16; i++) {
+            if ((s32)lbl_801A6C80->seq[i].flags != 0 && lbl_801A6C80->seq[i].chan == found &&
+                !(lbl_801A6C80->seq[i].flags2 & 0x80)) {
+                idx = i;
                 break;
             }
         }
     } else if ((flags & 0x10) == 0x10) {
-        for (i.value = 0; i.value < 16; i.value++) {
-            if ((s32)lbl_801A6C80->seq[i.value].flags != 0 && (lbl_801A6C80->seq[i.value].flags2 & 0xF) == (flags & 0xF)) {
-                idx = i.value;
+        for (i = 0; i < 16; i++) {
+            if ((s32)lbl_801A6C80->seq[i].flags != 0 && (lbl_801A6C80->seq[i].flags2 & 0xF) == (flags & 0xF)) {
+                idx = i;
                 break;
             }
         }
     }
     if (idx == 0x7F) {
-        for (i.value = 0; i.value < 16; i.value++) {
-            if ((s32)lbl_801A6C80->seq[i.value].flags == 0) {
-                idx = i.value;
+        for (i = 0; i < 16; i++) {
+            if ((s32)lbl_801A6C80->seq[i].flags == 0) {
+                idx = i;
                 break;
             }
         }
     }
     if (idx == 0x7F) {
-        for (i.value = 0; i.value < 16; i.value++) {
-            if (lbl_801A6C80->seq[i.value].flags2 & 0x80) {
-                idx = i.value;
+        for (i = 0; i < 16; i++) {
+            if (lbl_801A6C80->seq[i].flags2 & 0x80) {
+                idx = i;
                 break;
             }
         }

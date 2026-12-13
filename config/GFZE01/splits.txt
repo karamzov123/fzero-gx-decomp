@@ -1070,11 +1070,15 @@ dol/runtime/abort_exit.c:
 
 dol/sasnd/sasnd_core.c:
 	.text       start:0x800658B4 end:0x80069B10 align:4
-	.rodata     start:0x80092BD8 end:0x80094E10 align:4
+	.rodata     start:0x80092BD8 end:0x80092C38 align:4
 	.bss        start:0x801932A8 end:0x80199670 align:4
 	.sdata      start:0x801A6608 end:0x801A6610 align:8
 	.sbss       start:0x801A6C78 end:0x801A6C88 align:4
-	.sdata2     start:0x801A7328 end:0x801A7350 align:8
+	.sdata2     start:0x801A7328 end:0x801A7348 align:8
+
+dol/sasnd/sasnd_table.c:
+	.rodata     start:0x80092C38 end:0x80094E10 align:8
+	.sdata2     start:0x801A7348 end:0x801A7350 align:8
 
 dol/runtime/strtold.c:
 	.text       start:0x80083E84 end:0x80084F1C align:4

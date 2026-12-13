@@ -1026,15 +1026,15 @@ void fn_8005DCEC(u16 *arg0, u8 arg1) {
         local_wave.loop_start = 0;
         if (n <= 42) {
             local_wave.offset2 = 200;
-            local_wave.loop_end = 99;
+            local_wave.loop_end = VERSION_SELECT(99, 100, 99);
             local_wave.offset = (n - 1) * 200;
         } else if (n <= 84) {
             local_wave.offset2 = 400;
-            local_wave.loop_end = 199;
+            local_wave.loop_end = VERSION_SELECT(199, 200, 199);
             local_wave.offset = (n - 43) * 200;
         } else {
             local_wave.offset2 = 100;
-            local_wave.loop_end = 49;
+            local_wave.loop_end = VERSION_SELECT(49, 50, 49);
             local_wave.offset = (n - 85) * 100;
         }
         wave = &local_wave;
@@ -1158,7 +1158,7 @@ void fn_8005DCEC(u16 *arg0, u8 arg1) {
         params.loop = 1;
         if (bps != 4) {
             loop_start = start + wave->loop_start;
-            loop_end = start + wave->loop_end;
+            loop_end = LOOP_END(start, wave);
             loop_ps[0] = 0;
             loop_ps[1] = 0;
             loop_ps[2] = 0;
@@ -1174,7 +1174,7 @@ void fn_8005DCEC(u16 *arg0, u8 arg1) {
         params.loop = 0;
         if (bps != 4) {
             loop_start = lbl_801A6C80->unk_1A4 / bps;
-            loop_end = start + wave->loop_end;
+            loop_end = LOOP_END(start, wave);
         } else {
             loop_start = lbl_801A6C80->unk_1A4 * 2 + 2;
             loop_end = start + wave->loop_end;
@@ -1332,20 +1332,20 @@ void fn_8005DCEC(u16 *arg0, u8 arg1) {
                 params2.loop = 1;
                 if (bps != 4) {
                     loop_start = start + wave->loop_start;
-                    loop_end = start + wave->loop_end;
+                    loop_end = LOOP_END(start, wave);
                 } else {
                     loop_start = start + wave->loop_start;
-                    loop_end = start + wave->loop_end;
+                    loop_end = LOOP_END(start, wave);
                 }
                 AXSetVoiceAdpcmLoop(lbl_801A6C80->voice[voice2].obj, loop_ps);
             } else {
                 params2.loop = 0;
                 if (bps != 4) {
                     loop_start = lbl_801A6C80->unk_1A4 / bps;
-                    loop_end = start + wave->loop_end;
+                    loop_end = LOOP_END(start, wave);
                 } else {
                     loop_start = lbl_801A6C80->unk_1A4 * 2;
-                    loop_end = start + wave->loop_end;
+                    loop_end = LOOP_END(start, wave);
                 }
             }
             params2.loop_hi = loop_start >> 16;
