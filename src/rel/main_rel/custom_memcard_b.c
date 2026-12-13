@@ -914,8 +914,6 @@ extern void fn_1_4965C(s32);
 extern void fn_1_495B0(s32);
 extern void fn_1_4CE48(f32 limit, const char *text);
 
-/* WARNING: compiler-diff device, not original code. 12 / 21 words without either pragma; the lab_t1 carrier is
- * needed under them (21). The tblA/tblB copies stand in for local initializers. */
 void fn_1_132FB4(void) {
     FontDrawPacket packet;
     char buf[17];
