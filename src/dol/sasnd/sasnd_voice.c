@@ -1001,8 +1001,9 @@ static inline SndWave *GetBankWave(u16 sample) {
 #define SRC_TYPE(note) 1
 #endif
 
-/* Articulator state of voice i. The accessor is inferred from the registers of fn_8005DCEC in 1.30; the other
- * functions of this file do not show it. */
+/* Articulator state of voice i.
+ * WARNING: compiler-diff device, not original code: only fn_8005DCEC uses it, and only 1.30 (PAL) needs it: with plain
+ * member access MWCC spills the envelope there, retail the pitch. The rest of the file does not match through it. */
 static inline void *VoiceEnv(SndState *state, s32 i) {
     return state->voice[i].env;
 }
