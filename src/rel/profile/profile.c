@@ -1,3 +1,5 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail has no fused multiply-add anywhere in this file. */
 #include "rel/profile/profile_modes.h"
 #include "types.h"
 #include "rel/profile/profile_state.h"
@@ -3479,24 +3481,37 @@ struct fn_16_20F4_BF0 {
 };
 extern struct fn_16_20F4_A48 lbl_1_bss_A48[];
 extern struct fn_16_20F4_BF0 lbl_1_bss_BF0[];
-/* WARNING: compiler-diff device, not original code: 14 diff lines without it */
-#pragma opt_propagation off
+/* keeps v in 0..max, jumping to the other end when it leaves the range */
+static inline s32 wrapIndex(s32 v, s32 max) {
+    s32 r;
+
+    if (v > max) {
+        r = 0;
+    } else {
+        r = max;
+        if (v >= 0) {
+            r = v;
+        }
+    }
+    return r;
+}
+
+static inline f32 clampRange(f32 v, f32 lo, f32 hi) {
+    if (v < lo) {
+        return lo;
+    }
+    if (v > hi) {
+        return hi;
+    }
+    return v;
+}
+
 s32 fn_16_20F4(void) {
     s32 idx = lbl_1_bss_8B614.unk_8;
     s16 flag = 0;
-    s32 a;
-    s32 b;
-    s32 t;
-    f32 v;
-    a = lbl_1_bss_8B614.unk_2A + lbl_1_bss_A48[idx].unk_0 / 20;
-    a = (a > 0x168) ? 0 : (a < 0 ? 0x168 : a);
-    lbl_1_bss_8B614.unk_2A = a;
-    b = lbl_1_bss_8B614.unk_28 + lbl_1_bss_A48[idx].unk_1 / 20;
-    b = (b > 0x168) ? 0 : (b < 0 ? 0x168 : b);
-    lbl_1_bss_8B614.unk_28 = b;
-    v = lbl_1_bss_8B614.unk_18 + (f32)(lbl_1_bss_BF0[idx].unk_C / 2.0f);
-    v = (v < -30.0f) ? -30.0f : (v > -6.0f ? -6.0f : v);
-    lbl_1_bss_8B614.unk_18 = v;
+    lbl_1_bss_8B614.unk_2A = wrapIndex(lbl_1_bss_8B614.unk_2A + lbl_1_bss_A48[idx].unk_0 / 20, 0x168);
+    lbl_1_bss_8B614.unk_28 = wrapIndex(lbl_1_bss_8B614.unk_28 + lbl_1_bss_A48[idx].unk_1 / 20, 0x168);
+    lbl_1_bss_8B614.unk_18 = clampRange(lbl_1_bss_8B614.unk_18 + lbl_1_bss_BF0[idx].unk_C / 2.0f, -30.0f, -6.0f);
     if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 4)) {
         fn_1_A2D84(0xA9010000);
         lbl_1_bss_8B614.unk_2C = lbl_1_bss_8B614.unk_2C != 1;
@@ -3508,9 +3523,7 @@ s32 fn_16_20F4(void) {
         flag--;
     }
     if (flag != 0) {
-        t = lbl_1_bss_8B614.unk_30 + flag;
-        t = (t > 3) ? 0 : (t < 0 ? 3 : t);
-        lbl_1_bss_8B614.unk_30 = t;
+        lbl_1_bss_8B614.unk_30 = wrapIndex(lbl_1_bss_8B614.unk_30 + flag, 3);
         fn_1_A2D84(0xA9010000);
     }
     if (PAD_BIT(lbl_1_bss_9F8[idx].pressed.buttons, 9)) {
@@ -3519,7 +3532,6 @@ s32 fn_16_20F4(void) {
     }
     return 0;
 }
-#pragma opt_propagation reset
 /* fzgx:end fn_16_20F4 */
 
 /* fzgx:begin fn_16_2328 */
