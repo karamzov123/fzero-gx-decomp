@@ -7,6 +7,7 @@
 #include "game/vec3.h"
 #include "psvec.h"
 #include "mathutil_mtxA_set_translate.h"
+#include "mathutil_mtxA_set_translate_at.h"
 #include "mathutil_mtxA_translate_y.h"
 #include "mathutil_vec_cross_prod.h"
 #include "fpscr_floorf.h"
@@ -8803,13 +8804,10 @@ typedef struct Fn_1_2BF8C_Machine {
 
 #define fn_1_2BF8C_clamp(value, bound) ((value) < (bound) ? (bound) : ((value) > 1.0f ? 1.0f : (value)))
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_dead_assignments off
 s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
     u32 timer;
     Vec3 loc_8;
     s32 i;
-    f32 zero;
 
     if (m->unk_5D8 != 0) {
         m->unk_514 = -1;
@@ -8855,12 +8853,9 @@ s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
             m->timer = 0;
             lbl_8006DAEC();
             lbl_8006DBAC(&m->mtx_14c);
-            zero = 0.0f;
             psvec_set(&m->pos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
             psvec_set(&m->pos2, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-            mathutilData->mtxA[0][3] = zero;
-            mathutilData->mtxA[1][3] = zero;
-            mathutilData->mtxA[2][3] = zero;
+            mathutil_mtxA_set_translate_at(&mathutilData->mtxA[0][0], 0.0f, 0.0f, 0.0f);
             lbl_8006DB74(&m->mtx_ec);
             lbl_8006DB74(&m->mtx_11c);
             lbl_8006DB30();
@@ -8964,8 +8959,6 @@ s32 fn_1_2BF8C(Fn_1_2BF8C_Machine *m) {
 #undef GAME_MAIN_REL_CAMERA_TYPES_H
 #undef GAME_VEC3_H
 #undef fn_1_2BF8C_clamp
-
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_2BF8C */
 
 /* fzgx:begin fn_1_2C688 */
