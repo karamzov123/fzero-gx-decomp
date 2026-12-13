@@ -769,7 +769,7 @@ dol/card/CARDBios.c:
 	.sdata      start:0x801A6508 end:0x801A6510 align:8
 	.sbss       start:0x801A6BC0 end:0x801A6BC8 align:4
 
-dol/ClampStick.c:
+dol/pad/Padclamp.c:
 	.text       start:0x8001C0C0 end:0x8001C304 align:4
 	.rodata     start:0x8008FF40 end:0x8008FF50 align:8
 

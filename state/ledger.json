@@ -14896,7 +14896,7 @@
   {
    "symbol": "ClampStick",
    "module": "main",
-   "unit": "dol/ClampStick.c",
+   "unit": "dol/pad/Padclamp.c",
    "addr": 2147598528,
    "size": 304,
    "status": "matched",
@@ -14913,7 +14913,7 @@
   {
    "symbol": "PADClamp",
    "module": "main",
-   "unit": "dol/ClampStick.c",
+   "unit": "dol/pad/Padclamp.c",
    "addr": 2147598832,
    "size": 276,
    "status": "matched",

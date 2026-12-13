@@ -728,7 +728,7 @@
   },
   {
     "module": "main",
-    "source": "dol/ClampStick.c",
+    "source": "dol/pad/Padclamp.c",
     "symbols": [
       "ClampStick",
       "PADClamp"
