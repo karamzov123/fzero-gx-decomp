@@ -3,10 +3,16 @@
 preload_archives               # customize.c, inlined into _prolog
 customize_save_panel           # customize.c, inlined into fn_3_4380
 message_position               # customize.c, inlined into dialog helpers
+customize_default_parts        # customize.c, inlined into fn_3_0
+customize_input_blocked        # customize.c, inlined into the scene functions
+customize_change_scene         # customize.c, inlined into the scene functions
+customize_set_confirm          # customize.c, inlined into fn_3_48E0 and the dialog functions
+customize_load_parts           # customize.c, inlined into fn_3_6E14 and fn_3_7CF8
+customize_clear_paint          # customize.c, inlined into fn_3_990C and fn_3_BA74
 # Layout stubs of customize.c (marked compiler-diff devices): their code is stripped, their literals and
 # first accesses fix the retail .rodata and .bss order.
 customize_layout_rodata_0      # customize.c, .rodata 0x0..0x27
-customize_layout_bss_order     # customize.c, .bss first-access order
+customize_layout_emblem_source # customize.c, .bss place of lbl_3_bss_20840
 customize_layout_rodata_face   # customize.c, face/message literal order
 toolkit_layout_rodata_740      # toolkit.c, 0.0 (f64) at .rodata 0x740
 # toolkit_b.c: static helpers inlined at every call; their out-of-line bodies are stripped.
