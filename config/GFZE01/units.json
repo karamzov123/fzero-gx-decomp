@@ -999,7 +999,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__OSInitAudioSystem.c",
+    "source": "dol/os/OSAudioSystem.c",
     "symbols": [
       "__OSInitAudioSystem",
       "__OSStopAudioSystem"

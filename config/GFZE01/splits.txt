@@ -16,7 +16,7 @@ dol/os/OSArena.c:
 	.sdata      start:0x801A6428 end:0x801A6430 align:8
 	.sbss       start:0x801A6790 end:0x801A6798 align:8
 
-dol/__OSInitAudioSystem.c:
+dol/os/OSAudioSystem.c:
 	.text       start:0x8000B380 end:0x8000B614 align:4
 	.data       start:0x801227A8 end:0x80122828 align:8
 

@@ -9422,7 +9422,7 @@
   {
    "symbol": "__OSInitAudioSystem",
    "module": "main",
-   "unit": "dol/__OSInitAudioSystem.c",
+   "unit": "dol/os/OSAudioSystem.c",
    "addr": 2147529600,
    "size": 444,
    "status": "matched",
@@ -9439,7 +9439,7 @@
   {
    "symbol": "__OSStopAudioSystem",
    "module": "main",
-   "unit": "dol/__OSInitAudioSystem.c",
+   "unit": "dol/os/OSAudioSystem.c",
    "addr": 2147530044,
    "size": 216,
    "status": "matched",
