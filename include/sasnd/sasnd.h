@@ -19,7 +19,7 @@ typedef struct SndBank {
     u32 listOffset;
     u32 programOffset;
     u32 levelOffset;
-    u8 pad_24[4];
+    u32 eventOffset;
     u32 commonOffset;
     u32 trackOffset;
     u32 fxOffset;

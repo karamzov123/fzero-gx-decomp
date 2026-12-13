@@ -1419,7 +1419,18 @@ void fn_800692A4(u32 arg0) {
     }
 }
 
-static inline void fn_8006953C_loop1(u32 cmd) {
+static inline void PauseSeq(u32 cmd) {
+    u8 i;
+
+    for (i = 0; i < 16; i++) {
+        if ((cmd & 0xF) == lbl_801A6C80->seq[i].chan && (s32)lbl_801A6C80->seq[i].flags != 0 &&
+            !(lbl_801A6C80->seq[i].flags2 & 0x80)) {
+            lbl_801A6C80->seq[i].flags |= 1;
+        }
+    }
+}
+
+static inline void ResumeSeq(u32 cmd) {
     u8 i;
             for (i = 0; i < 16; i++) {
                 if ((cmd & 0xF) == lbl_801A6C80->seq[i].chan && (s32)lbl_801A6C80->seq[i].flags != 0 &&
@@ -1429,7 +1440,7 @@ static inline void fn_8006953C_loop1(u32 cmd) {
             }
 }
 
-static inline void fn_8006953C_loop2(u32 cmd) {
+static inline void FadeOutSeq(u32 cmd) {
     u8 i;
     for (i = 0; i < 16; i++) {
         if ((s32)lbl_801A6C80->seq[i].flags != 0 && (lbl_801A6C80->seq[i].flags2 & 0x80) &&
@@ -1442,19 +1453,18 @@ static inline void fn_8006953C_loop2(u32 cmd) {
 }
 
 void fn_8006953C(u32 cmd) {
-    SndChan *fzgx_live;
     u8 idx;
     u8 *d;
     s8 found;
-    struct { u8 value; } i;
+    u8 i;
     u8 j;
     u8 hit;
     u32 *p;
     u32 ofs;
     u32 off;
     u8 *rec;
-    u32 sub;
     u8 *tbl;
+    u32 sub;
     u8 flags;
     u8 * rec_2;
 
@@ -1469,15 +1479,10 @@ void fn_8006953C(u32 cmd) {
             fn_800692A4(cmd);
             break;
         case 0x20000:
-            for (i.value = 0; i.value < 16; i.value++) {
-                if ((cmd & 0xF) == lbl_801A6C80->seq[i.value].chan && (s32)lbl_801A6C80->seq[i.value].flags != 0 &&
-                    !(lbl_801A6C80->seq[i.value].flags2 & 0x80)) {
-                    lbl_801A6C80->seq[i.value].flags |= 1;
-                }
-            }
+            PauseSeq(cmd);
             break;
         case 0x30000:
-            fn_8006953C_loop1(cmd);
+            ResumeSeq(cmd);
             break;
         case 0x60000:
             break;
@@ -1486,20 +1491,19 @@ void fn_8006953C(u32 cmd) {
             lbl_801A6C80->unk_448 = lbl_80092C38[((0x7F) & ((cmd >> 8)))];
             break;
         case 0xA0000:
-            fn_8006953C_loop2(cmd);
+            FadeOutSeq(cmd);
             break;
         }
         return;
     }
 
     hit = 0;
-    for (i.value = 0; i.value < 16; i.value++) {
-        fzgx_live = lbl_801A6C80->chan;
-        d = (u8 *)fzgx_live[i.value].bank;
+    for (i = 0; i < 16; i++) {
+        d = (u8 *)lbl_801A6C80->chan[i].bank;
         if (d == NULL) {
             continue;
         }
-        p = (u32 *)(d + 0x24);
+        p = &((SndBank *)d)->eventOffset;
         ofs = 4;
         tbl = (u8 *)(*p + (u32)d);
         for (j = 0; j <= tbl[0]; ofs += 4, j++) {
@@ -1510,7 +1514,7 @@ void fn_8006953C(u32 cmd) {
             }
         }
         if (hit) {
-            found = i.value;
+            found = i;
             break;
         }
     }
@@ -1529,33 +1533,33 @@ void fn_8006953C(u32 cmd) {
     idx = 0x7F;
     flags = rec_2[0];
     if (!(flags & 0x80)) {
-        for (i.value = 0; i.value < 16; i.value++) {
-            if ((s32)lbl_801A6C80->seq[i.value].flags != 0 && lbl_801A6C80->seq[i.value].chan == found &&
-                !(lbl_801A6C80->seq[i.value].flags2 & 0x80)) {
-                idx = i.value;
+        for (i = 0; i < 16; i++) {
+            if ((s32)lbl_801A6C80->seq[i].flags != 0 && lbl_801A6C80->seq[i].chan == found &&
+                !(lbl_801A6C80->seq[i].flags2 & 0x80)) {
+                idx = i;
                 break;
             }
         }
     } else if ((flags & 0x10) == 0x10) {
-        for (i.value = 0; i.value < 16; i.value++) {
-            if ((s32)lbl_801A6C80->seq[i.value].flags != 0 && (lbl_801A6C80->seq[i.value].flags2 & 0xF) == (flags & 0xF)) {
-                idx = i.value;
+        for (i = 0; i < 16; i++) {
+            if ((s32)lbl_801A6C80->seq[i].flags != 0 && (lbl_801A6C80->seq[i].flags2 & 0xF) == (flags & 0xF)) {
+                idx = i;
                 break;
             }
         }
     }
     if (idx == 0x7F) {
-        for (i.value = 0; i.value < 16; i.value++) {
-            if ((s32)lbl_801A6C80->seq[i.value].flags == 0) {
-                idx = i.value;
+        for (i = 0; i < 16; i++) {
+            if ((s32)lbl_801A6C80->seq[i].flags == 0) {
+                idx = i;
                 break;
             }
         }
     }
     if (idx == 0x7F) {
-        for (i.value = 0; i.value < 16; i.value++) {
-            if (lbl_801A6C80->seq[i.value].flags2 & 0x80) {
-                idx = i.value;
+        for (i = 0; i < 16; i++) {
+            if (lbl_801A6C80->seq[i].flags2 & 0x80) {
+                idx = i;
                 break;
             }
         }
