@@ -6,3 +6,4 @@ interview_layout_rodata_200  # interview.c, literals at .rodata 0x200
 fn_17_2938_reset             # interview.c, real helper: inlined in fn_17_2938
 fn_17_2938_start             # interview.c, real helper: inlined in fn_17_2938
 iv_question                  # interview.c, real helper: inlined in fn_17_DB4/2414/2938
+fn_17_424C_scatter           # interview.c, real helper: inlined in fn_17_424C

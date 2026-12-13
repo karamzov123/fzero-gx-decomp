@@ -96397,26 +96397,6 @@ void fn_17_416C(void) {
     }
 }
 
-struct fn_17_4214_Copy12 { f32 a[3]; };
-struct fn_17_4214_Arg0 {
-    u8 pad_0[0x88];
-    u32 unk_88;
-    u8 pad_8C[0x14];
-    u16 unk_A0;
-    u8 pad_A2[0x6];
-    struct fn_17_4214_Copy12 unk_A8;
-};
-/* WARNING: compiler-diff device, not original code: a non-const object placed in .rodata; under GC/2.5 a const
-   definition (global or static, here or at first use) goes to .data or loads the copy r4/r5 swapped */
-extern __declspec(section ".rodata") struct fn_17_4214_Copy12 lbl_17_rodata_1B8;
-
-void fn_17_4214(struct fn_17_4214_Arg0 *arg0) {
-    if ((s32)arg0->unk_88 != 4) { return; }
-    arg0->unk_A8 = lbl_17_rodata_1B8;
-    arg0->unk_A0 = 12288;
-}
-
-
 typedef struct {
     f32 x, y, z;
 } fn_17_424C_Vec;
@@ -96426,6 +96406,42 @@ typedef struct {
     fn_17_424C_Vec unk_0;
     fn_17_424C_Vec unk_C;
 } fn_17_424C_Entry;
+
+/* where fn_17_424C starts each entry: its position, before the random offset, and its second vector */
+static const fn_17_424C_Vec k_iv_424c_start = {0.0f, 0.0f, 0.0f};
+static const fn_17_424C_Vec k_iv_424c_zero = {0.0f, 0.0f, 0.0f};
+
+extern u32 lbl_801A63C0;
+
+static inline s32 fn_17_424C_rand(u32 *seed) {
+    *seed = *seed * 0x676A4B6B + 0x33CB;
+    return (*seed >> 16) & 0x7FFF;
+}
+
+/* moves a starting position to a random point of the 3 by 1 area above it */
+static void fn_17_424C_scatter(fn_17_424C_Vec *pos, u32 *seed) {
+    pos->x = 3.0f * (fn_17_424C_rand(seed) / 32767.0f - 0.5f);
+    pos->y = 3.0f + fn_17_424C_rand(seed) / 32767.0f;
+}
+
+typedef struct {
+    u8 pad_0[0x88];
+    s32 unk_88;
+    u8 pad_8C[0x14];
+    s16 unk_A0;
+    u8 pad_A2[0x6];
+    fn_17_424C_Vec unk_A8;
+} fn_17_4214_Robot;
+
+void fn_17_4214(fn_17_4214_Robot *robot) {
+    if (robot->unk_88 == 4) {
+        fn_17_424C_Vec pos = {0.9f, 0.0f, 0.0f};
+
+        robot->unk_A8 = pos;
+        robot->unk_A0 = 0x3000;
+    }
+}
+
 
 /* local view of the record lbl_17_bss_10 points to */
 typedef struct {
@@ -96454,19 +96470,10 @@ typedef struct {
     u8 unk_148[0x398];
 } fn_17_424C_Object;
 
-
-extern u32 lbl_801A63C0;
-
 extern void *fn_1_4630(u32, u32, const char *, s32);
 extern void fn_1_8F198(void *, s32, u32, u32);
 extern void fn_1_934CC(void *, void *, const char *);
-struct fn_17_4214_Arg0;
 extern void fn_1_8E728(void *, u8);
-
-static inline s32 fn_17_424C_rand(u32 *seed) {
-    *seed = *seed * 0x676A4B6B + 0x33CB;
-    return (*seed >> 16) & 0x7FFF;
-}
 
 void fn_17_424C(void) {
     fn_17_424C_Object *obj;
@@ -96531,20 +96538,18 @@ void fn_17_424C(void) {
     seed = lbl_801A63C0;
     {
         fn_17_424C_Vec v;
-        fn_17_424C_Vec base = {0.0f, 0.0f, 0.0f};
-        fn_17_424C_Vec zero = {0.0f, 0.0f, 0.0f};
+        fn_17_424C_Vec base = k_iv_424c_start;
+        fn_17_424C_Vec zero = k_iv_424c_zero;
 
         for (i = 0, entry = (fn_17_424C_Entry *)lbl_17_bss_19C; i < 15; i++, entry++) {
             v = base;
-            v.x = 3.0f * (fn_17_424C_rand(&seed) / 32767.0f - 0.5f);
-            v.y = 3.0f + fn_17_424C_rand(&seed) / 32767.0f;
+            fn_17_424C_scatter(&v, &seed);
             entry->unk_0 = v;
             entry->unk_C = zero;
         }
         lbl_801A63C0 = seed;
     }
 }
-__declspec(section ".rodata") struct fn_17_4214_Copy12 lbl_17_rodata_1B8 = {0.9f, 0.0f, 0.0f};
 
 void fn_17_4540(void) {
     Obj_17_bss_D8_Slot *state = lbl_17_bss_D8[0];
