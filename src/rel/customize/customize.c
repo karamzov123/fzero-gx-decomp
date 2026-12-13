@@ -462,14 +462,9 @@ extern s16 lbl_3_bss_7EBB0[41];
 extern s16 lbl_3_bss_7EC02;
 extern u32 lbl_3_bss_7EC04;
 extern s16 lbl_3_bss_7EC08;
-/* WARNING: compiler-diff device, not original code: retail .bss 0x7EC0C..0x7ED58 is never accessed */
+/* WARNING: compiler-diff device, not original code: retail .bss 0x14 and 0x7EC0C..0x7ED58 are never accessed */
+extern s32 customize_bss_unused_14;
 extern u8 customize_bss_tail[0x14C];
-/* WARNING: compiler-diff device, not original code: retail .bss gaps nothing in this TU accesses */
-extern u8 customize_bss_unused_14[0x4];
-extern u8 customize_bss_unused_124[0x1C];
-extern u8 customize_bss_unused_20858[0x8];
-extern u8 customize_bss_unused_243AC[VERSION_SELECT(0x14, 0x14, 0x18)];
-extern u8 customize_bss_unused_6DE18[0x8];
 
 
 /* ---- the TU's .data ---- */
@@ -879,27 +874,28 @@ static void customize_layout_rodata_0(volatile f32 *o, volatile f64 *d, volatile
     d[0] = 4503599627370496.0;
 }
 
-CustomizeState lbl_3_bss_F0;
-s32 lbl_3_bss_0;
-s32 lbl_3_bss_4;
-s32 lbl_3_bss_8;
-s32 lbl_3_bss_C;
-void *lbl_3_bss_10;
-s16 lbl_3_bss_18;
-u8 lbl_3_bss_1A;
-u8 lbl_3_bss_1B;
-u8 lbl_3_bss_1C;
-u8 lbl_3_bss_1D;
+s32 lbl_3_bss_0 = 0;
+s32 lbl_3_bss_4 = 0;
+s32 lbl_3_bss_8 = 0;
+s32 lbl_3_bss_C = 0;
+void *lbl_3_bss_10 = NULL;
+s32 customize_bss_unused_14 = 0;
+s16 lbl_3_bss_18 = 0;
+u8 lbl_3_bss_1A = 0;
+u8 lbl_3_bss_1B = 0;
+u8 lbl_3_bss_1C = 0;
+u8 lbl_3_bss_1D = 0;
 CustomizePanel lbl_3_bss_20;
+CustomizeState lbl_3_bss_F0;
 s32 lbl_3_bss_120;
-CustomizePlayer lbl_3_bss_140[4];
+CustomizePlayer lbl_3_bss_140[4] __attribute__((aligned(32)));
 u32 *lbl_3_bss_20840;
 s16 lbl_3_bss_20844;
 u32 lbl_3_bss_20848;
 void *lbl_3_bss_2084C;
 void *lbl_3_bss_20850;
 CustomizeEntry *lbl_3_bss_20854;
-CustomizeEntry lbl_3_bss_20860[4];
+CustomizeEntry lbl_3_bss_20860[4] __attribute__((aligned(32)));
 u8 lbl_3_bss_21960[4][0xA20];
 CustomizeView lbl_3_bss_241E0[4];
 u32 lbl_3_bss_24370;
@@ -921,7 +917,7 @@ s32 save_timer;
 s32 save_unk_24;
 u8 save_unk_28;
 u32 lbl_3_bss_243A8;
-CustomizePlayer lbl_3_bss_243C0;
+CustomizePlayer lbl_3_bss_243C0 __attribute__((aligned(32)));
 s16 lbl_3_bss_2C580;
 CustomizeGridCell lbl_3_bss_2C584[7][7];
 s32 lbl_3_bss_2C70C[45];
@@ -930,7 +926,7 @@ CustomizeItem lbl_3_bss_6D8C0[75];
 u32 lbl_3_bss_6DD70;
 u8 lbl_3_bss_6DD74;
 CustomizeCamera lbl_3_bss_6DD78;
-u8 lbl_3_bss_6DE20[0xFD40];
+u8 lbl_3_bss_6DE20[0xFD40] __attribute__((aligned(32)));
 CustomizePartLoad lbl_3_bss_7DB60[41];
 s32 lbl_3_bss_7E080;
 CustomizeCourse lbl_3_bss_7E084[44];
@@ -946,89 +942,7 @@ s16 lbl_3_bss_7EC02;
 u32 lbl_3_bss_7EC04;
 s16 lbl_3_bss_7EC08;
 u8 customize_bss_tail[0x14C];
-u8 customize_bss_unused_14[0x4];
-u8 customize_bss_unused_124[0x1C];
-u8 customize_bss_unused_20858[0x8];
-u8 customize_bss_unused_243AC[VERSION_SELECT(0x14, 0x14, 0x18)];
-u8 customize_bss_unused_6DE18[0x8];
 
-/* WARNING: compiler-diff device, not original code: .bss order primer. MWCC emits .bss objects in
-   first-access order; retail has them in address order, which this TU's code does not access in. */
-static void customize_layout_bss_order(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink */
-    s = *(u8 *)&lbl_3_bss_0;
-    s = *(u8 *)&lbl_3_bss_4;
-    s = *(u8 *)&lbl_3_bss_8;
-    s = *(u8 *)&lbl_3_bss_C;
-    s = *(u8 *)&lbl_3_bss_10;
-    s = *(u8 *)&customize_bss_unused_14;
-    s = *(u8 *)&lbl_3_bss_18;
-    s = *(u8 *)&lbl_3_bss_1A;
-    s = *(u8 *)&lbl_3_bss_1B;
-    s = *(u8 *)&lbl_3_bss_1C;
-    s = *(u8 *)&lbl_3_bss_1D;
-    s = *(u8 *)&lbl_3_bss_20;
-    s = *(u8 *)&lbl_3_bss_F0;
-    s = *(u8 *)&lbl_3_bss_120;
-    s = *(u8 *)&customize_bss_unused_124;
-    s = *(u8 *)&lbl_3_bss_140;
-    s = *(u8 *)&lbl_3_bss_20840;
-    s = *(u8 *)&lbl_3_bss_20844;
-    s = *(u8 *)&lbl_3_bss_20848;
-    s = *(u8 *)&lbl_3_bss_2084C;
-    s = *(u8 *)&lbl_3_bss_20850;
-    s = *(u8 *)&lbl_3_bss_20854;
-    s = *(u8 *)&customize_bss_unused_20858;
-    s = *(u8 *)&lbl_3_bss_20860;
-    s = *(u8 *)&lbl_3_bss_21960;
-    s = *(u8 *)&lbl_3_bss_241E0;
-    s = *(u8 *)&lbl_3_bss_24370;
-    s = *(u8 *)&lbl_3_bss_24374;
-    s = *(u8 *)&lbl_3_bss_24378;
-    s = *(u8 *)&save_slot;
-    s = *(u8 *)&save_state;
-    s = *(u8 *)&save_previous_state;
-    s = *(u8 *)&save_frame;
-    s = *(u8 *)&save_attempts;
-    s = *(u8 *)&save_error;
-    s = *(u8 *)&save_free_blocks;
-    s = *(u8 *)&save_free_files;
-#if VERSION != VERSION_JPN
-    s = *(u8 *)&save_result;
-#endif
-    s = *(u8 *)&save_choice;
-    s = *(u8 *)&save_timer;
-    s = *(u8 *)&save_unk_24;
-    s = *(u8 *)&save_unk_28;
-    s = *(u8 *)&lbl_3_bss_243A8;
-    s = *(u8 *)&customize_bss_unused_243AC;
-    s = *(u8 *)&lbl_3_bss_243C0;
-    s = *(u8 *)&lbl_3_bss_2C580;
-    s = *(u8 *)&lbl_3_bss_2C584;
-    s = *(u8 *)&lbl_3_bss_2C70C;
-    s = *(u8 *)&lbl_3_bss_2C7C0;
-    s = *(u8 *)&lbl_3_bss_6D8C0;
-    s = *(u8 *)&lbl_3_bss_6DD70;
-    s = *(u8 *)&lbl_3_bss_6DD74;
-    s = *(u8 *)&lbl_3_bss_6DD78;
-    s = *(u8 *)&customize_bss_unused_6DE18;
-    s = *(u8 *)&lbl_3_bss_6DE20;
-    s = *(u8 *)&lbl_3_bss_7DB60;
-    s = *(u8 *)&lbl_3_bss_7E080;
-    s = *(u8 *)&lbl_3_bss_7E084;
-    s = *(u8 *)&lbl_3_bss_7E23C;
-    s = *(u8 *)&lbl_3_bss_7E240;
-    s = *(u8 *)&lbl_3_bss_7E6F0;
-    s = *(u8 *)&lbl_3_bss_7EBA0;
-    s = *(u8 *)&lbl_3_bss_7EBA4;
-    s = *(u8 *)&lbl_3_bss_7EBA8;
-    s = *(u8 *)&lbl_3_bss_7EBAC;
-    s = *(u8 *)&lbl_3_bss_7EBB0;
-    s = *(u8 *)&lbl_3_bss_7EC02;
-    s = *(u8 *)&lbl_3_bss_7EC04;
-    s = *(u8 *)&lbl_3_bss_7EC08;
-    s = *(u8 *)&customize_bss_tail;
-}
 
 /* ==== fn_3_0 ==== */
 
@@ -1046,34 +960,8 @@ typedef struct {
 
 
 
-static inline void helper(CustomizePanel *bss20) {
-    s16 i;
-    s16 *pIndex;
-    s32 j;
-
-    for (i = 0; i < 3; i++) {
-        bss20->variants[i] = 0;
-        bss20->parts[i].id = fn_1_14F090(i, bss20->variants[i]);
-        pIndex = &bss20->variants[i];
-        while (fn_1_F809C(bss20->parts[i].id) == 0) {
-            s32 val;
-
-            if ((val = *pIndex + 1) > fn_1_14F01C(i) - 1) {
-                val = 0;
-            } else if (val < 0) {
-                val = fn_1_14F01C(i) - 1;
-            }
-            *pIndex = val;
-            bss20->parts[i].id = fn_1_14F090(i, *pIndex);
-        }
-        for (j = 0; (s16)j < 1; j++) {
-            bss20->parts[i].object[j] = fn_1_151BE8(bss20->parts[i].id, j);
-        }
-    }
-    lbl_3_bss_20.machine = 6;
-}
-
-static inline void helper_b(CustomizePanel *bss20) {
+/* the first owned part of each category */
+static void customize_default_parts(CustomizePanel *bss20) {
     s16 i;
     s32 j;
 
@@ -1098,29 +986,23 @@ static inline void helper_b(CustomizePanel *bss20) {
     lbl_3_bss_20.machine = 6;
 }
 
-static inline void helper_c(CustomizePanel *bss20) {
-    s16 i;
-    s32 j;
-
-    for (i = 0; i < 3; i++) {
-        bss20->variants[i] = 0;
-        bss20->parts[i].id = fn_1_14F090(i, bss20->variants[i]);
-        while (fn_1_F809C(bss20->parts[i].id) == 0) {
-            s32 val;
-
-            if ((val = bss20->variants[i] + 1) > fn_1_14F01C(i) - 1) {
-                val = 0;
-            } else if (val < 0) {
-                val = fn_1_14F01C(i) - 1;
-            }
-            bss20->variants[i] = val;
-            bss20->parts[i].id = fn_1_14F090(i, bss20->variants[i]);
-        }
-        for (j = 0; (s16)j < 1; j++) {
-            bss20->parts[i].object[j] = fn_1_151BE8(bss20->parts[i].id, j);
-        }
+/* 1 while a fade or another task keeps the scenes from reading the pads */
+static s32 customize_input_blocked(void) {
+    if ((lbl_3_bss_F0.status & 0x80000000) && !(lbl_3_bss_F0.status & 1) && !(lbl_3_bss_F0.flags & 2)) {
+        return 1;
     }
-    lbl_3_bss_20.machine = 6;
+    if (fn_1_4C10() != 0) {
+        return 1;
+    }
+    return 0;
+}
+
+/* hands the requested scene to the mode switcher */
+static void customize_change_scene(void) {
+    s32 next = lbl_3_bss_120;
+
+    lbl_3_bss_120 = -1;
+    lbl_1_bss_96A = next;
 }
 
 /* The index table at the head of the work buffer. */
@@ -1150,7 +1032,7 @@ void fn_3_0(s16 arg0, s32 arg1) {
                     flag = 1;
                 }
                 if (flag == 1) {
-                    helper(BSS20);
+                    customize_default_parts(BSS20);
                     return;
                 }
             }
@@ -1161,12 +1043,18 @@ void fn_3_0(s16 arg0, s32 arg1) {
                 lbl_3_bss_20.machine = (&lbl_3_bss_140[0].unk_81A0)[offset];
             }
         } else {
-            helper_b(&lbl_3_bss_20);
+            customize_default_parts(&lbl_3_bss_20);
             lbl_3_bss_20.machine = (&lbl_3_bss_140[0].unk_81A0)[offset];
         }
     } else {
-        helper_c(&lbl_3_bss_20);
+        customize_default_parts(&lbl_3_bss_20);
     }
+}
+
+/* WARNING: compiler-diff device, not original code: nothing in the module writes this pointer, yet _prolog
+   hands it to emblem.c; its .bss place says a function here that mwld stripped used it first. */
+static void customize_layout_emblem_source(void) {
+    lbl_3_bss_20840 = NULL;
 }
 
 /* ==== _prolog ==== */
@@ -1346,6 +1234,12 @@ void _epilog(void) {
     fn_1_A0AA4();
     fn_1_46DC4("vehicle/vehicle_sel.arc.lz");
     fn_1_46DC4("vehicle_parts/parts_all.arc.lz");
+}
+
+/* what the next confirm dialog calls, with the current garage slot */
+static void customize_set_confirm(CustomizeConfirmFn confirm) {
+    lbl_3_bss_24374 = confirm;
+    lbl_3_bss_24378 = &lbl_3_bss_F0.index;
 }
 
 /* ==== fn_3_AF8 ==== */
@@ -2391,8 +2285,7 @@ struct fn_3_368C_lbl_3_bss_0 {
 void fn_3_368C(void) {
     u32 flags;
 
-    save_unk_28 = 0;
-    save_unk_24 = 0;
+    save_unk_24 = save_unk_28 = 0;
     fn_1_130EE8(lbl_3_bss_2084C, lbl_3_bss_20850);
     flags = lbl_3_bss_F0.flags;
     lbl_3_bss_120 = -1;
@@ -2445,22 +2338,13 @@ typedef struct {
 
 
 void fn_3_381C(void) {
-    s32 res;
-
     if (fn_1_1310E0() != 0) {
         return;
     }
     if (lbl_3_bss_120 == -1) {
         fn_1_4C10();
     }
-    if ((lbl_3_bss_F0.status & 0x80000000) && !(lbl_3_bss_F0.status & 0x1) && !(lbl_3_bss_F0.flags & 0x2)) {
-        res = 1;
-    } else if (fn_1_4C10() != 0) {
-        res = 1;
-    } else {
-        res = 0;
-    }
-    if (res != 0) {
+    if (customize_input_blocked()) {
         return;
     }
     if (lbl_3_bss_120 != -1) {
@@ -2728,27 +2612,12 @@ static inline void fn_3_3F20_Select(void) {
 }
 
 void fn_3_3F20(void) {
-    u32 flags;
-    s32 ready;
-
     if (lbl_3_bss_120 == -1) {
         fn_1_4C10();
     }
-    flags = lbl_3_bss_F0.status;
-    if ((flags & (~((u32)-1 >> 1))) != 0 &&
-        (flags & 1) == 0 &&
-        (lbl_3_bss_F0.flags & 2) == 0) {
-        ready = 1;
-    } else if (fn_1_4C10() != 0) {
-        ready = 1;
-    } else {
-        ready = 0;
-    }
-    if (!ready) {
+    if (!customize_input_blocked()) {
         if (lbl_3_bss_120 != -1) {
-            s32 value = lbl_3_bss_120;
-            lbl_3_bss_120 = -1;
-            lbl_1_bss_96A = value;
+            customize_change_scene();
         } else {
             fn_3_3F20_Select();
         }
@@ -2961,31 +2830,17 @@ typedef struct {
 
 
 
-static inline int fn_3_48E0_busy(void) {
-    u32 v = lbl_3_bss_F0.status;
-    if ((v & 0x80000000) && !(v & 1) && !(lbl_3_bss_F0.flags & 2)) {
-        return 1;
-    }
-    if (fn_1_4C10()) {
-        return 1;
-    }
-    return 0;
-}
-
 void fn_3_48E0(void) {
-    s32 prev;
     s16 res;
 
     if (lbl_3_bss_120 == -1) {
         fn_1_4C10();
     }
-    if (fn_3_48E0_busy()) {
+    if (customize_input_blocked()) {
         return;
     }
-    prev = lbl_3_bss_120;
-    if (prev != -1) {
-        lbl_3_bss_120 = -1;
-        lbl_1_bss_96A = prev;
+    if (lbl_3_bss_120 != -1) {
+        customize_change_scene();
         return;
     }
     res = fn_3_4538();
@@ -3000,8 +2855,7 @@ void fn_3_48E0(void) {
         lbl_3_bss_120 = 0x5d;
         fn_1_1280(1);
         lbl_3_data_B4 = 0x60;
-        lbl_3_bss_24374 = fn_3_AF8;
-        lbl_3_bss_24378 = &lbl_3_bss_F0.index;
+        customize_set_confirm(fn_3_AF8);
         lbl_3_bss_F0.flags |= 0x10000000;
         break;
     case 11:
@@ -3009,8 +2863,7 @@ void fn_3_48E0(void) {
         lbl_3_bss_120 = 0x5d;
         fn_1_1280(1);
         lbl_3_data_B4 = 0x5f;
-        lbl_3_bss_24374 = fn_3_AF8;
-        lbl_3_bss_24378 = &lbl_3_bss_F0.index;
+        customize_set_confirm(fn_3_AF8);
         lbl_3_bss_F0.flags |= 0x10000000;
         break;
     }
@@ -3381,18 +3234,6 @@ s16 fn_3_5070(void) {
 
 /* the retail TU's .bss objects this function uses, likewise */
 
-/* 1 when +0x24 bit 31 is set, +0x24 bit 0 and +0x0 bit 1 are clear, or fn_1_4C10 returns nonzero */
-static inline s32 should_skip(void) {
-    if ((lbl_3_bss_F0.status & 0x80000000) && !(lbl_3_bss_F0.status & 1) &&
-        !(lbl_3_bss_F0.flags & 2)) {
-        return 1;
-    }
-    if (fn_1_4C10() != 0) {
-        return 1;
-    }
-    return 0;
-}
-
 /* the shared exit of results 1 to 5: next mode, then fn_1_FDFF4 and fn_1_4A00 */
 static inline void result_exit(s32 next) {
     lbl_3_bss_120 = next;
@@ -3410,7 +3251,7 @@ void fn_3_5500(void) {
     if (lbl_3_bss_120 == -1) {
         fn_1_4C10();
     }
-    if (should_skip()) {
+    if (customize_input_blocked()) {
         return;
     }
 
@@ -3496,8 +3337,7 @@ void fn_3_5500(void) {
         fn_1_FDFF4();
         lbl_3_data_B4 = 0x5F;
         lbl_3_bss_F0.flags |= 0x04000000;
-        lbl_3_bss_24374 = fn_3_B68;
-        lbl_3_bss_24378 = &lbl_3_bss_F0.index;
+        customize_set_confirm(fn_3_B68);
         break;
     }
 }
@@ -3522,10 +3362,9 @@ void fn_3_5A50(void) {
     }
     for (i = 0; i < 4; i++) {
         CustomizeEntry *entry = &lbl_3_bss_20860[i];
-        u32 shift = 1;
         if (entry->unk_3A4 != 0) {
-            /* WARNING: compiler-diff device, not original code: __rlwnm with the rotate amount in a register */
-            if (PPC_RLWNM(lbl_3_bss_140[i].flags, shift, 31, 31)) {
+            /* MWCC intrinsic __rlwnm: no C form emits retail's rlwnm (measured; owner 2026-12-04). */
+            if (PPC_RLWNM(lbl_3_bss_140[i].flags, 1, 31, 31)) {
                 entry->unk_390 |= 0x04000000;
                 fn_1_7F3AC(entry);
                 entry->unk_390 &= ~0x04000000;
@@ -3630,6 +3469,15 @@ void fn_3_5E88(s16 index) {
     }
 }
 
+/* unpacks the textures of every vehicle part */
+static void customize_load_parts(void) {
+    fn_1_12A2B8(1);
+    fn_1_12A2C4(1);
+    fn_1_14D994(lbl_3_bss_6DE20, 1 << lbl_3_bss_20848, 1);
+    fn_1_12A2B8(0);
+    fn_1_12A2C4(0);
+}
+
 /* ==== fn_3_5F28 ==== */
 void fn_3_5F28(void) {
     s16 i;
@@ -3692,16 +3540,6 @@ void fn_3_61B8(void) {
 /* ==== fn_3_6270 ==== */
 
 
-
-static inline int input_blocked(CustomizeState *obj) {
-    if ((obj->status & 0x80000000) && !(obj->status & 1) && !(obj->flags & 2)) {
-        return 1;
-    }
-    if (fn_1_4C10()) {
-        return 1;
-    }
-    return 0;
-}
 
 /* the pad part as a helper: its locals take their own registers, as in retail */
 static inline void pad_input(void) {
@@ -3769,19 +3607,16 @@ static inline void pad_input(void) {
 }
 
 void fn_3_6270(void) {
-    s32 prev;
 
     fn_3_679C();
     if (lbl_3_bss_120 == -1) {
         fn_1_4C10();
     }
-    if (input_blocked(&lbl_3_bss_F0)) {
+    if (customize_input_blocked()) {
         return;
     }
-    prev = lbl_3_bss_120;
-    if (prev != -1) {
-        lbl_3_bss_120 = -1;
-        lbl_1_bss_96A = prev;
+    if (lbl_3_bss_120 != -1) {
+        customize_change_scene();
         return;
     }
 
@@ -4060,29 +3895,13 @@ s16 fn_3_6AC4(void) {
 
 
 void fn_3_6D2C(void) {
-    u32 flags;
-    s32 ready;
-
     if (lbl_3_bss_120 == -1) {
         fn_1_4C10();
     }
 
-    flags = lbl_3_bss_F0.status;
-    if ((flags & (~((u32)-1 >> 1))) != 0 &&
-        (flags & 1) == 0 &&
-        (lbl_3_bss_F0.flags & 2) == 0) {
-        ready = 1;
-    } else if (fn_1_4C10() != 0) {
-        ready = 1;
-    } else {
-        ready = 0;
-    }
-
-    if (ready == 0) {
+    if (!customize_input_blocked()) {
         if (lbl_3_bss_120 != -1) {
-            s32 value = lbl_3_bss_120;
-            lbl_3_bss_120 = -1;
-            lbl_1_bss_96A = value;
+            customize_change_scene();
         } else if (fn_3_6AC4() == (s16)-1) {
             fn_1_4A00(0, 15, lbl_3_bss_20850);
             lbl_3_bss_243A8 = 0;
@@ -4223,11 +4042,7 @@ void fn_3_7038(void) {
         fn_1_12AB38("..");
     }
     lbl_3_data_11D8 = fn_1_12A32C("vehicle_parts/parts_all.arc.lz");
-    fn_1_12A2B8(1);
-    fn_1_12A2C4(1);
-    fn_1_14D994(lbl_3_bss_6DE20, 1 << lbl_3_bss_20848, 1);
-    fn_1_12A2B8(0);
-    fn_1_12A2C4(0);
+    customize_load_parts();
     sort_items(counts2);
 
     lbl_3_bss_120 = -1;
@@ -4352,29 +4167,13 @@ s16 fn_3_7360(void) {
 
 
 void fn_3_7594(void) {
-    u32 flags;
-    s32 ready;
-
     if (lbl_3_bss_120 == -1) {
         fn_1_4C10();
     }
 
-    flags = lbl_3_bss_F0.status;
-    if ((flags & (~((u32)-1 >> 1))) != 0 &&
-        (flags & 1) == 0 &&
-        (lbl_3_bss_F0.flags & 2) == 0) {
-        ready = 1;
-    } else if (fn_1_4C10() != 0) {
-        ready = 1;
-    } else {
-        ready = 0;
-    }
-
-    if (ready == 0) {
+    if (!customize_input_blocked()) {
         if (lbl_3_bss_120 != -1) {
-            s32 value = lbl_3_bss_120;
-            lbl_3_bss_120 = -1;
-            lbl_1_bss_96A = value;
+            customize_change_scene();
         } else {
             fn_1_DCED0(&lbl_3_bss_6DD78);
             if (fn_3_7360() == -1) {
@@ -4599,12 +4398,15 @@ void fn_3_7CF8(void) {
         fn_1_12AB38("..");
     }
     lbl_3_data_11D8 = fn_1_12A32C("vehicle_parts/parts_all.arc.lz");
-    fn_1_12A2B8(1);
-    fn_1_12A2C4(1);
-    fn_1_14D994(lbl_3_bss_6DE20, 1u << lbl_3_bss_20848, 1);
-    fn_1_12A2B8(0);
-    fn_1_12A2C4(0);
+    customize_load_parts();
     fn_3_7A30();
+}
+
+/* clears the painted machine's entry and texture */
+static void customize_clear_paint(void) {
+    fn_80008BEC(lbl_3_bss_7EBA4, 0, sizeof(CustomizeEntry));
+    fn_80008BEC(lbl_3_bss_7EBA8, 0, 0xA20);
+    lbl_3_bss_7EBA4->unk_3A0 = lbl_3_bss_7EBA8;
 }
 
 /* ==== fn_3_7E5C ==== */
@@ -4905,8 +4707,7 @@ typedef struct Sig_fn_1_DCED0_BgForObject {
 /* Returns to the previous screen through fn_3_B30. */
 #define SET_RETURN_CALLBACK()                                          \
     do {                                                               \
-        lbl_3_bss_24374 = fn_3_B30;                     \
-        lbl_3_bss_24378 = &lbl_3_bss_F0.index;          \
+        customize_set_confirm(fn_3_B30);                   \
         lbl_3_bss_F0.flags |= 0x40000000;                              \
     } while (0)
 
@@ -4947,7 +4748,6 @@ void fn_3_8A90(void) {
     CustomizeState *state;
     s16 idx = lbl_3_bss_F0.index;
     s16 ctrl = lbl_3_bss_F0.controller;
-    s32 ready;
     s16 result;
 
     state = &lbl_3_bss_F0;
@@ -5007,20 +4807,11 @@ void fn_3_8A90(void) {
         if (lbl_3_bss_120 == -1) {
             fn_1_4C10();
         }
-        if ((lbl_3_bss_F0.status & 0x80000000) && !(lbl_3_bss_F0.status & 1) && !(lbl_3_bss_F0.flags & 2)) {
-            ready = 1;
-        } else if (fn_1_4C10() != 0) {
-            ready = 1;
-        } else {
-            ready = 0;
-        }
-        if (ready != 0) {
+        if (customize_input_blocked()) {
             return;
         }
         if (lbl_3_bss_120 != -1) {
-            s32 next = lbl_3_bss_120;
-            lbl_3_bss_120 = -1;
-            lbl_1_bss_96A = next;
+            customize_change_scene();
             return;
         }
         fn_1_DCED0(&lbl_3_bss_6DD78);
@@ -5174,9 +4965,7 @@ void fn_3_990C(void) {
     i = lbl_3_bss_F0.index;
     lbl_3_bss_7EBA4 = fn_1_45D0(lbl_801A6410, 0x440, "customize.c", VERSION_SELECT(0x108F, 0x10B4, 0x1045));
     lbl_3_bss_7EBA8 = fn_1_45D0(lbl_801A6410, 0xA20, "customize.c", VERSION_SELECT(0x1090, 0x10B5, 0x1046));
-    fn_80008BEC(lbl_3_bss_7EBA4, 0, 0x440);
-    fn_80008BEC(lbl_3_bss_7EBA8, 0, 0xA20);
-    lbl_3_bss_7EBA4->unk_3A0 = lbl_3_bss_7EBA8;
+    customize_clear_paint();
     fn_80008BA8(lbl_3_bss_7EBA4->unk_3A0, lbl_3_bss_21960[i], 0xA20);
     lbl_3_bss_7EBA4->unk_390 = 0x04000000;
     player_2 = &lbl_3_bss_140[i];
@@ -5207,7 +4996,6 @@ typedef struct {
 extern Entry_BF0 lbl_1_bss_BF0[];
 
 
-/* Layout primer: touches the .bss objects in retail order (dropped at integration). */
 
 /* Nonzero when the edited save entry differs from the stored one. */
 static inline s32 save_changed(CustomizePlayer *save) {
@@ -5355,8 +5143,7 @@ typedef struct {
 /* Returns to the previous screen through fn_3_B30. */
 #define SET_RETURN_CALLBACK()                              \
     do {                                                   \
-        lbl_3_bss_24374 = fn_3_B30;                        \
-        lbl_3_bss_24378 = &lbl_3_bss_F0.index;             \
+        customize_set_confirm(fn_3_B30);                   \
         lbl_3_bss_F0.flags |= 0x20000000;                  \
     } while (0)
 
@@ -5397,7 +5184,6 @@ void fn_3_A12C(void) {
     s16 idx;
     s16 ctrl;
     s32 result;
-    s32 ready;
     s32 differ;
     idx = lbl_3_bss_F0.index;
     ctrl = lbl_3_bss_F0.controller;
@@ -5455,18 +5241,9 @@ void fn_3_A12C(void) {
         if (lbl_3_bss_120 == -1) {
             fn_1_4C10();
         }
-        if ((lbl_3_bss_F0.status & 0x80000000) && !(lbl_3_bss_F0.status & 1) && !(lbl_3_bss_F0.flags & 2)) {
-            ready = 1;
-        } else if (fn_1_4C10() != 0) {
-            ready = 1;
-        } else {
-            ready = 0;
-        }
-        if (ready == 0) {
+        if (!customize_input_blocked()) {
             if (lbl_3_bss_120 != -1) {
-                s32 next = lbl_3_bss_120;
-                lbl_3_bss_120 = -1;
-                lbl_1_bss_96A = next;
+                customize_change_scene();
             } else {
                 fn_1_DCED0(&lbl_3_bss_6DD78);
                 result = fn_3_9CA8();
@@ -5767,29 +5544,13 @@ s16 fn_3_B270(void) {
 }
 
 void fn_3_B5FC(void) {
-    u32 flags;
-    s32 ready;
-
     if (lbl_3_bss_120 == -1) {
         fn_1_4C10();
     }
 
-    flags = lbl_3_bss_F0.status;
-    if ((flags & (~((u32)-1 >> 1))) != 0 &&
-        (flags & 1) == 0 &&
-        (lbl_3_bss_F0.flags & 2) == 0) {
-        ready = 1;
-    } else if (fn_1_4C10() != 0) {
-        ready = 1;
-    } else {
-        ready = 0;
-    }
-
-    if (ready == 0) {
-        if ((lbl_3_bss_120) != -1) {
-            s32 value = lbl_3_bss_120;
-            lbl_3_bss_120 = -1;
-            lbl_1_bss_96A = value;
+    if (!customize_input_blocked()) {
+        if (lbl_3_bss_120 != -1) {
+            customize_change_scene();
         } else if (fn_3_B270() == (s16)-1) {
             fn_1_4A00(0, 15, lbl_3_bss_20850);
             lbl_3_bss_243A8 = 0;
@@ -5875,9 +5636,7 @@ void fn_3_BA74(void) {
     idx = lbl_3_bss_F0.index;
     lbl_3_bss_7EBA4 = fn_1_45D0(lbl_801A6410, sizeof(CustomizeEntry), "customize.c", VERSION_SELECT(0x1281, 0x12A6, 0x1237));
     lbl_3_bss_7EBA8 = fn_1_45D0(lbl_801A6410, 0xA20, "customize.c", VERSION_SELECT(0x1282, 0x12A7, 0x1238));
-    fn_80008BEC(lbl_3_bss_7EBA4, 0, sizeof(CustomizeEntry));
-    fn_80008BEC(lbl_3_bss_7EBA8, 0, 0xA20);
-    lbl_3_bss_7EBA4->unk_3A0 = lbl_3_bss_7EBA8;
+    customize_clear_paint();
     player = &lbl_3_bss_140[idx];
     for (i = 0; i < 3; i++) {
         s32 off = i * 0x360;

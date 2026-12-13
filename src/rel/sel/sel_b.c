@@ -59,7 +59,6 @@ extern u32 lbl_10_data_0;
 // lbl_10_bss_55CE0: .bss size 0x1, 6 refs from sel.c
 
 extern u8 lbl_10_bss_55CE0;
-extern u8 lbl_10_bss_55CDC;
 // lbl_10_bss_5560C: .bss size 0x50, 6 refs from sel.c
 typedef struct {
     u8 pad_0[0x12];
@@ -76,37 +75,6 @@ extern s16 lbl_10_bss_1A;
 
 // lbl_10_bss_493A0: .bss size 0x5B20, 5 refs from sel.c
 extern u8 lbl_10_bss_493A0[0x5B20];
-
-// lbl_10_bss_55CD8: .bss size 0x4, 5 refs from sel.c
-typedef struct {
-    u32 unk_0;  // 12 loads, 7 stores
-    u32 unk_4;  // 1 loads, 1 stores
-    u32 unk_8;  // 5 loads, 1 stores
-    u8 unk_C;  // 8 loads, 1 stores
-    u8 unk_D;  // 5 loads, 4 stores
-    u8 unk_E;  // 10 loads, 4 stores
-    u8 unk_F;  // 3 loads, 12 stores
-    u8 unk_10;  // 1 loads, 0 stores
-    u8 unk_11;  // 2 loads, 1 stores
-    u16 unk_12;  // 3 loads, 3 stores
-    u8 unk_14;  // 2 loads, 2 stores
-    u8 unk_15;  // 2 loads, 2 stores
-    u8 unk_16;  // 2 loads, 2 stores
-    u8 unk_17;  // 2 loads, 2 stores
-    u32 unk_18;  // 1 loads, 1 stores
-    u32 unk_1C;  // 1 loads, 1 stores
-    u32 unk_20;  // 3 loads, 2 stores
-    u8 pad_24[0x4];
-    u8 unk_28;  // 2 loads, 0 stores
-    u8 pad_29[0xD];
-    u8 unk_36;  // 2 loads, 1 stores
-    u8 unk_37;  // 0 loads, 1 stores
-    u8 pad_38[0x2];
-    u8 unk_3A;  // 2 loads, 2 stores
-    u8 unk_3B;  // 5 loads, 2 stores
-    u32 unk_3C;  // 4 loads, 2 stores
-} Obj_10_bss_55CD8_Target;
-extern Obj_10_bss_55CD8_Target *lbl_10_bss_55CD8;
 
 // lbl_10_data_68E0: .data size 0xA0, 5 refs from sel.c (own data block)
 extern u8 lbl_10_data_68E0[0xA0];
@@ -190,8 +158,6 @@ extern s16 lbl_10_data_55C[0x4];
 
 // lbl_10_data_45A: .data size 0x2, 2 refs from sel.c
 extern s16 lbl_10_data_45A;
-
-// lbl_10_bss_55CDC: .bss size 0x1, 2 refs from sel.c
 
 // lbl_10_bss_5565C: .bss size 0x8, 2 refs from sel.c
 extern u32 lbl_10_bss_5565C;
@@ -2780,7 +2746,7 @@ extern void fn_1_13A994(s32,s32,s32,s32,s16,s32,f32,f32);
 extern void fn_10_1BFC4(u32 arg0, u32 arg1, const struct fn_10_1BFC4_arg2 *arg2, ...);
 extern void fn_10_1E398(void);
 extern void fn_10_21978(void);
-extern void fn_10_1D314(); /* WARNING: compiler-diff device, not original code: no prototype, see the course_index parameter in fn_10_1D314 */
+extern void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0);
 extern u16 lbl_1_bss_8CA20;
 extern u16 lbl_1_bss_8CA22;
 extern char lbl_10_data_6380[];
@@ -8732,10 +8698,7 @@ void fn_10_1C2D8(struct Arg0 *arg0) {
 /* fzgx:end fn_10_1C2D8 */
 
 /* fzgx:begin fn_10_1D314 */
-/* WARNING: compiler-diff device, not original code (carried from main: the first loop counter course_index is a
-   second parameter. The caller passes one argument, so _head.c declares fn_10_1D314 without a prototype.
-   As a local at any declaration position: 5 words, the counter and the hoisted &lbl_801A66B4 swap r21/r24) */
-void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0, s32 course_index) {
+void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0) {
     char buf[256];
     FontDrawPacket sp;
     /* WARNING: compiler-diff device, not original code (carried from main: union carrier for a; plain s32 a: 1044 words) */
@@ -8746,12 +8709,11 @@ void fn_10_1D314(struct fn_10_1D314_Arg0 *arg0, s32 course_index) {
     s32 yb;
     f32 dy;
     s32 panel_index;
-s32 i;
-    s32 j;
     /* WARNING: compiler-diff device, not original code (carried from main: x = a before the two last loops and a = x inside them; without: 84 words) */
     s32 x;
-
-    
+    s32 n;
+    s32 k;
+    s32 i;
 
     panel_index = arg0->unk_0;
     a = panel_index % 2 == 0 ? 0x4E : 0x142;
@@ -8875,13 +8837,13 @@ s32 i;
 
         dy = (14.0f);
         {
-for (course_index = 0; course_index < 6; course_index++) {
+        for (i = 0; i < 6; i++) {
             fn_1_496FC((f32)(a + 0xA), (f32)y);
             fn_1_49590((0.5f));
             fn_1_495C8( (void *)(u32)(8));
             { GXColor s58 = {160, 255, 0, 255};
               fn_1_49514((const FontColor *)&s58); }
-            fn_1_4CF3C((80.0f), "%s", lbl_10_data_21F8[course_index][lbl_801A66B4]);
+            fn_1_4CF3C((80.0f), "%s", lbl_10_data_21F8[i][lbl_801A66B4]);
             { GXColor s54 = {255, 255, 255, 0};
               fn_1_49514((const FontColor *)&s54); }
             { GXColor s50 = {160, 255, 0, 255};
@@ -8894,7 +8856,6 @@ for (course_index = 0; course_index < 6; course_index++) {
 
         fn_1_495C8( (void *)(u32)(8));
         if (lbl_801A66B4 == 5) {
-            s32 n;
             y = yb;
             y = (s32)((f32)y - (14.0f));
             n = a + 0x66;
@@ -8903,8 +8864,7 @@ for (course_index = 0; course_index < 6; course_index++) {
             dy = (14.0f);
             yb = (s32)((f32)y + dy);
             {
-    s32 k;
-for (k = 0; k < 6; k++) {
+            for (k = 0; k < 6; k++) {
                 fn_1_496FC((f32)n, (f32)yb);
                 sprintf(buf,"%3d", arg0->unk_24[k]);
                 if (lbl_801A66B4 == 5 || arg0->unk_24[k] < 2) {
@@ -8938,19 +8898,19 @@ for (k = 0; k < 6; k++) {
             yb = y;
             yb += dy;
             {
-for (j = 0; j < 6; j++) {
+            for (i = 0; i < 6; i++) {
                 fn_1_496FC((f32)n, (f32)yb);
-                if (arg0->unk_3C[j] == 0) {
-                    sprintf(buf,"---", arg0->unk_3C[j]);
+                if (arg0->unk_3C[i] == 0) {
+                    sprintf(buf,"---", arg0->unk_3C[i]);
                 } else {
-                    sprintf(buf,"%2d", arg0->unk_3C[j]);
+                    sprintf(buf,"%2d", arg0->unk_3C[i]);
                 }
                 fn_1_495C8( (void *)(u32)(8));
                 { GXColor s34 = {160, 255, 0, 255};
                   fn_1_49514((const FontColor *)&s34); }
                 { GXColor s30 = {255, 255, 255, 0};
                   fn_1_49514((const FontColor *)&s30); }
-                fn_1_4CF3C((24.0f), "%s%s", buf, fn_1_5417C(arg0->unk_3C[j]));
+                fn_1_4CF3C((24.0f), "%s%s", buf, fn_1_5417C(arg0->unk_3C[i]));
                 { GXColor s2C = {160, 255, 0, 255};
                   fn_1_49514((const FontColor *)&s2C); }
                 fn_1_4CF3C((28.0f), "%s",lbl_10_data_64C0[lbl_801A66B4]);
@@ -8965,7 +8925,7 @@ for (j = 0; j < 6; j++) {
             y = (s32)((f32)yb + dy);
             x = a;
             {
-for (i = 0; i < 6; i++) {
+            for (i = 0; i < 6; i++) {
                 fn_1_496FC((f32)(a + 0x5E), (f32)y);
                 a = x;
                 sprintf(buf,"%3d", arg0->unk_24[i]);
@@ -9000,20 +8960,20 @@ for (i = 0; i < 6; i++) {
             dy = (14.0f);
             yb += dy;
             {
-for (i = 0; i < 6; i++) {
+            for (k = 0; k < 6; k++) {
                 fn_1_496FC((f32)(a + 0xAE), (f32)yb);
                 a = x;
-                if (arg0->unk_3C[i] == 0) {
-                    sprintf(buf,"---", arg0->unk_3C[i]);
+                if (arg0->unk_3C[k] == 0) {
+                    sprintf(buf,"---", arg0->unk_3C[k]);
                 } else {
-                    sprintf(buf,"%2d", arg0->unk_3C[i]);
+                    sprintf(buf,"%2d", arg0->unk_3C[k]);
                 }
                 fn_1_495C8( (void *)(u32)(8));
                 { GXColor s10 = {160, 255, 0, 255};
                   fn_1_49514((const FontColor *)&s10); }
                 { GXColor sC = {255, 255, 255, 0};
                   fn_1_49514((const FontColor *)&sC); }
-                fn_1_4CF3C((24.0f), "%s%s", buf, fn_1_5417C(arg0->unk_3C[i]));
+                fn_1_4CF3C((24.0f), "%s%s", buf, fn_1_5417C(arg0->unk_3C[k]));
                 { GXColor s8 = {160, 255, 0, 255};
                   fn_1_49514((const FontColor *)&s8); }
                 fn_1_4CF3C((28.0f), "%s",lbl_10_data_64C0[lbl_801A66B4]);
@@ -10538,13 +10498,3 @@ void fn_10_2324C(void) {
     lbl_10_bss_55680 = 0;
 }
 /* fzgx:end fn_10_2324C */
-
-#if VERSION != VERSION_USA
-/* Ownership gap, not original layout: these three objects belong to name_entry.c. That unit has no GFZP01 build
-   yet (its code and alphabets differ), and the section split cannot leave the 8 bytes between sel_b's and
-   record's .bss unowned, so this unit's GFZP01 .bss runs on to them. Move them into name_entry.c when it builds
-   GFZP01. They are listed in reverse so the bytes land as in retail. */
-Obj_10_bss_55CD8_Target *lbl_10_bss_55CD8 = 0;
-u8 lbl_10_bss_55CDD;
-u8 lbl_10_bss_55CDC;
-#endif
