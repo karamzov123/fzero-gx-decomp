@@ -4128,6 +4128,8 @@ and `lbl_8_data_7E54` previously parked at the tail of `title.c`), and `.bss` (`
   the `.rodata` `0x160..0x18F` first-use order where `0.1f` is unread by any retail function).
 - Japan/PAL regional units (`fn_8_8C48`, `fn_8_8C80`, `fn_8_BAEC`, `fn_8_BC04`) are preserved in
   `src/rel/title/operation_regional.c` via `config/GFZE01/regional_fragments.json`.
+  Since retired: `operation.c` builds whole for GFZJ01 and GFZP01 too, once the Japanese
+  `GXSetProjectionv` call in `fn_8_C038` (`#if VERSION == VERSION_JPN`) was restored.
 
 Title data units: 10 -> 4 (code units 19 -> 5, pool maps 15 -> 2, primers 135 -> 11). USA-verified:
 16/16 hashes, `fzgx lint` 0 findings; Japan and PAL configure.
