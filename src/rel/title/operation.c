@@ -255,7 +255,7 @@ extern void fn_80074788(u32);
 extern void fn_800747D0(u32, u32, u32, u32, u32, u32, u32);
 extern void fn_80074918(u8, s32, u8);
 extern f32 lbl_8006D0B4(f32);
-extern f32 lbl_8006D188(s32);
+extern f32 lbl_8006D188(s16);
 extern f32 lbl_8006D21C(s32);
 extern void lbl_8006D668(OpVec *);
 extern void lbl_8006D758(void);
@@ -1541,7 +1541,6 @@ typedef union {
     u32 v[0x14B8 / 4];
 } OpWork;
 
-#pragma opt_propagation off
 void fn_8_8E00(void) {
     s32 count;
     OpWork work;
@@ -1642,18 +1641,10 @@ void fn_8_8E00(void) {
         lbl_8_bss_3D8 = 0;
         lbl_8_bss_528 = 0;
     }
-    {
-        s32 timer = lbl_8_bss_528;
-        count = lbl_8_bss_3CC;
-        lbl_8_bss_528 = timer - 1;
-        if (count > 0) {
-            s32 index = lbl_8_bss_3DC;
-            lbl_8_bss_3CC = count - 1;
-            if (index >= 0 && index < 13) {
-                void (**pages)(void) = lbl_8_data_8AF4;
-                pages[index]();
-            }
-        }
+    lbl_8_bss_528--;
+    if (lbl_8_bss_3CC > 0) {
+        lbl_8_bss_3CC--;
+        if (lbl_8_bss_3DC >= 0 && lbl_8_bss_3DC < 13) lbl_8_data_8AF4[lbl_8_bss_3DC]();
     }
     if (lbl_8_bss_3D4 > 59940)
         fn_8006CE1C((lbl_8_bss_3D4 - 59940) / 60.0f);
@@ -1661,16 +1652,15 @@ void fn_8_8E00(void) {
         fn_8006CE1C(1.0f);
         fn_1_3F894();
     }
-    {
-        src = &lbl_1_data_1E5C0;
-        mode = lbl_801A66B4;
-        motion.p = &lbl_1_bss_C70;
-        count = lbl_8_bss_3D4;
-        next_count = count + 1;
-        lbl_8_bss_3D4 = next_count;
-        view = *src;
-        a = motion.p->a; b = motion.p->b; c = motion.p->c; d = motion.p->d; e = motion.p->e;
-    }
+    src = &lbl_1_data_1E5C0;
+    mode = lbl_801A66B4;
+    lbl_8_bss_3D4++;
+    a = lbl_1_bss_C70.a;
+    b = lbl_1_bss_C70.b;
+    c = lbl_1_bss_C70.c;
+    d = lbl_1_bss_C70.d;
+    e = lbl_1_bss_C70.e;
+    view = *src;
     if (mode == 5 && !lbl_1_bss_38460.jp) return;
     if (mode != 5 && !lbl_1_bss_38460.en) return;
     if (mode == 5) {
@@ -1793,7 +1783,6 @@ void fn_8_8E00(void) {
     fn_1_56298(v, v, v, v);
     fn_1_A722C();
 }
-#pragma opt_propagation reset
 
 void fn_8_988C(void) {
     OpReplay *replay;
@@ -2679,7 +2668,6 @@ void fn_8_BC04(void) {
     fn_8006CE1C(1.0f - (f32)PPC_FABS((f32)(lbl_8_bss_3CC - lbl_8_bss_3D0 / 2)) / (lbl_8_bss_3D0 / 2));
 }
 
-#pragma opt_propagation off
 void fn_8_BD08(void) {
     u8 buf[0x14B8];
     OpFontPacket pkt;
@@ -2773,7 +2761,6 @@ void fn_8_BD08(void) {
     }
     lbl_8_bss_2C8++;
 }
-#pragma opt_propagation reset
 
 static inline void op_draw_part(OpSprite *part, void *model, f32 k, f32 scale) {
     fn_1_56000(1, 7, 1);
@@ -2811,10 +2798,9 @@ static inline void op_draw_band(void *model, f32 x, f32 y, f32 k) {
     fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
 }
 
-#pragma opt_dead_assignments off
 void fn_8_C038(void) {
-    f32 c;
-    f32 sc;
+    f32 input3;
+    f32 factor;
     OpView camera;
     f32 ortho[4][4];
     f32 projection[7];
@@ -2832,11 +2818,10 @@ void fn_8_C038(void) {
     f32 t;
     shadow = 0;
     glow = 0;
-    c = lbl_1_data_1E5C0.v[3];
-    a = c;
-    a *= 0.7f;
-    sc = 0.7f;
-    b = lbl_1_data_1E5C0.v[4] * sc;
+    input3 = lbl_1_data_1E5C0.v[3];
+    factor = 0.7f;
+    a = input3 * factor;
+    b = lbl_1_data_1E5C0.v[4] * factor;
     camera = lbl_1_data_1E5C0;
     camera.v[3] = a - b;
     camera.v[4] = a + b;
@@ -2889,7 +2874,7 @@ void fn_8_C038(void) {
         emblem = lbl_8_bss_2BC;
     } else if (lbl_8_bss_3C4 != 0) {
         n = lbl_8_bss_3C8;
-        t = (n - 60) / 30.0f;
+        t = PPC_FABS((n - 60) / 30.0f); /* never read (retail keeps only the conversion's stack stores) */
         if (n > 90.0) {
             emblem = (n % 10 > 9) ? lbl_8_bss_2BC : lbl_8_bss_2B8;
         } else if (n > 60.0) {
@@ -2922,7 +2907,6 @@ void fn_8_C038(void) {
     }
     fn_1_A722C();
 }
-#pragma opt_dead_assignments reset
 
 /* Game code writes the pipe through a pointer, which can alias other memory: retail reloads
    the z constant for every vertex, which the named GXWGFifo object would let the compiler skip. */
@@ -3011,85 +2995,46 @@ void fn_8_CC2C(void *arg0, void *arg1) {
     value->delta = value->delta + delta;
 }
 
-#pragma opt_propagation off
-#pragma opt_lifetimes off
+/* The spinning cursor model: its shadow first, then the model itself. */
 void fn_8_CC4C(s32 x, s32 y) {
     void *model;
-    s32 arg1 = y;
-    s32 arg0 = x;
-    s32 lang;
-    f32 v1;
-    f32 v3;
-    f32 v13;
-    f32 v12;
-    f32 v11;
-    f32 v4;
-    f32 v9;
-    f32 v14;
+    s32 lang = lbl_801A66B4;
+    f32 scale;
+    f32 t;
 
-    lang = lbl_801A66B4;
-    if (lang != 5 || lbl_1_bss_38460.jp != 0) {
-        if (lang == 5 || lbl_1_bss_38460.en != 0) {
-            if (lang == 5) {
-                model = lbl_1_bss_38460.jp->models->e[1].model;
-            } else {
-                model = lbl_1_bss_38460.en->models->e[1].model;
-            }
-            fn_1_56000(1, 7, 1);
-            v1 = lbl_8006D21C(4096);
-            v3 = 240.0f;
-            v1 = v3 / v1;
-            v4 = 0.03f / v1;
-            fn_1_A71CC();
-            fn_1_A7024(45.0f, fn_1_A6FE8(), 0.001f, 100.0f);
-            v1 = (lbl_801A66C8 % 40);
-            v9 = v1 / 40.0f;
-            lbl_8006D758();
-            v1 = (s32)(arg0 - 320);
-            v11 = v1 * v4;
-            v1 = v11;
-            v12 = (s32)(arg1 - 240) * v4;
-            lbl_8006E0B4(v1, v12, -0.03f);
-            v1 = 40.0f;
-            v1 = v1 * v9;
-            v13 = (v1 - 20.0f) * v4;
-            v1 = v13;
-            lbl_8006E0B4(v1, v13, 0.0f);
-            mathutil_mtxA_rotate_z(-8192);
-            v1 = 0.000055f;
-            lbl_8006E14C(v1);
-            fn_80072558();
-            v4 = 32768.0f * v9;
-            v14 = v4;
-            v1 = lbl_8006D188((s32)v4);
-            fn_1_55FF0(v1);
-            v1 = 0.0f;
-            fn_1_5621C(v1, v1, v1, 1.0f);
-            fn_1_556B8(model);
-            v1 = 1.0f;
-            fn_1_5621C(v1, v1, v1, v1);
-            lbl_8006D758();
-            v1 = v11;
-            lbl_8006E0B4(v1, v12, -0.03f);
-            v1 = v13;
-            lbl_8006E0B4(v1, v13, 0.0f);
-            mathutil_mtxA_rotate_z(-8192);
-            v1 = 0.00005f;
-            lbl_8006E14C(v1);
-            fn_80072558();
-            v1 = lbl_8006D188((s32)v14);
-            fn_1_55FF0(v1);
-            v1 = 1.0f;
-            fn_1_5621C(v1, v1, 0.0f, v1);
-            fn_1_556B8(model);
-            v1 = 1.0f;
-            fn_1_5621C(v1, v1, v1, v1);
-            fn_1_A722C();
-            v1 = 1.0f;
-            fn_1_55FF0(v1);
-            fn_1_56000(1, 3, 1);
+    if ((lang != 5 || lbl_1_bss_38460.jp != 0) && (lang == 5 || lbl_1_bss_38460.en != 0)) {
+        if (lang == 5) {
+            model = lbl_1_bss_38460.jp->models->e[1].model;
+        } else {
+            model = lbl_1_bss_38460.en->models->e[1].model;
         }
+        fn_1_56000(1, 7, 1);
+        scale = 0.03f / (240.0f / lbl_8006D21C(0x1000));
+        fn_1_A71CC();
+        fn_1_A7024(45.0f, fn_1_A6FE8(), 0.001f, 100.0f);
+        t = (lbl_801A66C8 % 40) / 40.0f;
+        lbl_8006D758();
+        lbl_8006E0B4((x - 320) * scale, (y - 240) * scale, -0.03f);
+        lbl_8006E0B4((40.0f * t - 20.0f) * scale, (40.0f * t - 20.0f) * scale, 0.0f);
+        mathutil_mtxA_rotate_z(-0x2000);
+        lbl_8006E14C(0.000055f);
+        fn_80072558();
+        fn_1_55FF0(lbl_8006D188(32768.0f * t));
+        fn_1_5621C(0.0f, 0.0f, 0.0f, 1.0f);
+        fn_1_556B8(model);
+        fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
+        lbl_8006D758();
+        lbl_8006E0B4((x - 320) * scale, (y - 240) * scale, -0.03f);
+        lbl_8006E0B4((40.0f * t - 20.0f) * scale, (40.0f * t - 20.0f) * scale, 0.0f);
+        mathutil_mtxA_rotate_z(-0x2000);
+        lbl_8006E14C(0.00005f);
+        fn_80072558();
+        fn_1_55FF0(lbl_8006D188(32768.0f * t));
+        fn_1_5621C(1.0f, 1.0f, 0.0f, 1.0f);
+        fn_1_556B8(model);
+        fn_1_5621C(1.0f, 1.0f, 1.0f, 1.0f);
+        fn_1_A722C();
+        fn_1_55FF0(1.0f);
+        fn_1_56000(1, 3, 1);
     }
 }
-#pragma opt_lifetimes reset
-#pragma opt_propagation reset
