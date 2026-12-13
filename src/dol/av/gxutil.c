@@ -2,6 +2,7 @@
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/gx.h"
+#include "dolphin/gx/GXPriv.h"
 #include "dol/av_vertex_format.h"
 #include "dol/gx_state_cache.h"
 
@@ -27,11 +28,6 @@ typedef struct AvDispState {
     GXStateColor unk_34;
 } AvDispState;
 
-typedef struct AvDispGXData {
-    u16 vNumNot;
-    u16 bpSentNot;
-} AvDispGXData;
-
 typedef struct AvDispProj {
     f32 unk_0;
     f32 unk_4;
@@ -46,7 +42,6 @@ AvDispState lbl_8019E250;
 AvDispEntry8 lbl_8019E288[16];
 AvVertexAttrFormat lbl_8019E308[8][26];
 
-extern AvDispGXData *gx;
 AvDispEntry8 *lbl_801A6D2C;
 f32 lbl_8019F008[7];
 f32 lbl_8019F024[7];
@@ -189,18 +184,17 @@ void fn_80071ED4(f32 arg0, f32 arg1, s32 arg2) {
     lbl_8019E250.unk_24 = (lbl_8019E250.unk_24 & 0xFFFFFF) | 0xF1000000;
 }
 
-#define SET_REG_FIELD(reg, size, shift, val) ((reg) = ((u32)(val) << (shift)) | ((reg) & ~(((1 << (size)) - 1) << (shift))))
-
-/* WARNING: compiler-diff device, not original code: without opt_lifetimes off / opt_propagation off fn_80072014 differs by 20 / 14 instructions */
-#pragma opt_lifetimes off
-#pragma opt_propagation off
+/* Writes one BP register and records the write in the GX context, as the GX library does. */
 static inline void WriteBPReg(u32 value) {
-    u8 command = 0x61; /* GX_LOAD_BP_REG */
+    GXFifoCmd command = GX_FIFO_CMD_LOAD_BP_REG;
+
     gx->bpSentNot = 0;
     GXWGFifo.u8 = command;
     GXWGFifo.u32 = value;
 }
 
+/* WARNING: compiler-diff device, not original code: without opt_lifetimes off fn_80072014 differs by 24 instructions */
+#pragma opt_lifetimes off
 void fn_80072014(GXStateColor color) {
     u32 reg;
 
@@ -211,18 +205,13 @@ void fn_80072014(GXStateColor color) {
     lbl_8019E250.unk_20.g = color.g;
     lbl_8019E250.unk_20.b = color.b;
     reg = color.b;
-    SET_REG_FIELD(reg, 8, 8, color.g);
-    SET_REG_FIELD(reg, 8, 16, color.r);
-    SET_REG_FIELD(reg, 8, 24, 0xF2);
+    SET_REG_FIELD_MASK(reg, 8, 8, color.g);
+    SET_REG_FIELD_MASK(reg, 8, 16, color.r);
+    SET_REG_FIELD_MASK(reg, 8, 24, 0xF2);
     lbl_8019E250.colorReg = reg;
     WriteBPReg(reg);
 }
-#pragma opt_propagation reset
 #pragma opt_lifetimes reset
-
-/* WARNING: compiler-diff device, not original code: without opt_common_subs off / opt_propagation off fn_800720B0 differs by 9 / 25 and fn_80072168 by 19 instructions */
-#pragma opt_common_subs off
-#pragma opt_propagation off
 
 void fn_800720B0(s32 arg0) {
     u32 flags;
@@ -255,7 +244,6 @@ void fn_800720B0(s32 arg0) {
         WriteBPReg(p->unk_24 = v & 0xFF1FFFFF);
     }
 }
-#pragma opt_common_subs reset
 
 void fn_80072168(s32 arg0) {
     u32 mode;
@@ -280,7 +268,6 @@ void fn_80072168(s32 arg0) {
         WriteBPReg(p->unk_24 = v & 0xFF1FFFFF);
     }
 }
-#pragma opt_propagation reset
 
 void fn_800721FC(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 v0;
