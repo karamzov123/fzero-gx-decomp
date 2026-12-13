@@ -236,8 +236,6 @@ void GXSetScissor(u32 left, u32 top, u32 width, u32 height) {
     gx->bpSentNot = 0;
 }
 
-#define SET_REG_FIELD(reg, size, shift, val) \
-    ((reg) = ((reg) & ~(((1 << (size)) - 1) << (shift))) | ((val) << (shift)))
 
 void GXGetScissor(u32 *left, u32 *top, u32 *width, u32 *height) {
     u32 y0 = gx->suScis0 & 0x7ff;

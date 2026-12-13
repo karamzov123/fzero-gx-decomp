@@ -5,8 +5,6 @@
 #include "types.h"
 #include "dolphin/hw_regs.h"
 
-#define SET_REG_FIELD(reg, size, shift, val) \
-    ((reg) = ((reg) & ~(((1 << (size)) - 1) << (shift))) | ((u32)(val) << (shift)))
 
 void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color) {
     u32 fogclr;
@@ -20,7 +18,7 @@ void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor
     f32 C;
     f32 a;
     f32 c;
-    s32 B_expn;
+    u32 B_expn;
     u32 b_m;
     u32 b_s;
     u32 a_hex;
@@ -28,21 +26,21 @@ void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor
     u32 fsel;
     u32 proj;
 
+    fogclr = 0;
     fog0 = 0;
     fog1 = 0;
     fog2 = 0;
     fog3 = 0;
-    fogclr = 0;
 
     fsel = type & 7;
     proj = (type >> 3) & 1;
-
+    
     if (proj) {
         if (farz == nearz || endz == startz) {
             a = 0.0f;
             c = 0.0f;
         } else {
-            A = 1.0f / (endz - startz);
+            A = (1.0f / (endz - startz));
             a = A * (farz - nearz);
             c = A * (startz - nearz);
         }
@@ -60,22 +58,23 @@ void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor
         B_mant = B;
         B_expn = 0;
         while (B_mant > 1.0) {
-            B_mant /= 2;
+            B_mant /= 2.0f;
             B_expn++;
         }
-        while (B_mant > 0 && B_mant < 0.5) {
-            B_mant *= 2;
+        while (B_mant > 0.0f && B_mant < 0.5) {
+            B_mant *= 2.0f;
             B_expn--;
         }
 
-        a = A / (1 << (B_expn + 1));
-        b_m = (8.388638e6f * B_mant);
+        a = A / (f32) (1 << (B_expn + 1));
+        b_m = 8.388638e6f * B_mant;
         b_s = B_expn + 1;
         c = C;
 
         SET_REG_FIELD(fog1, 24, 0, b_m);
         SET_REG_FIELD(fog1, 8, 24, 0xEF);
-        SET_REG_FIELD(fog2, 24, 0, b_s);
+
+        SET_REG_FIELD(fog2, 5, 0, b_s);
         SET_REG_FIELD(fog2, 8, 24, 0xF0);
     }
 
@@ -90,6 +89,7 @@ void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor
     SET_REG_FIELD(fog3, 11, 0, (c_hex >> 12) & 0x7FF);
     SET_REG_FIELD(fog3, 8, 11, (c_hex >> 23) & 0xFF);
     SET_REG_FIELD(fog3, 1, 19, (c_hex >> 31));
+
     SET_REG_FIELD(fog3, 1, 20, proj);
     SET_REG_FIELD(fog3, 3, 21, fsel);
     SET_REG_FIELD(fog3, 8, 24, 0xF1);
@@ -99,73 +99,37 @@ void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor
     SET_REG_FIELD(fogclr, 8, 16, color.r);
     SET_REG_FIELD(fogclr, 8, 24, 0xF2);
 
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.s32 = fog0;
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.s32 = fog1;
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.s32 = fog2;
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.s32 = fog3;
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.s32 = fogclr;
+    GX_WRITE_RAS_REG(fog0);
+    GX_WRITE_RAS_REG(fog1);
+    GX_WRITE_RAS_REG(fog2);
+    GX_WRITE_RAS_REG(fog3);
+    GX_WRITE_RAS_REG(fogclr);
 
     gx->bpSentNot = 0;
 }
 
-void GXSetFogRangeAdj(GXBool enable, u16 center, GXFogAdjTable *table) {
-    u32 fogRangeReg;
-    u32 fogRangeRegK;
+void GXSetFogRangeAdj(GXBool enable, u16 center, const GXFogAdjTable *table) {
     u32 i;
+    u32 range_adj;
+    u32 range_c;
+
     if (enable) {
         for (i = 0; i < 10; i += 2) {
-            fogRangeRegK = 0;
-            (fogRangeRegK) = (fogRangeRegK &
-                              ~(((1 << ((GX_BP_FOGRANGEK_HI_END - GX_BP_FOGRANGEK_HI_ST + 1))) - 1)
-                                << (31 - (GX_BP_FOGRANGEK_HI_ST) -
-                                    ((GX_BP_FOGRANGEK_HI_END - GX_BP_FOGRANGEK_HI_ST + 1)) + 1))) |
-                             ((int)(table->fogVals[i])
-                              << (31 - (GX_BP_FOGRANGEK_HI_ST) -
-                                  ((GX_BP_FOGRANGEK_HI_END - GX_BP_FOGRANGEK_HI_ST + 1)) + 1));
-            (fogRangeRegK) = (fogRangeRegK &
-                              ~(((1 << ((GX_BP_FOGRANGEK_LO_END - GX_BP_FOGRANGEK_LO_ST + 1))) - 1)
-                                << (31 - (GX_BP_FOGRANGEK_LO_ST) -
-                                    ((GX_BP_FOGRANGEK_LO_END - GX_BP_FOGRANGEK_LO_ST + 1)) + 1))) |
-                             ((int)(table->fogVals[i + 1])
-                              << (31 - (GX_BP_FOGRANGEK_LO_ST) -
-                                  ((GX_BP_FOGRANGEK_LO_END - GX_BP_FOGRANGEK_LO_ST + 1)) + 1));
-            (fogRangeRegK) =
-                (fogRangeRegK & ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-                ((int)(GX_BP_REG_FOGRANGEK0 + (i / 2)) << (31 - (0) - ((7 - 0 + 1)) + 1));
-            GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-            GXWGFifo.s32 = (fogRangeRegK);
-            ;
+            range_adj = 0;
+            SET_REG_FIELD(range_adj, 12, 0, table->r[i]);
+            SET_REG_FIELD(range_adj, 12, 12, table->r[i + 1]);
+            SET_REG_FIELD(range_adj, 8, 24, (i >> 1) + 0xE9);
+            GX_WRITE_RAS_REG(range_adj);
         }
     }
-    fogRangeReg = 0;
-    (fogRangeReg) =
-        (fogRangeReg & ~(((1 << ((GX_BP_FOGRANGE_CENTER_END - GX_BP_FOGRANGE_CENTER_ST + 1))) - 1)
-                         << (31 - (GX_BP_FOGRANGE_CENTER_ST) -
-                             ((GX_BP_FOGRANGE_CENTER_END - GX_BP_FOGRANGE_CENTER_ST + 1)) + 1))) |
-        ((int)(center + 342) << (31 - (GX_BP_FOGRANGE_CENTER_ST) -
-                                 ((GX_BP_FOGRANGE_CENTER_END - GX_BP_FOGRANGE_CENTER_ST + 1)) + 1));
-    (fogRangeReg) =
-        (fogRangeReg & ~(((1 << ((GX_BP_FOGRANGE_ENABLED_END - GX_BP_FOGRANGE_ENABLED_ST + 1))) - 1)
-                         << (31 - (GX_BP_FOGRANGE_ENABLED_ST) -
-                             ((GX_BP_FOGRANGE_ENABLED_END - GX_BP_FOGRANGE_ENABLED_ST + 1)) + 1))) |
-        ((int)(enable) << (31 - (GX_BP_FOGRANGE_ENABLED_ST) -
-                           ((GX_BP_FOGRANGE_ENABLED_END - GX_BP_FOGRANGE_ENABLED_ST + 1)) + 1));
-    (fogRangeReg) =
-        (fogRangeReg & ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-        ((int)(GX_BP_REG_FOGRANGE) << (31 - (0) - ((7 - 0 + 1)) + 1));
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (fogRangeReg);
-    ;
-    gx->bpSentNot = ((GXBool)0);
+    range_c = 0;
+    SET_REG_FIELD(range_c, 10, 0, center + 342);
+    SET_REG_FIELD(range_c, 1, 10, enable);
+    SET_REG_FIELD(range_c, 8, 24, 0xE8);
+    GX_WRITE_RAS_REG(range_c);
+    gx->bpSentNot = 0;
 }
 
-#define SET_REG_FIELD_RLWIMI(reg, size, shift, val) \
-    ((reg) = __rlwimi((reg), (val), (shift), 32 - (shift) - (size), 31 - (shift)))
 
 void GXSetBlendMode(s32 type, s32 src_factor, s32 dst_factor, s32 op) {
     u32 reg = gx->cmode0;
@@ -213,45 +177,41 @@ void GXSetZMode(u8 compare_enable, s32 func, u8 update_enable) {
     gx->bpSentNot = 0;
 }
 
-void GXSetZCompLoc(u32 arg0) {
-    GXData *state = gx;
-    u32 value;
-
-    state->peCtrl = (state->peCtrl & 0xffffffbf) | ((arg0 & 0xff) << 6);
-    GXWGFifo.u8 = 0x61;
-    value = state->peCtrl;
-    GXWGFifo.u32 = value;
-    state->bpSentNot = 0;
+void GXSetZCompLoc(GXBool before_tex) {
+    SET_REG_FIELD(gx->peCtrl, 1, 6, before_tex);
+    GX_WRITE_RAS_REG(gx->peCtrl);
+    gx->bpSentNot = 0;
 }
 
-#define GET_REG_FIELD(reg, size, shift) (((reg) >> (shift)) & ((1 << (size)) - 1))
 
 static u32 lbl_8012B3E0[8] = {
     0x00000000U, 0x00000001U, 0x00000002U, 0x00000003U, 0x00000004U, 0x00000004U, 0x00000004U, 0x00000005U
 };
 
-void GXSetPixelFmt(s32 pix_fmt, s32 z_fmt) {
-    u32 old_pe_ctrl;
+void GXSetPixelFmt(GXPixelFmt pix_fmt, GXZFmt16 z_fmt) {
+    u32 oldPeCtrl;
     u8 aa;
 
-    old_pe_ctrl = gx->peCtrl;
+    oldPeCtrl = gx->peCtrl;
     SET_REG_FIELD(gx->peCtrl, 3, 0, lbl_8012B3E0[pix_fmt]);
     SET_REG_FIELD(gx->peCtrl, 3, 3, z_fmt);
-    if (old_pe_ctrl != gx->peCtrl) {
+
+    if (oldPeCtrl != gx->peCtrl) {
         GX_WRITE_RAS_REG(gx->peCtrl);
-        if (pix_fmt == 2) {
+        if (pix_fmt == GX_PF_RGB565_Z16)
             aa = 1;
-        } else {
+        else
             aa = 0;
-        }
         SET_REG_FIELD(gx->genMode, 1, 9, aa);
         gx->dirtyState |= 4;
     }
+
     if (lbl_8012B3E0[pix_fmt] == 4) {
-        SET_REG_FIELD(gx->cmode1, 2, 9, (pix_fmt - 4) & 3);
+        SET_REG_FIELD(gx->cmode1, 2, 9, (pix_fmt - 4) & 0x3);
         SET_REG_FIELD(gx->cmode1, 8, 24, 0x42);
         GX_WRITE_RAS_REG(gx->cmode1);
     }
+
     gx->bpSentNot = 0;
 }
 
@@ -276,38 +236,26 @@ void GXSetDstAlpha(u8 enable, u8 alpha) {
     gx->bpSentNot = 0;
 }
 
-void GXSetFieldMask(GXBool enableEven, GXBool enableOdd) {
-    u32 fieldMaskReg = 0;
-    (fieldMaskReg) =
-        (fieldMaskReg & ~(((1 << ((GX_BP_FIELDMASK_ODD_END - GX_BP_FIELDMASK_ODD_ST + 1))) - 1)
-                          << (31 - (GX_BP_FIELDMASK_ODD_ST) -
-                              ((GX_BP_FIELDMASK_ODD_END - GX_BP_FIELDMASK_ODD_ST + 1)) + 1))) |
-        ((int)(enableOdd) << (31 - (GX_BP_FIELDMASK_ODD_ST) -
-                              ((GX_BP_FIELDMASK_ODD_END - GX_BP_FIELDMASK_ODD_ST + 1)) + 1));
-    (fieldMaskReg) =
-        (fieldMaskReg & ~(((1 << ((GX_BP_FIELDMASK_EVEN_END - GX_BP_FIELDMASK_EVEN_ST + 1))) - 1)
-                          << (31 - (GX_BP_FIELDMASK_EVEN_ST) -
-                              ((GX_BP_FIELDMASK_EVEN_END - GX_BP_FIELDMASK_EVEN_ST + 1)) + 1))) |
-        ((int)(enableEven) << (31 - (GX_BP_FIELDMASK_EVEN_ST) -
-                               ((GX_BP_FIELDMASK_EVEN_END - GX_BP_FIELDMASK_EVEN_ST + 1)) + 1));
-    (fieldMaskReg) =
-        (fieldMaskReg & ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-        ((int)(GX_BP_REG_FIELDMASK) << (31 - (0) - ((7 - 0 + 1)) + 1));
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (fieldMaskReg);
-    ;
-    gx->bpSentNot = ((GXBool)0);
+void GXSetFieldMask(GXBool odd_mask, GXBool even_mask) {
+    u32 reg;
+
+    reg = 0;
+    SET_REG_FIELD(reg, 1, 0, even_mask);
+    SET_REG_FIELD(reg, 1, 1, odd_mask);
+    SET_REG_FIELD(reg, 8, 24, 0x44);
+    GX_WRITE_RAS_REG(reg);
+    gx->bpSentNot = 0;
 }
 
 extern void __GXFlushTextureState(void);
 
-void GXSetFieldMode(u8 arg0, u8 arg1) {
-    GXData *state = gx;
-    state->lpSize = (state->lpSize & 0xFFBFFFFF) | ((arg1 & 0xFF) << 22);
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.u32 = state->lpSize;
+void GXSetFieldMode(GXBool field_mode, GXBool half_aspect_ratio) {
+    u32 reg;
+
+    SET_REG_FIELD(gx->lpSize, 1, 22, half_aspect_ratio);
+    GX_WRITE_RAS_REG(gx->lpSize);
     __GXFlushTextureState();
-    GXWGFifo.u8 = 0x61;
-    GXWGFifo.u32 = ((arg0 & 0xFF) | 0x68000000);
+    reg = field_mode | 0x68000000;
+    GX_WRITE_RAS_REG(reg);
     __GXFlushTextureState();
 }

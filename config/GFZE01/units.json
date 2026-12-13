@@ -4460,10 +4460,15 @@
       "GXSetNumTexGens"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXSetMisc"
+      }
+    }
   },
   {
     "module": "main",
@@ -4479,13 +4484,18 @@
       "__GXFlushTextureState"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
     "extra_cflags": [
       "-inline",
       "on,noauto"
-    ]
+    ],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXSetTevOp"
+      }
+    }
   },
   {
     "source": "dol/gx/GXDisplayList.c",
@@ -4498,7 +4508,12 @@
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"]
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
+    "split_next_for": {
+      "GFZP01": {
+        ".bss": "lbl_801788C0"
+      }
+    }
   },
   {
     "source": "dol/gx/GXDraw.c",
@@ -4509,7 +4524,12 @@
     ],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
-    "status": "matching"
+    "status": "matching",
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "0x8003A2B8"
+      }
+    }
   },
   {
     "module": "main",
@@ -4536,10 +4556,15 @@
       "GXGetGPFifo"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "0x800342B0"
+      }
+    }
   },
   {
     "module": "main",
@@ -4561,9 +4586,15 @@
       "GXClearBoundingBox"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXInitLightSpot",
+        ".sdata2": "lbl_801A7088"
+      }
+    }
   },
   {
     "module": "main",
@@ -4580,9 +4611,14 @@
       "__GXSetGenMode"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXAdjustForOverscan"
+      }
+    }
   },
   {
     "source": "dol/gx/GXInit.c",
@@ -4615,10 +4651,15 @@
       "GXSetChanCtrl"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXGetTexBufferSize"
+      }
+    }
   },
   {
     "module": "main",
@@ -4648,10 +4689,15 @@
       "__GXPEInit"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "__GXSetDirtyState"
+      }
+    }
   },
   {
     "module": "main",
@@ -4665,7 +4711,7 @@
       "GXReadXfRasMetric"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
     "collapsed": true
@@ -4688,10 +4734,15 @@
       "GXSetFieldMode"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXDrawCylinder"
+      }
+    }
   },
   {
     "source": "dol/gx/GXStubs.c",
@@ -4726,9 +4777,14 @@
       "GXSetNumTevStages"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXSetFog"
+      }
+    }
   },
   {
     "module": "main",
@@ -4757,13 +4813,18 @@
       "__GXSetTmemConfig"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
     "extra_cflags": [
       "-inline",
       "on,noauto"
-    ]
+    ],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXSetTevIndirect"
+      }
+    }
   },
   {
     "module": "main",
