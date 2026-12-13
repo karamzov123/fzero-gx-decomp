@@ -28,6 +28,8 @@ void fn_1_3BDC(u32 arg0) {
 }
 
 /* Milliseconds elapsed since the tick stored in slot arg0. */
+/* WARNING: compiler-diff device, not original code: the volatile parameter. Without it 7 rows
+ * differ: the slot index stays in a register. */
 u32 fn_1_3C18(volatile s32 arg0) /* volatile: retail spills the slot index to the frame across OSGetTick */
 {
     return ((OSGetTick() - ((u32 *)(((u8 *)&lbl_1_bss_D7C)))[arg0]) * 8) / (OS_TIMER_CLOCK / 125000);

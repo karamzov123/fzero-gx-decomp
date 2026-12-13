@@ -1150,6 +1150,8 @@ void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
 #pragma opt_propagation reset
 
 /* Set the three components of a vector to one value.
+ * WARNING: compiler-diff device, not original code: without the walking
+ * pointer (plain stores or v[i]) 8 rows of fn_1_43E08 differ.
  * REVIEW NOTE: the helper and its loop are inferred. fn_1_43E08's code needs the stores to go
  * through a walking pointer; nothing else in retail shows this helper's name or form. */
 static inline void mot_vec_fill(f32 *v, f32 value) {

@@ -471,6 +471,8 @@ void fn_1_101BC4(u32 arg0) {
     f64 v3;
     f64 v5;
     u32 v6;
+    /* WARNING: compiler-diff device, not original code: the one-member struct. With a plain u32
+     * 111 rows differ. */
     struct { u32 value; } v1;
     u32 v6_2;
 #define v1 v1.value

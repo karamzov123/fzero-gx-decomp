@@ -5838,6 +5838,9 @@ void fn_1_10A6A0(fn_1_10A6A0_Object *self)
 /* VIEWS */
 void fn_1_10A8D0(Graph_10A8D0 *g) {
 
+    /* WARNING: compiler-diff device, not original code: the six one-member struct locals
+     * (offset, crossIndex, pairA, b, inner, edgeOffset). With plain locals and indexing 80 rows
+     * differ. */
     struct { u32 value; } offset;
     u32 k;
     struct { u32 value; } crossIndex;
@@ -6930,6 +6933,8 @@ void fn_1_10CC38(Rope *arg0) {
  Particle *group;
  Particle *p;
  u32 i;
+ /* WARNING: compiler-diff device, not original code: the one-member struct. With a plain pointer
+  * 65 rows differ. */
  struct { u8 *value; } base_holder;
 #define base base_holder.value
  u16 *link;
@@ -7357,6 +7362,8 @@ void fn_1_10DDE4(Rope_10DDE4 *rope) {
     RopeNode_10DDE4 *q;
     u32 k;
     u32 rows;
+    /* WARNING: compiler-diff device, not original code: the one-member struct. With a plain s32
+     * 104 rows differ, or 54 with it declared first (registers). */
     struct { s32 value; } cols;
 
     if (rope == NULL) {
@@ -11450,6 +11457,9 @@ void fn_1_118D90(u32 arg0, f32 arg1) {
         t9 = ((u32)fn_1_4630(v1, *(u32 *)(arg0 + 28) * 12, "accessory.c", 0x1c51));
         *(u32 *)((u8 *)arg0 + 40) = t9;
         {
+            /* WARNING: compiler-diff device, not original code: the three one-member structs. With
+             * plain locals 20 (val26), 13 (val25) and 9 (val24) rows differ, taken one at a time;
+             * with the loops written as array code 158 differ. */
             struct { u32 value; } val26;
             struct { u32 value; } val25;
             struct { u32 value; } val24;
