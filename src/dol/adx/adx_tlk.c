@@ -87,13 +87,21 @@ enum {
     ADXT_DEFAULT_PAN = -128
 };
 
-s32 adxt_time_mode;
-s32 adxt_tsvr_enter_cnt;
-s32 adxt_resync_cnt;
-u32 lbl_8017E574[6];
-void (*adxt_destroy_cbf)(ADXTHandle *handle);
-f32 adxt_time_diff;
-s32 adxt_time_unit;
+/* CRI's own globals, names and zero initializers from the MK Deception decomp (CC0, adx_tlk.c). Only the
+ * explicit "= 0" puts them in .bss in this order, ahead of lbl_8017E598, which has no initializer. The six
+ * adxt_svrcnt counters have no reader in this build. */
+s32 adxt_time_mode = 0;
+s32 adxt_tsvr_enter_cnt = 0;
+s32 adxt_resync_cnt = 0;
+u32 adxt_svrcnt = 0;
+u32 adxt_svrcnt_sjd = 0;
+u32 adxt_svrcnt_rna = 0;
+u32 adxt_svrcnt_adxf = 0;
+u32 adxt_svrcnt_adxstm = 0;
+u32 adxt_svrcnt_hndl = 0;
+void (*adxt_destroy_cbf)(ADXTHandle *handle) = 0;
+f32 adxt_time_diff = 0.0f;
+s32 adxt_time_unit = 0;
 u32 lbl_8017E598[4];
 
 extern ADXTHandle lbl_80178CBC[16];
@@ -140,6 +148,7 @@ extern u32 ADXSTM_Seek(ADXStream *, u32);
 extern void ADXSTM_StopNw(ADXStream *);
 extern void ADXSTM_BindFileNw(ADXStream *, u32, u32, u32, u32);
 extern s32 ADXSTM_Start(ADXStream *);
+extern s32 ADXSTM_GetNumSctIbuf(ADXStream *stream);
 extern void fn_80056CD0(LSCObject *controller);
 extern void LSC_SetStmHndl(LSCObject *, ADXStream *);
 extern u32 LSC_Destroy(LSCObject *);
@@ -150,85 +159,17 @@ extern u32 ADXAMP_Destroy(ADX_AMP *);
 extern SJ *SJRBF_Create(void *, s32, s32);
 extern void strcpy(void *, void *);
 
-extern void fzgx_sink(const char *s);
-extern void fzgx_sinkf(f32 f);
-extern s32 fzgx_int;
 
 void ADXT_GetTime(ADXTHandle *handle, s32 *count, s32 *scale);
 void ADXT_Stop(ADXTHandle *handle);
+s32 ADXT_GetStat(ADXTHandle *handle);
+s32 ADXT_GetNumChan(ADXTHandle *handle);
+s32 ADXT_GetSfreq(ADXTHandle *handle);
 void ADXT_Destroy(ADXTHandle *arg0);
 
 #pragma readonly_strings on
 #pragma section sconst_type ".rodata" ".rodata" data_mode=far_abs
 
-/* WARNING: compiler-diff device, not original code: this .fzgxpool primer (discarded at link) orders .bss
- * (GC/1.3.2 lays out .bss by TU-wide first reference). Without it all 8 .bss objects move and 31 .text words differ.
- * Honest form: the code that first referenced them, which this TU does not have.
- */
-#pragma section code_type ".fzgxpool"
-static void fzgx_bss_layout(void) {
-    volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-    s = *(u8 *)&adxt_time_mode;
-    s = *(u8 *)&adxt_tsvr_enter_cnt;
-    s = *(u8 *)&adxt_resync_cnt;
-    s = *(u8 *)&lbl_8017E574;
-    s = *(u8 *)&adxt_destroy_cbf;
-    s = *(u8 *)&adxt_time_diff;
-    s = *(u8 *)&adxt_time_unit;
-    s = *(u8 *)&lbl_8017E598;
-}
-#pragma section code_type ".text"
-
-/* WARNING: compiler-diff device, not original code: these two .fzgxpool primers (discarded at link)
- * fix the order of the string/literal pool in .rodata (MWCC emits it in first-use order). Without them 383 .rodata
- * and 10 .text words differ. Honest form: the code that used those strings first, which this TU does not have.
- */
-#pragma section RX ".fzgxpool"
-__declspec(section ".fzgxpool") void fzgx_pool_primer(void) {
-    fzgx_sink("E02080860 ADXT_SetKeyString: parameter error");
-    fzgx_sink("E02080818 ADXT_GetDecNumSmpl: parameter error");
-    fzgx_sinkf(fzgx_int);
-}
-
-__declspec(section ".fzgxpool") void fzgx_pool_primer2(void) {
-    fzgx_sink("E02080847 ADXT_GetStatPause: parameter error");
-    fzgx_sink("E02080846 ADXT_Pause: parameter error");
-    fzgx_sink("E02080831 ADXT_IsReadyPlayStart: parameter error");
-    fzgx_sink("E02080830 ADXT_SetWaitPlayStart: parameter error");
-    fzgx_sink("E02080833 ADXT_GetInputSj: parameter error");
-    fzgx_sink("E02080828 ADXT_SetLpFlg: parameter error");
-    fzgx_sink("E02080829 ADXT_GetLpCnt: parameter error");
-    fzgx_sink("E02080844 ADXT_ClearErrCode: parameter error");
-    fzgx_sink("E02080843 ADXT_GetErrCode: parameter error");
-    fzgx_sink("E02080802 ADXT_IsCompleted: parameter error");
-    fzgx_sink("E02080836 ADXT_IsIbufSafety: parameter error");
-    fzgx_sinkf(0.0f);
-    fzgx_sink("E02080835 ADXT_GetIbufRemainTime: parameter error");
-    fzgx_sinkf(-1.0f);
-    fzgx_sink("E02080814 ADXT_GetStat: parameter error");
-    fzgx_sink("E02080820 ADXT_GetNumChan: parameter error");
-    fzgx_sink("E02080819 ADXT_GetSfreq: parameter error");
-    fzgx_sink("E02080837 ADXT_GetNumSmplObuf: parameter error");
-    fzgx_sink("E02080834 ADXT_GetNumSctIbuf: parameter error");
-    fzgx_sink("E02080839 ADXT_SetReloadSct: parameter error");
-    fzgx_sink("E02080838 ADXT_SetReloadTime: parameter error");
-    fzgx_sink("E02080840 ADXT_SetSvrFreq: parameter error");
-    fzgx_sink("E02080824 ADXT_GetOutVol: parameter error");
-    fzgx_sink("E02080823 ADXT_SetOutVol: parameter error");
-    fzgx_sink("E02080871 ADXT_GetOutBalance: parameter error");
-    fzgx_sink("E02080870 ADXT_SetOutBalance: parameter error");
-    fzgx_sink("E02080826 ADXT_GetOutPan: parameter error");
-    fzgx_sink("E02080825 ADXT_SetOutPan: parameter error");
-    fzgx_sink("E8101208 ADXT_SetOutPan: parameter error");
-    fzgx_sink("E02080821 ADXT_GetFmtBps: parameter error");
-    fzgx_sink("E02080822 ADXT_GetHdrLen: parameter error");
-    fzgx_sink("E02080817 ADXT_GetNumSmpl: parameter error");
-    fzgx_sinkf(100.0f);
-    fzgx_sink("E02080815 ADXT_GetTime: parameter error");
-    fzgx_sinkf(1000.0f);
-    fzgx_sinkf(60.0f);
-    fzgx_sinkf(-60.0f);
-}
 
 s32 ADXT_InsertSilence(ADXTHandle *handle, s32 channels, s32 samples) {
     s32 requested_bytes;
@@ -330,6 +271,12 @@ static inline void adxt_ExecServers(void) {
     ADXCRS_Unlock();
 }
 
+/* REVIEW NOTE: the link dropped the ADXT functions this game does not call, but their messages stay in .rodata
+ * between those of the functions it kept. They are declared here, and before the other functions below, at the
+ * places retail has them, as the MK Deception decomp (CC0, adx_tlk.c) declares them. */
+static const char adxt_set_key_error[] = "E02080860 ADXT_SetKeyString: parameter error";
+static const char adxt_get_dec_samples_error[] = "E02080818 ADXT_GetDecNumSmpl: parameter error";
+
 s32 ADXT_DiscardSmpl(ADXTHandle *handle, s32 samples) {
     s32 discarded;
     s32 count;
@@ -406,6 +353,12 @@ s32 ADXT_IsReadyPlayStart(ADXTHandle *arg0) {
     return arg0->decoder_ready;
 }
 
+static const char adxt_set_wait_error[] = "E02080830 ADXT_SetWaitPlayStart: parameter error";
+static const char adxt_get_input_error[] = "E02080833 ADXT_GetInputSj: parameter error";
+static const char adxt_set_loop_error[] = "E02080828 ADXT_SetLpFlg: parameter error";
+static const char adxt_get_loop_error[] = "E02080829 ADXT_GetLpCnt: parameter error";
+static const char adxt_clear_error[] = "E02080844 ADXT_ClearErrCode: parameter error";
+
 s32 ADXT_GetErrCode(ADXTHandle *arg0) {
     if (arg0 == 0) {
         ADXERR_CallErrFunc1("E02080843 ADXT_GetErrCode: parameter error");
@@ -413,6 +366,39 @@ s32 ADXT_GetErrCode(ADXTHandle *arg0) {
     }
     return arg0->error_code;
 }
+
+static const char adxt_completed_error[] = "E02080802 ADXT_IsCompleted: parameter error";
+static const char adxt_input_safety_error[] = "E02080836 ADXT_IsIbufSafety: parameter error";
+
+/* Body from the MK Deception decomp (CC0, adx_tlk.c). Nothing in this build calls it, so the link strips it; its
+ * 0.0f, message and -1.0f stay in .rodata, in that order. */
+f32 ADXT_GetIbufRemainTime(ADXTHandle *handle) {
+    f32 remaining_time = 0.0f;
+    s32 status;
+    s32 channels;
+    s32 frequency;
+
+    if (handle == 0) {
+        ADXERR_CallErrFunc1("E02080835 ADXT_GetIbufRemainTime: parameter error");
+        return -1.0f;
+    }
+    status = ADXT_GetStat(handle);
+    channels = ADXT_GetNumChan(handle);
+    frequency = ADXT_GetSfreq(handle);
+    if (status >= ADXT_STATUS_BUFFERING && channels > 0 && frequency > 0) {
+        remaining_time = (f32)(ADXSTM_GetNumSctIbuf(handle->stream) * ADXT_SECTOR_SIZE / (channels * 18) * 32) /
+                         (f32)frequency;
+    }
+    return remaining_time;
+}
+
+static const char adxt_get_status_error[] = "E02080814 ADXT_GetStat: parameter error";
+static const char adxt_get_channels_error[] = "E02080820 ADXT_GetNumChan: parameter error";
+static const char adxt_get_frequency_error[] = "E02080819 ADXT_GetSfreq: parameter error";
+static const char adxt_get_output_samples_error[] = "E02080837 ADXT_GetNumSmplObuf: parameter error";
+static const char adxt_get_input_sectors_error[] = "E02080834 ADXT_GetNumSctIbuf: parameter error";
+static const char adxt_set_reload_sectors_error[] = "E02080839 ADXT_SetReloadSct: parameter error";
+static const char adxt_set_reload_time_error[] = "E02080838 ADXT_SetReloadTime: parameter error";
 
 void ADXT_ExecServer(void) {
     s32 index;
@@ -469,6 +455,9 @@ void ADXT_SetOutVol(ADXTHandle *arg0, s32 arg1) {
     }
 }
 
+static const char adxt_get_balance_error[] = "E02080871 ADXT_GetOutBalance: parameter error";
+static const char adxt_set_balance_error[] = "E02080870 ADXT_SetOutBalance: parameter error";
+
 s16 ADXT_GetOutPan(ADXTHandle *arg0, s32 arg1) {
     if (arg0 == 0) {
         ADXERR_CallErrFunc1("E02080826 ADXT_GetOutPan: parameter error");
@@ -497,7 +486,7 @@ void ADXT_SetOutPan(ADXTHandle *handle, s32 channel, s32 pan) {
 
 s32 ADXT_GetNumChan(ADXTHandle *arg0) {
     if (arg0 == 0) {
-        ADXERR_CallErrFunc1("E02080820 ADXT_GetNumChan: parameter error");
+        ADXERR_CallErrFunc1(adxt_get_channels_error);
         return -1;
     }
     if (arg0->status >= 2) {
@@ -508,7 +497,7 @@ s32 ADXT_GetNumChan(ADXTHandle *arg0) {
 
 s32 ADXT_GetSfreq(ADXTHandle *arg0) {
     if (arg0 == 0) {
-        ADXERR_CallErrFunc1("E02080819 ADXT_GetSfreq: parameter error");
+        ADXERR_CallErrFunc1(adxt_get_frequency_error);
         return -1;
     }
     if (arg0->status >= 2) {
@@ -516,6 +505,9 @@ s32 ADXT_GetSfreq(ADXTHandle *arg0) {
     }
     return 0;
 }
+
+static const char adxt_get_bits_error[] = "E02080821 ADXT_GetFmtBps: parameter error";
+static const char adxt_get_header_length_error[] = "E02080822 ADXT_GetHdrLen: parameter error";
 
 s32 ADXT_GetNumSmpl(ADXTHandle *arg0) {
     if (arg0 == 0) {
@@ -528,10 +520,20 @@ s32 ADXT_GetNumSmpl(ADXTHandle *arg0) {
     return 0;
 }
 
+/* Body from the MK Deception decomp (CC0, adx_tlk.c). Nothing in this build calls it, so the link strips it; its
+ * 100.0f stays in .rodata ahead of ADXT_GetTime's message. */
+s32 ADXT_GetTimeReal(ADXTHandle *handle) {
+    s32 sample_count;
+    s32 scale;
+
+    ADXT_GetTime(handle, &sample_count, &scale);
+    return 100.0f * ((f32)sample_count / (f32)scale);
+}
+
 static inline s32 adxt_GetNumSmplObuf(ADXTHandle *handle) {
     SJ *sj;
     if (handle == 0) {
-        ADXERR_CallErrFunc1("E02080837 ADXT_GetNumSmplObuf: parameter error");
+        ADXERR_CallErrFunc1(adxt_get_output_samples_error);
         return -1;
     }
     sj = handle->output_sj[0];
@@ -611,7 +613,7 @@ void ADXT_GetTime(ADXTHandle *handle, s32 *count, s32 *scale) {
 
 s32 ADXT_GetStat(ADXTHandle *arg0) {
     if (!arg0) {
-        ADXERR_CallErrFunc1("E02080814 ADXT_GetStat: parameter error");
+        ADXERR_CallErrFunc1(adxt_get_status_error);
         return -1;
     }
     return arg0->status;
