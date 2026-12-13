@@ -1,3 +1,5 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail has no fused multiply-add anywhere in this file, though it computes a + b * c throughout. */
 /* the TU defines these objects; header declarations are renamed out of the way */
 #define lbl_1_bss_716C0 hdr_bss_716C0
 #define lbl_1_bss_716C8 hdr_bss_716C8
@@ -14940,7 +14942,7 @@ void fn_1_BFCF8(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, f32 arg5
 #define lbl_1_rodata_26F8 (*(struct fn_1_BFE20_Copy88 *)&lbl_1_rodata_26F8)
 #define CLAMP01(v) ((v) < 0.0f ? 0.0f : ((v) > 1.0f ? 1.0f : (v)))
 
-#define X (4.0f + (f32)(v30 * CLAMP01(arg5)))
+#define X (4.0f + v30 * CLAMP01(arg5))
 
 void fn_1_BFE20(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
     struct fn_1_BFE20_Copy88 dst;
