@@ -330,6 +330,8 @@ u32 ADXSJD_SetDecPos(AdxSjdHandle *arg0) {
     return arg0->decoded_samples;
 }
 
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+
 static inline void adxsjd_decexec_end(AdxSjdHandle *handle) {
     SJCK decoded_chunk;
     SJCK remainder;
@@ -345,10 +347,7 @@ static inline void adxsjd_decexec_end(AdxSjdHandle *handle) {
     output_samples = ADXB_GetTotalNumSmpl(decoder);
     decoded_length = ADXB_GetDecDtLen(decoder);
     decoded_samples = ADXB_GetDecNumSmpl(decoder);
-    output_samples -= handle->decode_position;
-    if (decoded_samples < output_samples) {
-        output_samples = decoded_samples;
-    }
+    output_samples = MIN(decoded_samples, output_samples - handle->decode_position);
     SJ_SplitChunk(&handle->input_chunk, decoded_length, &decoded_chunk, &remainder);
     input->interface->put_chunk(input, 0, &decoded_chunk);
     input->interface->unget_chunk(input, 1, &remainder);
@@ -378,10 +377,7 @@ static inline void adxsjd_rawexec_end(AdxSjdHandle *handle) {
     output_samples = ADXB_GetTotalNumSmpl(decoder);
     decoded_length = ADXB_GetDecDtLen(decoder);
     decoded_samples = ADXB_GetDecNumSmpl(decoder);
-    output_samples -= handle->decode_position;
-    if (decoded_samples < output_samples) {
-        output_samples = decoded_samples;
-    }
+    output_samples = MIN(decoded_samples, output_samples - handle->decode_position);
     handle->decoded_samples += output_samples;
     handle->decoded_data_length += decoded_length;
     handle->decode_position += output_samples;
@@ -409,80 +405,13 @@ static inline void adxsjd_decode(AdxSjdHandle *handle) {
 }
 
 void ADXSJD_ExecServer(void) {
-    /* WARNING: compiler-diff device, not original code: one-field carriers voice/len/v/j/main/v2 (this loop body is the ADXSJD_ExecHndl body, copied: the call form needs -inline deferred, which reorders the whole object; a static inline helper placed before ADXSJD_ExecServer and called from both functions gives 196 diff lines, 210 without its carriers); plain voice 96 diff lines, len 260, v 80, j 26, main 10, v2 8 (v2 at every declaration position 8). Calling adxsjd_decode (above, exact for ADXSJD_ExecHndl) through a handle pointer local gives 88 diff lines: only handle and output_samples swap r28/r27 (10 loop/declaration spellings) */
-    struct { AdxBasicDecoderExt *value; } voice;
-    struct { s32 value; } len;
-    struct { AdxBasicDecoderExt *value; } v;
-    AdxSjdHandle *ch;
-    s32 count;
     s32 i;
-    struct { s32 value; } j;
-    struct { SJ *value; } main;
-    /* WARNING: compiler-diff device, not original code: one-field carrier (see above): plain v2 8 diff lines at every declaration position */
-    struct { AdxBasicDecoderExt *value; } v2;
-    s32 avail;
-    s32 len2;
-    s32 n;
-    s32 lim;
-    SJCK b;
-    SJCK a;
+    AdxSjdHandle *handle;
 
-    for (i = 0; i < 16; i++) {
-        ch = &lbl_801798C0[i];
-        if ((s32)(u8)ch->used != 1) {
-            continue;
-        }
-        if (ch->status == 2) {
-            voice.value = ch->decoder;
-            if (ADXB_GetStat(voice.value) == 0) {
-                adxsjd_decexec_start(ch);
-            }
-            ADXB_ExecHndl(voice.value);
-            if (ADXB_GetStat(voice.value) == 3) {
-                len.value = 0;
-                v.value = ch->decoder;
-                main.value = ch->input;
-                count = ADXB_GetTotalNumSmpl(v.value);
-                len.value = ADXB_GetDecDtLen(v.value);
-                lim = ADXB_GetDecNumSmpl(v.value);
-                count -= ch->decode_position;
-                if (lim < count) {
-                    count = lim;
-                }
-                SJ_SplitChunk(&ch->input_chunk, len.value, &a, &b);
-                main.value->interface->put_chunk(main.value, 0, &a);
-                main.value->interface->unget_chunk(main.value, 1, &b);
-                for (j.value = 0; j.value < ADXB_GetNumChan(ch->decoder); j.value++) {
-                    SJ_SplitChunk(&ch->output_chunk[j.value], count * 2, &a, &b);
-                    if (ch->output_callback != NULL) {
-                        ch->output_callback(ch->output_object, j.value, a.data, a.len);
-                    }
-                    ch->output[j.value]->interface->put_chunk(ch->output[j.value], 1, &a);
-                    ch->output[j.value]->interface->unget_chunk(ch->output[j.value], 0, &b);
-                }
-                ch->decoded_samples += count;
-                ch->decoded_data_length += len.value;
-                ch->decode_position += count;
-                ch->trap_count += count;
-                ch->trap_data_length += len.value;
-                ADXB_Reset(v.value);
-            }
-            if (voice.value->base.format_type == 10 || voice.value->base.format_type == 20 ||
-                voice.value->base.format_type == 11 || voice.value->base.format_type == 15) {
-                v2.value = ch->decoder;
-                avail = ADXB_GetTotalNumSmpl(v2.value);
-                len2 = ADXB_GetDecDtLen(v2.value);
-                lim = ADXB_GetDecNumSmpl(v2.value);
-                n = avail - ch->decode_position;
-                if (lim < n) {
-                    n = lim;
-                }
-                ch->decoded_samples += n;
-                ch->decoded_data_length += len2;
-                ch->decode_position += n;
-            }
-        } else if (ch->status == 1) {
-            adxsjd_decode_prep(ch);
+    for (i = 0; i < ADXSJD_MAX_HANDLES; i++) {
+        handle = &lbl_801798C0[i];
+        if (handle->used == 1) {
+            adxsjd_decode(handle);
         }
     }
 }
