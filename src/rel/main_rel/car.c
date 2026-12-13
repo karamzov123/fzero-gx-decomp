@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #define lbl_1_bss_6D820 globals_h_6D820
 #define lbl_1_bss_6D838 globals_h_6D838
@@ -7158,22 +7159,6 @@ void *fn_1_82EDC(s16 arg0, s16 arg1, void *arg2) {
 /* fzgx:end fn_1_82EDC */
 
 /* fzgx:begin fn_1_83070 */
-/* fixed-address machine descriptor table (folded literal, no relocation in retail) */
-
-#define DESC_TABLE_BASE 0x23800000
-
-/* copies a machine descriptor out of the fixed descriptor table */
-
-static inline void CopyDesc(F83070Desc *out, s16 type)
-{
-    u32 k;
-    u32 *src = (u32 *)(DESC_TABLE_BASE + type * sizeof(F83070Desc));
-    u32 *dst = out->words;
-    for (k = 0; k < 45; k++) {
-        dst[k] = src[k];
-    }
-}
-
 CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
 {
     s8 selection[4];
@@ -7211,22 +7196,21 @@ CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
         car->unk_49C = fn_1_45D0((void *)lbl_801A6410, 0x1FC, lbl_1_data_1FFF0, 0x8F0);
         savedata = ((u8 *)fn_1_36AD0());
         playerIndex = 0;
-        fn_80008BA8((void *)selection, (void *)lbl_1_data_2065C, 4);
+        fn_1_81808(selection);
         for (j = 0; j < 4; j++) {
             if (selection[j] == i) {
                 selection[j] = -1;
                 playerIndex = j;
             }
         }
-        if (items[i].type < 41) {
-            CopyDesc(&desc, items[i].type);
-        } else if (playerIndex != -1) {
-            u8 *machine = ((u8 *)fn_1_36AD0()) + playerIndex * 0x81C0;
-            fn_1_14F6F8(machine[0x81A4], machine[0x81AC], machine[0x81B4], (void *)&desc);
-        }
+        fn_1_82EDC(playerIndex, items[i].type, &desc);
         fn_1_2277C(car, &desc);
         if (items[i].type >= 41) {
+#if VERSION == VERSION_JPN
+            u8 *machine = savedata + i * 0x81C0; /* the car index, not the player's: fixed in the later versions */
+#else
             u8 *machine = savedata + playerIndex * 0x81C0;
+#endif
             strncpy(car->name, fn_1_14FEAC(machine[0x81A4], machine[0x81AC], machine[0x81B4], name, 0), 31);
             car->name[31] = 0;
         }
@@ -7263,13 +7247,12 @@ CarBody *fn_1_83070(void *arg0, u32 unused, F83070Setup *items, u32 count)
         }
     }
     fn_1_8365C(1);
-    lbl_1_bss_6D850 = 0;
+    fn_1_8176C(0);
     lbl_1_bss_6D970 = 0;
     DCFlushRange(lbl_1_bss_6D838, lbl_1_bss_6D84A * 0x620);
     fn_1_C6F80(0);
     return lbl_1_bss_6D838;
 }
-#undef DESC_TABLE_BASE
 /* fzgx:end fn_1_83070 */
 
 /* fzgx:begin fn_1_835E0 */
@@ -8647,9 +8630,11 @@ int fn_1_8623C(void) {
 /* fzgx:end fn_1_8623C */
 
 /* fzgx:begin fn_1_86244 */
+#if VERSION != VERSION_JPN
 u32 fn_1_86244(void) {
     return (u32)lbl_1_bss_6D838;
 }
+#endif
 /* fzgx:end fn_1_86244 */
 
 /* fzgx:begin fn_1_86254 */
@@ -10553,29 +10538,29 @@ static inline s32 fn_1_892FC_nonfinite(f32 x) {
 }
 
 void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
-    u32 k;
-    u32 mask;
     CarProgress *p;
     Frame892FC *frame;
     Seg892FC *sa;
     Seg892FC *sb;
     Seg892FC *s0;
     Vec3 *pv;
+    f32 *m;
+    s32 bad;
     s32 corner;
     CarCorner *c;
-    u32 j;
     s32 count;
-    s32 cp;
-    s32 n;
-    s32 next;
-    s32 hit;
-    s32 a;
     s32 cp0;
     s32 cp1;
+    s32 cp;
+    u32 mask;
+    u32 k;
+    s32 hit;
+    u32 j;
     u8 *q;
-    u32 bits;
-    s32 bad;
-    f32 *m;
+    s32 next;
+    s32 n;
+    u32 tb;
+    s32 i;
     register f32 n1x;
     register f32 n1y;
     register f32 n1z;
@@ -10587,8 +10572,8 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
     register f32 n2z;
     register f32 dot1;
     register f32 dot2;
-    u32 tb;
-    s32 i;
+    u32 bits;
+    s32 branch;
     f32 dist;
     f32 x;
     f32 len;
@@ -10604,7 +10589,7 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
     f32 frac;
     f32 tmp;
     f32 out1c;
-    s32 branch;
+    s32 a;
 
     p = car->unk_49C;
     if (lbl_1_bss_3BE0 == NULL || p == NULL || p->unk_140 < 0) {
@@ -10673,7 +10658,11 @@ void fn_1_892FC(CarBody *car, f32 *out_c, f32 *out_2c) {
             if (next == 0) {
                 break;
             }
-            if (sa->unk_4D == 0 || (next == 0x8C && fn_1_7B054() == 3)) {
+            if (sa->unk_4D == 0
+#if VERSION != VERSION_JPN
+                || (next == 0x8C && fn_1_7B054() == 3)
+#endif
+            ) {
                 frac = 0.0f;
                 cp = next;
                 sa = *(Seg892FC **)(lbl_1_bss_3BE0->unk_C + 4 + cp * 0xC);
@@ -11474,6 +11463,13 @@ void fn_1_8A1B4(CarBody *car, s32 reset, Racer8A1B4 *racer) {
 /* fzgx:end fn_1_8A1B4 */
 
 /* fzgx:begin fn_1_8B880 */
+#if VERSION == VERSION_JPN
+/* Only the Japanese version has this function, and nothing there calls it (named by its address there). */
+u8 fn_1_8AD6C(void) {
+    return lbl_1_bss_6D96C;
+}
+#endif
+
 /* TU A .bss 6DA7A..6DA7D: defined here, after the objects of fn_1_85934 and before fn_1_8B8A4 (retail .bss order) */
 static u8 lbl_1_bss_6DA7A = 0;
 static u8 lbl_1_bss_6DA7B = 0;
@@ -12536,7 +12532,7 @@ void fn_1_8D0A4(Fn1_8D0A4State *state) {
             (u32)((*((void * *)&lbl_801A6410))),
             (u32)(GXGetTexBufferSize(state->width, state->height, state->arg34, 0, 0)),
             (void *)&lbl_1_data_1FFF0,
-            (u32)0x1bfc));
+            (u32)VERSION_SELECT(0x1bfc, 0x1bfc, 0x1bf8)));
     }
 }
 /* fzgx:end fn_1_8D0A4 */
@@ -12546,7 +12542,7 @@ void fn_1_8D168(Fn1_8D168State *state) {
     fn_8006FDEC();
     fn_8006FEFC();
     if (state->field_60 != 0) {
-        fn_1_46B4(lbl_801A6410, state->field_60, (const char *)(lbl_1_data_1FFF0), 0x1c04);
+        fn_1_46B4(lbl_801A6410, state->field_60, (const char *)(lbl_1_data_1FFF0), VERSION_SELECT(0x1c04, 0x1c04, 0x1c00));
         state->field_60 = 0;
     }
 }
@@ -12751,7 +12747,7 @@ void fn_1_8D894(CarBody *car) {
     // Initialize the car resource and register it when allocation succeeds.
     value = car->unk_0;
     car->unk_0 = value | 0x04000000;
-    obj = ((s32)fn_1_45D0((void *)lbl_801A6410, (s32)0x88, (void *)lbl_1_data_1FFF0, (s32)0x1CB0));
+    obj = ((s32)fn_1_45D0((void *)lbl_801A6410, (s32)0x88, (void *)lbl_1_data_1FFF0, (s32)VERSION_SELECT(0x1CB0, 0x1CB0, 0x1CAC)));
     car->unk_484 = obj;
     obj = car->unk_484;
     if (obj == 0) {
@@ -12782,7 +12778,7 @@ void fn_1_8D988(void) {
             continue;
         }
         car->unk_0 |= 0x04000000;
-        car->unk_484 = (u32)fn_1_45D0((void *)lbl_801A6410, 0x88, (char *)lbl_1_data_1FFF0, 0x1cb0);
+        car->unk_484 = (u32)fn_1_45D0((void *)lbl_801A6410, 0x88, (char *)lbl_1_data_1FFF0, VERSION_SELECT(0x1cb0, 0x1cb0, 0x1cac));
         if (car->unk_484 == 0) {
             car->unk_0 &= ~0x04000000;
             continue;
@@ -12819,7 +12815,7 @@ void fn_1_8DAB4(void) {
             object->unk_474 = i;
             if (object->unk_484 != 0) {
                 value = (void *)fn_80008E84(*(u32 *)(object->unk_484 + 0x40));
-                fn_1_46B4(lbl_801A6410, object->unk_484, (const char *)lbl_1_data_1FFF0, 0x1ced);
+                fn_1_46B4(lbl_801A6410, object->unk_484, (const char *)lbl_1_data_1FFF0, VERSION_SELECT(0x1ced, 0x1ced, 0x1ce9));
                 object->unk_484 = 0;
                 fn_80008E84( (u32)(value));
             }
