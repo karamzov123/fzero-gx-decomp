@@ -321,6 +321,6 @@ void EnableMetroTRKInterrupts(void) {
 extern void OSResetSystem(int, u32, int);
 
 /* MetroTRK reset entry reached from the .init vector table. */
-__declspec(section ".init") void gTRKInterruptVectorTableEnd(void) {
+__declspec(section ".init") void __TRK_reset(void) {
     OSResetSystem(0, 0, 0);
 }

@@ -4,7 +4,7 @@
 #include "version.h"
 #include "ppc_intrinsics.h"
 #include "font.h"
-#include "rel/main_rel/__AXDSPTask.h"
+#include "rel/main_rel/task.h"
 
 typedef unsigned long size_t;
 

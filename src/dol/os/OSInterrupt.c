@@ -87,7 +87,7 @@ void __OSInterruptInit(void) {
                         (0x80000000u >> (22)) | (0x80000000u >> (23)) | (0x80000000u >> (24)) |
                         (0x80000000u >> (18)) | (0x80000000u >> (19)) | (0x80000000u >> (25)) |
                         (0x80000000u >> (26))));
-    __OSDBJUMPEND(4, ExternalInterruptHandler);
+    __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
 
 /* --- dol/SetInterruptMask.c --- */

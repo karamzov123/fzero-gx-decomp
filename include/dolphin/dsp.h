@@ -3,7 +3,7 @@
 
 #include <dolphin/os/OSTime.h>
 
-typedef void (*DSPCallback)(void *__AXDSPTask);
+typedef void (*DSPCallback)(void *task);
 
 typedef struct STRUCT_DSP_TASK {
     vu32 state;

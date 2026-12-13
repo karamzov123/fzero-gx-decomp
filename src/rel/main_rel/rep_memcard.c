@@ -201,7 +201,7 @@ void fn_1_1549B8(void) {
     lbl_1_data_49AB4 = 3;
 }
 
-/* REP_MEMCARD_ACTION: wait for the memory-card __AXDSPTask, then keep (or drop) the loaded replay. */
+/* REP_MEMCARD_ACTION: wait for the memory-card task, then keep (or drop) the loaded replay. */
 void fn_1_154A08(void) {
     void *buf;
     s8 state;

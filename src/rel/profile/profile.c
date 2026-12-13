@@ -4286,7 +4286,7 @@ struct fn_16_B24_lbl_1_bss_6EAD0 {
     u32 unk_0;
 };
 
-#include "rel/main_rel/__AXDSPTask.h"
+#include "rel/main_rel/task.h"
 extern struct fn_16_B24_lbl_1_bss_6EAD0 lbl_1_bss_6EAD0;
 extern void fn_16_4E90(void *context);
 extern u32 fn_1_A1588(u32, u32);
@@ -4488,7 +4488,7 @@ extern s16 fn_1_12CCB0(s16, s16);
 extern s16 fn_1_46B44(u32, u32);
 #include "rel/main_rel/task_manager.h"
 extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
-#include "rel/main_rel/__AXDSPTask.h"
+#include "rel/main_rel/task.h"
 extern s32 fn_1_80CC4(s32, s32, s32, void *);
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_1_12AB38(void *);
@@ -4711,7 +4711,7 @@ extern void fn_1_8F198(void *, s32, u32, u32);
 extern int fn_1_41488(StringTable *, const char *);
 extern void fn_1_933D8(void *, Slot *, u16);
 #include "rel/main_rel/task_manager.h"
-#include "rel/main_rel/__AXDSPTask.h"
+#include "rel/main_rel/task.h"
 extern void fn_1_8F62C(void *context);
 extern s16 fn_1_12CCB0(s16, s16);
 extern s32 fn_1_12CB04(s16);
@@ -4816,7 +4816,7 @@ void fn_16_23A8(void);
 void fn_16_24A4(void);
 s32 fn_16_24FC(void);
 void fn_16_2528(void);
-#include "rel/main_rel/__AXDSPTask.h"
+#include "rel/main_rel/task.h"
 extern void fn_1_426C(u32);
 extern void fn_1_4A00(s32 enabled, u8 mode, void *value);
 

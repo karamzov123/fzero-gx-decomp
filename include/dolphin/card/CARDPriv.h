@@ -40,7 +40,7 @@ typedef struct CARDControl {
     int mountStep;
     int formatStep;
     u32 scramble;
-    DSPTaskInfo __AXDSPTask;
+    DSPTaskInfo task;
     void *workArea;
     CARDDir *currentDir;
     u16 *currentFat;

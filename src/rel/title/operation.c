@@ -695,22 +695,22 @@ typedef struct {
 } OpLight;
 
 void fn_8_663C(void *arg0) {
-    OpTask *__AXDSPTask = arg0;
+    OpTask *task = arg0;
     u32 flags;
     OpLight light1;
     OpLight light0;
     u32 t1;
     u32 t2;
 
-    __AXDSPTask->unk_A8 = (u32)fn_8_6558;
-    __AXDSPTask->unk_C4 = (u32)fn_8_6568;
-    __AXDSPTask->unk_CC = (u32)fn_8_6560;
-    __AXDSPTask->unk_AC = (u32)fn_8_6570;
-    __AXDSPTask->unk_0 = __AXDSPTask->unk_0 | 513;
-    __AXDSPTask->unk_0 = (__AXDSPTask->unk_0 | 0x200000) | 256;
-    __AXDSPTask->unk_0 = __AXDSPTask->unk_0 | 32768;
-    flags = __AXDSPTask->unk_0 | 0x1000000;
-    __AXDSPTask->unk_0 = flags;
+    task->unk_A8 = (u32)fn_8_6558;
+    task->unk_C4 = (u32)fn_8_6568;
+    task->unk_CC = (u32)fn_8_6560;
+    task->unk_AC = (u32)fn_8_6570;
+    task->unk_0 = task->unk_0 | 513;
+    task->unk_0 = (task->unk_0 | 0x200000) | 256;
+    task->unk_0 = task->unk_0 | 32768;
+    flags = task->unk_0 | 0x1000000;
+    task->unk_0 = flags;
     lbl_8_bss_2B4 = 0;
     fn_1_5370(1, 0);
     t1 = fn_1_3F8C0();

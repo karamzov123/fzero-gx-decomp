@@ -1390,7 +1390,7 @@ void fn_1_9A578(void) {
     }
 }
 
-/* The BackGroundCalc __AXDSPTask (priority 23). Stores the viewport count, advances four frame counters (each by its
+/* The BackGroundCalc task (priority 23). Stores the viewport count, advances four frame counters (each by its
  * step byte; counter 1 holds while fn_1_3F0C8 returns 0x27) that wrap at 6885000 and are mirrored as floats,
  * then runs the background's update handler while its index is positive and fn_1_9D230 is 0 (fewer than three
  * viewports), and fn_1_9AD54 otherwise. */

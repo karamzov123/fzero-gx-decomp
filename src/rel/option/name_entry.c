@@ -4,10 +4,10 @@
 #include "game/pad.h"
 #include "ppc_intrinsics.h"
 
-/* The name-entry screen of the option menu: the character pages, the letter tasks, the input and the draw __AXDSPTask. */
+/* The name-entry screen of the option menu: the character pages, the letter tasks, the input and the draw task. */
 
 #include "font.h"
-#include "rel/main_rel/__AXDSPTask.h"
+#include "rel/main_rel/task.h"
 
 /* lbl_4_bss_5680: the name-entry work area */
 typedef struct {

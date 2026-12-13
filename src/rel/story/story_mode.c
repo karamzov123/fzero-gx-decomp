@@ -322,7 +322,7 @@ extern void fn_1_12B4(void);
 extern void fn_1_12FC(void);
 extern void fn_1_1300(void);
 
-void fn_7_4108(StoryContext *context, StoryTrigger *triggers, GameTask *__AXDSPTask);
+void fn_7_4108(StoryContext *context, StoryTrigger *triggers, GameTask *task);
 void fn_7_41FC(StoryContext *context);
 void fn_7_44DC(void);
 u32 fn_7_244(void);
@@ -367,13 +367,13 @@ void fn_7_20F8(void);
 void fn_7_20FC(void);
 void fn_7_2100(void);
 void fn_7_2110(void);
-void fn_7_2114(GameTask *__AXDSPTask);
-s32 fn_7_2170(GameTask *__AXDSPTask);
-s32 fn_7_21C8(GameTask *__AXDSPTask);
+void fn_7_2114(GameTask *task);
+s32 fn_7_2170(GameTask *task);
+s32 fn_7_21C8(GameTask *task);
 s32 fn_7_2324(void);
 s32 fn_7_232C(u32 *arg0);
 s32 fn_7_235C(void);
-s32 fn_7_2384(GameTask *__AXDSPTask);
+s32 fn_7_2384(GameTask *task);
 s32 fn_7_23A8(void);
 s32 fn_7_24D8(void);
 s32 fn_7_2514(void);
@@ -5519,24 +5519,24 @@ void fn_7_2110(void) {
 /* fzgx:end fn_7_2110 */
 
 /* fzgx:begin fn_7_2114 */
-void fn_7_2114(GameTask *__AXDSPTask) {
+void fn_7_2114(GameTask *task) {
     lbl_7_bss_298 = 0;
     lbl_7_bss_29C = 0;
-    __AXDSPTask->unk_AC = fn_7_21C8;
-    __AXDSPTask->unk_C8 = fn_7_2170;
-    __AXDSPTask->flags |= 0x100000;
+    task->unk_AC = fn_7_21C8;
+    task->unk_C8 = fn_7_2170;
+    task->flags |= 0x100000;
     if (lbl_7_bss_20 != 0) {
         lbl_7_bss_20 = 0;
     } else {
-        __AXDSPTask->flags |= 0x200;
+        task->flags |= 0x200;
     }
 }
 /* fzgx:end fn_7_2114 */
 
 /* fzgx:begin fn_7_2170 */
-s32 fn_7_2170(GameTask *__AXDSPTask) {
+s32 fn_7_2170(GameTask *task) {
     if (lbl_7_bss_14->triggers[1] != NULL) {
-        fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[1], __AXDSPTask);
+        fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[1], task);
         fn_7_41FC(&lbl_7_bss_48);
     }
     return 0;
@@ -5544,24 +5544,24 @@ s32 fn_7_2170(GameTask *__AXDSPTask) {
 /* fzgx:end fn_7_2170 */
 
 /* fzgx:begin fn_7_21C8 */
-s32 fn_7_21C8(GameTask *__AXDSPTask) {
+s32 fn_7_21C8(GameTask *task) {
     lbl_7_bss_298 = 0;
     lbl_7_bss_29C = 0;
-    __AXDSPTask->unk_A8 = fn_7_232C;
-    __AXDSPTask->unk_C4 = fn_7_23A8;
-    __AXDSPTask->unk_B0 = fn_7_2324;
-    __AXDSPTask->unk_BC = fn_7_2384;
-    __AXDSPTask->unk_B8 = fn_7_24D8;
-    __AXDSPTask->unk_CC = fn_7_235C;
-    __AXDSPTask->unk_C0 = fn_7_2514;
+    task->unk_A8 = fn_7_232C;
+    task->unk_C4 = fn_7_23A8;
+    task->unk_B0 = fn_7_2324;
+    task->unk_BC = fn_7_2384;
+    task->unk_B8 = fn_7_24D8;
+    task->unk_CC = fn_7_235C;
+    task->unk_C0 = fn_7_2514;
     fn_1_5370(0, 0);
-    __AXDSPTask->flags |= 8;
+    task->flags |= 8;
     fn_7_3FCC();
     if (lbl_7_bss_14->triggers[2] != NULL) {
-        fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[2], __AXDSPTask);
+        fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[2], task);
         fn_7_41FC(&lbl_7_bss_48);
     }
-    fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[3], __AXDSPTask);
+    fn_7_4108(&lbl_7_bss_48, lbl_7_bss_14->triggers[3], task);
     fn_1_435C(lbl_7_bss_18);
     lbl_7_data_12E68 = fn_1_3F8C("Scenario_Main", fn_7_41FC, &lbl_7_bss_48, 1);
     fn_1_435C(lbl_7_bss_1C);
@@ -5605,9 +5605,9 @@ s32 fn_7_235C(void) {
 /* fzgx:end fn_7_235C */
 
 /* fzgx:begin fn_7_2384 */
-s32 fn_7_2384(GameTask *__AXDSPTask) {
+s32 fn_7_2384(GameTask *task) {
     if (lbl_7_bss_29C == 0) {
-        __AXDSPTask->flags |= 0x80000;
+        task->flags |= 0x80000;
     }
     return 0;
 }

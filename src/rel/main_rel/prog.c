@@ -79,8 +79,8 @@ extern u32 OSGetEuRgb60Mode(void);
 extern void OSSetEuRgb60Mode(u32 mode);
 extern f32 GXGetYScaleFactor(u16 efbHeight, u16 xfbHeight);
 extern u32 GXSetDispCopyYScale(f32 vscale);
-extern GXRenderModeObj GXPal528IntDf;
-extern GXRenderModeObj GXEurgb60Hz480IntDf;
+extern GXRenderModeObj avPal528Mode;
+extern GXRenderModeObj avEuRgb60Mode;
 extern u32 savedEuRgb60Mode;
 extern void fn_1_4955C(f32 x, f32 y);
 extern void fn_1_49590(f32 value);
@@ -636,10 +636,10 @@ void fn_1_A6870(u32 *mode) {
     case 1:
     case 5:
         if (OSGetEuRgb60Mode() == 1) {
-            lbl_801A6CF4 = &GXEurgb60Hz480IntDf;
+            lbl_801A6CF4 = &avEuRgb60Mode;
             set_overscan(mode);
         } else {
-            lbl_801A6CF4 = &GXPal528IntDf;
+            lbl_801A6CF4 = &avPal528Mode;
             GXAdjustForOverscan(lbl_801A6CF4, &lbl_8019E150, 0, 0);
             lbl_8019E150.efbHeight = 448;
         }

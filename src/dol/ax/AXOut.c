@@ -8,7 +8,7 @@
    buffer the output (__AXOutputBufferMode). */
 
 typedef struct DSPTaskInfo DSPTaskInfo;
-typedef void (*DSPCallback)(DSPTaskInfo *__AXDSPTask);
+typedef void (*DSPCallback)(DSPTaskInfo *task);
 
 struct DSPTaskInfo {
     /* Hardware or OS state can change asynchronously. */
@@ -45,9 +45,9 @@ extern u32 DSPCheckMailToDSP(void);
 extern void DSPSendMailToDSP(u32);
 extern s32 DSPCheckInit(void);
 extern void DSPInit(void);
-extern void DSPAddTask(DSPTaskInfo *__AXDSPTask);
-extern void DSPAssertTask(DSPTaskInfo *__AXDSPTask);
-extern void DSPCancelTask(DSPTaskInfo *__AXDSPTask);
+extern void DSPAddTask(DSPTaskInfo *task);
+extern void DSPAssertTask(DSPTaskInfo *task);
+extern void DSPCancelTask(DSPTaskInfo *task);
 extern void AIInitDMA(u32, u32);
 extern void AIStartDMA(void);
 extern void AIStopDMA(void);
@@ -178,11 +178,11 @@ void __AXOutAiCallback(void) {
 #endif
 }
 
-static void __AXDSPInitCallback(DSPTaskInfo* __AXDSPTask) {
+static void __AXDSPInitCallback(DSPTaskInfo* task) {
     __AXDSPInitFlag = 1;
 }
 
-static void __AXDSPResumeCallback(DSPTaskInfo* __AXDSPTask) {
+static void __AXDSPResumeCallback(DSPTaskInfo* task) {
 
     if (__AXOutDspReady == 2) {
         __AXOutDspReady = 0;
@@ -192,7 +192,7 @@ static void __AXDSPResumeCallback(DSPTaskInfo* __AXDSPTask) {
     __AXOutDspReady = 1;
 }
 
-static void __AXDSPDoneCallback(DSPTaskInfo* __AXDSPTask) {
+static void __AXDSPDoneCallback(DSPTaskInfo* task) {
     __AXDSPDoneFlag = 1;
     OSWakeupThread(&__AXOutThreadQueue);
 }
