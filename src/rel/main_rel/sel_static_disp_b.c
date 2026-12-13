@@ -1581,7 +1581,7 @@ void fn_1_144E90(void);
 void fn_1_144EE8(void);
 void fn_1_144F40(s32 mode, u8 *arg1);
 BOOL fn_1_145B58(s32 arg0, s32 *arg1);
-void fn_1_145C6C(s32 mode, Row_145C6C *row);
+void fn_1_145C6C(s32 mode, const Row_145C6C *row);
 void fn_1_1461C8(s32 mode, u32 index);
 void fn_1_146550(s32 mode, const fn_1_146550_Row *row);
 void fn_1_146B5C(s32 unused, u8 *arg1);
@@ -2941,24 +2941,10 @@ BOOL fn_1_145B58(s32 arg0, s32 *arg1) {
 /* Results header: "[machine name] course text" centred in two passes (pass 0 measures, pass 1 draws),
  * then the four header sprites. Other modes go to fn_1_1461C8. */
 
-/* WARNING: compiler-diff device, not original code (carried from main) */
-#pragma opt_loop_invariants off
-
-/* WARNING: compiler-diff device, not original code (carried from main) */
-#pragma opt_lifetimes off
-
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off keeps the dead store to
- * center_src inside the loop (see the two WARNING comments in the body). */
-
-#pragma opt_dead_assignments off
-
-void fn_1_145C6C(s32 mode, Row_145C6C *row) {
-    u32 index;
-    u8 idx;
+void fn_1_145C6C(s32 mode, const Row_145C6C *row) {
     s32 pass;
     s32 width;
     s32 left;
-    f32 center_src;
     f32 center;
     const char *name;
     const char *text;
@@ -2972,14 +2958,7 @@ void fn_1_145C6C(s32 mode, Row_145C6C *row) {
         fn_1_495B0(0x80000000);
         fn_1_49738(fn_1_5233C);
         fn_1_49748(1.0f);
-        index = row->unk_34;
-        idx = index;
-        /* WARNING: compiler-diff device, not original code: the screen centre goes through center_src
-         * so that the loop preheader holds a float copy (fmr) of the 320.0f load when MWCC first schedules
-         * it. Retail's preheader order needs that copy at the first schedule; the post-allocation peephole
-         * then folds it into the load, so it emits no code. */
-        center_src = 320.0f;
-        center = center_src;
+        center = 320.0f;
         for (pass = 0; pass <= 1; pass++) {
             left = (center - (width / 2));
             width = 0;
@@ -2989,16 +2968,12 @@ void fn_1_145C6C(s32 mode, Row_145C6C *row) {
                 fn_1_496FC((left + width), 70.0f);
                 fn_1_4AE0C("[");
             }
-            name = (const char *)((u32 *)lbl_1_data_2AA24)[((u8 *)&lbl_1_data_2B0D4)[idx]];
+            name = (const char *)((u32 *)lbl_1_data_2AA24)[((u8 *)&lbl_1_data_2B0D4)[row->unk_34]];
             width += 12;
             fn_1_494DC(8);
             fn_1_4955C(0.5f, 0.5f);
             if (pass) {
                 fn_1_496FC((left + width), 70.0f);
-                /* WARNING: compiler-diff device, not original code: dead store. A second definition of
-                 * center_src inside the loop stops backend copy propagation from forwarding the preheader
-                 * copy above. The store is never read and is deleted at register colouring: no code. */
-                center_src = 320.0f;
                 fn_1_4A0D8(name);
             }
             width += fn_1_4B068(name);
@@ -3008,7 +2983,7 @@ void fn_1_145C6C(s32 mode, Row_145C6C *row) {
                 fn_1_496FC((left + width), 70.0f);
                 fn_1_4AE0C("]");
             }
-            text = (const char *)((u32 *)(lbl_1_data_2BD54 + idx * 0x18))[lbl_801A66B4];
+            text = (const char *)((u32 *)(lbl_1_data_2BD54 + row->unk_34 * 0x18))[lbl_801A66B4];
             width += 18;
             fn_1_494DC(0x2a);
             fn_1_4955C(0.5f, 0.5f);
@@ -3053,12 +3028,6 @@ void fn_1_145C6C(s32 mode, Row_145C6C *row) {
         fn_1_1461C8(mode, row->unk_34);
     }
 }
-
-#pragma opt_dead_assignments reset
-
-#pragma opt_lifetimes reset
-
-#pragma opt_loop_invariants reset
 
 /* fzgx:end fn_1_145C6C */
 
