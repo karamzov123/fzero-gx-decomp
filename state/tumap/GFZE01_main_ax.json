@@ -2751,42 +2751,42 @@
    "ax": "801D4098",
    "files": []
   },
-  "fn_800411F4": {
+  "ADXT_Init": {
    "gx": "800411F4",
    "ax": "801D4128",
    "files": []
   },
-  "fn_80041378": {
+  "adxt_exec_main_nothrd": {
    "gx": "80041378",
    "ax": "801D42AC",
    "files": []
   },
-  "fn_80041460": {
+  "ADXSJD_GetDefPan": {
    "gx": "80041460",
    "ax": "801D4394",
    "files": []
   },
-  "fn_800414D0": {
+  "ADXSJD_GetDefOutVol": {
    "gx": "800414D0",
    "ax": "801D4404",
    "files": []
   },
-  "fn_80041578": {
+  "ADXSJD_GetLpStartOfst": {
    "gx": "80041578",
    "ax": "801D44AC",
    "files": []
   },
-  "fn_80041700": {
+  "ADXSJD_ExecServer": {
    "gx": "80041700",
    "ax": "801D4634",
    "files": []
   },
-  "fn_80041990": {
+  "ADXSJD_ExecHndl": {
    "gx": "80041990",
    "ax": "801D48C4",
    "files": []
   },
-  "fn_80041BF8": {
+  "adxsjd_decexec_start": {
    "gx": "80041BF8",
    "ax": "801D4B2C",
    "files": []
@@ -2796,32 +2796,32 @@
    "ax": "801D4D34",
    "files": []
   },
-  "fn_80041EF8": {
+  "adxsjd_decode_prep": {
    "gx": "80041EF8",
    "ax": "801D4E2C",
    "files": []
   },
-  "fn_8004212C": {
+  "ADXSJD_Start": {
    "gx": "8004212C",
    "ax": "801D5060",
    "files": []
   },
-  "fn_800421CC": {
+  "ADXSJD_Destroy": {
    "gx": "800421CC",
    "ax": "801D5100",
    "files": []
   },
-  "fn_80042228": {
+  "ADXSJD_Create": {
    "gx": "80042228",
    "ax": "801D515C",
    "files": []
   },
-  "fn_800424E8": {
+  "ADXSJD_Init": {
    "gx": "800424E8",
    "ax": "801D541C",
    "files": []
   },
-  "fn_8004251C": {
+  "ADXB_ExecOneWav": {
    "gx": "8004251C",
    "ax": "801D5450",
    "files": []
@@ -2836,47 +2836,47 @@
    "ax": "801D58B4",
    "files": []
   },
-  "fn_80042D24": {
+  "ADXB_ExecOneWav16": {
    "gx": "80042D24",
    "ax": "801D5C58",
    "files": []
   },
-  "fn_8004313C": {
+  "ADX_DecodeInfoWav": {
    "gx": "8004313C",
    "ax": "801D6070",
    "files": []
   },
-  "fn_800433A4": {
+  "ADXB_ExecOneAhx": {
    "gx": "800433A4",
    "ax": "801D62D8",
    "files": []
   },
-  "fn_800433D0": {
+  "ADXB_SetAhxDecSmpl": {
    "gx": "800433D0",
    "ax": "801D6304",
    "files": []
   },
-  "fn_800433F4": {
+  "ADXB_SetAhxInSj": {
    "gx": "800433F4",
    "ax": "801D6328",
    "files": []
   },
-  "fn_8004342C": {
+  "ADXB_ExecOneAiff": {
    "gx": "8004342C",
    "ax": "801D6360",
    "files": []
   },
-  "fn_80043B48": {
+  "ADXB_DecodeHeaderAiff": {
    "gx": "80043B48",
    "ax": "801D6A7C",
    "files": []
   },
-  "fn_80043D34": {
+  "AIFF_GetInfo": {
    "gx": "80043D34",
    "ax": "801D6C68",
    "files": []
   },
-  "fn_80043FA4": {
+  "ADXB_ExecOneAu": {
    "gx": "80043FA4",
    "ax": "801D6ED8",
    "files": []
@@ -2886,72 +2886,72 @@
    "ax": "801D6F1C",
    "files": []
   },
-  "fn_80044A94": {
+  "ADXB_DecodeHeaderAu": {
    "gx": "80044A94",
    "ax": "801D79C8",
    "files": []
   },
-  "fn_80044C0C": {
+  "ADXB_CheckAu": {
    "gx": "80044C0C",
    "ax": "801D7B40",
    "files": []
   },
-  "fn_80044C74": {
+  "AU_GetInfo": {
    "gx": "80044C74",
    "ax": "801D7BA8",
    "files": []
   },
-  "fn_80044E7C": {
+  "ADXB_ExecHndl": {
    "gx": "80044E7C",
    "ax": "801D7DB0",
    "files": []
   },
-  "fn_80044EF8": {
+  "ADXB_ExecOneAdx": {
    "gx": "80044EF8",
    "ax": "801D7E2C",
    "files": []
   },
-  "fn_8004530C": {
+  "ADXB_Reset": {
    "gx": "8004530C",
    "ax": "801D8240",
    "files": []
   },
-  "fn_80045354": {
+  "ADXB_Stop": {
    "gx": "80045354",
    "ax": "801D8288",
    "files": []
   },
-  "fn_800453A4": {
+  "ADXB_EntryData": {
    "gx": "800453A4",
    "ax": "801D82D8",
    "files": []
   },
-  "fn_8004541C": {
+  "ADXB_RestoreSnapshot": {
    "gx": "8004541C",
    "ax": "801D8350",
    "files": []
   },
-  "fn_80045468": {
+  "ADXB_TakeSnapshot": {
    "gx": "80045468",
    "ax": "801D839C",
    "files": []
   },
-  "fn_800454B4": {
+  "ADXB_GetDefPan": {
    "gx": "800454B4",
    "ax": "801D83E8",
    "files": []
   },
-  "fn_8004551C": {
+  "ADXB_GetOutBps": {
    "gx": "8004551C",
    "ax": "801D8450",
    "files": []
   },
-  "fn_800455B8": {
+  "ADXB_DecodeHeader": {
    "gx": "800455B8",
    "ax": "801D84EC",
    "files": []
   },
-  "fn_800456A0": {
+  "ADXB_DecodeHeaderAdx": {
    "gx": "800456A0",
    "ax": "801D85D4",
    "files": []
@@ -2966,17 +2966,17 @@
    "ax": "801D8CC4",
    "files": []
   },
-  "fn_80045F58": {
+  "adxb_DefAddWr": {
    "gx": "80045F58",
    "ax": "801D8E8C",
    "files": []
   },
-  "fn_80045F74": {
+  "adxb_DefGetWr": {
    "gx": "80045F74",
    "ax": "801D8EA8",
    "files": []
   },
-  "fn_80045FA4": {
+  "ADXB_Init": {
    "gx": "80045FA4",
    "ax": "801D8ED8",
    "files": []
@@ -3001,22 +3001,22 @@
    "ax": "801D9450",
    "files": []
   },
-  "fn_800466D4": {
+  "ADXAMP_Destroy": {
    "gx": "800466D4",
    "ax": "801D9608",
    "files": []
   },
-  "fn_80046758": {
+  "ADXCRS_Init": {
    "gx": "80046758",
    "ax": "801D968C",
    "files": []
   },
-  "fn_80046804": {
+  "ADX_DecodeFooter": {
    "gx": "80046804",
    "ax": "801D969C",
    "files": []
   },
-  "fn_8004683C": {
+  "ADX_DecodeInfoAinf": {
    "gx": "8004683C",
    "ax": "801D96D4",
    "files": []
@@ -3026,22 +3026,22 @@
    "ax": "801D983C",
    "files": []
   },
-  "fn_80046AC0": {
+  "ADX_DecodeInfoExIdly": {
    "gx": "80046AC0",
    "ax": "801D9958",
    "files": []
   },
-  "fn_80046B90": {
+  "ADX_DecodeInfoExVer": {
    "gx": "80046B90",
    "ax": "801D9A28",
    "files": []
   },
-  "fn_80046BE0": {
+  "ADX_DecodeInfoExADPCM2": {
    "gx": "80046BE0",
    "ax": "801D9A78",
    "files": []
   },
-  "fn_80046C28": {
+  "ADX_DecodeInfo": {
    "gx": "80046C28",
    "ax": "801D9AC0",
    "files": []
@@ -3051,22 +3051,22 @@
    "ax": "801D9BB0",
    "files": []
   },
-  "fn_80046D94": {
+  "ADX_GetCoefficient": {
    "gx": "80046D94",
    "ax": "801D9C2C",
    "files": []
   },
-  "fn_80046F88": {
+  "ADXERR_ItoA2": {
    "gx": "80046F88",
    "ax": "801D9E20",
    "files": []
   },
-  "fn_80047464": {
+  "ADXERR_CallErrFunc2": {
    "gx": "80047464",
    "ax": "801DA2FC",
    "files": []
   },
-  "fn_800474E4": {
+  "ADXERR_CallErrFunc1": {
    "gx": "800474E4",
    "ax": "801DA37C",
    "files": []
@@ -3076,7 +3076,7 @@
    "ax": "801DA3E0",
    "files": []
   },
-  "fn_80047608": {
+  "ADXT_ExecFsSvr": {
    "gx": "80047608",
    "ax": "801DA4A0",
    "files": []
@@ -3096,72 +3096,72 @@
    "ax": "801DA534",
    "files": []
   },
-  "fn_8004A5F4": {
+  "ADXSTMF_ExecHndl": {
    "gx": "8004A5F4",
    "ax": "801DA5B0",
    "files": []
   },
-  "fn_8004A80C": {
+  "adxstmf_stat_exec": {
    "gx": "8004A80C",
    "ax": "801DA7C8",
    "files": []
   },
-  "fn_8004AC04": {
+  "ADXSTM_SetEos": {
    "gx": "8004AC04",
    "ax": "801DABC0",
    "files": []
   },
-  "fn_8004AC58": {
+  "ADXSTM_Stop": {
    "gx": "8004AC58",
    "ax": "801DAC14",
    "files": []
   },
-  "fn_8004AD84": {
+  "ADXSTM_StopNw": {
    "gx": "8004AD84",
    "ax": "801DAD40",
    "files": []
   },
-  "fn_8004ADF4": {
+  "ADXSTM_Start": {
    "gx": "8004ADF4",
    "ax": "801DADB0",
    "files": []
   },
-  "fn_8004AE78": {
+  "ADXSTM_Tell": {
    "gx": "8004AE78",
    "ax": "801DAE34",
    "files": []
   },
-  "fn_8004AE94": {
+  "ADXSTM_Seek": {
    "gx": "8004AE94",
    "ax": "801DAE50",
    "files": []
   },
-  "fn_8004AEF0": {
+  "ADXSTM_ReleaseFile": {
    "gx": "8004AEF0",
    "ax": "801DAEAC",
    "files": []
   },
-  "fn_8004B0EC": {
+  "ADXSTM_ReleaseFileNw": {
    "gx": "8004B0EC",
    "ax": "801DB0A8",
    "files": []
   },
-  "fn_8004B180": {
+  "ADXSTM_BindFileNw": {
    "gx": "8004B180",
    "ax": "801DB13C",
    "files": []
   },
-  "fn_8004B1DC": {
+  "ADXSTM_Destroy": {
    "gx": "8004B1DC",
    "ax": "801DB198",
    "files": []
   },
-  "fn_8004B4E0": {
+  "ADXSTM_Create": {
    "gx": "8004B4E0",
    "ax": "801DB49C",
    "files": []
   },
-  "fn_8004B7A0": {
+  "ADXSTM_Init": {
    "gx": "8004B7A0",
    "ax": "801DB75C",
    "files": []
@@ -3171,42 +3171,42 @@
    "ax": "801DB7D8",
    "files": []
   },
-  "fn_8004BD9C": {
+  "ADXT_GetErrCode": {
    "gx": "8004BD9C",
    "ax": "801DBA58",
    "files": []
   },
-  "fn_8004BDD8": {
+  "ADXT_ExecServer": {
    "gx": "8004BDD8",
    "ax": "801DB968",
    "files": []
   },
-  "fn_8004BED0": {
+  "ADXT_GetOutVol": {
    "gx": "8004BED0",
    "ax": "801DBA58",
    "files": []
   },
-  "fn_8004BF0C": {
+  "ADXT_SetOutVol": {
    "gx": "8004BF0C",
    "ax": "801DBA94",
    "files": []
   },
-  "fn_8004C05C": {
+  "ADXT_GetNumChan": {
    "gx": "8004C05C",
    "ax": "801DBAF0",
    "files": []
   },
-  "fn_8004C0B4": {
+  "ADXT_GetSfreq": {
    "gx": "8004C0B4",
    "ax": "801DBAF0",
    "files": []
   },
-  "fn_8004C10C": {
+  "ADXT_GetNumSmpl": {
    "gx": "8004C10C",
    "ax": "801DBAF0",
    "files": []
   },
-  "fn_8004C164": {
+  "ADXT_GetTime": {
    "gx": "8004C164",
    "ax": "801DBB48",
    "files": []
@@ -3216,37 +3216,37 @@
    "ax": "801DC07C",
    "files": []
   },
-  "fn_8004C980": {
+  "adxt_start_stm": {
    "gx": "8004C980",
    "ax": "801DC178",
    "files": []
   },
-  "fn_8004CAC8": {
+  "ADXT_Destroy": {
    "gx": "8004CAC8",
    "ax": "801DC2C0",
    "files": []
   },
-  "fn_8004CD70": {
+  "ADXT_Create": {
    "gx": "8004CD70",
    "ax": "801DC568",
    "files": []
   },
-  "fn_8004D18C": {
+  "ADXT_StartFname": {
    "gx": "8004D18C",
    "ax": "801DC984",
    "files": []
   },
-  "fn_8004D220": {
+  "ADXT_ExecHndl": {
    "gx": "8004D220",
    "ax": "801DCA18",
    "files": []
   },
-  "fn_8004D528": {
+  "adxt_stat_decinfo": {
    "gx": "8004D528",
    "ax": "801DCD20",
    "files": []
   },
-  "fn_8004D8DC": {
+  "adxt_nlp_trap_entry": {
    "gx": "8004D8DC",
    "ax": "801DD0D4",
    "files": []
@@ -3261,12 +3261,12 @@
    "ax": "801DD5DC",
    "files": []
   },
-  "fn_8004DE70": {
+  "adxt_trap_entry": {
    "gx": "8004DE70",
    "ax": "801DD668",
    "files": []
   },
-  "fn_8004DFF0": {
+  "adxt_trap_entry_lps": {
    "gx": "8004DFF0",
    "ax": "801DD7E8",
    "files": []
@@ -3276,52 +3276,52 @@
    "ax": "801DD890",
    "files": []
   },
-  "fn_8004E1B0": {
+  "ADXPD_Stop": {
    "gx": "8004E1B0",
    "ax": "801DD9A8",
    "files": []
   },
-  "fn_8004E1E4": {
+  "ADXPD_Start": {
    "gx": "8004E1E4",
    "ax": "801DD9DC",
    "files": []
   },
-  "fn_8004E204": {
+  "ADXPD_EntrySte": {
    "gx": "8004E204",
    "ax": "801DD9FC",
    "files": []
   },
-  "fn_8004E238": {
+  "ADXPD_EntryMono": {
    "gx": "8004E238",
    "ax": "801DDA30",
    "files": []
   },
-  "fn_8004E278": {
+  "ADXPD_Destroy": {
    "gx": "8004E278",
    "ax": "801DDA70",
    "files": []
   },
-  "fn_8004E2B0": {
+  "ADXPD_GetExtPrm": {
    "gx": "8004E2B0",
    "ax": "801DDAA8",
    "files": []
   },
-  "fn_8004E2CC": {
+  "ADXPD_SetExtPrm": {
    "gx": "8004E2CC",
    "ax": "801DDAC4",
    "files": []
   },
-  "fn_8004E2DC": {
+  "ADXPD_GetDly": {
    "gx": "8004E2DC",
    "ax": "801DDAD4",
    "files": []
   },
-  "fn_8004E300": {
+  "ADXPD_SetDly": {
    "gx": "8004E300",
    "ax": "801DDAF8",
    "files": []
   },
-  "fn_8004E324": {
+  "ADXPD_SetCoef": {
    "gx": "8004E324",
    "ax": "801DDB1C",
    "files": []
@@ -3331,82 +3331,82 @@
    "ax": "801DDB4C",
    "files": []
   },
-  "fn_8004E4DC": {
+  "ADXM_ShutdownThrd": {
    "gx": "8004E4DC",
    "ax": "801DDCD4",
    "files": []
   },
-  "fn_8004E580": {
+  "ADXM_IsSetupThrd": {
    "gx": "8004E580",
    "ax": "801DDD78",
    "files": []
   },
-  "fn_8004E59C": {
+  "ADXM_SetupThrd": {
    "gx": "8004E59C",
    "ax": "801DDD94",
    "files": []
   },
-  "fn_8004E7D4": {
+  "adxm_mwidle_proc": {
    "gx": "8004E7D4",
    "ax": "801DDFAC",
    "files": []
   },
-  "fn_8004E8A0": {
+  "adxm_fs_proc": {
    "gx": "8004E8A0",
    "ax": "801DE078",
    "files": []
   },
-  "fn_8004E8F8": {
+  "adxm_vsync_proc": {
    "gx": "8004E8F8",
    "ax": "801DE0D0",
    "files": []
   },
-  "fn_8004E9A8": {
+  "adxm_safe_proc": {
    "gx": "8004E9A8",
    "ax": "801DE180",
    "files": []
   },
-  "fn_8004E9D8": {
+  "adxm_goto_mwidle_border": {
    "gx": "8004E9D8",
    "ax": "801DE1B0",
    "files": []
   },
-  "fn_8004EA94": {
+  "adxm_unlock": {
    "gx": "8004EA94",
    "ax": "801DE26C",
    "files": []
   },
-  "fn_8004EB00": {
+  "adxm_lock": {
    "gx": "8004EB00",
    "ax": "801DE2D8",
    "files": []
   },
-  "fn_8004EC34": {
+  "ADXGC_SetupDvdFs": {
    "gx": "8004EC34",
    "ax": "801DE3EC",
    "files": []
   },
-  "fn_8004EEE4": {
+  "ADXRNA_Destroy": {
    "gx": "8004EEE4",
    "ax": "801DE638",
    "files": []
   },
-  "fn_8004EFA8": {
+  "ADX_DecodeSte4": {
    "gx": "8004EFA8",
    "ax": "801DE6FC",
    "files": []
   },
-  "fn_8004F00C": {
+  "ADX_DecodeSte4AsSte": {
    "gx": "8004F00C",
    "ax": "801DE760",
    "files": []
   },
-  "fn_8004F26C": {
+  "ADX_DecodeSte4AsMono": {
    "gx": "8004F26C",
    "ax": "801DE9C0",
    "files": []
   },
-  "fn_8004F55C": {
+  "ADX_DecodeMono4": {
    "gx": "8004F55C",
    "ax": "801DECB0",
    "files": []
@@ -3621,7 +3621,7 @@
    "ax": "801E3ACC",
    "files": []
   },
-  "fn_800546A0": {
+  "cvFsGetStat": {
    "gx": "800546A0",
    "ax": "801E3B64",
    "files": []
@@ -3631,102 +3631,102 @@
    "ax": "801E3C24",
    "files": []
   },
-  "fn_800547C8": {
+  "cvFsStopTr": {
    "gx": "800547C8",
    "ax": "801E3C8C",
    "files": []
   },
-  "fn_800549F0": {
+  "cvFsTell": {
    "gx": "800549F0",
    "ax": "801E3EB4",
    "files": []
   },
-  "fn_80054AB0": {
+  "cvFsClose": {
    "gx": "80054AB0",
    "ax": "801E3F74",
    "files": []
   },
-  "fn_80054B6C": {
+  "cvFsOpen": {
    "gx": "80054B6C",
    "ax": "801E4030",
    "files": []
   },
-  "fn_800551D0": {
+  "cvFsSetDefDev": {
    "gx": "800551D0",
    "ax": "801E4694",
    "files": []
   },
-  "fn_80055304": {
+  "cvFsAddDev": {
    "gx": "80055304",
    "ax": "801E47C8",
    "files": []
   },
-  "fn_80055580": {
+  "cvFsCallUsrErrFn": {
    "gx": "80055580",
    "ax": "801E4A44",
    "files": []
   },
-  "fn_80055624": {
+  "gcCiSetSctLen": {
    "gx": "80055624",
    "ax": "801E4AE8",
    "files": []
   },
-  "fn_800557CC": {
+  "gcCiStopTr": {
    "gx": "800557CC",
    "ax": "801E4C90",
    "files": []
   },
-  "fn_8005596C": {
+  "gcCiReqRd": {
    "gx": "8005596C",
    "ax": "801E4E30",
    "files": []
   },
-  "fn_80055DF4": {
+  "gcCiSeek": {
    "gx": "80055DF4",
    "ax": "801E52B8",
    "files": []
   },
-  "fn_80055EC0": {
+  "gcCiClose": {
    "gx": "80055EC0",
    "ax": "801E5384",
    "files": []
   },
-  "fn_80056084": {
+  "gcCiOpen": {
    "gx": "80056084",
    "ax": "801E5548",
    "files": []
   },
-  "fn_80056294": {
+  "gcCiGetFileSize": {
    "gx": "80056294",
    "ax": "801E5758",
    "files": []
   },
-  "fn_8005640C": {
+  "gcCiExecServer": {
    "gx": "8005640C",
    "ax": "801E58D0",
    "files": []
   },
-  "fn_80056584": {
+  "gcCiGetInterface": {
    "gx": "80056584",
    "ax": "801E5A48",
    "files": []
   },
-  "fn_800565FC": {
+  "LSC_CallErrFunc": {
    "gx": "800565FC",
    "ax": "801E5AC0",
    "files": []
   },
-  "fn_8005676C": {
+  "LSC_CallStatFunc": {
    "gx": "8005676C",
    "ax": "801E5BF4",
    "files": []
   },
-  "fn_80056C20": {
+  "LSC_GetStat": {
    "gx": "80056C20",
    "ax": "801E5C34",
    "files": []
   },
-  "fn_80056C64": {
+  "LSC_ExecServer": {
    "gx": "80056C64",
    "ax": "801E5C78",
    "files": []
@@ -3736,142 +3736,142 @@
    "ax": "801E5CE4",
    "files": []
   },
-  "fn_80056E9C": {
+  "LSC_EntryFileRange": {
    "gx": "80056E9C",
    "ax": "801E5DA0",
    "files": []
   },
-  "fn_80057114": {
+  "LSC_Destroy": {
    "gx": "80057114",
    "ax": "801E5FE8",
    "files": []
   },
-  "fn_800571EC": {
+  "LSC_Create": {
    "gx": "800571EC",
    "ax": "801E60C0",
    "files": []
   },
-  "fn_80057378": {
+  "LSC_Finish": {
    "gx": "80057378",
    "ax": "801E624C",
    "files": []
   },
-  "fn_8005741C": {
+  "LSC_Init": {
    "gx": "8005741C",
    "ax": "801E62F0",
    "files": []
   },
-  "fn_80057494": {
+  "lsc_ExecHndl": {
    "gx": "80057494",
    "ax": "801E6368",
    "files": []
   },
-  "fn_800576DC": {
+  "SJCRS_Unlock": {
    "gx": "800576DC",
    "ax": "801E65B0",
    "files": []
   },
-  "fn_80057728": {
+  "SJCRS_Lock": {
    "gx": "80057728",
    "ax": "801E65FC",
    "files": []
   },
-  "fn_80057DB8": {
+  "SJRBF_IsGetChunk": {
    "gx": "80057DB8",
    "ax": "801E66FC",
    "files": []
   },
-  "fn_80057EC4": {
+  "SJRBF_UngetChunk": {
    "gx": "80057EC4",
    "ax": "801E6808",
    "files": []
   },
-  "fn_80058070": {
+  "SJRBF_PutChunk": {
    "gx": "80058070",
    "ax": "801E69B4",
    "files": []
   },
-  "fn_800581CC": {
+  "SJRBF_GetChunk": {
    "gx": "800581CC",
    "ax": "801E6B10",
    "files": []
   },
-  "fn_80058380": {
+  "SJRBF_GetNumData": {
    "gx": "80058380",
    "ax": "801E6CC4",
    "files": []
   },
-  "fn_800583DC": {
+  "SJRBF_Reset": {
    "gx": "800583DC",
    "ax": "801E6D20",
    "files": []
   },
-  "fn_80058448": {
+  "SJRBF_Destroy": {
    "gx": "80058448",
    "ax": "801E6D8C",
    "files": []
   },
-  "fn_80058498": {
+  "SJRBF_Create": {
    "gx": "80058498",
    "ax": "801E6DDC",
    "files": []
   },
-  "fn_80058630": {
+  "SJRBF_Finish": {
    "gx": "80058630",
    "ax": "801E6F74",
    "files": []
   },
-  "fn_80058680": {
+  "SJRBF_Init": {
    "gx": "80058680",
    "ax": "801E6FC4",
    "files": []
   },
-  "fn_800589BC": {
+  "SJ_SplitChunk": {
    "gx": "800589BC",
    "ax": "801E70EC",
    "files": []
   },
-  "fn_80058A40": {
+  "SVM_TestAndSet": {
    "gx": "80058A40",
    "ax": "801E7170",
    "files": []
   },
-  "fn_80058B54": {
+  "SVM_Finish": {
    "gx": "80058B54",
    "ax": "801E7284",
    "files": []
   },
-  "fn_80058BFC": {
+  "SVM_Init": {
    "gx": "80058BFC",
    "ax": "801E732C",
    "files": []
   },
-  "fn_80058EF4": {
+  "SVM_SetCbErr": {
    "gx": "80058EF4",
    "ax": "801E7624",
    "files": []
   },
-  "fn_80059028": {
+  "SVM_SetCbBdr": {
    "gx": "80059028",
    "ax": "801E7714",
    "files": []
   },
-  "fn_8005912C": {
+  "SVM_SetCbSvrId": {
    "gx": "8005912C",
    "ax": "801E7818",
    "files": []
   },
-  "fn_800592E0": {
+  "SVM_DelCbSvr": {
    "gx": "800592E0",
    "ax": "801E79CC",
    "files": []
   },
-  "fn_80059428": {
+  "SVM_SetCbSvr": {
    "gx": "80059428",
    "ax": "801E7B14",
    "files": []
   },
-  "fn_800595A4": {
+  "SVM_CallErr1": {
    "gx": "800595A4",
    "ax": "801E7C90",
    "files": []
@@ -3921,17 +3921,17 @@
    "ax": "801E7E50",
    "files": []
   },
-  "fn_80059AB4": {
+  "SVM_Unlock": {
    "gx": "80059AB4",
    "ax": "801E7DC0",
    "files": []
   },
-  "fn_80059B44": {
+  "SVM_Lock": {
    "gx": "80059B44",
    "ax": "801E7E50",
    "files": []
   },
-  "fn_80059C0C": {
+  "mfCiSetSctLen": {
    "gx": "80059C0C",
    "ax": "801E7F18",
    "files": []
@@ -3941,12 +3941,12 @@
    "ax": "801E8074",
    "files": []
   },
-  "fn_80059DD8": {
+  "mfCiReqRd": {
    "gx": "80059DD8",
    "ax": "801E80E4",
    "files": []
   },
-  "fn_8005A0C0": {
+  "mfCiSeek": {
    "gx": "8005A0C0",
    "ax": "801E83CC",
    "files": []
@@ -3956,7 +3956,7 @@
    "ax": "801E84C0",
    "files": []
   },
-  "fn_8005A24C": {
+  "mfCiOpen": {
    "gx": "8005A24C",
    "ax": "801E8558",
    "files": []
@@ -3966,12 +3966,12 @@
    "ax": "801E8788",
    "files": []
   },
-  "fn_8005A5A8": {
+  "mfCiGetInterface": {
    "gx": "8005A5A8",
    "ax": "801E88B4",
    "files": []
   },
-  "fn_8005A5BC": {
+  "RNAERR_CallErrFunc": {
    "gx": "8005A5BC",
    "ax": "801E88C8",
    "files": []
@@ -4071,7 +4071,7 @@
    "ax": "801EA0C8",
    "files": []
   },
-  "fn_8005BE98": {
+  "RNARES_Destroy": {
    "gx": "8005BE98",
    "ax": "801EA18C",
    "files": []
@@ -4081,12 +4081,12 @@
    "ax": "801EA1A0",
    "files": []
   },
-  "fn_8005BFB4": {
+  "RNARES_Finish": {
    "gx": "8005BFB4",
    "ax": "801EA2A8",
    "files": []
   },
-  "fn_8005C120": {
+  "RNARES_Init": {
    "gx": "8005C120",
    "ax": "801EA414",
    "files": []

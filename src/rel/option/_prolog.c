@@ -797,8 +797,8 @@ extern void fn_80008BA8(void *, void *, u32);
 extern void fn_80008BEC(void *, int, u32);
 extern void fn_8003462C(u32, u32, u32);
 extern void fn_800371F8(s32, GXColor);
-extern void fn_8004BF0C(u32, s32);
-extern u32 fn_8004CD70(u32, u32, u32);
+extern void ADXT_SetOutVol(u32, s32);
+extern u32 ADXT_Create(u32, u32, u32);
 extern void fn_8006CD20(f32, f32);
 extern void fn_8006CD2C(f32 *, f32 *);
 extern void fn_8006CD50(void);
@@ -1381,10 +1381,10 @@ void _prolog(void) {
     fn_1_159440(2, 0);
     if (lbl_1_bss_6EAD0.unk_0 != 0) {
         if (*(u32 *)lbl_1_bss_6EAD0.unk_0 == 0) {
-            *(u32 *)lbl_1_bss_6EAD0.unk_0 = fn_8004CD70(2, lbl_1_bss_6EAD0.unk_0 + 0x10, 0x25124);
+            *(u32 *)lbl_1_bss_6EAD0.unk_0 = ADXT_Create(2, lbl_1_bss_6EAD0.unk_0 + 0x10, 0x25124);
         }
         if (*(u32 *)(lbl_1_bss_6EAD0.unk_0 + 4) == 0) {
-            *(u32 *)(lbl_1_bss_6EAD0.unk_0 + 4) = fn_8004CD70(2, lbl_1_bss_6EAD0.unk_0 + 0x4A258, 0x25124);
+            *(u32 *)(lbl_1_bss_6EAD0.unk_0 + 4) = ADXT_Create(2, lbl_1_bss_6EAD0.unk_0 + 0x4A258, 0x25124);
         }
         fn_1_A176C(*(u32 *)lbl_1_bss_6EAD0.unk_0, 0x37);
     }
@@ -1456,8 +1456,8 @@ void _epilog(void) {
     fn_1_435C(((struct OptHandle *)&lbl_4_bss_8)->unk_0);
     fn_1_41A8();
     if (((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0 != 0) {
-        fn_8004BF0C(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_0, -999);
-        fn_8004BF0C(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_4, -999);
+        ADXT_SetOutVol(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_0, -999);
+        ADXT_SetOutVol(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_4, -999);
         ADXT_Stop(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_0);
         ADXT_Stop(((struct OptSoundBank *)((struct OptHandle *)&lbl_1_bss_6EAD0)->unk_0)->unk_4);
     }

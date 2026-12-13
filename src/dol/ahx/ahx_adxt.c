@@ -39,7 +39,7 @@ extern void (*lbl_8017A280)(AhxAdxDecoder *);
 extern void (*lbl_8017A284)(AhxPlayer *, void *);
 
 extern void ADXT_Stop(AhxAdxt *adxt);
-extern void fn_80047464(const char *, const char *);
+extern void ADXERR_CallErrFunc2(const char *, const char *);
 extern void fn_8004EBB4(void);
 extern void fn_8004EBD4(void);
 extern u32 fn_80053EA0(AhxPlayer *);
@@ -123,7 +123,7 @@ void fn_80051E64(AhxAdxt *adxt, void *work, u32 size) {
     fn_8004EBD4();
     player = fn_80054354(input, 1, adxt->output, work, size);
     if (player == 0) {
-        fn_80047464("E1052501 ADXT_AttachAHX", "can not attach AHX.");
+        ADXERR_CallErrFunc2("E1052501 ADXT_AttachAHX", "can not attach AHX.");
     } else {
         decoder->player = player;
         adxt_destroy_cbf = fn_80051DC4;

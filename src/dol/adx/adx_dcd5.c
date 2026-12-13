@@ -22,19 +22,19 @@ static inline int PredictSample(int c0, int c1, int high, int previous) {
     return value >> 12;
 }
 
-int fn_8004F00C(const signed char *input, int num_samples, short *output_left,
+int ADX_DecodeSte4AsSte(const signed char *input, int num_samples, short *output_left,
                 short delay_left[2], short *output_right, short delay_right[2],
                 short coefficient0, short coefficient1, short *random_state,
                 short random_multiplier, short random_increment);
-int fn_8004F26C(const signed char *input, int num_samples, short *output_left,
+int ADX_DecodeSte4AsMono(const signed char *input, int num_samples, short *output_left,
                 short delay_left[2], short *output_right, short delay_right[2],
                 short coefficient0, register short coefficient1, short *random_state,
                 short random_multiplier, short random_increment);
 
 /* WARNING: compiler-diff device, not original code: keeps the dead address compares at the end of
- * fn_8004EFA8 alive until register allocation (see there). The body is exact with the pragma on; whether it has other dead assignments that the pragma also keeps was not checked. */
+ * ADX_DecodeSte4 alive until register allocation (see there). The body is exact with the pragma on; whether it has other dead assignments that the pragma also keeps was not checked. */
 #pragma opt_dead_assignments off
-int fn_8004EFA8(const signed char *input, int num_samples, short *output_l, short delay_l[2],
+int ADX_DecodeSte4(const signed char *input, int num_samples, short *output_l, short delay_l[2],
                 short *output_r, short delay_r[2], short coefficient0, short coefficient1,
                 short *random_state, short random_multiplier, short random_increment) {
     int result;
@@ -51,10 +51,10 @@ int fn_8004EFA8(const signed char *input, int num_samples, short *output_l, shor
     multiplier = random_multiplier;
     increment = random_increment;
     if (lbl_8017B028 == 0) {
-        result = fn_8004F00C(input, num_samples, output_l, delay_l, output_r, delay_r,
+        result = ADX_DecodeSte4AsSte(input, num_samples, output_l, delay_l, output_r, delay_r,
                              coefficient0, coefficient1, state, multiplier, increment);
     } else {
-        result = fn_8004F26C(input, num_samples, output_l, delay_l, output_r, delay_r,
+        result = ADX_DecodeSte4AsMono(input, num_samples, output_l, delay_l, output_r, delay_r,
                              coefficient0, coefficient1, state, multiplier, increment);
     }
     /* WARNING: compiler-diff device, not original code: dead compares of the three stack-parameter
@@ -71,9 +71,9 @@ int fn_8004EFA8(const signed char *input, int num_samples, short *output_l, shor
 #pragma opt_dead_assignments reset
 
 /* WARNING: compiler-diff device, not original code: keeps the dead address compares at the end of
- * fn_8004F00C alive until register allocation (see there). */
+ * ADX_DecodeSte4AsSte alive until register allocation (see there). */
 #pragma opt_dead_assignments off
-int fn_8004F00C(const signed char *input, int num_samples, short *output_left,
+int ADX_DecodeSte4AsSte(const signed char *input, int num_samples, short *output_left,
                 short delay_left[2], short *output_right, short delay_right[2],
                 short coefficient0, short coefficient1, short *random_state,
                 short random_multiplier, short random_increment) {
@@ -169,12 +169,12 @@ int fn_8004F00C(const signed char *input, int num_samples, short *output_left,
 }
 #pragma opt_dead_assignments reset
 
-/* WARNING: compiler-diff device, not original code: keeps the dead arm in fn_8004F26C's inner loop and the
+/* WARNING: compiler-diff device, not original code: keeps the dead arm in ADX_DecodeSte4AsMono's inner loop and the
  * copies of its stack-passed parameters alive until register allocation (see there). */
 #pragma opt_propagation off
 /* WARNING: compiler-diff device, not original code: coefficient1 is `register` only so that it can be the
  * operand of a dead register write (see the entry block). The honest declaration is `short coefficient1`. */
-int fn_8004F26C(const signed char *input, int num_samples, short *output_left,
+int ADX_DecodeSte4AsMono(const signed char *input, int num_samples, short *output_left,
                 short delay_left[2], short *output_right, short delay_right[2],
                 short coefficient0, register short coefficient1, short *random_state,
                 short random_multiplier, short random_increment) {
@@ -319,9 +319,9 @@ int fn_8004F26C(const signed char *input, int num_samples, short *output_left,
 #pragma opt_propagation reset
 
 /* WARNING: compiler-diff device, not original code: keeps the dead address compare at the end of
- * fn_8004F55C alive until register allocation (see there). The body is exact with the pragma on; whether it has other dead assignments that the pragma also keeps was not checked. */
+ * ADX_DecodeMono4 alive until register allocation (see there). The body is exact with the pragma on; whether it has other dead assignments that the pragma also keeps was not checked. */
 #pragma opt_dead_assignments off
-int fn_8004F55C(const signed char *input, int num_blocks, short *output, short delay[2],
+int ADX_DecodeMono4(const signed char *input, int num_blocks, short *output, short delay[2],
                 short coefficient0, short coefficient1, short *random_state,
                 short random_multiplier, short random_increment) {
     int block;

@@ -1,7 +1,7 @@
 #include "types.h"
 
 
-/* --- dol/fn_80058754.c --- */
+/* --- dol/SJUNI_Init.c --- */
 struct fn_80058754_lbl_8018F2A8 {
     u32 unk_0;
 };
@@ -10,7 +10,7 @@ extern struct fn_80058754_lbl_8018F2A8 lbl_8018F2A8[];
 extern u32 lbl_8018F2AC[];
 extern u32 memset(u32, u32, u32);
 
-u32 fn_80058754(u32 arg0, u32 arg1);
+u32 SJUNI_Init(u32 arg0, u32 arg1);
 
 /* --- dol/SJ_SearchTag.c --- */
 typedef struct SJCK {
@@ -69,8 +69,8 @@ unsigned char *SJ_SearchTag(const SJCK *source, const char *tag, const char *ter
     return current < end ? current : 0;
 }
 
-/* --- dol/fn_800589BC.c --- */
-/* --- dol/fn_800589BC.c --- */
+/* --- dol/SJ_SplitChunk.c --- */
+/* --- dol/SJ_SplitChunk.c --- */
 struct fn_800589BC_Arg2 {
     u32 unk_0;
     u32 unk_4;
@@ -81,7 +81,7 @@ struct fn_800589BC_Arg3 {
 };
 struct fn_800589BC_Copy8 { u32 a[2]; };
 
-u32 fn_800589BC(u32 arg0, u32 arg1, struct fn_800589BC_Arg2 *arg2, struct fn_800589BC_Arg3 *arg3) {
+u32 SJ_SplitChunk(u32 arg0, u32 arg1, struct fn_800589BC_Arg2 *arg2, struct fn_800589BC_Arg3 *arg3) {
     u32 v0;
     u32 v1;
     *(struct fn_800589BC_Copy8 *)(u32)arg2 = *(struct fn_800589BC_Copy8 *)arg0;

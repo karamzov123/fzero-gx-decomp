@@ -418,8 +418,8 @@ extern void fn_1_22E8C(WinCar *, CarParam *);
 extern void fn_80007AB4(GXColor *);
 extern void fn_80008BA8(void *, void *, u32);
 extern void fn_80008BEC(void *, int, u32);
-extern void fn_8004BF0C(void *, s32);
-extern void *fn_8004CD70(u32, void *, u32);
+extern void ADXT_SetOutVol(void *, s32);
+extern void *ADXT_Create(u32, void *, u32);
 extern void fn_80051E64(void *, void *, u32);
 extern void fn_800674FC(u32, u32, s16);
 extern void fn_80067898(u32);
@@ -1323,7 +1323,7 @@ void fn_15_11DC(void) {
             packet.alpha = packet.scale_y / 3.0f;
             fn_1_4F734(&packet);
             if (lbl_15_bss_18 == timeline->results_start + 60) {
-                fn_8004BF0C(lbl_1_bss_6EAD0->adxt1, 0);
+                ADXT_SetOutVol(lbl_1_bss_6EAD0->adxt1, 0);
                 fn_800674FC(VERSION_SELECT(3, 1, 3), 0xA0100000, 0x7F);
                 fn_1_A2D84(0xA91A0600);
             }
@@ -1467,17 +1467,17 @@ void fn_15_1F28(u32 arg0, u32 arg1) {
     lbl_8006E1B0(&lbl_15_bss_7C, &lbl_15_bss_88);
     fn_80074CF4(0.6f, 0.6f, 0.6f);
     if (lbl_1_bss_6EAD0->adxt0 == NULL) {
-        lbl_1_bss_6EAD0->adxt0 = fn_8004CD70(2, lbl_1_bss_6EAD0->work0, sizeof(lbl_1_bss_6EAD0->work0));
+        lbl_1_bss_6EAD0->adxt0 = ADXT_Create(2, lbl_1_bss_6EAD0->work0, sizeof(lbl_1_bss_6EAD0->work0));
     }
     if (lbl_1_bss_6EAD0->adxt1 == NULL) {
-        lbl_1_bss_6EAD0->adxt1 = fn_8004CD70(2, lbl_1_bss_6EAD0->work1, sizeof(lbl_1_bss_6EAD0->work1));
+        lbl_1_bss_6EAD0->adxt1 = ADXT_Create(2, lbl_1_bss_6EAD0->work1, sizeof(lbl_1_bss_6EAD0->work1));
     }
     fn_80051E64(lbl_1_bss_6EAD0->adxt1, lbl_1_bss_6EAD0->work2, sizeof(lbl_1_bss_6EAD0->work2));
     fn_1_A1588(lbl_1_bss_6EAD0->adxt0, 0x35);
     ADXT_Pause(lbl_1_bss_6EAD0->adxt0, 1);
     lbl_15_bss_98 = 0;
-    fn_8004BF0C(lbl_1_bss_6EAD0->adxt0, -0x50);
-    fn_8004BF0C(lbl_1_bss_6EAD0->adxt1, -0x50);
+    ADXT_SetOutVol(lbl_1_bss_6EAD0->adxt0, -0x50);
+    ADXT_SetOutVol(lbl_1_bss_6EAD0->adxt1, -0x50);
     camera_set_state_flag(1);
     fn_1_5124(arg0, arg1);
     if (!(lbl_15_bss_14 & 1)) {

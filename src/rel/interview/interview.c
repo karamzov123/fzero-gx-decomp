@@ -99203,7 +99203,7 @@ extern s16 lbl_1_bss_96A;
 
 extern void fn_1_9724C(u32);
 extern void *camera_get_state_object(void);
-extern void fn_8004BF0C(void *, s32);
+extern void ADXT_SetOutVol(void *, s32);
 extern void fn_1_4A00(s32, u8, void *);
 
 /* interview.c file-scope objects, in retail order: MWCC addresses them off one section base. */
@@ -99263,8 +99263,8 @@ void fn_17_6C8(void) {
             cam->target.x = actor->unk_A8;
         }
         lbl_1_bss_6EAB4 &= ~0x2C;
-        fn_8004BF0C((void *)lbl_1_bss_6EAD0->first, lbl_17_bss_D4);
-        fn_8004BF0C((void *)lbl_1_bss_6EAD0->second, lbl_17_bss_D6);
+        ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->first, lbl_17_bss_D4);
+        ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->second, lbl_17_bss_D6);
         fn_1_4A00(1, 30, (void *)lbl_17_bss_18);
         return;
     }
@@ -99735,7 +99735,7 @@ extern void fn_1_A1588(void *, u32);
 extern void fn_1_A2E24(u32, u32, s32);
 extern void fn_1_A2D84(u32);
 extern void fn_1_15B654(void);
-extern void fn_8004BF0C(void *, s32);
+extern void ADXT_SetOutVol(void *, s32);
 extern void ADXT_Stop(void *);
 
 void fn_17_1798(void) {
@@ -99777,7 +99777,7 @@ void fn_17_1798(void) {
         if (lbl_17_bss_D4 < -95) {
             lbl_17_bss_D4 = -95;
         }
-        fn_8004BF0C((void *)lbl_1_bss_6EAD0->first, lbl_17_bss_D4);
+        ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->first, lbl_17_bss_D4);
     }
     if (lbl_17_bss_1C == IV_UNPACK(lbl_17_data_63058.unk_C)) {
         if (lbl_17_bss_F8 < 2) {
@@ -99846,7 +99846,7 @@ void fn_17_1798(void) {
         fn_1_A1588((void *)lbl_1_bss_6EAD0->first, 19);
         lbl_17_bss_D4 = -75;
         lbl_1_bss_6EAB4 &= ~4;
-        fn_8004BF0C((void *)lbl_1_bss_6EAD0->first, -75);
+        ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->first, -75);
         fn_17_74C0(&lbl_17_bss_60);
         fn_1_15B654();
     }
@@ -99854,7 +99854,7 @@ void fn_17_1798(void) {
     if (lbl_17_bss_20 == limit + 40 && lbl_17_bss_F8 != 3) {
         lbl_17_bss_D6 = -999;
         lbl_1_bss_6EAB4 &= ~0x20;
-        fn_8004BF0C((void *)lbl_1_bss_6EAD0->second, -999);
+        ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->second, -999);
         fn_1_A2E24(VERSION_SELECT(3, 1, 3), 0xA0100000, 127);
         fn_1_A2D84(0xA91A0600);
     }
@@ -100356,10 +100356,10 @@ extern u32 mathutil_mtxA_rotate_x(u32);
 extern void lbl_8006E1B0(void *, void *);
 extern void fn_80074CF4(f32,f32,f32);
 extern void camera_set_state_flag(u8);
-extern u32 fn_8004CD70(u32,void *,u32);
+extern u32 ADXT_Create(u32,void *,u32);
 extern u32 fn_80051E64(u32,void *,u32);
 extern void fn_1_A1588(void *, u32);
-extern void fn_8004BF0C(void *, s32);
+extern void ADXT_SetOutVol(void *, s32);
 extern void fn_1_154E4C(void);
 extern void fn_1_C2454(void);
 extern void *memset(void *,int,u32);
@@ -100408,16 +100408,16 @@ void fn_17_2D5C(u32 arg0, u32 arg1) {
     lbl_17_bss_D4 = -0x4B;
     lbl_17_bss_D6 = -0x14;
     if (*(u32 *)(u8 *)lbl_1_bss_6EAD0 == 0) {
-        *(u32 *)(u8 *)lbl_1_bss_6EAD0 = fn_8004CD70(2, (u8 *)lbl_1_bss_6EAD0 + 0x10, 0x4A248);
+        *(u32 *)(u8 *)lbl_1_bss_6EAD0 = ADXT_Create(2, (u8 *)lbl_1_bss_6EAD0 + 0x10, 0x4A248);
     }
     if (*(u32 *)((u8 *)lbl_1_bss_6EAD0 + 4) == 0) {
-        *(u32 *)((u8 *)lbl_1_bss_6EAD0 + 4) = fn_8004CD70(2, (u8 *)lbl_1_bss_6EAD0 + 0x4A258, 0x4A248);
+        *(u32 *)((u8 *)lbl_1_bss_6EAD0 + 4) = ADXT_Create(2, (u8 *)lbl_1_bss_6EAD0 + 0x4A258, 0x4A248);
     }
     fn_80051E64(*(u32 *)((u8 *)lbl_1_bss_6EAD0 + 4), (u8 *)lbl_1_bss_6EAD0 + 0x944A0, 0x3000);
     lbl_1_bss_6EAB4 &= 0xFFFFFFD3;
     fn_1_A1588((void *)(*(u32 *)(u8 *)lbl_1_bss_6EAD0), 0x12);
-    fn_8004BF0C((void *)(*(u32 *)(u8 *)lbl_1_bss_6EAD0), lbl_17_bss_D4);
-    fn_8004BF0C((void *)(*(u32 *)((u8 *)lbl_1_bss_6EAD0 + 4)), lbl_17_bss_D6);
+    ADXT_SetOutVol((void *)(*(u32 *)(u8 *)lbl_1_bss_6EAD0), lbl_17_bss_D4);
+    ADXT_SetOutVol((void *)(*(u32 *)((u8 *)lbl_1_bss_6EAD0 + 4)), lbl_17_bss_D6);
     memset(&lbl_17_bss_60, 0, 0x74);
     fn_17_71C0((Obj_17_bss_60 *)&lbl_17_bss_60);
     lbl_17_bss_60.unk_8 = owner[5];
@@ -101617,7 +101617,7 @@ extern int sprintf(char *, const char *, ...);
 extern void camera_enable_flags(void);
 extern s16 fn_1_12CB04(s16);
 extern void fn_1_933D8(fn_17_50F0_IvEntry *, IvSlot *, u16);
-extern void fn_8004BF0C(void *, s32);
+extern void ADXT_SetOutVol(void *, s32);
 extern void ADXT_Stop(void *);
 extern void fn_1_97204(void *, const char *);
 
@@ -101737,7 +101737,7 @@ void fn_17_50F0(void) {
             if (lbl_17_bss_D4 > 0) {
                 lbl_17_bss_D4 = -999;
             }
-            fn_8004BF0C((void *)lbl_1_bss_6EAD0->first, lbl_17_bss_D4);
+            ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->first, lbl_17_bss_D4);
             break;
         case 7:
             lbl_17_bss_D6 += dir;
@@ -101747,7 +101747,7 @@ void fn_17_50F0(void) {
             if (lbl_17_bss_D6 > 0) {
                 lbl_17_bss_D6 = -999;
             }
-            fn_8004BF0C((void *)lbl_1_bss_6EAD0->second, lbl_17_bss_D6);
+            ADXT_SetOutVol((void *)lbl_1_bss_6EAD0->second, lbl_17_bss_D6);
             break;
         case 8:
             obj = lbl_17_bss_D8[1];
@@ -102684,7 +102684,7 @@ typedef struct AdxPlayer {
 extern s16 fn_1_12C930(s16);
 extern int sprintf(char *, const char *, ...);
 extern void fn_1_97204(void *, const char *);
-extern void fn_8004BF0C(void *, s32);
+extern void ADXT_SetOutVol(void *, s32);
 
 typedef struct lbl_17_bss_D8_t {
     fn_17_6C30_InterviewState *state;
@@ -102714,7 +102714,7 @@ void fn_17_6C30(Obj_17_bss_60 *entry) {
     fn_1_97204((void *)lbl_17_bss_D8[1], (const char *)buf);
     lbl_17_bss_D6 = -0x14;
     lbl_1_bss_6EAB4 &= ~0x2c;
-    fn_8004BF0C((void *)(((AdxPlayer *)lbl_1_bss_6EAD0)->handle), -0x14);
+    ADXT_SetOutVol((void *)(((AdxPlayer *)lbl_1_bss_6EAD0)->handle), -0x14);
 }
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
@@ -102731,7 +102731,7 @@ extern s16 fn_1_12C710(s32);
 extern s16 fn_1_12CB04(s16);
 extern int sprintf(char *, const char *, ...);
 extern void fn_1_97204(void *, const char *);
-extern void fn_8004BF0C(void *, s32);
+extern void ADXT_SetOutVol(void *, s32);
 void fn_17_6D60(Event *event) {
  char name[0x80];
  Model *first=(Model *)lbl_17_bss_D8[0];
@@ -102748,7 +102748,7 @@ void fn_17_6D60(Event *event) {
  }
  {s16 delay=lbl_17_data_62C88[type];
  lbl_17_bss_D6=delay;lbl_1_bss_6EAB4&=~0x2c;
- fn_8004BF0C((void *)(((Chain *)lbl_1_bss_6EAD0)->handle),delay);}
+ ADXT_SetOutVol((void *)(((Chain *)lbl_1_bss_6EAD0)->handle),delay);}
 }
 
 
@@ -102780,7 +102780,7 @@ typedef struct InterviewSubstate {
 
 extern void fn_1_97204(void *, const char *);
 extern int strcmp(const char *, const char *);
-extern void fn_8004BF0C(void *, s32);
+extern void ADXT_SetOutVol(void *, s32);
 
 void fn_17_6F30(fn_17_6F30_InterviewObject *object) {
     InterviewText *text;
@@ -102821,7 +102821,7 @@ void fn_17_6F30(fn_17_6F30_InterviewObject *object) {
     lbl_17_bss_D6 = -20;
     lbl_1_bss_6EAB4 &= -0x2d;
     handle = lbl_1_bss_6EAD0;
-    fn_8004BF0C((void *)handle->second, -20);
+    ADXT_SetOutVol((void *)handle->second, -20);
 }
 
 typedef struct fn_17_7020_InterviewText {

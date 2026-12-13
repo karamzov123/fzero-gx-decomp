@@ -13,20 +13,20 @@ typedef struct {
 } AdxfPartitionEntry;
 
 
-extern void fn_80046738(void);
-extern void fn_80046718(void);
-extern s32 fn_8004AEE4(ADXStream *stream);
-extern s32 fn_8004AE78(ADXStream *stream);
+extern void ADXCRS_Lock(void);
+extern void ADXCRS_Unlock(void);
+extern s32 ADXSTM_GetStat(ADXStream *stream);
+extern s32 ADXSTM_Tell(ADXStream *stream);
 
-extern void fn_800474E4(const char *message);
+extern void ADXERR_CallErrFunc1(const char *message);
 extern char *strncpy(char *, const char *, size_t);
 
 void ADXF_Ocbi(void *address, s32 size);
 
 void *memset(void *destination, int value, unsigned long size);
-extern void fn_8004AC58(ADXStream *stream);
-extern void fn_8004AEF0(ADXStream *stream);
-extern void fn_8004B1DC(ADXStream *stream);
+extern void ADXSTM_Stop(ADXStream *stream);
+extern void ADXSTM_ReleaseFile(ADXStream *stream);
+extern void ADXSTM_Destroy(ADXStream *stream);
 void ADXF_Close(ADXFFile *file);
 
 s32 fn_8004F818(s32 arg0, s32 arg1, char *arg2, u32 *arg3, u32 *arg4, u32 *arg5) {
@@ -37,13 +37,13 @@ s32 fn_8004F818(s32 arg0, s32 arg1, char *arg2, u32 *arg3, u32 *arg4, u32 *arg5)
     u32 sum;
 
     if (arg0 < 0 || arg0 >= 0x100) {
-        fn_800474E4("E9040828:'ptid' is range outside.");
+        ADXERR_CallErrFunc1("E9040828:'ptid' is range outside.");
         result = -3;
     } else if ((AdxfPartitionEntry *)lbl_80186768[arg0] == 0) {
-        fn_800474E4("E9040828:'ptid' is range outside.");
+        ADXERR_CallErrFunc1("E9040828:'ptid' is range outside.");
         result = -3;
     } else if (arg1 < 0 || arg1 >= (s32)((AdxfPartitionEntry *)lbl_80186768[arg0])->count) {
-        fn_800474E4("E9040828:'flid' is range outside.");
+        ADXERR_CallErrFunc1("E9040828:'flid' is range outside.");
         result = -3;
     } else {
         result = 0;
@@ -109,15 +109,15 @@ static inline void adxf_CloseSjStm(ADXFFile *file) {
 
 static inline void adxf_ExecOne(ADXFFile *file) {
     if (file->state == 2) {
-        file->state = fn_8004AEE4(file->stm);
-        file->rdsct = fn_8004AE78(file->stm) - file->skpos;
+        file->state = ADXSTM_GetStat(file->stm);
+        file->rdsct = ADXSTM_Tell(file->stm) - file->skpos;
         if (file->state == 3 || file->state == 4) {
             file->skpos += file->rdsct;
             adxf_CloseSjStm(file);
         }
     }
-    if (file->stop_requested == 1 && fn_8004AEE4(file->stm) == 1) {
-        file->rdsct = fn_8004AE78(file->stm) - file->skpos;
+    if (file->stop_requested == 1 && ADXSTM_GetStat(file->stm) == 1) {
+        file->rdsct = ADXSTM_Tell(file->stm) - file->skpos;
         adxf_CloseSjStm(file);
         file->state = 1;
         file->stop_requested = 0;
@@ -126,19 +126,19 @@ static inline void adxf_ExecOne(ADXFFile *file) {
 
 void ADXF_ExecServer(void) {
     s32 index;
-    fn_80046738();
+    ADXCRS_Lock();
     for (index = 0; index < 16; index++) {
         if (lbl_80186B68[index].used == 1) {
             adxf_ExecOne(&lbl_80186B68[index]);
         }
     }
-    fn_80046718();
+    ADXCRS_Unlock();
 }
 
 static inline s32 adxf_Stop(ADXFFile *file) {
     adxf_SetCmdHstry(5, 0, file, -1, -1);
     if (file == 0) {
-        fn_800474E4("E9040822:'adxf' is NULL.(ADXF_Stop)");
+        ADXERR_CallErrFunc1("E9040822:'adxf' is NULL.(ADXF_Stop)");
         return -1;
     }
     if (file->state == 1) {
@@ -149,15 +149,15 @@ static inline s32 adxf_Stop(ADXFFile *file) {
         return file->skpos;
     }
     if (file->stm == 0) {
-        fn_800474E4("E9040823:'adxf->stm' is NULL.(ADXF_Stop)");
+        ADXERR_CallErrFunc1("E9040823:'adxf->stm' is NULL.(ADXF_Stop)");
         return -1;
     }
-    fn_8004AC58(file->stm);
-    fn_80046738();
-    file->rdsct = fn_8004AE78(file->stm) - file->skpos;
+    ADXSTM_Stop(file->stm);
+    ADXCRS_Lock();
+    file->rdsct = ADXSTM_Tell(file->stm) - file->skpos;
     adxf_CloseSjStm(file);
     file->state = 1;
-    fn_80046718();
+    ADXCRS_Unlock();
     adxf_SetCmdHstry(5, 1, file, -1, -1);
     return file->skpos;
 }
@@ -182,8 +182,8 @@ void ADXF_Close(ADXFFile *file) {
         if (file->stm != 0) {
             stream = file->stm;
             file->stm = 0;
-            fn_8004AEF0(stream);
-            fn_8004B1DC(stream);
+            ADXSTM_ReleaseFile(stream);
+            ADXSTM_Destroy(stream);
         }
         memset(file, 0, sizeof(*file));
         adxf_SetCmdHstry(3, 1, file, -1, -1);

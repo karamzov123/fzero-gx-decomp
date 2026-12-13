@@ -10,20 +10,20 @@ struct fn_8005A5BC_lbl_80190B70 {
 extern u32 lbl_80190B70[];
 extern void strncpy(void *, void *, int);
 
-void fn_8005A5BC(u32 arg0);
+void RNAERR_CallErrFunc(u32 arg0);
 
 extern u32 lbl_80190B74[];
 
-void fn_8005A614(u32 arg0, u32 arg1);
+void RNAERR_EntryErrFunc(u32 arg0, u32 arg1);
 
-extern void fn_800576DC(void);
+extern void SJCRS_Unlock(void);
 
-void fn_8005A628(void) {
-    fn_800576DC();
+void GCRNA_UnlockCs(void) {
+    SJCRS_Unlock();
 }
 
-extern u32 fn_80057728(void);
+extern u32 SJCRS_Lock(void);
 
-void fn_8005A648(void) {
-    fn_80057728();
+void GCRNA_LockCs(void) {
+    SJCRS_Lock();
 }

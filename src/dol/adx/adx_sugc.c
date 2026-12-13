@@ -6,27 +6,27 @@ static const char *const s_adx_gcsdk_ver_ptr = s_adx_gcsdk_ver;
 static const char s_mfs[] = "MFS";
 static const char s_gcd[] = "GCD";
 
-extern void fn_8005466C(void (*)(u32, u32), u32);
-extern void fn_800551D0(const char *);
-extern u32 fn_800474E4(u32, u32);
+extern void cvFsEntryErrFunc(void (*)(u32, u32), u32);
+extern void cvFsSetDefDev(const char *);
+extern u32 ADXERR_CallErrFunc1(u32, u32);
 
-void fn_8004ECF4(u32 arg0, u32 arg1);
+void adxgc_err_dvd(u32 arg0, u32 arg1);
 
-void fn_8004EC34(u32 *p) {
+void ADXGC_SetupDvdFs(u32 *p) {
     /* retail keeps this dead load of the version string pointer: a volatile read reproduces it */
     *(const char *const volatile *)&s_adx_gcsdk_ver_ptr;
-    fn_8005466C(fn_8004ECF4, 0);
-    fn_80055304((char *)s_mfs, fn_8005A5A8, 0);
-    fn_8005466C(fn_8004ECF4, 0);
-    fn_80055304((char *)s_gcd, fn_80056584, 0);
-    fn_800551D0(s_gcd);
+    cvFsEntryErrFunc(adxgc_err_dvd, 0);
+    cvFsAddDev((char *)s_mfs, mfCiGetInterface, 0);
+    cvFsEntryErrFunc(adxgc_err_dvd, 0);
+    cvFsAddDev((char *)s_gcd, gcCiGetInterface, 0);
+    cvFsSetDefDev(s_gcd);
     if (p) {
-        fn_800565F0(0, 0, 0, (s32)*p);
+        gcCiSetRdMode(0, 0, 0, (s32)*p);
     } else {
-        fn_800565F0(0, 0, 0, 0);
+        gcCiSetRdMode(0, 0, 0, 0);
     }
 }
 
-void fn_8004ECF4(u32 arg0, u32 arg1) {
-    fn_800474E4(arg1, arg1);
+void adxgc_err_dvd(u32 arg0, u32 arg1) {
+    ADXERR_CallErrFunc1(arg1, arg1);
 }

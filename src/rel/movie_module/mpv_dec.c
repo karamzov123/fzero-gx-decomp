@@ -111,7 +111,7 @@ struct fn_12_8F80_2_SJ {
         } fn_12_8F80_view_interface;
     } fn_12_8F80_fields;
 };
-extern void fn_800589BC(const SJCK *, s32, SJCK *, SJCK *);
+extern void SJ_SplitChunk(const SJCK *, s32, SJCK *, SJCK *);
 extern s16 *lbl_12_bss_6934;
 extern s16 *lbl_12_bss_6930;
 extern s16 *lbl_12_bss_6928;
@@ -280,7 +280,7 @@ void fn_12_8BD8(struct fn_12_8BD8_ctx *arg0, SJ *arg1) {
         if (arg0->chunk.len - n > 0x800) {
             continue;
         }
-        fn_800589BC(&arg0->chunk, n, &arg0->chunk, &localA);
+        SJ_SplitChunk(&arg0->chunk, n, &arg0->chunk, &localA);
         arg1->interface->put_chunk(arg1, 0, &arg0->chunk);
         arg1->interface->unget_chunk(arg1, 1, &localA);
         arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->chunk);
@@ -303,7 +303,7 @@ void fn_12_8BD8(struct fn_12_8BD8_ctx *arg0, SJ *arg1) {
     arg0->unk_12d0 = sh & 7;
     /* The reader runs two words ahead of the consumed bits. */
     n = (u32)ptr - 8 + ((sh - arg0->unk_12d0 + 7) >> 3) - (u32)arg0->chunk.data;
-    fn_800589BC(&arg0->chunk, n, &arg0->chunk, &localB);
+    SJ_SplitChunk(&arg0->chunk, n, &arg0->chunk, &localB);
     arg1->interface->put_chunk(arg1, 0, &arg0->chunk);
     arg1->interface->unget_chunk(arg1, 1, &localB);
     MPV_GoNextDelimSj( (SJ *)((fn_12_8F80_SJ *)(SJ *)(arg1)));
@@ -771,7 +771,7 @@ void fn_12_8F80(MPVContext *context, fn_12_8F80_2_SJ *stream) {
                    (const u8 *)context->fn_12_8F80_fields.view_header_chunk.header_chunk.fn_12_8F80_fields.fn_12_8F80_view_data.data;
         if (context->fn_12_8F80_fields.view_header_chunk.header_chunk.fn_12_8F80_fields.fn_12_8F80_view_len.len - consumed <=
             0x800) {
-            fn_800589BC( (const SJCK *)(const fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), consumed, (SJCK *)(fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), (SJCK *)(fn_12_8F80_2_SJCK *)(&refill_remainder));
+            SJ_SplitChunk( (const SJCK *)(const fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), consumed, (SJCK *)(fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), (SJCK *)(fn_12_8F80_2_SJCK *)(&refill_remainder));
             stream->fn_12_8F80_fields.fn_12_8F80_view_interface.interface->fn_12_8F80_fields.fn_12_8F80_view_put_chunk.put_chunk(
                 stream, 0, &context->fn_12_8F80_fields.view_header_chunk.header_chunk);
             stream->fn_12_8F80_fields.fn_12_8F80_view_interface.interface->fn_12_8F80_fields.fn_12_8F80_view_unget_chunk.unget_chunk(
@@ -788,7 +788,7 @@ void fn_12_8F80(MPVContext *context, fn_12_8F80_2_SJ *stream) {
     consumed = ((const u8 *)(words - 2) +
                 ((bit_offset - context->fn_12_8F80_fields.view_field_12d0.field_12d0 + 7) >> 3)) -
                (const u8 *)context->fn_12_8F80_fields.view_header_chunk.header_chunk.fn_12_8F80_fields.fn_12_8F80_view_data.data;
-    fn_800589BC( (const SJCK *)(const fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), consumed, (SJCK *)(fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), (SJCK *)(fn_12_8F80_2_SJCK *)(&final_remainder));
+    SJ_SplitChunk( (const SJCK *)(const fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), consumed, (SJCK *)(fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), (SJCK *)(fn_12_8F80_2_SJCK *)(&final_remainder));
     stream->fn_12_8F80_fields.fn_12_8F80_view_interface.interface->fn_12_8F80_fields.fn_12_8F80_view_put_chunk.put_chunk(
         stream, 0, &context->fn_12_8F80_fields.view_header_chunk.header_chunk);
     stream->fn_12_8F80_fields.fn_12_8F80_view_interface.interface->fn_12_8F80_fields.fn_12_8F80_view_unget_chunk.unget_chunk(stream, 1,
@@ -1141,7 +1141,7 @@ void fn_12_975C(MPVContext *context, fn_12_8F80_2_SJ *stream) {
                    (const u8 *)context->fn_12_8F80_fields.view_header_chunk.header_chunk.fn_12_8F80_fields.fn_12_8F80_view_data.data;
         if (context->fn_12_8F80_fields.view_header_chunk.header_chunk.fn_12_8F80_fields.fn_12_8F80_view_len.len - consumed <=
             0x800) {
-            fn_800589BC( (const SJCK *)(const fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), consumed, (SJCK *)(fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), (SJCK *)(fn_12_8F80_2_SJCK *)(&refill_remainder));
+            SJ_SplitChunk( (const SJCK *)(const fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), consumed, (SJCK *)(fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), (SJCK *)(fn_12_8F80_2_SJCK *)(&refill_remainder));
             stream->fn_12_8F80_fields.fn_12_8F80_view_interface.interface->fn_12_8F80_fields.fn_12_8F80_view_put_chunk.put_chunk(
                 stream, 0, &context->fn_12_8F80_fields.view_header_chunk.header_chunk);
             stream->fn_12_8F80_fields.fn_12_8F80_view_interface.interface->fn_12_8F80_fields.fn_12_8F80_view_unget_chunk.unget_chunk(
@@ -1158,7 +1158,7 @@ void fn_12_975C(MPVContext *context, fn_12_8F80_2_SJ *stream) {
     consumed = ((const u8 *)(words - 2) +
                 ((bit_offset - context->fn_12_8F80_fields.view_field_12d0.field_12d0 + 7) >> 3)) -
                (const u8 *)context->fn_12_8F80_fields.view_header_chunk.header_chunk.fn_12_8F80_fields.fn_12_8F80_view_data.data;
-    fn_800589BC( (const SJCK *)(const fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), consumed, (SJCK *)(fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), (SJCK *)(fn_12_8F80_2_SJCK *)(&final_remainder));
+    SJ_SplitChunk( (const SJCK *)(const fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), consumed, (SJCK *)(fn_12_8F80_2_SJCK *)(&context->fn_12_8F80_fields.view_header_chunk.header_chunk), (SJCK *)(fn_12_8F80_2_SJCK *)(&final_remainder));
     stream->fn_12_8F80_fields.fn_12_8F80_view_interface.interface->fn_12_8F80_fields.fn_12_8F80_view_put_chunk.put_chunk(
         stream, 0, &context->fn_12_8F80_fields.view_header_chunk.header_chunk);
     stream->fn_12_8F80_fields.fn_12_8F80_view_interface.interface->fn_12_8F80_fields.fn_12_8F80_view_unget_chunk.unget_chunk(stream, 1,
@@ -1330,7 +1330,7 @@ void fn_12_9D08(struct fn_12_9D08_ctx *arg0, SJ *arg1) {
         if (arg0->chunk.len - n > 0x800) {
             continue;
         }
-        fn_800589BC(&arg0->chunk, n, &arg0->chunk, &localA);
+        SJ_SplitChunk(&arg0->chunk, n, &arg0->chunk, &localA);
         arg1->interface->put_chunk(arg1, 0, &arg0->chunk);
         arg1->interface->unget_chunk(arg1, 1, &localA);
         arg1->interface->get_chunk(arg1, 1, 0x7FFFFFFF, &arg0->chunk);
@@ -1353,7 +1353,7 @@ void fn_12_9D08(struct fn_12_9D08_ctx *arg0, SJ *arg1) {
     arg0->unk_12d0 = sh & 7;
     /* The reader runs two words ahead of the consumed bits. */
     n = (u32)ptr - 8 + ((sh - arg0->unk_12d0 + 7) >> 3) - (u32)arg0->chunk.data;
-    fn_800589BC(&arg0->chunk, n, &arg0->chunk, &localB);
+    SJ_SplitChunk(&arg0->chunk, n, &arg0->chunk, &localB);
     arg1->interface->put_chunk(arg1, 0, &arg0->chunk);
     arg1->interface->unget_chunk(arg1, 1, &localB);
     MPV_GoNextDelimSj( (SJ *)((fn_12_8F80_SJ *)(SJ *)(arg1)));

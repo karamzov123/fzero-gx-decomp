@@ -106,7 +106,7 @@
       "MPV_CheckDelim": "fn_12_A2C4",
       "MPV_GoNextDelimSj": "MPV_GoNextDelimSj",
       "MPV_SearchDelim": "fn_12_A0D8",
-      "SJ_SplitChunk": "fn_800589BC"
+      "SJ_SplitChunk": "SJ_SplitChunk"
     },
     "mw": "GC/1.3.2",
     "original_symbol": "fn_12_B100",
@@ -133,7 +133,7 @@
   "MWSFSVM_Error": {
     "bindings": {
       "MWSFSVM_Error": "MWSFSVM_Error",
-      "SVM_CallErr1": "fn_800595A4",
+      "SVM_CallErr1": "SVM_CallErr1",
       "errstr": "lbl_12_bss_1B8A0",
       "memset": "memset",
       "vsprintf": "fn_8008077C"

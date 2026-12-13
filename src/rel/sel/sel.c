@@ -189,7 +189,7 @@ extern void fn_1_A2D84(u32);
 extern void fn_1_41A8(void);
 extern void fn_1_6400(void);
 extern void fn_1_46DC4(s32);
-extern void fn_8004BF0C(void *, u32);
+extern void ADXT_SetOutVol(void *, u32);
 extern void ADXT_Stop(void *);
 extern void fn_1_A0AA4(void);
 extern void fn_1_1596DC(int);
@@ -2175,7 +2175,7 @@ extern void fn_1_3F834(u8);
 extern void fn_1_3F844(u16);
 extern s16 lbl_1_bss_964;
 extern void fn_1_4A00(s32, u8, u32);
-extern u32 fn_8004CD70(u32, void *, u32);
+extern u32 ADXT_Create(u32, void *, u32);
 extern void fn_1_A176C(void *, u32);
 extern void fn_1_12F1E8(s32);
 extern void fn_10_E294(void);
@@ -2703,8 +2703,8 @@ void _epilog(void) {
 
     if (lbl_1_bss_960 != 1 || lbl_1_bss_962 != 0x10) {
         if (lbl_1_bss_6EAD0 != 0) {
-            fn_8004BF0C(lbl_1_bss_6EAD0->a, -999);
-            fn_8004BF0C(lbl_1_bss_6EAD0->b, -999);
+            ADXT_SetOutVol(lbl_1_bss_6EAD0->a, -999);
+            ADXT_SetOutVol(lbl_1_bss_6EAD0->b, -999);
             ADXT_Stop(lbl_1_bss_6EAD0->a);
             ADXT_Stop(lbl_1_bss_6EAD0->b);
         }
@@ -2921,10 +2921,10 @@ void fn_10_12D8(void) {
     lbl_10_bss_51744 = 0;
     if (audio != 0) {
         if (*(u32 *)audio == 0) {
-            *(u32 *)((u8 *)lbl_1_bss_6EAD0) = fn_8004CD70(2, audio + 0x10, 0x25124);
+            *(u32 *)((u8 *)lbl_1_bss_6EAD0) = ADXT_Create(2, audio + 0x10, 0x25124);
         }
         if (*(u32 *)(((u8 *)lbl_1_bss_6EAD0) + 4) == 0) {
-            *(u32 *)(((u8 *)lbl_1_bss_6EAD0) + 4) = fn_8004CD70(2, ((u8 *)lbl_1_bss_6EAD0) + 0x4A258, 0x25124);
+            *(u32 *)(((u8 *)lbl_1_bss_6EAD0) + 4) = ADXT_Create(2, ((u8 *)lbl_1_bss_6EAD0) + 0x4A258, 0x25124);
         }
         fn_1_A176C( (void *)(*(u32 *)(lbl_1_bss_6EAD0)), 45);
     }

@@ -43,56 +43,56 @@ const char *const volatile lbl_800922C0 = "\nLSC/GC Ver.2.11 Build:May  9 2003 1
 extern s32 lbl_8018AE10[];
 extern s32 lbl_8018AE14[];
 
-extern void fn_80056710(void *);
-extern void fn_80057114(void *);
+extern void LSC_LockCrs(void *);
+extern void LSC_Destroy(void *);
 extern void *memset(void *, int, u32);
-extern void fn_800566BC(int, int);
-extern void fn_800566F0();
-extern void fn_800565FC(const char *format, ...);
-extern void fn_8005676C(void);
-extern s32 fn_80056E9C(LSCObject *lsc, const char *filename, void *directory, s32 offset, s32 sector_count);
-extern s32 fn_8004AEE4(ADXStream *stream);
-extern s32 fn_8004AE78(ADXStream *stream);
-extern void fn_8004AD84(ADXStream *stream);
-extern void fn_8004B0EC(ADXStream *stream);
-extern void fn_8004B180(ADXStream *stream, const char *filename, void *directory, s32 offset, s32 sector_count);
-extern void fn_8004AC04(ADXStream *stream, s32 sector_count);
+extern void LSC_EntryErrFunc(int, int);
+extern void LSC_UnlockCrs();
+extern void LSC_CallErrFunc(const char *format, ...);
+extern void LSC_CallStatFunc(void);
+extern s32 LSC_EntryFileRange(LSCObject *lsc, const char *filename, void *directory, s32 offset, s32 sector_count);
+extern s32 ADXSTM_GetStat(ADXStream *stream);
+extern s32 ADXSTM_Tell(ADXStream *stream);
+extern void ADXSTM_StopNw(ADXStream *stream);
+extern void ADXSTM_ReleaseFileNw(ADXStream *stream);
+extern void ADXSTM_BindFileNw(ADXStream *stream, const char *filename, void *directory, s32 offset, s32 sector_count);
+extern void ADXSTM_SetEos(ADXStream *stream, s32 sector_count);
 extern s32 fn_8004A550(ADXStream *stream, s32 minimum_size, s32 buffer_size);
-extern void fn_8004AE94(ADXStream *stream, s32 position);
-extern void fn_8004ADF4(ADXStream *stream);
+extern void ADXSTM_Seek(ADXStream *stream, s32 position);
+extern void ADXSTM_Start(ADXStream *stream);
 extern u32 OSRestoreInterrupts(u32);
 extern u32 OSDisableInterrupts(void);
 
-void fn_80057378(void) {
+void LSC_Finish(void) {
     u8 local[16];
     int i;
 
-    fn_80056710(local);
+    LSC_LockCrs(local);
     if (--lsc_init_cnt == 0) {
         i = 0;
         do {
             if (lsc_obj[i].used == 1) {
-                fn_80057114(&lsc_obj[i]);
+                LSC_Destroy(&lsc_obj[i]);
             }
             i++;
         } while (i < 0x10);
         memset(lsc_obj, 0, 0x2380);
-        fn_800566BC(0, 0);
+        LSC_EntryErrFunc(0, 0);
     }
-    fn_800566F0(local);
+    LSC_UnlockCrs(local);
 }
 
-void fn_8005741C(void) {
+void LSC_Init(void) {
     f64 loc_8[1];
     u32 value;
 
     (void)lbl_800922C0;
-    fn_80056710((u32 *)&loc_8);
+    LSC_LockCrs((u32 *)&loc_8);
     if ((s32)lsc_init_cnt == 0) {
         memset(lsc_obj, 0, 0x2380);
-        fn_800566BC(0, 0);
+        LSC_EntryErrFunc(0, 0);
     }
     value = lsc_init_cnt;
     lsc_init_cnt = value + 1;
-    fn_800566F0((u32 *)&loc_8, value, &lsc_init_cnt);
+    LSC_UnlockCrs((u32 *)&loc_8, value, &lsc_init_cnt);
 }

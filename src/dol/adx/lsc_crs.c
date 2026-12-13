@@ -1,22 +1,22 @@
 #include "types.h"
 
 
-/* --- dol/fn_800566BC.c --- */
+/* --- dol/LSC_EntryErrFunc.c --- */
 extern u32 lbl_80188970[];
 extern u32 lbl_80188974[65];
 
-void fn_800566BC(u32 arg0, u32 arg1);
+void LSC_EntryErrFunc(u32 arg0, u32 arg1);
 
-/* --- dol/fn_800566F0.c --- */
-extern u32 fn_800576DC(void);
+/* --- dol/LSC_UnlockCrs.c --- */
+extern u32 SJCRS_Unlock(void);
 
-void fn_800566F0(void) {
-    fn_800576DC();
+void LSC_UnlockCrs(void) {
+    SJCRS_Unlock();
 }
 
-/* --- dol/fn_80056710.c --- */
-extern u32 fn_80057728(void);
+/* --- dol/LSC_LockCrs.c --- */
+extern u32 SJCRS_Lock(void);
 
-void fn_80056710(void) {
-    fn_80057728();
+void LSC_LockCrs(void) {
+    SJCRS_Lock();
 }

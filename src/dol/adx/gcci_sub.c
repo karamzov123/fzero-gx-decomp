@@ -7,6 +7,6 @@ GcCiReadMode lbl_801322C8 = {0, 0};
 
 char lbl_80188870[256];
 
-void fn_800565F0(u32 unused0, u32 unused1, u32 unused2, s32 synchronous) {
+void gcCiSetRdMode(u32 unused0, u32 unused1, u32 unused2, s32 synchronous) {
     lbl_801322C8.synchronous = synchronous;
 }

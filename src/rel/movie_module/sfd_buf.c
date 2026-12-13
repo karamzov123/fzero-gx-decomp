@@ -4,7 +4,7 @@
  * file is in the opposite order of the retail code. */
 
 void fn_12_2CFEC(SfdPtsQueue *queue); /* SFPTS_InitPtsQue */
-SJ *fn_80058498(void *buffer, int buffer_size, int extra_size); /* SJRBF_Create */
+SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size); /* SJRBF_Create */
 
 /* SFBUF_Init */
 void fn_12_22FB8(int *work) {
@@ -34,7 +34,7 @@ static SJ *sfbuf_CreateSj(SfdBufferSupply *supply, u8 *address, int size, int ex
     }
     supply->extra_size = extra_size;
     supply->field_14 = 0;
-    supply->stream_joint = fn_80058498(address, size, extra_size);
+    supply->stream_joint = SJRBF_Create(address, size, extra_size);
     return supply->stream_joint;
 }
 

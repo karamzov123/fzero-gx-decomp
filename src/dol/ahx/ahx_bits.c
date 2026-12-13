@@ -22,7 +22,7 @@ extern u32 lbl_8012D9B8[];
 extern u8 lbl_8012D9BC[];
 
 extern void *memset(void *, int, u32);
-extern void fn_800589BC(SJCK *, s32, SJCK *, SJCK *);
+extern void SJ_SplitChunk(SJCK *, s32, SJCK *, SJCK *);
 
 void fn_800502A0(AhxBits *bits);
 
@@ -147,7 +147,7 @@ void fn_800502A0(AhxBits *bits) {
     if (bits->remaining < 4) {
         first = bits->chunk;
         if (first.len != 0) {
-            fn_800589BC(&first, first.len - bits->remaining, &first, &second);
+            SJ_SplitChunk(&first, first.len - bits->remaining, &first, &second);
             bits->sj->interface->put_chunk(bits->sj, 0, &first);
             bits->sj->interface->unget_chunk(bits->sj, 1, &second);
         }

@@ -4615,7 +4615,7 @@ extern void fn_800356AC(GXLightObj *lt, GXColor *c);
 extern void fn_80036070(Sig_fn_80036070_Fn80036070Data *, u32 *, u16 *, u16 *, u32 *, u32 *, u32 *, u8 *);
 extern u32 fn_80038EEC();
 extern void fn_80038F10(f32* out);
-extern void fn_8004D18C(ADXTHandle *, u32);
+extern void ADXT_StartFname(ADXTHandle *, u32);
 extern void fn_8006E250(void *, void *);
 extern s16 fn_8006F394(void);
 extern s32 fn_8006FDEC(void);
@@ -9211,7 +9211,7 @@ void fn_1_97288(struct fn_1_97288_Arg0 *arg0) {
         } else {
             sprintf(path, "snd/ahx/%s.ahx", arg0->name);
         }
-        fn_8004D18C((ADXTHandle *)lbl_1_bss_6EAD0.unk_0->unk_4, (u32)path);
+        ADXT_StartFname((ADXTHandle *)lbl_1_bss_6EAD0.unk_0->unk_4, (u32)path);
         arg0->start = 0;
         arg0->kind = arg0->prevKind = arg0->track[arg0->index].kind;
         arg0->count = 0;

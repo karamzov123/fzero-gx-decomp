@@ -5,15 +5,15 @@
 
 extern int fn_8004F818(int partition, int file, char *filename, int *offset, int *length, int *end_position); /* ADXF_GetFnameRangeEx */
 extern void LSC_Start(LSC *loader);
-extern void fn_80056730(LSC *loader, int loop);                          /* LSC_SetLpFlg */
-extern void fn_800567EC(LSC *loader, int limit);                         /* LSC_SetFlowLimit */
+extern void LSC_SetLpFlg(LSC *loader, int loop);                          /* LSC_SetLpFlg */
+extern void LSC_SetFlowLimit(LSC *loader, int limit);                         /* LSC_SetFlowLimit */
 extern const char *fn_80056A50(LSC *loader, int id);                     /* LSC_GetStmFname */
 extern int fn_80056B50(LSC *loader, int index);                          /* LSC_GetStmId */
-extern int fn_80056BE0(LSC *loader);                                     /* LSC_GetNumStm */
-extern int fn_80056C20(LSC *loader);                                     /* LSC_GetStat */
+extern int LSC_GetNumStm(LSC *loader);                                     /* LSC_GetNumStm */
+extern int LSC_GetStat(LSC *loader);                                     /* LSC_GetStat */
 extern void fn_80056CD0(LSC *loader);                                    /* LSC_Stop */
-extern int fn_80056E9C(LSC *loader, const char *filename, int offset, int length, int end_position); /* LSC_EntryFileRange */
-extern int fn_800570DC(LSC *loader, const char *filename);               /* LSC_EntryFname */
+extern int LSC_EntryFileRange(LSC *loader, const char *filename, int offset, int length, int end_position); /* LSC_EntryFileRange */
+extern int LSC_EntryFname(LSC *loader, const char *filename);               /* LSC_EntryFname */
 extern int fn_12_23280(SfdHandle *sfd);                                  /* SFD_SetConcatPlay */
 extern void fn_12_3858C(MwsPlayer *player);                              /* MWSFCRE_SetSupplySj */
 extern void fn_12_38DC8(MwsPlayer *player);                              /* MWSFPLY_SetFlowLimit */
@@ -36,7 +36,7 @@ void fn_12_34AB0(MwsPlayer *player, const char *filename) {
         MWSFSVM_Error("E10915B: mwPlyEntryFname: fname is NULL.");
         return;
     }
-    if (fn_800570DC(player->loader, filename) < 0) {
+    if (LSC_EntryFname(player->loader, filename) < 0) {
         player->status = 4;
         MWSFSVM_Error("E204021: mwPlyEntryFname: Can't entry file'%s'", filename);
         return;
@@ -72,7 +72,7 @@ void fn_12_3496C(MwsPlayer *player, int loop) {
         MWSFSVM_Error("E1122641: mwPlySetLpFlg: handle is invalid.");
         return;
     }
-    fn_80056730(player->loader, loop);
+    LSC_SetLpFlg(player->loader, loop);
 }
 
 /* mwPlyStartFnameLp */
@@ -112,7 +112,7 @@ void fn_12_34634(MwsPlayer *player) {
 
 /* mwPlyGetNumSlFiles */
 int fn_12_34610(MwsPlayer *player) {
-    return fn_80056BE0(player->loader);
+    return LSC_GetNumStm(player->loader);
 }
 
 /* mwPlyEntryAfs */
@@ -128,7 +128,7 @@ void fn_12_3454C(MwsPlayer *player, int partition, int file) {
     }
     loader = player->loader;
     if (fn_8004F818(partition, file, mwsfsl_afs_fname, &offset, &length, &end_position) == 0) {
-        fn_80056E9C(loader, mwsfsl_afs_fname, offset, length, end_position);
+        LSC_EntryFileRange(loader, mwsfsl_afs_fname, offset, length, end_position);
     } else {
         MWSFSVM_Error("E008311 mwPlyEntryAfs: can't entry pid=%d fid=%d", partition, file);
     }
@@ -152,7 +152,7 @@ const char *fn_12_342E4(MwsPlayer *player, int index) {
         MWSFSVM_Error("E1122637: mwPlyGetSlFname: handle is invalid.");
         return 0;
     }
-    if (index >= fn_80056BE0(player->loader)) {
+    if (index >= LSC_GetNumStm(player->loader)) {
         return 0;
     }
     if (index < 0) {
@@ -164,13 +164,13 @@ const char *fn_12_342E4(MwsPlayer *player, int index) {
 
 /* MWSFLSC_IsFsStatErr */
 int fn_12_342B8(LSC *loader) {
-    return fn_80056C20(loader) == 3;
+    return LSC_GetStat(loader) == 3;
 }
 
 /* MWSFLSC_SetFlowLimit */
 void fn_12_3428C(MwsPlayer *player, int limit) {
     if (player->loader != 0) {
-        fn_800567EC(player->loader, limit);
+        LSC_SetFlowLimit(player->loader, limit);
     }
 }
 

@@ -15,13 +15,13 @@ extern void strncpy(void *, void *, int);
 extern u32 lbl_80190B74[];
 
 
-extern void fn_800576DC(void);
+extern void SJCRS_Unlock(void);
 
-void fn_8005A628(void);
+void GCRNA_UnlockCs(void);
 
-extern u32 fn_80057728(void);
+extern u32 SJCRS_Lock(void);
 
-void fn_8005A648(void);
+void GCRNA_LockCs(void);
 
 // Hardware or OS state can change asynchronously.
 const char *const volatile lbl_800927BC = "\nAXRNA Ver.1.02 Build:May  9 2003 17:10:58\n";
@@ -243,12 +243,12 @@ void AXRNA_SetOutPan(AXRNAHandle *handle, int channel, int pan) {
             pan = pan > -15 ? pan : -15;
             if (pan != handle->output_pan[channel]) {
                 handle->output_pan[channel] = pan;
-                fn_8005A648();
+                GCRNA_LockCs();
                 voice = handle->voices[channel];
                 if (voice != 0) {
                     fn_80026EE0(voice, axrna_pan_tbl[pan + 15]);
                 }
-                fn_8005A628();
+                GCRNA_UnlockCs();
             }
         }
     }
@@ -279,13 +279,13 @@ void AXRNA_SetOutVol(struct AXRNAHandle *handle, s32 value) {
             i = 0;
             slot = (u8 *)handle;
             while (i < (s8)*(u8 *)((u8 *)handle + 2)) {
-                fn_8005A648();
+                GCRNA_LockCs();
                 voice = *(struct fn_80026D90_Arg0 **)(slot + 8);
                 if (voice != 0) {
                     channel_volume = volume;
                     fn_80026D90(voice, channel_volume);
                 }
-                fn_8005A628();
+                GCRNA_UnlockCs();
                 slot += 4;
                 i++;
             }
@@ -317,7 +317,7 @@ void AXRNA_SetSfreq(AdxtSlot *p, s32 rate) {
         p->rate = rate;
         adj = (rate * 1124 + 1124) / 1125;
         for (i = 0; i < p->count; i++) {
-            fn_8005A648();
+            GCRNA_LockCs();
             if (p->voice[i] != 0) {
                 if (p->flagA0 == 1) {
                     u32 r = adj;
@@ -340,7 +340,7 @@ void AXRNA_SetSfreq(AdxtSlot *p, s32 rate) {
                 fn_800230A4(p->voice[i], p->flagA4);
                 fn_80023438(p->voice[i], sync);
             }
-            fn_8005A628();
+            GCRNA_UnlockCs();
         }
     }
 }
@@ -371,7 +371,7 @@ static inline int axrna_get_play_switch(const AXRNAHandle *handle) {
     return (handle->switches >> 1) & 1;
 }
 
-void fn_8005A5BC(const char *message);
+void RNAERR_CallErrFunc(const char *message);
 
 /* AXRNA_DbgDump, as in CRI's ax_rna.c (MK Deception decomp, CC0), where it follows AXRNA_SetAdjsfreqFlg. Nothing in
  * this build calls it, so the link strips it. It is the only reader of the "OFF"/"ON " table, and its loads are the
@@ -384,7 +384,7 @@ void AXRNA_DbgDump(void) {
     }
     lbl_80190D0C[0] = 0;
     for (i = 0; i < 16; i++) {
-        fn_8005A5BC(lbl_800927C8[axrna_get_play_switch(&axrna_obj[i])]);
+        RNAERR_CallErrFunc(lbl_800927C8[axrna_get_play_switch(&axrna_obj[i])]);
     }
 }
 
@@ -397,7 +397,7 @@ void AXRNA_ExecServer(void) {
     }
 }
 
-void fn_800589BC(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
+void SJ_SplitChunk(const SJCK *source, int nbyte, SJCK *first, SJCK *remainder);
 
 void ARQPostRequest(void *request, unsigned long owner, unsigned long type, unsigned long priority,
                     unsigned long source, unsigned long destination, unsigned long length,
@@ -437,10 +437,10 @@ static inline void axrna_transfer(AXRNAHandle *handle) {
                                                       buffer_chunk.len, &input_chunk);
         transfer_size = input_chunk.len < buffer_chunk.len ? input_chunk.len : buffer_chunk.len;
         transfer_size = (transfer_size / 32) * 32;
-        fn_800589BC(&buffer_chunk, transfer_size, &buffer_chunk, &buffer_remainder);
+        SJ_SplitChunk(&buffer_chunk, transfer_size, &buffer_chunk, &buffer_remainder);
         handle->buffers[channel]->interface->unget_chunk(handle->buffers[channel], 0,
                                                          &buffer_remainder);
-        fn_800589BC(&input_chunk, transfer_size, &input_chunk, &input_remainder);
+        SJ_SplitChunk(&input_chunk, transfer_size, &input_chunk, &input_remainder);
         handle->inputs[channel]->interface->unget_chunk(handle->inputs[channel], 1,
                                                         &input_remainder);
         if (transfer_size == 0) {
@@ -475,7 +475,7 @@ static inline void axrna_flash(AXRNAHandle *handle) {
         handle->buffers[channel]->interface->get_chunk(handle->buffers[channel], 0, 0x2000,
                                                        &flash_chunk);
         transfer_size = (flash_chunk.len / 32) * 32;
-        fn_800589BC(&flash_chunk, transfer_size, &flash_chunk, &flash_remainder);
+        SJ_SplitChunk(&flash_chunk, transfer_size, &flash_chunk, &flash_remainder);
         handle->buffers[channel]->interface->unget_chunk(handle->buffers[channel], 0,
                                                          &flash_remainder);
         if (transfer_size == 0) {
@@ -780,11 +780,11 @@ void fn_80023168(AXVPB *voice, unsigned short state);
 
 void fn_80023284(AXVPB *voice, AXPBADDR *address);
 
-void fn_8005A648(void);
+void GCRNA_LockCs(void);
 
-void fn_8005A628(void);
+void GCRNA_UnlockCs(void);
 
-void fn_8005A5BC(const char *message);
+void RNAERR_CallErrFunc(const char *message);
 
 static inline int axrna_get_play_switch_u2(const AXRNAHandle_u1 *handle) {
     if (handle == 0) {
@@ -805,7 +805,7 @@ void AXRNA_SetPlaySw(AXRNAHandle_u1 *handle, int enabled) {
     if (enabled == axrna_get_play_switch_u2(handle)) {
         return;
     }
-    fn_8005A648();
+    GCRNA_LockCs();
     if (enabled == 1) {
         handle->play_position = -1;
         for (channel = 0; channel < handle->num_channels; channel++) {
@@ -837,9 +837,9 @@ void AXRNA_SetPlaySw(AXRNAHandle_u1 *handle, int enabled) {
         }
         handle->switches &= 1;
     } else {
-        fn_8005A5BC("E1070309:Illigal parameter(sw).\n");
+        RNAERR_CallErrFunc("E1070309:Illigal parameter(sw).\n");
     }
-    fn_8005A628();
+    GCRNA_UnlockCs();
 }
 
 /* --- dol/AXRNA_SetTransSw.c --- */
@@ -946,7 +946,7 @@ void AXRNA_SetTransSw(AXRNAHandle_u2 *handle, int enabled) {
         return;
     }
     if (enabled == 1) {
-        fn_8005A648();
+        GCRNA_LockCs();
         for (channel = 0; channel < handle->num_channels; channel++) {
             handle->buffers[channel]->interface->reset(handle->buffers[channel]);
             memset(&handle->input_chunks[channel], 0, sizeof(SJCK_u2));
@@ -960,7 +960,7 @@ void AXRNA_SetTransSw(AXRNAHandle_u2 *handle, int enabled) {
         handle->flash_position = 0;
         handle->play_position = -1;
         handle->switches |= 1;
-        fn_8005A628();
+        GCRNA_UnlockCs();
     } else if (enabled == 0) {
         for (channel = 0; channel < handle->num_channels; channel++) {
             for (retry = 0; retry < 200; retry++) {
@@ -971,7 +971,7 @@ void AXRNA_SetTransSw(AXRNAHandle_u2 *handle, int enabled) {
                 }
             }
             if (retry == 200) {
-                fn_8005A5BC("E2071701:DMA transfer(data) to A-RAM did not finish.\n");
+                RNAERR_CallErrFunc("E2071701:DMA transfer(data) to A-RAM did not finish.\n");
                 return;
             }
             for (retry = 0; retry < 200; retry++) {
@@ -982,13 +982,13 @@ void AXRNA_SetTransSw(AXRNAHandle_u2 *handle, int enabled) {
                 }
             }
             if (retry == 200) {
-                fn_8005A5BC("E2071701:DMA transfer(flash) to A-RAM did not finish.\n");
+                RNAERR_CallErrFunc("E2071701:DMA transfer(flash) to A-RAM did not finish.\n");
                 return;
             }
         }
         handle->switches &= 2;
     } else {
-        fn_8005A5BC("E1070308:Illigal parameter(sw).\n");
+        RNAERR_CallErrFunc("E1070308:Illigal parameter(sw).\n");
     }
 }
 
@@ -1018,11 +1018,11 @@ typedef struct fn_8005B464_Obj {
     fn_8005B464_Node *field38;
 } fn_8005B464_Obj;
 
-void fn_8005BE98(void *);
+void RNARES_Destroy(void *);
 void fn_80020ABC(void *);
 extern void fn_80026D70(void *);
-extern void fn_8005A628(void);
-extern void fn_8005A648(void);
+extern void GCRNA_UnlockCs(void);
+extern void GCRNA_LockCs(void);
 
 void AXRNA_Destroy(u32 arg0) {
     fn_8005B464_Obj *p;
@@ -1038,14 +1038,14 @@ void AXRNA_Destroy(u32 arg0) {
                 p->field38->vtable->fn0(p->field38);
             }
             if (p->field10 != 0) {
-                fn_8005BE98((void *)(p->field10));
+                RNARES_Destroy((void *)(p->field10));
             }
-            fn_8005A648();
+            GCRNA_LockCs();
             if (p->field8 != 0) {
                 fn_80026D70((void *)p->field8);
                 fn_80020ABC((void *)(p->field8));
             }
-            fn_8005A628();
+            GCRNA_UnlockCs();
             p = (fn_8005B464_Obj *)((u8 *)p + 4);
             i++;
         }
@@ -1064,14 +1064,14 @@ int axrna_pan_tbl[31] = {
     68, 72, 76, 81, 85, 89, 93, 98, 102, 106, 110, 115, 119, 123, 127
 };
 
-void fn_8005A648(void);
-void fn_8005A628(void);
-void fn_8005A5BC(const char *message);
+void GCRNA_LockCs(void);
+void GCRNA_UnlockCs(void);
+void RNAERR_CallErrFunc(const char *message);
 RNAResource *RNARES_Create(void);
-void fn_8005BE98(void *);
-u32 fn_8005BE80(RNAResource *resource);
-u32 fn_8005BE68(RNAResource *resource);
-SJ *fn_80058498(void *buffer, long size, long extra);
+void RNARES_Destroy(void *);
+u32 RNARES_GetBuf(RNAResource *resource);
+u32 RNARES_GetBufSize(RNAResource *resource);
+SJ *SJRBF_Create(void *buffer, long size, long extra);
 AXVPB *fn_80020B3C(unsigned long priority, void (*callback)(void *), unsigned long user_context);
 void fn_80020ABC(void *);
 extern void fn_800230A4(void *, s32);
@@ -1112,12 +1112,12 @@ static inline void AXRNA_SetOutPan_inl(AXRNAHandle *handle, long channel, long p
             clamped_pan = clamped_pan > -15 ? clamped_pan : -15;
             if (clamped_pan != handle->output_pan[channel]) {
                 handle->output_pan[channel] = clamped_pan;
-                fn_8005A648();
+                GCRNA_LockCs();
                 voice = handle->voices[channel];
                 if (voice != 0) {
                     fn_80026EE0(voice, axrna_pan_tbl[clamped_pan + 15]);
                 }
-                fn_8005A628();
+                GCRNA_UnlockCs();
             }
         }
     }
@@ -1134,7 +1134,7 @@ static inline void AXRNA_SetSfreq_inl(AXRNAHandle *handle, int sample_rate) {
     handle->sample_rate = sample_rate;
     adjusted_rate = (sample_rate * 1124 + 1124) / 1125;
     for (channel = 0; channel < handle->allocated_channels; channel++) {
-        fn_8005A648();
+        GCRNA_LockCs();
         if (handle->voices[channel] != 0) {
             if (handle->adjust_sample_rate == 1) {
                 unsigned int rate = adjusted_rate;
@@ -1156,7 +1156,7 @@ static inline void AXRNA_SetSfreq_inl(AXRNAHandle *handle, int sample_rate) {
             fn_800230A4(handle->voices[channel], handle->source_type);
             fn_80023438(handle->voices[channel], &source);
         }
-        fn_8005A628();
+        GCRNA_UnlockCs();
     }
 }
 
@@ -1173,14 +1173,14 @@ static inline void AXRNA_Destroy_inl(AXRNAHandle *handle) {
             handle->buffers[channel]->interface->destroy(handle->buffers[channel]);
         }
         if (handle->resources[channel] != 0) {
-            fn_8005BE98((void *)(handle->resources[channel]));
+            RNARES_Destroy((void *)(handle->resources[channel]));
         }
-        fn_8005A648();
+        GCRNA_LockCs();
         if (handle->voices[channel] != 0) {
             fn_80026D70(handle->voices[channel]);
             fn_80020ABC((void *)(handle->voices[channel]));
         }
-        fn_8005A628();
+        GCRNA_UnlockCs();
     }
     memset(handle, 0, sizeof(AXRNAHandle));
 }
@@ -1191,16 +1191,16 @@ AXRNAHandle *AXRNA_Create(SJ **inputs, long max_channels) {
     unsigned int channel;
 
     if (max_channels <= 0) {
-        fn_8005A5BC("E1070301:Illigal parameter(maxnch<=0).\n");
+        RNAERR_CallErrFunc("E1070301:Illigal parameter(maxnch<=0).\n");
         return 0;
     }
     if (inputs == 0) {
-        fn_8005A5BC("E1070302:Illigal parameter(sj=null).\n");
+        RNAERR_CallErrFunc("E1070302:Illigal parameter(sj=null).\n");
         return 0;
     }
     for (channel = 0; channel < max_channels; channel++) {
         if (inputs[channel] == 0) {
-            fn_8005A5BC("E1070303:Illigal parameter(sj[]=null).\n");
+            RNAERR_CallErrFunc("E1070303:Illigal parameter(sj[]=null).\n");
             return 0;
         }
     }
@@ -1210,7 +1210,7 @@ AXRNAHandle *AXRNA_Create(SJ **inputs, long max_channels) {
         }
     }
     if (handle_index == 16) {
-        fn_8005A5BC("E1070304:Not enough RNA handle.\n");
+        RNAERR_CallErrFunc("E1070304:Not enough RNA handle.\n");
         return 0;
     }
 
@@ -1229,34 +1229,34 @@ AXRNAHandle *AXRNA_Create(SJ **inputs, long max_channels) {
         handle->request_owners[channel] =
             0x80000000 | (handle_index * 2 + channel);
         if ((handle->resources[channel] = RNARES_Create()) == 0) {
-            fn_8005A5BC("E1070305:Can\x27t create RNARES.\n");
+            RNAERR_CallErrFunc("E1070305:Can\x27t create RNARES.\n");
             AXRNA_Destroy_inl(handle);
             return 0;
         }
         handle->aram_addresses[channel] =
-            fn_8005BE80(handle->resources[channel]);
-        handle->buffer_size = fn_8005BE68(handle->resources[channel]);
-        handle->buffers[channel] = fn_80058498(
+            RNARES_GetBuf(handle->resources[channel]);
+        handle->buffer_size = RNARES_GetBufSize(handle->resources[channel]);
+        handle->buffers[channel] = SJRBF_Create(
             (void *)(handle->aram_addresses[channel] * 2),
             handle->buffer_size * 2, 0);
         if (handle->buffers[channel] == 0) {
-            fn_8005A5BC("E1070306:Can\x27t create SJ.\n");
+            RNAERR_CallErrFunc("E1070306:Can\x27t create SJ.\n");
             AXRNA_Destroy_inl(handle);
             return 0;
         }
         if ((handle->voices[channel] = fn_80020B3C(31, axrna_voice_drop, 0)) == 0) {
-            fn_8005A5BC("E1070307:Can\x27t acquire voice(AX).\n");
+            RNAERR_CallErrFunc("E1070307:Can\x27t acquire voice(AX).\n");
             AXRNA_Destroy_inl(handle);
             return 0;
         }
-        fn_8005A648();
+        GCRNA_LockCs();
         if (handle->voices[channel] != 0) {
             fn_80025EF4(
                 handle->voices[channel], 3, handle->output_volume,
                 handle->aux_a, handle->aux_b, 64, handle->surround_pan,
                 handle->fader);
         }
-        fn_8005A628();
+        GCRNA_UnlockCs();
     }
 
     AXRNA_SetAdjsfreqFlg_inl(handle, lbl_80190C80);
@@ -1304,13 +1304,13 @@ void fn_80026D70(void *);
 
 void *memset(void *destination, int value, unsigned long size);
 
-void fn_8005A648(void);
+void GCRNA_LockCs(void);
 
-void fn_8005A628(void);
+void GCRNA_UnlockCs(void);
 
-void fn_8005BE98(void *);
+void RNARES_Destroy(void *);
 
-void fn_8005BFB4(void);
+void RNARES_Finish(void);
 
 
 
@@ -1329,7 +1329,7 @@ void AXRNA_Finish(void) {
             }
         }
         memset(axrna_obj, 0, sizeof(axrna_obj));
-        fn_8005BFB4();
+        RNARES_Finish();
     }
 }
 
@@ -1338,13 +1338,13 @@ void AXRNA_Finish(void) {
 // Hardware or OS state can change asynchronously.
 
 
-void fn_8005C120(void);
+void RNARES_Init(void);
 
 
 void AXRNA_Init(void) {
     lbl_800927BC;
     if (axrna_init_cnt == 0) {
-        fn_8005C120();
+        RNARES_Init();
         memset(axrna_obj, 0, sizeof(axrna_obj));
         lbl_80190C7C = (u8 *)(((unsigned long)lbl_80190D0C + 31) & ~31UL);
     }
@@ -1354,8 +1354,8 @@ void AXRNA_Init(void) {
 /* --- dol/AXRNA_EntryErrFunc.c --- */
 /* --- dol/AXRNA_EntryErrFunc.c --- */
 /* --- dol/AXRNA_EntryErrFunc.c --- */
-extern u32 fn_8005A614(void);
+extern u32 RNAERR_EntryErrFunc(void);
 
 void AXRNA_EntryErrFunc(void) {
-    fn_8005A614();
+    RNAERR_EntryErrFunc();
 }

@@ -1,24 +1,24 @@
 #include "types.h"
 
 
-/* --- dol/fn_80046718.c --- */
-/* --- dol/fn_80046718.c --- */
-extern u32 fn_80059AB4(void);
+/* --- dol/ADXCRS_Unlock.c --- */
+/* --- dol/ADXCRS_Unlock.c --- */
+extern u32 SVM_Unlock(void);
 
-void fn_80046718(void) {
-    fn_80059AB4();
+void ADXCRS_Unlock(void) {
+    SVM_Unlock();
 }
 
-/* --- dol/fn_80046738.c --- */
-extern u32 fn_80059B44(void);
+/* --- dol/ADXCRS_Lock.c --- */
+extern u32 SVM_Lock(void);
 
-void fn_80046738(void) {
-    fn_80059B44();
+void ADXCRS_Lock(void) {
+    SVM_Lock();
 }
 
-/* --- dol/fn_80046758.c --- */
+/* --- dol/ADXCRS_Init.c --- */
 u32 lbl_8017B020[2];
 
-void fn_80046758(void) {
+void ADXCRS_Init(void) {
     lbl_8017B020[0] = 0;
 }

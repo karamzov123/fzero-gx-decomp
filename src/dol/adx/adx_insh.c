@@ -1,25 +1,25 @@
 #include "types.h"
 
 
-/* --- dol/fn_800475C0.c --- */
-/* --- dol/fn_800475C0.c --- */
+/* --- dol/ADXERR_Init.c --- */
+/* --- dol/ADXERR_Init.c --- */
 extern u32 memset(u32, u32, u32);
 
-void fn_800475C0(void);
+void ADXERR_Init(void);
 
-/* --- dol/fn_80047608.c --- */
+/* --- dol/ADXT_ExecFsSvr.c --- */
 struct fn_80047608_lbl_8017B158 {
     u32 unk_0;
 };
 extern struct fn_80047608_lbl_8017B158 lbl_8017B158[];
-extern u32 fn_80046738(void);
-extern void fn_80046718(void);
+extern u32 ADXCRS_Lock(void);
+extern void ADXCRS_Unlock(void);
 extern u32 ADXSTM_ExecServer(void);
 extern u32 cvFsExecServer(void);
 extern u32 ADXF_ExecServer(void);
 
 
-void fn_80047608(void);
+void ADXT_ExecFsSvr(void);
 
 /* --- dol/ADXT_InsertHdrSfa.c --- */
 typedef struct SJCK {
@@ -124,25 +124,25 @@ typedef struct ADXTHandle {
 
 typedef struct AdxSjeHandle AdxSjeHandle;
 
-SJ *fn_80058498(void *buffer, int buffer_size, int extra_size);
+SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size);
 
-SJ *fn_80057B9C(void *buffer, int buffer_size);
+SJ *SJMEM_Create(void *buffer, int buffer_size);
 
 void *memcpy(void *destination, const void *source, unsigned long size);
 
-extern void fn_800482FC(void);
+extern void ADXSJE_Init(void);
 
-extern void fn_800482B8(void);
+extern void ADXSJE_Finish(void);
 
-extern AdxSjeHandle *fn_80047C94(int count, SJ **inputs, SJ *output);
+extern AdxSjeHandle *ADXSJE_Create(int count, SJ **inputs, SJ *output);
 
-extern void fn_80047C08(AdxSjeHandle *encoder);
+extern void ADXSJE_Destroy(AdxSjeHandle *encoder);
 
-extern void fn_80047ADC(AdxSjeHandle *encoder, int channels, int sample_rate, int sample_count);
+extern void ADXSJE_SetConfigSfa(AdxSjeHandle *encoder, int channels, int sample_rate, int sample_count);
 
 extern void ADXSJE_Start(AdxSjeHandle *encoder);
 
-extern void fn_80047AF8(AdxSjeHandle *encoder);
+extern void ADXSJE_Stop(AdxSjeHandle *encoder);
 
 extern void ADXSJE_ExecServer(void);
 
@@ -157,13 +157,13 @@ void ADXT_InsertHdrSfa(ADXTHandle *decoder, int channels, int sample_rate, int s
     SJ *header_stream;
     SJ *destination_stream;
     AdxSjeHandle *encoder;
-    fn_800482FC();
-    header_stream = fn_80058498(lbl_8017B1A0, sizeof(lbl_8017B1A0), 0);
-    inputs[0] = fn_80057B9C(lbl_8017B160, 0x20);
-    inputs[1] = fn_80057B9C(lbl_8017B160 + 0x20, 0x20);
+    ADXSJE_Init();
+    header_stream = SJRBF_Create(lbl_8017B1A0, sizeof(lbl_8017B1A0), 0);
+    inputs[0] = SJMEM_Create(lbl_8017B160, 0x20);
+    inputs[1] = SJMEM_Create(lbl_8017B160 + 0x20, 0x20);
     destination_stream = decoder->input_sj;
-    encoder = fn_80047C94(2, inputs, header_stream);
-    fn_80047ADC(encoder, channels, sample_rate, sample_count);
+    encoder = ADXSJE_Create(2, inputs, header_stream);
+    ADXSJE_SetConfigSfa(encoder, channels, sample_rate, sample_count);
     ADXSJE_Start(encoder);
     ADXSJE_ExecServer();
     header_stream->interface->get_chunk(header_stream, 1, sizeof(lbl_8017B1A0), &header);
@@ -179,12 +179,12 @@ void ADXT_InsertHdrSfa(ADXTHandle *decoder, int channels, int sample_rate, int s
     memcpy(destination.data, header.data, header.len);
     header_stream->interface->put_chunk(header_stream, 0, &header);
     destination_stream->interface->put_chunk(destination_stream, 1, &destination);
-    fn_80047AF8(encoder);
-    fn_80047C08(encoder);
+    ADXSJE_Stop(encoder);
+    ADXSJE_Destroy(encoder);
     header_stream->interface->destroy(header_stream);
     inputs[1]->interface->destroy(inputs[1]);
     inputs[0]->interface->destroy(inputs[0]);
-    fn_800482B8();
+    ADXSJE_Finish();
 }
 
 unsigned char lbl_8017B1A0[0x400];

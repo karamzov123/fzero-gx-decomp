@@ -41,46 +41,46 @@ extern volatile u32 lbl_800922C0[];
 extern s32 lbl_8018AE10[];
 extern s32 lbl_8018AE14[];
 
-extern void fn_80056710(void *);
-extern void fn_80057114(void *);
+extern void LSC_LockCrs(void *);
+extern void LSC_Destroy(void *);
 extern void *memset(void *, int, u32);
-extern void fn_800566BC(int, int);
-extern void fn_800566F0();
-extern void fn_800565FC(const char *format, ...);
-extern void fn_8005676C(void);
-extern s32 fn_80056E9C(LSCObject *lsc, const char *filename, void *directory, s32 offset, s32 sector_count);
-extern s32 fn_8004AEE4(ADXStream *stream);
-extern s32 fn_8004AE78(ADXStream *stream);
-extern void fn_8004AD84(ADXStream *stream);
-extern void fn_8004B0EC(ADXStream *stream);
-extern void fn_8004B180(ADXStream *stream, const char *filename, void *directory, s32 offset, s32 sector_count);
-extern void fn_8004AC04(ADXStream *stream, s32 sector_count);
+extern void LSC_EntryErrFunc(int, int);
+extern void LSC_UnlockCrs();
+extern void LSC_CallErrFunc(const char *format, ...);
+extern void LSC_CallStatFunc(void);
+extern s32 LSC_EntryFileRange(LSCObject *lsc, const char *filename, void *directory, s32 offset, s32 sector_count);
+extern s32 ADXSTM_GetStat(ADXStream *stream);
+extern s32 ADXSTM_Tell(ADXStream *stream);
+extern void ADXSTM_StopNw(ADXStream *stream);
+extern void ADXSTM_ReleaseFileNw(ADXStream *stream);
+extern void ADXSTM_BindFileNw(ADXStream *stream, const char *filename, void *directory, s32 offset, s32 sector_count);
+extern void ADXSTM_SetEos(ADXStream *stream, s32 sector_count);
 extern s32 fn_8004A550(ADXStream *stream, s32 minimum_size, s32 buffer_size);
-extern void fn_8004AE94(ADXStream *stream, s32 position);
-extern void fn_8004ADF4(ADXStream *stream);
+extern void ADXSTM_Seek(ADXStream *stream, s32 position);
+extern void ADXSTM_Start(ADXStream *stream);
 extern u32 OSRestoreInterrupts(u32);
 extern u32 OSDisableInterrupts(void);
 
-void fn_80057378(void);
+void LSC_Finish(void);
 #pragma use_lmw_stmw on
 
-void fn_8005741C(void);
+void LSC_Init(void);
 
 static inline void lsc_StatRead(LSCObject *lsc) {
     LSCStreamInfo *info;
     s32 state;
 
     if (lsc->stream == 0) {
-        fn_800565FC("E0007: lsc->fp=NULL\n");
+        LSC_CallErrFunc("E0007: lsc->fp=NULL\n");
         return;
     }
 
     info = &lsc->stream_info[lsc->read_position];
-    state = fn_8004AEE4(lsc->stream);
+    state = ADXSTM_GetStat(lsc->stream);
     if (state == 4) {
         lsc->state = 3;
     } else if (state == 2) {
-        info->read_sectors = fn_8004AE78(lsc->stream);
+        info->read_sectors = ADXSTM_Tell(lsc->stream);
     } else if (state == 3) {
         info->read_sectors = lsc->file_sectors;
         info->state = 2;
@@ -107,12 +107,12 @@ static inline void lsc_StatEnd(LSCObject *lsc) {
         lsc->read_position = (lsc->read_position + 1) % 16;
 
         if (lsc->stream_count <= 0) {
-            fn_8005676C();
+            LSC_CallStatFunc();
             lsc->state = 1;
         }
 
         if (lsc->loop == 1) {
-            fn_80056E9C(lsc, filename, directory, offset, sector_count);
+            LSC_EntryFileRange(lsc, filename, directory, offset, sector_count);
         }
     }
 }
@@ -125,25 +125,25 @@ static inline void lsc_StatWait(LSCObject *lsc) {
         return;
     }
 
-    fn_8004AD84(lsc->stream);
-    fn_8004B0EC(lsc->stream);
-    fn_8004B180(lsc->stream, info->filename, info->directory, info->offset, info->sector_count);
-    fn_8004AC04(lsc->stream, info->sector_count);
+    ADXSTM_StopNw(lsc->stream);
+    ADXSTM_ReleaseFileNw(lsc->stream);
+    ADXSTM_BindFileNw(lsc->stream, info->filename, info->directory, info->offset, info->sector_count);
+    ADXSTM_SetEos(lsc->stream, info->sector_count);
     lsc->file_sectors = info->sector_count;
     info->read_sectors = 0;
     lsc->reading = 0;
 
     if (lsc->reading == 0) {
         fn_8004A550(lsc->stream, lsc->minimum_buffer_size, lsc->buffer_size);
-        fn_8004AE94(lsc->stream, 0);
-        fn_8004ADF4(lsc->stream);
+        ADXSTM_Seek(lsc->stream, 0);
+        ADXSTM_Start(lsc->stream);
         lsc->reading = 1;
     }
 
     info->state = 1;
 }
 
-void fn_80057494(LSCObject *lsc) {
+void lsc_ExecHndl(LSCObject *lsc) {
     if (lsc->paused == 1) {
         return;
     }

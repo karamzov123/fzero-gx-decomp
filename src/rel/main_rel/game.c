@@ -11,7 +11,7 @@
  * s32 result where the other file returns u32 (fn_1_467F4, fn_1_13018, ghost_test_record_flag0, fn_1_F9D44,
  * fn_1_F22D4), u8 fn_1_F45B4, s8 parameter of fn_1_86900 (each call sign-extends the argument), int parameter of
  * fn_1_8627C, GXColor * parameter of fn_1_49F0 and fn_1_49514, char * result of fn_1_7F58C, typed parameters of
- * fn_1_3F8C, fn_1_45D0, fn_1_12F28C, fn_1_12F30C, fn_800713E0 and fn_8004CD70. */
+ * fn_1_3F8C, fn_1_45D0, fn_1_12F28C, fn_1_12F30C, fn_800713E0 and ADXT_Create. */
 typedef struct GameCar GameCar;
 typedef struct RaceBuf RaceBuf;
 typedef struct BurnerSlot BurnerSlot;
@@ -5194,8 +5194,8 @@ extern u32 fn_80008F88(u32 start, u32 end);
 extern void fn_80009064(u32);
 extern u32 fn_800090A4(u32 heap);
 extern void fn_8003462C(u32 arg0, u32 arg1, u32 arg2);
-extern s32 fn_8004BD5C(struct Sig_fn_8004BD5C_fn_8004BD5C_Arg0 *);
-extern u32 fn_8004CD70(int arg0, void* arg1, u32 size);
+extern s32 ADXT_IsReadyPlayStart(struct Sig_fn_8004BD5C_fn_8004BD5C_Arg0 *);
+extern u32 ADXT_Create(int arg0, void* arg1, u32 size);
 extern void fn_80067344(int arg0, int arg1, u32 arg2, int arg3);
 extern void fn_8006CE1C(f32);
 extern void fn_8006E250(void *arg0, void *arg1);
@@ -9519,10 +9519,10 @@ void fn_1_34F38(InitObj *obj)
 
     if (obj != NULL) {
         if (obj->unk_0 == 0) {
-            obj->unk_0 = fn_8004CD70(2, obj->unk_10, sizeof(obj->unk_10));
+            obj->unk_0 = ADXT_Create(2, obj->unk_10, sizeof(obj->unk_10));
         }
         if (obj->unk_4 == 0) {
-            obj->unk_4 = fn_8004CD70(2, obj->unk_4A258, sizeof(obj->unk_4A258));
+            obj->unk_4 = ADXT_Create(2, obj->unk_4A258, sizeof(obj->unk_4A258));
         }
     }
     fn_1_A2E24(0x10, 0xA0100000, 0x7F);
@@ -11081,7 +11081,7 @@ void fn_1_391F0(void)
     if (lbl_1_bss_6F31A != 0) {
         done = 1;
     } else {
-        done = fn_8004BD5C(lbl_1_bss_6EAD0.unk_0->unk_0);
+        done = ADXT_IsReadyPlayStart(lbl_1_bss_6EAD0.unk_0->unk_0);
     }
     if (done == 0 && (s8)lbl_1_bss_381F5 != 0) {
         return;

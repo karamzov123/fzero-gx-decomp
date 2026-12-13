@@ -14,7 +14,7 @@ u32 lbl_80188974 = 0;
 char lbl_80188978[256];
 extern void fn_8008077C(char *, const char *, void *);
 
-void fn_800565FC(const char *fmt, ...) {
+void LSC_CallErrFunc(const char *fmt, ...) {
     va_list_t ap;
 
     __builtin_va_info(&ap);
@@ -24,7 +24,7 @@ void fn_800565FC(const char *fmt, ...) {
     }
 }
 
-void fn_800566BC(u32 arg0, u32 arg1) {
+void LSC_EntryErrFunc(u32 arg0, u32 arg1) {
     if (arg0 == 0) {
         lbl_80188970 = 0;
         lbl_80188974 = 0;
