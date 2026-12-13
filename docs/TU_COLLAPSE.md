@@ -1747,13 +1747,10 @@ Literal-order laws measured with GC/1.3.2 probes:
 
 Added 10 marked devices, all listed in `strip_allow.txt`:
 - `effect_car_stripped_0` to `effect_car_stripped_7` hold the unread literals of eight `.rodata` runs in retail order. Each sits at the source position that the retail pool order implies.
-- `effect_car_order_6AF70` and `effect_car_order_6B8A4` create the first new literals of those two functions in retail order. In both functions retail creates the add constant first but numbers or homes the multiply constant first, without fusion. No spelling reproduced both:
-  - single expressions;
-  - split statements;
-  - all operand orders and cast barriers (96 variants of the `fn_1_6AF70` timer expression);
-  - inline helpers;
-  - constant-holding locals;
-  - per-function or TU-wide `fp_contract off`.
+- `effect_car_order_6AF70` and `effect_car_order_6B8A4` created the first new literals of those two functions in retail order.
+  **Removed 2026-12-12:** these literals come from the out-of-line copies of small `static` helpers that `-inline auto` inlines
+  (slide, trail length, trail count and life time for `fn_1_6AF70`; limit and size for `fn_1_6B8A4`). Within one function the
+  pool order and the register order are always the same, so a difference between them means such a helper.
 - The file's device count goes from 19 to 29.
 
 Regions: the unit stays USA-only, as its 18 predecessors were. `region_config.py --units rel/main_rel/effect_car.c` refuses it for Japan (`.text: symbols move apart`), so Japan and PAL keep their retail objects.

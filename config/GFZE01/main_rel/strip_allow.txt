@@ -37,10 +37,10 @@ font_test  # font.c, placeholder for a stripped retail function (its traces: .ro
 SprBufChg  # sprite.c, placeholder for a stripped retail function (its traces: .data "sprite.c" and the SprBufUnChg/SprBufChg assert string, .bss 4E6D0/646D0 order)
 sprite_scale_80_60  # sprite.c, placeholder for a stripped retail function (its trace: .rodata 283C/2840 80.0f 60.0f)
 depth_fade_far  # car.c, removed helper inferred from the unread .rodata 3528 f64 0.1 (body inferred), before fn_1_7EB8C
-car_literal_order_3A50  # car.c, owner-accepted literal-order placeholder (retail body unknown), before fn_1_80294
-car_literal_order_3B70  # car.c, owner-accepted literal-order placeholder (retail body unknown), before fn_1_84860
-car_literal_order_3C34  # car.c, owner-accepted literal-order placeholder (retail body unknown), before fn_1_892FC
-car_literal_order_3CF0  # car.c, owner-accepted literal-order placeholder (retail body unknown), before fn_1_8B9B8
+fn_1_80294_share  # car.c, auto-inlined in fn_1_80294 (out-of-line copy stripped)
+clamp_01  # car.c, auto-inlined two times in fn_1_84860 (out-of-line copy stripped)
+fn_1_8A1B4_clear  # car.c, auto-inlined two times in fn_1_8A1B4 (out-of-line copy stripped)
+sign_of  # car.c, auto-inlined in fn_1_8B9B8 (out-of-line copy stripped)
 rob_open_lip  # rob.c, inlined in fn_1_8F62C
 rob_set_blink_wait  # rob.c, inlined in fn_1_8F62C
 rob_load_coin_models  # rob.c, no retail caller: reconstruction from the unread .gma strings at .data 27C50 only
@@ -77,8 +77,12 @@ effect_car_stripped_4  # effect_car.c, WARNING: compiler-diff device. Stub for c
 effect_car_stripped_5  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 effect_car_stripped_6  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 effect_car_stripped_7  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
-effect_car_order_6AF70  # effect_car.c, WARNING: compiler-diff device. Creates fn_1_6AF70's first literals in retail pool order. Retail has no copy
-effect_car_order_6B8A4  # effect_car.c, WARNING: compiler-diff device. Creates fn_1_6B8A4's first literals in retail pool order. Retail has no copy
+fn_1_6AF70_slide  # effect_car.c, auto-inlined in fn_1_6AF70 (out-of-line copy stripped)
+fn_1_6AF70_trail_length  # effect_car.c, auto-inlined in fn_1_6AF70 (out-of-line copy stripped)
+fn_1_6AF70_trail_count  # effect_car.c, auto-inlined in fn_1_6AF70 (out-of-line copy stripped)
+fn_1_6AF70_life  # effect_car.c, auto-inlined in fn_1_6AF70 (out-of-line copy stripped)
+fn_1_6B8A4_limit  # effect_car.c, auto-inlined in fn_1_6B8A4 (out-of-line copy stripped)
+fn_1_6B8A4_size  # effect_car.c, auto-inlined in fn_1_6B8A4 (out-of-line copy stripped)
 spline_b_order_F5D94  # spline_b.c, WARNING: compiler-diff device. Orders 1.5f before 2.0f in fn_1_F5D94 clamp without changing branch/register layout. Retail has no copy
 custom_memcard_bss_order  # custom_memcard.c, WARNING: compiler-diff device. Places lbl_1_bss_8E380 at .bss 0x8E380 before lbl_1_bss_8E384 (0x8E384). Retail has no copy
 bg_cas_c_stripped_0  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy

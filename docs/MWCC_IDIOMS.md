@@ -123,6 +123,28 @@ file from what actually unblocked functions; keep each item one or two lines.
   or a different register.
 - `int` vs `u8/s16` locals change sign/zero extension (`extsb`, `extsh`,
   `rlwinm ... 0xff`). Match the extension you see.
+- A clamp that only matched under `opt_propagation off` was a `CLAMP(expression, lo, hi)` macro (effect_car.c `fn_1_6ED40`,
+  2026-12-12). The macro repeats its expression, common-subexpression elimination holds it in a temporary assigned inside the
+  condition (`(t = speed / 1250.0f) < lo ? ...`), and an expression that contains an assignment is never propagated into the
+  next one. The result then gets its own register (`lfd f0 / fmr f0 / frsp f14, f0`). With the quotient in a named local the
+  clamp is propagated and its arms are written straight into the destination (`lfd f14 / frsp f14, f14`).
+  - Sign: a single-use value that retail keeps apart from its destination, next to a repeated quotient or product.
+  - Stack slots: a conditional expression allocates its conversion slots without freeing earlier ones. An `if`/`goto` or an
+    early return of an inlined helper frees them, so a frame 16 bytes short means `?:` in the original, not `if`.
+- `opt_lifetimes off` around a loop whose constants were held in locals (effect_car.c `fn_1_68B6C`, removed 2026-12-12):
+  write the literals inside the loop and let the compiler hoist them, use the mathutil kernels for the dot products, and keep
+  `id` a local used at both call sites. The hand-hoisted constants were numbered as locals, which no pragma-free order fixed.
+- **Auto-inline limit (measured on GC/1.3.2 -inline auto, 2026-12-12, car.c):** a function without `inline` is
+  auto-inlined into later callers only if it has at most 30 lowered statements, the closing return included (each
+  `goto`, `if` test and `return` counts; labels do not). It also keeps its out-of-line copy, which the retail link
+  strips, and that copy creates its literals at the definition. `static inline` creates no copy. So:
+  - unread literals just before a function can be the out-of-line copy of a plain `static` helper that the next
+    functions inline. Compare the literals, in order, with the inlined code before writing a placeholder (car.c's
+    four literal-order placeholders were a percentage, a clamp, a sign and a course-clearance helper).
+  - if retail's pool has two constants in one order but loads or hoists them in the other, an out-of-line helper copy
+    created them (effect_car.c `60 * (0.05 + 0.08 * k)`): within one function both orders are the same.
+  - if `-inline auto` inlines a function that retail calls, the source had more statements: look for a loop, a
+    local or an assignment that the current body folds away, not for `-inline on,noauto`.
 - `-inline auto`: small `static` functions in the same file are inlined into
   callers. If retail has the body inline, define the helper `static inline` in
   the same unit.
