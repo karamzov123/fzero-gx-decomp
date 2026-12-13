@@ -94239,16 +94239,13 @@ typedef struct {
     s16 unk_26;
 } Obj_17_bss_170;
 
-u8 lbl_17_bss_0;
-u8 lbl_17_bss_1;
-u8 lbl_17_bss_2;
-u8 lbl_17_bss_3;
-u8 lbl_17_bss_4;
-u8 lbl_17_bss_5;
-u8 lbl_17_bss_6;
-u8 lbl_17_bss_7;
-struct fn_17_49DC_Projector *lbl_17_bss_8;
-u32 lbl_17_bss_C;
+u8 lbl_17_bss_0 = 0;
+u8 lbl_17_bss_1 = 0;
+u8 lbl_17_bss_2 = 0;
+u8 lbl_17_bss_3 = 0;
+u8 lbl_17_bss_4 = 0;
+struct fn_17_49DC_Projector *lbl_17_bss_8 = 0;
+u32 lbl_17_bss_C = 0;
 /* one 8-byte entry of the 0x198-byte record lbl_17_bss_10 points to (main_rel's lbl_1_bss_525C) */
 typedef struct InterviewEntry {
     u8 pad_0[6];
@@ -94262,9 +94259,6 @@ s32 lbl_17_bss_1C;
 s32 lbl_17_bss_20;
 s32 lbl_17_bss_24;
 u8 lbl_17_bss_28;
-u8 lbl_17_bss_29;
-u8 lbl_17_bss_2A;
-u8 lbl_17_bss_2B;
 f32 lbl_17_bss_2C;
 u8 lbl_17_bss_30;
 u32 lbl_17_bss_34[8];
@@ -94273,7 +94267,6 @@ s32 lbl_17_bss_54; /* the language */
 #endif
 u32 lbl_17_bss_58;
 u16 lbl_17_bss_5C;
-u16 lbl_17_bss_5E;
 Obj_17_bss_60 lbl_17_bss_60;
 s16 lbl_17_bss_D4;
 s16 lbl_17_bss_D6;
@@ -94285,20 +94278,13 @@ u8 lbl_17_bss_FB;
 s16 lbl_17_bss_FC;
 s16 lbl_17_bss_FE;
 u8 lbl_17_bss_100;
-u8 lbl_17_bss_101;
-u8 lbl_17_bss_102;
-u8 lbl_17_bss_103;
 s32 lbl_17_bss_104;
 s16 lbl_17_bss_108;
-u16 lbl_17_bss_10A;
 f32 lbl_17_bss_10C;
 f32 lbl_17_bss_110;
 f32 lbl_17_bss_114;
 GXColor lbl_17_bss_118[4];
 u8 lbl_17_bss_128;
-u8 lbl_17_bss_129;
-u8 lbl_17_bss_12A;
-u8 lbl_17_bss_12B;
 s32 lbl_17_bss_12C;
 s32 lbl_17_bss_130;
 s32 lbl_17_bss_134;
@@ -94322,41 +94308,28 @@ void *lbl_17_bss_30C;
 u8 lbl_17_bss_310;
 u8 lbl_17_bss_311;
 u8 lbl_17_bss_312;
-u8 lbl_17_bss_313;
 u8 lbl_17_bss_314[64];
 f32 lbl_17_bss_354[7];
 
-/* WARNING: compiler-diff device, not original code: layout stub (stripped by the link, strip_allow.txt): its reads put .data first and the .bss objects in retail order (first-access order) */
-static void interview_layout_bss_order(void) {
-    volatile u32 s; /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
-#if VERSION != VERSION_JPN
-    s = *(u32 *)&lbl_17_data_0; s = *(u32 *)&lbl_17_data_1A4; s = *(u32 *)&lbl_17_data_2F4;
-#endif
-    s = lbl_17_bss_0; s = lbl_17_bss_1; s = lbl_17_bss_2; s = lbl_17_bss_3;
-    s = lbl_17_bss_4; s = lbl_17_bss_5; s = lbl_17_bss_6; s = lbl_17_bss_7;
-    s = (u32)lbl_17_bss_8; s = lbl_17_bss_C; s = (u32)lbl_17_bss_10; s = lbl_17_bss_14;
-    s = lbl_17_bss_18; s = (u32)lbl_17_bss_1C; s = (u32)lbl_17_bss_20;
-    s = (u32)lbl_17_bss_24; s = lbl_17_bss_28; s = lbl_17_bss_29; s = lbl_17_bss_2A;
-    s = lbl_17_bss_2B; s = *(u32 *)&lbl_17_bss_2C; s = lbl_17_bss_30; s = lbl_17_bss_34[0];
-#if VERSION != VERSION_JPN
-    s = (u32)lbl_17_bss_54;
-#endif
-    s = lbl_17_bss_58; s = lbl_17_bss_5C; s = lbl_17_bss_5E;
-    s = (u32)lbl_17_bss_60.unk_0; s = (u32)lbl_17_bss_D4; s = (u32)lbl_17_bss_D6; s = (u32)lbl_17_bss_D8[0];
-    s = lbl_17_bss_F8; s = lbl_17_bss_F9; s = lbl_17_bss_FA; s = lbl_17_bss_FB;
-    s = (u32)lbl_17_bss_FC; s = (u32)lbl_17_bss_FE; s = lbl_17_bss_100; s = lbl_17_bss_101;
-    s = lbl_17_bss_102; s = lbl_17_bss_103; s = (u32)lbl_17_bss_104; s = (u32)lbl_17_bss_108;
-    s = lbl_17_bss_10A; s = *(u32 *)&lbl_17_bss_10C; s = *(u32 *)&lbl_17_bss_110; s = *(u32 *)&lbl_17_bss_114;
-    s = lbl_17_bss_118[0].r; s = lbl_17_bss_128; s = lbl_17_bss_129; s = lbl_17_bss_12A;
-    s = lbl_17_bss_12B; s = (u32)lbl_17_bss_12C; s = (u32)lbl_17_bss_130; s = (u32)lbl_17_bss_134;
-    s = (u32)lbl_17_bss_138; s = (u32)lbl_17_bss_13C; s = (u32)lbl_17_bss_140; s = (u32)lbl_17_bss_144;
-    s = (u32)lbl_17_bss_148; s = (u32)lbl_17_bss_14C; s = lbl_17_bss_150; s = *(u32 *)&lbl_17_bss_154.x;
-    s = *(u32 *)&lbl_17_bss_160.x; s = (u32)lbl_17_bss_16C; s = (u32)lbl_17_bss_16E; s = lbl_17_bss_170.active;
-    s = (u32)lbl_17_bss_198; s = lbl_17_bss_19C[0]; s = (u32)lbl_17_bss_304; s = (u32)lbl_17_bss_308;
-    s = (u32)lbl_17_bss_30C; s = lbl_17_bss_310; s = lbl_17_bss_311; s = lbl_17_bss_312;
-    s = lbl_17_bss_313; s = lbl_17_bss_314[0]; s = *(u32 *)&lbl_17_bss_354[0];
+/* the question offered at place i for a cup, class and pilot; GFZJ01 offers every pilot the same questions */
+#if VERSION == VERSION_JPN
+#define iv_question(kind, row, col, i) lbl_17_data_62D38[row][col][i]
+#else
+static s16 iv_question(u8 kind, s16 row, s16 col, s16 i) {
+    switch (kind) {
+    case 5:
+        return lbl_17_data_62DD8[row][col][i];
+    case 3:
+        return lbl_17_data_62E78[row][col][i];
+    case 29:
+        return lbl_17_data_62F18[row][col][i];
+    case 32:
+        return lbl_17_data_62FB8[row][col][i];
+    default:
+        return lbl_17_data_62D38[row][col][i];
+    }
 }
-
+#endif
 
 typedef struct {
     u8 pad_0[0x4];
@@ -94960,26 +94933,6 @@ extern s16 fn_1_12C930(s16);
 extern s16 fn_1_12C710(s32);
 extern u8 fn_1_B7C00(void);
 
-/* the question offered at place i for a cup, class and pilot; GFZJ01 offers every pilot the same questions */
-#if VERSION == VERSION_JPN
-#define iv_question(kind, row, col, i) lbl_17_data_62D38[row][col][i]
-#else
-static inline s16 iv_question(s32 kind, s16 row, s16 col, s16 i) {
-    switch (kind) {
-    case 5:
-        return lbl_17_data_62DD8[row][col][i];
-    case 3:
-        return lbl_17_data_62E78[row][col][i];
-    case 29:
-        return lbl_17_data_62F18[row][col][i];
-    case 32:
-        return lbl_17_data_62FB8[row][col][i];
-    default:
-        return lbl_17_data_62D38[row][col][i];
-    }
-}
-#endif
-
 /* rows of the debug menu; the last one, the language, is not in GFZJ01 */
 #define IV_ROWS VERSION_SELECT(5, 5, 4)
 
@@ -95157,6 +95110,37 @@ void fn_17_DB4(void) {
                 break;
             }
             lbl_1_bss_96A = IV_SLOT(0xC6);
+        }
+    }
+}
+
+typedef struct {
+    u8 pad_0[0x4];
+    u8 unk_4;
+} fn_17_2938_Mode;
+
+/* clears the question list and colours it; the cup, class and (outside Japan) the pilot pick the questions */
+static void fn_17_2938_reset(void) {
+    s16 i;
+#if VERSION != VERSION_JPN
+    s32 kind;
+#endif
+
+    lbl_17_bss_5C = 0;
+    lbl_17_bss_1C = 0;
+    lbl_17_bss_20 = -1;
+    lbl_17_bss_104 = 0;
+    lbl_17_bss_108 = 0;
+    lbl_17_bss_10C = 0.0f;
+    lbl_17_bss_110 = 0.0f;
+    lbl_17_bss_114 = 0.0f;
+#if VERSION != VERSION_JPN
+    kind = ((fn_17_2938_Mode *)lbl_17_bss_10)->unk_4;
+#endif
+    for (i = 0; i < 4; i++) {
+        lbl_17_bss_118[i] = lbl_17_rodata_38;
+        if (iv_question(kind, lbl_17_bss_100, lbl_17_bss_F8, i) > 0) {
+            lbl_17_bss_104++;
         }
     }
 }
@@ -95670,11 +95654,6 @@ void fn_17_2414(void) {
 
 
 /* local view of the record lbl_17_bss_10 points to */
-typedef struct {
-    u8 pad_0[0x4];
-    u8 unk_4;
-} fn_17_2938_Mode;
-
 /* local view of lbl_17_bss_60 */
 typedef struct {
     u8 pad_0[0x8];
@@ -95692,33 +95671,30 @@ extern void fn_1_154FA8(void);
 extern void camera_disable_flags(void);
 
 
-#if VERSION == VERSION_JPN
-/* starts the question screen; only the cup and class pick the questions here */
-static inline void fn_17_2938_start(void) {
+/* shows the question screen */
+static void fn_17_2938_start(void) {
     fn_17_2938_Mode *mode;
-    s16 i;
 
-    lbl_17_bss_5C = 0;
-    lbl_17_bss_1C = 0;
-    lbl_17_bss_20 = -1;
-    lbl_17_bss_104 = 0;
-    lbl_17_bss_108 = 0;
-    lbl_17_bss_10C = 0.0f;
-    lbl_17_bss_110 = 0.0f;
-    lbl_17_bss_114 = 0.0f;
-    for (i = 0; i < 4; i++) {
-        lbl_17_bss_118[i] = lbl_17_rodata_38;
-        if (lbl_17_data_62D38[lbl_17_bss_100][lbl_17_bss_F8][i] > 0) {
-            lbl_17_bss_104++;
-        }
-    }
+#if VERSION == VERSION_JPN
+    fn_17_2938_reset();
     mode = (fn_17_2938_Mode *)lbl_17_bss_10;
+#else
+    mode = (fn_17_2938_Mode *)lbl_17_bss_10;
+    fn_17_2938_reset();
+#endif
     fn_1_154F1C();
     if (lbl_17_bss_60.unk_10 != 0) {
-        fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_60.unk_10, "interview.c", 1314);
+        fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_60.unk_10, "interview.c", IV_LINE(1337, 1314));
     }
     lbl_17_bss_60.unk_8 = mode->unk_4;
     lbl_17_bss_60.unk_14 = (Obj_17_bss_60_At14 *)(lbl_17_bss_60.unk_10 = fn_17_72C0(lbl_17_bss_60.unk_8));
+#if VERSION != VERSION_JPN
+    if (lbl_17_bss_54 == 0) {
+        fn_1_154FC0();
+    } else {
+        fn_1_154FA8();
+    }
+#endif
     fn_17_74C0(&lbl_17_bss_60);
     camera_disable_flags();
 }
@@ -95730,59 +95706,6 @@ void fn_17_2938(void) {
         fn_17_2938_start();
     }
 }
-#else
-static inline void fn_17_2938_reset_colors(s32 kind, GXColor color) {
-    s16 i;
-
-    for (i = 0; i < 4; i++) {
-        lbl_17_bss_118[i] = color;
-        if (iv_question(kind, lbl_17_bss_100, lbl_17_bss_F8, i) > 0) {
-            lbl_17_bss_104++;
-        }
-    }
-}
-
-void fn_17_2938(void) {
-    fn_17_2938_Mode *mode;
-    s32 kind;
-    void *p;
-
-    fn_17_2D5C(lbl_17_bss_14, lbl_17_bss_18);
-    fn_1_4A00(1, 30, (void *)lbl_17_bss_18);
-    if (lbl_17_bss_58 & 1) {
-        lbl_17_bss_5C = 0;
-        mode = (fn_17_2938_Mode *)lbl_17_bss_10;
-        lbl_17_bss_1C = 0;
-        lbl_17_bss_20 = -1;
-        lbl_17_bss_104 = 0;
-        lbl_17_bss_108 = 0;
-        lbl_17_bss_10C = 0.0f;
-        lbl_17_bss_110 = 0.0f;
-        lbl_17_bss_114 = 0.0f;
-        {
-            GXColor color = lbl_17_rodata_38;
-
-            kind = (u8)(mode->unk_4);  /* the cast on the u8 field changes register allocation; it is needed */
-            fn_17_2938_reset_colors(kind, color);
-        }
-        fn_1_154F1C();
-        if (lbl_17_bss_60.unk_10 != 0) {
-            fn_1_46B4(lbl_801A6410, (void *)lbl_17_bss_60.unk_10, "interview.c", IV_LINE(1337, 1314));
-        }
-        lbl_17_bss_60.unk_8 = mode->unk_4;
-        p = (void *)fn_17_72C0(lbl_17_bss_60.unk_8);
-        lbl_17_bss_60.unk_10 = (u32)p;
-        lbl_17_bss_60.unk_14 = (Obj_17_bss_60_At14 *)p;
-        if (lbl_17_bss_54 == 0) {
-            fn_1_154FC0();
-        } else {
-            fn_1_154FA8();
-        }
-        fn_17_74C0((Obj_17_bss_60 *)&lbl_17_bss_60);
-        camera_disable_flags();
-    }
-}
-#endif
 
 
 extern u8 lbl_1_bss_25E98;
@@ -95878,8 +95801,7 @@ void fn_17_2D5C(u32 arg0, u32 arg1) {
     lbl_17_bss_138 = 0;
     lbl_17_bss_13C = 0;
     lbl_17_bss_140 = 0;
-    lbl_17_bss_148 = 0;
-    lbl_17_bss_144 = 0;
+    lbl_17_bss_144 = lbl_17_bss_148 = 0;
     owner = (u8 *)lbl_17_bss_10;
     fn_1_A0680();
     fn_1_41048();
