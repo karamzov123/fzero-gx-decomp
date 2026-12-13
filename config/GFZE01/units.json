@@ -4089,7 +4089,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80058A20.c",
+    "source": "dol/adx/sj_err.c",
     "symbols": [
       "fn_80058A20"
     ],

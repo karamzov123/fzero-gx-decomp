@@ -286,7 +286,7 @@ dol/SJ_SearchTag.c:
 	.text       start:0x800587A8 end:0x80058A20 align:4
 	.data       start:0x80132330 end:0x801324F0 align:8
 
-dol/fn_80058A20.c:
+dol/adx/sj_err.c:
 	.text       start:0x80058A20 end:0x80058A40 align:4
 
 dol/ahx/ahx_adxt.c:
