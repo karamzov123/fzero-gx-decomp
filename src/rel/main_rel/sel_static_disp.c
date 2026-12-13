@@ -1664,6 +1664,7 @@ void fn_1_135D7C(s16 x, s16 y, u32 format, s16 index, f32 scale_x, f32 scale_y,
 /* fzgx:begin fn_1_136174 noprologue */
 #include "rel/main_rel/car_name.h"
 #include "types.h"
+#include "version.h"
 
 typedef struct Fn1_136174_Color {
     u8 r;
@@ -1708,9 +1709,16 @@ void fn_1_136174(s16 x, s16 y, s32 type, s16 glyph, s16 id, s16 slot, s32 unknow
     Fn1_136174_Entry *base;
     Fn1_136174_Entry *entry;
 
+#if VERSION == VERSION_PAL
+    /* PAL shows the name in Japanese alone */
+    if (id != 5) {
+        return;
+    }
+#else
     if (id == 0) {
         return;
     }
+#endif
     if (glyph < 0) {
         return;
     }
@@ -1846,6 +1854,7 @@ void fn_1_1363F0(s16 arg0, s32 arg1, s32 arg2) {
 
 /* fzgx:begin fn_1_136714 noprologue */
 #include "types.h"
+#include "version.h"
 #include "rel/main_rel/globals.h"
 
 extern void fn_1_49410(void);
@@ -1896,6 +1905,41 @@ void fn_1_136714(f32 arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5,
     }
     fn_1_4AE0C(fn_1_13F72C(arg3, lbl_801A66B4, buffer));
 }
+
+#if VERSION == VERSION_PAL
+extern void fn_1_4CF3C(f32 width, const char *format, ...);
+
+/* fn_1_136714 with the text kept to a width (PAL only) */
+void fn_1_136E04(f32 arg0, f32 arg1, f32 width, f32 arg2, s32 arg3, s32 arg4, s32 arg5,
+                 s32 arg6, FontVertexCallback arg7) {
+    f32 value;
+    char buffer[64];
+
+    fn_1_49410();
+    fn_1_495FC();
+    fn_1_495B0(-2147483647 - 1);
+    fn_1_4965C(2);
+    fn_1_495C8(arg6);
+    fn_1_496FC(arg4, arg5);
+    fn_1_4954C(arg0);
+    value = arg1 / lbl_1_rodata_85FC;
+    fn_1_4955C(value, value);
+    if (arg7 != 0) {
+        fn_1_49738(arg7);
+    }
+    fn_1_495A0(arg2);
+    switch (lbl_801A66B4) {
+    case 5:
+        break;
+    case 0:
+    default:
+        fn_1_49590(lbl_1_rodata_85F0);
+        fn_1_4955C(lbl_1_rodata_8A30 * arg1 / lbl_1_rodata_85FC, value);
+        break;
+    }
+    fn_1_4CF3C(width, fn_1_13F72C(arg3, lbl_801A66B4, buffer));
+}
+#endif
 /* fzgx:end fn_1_136714 */
 
 /* fzgx:begin fn_1_1368A0 */
