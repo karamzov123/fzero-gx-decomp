@@ -1,3 +1,5 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail fuses only the sums of squares and dot products of the math library's inline-asm kernels. */
 #include "types.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -8,8 +10,8 @@
 #include "dolphin/os/OSFastCast.h"
 #include "game/vec3.h"
 #include "mathutil.h"
-#include "mathutil_dot_3.h"
 #include "mathutil_mtxA_set_translate.h"
+#include "mathutil_sum_of_sq_2.h"
 #include "mathutil_vec_cross_prod.h"
 #include "mathutil_vec_distance_sq.h"
 #include "mathutil_vec_dot_prod.h"
@@ -3627,12 +3629,13 @@ static inline u16 effect_rand_step(void) {
     return ((lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 0x3039) >> 16) & 0x7FFF;
 }
 
-/* x*x + y*y + z*z (retail: fmuls, fmadds, fmadds). */
-static inline f32 effect_sum_sq(f32 x, f32 y, f32 z) {
-    f32 s = x * x;
-    s += y * y;
-    s += z * z;
-    return s;
+/* The squared length of v. */
+static inline f32 effect_len_sq(Vec3 *v) {
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
+
+    return mathutil_sum_of_sq_3(x, y, z);
 }
 
 /* fzgx:begin fn_1_584AC */
@@ -4298,7 +4301,7 @@ void fn_1_59514(void *obj) {
         lbl_1_data_1D628 = s;
         r = (s >> 16) & 0x7fff;
         *(f32 *)((u8 *)obj + 0x94) = 0.05f * ((f32)r / 32767.0f);
-        *(f32 *)((u8 *)obj + 0x98) = (f32)(0.07 + t / 20000.0f);
+        *(f32 *)((u8 *)obj + 0x98) = (0.07 + t / 20000.0f);
     }
 }
 /* fzgx:end fn_1_59514 */
@@ -4317,8 +4320,8 @@ void fn_1_5962C(Fn_1_5962C_State *self) {
     self->field_3c.pos.x += self->field_48;
     self->field_3c.pos.y += self->field_4c;
     self->field_3c.pos.z += self->field_50;
-    self->field_94 += (f32)(0.05f * (self->field_98 - self->field_94));
-    self->field_28 += (f32)(0.1f * (self->field_2c - self->field_28));
+    self->field_94 += (0.05f * (self->field_98 - self->field_94));
+    self->field_28 += (0.1f * (self->field_2c - self->field_28));
     t = self->timer;
     if (t < 15.0) {
         self->field_1c = self->field_1c * (1.0f - 1.0f / (t + 1));
@@ -4469,10 +4472,7 @@ void fn_1_59B90(SelfObj *arg0) {
         x = dir.x;
         y = dir.y;
         z = dir.z;
-        len = x * x;
-        len += y * y;
-        len += z * z;
-        len = lbl_8006D0B4(len);
+        len = lbl_8006D0B4(mathutil_sum_of_sq_3(x, y, z));
         t = (len - 0.1f) / len;
         lbl_8006D848(t);
         lbl_8006DFC4(&pos);
@@ -4534,15 +4534,7 @@ void fn_1_59D54(fn_1_59D54_Effect *effect) {
 
     fn_1_862D4(effect->effect_id, coords);
 
-    dx = coords[0] - effect->position_x;
-    dist = dx * dx;
-    dy = coords[1];
-    dy = dy - effect->position_y;
-    dist += dy * dy;
-    dz = coords[2];
-    dz = dz - effect->position_z;
-    dist += dz * dz;
-    dist = lbl_8006D0B4(dist);
+    dist = lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)coords, (Vec3 *)&effect->position_x));
 
     if (dist > 40.0f) {
         effect->state = 3;
@@ -4668,7 +4660,7 @@ void fn_1_59EE4(Fn59EE4Effect *effect) {
     out = &verts[1];
     step = 1.0f / 12.0f;
     for (i = 5; i > 0; i--) {
-        t = 1.0f - (f32)((i + 1) * step);
+        t = 1.0f - ((i + 1) * step);
         cur.x = fn_1_9E14C(2, lbl_1_data_1D648, t);
         cur.y = fn_1_9E14C(2, lbl_1_data_1D670, t);
         cur.z = fn_1_9E14C(2, lbl_1_data_1D698, t);
@@ -4700,7 +4692,7 @@ void fn_1_59EE4(Fn59EE4Effect *effect) {
     fn_1_581AC(count, 12, verts);
 
     size = 0.25f * effect->scale;
-    spark = 255.0f * ((0.125f + (f32)(0.5f * size)) * (1.0f + (fn_1_584AC() / 32767.0f)));
+    spark = 255.0f * ((0.125f + (0.5f * size)) * (1.0f + (fn_1_584AC() / 32767.0f)));
     glow.unk_12 = 0;
     psvec_scale(effect->color, spark, &((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work);
     fn_1_59EE4_to_color(&glow.color, &((Fn59EE4Scratch *)lbl_801A66CC.unk_0)->work);
@@ -4788,7 +4780,7 @@ void fn_1_5A8DC(Arg_5A8DC *arg0) {
  fn_8006EF10(&loc_8,&loc_2C.unk_54,&loc_2C.unk_56);
  loc_2C.unk_28 = 0.3f;
  lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 12345;
- loc_2C.unk_2C = 0.3f + (f32)(0.2f * (((lbl_1_data_1D628 >> 16)&0x7FFF) / 32767.0f));
+ loc_2C.unk_2C = 0.3f + (0.2f * (((lbl_1_data_1D628 >> 16)&0x7FFF) / 32767.0f));
  loc_2C.unk_1C = arg0->unk_1C;
  if ((s32)fn_1_3FC58() == 0) {
   i = allocate_5A8DC();
@@ -4924,7 +4916,7 @@ void fn_1_5AF28(SelfObj_5AF28 *arg0) {
     lbl_8006E14C(arg0->f28 / r->f14);
     if (fn_1_54E34(&r->v8, arg0->f28) != 0) {
         psvec_set(&dir, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-        len = lbl_8006D0B4(effect_sum_sq(dir.x, dir.y, dir.z));
+        len = lbl_8006D0B4(mathutil_sum_of_sq_3(dir.x, dir.y, dir.z));
         if (len > arg0->f28 + 0.1f) {
             lbl_8006DB74(&pos);
             lbl_8006D848((len - arg0->f28) / len);
@@ -4956,7 +4948,7 @@ void fn_1_5B078(struct fx_5b078_out *out)
     lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6Du + 0x3039u;
     rnd = lbl_1_data_1D628;
     n = (rnd >> 16) & 0x7FFFu;
-    out->field_10 = (((f32)(n / 32767.0f * 0.1f) + 0.125f) * 60.0f);
+    out->field_10 = (((n / 32767.0f * 0.1f) + 0.125f) * 60.0f);
 
     lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6Du + 0x3039u;
     rnd = lbl_1_data_1D628;
@@ -4986,14 +4978,14 @@ void fn_1_5B188(struct fx_5b188 *p)
     p->field_44 += p->field_50;
     p->field_5E = 0.99f * p->field_5E;
     p->field_58 += p->field_5E;
-    p->field_1C += (f32)(0.05f * (0.4f - p->field_1C));
-    p->field_20 += (f32)(0.0505f * (0.4f - p->field_20));
-    p->field_24 += (f32)(0.051f * (0.4f - p->field_24));
+    p->field_1C += (0.05f * (0.4f - p->field_1C));
+    p->field_20 += (0.0505f * (0.4f - p->field_20));
+    p->field_24 += (0.051f * (0.4f - p->field_24));
     if (p->field_10 < 15.0f) {
         p->field_B4 *= 1.0f - d;
         p->field_2C *= 0.95f;
     } else {
-        p->field_B4 += (f32)(0.2f * (1.0f - p->field_B4));
+        p->field_B4 += (0.2f * (1.0f - p->field_B4));
     }
 }
 /* fzgx:end fn_1_5B188 */
@@ -5099,13 +5091,10 @@ void fn_1_5B578(Obj_1_5B578_T *p)
     vx = pv->x;
     vy = pv->y;
     vz = pv->z;
-    acc = vx * vx;
-    acc += vy * vy;
-    acc += vz * vz;
-    t = lbl_8006D0B4(acc);
-    if (t > 0.1f + (f32)(2.0f * p->unk_28)) {
+    t = lbl_8006D0B4(mathutil_sum_of_sq_3(vx, vy, vz));
+    if (t > 0.1f + (2.0f * p->unk_28)) {
         lbl_8006DB74(debug);
-        lbl_8006D848((t - (f32)(2.0f * p->unk_28)) / t);
+        lbl_8006D848((t - (2.0f * p->unk_28)) / t);
         lbl_8006DFC4(debug);
     }
     fn_1_56000(1, 3, 0);
@@ -5224,9 +5213,9 @@ void fn_1_5B7F8(struct fn_1_5B7F8_Arg0 *e) {
 
     t = 0.05f * e->unk_10;
     if (t > 1.0f) {
-        r = (f32)(255.0f * e->unk_1C) + (f32)(5.0f * ((fn_1_584AC() / 32767.0f) - 0.5f));
-        g = (f32)(255.0f * e->unk_20) + (f32)(5.0f * ((fn_1_584AC() / 32767.0f) - 0.5f));
-        b = (f32)(255.0f * e->unk_24) + (f32)(5.0f * ((fn_1_584AC() / 32767.0f) - 0.5f));
+        r = (255.0f * e->unk_1C) + (5.0f * ((fn_1_584AC() / 32767.0f) - 0.5f));
+        g = (255.0f * e->unk_20) + (5.0f * ((fn_1_584AC() / 32767.0f) - 0.5f));
+        b = (255.0f * e->unk_24) + (5.0f * ((fn_1_584AC() / 32767.0f) - 0.5f));
     } else {
         r = 255.0f * (e->unk_1C * t);
         g = 255.0f * (e->unk_20 * t);
@@ -5265,14 +5254,14 @@ void fn_1_5B7F8(struct fn_1_5B7F8_Arg0 *e) {
             p->color = color;
             ++wave;
             scale = 0.1 * j;
-            p->pos.x += (f32)(scale * ((fn_1_584AC() / 32767.0f) - 0.5f));
-            p->pos.y += (f32)(scale * ((fn_1_584AC() / 32767.0f) - 0.5f));
-            p->pos.z += (f32)(scale * ((fn_1_584AC() / 32767.0f) - 0.5f));
+            p->pos.x += (scale * ((fn_1_584AC() / 32767.0f) - 0.5f));
+            p->pos.y += (scale * ((fn_1_584AC() / 32767.0f) - 0.5f));
+            p->pos.z += (scale * ((fn_1_584AC() / 32767.0f) - 0.5f));
             dir.x += e->unk_94;
         }
 
         if (e->unk_10 >= 25) {
-            n = 10.0f + (f32)(18.0f * ((fn_1_584AC() / 32767.0f) - 0.5f));
+            n = 10.0f + (18.0f * ((fn_1_584AC() / 32767.0f) - 0.5f));
         } else {
             n = e->unk_10;
         }
@@ -5403,9 +5392,9 @@ void fn_1_5C058(struct fn_1_5C058_Arg0 *arg0) {
     fn5C058TransformVector(&loc_24, &loc_18);
     v4 = 0.05f * arg0->unk_10;
     if (v4 > 1.0f) {
-        v13 = (f32)(5.0f * (fn5C058Random() - 0.5f)) + (f32)(255.0f * arg0->unk_1C);
-        v14 = (f32)(5.0f * (fn5C058Random() - 0.5f)) + (f32)(255.0f * arg0->unk_20);
-        v16 = (f32)(5.0f * (fn5C058Random() - 0.5f)) + (f32)(255.0f * arg0->unk_24);
+        v13 = (5.0f * (fn5C058Random() - 0.5f)) + (255.0f * arg0->unk_1C);
+        v14 = (5.0f * (fn5C058Random() - 0.5f)) + (255.0f * arg0->unk_20);
+        v16 = (5.0f * (fn5C058Random() - 0.5f)) + (255.0f * arg0->unk_24);
     } else {
         v13 = 255.0f * (arg0->unk_1C * v4);
         v14 = 255.0f * (arg0->unk_20 * v4);
@@ -5430,13 +5419,13 @@ void fn_1_5C058(struct fn_1_5C058_Arg0 *arg0) {
         lbl_8006E1B0(&loc_30, &v23->pos);
         v23->color = *(u32 *)loc_14;
         v41 = 0.1 * v24;
-        v23->pos.x += (f32)(v41 * (fn5C058Random() - 0.5f));
-        v23->pos.y += (f32)(v41 * (fn5C058Random() - 0.5f));
-        v23->pos.z += (f32)(v41 * (fn5C058Random() - 0.5f));
+        v23->pos.x += (v41 * (fn5C058Random() - 0.5f));
+        v23->pos.y += (v41 * (fn5C058Random() - 0.5f));
+        v23->pos.z += (v41 * (fn5C058Random() - 0.5f));
         loc_18.x += arg0->unk_94;
     }
     if (arg0->unk_10 >= 10) {
-        v42 = (10.0f + (f32)(19.0f * (fn5C058Random() - 0.5f)));
+        v42 = (10.0f + (19.0f * (fn5C058Random() - 0.5f)));
     } else {
         v42 = arg0->unk_10;
     }
@@ -5516,15 +5505,15 @@ void fn_1_5C83C(struct Fn1_5C83CObject *self) {
     self->pos_44 += self->vel_50;
 
     if (self->flag_b2 != 0) {
-        self->acc_94 += (f32)(0.2f * self->vel_48);
-        self->acc_98 += (f32)(0.2f * self->vel_4c);
-        self->acc_9c += (f32)(0.2f * self->vel_50);
+        self->acc_94 += (0.2f * self->vel_48);
+        self->acc_98 += (0.2f * self->vel_4c);
+        self->acc_9c += (0.2f * self->vel_50);
     }
 
     fn_8006FA24(self->matrix_b8, mtx, self->matrix_b8, 0.05f);
 
-    self->blend += (f32)(0.05f * (self->target_blend - self->blend));
-    self->size += (f32)(0.2f * (self->target_size - self->size));
+    self->blend += (0.05f * (self->target_blend - self->blend));
+    self->size += (0.2f * (self->target_size - self->size));
 
     age = self->age;
     if (age < 24.0) {
@@ -5605,7 +5594,7 @@ void fn_1_5CA00(struct fn_1_5CA00_Arg0 *arg0) {
  case 4: loc_3C.x-=t;loc_3C.y+=t;loc_30.x-=t;loc_30.y+=t;break;
  case 3: t=2.0f*t;loc_3C.x+=t;loc_30.x+=t;break;
  case 2: t=2.0f*t;loc_3C.y-=t;loc_30.y-=t;break;
- case 1: if(mode==1) {loc_3C.y=loc_3C.y+(f32)(2.0f*t);} else {t=2.0f*t;loc_3C.x-=t;loc_30.x-=t;}break;
+ case 1: if(mode==1) {loc_3C.y=loc_3C.y+(2.0f*t);} else {t=2.0f*t;loc_3C.x-=t;loc_30.x-=t;}break;
  }
  diff.x=loc_3C.x-loc_30.x; diff.y=loc_3C.y-loc_30.y;
  if(zero==diff.x && zero==diff.y) {load_car_matrix(arg0);lbl_8006D7B0();}
@@ -5668,8 +5657,8 @@ void fn_1_5D020(Fx *p) {
     p->unk3c += p->unk48;
     p->unk40 += p->unk4c;
     p->unk44 += p->unk50;
-    p->unk88 = p->unk88 + (f32)(0.05f * (p->unk8c - p->unk88));
-    p->unk28 = p->unk28 + (f32)(0.01f * (p->unk2c - p->unk28));
+    p->unk88 = p->unk88 + (0.05f * (p->unk8c - p->unk88));
+    p->unk28 = p->unk28 + (0.01f * (p->unk2c - p->unk28));
     p->unkae += p->unkac;
     n = p->unk10;
     p->unk1c = p->unk1c * (1.0f - 1.0f / (n + 1));
@@ -5787,12 +5776,12 @@ void fn_1_5D500(EffectUpdate *arg0)
     fn_1_867CC(arg0->unk_18, &arg0->unk_3C);
     camera = fn_1_86634(arg0->unk_18);
     if (fn_1_6EC0(camera) && camera_get_entry_field_0xa4((u8)camera) == 0) {
-        arg0->unk_1C += (f32)(0.05f * -arg0->unk_1C);
-        arg0->unk_20 += (f32)(0.05f * -(arg0->unk_20));
-        arg0->unk_24 += (f32)(0.05f * -arg0->unk_24);
+        arg0->unk_1C += (0.05f * -arg0->unk_1C);
+        arg0->unk_20 += (0.05f * -(arg0->unk_20));
+        arg0->unk_24 += (0.05f * -arg0->unk_24);
     } else {
         lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 12345;
-        random = 0.5f + (f32)(0.1f * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f));
+        random = 0.5f + (0.1f * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f));
         arg0->unk_1C = (204.0f * (0.5f * (1.0f + random))) / 255.0f;
         arg0->unk_20 = (85.0f * random) / 255.0f;
         arg0->unk_24 = 0.0f;
@@ -5803,7 +5792,7 @@ void fn_1_5D500(EffectUpdate *arg0)
         arg0->unk_24 *= 0.2f;
     }
     if (arg0->unk_10 < 20) {
-        scale = 1.0f + (f32)(-0.05f * arg0->unk_10);
+        scale = 1.0f + (-0.05f * arg0->unk_10);
         arg0->unk_1C *= 1.0f - scale;
         arg0->unk_20 *= 1.0f - scale;
         arg0->unk_24 *= 1.0f - scale;
@@ -5827,7 +5816,7 @@ radius = self->value28;
 lbl_8006D9D8(&self->value3c);
 lbl_8006D7B0();
 psvec_set(v, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
-distance = lbl_8006D0B4(effect_sum_sq(v[0], v[1], v[2]));
+distance = lbl_8006D0B4(mathutil_sum_of_sq_3(v[0], v[1], v[2]));
 if (distance > 0.1f + radius) {
 lbl_8006DB74(&tmp);
 lbl_8006D848((distance - radius) / distance);
@@ -5878,14 +5867,7 @@ static inline void set_translation(Fn5D91CObj *obj) {
 }
 
 static inline f32 length(Fn5D91CVec *v) {
-    f32 x, y, z, sum;
-    x = v->x;
-    sum = x * x;
-    y = v->y;
-    sum += y * y;
-    z = v->z;
-    sum += z * z;
-    return lbl_8006D0B4(sum);
+    return lbl_8006D0B4(effect_len_sq((Vec3 *)v));
 }
 
 void fn_1_5D91C(Fn5D91CObj *obj) {
@@ -5912,19 +5894,10 @@ void fn_1_5D91C(Fn5D91CObj *obj) {
         up.z = 0.0f;
         lbl_8006E1C0(&up, &up);
         length(&obj->unk_48);
-        {
-            f32 up_x;
-            f32 dot;
-            dot = up_x = up.x;
-            dot *= obj->unk_48.x;
-            dot += up.y * obj->unk_48.y;
-            len = up.z;
-            dot += len * obj->unk_48.z;
-            len = -0.03f * dot;
-            obj->unk_48.x += (f32)(up_x * len);
-        }
-        obj->unk_48.y += (f32)(up.y * len);
-        obj->unk_48.z += (f32)(up.z * len);
+        len = -0.03f * mathutil_vec_dot_prod((Vec3 *)&up, (Vec3 *)&obj->unk_48);
+        obj->unk_48.x += up.x * len;
+        obj->unk_48.y += (up.y * len);
+        obj->unk_48.z += (up.z * len);
         obj->unk_48.x *= 0.96f;
         obj->unk_48.y *= 0.96f;
         obj->unk_48.z *= 0.96f;
@@ -5963,11 +5936,11 @@ void fn_1_5D91C(Fn5D91CObj *obj) {
         obj->unk_48.z *= len;
         len = length(&obj->unk_48);
         lbl_1_data_1D628 = lbl_1_data_1D628 * 1103515245 + 12345;
-        obj->unk_48.x += (f32)(0.1f * (len * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f - 0.5f)));
+        obj->unk_48.x += (0.1f * (len * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f - 0.5f)));
         lbl_1_data_1D628 = lbl_1_data_1D628 * 1103515245 + 12345;
-        obj->unk_48.y += (f32)(0.1f * (len * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f - 0.5f)));
+        obj->unk_48.y += (0.1f * (len * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f - 0.5f)));
         lbl_1_data_1D628 = lbl_1_data_1D628 * 1103515245 + 12345;
-        obj->unk_48.z += (f32)(0.1f * (len * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f - 0.5f)));
+        obj->unk_48.z += (0.1f * (len * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f - 0.5f)));
         obj->unk_48.y += -0.03f;
         obj->unk_3c.x += obj->unk_48.x;
         obj->unk_3c.y += obj->unk_48.y;
@@ -5985,7 +5958,7 @@ void fn_1_5D91C(Fn5D91CObj *obj) {
             lbl_8006E1B0(&pos, &obj->unk_3c);
             lbl_8006E1C0(&vel, &obj->unk_48);
         }
-        obj->unk_88 += (f32)(0.03f * (obj->unk_8c - obj->unk_88));
+        obj->unk_88 += (0.03f * (obj->unk_8c - obj->unk_88));
         obj->unk_b4 *= 1.0f - 1.0f / (obj->unk_10 + 1);
     }
 }
@@ -6105,15 +6078,7 @@ void fn_1_5DFA4(Fn5DFA4Effect *effect) {
         bp = &b;
         extrapolate(&b.pos, &prev, &a.pos);
         lbl_8006D758();
-        dx = a.pos.x - b.pos.x;
-        dy = a.pos.y;
-        dy -= b.pos.y;
-        dz = a.pos.z;
-        dz -= b.pos.z;
-        dx *= dx;
-        dx += dy * dy;
-        dx += dz * dz;
-        dist = lbl_8006D0B4(dx);
+        dist = lbl_8006D0B4(mathutil_vec_distance_sq(&a.pos, &b.pos));
         mid.x = 0.5f * ((dx = a.pos.x) + (dy = b.pos.y));
         mid.y = 0.5f * (a.pos.y + dy);
         mid.z = 0.5f * (a.pos.z + b.pos.z);
@@ -6154,12 +6119,12 @@ void fn_1_5E3C4(struct fn_1_5E3C4_Arg0 *arg0) {
     if (arg0->unk_B2 == 1) {
         if ((s32)arg0->unk_10 == 0) {
             lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 12345;
-            arg0->unk_10 = (s32)(60.0f * (0.4f + (f32)(0.25f * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f))));
+            arg0->unk_10 = (s32)(60.0f * (0.4f + (0.25f * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f))));
         }
     } else {
         if ((s32)arg0->unk_10 == 0) {
             lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 12345;
-            arg0->unk_10 = (s32)(60.0f * (0.08f + (f32)(0.25f * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f))));
+            arg0->unk_10 = (s32)(60.0f * (0.08f + (0.25f * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f))));
         }
     }
 }
@@ -6245,7 +6210,7 @@ mtx_set_translate((void *)LC_BASE, px, py, pz);
 }
 f=0.01f;
 S(0x54)+=S(0x5a);S(0x56)+=S(0x5c);
-F(0x28)=F(0x28)+(f32)(f*(F(0x2c)-F(0x28)));
+F(0x28)=F(0x28)+(f*(F(0x2c)-F(0x28)));
 mathutil_mtxA_rotate_y(S(0x56)); mathutil_mtxA_rotate_x(S(0x54));
 {Fn183D28Vec3 v={0.0f,0.0f,0.0f};((f32 *)&v)[2]=-F(0x28);offset=v;}
 lbl_8006E1B0(&offset,(Fn183D28Vec3 *)((u8 *)arg0+0x3c));
@@ -6253,17 +6218,13 @@ if(!active) {F(0x94)+=F(0xa0);F(0x98)+=F(0xa4);F(0x9c)+=F(0xa8);}
 F(0xb4)=0.5f*(I(0x10)<0.0f ? 0.0f : I(0x10)>15.0f ? 15.0f : I(0x10));
 if(I(0x10)<20 && !active) {
 x=F(0x1c);
-f=1.0f-(1.0f+(f32)(-0.05f*I(0x10)));
+f=1.0f-(1.0f+(-0.05f*I(0x10)));
 F(0x1c)=x*f;F(0x20)*=f;F(0x24)*=f;
 }
 if(!active) {
-dx=((f32 *)&pos)[0]-F(0x88); dy=((f32 *)&pos)[1]; dy=dy-F(0x8c); dz=((f32 *)&pos)[2]; dz=dz-F(0x90);
-dx=dx*dx;
-dx=dy*dy+dx;
-dx=dz*dz+dx;
-t=lbl_8006D0B4(dx);
+t=lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&pos, (Vec3 *)&F(0x88)));
 if(t>50.0f) *(u8 *)arg0=3;
-else if(t>10.0f) {x=F(0x1c);f=1.0f-(f32)(0.025f*(t-10.0f));F(0x1c)=x*f;F(0x20)*=f;F(0x24)*=f;}
+else if(t>10.0f) {x=F(0x1c);f=1.0f-(0.025f*(t-10.0f));F(0x1c)=x*f;F(0x20)*=f;F(0x24)*=f;}
 }
 }
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
@@ -6308,7 +6269,7 @@ static Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey lbl_1_data_1D7F8[2] = {{2, 0.0f, 0.0f,
 /* end game/main_rel/camera_types.h */
 
 
-static inline f32 Fn5EB98Length(const f32 *v) { f32 z=v[2], x=v[0], y=v[1]; f32 len=x*x; len=y*y+len; len=z*z+len; return lbl_8006D0B4(len); }
+static inline f32 Fn5EB98Length(const f32 *v) { return lbl_8006D0B4(effect_len_sq((Vec3 *)v)); }
 
 void fn_1_5EB98(struct fn_1_5EB98_Arg0 *arg0, u32 arg1, u32 arg2) {
 u32 v0;
@@ -6316,7 +6277,7 @@ s32 v44;
 Fn5EB98Vertex *vout;
 u32 v6;
 f32 colorR,colorG,colorB;
-f32 v4,v3,v5,v14,v19,v27,v28;
+f32 v14,v19,v27,v28;
 f64 v26,v25,v24;
 f64 v31;
 f32 v33,v40,v41,v42,v50,v49,v48,v43,v55,v60,v61,v20,v62,v63;
@@ -6341,13 +6302,12 @@ fn_1_867CC((*(s16 *)((v0)+(24))) , &loc_48);
 if ((*(u16 *)((v0)+(178))) ==1) loc_3C = *(Fn5EB98Vec *)(v0+136);
 else loc_3C = loc_48;
 loc_30 = *(Fn5EB98Vec *)(v0+60);
-v3 = loc_30.x-loc_3C.x;
-v4 = loc_30.y-loc_3C.y;
-v5 = loc_30.z-loc_3C.z;
-loc_24[0]=v3; loc_24[1]=v4; loc_24[2]=v5;
-t2=v3*v3; t2=v4*v4+t2; t2=v5*v5+t2; t2=lbl_8006D0B4(t2);
+loc_24[0] = loc_30.x - loc_3C.x;
+loc_24[1] = loc_30.y - loc_3C.y;
+loc_24[2] = loc_30.z - loc_3C.z;
+t2 = Fn5EB98Length(loc_24);
 v14=((*(f32 *)((v0)+(180))) *(0.45f*(*(f32 *)((v0)+(180))) ))*
-(0.2f+(f32)(0.8f*(effect_rand_step() / 32767.0f)));
+(0.2f+(0.8f*(effect_rand_step() / 32767.0f)));
 if(v14>1.0f) {
 colorR=255.0f*(*(f32 *)((v0)+(28))) ;
 colorG=255.0f*(*(f32 *)((v0)+(32))) ;
@@ -6385,7 +6345,7 @@ verts[0].pos=loc_3C;
 verts[0].color=loc_20;
 vout=&verts[1];
 for(v44=14; v44>0; v44--) {
-v42=1.0f - (f32)((v44+1) / 16.0f);
+v42=1.0f - ((v44+1) / 16.0f);
 t4=fn_1_9E14C(2,(Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7A8)),v42);
 t5=fn_1_9E14C(2,(Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7D0)),v42);
 t6=fn_1_9E14C(2,(Sig_fn_1_9DDA8_fn_1_9DDA8_CurveKey *)(((u8 *)lbl_1_data_1D7F8)),v42);
@@ -6394,9 +6354,9 @@ else v43=0.25f;
 v48 = effect_rand_step() / 32767.0f - 0.5f;
 v49 = effect_rand_step() / 32767.0f - 0.5f;
 v50 = effect_rand_step() / 32767.0f - 0.5f;
-vout->pos.x=t4+(f32)(v43*v48);
-vout->pos.y=t5+(f32)(v43*v49);
-vout->pos.z=t6+(f32)(v43*v50);
+vout->pos.x=t4+(v43*v48);
+vout->pos.y=t5+(v43*v49);
+vout->pos.z=t6+(v43*v50);
 vout->color=loc_20; vout++;
 }
 vout->pos=loc_30; vout->color=loc_20;
@@ -6413,7 +6373,7 @@ v54=(u32)EFFECT_MODEL(EFFECT_MODEL_20);
 v55=0.25f*(*(f32 *)((v0)+(180))) ;
 lbl_1_data_1D628 =v52;
 v61=1.0f+v55;
-v62=0.125f+(f32)(0.5f*v55);
+v62=0.125f+(0.5f*v55);
 v63=255.0f*(v62*(1.0f+v60));
 fn_80074788(0); fn_80072864(0);
 fn_800745A4(0,1,4,60,0,125);
@@ -6478,7 +6438,7 @@ void fn_1_5F5C4(void) {
 void fn_1_5F5C8(struct fn_1_5F5C8_Arg0 *arg0) {
     if ((s32)arg0->unk_10 == 0) {
         lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 12345;
-        arg0->unk_10 = (s32)(60.0f * (0.3f + (f32)(0.25f * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f))));
+        arg0->unk_10 = (s32)(60.0f * (0.3f + (0.25f * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f))));
     }
 }
 /* fzgx:end fn_1_5F5C8 */
@@ -6561,7 +6521,7 @@ void fn_1_5F654(fn_1_5F654_Effect *effect) {
         u32 seed = lbl_1_data_1D628 * 0x41C64E6D + 0x3039;
 
         lbl_1_data_1D628 = seed;
-        t = 0.8f + (f32)(0.2f * (((seed >> 16) & 0x7FFF) / 32767.0f));
+        t = 0.8f + (0.2f * (((seed >> 16) & 0x7FFF) / 32767.0f));
     }
     effect->color[0] = (255.0f * (0.5f * (1.0f + t))) / 255.0f;
     effect->color[1] = (85.0f * t) / 255.0f;
@@ -6573,7 +6533,7 @@ void fn_1_5F654(fn_1_5F654_Effect *effect) {
     }
     if (effect->frame < 20) {
         f32 fade;
-        effect->color[0] *= (fade = 1.0f - (1.0f + (f32)(-0.05f * effect->frame)));
+        effect->color[0] *= (fade = 1.0f - (1.0f + (-0.05f * effect->frame)));
         effect->color[1] *= fade;
         effect->color[2] *= fade;
     }
@@ -6666,7 +6626,7 @@ void fn_1_5F9B8(fn_1_5F9B8_Effect *effect) {
     if (fn_1_54E34(&glow->pos, radius) != 0) {
         /* translation column of the locked-cache matrix */
         psvec_set(&axis, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
-        dist = lbl_8006D0B4(effect_sum_sq(axis.x, axis.y, axis.z));
+        dist = lbl_8006D0B4(mathutil_sum_of_sq_3(axis.x, axis.y, axis.z));
         if (dist > 0.1f + radius) {
             lbl_8006DB74(mtx);
             lbl_8006D848((dist - radius) / dist);
@@ -6765,8 +6725,8 @@ void fn_1_5FFB0(struct fn_1_5FFB0_p *p) {
 
     lbl_1_bss_6C86C = 30;
     n = lbl_1_bss_6C870 = 8;
-    p->unk_14 = (n * (0.8f + (f32)(0.5f * (effect_rand_step() / 32767.0f))));
-    p->unk_10 = p->unk_14 + (f32)(lbl_1_bss_6C86C * (0.8f + (f32)(0.2f * (effect_rand_step() / 32767.0f))));
+    p->unk_14 = (n * (0.8f + (0.5f * (effect_rand_step() / 32767.0f))));
+    p->unk_10 = p->unk_14 + (lbl_1_bss_6C86C * (0.8f + (0.2f * (effect_rand_step() / 32767.0f))));
     p->unk_38 = fn_1_45D0(lbl_801A6410, 0xA0, "effect.c", 0x1254);
     p->unk_54 = effect_rand_step() % 4;
 }
@@ -6824,17 +6784,7 @@ static inline void beam_vec_sub(BeamVec *out, BeamVec *a, BeamVec *b)
 
 static inline f32 beam_vec_length(BeamVec *v)
 {
-    const f32 *p = (const f32 *)v;
-    f32 y = p[1];
-    f32 z = p[2];
-    f32 len;
-{
-    f32 x = p[0];
-    len = x * x;
-}
-    len += y * y;
-    len += z * z;
-    return lbl_8006D0B4(len);
+    return lbl_8006D0B4(effect_len_sq((Vec3 *)v));
 }
 
 /* orient the current matrix along the segment from start to end; returns its length */
@@ -7038,28 +6988,13 @@ void fn_1_60880(Avl60880Obj *obj) {
     up.z = 0.0f;
     lbl_8006E1C0(&up, &up);
 
-    vx = obj->vel.x;
-    lenSq = vx * vx;
-    vy = obj->vel.y;
-    lenSq += vy * vy;
-    vz = obj->vel.z;
-    lenSq += vz * vz;
-    len = lbl_8006D0B4(lenSq);
+    len = lbl_8006D0B4(effect_len_sq((Vec3 *)&obj->vel));
     drag = clampd((f64)(0.141 * len) - 0.7f, -0.7f, -0.03f);
 
-    {
-        f32 up_x;
-        f32 dot;
-        dot = up_x = up.x;
-        dot *= obj->vel.x;
-        dot += up.y * obj->vel.y;
-        scale = up.z;
-        dot += scale * obj->vel.z;
-        scale = (f32)drag * dot;
-        obj->vel.x += (f32)(up_x * scale);
-    }
-    obj->vel.y += (f32)(up.y * scale);
-    obj->vel.z += (f32)(up.z * scale);
+    scale = (f32)drag * mathutil_vec_dot_prod((Vec3 *)&up, (Vec3 *)&obj->vel);
+    obj->vel.x += up.x * scale;
+    obj->vel.y += (up.y * scale);
+    obj->vel.z += (up.z * scale);
 
     obj->vel.x *= 0.96f;
     obj->vel.y *= 0.96f;
@@ -7171,7 +7106,7 @@ void fn_1_60D54(u8 *arg0) {
 
     obj = *(void **)(arg0 + 0x34);
     intensity = 0.25f * *(f32 *)(arg0 + 0xb4);
-    scale = (0.125f + (f32)(0.25f * intensity)) *
+    scale = (0.125f + (0.25f * intensity)) *
             (1.0f + fn_1_584AC() / 32767.0f);
     size = 0.2 * (*(f32 *)(arg0 + 0x28) * (0.800000011920929 + (f64)(0.2 * (fn_1_584AC() / 32767.0f))));
     memset(&light, 0, 0x40);
@@ -7235,7 +7170,7 @@ void fn_1_60F84(fn_1_60F84_Effect *obj)
     obj->size = obj->size + d;
 
     if (obj->age < 20) {
-        t = 1.0f + (f32)(-0.05f * obj->age);
+        t = 1.0f + (-0.05f * obj->age);
         /* the common factor is CSE'd by the compiler; a named local would
            coalesce it with the chain and move the color load's */
         obj->color_1c = obj->color_1c * (1.0f - t);
@@ -7260,7 +7195,7 @@ void fn_1_61070(Fn161070 *self) {
     mathutil_mtxA_rotate_z(self->field58);
 
     psvec_set(&vector, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
-    distance = lbl_8006D0B4(effect_sum_sq(vector.x, vector.y, vector.z));
+    distance = lbl_8006D0B4(mathutil_sum_of_sq_3(vector.x, vector.y, vector.z));
     if (distance > 0.1f + radius) {
         lbl_8006DB74(&fade);
         lbl_8006D848((distance - radius) / distance);
@@ -7328,19 +7263,10 @@ void fn_1_61370(fn_1_61370_Obj *p) {
     lbl_8006E1C0(&up, &up);
 
     /* reflect the velocity off the rotated up axis */
-    {
-        f32 up_x;
-        f32 dot;
-        dot = up_x = up.x;
-        dot *= p->vel.x;
-        dot += up.y * p->vel.y;
-        s = up.z;
-        dot += s * p->vel.z;
-        s = -0.9f * dot;
-        p->vel.x += (f32)(up_x * s);
-    }
-    p->vel.y += (f32)(up.y * s);
-    p->vel.z += (f32)(up.z * s);
+    s = -0.9f * mathutil_vec_dot_prod((Vec3 *)&up, (Vec3 *)&p->vel);
+    p->vel.x += up.x * s;
+    p->vel.y += (up.y * s);
+    p->vel.z += (up.z * s);
     p->vel.x *= 0.95f;
     p->vel.y *= 0.95f;
     p->vel.z *= 0.95f;
@@ -7454,8 +7380,8 @@ void fn_1_618B8(struct obj_state *p)
 	p->f3c = p->f3c + p->f48;
 	p->f40 = p->f40 + p->f4c;
 	p->f44 = p->f44 + p->f50;
-	p->f94 = (f32)(0.05f * (p->f98 - p->f94)) + p->f94;
-	p->f28 = (f32)(0.2f * (p->f2c - p->f28)) + p->f28;
+	p->f94 = (0.05f * (p->f98 - p->f94)) + p->f94;
+	p->f28 = (0.2f * (p->f2c - p->f28)) + p->f28;
 	t = p->timer;
 	if (t < 15.0) {
 		p->f1c = p->f1c * (1.0f - 1.0f / (t + 1));
@@ -7666,7 +7592,7 @@ int fn_1_61EF4(Obj_61EF4 *self) {
     self->f2c *= 1.06f;
     self->f28 += self->f2c;
     if (self->n10 > 15) {
-        self->fb4 = self->fb4 + (f32)(0.1f * (1.0f - self->fb4));
+        self->fb4 = self->fb4 + (0.1f * (1.0f - self->fb4));
     } else {
         self->fb4 = self->fb4 * (1.0f - 1.0f / (self->n10 + 1));
     }
@@ -7759,13 +7685,13 @@ center=0.0f;
 for(i=0;i<=20;i++){
  inneralpha=((u8)center);
  lbl_8006D1B8((i*65536/20),&sc);
-GXWGFifo.f32=center+(f32)(radius*sc.c);
-y1=center+(f32)(radius*sc.s);
-y2=center+(f32)(middle*sc.s);
+GXWGFifo.f32=center+(radius*sc.c);
+y1=center+(radius*sc.s);
+y2=center+(middle*sc.s);
 GXWGFifo.f32=y1;
 GXWGFifo.f32=0.0f;
 GXColor4u8(0, 0, 0, inneralpha);
-GXWGFifo.f32=center+(f32)(middle*sc.c);
+GXWGFifo.f32=center+(middle*sc.c);
 GXWGFifo.f32=y2;
 GXWGFifo.f32=0.0f;
 GXColor4u8(0, 0, 0, (alpha & 0xFF));
@@ -7775,13 +7701,13 @@ center=0.0f;
 
 for(i=0;i<=20;i++){
 lbl_8006D1B8((i*65536/20),&sc);
-GXWGFifo.f32=center+(f32)(middle*sc.c);
-y1=center+(f32)(middle*sc.s);
-y2=center+(f32)(outer*sc.s);
+GXWGFifo.f32=center+(middle*sc.c);
+y1=center+(middle*sc.s);
+y2=center+(outer*sc.s);
 GXWGFifo.f32=y1;
 GXWGFifo.f32=0.0f;
 GXColor4u8(0, 0, 0, (alpha & 0xFF));
-GXWGFifo.f32=center+(f32)(outer*sc.c);
+GXWGFifo.f32=center+(outer*sc.c);
 GXWGFifo.f32=y2;
 GXWGFifo.f32=0.0f;
 GXColor4u8(0, 0, 0, (endalpha & 0xFF));
@@ -7827,9 +7753,9 @@ void fn_1_62794(void *arg0) {
         f32 t = hh * ((1)[loc_28]);
         hh = 0.5f;
         ((f32 *)lbl_801A6D00)[0] = t;
-        ((f32 *)lbl_801A6D00)[2] = hh + (f32)(hh * ((2)[loc_28]));
+        ((f32 *)lbl_801A6D00)[2] = hh + (hh * ((2)[loc_28]));
         ((f32 *)lbl_801A6D00)[5] = hh * ((3)[loc_28]);
-        ((f32 *)lbl_801A6D00)[6] = hh + (f32)(hh * ((4)[loc_28]));
+        ((f32 *)lbl_801A6D00)[6] = hh + (hh * ((4)[loc_28]));
     }
     lbl_8006DB74(loc_7C);
     lbl_8006DB30();
@@ -7959,20 +7885,7 @@ void fn_1_62C84(Particle *p) {
 #define MIN(a, b) (((a) < (b)) ? (a) : (b))
 
 static inline f32 eff_dist_to(struct Eff62E9C *e, EffVec3 *p) {
-    f32 dx;
-    f32 dy;
-    f32 dz;
-    f32 sq;
-    dx = e->pos.x;
-    dx -= p->x;
-    sq = dx * dx;
-    dy = e->pos.y;
-    dy -= p->y;
-    sq += dy * dy;
-    dz = e->pos.z;
-    dz -= p->z;
-    sq += dz * dz;
-    return lbl_8006D0B4(sq);
+    return lbl_8006D0B4(mathutil_vec_distance_sq((Vec3 *)&e->pos, (Vec3 *)p));
 }
 
 void fn_1_62E9C(struct Eff62E9C *e) {
@@ -8063,8 +7976,8 @@ void fn_1_6313C(Fx *p) {
     p->unk3c += p->unk48;
     p->unk40 += p->unk4c;
     p->unk44 += p->unk50;
-    p->unk88 = p->unk88 + (f32)(0.05f * (p->unk8c - p->unk88));
-    p->unk28 = p->unk28 + (f32)(0.01f * (p->unk2c - p->unk28));
+    p->unk88 = p->unk88 + (0.05f * (p->unk8c - p->unk88));
+    p->unk28 = p->unk28 + (0.01f * (p->unk2c - p->unk28));
     p->unkae += p->unkac;
     n = p->unk10;
     p->unk1c = p->unk1c * (1.0f - 1.0f / (n + 1));
@@ -8126,7 +8039,7 @@ void fn_1_633C0(FxObj633C0 *obj) {
         u32 r;
         r = lbl_1_data_1D628 * 0x41C64E6D + 0x3039;
         lbl_1_data_1D628 = r;
-        obj->unk10 = (60.0f * (0.2f + (f32)((0.2f * (((r >> 16) & 0x7FFF) / 32767.0f)))));
+        obj->unk10 = (60.0f * (0.2f + ((0.2f * (((r >> 16) & 0x7FFF) / 32767.0f)))));
     }
     fn_1_862D4(obj->unk18, &a);
     fn_1_8645C(obj->unk18, &b);
@@ -8258,13 +8171,13 @@ void fn_1_635BC(Fn1635BCEffect *e) {
 
     e->unk_B4 = 0.5f * e->timer;
     lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 12345;
-    rnd = 0.8f + (f32)(0.2f * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f));
+    rnd = 0.8f + (0.2f * (((lbl_1_data_1D628 >> 16) & 0x7FFF) / 32767.0f));
     e->r = 255.0f * (0.5f * (1.0f + rnd)) / 255.0f;
     scale = 136.0f * rnd / 255.0f;
     e->g = scale;
     e->b = scale;
     if (e->timer < 30) {
-        e->r *= scale = 1.0f - (1.0f + (f32)(-0.03f * e->timer));
+        e->r *= scale = 1.0f - (1.0f + (-0.03f * e->timer));
         e->g *= scale;
         e->b *= scale;
     }
@@ -8424,7 +8337,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
         v49 = (v37 >> 16) & 0x7FFF;
         lbl_1_data_1D628 = v37;
         v51 = v43 * v50;
-        v53 = v45 + (f32)(v46 * v50);
+        v53 = v45 + (v46 * v50);
         v54 = v30 + v51;
         v55 = v44 * (v53 * (v31 + (v49 / v47)));
         v55 = v55 * (v31 - (v35 / *(u32 *)(v0 + 20)));
@@ -8468,7 +8381,7 @@ void fn_1_638E8(struct fn_1_638E8_Arg0 *arg0) {
             f32 x = loc_14.x;
             f32 y = loc_14.y;
             f32 z = loc_14.z;
-            v61 = lbl_8006D0B4(effect_sum_sq(x, y, z));
+            v61 = lbl_8006D0B4(mathutil_sum_of_sq_3(x, y, z));
             if (v61 > 0.1f + v54) {
                 lbl_8006DB74(&loc_50);
                 lbl_8006D848((v61 - v54) / v61);
@@ -8606,7 +8519,7 @@ void fn_1_64388(ArgObj *arg0) {
  if(ratio>1000.0f) alpha*=1.0f-(ratio-1000.0f)/1000.0f;
  lbl_8006D7DC(&pos);
  psvec_set(&dir,mathutilData->mtxA[2][3],mathutilData->mtxA[1][3],mathutilData->mtxA[0][3]);
- len=lbl_8006D0B4(effect_sum_sq(dir.x,dir.y,dir.z));
+ len=lbl_8006D0B4(mathutil_sum_of_sq_3(dir.x,dir.y,dir.z));
  if(len>2.1f) {
  lbl_8006DB74(&mtx);
  lbl_8006D848((len-2.0f)/len);
@@ -8691,7 +8604,7 @@ radius = self->value28;
 lbl_8006D9D8(&self->value3c);
 lbl_8006D7B0();
 psvec_set(v, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
-distance = lbl_8006D0B4(effect_sum_sq(v[0], v[1], v[2]));
+distance = lbl_8006D0B4(mathutil_sum_of_sq_3(v[0], v[1], v[2]));
 if (distance > 0.1f + radius) {
 lbl_8006DB74(&tmp);
 lbl_8006D848((distance - radius) / distance);
@@ -8725,9 +8638,6 @@ void fn_1_648D8(void) {
 /* fzgx:end fn_1_648D8 */
 
 /* fzgx:begin fn_1_648DC */
-/* retail loads the plain local copies (vx, vy, vz, nx, x) where they are assigned and keeps each in its own register */
-
-
 void fn_1_648DC(Effect648DC *effect) {
     Vec648DC normal;
     Vec648DC d;
@@ -8746,15 +8656,9 @@ void fn_1_648DC(Effect648DC *effect) {
     f32 side_weight;
     s16 rot_x;
     s16 rot_z;
-    register f32 nz;
-    register f32 ny;
-    register f32 nx;
-    register f32 vz;
-    register f32 vy;
-    register f32 vx;
     f32 dot;
     f32 x;
-    register f32 vdot;
+    f32 vdot;
 
     retain = 1.0f - effect->unk_88;
     effect->unk_48.x *= retain;
@@ -8770,7 +8674,7 @@ void fn_1_648DC(Effect648DC *effect) {
     effect->unk_54 += effect->unk_5a;
     effect->unk_56 += effect->unk_5c;
     effect->unk_58 += effect->unk_5e;
-    effect->unk_88 += (f32)(0.03f * (effect->unk_8c - effect->unk_88));
+    effect->unk_88 += (0.03f * (effect->unk_8c - effect->unk_88));
 
     checkpoint = fn_1_8C66C(effect->unk_18);
     if (fn_1_15578(&effect->unk_3c, &effect->unk_60, &out, &normal, 0x40005, &checkpoint, 1, 0, 0, 0) == 0) {
@@ -8791,22 +8695,16 @@ void fn_1_648DC(Effect648DC *effect) {
     }
     dot = mathutil_vec_dot_prod((Vec3 *)&normal, (Vec3 *)&d);
     if (dot < 0.025) {
-        depth = (f32)(surface->unk_14 * effect->unk_28) - dot;
+        depth = (surface->unk_14 * effect->unk_28) - dot;
         effect->unk_a0 = normal;
         effect->unk_2c = depth;
-        vx = effect->unk_48.x;
-        vy = effect->unk_48.y;
-        vz = effect->unk_48.z;
-        nx = normal.x;
-        ny = normal.y;
-        nz = normal.z;
-        MATHUTIL_DOT_3(vdot, vx, vy, vz, nx, ny, nz);
+        vdot = mathutil_vec_dot_prod((Vec3 *)&effect->unk_48, (Vec3 *)&normal);
         if (vdot < 0.0) {
             push = vdot;
             push *= -1.0;
-            effect->unk_48.x = vx + (f32)(push * nx);
-            effect->unk_48.y = effect->unk_48.y + (f32)(push * normal.y);
-            effect->unk_48.z = effect->unk_48.z + (f32)(push * normal.z);
+            effect->unk_48.x = effect->unk_48.x + (push * normal.x);
+            effect->unk_48.y = effect->unk_48.y + (push * normal.y);
+            effect->unk_48.z = effect->unk_48.z + (push * normal.z);
             effect->unk_48.x *= 0.8;
             effect->unk_48.y *= 0.8;
             effect->unk_48.z *= 0.8;
@@ -8815,9 +8713,9 @@ void fn_1_648DC(Effect648DC *effect) {
             } else {
                 push *= 0.3f;
             }
-            effect->unk_48.x = effect->unk_48.x + (f32)(push * normal.x);
-            effect->unk_48.y = effect->unk_48.y + (f32)(push * normal.y);
-            effect->unk_48.z = effect->unk_48.z + (f32)(push * normal.z);
+            effect->unk_48.x = effect->unk_48.x + (push * normal.x);
+            effect->unk_48.y = effect->unk_48.y + (push * normal.y);
+            effect->unk_48.z = effect->unk_48.z + (push * normal.z);
         }
 
         up.x = 0.0f;
@@ -8828,7 +8726,7 @@ void fn_1_648DC(Effect648DC *effect) {
         mathutil_mtxA_rotate_x(effect->unk_54);
         mathutil_mtxA_rotate_z(effect->unk_58);
         lbl_8006E1C0(&up, &up);
-        if ((f32)(up.x * normal.x) + (f32)(up.y * normal.y) + (f32)(up.z * normal.z) < 0.0) {
+        if ((up.x * normal.x) + (up.y * normal.y) + (up.z * normal.z) < 0.0) {
             side.x = -side.x;
             side.y = -side.y;
             side.z = -side.z;
@@ -8836,9 +8734,9 @@ void fn_1_648DC(Effect648DC *effect) {
         up_weight = 0.95f;
         x = side.x;
         side_weight = 0.05f;
-        up.x = (f32)(x * side_weight) + (f32)(up.x * up_weight);
-        up.y = (f32)(side.y * side_weight) + (f32)(up.y * up_weight);
-        up.z = (f32)(side.z * side_weight) + (f32)(up.z * up_weight);
+        up.x = (x * side_weight) + (up.x * up_weight);
+        up.y = (side.y * side_weight) + (up.y * up_weight);
+        up.z = (side.z * side_weight) + (up.z * up_weight);
         lbl_8006D668(&up);
         rot_x = effect->unk_54;
         rot_z = effect->unk_58;
@@ -8847,9 +8745,8 @@ void fn_1_648DC(Effect648DC *effect) {
         lbl_8006E1C0(&up, &up);
         effect->unk_54 = lbl_8006D24C(up.z, up.y);
         z = up.z;
-        len = z * z;
         y = up.y;
-        len += y * y;
+        len = mathutil_sum_of_sq_2(z, y);
         effect->unk_58 = -lbl_8006D24C(up.x, lbl_8006D0B4(len));
         effect->unk_5a >>= 2;
         effect->unk_5a += (effect->unk_54 - rot_x) >> 2;
@@ -8872,10 +8769,10 @@ void fn_1_64E1C(void * arg0) {
     struct { f32 a[3]; } loc_8;
     v0 = *(f32 *)((u8 *)arg0 + 44);
     v1 = *(u32 *)((u8 *)arg0 + 52);
-    loc_8.a[0] = (*(f32 *)((u8 *)arg0 + 60) + (f32)(v0 * *(f32 *)((u8 *)arg0 + 160)));
-    loc_8.a[1] = (*(f32 *)((u8 *)arg0 + 64) + (f32)(v0 * *(f32 *)((u8 *)arg0 + 164)));
+    loc_8.a[0] = (*(f32 *)((u8 *)arg0 + 60) + (v0 * *(f32 *)((u8 *)arg0 + 160)));
+    loc_8.a[1] = (*(f32 *)((u8 *)arg0 + 64) + (v0 * *(f32 *)((u8 *)arg0 + 164)));
     v2 = *(f32 *)((u8 *)arg0 + 68);
-    loc_8.a[2] = (v2 + (f32)(v0 * *(f32 *)((u8 *)arg0 + 168)));
+    loc_8.a[2] = (v2 + (v0 * *(f32 *)((u8 *)arg0 + 168)));
     v3 = *(f32 *)((u8 *)arg0 + 40);
     lbl_8006D9D8(&loc_8);
     mathutil_mtxA_rotate_y(*(s16 *)((u8 *)arg0 + 86));
@@ -8958,11 +8855,11 @@ void fn_1_64FB8(void *arg0) {
         offset=default_offset;
     }
     lbl_8006E1B0(&offset,p+0x3c);
-    *(f32 *)(p+0x28)=*(f32 *)(p+0x28)+(f32)(0.01f*(*(f32 *)(p+0x2c)-*(f32 *)(p+0x28)));
+    *(f32 *)(p+0x28)=*(f32 *)(p+0x28)+(0.01f*(*(f32 *)(p+0x2c)-*(f32 *)(p+0x28)));
     *(f32 *)(p+0xb4)=0.5f*(f32)*(s32 *)(p+0x10);
     random=(lbl_1_data_1D628)*1103515245u+12345u;
     lbl_1_data_1D628=random;
-    gain=0.8f+(f32)(0.2f*(((random>>16)&0x7fffu)/32767.0f));
+    gain=0.8f+(0.2f*(((random>>16)&0x7fffu)/32767.0f));
     *(f32 *)(p+0x1c)=(255.0f*(0.5f*(1.0f+gain)))/255.0f;
     {
         f32 spread=(136.0f*gain)/255.0f;
@@ -9039,7 +8936,7 @@ void fn_1_65424(fn_1_65424_EffectObject *object) {
     if (object->unk_10 == 0) {
         next = lbl_1_data_1D628 * 0x41C64E6D + 0x3039;
         lbl_1_data_1D628 = next;
-        object->unk_10 = (60.0f * (0.3f + (f32)(0.25f * (((next >> 16) & 0x7FFF) / 32767.0f))));
+        object->unk_10 = (60.0f * (0.3f + (0.25f * (((next >> 16) & 0x7FFF) / 32767.0f))));
     }
 }
 /* fzgx:end fn_1_65424 */
@@ -9075,7 +8972,7 @@ static inline void advance_particle654B0(Particle654B0 *p)
     p->rot[1] += p->rotVel[1];
     p->scale += p->scaleVel;
     p->halfAge = 0.5f * p->age;
-    p->damp = p->damp + (f32)(0.03f * (p->dampTarget - p->damp));
+    p->damp = p->damp + (0.03f * (p->dampTarget - p->damp));
 
 }
 
@@ -9090,13 +8987,13 @@ void fn_1_654B0(Particle654B0 *p)
     f32 fade;
 
     advance_particle654B0(p);
-    v = 0.8f + (f32)(0.2f * random_float654B0(effect_rand_step()));
+    v = 0.8f + (0.2f * random_float654B0(effect_rand_step()));
     p->r = 255.0f * (0.5f * (1.0f + v)) / 255.0f;
     p->g = 136.0f * v / 255.0f;
     p->b = 0.0f;
 
     if (p->age < 25) {
-        p->r *= fade = 1.0f - (1.0f + (f32)(-0.04f * p->age));
+        p->r *= fade = 1.0f - (1.0f + (-0.04f * p->age));
         p->g *= fade;
         p->b *= fade;
     }
@@ -9148,7 +9045,7 @@ void fn_1_65748(fn_1_65748_Event *event) {
     effect = event->unk_8;
     model = EFFECT_MODEL(EFFECT_MODEL_21);
     base = 0.1f * effect->unk_B4;
-    brightness = 255.0f * ((0.125f + (f32)(0.5f * base)) * (1.0f + (((lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41c64e6d + 0x3039) >> 16) & 0x7fff) / 32767.0f));
+    brightness = 255.0f * ((0.125f + (0.5f * base)) * (1.0f + (((lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41c64e6d + 0x3039) >> 16) & 0x7fff) / 32767.0f));
 
     fn_80074788(0);
     fn_80072864(0);
@@ -9183,7 +9080,7 @@ void fn_1_65748(fn_1_65748_Event *event) {
     radius = 2.0 * effect->unk_28;
     if (fn_1_54E34(&model->pos, radius) != 0) {
         psvec_set(&axis, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
-        dist = lbl_8006D0B4(effect_sum_sq(axis.x, axis.y, axis.z));
+        dist = lbl_8006D0B4(mathutil_sum_of_sq_3(axis.x, axis.y, axis.z));
         if (dist > 0.1f + radius) {
             lbl_8006DB74(mtx);
             lbl_8006D848((dist - radius) / dist);
@@ -9253,9 +9150,9 @@ void fn_1_65B5C(EffP *p) {
     } else {
         s32 n = p->i10;
         if (n < 40) {
-            p->f1c = p->f1c * (1.0f - (1.0f + (f32)(-0.025f * n)));
-            p->f20 = p->f20 * (1.0f - (1.0f + (f32)(-0.025f * n)));
-            p->f24 = p->f24 * (1.0f - (1.0f + (f32)(-0.025f * n)));
+            p->f1c = p->f1c * (1.0f - (1.0f + (-0.025f * n)));
+            p->f20 = p->f20 * (1.0f - (1.0f + (-0.025f * n)));
+            p->f24 = p->f24 * (1.0f - (1.0f + (-0.025f * n)));
         }
     }
 }
@@ -9276,7 +9173,7 @@ void fn_1_65CDC(struct Fn1_65CDC *self) {
 	lbl_8006D7B0();
 	mathutil_mtxA_rotate_z(self->value58);
 	psvec_set(v, *(f32 *)(LC_BASE + 0x2C), *(f32 *)(LC_BASE + 0x1C), *(f32 *)(LC_BASE + 0x0C));
-distance = lbl_8006D0B4(effect_sum_sq(v[0], v[1], v[2]));
+distance = lbl_8006D0B4(mathutil_sum_of_sq_3(v[0], v[1], v[2]));
 if (distance > 0.1f + radius) {
 		lbl_8006DB74(&tmp);
 		lbl_8006D848((distance - radius) / distance);
@@ -9419,7 +9316,7 @@ void fn_1_66254(fn_1_66254_output *output) {
     seed = *state;
     value = seed * 0x41c64e6d;
     value += 0x3039;
-    coordinate = 0.8f + (f32)(0.2f * (((value >> 16) & 0x7fff) / 32767.0f));
+    coordinate = 0.8f + (0.2f * (((value >> 16) & 0x7fff) / 32767.0f));
     *state = value;
     field_2c = 3.5f * coordinate;
     field_28 = 0.5f * coordinate;
@@ -9468,8 +9365,8 @@ static inline void effect_aux_jitter(f32 *v) {
     f32 x, y;
     x = effect_random();
     y = effect_random();
-    *v++ += (f32)(0.25f * (x - 0.5f));
-    *v += (f32)(0.25f * (y - 0.5f));
+    *v++ += (0.25f * (x - 0.5f));
+    *v += (0.25f * (y - 0.5f));
 }
 
 static inline f32 effect_scale(f32 v, f32 k) {
@@ -9520,13 +9417,7 @@ static inline void effect_emit(Fn662D8Effect *src) {
 
 
 static inline f32 effect_sqnorm(const Fn183D28Vec3 *v) {
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-    f32 result = x * x;
-    result = y * y + result;
-    result = z * z + result;
-    return result;
+    return effect_len_sq((Vec3 *)v);
 }
 
 void fn_1_662D8(Fn662D8Source *arg0) {
@@ -9562,7 +9453,7 @@ void fn_1_662D8(Fn662D8Source *arg0) {
         if (effect_rand() % 3 == 0) return;
     }
     v8 = arg0->unk_28;
-    arg0->unk_28 = v8 + (f32)(0.01f * (arg0->unk_2C - v8));
+    arg0->unk_28 = v8 + (0.01f * (arg0->unk_2C - v8));
     t5 = lbl_8006D0B4(effect_sqnorm(&arg0->velocity));
     v2 = t5;
     if (v2 < 0.0f) v2 = 0.0f;
@@ -9599,15 +9490,15 @@ void fn_1_662D8(Fn662D8Source *arg0) {
         py = effect.pos.y;
         pz = effect.pos.z;
         effect.vel = arg0->drift;
-        random_x = 60.0f * (0.9f + (f32)(0.6f * effect_random()));
+        random_x = 60.0f * (0.9f + (0.6f * effect_random()));
         effect.life = random_x;
         effect.vel.x += (f64)(spread * (effect_random() - 0.5));
         randvz = effect_random();
         effect.vel.z += (f64)(spread * (randvz - 0.5));
         velocity_factor = t4 / 2500.0f;
-        effect.vel.x += (f32)(((Fn183D28Vec3 *)&loc_44)->x * velocity_factor);
-        effect.vel.y += (f32)(((Fn183D28Vec3 *)&loc_44)->y * velocity_factor);
-        effect.vel.z += (f32)(((Fn183D28Vec3 *)&loc_44)->z * velocity_factor);
+        effect.vel.x += (((Fn183D28Vec3 *)&loc_44)->x * velocity_factor);
+        effect.vel.y += (((Fn183D28Vec3 *)&loc_44)->y * velocity_factor);
+        effect.vel.z += (((Fn183D28Vec3 *)&loc_44)->z * velocity_factor);
         effect.pos.x = px - effect.vel.x;
         effect.pos.y = py - effect.vel.y;
         effect.pos.z = pz - effect.vel.z;
@@ -9616,7 +9507,7 @@ void fn_1_662D8(Fn662D8Source *arg0) {
         clamped = speed_factor < 0.0 ? 0.0 : speed_factor > 2.5f ? 2.5f : speed_factor;
         effect.param_28 = 0.1 + clamped;
         effect.param_2C = 30.0 + (f64)(5.0 * effect_random());
-        size_factor = 0.8f + (f32)(0.2f * effect_random());
+        size_factor = 0.8f + (0.2f * effect_random());
         effect.color_x = (255.0f * (0.5f * (1.0f + size_factor))) / 255.0f;
         effect.color_y = (224.0f * size_factor) / 255.0f;
         effect.color_z = (176.0f * size_factor) / 255.0f;
@@ -9635,12 +9526,12 @@ void fn_1_662D8(Fn662D8Source *arg0) {
         effect.pos.x -= effect.vel.x;
         effect.pos.y -= effect.vel.y;
         effect.pos.z -= effect.vel.z;
-        size_factor = 0.8f + (f32)(0.2f * effect_random());
+        size_factor = 0.8f + (0.2f * effect_random());
         effect.param_2C = 3.5f * size_factor;
         clamped = speed_factor < 0.0 ? 0.0 : speed_factor > 2.5f ? 2.5f : speed_factor;
         effect.color_z = 0.0f;
         effect.param_28 = size_factor * (0.5 + clamped);
-        size_factor = 0.8f + (f32)(0.2f * effect_random());
+        size_factor = 0.8f + (0.2f * effect_random());
         effect.life = 22;
         effect.angle_z = effect_rand();
         effect.color_x = (255.0f * (0.5f * (1.0f + size_factor))) / 255.0f;
@@ -9656,11 +9547,11 @@ void fn_1_662D8(Fn662D8Source *arg0) {
     {
         angle_y = effect_rand();
         effect.angle_y = angle_y;
-        effect.unk_5A = (16.0f + (f32)(4096.0f * effect_random()));
-        effect.unk_5C = (16.0f + (f32)(4096.0f * effect_random()));
+        effect.unk_5A = (16.0f + (4096.0f * effect_random()));
+        effect.unk_5C = (16.0f + (4096.0f * effect_random()));
     }
-    effect.param_28 = 3.0f * (0.4f + (f32)(0.6f * effect_random2()));
-    effect.param_2C = 6.0f * (0.8f + (f32)(0.2f * effect_random2()));
+    effect.param_28 = 3.0f * (0.4f + (0.6f * effect_random2()));
+    effect.param_2C = 6.0f * (0.8f + (0.2f * effect_random2()));
     lbl_8006DC6C(&loc_5C);
     {
         f32 z, y, x;
@@ -9685,9 +9576,9 @@ void fn_1_662D8(Fn662D8Source *arg0) {
     effect.aux.z = arg0->drift.z;
     {
         effect_aux_jitter(&effect.aux.x);
-        effect.aux.z += (f32)(0.25f * (effect_random() - 0.5f));
+        effect.aux.z += (0.25f * (effect_random() - 0.5f));
         v9 = effect_size_random(effect_rand());
-        size_factor = 0.8f + (f32)(0.2f * v9);
+        size_factor = 0.8f + (0.2f * v9);
         effect.color_x = effect_scale((255.0f * (0.5f * (1.0f + size_factor))) / 255.0f, 1.0f);
         size_factor = (85.0f * size_factor) / 255.0f;
         effect.color_y = size_factor;
@@ -9696,9 +9587,9 @@ void fn_1_662D8(Fn662D8Source *arg0) {
 
     {
         mathutil_vec_cross_prod((Vec3 *)&arg0->drift, (Vec3 *)&effect.aux, (Vec3 *)&loc_14);
-        effect.direction.x = loc_14.x + (f32)(0.4f * (f32)(effect_random() - 0.5f));
-        effect.direction.y = loc_14.y + (f32)(0.4f * (f32)(effect_random() - 0.5f));
-        effect.direction.z = loc_14.z + (f32)(0.4f * (f32)(effect_random() - 0.5f));
+        effect.direction.x = loc_14.x + (0.4f * (effect_random() - 0.5f));
+        effect.direction.y = loc_14.y + (0.4f * (effect_random() - 0.5f));
+        effect.direction.z = loc_14.z + (0.4f * (effect_random() - 0.5f));
     }
     lbl_8006D668((Sig_fn_8006FA24_Basis *)&effect.direction);
     effect.unk_AC = 24;
@@ -9732,7 +9623,7 @@ void fn_1_67294(Obj_67294 *arg0)
 	lbl_8006D9D8(&t->unk_3C);
 	lbl_8006D7B0();
 	psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-	d = lbl_8006D0B4(effect_sum_sq(v.x, v.y, v.z));
+	d = lbl_8006D0B4(mathutil_sum_of_sq_3(v.x, v.y, v.z));
 	if (d > 0.1f + a) {
 		lbl_8006DB74(&o);
 		lbl_8006D848((d - a) / d);
@@ -9899,13 +9790,13 @@ void fn_1_67680(void *arg0) {
     F(arg0,76)+= -0.015;
     psvec_add((u8 *)arg0+60,(u8 *)arg0+72,(u8 *)arg0+60);
     v3=F(arg0,136);
-    F(arg0,136)=v3+(f32)(0.03f*(F(arg0,140)-v3));
+    F(arg0,136)=v3+(0.03f*(F(arg0,140)-v3));
     if(I(arg0,16)<40) F(arg0,180)=(F(arg0,180)*(I(arg0,16)/40.0f));
     n=I(arg0,16);
     if(n<40) {
         /* the fade factor is re-spelled per component: MWCC CSEs the register-only expression */
-        F(arg0,28)*=1.0f-(f32)(1.0f+(f32)(-0.025f*n));
-        F(arg0,32)*=1.0f-(f32)(1.0f+(f32)(-0.025f*n));
+        F(arg0,28)*=1.0f-(1.0f+(-0.025f*n));
+        F(arg0,32)*=1.0f-(1.0f+(-0.025f*n));
         F(arg0,36)*=1.0f-(1.0f+(-0.025f*n));
     }
     t0=fn_1_86254(S(arg0,24));
@@ -9917,16 +9808,16 @@ void fn_1_67680(void *arg0) {
     for(v16=1;v16>0;v16--) {
         V(loc_8,60)=V(arg0,60);
         V(loc_8,72)=V(arg0,72);
-        I(loc_8,16)=(F(arg0,180)*(60.0f*(0.5f+(f32)(0.2f*frand()))));
+        I(loc_8,16)=(F(arg0,180)*(60.0f*(0.5f+(0.2f*frand()))));
         F(loc_8,72)*=0.9f;
         F(loc_8,76)*=0.9f;
         F(loc_8,80)*=0.9f;
         F(loc_8,60)-=F(loc_8,72);
         F(loc_8,64)-=F(loc_8,76);
         F(loc_8,68)-=F(loc_8,80);
-        F(loc_8,40)=F(arg0,40)*(F(arg0,180)*(0.3f+(f32)(0.2f*frand())));
+        F(loc_8,40)=F(arg0,40)*(F(arg0,180)*(0.3f+(0.2f*frand())));
         F(loc_8,44)=F(arg0,40)*(F(arg0,180)*(10.0+(5.0f*frand())));
-        v42=0.8f+(f32)(0.2f*frand());
+        v42=0.8f+(0.2f*frand());
         F(loc_8,28)=(255.0f*(0.5f*(1.0f+v42)))/255.0f;
         F(loc_8,32)=(224.0f*v42)/255.0f;
         F(loc_8,36)=(176.0f*v42)/255.0f;
@@ -9964,7 +9855,7 @@ void fn_1_67D0C(Obj_67D0C *arg0)
 	lbl_8006D9D8(&t->unk_3C);
 	lbl_8006D7B0();
 	psvec_set(&v, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
-	d = lbl_8006D0B4(effect_sum_sq(v.x, v.y, v.z));
+	d = lbl_8006D0B4(mathutil_sum_of_sq_3(v.x, v.y, v.z));
 	if (d > 0.1f + a) {
 		lbl_8006DB74(&o);
 		lbl_8006D848((d - a) / d);
@@ -10020,8 +9911,8 @@ void fn_1_67F20(Fn167F20 *obj) {
     obj->value40 += obj->value4c;
     obj->value44 += obj->value50;
     obj->valueae += obj->valueac;
-    obj->value88 += (f32)(0.05f * (obj->value8c - obj->value88));
-    obj->value28 += (f32)(0.01f * (obj->value2c - obj->value28));
+    obj->value88 += (0.05f * (obj->value8c - obj->value88));
+    obj->value28 += (0.01f * (obj->value2c - obj->value28));
     if (obj->state < 0x1e) {
         f32 rate = 0.01f;
         obj->value1c = -obj->value1c * rate;
