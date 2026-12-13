@@ -381,19 +381,15 @@ int mfCiGetFileSize(const char *filename) {
     return file_size;
 }
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off to the end of the file keeps
- * mfCiExecServer's `li r0,0; cmpwi r0,40` remnant of its empty 40-handle loop. Without it the body is a
- * bare blr (30 diff lines); while-loop, unsigned and stack-held counters and handle-scanning bodies give 30-44. */
-#pragma opt_propagation off
-
 void mfCiEntryErrFunc(CvFsErrorCallback callback, void *object) {
     lbl_80190178 = callback;
     lbl_8019017C = object;
 }
 
 void mfCiExecServer(void) {
-    int i;
-    for (i = 0; i < 40; i++) {
+    s32 i;
+
+    for (i = 0; i < MFCI_MAX_HANDLES; i++) {
     }
 }
 
