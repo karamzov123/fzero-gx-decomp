@@ -5478,8 +5478,14 @@
       "AIRegisterDMACallback"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
-    "mw_version": "GC/1.2.5n"
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
+    "mw_version": "GC/1.2.5n",
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "AIInitDMA",
+        ".sbss": "lbl_801A69A0"
+      }
+    }
   },
   {
     "module": "main",
