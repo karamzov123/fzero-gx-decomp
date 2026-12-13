@@ -5,10 +5,10 @@
 
 /* Bit n of a flag word, as 0 or 1. Bit 0 is the least significant bit.
  *
- * REVIEW NOTE (accepted for now): FLAG_BIT is a reconstruction. The name is ours: no retail string or
- * symbol gives the original one. Against it: Super Monkey Ball, from the same studio and engine but an
- * older compiler, tests its pads and flags with plain masks. Evidence that this game had a macro on the
- * CodeWarrior __rlwinm intrinsic:
+ * WARNING: compiler-diff device, not original code. Super Monkey Ball, from the same studio and engine but
+ * an older compiler, tests its pads and flags with plain masks, and no retail string or symbol names a
+ * macro like this one (the name is ours). It stands in for a test no plain C spelling has matched yet.
+ * Evidence the other way, for whoever revisits it:
  * - Retail reads the bit with a one-bit rlwinm (lwz or lhz, then rlwinm rD, rS, 32 - n, 31, 31). A plain
  *   `(x >> n) & 1` becomes a mask test once two or more tests of the same variable share the value.
  * - After the test, retail loads other globals again. GC/1.3.2 treats the intrinsic like a call, so it
