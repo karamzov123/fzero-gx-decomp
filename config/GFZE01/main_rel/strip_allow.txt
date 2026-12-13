@@ -122,3 +122,10 @@ fn_1_10AF0_shake  # live_camera.c, inlined one time in fn_1_10AF0
 fn_1_CFF94  # enemy_ctrl_b.c, GFZJ01 only: static there and inlined one time in fn_1_D0428
 fn_1_A5F44  # prog.c, PAL only: the progressive scan prompt PAL no longer calls (its strings and tables are in the retail data)
 fn_1_A6480  # prog.c, PAL only: the input half of the same prompt
+to_wide  # sel_static_disp_c.c, static helper USA and PAL; inlined in fn_1_14C35C (out-of-line copy stripped)
+change_mode  # sel_static_disp_c.c, static helper inlined wherever a list opens (out-of-line copy stripped)
+scroll_to_place  # sel_static_disp_c.c, static helper inlined wherever a list opens (out-of-line copy stripped)
+jump_to_place  # sel_static_disp_c.c, static helper inlined wherever a list opens (out-of-line copy stripped)
+open_race_places  # sel_static_disp_c.c, static helper inlined in fn_1_14A328 and the replay functions (out-of-line copy stripped)
+open_series_places  # sel_static_disp_c.c, static helper inlined in the series functions (out-of-line copy stripped)
+load_emblems  # sel_static_disp_d.c, static helper inlined in fn_1_1502BC (out-of-line copy stripped)

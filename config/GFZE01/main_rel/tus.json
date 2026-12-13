@@ -4753,7 +4753,7 @@
       "file": "sel_static_disp_b.c",
       "text": [
         1319136,
-        1351720
+        1351692
       ],
       "data_sec": 5,
       "data": [
@@ -4805,11 +4805,10 @@
         "fn_1_149FB4",
         "fn_1_14A000",
         "fn_1_14A004",
-        "fn_1_14A008",
-        "fn_1_14A00C"
+        "fn_1_14A008"
       ],
       "confidence": {
-        "text+data": 45,
+        "text+data": 44,
         "text-range": 0,
         "data-vote": 0
       }
@@ -4817,16 +4816,17 @@
     {
       "file": "sel_static_disp_c.c",
       "text": [
-        1351720,
-        1377536
+        1351692,
+        1365452
       ],
       "data_sec": 5,
       "data": [
         272504,
-        287688
+        278136
       ],
       "anchor_refs": [],
       "functions": [
+        "fn_1_14A00C",
         "fn_1_14A028",
         "fn_1_14A17C",
         "fn_1_14A1AC",
@@ -4872,7 +4872,28 @@
         "fn_1_14CA48",
         "fn_1_14CA4C",
         "fn_1_14CAC8",
-        "fn_1_14CEB8",
+        "fn_1_14CEB8"
+      ],
+      "confidence": {
+        "text+data": 47,
+        "text-range": 0,
+        "data-vote": 0
+      },
+      "notes": "Name unknown. Standings, replay and name entry displays: .rodata 0x9828..0x99D8, .data 0x42878..0x43E78, .bss 0x8E518..0x8E6B0. Compiles as one unit in the three versions with every literal, string and table in retail order; fn_1_14D5CC, the next function, opens a file with its own literals and s32 conversion constant (0xB8D0, against 0x99B0 here)."
+    },
+    {
+      "file": "sel_static_disp_d.c",
+      "text": [
+        1365452,
+        1377536
+      ],
+      "data_sec": 5,
+      "data": [
+        278136,
+        287688
+      ],
+      "anchor_refs": [],
+      "functions": [
         "fn_1_14D5CC",
         "fn_1_14D670",
         "fn_1_14D6D8",
@@ -4931,10 +4952,11 @@
         "fn_1_150464"
       ],
       "confidence": {
-        "text+data": 102,
+        "text+data": 56,
         "text-range": 0,
         "data-vote": 0
-      }
+      },
+      "notes": "Name unknown. Custom machine parts: .rodata 0x99D8..0xCF40, .data 0x43E78..0x463C8, .bss 0x8E6B0..0x8ED88. Compiles as one unit in the three versions with every literal, string and table in retail order."
     },
     {
       "file": "bg_aur.c",
@@ -4976,7 +4998,7 @@
         "text-range": 0,
         "data-vote": 0
       },
-      "notes": "Retail background handler table lbl_1_data_2A9B8 lists fn_1_150500, 150518, 150570, 1505B4, 150574, 150608, 150650, 151764 and 15176C (.data 0x2ADEC..0x2AE0C); 150654-151668 are called only from them, 15176C names \"bg_aur.c\" (.data 0x463C8). The file compiles as one unit and reproduces .rodata 0xCF40..0xD048 (literal pool, including 22 literals of stripped code) and .data 0x463C8..0x46408. fn_1_150464 (called from fn_1_7F3AC/7F658) stays in sel_static_disp_c.c."
+      "notes": "Retail background handler table lbl_1_data_2A9B8 lists fn_1_150500, 150518, 150570, 1505B4, 150574, 150608, 150650, 151764 and 15176C (.data 0x2ADEC..0x2AE0C); 150654-151668 are called only from them, 15176C names \"bg_aur.c\" (.data 0x463C8). The file compiles as one unit and reproduces .rodata 0xCF40..0xD048 (literal pool, including 22 literals of stripped code) and .data 0x463C8..0x46408. fn_1_150464 (called from fn_1_7F3AC/7F658) belongs to sel_static_disp_d.c."
     },
     {
       "file": "bg_aur_b.c",
