@@ -3639,7 +3639,7 @@ static inline f32 effect_len_sq(Vec3 *v) {
 }
 
 /* fzgx:begin fn_1_584AC */
-u32 fn_1_584AC(void) {
+u16 fn_1_584AC(void) {
     lbl_1_data_1D628 = lbl_1_data_1D628 * 0x41C64E6D + 0x3039;
     return (lbl_1_data_1D628 >> 16) & 0x7FFF;
 }
@@ -8942,32 +8942,29 @@ void fn_1_65424(fn_1_65424_EffectObject *object) {
 /* fzgx:end fn_1_65424 */
 
 /* fzgx:begin fn_1_654B0 */
-/* Advances the shared linear congruential generator. */
+static inline void vec_scale654B0(Vec3 *v, f32 k)
+{
+    v->x *= k;
+    v->y *= k;
+    v->z *= k;
+}
 
-
-
+static inline void vec_add654B0(Vec3 *a, Vec3 *b, Vec3 *out)
+{
+    out->x = a->x + b->x;
+    out->y = a->y + b->y;
+    out->z = a->z + b->z;
+}
 
 static inline void advance_particle654B0(Particle654B0 *p)
 {
-    /* WARNING: compiler-diff device, not original code: pointer carrier reloaded at each use (120 diff lines without it; the opt_common_subs pragma is not needed) */
-    f32 * fzgx_live;
     f32 keep;
 
     keep = 1.0f - p->damp;
-    fzgx_live = p->vel;
-    fzgx_live[0] *= keep;
-    fzgx_live = p->vel;
-    fzgx_live[1] *= keep;
-    fzgx_live = p->vel;
-    fzgx_live[2] *= keep;
+    vec_scale654B0((Vec3 *)p->vel, keep);
     p->rotVel[0] *= 0.98f;
     p->rotVel[1] *= 0.98f;
-    fzgx_live = p->vel;
-    p->pos[0] += fzgx_live[0];
-    fzgx_live = p->vel;
-    p->pos[1] += fzgx_live[1];
-    fzgx_live = p->vel;
-    p->pos[2] += fzgx_live[2];
+    vec_add654B0((Vec3 *)p->pos, (Vec3 *)p->vel, (Vec3 *)p->pos);
     p->rot[0] += p->rotVel[0];
     p->rot[1] += p->rotVel[1];
     p->scale += p->scaleVel;
@@ -9345,18 +9342,12 @@ void fn_1_662D4(void) {
 
 /* end game/main_rel/car_types.h */
 
-/* WARNING: compiler-diff device, not original code: private copy of fn_1_584AC (a call to it: 158 words; effect_rand_step: 141, the third aux sample's conversion is scheduled above the aux.y store) */
-static inline u16 effect_rand(void) {
-    lbl_1_data_1D628 = lbl_1_data_1D628 * 1103515245 + 12345;
-    return (lbl_1_data_1D628 >> 16) & 0x7FFF;
-}
-
 static inline s32 effect_rand2(void) {
     lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 13259;
     return (lbl_801A63C0 >> 16) & 0x7FFF;
 }
 
-#define effect_random() ((f32)effect_rand() / 32767.0f)
+#define effect_random() ((f32)fn_1_584AC() / 32767.0f)
 
 #define effect_random2() ((f32)effect_rand2() / 32767.0f)
 
@@ -9448,9 +9439,9 @@ void fn_1_662D8(Fn662D8Source *arg0) {
     fn_1_8658C(v0, &loc_2C);
     t4 = fn_1_8652C(arg0->car);
     if (t4 < 100.0f) {
-        if (effect_rand() % 3 != 0) return;
+        if (fn_1_584AC() % 3 != 0) return;
     } else {
-        if (effect_rand() % 3 == 0) return;
+        if (fn_1_584AC() % 3 == 0) return;
     }
     v8 = arg0->unk_28;
     arg0->unk_28 = v8 + (0.01f * (arg0->unk_2C - v8));
@@ -9533,7 +9524,7 @@ void fn_1_662D8(Fn662D8Source *arg0) {
         effect.param_28 = size_factor * (0.5 + clamped);
         size_factor = 0.8f + (0.2f * effect_random());
         effect.life = 22;
-        effect.angle_z = effect_rand();
+        effect.angle_z = fn_1_584AC();
         effect.color_x = (255.0f * (0.5f * (1.0f + size_factor))) / 255.0f;
         effect.color_y = (136.0f * size_factor) / 255.0f;
         effect_emit(&effect);
@@ -9543,9 +9534,9 @@ void fn_1_662D8(Fn662D8Source *arg0) {
     effect.car = arg0->car;
     effect.type = 16;
     effect.mode = 1;
-    effect.angle_x = effect_rand();
+    effect.angle_x = fn_1_584AC();
     {
-        angle_y = effect_rand();
+        angle_y = fn_1_584AC();
         effect.angle_y = angle_y;
         effect.unk_5A = (16.0f + (4096.0f * effect_random()));
         effect.unk_5C = (16.0f + (4096.0f * effect_random()));
@@ -9577,7 +9568,7 @@ void fn_1_662D8(Fn662D8Source *arg0) {
     {
         effect_aux_jitter(&effect.aux.x);
         effect.aux.z += (0.25f * (effect_random() - 0.5f));
-        v9 = effect_size_random(effect_rand());
+        v9 = effect_size_random(fn_1_584AC());
         size_factor = 0.8f + (0.2f * v9);
         effect.color_x = effect_scale((255.0f * (0.5f * (1.0f + size_factor))) / 255.0f, 1.0f);
         size_factor = (85.0f * size_factor) / 255.0f;
