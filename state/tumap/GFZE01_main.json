@@ -2575,21 +2575,21 @@
         "8003E9EC"
       ],
       "functions": [
-        "fn_8003D4E0",
-        "fn_8003D588",
-        "fn_8003D690",
-        "fn_8003D698",
-        "fn_8003D918",
-        "fn_8003DB54",
-        "fn_8003DBA0",
-        "fn_8003DC50",
-        "fn_8003DD48",
-        "fn_8003DFF8",
-        "fn_8003E13C",
-        "fn_8003E284",
-        "fn_8003E344",
-        "fn_8003E8CC",
-        "fn_8003E958"
+        "PERFResetAllMemMetrics",
+        "PERFGetAllMemMetrics",
+        "PERFSetDrawSyncCallback",
+        "PERFTokenCallback",
+        "PERFInit",
+        "PERFSetEvent",
+        "PERFStartFrame",
+        "PERFEndFrame",
+        "PERFEventStart",
+        "PERFEventEnd",
+        "PERFStartAutoSample",
+        "PERFEndAutoSample",
+        "PERFTimerCallback",
+        "PERFStartAutoSampling",
+        "PERFStopAutoSampling"
       ],
       "how": {
         "sdk-order": 16
@@ -2603,13 +2603,13 @@
         "80041164"
       ],
       "functions": [
-        "fn_8003E9EC",
-        "fn_8003EAE4",
-        "fn_8003EC44",
-        "fn_8003F834",
-        "fn_8003FF88",
-        "fn_800410A4",
-        "fn_8004115C"
+        "__PERFDrawInit",
+        "PERFPreDraw",
+        "DrawBWBar",
+        "DrawKey",
+        "PERFDumpScreen",
+        "PERFPostDraw",
+        "PERFSetDrawBWBarKey"
       ],
       "how": {
         "sdk-order": 6

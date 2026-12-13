@@ -162,7 +162,7 @@ u32 __OSCoreClock : (0x80000000 + 0xFC);
 /* fzgx-allow: A1 SDK absolute-addressed GX write-gather pipe */
 volatile PerfWGPipe __GXWGFifo : FZGX_ADDR_GXFIFO;
 
-void fn_8003E9EC(u32 arg0) {
+void __PERFDrawInit(u32 arg0) {
     u32 counter;
 
     PSMTXIdentity(&lbl_80178C18);
@@ -186,7 +186,7 @@ void fn_8003E9EC(u32 arg0) {
 }
 
 
-void fn_8003EAE4(void) {
+void PERFPreDraw(void) {
     u32 i;
     u32 j;
     PerfDrawState *p = &lbl_80178C18;
@@ -250,7 +250,7 @@ static inline f32 fn_8003EC44_Fabs(f32 x) {
         __GXWGFifo.F32 = -1.0f;        \
     } while (0)
 
-void fn_8003EC44(PerfRecord *s) {
+void DrawBWBar(PerfRecord *s) {
     u32 delta;
     u32 interval;
     f32 bwscale;
@@ -394,7 +394,7 @@ void fn_8003EC44(PerfRecord *s) {
 }
 
 
-void fn_8003F834(void) {
+void DrawKey(void) {
     u32 delta;
     u32 foo[2];
     f32 bwscale;
@@ -489,7 +489,7 @@ static inline void position(f32 x, f32 y, f32 z) {
 
 #define DATA(n) (*(f32 *)(p_lbl_8012B658 + (n)))
 
-void fn_8003FF88(void) {
+void PERFDumpScreen(void) {
     u8 *p_lbl_8012B658;
     PerfRecord *records;
     PerfRecord *record;
@@ -594,7 +594,7 @@ void fn_8003FF88(void) {
             record = &records[i];
             id = record->id;
             if (id == 0xFF) {
-                fn_8003EC44(record);
+                DrawBWBar(record);
             } else {
                 desc = &lbl_801A6C48[id];
                 switch (desc->type) {
@@ -621,7 +621,7 @@ void fn_8003FF88(void) {
                             fn_8003462C(0xA8, 0, 2);
                             position(fn_8003EC44_Coord(record->valueC), lbl_801A6C64, -1.0f);
                             position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
-                            fn_8003EC44(record);
+                            DrawBWBar(record);
                             fn_80035828(4, lbl_801A65AC);
                             GXSetLineWidth(6, 0);
                             fn_8003462C(0xA8, 0, 4);
@@ -635,7 +635,7 @@ void fn_8003FF88(void) {
                             fn_8003462C(0xA8, 0, 2);
                             position(fn_8003EC44_Coord(record->value1C), lbl_801A6C64, -1.0f);
                             position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
-                            fn_8003EC44(record);
+                            DrawBWBar(record);
                             fn_80035828(4, lbl_801A65AC);
                             GXSetLineWidth(6, 0);
                             fn_8003462C(0xA8, 0, 4);
@@ -670,26 +670,26 @@ void fn_8003FF88(void) {
                         fn_8003462C(0xA8, 0, 2);
                         position(fn_8003EC44_Coord(record->valueC), lbl_801A6C64, -1.0f);
                         position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
-                        fn_8003EC44(record);
+                        DrawBWBar(record);
                     } else {
                         fn_80035828(4, lbl_801A65A4);
                         GXSetLineWidth(32, 0);
                         fn_8003462C(0xA8, 0, 2);
                         position(fn_8003EC44_Coord(record->value1C), lbl_801A6C64, -1.0f);
                         position(fn_8003EC44_Coord(record->value10), lbl_801A6C64, -1.0f);
-                        fn_8003EC44(record);
+                        DrawBWBar(record);
                     }
                     break;
                 }
             }
         }
         if ((s32)lbl_801A6C6C != 0) {
-            fn_8003F834();
+            DrawKey();
         }
     }
 }
 
-void fn_800410A4(void) {
+void PERFPostDraw(void) {
     PerfDrawState *p = &lbl_80178C18;
 
     p->mProj[0][0] = 0.0f;
@@ -719,6 +719,6 @@ void fn_800410A4(void) {
     lbl_801A6C74();
 }
 
-void fn_8004115C(u32 arg0) {
+void PERFSetDrawBWBarKey(u32 arg0) {
     lbl_801A6C6C = arg0;
 }

@@ -23666,7 +23666,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003D4E0",
+   "symbol": "PERFResetAllMemMetrics",
    "module": "main",
    "unit": "dol/perf/perf.c",
    "addr": 2147734752,
@@ -23683,7 +23683,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003D588",
+   "symbol": "PERFGetAllMemMetrics",
    "module": "main",
    "unit": "dol/perf/perf.c",
    "addr": 2147734920,
@@ -23700,7 +23700,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003D690",
+   "symbol": "PERFSetDrawSyncCallback",
    "module": "main",
    "unit": "dol/perf/perf.c",
    "addr": 2147735184,
@@ -23717,7 +23717,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003D698",
+   "symbol": "PERFTokenCallback",
    "module": "main",
    "unit": "dol/perf/perf.c",
    "addr": 2147735192,
@@ -23734,7 +23734,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003D918",
+   "symbol": "PERFInit",
    "module": "main",
    "unit": "dol/perf/perf.c",
    "addr": 2147735832,
@@ -23751,7 +23751,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003DB54",
+   "symbol": "PERFSetEvent",
    "module": "main",
    "unit": "dol/perf/perf.c",
    "addr": 2147736404,
@@ -23768,7 +23768,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003DBA0",
+   "symbol": "PERFStartFrame",
    "module": "main",
    "unit": "dol/perf/perf.c",
    "addr": 2147736480,
@@ -23785,7 +23785,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003DC50",
+   "symbol": "PERFEndFrame",
    "module": "main",
    "unit": "dol/perf/perf.c",
    "addr": 2147736656,
@@ -23802,7 +23802,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003DD48",
+   "symbol": "PERFEventStart",
    "module": "main",
    "unit": "dol/perf/perf.c",
    "addr": 2147736904,
@@ -23819,7 +23819,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003DFF8",
+   "symbol": "PERFEventEnd",
    "module": "main",
    "unit": "dol/perf/perf.c",
    "addr": 2147737592,
@@ -23836,7 +23836,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003E13C",
+   "symbol": "PERFStartAutoSample",
    "module": "main",
    "unit": "dol/perf/perf.c",
    "addr": 2147737916,
@@ -23853,7 +23853,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003E284",
+   "symbol": "PERFEndAutoSample",
    "module": "main",
    "unit": "dol/perf/perf.c",
    "addr": 2147738244,
@@ -23870,7 +23870,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003E344",
+   "symbol": "PERFTimerCallback",
    "module": "main",
    "unit": "dol/perf/perf.c",
    "addr": 2147738436,
@@ -23887,7 +23887,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003E8CC",
+   "symbol": "PERFStartAutoSampling",
    "module": "main",
    "unit": "dol/perf/perf.c",
    "addr": 2147739852,
@@ -23904,7 +23904,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003E958",
+   "symbol": "PERFStopAutoSampling",
    "module": "main",
    "unit": "dol/perf/perf.c",
    "addr": 2147739992,
@@ -23921,7 +23921,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003E9EC",
+   "symbol": "__PERFDrawInit",
    "module": "main",
    "unit": "dol/perf/perfdraw.c",
    "addr": 2147740140,
@@ -23938,7 +23938,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003EAE4",
+   "symbol": "PERFPreDraw",
    "module": "main",
    "unit": "dol/perf/perfdraw.c",
    "addr": 2147740388,
@@ -23955,7 +23955,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003EC44",
+   "symbol": "DrawBWBar",
    "module": "main",
    "unit": "dol/perf/perfdraw.c",
    "addr": 2147740740,
@@ -23972,7 +23972,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003F834",
+   "symbol": "DrawKey",
    "module": "main",
    "unit": "dol/perf/perfdraw.c",
    "addr": 2147743796,
@@ -23989,7 +23989,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8003FF88",
+   "symbol": "PERFDumpScreen",
    "module": "main",
    "unit": "dol/perf/perfdraw.c",
    "addr": 2147745672,
@@ -24006,7 +24006,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800410A4",
+   "symbol": "PERFPostDraw",
    "module": "main",
    "unit": "dol/perf/perfdraw.c",
    "addr": 2147750052,
@@ -24023,7 +24023,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8004115C",
+   "symbol": "PERFSetDrawBWBarKey",
    "module": "main",
    "unit": "dol/perf/perfdraw.c",
    "addr": 2147750236,
@@ -225463,7 +225463,7 @@
   },
   {
    "id": 4779,
-   "symbol": "fn_8003DB54",
+   "symbol": "PERFSetEvent",
    "agent": "dol1-codex-125",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -227248,7 +227248,7 @@
   },
   {
    "id": 4864,
-   "symbol": "fn_8003DBA0",
+   "symbol": "PERFStartFrame",
    "agent": "dol1-codex-211",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -228676,7 +228676,7 @@
   },
   {
    "id": 4932,
-   "symbol": "fn_8003DFF8",
+   "symbol": "PERFEventEnd",
    "agent": "dol1-codex-277",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -239995,7 +239995,7 @@
   },
   {
    "id": 5471,
-   "symbol": "fn_8003D690",
+   "symbol": "PERFSetDrawSyncCallback",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -240016,7 +240016,7 @@
   },
   {
    "id": 5472,
-   "symbol": "fn_8004115C",
+   "symbol": "PERFSetDrawBWBarKey",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -241822,7 +241822,7 @@
   },
   {
    "id": 5558,
-   "symbol": "fn_8003D690",
+   "symbol": "PERFSetDrawSyncCallback",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -241843,7 +241843,7 @@
   },
   {
    "id": 5559,
-   "symbol": "fn_8004115C",
+   "symbol": "PERFSetDrawBWBarKey",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -242998,7 +242998,7 @@
   },
   {
    "id": 5614,
-   "symbol": "fn_8003D690",
+   "symbol": "PERFSetDrawSyncCallback",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -243019,7 +243019,7 @@
   },
   {
    "id": 5615,
-   "symbol": "fn_8004115C",
+   "symbol": "PERFSetDrawBWBarKey",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -243124,7 +243124,7 @@
   },
   {
    "id": 5620,
-   "symbol": "fn_8003D690",
+   "symbol": "PERFSetDrawSyncCallback",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -243145,7 +243145,7 @@
   },
   {
    "id": 5621,
-   "symbol": "fn_8004115C",
+   "symbol": "PERFSetDrawBWBarKey",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -264124,7 +264124,7 @@
   },
   {
    "id": 6620,
-   "symbol": "fn_8003D4E0",
+   "symbol": "PERFResetAllMemMetrics",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -269584,7 +269584,7 @@
   },
   {
    "id": 6880,
-   "symbol": "fn_8003D918",
+   "symbol": "PERFInit",
    "agent": "stmw1-codex-183",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -281554,7 +281554,7 @@
   },
   {
    "id": 7450,
-   "symbol": "fn_8003DC50",
+   "symbol": "PERFEndFrame",
    "agent": "small1-codex-405",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -281575,7 +281575,7 @@
   },
   {
    "id": 7451,
-   "symbol": "fn_8003E284",
+   "symbol": "PERFEndAutoSample",
    "agent": "small1-codex-406",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -281596,7 +281596,7 @@
   },
   {
    "id": 7452,
-   "symbol": "fn_8003E8CC",
+   "symbol": "PERFStartAutoSampling",
    "agent": "small1-codex-407",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -281617,7 +281617,7 @@
   },
   {
    "id": 7453,
-   "symbol": "fn_8003E9EC",
+   "symbol": "__PERFDrawInit",
    "agent": "small1-codex-409",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -281638,7 +281638,7 @@
   },
   {
    "id": 7454,
-   "symbol": "fn_8003E958",
+   "symbol": "PERFStopAutoSampling",
    "agent": "small1-codex-408",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -281659,7 +281659,7 @@
   },
   {
    "id": 7455,
-   "symbol": "fn_800410A4",
+   "symbol": "PERFPostDraw",
    "agent": "small1-codex-410",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -297010,7 +297010,7 @@
   },
   {
    "id": 8186,
-   "symbol": "fn_8003DB54",
+   "symbol": "PERFSetEvent",
    "agent": "luna128b-codex-154",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -318031,7 +318031,7 @@
   },
   {
    "id": 9187,
-   "symbol": "fn_8003DB54",
+   "symbol": "PERFSetEvent",
    "agent": "near95-under500-20260910-001452-codex-62",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -320593,7 +320593,7 @@
   },
   {
    "id": 9309,
-   "symbol": "fn_8003E8CC",
+   "symbol": "PERFStartAutoSampling",
    "agent": "near95-under500-20260910-001452-codex-186",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -324541,7 +324541,7 @@
   },
   {
    "id": 9497,
-   "symbol": "fn_8003DB54",
+   "symbol": "PERFSetEvent",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-62",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -327544,7 +327544,7 @@
   },
   {
    "id": 9640,
-   "symbol": "fn_8003E8CC",
+   "symbol": "PERFStartAutoSampling",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-186",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -336091,7 +336091,7 @@
   },
   {
    "id": 10047,
-   "symbol": "fn_8003D588",
+   "symbol": "PERFGetAllMemMetrics",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-18",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -336742,7 +336742,7 @@
   },
   {
    "id": 10078,
-   "symbol": "fn_8003EAE4",
+   "symbol": "PERFPreDraw",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-74",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -337792,7 +337792,7 @@
   },
   {
    "id": 10128,
-   "symbol": "fn_8003E13C",
+   "symbol": "PERFStartAutoSample",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-61",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -343189,7 +343189,7 @@
   },
   {
    "id": 10385,
-   "symbol": "fn_8003EAE4",
+   "symbol": "PERFPreDraw",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-189",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -343861,7 +343861,7 @@
   },
   {
    "id": 10417,
-   "symbol": "fn_8003E13C",
+   "symbol": "PERFStartAutoSample",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-219",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -345352,7 +345352,7 @@
   },
   {
    "id": 10488,
-   "symbol": "fn_8003D588",
+   "symbol": "PERFGetAllMemMetrics",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-290",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -348250,7 +348250,7 @@
   },
   {
    "id": 10626,
-   "symbol": "fn_8003DBA0",
+   "symbol": "PERFStartFrame",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-413",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -352156,7 +352156,7 @@
   },
   {
    "id": 10812,
-   "symbol": "fn_8003DB54",
+   "symbol": "PERFSetEvent",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-561",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -357931,7 +357931,7 @@
   },
   {
    "id": 11087,
-   "symbol": "fn_8003D588",
+   "symbol": "PERFGetAllMemMetrics",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-241",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -359884,7 +359884,7 @@
   },
   {
    "id": 11180,
-   "symbol": "fn_8003DBA0",
+   "symbol": "PERFStartFrame",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-334",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -362152,7 +362152,7 @@
   },
   {
    "id": 11288,
-   "symbol": "fn_8003DB54",
+   "symbol": "PERFSetEvent",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-442",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -363370,7 +363370,7 @@
   },
   {
    "id": 11346,
-   "symbol": "fn_8003FF88",
+   "symbol": "PERFDumpScreen",
    "agent": "deepseek-largest50-max-20260910-codex-39",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -365470,7 +365470,7 @@
   },
   {
    "id": 11446,
-   "symbol": "fn_8003DB54",
+   "symbol": "PERFSetEvent",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-89",
    "harness": null,
    "model": null,
@@ -370237,7 +370237,7 @@
   },
   {
    "id": 11673,
-   "symbol": "fn_8003E958",
+   "symbol": "PERFStopAutoSampling",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-316",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -374059,7 +374059,7 @@
   },
   {
    "id": 11855,
-   "symbol": "fn_8003E284",
+   "symbol": "PERFEndAutoSample",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-498",
    "harness": null,
    "model": null,
@@ -378679,7 +378679,7 @@
   },
   {
    "id": 12075,
-   "symbol": "fn_8003DB54",
+   "symbol": "PERFSetEvent",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-51",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -385021,7 +385021,7 @@
   },
   {
    "id": 12377,
-   "symbol": "fn_8003E284",
+   "symbol": "PERFEndAutoSample",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-353",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -388570,7 +388570,7 @@
   },
   {
    "id": 12546,
-   "symbol": "fn_8003DC50",
+   "symbol": "PERFEndFrame",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-522",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -388591,7 +388591,7 @@
   },
   {
    "id": 12547,
-   "symbol": "fn_8003E9EC",
+   "symbol": "__PERFDrawInit",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-523",
    "harness": null,
    "model": null,
@@ -389368,7 +389368,7 @@
   },
   {
    "id": 12584,
-   "symbol": "fn_8003D588",
+   "symbol": "PERFGetAllMemMetrics",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-560",
    "harness": null,
    "model": null,
@@ -392917,7 +392917,7 @@
   },
   {
    "id": 12753,
-   "symbol": "fn_8003DFF8",
+   "symbol": "PERFEventEnd",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-729",
    "harness": null,
    "model": null,
@@ -401359,7 +401359,7 @@
   },
   {
    "id": 13155,
-   "symbol": "fn_8003E9EC",
+   "symbol": "__PERFDrawInit",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-339",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -401905,7 +401905,7 @@
   },
   {
    "id": 13181,
-   "symbol": "fn_8003D588",
+   "symbol": "PERFGetAllMemMetrics",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-365",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -405181,7 +405181,7 @@
   },
   {
    "id": 13337,
-   "symbol": "fn_8003DFF8",
+   "symbol": "PERFEventEnd",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-521",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -418810,7 +418810,7 @@
   },
   {
    "id": 13986,
-   "symbol": "fn_8003DB54",
+   "symbol": "PERFSetEvent",
    "agent": "all-none-20260911-codex-74",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -427819,7 +427819,7 @@
   },
   {
    "id": 14415,
-   "symbol": "fn_8003DC50",
+   "symbol": "PERFEndFrame",
    "agent": "all-none-20260911-codex-503",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -427840,7 +427840,7 @@
   },
   {
    "id": 14416,
-   "symbol": "fn_8003E9EC",
+   "symbol": "__PERFDrawInit",
    "agent": "all-none-20260911-codex-504",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -428491,7 +428491,7 @@
   },
   {
    "id": 14447,
-   "symbol": "fn_8003D588",
+   "symbol": "PERFGetAllMemMetrics",
    "agent": "all-none-20260911-codex-535",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -430486,7 +430486,7 @@
   },
   {
    "id": 14542,
-   "symbol": "fn_8003DB54",
+   "symbol": "PERFSetEvent",
    "agent": "all-none-fixed-20260911-codex-72",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -439159,7 +439159,7 @@
   },
   {
    "id": 14955,
-   "symbol": "fn_8003DC50",
+   "symbol": "PERFEndFrame",
    "agent": "all-none-fixed-20260911-codex-485",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -439180,7 +439180,7 @@
   },
   {
    "id": 14956,
-   "symbol": "fn_8003E9EC",
+   "symbol": "__PERFDrawInit",
    "agent": "all-none-fixed-20260911-codex-486",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -439831,7 +439831,7 @@
   },
   {
    "id": 14987,
-   "symbol": "fn_8003D588",
+   "symbol": "PERFGetAllMemMetrics",
    "agent": "all-none-fixed-20260911-codex-517",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -442729,7 +442729,7 @@
   },
   {
    "id": 15125,
-   "symbol": "fn_8003DFF8",
+   "symbol": "PERFEventEnd",
    "agent": "all-none-fixed-20260911-codex-655",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -454678,7 +454678,7 @@
   },
   {
    "id": 15694,
-   "symbol": "fn_8003D918",
+   "symbol": "PERFInit",
    "agent": "all-none-fixed-20260911-codex-1224",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -457303,7 +457303,7 @@
   },
   {
    "id": 15819,
-   "symbol": "fn_8003D698",
+   "symbol": "PERFTokenCallback",
    "agent": "all-none-fixed-20260911-codex-1349",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -459193,7 +459193,7 @@
   },
   {
    "id": 15909,
-   "symbol": "fn_8003DD48",
+   "symbol": "PERFEventStart",
    "agent": "all-none-fixed-20260911-codex-1439",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -463141,7 +463141,7 @@
   },
   {
    "id": 16097,
-   "symbol": "fn_8003D698",
+   "symbol": "PERFTokenCallback",
    "agent": "all-none-workers-20260911-codex-125",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -464422,7 +464422,7 @@
   },
   {
    "id": 16158,
-   "symbol": "fn_8003DD48",
+   "symbol": "PERFEventStart",
    "agent": "all-none-workers-20260911-codex-186",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -477736,7 +477736,7 @@
   },
   {
    "id": 16792,
-   "symbol": "fn_8003E344",
+   "symbol": "PERFTimerCallback",
    "agent": "all-none-workers-20260911-codex-820",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -481159,7 +481159,7 @@
   },
   {
    "id": 16955,
-   "symbol": "fn_8003F834",
+   "symbol": "DrawKey",
    "agent": "all-none-workers-20260911-codex-983",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -484351,7 +484351,7 @@
   },
   {
    "id": 17107,
-   "symbol": "fn_8003EC44",
+   "symbol": "DrawBWBar",
    "agent": "all-none-workers-20260911-codex-1135",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -485863,7 +485863,7 @@
   },
   {
    "id": 17179,
-   "symbol": "fn_8003FF88",
+   "symbol": "PERFDumpScreen",
    "agent": "all-none-workers-20260911-codex-1207",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -487879,7 +487879,7 @@
   },
   {
    "id": 17275,
-   "symbol": "fn_8003FF88",
+   "symbol": "PERFDumpScreen",
    "agent": "largest50-medium-20260911-codex-39",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -488929,7 +488929,7 @@
   },
   {
    "id": 17325,
-   "symbol": "fn_8003FF88",
+   "symbol": "PERFDumpScreen",
    "agent": "largest50-medium-r2-20260911-codex-39",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -489958,7 +489958,7 @@
   },
   {
    "id": 17374,
-   "symbol": "fn_8003FF88",
+   "symbol": "PERFDumpScreen",
    "agent": "largest49-low-r3-20260911-codex-38",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -491134,7 +491134,7 @@
   },
   {
    "id": 17430,
-   "symbol": "fn_8003FF88",
+   "symbol": "PERFDumpScreen",
    "agent": "largest49-low-r4-20260911-codex-39",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -492247,7 +492247,7 @@
   },
   {
    "id": 17483,
-   "symbol": "fn_8003E9EC",
+   "symbol": "__PERFDrawInit",
    "agent": "deterministic-fixup",
    "harness": "fixup",
    "model": null,
@@ -509278,7 +509278,7 @@
   },
   {
    "id": 18294,
-   "symbol": "fn_8003DD48",
+   "symbol": "PERFEventStart",
    "agent": "fleet-v2-gpt-1790876576397135791-codex-1",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -510223,7 +510223,7 @@
   },
   {
    "id": 18339,
-   "symbol": "fn_8003D918",
+   "symbol": "PERFInit",
    "agent": "fleet-v2-claude-1790878408131531242-claude-1",
    "harness": "claude",
    "model": "claude-opus-5-5",
@@ -511315,7 +511315,7 @@
   },
   {
    "id": 18391,
-   "symbol": "fn_8003D698",
+   "symbol": "PERFTokenCallback",
    "agent": "fleet-v2-claude-1790880712681189358-claude-1",
    "harness": "claude",
    "model": "claude-opus-5-5",
@@ -516019,7 +516019,7 @@
   },
   {
    "id": 18615,
-   "symbol": "fn_8003D588",
+   "symbol": "PERFGetAllMemMetrics",
    "agent": "import-repair-archives",
    "harness": "import",
    "model": null,
@@ -520072,7 +520072,7 @@
   },
   {
    "id": 18808,
-   "symbol": "fn_8003D588",
+   "symbol": "PERFGetAllMemMetrics",
    "agent": "fleet-v2-agy-1790901497057071354-agy-2",
    "harness": "agy",
    "model": "gemini-3.8-flash-high",
@@ -523012,7 +523012,7 @@
   },
   {
    "id": 18948,
-   "symbol": "fn_8003DB54",
+   "symbol": "PERFSetEvent",
    "agent": "fleet-v2-claude-1790908308641517023-claude-2",
    "harness": "claude",
    "model": "claude-opus-5-5",
@@ -527716,7 +527716,7 @@
   },
   {
    "id": 19172,
-   "symbol": "fn_8003D698",
+   "symbol": "PERFTokenCallback",
    "agent": "fleet-v2-cline-1790917225362357902-cline-7",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -528745,7 +528745,7 @@
   },
   {
    "id": 19221,
-   "symbol": "fn_8003D588",
+   "symbol": "PERFGetAllMemMetrics",
    "agent": "fleet-v2-oc4-1790917844263185221-opencode-2",
    "harness": "opencode",
    "model": "opencode/space-bunny-free",
@@ -531706,7 +531706,7 @@
   },
   {
    "id": 19362,
-   "symbol": "fn_8003DD48",
+   "symbol": "PERFEventStart",
    "agent": "fleet-v2-gpt-1790926155621081635-codex-2",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -544768,7 +544768,7 @@
   },
   {
    "id": 19984,
-   "symbol": "fn_8003D698",
+   "symbol": "PERFTokenCallback",
    "agent": "fleet-v2-oc1-1790974636378937156-opencode-1",
    "harness": "opencode",
    "model": "opencode/space-bunny-free",
@@ -566230,7 +566230,7 @@
   },
   {
    "id": 21006,
-   "symbol": "fn_8003D588",
+   "symbol": "PERFGetAllMemMetrics",
    "agent": "fleet-v2-cline-1791047034922405858-cline-13",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -586831,7 +586831,7 @@
   },
   {
    "id": 21987,
-   "symbol": "fn_8003E344",
+   "symbol": "PERFTimerCallback",
    "agent": "fleet-v2-agy-1791142769250670414-agy-1",
    "harness": "agy",
    "model": null,
@@ -594727,7 +594727,7 @@
   },
   {
    "id": 22363,
-   "symbol": "fn_8003F834",
+   "symbol": "DrawKey",
    "agent": "fleet-v2-cline-1791200293528807799-cline-3",
    "harness": "cline",
    "model": null,
@@ -600292,7 +600292,7 @@
   },
   {
    "id": 22628,
-   "symbol": "fn_8003EC44",
+   "symbol": "DrawBWBar",
    "agent": "fleet-v2-oc1-1791220791548683099-opencode-14",
    "harness": "opencode",
    "model": null,
@@ -601489,7 +601489,7 @@
   },
   {
    "id": 22685,
-   "symbol": "fn_8003EC44",
+   "symbol": "DrawBWBar",
    "agent": "fleet-v2-oc1-1791381122898597397-opencode-6",
    "harness": "opencode",
    "model": null,
@@ -601804,7 +601804,7 @@
   },
   {
    "id": 22700,
-   "symbol": "fn_8003EC44",
+   "symbol": "DrawBWBar",
    "agent": "fleet-v2-gpt-1791383551957781278-codex-5",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -601888,7 +601888,7 @@
   },
   {
    "id": 22704,
-   "symbol": "fn_8003FF88",
+   "symbol": "PERFDumpScreen",
    "agent": "fleet-v2-gpt-1791383551957781278-codex-6",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -669172,7 +669172,7 @@
   },
   {
    "id": 25908,
-   "symbol": "fn_8003E344",
+   "symbol": "PERFTimerCallback",
    "agent": "fork-deltawave784",
    "harness": "fork-harvest",
    "model": "deltawave784/fzgx@13b0aeca (CC0)",
@@ -669991,7 +669991,7 @@
   },
   {
    "id": 25947,
-   "symbol": "fn_8003F834",
+   "symbol": "DrawKey",
    "agent": "fork-deltawave784",
    "harness": "fork-harvest",
    "model": "deltawave784/fzgx@13b0aeca (CC0)",
@@ -677026,7 +677026,7 @@
   },
   {
    "id": 26282,
-   "symbol": "fn_8003EC44",
+   "symbol": "DrawBWBar",
    "agent": "harvest-fork-deltawave784",
    "harness": "harvest",
    "model": "fork-deltawave784/windows-and-types@4b722344",
@@ -684523,7 +684523,7 @@
   },
   {
    "id": 26639,
-   "symbol": "fn_8003FF88",
+   "symbol": "PERFDumpScreen",
    "agent": "largest-20261025b-codex-27",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -685006,7 +685006,7 @@
   },
   {
    "id": 26662,
-   "symbol": "fn_8003FF88",
+   "symbol": "PERFDumpScreen",
    "agent": "harvest-deltawave784",
    "harness": "harvest",
    "model": "deltawave784/windows-and-types@cf9407c75",
