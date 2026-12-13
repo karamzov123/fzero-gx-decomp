@@ -921,8 +921,7 @@ void fn_14_904(void) {
     s32 rank;
     fn_14_1090_Score *score;
     s32 i;
-    /* WARNING: compiler-diff device, not original code (volatile: retail reloads each row's index when testing display eligibility) */
-    volatile fn_14_1090_Row *row;
+    fn_14_1090_Row *row;
     s32 total;
     u8 mask;
     u32 oldFlags;
@@ -1005,8 +1004,7 @@ void fn_14_904(void) {
         score = &lbl_14_data_2C20[row->index];
         if (score->cur + score->prev != 0 || row->always == 0) {
             if ((row->mask & mask) != 0) {
-                s32 index = row->index;
-                if (index != 11 && (u32)(index - 12) > 1) {
+                if (!(row->index == 11 || row->index == 12 || row->index == 13)) {
                     lbl_14_bss_10++;
                 }
             }
