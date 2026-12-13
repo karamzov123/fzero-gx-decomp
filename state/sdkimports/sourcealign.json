@@ -728,7 +728,7 @@
       "AXRNA_SetTransSw": "fn_8005B264",
       "GCRNA_LockCs": "GCRNA_LockCs",
       "GCRNA_UnlockCs": "GCRNA_UnlockCs",
-      "MIXReleaseChannel": "fn_80026D70",
+      "MIXReleaseChannel": "MIXReleaseChannel",
       "RNARES_Destroy": "RNARES_Destroy",
       "RNARES_Finish": "RNARES_Finish",
       "axrna_init_cnt": "lbl_80190C78",
@@ -763,7 +763,7 @@
       "AXRNA_SetOutPan": "AXRNA_SetOutPan",
       "GCRNA_LockCs": "GCRNA_LockCs",
       "GCRNA_UnlockCs": "GCRNA_UnlockCs",
-      "MIXSetPan": "fn_80026EE0",
+      "MIXSetPan": "MIXSetPan",
       "axrna_pan_tbl": "lbl_8013255C"
     },
     "changes": [],
@@ -3511,7 +3511,7 @@
   },
   "axrna_voice_drop": {
     "bindings": {
-      "MIXReleaseChannel": "fn_80026D70",
+      "MIXReleaseChannel": "MIXReleaseChannel",
       "axrna_obj": "lbl_80191D4C",
       "axrna_voice_drop": "axrna_voice_drop"
     },

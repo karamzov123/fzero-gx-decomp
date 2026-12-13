@@ -62,7 +62,7 @@ static const u8 lbl_80092B58[128] = {
 extern void fn_8005DB68(s16, f32, s16, s16 *, s16 *);
 extern void fn_8005FCD8(u32);
 extern s32 fn_8006496C(u32);
-extern void fn_80025EF4(void *, u32, s32, s32, s32, s16, s16, s32);
+extern void MIXInitChannel(void *, u32, s32, s32, s32, s16, s16, s32);
 extern void fn_80023438(void *, SndSrc *);
 extern void fn_800234D0(void *, f32);
 extern void fn_80023568(void *, u16 *);
@@ -70,11 +70,11 @@ extern void fn_80023284(void *, SndVoiceParams *);
 extern void fn_80023394(void *, SndAdpcm *);
 extern void fn_800230A4(void *, s32);
 extern void fn_80023168(void *, u16);
-extern void fn_80026D90(void *, s32);
-extern void fn_80026EE0(void *, s16);
-extern void fn_80026F4C(void *, s16);
-extern void fn_80026E2C(void *, s32);
-extern void fn_80026EAC(void *, s32);
+extern void MIXSetInput(void *, s32);
+extern void MIXSetPan(void *, s16);
+extern void MIXSetSPan(void *, s16);
+extern void MIXSetAuxA(void *, s32);
+extern void MIXSetAuxB(void *, s32);
 
 
 void fn_8006060C(u32 arg0) {
@@ -421,7 +421,7 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
         lbl_801A6C80->voice[voice].step = 0;
         lbl_801A6C80->voice[voice].track = track;
         lbl_801A6C80->voice[voice].index = index;
-        fn_80025EF4(lbl_801A6C80->voice[voice].obj, mode, vol, aux_a, aux_b, pan, span, fader);
+        MIXInitChannel(lbl_801A6C80->voice[voice].obj, mode, vol, aux_a, aux_b, pan, span, fader);
 
         if ((wave->format & 3) == 0) {
             params.format = 10;
@@ -541,7 +541,7 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
                     vol = right;
                     pan = 0x7C;
                 }
-                fn_80025EF4(lbl_801A6C80->voice[voice2].obj, mode, vol, aux_a, aux_b, pan, span, fader);
+                MIXInitChannel(lbl_801A6C80->voice[voice2].obj, mode, vol, aux_a, aux_b, pan, span, fader);
                 if ((wave->format & 3) == 0) {
                     params2.format = 10;
                 } else if ((wave->format & 3) == 1) {
@@ -619,23 +619,23 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
         vol = fn_80060950(region, key, track, &db, &level);
         span = GetPan(GetZoneLevel(region, 2, key), lbl_80192D68[track].span);
         fn_80060724(region, track, key, &mode, &aux_a, &aux_b);
-        fn_80026E2C(lbl_801A6C80->voice[voice].obj, aux_a);
-        fn_80026EAC(lbl_801A6C80->voice[voice].obj, aux_b);
+        MIXSetAuxA(lbl_801A6C80->voice[voice].obj, aux_a);
+        MIXSetAuxB(lbl_801A6C80->voice[voice].obj, aux_b);
         if (lbl_80192D68[track].voices[index][SND_STEP_VOICE2] == 0xFF) {
-            fn_80026D90(lbl_801A6C80->voice[voice].obj, vol);
+            MIXSetInput(lbl_801A6C80->voice[voice].obj, vol);
             pan = GetPan(GetZoneLevel(region, 1, key), lbl_80192D68[track].pan);
-            fn_80026EE0(lbl_801A6C80->voice[voice].obj, pan);
-            fn_80026F4C(lbl_801A6C80->voice[voice].obj, span);
+            MIXSetPan(lbl_801A6C80->voice[voice].obj, pan);
+            MIXSetSPan(lbl_801A6C80->voice[voice].obj, span);
         } else {
             fn_8005DB68(GetPan(GetZoneLevel(region, 1, key), lbl_80192D68[track].pan), db, level, &left, &right);
-            fn_80026D90(lbl_801A6C80->voice[voice].obj, left);
-            fn_80026F4C(lbl_801A6C80->voice[voice].obj, span);
+            MIXSetInput(lbl_801A6C80->voice[voice].obj, left);
+            MIXSetSPan(lbl_801A6C80->voice[voice].obj, span);
             voice2 = lbl_80192D68[track].voices[index][SND_STEP_VOICE2];
             fn_800234D0(lbl_801A6C80->voice[voice2].obj, fratio);
-            fn_80026D90(lbl_801A6C80->voice[voice2].obj, right);
-            fn_80026F4C(lbl_801A6C80->voice[voice2].obj, span);
-            fn_80026E2C(lbl_801A6C80->voice[voice2].obj, aux_a);
-            fn_80026EAC(lbl_801A6C80->voice[voice2].obj, aux_b);
+            MIXSetInput(lbl_801A6C80->voice[voice2].obj, right);
+            MIXSetSPan(lbl_801A6C80->voice[voice2].obj, span);
+            MIXSetAuxA(lbl_801A6C80->voice[voice2].obj, aux_a);
+            MIXSetAuxB(lbl_801A6C80->voice[voice2].obj, aux_b);
         }
     }
 }

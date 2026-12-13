@@ -90,14 +90,14 @@ extern void AXARTInitArtVolumeMod(void *);
 extern void AXARTInitLfo(void *, u32 *, u32, f32);
 extern void AXARTAddArticulator(void *, void *);
 extern void AXARTAddSound(void *);
-extern void fn_80026E04(void *);
-extern void fn_80026DD4(void *);
-extern void fn_80026E84(void *);
-extern void fn_80026E54(void *);
-extern void fn_80026FB8(void *, s16);
+extern void MIXAuxAPreFader(void *);
+extern void MIXAuxAPostFader(void *);
+extern void MIXAuxBPreFader(void *);
+extern void MIXAuxBPostFader(void *);
+extern void MIXSetFader(void *, s16);
 extern void fn_80023168(void *, u16);
 extern void fn_80020CB0(void *, u32);
-extern void fn_80026D70(void *);
+extern void MIXReleaseChannel(void *);
 extern void fn_80020ABC(void *);
 extern void AXARTRemoveSound(void *);
 
@@ -106,8 +106,8 @@ extern void fn_800643F4(u16);
 extern void fn_800622B0(void);
 extern u32 fn_80021928(void);
 extern void fn_80021914(u32);
-extern u32 fn_80025EEC(void);
-extern void fn_80025EE4(u32);
+extern u32 MIXGetSoundMode(void);
+extern void MIXSetSoundMode(u32);
 extern void fn_800647B8(u32);
 extern u32 fn_80069AE0(void);
 extern void fn_80064230(u16, u16);
@@ -416,7 +416,7 @@ void fn_8005CBF4(u32 arg0) {
             v8 = (u32)lbl_801A6C80 + v7;
             if ((*(u8 *)(v8 + 5136) & 0x80) == 0 && *(u8 *)(v8 + 5128) != 255) {
                 fn_80023168(*(void **)(v8 + 5172), 0);
-                fn_80026D70(lbl_801A6C80->voice[v3].obj);
+                MIXReleaseChannel(lbl_801A6C80->voice[v3].obj);
                 fn_80020ABC(lbl_801A6C80->voice[v3].obj);
                 v9 = v7 + 5172;
                 lbl_801A6C80->voice[v3].obj = 0;
@@ -444,7 +444,7 @@ void fn_8005CBF4(u32 arg0) {
             v15 = (u32)lbl_801A6C80 + v14;
             if (*(u8 *)(v15 + 5128) == 1 && *(u8 *)(v15 + 5128) != 255) {
                 fn_80023168(*(void **)(v15 + 5172), 0);
-                fn_80026D70(lbl_801A6C80->voice[v3].obj);
+                MIXReleaseChannel(lbl_801A6C80->voice[v3].obj);
                 fn_80020ABC(lbl_801A6C80->voice[v3].obj);
                 v16 = v14 + 5172;
                 lbl_801A6C80->voice[v3].obj = 0;
@@ -473,7 +473,7 @@ void fn_8005CBF4(u32 arg0) {
             v19 = lbl_801A6C80->voice[v3].state;
             if (v19 == 2 && (lbl_801A6C80->voice[v3].prio & 0x80) == 0 && v19 != 255) {
                 fn_80023168(lbl_801A6C80->voice[v3].obj, 0);
-                fn_80026D70(lbl_801A6C80->voice[v3].obj);
+                MIXReleaseChannel(lbl_801A6C80->voice[v3].obj);
                 fn_80020ABC(lbl_801A6C80->voice[v3].obj);
                 v23 = v21 + 5172;
                 lbl_801A6C80->voice[v3].obj = 0;
@@ -501,7 +501,7 @@ void fn_8005CBF4(u32 arg0) {
             v29 = (u32)lbl_801A6C80 + v28;
             if ((*(u32 *)(v29 + 5152) & 0xF) == v2 && (*(u8 *)(v29 + 5136) & 0x80) == 0 && *(u8 *)(v29 + 5128) != 255) {
                 fn_80023168(*(void **)(v29 + 5172), 0);
-                fn_80026D70(lbl_801A6C80->voice[v3].obj);
+                MIXReleaseChannel(lbl_801A6C80->voice[v3].obj);
                 fn_80020ABC(lbl_801A6C80->voice[v3].obj);
                 v30 = v28 + 5172;
                 lbl_801A6C80->voice[v3].obj = 0;
@@ -530,7 +530,7 @@ void fn_8005CBF4(u32 arg0) {
             v33 = lbl_801A6C80->voice[v3].state;
             if (v33 == 1 && (lbl_801A6C80->voice[v3].time & 0xF) == v2 && v33 != 255) {
                 fn_80023168(lbl_801A6C80->voice[v3].obj, 0);
-                fn_80026D70(lbl_801A6C80->voice[v3].obj);
+                MIXReleaseChannel(lbl_801A6C80->voice[v3].obj);
                 fn_80020ABC(lbl_801A6C80->voice[v3].obj);
                 v37 = v35 + 5172;
                 lbl_801A6C80->voice[v3].obj = 0;
@@ -559,7 +559,7 @@ void fn_8005CBF4(u32 arg0) {
             v40 = lbl_801A6C80->voice[v3].state;
             if (v40 == 2 && (lbl_801A6C80->voice[v3].time & 0xF) == v2 && (lbl_801A6C80->voice[v3].prio & 0x80) == 0 && v40 != 255) {
                 fn_80023168(lbl_801A6C80->voice[v3].obj, 0);
-                fn_80026D70(lbl_801A6C80->voice[v3].obj);
+                MIXReleaseChannel(lbl_801A6C80->voice[v3].obj);
                 fn_80020ABC(lbl_801A6C80->voice[v3].obj);
                 v44 = v42 + 5172;
                 lbl_801A6C80->voice[v3].obj = 0;
@@ -784,7 +784,7 @@ static inline void StereoLevels(s16 arg0, f32 arg1, s16 arg2, s16 *arg3, s16 *ar
 static inline void KillVoice(u32 arg0) {
     if (lbl_801A6C80->voice[arg0].state != 0xFF) {
         fn_80023168(lbl_801A6C80->voice[arg0].obj, 0);
-        fn_80026D70(lbl_801A6C80->voice[arg0].obj);
+        MIXReleaseChannel(lbl_801A6C80->voice[arg0].obj);
         fn_80020ABC(lbl_801A6C80->voice[arg0].obj);
         lbl_801A6C80->voice[arg0].obj = NULL;
         if (lbl_801A6C80->voice[arg0].state == 3) {
@@ -1285,16 +1285,16 @@ void fn_8005DCEC(u16 *arg0, u8 arg1) {
     AXARTAddArticulator(lbl_801A6C80->voice[voice].env, lbl_801A6C80->voice[voice].unk_EC);
     AXARTAddSound(lbl_801A6C80->voice[voice].env);
     if (fx & 1) {
-        fn_80026E04(lbl_801A6C80->voice[voice].obj);
+        MIXAuxAPreFader(lbl_801A6C80->voice[voice].obj);
     } else {
-        fn_80026DD4(lbl_801A6C80->voice[voice].obj);
+        MIXAuxAPostFader(lbl_801A6C80->voice[voice].obj);
     }
     if (fx & 2) {
-        fn_80026E84(lbl_801A6C80->voice[voice].obj);
+        MIXAuxBPreFader(lbl_801A6C80->voice[voice].obj);
     } else {
-        fn_80026E54(lbl_801A6C80->voice[voice].obj);
+        MIXAuxBPostFader(lbl_801A6C80->voice[voice].obj);
     }
-    fn_80026FB8(lbl_801A6C80->voice[voice].obj, (s32)bend);
+    MIXSetFader(lbl_801A6C80->voice[voice].obj, (s32)bend);
 
     if (wave->stereo == 1) {
         voice2 = fn_8006496C(prio);
@@ -1417,16 +1417,16 @@ void fn_8005DCEC(u16 *arg0, u8 arg1) {
             AXARTAddArticulator(lbl_801A6C80->voice[voice2].env, lbl_801A6C80->voice[voice2].unk_EC);
             AXARTAddSound(lbl_801A6C80->voice[voice2].env);
             if (fx & 1) {
-                fn_80026E04(lbl_801A6C80->voice[voice2].obj);
+                MIXAuxAPreFader(lbl_801A6C80->voice[voice2].obj);
             } else {
-                fn_80026DD4(lbl_801A6C80->voice[voice2].obj);
+                MIXAuxAPostFader(lbl_801A6C80->voice[voice2].obj);
             }
             if (fx & 2) {
-                fn_80026E84(lbl_801A6C80->voice[voice2].obj);
+                MIXAuxBPreFader(lbl_801A6C80->voice[voice2].obj);
             } else {
-                fn_80026E54(lbl_801A6C80->voice[voice2].obj);
+                MIXAuxBPostFader(lbl_801A6C80->voice[voice2].obj);
             }
-            fn_80026FB8(lbl_801A6C80->voice[voice2].obj, (s32)bend);
+            MIXSetFader(lbl_801A6C80->voice[voice2].obj, (s32)bend);
             fn_80023284(lbl_801A6C80->voice[voice2].obj, &params2);
             fn_80023394(lbl_801A6C80->voice[voice2].obj, &adpcm);
             fn_800230A4(lbl_801A6C80->voice[voice2].obj, 1);
@@ -1491,7 +1491,7 @@ void fn_8005FCD8(u32 arg0) {
     if (lbl_801A6C80->voice[arg0].state != 0xFF) {
         fn_80023168(lbl_801A6C80->voice[arg0].obj,
                     0);
-        fn_80026D70(lbl_801A6C80->voice[arg0].obj);
+        MIXReleaseChannel(lbl_801A6C80->voice[arg0].obj);
         fn_80020ABC(lbl_801A6C80->voice[arg0].obj);
         lbl_801A6C80->voice[arg0].obj = 0;
         if (lbl_801A6C80->voice[arg0].state == 3) {
@@ -1559,13 +1559,13 @@ void fn_8005FDE0(u32 arg0) {
                         lbl_801A6C80->unk_462 = 1;
                         lbl_801A6C80->unk_463 = 1;
                         if (fn_80021928() != 0) fn_80021914(0);
-                        if (fn_80025EEC() != 1) fn_80025EE4(1);
+                        if (MIXGetSoundMode() != 1) MIXSetSoundMode(1);
                         break;
                     case 9:
                         lbl_801A6C80->unk_462 = 0;
                         lbl_801A6C80->unk_463 = 0;
                         if (fn_80021928() != 0) fn_80021914(0);
-                        if (fn_80025EEC() != 1) fn_80025EE4(1);
+                        if (MIXGetSoundMode() != 1) MIXSetSoundMode(1);
                         break;
                     case 0x11:
                         fn_8005CBF4(0xa0001100);
@@ -1584,13 +1584,13 @@ void fn_8005FDE0(u32 arg0) {
                         lbl_801A6C80->unk_462 = 1;
                         lbl_801A6C80->unk_463 = 2;
                         if (fn_80021928() != 1) fn_80021914(1);
-                        if (fn_80025EEC() != 2) fn_80025EE4(2);
+                        if (MIXGetSoundMode() != 2) MIXSetSoundMode(2);
                         break;
                     case 0x29:
                         lbl_801A6C80->unk_462 = 1;
                         lbl_801A6C80->unk_463 = 3;
                         if (fn_80021928() != 2) fn_80021914(2);
-                        if (fn_80025EEC() != 3) fn_80025EE4(3);
+                        if (MIXGetSoundMode() != 3) MIXSetSoundMode(3);
                         break;
                     }
                     break;

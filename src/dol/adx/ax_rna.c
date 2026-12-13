@@ -231,7 +231,7 @@ typedef struct AXRNAHandle {
     ARQRequest requests[2];
 } AXRNAHandle;
 
-void fn_80026EE0(AXVPB *voice, int pan);
+void MIXSetPan(AXVPB *voice, int pan);
 
 extern int axrna_pan_tbl[31];
 
@@ -246,7 +246,7 @@ void AXRNA_SetOutPan(AXRNAHandle *handle, int channel, int pan) {
                 GCRNA_LockCs();
                 voice = handle->voices[channel];
                 if (voice != 0) {
-                    fn_80026EE0(voice, axrna_pan_tbl[pan + 15]);
+                    MIXSetPan(voice, axrna_pan_tbl[pan + 15]);
                 }
                 GCRNA_UnlockCs();
             }
@@ -255,7 +255,7 @@ void AXRNA_SetOutPan(AXRNAHandle *handle, int channel, int pan) {
 }
 
 struct fn_80026D90_Arg0;
-extern u32 fn_80026D90(struct fn_80026D90_Arg0 *, u32);
+extern u32 MIXSetInput(struct fn_80026D90_Arg0 *, u32);
 
 struct AXRNAHandle;
 
@@ -283,7 +283,7 @@ void AXRNA_SetOutVol(struct AXRNAHandle *handle, s32 value) {
                 voice = *(struct fn_80026D90_Arg0 **)(slot + 8);
                 if (voice != 0) {
                     channel_volume = volume;
-                    fn_80026D90(voice, channel_volume);
+                    MIXSetInput(voice, channel_volume);
                 }
                 GCRNA_UnlockCs();
                 slot += 4;
@@ -1020,7 +1020,7 @@ typedef struct fn_8005B464_Obj {
 
 void RNARES_Destroy(void *);
 void fn_80020ABC(void *);
-extern void fn_80026D70(void *);
+extern void MIXReleaseChannel(void *);
 extern void GCRNA_UnlockCs(void);
 extern void GCRNA_LockCs(void);
 
@@ -1042,7 +1042,7 @@ void AXRNA_Destroy(u32 arg0) {
             }
             GCRNA_LockCs();
             if (p->field8 != 0) {
-                fn_80026D70((void *)p->field8);
+                MIXReleaseChannel((void *)p->field8);
                 fn_80020ABC((void *)(p->field8));
             }
             GCRNA_UnlockCs();
@@ -1076,9 +1076,9 @@ AXVPB *fn_80020B3C(unsigned long priority, void (*callback)(void *), unsigned lo
 void fn_80020ABC(void *);
 extern void fn_800230A4(void *, s32);
 extern void fn_80023438(void *, void *);
-void fn_80025EF4(AXVPB *voice, int mode, int input, int auxA, int auxB, int pan, int span, int fader);
-void fn_80026D70(void *);
-void fn_80026EE0(AXVPB *voice, int pan);
+void MIXInitChannel(AXVPB *voice, int mode, int input, int auxA, int auxB, int pan, int span, int fader);
+void MIXReleaseChannel(void *);
+void MIXSetPan(AXVPB *voice, int pan);
 void axrna_voice_drop(void *voice);
 void *memset(void *dst, int c, unsigned long n);
 
@@ -1115,7 +1115,7 @@ static inline void AXRNA_SetOutPan_inl(AXRNAHandle *handle, long channel, long p
                 GCRNA_LockCs();
                 voice = handle->voices[channel];
                 if (voice != 0) {
-                    fn_80026EE0(voice, axrna_pan_tbl[clamped_pan + 15]);
+                    MIXSetPan(voice, axrna_pan_tbl[clamped_pan + 15]);
                 }
                 GCRNA_UnlockCs();
             }
@@ -1177,7 +1177,7 @@ static inline void AXRNA_Destroy_inl(AXRNAHandle *handle) {
         }
         GCRNA_LockCs();
         if (handle->voices[channel] != 0) {
-            fn_80026D70(handle->voices[channel]);
+            MIXReleaseChannel(handle->voices[channel]);
             fn_80020ABC((void *)(handle->voices[channel]));
         }
         GCRNA_UnlockCs();
@@ -1251,7 +1251,7 @@ AXRNAHandle *AXRNA_Create(SJ **inputs, long max_channels) {
         }
         GCRNA_LockCs();
         if (handle->voices[channel] != 0) {
-            fn_80025EF4(
+            MIXInitChannel(
                 handle->voices[channel], 3, handle->output_volume,
                 handle->aux_a, handle->aux_b, 64, handle->surround_pan,
                 handle->fader);
@@ -1279,7 +1279,7 @@ AXRNAHandle *AXRNA_Create(SJ **inputs, long max_channels) {
 
 /* --- dol/axrna_voice_drop.c --- */
 
-void fn_80026D70(void *);
+void MIXReleaseChannel(void *);
 
 
 void axrna_voice_drop(void *voice_data) {
@@ -1289,7 +1289,7 @@ void axrna_voice_drop(void *voice_data) {
     for (handle_index = 0; handle_index < 16; handle_index++) {
         for (channel = 0; channel < 2; channel++) {
             if (voice == axrna_obj[handle_index].voices[channel]) {
-                fn_80026D70(axrna_obj[handle_index].voices[channel]);
+                MIXReleaseChannel(axrna_obj[handle_index].voices[channel]);
                 axrna_obj[handle_index].voices[channel] = 0;
                 return;
             }
@@ -1300,7 +1300,7 @@ void axrna_voice_drop(void *voice_data) {
 /* --- dol/AXRNA_Finish.c --- */
 void fn_80020ABC(void *);
 
-void fn_80026D70(void *);
+void MIXReleaseChannel(void *);
 
 void *memset(void *destination, int value, unsigned long size);
 

@@ -245,7 +245,7 @@ extern u32 OSGetSoundMode(void);
 extern u32 fn_1_44A4(void);
 extern u32 ARAlloc(u32 value);
 extern u32 fn_80020778(void);
-extern void fn_80025E18(void);
+extern void MIXInit(void);
 extern u32 ADXT_Create(u32, u32, u32);
 extern u32 ADXM_SetupThrd(u32);
 extern void ADXGC_SetupDvdFs(u32 *p);
@@ -276,7 +276,7 @@ extern int fn_80008E84();
 extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern void fn_80067974(void);
 extern void AXARTServiceSounds(void);
-extern void fn_80026FE0(void);
+extern void MIXUpdateSettings(void);
 extern u32 ARInit(u32 *stack_index_addr, u32 num_entries);
 extern void ARQInit(void);
 extern void fn_1_A2DF4(s32, void *, s32);
@@ -323,7 +323,7 @@ extern void ADXT_Destroy(ADXTHandle *arg0);
 extern void ADXT_Finish(void);
 extern void ADXM_ShutdownThrd(void);
 extern void AXARTQuit(void);
-extern void fn_80025EE0(void);
+extern void MIXQuit(void);
 extern void fn_800207B4(void);
 extern void fn_1_A0D7C(void);
 extern u32 lbl_1_bss_6F5C0;
@@ -1674,7 +1674,7 @@ void fn_1_9FF58(void) {
     if (lbl_1_bss_6EAA6) {
         fn_80067974();
         AXARTServiceSounds();
-        fn_80026FE0();
+        MIXUpdateSettings();
     }
     lbl_1_bss_6EAA4 = 0;
 }
@@ -1733,7 +1733,7 @@ void fn_1_9FFD8(void) {
     AXFXSetHooks((u32)fn_1_9FE74, (u32)fn_1_9FEE8);
     fn_80020778();
     AXARTInit();
-    fn_80025E18();
+    MIXInit();
     fn_80022014((u32)fn_1_9FF58);
     ADXGC_SetupDvdFs(0);
     ADXM_SetupThrd(0);
@@ -1885,7 +1885,7 @@ void fn_1_A02F0(void) {
     lbl_1_bss_6EAD0.unk_0 = NULL;
     fn_1_446C();
     AXARTQuit();
-    fn_80025EE0();
+    MIXQuit();
     fn_800207B4();
 }
 

@@ -4,11 +4,11 @@
 extern void fn_800230A4(AXVPB *voice, u32 type);
 extern void fn_80023228(AXVPB *voice, u16 itdL, u16 itdR);
 extern void fn_800234D0(AXVPB *voice, f32 ratio);
-extern void fn_80026D90(AXVPB *voice, s32 input);
-extern void fn_80026E2C(AXVPB *voice, s32 auxA);
-extern void fn_80026EAC(AXVPB *voice, s32 auxB);
-extern void fn_80026EE0(AXVPB *voice, u32 pan);
-extern void fn_80026F4C(AXVPB *voice, u32 span);
+extern void MIXSetInput(AXVPB *voice, s32 input);
+extern void MIXSetAuxA(AXVPB *voice, s32 auxA);
+extern void MIXSetAuxB(AXVPB *voice, s32 auxB);
+extern void MIXSetPan(AXVPB *voice, u32 pan);
+extern void MIXSetSPan(AXVPB *voice, u32 span);
 
 void AXARTServiceSound(AXART_SOUND *sound) {
     AXART_ART *articulator;
@@ -108,11 +108,11 @@ void AXARTServiceSound(AXART_SOUND *sound) {
     fn_800230A4(axvpb, src);
     fn_800234D0(axvpb, pitch);
     fn_80023228(axvpb, itdL, itdR);
-    fn_80026D90(axvpb, atten >> 16);
-    fn_80026E2C(axvpb, auxA);
-    fn_80026EAC(axvpb, auxB);
-    fn_80026EE0(axvpb, pan);
-    fn_80026F4C(axvpb, span);
+    MIXSetInput(axvpb, atten >> 16);
+    MIXSetAuxA(axvpb, auxA);
+    MIXSetAuxB(axvpb, auxB);
+    MIXSetPan(axvpb, pan);
+    MIXSetSPan(axvpb, span);
 }
 
 void AXARTAddArticulator(AXART_SOUND *sound, AXART_ART *articulator) {

@@ -4,7 +4,7 @@
 extern s32 OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(s32);
 extern void fn_80020ABC(void *);
-extern u32 fn_80026D70(void *);
+extern u32 MIXReleaseChannel(void *);
 extern void fn_80023168(void *, u16);
 extern void AXARTRemoveSound(void *);
 extern f32 fn_80088578(f32 x);
@@ -13,7 +13,7 @@ s32 fn_80069FCC(SndNote *note, u8 channel);
 
 static inline void stop_voice(u8 i) {
     fn_80023168(lbl_801A6C80->voice[i].obj, 0);
-    fn_80026D70(lbl_801A6C80->voice[i].obj);
+    MIXReleaseChannel(lbl_801A6C80->voice[i].obj);
     fn_80020ABC(lbl_801A6C80->voice[i].obj);
     lbl_801A6C80->voice[i].obj = 0;
     AXARTRemoveSound(lbl_801A6C80->voice[i].env);

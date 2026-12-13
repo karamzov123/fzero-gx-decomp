@@ -64,8 +64,8 @@ extern u32 fn_80024378(void *);
 extern u32 fn_80024DF0(void *);
 extern s32 fn_800253F0(void *);
 extern s16 fn_80025C70(void *);
-extern void fn_80026D90(void *, s32);
-extern s32 fn_80026DB8(void *);
+extern void MIXSetInput(void *, s32);
+extern s32 MIXGetInput(void *);
 extern void fn_8005CBF4(u32);
 extern void fn_8005FCD8(u32);
 extern void fn_8005FDE0(u32);
@@ -935,13 +935,13 @@ void fn_80067974(void) {
             }
         } else if (lbl_801A6C80->voice[i].active == 2) {
             if (type == 3) {
-                r = fn_80026DB8(lbl_801A6C80->voice[i].obj);
+                r = MIXGetInput(lbl_801A6C80->voice[i].obj);
                 if (lbl_801A6C80->voice[i].unk_E == 0 || r <= -450) {
                     fn_8005FCD8(i);
                 } else {
                     lbl_801A6C80->voice[i].unk_E--;
                     r += lbl_801A6C80->voice[i].step;
-                    fn_80026D90(lbl_801A6C80->voice[i].obj, r);
+                    MIXSetInput(lbl_801A6C80->voice[i].obj, r);
                 }
             } else if (lbl_801A6C80->voice[i].unk_E == 2 && lbl_801A6C80->voice[i].unk_BC == (s32)0xFC400000) {
                 fn_8005FCD8(i);

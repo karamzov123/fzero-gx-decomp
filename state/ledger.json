@@ -17495,7 +17495,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80025D5C",
+   "symbol": "__MIXSetPan",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147638620,
@@ -17512,7 +17512,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80025E18",
+   "symbol": "MIXInit",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147638808,
@@ -17529,7 +17529,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80025EE0",
+   "symbol": "MIXQuit",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147639008,
@@ -17546,7 +17546,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_80025EE4",
+   "symbol": "MIXSetSoundMode",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147639012,
@@ -17563,7 +17563,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80025EEC",
+   "symbol": "MIXGetSoundMode",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147639020,
@@ -17580,7 +17580,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80025EF4",
+   "symbol": "MIXInitChannel",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147639028,
@@ -17597,7 +17597,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80026D70",
+   "symbol": "MIXReleaseChannel",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147642736,
@@ -17614,7 +17614,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80026D90",
+   "symbol": "MIXSetInput",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147642768,
@@ -17631,7 +17631,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80026DB8",
+   "symbol": "MIXGetInput",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147642808,
@@ -17648,7 +17648,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80026DD4",
+   "symbol": "MIXAuxAPostFader",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147642836,
@@ -17665,7 +17665,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80026E04",
+   "symbol": "MIXAuxAPreFader",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147642884,
@@ -17682,7 +17682,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80026E2C",
+   "symbol": "MIXSetAuxA",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147642924,
@@ -17699,7 +17699,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80026E54",
+   "symbol": "MIXAuxBPostFader",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147642964,
@@ -17716,7 +17716,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80026E84",
+   "symbol": "MIXAuxBPreFader",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147643012,
@@ -17733,7 +17733,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80026EAC",
+   "symbol": "MIXSetAuxB",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147643052,
@@ -17750,7 +17750,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80026EE0",
+   "symbol": "MIXSetPan",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147643104,
@@ -17767,7 +17767,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80026F4C",
+   "symbol": "MIXSetSPan",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147643212,
@@ -17784,7 +17784,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80026FB8",
+   "symbol": "MIXSetFader",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147643320,
@@ -17801,7 +17801,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80026FE0",
+   "symbol": "MIXUpdateSettings",
    "module": "main",
    "unit": "dol/mix/mix.c",
    "addr": 2147643360,
@@ -125860,7 +125860,7 @@
   },
   {
    "id": 36,
-   "symbol": "fn_80025EE0",
+   "symbol": "MIXQuit",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -223531,7 +223531,7 @@
   },
   {
    "id": 4687,
-   "symbol": "fn_80025EEC",
+   "symbol": "MIXGetSoundMode",
    "agent": "dol1-codex-8",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -224749,7 +224749,7 @@
   },
   {
    "id": 4745,
-   "symbol": "fn_80026E54",
+   "symbol": "MIXAuxBPostFader",
    "agent": "dol1-codex-86",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -239806,7 +239806,7 @@
   },
   {
    "id": 5462,
-   "symbol": "fn_80025EE4",
+   "symbol": "MIXSetSoundMode",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -258853,7 +258853,7 @@
   },
   {
    "id": 6369,
-   "symbol": "fn_80026E04",
+   "symbol": "MIXAuxAPreFader",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -258874,7 +258874,7 @@
   },
   {
    "id": 6370,
-   "symbol": "fn_80026E84",
+   "symbol": "MIXAuxBPreFader",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -258895,7 +258895,7 @@
   },
   {
    "id": 6371,
-   "symbol": "fn_80026DD4",
+   "symbol": "MIXAuxAPostFader",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -260050,7 +260050,7 @@
   },
   {
    "id": 6426,
-   "symbol": "fn_80026D70",
+   "symbol": "MIXReleaseChannel",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -260071,7 +260071,7 @@
   },
   {
    "id": 6427,
-   "symbol": "fn_80026D90",
+   "symbol": "MIXSetInput",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -260092,7 +260092,7 @@
   },
   {
    "id": 6428,
-   "symbol": "fn_80026E2C",
+   "symbol": "MIXSetAuxA",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -260113,7 +260113,7 @@
   },
   {
    "id": 6429,
-   "symbol": "fn_80026FB8",
+   "symbol": "MIXSetFader",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -260323,7 +260323,7 @@
   },
   {
    "id": 6439,
-   "symbol": "fn_80026EAC",
+   "symbol": "MIXSetAuxB",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -278299,7 +278299,7 @@
   },
   {
    "id": 7295,
-   "symbol": "fn_80025D5C",
+   "symbol": "__MIXSetPan",
    "agent": "small1-codex-249",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278320,7 +278320,7 @@
   },
   {
    "id": 7296,
-   "symbol": "fn_80025E18",
+   "symbol": "MIXInit",
    "agent": "small1-codex-250",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278341,7 +278341,7 @@
   },
   {
    "id": 7297,
-   "symbol": "fn_80026DB8",
+   "symbol": "MIXGetInput",
    "agent": "small1-codex-251",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278362,7 +278362,7 @@
   },
   {
    "id": 7298,
-   "symbol": "fn_80026EE0",
+   "symbol": "MIXSetPan",
    "agent": "small1-codex-252",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278383,7 +278383,7 @@
   },
   {
    "id": 7299,
-   "symbol": "fn_80026F4C",
+   "symbol": "MIXSetSPan",
    "agent": "small1-codex-253",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -363559,7 +363559,7 @@
   },
   {
    "id": 11355,
-   "symbol": "fn_80026FE0",
+   "symbol": "MIXUpdateSettings",
    "agent": "deepseek-largest50-max-20260910-codex-48",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -374731,7 +374731,7 @@
   },
   {
    "id": 11887,
-   "symbol": "fn_80025E18",
+   "symbol": "MIXInit",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-530",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -425488,7 +425488,7 @@
   },
   {
    "id": 14304,
-   "symbol": "fn_80025E18",
+   "symbol": "MIXInit",
    "agent": "all-none-20260911-codex-392",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -436933,7 +436933,7 @@
   },
   {
    "id": 14849,
-   "symbol": "fn_80025E18",
+   "symbol": "MIXInit",
    "agent": "all-none-fixed-20260911-codex-379",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -485191,7 +485191,7 @@
   },
   {
    "id": 17147,
-   "symbol": "fn_80025EF4",
+   "symbol": "MIXInitChannel",
    "agent": "all-none-workers-20260911-codex-1175",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -485695,7 +485695,7 @@
   },
   {
    "id": 17171,
-   "symbol": "fn_80026FE0",
+   "symbol": "MIXUpdateSettings",
    "agent": "all-none-workers-20260911-codex-1199",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -495838,7 +495838,7 @@
   },
   {
    "id": 17654,
-   "symbol": "fn_80025EF4",
+   "symbol": "MIXInitChannel",
    "agent": "large-regions-luna48-20260914-codex-11",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -515998,7 +515998,7 @@
   },
   {
    "id": 18614,
-   "symbol": "fn_80025EF4",
+   "symbol": "MIXInitChannel",
    "agent": "import-repair-archives",
    "harness": "import",
    "model": null,
@@ -520534,7 +520534,7 @@
   },
   {
    "id": 18830,
-   "symbol": "fn_80025E18",
+   "symbol": "MIXInit",
    "agent": "fleet-v2-claude-1790902118402691813-claude-2",
    "harness": "claude",
    "model": "claude-opus-5-5",
@@ -547309,7 +547309,7 @@
   },
   {
    "id": 20105,
-   "symbol": "fn_80025EF4",
+   "symbol": "MIXInitChannel",
    "agent": "fleet-v2-gpt-1790980610736318420-codex-2",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -568372,7 +568372,7 @@
   },
   {
    "id": 21108,
-   "symbol": "fn_80025EF4",
+   "symbol": "MIXInitChannel",
    "agent": "fleet-v2-gpt-1791051662758680201-codex-3",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -580258,7 +580258,7 @@
   },
   {
    "id": 21674,
-   "symbol": "fn_80025EF4",
+   "symbol": "MIXInitChannel",
    "agent": "fleet-v2-cline-1791111453099737083-cline-4",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -590044,7 +590044,7 @@
   },
   {
    "id": 22140,
-   "symbol": "fn_80025EF4",
+   "symbol": "MIXInitChannel",
    "agent": "fleet-v2-oc1-1791170345471465409-opencode-2",
    "harness": "opencode",
    "model": null,
@@ -656740,7 +656740,7 @@
   },
   {
    "id": 25316,
-   "symbol": "fn_80025EF4",
+   "symbol": "MIXInitChannel",
    "agent": "sweep-sweep",
    "harness": null,
    "model": null,
@@ -657034,7 +657034,7 @@
   },
   {
    "id": 25330,
-   "symbol": "fn_80025EF4",
+   "symbol": "MIXInitChannel",
    "agent": "sweep-sweep",
    "harness": null,
    "model": null,
@@ -661150,7 +661150,7 @@
   },
   {
    "id": 25526,
-   "symbol": "fn_80025EF4",
+   "symbol": "MIXInitChannel",
    "agent": "claude-opus",
    "harness": null,
    "model": null,

@@ -1806,47 +1806,47 @@
    "ax": "801A0EEC",
    "files": []
   },
-  "fn_80025D5C": {
+  "__MIXSetPan": {
    "gx": "80025D5C",
    "ax": "801A0FD8",
    "files": []
   },
-  "fn_80025E18": {
+  "MIXInit": {
    "gx": "80025E18",
    "ax": "801A1094",
    "files": []
   },
-  "fn_80025EF4": {
+  "MIXInitChannel": {
    "gx": "80025EF4",
    "ax": "801A1170",
    "files": []
   },
-  "fn_80026D70": {
+  "MIXReleaseChannel": {
    "gx": "80026D70",
    "ax": "801A1FEC",
    "files": []
   },
-  "fn_80026DB8": {
+  "MIXGetInput": {
    "gx": "80026DB8",
    "ax": "801A2034",
    "files": []
   },
-  "fn_80026DD4": {
+  "MIXAuxAPostFader": {
    "gx": "80026DD4",
    "ax": "801A2050",
    "files": []
   },
-  "fn_80026E54": {
+  "MIXAuxBPostFader": {
    "gx": "80026E54",
    "ax": "801A20D0",
    "files": []
   },
-  "fn_80026EAC": {
+  "MIXSetAuxB": {
    "gx": "80026EAC",
    "ax": "801A2128",
    "files": []
   },
-  "fn_80026FE0": {
+  "MIXUpdateSettings": {
    "gx": "80026FE0",
    "ax": "801A225C",
    "files": []
