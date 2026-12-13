@@ -2874,7 +2874,8 @@ void fn_8_C038(void) {
         emblem = lbl_8_bss_2BC;
     } else if (lbl_8_bss_3C4 != 0) {
         n = lbl_8_bss_3C8;
-        t = PPC_FABS((n - 60) / 30.0f); /* never read (retail keeps only the conversion's stack stores) */
+        /* REVIEW NOTE: never read. Retail keeps only the int-to-float stack stores, so the expression is inferred. */
+        t = PPC_FABS((n - 60) / 30.0f);
         if (n > 90.0) {
             emblem = (n % 10 > 9) ? lbl_8_bss_2BC : lbl_8_bss_2B8;
         } else if (n > 60.0) {
