@@ -2743,26 +2743,20 @@ char *lbl_15_data_28F4[6] = {" CLASS!", "-KLASSE\nFREIGESCHALTET!", "!", "!", "!
 #else
 char *lbl_15_data_1ECC[6] = {"YOU GOT", "YOU GOT(GER)", "YOU GOT(FRA)", "YOU GOT(SPA)", "YOU GOT(ITA)", "YOU GOT"};
 #endif
-/* WARNING: compiler-diff device, not original code (carried from main: opt_lifetimes off, struct carriers) */
-/* Keep phase-local coordinate homes; the scan, easing and clamp inputs are separate locals. */
-#pragma opt_lifetimes off
 void fn_15_4578(void) {
-    s32 count;
-    u8 snapshot[0x14B8];
     FontDrawPacket packet;
     FontDrawPacket course_packet;
-    s32 i;
+    u8 snapshot[0x14B8];
+    s32 count;
     s32 timeline_i;
     s32 fade_start;
-    WinResult *course; /* Declaration order sets allocation priority: after count/fade_start, before result/image/anim. */
+    WinResult *course;
     WinResult *result;
     s32 image;
+    s32 i;
     s32 icon; /* Valid course IDs map to switch cases; retail has no default store. */
     s16 racer;
-    struct { s32 value; } frame;
-    char *suffix;
     s32 rank;
-    struct { s16 value; } start;
     s16 end;
     struct ResultRow *row;
     struct ResultAnimation *anim;
@@ -2770,13 +2764,17 @@ void fn_15_4578(void) {
     f32 ease;
     f32 banner_t;
     f32 backdrop_t;
+    WinResult *total;
     f32 x;
-    struct { f32 value; } y;
+    f32 y;
     f32 height;
     f32 alpha;
     f32 height_2;
     u32 time;
     f32 offset_2;
+    char *suffix;
+    f32 title_x;
+    s32 portrait;
 
     if (!(lbl_15_bss_14 & 0x78)) return;
     if (lbl_15_bss_14 & 0x20000000) {
@@ -2844,27 +2842,25 @@ void fn_15_4578(void) {
     }
     fn_1_49410();
     fn_1_49590(0.5f);
-    frame.value = lbl_15_bss_18;
     for (timeline_i = 0; (s16)timeline_i < 6; timeline_i++) {
-        if (frame.value == lbl_15_data_1DEC[timeline_i]) lbl_15_bss_154 = timeline_i;
+        if (lbl_15_bss_18 == lbl_15_data_1DEC[timeline_i]) lbl_15_bss_154 = timeline_i;
     }
-    start.value = lbl_15_data_1DEC[lbl_15_bss_154];
-    if (start.value > frame.value) return;
-    if (lbl_15_bss_18 >= start.value + 400) return;
-    end = start.value;
+    if (lbl_15_data_1DEC[lbl_15_bss_154] > lbl_15_bss_18) return;
+    if (lbl_15_bss_18 >= lbl_15_data_1DEC[lbl_15_bss_154] + 400) return;
+    end = lbl_15_data_1DEC[lbl_15_bss_154];
     end += 400;
     count = 7;
     fade_start = (end - 60.0f);
     if (lbl_15_bss_154 == 5) count = 4;
-    if (frame.value == start.value) {
+    if (lbl_15_bss_18 == lbl_15_data_1DEC[lbl_15_bss_154]) {
         if (lbl_15_bss_154 == 5) {
             memcpy(lbl_15_bss_158, lbl_15_data_132C[lbl_801A66B4], (s16)count * sizeof(ResultRow));
             sprintf(lbl_15_bss_158[0].anim.label, "%s", lbl_15_data_1C80[lbl_801A66B4][racer]);
             if (!(lbl_15_bss_14 & 0x20000000)) {
-                result = &lbl_15_bss_2C->result;
-                sprintf(lbl_15_bss_158[1].anim.value, "%d", result->rank + 1);
-                sprintf(lbl_15_bss_158[2].anim.value, "%d", result->unk_4);
-                sprintf(lbl_15_bss_158[3].anim.value, "%d", result->unk_6);
+                total = &lbl_15_bss_2C->result;
+                sprintf(lbl_15_bss_158[1].anim.value, "%d", total->rank + 1);
+                sprintf(lbl_15_bss_158[2].anim.value, "%d", total->unk_4);
+                sprintf(lbl_15_bss_158[3].anim.value, "%d", total->unk_6);
             }
         } else {
             memcpy(lbl_15_bss_158, lbl_15_data_36C[lbl_801A66B4], (s16)count * sizeof(ResultRow));
@@ -2898,8 +2894,7 @@ void fn_15_4578(void) {
             anim->x -= anim->velocity;
         }
         if ((s16)i == 0) {
-            x = 103.0f + anim->y;
-            y.value = anim->y;
+            x = 103.0f + (y = anim->y);
             height = anim->x;
             if (lbl_15_bss_154 == 5) {
                 fn_1_49410();
@@ -2911,14 +2906,14 @@ void fn_15_4578(void) {
                 fn_1_495C8(9);
                 fn_1_49590(0.5f);
                 fn_1_4955C(1.44f, 1.44f);
-                fn_1_496FC(height, 160.0f + y.value);
+                fn_1_496FC(height, 160.0f + y);
                 fn_1_495A0(1.0f);
                 fn_1_4A0D8("F-ZERO GRAND PRIX\n");
                 fn_1_4AE0C("%s", lbl_15_data_1C80[lbl_801A66B4][racer]);
-                offset_2 = anim->x;
+                title_x = anim->x;
                 x = 211.0f + anim->y;
                 fn_1_4955C(0.84f, 0.84f);
-                fn_1_496FC(offset_2,x);
+                fn_1_496FC(title_x,x);
                 fn_1_4AE0C("%s", lbl_15_data_1D50[lbl_801A66B4][lbl_15_bss_3C]);
 #if VERSION == VERSION_PAL
                 fn_1_49644();
@@ -2950,12 +2945,12 @@ void fn_15_4578(void) {
         } else {
             x = anim->x;
             if (lbl_15_bss_154 == 5) {
-                y.value = 180.0f + anim->y;
+                y = 180.0f + anim->y;
                 offset_2 = 0.0f;
                 x = 27.0f + x;
                 height_2 = 224.0f;
             } else {
-                y.value = 117.0f + anim->y;
+                y = 117.0f + anim->y;
                 height_2 = 200.0f;
                 offset_2 = 23.0f;
             }
@@ -2963,13 +2958,13 @@ void fn_15_4578(void) {
             fn_1_495B0(0xC0000000U); 
             fn_1_494DC(6);
             fn_1_4955C(1.3f,1.3f);
-            y.value = 23.0f + y.value;
-            fn_1_496FC(x,y.value);
+            y = 23.0f + y;
+            fn_1_496FC(x,y);
             fn_1_495C8(18);
             fn_1_49514(&(GXColor){0x00, 0xFF, 0xFF, 0xFF});
             fn_1_4AE0C("%s", anim->label);
             fn_1_49590(0.5f);
-            fn_1_496FC(x,y.value);
+            fn_1_496FC(x,y);
             fn_1_495C8(16);
             fn_1_49514(&(GXColor){0xFF, 0xFF, 0xFF, 0xFF});
             fn_1_4AE0C(" : %s", anim->value);
@@ -3016,16 +3011,16 @@ void fn_15_4578(void) {
             }
             if (lbl_15_bss_154 == 5 && (s16)i == 1) {
                 switch (racer) {
-                case 1: image = 0xA102; break;
-                case 2: image = 0xA103; break;
-                case 3: image = 0xA104; break;
-                case 4: image = 0xA105; break;
-                default: image = 0xA106; break;
+                case 1: portrait = 0xA102; break;
+                case 2: portrait = 0xA103; break;
+                case 3: portrait = 0xA104; break;
+                case 4: portrait = 0xA105; break;
+                default: portrait = 0xA106; break;
                 }
                 fn_1_520A0();
                 fn_1_52070(320);
                 packet = lbl_1_rodata_26F8;
-                packet.image = image;
+                packet.image = portrait;
                 packet.x = 320.0f;
                 packet.y = 250.0f;
                 packet.z = 11.0f;
@@ -3041,7 +3036,6 @@ void fn_15_4578(void) {
         }
     }
 }
-#pragma opt_lifetimes reset
 /* fzgx:end fn_15_4578 */
 
 /* fzgx:begin fn_15_537C */
