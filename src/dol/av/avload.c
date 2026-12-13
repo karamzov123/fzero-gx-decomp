@@ -1,3 +1,4 @@
+#include "dol/av_model_archive.h"
 #include "types.h"
 
 typedef struct GXTexObj {
@@ -29,8 +30,6 @@ typedef struct TexFile {
 } TexFile;
 
 typedef void (*AvloadFreeFn)(void *);
-typedef u32 (*fn_80071100_Fn0)(u32, u32, u32);
-typedef u32 (*fn_800715A0_Fn0)(u32, u32);
 
 u32 lbl_801A6D24;
 u32 lbl_801A6D20;
@@ -41,7 +40,6 @@ u32 lbl_801A6D10;
 u32 lbl_801A6D0C;
 AvloadFreeFn lbl_801A6D08;
 
-extern void fn_80078DA8(void *, void *, u32);
 extern void DCInvalidateRange(void *, u32);
 extern u32 ARGetDMAStatus(void);
 extern void ARStartDMA(u32, void *, u32, u32);
@@ -154,30 +152,30 @@ u32 fn_80070E1C(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     return alloc;
 }
 
-void *fn_80070F44(u32 arg0, u32 arg1, s32 arg_sp0) {
-    void *temp_r31;
-    s32 temp_r3_3;
-    void *temp_r3;
-    s32 temp_r3_2;
+AvModelArchive *fn_80070F44(const char *path, struct AvTextureList *textures) {
+    void *file;
+    s32 size;
+    AvModelArchive *archive;
+    s32 handle;
 
-    temp_r3_2 = ((s32 (*)())(lbl_801A6D24))();
-    if (((s32 (*)(u32, s32))(lbl_801A6D20))(arg0, temp_r3_2) == 0) {
+    handle = ((s32 (*)())(lbl_801A6D24))();
+    if (((s32 (*)(const char *, s32))(lbl_801A6D20))(path, handle) == 0) {
         return NULL;
     }
-    temp_r3_3 = ((s32 (*)(s32))(lbl_801A6D1C))(temp_r3_2);
-    temp_r3 = (((void *(*)(s32))(lbl_801A6D0C))(((temp_r3_3 + 0x1F) & 0xFFFFFFE0) + 0x20));
-    if (temp_r3 == NULL) {
-        fn_8007174C((u32)("alloc: <%s> not enough memory."), arg0);
+    size = ((s32 (*)(s32))(lbl_801A6D1C))(handle);
+    archive = (((void *(*)(s32))(lbl_801A6D0C))(((size + 0x1F) & 0xFFFFFFE0) + 0x20));
+    if (archive == NULL) {
+        fn_8007174C((u32)("alloc: <%s> not enough memory."), (u32)path);
     }
-    temp_r31 = ((u8 *)(temp_r3) + 0x20);
-    ((s32 (*)(s32, void *, s32, s32))(lbl_801A6D18))(temp_r3_2, temp_r31, temp_r3_3, 0);
-    ((s32 (*)(s32))(lbl_801A6D14))(temp_r3_2);
-    ((s32 (*)(s32))(lbl_801A6D10))(temp_r3_2);
-    fn_80078DA8(temp_r3, temp_r31, arg1);
-    return temp_r3;
+    file = ((u8 *)(archive) + 0x20);
+    ((s32 (*)(s32, void *, s32, s32))(lbl_801A6D18))(handle, file, size, 0);
+    ((s32 (*)(s32))(lbl_801A6D14))(handle);
+    ((s32 (*)(s32))(lbl_801A6D10))(handle);
+    fn_80078DA8(archive, file, textures);
+    return archive;
 }
 
-void *fn_80071044(u32 arg0, u32 size, u32 arg2) {
+void *fn_80071044(u32 address, u32 size, struct AvTextureList *textures) {
     s32 rounded_size;
     void *buffer;
     void *data;
@@ -191,33 +189,28 @@ void *fn_80071044(u32 arg0, u32 size, u32 arg2) {
     DCInvalidateRange(data, rounded_size);
     while (ARGetDMAStatus() != 0) {
     }
-    ARStartDMA(1, data, arg0, size);
+    ARStartDMA(1, data, address, size);
     while (ARGetDMAStatus() != 0) {
     }
-    fn_80078DA8(buffer, data, arg2);
+    fn_80078DA8(buffer, data, textures);
     return buffer;
 }
 
-u32 fn_80071100(u32 arg0, u32 arg1, u32 arg2) {
-    s32 flag;
-    u32 arg2_local;
-    u32 arg0_local;
+AvModelArchive *fn_80071100(void *data, AvModelArchive *archive, struct AvTextureList *textures) {
+    s32 allocated = 0;
 
-    flag = 0;
-    arg2_local = arg2;
-    arg0_local = arg0;
-    if (arg1 == 0) {
-        arg1 = ((fn_80071100_Fn0)lbl_801A6D0C)(32, arg1, arg2_local);
-        if (arg1 == 0) {
+    if (archive == NULL) {
+        archive = ((void *(*)(u32))lbl_801A6D0C)(32);
+        if (archive == NULL) {
             fn_8007174C((u32)"alloc: <%s> not enough memory.", (u32)"from MEMORY");
         }
-        flag = 1;
+        allocated = 1;
     }
-    fn_80078DA8((void *)arg1, (void *)arg0_local, arg2_local);
-    if (flag == 0) {
-        *(u32 *)((u8 *)arg1 + 16) = (*(u32 *)((u8 *)arg1 + 16) | 1);
+    fn_80078DA8(archive, data, textures);
+    if (!allocated) {
+        archive->flags |= AV_MODEL_ARCHIVE_CALLER_STORAGE;
     }
-    return arg1;
+    return archive;
 }
 
 struct fn_800711A8_Entry {
@@ -413,96 +406,79 @@ u32 fn_80071470(struct fn_80071470_Arg0 *arg0, u32 arg1) {
     return ((u32)arg0 + arg0->unk_8[arg1].unk_0);
 }
 
-void *fn_80071484(u32 arg0) {
-    s32 temp_r31;
-    void *temp_r30;
-    void *temp_r29;
-    s32 temp_r28;
+struct AvTextureList *fn_80071484(const char *path) {
+    s32 size;
+    struct AvTextureList *list;
+    s32 *file;
+    s32 handle;
 
-    temp_r28 = ((s32 (*)())(lbl_801A6D24))();
-    if (((s32 (*)(u32, s32))(lbl_801A6D20))(arg0, temp_r28) == 0) {
+    handle = ((s32 (*)())(lbl_801A6D24))();
+    if (((s32 (*)(const char *, s32))(lbl_801A6D20))(path, handle) == 0) {
         return NULL;
     }
-    temp_r31 = ((s32 (*)(s32))(lbl_801A6D1C))(temp_r28);
-    temp_r30 = ((void *(*)(s32))(lbl_801A6D0C))(((temp_r31 + 0x1F) & 0xFFFFFFE0) + 0x20);
-    if (temp_r30 == NULL) {
-        fn_8007174C((u32)"alloc: tex:<%s> not enough memory.", arg0);
+    size = ((s32 (*)(s32))(lbl_801A6D1C))(handle);
+    list = ((void *(*)(s32))(lbl_801A6D0C))(((size + 0x1F) & 0xFFFFFFE0) + 0x20);
+    if (list == NULL) {
+        fn_8007174C((u32)"alloc: tex:<%s> not enough memory.", (u32)path);
     }
-    temp_r29 = (void *)(((u32)temp_r30 + 0x3F) & 0xFFFFFFE0);
-    ((s32 (*)(s32, void *, s32, s32))(lbl_801A6D18))(temp_r28, temp_r29, temp_r31, 0);
-    ((s32 (*)(s32))(lbl_801A6D14))(temp_r28);
-    ((s32 (*)(s32))(lbl_801A6D10))(temp_r28);
-    *(u32 *)temp_r30 = *(u32 *)temp_r29;
-    *(u32 *)((u8 *)temp_r30 + 4) = (u32)temp_r29 + 4;
-    *(u32 *)((u8 *)temp_r30 + 8) = (u32)temp_r29;
-    *(u32 *)((u8 *)temp_r30 + 12) = 0;
-    return temp_r30;
+    file = (void *)(((u32)list + 0x3F) & 0xFFFFFFE0);
+    ((s32 (*)(s32, void *, s32, s32))(lbl_801A6D18))(handle, file, size, 0);
+    ((s32 (*)(s32))(lbl_801A6D14))(handle);
+    ((s32 (*)(s32))(lbl_801A6D10))(handle);
+    list->count = *file;
+    list->entries = file + 1;
+    list->file = file;
+    list->flags = 0;
+    return list;
 }
 
-void *fn_800715A0(u32 arg0, u32 arg1) {
-    u32 v0;
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
-    u32 t0, t3, t5;
-    v0 = (arg1 + 31);
-    v1 = (v0 & ~0x1F);
-    t0 = ((fn_800715A0_Fn0)lbl_801A6D0C)((v1 + 32), arg1);
-    v2 = t0;
-    if (t0 == 0) {
-        v2 = (u32)"alloc: tex:<%s> not enough memory.";
-        v3 = (u32)"from ARAM";
-        fn_8007174C(v2, v3);
+struct AvTextureList *fn_800715A0(u32 address, u32 size) {
+    u32 rounded = (size + 31) & ~31;
+    struct AvTextureList *list;
+    s32 *file;
+
+    list = ((void *(*)(u32))lbl_801A6D0C)(rounded + 32);
+    if (list == NULL) {
+        fn_8007174C((u32)"alloc: tex:<%s> not enough memory.", (u32)"from ARAM");
     }
-    v4 = ((t0 + 63) & ~0x1F);
-    DCInvalidateRange((void *)v4, v1);
-    do {
-        t3 = ARGetDMAStatus();
-    } while (t3 != 0);
-    ARStartDMA(1, (void *)v4, arg0, arg1);
-    do {
-        t5 = ARGetDMAStatus();
-    } while (t5 != 0);
-    *(u32 *)((u8 *)t0 + 0) = *(u32 *)((u8 *)v4 + 0);
-    *(u32 *)((u8 *)t0 + 4) = (v4 + 4);
-    *(u32 *)((u8 *)t0 + 8) = v4;
-    *(u32 *)((u8 *)t0 + 12) = 0;
-    return (void *)t0;
+    file = (s32 *)(((u32)list + 63) & ~31);
+    DCInvalidateRange(file, rounded);
+    while (ARGetDMAStatus() != 0) {
+    }
+    ARStartDMA(1, file, address, size);
+    while (ARGetDMAStatus() != 0) {
+    }
+    list->count = *file;
+    list->entries = file + 1;
+    list->file = file;
+    list->flags = 0;
+    return list;
 }
 
-void *fn_80071678(s32 *arg0, void *arg1) {
-    s32 var_r4;
-    void *var_r31;
+struct AvTextureList *fn_80071678(s32 *file, struct AvTextureList *list) {
+    s32 allocated = 0;
 
-    var_r31 = (void *)(arg1);
-    var_r4 = 0;
-    if (var_r31 == NULL) {
-        var_r31 = (((void *(*)(s32))(lbl_801A6D0C))(0x20));
-        if (var_r31 == NULL) {
-            fn_8007174C((u32)("alloc: tex:<%s> not enough memory."), (u32)("from MEMORY"));
+    if (list == NULL) {
+        list = ((void *(*)(s32))lbl_801A6D0C)(0x20);
+        if (list == NULL) {
+            fn_8007174C((u32)"alloc: tex:<%s> not enough memory.", (u32)"from MEMORY");
         }
-        var_r4 = 1;
+        allocated = 1;
     }
-    (*(s32 *)((u8 *)(var_r31))) = (*arg0);
-    (*(void **)((u8 *)(var_r31) + 4)) = (((u8 *)(arg0) + 4));
-    (*(s32 **)((u8 *)(var_r31) + 8)) = arg0;
-    if (var_r4 == 0) {
-        (*(s32 *)((u8 *)(var_r31) + 12)) = 1;
+    list->count = *file;
+    list->entries = file + 1;
+    list->file = file;
+    if (!allocated) {
+        list->flags = AV_TEXTURE_LIST_CALLER_STORAGE;
     } else {
-        (*(s32 *)((u8 *)(var_r31) + 12)) = 0;
+        list->flags = 0;
     }
-    return var_r31;
+    return list;
 }
 
-struct fn_80071718_Arg0 {
-    u8 pad_0[0xC];
-    u32 unk_C;
-};
-
-void fn_80071718(struct fn_80071718_Arg0 *arg0) {
-    if ((arg0->unk_C & 0x1) == 0) {
-        lbl_801A6D08(arg0);
+void fn_80071718(struct AvTextureList *list) {
+    if ((list->flags & AV_TEXTURE_LIST_CALLER_STORAGE) == 0) {
+        lbl_801A6D08(list);
     }
 }
 

@@ -1,3 +1,4 @@
+#include "dol/av_model_archive.h"
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
@@ -69,8 +70,6 @@ extern f32 lbl_1_bss_BF0[32];
 extern u32 lbl_801A66A0;
 
 extern int sprintf(char *, const char *, ...);
-extern void *fn_80071484(u32);
-extern void *fn_80070F44(char *, void *);
 extern u32 fn_1_435C(u32 value);
 extern void fn_1_3F8C(char *, void *, void *, s32);
 extern u32 fn_1_46B4(u32, u32, void *, u32);
@@ -139,7 +138,7 @@ void fn_1_1014B4(u32 arg0, u32 arg1) {
     p->unk_C = 0;
     p->unk_10 = 0;
     sprintf(buf, "test_model/%s/%s.tpl", ((u8 *)lbl_1_data_3EFB8) + 4, ((u8 *)lbl_1_data_3EFB8) + 4);
-    p->unk_C = (u32)fn_80071484((u32)buf);
+    p->unk_C = (u32)fn_80071484(buf);
     sprintf(buf, "test_model/%s/%s.gma", ((u8 *)lbl_1_data_3EFB8) + p->unk_8 * 0x104 + 4, ((u8 *)lbl_1_data_3EFB8) + p->unk_8 * 0x104 + 4);
     p->unk_10 = (Obj_1_bss_85250_At10 *)fn_80070F44(buf, (void *)p->unk_C);
     GXInvalidateTexAll();

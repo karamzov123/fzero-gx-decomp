@@ -1,3 +1,4 @@
+#include "dol/av_model_archive.h"
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
  * Retail fuses only the squared distances and the cross product of the math library's inline-asm kernels. */
 #include "types.h"
@@ -8,20 +9,6 @@
 #include "mathutil.h"
 #include "mathutil_vec_cross_prod.h"
 #include "mathutil_vec_distance_sq.h"
-
-/* A loaded model resource as the loader functions return it. */
-typedef struct {
-    u32 unk_00;
-    void *resource;
-} MdlEntry;
-
-typedef struct {
-    s32 count; /* 0x00 */
-    u8 unk_04[4];
-    MdlEntry *entries; /* 0x08 */
-    u32 unk_0C;
-    u32 flags; /* 0x10 */
-} MdlModel;
 
 typedef struct { u32 dummy[8]; } MdlTexObj;
 
@@ -45,10 +32,6 @@ extern u8 lbl_1_bss_6D620[0x78];
 extern void *OSGetArenaHi(void);
 extern void DCFlushRange(void *address, u32 length);
 extern void fn_80008BEC(void *dst, int value, u32 size);
-extern void *fn_80070F44(const char *path, void *texture);
-extern void *fn_80071100(void *data, void *base, void *user);
-extern void *fn_80071484(void *name);
-extern void *fn_80071678(void *data, void *base);
 extern f32 lbl_8006D188(s32 angle);
 extern f32 lbl_8006D0B4(f32 value);
 /* SMB1 mathutil_vec_normalize_len (DOL mathutil asm) */
@@ -112,7 +95,7 @@ extern void fn_1_1067A8(void *obj, f32 value, f32 limit);
 extern s16 camera_get_mode(void);
 extern void fn_1_D6748(void *obj, u32 *arg1, s16 arg2);
 
-void *fn_1_D3B6C(MdlModel *model);
+void *fn_1_D3B6C(AvModelArchive *model);
 void fn_1_D3BE8(void *resource);
 void fn_1_D3F24(void *base);
 void fn_1_D3F88(void *base);
@@ -155,7 +138,7 @@ void *fn_1_D35D4(void *name, void *user) {
     void *buffer1;
     u8 *data;
     void *buffer0;
-    MdlModel *object;
+    AvModelArchive *object;
 
     if (fn_1_45730(name, local) == 0) {
         return 0;
@@ -186,7 +169,7 @@ void *fn_1_D35D4(void *name, void *user) {
     fn_1_46B4(lbl_801A6410, buffer1, "mdlload.c", 0x8e);
     DCFlushRange(data, size1);
     object = fn_80071100(data, buffer0, user);
-    object->flags &= ~1;
+    object->flags &= ~AV_MODEL_ARCHIVE_CALLER_STORAGE;
     return fn_1_D3B6C(object);
 }
 
@@ -194,7 +177,7 @@ void *fn_1_D35D4(void *name, void *user) {
 void *fn_1_D3768(void *name, void *user) {
     u8 buffer[0x58];
     u32 data_size;
-    MdlModel *result;
+    AvModelArchive *result;
     u32 aligned_size;
     void *data;
 
@@ -209,7 +192,7 @@ void *fn_1_D3768(void *name, void *user) {
     data_size = PPC_LWBRX(lbl_1_bss_3BC0, 4);
     aligned_size = (data_size + 0x1f) & ~0x1f;
     data = fn_1_45D0(lbl_801A6410, ((aligned_size + 0x1f) & ~0x1f) + 0x20, "mdlload.c", 0x7a);
-    result = (MdlModel *)((u8 *)data + 0x20);
+    result = (AvModelArchive *)((u8 *)data + 0x20);
     if (result == 0) {
         return 0;
     }
@@ -220,7 +203,7 @@ void *fn_1_D3768(void *name, void *user) {
     fn_1_12F78(name, result);
     DCFlushRange(result, aligned_size);
     result = fn_80071100(result, data, user);
-    result->flags &= ~1;
+    result->flags &= ~AV_MODEL_ARCHIVE_CALLER_STORAGE;
     return fn_1_D3B6C(result);
 }
 
@@ -239,7 +222,7 @@ void *fn_1_D38C4(void *name) {
     void *data2;
     void *aligned;
     void *data;
-    MdlModel *result;
+    struct AvTextureList *result;
 
     if (fn_1_45730(name, path) == 0) {
         return 0;
@@ -272,7 +255,7 @@ void *fn_1_D38C4(void *name) {
     DCFlushRange(aligned, size2);
 
     result = fn_80071678(aligned, data);
-    result->unk_0C = 0;
+    result->flags = 0;
     return result;
 }
 
@@ -306,18 +289,16 @@ void *fn_1_D3A4C(void *name) {
     fn_1_12F78(name, (void *)result);
     DCFlushRange((void *)result, size);
     ptr = (u32)fn_80071678((void *)result, (void *)ptr);
-    ((MdlModel *)ptr)->unk_0C = 0;
+    ((struct AvTextureList *)ptr)->flags = 0;
     return (void *)ptr;
 }
 
-/* Release the model's resources only when it resides above the arena high-water mark. */
-// Release the list's resources only when it resides above the arena high-water mark.
-void *fn_1_D3B6C(MdlModel *model) {
+void *fn_1_D3B6C(AvModelArchive *model) {
     s32 index;
 
-    if (model != 0 && model > (MdlModel *)OSGetArenaHi()) {
-        for (index = 0; index < model->count; index++) {
-            fn_1_D3BE8(model->entries[index].resource);
+    if (model != 0 && model > (AvModelArchive *)OSGetArenaHi()) {
+        for (index = 0; index < (s32)model->count; index++) {
+            fn_1_D3BE8(model->entries[index].name);
         }
     }
 

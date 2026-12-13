@@ -255,8 +255,6 @@ extern void fn_1_10161C(void);
 extern void fn_1_1018BC(void);
 extern s32 fn_1_3F8C(char *name, void *func, void *arg, u32 priority);
 extern void fn_1_101BC4(u32 arg0);
-extern void *fn_80071484(u32 arg0);
-extern void * fn_80070F44();
 extern void GXInvalidateTexAll(void);
 extern CasVec lbl_1_rodata_77F8;
 extern CasVec lbl_1_rodata_7804;

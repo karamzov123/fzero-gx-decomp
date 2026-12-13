@@ -1126,7 +1126,6 @@ extern void GXPeekARGB(u16 x, u16 y, u32 *color);
 extern void fn_8006E250(f32 *src, f32 *dst);
 extern void fn_8006E2B0(f32 *src, f32 *dst);
 extern void fn_8006F78C(Fn183D28Vec3 *, Sig_fn_8006F78C_Fn8006F78CData *, f32);
-extern u32 fn_80071100(u32 arg0, u32 arg1, u32 arg2);
 extern u32 fn_800793D4(u8 *arg0, u32 arg1, u32 arg2);
 extern f64 pow(f64, f64);
 extern u32 lbl_1_bss_523C[8];
