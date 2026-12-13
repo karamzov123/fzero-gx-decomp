@@ -14505,7 +14505,7 @@
   {
    "symbol": "DVDCompareDiskID",
    "module": "main",
-   "unit": "dol/DVDCompareDiskID.c",
+   "unit": "dol/dvd/dvdidutils.c",
    "addr": 2147590644,
    "size": 248,
    "status": "matched",

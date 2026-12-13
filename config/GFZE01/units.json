@@ -739,7 +739,7 @@
   },
   {
     "module": "main",
-    "source": "dol/DVDCompareDiskID.c",
+    "source": "dol/dvd/dvdidutils.c",
     "symbols": [
       "DVDCompareDiskID"
     ],

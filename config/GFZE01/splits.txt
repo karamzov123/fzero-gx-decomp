@@ -309,7 +309,7 @@ dol/runtime/ansi_files.c:
 	.data       start:0x8015AE58 end:0x8015AF98 align:8
 	.bss        start:0x801A33B8 end:0x801A36B8 align:8
 
-dol/DVDCompareDiskID.c:
+dol/dvd/dvdidutils.c:
 	.text       start:0x8001A1F4 end:0x8001A2EC align:4
 
 dol/__DVDPrintFatalMessage.c:
