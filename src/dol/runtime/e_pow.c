@@ -9,6 +9,7 @@
  * ====================================================
  */
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 
 /* MSL __float_nan / __float_huge */
@@ -55,6 +56,7 @@ ivln2_l  =  1.92596299112661746887e-08;
 
 #define one 1.0
 
+#if VERSION == VERSION_USA
 static inline double sqrt(double x) {
     if (x > 0.0) {
         double guess = PPC_FRSQRTE(x);
@@ -70,6 +72,9 @@ static inline double sqrt(double x) {
     }
     return INFINITY;
 }
+#else
+extern double sqrt(double); /* a library function in these releases, not a header inline */
+#endif
 
 double __ieee754_pow(double x, double y)
 {
