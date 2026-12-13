@@ -698,7 +698,7 @@
   },
   {
     "module": "main",
-    "source": "dol/CARDOpen.c",
+    "source": "dol/card/CARDOpen.c",
     "symbols": [
       "__CARDCompareFileName",
       "__CARDAccess",

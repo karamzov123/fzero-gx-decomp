@@ -19639,7 +19639,7 @@
   {
    "symbol": "__CARDCompareFileName",
    "module": "main",
-   "unit": "dol/CARDOpen.c",
+   "unit": "dol/card/CARDOpen.c",
    "addr": 2147674452,
    "size": 104,
    "status": "matched",
@@ -19656,7 +19656,7 @@
   {
    "symbol": "__CARDAccess",
    "module": "main",
-   "unit": "dol/CARDOpen.c",
+   "unit": "dol/card/CARDOpen.c",
    "addr": 2147674556,
    "size": 152,
    "status": "matched",
@@ -19673,7 +19673,7 @@
   {
    "symbol": "__CARDIsPublic",
    "module": "main",
-   "unit": "dol/CARDOpen.c",
+   "unit": "dol/card/CARDOpen.c",
    "addr": 2147674708,
    "size": 48,
    "status": "matched",
@@ -19690,7 +19690,7 @@
   {
    "symbol": "__CARDGetFileNo",
    "module": "main",
-   "unit": "dol/CARDOpen.c",
+   "unit": "dol/card/CARDOpen.c",
    "addr": 2147674756,
    "size": 336,
    "status": "matched",
@@ -19707,7 +19707,7 @@
   {
    "symbol": "CARDOpen",
    "module": "main",
-   "unit": "dol/CARDOpen.c",
+   "unit": "dol/card/CARDOpen.c",
    "addr": 2147675092,
    "size": 376,
    "status": "matched",
@@ -19724,7 +19724,7 @@
   {
    "symbol": "CARDClose",
    "module": "main",
-   "unit": "dol/CARDOpen.c",
+   "unit": "dol/card/CARDOpen.c",
    "addr": 2147675468,
    "size": 84,
    "status": "matched",
@@ -19741,7 +19741,7 @@
   {
    "symbol": "fn_8002EDA0",
    "module": "main",
-   "unit": "dol/CARDOpen.c",
+   "unit": "dol/card/CARDOpen.c",
    "addr": 2147675552,
    "size": 8,
    "status": "matched",

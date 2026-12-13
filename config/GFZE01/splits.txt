@@ -708,7 +708,7 @@ dol/card/CARDCreate.c:
 dol/card/CARDRead.c:
 	.text       start:0x8002F140 end:0x8002F5B8 align:4
 
-dol/CARDOpen.c:
+dol/card/CARDOpen.c:
 	.text       start:0x8002E954 end:0x8002EDA8 align:4
 
 dol/runtime/__ppc_eabi_init.c:
