@@ -58,8 +58,8 @@ extern int sprintf(char *, const char *, ...);
 extern double floor(double);
 extern void *fn_80008E34(u32, u32);
 extern void fn_80008E5C(u32, void *);
-extern void fn_800211E0(u32, u32);
-extern void fn_800211EC(u32, u32);
+extern void AXRegisterAuxACallback(u32, u32);
+extern void AXRegisterAuxBCallback(u32, u32);
 extern u32 fn_80024378(void *);
 extern u32 fn_80024DF0(void *);
 extern s32 fn_800253F0(void *);
@@ -1042,7 +1042,7 @@ u32 fn_80067DE4(void) {
 		fn_80025C70(&lbl_80193308);
 		break;
 	}
-	fn_800211E0(0, 0);
+	AXRegisterAuxACallback(0, 0);
 
 	base_2 = lbl_801A6C80;
 	switch (base_2->unk_471) {
@@ -1059,7 +1059,7 @@ u32 fn_80067DE4(void) {
 		fn_80025C70(&lbl_801932A8);
 		break;
 	}
-	fn_800211EC(0, 0);
+	AXRegisterAuxBCallback(0, 0);
 	return 0;
 }
 
@@ -1209,8 +1209,8 @@ s32 fn_80068BFC(u32 arg0,u32 arg1,u32 arg2,u32 arg3,u32 arg4,u32 arg5) {
     lbl_801A6C80->unk_1AC[0] = lbl_801A6C80->unk_1A4 + 0x21e0;
     lbl_801A6C80->unk_1A8 = lbl_801A6C80->unk_1A4 + 0x100;
     lbl_801A6C80->unk_104[0] = lbl_801A6C80->unk_100;
-    fn_800211E0(0,0);
-    fn_800211EC(0,0);
+    AXRegisterAuxACallback(0,0);
+    AXRegisterAuxBCallback(0,0);
     return 0;
 }
 

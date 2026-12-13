@@ -1,9 +1,9 @@
 #include "dolphin/axart.h"
 
 /* AX voice and MIX channel controls (ax.c, mix.c). */
-extern void fn_800230A4(AXVPB *voice, u32 type);
-extern void fn_80023228(AXVPB *voice, u16 itdL, u16 itdR);
-extern void fn_800234D0(AXVPB *voice, f32 ratio);
+extern void AXSetVoiceSrcType(AXVPB *voice, u32 type);
+extern void AXSetVoiceItdTarget(AXVPB *voice, u16 itdL, u16 itdR);
+extern void AXSetVoiceSrcRatio(AXVPB *voice, f32 ratio);
 extern void MIXSetInput(AXVPB *voice, s32 input);
 extern void MIXSetAuxA(AXVPB *voice, s32 auxA);
 extern void MIXSetAuxB(AXVPB *voice, s32 auxB);
@@ -105,9 +105,9 @@ void AXARTServiceSound(AXART_SOUND *sound) {
 
     pitch *= AXARTCents(cents >> 16);
     axvpb = sound->axvpb;
-    fn_800230A4(axvpb, src);
-    fn_800234D0(axvpb, pitch);
-    fn_80023228(axvpb, itdL, itdR);
+    AXSetVoiceSrcType(axvpb, src);
+    AXSetVoiceSrcRatio(axvpb, pitch);
+    AXSetVoiceItdTarget(axvpb, itdL, itdR);
     MIXSetInput(axvpb, atten >> 16);
     MIXSetAuxA(axvpb, auxA);
     MIXSetAuxB(axvpb, auxB);

@@ -244,7 +244,7 @@ extern void *lbl_801A6410;
 extern u32 OSGetSoundMode(void);
 extern u32 fn_1_44A4(void);
 extern u32 ARAlloc(u32 value);
-extern u32 fn_80020778(void);
+extern u32 AXInit(void);
 extern void MIXInit(void);
 extern u32 ADXT_Create(u32, u32, u32);
 extern u32 ADXM_SetupThrd(u32);
@@ -262,8 +262,8 @@ extern void fn_1_A04AC(void);
 extern void fn_1_A2E24(u32 arg0, u32 arg1, s32 arg2);
 extern void fn_80008BEC(void *dest, int value, u32 size);
 extern void fn_80020724(void);
-extern void fn_80022014(u32 arg0);
-extern void fn_8002361C(u32 buffer, u32 count);
+extern void AXRegisterCallback(u32 arg0);
+extern void AXInitProfile(u32 buffer, u32 count);
 extern void AXFXSetHooks(u32 arg0, u32 arg1);
 extern void AXARTInit(void);
 extern void ADXT_Init(void);
@@ -304,7 +304,7 @@ extern s32 fn_80065D70(u32 arg0);
 extern void fn_1_A266C(void);
 extern u32 fn_1_3F1AC(void);
 extern void ADXM_ExecMain(void);
-extern u32 fn_80023638(void);
+extern u32 AXGetProfile(void);
 extern void fn_1_A04C4(void);
 extern void fn_1_446C(void);
 extern u32 fn_80067DE4(void);
@@ -324,7 +324,7 @@ extern void ADXT_Finish(void);
 extern void ADXM_ShutdownThrd(void);
 extern void AXARTQuit(void);
 extern void MIXQuit(void);
-extern void fn_800207B4(void);
+extern void AXQuit(void);
 extern void fn_1_A0D7C(void);
 extern u32 lbl_1_bss_6F5C0;
 extern u8 lbl_1_bss_6F5C4[44];
@@ -1731,10 +1731,10 @@ void fn_1_9FFD8(void) {
 #endif
     lbl_1_bss_6EAA6 = 0;
     AXFXSetHooks((u32)fn_1_9FE74, (u32)fn_1_9FEE8);
-    fn_80020778();
+    AXInit();
     AXARTInit();
     MIXInit();
-    fn_80022014((u32)fn_1_9FF58);
+    AXRegisterCallback((u32)fn_1_9FF58);
     ADXGC_SetupDvdFs(0);
     ADXM_SetupThrd(0);
     ADXT_Init();
@@ -1784,7 +1784,7 @@ void fn_1_9FFD8(void) {
         fn_1_A2E24(0, 0xa0000800, 0);
     }
     fn_80020724();
-    fn_8002361C((u32)(&lbl_1_bss_6EAD8), 32);
+    AXInitProfile((u32)(&lbl_1_bss_6EAD8), 32);
     lbl_1_bss_6EA98 = 0;
     lbl_1_bss_6EAB0 = 1;
 }
@@ -1794,7 +1794,7 @@ void fn_1_A0214(void) {
     u32 count;
 
 #if VERSION == VERSION_JPN
-    fn_80022014((u32)fn_1_9FF58);
+    AXRegisterCallback((u32)fn_1_9FF58);
 #else
     if (lbl_1_bss_6EAA5 != 0) {
         return;
@@ -1804,7 +1804,7 @@ void fn_1_A0214(void) {
     lbl_1_bss_6F1D8 = fn_1_3F1AC() != 0;
     if (lbl_1_bss_6EAD0.unk_0 != NULL) {
         ADXM_ExecMain();
-        count = fn_80023638();
+        count = AXGetProfile();
         for (i = 0; i < count; i++) {
             lbl_1_bss_6F1DC = lbl_1_bss_6EAD8[i].unk_30;
         }
@@ -1886,7 +1886,7 @@ void fn_1_A02F0(void) {
     fn_1_446C();
     AXARTQuit();
     MIXQuit();
-    fn_800207B4();
+    AXQuit();
 }
 
 void fn_1_A04AC(void) {
@@ -1902,7 +1902,7 @@ void fn_1_A04C4(void) {
     u32 t1, t2, t15, t16, t17, t18, t19, t20;
     lbl_1_bss_6EAA6 = 0;
     AXFXSetHooks((u32)fn_1_9FE74, (u32)fn_1_9FEE8);
-    fn_80022014((u32)fn_1_9FF58);
+    AXRegisterCallback((u32)fn_1_9FF58);
     ADXGC_SetupDvdFs(0);
     ADXM_SetupThrd(0);
     fn_8004BBA4((u32)fn_1_9FF50, 0);

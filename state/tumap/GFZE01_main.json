@@ -1283,8 +1283,8 @@
       ],
       "functions": [
         "fn_80020724",
-        "fn_80020778",
-        "fn_800207B4"
+        "AXInit",
+        "AXQuit"
       ],
       "how": {
         "sdk-order": 5
@@ -1299,17 +1299,17 @@
         "80020D58"
       ],
       "functions": [
-        "fn_800207E8",
-        "fn_80020800",
-        "fn_80020874",
-        "fn_80020928",
-        "fn_800209DC",
-        "fn_800209FC",
-        "fn_80020A0C",
-        "fn_80020A28",
-        "fn_80020ABC",
-        "fn_80020B3C",
-        "fn_80020CB0"
+        "__AXGetStackHead",
+        "__AXServiceCallbackStack",
+        "__AXAllocInit",
+        "__AXAllocQuit",
+        "__AXPushFreeStack",
+        "__AXPushCallbackStack",
+        "__AXPopCallbackStack",
+        "__AXRemoveFromStack",
+        "AXFreeVoice",
+        "AXAcquireVoice",
+        "AXSetVoicePriority"
       ],
       "how": {
         "sdk-order": 9
@@ -1323,21 +1323,21 @@
         "800211F8"
       ],
       "functions": [
-        "fn_80020D58",
-        "fn_80020E3C",
-        "fn_80020E4C",
-        "fn_80020E80",
-        "fn_80020EA0",
-        "fn_80020EBC",
-        "fn_80020EDC",
-        "fn_80020EFC",
-        "fn_80020F1C",
-        "fn_80020F50",
-        "fn_80020F6C",
-        "fn_80020F88",
-        "fn_80020FA4",
-        "fn_800211E0",
-        "fn_800211EC"
+        "__AXAuxInit",
+        "__AXAuxQuit",
+        "__AXGetAuxAInput",
+        "__AXGetAuxAInputDpl2",
+        "__AXGetAuxAOutput",
+        "__AXGetAuxAOutputDpl2R",
+        "__AXGetAuxAOutputDpl2Ls",
+        "__AXGetAuxAOutputDpl2Rs",
+        "__AXGetAuxBInput",
+        "__AXGetAuxBOutput",
+        "__AXGetAuxBForDPL2",
+        "__AXGetAuxBOutputDPL2",
+        "__AXProcessAux",
+        "AXRegisterAuxACallback",
+        "AXRegisterAuxBCallback"
       ],
       "how": {
         "sdk-order": 17
@@ -1351,13 +1351,13 @@
         "80021930"
       ],
       "functions": [
-        "fn_800211F8",
-        "fn_80021200",
-        "fn_8002123C",
-        "fn_800218EC",
-        "fn_80021910",
-        "fn_80021914",
-        "fn_80021928"
+        "__AXGetCommandListCycles",
+        "__AXGetCommandListAddress",
+        "__AXNextFrame",
+        "__AXClInit",
+        "__AXClQuit",
+        "AXSetMode",
+        "AXGetMode"
       ],
       "how": {
         "sdk-order": 1,
@@ -1373,15 +1373,15 @@
         "8002201C"
       ],
       "functions": [
-        "fn_80021930",
-        "fn_80021AB8",
-        "fn_80021B20",
-        "fn_80021B2C",
+        "__AXOutNewFrame",
+        "__AXOutAiCallback",
+        "__AXDSPInitCallback",
+        "__AXDSPResumeCallback",
         "cbForCancelAllSync",
-        "fn_80021BB0",
-        "fn_80021C7C",
-        "fn_80021FBC",
-        "fn_80022014"
+        "__AXOutInitDSP",
+        "__AXOutInit",
+        "__AXOutQuit",
+        "AXRegisterCallback"
       ],
       "how": {
         "sdk-order": 7,
@@ -1397,11 +1397,11 @@
         "800224E4"
       ],
       "functions": [
-        "fn_8002201C",
-        "fn_80022028",
-        "fn_80022420",
-        "fn_8002244C",
-        "fn_80022450"
+        "__AXGetStudio",
+        "__AXPrintStudio",
+        "__AXSPBInit",
+        "__AXSPBQuit",
+        "__AXDepopVoice"
       ],
       "how": {
         "sdk-order": 7
@@ -1416,22 +1416,22 @@
         "800235D4"
       ],
       "functions": [
-        "fn_800224E4",
-        "fn_800224EC",
-        "fn_80022BF4",
-        "fn_80022E5C",
-        "fn_80022E68",
-        "fn_80022EA4",
-        "fn_800230A0",
-        "fn_800230A4",
-        "fn_80023168",
-        "fn_800231C4",
-        "fn_80023228",
-        "fn_80023284",
-        "fn_80023394",
-        "fn_80023438",
-        "fn_800234D0",
-        "fn_80023568"
+        "__AXGetNumVoices",
+        "__AXServiceVPB",
+        "__AXSyncPBs",
+        "__AXGetPBs",
+        "__AXSetPBDefault",
+        "__AXVPBInit",
+        "__AXVPBQuit",
+        "AXSetVoiceSrcType",
+        "AXSetVoiceState",
+        "AXSetVoiceItdOn",
+        "AXSetVoiceItdTarget",
+        "AXSetVoiceAddr",
+        "AXSetVoiceAdpcm",
+        "AXSetVoiceSrc",
+        "AXSetVoiceSrcRatio",
+        "AXSetVoiceAdpcmLoop"
       ],
       "how": {
         "sdk-order": 16
@@ -1445,9 +1445,9 @@
         "80023684"
       ],
       "functions": [
-        "fn_800235D4",
-        "fn_8002361C",
-        "fn_80023638"
+        "__AXGetCurrentProfile",
+        "AXInitProfile",
+        "AXGetProfile"
       ],
       "how": {
         "sdk-order": 3

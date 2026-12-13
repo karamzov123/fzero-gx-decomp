@@ -63,13 +63,13 @@ extern void fn_8005DB68(s16, f32, s16, s16 *, s16 *);
 extern void fn_8005FCD8(u32);
 extern s32 fn_8006496C(u32);
 extern void MIXInitChannel(void *, u32, s32, s32, s32, s16, s16, s32);
-extern void fn_80023438(void *, SndSrc *);
-extern void fn_800234D0(void *, f32);
-extern void fn_80023568(void *, u16 *);
-extern void fn_80023284(void *, SndVoiceParams *);
-extern void fn_80023394(void *, SndAdpcm *);
-extern void fn_800230A4(void *, s32);
-extern void fn_80023168(void *, u16);
+extern void AXSetVoiceSrc(void *, SndSrc *);
+extern void AXSetVoiceSrcRatio(void *, f32);
+extern void AXSetVoiceAdpcmLoop(void *, u16 *);
+extern void AXSetVoiceAddr(void *, SndVoiceParams *);
+extern void AXSetVoiceAdpcm(void *, SndAdpcm *);
+extern void AXSetVoiceSrcType(void *, s32);
+extern void AXSetVoiceState(void *, u16);
 extern void MIXSetInput(void *, s32);
 extern void MIXSetPan(void *, s16);
 extern void MIXSetSPan(void *, s16);
@@ -485,7 +485,7 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
                 loop_ps[1] = wave->loop_yn1;
                 loop_ps[2] = wave->loop_yn2;
             }
-            fn_80023568(lbl_801A6C80->voice[voice].obj, loop_ps);
+            AXSetVoiceAdpcmLoop(lbl_801A6C80->voice[voice].obj, loop_ps);
         } else {
             params.loop = 0;
             if (bps != 4) {
@@ -517,10 +517,10 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
         src.last[1] = 0;
         src.last[2] = 0;
         src.last[3] = 0;
-        fn_80023438(lbl_801A6C80->voice[voice].obj, &src);
-        fn_80023284(lbl_801A6C80->voice[voice].obj, &params);
-        fn_80023394(lbl_801A6C80->voice[voice].obj, &adpcm);
-        fn_800230A4(lbl_801A6C80->voice[voice].obj, 1);
+        AXSetVoiceSrc(lbl_801A6C80->voice[voice].obj, &src);
+        AXSetVoiceAddr(lbl_801A6C80->voice[voice].obj, &params);
+        AXSetVoiceAdpcm(lbl_801A6C80->voice[voice].obj, &adpcm);
+        AXSetVoiceSrcType(lbl_801A6C80->voice[voice].obj, 1);
 
         if (wave->stereo == 1) {
             voice2 = fn_8006496C(lbl_80192D68[track].prio);
@@ -564,7 +564,7 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
                         loop_start = start + wave->loop_start;
                         loop_end = start + wave->loop_end;
                     }
-                    fn_80023568(lbl_801A6C80->voice[voice2].obj, loop_ps);
+                    AXSetVoiceAdpcmLoop(lbl_801A6C80->voice[voice2].obj, loop_ps);
                 } else {
                     params2.loop = 0;
                     if (bps != 4) {
@@ -588,11 +588,11 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
                 src2.last[1] = 0;
                 src2.last[2] = 0;
                 src2.last[3] = 0;
-                fn_80023284(lbl_801A6C80->voice[voice2].obj, &params2);
-                fn_80023394(lbl_801A6C80->voice[voice2].obj, &adpcm);
-                fn_800230A4(lbl_801A6C80->voice[voice2].obj, 1);
-                fn_80023438(lbl_801A6C80->voice[voice2].obj, &src2);
-                fn_80023168(lbl_801A6C80->voice[voice2].obj, 1);
+                AXSetVoiceAddr(lbl_801A6C80->voice[voice2].obj, &params2);
+                AXSetVoiceAdpcm(lbl_801A6C80->voice[voice2].obj, &adpcm);
+                AXSetVoiceSrcType(lbl_801A6C80->voice[voice2].obj, 1);
+                AXSetVoiceSrc(lbl_801A6C80->voice[voice2].obj, &src2);
+                AXSetVoiceState(lbl_801A6C80->voice[voice2].obj, 1);
                 lbl_801A6C80->voice[voice2].active = 1;
                 lbl_801A6C80->voice[voice].link0 = voice;
                 lbl_801A6C80->voice[voice].link1 = voice2;
@@ -603,7 +603,7 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
             }
         }
         if (ok) {
-            fn_80023168(lbl_801A6C80->voice[voice].obj, 1);
+            AXSetVoiceState(lbl_801A6C80->voice[voice].obj, 1);
             lbl_801A6C80->voice[voice].active = 1;
             lbl_80192D68[track].voices[index][SND_STEP_STATE] = 1;
         } else {
@@ -615,7 +615,7 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
         if (fratio > 4.0f) {
             fratio = 4.0f;
         }
-        fn_800234D0(lbl_801A6C80->voice[voice].obj, fratio);
+        AXSetVoiceSrcRatio(lbl_801A6C80->voice[voice].obj, fratio);
         vol = fn_80060950(region, key, track, &db, &level);
         span = GetPan(GetZoneLevel(region, 2, key), lbl_80192D68[track].span);
         fn_80060724(region, track, key, &mode, &aux_a, &aux_b);
@@ -631,7 +631,7 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
             MIXSetInput(lbl_801A6C80->voice[voice].obj, left);
             MIXSetSPan(lbl_801A6C80->voice[voice].obj, span);
             voice2 = lbl_80192D68[track].voices[index][SND_STEP_VOICE2];
-            fn_800234D0(lbl_801A6C80->voice[voice2].obj, fratio);
+            AXSetVoiceSrcRatio(lbl_801A6C80->voice[voice2].obj, fratio);
             MIXSetInput(lbl_801A6C80->voice[voice2].obj, right);
             MIXSetSPan(lbl_801A6C80->voice[voice2].obj, span);
             MIXSetAuxA(lbl_801A6C80->voice[voice2].obj, aux_a);

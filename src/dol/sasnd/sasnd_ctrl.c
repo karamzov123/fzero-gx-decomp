@@ -1,7 +1,7 @@
 #include "sasnd/sasnd.h"
 
-extern void *fn_80020B3C(u32, s32 (*)(void *), u32);
-extern void fn_80020ABC(void *);
+extern void *AXAcquireVoice(u32, s32 (*)(void *), u32);
+extern void AXFreeVoice(void *);
 extern void AXARTRemoveSound(void *);
 extern void fn_8005C298(u32, u32);
 extern void fn_8005C478(u32);
@@ -367,7 +367,7 @@ s32 fn_8006496C(u32 priority) {
     void *result;
 
     result_index = -1;
-    result = fn_80020B3C(priority & 0xFF, (s32 (*)(void *))fn_800647F0, lbl_801A6C80->unk_44C);
+    result = AXAcquireVoice(priority & 0xFF, (s32 (*)(void *))fn_800647F0, lbl_801A6C80->unk_44C);
     if (result != 0) {
         for (i = 0; i < 0x40; i++) {
             if (lbl_801A6C80->voice[i].state == 0xFF) {
@@ -380,7 +380,7 @@ s32 fn_8006496C(u32 priority) {
     }
     lbl_801A6C80->unk_44C++;
     if (result != 0 && result_index == -1) {
-        fn_80020ABC(result);
+        AXFreeVoice(result);
     }
     return result_index;
 }

@@ -15897,7 +15897,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020778",
+   "symbol": "AXInit",
    "module": "main",
    "unit": "dol/ax/AX.c",
    "addr": 2147616632,
@@ -15914,7 +15914,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800207B4",
+   "symbol": "AXQuit",
    "module": "main",
    "unit": "dol/ax/AX.c",
    "addr": 2147616692,
@@ -15931,7 +15931,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800207E8",
+   "symbol": "__AXGetStackHead",
    "module": "main",
    "unit": "dol/ax/AXAlloc.c",
    "addr": 2147616744,
@@ -15948,7 +15948,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020800",
+   "symbol": "__AXServiceCallbackStack",
    "module": "main",
    "unit": "dol/ax/AXAlloc.c",
    "addr": 2147616768,
@@ -15965,7 +15965,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020874",
+   "symbol": "__AXAllocInit",
    "module": "main",
    "unit": "dol/ax/AXAlloc.c",
    "addr": 2147616884,
@@ -15982,7 +15982,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020928",
+   "symbol": "__AXAllocQuit",
    "module": "main",
    "unit": "dol/ax/AXAlloc.c",
    "addr": 2147617064,
@@ -15999,7 +15999,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800209DC",
+   "symbol": "__AXPushFreeStack",
    "module": "main",
    "unit": "dol/ax/AXAlloc.c",
    "addr": 2147617244,
@@ -16016,7 +16016,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800209FC",
+   "symbol": "__AXPushCallbackStack",
    "module": "main",
    "unit": "dol/ax/AXAlloc.c",
    "addr": 2147617276,
@@ -16033,7 +16033,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020A0C",
+   "symbol": "__AXPopCallbackStack",
    "module": "main",
    "unit": "dol/ax/AXAlloc.c",
    "addr": 2147617292,
@@ -16050,7 +16050,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020A28",
+   "symbol": "__AXRemoveFromStack",
    "module": "main",
    "unit": "dol/ax/AXAlloc.c",
    "addr": 2147617320,
@@ -16067,7 +16067,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020ABC",
+   "symbol": "AXFreeVoice",
    "module": "main",
    "unit": "dol/ax/AXAlloc.c",
    "addr": 2147617468,
@@ -16084,7 +16084,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020B3C",
+   "symbol": "AXAcquireVoice",
    "module": "main",
    "unit": "dol/ax/AXAlloc.c",
    "addr": 2147617596,
@@ -16101,7 +16101,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020CB0",
+   "symbol": "AXSetVoicePriority",
    "module": "main",
    "unit": "dol/ax/AXAlloc.c",
    "addr": 2147617968,
@@ -16118,7 +16118,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020D58",
+   "symbol": "__AXAuxInit",
    "module": "main",
    "unit": "dol/ax/AXAux.c",
    "addr": 2147618136,
@@ -16135,7 +16135,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020E3C",
+   "symbol": "__AXAuxQuit",
    "module": "main",
    "unit": "dol/ax/AXAux.c",
    "addr": 2147618364,
@@ -16152,7 +16152,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020E4C",
+   "symbol": "__AXGetAuxAInput",
    "module": "main",
    "unit": "dol/ax/AXAux.c",
    "addr": 2147618380,
@@ -16169,7 +16169,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020E80",
+   "symbol": "__AXGetAuxAInputDpl2",
    "module": "main",
    "unit": "dol/ax/AXAux.c",
    "addr": 2147618432,
@@ -16186,7 +16186,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020EA0",
+   "symbol": "__AXGetAuxAOutput",
    "module": "main",
    "unit": "dol/ax/AXAux.c",
    "addr": 2147618464,
@@ -16203,7 +16203,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020EBC",
+   "symbol": "__AXGetAuxAOutputDpl2R",
    "module": "main",
    "unit": "dol/ax/AXAux.c",
    "addr": 2147618492,
@@ -16220,7 +16220,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020EDC",
+   "symbol": "__AXGetAuxAOutputDpl2Ls",
    "module": "main",
    "unit": "dol/ax/AXAux.c",
    "addr": 2147618524,
@@ -16237,7 +16237,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020EFC",
+   "symbol": "__AXGetAuxAOutputDpl2Rs",
    "module": "main",
    "unit": "dol/ax/AXAux.c",
    "addr": 2147618556,
@@ -16254,7 +16254,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020F1C",
+   "symbol": "__AXGetAuxBInput",
    "module": "main",
    "unit": "dol/ax/AXAux.c",
    "addr": 2147618588,
@@ -16271,7 +16271,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020F50",
+   "symbol": "__AXGetAuxBOutput",
    "module": "main",
    "unit": "dol/ax/AXAux.c",
    "addr": 2147618640,
@@ -16288,7 +16288,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020F6C",
+   "symbol": "__AXGetAuxBForDPL2",
    "module": "main",
    "unit": "dol/ax/AXAux.c",
    "addr": 2147618668,
@@ -16305,7 +16305,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020F88",
+   "symbol": "__AXGetAuxBOutputDPL2",
    "module": "main",
    "unit": "dol/ax/AXAux.c",
    "addr": 2147618696,
@@ -16322,7 +16322,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80020FA4",
+   "symbol": "__AXProcessAux",
    "module": "main",
    "unit": "dol/ax/AXAux.c",
    "addr": 2147618724,
@@ -16339,7 +16339,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800211E0",
+   "symbol": "AXRegisterAuxACallback",
    "module": "main",
    "unit": "dol/ax/AXAux.c",
    "addr": 2147619296,
@@ -16356,7 +16356,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800211EC",
+   "symbol": "AXRegisterAuxBCallback",
    "module": "main",
    "unit": "dol/ax/AXAux.c",
    "addr": 2147619308,
@@ -16373,7 +16373,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800211F8",
+   "symbol": "__AXGetCommandListCycles",
    "module": "main",
    "unit": "dol/ax/AXCL.c",
    "addr": 2147619320,
@@ -16390,7 +16390,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80021200",
+   "symbol": "__AXGetCommandListAddress",
    "module": "main",
    "unit": "dol/ax/AXCL.c",
    "addr": 2147619328,
@@ -16407,7 +16407,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002123C",
+   "symbol": "__AXNextFrame",
    "module": "main",
    "unit": "dol/ax/AXCL.c",
    "addr": 2147619388,
@@ -16424,7 +16424,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800218EC",
+   "symbol": "__AXClInit",
    "module": "main",
    "unit": "dol/ax/AXCL.c",
    "addr": 2147621100,
@@ -16441,7 +16441,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80021910",
+   "symbol": "__AXClQuit",
    "module": "main",
    "unit": "dol/ax/AXCL.c",
    "addr": 2147621136,
@@ -16458,7 +16458,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_80021914",
+   "symbol": "AXSetMode",
    "module": "main",
    "unit": "dol/ax/AXCL.c",
    "addr": 2147621140,
@@ -16475,7 +16475,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80021928",
+   "symbol": "AXGetMode",
    "module": "main",
    "unit": "dol/ax/AXCL.c",
    "addr": 2147621160,
@@ -16492,7 +16492,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80021930",
+   "symbol": "__AXOutNewFrame",
    "module": "main",
    "unit": "dol/ax/AXOut.c",
    "addr": 2147621168,
@@ -16509,7 +16509,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80021AB8",
+   "symbol": "__AXOutAiCallback",
    "module": "main",
    "unit": "dol/ax/AXOut.c",
    "addr": 2147621560,
@@ -16526,7 +16526,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80021B20",
+   "symbol": "__AXDSPInitCallback",
    "module": "main",
    "unit": "dol/ax/AXOut.c",
    "addr": 2147621664,
@@ -16543,7 +16543,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80021B2C",
+   "symbol": "__AXDSPResumeCallback",
    "module": "main",
    "unit": "dol/ax/AXOut.c",
    "addr": 2147621676,
@@ -16577,7 +16577,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80021BB0",
+   "symbol": "__AXOutInitDSP",
    "module": "main",
    "unit": "dol/ax/AXOut.c",
    "addr": 2147621808,
@@ -16594,7 +16594,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80021C7C",
+   "symbol": "__AXOutInit",
    "module": "main",
    "unit": "dol/ax/AXOut.c",
    "addr": 2147622012,
@@ -16611,7 +16611,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80021FBC",
+   "symbol": "__AXOutQuit",
    "module": "main",
    "unit": "dol/ax/AXOut.c",
    "addr": 2147622844,
@@ -16628,7 +16628,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80022014",
+   "symbol": "AXRegisterCallback",
    "module": "main",
    "unit": "dol/ax/AXOut.c",
    "addr": 2147622932,
@@ -16645,7 +16645,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002201C",
+   "symbol": "__AXGetStudio",
    "module": "main",
    "unit": "dol/ax/AXSPB.c",
    "addr": 2147622940,
@@ -16662,7 +16662,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80022028",
+   "symbol": "__AXPrintStudio",
    "module": "main",
    "unit": "dol/ax/AXSPB.c",
    "addr": 2147622952,
@@ -16679,7 +16679,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80022420",
+   "symbol": "__AXSPBInit",
    "module": "main",
    "unit": "dol/ax/AXSPB.c",
    "addr": 2147623968,
@@ -16696,7 +16696,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002244C",
+   "symbol": "__AXSPBQuit",
    "module": "main",
    "unit": "dol/ax/AXSPB.c",
    "addr": 2147624012,
@@ -16713,7 +16713,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_80022450",
+   "symbol": "__AXDepopVoice",
    "module": "main",
    "unit": "dol/ax/AXSPB.c",
    "addr": 2147624016,
@@ -16730,7 +16730,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800224E4",
+   "symbol": "__AXGetNumVoices",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147624164,
@@ -16747,7 +16747,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800224EC",
+   "symbol": "__AXServiceVPB",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147624172,
@@ -16764,7 +16764,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147625972,
@@ -16781,7 +16781,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80022E5C",
+   "symbol": "__AXGetPBs",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147626588,
@@ -16798,7 +16798,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80022E68",
+   "symbol": "__AXSetPBDefault",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147626600,
@@ -16815,7 +16815,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80022EA4",
+   "symbol": "__AXVPBInit",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147626660,
@@ -16832,7 +16832,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800230A0",
+   "symbol": "__AXVPBQuit",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147627168,
@@ -16849,7 +16849,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_800230A4",
+   "symbol": "AXSetVoiceSrcType",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147627172,
@@ -16866,7 +16866,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80023168",
+   "symbol": "AXSetVoiceState",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147627368,
@@ -16883,7 +16883,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800231C4",
+   "symbol": "AXSetVoiceItdOn",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147627460,
@@ -16900,7 +16900,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80023228",
+   "symbol": "AXSetVoiceItdTarget",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147627560,
@@ -16917,7 +16917,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80023284",
+   "symbol": "AXSetVoiceAddr",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147627652,
@@ -16934,7 +16934,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80023394",
+   "symbol": "AXSetVoiceAdpcm",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147627924,
@@ -16951,7 +16951,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80023438",
+   "symbol": "AXSetVoiceSrc",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147628088,
@@ -16968,7 +16968,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800234D0",
+   "symbol": "AXSetVoiceSrcRatio",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147628240,
@@ -16985,7 +16985,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80023568",
+   "symbol": "AXSetVoiceAdpcmLoop",
    "module": "main",
    "unit": "dol/ax/AXVPB.c",
    "addr": 2147628392,
@@ -17002,7 +17002,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800235D4",
+   "symbol": "__AXGetCurrentProfile",
    "module": "main",
    "unit": "dol/ax/AXProf.c",
    "addr": 2147628500,
@@ -17019,7 +17019,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8002361C",
+   "symbol": "AXInitProfile",
    "module": "main",
    "unit": "dol/ax/AXProf.c",
    "addr": 2147628572,
@@ -17036,7 +17036,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80023638",
+   "symbol": "AXGetProfile",
    "module": "main",
    "unit": "dol/ax/AXProf.c",
    "addr": 2147628600,
@@ -125797,7 +125797,7 @@
   },
   {
    "id": 33,
-   "symbol": "fn_80021910",
+   "symbol": "__AXClQuit",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -125818,7 +125818,7 @@
   },
   {
    "id": 34,
-   "symbol": "fn_8002244C",
+   "symbol": "__AXSPBQuit",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -125839,7 +125839,7 @@
   },
   {
    "id": 35,
-   "symbol": "fn_800230A0",
+   "symbol": "__AXVPBQuit",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -223069,7 +223069,7 @@
   },
   {
    "id": 4665,
-   "symbol": "fn_80021B20",
+   "symbol": "__AXDSPInitCallback",
    "agent": "dol1-codex-20",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -223405,7 +223405,7 @@
   },
   {
    "id": 4681,
-   "symbol": "fn_80020E3C",
+   "symbol": "__AXAuxQuit",
    "agent": "dol1-codex-30",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -223594,7 +223594,7 @@
   },
   {
    "id": 4690,
-   "symbol": "fn_80020E80",
+   "symbol": "__AXGetAuxAInputDpl2",
    "agent": "dol1-codex-53",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -223720,7 +223720,7 @@
   },
   {
    "id": 4696,
-   "symbol": "fn_800207E8",
+   "symbol": "__AXGetStackHead",
    "agent": "dol1-codex-43",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -223993,7 +223993,7 @@
   },
   {
    "id": 4709,
-   "symbol": "fn_8002361C",
+   "symbol": "AXInitProfile",
    "agent": "dol1-codex-48",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -224602,7 +224602,7 @@
   },
   {
    "id": 4738,
-   "symbol": "fn_800207B4",
+   "symbol": "AXQuit",
    "agent": "dol1-codex-91",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -225904,7 +225904,7 @@
   },
   {
    "id": 4800,
-   "symbol": "fn_80023168",
+   "symbol": "AXSetVoiceState",
    "agent": "dol1-codex-142",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -225988,7 +225988,7 @@
   },
   {
    "id": 4804,
-   "symbol": "fn_800231C4",
+   "symbol": "AXSetVoiceItdOn",
    "agent": "dol1-codex-149",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -226870,7 +226870,7 @@
   },
   {
    "id": 4846,
-   "symbol": "fn_80020A28",
+   "symbol": "__AXRemoveFromStack",
    "agent": "dol1-codex-191",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -226954,7 +226954,7 @@
   },
   {
    "id": 4850,
-   "symbol": "fn_800234D0",
+   "symbol": "AXSetVoiceSrcRatio",
    "agent": "dol1-codex-195",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -239722,7 +239722,7 @@
   },
   {
    "id": 5458,
-   "symbol": "fn_800211F8",
+   "symbol": "__AXGetCommandListCycles",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -239743,7 +239743,7 @@
   },
   {
    "id": 5459,
-   "symbol": "fn_80021928",
+   "symbol": "AXGetMode",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -239764,7 +239764,7 @@
   },
   {
    "id": 5460,
-   "symbol": "fn_80022014",
+   "symbol": "AXRegisterCallback",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -239785,7 +239785,7 @@
   },
   {
    "id": 5461,
-   "symbol": "fn_800224E4",
+   "symbol": "__AXGetNumVoices",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -240667,7 +240667,7 @@
   },
   {
    "id": 5503,
-   "symbol": "fn_800211E0",
+   "symbol": "AXRegisterAuxACallback",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -240688,7 +240688,7 @@
   },
   {
    "id": 5504,
-   "symbol": "fn_800211EC",
+   "symbol": "AXRegisterAuxBCallback",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -241696,7 +241696,7 @@
   },
   {
    "id": 5552,
-   "symbol": "fn_80022420",
+   "symbol": "__AXSPBInit",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -241801,7 +241801,7 @@
   },
   {
    "id": 5557,
-   "symbol": "fn_80022450",
+   "symbol": "__AXDepopVoice",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -242725,7 +242725,7 @@
   },
   {
    "id": 5601,
-   "symbol": "fn_80020778",
+   "symbol": "AXInit",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -245056,7 +245056,7 @@
   },
   {
    "id": 5712,
-   "symbol": "fn_80021914",
+   "symbol": "AXSetMode",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -255388,7 +255388,7 @@
   },
   {
    "id": 6204,
-   "symbol": "fn_800209DC",
+   "symbol": "__AXPushFreeStack",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -255430,7 +255430,7 @@
   },
   {
    "id": 6206,
-   "symbol": "fn_80022E68",
+   "symbol": "__AXSetPBDefault",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -255892,7 +255892,7 @@
   },
   {
    "id": 6228,
-   "symbol": "fn_800209FC",
+   "symbol": "__AXPushCallbackStack",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -259840,7 +259840,7 @@
   },
   {
    "id": 6416,
-   "symbol": "fn_8002201C",
+   "symbol": "__AXGetStudio",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -259861,7 +259861,7 @@
   },
   {
    "id": 6417,
-   "symbol": "fn_80022E5C",
+   "symbol": "__AXGetPBs",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -259903,7 +259903,7 @@
   },
   {
    "id": 6419,
-   "symbol": "fn_80020EA0",
+   "symbol": "__AXGetAuxAOutput",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -259924,7 +259924,7 @@
   },
   {
    "id": 6420,
-   "symbol": "fn_80020F50",
+   "symbol": "__AXGetAuxBOutput",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -259945,7 +259945,7 @@
   },
   {
    "id": 6421,
-   "symbol": "fn_80020F6C",
+   "symbol": "__AXGetAuxBForDPL2",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -259966,7 +259966,7 @@
   },
   {
    "id": 6422,
-   "symbol": "fn_80020F88",
+   "symbol": "__AXGetAuxBOutputDPL2",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -259987,7 +259987,7 @@
   },
   {
    "id": 6423,
-   "symbol": "fn_80020EBC",
+   "symbol": "__AXGetAuxAOutputDpl2R",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -260008,7 +260008,7 @@
   },
   {
    "id": 6424,
-   "symbol": "fn_80020EDC",
+   "symbol": "__AXGetAuxAOutputDpl2Ls",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -260029,7 +260029,7 @@
   },
   {
    "id": 6425,
-   "symbol": "fn_80020EFC",
+   "symbol": "__AXGetAuxAOutputDpl2Rs",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -260281,7 +260281,7 @@
   },
   {
    "id": 6437,
-   "symbol": "fn_80020E4C",
+   "symbol": "__AXGetAuxAInput",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -260302,7 +260302,7 @@
   },
   {
    "id": 6438,
-   "symbol": "fn_80020F1C",
+   "symbol": "__AXGetAuxBInput",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -261184,7 +261184,7 @@
   },
   {
    "id": 6480,
-   "symbol": "fn_80020ABC",
+   "symbol": "AXFreeVoice",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -261373,7 +261373,7 @@
   },
   {
    "id": 6489,
-   "symbol": "fn_80023638",
+   "symbol": "AXGetProfile",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -261751,7 +261751,7 @@
   },
   {
    "id": 6507,
-   "symbol": "fn_80021FBC",
+   "symbol": "__AXOutQuit",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -262969,7 +262969,7 @@
   },
   {
    "id": 6565,
-   "symbol": "fn_80023438",
+   "symbol": "AXSetVoiceSrc",
    "agent": "spell",
    "harness": "fzgx",
    "model": "spell",
@@ -263116,7 +263116,7 @@
   },
   {
    "id": 6572,
-   "symbol": "fn_80023568",
+   "symbol": "AXSetVoiceAdpcmLoop",
    "agent": "spell",
    "harness": "fzgx",
    "model": "spell",
@@ -268072,7 +268072,7 @@
   },
   {
    "id": 6808,
-   "symbol": "fn_80020B3C",
+   "symbol": "AXAcquireVoice",
    "agent": "stmw1-codex-112",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -268954,7 +268954,7 @@
   },
   {
    "id": 6850,
-   "symbol": "fn_80022EA4",
+   "symbol": "__AXVPBInit",
    "agent": "stmw1-codex-153",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -269962,7 +269962,7 @@
   },
   {
    "id": 6898,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "stmw1-codex-201",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -277837,7 +277837,7 @@
   },
   {
    "id": 7273,
-   "symbol": "fn_80020800",
+   "symbol": "__AXServiceCallbackStack",
    "agent": "small1-codex-227",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -277858,7 +277858,7 @@
   },
   {
    "id": 7274,
-   "symbol": "fn_80020874",
+   "symbol": "__AXAllocInit",
    "agent": "small1-codex-228",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -277879,7 +277879,7 @@
   },
   {
    "id": 7275,
-   "symbol": "fn_80020928",
+   "symbol": "__AXAllocQuit",
    "agent": "small1-codex-229",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -277900,7 +277900,7 @@
   },
   {
    "id": 7276,
-   "symbol": "fn_80020A0C",
+   "symbol": "__AXPopCallbackStack",
    "agent": "small1-codex-230",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -277921,7 +277921,7 @@
   },
   {
    "id": 7277,
-   "symbol": "fn_80020CB0",
+   "symbol": "AXSetVoicePriority",
    "agent": "small1-codex-231",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -277942,7 +277942,7 @@
   },
   {
    "id": 7278,
-   "symbol": "fn_80020D58",
+   "symbol": "__AXAuxInit",
    "agent": "small1-codex-232",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -277963,7 +277963,7 @@
   },
   {
    "id": 7279,
-   "symbol": "fn_80021200",
+   "symbol": "__AXGetCommandListAddress",
    "agent": "small1-codex-233",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -277984,7 +277984,7 @@
   },
   {
    "id": 7280,
-   "symbol": "fn_800218EC",
+   "symbol": "__AXClInit",
    "agent": "small1-codex-234",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278005,7 +278005,7 @@
   },
   {
    "id": 7281,
-   "symbol": "fn_80021AB8",
+   "symbol": "__AXOutAiCallback",
    "agent": "small1-codex-235",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278026,7 +278026,7 @@
   },
   {
    "id": 7282,
-   "symbol": "fn_80021B2C",
+   "symbol": "__AXDSPResumeCallback",
    "agent": "small1-codex-236",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278047,7 +278047,7 @@
   },
   {
    "id": 7283,
-   "symbol": "fn_80021BB0",
+   "symbol": "__AXOutInitDSP",
    "agent": "small1-codex-237",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278068,7 +278068,7 @@
   },
   {
    "id": 7284,
-   "symbol": "fn_800230A4",
+   "symbol": "AXSetVoiceSrcType",
    "agent": "small1-codex-238",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278089,7 +278089,7 @@
   },
   {
    "id": 7285,
-   "symbol": "fn_80023228",
+   "symbol": "AXSetVoiceItdTarget",
    "agent": "small1-codex-239",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278110,7 +278110,7 @@
   },
   {
    "id": 7286,
-   "symbol": "fn_80023394",
+   "symbol": "AXSetVoiceAdpcm",
    "agent": "small1-codex-240",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -278152,7 +278152,7 @@
   },
   {
    "id": 7288,
-   "symbol": "fn_800235D4",
+   "symbol": "__AXGetCurrentProfile",
    "agent": "small1-codex-241",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -293419,7 +293419,7 @@
   },
   {
    "id": 8015,
-   "symbol": "fn_80020A0C",
+   "symbol": "__AXPopCallbackStack",
    "agent": "luna128-codex-37",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -293797,7 +293797,7 @@
   },
   {
    "id": 8033,
-   "symbol": "fn_800218EC",
+   "symbol": "__AXClInit",
    "agent": "luna128-codex-56",
    "harness": null,
    "model": null,
@@ -295540,7 +295540,7 @@
   },
   {
    "id": 8116,
-   "symbol": "fn_80021200",
+   "symbol": "__AXGetCommandListAddress",
    "agent": "luna128b-codex-83",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -296653,7 +296653,7 @@
   },
   {
    "id": 8169,
-   "symbol": "fn_800235D4",
+   "symbol": "__AXGetCurrentProfile",
    "agent": "luna128b-codex-136",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -298186,7 +298186,7 @@
   },
   {
    "id": 8242,
-   "symbol": "fn_80021B2C",
+   "symbol": "__AXDSPResumeCallback",
    "agent": "luna128b-codex-215",
    "harness": null,
    "model": null,
@@ -298900,7 +298900,7 @@
   },
   {
    "id": 8276,
-   "symbol": "fn_80021B2C",
+   "symbol": "__AXDSPResumeCallback",
    "agent": "luna128c-codex-47",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -298942,7 +298942,7 @@
   },
   {
    "id": 8278,
-   "symbol": "fn_800218EC",
+   "symbol": "__AXClInit",
    "agent": "luna128c-codex-9",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -300874,7 +300874,7 @@
   },
   {
    "id": 8370,
-   "symbol": "fn_80021AB8",
+   "symbol": "__AXOutAiCallback",
    "agent": "luna128c-codex-119",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -308833,7 +308833,7 @@
   },
   {
    "id": 8749,
-   "symbol": "fn_800230A4",
+   "symbol": "AXSetVoiceSrcType",
    "agent": "lift",
    "harness": "fzgx",
    "model": "m2c",
@@ -312529,7 +312529,7 @@
   },
   {
    "id": 8925,
-   "symbol": "fn_800218EC",
+   "symbol": "__AXClInit",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -316855,7 +316855,7 @@
   },
   {
    "id": 9131,
-   "symbol": "fn_80021200",
+   "symbol": "__AXGetCommandListAddress",
    "agent": "near95-under500-20260910-001452-codex-22",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -317044,7 +317044,7 @@
   },
   {
    "id": 9140,
-   "symbol": "fn_80021BB0",
+   "symbol": "__AXOutInitDSP",
    "agent": "near95-under500-20260910-001452-codex-9",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -317170,7 +317170,7 @@
   },
   {
    "id": 9146,
-   "symbol": "fn_80021AB8",
+   "symbol": "__AXOutAiCallback",
    "agent": "near95-under500-20260910-001452-codex-15",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -318430,7 +318430,7 @@
   },
   {
    "id": 9206,
-   "symbol": "fn_800235D4",
+   "symbol": "__AXGetCurrentProfile",
    "agent": "near95-under500-20260910-001452-codex-83",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -323365,7 +323365,7 @@
   },
   {
    "id": 9441,
-   "symbol": "fn_80021200",
+   "symbol": "__AXGetCommandListAddress",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-22",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -323449,7 +323449,7 @@
   },
   {
    "id": 9445,
-   "symbol": "fn_80021BB0",
+   "symbol": "__AXOutInitDSP",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-9",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -323512,7 +323512,7 @@
   },
   {
    "id": 9448,
-   "symbol": "fn_80021AB8",
+   "symbol": "__AXOutAiCallback",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-15",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -324352,7 +324352,7 @@
   },
   {
    "id": 9488,
-   "symbol": "fn_80021AB8",
+   "symbol": "__AXOutAiCallback",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-15",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -325024,7 +325024,7 @@
   },
   {
    "id": 9520,
-   "symbol": "fn_800235D4",
+   "symbol": "__AXGetCurrentProfile",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-83",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -330253,7 +330253,7 @@
   },
   {
    "id": 9769,
-   "symbol": "fn_80021AB8",
+   "symbol": "__AXOutAiCallback",
    "agent": "shadow-deepseek-near95-retry-20260910-084656-codex-6",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -335587,7 +335587,7 @@
   },
   {
    "id": 10023,
-   "symbol": "fn_800235D4",
+   "symbol": "__AXGetCurrentProfile",
    "agent": "deepseek-import-fn_800235D4",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -335755,7 +335755,7 @@
   },
   {
    "id": 10031,
-   "symbol": "fn_80021200",
+   "symbol": "__AXGetCommandListAddress",
    "agent": "deepseek-import-fn_80021200",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -336973,7 +336973,7 @@
   },
   {
    "id": 10089,
-   "symbol": "fn_80023284",
+   "symbol": "AXSetVoiceAddr",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-25",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -337519,7 +337519,7 @@
   },
   {
    "id": 10115,
-   "symbol": "fn_80021930",
+   "symbol": "__AXOutNewFrame",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-111",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -340837,7 +340837,7 @@
   },
   {
    "id": 10273,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-42",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -342412,7 +342412,7 @@
   },
   {
    "id": 10348,
-   "symbol": "fn_80021930",
+   "symbol": "__AXOutNewFrame",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-152",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -349741,7 +349741,7 @@
   },
   {
    "id": 10697,
-   "symbol": "fn_80020A28",
+   "symbol": "__AXRemoveFromStack",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-469",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -351946,7 +351946,7 @@
   },
   {
    "id": 10802,
-   "symbol": "fn_80021B2C",
+   "symbol": "__AXDSPResumeCallback",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-552",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -352828,7 +352828,7 @@
   },
   {
    "id": 10844,
-   "symbol": "fn_80021930",
+   "symbol": "__AXOutNewFrame",
    "agent": "shadow-app-server-exact-preflight-20260910-codex-1",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -352849,7 +352849,7 @@
   },
   {
    "id": 10845,
-   "symbol": "fn_80021930",
+   "symbol": "__AXOutNewFrame",
    "agent": "deterministic-nodeadstore-20260910",
    "harness": null,
    "model": null,
@@ -354172,7 +354172,7 @@
   },
   {
    "id": 10908,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-62",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -362005,7 +362005,7 @@
   },
   {
    "id": 11281,
-   "symbol": "fn_80021B2C",
+   "symbol": "__AXDSPResumeCallback",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-435",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -362488,7 +362488,7 @@
   },
   {
    "id": 11304,
-   "symbol": "fn_80021930",
+   "symbol": "__AXOutNewFrame",
    "agent": "shadow-patch-feedback-20260910",
    "harness": null,
    "model": null,
@@ -366079,7 +366079,7 @@
   },
   {
    "id": 11475,
-   "symbol": "fn_80021B2C",
+   "symbol": "__AXDSPResumeCallback",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-118",
    "harness": null,
    "model": null,
@@ -376600,7 +376600,7 @@
   },
   {
    "id": 11976,
-   "symbol": "fn_80020D58",
+   "symbol": "__AXAuxInit",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-619",
    "harness": null,
    "model": null,
@@ -379078,7 +379078,7 @@
   },
   {
    "id": 12094,
-   "symbol": "fn_80021B2C",
+   "symbol": "__AXDSPResumeCallback",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-70",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -387142,7 +387142,7 @@
   },
   {
    "id": 12478,
-   "symbol": "fn_80020D58",
+   "symbol": "__AXAuxInit",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-454",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -395080,7 +395080,7 @@
   },
   {
    "id": 12856,
-   "symbol": "fn_80021B2C",
+   "symbol": "__AXDSPResumeCallback",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-40",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -408226,7 +408226,7 @@
   },
   {
    "id": 13482,
-   "symbol": "fn_80020B3C",
+   "symbol": "AXAcquireVoice",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-666",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -414547,7 +414547,7 @@
   },
   {
    "id": 13783,
-   "symbol": "fn_80022EA4",
+   "symbol": "__AXVPBInit",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-967",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -419293,7 +419293,7 @@
   },
   {
    "id": 14009,
-   "symbol": "fn_80021B2C",
+   "symbol": "__AXDSPResumeCallback",
    "agent": "all-none-20260911-codex-97",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -430969,7 +430969,7 @@
   },
   {
    "id": 14565,
-   "symbol": "fn_80021B2C",
+   "symbol": "__AXDSPResumeCallback",
    "agent": "all-none-fixed-20260911-codex-94",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -445459,7 +445459,7 @@
   },
   {
    "id": 15255,
-   "symbol": "fn_80020B3C",
+   "symbol": "AXAcquireVoice",
    "agent": "all-none-fixed-20260911-codex-785",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -451318,7 +451318,7 @@
   },
   {
    "id": 15534,
-   "symbol": "fn_80022EA4",
+   "symbol": "__AXVPBInit",
    "agent": "all-none-fixed-20260911-codex-1065",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -454657,7 +454657,7 @@
   },
   {
    "id": 15693,
-   "symbol": "fn_80020FA4",
+   "symbol": "__AXProcessAux",
    "agent": "all-none-fixed-20260911-codex-1223",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -456295,7 +456295,7 @@
   },
   {
    "id": 15771,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "all-none-fixed-20260911-codex-1301",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -460558,7 +460558,7 @@
   },
   {
    "id": 15974,
-   "symbol": "fn_80020B3C",
+   "symbol": "AXAcquireVoice",
    "agent": "all-none-workers-20260911-codex-2",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -462700,7 +462700,7 @@
   },
   {
    "id": 16076,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "all-none-workers-20260911-codex-104",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -468916,7 +468916,7 @@
   },
   {
    "id": 16372,
-   "symbol": "fn_80021C7C",
+   "symbol": "__AXOutInit",
    "agent": "all-none-workers-20260911-codex-400",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -472381,7 +472381,7 @@
   },
   {
    "id": 16537,
-   "symbol": "fn_80022028",
+   "symbol": "__AXPrintStudio",
    "agent": "all-none-workers-20260911-codex-565",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -480172,7 +480172,7 @@
   },
   {
    "id": 16908,
-   "symbol": "fn_8002123C",
+   "symbol": "__AXNextFrame",
    "agent": "all-none-workers-20260911-codex-936",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -480823,7 +480823,7 @@
   },
   {
    "id": 16939,
-   "symbol": "fn_800224EC",
+   "symbol": "__AXServiceVPB",
    "agent": "all-none-workers-20260911-codex-967",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -494683,7 +494683,7 @@
   },
   {
    "id": 17599,
-   "symbol": "fn_8002123C",
+   "symbol": "__AXNextFrame",
    "agent": "sourcealign",
    "harness": "fzgx",
    "model": "none",
@@ -494725,7 +494725,7 @@
   },
   {
    "id": 17601,
-   "symbol": "fn_80021B2C",
+   "symbol": "__AXDSPResumeCallback",
    "agent": "sourcealign",
    "harness": "fzgx",
    "model": "none",
@@ -495208,7 +495208,7 @@
   },
   {
    "id": 17624,
-   "symbol": "fn_80022028",
+   "symbol": "__AXPrintStudio",
    "agent": "claude-probe",
    "harness": null,
    "model": null,
@@ -511441,7 +511441,7 @@
   },
   {
    "id": 18397,
-   "symbol": "fn_80020FA4",
+   "symbol": "__AXProcessAux",
    "agent": "fleet-v2-claude-1790880852264860516-claude-2",
    "harness": "claude",
    "model": "claude-opus-5-5",
@@ -511777,7 +511777,7 @@
   },
   {
    "id": 18413,
-   "symbol": "fn_80020FA4",
+   "symbol": "__AXProcessAux",
    "agent": "fleet-v2-agy-1790881921863832416-agy-1",
    "harness": "agy",
    "model": "gemini-3.8-flash-high",
@@ -517678,7 +517678,7 @@
   },
   {
    "id": 18694,
-   "symbol": "fn_80020FA4",
+   "symbol": "__AXProcessAux",
    "agent": "fleet-v2-cline-1790883703558363590-cline-16",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -535234,7 +535234,7 @@
   },
   {
    "id": 19530,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "fleet-v2-gpt-1790938880365126568-codex-2",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -549220,7 +549220,7 @@
   },
   {
    "id": 20196,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "fleet-v2-cline-1790985009966315961-cline-4",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -556927,7 +556927,7 @@
   },
   {
    "id": 20563,
-   "symbol": "fn_80021C7C",
+   "symbol": "__AXOutInit",
    "agent": "fleet-v2-oc4-1791010933832669560-opencode-1",
    "harness": "opencode",
    "model": "opencode/space-bunny-free",
@@ -559321,7 +559321,7 @@
   },
   {
    "id": 20677,
-   "symbol": "fn_80022EA4",
+   "symbol": "__AXVPBInit",
    "agent": "fleet-v2-cline-1791014487950011472-cline-10",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -570619,7 +570619,7 @@
   },
   {
    "id": 21215,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "lint-batch",
    "harness": null,
    "model": null,
@@ -575533,7 +575533,7 @@
   },
   {
    "id": 21449,
-   "symbol": "fn_80022EA4",
+   "symbol": "__AXVPBInit",
    "agent": "fleet-v2-cline-1791075687626118365-cline-3",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -576499,7 +576499,7 @@
   },
   {
    "id": 21495,
-   "symbol": "fn_80020FA4",
+   "symbol": "__AXProcessAux",
    "agent": "fleet-v2-gpt-1791083732319756241-codex-2",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -579964,7 +579964,7 @@
   },
   {
    "id": 21660,
-   "symbol": "fn_80020FA4",
+   "symbol": "__AXProcessAux",
    "agent": "fleet-v2-oc4-1791107589346730599-opencode-2",
    "harness": "opencode",
    "model": "opencode/space-bunny-free",
@@ -582925,7 +582925,7 @@
   },
   {
    "id": 21801,
-   "symbol": "fn_80021C7C",
+   "symbol": "__AXOutInit",
    "agent": "fleet-v2-cline-1791118349928411627-cline-5",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -588826,7 +588826,7 @@
   },
   {
    "id": 22082,
-   "symbol": "fn_80020FA4",
+   "symbol": "__AXProcessAux",
    "agent": "fleet-v2-oc1-1791156537228378805-opencode-1",
    "harness": "opencode",
    "model": "opencode/space-bunny-free",
@@ -589204,7 +589204,7 @@
   },
   {
    "id": 22100,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "fleet-v2-oc1-1791165695600158175-opencode-2",
    "harness": "opencode",
    "model": "opencode/space-bunny-free",
@@ -594538,7 +594538,7 @@
   },
   {
    "id": 22354,
-   "symbol": "fn_800224EC",
+   "symbol": "__AXServiceVPB",
    "agent": "fleet-v2-oc1-1791198710650896984-opencode-1",
    "harness": "opencode",
    "model": null,
@@ -628516,7 +628516,7 @@
   },
   {
    "id": 23972,
-   "symbol": "fn_80020FA4",
+   "symbol": "__AXProcessAux",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -628537,7 +628537,7 @@
   },
   {
    "id": 23973,
-   "symbol": "fn_80020FA4",
+   "symbol": "__AXProcessAux",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -628558,7 +628558,7 @@
   },
   {
    "id": 23974,
-   "symbol": "fn_80020FA4",
+   "symbol": "__AXProcessAux",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -628747,7 +628747,7 @@
   },
   {
    "id": 23983,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -628768,7 +628768,7 @@
   },
   {
    "id": 23984,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -628789,7 +628789,7 @@
   },
   {
    "id": 23985,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "pin-scan",
    "harness": null,
    "model": null,
@@ -647836,7 +647836,7 @@
   },
   {
    "id": 24892,
-   "symbol": "fn_80021C7C",
+   "symbol": "__AXOutInit",
    "agent": "hermes-sol-manual",
    "harness": null,
    "model": null,
@@ -654031,7 +654031,7 @@
   },
   {
    "id": 25187,
-   "symbol": "fn_80020FA4",
+   "symbol": "__AXProcessAux",
    "agent": "manual-sol",
    "harness": null,
    "model": null,
@@ -661171,7 +661171,7 @@
   },
   {
    "id": 25527,
-   "symbol": "fn_80020FA4",
+   "symbol": "__AXProcessAux",
    "agent": "claude-opus",
    "harness": null,
    "model": null,
@@ -661192,7 +661192,7 @@
   },
   {
    "id": 25528,
-   "symbol": "fn_80022EA4",
+   "symbol": "__AXVPBInit",
    "agent": "claude-opus",
    "harness": null,
    "model": null,
@@ -661213,7 +661213,7 @@
   },
   {
    "id": 25529,
-   "symbol": "fn_800224EC",
+   "symbol": "__AXServiceVPB",
    "agent": "claude-opus",
    "harness": null,
    "model": null,
@@ -661234,7 +661234,7 @@
   },
   {
    "id": 25530,
-   "symbol": "fn_80020FA4",
+   "symbol": "__AXProcessAux",
    "agent": "claude-opus",
    "harness": null,
    "model": null,
@@ -661255,7 +661255,7 @@
   },
   {
    "id": 25531,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "claude-opus",
    "harness": null,
    "model": null,
@@ -661276,7 +661276,7 @@
   },
   {
    "id": 25532,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "claude-opus",
    "harness": null,
    "model": null,
@@ -669844,7 +669844,7 @@
   },
   {
    "id": 25940,
-   "symbol": "fn_800224EC",
+   "symbol": "__AXServiceVPB",
    "agent": "fork-deltawave784",
    "harness": "fork-harvest",
    "model": "deltawave784/fzgx@13b0aeca (CC0)",
@@ -675934,7 +675934,7 @@
   },
   {
    "id": 26230,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "manual-0",
    "harness": null,
    "model": null,
@@ -690004,7 +690004,7 @@
   },
   {
    "id": 26900,
-   "symbol": "fn_80022BF4",
+   "symbol": "__AXSyncPBs",
    "agent": "claude-karamzov",
    "harness": "claude-code",
    "model": "claude-opus-5-5",
@@ -690151,7 +690151,7 @@
   },
   {
    "id": 26907,
-   "symbol": "fn_80021C7C",
+   "symbol": "__AXOutInit",
    "agent": "claude-karamzov",
    "harness": "claude-code",
    "model": "claude-opus-5-5",
@@ -692650,7 +692650,7 @@
   },
   {
    "id": 27026,
-   "symbol": "fn_80021C7C",
+   "symbol": "__AXOutInit",
    "agent": "manual",
    "harness": "inspect",
    "model": null,
@@ -692755,7 +692755,7 @@
   },
   {
    "id": 27031,
-   "symbol": "fn_80021C7C",
+   "symbol": "__AXOutInit",
    "agent": "manual",
    "harness": "test",
    "model": null,
@@ -692776,7 +692776,7 @@
   },
   {
    "id": 27032,
-   "symbol": "fn_80021C7C",
+   "symbol": "__AXOutInit",
    "agent": "manual",
    "harness": "test",
    "model": null,
@@ -692797,7 +692797,7 @@
   },
   {
    "id": 27033,
-   "symbol": "fn_80021C7C",
+   "symbol": "__AXOutInit",
    "agent": "manual",
    "harness": "test",
    "model": null,
@@ -692818,7 +692818,7 @@
   },
   {
    "id": 27034,
-   "symbol": "fn_80021C7C",
+   "symbol": "__AXOutInit",
    "agent": "manual",
    "harness": null,
    "model": null,

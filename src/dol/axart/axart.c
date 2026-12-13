@@ -4,10 +4,10 @@ extern BOOL OSDisableInterrupts(void);
 extern BOOL OSRestoreInterrupts(BOOL level);
 
 /* AX voice and MIX channel controls (ax.c, mix.c). */
-extern void fn_800230A4(AXVPB *voice, u32 type);
-extern void fn_800231C4(AXVPB *voice);
-extern void fn_80023228(AXVPB *voice, u16 itdL, u16 itdR);
-extern void fn_800234D0(AXVPB *voice, f32 ratio);
+extern void AXSetVoiceSrcType(AXVPB *voice, u32 type);
+extern void AXSetVoiceItdOn(AXVPB *voice);
+extern void AXSetVoiceItdTarget(AXVPB *voice, u16 itdL, u16 itdR);
+extern void AXSetVoiceSrcRatio(AXVPB *voice, f32 ratio);
 extern void MIXInitChannel(AXVPB *voice, u32 mode, s32 input, s32 auxA, s32 auxB, u32 pan, u32 span, u32 fader);
 extern void MIXReleaseChannel(AXVPB *voice);
 
@@ -60,7 +60,7 @@ void AXARTAddSound(AXART_SOUND *sound) {
     u16 itdR;
     BOOL old;
 
-    fn_800231C4(sound->axvpb);
+    AXSetVoiceItdOn(sound->axvpb);
     cents = atten = auxA = auxB = 0;
     pitch = sound->sampleRate / 32000.0f;
     pan = 0x40;
@@ -134,9 +134,9 @@ void AXARTAddSound(AXART_SOUND *sound) {
 
     pitch *= AXARTCents(cents >> 16);
     axvpb = sound->axvpb;
-    fn_800230A4(axvpb, src);
-    fn_800234D0(axvpb, pitch);
-    fn_80023228(axvpb, itdL, itdR);
+    AXSetVoiceSrcType(axvpb, src);
+    AXSetVoiceSrcRatio(axvpb, pitch);
+    AXSetVoiceItdTarget(axvpb, itdL, itdR);
     MIXInitChannel(sound->axvpb, 0, atten >> 16, auxA, auxB, pan, span, 0);
 
     old = OSDisableInterrupts();

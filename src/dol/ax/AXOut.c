@@ -70,14 +70,14 @@ extern u32 DSPCheckMailToDSP(void);
 extern void DSPSendMailToDSP(u32);
 extern void AIInitDMA(u32, u32);
 extern void AIStartDMA(void);
-extern u32 fn_80022BF4(u32);
-extern u32 fn_80022028(void);
-extern u8 *fn_80021200(void);
-extern void fn_80020800(void);
-extern u32 fn_80020FA4(void);
-extern u32 fn_8002123C(u32, u32);
-extern u32 fn_800224E4(void);
-extern u32 fn_800235D4(void);
+extern u32 __AXSyncPBs(u32);
+extern u32 __AXPrintStudio(void);
+extern u8 *__AXGetCommandListAddress(void);
+extern void __AXServiceCallbackStack(void);
+extern u32 __AXProcessAux(void);
+extern u32 __AXNextFrame(u32, u32);
+extern u32 __AXGetNumVoices(void);
+extern u32 __AXGetCurrentProfile(void);
 extern void fn_80028E88(void *);
 extern void OSWakeupThread(OSThreadQueue *queue);
 extern void OSInitThreadQueue(OSThreadQueue *queue);
@@ -88,38 +88,38 @@ extern void DCFlushRange(void *, u32);
 extern s32 fn_8001DF00(u32);
 
 
-void fn_80021930(u32 arg0) {
+void __AXOutNewFrame(u32 arg0) {
     u8 *ptr;
     u8 *dst;
     u8 *src;
     u32 i;
 
     __AXLocalProfile.axFrameStart = OSGetTime();
-    fn_80022BF4(arg0);
-    fn_80022028();
-    ptr = fn_80021200();
+    __AXSyncPBs(arg0);
+    __AXPrintStudio();
+    ptr = __AXGetCommandListAddress();
     DSPSendMailToDSP(0xBABE0180);
     while (DSPCheckMailToDSP())
         ;
     DSPSendMailToDSP((u32)ptr);
     while (DSPCheckMailToDSP())
         ;
-    fn_80020800();
+    __AXServiceCallbackStack();
     __AXLocalProfile.auxProcessingStart = OSGetTime();
-    fn_80020FA4();
+    __AXProcessAux();
     __AXLocalProfile.auxProcessingEnd = OSGetTime();
     __AXLocalProfile.userCallbackStart = OSGetTime();
     if (lbl_801A6B20 != 0) {
         ((fn_80021930_Fn0)lbl_801A6B20)();
     }
     __AXLocalProfile.userCallbackEnd = OSGetTime();
-    fn_8002123C((u32)__AXOutSBuffer, (u32)__AXOutBuffer[lbl_801A6B10]);
+    __AXNextFrame((u32)__AXOutSBuffer, (u32)__AXOutBuffer[lbl_801A6B10]);
     lbl_801A6B10 = lbl_801A6B10 + 1;
     lbl_801A6B10 &= 1;
     AIInitDMA((u32)__AXOutBuffer[lbl_801A6B10], sizeof(__AXOutBuffer[0]));
     __AXLocalProfile.axFrameEnd = OSGetTime();
-    __AXLocalProfile.axNumVoices = fn_800224E4();
-    dst = (u8 *)fn_800235D4();
+    __AXLocalProfile.axNumVoices = __AXGetNumVoices();
+    dst = (u8 *)__AXGetCurrentProfile();
     if (dst != 0) {
         i = sizeof(AXPROFILE);
         src = (u8 *)&__AXLocalProfile;
@@ -132,28 +132,28 @@ void fn_80021930(u32 arg0) {
     }
 }
 
-void fn_80021AB8(void) {
+void __AXOutAiCallback(void) {
     if (lbl_801A6B14 == 0) {
         lbl_801A6B18 = OSGetTime();
     }
 
     if (lbl_801A6B14 == 1) {
         lbl_801A6B14 = 0;
-        fn_80021930(0);
+        __AXOutNewFrame(0);
     } else {
         lbl_801A6B14 = 2;
         fn_80028E88(&task);
     }
 }
 
-void fn_80021B20(void) {
+void __AXDSPInitCallback(void) {
     lbl_801A6B24 = 1;
 }
 
-void fn_80021B2C(DSPTaskInfo *task) {
+void __AXDSPResumeCallback(DSPTaskInfo *task) {
     if (lbl_801A6B14 == 2) {
         lbl_801A6B14 = 0;
-        fn_80021930((u32)(OSGetTime() - lbl_801A6B18) / 4);
+        __AXOutNewFrame((u32)(OSGetTime() - lbl_801A6B18) / 4);
         return;
     }
     lbl_801A6B14 = 1;
@@ -164,7 +164,7 @@ void cbForCancelAllSync(void) {
     OSWakeupThread(&__AXOutThreadQueue);
 }
 
-void fn_80021BB0(void) {
+void __AXOutInitDSP(void) {
     task.iramMemoryAddress = axDspSlave;
     task.iramLength = axDspSlaveLength;
     task.iramAddress = 0;
@@ -173,8 +173,8 @@ void fn_80021BB0(void) {
     task.dramAddress = 0;
     task.initVector = 0x10;
     task.resumeVector = 0x30;
-    task.initCallback = (DSPCallback)fn_80021B20;
-    task.resumeCallback = fn_80021B2C;
+    task.initCallback = (DSPCallback)__AXDSPInitCallback;
+    task.resumeCallback = __AXDSPResumeCallback;
     task.doneCallback = (DSPCallback)cbForCancelAllSync;
     task.requestCallback = 0;
     task.priority = 0;
@@ -191,7 +191,7 @@ void fn_80021BB0(void) {
 }
 
 
-void fn_80021C7C(void) {
+void __AXOutInit(void) {
     lbl_801A6B10 = 0;
     lbl_801A6B2C = 0;
     {
@@ -212,9 +212,9 @@ void fn_80021C7C(void) {
         }
     }
     DCFlushRange(__AXOutSBuffer, sizeof(__AXOutSBuffer));
-    fn_80021BB0();
-    fn_8001DF00((u32)fn_80021AB8);
-    fn_8002123C((u32)__AXOutSBuffer, (u32)__AXOutBuffer[1]);
+    __AXOutInitDSP();
+    fn_8001DF00((u32)__AXOutAiCallback);
+    __AXNextFrame((u32)__AXOutSBuffer, (u32)__AXOutBuffer[1]);
     lbl_801A6B14 = 1;
     lbl_801A6B20 = 0;
     AIInitDMA((u32)__AXOutBuffer[lbl_801A6B10], sizeof(__AXOutBuffer[0]));
@@ -227,7 +227,7 @@ extern u32 OSRestoreInterrupts(u32);
 extern void OSSleepThread(OSThreadQueue *queue);
 extern u32 fn_80028E48(u32);
 
-void fn_80021FBC(void) {
+void __AXOutQuit(void) {
     u32 v0;
     u32 t0;
     t0 = OSDisableInterrupts();
@@ -239,6 +239,6 @@ void fn_80021FBC(void) {
     OSRestoreInterrupts(v0);
 }
 
-void fn_80022014(u32 arg0) {
+void AXRegisterCallback(u32 arg0) {
     lbl_801A6B20 = arg0;
 }

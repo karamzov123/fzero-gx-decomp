@@ -1501,102 +1501,102 @@
    "ax": "8019ADB4",
    "files": []
   },
-  "fn_80020778": {
+  "AXInit": {
    "gx": "80020778",
    "ax": "8019BA40",
    "files": []
   },
-  "fn_800207B4": {
+  "AXQuit": {
    "gx": "800207B4",
    "ax": "8019BA7C",
    "files": []
   },
-  "fn_800207E8": {
+  "__AXGetStackHead": {
    "gx": "800207E8",
    "ax": "8019BAB0",
    "files": []
   },
-  "fn_80020800": {
+  "__AXServiceCallbackStack": {
    "gx": "80020800",
    "ax": "8019BAC8",
    "files": []
   },
-  "fn_800209DC": {
+  "__AXPushFreeStack": {
    "gx": "800209DC",
    "ax": "8019BCA4",
    "files": []
   },
-  "fn_800209FC": {
+  "__AXPushCallbackStack": {
    "gx": "800209FC",
    "ax": "8019BCC4",
    "files": []
   },
-  "fn_80020A0C": {
+  "__AXPopCallbackStack": {
    "gx": "80020A0C",
    "ax": "8019BCD4",
    "files": []
   },
-  "fn_80020A28": {
+  "__AXRemoveFromStack": {
    "gx": "80020A28",
    "ax": "8019BCF0",
    "files": []
   },
-  "fn_80020ABC": {
+  "AXFreeVoice": {
    "gx": "80020ABC",
    "ax": "8019BD84",
    "files": []
   },
-  "fn_80020B3C": {
+  "AXAcquireVoice": {
    "gx": "80020B3C",
    "ax": "8019BE04",
    "files": []
   },
-  "fn_80020CB0": {
+  "AXSetVoicePriority": {
    "gx": "80020CB0",
    "ax": "8019BF78",
    "files": []
   },
-  "fn_80020D58": {
+  "__AXAuxInit": {
    "gx": "80020D58",
    "ax": "8019C020",
    "files": []
   },
-  "fn_80020FA4": {
+  "__AXProcessAux": {
    "gx": "80020FA4",
    "ax": "8019C26C",
    "files": []
   },
-  "fn_80021200": {
+  "__AXGetCommandListAddress": {
    "gx": "80021200",
    "ax": "8019C4C8",
    "files": []
   },
-  "fn_8002123C": {
+  "__AXNextFrame": {
    "gx": "8002123C",
    "ax": "8019C504",
    "files": []
   },
-  "fn_800218EC": {
+  "__AXClInit": {
    "gx": "800218EC",
    "ax": "8019CBB4",
    "files": []
   },
-  "fn_80021914": {
+  "AXSetMode": {
    "gx": "80021914",
    "ax": "8019CBDC",
    "files": []
   },
-  "fn_80021930": {
+  "__AXOutNewFrame": {
    "gx": "80021930",
    "ax": "8019CBF8",
    "files": []
   },
-  "fn_80021AB8": {
+  "__AXOutAiCallback": {
    "gx": "80021AB8",
    "ax": "8019CD80",
    "files": []
   },
-  "fn_80021B2C": {
+  "__AXDSPResumeCallback": {
    "gx": "80021B2C",
    "ax": "8019CDF4",
    "files": []
@@ -1606,107 +1606,107 @@
    "ax": "8019CE4C",
    "files": []
   },
-  "fn_80021BB0": {
+  "__AXOutInitDSP": {
    "gx": "80021BB0",
    "ax": "8019CE78",
    "files": []
   },
-  "fn_80021C7C": {
+  "__AXOutInit": {
    "gx": "80021C7C",
    "ax": "8019CF44",
    "files": []
   },
-  "fn_80021FBC": {
+  "__AXOutQuit": {
    "gx": "80021FBC",
    "ax": "8019D284",
    "files": []
   },
-  "fn_80022028": {
+  "__AXPrintStudio": {
    "gx": "80022028",
    "ax": "8019D2F0",
    "files": []
   },
-  "fn_80022420": {
+  "__AXSPBInit": {
    "gx": "80022420",
    "ax": "8019D6E8",
    "files": []
   },
-  "fn_80022450": {
+  "__AXDepopVoice": {
    "gx": "80022450",
    "ax": "8019D718",
    "files": []
   },
-  "fn_800224EC": {
+  "__AXServiceVPB": {
    "gx": "800224EC",
    "ax": "8019D7B4",
    "files": []
   },
-  "fn_80022BF4": {
+  "__AXSyncPBs": {
    "gx": "80022BF4",
    "ax": "8019DEBC",
    "files": []
   },
-  "fn_80022E68": {
+  "__AXSetPBDefault": {
    "gx": "80022E68",
    "ax": "8019E130",
    "files": []
   },
-  "fn_80022EA4": {
+  "__AXVPBInit": {
    "gx": "80022EA4",
    "ax": "8019E16C",
    "files": []
   },
-  "fn_800230A4": {
+  "AXSetVoiceSrcType": {
    "gx": "800230A4",
    "ax": "8019E36C",
    "files": []
   },
-  "fn_80023168": {
+  "AXSetVoiceState": {
    "gx": "80023168",
    "ax": "8019E430",
    "files": []
   },
-  "fn_800231C4": {
+  "AXSetVoiceItdOn": {
    "gx": "800231C4",
    "ax": "8019E48C",
    "files": []
   },
-  "fn_80023228": {
+  "AXSetVoiceItdTarget": {
    "gx": "80023228",
    "ax": "8019E4F0",
    "files": []
   },
-  "fn_80023284": {
+  "AXSetVoiceAddr": {
    "gx": "80023284",
    "ax": "8019E54C",
    "files": []
   },
-  "fn_80023394": {
+  "AXSetVoiceAdpcm": {
    "gx": "80023394",
    "ax": "8019E65C",
    "files": []
   },
-  "fn_80023438": {
+  "AXSetVoiceSrc": {
    "gx": "80023438",
    "ax": "8019E700",
    "files": []
   },
-  "fn_800234D0": {
+  "AXSetVoiceSrcRatio": {
    "gx": "800234D0",
    "ax": "8019E798",
    "files": []
   },
-  "fn_80023568": {
+  "AXSetVoiceAdpcmLoop": {
    "gx": "80023568",
    "ax": "8019E830",
    "files": []
   },
-  "fn_800235D4": {
+  "__AXGetCurrentProfile": {
    "gx": "800235D4",
    "ax": "8019E89C",
    "files": []
   },
-  "fn_8002361C": {
+  "AXInitProfile": {
    "gx": "8002361C",
    "ax": "8019E8E4",
    "files": []

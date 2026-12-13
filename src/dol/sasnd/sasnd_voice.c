@@ -75,10 +75,10 @@ extern s32 fn_80063EF4(u8, u8, u8);
 extern s32 fn_8006496C(u8);
 extern void AXARTInitSound(void *, void *, u32);
 extern f64 fn_80088578(f64);
-extern void fn_80023568(void *, u16 *);
-extern void fn_80023284(void *, SndVoiceParams *);
-extern void fn_80023394(void *, SndAdpcm *);
-extern void fn_800230A4(void *, s32);
+extern void AXSetVoiceAdpcmLoop(void *, u16 *);
+extern void AXSetVoiceAddr(void *, SndVoiceParams *);
+extern void AXSetVoiceAdpcm(void *, SndAdpcm *);
+extern void AXSetVoiceSrcType(void *, s32);
 extern void AXARTInitArtPanning(void *);
 extern void AXARTInitArtPitch(void *);
 extern void AXARTInitArtVolume(void *);
@@ -95,17 +95,17 @@ extern void MIXAuxAPostFader(void *);
 extern void MIXAuxBPreFader(void *);
 extern void MIXAuxBPostFader(void *);
 extern void MIXSetFader(void *, s16);
-extern void fn_80023168(void *, u16);
-extern void fn_80020CB0(void *, u32);
+extern void AXSetVoiceState(void *, u16);
+extern void AXSetVoicePriority(void *, u32);
 extern void MIXReleaseChannel(void *);
-extern void fn_80020ABC(void *);
+extern void AXFreeVoice(void *);
 extern void AXARTRemoveSound(void *);
 
 extern void fn_80064A30(u16, u32);
 extern void fn_800643F4(u16);
 extern void fn_800622B0(void);
-extern u32 fn_80021928(void);
-extern void fn_80021914(u32);
+extern u32 AXGetMode(void);
+extern void AXSetMode(u32);
 extern u32 MIXGetSoundMode(void);
 extern void MIXSetSoundMode(u32);
 extern void fn_800647B8(u32);
@@ -415,9 +415,9 @@ void fn_8005CBF4(u32 arg0) {
             v7 = (u32)v3 * 280;
             v8 = (u32)lbl_801A6C80 + v7;
             if ((*(u8 *)(v8 + 5136) & 0x80) == 0 && *(u8 *)(v8 + 5128) != 255) {
-                fn_80023168(*(void **)(v8 + 5172), 0);
+                AXSetVoiceState(*(void **)(v8 + 5172), 0);
                 MIXReleaseChannel(lbl_801A6C80->voice[v3].obj);
-                fn_80020ABC(lbl_801A6C80->voice[v3].obj);
+                AXFreeVoice(lbl_801A6C80->voice[v3].obj);
                 v9 = v7 + 5172;
                 lbl_801A6C80->voice[v3].obj = 0;
                 if (lbl_801A6C80->voice[v3].state == 3) {
@@ -443,9 +443,9 @@ void fn_8005CBF4(u32 arg0) {
             v14 = (u32)v3 * 280;
             v15 = (u32)lbl_801A6C80 + v14;
             if (*(u8 *)(v15 + 5128) == 1 && *(u8 *)(v15 + 5128) != 255) {
-                fn_80023168(*(void **)(v15 + 5172), 0);
+                AXSetVoiceState(*(void **)(v15 + 5172), 0);
                 MIXReleaseChannel(lbl_801A6C80->voice[v3].obj);
-                fn_80020ABC(lbl_801A6C80->voice[v3].obj);
+                AXFreeVoice(lbl_801A6C80->voice[v3].obj);
                 v16 = v14 + 5172;
                 lbl_801A6C80->voice[v3].obj = 0;
                 if (lbl_801A6C80->voice[v3].state == 3) {
@@ -472,9 +472,9 @@ void fn_8005CBF4(u32 arg0) {
             v22 = (u32)lbl_801A6C80 + v21;
             v19 = lbl_801A6C80->voice[v3].state;
             if (v19 == 2 && (lbl_801A6C80->voice[v3].prio & 0x80) == 0 && v19 != 255) {
-                fn_80023168(lbl_801A6C80->voice[v3].obj, 0);
+                AXSetVoiceState(lbl_801A6C80->voice[v3].obj, 0);
                 MIXReleaseChannel(lbl_801A6C80->voice[v3].obj);
-                fn_80020ABC(lbl_801A6C80->voice[v3].obj);
+                AXFreeVoice(lbl_801A6C80->voice[v3].obj);
                 v23 = v21 + 5172;
                 lbl_801A6C80->voice[v3].obj = 0;
                 if (lbl_801A6C80->voice[v3].state == 3) {
@@ -500,9 +500,9 @@ void fn_8005CBF4(u32 arg0) {
             v28 = (u32)v3 * 280;
             v29 = (u32)lbl_801A6C80 + v28;
             if ((*(u32 *)(v29 + 5152) & 0xF) == v2 && (*(u8 *)(v29 + 5136) & 0x80) == 0 && *(u8 *)(v29 + 5128) != 255) {
-                fn_80023168(*(void **)(v29 + 5172), 0);
+                AXSetVoiceState(*(void **)(v29 + 5172), 0);
                 MIXReleaseChannel(lbl_801A6C80->voice[v3].obj);
-                fn_80020ABC(lbl_801A6C80->voice[v3].obj);
+                AXFreeVoice(lbl_801A6C80->voice[v3].obj);
                 v30 = v28 + 5172;
                 lbl_801A6C80->voice[v3].obj = 0;
                 if (lbl_801A6C80->voice[v3].state == 3) {
@@ -529,9 +529,9 @@ void fn_8005CBF4(u32 arg0) {
             v36 = (u32)lbl_801A6C80 + v35;
             v33 = lbl_801A6C80->voice[v3].state;
             if (v33 == 1 && (lbl_801A6C80->voice[v3].time & 0xF) == v2 && v33 != 255) {
-                fn_80023168(lbl_801A6C80->voice[v3].obj, 0);
+                AXSetVoiceState(lbl_801A6C80->voice[v3].obj, 0);
                 MIXReleaseChannel(lbl_801A6C80->voice[v3].obj);
-                fn_80020ABC(lbl_801A6C80->voice[v3].obj);
+                AXFreeVoice(lbl_801A6C80->voice[v3].obj);
                 v37 = v35 + 5172;
                 lbl_801A6C80->voice[v3].obj = 0;
                 if (lbl_801A6C80->voice[v3].state == 3) {
@@ -558,9 +558,9 @@ void fn_8005CBF4(u32 arg0) {
             v43 = (u32)lbl_801A6C80 + v42;
             v40 = lbl_801A6C80->voice[v3].state;
             if (v40 == 2 && (lbl_801A6C80->voice[v3].time & 0xF) == v2 && (lbl_801A6C80->voice[v3].prio & 0x80) == 0 && v40 != 255) {
-                fn_80023168(lbl_801A6C80->voice[v3].obj, 0);
+                AXSetVoiceState(lbl_801A6C80->voice[v3].obj, 0);
                 MIXReleaseChannel(lbl_801A6C80->voice[v3].obj);
-                fn_80020ABC(lbl_801A6C80->voice[v3].obj);
+                AXFreeVoice(lbl_801A6C80->voice[v3].obj);
                 v44 = v42 + 5172;
                 lbl_801A6C80->voice[v3].obj = 0;
                 if (lbl_801A6C80->voice[v3].state == 3) {
@@ -682,7 +682,7 @@ static inline void stop(u32 i) {
         }
         if (lbl_801A6C80->voice[i].prio >= 2 && !(lbl_801A6C80->voice[i].prio & 0x80)) {
             lbl_801A6C80->voice[i].prio--;
-            fn_80020CB0(lbl_801A6C80->voice[i].obj, lbl_801A6C80->voice[i].prio);
+            AXSetVoicePriority(lbl_801A6C80->voice[i].obj, lbl_801A6C80->voice[i].prio);
         }
     }
 }
@@ -783,9 +783,9 @@ static inline void StereoLevels(s16 arg0, f32 arg1, s16 arg2, s16 *arg3, s16 *ar
 
 static inline void KillVoice(u32 arg0) {
     if (lbl_801A6C80->voice[arg0].state != 0xFF) {
-        fn_80023168(lbl_801A6C80->voice[arg0].obj, 0);
+        AXSetVoiceState(lbl_801A6C80->voice[arg0].obj, 0);
         MIXReleaseChannel(lbl_801A6C80->voice[arg0].obj);
-        fn_80020ABC(lbl_801A6C80->voice[arg0].obj);
+        AXFreeVoice(lbl_801A6C80->voice[arg0].obj);
         lbl_801A6C80->voice[arg0].obj = NULL;
         if (lbl_801A6C80->voice[arg0].state == 3) {
             fn_80060BDC(arg0);
@@ -1169,7 +1169,7 @@ void fn_8005DCEC(u16 *arg0, u8 arg1) {
             loop_ps[1] = wave->loop_yn1;
             loop_ps[2] = wave->loop_yn2;
         }
-        fn_80023568(lbl_801A6C80->voice[voice].obj, loop_ps);
+        AXSetVoiceAdpcmLoop(lbl_801A6C80->voice[voice].obj, loop_ps);
     } else {
         params.loop = 0;
         if (bps != 4) {
@@ -1186,9 +1186,9 @@ void fn_8005DCEC(u16 *arg0, u8 arg1) {
     params.end_lo = loop_end;
     params.cur_hi = cur >> 16;
     params.cur_lo = cur;
-    fn_80023284(lbl_801A6C80->voice[voice].obj, &params);
-    fn_80023394(lbl_801A6C80->voice[voice].obj, &adpcm);
-    fn_800230A4(lbl_801A6C80->voice[voice].obj, 1);
+    AXSetVoiceAddr(lbl_801A6C80->voice[voice].obj, &params);
+    AXSetVoiceAdpcm(lbl_801A6C80->voice[voice].obj, &adpcm);
+    AXSetVoiceSrcType(lbl_801A6C80->voice[voice].obj, 1);
     AXARTInitArtPanning(lbl_801A6C80->voice[voice].unk_88);
     AXARTInitArtPitch(lbl_801A6C80->voice[voice].unk_70);
     AXARTInitArtVolume(lbl_801A6C80->voice[voice].unk_7C);
@@ -1337,7 +1337,7 @@ void fn_8005DCEC(u16 *arg0, u8 arg1) {
                     loop_start = start + wave->loop_start;
                     loop_end = start + wave->loop_end;
                 }
-                fn_80023568(lbl_801A6C80->voice[voice2].obj, loop_ps);
+                AXSetVoiceAdpcmLoop(lbl_801A6C80->voice[voice2].obj, loop_ps);
             } else {
                 params2.loop = 0;
                 if (bps != 4) {
@@ -1427,14 +1427,14 @@ void fn_8005DCEC(u16 *arg0, u8 arg1) {
                 MIXAuxBPostFader(lbl_801A6C80->voice[voice2].obj);
             }
             MIXSetFader(lbl_801A6C80->voice[voice2].obj, (s32)bend);
-            fn_80023284(lbl_801A6C80->voice[voice2].obj, &params2);
-            fn_80023394(lbl_801A6C80->voice[voice2].obj, &adpcm);
-            fn_800230A4(lbl_801A6C80->voice[voice2].obj, 1);
-            fn_80023168(lbl_801A6C80->voice[voice2].obj, 1);
+            AXSetVoiceAddr(lbl_801A6C80->voice[voice2].obj, &params2);
+            AXSetVoiceAdpcm(lbl_801A6C80->voice[voice2].obj, &adpcm);
+            AXSetVoiceSrcType(lbl_801A6C80->voice[voice2].obj, 1);
+            AXSetVoiceState(lbl_801A6C80->voice[voice2].obj, 1);
             lbl_801A6C80->voice[voice2].active = 1;
             if (lbl_801A6C80->voice[voice2].prio >= 2 && !(lbl_801A6C80->voice[voice2].prio & 0x80)) {
                 lbl_801A6C80->voice[voice2].prio--;
-                fn_80020CB0(lbl_801A6C80->voice[voice2].obj, lbl_801A6C80->voice[voice2].prio);
+                AXSetVoicePriority(lbl_801A6C80->voice[voice2].obj, lbl_801A6C80->voice[voice2].prio);
             }
             lbl_801A6C80->voice[voice].link0 = voice;
             lbl_801A6C80->voice[voice].link1 = voice2;
@@ -1446,11 +1446,11 @@ void fn_8005DCEC(u16 *arg0, u8 arg1) {
     }
 
     if (ok) {
-        fn_80023168(lbl_801A6C80->voice[voice].obj, 1);
+        AXSetVoiceState(lbl_801A6C80->voice[voice].obj, 1);
         lbl_801A6C80->voice[voice].active = 1;
         if (lbl_801A6C80->voice[voice].prio >= 2 && !(lbl_801A6C80->voice[voice].prio & 0x80)) {
             lbl_801A6C80->voice[voice].prio--;
-            fn_80020CB0(lbl_801A6C80->voice[voice].obj, lbl_801A6C80->voice[voice].prio);
+            AXSetVoicePriority(lbl_801A6C80->voice[voice].obj, lbl_801A6C80->voice[voice].prio);
         }
     } else {
         KillVoice((u8)voice);
@@ -1481,7 +1481,7 @@ struct { u32 value; } count;
 count.value = entry->prio;
 if (count.value >= 2 && !(count.value & 0x80)) {
 entry->prio = count.value - 1;
-fn_80020CB0(lbl_801A6C80->voice[index].obj, lbl_801A6C80->voice[index].prio);
+AXSetVoicePriority(lbl_801A6C80->voice[index].obj, lbl_801A6C80->voice[index].prio);
 }
 }
 }
@@ -1489,10 +1489,10 @@ fn_80020CB0(lbl_801A6C80->voice[index].obj, lbl_801A6C80->voice[index].prio);
 
 void fn_8005FCD8(u32 arg0) {
     if (lbl_801A6C80->voice[arg0].state != 0xFF) {
-        fn_80023168(lbl_801A6C80->voice[arg0].obj,
+        AXSetVoiceState(lbl_801A6C80->voice[arg0].obj,
                     0);
         MIXReleaseChannel(lbl_801A6C80->voice[arg0].obj);
-        fn_80020ABC(lbl_801A6C80->voice[arg0].obj);
+        AXFreeVoice(lbl_801A6C80->voice[arg0].obj);
         lbl_801A6C80->voice[arg0].obj = 0;
         if (lbl_801A6C80->voice[arg0].state == 3) {
             fn_80060BDC(arg0);
@@ -1558,13 +1558,13 @@ void fn_8005FDE0(u32 arg0) {
                     case 8:
                         lbl_801A6C80->unk_462 = 1;
                         lbl_801A6C80->unk_463 = 1;
-                        if (fn_80021928() != 0) fn_80021914(0);
+                        if (AXGetMode() != 0) AXSetMode(0);
                         if (MIXGetSoundMode() != 1) MIXSetSoundMode(1);
                         break;
                     case 9:
                         lbl_801A6C80->unk_462 = 0;
                         lbl_801A6C80->unk_463 = 0;
-                        if (fn_80021928() != 0) fn_80021914(0);
+                        if (AXGetMode() != 0) AXSetMode(0);
                         if (MIXGetSoundMode() != 1) MIXSetSoundMode(1);
                         break;
                     case 0x11:
@@ -1583,13 +1583,13 @@ void fn_8005FDE0(u32 arg0) {
                     case 0x28:
                         lbl_801A6C80->unk_462 = 1;
                         lbl_801A6C80->unk_463 = 2;
-                        if (fn_80021928() != 1) fn_80021914(1);
+                        if (AXGetMode() != 1) AXSetMode(1);
                         if (MIXGetSoundMode() != 2) MIXSetSoundMode(2);
                         break;
                     case 0x29:
                         lbl_801A6C80->unk_462 = 1;
                         lbl_801A6C80->unk_463 = 3;
-                        if (fn_80021928() != 2) fn_80021914(2);
+                        if (AXGetMode() != 2) AXSetMode(2);
                         if (MIXGetSoundMode() != 3) MIXSetSoundMode(3);
                         break;
                     }
