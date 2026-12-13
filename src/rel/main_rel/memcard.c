@@ -2254,14 +2254,6 @@ typedef struct {
     u8 pad_44[8];
 } MemcardFile;
 
-/* fn_1_B88C4 */
-typedef struct Slot {
-    u8 a[1]; s8 state; u8 b[10]; void *work; u8 c[44]; s32 blocks; s32 files; u8 d[84];
-#if VERSION != VERSION_JPN
-    u8 serial[8]; /* card serial number: absent in the Japanese release */
-#endif
-} Slot;
-
 /* fn_1_B8E84 */
 typedef struct CardEntry {
     u8 pad_00[0x3C];
@@ -12047,44 +12039,29 @@ static inline s32 fileBlocks(fn_1_AAB98_Entry *c, s32 i)
     return -n;
 }
 
+static inline BOOL card_ready(s32 chan) {
+    BOOL ok = FALSE;
+
+    if (lbl_1_bss_716C8[chan].unk_1 != -1 && lbl_1_bss_716C8[chan].unk_1 != -3) {
+        ok = TRUE;
+    }
+    return ok;
+}
+
 s32 fn_1_B8338(s32 chan)
 {
     fn_1_AAB98_Entry *c;
     s32 result;
-    BOOL ok;
 
     lbl_1_bss_77334 = 0;
     lbl_1_bss_77338 = 1;
     lbl_1_bss_77339 = chan;
-    ok = FALSE;
-    if (lbl_1_bss_716C8[chan].unk_1 != -1 && lbl_1_bss_716C8[chan].unk_1 != -3) {
-        ok = TRUE;
-    }
-    if (!ok) {
+    if (!card_ready(chan)) {
         return 0;
     }
     c = &lbl_1_bss_716C8[chan];
-    c->unk_C = fn_1_45D0(lbl_801A6410, 0xA000, "memcard.c", MC_LINE(0x256D));
-    while ((result = CARDMount(chan, c->unk_C, NULL)) == -1) {
-    }
-    if (result != 0 && result != -6) {
-        if (c->unk_C != NULL) {
-            fn_1_46B4(lbl_801A6410, (u32)c->unk_C, "memcard.c", MC_LINE(0x2573));
-            c->unk_C = NULL;
-        }
-    } else {
-        s32 r;
-        while ((r = CARDCheck(chan)) == -1) {
-        }
-        result = r;
-    }
-    if (result != 0) {
-        while (CARDUnmount(chan) == -1) {
-        }
-        if (c->unk_C != NULL) {
-            fn_1_46B4(lbl_801A6410, (u32)c->unk_C, "memcard.c", MC_LINE(0x258C));
-            c->unk_C = NULL;
-        }
+    if (fn_1_B800C(chan) != 0) {
+        fn_1_B80F0(chan);
         return 0;
     }
     while ((result = CARDFreeBlocks(chan, (s32 *)&c->unk_3C, (s32 *)&c->unk_40)) == -1) {
@@ -12101,12 +12078,7 @@ s32 fn_1_B8338(s32 chan)
     lbl_1_bss_77344[chan][2] = fileBlocks(c, 2);
     lbl_1_bss_77344[chan][4] = fileBlocks(c, 4);
     lbl_1_bss_77344[chan][5] = fileBlocks(c, 5);
-    while (CARDUnmount(chan) == -1) {
-    }
-    if (c->unk_C != NULL) {
-        fn_1_46B4(lbl_801A6410, (u32)c->unk_C, "memcard.c", MC_LINE(0x258C));
-        c->unk_C = NULL;
-    }
+    fn_1_B80F0(chan);
     if (lbl_1_bss_962 == 100) {
         if ((lbl_1_bss_77344[chan][4] < 0 && !(lbl_1_bss_7733C[chan] & 0x10)) || c->unk_40 <= 0) {
             return 1;
@@ -12124,90 +12096,64 @@ s32 fn_1_B8338(s32 chan)
     return 0;
 }
 
-/* VIEWS */
-#define lbl_1_bss_716C8 (*(Slot (*)[2])&lbl_1_bss_716C8)
-/* VIEWS */
-#define REL_MAIN_REL_MEMCARD_H
-
-#define REL_MAIN_REL_GLOBALS_H
-
-// "memcard.c": .data size 0xA, referenced by 21 functions, shape {'object': 52}
-
-// lbl_1_bss_962: .bss size 0x2, 4 refs from memcard.c
-
-/* end rel/main_rel/memcard.h */
-
-static inline int valid(Slot *slots, s32 chan) { int v=0; s8 state = slots[chan].state; if(state!=-1 && state!=-3) v=1; return v; }
-
-static inline void cleanup(Slot *p,int line) { if(p->work) { fn_1_46B4(lbl_801A6410,(u32)p->work,"memcard.c",line); p->work=0; } }
-
-static inline s32 need(int off,Slot *p) {
- u8 *r=(u8 *)lbl_1_rodata_4AE0;
- s32 free=p->blocks;
- u32 size=*(u32 *)(r+off+0x24);
- s32 n=((size+0x405f)&~0x1fff);
- n/=8192;
- if(size==0) { u8 kind=r[off+3]; if(kind==4)n=3; else if(kind==5)n=13; else if(kind==2)n=3; }
- if(p->files<=0) return -n;
- if(free-n>=0) return n;
- return -n;
-}
-
-static inline s32 need_large(int off,Slot *p) {
- u8 *r=(u8 *)lbl_1_rodata_4AE0;
- u32 size=*(u32 *)(r+off+0x24);
- s32 n=((size+0x405f)&~0x1fff);
- s32 free=p->blocks;
- n/=8192;
- if(size==0) { u8 kind=r[off+3]; if(kind==4)n=3; else if(kind==5)n=13; else if(kind==2)n=3; }
- if(p->files<=0) return -n;
- if(free-n>=0) return n;
- return -n;
+/* the slot of the card in use (0 or 1; 5 is none).
+ * REVIEW NOTE: inferred accessor, like the real getters of the bytes next to it (fn_1_B7C5C, fn_1_B7CD4,
+ * fn_1_B7EF8). Reading lbl_1_bss_718B1 into chan directly gives the same instructions in other registers. */
+static inline s32 card_active_chan(void) {
+    return lbl_1_bss_718B1;
 }
 
 int fn_1_B88C4(void) {
+    fn_1_AAB98_Entry *c;
+    s32 result;
+    s32 chan;
 
- Slot *p;
- s32 result;
- /* WARNING: compiler-diff device, not original code */
- struct { s32 value; } chan;
- lbl_1_bss_77334=0; lbl_1_bss_77338=1;
- if(!valid(lbl_1_bss_716C8,0) && !valid(lbl_1_bss_716C8,1)) return 0;
- chan.value=lbl_1_bss_718B1;
- if((u32)chan.value>1)return 0;
- p=lbl_1_bss_716C8; p+=chan.value;
- p->work=fn_1_45D0(lbl_801A6410,0xa000,"memcard.c",MC_LINE(0x256d));
- do {result=CARDMount(chan.value,p->work,0);}while(result==-1);
- if(result!=0 && result!=-6) {cleanup(p,MC_LINE(0x2573));}
- else { s32 check; do{check=CARDCheck(chan.value);}while(check==-1); result=check; }
- if(result!=0) {
- do{result=CARDUnmount(chan.value);}while(result==-1);
- cleanup(p,MC_LINE(0x258c)); return 0;
- }
- do{result=CARDFreeBlocks(chan.value,(s32 *)&p->blocks,(s32 *)&p->files);}while(result==-1);
- if(result!=0) {p->blocks=-1;p->files=-1;}else p->blocks/=8192;
- lbl_1_bss_7733C[chan.value]=fn_1_B8170(chan.value);
- lbl_1_bss_77344[chan.value][1]=need(0x68,p);
- lbl_1_bss_77344[chan.value][3]=need(0x100,p);
- lbl_1_bss_77344[chan.value][2]=need(0xb4,p);
- lbl_1_bss_77344[chan.value][4]=need_large(0x14c,p);
- lbl_1_bss_77344[chan.value][5]=need_large(0x198,p);
- do{result=CARDUnmount(chan.value);}while(result==-1);
- cleanup(p,MC_LINE(0x258c));
- if(lbl_1_bss_962==100) {
- if((lbl_1_bss_77344[chan.value][4]<0 && !(lbl_1_bss_7733C[chan.value]&16)) || p->files<=0)return 1;
- return 0;
- }
- if((lbl_1_bss_77344[chan.value][1]<0 && !(lbl_1_bss_7733C[chan.value]&2)) ||
- (lbl_1_bss_77344[chan.value][3]<0 && !(lbl_1_bss_7733C[chan.value]&8)) ||
- (lbl_1_bss_77344[chan.value][2]<0 && !(lbl_1_bss_7733C[chan.value]&4)) ||
- (lbl_1_bss_77344[chan.value][4]<0 && !(lbl_1_bss_7733C[chan.value]&16)) ||
- (lbl_1_bss_77344[chan.value][5]<0 && !(lbl_1_bss_7733C[chan.value]&32)) || p->files<=0)return 1;
- return 0;
+    lbl_1_bss_77334 = 0;
+    lbl_1_bss_77338 = 1;
+    if (!card_ready(0) && !card_ready(1)) {
+        return 0;
+    }
+    chan = card_active_chan();
+    if ((u32)chan > 1) {
+        return 0;
+    }
+    c = &lbl_1_bss_716C8[chan];
+    if (fn_1_B800C(chan) != 0) {
+        fn_1_B80F0(chan);
+        return 0;
+    }
+    while ((result = CARDFreeBlocks(chan, (s32 *)&c->unk_3C, (s32 *)&c->unk_40)) == -1) {
+    }
+    if (result != 0) {
+        c->unk_3C = -1;
+        c->unk_40 = -1;
+    } else {
+        c->unk_3C /= 0x2000;
+    }
+    lbl_1_bss_7733C[chan] = fn_1_B8170(chan);
+    lbl_1_bss_77344[chan][1] = fileBlocks(c, 1);
+    lbl_1_bss_77344[chan][3] = fileBlocks(c, 3);
+    lbl_1_bss_77344[chan][2] = fileBlocks(c, 2);
+    lbl_1_bss_77344[chan][4] = fileBlocks(c, 4);
+    lbl_1_bss_77344[chan][5] = fileBlocks(c, 5);
+    fn_1_B80F0(chan);
+    if (lbl_1_bss_962 == 100) {
+        if ((lbl_1_bss_77344[chan][4] < 0 && !(lbl_1_bss_7733C[chan] & 0x10)) || c->unk_40 <= 0) {
+            return 1;
+        }
+        return 0;
+    }
+    if ((lbl_1_bss_77344[chan][1] < 0 && !(lbl_1_bss_7733C[chan] & 0x2)) ||
+        (lbl_1_bss_77344[chan][3] < 0 && !(lbl_1_bss_7733C[chan] & 0x8)) ||
+        (lbl_1_bss_77344[chan][2] < 0 && !(lbl_1_bss_7733C[chan] & 0x4)) ||
+        (lbl_1_bss_77344[chan][4] < 0 && !(lbl_1_bss_7733C[chan] & 0x10)) ||
+        (lbl_1_bss_77344[chan][5] < 0 && !(lbl_1_bss_7733C[chan] & 0x20)) ||
+        c->unk_40 <= 0) {
+        return 1;
+    }
+    return 0;
 }
-#undef REL_MAIN_REL_MEMCARD_H
-#undef REL_MAIN_REL_GLOBALS_H
-#undef lbl_1_bss_716C8
+
 
 /* VIEWS */
 void fn_1_B8E84(s32 card, u8 *out_flags, u32 *out_a, u32 *out_b) {
