@@ -3852,7 +3852,7 @@
   },
   {
     "module": "main",
-    "source": "dol/floor.c",
+    "source": "dol/runtime/s_floor.c",
     "symbols": [
       "floor"
     ],

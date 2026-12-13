@@ -910,7 +910,7 @@ dol/runtime/k_sin.c:
 	.text       start:0x80087BA4 end:0x80087C44 align:4
 	.sdata2     start:0x801A7838 end:0x801A7870 align:8
 
-dol/floor.c:
+dol/runtime/s_floor.c:
 	.text       start:0x80087F54 end:0x8008809C align:4
 	.sdata2     start:0x801A78B0 end:0x801A78C0 align:8
 
