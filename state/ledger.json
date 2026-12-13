@@ -9966,7 +9966,7 @@
   {
    "symbol": "OSReport",
    "module": "main",
-   "unit": "dol/OSError.c",
+   "unit": "dol/os/OSError.c",
    "addr": 2147533852,
    "size": 128,
    "status": "matched",
@@ -9983,7 +9983,7 @@
   {
    "symbol": "OSPanic",
    "module": "main",
-   "unit": "dol/OSError.c",
+   "unit": "dol/os/OSError.c",
    "addr": 2147533980,
    "size": 300,
    "status": "matched",
@@ -10000,7 +10000,7 @@
   {
    "symbol": "OSSetErrorHandler",
    "module": "main",
-   "unit": "dol/OSError.c",
+   "unit": "dol/os/OSError.c",
    "addr": 2147534280,
    "size": 536,
    "status": "matched",
@@ -10017,7 +10017,7 @@
   {
    "symbol": "__OSUnhandledException",
    "module": "main",
-   "unit": "dol/OSError.c",
+   "unit": "dol/os/OSError.c",
    "addr": 2147534816,
    "size": 744,
    "status": "matched",

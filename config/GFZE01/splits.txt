@@ -659,7 +659,7 @@ dol/runtime/string.c:
 	.rodata     start:0x80095010 end:0x800953A0 align:8
 	.sdata      start:0x801A6640 end:0x801A6648 align:8
 
-dol/OSError.c:
+dol/os/OSError.c:
 	.text       start:0x8000C41C end:0x8000CAC8 align:4
 	.data       start:0x80122C30 end:0x80122F50 align:8
 	.bss        start:0x8015BF50 end:0x8015BFA0 align:4

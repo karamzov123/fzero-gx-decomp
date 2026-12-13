@@ -796,7 +796,7 @@
   },
   {
     "module": "main",
-    "source": "dol/OSError.c",
+    "source": "dol/os/OSError.c",
     "symbols": [
       "OSReport",
       "OSPanic",
