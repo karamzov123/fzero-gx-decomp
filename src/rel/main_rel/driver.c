@@ -571,8 +571,8 @@ typedef struct RelModule {
     void *bss;
 } RelModule;
 
-extern VIRetraceCallback fn_8001A78C(VIRetraceCallback callback);
-extern VIRetraceCallback fn_8001A7D0(VIRetraceCallback callback);
+extern VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback callback);
+extern VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback callback);
 extern void fn_1_3920(void);
 extern char *strcpy(char *dst, const char *src);
 extern size_t strlen(const char *str);
@@ -1849,8 +1849,8 @@ void fn_1_A8D64(u32 retraceCount) {
 
 void fn_1_A8D84(void) {
     lbl_1_bss_6F640 = 0;
-    fn_8001A78C(fn_1_A8D4C);
-    fn_8001A7D0(fn_1_A8D64);
+    VISetPreRetraceCallback(fn_1_A8D4C);
+    VISetPostRetraceCallback(fn_1_A8D64);
 }
 
 // Returns the current driver state handle.

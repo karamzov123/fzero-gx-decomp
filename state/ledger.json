@@ -14588,7 +14588,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8001A78C",
+   "symbol": "VISetPreRetraceCallback",
    "module": "main",
    "unit": "dol/vi/vi.c",
    "addr": 2147592076,
@@ -14605,7 +14605,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8001A7D0",
+   "symbol": "VISetPostRetraceCallback",
    "module": "main",
    "unit": "dol/vi/vi.c",
    "addr": 2147592144,
@@ -14792,7 +14792,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8001BE6C",
+   "symbol": "VIGetRetraceCount",
    "module": "main",
    "unit": "dol/vi/vi.c",
    "addr": 2147597932,
@@ -239701,7 +239701,7 @@
   },
   {
    "id": 5457,
-   "symbol": "fn_8001BE6C",
+   "symbol": "VIGetRetraceCount",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -245602,7 +245602,7 @@
   },
   {
    "id": 5738,
-   "symbol": "fn_8001A78C",
+   "symbol": "VISetPreRetraceCallback",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -245623,7 +245623,7 @@
   },
   {
    "id": 5739,
-   "symbol": "fn_8001A7D0",
+   "symbol": "VISetPostRetraceCallback",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",

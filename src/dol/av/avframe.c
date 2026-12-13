@@ -26,7 +26,7 @@ extern u32 fn_80032360(void);
 extern void fn_80031FF4(void);
 extern void fn_80072B28(u32);
 extern void fn_80035110(void *, u8);
-extern u32 fn_8001BE6C(void);
+extern u32 VIGetRetraceCount(void);
 extern u32 OSGetTick(void);
 extern OSTime OSGetTime(void);
 extern void OSReport(const char *, ...);
@@ -105,7 +105,7 @@ void fn_8006FD1C(void) {
     fn_8007001C();
     fn_80035110((void *)lbl_801A6D30->currentBuffer, 1);
     fn_80070100();
-    lbl_801A6CCC = fn_8001BE6C();
+    lbl_801A6CCC = VIGetRetraceCount();
     lbl_801A6CC8 = OSGetTick();
     lbl_801A6CC6 = 0;
     lbl_801A6CC4 = 0;
@@ -148,7 +148,7 @@ s32 fn_8006FDEC(void) {
 }
 
 void fn_8006FEFC(void) {
-    while (fn_8001BE6C() - lbl_801A6CCC < lbl_801A6CD0 - 1) {
+    while (VIGetRetraceCount() - lbl_801A6CCC < lbl_801A6CD0 - 1) {
     }
 
     VISetNextFrameBuffer(lbl_801A6D30->currentBuffer);

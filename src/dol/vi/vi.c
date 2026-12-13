@@ -338,7 +338,7 @@ static void __VIRetraceHandler(__OSInterrupt interrupt, OSContext *context) {
 }
 
 /* VISetPreRetraceCallback */
-VIRetraceCallback fn_8001A78C(VIRetraceCallback callback) {
+VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback callback) {
     BOOL enabled;
     VIRetraceCallback oldcb;
 
@@ -350,7 +350,7 @@ VIRetraceCallback fn_8001A78C(VIRetraceCallback callback) {
 }
 
 /* VISetPostRetraceCallback */
-VIRetraceCallback fn_8001A7D0(VIRetraceCallback callback) {
+VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback callback) {
     BOOL enabled;
     VIRetraceCallback oldcb;
 
@@ -945,7 +945,7 @@ void VISetBlack(BOOL black) {
 }
 
 /* VIGetRetraceCount */
-u32 fn_8001BE6C(void) {
+u32 VIGetRetraceCount(void) {
     return retraceCount;
 }
 
