@@ -890,7 +890,6 @@ s32 fn_8006BC50(LGFFData *data) {
     return 0;
 }
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off around fn_8006BC84; without it 10 diff lines */
 u32 fn_8006BC84(LGFFData *data) {
     u32 count;
     u32 result;
