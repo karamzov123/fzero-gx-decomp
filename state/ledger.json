@@ -40073,7 +40073,7 @@
   {
    "symbol": "fn_8007E96C",
    "module": "main",
-   "unit": "dol/fn_8007E96C.c",
+   "unit": "dol/runtime/bsearch.c",
    "addr": 2148002156,
    "size": 236,
    "status": "matched",

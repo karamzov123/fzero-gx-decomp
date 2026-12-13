@@ -4129,7 +4129,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8007E96C.c",
+    "source": "dol/runtime/bsearch.c",
     "symbols": [
       "fn_8007E96C"
     ],
