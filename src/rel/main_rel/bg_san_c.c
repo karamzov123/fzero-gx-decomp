@@ -637,7 +637,6 @@ static inline void DB9B0_position(f64 x, f32 y, f32 z) {
 }
 #include "dolphin/GXVert.h"
 
-#pragma opt_lifetimes off
 void fn_1_DB9B0(void *arg0) {
     s32 v3_r2;
     Sig_fn_1_DB9B0_DB53CObj *v1;
@@ -645,7 +644,8 @@ void fn_1_DB9B0(void *arg0) {
     s32 v3;
     DB9B0Point *v52;
     f32 v20, v33, v49, v62;
-    s32 v34, v63, v43;
+    u8 alpha;
+    s32 v63, v43;
     if (fn_1_58C4() < 2) {
         v0 = (u8 *)arg0 + 24;
         v1 = *(Sig_fn_1_DB9B0_DB53CObj **)arg0;
@@ -674,19 +674,19 @@ void fn_1_DB9B0(void *arg0) {
                 }
                 psvec_scale(&loc_74, ((2.5 * *(f32 *)((u8 *)v1 + 32)) * (1.0 + v20)), &loc_5C);
                 v33 = PPC_FABS(lbl_8006D188(lbl_8006D46C(lbl_8006D534(&loc_8C, &loc_80))));
-                v34 = (v33 * (255.0f * lbl_8006D188((32768.0f * v20))));
+                alpha = (v33 * (255.0f * lbl_8006D188((32768.0f * v20))));
                 if (*(s32 *)((u8 *)arg0 + 16) < 248) {
-                    v34 = ((u8)v34 * ((*(s32 *)((u8 *)arg0 + 16) - 128) / 120.0f));
+                    alpha *= (*(s32 *)((u8 *)arg0 + 16) - 128) / 120.0f;
                 }
-                v34 = ((u8)v34 * *(f32 *)((u8 *)arg0 + 20));
+                alpha *= *(f32 *)((u8 *)arg0 + 20);
                 {
                 f32 positionX = v25->pos.x;
                 f32 offsetX = loc_5C.x;
                 DB9B0_position_yzx(v25->pos.y + loc_5C.y, v25->pos.z + loc_5C.z, positionX + offsetX);
-                GXColor4u8(255, 255, 255, v34);
+                GXColor4u8(255, 255, 255, alpha);
                 GXTexCoord2f32(0.0f, v25->t);
                 DB9B0_position_yzx(v25->pos.y - loc_5C.y, v25->pos.z - loc_5C.z, v25->pos.x - offsetX);
-                GXColor4u8(255, 255, 255, v34);
+                GXColor4u8(255, 255, 255, alpha);
                 GXTexCoord2f32(1.0f, v25->t);
                 }
             }
