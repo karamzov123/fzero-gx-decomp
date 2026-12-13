@@ -1,3 +1,4 @@
+#include "version.h"
 #include <dolphin/types.h>
 #include <dolphin/os/OSThread.h>
 #include <dolphin/dvd.h>
@@ -123,7 +124,7 @@ s32 DVDConvertPathToEntrynum(const char *pathPtr) {
                 illegal = (1);
             }
             if (illegal) {
-                OSPanic("dvdfs.c", 379,
+                OSPanic("dvdfs.c", VERSION_SELECT(379, 383, 379),
                         invalidShortName,
                         origPathPtr);
             }
@@ -254,10 +255,10 @@ BOOL DVDChangeDir(char *dirName) {
 BOOL DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, int length, int offset,
                       DVDCallback callback, s32 prio) {
     if (offset < 0 || (u32)offset >= fileInfo->length) {
-        OSPanic("dvdfs.c", 0x2e6, readAsyncOutOfRange);
+        OSPanic("dvdfs.c", VERSION_SELECT(742, 746, 742), readAsyncOutOfRange);
     }
     if (offset + length < 0 || (u32)(offset + length) >= fileInfo->length + 0x20) {
-        OSPanic("dvdfs.c", 0x2ec, readAsyncOutOfRange);
+        OSPanic("dvdfs.c", VERSION_SELECT(748, 752, 748), readAsyncOutOfRange);
     }
     fileInfo->callback = callback;
     DVDReadAbsAsyncPrio(&fileInfo->cb, addr, length, (s32)(fileInfo->startAddr + offset),
@@ -280,10 +281,10 @@ s32 DVDReadPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, s32 p
     BOOL enabled;
     s32 retVal;
     if (!((0 <= offset) && (offset < fileInfo->length))) {
-        OSPanic("dvdfs.c", 812, readOutOfRange);
+        OSPanic("dvdfs.c", VERSION_SELECT(812, 816, 812), readOutOfRange);
     }
     if (!((0 <= offset + length) && (offset + length < fileInfo->length + 32))) {
-        OSPanic("dvdfs.c", 818, readOutOfRange);
+        OSPanic("dvdfs.c", VERSION_SELECT(818, 822, 818), readOutOfRange);
     }
     block = &fileInfo->cb;
     result =

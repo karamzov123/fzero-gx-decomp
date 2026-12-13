@@ -12,6 +12,7 @@
 #include "font.h"
 #include "game/vec3.h"
 #include "dolphin/hw_regs.h"
+#include "dolphin/GXVert.h"
 #include "rel/main_rel/bitmap_resource.h"
 #include "psvec_fill.h"
 
@@ -239,9 +240,6 @@ typedef struct fn_1_547F8_node_fn_1_5233C {
     struct fn_1_547F8_node_fn_1_5233C *next;
     void (*callback)(struct fn_1_547F8_node_fn_1_5233C *);
 } fn_1_547F8_node_fn_1_5233C;
-
-/* fn_1_5233C */
-struct fn_1_5233C_Copy88 { u32 a[22]; };
 
 /* fn_1_5233C */
 struct ShadowEntry { GXColor color; f32 x, y; };
@@ -515,11 +513,10 @@ s16 lbl_1_bss_646DE;
 s32 lbl_1_bss_646E0;
 s32 lbl_1_bss_646E4;
 GXTexObj lbl_1_bss_646E8;
-#if VERSION == VERSION_JPN
-/* Unknown retail object: 8 bytes of .bss padding after the last object. GFZE01 gets them from the 16-byte
- * alignment of the next unit (ord_tbl.c); GFZJ01's next object is a retail split aligned to 8. */
+/* Unknown retail object: 8 bytes of .bss that nothing reads. The next object (ord_tbl.c's table) starts 8 bytes
+ * past the end of lbl_1_bss_646E8 in all three regions; in GFZP01 that address is not 16-byte aligned, so these
+ * bytes are not padding. */
 u8 lbl_1_bss_64708[8];
-#endif
 extern FontDrawPacket *lbl_1_data_1C504;
 
 /* TU B .rodata: the default sprite packet */
@@ -1174,22 +1171,31 @@ void fn_1_4EDAC(FontDrawPacket *arg0, f32 arg1, f32 arg2) {
 
 /* fzgx:begin fn_1_4F724 */
 /* sprite packet buffer */
-FontDrawPacket lbl_1_bss_4E6D0[0x400];
-u32 lbl_1_data_1C500 = 0x400;
+#define SPRITE_CAPACITY VERSION_SELECT(0x400, 0x600, 0x400)
+FontDrawPacket lbl_1_bss_4E6D0[SPRITE_CAPACITY];
+u32 lbl_1_data_1C500 = SPRITE_CAPACITY;
 FontDrawPacket *lbl_1_data_1C504 = lbl_1_bss_4E6D0;
 f32 lbl_1_data_1C508 = 1.0f;
 u16 lbl_1_bss_646D0;
 u16 lbl_1_bss_646D2;
 
-/* WARNING: compiler-diff device, not original code. A bulk explicit-data replacement failed the retail hash.
-   This stripped placeholder preserves the assert strings (.data 1C50C "sprite.c", 1C518) and
-   its .bss footprint survive (the buffer 4E6D0 and the halfword 646D0 are first used here, before 4F724's count).
-   Named by its message; the body is a guess. */
-static void SprBufChg(void) {
+/* Switches to another packet buffer; the default one must be active. The USA and Japan links strip this
+   function and the next one, which only PAL calls. */
+void SprBufChg(FontDrawPacket *packets, u32 capacity) {
     if (lbl_1_data_1C504 != lbl_1_bss_4E6D0) {
-        OSPanic("sprite.c", 0, "You must do SprBufUnChg() before using SprBufChg()");
+        OSPanic("sprite.c", 889, "You must do SprBufUnChg() before using SprBufChg()");
     }
     lbl_1_bss_646D0 = lbl_1_bss_646D2;
+    lbl_1_data_1C504 = packets;
+    lbl_1_bss_646D2 = 0;
+    lbl_1_data_1C500 = capacity;
+}
+
+/* Goes back to the default buffer and the packet count it had. */
+void SprBufUnChg(void) {
+    lbl_1_data_1C504 = lbl_1_bss_4E6D0;
+    lbl_1_bss_646D2 = lbl_1_bss_646D0;
+    lbl_1_data_1C500 = SPRITE_CAPACITY;
 }
 
 // Clear the font state value before the next initialization.
@@ -1482,26 +1488,29 @@ void fn_1_508C4(fn_1_508C4_FontObject *obj, f32 dx, f32 dy) {
 
 #define DRAW() fn_1_4F734((FontDrawPacket *)&packet)
 
-/* WARNING: compiler-diff device, not original code (carried from main: 3 words in fn_1_50A90 without it) */
-#pragma opt_lifetimes off
-
 void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+    f32 texBottom;
     u32 v6;
+    f32 ratioX;
     u32 v4;
     s32 v0;
     u32 v1;
     u32 v3;
     u32 v2;
+    f32 posX;
+    f32 posRX;
     u32 v5;
     f32 texRight;
     f32 rightX;
     f32 bottomY;
     f32 innerX;
     f32 innerY;
+    f32 remainderX;
     f32 endTex;
     f32 v13;
     f32 ratioY;
     f32 endTexY;
+    f32 posRY;
     f32 v8;
     u32 v9;
     u32 v10;
@@ -1512,13 +1521,8 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     f32 v17;
     f32 v18;
     f32 y;
-    f32 texBottom;
-    f32 ratioX;
     f32 remainderY;
-    f32 posX;
-    f32 posRX;
     f32 posY;
-    f32 posRY;
     s16 i;
     s16 count;
     struct fn_1_50A90_Copy88 packet;
@@ -1625,16 +1629,16 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
             DRAW();
             i++;
         }
-        texRight = v16 - (f32)(v14 * count);
+        remainderX = v16 - (f32)(v14 * count);
         COPY();
-        SETUP(v1, 0, texRight, v3);
+        SETUP(v1, 0, remainderX, v3);
         posRX = innerX + (f32)(i * v14);
         PF(4) = posRX;
         PF(8) = y;
         FLAGS &= ~15;
         DRAW();
         COPY();
-        SETUP(v1, endTex, texRight, v3);
+        SETUP(v1, endTex, remainderX, v3);
         PF(4) = posRX;
         PF(8) = bottomY;
         FLAGS &= ~15;
@@ -1678,7 +1682,6 @@ void fn_1_50A90(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4) {
         DRAW();
     }
 }
-#pragma opt_lifetimes reset
 /* fzgx:end fn_1_50A90 */
 
 /* fzgx:begin fn_1_51564 */
@@ -1816,13 +1819,14 @@ f32 fn_1_519AC(u32 format) {
     }
 }
 
-/* ordinal suffixes: rows 1st, 2nd, 3rd, nth; one column per language */
+/* ordinal suffixes: rows 1st, 2nd, 3rd, nth; one column per language (PAL drops the French one) */
+#define FRENCH_SUFFIX VERSION_SELECT(".", "", ".")
 
 char *font_ordinal_suffix[4][6] = {
-    {"st", ".", ".", ".", ".", ""},
-    {"nd", ".", ".", ".", ".", ""},
-    {"rd", ".", ".", ".", ".", ""},
-    {"th", ".", ".", ".", ".", ""},
+    {"st", ".", FRENCH_SUFFIX, ".", ".", ""},
+    {"nd", ".", FRENCH_SUFFIX, ".", ".", ""},
+    {"rd", ".", FRENCH_SUFFIX, ".", ".", ""},
+    {"th", ".", FRENCH_SUFFIX, ".", ".", ""},
 };
 /* fzgx:end fn_1_519AC */
 
@@ -1996,14 +2000,19 @@ void fn_1_52270(const FontDrawPacket *packet) {
 /* fzgx:end fn_1_52270 */
 
 /* fzgx:begin fn_1_5233C */
-static inline void pos(f32 x, f32 y, f32 z) { GXWGFifo.f32=x; GXWGFifo.f32=y; GXWGFifo.f32=z; }
+#if VERSION == VERSION_PAL
+#define SHADOW_VERTEX(x, y, u, v)                                                                                      \
+    GXPosition3f32(x, y, -(0.1f + arg0->z));                                                                           \
+    GXTexCoord2f32(u, v)
+#else
+#define SHADOW_VERTEX(x, y, u, v)                                                                                      \
+    GXPosition3f32(x, y, -(0.1f + packet.z));                                                                          \
+    GXTexCoord2f32(packet.u, packet.v)
+#endif
 
-static inline void xy(f32 x, f32 y) { GXWGFifo.f32=x; GXWGFifo.f32=y; }
-
-#define VERT(X,Y,U,V) pos((X),(Y),z); GXWGFifo.f32=(U); GXWGFifo.f32=(V)
-
+/* Draws the sprite's outline: its shape four times, moved up, down, left and right, in the style's colour. */
 void fn_1_5233C(const struct FontDrawPacket *arg0, struct FontVertex *arg1) {
-    struct ShadowEntry table[9] = {
+    struct ShadowEntry table[] = {
         {{0x00, 0x00, 0x00, 0x00}, 2.0f, 2.0f},
         {{0x00, 0x00, 0x00, 0x00}, 1.0f, 1.0f},
         {{0x9B, 0x00, 0x00, 0x00}, 2.0f, 2.0f},
@@ -2013,51 +2022,71 @@ void fn_1_5233C(const struct FontDrawPacket *arg0, struct FontVertex *arg1) {
         {{0xFF, 0xF2, 0x00, 0x00}, 1.0f, 1.0f},
         {{0xFF, 0x80, 0x00, 0x00}, 1.0f, 1.0f},
         {{0x00, 0x00, 0x80, 0x00}, 2.0f, 2.0f},
+#if VERSION == VERSION_PAL
+        {{0x00, 0x80, 0x00, 0x00}, 1.0f, 1.0f},
+#endif
     };
-    struct fn_1_5233C_Copy88 copy;
+#if VERSION == VERSION_PAL
+    f32 u0, v0, u1, v1;
+    s32 flip;
+#else
+    FontDrawPacket packet;
+#endif
     GXColor color;
     GXColor c0;
     GXColor c1;
     struct ShadowEntry *entry;
-    f32 dx,dy,z,v0,u1,u0,v1;
-    f32 *p = &arg1[0].x;
-    entry = &table[(u32)*(f32 *)((u8 *)arg0+0x54)];
-    if (!(*(u32 *)((u8 *)arg0+0x30) & 0x10000000)) {
-        copy = *(struct fn_1_5233C_Copy88 *)arg0;
-        c0 = entry->color;
+    f32 dx, dy;
+
+    entry = &table[(u32)arg0->unk_54];
+    if (!(arg0->flags & 0x10000000)) {
+#if VERSION != VERSION_PAL
+        packet = *arg0;
+#endif
         dx = entry->x;
         dy = entry->y;
+#if VERSION == VERSION_PAL
+        flip = arg0->flags & 0x80000;
+        u0 = flip ? arg0->u1 : arg0->u0;
+        u1 = flip ? arg0->u0 : arg0->u1;
+        flip = arg0->flags & 0x100000;
+        v0 = flip ? arg0->v1 : arg0->v0;
+        v1 = flip ? arg0->v0 : arg0->v1;
+#endif
+        c0 = entry->color;
         GXSetTevColor(2, c0);
-        GXBegin(0x80,7,16);
-        xy(p[0],p[1]-dy);
-        z = -(0.1f+*(f32 *)((u8 *)&copy+0xc)); GXWGFifo.f32=z;
-        u0=*(f32 *)((u8 *)&copy+0x18); GXWGFifo.f32=u0;
-        v0=*(f32 *)((u8 *)&copy+0x1c); GXWGFifo.f32=v0;
-        pos(p[3],p[4]-dy,z);
-        u1=*(f32 *)((u8 *)&copy+0x20); GXWGFifo.f32=u1; GXWGFifo.f32=v0;
-        pos(p[9],p[10]-dy,z); GXWGFifo.f32=u1;
-        v1=*(f32 *)((u8 *)&copy+0x24); GXWGFifo.f32=v1;
-        VERT(p[6],p[7]-dy,u0,v1);
-        VERT(p[0],p[1]+dy,u0,v0);
-        VERT(p[3],p[4]+dy,u1,v0);
-        VERT(p[9],p[10]+dy,u1,v1);
-        VERT(p[6],p[7]+dy,u0,v1);
-        color.a=0;
-        VERT(p[0]-dx,p[1],u0,v0);
-        VERT(p[3]-dx,p[4],u1,v0);
-        VERT(p[9]-dx,p[10],u1,v1);
-        VERT(p[6]-dx,p[7],u0,v1);
-        VERT(p[0]+dx,p[1],u0,v0);
-        VERT(p[3]+dx,p[4],u1,v0);
-        VERT(p[9]+dx,p[10],u1,v1);
-        VERT(p[6]+dx,p[7],u0,v1);
-        color.r=*((u8 *)&copy+0x38);
-        color.g=*((u8 *)&copy+0x39);
-        color.b=*((u8 *)&copy+0x3a);
-        c1=color;
+        GXBegin(0x80, 7, 16);
+        SHADOW_VERTEX(arg1[0].x, arg1[0].y - dy, u0, v0);
+        SHADOW_VERTEX(arg1[1].x, arg1[1].y - dy, u1, v0);
+        SHADOW_VERTEX(arg1[3].x, arg1[3].y - dy, u1, v1);
+        SHADOW_VERTEX(arg1[2].x, arg1[2].y - dy, u0, v1);
+        SHADOW_VERTEX(arg1[0].x, arg1[0].y + dy, u0, v0);
+        SHADOW_VERTEX(arg1[1].x, arg1[1].y + dy, u1, v0);
+        SHADOW_VERTEX(arg1[3].x, arg1[3].y + dy, u1, v1);
+        SHADOW_VERTEX(arg1[2].x, arg1[2].y + dy, u0, v1);
+        SHADOW_VERTEX(arg1[0].x - dx, arg1[0].y, u0, v0);
+        SHADOW_VERTEX(arg1[1].x - dx, arg1[1].y, u1, v0);
+        SHADOW_VERTEX(arg1[3].x - dx, arg1[3].y, u1, v1);
+        SHADOW_VERTEX(arg1[2].x - dx, arg1[2].y, u0, v1);
+        SHADOW_VERTEX(arg1[0].x + dx, arg1[0].y, u0, v0);
+        SHADOW_VERTEX(arg1[1].x + dx, arg1[1].y, u1, v0);
+        SHADOW_VERTEX(arg1[3].x + dx, arg1[3].y, u1, v1);
+        SHADOW_VERTEX(arg1[2].x + dx, arg1[2].y, u0, v1);
+#if VERSION == VERSION_PAL
+        color.r = arg0->color.r;
+        color.g = arg0->color.g;
+        color.b = arg0->color.b;
+#else
+        color.r = packet.color.r;
+        color.g = packet.color.g;
+        color.b = packet.color.b;
+#endif
+        color.a = 0;
+        c1 = color;
         GXSetTevColor(2, c1);
     }
 }
+#undef SHADOW_VERTEX
 /* fzgx:end fn_1_5233C */
 
 /* fzgx:begin fn_1_52690 */
@@ -2068,7 +2097,6 @@ void fn_1_52690(const FontDrawPacket *packet) {
     GXInitTexObjLOD(&lbl_1_bss_646E8, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     fn_80073778(&lbl_1_bss_646E8, 0);
 }
-#undef VERT
 /* fzgx:end fn_1_52690 */
 
 /* fzgx:begin fn_1_52718 */

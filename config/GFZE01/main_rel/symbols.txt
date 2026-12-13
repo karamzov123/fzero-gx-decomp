@@ -16736,6 +16736,7 @@ lbl_1_bss_646DE = .bss:0x000646DE; // type:object size:0x2 data:2byte
 lbl_1_bss_646E0 = .bss:0x000646E0; // type:object size:0x4 data:4byte
 lbl_1_bss_646E4 = .bss:0x000646E4; // type:object size:0x4 data:4byte
 lbl_1_bss_646E8 = .bss:0x000646E8; // type:object size:0x20
+lbl_1_bss_64708 = .bss:0x00064708; // type:object size:0x8
 lbl_1_bss_64710 = .bss:0x00064710; // type:object size:0x8000
 lbl_1_bss_6C710 = .bss:0x0006C710; // type:object size:0x84
 lbl_1_bss_6C798 = .bss:0x0006C798; // type:object size:0x4 data:4byte

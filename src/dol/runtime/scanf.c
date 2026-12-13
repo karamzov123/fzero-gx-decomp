@@ -1,9 +1,10 @@
 #include "types.h"
+#include "msl/ctype.h"
 
-typedef struct FnState {
-    char *cursor;
-    s32 state;
-} FnState;
+typedef struct __InStrCtrl {
+    char *NextChar;
+    int NullCharDetected;
+} __InStrCtrl;
 
 typedef unsigned int uint;
 
@@ -51,8 +52,6 @@ int __StringRead(void *context, int character, int action);
 
 void *__va_arg(va_list v_list, u8 type);
 
-extern const u8 __ctype_map[256];
-
 int mbtowc(wchar_t *pwc, const char *s, size_t n);
 
 extern f128 __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
@@ -67,7 +66,8 @@ extern u64 __strtoull(int base, int max_width, int (*ReadProc)(void *, int, int)
 void exit(int);
 const char *parse_format_scanf(const char *format_string, scan_format *format);
 
-int sscanf(const char *input, const char *format_string, ...);
+int vsscanf(const char *s, const char *format, va_list arg);
+int sscanf(const char *s, const char *format, ...);
 int __StringRead(void *context, int character, int action);
 int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const char *format_str, va_list arg);
 const char *parse_format_scanf(const char *format_string, scan_format *format);
@@ -78,9 +78,7 @@ const char *parse_format_scanf(const char *format_string, scan_format *format) {
     int flag_found;
     int invert;
     scan_format parsed = {0, 0, normal_argument, 0, 0x7FFFFFFF, {0}};
-    cursor++;
-    character = *cursor;
-    if (character == '%') {
+    if ((character = *++cursor) == '%') {
         parsed.conversion_char = character;
         *format = parsed;
         return cursor + 1;
@@ -201,8 +199,7 @@ const char *parse_format_scanf(const char *format_string, scan_format *format) {
                 while (++character <= range_end)
                     ((parsed.char_set)[(unsigned char)(character) >> 3] |=
                      (1 << ((unsigned char)(character) & 7)));
-                cursor += 3;
-                character = *cursor;
+                character = *(cursor += 3);
             } else {
                 character = *++cursor;
             }
@@ -211,8 +208,8 @@ const char *parse_format_scanf(const char *format_string, scan_format *format) {
             parsed.conversion_char = 0xFF;
         } else if (invert) {
             int index;
-            unsigned char *entry = parsed.char_set;
-            for (index = sizeof(parsed.char_set); index != 0; --index, ++entry)
+            unsigned char *entry;
+            for (index = sizeof(parsed.char_set), entry = parsed.char_set; index != 0; --index, ++entry)
                 *entry = ~*entry;
         }
         break;
@@ -231,7 +228,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
     int base, negative, overflow;
     const char *format_ptr;
     char c;
-    int format_char;
+    char format_char;
     scan_format format;
     s32 long_num;
     char *arg_ptr;
@@ -243,7 +240,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
     chars_read = 0;
     items_assigned = 0;
     conversions = 0;
-    while (!terminate && (format_char = (char)*format_ptr) != 0) {
+    while (!terminate && (format_char = *format_ptr) != 0) {
         if (isspace(format_char)) {
             do {
                 format_char = *++format_ptr;
@@ -551,45 +548,46 @@ exit:
     return items_assigned;
 }
 
-static inline int isspace(int c) { return (__ctype_map[(u8)c] & (0x02 | 0x04)); }
-
-static inline int isdigit(int c) { return (__ctype_map[(u8)c] & 0x10); }
-
 int __StringRead(void *context, int character, int action) {
-    FnState *control = (FnState *)context;
+    __InStrCtrl *control = (__InStrCtrl *)context;
     char result;
 
     switch (action) {
     case __GetAChar:
-        result = *control->cursor;
+        result = *control->NextChar;
         if (result == '\0') {
-            control->state = 1;
+            control->NullCharDetected = 1;
             return -1;
         }
-        control->cursor++;
+        control->NextChar++;
         return (unsigned char)result;
     case __UngetAChar:
-        if (control->state == 0) {
-            control->cursor--;
+        if (control->NullCharDetected == 0) {
+            control->NextChar--;
         } else {
-            control->state = 0;
+            control->NullCharDetected = 0;
         }
         return character;
     case __TestForError:
-        return control->state;
+        return control->NullCharDetected;
     }
     return 0;
 }
 
-int sscanf(const char *input, const char *format_string, ...) {
-    va_list arguments;
-    FnState control;
+int vsscanf(const char *s, const char *format, va_list arg) {
+    __InStrCtrl isc;
 
-    __builtin_va_info(&arguments);
-    control.cursor = (char *)input;
-    if (input == 0 || *control.cursor == '\0') {
+    isc.NextChar = (char *)s;
+    if (s == 0 || *isc.NextChar == '\0') {
         return -1;
     }
-    control.state = 0;
-    return __sformatter(__StringRead, &control, format_string, arguments);
+    isc.NullCharDetected = 0;
+    return __sformatter(&__StringRead, (void *)&isc, format, arg);
+}
+
+int sscanf(const char *s, const char *format, ...) {
+    va_list args;
+
+    ((void)(format), __builtin_va_info(&(args)));
+    return vsscanf(s, format, args);
 }

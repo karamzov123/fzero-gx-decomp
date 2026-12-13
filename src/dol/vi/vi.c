@@ -1,4 +1,5 @@
 /* Dolphin SDK VI library: vi.c (build of Sep  5 2002). */
+#include "version.h"
 #include <dolphin/os.h>
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/os/OSRtc.h>
@@ -199,7 +200,11 @@ BOOL __OSUnlockSram(BOOL commit);
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 void SIRefreshSamplingRate(void);
 
+#if VERSION == VERSION_PAL
+const char *__VIVersion = "<< Dolphin SDK - VI\trelease build: Apr 17 2003 12:33:22 (0x2301) >>";
+#else
 const char *__VIVersion = "<< Dolphin SDK - VI\trelease build: Sep  5 2002 05:33:13 (0x2301) >>";
+#endif
 
 static BOOL IsInitialized;
 static vu32 retraceCount; // fzgx-allow: S2 SDK asynchronous state
@@ -207,6 +212,9 @@ static vu32 flushFlag; // fzgx-allow: S2 SDK asynchronous state
 static OSThreadQueue retraceQueue;
 static VIRetraceCallback PreCB;
 static VIRetraceCallback PostCB;
+#if VERSION == VERSION_PAL
+static void (*PositionCallback)(s16 x, s16 y);
+#endif
 static u32 encoderType;
 static s16 displayOffsetH;
 static s16 displayOffsetV;
@@ -244,8 +252,12 @@ static u16 taps[25] = {
 };
 
 static u32 getCurrentFieldEvenOdd(void);
+#if VERSION == VERSION_PAL
+void __VIDisplayPositionToXY(u32 hct, u32 vct, s16 *x, s16 *y);
+void __VIGetCurrentPosition(s16 *x, s16 *y);
+#endif
 
-static u32 cntlzd(u64 bit) {
+static s32 cntlzd(u64 bit) {
     u32 hi;
     u32 lo;
     s32 value;
@@ -281,9 +293,6 @@ static void __VIRetraceHandler(__OSInterrupt interrupt, OSContext *context) {
     OSContext exceptionContext;
     u16 reg;
     u32 inter = 0;
-    /* Not used by the release build. MWCC 1.2.5n still gives the declared local a
-       stack slot: the retail frame is 0x2F8 bytes, 8 more than without it. */
-    u32 val;
 
     reg = __VIRegs[VI_DISP_INT_0U];
     if (reg & 0x8000) {
@@ -307,6 +316,17 @@ static void __VIRetraceHandler(__OSInterrupt interrupt, OSContext *context) {
     }
 
     if ((inter & 4) || (inter & 8)) {
+#if VERSION == VERSION_PAL
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(&exceptionContext);
+        if (PositionCallback) {
+            s16 x, y;
+
+            __VIGetCurrentPosition(&x, &y);
+            (*PositionCallback)(x, y);
+        }
+        OSClearContext(&exceptionContext);
+#endif
         OSSetCurrentContext(context);
         return;
     }
@@ -822,7 +842,7 @@ void VIConfigure(const GXRenderModeObj *rm) {
         }
     default:
     panic:
-        OSPanic("vi.c", 1884, "VIConfigure(): Tried to change mode from (%d) to (%d), which is forbidden\n",
+        OSPanic("vi.c", VERSION_SELECT(1884, 1908, 1884), "VIConfigure(): Tried to change mode from (%d) to (%d), which is forbidden\n",
                 tvInBootrom, tvInGame);
     }
 
@@ -905,8 +925,6 @@ void VIConfigure(const GXRenderModeObj *rm) {
 void VIFlush(void) {
     BOOL enabled;
     s32 regIndex;
-    /* Not used by the release build. The retail frame (0x20) has its stack slot. */
-    u32 val;
 
     enabled = OSDisableInterrupts();
     shdwChangeMode |= changeMode;
@@ -949,6 +967,28 @@ u32 VIGetRetraceCount(void) {
     return retraceCount;
 }
 
+#if VERSION == VERSION_PAL
+static void GetCurrentDisplayPosition(u32* hct, u32* vct) {
+    u32 hcount, vcount0, vcount;
+    vcount = __VIRegs[VI_VERT_COUNT] & 0x7FF;
+
+    do {
+        vcount0 = vcount;
+        hcount = __VIRegs[VI_HORIZ_COUNT] & 0x7FF;
+        vcount = __VIRegs[VI_VERT_COUNT] & 0x7FF;
+    } while (vcount0 != vcount);
+
+    *hct = hcount;
+    *vct = vcount;
+}
+
+static u32 getCurrentHalfLine(void) {
+    u32 hcount, vcount;
+
+    GetCurrentDisplayPosition(&hcount, &vcount);
+    return ((vcount - 1) << 1) + ((hcount - 1) / CurrTiming->hlw);
+}
+#else
 static u32 getCurrentHalfLine(void) {
     u32 hcount, vcount0, vcount;
 
@@ -961,6 +1001,7 @@ static u32 getCurrentHalfLine(void) {
 
     return ((vcount - 1) << 1) + ((hcount - 1) / CurrTiming->hlw);
 }
+#endif
 
 static u32 getCurrentFieldEvenOdd(void) {
     return (getCurrentHalfLine() < CurrTiming->nhlines) ? 1 : 0;
@@ -1028,3 +1069,70 @@ u32 VIGetDTVStatus(void) {
     OSRestoreInterrupts(enabled);
     return dtvStatus & 1;
 }
+
+#if VERSION == VERSION_PAL
+void __VIDisplayPositionToXY(u32 hct, u32 vct, s16* x, s16* y) {
+    u32 halfLine = ((vct - 1) << 1) + ((hct - 1) / CurrTiming->hlw);
+
+    if (HorVer.nonInter == VI_INTERLACE) {
+        if (halfLine < CurrTiming->nhlines) {
+            if (halfLine < CurrTiming->equ * 3 + CurrTiming->prbOdd) {
+                *y = -1;
+            } else if (halfLine >= CurrTiming->nhlines - CurrTiming->psbOdd) {
+                *y = -1;
+            } else {
+                *y = (s16)((halfLine - CurrTiming->equ * 3 - CurrTiming->prbOdd) & ~1);
+            }
+        } else {
+            halfLine -= CurrTiming->nhlines;
+
+            if (halfLine < CurrTiming->equ * 3 + CurrTiming->prbEven) {
+                *y = -1;
+            } else if (halfLine >= CurrTiming->nhlines - CurrTiming->psbEven) {
+                *y = -1;
+            } else {
+                *y = (s16)(((halfLine - CurrTiming->equ * 3 - CurrTiming->prbEven) & ~1) + 1);
+            }
+        }
+    } else if (HorVer.nonInter == VI_NON_INTERLACE) {
+        if (halfLine >= CurrTiming->nhlines) {
+            halfLine -= CurrTiming->nhlines;
+        }
+
+        if (halfLine < CurrTiming->equ * 3 + CurrTiming->prbOdd) {
+            *y = -1;
+        } else if (halfLine >= CurrTiming->nhlines - CurrTiming->psbOdd) {
+            *y = -1;
+        } else {
+            *y = (s16)((halfLine - CurrTiming->equ * 3 - CurrTiming->prbOdd) & ~1);
+        }
+    } else if (HorVer.nonInter == VI_PROGRESSIVE) {
+        if (halfLine < CurrTiming->nhlines) {
+            if (halfLine < CurrTiming->equ * 3 + CurrTiming->prbOdd) {
+                *y = -1;
+            } else if (halfLine >= CurrTiming->nhlines - CurrTiming->psbOdd) {
+                *y = -1;
+            } else {
+                *y = (s16)(halfLine - CurrTiming->equ * 3 - CurrTiming->prbOdd);
+            }
+        } else {
+            halfLine -= CurrTiming->nhlines;
+
+            if (halfLine < CurrTiming->equ * 3 + CurrTiming->prbEven) {
+                *y = -1;
+            } else if (halfLine >= CurrTiming->nhlines - CurrTiming->psbEven) {
+                *y = -1;
+            } else
+                *y = (s16)((halfLine - CurrTiming->equ * 3 - CurrTiming->prbEven) & ~1);
+        }
+    }
+
+    *x = (s16)(hct - 1);
+}
+
+void __VIGetCurrentPosition(s16* x, s16* y) {
+    u32 hcount, vcount;
+    GetCurrentDisplayPosition(&hcount, &vcount);
+    __VIDisplayPositionToXY(hcount, vcount, x, y);
+}
+#endif

@@ -1,6 +1,11 @@
 #include "types.h"
+#include "version.h"
 #include "dolphin/os/OSTime.h"
 #include "dolphin/os/OSThread.h"
+#include <dolphin/ax.h>
+
+/* The C follows zeldaret/tp (CC0, state/sdkimports/licenses/tp.txt). The PAL library can triple
+   buffer the output (__AXOutputBufferMode). */
 
 typedef struct DSPTaskInfo DSPTaskInfo;
 typedef void (*DSPCallback)(DSPTaskInfo *task);
@@ -30,102 +35,121 @@ struct DSPTaskInfo {
     OSTime taskTime;
 };
 
-typedef u32 (*fn_80021930_Fn0)(void);
+typedef void (*AXCallback)(void);
 
-typedef struct AXPROFILE {
-    OSTime axFrameStart;
-    OSTime auxProcessingStart;
-    OSTime auxProcessingEnd;
-    OSTime userCallbackStart;
-    OSTime userCallbackEnd;
-    OSTime axFrameEnd;
-    u32 axNumVoices;
-} AXPROFILE;
-
-extern u16 axDspSlave[3984];
-
-static u32 __AXOutBuffer[2][160];
-static u32 __AXOutSBuffer[160];
-static DSPTaskInfo task;
-static u16 __AXDramImage[8192];
-static AXPROFILE __AXLocalProfile;
-
+extern u16 axDspSlave[];
 extern u16 axDspSlaveLength;
-/* AI/DSP interrupt callbacks read and update this AXOut state variable asynchronously. */
-/* AI/DSP interrupt callbacks read and update this AXOut state variable asynchronously. */
-/* AI/DSP interrupt callbacks read and update this AXOut state variable asynchronously. */
-/* The DSP callback updates this flag asynchronously while the wait spins. */
-/* AI/DSP interrupt callbacks update this AXOut state variable asynchronously. */
-OSThreadQueue __AXOutThreadQueue;
-volatile u32 lbl_801A6B2C; /* fzgx-allow: S2 SDK asynchronous state */
-u32 lbl_801A6B28;
-volatile s32 lbl_801A6B24; /* fzgx-allow: S2 SDK asynchronous state */
-u32 lbl_801A6B20;
-volatile OSTime lbl_801A6B18; /* fzgx-allow: S2 SDK asynchronous state */
-volatile u32 lbl_801A6B14; /* fzgx-allow: S2 SDK asynchronous state */
-volatile u32 lbl_801A6B10; /* fzgx-allow: S2 SDK asynchronous state */
 
 extern OSTime OSGetTime(void);
 extern u32 DSPCheckMailToDSP(void);
 extern void DSPSendMailToDSP(u32);
-extern void AIInitDMA(u32, u32);
-extern void AIStartDMA(void);
-extern u32 __AXSyncPBs(u32);
-extern u32 __AXPrintStudio(void);
-extern u8 *__AXGetCommandListAddress(void);
-extern void __AXServiceCallbackStack(void);
-extern u32 __AXProcessAux(void);
-extern u32 __AXNextFrame(u32, u32);
-extern u32 __AXGetNumVoices(void);
-extern u32 __AXGetCurrentProfile(void);
-extern void DSPAssertTask(void *);
-extern void OSWakeupThread(OSThreadQueue *queue);
-extern void OSInitThreadQueue(OSThreadQueue *queue);
 extern s32 DSPCheckInit(void);
 extern void DSPInit(void);
-extern void DSPAddTask(void *);
+extern void DSPAddTask(DSPTaskInfo *task);
+extern void DSPAssertTask(DSPTaskInfo *task);
+extern void DSPCancelTask(DSPTaskInfo *task);
+extern void AIInitDMA(u32, u32);
+extern void AIStartDMA(void);
+extern void AIStopDMA(void);
+extern void *AIRegisterDMACallback(void (*callback)(void));
+extern BOOL OSDisableInterrupts(void);
+extern BOOL OSRestoreInterrupts(BOOL);
+extern void OSInitThreadQueue(OSThreadQueue *queue);
+extern void OSSleepThread(OSThreadQueue *queue);
+extern void OSWakeupThread(OSThreadQueue *queue);
 extern void DCFlushRange(void *, u32);
-extern s32 AIRegisterDMACallback(u32);
+extern void __AXSyncPBs(u32);
+extern void __AXPrintStudio(void);
+extern u32 __AXGetCommandListAddress(void);
+extern void __AXServiceCallbackStack(void);
+extern void __AXProcessAux(void);
+extern void __AXNextFrame(void *sbuffer, void *buffer);
+extern u32 __AXGetNumVoices(void);
+extern AXPROFILE *__AXGetCurrentProfile(void);
 
+static s16 __AXOutBuffer[VERSION_SELECT(2, 3, 2)][320];
+static s32 __AXOutSBuffer[160];
+#if VERSION != VERSION_PAL
+static DSPTaskInfo __AXDSPTask;
+#endif
+static u16 __AXDramImage[8192];
+#if VERSION == VERSION_PAL
+static DSPTaskInfo __AXDSPTask;
+#endif
+static AXPROFILE __AXLocalProfile;
 
-void __AXOutNewFrame(u32 arg0) {
-    u8 *ptr;
-    u8 *dst;
-    u8 *src;
+/* The AI and DSP interrupt callbacks change these while the main thread reads them. */
+static volatile u32 __AXOutFrame; /* fzgx-allow: S2 SDK asynchronous state */
+#if VERSION == VERSION_PAL
+static volatile u32 __AXAiDmaFrame; /* fzgx-allow: S2 SDK asynchronous state */
+#endif
+static volatile u32 __AXOutDspReady; /* fzgx-allow: S2 SDK asynchronous state */
+static volatile OSTime __AXOsTime; /* fzgx-allow: S2 SDK asynchronous state */
+static AXCallback __AXUserFrameCallback;
+static volatile s32 __AXDSPInitFlag; /* fzgx-allow: S2 SDK asynchronous state */
+static s32 __AXDSPDoneFlag;
+static volatile u32 __AXDebugSteppingMode; /* fzgx-allow: S2 SDK asynchronous state */
+static OSThreadQueue __AXOutThreadQueue;
+#if VERSION == VERSION_PAL
+static u32 __AXOutputBufferMode;
+#endif
+
+void __AXOutNewFrame(u32 lessDspCycles) {
+    u32 cl;
+    AXPROFILE* profile;
+    u8* src;
+    u8* dest;
     u32 i;
 
     __AXLocalProfile.axFrameStart = OSGetTime();
-    __AXSyncPBs(arg0);
+    __AXSyncPBs(lessDspCycles);
     __AXPrintStudio();
-    ptr = __AXGetCommandListAddress();
+    cl = __AXGetCommandListAddress();
+
     DSPSendMailToDSP(0xBABE0180);
-    while (DSPCheckMailToDSP())
-        ;
-    DSPSendMailToDSP((u32)ptr);
-    while (DSPCheckMailToDSP())
-        ;
+    while (DSPCheckMailToDSP() != 0) {
+    }
+
+    DSPSendMailToDSP(cl);
+    while (DSPCheckMailToDSP() != 0) {
+    }
+
     __AXServiceCallbackStack();
     __AXLocalProfile.auxProcessingStart = OSGetTime();
     __AXProcessAux();
     __AXLocalProfile.auxProcessingEnd = OSGetTime();
     __AXLocalProfile.userCallbackStart = OSGetTime();
-    if (lbl_801A6B20 != 0) {
-        ((fn_80021930_Fn0)lbl_801A6B20)();
+
+    if (__AXUserFrameCallback) {
+        __AXUserFrameCallback();
     }
+
     __AXLocalProfile.userCallbackEnd = OSGetTime();
-    __AXNextFrame((u32)__AXOutSBuffer, (u32)__AXOutBuffer[lbl_801A6B10]);
-    lbl_801A6B10 = lbl_801A6B10 + 1;
-    lbl_801A6B10 &= 1;
-    AIInitDMA((u32)__AXOutBuffer[lbl_801A6B10], sizeof(__AXOutBuffer[0]));
+    __AXNextFrame(__AXOutSBuffer, &__AXOutBuffer[__AXOutFrame][0]);
+    __AXOutFrame += 1;
+
+#if VERSION == VERSION_PAL
+    if (__AXOutputBufferMode == 1) {
+        __AXOutFrame %= 3;
+    } else
+#endif
+    {
+        __AXOutFrame &= 1;
+        AIInitDMA((u32)&__AXOutBuffer[__AXOutFrame][0], sizeof(__AXOutBuffer[0]));
+    }
+
     __AXLocalProfile.axFrameEnd = OSGetTime();
     __AXLocalProfile.axNumVoices = __AXGetNumVoices();
-    dst = (u8 *)__AXGetCurrentProfile();
-    if (dst != 0) {
+    profile = (void*)__AXGetCurrentProfile();
+
+    if (profile) {
         i = sizeof(AXPROFILE);
-        src = (u8 *)&__AXLocalProfile;
+        dest = (u8*)profile;
+        src = (u8*)&__AXLocalProfile;
+
         while (i != 0) {
-            *dst = *src;
-            dst++;
+            *dest = *src;
+            dest++;
             src++;
             i--;
         }
@@ -133,112 +157,157 @@ void __AXOutNewFrame(u32 arg0) {
 }
 
 void __AXOutAiCallback(void) {
-    if (lbl_801A6B14 == 0) {
-        lbl_801A6B18 = OSGetTime();
+    if (__AXOutDspReady == 0) {
+        __AXOsTime = OSGetTime();
     }
 
-    if (lbl_801A6B14 == 1) {
-        lbl_801A6B14 = 0;
+    if (__AXOutDspReady == 1) {
+        __AXOutDspReady = 0;
         __AXOutNewFrame(0);
     } else {
-        lbl_801A6B14 = 2;
-        DSPAssertTask(&task);
+        __AXOutDspReady = 2;
+        DSPAssertTask(&__AXDSPTask);
     }
+
+#if VERSION == VERSION_PAL
+    if (__AXOutputBufferMode == 1) {
+        AIInitDMA((u32)__AXOutBuffer[__AXAiDmaFrame], sizeof(__AXOutBuffer[0]));
+        __AXAiDmaFrame++;
+        __AXAiDmaFrame %= 3;
+    }
+#endif
 }
 
-void __AXDSPInitCallback(void) {
-    lbl_801A6B24 = 1;
+static void __AXDSPInitCallback(DSPTaskInfo* task) {
+    __AXDSPInitFlag = 1;
 }
 
-void __AXDSPResumeCallback(DSPTaskInfo *task) {
-    if (lbl_801A6B14 == 2) {
-        lbl_801A6B14 = 0;
-        __AXOutNewFrame((u32)(OSGetTime() - lbl_801A6B18) / 4);
+static void __AXDSPResumeCallback(DSPTaskInfo* task) {
+
+    if (__AXOutDspReady == 2) {
+        __AXOutDspReady = 0;
+        __AXOutNewFrame((u32)(OSGetTime() - __AXOsTime) / 4);
         return;
     }
-    lbl_801A6B14 = 1;
+    __AXOutDspReady = 1;
 }
 
-void cbForCancelAllSync(void) {
-    lbl_801A6B28 = 1;
+static void __AXDSPDoneCallback(DSPTaskInfo* task) {
+    __AXDSPDoneFlag = 1;
     OSWakeupThread(&__AXOutThreadQueue);
 }
 
-void __AXOutInitDSP(void) {
-    task.iramMemoryAddress = axDspSlave;
-    task.iramLength = axDspSlaveLength;
-    task.iramAddress = 0;
-    task.dramMemoryAddress = __AXDramImage;
-    task.dramLength = 0x2000;
-    task.dramAddress = 0;
-    task.initVector = 0x10;
-    task.resumeVector = 0x30;
-    task.initCallback = (DSPCallback)__AXDSPInitCallback;
-    task.resumeCallback = __AXDSPResumeCallback;
-    task.doneCallback = (DSPCallback)cbForCancelAllSync;
-    task.requestCallback = 0;
-    task.priority = 0;
+#define BUFFER_MEMSET(buffer, size)    \
+    {                                  \
+        u32* p = (u32*)&buffer;        \
+        int i;                         \
+        for (i = 0; i < size; i++) {   \
+            *p = 0;                    \
+            p++;                       \
+        }                              \
+    }
 
-    lbl_801A6B24 = 0;
-    lbl_801A6B28 = 0;
+void __AXOutInitDSP(void) {
+    __AXDSPTask.iramMemoryAddress = axDspSlave;
+    __AXDSPTask.iramLength = axDspSlaveLength;
+    __AXDSPTask.iramAddress = 0;
+    __AXDSPTask.dramMemoryAddress = __AXDramImage;
+    __AXDSPTask.dramLength = 0x2000;
+    __AXDSPTask.dramAddress = 0;
+    __AXDSPTask.initVector = 0x10;
+    __AXDSPTask.resumeVector = 0x30;
+    __AXDSPTask.initCallback = __AXDSPInitCallback;
+    __AXDSPTask.resumeCallback = __AXDSPResumeCallback;
+    __AXDSPTask.doneCallback = __AXDSPDoneCallback;
+    __AXDSPTask.requestCallback = NULL;
+    __AXDSPTask.priority = 0;
+    __AXDSPInitFlag = 0;
+    __AXDSPDoneFlag = 0;
+
     OSInitThreadQueue(&__AXOutThreadQueue);
-    if (!DSPCheckInit()) {
+    if (DSPCheckInit() == 0) {
         DSPInit();
     }
-    DSPAddTask(&task);
-    while (!lbl_801A6B24) {
+
+    DSPAddTask(&__AXDSPTask);
+    while (__AXDSPInitFlag == 0) {
     }
 }
 
+#if VERSION == VERSION_PAL
+void __AXOutInit(u32 outputBufferMode)
+#else
+void __AXOutInit(void)
+#endif
+{
+#if VERSION == VERSION_PAL
+    __AXOutputBufferMode = outputBufferMode;
+#endif
+    __AXOutFrame = 0;
+#if VERSION == VERSION_PAL
+    __AXAiDmaFrame = 0;
+#endif
+    __AXDebugSteppingMode = 0;
 
-void __AXOutInit(void) {
-    lbl_801A6B10 = 0;
-    lbl_801A6B2C = 0;
-    {
-        u32 *p = (u32 *)__AXOutBuffer;
-        int i;
-        for (i = 0; i < 320; i++) {
-            *p = 0;
-            p++;
-        }
-    }
+    BUFFER_MEMSET(__AXOutBuffer, VERSION_SELECT(320, 480, 320));
     DCFlushRange(__AXOutBuffer, sizeof(__AXOutBuffer));
-    {
-        u32 *p = __AXOutSBuffer;
-        int i;
-        for (i = 0; i < 160; i++) {
-            *p = 0;
-            p++;
-        }
-    }
+
+    BUFFER_MEMSET(__AXOutSBuffer, 160);
     DCFlushRange(__AXOutSBuffer, sizeof(__AXOutSBuffer));
+
     __AXOutInitDSP();
-    AIRegisterDMACallback((u32)__AXOutAiCallback);
-    __AXNextFrame((u32)__AXOutSBuffer, (u32)__AXOutBuffer[1]);
-    lbl_801A6B14 = 1;
-    lbl_801A6B20 = 0;
-    AIInitDMA((u32)__AXOutBuffer[lbl_801A6B10], sizeof(__AXOutBuffer[0]));
+    AIRegisterDMACallback(__AXOutAiCallback);
+
+#if VERSION == VERSION_PAL
+    if (__AXOutputBufferMode == 1) {
+        __AXNextFrame(__AXOutSBuffer, &__AXOutBuffer[2][0]);
+    } else
+#endif
+    {
+        __AXNextFrame(__AXOutSBuffer, &__AXOutBuffer[1][0]);
+    }
+
+    __AXOutDspReady = 1;
+    __AXUserFrameCallback = NULL;
+
+#if VERSION == VERSION_PAL
+    if (__AXOutputBufferMode == 1) {
+        AIInitDMA((u32)&__AXOutBuffer[__AXAiDmaFrame][0], sizeof(__AXOutBuffer[0]));
+        __AXAiDmaFrame++;
+        __AXAiDmaFrame &= 1;
+    } else
+#endif
+    {
+        AIInitDMA((u32)&__AXOutBuffer[__AXOutFrame][0], sizeof(__AXOutBuffer[0]));
+    }
+
     AIStartDMA();
 }
 
-extern u32 AIStopDMA(void);
-extern u32 OSDisableInterrupts(void);
-extern u32 OSRestoreInterrupts(u32);
-extern void OSSleepThread(OSThreadQueue *queue);
-extern u32 DSPCancelTask(u32);
-
 void __AXOutQuit(void) {
-    u32 v0;
-    u32 t0;
-    t0 = OSDisableInterrupts();
-    lbl_801A6B20 = 0;
-    v0 = t0;
-    DSPCancelTask((u32)&task);
+    BOOL old;
+    old = OSDisableInterrupts();
+    __AXUserFrameCallback = NULL;
+    DSPCancelTask(&__AXDSPTask);
     OSSleepThread(&__AXOutThreadQueue);
     AIStopDMA();
-    OSRestoreInterrupts(v0);
+    OSRestoreInterrupts(old);
 }
 
-void AXRegisterCallback(u32 arg0) {
-    lbl_801A6B20 = arg0;
+#if VERSION == VERSION_PAL
+AXCallback AXRegisterCallback(AXCallback callback) {
+    BOOL enabled;
+    AXCallback oldCB;
+
+    oldCB = __AXUserFrameCallback;
+    enabled = OSDisableInterrupts();
+    __AXUserFrameCallback = callback;
+
+    OSRestoreInterrupts(enabled);
+    return oldCB;
 }
+#else
+void AXRegisterCallback(AXCallback callback) {
+    __AXUserFrameCallback = callback;
+}
+#endif

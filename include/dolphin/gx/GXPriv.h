@@ -1,7 +1,10 @@
 #ifndef DOLPHIN_GX_GXPRIV_H
 #define DOLPHIN_GX_GXPRIV_H
 /* Private GX types shared by the GX library translation units (SDK layout). */
+/* Function bodies and accessors for the newer PAL library follow zeldaret/tp (CC0, dcb97bed,
+   state/sdkimports/licenses/tp.txt). */
 #include <types.h>
+#include "version.h"
 #include "dolphin/gx/GXStruct.h"
 
 typedef u8 GXBool;
@@ -291,9 +294,14 @@ typedef struct _GXData {
     GXBool cpTexZ;
     u32 genMode;
     GXTexRegion TexRegions0[GX_MAX_TEXMAP];
+#if VERSION == VERSION_PAL /* GX library of 23 Jul 2003 */
+    GXTexRegion TexRegions1[GX_MAX_TEXMAP];
+    GXTexRegion TexRegions2[GX_MAX_TEXMAP];
+#else
     GXTexRegion TexRegions1[4];
     u32 nextTexRgn;
     u32 nextTexRgnCI;
+#endif
     GXTlutRegion TlutRegions[GX_MAX_TLUT_ALL];
     GXTexRegionCallback texRegionCallback;
     GXTlutRegionCallback tlutRegionCallback;
@@ -308,8 +316,13 @@ typedef struct _GXData {
     f32 vpHt;
     f32 vpNearz;
     f32 vpFarz;
+#if VERSION == VERSION_PAL
+    f32 zOffset;
+    f32 zScale;
+#else
     u8 fgRange;
     f32 fgSideX;
+#endif
     u32 tImage0[8];
     u32 tMode0[8];
     u32 texmapId[16];
@@ -698,7 +711,7 @@ typedef enum _GXTexCoordID {
     GX_TEXCOORD5,
     GX_TEXCOORD6,
     GX_TEXCOORD7,
-    GX_MAXCOORD,
+    GX_MAX_TEXCOORD,
     GX_TEXCOORD_NULL = 255,
 } GXTexCoordID;
 
@@ -832,7 +845,7 @@ typedef enum _GXBPFieldMask {
 } GXBPFieldMask;
 
 typedef struct _GXFogAdjTable {
-    u16 fogVals[10];
+    u16 r[10];
 } GXFogAdjTable;
 
 typedef enum _GXBPFogRange {
@@ -1265,7 +1278,7 @@ typedef struct {
     u8 pad[128];
 } GXFifoObj_u1;
 
-struct __GXFifoObj {
+typedef struct __GXFifoObj {
     u8 *base;
     u8 *top;
     u32 size;
@@ -1276,7 +1289,7 @@ struct __GXFifoObj {
     s32 count;
     u8 bind_cpu;
     u8 bind_gp;
-};
+} __GXFifoObj;
 
 typedef enum _GXCPRegs {
     GX_CP_REG_MTXIDXA = 0x30,
@@ -1301,6 +1314,325 @@ typedef struct FogState {
     u32 colorReg;
 } FogState;
 
+typedef enum _GXMiscToken {
+    GX_MT_XF_FLUSH = 1,
+    GX_MT_DL_SAVE_CONTEXT = 2,
+    GX_MT_ABORT_WAIT_COPYOUT = 3,
+    GX_MT_NULL = 0,
+} GXMiscToken;
+
+typedef enum _GXAlphaReadMode {
+    GX_READ_00,
+    GX_READ_FF,
+    GX_READ_NONE,
+} GXAlphaReadMode;
+
+typedef enum _GXBlendMode {
+    GX_BM_NONE,
+    GX_BM_BLEND,
+    GX_BM_LOGIC,
+    GX_BM_SUBTRACT,
+    GX_MAX_BLENDMODE,
+} GXBlendMode;
+
+typedef enum _GXBlendFactor {
+    GX_BL_ZERO,
+    GX_BL_ONE,
+    GX_BL_SRCCLR,
+    GX_BL_INVSRCCLR,
+    GX_BL_SRCALPHA,
+    GX_BL_INVSRCALPHA,
+    GX_BL_DSTALPHA,
+    GX_BL_INVDSTALPHA,
+    GX_BL_DSTCLR = GX_BL_SRCCLR,
+    GX_BL_INVDSTCLR = GX_BL_INVSRCCLR,
+} GXBlendFactor;
+
+typedef enum _GXLogicOp {
+    GX_LO_CLEAR,
+    GX_LO_AND,
+    GX_LO_REVAND,
+    GX_LO_COPY,
+    GX_LO_INVAND,
+    GX_LO_NOOP,
+    GX_LO_XOR,
+    GX_LO_OR,
+    GX_LO_NOR,
+    GX_LO_EQUIV,
+    GX_LO_INV,
+    GX_LO_REVOR,
+    GX_LO_INVCOPY,
+    GX_LO_INVOR,
+    GX_LO_NAND,
+    GX_LO_SET,
+} GXLogicOp;
+
+typedef enum _GXAttnFn {
+    GX_AF_SPEC,
+    GX_AF_SPOT,
+    GX_AF_NONE,
+} GXAttnFn;
+
+typedef enum _GXCITexFmt {
+    GX_TF_C4 = 0x8,
+    GX_TF_C8 = 0x9,
+    GX_TF_C14X2 = 0xA,
+} GXCITexFmt;
+
+typedef enum _GXColorSrc {
+    GX_SRC_REG,
+    GX_SRC_VTX,
+} GXColorSrc;
+
+typedef enum _GXCullMode {
+    GX_CULL_NONE,
+    GX_CULL_FRONT,
+    GX_CULL_BACK,
+    GX_CULL_ALL
+} GXCullMode;
+
+typedef enum _GXDiffuseFn {
+    GX_DF_NONE,
+    GX_DF_SIGN,
+    GX_DF_CLAMP,
+} GXDiffuseFn;
+
+typedef enum _GXDistAttnFn {
+    GX_DA_OFF,
+    GX_DA_GENTLE,
+    GX_DA_MEDIUM,
+    GX_DA_STEEP,
+} GXDistAttnFn;
+
+typedef enum _GXFBClamp {
+    GX_CLAMP_NONE = 0,
+    GX_CLAMP_TOP = 1,
+    GX_CLAMP_BOTTOM = 2,
+} GXFBClamp;
+
+typedef enum _GXGamma {
+    GX_GM_1_0,
+    GX_GM_1_7,
+    GX_GM_2_2,
+} GXGamma;
+
+typedef enum _GXLightID {
+    GX_LIGHT0 = 0x001,
+    GX_LIGHT1 = 0x002,
+    GX_LIGHT2 = 0x004,
+    GX_LIGHT3 = 0x008,
+    GX_LIGHT4 = 0x010,
+    GX_LIGHT5 = 0x020,
+    GX_LIGHT6 = 0x040,
+    GX_LIGHT7 = 0x080,
+    GX_MAX_LIGHT = 0x100,
+    GX_LIGHT_NULL = 0,
+} GXLightID;
+
+typedef enum _GXPTTexMtx {
+    GX_PTTEXMTX0 = 64,
+    GX_PTTEXMTX1 = 67,
+    GX_PTTEXMTX2 = 70,
+    GX_PTTEXMTX3 = 73,
+    GX_PTTEXMTX4 = 76,
+    GX_PTTEXMTX5 = 79,
+    GX_PTTEXMTX6 = 82,
+    GX_PTTEXMTX7 = 85,
+    GX_PTTEXMTX8 = 88,
+    GX_PTTEXMTX9 = 91,
+    GX_PTTEXMTX10 = 94,
+    GX_PTTEXMTX11 = 97,
+    GX_PTTEXMTX12 = 100,
+    GX_PTTEXMTX13 = 103,
+    GX_PTTEXMTX14 = 106,
+    GX_PTTEXMTX15 = 109,
+    GX_PTTEXMTX16 = 112,
+    GX_PTTEXMTX17 = 115,
+    GX_PTTEXMTX18 = 118,
+    GX_PTTEXMTX19 = 121,
+    GX_PTIDENTITY = 125,
+} GXPTTexMtx;
+
+typedef enum _GXPixelFmt {
+    GX_PF_RGB8_Z24,
+    GX_PF_RGBA6_Z24,
+    GX_PF_RGB565_Z16,
+    GX_PF_Z24,
+    GX_PF_Y8,
+    GX_PF_U8,
+    GX_PF_V8,
+    GX_PF_YUV420,
+} GXPixelFmt;
+
+typedef enum _GXPosNrmMtx {
+    GX_PNMTX0 = 0,
+    GX_PNMTX1 = 3,
+    GX_PNMTX2 = 6,
+    GX_PNMTX3 = 9,
+    GX_PNMTX4 = 12,
+    GX_PNMTX5 = 15,
+    GX_PNMTX6 = 18,
+    GX_PNMTX7 = 21,
+    GX_PNMTX8 = 24,
+    GX_PNMTX9 = 27,
+} GXPosNrmMtx;
+
+typedef enum _GXPrimitive {
+    GX_QUADS = 0x80,
+    GX_TRIANGLES = 0x90,
+    GX_TRIANGLESTRIP = 0x98,
+    GX_TRIANGLEFAN = 0xA0,
+    GX_LINES = 0xA8,
+    GX_LINESTRIP = 0xB0,
+    GX_POINTS = 0xB8,
+} GXPrimitive;
+
+typedef enum _GXSpotFn {
+    GX_SP_OFF,
+    GX_SP_FLAT,
+    GX_SP_COS,
+    GX_SP_COS2,
+    GX_SP_SHARP,
+    GX_SP_RING1,
+    GX_SP_RING2,
+} GXSpotFn;
+
+typedef enum _GXTevKColorID {
+    GX_KCOLOR0 = 0,
+    GX_KCOLOR1,
+    GX_KCOLOR2,
+    GX_KCOLOR3,
+    GX_MAX_KCOLOR
+} GXTevKColorID;
+
+typedef enum _GXTevRegID {
+    GX_TEVPREV,
+    GX_TEVREG0,
+    GX_TEVREG1,
+    GX_TEVREG2,
+    GX_MAX_TEVREG,
+} GXTevRegID;
+
+typedef enum _GXTexCacheSize {
+    GX_TEXCACHE_32K,
+    GX_TEXCACHE_128K,
+    GX_TEXCACHE_512K,
+    GX_TEXCACHE_NONE,
+} GXTexCacheSize;
+
+typedef enum _GXTexMtx {
+    GX_TEXMTX0 = 30,
+    GX_TEXMTX1 = 33,
+    GX_TEXMTX2 = 36,
+    GX_TEXMTX3 = 39,
+    GX_TEXMTX4 = 42,
+    GX_TEXMTX5 = 45,
+    GX_TEXMTX6 = 48,
+    GX_TEXMTX7 = 51,
+    GX_TEXMTX8 = 54,
+    GX_TEXMTX9 = 57,
+    GX_IDENTITY = 60,
+} GXTexMtx;
+
+typedef enum _GXTexMtxType {
+    GX_MTX3x4,
+    GX_MTX2x4,
+} GXTexMtxType;
+
+typedef enum _GXTexWrapMode {
+    GX_CLAMP,
+    GX_REPEAT,
+    GX_MIRROR,
+    GX_MAX_TEXWRAPMODE,
+} GXTexWrapMode;
+
+typedef enum _GXTlutSize {
+    GX_TLUT_16 = 1,
+    GX_TLUT_32 = 2,
+    GX_TLUT_64 = 4,
+    GX_TLUT_128 = 8,
+    GX_TLUT_256 = 16,
+    GX_TLUT_512 = 32,
+    GX_TLUT_1K = 64,
+    GX_TLUT_2K = 128,
+    GX_TLUT_4K = 256,
+    GX_TLUT_8K = 512,
+    GX_TLUT_16K = 1024,
+} GXTlutSize;
+
+typedef enum _GXZFmt16 {
+    GX_ZC_LINEAR,
+    GX_ZC_NEAR,
+    GX_ZC_MID,
+    GX_ZC_FAR,
+} GXZFmt16;
+
 extern GXData *const gx;
+
+typedef void (*GXDrawSyncCallback)(u16 token);
+typedef void (*GXDrawDoneCallback)(void);
+
+/* Register blocks, set up by GXInit. Every access goes through these accessors. */
+extern void *__memReg;
+extern void *__peReg;
+extern void *__cpReg;
+extern void *__piReg;
+#define GX_REG16(block, offset) (*(volatile u16 *)((volatile u16 *)(block) + (offset))) /* volatile: hardware registers */
+#define GX_REG32(block, offset) (*(volatile u32 *)((volatile u32 *)(block) + (offset))) /* volatile: hardware registers */
+#define GX_GET_MEM_REG(offset) GX_REG16(__memReg, offset)
+#define GX_GET_CP_REG(offset) GX_REG16(__cpReg, offset)
+#define GX_GET_PE_REG(offset) GX_REG16(__peReg, offset)
+#define GX_GET_PI_REG(offset) GX_REG32(__piReg, offset)
+#define GX_SET_CP_REG(offset, value) (GX_REG16(__cpReg, offset) = (value))
+#define GX_SET_PE_REG(offset, value) (GX_REG16(__peReg, offset) = (value))
+#define GX_SET_PI_REG(offset, value) (GX_REG32(__piReg, offset) = (value))
+
+/* Command processor opcodes. */
+#define GX_LOAD_CP_REG 0x08
+#define GX_LOAD_XF_REG 0x10
+#define GX_CMD_CALL_DL 0x40
+#define GX_LOAD_BP_REG 0x61
+#define GX_WRITE_XF_REG(addr, value) \
+    do { \
+        GX_WRITE_U8(GX_LOAD_XF_REG); \
+        GX_WRITE_U32(0x1000 + (addr)); \
+        GX_WRITE_U32(value); \
+    } while (0)
+#define GX_WRITE_XF_REG_2(addr, value) GX_WRITE_U32(value)
+#define GX_WRITE_XF_REG_F(addr, value) GX_WRITE_F32(value)
+#define GX_WRITE_SOME_REG4(a, b, c, addr) \
+    do { \
+        GX_WRITE_U8(a); \
+        GX_WRITE_U8(b); \
+        GX_WRITE_U32(c); \
+    } while (0)
+
+#define OSPhysicalToCached(paddr) ((void *)((u32)(paddr) + 0x80000000)) /* fzgx-allow: A1 the cached main-memory window */
+#define OSUncachedToPhysical(addr) ((u32)(addr) - 0xC0000000) /* fzgx-allow: A1 uncached window base */
+#define OSPhysicalToUncached(paddr) ((void *)(0xC0000000 + (u32)(paddr))) /* fzgx-allow: A1 uncached window base */
+#define GXCOLOR_AS_U32(color) (*(u32 *)&(color))
+
+#define _GX_TF_ZTF 0x10 /* texture format flag: Z texture */
+#define GX_TEX_DISABLE 0x100 /* texture map flag: lookup disabled */
+
+/* Register words are built field by field. The GX library of 7 Feb 2003 (USA, Japan) masks and ors
+   most fields and uses the rotate-and-insert intrinsic in the functions already converted to it;
+   the library of 23 Jul 2003 (PAL) uses the intrinsic in all but a few places, which stay
+   SET_REG_FIELD_MASK. */
+#ifdef __MWERKS__
+#define SET_REG_FIELD_RLWIMI(reg, size, shift, val) \
+    ((reg) = (u32)__rlwimi((u32)(reg), (val), (shift), 32 - (shift) - (size), 31 - (shift)))
+#else
+#define SET_REG_FIELD_RLWIMI(reg, size, shift, val) \
+    ((reg) = ((u32)(reg) & ~(((1 << (size)) - 1) << (shift))) | (((u32)(val) & ((1 << (size)) - 1)) << (shift)))
+#endif
+#define SET_REG_FIELD_MASK(reg, size, shift, val) \
+    ((reg) = ((u32)(reg) & ~(((1 << (size)) - 1) << (shift))) | ((u32)(val) << (shift)))
+#if VERSION == VERSION_PAL
+#define SET_REG_FIELD(reg, size, shift, val) SET_REG_FIELD_RLWIMI(reg, size, shift, val)
+#else
+#define SET_REG_FIELD(reg, size, shift, val) SET_REG_FIELD_MASK(reg, size, shift, val)
+#endif
+#define GET_REG_FIELD(reg, size, shift) ((int)((reg) >> (shift)) & ((1 << (size)) - 1))
 
 #endif

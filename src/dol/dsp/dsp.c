@@ -1,3 +1,4 @@
+#include "version.h"
 #include "types.h"
 #include <types.h>
 #include <dolphin/types.h>
@@ -65,7 +66,11 @@ typedef enum {
     OS_INTR_MAX
 } OSInterruptType;
 
+#if VERSION == VERSION_PAL
+const char *__DSPVersion = "<< Dolphin SDK - DSP\trelease build: Apr 17 2003 12:34:16 (0x2301) >>";
+#else
 const char *__DSPVersion = "<< Dolphin SDK - DSP\trelease build: Sep  5 2002 05:35:13 (0x2301) >>";
+#endif
 
 __OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler);
 
@@ -87,7 +92,8 @@ extern void __DSPHandler(__OSInterrupt, OSContext *);
 void DSPInit(void) {
     BOOL old;
     u16 tmp;
-    __DSP_debug_printf("DSPInit(): Build Date: %s %s\n", "Sep  5 2002", "05:35:13");
+    __DSP_debug_printf("DSPInit(): Build Date: %s %s\n", VERSION_SELECT("Sep  5 2002", "Apr 17 2003", "Sep  5 2002"),
+                       VERSION_SELECT("05:35:13", "12:34:16", "05:35:13"));
     if (lbl_801A6BA0 == 1)
         return;
     OSRegisterVersion(__DSPVersion);

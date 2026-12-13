@@ -603,10 +603,13 @@ dol/av/mathutil_vec.c:
 	.sdata2     start:0x801A73F0 end:0x801A7410 align:8
 
 dol/trk/targimpl.c:
-	.text       start:0x8008B0E0 end:0x8008CB40 align:4
+	.text       start:0x8008B0E0 end:0x8008CB20 align:4
 	.rodata     start:0x80095B20 end:0x80095BB8 align:8
 	.data       start:0x8015B868 end:0x8015B898 align:8
 	.bss        start:0x801A50B8 end:0x801A5638 align:8
+
+dol/trk/targsupp.c:
+	.text       start:0x8008CB20 end:0x8008CB40 align:16
 
 dol/trk/mpc_7xx_603e.c:
 	.text       start:0x8008CB40 end:0x8008CEB0 align:4

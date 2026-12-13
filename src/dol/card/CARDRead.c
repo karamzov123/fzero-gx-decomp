@@ -126,10 +126,14 @@ s32 CARDReadAsync(CARDFileInfo *fileInfo, void *buf, s32 length, s32 offset,
         return result;
     dir = fn_8002C4BC(card);
     ent = &dir[fileInfo->fileNo];
+#if VERSION == VERSION_PAL
+    result = __CARDIsReadable(card, ent);
+#else
     result = __CARDAccess(card, ent);
     if (result == -10) {
         result = __CARDIsPublic(ent);
     }
+#endif
     if (result < 0)
         return __CARDPutControlBlock(card, result);
     DCInvalidateRange(buf, (u32)length);

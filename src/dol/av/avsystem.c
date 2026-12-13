@@ -239,8 +239,7 @@ void fn_80070538(void) {
 
 #ifdef VERSION_GFZP01
 extern u32 OSGetEuRgb60Mode(void);
-extern AvSysRenderMode avPal528Mode;
-extern AvSysRenderMode avEuRgb60Mode;
+extern AvSysRenderMode GXEurgb60Hz480IntDf;
 #endif
 
 void fn_80070620(s32 arg0) {
@@ -259,9 +258,9 @@ void fn_80070620(s32 arg0) {
 #ifdef VERSION_GFZP01
     case 5:
         if (OSGetEuRgb60Mode() == 1) {
-            lbl_801A6CF4 = &avEuRgb60Mode;
+            lbl_801A6CF4 = &GXEurgb60Hz480IntDf;
         } else {
-            lbl_801A6CF4 = &avPal528Mode;
+            lbl_801A6CF4 = &GXPal528IntDf;
         }
 #else
         lbl_801A6CF4 = &GXPal528IntDf;

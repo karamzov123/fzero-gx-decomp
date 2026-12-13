@@ -1,9 +1,104 @@
+/* MSL mbstring.c, written in library order (from zeldaret/tp, CC0, state/sdkimports/licenses/tp.txt). */
 #include "types.h"
 
-/* --- dol/wcstombs.c --- */
 typedef unsigned short wchar_t;
 
 char *strncpy(char *destination, const char *source, unsigned long count);
+int is_utf8_complete(const char *s, size_t n);
+
+int is_utf8_complete(const char *s, size_t n) {
+    if (n <= 0) {
+        return -1;
+    }
+
+    if (*s == 0x00) {
+        return 0;
+    }
+
+    if ((*s & 0x80) == 0x00) {
+        return 1;
+    }
+
+    if ((*s & 0xe0) == 0xc0) {
+        if (n >= 2) {
+            if ((*(s + 1) & 0x80) == 0x80) {
+                return 2;
+            } else {
+                return -1;
+            }
+        } else {
+            return -2;
+        }
+    } else if ((*s & 0xf0) == 0xe0) {
+        if (n >= 3) {
+            if ((*(s + 1) & 0x80) == 0x80 && (*(s + 2) & 0x80) == 0x80) {
+                return 3;
+            } else {
+                return -1;
+            }
+        } else if ((n == 2 && (*(s + 1) & 0x80) == 0x80) || n == 1) {
+            return -2;
+        } else {
+            return -1;
+        }
+    } else {
+        return -1;
+    }
+}
+
+static inline int utf8_to_unicode(wchar_t *pwc, const char *s, size_t n) {
+    int number_of_bytes;
+    int check_byte;
+    char *source;
+    wchar_t result_chr = 0;
+
+    if (!s) {
+        return 0;
+    }
+
+    if (n <= 0) {
+        return -1;
+    }
+
+    number_of_bytes = is_utf8_complete(s, n);
+    if (number_of_bytes < 0) {
+        return -1;
+    }
+
+    source = (char *)s;
+    switch (number_of_bytes) {
+    case 3:
+        result_chr |= (*source++ & 0x0f);
+        result_chr <<= 6;
+    case 2:
+        result_chr |= (*source++ & 0x3f);
+        result_chr <<= 6;
+    case 1:
+        result_chr |= (*source++ & 0x7f);
+    }
+
+    if (result_chr == 0) {
+        check_byte = 0;
+    } else if (result_chr < 0x80) {
+        check_byte = 1;
+    } else if (result_chr < 0x800) {
+        check_byte = 2;
+    } else {
+        check_byte = 3;
+    }
+
+    if (check_byte != number_of_bytes) {
+        return -1;
+    }
+
+    if (pwc) {
+        *pwc = result_chr;
+    }
+
+    return number_of_bytes;
+}
+
+int mbtowc(wchar_t *pwc, const char *s, size_t n) { return utf8_to_unicode(pwc, s, n); }
 
 static inline int unicode_to_UTF8(char *s, wchar_t wchar) {
     int number_of_bytes;
@@ -57,93 +152,4 @@ size_t wcstombs(char *s, const wchar_t *pwcs, size_t n) {
         }
     }
     return chars_written;
-}
-
-/* --- dol/mbtowc.c --- */
-/* --- dol/mbtowc.c --- */
-/* --- dol/mbtowc.c --- */
-
-int is_utf8_complete(const char *s, size_t n);
-
-static inline int mbstowcs_one(wchar_t *pwc, const char *s, size_t n) {
-    unsigned int result_chr;
-    int number_of_bytes = 0;
-    int is_utf8;
-    char *source;
-    if (!s) {
-        number_of_bytes = 0;
-        return number_of_bytes;
-    }
-    if (n <= 0) {
-        number_of_bytes = -1;
-        return number_of_bytes;
-    }
-    is_utf8 = is_utf8_complete(s, n);
-    if (is_utf8 < 0) {
-        number_of_bytes = -1;
-        return number_of_bytes;
-    }
-    source = (char *)s;
-    switch (is_utf8) {
-    case 3:
-        result_chr = *source & 0x1f;
-        source++;
-        number_of_bytes = (result_chr << 6) & 0x3c0;
-    case 2:
-        result_chr = number_of_bytes | (*source & 0x3f);
-        source++;
-        number_of_bytes = (result_chr << 6) & 0xffc0;
-    case 1:
-        result_chr = number_of_bytes | (*source & 0x7f);
-        source++;
-        number_of_bytes = result_chr & 0xffff;
-    }
-    result_chr = number_of_bytes & 0xffff;
-    if (!result_chr)
-        result_chr = 0;
-    else if (result_chr < 0x80)
-        result_chr = 1;
-    else if (result_chr < 0x800)
-        result_chr = 2;
-    else
-        result_chr = 3;
-    if ((int)result_chr != is_utf8) {
-        number_of_bytes = -1;
-        return number_of_bytes;
-    }
-    if (pwc)
-        *pwc = number_of_bytes;
-    return is_utf8;
-}
-
-int mbtowc(wchar_t *pwc, const char *s, size_t n) { return mbstowcs_one(pwc, s, n); }
-
-/* --- dol/is_utf8_complete.c --- */
-int is_utf8_complete(const char *s, size_t n) {
-    if (n == 0)
-        return -1;
-    if (s[0] == 0)
-        return 0;
-    if ((s[0] & 0x80) == 0)
-        return 1;
-    if ((s[0] & 0xe0) == 0xc0) {
-        if (n >= 2) {
-            if ((s[1] & 0x80) == 0x80)
-                return 2;
-            return -1;
-        }
-        return -2;
-    } else if ((s[0] & 0xf0) == 0xe0) {
-        if (n >= 3) {
-            if ((s[1] & 0x80) == 0x80) {
-                if ((s[2] & 0x80) == 0x80)
-                    return 3;
-            }
-            return -1;
-        } else if ((n == 2 && (s[1] & 0x80) == 0x80) || n == 1) {
-            return -2;
-        }
-        return -1;
-    }
-    return -1;
 }

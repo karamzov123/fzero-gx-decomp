@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 
 typedef struct AXFXChorusSrc {
     u32 *unk_0;
@@ -29,9 +30,9 @@ typedef struct AXFXChorus {
     s32 unk_84;
     u32 trigger;
     u32 target;
-    u32 unk_90;
-    u32 unk_94;
-    u32 unk_98;
+    u32 baseDelay;
+    u32 variation;
+    u32 period;
 } AXFXChorus;
 
 extern void *(*__AXFXAlloc)(u32);
@@ -299,6 +300,12 @@ s32 AXFXChorusInit(AXFXChorus *c) {
     u32 i;
     BOOL old;
 
+#if VERSION == VERSION_PAL
+    if (c->baseDelay < 5 || c->baseDelay > 15 || c->variation < 0 || c->variation > 5 || c->period < 500 || c->period > 10000) {
+        return 0;
+    }
+#endif
+
     old = OSDisableInterrupts();
     c->lastLeft[0] = __AXFXAlloc(0x1680);
     if (c->lastLeft[0] != NULL) {
@@ -341,13 +348,19 @@ s32 AXFXChorusShutdown(AXFXChorus *arg0) {
 u32 AXFXChorusSettings(AXFXChorus *arg0) {
     u32 t0;
 
+#if VERSION == VERSION_PAL
+    if (arg0->baseDelay < 5 || arg0->baseDelay > 15 || arg0->variation < 0 || arg0->variation > 5 || arg0->period < 500 || arg0->period > 10000) {
+        return 0;
+    }
+#endif
+
     t0 = OSDisableInterrupts();
-    arg0->unk_5c = 0x140 - ((arg0->unk_90 - 5) * 32);
+    arg0->unk_5c = 0x140 - ((arg0->baseDelay - 5) * 32);
     arg0->unk_58 = 0;
     arg0->unk_5c = (arg0->unk_5c + ((arg0->currentLast - 1) * 160)) % 480;
-    arg0->unk_68 = (((arg0->unk_98 / 5) + 1) & ~1);
+    arg0->unk_68 = (((arg0->period / 5) + 1) & ~1);
     arg0->unk_64 = arg0->unk_68 / 2;
-    arg0->unk_60 = (arg0->unk_94 << 16) / (arg0->unk_68 * 5);
+    arg0->unk_60 = (arg0->variation << 16) / (arg0->unk_68 * 5);
     OSRestoreInterrupts(t0);
     return 1;
 }

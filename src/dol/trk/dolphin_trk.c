@@ -1,4 +1,9 @@
+/* Built with -use_lmw_stmw on (MetroTRK's library setting, on every C unit in src/dol/trk). */
 #include "dol/trk_memory.h"
+#include "version.h"
+#if VERSION == VERSION_PAL
+#include "ppc_ops.h"
+#endif
 
 struct gTRKState_t {
     u8 pad_0[0x8C];
@@ -119,6 +124,123 @@ L_8008CFD4:
     blr
 }
 
+#if VERSION == VERSION_PAL
+extern u32 ARGetDMAStatus(void);
+extern u16 __ARGetInterruptStatus(void);
+extern void __ARClearInterrupt(void);
+extern void ARStartDMA(u32 type, u32 mainmem, u32 aram, u32 length);
+
+/* Debugger access to audio RAM (MetroTRK dolphin_trk.c; from zeldaret/tp, CC0, dcb97bed). */
+void TRK__write_aram(register s32 c, register u32 start, u32 *length) {
+    u8 buffer[32] __attribute__((aligned(32)));
+    u32 busy;
+    register s32 data = c;
+    register u32 block;
+    u32 aram;
+    u32 size;
+    u16 pending;
+    register u32 last;
+    register s32 counter;
+    u32 i;
+
+    if (start < 0x4000 || start + *length > 0x8000000) {
+        return;
+    }
+
+    aram = start & ~0x1F;
+    counter = 0;
+    size = *length + (start & 0x1F);
+    size = (size + 0x1F) & ~0x1F;
+
+    for (i = 0; i < size; i += 0x20) {
+        __dcbf((void *)counter, data);
+        counter += 0x20;
+    }
+
+    do {
+        busy = ARGetDMAStatus();
+    } while (busy);
+
+    pending = __ARGetInterruptStatus();
+    last = 0x8000000;
+
+    counter = start & 0x1F;
+    if (counter) {
+        last = aram;
+        block = (u32)buffer;
+        ppc_dcbi_line((void *)block);
+        __ARClearInterrupt();
+        ARStartDMA(1, block, aram, 0x20);
+        while (!__ARGetInterruptStatus()) {
+        }
+        TRK_memcpy((void *)c, buffer, counter);
+        __dcbf((void *)c, 0);
+    }
+
+    start += *length;
+    counter = start & 0x1F;
+    if (counter) {
+        u32 end = start & ~0x1F;
+
+        if (end != last) {
+            block = (u32)buffer;
+            ppc_dcbi_line((void *)block);
+            __ARClearInterrupt();
+            ARStartDMA(1, block, end, 0x20);
+            while (!__ARGetInterruptStatus()) {
+            }
+        }
+        last = c + start;
+        TRK_memcpy((void *)last, buffer + counter, 0x20 - counter);
+        __dcbf((void *)last, 0);
+    }
+    __sync();
+    __ARClearInterrupt();
+    ARStartDMA(0, c, aram, size);
+    if (!pending) {
+        while (!__ARGetInterruptStatus()) {
+        }
+        __ARClearInterrupt();
+    }
+}
+
+void TRK__read_aram(register s32 c, register u32 start, u32 *length) {
+    u32 busy;
+    s32 i;
+    register s32 counter;
+    u16 pending;
+    u32 aram;
+    u32 size;
+
+    if (start < 0x4000 || start + *length > 0x8000000) {
+        return;
+    }
+
+    aram = start & ~0x1F;
+    size = *length + (start & 0x1F);
+    size = (size + 0x1F) & ~0x1F;
+    counter = 0;
+
+    for (i = 0; i < size; i += 0x20) {
+        ppc_dcbi((void *)counter, c);
+        counter += 0x20;
+    }
+
+    do {
+        busy = ARGetDMAStatus();
+    } while (busy);
+
+    pending = __ARGetInterruptStatus();
+    __ARClearInterrupt();
+    ARStartDMA(1, c, aram, size);
+    while (!__ARGetInterruptStatus()) {
+    }
+    if (!pending) {
+        __ARClearInterrupt();
+    }
+}
+#endif
+
 s32 TRKInitializeTarget(void) {
     u32 t0;
     gTRKState.unk_98 = 1;
@@ -128,10 +250,6 @@ s32 TRKInitializeTarget(void) {
     return 0;
 }
 
-/* WARNING: compiler-diff device, not original code: use_lmw_stmw on for __TRK_copy_vectors only. Without it the
- * prologue/epilogue differ (264 diff lines); it is the only function in this TU that saves several
- * GPRs, so it may be MetroTRK's real build setting (other projects build MetroTRK with -use_lmw_stmw on). */
-#pragma use_lmw_stmw on
 static inline u32 TRKTargetTranslate(u32 address) {
     if (address >= lbl_801A5638[0].unk_0 && address < lbl_801A5638[0].unk_0 + 0x4000 &&
         (gTRKCPUState[0x238 / 4] & 3) != 0) {
@@ -174,7 +292,6 @@ void __TRK_copy_vectors(void) {
         index++;
     } while (index <= 14);
 }
-#pragma use_lmw_stmw reset
 
 u32 fn_8008D154(u32 arg0) {
     u32 v0;

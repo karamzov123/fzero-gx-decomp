@@ -346,7 +346,9 @@ config.libs = [
 #       is the region address of the section's end, for the last unit of a module)}
 #   "split_start_for": {<VERSION>: {<section>: <symbol of this version's own symbols.txt>}} (optional:
 #       with split_next_for, the section starts at that symbol; the region has objects ahead of
-#       the first shared symbol that the USA build does not have)
+#       the first shared symbol that the USA build does not have, or lacks the USA's first objects; for
+#       a section the USA split lacks altogether, it is the whole extent, with an optional alignment:
+#       [<start>, <align>])
 # As in dtk-template: "matching" alone is Matching (every version); with "matching_for"
 # it is MatchingFor(*matching_for). Other versions build only the units that match them,
 # from their own symbols.txt (GFZE01 names at their addresses); their splits are the
@@ -502,7 +504,7 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                     d, end = shared[0][1] - lo, rg_addr
                     start_at = u.get("split_start_for", {}).get(config.version, {}).get(sec)
                     if start_at is not None:
-                        if start_at not in rg_syms or rg_syms[start_at][0] != sec or rg_syms[start_at][1] >= shared[0][1]:
+                        if start_at not in rg_syms or rg_syms[start_at][0] != sec or rg_syms[start_at][1] > shared[0][1]:
                             sys.exit(f"{config.version}: {u['source']} {sec} cannot start at {start_at}")
                         d = rg_syms[start_at][1] - lo
                 else:
@@ -531,6 +533,12 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                                     ds = {b - a - sum(growth for _, end, growth in resizes if end <= a)
                                           for a in here for b in there}
                                     cands = ds if cands is None else cands & ds
+                            if cands is not None and len(cands) > 1:
+                                # Several occurrences fit: the one beside the symbol that follows
+                                # the section in both tables.
+                                cands &= {rg_syms[s][1] - a for s, (ssec, a, _) in us_syms.items()
+                                          if ssec == sec and a == hi and s in rg_syms
+                                          and rg_syms[s][0] == sec}
                         if cands is not None and len(cands) == 1:
                             deltas = cands
                     if len(deltas) != 1:
@@ -539,6 +547,18 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                     d = deltas.pop()
                     end = hi + d + sum(growth for _, _, growth in resizes)
                 moved.append(f"{r.group(1)}{lo + d:08X}{r.group(4)}{end:08X}{r.group(6)}")
+            # Sections only this version has (an SDK release that added data to the file).
+            have = {x.split()[0] for x in moved}
+            for sec, start_at in u.get("split_start_for", {}).get(config.version, {}).items():
+                if sec in have:
+                    continue
+                first, align = start_at if isinstance(start_at, list) else (start_at, 8)
+                next_at = u["split_next_for"][config.version][sec]
+                lo = rg_syms.get(first, (None, 0, 0))
+                end = int(next_at, 16) if next_at.startswith("0x") else rg_syms.get(next_at, (sec, 0, 0))[1]
+                if lo[0] != sec or lo[1] >= end:
+                    sys.exit(f"{config.version}: {u['source']} {sec} cannot span {first} to {next_at}")
+                moved.append(f"\t{sec:<11} start:0x{lo[1]:08X} end:0x{end:08X} align:{align}")
             start = min(int(re.search(r"start:0x([0-9A-F]+)", x).group(1), 16) for x in moved)
             body.append((start, f"{u['source']}:\n" + "\n".join(moved)))
         out = out_dir / rel.relative_to(Path("config") / config.version)
@@ -622,12 +642,14 @@ if config.version != CANONICAL_VERSION:
         config.reconfig_deps.append(REGIONAL_FRAGMENTS)
     config.config_path = render_version_config(version_units())
     # tools/project.py reads <config dir>/<module>/strip_allow.txt; the shared source strips the same
-    # locals in every version, so the region build uses the GFZE01 lists
+    # locals in every version, so the region build uses the GFZE01 lists, without the entries whose
+    # comment says "not <version>:" (a function that only this region calls)
     for _allow in (Path("config") / CANONICAL_VERSION).glob("*/strip_allow.txt"):
         _dest = config.config_path.parent / _allow.parent.name / "strip_allow.txt"
         _dest.parent.mkdir(parents=True, exist_ok=True)
-        if not _dest.exists() or _dest.read_text() != _allow.read_text():
-            _dest.write_text(_allow.read_text())
+        _text = "".join(l for l in _allow.read_text().splitlines(True) if f"not {config.version}:" not in l)
+        if not _dest.exists() or _dest.read_text() != _text:
+            _dest.write_text(_text)
         config.reconfig_deps.append(_allow)
     for d in (Path("config") / CANONICAL_VERSION, Path("config") / config.version):
         config.reconfig_deps += sorted(d.glob("**/splits.txt")) + sorted(d.glob("**/symbols.txt"))

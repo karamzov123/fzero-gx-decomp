@@ -1,16 +1,6 @@
 #include <dolphin/gx.h>
 #include <dolphin/gx/GXPriv.h>
 
-typedef enum _GXPrimitive {
-    GX_QUADS = 0x80,
-    GX_TRIANGLES = 0x90,
-    GX_TRIANGLESTRIP = 0x98,
-    GX_TRIANGLEFAN = 0xA0,
-    GX_LINES = 0xA8,
-    GX_LINESTRIP = 0xB0,
-    GX_POINTS = 0xB8,
-} GXPrimitive;
-
 extern f32 cosf(f32);
 extern f32 sinf(f32);
 extern void GXSetVtxDesc(GXAttr attr, GXAttrType type);

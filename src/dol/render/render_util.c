@@ -1,3 +1,4 @@
+#include "version.h"
 #include "types.h"
 #include "dolphin/gx.h"
 #include "dolphin/gx/GXPriv.h"
@@ -517,7 +518,20 @@ void fn_80008DB4(void *first, f32 amount, void *second, void *out) {
     PSMTXQuat(out, &result);
 }
 
-#if defined(VERSION_GFZE01)
+#if VERSION == VERSION_USA
 void fn_80008E30(void) {
+}
+#elif VERSION == VERSION_PAL
+extern u32 OSGetEuRgb60Mode(void);
+
+/* Converts a frame count to 50 Hz unless the 60 Hz mode is on; 1 and -1 stay as they are. */
+s32 fn_80008E30(s32 frames) {
+    if (OSGetEuRgb60Mode() == 0) {
+        if (frames == 1 || frames == -1) {
+            return frames;
+        }
+        return 50.0f * frames / 60.0f;
+    }
+    return frames;
 }
 #endif

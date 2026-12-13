@@ -34,13 +34,14 @@ get_tex_id  # font.c, placeholder for a stripped retail function (its trace: .da
 font_clip_reset  # font.c, inlined in fn_1_4C16C, fn_1_4D0A0 and fn_1_4D494
 font_set_saved  # font.c, inlined in fn_1_4DC20 and fn_1_4DC6C
 font_test  # font.c, placeholder for a stripped retail function (its traces: .rodata 26E8..26F4, .data "%s" "It's Font\nTest.")
-SprBufChg  # sprite.c, placeholder for a stripped retail function (its traces: .data "sprite.c" and the SprBufUnChg/SprBufChg assert string, .bss 4E6D0/646D0 order)
+SprBufChg  # not GFZP01: sprite.c, only called in PAL (profile.c); its assert string is in the .data of all regions
+SprBufUnChg  # not GFZP01: sprite.c, the other half of SprBufChg
 sprite_scale_80_60  # sprite.c, placeholder for a stripped retail function (its trace: .rodata 283C/2840 80.0f 60.0f)
 depth_fade_far  # car.c, removed helper inferred from the unread .rodata 3528 f64 0.1 (body inferred), before fn_1_7EB8C
-car_literal_order_3A50  # car.c, owner-accepted literal-order placeholder (retail body unknown), before fn_1_80294
-car_literal_order_3B70  # car.c, owner-accepted literal-order placeholder (retail body unknown), before fn_1_84860
-car_literal_order_3C34  # car.c, owner-accepted literal-order placeholder (retail body unknown), before fn_1_892FC
-car_literal_order_3CF0  # car.c, owner-accepted literal-order placeholder (retail body unknown), before fn_1_8B9B8
+fn_1_80294_share  # car.c, auto-inlined in fn_1_80294 (out-of-line copy stripped)
+clamp_01  # car.c, auto-inlined two times in fn_1_84860 (out-of-line copy stripped)
+fn_1_8A1B4_clear  # car.c, auto-inlined two times in fn_1_8A1B4 (out-of-line copy stripped)
+sign_of  # car.c, auto-inlined in fn_1_8B9B8 (out-of-line copy stripped)
 rob_open_lip  # rob.c, inlined in fn_1_8F62C
 rob_set_blink_wait  # rob.c, inlined in fn_1_8F62C
 rob_load_coin_models  # rob.c, no retail caller: reconstruction from the unread .gma strings at .data 27C50 only
@@ -77,8 +78,12 @@ effect_car_stripped_4  # effect_car.c, WARNING: compiler-diff device. Stub for c
 effect_car_stripped_5  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 effect_car_stripped_6  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
 effect_car_stripped_7  # effect_car.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
-effect_car_order_6AF70  # effect_car.c, WARNING: compiler-diff device. Creates fn_1_6AF70's first literals in retail pool order. Retail has no copy
-effect_car_order_6B8A4  # effect_car.c, WARNING: compiler-diff device. Creates fn_1_6B8A4's first literals in retail pool order. Retail has no copy
+fn_1_6AF70_slide  # effect_car.c, auto-inlined in fn_1_6AF70 (out-of-line copy stripped)
+fn_1_6AF70_trail_length  # effect_car.c, auto-inlined in fn_1_6AF70 (out-of-line copy stripped)
+fn_1_6AF70_trail_count  # effect_car.c, auto-inlined in fn_1_6AF70 (out-of-line copy stripped)
+fn_1_6AF70_life  # effect_car.c, auto-inlined in fn_1_6AF70 (out-of-line copy stripped)
+fn_1_6B8A4_limit  # effect_car.c, auto-inlined in fn_1_6B8A4 (out-of-line copy stripped)
+fn_1_6B8A4_size  # effect_car.c, auto-inlined in fn_1_6B8A4 (out-of-line copy stripped)
 spline_b_order_F5D94  # spline_b.c, WARNING: compiler-diff device. Orders 1.5f before 2.0f in fn_1_F5D94 clamp without changing branch/register layout. Retail has no copy
 custom_memcard_bss_order  # custom_memcard.c, WARNING: compiler-diff device. Places lbl_1_bss_8E380 at .bss 0x8E380 before lbl_1_bss_8E384 (0x8E384). Retail has no copy
 bg_cas_c_stripped_0  # bg_cas_c.c, WARNING: compiler-diff device. Stub for code retail stripped; creates unread .rodata literals in retail order. Retail has no copy
@@ -114,3 +119,6 @@ phys_stripped_model_names  # phys.c, WARNING: compiler-diff device. Stripped-fun
 phys_stripped_axis  # phys.c, WARNING: compiler-diff device. Stripped-function stand-in (the trailing {0, 0, 1}, green colours and 200.0f); retail has no copy
 phys_stripped_yellow  # phys.c, WARNING: compiler-diff device. Stripped-function stand-in (the trailing yellow colour image); retail has no copy
 fn_1_10AF0_shake  # live_camera.c, inlined one time in fn_1_10AF0
+fn_1_CFF94  # enemy_ctrl_b.c, GFZJ01 only: static there and inlined one time in fn_1_D0428
+fn_1_A5F44  # prog.c, PAL only: the progressive scan prompt PAL no longer calls (its strings and tables are in the retail data)
+fn_1_A6480  # prog.c, PAL only: the input half of the same prompt

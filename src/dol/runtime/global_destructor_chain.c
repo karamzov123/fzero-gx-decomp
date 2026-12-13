@@ -13,8 +13,7 @@ DestructorEntry *__global_destructor_chain __attribute__((aligned(32)));
 void __destroy_global_chain(void) {
     DestructorEntry *node;
 
-    while (__global_destructor_chain != 0) {
-        node = __global_destructor_chain;
+    while ((node = __global_destructor_chain) != 0) {
         __global_destructor_chain = node->next;
         node->destroy(node->object, -1);
     }

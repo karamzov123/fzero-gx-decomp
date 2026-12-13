@@ -71,13 +71,13 @@ s32 __load_buffer(FILE *arg0, u32 *arg1, s32 arg2);
 
 void __prep_buffer(FILE *buffer);
 
-void __end_critical_region(int region) {
-    (void)region;
+void __kill_critical_regions(void) {
 }
 
 void __begin_critical_region(int region) {
     (void)region;
 }
 
-void __kill_critical_regions(void) {
+void __end_critical_region(int region) {
+    (void)region;
 }

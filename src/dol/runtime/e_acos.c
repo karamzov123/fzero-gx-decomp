@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include <types.h>
 
@@ -112,6 +113,7 @@ static const double qS2 = 2.02094576023350569471e+00;
 static const double qS3 = -6.88283971605453293030e-01;
 static const double qS4 = 7.70381505559019352791e-02;
 
+#if VERSION == VERSION_USA
 static inline double sqrt(double x) {
     if (x > 0.0) {
         double guess = PPC_FRSQRTE(x);
@@ -127,6 +129,9 @@ static inline double sqrt(double x) {
     }
     return INFINITY;
 }
+#else
+extern double sqrt(double); /* a library function in these releases, not a header inline */
+#endif
 
 double __ieee754_acos(double x) {
     double z;

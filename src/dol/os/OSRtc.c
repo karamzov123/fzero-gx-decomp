@@ -1,3 +1,4 @@
+#include "version.h"
 #include <dolphin/exi.h>
 #include <dolphin/os.h>
 #include <dolphin/os/OSContext.h>
@@ -70,10 +71,18 @@ BOOL WriteSram(void *buffer, u32 offset, u32 size) {
     return !err;
 }
 
+#if VERSION == VERSION_PAL
+u16 OSGetGbsMode(void);
+void OSSetGbsMode(u16 mode);
+#endif
+
 void __OSInitSram(void) {
     Scb.locked = Scb.enabled = FALSE;
     Scb.sync = ReadSram(Scb.sram);
     Scb.offset = RTC_SRAM_SIZE;
+#if VERSION == VERSION_PAL
+    OSSetGbsMode(OSGetGbsMode());
+#endif
 }
 
 static inline void *LockSram(u32 offset) {
@@ -115,6 +124,14 @@ BOOL UnlockSram(BOOL commit, u32 offset) {
         if (offset < Scb.offset) {
             Scb.offset = offset;
         }
+#if VERSION == VERSION_PAL
+        if (Scb.offset <= sizeof(OSSram)) {
+            OSSramEx *sram = (OSSramEx *)(Scb.sram + sizeof(OSSram));
+            if (((u32)sram->gbs & 0x7c00) == 0x5000 || ((u32)sram->gbs & 0xc0) == 0xc0) {
+                sram->gbs = 0;
+            }
+        }
+#endif
         Scb.sync = WriteSram(Scb.sram + Scb.offset, Scb.offset, RTC_SRAM_SIZE - Scb.offset);
         if (Scb.sync) {
             Scb.offset = RTC_SRAM_SIZE;
@@ -194,6 +211,43 @@ void OSSetProgressiveMode(u32 mode) {
     __OSUnlockSram(TRUE);
 }
 
+#if VERSION == VERSION_PAL
+u8 OSGetLanguage(void) {
+    OSSram *sram;
+    u8 language;
+
+    sram = __OSLockSram();
+    language = sram->language;
+    __OSUnlockSram(FALSE);
+    return language;
+}
+
+u32 OSGetEuRgb60Mode(void) {
+    OSSram *sram;
+    u32 on;
+
+    sram = __OSLockSram();
+    on = (sram->ntd & 0x40) >> 6;
+    __OSUnlockSram(FALSE);
+    return on;
+}
+
+void OSSetEuRgb60Mode(u32 on) {
+    OSSram *sram;
+
+    on <<= 6;
+    on &= 0x40;
+    sram = __OSLockSram();
+    if (on == (sram->ntd & 0x40)) {
+        __OSUnlockSram(FALSE);
+        return;
+    }
+    sram->ntd &= ~0x40;
+    sram->ntd |= on;
+    __OSUnlockSram(TRUE);
+}
+#endif
+
 u16 OSGetWirelessID(s32 channel) {
     OSSramEx *sram;
     u16 id;
@@ -215,3 +269,30 @@ void OSSetWirelessID(s32 channel, u16 id) {
     }
     __OSUnlockSramEx(FALSE);
 }
+
+#if VERSION == VERSION_PAL
+u16 OSGetGbsMode(void) {
+    OSSramEx *sram;
+    u16 mode;
+
+    sram = __OSLockSramEx();
+    mode = sram->gbs;
+    __OSUnlockSramEx(FALSE);
+    return mode;
+}
+
+void OSSetGbsMode(u16 mode) {
+    OSSramEx *sram;
+
+    if (((u32)mode & 0x7c00) == 0x5000 || ((u32)mode & 0xc0) == 0xc0) {
+        mode = 0;
+    }
+    sram = __OSLockSramEx();
+    if (mode == sram->gbs) {
+        __OSUnlockSramEx(FALSE);
+        return;
+    }
+    sram->gbs = mode;
+    __OSUnlockSramEx(TRUE);
+}
+#endif
