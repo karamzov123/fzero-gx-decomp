@@ -12814,7 +12814,7 @@ void fn_1_8DAB4(void) {
             object->unk_0 = flags;
             object->unk_474 = i;
             if (object->unk_484 != 0) {
-                value = (void *)fn_80008E84(*(u32 *)(object->unk_484 + 0x40));
+                value = (void *)OSSetCurrentHeap(*(u32 *)(object->unk_484 + 0x40));
                 fn_1_46B4(lbl_801A6410, object->unk_484, (const char *)lbl_1_data_1FFF0, VERSION_SELECT(0x1ced, 0x1ced, 0x1ce9));
                 object->unk_484 = 0;
                 OSSetCurrentHeap( (u32)(value));
