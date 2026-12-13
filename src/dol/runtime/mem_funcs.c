@@ -1,200 +1,215 @@
+/* MSL block copies, shared by memcpy and memmove (from zeldaret/tp, CC0). */
 #include "types.h"
 
-void __copy_longs_rev_unaligned(void *dst, const void *src, size_t n);
-void __copy_longs_unaligned(void *dst, const void *src, size_t n);
+void __copy_longs_aligned(void *dst, const void *src, size_t n);
 void __copy_longs_rev_aligned(void *dst, const void *src, size_t n);
-void __copy_longs_aligned(void *arg0, const void *arg1, size_t arg2);
+void __copy_longs_unaligned(void *dst, const void *src, size_t n);
+void __copy_longs_rev_unaligned(void *dst, const void *src, size_t n);
 
-/* WARNING: compiler-diff device, not original code: without opt_common_subs off / opt_lifetimes off __copy_longs_aligned differs (in-place byte pointers and counters split into separate webs). */
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
+#define cps ((unsigned char *)src)
+#define cpd ((unsigned char *)dst)
+#define lps ((unsigned long *)src)
+#define lpd ((unsigned long *)dst)
+#define deref_auto_inc(p) *++(p)
+
 void __copy_longs_aligned(void *dst, const void *src, size_t n) {
-    unsigned long i, words, v2, v1;
-    unsigned long *ld, *ls;
-    unsigned char *cd, *cs;
+    unsigned long i;
+
     i = (-(unsigned long)dst) & 3;
-    ((unsigned char *)src) = ((unsigned char *)src) - 1;
-    ((unsigned char *)dst) = ((unsigned char *)dst) - 1;
+
+    cps = ((unsigned char *)src) - 1;
+    cpd = ((unsigned char *)dst) - 1;
+
     if (i) {
         n -= i;
+
         do
-            *++(((unsigned char *)dst)) = *++(((unsigned char *)src));
+            deref_auto_inc(cpd) = deref_auto_inc(cps);
         while (--i);
     }
-    ls = ((unsigned long *)(((unsigned char *)src) + 1)) - 1;
-    ld = ((unsigned long *)(((unsigned char *)dst) + 1)) - 1;
+
+    lps = ((unsigned long *)(cps + 1)) - 1;
+    lpd = ((unsigned long *)(cpd + 1)) - 1;
+
     i = n >> 5;
-    if (i) {
+
+    if (i)
         do {
-            v1 = ls[1];
-            v2 = ls[2];
-            ld[1] = v1;
-            v1 = ls[3];
-            ld[2] = v2;
-            v2 = ls[4];
-            ld[3] = v1;
-            v1 = ls[5];
-            ld[4] = v2;
-            v2 = ls[6];
-            ld[5] = v1;
-            v1 = ls[7];
-            ld[6] = v2;
-            v2 = ls[8];
-            ld[7] = v1;
-            ld[8] = v2;
-            ls += 8;
-            ld += 8;
+            deref_auto_inc(lpd) = deref_auto_inc(lps);
+            deref_auto_inc(lpd) = deref_auto_inc(lps);
+            deref_auto_inc(lpd) = deref_auto_inc(lps);
+            deref_auto_inc(lpd) = deref_auto_inc(lps);
+            deref_auto_inc(lpd) = deref_auto_inc(lps);
+            deref_auto_inc(lpd) = deref_auto_inc(lps);
+            deref_auto_inc(lpd) = deref_auto_inc(lps);
+            deref_auto_inc(lpd) = deref_auto_inc(lps);
         } while (--i);
-    }
-    words = (n >> 2) & 7;
-    if (words) {
+
+    i = (n & 31) >> 2;
+
+    if (i)
         do
-            *++ld = *++ls;
-        while (--words);
-    }
-    cs = ((unsigned char *)(ls + 1)) - 1;
-    cd = ((unsigned char *)(ld + 1)) - 1;
+            deref_auto_inc(lpd) = deref_auto_inc(lps);
+        while (--i);
+
+    cps = ((unsigned char *)(lps + 1)) - 1;
+    cpd = ((unsigned char *)(lpd + 1)) - 1;
+
     n &= 3;
-    if (n) {
+
+    if (n)
         do
-            *++cd = *++cs;
+            deref_auto_inc(cpd) = deref_auto_inc(cps);
         while (--n);
-    }
 }
 
-#pragma opt_common_subs reset
-#pragma opt_lifetimes reset
-
-/* WARNING: compiler-diff device, not original code: without opt_common_subs off / opt_lifetimes off __copy_longs_rev_aligned differs (in-place byte pointers and counters split into separate webs). */
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
 void __copy_longs_rev_aligned(void *dst, const void *src, size_t n) {
-    unsigned long i, v2, v1, blocks, words;
-    ((unsigned char *)src) = ((unsigned char *)src) + n;
-    ((unsigned char *)dst) = ((unsigned char *)dst) + n;
-    i = ((unsigned long)((unsigned char *)dst)) & 3;
+    unsigned long i;
+
+    cps = ((unsigned char *)src) + n;
+    cpd = ((unsigned char *)dst) + n;
+
+    i = ((unsigned long)cpd) & 3;
+
     if (i) {
         n -= i;
+
         do
-            *--((unsigned char *)dst) = *--((unsigned char *)src);
+            *--cpd = *--cps;
         while (--i);
     }
-    blocks = n >> 5;
-    if (blocks) {
-        do {
-            v1 = ((unsigned long *)src)[-1];
-            v2 = ((unsigned long *)src)[-2];
-            ((unsigned long *)dst)[-1] = v1;
-            v1 = ((unsigned long *)src)[-3];
-            ((unsigned long *)dst)[-2] = v2;
-            v2 = ((unsigned long *)src)[-4];
-            ((unsigned long *)dst)[-3] = v1;
-            v1 = ((unsigned long *)src)[-5];
-            ((unsigned long *)dst)[-4] = v2;
-            v2 = ((unsigned long *)src)[-6];
-            ((unsigned long *)dst)[-5] = v1;
-            v1 = ((unsigned long *)src)[-7];
-            ((unsigned long *)dst)[-6] = v2;
-            v2 = ((unsigned long *)src)[-8];
-            ((unsigned long *)dst)[-7] = v1;
-            ((unsigned long *)dst)[-8] = v2;
-            ((unsigned long *)src) -= 8;
-            ((unsigned long *)dst) -= 8;
-        } while (--blocks);
-    }
-    words = (n >> 2) & 7;
-    if (words) {
-        do
-            *--((unsigned long *)dst) = *--((unsigned long *)src);
-        while (--words);
-    }
-    n &= 3;
-    if (n) {
-        do
-            *--((unsigned char *)dst) = *--((unsigned char *)src);
-        while (--n);
-    }
-}
 
-#pragma opt_common_subs reset
-#pragma opt_lifetimes reset
+    i = n >> 5;
+
+    if (i)
+        do {
+            *--lpd = *--lps;
+            *--lpd = *--lps;
+            *--lpd = *--lps;
+            *--lpd = *--lps;
+            *--lpd = *--lps;
+            *--lpd = *--lps;
+            *--lpd = *--lps;
+            *--lpd = *--lps;
+        } while (--i);
+
+    i = (n & 31) >> 2;
+
+    if (i)
+        do
+            *--lpd = *--lps;
+        while (--i);
+
+    n &= 3;
+
+    if (n)
+        do
+            *--cpd = *--cps;
+        while (--n);
+}
 
 void __copy_longs_unaligned(void *dst, const void *src, size_t n) {
     unsigned long i, v1, v2;
     unsigned int src_offset, left_shift, right_shift;
+
     i = (-(unsigned long)dst) & 3;
-    ((unsigned char *)src) = ((unsigned char *)src) - 1;
-    ((unsigned char *)dst) = ((unsigned char *)dst) - 1;
+
+    cps = ((unsigned char *)src) - 1;
+    cpd = ((unsigned char *)dst) - 1;
+
     if (i) {
         n -= i;
+
         do
-            *++(((unsigned char *)dst)) = *++(((unsigned char *)src));
+            deref_auto_inc(cpd) = deref_auto_inc(cps);
         while (--i);
     }
-    src_offset = ((unsigned int)(((unsigned char *)src) + 1)) & 3;
+
+    src_offset = ((unsigned int)(cps + 1)) & 3;
+
     left_shift = src_offset << 3;
     right_shift = 32 - left_shift;
-    ((unsigned char *)src) -= src_offset;
-    ((unsigned long *)src) = ((unsigned long *)(((unsigned char *)src) + 1)) - 1;
-    ((unsigned long *)dst) = ((unsigned long *)(((unsigned char *)dst) + 1)) - 1;
+
+    cps -= src_offset;
+
+    lps = ((unsigned long *)(cps + 1)) - 1;
+    lpd = ((unsigned long *)(cpd + 1)) - 1;
+
     i = n >> 3;
-    v1 = *++(((unsigned long *)src));
+
+    v1 = deref_auto_inc(lps);
+
     do {
-        v2 = *++(((unsigned long *)src));
-        *++(((unsigned long *)dst)) = (v1 << left_shift) | (v2 >> right_shift);
-        v1 = *++(((unsigned long *)src));
-        *++(((unsigned long *)dst)) = (v2 << left_shift) | (v1 >> right_shift);
+        v2 = deref_auto_inc(lps);
+        deref_auto_inc(lpd) = (v1 << left_shift) | (v2 >> right_shift);
+        v1 = deref_auto_inc(lps);
+        deref_auto_inc(lpd) = (v2 << left_shift) | (v1 >> right_shift);
     } while (--i);
+
     if (n & 4) {
-        v2 = *++(((unsigned long *)src));
-        *++(((unsigned long *)dst)) = (v1 << left_shift) | (v2 >> right_shift);
+        v2 = deref_auto_inc(lps);
+        deref_auto_inc(lpd) = (v1 << left_shift) | (v2 >> right_shift);
     }
-    ((unsigned char *)src) = ((unsigned char *)(((unsigned long *)src) + 1)) - 1;
-    ((unsigned char *)dst) = ((unsigned char *)(((unsigned long *)dst) + 1)) - 1;
+
+    cps = ((unsigned char *)(lps + 1)) - 1;
+    cpd = ((unsigned char *)(lpd + 1)) - 1;
+
     n &= 3;
+
     if (n) {
-        ((unsigned char *)src) -= 4 - src_offset;
+        cps -= 4 - src_offset;
         do
-            *++(((unsigned char *)dst)) = *++(((unsigned char *)src));
+            deref_auto_inc(cpd) = deref_auto_inc(cps);
         while (--n);
     }
-    return;
 }
 
 void __copy_longs_rev_unaligned(void *dst, const void *src, size_t n) {
     unsigned long i, v1, v2;
     unsigned int src_offset, left_shift, right_shift;
-    ((unsigned char *)src) = ((unsigned char *)src) + n;
-    ((unsigned char *)dst) = ((unsigned char *)dst) + n;
-    i = ((unsigned long)((unsigned char *)dst)) & 3;
+
+    cps = ((unsigned char *)src) + n;
+    cpd = ((unsigned char *)dst) + n;
+
+    i = ((unsigned long)cpd) & 3;
+
     if (i) {
         n -= i;
+
         do
-            *--((unsigned char *)dst) = *--((unsigned char *)src);
+            *--cpd = *--cps;
         while (--i);
     }
-    src_offset = ((unsigned int)((unsigned char *)src)) & 3;
+
+    src_offset = ((unsigned int)cps) & 3;
+
     left_shift = src_offset << 3;
     right_shift = 32 - left_shift;
-    ((unsigned char *)src) += 4 - src_offset;
+
+    cps += 4 - src_offset;
+
     i = n >> 3;
-    v1 = *--((unsigned long *)src);
+
+    v1 = *--lps;
+
     do {
-        v2 = *--((unsigned long *)src);
-        *--((unsigned long *)dst) = (v2 << left_shift) | (v1 >> right_shift);
-        v1 = *--((unsigned long *)src);
-        *--((unsigned long *)dst) = (v1 << left_shift) | (v2 >> right_shift);
+        v2 = *--lps;
+        *--lpd = (v2 << left_shift) | (v1 >> right_shift);
+        v1 = *--lps;
+        *--lpd = (v1 << left_shift) | (v2 >> right_shift);
     } while (--i);
+
     if (n & 4) {
-        v2 = *--((unsigned long *)src);
-        *--((unsigned long *)dst) = (v2 << left_shift) | (v1 >> right_shift);
+        v2 = *--lps;
+        *--lpd = (v2 << left_shift) | (v1 >> right_shift);
     }
+
     n &= 3;
+
     if (n) {
-        ((unsigned char *)src) += src_offset;
+        cps += src_offset;
         do
-            *--((unsigned char *)dst) = *--((unsigned char *)src);
+            *--cpd = *--cps;
         while (--n);
     }
-    return;
 }
