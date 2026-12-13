@@ -8,9 +8,11 @@
 #include "dolphin/os/OSFastCast.h"
 #include "game/vec3.h"
 #include "mathutil.h"
+#include "mathutil_dot_3.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_vec_cross_prod.h"
 #include "mathutil_vec_distance_sq.h"
+#include "mathutil_vec_dot_prod.h"
 #include "psvec.h"
 #include "lc_mtx.h"
 #include "rel/main_rel/camera.h"
@@ -6037,14 +6039,16 @@ static inline void extrapolate(Vec3 *out, Vec3 *prev, Vec3 *a) {
     out->z = pz - az;
 }
 
-/* WARNING: compiler-diff device, not original code: without it 18 words (the clamp recomputes the sum of squares) */
-#pragma opt_common_subs off
 
-static inline f32 scale_len_sq(Vec3 *v) {
-    f32 result = v->x * v->x;
-    result += v->y * v->y;
-    result += v->z * v->z;
-    return result;
+/* The squared length of v, kept between 0.1 and 0.3. */
+static inline f32 effect_clamped_len_sq(Vec3 *v) {
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
+
+    return mathutil_sum_of_sq_3(x, y, z) < 0.1f   ? 0.1f
+           : mathutil_sum_of_sq_3(x, y, z) > 0.3f ? 0.3f
+                                                  : mathutil_sum_of_sq_3(x, y, z);
 }
 
 void fn_1_5DFA4(Fn5DFA4Effect *effect) {
@@ -6060,8 +6064,7 @@ void fn_1_5DFA4(Fn5DFA4Effect *effect) {
     f32 dx;
     f32 dz;
     f32 dy;
-    /* WARNING: compiler-diff device, not original code: one-field carrier (+0xc bytes without) */
-    struct { f32 value; } len2;
+    f32 len2;
     f32 alpha;
     f32 dist;
     f32 t;
@@ -6072,13 +6075,7 @@ void fn_1_5DFA4(Fn5DFA4Effect *effect) {
         return;
     }
     if (effect->model != NULL) {
-        if (scale_len_sq(&effect->scale) < 0.1f) {
-            len2.value = 0.1f;
-        } else if (scale_len_sq(&effect->scale) > 0.3f) {
-            len2.value = 0.3f;
-        } else {
-            len2.value = scale_len_sq(&effect->scale);
-        }
+        len2 = effect_clamped_len_sq(&effect->scale);
         lbl_8006D9D8((CamEntry *)&effect->pos);
         mathutil_mtxA_rotate_y(effect->rot_y);
         mathutil_mtxA_rotate_x(effect->rot_x);
@@ -6098,7 +6095,7 @@ void fn_1_5DFA4(Fn5DFA4Effect *effect) {
         draw.color[1] = __OSf32tou8(green);
         draw.color[2] = __OSf32tou8(blue);
         draw.color[3] = 0xFF;
-        draw.scale = 0.70710677f * (2.0f * len2.value);
+        draw.scale = 0.70710677f * (2.0f * len2);
         fn_1_9F914(&draw, model);
     } else {
         lbl_8006DBAC((Vec3 *)lbl_801A66CC.unk_0);
@@ -6150,7 +6147,6 @@ void fn_1_5DFA4(Fn5DFA4Effect *effect) {
 #undef GAME_MAIN_REL_CAMERA_TYPES_H
 #undef GAME_VEC3_H
 #undef GAME_MAIN_REL_CAR_TEST_TYPES_H
-#pragma opt_common_subs reset
 /* fzgx:end fn_1_5DFA4 */
 
 /* fzgx:begin fn_1_5E3C4 */
@@ -8731,8 +8727,6 @@ void fn_1_648D8(void) {
 /* fzgx:begin fn_1_648DC */
 /* retail loads the plain local copies (vx, vy, vz, nx, x) where they are assigned and keeps each in its own register */
 
-/* WARNING: compiler-diff device, not original code: without it 8 words (reflect idiom) */
-#pragma opt_propagation off
 
 void fn_1_648DC(Effect648DC *effect) {
     Vec648DC normal;
@@ -8741,7 +8735,6 @@ void fn_1_648DC(Effect648DC *effect) {
     Vec648DC up;
     u32 out;
     s32 checkpoint;
-    Vec648DC *keep_d = &d; /* keeps d in memory: retail stores it */
     Surface648DC *surface;
     f32 retain;
     f32 push;
@@ -8753,13 +8746,15 @@ void fn_1_648DC(Effect648DC *effect) {
     f32 side_weight;
     s16 rot_x;
     s16 rot_z;
-    f32 vz;
-    f32 nx;
-    f32 vy;
-    f32 vx;
+    register f32 nz;
+    register f32 ny;
+    register f32 nx;
+    register f32 vz;
+    register f32 vy;
+    register f32 vx;
     f32 dot;
     f32 x;
-    f32 vdot;
+    register f32 vdot;
 
     retain = 1.0f - effect->unk_88;
     effect->unk_48.x *= retain;
@@ -8794,20 +8789,18 @@ void fn_1_648DC(Effect648DC *effect) {
         effect->unk_48.y *= 0.96;
         effect->unk_48.z *= 0.96;
     }
-    dot = normal.x * d.x;
-    dot += normal.y * d.y;
-    dot += normal.z * d.z;
+    dot = mathutil_vec_dot_prod((Vec3 *)&normal, (Vec3 *)&d);
     if (dot < 0.025) {
         depth = (f32)(surface->unk_14 * effect->unk_28) - dot;
         effect->unk_a0 = normal;
         effect->unk_2c = depth;
         vx = effect->unk_48.x;
-        nx = normal.x;
         vy = effect->unk_48.y;
         vz = effect->unk_48.z;
-        vdot = vx * nx;
-        vdot += vy * normal.y;
-        vdot += vz * normal.z;
+        nx = normal.x;
+        ny = normal.y;
+        nz = normal.z;
+        MATHUTIL_DOT_3(vdot, vx, vy, vz, nx, ny, nz);
         if (vdot < 0.0) {
             push = vdot;
             push *= -1.0;
@@ -8866,7 +8859,6 @@ void fn_1_648DC(Effect648DC *effect) {
     }
 }
 
-#pragma opt_propagation reset
 /* fzgx:end fn_1_648DC */
 
 /* fzgx:begin fn_1_64E1C */
