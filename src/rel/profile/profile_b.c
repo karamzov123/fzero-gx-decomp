@@ -15,12 +15,6 @@ typedef struct {
     u8 pad_0[0x64];
 } ProfileSlot;
 
-/* a machine's engine and maker names, per language (lbl_16_data_0.machines) */
-typedef struct {
-    char engine[6][0x40];
-    char maker[6][0x40];
-} ProfileMachineText;
-
 typedef struct {
     const char *name;
     f32 weight;
@@ -33,10 +27,13 @@ typedef struct {
 
 extern ProfileSlot lbl_16_bss_154[2];
 extern ProfileMachineText *lbl_16_bss_A8[41];
-extern u8 lbl_16_bss_220[41][0x440];
+extern ProfileMachine lbl_16_bss_220[41];
 extern s16 lbl_16_bss_B060[41];
 extern s16 lbl_16_bss_B0B2;
 extern s16 lbl_16_bss_860B8[4];
+extern u32 lbl_16_bss_B0B4;
+extern ProfileBiographyBuffer lbl_16_bss_B0B8;
+extern ProfileRect lbl_16_bss_860C0;
 
 extern const FontDrawPacket lbl_1_rodata_26F8;
 extern s16 lbl_1_rodata_8558[];
@@ -70,6 +67,9 @@ extern void fn_1_4962C(void);
 extern void fn_1_49644(void);
 extern void fn_1_4965C(u8);
 extern void fn_1_4966C(f32, f32);
+#if VERSION == VERSION_PAL
+extern void fn_1_4CF3C(f32, const char *, ...); /* prints text squeezed into a width */
+#endif
 extern void fn_1_496FC(f32, f32);
 extern f32 fn_1_4B040(const char *);
 extern f32 fn_1_4B068(const char *);
@@ -105,12 +105,43 @@ extern void lbl_8006E14C(f32);
 extern u32 strlen(const char *);
 extern void fn_16_2528(void);
 
-/* Profile screen captions: one row per caption, one column per language (English, four unused, Japanese). */
+/* wording of a string literal in the USA and the Japanese release */
+#define TEXT(usa, jpn) VERSION_SELECT(usa, usa, jpn)
+
+/* Profile screen captions: one row per caption, one column per language (English, German, French, Spanish, Italian,
+ * Japanese; only the PAL release has the middle four). */
 char *lbl_16_data_82F28[17][6] = {
+#if VERSION == VERSION_PAL
+    { "NO.", "NR.", "N.b", "N.b", "NUMERO", "NO." },
+    { "NAME", "NAME", "Nom", "Nombre", "NOME", "NAME" },
+    { "CHARACTER LIST", "PILOTENLISTE", "LISTE DES PERSONNAGES",
+      "LISTA DE PERSONAJES", "LISTA PERSONAGGI",
+      "CHARACTER LIST" },
+    { "Select a Pilot to View. ", "W\344hle einen Piloten!", "S\351lectionnez un pilote.",
+      "Selecciona un piloto.", "Seleziona un pilota da osservare.",
+      "\214\251\202\275\202\242\203p\203C\203\215\203b\203g\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B" },
+    { "PILOT DATA", "PILOTEN-DATEN", "INFORMATIONS", "DATOS DEL PILOTO", "DATI PILOTA", "PILOT DATA" },
+    { "MACHINE", "GLEITER", "MACHINE", "NAVE", "VETTURA", "MACHINE" },
+    { "Machine Introductions", "Gleiterbeschreibung", "Voir la machine",
+      "Detalles de la nave", "Presentazione vettura",
+      "\203}\203V\203\223\217\320\211\356" },
+    { "View Movie", "Film anschauen", "Voir la vid\351o",
+      "Ver pel\355cula", "Guarda filmato",
+      "\203\200\201[\203r\201[\202\360\214\251\202\351" },
+    { "Rotation", "Drehen", "Pivoter", "Girar", "Ruota", "\211\361\223]" },
+    { "Zoom", "Zoom", "Zoom", "Zoom", "Zoom", "\203Y\201[\203\200" },
+    { "Back", "Zu\374ck", "Retour", "Volver", "Indietro", "\226\337\202\351" },
+    { "Made By", "Hersteller", "Constructeur", "Fabricante", "Produttore", "\220\273\215\354" },
+    { "Engine", "Antrieb", "Moteur", "Motor", "Motore", "\203G\203\223\203W\203\223" },
+    { "Weight", "Gewicht", "Poids", "Peso", "Peso", "\221\215\217d\227\312" },
+    { "Body Strength", "Panzerung", "Carrosserie", "Carrocer\355a", "Scocca", "\203{\203f\203B\220\253\224\\" },
+    { "Boost Strength", "Turbo", "Boost", "Potencia", "Turbo", "\203u\201[\203X\203g\220\253\224\\" },
+    { "Grip Strength", "Haftung", "Tenue de route", "Agarre", "Tenuta", "\203O\203\212\203b\203v\220\253\224\\" },
+#else
     { "NO.", "", "", "", "", "NO." },
     { "NAME", "", "", "", "", "NAME" },
     { "CHARACTER LIST", "", "", "", "", "CHARACTER LIST" },
-    { VERSION_SELECT("Select a Pilot to View. ", "Select a Pilot to View. ", "Choose a Pilot to View"), "", "", "", "",
+    { TEXT("Select a Pilot to View. ", "Choose a Pilot to View"), "", "", "", "",
       "\214\251\202\275\202\242\203p\203C\203\215\203b\203g\202\360\221I\202\361\202\305\202\255\202\276\202\263\202\242\201B" },
     { "PILOT DATA", "", "", "", "", "PILOT DATA" },
     { "MACHINE", "", "", "", "", "MACHINE" },
@@ -119,12 +150,13 @@ char *lbl_16_data_82F28[17][6] = {
     { "Rotation", "", "", "", "", "\211\361\223]" },
     { "Zoom", "", "", "", "", "\203Y\201[\203\200" },
     { "Back", "", "", "", "", "\226\337\202\351" },
-    { VERSION_SELECT("Made By", "Made By", "Made In"), "", "", "", "", "\220\273\215\354" },
+    { TEXT("Made By", "Made In"), "", "", "", "", "\220\273\215\354" },
     { "Engine", "", "", "", "", "\203G\203\223\203W\203\223" },
     { "Weight", "", "", "", "", "\221\215\217d\227\312" },
     { "Body Strength", "", "", "", "", "\203{\203f\203B\220\253\224\\" },
     { "Boost Strength", "", "", "", "", "\203u\201[\203X\203g\220\253\224\\" },
     { "Grip Strength", "", "", "", "", "\203O\203\212\203b\203v\220\253\224\\" },
+#endif
 };
 
 /* Portrait image ids per pilot: one per costume. */
@@ -242,6 +274,9 @@ void fn_16_2560(s16 car) {
     fn_1_49748(5.0f);
     fn_1_4955C(1.0f, 1.0f);
     fn_1_4962C();
+#if VERSION == VERSION_PAL
+    fn_1_49644();
+#endif
     fn_1_495A0(1.0f);
     fn_1_4954C(5.0f);
     fn_1_496FC(shift + 616, 22.0f);
@@ -250,7 +285,11 @@ void fn_16_2560(s16 car) {
         fn_1_49514(&color);
     }
     fn_1_495C8(2);
+#if VERSION == VERSION_PAL
+    fn_1_4CF3C(133.0f, "%s%02d", lbl_16_data_82F28[0][lbl_1_bss_8B614.unk_A], car == 30 ? 0 : (car > 30 ? car : car + 1));
+#else
     fn_1_4AE0C("%s%02d", lbl_16_data_82F28[0][lbl_1_bss_8B614.unk_A], car == 30 ? 0 : (car > 30 ? car : car + 1));
+#endif
 
     fn_1_49410();
     fn_1_495B0(0x80000000);
@@ -326,15 +365,25 @@ void fn_16_2B68(s16 index) {
     fn_1_49748(5.0f);
     fn_1_4955C(0.7777778f, 0.7777778f);
     fn_1_4962C();
+#if VERSION == VERSION_PAL
+    fn_1_49644();
+#endif
     {
         FontColor color = { 0xFF, 0xFF, 0x00, 0x00 };
         fn_1_49514(&color);
     }
     fn_1_496FC(79.0f, 343.0f);
     fn_1_4954C(5.0f);
+#if VERSION == VERSION_PAL
+    fn_1_4CF3C(65.0f, lbl_16_data_82F28[0][lbl_1_bss_8B614.unk_A]);
+    fn_1_496FC(155.0f, 343.0f);
+    fn_1_4962C();
+    fn_1_4CF3C(255.0f, lbl_16_data_82F28[1][lbl_1_bss_8B614.unk_A]);
+#else
     fn_1_4AE0C(lbl_16_data_82F28[0][lbl_1_bss_8B614.unk_A]);
     fn_1_496FC(155.0f, 343.0f);
     fn_1_4AE0C(lbl_16_data_82F28[1][lbl_1_bss_8B614.unk_A]);
+#endif
 
     fn_1_49410();
     fn_1_494DC(5);
@@ -510,12 +559,25 @@ void fn_16_3340(s16 pilot) {
         fn_1_49514(&color);
     }
     fn_1_4954C(0.5f);
+#if VERSION == VERSION_PAL
+    fn_1_4CF3C(225.0f, lbl_16_data_82F28[4][lbl_1_bss_8B614.unk_A]);
+#else
     fn_1_4AE0C(lbl_16_data_82F28[4][lbl_1_bss_8B614.unk_A]);
+#endif
     fn_1_49410();
     fn_1_495B0(0x80000000);
     fn_1_4965C(2);
     fn_1_4955C(0.625f, 0.625f);
-#if VERSION != VERSION_JPN
+#if VERSION == VERSION_PAL
+    switch (lbl_1_bss_8B614.unk_A) {
+    case 5:
+        break;
+    case 0:
+    default:
+        fn_1_49590(0.5f);
+        break;
+    }
+#elif VERSION != VERSION_JPN
     switch (lbl_1_bss_8B614.unk_A) {
     case 0:
         fn_1_49590(0.5f);
@@ -593,7 +655,7 @@ void fn_16_3340(s16 pilot) {
         break;             \
     }
 
-#define SPEC_TEXT_HEIGHT VERSION_SELECT(75.0f, 75.0f, 74.0f)
+#define SPEC_TEXT_HEIGHT VERSION_SELECT(75.0f, (height - 17.0f), 74.0f)
 
 #if VERSION == VERSION_JPN
 void fn_16_3BCC(s16 machine)
@@ -653,6 +715,12 @@ void fn_16_3BCC(s16 machine, s16 x, s16 y)
     width = 10.0f + (10.0f + (19.0f + (labelWidth + valueWidth)));
     height = 92.0f;
 #endif
+#if VERSION == VERSION_PAL
+    /* this maker's name takes two lines in German and Spanish */
+    if (machine == 36 && (lbl_1_bss_8B614.unk_A == 1 || lbl_1_bss_8B614.unk_A == 3)) {
+        height += 12.0f;
+    }
+#endif
     if (lbl_1_bss_8B614.unk_4C & 0x80000000) {
         if (lbl_1_bss_8B614.unk_4C & 0x10000000) {
             t = CLAMP01(lbl_1_bss_8B614.unk_52 / (lbl_1_bss_8B614.unk_54 / 2.0f));
@@ -704,7 +772,15 @@ void fn_16_3BCC(s16 machine, s16 x, s16 y)
     innerTop = 10.0f + top;
     innerLeft = 10.0f + left;
     fn_1_496FC(shift + innerLeft, innerTop);
+#if VERSION == VERSION_PAL
+    if (machine == 36 && (lbl_1_bss_8B614.unk_A == 1 || lbl_1_bss_8B614.unk_A == 3)) {
+        fn_1_4AE0C("%s\n\n", LABEL(11));
+    } else {
+        fn_1_4AE0C("%s\n", LABEL(11));
+    }
+#else
     fn_1_4AE0C("%s\n", LABEL(11));
+#endif
     fn_1_4AE0C("%s\n", LABEL(12));
     fn_1_4AE0C("%s\n", LABEL(13));
     fn_1_4AE0C("%s\n", LABEL(14));
@@ -1158,7 +1234,7 @@ void fn_16_4E90(void *context) {
     fn_1_4F734(&packet);
     fn_1_133DBC((void *)1);
     fn_1_134AD4();
-    fn_1_13ABA8(0x28000000);
+    fn_1_13ABA8(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
     packet = lbl_1_rodata_26F8;
     packet.image = VERSION_SELECT(0x9301, 0x9301, 0x9300);
     packet.x = 47.0f;
@@ -1181,7 +1257,7 @@ s32 fn_16_5F18(u32 arg0) {
     lbl_8006DB74((void *)(lbl_801A6D00[0] + 96));
     lbl_8006DFE8((void *)(lbl_801A6D00[0] + 96));
     fn_80072558();
-    model = lbl_16_bss_220[*(s16 *)(arg0 + 12)];
+    model = &lbl_16_bss_220[*(s16 *)(arg0 + 12)];
     fn_1_870BC(model, 0, model, 0, lbl_1_bss_8B614.unk_30 & 0xFF, 1.0f);
     return 0;
 }
@@ -1447,7 +1523,7 @@ s32 fn_16_69B8(u32 arg0) {
     lbl_8006DB74((void *)(lbl_801A6D00[0] + 96));
     lbl_8006DFE8((void *)(lbl_801A6D00[0] + 96));
     fn_80072558();
-    model = lbl_16_bss_220[*(s16 *)(arg0 + 12)];
+    model = &lbl_16_bss_220[*(s16 *)(arg0 + 12)];
     fn_1_870BC(model, 0, model, 0, lbl_1_bss_8B614.unk_30 & 0xFF, 1.0f);
     return 0;
 }
@@ -1506,12 +1582,3 @@ void fn_16_6CD8(void *context) {
     fn_1_4AE0C("\203\200\201[\203r\201[\203v\203\215\203t\203B\201[\203\213\n");
     fn_1_133DBC(0);
 }
-
-/* MWCC lays out .bss objects defined after the code in reverse definition order. */
-ProfileRect lbl_16_bss_860C0;
-s16 lbl_16_bss_860B8[4];
-ProfileBiographyBuffer lbl_16_bss_B0B8;
-u32 lbl_16_bss_B0B4;
-s16 lbl_16_bss_B0B2;
-s16 lbl_16_bss_B060[41];
-u8 lbl_16_bss_220[41][0x440];
