@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Make symbols.txt describe the data objects that each built unit defines (GFZE01).
+"""Make symbols.txt describe the data objects that each built unit defines.
 
   python3 tools/consolidate/sync_target_symbols.py [--apply] [--unit NAME ...] [--module MODULE ...]
+  python3 tools/consolidate/sync_target_symbols.py --version GFZJ01 [--apply] [--unit ...] [--module ...]
 
 objdiff credits a data section only when every target symbol pairs with a base symbol of the
 same name and size. dtk's target symbols come from symbols.txt, which can still carry the
@@ -24,6 +25,17 @@ with all 16 hashes OK before and after). A section is left alone, and reported, 
 size exceeds retail (the TU still emits bytes the link strips) or when a name to drop is
 referenced by any source file other than the unit's own. An extern inline function's weak static
 constants (msl/math.h's sqrtf) do not count: the link keeps one copy, so they are left out.
+
+With --version GFZJ01 or GFZP01 (GFZE01 built, then configured and built for that version), the
+region's own symbols.txt is rewritten instead and USA files stay as they are. The unit's address
+comes from the splits configure.py placed (build/<VERSION>/splits), so no anchor symbol is needed.
+  USA    the region's object has the same data objects at the same offsets as the USA object: the
+         range takes the USA lines (already checked for USA) at the region's address;
+  BUILT  it differs: the range takes the names and sizes of the region's built object. A name
+         keeps the attributes of its region line, or of the USA line if the region has none.
+configure.py places the region's units by name, so with --apply it runs again after every section:
+an edit that stops it or moves any split is taken back and reported (PLACE). Rebuild and check the
+16 hashes afterwards.
 """
 import argparse, collections, json, pathlib, re, subprocess, sys
 
@@ -183,12 +195,141 @@ def mirror(rlines, sec, old, new):
     return out, None
 
 
+def unit_splits(root):
+    """{(module, source without extension): {section: (start, end)}} of a tree of splits.txt files."""
+    out = {}
+    for p in root.glob('**/splits.txt'):
+        mod = 'main' if p.parent == root else p.parent.name
+        cur = None
+        for l in p.read_text().splitlines():
+            if l.endswith(':') and l[0] != '\t':
+                cur = None if l == 'Sections:' else out.setdefault((mod, l[:-1].rsplit('.', 1)[0]), {})
+            elif cur is not None and (m := re.match(r'\t(\.\w+)\s+start:0x(\w+) end:0x(\w+)', l)):
+                cur[m[1]] = (int(m[2], 16), int(m[3], 16))
+    return out
+
+
+def layout(built):
+    """(offset, size, name) of every data object; a compiler-numbered name (@12, x$34) counts as @."""
+    return sorted((off, e[0], re.sub(r'\d+$', '', e[1]) if re.search(r'[@$]\d+$', e[1]) else e[1])
+                  for off, ents in built.items() for e in ents if e[0] > 0)
+
+
+def replace_range(lines, sec, lo, hi, new):
+    """`lines` of a symbols.txt with the symbols of `sec` in [lo, hi) replaced by `new`."""
+    at = {i: int(m[3], 16) for i, l in enumerate(lines) if (m := LINE.match(l)) and m[2] == sec}
+    drop = {i for i, addr in at.items() if lo <= addr < hi}
+    pos = min(drop) if drop else next((i for i, addr in at.items() if addr >= hi), len(lines))
+    return lines[:pos] + new + [l for i, l in enumerate(lines) if i >= pos and i not in drop]
+
+
+def region_section(lines, usa, sec, lo, hi, built, main):
+    """Lines for [lo, hi) of `sec` in a region's symbols.txt from the built objects
+    {offset: [(size, name, local)]}, or (None, why not)."""
+    want = {}
+    for off, ents in built.items():
+        ents = [e for e in ents if e[0] > 0]
+        if len(ents) > 1:
+            return None, f'two built objects at {off:#x}'
+        if ents:
+            want[lo + off] = ents[0]
+    if bad := [e[1] for e in want.values() if '__fzgx_offset_' in e[1]]:
+        return None, f'built name {bad[0]} is scaffolding (sync GFZE01 first)'
+    have, outside = {}, set()
+    for l in lines:
+        if m := LINE.match(l):
+            if m[2] == sec and lo <= int(m[3], 16) < hi:
+                have[m[1], int(m[3], 16)] = m[4]
+            else:
+                outside.add(m[1])
+    new = []
+    for addr, (z, nm, local) in sorted(want.items()):
+        if nm in outside and not local:
+            return None, f'{nm} is also placed outside {lo:X}-{hi:X}'
+        tail = have.get((nm, addr)) or (None if nm.startswith('@') else usa.get((nm, sec))) \
+            or (' // type:object scope:global' + (' force_active' if main else ''))
+        tail = re.sub(r' (size:0x\w+|scope:\w+)', '', tail).replace(
+            'type:object', f'type:object size:0x{z:X} scope:{"local" if local else "global"}', 1)
+        if local:
+            tail = tail.replace(' force_active', '')
+        new.append(f'{nm} = {sec}:0x{addr:08X};{tail}')
+    return new, None
+
+
+def sync_region(version, a):
+    """Region mode: see the module docstring."""
+    report = json.load(open(pathlib.Path('build', version, 'report.json')))
+    cfg = {u['name']: u for u in json.load(open('objdiff.json'))['units']}
+    tree = pathlib.Path('build', version, 'splits')
+    splits, usplits = unit_splits(tree), unit_splits(pathlib.Path('config', VERSION))
+    place = lambda: subprocess.run([sys.executable, 'configure.py', '--version', version],
+                                   capture_output=True, text=True)
+    edits = []
+    for u in report['units']:
+        name = u['name']; mod, _, src = name.partition('/')
+        c = cfg.get(name)
+        if a.unit and name not in a.unit or a.module and mod not in a.module or not c or not c.get('base_path'):
+            continue
+        if f'/{version}/' not in c['base_path']:
+            sys.exit(f'objdiff.json is not configured for {version}')
+        bad = [s['name'] for s in u.get('sections', [])
+               if s['name'] not in ('.text', '.init') and (s.get('fuzzy_match_percent') or 0) < 100]
+        if not bad or (mod, src) not in splits:
+            continue
+        built, sizes = symtab(c['base_path'])
+        drop_weak_statics(built, sizes)
+        usa_obj = pathlib.Path(c['base_path'].replace(f'/{version}/', f'/{VERSION}/'))
+        ubuilt, usizes = symtab(usa_obj) if usa_obj.exists() else ({}, {})
+        drop_weak_statics(ubuilt, usizes)
+        for sec in bad:
+            lo, hi = splits[mod, src].get(sec, (0, 0))
+            if not 0 <= hi - lo - sizes.get(sec, 1 << 31) < 32:
+                print('SKIP', name, sec, f'size target {hi - lo} built {sizes.get(sec)}'); continue
+            ulo, uhi = usplits.get((mod, src), {}).get(sec, (0, 0))
+            same = uhi - ulo == hi - lo and layout(ubuilt.get(sec, {})) == layout(built[sec])
+            edits.append((name, mod, sec, lo, hi, built[sec], ulo if same else None))
+    files, usa = {}, {}
+    for name, mod, sec, lo, hi, built, ulo in edits:
+        rel = 'symbols.txt' if mod == 'main' else f'{mod}/symbols.txt'
+        path = pathlib.Path('config', version, rel)
+        if path not in files:
+            files[path] = path.read_text().split('\n')
+            usa[path] = [m for l in pathlib.Path('config', VERSION, rel).read_text().split('\n')
+                         if (m := LINE.match(l))]
+        tries = [('BUILT', *region_section(files[path], {(m[1], m[2]): m[4] for m in usa[path]},
+                                           sec, lo, hi, built, mod == 'main'))]
+        if ulo is not None:
+            tries.insert(0, ('USA', [f'{m[1]} = {sec}:0x{int(m[3], 16) - ulo + lo:08X};{m[4]}' for m in usa[path]
+                                     if m[2] == sec and ulo <= int(m[3], 16) < ulo + hi - lo], None))
+        for how, new, why in tries:
+            if new is None:
+                print('SKIP', name, sec, why); continue
+            lines = replace_range(files[path], sec, lo, hi, new)
+            if lines == files[path]:
+                continue
+            if a.apply:
+                path.write_text('\n'.join(lines))
+                r = place()
+                if r.returncode or unit_splits(tree) != splits:
+                    path.write_text('\n'.join(files[path]))
+                    print('PLACE', how, name, sec, (r.stderr.strip().splitlines() or ['moves a split'])[-1])
+                    continue
+            files[path] = lines
+            print('SYNC', how, name, sec, len(new))
+            break
+    if a.apply and place().returncode:
+        sys.exit('configure.py fails after the sync')
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--version', choices=(VERSION, *REGIONS), default=VERSION)
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--unit', action='append', default=[])
     ap.add_argument('--module', action='append', default=[])
     a = ap.parse_args()
+    if a.version != VERSION:
+        return sync_region(a.version, a)
     report = json.load(open(B / 'report.json'))
     cfg = {u['name']: u for u in json.load(open('objdiff.json'))['units']}
     files, sources = {}, {}
