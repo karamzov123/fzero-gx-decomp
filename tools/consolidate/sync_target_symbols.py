@@ -32,7 +32,10 @@ comes from the splits configure.py placed (build/<VERSION>/splits), so no anchor
   USA    the region's object has the same data objects at the same offsets as the USA object: the
          range takes the USA lines (already checked for USA) at the region's address;
   BUILT  it differs: the range takes the names and sizes of the region's built object. A name
-         keeps the attributes of its region line, or of the USA line if the region has none.
+         keeps the attributes of its region line, or of the USA line if the region has none;
+  KEPT   the built names leave configure.py nothing to place the unit by (they are all numbered, or
+         USA's symbols.txt has address names): the built sizes, with the name the region already
+         has at each address. objdiff pairs such names by address.
 configure.py places the region's units by name, so with --apply it runs again after every section:
 an edit that stops it or moves any split is taken back and reported (PLACE). Rebuild and check the
 16 hashes afterwards.
@@ -223,9 +226,9 @@ def replace_range(lines, sec, lo, hi, new):
     return lines[:pos] + new + [l for i, l in enumerate(lines) if i >= pos and i not in drop]
 
 
-def region_section(lines, usa, sec, lo, hi, built, main):
+def region_section(lines, usa, sec, lo, hi, built, main, keep):
     """Lines for [lo, hi) of `sec` in a region's symbols.txt from the built objects
-    {offset: [(size, name, local)]}, or (None, why not)."""
+    {offset: [(size, name, local)]}, or (None, why not). `keep` prefers the region's names."""
     want = {}
     for off, ents in built.items():
         ents = [e for e in ents if e[0] > 0]
@@ -235,7 +238,7 @@ def region_section(lines, usa, sec, lo, hi, built, main):
             want[lo + off] = ents[0]
     if bad := [e[1] for e in want.values() if '__fzgx_offset_' in e[1]]:
         return None, f'built name {bad[0]} is scaffolding (sync GFZE01 first)'
-    have, outside = {}, set()
+    have, outside = {}, set()   # have: in file order
     for l in lines:
         if m := LINE.match(l):
             if m[2] == sec and lo <= int(m[3], 16) < hi:
@@ -243,7 +246,10 @@ def region_section(lines, usa, sec, lo, hi, built, main):
             else:
                 outside.add(m[1])
     new = []
+    named = {addr: nm for nm, addr in reversed(have)} if keep else {}
     for addr, (z, nm, local) in sorted(want.items()):
+        if addr in named:
+            nm, local = named[addr], 'scope:local' in have[named[addr], addr]
         if nm in outside and not local:
             return None, f'{nm} is also placed outside {lo:X}-{hi:X}'
         tail = have.get((nm, addr)) or (None if nm.startswith('@') else usa.get((nm, sec))) \
@@ -296,8 +302,9 @@ def sync_region(version, a):
             files[path] = path.read_text().split('\n')
             usa[path] = [m for l in pathlib.Path('config', VERSION, rel).read_text().split('\n')
                          if (m := LINE.match(l))]
-        tries = [('BUILT', *region_section(files[path], {(m[1], m[2]): m[4] for m in usa[path]},
-                                           sec, lo, hi, built, mod == 'main'))]
+        attrs = {(m[1], m[2]): m[4] for m in usa[path]}
+        tries = [(how, *region_section(files[path], attrs, sec, lo, hi, built, mod == 'main', how == 'KEPT'))
+                 for how in ('BUILT', 'KEPT')]
         if ulo is not None:
             tries.insert(0, ('USA', [f'{m[1]} = {sec}:0x{int(m[3], 16) - ulo + lo:08X};{m[4]}' for m in usa[path]
                                      if m[2] == sec and ulo <= int(m[3], 16) < ulo + hi - lo], None))
@@ -306,7 +313,7 @@ def sync_region(version, a):
                 print('SKIP', name, sec, why); continue
             lines = replace_range(files[path], sec, lo, hi, new)
             if lines == files[path]:
-                continue
+                break
             if a.apply:
                 path.write_text('\n'.join(lines))
                 r = place()
