@@ -565,6 +565,14 @@
       "evidence": "Dolphin SDK axfx/reverb_hi.c writes the cross-talk and reverb kernels (DoCrossTalk/HandleReverb) as CodeWarrior asm functions: retail 0x80023B70..0x8002420C builds their own frames with stwu/stmw and stfd, converts samples through the 0x43300000 bias by hand and schedules the FPR arithmetic manually, with lis/@ha loads of their constants that MWCC never emits for small data; the create, free, settings, shutdown and callback functions are compiled C in the same TU."
     }
   ],
+  "src/dol/axfx/reverb_hi_4ch.c": [
+    {
+      "symbol": "HandleReverbDpl2",
+      "form": "asm-function",
+      "sha256": "1cb5070ad92a66c0564163f590357a810fd825a067ef4d0e3a7a575bb3940367",
+      "evidence": "Dolphin SDK axfx/reverb_hi_4ch.c writes the four-channel reverb kernel (HandleReverb) as a CodeWarrior asm function, as CC0 zeldaret/tp reconstructs it: PAL retail 0x8002727C..0x80027788 builds its own frame with stwu/stmw r14 and stfd f14-f25, stores arguments at fixed frame offsets, converts samples through the 0x43300000 bias by hand and schedules the FPR arithmetic manually, with lis/@ha loads of its constants that MWCC never emits for small data; the other functions of the TU are compiled C."
+    }
+  ],
   "src/dol/trk/mpc_7xx_603e.c": [
     {
       "symbol": "TRKSaveExtended1Block",

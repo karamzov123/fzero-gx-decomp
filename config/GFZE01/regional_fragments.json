@@ -1602,5 +1602,45 @@
         ".text": "0x80087BF0"
       }
     }
+  },
+  {
+    "module": "main",
+    "source": "dol/axfx/reverb_hi_4ch.c",
+    "symbols": [
+      "ReverbHICreateDpl2",
+      "HandleReverbDpl2",
+      "ReverbHIDpl2Free",
+      "AXFXReverbHiInitDpl2",
+      "AXFXReverbHiShutdownDpl2",
+      "AXFXReverbHiCallbackDpl2"
+    ],
+    "status": "matching",
+    "mw_version": "GC/1.2.5n",
+    "extra_cflags": [
+      "-fp_contract",
+      "off"
+    ],
+    "collapsed": true,
+    "matching_for": [
+      "GFZP01"
+    ],
+    "regional_split": [],
+    "split_start_for": {
+      "GFZP01": {
+        ".text": [
+          "ReverbHICreateDpl2",
+          4
+        ],
+        ".sdata2": "rgn_801AA4F8",
+        ".data": "lens$16"
+      }
+    },
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "0x800279E4",
+        ".sdata2": "0x801AA530",
+        ".data": "0x8012B218"
+      }
+    }
   }
 ]

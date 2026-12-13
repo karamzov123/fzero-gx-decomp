@@ -4,7 +4,6 @@
 #include "types.h"
 
 /* The two six-float kernels of the Jul 2003 Dolphin SDK's GXTransform.c: the projection upload and the
-
  * matrix or viewport copy. Retail evidence (PAL): GXSetProjection 0x8003A4C4, GXSetProjectionv 0x8003A568,
  * GXGetProjectionv 0x8003A5F4 and GXGetViewportv 0x8003A89C each move six f32 as three psq_l/psq_st pairs with
  * GQR 0, displacement forms MWCC does not emit from C; the CC0 Twilight Princess GXTransform.c has both as asm.
