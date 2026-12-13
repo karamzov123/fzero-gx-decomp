@@ -11700,7 +11700,7 @@
   {
    "symbol": "SIBusy",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147555612,
    "size": 32,
    "status": "matched",
@@ -11717,7 +11717,7 @@
   {
    "symbol": "SIIsChanBusy",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147555644,
    "size": 60,
    "status": "matched",
@@ -11734,7 +11734,7 @@
   {
    "symbol": "CompleteTransfer",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147555704,
    "size": 764,
    "status": "matched",
@@ -11751,7 +11751,7 @@
   {
    "symbol": "SIInterruptHandler",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147556468,
    "size": 836,
    "status": "matched",
@@ -11768,7 +11768,7 @@
   {
    "symbol": "SIEnablePollingInterrupt",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147557304,
    "size": 152,
    "status": "matched",
@@ -11785,7 +11785,7 @@
   {
    "symbol": "SIRegisterPollingHandler",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147557456,
    "size": 204,
    "status": "matched",
@@ -11802,7 +11802,7 @@
   {
    "symbol": "SIUnregisterPollingHandler",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147557660,
    "size": 244,
    "status": "matched",
@@ -11819,7 +11819,7 @@
   {
    "symbol": "SIInit",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147557904,
    "size": 180,
    "status": "matched",
@@ -11836,7 +11836,7 @@
   {
    "symbol": "__SITransfer",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147558084,
    "size": 524,
    "status": "matched",
@@ -11853,7 +11853,7 @@
   {
    "symbol": "SIGetStatus",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147558608,
    "size": 124,
    "status": "matched",
@@ -11870,7 +11870,7 @@
   {
    "symbol": "SISetCommand",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147558732,
    "size": 20,
    "status": "matched",
@@ -11887,7 +11887,7 @@
   {
    "symbol": "SITransferCommands",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147558752,
    "size": 16,
    "status": "matched",
@@ -11904,7 +11904,7 @@
   {
    "symbol": "SISetXY",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147558768,
    "size": 108,
    "status": "matched",
@@ -11921,7 +11921,7 @@
   {
    "symbol": "SIEnablePolling",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147558876,
    "size": 156,
    "status": "matched",
@@ -11938,7 +11938,7 @@
   {
    "symbol": "SIDisablePolling",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147559032,
    "size": 108,
    "status": "matched",
@@ -11955,7 +11955,7 @@
   {
    "symbol": "SIGetResponseRaw",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147559140,
    "size": 212,
    "status": "matched",
@@ -11972,7 +11972,7 @@
   {
    "symbol": "SIGetResponse",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147559352,
    "size": 196,
    "status": "matched",
@@ -11989,7 +11989,7 @@
   {
    "symbol": "AlarmHandler_SIBios",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147559548,
    "size": 140,
    "status": "matched",
@@ -12006,7 +12006,7 @@
   {
    "symbol": "SITransfer",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147559688,
    "size": 364,
    "status": "matched",
@@ -12023,7 +12023,7 @@
   {
    "symbol": "GetTypeCallback",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147560052,
    "size": 664,
    "status": "matched",
@@ -12040,7 +12040,7 @@
   {
    "symbol": "SIGetType",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147560716,
    "size": 452,
    "status": "matched",
@@ -12057,7 +12057,7 @@
   {
    "symbol": "SIGetTypeAsync",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147561168,
    "size": 316,
    "status": "matched",
@@ -12074,7 +12074,7 @@
   {
    "symbol": "SIDecodeType",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147561484,
    "size": 332,
    "status": "matched",
@@ -12091,7 +12091,7 @@
   {
    "symbol": "SIProbe",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147561816,
    "size": 36,
    "status": "matched",
@@ -12108,7 +12108,7 @@
   {
    "symbol": "fn_8001317C",
    "module": "main",
-   "unit": "dol/SIBios.c",
+   "unit": "dol/si/SIBios.c",
    "addr": 2147561852,
    "size": 344,
    "status": "matched",

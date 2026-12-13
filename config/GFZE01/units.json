@@ -810,7 +810,7 @@
   },
   {
     "module": "main",
-    "source": "dol/SIBios.c",
+    "source": "dol/si/SIBios.c",
     "symbols": [
       "SIBusy",
       "SIIsChanBusy",
