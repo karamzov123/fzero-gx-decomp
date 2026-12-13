@@ -1,6 +1,7 @@
 #ifndef DOLPHIN_CARD_CARDPRIV_H
 #define DOLPHIN_CARD_CARDPRIV_H
 
+#include "version.h"
 #include <dolphin/card.h>
 #include <dolphin/dsp.h>
 #include <dolphin/dvd.h>
@@ -106,7 +107,15 @@ s32 __CARDGetControlBlock(s32 chan, CARDControl **pcard);
 CARDDir *__CARDGetDirBlock(CARDControl *card);
 u16 *__CARDGetFatBlock(CARDControl *card);
 s32 __CARDGetFileNo(CARDControl *card, const char *fileName, s32 *pfileNo);
+#if VERSION == VERSION_PAL
+/* The PAL SDK (April 2003) replaces __CARDIsPublic with checks that know the global and company
+ * file attributes. */
+extern u8 __CARDPermMask;
+s32 __CARDIsWritable(CARDControl *card, CARDDir *ent);
+s32 __CARDIsReadable(CARDControl *card, CARDDir *ent);
+#else
 s32 __CARDIsPublic(CARDDir *ent);
+#endif
 void __CARDMountCallback(s32 chan, s32 result);
 s32 __CARDRead(s32 chan, u32 addr, s32 length, void *dst, CARDCallback callback);
 s32 __CARDReadSegment(s32 chan, CARDCallback callback);

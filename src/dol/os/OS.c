@@ -1,3 +1,4 @@
+#include "version.h"
 #include <dolphin/os.h>
 #include <dolphin/dvd.h>
 #include <dolphin/os/OSCache.h>
@@ -136,7 +137,11 @@ static DVDDriveInfo DriveInfo __attribute__((aligned(32)));
 
 static DVDCommandBlock __OSDriveBlock;
 
+#if VERSION == VERSION_PAL
+const char *__OSVersion = "<< Dolphin SDK - OS\trelease build: Jul 23 2003 11:27:16 (0x2301) >>";
+#else
 const char *__OSVersion = "<< Dolphin SDK - OS\trelease build: Mar 17 2003 04:20:41 (0x2301) >>";
+#endif
 
 OSTime __OSStartTime;
 BOOL __OSInIPL;
@@ -334,7 +339,8 @@ void OSInit(void) {
             __OSInitMemoryProtection();
         }
         OSReport("\nDolphin OS\n");
-        OSReport("Kernel built : %s %s\n", "Mar 17 2003", "04:20:41");
+        OSReport("Kernel built : %s %s\n", VERSION_SELECT("Mar 17 2003", "Jul 23 2003", "Mar 17 2003"),
+                 VERSION_SELECT("04:20:41", "11:27:16", "04:20:41"));
         OSReport("Console Type : ");
         if (BootInfo_801A6748 == ((void *)0) ||
             (inputConsoleType = BootInfo_801A6748->consoleType) == 0) {

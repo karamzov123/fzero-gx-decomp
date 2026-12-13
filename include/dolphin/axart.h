@@ -24,7 +24,8 @@ enum {
     AXART_TYPE_AUX_B_VOLUME_ENV,
     AXART_TYPE_VOLUME_MOD,
     AXART_TYPE_AUX_A_VOLUME_MOD,
-    AXART_TYPE_AUX_B_VOLUME_MOD
+    AXART_TYPE_AUX_B_VOLUME_MOD,
+    AXART_TYPE_LPF /* PAL library */
 };
 
 #define AXART_SINE_CNT 64
@@ -123,6 +124,13 @@ typedef struct AXART_VOLUME_MOD {
 typedef AXART_VOLUME_MOD AXART_AUXA_VOLUME_MOD;
 typedef AXART_VOLUME_MOD AXART_AUXB_VOLUME_MOD;
 
+typedef struct AXART_LPF {
+    AXART_ART art;
+    u32 initLPF;
+    u32 frequency;
+    u32 update;
+} AXART_LPF;
+
 typedef struct AXART_SOUND {
     struct AXART_SOUND *next;
     struct AXART_SOUND *prev;
@@ -156,6 +164,7 @@ f32 AXARTCents(s32 cents);
 void AXARTPitchEnv(AXART_PITCH_ENV *articulator);
 void AXARTVolumeEnv(AXART_VOLUME_ENV *articulator);
 void AXARTLfo(AXART_LFO *lfo);
+void AXARTLpf(AXART_LPF *articulator, AXVPB *axvpb);
 void AXARTSet3DDopplerScale(f32 scale);
 void AXARTSet3DDistanceScale(f32 scale);
 void AXART3DSound(AXART_3D *articulator);

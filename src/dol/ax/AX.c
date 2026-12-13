@@ -1,4 +1,5 @@
 /* dol/ax is built with the default flags: no per-unit extra_cflags (the five -inline on,noauto units match without it). */
+#include "version.h"
 #include <types.h>
 #include <dolphin/os/OSInterrupt.h>
 #include "types.h"
@@ -45,24 +46,49 @@ void fn_80020724(void) {
 }
 
 extern u32 OSRegisterVersion(const char *);
-extern u32 __AXAllocInit(u32);
-extern u32 __AXAuxInit(u32);
-extern u32 __AXClInit(u32);
-extern u32 __AXOutInit(u32);
-extern u32 __AXSPBInit(u32);
-extern u32 __AXVPBInit(u32);
+extern void __AXAllocInit(void);
+extern void __AXAuxInit(void);
+extern void __AXClInit(void);
+#if VERSION == VERSION_PAL
+extern void __AXOutInit(u32 outputBufferMode);
+#else
+extern void __AXOutInit(void);
+#endif
+extern void __AXSPBInit(void);
+extern void __AXVPBInit(void);
+#if VERSION == VERSION_PAL
+const char *__AXVersion = "<< Dolphin SDK - AX\trelease build: Jul 29 2003 16:15:36 (0x2301) >>";
+#else
 const char *__AXVersion = "<< Dolphin SDK - AX\trelease build: Mar 11 2003 11:19:39 (0x2301) >>";
+#endif
 
-u32 AXInit(void) {
-    u32 t0, t1, t2, t3, t4, t5;
-    t0 = OSRegisterVersion(__AXVersion);
-    t1 = __AXAllocInit(t0);
-    t2 = __AXVPBInit(t1);
-    t3 = __AXSPBInit(t2);
-    t4 = __AXAuxInit(t3);
-    t5 = __AXClInit(t4);
-    return __AXOutInit(t5);
+#if VERSION == VERSION_PAL
+void AXInitEx(u32 outputBufferMode);
+
+void AXInit(void) {
+    AXInitEx(0);
 }
+
+void AXInitEx(u32 outputBufferMode) {
+    OSRegisterVersion(__AXVersion);
+    __AXAllocInit();
+    __AXVPBInit();
+    __AXSPBInit();
+    __AXAuxInit();
+    __AXClInit();
+    __AXOutInit(outputBufferMode);
+}
+#else
+void AXInit(void) {
+    OSRegisterVersion(__AXVersion);
+    __AXAllocInit();
+    __AXVPBInit();
+    __AXSPBInit();
+    __AXAuxInit();
+    __AXClInit();
+    __AXOutInit();
+}
+#endif
 
 extern void __AXAllocQuit(void);
 extern void __AXVPBQuit(void);

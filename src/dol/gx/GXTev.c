@@ -44,8 +44,6 @@ void GXSetTevOp(GXTevStageID stage, GXTevMode mode) {
     gx->bpSentNot = ((GXBool)0);
 }
 
-#define SET_REG_FIELD_RLWIMI(reg, size, shift, val) \
-    ((reg) = __rlwimi((reg), (val), (shift), 32 - (shift) - (size), 31 - (shift)))
 
 void GXSetTevColorIn(s32 stage, s32 a, s32 b, s32 c, s32 d) {
     u32 reg = gx->tevc[stage];
@@ -108,8 +106,6 @@ void GXSetTevAlphaOp(s32 stage, s32 op, s32 bias, s32 scale, u8 clamp, s32 out_r
     gx->bpSentNot = 0;
 }
 
-#define SET_REG_FIELD(reg, size, shift, val) \
-    ((reg) = ((reg) & ~(((1 << (size)) - 1) << (shift))) | ((val) << (shift)))
 
 void GXSetTevColor(s32 id, GXColor color) {
     u32 reg_ra = 0;
@@ -163,126 +159,109 @@ void GXSetTevKColor(s32 id, GXColor color) {
 }
 
 void GXSetTevKColorSel(GXTevStageID stage, GXTevKColorSel sel) {
-    u32 *reg;
-    reg = &gx->tevKsel[stage >> 1];
+    u32* Kreg;
+
+    Kreg = &gx->tevKsel[stage >> 1];
     if (stage & 1) {
-        (*reg) = (*reg & ~(((1 << ((17 - 13 + 1))) - 1) << (31 - (13) - ((17 - 13 + 1)) + 1))) |
-                 ((int)(sel) << (31 - (13) - ((17 - 13 + 1)) + 1));
+        SET_REG_FIELD(*Kreg, 5, 14, sel);
     } else {
-        (*reg) = (*reg & ~(((1 << ((27 - 23 + 1))) - 1) << (31 - (23) - ((27 - 23 + 1)) + 1))) |
-                 ((int)(sel) << (31 - (23) - ((27 - 23 + 1)) + 1));
+        SET_REG_FIELD(*Kreg, 5, 4, sel);
     }
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (*reg);
-    ;
-    gx->bpSentNot = ((GXBool)0);
+
+    GX_WRITE_RAS_REG(*Kreg);
+    gx->bpSentNot = 0;
 }
 
 void GXSetTevKAlphaSel(GXTevStageID stage, GXTevKAlphaSel sel) {
-    u32 *reg;
-    reg = &gx->tevKsel[stage >> 1];
+    u32* Kreg;
+
+    Kreg = &gx->tevKsel[stage >> 1];
     if (stage & 1) {
-        (*reg) = (*reg & ~(((1 << ((12 - 8 + 1))) - 1) << (31 - (8) - ((12 - 8 + 1)) + 1))) |
-                 ((int)(sel) << (31 - (8) - ((12 - 8 + 1)) + 1));
+        SET_REG_FIELD(*Kreg, 5, 19, sel);
     } else {
-        (*reg) = (*reg & ~(((1 << ((22 - 18 + 1))) - 1) << (31 - (18) - ((22 - 18 + 1)) + 1))) |
-                 ((int)(sel) << (31 - (18) - ((22 - 18 + 1)) + 1));
+        SET_REG_FIELD(*Kreg, 5, 9, sel);
     }
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (*reg);
-    ;
-    gx->bpSentNot = ((GXBool)0);
+
+    GX_WRITE_RAS_REG(*Kreg);
+    gx->bpSentNot = 0;
 }
 
-void GXSetTevSwapMode(GXTevStageID stage, GXTevSwapSel rasSel, GXTevSwapSel texSel) {
-    u32 *reg = &gx->teva[stage];
-    (*reg) = (*reg & ~(((1 << ((31 - 30 + 1))) - 1) << (31 - (30) - ((31 - 30 + 1)) + 1))) |
-             ((int)(rasSel) << (31 - (30) - ((31 - 30 + 1)) + 1));
-    (*reg) = (*reg & ~(((1 << ((29 - 28 + 1))) - 1) << (31 - (28) - ((29 - 28 + 1)) + 1))) |
-             ((int)(texSel) << (31 - (28) - ((29 - 28 + 1)) + 1));
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (*reg);
-    ;
-    gx->bpSentNot = ((GXBool)0);
+void GXSetTevSwapMode(GXTevStageID stage, GXTevSwapSel ras_sel, GXTevSwapSel tex_sel) {
+    u32* pTevReg;
+
+    pTevReg = &gx->teva[stage];
+    SET_REG_FIELD(*pTevReg, 2, 0, ras_sel);
+    SET_REG_FIELD(*pTevReg, 2, 2, tex_sel);
+
+    GX_WRITE_RAS_REG(*pTevReg);
+    gx->bpSentNot = 0;
 }
 
-void GXSetTevSwapModeTable(GXTevSwapSel table, GXTevColorChan red, GXTevColorChan green, GXTevColorChan blue,
-                 GXTevColorChan alpha) {
-    u32 *reg;
-    reg = &gx->tevKsel[table << 1];
-    (*reg) = (*reg & ~(((1 << ((31 - 30 + 1))) - 1) << (31 - (30) - ((31 - 30 + 1)) + 1))) |
-             ((int)(red) << (31 - (30) - ((31 - 30 + 1)) + 1));
-    (*reg) = (*reg & ~(((1 << ((29 - 28 + 1))) - 1) << (31 - (28) - ((29 - 28 + 1)) + 1))) |
-             ((int)(green) << (31 - (28) - ((29 - 28 + 1)) + 1));
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (*reg);
-    ;
-    reg = &gx->tevKsel[(table << 1) + 1];
-    (*reg) = (*reg & ~(((1 << ((31 - 30 + 1))) - 1) << (31 - (30) - ((31 - 30 + 1)) + 1))) |
-             ((int)(blue) << (31 - (30) - ((31 - 30 + 1)) + 1));
-    (*reg) = (*reg & ~(((1 << ((29 - 28 + 1))) - 1) << (31 - (28) - ((29 - 28 + 1)) + 1))) |
-             ((int)(alpha) << (31 - (28) - ((29 - 28 + 1)) + 1));
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (*reg);
-    ;
-    gx->bpSentNot = ((GXBool)0);
+void GXSetTevSwapModeTable(GXTevSwapSel table, GXTevColorChan red, GXTevColorChan green, GXTevColorChan blue, GXTevColorChan alpha) {
+    u32* Kreg;
+    int index = table * 2;
+
+    Kreg = &gx->tevKsel[index];
+    SET_REG_FIELD(*Kreg, 2, 0, red);
+    SET_REG_FIELD(*Kreg, 2, 2, green);
+
+    GX_WRITE_RAS_REG(*Kreg);
+
+    Kreg = &gx->tevKsel[table * 2 + 1];
+    SET_REG_FIELD(*Kreg, 2, 0, blue);
+    SET_REG_FIELD(*Kreg, 2, 2, alpha);
+
+    GX_WRITE_RAS_REG(*Kreg);
+    gx->bpSentNot = 0;
 }
 
 void GXSetAlphaCompare(GXCompare comp0, u8 ref0, GXAlphaOp op, GXCompare comp1, u8 ref1) {
-    u32 reg = 0xF3000000;
-    (reg) = (reg & ~(((1 << ((31 - 24 + 1))) - 1) << (31 - (24) - ((31 - 24 + 1)) + 1))) |
-            ((int)(ref0) << (31 - (24) - ((31 - 24 + 1)) + 1));
-    (reg) = (reg & ~(((1 << ((23 - 16 + 1))) - 1) << (31 - (16) - ((23 - 16 + 1)) + 1))) |
-            ((int)(ref1) << (31 - (16) - ((23 - 16 + 1)) + 1));
-    (reg) = (reg & ~(((1 << ((15 - 13 + 1))) - 1) << (31 - (13) - ((15 - 13 + 1)) + 1))) |
-            ((int)(comp0) << (31 - (13) - ((15 - 13 + 1)) + 1));
-    (reg) = (reg & ~(((1 << ((12 - 10 + 1))) - 1) << (31 - (10) - ((12 - 10 + 1)) + 1))) |
-            ((int)(comp1) << (31 - (10) - ((12 - 10 + 1)) + 1));
-    (reg) = (reg & ~(((1 << ((9 - 8 + 1))) - 1) << (31 - (8) - ((9 - 8 + 1)) + 1))) |
-            ((int)(op) << (31 - (8) - ((9 - 8 + 1)) + 1));
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (reg);
-    ;
-    gx->bpSentNot = ((GXBool)0);
+    u32 reg;
+
+    reg = 0xF3000000;
+
+    SET_REG_FIELD(reg, 8, 0, ref0);
+    SET_REG_FIELD(reg, 8, 8, ref1);
+    SET_REG_FIELD(reg, 3, 16, comp0);
+    SET_REG_FIELD(reg, 3, 19, comp1);
+    SET_REG_FIELD(reg, 2, 22, op);
+
+    GX_WRITE_RAS_REG(reg);
+    gx->bpSentNot = 0;
 }
 
-void GXSetZTexture(GXZTexOp op, GXTexFmt format, u32 bias) {
-    u32 val1;
-    u32 val2;
-    u32 val3;
-    val1 = 0;
-    (val1) = (val1 & ~(((1 << ((31 - 8 + 1))) - 1) << (31 - (8) - ((31 - 8 + 1)) + 1))) |
-             ((int)(bias) << (31 - (8) - ((31 - 8 + 1)) + 1));
-    (val1) = (val1 & ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-             ((int)(0xF4) << (31 - (0) - ((7 - 0 + 1)) + 1));
-    val2 = 0;
-    switch (format) {
+void GXSetZTexture(GXZTexOp op, GXTexFmt fmt, u32 bias) {
+    u32 zenv0;
+    u32 zenv1;
+    u32 type;
+
+    zenv0 = 0;
+    SET_REG_FIELD(zenv0, 24, 0, bias);
+    SET_REG_FIELD(zenv0, 8, 24, 0xF4);
+
+    zenv1 = 0;
+    switch (fmt) {
     case GX_TF_Z8:
-        val3 = 0;
+        type = 0;
         break;
     case GX_TF_Z16:
-        val3 = 1;
+        type = 1;
         break;
     case GX_TF_Z24X8:
-        val3 = 2;
+        type = 2;
         break;
     default:
-        val3 = 2;
+        type = 2;
         break;
     }
-    (val2) = (val2 & ~(((1 << ((31 - 30 + 1))) - 1) << (31 - (30) - ((31 - 30 + 1)) + 1))) |
-             ((int)(val3) << (31 - (30) - ((31 - 30 + 1)) + 1));
-    (val2) = (val2 & ~(((1 << ((29 - 28 + 1))) - 1) << (31 - (28) - ((29 - 28 + 1)) + 1))) |
-             ((int)(op) << (31 - (28) - ((29 - 28 + 1)) + 1));
-    (val2) = (val2 & ~(((1 << ((7 - 0 + 1))) - 1) << (31 - (0) - ((7 - 0 + 1)) + 1))) |
-             ((int)(0xF5) << (31 - (0) - ((7 - 0 + 1)) + 1));
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (val1);
-    ;
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (val2);
-    ;
-    gx->bpSentNot = ((GXBool)0);
+
+    SET_REG_FIELD(zenv1, 2, 0, type);
+    SET_REG_FIELD(zenv1, 2, 2, op);
+    SET_REG_FIELD(zenv1, 8, 24, 0xF5);
+
+    GX_WRITE_RAS_REG(zenv0);
+    GX_WRITE_RAS_REG(zenv1);
+    gx->bpSentNot = 0;
 }
 
 static int lbl_8012B3B8[10] = {
@@ -290,55 +269,43 @@ static int lbl_8012B3B8[10] = {
 };
 
 void GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXChannelID color) {
+    u32* ptref;
+    u32 tmap;
+    u32 tcoord;
 
-    u32 *reg;
-    u32 tempMap;
-    u32 tempCoord;
-    reg = &gx->tref[stage / 2];
+    ptref = &gx->tref[stage / 2];
     gx->texmapId[stage] = map;
-    tempMap = map & ~0x100;
-    tempMap = (tempMap >= GX_MAX_TEXMAP) ? GX_TEXMAP0 : tempMap;
-    if (coord >= GX_MAXCOORD) {
-        tempCoord = GX_TEXCOORD0;
+
+    tmap = map & ~GX_TEX_DISABLE;
+    tmap = (tmap >= GX_MAX_TEXMAP) ? GX_TEXMAP0 : tmap;
+
+    if (coord >= GX_MAX_TEXCOORD) {
+        tcoord = GX_TEXCOORD0;
         gx->tevTcEnab = gx->tevTcEnab & ~(1 << stage);
     } else {
-        tempCoord = coord;
+        tcoord = coord;
         gx->tevTcEnab = gx->tevTcEnab | (1 << stage);
     }
+
     if (stage & 1) {
-        (*reg) = (*reg & ~(((1 << ((19 - 17 + 1))) - 1) << (31 - (17) - ((19 - 17 + 1)) + 1))) |
-                 ((int)(tempMap) << (31 - (17) - ((19 - 17 + 1)) + 1));
-        (*reg) = (*reg & ~(((1 << ((16 - 14 + 1))) - 1) << (31 - (14) - ((16 - 14 + 1)) + 1))) |
-                 ((int)(tempCoord) << (31 - (14) - ((16 - 14 + 1)) + 1));
-        (*reg) = (*reg & ~(((1 << ((12 - 10 + 1))) - 1) << (31 - (10) - ((12 - 10 + 1)) + 1))) |
-                 ((int)((color == GX_COLOR_NULL ? 7 : lbl_8012B3B8[color]))
-                  << (31 - (10) - ((12 - 10 + 1)) + 1));
-        (*reg) = (*reg & ~(((1 << ((13 - 13 + 1))) - 1) << (31 - (13) - ((13 - 13 + 1)) + 1))) |
-                 ((int)(((map != GX_TEXMAP_NULL) && !(map & 0x100)))
-                  << (31 - (13) - ((13 - 13 + 1)) + 1));
+        SET_REG_FIELD(*ptref, 3, 12, tmap);
+        SET_REG_FIELD(*ptref, 3, 15, tcoord);
+        SET_REG_FIELD(*ptref, 3, 19, (color == GX_COLOR_NULL) ? 7 : lbl_8012B3B8[color]);
+        SET_REG_FIELD(*ptref, 1, 18, (map != GX_TEXMAP_NULL && !(map & GX_TEX_DISABLE)));
     } else {
-        (*reg) = (*reg & ~(((1 << ((31 - 29 + 1))) - 1) << (31 - (29) - ((31 - 29 + 1)) + 1))) |
-                 ((int)(tempMap) << (31 - (29) - ((31 - 29 + 1)) + 1));
-        (*reg) = (*reg & ~(((1 << ((28 - 26 + 1))) - 1) << (31 - (26) - ((28 - 26 + 1)) + 1))) |
-                 ((int)(tempCoord) << (31 - (26) - ((28 - 26 + 1)) + 1));
-        (*reg) = (*reg & ~(((1 << ((24 - 22 + 1))) - 1) << (31 - (22) - ((24 - 22 + 1)) + 1))) |
-                 ((int)((color == GX_COLOR_NULL ? 7 : lbl_8012B3B8[color]))
-                  << (31 - (22) - ((24 - 22 + 1)) + 1));
-        (*reg) = (*reg & ~(((1 << ((25 - 25 + 1))) - 1) << (31 - (25) - ((25 - 25 + 1)) + 1))) |
-                 ((int)(((map != GX_TEXMAP_NULL) && !(map & 0x100)))
-                  << (31 - (25) - ((25 - 25 + 1)) + 1));
+        SET_REG_FIELD(*ptref, 3, 0, tmap);
+        SET_REG_FIELD(*ptref, 3, 3, tcoord);
+        SET_REG_FIELD(*ptref, 3, 7, (color == GX_COLOR_NULL) ? 7 : lbl_8012B3B8[color]);
+        SET_REG_FIELD(*ptref, 1, 6, (map != GX_TEXMAP_NULL && !(map & GX_TEX_DISABLE)));
     }
-    GXWGFifo.s8 = GX_FIFO_CMD_LOAD_BP_REG;
-    GXWGFifo.s32 = (*reg);
-    ;
-    gx->bpSentNot = ((GXBool)0);
+
+    GX_WRITE_RAS_REG(*ptref);
+    gx->bpSentNot = 0;
     gx->dirtyState |= 1;
 }
 
-void GXSetNumTevStages(u32 arg0) {
-    GXData *state = gx;
-    u32 value;
-    value = (state->genMode & 0xFFFFC3FF) | (((arg0 & 0xFF) - 1) << 10);
-    state->genMode = value;
-    state->dirtyState |= 4;
+void GXSetNumTevStages(u8 nStages) {
+
+    SET_REG_FIELD(gx->genMode, 4, 10, nStages - 1);
+    gx->dirtyState |= 4;
 }

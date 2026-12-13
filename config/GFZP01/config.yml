@@ -1,5 +1,9 @@
 detect_objects: true
 detect_strings: true
+extract:
+- symbol: lbl_80095EC0
+  header: assets/lbl_80095EC0.inc
+  header_type: raw
 hash: ab98630b653d009acd00699d2215dddb546d6b7f
 ldscript_template: config/GFZP01/ldscript.tpl
 modules:

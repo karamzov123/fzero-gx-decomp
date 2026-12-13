@@ -1,5 +1,6 @@
 /* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way). */
 #include "types.h"
+#include "version.h"
 #include "dolphin/gx.h"
 
 struct Mtx44Struct {
@@ -57,6 +58,8 @@ typedef struct {
     s8 unk0A;
 } RecC;
 
+#define SPACE_WIDTH VERSION_SELECT(8.0, 8.0, 12.0)
+
 extern u32 lbl_801A6D00[2];
 FontGlyph lbl_8015B940[128];
 
@@ -70,7 +73,9 @@ s32 (*lbl_801A66DC)(void);
 u8 lbl_801A66DB;
 u8 lbl_801A66DA;
 u8 lbl_801A66D9;
+#if VERSION != VERSION_JPN
 u8 lbl_801A66D8;
+#endif
 
 extern u32 GXLoadPosMtxImm(u32, u32);
 extern u32 GXSetTevColor(u32, GXColor);
@@ -128,6 +133,82 @@ void fn_80006914(void (*arg0)(void));
 void fn_8000691C(void);
 void fn_80006AEC(s32 (*arg0)(void));
 
+#if VERSION == VERSION_JPN
+char *lbl_80121F1C[2] = {
+    "The Disc Cover is open.",
+    "If you continue to play the game, please close the Disc Cover.",
+};
+
+char *lbl_801A63D8[2] = {
+    "Please insert",
+    "the F-ZERO GX Game Disc.",
+};
+
+char *lbl_801A63E0[2] = {
+    "Please insert",
+    "the F-ZERO GX Game Disc.",
+};
+
+char *lbl_80121FC8[5] = {
+    "The Game Disc could not be read.",
+    "",
+    "Please read",
+    "the Nintendo GameCube Instruction Booklet",
+    "for more information.",
+};
+
+char *lbl_80122030[6] = {
+    "An error has occurred.",
+    "",
+    "Press the POWER Button to turn off",
+    "the Nintendo GameCube.",
+    "",
+    "Follow the instructions in the Instruction Booklet.",
+};
+
+char *lbl_801A63EC[1] = {
+    "Now reading Game Disc.",
+};
+#endif
+
+#if VERSION != VERSION_USA
+/* Shift-JIS text, used when the console font is Japanese. */
+char *discCoverOpenJapanese[3] = {
+    "\x83\x66\x83\x42\x83\x58\x83\x4e\x83\x4a\x83\x6f\x81\x5b\x82\xaa\x8a\x4a\x82\xa2\x82\xc4\x82\xa2\x82\xdc\x82\xb7\x81\x42", /* The Disc Cover is open. */
+    "\x83\x51\x81\x5b\x83\x80\x82\xf0\x91\xb1\x82\xaf\x82\xe9\x8f\xea\x8d\x87\x82\xcd\x81\x41", /* If you want to continue the game, */
+    "\x83\x66\x83\x42\x83\x58\x83\x4e\x83\x4a\x83\x6f\x81\x5b\x82\xf0\x95\xc2\x82\xdf\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42", /* please close the Disc Cover. */
+};
+
+char *insertDiscJapanese[2] = {
+    "\x82\x65\x81\x7c\x82\x79\x82\x64\x82\x71\x82\x6e\x81\x40\x82\x66\x82\x77\x82\xcc", /* the F-ZERO GX */
+    "\x83\x66\x83\x42\x83\x58\x83\x4e\x82\xf0\x83\x5a\x83\x62\x83\x67\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42", /* Please insert the disc. */
+};
+
+char *wrongDiscJapanese[2] = {
+    "\x82\x65\x81\x7c\x82\x79\x82\x64\x82\x71\x82\x6e\x81\x40\x82\x66\x82\x77\x82\xcc", /* the F-ZERO GX */
+    "\x83\x66\x83\x42\x83\x58\x83\x4e\x82\xf0\x83\x5a\x83\x62\x83\x67\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42", /* Please insert the disc. */
+};
+
+char *discReadErrorJapanese[4] = {
+    "\x83\x66\x83\x42\x83\x58\x83\x4e\x82\xf0\x93\xc7\x82\xdf\x82\xdc\x82\xb9\x82\xf1\x82\xc5\x82\xb5\x82\xbd\x81\x42", /* The disc could not be read. */
+    "",
+    "\x82\xad\x82\xed\x82\xb5\x82\xad\x82\xcd\x81\x41\x96\x7b\x91\xcc\x82\xcc\x8e\xe6\x88\xb5\x90\xe0\x96\xbe\x8f\x91\x82\xf0", /* For details, the console Instruction Booklet */
+    "\x82\xa8\x93\xc7\x82\xdd\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42", /* please read. */
+};
+
+char *discFatalErrorJapanese[4] = {
+    "\x83\x47\x83\x89\x81\x5b\x82\xaa\x94\xad\x90\xb6\x82\xb5\x82\xdc\x82\xb5\x82\xbd\x81\x42", /* An error has occurred. */
+    "",
+    "\x96\x7b\x91\xcc\x82\xcc\x83\x70\x83\x8f\x81\x5b\x83\x7b\x83\x5e\x83\x93\x82\xf0\x89\x9f\x82\xb5\x82\xc4\x93\x64\x8c\xb9\x82\xf0\x82\x6e\x82\x65\x82\x65\x82\xc9\x82\xb5\x81\x41", /* Press the POWER Button to turn the power off, */
+    "\x96\x7b\x91\xcc\x82\xcc\x8e\xe6\x88\xb5\x90\xe0\x96\xbe\x8f\x91\x82\xcc\x8e\x77\x8e\xa6\x82\xc9\x8f\x5d\x82\xc1\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2\x81\x42", /* follow the console Instruction Booklet. */
+};
+
+char *readingDiscJapanese[1] = {
+    "\x83\x66\x83\x42\x83\x58\x83\x4e\x82\xf0\x93\xc7\x82\xf1\x82\xc5\x82\xa2\x82\xdc\x82\xb7\x81\x42", /* Reading the disc. */
+};
+#endif
+
+#if VERSION != VERSION_JPN
 char *lbl_80121F1C[3] = {
     "The Disc Cover is open.",
     "If you want to continue the game,",
@@ -161,9 +242,166 @@ char *lbl_80122030[5] = {
 };
 
 char *lbl_801A63EC[1] = {
-    "Reading the Game Disc.",
+    VERSION_SELECT("Reading the Game Disc.", "Reading the Game Disc...", NULL),
+};
+#endif
+
+#if VERSION == VERSION_PAL
+char *discCoverOpenGerman[3] = {
+    "Der Disc-Deckel ist ge\xF6" "ffnet.",
+    "Bitte den Disc-Deckel schlie\xDF" "en,",
+    "um mit dem Spiel fortzufahren.",
 };
 
+char *insertDiscGerman[2] = {
+    "Bitte lege die",
+    "F-ZERO GX Game Disc ein.",
+};
+
+char *wrongDiscGerman[2] = {
+    "Bitte lege die",
+    "F-ZERO GX Game Disc ein.",
+};
+
+char *discReadErrorGerman[4] = {
+    "Die Game Disc kann nicht gelesen werden.",
+    "",
+    "Bitte lesen Sie die Bedienungsanleitung, um",
+    "weitere Informationen zu erhalten.",
+};
+
+char *discFatalErrorGerman[4] = {
+    "Ein Fehler ist aufgetreten.",
+    "Bitte schalten Sie den Nintendo GameCube aus",
+    "und lesen Sie die Bedienungsanleitung,",
+    "um weitere Informationen zu erhalten.",
+};
+
+char *readingDiscGerman[1] = {
+    "Game Disc wird gelesen...",
+};
+
+char *discCoverOpenFrench[3] = {
+    "Le couvercle est ouvert.",
+    "Pour continuer \xE0 jouer,",
+    "veuillez fermer le couvercle.",
+};
+
+char *discCoverOpenSpanish[3] = {
+    "La tapa est\xE1 abierta.",
+    "Si quieres seguir jugando,",
+    "debes cerrar la tapa.",
+};
+
+char *discCoverOpenItalian[3] = {
+    "Il coperchio del disco \xE8 aperto.",
+    "Per continuare a giocare chiudi",
+    "il coperchio del disco.",
+};
+
+char *insertDiscFrench[1] = {
+    "Veuillez ins\xE9rer le disque F-ZERO GX.",
+};
+
+char *insertDiscSpanish[1] = {
+    "Coloca el disco de F-ZERO GX.",
+};
+
+char *insertDiscItalian[1] = {
+    "Inserisci il disco di gioco F-ZERO GX.",
+};
+
+char *wrongDiscFrench[1] = {
+    "Veuillez ins\xE9rer le disque F-ZERO GX.",
+};
+
+char *wrongDiscSpanish[1] = {
+    "Coloca el disco de F-ZERO GX.",
+};
+
+char *wrongDiscItalian[1] = {
+    "Inserisci il disco di gioco F-ZERO GX.",
+};
+
+char *discReadErrorFrench[5] = {
+    "La lecture du disque a \xE9" "chou\xE9.",
+    "",
+    "Veuillez vous r\xE9" "f\xE9rer au manuel",
+    "d'instructions Nintendo GameCube",
+    "pour de plus amples informations.",
+};
+
+char *discReadErrorSpanish[5] = {
+    "No se puede leer el disco.",
+    "",
+    "Consulta el manual de instrucciones",
+    "de Nintendo GameCube para",
+    "obtener m\xE1s informaci\xF3n.",
+};
+
+char *discReadErrorItalian[5] = {
+    "Impossibile leggere il disco di gioco.",
+    "",
+    "Per ulteriori indicazioni consulta",
+    "il manuale di istruzioni",
+    "del Nintendo GameCube.",
+};
+
+char *discFatalErrorFrench[4] = {
+    "Une erreur est survenue.",
+    "Eteignez la console et r\xE9" "f\xE9rez-vous",
+    "au manuel d'instructions Nintendo GameCube",
+    "pour de plus amples informations.",
+};
+
+char *discFatalErrorSpanish[4] = {
+    "Se ha producido un error.",
+    "Apaga la consola y consulta",
+    "el manual de instrucciones de Nintendo GameCube",
+    "para obtener m\xE1s informaci\xF3n.",
+};
+
+char *discFatalErrorItalian[4] = {
+    "Si \xE8 verificato un errore.",
+    "Spegni e consulta il manuale",
+    "di istruzioni del Nintendo GameCube",
+    "per ulteriori indicazioni.",
+};
+
+char *readingDiscFrench[1] = {
+    "Lecture du disque en cours...",
+};
+
+char *readingDiscSpanish[1] = {
+    "Leyendo el disco...",
+};
+
+char *readingDiscItalian[1] = {
+    "Lettura del disco di gioco in corso\x85",
+};
+#endif
+
+#if VERSION != VERSION_USA
+StringGroup discMessagesJapanese[6] = {
+    {discCoverOpenJapanese, 3},
+    {insertDiscJapanese, 2},
+    {wrongDiscJapanese, 2},
+    {discReadErrorJapanese, 4},
+    {discFatalErrorJapanese, 4},
+    {readingDiscJapanese, 1},
+};
+#endif
+
+#if VERSION == VERSION_JPN
+StringGroup lbl_8012205C[6] = {
+    {lbl_80121F1C, 2},
+    {lbl_801A63D8, 2},
+    {lbl_801A63E0, 2},
+    {lbl_80121FC8, 5},
+    {lbl_80122030, 6},
+    {lbl_801A63EC, 1},
+};
+#else
 StringGroup lbl_8012205C[6] = {
     {lbl_80121F1C, 3},
     {lbl_801A63D8, 2},
@@ -172,6 +410,45 @@ StringGroup lbl_8012205C[6] = {
     {lbl_80122030, 5},
     {lbl_801A63EC, 1},
 };
+#endif
+
+#if VERSION == VERSION_PAL
+StringGroup discMessagesGerman[6] = {
+    {discCoverOpenGerman, 3},
+    {insertDiscGerman, 2},
+    {wrongDiscGerman, 2},
+    {discReadErrorGerman, 4},
+    {discFatalErrorGerman, 4},
+    {readingDiscGerman, 1},
+};
+
+StringGroup discMessagesFrench[6] = {
+    {discCoverOpenFrench, 3},
+    {insertDiscFrench, 1},
+    {wrongDiscFrench, 1},
+    {discReadErrorFrench, 5},
+    {discFatalErrorFrench, 4},
+    {readingDiscFrench, 1},
+};
+
+StringGroup discMessagesSpanish[6] = {
+    {discCoverOpenSpanish, 3},
+    {insertDiscSpanish, 1},
+    {wrongDiscSpanish, 1},
+    {discReadErrorSpanish, 5},
+    {discFatalErrorSpanish, 4},
+    {readingDiscSpanish, 1},
+};
+
+StringGroup discMessagesItalian[6] = {
+    {discCoverOpenItalian, 3},
+    {insertDiscItalian, 1},
+    {wrongDiscItalian, 1},
+    {discReadErrorItalian, 5},
+    {discFatalErrorItalian, 4},
+    {readingDiscItalian, 1},
+};
+#endif
 
 static inline FontGlyph *find_glyph(s32 code) {
     FontGlyph *glyph = lbl_8015B940;
@@ -184,6 +461,94 @@ static inline FontGlyph *find_glyph(s32 code) {
     }
     return NULL;
 }
+
+#if VERSION == VERSION_PAL
+extern s32 lbl_801A66B4; /* console language */
+
+/* Adds the glyphs of one string that the cache does not hold yet. */
+static inline void CacheText(u8 *text) {
+    s32 count;
+    FontGlyph *glyph;
+    s32 i;
+    u8 *start;
+    u32 code;
+    u32 width;
+
+    count = lbl_801A66EC;
+    while (*text != 0) {
+        start = text;
+        if (fn_80006334(text)) {
+            code = *(u16 *)text;
+            text += 2;
+        } else {
+            code = *text;
+            text++;
+        }
+        if (code == 32) continue;
+        glyph = lbl_8015B940;
+        for (i = 0; i < count; i++, glyph++) {
+            if (glyph->code == code) break;
+        }
+        if (i < count) continue;
+        glyph->code = code;
+        glyph->image = OSAllocFromArenaLo(0x120, 32);
+        OSGetFontTexel(start, glyph->image, 0, 6, &width);
+        DCStoreRange(glyph->image, 0x120);
+        glyph->width = width;
+        count++;
+    }
+    lbl_801A66EC = count;
+}
+
+/* Builds the glyph cache from the messages of all five languages. */
+static void InitFontCache(void) {
+    StringGroup *group;
+    void *font;
+    void *temp;
+    u32 arena;
+    s32 groupIndex;
+    u32 language;
+    char **strings;
+    s32 stringIndex;
+
+    arena = OSGetArenaHi();
+    font = OSAllocFromArenaHi(0x10120, 32);
+    temp = OSAllocFromArenaHi(0x3000, 32);
+    OSLoadFont((OSFontHeader *)font, temp);
+    for (language = 0; language <= 4; language++) {
+        switch (language) {
+        case 0:
+            lbl_801A66F4 = lbl_8012205C;
+            lbl_801A66F0 = 6;
+            break;
+        case 1:
+            lbl_801A66F4 = discMessagesGerman;
+            lbl_801A66F0 = 6;
+            break;
+        case 2:
+            lbl_801A66F4 = discMessagesFrench;
+            lbl_801A66F0 = 6;
+            break;
+        case 3:
+            lbl_801A66F4 = discMessagesSpanish;
+            lbl_801A66F0 = 6;
+            break;
+        case 4:
+            lbl_801A66F4 = discMessagesItalian;
+            lbl_801A66F0 = 6;
+            break;
+        }
+        group = lbl_801A66F4;
+        for (groupIndex = 0; groupIndex < (s32)lbl_801A66F0; groupIndex++, group++) {
+            strings = group->lines;
+            for (stringIndex = 0; stringIndex < group->numStrings; stringIndex++, strings++) {
+                CacheText((u8 *)*strings);
+            }
+        }
+    }
+    OSSetArenaHi(arena);
+}
+#endif
 
 void fn_80005EDC(void) {
     GXColor color = {0, 255, 0, 255};
@@ -242,7 +607,7 @@ void fn_800060D8(f32 x, f32 y, f32 z, u8 *str) {
             str += 1;
         }
         if (code == 0x20) {
-            x += 8.0;
+            x += SPACE_WIDTH;
             continue;
         }
         glyph = find_glyph(code);
@@ -279,9 +644,129 @@ void fn_800060D8(f32 x, f32 y, f32 z, u8 *str) {
     }
 }
 
+#if VERSION == VERSION_PAL
+s32 get_text_width(u8 *str);
+
+static void show_message(s32 msg) {
+    StringGroup *group;
+    s32 i;
+
+    fn_80007B68();
+    switch (lbl_801A66B4) {
+    case 0:
+        lbl_801A66F4 = lbl_8012205C;
+        lbl_801A66F0 = 6;
+        break;
+    case 1:
+        lbl_801A66F4 = discMessagesGerman;
+        lbl_801A66F0 = 6;
+        break;
+    case 2:
+        lbl_801A66F4 = discMessagesFrench;
+        lbl_801A66F0 = 6;
+        break;
+    case 3:
+        lbl_801A66F4 = discMessagesSpanish;
+        lbl_801A66F0 = 6;
+        break;
+    case 4:
+        lbl_801A66F4 = discMessagesItalian;
+        lbl_801A66F0 = 6;
+        break;
+    }
+    if (msg >= 0) {
+        fn_80005EDC();
+        group = &lbl_801A66F4[msg];
+        for (i = 0; i < group->numStrings; i++) {
+            s32 width = get_text_width((u8 *)group->lines[i]);
+            f32 x = 320.0 - 0.5 * width;
+            f32 y = 240.0 - 0.5 * (24.0 * group->numStrings) + 24.0 * i;
+
+            fn_800060D8(x, y, 10.0f, (u8 *)group->lines[i]);
+        }
+    }
+    fn_8006FDEC();
+    fn_8006FEFC();
+    fn_8006FD1C();
+}
+
+s32 fn_80006334(u8 *arg0) {
+    if ((OSGetFontEncode() & 0xFFFF) == 1 && (*arg0 & 0x80)) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 get_text_width(u8 *str) {
+    s32 width = 0;
+    u32 code;
+    FontGlyph *glyph;
+
+    while (*str != 0) {
+        if (strcmp((char *)str, "\x81\x42") == 0) {
+            break;
+        }
+        if (strcmp((char *)str, "\x81\x41") == 0) {
+            break;
+        }
+        if (fn_80006334(str)) {
+            code = *(u16 *)str;
+            str += 2;
+        } else {
+            code = *str;
+            str += 1;
+        }
+        if (code == 0x20) {
+            width += SPACE_WIDTH;
+            continue;
+        }
+        glyph = find_glyph(code);
+        if (glyph != NULL) {
+            width += glyph->width;
+        }
+    }
+    return width;
+}
+#else
 s32 fn_80006334(u8 *arg0) {
     return ((*arg0 >> 7) & 0x1);
 }
+
+static inline u32 is_wide(u8 *str) {
+    return (*str >> 7) & 1;
+}
+
+static inline s32 get_text_width(u8 *str) {
+    s32 width = 0;
+    u32 code;
+    FontGlyph *glyph;
+
+    while (*str != 0) {
+        if (strcmp((char *)str, "\x81\x42") == 0) {
+            break;
+        }
+        if (strcmp((char *)str, "\x81\x41") == 0) {
+            break;
+        }
+        if (is_wide(str)) {
+            code = *(u16 *)str;
+            str += 2;
+        } else {
+            code = *str;
+            str += 1;
+        }
+        if (code == 0x20) {
+            width += SPACE_WIDTH;
+            continue;
+        }
+        glyph = find_glyph(code);
+        if (glyph != NULL) {
+            width += glyph->width;
+        }
+    }
+    return width;
+}
+#endif
 
 void fn_80006340(u32 arg0) {
     if ((s32)arg0 == -1) { return; }
@@ -297,6 +782,7 @@ u32 fn_80006354(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     return *(u32 *)(arg0 + 52);
 }
 
+#if VERSION != VERSION_PAL
 /* Builds the glyph cache for every string group. Written as a static helper:
  * its locals are inline-scope objects, which coalesce the allocation results
  * the way retail does (as plain locals of fn_800063AC they leave two copies). */
@@ -317,7 +803,7 @@ static inline void InitFontCache(void) {
     u32 arena;
 
     if ((OSGetFontEncode() & 0xFFFF) == 1) {
-        lbl_801A66F4 = lbl_8012205C;
+        lbl_801A66F4 = VERSION_SELECT(lbl_8012205C, lbl_8012205C, discMessagesJapanese);
         lbl_801A66F0 = 6;
     } else {
         lbl_801A66F4 = lbl_8012205C;
@@ -366,46 +852,21 @@ static inline void InitFontCache(void) {
     fn_80006914(fn_8000691C);
     fn_80006AEC(0);
 }
+#endif
 
 void fn_800063AC(u32 arg0, u32 arg1, u32 arg2) {
+#if VERSION == VERSION_PAL
+    lbl_801A66F4 = lbl_8012205C;
+    lbl_801A66F0 = 6;
+#endif
     InitFontCache();
+#if VERSION == VERSION_PAL
+    fn_80006914(fn_8000691C);
+    fn_80006AEC(0);
+#endif
 }
 
-static inline u32 is_wide(u8 *str) {
-    return (*str >> 7) & 1;
-}
-
-static inline s32 get_text_width(u8 *str) {
-    s32 width = 0;
-    u32 code;
-    FontGlyph *glyph;
-
-    while (*str != 0) {
-        if (strcmp((char *)str, "\x81\x42") == 0) {
-            break;
-        }
-        if (strcmp((char *)str, "\x81\x41") == 0) {
-            break;
-        }
-        if (is_wide(str)) {
-            code = *(u16 *)str;
-            str += 2;
-        } else {
-            code = *str;
-            str += 1;
-        }
-        if (code == 0x20) {
-            width += 8.0;
-            continue;
-        }
-        glyph = find_glyph(code);
-        if (glyph != NULL) {
-            width += glyph->width;
-        }
-    }
-    return width;
-}
-
+#if VERSION != VERSION_PAL
 static inline void show_message(s32 msg) {
     StringGroup *group;
     s32 i;
@@ -424,6 +885,7 @@ static inline void show_message(s32 msg) {
     fn_8006FEFC();
     fn_8006FD1C();
 }
+#endif
 
 static inline BOOL is_done(s32 status, s32 shown) {
     if (status == 0) {
@@ -448,9 +910,13 @@ void fn_8000659C(void) {
     do {
         status = DVDGetDriveStatus();
         if (status != -1) {
+#if VERSION != VERSION_JPN
             lbl_801A66D8 = 1;
+#endif
             lbl_801A66E0();
+#if VERSION != VERSION_JPN
             lbl_801A66D8 = 0;
+#endif
         }
         switch (status) {
         case 4:
@@ -568,6 +1034,8 @@ void fn_80006AEC(s32 (*arg0)(void)) {
     lbl_801A66DC = arg0;
 }
 
+#if VERSION != VERSION_JPN
 u8 fn_80006AF4(void) {
     return lbl_801A66D8;
 }
+#endif

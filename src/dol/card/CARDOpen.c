@@ -24,15 +24,56 @@ BOOL __CARDCompareFileName(CARDDir *ent, const char *fileName) {
 }
 
 s32 __CARDAccess(CARDControl *card, CARDDir *ent) {
+#if VERSION == VERSION_PAL
+    const DVDDiskID *diskID = card->diskID;
+
+    if (ent->gameName[0] == 0xFF)
+        return -4;
+    if (diskID == &lbl_80177B80 ||
+        (memcmp(ent->gameName, diskID->gameName, sizeof(ent->gameName)) == 0 &&
+         memcmp(ent->company, diskID->company, sizeof(ent->company)) == 0))
+        return 0;
+#else
     if (ent->gameName[0] == 0xFF)
         return -4;
     if (card->diskID == &lbl_80177B80 ||
         (memcmp(ent->gameName, card->diskID->gameName, sizeof(ent->gameName)) == 0 &&
          memcmp(ent->company, card->diskID->company, sizeof(ent->company)) == 0))
         return 0;
+#endif
     return -10;
 }
 
+#if VERSION == VERSION_PAL
+s32 __CARDIsWritable(CARDControl *card, CARDDir *ent) {
+    const DVDDiskID *diskID = card->diskID;
+    s32 result;
+    u8 perm;
+
+    result = __CARDAccess(card, ent);
+    if (result == -10) {
+        perm = ent->permission & __CARDPermMask;
+        if ((perm & 0x20) &&
+            (memcmp(ent->gameName, lbl_80177B80.gameName, sizeof(ent->gameName)) == 0 &&
+             memcmp(ent->company, lbl_80177B80.company, sizeof(ent->company)) == 0)) {
+            return 0;
+        } else if ((perm & 0x40) &&
+                   (memcmp(ent->gameName, lbl_80177B80.gameName, sizeof(ent->gameName)) == 0 &&
+                    memcmp(ent->company, diskID->company, sizeof(ent->company)) == 0)) {
+            return 0;
+        }
+    }
+    return result;
+}
+
+s32 __CARDIsReadable(CARDControl *card, CARDDir *ent) {
+    s32 result = __CARDIsWritable(card, ent);
+    if (result == -10 && (ent->permission & 4)) {
+        return 0;
+    }
+    return result;
+}
+#else
 s32 __CARDIsPublic(CARDDir *ent) {
     if (ent->gameName[0] == 0xFF)
         return -4;
@@ -40,6 +81,7 @@ s32 __CARDIsPublic(CARDDir *ent) {
         return 0;
     return -10;
 }
+#endif
 
 s32 __CARDGetFileNo(CARDControl *card, const char *fileName, s32 *pfileNo) {
     CARDDir *dir;

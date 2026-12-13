@@ -9,7 +9,6 @@ typedef struct FifoBackup {
 } FifoBackup;
 
 FifoBackup lbl_801783A0;
-extern volatile u32 *__piReg; /* hardware register */
 struct __GXFifoObj *lbl_801A6C28;
 
 extern struct __GXFifoObj *GXGetCPUFifo(void);
@@ -36,7 +35,7 @@ void GXBeginDisplayList(void *start, u32 size) {
         __GXSetDirtyState();
     }
     if (gx->dlSaveContext != 0) {
-        memcpy(&lbl_801783A0.gx, gx, 0x4f8);
+        memcpy(&lbl_801783A0.gx, gx, sizeof(GXData));
     }
     InitFifoBase(&lbl_801783A0.fifo, start, size);
     gx->inDispList = 1;
@@ -53,13 +52,13 @@ u32 GXEndDisplayList(void) {
     if (gx->dirtyState != 0) {
         __GXSetDirtyState();
     }
-    flag = (__piReg[5] >> 26) & 1;
+    flag = (GX_GET_PI_REG(5) >> 26) & 1;
     __GXSaveCPUFifoAux(&lbl_801783A0.fifo);
     GXSetCPUFifo(lbl_801A6C28);
     if (gx->dlSaveContext != 0) {
         enabled = OSDisableInterrupts();
         saved = gx->cpEnable;
-        memcpy(gx, &lbl_801783A0.gx, 0x4f8);
+        memcpy(gx, &lbl_801783A0.gx, sizeof(GXData));
         gx->cpEnable = saved;
         OSRestoreInterrupts(enabled);
     }
@@ -70,14 +69,17 @@ u32 GXEndDisplayList(void) {
     return 0;
 }
 
-void GXCallDisplayList(void *list, u32 nbytes) {
+void GXCallDisplayList(void* list, u32 nbytes) {
+
     if (gx->dirtyState != 0) {
         __GXSetDirtyState();
     }
-    if (*(u32 *)gx == 0) {
+
+    if (*(u32*)&gx->vNumNot == 0) {  // checks both vNum and bpSent
         __GXSendFlushPrim();
     }
-    GXWGFifo.u8 = 0x40;
-    GXWGFifo.u32 = (u32)list;
-    GXWGFifo.u32 = nbytes;
+
+    GX_WRITE_U8(GX_CMD_CALL_DL);
+    GX_WRITE_U32(list);
+    GX_WRITE_U32(nbytes);
 }

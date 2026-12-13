@@ -25,6 +25,9 @@ s32 __CARDSetStatusExAsync(s32 chan, s32 fileNo, fn_8003043C_Entry *src, CARDCal
 
 /* --- dol/CARDNet.c --- */
 u16 __CARDVendorID = 0xFFFF;
+#if VERSION == VERSION_PAL
+u8 __CARDPermMask = 0x1C;
+#endif
 
 s32 CARDGetSerialNo(s32 chan, u64 *serialNo) {
     CARDControl *card;
@@ -54,13 +57,33 @@ struct fn_80030754_Local {
 };
 extern s32 __CARDGetStatusEx(s32 chan, s32 fileNo, void *stat);
 
+#if VERSION == VERSION_PAL
+#define CARDCheckAttr(attr, flag) ((u32)((attr) & (flag)) != 0)
+#endif
+
 s32 CARDSetAttributesAsync(s32 chan, s32 fileNo, u8 attr, CARDCallback callback) {
     struct fn_80030754_Local local;
     s32 result;
+#if VERSION == VERSION_PAL
+    if (attr & ~__CARDPermMask) {
+        return -10;
+    }
+#endif
     result = __CARDGetStatusEx(chan, fileNo, &local);
     if (result < 0) {
         return result;
     }
+#if VERSION == VERSION_PAL
+    if ((CARDCheckAttr(local.unk_34, 0x20) && !CARDCheckAttr(attr, 0x20)) ||
+        (CARDCheckAttr(local.unk_34, 0x40) && !CARDCheckAttr(attr, 0x40))) {
+        return -10;
+    }
+    if ((CARDCheckAttr(attr, 0x20) && CARDCheckAttr(attr, 0x40)) ||
+        (CARDCheckAttr(attr, 0x20) && CARDCheckAttr(local.unk_34, 0x40)) ||
+        (CARDCheckAttr(attr, 0x40) && CARDCheckAttr(local.unk_34, 0x20))) {
+        return -10;
+    }
+#endif
     local.unk_34 = attr;
     return __CARDSetStatusExAsync(chan, fileNo, (fn_8003043C_Entry *)&local, callback);
 }

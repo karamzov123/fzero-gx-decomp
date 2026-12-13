@@ -704,9 +704,15 @@
       "CARDSetAttributesAsync"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "0x80032714",
+        ".sdata": "0x801A99D0"
+      }
+    }
   },
   {
     "module": "main",
@@ -721,9 +727,14 @@
       "__CARDIsOpened"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "CreateCallbackFat"
+      }
+    }
   },
   {
     "module": "main",
@@ -776,7 +787,10 @@
       "MWTRACE"
     ],
     "status": "matching",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true,
     "mw_version": "GC/2.0p1"
   },
@@ -801,7 +815,7 @@
       "OSRegisterVersion"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
     "collapsed": true
@@ -851,7 +865,7 @@
       "SIGetTypeString"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": []
   },
@@ -914,7 +928,9 @@
       "-sdata",
       "0",
       "-sdata2",
-      "0"
+      "0",
+      "-use_lmw_stmw",
+      "on"
     ],
     "collapsed": true
   },
@@ -926,7 +942,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {
@@ -938,7 +957,11 @@
       "TRK_fill_mem"
     ],
     "status": "matching",
-    "mw_version": "GC/1.3.2"
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ]
   },
   {
     "module": "main",
@@ -947,7 +970,7 @@
       "TRK_main"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-str",
@@ -955,7 +978,9 @@
       "-sdata",
       "0",
       "-sdata2",
-      "0"
+      "0",
+      "-use_lmw_stmw",
+      "on"
     ]
   },
   {
@@ -983,9 +1008,15 @@
       "VIGetDTVStatus"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "ClampStick",
+        ".sbss": "Initialized"
+      }
+    }
   },
   {
     "module": "main",
@@ -2489,10 +2520,15 @@
       "AXQuit"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "__AXGetStackHead"
+      }
+    }
   },
   {
     "module": "main",
@@ -2747,7 +2783,7 @@
       "fn_8000591C"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [],
     "collapsed": true,
@@ -2756,6 +2792,14 @@
         ".text": [
           "main"
         ]
+      }
+    },
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "fn_80005A08",
+        ".data": "lbl_80095EC0",
+        ".sbss": "lbl_801A66D0",
+        ".sdata2": "lbl_801A6E58"
       }
     }
   },
@@ -2792,13 +2836,37 @@
       "fn_80006AF4"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-fp_contract",
       "off"
     ],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "fn_80006AFC",
+        ".data": "lbl_801220C0",
+        ".sdata": "lbl_801A63F8",
+        ".sbss": "lbl_801A66F8"
+      },
+      "GFZP01": {
+        ".text": "fn_80006AFC",
+        ".data": "lbl_801220C0",
+        ".sdata": "lbl_801A63F8"
+      }
+    },
+    "split_start_for": {
+      "GFZJ01": {
+        ".sdata": "lbl_80121F1C",
+        ".sbss": "lbl_801A66D9"
+      },
+      "GFZP01": {
+        ".text": "InitFontCache",
+        ".data": "rgn_80123DA0",
+        ".sdata": "insertDiscJapanese"
+      }
+    }
   },
   {
     "module": "main",
@@ -3099,16 +3167,23 @@
       "__AXOutAiCallback",
       "__AXDSPInitCallback",
       "__AXDSPResumeCallback",
-      "cbForCancelAllSync",
+      "__AXDSPDoneCallback",
       "__AXOutInitDSP",
       "__AXOutInit",
       "__AXOutQuit",
       "AXRegisterCallback"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "__AXGetStudio",
+        ".bss": "lbl_80164D20",
+        ".sbss": "lbl_801A6B38"
+      }
+    }
   },
   {
     "module": "main",
@@ -3128,7 +3203,7 @@
     "source": "dol/ax/AXComp.c",
     "symbols": [],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": []
   },
@@ -3137,7 +3212,7 @@
     "source": "dol/ax/DSPCode.c",
     "symbols": [],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": []
   },
@@ -3178,10 +3253,17 @@
       "AXSetVoiceAdpcmLoop"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "__AXGetCurrentProfile",
+        ".bss": "lbl_80176160",
+        ".sdata2": "lbl_801A6F80"
+      }
+    }
   },
   {
     "module": "main",
@@ -3204,13 +3286,19 @@
       "AXARTInitArtVolumeMod"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [
       "-fp_contract",
       "off"
     ],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "AXARTServiceSound",
+        ".data": "jumptable_80129598"
+      }
+    }
   },
   {
     "module": "main",
@@ -3280,13 +3368,19 @@
       "AXARTAddArticulator"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [
       "-fp_contract",
       "off"
     ],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "AXARTCents",
+        ".data": "lbl_801295E0"
+      }
+    }
   },
   {
     "module": "main",
@@ -3300,10 +3394,15 @@
       "AXFXChorusCallback"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "AXFXDelayCallback"
+      }
+    }
   },
   {
     "module": "main",
@@ -3315,10 +3414,15 @@
       "AXFXDelayShutdown"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "__AXFXAllocFunction"
+      }
+    }
   },
   {
     "module": "main",
@@ -3333,10 +3437,15 @@
       "AXFXReverbHiCallback"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "ReverbSTDCreate"
+      }
+    }
   },
   {
     "module": "main",
@@ -3350,13 +3459,18 @@
       "AXFXReverbStdCallback"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [
       "-fp_contract",
       "off"
     ],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "do_src1"
+      }
+    }
   },
   {
     "module": "main",
@@ -3428,7 +3542,7 @@
       "OnReset_CARDBios"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true
   },
@@ -3516,9 +3630,14 @@
       "CARDRead"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "WriteCallback_CARDWrite"
+      }
+    }
   },
   {
     "module": "main",
@@ -3541,9 +3660,14 @@
       "CARDSetStatus"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "CARDRenameAsync"
+      }
+    }
   },
   {
     "module": "main",
@@ -3553,10 +3677,15 @@
       "__CARDSetStatusExAsync"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "CARDGetSerialNo"
+      }
+    }
   },
   {
     "module": "main",
@@ -3593,7 +3722,7 @@
       "lbl_80095EC0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "data": true,
     "mw_version": null,
     "extra_cflags": []
@@ -3616,7 +3745,7 @@
       "lbl_801319E0"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "data": true,
     "mw_version": null,
     "extra_cflags": []
@@ -3628,7 +3757,7 @@
       "lbl_801A6D30"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01"],
     "data": true,
     "mw_version": null,
     "extra_cflags": []
@@ -3671,7 +3800,7 @@
       "DSPAssertTask"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
     "collapsed": true
@@ -3745,7 +3874,12 @@
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"]
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "__DVDClearWaitingQueue"
+      }
+    }
   },
   {
     "module": "main",
@@ -3781,7 +3915,7 @@
       "DVDGetTransferredSize"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true
   },
@@ -3811,8 +3945,13 @@
       "__DVDLowSetWAType"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
-    "mw_version": "GC/1.2.5n"
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
+    "mw_version": "GC/1.2.5n",
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "__DVDFSInit"
+      }
+    }
   },
   {
     "module": "main",
@@ -3893,7 +4032,7 @@
       "AXGetMode"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": []
   },
@@ -3906,7 +4045,7 @@
       "AXFXSetHooks"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true
   },
@@ -3944,7 +4083,7 @@
       "fn_8003BD78"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
     "collapsed": true
@@ -4176,9 +4315,19 @@
       "__ieee754_acos"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "collapsed": true,
-    "mw_version": "GC/2.0p1"
+    "mw_version": "GC/2.0p1",
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "__ieee754_log",
+        ".sdata2": "lbl_801A7598"
+      },
+      "GFZJ01": {
+        ".text": "__ieee754_log",
+        ".sdata2": "lbl_801A7598"
+      }
+    }
   },
   {
     "module": "main",
@@ -4187,9 +4336,17 @@
       "__ieee754_pow"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "__ieee754_rem_pio2"
+      },
+      "GFZJ01": {
+        ".text": "__ieee754_rem_pio2"
+      }
+    }
   },
   {
     "module": "main",
@@ -4322,7 +4479,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {
@@ -4333,7 +4493,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": []
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ]
   },
   {
     "module": "main",
@@ -4343,7 +4506,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": []
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ]
   },
   {
     "module": "main",
@@ -4354,7 +4520,10 @@
       "MWInitializeCriticalSection"
     ],
     "status": "matching",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true,
     "mw_version": "GC/2.0p1"
   },
@@ -4427,10 +4596,15 @@
       "GXSetNumTexGens"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXSetMisc"
+      }
+    }
   },
   {
     "module": "main",
@@ -4446,13 +4620,18 @@
       "__GXFlushTextureState"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
     "extra_cflags": [
       "-inline",
       "on,noauto"
-    ]
+    ],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXSetTevOp"
+      }
+    }
   },
   {
     "source": "dol/gx/GXDisplayList.c",
@@ -4465,7 +4644,12 @@
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"]
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
+    "split_next_for": {
+      "GFZP01": {
+        ".bss": "lbl_801788C0"
+      }
+    }
   },
   {
     "source": "dol/gx/GXDraw.c",
@@ -4476,7 +4660,12 @@
     ],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
-    "status": "matching"
+    "status": "matching",
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "0x8003A2B8"
+      }
+    }
   },
   {
     "module": "main",
@@ -4503,10 +4692,15 @@
       "GXGetGPFifo"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
-    "extra_cflags": []
+    "extra_cflags": [],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "0x800342B0"
+      }
+    }
   },
   {
     "module": "main",
@@ -4528,9 +4722,15 @@
       "GXClearBoundingBox"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXInitLightSpot",
+        ".sdata2": "lbl_801A7088"
+      }
+    }
   },
   {
     "module": "main",
@@ -4547,9 +4747,14 @@
       "__GXSetGenMode"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXAdjustForOverscan"
+      }
+    }
   },
   {
     "source": "dol/gx/GXInit.c",
@@ -4582,10 +4787,15 @@
       "GXSetChanCtrl"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXGetTexBufferSize"
+      }
+    }
   },
   {
     "module": "main",
@@ -4615,10 +4825,15 @@
       "__GXPEInit"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "__GXSetDirtyState"
+      }
+    }
   },
   {
     "module": "main",
@@ -4632,7 +4847,7 @@
       "GXReadXfRasMetric"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
     "collapsed": true
@@ -4655,10 +4870,15 @@
       "GXSetFieldMode"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXDrawCylinder"
+      }
+    }
   },
   {
     "source": "dol/gx/GXStubs.c",
@@ -4693,9 +4913,14 @@
       "GXSetNumTevStages"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXSetFog"
+      }
+    }
   },
   {
     "module": "main",
@@ -4724,13 +4949,18 @@
       "__GXSetTmemConfig"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
     "extra_cflags": [
       "-inline",
       "on,noauto"
-    ]
+    ],
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "GXSetTevIndirect"
+      }
+    }
   },
   {
     "module": "main",
@@ -4981,10 +5211,21 @@
       "DecrementerExceptionHandler"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_start_for": {
+      "GFZP01": {
+        ".data": "ResetFunctionInfo_OSAlarm"
+      }
+    },
+    "split_next_for": {
+      "GFZP01": {
+        ".data": "0x80125068",
+        ".text": "OSGetArenaHi"
+      }
+    }
   },
   {
     "module": "main",
@@ -5152,10 +5393,16 @@
       "OSGetResetCode"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "__OSResetSWInterruptHandler",
+        ".sbss": "lbl_801A67D8"
+      }
+    }
   },
   {
     "module": "main",
@@ -5166,7 +5413,7 @@
       "OSGetResetSwitchState"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true
   },
@@ -5191,10 +5438,15 @@
       "OSSetWirelessID"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.2.5n",
     "collapsed": true,
-    "pool": {}
+    "pool": {},
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "SystemCallVector"
+      }
+    }
   },
   {
     "module": "main",
@@ -5316,8 +5568,14 @@
       "AIRegisterDMACallback"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
-    "mw_version": "GC/1.2.5n"
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
+    "mw_version": "GC/1.2.5n",
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "AIInitDMA",
+        ".sbss": "lbl_801A69A0"
+      }
+    }
   },
   {
     "module": "main",
@@ -5380,7 +5638,7 @@
       "parse_format"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZP01"],
     "mw_version": "GC/2.6",
     "extra_cflags": [
       "-use_lmw_stmw",
@@ -5441,7 +5699,7 @@
       "fn_80008E30"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "split_end_for": {
       "GFZJ01": {
         ".text": "fn_80008E30"
@@ -5449,7 +5707,13 @@
     },
     "mw_version": "GC/2.5",
     "extra_cflags": [],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "OSAllocFromHeap",
+        ".sdata2": "0x801AA438"
+      }
+    }
   },
   {
     "module": "main",
@@ -5460,13 +5724,18 @@
       "ftell"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-inline",
       "auto,deferred"
     ],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "wcstombs"
+      }
+    }
   },
   {
     "module": "main",
@@ -5584,7 +5853,7 @@
       "__prep_buffer"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-use_lmw_stmw",
@@ -5592,7 +5861,12 @@
       "-inline",
       "auto,deferred"
     ],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "__end_critical_region"
+      }
+    }
   },
   {
     "module": "main",
@@ -5678,7 +5952,7 @@
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZP01"],
-    "mw_version": "GC/1.3.2",
+    "mw_version": "GC/2.6",
     "extra_cflags": [
       "-inline",
       "auto,deferred"
@@ -6011,7 +6285,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {
@@ -6043,7 +6320,9 @@
       "-sdata",
       "0",
       "-sdata2",
-      "0"
+      "0",
+      "-use_lmw_stmw",
+      "on"
     ],
     "collapsed": true
   },
@@ -6082,7 +6361,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {
@@ -6098,15 +6380,22 @@
       "EnableMetroTRKInterrupts"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-sdata",
       "0",
       "-sdata2",
-      "0"
+      "0",
+      "-use_lmw_stmw",
+      "on"
     ],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZP01": {
+        ".text": "TRK_main"
+      }
+    }
   },
   {
     "module": "main",
@@ -6132,7 +6421,9 @@
       "-sdata",
       "0",
       "-sdata2",
-      "0"
+      "0",
+      "-use_lmw_stmw",
+      "on"
     ],
     "collapsed": true
   },
@@ -6152,7 +6443,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {
@@ -6170,7 +6464,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.2.5",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {
@@ -6208,7 +6505,10 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {
@@ -6221,7 +6521,9 @@
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-str",
-      "reuse,readonly"
+      "reuse,readonly",
+      "-use_lmw_stmw",
+      "on"
     ],
     "collapsed": true
   },
@@ -6280,7 +6582,7 @@
       "OutputData"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-sdata",
@@ -6292,7 +6594,15 @@
       "-use_lmw_stmw",
       "on"
     ],
-    "collapsed": true
+    "collapsed": true,
+    "split_resize_for": {
+      "GFZP01": {
+        ".text": [
+          "TRKDoWriteMemory",
+          "TRKDoReadMemory"
+        ]
+      }
+    }
   },
   {
     "module": "main",
@@ -6307,7 +6617,11 @@
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
-    "collapsed": true
+    "collapsed": true,
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ]
   },
   {
     "module": "main",
@@ -6324,7 +6638,9 @@
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-str",
-      "readonly"
+      "readonly",
+      "-use_lmw_stmw",
+      "on"
     ],
     "collapsed": true
   },
@@ -6384,14 +6700,10 @@
       "TRKTargetAccessDefault",
       "TRKTargetReadInstruction",
       "TRKTargetAccessMemory",
-      "TRKValidMemory32",
-      "TRKAccessFile",
-      "TRKOpenFile",
-      "TRKCloseFile",
-      "TRKPositionFile"
+      "TRKValidMemory32"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-sdata",
@@ -6403,7 +6715,30 @@
       "-use_lmw_stmw",
       "on"
     ],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "TRKAccessFile"
+      },
+      "GFZP01": {
+        ".text": "TRKAccessFile"
+      }
+    }
+  },
+  {
+    "module": "main",
+    "source": "dol/trk/targsupp.c",
+    "symbols": [
+      "TRKAccessFile",
+      "TRKOpenFile",
+      "TRKCloseFile",
+      "TRKPositionFile"
+    ],
+    "status": "matching",
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
+    "mw_version": null,
+    "extra_cflags": [],
+    "asm": true
   },
   {
     "module": "main",
@@ -6413,9 +6748,12 @@
       "usr_puts_serial"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZJ01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
-    "extra_cflags": [],
+    "extra_cflags": [
+      "-use_lmw_stmw",
+      "on"
+    ],
     "collapsed": true
   },
   {

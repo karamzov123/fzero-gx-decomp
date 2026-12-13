@@ -1,3 +1,4 @@
+/* Built with -use_lmw_stmw on (MetroTRK's library setting, on every C unit in src/dol/trk). */
 #include "types.h"
 
 typedef int DSError;

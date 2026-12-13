@@ -1,3 +1,4 @@
+#include "version.h"
 #include <dolphin/types.h>
 #include <dolphin/os.h>
 #include <dolphin/os/OSAlarm.h>
@@ -407,6 +408,9 @@ s32 DVDLowBreak(void) {
 DVDLowCallback DVDLowClearCallback() {
     DVDLowCallback old;
     __DIRegs[1] = 0;
+#if VERSION == VERSION_PAL
+    WaitingCoverClose = 0;
+#endif
     old = Callback;
     Callback = ((void *)0);
     return old;
@@ -419,3 +423,15 @@ void __DVDLowSetWAType(u32 arg0, u32 arg1) {
     WorkAroundSeekLocation = (arg1 + 0);
     OSRestoreInterrupts(t0);
 }
+
+#if VERSION == VERSION_PAL
+BOOL __DVDLowTestAlarm(OSAlarm *alarm) {
+    if (alarm == &AlarmForBreak) {
+        return TRUE;
+    }
+    if (alarm == &AlarmForTimeout) {
+        return TRUE;
+    }
+    return FALSE;
+}
+#endif

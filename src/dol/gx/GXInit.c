@@ -7,23 +7,7 @@
 /* WARNING: compiler-diff device, not original code: peephole off for the whole file (the other GX files build with the -O4,p default); removing every peephole pragma differs over 2821 dump lines */
 #pragma peephole off
 
-
-
-typedef enum _GXCITexFmt {
-    GX_TF_C4 = 0x8,
-    GX_TF_C8 = 0x9,
-    GX_TF_C14X2 = 0xA,
-} GXCITexFmt;
-
-
-
-
-
-
-
-
 GXTexFmt GXGetTexObjFmt(const GXTexObj *to);
-
 
 GXTexRegion *__GXDefaultTexRegionCallback(const GXTexObj *t_obj, GXTexMapID unused) {
     GXTexFmt fmt = GXGetTexObjFmt(t_obj);
@@ -46,10 +30,10 @@ extern u32 PPCMfhid2(void);
 extern u32 __GXFifoInit(void);
 void __GXInitGX(void);
 const char *__GXVersion = "<< Dolphin SDK - GX\trelease build: Feb  7 2003 04:01:13 (0x2301) >>";
-u32 __piReg = 0;
-volatile u16 *__cpReg = 0; /* hardware register */
-u32 __peReg = 0;
-u32 __memReg = 0;
+void *__piReg = 0;
+void *__cpReg = 0;
+void *__peReg = 0;
+void *__memReg = 0;
 static u8 gxData[1272];
 static GXFifoObj FifoObj;
 GXData *const gx = (GXData *)gxData;
@@ -68,15 +52,11 @@ extern void __GXSetTmemConfig(u32);
 extern vu32 __CPRegs[];
 extern OSTime OSGetTime(void);
 
-
 extern u32 PPCSync(void);
 extern u32 GXSetBreakPtCallback(u32);
 extern u32 __GXAbort(void);
 extern u32 GXSetDrawSyncCallback(u32);
 extern u32 GXSetDrawDoneCallback(u32);
-
-/* volatile: each counter read must reach the memory-interface registers. */
-#define GX_GET_MEM_REG(reg) (*(volatile u16 *)(__memReg + (reg) * 2))
 
 static inline u32 __GXReadMEMCounterU32(u32 regAddrL, u32 regAddrH) {
     u32 ctrH0;
@@ -129,8 +109,8 @@ s32 __GXShutdown(s32 arg0) {
         GXWGFifo.u32 = 0;
         GXWGFifo.u32 = 0;
         PPCSync();
-        __cpReg[1] = 0;
-        __cpReg[2] = 3;
+        GX_SET_CP_REG(1, 0);
+        GX_SET_CP_REG(2, 3);
         gx->abtWaitPECopy = 1;
         __GXAbort();
     }
@@ -156,11 +136,8 @@ static GXVtxAttrFmtList lbl_8012AC44[] = {
 static f32 lbl_8012AD14[] = {1.0f, 0.0f, 1.0f, 0.0f, -1.0f, -2.0f, 0.0f};
 static OSResetFunctionInfo GXResetFuncInfo = {(OSResetFunction)__GXShutdown, 127};
 
-
-
 void * GXInit(u32 arg0, u32 arg1, u32 arg2) {
     static u32 resetFuncRegistered;
-    u32 v0;
     u32 v1;
     u32 v2;
     u32 v4;
@@ -188,11 +165,10 @@ void * GXInit(u32 arg0, u32 arg1, u32 arg2) {
     gx->tcsManEnab = 0;
     gx->tevTcEnab = 0;
     GXSetMisc(1, 0);
-    v0 = 0xCC000000; /* fzgx-allow: A1,A2 OSPhysicalToUncached(0x0C000000), as in the SDK */
-    __piReg = 0xCC003000; /* fzgx-allow: A1,A2 OSPhysicalToUncached(0x0C003000) */
-    __cpReg = (volatile u16 *)0xCC000000; /* fzgx-allow: A1,A2 OSPhysicalToUncached(0x0C000000) */
-    __peReg = 0xCC001000; /* fzgx-allow: A1,A2 OSPhysicalToUncached(0x0C001000) */
-    __memReg = FZGX_ADDR___MEMRegs;
+    __piReg = OSPhysicalToUncached(0xC003000);
+    __cpReg = OSPhysicalToUncached(0xC000000);
+    __peReg = OSPhysicalToUncached(0xC001000);
+    __memReg = OSPhysicalToUncached(0xC004000);
     __GXFifoInit();
     GXInitFifoBase((struct __GXFifoObj *)&FifoObj, arg0, arg1);
     GXSetCPUFifo((u32)&FifoObj);
@@ -277,7 +253,7 @@ void * GXInit(u32 arg0, u32 arg1, u32 arg2) {
     for (v106 = 0; (u32)v106 < 4; v106++) {
         GXInitTlutRegion(&gx->TlutRegions[v106 + 16], (v106 << 15) + 0xE0000, 64);
     }
-    __cpReg[3] = 0;
+    GX_SET_CP_REG(3, 0);
     v110 = (u32)gx + 1260;
     *(u32 *)v110 = *(u32 *)v110 & 0xFFFFFF0F;
     GXWGFifo.u8 = 8;
@@ -296,194 +272,6 @@ void * GXInit(u32 arg0, u32 arg1, u32 arg2) {
     __GXInitGX();
     return &FifoObj;
 }
-
-
-typedef enum _GXZFmt16 {
-    GX_ZC_LINEAR,
-    GX_ZC_NEAR,
-    GX_ZC_MID,
-    GX_ZC_FAR,
-} GXZFmt16;
-
-typedef enum _GXGamma {
-    GX_GM_1_0,
-    GX_GM_1_7,
-    GX_GM_2_2,
-} GXGamma;
-
-typedef enum _GXPixelFmt {
-    GX_PF_RGB8_Z24,
-    GX_PF_RGBA6_Z24,
-    GX_PF_RGB565_Z16,
-    GX_PF_Z24,
-    GX_PF_Y8,
-    GX_PF_U8,
-    GX_PF_V8,
-    GX_PF_YUV420,
-} GXPixelFmt;
-
-
-
-
-
-
-
-
-typedef enum _GXTexMtxType {
-    GX_MTX3x4,
-    GX_MTX2x4,
-} GXTexMtxType;
-
-
-typedef enum _GXPosNrmMtx {
-    GX_PNMTX0 = 0,
-    GX_PNMTX1 = 3,
-    GX_PNMTX2 = 6,
-    GX_PNMTX3 = 9,
-    GX_PNMTX4 = 12,
-    GX_PNMTX5 = 15,
-    GX_PNMTX6 = 18,
-    GX_PNMTX7 = 21,
-    GX_PNMTX8 = 24,
-    GX_PNMTX9 = 27,
-} GXPosNrmMtx;
-
-typedef enum _GXTexMtx {
-    GX_TEXMTX0 = 30,
-    GX_TEXMTX1 = 33,
-    GX_TEXMTX2 = 36,
-    GX_TEXMTX3 = 39,
-    GX_TEXMTX4 = 42,
-    GX_TEXMTX5 = 45,
-    GX_TEXMTX6 = 48,
-    GX_TEXMTX7 = 51,
-    GX_TEXMTX8 = 54,
-    GX_TEXMTX9 = 57,
-    GX_IDENTITY = 60,
-} GXTexMtx;
-
-
-
-typedef enum _GXBlendMode {
-    GX_BM_NONE,
-    GX_BM_BLEND,
-    GX_BM_LOGIC,
-    GX_BM_SUBTRACT,
-    GX_MAX_BLENDMODE,
-} GXBlendMode;
-
-typedef enum _GXBlendFactor {
-    GX_BL_ZERO,
-    GX_BL_ONE,
-    GX_BL_SRCCLR,
-    GX_BL_INVSRCCLR,
-    GX_BL_SRCALPHA,
-    GX_BL_INVSRCALPHA,
-    GX_BL_DSTALPHA,
-    GX_BL_INVDSTALPHA,
-    GX_BL_DSTCLR = GX_BL_SRCCLR,
-    GX_BL_INVDSTCLR = GX_BL_INVSRCCLR,
-} GXBlendFactor;
-
-typedef enum _GXLogicOp {
-    GX_LO_CLEAR,
-    GX_LO_AND,
-    GX_LO_REVAND,
-    GX_LO_COPY,
-    GX_LO_INVAND,
-    GX_LO_NOOP,
-    GX_LO_XOR,
-    GX_LO_OR,
-    GX_LO_NOR,
-    GX_LO_EQUIV,
-    GX_LO_INV,
-    GX_LO_REVOR,
-    GX_LO_INVCOPY,
-    GX_LO_INVOR,
-    GX_LO_NAND,
-    GX_LO_SET,
-} GXLogicOp;
-
-typedef enum _GXPTTexMtx {
-    GX_PTTEXMTX0 = 64,
-    GX_PTTEXMTX1 = 67,
-    GX_PTTEXMTX2 = 70,
-    GX_PTTEXMTX3 = 73,
-    GX_PTTEXMTX4 = 76,
-    GX_PTTEXMTX5 = 79,
-    GX_PTTEXMTX6 = 82,
-    GX_PTTEXMTX7 = 85,
-    GX_PTTEXMTX8 = 88,
-    GX_PTTEXMTX9 = 91,
-    GX_PTTEXMTX10 = 94,
-    GX_PTTEXMTX11 = 97,
-    GX_PTTEXMTX12 = 100,
-    GX_PTTEXMTX13 = 103,
-    GX_PTTEXMTX14 = 106,
-    GX_PTTEXMTX15 = 109,
-    GX_PTTEXMTX16 = 112,
-    GX_PTTEXMTX17 = 115,
-    GX_PTTEXMTX18 = 118,
-    GX_PTTEXMTX19 = 121,
-    GX_PTIDENTITY = 125,
-} GXPTTexMtx;
-
-typedef enum _GXDiffuseFn {
-    GX_DF_NONE,
-    GX_DF_SIGN,
-    GX_DF_CLAMP,
-} GXDiffuseFn;
-
-typedef enum _GXColorSrc {
-    GX_SRC_REG,
-    GX_SRC_VTX,
-} GXColorSrc;
-
-typedef enum _GXAttnFn {
-    GX_AF_SPEC,
-    GX_AF_SPOT,
-    GX_AF_NONE,
-} GXAttnFn;
-
-typedef enum _GXLightID {
-    GX_LIGHT0 = 0x001,
-    GX_LIGHT1 = 0x002,
-    GX_LIGHT2 = 0x004,
-    GX_LIGHT3 = 0x008,
-    GX_LIGHT4 = 0x010,
-    GX_LIGHT5 = 0x020,
-    GX_LIGHT6 = 0x040,
-    GX_LIGHT7 = 0x080,
-    GX_MAX_LIGHT = 0x100,
-    GX_LIGHT_NULL = 0,
-} GXLightID;
-
-
-typedef enum _GXCullMode { GX_CULL_NONE, GX_CULL_FRONT, GX_CULL_BACK, GX_CULL_ALL } GXCullMode;
-
-
-
-
-
-
-
-
-
-
-
-
-typedef enum _GXFBClamp {
-    GX_CLAMP_NONE = 0,
-    GX_CLAMP_TOP = 1,
-    GX_CLAMP_BOTTOM = 2,
-} GXFBClamp;
-
-
-typedef enum _GXAlphaReadMode {
-    GX_READ_00,
-    GX_READ_FF,
-    GX_READ_NONE,
-} GXAlphaReadMode;
 
 typedef struct OSContext {
     u32 gpr[32];
@@ -548,16 +336,6 @@ typedef struct OSThread {
     u32 *stackEnd;
 } OSThread;
 
-
-
-
-
-
-
-
-
-
-
 typedef struct OSMutex {
     OSThreadQueue queue;
     OSThread *thread;
@@ -566,7 +344,6 @@ typedef struct OSMutex {
 } OSMutex;
 
 struct OSContext;
-
 
 void __GXInitGX();
 
@@ -731,8 +508,6 @@ void GXSetClipMode(GXClipMode mode);
 void (*DVDLowClearCallback())(u32);
 
 u32 VIGetTvFormat(void);
-
-
 
 GXTlutRegion *__GXDefaultTlutRegionCallback(u32 idx);
 

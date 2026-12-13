@@ -1,3 +1,4 @@
+#include "version.h"
 #include <dolphin/os.h>
 #include <dolphin/os/OSContext.h>
 #include <dolphin/os/OSInterrupt.h>
@@ -39,6 +40,9 @@ void __OSResetSWInterruptHandler(__OSInterrupt interrupt, OSContext *context) {
 
 extern OSTime __OSStartTime;
 
+/* The PAL SDK reads one bit less of the game choice as the reset delay in minutes. */
+#define GAME_CHOICE_MASK VERSION_SELECT(0x3F, 0x1F, 0x3F)
+
 u8 GameChoice : FZGX_ADDR_GameChoice;
 
 
@@ -73,8 +77,8 @@ BOOL OSGetResetButtonState(void) {
         lbl_801A67E8 = 0;
     }
     lbl_801A67E0 = state;
-    if (GameChoice & 0x3F) {
-        OSTime fire = (GameChoice & 0x3F) * 60;
+    if (GameChoice & GAME_CHOICE_MASK) {
+        OSTime fire = (GameChoice & GAME_CHOICE_MASK) * 60;
         fire = __OSStartTime + ((fire) * ((__OSBusClock) / 4));
         if (fire < now) {
             now -= fire;
