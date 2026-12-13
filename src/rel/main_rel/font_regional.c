@@ -495,7 +495,7 @@ extern void OSPanic(const unsigned char *, ...);
 extern int fn_1_45D0(int, int, const unsigned char *, int);
 extern int fn_80008F88(int, int);
 extern void fn_8006FDEC(void);
-extern void fn_80009064(u32 value);
+extern void OSDestroyHeap(u32 value);
 extern void fn_1_46B4(u32 arg0, u32 arg1, char *arg2, s32 arg3);
 extern void *fn_1_48730(u32 value);
 extern void fn_1_47AD4(BitmapResource *obj, u8 value, int arg2, int arg3);

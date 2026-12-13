@@ -2515,7 +2515,7 @@ extern void VIWaitForRetrace(void);
 extern s32 fn_1_13018(void);
 extern s32 fn_8006FDEC(void);
 extern u32 fn_1_4404(void *obj);
-extern u32 fn_80008E84(u32 arg0);
+extern u32 OSSetCurrentHeap(u32 arg0);
 extern u32 fn_1_46C60(void);
 extern u32 lbl_10_bss_55664;
 extern s32 fn_1_B7C6C(u32 arg0);

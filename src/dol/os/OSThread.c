@@ -47,8 +47,8 @@ OSThread *SelectThread(BOOL yield);
 void __OSReschedule(void);
 void OSExitThread(void *val);
 void OSWakeupThread(OSThreadQueue *queue);
-u32 fn_8000BFC0(void);
-OSContext *fn_8000BE5C(void);
+u32 OSGetStackPointer(void);
+OSContext *OSGetCurrentContext(void);
 void __OSUnlockAllMutex(OSThread *thread);
 void OSLoadContext(OSContext *context);
 u32 OSSaveContext(OSContext *context);
@@ -311,7 +311,7 @@ OSThread *SelectThread(BOOL yield) {
     if (0 < Reschedule) {
         return 0;
     }
-    currentContext = fn_8000BE5C();
+    currentContext = OSGetCurrentContext();
     currentThread = OSGetCurrentThread();
     if (currentContext != &currentThread->context) {
         return 0;
@@ -739,7 +739,7 @@ BOOL OSSetThreadPriority(OSThread *thread, OSPriority priority) {
     return 1;
 }
 
-OSPriority fn_80011358(OSThread *thread) {
+OSPriority OSGetThreadPriority(OSThread *thread) {
     return thread->base;
 }
 
@@ -748,7 +748,7 @@ void OSClearStack(u8 val) {
     register u32 *p;
     register u32 pattern;
     pattern = ((u32)val << 24) | ((u32)val << 16) | ((u32)val << 8) | (u32)val;
-    sp = fn_8000BFC0();
+    sp = OSGetStackPointer();
     for (p = __OSCurrentThread->stackEnd + 1; p < (u32 *)sp; ++p) {
         *p = pattern;
     }

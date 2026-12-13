@@ -20,7 +20,7 @@ extern void fn_1_465D0(char *, s32);
 extern int fn_1_45D0();
 extern int fn_80008F88(int, int);
 extern void fn_8006FDEC(void);
-extern void fn_80009064(u32 value);
+extern void OSDestroyHeap(u32 value);
 extern void fn_1_46B4(u32 arg0, u32 arg1, char *arg2, s32 arg3);
 extern void fn_1_4DDC0(void);
 extern void fn_1_4F724(void);
@@ -408,7 +408,7 @@ void fn_1_484CC(s32 index) {
         texture_record++;
     }
 
-    fn_80009064(bitmap_entry[0]);
+    OSDestroyHeap(bitmap_entry[0]);
     fn_1_46B4(lbl_801A6410, bitmap_entry[1],
               (char *)lbl_1_data_1A368, BITMAP_LINE(0x265));
     bitmap_entry[0] = (u32)-1;

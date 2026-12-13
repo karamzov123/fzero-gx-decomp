@@ -189,15 +189,15 @@
         "80009FBC"
       ],
       "functions": [
-        "fn_80008E34",
-        "fn_80008E5C",
-        "fn_80008E84",
-        "fn_80008EC8",
-        "fn_80008F60",
+        "OSAllocFromHeap",
+        "OSFreeToHeap",
+        "OSSetCurrentHeap",
+        "OSInitAlloc",
+        "OSCreateHeap",
         "fn_80008F88",
         "fn_80008FB0",
-        "fn_80009064",
-        "fn_800090A4",
+        "OSDestroyHeap",
+        "OSCheckHeap",
         "fn_80009468",
         "fn_8000951C",
         "fn_800095A4",
@@ -385,10 +385,10 @@
         "__OSSaveFPUContext",
         "OSSaveFPUContext",
         "OSSetCurrentContext",
-        "fn_8000BE5C",
+        "OSGetCurrentContext",
         "OSSaveContext",
         "OSLoadContext",
-        "fn_8000BFC0",
+        "OSGetStackPointer",
         "OSClearContext",
         "OSInitContext",
         "OSDumpContext",
@@ -430,9 +430,9 @@
         "GetFontCode",
         "Decode",
         "OSGetFontEncode",
-        "fn_8000CE30",
-        "fn_8000CEBC",
-        "fn_8000D1F0"
+        "ReadROM",
+        "OSLoadFont",
+        "OSGetFontTexel"
       ],
       "how": {
         "sdkimport": 3,
@@ -472,9 +472,9 @@
         "8000E794"
       ],
       "functions": [
-        "fn_8000DD60",
-        "fn_8000DD64",
-        "fn_8000DD68",
+        "OSNotifyLink",
+        "OSNotifyUnlink",
+        "OSSetStringTable",
         "Relocate",
         "Link",
         "OSLink",
@@ -535,7 +535,7 @@
       ],
       "functions": [
         "Run",
-        "fn_8000EB04",
+        "Callback_OSReboot",
         "__OSReboot",
         "OSSetSaveRegion",
         "OSGetSavedRegion"
@@ -574,7 +574,7 @@
       "functions": [
         "__OSResetSWInterruptHandler",
         "OSGetResetButtonState",
-        "fn_8000F5F0"
+        "OSGetResetSwitchState"
       ],
       "how": {
         "sdkimport": 2,
@@ -657,7 +657,7 @@
         "OSSleepThread",
         "OSWakeupThread",
         "OSSetThreadPriority",
-        "fn_80011358",
+        "OSGetThreadPriority",
         "OSClearStack"
       ],
       "how": {

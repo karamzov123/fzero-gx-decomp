@@ -14,7 +14,7 @@ extern u32 lbl_1_data_20D1C[];
 extern u32 lbl_1_bss_7ACEC;
 extern u32 fn_1_45D0(u32, u32, void*, u32);
 extern u32 fn_80008F88(void*, u32);
-extern void fn_80009064(u32);
+extern void OSDestroyHeap(u32);
 extern void fn_1_46B4(u32, u32, u8*, int);
 extern void fn_1_D2F50(void);
 extern void fn_80071718(u32);
@@ -35,7 +35,7 @@ extern u32 lbl_801A6CFC;
 extern void* fn_1_48E8(u32, u32);
 extern void OSLink(void*, void*);
 extern void OSReport(const char*, ...);
-extern u32 fn_80008E84(u32);
+extern u32 OSSetCurrentHeap(u32);
 extern void strcpy(void *, const void *);
 extern void strcat(void *, const void *);
 
@@ -54,7 +54,7 @@ void fn_1_D1780(void) {
 
 /* fzgx:begin fn_1_D17E8 */
 void fn_1_D17E8(void) {
-    fn_80009064(lbl_1_data_3D924);
+    OSDestroyHeap(lbl_1_data_3D924);
     fn_1_46B4(lbl_801A6410, lbl_1_bss_7ACF0, lbl_1_data_3DA2C, 0x152);
     lbl_1_data_3D924 = -1;
 }
@@ -450,7 +450,7 @@ extern u32 lbl_801A6410;
 extern u32 lbl_1_bss_7ACEC;
 extern u32 fn_1_45D0(u32, u32, void*, u32);
 extern u32 fn_80008F88(void*, u32);
-extern void fn_80009064(u32);
+extern void OSDestroyHeap(u32);
 extern void fn_1_46B4(u32, u32, u8*, int);
 extern void fn_1_D2F50(void);
 extern void fn_80071718(u32);
@@ -471,7 +471,7 @@ extern u32 lbl_801A6CFC;
 extern void* fn_1_48E8(u32, u32);
 extern void OSLink(void*, void*);
 extern void OSReport(const char*, ...);
-extern u32 fn_80008E84(u32);
+extern u32 OSSetCurrentHeap(u32);
 extern void strcpy(void *, const void *);
 extern void strcat(void *, const void *);
 
@@ -1025,13 +1025,13 @@ u8 fn_1_D2E44(u32 index) {
 // Stores the initialized enemy-control handle for later subsystem updates.
 extern struct { u32 unk_0; } lbl_1_data_3D928;
 void fn_1_D2F50(void) {
-    lbl_1_data_3D928.unk_0 = fn_80008E84(lbl_1_data_3D924);
+    lbl_1_data_3D928.unk_0 = OSSetCurrentHeap(lbl_1_data_3D924);
 }
 /* fzgx:end fn_1_D2F50 */
 
 /* fzgx:begin fn_1_D2F84 */
 void fn_1_D2F84(void) {
-    fn_80008E84(lbl_1_data_3D928.unk_0);
+    OSSetCurrentHeap(lbl_1_data_3D928.unk_0);
 }
 /* fzgx:end fn_1_D2F84 */
 

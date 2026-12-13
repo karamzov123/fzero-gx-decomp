@@ -842,7 +842,7 @@ extern void GXLoadTexMtxImm(void *, u32, s32);
 extern f32 fn_1_A6FE8(void);
 extern s32 fn_1_E8938(u32 arg0, u32 arg1);
 extern u32 fn_1_3F8C0(void);
-extern int fn_80008E84(int heap);
+extern int OSSetCurrentHeap(int heap);
 void fn_1_EE530(void);
 extern void fn_1_BC29C(u8 *);
 extern void fn_1_B9C0C(void);
@@ -1487,7 +1487,7 @@ void fn_1_E9770(u32 a, u32 b, u8 race_type, u8 course) {
         return;
     }
     if (mode == 9) {
-        lbl_1_bss_7C85C = ((u32)fn_80008E84(fn_1_3F8C0()));
+        lbl_1_bss_7C85C = ((u32)OSSetCurrentHeap(fn_1_3F8C0()));
     }
     lbl_1_bss_7C860[0] = course;
     lbl_1_bss_7B188 = 1;
@@ -1556,7 +1556,7 @@ void fn_1_E9770(u32 a, u32 b, u8 race_type, u8 course) {
     lbl_1_bss_7C944 = 0;
     lbl_1_bss_7C948 = 1;
     if (lbl_1_bss_960 == 9) {
-        fn_80008E84(lbl_1_bss_7C85C);
+        OSSetCurrentHeap(lbl_1_bss_7C85C);
     }
     lbl_1_bss_7C94C = 1;
     lbl_1_bss_7B18C = 0;
@@ -1571,7 +1571,7 @@ void fn_1_E9BA8(void) {
     if ((s32)lbl_1_bss_7B188 == 0) return;
     if (fn_1_4C10() != 0) return;
     if (lbl_1_bss_960 == 9) {
-        lbl_1_bss_7C85C = ((u32)fn_80008E84(fn_1_3F8C0()));
+        lbl_1_bss_7C85C = ((u32)OSSetCurrentHeap(fn_1_3F8C0()));
     }
     next = lbl_1_data_3E530;
     if (next >= 0) {
@@ -1582,7 +1582,7 @@ void fn_1_E9BA8(void) {
         lbl_1_data_3E3F0[lbl_1_data_3E52C]();
     }
     if (lbl_1_bss_960 == 9) {
-        fn_80008E84(lbl_1_bss_7C85C);
+        OSSetCurrentHeap(lbl_1_bss_7C85C);
     }
 }
 
@@ -1598,7 +1598,7 @@ void fn_1_E9C68(void) {
     }
 
     if (lbl_1_bss_960 == 9) {
-        value = ((u32)fn_80008E84(fn_1_3F8C0()));
+        value = ((u32)OSSetCurrentHeap(fn_1_3F8C0()));
         lbl_1_bss_7C85C = value;
     }
 
@@ -1607,7 +1607,7 @@ void fn_1_E9C68(void) {
     }
 
     if (lbl_1_bss_960 == 9) {
-        fn_80008E84(lbl_1_bss_7C85C);
+        OSSetCurrentHeap(lbl_1_bss_7C85C);
     }
 }
 
@@ -1636,7 +1636,7 @@ void fn_1_E9CFC(void) {
         return;
     }
     if (lbl_1_bss_960 == 9) {
-        lbl_1_bss_7C85C = ((u32)fn_80008E84(fn_1_3F8C0()));
+        lbl_1_bss_7C85C = ((u32)OSSetCurrentHeap(fn_1_3F8C0()));
     }
     lbl_1_bss_7B188 = 0;
     free_entry_E9CFC((void **)&lbl_1_bss_7C864, GHOST_LINE(0x353));
@@ -1684,10 +1684,10 @@ void fn_1_E9CFC(void) {
         free_entry_E9CFC((void **)&lbl_1_bss_7C834[i], GHOST_LINE(0x395));
     }
     if (lbl_1_bss_6D82C != 0) {
-        tick = ((u32)fn_80008E84(fn_1_3F8C0()));
+        tick = ((u32)OSSetCurrentHeap(fn_1_3F8C0()));
         fn_80071718(lbl_1_bss_6D82C);
         lbl_1_bss_6D82C = 0;
-        fn_80008E84(tick);
+        OSSetCurrentHeap(tick);
     }
     lbl_1_data_3E530 = -1;
     lbl_1_data_3E52C = -1;
@@ -1698,7 +1698,7 @@ void fn_1_E9CFC(void) {
     lbl_1_bss_7B190 = 0;
     lbl_1_bss_7C84C[0] = 0xFF;
     if (lbl_1_bss_960 == 9) {
-        fn_80008E84(lbl_1_bss_7C85C);
+        OSSetCurrentHeap(lbl_1_bss_7C85C);
     }
     fn_1_435C( (void *)(u32)(lbl_1_bss_7C8C4));
     if (lbl_1_bss_7C8BC != 0) {
@@ -1779,7 +1779,7 @@ void fn_1_EA314(s32 arg) {
 
     if (lbl_1_bss_7B188 != 0) {
         if (lbl_1_bss_960 == 9) {
-            lbl_1_bss_7C85C = fn_80008E84(fn_1_3F8C0());
+            lbl_1_bss_7C85C = OSSetCurrentHeap(fn_1_3F8C0());
         }
         lbl_1_bss_7C854 = 0;
         lbl_1_bss_7B190 = 0;
@@ -2021,7 +2021,7 @@ void fn_1_EA314(s32 arg) {
         lbl_1_data_3E530 = 0;
         lbl_1_data_3E52C = 0;
         if (lbl_1_bss_960 == 9) {
-            fn_80008E84(lbl_1_bss_7C85C);
+            OSSetCurrentHeap(lbl_1_bss_7C85C);
         }
     }
 }

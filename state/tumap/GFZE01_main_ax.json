@@ -338,12 +338,12 @@
    "ax": "80188918",
    "files": []
   },
-  "fn_8000CE30": {
+  "ReadROM": {
    "gx": "8000CE30",
    "ax": "80188970",
    "files": []
   },
-  "fn_8000CEBC": {
+  "OSLoadFont": {
    "gx": "8000CEBC",
    "ax": "801889FC",
    "files": []

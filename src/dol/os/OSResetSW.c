@@ -90,6 +90,6 @@ BOOL OSGetResetButtonState(void) {
     return state;
 }
 
-u32 fn_8000F5F0(void) {
+u32 OSGetResetSwitchState(void) {
     return OSGetResetButtonState();
 }

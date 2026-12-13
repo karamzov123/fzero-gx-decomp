@@ -397,9 +397,9 @@
       "evidence": "Dolphin SDK os/OSContext.c writes context and FPU switching as CodeWarrior asm functions (nofralloc): retail 0x8000BBAC..0x8000C3D4 saves and restores the register file with stmw/lmw, psq_l/psq_st and GQR mfspr/mtspr, writes SRR0/SRR1 and returns with rfi from the FPU-unavailable handler, and has no compiler frames; OSGetCurrentContext, OSClearContext, OSDumpContext and __OSContextInit are compiled C in the same TU, as in every published Dolphin SDK decomp."
     },
     {
-      "symbol": "fn_8000BFC0",
+      "symbol": "OSGetStackPointer",
       "form": "asm-function",
-      "sha256": "230ed8b431ab743ddcec4d6515f3ba7561214b5a320874b8ac3bb66398b0ef41",
+      "sha256": "6a8e6dbe7db813554419461af30ed86241c76b89e7067a95b8523158e191bd26",
       "evidence": "Dolphin SDK os/OSContext.c writes context and FPU switching as CodeWarrior asm functions (nofralloc): retail 0x8000BBAC..0x8000C3D4 saves and restores the register file with stmw/lmw, psq_l/psq_st and GQR mfspr/mtspr, writes SRR0/SRR1 and returns with rfi from the FPU-unavailable handler, and has no compiler frames; OSGetCurrentContext, OSClearContext, OSDumpContext and __OSContextInit are compiled C in the same TU, as in every published Dolphin SDK decomp."
     },
     {

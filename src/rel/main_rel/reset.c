@@ -22,7 +22,7 @@ extern void *memcpy(void *dest, const void *src, unsigned long size);
 extern u8 lbl_801A66B0[4];
 extern const f64 lbl_1_rodata_6160;
 extern const f64 lbl_1_rodata_6158;
-extern int fn_8000F5F0(void);
+extern int OSGetResetSwitchState(void);
 extern int fn_1_A6F2C(void);
 extern int fn_80006AF4(void);
 extern int fn_1_A6F6C(void);
@@ -82,14 +82,14 @@ void fn_1_D332C(u16 *data) {
     Obj_1_bss_7AD48 *state = &lbl_1_bss_7AD48;
     int i;
 
-    if (state->unk_9 == 1 && fn_8000F5F0() == 0) {
+    if (state->unk_9 == 1 && OSGetResetSwitchState() == 0) {
         state->unk_A = 0xff;
         state->unk_8 = 2;
     } else {
         state->unk_8 = 1;
     }
 
-    if (fn_8000F5F0() != 0) {
+    if (OSGetResetSwitchState() != 0) {
         state->unk_9 = 1;
     }
 

@@ -235,7 +235,7 @@ extern struct fn_8_67F8_lbl_8_bss_2B8 lbl_8_bss_2B8;
 extern struct fn_8_67F8_lbl_8_bss_2BC lbl_8_bss_2BC;
 extern u32 fn_1_3F8C0(void);
 extern void fn_1_46B4(u32, u32, const void *, s32);
-extern u32 fn_80008E84(u32);
+extern u32 OSSetCurrentHeap(u32);
 extern u32 fn_8_8C80(u32);
 
 
@@ -257,7 +257,7 @@ void fn_8_67F8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     s32 v9;
     u32 t0, t1, t4, t6, t7;
     t0 = fn_1_3F8C0();
-    t1 = fn_80008E84(t0);
+    t1 = OSSetCurrentHeap(t0);
     fn_1_48140(148);
     v0 = lbl_8_bss_2B8.unk_0;
     v1 = arg1;
@@ -285,7 +285,7 @@ void fn_8_67F8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     fn_1_46B4(v7, v6, &lbl_8_data_8AD4, v9);
     lbl_8_bss_2BC.unk_0 = 0;
     }
-    t7 = fn_80008E84(t1);
+    t7 = OSSetCurrentHeap(t1);
     fn_8_8C80(t7);
 }
 /* fzgx:end fn_8_67F8 */

@@ -56,8 +56,8 @@ extern u32 ARFree(u32 *);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 extern int sprintf(char *, const char *, ...);
 extern double floor(double);
-extern void *fn_80008E34(u32, u32);
-extern void fn_80008E5C(u32, void *);
+extern void *OSAllocFromHeap(u32, u32);
+extern void OSFreeToHeap(u32, void *);
 extern void AXRegisterAuxACallback(u32, u32);
 extern void AXRegisterAuxBCallback(u32, u32);
 extern u32 AXFXReverbHiShutdown(void *);
@@ -206,7 +206,7 @@ void fn_80065AD0(u32 request) {
     u32 source = ((ARQRequest *)request)->source;
 
     if (source != 0) {
-        fn_80008E5C(lbl_801A6410, (void *)source);
+        OSFreeToHeap(lbl_801A6410, (void *)source);
     }
     lbl_801A6C7C = 0;
 }
@@ -320,7 +320,7 @@ static inline void fn_80065F34_unload(u32 arg0) {
     }
 }
 
-#define SND_ALLOC(dst, sz) { BOOL en = OSDisableInterrupts(); dst = fn_80008E34(lbl_801A6410, sz); OSRestoreInterrupts(en); }
+#define SND_ALLOC(dst, sz) { BOOL en = OSDisableInterrupts(); dst = OSAllocFromHeap(lbl_801A6410, sz); OSRestoreInterrupts(en); }
 static inline s32 fn_80065F34_read_size(SndState * owner) { return owner->unk_19C; }
 s32 fn_80065F34(char *name, u32 slot) {
     u32 i;
@@ -366,7 +366,7 @@ s32 fn_80065F34(char *name, u32 slot) {
             if (hdr[1] == 0x4454504B) {
                 if (hdr[2] >= 0x2280000) {
                     if (lbl_801A6C80->unk_45F == 0) {
-                        fn_80008E5C(lbl_801A6410, hdr);
+                        OSFreeToHeap(lbl_801A6410, hdr);
                         SND_ALLOC(hdr, 0x80);
                         n.value = DVDReadPrio(&fi, hdr, 0x80, off, 2);
                         off += n.value;
@@ -384,7 +384,7 @@ s32 fn_80065F34(char *name, u32 slot) {
                 ret = -2;
             }
 
-            fn_80008E5C(lbl_801A6410, hdr);
+            OSFreeToHeap(lbl_801A6410, hdr);
             SND_ALLOC(hdr, 0x40);
             n.value = DVDReadPrio(&fi, hdr, 0x40, off, 2);
             off += 0x20;
@@ -428,7 +428,7 @@ s32 fn_80065F34(char *name, u32 slot) {
 
             pidx = -1;
             if (ret == 0) {
-                fn_80008E5C(lbl_801A6410, hdr);
+                OSFreeToHeap(lbl_801A6410, hdr);
                 SND_ALLOC(hdr, 0x40);
                 n.value = DVDReadPrio(&fi, hdr, 0x40, off, 2);
                 off += 0x20;
@@ -464,7 +464,7 @@ s32 fn_80065F34(char *name, u32 slot) {
                                     enabled = OSDisableInterrupts();
                                     for (tries = 20, chunk = 0x14000; tries != 0; tries--, chunk -= 0x1000) {
                                         psize = chunk;
-                                        buf = fn_80008E34(lbl_801A6410, chunk);
+                                        buf = OSAllocFromHeap(lbl_801A6410, chunk);
                                         if (buf != NULL) {
                                             break;
                                         }
@@ -543,7 +543,7 @@ s32 fn_80065F34(char *name, u32 slot) {
         } else {
             ret = -2;
         }
-        fn_80008E5C(lbl_801A6410, hdr);
+        OSFreeToHeap(lbl_801A6410, hdr);
         DVDClose(&fi);
     } else {
         ret = -3;
@@ -1018,7 +1018,7 @@ u32 fn_80067DE4(void) {
 
 	base_2 = lbl_801A6C80;
 	if (base_2->unk_454 == 0) {
-		fn_80008E5C(lbl_801A6410, (void *)base_2->unk_100);
+		OSFreeToHeap(lbl_801A6410, (void *)base_2->unk_100);
 		ARFree(&val);
 		base_2 = lbl_801A6C80;
 		if (base_2->unk_23C != val) {
@@ -1193,11 +1193,11 @@ s32 fn_80068BFC(u32 arg0,u32 arg1,u32 arg2,u32 arg3,u32 arg4,u32 arg5) {
         lbl_801A6C80->unk_1A0 = ARAlloc(arg2);
         lbl_801A6C80->unk_1A4 = lbl_801A6C80->unk_1A0;
         enabled = OSDisableInterrupts();
-        lbl_801A6C80->unk_100 = (u32)fn_80008E34(lbl_801A6410,arg1);
+        lbl_801A6C80->unk_100 = (u32)OSAllocFromHeap(lbl_801A6410,arg1);
         OSRestoreInterrupts(enabled);
     }
     arg4 = OSDisableInterrupts();
-    buffer = (u32 *)fn_80008E34(lbl_801A6410,0x100);
+    buffer = (u32 *)OSAllocFromHeap(lbl_801A6410,0x100);
     OSRestoreInterrupts(arg4);
     for (i = 0; i < 64; i++) buffer[i] = 0;
     lbl_801A6C7C = 1;

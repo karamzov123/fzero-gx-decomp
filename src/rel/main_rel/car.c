@@ -3542,7 +3542,7 @@ extern void fn_80008204(void *);
 extern u32 fn_800084E8(Sig_fn_80036070_Fn80036070Data *, void *);
 extern void fn_80008BA8(void *dst, const void *src, int size);
 extern void fn_80008BEC(void *, int, u32);
-extern u32 fn_80008E84(u32);
+extern u32 OSSetCurrentHeap(u32);
 extern void fn_80009CAC(void *, u32);
 extern u32 fn_80009FB4(void *);
 extern void GXBegin(u32, u32, u32);
@@ -8298,10 +8298,10 @@ void fn_1_854D4(void) {
     car = lbl_1_bss_6D838;
     for (i = 0; i < lbl_1_bss_6D84A; i++, car++) {
         if (car->unk_484 != 0) {
-            t = fn_80008E84(*(u32 *)(car->unk_484 + 0x40));
+            t = OSSetCurrentHeap(*(u32 *)(car->unk_484 + 0x40));
             fn_1_46B4(lbl_801A6410, car->unk_484, (void *)(((char *)(((u8 *)lbl_1_data_1FFF0)))), 0xdd2);
             car->unk_484 = 0;
-            fn_80008E84(t);
+            OSSetCurrentHeap(t);
         }
         for (j = 0; j < 4; j++) {
             if (car->unk_488[j] != 0) {
@@ -12877,10 +12877,10 @@ void fn_1_8DAB4(void) {
             object->unk_0 = flags;
             object->unk_474 = i;
             if (object->unk_484 != 0) {
-                value = (void *)fn_80008E84(*(u32 *)(object->unk_484 + 0x40));
+                value = (void *)OSSetCurrentHeap(*(u32 *)(object->unk_484 + 0x40));
                 fn_1_46B4(lbl_801A6410, object->unk_484, (const char *)lbl_1_data_1FFF0, 0x1ced);
                 object->unk_484 = 0;
-                fn_80008E84( (u32)(value));
+                OSSetCurrentHeap( (u32)(value));
             }
             if (*handles != -1) {
                 fn_1_426C(*handles);

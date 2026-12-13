@@ -386,7 +386,7 @@ extern void fn_1_4E6F4(void);
 extern void fn_80073778(void *obj, s32 index);
 extern u16 fn_1_A5D9C(void);
 extern const f32 lbl_1_rodata_31AC;
-extern int fn_80008E84(int heap);
+extern int OSSetCurrentHeap(int heap);
 extern void fn_1_77238(void);
 extern void fn_1_772E0(void);
 extern void fn_1_77384(void *arg);

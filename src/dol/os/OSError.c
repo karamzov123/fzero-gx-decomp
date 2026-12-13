@@ -27,7 +27,7 @@ void PPCMtfpscr(u32 val);
 
 void PPCHalt(void);
 
-u32 fn_8000BFC0();
+u32 OSGetStackPointer();
 
 int vprintf(const char *, va_list);
 
@@ -70,7 +70,7 @@ void OSPanic(const char *file, int line, const char *msg, ...) {
     (void)0;
     OSReport(" in \"%s\" on line %d.\n", file, line);
     OSReport("\nAddress:      Back Chain    LR Save\n");
-    for (i = 0, p = (u32 *)fn_8000BFC0(); p && (u32)p != 0xffffffff && i++ < 16; p = (u32 *)*p) {
+    for (i = 0, p = (u32 *)OSGetStackPointer(); p && (u32)p != 0xffffffff && i++ < 16; p = (u32 *)*p) {
         OSReport("0x%08x:   0x%08x    0x%08x\n", p, p[0], p[1]);
     }
     PPCHalt();

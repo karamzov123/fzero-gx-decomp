@@ -4603,7 +4603,7 @@ extern void fn_80008204(void *);
 extern u32 fn_800084E8(Sig_fn_80036070_Fn80036070Data *, void *);
 extern void fn_80008BA8(void *dst, const void *src, int size);
 extern void fn_80008BEC(void *, int, u32);
-extern u32 fn_80008E84(u32);
+extern u32 OSSetCurrentHeap(u32);
 extern void fn_80009CAC(void *, u32);
 extern u32 fn_80009FB4(void *);
 extern void GXBegin(u32, u32, u32);

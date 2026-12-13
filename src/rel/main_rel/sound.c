@@ -272,7 +272,7 @@ extern void fn_8004BBA4();
 extern void fn_80065890();
 extern u32 fn_8006589C(u32);
 extern u32 fn_800658A8(u32);
-extern int fn_80008E84();
+extern int OSSetCurrentHeap();
 extern void fn_1_46B4(u32 arg0, u32 arg1, const char *arg2, int arg3);
 extern void fn_80067974(void);
 extern void AXARTServiceSounds(void);
@@ -1646,18 +1646,18 @@ u32 fn_1_9FE74(void *arg) {
     u32 result;
 
     fn_1_44A4();
-    lbl_1_bss_6EA9C = (u32)fn_80008E84();
+    lbl_1_bss_6EA9C = (u32)OSSetCurrentHeap();
     result = ((u32)fn_1_45D0(lbl_801A6410, arg, lbl_1_data_33F1C, SOUND_LINE(0x94, 0x92, 185)));
-    fn_80008E84(lbl_1_bss_6EA9C);
+    OSSetCurrentHeap(lbl_1_bss_6EA9C);
     return result;
 }
 
 // Initialize the sound resource and register it with the sound manager.
 void fn_1_9FEE8(void *arg) {
     fn_1_44A4();
-    lbl_1_bss_6EA9C = (u32)fn_80008E84();
+    lbl_1_bss_6EA9C = (u32)OSSetCurrentHeap();
     fn_1_46B4((u32)lbl_801A6410, (u32)(void *)(arg), (const char *)(void *)(lbl_1_data_33F1C), SOUND_LINE(0x9c, 0x9a, 193));
-    fn_80008E84(lbl_1_bss_6EA9C);
+    OSSetCurrentHeap(lbl_1_bss_6EA9C);
 }
 
 // fn_1_9FF50: empty in retail (single blr).

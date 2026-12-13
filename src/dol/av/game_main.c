@@ -57,7 +57,7 @@ extern void *memset(void *, int, u32);
 extern void *memcpy(void *, const void *, u32);
 extern s32 DVDOpen(char *, DVDFileInfo *);
 extern void *OSAllocFromArenaHi(u32, u32);
-extern void fn_8000DD68(void *);
+extern void OSSetStringTable(void *);
 extern s32 DVDClose(DVDFileInfo *);
 extern u32 PADInit(void);
 extern u32 PADSetAnalogMode(u32);
@@ -214,7 +214,7 @@ void fn_80005858(void) {
         size = (info.size + 0x1f) & ~0x1f;
         buffer = OSAllocFromArenaHi(size, 0x20);
         if (fn_80006354((DVDFileInfo *)&info, buffer, size, 0)) {
-            fn_8000DD68(buffer);
+            OSSetStringTable(buffer);
         }
         DVDClose((DVDFileInfo *)&info);
     }

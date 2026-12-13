@@ -218,7 +218,7 @@ extern void GXLoadTexMtxImm(void *, u32, s32);
 extern f32 fn_1_A6FE8(void);
 extern s32 fn_1_E8938(u32 arg0, u32 arg1);
 extern u32 fn_1_3F8C0(void);
-extern int fn_80008E84(int heap);
+extern int OSSetCurrentHeap(int heap);
 extern u32 lbl_1_bss_7C94C[67];
 extern void fn_1_EE530(void);
 extern u8 lbl_1_bss_7ECB4[72];

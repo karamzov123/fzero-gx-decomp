@@ -2,7 +2,7 @@
 
 extern void AXRegisterAuxACallback(void *, void *);
 extern void AXRegisterAuxBCallback(void *, void *);
-extern u32 fn_800090A4(u32);
+extern u32 OSCheckHeap(u32);
 extern u32 lbl_801A6410;
 extern u32 AXFXReverbStdShutdown(void *);
 extern u32 AXFXReverbHiShutdown(void *);
@@ -51,8 +51,8 @@ lbl_801A6C80->unk_470 = record[0] >> 24;
 lbl_801A6C80->unk_471 = record[0] >> 16;
 lbl_801A6C80->unk_472 = arg0;
 lbl_801A6C80->unk_473 = arg1;
-if (lbl_801A6C80->unk_5B20 == -1) available = fn_800090A4(lbl_801A6410);
-else available = fn_800090A4(lbl_801A6C80->unk_5B20 );
+if (lbl_801A6C80->unk_5B20 == -1) available = OSCheckHeap(lbl_801A6410);
+else available = OSCheckHeap(lbl_801A6C80->unk_5B20 );
 switch (lbl_801A6C80->unk_470 ) {
 case 0:
 lbl_801939B4.unk_13C = 0; lbl_801939B4.unk_148 = (record)[1] / 1000.0f; lbl_801939B4.unk_150 = (record)[2] / 1000.0f; lbl_801939B4.unk_14C = (record)[3] / 1000.0f; lbl_801939B4.unk_140 = (record)[4] / 1000.0f; lbl_801939B4.unk_144 = (record)[5] / 1000.0f ;
@@ -91,8 +91,8 @@ AXRegisterAuxACallback(AXFXDelayCallback, &lbl_80193308);
 offset = 36;
 break;
 }
-if (lbl_801A6C80->unk_5B20 == -1) available = fn_800090A4(lbl_801A6410);
-else available = fn_800090A4(lbl_801A6C80->unk_5B20 );
+if (lbl_801A6C80->unk_5B20 == -1) available = OSCheckHeap(lbl_801A6410);
+else available = OSCheckHeap(lbl_801A6C80->unk_5B20 );
 switch (lbl_801A6C80->unk_471 ) {
 case 0: {
 u32 *src = (u32 *)((u8 *)record + offset);

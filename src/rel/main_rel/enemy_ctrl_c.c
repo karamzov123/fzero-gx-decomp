@@ -1021,7 +1021,7 @@ extern s16 fn_1_E5568(s16 id);
 extern int fn_1_EB0B0(void);
 extern void *fn_1_EB0D8(u32 i);
 extern void fn_80006E10(u32 arg0);
-extern u32 fn_80008E84(u32 arg0);
+extern u32 OSSetCurrentHeap(u32 arg0);
 extern void GXPeekARGB(u16 x, u16 y, u32 *color);
 extern void fn_8006E250(f32 *src, f32 *dst);
 extern void fn_8006E2B0(f32 *src, f32 *dst);

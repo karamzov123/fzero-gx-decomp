@@ -58,7 +58,7 @@ extern void SVM_SetCbLock(SVMCallbackFunction function, void *object);
 extern void SVM_SetCbUnlock(SVMCallbackFunction function, void *object);
 extern void SVM_SetCbBdr(int server_id, SVMCallbackFunction function, void *object);
 extern ADXMThread *fn_800102AC(void);
-extern u32 fn_80011358(void);
+extern u32 OSGetThreadPriority(void);
 extern u32 SVM_SetCbErr(void);
 extern s32 SVM_ExecSvrMwIdle(void);
 extern void SVM_ExecSvrFs(void);
@@ -358,7 +358,7 @@ void adxm_lock(void) {
         OSDisableScheduler();
         adxm_set_prio = 1;
         value = (OSThread *)fn_800102AC();
-        result = fn_80011358();
+        result = OSGetThreadPriority();
         OSSetThreadPriority(value, adxm_save_tprm.lock_priority);
         lbl_8017F608 = result;
         adxm_set_prio = 0;

@@ -17,7 +17,7 @@ typedef struct SISteeringControl {
 SISteeringControl lbl_8015CC10[4];
 extern u32 lbl_801A6834;
 
-extern OSContext *fn_8000BE5C(void);
+extern OSContext *OSGetCurrentContext(void);
 extern void OSClearContext(OSContext *);
 extern void OSSetCurrentContext(OSContext *);
 extern void __OSReschedule(void);
@@ -116,7 +116,7 @@ void TypeAndStatusCallback(s32 chan, u32 type) {
         cb(chan);
     }
     if (entry->callback != 0) {
-        OSContext *saved = fn_8000BE5C();
+        OSContext *saved = OSGetCurrentContext();
         void (*cb2)(s32, s32);
         {
             OSContext context;

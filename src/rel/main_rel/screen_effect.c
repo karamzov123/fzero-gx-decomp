@@ -330,7 +330,7 @@ extern void fn_1_76DBC(void);
 extern u16 fn_1_A5D9C(void);
 extern u32 GXGetTexBufferSize(u16, u16, u32, Sig_GXGetTexBufferSize_GXBool, u8);
 extern u32 lbl_801A6410;
-extern int fn_80008E84(int heap);
+extern int OSSetCurrentHeap(int heap);
 extern s32 fn_1_45D0();
 extern void GXInitTexObj(Sig_GXInitTexObjLOD_GXTexObj *obj, void *image, u16 width, u16 height, Sig_GXInitTexObj__GXTexFmt format, Sig_GXInitTexObj__GXTexWrapMode wrap_s, Sig_GXInitTexObj__GXTexWrapMode wrap_t, u8 mipmap);
 extern void GXInitTexObjLOD(Sig_GXInitTexObjLOD_GXTexObj *obj, Sig_GXInitTexObjLOD_GXTexFilter min_filt, Sig_GXInitTexObjLOD_GXTexFilter mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, Sig_GXInitTexObjLOD_GXBool bias_clamp, Sig_GXInitTexObjLOD_GXBool do_edge_lod, Sig_GXInitTexObjLOD_GXAnisotropy max_aniso);
@@ -1800,14 +1800,14 @@ void fn_1_76964(Fn1_76964Obj *obj) {
 
 void fn_1_769FC(u32 *arg0, u8 index)
 {
-    lbl_1_bss_6C8E8 = fn_80008E84(lbl_1_bss_6C8E4);
+    lbl_1_bss_6C8E8 = OSSetCurrentHeap(lbl_1_bss_6C8E4);
 
     arg0[index + 0x28] =
         fn_1_45D0(lbl_801A6410, arg0[index + 0x2D], lbl_1_data_1DAC0, SCREEN_EFFECT_LINE(2329));
 
     arg0[index + 0x32] = 0;
 
-    fn_80008E84(lbl_1_bss_6C8E8);
+    OSSetCurrentHeap(lbl_1_bss_6C8E8);
 }
 
 void fn_1_76A94(struct fn_1_76A94_Obj *obj, u8 arg1) {
@@ -1874,7 +1874,7 @@ void fn_1_76C60(FnScreenEffect *arg) {
     u8 i;
     u16 value;
 
-    lbl_1_bss_6C8E8 = fn_80008E84(lbl_1_bss_6C8E4);
+    lbl_1_bss_6C8E8 = OSSetCurrentHeap(lbl_1_bss_6C8E4);
     i = 0;
     while (i < ((u8 *)&lbl_1_data_1D9B8)[arg->unk_dc * 6 + 5]) {
         if (arg->unk_c8[i] == 0) {
@@ -1883,7 +1883,7 @@ void fn_1_76C60(FnScreenEffect *arg) {
         }
         i++;
     }
-    fn_80008E84(lbl_1_bss_6C8E8);
+    OSSetCurrentHeap(lbl_1_bss_6C8E8);
     arg->unk_f2 = 0;
     arg->unk_f0 = 0;
     arg->unk_ea = 0;

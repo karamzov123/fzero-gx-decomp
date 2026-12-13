@@ -88,7 +88,7 @@ asm void Run(register void *entryPoint) {
     blr
 }
 
-void fn_8000EB04(s32 result, DVDCommandBlock *block) {
+void Callback_OSReboot(s32 result, DVDCommandBlock *block) {
     lbl_801A67C8 = 1;
 }
 
@@ -113,7 +113,7 @@ void __OSReboot(u16 resetCode, u32 bootDol) {
     DVDSetAutoInvalidation(1);
     DVDResume();
     lbl_801A67C8 = 0;
-    __DVDPrepareResetAsync(fn_8000EB04);
+    __DVDPrepareResetAsync(Callback_OSReboot);
     __OSMaskInterrupts(~0x1F);
     __OSUnmaskInterrupts(0x400);
     OSEnableInterrupts();

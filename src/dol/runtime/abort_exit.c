@@ -7,11 +7,11 @@ extern char lbl_80094E48[54];
 extern void OSReport(const char *, ...);
 extern u32 OSGetArenaLo(void);
 extern u32 OSGetArenaHi(void);
-extern u32 fn_80008EC8(u32, u32, u32);
+extern u32 OSInitAlloc(u32, u32, u32);
 extern u32 OSSetArenaLo(u32);
-extern u32 fn_80008F60(u32, u32);
-extern u32 fn_80008E84(void);
-extern u32 fn_80008E34(u32, u32);
+extern u32 OSCreateHeap(u32, u32);
+extern u32 OSSetCurrentHeap(void);
+extern u32 OSAllocFromHeap(u32, u32);
 
 void fn_80079FA8(u32 arg0);
 

@@ -3065,7 +3065,7 @@ extern Color fn_800081C8(Color, Color, f32);
 extern void fn_80008204(void *);
 extern void fn_80008BA8(void *, void *, u32);
 extern void fn_80008BEC(void *dst, s32 value, s32 size);
-extern u32 fn_80008E84(u32 arg0);
+extern u32 OSSetCurrentHeap(u32 arg0);
 extern const char *DVDGetCurrentDiskID(void);
 extern void VISetPreRetraceCallback(void (*func)(void));
 extern void VISetPostRetraceCallback(void (*func)(void));

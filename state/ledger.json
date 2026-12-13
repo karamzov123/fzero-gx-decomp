@@ -8145,7 +8145,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_80008E34",
+   "symbol": "OSAllocFromHeap",
    "module": "main",
    "unit": "dol/os/heap.c",
    "addr": 2147520052,
@@ -8162,7 +8162,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80008E5C",
+   "symbol": "OSFreeToHeap",
    "module": "main",
    "unit": "dol/os/heap.c",
    "addr": 2147520092,
@@ -8179,7 +8179,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80008E84",
+   "symbol": "OSSetCurrentHeap",
    "module": "main",
    "unit": "dol/os/heap.c",
    "addr": 2147520132,
@@ -8196,7 +8196,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80008EC8",
+   "symbol": "OSInitAlloc",
    "module": "main",
    "unit": "dol/os/heap.c",
    "addr": 2147520200,
@@ -8213,7 +8213,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80008F60",
+   "symbol": "OSCreateHeap",
    "module": "main",
    "unit": "dol/os/heap.c",
    "addr": 2147520352,
@@ -8264,7 +8264,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80009064",
+   "symbol": "OSDestroyHeap",
    "module": "main",
    "unit": "dol/os/heap.c",
    "addr": 2147520612,
@@ -8281,7 +8281,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800090A4",
+   "symbol": "OSCheckHeap",
    "module": "main",
    "unit": "dol/os/heap.c",
    "addr": 2147520676,
@@ -9811,7 +9811,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8000BE5C",
+   "symbol": "OSGetCurrentContext",
    "module": "main",
    "unit": "dol/os/OSContext.c",
    "addr": 2147532380,
@@ -9862,7 +9862,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8000BFC0",
+   "symbol": "OSGetStackPointer",
    "module": "main",
    "unit": "dol/os/OSContext.c",
    "addr": 2147532736,
@@ -10083,7 +10083,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8000CE30",
+   "symbol": "ReadROM",
    "module": "main",
    "unit": "dol/os/OSFont.c",
    "addr": 2147536432,
@@ -10100,7 +10100,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8000CEBC",
+   "symbol": "OSLoadFont",
    "module": "main",
    "unit": "dol/os/OSFont.c",
    "addr": 2147536572,
@@ -10117,7 +10117,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8000D1F0",
+   "symbol": "OSGetFontTexel",
    "module": "main",
    "unit": "dol/os/OSFont.c",
    "addr": 2147537392,
@@ -10321,7 +10321,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8000DD60",
+   "symbol": "OSNotifyLink",
    "module": "main",
    "unit": "dol/os/OSLink.c",
    "addr": 2147540320,
@@ -10338,7 +10338,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_8000DD64",
+   "symbol": "OSNotifyUnlink",
    "module": "main",
    "unit": "dol/os/OSLink.c",
    "addr": 2147540324,
@@ -10355,7 +10355,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_8000DD68",
+   "symbol": "OSSetStringTable",
    "module": "main",
    "unit": "dol/os/OSLink.c",
    "addr": 2147540328,
@@ -10661,7 +10661,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8000EB04",
+   "symbol": "Callback_OSReboot",
    "module": "main",
    "unit": "dol/os/OSReboot.c",
    "addr": 2147543812,
@@ -10848,7 +10848,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8000F5F0",
+   "symbol": "OSGetResetSwitchState",
    "module": "main",
    "unit": "dol/os/OSResetSW.c",
    "addr": 2147546608,
@@ -11511,7 +11511,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80011358",
+   "symbol": "OSGetThreadPriority",
    "module": "main",
    "unit": "dol/os/OSThread.c",
    "addr": 2147554136,
@@ -125671,7 +125671,7 @@
   },
   {
    "id": 27,
-   "symbol": "fn_8000DD60",
+   "symbol": "OSNotifyLink",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -125692,7 +125692,7 @@
   },
   {
    "id": 28,
-   "symbol": "fn_8000DD64",
+   "symbol": "OSNotifyUnlink",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -226912,7 +226912,7 @@
   },
   {
    "id": 4848,
-   "symbol": "fn_80008EC8",
+   "symbol": "OSInitAlloc",
    "agent": "dol1-codex-194",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -239680,7 +239680,7 @@
   },
   {
    "id": 5456,
-   "symbol": "fn_80011358",
+   "symbol": "OSGetThreadPriority",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -240625,7 +240625,7 @@
   },
   {
    "id": 5501,
-   "symbol": "fn_8000EB04",
+   "symbol": "Callback_OSReboot",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -241528,7 +241528,7 @@
   },
   {
    "id": 5544,
-   "symbol": "fn_8000F5F0",
+   "symbol": "OSGetResetSwitchState",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -257635,7 +257635,7 @@
   },
   {
    "id": 6311,
-   "symbol": "fn_80008F60",
+   "symbol": "OSCreateHeap",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -258265,7 +258265,7 @@
   },
   {
    "id": 6341,
-   "symbol": "fn_80008E84",
+   "symbol": "OSSetCurrentHeap",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -259105,7 +259105,7 @@
   },
   {
    "id": 6381,
-   "symbol": "fn_8000BE5C",
+   "symbol": "OSGetCurrentContext",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -259126,7 +259126,7 @@
   },
   {
    "id": 6382,
-   "symbol": "fn_8000DD68",
+   "symbol": "OSSetStringTable",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -261415,7 +261415,7 @@
   },
   {
    "id": 6491,
-   "symbol": "fn_80008E34",
+   "symbol": "OSAllocFromHeap",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -261436,7 +261436,7 @@
   },
   {
    "id": 6492,
-   "symbol": "fn_80008E5C",
+   "symbol": "OSFreeToHeap",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -264292,7 +264292,7 @@
   },
   {
    "id": 6628,
-   "symbol": "fn_80009064",
+   "symbol": "OSDestroyHeap",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -271138,7 +271138,7 @@
   },
   {
    "id": 6954,
-   "symbol": "fn_8000D1F0",
+   "symbol": "OSGetFontTexel",
    "agent": "stmw1-codex-257",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -274918,7 +274918,7 @@
   },
   {
    "id": 7134,
-   "symbol": "fn_8000BFC0",
+   "symbol": "OSGetStackPointer",
    "agent": "small1-codex-85",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -275044,7 +275044,7 @@
   },
   {
    "id": 7140,
-   "symbol": "fn_8000CE30",
+   "symbol": "ReadROM",
    "agent": "small1-codex-89",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -292894,7 +292894,7 @@
   },
   {
    "id": 7990,
-   "symbol": "fn_8000BFC0",
+   "symbol": "OSGetStackPointer",
    "agent": "luna128-codex-2",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -363664,7 +363664,7 @@
   },
   {
    "id": 11360,
-   "symbol": "fn_8000BFC0",
+   "symbol": "OSGetStackPointer",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-2",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -370720,7 +370720,7 @@
   },
   {
    "id": 11696,
-   "symbol": "fn_80008EC8",
+   "symbol": "OSInitAlloc",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-339",
    "harness": null,
    "model": null,
@@ -382753,7 +382753,7 @@
   },
   {
    "id": 12269,
-   "symbol": "fn_80008EC8",
+   "symbol": "OSInitAlloc",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-245",
    "harness": null,
    "model": null,
@@ -397432,7 +397432,7 @@
   },
   {
    "id": 12968,
-   "symbol": "fn_80008EC8",
+   "symbol": "OSInitAlloc",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-152",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -417298,7 +417298,7 @@
   },
   {
    "id": 13914,
-   "symbol": "fn_8000BFC0",
+   "symbol": "OSGetStackPointer",
    "agent": "all-none-20260911-codex-1",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -422758,7 +422758,7 @@
   },
   {
    "id": 14174,
-   "symbol": "fn_80008EC8",
+   "symbol": "OSInitAlloc",
    "agent": "all-none-20260911-codex-262",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -428995,7 +428995,7 @@
   },
   {
    "id": 14471,
-   "symbol": "fn_8000BFC0",
+   "symbol": "OSGetStackPointer",
    "agent": "all-none-fixed-20260911-codex-2",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -434287,7 +434287,7 @@
   },
   {
    "id": 14723,
-   "symbol": "fn_80008EC8",
+   "symbol": "OSInitAlloc",
    "agent": "all-none-fixed-20260911-codex-253",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -467299,7 +467299,7 @@
   },
   {
    "id": 16295,
-   "symbol": "fn_8000D1F0",
+   "symbol": "OSGetFontTexel",
    "agent": "all-none-workers-20260911-codex-323",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -468622,7 +468622,7 @@
   },
   {
    "id": 16358,
-   "symbol": "fn_8000CEBC",
+   "symbol": "OSLoadFont",
    "agent": "all-none-workers-20260911-codex-386",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -471499,7 +471499,7 @@
   },
   {
    "id": 16495,
-   "symbol": "fn_800090A4",
+   "symbol": "OSCheckHeap",
    "agent": "all-none-workers-20260911-codex-523",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -495166,7 +495166,7 @@
   },
   {
    "id": 17622,
-   "symbol": "fn_8000CEBC",
+   "symbol": "OSLoadFont",
    "agent": "claude-probe",
    "harness": null,
    "model": null,
@@ -519064,7 +519064,7 @@
   },
   {
    "id": 18760,
-   "symbol": "fn_80008EC8",
+   "symbol": "OSInitAlloc",
    "agent": "fleet-v2-cline-1790899713895211124-cline-10",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -561715,7 +561715,7 @@
   },
   {
    "id": 20791,
-   "symbol": "fn_800090A4",
+   "symbol": "OSCheckHeap",
    "agent": "fleet-v2-gpt-1791029552587317656-codex-3",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -568939,7 +568939,7 @@
   },
   {
    "id": 21135,
-   "symbol": "fn_800090A4",
+   "symbol": "OSCheckHeap",
    "agent": "fleet-v2-oc4-1791052560981760163-opencode-1",
    "harness": "opencode",
    "model": null,
@@ -571165,7 +571165,7 @@
   },
   {
    "id": 21241,
-   "symbol": "fn_8000D1F0",
+   "symbol": "OSGetFontTexel",
    "agent": "fleet-v2-oc4-1791055297481260362-opencode-2",
    "harness": "opencode",
    "model": null,
@@ -578410,7 +578410,7 @@
   },
   {
    "id": 21586,
-   "symbol": "fn_800090A4",
+   "symbol": "OSCheckHeap",
    "agent": "fleet-v2-oc4-1791094772590074992-opencode-1",
    "harness": "opencode",
    "model": "opencode/space-bunny-free",
@@ -613732,7 +613732,7 @@
   },
   {
    "id": 23268,
-   "symbol": "fn_800090A4",
+   "symbol": "OSCheckHeap",
    "agent": "deterministic-fixup",
    "harness": "fixup",
    "model": null,
@@ -613963,7 +613963,7 @@
   },
   {
    "id": 23279,
-   "symbol": "fn_8000D1F0",
+   "symbol": "OSGetFontTexel",
    "agent": "deterministic-fixup",
    "harness": "fixup",
    "model": null,

@@ -103,9 +103,9 @@ extern u32 DVDReadAsyncPrio(u32, u32, u32, u32, u32, u32);
 extern u32 OSGetArenaHi(void);
 extern u32 OSGetFontEncode(void);
 extern void *OSAllocFromArenaHi(u32, u32);
-extern u32 fn_8000CEBC(OSFontHeader *, void *);
+extern u32 OSLoadFont(OSFontHeader *, void *);
 extern void *OSAllocFromArenaLo(u32, u32);
-extern void fn_8000D1F0(u8 *, void *, u32, u32, u32 *);
+extern void OSGetFontTexel(u8 *, void *, u32, u32, u32 *);
 extern void DCStoreRange(void *, u32);
 extern void OSSetArenaHi(u32);
 extern s32 DVDGetDriveStatus(void);
@@ -114,7 +114,7 @@ extern void fn_80007B68(void);
 extern s32 fn_8006FDEC(void);
 extern void fn_8006FEFC(void);
 extern void fn_8006FD1C(void);
-extern s32 fn_8000F5F0(void);
+extern s32 OSGetResetSwitchState(void);
 extern void PADRead(void *);
 extern void fn_8006B470(void *);
 extern u32 fn_8006FFCC(u32);
@@ -331,7 +331,7 @@ static inline void InitFontCache(void) {
         font = OSAllocFromArenaHi(0x10120, 32);
         temp = OSAllocFromArenaHi(0x3000, 32);
     }
-    fn_8000CEBC((OSFontHeader *)font, temp);
+    OSLoadFont((OSFontHeader *)font, temp);
     group = lbl_801A66F4;
     for (groupIndex = 0; groupIndex < (s32)lbl_801A66F0; groupIndex++, group++) {
         strings = group->lines;
@@ -354,7 +354,7 @@ static inline void InitFontCache(void) {
                 if (i < count) continue;
                 glyph->code = code;
                 glyph->image = OSAllocFromArenaLo(0x120, 32);
-                fn_8000D1F0(start, glyph->image, 0, 6, &width);
+                OSGetFontTexel(start, glyph->image, 0, 6, &width);
                 DCStoreRange(glyph->image, 0x120);
                 glyph->width = width;
                 count++;
@@ -533,10 +533,10 @@ void fn_8000691C(void) {
         }
     }
 
-    if (lbl_801A66DA == 1 && fn_8000F5F0() == 0) {
+    if (lbl_801A66DA == 1 && OSGetResetSwitchState() == 0) {
         lbl_801A66D9 = 255;
     }
-    if (fn_8000F5F0() != 0) {
+    if (OSGetResetSwitchState() != 0) {
         lbl_801A66DA = 1;
     }
 
