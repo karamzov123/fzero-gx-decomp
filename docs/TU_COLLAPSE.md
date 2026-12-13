@@ -4154,6 +4154,10 @@ Merged `src/rel/title/_prolog.c` (`fn_8_0`..`fn_8_784`, `.text 0x0..0x82C`, `.bs
 Title data units: 4 -> 0 (code units 5 -> 4, pool maps 2 -> 0, primers 11 -> 0). USA-verified:
 16/16 hashes, `fzgx lint` 0 findings; Japan and PAL configure.
 
+Since retired: the five layout stubs, the section attributes and the `explicit_zero_data` pragmas.
+The literals come from static helpers inlined at every call and the `.bss` order from seven
+explicitly zeroed scalars. `title.c` builds whole for GFZJ01 (48 functions) and GFZP01 (53) too.
+
 ### 2026-12-12 — AV display state and USA data symbols after PRs 495–500
 
 The locked-cache allocation in avsystem.c reserves 0x1C bytes. The frame swap in
