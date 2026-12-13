@@ -292,12 +292,29 @@
       "fn_3_13078"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/2.5",
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "fn_3_1307C",
+        ".rodata": "lbl_3_rodata_4E0",
+        ".data": "lbl_3_data_3360"
+      },
+      "GFZP01": {
+        ".text": "fn_3_1307C",
+        ".rodata": "lbl_3_rodata_4E0",
+        ".data": "lbl_3_data_3360"
+      }
+    },
+    "split_start_for": {
+      "GFZP01": {
+        ".data": "rgn_lbl_3_data_35A8"
+      }
+    }
   },
   {
     "module": "customize",
