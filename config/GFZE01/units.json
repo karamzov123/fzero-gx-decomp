@@ -4117,7 +4117,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8007E914.c",
+    "source": "dol/runtime/arith.c",
     "symbols": [
       "fn_8007E914"
     ],

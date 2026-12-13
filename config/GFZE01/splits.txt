@@ -1251,7 +1251,7 @@ dol/trk/exi2.c:
 	.sdata      start:0x801A6680 end:0x801A6688 align:8
 	.sbss       start:0x801A6E18 end:0x801A6E28 align:16
 
-dol/fn_8007E914.c:
+dol/runtime/arith.c:
 	.text       start:0x8007E914 end:0x8007E96C align:4
 
 dol/thp/THPDec_draw.c:
