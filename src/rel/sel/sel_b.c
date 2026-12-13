@@ -59,7 +59,6 @@ extern u32 lbl_10_data_0;
 // lbl_10_bss_55CE0: .bss size 0x1, 6 refs from sel.c
 
 extern u8 lbl_10_bss_55CE0;
-extern u8 lbl_10_bss_55CDC;
 // lbl_10_bss_5560C: .bss size 0x50, 6 refs from sel.c
 typedef struct {
     u8 pad_0[0x12];
@@ -76,37 +75,6 @@ extern s16 lbl_10_bss_1A;
 
 // lbl_10_bss_493A0: .bss size 0x5B20, 5 refs from sel.c
 extern u8 lbl_10_bss_493A0[0x5B20];
-
-// lbl_10_bss_55CD8: .bss size 0x4, 5 refs from sel.c
-typedef struct {
-    u32 unk_0;  // 12 loads, 7 stores
-    u32 unk_4;  // 1 loads, 1 stores
-    u32 unk_8;  // 5 loads, 1 stores
-    u8 unk_C;  // 8 loads, 1 stores
-    u8 unk_D;  // 5 loads, 4 stores
-    u8 unk_E;  // 10 loads, 4 stores
-    u8 unk_F;  // 3 loads, 12 stores
-    u8 unk_10;  // 1 loads, 0 stores
-    u8 unk_11;  // 2 loads, 1 stores
-    u16 unk_12;  // 3 loads, 3 stores
-    u8 unk_14;  // 2 loads, 2 stores
-    u8 unk_15;  // 2 loads, 2 stores
-    u8 unk_16;  // 2 loads, 2 stores
-    u8 unk_17;  // 2 loads, 2 stores
-    u32 unk_18;  // 1 loads, 1 stores
-    u32 unk_1C;  // 1 loads, 1 stores
-    u32 unk_20;  // 3 loads, 2 stores
-    u8 pad_24[0x4];
-    u8 unk_28;  // 2 loads, 0 stores
-    u8 pad_29[0xD];
-    u8 unk_36;  // 2 loads, 1 stores
-    u8 unk_37;  // 0 loads, 1 stores
-    u8 pad_38[0x2];
-    u8 unk_3A;  // 2 loads, 2 stores
-    u8 unk_3B;  // 5 loads, 2 stores
-    u32 unk_3C;  // 4 loads, 2 stores
-} Obj_10_bss_55CD8_Target;
-extern Obj_10_bss_55CD8_Target *lbl_10_bss_55CD8;
 
 // lbl_10_data_68E0: .data size 0xA0, 5 refs from sel.c (own data block)
 extern u8 lbl_10_data_68E0[0xA0];
@@ -190,8 +158,6 @@ extern s16 lbl_10_data_55C[0x4];
 
 // lbl_10_data_45A: .data size 0x2, 2 refs from sel.c
 extern s16 lbl_10_data_45A;
-
-// lbl_10_bss_55CDC: .bss size 0x1, 2 refs from sel.c
 
 // lbl_10_bss_5565C: .bss size 0x8, 2 refs from sel.c
 extern u32 lbl_10_bss_5565C;
@@ -10538,13 +10504,3 @@ void fn_10_2324C(void) {
     lbl_10_bss_55680 = 0;
 }
 /* fzgx:end fn_10_2324C */
-
-#if VERSION != VERSION_USA
-/* Ownership gap, not original layout: these three objects belong to name_entry.c. That unit has no GFZP01 build
-   yet (its code and alphabets differ), and the section split cannot leave the 8 bytes between sel_b's and
-   record's .bss unowned, so this unit's GFZP01 .bss runs on to them. Move them into name_entry.c when it builds
-   GFZP01. They are listed in reverse so the bytes land as in retail. */
-Obj_10_bss_55CD8_Target *lbl_10_bss_55CD8 = 0;
-u8 lbl_10_bss_55CDD;
-u8 lbl_10_bss_55CDC;
-#endif
