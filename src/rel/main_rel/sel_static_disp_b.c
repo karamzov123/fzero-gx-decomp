@@ -4417,10 +4417,3 @@ void fn_1_14A008(void) {
 static const u32 lbl_1_rodata_9810[2] = { 0xFA00, 0xFA00 };
 static const f32 lbl_1_rodata_9818[4] = { 550.0f, 0.4f, 11.0f, 580.0f };
 /* fzgx:end fn_1_14A008 */
-
-/* fzgx:begin fn_1_14A00C */
-void fn_1_14A00C(void) {
-    lbl_1_bss_8E520 = 1;
-    lbl_1_bss_8E524 = 0xff;
-}
-/* fzgx:end fn_1_14A00C */

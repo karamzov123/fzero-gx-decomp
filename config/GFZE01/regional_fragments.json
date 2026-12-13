@@ -822,28 +822,6 @@
     ]
   },
   {
-    "module": "main_rel",
-    "source": "rel/main_rel/sel_static_disp_c/fn_1_14D5CC.c",
-    "symbols": [
-      "fn_1_14D5CC",
-      "fn_1_14D670",
-      "fn_1_14D6D8",
-      "fn_1_14D728",
-      "fn_1_14D8DC"
-    ],
-    "status": "matching",
-    "mw_version": "GC/2.5",
-    "extra_cflags": [],
-    "tu": "rel/main_rel/sel_static_disp_c.c",
-    "matching_for": [
-      "GFZJ01",
-      "GFZP01"
-    ],
-    "regional_split": [
-      "\t.text       start:0x0014D5CC end:0x0014D994 align:4"
-    ]
-  },
-  {
     "module": "customize",
     "source": "rel/customize/emb_paste_editor/fn_3_104C4.c",
     "symbols": [
