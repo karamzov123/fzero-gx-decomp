@@ -887,7 +887,7 @@ dol/runtime/e_log.c:
 	.sbss       start:0x801A6DF0 end:0x801A6DF8 align:8
 	.sdata2     start:0x801A7598 end:0x801A7618 align:8
 
-dol/__ieee754_log10.c:
+dol/runtime/e_log10.c:
 	.text       start:0x80085EF8 end:0x80086008 align:4
 	.sbss       start:0x801A6DF8 end:0x801A6E00 align:8
 	.sdata2     start:0x801A7618 end:0x801A7648 align:8

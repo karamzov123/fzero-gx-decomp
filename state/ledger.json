@@ -41348,7 +41348,7 @@
   {
    "symbol": "__ieee754_log10",
    "module": "main",
-   "unit": "dol/__ieee754_log10.c",
+   "unit": "dol/runtime/e_log10.c",
    "addr": 2148032248,
    "size": 272,
    "status": "matched",
