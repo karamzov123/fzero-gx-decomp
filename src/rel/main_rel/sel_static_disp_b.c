@@ -3467,8 +3467,11 @@ void fn_1_147188(s32 mode, const fn_1_147188_Row *row) {
 /* fzgx:end fn_1_147188 */
 
 /* fzgx:begin fn_1_147508 */
-/* WARNING: compiler-diff device, not original code (carried from main) */
-#pragma opt_propagation off
+/* REVIEW NOTE: the enum is inferred. Retail keeps this image id in a register of its own, loaded before the two
+ * coordinates; MWCC does that for a local of an enum type and folds an integer one into the store. */
+typedef enum {
+    IMAGE_NAME_BOX = SEL_IMAGE(0x9724)
+} ImageId;
 
 static inline BOOL fn_1_147508_inRange(s32 m, s32 lo, s32 hi) {
     return m == lo || m == hi;
@@ -3491,8 +3494,7 @@ static inline BOOL fn_1_147508_isModeB(s32 m) {
 }
 
 static inline BOOL fn_1_147508_isValidChar(u32 c) {
-    BOOL valid = c <= 74;
-    return valid;
+    return c <= 74 ? TRUE : FALSE;
 }
 
 #define IS_MODE_A(m) fn_1_147508_isModeA(m)
@@ -3526,9 +3528,9 @@ void fn_1_147508(s32 mode, fn_1_147508_Entry *entry) {
     y = entry->unk_64 + 37;
     if (IS_MODE_A(mode) || IS_MODE_B(mode)) {
         s32 packetIY, packetIX;
-        u32 packetImage;
+        ImageId packetImage;
         packet = entry->packet;
-        packetImage = SEL_IMAGE(0x9724);
+        packetImage = IMAGE_NAME_BOX;
         packetIX = entry->unk_74 + 126;
         packetIY = entry->unk_64 + 32;
         fn_1_147508_setPacket(&packet, packetImage, packetIX, packetIY);
@@ -3577,7 +3579,6 @@ void fn_1_147508(s32 mode, fn_1_147508_Entry *entry) {
 #undef IS_MODE_A
 #undef IS_MODE_B
 #undef IS_VALID_CHAR
-#pragma opt_propagation reset
 /* fzgx:end fn_1_147508 */
 
 /* fzgx:begin fn_1_147A04 */
