@@ -1,4 +1,8 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail fuses only the squared distance of the math library's inline-asm kernels. */
 #include "types.h"
+#include "mathutil.h"
+#include "mathutil_vec_distance_sq.h"
 #include "psvec.h"
 #include "rel/main_rel/globals.h"
 #include "rel/main_rel/ranking.h"
@@ -89,7 +93,7 @@ static void snap_to_grid(RankingSlot *record) {
     obj->position.x = (100.0f * ix) - 1000.0f;
     obj->position.y = (100.0f * iy) - 1000.0f;
     z_component = &obj->position.z;
-    *z_component = (f32)(100.0f * (f32)iz) - 2000.0f;
+    *z_component = 100.0f * (f32)iz - 2000.0f;
 }
 
 void fn_1_1586A8(void) {
@@ -178,9 +182,9 @@ void fn_1_158984(void) {
             slot->model->angle_z += (s32)(spin_z * slot->spin.z);
         } else {
             damp = 0.01;
-            slot->model->angle_x = (slot->model->angle_x + (f64)(damp * -slot->model->angle_x));
-            slot->model->angle_y = (slot->model->angle_y + (f64)(damp * -slot->model->angle_y));
-            slot->model->angle_z = (slot->model->angle_z + (f64)(damp * -slot->model->angle_z));
+            slot->model->angle_x = (slot->model->angle_x + damp * -slot->model->angle_x);
+            slot->model->angle_y = (slot->model->angle_y + damp * -slot->model->angle_y);
+            slot->model->angle_z = (slot->model->angle_z + damp * -slot->model->angle_z);
         }
         slot->model->flags &= 0xFEFFFFFF;
         if (slot->active != 0 && ((s32)data->unk_4 == 1 || (s32)data->unk_4 >= 3)) {
@@ -230,21 +234,7 @@ no_wrap:
             collided = 0;
             for (j = 0; j < (s32)data->unk_0; j++, other++) {
                 if (i != j && slot->cooldown == 0) {
-                    RankingModel *model;
-                    RankingModel *other_model;
-                    f32 dz, dy, dx;
-                    other_model = other->model;
-                    model = slot->model;
-                    dx = model->position.x;
-                    dx -= other_model->position.x;
-                    dy = model->position.y;
-                    dy -= other_model->position.y;
-                    dz = model->position.z;
-                    dz -= other_model->position.z;
-                    dx *= dx;
-                    dx += dy * dy;
-                    dx += dz * dz;
-                    if (dx <= 40000.0f) {
+                    if (mathutil_vec_distance_sq((Vec3 *)&slot->model->position, (Vec3 *)&other->model->position) <= 40000.0f) {
                         lbl_801A66CC->vector = slot->velocity;
                         slot->velocity = other->velocity;
                         other->velocity = lbl_801A66CC->vector;
@@ -304,7 +294,6 @@ static inline void set_direction_z(RankingSlot *record, f32 magnitude) {
     record->velocity = vec;
 }
 
-#pragma fp_contract off
 s8 fn_1_15906C(u32 arg0, RankingModel *arg1, f32 arg2) {
     Obj_1_data_2A7E0_At3C *effects;
     RankingSlot *record;
@@ -358,4 +347,3 @@ s8 fn_1_15906C(u32 arg0, RankingModel *arg1, f32 arg2) {
     }
     return 1;
 }
-#pragma fp_contract reset

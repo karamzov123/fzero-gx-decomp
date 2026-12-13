@@ -1,6 +1,9 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
 #include "msl/math.h"
 #include "dolphin/hw_regs.h"
+#include "mathutil.h"
 #include "mathutil_lc.h"
 #include "mathutil_mtxA_set_translate.h"
 #include "mathutil_mtxA_set_translate_at.h"
@@ -365,6 +368,15 @@ void fn_1_44A74(void *object_, void *entry_);
 
 #define MTXA ((f32 *)(LC_BASE + 0x0))
 
+/* squared length of a vector */
+static inline f32 mot_vec_sq_len(const MotVec3 *v) {
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
+
+    return mathutil_sum_of_sq_3(x, y, z);
+}
+
 #pragma opt_propagation off
 static inline void fn_1_4247C_set(MotVec3 *v) {
     v->x = 1.0f;
@@ -373,8 +385,6 @@ static inline void fn_1_4247C_set(MotVec3 *v) {
 }
 
 void fn_1_4247C(Object4247C *object, u8 *entries, u8 *data) {
-    f32 vy;
-    f32 vz;
     MotVec3 *v;
     u32 offset;
     u8 *p;
@@ -422,14 +432,7 @@ void fn_1_4247C(Object4247C *object, u8 *entries, u8 *data) {
         *(f32 *)(object->entries + offset + 0x10) = *(f32 *)(p + 0x18);
         p += 0x1C;
         v = (MotVec3 *)(object->entries + offset + 8);
-        {
-            f32 square = v->x * v->x;
-            vy = v->y;
-            square = vy * vy + square;
-            vz = v->z;
-            square = vz * vz + square;
-            *(f32 *)(object->entries + offset + 0x14) = lbl_8006D0B4(square);
-        }
+        *(f32 *)(object->entries + offset + 0x14) = lbl_8006D0B4(mot_vec_sq_len(v));
         *(MotVec3 *)(object->entries + offset + 0x18) = *(MotVec3 *)(object->entries + offset + 8);
         *(f32 *)(object->entries + offset + 0x24) = 1.0f;
         *(u8 **)(object->entries + offset) = p;
@@ -932,15 +935,15 @@ void fn_1_433E0(void *arg) {
             vec.z = object->offset.z * object->scale.z;
             if (!(object->flags & 0x20)) {
                 base = object->prev.x;
-                vec.x = base + (f32)(t * (vec.x - base));
+                vec.x = base + t * (vec.x - base);
             }
             if (!(object->flags & 0x40)) {
                 base = object->prev.y;
-                vec.y = base + (f32)(t * (vec.y - base));
+                vec.y = base + t * (vec.y - base);
             }
             if (!(object->flags & 0x80)) {
                 base = object->prev.z;
-                vec.z = base + (f32)(t * (vec.z - base));
+                vec.z = base + t * (vec.z - base);
             }
         } else {
             if (entry->parent == 0xFFFF) {
@@ -966,11 +969,11 @@ void fn_1_433E0(void *arg) {
                 vec = tmp;
                 if (t < 1.0f && (entry->flags & 0x40)) {
                     base = entry->value180.x * (entry->value174.x / entry->scale.x);
-                    vec.x = base + (f32)(t * (vec.x - base));
+                    vec.x = base + t * (vec.x - base);
                     base = entry->value180.y * (entry->value174.y / entry->scale.y);
-                    vec.y = base + (f32)(t * (vec.y - base));
+                    vec.y = base + t * (vec.y - base);
                     base = entry->value180.z * (entry->value174.z / entry->scale.z);
-                    vec.z = base + (f32)(t * (vec.z - base));
+                    vec.z = base + t * (vec.z - base);
                 }
             }
             lbl_8006E1B0(&vec, &vec);
@@ -1266,7 +1269,7 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
                 c = key[1].tanIn;                                                                   \
                 switch (key[0].flags & 3) {                                                         \
                 case 1:                                                                             \
-                    value = value + (f32)(t * (a - value));                                         \
+                    value = value + t * (a - value);                                                \
                     break;                                                                          \
                 case 0:                                                                             \
                     t2 = t * t;                                                                     \
@@ -1274,11 +1277,10 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
                     three = 3.0f * t2;                                                              \
                     two = 2.0f * t3;                                                                \
                     negprod = -2.0f * t3;                                                           \
-                    value = (f32)(value * (1.0f + (two - three))) +                                 \
-                            (f32)(a * (negprod + three));                                           \
-                    value = value + (f32)((0.0333333351f * duration) *                              \
-                                          ((f32)(b * (t + (t3 - (f32)(2.0f * t2)))) +               \
-                                           (f32)(c * (t3 - t2))));                                  \
+                    value = value * (1.0f + (two - three)) +                                        \
+                            a * (negprod + three);                                                  \
+                    value = value + (0.0333333351f * duration) *                                    \
+                                        (b * (t + (t3 - 2.0f * t2)) + c * (t3 - t2));               \
                     break;                                                                          \
                 }                                                                                   \
             }                                                                                       \
@@ -1410,21 +1412,18 @@ void fn_1_44A74(void *object_, void *entry_) {
     }
     lbl_8006DBAC(node->unk_88);
     v.x = dx = entry->unk_88[0][3] - lbl_801A6D00[3];
-    len = dx * dx;
     v.y = dy = entry->unk_88[1][3] - lbl_801A6D00[7];
-    len += dy * dy;
     v.z = dz = entry->unk_88[2][3] - lbl_801A6D00[11];
-    len += dz * dz;
-    len = lbl_8006D0B4(len);
+    len = lbl_8006D0B4(mathutil_sum_of_sq_3(dx, dy, dz));
     lbl_8006D668(&v);
     fn_1_44884_inlined(&v);
     if (n > 1) {
         a = chain[0]->unk_14;
         b = entry->unk_14;
         bb = b * b;
-        x = ((a * a) - bb + (f32)(len * len)) / (2.0f * len);
+        x = ((a * a) - bb + len * len) / (2.0f * len);
         if (a > x) {
-            h = lbl_8006D0B4((a * a) - (f32)(x * x));
+            h = lbl_8006D0B4((a * a) - x * x);
         } else {
             x = a;
             h = 0.0f;

@@ -1,6 +1,11 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
 #include "game/pad.h"
 #include "dolphin/hw_regs.h"
+#include "game/vec3.h"
+#include "mathutil.h"
+#include "mathutil_vec_distance_sq.h"
 #include "psvec.h"
 
 /* The free debug camera and its key editor: fly the camera with the sticks, store two keys and
@@ -8,9 +13,7 @@
  * Built with -inline on,noauto: retail calls camera_save_slot, camera_snapshot, fn_1_C10C,
  * fn_1_C178... from fn_1_C770 instead of inlining them. */
 
-typedef struct {
-    f32 x, y, z;
-} CamVec;
+typedef Vec3 CamVec;
 
 /* one camera key: position, look-at point, perspective and roll */
 typedef struct {
@@ -133,22 +136,14 @@ CamKey lbl_1_bss_1120;
 u32 lbl_1_bss_1144;             /* an editor item without a value points here */
 
 void fn_1_B724(CamVec *pos, CamVec *at, s16 roll, f32 pers) {
-    f32 dz, dy, dx;
+    f32 dist;
 
     camera_state.pos = *pos;
     camera_state.at = *at;
-    dx = camera_state.pos.x;
-    dy = camera_state.pos.y;
-    dz = camera_state.pos.z;
-    dx -= camera_state.at.x;
-    dy -= camera_state.at.y;
-    dz -= camera_state.at.z;
-    dx *= dx;
-    dx += dy * dy;
-    dx += dz * dz;
+    dist = mathutil_vec_distance_sq(&camera_state.pos, &camera_state.at);
     camera_state.pers = pers;
     camera_state.roll = roll;
-    lbl_1_bss_103C = lbl_8006D0B4(dx);
+    lbl_1_bss_103C = lbl_8006D0B4(dist);
     lbl_1_bss_1040 = 1.0f;
     lbl_1_bss_1044 = 0.1f;
     camera_flag_0 = 1;
@@ -211,6 +206,7 @@ void fn_1_B870(void) {
         CamVec offsetA = {0.0f, 0.0f, 0.0f};
         CamVec offsetB = {0.0f, 0.0f, 0.0f};
         CamVec tmp;
+        f32 dist;
 
         if (camera_flag_1 != 0 && !((PAD0->unk_0 >> 6) & 1)) {
             offsetA.x = speed * lbl_1_bss_A48[0].stick[0] / 60.0;
@@ -239,27 +235,15 @@ void fn_1_B870(void) {
         tmp.x = camera_state.at.x - camera_state.pos.x;
         tmp.y = camera_state.at.y - camera_state.pos.y;
         tmp.z = camera_state.at.z - camera_state.pos.z;
-        if (__fmadds(tmp.z, tmp.z, __fmadds(tmp.y, tmp.y, tmp.x * tmp.x)) < 0.09) {
-            scale = 0.3 * lbl_8006D0E8(__fmadds(tmp.z, tmp.z, __fmadds(tmp.y, tmp.y, tmp.x * tmp.x)));
-            camera_state.at.x = camera_state.pos.x + (f32)(tmp.x * scale);
-            camera_state.at.y = camera_state.pos.y + (f32)(tmp.y * scale);
-            camera_state.at.z = camera_state.pos.z + (f32)(tmp.z * scale);
+        dist = mathutil_sum_of_sq_3(tmp.x, tmp.y, tmp.z);
+        if (dist < 0.09) {
+            scale = 0.3 * lbl_8006D0E8(dist);
+            camera_state.at.x = camera_state.pos.x + tmp.x * scale;
+            camera_state.at.y = camera_state.pos.y + tmp.y * scale;
+            camera_state.at.z = camera_state.pos.z + tmp.z * scale;
         }
     }
-    {
-        CamVec *pos = &camera_state.pos;
-        CamVec *at = &camera_state.at;
-        f32 dx = pos->x;
-        f32 dz = pos->z;
-        f32 dy = pos->y;
-        dx -= at->x;
-        dy -= at->y;
-        dz -= at->z;
-        dx = dx * dx;
-        dx = dy * dy + dx;
-        dx = dz * dz + dx;
-        lbl_1_bss_103C = lbl_8006D0B4(dx);
-    }
+    lbl_1_bss_103C = lbl_8006D0B4(mathutil_vec_distance_sq(&camera_state.pos, &camera_state.at));
     if (((PAD0->unk_2 >> 9) & 1) && camera_flag_1 != 0) {
         buttons = PAD0->unk_0;
         if (buttons & 1) {
@@ -308,7 +292,6 @@ static inline void track_follow(CamVec *t, CamVec *a) {
     dst[2][3] = z;
 }
 
-#pragma fp_contract off
 void fn_1_BD54(void) {
     s16 rotY;
     s16 rotX;
@@ -336,7 +319,6 @@ void fn_1_BD54(void) {
     lbl_8006DF44();
     lbl_8006DB74(lbl_1_bss_108C);
 }
-#pragma fp_contract reset
 
 void fn_1_BFA0(void) {
     if (lbl_1_bss_1014 != 0) {
@@ -453,7 +435,7 @@ void fn_1_C3B8(void) {
         t = (f32)lbl_1_bss_104C.counter / lbl_1_bss_104C.total;
         lbl_8006D5A4(&from.pos, &to.pos, &camera_state.pos, t);
         lbl_8006D5A4(&from.at, &to.at, &camera_state.at, t);
-        camera_state.pers = from.pers + (f32)(t * (to.pers - from.pers));
+        camera_state.pers = from.pers + t * (to.pers - from.pers);
         camera_state.roll = from.roll + (s16)(t * (to.roll - from.roll));
         if (lbl_1_bss_104C.counter >= lbl_1_bss_104C.total) {
             lbl_1_bss_1015 = 0;
@@ -470,7 +452,7 @@ void fn_1_C3B8(void) {
         lbl_1_bss_10C0.t = t;
         lbl_8006D5A4(&from.pos, &to.pos, &camera_state.pos, t);
         lbl_8006D5A4(&from.at, &to.at, &camera_state.at, t);
-        camera_state.pers = from.pers + (f32)(t * (to.pers - from.pers));
+        camera_state.pers = from.pers + t * (to.pers - from.pers);
         camera_state.roll = from.roll + (s16)(t * (to.roll - from.roll));
         if (lbl_1_bss_104C.counter >= lbl_1_bss_104C.total) {
             lbl_1_bss_1015 = 0;
@@ -479,7 +461,7 @@ void fn_1_C3B8(void) {
     case 2:
         lbl_8006D5A4(&camera_state.pos, &to.pos, &camera_state.pos, lbl_1_bss_104C.rate);
         lbl_8006D5A4(&camera_state.at, &to.at, &camera_state.at, lbl_1_bss_104C.rate);
-        camera_state.pers += (f32)(lbl_1_bss_104C.rate * (to.pers - camera_state.pers));
+        camera_state.pers += lbl_1_bss_104C.rate * (to.pers - camera_state.pers);
         camera_state.roll += (s32)(lbl_1_bss_104C.rate * (to.roll - camera_state.roll));
         break;
     }
