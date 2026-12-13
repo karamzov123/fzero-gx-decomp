@@ -123,7 +123,7 @@ extern s16 rgn_fn_1_A728C(void);
 #endif
 extern void fn_80005E0C(void);
 extern void fn_80007AB4(GXColor *);
-extern u32 fn_800081C8(GXColor, GXColor, f32);
+extern GXColor fn_800081C8(GXColor, GXColor, f32);
 extern void fn_8006CE1C(f32);
 extern void lbl_8006D7F4(f32, f32, f32);
 extern void lbl_8006DAEC(void);
@@ -5252,9 +5252,7 @@ static void draw_line(char *text, f32 y) {
 
 /* "Yes" and "No" side by side; the cursor's one is lit. */
 static void draw_yes_no(u8 *no, f32 z) {
-    GXColor blend;
-
-    *(u32 *)&blend = fn_800081C8((GXColor){ 0xA0, 0x50, 0x50, 0x00 }, (GXColor){ 0xA0, 0xA0, 0xA0, 0x00 }, 1.0f);
+    GXColor blend = fn_800081C8((GXColor){ 0xA0, 0x50, 0x50, 0x00 }, (GXColor){ 0xA0, 0xA0, 0xA0, 0x00 }, 1.0f);
     fn_1_49410();
     fn_1_4955C(0.75f, 0.75f);
     fn_1_4954C(z);
@@ -5336,9 +5334,7 @@ static void draw_line(char *text, f32 y) {
 
 /* "Yes" and "No" side by side at height y; the cursor's one is lit. */
 void fn_8_2124(s32 y, u8 *no, f32 z) {
-    GXColor blend;
-
-    *(u32 *)&blend = fn_800081C8((GXColor){ 0xA0, 0x50, 0x50, 0x00 }, (GXColor){ 0xA0, 0xA0, 0xA0, 0x00 }, 1.0f);
+    GXColor blend = fn_800081C8((GXColor){ 0xA0, 0x50, 0x50, 0x00 }, (GXColor){ 0xA0, 0xA0, 0xA0, 0x00 }, 1.0f);
     fn_1_49410();
     fn_1_4955C(0.75f, 0.75f);
     fn_1_4954C(z);
@@ -5376,9 +5372,7 @@ void fn_8_2124(s32 y, u8 *no, f32 z) {
 
 /* The same for a question on the normal window. */
 void fn_8_23AC(u8 *no, f32 z) {
-    GXColor blend;
-
-    *(u32 *)&blend = fn_800081C8((GXColor){ 0xA0, 0x50, 0x50, 0x00 }, (GXColor){ 0xA0, 0xA0, 0xA0, 0x00 }, 1.0f);
+    GXColor blend = fn_800081C8((GXColor){ 0xA0, 0x50, 0x50, 0x00 }, (GXColor){ 0xA0, 0xA0, 0xA0, 0x00 }, 1.0f);
     fn_1_49410();
     fn_1_4955C(0.75f, 0.75f);
     fn_1_4954C(z);
