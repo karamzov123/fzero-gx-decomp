@@ -754,17 +754,6 @@ void fn_15_3AC(void) {
 
 /* fzgx:begin fn_15_644 */
 #include "rel/main_rel/car_name.h"
-/* WARNING: compiler-diff device, not original code (the `(s32 *)&cursor` cast at the fn_15_4124 call; fn_15_644 spells the move inline and needs none: with
-   s32 cursor objects and no cast MWCC propagates the address and keeps the cached loads; only
-   circumstantial evidence says the original had the cast, so it stays marked) */
-/* Moves a menu cursor by dir and wraps it in 0..count-1. The cursors are int objects and the
-   parameter is an s32 pointer, so each call has a cast. MWCC does not follow the cast pointer to
-   its object: the store ends every cached load (the pad words, lbl_15_bss_38), as retail does. */
-static inline s32 cursor_move(s32 *cursor, s32 dir, s32 count) {
-    *cursor = (*cursor + dir + count) % count;
-    return *cursor;
-}
-
 void fn_15_644(void) {
     WinEntry *entry;
     WinRacer *racer;
@@ -2346,9 +2335,9 @@ void fn_15_4124(void) {
 
     camera = camera_get_state_object();
 
-    if ((lbl_1_bss_D58.unk_10 >> 3) & 1) {
+    if (PAD_BIT(lbl_1_bss_D58.unk_10, 3)) {
         dir = -1;
-    } else if ((lbl_1_bss_D58.unk_10 >> 2) & 1) {
+    } else if (PAD_BIT(lbl_1_bss_D58.unk_10, 2)) {
         dir = 1;
     } else {
         dir = 0;
@@ -2356,7 +2345,8 @@ void fn_15_4124(void) {
 
     n = lbl_15_bss_38;
     m = n + 3;
-    sel = cursor_move((s32 *)&lbl_15_bss_6C, dir, m);
+    lbl_15_bss_6C = (lbl_15_bss_6C + dir + m) % m;
+    sel = lbl_15_bss_6C;
     if (sel < 0) {
         sel = 0;
     } else {
@@ -2367,10 +2357,10 @@ void fn_15_4124(void) {
     }
     lbl_15_bss_68 = sel;
 
-    if (((lbl_1_bss_D58.unk_0 >> 11) & 1) == 0) {
-        if (lbl_1_bss_D58.unk_10 & 1) {
+    if (!PAD_BIT(lbl_1_bss_D58.unk_0, 11)) {
+        if (PAD_BIT(lbl_1_bss_D58.unk_10, 0)) {
             dir = -1;
-        } else if ((lbl_1_bss_D58.unk_10 >> 1) & 1) {
+        } else if (PAD_BIT(lbl_1_bss_D58.unk_10, 1)) {
             dir = 1;
         } else {
             dir = 0;
