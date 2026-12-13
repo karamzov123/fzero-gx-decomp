@@ -643,6 +643,18 @@
       "form": "asm-function",
       "sha256": "3afde7e24ba0a7e54e6657122172b97237a39d1cc5ecc2183fd7b47d5417861f",
       "evidence": "MetroTRK targimpl.c writes the MSR accessors, the MSR-switching byte copy, TRKInterruptHandler, TRKExceptionHandler, TRKSwapAndGo, TRKInterruptHandlerEnableInterrupts and the tw-trap stubs as CodeWarrior asm functions (nofralloc): retail 0x8008B0E0..0x8008B484 and 0x8008CB20..0x8008CB40 use mfmsr/mtmsr, SRR0/SRR1 and SPRG access, mtcrf, rfi and twi, which MWCC never emits from C, with no compiler frames; the target support routines are compiled C in the same TU."
+    },
+    {
+      "symbol": "ReadFPSCR",
+      "form": "asm-function",
+      "sha256": "69f43b084594792f42ad5c4a696887b06dddda5a1e5005f465b22550b1eb6c47",
+      "evidence": "MetroTRK targimpl.c (zeldaret/tp, CC0, revision dcb97bed) writes ReadFPSCR and WriteFPSCR as CodeWarrior asm functions (nofralloc). Japan 0x8008AA3C..0x8008AA84 and the same 0x48 bytes ahead of TRKTargetAccessARAM in PAL: a fixed 0x40-byte frame with no link-register save, f31 saved by both stfd and psq_st, and mffs/mtfsf 255, which MWCC does not emit from C in this form. The USA library has no such functions, so they are under VERSION != VERSION_USA."
+    },
+    {
+      "symbol": "WriteFPSCR",
+      "form": "asm-function",
+      "sha256": "7481caa6cbbe28231adfd28cc962fe9f794f1561d4ac833f5218c1b31af0a3cb",
+      "evidence": "MetroTRK targimpl.c (zeldaret/tp, CC0, revision dcb97bed) writes ReadFPSCR and WriteFPSCR as CodeWarrior asm functions (nofralloc). Japan 0x8008AA3C..0x8008AA84 and the same 0x48 bytes ahead of TRKTargetAccessARAM in PAL: a fixed 0x40-byte frame with no link-register save, f31 saved by both stfd and psq_st, and mffs/mtfsf 255, which MWCC does not emit from C in this form. The USA library has no such functions, so they are under VERSION != VERSION_USA."
     }
   ],
   "src/dol/__start.c": [

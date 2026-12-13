@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 
 typedef enum {
     DS_NoError = 0x0,
@@ -511,6 +512,59 @@ DSError TRKTargetReadInstruction(void *data, u32 start);
 s32 TRKTargetAccessMemory(u32 arg0, u32 arg1, u32 *arg2, u32 arg3, s32 arg4);
 DSError TRKValidMemory32(const void *addr, size_t length, ValidMemoryOptions readWriteable);
 
+#if VERSION != VERSION_USA
+/* FPSCR through f31, which stays saved as a double and as a paired single. Both are asm
+ * functions in MetroTRK's targimpl.c (zeldaret/tp, CC0, dcb97bed); the USA library lacks them. */
+asm void ReadFPSCR(register f64 *value) {
+    nofralloc
+    stwu r1, -0x40(r1)
+    stfd f31, 0x10(r1)
+    psq_st f31, 0x20(r1), 0, 0
+    mffs f31
+    stfd f31, 0x0(r3)
+    psq_l f31, 0x20(r1), 0, 0
+    lfd f31, 0x10(r1)
+    addi r1, r1, 0x40
+    blr
+}
+
+asm void WriteFPSCR(register f64 *value) {
+    nofralloc
+    stwu r1, -0x40(r1)
+    stfd f31, 0x10(r1)
+    psq_st f31, 0x20(r1), 0, 0
+    lfd f31, 0x0(r3)
+    mtfsf 0xff, f31
+    psq_l f31, 0x20(r1), 0, 0
+    lfd f31, 0x10(r1)
+    addi r1, r1, 0x40
+    blr
+}
+#endif
+
+#if VERSION == VERSION_PAL
+extern void TRK__read_aram(u32 data, u32 start, u32 *length);
+extern void TRK__write_aram(u32 data, u32 start, u32 *length);
+
+DSError TRKTargetAccessARAM(u32 data, u32 start, u32 *length, BOOL read) {
+    DSError error = 0;
+    TRKExceptionStatus status = gTRKExceptionStatus;
+
+    gTRKExceptionStatus.exceptionDetected = 0;
+    if (read) {
+        TRK__read_aram(data, start, length);
+    } else {
+        TRK__write_aram(data, start, length);
+    }
+    if (gTRKExceptionStatus.exceptionDetected) {
+        *length = 0;
+        error = 0x702;
+    }
+    gTRKExceptionStatus = status;
+    return error;
+}
+#endif
+
 void TRKTargetSetInputPendingPtr(void *ptr) {
     gTRKState.inputPendingPtr = ptr;
 }
@@ -910,6 +964,13 @@ static inline s32 AccessFP(u32 reg, u64 *value, s32 read) {
         instructions.code[0] = instruction;
         result = ExecuteInstructions(value, &instructions);
     } else if (reg == 32) {
+#if VERSION != VERSION_USA
+        if (read) {
+            ReadFPSCR((f64 *)value);
+        } else {
+            WriteFPSCR((f64 *)value);
+        }
+#endif
         *value &= 0xFFFFFFFFULL;
     } else if (reg == 33) {
         if (!read) *(u32 *)value = ((u32 *)value)[1];
@@ -1060,4 +1121,3 @@ DSError TRKValidMemory32(const void *addr, size_t length, ValidMemoryOptions rea
     }
     return err;
 }
-#pragma auto_inline reset

@@ -6589,7 +6589,7 @@
       "TRKValidMemory32"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-sdata",
@@ -6601,7 +6601,15 @@
       "-use_lmw_stmw",
       "on"
     ],
-    "collapsed": true
+    "collapsed": true,
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "TRKAccessFile"
+      },
+      "GFZP01": {
+        ".text": "TRKAccessFile"
+      }
+    }
   },
   {
     "module": "main",
