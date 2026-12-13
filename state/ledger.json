@@ -14522,7 +14522,7 @@
   {
    "symbol": "__DVDPrintFatalMessage",
    "module": "main",
-   "unit": "dol/__DVDPrintFatalMessage.c",
+   "unit": "dol/dvd/dvdFatal.c",
    "addr": 2147590892,
    "size": 48,
    "status": "matched",

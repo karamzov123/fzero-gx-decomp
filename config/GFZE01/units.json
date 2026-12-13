@@ -989,7 +989,7 @@
   },
   {
     "module": "main",
-    "source": "dol/__DVDPrintFatalMessage.c",
+    "source": "dol/dvd/dvdFatal.c",
     "symbols": [
       "__DVDPrintFatalMessage"
     ],
