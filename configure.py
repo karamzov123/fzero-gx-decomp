@@ -467,8 +467,11 @@ def render_version_config(units: List[Dict[str, Any]]) -> Path:
                 end_at = u.get("split_end_for", {}).get(config.version, {}).get(sec)
                 if end_at is not None:
                     end_sec, end, _ = us_syms.get(end_at, (None, 0, 0))
+                    # the release may define the omitted object in another file, whose split starts there
+                    elsewhere = [o.get("split_start_for", {}).get(config.version, {}).get(sec)
+                                 for o in units if o is not u]
                     if (end_sec != sec or not lo < end < hi or any(
-                        s in rg_syms for s, (ssec, a, _) in us_syms.items()
+                        s in rg_syms and s not in elsewhere for s, (ssec, a, _) in us_syms.items()
                         if ssec == sec and end <= a < hi
                     )):
                         sys.exit(f"{config.version}: {u['source']} {sec} cannot omit tail at {end_at}")

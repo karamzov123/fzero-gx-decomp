@@ -1,5 +1,6 @@
 /* Imported data, string literals restored by tools/consolidate/data_strings.py; provenance in state/dataimports/. */
 #include "types.h"
+#include "version.h"
 #include "rel/main_rel/data/lbl_1_data_11BA8.h"
 #include "rel/main_rel/data/lbl_1_data_11C3C.h"
 #include "rel/main_rel/data/lbl_1_data_11DA8.h"
@@ -2547,7 +2548,9 @@ __declspec(section ".data") Data_lbl_1_data_14740 lbl_1_data_14740 __attribute__
 __declspec(section ".data") Data_lbl_1_data_14C78 lbl_1_data_14C78 __attribute__((aligned(8))) = {
     (u8 *)"bmp_emb_arrow",
     (u8 *)"bmp_emb_c",
+#if VERSION != VERSION_JPN
     (u8 *)"bmp_emb_cont",
+#endif
     (u8 *)"bmp_emb_cursor",
     (u8 *)"bmp_emb_selector",
     (u8 *)"bmp_emb_selector_l",
@@ -2608,7 +2611,10 @@ __declspec(section ".data") Data_lbl_1_data_14C78 lbl_1_data_14C78 __attribute__
     (u8 *)"bmp_emb_selwaku_col",
     (u8 *)"bmp_emb_selwaku_icon",
     (u8 *)"bmp_emb_waku_01",
-    (u8 *)"bmp_emb_waku_03"
+    (u8 *)"bmp_emb_waku_03",
+#if VERSION == VERSION_JPN
+    (u8 *)"bmp_emb_cont"
+#endif
 };
 #pragma explicit_zero_data reset
 
@@ -2862,13 +2868,18 @@ __declspec(section ".data") Data_lbl_1_data_15D64 lbl_1_data_15D64 __attribute__
 
 #pragma explicit_zero_data on
 __declspec(section ".data") Data_lbl_1_data_15E04 lbl_1_data_15E04 __attribute__((aligned(4))) = {
+#if VERSION != VERSION_JPN
     (u8 *)"bmp_pro_next",
+#endif
     (u8 *)"bmp_pro_top_profiles",
     (u8 *)"bmp_pro_scroll_bar",
     (u8 *)"bmp_pro_scroll_waku",
     (u8 *)"bmp_pro_dummy",
     (u8 *)"bmp_pro_top",
-    (u8 *)"bmp_pro_waku"
+    (u8 *)"bmp_pro_waku",
+#if VERSION == VERSION_JPN
+    (u8 *)"bmp_pro_next"
+#endif
 };
 #pragma explicit_zero_data reset
 
@@ -2905,7 +2916,9 @@ __declspec(section ".data") Data_lbl_1_data_16538 lbl_1_data_16538 __attribute__
     (u8 *)"bmp_rac_icon_live",
     (u8 *)"bmp_rac_impressive",
     (u8 *)"bmp_rac_lap_slash",
+#if VERSION != VERSION_JPN
     (u8 *)"bmp_rac_logo_gc_s",
+#endif
     (u8 *)"bmp_rac_loser",
     (u8 *)"bmp_rac_player",
     (u8 *)"bmp_rac_player_circle",
@@ -2964,7 +2977,10 @@ __declspec(section ".data") Data_lbl_1_data_16538 lbl_1_data_16538 __attribute__
     (u8 *)"bmp_rac_partition",
     (u8 *)"bmp_rac_4p_mask",
     (u8 *)"bmp_rac_pos_123",
-    (u8 *)"bmp_rac_pos_iron"
+    (u8 *)"bmp_rac_pos_iron",
+#if VERSION == VERSION_JPN
+    (u8 *)"bmp_rac_logo_gc_s"
+#endif
 };
 #pragma explicit_zero_data reset
 
@@ -2977,13 +2993,21 @@ __declspec(section ".data") Data_lbl_1_data_166B4 lbl_1_data_166B4 __attribute__
 #pragma explicit_zero_data on
 __declspec(section ".data") Data_lbl_1_data_16748 lbl_1_data_16748 __attribute__((aligned(8))) = {
     (u8 *)"bmp_rep_arrow",
+#if VERSION != VERSION_JPN
     (u8 *)"bmp_rep_asc_kmh",
+#endif
     (u8 *)"bmp_rep_logo_gc_s",
+#if VERSION != VERSION_JPN
     (u8 *)"bmp_rep_speed_num",
+#endif
     (u8 *)"bmp_rep_top_replay",
     (u8 *)"bmp_rep_brackets",
     (u8 *)"bmp_rep_waku",
-    (u8 *)"bmp_rep_window"
+    (u8 *)"bmp_rep_window",
+#if VERSION == VERSION_JPN
+    (u8 *)"bmp_rep_asc_kmh",
+    (u8 *)"bmp_rep_speed_num"
+#endif
 };
 #pragma explicit_zero_data reset
 
@@ -3000,7 +3024,9 @@ __declspec(section ".data") Data_lbl_1_data_16C64 lbl_1_data_16C64 __attribute__
     (u8 *)"bmp_res_bar",
     (u8 *)"bmp_res_center",
     (u8 *)"bmp_res_center_mizo",
+#if VERSION != VERSION_JPN
     (u8 *)"bmp_res_data_arrow",
+#endif
     (u8 *)"bmp_res_data_waku",
     (u8 *)"bmp_res_data_waku_bg",
     (u8 *)"bmp_res_data_waku_c",
@@ -3051,7 +3077,10 @@ __declspec(section ".data") Data_lbl_1_data_16C64 lbl_1_data_16C64 __attribute__
     (u8 *)"bmp_res_monitor_vehicle_cv1",
     (u8 *)"bmp_res_monitor_vehicle_cv2",
     (u8 *)"bmp_res_monitor_vehicle_cv3",
-    (u8 *)"bmp_res_rank_asc"
+    (u8 *)"bmp_res_rank_asc",
+#if VERSION == VERSION_JPN
+    (u8 *)"bmp_res_data_arrow"
+#endif
 };
 #pragma explicit_zero_data reset
 
@@ -3086,14 +3115,19 @@ __declspec(section ".data") Data_lbl_1_data_17024 lbl_1_data_17024 __attribute__
     (u8 *)"bmp_resgc_asc_time",
     (u8 *)"bmp_resgc_asc_time_unit",
     (u8 *)"bmp_resgc_asc_y",
+#if VERSION != VERSION_JPN
     (u8 *)"bmp_resgc_custom_font",
+#endif
     (u8 *)"bmp_resgc_loop",
     (u8 *)"bmp_resgc_medal",
     (u8 *)"bmp_resgc_plate",
     (u8 *)"bmp_resgc_plate_asc",
     (u8 *)"bmp_resgc_plate_asc_s",
     (u8 *)"bmp_resgc_v",
-    (u8 *)"bmp_resgc_v_asc"
+    (u8 *)"bmp_resgc_v_asc",
+#if VERSION == VERSION_JPN
+    (u8 *)"bmp_resgc_custom_font"
+#endif
 };
 #pragma explicit_zero_data reset
 
@@ -3172,7 +3206,9 @@ __declspec(section ".data") Data_lbl_1_data_176B8 lbl_1_data_176B8 __attribute__
     (u8 *)"bmp_sel4p_circle_cover_r",
     (u8 *)"bmp_sel4p_deco_key",
     (u8 *)"bmp_sel4p_deco_side",
+#if VERSION != VERSION_JPN
     (u8 *)"bmp_sel4p_logo_gc",
+#endif
     (u8 *)"bmp_sel4p_player",
     (u8 *)"bmp_sel4p_waku_data",
     (u8 *)"bmp_sel4p_window_cover_l",
@@ -3180,6 +3216,9 @@ __declspec(section ".data") Data_lbl_1_data_176B8 lbl_1_data_176B8 __attribute__
     (u8 *)"bmp_sel4p_bottom_circle_s",
     (u8 *)"bmp_sel4p_mask",
     (u8 *)"bmp_sel4p_deco_bottom",
+#if VERSION == VERSION_JPN
+    (u8 *)"bmp_sel4p_logo_gc",
+#endif
     (u8 *)"bmp_sel4p_wide"
 };
 #pragma explicit_zero_data reset
@@ -3332,7 +3371,9 @@ __declspec(section ".data") Data_lbl_1_data_1872C lbl_1_data_1872C __attribute__
     (u8 *)"bmp_selgf_window",
     (u8 *)"bmp_selgf_window_deco",
     (u8 *)"bmp_selgf_course_icon_waku",
+#if VERSION != VERSION_JPN
     (u8 *)"bmp_selgf_cup_bg",
+#endif
     (u8 *)"bmp_selgf_cup_w",
     (u8 *)"bmp_selgf_difficulty",
     (u8 *)"bmp_selgf_difficulty_s",
@@ -3363,7 +3404,10 @@ __declspec(section ".data") Data_lbl_1_data_1872C lbl_1_data_1872C __attribute__
     (u8 *)"bmp_selgf_time_asc",
     (u8 *)"bmp_selgf_time_asc_s",
     (u8 *)"bmp_selgf_window_shine",
-    (u8 *)"bmp_selgf_course_icon_q"
+    (u8 *)"bmp_selgf_course_icon_q",
+#if VERSION == VERSION_JPN
+    (u8 *)"bmp_selgf_cup_bg"
+#endif
 };
 #pragma explicit_zero_data reset
 
