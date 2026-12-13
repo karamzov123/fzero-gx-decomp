@@ -237,7 +237,7 @@ extern f32 lbl_8006D188(s32);
 extern f32 lbl_8006D21C(u32);
 extern s16 lbl_8006D24C(f32 x, f32 y);
 extern u32 fn_800793D4(void *arg0, u32 arg1, u32 arg2);
-extern u32 fn_8007F48C(void *dst, u32 size, u32 count, s32 fp);
+extern u32 fread(void *dst, u32 size, u32 count, s32 fp);
 extern int sprintf(char *s, const char *format, ...);
 extern EnemyFile *fopen(const char *name, const char *mode);
 extern u32 fwrite(const void *data, u32 size, u32 count, void *file);
@@ -642,7 +642,7 @@ void fn_1_C3A0C(Machine *arg0, f32 arg1) {
     sprintf(name, "line%02d.bin", fn_1_3F1F8());
     fp = fopen(name, "rb");
     if (fp != NULL) {
-        fn_8007F48C(lbl_1_bss_7AC54, 0x800, 1, (s32)fp);
+        fread(lbl_1_bss_7AC54, 0x800, 1, (s32)fp);
         fflush(fp);
         fclose(fp);
         loaded = 1;

@@ -317,7 +317,7 @@ extern void GXBegin(u32, u32, u32);
 extern void GXSetTevColor(u32, FontColor);
 extern void fn_80073778(void *, s32);
 extern u32 fn_80074188(u32, u32, u32, u32);
-extern int fn_8008077C(char *buf, const char *format, __va_list args);
+extern int vsprintf(char *buf, const char *format, __va_list args);
 extern u16 lbl_1_bss_96A;
 extern u16 lbl_1_bss_D58[12];
 extern void lbl_8006D7F4(f32, f32, f32);
@@ -2105,7 +2105,7 @@ void fn_1_4AE0C(const char* format, ...) {
     char buffer[512];
     __va_list args;
     __builtin_va_info(&args);
-    fn_8008077C(buffer, format, args);
+    vsprintf(buffer, format, args);
     fn_1_4A0D8(buffer);
 }
 
@@ -2146,7 +2146,7 @@ void fn_1_4AF64(const char *format, ...) {
     u32 previous = lbl_1_bss_3E058;
 
     __builtin_va_info(&args);
-    fn_8008077C(buffer, format, args);
+    vsprintf(buffer, format, args);
 
     lbl_1_bss_3E058 = 1;
     lbl_1_bss_3E05C = 0.0f;
@@ -2937,7 +2937,7 @@ void fn_1_4CF3C(f32 x, const char *format, ...) {
 
     __builtin_va_info(&list);
 
-    fn_8008077C(buffer, format, list);
+    vsprintf(buffer, format, list);
 
     p_lbl_1_bss_4B9CC = &lbl_1_bss_4B9CC;
     saved = p_lbl_1_bss_4B9CC->scale_x;
@@ -3105,7 +3105,7 @@ u8 *fn_1_4D784(s32 hyphenate, s32 kinsoku, s32 width, u8 *out, const char *fmt, 
     u8 c;
 
     __builtin_va_info(&args);
-    fn_8008077C((char *)text, fmt, args);
+    vsprintf((char *)text, fmt, args);
     q = line;
     i = 0;
     while ((c = *(p = text + i)) != 0) {
@@ -3207,7 +3207,7 @@ u8 *fn_1_4D784(s32 wordWrap, s32 hyphenate, s32 kinsoku, s32 width, u8 *out, con
     s16 count;
 
     __builtin_va_info(&args);
-    fn_8008077C((char *)text, fmt, args);
+    vsprintf((char *)text, fmt, args);
     q = line;
     i = 0;
     while ((c = *(p = text + i)) != 0) {

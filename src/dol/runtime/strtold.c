@@ -74,7 +74,7 @@ extern int __StringRead(void *, int, int);
 
 extern double exp(double);
 extern int __float_huge[];
-extern f64 fn_8007B338(const decimal *);
+extern f64 __dec2num(const decimal *);
 extern struct lconv lbl_8015B400;
 extern unsigned char __ctype_map[];
 extern unsigned char __upper_map[];
@@ -83,13 +83,13 @@ extern unsigned long __double_huge[];
 extern unsigned long __extended_min[];
 extern unsigned long __extended_max[];
 
-long double fn_80083F10(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
+long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
                         int *chars_scanned, int *overflow);
 
-void fn_80083E84(u32 arg0);
-long double fn_80083F10(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg, int *chars_scanned, int *overflow);
+void atof(u32 arg0);
+long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg, int *chars_scanned, int *overflow);
 
-long double fn_80083F10(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
+long double __strtold(int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg,
                         int *chars_scanned, int *overflow) {
     int scan_state = start;
     int hex_scan_state = not_hex;
@@ -471,7 +471,7 @@ long double fn_80083F10(int max_width, int (*ReadProc)(void *, int, int), void *
             }
         }
         d.exp = exp_value;
-        result = fn_8007B338(&d);
+        result = __dec2num(&d);
         if (result != 0.0 && result < (*(double *)__extended_min)) {
             *overflow = 1;
         } else if (result > (*(double *)__extended_max)) {
@@ -514,7 +514,7 @@ long double fn_80083F10(int max_width, int (*ReadProc)(void *, int, int), void *
     }
 }
 
-void fn_80083E84(u32 arg0) {
+void atof(u32 arg0) {
     struct {
         u32 a[2];
     } loc_10;
@@ -525,7 +525,7 @@ void fn_80083E84(u32 arg0) {
 
     loc_10.a[0] = arg0;
     loc_10.a[1] = 0;
-    value = fn_80083F10((0x80000000 - 1), __StringRead, &loc_10, &loc_8, &loc_C);
+    value = __strtold((0x80000000 - 1), __StringRead, &loc_10, &loc_8, &loc_C);
     abs_value = __fabs(value);
     if (loc_C != 0 || (value != 0.0 && (abs_value < __double_min[0] || abs_value > __double_max[0]))) {
         errno = ERANGE;

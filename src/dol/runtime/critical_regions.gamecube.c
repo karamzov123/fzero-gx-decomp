@@ -56,8 +56,8 @@ typedef struct FILE {
 } FILE;
 
 extern int fflush(FILE *file);
-extern void *fn_8007A1C0(unsigned long size);
-extern void fn_8007A150(void *allocation);
+extern void *malloc(unsigned long size);
+extern void free(void *allocation);
 extern u8 __lower_map[256];
 
 void __begin_critical_region(int region);
@@ -67,7 +67,7 @@ int setvbuf(FILE *file, char *buffer, int mode, size_t size);
 
 int __flush_buffer(FILE *file, size_t *bytes_flushed);
 
-s32 fn_8007EC80(FILE *arg0, u32 *arg1, s32 arg2);
+s32 __load_buffer(FILE *arg0, u32 *arg1, s32 arg2);
 
 void __prep_buffer(FILE *buffer);
 

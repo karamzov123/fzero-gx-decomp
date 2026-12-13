@@ -1,21 +1,21 @@
 #include "types.h"
 
 
-/* --- dol/fn_800884C0.c --- */
+/* --- dol/tan.c --- */
 extern f64 lbl_801A78F8;
-extern f64 fn_80087C44(u32, f64, f64);
+extern f64 __kernel_tan(u32, f64, f64);
 extern u32 __ieee754_rem_pio2(f64, f64 *);
 
-f64 fn_800884C0(f64 value);
+f64 tan(f64 value);
 
-/* --- dol/fn_80088538.c --- */
-extern u32 fn_8008596C(void);
+/* --- dol/acos.c --- */
+extern u32 __ieee754_acos(void);
 
-void fn_80088538(void);
+void acos(void);
 
-/* --- dol/fn_80088558.c --- */
+/* --- dol/log.c --- */
 extern u32 __ieee754_log(void);
 
-void fn_80088558(void) {
+void log(void) {
     __ieee754_log();
 }

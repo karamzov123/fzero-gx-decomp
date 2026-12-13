@@ -24,7 +24,7 @@ typedef struct Fn800244C8_ReverbStd {
 
 extern void *memset(void *, int, u32);
 extern void *(*__AXFXAlloc)(u32);
-extern f32 fn_800885B8(f32 x, f32 y);
+extern f32 powf(f32 x, f32 y);
 static u32 lbl_80128180[4] = {
     0x000006FDU, 0x000007CFU, 0x000001B1U, 0x00000095U
 };
@@ -60,7 +60,7 @@ BOOL ReverbSTDCreate(Fn800244C8_ReverbStd *rv, f32 coloration, f32 time, f32 mix
         for (i = 0; i < 2; i++) {
             fn_800244C8_Create(&rv->comb[i + k * 2], lbl_80128180[i] + 2);
             fn_800244C8_SetDelay(&rv->comb[i + k * 2], lbl_80128180[i]);
-            rv->comb_coef[i + k * 2] = fn_800885B8(10.0f, (s32)(lbl_80128180[i] * -3) / (32000.0f * time));
+            rv->comb_coef[i + k * 2] = powf(10.0f, (s32)(lbl_80128180[i] * -3) / (32000.0f * time));
         }
         for (i = 0; i < 2; i++) {
             fn_800244C8_Create(&rv->all_pass[i + k * 2], lbl_80128180[i + 2] + 2);

@@ -1,7 +1,7 @@
 #include "types.h"
 
 
-/* --- dol/fn_80079FA8.c --- */
+/* --- dol/__sys_alloc.c --- */
 extern u32 lbl_801A6410;
 extern char lbl_80094E48[54];
 extern void OSReport(const char *, ...);
@@ -13,7 +13,7 @@ extern u32 OSCreateHeap(u32, u32);
 extern u32 OSSetCurrentHeap(void);
 extern u32 OSAllocFromHeap(u32, u32);
 
-void fn_80079FA8(u32 arg0);
+void __sys_alloc(u32 arg0);
 
 /* --- dol/exit.c --- */
 typedef void (*ExitFunction)(void);

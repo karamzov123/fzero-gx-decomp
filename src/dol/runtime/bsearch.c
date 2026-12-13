@@ -5,7 +5,7 @@
 typedef int (*fn_8007E96C_Compare)(const void *, const void *);
 
 /* MSL bsearch */
-void *fn_8007E96C(const void *key, const void *table_base, u32 num_members, u32 member_size,
+void *bsearch(const void *key, const void *table_base, u32 num_members, u32 member_size,
                   fn_8007E96C_Compare compare_members) {
     const char *mid_point;
     u32 left;

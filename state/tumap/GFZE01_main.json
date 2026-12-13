@@ -4602,8 +4602,8 @@
         "8007A060"
       ],
       "functions": [
-        "fn_80079EF0",
-        "fn_80079FA8"
+        "__sys_free",
+        "__sys_alloc"
       ],
       "how": {
         "donor-size": 2
@@ -4632,18 +4632,18 @@
         "8007B028"
       ],
       "functions": [
-        "fn_8007A150",
-        "fn_8007A1C0",
-        "fn_8007A23C",
-        "fn_8007A294",
+        "free",
+        "malloc",
+        "__pool_free",
+        "__pool_alloc",
         "deallocate_from_fixed_pools",
-        "fn_8007A440",
-        "fn_8007A710",
-        "fn_8007A9A4",
-        "fn_8007AA7C",
-        "fn_8007AB58",
-        "fn_8007AC0C",
-        "fn_8007ADF0"
+        "allocate_from_fixed_pools",
+        "deallocate_from_var_pools",
+        "soft_allocate_from_var_pools",
+        "allocate_from_var_pools",
+        "link_new_block",
+        "Block_subBlock",
+        "Block_construct"
       ],
       "how": {
         "sdkimport": 1,
@@ -4660,11 +4660,11 @@
         "8007B338"
       ],
       "functions": [
-        "fn_8007B028",
-        "fn_8007B0B4",
+        "__flush_line_buffered_output_files",
+        "__flush_all",
         "__close_all",
-        "fn_8007B1CC",
-        "fn_8007B2A8"
+        "__init_file",
+        "__find_unopened_file"
       ],
       "how": {
         "donor-name": 1,
@@ -4680,13 +4680,13 @@
         "8007E914"
       ],
       "functions": [
-        "fn_8007B338",
+        "__dec2num",
         "__num2dec",
         "__num2dec_internal",
-        "fn_8007C910",
+        "__minus_dec",
         "__equals_dec",
-        "fn_8007CF18",
-        "fn_8007E69C"
+        "__two_exp",
+        "__timesdec"
       ],
       "how": {
         "pool-vote": 2,
@@ -4704,7 +4704,7 @@
         "8007E96C"
       ],
       "functions": [
-        "fn_8007E914"
+        "div"
       ],
       "how": {
         "donor-size": 1
@@ -4719,7 +4719,7 @@
         "8007EA58"
       ],
       "functions": [
-        "fn_8007E96C"
+        "bsearch"
       ],
       "how": {
         "data-evidence": 1
@@ -4736,7 +4736,7 @@
       "functions": [
         "setvbuf",
         "__flush_buffer",
-        "fn_8007EC80",
+        "__load_buffer",
         "__prep_buffer"
       ],
       "how": {
@@ -4786,8 +4786,8 @@
       "functions": [
         "__fwrite",
         "fwrite",
-        "fn_8007F13C",
-        "fn_8007F48C"
+        "__fread",
+        "fread"
       ],
       "how": {
         "sdkimport": 1,
@@ -4804,7 +4804,7 @@
         "8007FBC8"
       ],
       "functions": [
-        "fn_8007F508",
+        "__get_file_modes",
         "fopen",
         "fflush",
         "fclose"
@@ -4897,7 +4897,7 @@
       ],
       "functions": [
         "__stdio_atexit",
-        "fn_8008068C"
+        "clearerr"
       ],
       "how": {
         "donor-name": 1,
@@ -4914,14 +4914,14 @@
       ],
       "functions": [
         "sprintf",
-        "fn_8008077C",
+        "vsprintf",
         "vprintf",
         "printf",
-        "fn_80080974",
+        "__StringWrite",
         "__FileWrite",
         "__pformatter",
         "float2str",
-        "fn_800818C8",
+        "round_decimal",
         "double2hex",
         "longlong2str",
         "long2str",
@@ -4973,8 +4973,8 @@
       "functions": [
         "sscanf",
         "__StringRead",
-        "fn_80082A7C",
-        "fn_80083428"
+        "__sformatter",
+        "parse_format_scanf"
       ],
       "how": {
         "sdk-order": 7
@@ -5014,8 +5014,8 @@
         "80084F1C"
       ],
       "functions": [
-        "fn_80083E84",
-        "fn_80083F10"
+        "atof",
+        "__strtold"
       ],
       "how": {
         "pool-vote": 1,
@@ -5047,8 +5047,8 @@
         "800858E4"
       ],
       "functions": [
-        "fn_8008580C",
-        "fn_80085814"
+        "__close_console",
+        "__write_console"
       ],
       "how": {
         "donor-size": 2
@@ -5077,7 +5077,7 @@
         "80085C7C"
       ],
       "functions": [
-        "fn_8008596C"
+        "__ieee754_acos"
       ],
       "how": {
         "donor-size": 1
@@ -5120,7 +5120,7 @@
         "800868BC"
       ],
       "functions": [
-        "fn_80086008"
+        "__ieee754_pow"
       ],
       "how": {
         "sdk-order": 1
@@ -5176,7 +5176,7 @@
         "80087C44"
       ],
       "functions": [
-        "fn_80087BA4"
+        "__kernel_sin"
       ],
       "how": {
         "donor-size": 1
@@ -5191,7 +5191,7 @@
         "80087E58"
       ],
       "functions": [
-        "fn_80087C44"
+        "__kernel_tan"
       ],
       "how": {
         "donor-size": 1
@@ -5206,7 +5206,7 @@
         "80087E80"
       ],
       "functions": [
-        "fn_80087E58"
+        "copysign"
       ],
       "how": {
         "donor-size": 1
@@ -5292,7 +5292,7 @@
         "800884C0"
       ],
       "functions": [
-        "fn_800883E8"
+        "sin"
       ],
       "how": {
         "sdk-order": 1
@@ -5306,7 +5306,7 @@
         "80088538"
       ],
       "functions": [
-        "fn_800884C0"
+        "tan"
       ],
       "how": {
         "sdk-order": 1
@@ -5320,7 +5320,7 @@
         "80088558"
       ],
       "functions": [
-        "fn_80088538"
+        "acos"
       ],
       "how": {
         "sdk-order": 1
@@ -5334,7 +5334,7 @@
         "80088578"
       ],
       "functions": [
-        "fn_80088558"
+        "log"
       ],
       "how": {
         "sdk-order": 1
@@ -5348,7 +5348,7 @@
         "80088598"
       ],
       "functions": [
-        "fn_80088578"
+        "log10"
       ],
       "how": {
         "sdk-order": 1
@@ -5362,7 +5362,7 @@
         "800885B8"
       ],
       "functions": [
-        "fn_80088598"
+        "pow"
       ],
       "how": {
         "sdk-order": 1
@@ -5376,10 +5376,10 @@
         "80088648"
       ],
       "functions": [
-        "fn_800885B8",
-        "fn_800885DC",
-        "fn_80088600",
-        "fn_80088624"
+        "powf",
+        "tanf",
+        "sinf",
+        "cosf"
       ],
       "how": {
         "sdk-order": 3,

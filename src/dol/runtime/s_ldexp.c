@@ -4,7 +4,7 @@
 /* --- dol/ldexp.c --- */
 enum { FP_NAN = 1, FP_INFINITE = 2, FP_ZERO = 3, FP_NORMAL = 4, FP_SUBNORMAL = 5 };
 
-extern double fn_80087E58(double, double);
+extern double copysign(double, double);
 
 static inline int classify_double(double value) {
     switch (*(int *)&value & 0x7ff00000) {
@@ -50,15 +50,15 @@ double ldexp(double x, int exponent) {
         return x + x;
     k += exponent;
     if (k > 0x7fe)
-        return big * fn_80087E58(big, x);
+        return big * copysign(big, x);
     if (k > 0) {
         *(int *)&x = (hx & 0x800fffff) | (k << 20); // fzgx-allow: A1 IEEE-754 sign and mantissa mask
         return x;
     }
     if (k <= -54) {
         if (exponent > 50000)
-            return big * fn_80087E58(big, x);
-        return tiny * fn_80087E58(tiny, x);
+            return big * copysign(big, x);
+        return tiny * copysign(tiny, x);
     }
     k += 54;
     *(int *)&x = (hx & 0x800fffff) | (k << 20); // fzgx-allow: A1 IEEE-754 sign and mantissa mask

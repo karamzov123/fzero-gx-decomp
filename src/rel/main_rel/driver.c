@@ -636,7 +636,7 @@ extern Fn1A9250Entry lbl_1_bss_70658[];
 extern void fn_1_A861C(FnA861CCamera *cam, FnA861CVehicle *veh);
 extern void fn_1_A8834(FnA8834Camera *cam, FnA8834Vehicle *veh);
 extern void fn_1_A9420(u8 value);
-extern s32 fn_8008077C(u32 arg0, u32 arg1, u32 arg2);
+extern s32 vsprintf(u32 arg0, u32 arg1, u32 arg2);
 extern int fn_1_A948C(const char *str);
 extern void fn_1_49410(void);
 extern void fn_1_494DC(s16 index);
@@ -1864,7 +1864,7 @@ void fn_1_A8DD4(const char *format, ...) {
 
     fn_1_A9420(0);
     __builtin_va_info(&args);
-    fn_8008077C((u32)buffer, (u32)(format), (u32)(Sig_parse_format_va_list *)(&args));
+    vsprintf((u32)buffer, (u32)(format), (u32)(Sig_parse_format_va_list *)(&args));
     fn_1_A948C(buffer);
 }
 

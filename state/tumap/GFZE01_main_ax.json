@@ -5273,22 +5273,22 @@
    "ax": "801C5940",
    "files": []
   },
-  "fn_8007A150": {
+  "free": {
    "gx": "8007A150",
    "ax": "801C5A30",
    "files": []
   },
-  "fn_8007A1C0": {
+  "malloc": {
    "gx": "8007A1C0",
    "ax": "801C5AA0",
    "files": []
   },
-  "fn_8007A23C": {
+  "__pool_free": {
    "gx": "8007A23C",
    "ax": "801C5B1C",
    "files": []
   },
-  "fn_8007A294": {
+  "__pool_alloc": {
    "gx": "8007A294",
    "ax": "801C5B74",
    "files": []
@@ -5298,47 +5298,47 @@
    "ax": "801C5BC8",
    "files": []
   },
-  "fn_8007A440": {
+  "allocate_from_fixed_pools": {
    "gx": "8007A440",
    "ax": "801C5D20",
    "files": []
   },
-  "fn_8007A710": {
+  "deallocate_from_var_pools": {
    "gx": "8007A710",
    "ax": "801C5FF0",
    "files": []
   },
-  "fn_8007A9A4": {
+  "soft_allocate_from_var_pools": {
    "gx": "8007A9A4",
    "ax": "801C6284",
    "files": []
   },
-  "fn_8007AA7C": {
+  "allocate_from_var_pools": {
    "gx": "8007AA7C",
    "ax": "801C635C",
    "files": []
   },
-  "fn_8007AB58": {
+  "link_new_block": {
    "gx": "8007AB58",
    "ax": "801C6438",
    "files": []
   },
-  "fn_8007AC0C": {
+  "Block_subBlock": {
    "gx": "8007AC0C",
    "ax": "801C64EC",
    "files": []
   },
-  "fn_8007ADF0": {
+  "Block_construct": {
    "gx": "8007ADF0",
    "ax": "801C66D0",
    "files": []
   },
-  "fn_8007B028": {
+  "__flush_line_buffered_output_files": {
    "gx": "8007B028",
    "ax": "801C6908",
    "files": []
   },
-  "fn_8007B0B4": {
+  "__flush_all": {
    "gx": "8007B0B4",
    "ax": "801C6994",
    "files": []
@@ -5348,17 +5348,17 @@
    "ax": "801C6A04",
    "files": []
   },
-  "fn_8007B1CC": {
+  "__init_file": {
    "gx": "8007B1CC",
    "ax": "801C6AAC",
    "files": []
   },
-  "fn_8007B2A8": {
+  "__find_unopened_file": {
    "gx": "8007B2A8",
    "ax": "801C6B88",
    "files": []
   },
-  "fn_8007B338": {
+  "__dec2num": {
    "gx": "8007B338",
    "ax": "801C6C18",
    "files": []
@@ -5373,7 +5373,7 @@
    "ax": "801C7E3C",
    "files": []
   },
-  "fn_8007C910": {
+  "__minus_dec": {
    "gx": "8007C910",
    "ax": "801C81F0",
    "files": []
@@ -5383,17 +5383,17 @@
    "ax": "801C86EC",
    "files": []
   },
-  "fn_8007CF18": {
+  "__two_exp": {
    "gx": "8007CF18",
    "ax": "801C87F8",
    "files": []
   },
-  "fn_8007E69C": {
+  "__timesdec": {
    "gx": "8007E69C",
    "ax": "801C9F7C",
    "files": []
   },
-  "fn_8007E96C": {
+  "bsearch": {
    "gx": "8007E96C",
    "ax": "801CA1F4",
    "files": []
@@ -5408,7 +5408,7 @@
    "ax": "801CA444",
    "files": []
   },
-  "fn_8007EC80": {
+  "__load_buffer": {
    "gx": "8007EC80",
    "ax": "801CA508",
    "files": []
@@ -5428,12 +5428,12 @@
    "ax": "801CA63C",
    "files": []
   },
-  "fn_8007F13C": {
+  "__fread": {
    "gx": "8007F13C",
    "ax": "801CA9C4",
    "files": []
   },
-  "fn_8007F508": {
+  "__get_file_modes": {
    "gx": "8007F508",
    "ax": "801CAD90",
    "files": []
@@ -5528,7 +5528,7 @@
    "ax": "801CBF04",
    "files": []
   },
-  "fn_8008068C": {
+  "clearerr": {
    "gx": "8008068C",
    "ax": "801CBF14",
    "files": []
@@ -5538,7 +5538,7 @@
    "ax": "801CBF24",
    "files": []
   },
-  "fn_8008077C": {
+  "vsprintf": {
    "gx": "8008077C",
    "ax": "801CC004",
    "files": []
@@ -5553,7 +5553,7 @@
    "ax": "801CC1F4",
    "files": []
   },
-  "fn_80080974": {
+  "__StringWrite": {
    "gx": "80080974",
    "ax": "801CC2DC",
    "files": []
@@ -5573,7 +5573,7 @@
    "ax": "801CCB14",
    "files": []
   },
-  "fn_800818C8": {
+  "round_decimal": {
    "gx": "800818C8",
    "ax": "801CD230",
    "files": []
@@ -5618,12 +5618,12 @@
    "ax": "801CE354",
    "files": []
   },
-  "fn_80082A7C": {
+  "__sformatter": {
    "gx": "80082A7C",
    "ax": "801CE3E4",
    "files": []
   },
-  "fn_80083428": {
+  "parse_format_scanf": {
    "gx": "80083428",
    "ax": "801CED90",
    "files": []
@@ -5683,12 +5683,12 @@
    "ax": "801CF7D0",
    "files": []
   },
-  "fn_80083E84": {
+  "atof": {
    "gx": "80083E84",
    "ax": "801CF7EC",
    "files": []
   },
-  "fn_80083F10": {
+  "__strtold": {
    "gx": "80083F10",
    "ax": "801CF878",
    "files": []
@@ -5713,7 +5713,7 @@
    "ax": "801D0EEC",
    "files": []
   },
-  "fn_80085814": {
+  "__write_console": {
    "gx": "80085814",
    "ax": "801D1264",
    "files": []
@@ -5723,7 +5723,7 @@
    "ax": "801D1334",
    "files": []
   },
-  "fn_8008596C": {
+  "__ieee754_acos": {
    "gx": "8008596C",
    "ax": "801D13BC",
    "files": []
@@ -5738,7 +5738,7 @@
    "ax": "801D1948",
    "files": []
   },
-  "fn_80086008": {
+  "__ieee754_pow": {
    "gx": "80086008",
    "ax": "801D1A58",
    "files": []
@@ -5758,17 +5758,17 @@
    "ax": "801D27A0",
    "files": []
   },
-  "fn_80087BA4": {
+  "__kernel_sin": {
    "gx": "80087BA4",
    "ax": "801D35F4",
    "files": []
   },
-  "fn_80087C44": {
+  "__kernel_tan": {
    "gx": "80087C44",
    "ax": "801D3694",
    "files": []
   },
-  "fn_80087E58": {
+  "copysign": {
    "gx": "80087E58",
    "ax": "801D38A8",
    "files": []
@@ -5798,12 +5798,12 @@
    "ax": "801D3D3C",
    "files": []
   },
-  "fn_800883E8": {
+  "sin": {
    "gx": "800883E8",
    "ax": "801D3E38",
    "files": []
   },
-  "fn_800884C0": {
+  "tan": {
    "gx": "800884C0",
    "ax": "801D3F10",
    "files": []

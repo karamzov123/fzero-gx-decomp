@@ -13,10 +13,10 @@ extern void OSFreeToHeap(u32, u32);
 
 extern u32 OSAllocFromHeap(u32, u32);
 
-void fn_80079EF0(u32 arg);
-void fn_80079FA8(u32 arg0);
+void __sys_free(u32 arg);
+void __sys_alloc(u32 arg0);
 
-void fn_80079FA8(u32 arg0) {
+void __sys_alloc(u32 arg0) {
     s32 status;
     u32 v0;
     struct { u32 value; } v1;
@@ -39,7 +39,7 @@ void fn_80079FA8(u32 arg0) {
     OSAllocFromHeap(lbl_801A6410, arg0);
 }
 
-void fn_80079EF0(u32 arg) {
+void __sys_free(u32 arg) {
     u32 lo;
     struct { u32 value; } hi;
     u32 masked;

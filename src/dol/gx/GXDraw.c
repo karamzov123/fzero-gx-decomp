@@ -11,8 +11,8 @@ typedef enum _GXPrimitive {
     GX_POINTS = 0xB8,
 } GXPrimitive;
 
-extern f32 fn_80088624(f32);
-extern f32 fn_80088600(f32);
+extern f32 cosf(f32);
+extern f32 sinf(f32);
 extern void GXSetVtxDesc(GXAttr attr, GXAttrType type);
 extern void GXGetVtxDesc(GXAttr attr, GXAttrType *type);
 extern void GXSetVtxDescv(GXVtxDescList *list);
@@ -73,8 +73,8 @@ void GXDrawCylinder(u8 numEdges) {
     GetVertState();
     for (i = 0; i <= numEdges; i++) {
         temp_f29 = (i * 2.0f * 3.1415927410125732f) / numEdges;
-        sp1A0[i] = fn_80088624(temp_f29);
-        sp10[i] = fn_80088600(temp_f29);
+        sp1A0[i] = cosf(temp_f29);
+        sp10[i] = sinf(temp_f29);
     }
     GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT3, (numEdges + 1) * 2);
     for (i = 0; i <= numEdges; i++) {
@@ -140,16 +140,16 @@ void GXDrawSphere(u8 numMajor, u8 numMinor) {
         a = i * majorStep;
         b = a + majorStep;
 
-        r0 = radius * fn_80088600(a);
-        r1 = radius * fn_80088600(b);
-        z0 = radius * fn_80088624(a);
-        z1 = radius * fn_80088624(b);
+        r0 = radius * sinf(a);
+        r1 = radius * sinf(b);
+        z0 = radius * cosf(a);
+        z1 = radius * cosf(b);
 
         GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT3, ((numMinor + 1) * 2));
         for (j = 0; j <= numMinor; j++) {
             c = j * minorStep;
-            x = fn_80088624(c);
-            y = fn_80088600(c);
+            x = cosf(c);
+            y = sinf(c);
 
             GXWGFifo.f32 = x * r1;
             GXWGFifo.f32 = y * r1;

@@ -48,7 +48,7 @@ unsigned char lbl_12_bss_54F0[0x400];     /* mpvvlt2_c_dcsiz */
 unsigned int lbl_12_bss_52F0[0x80];       /* mpvvlt_run_level_8 */
 
 extern void fn_12_33364(unsigned int *destination, unsigned int *source, unsigned int count);
-extern DivResult fn_8007E914(s32 numer, s32 denom);
+extern DivResult div(s32 numer, s32 denom);
 void fn_12_10980(void);
 void fn_12_105BC(void);
 void fn_12_10200(void);
@@ -160,7 +160,7 @@ typedef struct MovieDimensions {
 } MovieDimensions;
 
 void fn_12_11188(MovieContext *movie, u32 value, u32 *out, const MovieDimensions *dimensions) {
-    DivResult d = fn_8007E914(value, movie->unk_1d8);
+    DivResult d = div(value, movie->unk_1d8);
     s32 width = dimensions->width;
     s32 height = dimensions->height;
 

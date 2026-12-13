@@ -578,7 +578,7 @@ extern const f32 lbl_1_rodata_881C;
 extern const f32 lbl_1_rodata_8820;
 extern u32 lbl_801A66A0;
 extern f32 fn_1_A6FE8(void);
-extern f64 fn_80088598(f64, f64);
+extern f64 pow(f64, f64);
 extern void fn_1_4E724(void *);
 extern s8 fn_1_A5DC4(void);
 extern u16 fn_1_48690(u32 unused);
@@ -1792,7 +1792,7 @@ void fn_1_133E04(s32 arg0, s32 arg1) {
     v42 = v40;
     v23 = 0;
     while (v23 < v39) {
-    loc_30[2] = (v23 - 5) * fn_80088598(*p_lbl_1_rodata_87E4, *p_lbl_1_rodata_8810) - ((lbl_801A66A0 % v42) / v40) * fn_80088598(*p_lbl_1_rodata_87E4, *p_lbl_1_rodata_8810);
+    loc_30[2] = (v23 - 5) * pow(*p_lbl_1_rodata_87E4, *p_lbl_1_rodata_8810) - ((lbl_801A66A0 % v42) / v40) * pow(*p_lbl_1_rodata_87E4, *p_lbl_1_rodata_8810);
 /* Preserve the two separately rounded double products. */
     lbl_8006DCA4();
     lbl_8006E0A4(loc_30);

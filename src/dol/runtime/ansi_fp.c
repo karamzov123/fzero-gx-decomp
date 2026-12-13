@@ -5,10 +5,10 @@ static f64 lbl_8015AF98[8] __attribute__((aligned(8))) = {
     10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, 10000000.0, 100000000.0
 };
 
-/* --- dol/fn_8007B338.c --- */
-/* --- dol/fn_8007B0B4.c --- */
-/* --- dol/fn_8007B0B4.c --- */
-/* --- dol/fn_8007B0B4.c --- */
+/* --- dol/__dec2num.c --- */
+/* --- dol/__flush_all.c --- */
+/* --- dol/__flush_all.c --- */
+/* --- dol/__flush_all.c --- */
 typedef struct FileEntry {
     u8 pad00[4];
     u16 unk04;
@@ -19,12 +19,12 @@ typedef struct FileEntry {
 extern u8 __files[320];
 extern s32 fflush(FileEntry *);
 
-s32 fn_8007B0B4(void);
+s32 __flush_all(void);
 
 /* --- dol/__close_all.c --- */
 extern u32 __begin_critical_region(u32);
 extern void fclose(void *);
-extern void fn_8007A150(void *);
+extern void free(void *);
 extern u32 __end_critical_region(u32);
 
 typedef struct File {
@@ -40,7 +40,7 @@ typedef struct File {
 
 void __close_all(void);
 
-/* --- dol/fn_8007B1CC.c --- */
+/* --- dol/__init_file.c --- */
 typedef u32 Sig_setvbuf_file_handle;
 typedef struct Sig_setvbuf_FileMode {
     u32 open_mode : 2;
@@ -87,10 +87,10 @@ typedef struct Sig_setvbuf_FILE {
 
 extern int setvbuf(Sig_setvbuf_FILE *, char *, int, size_t);
 
-void fn_8007B1CC(Sig_setvbuf_FILE *file, Sig_setvbuf_FileMode mode, char *buf, u32 size);
+void __init_file(Sig_setvbuf_FILE *file, Sig_setvbuf_FileMode mode, char *buf, u32 size);
 
-/* --- dol/fn_8007B2A8.c --- */
-extern u32 fn_8007A1C0(u32);
+/* --- dol/__find_unopened_file.c --- */
+extern u32 malloc(u32);
 extern void *memset(void *, u32, u32);
 
 typedef struct FileNode {
@@ -107,18 +107,18 @@ typedef struct FileRoot {
     FileNode *next;
 } FileRoot;
 
-u32 fn_8007B2A8(void);
+u32 __find_unopened_file(void);
 
-/* --- dol/fn_8007B338.c --- */
-f64 fn_8007B338(const decimal *d);
+/* --- dol/__dec2num.c --- */
+f64 __dec2num(const decimal *d);
 
 extern double exp(double);
 
 extern double ldexp(double, int);
 
-extern double fn_80088598(double, double);
+extern double pow(double, double);
 
-extern double fn_80087E58(double, double);
+extern double copysign(double, double);
 
 extern int __double_max[];
 
@@ -166,7 +166,7 @@ static inline int _tolower(int c) { return c == -1 ? -1 : __lower_map[(unsigned 
 
 void __num2dec_internal(decimal *d, f64 x);
 
-void fn_8007C910(decimal *z, const decimal *x, const decimal *y);
+void __minus_dec(decimal *z, const decimal *x, const decimal *y);
 
 BOOL __equals_dec(const decimal *x, const decimal *y);
 
@@ -231,15 +231,15 @@ static inline BOOL __less_dec(const decimal *x, const decimal *y) {
     return x->exp < y->exp;
 }
 
-f64 fn_8007B338(const decimal *d) {
+f64 __dec2num(const decimal *d) {
     if (d->sig.length <= 0) {
-        return fn_80087E58(0.0, d->sign == 0 ? 1.0 : -1.0);
+        return copysign(0.0, d->sign == 0 ? 1.0 : -1.0);
     }
     switch (d->sig.text[0]) {
     case '0':
-        return fn_80087E58(0.0, d->sign == 0 ? 1.0 : -1.0);
+        return copysign(0.0, d->sign == 0 ? 1.0 : -1.0);
     case 'I':
-        return fn_80087E58((*(f32 *)__float_huge), d->sign == 0 ? 1.0 : -1.0);
+        return copysign((*(f32 *)__float_huge), d->sign == 0 ? 1.0 : -1.0);
     case 'N': {
         f64 result;
         u64 *ll = (u64 *)&result;
@@ -311,9 +311,9 @@ f64 fn_8007B338(const decimal *d) {
             exponent -= ndig;
         }
         if (exponent < 0) {
-            first_guess /= fn_80088598(5.0, -exponent);
+            first_guess /= pow(5.0, -exponent);
         } else {
-            first_guess *= fn_80088598(5.0, exponent);
+            first_guess *= pow(5.0, exponent);
         }
         first_guess = ldexp(first_guess, exponent);
         do {
@@ -353,8 +353,8 @@ f64 fn_8007B338(const decimal *d) {
                     }
                     __num2dec_internal(&feedback2, next_guess);
                 }
-                fn_8007C910(&difflow, &dec, &feedback1);
-                fn_8007C910(&diffhigh, &feedback2, &dec);
+                __minus_dec(&difflow, &dec, &feedback1);
+                __minus_dec(&diffhigh, &feedback2, &dec);
                 if (__equals_dec(&difflow, &diffhigh)) {
                     if (*(u64 *)&first_guess & 1) {
                         first_guess = next_guess;
@@ -374,8 +374,8 @@ f64 fn_8007B338(const decimal *d) {
                     --*ull;
                     __num2dec_internal(&feedback2, next_guess);
                 }
-                fn_8007C910(&difflow, &dec, &feedback2);
-                fn_8007C910(&diffhigh, &feedback1, &dec);
+                __minus_dec(&difflow, &dec, &feedback2);
+                __minus_dec(&diffhigh, &feedback1, &dec);
                 if (__equals_dec(&difflow, &diffhigh)) {
                     if (*(u64 *)&first_guess & 1) {
                         first_guess = next_guess;
@@ -453,9 +453,9 @@ extern double modf(double, double *);
 
 
 
-void fn_8007CF18(decimal *result, s32 exp);
+void __two_exp(decimal *result, s32 exp);
 
-void fn_8007E69C(decimal *result, const decimal *x, const decimal *y);
+void __timesdec(decimal *result, const decimal *x, const decimal *y);
 
 static inline int __count_trailing_zerol(u32 x) {
     int result = 0;
@@ -542,10 +542,10 @@ void __num2dec_internal(decimal *d, f64 x) {
         s32 num_bits_extract = 53 - __count_trailing_zero(frac);
         f64 integer;
         decimal int_d, pow2_d;
-        fn_8007CF18(&pow2_d, exp - num_bits_extract);
+        __two_exp(&pow2_d, exp - num_bits_extract);
         modf(ldexp(frac, num_bits_extract), &integer);
         __ull2dec(&int_d, (u64)integer);
-        fn_8007E69C(d, &int_d, &pow2_d);
+        __timesdec(d, &int_d, &pow2_d);
         d->sign = sign;
     }
 }
@@ -553,7 +553,7 @@ void __num2dec_internal(decimal *d, f64 x) {
 
 extern double jn(int, double);
 
-void fn_8007C910(decimal *z, const decimal *x, const decimal *y) {
+void __minus_dec(decimal *z, const decimal *x, const decimal *y) {
     int zlen, dexp;
     u8 *ib, *i, *ie;
     u8 const *jb, *j, *jn;
@@ -708,7 +708,7 @@ BOOL __equals_dec(const decimal *x, const decimal *y) {
     return 0;
 }
 
-void fn_8007CF18(decimal *result, s32 exp) {
+void __two_exp(decimal *result, s32 exp) {
     switch (exp) {
     case -64:
         __str2dec(result, "542101086242752217003726400434970855712890625", -20);
@@ -778,8 +778,8 @@ void fn_8007CF18(decimal *result, s32 exp) {
     {
         decimal x2, temp;
 
-        fn_8007CF18(&x2, exp / 2);
-        fn_8007E69C(result, &x2, &x2);
+        __two_exp(&x2, exp / 2);
+        __timesdec(result, &x2, &x2);
 
         if (exp & 1) {
             temp = *result;
@@ -788,17 +788,17 @@ void fn_8007CF18(decimal *result, s32 exp) {
             } else {
                 __str2dec(&x2, "5", -1);
             }
-            fn_8007E69C(result, &temp, &x2);
+            __timesdec(result, &temp, &x2);
         }
     }
 }
 
-/* --- dol/fn_8007E69C.c --- */
-/* --- dol/fn_8007E69C.c --- */
+/* --- dol/__timesdec.c --- */
+/* --- dol/__timesdec.c --- */
 #define SIGDIGLEN 36
 
 /* MSL ansi_fp.c __timesdec: decimal significand multiplication with round-half-even */
-void fn_8007E69C(decimal *result, const decimal *x, const decimal *y) {
+void __timesdec(decimal *result, const decimal *x, const decimal *y) {
     u32 accumulator = 0;
     u8 mantissa[SIGDIGLEN * 2];
     int i = x->sig.length + y->sig.length - 1;

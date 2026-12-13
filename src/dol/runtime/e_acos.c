@@ -3,12 +3,12 @@
 #include <types.h>
 
 
-/* --- dol/fn_8008580C.c --- */
-/* --- dol/fn_8008580C.c --- */
-/* --- dol/fn_8008580C.c --- */
-// fn_8008580C: returns a constant.
+/* --- dol/__close_console.c --- */
+/* --- dol/__close_console.c --- */
+/* --- dol/__close_console.c --- */
+// __close_console: returns a constant.
 
-/* --- dol/fn_80085814.c --- */
+/* --- dol/__write_console.c --- */
 extern u32 OSGetConsoleType(void *arg);
 extern s32 InitializeUART(u32 arg);
 extern s32 WriteUARTN(void *arg0, u32 arg1);
@@ -89,7 +89,7 @@ int fwide(FILE *file, int mode);
 
 int fwide(FILE *file, int mode);
 
-/* --- dol/fn_8008596C.c --- */
+/* --- dol/__ieee754_acos.c --- */
 /* MSL __float_nan / __float_huge */
 extern unsigned long __float_nan[];
 extern unsigned long __float_huge[];
@@ -128,7 +128,7 @@ static inline double sqrt(double x) {
     return INFINITY;
 }
 
-double fn_8008596C(double x) {
+double __ieee754_acos(double x) {
     double z;
     double p;
     double q;

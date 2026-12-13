@@ -3116,7 +3116,7 @@ extern u32 fn_80077A18(void);
 extern void fn_80077A20(struct fn_1_A8270_Rec *, void *);
 extern u32 fn_80077D40();
 extern u32 fn_800793D4(u8 *arg0, u32 arg1, u32 arg2);
-extern s32 fn_8008077C(u32 arg0, u32 arg1, u32 arg2);
+extern s32 vsprintf(u32 arg0, u32 arg1, u32 arg2);
 extern u32 lbl_1_bss_6D828;
 extern u32 lbl_1_bss_6D850;
 extern u32 lbl_1_bss_6D86C[34];

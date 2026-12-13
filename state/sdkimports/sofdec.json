@@ -136,7 +136,7 @@
       "SVM_CallErr1": "SVM_CallErr1",
       "errstr": "lbl_12_bss_1B8A0",
       "memset": "memset",
-      "vsprintf": "fn_8008077C"
+      "vsprintf": "vsprintf"
     },
     "mw": "GC/1.3.2",
     "original_symbol": "fn_12_34B88",

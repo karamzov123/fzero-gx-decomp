@@ -1031,7 +1031,7 @@ extern u32 ARQGetChunkSize(void);
 extern void ARQSetChunkSize(u32);
 extern u32 ARGetDMAStatus(void);
 extern void lbl_8006D7DC(void *a);
-extern f64 fn_80088598(f64, f64);
+extern f64 pow(f64, f64);
 extern s32 fn_1_465D0(char *, s32);
 extern void fn_1_14F46C(GhostDisplayState *, void *);
 extern void fn_1_F4F08(u32, void *, f32 *, void *);
@@ -6300,7 +6300,7 @@ f32 fn_1_F1650(const u32 *value) {
         place *= 0.5f;
     }
 
-    fraction *= fn_80088598(2.0, (s32)exponent);
+    fraction *= pow(2.0, (s32)exponent);
 
     if (sign != 0) {
         fraction *= -1.0f;

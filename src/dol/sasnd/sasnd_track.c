@@ -4,8 +4,8 @@
 
 SndTrack lbl_80192D68[16];
 
-extern f64 fn_80088578(f64 x);
-extern f64 fn_80088598(f64, f64);
+extern f64 log10(f64 x);
+extern f64 pow(f64, f64);
 extern void fn_8005FBDC(u8 value);
 void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index);
 void fn_80062360(u32 slot, u32 sel);
@@ -115,7 +115,7 @@ void fn_8006060C(u32 arg0) {
 
 #define LEVEL(dst, v)                                                    \
     if ((v) != 0) {                                                      \
-        dst = (10.0 * (20.0 * fn_80088578(v / 127.0f)));     \
+        dst = (10.0 * (20.0 * log10(v / 127.0f)));     \
     } else {                                                             \
         dst = -904;                                                      \
     }
@@ -208,26 +208,26 @@ s16 fn_80060950(SndRegion *info, u8 value, u8 index, f32 *out_db, s16 *out_level
     }
     b = *p;
     if (b != 0) {
-        db = 20.0 * fn_80088578(b / 255.0f);
+        db = 20.0 * log10(b / 255.0f);
     } else {
         db = -960.0f;
     }
     b = lbl_80192D68[index].volume;
     if (b != 0) {
-        db += (f32)(20.0 * fn_80088578(b / 127.0f));
+        db += (f32)(20.0 * log10(b / 127.0f));
     } else {
         db = -960.0f;
     }
     b = lbl_80192D68[index].fader;
     if (b != 0) {
-        db += (f32)(20.0 * fn_80088578(b / 127.0f));
+        db += (f32)(20.0 * log10(b / 127.0f));
     } else {
         db = -960.0f;
     }
     level = lbl_801A6C80->trackLevel[index];
     b = lbl_801A6C80->masterVolume;
     if (b != 0) {
-        db += (f32)(20.0 * fn_80088578(b / 127.0f));
+        db += (f32)(20.0 * log10(b / 127.0f));
     } else {
         db = -960.0f;
     }
@@ -304,11 +304,11 @@ static f64 GetPitchRatio(SndRegion *region, u8 key, u8 track) {
     if (cents) {
         cents /= 1200.0;
     }
-    return fn_80088598(2.0, cents);
+    return pow(2.0, cents);
 }
 
 static f64 GetRatioFrac(f64 ratio, u16 whole) {
-    return (ratio - whole) * fn_80088598(2.0, 16.0);
+    return (ratio - whole) * pow(2.0, 16.0);
 }
 
 void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
@@ -398,9 +398,9 @@ void fn_80060C54(u8 key, SndRegion *region, u8 track, u8 index) {
                 vol = 0.75f * (left + right) + vol;
             } else {
                 x = (127 - (s16)pan) / 127;
-                left = -20.0 * fn_80088578(sqrt(x));
+                left = -20.0 * log10(sqrt(x));
                 x = (s16)pan / 127;
-                right = 20.0 * fn_80088578(sqrt(x));
+                right = 20.0 * log10(sqrt(x));
                 pan = 0x40;
                 vol = 0.75f * (left + right) + vol;
             }

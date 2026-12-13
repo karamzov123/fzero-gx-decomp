@@ -2,7 +2,7 @@
 #include "ppc_intrinsics.h"
 
 
-/* --- dol/fn_80087C44.c --- */
+/* --- dol/__kernel_tan.c --- */
 static const double one = 1.00000000000000000000e+00;
 
 static const double pio4 = 7.85398163397448278999e-01;
@@ -30,7 +30,7 @@ static inline double fabs(double x) {
     return PPC_FABS(x);
 }
 
-double fn_80087C44(double x, double y, int iy) {
+double __kernel_tan(double x, double y, int iy) {
     double z;
     double r;
     double v;

@@ -1,33 +1,33 @@
 #include "types.h"
 
 
-/* --- dol/fn_800885B8.c --- */
-/* --- dol/fn_800885B8.c --- */
-extern f64 fn_80088598(void);
+/* --- dol/powf.c --- */
+/* --- dol/powf.c --- */
+extern f64 pow(void);
 
-f32 fn_800885B8(f32 arg0) {
-    return fn_80088598();
+f32 powf(f32 arg0) {
+    return pow();
 }
 
-/* --- dol/fn_800885DC.c --- */
-extern f64 fn_800884C0(void);
+/* --- dol/tanf.c --- */
+extern f64 tan(void);
 
-f32 fn_800885DC(void) {
-    return (f32)(fn_800884C0());
+f32 tanf(void) {
+    return (f32)(tan());
 }
 
-/* --- dol/fn_80088600.c --- */
-extern f64 fn_800883E8(f32);
+/* --- dol/sinf.c --- */
+extern f64 sin(f32);
 
-f32 fn_80088600(f32 arg0) {
+f32 sinf(f32 arg0) {
     u32 t0;
-    return (f32)(fn_800883E8(arg0));
+    return (f32)(sin(arg0));
 }
 
-/* --- dol/fn_80088624.c --- */
+/* --- dol/cosf.c --- */
 extern f64 fn_80087E80(f32);
 
-f32 fn_80088624(f32 arg0) {
+f32 cosf(f32 arg0) {
     u32 t0;
     return (f32)(fn_80087E80(arg0));
 }

@@ -28,7 +28,7 @@ static s32 lbl_80128160[8] = {
     1789, 1999, 2333, 433, 149, 47, 73, 67
 };
 extern void *(*__AXFXAlloc)(u32);
-extern f32 fn_800885B8(f32, f32);
+extern f32 powf(f32, f32);
 
 static inline void delay_set(Delay *d, s32 n) {
     d->rpos = d->wpos - n * 4;
@@ -72,7 +72,7 @@ s32 ReverbHICreate(Reverb *r, f32 room, f32 time, f32 mix, f32 damp, f32 pre, f3
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 3; j++) {
             delay_init(&r->ap[i * 3 + j], &lbl_80128160[j]);
-            r->gain[i * 3 + j] = fn_800885B8(10.0f, (lbl_80128160[j] * -3) / rate);
+            r->gain[i * 3 + j] = powf(10.0f, (lbl_80128160[j] * -3) / rate);
         }
         for (j = 0; j < 2; j++) {
             delay_init(&r->comb[i * 3 + j], &lbl_80128160[3 + j]);

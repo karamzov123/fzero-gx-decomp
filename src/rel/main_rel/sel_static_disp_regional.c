@@ -578,7 +578,7 @@ extern const f32 lbl_1_rodata_881C;
 extern const f32 lbl_1_rodata_8820;
 extern u32 lbl_801A66A0;
 extern f32 fn_1_A6FE8(void);
-extern f64 fn_80088598(f64, f64);
+extern f64 pow(f64, f64);
 extern void fn_1_4E724(void *);
 extern s8 fn_1_A5DC4(void);
 extern u16 fn_1_48690(u32 unused);

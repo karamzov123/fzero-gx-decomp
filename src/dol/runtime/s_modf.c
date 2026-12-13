@@ -4,7 +4,7 @@
 /* --- dol/ldexp.c --- */
 enum { FP_NAN = 1, FP_INFINITE = 2, FP_ZERO = 3, FP_NORMAL = 4, FP_SUBNORMAL = 5 };
 
-extern double fn_80087E58(double, double);
+extern double copysign(double, double);
 
 static inline int classify_double(double value) {
     switch (*(int *)&value & 0x7ff00000) {

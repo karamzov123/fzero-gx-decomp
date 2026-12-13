@@ -50,7 +50,7 @@ extern s32 atoi(u8 *text);
 extern s32 fn_80008E30(u32); /* GFZP01: frame-rate conversion; the USA build has an empty stub */
 #endif
 extern void fn_80008BA8(void *dest, void *src, u32 size);
-extern f64 fn_80083E84(u8 *text);
+extern f64 atof(u8 *text);
 extern s32 fn_1_3F8C(void *name, void (*func)(void), s32 arg2, s32 arg3);
 extern void fn_1_426C(s32 id);
 extern void fn_1_435C(u32 arg0);
@@ -475,7 +475,7 @@ u8 *fn_1_15530C(u8 *text) {
     {
         f32 value;
         text++;
-        value = fn_80083E84(text);
+        value = atof(text);
         while ((*text >= '0' && *text <= '9') || *text == '.') {
             text++;
         }
@@ -524,7 +524,7 @@ u8 *fn_1_15530C(u8 *text) {
     {
         f32 value;
         text++;
-        value = fn_80083E84(text);
+        value = atof(text);
         while ((*text >= '0' && *text <= '9') || *text == '.') {
             text++;
         }

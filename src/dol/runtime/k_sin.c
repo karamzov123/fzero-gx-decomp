@@ -20,9 +20,9 @@ static const double twon24 = 5.96046447753906250000e-08;
 
 int __kernel_rem_pio2(double *x, double *y, int e0, int nx, int prec, const int *ipio2);
 
-/* --- dol/fn_80087BA4.c --- */
+/* --- dol/__kernel_sin.c --- */
 
-f64 fn_80087BA4(f64 x, f64 y, u32 mode) {
+f64 __kernel_sin(f64 x, f64 y, u32 mode) {
     union {
         f64 d;
         struct {

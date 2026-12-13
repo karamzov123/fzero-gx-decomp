@@ -83,16 +83,16 @@ enum {
 
 void __stdio_atexit(void);
 int __flush_buffer(FILE *file, size_t *bytes_flushed);
-int fn_8007B0B4(void);
-void fn_8007B1CC(FILE *file, const FileMode *mode, char *buffer, size_t buffer_size);
-FILE *fn_8007B2A8(void);
+int __flush_all(void);
+void __init_file(FILE *file, const FileMode *mode, char *buffer, size_t buffer_size);
+FILE *__find_unopened_file(void);
 int __open_file(const char *name, FileMode *mode, FILE *file);
 int fseek(FILE *file, u32 offset, int origin);
 long ftell(FILE *file);
-void fn_8008068C(FILE *file);
-void fn_8007A150(void *allocation);
+void clearerr(FILE *file);
+void free(void *allocation);
 
-int fn_8007F508(const char *mode, FileMode *modes);
+int __get_file_modes(const char *mode, FileMode *modes);
 FILE *fopen(const char *name, const char *mode_string);
 int fflush(FILE *file);
 int fclose(FILE *file);
@@ -104,7 +104,7 @@ int fclose(FILE *file) {
 int fflush(FILE *file) {
     int position;
     if (file == 0) {
-        return fn_8007B0B4();
+        return __flush_all();
     }
     if (file->state.error || file->mode.bits.file_kind == FILE_KIND_CLOSED) {
         return -1;
@@ -144,23 +144,23 @@ FILE *fopen(const char *name, const char *mode_string) {
     FileMode init_mode;
     FileMode mode;
     __begin_critical_region(2);
-    file = fn_8007B2A8();
+    file = __find_unopened_file();
     __stdio_atexit();
     if (file == 0) {
         file = 0;
     } else {
         close_file(file);
-        fn_8008068C(file);
-        if (!fn_8007F508(mode_string, &mode)) {
+        clearerr(file);
+        if (!__get_file_modes(mode_string, &mode)) {
             file = 0;
         } else {
             init_mode = mode;
-            fn_8007B1CC(file, &init_mode, 0, 0x400);
+            __init_file(file, &init_mode, 0, 0x400);
             open_mode = mode;
             if (__open_file(name, &open_mode, file) != 0) {
                 file->mode.bits.file_kind = FILE_KIND_CLOSED;
                 if (file->state.free_buffer) {
-                    fn_8007A150(file->buffer);
+                    free(file->buffer);
                 }
                 file = 0;
             } else if (mode.io_mode & IO_MODE_APPEND) {
@@ -186,7 +186,7 @@ static inline int close_file(FILE *file) {
     file->mode.bits.file_kind = FILE_KIND_CLOSED;
     file->handle = 0;
     if (file->state.free_buffer) {
-        fn_8007A150(file->buffer);
+        free(file->buffer);
     }
     return flush_result || close_result ? -1 : 0;
 }
@@ -194,7 +194,7 @@ static inline int close_file(FILE *file) {
 static inline int flush_file(FILE *file) {
     int position;
     if (file == 0) {
-        return fn_8007B0B4();
+        return __flush_all();
     }
     if (file->state.error || file->mode.bits.file_kind == FILE_KIND_CLOSED) {
         return -1;
@@ -228,7 +228,7 @@ static inline int flush_file(FILE *file) {
     return 0;
 }
 
-int fn_8007F508(const char *mode, FileMode *modes) {
+int __get_file_modes(const char *mode, FileMode *modes) {
     int ch;
     unsigned char open_mode;
     int io_mode;

@@ -71,7 +71,7 @@ static inline double sqrt(double x) {
     return INFINITY;
 }
 
-double fn_80086008(double x, double y)
+double __ieee754_pow(double x, double y)
 {
 	double z, ax, z_h, z_l, p_h, p_l;
 	double y1, t1, t2, r, s, t, u, v, w;

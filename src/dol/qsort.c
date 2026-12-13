@@ -132,14 +132,14 @@ void *__va_arg(__va_list args, int type);
 
 int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg,
                  const char *format_str, va_list arg);
-void *fn_80080974(void *pCtrl, const char *pBuffer, size_t char_num);
+void *__StringWrite(void *pCtrl, const char *pBuffer, size_t char_num);
 void *__FileWrite(void *pFile, const char *pBuffer, size_t char_num);
 const char *parse_format(const char *format_string, va_list *arg, print_format *format);
 char *long2str(long num, char *buff, print_format format);
 char *longlong2str(long long num, char *buff, print_format format);
 char *double2hex(long double num, char *buff, print_format format);
 /* round_decimal */
-void fn_800818C8(decimal *dec, int new_length);
+void round_decimal(decimal *dec, int new_length);
 char *float2str(long double num, char *buff, print_format format);
 
 static inline int vsnprintf(char *s, size_t n, const char *format, va_list arg) {
@@ -148,7 +148,7 @@ static inline int vsnprintf(char *s, size_t n, const char *format, va_list arg) 
     osc.CharStr = s;
     osc.MaxCharCount = n;
     osc.CharsWritten = 0;
-    end = __pformatter(&fn_80080974, &osc, format, arg);
+    end = __pformatter(&__StringWrite, &osc, format, arg);
     if (s) {
         s[(end < n) ? end : n - 1] = '\0';
     }
@@ -158,14 +158,14 @@ static inline int vsnprintf(char *s, size_t n, const char *format, va_list arg) 
 int sprintf(char *s, const char *format, ...);
 
 /* vsprintf */
-int fn_8008077C(char *s, const char *format, va_list arg);
+int vsprintf(char *s, const char *format, va_list arg);
 
 int vprintf(const char *format, va_list arg);
 
 int printf(const char *format, ...);
 
 /* __StringWrite */
-void *fn_80080974(void *pCtrl, const char *pBuffer, size_t char_num);
+void *__StringWrite(void *pCtrl, const char *pBuffer, size_t char_num);
 
 void *__FileWrite(void *pFile, const char *pBuffer, size_t char_num);
 
@@ -174,7 +174,7 @@ int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WritePr
 
 char *float2str(long double num, char *buff, print_format format);
 
-void fn_800818C8(decimal *dec, int new_length);
+void round_decimal(decimal *dec, int new_length);
 
 char *double2hex(long double num, char *buff, print_format format);
 

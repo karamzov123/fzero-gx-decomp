@@ -385,7 +385,7 @@ extern void fn_800745A4(u32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 ar
 extern void fn_80074660(u32);
 extern void fn_80074788(u32);
 extern void fn_80074918(u8, s32, u8);
-extern int fn_8008077C(char *buf, const char *format, __va_list args);
+extern int vsprintf(char *buf, const char *format, __va_list args);
 extern f32 lbl_8006D188(s16);
 extern void lbl_8006D758(void);
 extern void lbl_8006D7F4(f32, f32, f32);
@@ -2141,7 +2141,7 @@ void fn_1_52968(s32 x, s32 y, f32 depth, const char *format, ...) {
     f32 step;
 
     __builtin_va_info(&args);
-    fn_8008077C(buffer, format, args);
+    vsprintf(buffer, format, args);
 
     for (i = 0; i < 4; i++) {
         fn_1_496FC(x, y);

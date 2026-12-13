@@ -2634,7 +2634,7 @@ extern u16 fn_1_A5DB0(void);
 extern void fn_10_19EC8(const FontDrawPacket *packet, FontVertex *vertices);
 extern void fn_10_19F1C(const FontDrawPacket *packet, FontVertex *vertices);
 extern void fn_10_1B6CC(void);
-extern s32 fn_8008077C(void *arg0, const void *arg1, void *arg2);
+extern s32 vsprintf(void *arg0, const void *arg1, void *arg2);
 extern void fn_1_49590(f32);
 extern void fn_1_4CE48(f32, Obj_1_bss_4B9CC *);
 extern int fn_1_D66B0(void);
@@ -8383,7 +8383,7 @@ void fn_10_1BFC4(u32 arg0, u32 arg1, const struct fn_10_1BFC4_arg2 *arg2, ...) {
     const char *format = arg2->unk_8;
     const char *label = fn_10_1BFC4_read_pointer(arg2);
     __builtin_va_info(&loc_6C);
-    fn_8008077C(loc_D0, format, &loc_6C);
+    vsprintf(loc_D0, format, &loc_6C);
 
     fn_1_49410();
     fn_1_496FC((f32)(s32)(arg0 + 14), (f32)(s32)(arg1 - 4));

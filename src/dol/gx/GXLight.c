@@ -28,7 +28,7 @@ struct __GXLightObjInt_struct {
     f32 ldir[3];
 };
 
-extern f32 fn_80088624(f32);
+extern f32 cosf(f32);
 
 void GXInitLightSpot(GXLightObj *lt_obj, f32 cutoff, GXSpotFn spot_func) {
     f32 a0, a1, a2;
@@ -38,7 +38,7 @@ void GXInitLightSpot(GXLightObj *lt_obj, f32 cutoff, GXSpotFn spot_func) {
     if (cutoff <= 0.0f || cutoff > 90.0f)
         spot_func = GX_SP_OFF;
 
-    cr = fn_80088624((3.14159265358979323846f * cutoff) / 180.0f);
+    cr = cosf((3.14159265358979323846f * cutoff) / 180.0f);
 
     obj = (struct __GXLightObjInt_struct *)lt_obj;
 

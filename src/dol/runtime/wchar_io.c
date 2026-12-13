@@ -2,12 +2,12 @@
 #include <types.h>
 
 
-/* --- dol/fn_8008580C.c --- */
-/* --- dol/fn_8008580C.c --- */
-/* --- dol/fn_8008580C.c --- */
-// fn_8008580C: returns a constant.
+/* --- dol/__close_console.c --- */
+/* --- dol/__close_console.c --- */
+/* --- dol/__close_console.c --- */
+// __close_console: returns a constant.
 
-/* --- dol/fn_80085814.c --- */
+/* --- dol/__write_console.c --- */
 extern u32 OSGetConsoleType(void *arg);
 extern s32 InitializeUART(u32 arg);
 extern s32 WriteUARTN(void *arg0, u32 arg1);

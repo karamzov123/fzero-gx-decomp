@@ -39,7 +39,7 @@ void C_MTXFrustum(struct fn_80015D7C_Matrix *out, f32 a, f32 b, f32 c, f32 d, f3
 }
 
 /* --- dol/C_MTXPerspective.c --- */
-extern f32 fn_800885DC(f32);
+extern f32 tanf(f32);
 
 void C_MTXPerspective(f32 *out, f32 fovY, f32 aspect, f32 n, f32 f) {
     f32 angle;
@@ -48,7 +48,7 @@ void C_MTXPerspective(f32 *out, f32 fovY, f32 aspect, f32 n, f32 f) {
 
     fovY = 0.5f * fovY;
     angle = 0.0174532924f * fovY;
-    cot = 1.0f / fn_800885DC(angle);
+    cot = 1.0f / tanf(angle);
     out[0] = cot / aspect;
     out[1] = 0.0f;
     out[2] = 0.0f;

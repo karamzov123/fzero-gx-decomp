@@ -39595,7 +39595,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80079EF0",
+   "symbol": "__sys_free",
    "module": "main",
    "unit": "dol/runtime/GCN_Mem_Alloc.c",
    "addr": 2147983088,
@@ -39612,7 +39612,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80079FA8",
+   "symbol": "__sys_alloc",
    "module": "main",
    "unit": "dol/runtime/GCN_Mem_Alloc.c",
    "addr": 2147983272,
@@ -39646,7 +39646,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007A150",
+   "symbol": "free",
    "module": "main",
    "unit": "dol/runtime/alloc.c",
    "addr": 2147983696,
@@ -39663,7 +39663,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007A1C0",
+   "symbol": "malloc",
    "module": "main",
    "unit": "dol/runtime/alloc.c",
    "addr": 2147983808,
@@ -39680,7 +39680,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007A23C",
+   "symbol": "__pool_free",
    "module": "main",
    "unit": "dol/runtime/alloc.c",
    "addr": 2147983932,
@@ -39697,7 +39697,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007A294",
+   "symbol": "__pool_alloc",
    "module": "main",
    "unit": "dol/runtime/alloc.c",
    "addr": 2147984020,
@@ -39731,7 +39731,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007A440",
+   "symbol": "allocate_from_fixed_pools",
    "module": "main",
    "unit": "dol/runtime/alloc.c",
    "addr": 2147984448,
@@ -39748,7 +39748,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007A710",
+   "symbol": "deallocate_from_var_pools",
    "module": "main",
    "unit": "dol/runtime/alloc.c",
    "addr": 2147985168,
@@ -39765,7 +39765,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007A9A4",
+   "symbol": "soft_allocate_from_var_pools",
    "module": "main",
    "unit": "dol/runtime/alloc.c",
    "addr": 2147985828,
@@ -39782,7 +39782,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007AA7C",
+   "symbol": "allocate_from_var_pools",
    "module": "main",
    "unit": "dol/runtime/alloc.c",
    "addr": 2147986044,
@@ -39799,7 +39799,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007AB58",
+   "symbol": "link_new_block",
    "module": "main",
    "unit": "dol/runtime/alloc.c",
    "addr": 2147986264,
@@ -39816,7 +39816,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007AC0C",
+   "symbol": "Block_subBlock",
    "module": "main",
    "unit": "dol/runtime/alloc.c",
    "addr": 2147986444,
@@ -39833,7 +39833,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007ADF0",
+   "symbol": "Block_construct",
    "module": "main",
    "unit": "dol/runtime/alloc.c",
    "addr": 2147986928,
@@ -39850,7 +39850,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007B028",
+   "symbol": "__flush_line_buffered_output_files",
    "module": "main",
    "unit": "dol/runtime/ansi_files.c",
    "addr": 2147987496,
@@ -39867,7 +39867,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007B0B4",
+   "symbol": "__flush_all",
    "module": "main",
    "unit": "dol/runtime/ansi_files.c",
    "addr": 2147987636,
@@ -39901,7 +39901,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007B1CC",
+   "symbol": "__init_file",
    "module": "main",
    "unit": "dol/runtime/ansi_files.c",
    "addr": 2147987916,
@@ -39918,7 +39918,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007B2A8",
+   "symbol": "__find_unopened_file",
    "module": "main",
    "unit": "dol/runtime/ansi_files.c",
    "addr": 2147988136,
@@ -39935,7 +39935,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007B338",
+   "symbol": "__dec2num",
    "module": "main",
    "unit": "dol/runtime/ansi_fp.c",
    "addr": 2147988280,
@@ -39986,7 +39986,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007C910",
+   "symbol": "__minus_dec",
    "module": "main",
    "unit": "dol/runtime/ansi_fp.c",
    "addr": 2147993872,
@@ -40020,7 +40020,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007CF18",
+   "symbol": "__two_exp",
    "module": "main",
    "unit": "dol/runtime/ansi_fp.c",
    "addr": 2147995416,
@@ -40037,7 +40037,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007E69C",
+   "symbol": "__timesdec",
    "module": "main",
    "unit": "dol/runtime/ansi_fp.c",
    "addr": 2148001436,
@@ -40054,7 +40054,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007E914",
+   "symbol": "div",
    "module": "main",
    "unit": "dol/runtime/arith.c",
    "addr": 2148002068,
@@ -40071,7 +40071,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007E96C",
+   "symbol": "bsearch",
    "module": "main",
    "unit": "dol/runtime/bsearch.c",
    "addr": 2148002156,
@@ -40122,7 +40122,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007EC80",
+   "symbol": "__load_buffer",
    "module": "main",
    "unit": "dol/runtime/buffer_io.c",
    "addr": 2148002944,
@@ -40275,7 +40275,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007F13C",
+   "symbol": "__fread",
    "module": "main",
    "unit": "dol/runtime/direct_io.c",
    "addr": 2148004156,
@@ -40292,7 +40292,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007F48C",
+   "symbol": "fread",
    "module": "main",
    "unit": "dol/runtime/direct_io.c",
    "addr": 2148005004,
@@ -40309,7 +40309,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8007F508",
+   "symbol": "__get_file_modes",
    "module": "main",
    "unit": "dol/runtime/file_io.c",
    "addr": 2148005128,
@@ -40632,7 +40632,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008068C",
+   "symbol": "clearerr",
    "module": "main",
    "unit": "dol/misc_io.c",
    "addr": 2148009612,
@@ -40666,7 +40666,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008077C",
+   "symbol": "vsprintf",
    "module": "main",
    "unit": "dol/printf.c",
    "addr": 2148009852,
@@ -40717,7 +40717,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80080974",
+   "symbol": "__StringWrite",
    "module": "main",
    "unit": "dol/printf.c",
    "addr": 2148010356,
@@ -40785,7 +40785,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800818C8",
+   "symbol": "round_decimal",
    "module": "main",
    "unit": "dol/printf.c",
    "addr": 2148014280,
@@ -40938,7 +40938,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80082A7C",
+   "symbol": "__sformatter",
    "module": "main",
    "unit": "dol/runtime/scanf.c",
    "addr": 2148018812,
@@ -40955,7 +40955,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80083428",
+   "symbol": "parse_format_scanf",
    "module": "main",
    "unit": "dol/runtime/scanf.c",
    "addr": 2148021288,
@@ -41159,7 +41159,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80083E84",
+   "symbol": "atof",
    "module": "main",
    "unit": "dol/runtime/strtold.c",
    "addr": 2148023940,
@@ -41176,7 +41176,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80083F10",
+   "symbol": "__strtold",
    "module": "main",
    "unit": "dol/runtime/strtold.c",
    "addr": 2148024080,
@@ -41261,7 +41261,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008580C",
+   "symbol": "__close_console",
    "module": "main",
    "unit": "dol/runtime/uart_console_io.c",
    "addr": 2148030476,
@@ -41278,7 +41278,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_80085814",
+   "symbol": "__write_console",
    "module": "main",
    "unit": "dol/runtime/uart_console_io.c",
    "addr": 2148030484,
@@ -41312,7 +41312,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008596C",
+   "symbol": "__ieee754_acos",
    "module": "main",
    "unit": "dol/runtime/e_acos.c",
    "addr": 2148030828,
@@ -41363,7 +41363,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80086008",
+   "symbol": "__ieee754_pow",
    "module": "main",
    "unit": "dol/runtime/e_pow.c",
    "addr": 2148032520,
@@ -41431,7 +41431,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80087BA4",
+   "symbol": "__kernel_sin",
    "module": "main",
    "unit": "dol/runtime/k_sin.c",
    "addr": 2148039588,
@@ -41448,7 +41448,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80087C44",
+   "symbol": "__kernel_tan",
    "module": "main",
    "unit": "dol/runtime/k_tan.c",
    "addr": 2148039748,
@@ -41465,7 +41465,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80087E58",
+   "symbol": "copysign",
    "module": "main",
    "unit": "dol/runtime/s_copysign.c",
    "addr": 2148040280,
@@ -41567,7 +41567,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800883E8",
+   "symbol": "sin",
    "module": "main",
    "unit": "dol/runtime/s_sin.c",
    "addr": 2148041704,
@@ -41584,7 +41584,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800884C0",
+   "symbol": "tan",
    "module": "main",
    "unit": "dol/runtime/s_tan.c",
    "addr": 2148041920,
@@ -41601,7 +41601,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80088538",
+   "symbol": "acos",
    "module": "main",
    "unit": "dol/runtime/w_acos.c",
    "addr": 2148042040,
@@ -41618,7 +41618,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80088558",
+   "symbol": "log",
    "module": "main",
    "unit": "dol/runtime/w_log.c",
    "addr": 2148042072,
@@ -41635,7 +41635,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80088578",
+   "symbol": "log10",
    "module": "main",
    "unit": "dol/runtime/w_log10.c",
    "addr": 2148042104,
@@ -41652,7 +41652,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80088598",
+   "symbol": "pow",
    "module": "main",
    "unit": "dol/runtime/w_pow.c",
    "addr": 2148042136,
@@ -41669,7 +41669,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800885B8",
+   "symbol": "powf",
    "module": "main",
    "unit": "dol/runtime/math_ppc.c",
    "addr": 2148042168,
@@ -41686,7 +41686,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_800885DC",
+   "symbol": "tanf",
    "module": "main",
    "unit": "dol/runtime/math_ppc.c",
    "addr": 2148042204,
@@ -41703,7 +41703,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80088600",
+   "symbol": "sinf",
    "module": "main",
    "unit": "dol/runtime/math_ppc.c",
    "addr": 2148042240,
@@ -41720,7 +41720,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_80088624",
+   "symbol": "cosf",
    "module": "main",
    "unit": "dol/runtime/math_ppc.c",
    "addr": 2148042276,
@@ -126280,7 +126280,7 @@
   },
   {
    "id": 56,
-   "symbol": "fn_8008580C",
+   "symbol": "__close_console",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -223825,7 +223825,7 @@
   },
   {
    "id": 4701,
-   "symbol": "fn_80088558",
+   "symbol": "log",
    "agent": "dol1-codex-61",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -226324,7 +226324,7 @@
   },
   {
    "id": 4820,
-   "symbol": "fn_8008077C",
+   "symbol": "vsprintf",
    "agent": "dol1-codex-170",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -226513,7 +226513,7 @@
   },
   {
    "id": 4829,
-   "symbol": "fn_8007F48C",
+   "symbol": "fread",
    "agent": "dol1-codex-174",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -227458,7 +227458,7 @@
   },
   {
    "id": 4874,
-   "symbol": "fn_80079EF0",
+   "symbol": "__sys_free",
    "agent": "dol1-codex-219",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -228109,7 +228109,7 @@
   },
   {
    "id": 4905,
-   "symbol": "fn_8007E96C",
+   "symbol": "bsearch",
    "agent": "dol1-codex-250",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -241108,7 +241108,7 @@
   },
   {
    "id": 5524,
-   "symbol": "fn_8008068C",
+   "symbol": "clearerr",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -256816,7 +256816,7 @@
   },
   {
    "id": 6272,
-   "symbol": "fn_80088538",
+   "symbol": "acos",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -256837,7 +256837,7 @@
   },
   {
    "id": 6273,
-   "symbol": "fn_80088558",
+   "symbol": "log",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -256858,7 +256858,7 @@
   },
   {
    "id": 6274,
-   "symbol": "fn_80088578",
+   "symbol": "log10",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -256879,7 +256879,7 @@
   },
   {
    "id": 6275,
-   "symbol": "fn_80088598",
+   "symbol": "pow",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -258517,7 +258517,7 @@
   },
   {
    "id": 6353,
-   "symbol": "fn_8007A294",
+   "symbol": "__pool_alloc",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -258622,7 +258622,7 @@
   },
   {
    "id": 6358,
-   "symbol": "fn_80080974",
+   "symbol": "__StringWrite",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -260869,7 +260869,7 @@
   },
   {
    "id": 6465,
-   "symbol": "fn_8007A150",
+   "symbol": "free",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -261268,7 +261268,7 @@
   },
   {
    "id": 6484,
-   "symbol": "fn_8007A23C",
+   "symbol": "__pool_free",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -264565,7 +264565,7 @@
   },
   {
    "id": 6641,
-   "symbol": "fn_80088600",
+   "symbol": "sinf",
    "agent": "spell",
    "harness": "fzgx",
    "model": "spell",
@@ -264586,7 +264586,7 @@
   },
   {
    "id": 6642,
-   "symbol": "fn_80088624",
+   "symbol": "cosf",
    "agent": "spell",
    "harness": "fzgx",
    "model": "spell",
@@ -266875,7 +266875,7 @@
   },
   {
    "id": 6751,
-   "symbol": "fn_8007E96C",
+   "symbol": "bsearch",
    "agent": "stmw1-codex-54",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -270172,7 +270172,7 @@
   },
   {
    "id": 6908,
-   "symbol": "fn_8007E69C",
+   "symbol": "__timesdec",
    "agent": "stmw1-codex-211",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -270781,7 +270781,7 @@
   },
   {
    "id": 6937,
-   "symbol": "fn_8007A440",
+   "symbol": "allocate_from_fixed_pools",
    "agent": "stmw1-codex-241",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -271453,7 +271453,7 @@
   },
   {
    "id": 6969,
-   "symbol": "fn_8007F13C",
+   "symbol": "__fread",
    "agent": "stmw1-codex-272",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -272902,7 +272902,7 @@
   },
   {
    "id": 7038,
-   "symbol": "fn_80082A7C",
+   "symbol": "__sformatter",
    "agent": "stmw1-codex-341",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -286594,7 +286594,7 @@
   },
   {
    "id": 7690,
-   "symbol": "fn_80079FA8",
+   "symbol": "__sys_alloc",
    "agent": "small1-codex-650",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -286636,7 +286636,7 @@
   },
   {
    "id": 7692,
-   "symbol": "fn_8007A1C0",
+   "symbol": "malloc",
    "agent": "small1-codex-652",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -286657,7 +286657,7 @@
   },
   {
    "id": 7693,
-   "symbol": "fn_8007A9A4",
+   "symbol": "soft_allocate_from_var_pools",
    "agent": "small1-codex-653",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -286678,7 +286678,7 @@
   },
   {
    "id": 7694,
-   "symbol": "fn_8007AA7C",
+   "symbol": "allocate_from_var_pools",
    "agent": "small1-codex-654",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -286699,7 +286699,7 @@
   },
   {
    "id": 7695,
-   "symbol": "fn_8007AB58",
+   "symbol": "link_new_block",
    "agent": "small1-codex-655",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -286720,7 +286720,7 @@
   },
   {
    "id": 7696,
-   "symbol": "fn_8007B028",
+   "symbol": "__flush_line_buffered_output_files",
    "agent": "small1-codex-656",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -286741,7 +286741,7 @@
   },
   {
    "id": 7697,
-   "symbol": "fn_8007B0B4",
+   "symbol": "__flush_all",
    "agent": "small1-codex-657",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -286783,7 +286783,7 @@
   },
   {
    "id": 7699,
-   "symbol": "fn_8007B1CC",
+   "symbol": "__init_file",
    "agent": "small1-codex-659",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -286804,7 +286804,7 @@
   },
   {
    "id": 7700,
-   "symbol": "fn_8007B2A8",
+   "symbol": "__find_unopened_file",
    "agent": "small1-codex-660",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -286825,7 +286825,7 @@
   },
   {
    "id": 7701,
-   "symbol": "fn_8007E914",
+   "symbol": "div",
    "agent": "small1-codex-661",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -286846,7 +286846,7 @@
   },
   {
    "id": 7702,
-   "symbol": "fn_8007EC80",
+   "symbol": "__load_buffer",
    "agent": "small1-codex-663",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287308,7 +287308,7 @@
   },
   {
    "id": 7724,
-   "symbol": "fn_80083E84",
+   "symbol": "atof",
    "agent": "small1-codex-684",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287329,7 +287329,7 @@
   },
   {
    "id": 7725,
-   "symbol": "fn_80085814",
+   "symbol": "__write_console",
    "agent": "small1-codex-686",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287413,7 +287413,7 @@
   },
   {
    "id": 7729,
-   "symbol": "fn_80087BA4",
+   "symbol": "__kernel_sin",
    "agent": "small1-codex-689",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287434,7 +287434,7 @@
   },
   {
    "id": 7730,
-   "symbol": "fn_80087E58",
+   "symbol": "copysign",
    "agent": "small1-codex-690",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287476,7 +287476,7 @@
   },
   {
    "id": 7732,
-   "symbol": "fn_800883E8",
+   "symbol": "sin",
    "agent": "small1-codex-693",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287518,7 +287518,7 @@
   },
   {
    "id": 7734,
-   "symbol": "fn_800884C0",
+   "symbol": "tan",
    "agent": "small1-codex-694",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287539,7 +287539,7 @@
   },
   {
    "id": 7735,
-   "symbol": "fn_800885B8",
+   "symbol": "powf",
    "agent": "small1-codex-695",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -287560,7 +287560,7 @@
   },
   {
    "id": 7736,
-   "symbol": "fn_800885DC",
+   "symbol": "tanf",
    "agent": "small1-codex-696",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -290857,7 +290857,7 @@
   },
   {
    "id": 7893,
-   "symbol": "fn_8007F48C",
+   "symbol": "fread",
    "agent": "spell",
    "harness": "fzgx",
    "model": "spell",
@@ -290920,7 +290920,7 @@
   },
   {
    "id": 7896,
-   "symbol": "fn_80087BA4",
+   "symbol": "__kernel_sin",
    "agent": "spell",
    "harness": "fzgx",
    "model": "spell",
@@ -299467,7 +299467,7 @@
   },
   {
    "id": 8303,
-   "symbol": "fn_8007E914",
+   "symbol": "div",
    "agent": "luna128c-codex-55",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -302827,7 +302827,7 @@
   },
   {
    "id": 8463,
-   "symbol": "fn_8008077C",
+   "symbol": "vsprintf",
    "agent": "luna128c-codex-217",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -315469,7 +315469,7 @@
   },
   {
    "id": 9065,
-   "symbol": "fn_80083F10",
+   "symbol": "__strtold",
    "agent": "sourcealign",
    "harness": "fzgx",
    "model": "none",
@@ -315511,7 +315511,7 @@
   },
   {
    "id": 9067,
-   "symbol": "fn_80082A7C",
+   "symbol": "__sformatter",
    "agent": "sdk90-luna-20260909-235835-codex-2",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -315742,7 +315742,7 @@
   },
   {
    "id": 9078,
-   "symbol": "fn_8007C910",
+   "symbol": "__minus_dec",
    "agent": "sdk90-luna-20260909-235835-codex-12",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -315847,7 +315847,7 @@
   },
   {
    "id": 9083,
-   "symbol": "fn_80083428",
+   "symbol": "parse_format_scanf",
    "agent": "sdk90-luna-20260909-235835-codex-10",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -316162,7 +316162,7 @@
   },
   {
    "id": 9098,
-   "symbol": "fn_8007B338",
+   "symbol": "__dec2num",
    "agent": "sdk90-luna-20260909-235835-codex-1",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -316624,7 +316624,7 @@
   },
   {
    "id": 9120,
-   "symbol": "fn_800818C8",
+   "symbol": "round_decimal",
    "agent": "sdk90-luna-20260909-235835-codex-54",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -319144,7 +319144,7 @@
   },
   {
    "id": 9240,
-   "symbol": "fn_8007EC80",
+   "symbol": "__load_buffer",
    "agent": "near95-under500-20260910-001452-codex-117",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -325843,7 +325843,7 @@
   },
   {
    "id": 9559,
-   "symbol": "fn_8007EC80",
+   "symbol": "__load_buffer",
    "agent": "shadow-deepseek-near95-16checks-20260910-081910-codex-117",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -337897,7 +337897,7 @@
   },
   {
    "id": 10133,
-   "symbol": "fn_8007F508",
+   "symbol": "__get_file_modes",
    "agent": "deepseek-fresh-under512-128-20260910-095154-codex-99",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -339388,7 +339388,7 @@
   },
   {
    "id": 10204,
-   "symbol": "fn_80083428",
+   "symbol": "parse_format_scanf",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-10",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -339409,7 +339409,7 @@
   },
   {
    "id": 10205,
-   "symbol": "fn_8007B338",
+   "symbol": "__dec2num",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-1",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -339514,7 +339514,7 @@
   },
   {
    "id": 10210,
-   "symbol": "fn_80082A7C",
+   "symbol": "__sformatter",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-2",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -339808,7 +339808,7 @@
   },
   {
    "id": 10224,
-   "symbol": "fn_8007C910",
+   "symbol": "__minus_dec",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-12",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -345982,7 +345982,7 @@
   },
   {
    "id": 10518,
-   "symbol": "fn_8007E96C",
+   "symbol": "bsearch",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-320",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -346465,7 +346465,7 @@
   },
   {
    "id": 10541,
-   "symbol": "fn_8007B1CC",
+   "symbol": "__init_file",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-340",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -347788,7 +347788,7 @@
   },
   {
    "id": 10604,
-   "symbol": "fn_80079FA8",
+   "symbol": "__sys_alloc",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-393",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -352933,7 +352933,7 @@
   },
   {
    "id": 10849,
-   "symbol": "fn_80083428",
+   "symbol": "parse_format_scanf",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-6",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -352975,7 +352975,7 @@
   },
   {
    "id": 10851,
-   "symbol": "fn_8007B338",
+   "symbol": "__dec2num",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-7",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -353185,7 +353185,7 @@
   },
   {
    "id": 10861,
-   "symbol": "fn_80082A7C",
+   "symbol": "__sformatter",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-11",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -353395,7 +353395,7 @@
   },
   {
    "id": 10871,
-   "symbol": "fn_8007C910",
+   "symbol": "__minus_dec",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-25",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -358351,7 +358351,7 @@
   },
   {
    "id": 11107,
-   "symbol": "fn_8007E96C",
+   "symbol": "bsearch",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-261",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -358708,7 +358708,7 @@
   },
   {
    "id": 11124,
-   "symbol": "fn_8007B1CC",
+   "symbol": "__init_file",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-277",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -359590,7 +359590,7 @@
   },
   {
    "id": 11166,
-   "symbol": "fn_80079FA8",
+   "symbol": "__sys_alloc",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-320",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -362761,7 +362761,7 @@
   },
   {
    "id": 11317,
-   "symbol": "fn_8007CF18",
+   "symbol": "__two_exp",
    "agent": "deepseek-largest50-max-20260910-codex-14",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -363538,7 +363538,7 @@
   },
   {
    "id": 11354,
-   "symbol": "fn_8007B338",
+   "symbol": "__dec2num",
    "agent": "deepseek-largest50-max-20260910-codex-47",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -373408,7 +373408,7 @@
   },
   {
    "id": 11824,
-   "symbol": "fn_80079EF0",
+   "symbol": "__sys_free",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-467",
    "harness": null,
    "model": null,
@@ -373429,7 +373429,7 @@
   },
   {
    "id": 11825,
-   "symbol": "fn_80079FA8",
+   "symbol": "__sys_alloc",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-468",
    "harness": null,
    "model": null,
@@ -375886,7 +375886,7 @@
   },
   {
    "id": 11942,
-   "symbol": "fn_8007A9A4",
+   "symbol": "soft_allocate_from_var_pools",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-585",
    "harness": null,
    "model": null,
@@ -376117,7 +376117,7 @@
   },
   {
    "id": 11953,
-   "symbol": "fn_8007AA7C",
+   "symbol": "allocate_from_var_pools",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-596",
    "harness": null,
    "model": null,
@@ -376138,7 +376138,7 @@
   },
   {
    "id": 11954,
-   "symbol": "fn_8007B1CC",
+   "symbol": "__init_file",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-597",
    "harness": null,
    "model": null,
@@ -377230,7 +377230,7 @@
   },
   {
    "id": 12006,
-   "symbol": "fn_8007E96C",
+   "symbol": "bsearch",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-649",
    "harness": null,
    "model": null,
@@ -384538,7 +384538,7 @@
   },
   {
    "id": 12354,
-   "symbol": "fn_80079EF0",
+   "symbol": "__sys_free",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-330",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -384559,7 +384559,7 @@
   },
   {
    "id": 12355,
-   "symbol": "fn_80079FA8",
+   "symbol": "__sys_alloc",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-331",
    "harness": null,
    "model": null,
@@ -386449,7 +386449,7 @@
   },
   {
    "id": 12445,
-   "symbol": "fn_8007A9A4",
+   "symbol": "soft_allocate_from_var_pools",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-421",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -386659,7 +386659,7 @@
   },
   {
    "id": 12455,
-   "symbol": "fn_8007AA7C",
+   "symbol": "allocate_from_var_pools",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-431",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -386680,7 +386680,7 @@
   },
   {
    "id": 12456,
-   "symbol": "fn_8007B1CC",
+   "symbol": "__init_file",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-432",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -387772,7 +387772,7 @@
   },
   {
    "id": 12508,
-   "symbol": "fn_8007E96C",
+   "symbol": "bsearch",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-484",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -398503,7 +398503,7 @@
   },
   {
    "id": 13019,
-   "symbol": "fn_80079FA8",
+   "symbol": "__sys_alloc",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-203",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -399826,7 +399826,7 @@
   },
   {
    "id": 13082,
-   "symbol": "fn_8007A9A4",
+   "symbol": "soft_allocate_from_var_pools",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-266",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -399931,7 +399931,7 @@
   },
   {
    "id": 13087,
-   "symbol": "fn_8007B1CC",
+   "symbol": "__init_file",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-271",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -408751,7 +408751,7 @@
   },
   {
    "id": 13507,
-   "symbol": "fn_8007F508",
+   "symbol": "__get_file_modes",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-691",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -413602,7 +413602,7 @@
   },
   {
    "id": 13738,
-   "symbol": "fn_8007AC0C",
+   "symbol": "Block_subBlock",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-922",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -415828,7 +415828,7 @@
   },
   {
    "id": 13844,
-   "symbol": "fn_80079FA8",
+   "symbol": "__sys_alloc",
    "agent": "deterministic-mwgraph",
    "harness": "mwgraph",
    "model": null,
@@ -424669,7 +424669,7 @@
   },
   {
    "id": 14265,
-   "symbol": "fn_80079EF0",
+   "symbol": "__sys_free",
    "agent": "all-none-20260911-codex-353",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -426391,7 +426391,7 @@
   },
   {
    "id": 14347,
-   "symbol": "fn_8007B1CC",
+   "symbol": "__init_file",
    "agent": "all-none-20260911-codex-435",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -436114,7 +436114,7 @@
   },
   {
    "id": 14810,
-   "symbol": "fn_80079EF0",
+   "symbol": "__sys_free",
    "agent": "all-none-fixed-20260911-codex-340",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -437773,7 +437773,7 @@
   },
   {
    "id": 14889,
-   "symbol": "fn_8007B1CC",
+   "symbol": "__init_file",
    "agent": "all-none-fixed-20260911-codex-419",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -445963,7 +445963,7 @@
   },
   {
    "id": 15279,
-   "symbol": "fn_8007F508",
+   "symbol": "__get_file_modes",
    "agent": "all-none-fixed-20260911-codex-809",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -450415,7 +450415,7 @@
   },
   {
    "id": 15491,
-   "symbol": "fn_8007AC0C",
+   "symbol": "Block_subBlock",
    "agent": "all-none-fixed-20260911-codex-1021",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -452599,7 +452599,7 @@
   },
   {
    "id": 15595,
-   "symbol": "fn_80087C44",
+   "symbol": "__kernel_tan",
    "agent": "all-none-fixed-20260911-codex-1125",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -454468,7 +454468,7 @@
   },
   {
    "id": 15684,
-   "symbol": "fn_8007ADF0",
+   "symbol": "Block_construct",
    "agent": "all-none-fixed-20260911-codex-1214",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -457051,7 +457051,7 @@
   },
   {
    "id": 15807,
-   "symbol": "fn_8007E69C",
+   "symbol": "__timesdec",
    "agent": "all-none-fixed-20260911-codex-1337",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -458206,7 +458206,7 @@
   },
   {
    "id": 15862,
-   "symbol": "fn_8007A710",
+   "symbol": "deallocate_from_var_pools",
    "agent": "all-none-fixed-20260911-codex-1392",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -460180,7 +460180,7 @@
   },
   {
    "id": 15956,
-   "symbol": "fn_8007A440",
+   "symbol": "allocate_from_fixed_pools",
    "agent": "all-none-fixed-20260911-codex-1486",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -462952,7 +462952,7 @@
   },
   {
    "id": 16088,
-   "symbol": "fn_8007E69C",
+   "symbol": "__timesdec",
    "agent": "all-none-workers-20260911-codex-116",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -465367,7 +465367,7 @@
   },
   {
    "id": 16203,
-   "symbol": "fn_8007A440",
+   "symbol": "allocate_from_fixed_pools",
    "agent": "all-none-workers-20260911-codex-231",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -467740,7 +467740,7 @@
   },
   {
    "id": 16316,
-   "symbol": "fn_8008596C",
+   "symbol": "__ieee754_acos",
    "agent": "all-none-workers-20260911-codex-344",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -469441,7 +469441,7 @@
   },
   {
    "id": 16397,
-   "symbol": "fn_8007F13C",
+   "symbol": "__fread",
    "agent": "all-none-workers-20260911-codex-425",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -476014,7 +476014,7 @@
   },
   {
    "id": 16710,
-   "symbol": "fn_8007C910",
+   "symbol": "__minus_dec",
    "agent": "all-none-workers-20260911-codex-738",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -477022,7 +477022,7 @@
   },
   {
    "id": 16758,
-   "symbol": "fn_80083428",
+   "symbol": "parse_format_scanf",
    "agent": "all-none-workers-20260911-codex-786",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -482545,7 +482545,7 @@
   },
   {
    "id": 17021,
-   "symbol": "fn_80086008",
+   "symbol": "__ieee754_pow",
    "agent": "all-none-workers-20260911-codex-1050",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -486367,7 +486367,7 @@
   },
   {
    "id": 17203,
-   "symbol": "fn_8007CF18",
+   "symbol": "__two_exp",
    "agent": "all-none-workers-20260911-codex-1231",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -487249,7 +487249,7 @@
   },
   {
    "id": 17245,
-   "symbol": "fn_8007CF18",
+   "symbol": "__two_exp",
    "agent": "largest50-medium-20260911-codex-14",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -488362,7 +488362,7 @@
   },
   {
    "id": 17298,
-   "symbol": "fn_8007CF18",
+   "symbol": "__two_exp",
    "agent": "largest50-medium-r2-20260911-codex-14",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -489496,7 +489496,7 @@
   },
   {
    "id": 17352,
-   "symbol": "fn_8007CF18",
+   "symbol": "__two_exp",
    "agent": "largest49-low-r3-20260911-codex-14",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -490630,7 +490630,7 @@
   },
   {
    "id": 17406,
-   "symbol": "fn_8007CF18",
+   "symbol": "__two_exp",
    "agent": "largest49-low-r4-20260911-codex-14",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -492478,7 +492478,7 @@
   },
   {
    "id": 17494,
-   "symbol": "fn_8007CF18",
+   "symbol": "__two_exp",
    "agent": "deterministic-fixup",
    "harness": "fixup",
    "model": null,
@@ -496405,7 +496405,7 @@
   },
   {
    "id": 17681,
-   "symbol": "fn_8007C910",
+   "symbol": "__minus_dec",
    "agent": "large-regions-luna48-20260914-codex-36",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -509320,7 +509320,7 @@
   },
   {
    "id": 18296,
-   "symbol": "fn_8007AC0C",
+   "symbol": "Block_subBlock",
    "agent": "fleet-v2-claude-1790876601174493699-claude-1",
    "harness": "claude",
    "model": "claude-opus-5-5",
@@ -518749,7 +518749,7 @@
   },
   {
    "id": 18745,
-   "symbol": "fn_8007F508",
+   "symbol": "__get_file_modes",
    "agent": "fleet-v2-claude-1790899713067367868-claude-1",
    "harness": "claude",
    "model": "claude-opus-5-5",
@@ -519106,7 +519106,7 @@
   },
   {
    "id": 18762,
-   "symbol": "fn_8007AC0C",
+   "symbol": "Block_subBlock",
    "agent": "fleet-v2-agy-1790899837792737088-agy-2",
    "harness": "agy",
    "model": "gemini-3.8-flash-high",
@@ -520702,7 +520702,7 @@
   },
   {
    "id": 18838,
-   "symbol": "fn_8007B1CC",
+   "symbol": "__init_file",
    "agent": "fleet-v2-claude-1790902752599507096-claude-1",
    "harness": "claude",
    "model": "claude-opus-5-5",
@@ -526834,7 +526834,7 @@
   },
   {
    "id": 19130,
-   "symbol": "fn_8007F508",
+   "symbol": "__get_file_modes",
    "agent": "fleet-v2-cline-1790914601829608985-cline-14",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -529102,7 +529102,7 @@
   },
   {
    "id": 19238,
-   "symbol": "fn_8007B1CC",
+   "symbol": "__init_file",
    "agent": "fleet-v2-cline-1790919378167419655-cline-3",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -545419,7 +545419,7 @@
   },
   {
    "id": 20015,
-   "symbol": "fn_8007F508",
+   "symbol": "__get_file_modes",
    "agent": "fleet-v2-cline-1790975657380521587-cline-2",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -546826,7 +546826,7 @@
   },
   {
    "id": 20082,
-   "symbol": "fn_8007B1CC",
+   "symbol": "__init_file",
    "agent": "fleet-v2-oc4-1790979226161416116-opencode-1",
    "harness": "opencode",
    "model": "opencode/space-bunny-free",
@@ -556759,7 +556759,7 @@
   },
   {
    "id": 20555,
-   "symbol": "fn_8007E69C",
+   "symbol": "__timesdec",
    "agent": "fleet-v2-oc1-1791009964665557555-opencode-2",
    "harness": "opencode",
    "model": "opencode/space-bunny-free",
@@ -558985,7 +558985,7 @@
   },
   {
    "id": 20661,
-   "symbol": "fn_8008596C",
+   "symbol": "__ieee754_acos",
    "agent": "fleet-v2-oc1-1791012781632535787-opencode-2",
    "harness": "opencode",
    "model": null,
@@ -562135,7 +562135,7 @@
   },
   {
    "id": 20811,
-   "symbol": "fn_8007F13C",
+   "symbol": "__fread",
    "agent": "fleet-v2-gpt-1791030912757838236-codex-2",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -563059,7 +563059,7 @@
   },
   {
    "id": 20855,
-   "symbol": "fn_8007A440",
+   "symbol": "allocate_from_fixed_pools",
    "agent": "fleet-v2-gpt-1791034779795866600-codex-3",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -563143,7 +563143,7 @@
   },
   {
    "id": 20859,
-   "symbol": "fn_8007ADF0",
+   "symbol": "Block_construct",
    "agent": "fleet-v2-gpt-1791035610511200104-codex-2",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -563248,7 +563248,7 @@
   },
   {
    "id": 20864,
-   "symbol": "fn_8007A710",
+   "symbol": "deallocate_from_var_pools",
    "agent": "fleet-v2-gpt-1791036317078875363-codex-2",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -569317,7 +569317,7 @@
   },
   {
    "id": 21153,
-   "symbol": "fn_8007F508",
+   "symbol": "__get_file_modes",
    "agent": "fleet-v2-cline-1791052710815745489-cline-2",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -571795,7 +571795,7 @@
   },
   {
    "id": 21271,
-   "symbol": "fn_80087C44",
+   "symbol": "__kernel_tan",
    "agent": "fleet-v2-oc1-1791058842863660628-opencode-1",
    "harness": "opencode",
    "model": null,
@@ -582547,7 +582547,7 @@
   },
   {
    "id": 21783,
-   "symbol": "fn_8007B1CC",
+   "symbol": "__init_file",
    "agent": "fleet-v2-agy-1791115978518481443-agy-4",
    "harness": "agy",
    "model": "gemini-3.8-flash-high",
@@ -606739,7 +606739,7 @@
   },
   {
    "id": 22935,
-   "symbol": "fn_8007A440",
+   "symbol": "allocate_from_fixed_pools",
    "agent": "fleet-v2-oc3-1791484479820278256-opencode-1",
    "harness": "opencode",
    "model": null,
@@ -607705,7 +607705,7 @@
   },
   {
    "id": 22981,
-   "symbol": "fn_8007A440",
+   "symbol": "allocate_from_fixed_pools",
    "agent": "fleet-v2-gpt-1791493655742630343-codex-2",
    "harness": "codex",
    "model": "gpt-6-luna",
@@ -608314,7 +608314,7 @@
   },
   {
    "id": 23010,
-   "symbol": "fn_8007A440",
+   "symbol": "allocate_from_fixed_pools",
    "agent": "fleet-v2-claude-1791496599300153151-claude-2",
    "harness": "claude",
    "model": "claude-sonnet-5-5",
@@ -609826,7 +609826,7 @@
   },
   {
    "id": 23082,
-   "symbol": "fn_8007E69C",
+   "symbol": "__timesdec",
    "agent": "fleet-v2-gpt-1791501964880206288-codex-1",
    "harness": "codex",
    "model": "gpt-6-luna",
@@ -613879,7 +613879,7 @@
   },
   {
    "id": 23275,
-   "symbol": "fn_8007A710",
+   "symbol": "deallocate_from_var_pools",
    "agent": "deterministic-fixup",
    "harness": "fixup",
    "model": null,
@@ -613921,7 +613921,7 @@
   },
   {
    "id": 23277,
-   "symbol": "fn_8008596C",
+   "symbol": "__ieee754_acos",
    "agent": "deterministic-fixup",
    "harness": "fixup",
    "model": null,
@@ -614026,7 +614026,7 @@
   },
   {
    "id": 23282,
-   "symbol": "fn_80087C44",
+   "symbol": "__kernel_tan",
    "agent": "deterministic-fixup",
    "harness": "fixup",
    "model": null,
@@ -659785,7 +659785,7 @@
   },
   {
    "id": 25461,
-   "symbol": "fn_8007B1CC",
+   "symbol": "__init_file",
    "agent": "hermes-inline",
    "harness": null,
    "model": "gpt-6.1-sol",
@@ -661297,7 +661297,7 @@
   },
   {
    "id": 25533,
-   "symbol": "fn_8007E69C",
+   "symbol": "__timesdec",
    "agent": "claude-opus",
    "harness": null,
    "model": null,
@@ -661318,7 +661318,7 @@
   },
   {
    "id": 25534,
-   "symbol": "fn_8007F508",
+   "symbol": "__get_file_modes",
    "agent": "claude-opus",
    "harness": null,
    "model": null,
@@ -661717,7 +661717,7 @@
   },
   {
    "id": 25553,
-   "symbol": "fn_8007F508",
+   "symbol": "__get_file_modes",
    "agent": "claude-opus",
    "harness": null,
    "model": null,
@@ -661843,7 +661843,7 @@
   },
   {
    "id": 25559,
-   "symbol": "fn_8007E69C",
+   "symbol": "__timesdec",
    "agent": "claude-opus",
    "harness": null,
    "model": null,
@@ -663922,7 +663922,7 @@
   },
   {
    "id": 25658,
-   "symbol": "fn_8007F508",
+   "symbol": "__get_file_modes",
    "agent": "fork-deltawave784",
    "harness": "fork-harvest",
    "model": "deltawave784/fzgx@13b0aeca (CC0)",
@@ -665266,7 +665266,7 @@
   },
   {
    "id": 25722,
-   "symbol": "fn_8007E69C",
+   "symbol": "__timesdec",
    "agent": "fork-deltawave784",
    "harness": "fork-harvest",
    "model": "deltawave784/fzgx@13b0aeca (CC0)",
@@ -673960,7 +673960,7 @@
   },
   {
    "id": 26136,
-   "symbol": "fn_8007F508",
+   "symbol": "__get_file_modes",
    "agent": "harvest-deltawave784",
    "harness": "harvest",
    "model": "deltawave784/fzgx@13b0aeca (CC0)",
@@ -676081,7 +676081,7 @@
   },
   {
    "id": 26237,
-   "symbol": "fn_80086008",
+   "symbol": "__ieee754_pow",
    "agent": "manual-0",
    "harness": null,
    "model": null,

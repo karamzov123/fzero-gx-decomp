@@ -4118,7 +4118,7 @@
     "module": "main",
     "source": "dol/runtime/arith.c",
     "symbols": [
-      "fn_8007E914"
+      "div"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZP01"],
@@ -4130,7 +4130,7 @@
     "module": "main",
     "source": "dol/runtime/bsearch.c",
     "symbols": [
-      "fn_8007E96C"
+      "bsearch"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZP01"],
@@ -4153,8 +4153,8 @@
     "module": "main",
     "source": "dol/runtime/uart_console_io.c",
     "symbols": [
-      "fn_8008580C",
-      "fn_80085814",
+      "__close_console",
+      "__write_console",
       "lbl_801A6DE8"
     ],
     "status": "matching",
@@ -4166,7 +4166,7 @@
     "module": "main",
     "source": "dol/runtime/e_acos.c",
     "symbols": [
-      "fn_8008596C"
+      "__ieee754_acos"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -4177,7 +4177,7 @@
     "module": "main",
     "source": "dol/runtime/e_pow.c",
     "symbols": [
-      "fn_80086008"
+      "__ieee754_pow"
     ],
     "status": "matching",
     "matching_for": ["GFZE01"],
@@ -4188,7 +4188,7 @@
     "module": "main",
     "source": "dol/runtime/k_sin.c",
     "symbols": [
-      "fn_80087BA4"
+      "__kernel_sin"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4199,7 +4199,7 @@
     "module": "main",
     "source": "dol/runtime/k_tan.c",
     "symbols": [
-      "fn_80087C44"
+      "__kernel_tan"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4209,7 +4209,7 @@
     "module": "main",
     "source": "dol/runtime/s_copysign.c",
     "symbols": [
-      "fn_80087E58"
+      "copysign"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4229,7 +4229,7 @@
     "module": "main",
     "source": "dol/runtime/s_sin.c",
     "symbols": [
-      "fn_800883E8"
+      "sin"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4239,7 +4239,7 @@
     "module": "main",
     "source": "dol/runtime/s_tan.c",
     "symbols": [
-      "fn_800884C0"
+      "tan"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4250,7 +4250,7 @@
     "module": "main",
     "source": "dol/runtime/w_acos.c",
     "symbols": [
-      "fn_80088538"
+      "acos"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4261,7 +4261,7 @@
     "module": "main",
     "source": "dol/runtime/w_log.c",
     "symbols": [
-      "fn_80088558"
+      "log"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4272,7 +4272,7 @@
     "module": "main",
     "source": "dol/runtime/w_log10.c",
     "symbols": [
-      "fn_80088578"
+      "log10"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4283,7 +4283,7 @@
     "module": "main",
     "source": "dol/runtime/w_pow.c",
     "symbols": [
-      "fn_80088598"
+      "pow"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -4294,10 +4294,10 @@
     "module": "main",
     "source": "dol/runtime/math_ppc.c",
     "symbols": [
-      "fn_800885B8",
-      "fn_800885DC",
-      "fn_80088600",
-      "fn_80088624"
+      "powf",
+      "tanf",
+      "sinf",
+      "cosf"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
@@ -4851,7 +4851,7 @@
     "source": "dol/misc_io.c",
     "symbols": [
       "__stdio_atexit",
-      "fn_8008068C"
+      "clearerr"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZP01"],
@@ -5359,14 +5359,14 @@
     "source": "dol/printf.c",
     "symbols": [
       "sprintf",
-      "fn_8008077C",
+      "vsprintf",
       "vprintf",
       "printf",
-      "fn_80080974",
+      "__StringWrite",
       "__FileWrite",
       "__pformatter",
       "float2str",
-      "fn_800818C8",
+      "round_decimal",
       "double2hex",
       "longlong2str",
       "long2str",
@@ -5465,8 +5465,8 @@
     "module": "main",
     "source": "dol/runtime/GCN_Mem_Alloc.c",
     "symbols": [
-      "fn_80079EF0",
-      "fn_80079FA8"
+      "__sys_free",
+      "__sys_alloc"
     ],
     "status": "matching",
     "mw_version": "GC/1.3.2",
@@ -5496,18 +5496,18 @@
     "module": "main",
     "source": "dol/runtime/alloc.c",
     "symbols": [
-      "fn_8007A150",
-      "fn_8007A1C0",
-      "fn_8007A23C",
-      "fn_8007A294",
+      "free",
+      "malloc",
+      "__pool_free",
+      "__pool_alloc",
       "deallocate_from_fixed_pools",
-      "fn_8007A440",
-      "fn_8007A710",
-      "fn_8007A9A4",
-      "fn_8007AA7C",
-      "fn_8007AB58",
-      "fn_8007AC0C",
-      "fn_8007ADF0",
+      "allocate_from_fixed_pools",
+      "deallocate_from_var_pools",
+      "soft_allocate_from_var_pools",
+      "allocate_from_var_pools",
+      "link_new_block",
+      "Block_subBlock",
+      "Block_construct",
       "lbl_801A3380",
       "lbl_801A6DD8"
     ],
@@ -5524,11 +5524,11 @@
     "module": "main",
     "source": "dol/runtime/ansi_files.c",
     "symbols": [
-      "fn_8007B028",
-      "fn_8007B0B4",
+      "__flush_line_buffered_output_files",
+      "__flush_all",
       "__close_all",
-      "fn_8007B1CC",
-      "fn_8007B2A8",
+      "__init_file",
+      "__find_unopened_file",
       "__files",
       "lbl_801A33B8",
       "lbl_801A34B8",
@@ -5547,13 +5547,13 @@
     "module": "main",
     "source": "dol/runtime/ansi_fp.c",
     "symbols": [
-      "fn_8007B338",
+      "__dec2num",
       "__num2dec",
       "__num2dec_internal",
-      "fn_8007C910",
+      "__minus_dec",
       "__equals_dec",
-      "fn_8007CF18",
-      "fn_8007E69C",
+      "__two_exp",
+      "__timesdec",
       "lbl_8015AF98"
     ],
     "status": "matching",
@@ -5573,7 +5573,7 @@
     "symbols": [
       "setvbuf",
       "__flush_buffer",
-      "fn_8007EC80",
+      "__load_buffer",
       "__prep_buffer"
     ],
     "status": "matching",
@@ -5593,8 +5593,8 @@
     "symbols": [
       "__fwrite",
       "fwrite",
-      "fn_8007F13C",
-      "fn_8007F48C"
+      "__fread",
+      "fread"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZP01"],
@@ -5611,7 +5611,7 @@
     "module": "main",
     "source": "dol/runtime/file_io.c",
     "symbols": [
-      "fn_8007F508",
+      "__get_file_modes",
       "fopen",
       "fflush",
       "fclose"
@@ -5720,8 +5720,8 @@
     "symbols": [
       "sscanf",
       "__StringRead",
-      "fn_80082A7C",
-      "fn_80083428"
+      "__sformatter",
+      "parse_format_scanf"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZP01"],
@@ -5765,8 +5765,8 @@
     "module": "main",
     "source": "dol/runtime/strtold.c",
     "symbols": [
-      "fn_80083E84",
-      "fn_80083F10"
+      "atof",
+      "__strtold"
     ],
     "status": "matching",
     "matching_for": ["GFZE01", "GFZP01"],

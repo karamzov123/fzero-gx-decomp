@@ -7,7 +7,7 @@
 typedef int (*SvmServerFn)(void *object);
 
 extern void *memset(void *destination, int value, u32 size);
-extern int fn_8008077C(char *output, const char *format, __va_list arguments); /* vsprintf */
+extern int vsprintf(char *output, const char *format, __va_list arguments); /* vsprintf */
 extern int SVM_TestAndSet(int *lock);                                  /* SVM_TestAndSet */
 extern void SVM_Finish(void);                                      /* SVM_Finish */
 extern void SVM_Init(void);                                      /* SVM_Init */
@@ -100,7 +100,7 @@ void MWSFSVM_Error(const char *format, ...) {
 
     memset(errstr, 0, sizeof(errstr));
     ((void)(format), __builtin_va_info(&(arguments)));
-    fn_8008077C(errstr, format, arguments);
+    vsprintf(errstr, format, arguments);
     SVM_CallErr1(errstr);
     ((void)0);
 }

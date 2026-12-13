@@ -188,12 +188,12 @@ static inline void Block_unlink(Block *ths, SubBlock *sb) {
     }
 }
 
-extern void fn_80079EF0(Block *);
-extern u32 fn_80079FA8(u32);
+extern void __sys_free(Block *);
+extern u32 __sys_alloc(u32);
 
-Block *fn_8007AB58(MemPoolObj *pool, u32 arg1);
-SubBlock *fn_8007AC0C(Block *ths, unsigned long size);
-void fn_8007ADF0(Block *ths, unsigned long size);
+Block *link_new_block(MemPoolObj *pool, u32 arg1);
+SubBlock *Block_subBlock(Block *ths, unsigned long size);
+void Block_construct(Block *ths, unsigned long size);
 
 extern void __begin_critical_region(s32);
 extern void __end_critical_region(s32);
@@ -203,12 +203,12 @@ u8 lbl_801A6DD8 __attribute__((aligned(8)));
 static const unsigned long fix_pool_sizes[] = {4, 12, 20, 36, 52, 68};
 
 void deallocate_from_fixed_pools(MemPoolObj *pool, void *ptr, unsigned long size);
-void *fn_8007A440(MemPoolObj *pool, unsigned long size);
-void fn_8007A710(MemPoolObj *pool, void *ptr);
-u32 fn_8007A9A4(Block **head, unsigned long size, unsigned long *remaining);
-u32 fn_8007AA7C(MemPoolObj *pool, unsigned long size);
-void fn_8007A23C(MemPoolObj *pool, void *ptr);
-void *fn_8007A294(MemPoolObj *pool, unsigned long size);
+void *allocate_from_fixed_pools(MemPoolObj *pool, unsigned long size);
+void deallocate_from_var_pools(MemPoolObj *pool, void *ptr);
+u32 soft_allocate_from_var_pools(Block **head, unsigned long size, unsigned long *remaining);
+u32 allocate_from_var_pools(MemPoolObj *pool, unsigned long size);
+void __pool_free(MemPoolObj *pool, void *ptr);
+void *__pool_alloc(MemPoolObj *pool, unsigned long size);
 
 static inline MemPoolObj *AllocPool(void) {
     if (lbl_801A6DD8 == 0) {
@@ -218,22 +218,22 @@ static inline MemPoolObj *AllocPool(void) {
     return &lbl_801A3380;
 }
 
-void fn_8007A150(void *ptr) {
+void free(void *ptr) {
     __begin_critical_region(1);
-    fn_8007A23C(AllocPool(), ptr);
+    __pool_free(AllocPool(), ptr);
     __end_critical_region(1);
 }
 
-void *fn_8007A1C0(unsigned long size) {
+void *malloc(unsigned long size) {
     void *result;
 
     __begin_critical_region(1);
-    result = fn_8007A294(AllocPool(), size);
+    result = __pool_alloc(AllocPool(), size);
     __end_critical_region(1);
     return result;
 }
 
-void fn_8007A23C(MemPoolObj *pool, void *ptr) {
+void __pool_free(MemPoolObj *pool, void *ptr) {
     unsigned long size;
 
     if (ptr != 0) {
@@ -246,12 +246,12 @@ void fn_8007A23C(MemPoolObj *pool, void *ptr) {
         if (size <= 68) {
             deallocate_from_fixed_pools(pool, ptr, size);
         } else {
-            fn_8007A710(pool, ptr);
+            deallocate_from_var_pools(pool, ptr);
         }
     }
 }
 
-void *fn_8007A294(MemPoolObj *pool, unsigned long size) {
+void *__pool_alloc(MemPoolObj *pool, unsigned long size) {
     if (size == 0) {
         return 0;
     }
@@ -259,9 +259,9 @@ void *fn_8007A294(MemPoolObj *pool, unsigned long size) {
         return 0;
     }
     if (size <= 68) {
-        return fn_8007A440(pool, size);
+        return allocate_from_fixed_pools(pool, size);
     }
-    return (void *)fn_8007AA7C(pool, size);
+    return (void *)allocate_from_var_pools(pool, size);
 }
 
 void deallocate_from_fixed_pools(MemPoolObj *pool, void *ptr, unsigned long size) {
@@ -306,7 +306,7 @@ void deallocate_from_fixed_pools(MemPoolObj *pool, void *ptr, unsigned long size
         if (start->tail == block) {
             start->tail = ((void *)0);
         }
-        fn_8007A710(pool, block);
+        deallocate_from_var_pools(pool, block);
     }
 }
 
@@ -335,7 +335,7 @@ static inline void FixBlock_construct(FixBlock *ths, FixBlock *prev, FixBlock *n
     ths->allocated = 0;
 }
 
-void *fn_8007A440(MemPoolObj *pool, unsigned long size) {
+void *allocate_from_fixed_pools(MemPoolObj *pool, unsigned long size) {
     unsigned long i = 0;
     FixStart *fs;
     FixBlock *b;
@@ -351,7 +351,7 @@ void *fn_8007A440(MemPoolObj *pool, unsigned long size) {
         if (n > 256) n = 256;
         n_used = n;
         while (n >= 10) {
-            b = (FixBlock *)fn_8007A9A4(&pool->start, n * (fix_pool_sizes[i] + 4) + 20, &avail);
+            b = (FixBlock *)soft_allocate_from_var_pools(&pool->start, n * (fix_pool_sizes[i] + 4) + 20, &avail);
             if (b != 0) break;
             if (avail > 20)
                 n = (avail - 20) / (fix_pool_sizes[i] + 4);
@@ -359,7 +359,7 @@ void *fn_8007A440(MemPoolObj *pool, unsigned long size) {
                 n = 0;
         }
         if (b == 0 && n < n_used) {
-            b = (FixBlock *)fn_8007AA7C(pool, n_used * (fix_pool_sizes[i] + 4) + 20);
+            b = (FixBlock *)allocate_from_var_pools(pool, n_used * (fix_pool_sizes[i] + 4) + 20);
             if (b == 0) return 0;
         }
         bsize = *(unsigned long *)((unsigned char *)b - 4);
@@ -383,7 +383,7 @@ void *fn_8007A440(MemPoolObj *pool, unsigned long size) {
     return (unsigned char *)p + 4;
 }
 
-void fn_8007A710(MemPoolObj *pool, void *ptr) {
+void deallocate_from_var_pools(MemPoolObj *pool, void *ptr) {
     SubBlock *sb = (SubBlock *)((char *)ptr - 8);
     Block *bp = SubBlock_block(sb);
     Block *next;
@@ -403,11 +403,11 @@ void fn_8007A710(MemPoolObj *pool, void *ptr) {
         }
         bp->next = NULL;
         bp->prev = NULL;
-        fn_80079EF0(bp);
+        __sys_free(bp);
     }
 }
 
-u32 fn_8007A9A4(Block **head, unsigned long size, unsigned long *remaining) {
+u32 soft_allocate_from_var_pools(Block **head, unsigned long size, unsigned long *remaining) {
     Block *node;
     u32 result;
 
@@ -422,7 +422,7 @@ u32 fn_8007A9A4(Block **head, unsigned long size, unsigned long *remaining) {
     }
     do {
         if (size <= node->max_size) {
-            result = (u32)fn_8007AC0C(node, size);
+            result = (u32)Block_subBlock(node, size);
             if (result != 0) {
                 *head = node;
                 /* both exits leave through the single return below */
@@ -439,7 +439,7 @@ found:
     return result + 8;
 }
 
-u32 fn_8007AA7C(MemPoolObj *pool, unsigned long arg1) {
+u32 allocate_from_var_pools(MemPoolObj *pool, unsigned long arg1) {
     Block *block;
     u32 size;
     u32 result;
@@ -451,14 +451,14 @@ u32 fn_8007AA7C(MemPoolObj *pool, unsigned long arg1) {
     if (pool->start != 0) {
         block = pool->start;
     } else {
-        block = fn_8007AB58(pool, size);
+        block = link_new_block(pool, size);
     }
     if (block == 0) {
         return 0;
     }
     do {
         if (size <= block->max_size) {
-            result = (u32)fn_8007AC0C(block, size);
+            result = (u32)Block_subBlock(block, size);
             if (result != 0) {
                 pool->start = block;
                 /* both search paths leave through the single return below */
@@ -467,16 +467,16 @@ u32 fn_8007AA7C(MemPoolObj *pool, unsigned long arg1) {
         }
         block = block->next;
     } while (block != pool->start);
-    block = fn_8007AB58(pool, size);
+    block = link_new_block(pool, size);
     if (block == 0) {
         return 0;
     }
-    result = (u32)fn_8007AC0C(block, size);
+    result = (u32)Block_subBlock(block, size);
 found:
     return result + 8;
 }
 
-Block *fn_8007AB58(MemPoolObj *pool, u32 arg1) {
+Block *link_new_block(MemPoolObj *pool, u32 arg1) {
     u32 arg0 = (u32)pool;
     u32 v2;
     u32 t0;
@@ -485,12 +485,12 @@ Block *fn_8007AB58(MemPoolObj *pool, u32 arg1) {
     if (v1 < 0x10000) {
         v1 = 0x10000;
     }
-    t0 = fn_80079FA8(v1);
+    t0 = __sys_alloc(v1);
     v2 = t0;
     if (t0 == 0) {
         v2 = 0;
     } else {
-        fn_8007ADF0((Block *)v2, v1);
+        Block_construct((Block *)v2, v1);
         v2 = *(u32 *)(arg0);
         if (v2 != 0) {
             *(u32 *)((u8 *)t0 + 0) = *(u32 *)((u8 *)v2 + 0);
@@ -510,7 +510,7 @@ Block *fn_8007AB58(MemPoolObj *pool, u32 arg1) {
     return (Block *)v2;
 }
 
-SubBlock *fn_8007AC0C(Block *ths, unsigned long size) {
+SubBlock *Block_subBlock(Block *ths, unsigned long size) {
     SubBlock *st;
     SubBlock *sb;
     unsigned long sb_size;
@@ -543,7 +543,7 @@ SubBlock *fn_8007AC0C(Block *ths, unsigned long size) {
     return sb;
 }
 
-void fn_8007ADF0(Block *ths, unsigned long size) {
+void Block_construct(Block *ths, unsigned long size) {
     SubBlock *sb;
 
     ths->size = size | 3;

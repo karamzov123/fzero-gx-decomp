@@ -8,7 +8,7 @@ typedef struct MkVaListState {
     char *reg_save_area;
 } __va_list[1];
 
-int fn_8008077C(char *output, const char *format, __va_list args);
+int vsprintf(char *output, const char *format, __va_list args);
 
 typedef void (*SVMCallbackFunction)(void *object);
 typedef void (*SVMErrorFunction)(void *object, const char *message);
@@ -346,7 +346,7 @@ void SVM_CallErr(const char *message, ...) {
     __va_list arguments;
     memset(lbl_8018FEE0, 0, sizeof(lbl_8018FEE0));
     ((void)(message), __builtin_va_info(&(arguments)));
-    fn_8008077C(lbl_8018FEE0, message, arguments);
+    vsprintf(lbl_8018FEE0, message, arguments);
     if (lbl_8018FF60.function != 0) {
         lbl_8018FF60.function(lbl_8018FF60.object, lbl_8018FEE0);
     }

@@ -74,7 +74,7 @@ extern u32 rand(void);
 extern s32 fn_80063EF4(u8, u8, u8);
 extern s32 fn_8006496C(u8);
 extern void AXARTInitSound(void *, void *, u32);
-extern f64 fn_80088578(f64);
+extern f64 log10(f64);
 extern void AXSetVoiceAdpcmLoop(void *, u16 *);
 extern void AXSetVoiceAddr(void *, SndVoiceParams *);
 extern void AXSetVoiceAdpcm(void *, SndAdpcm *);
@@ -226,7 +226,7 @@ void fn_8005C478(u32 voice) {
 
 #define LEVEL(dst, v)                                                    \
     if ((v) != 0) {                                                      \
-        dst = (10.0 * (20.0 * fn_80088578(v / 127.0f)));     \
+        dst = (10.0 * (20.0 * log10(v / 127.0f)));     \
     } else {                                                             \
         dst = -904;                                                      \
     }
@@ -261,8 +261,8 @@ static inline void fn_8005C7C0_levels(u8 *tbl, s16 arg0, f32 arg1, s16 arg2, s32
     f32 a;
     f32 b;
 
-    a = arg1 + (f32)(20.0 * fn_80088578((f32)lbl_800929F8[idx] / 255.0f));
-    b = arg1 + (f32)(20.0 * fn_80088578((f32)lbl_80092A18[idx] / 255.0f));
+    a = arg1 + (f32)(20.0 * log10((f32)lbl_800929F8[idx] / 255.0f));
+    b = arg1 + (f32)(20.0 * log10((f32)lbl_80092A18[idx] / 255.0f));
 
     *arg3 = (s32)((f32)arg2 + 10.0f * a);
     *arg4 = (s32)((f32)arg2 + 10.0f * b);
@@ -318,8 +318,8 @@ static inline void fn_8005C9D8_levels(u8 *tbl, s16 arg0, f32 arg1, s16 arg2, s32
     f32 a;
     f32 b;
 
-    a = arg1 + (f32)(20.0 * fn_80088578((f32)lbl_800929F8[idx] / 255.0f));
-    b = arg1 + (f32)(20.0 * fn_80088578((f32)lbl_80092A18[idx] / 255.0f));
+    a = arg1 + (f32)(20.0 * log10((f32)lbl_800929F8[idx] / 255.0f));
+    b = arg1 + (f32)(20.0 * log10((f32)lbl_80092A18[idx] / 255.0f));
 
     *arg3 = (s32)((f32)arg2 + 10.0f * a);
     *arg4 = (s32)((f32)arg2 + 10.0f * b);
@@ -612,25 +612,25 @@ s16 fn_8005D258(SndHeader *arg0, SndNote *info, u8 slot, u8 count, f32 *out_db, 
         }
         v = *p;
         if (v != 0) {
-            level = 20.0 * fn_80088578(v / 255.0f);
+            level = 20.0 * log10(v / 255.0f);
         } else {
             level = -960.0f;
         }
         v = info->unk_9;
         if (v != 0) {
-            level += (f32)(20.0 * fn_80088578(v / 255.0f));
+            level += (f32)(20.0 * log10(v / 255.0f));
         } else {
             level = -960.0f;
         }
         v = lbl_801A6C80->slot[slot].unk_7;
         if (v != 0) {
-            level += (f32)(20.0 * fn_80088578(v / 127.0f));
+            level += (f32)(20.0 * log10(v / 127.0f));
         } else {
             level = -960.0f;
         }
         v = lbl_801A6C80->slot[slot].unk_10;
         if (v != 0) {
-            level += (f32)(20.0 * fn_80088578(v / 127.0f));
+            level += (f32)(20.0 * log10(v / 127.0f));
         } else {
             level = -960.0f;
         }
@@ -639,7 +639,7 @@ s16 fn_8005D258(SndHeader *arg0, SndNote *info, u8 slot, u8 count, f32 *out_db, 
         } else {
             v = lbl_801A6C80->mix[lbl_801A6C80->curChan].unk_9;
             if (v != 0) {
-                level += (f32)(20.0 * fn_80088578(v / 127.0f));
+                level += (f32)(20.0 * log10(v / 127.0f));
             } else {
                 level = -960.0f;
             }
@@ -647,7 +647,7 @@ s16 fn_8005D258(SndHeader *arg0, SndNote *info, u8 slot, u8 count, f32 *out_db, 
         }
         v = lbl_801A6C80->masterVolume;
         if (v != 0) {
-            level += (f32)(20.0 * fn_80088578(v / 127.0f));
+            level += (f32)(20.0 * log10(v / 127.0f));
         } else {
             level = -960.0f;
         }
@@ -748,8 +748,8 @@ void fn_8005DB68(s16 arg0, f32 arg1, s16 arg2, s16 *arg3, s16 *arg4) {
     f32 a;
     f32 b;
 
-    a = arg1 + (f32)(20.0 * fn_80088578(lbl_800929F8[idx] / 255.0f));
-    b = arg1 + (f32)(20.0 * fn_80088578(lbl_80092A18[idx] / 255.0f));
+    a = arg1 + (f32)(20.0 * log10(lbl_800929F8[idx] / 255.0f));
+    b = arg1 + (f32)(20.0 * log10(lbl_80092A18[idx] / 255.0f));
 
     *arg3 = (s16)(s32)((f32)arg2 + 10.0f * a);
     *arg4 = (s16)(s32)((f32)arg2 + 10.0f * b);
@@ -767,8 +767,8 @@ static inline void StereoLevels(s16 arg0, f32 arg1, s16 arg2, s16 *arg3, s16 *ar
     f32 a;
     f32 b;
 
-    a = arg1 + (f32)(20.0 * fn_80088578((f32)lbl_800929F8[idx] / 255.0f));
-    b = arg1 + (f32)(20.0 * fn_80088578((f32)lbl_80092A18[idx] / 255.0f));
+    a = arg1 + (f32)(20.0 * log10((f32)lbl_800929F8[idx] / 255.0f));
+    b = arg1 + (f32)(20.0 * log10((f32)lbl_80092A18[idx] / 255.0f));
 
     *arg3 = (f32)arg2 + 10.0f * a;
     *arg4 = (f32)arg2 + 10.0f * b;
@@ -1062,8 +1062,8 @@ void fn_8005DCEC(u16 *arg0, u8 arg1) {
             pan = 0x40;
             vol = (s16)(0.75f * (left + right) + vol);
         } else {
-            left = -20.0 * fn_80088578(sqrt((f32)((127 - pan) / 127)));
-            right = 20.0 * fn_80088578(sqrt((f32)(pan / 127)));
+            left = -20.0 * log10(sqrt((f32)((127 - pan) / 127)));
+            right = 20.0 * log10(sqrt((f32)(pan / 127)));
             pan = 0x40;
             vol = (s16)(0.75f * (left + right) + vol);
         }
@@ -1079,24 +1079,24 @@ void fn_8005DCEC(u16 *arg0, u8 arg1) {
     if (note->unk_15 != 0 || p == 0) {
         fx = lbl_801A6C80->slot[arg1].unk_A;
         if (lbl_801A6C80->slot[arg1].unk_B != 0) {
-            rev = 10.0 * (20.0 * fn_80088578(lbl_801A6C80->slot[arg1].unk_B / 127.0f));
+            rev = 10.0 * (20.0 * log10(lbl_801A6C80->slot[arg1].unk_B / 127.0f));
         } else {
             rev = -904;
         }
         if (lbl_801A6C80->slot[arg1].unk_C != 0) {
-            cho = 10.0 * (20.0 * fn_80088578(lbl_801A6C80->slot[arg1].unk_C / 127.0f));
+            cho = 10.0 * (20.0 * log10(lbl_801A6C80->slot[arg1].unk_C / 127.0f));
         } else {
             cho = -904;
         }
     } else {
         fx = note->unk_16;
         if (note->unk_17 != 0) {
-            rev = 10.0 * (20.0 * fn_80088578(note->unk_17 / 127.0f));
+            rev = 10.0 * (20.0 * log10(note->unk_17 / 127.0f));
         } else {
             rev = -904;
         }
         if (note->unk_18 != 0) {
-            cho = 10.0 * (20.0 * fn_80088578(note->unk_18 / 127.0f));
+            cho = 10.0 * (20.0 * log10(note->unk_18 / 127.0f));
         } else {
             cho = -904;
         }

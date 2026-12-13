@@ -7,7 +7,7 @@ extern void AXFreeVoice(void *);
 extern u32 MIXReleaseChannel(void *);
 extern void AXSetVoiceState(void *, u16);
 extern void AXARTRemoveSound(void *);
-extern f32 fn_80088578(f32 x);
+extern f32 log10(f32 x);
 
 s32 fn_80069FCC(SndNote *note, u8 channel);
 
@@ -119,23 +119,23 @@ s32 fn_80069FCC(SndNote *note, u8 channel) {
     }
     v = *p;
     if (v != 0) {
-        level = 20.0 * fn_80088578(v / 255.0f);
+        level = 20.0 * log10(v / 255.0f);
     } else {
         level = -960.0f;
     }
     if (lbl_801A6C80->volume != 0) {
-        level += (f32)(20.0 * fn_80088578(lbl_801A6C80->volume / 127.0f));
+        level += (f32)(20.0 * log10(lbl_801A6C80->volume / 127.0f));
     } else {
         level = -960.0f;
     }
     if (lbl_801A6C80->mix[channel].volume != 0) {
-        level += (f32)(20.0 * fn_80088578(lbl_801A6C80->mix[channel].volume / 127.0f));
+        level += (f32)(20.0 * log10(lbl_801A6C80->mix[channel].volume / 127.0f));
     } else {
         level = -960.0f;
     }
     result = lbl_801A6C80->chanLevel[channel];
     if (lbl_801A6C80->masterVolume != 0) {
-        level += (f32)(20.0 * fn_80088578(lbl_801A6C80->masterVolume / 127.0f));
+        level += (f32)(20.0 * log10(lbl_801A6C80->masterVolume / 127.0f));
     } else {
         level = -960.0f;
     }

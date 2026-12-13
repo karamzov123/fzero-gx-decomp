@@ -79,7 +79,7 @@ void SFA_Init(void);                                                   /* SFA_In
 void SFA_Finish(void);                                                   /* SFA_Finish */
 SJ *SJRBF_Create(void *buffer, int buffer_size, int extra_size);           /* SJRBF_Create */
 void SJ_SplitChunk(SJCK *chunk, int size, SJCK *first, SJCK *second);       /* SJ_SplitChunk */
-double fn_80088558(double value);                                         /* log */
+double log(double value);                                         /* log */
 int strncmp(const char *a, const char *b, u32 size);
 int memcmp(const void *a, const void *b, u32 size);
 unsigned int UTY_MulDiv(int multiplicand, int multiplier, int divisor);
@@ -180,7 +180,7 @@ void fn_12_214B0(SfdHandle *handle, int speed) {
     int semitones;
     int cents;
 
-    transpose = 1731.234f * ((float)fn_80088558(speed) - 6.9077554f);
+    transpose = 1731.234f * ((float)log(speed) - 6.9077554f);
     semitones = 0.01f * transpose;
     cents = (int)transpose - semitones * 100;
     ADXT_SetTranspose(SFADXT_WORK(handle)->decoder, semitones, cents);
