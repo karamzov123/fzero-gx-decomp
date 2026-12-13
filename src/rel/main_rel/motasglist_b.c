@@ -1143,9 +1143,20 @@ void fn_1_438AC(Fn142E74Object *arg0, Fn142E74Entry *arg1, s32 arg2) {
         }
     }
 }
+#pragma opt_propagation reset
+
+/* Set the three components of a vector to one value.
+ * REVIEW NOTE: the helper and its loop are inferred. fn_1_43E08's code needs the stores to go
+ * through a walking pointer; nothing else in retail shows this helper's name or form. */
+static inline void mot_vec_fill(f32 *v, f32 value) {
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        *v++ = value;
+    }
+}
 
 void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frameB, f32 value) {
-    f32 *fzgx_value;
     MotVec3 scale;
     MotVec3 rot;
     MotVec3 unit;
@@ -1156,14 +1167,10 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
     parent = entry->parent;
     if (parent == 0xFFFF) {
         lbl_8006D758();
-        scale.x = 1.0f;
-        scale.y = 1.0f;
-        scale.z = 1.0f;
+        mot_vec_fill(&scale.x, 1.0f);
     } else if (entry->flags & 4) {
         lbl_8006D7B0();
-        scale.x = 1.0f;
-        scale.y = 1.0f;
-        scale.z = 1.0f;
+        mot_vec_fill(&scale.x, 1.0f);
     } else {
         Fn143E08Entry *parentEntry = (Fn143E08Entry *)(object->entries + parent * 0x18C);
         lbl_8006DBAC(parentEntry->mtx);
@@ -1185,15 +1192,7 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
         lbl_8006E1B0(&pos, &pos);
     }
 
-    {
-        f32 z, y, x;
-        x = pos.x;
-        y = pos.y;
-        z = pos.z;
-        MTXA[3] = x;
-        MTXA[7] = y;
-        MTXA[11] = z;
-    }
+    mathutil_mtxA_set_translate_at(MTXA, pos.z, pos.y, pos.x);
     psvec_set(&entry->offsetC4, MTXA[11], MTXA[7], MTXA[3]);
 
     lbl_8006DFC4(entry->rot28);
@@ -1211,13 +1210,8 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
         lbl_8006DFC4(entry->rot58);
     }
 
-    fzgx_value = &unit.x;
-    *fzgx_value = 1.0f;
-    unit.y = 1.0f;
-    unit.z = 1.0f;
-    entry->scale.x = 1.0f;
-    entry->scale.y = 1.0f;
-    entry->scale.z = 1.0f;
+    mot_vec_fill(&unit.x, 1.0f);
+    mot_vec_fill(&entry->scale.x, 1.0f);
     fn_1_442D8(&unit, entry, 0, frameA, 0);
     fn_1_442D8(&entry->scale, entry, 0, frameB, 0);
     lbl_8006D5A4(&unit, &entry->scale, &entry->scale, value);
@@ -1235,7 +1229,6 @@ void fn_1_43E08(Fn143E08Obj *object, Fn143E08Entry *entry, u16 frameA, u16 frame
         }
     }
 }
-#pragma opt_propagation reset
 
 /* Evaluate a keyframe track: linear (mode 1) or Hermite (mode 0) between the bracketing keys. */
 #define EVAL_TRACK(idx, dst)                                                                        \
