@@ -7162,6 +7162,8 @@ void *fn_1_82EDC(s16 arg0, s16 arg1, void *arg2) {
 /* fzgx:begin fn_1_83070 */
 /* the name of a custom machine, built from its three parts */
 
+/* REVIEW NOTE: inferred helper. No symbol or string names it; retail's registers in fn_1_83070 need the extra copy
+ * that inlining a call like this leaves. */
 static inline char *machine_name(Fn1_82C70_Record *record, char *name)
 {
     return fn_1_14FEAC(record->unk_81A4[0].unk_0, record->unk_81A4[1].unk_0, record->unk_81A4[2].unk_0, name, 0);
