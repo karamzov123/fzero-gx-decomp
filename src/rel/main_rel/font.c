@@ -1578,10 +1578,9 @@ s32 fn_1_49B70(u8 *arg0, FontState *arg1) {
     return ret;
 }
 
-/* WARNING: compiler-diff device, not original code. Stripped placeholder for literal order; a bulk explicit-data replacement failed the retail hash. */
-/* Its only trace is the signed int-to-float constant .rodata 10F8, emitted before fn_1_49F08's tables. */
-static f32 font_int_to_float(s32 value) {
-    return value;
+/* The x advance of one character: the letter spacing plus its scaled width. adv is the result of fn_1_49F08. */
+static f32 font_advance(const FontState *state, u32 adv) {
+    return state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
 }
 
 /* The advance of character c: the font width, scaled for a space; with flag bit 31 the entry of c in the
@@ -2062,7 +2061,7 @@ void fn_1_4A0D8(const char *s) {
                     continue;
                 }
                 if (c == ' ') {
-                    state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                    state->x += font_advance(state, adv);
                     continue;
                 }
                 if (lbl_1_bss_3E058 != 0 && c == '[') {
@@ -2100,7 +2099,7 @@ void fn_1_4A0D8(const char *s) {
                 }
                 if (c < font->first || c > font->last) {
                     adv = fn_1_49F08(' ', state, font);
-                    state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                    state->x += font_advance(state, adv);
                     continue;
                 }
             } else {
@@ -2110,7 +2109,7 @@ void fn_1_4A0D8(const char *s) {
             base = fn_1_4E440((const u8 *)s, state->font);
             if (!(pkt.flags & 0x400000) && (base == ' ' || base < font->first || base > font->last)) {
                 adv = fn_1_49F08(' ', state, font);
-                state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                state->x += font_advance(state, adv);
                 continue;
             }
             c = base;
@@ -2131,7 +2130,7 @@ void fn_1_4A0D8(const char *s) {
             c = (c << 8) | *(const u8 *)++s;
             adv = fn_1_49F08(c, state, font);
             if (c == 0x8140) {
-                state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                state->x += font_advance(state, adv);
                 continue;
             }
             if (pkt.flags & 0x400000) {
@@ -2175,7 +2174,7 @@ void fn_1_4A0D8(const char *s) {
                     continue;
                 }
                 if ((u16)c == ' ') {
-                    state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                    state->x += font_advance(state, adv);
                     continue;
                 }
                 if (lbl_1_bss_3E058 != 0 && (u16)c == '[') {
@@ -2212,7 +2211,7 @@ void fn_1_4A0D8(const char *s) {
                     continue;
                 }
                 if ((u16)c < font->first || (u16)c > font->last) {
-                    state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                    state->x += font_advance(state, adv);
                     continue;
                 }
             } else {
@@ -2240,7 +2239,7 @@ void fn_1_4A0D8(const char *s) {
             c = (((u16)c << 8) | *(const u8 *)++s) & 0xFFFF;
             if (c == 0x8140) {
                 adv = fn_1_49F08(c, state, font);
-                state->x += state->spacing + (s32)(adv & 0xFFFF) * state->scale_x;
+                state->x += font_advance(state, adv);
                 continue;
             }
             pkt.image = -2;
@@ -2386,7 +2385,7 @@ void fn_1_4A0D8(const char *s) {
         }
         lastX = x;
         lastY = y;
-        state->x += spacing + (state->spacing + (s32)(adv & 0xFFFF) * state->scale_x);
+        state->x += spacing + font_advance(state, adv);
     }
 
     switch (state->align & 0x18) {

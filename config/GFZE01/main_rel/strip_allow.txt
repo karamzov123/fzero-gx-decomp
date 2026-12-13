@@ -29,7 +29,7 @@ stcoli_damage_timer  # coli_b.c, inlined in fn_1_24A4C
 stcoli_slide  # coli_b.c, inlined in fn_1_266A8
 stcoli_fallback_axis  # coli_b.c, inlined in fn_1_290E8
 stcoli_align_to_ground  # coli_b.c, inlined in fn_1_290E8
-font_int_to_float  # font.c, placeholder for a stripped retail function (its trace: .rodata 10F8 int-to-float constant)
+font_advance  # font.c, plain static helper inlined at every call in fn_1_4A0D8
 get_tex_id  # font.c, placeholder for a stripped retail function (its trace: .data 1C39C error string)
 font_clip_reset  # font.c, inlined in fn_1_4C16C, fn_1_4D0A0 and fn_1_4D494
 font_set_saved  # font.c, inlined in fn_1_4DC20 and fn_1_4DC6C
