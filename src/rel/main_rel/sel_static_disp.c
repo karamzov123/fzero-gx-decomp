@@ -483,10 +483,7 @@ extern const f32 lbl_1_rodata_8BCC;
 extern const f32 lbl_1_rodata_8BD0;
 extern const f32 lbl_1_rodata_8BD4;
 extern const f32 lbl_1_rodata_8BD8;
-extern const f32 lbl_1_rodata_8BF0;
 extern const f32 lbl_1_rodata_8BF4;
-extern const f32 lbl_1_rodata_8BF8;
-extern const f32 lbl_1_rodata_8BFC;
 extern void fn_1_131B90(void);
 extern const f32 lbl_1_rodata_8C00;
 extern const f32 lbl_1_rodata_8C04;
@@ -580,7 +577,7 @@ extern const f32 lbl_1_rodata_8830;
 extern const f32 lbl_1_rodata_8BEC;
 extern const f32 lbl_1_rodata_8D78;
 extern u16 lbl_1_rodata_8CB0[200];
-extern u8 lbl_1_bss_9C;
+extern s8 lbl_1_bss_9C;
 extern void fn_1_133E04(s32 arg0, s32 arg1);
 extern void fn_1_134AD4(void);
 extern void fn_1_13ABA8(u32 arg0);
@@ -3275,66 +3272,43 @@ struct fn_1_13A460_Ent {
     u8 pad_10[0x10];
 };
 
-
-
-
-
-
-#pragma opt_loop_invariants off
-static inline f32 fn_1_13A460_read_pointer(struct fn_1_13A460_Loc * owner) { return owner->f_10; }
 void fn_1_13A460(struct fn_1_13A460_Arg0 *arg0) {
-    f32 *fzgx_value_;
     struct fn_1_13A460_Loc loc;
-    s32 stepC9;
-    s32 step64;
-    s32 i = 0;
-    f32 fzgx_live;
-    f32 fzgx_live_;
-    f32 fzgx_value;
+    s32 i;
+    s32 row;
 
-    stepC9 = 0x9C;
-    step64 = 0;
-
-    arg0->unk_38 = lbl_1_rodata_87B8;
-    arg0->unk_3C = lbl_1_rodata_85F0;
-    arg0->unk_40 = lbl_1_rodata_8BF0;
-    fzgx_value_ = &arg0->unk_44;
-    *fzgx_value_ = lbl_1_rodata_8BF4;
-    arg0->unk_48 = lbl_1_rodata_8664;
-    arg0->unk_4C = lbl_1_rodata_861C;
-
-    for (; i < 4; i++) {
-        s32 v = (((struct fn_1_13A460_Ent *)&lbl_1_bss_8B3A0)[i].unk_E);
+    arg0->unk_38 = 0.2f;
+    arg0->unk_3C = 0.5f;
+    arg0->unk_40 = -2.5f;
+    arg0->unk_44 = 0.45f;
+    arg0->unk_48 = 0.6f;
+    arg0->unk_4C = 0.0f;
+    row = 0;
+    for (i = 0; i < 4; i++) {
+        s32 v = ((struct fn_1_13A460_Ent *)&lbl_1_bss_8B3A0)[i].unk_E;
         if (v != -1) {
             arg0->unk_0 = i;
-            loc = (*((const struct fn_1_13A460_Loc *)&lbl_1_rodata_26F8));
-            loc.f_04 = lbl_1_rodata_8BF8;
-            loc.f_08 = stepC9;
-            loc.f_0C = lbl_1_rodata_880C;
+            loc = *(const struct fn_1_13A460_Loc *)&lbl_1_rodata_26F8;
+            loc.f_04 = 406.0f;
+            loc.f_08 = 156 + row * 201;
+            loc.f_0C = 160.0f;
             loc.n_30 = 10;
             if (lbl_1_bss_8CA28.unk_0 != 0) {
-                fzgx_live = fn_1_13A460_read_pointer(&loc);
-                fzgx_value = fzgx_live * lbl_1_rodata_8638;
-                (void) fzgx_value;  /* fzgx: keeps the web at its definition */
-                loc.f_10 = fzgx_value;
-                loc.f_14 = loc.f_14 * lbl_1_rodata_8638;
+                loc.f_10 *= 2.0f;
+                loc.f_14 *= 2.0f;
             }
-            fzgx_live = fn_1_13A460_read_pointer(&loc);
-            loc.f_10 = fzgx_live * lbl_1_rodata_8BFC;
-            fzgx_live_ = loc.f_14;
-            loc.f_14 = fzgx_live_ * lbl_1_rodata_8BFC;
+            loc.f_10 *= 1.0192307f;
+            loc.f_14 *= 1.0192307f;
             if (v == 0x21) {
-                loc.f_08 = loc.f_08 - lbl_1_rodata_8B28;
+                loc.f_08 -= 16.0f;
             }
-            fn_1_8CED0( (void*)((fn_1_13A460_Sig_fn_1_8CED0_Fn1_8CED0State *)((u8 *)arg0->unk_24 + step64)), 0x1A0, 0xC0);
-            *(f32 *)((u8 *)arg0->unk_24 + step64 + 0x44) = lbl_1_rodata_87D0;
-            fn_1_8D3F8( (void*)((fn_1_13A460_Sig_fn_1_8D3F8_Fn1_8D3F8Car *)(arg0->unk_24 + step64)), &loc, (void*)((u32 (*)(u32))fn_1_131B90), (void*)((u32)arg0));
-            stepC9 += 0xC9;
-            step64 += 0x64;
+            fn_1_8CED0(&((fn_1_13A460_Sig_fn_1_8D3F8_Fn1_8D3F8Car *)arg0->unk_24)[row], 0x1A0, 0xC0);
+            ((fn_1_13A460_Sig_fn_1_8D3F8_Fn1_8D3F8Car *)arg0->unk_24)[row].field_44 = 30.0f;
+            fn_1_8D3F8(&((fn_1_13A460_Sig_fn_1_8D3F8_Fn1_8D3F8Car *)arg0->unk_24)[row], &loc, (void *)fn_1_131B90, arg0);
+            row++;
         }
     }
 }
-#pragma opt_loop_invariants reset
 /* fzgx:end fn_1_13A460 */
 
 /* fzgx:begin fn_1_13A654 */
@@ -4094,13 +4068,12 @@ struct Copy200 { u32 words[10]; };  /* one language */
 struct Copy200 { u32 words[10][5]; };
 #endif
 
-#pragma opt_common_subs off
 void fn_1_13C1A0(u8 *arg0) {
     char buf[256];
     struct Copy88 loc_60;
     struct Copy88 loc_8;
     struct Copy200 loc_B8;
-    u8 tempbyte;
+    s8 tempbyte;
     u32 idx;
     f32 var_f31;
 
@@ -4118,7 +4091,7 @@ void fn_1_13C1A0(u8 *arg0) {
         fn_1_4F734((FontDrawPacket *)&loc_60);
         fn_1_13ABA8(VERSION_SELECT(0x28000000, 0x24000000, 0x28000000));
         fn_1_140EE8(arg0[0], 0, 1);
-        if ((s8)tempbyte == 2 || (u8)(tempbyte - 4) <= 1 || (s8)tempbyte == 6) {
+        if (tempbyte == 2 || tempbyte == 4 || tempbyte == 5 || tempbyte == 6) {
             var_f31 = lbl_1_rodata_8BEC;
         } else {
             var_f31 = lbl_1_rodata_8D78;
@@ -4129,7 +4102,7 @@ void fn_1_13C1A0(u8 *arg0) {
 #if VERSION == VERSION_JPN
         sprintf(buf, lbl_1_data_41DE4, loc_B8.words[(s8)tempbyte]);
 #else
-        sprintf(buf, lbl_1_data_41DE4, loc_B8.words[(s8)tempbyte][lbl_801A66B4]);
+        sprintf(buf, lbl_1_data_41DE4, loc_B8.words[tempbyte][lbl_801A66B4]);
 #endif
         fn_1_138144( (s32)(void*)(buf), lbl_1_bss_8B3A0.unk_94 & 0x40000000);
         return;
@@ -4154,7 +4127,6 @@ void fn_1_13C1A0(u8 *arg0) {
 #endif
     fn_1_138144( (s32)(void*)(buf), lbl_1_bss_8B3A0.unk_94 & 0x40000000);
 }
-#pragma opt_common_subs reset
 
 /* fzgx:end fn_1_13C1A0 */
 
