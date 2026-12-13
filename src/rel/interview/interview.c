@@ -98958,22 +98958,24 @@ void fn_17_802C(void) {
 
 static const GXColor k_iv_849c_color = {0xFF, 0xC8, 0x00, 0xFF};
 
-#define IV_LIM(expr) VERSION_SELECT(expr, lim, expr)
-static inline f32 fn_17_849C_Clamp(f32 v, f32 lo, f32 hi) {
-    return (v < lo) ? lo : ((v > hi) ? hi : v);
+/* grows the logo to k times its size once the questions are over, then shrinks its height back past the peak */
+static inline void fn_17_849C_zoom(FontDrawPacket *params, f32 k) {
+    s32 limit = IV_UNPACK(lbl_17_data_63058.unk_30);
+
+    if (lbl_17_bss_20 > limit + 20) {
+        params->scale_x = k * lbl_17_bss_354[0];
+        params->scale_y = params->scale_x;
+        if (params->scale_y > k) {
+            params->scale_y = fn_17_802C_Clamp(k - (params->scale_x - k), 0.0f, k);
+        }
+    } else {
+        params->scale_x = 0.0f;
+        params->scale_y = 0.0f;
+    }
 }
 
-/* WARNING: compiler-diff device, not original code: without it 40 diff lines */
-#pragma opt_dead_assignments off
 void fn_17_849C(f32 value) {
-    Data_lbl_17_data_63058 *data;
-    s32 *counter;
-#if VERSION == VERSION_PAL
-    s32 lim;
-#endif
     FontDrawPacket params;
-    f32 k;
-    f64 t;
 
     lbl_17_bss_354[0] += 0.02 * (2.0f - lbl_17_bss_354[0]);
 
@@ -98986,56 +98988,19 @@ void fn_17_849C(f32 value) {
     params.alpha = value;
     fn_1_4F734(&params);
 
-#if VERSION == VERSION_PAL
     params.z = 10.0f;
     params.image = 0x8c06;
-    data = &lbl_17_data_63058;
-    lim = IV_UNPACK(data->unk_30);
-    counter = &lbl_17_bss_20;
-#else
-    counter = &lbl_17_bss_20;
-    data = &lbl_17_data_63058;
-    params.z = 10.0f;
-    params.image = 0x8c06;
-#endif
-    if (lbl_17_bss_20 > IV_LIM(data->unk_30) + 20) {
-        k = 2.0f;
-        t = k * lbl_17_bss_354[0];
-        params.scale_x = t;
-        params.scale_y = t;
-        if (params.scale_x > k) {
-            params.scale_y = fn_17_849C_Clamp(k - (k * lbl_17_bss_354[0] - k), 0.0f, k);
-        }
-    } else {
-        params.scale_x = 0.0f;
-        params.scale_y = 0.0f;
-    }
+    fn_17_849C_zoom(&params, 2.0f);
     params.alpha = params.scale_y / 2.0f;
     fn_1_4F734(&params);
 
     params.z = 30.0f;
     params.image = 0x8c06;
     params.color = k_iv_849c_color;
-#if VERSION == VERSION_PAL
-    lim = IV_UNPACK(data->unk_30);
-    counter = &lbl_17_bss_20;
-#endif
-    if (lbl_17_bss_20 > IV_LIM(data->unk_30) + 20) {
-        k = 3.0f;
-        t = k * lbl_17_bss_354[0];
-        params.scale_x = t;
-        params.scale_y = t;
-        if (params.scale_x > k) {
-            params.scale_y = fn_17_849C_Clamp(k - (k * lbl_17_bss_354[0] - k), 0.0f, k);
-        }
-    } else {
-        params.scale_x = 0.0f;
-        params.scale_y = 0.0f;
-    }
+    fn_17_849C_zoom(&params, 3.0f);
     params.alpha = params.scale_y / 3.0f;
     fn_1_4F734(&params);
 }
-#pragma opt_dead_assignments reset
 
 
 
