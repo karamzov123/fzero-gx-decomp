@@ -6783,11 +6783,6 @@ static void game_slot_table_fill(void)
     lbl_1_bss_53F4 = 0xE;
 }
 
-/* WARNING: compiler-diff device, not original code (carried from main): opt_loop_invariants off. Without it the
-   hoisted load of the entry count comes after the store of unk_192 instead of before it (7 words: zero in r0 / address
-   in r4, retail r4 / r3 with the count in r0). */
-#pragma opt_loop_invariants off
-
 void fn_1_2DE00(s32 arg0)
 {
     s32 i;
@@ -6802,7 +6797,7 @@ void fn_1_2DE00(s32 arg0)
     fn_1_3F2A0();
     buf = (GameRaceBuf *)lbl_1_bss_5480;
     lbl_1_bss_525C.unk_192 = 0;
-    for (i = 0, j = 0; j < 30 && i < lbl_1_bss_3C30.unk_9; i++, j++) {
+    for (j = i = 0; j < 30 && i < lbl_1_bss_3C30.unk_9; j++, i++) {
         p = &lbl_1_bss_3C30.unk_D4[i];
         e = &lbl_1_bss_525C.entries[p->unk_8];
         e->unk_4 = p->unk_80;
@@ -6829,7 +6824,6 @@ void fn_1_2DE00(s32 arg0)
     }
 }
 
-#pragma opt_loop_invariants reset
 /* fzgx:end fn_1_2DE00 */
 
 /* fzgx:begin fn_1_2DF98 */
@@ -7006,6 +7000,7 @@ static inline s32 packed_time_difference(u32 t1, u32 t2) {
     s32 ms;
     s32 min_part;
     s32 sec;
+    s32 total;
 
     if (t1 > t2) {
         max = t1;
@@ -7027,12 +7022,10 @@ static inline s32 packed_time_difference(u32 t1, u32 t2) {
         sec += 60;
     }
 
-    return (min_part * 60 + sec) * 1000 + ms;
+    total = min_part * 60 + sec;
+    total = total * 1000 + ms;
+    return total;
 }
-
-/* WARNING: compiler-diff device, not original code (carried from main): opt_dead_assignments off. Without it the
-   second inlined packed_time_difference swaps registers (best natural body v/2E3B4_best_natural.c: 4 words). */
-#pragma opt_dead_assignments off
 
 void fn_1_2E3B4(GamePlayer *arg0, Racer *arg1) {
     f32 distance;
@@ -7169,7 +7162,6 @@ void fn_1_2E3B4(GamePlayer *arg0, Racer *arg1) {
     arg0->unk_8A = 0;
 }
 
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_1_2E3B4 */
 
 /* fzgx:begin fn_1_2E928 */
