@@ -7620,6 +7620,7 @@ fn_1_CF5B0 = .text:0x000CCBAC; // type:function size:0x45C
 fn_1_CFA0C = .text:0x000CD008; // type:function size:0x40
 fn_1_CFA4C = .text:0x000CD048; // type:function size:0xDC
 fn_1_CFB28 = .text:0x000CD124; // type:function size:0x17C
+fn_1_CFCA4 = .text:0x000CD2A0; // type:function
 fn_1_D01B0 = .text:0x000CD524; // type:function size:0x278
 fn_1_D0428 = .text:0x000CD79C; // type:function
 fn_1_D0728 = .text:0x000CDC14; // type:function size:0x68
