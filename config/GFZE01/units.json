@@ -4176,7 +4176,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_80086008.c",
+    "source": "dol/runtime/e_pow.c",
     "symbols": [
       "fn_80086008"
     ],
