@@ -4427,23 +4427,17 @@ void fn_10_4A84(void) {
 /* fzgx:begin fn_10_4AE0 */
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 
-#pragma opt_dead_assignments off
-
-u32 fn_10_4AE0(u32 arg0, u32 initial_count) {
+u32 fn_10_4AE0(u32 arg0, u32 arg1) {
     s16 v0;
     s64 *mask;
     s64 masks[4];
     s16 *slot;
     s16 i;
     s16 selected;
-    u32 arg1;
-    u8 *base;
-    u8 *p_lbl_10_bss_0;
-    base = (u8 *)&lbl_1_bss_8B3A0.unk_0;
+
     v0 = arg0;
-    p_lbl_10_bss_0 = (u8 *)&(*(u32 (*)[5])&lbl_10_bss_0);
-    arg1 = initial_count;
-    slot = (s16 *)(base + v0 * 32);
+    slot = &lbl_1_bss_8B3A0.unk_0;
+    slot += v0 * 16;
     selected = *(slot += 7);
     if (selected == -1) {
         if (lbl_1_bss_8B3A0.unk_94 & 0x40000000)
@@ -4495,8 +4489,6 @@ u32 fn_10_4AE0(u32 arg0, u32 initial_count) {
     }
     return arg1;
 }
-
-#pragma opt_dead_assignments reset
 /* fzgx:end fn_10_4AE0 */
 
 /* fzgx:begin fn_10_4D78 */
