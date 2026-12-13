@@ -1,3 +1,4 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
 #include "types.h"
 #include "version.h"
 #include "dolphin/types.h"
@@ -632,7 +633,7 @@ void fn_1_17C8(s8 *outX, s8 *outY, StickPoint *gate, u8 *dz) {
         f32 y0 = gate[i].y;
         f32 x1 = gate[j].x;
         f32 y1 = gate[j].y;
-        f32 det = (f32)(x0 * y1) - (f32)(x1 * y0);
+        f32 det = x0 * y1 - x1 * y0;
         s32 n;
         s32 neg;
         s32 q;
@@ -642,18 +643,18 @@ void fn_1_17C8(s8 *outX, s8 *outY, StickPoint *gate, u8 *dz) {
             continue;
         }
         inv = 1.0f / det;
-        s = inv * ((f32)(y1 * *outX) - (f32)(x1 * *outY));
-        t = inv * ((f32)(-y0 * *outX) + (f32)(x0 * *outY));
+        s = inv * (y1 * *outX - x1 * *outY);
+        t = inv * (-y0 * *outX + x0 * *outY);
         if (s < 0.0f || t < 0.0f) {
             continue;
         }
-        n = (f32)(s * lbl_1_rodata_70[i].x) + (f32)(t * lbl_1_rodata_70[j].x);
+        n = s * lbl_1_rodata_70[i].x + t * lbl_1_rodata_70[j].x;
         neg = (u32)n >> 31;
         q = ((PPC_ABS(n) - dz[0]) * 100) / (100 - dz[0]);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);
         sign = neg ? -1 : 1;
         *outX = sign * c;
-        n = (f32)(s * lbl_1_rodata_70[i].y) + (f32)(t * lbl_1_rodata_70[j].y);
+        n = s * lbl_1_rodata_70[i].y + t * lbl_1_rodata_70[j].y;
         neg = (u32)n >> 31;
         q = ((PPC_ABS(n) - dz[1]) * 100) / (100 - dz[1]);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);
@@ -979,7 +980,7 @@ static inline void stick_to_gate(s8 *outX, s8 *outY, StickPoint *gate, u8 *dz) {
         f32 y0 = gate[i].y;
         f32 x1 = gate[j].x;
         f32 y1 = gate[j].y;
-        f32 det = (f32)(x0 * y1) - (f32)(x1 * y0);
+        f32 det = x0 * y1 - x1 * y0;
         s32 n;
         s32 neg;
         s32 q;
@@ -989,18 +990,18 @@ static inline void stick_to_gate(s8 *outX, s8 *outY, StickPoint *gate, u8 *dz) {
             continue;
         }
         inv = 1.0f / det;
-        s = inv * ((f32)(y1 * *outX) - (f32)(x1 * *outY));
-        t = inv * ((f32)(-y0 * *outX) + (f32)(x0 * *outY));
+        s = inv * (y1 * *outX - x1 * *outY);
+        t = inv * (-y0 * *outX + x0 * *outY);
         if (s < 0.0f || t < 0.0f) {
             continue;
         }
-        n = (f32)(s * lbl_1_rodata_70[i].x) + (f32)(t * lbl_1_rodata_70[j].x);
+        n = s * lbl_1_rodata_70[i].x + t * lbl_1_rodata_70[j].x;
         neg = (u32)n >> 31;
         q = ((PPC_ABS(n) - dz[0]) * 100) / (100 - dz[0]);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);
         sign = neg ? -1 : 1;
         *outX = sign * c;
-        n = (f32)(s * lbl_1_rodata_70[i].y) + (f32)(t * lbl_1_rodata_70[j].y);
+        n = s * lbl_1_rodata_70[i].y + t * lbl_1_rodata_70[j].y;
         neg = (u32)n >> 31;
         q = ((PPC_ABS(n) - dz[1]) * 100) / (100 - dz[1]);
         c = q < 0 ? 0 : (q > 100 ? 100 : q);

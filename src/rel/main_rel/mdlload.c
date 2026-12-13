@@ -1,7 +1,12 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail fuses only the squared distances and the cross product of the math library's inline-asm kernels. */
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "rel/main_rel/globals.h"
 #include "game/vec3.h"
+#include "mathutil.h"
+#include "mathutil_vec_cross_prod.h"
+#include "mathutil_vec_distance_sq.h"
 
 /* A loaded model resource as the loader functions return it. */
 typedef struct {
@@ -542,35 +547,13 @@ void fn_1_D41D8(void) {
     }
 }
 
-typedef struct D42Vec { f32 x, y, z; } D42Vec;
-
-static inline f32 d42dist(D42Vec *a, D42Vec *b) {
-    f32 value;
-    f32 dx;
-    f32 dy;
-    f32 dz;
-    dx = a->x;
-    dx -= b->x;
-    dy = a->y;
-    dy -= b->y;
-    dz = a->z;
-    dz -= b->z;
-    value = dx*dx;
-    value = value + dy*dy;
-    value = value + dz*dz;
-    return value;
-}
-
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_common_subs off
 void fn_1_D42A8(u32 arg0, int arg1) {
-    D42Vec a;
-    D42Vec b;
+    Vec3 a;
+    Vec3 b;
     fn_1_681C(arg1, &a);
     fn_1_6898(arg1, &b);
-    ((f32 *)arg0)[arg1] = d42dist(&a, &b) < 30.0f ? d42dist(&a, &b) : 30.0f;
+    ((f32 *)arg0)[arg1] = mathutil_vec_distance_sq(&a, &b) < 30.0f ? mathutil_vec_distance_sq(&a, &b) : 30.0f;
 }
-#pragma opt_common_subs reset
 
 void fn_1_D4360(void *base) {
     *(s32 *)((char *)base + 0xc074) = 200;
@@ -715,35 +698,29 @@ typedef struct {
     u8 pad_10[8];
 } D47F0Entry;
 
-/* WARNING: compiler-diff device, not original code */
-#pragma opt_common_subs off
+typedef struct {
+    u8 pad_0[0xC040];
+    f32 level;
+    u8 pad_C044[0x273C];
+    D47F0Entry saved[1];
+} D47F0State;
+
 void fn_1_D47F0(void *base, u32 index) {
-    D47F0Entry *entry;
-    D47F0Entry *cached;
+    D47F0State *state = base;
     u8 temp[0x18];
     u32 result;
-    f32 base_value;
-    f32 delta;
-    f32 scaled_delta;
-    f32 scaled_base;
+    D47F0Entry *entry = (D47F0Entry *)lbl_1_bss_6D620 + index;
+    D47F0Entry *cached = &state->saved[index];
 
-    entry = (D47F0Entry *)(lbl_1_bss_6D620 + index * 0x18);
-    cached = (D47F0Entry *)((u8 *)base + index * 0x18 + 0xe780);
     fn_1_681C(index, temp);
     result = fn_1_1FB80(temp, 1);
-    base_value = *(f32 *)((u8 *)base + 0xc040);
-
-    if (base_value > (0.0f) && !(result & 1)) {
+    if (state->level > 0.0f && !(result & 1)) {
         if (cached->state == -1) {
             *cached = *entry;
         }
         entry->state = 4;
-        entry->value = (0.0f);
-        base_value = *(f32 *)((u8 *)base + 0xc040);
-        delta = (1.0f) - base_value;
-        scaled_base = (100.0f) * base_value;
-        scaled_delta = (3000.0f) * delta;
-        entry->field_8 = scaled_delta + scaled_base;
+        entry->value = 0.0f;
+        entry->field_8 = 3000.0f * (1.0f - state->level) + 100.0f * state->level;
         entry->field_c = 0x17;
         entry->field_d = 0x1a;
         entry->field_e = 0x1d;
@@ -752,7 +729,6 @@ void fn_1_D47F0(void *base, u32 index) {
         cached->state = -1;
     }
 }
-#pragma opt_common_subs reset
 
 static inline int random15(void) {
     lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
@@ -962,29 +938,9 @@ void fn_1_D523C(void *arg) {
 
 /* pos += dir * len */
 static inline void spark_offset(Vec3 *pos, Vec3 *dir, f32 len) {
-    pos->x += (f32)(dir->x * len);
-    pos->y += (f32)(dir->y * len);
-    pos->z += (f32)(dir->z * len);
-}
-
-/* out = a x b */
-static inline void spark_cross(f32 *a, f32 *b, f32 *out) {
-    f32 a0 = a[0];
-    f32 a1 = a[1];
-    f32 a2 = a[2];
-    f32 x;
-    f32 y;
-    f32 z;
-
-    x = a1 * b[2];
-    x -= a2 * b[1];
-    y = a2 * b[0];
-    y -= a0 * b[2];
-    z = a0 * b[1];
-    z -= a1 * b[0];
-    out[0] = x;
-    out[1] = y;
-    out[2] = z;
+    pos->x += dir->x * len;
+    pos->y += dir->y * len;
+    pos->z += dir->z * len;
 }
 
 /* *out = range * a random value in [-0.5, 0.5] */
@@ -1035,15 +991,15 @@ void fn_1_D550C(void *arg) {
     lbl_8006D668(&dir);
     fn_1_A714C(&a, &b, &c, &d);
     pos = eye;
-    t = (f32)(1.5f * (spark_rand15() / 32767.0f)) - 0.5f;
+    t = 1.5f * (spark_rand15() / 32767.0f) - 0.5f;
     base = fn_1_8652C(mode) / 10.0f;
     r = spark_rand15();
-    dist = base + (c + (f32)(t * (100.0f - c)));
+    dist = base + (c + t * (100.0f - c));
     spark_offset(&pos, &dir, dist);
     spark_rand_range(&s, (dist / 10.0f) * fn_1_A71AC(), r);
     r = spark_rand15();
     spark_offset(&pos, &up, s);
-    spark_cross((f32 *)&dir, (f32 *)&up, (f32 *)&side);
+    mathutil_vec_cross_prod(&dir, &up, &side);
     spark_rand_range(&s, b * (dist * fn_1_A71AC()), r);
     spark_offset(&pos, &side, s);
     e->pos = pos;
@@ -1051,7 +1007,7 @@ void fn_1_D550C(void *arg) {
     e->scale.x = size;
     e->scale.y = size;
     e->scale.z = size;
-    e->value = (90.0f + base) * (0.6f + (f32)(0.4f * (spark_rand15() / 32767.0f)));
+    e->value = (90.0f + base) * (0.6f + 0.4f * (spark_rand15() / 32767.0f));
     e->phase = spark_rand15();
     e->step = 96.0f * (spark_rand15() / 32767.0f - 0.5f);
     e->count = 20;
@@ -1079,38 +1035,28 @@ struct fn_1_D59A8_obj {
     u8 pad_0[0xC07C];
     struct fn_1_D59A8_elem elems[3];
 };
-static inline f32 distance_squared(f32 *a, f32 *b) {
-    f32 dx = a[0];
-    f32 dy = a[1];
-    f32 dz = a[2];
-    dx -= b[0]; dy -= b[1]; dz -= b[2];
-    dx = ((f32)((dx) * dx));
-    dx += dy * dy; dx += dz * dz;
-    return dx;
-}
-
 /* Distance from pos to the nearest player. */
-static inline f32 nearest_player_dist(f32 *pos) {
-    f32 v[3];
+static inline f32 nearest_player_dist(Vec3 *pos) {
+    Vec3 v;
     u32 count;
     u32 j;
     f32 best;
 
     count = fn_1_58C4();
-    fn_1_681C(0, v);
-    best = lbl_8006D0B4(distance_squared(pos, v));
+    fn_1_681C(0, &v);
+    best = lbl_8006D0B4(mathutil_vec_distance_sq(pos, &v));
     for (j = 1; j < count; j++) {
-        fn_1_681C(j, v);
-        best = best < lbl_8006D0B4(distance_squared(pos, v)) ? best : lbl_8006D0B4(distance_squared(pos, v));
+        fn_1_681C(j, &v);
+        best = best < lbl_8006D0B4(mathutil_vec_distance_sq(pos, &v)) ? best : lbl_8006D0B4(mathutil_vec_distance_sq(pos, &v));
     }
     return best;
 }
 
 /* out = base + dir * len */
 static inline void add_scaled(f32 *out, f32 *base, f32 *dir, f32 len) {
-    out[0] = base[0] + (f32)(dir[0] * len);
-    out[1] = base[1] + (f32)(dir[1] * len);
-    out[2] = base[2] + (f32)(dir[2] * len);
+    out[0] = base[0] + dir[0] * len;
+    out[1] = base[1] + dir[1] * len;
+    out[2] = base[2] + dir[2] * len;
 }
 
 void fn_1_D59A8(struct fn_1_D59A8_obj *obj) {
@@ -1126,7 +1072,7 @@ void fn_1_D59A8(struct fn_1_D59A8_obj *obj) {
         obj->elems[i].pos[0] = obj->elems[i].pos[0] + step1;
         obj->elems[i].pos[2] += 0.1f;
         obj->elems[i].unk_28 = obj->elems[i].unk_28 + obj->elems[i].unk_2A;
-        best = nearest_player_dist(obj->elems[i].pos);
+        best = nearest_player_dist((Vec3 *)obj->elems[i].pos);
         if (fn_1_66B8(obj->elems[i].pos, 4.0f) == 0) {
             fn_1_D550C(obj->elems[i].pos);
         }

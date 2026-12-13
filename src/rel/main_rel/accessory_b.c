@@ -1,3 +1,4 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way) */
 #include "types.h"
 #include "version.h"
 #include "ppc_intrinsics.h"
@@ -236,7 +237,7 @@ void fn_1_128F54(void) {
 /* base + x * rate, kept unfused. */
 
 static inline f32 remap(f32 x, f32 base, f32 rate) {
-    return base + (f32)(x * rate);
+    return base + x * rate;
 }
 
 void fn_1_12907C(void) {
@@ -327,7 +328,7 @@ void fn_1_12907C(void) {
     y = 445.0f;
     switch (mode) {
     case 0:
-        x = 320.0f + (f32)(20.0f * sx);
+        x = 320.0f + 20.0f * sx;
         if (x < 15.0f) {
             x = 15.0f;
         } else if (x > 625.0f) {
@@ -338,14 +339,14 @@ void fn_1_12907C(void) {
         switch (player) {
         case 0:
             {
-                f32 t = 320.0f + (f32)(90.0f * sx);
+                f32 t = 320.0f + 90.0f * sx;
                 x = (t < 15.0f) ? 15.0f : ((t > 625.0f) ? 625.0f : t);
             }
             y = 225.0f;
             break;
         case 1:
             {
-                f32 t = 320.0f + (f32)(90.0f * sx);
+                f32 t = 320.0f + 90.0f * sx;
                 x = (t < 15.0f) ? 15.0f : ((t > 625.0f) ? 625.0f : t);
             }
             break;
@@ -376,21 +377,21 @@ void fn_1_12907C(void) {
         switch (player) {
         case 0:
             {
-                f32 t = 320.0f + (f32)(20.0f * sx);
+                f32 t = 320.0f + 20.0f * sx;
                 x = (t < 15.0f) ? 15.0f : ((t > 625.0f) ? 625.0f : t);
             }
             y = 225.0f;
             break;
         case 1:
             {
-                f32 t = 160.0f + (f32)(10.0f * sx);
+                f32 t = 160.0f + 10.0f * sx;
                 x = (t < 10.0f) ? 10.0f : ((t > 310.0f) ? 310.0f : t);
             }
             scale = 0.5f;
             break;
         case 2:
             {
-                f32 t = 480.0f + (f32)(10.0f * sx);
+                f32 t = 480.0f + 10.0f * sx;
                 x = (t < 330.0f) ? 330.0f : ((t > 630.0f) ? 630.0f : t);
             }
             scale = 0.5f;
@@ -401,21 +402,21 @@ void fn_1_12907C(void) {
         switch (player) {
         case 1:
             {
-                f32 t = 320.0f + (f32)(20.0f * sx);
+                f32 t = 320.0f + 20.0f * sx;
                 x = (t < 15.0f) ? 15.0f : ((t > 625.0f) ? 625.0f : t);
             }
             y = 225.0f;
             break;
         case 0:
             {
-                f32 t = 160.0f + (f32)(10.0f * sx);
+                f32 t = 160.0f + 10.0f * sx;
                 x = (t < 10.0f) ? 10.0f : ((t > 310.0f) ? 310.0f : t);
             }
             scale = 0.5f;
             break;
         case 2:
             {
-                f32 t = 480.0f + (f32)(10.0f * sx);
+                f32 t = 480.0f + 10.0f * sx;
                 x = (t < 330.0f) ? 330.0f : ((t > 630.0f) ? 630.0f : t);
             }
             scale = 0.5f;
@@ -426,21 +427,21 @@ void fn_1_12907C(void) {
         switch (player) {
         case 2:
             {
-                f32 t = 320.0f + (f32)(20.0f * sx);
+                f32 t = 320.0f + 20.0f * sx;
                 x = (t < 15.0f) ? 15.0f : ((t > 625.0f) ? 625.0f : t);
             }
             y = 225.0f;
             break;
         case 0:
             {
-                f32 t = 160.0f + (f32)(10.0f * sx);
+                f32 t = 160.0f + 10.0f * sx;
                 x = (t < 10.0f) ? 10.0f : ((t > 310.0f) ? 310.0f : t);
             }
             scale = 0.5f;
             break;
         case 1:
             {
-                f32 t = 480.0f + (f32)(10.0f * sx);
+                f32 t = 480.0f + 10.0f * sx;
                 x = (t < 330.0f) ? 330.0f : ((t > 630.0f) ? 630.0f : t);
             }
             scale = 0.5f;
@@ -494,9 +495,9 @@ void fn_1_12907C(void) {
         f32 k = 0.8f / m;
         v.x *= k;
         v.y *= k;
-        angle = lbl_8006D24C(v.y - (f32)(0.2f * k), v.x) + 0x4000;
+        angle = lbl_8006D24C(v.y - 0.2f * k, v.x) + 0x4000;
     } else {
-        angle = lbl_8006D24C(v.y - (f32)(0.2f * m), v.x) + 0x4000;
+        angle = lbl_8006D24C(v.y - 0.2f * m, v.x) + 0x4000;
     }
     packet = lbl_1_rodata_26F8;
     if (fn_1_485A8(0x94)) {

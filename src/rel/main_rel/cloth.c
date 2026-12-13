@@ -1,15 +1,20 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail fuses only the sums of squares of the math library's inline-asm kernels. */
 #include "types.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/types.h"
+#include "game/vec3.h"
+#include "mathutil.h"
+#include "mathutil_vec_distance_sq.h"
 #include "rel/main_rel/globals.h"
 #include "dolphin/hw_regs.h"
 #include "dolphin/gx.h"
 #include "fpscr.h"
 
-typedef struct { f32 x, y, z; } CasVec;
+typedef Vec3 CasVec;
 typedef struct { u8 pad_0[0x4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20; } CasObj;
 typedef struct { CasVec v; u8 pad_C[0x34]; } CasMtx;
-typedef struct { f32 x, y, z; } fn_1_1018BC_Vec;
+typedef Vec3 fn_1_1018BC_Vec;
 typedef struct { u8 r, g, b, a; } fn_1_1018BC_Color;
 typedef struct { fn_1_1018BC_Vec unk_0; fn_1_1018BC_Color unk_C; } fn_1_1018BC_Vertex;
 typedef struct { u8 pad_0[0x10]; fn_1_1018BC_Vec unk_10; } fn_1_1018BC_Camera;
@@ -45,16 +50,16 @@ typedef struct { u8 pad_0[0x8]; u16 unk_8; u8 pad_A[0xE]; } Obj_1_bss_D58_Cloth;
 typedef struct { u8 pad_0[0x20]; void *unk_20; } Obj_1_bss_38454_Sub;
 typedef struct { u8 pad_0[0x8]; Obj_1_bss_38454_Sub *unk_8; } Obj_1_bss_38454_Cloth;
 
-typedef struct Point1024C4 { u8 pad[0x10]; f32 v[3]; } Point1024C4;
+typedef struct Point1024C4 { u8 pad[0x10]; Vec3 pos; } Point1024C4;
 struct fn_1_10240C_lbl_801A6410 { u32 unk_0; };
 struct fn_1_101AE8_lbl_801A6410 { u32 unk_0; };
 struct fn_1_101BC4_Copy12 { u32 a[3]; };
 struct Obj1024F8 { u8 pad_0[0x4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20; };
 struct fn_1_101BC4_Sig_fn_80077B14_fn_80077B14_Arg0 { u8 pad_0[4]; u32 unk_4; u8 pad_8[0x18]; u32 unk_20; };
 struct Sig_fn_80077B64_fn_80077B64_Arg0 { u8 pad_0[4]; u32 unk_4; };
-typedef struct { f32 x, y, z; } fn_1_102750_Vec;
+typedef Vec3 fn_1_102750_Vec;
 typedef struct { u8 pad_0[0x10]; fn_1_102750_Vec unk_10; } fn_1_102750_Camera;
-typedef struct { f32 x, y, z; } fn_1_102C08_Vec;
+typedef Vec3 fn_1_102C08_Vec;
 
 extern u32 lbl_801A6410;
 extern void fn_80008BA8(u32, u32, u32);
@@ -116,7 +121,7 @@ void fn_1_10161C(void);
 void fn_1_1018BC(void);
 void fn_1_101BC4(u32 arg0);
 void fn_1_10240C(u32 arg0, u32 arg1, s32 arg2);
-f32 fn_1_1024C4(const Point1024C4 *a, const Point1024C4 *b);
+f32 fn_1_1024C4(Point1024C4 *a, Point1024C4 *b);
 void fn_1_1024F8(void);
 void fn_1_102750(void);
 void fn_1_102C08(void);
@@ -447,13 +452,14 @@ void fn_1_101AE8(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 
 
 
-typedef struct Sig_fn_1_1024C4_Point1024C4 {
-    u8 pad[0x10]; f32 v[3];
-} Sig_fn_1_1024C4_Point1024C4;
-
 /* Preserve the ordered accesses of the chained vector copies. */
 static inline void fn_1_101BC4_copy12(struct fn_1_101BC4_Copy12 *dst, const struct fn_1_101BC4_Copy12 *src) {
     *dst = *src;
+}
+
+/* squared distance between two points */
+static inline f32 cloth_distance_sq(const Vec3 *a, const Vec3 *b) {
+    return mathutil_sum_of_sq_3(a->x - b->x, a->y - b->y, a->z - b->z);
 }
 
 void fn_1_101BC4(u32 arg0) {
@@ -501,7 +507,6 @@ void fn_1_101BC4(u32 arg0) {
     u32 v59;
     u32 v60;
     f32 v62;
-    f32 dz, dy, dx;
     p_lbl_1_bss_85250 = &lbl_1_bss_85250;
     if (arg0 != 0) {
         v7 = (u32)p_lbl_1_bss_85250->unk_18;
@@ -527,16 +532,7 @@ void fn_1_101BC4(u32 arg0) {
             v14 = -1;
             v13 = v10;
             for (v12 = 0; v12 < v0; v12++, v13 += 68) {
-                dx = *(f32 *)(v13 + 16);
-                dy = *(f32 *)(v13 + 20);
-                dz = *(f32 *)(v13 + 24);
-                dx -= *(f32 *)v2;
-                dy -= *(f32 *)(v2 + 4);
-                dz -= *(f32 *)(v2 + 8);
-                dx *= dx;
-                dx = dy * dy + dx;
-                dx = dz * dz + dx;
-                if (dx < v3) {
+                if (mathutil_vec_distance_sq((Vec3 *)(v13 + 16), (Vec3 *)v2) < v3) {
                     v14 = v12;
                     break;
                 }
@@ -697,7 +693,7 @@ void fn_1_101BC4(u32 arg0) {
                     v51 = v4 + 68;
                     *(u32 *)((u32)p_lbl_1_bss_85250->unk_20 + v6_2 * 24) = v4;
                     *(u32 *)((u32)p_lbl_1_bss_85250->unk_20 + v6_2 * 24 + 4) = v51;
-                    v15 = fn_1_1024C4( (const Point1024C4 *)((const Sig_fn_1_1024C4_Point1024C4 *)v4), (const Point1024C4 *)((const Sig_fn_1_1024C4_Point1024C4 *)v51));
+                    v15 = fn_1_1024C4( (Point1024C4 *)v4, (Point1024C4 *)v51);
                     v0 = (u32)p_lbl_1_bss_85250->unk_20;
                     v53 = 1.0f;
                     *(f32 *)(v0 + v6_2 * 24 + 8) = v15;
@@ -724,7 +720,7 @@ void fn_1_101BC4(u32 arg0) {
                     PPC_FABS((((Obj_1_bss_85250_At18 *)v4)->unk_18 - ((Obj_1_bss_85250_At18 *)v59)->unk_18)) < v3) {
                     *(u32 *)((u32)p_lbl_1_bss_85250->unk_20 + v6_2 * 24) = v4;
                     *(u32 *)((u32)p_lbl_1_bss_85250->unk_20 + v6_2 * 24 + 4) = v59;
-                    v15 = fn_1_1024C4( (const Point1024C4 *)((const Sig_fn_1_1024C4_Point1024C4 *)v4), (const Point1024C4 *)((const Sig_fn_1_1024C4_Point1024C4 *)v59));
+                    v15 = fn_1_1024C4( (Point1024C4 *)v4, (Point1024C4 *)v59);
                     v0 = (u32)p_lbl_1_bss_85250->unk_20;
                     v62 = 1.0f;
                     *(f32 *)(v0 + v6_2 * 24 + 8) = v15;
@@ -756,14 +752,8 @@ void fn_1_10240C(u32 arg0, u32 arg1, s32 arg2) {
 }
 
 
-f32 fn_1_1024C4(const Point1024C4 *a, const Point1024C4 *b) {
-    f32 dz = a->v[2] - b->v[2];
-    f32 dy = a->v[1] - b->v[1];
-    f32 dx = a->v[0] - b->v[0];
-    f32 result = dx * dx;
-    result += dy * dy;
-    result += dz * dz;
-    return result;
+f32 fn_1_1024C4(Point1024C4 *a, Point1024C4 *b) {
+    return cloth_distance_sq(&a->pos, &b->pos);
 }
 
 
@@ -933,20 +923,12 @@ void fn_1_102750(void) {
         fn_1_102750_Vec delta;
         f32 len;
         fn_1_102750_Vec *dp = &delta;
-        f32 y, z, x;
-        f32 d;
         a = e->unk_0;
         b = e->unk_4;
-        x = a->unk_10.x - b->unk_10.x;
-        y = a->unk_10.y - b->unk_10.y;
-        z = a->unk_10.z - b->unk_10.z;
-        dp->x = x;
-        dp->y = y;
-        dp->z = z;
-        d = x * x;
-        d += y * y;
-        d += z * z;
-        len = d;
+        dp->x = a->unk_10.x - b->unk_10.x;
+        dp->y = a->unk_10.y - b->unk_10.y;
+        dp->z = a->unk_10.z - b->unk_10.z;
+        len = mathutil_sum_of_sq_3(dp->x, dp->y, dp->z);
         if (len - 0.0001f > e->unk_8) {
             f32 inv, r, s, k, wa, wb;
             inv = lbl_8006D118(len, &len);
@@ -959,12 +941,12 @@ void fn_1_102750(void) {
             k = 1.0f / (a->unk_40 + b->unk_40);
             wa = a->unk_40 * k;
             wb = b->unk_40 * k;
-            a->unk_10.x -= (f32)(dp->x * wa);
-            a->unk_10.y -= (f32)(dp->y * wa);
-            a->unk_10.z -= (f32)(dp->z * wa);
-            b->unk_10.x += (f32)(dp->x * wb);
-            b->unk_10.y += (f32)(dp->y * wb);
-            b->unk_10.z += (f32)(dp->z * wb);
+            a->unk_10.x -= dp->x * wa;
+            a->unk_10.y -= dp->y * wa;
+            a->unk_10.z -= dp->z * wa;
+            b->unk_10.x += dp->x * wb;
+            b->unk_10.y += dp->y * wb;
+            b->unk_10.z += dp->z * wb;
         }
     }
     cam = camera_get_state_object();
@@ -972,28 +954,13 @@ void fn_1_102750(void) {
         fn_1_102750_Node *a;
         fn_1_102750_Node *b;
         fn_1_102750_Vec v;
-        f32 x, y, z, d;
         f32 da, db;
         s32 near;
         a = e->unk_0;
         b = e->unk_4;
         near = 0;
-        z = a->unk_10.z - cam->unk_10.z;
-        y = a->unk_10.y - cam->unk_10.y;
-        x = a->unk_10.x - cam->unk_10.x;
-        d = x * x;
-        d += y * y;
-        d += z * z;
-        da = lbl_8006D0B4(d);
-        z = b->unk_10.z - cam->unk_10.z;
-        /* a compound subtraction here: it gives retail's float registers for this distance */
-        y = b->unk_10.y;
-        y -= cam->unk_10.y;
-        x = b->unk_10.x - cam->unk_10.x;
-        d = x * x;
-        d += y * y;
-        d += z * z;
-        db = lbl_8006D0B4(d);
+        da = lbl_8006D0B4(cloth_distance_sq(&a->unk_10, &cam->unk_10));
+        db = lbl_8006D0B4(cloth_distance_sq(&b->unk_10, &cam->unk_10));
         if (da < 0.55f || db < 0.55f) {
             near = 1;
         }
@@ -1137,20 +1104,12 @@ void fn_1_102C08(void) {
         fn_1_102C08_Vec delta;
         f32 len;
         fn_1_102C08_Vec *dp = &delta;
-        f32 y, z, x;
-        f32 d;
         a = e->unk_0;
         b = e->unk_4;
-        x = a->unk_10.x - b->unk_10.x;
-        y = a->unk_10.y - b->unk_10.y;
-        z = a->unk_10.z - b->unk_10.z;
-        dp->x = x;
-        dp->y = y;
-        dp->z = z;
-        d = x * x;
-        d += y * y;
-        d += z * z;
-        len = d;
+        dp->x = a->unk_10.x - b->unk_10.x;
+        dp->y = a->unk_10.y - b->unk_10.y;
+        dp->z = a->unk_10.z - b->unk_10.z;
+        len = mathutil_sum_of_sq_3(dp->x, dp->y, dp->z);
         if (len - 0.0001f > e->unk_8) {
             f32 inv, r, s, k, wa, wb;
             inv = lbl_8006D118(len, &len);
@@ -1163,12 +1122,12 @@ void fn_1_102C08(void) {
             k = 1.0f / (a->unk_40 + b->unk_40);
             wa = a->unk_40 * k;
             wb = b->unk_40 * k;
-            a->unk_10.x -= (f32)(dp->x * wa);
-            a->unk_10.y -= (f32)(dp->y * wa);
-            a->unk_10.z -= (f32)(dp->z * wa);
-            b->unk_10.x += (f32)(dp->x * wb);
-            b->unk_10.y += (f32)(dp->y * wb);
-            b->unk_10.z += (f32)(dp->z * wb);
+            a->unk_10.x -= dp->x * wa;
+            a->unk_10.y -= dp->y * wa;
+            a->unk_10.z -= dp->z * wa;
+            b->unk_10.x += dp->x * wb;
+            b->unk_10.y += dp->y * wb;
+            b->unk_10.z += dp->z * wb;
         }
     }
     for (i = 0, n = st->unk_18; i < st->unk_1C; i++, n++) {
