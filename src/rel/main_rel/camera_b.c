@@ -294,8 +294,8 @@ extern int fn_1_20A5C(void *, void *);
 extern u32 fn_1_15578(void *, void *, void *, void *, u32, void *, u32, u32, u32, u32);
 extern s16 camera_get_entry_field_0xa8(u32 index);
 extern void camera_set_entry_field_0xa8(u8 index, s16 value);
-extern s32 camera_get_entry_field_0xa4(u32 index);
-extern void fn_1_715C(u8 index, s32 value);
+extern s16 camera_get_entry_field_0xa4(u32 index);
+extern void fn_1_715C(u8 index, s16 value);
 extern s32 fn_1_40BB4(void);
 extern u8 lbl_1_bss_CC0[152];
 extern void fn_1_8658C(u8 index, camera_get_position_delta_Vec3 *out);
@@ -653,14 +653,14 @@ v->z = tz;
 /* Remaining volatile-store spelling of mathutil_mtxA_set_translate: under opt_propagation off the kernel
  * changes the lis/stfs scheduling at these three sites. The other six sites use the kernel. */
 static inline void trans90(V90 *v) {
-struct { u32 value; } fzgx_lc;
+u32 lc;
 f32 x = v->x;
 f32 y = v->y;
 f32 z = v->z;
-fzgx_lc.value = LC_BASE;
-((f32 *)fzgx_lc.value)[3] = x;
-((volatile f32 *)fzgx_lc.value)[7] = y;  /* fzgx-allow: S2 volatile view keeps the verified load order */
-((volatile f32 *)fzgx_lc.value)[11] = z;  /* fzgx-allow: S2 volatile view keeps the verified load order */
+lc = LC_BASE;
+((f32 *)lc)[3] = x;
+((volatile f32 *)lc)[7] = y;  /* fzgx-allow: S2 volatile view keeps the verified load order */
+((volatile f32 *)lc)[11] = z;  /* fzgx-allow: S2 volatile view keeps the verified load order */
 }
 #define CLAMPV90(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 static inline f32 scale_clamp90(f32 v, f32 k, f32 lo, f32 hi) { return CLAMPV90(v * k, lo, hi); }
@@ -1158,8 +1158,6 @@ f32 fn_1_A888(void *arg0) {
     struct Vec3 v18;
     struct Big big;
     f32 res;
-    f64 t;
-    struct { f64 value; } val;
     f32 cur;
     f64 scaled;
 
@@ -1190,15 +1188,8 @@ f32 fn_1_A888(void *arg0) {
     mathutil_mtxA_set_translate(&pos);
     fn_8006E250(&v30, &v30);
 
-    t = 1.2 + v30.y;
-    if (t < 0.0) {
-        val.value = 0.0;
-    } else if (t > 3.0) {
-        val.value = 3.0;
-    } else {
-        val.value = t;
-    }
-    res = (f32)val.value / 3.0;
+    res = CLAMPV90(1.2 + v30.y, 0.0, 3.0);
+    res = res / 3.0;
     if (flag) {
         res = 0.3f;
     }
@@ -1273,12 +1264,6 @@ typedef union {
         u16 rest:2;
     } bits;
 } ABACFlags;
-static inline u32 abac_increase(u16 raw) {
-    return (raw >> 2) & 1;
-}
-static inline u32 abac_decrease(u16 raw) {
-    return (raw >> 3) & 1;
-}
 typedef struct {
     u8 pad:6;
     u8 increase:1;
@@ -1288,18 +1273,18 @@ typedef struct {
 void fn_1_ABAC(ABACObject *arg0) {
     u16 controller;
     ABACState *state;
+    s16 value;
     s8 camera;
-    struct { s32 value; } value;
 
     state = fn_1_86254(arg0->unk_2);
     if (fn_1_F2F34()) {
         controller = 0;
         camera = 0;
-        value.value = camera_get_entry_field_0xa4(0);
+        value = camera_get_entry_field_0xa4(0);
     } else {
         controller = fn_1_86678(arg0->unk_2);
         camera = fn_1_86634(arg0->unk_2);
-        value.value = camera_get_entry_field_0xa4((u8)camera);
+        value = camera_get_entry_field_0xa4((u8)camera);
     }
     if (state->unk_214 > 1) {
         fn_1_715C(camera, 5);
@@ -1308,34 +1293,32 @@ void fn_1_ABAC(ABACObject *arg0) {
     } else if (fn_1_864E8(arg0->unk_2) & 0x80) {
         fn_1_715C(camera, 5);
     } else {
-        arg0->unk_A6 = value.value;
+        arg0->unk_A6 = value;
         if ((s8)controller != -1 && lbl_1_bss_960 != 10 && !fn_1_40BB4()) {
             if (fn_1_F2F34()) {
-                /* Volatile input flags are sampled separately for each direction. */
-                if (abac_increase(*(volatile u16 *)((u8 *)&lbl_1_bss_9F8[0].repeat.buttons + (s8)controller * 0x14)) ||
-                    abac_increase(((GamePad *)((u8 *)&lbl_1_bss_9F8 + (s8)controller * 0x14))->repeat.analog)) {
-                    value.value = value.value + 1;
+                if (PAD_BIT(lbl_1_bss_9F8[(s8)controller].repeat.buttons, 2) ||
+                    PAD_BIT(lbl_1_bss_9F8[(s8)controller].repeat.analog, 2)) {
+                    value++;
                 }
-                /* Volatile input flags are sampled separately for each direction. */
-                if (abac_decrease(*(u16 *)((u8 *)&lbl_1_bss_9F8[0].repeat.buttons + (s8)controller * 0x14)) ||
-                    abac_decrease(((GamePad *)((u8 *)&lbl_1_bss_9F8 + (s8)controller * 0x14))->repeat.analog)) {
-                    value.value = value.value - 1;
+                if (PAD_BIT(lbl_1_bss_9F8[(s8)controller].repeat.buttons, 3) ||
+                    PAD_BIT(lbl_1_bss_9F8[(s8)controller].repeat.analog, 3)) {
+                    value--;
                 }
             } else {
                 if (((ABACByteFlags *)&lbl_1_bss_CC0[(s8)controller])->increase) {
-                    value.value = (s16)(((1) + value.value));
+                    value++;
                 }
                 if (((ABACByteFlags *)&lbl_1_bss_CC0[(s8)controller])->decrease) {
-                    value.value = value.value - 1;
+                    value--;
                 }
             }
-            if ((s16)value.value <= 0) value.value = 0;
+            if (value <= 0) value = 0;
             if (arg0->unk_A8 == 1) {
-                if ((u32)(s16)value.value >= 12) value.value = 11;
+                if ((u32)value >= 12) value = 11;
             } else {
-                if ((u32)(s16)value.value >= 4) value.value = 3;
+                if ((u32)value >= 4) value = 3;
             }
-            fn_1_715C(camera, value.value);
+            fn_1_715C(camera, value);
         }
     }
 }

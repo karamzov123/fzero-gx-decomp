@@ -1052,7 +1052,6 @@ typedef struct fn_1_7926C_Entry {
 
 
 void fn_1_7926C(s32 arg0) {
-    f32 fzgx_live;
     FontDrawPacket packet;
     FontDrawPacket packet2;
     u32 texture;
@@ -1145,8 +1144,7 @@ void fn_1_7926C(s32 arg0) {
     entry = &((fn_1_7926C_Entry *)&lbl_1_data_1DFB0)[idx];
     fn_8006F120((Vec3 *)entry->unk_4, (Vec3 *)entry->unk_10);
     fn_8006F774(width * packet.scale_x, height * packet.scale_y);
-    fzgx_live = entry->unk_0;
-    fn_1_D07E0(fzgx_live, x, y);
+    fn_1_D07E0(entry->unk_0, x, y);
     fn_8006F774(640.0f, 480.0f);
 }
 
@@ -1166,7 +1164,6 @@ void fn_1_79654(void) {
     u8 mode;
     u32 i;
     s8 state;
-    struct { s32 value; } flag;
 
     if ((lbl_1_bss_960 == 2 || lbl_1_bss_960 == 9) && s_bss_6D778 != 0) {
         mode = 0;
@@ -1188,11 +1185,7 @@ void fn_1_79654(void) {
             GXGetScissor(&a, &b, &c, &d);
             GXGetProjectionv(vp);
             fn_1_550A8();
-            flag.value = 1;
-            if (!((u8)(mode - 3) <= 1)) {
-                flag.value = 0;
-            }
-            fn_1_7926C(flag.value);
+            fn_1_7926C(mode == 3 || mode == 4);
             fn_1_550E0();
             fn_80072270(vp);
             fn_80074188(a, b, c, d);
@@ -1353,7 +1346,6 @@ typedef struct {
 
 static inline f32 fn_1_79C88_operand(f32 left, f32 right) { return left * right; }
 s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value) {
-    void * fzgx_live;
     EffectData *data;
     f32 *rodata = (((f32 *)&lbl_1_rodata_3278));
     EffectNode *node;
@@ -1420,8 +1412,7 @@ s32 fn_1_79C88(EffectManager *manager, u32 *out, s32 reverse, f32 value) {
         if (out != 0) {
             *out = node->type;
         }
-        fzgx_live = node->resource;
-        return (s32)fzgx_live;
+        return (s32)node->resource;
     }
     if (out != 0) {
         *out = 0;

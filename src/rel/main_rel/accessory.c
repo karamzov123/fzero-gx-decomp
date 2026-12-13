@@ -14617,7 +14617,6 @@ static inline void sim_pull(SimRope *r, u8 *unused_bone, SimNode *unused_node, u
 }
 
 void fn_1_123050(SimRope *r) {
-    f32 fzgx_live;
     Vec3 delta, noise, diff, anchor;
     f32 length;
     SimLink *link;
@@ -14704,12 +14703,11 @@ void fn_1_123050(SimRope *r) {
                     psvec_scale_add(&a->pos, &delta, -ma, &a->pos);
                     psvec_scale_add(&b->pos, &delta, mb, &b->pos);
                 }
-                fzgx_live = a->pos.y;
-                if ((fzgx_live < 0.0f || b->pos.y < 0.0f) &&
+                if ((a->pos.y < 0.0f || b->pos.y < 0.0f) &&
                     !(a->flags & 1) && !(b->flags & 1)) {
                     f32 inv;
                     f32 rest, ma, mb, sum, one, mass_b, mass_a;
-                    if (fzgx_live < 0.0f) a->pos.y = 0.00001f;
+                    if (a->pos.y < 0.0f) a->pos.y = 0.00001f;
                     if (b->pos.y < 0.0f) b->pos.y = 0.00001f;
                     psvec_sub(&a->pos, &b->pos, &delta);
                     length = sim_dot(&delta);
