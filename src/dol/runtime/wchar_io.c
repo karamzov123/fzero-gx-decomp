@@ -87,20 +87,30 @@ typedef struct _FILE {
 int fwide(FILE *file, int mode);
 
 int fwide(FILE *file, int mode) {
+    int orientation;
+    int result;
+
     if (file == 0 || file->file_mode.file_kind == __closed_file) {
         return 0;
     }
-    switch (file->file_mode.file_orientation) {
+
+    orientation = file->file_mode.file_orientation;
+    switch (orientation) {
     case UNORIENTED:
         if (mode > 0) {
             file->file_mode.file_orientation = WIDE_ORIENTED;
         } else if (mode < 0) {
             file->file_mode.file_orientation = CHAR_ORIENTED;
         }
-        return mode;
+        result = mode;
+        break;
     case WIDE_ORIENTED:
-        return 1;
+        result = 1;
+        break;
     case CHAR_ORIENTED:
-        return -1;
+        result = -1;
+        break;
     }
+
+    return result;
 }

@@ -114,7 +114,7 @@ long ftell(FILE *file) {
 }
 
 int _fseek(FILE *file, u32 offset, int file_mode) {
-    int position;
+    file_position position;
     PositionProc position_proc;
     u8 file_kind = file->mode.bits.file_kind;
 
@@ -134,7 +134,9 @@ int _fseek(FILE *file, u32 offset, int file_mode) {
 
     if (file_mode == 1) {
         file_mode = 0;
-        position = _ftell(file);
+        if ((position = _ftell(file)) < 0) { /* never true: file_position is unsigned */
+            position = 0;
+        }
         offset += position;
     }
 
@@ -152,8 +154,7 @@ int _fseek(FILE *file, u32 offset, int file_mode) {
     }
 
     if (file->state.io_state == 0) {
-        position_proc = file->position_proc;
-        if (position_proc != 0 &&
+        if ((position_proc = file->position_proc) != 0 &&
             position_proc(file->handle, &offset, file_mode, file->idle_proc) != 0) {
             file->state.error = 1;
             file->buffer_length = 0;

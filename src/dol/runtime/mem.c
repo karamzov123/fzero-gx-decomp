@@ -1,3 +1,4 @@
+/* MSL mem.c, written in library order (from zeldaret/tp, CC0, state/sdkimports/licenses/tp.txt). */
 #include "types.h"
 
 extern void __copy_longs_unaligned(void *destination, const void *source, size_t count);
@@ -8,96 +9,77 @@ extern void __copy_longs_aligned(void *destination, const void *source, size_t c
 
 extern void __copy_longs_rev_aligned(void *destination, const void *source, size_t count);
 
-s32 memcmp(u32 arg0, u32 arg1, u32 arg2);
-s32 __memrchr(u32 arg0, u32 arg1, u32 arg2);
-s32 memchr(u32 arg0, u32 arg1, u32 arg2);
-void *memmove(void *destination, const void *source, size_t count);
+void *memmove(void *dst, const void *src, size_t n) {
+    const char *csrc;
+    char *cdst;
+    int reverse = (unsigned int)src < (unsigned int)dst;
 
-void *memmove(void *destination, const void *source, size_t count) {
-    unsigned char *source_byte;
-    unsigned char *destination_byte;
-    int reverse = (unsigned int)source < (unsigned int)destination;
-    if (count >= 32) {
-        if (((unsigned int)destination ^ (unsigned int)source) & 3) {
-            if (!reverse)
-                __copy_longs_unaligned(destination, source, count);
-            else
-                __copy_longs_rev_unaligned(destination, source, count);
-        } else if (!reverse) {
-            __copy_longs_aligned(destination, source, count);
+    if (n >= 32) {
+        if (((unsigned int)dst ^ (unsigned int)src) & 3) {
+            if (!reverse) {
+                __copy_longs_unaligned(dst, src, n);
+            } else {
+                __copy_longs_rev_unaligned(dst, src, n);
+            }
         } else {
-            __copy_longs_rev_aligned(destination, source, count);
+            if (!reverse) {
+                __copy_longs_aligned(dst, src, n);
+            } else {
+                __copy_longs_rev_aligned(dst, src, n);
+            }
         }
-        return destination;
-    }
-    if (!reverse) {
-        source_byte = (unsigned char *)source - 1;
-        destination_byte = (unsigned char *)destination - 1;
-        ++count;
-        while (--count > 0)
-            *++destination_byte = *++source_byte;
+
+        return dst;
     } else {
-        source_byte = (unsigned char *)source + count;
-        destination_byte = (unsigned char *)destination + count;
-        ++count;
-        while (--count > 0)
-            *--destination_byte = *--source_byte;
-    }
-    return destination;
-}
-
-s32 memchr(u32 arg0, u32 arg1, u32 arg2) {
-    u32 unk_1;
-    u32 unk_2;
-    u32 v2;
-    arg1 &= 0xff;
-    arg0 -= 1;
-    arg2 += 1;
-    while (((arg2) -= 1) != 0) {
-        arg0 = (u32)((u8 *)arg0 + 1);
-        if (*(u8 *)arg0 == arg1) {
-            return arg0;
+        if (!reverse) {
+            for (csrc = (const char *)src - 1, cdst = (char *)dst - 1, n++; --n;) {
+                *++cdst = *++csrc;
+            }
+        } else {
+            for (csrc = (const char *)src + n, cdst = (char *)dst + n, n++; --n;) {
+                *--cdst = *--csrc;
+            }
         }
     }
+
+    return dst;
+}
+
+void *memchr(const void *ptr, int ch, size_t count) {
+    const u8 *p;
+    unsigned long v = (ch & 0xff);
+
+    for (p = (u8 *)ptr - 1, count++; --count;) {
+        if ((*++p & 0xff) == v) {
+            return (void *)p;
+        }
+    }
+
     return 0;
 }
 
-s32 __memrchr(u32 arg0, u32 arg1, u32 arg2) {
-    u32 v1;
+void *__memrchr(const void *ptr, int ch, size_t count) {
+    const u8 *p;
+    unsigned long v = (ch & 0xff);
 
-    arg1 = (u8)arg1;
-    arg0 += arg2;
-    arg2++;
-    while (--arg2 != 0) {
-        arg0--;
-        if (*(u8 *)arg0 == arg1) {
-            return arg0;
+    for (p = (u8 *)ptr + count, count++; --count;) {
+        if (*--p == v) {
+            return (void *)p;
         }
     }
+
     return 0;
 }
 
-s32 memcmp(u32 arg0, u32 arg1, u32 arg2) {
-    u8 *v0;
-    u8 *v1;
-    u32 v2;
+int memcmp(const void *lhs, const void *rhs, size_t count) {
+    const u8 *p1;
+    const u8 *p2;
 
-    v0 = (u8 *)arg0 - 1;
-    v1 = (u8 *)arg1 - 1;
-    v2 = arg2 + 1;
-    /* Loop enters at the bottom test in the retail control flow. */
-    goto test;
-loop:
-    if (*++v0 != *++v1) {
-        if (*v0 < *v1) {
-            return -1;
+    for (p1 = (const u8 *)lhs - 1, p2 = (const u8 *)rhs - 1, count++; --count;) {
+        if (*++p1 != *++p2) {
+            return (*p1 < *p2) ? -1 : +1;
         }
-        return 1;
     }
-test:
-    if (--v2 != 0) {
-        /* Loop back to the body after the retail bottom-test branch. */
-        goto loop;
-    }
+
     return 0;
 }

@@ -80,24 +80,22 @@ AnsiFile *__find_unopened_file(void);
 
 AnsiFile *__find_unopened_file(void) {
     AnsiFile *file;
-    AnsiFile *created;
     AnsiFile *last;
 
     file = __files[2].next_file;
     while (file != 0) {
-        if (!(file->mode.file_kind != 0)) {
+        if (file->mode.file_kind == 0) {
             return file;
-        } else {
-            last = file;
-            file = file->next_file;
         }
+        last = file;
+        file = file->next_file;
     }
-    created = malloc(0x50);
-    if (created != 0) {
-        memset(created, 0, 0x50);
-        created->is_dynamically_allocated = 1;
-        last->next_file = created;
-        return created;
+    file = malloc(sizeof(AnsiFile));
+    if (file != 0) {
+        memset(file, 0, sizeof(AnsiFile));
+        file->is_dynamically_allocated = 1;
+        last->next_file = file;
+        return file;
     }
     return 0;
 }

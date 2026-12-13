@@ -1270,3 +1270,39 @@ profile entry is recorded here for whoever adds it:
 
     "GC/2.0": CLASS_BYTE=0x5EA299, COUNTS=0x5E9B04, AVAIL=0x5E9800, GRAPH=0x5E9858, BLOCKS=0x5E9838,
               OPTAB=0x5BFF48, ALLOC=0x508680, SELECT=0x508900, FINAL=0x434078
+
+## The Japanese C library is built at `-O0` (2026-12-12, lane r14c)
+
+USA and PAL build the Metrowerks C library (MSL) with GC/2.6 `-O4,p -inline auto,deferred -use_lmw_stmw on`. Japan
+builds the same sources with `-O0,p -opt schedule,peephole -inline off,deferred -use_lmw_stmw on`. All 28 units
+match in all three regions from one source, so this is the library's build setting and not a per-file choice.
+The floating-point library (`e_acos.c`, `e_pow.c`, `math_api.c`) and `global_destructor_chain.c` are other
+libraries and are optimized in Japan too.
+
+Evidence in the Japanese code:
+
+- Parameters and locals whose address is taken are reloaded after every store, and globals are read again straight
+  after they are written. No expression is shared between statements.
+- A local that is initialized and never read still gets its store (`zero` in `strncpy`).
+- The small functions that USA inlines (`isdigit`, `__init_uart_console`, `__exit`, `FixBlock_construct`,
+  `get_malloc_pool`, ...) are real functions, and they sit in exactly reversed source order (`deferred`).
+- Both passes named in `-opt` are needed: with scheduling and peephole off, or with `-O4,p`, the sampled files
+  (arith, ctype, alloc, file_io, string, strtoul, rand) do not match in Japan; `-O4,p` gives the USA sizes.
+
+What decides registers and instructions at this setting:
+
+- Saved registers go by use count. Equal counts go by declaration order, first declared highest.
+- An assignment used as a condition or an argument differs from the same assignment as a statement:
+  `if ((c = *++p) == '%')`, `(proc = file->proc) != 0`, `for (i = 0, p = q; ...)`.
+- `a = b = c = 0` is evaluated right to left, and each copy comes from the inner result. The order is visible:
+  `count = value = *chars_scanned = 0` is the only order that fits `__strtoull`.
+- A postfix `++` inside a comma list saves the old value on the stack; a prefix `++` does not.
+- A macro that writes two fields as one comma expression keeps its zero in a saved register. As two statements it
+  uses a volatile one (`FixSubBlock_construct`).
+- `x | 2 | 1` stays two instructions; the compiler does not fold it into `x | 3`.
+- A copy that is never needed still costs a saved register (`result = __flush_buffer()`,
+  `(position = ftell(file)) < 0` with an unsigned `position`).
+- `static` functions are emitted in source position. `static inline` ones are emitted after their first user.
+
+Use this build to check a shared library source. At `-O0` the compiler keeps nearly every choice of the source,
+so a form that matches both here and at `-O4,p` is close to the original text.
