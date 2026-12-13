@@ -1,5 +1,6 @@
 /* Imported data, string literals restored by tools/consolidate/data_strings.py; provenance in state/dataimports/. */
 #include "types.h"
+#include "version.h"
 #include "rel/main_rel/data/lbl_1_data_42A78.h"
 #include "rel/main_rel/data/lbl_1_data_42B94.h"
 #include "rel/main_rel/data/lbl_1_data_42F34.h"
@@ -186,6 +187,7 @@ __declspec(section ".data") char lbl_1_data_42DC4[180] __attribute__((aligned(4)
     "\203\203\203\205\203\207\203\216\201\347\201\350\000\000\000";
 #pragma explicit_zero_data reset
 
+#if VERSION != VERSION_JPN
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_1_data_42E78[60] __attribute__((aligned(8))) = "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r"
     "\202s\202t\202u\202v\202w\202x\202y\201\347\201\350\000\000\000";
@@ -196,7 +198,9 @@ __declspec(section ".data") char lbl_1_data_42EB4[60] __attribute__((aligned(4))
     "\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230"
     "\202\231\202\232\201\347\201\350\000\000\000";
 #pragma explicit_zero_data reset
+#endif
 
+#if VERSION == VERSION_USA
 #pragma explicit_zero_data on
 __declspec(section ".data") char lbl_1_data_42EF0[68] __attribute__((aligned(8))) = "\201C\201D\201H\201I\201{\201|\201^\201_\201\201\201\203\201\204\201F\201G\201L\201M\201O\201Q"
     "\201b\201i\201j\201m\201n\201o\201p\201\220\201\223\201\224\201\225\201\226\201\227\201\347\201"
@@ -270,9 +274,109 @@ __declspec(section ".data") Data_lbl_1_data_42F34 lbl_1_data_42F34 __attribute__
     0x00000000U
 };
 #pragma explicit_zero_data reset
+#else
+#if VERSION == VERSION_PAL
+/* each language's letters as Shift-JIS full-width characters and as the single-byte characters they
+ * stand for, in the same order (English full-width: lbl_1_data_42E78 and 42EB4) */
+u8 english_upper[29] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ  ";
+u8 english_lower[29] = "abcdefghijklmnopqrstuvwxyz  ";
+u16 german_wide_upper[32] = {
+    0x8260, 0x8261, 0x8262, 0x8263, 0x8264, 0x8265, 0x8266, 0x8267, 0x8268, 0x8269, 0x826A, 0x826B, 0x826C,
+    0x826D, 0x826E, 0x826F, 0x8270, 0x8271, 0x8272, 0x8273, 0x8274, 0x8275, 0x8276, 0x8277, 0x8278, 0x8279,
+    0x86C4, 0x86D6, 0x86DC, 0x81E7, 0x81E8,
+};
+u16 german_wide_lower[34] = {
+    0x8281, 0x8282, 0x8283, 0x8284, 0x8285, 0x8286, 0x8287, 0x8288, 0x8289, 0x828A, 0x828B, 0x828C, 0x828D,
+    0x828E, 0x828F, 0x8290, 0x8291, 0x8292, 0x8293, 0x8294, 0x8295, 0x8296, 0x8297, 0x8298, 0x8299, 0x829A,
+    0x86DF, 0x86E4, 0x86F6, 0x86FC, 0x81E7, 0x81E8,
+};
+u8 german_upper[32] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\xC4\xD6\xDC  ";
+u8 german_lower[33] = "abcdefghijklmnopqrstuvwxyz\xDF\xE4\xF6\xFC  ";
+u16 french_wide_upper[46] = {
+    0x8260, 0x8261, 0x8262, 0x8263, 0x8264, 0x8265, 0x8266, 0x8267, 0x8268, 0x8269, 0x826A, 0x826B, 0x826C,
+    0x826D, 0x826E, 0x826F, 0x8270, 0x8271, 0x8272, 0x8273, 0x8274, 0x8275, 0x8276, 0x8277, 0x8278, 0x8279,
+    0x86C2, 0x86C0, 0x86C4, 0x86C7, 0x86C9, 0x86C8, 0x86CA, 0x86CB, 0x86CE, 0x86CF, 0x86D4, 0x86BD, 0x86D6,
+    0x86D9, 0x86DB, 0x86DC, 0x81E7, 0x81E8,
+};
+u16 french_wide_lower[46] = {
+    0x8281, 0x8282, 0x8283, 0x8284, 0x8285, 0x8286, 0x8287, 0x8288, 0x8289, 0x828A, 0x828B, 0x828C, 0x828D,
+    0x828E, 0x828F, 0x8290, 0x8291, 0x8292, 0x8293, 0x8294, 0x8295, 0x8296, 0x8297, 0x8298, 0x8299, 0x829A,
+    0x86E2, 0x86E0, 0x86E4, 0x86E7, 0x86E9, 0x86E8, 0x86EA, 0x86EB, 0x86EE, 0x86EF, 0x86F4, 0x86BE, 0x86F6,
+    0x86F9, 0x86FB, 0x86FC, 0x81E7, 0x81E8,
+};
+u8 french_upper[45] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\xC2\xC0\xC4\xC7\xC9\xC8\xCA\xCB\xCE\xCF\xD4\xBD\xD6\xD9\xDB\xDC  ";
+u8 french_lower[45] = "abcdefghijklmnopqrstuvwxyz\xE2\xE0\xE4\xE7\xE9\xE8\xEA\xEB\xEE\xEF\xF4\xBE\xF6\xF9\xFB\xFC  ";
+u16 spanish_wide_upper[36] = {
+    0x8260, 0x8261, 0x8262, 0x8263, 0x8264, 0x8265, 0x8266, 0x8267, 0x8268, 0x8269, 0x826A, 0x826B, 0x826C,
+    0x826D, 0x826E, 0x826F, 0x8270, 0x8271, 0x8272, 0x8273, 0x8274, 0x8275, 0x8276, 0x8277, 0x8278, 0x8279,
+    0x86C1, 0x86C9, 0x86CD, 0x86D1, 0x86D3, 0x86DA, 0x86DC, 0x81E7, 0x81E8,
+};
+u16 spanish_wide_lower[36] = {
+    0x8281, 0x8282, 0x8283, 0x8284, 0x8285, 0x8286, 0x8287, 0x8288, 0x8289, 0x828A, 0x828B, 0x828C, 0x828D,
+    0x828E, 0x828F, 0x8290, 0x8291, 0x8292, 0x8293, 0x8294, 0x8295, 0x8296, 0x8297, 0x8298, 0x8299, 0x829A,
+    0x86E1, 0x86E9, 0x86ED, 0x86F1, 0x86F3, 0x86FA, 0x86FC, 0x81E7, 0x81E8,
+};
+u8 spanish_upper[36] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\xC1\xC9\xCD\xD1\xD3\xDA\xDC  ";
+u8 spanish_lower[36] = "abcdefghijklmnopqrstuvwxyz\xE1\xE9\xED\xF1\xF3\xFA\xFC  ";
+u16 italian_wide_upper[36] = {
+    0x8260, 0x8261, 0x8262, 0x8263, 0x8264, 0x8265, 0x8266, 0x8267, 0x8268, 0x8269, 0x826A, 0x826B, 0x826C,
+    0x826D, 0x826E, 0x826F, 0x8270, 0x8271, 0x8272, 0x8273, 0x8274, 0x8275, 0x8276, 0x8277, 0x8278, 0x8279,
+    0x86C0, 0x86C8, 0x86C9, 0x86CC, 0x86D2, 0x86D9, 0x81E7, 0x81E8,
+};
+u16 italian_wide_lower[36] = {
+    0x8281, 0x8282, 0x8283, 0x8284, 0x8285, 0x8286, 0x8287, 0x8288, 0x8289, 0x828A, 0x828B, 0x828C, 0x828D,
+    0x828E, 0x828F, 0x8290, 0x8291, 0x8292, 0x8293, 0x8294, 0x8295, 0x8296, 0x8297, 0x8298, 0x8299, 0x829A,
+    0x86E0, 0x86E8, 0x86E9, 0x86EC, 0x86F2, 0x86F9, 0x81E7, 0x81E8,
+};
+u8 italian_upper[35] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\xC0\xC8\xC9\xCC\xD2\xD9  ";
+u8 italian_lower[35] = "abcdefghijklmnopqrstuvwxyz\xE0\xE8\xE9\xEC\xF2\xF9  ";
+u16 wide_symbols[32] = {
+    0x8143, 0x8144, 0x8148, 0x8149, 0x817B, 0x817C, 0x815E, 0x815F, 0x8181, 0x8183, 0x8184, 0x8146, 0x8147,
+    0x814C, 0x814D, 0x814F, 0x8151, 0x8162, 0x8169, 0x816A, 0x816D, 0x816E, 0x816F, 0x8170, 0x8190, 0x8193,
+    0x8194, 0x8195, 0x8196, 0x8197, 0x8140,
+};
+u16 wide_digits[12] = {
+    0x824F, 0x8250, 0x8251, 0x8252, 0x8253, 0x8254, 0x8255, 0x8256, 0x8257, 0x8258,
+};
+u8 ascii_symbols[33] = ",.?!+-/\\=<>:;'`^_|()[]{}$%#&*@  ";
+u8 ascii_digits[11] = "0123456789";
+#endif
+/* {text, characters} of the four letter pages of a language */
+typedef struct {
+    struct {
+        char *text;
+        s32 count;
+    } page[4];
+    s32 page_count;
+} NamePages;
+
+NamePages name_pages_japanese = {
+    {{lbl_1_data_42C44, 64}, {lbl_1_data_42CC8, 38}, {lbl_1_data_42D18, 85}, {lbl_1_data_42DC4, 88}}, 4,
+};
+#if VERSION == VERSION_PAL
+NamePages name_pages_english = {
+    {{lbl_1_data_42E78, 28}, {lbl_1_data_42EB4, 28}, {(char *)wide_symbols, 31}, {(char *)wide_digits, 10}}, 4,
+};
+NamePages name_pages_german = {
+    {{(char *)german_wide_upper, 31}, {(char *)german_wide_lower, 32}, {(char *)wide_symbols, 31}, {(char *)wide_digits, 10}}, 4,
+};
+NamePages name_pages_french = {
+    {{(char *)french_wide_upper, 44}, {(char *)french_wide_lower, 44}, {(char *)wide_symbols, 31}, {(char *)wide_digits, 10}}, 4,
+};
+NamePages name_pages_spanish = {
+    {{(char *)spanish_wide_upper, 35}, {(char *)spanish_wide_lower, 35}, {(char *)wide_symbols, 31}, {(char *)wide_digits, 10}}, 4,
+};
+NamePages name_pages_italian = {
+    {{(char *)italian_wide_upper, 34}, {(char *)italian_wide_lower, 34}, {(char *)wide_symbols, 31}, {(char *)wide_digits, 10}}, 4,
+};
+#endif
+char name_entry_empty[] = "";
+char name_entry_format[] = "%s";
+char name_entry_dec_format[] = "name_entry_name DEC: %s\n";
+#endif
 
 #pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_1_data_43410 lbl_1_data_43410 __attribute__((aligned(8))) = {
+__declspec(section ".data") Data_lbl_1_data_43410 lbl_1_data_43410 __attribute__((aligned(VERSION_SELECT(8, 4, 8)))) = {
     (u8 *)"4skin",
     (u8 *)"69",
     (u8 *)"anal",
@@ -407,7 +511,7 @@ __declspec(section ".data") Data_lbl_1_data_43410 lbl_1_data_43410 __attribute__
 #pragma explicit_zero_data reset
 
 #pragma explicit_zero_data on
-__declspec(section ".data") Data_lbl_1_data_43C28 lbl_1_data_43C28 __attribute__((aligned(8))) = {
+__declspec(section ".data") Data_lbl_1_data_43C28 lbl_1_data_43C28 __attribute__((aligned(VERSION_SELECT(8, 4, 8)))) = {
     0x82ED82EAU,
     0x82DF0000U,
     (u8 *)"\202\240\202\250\202\251\202\361\000\000\000",
@@ -555,7 +659,9 @@ __declspec(section ".data") Data_lbl_1_data_43C28 lbl_1_data_43C28 __attribute__
     (u8 *)"\202\353\202\361\202\317\202\350\000\000\000",
     (u8 *)"\202\355\202\254\202\310\000",
     (u8 *)&lbl_1_data_43C28,
+#if VERSION != VERSION_PAL
     0x00000000U
+#endif
 };
 #pragma explicit_zero_data reset
 
