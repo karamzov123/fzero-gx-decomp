@@ -921,46 +921,42 @@ for(j=first;j<=end;j++) {
         break;
     }
     case 9: {
-        s32 selector, first, value, op, end;
-        u32 notmask,notvalue;
-        s32 i;
         u32 mask;
+        s32 selector, first, op, value, end;
         selector=arg1->unk_4; op=arg1->unk_8; value=arg1->unk_C;
         if(selector==99) {end=lbl_7_bss_1998-1;first=0;}
         else if(selector==98) {end=lbl_7_bss_1998-1;first=1;}
         else {end=selector;first=selector;}
-        mask=0x80000000U>>value; notvalue=~value; notmask=~mask;
+        mask=0x80000000U>>value;
         for(i=first;i<=end;i++) {
             ActionCar *car=(ActionCar *)fn_1_86254(i);
             switch(op) {
             case 0: car->flags=value; break;
             case 1: car->flags|=mask; break;
-            case 2: car->flags&=notmask; break;
+            case 2: car->flags&=~mask; break;
             case 3: car->flags|=value; break;
-            case 4: car->flags&=notvalue; break;
+            case 4: car->flags&=~value; break;
             default: OSReport("Action Error\n"); break;
             }
         }
         break;
     }
     case 10: {
-        s32 selector, first, value, op, end;
-        u32 notmask,notvalue;
-        s32 i;
         u32 mask;
+        s32 selector, first, op, value, end;
         selector=arg1->unk_4; op=arg1->unk_8; value=arg1->unk_C;
         if(selector==99) {end=lbl_7_bss_1998-1;first=0;}
         else if(selector==98) {end=lbl_7_bss_1998-1;first=1;}
         else {end=selector;first=selector;}
-        mask=0x80000000U>>value; notvalue=~value; notmask=~mask;
+        mask=0x80000000U>>value;
         for(i=first;i<=end;i++) {
             Racer *racer=(Racer *)fn_1_868C0(i);
             switch(op) {
             case 0: racer->flags390=value; break;
             case 1: racer->flags390|=mask; break;
-            case 2: racer->flags390&=notmask; break;
+            case 2: racer->flags390&=~mask; break;
             case 3: racer->flags390|=value; break;
-            case 4: racer->flags390&=notvalue; break;
+            case 4: racer->flags390&=~value; break;
             default: OSReport("Action Error\n"); break;
             }
         }
