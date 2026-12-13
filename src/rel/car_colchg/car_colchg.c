@@ -439,6 +439,16 @@ void colchg_chgcol_init(void) {
 /* fzgx:end colchg_chgcol_init */
 
 /* fzgx:begin fn_9_AF0 */
+/* Splits an RGBA word into its R, G and B channels; returns the array.
+ * REVIEW NOTE: inferred helper, inlined at its only call. Retail forms the array's address before the three stores and
+ * keeps it for the print loop; assigning the array to the pointer directly gives 5 other rows. */
+static inline s16 *colchg_unpack_color(s16 *rgb, u32 color) {
+    rgb[0] = color >> 24;
+    rgb[1] = (color >> 16) & 0xFF;
+    rgb[2] = (color >> 8) & 0xFF;
+    return rgb;
+}
+
 // Channel editor: pick R/G/B with left/right, change it with up/down, write it back into the entry.
 void fn_9_AF0(void) {
     s16 rgb[3];
@@ -469,12 +479,7 @@ void fn_9_AF0(void) {
             lbl_9_bss_8->channel = value > 2 ? 0 : value < 0 ? 2 : value;
         }
         color = entries[lbl_9_bss_8->color].color;
-        /* WARNING: compiler-diff device, not original code (comma expression keeps chan a separate pointer) */
-        chan = (0, rgb); // the comma keeps chan its own pointer; `chan = rgb` is folded into rgb
-
-        rgb[0] = color >> 24;
-        rgb[1] = (color >> 16) & 0xFF;
-        rgb[2] = (color >> 8) & 0xFF;
+        chan = colchg_unpack_color(rgb, color);
         if (PAD_BIT(lbl_1_bss_D58.unk_10, 0) || PAD_BIT(lbl_1_bss_D58.unk_12, 0)) {
             step = -1;
         }
