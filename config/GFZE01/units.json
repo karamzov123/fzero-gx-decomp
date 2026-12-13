@@ -4046,7 +4046,7 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_800566F0.c",
+    "source": "dol/adx/lsc_crs.c",
     "symbols": [
       "fn_800566F0",
       "fn_80056710"

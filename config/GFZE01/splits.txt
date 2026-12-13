@@ -450,7 +450,7 @@ dol/adx/adx_fini.c:
 	.rodata     start:0x80091220 end:0x80091258 align:4
 	.bss        start:0x80186630 end:0x80186FA8 align:8
 
-dol/fn_800566F0.c:
+dol/adx/lsc_crs.c:
 	.text       start:0x800566F0 end:0x80056730 align:4
 
 dol/adx/lsc.c:

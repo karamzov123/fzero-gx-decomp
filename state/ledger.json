@@ -30298,7 +30298,7 @@
   {
    "symbol": "fn_800566F0",
    "module": "main",
-   "unit": "dol/fn_800566F0.c",
+   "unit": "dol/adx/lsc_crs.c",
    "addr": 2147837680,
    "size": 32,
    "status": "matched",
@@ -30315,7 +30315,7 @@
   {
    "symbol": "fn_80056710",
    "module": "main",
-   "unit": "dol/fn_800566F0.c",
+   "unit": "dol/adx/lsc_crs.c",
    "addr": 2147837712,
    "size": 32,
    "status": "matched",
