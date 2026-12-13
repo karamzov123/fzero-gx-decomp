@@ -311,6 +311,8 @@ break;
 }
 }
 
+/* WARNING: compiler-diff device, not original code: opt_common_subs off. Without it 33 rows of fn_1_1018BC
+ * differ, all register numbers (28 when the state object is used directly instead of through st). */
 #pragma opt_common_subs off
 void fn_1_1018BC(void) {
     fn_1_1018BC_State *st = (fn_1_1018BC_State *)&lbl_1_bss_85250;
