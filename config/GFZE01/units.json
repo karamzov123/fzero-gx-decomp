@@ -15688,12 +15688,26 @@
       "fn_4_D878"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": "GC/1.3.2",
     "extra_cflags": [
       "-fp_contract",
       "off"
-    ]
+    ],
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "0xE1E0",
+        ".rodata": "0xC1C",
+        ".data": "0x1AD8",
+        ".bss": "0x5686"
+      },
+      "GFZP01": {
+        ".text": "0xE6B0",
+        ".rodata": "0x1114",
+        ".data": "0x6FEC",
+        ".bss": "0x5696"
+      }
+    }
   },
   {
     "module": "pilotpoint",
