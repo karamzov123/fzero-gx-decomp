@@ -5342,7 +5342,7 @@
       "lib": "runtime"
     },
     {
-      "file": "w_exp.c",
+      "file": "w_log10.c",
       "text": [
         "80088578",
         "80088598"

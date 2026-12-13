@@ -522,7 +522,7 @@ dol/runtime/w_acos.c:
 dol/runtime/w_log.c:
 	.text       start:0x80088558 end:0x80088578 align:4
 
-dol/fn_80088578.c:
+dol/runtime/w_log10.c:
 	.text       start:0x80088578 end:0x80088598 align:4
 
 dol/fn_80088598.c:
