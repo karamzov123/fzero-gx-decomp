@@ -491,7 +491,7 @@
   },
   {
     "module": "interview",
-    "source": "rel/interview/fn_17_1794.c",
+    "source": "rel/interview/interview.c",
     "symbols": [
       "_prolog",
       "_epilog",
@@ -580,7 +580,6 @@
       "-fp_contract",
       "off"
     ],
-    "tu": "rel/interview/interview.c",
     "split_next_for": {
       "GFZP01": {
         ".text": "0x9CA0",
