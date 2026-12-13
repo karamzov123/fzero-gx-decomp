@@ -1,4 +1,5 @@
 #include "types.h"
+#include "version.h"
 #include "rel/main_rel/archive_load.h"
 #include "game/main_rel/parts.h"
 #include "rel/main_rel/part_display.h"
@@ -118,8 +119,184 @@ extern u32 fn_1_155F7C(void);
 extern u8 lbl_1_rodata_A894[1800];
 
 
+/* fzgx:begin fn_1_14A00C noprologue */
+#include "types.h"
+#include "version.h"
+
+extern s32 lbl_1_bss_8E520;
+extern u8 lbl_1_bss_8E524;
+
+#if VERSION == VERSION_PAL
+/* the TU's .data from its start (lbl_1_data_42878). Each language has its letters as Shift-JIS full-width
+ * characters and as the single-byte characters they stand for, in the same order; the link binds them to the
+ * retail tables */
+char fzgx_obj_lbl_1_data_42878[4] = "NON";
+u8 fzgx_pool_gap_4[0x5FC] = {1};
+u16 english_wide_upper[30] = {
+    0x8260, 0x8261, 0x8262, 0x8263, 0x8264, 0x8265, 0x8266, 0x8267, 0x8268, 0x8269, 0x826A, 0x826B, 0x826C,
+    0x826D, 0x826E, 0x826F, 0x8270, 0x8271, 0x8272, 0x8273, 0x8274, 0x8275, 0x8276, 0x8277, 0x8278, 0x8279,
+    0x81E7, 0x81E8,
+};
+u16 english_wide_lower[30] = {
+    0x8281, 0x8282, 0x8283, 0x8284, 0x8285, 0x8286, 0x8287, 0x8288, 0x8289, 0x828A, 0x828B, 0x828C, 0x828D,
+    0x828E, 0x828F, 0x8290, 0x8291, 0x8292, 0x8293, 0x8294, 0x8295, 0x8296, 0x8297, 0x8298, 0x8299, 0x829A,
+    0x81E7, 0x81E8,
+};
+u8 english_upper[29] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ  ";
+u8 english_lower[29] = "abcdefghijklmnopqrstuvwxyz  ";
+u16 german_wide_upper[32] = {
+    0x8260, 0x8261, 0x8262, 0x8263, 0x8264, 0x8265, 0x8266, 0x8267, 0x8268, 0x8269, 0x826A, 0x826B, 0x826C,
+    0x826D, 0x826E, 0x826F, 0x8270, 0x8271, 0x8272, 0x8273, 0x8274, 0x8275, 0x8276, 0x8277, 0x8278, 0x8279,
+    0x86C4, 0x86D6, 0x86DC, 0x81E7, 0x81E8,
+};
+u16 german_wide_lower[34] = {
+    0x8281, 0x8282, 0x8283, 0x8284, 0x8285, 0x8286, 0x8287, 0x8288, 0x8289, 0x828A, 0x828B, 0x828C, 0x828D,
+    0x828E, 0x828F, 0x8290, 0x8291, 0x8292, 0x8293, 0x8294, 0x8295, 0x8296, 0x8297, 0x8298, 0x8299, 0x829A,
+    0x86DF, 0x86E4, 0x86F6, 0x86FC, 0x81E7, 0x81E8,
+};
+u8 german_upper[32] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\xC4\xD6\xDC  ";
+u8 german_lower[33] = "abcdefghijklmnopqrstuvwxyz\xDF\xE4\xF6\xFC  ";
+u16 french_wide_upper[46] = {
+    0x8260, 0x8261, 0x8262, 0x8263, 0x8264, 0x8265, 0x8266, 0x8267, 0x8268, 0x8269, 0x826A, 0x826B, 0x826C,
+    0x826D, 0x826E, 0x826F, 0x8270, 0x8271, 0x8272, 0x8273, 0x8274, 0x8275, 0x8276, 0x8277, 0x8278, 0x8279,
+    0x86C2, 0x86C0, 0x86C4, 0x86C7, 0x86C9, 0x86C8, 0x86CA, 0x86CB, 0x86CE, 0x86CF, 0x86D4, 0x86BD, 0x86D6,
+    0x86D9, 0x86DB, 0x86DC, 0x81E7, 0x81E8,
+};
+u16 french_wide_lower[46] = {
+    0x8281, 0x8282, 0x8283, 0x8284, 0x8285, 0x8286, 0x8287, 0x8288, 0x8289, 0x828A, 0x828B, 0x828C, 0x828D,
+    0x828E, 0x828F, 0x8290, 0x8291, 0x8292, 0x8293, 0x8294, 0x8295, 0x8296, 0x8297, 0x8298, 0x8299, 0x829A,
+    0x86E2, 0x86E0, 0x86E4, 0x86E7, 0x86E9, 0x86E8, 0x86EA, 0x86EB, 0x86EE, 0x86EF, 0x86F4, 0x86BE, 0x86F6,
+    0x86F9, 0x86FB, 0x86FC, 0x81E7, 0x81E8,
+};
+u8 french_upper[45] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\xC2\xC0\xC4\xC7\xC9\xC8\xCA\xCB\xCE\xCF\xD4\xBD\xD6\xD9\xDB\xDC  ";
+u8 french_lower[45] = "abcdefghijklmnopqrstuvwxyz\xE2\xE0\xE4\xE7\xE9\xE8\xEA\xEB\xEE\xEF\xF4\xBE\xF6\xF9\xFB\xFC  ";
+u16 spanish_wide_upper[36] = {
+    0x8260, 0x8261, 0x8262, 0x8263, 0x8264, 0x8265, 0x8266, 0x8267, 0x8268, 0x8269, 0x826A, 0x826B, 0x826C,
+    0x826D, 0x826E, 0x826F, 0x8270, 0x8271, 0x8272, 0x8273, 0x8274, 0x8275, 0x8276, 0x8277, 0x8278, 0x8279,
+    0x86C1, 0x86C9, 0x86CD, 0x86D1, 0x86D3, 0x86DA, 0x86DC, 0x81E7, 0x81E8,
+};
+u16 spanish_wide_lower[36] = {
+    0x8281, 0x8282, 0x8283, 0x8284, 0x8285, 0x8286, 0x8287, 0x8288, 0x8289, 0x828A, 0x828B, 0x828C, 0x828D,
+    0x828E, 0x828F, 0x8290, 0x8291, 0x8292, 0x8293, 0x8294, 0x8295, 0x8296, 0x8297, 0x8298, 0x8299, 0x829A,
+    0x86E1, 0x86E9, 0x86ED, 0x86F1, 0x86F3, 0x86FA, 0x86FC, 0x81E7, 0x81E8,
+};
+u8 spanish_upper[36] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\xC1\xC9\xCD\xD1\xD3\xDA\xDC  ";
+u8 spanish_lower[36] = "abcdefghijklmnopqrstuvwxyz\xE1\xE9\xED\xF1\xF3\xFA\xFC  ";
+u16 italian_wide_upper[36] = {
+    0x8260, 0x8261, 0x8262, 0x8263, 0x8264, 0x8265, 0x8266, 0x8267, 0x8268, 0x8269, 0x826A, 0x826B, 0x826C,
+    0x826D, 0x826E, 0x826F, 0x8270, 0x8271, 0x8272, 0x8273, 0x8274, 0x8275, 0x8276, 0x8277, 0x8278, 0x8279,
+    0x86C0, 0x86C8, 0x86C9, 0x86CC, 0x86D2, 0x86D9, 0x81E7, 0x81E8,
+};
+u16 italian_wide_lower[36] = {
+    0x8281, 0x8282, 0x8283, 0x8284, 0x8285, 0x8286, 0x8287, 0x8288, 0x8289, 0x828A, 0x828B, 0x828C, 0x828D,
+    0x828E, 0x828F, 0x8290, 0x8291, 0x8292, 0x8293, 0x8294, 0x8295, 0x8296, 0x8297, 0x8298, 0x8299, 0x829A,
+    0x86E0, 0x86E8, 0x86E9, 0x86EC, 0x86F2, 0x86F9, 0x81E7, 0x81E8,
+};
+u8 italian_upper[35] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\xC0\xC8\xC9\xCC\xD2\xD9  ";
+u8 italian_lower[35] = "abcdefghijklmnopqrstuvwxyz\xE0\xE8\xE9\xEC\xF2\xF9  ";
+u16 wide_symbols[32] = {
+    0x8143, 0x8144, 0x8148, 0x8149, 0x817B, 0x817C, 0x815E, 0x815F, 0x8181, 0x8183, 0x8184, 0x8146, 0x8147,
+    0x814C, 0x814D, 0x814F, 0x8151, 0x8162, 0x8169, 0x816A, 0x816D, 0x816E, 0x816F, 0x8170, 0x8190, 0x8193,
+    0x8194, 0x8195, 0x8196, 0x8197, 0x8140,
+};
+u16 wide_digits[12] = {
+    0x824F, 0x8250, 0x8251, 0x8252, 0x8253, 0x8254, 0x8255, 0x8256, 0x8257, 0x8258,
+};
+u8 ascii_symbols[33] = ",.?!+-/\\=<>:;'`^_|()[]{}$%#&*@  ";
+u8 ascii_digits[11] = "0123456789";
+
+/* the TU's .bss from its start (lbl_1_bss_8E518): the letters of the current language */
+u32 fzgx_obj_lbl_1_bss_8E518 = 0;
+u16 *wide_upper = NULL;
+u16 *wide_lower = NULL;
+u8 *ascii_upper = NULL;
+u8 *ascii_lower = NULL;
+
+extern s32 lbl_801A66B4;
+
+/* Full-width form of a single-byte character in the current language, or NULL (PAL only). */
+char *fn_1_14A87C(u8 *c) {
+    s32 i;
+    s32 upper_count;
+    s32 lower_count;
+
+    switch (lbl_801A66B4) {
+    case 0:
+    default:
+        wide_upper = english_wide_upper;
+        wide_lower = english_wide_lower;
+        ascii_upper = english_upper;
+        ascii_lower = english_lower;
+        upper_count = sizeof(english_upper);
+        lower_count = sizeof(english_lower);
+        break;
+    case 1:
+        wide_upper = german_wide_upper;
+        wide_lower = german_wide_lower;
+        ascii_upper = german_upper;
+        ascii_lower = german_lower;
+        upper_count = sizeof(german_upper);
+        lower_count = sizeof(german_lower);
+        break;
+    case 2:
+        wide_upper = french_wide_upper;
+        wide_lower = french_wide_lower;
+        ascii_upper = french_upper;
+        ascii_lower = french_lower;
+        upper_count = sizeof(french_upper);
+        lower_count = sizeof(french_lower);
+        break;
+    case 3:
+        wide_upper = spanish_wide_upper;
+        wide_lower = spanish_wide_lower;
+        ascii_upper = spanish_upper;
+        ascii_lower = spanish_lower;
+        upper_count = sizeof(spanish_upper);
+        lower_count = sizeof(spanish_lower);
+        break;
+    case 4:
+        wide_upper = italian_wide_upper;
+        wide_lower = italian_wide_lower;
+        ascii_upper = italian_upper;
+        ascii_lower = italian_lower;
+        upper_count = sizeof(italian_upper);
+        lower_count = sizeof(italian_lower);
+        break;
+    }
+
+    for (i = 0; i < upper_count; i++) {
+        if (*c == ascii_upper[i]) {
+            return (char *)&wide_upper[i];
+        }
+    }
+    for (i = 0; i < lower_count; i++) {
+        if (*c == ascii_lower[i]) {
+            return (char *)&wide_lower[i];
+        }
+    }
+    for (i = 0; i < (s32)sizeof(ascii_symbols); i++) {
+        if (*c == ascii_symbols[i]) {
+            return (char *)&wide_symbols[i];
+        }
+    }
+    for (i = 0; i < (s32)sizeof(ascii_digits); i++) {
+        if (*c == ascii_digits[i]) {
+            return (char *)&wide_digits[i];
+        }
+    }
+    return NULL;
+}
+#endif
+
+void fn_1_14A00C(void) {
+    lbl_1_bss_8E520 = 1;
+    lbl_1_bss_8E524 = 0xff;
+}
+/* fzgx:end fn_1_14A00C */
+
 /* fzgx:begin fn_1_14A028 noprologue */
 #include "types.h"
+#include "version.h"
 
 extern u8 lbl_1_bss_38200;
 extern u16 lbl_1_bss_50EC[10];
@@ -143,6 +320,9 @@ extern Obj3C30 lbl_1_bss_3C30;
 
 typedef struct {
     u32 unk_0;
+#if VERSION == VERSION_PAL
+    void *name_tables[4]; /* full-width and ASCII letters of the language, upper and lower case */
+#endif
     u8 unk_4;
     u8 unk_5;
     u8 pad_6[6];
@@ -212,9 +392,10 @@ void fn_1_14A028(void) {
 
 /* fzgx:begin fn_1_14A17C noprologue */
 #include "types.h"
+#include "version.h"
 
 typedef struct {
-    u8 pad_0[0x18];
+    u8 pad_0[VERSION_SELECT(0x18, 0x28, 0x18)]; /* PAL: 16 bytes of language tables at 4 */
     f32 unk_18;
     f32 unk_1c;
     u32 unk_20;
@@ -317,6 +498,9 @@ void fn_1_14A284(void) {
 /* fzgx:begin fn_1_14A328 */
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 u32 fzgx_obj_lbl_1_bss_8E518;
+#if VERSION == VERSION_PAL
+void *name_tables[4]; /* full-width and ASCII letters of the language, upper and lower case */
+#endif
 u8 lbl_1_bss_8E518__fzgx_offset_4;
 u8 fzgx_obj_lbl_1_bss_8E51D;
 u16 fzgx_pool_lbl_1_bss_8E518_gap_8E51E;
@@ -345,6 +529,9 @@ u32 lbl_1_bss_8E548__fzgx_offset_4;
 static void fzgx_bss_layout(void) {
     volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
     s = *(u8 *)&fzgx_obj_lbl_1_bss_8E518;
+#if VERSION == VERSION_PAL
+    s = *(u8 *)&name_tables;
+#endif
     s = lbl_1_bss_8E518__fzgx_offset_4;
     s = fzgx_obj_lbl_1_bss_8E51D;
     s = *(u8 *)&fzgx_pool_lbl_1_bss_8E518_gap_8E51E;
@@ -627,7 +814,11 @@ void fn_1_14A9CC(void) {
 typedef double f64;
 
 #pragma section code_type ".fzgxpool"
-static const u32 fn_1_14A9D0_fzgx_pool_table1[95] = {0x82A082A2, 0x82A482A6, 0x82A882A9, 0x82AB82AD, 0x82AF82B1, 0x82B382B5, 0x82B782B9, 0x82BB82BD, 0x82BF82C2, 0x82C482C6, 0x82C882C9, 0x82CA82CB, 0x82CC82CD, 0x82D082D3, 0x82D682D9, 0x82DC82DD, 0x82DE82DF, 0x82E082E2, 0x82E482E6, 0x82E782E8, 0x82E982EA, 0x82EB82ED, 0x82EE82EF, 0x82F082F1, 0x82A482AA, 0x82AC82AE, 0x82B082B2, 0x82B482B6, 0x82B882BA, 0x82BC82BE, 0x82C082C3, 0x82C582C7, 0x82CE82D1, 0x82D482D7, 0x82DA82CF, 0x82D282D5, 0x82D882DB, 0x829F82A1, 0x82A382A5, 0x82A782C1, 0x82E182E3, 0x82E582EC, 0x00000000, 0x83418343, 0x83458347, 0x8349834A, 0x834C834E, 0x83508352, 0x83548356, 0x8358835A, 0x835C835E, 0x83608363, 0x83658367, 0x8369836A, 0x836B836C, 0x836D836E, 0x83718374, 0x8377837A, 0x837D837E, 0x83808381, 0x83828384, 0x83868388, 0x8389838A, 0x838B838C, 0x838D838F, 0x83908391, 0x83928393, 0x8394834B, 0x834D834F, 0x83518353, 0x83558357, 0x8359835B, 0x835D835F, 0x83618364, 0x83668368, 0x836F8372, 0x83758378, 0x837B8370, 0x83738376, 0x8379837C, 0x83408342, 0x83448346, 0x83488362, 0x83838385, 0x8387838E, 0x00000000, 0x81968196, 0x81960000, 0x83478374, 0x835B838D, 0x00000000, 0x8265817C, 0x82798264, 0x8271826E, 0x00000000}; /* fzgx-allow: A1 retail pool bytes */
+static const u32 fn_1_14A9D0_fzgx_pool_table1[VERSION_SELECT(95, 95, 91)] = {0x82A082A2, 0x82A482A6, 0x82A882A9, 0x82AB82AD, 0x82AF82B1, 0x82B382B5, 0x82B782B9, 0x82BB82BD, 0x82BF82C2, 0x82C482C6, 0x82C882C9, 0x82CA82CB, 0x82CC82CD, 0x82D082D3, 0x82D682D9, 0x82DC82DD, 0x82DE82DF, 0x82E082E2, 0x82E482E6, 0x82E782E8, 0x82E982EA, 0x82EB82ED, 0x82EE82EF, 0x82F082F1, 0x82A482AA, 0x82AC82AE, 0x82B082B2, 0x82B482B6, 0x82B882BA, 0x82BC82BE, 0x82C082C3, 0x82C582C7, 0x82CE82D1, 0x82D482D7, 0x82DA82CF, 0x82D282D5, 0x82D882DB, 0x829F82A1, 0x82A382A5, 0x82A782C1, 0x82E182E3, 0x82E582EC, 0x00000000, 0x83418343, 0x83458347, 0x8349834A, 0x834C834E, 0x83508352, 0x83548356, 0x8358835A, 0x835C835E, 0x83608363, 0x83658367, 0x8369836A, 0x836B836C, 0x836D836E, 0x83718374, 0x8377837A, 0x837D837E, 0x83808381, 0x83828384, 0x83868388, 0x8389838A, 0x838B838C, 0x838D838F, 0x83908391, 0x83928393, 0x8394834B, 0x834D834F, 0x83518353, 0x83558357, 0x8359835B, 0x835D835F, 0x83618364, 0x83668368, 0x836F8372, 0x83758378, 0x837B8370, 0x83738376, 0x8379837C, 0x83408342, 0x83448346, 0x83488362, 0x83838385, 0x8387838E, 0x00000000, 0x81968196, 0x81960000, 0x83478374, 0x835B838D, 0x00000000,
+#if VERSION != VERSION_JPN
+    0x8265817C, 0x82798264, 0x8271826E, 0x00000000
+#endif
+}; /* fzgx-allow: A1 retail pool bytes */
 __declspec(section ".fzgxpool") static void fn_1_14A9D0_fzgx_pool_keep1(void) { const u32 *volatile cp; cp = fn_1_14A9D0_fzgx_pool_table1; } /* fzgx-allow: S2 pool primer sink */
 __declspec(section ".fzgxpool") static void fn_1_14A9D0_fzgx_pool_prime2(void) {
 volatile f32 s; volatile f64 d; /* fzgx-allow: S2 pool primer sinks */
@@ -646,7 +837,7 @@ static const u32 fn_1_14A9D0_fzgx_pool_table3[1] = {0x00000000}; /* fzgx-allow: 
 __declspec(section ".fzgxpool") static void fn_1_14A9D0_fzgx_pool_keep3(void) { const u32 *volatile cp; cp = fn_1_14A9D0_fzgx_pool_table3; } /* fzgx-allow: S2 pool primer sink */
 #pragma section code_type ".text"
 struct fn_1_14A9D0_lbl_1_bss_8E518 {
-u8 pad_0[0x4];
+u8 pad_0[VERSION_SELECT(0x4, 0x14, 0x4)]; /* PAL: 16 bytes of language tables at 4 */
 u8 unk_4;
 u8 pad_5[0xB];
 u32 unk_10;
@@ -820,6 +1011,9 @@ extern void qsort(void *arg0, u32 arg1, s32 arg2, void *callback);
 
 /* file-scope objects of the retail TU (from a matched sibling), in retail order: MWCC addresses them off one section base */
 u32 fzgx_obj_lbl_1_bss_8E518;
+#if VERSION == VERSION_PAL
+void *name_tables[4]; /* full-width and ASCII letters of the language, upper and lower case */
+#endif
 u8 lbl_1_bss_8E518__fzgx_offset_4;
 u8 fzgx_obj_lbl_1_bss_8E51D;
 u16 fzgx_pool_lbl_1_bss_8E518_gap_8E51E;
@@ -858,6 +1052,9 @@ u32 lbl_1_bss_8E570__fzgx_offset_20;
 static void fn_1_14AED4_fzgx_bss_layout(void) {
     volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
     s = *(u8 *)&fzgx_obj_lbl_1_bss_8E518;
+#if VERSION == VERSION_PAL
+    s = *(u8 *)&name_tables;
+#endif
     s = lbl_1_bss_8E518__fzgx_offset_4;
     s = fzgx_obj_lbl_1_bss_8E51D;
     s = *(u8 *)&fzgx_pool_lbl_1_bss_8E518_gap_8E51E;
@@ -988,6 +1185,9 @@ void fn_1_14B1BC(void) {
 /* fzgx:begin fn_1_14B1FC */
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 u32 fzgx_obj_lbl_1_bss_8E518;
+#if VERSION == VERSION_PAL
+void *name_tables[4]; /* full-width and ASCII letters of the language, upper and lower case */
+#endif
 u8 lbl_1_bss_8E518__fzgx_offset_4;
 u8 fzgx_obj_lbl_1_bss_8E51D;
 u16 fzgx_pool_lbl_1_bss_8E518_gap_8E51E;
@@ -1026,6 +1226,9 @@ u32 lbl_1_bss_8E570__fzgx_offset_20;
 static void fzgx_bss_layout(void) {
     volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
     s = *(u8 *)&fzgx_obj_lbl_1_bss_8E518;
+#if VERSION == VERSION_PAL
+    s = *(u8 *)&name_tables;
+#endif
     s = lbl_1_bss_8E518__fzgx_offset_4;
     s = fzgx_obj_lbl_1_bss_8E51D;
     s = *(u8 *)&fzgx_pool_lbl_1_bss_8E518_gap_8E51E;
@@ -1230,6 +1433,9 @@ typedef struct {
 
 /* file-scope objects of the retail TU (from a matched sibling), in retail order: MWCC addresses them off one section base */
 u32 fzgx_obj_lbl_1_bss_8E518;
+#if VERSION == VERSION_PAL
+void *name_tables[4]; /* full-width and ASCII letters of the language, upper and lower case */
+#endif
 u8 lbl_1_bss_8E518__fzgx_offset_4;
 u8 fzgx_obj_lbl_1_bss_8E51D;
 u16 fzgx_pool_lbl_1_bss_8E518_gap_8E51E;
@@ -1268,6 +1474,9 @@ u32 lbl_1_bss_8E570__fzgx_offset_20;
 static void fn_1_14B62C_fzgx_bss_layout(void) {
     volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
     s = *(u8 *)&fzgx_obj_lbl_1_bss_8E518;
+#if VERSION == VERSION_PAL
+    s = *(u8 *)&name_tables;
+#endif
     s = lbl_1_bss_8E518__fzgx_offset_4;
     s = fzgx_obj_lbl_1_bss_8E51D;
     s = *(u8 *)&fzgx_pool_lbl_1_bss_8E518_gap_8E51E;
@@ -1405,6 +1614,9 @@ void fn_1_14B8FC(void) {
 /* fzgx:begin fn_1_14B93C */
 /* file-scope objects of the retail TU, in retail order: MWCC addresses them off one section base */
 u8 fzgx_obj_lbl_1_bss_8E518[4];
+#if VERSION == VERSION_PAL
+void *name_tables[4]; /* full-width and ASCII letters of the language, upper and lower case */
+#endif
 u8 lbl_1_bss_8E518__fzgx_offset_4;
 u8 fzgx_obj_lbl_1_bss_8E51D;
 u32 fzgx_obj_lbl_1_bss_8E520;
@@ -1422,6 +1634,9 @@ u8 fzgx_obj_lbl_1_bss_8E548[0x8];
 static void fn_1_14B93C_fzgx_bss_layout(void) {
     volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
     s = *(u8 *)&fzgx_obj_lbl_1_bss_8E518;
+#if VERSION == VERSION_PAL
+    s = *(u8 *)&name_tables;
+#endif
     s = lbl_1_bss_8E518__fzgx_offset_4;
     s = fzgx_obj_lbl_1_bss_8E51D;
     s = *(u8 *)&fzgx_obj_lbl_1_bss_8E520;
@@ -1521,9 +1736,10 @@ void fn_1_14BC3C(void) {
 
 /* fzgx:begin fn_1_14BC40 noprologue */
 #include "types.h"
+#include "version.h"
 
 typedef struct {
-    u8 pad_0[0x10];
+    u8 pad_0[VERSION_SELECT(0x10, 0x20, 0x10)]; /* PAL: 16 bytes of language tables at 4 */
     u32 unk_10;
     u8 pad_14[4];
     f32 unk_18;
@@ -1583,9 +1799,13 @@ void fn_1_14BD74(void) {
 
 /* fzgx:begin fn_1_14BD94 noprologue */
 #include "types.h"
+#include "version.h"
 
 typedef struct {
     u32 unk_0;
+#if VERSION == VERSION_PAL
+    void *name_tables[4]; /* full-width and ASCII letters of the language, upper and lower case */
+#endif
     u8 pad_4[0xC];
     u32 unk_10;
     u8 pad_14[4];
@@ -1633,6 +1853,7 @@ void fn_1_14BD94(const u8 *arg0) {
 
 /* fzgx:begin fn_1_14BE30 noprologue */
 #include "types.h"
+#include "version.h"
 
 extern s16 lbl_1_bss_960;
 extern struct fn_1_14BE30_lbl_1_bss_8E518 lbl_1_bss_8E518;
@@ -1641,7 +1862,7 @@ extern u32 fn_1_A2D84(u32);
 extern u32 lbl_801A66A4;
 
 struct fn_1_14BE30_lbl_1_bss_8E518 {
-    u8 pad_0[0x10];
+    u8 pad_0[VERSION_SELECT(0x10, 0x20, 0x10)]; /* PAL: 16 bytes of language tables at 4 */
     u32 unk_10;
     u8 pad_14[0x14];
     u32 unk_28;
@@ -1715,6 +1936,7 @@ void fn_1_14BFB8(void) {
 /* fzgx:begin fn_1_14BFD8 noprologue */
 #include "game/pad.h"
 #include "types.h"
+#include "version.h"
 
 typedef struct InputButtons {
     u16 button;
@@ -1731,6 +1953,9 @@ typedef struct InputPortButtons {
 
 typedef struct {
     u32 unk_0;
+#if VERSION == VERSION_PAL
+    void *name_tables[4]; /* full-width and ASCII letters of the language, upper and lower case */
+#endif
     u8 pad_4[0xC];
     u32 unk_10;
     u8 pad_14[4];
@@ -1882,9 +2107,41 @@ typedef struct {
 } fn_1_14C35C_Table;
 
 
+/* the retail TU's .bss objects this function uses, at their retail offsets */
+u32 fzgx_obj_lbl_1_bss_8E518;
+#if VERSION == VERSION_PAL
+void *name_tables[4]; /* full-width and ASCII letters of the language, upper and lower case */
+#endif
+u32 fzgx_pool_gap_8E51C;
+s32 fzgx_obj_lbl_1_bss_8E520;
+u8 fzgx_pool_gap_8E524[0xC];
+f32 fzgx_obj_lbl_1_bss_8E530;
+u32 fzgx_pool_gap_8E534;
+s32 fzgx_obj_lbl_1_bss_8E538;
+u8 fzgx_pool_gap_8E53C[0xC];
+u8 fzgx_obj_lbl_1_bss_8E548;
+u8 fzgx_pool_gap_8E549;
+u16 fzgx_pool_gap_8E54A;
+u8 fzgx_pool_gap_8E54C[8];
+u32 fzgx_obj_lbl_1_bss_8E554;
+u8 lbl_1_bss_8E554__fzgx_offset_4;
+u8 fzgx_obj_lbl_1_bss_8E559;
+u16 fzgx_pool_gap_8E55A;
+u32 fzgx_pool_gap_8E55C;
+u32 fzgx_obj_lbl_1_bss_8E560;
+s32 lbl_1_bss_8E560__fzgx_offset_4;
+char *lbl_1_bss_8E560__fzgx_offset_8;
+s32 lbl_1_bss_8E560__fzgx_offset_C;
+s32 fzgx_obj_lbl_1_bss_8E570;
+s32 lbl_1_bss_8E570__fzgx_offset_4;
+char lbl_1_bss_8E570__fzgx_offset_8[0x14];
+s32 lbl_1_bss_8E570__fzgx_offset_1C;
+s32 lbl_1_bss_8E570__fzgx_offset_20;
+
 /* the retail TU's .data objects this function uses, at their retail offsets, so MWCC addresses them off one
  * section base; the fzgx_pool_gap_ objects span the retail objects in between */
 char fzgx_obj_lbl_1_data_42878[4] = "NON";
+#if VERSION == VERSION_USA
 u8 fzgx_pool_gap_4[0x5FC] = {1};
 /* Shift-JIS full-width letters, punctuation and digits, two bytes per character */
 u16 fzgx_obj_lbl_1_data_42E78[30] = {
@@ -1922,12 +2179,36 @@ fn_1_14C35C_Table lbl_1_data_42F34__fzgx_offset_B4 = {
      {(char *)fzgx_obj_lbl_1_data_42F34, 0xC}},
     4,
 };
+#elif VERSION == VERSION_PAL
+u8 fzgx_pool_gap_4[0xACC] = {1};
+/* {string, length} tables per language; the strings stay NULL here as above */
+fn_1_14C35C_Table name_pages_japanese = {{{NULL, 0x40}, {NULL, 0x26}, {NULL, 0x55}, {NULL, 0x58}}, 4};
+fn_1_14C35C_Table name_pages_english = {{{NULL, 0x1C}, {NULL, 0x1C}, {NULL, 0x1F}, {NULL, 0xA}}, 4};
+fn_1_14C35C_Table name_pages_german = {{{NULL, 0x1F}, {NULL, 0x20}, {NULL, 0x1F}, {NULL, 0xA}}, 4};
+fn_1_14C35C_Table name_pages_french = {{{NULL, 0x2C}, {NULL, 0x2C}, {NULL, 0x1F}, {NULL, 0xA}}, 4};
+fn_1_14C35C_Table name_pages_spanish = {{{NULL, 0x23}, {NULL, 0x23}, {NULL, 0x1F}, {NULL, 0xA}}, 4};
+fn_1_14C35C_Table name_pages_italian = {{{NULL, 0x22}, {NULL, 0x22}, {NULL, 0x1F}, {NULL, 0xA}}, 4};
+#else
+u8 fzgx_pool_gap_4[0x5FC] = {1};
+/* the {string, length} table; the strings stay NULL here as above */
+fn_1_14C35C_Table name_pages_japanese = {{{NULL, 0x40}, {NULL, 0x26}, {NULL, 0x55}, {NULL, 0x58}}, 4};
+#endif
 
 #pragma section code_type ".fzgxpool"
 static void fzgx_data_layout(void) {
     volatile u8 s;  /* fzgx-allow: S2 layout primer sink */
+#if VERSION != VERSION_USA
+    /* Japan and PAL use the TU's .bss before its .data, the USA the other way round */
+    s = *(u8 *)&fzgx_obj_lbl_1_bss_8E518;
+#if VERSION == VERSION_PAL
+    s = *(u8 *)&name_tables;
+#endif
+    s = *(u8 *)&fzgx_pool_gap_8E51C;
+    s = *(u8 *)&fzgx_obj_lbl_1_bss_8E520;
+#endif
     s = *(u8 *)&fzgx_obj_lbl_1_data_42878;
     s = *(u8 *)&fzgx_pool_gap_4;
+#if VERSION == VERSION_USA
     s = *(u8 *)&fzgx_obj_lbl_1_data_42E78;
     s = *(u8 *)&fzgx_obj_lbl_1_data_42EB4;
     s = *(u8 *)&fzgx_obj_lbl_1_data_42EF0;
@@ -1938,41 +2219,26 @@ static void fzgx_data_layout(void) {
     s = *(u8 *)&lbl_1_data_42F34__fzgx_offset_80;
     s = *(u8 *)&lbl_1_data_42F34__fzgx_offset_90;
     s = *(u8 *)&lbl_1_data_42F34__fzgx_offset_B4;
+#else
+    s = *(u8 *)&name_pages_japanese;
+#endif
+#if VERSION == VERSION_PAL
+    s = *(u8 *)&name_pages_english;
+    s = *(u8 *)&name_pages_german;
+    s = *(u8 *)&name_pages_french;
+    s = *(u8 *)&name_pages_spanish;
+    s = *(u8 *)&name_pages_italian;
+#endif
 }
 #pragma section code_type ".text"
-
-/* the retail TU's .bss objects this function uses, at their retail offsets */
-u32 fzgx_obj_lbl_1_bss_8E518;
-u32 fzgx_pool_gap_8E51C;
-s32 fzgx_obj_lbl_1_bss_8E520;
-u8 fzgx_pool_gap_8E524[0xC];
-f32 fzgx_obj_lbl_1_bss_8E530;
-u32 fzgx_pool_gap_8E534;
-s32 fzgx_obj_lbl_1_bss_8E538;
-u8 fzgx_pool_gap_8E53C[0xC];
-u8 fzgx_obj_lbl_1_bss_8E548;
-u8 fzgx_pool_gap_8E549;
-u16 fzgx_pool_gap_8E54A;
-u8 fzgx_pool_gap_8E54C[8];
-u32 fzgx_obj_lbl_1_bss_8E554;
-u8 lbl_1_bss_8E554__fzgx_offset_4;
-u8 fzgx_obj_lbl_1_bss_8E559;
-u16 fzgx_pool_gap_8E55A;
-u32 fzgx_pool_gap_8E55C;
-u32 fzgx_obj_lbl_1_bss_8E560;
-s32 lbl_1_bss_8E560__fzgx_offset_4;
-char *lbl_1_bss_8E560__fzgx_offset_8;
-s32 lbl_1_bss_8E560__fzgx_offset_C;
-s32 fzgx_obj_lbl_1_bss_8E570;
-s32 lbl_1_bss_8E570__fzgx_offset_4;
-char lbl_1_bss_8E570__fzgx_offset_8[0x14];
-s32 lbl_1_bss_8E570__fzgx_offset_1C;
-s32 lbl_1_bss_8E570__fzgx_offset_20;
 
 #pragma section code_type ".fzgxpool"
 static void fn_1_14C35C_fzgx_bss_layout(void) {
     volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
     s = *(u8 *)&fzgx_obj_lbl_1_bss_8E518;
+#if VERSION == VERSION_PAL
+    s = *(u8 *)&name_tables;
+#endif
     s = *(u8 *)&fzgx_pool_gap_8E51C;
     s = *(u8 *)&fzgx_obj_lbl_1_bss_8E520;
     s = *(u8 *)&fzgx_pool_gap_8E524;
@@ -2001,6 +2267,7 @@ static void fn_1_14C35C_fzgx_bss_layout(void) {
 }
 #pragma section code_type ".text"
 
+#if VERSION == VERSION_USA
 static inline char *fn_1_14C35C_wide(u8 c) {
     u32 i;
 
@@ -2027,19 +2294,34 @@ static inline char *fn_1_14C35C_wide(u8 c) {
     return NULL;
 }
 
+#define FN_1_14C35C_IS_ONE_BYTE(c) ((c) < 0x80)
+#define FN_1_14C35C_WIDE(src) fn_1_14C35C_wide(*(src))
+#elif VERSION == VERSION_PAL
+extern char *fn_1_14A87C(u8 *c);
+
+/* A one-byte character, not the first byte of a two-byte one. The PAL font has accented letters above 0xA0. */
+#define FN_1_14C35C_IS_ONE_BYTE(c) ((c) < 0x80 || (u8)(c) >= 0xA0)
+#define FN_1_14C35C_WIDE(src) fn_1_14A87C(src)
+#endif
+
 void fn_1_14C35C(void) {
     char *name;
+#if VERSION != VERSION_JPN
     u8 *src;
     char *dst;
     char *wide;
+#endif
     u32 i;
     s32 value;
+#if VERSION != VERSION_JPN
     u8 buf[0x20];
+#endif
 
     lbl_1_bss_8E554__fzgx_offset_4 = 42;
     fzgx_obj_lbl_1_bss_8E559 = 0;
     fn_1_1556B4(42, 0);
     lbl_1_bss_8E560__fzgx_offset_4 = 0;
+#if VERSION == VERSION_USA
     if ((*((s32 *)&lbl_801A66B4)) == 5) {
         lbl_1_bss_8E560__fzgx_offset_8 = lbl_1_data_42F34__fzgx_offset_90.unk_0[0].unk_0;
         lbl_1_bss_8E560__fzgx_offset_C = lbl_1_data_42F34__fzgx_offset_90.unk_0[0].unk_4;
@@ -2047,6 +2329,34 @@ void fn_1_14C35C(void) {
         lbl_1_bss_8E560__fzgx_offset_8 = lbl_1_data_42F34__fzgx_offset_B4.unk_0[0].unk_0;
         lbl_1_bss_8E560__fzgx_offset_C = lbl_1_data_42F34__fzgx_offset_B4.unk_0[0].unk_4;
     }
+#elif VERSION == VERSION_PAL
+    switch (*((s32 *)&lbl_801A66B4)) {
+    case 0:
+    default:
+        lbl_1_bss_8E560__fzgx_offset_8 = name_pages_english.unk_0[0].unk_0;
+        lbl_1_bss_8E560__fzgx_offset_C = name_pages_english.unk_0[0].unk_4;
+        break;
+    case 1:
+        lbl_1_bss_8E560__fzgx_offset_8 = name_pages_german.unk_0[0].unk_0;
+        lbl_1_bss_8E560__fzgx_offset_C = name_pages_german.unk_0[0].unk_4;
+        break;
+    case 2:
+        lbl_1_bss_8E560__fzgx_offset_8 = name_pages_french.unk_0[0].unk_0;
+        lbl_1_bss_8E560__fzgx_offset_C = name_pages_french.unk_0[0].unk_4;
+        break;
+    case 3:
+        lbl_1_bss_8E560__fzgx_offset_8 = name_pages_spanish.unk_0[0].unk_0;
+        lbl_1_bss_8E560__fzgx_offset_C = name_pages_spanish.unk_0[0].unk_4;
+        break;
+    case 4:
+        lbl_1_bss_8E560__fzgx_offset_8 = name_pages_italian.unk_0[0].unk_0;
+        lbl_1_bss_8E560__fzgx_offset_C = name_pages_italian.unk_0[0].unk_4;
+        break;
+    }
+#else
+    lbl_1_bss_8E560__fzgx_offset_8 = name_pages_japanese.unk_0[0].unk_0;
+    lbl_1_bss_8E560__fzgx_offset_C = name_pages_japanese.unk_0[0].unk_4;
+#endif
     fzgx_obj_lbl_1_bss_8E570 = 0;
     lbl_1_bss_8E570__fzgx_offset_4 = lbl_1_bss_8E560__fzgx_offset_C - 1;
     /* retail clears 0x13 bytes (stb) at 0x8E578, though symbols.txt types lbl_1_bss_8E570 as 4-byte data */
@@ -2057,14 +2367,17 @@ void fn_1_14C35C(void) {
     name = (char *)&lbl_1_bss_718E0[0x5522];
     strncpy(lbl_1_bss_8E570__fzgx_offset_8, name, ((unsigned long)strlen(name)));
     lbl_1_bss_8E560__fzgx_offset_4 = ((unsigned long)strlen(name)) / 2;
+#if VERSION != VERSION_JPN
     if ((*((s32 *)&lbl_801A66B4)) != 5) {
         lbl_1_bss_8E560__fzgx_offset_4 = ((unsigned long)strlen(name));
         strcpy((char *)buf, lbl_1_bss_8E570__fzgx_offset_8);
         src = buf;
         dst = lbl_1_bss_8E570__fzgx_offset_8;
         while (*src != 0) {
-            if (*src < 0x80) {
-                wide = fn_1_14C35C_wide(*src);
+            u32 c = *src;
+
+            if (FN_1_14C35C_IS_ONE_BYTE(c)) {
+                wide = FN_1_14C35C_WIDE(src);
                 if (wide != NULL) {
                     strncpy(dst, wide, 2);
                     dst += 2;
@@ -2078,6 +2391,7 @@ void fn_1_14C35C(void) {
         }
         *dst = 0;
     }
+#endif
     if (lbl_1_bss_8E560__fzgx_offset_4 == 0) {
         lbl_1_bss_8E570__fzgx_offset_4 = 0;
     }
@@ -2104,6 +2418,7 @@ void fn_1_14C35C(void) {
 
 /* fzgx:begin fn_1_14C6F8 noprologue */
 #include "rel/main_rel/game.h"
+#include "version.h"
 
 extern s32 fn_1_155F8C(void);
 extern void fn_1_14CAC8(void);
@@ -2112,6 +2427,9 @@ extern u32 lbl_1_bss_3C04;
 /* Offsets recovered from the retail accesses in fn_1_14C6F8. */
 typedef struct {
 	u32 unk_0;
+#if VERSION == VERSION_PAL
+	void *name_tables[4]; /* full-width and ASCII letters of the language, upper and lower case */
+#endif
 	u8 unk_4;
 	u8 unk_5;
 	u8 pad_6[0x12];
@@ -2294,21 +2612,31 @@ void fn_1_14CA48(void) {
 /* fzgx:end fn_1_14CA48 */
 
 /* fzgx:begin fn_1_14CA4C */
+/* the start of the TU's .bss */
+typedef struct {
+    u32 unk_0;
+#if VERSION == VERSION_PAL
+    void *name_tables[4]; /* full-width and ASCII letters of the language, upper and lower case */
+#endif
+    u8 unk_4;
+} fn_1_14CA4C_State;
+extern fn_1_14CA4C_State lbl_1_bss_8E518__fzgx_offset_0;
+
 // Arms the display update and refreshes it when the selected value exceeds the current one.
 void fn_1_14CA4C(void) {
-    u8 *display_state = (u8 *)&lbl_1_bss_8E518;
+    u8 *display_state = (u8 *)&lbl_1_bss_8E518__fzgx_offset_0;
     u8 selected_limit;
 
-    if (lbl_1_bss_8E518.unk_4 != 0) {
+    if (lbl_1_bss_8E518__fzgx_offset_0.unk_4 != 0) {
         return;
     }
 
-    lbl_1_bss_8E518.unk_4 = 1;
-    selected_limit = display_state[5] == 4
+    lbl_1_bss_8E518__fzgx_offset_0.unk_4 = 1;
+    selected_limit = display_state[VERSION_SELECT(5, 0x15, 5)] == 4
         ? lbl_1_bss_3C30.unk_8
         : lbl_1_bss_3C30.unk_9;
 
-    if (selected_limit > display_state[0x30]) {
+    if (selected_limit > display_state[VERSION_SELECT(0x30, 0x40, 0x30)]) {
         fn_1_A2D84(0xA9010400);
     }
 }
@@ -2329,16 +2657,36 @@ extern u8 *lbl_1_bss_25CD0[];
 /* the retail TU's .data objects this function uses, at their retail offsets, so MWCC addresses them off one
  * section base; the fzgx_pool_gap_ objects span the retail objects in between */
 char fzgx_obj_lbl_1_data_42878[4] = "NON";
+#if VERSION == VERSION_USA
 u8 fzgx_pool_gap_4287C[0x6B8] = {1};
 u8 fzgx_obj_lbl_1_data_42F34[0x90] = {1};
 fn_1_14CAC8_Page lbl_1_data_42F34__fzgx_offset_90[4] = {{0, 1}};
 s32 lbl_1_data_42F34__fzgx_offset_B0 = 4;
 fn_1_14CAC8_Page lbl_1_data_42F34__fzgx_offset_B4[4] = {{0, 1}};
 u32 fzgx_pool_gap_43008[2] = {4};
+#elif VERSION == VERSION_PAL
+typedef struct {
+    fn_1_14CAC8_Page pages[4];
+    s32 count;
+} fn_1_14CAC8_Pages;
+u8 fzgx_pool_gap_4287C[0xACC] = {1};
+fn_1_14CAC8_Page name_pages_japanese[4] = {{0, 1}};
+s32 name_page_count = 4;
+fn_1_14CAC8_Pages name_pages_english = {{{0, 1}}};
+fn_1_14CAC8_Pages name_pages_german = {{{0, 1}}};
+fn_1_14CAC8_Pages name_pages_french = {{{0, 1}}};
+fn_1_14CAC8_Pages name_pages_spanish = {{{0, 1}}};
+fn_1_14CAC8_Pages name_pages_italian = {{{0, 1}}};
+char fzgx_pool_gap_empty[4] = "";
+#else
+u8 fzgx_pool_gap_4287C[0x5FC] = {1};
+fn_1_14CAC8_Page lbl_1_data_42F34__fzgx_offset_90[4] = {{0, 1}};
+u32 lbl_1_data_42F34__fzgx_offset_B0[2] = {4};
+#endif
 
 /* the retail TU's .bss objects this function uses (lbl_1_bss_8E518 is the section base) */
 u32 fzgx_obj_lbl_1_bss_8E518;
-u8 fzgx_pool_gap_8E51C[0x44];
+u8 fzgx_pool_gap_8E51C[VERSION_SELECT(0x44, 0x54, 0x44)]; /* PAL: 16 more bytes of language tables */
 u32 fzgx_obj_lbl_1_bss_8E560;
 s32 lbl_1_bss_8E560__fzgx_offset_4;
 char *lbl_1_bss_8E560__fzgx_offset_8;
@@ -2356,19 +2704,41 @@ u8 fzgx_obj_lbl_1_bss_8E594;
 static const u32 fzgx_pool_rodata_0[88] = {0x82A082A2, 0x82A482A6, 0x82A882A9, 0x82AB82AD, 0x82AF82B1, 0x82B382B5, 0x82B782B9, 0x82BB82BD, 0x82BF82C2, 0x82C482C6, 0x82C882C9, 0x82CA82CB, 0x82CC82CD, 0x82D082D3, 0x82D682D9, 0x82DC82DD, 0x82DE82DF, 0x82E082E2, 0x82E482E6, 0x82E782E8, 0x82E982EA, 0x82EB82ED, 0x82EE82EF, 0x82F082F1, 0x82A482AA, 0x82AC82AE, 0x82B082B2, 0x82B482B6, 0x82B882BA, 0x82BC82BE, 0x82C082C3, 0x82C582C7, 0x82CE82D1, 0x82D482D7, 0x82DA82CF, 0x82D282D5, 0x82D882DB, 0x829F82A1, 0x82A382A5, 0x82A782C1, 0x82E182E3, 0x82E582EC, 0x00000000, 0x83418343, 0x83458347, 0x8349834A, 0x834C834E, 0x83508352, 0x83548356, 0x8358835A, 0x835C835E, 0x83608363, 0x83658367, 0x8369836A, 0x836B836C, 0x836D836E, 0x83718374, 0x8377837A, 0x837D837E, 0x83808381, 0x83828384, 0x83868388, 0x8389838A, 0x838B838C, 0x838D838F, 0x83908391, 0x83928393, 0x8394834B, 0x834D834F, 0x83518353, 0x83558357, 0x8359835B, 0x835D835F, 0x83618364, 0x83668368, 0x836F8372, 0x83758378, 0x837B8370, 0x83738376, 0x8379837C, 0x83408342, 0x83448346, 0x83488362, 0x83838385, 0x8387838E, 0x00000000, 0x81968196, 0x81960000};  /* fzgx-allow: A1 retail pool bytes */
 __declspec(section ".fzgxpool") static void fzgx_pool_keep_0(void) { const u32 *volatile cp; cp = fzgx_pool_rodata_0; }  /* fzgx-allow: S2 pool primer sink */
 static const char fzgx_pool_rodata_160[12] = {0x83, 0x47, 0x83, 0x74, 0x83, 0x5B, 0x83, 0x8D, 0x00};  /* fzgx-allow: A1 retail Shift-JIS bytes */
+#if VERSION != VERSION_JPN
 static const char fzgx_pool_rodata_16C[16] = {0x82, 0x65, 0x81, 0x7C, 0x82, 0x79, 0x82, 0x64, 0x82, 0x71, 0x82, 0x6E, 0x00};  /* fzgx-allow: A1 retail Shift-JIS bytes */
+#endif
 static const u32 fzgx_pool_rodata_17C[12] = {0x00000000, 0x43300000, 0x00000000, 0x43300000, 0x80000000, 0x3E4CCCCD, 0x3DCCCCCD, 0x3D75C28F, 0x3C75C28F, 0xBDCCCCCD, 0x3D4CCCCD, 0xBD4CCCCD};  /* fzgx-allow: A1 retail pool bytes */
 __declspec(section ".fzgxpool") static void fzgx_pool_keep_17C(void) { const u32 *volatile cp; cp = fzgx_pool_rodata_17C; }  /* fzgx-allow: S2 pool primer sink */
 
 __declspec(section ".fzgxpool") static void fzgx_pool_data_prime(void) {
     void *volatile p;  /* fzgx-allow: S2 pool primer sink */
+#if VERSION != VERSION_USA
+    /* Japan and PAL use the TU's .bss before its .data, the USA the other way round */
+    p = &fzgx_obj_lbl_1_bss_8E518;
+    p = fzgx_pool_gap_8E51C;
+    p = &fzgx_obj_lbl_1_bss_8E560;
+#endif
     p = fzgx_obj_lbl_1_data_42878;
     p = fzgx_pool_gap_4287C;
+#if VERSION == VERSION_USA
     p = fzgx_obj_lbl_1_data_42F34;
     p = lbl_1_data_42F34__fzgx_offset_90;
     p = &lbl_1_data_42F34__fzgx_offset_B0;
     p = lbl_1_data_42F34__fzgx_offset_B4;
     p = fzgx_pool_gap_43008;
+#elif VERSION == VERSION_PAL
+    p = name_pages_japanese;
+    p = &name_page_count;
+    p = &name_pages_english;
+    p = &name_pages_german;
+    p = &name_pages_french;
+    p = &name_pages_spanish;
+    p = &name_pages_italian;
+    p = fzgx_pool_gap_empty;
+#else
+    p = lbl_1_data_42F34__fzgx_offset_90;
+    p = lbl_1_data_42F34__fzgx_offset_B0;
+#endif
 }
 __declspec(section ".fzgxpool") static void fn_1_14CAC8_fzgx_bss_layout(void) {
     volatile u8 s;  /* fzgx-allow: S2 layout primer sink: MWCC emits .bss objects in first-access order */
@@ -2406,11 +2776,15 @@ void fn_1_14CAC8(void) {
             strncpy(&lbl_1_bss_8E570__fzgx_offset_8[lbl_1_bss_8E560__fzgx_offset_4 * 2], blank, 2);
             lbl_1_bss_8E570__fzgx_offset_8[lbl_1_bss_8E560__fzgx_offset_4 * 2] = 0;
             if ((u8)lbl_1_bss_8E570__fzgx_offset_8[0] == 0) {
+#if VERSION == VERSION_JPN
+                sprintf(lbl_1_bss_8E570__fzgx_offset_8, "%s", fzgx_pool_rodata_160);
+#else
                 if ((s32)lbl_801A66B4 == 5) {
                     sprintf(lbl_1_bss_8E570__fzgx_offset_8, "%s", fzgx_pool_rodata_160);
                 } else {
                     sprintf(lbl_1_bss_8E570__fzgx_offset_8, "%s", fzgx_pool_rodata_16C);
                 }
+#endif
             }
             fn_1_14CEB8((u8 *)lbl_1_bss_8E570__fzgx_offset_8);
             OSReport("name_entry_name DEC: %s\n", lbl_1_bss_8E570__fzgx_offset_8);
@@ -2448,6 +2822,7 @@ void fn_1_14CAC8(void) {
         fn_1_A2DC4(0xA9011300);
         lbl_1_bss_8E570__fzgx_offset_4 = 0;
         fzgx_obj_lbl_1_bss_8E570++;
+#if VERSION == VERSION_USA
         fzgx_obj_lbl_1_bss_8E570 = (fzgx_obj_lbl_1_bss_8E570 + lbl_1_data_42F34__fzgx_offset_B0) % lbl_1_data_42F34__fzgx_offset_B0;
         if ((s32)lbl_801A66B4 == 5) {
             lbl_1_bss_8E560__fzgx_offset_8 = lbl_1_data_42F34__fzgx_offset_90[fzgx_obj_lbl_1_bss_8E570].unk_0;
@@ -2456,6 +2831,36 @@ void fn_1_14CAC8(void) {
             lbl_1_bss_8E560__fzgx_offset_8 = lbl_1_data_42F34__fzgx_offset_B4[fzgx_obj_lbl_1_bss_8E570].unk_0;
             lbl_1_bss_8E560__fzgx_offset_C = lbl_1_data_42F34__fzgx_offset_B4[fzgx_obj_lbl_1_bss_8E570].unk_4;
         }
+#elif VERSION == VERSION_PAL
+        fzgx_obj_lbl_1_bss_8E570 = (fzgx_obj_lbl_1_bss_8E570 + name_page_count) % name_page_count;
+        switch ((s32)lbl_801A66B4) {
+        case 0:
+        default:
+            lbl_1_bss_8E560__fzgx_offset_8 = name_pages_english.pages[fzgx_obj_lbl_1_bss_8E570].unk_0;
+            lbl_1_bss_8E560__fzgx_offset_C = name_pages_english.pages[fzgx_obj_lbl_1_bss_8E570].unk_4;
+            break;
+        case 1:
+            lbl_1_bss_8E560__fzgx_offset_8 = name_pages_german.pages[fzgx_obj_lbl_1_bss_8E570].unk_0;
+            lbl_1_bss_8E560__fzgx_offset_C = name_pages_german.pages[fzgx_obj_lbl_1_bss_8E570].unk_4;
+            break;
+        case 2:
+            lbl_1_bss_8E560__fzgx_offset_8 = name_pages_french.pages[fzgx_obj_lbl_1_bss_8E570].unk_0;
+            lbl_1_bss_8E560__fzgx_offset_C = name_pages_french.pages[fzgx_obj_lbl_1_bss_8E570].unk_4;
+            break;
+        case 3:
+            lbl_1_bss_8E560__fzgx_offset_8 = name_pages_spanish.pages[fzgx_obj_lbl_1_bss_8E570].unk_0;
+            lbl_1_bss_8E560__fzgx_offset_C = name_pages_spanish.pages[fzgx_obj_lbl_1_bss_8E570].unk_4;
+            break;
+        case 4:
+            lbl_1_bss_8E560__fzgx_offset_8 = name_pages_italian.pages[fzgx_obj_lbl_1_bss_8E570].unk_0;
+            lbl_1_bss_8E560__fzgx_offset_C = name_pages_italian.pages[fzgx_obj_lbl_1_bss_8E570].unk_4;
+            break;
+        }
+#else
+        fzgx_obj_lbl_1_bss_8E570 = (fzgx_obj_lbl_1_bss_8E570 + (s32)lbl_1_data_42F34__fzgx_offset_B0[0]) % (s32)lbl_1_data_42F34__fzgx_offset_B0[0];
+        lbl_1_bss_8E560__fzgx_offset_8 = lbl_1_data_42F34__fzgx_offset_90[fzgx_obj_lbl_1_bss_8E570].unk_0;
+        lbl_1_bss_8E560__fzgx_offset_C = lbl_1_data_42F34__fzgx_offset_90[fzgx_obj_lbl_1_bss_8E570].unk_4;
+#endif
     }
     if (lbl_1_bss_8E560__fzgx_offset_4 == 8) {
         fzgx_obj_lbl_1_bss_8E594 = 1;
@@ -2477,7 +2882,7 @@ void fn_1_14CAC8(void) {
 char fzgx_obj_lbl_1_data_42878[4] = "NON";
 u8 fzgx_pool_gap_4287C[0x44C] = {1};
 u8 fzgx_obj_lbl_1_data_42CC8[0x50] = {1};
-u8 fzgx_pool_gap_42D18[0x6F8] = {1};
+u8 fzgx_pool_gap_42D18[VERSION_SELECT(0x6F8, 0xB0C, 0x588)] = {1}; /* the letter pages: five languages in PAL, kana only in Japan */
 u8 *lbl_1_data_4340C__fzgx_offset_4[130] = {0};
 u8 fzgx_pool_gap_43618[0x618] = {1};
 u8 *lbl_1_data_43C28__fzgx_offset_8[145] = {0};
@@ -4122,7 +4527,7 @@ void fn_1_14F46C(DisplayState *state) {
             i++;
         }
 
-        sprintf(buffer1, data + 0x24c4, strings.entries[index]);
+        sprintf(buffer1, data + VERSION_SELECT(0x24C4, 0x2510, 0x24C4), strings.entries[index]);
         fn_1_465D0(buffer1, 1);
 
         j = 0;
@@ -4522,6 +4927,7 @@ s32 fn_1_14FE48(void *arg0, void *arg1) {
 /* fzgx:end fn_1_14FE48 */
 
 /* fzgx:begin fn_1_14FEAC noprologue */
+#include "version.h"
 typedef s32 (*Sig_fn_8007E96C_fn_8007E96C_Compare)(u32, u32);
 
 extern u8 lbl_1_bss_8E6B0[308];
@@ -5016,12 +5422,23 @@ static u32 fzgx_pool_data_lbl_1_data_44F58[1234] = {  /* fzgx-allow: A1 retail d
 static u32 fzgx_pool_data_lbl_1_data_462A0[1] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x20000000
 };
-static u32 fzgx_pool_data_lbl_1_data_462A4[45] = {  /* fzgx-allow: A1 retail data bytes and bindings */
+static u32 fzgx_pool_data_lbl_1_data_462A4[VERSION_SELECT(45, 64, 45)] = {  /* fzgx-allow: A1 retail data bytes and bindings */
     0x25730000, 0x25732573, 0x0, 0x25732025, 0x73000000, 0x412B0000, 0x41000000, 0x422B0000,
     0x42000000, 0x432B0000, 0x442B0000, 0x44000000, 0x452B0000, 0x45000000, (u32)fn_1_14EE00__fzgx_offset_64, (u32)fn_1_14EE00__fzgx_offset_88,
-    (u32)fn_1_14EE00__fzgx_offset_6C, (u32)fn_1_14EE00__fzgx_offset_88, (u32)fn_1_14EE00__fzgx_offset_74, (u32)fn_1_14EE00__fzgx_offset_88, (u32)fn_1_14EE00__fzgx_offset_7C, (u32)fn_1_14EE00__fzgx_offset_88, (u32)fn_1_14EE00__fzgx_offset_84, 0x426F6479,
+    (u32)fn_1_14EE00__fzgx_offset_6C, (u32)fn_1_14EE00__fzgx_offset_88, (u32)fn_1_14EE00__fzgx_offset_74, (u32)fn_1_14EE00__fzgx_offset_88, (u32)fn_1_14EE00__fzgx_offset_7C, (u32)fn_1_14EE00__fzgx_offset_88, (u32)fn_1_14EE00__fzgx_offset_84,
+#if VERSION == VERSION_PAL
+    /* "Body", "CockPit" and "Boost" in six languages */
+    0x426F6479, 0x0, 0x50616E7A, 0x6572756E, 0x67000000, 0x43617272, 0x6F737365, 0x72696500,
+    0x41726D61, 0x7AF36E00, 0x53636F63, 0x63610000, 0x837B8366, 0x83420000, 0x436F636B, 0x50697400,
+    0x436F636B, 0x70697400, 0x43616269, 0x6E610000, 0x41626974, 0x61636F6C, 0x6F000000, 0x83528362,
+    0x834E8373, 0x83628367, 0x0, 0x426F6F73, 0x74000000, 0x54757262, 0x6F000000, 0x8375815B,
+    0x83588367, 0x0,
+#else
+    0x426F6479,
     0x0, 0x837B8366, 0x83420000, 0x436F636B, 0x50697400, 0x83528362, 0x834E8373, 0x83628367,
-    0x0, 0x426F6F73, 0x74000000, 0x8375815B, 0x83588367, 0x0, 0x70617274, 0x735F2573,
+    0x0, 0x426F6F73, 0x74000000, 0x8375815B, 0x83588367, 0x0,
+#endif
+    0x70617274, 0x735F2573,
     0x2E74706C, 0x0, 0x43757374, 0x6F6D697A, 0x65000000
 };
 static u32 fzgx_pool_data_lbl_1_data_43E78_24E0[28] = {  /* fzgx-allow: A1 retail data bytes and bindings */
@@ -5162,6 +5579,7 @@ done:
 
 /* fzgx:begin fn_1_1502BC noprologue */
 #include "rel/main_rel/archive_load.h"
+#include "version.h"
 extern int sprintf(char *s, const char *format, ...);
 extern size_t strlen(const char *str);
 extern u8 __lower_map[];
@@ -5201,9 +5619,9 @@ static inline void fn_1_1502BC_load(struct Group *g, s16 v, s16 mask, char *data
 	for (k = 0; k < 3; k++) {
 		if ((mask & (1 << k)) != 0 && g->e[k].a == 0) {
 			if (k != 0) {
-				sprintf(buf, data + 0x24e8, names.p[v], k + 1);
+				sprintf(buf, data + VERSION_SELECT(0x24E8, 0x2534, 0x24E8), names.p[v], k + 1);
 			} else {
-				sprintf(buf, data + 0x24fc, names.p[v]);
+				sprintf(buf, data + VERSION_SELECT(0x24FC, 0x2548, 0x24FC), names.p[v]);
 			}
 			g->e[k].b = 0;
 			g->e[k].a = fn_1_12ADA0(buf, g->e[k].b);
