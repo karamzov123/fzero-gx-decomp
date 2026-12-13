@@ -674,7 +674,7 @@
   },
   {
     "module": "main",
-    "source": "dol/CARDCreate.c",
+    "source": "dol/card/CARDCreate.c",
     "symbols": [
       "CreateCallbackFat",
       "CARDCreateAsync",

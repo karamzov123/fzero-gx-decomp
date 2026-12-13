@@ -702,7 +702,7 @@ dol/card/CARDMount.c:
 	.text       start:0x8002D6B0 end:0x8002E170 align:4
 	.data       start:0x8012ABC0 end:0x8012AC00 align:8
 
-dol/CARDCreate.c:
+dol/card/CARDCreate.c:
 	.text       start:0x8002EDA8 end:0x8002F140 align:4
 
 dol/card/CARDRead.c:
