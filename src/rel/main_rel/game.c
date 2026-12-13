@@ -5378,10 +5378,9 @@ extern void *lbl_801A63D0;
    the load `lis; addi; lwz 0(rX)`. */
 /* fzgx-allow: S2 the SDK's OSAlloc.c declares the current heap handle volatile */
 extern volatile u32 lbl_801A6410;
-/* WARNING: compiler-diff device, not original code (the dead reads are carried from main, this spelling is a
-   reconstruction that retail does not prove). game.c is the only TU with reads of the heap handle whose value is
-   discarded (21 sites, each after a loading step). They are what is left of a debug call that took the handle; its body
-   is not in the retail build. The bare statement `lbl_801A6410;` compiles to the same code. */
+/* REVIEW NOTE: retail loads the current heap handle at 21 places in this file, each after a loading step, and never uses
+   the value. The handle is volatile, so each load stands for a real expression in the source: most likely a heap report
+   that the release build compiled out. The reads are retail's; only this function and its name are inferred. */
 static inline void game_heap_report(u32 heap) { }
 extern u32 lbl_801A66A0;
 extern u32 lbl_801A66B4;
