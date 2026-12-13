@@ -1,6 +1,7 @@
 /* operation.c: the title REL's operation guide (attract-mode "how to play" demo, the replay
  * loader and the license-card information pages). */
 #include "types.h"
+#include "version.h"
 #include "ppc_intrinsics.h"
 #include "dolphin/gx.h"
 
@@ -233,7 +234,11 @@ extern void GXBegin(u32, u32, u32);
 extern u32 GXSetTevColor(u32, void *);
 extern void fn_8006CE1C(f32);
 extern void fn_8006E978(f32 *, OpVec *, OpVec *);
+#if VERSION == VERSION_JPN
+extern void GXSetProjectionv(f32 *);
+#else
 extern void fn_80072270(f32 *);
+#endif
 extern void fn_8007245C(u32);
 extern void fn_80072558(void);
 extern void fn_80072864(u32);
@@ -2871,7 +2876,11 @@ void fn_8_C038(void) {
         OpColor shade = { 0x00, 0x00, 0x00, 0x80 };
         fn_8_C7B0(&shade, -1.0f, 481.0f, -1.0f, 641.0f);
     }
+#if VERSION == VERSION_JPN
+    GXSetProjectionv(projection);
+#else
     fn_80072270(projection);
+#endif
     fn_1_A71CC();
     fn_1_A7024(45.0f, fn_1_A6FE8(), 0.001f, 100.0f);
     k = 0.01f / (240.0f / lbl_8006D21C(0x1000));
