@@ -1,3 +1,5 @@
+/* Built with -fp_contract off (TU-wide build setting, MWCC's default; SMB1's game code from the same engine builds this way).
+ * Retail fuses only the sums of squares, dot products and cross products of the math library's inline-asm kernels. */
 #include "types.h"
 #include "rel/main_rel/globals.h"
 #include "game/pad.h"
@@ -12,8 +14,14 @@
 #include "game/vec3.h"
 #include "game/main_rel/phys_types.h"
 #include "mathutil_vec_dot_prod.h"
-/* TU setting: retail inlines the DF6AC/DFBBC/E07B8 helpers and E3C38/E5CC4 callees, which needs an inline size limit above the default; blocks marked noprologue repeat it. */
-#pragma inline_max_size(1000)
+#include "mathutil_vec_cross_prod.h"
+#include "mathutil.h"
+#include "mathutil_sum_of_sq_2.h"
+#include "mathutil_dot_3.h"
+#include "mathutil_mtxA_get_translate_vec.h"
+/* TU setting: retail inlines the helpers of fn_1_DFBBC, fn_1_E3C38 and fn_1_E5CC4, which needs an inline size limit
+ * above the default 512. Every value from 740 to 820 gives retail's code. At 840 and above fn_1_DF6AC is inlined too. */
+#pragma inline_max_size(800)
 
 
 typedef float f32;
@@ -258,7 +266,7 @@ extern u32 fn_1_7B064(void);
 extern struct fn_1_E252C_lbl_1_bss_384B4 lbl_1_bss_384B4;
 extern u32 fn_1_E86FC(StringValueTable* table, const char* string);
 extern void fn_1_E1E9C(PhysObj *obj);
-extern void fn_1_17920(s32 index, f32 t, void *arg1);
+extern void fn_1_17920(f32 t, s32 index, void *arg1);
 extern char *strcat(char *dest, const char *src);
 extern s16 fn_1_E5724(void *base);
 extern s16 fn_1_E572C(void *base);
@@ -337,6 +345,24 @@ static inline f32 clamp_f32(f32 x, f32 lo, f32 hi) {
     return x < lo ? lo : x > hi ? hi : x;
 }
 
+/* squared length of a vector */
+static inline f32 phys_vec_sq_len(const Vec3 *v) {
+    f32 x = v->x;
+    f32 y = v->y;
+    f32 z = v->z;
+
+    return mathutil_sum_of_sq_3(x, y, z);
+}
+
+/* dot product of two vectors whose components are already loaded */
+static inline f32 phys_dot(register f32 ax, register f32 ay, register f32 az, register f32 bx, register f32 by, register f32 bz) {
+    register f32 dot;
+
+    MATHUTIL_DOT_3(dot, ax, ay, az, bx, by, bz);
+    return dot;
+}
+
+
 /* 1 if c is +1, -1 if it is -1 (within one ulp), else 0 */
 static s16 unit_sign(f32 c) {
     if (0.9999998807907104f <= c && 1.0000001192092896f >= c) {
@@ -397,10 +423,8 @@ static inline void draw_vec(Vec3 *v, s16 *angles) {
     f32 scale;
     x = v->x;
     y = v->y;
-    len = x*x;
     z = v->z;
-    len += y * y;
-    len += z * z;
+    len = mathutil_sum_of_sq_3(x, y, z);
     len = lbl_8006D0B4(len);
     if (!phys_dir_tiny(len)) {
         fn_8006EE70(v, angles);
@@ -529,9 +553,7 @@ void fn_1_DD4DC(PhysObj *obj) {
         x = obj->unk_2C.x;
         y = obj->unk_2C.y;
         z = obj->unk_2C.z;
-        sum = x * x;
-        sum += y * y;
-        sum += z * z;
+        sum = mathutil_sum_of_sq_3(x, y, z);
         magnitude = lbl_8006D0B4(sum);
     }
     if (!phys_dir_tiny(magnitude)) {
@@ -559,9 +581,7 @@ void fn_1_DD4DC(PhysObj *obj) {
         x = obj->unk_6C.x;
         y = obj->unk_6C.y;
         z = obj->unk_6C.z;
-        sum = x * x;
-        sum += y * y;
-        sum += z * z;
+        sum = mathutil_sum_of_sq_3(x, y, z);
         magnitude = lbl_8006D0B4(sum);
     }
     if (!phys_dir_tiny(magnitude)) {
@@ -636,10 +656,6 @@ void fn_1_DD890(PhysObj *arg0) {
     DDMtx mtx;
     DDMtx tempMtx;
     s16 angles[3];
-    f32 z;
-    f32 sum;
-    f32 y;
-    f32 x;
     f32 length;
     v0 = (u32)arg0;
 
@@ -737,23 +753,11 @@ void fn_1_DD890(PhysObj *arg0) {
     if ((FLAGS & 0x400000ULL) != 0) {
         lbl_8006D784(&tempMtx);
         lbl_8006DBAC((Vec3 *)((u8 *)arg0 + 196));
-        /* Locked cache current matrix: the volatile first load preserves translation-column load order. */
-        x = mathutilData->mtxA[0][3]; /* locked cache */
-        y = mathutilData->mtxA[1][3]; /* locked cache */
-        z = mathutilData->mtxA[2][3]; /* locked cache */
-        tempMtx.m[0][3] = x;
-        tempMtx.m[1][3] = y;
-        tempMtx.m[2][3] = z;
+        mathutil_mtxA_load_translate(&mathutilData->mtxA[0][0], &tempMtx.m[0][3], &tempMtx.m[1][3], &tempMtx.m[2][3]);
         lbl_8006DFE8(&tempMtx);
         v14 = 1.0f;
         fn_1_56298(0.0f, v14, v14, v14);
-        x = arg0->unk_128.x;
-        y = arg0->unk_128.y;
-        z = arg0->unk_128.z;
-        sum = x * x;
-        sum += y * y;
-        sum += z * z;
-        length = lbl_8006D0B4(sum);
+        length = lbl_8006D0B4(phys_vec_sq_len(&arg0->unk_128));
         if (!(PPC_FABS(length) < 1.1920928955078125e-07)) {
             fn_8006EE70((const Vec3 *)&arg0->unk_128, angles);
             mathutil_mtxA_rotate_z(angles[2]);
@@ -792,69 +796,6 @@ static f32 phys_stripped_DD890(f32 x) {
 }
 
 /* fzgx-tu: fn_1_DDF80 */
-static inline void fn_1_DDF80_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
-    f32 ax;
-    f32 ay;
-    f32 az;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    f32 x;
-    f32 y;
-    f32 z;
-
-    ay = a->y;
-    bz = b->z;
-    az = a->z;
-    bx = b->x;
-    by = b->y;
-    ax = a->x;
-
-    x = ay * bz;
-    x -= az * by;
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
-static inline f32 fn_1_DDF80_dot(Vec3 *a, Vec3 *b) {
-    f32 result;
-    f32 ay;
-    f32 az;
-    f32 ax;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    ax = a->x;
-    bx = b->x;
-    ay = a->y;
-    by = b->y;
-    az = a->z;
-    bz = b->z;
-    result = ax * bx;
-    result += ay * by;
-    result += az * bz;
-    return result;
-}
-
-static inline f32 fn_1_DDF80_len_sq(Vec3 *v) {
-    f32 result;
-    f32 x;
-    f32 y;
-    f32 z;
-    x = v->x;
-    y = v->y;
-    z = v->z;
-    result = x * x;
-    result += y * y;
-    result += z * z;
-    return result;
-}
-
 /* a helper of its own gives the -1.0 and the final scale retail's register order */
 static inline void fn_1_DDF80_flip(Vec3 *v) {
     psvec_scale(v, -1.0f, v);
@@ -866,16 +807,16 @@ void fn_1_DDF80(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_scale, f32 
     f32 s;
 
     c = lbl_8006D534( (Vec3 *)(a), (Vec3 *)(b));
-    s = lbl_8006D0B4(1.0f - (f32)(c * c));
+    s = lbl_8006D0B4(1.0f - c * c);
     fn_80008BA8(along, b, sizeof(Vec3));
     lbl_8006D5F0( (Vec3 *)(along), (Vec3 *)(along), along_scale * c);
     fn_80008BA8(&pos, a, sizeof(Vec3));
-    fn_1_DDF80_cross(&pos, b, side);
-    fn_1_DDF80_cross(side, b, side);
-    if (fn_1_DDF80_len_sq(side) > 0.0f) {
+    mathutil_vec_cross_prod(&pos, b, side);
+    mathutil_vec_cross_prod(side, b, side);
+    if (phys_vec_sq_len(side) > 0.0f) {
         lbl_8006D668( (void *)(Vec3 *)(side));
     }
-    if (!(fn_1_DDF80_dot(&pos, side) > 0.0f)) {
+    if (!(mathutil_vec_dot_prod(&pos, side) > 0.0f)) {
         fn_1_DDF80_flip(side);
     }
     psvec_scale(side, side_scale * s, side);
@@ -897,53 +838,11 @@ typedef struct fn_1_DE180_Obj {
 } fn_1_DE180_Obj;
 
 
-static inline void fn_1_DE180_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
-    f32 ay = a->y;
-    f32 az = a->z;
-    f32 bx = b->x;
-    f32 by;
-    f32 bz = b->z;
-    f32 ax = a->x;
-    f32 x;
-    f32 y;
-    f32 z;
-    by = b->y;
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    x = ay * bz;
-    x -= az * by;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
-static inline f32 fn_1_DE180_dot(Vec3 *a, Vec3 *b) {
-    f32 result;
-    f32 ay;
-    f32 az;
-    f32 ax;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    ax = a->x;
-    bx = b->x;
-    ay = a->y;
-    by = b->y;
-    az = a->z;
-    bz = b->z;
-    result = ax * bx;
-    result += ay * by;
-    result += az * bz;
-    return result;
-}
-
 static inline void fn_1_DE180_perp(Vec3 *a, Vec3 *b, Vec3 *out) {
     Vec3 *n = out;
-    fn_1_DE180_cross(a, b, out);
-    fn_1_DE180_cross(out, b, out);
-    if (fn_1_DDF80_len_sq((Vec3 *)out) > 0.0f) {
+    mathutil_vec_cross_prod(a, b, out);
+    mathutil_vec_cross_prod(out, b, out);
+    if (phys_vec_sq_len((Vec3 *)out) > 0.0f) {
         lbl_8006D668( (void *)((Vec3 *)(n)));
     }
 }
@@ -954,7 +853,7 @@ static inline BOOL fn_1_DE180_clamp(Vec3 *v, f32 r) {
         return FALSE;
     }
     p = v;
-    if (fn_1_DDF80_len_sq((Vec3 *)v) <= r * r) {
+    if (phys_vec_sq_len((Vec3 *)v) <= r * r) {
         fn_80008BEC(p, 0, sizeof(Vec3));
         return TRUE;
     }
@@ -968,7 +867,7 @@ static inline void fn_1_DE180_flip(Vec3 *v) {
 /* the side half of fn_1_DFBBC's split(): perpendicular of pos in the plane of dir, facing pos, scaled */
 static inline void fn_1_DE180_side(Vec3 *pos, Vec3 *dir, Vec3 *side, f32 side_scale, f32 s) {
     fn_1_DE180_perp(pos, dir, side);
-    if (!(fn_1_DE180_dot(pos, side) > 0.0f)) {
+    if (!(mathutil_vec_dot_prod(pos, side) > 0.0f)) {
         fn_1_DE180_flip(side);
     }
     psvec_scale(side, side_scale * s, side);
@@ -990,7 +889,7 @@ void fn_1_DE180(fn_1_DE180_Obj *obj, Vec3 *dir, f32 radius) {
     if (dist > 0.0f) {
         return;
     }
-    s = lbl_8006D0B4(1.0f - (f32)(dist * dist));
+    s = lbl_8006D0B4(1.0f - dist * dist);
     k = obj->unk_50;
     scale = k * -obj->unk_18;
     fn_80008BA8(&push, dir, sizeof(Vec3));
@@ -1009,8 +908,6 @@ void fn_1_DE180(fn_1_DE180_Obj *obj, Vec3 *dir, f32 radius) {
 }
 
 /* fzgx-tu: fn_1_DE4B0 */
-#include "mathutil_vec_cross_prod.h"
-
 /* a helper of its own gives the -1.0 and the final scale retail's register order (as in fn_1_DDF80) */
 static inline void DE4B0_flip(Vec3 *v) {
     psvec_scale(v, -1.0f, v);
@@ -1113,6 +1010,15 @@ void fn_1_DE4B0(PhysObj *obj, Vec3 *dir) {
 }
 
 /* fzgx-tu: fn_1_DE9C4 */
+static inline f32 phys_vec_distance_sq(Vec3 *a, Vec3 *b) {
+    f32 x = a->x, y = a->y, z = a->z;
+
+    x -= b->x;
+    y -= b->y;
+    z -= b->z;
+    return mathutil_sum_of_sq_3(x, y, z);
+}
+
 void fn_1_DE9C4(PhysObj *arg0) {
     s32 *v2 = arg0->unk_160;
     f32 v12;
@@ -1120,8 +1026,6 @@ void fn_1_DE9C4(PhysObj *arg0) {
     f32 v17;
     f32 v19;
     f32 v4 = arg0->unk_15C / 60.0f;
-    f32 dx;
-    f32 dz;
     f32 next;
     void *t19;
     BgForMatrixAngles loc_8;
@@ -1148,17 +1052,7 @@ void fn_1_DE9C4(PhysObj *arg0) {
         v17 = fn_1_9E194(v2[8], (void *)v2[9], next);
         if (v16 < v17) {
             t19 = fn_1_86254(0);
-            dx = *(f32 *)((u8 *)t19 + 124);
-            dx -= arg0->unk_54.x;
-{
-    f32 v18;
-            v18 = *(f32 *)((u8 *)t19 + 128) - arg0->unk_54.y;
-            dz = *(f32 *)((u8 *)t19 + 132) - arg0->unk_54.z;
-            dx = dx * dx;
-            dx = dx + v18 * v18;
-            dx = dx + dz * dz;
-            v19 = dx;
-}
+            v19 = phys_vec_distance_sq(&((CarBody *)t19)->pos, &arg0->unk_54);
             if (v19 < 1000000.0f) {
                 v12 = v17-v16;
                 if (v12 > 5.0f && v19 < 250000.0f) {
@@ -1182,18 +1076,6 @@ static void phys_stripped_DE9C4(Vec3 *out) {
 }
 
 /* fzgx-tu: fn_1_DEDC4 */
-/* bg_for.c's literal pool up to the first half of the 0x98 table, so this function's literals and its
- * {0, 1, 0} initializer land at retail's offsets (0xA4-0xBC) */
-
-
-/* as in fn_1_DFBBC and fn_1_DF2A4: retail reloads every field at each use and keeps the
- * side test's component loads as named values */
-/* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 364 disassembly lines (bg_for/fn_1_DEDC4.c) */
-#pragma opt_common_subs off
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off; removal changes 44 disassembly lines (bg_for/fn_1_DEDC4.c) */
-#pragma opt_dead_assignments off
-
-
 /* signed distance of p from the plane through point */
 static inline f32 plane_dist(Vec3 *p, Vec3 *point, Vec3 *normal) {
     Vec3 d;
@@ -1202,10 +1084,7 @@ static inline f32 plane_dist(Vec3 *p, Vec3 *point, Vec3 *normal) {
 }
 
 static inline f32 xz_sq(Vec3 *v) {
-    f32 r;
-    r = v->x * v->x;
-    r += v->z * v->z;
-    return r;
+    return mathutil_sum_of_sq_2(v->x, v->z);
 }
 
 s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit, Vec3 *out, f32 radius) {
@@ -1222,36 +1101,27 @@ s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit
 
     fn_80008BEC(out, 0, 12);
     {
-        f32 nx;
-        f32 ny;
-        f32 nz;
-        f32 ax;
-        f32 ay;
-        f32 az;
-        f32 bx;
-        f32 by;
-        f32 bz;
-        f32 dot_point;
-        f32 dot_a;
-        f32 dot_b;
+        register f32 px, py, pz;
+        register f32 nx, ny, nz;
+        register f32 ax, ay, az;
+        register f32 bx, by, bz;
+        register f32 dot_point, dot_a, dot_b;
+
         nx = normal->x;
-        ax = a->x;
-        bx = b->x;
         ny = normal->y;
-        ay = a->y;
-        by = b->y;
         nz = normal->z;
+        px = point->x;
+        py = point->y;
+        pz = point->z;
+        ax = a->x;
+        ay = a->y;
         az = a->z;
+        bx = b->x;
+        by = b->y;
         bz = b->z;
-        dot_point = nx * point->x;
-        dot_point += ny * point->y;
-        dot_point += nz * point->z;
-        dot_a = nx * ax;
-        dot_a += ny * ay;
-        dot_a += nz * az;
-        dot_b = nx * bx;
-        dot_b += ny * by;
-        dot_b += nz * bz;
+        MATHUTIL_DOT_3(dot_point, nx, ny, nz, px, py, pz);
+        MATHUTIL_DOT_3(dot_a, nx, ny, nz, ax, ay, az);
+        MATHUTIL_DOT_3(dot_b, nx, ny, nz, bx, by, bz);
         ofs = -dot_point;
         side = (ofs + dot_a) * (ofs + dot_b);
     }
@@ -1286,7 +1156,7 @@ s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit
         nrm.y = 0.0f;
         lbl_8006D668( (void *)((Vec3 *)(&nrm)));
         psvec_scale(&nrm, radius, out);
-        if (d * ((f32)(nrm.x * out->x) + (f32)(nrm.z * out->z) - d) > 0.0f) {
+        if (d * (nrm.x * out->x + nrm.z * out->z - d) > 0.0f) {
             phys_vec_flip(out);
         }
         lbl_8006E1C0( (void *)(Vec3 *)(out), (void *)(Vec3 *)(&pos));
@@ -1299,7 +1169,7 @@ s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit
         lbl_8006D668( (void *)((Vec3 *)(&nrm)));
         psvec_scale(&nrm, radius, out);
         if (reach <= radius) {
-            if (cross_d * ((f32)(nrm.x * out->x) + (f32)(nrm.z * out->z) - cross_d) <= 0.0f) {
+            if (cross_d * (nrm.x * out->x + nrm.z * out->z - cross_d) <= 0.0f) {
                 phys_vec_flip(out);
             }
         } else {
@@ -1311,82 +1181,21 @@ s32 fn_1_DEDC4(Vec3 *a, Vec3 *b, void *mtx, Vec3 *point, Vec3 *normal, Vec3 *hit
     return 3;
 }
 
-#pragma opt_dead_assignments reset
-#pragma opt_common_subs reset
 
 /* fzgx-tu: fn_1_DF2A4 */
 extern struct fn_1_DCE60_lbl_1_rodata_6750 lbl_1_rodata_6750;
 
-
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 174 disassembly lines (bg_for/fn_1_DF2A4.c) */
-#pragma opt_propagation off
-
 typedef struct DF2A4Mtx { f32 m[3][4]; } DF2A4Mtx;
-
-
-static inline void vec_dot(Vec3 *a, Vec3 *b, f32 *dot) {
-    f32 result;
-    f32 ax;
-    f32 bx;
-    f32 by;
-    f32 ay;
-    ax = a->x;
-    bx = b->x;
-    by = b->y;
-    ay = a->y;
-    bx = ax * bx;
-    bx += ay * by;
-    bx += a->z * b->z;
-    *dot = bx;
-}
-
-static inline void vec_dot_plane(Vec3 *a, Vec3 *b, f32 *dot) {
-    f32 result;
-    f32 ay;
-    f32 az;
-    f32 ax;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    bx = b->x;
-    ax = a->x;
-    by = b->y;
-    ay = a->y;
-    bz = b->z;
-    az = a->z;
-    result = ax * bx;
-    result += ay * by;
-    result += az * bz;
-    *dot = result;
-}
-
-static inline void plane_distance(Vec3 *a, Vec3 *b, Vec3 *normal, f32 *dot) {
-    Vec3 d;
-    psvec_sub(a, b, &d);
-    vec_dot(&d, normal, dot);
-}
 
 static inline void plane_distance_second(Vec3 *a, Vec3 *b, Vec3 *normal, Vec3 *hit, f32 scale) {
     f32 dist;
     Vec3 d;
     psvec_sub(a, b, &d);
-    vec_dot_plane(&d, normal, &dist);
+    dist = mathutil_vec_dot_prod(&d, normal);
     lbl_8006D5F0(normal, hit, scale * dist);
 }
 
 
-static inline void fn_1_DF2A4_bound(f32 radius, f32 height, f32 *bound) {
-    f32 result = radius * radius;
-    result += height * height;
-    *bound = result;
-}
-#define fn_1_DF2A4_operand(left, right) ((f32)((f32)(*(&(left))) * (f32)(right)))
-static inline void fn_1_DF2A4_translation(Vec3 *out) {
-    f32 x = mathutilData->mtxA[0][3];
-    f32 y = mathutilData->mtxA[1][3];
-    f32 z = mathutilData->mtxA[2][3];
-    psvec_set(out, z, y, x);
-}
 s16 fn_1_DF2A4(Vec3 *pos, Vec3 *prev, void *mtx, Vec3 *point, Vec3 *normal,
                Vec3 *hit, Vec3 *out, f32 radius, f32 height) {
     DF2A4Mtx mtxB;
@@ -1400,27 +1209,20 @@ s16 fn_1_DF2A4(Vec3 *pos, Vec3 *prev, void *mtx, Vec3 *point, Vec3 *normal,
     Vec3 lprev;
     Vec3 rot;
     Vec3 pt;
-    f32 finalY, finalX;
     f32 dist;
     f32 boundSquared;
     f32 cosv;
-    f32 firstY, firstX;
-    f32 secondY, secondX;
     f32 dd;
     f32 side;
     s16 sign;
     s16 result;
 
     lbl_8006DBAC(mtx);
-    {
-    f32 dist;
-    fn_1_DF2A4_bound(radius, height, &dist);
-    plane_distance(prev, point, normal, &boundSquared);
-    boundSquared *= boundSquared;
-    if (boundSquared > dist) {
+    boundSquared = mathutil_sum_of_sq_2(radius, height);
+    dist = plane_dist(prev, point, normal);
+    if (dist * dist > boundSquared) {
         fn_80008BEC(out, 0, 12);
         return 0;
-    }
     }
     fn_8006E2B0(normal, &nrm);
     cosv = lbl_8006D534(&up, &nrm);
@@ -1430,27 +1232,27 @@ s16 fn_1_DF2A4(Vec3 *pos, Vec3 *prev, void *mtx, Vec3 *point, Vec3 *normal,
         psvec_add(pos, &off, &p5c);
         psvec_add(prev, &off, &p68);
         {
-        f32 px, py, pz;
-        f32 nx, ny, nz;
-        f32 sx, sy;
-        f32 tx, ty;
-        f32 dotPoint, dotPos, dotPrev;
+        register f32 px, py, pz;
+        register f32 nx, ny, nz;
+        register f32 sx, sy, sz;
+        register f32 tx, ty, tz;
+        register f32 dotPoint, dotPos, dotPrev;
+
         nx = normal->x;
-        sx = p5c.x;
-        tx = p68.x;
         ny = normal->y;
-        sy = p5c.y;
-        ty = p68.y;
         nz = normal->z;
-        dotPoint = nx * point->x;
-        dotPoint += ny * point->y;
-        dotPoint += nz * point->z;
-        dotPos = nx * sx;
-        dotPos += ny * sy;
-        dotPos += nz * p5c.z;
-        dotPrev = nx * tx;
-        dotPrev += ny * ty;
-        dotPrev += nz * p68.z;
+        px = point->x;
+        py = point->y;
+        pz = point->z;
+        sx = p5c.x;
+        sy = p5c.y;
+        sz = p5c.z;
+        tx = p68.x;
+        ty = p68.y;
+        tz = p68.z;
+        MATHUTIL_DOT_3(dotPoint, nx, ny, nz, px, py, pz);
+        MATHUTIL_DOT_3(dotPos, nx, ny, nz, sx, sy, sz);
+        MATHUTIL_DOT_3(dotPrev, nx, ny, nz, tx, ty, tz);
         dd = -dotPoint;
         side = (dd + dotPos) * (dd + dotPrev);
         }
@@ -1477,12 +1279,12 @@ s16 fn_1_DF2A4(Vec3 *pos, Vec3 *prev, void *mtx, Vec3 *point, Vec3 *normal,
     }
     lbl_8006E0A4(&rot);
     lbl_8006DB74(&mtxB);
-    psvec_set(&lpos, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
+    mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &lpos);
     lbl_8006DC34(&mtxA);
     lbl_8006D7DC(pos);
     lbl_8006DFC4(&mtxA);
     lbl_8006E0A4(&rot);
-    psvec_set(&lprev, mathutilData->mtxA[2][3], mathutilData->mtxA[1][3], mathutilData->mtxA[0][3]);
+    mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &lprev);
     result = fn_1_DEDC4(&lprev, &lpos, &mtxB, point, normal, hit, out, radius);
     if (result != 0) {
         lbl_8006D758();
@@ -1491,76 +1293,19 @@ s16 fn_1_DF2A4(Vec3 *pos, Vec3 *prev, void *mtx, Vec3 *point, Vec3 *normal,
         }
         out->y = height;
         lbl_8006E0A4(out);
-        fn_1_DF2A4_translation(out);
+        mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], out);
     }
     return result;
 }
-#pragma opt_propagation reset
 
 /* fzgx-tu: fn_1_DF6AC */
-/* as in fn_1_DDF80 and fn_1_DE180, whose code this repeats: retail reloads each field at every use */
-/* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 100 disassembly lines (bg_for/fn_1_DF6AC.c) */
-#pragma opt_common_subs off
-/* keeps the sqrt results as named values, which retail holds in f20/f21 below the parameters */
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off; removal changes 114 disassembly lines (bg_for/fn_1_DF6AC.c) */
-#pragma opt_dead_assignments off
-
-static inline void fn_1_DF6AC_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
-    f32 ax;
-    f32 ay;
-    f32 az;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    f32 x;
-    f32 y;
-    f32 z;
-
-    ay = a->y;
-    bz = b->z;
-    az = a->z;
-    bx = b->x;
-    by = b->y;
-    ax = a->x;
-
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    x = ay * bz;
-    x -= az * by;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
-static inline f32 fn_1_DF6AC_dot(Vec3 *a, Vec3 *b) {
-    f32 result;
-    f32 ay;
-    f32 az;
-    f32 ax;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    ax = a->x;
-    bx = b->x;
-    ay = a->y;
-    by = b->y;
-    az = a->z;
-    bz = b->z;
-    result = ax * bx;
-    result += ay * by;
-    result += az * bz;
-    return result;
-}
-
 /* as fn_1_DE180's fn_1_DF6AC_perp: retail sets up the normalise argument before the test */
 static inline void fn_1_DF6AC_perp(Vec3 *a, Vec3 *b, Vec3 *out) {
     Vec3 *n = out;
 
-    fn_1_DF6AC_cross(a, b, out);
-    fn_1_DF6AC_cross(out, b, out);
-    if (fn_1_DF6AC_dot(out, out) > 0.0f) {
+    mathutil_vec_cross_prod(a, b, out);
+    mathutil_vec_cross_prod(out, b, out);
+    if (phys_vec_sq_len(out) > 0.0f) {
         lbl_8006D668( (void *)(Vec3 *)(n));
     }
 }
@@ -1577,12 +1322,12 @@ static inline void fn_1_DF6AC_split(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f
     f32 s;
 
     c = lbl_8006D534( (Vec3 *)(a), (Vec3 *)(b));
-    s = lbl_8006D0B4(1.0f - (f32)(c * c));
+    s = lbl_8006D0B4(1.0f - c * c);
     fn_80008BA8(along, b, sizeof(Vec3));
     lbl_8006D5F0( (Vec3 *)(along), (Vec3 *)(along), along_scale * c);
     fn_80008BA8(&pos, a, sizeof(Vec3));
     fn_1_DF6AC_perp(&pos, b, side);
-    if (!(fn_1_DF6AC_dot(&pos, side) > 0.0f)) {
+    if (!(mathutil_vec_dot_prod(&pos, side) > 0.0f)) {
         fn_1_DF6AC_flip(side);
     }
     psvec_scale(side, side_scale * s, side);
@@ -1603,18 +1348,17 @@ void fn_1_DF6AC(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out_b, Vec3 *out_c, f32 scale_b
 
     fn_1_DF6AC_split(b, a, &along_b, &side_b, scale_b, scale_b);
     fn_1_DF6AC_split(c, a, &along_c, &side_c, scale_c, scale_c);
-    len_b = lbl_8006D0B4(fn_1_DF6AC_dot(&along_b, &along_b));
-    len_c = lbl_8006D0B4(fn_1_DF6AC_dot(&along_c, &along_c));
-    /* the (f32) casts keep each product a separate fmuls, as retail has no fmadds here */
+    len_b = lbl_8006D0B4(phys_vec_sq_len(&along_b));
+    len_c = lbl_8006D0B4(phys_vec_sq_len(&along_c));
     weight = 1.0f + k2;
-    t = ((f32)(len_b * (weight * k0)) + (f32)(len_c * (k1 - (f32)(k0 * k2)))) / (k0 + k1);
-    u = t + (f32)(-k2 * (len_b - len_c));
+    t = (len_b * (weight * k0) + len_c * (k1 - k0 * k2)) / (k0 + k1);
+    u = t + -k2 * (len_b - len_c);
     src = &along_b;
-    if (fn_1_DF6AC_dot(src, src) != 0.0f) {
+    if (phys_vec_sq_len(src) != 0.0f) {
         fn_80008BA8(&dir, src, sizeof(Vec3));
     } else {
         src = &along_c;
-        if (fn_1_DF6AC_dot(src, src) != 0.0f) {
+        if (phys_vec_sq_len(src) != 0.0f) {
             fn_80008BA8(&dir, src, sizeof(Vec3));
         } else {
             fn_80008BEC(out_b, 0, sizeof(Vec3));
@@ -1629,72 +1373,17 @@ void fn_1_DF6AC(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out_b, Vec3 *out_c, f32 scale_b
     psvec_add(&along_c, &side_c, out_c);
 }
 
-#pragma opt_dead_assignments reset
-#pragma opt_common_subs reset
 
 /* fzgx-tu: fn_1_DFBBC */
 /* local view of one physics object */
 
-/* WARNING: compiler-diff device, not original code: opt_common_subs off; removal changes 64 disassembly lines (bg_for/fn_1_DFBBC.c) */
-#pragma opt_common_subs off
-/* WARNING: compiler-diff device, not original code: opt_dead_assignments off; removal changes 70 disassembly lines (bg_for/fn_1_DFBBC.c) */
-#pragma opt_dead_assignments off
-
-static inline void cross(Vec3 *a, Vec3 *b, Vec3 *out) {
-    f32 ax;
-    f32 ay;
-    f32 az;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    f32 x;
-    f32 y;
-    f32 z;
-
-    ay = a->y;
-    bz = b->z;
-    az = a->z;
-    bx = b->x;
-    by = b->y;
-    ax = a->x;
-
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    x = ay * bz;
-    x -= az * by;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
-static inline f32 dot(Vec3 *a, Vec3 *b) {
-    f32 result;
-    f32 ay;
-    f32 az;
-    f32 ax;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    ax = a->x;
-    bx = b->x;
-    ay = a->y;
-    by = b->y;
-    az = a->z;
-    bz = b->z;
-    result = ax * bx;
-    result += ay * by;
-    result += az * bz;
-    return result;
-}
 
 static inline void perp(Vec3 *a, Vec3 *b, Vec3 *out) {
     Vec3 *n = out;
 
-    cross(a, b, out);
-    cross(out, b, out);
-    if (dot(out, out) > 0.0f) {
+    mathutil_vec_cross_prod(a, b, out);
+    mathutil_vec_cross_prod(out, b, out);
+    if (phys_vec_sq_len(out) > 0.0f) {
         lbl_8006D668( (void *)(Vec3 *)(n));
     }
 }
@@ -1709,44 +1398,40 @@ static inline void split(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f32 along_sc
     f32 s;
 
     c = lbl_8006D534( (Vec3 *)(a), (Vec3 *)(b));
-    s = lbl_8006D0B4(1.0f - (f32)(c * c));
+    s = lbl_8006D0B4(1.0f - c * c);
     fn_80008BA8(along, b, sizeof(Vec3));
     lbl_8006D5F0( (Vec3 *)(along), (Vec3 *)(along), along_scale * c);
     fn_80008BA8(&pos, a, sizeof(Vec3));
     perp(&pos, b, side);
-    if (!(dot(&pos, side) > 0.0f)) {
+    if (!(mathutil_vec_dot_prod(&pos, side) > 0.0f)) {
         flip(side);
     }
     psvec_scale(side, side_scale * s, side);
 }
 
-static inline f32 sqmag(Vec3 *v) {
-    f32 r;
-    f32 x = v->x;
-    f32 y = v->y;
-    f32 z = v->z;
-
-    r = x * x;
-    r += y * y;
-    r += z * z;
-    return r;
-}
-
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : (x) > (hi) ? (hi) : (x))
 
 static inline BOOL sweep(Vec3 *start, Vec3 *move, f32 radius, f32 *t) {
+    f32 mx, my, mz;
+    f32 sx, sy, sz;
     f32 a;
     f32 b;
     f32 c;
     f32 disc;
 
-    a = sqmag(move);
+    mx = move->x;
+    my = move->y;
+    mz = move->z;
+    a = mathutil_sum_of_sq_3(mx, my, mz);
     if (a < 1.1920928955078125e-07f) {
         return FALSE;
     }
-    c = sqmag(start) - (f32)(radius * radius);
-    b = dot(start, move);
-    disc = (f32)(b * b) - (f32)(a * c);
+    sx = start->x;
+    sy = start->y;
+    sz = start->z;
+    c = mathutil_sum_of_sq_3(sx, sy, sz) - radius * radius;
+    b = phys_dot(sx, sy, sz, mx, my, mz);
+    disc = b * b - a * c;
     if (disc < 0.0f) {
         return FALSE;
     }
@@ -1877,7 +1562,7 @@ s32 fn_1_DFBBC(CarBody *car, PhysObj *obj) {
     if ((car->unk_0 & 8) && (flags & 0x400) != 0) {
         boost = 1;
     }
-    radius = (f32)(0.99f * obj->unk_84 * obj->unk_F4.x) + (f32)(2.0f * (boost ? 2.0f : 1.0f));
+    radius = 0.99f * obj->unk_84 * obj->unk_F4.x + 2.0f * (boost ? 2.0f : 1.0f);
 
     psvec_sub(&obj->unk_60, &car->unk_88, &start);
     psvec_sub(&obj->unk_54, &car->pos, &move);
@@ -1890,8 +1575,8 @@ s32 fn_1_DFBBC(CarBody *car, PhysObj *obj) {
     lbl_8006D5A4(&car->unk_88, &car->pos, &car_hit, t);
     psvec_sub(&car_hit, &obj_hit, &d);
     split(&d, (Vec3 *)&car->unk_1BC, &along, &side, radius, radius);
-    len = lbl_8006D0B4(dot(&along, &along));
-    side_len = lbl_8006D0B4(dot(&side, &side));
+    len = lbl_8006D0B4(phys_vec_sq_len(&along));
+    side_len = lbl_8006D0B4(phys_vec_sq_len(&side));
     psvec_scale(&side, (len + side_len) / side_len, &push);
 
     push_out(car, obj, &d, &obj_hit, &car_hit, radius);
@@ -1943,7 +1628,7 @@ s32 fn_1_DFBBC(CarBody *car, PhysObj *obj) {
         if ((obj->unk_138 & 0x8000000000ULL) != 0) {
             psvec_scale(&car->vel, 1.0f / mass, &rel_vel);
             psvec_sub(&rel_vel, &out, &rel_vel);
-            fn_1_24F10(car, 5.0f * lbl_8006D0B4(sqmag(&rel_vel)));
+            fn_1_24F10(car, 5.0f * lbl_8006D0B4(phys_vec_sq_len(&rel_vel)));
         }
         psvec_scale(&out, mass, &car->vel);
         obj->unk_138 |= 0x40000000000ULL;
@@ -1961,8 +1646,6 @@ s32 fn_1_DFBBC(CarBody *car, PhysObj *obj) {
     return 1;
 }
 
-#pragma opt_common_subs reset
-#pragma opt_dead_assignments reset
 
 /* fzgx-tu: fn_1_E07B8 */
 typedef struct {
@@ -1971,77 +1654,12 @@ typedef struct {
 } Entry;
 
 
-/* WARNING: compiler-diff device, not original code: opt_propagation off; removal changes 122 disassembly lines (bg_for/fn_1_E07B8.c) */
-#pragma opt_propagation off
-
-static inline void fn_1_E07B8_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
-    f32 ax;
-    f32 ay;
-    f32 az;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    f32 x;
-    f32 y;
-    f32 z;
-
-    ay = a->y;
-    bz = b->z;
-    az = a->z;
-    bx = b->x;
-    by = b->y;
-    ax = a->x;
-
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    x = ay * bz;
-    x -= az * by;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
-static inline f32 fn_1_E07B8_dot(Vec3 *a, Vec3 *b) {
-    f32 result;
-    f32 ay;
-    f32 az;
-    f32 ax;
-    f32 bx;
-    f32 by;
-    f32 bz;
-    ax = a->x;
-    bx = b->x;
-    ay = a->y;
-    by = b->y;
-    az = a->z;
-    bz = b->z;
-    result = ax * bx;
-    result += ay * by;
-    result += az * bz;
-    return result;
-}
-
-static inline f32 fn_1_E07B8_len_sq(Vec3 *v) {
-    f32 result;
-    f32 x;
-    f32 y;
-    f32 z;
-    x = v->x;
-    y = v->y;
-    z = v->z;
-    result = x * x;
-    result += y * y;
-    result += z * z;
-    return result;
-}
 
 static inline void fn_1_E07B8_perp(Vec3 *a, Vec3 *b, Vec3 *out) {
     Vec3 *n = out;
-    fn_1_E07B8_cross(a, b, out);
-    fn_1_E07B8_cross(out, b, out);
-    if (fn_1_E07B8_len_sq(out) > 0.0f) {
+    mathutil_vec_cross_prod(a, b, out);
+    mathutil_vec_cross_prod(out, b, out);
+    if (phys_vec_sq_len(out) > 0.0f) {
         lbl_8006D668( (void *)(Vec3 *)(n));
     }
 }
@@ -2052,7 +1670,7 @@ static inline BOOL clamp(Vec3 *v, f32 r) {
         return FALSE;
     }
     p = v;
-    if (fn_1_E07B8_len_sq(v) <= r * r) {
+    if (phys_vec_sq_len(v) <= r * r) {
         fn_80008BEC(p, 0, sizeof(Vec3));
         return TRUE;
     }
@@ -2071,7 +1689,7 @@ static inline void fn_1_E07B8_split(Vec3 *a, Vec3 *b, Vec3 *along, Vec3 *side, f
     lbl_8006D5F0( (Vec3 *)(along), (Vec3 *)(along), along_scale * c);
     fn_80008BA8(&pos, a, sizeof(Vec3));
     fn_1_E07B8_perp(&pos, b, side);
-    if (!(fn_1_E07B8_dot(&pos, side) > 0.0f)) {
+    if (!(mathutil_vec_dot_prod(&pos, side) > 0.0f)) {
         fn_1_E07B8_flip(side);
     }
     psvec_scale(side, side_scale * s, side);
@@ -2093,7 +1711,7 @@ static inline void slide(PhysObj *obj, Vec3 *dir, f32 radius) {
     if (dist > 0.0f) {
         return;
     }
-    s = lbl_8006D0B4(1.0f - (f32)(dist * dist));
+    s = lbl_8006D0B4(1.0f - dist * dist);
     k = obj->unk_50;
     fn_1_E07B8_split(&obj->unk_44, dir, &push, &side, k * -obj->unk_18, k, dist, s);
     if (clamp(&push, radius) == TRUE) {
@@ -2202,61 +1820,8 @@ s32 fn_1_E07B8(PhysObj *obj) {
     return ret;
 }
 
-#pragma opt_propagation reset
 
 /* fzgx-tu: fn_1_E1408 */
-#include "mathutil.h"
-/* Earliest time t at which two moving spheres of combined radius r touch. */
-static inline s32 E1408_sweep(Vec3 *dp, Vec3 *dv, f32 r, f32 *t) {
-    f32 B;
-    f32 A;
-    f32 C;
-    f32 length;
-    f32 u;
-    f32 zero;
-    f32 disc;
-    f32 y = dp->y;
-    f32 x = dp->x;
-    f32 z = dp->z;
-
-    A = x * x;
-    A += y * y;
-    A += z * z;
-    if (A < 1.1920928955078125e-07f) {
-        return 0;
-    }
-
-    {
-        f32 v = dv->y;
-        f32 w = dv->z;
-        u = dv->x;
-        length = mathutil_sum_of_sq_3(u, v, w);
-        B = u * x;
-        B += v * y;
-        B += w * z;
-        C = length - (f32)(r * r);
-    }
-    zero = 0.0f;
-    disc = (f32)(B * B) - (f32)(A * C);
-    if (disc < zero) {
-        return 0;
-    }
-    if (C <= zero) {
-        *t = zero;
-        return 1;
-    }
-    if (C + (B + (A + B)) > zero) {
-        if (B >= zero) {
-            return 0;
-        }
-        if (-B >= A) {
-            return 0;
-        }
-    }
-    *t = -(B + lbl_8006D0B4(disc)) / A;
-    return 1;
-}
-
 /* Whether `me` may push `other` out of the way. */
 
 static inline u64 E1408_flags(u32 pb, u32 pa, u32 fb, u32 fa) {
@@ -2269,25 +1834,41 @@ static inline u64 E1408_flags(u32 pb, u32 pa, u32 fb, u32 fa) {
     return pb | ((u64)pa << 32);
 }
 
-static inline f32 fn_1_E1408_read_pointer(PhysObj * owner) { return owner->unk_F4.x; }
 static inline void E1408_separate(Vec3 *a, Vec3 *b, Vec3 *delta, f32 scale) {
     psvec_add(a, delta, a);
     psvec_scale(delta, scale, delta);
     psvec_add(b, delta, b);
 }
+static inline void E1408_push_apart(PhysObj *a, PhysObj *b, Vec3 *n, f32 r) {
+    Vec3 t8;
+    Vec3 t14;
+    Vec3 t20;
+    u32 pushA;
+    u32 pushB;
+    u64 fa;
+
+    fa = E1408_flags(0, 0, b->unk_138, a->unk_138);
+    pushA = (fa >> 32);
+    pushB = fa;
+
+    if (pushB == 1) {
+        lbl_8006D5F0( ((Vec3 *)(n)), ((Vec3 *)(&t20)), 1.5f * r);
+        psvec_add(&a->unk_54, &t20, &b->unk_54);
+    } else if (pushA == 1) {
+        lbl_8006D5F0( ((Vec3 *)(n)), ((Vec3 *)(&t14)), -(1.5f * r));
+        psvec_add(&b->unk_54, &t14, &a->unk_54);
+    } else {
+        lbl_8006D5F0( ((Vec3 *)(n)), ((Vec3 *)(&t8)), -(0.01f * r));
+        E1408_separate(&a->unk_54, &b->unk_54, &t8, -1.0f);
+    }
+}
+
 s32 fn_1_E1408(PhysObj *a, PhysObj *b) {
     Vec3 n;
     Vec3 dp;
     Vec3 dv;
-    Vec3 t20;
-    Vec3 t14;
-    Vec3 t8;
-    u32 pushA;
-    u32 pushB;
     f32 r;
     f32 t;
-    u64 fa;
-    u64 fb;
 
     if ((a->unk_138 & 0x40) != 0 || (b->unk_138 & 0x40) != 0) {
         return 0;
@@ -2299,8 +1880,8 @@ s32 fn_1_E1408(PhysObj *a, PhysObj *b) {
     psvec_sub(&a->unk_60, &b->unk_60, &dv);
     psvec_sub(&a->unk_54, &b->unk_54, &dp);
     psvec_sub(&dp, &dv, &dp);
-    r = (f32)(0.99f * a->unk_84 * fn_1_E1408_read_pointer(a)) + (f32)(0.99f * b->unk_84 * fn_1_E1408_read_pointer(b));
-    if (E1408_sweep(&dp, &dv, r, &t) == 0) {
+    r = 0.99f * a->unk_84 * a->unk_F4.x + 0.99f * b->unk_84 * b->unk_F4.x;
+    if (sweep(&dv, &dp, r, &t) == 0) {
         return 0;
     }
 
@@ -2308,20 +1889,7 @@ s32 fn_1_E1408(PhysObj *a, PhysObj *b) {
     lbl_8006D5A4( (Vec3 *)(void *)(&b->unk_60), (Vec3 *)(void *)(&b->unk_54), (Vec3 *)(void *)(&b->unk_54), t);
     psvec_sub(&b->unk_54, &a->unk_54, &n);
 
-    fa = E1408_flags(0, 0, b->unk_138, a->unk_138);
-    pushA = (fa >> 32);
-    pushB = fa;
-
-    if (pushB == 1) {
-        lbl_8006D5F0( ((Vec3 *)(&n)), ((Vec3 *)(&t20)), 1.5f * r);
-        psvec_add(&a->unk_54, &t20, &b->unk_54);
-    } else if (pushA == 1) {
-        lbl_8006D5F0( ((Vec3 *)(&n)), ((Vec3 *)(&t14)), -(1.5f * r));
-        psvec_add(&b->unk_54, &t14, &a->unk_54);
-    } else {
-        lbl_8006D5F0( ((Vec3 *)(&n)), ((Vec3 *)(&t8)), -(0.01f * r));
-        E1408_separate(&a->unk_54, &b->unk_54, &t8, -1.0f);
-    }
+    E1408_push_apart(a, b, &n, r);
 
     if ((a->unk_138 & 0x800000) != 0 || (b->unk_138 & 0x800000) != 0) {
         return 0;
@@ -2433,118 +2001,53 @@ typedef struct {
 } Elem1A8;
 
 
+/* Allocates one physics table and numbers its entries. */
+static inline Elem1A8 *phys_new_table(s16 count, s16 kind) {
+    Elem1A8 *objs;
+    s16 i;
+    Elem1A8 *cursor;
+
+    objs = (Elem1A8 *)fn_1_4630(lbl_801A6410, count * 0x1A8, "phys.c", 0x7b7);
+    for (cursor = objs, i = 0; i < count; i++, cursor++) {
+        cursor->unk_A = kind;
+        cursor->unk_8 = i;
+    }
+    return objs;
+}
+
 void fn_1_E1C10(void) {
-    s16 fzgx_value_;
-    s16 kind;
-    struct { s16 value; } i;
-    s16 count;
-    struct { Elem1A8 * value; } cursor;
-    Elem1A8 *ptr;
-    s16 *fzgx_value;
+    Elem1A8 *objs;
 
-    count = lbl_1_bss_7AE8C;
-    ptr = (Elem1A8 *)lbl_1_bss_7AE88;
-    if ((count != 0) && (ptr == 0)) {
-        ptr = (Elem1A8 *)fn_1_4630(lbl_801A6410, (count * 0x1A8),
-                                   "phys.c", 0x7b7);
-        cursor.value = ptr;
-        i.value = 0;
-        kind = 0;
-        while (i.value < count) {
-            cursor.value->unk_A = kind;
-            cursor.value->unk_8 = i.value;
-            i.value++;
-            cursor.value++;
-        }
+    objs = (Elem1A8 *)lbl_1_bss_7AE88;
+    if (lbl_1_bss_7AE8C != 0 && objs == 0) {
+        objs = phys_new_table(lbl_1_bss_7AE8C, 0);
     }
-    lbl_1_bss_7AE88 = (u32)ptr;
-
-    count = lbl_1_bss_7AE94;
-    ptr = (Elem1A8 *)lbl_1_bss_7AE90;
-    if ((count != 0) && (ptr == 0)) {
-        ptr = (Elem1A8 *)fn_1_4630(lbl_801A6410, (count * 0x1A8),
-                                   "phys.c", 0x7b7);
-        cursor.value = ptr;
-        i.value = 0;
-        kind = 1;
-        while (i.value < count) {
-            cursor.value->unk_A = kind;
-            fzgx_value_ = i.value;
-            cursor.value->unk_8 = fzgx_value_;
-            i.value++;
-            cursor.value++;
-        }
+    lbl_1_bss_7AE88 = (u32)objs;
+    objs = (Elem1A8 *)lbl_1_bss_7AE90;
+    if (lbl_1_bss_7AE94 != 0 && objs == 0) {
+        objs = phys_new_table(lbl_1_bss_7AE94, 1);
     }
-    lbl_1_bss_7AE90 = (u32)ptr;
-
-    count = lbl_1_bss_7AE9C;
-    ptr = (Elem1A8 *)lbl_1_bss_7AE98;
-    if ((count != 0) && (ptr == 0)) {
-        ptr = (Elem1A8 *)fn_1_4630(lbl_801A6410, (count * 0x1A8),
-                                   "phys.c", 0x7b7);
-        cursor.value = ptr;
-        i.value = 0;
-        kind = 2;
-        while (i.value < count) {
-            cursor.value->unk_A = kind;
-            cursor.value->unk_8 = i.value;
-            i.value++;
-            cursor.value++;
-        }
+    lbl_1_bss_7AE90 = (u32)objs;
+    objs = (Elem1A8 *)lbl_1_bss_7AE98;
+    if (lbl_1_bss_7AE9C != 0 && objs == 0) {
+        objs = phys_new_table(lbl_1_bss_7AE9C, 2);
     }
-    lbl_1_bss_7AE98 = (u32)ptr;
-
-    count = lbl_1_bss_7AEA4;
-    ptr = (Elem1A8 *)lbl_1_bss_7AEA0;
-    if ((count != 0) && (ptr == 0)) {
-        ptr = (Elem1A8 *)fn_1_4630(lbl_801A6410, (count * 0x1A8),
-                                   "phys.c", 0x7b7);
-        cursor.value = ptr;
-        i.value = 0;
-        kind = 3;
-        while (i.value < count) {
-            fzgx_value = &(cursor.value->unk_A);
-            *fzgx_value = kind;
-            cursor.value->unk_8 = i.value;
-            i.value++;
-            cursor.value++;
-        }
+    lbl_1_bss_7AE98 = (u32)objs;
+    objs = (Elem1A8 *)lbl_1_bss_7AEA0;
+    if (lbl_1_bss_7AEA4 != 0 && objs == 0) {
+        objs = phys_new_table(lbl_1_bss_7AEA4, 3);
     }
-    lbl_1_bss_7AEA0 = (u32)ptr;
-
-    count = lbl_1_bss_7AEAC;
-    ptr = (Elem1A8 *)lbl_1_bss_7AEA8;
-    if ((count != 0) && (ptr == 0)) {
-        ptr = (Elem1A8 *)fn_1_4630(lbl_801A6410, (count * 0x1A8),
-                                   "phys.c", 0x7b7);
-        cursor.value = ptr;
-        i.value = 0;
-        kind = 4;
-        while (i.value < count) {
-            cursor.value->unk_A = kind;
-            cursor.value->unk_8 = i.value;
-            i.value++;
-            cursor.value++;
-        }
+    lbl_1_bss_7AEA0 = (u32)objs;
+    objs = (Elem1A8 *)lbl_1_bss_7AEA8;
+    if (lbl_1_bss_7AEAC != 0 && objs == 0) {
+        objs = phys_new_table(lbl_1_bss_7AEAC, 4);
     }
-    lbl_1_bss_7AEA8 = (u32)ptr;
-
-    count = lbl_1_bss_7AEB4;
-    ptr = (Elem1A8 *)lbl_1_bss_7AEB0;
-    if ((count != 0) && (ptr == 0)) {
-        ptr = (Elem1A8 *)fn_1_4630(lbl_801A6410, (count * 0x1A8),
-                                   "phys.c", 0x7b7);
-        cursor.value = ptr;
-        i.value = 0;
-        kind = 5;
-        while (i.value < count) {
-            cursor.value->unk_A = kind;
-            cursor.value->unk_8 = i.value;
-            i.value++;
-            cursor.value++;
-        }
+    lbl_1_bss_7AEA8 = (u32)objs;
+    objs = (Elem1A8 *)lbl_1_bss_7AEB0;
+    if (lbl_1_bss_7AEB4 != 0 && objs == 0) {
+        objs = phys_new_table(lbl_1_bss_7AEB4, 5);
     }
-    lbl_1_bss_7AEB0 = (u32)ptr;
+    lbl_1_bss_7AEB0 = (u32)objs;
 }
 
 /* fzgx-tu: fn_1_E1E9C */
@@ -3151,9 +2654,6 @@ typedef struct {
 } PoolType;
 
 
-static inline f32 fn_1_E2AE8_read_pointer(PoolType * owner) { return owner->f0; }
-#pragma opt_dead_assignments off
-static inline void fn_1_E2AE8_call_fn_1_17920(u32 a0, u32 a1, f32 a2) { fn_1_17920(a0, a2, (void *)(u32)(a1)); }
 void fn_1_E2AE8(void) {
     s16 n;
     fn_1_E2AE8_Obj *obj;
@@ -3186,7 +2686,7 @@ void fn_1_E2AE8(void) {
             obj->s_108 = c;
             obj->s_104 = c;
             if ((obj->flags & 0x10000ULL) != 0) {
-                fn_1_E2AE8_call_fn_1_17920(obj->s_100, 0, ftmp);
+                fn_1_17920(ftmp, obj->s_100, 0);
                 fn_80008BA8(&obj->v_128.x, str, 12);
                 lbl_8006D668(&obj->v_128.x);
                 fn_80008BA8(&obj->v_a0.x, &obj->v_128.x, 12);
@@ -3239,7 +2739,6 @@ void fn_1_E2AE8(void) {
         }
     }
 }
-#pragma opt_dead_assignments reset
 
 /* fzgx-tu: fn_1_E2DCC */
 /* a 0x24-byte record of the course header's list at +0xA8 */
@@ -3265,13 +2764,7 @@ typedef struct {
     Vec3 unk_2C;
 } Record38;
 
-
-/* retail evaluates the float argument first; the definition passes it through unnamed */
-
-/* opt_propagation off keeps cp and mtx as locals: retail colours &counts, group and 0xE0000000 below the pool base */
-#pragma opt_propagation off
 void fn_1_E2DCC(void) {
-    f32 *mtx;
     s16 *cp;
     u8 group;
     s16 j;
@@ -3351,8 +2844,7 @@ void fn_1_E2DCC(void) {
                 obj->unk_F4.y = story->unk_14.y * story->unk_4.y;
                 obj->unk_F4.z = story->unk_14.z * story->unk_4.z;
                 /* Locked cache: the current matrix at 0xE0000000 is not a data symbol. */
-                mtx = &mathutilData->mtxA[0][0];
-                psvec_set(&obj->unk_54, mtx[11], mtx[7], mtx[3]);
+                mathutil_mtxA_get_translate_vec(&mathutilData->mtxA[0][0], &obj->unk_54);
                 obj->unk_60 = obj->unk_54;
                 fn_8006F6A8( (BgForMatrixAngles *)(s16 *)(angles));
                 obj->unk_78.x = 9.58738019107841e-05f * angles[0];
@@ -3363,7 +2855,6 @@ void fn_1_E2DCC(void) {
         }
     }
 }
-#pragma opt_propagation reset
 
 /* WARNING: compiler-diff device, not original code: stripped-function stand-in. Retail's .rodata holds a
  * nine-float table {-3, 3, -3, 3, 10, 0.5, 0.5, 0.5, 0.5} ahead of fn_1_E3324's literals that no function of the
@@ -3724,45 +3215,6 @@ void fn_1_E39F0(void) {
 /* local view of a machine */
 
 
-static inline f32 fn_1_E3C38_len2(Vec3 *v) {
-    f32 x = v->x;
-    f32 sq = x * x;
-    f32 y = v->y;
-    f32 z = v->z;
-
-    sq = y * y + sq;
-    sq = z * z + sq;
-    return sq;
-}
-
-static inline f32 fn_1_E3C38_dot(Vec3 *a, Vec3 *b) {
-    return mathutil_vec_dot_prod(a, b);
-}
-
-/* out = a x b, all inputs read before the stores; read order as fn_1_DE180_cross (bg_for.c), b->y last */
-static inline void fn_1_E3C38_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
-    f32 ay = a->y;
-    f32 az = a->z;
-    f32 bx = b->x;
-    f32 by;
-    f32 bz = b->z;
-    f32 ax = a->x;
-    f32 x;
-    f32 y;
-    f32 z;
-
-    by = b->y;
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    x = ay * bz;
-    x -= az * by;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
 /* acc += v * s, through tmp */
 static inline void fn_1_E3C38_scale_add(Vec3 *acc, Vec3 *v, f32 s, Vec3 *tmp) {
     psvec_scale(v, s, tmp);
@@ -3806,9 +3258,9 @@ static inline void fn_1_E3C38_hit_cars(PhysObj *obj) {
 static inline void fn_1_E3C38_perp(Vec3 *a, Vec3 *b, Vec3 *out) {
     Vec3 *n = out;
 
-    fn_1_E3C38_cross(a, b, out);
-    fn_1_E3C38_cross(out, b, out);
-    if (fn_1_E3C38_len2(out) > 0.0f) {
+    mathutil_vec_cross_prod(a, b, out);
+    mathutil_vec_cross_prod(out, b, out);
+    if (phys_vec_sq_len(out) > 0.0f) {
         lbl_8006D668(n);
     }
 }
@@ -3820,7 +3272,7 @@ static inline void fn_1_E3C38_flip(Vec3 *v) {
 static inline void fn_1_E3C38_bounce(PhysObj *obj, Vec3 *v, Vec3 *c, f32 len, f32 side) {
     fn_80008BA8(v, &obj->unk_2C, 12);
     fn_1_E3C38_perp(v, &obj->unk_11C, c);
-    if (!(fn_1_E3C38_dot(v, c) > 0.0f)) {
+    if (!(mathutil_vec_dot_prod(v, c) > 0.0f)) {
         fn_1_E3C38_flip(c);
     }
     psvec_scale(c, len * side, c);
@@ -3856,13 +3308,13 @@ static inline void fn_1_E3C38_move(PhysObj *obj) {
         }
         fn_1_DE4B0(obj, &obj->unk_11C);
         if ((obj->unk_138 & 0x8000) != 0) {
-            len = lbl_8006D0B4(fn_1_E3C38_len2(&obj->unk_2C));
+            len = lbl_8006D0B4(phys_vec_sq_len(&obj->unk_2C));
             if ((obj->unk_138 & 0x10000000) == 0 || 0.0f != len) {
                 dot = lbl_8006D534(&obj->unk_2C, &obj->unk_11C);
                 if (!(dot > 0.0f)) {
                     k = -(((obj->unk_138 & 0x10000000) != 0) ? obj->unk_20 : obj->unk_24);
                     push = dot * (k * len);
-                    side = lbl_8006D0B4(1.0f - (f32)(dot * dot));
+                    side = lbl_8006D0B4(1.0f - dot * dot);
                     fn_1_E3C38_bounce(obj, &v, &c, len, side);
                     if ((obj->unk_138 & 0x10000000) != 0) {
                         lbl_8006D5F0(&obj->unk_2C, &tmp, -push);
@@ -3935,10 +3387,6 @@ void fn_1_E3C38(PhysObj *objs, s16 count) {
 
     for (cur = objs, i = 0; i < count; cur++, i++) {
         if ((cur->unk_138 & 2) == 0) {
-            /* WARNING: compiler-diff device, not original code: retail calls fn_1_E1934 here although it is an
-             * auto-inline candidate (its own block layout is the saved-for-inlining one); calling it through a
-             * block-scope redeclaration keeps the bl without inlining. Cause unknown (docs/TU_COLLAPSE.md, phys.c). */
-            extern void fn_1_E1934(PhysObj *, PhysObj *, s16);
             fn_1_E1934(cur, objs, count);
         }
     }
@@ -3962,7 +3410,7 @@ void fn_1_E3C38(PhysObj *objs, s16 count) {
         }
         if ((obj->unk_138 & 0x2000) == 0) {
             fn_80008BA8(&obj->unk_60, &obj->unk_54, 12);
-            obj->unk_50 = lbl_8006D0B4(fn_1_E3C38_len2(&obj->unk_44));
+            obj->unk_50 = lbl_8006D0B4(phys_vec_sq_len(&obj->unk_44));
             if (PPC_FABS(obj->unk_50) < 1.1920928955078125e-07) {
                 obj->unk_138 |= 0x10000000;
                 fn_1_E57FC(obj, 0);
@@ -3983,7 +3431,7 @@ void fn_1_E3C38(PhysObj *objs, s16 count) {
                     for (j = 0; j < fn_1_86624(); j++) {
                         car = fn_1_86254(j);
                         psvec_sub(&car->pos, &obj->unk_94, &d);
-                        if (fn_1_E3C38_len2(&d) < 22500.0f) {
+                        if (phys_vec_sq_len(&d) < 22500.0f) {
                             found = 0;
                             break;
                         }
@@ -4649,7 +4097,6 @@ static void phys_stripped_test_reset(void) {
 #include "game/pad.h"
 
 
-#pragma opt_propagation off
 
 static inline s32 E5CC4_rand(void) {
     lbl_801A63C0 = lbl_801A63C0 * 0x676A4B6B + 0x33CB;
@@ -4657,67 +4104,10 @@ static inline s32 E5CC4_rand(void) {
 }
 
 static inline void E5CC4_place(PhysObj *e, f32 scale, s32 n) {
-    e->unk_54.x = (f32)(scale * (e->unk_8 % n)) - 0.5f * scale * n;
+    e->unk_54.x = scale * (e->unk_8 % n) - 0.5f * scale * n;
     e->unk_54.y = scale * (e->unk_8 / (n * n));
-    e->unk_54.z = (f32)(scale * ((e->unk_8 % (n * n)) / n)) - 0.5f * scale * n;
+    e->unk_54.z = scale * ((e->unk_8 % (n * n)) / n) - 0.5f * scale * n;
     fn_80008BA8(&e->unk_60, &e->unk_54, 0xC);
-}
-
-static inline f32 E5CC4_len2(Vec3 *v) {
-    f32 x = v->x;
-    f32 sq = x * x;
-    f32 y = v->y;
-    f32 z = v->z;
-
-    sq = y * y + sq;
-    sq = z * z + sq;
-    return sq;
-}
-
-static inline f32 E5CC4_dot(Vec3 *a, Vec3 *b) {
-    f32 result;
-    f32 ax;
-    f32 bx;
-    f32 ay;
-    f32 by;
-    f32 az;
-    f32 bz;
-
-    ax = a->x;
-    bx = b->x;
-    ay = a->y;
-    by = b->y;
-    az = a->z;
-    bz = b->z;
-    result = ax * bx;
-    result += ay * by;
-    result += az * bz;
-    return result;
-}
-
-/* out = a x b, all inputs read before the stores */
-static inline void E5CC4_cross(Vec3 *a, Vec3 *b, Vec3 *out) {
-    Vec3 *v = b;
-    f32 ay = a->y;
-    f32 az = a->z;
-    f32 bx = v->x;
-    f32 by;
-    f32 bz = v->z;
-    f32 ax = a->x;
-    f32 x;
-    f32 y;
-    f32 z;
-
-    by = v->y;
-    y = az * bx;
-    y -= ax * bz;
-    z = ax * by;
-    z -= ay * bx;
-    x = ay * bz;
-    x -= az * by;
-    out->x = x;
-    out->y = y;
-    out->z = z;
 }
 
 static inline f32 E5CC4_min1(f32 x) {
@@ -4731,9 +4121,9 @@ static inline f32 E5CC4_min1(f32 x) {
 static inline void E5CC4_perp(Vec3 *a, Vec3 *b, Vec3 *out) {
     Vec3 *n = out;
 
-    E5CC4_cross(a, b, out);
-    E5CC4_cross(out, b, out);
-    if (E5CC4_len2(out) > 0.0f) {
+    mathutil_vec_cross_prod(a, b, out);
+    mathutil_vec_cross_prod(out, b, out);
+    if (phys_vec_sq_len(out) > 0.0f) {
         lbl_8006D668(n);
     }
 }
@@ -4748,7 +4138,7 @@ static inline void E5CC4_deflect(Vec3 *src, Vec3 *up, Vec3 *c, f32 len, f32 side
 
     fn_80008BA8(&v, src, 12);
     E5CC4_perp(&v, up, c);
-    if (!(E5CC4_dot(&v, c) > 0.0f)) {
+    if (!(mathutil_vec_dot_prod(&v, c) > 0.0f)) {
         E5CC4_flip(c);
     }
     psvec_scale(c, len * side, c);
@@ -4761,7 +4151,7 @@ static inline s32 E5CC4_stop(Vec3 *v, f32 lim) {
         return 0;
     }
     p = v;
-    if (E5CC4_len2(v) <= lim * lim) {
+    if (phys_vec_sq_len(v) <= lim * lim) {
         fn_80008BEC(p, 0, 12);
         return 1;
     }
@@ -4773,7 +4163,7 @@ static inline void E5CC4_plane_dist(Vec3 *p, Vec3 *o, Vec3 *n, f32 *dist) {
     Vec3 d;
 
     psvec_sub(p, o, &d);
-    *dist = E5CC4_dot(&d, n);
+    *dist = mathutil_vec_dot_prod(&d, n);
 }
 
 /* height of the object above the floor plane */
@@ -4795,7 +4185,7 @@ static inline void E5CC4_land(PhysObj *e, Vec3 *up, Vec3 *push) {
     if ((e->unk_138 & 0x8000) == 0) {
         dot = lbl_8006D534(&e->unk_44, up);
         if (!(dot > 0.0f)) {
-            side = lbl_8006D0B4(1.0f - (f32)(dot * dot));
+            side = lbl_8006D0B4(1.0f - dot * dot);
             len = e->unk_50;
             k = len * -e->unk_18;
             fn_80008BA8(&n, up, 12);
@@ -4837,13 +4227,13 @@ static inline void E5CC4_move(PhysObj *e) {
     }
     fn_1_DE4B0(e, &lbl_1_bss_7B150);
     if ((e->unk_138 & 0x8000) != 0) {
-        len = lbl_8006D0B4(E5CC4_len2(&e->unk_2C));
+        len = lbl_8006D0B4(phys_vec_sq_len(&e->unk_2C));
         if ((e->unk_138 & 0x10000000) == 0 || 0.0f != len) {
             dot = lbl_8006D534(&e->unk_2C, &lbl_1_bss_7B150);
             if (!(dot > 0.0f)) {
                 k = -(((e->unk_138 & 0x10000000) != 0) ? e->unk_20 : e->unk_24);
                 push = dot * (k * len);
-                side = lbl_8006D0B4(1.0f - (f32)(dot * dot));
+                side = lbl_8006D0B4(1.0f - dot * dot);
                 E5CC4_deflect(&e->unk_2C, &lbl_1_bss_7B150, &c, len, side);
                 fn_80008BA8(&e->unk_2C, &c, 12);
                 if ((e->unk_138 & 0x10000000) != 0) {
@@ -4956,9 +4346,6 @@ void fn_1_E5CC4(PhysObj *objs, s16 count) {
 
     for (collider = objs, i = 0; i < count; collider++, i++) {
         if ((collider->unk_138 & 2) == 0) {
-            /* WARNING: compiler-diff device, not original code: see fn_1_E3C38's call; the block-scope
-             * redeclaration keeps retail's bl to fn_1_E1934 instead of the auto-inlined body. */
-            extern void fn_1_E1934(PhysObj *, PhysObj *, s16);
             fn_1_E1934(collider, objs, count);
         }
     }
@@ -5006,7 +4393,7 @@ void fn_1_E5CC4(PhysObj *objs, s16 count) {
         }
         if ((q->unk_138 & 0x2000) == 0) {
             fn_80008BA8(&q->unk_60, &q->unk_54, 12);
-            q->unk_50 = lbl_8006D0B4(E5CC4_len2(&q->unk_44));
+            q->unk_50 = lbl_8006D0B4(phys_vec_sq_len(&q->unk_44));
             if (PPC_FABS(q->unk_50) < 1.1920928955078125e-07) {
                 q->unk_138 |= 0x10000000;
                 fn_1_E57FC(q, 0);
@@ -5024,7 +4411,6 @@ void fn_1_E5CC4(PhysObj *objs, s16 count) {
         lbl_8006DB74(q->unk_C4);
     }
 }
-#pragma opt_propagation reset
 
 /* fzgx-tu: fn_1_E733C */
 #include "game/main_rel/phys_types.h"
@@ -5035,7 +4421,6 @@ void fn_1_E5CC4(PhysObj *objs, s16 count) {
 #include "rel/main_rel/phys.h"
 
 
-static inline f32 fn_1_E733C_operand(f32 right, f32 left) { return left * right; }
 
 void fn_1_E733C(u8 *obj, s16 count) {
     f32 f;
@@ -5059,7 +4444,7 @@ void fn_1_E733C(u8 *obj, s16 count) {
         f = 0.1f;
     }
     if (PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 8) || PAD_BIT((&lbl_1_bss_9F8[0].held.buttons)[10], 8)) {
-        f = fn_1_E733C_operand(10.0f, f);
+        f *= 10.0f;
     }
     if (PAD_BIT(lbl_1_bss_9F8[0].held.buttons, 9) || PAD_BIT((&lbl_1_bss_9F8[0].held.buttons)[10], 9)) {
         f = f / 10.0f;
@@ -5220,9 +4605,9 @@ static inline E7764Entry *E7764Base(s16 id) {
 static inline void E7764Place(E7764Entry *e, f32 scale) {
     f32 k = 5.0f;
 
-    e->unk_54 = (f32)(scale * (e->unk_8 % 5)) - 0.5f * scale * k;
+    e->unk_54 = scale * (e->unk_8 % 5) - 0.5f * scale * k;
     e->unk_58 = scale * (e->unk_8 / 25);
-    e->unk_5C = (f32)(scale * ((e->unk_8 % 25) / 5)) - 0.5f * scale * k;
+    e->unk_5C = scale * ((e->unk_8 % 25) / 5) - 0.5f * scale * k;
     fn_80008BA8(e->unk_60, &e->unk_54, 0xC);
 }
 
@@ -5529,7 +4914,7 @@ void fn_1_E828C(void) {
     f32 mtx[3][4];
     s16 group;
 
-    lbl_1_bss_7B178 += (f32)(5.0f * lbl_1_bss_BF0[8]);
+    lbl_1_bss_7B178 += 5.0f * lbl_1_bss_BF0[8];
     lbl_1_bss_7B178 = (lbl_1_bss_7B178 + 360) % 360;
     lbl_8006D7DC(&lbl_1_data_3E184);
     mathutil_mtxA_rotate_z(182.04444885253906f * lbl_1_bss_7B178);
@@ -5872,9 +5257,7 @@ f32 z;
 x=v->x;
 y=v->y;
 z=v->z;
-mag=x*x;
-mag+=y*y;
-mag+=z*z;
+mag = mathutil_sum_of_sq_3(x, y, z);
 return mag;
 }
 static inline s32 E8938_overlap(E8938Phys *a, E8938Phys *b) {
@@ -5883,7 +5266,7 @@ f32 r;
 psvec_sub(&a->pos, &b->pos, &d);
 d.y=0.0f;
 r=a->scale*a->sx;
-if ((r+(f32)(b->scale*b->sx))*(r+(f32)(b->scale*b->sx)) >= E8938_lensq(&d)) return 1;
+if ((r+b->scale*b->sx)*(r+b->scale*b->sx) >= E8938_lensq(&d)) return 1;
 return 0;
 }
 s32 fn_1_E8938(u32 arg0, u32 arg1) {
