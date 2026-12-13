@@ -12914,7 +12914,7 @@
       "fn_1_15530C"
     ],
     "status": "matching",
-    "matching_for": ["GFZE01", "GFZP01"],
+    "matching_for": ["GFZE01", "GFZJ01", "GFZP01"],
     "mw_version": null,
     "extra_cflags": [],
     "split_resize_for": {
@@ -12922,6 +12922,12 @@
         ".text": [
           "fn_1_15530C"
         ]
+      }
+    },
+    "split_next_for": {
+      "GFZJ01": {
+        ".text": "fn_1_1554D0",
+        ".rodata": "lbl_1_rodata_D5B8"
       }
     }
   },

@@ -2007,6 +2007,7 @@ strcat = .text:0x800829E0; // type:function
 strncpy = .text:0x80082A24; // type:function
 strcpy = .text:0x80082A88; // type:function
 strlen = .text:0x80082B60; // type:function
+atof = .text:0x80082B98; // type:function force_active
 atoi = .text:0x800842AC; // type:function
 strtoul = .text:0x800843E4; // type:function
 __ieee754_acos = .text:0x80084DC8; // type:function

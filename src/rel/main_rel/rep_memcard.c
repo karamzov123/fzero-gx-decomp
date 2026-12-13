@@ -18,7 +18,7 @@ typedef struct {
     u8 unk_1;
 } RepMemcardChar;
 
-/* message text state, 0x130 bytes */
+/* message text state, 0x130 bytes (0x12C in Japan) */
 typedef struct {
     u32 unk_0;
     u32 unk_4;
@@ -31,7 +31,9 @@ typedef struct {
     u32 unk_20;
     u32 unk_24;
     f32 unk_28;
-    f32 unk_2C;
+#if VERSION != VERSION_JPN
+    f32 unk_2C; /* share of the text width the lines are centred by: always half in Japan */
+#endif
     u32 unk_30;
     u8 text[0xFC];
 } RepMemcardText;
@@ -313,8 +315,10 @@ void fn_1_154E4C(void) {
     lbl_1_bss_8EDF0.unk_10 = 0;
     lbl_1_bss_8EDF0.unk_20 = 80;
     lbl_1_bss_8EDF0.unk_24 = 385;
+#if VERSION != VERSION_JPN
     lbl_1_bss_8EDF0.unk_2C = 0.5f;
     fn_1_154FA8();
+#endif
 }
 
 void fn_1_154ED0(RepMemcardSource *src) {
@@ -341,6 +345,7 @@ void fn_1_154F74(u32 x, u32 y) {
     lbl_1_bss_8EDF0.unk_24 = y;
 }
 
+#if VERSION != VERSION_JPN
 // Stores the current float value in the memory-card state.
 void fn_1_154F88(f32 value) {
     lbl_1_bss_8EDF0.unk_2C = value;
@@ -357,6 +362,7 @@ void fn_1_154FA8(void) {
 void fn_1_154FC0(void) {
     lbl_1_bss_8EDF0.unk_8 &= ~4;
 }
+#endif
 
 void fn_1_154FD8(void) {
     RepMemcardText *obj;
@@ -380,10 +386,15 @@ void fn_1_154FD8(void) {
     fn_1_495FC();
     value = fn_1_4B090(obj->text);
     ratio = value / (fn_1_4B16C(obj->text));
+#if VERSION != VERSION_JPN
     fn_1_4966C(0.0f, ratio * obj->unk_2C);
     if (fn_1_FA638() != 0) {
         fn_1_4AF64(obj->text);
     }
+#else
+    fn_1_4966C(0.0f, 0.5f * ratio);
+    fn_1_4AF64(obj->text);
+#endif
     fn_1_49614();
 }
 
