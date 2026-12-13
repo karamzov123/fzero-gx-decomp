@@ -4,19 +4,19 @@
 #include <dolphin/types.h>
 
 
-/* --- dol/fn_8008F8F0.c --- */
+/* --- dol/MWCallback.c --- */
 extern u32 lbl_801A6E28;
 extern u8 lbl_801A6E3C;
 
-void fn_8008F8F0(void);
+void MWCallback(void);
 
-/* --- dol/fn_8008F92C.c --- */
-/* --- dol/fn_8008F92C.c --- */
-BOOL fn_8008F92C(u32 *value);
+/* --- dol/DBGReadStatus.c --- */
+/* --- dol/DBGReadStatus.c --- */
+BOOL DBGReadStatus(u32 *value);
 
 // Hardware or OS state can change asynchronously.
 
-BOOL fn_8008FC3C(void *buffer, s32 bytecounter, u32 write);
+BOOL DBGEXIImm(void *buffer, s32 bytecounter, u32 write);
 
 static inline u32 DBGEXISelect(u32 device) {
     u32 state = __EXIRegs[10];
@@ -42,56 +42,56 @@ static inline BOOL _DBGReadStatus(u32 *p1) {
     u32 v;
     DBGEXISelect(4);
     v = 1 << 30;
-    total |= !((fn_8008FC3C(&v, 2, 1)) != 0);
+    total |= !((DBGEXIImm(&v, 2, 1)) != 0);
     total |= !((DBGEXISync()) != 0);
-    total |= !((fn_8008FC3C(p1, sizeof(*p1), 0)) != 0);
+    total |= !((DBGEXIImm(p1, sizeof(*p1), 0)) != 0);
     total |= !((DBGEXISync()) != 0);
     total |= !((DBGEXIDeselect()) != 0);
     return !((total) != 0);
 }
 
-BOOL fn_8008F92C(u32 *value);
+BOOL DBGReadStatus(u32 *value);
 
-/* --- dol/fn_8008F9D8.c --- */
-BOOL fn_8008F9D8(u32 count, const void *buffer, s32 size);
-
-// Hardware or OS state can change asynchronously.
-
-BOOL fn_8008FC3C(void *buffer, s32 bytecounter, u32 write);
-
-
-
-
-BOOL fn_8008F9D8(u32 count, const void *buffer, s32 size);
-
-/* --- dol/fn_8008FAB4.c --- */
-BOOL fn_8008FAB4(u32 count, u32 *buffer, s32 size);
+/* --- dol/DBGWrite.c --- */
+BOOL DBGWrite(u32 count, const void *buffer, s32 size);
 
 // Hardware or OS state can change asynchronously.
 
-BOOL fn_8008FC3C(void *buffer, s32 bytecounter, u32 write);
+BOOL DBGEXIImm(void *buffer, s32 bytecounter, u32 write);
 
 
 
 
-BOOL fn_8008FAB4(u32 count, u32 *buffer, s32 size);
+BOOL DBGWrite(u32 count, const void *buffer, s32 size);
 
-/* --- dol/fn_8008FB90.c --- */
-BOOL fn_8008FB90(u32 *value);
+/* --- dol/DBGRead.c --- */
+BOOL DBGRead(u32 count, u32 *buffer, s32 size);
 
 // Hardware or OS state can change asynchronously.
 
-BOOL fn_8008FC3C(void *buffer, s32 bytecounter, u32 write);
+BOOL DBGEXIImm(void *buffer, s32 bytecounter, u32 write);
 
 
 
 
-BOOL fn_8008FB90(u32 *value);
+BOOL DBGRead(u32 count, u32 *buffer, s32 size);
 
-/* --- dol/fn_8008FC3C.c --- */
-/* --- dol/fn_8008FC3C.c --- */
+/* --- dol/DBGReadMailbox.c --- */
+BOOL DBGReadMailbox(u32 *value);
 
-BOOL fn_8008FC3C(void *buf, s32 len, u32 type);
+// Hardware or OS state can change asynchronously.
+
+BOOL DBGEXIImm(void *buffer, s32 bytecounter, u32 write);
+
+
+
+
+BOOL DBGReadMailbox(u32 *value);
+
+/* --- dol/DBGEXIImm.c --- */
+/* --- dol/DBGEXIImm.c --- */
+
+BOOL DBGEXIImm(void *buf, s32 len, u32 type);
 
 /* --- dol/AMC_IsStub.c --- */
 /* --- dol/AMC_IsStub.c --- */

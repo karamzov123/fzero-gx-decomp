@@ -6328,52 +6328,52 @@
    "ax": "801BE1F8",
    "files": []
   },
-  "fn_8008F45C": {
+  "DBWrite": {
    "gx": "8008F45C",
    "ax": "801BE3B8",
    "files": []
   },
-  "fn_8008F6BC": {
+  "DBRead": {
    "gx": "8008F6BC",
    "ax": "801BE618",
    "files": []
   },
-  "fn_8008F748": {
+  "DBQueryData": {
    "gx": "8008F748",
    "ax": "801BE6A4",
    "files": []
   },
-  "fn_8008F7E4": {
+  "DBInitInterrupts": {
    "gx": "8008F7E4",
    "ax": "801BE740",
    "files": []
   },
-  "fn_8008F838": {
+  "DBInitComm": {
    "gx": "8008F838",
    "ax": "801BE794",
    "files": []
   },
-  "fn_8008F8B0": {
+  "DBGHandler": {
    "gx": "8008F8B0",
    "ax": "801BE80C",
    "files": []
   },
-  "fn_8008F8F0": {
+  "MWCallback": {
    "gx": "8008F8F0",
    "ax": "801BE84C",
    "files": []
   },
-  "fn_8008F9D8": {
+  "DBGWrite": {
    "gx": "8008F9D8",
    "ax": "801BE934",
    "files": []
   },
-  "fn_8008FAB4": {
+  "DBGRead": {
    "gx": "8008FAB4",
    "ax": "801BEA10",
    "files": []
   },
-  "fn_8008FC3C": {
+  "DBGEXIImm": {
    "gx": "8008FC3C",
    "ax": "801BEB98",
    "files": []

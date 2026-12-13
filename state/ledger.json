@@ -44746,7 +44746,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_8008F454",
+   "symbol": "DBClose",
    "module": "main",
    "unit": "dol/odemuexi2/DebuggerDriver.c",
    "addr": 2148070484,
@@ -44763,7 +44763,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_8008F458",
+   "symbol": "DBOpen",
    "module": "main",
    "unit": "dol/odemuexi2/DebuggerDriver.c",
    "addr": 2148070488,
@@ -44780,7 +44780,7 @@
    "link_state": null
   },
   {
-   "symbol": "fn_8008F45C",
+   "symbol": "DBWrite",
    "module": "main",
    "unit": "dol/odemuexi2/DebuggerDriver.c",
    "addr": 2148070492,
@@ -44797,7 +44797,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008F6BC",
+   "symbol": "DBRead",
    "module": "main",
    "unit": "dol/odemuexi2/DebuggerDriver.c",
    "addr": 2148071100,
@@ -44814,7 +44814,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008F748",
+   "symbol": "DBQueryData",
    "module": "main",
    "unit": "dol/odemuexi2/DebuggerDriver.c",
    "addr": 2148071240,
@@ -44831,7 +44831,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008F7E4",
+   "symbol": "DBInitInterrupts",
    "module": "main",
    "unit": "dol/odemuexi2/DebuggerDriver.c",
    "addr": 2148071396,
@@ -44848,7 +44848,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008F838",
+   "symbol": "DBInitComm",
    "module": "main",
    "unit": "dol/odemuexi2/DebuggerDriver.c",
    "addr": 2148071480,
@@ -44865,7 +44865,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008F8B0",
+   "symbol": "DBGHandler",
    "module": "main",
    "unit": "dol/odemuexi2/DebuggerDriver.c",
    "addr": 2148071600,
@@ -44882,7 +44882,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008F8F0",
+   "symbol": "MWCallback",
    "module": "main",
    "unit": "dol/odemuexi2/DebuggerDriver.c",
    "addr": 2148071664,
@@ -44899,7 +44899,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008F92C",
+   "symbol": "DBGReadStatus",
    "module": "main",
    "unit": "dol/odemuexi2/DebuggerDriver.c",
    "addr": 2148071724,
@@ -44916,7 +44916,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008F9D8",
+   "symbol": "DBGWrite",
    "module": "main",
    "unit": "dol/odemuexi2/DebuggerDriver.c",
    "addr": 2148071896,
@@ -44933,7 +44933,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008FAB4",
+   "symbol": "DBGRead",
    "module": "main",
    "unit": "dol/odemuexi2/DebuggerDriver.c",
    "addr": 2148072116,
@@ -44950,7 +44950,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008FB90",
+   "symbol": "DBGReadMailbox",
    "module": "main",
    "unit": "dol/odemuexi2/DebuggerDriver.c",
    "addr": 2148072336,
@@ -44967,7 +44967,7 @@
    "link_state": "verified"
   },
   {
-   "symbol": "fn_8008FC3C",
+   "symbol": "DBGEXIImm",
    "module": "main",
    "unit": "dol/odemuexi2/DebuggerDriver.c",
    "addr": 2148072508,
@@ -126826,7 +126826,7 @@
   },
   {
    "id": 82,
-   "symbol": "fn_8008F454",
+   "symbol": "DBClose",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -126847,7 +126847,7 @@
   },
   {
    "id": 83,
-   "symbol": "fn_8008F458",
+   "symbol": "DBOpen",
    "agent": "trivial",
    "harness": "fzgx",
    "model": "none",
@@ -225190,7 +225190,7 @@
   },
   {
    "id": 4766,
-   "symbol": "fn_8008F8B0",
+   "symbol": "DBGHandler",
    "agent": "dol1-codex-109",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -242851,7 +242851,7 @@
   },
   {
    "id": 5607,
-   "symbol": "fn_8008F7E4",
+   "symbol": "DBInitInterrupts",
    "agent": "lift",
    "harness": "fzgx",
    "model": "lift",
@@ -266266,7 +266266,7 @@
   },
   {
    "id": 6722,
-   "symbol": "fn_8008F92C",
+   "symbol": "DBGReadStatus",
    "agent": "stmw1-codex-27",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -266287,7 +266287,7 @@
   },
   {
    "id": 6723,
-   "symbol": "fn_8008FB90",
+   "symbol": "DBGReadMailbox",
    "agent": "stmw1-codex-28",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -266707,7 +266707,7 @@
   },
   {
    "id": 6743,
-   "symbol": "fn_8008F9D8",
+   "symbol": "DBGWrite",
    "agent": "stmw1-codex-46",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -266728,7 +266728,7 @@
   },
   {
    "id": 6744,
-   "symbol": "fn_8008FAB4",
+   "symbol": "DBGRead",
    "agent": "stmw1-codex-47",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -269899,7 +269899,7 @@
   },
   {
    "id": 6895,
-   "symbol": "fn_8008F45C",
+   "symbol": "DBWrite",
    "agent": "stmw1-codex-198",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -270466,7 +270466,7 @@
   },
   {
    "id": 6922,
-   "symbol": "fn_8008FC3C",
+   "symbol": "DBGEXIImm",
    "agent": "stmw1-codex-225",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288715,7 +288715,7 @@
   },
   {
    "id": 7791,
-   "symbol": "fn_8008F6BC",
+   "symbol": "DBRead",
    "agent": "small1-codex-756",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288757,7 +288757,7 @@
   },
   {
    "id": 7793,
-   "symbol": "fn_8008F748",
+   "symbol": "DBQueryData",
    "agent": "small1-codex-757",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288778,7 +288778,7 @@
   },
   {
    "id": 7794,
-   "symbol": "fn_8008F838",
+   "symbol": "DBInitComm",
    "agent": "small1-codex-758",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -288799,7 +288799,7 @@
   },
   {
    "id": 7795,
-   "symbol": "fn_8008F8F0",
+   "symbol": "MWCallback",
    "agent": "small1-codex-759",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -295855,7 +295855,7 @@
   },
   {
    "id": 8131,
-   "symbol": "fn_8008F8B0",
+   "symbol": "DBGHandler",
    "agent": "luna128b-codex-99",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -302974,7 +302974,7 @@
   },
   {
    "id": 8470,
-   "symbol": "fn_8008F838",
+   "symbol": "DBInitComm",
    "agent": "luna128c-codex-219",
    "harness": "codex",
    "model": "gpt-5.6-luna",
@@ -351148,7 +351148,7 @@
   },
   {
    "id": 10764,
-   "symbol": "fn_8008F838",
+   "symbol": "DBInitComm",
    "agent": "deepseek-recovered-above90-128-low-20260910-codex-522",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -361480,7 +361480,7 @@
   },
   {
    "id": 11256,
-   "symbol": "fn_8008F838",
+   "symbol": "DBInitComm",
    "agent": "deepseek-released-appserver-457-low-20260910-codex-410",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -365092,7 +365092,7 @@
   },
   {
    "id": 11428,
-   "symbol": "fn_8008F8B0",
+   "symbol": "DBGHandler",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-71",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -367780,7 +367780,7 @@
   },
   {
    "id": 11556,
-   "symbol": "fn_8008F838",
+   "symbol": "DBInitComm",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-199",
    "harness": null,
    "model": null,
@@ -372421,7 +372421,7 @@
   },
   {
    "id": 11777,
-   "symbol": "fn_8008F92C",
+   "symbol": "DBGReadStatus",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-420",
    "harness": null,
    "model": null,
@@ -372442,7 +372442,7 @@
   },
   {
    "id": 11778,
-   "symbol": "fn_8008FB90",
+   "symbol": "DBGReadMailbox",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-421",
    "harness": null,
    "model": null,
@@ -376180,7 +376180,7 @@
   },
   {
    "id": 11956,
-   "symbol": "fn_8008F9D8",
+   "symbol": "DBGWrite",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-599",
    "harness": null,
    "model": null,
@@ -376201,7 +376201,7 @@
   },
   {
    "id": 11957,
-   "symbol": "fn_8008FAB4",
+   "symbol": "DBGRead",
    "agent": "deepseek-under1k-data-low-512-20260910-codex-600",
    "harness": null,
    "model": null,
@@ -380359,7 +380359,7 @@
   },
   {
    "id": 12155,
-   "symbol": "fn_8008F838",
+   "symbol": "DBInitComm",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-131",
    "harness": null,
    "model": null,
@@ -383803,7 +383803,7 @@
   },
   {
    "id": 12319,
-   "symbol": "fn_8008F92C",
+   "symbol": "DBGReadStatus",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-295",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -383824,7 +383824,7 @@
   },
   {
    "id": 12320,
-   "symbol": "fn_8008FB90",
+   "symbol": "DBGReadMailbox",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-296",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -386722,7 +386722,7 @@
   },
   {
    "id": 12458,
-   "symbol": "fn_8008F9D8",
+   "symbol": "DBGWrite",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-434",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -386743,7 +386743,7 @@
   },
   {
    "id": 12459,
-   "symbol": "fn_8008FAB4",
+   "symbol": "DBGRead",
    "agent": "deepseek-under1k-data-low-512-resume-20260911-014653-codex-435",
    "harness": null,
    "model": null,
@@ -395899,7 +395899,7 @@
   },
   {
    "id": 12895,
-   "symbol": "fn_8008F838",
+   "symbol": "DBInitComm",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-79",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -398146,7 +398146,7 @@
   },
   {
    "id": 13002,
-   "symbol": "fn_8008F92C",
+   "symbol": "DBGReadStatus",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-186",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -398167,7 +398167,7 @@
   },
   {
    "id": 13003,
-   "symbol": "fn_8008FB90",
+   "symbol": "DBGReadMailbox",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-187",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -399952,7 +399952,7 @@
   },
   {
    "id": 13088,
-   "symbol": "fn_8008F9D8",
+   "symbol": "DBGWrite",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-272",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -399973,7 +399973,7 @@
   },
   {
    "id": 13089,
-   "symbol": "fn_8008FAB4",
+   "symbol": "DBGRead",
    "agent": "deepseek-under1k-fast-512-20260911-021006-codex-273",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -418474,7 +418474,7 @@
   },
   {
    "id": 13970,
-   "symbol": "fn_8008F8B0",
+   "symbol": "DBGHandler",
    "agent": "all-none-20260911-codex-58",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -420574,7 +420574,7 @@
   },
   {
    "id": 14070,
-   "symbol": "fn_8008F838",
+   "symbol": "DBInitComm",
    "agent": "all-none-20260911-codex-158",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -423976,7 +423976,7 @@
   },
   {
    "id": 14232,
-   "symbol": "fn_8008F92C",
+   "symbol": "DBGReadStatus",
    "agent": "all-none-20260911-codex-320",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -423997,7 +423997,7 @@
   },
   {
    "id": 14233,
-   "symbol": "fn_8008FB90",
+   "symbol": "DBGReadMailbox",
    "agent": "all-none-20260911-codex-321",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -426412,7 +426412,7 @@
   },
   {
    "id": 14348,
-   "symbol": "fn_8008F9D8",
+   "symbol": "DBGWrite",
    "agent": "all-none-20260911-codex-436",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -426433,7 +426433,7 @@
   },
   {
    "id": 14349,
-   "symbol": "fn_8008FAB4",
+   "symbol": "DBGRead",
    "agent": "all-none-20260911-codex-437",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -430150,7 +430150,7 @@
   },
   {
    "id": 14526,
-   "symbol": "fn_8008F8B0",
+   "symbol": "DBGHandler",
    "agent": "all-none-fixed-20260911-codex-56",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -432166,7 +432166,7 @@
   },
   {
    "id": 14622,
-   "symbol": "fn_8008F838",
+   "symbol": "DBInitComm",
    "agent": "all-none-fixed-20260911-codex-152",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -435463,7 +435463,7 @@
   },
   {
    "id": 14779,
-   "symbol": "fn_8008F92C",
+   "symbol": "DBGReadStatus",
    "agent": "all-none-fixed-20260911-codex-309",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -435484,7 +435484,7 @@
   },
   {
    "id": 14780,
-   "symbol": "fn_8008FB90",
+   "symbol": "DBGReadMailbox",
    "agent": "all-none-fixed-20260911-codex-310",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -437794,7 +437794,7 @@
   },
   {
    "id": 14890,
-   "symbol": "fn_8008F9D8",
+   "symbol": "DBGWrite",
    "agent": "all-none-fixed-20260911-codex-420",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -437815,7 +437815,7 @@
   },
   {
    "id": 14891,
-   "symbol": "fn_8008FAB4",
+   "symbol": "DBGRead",
    "agent": "all-none-fixed-20260911-codex-421",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -455980,7 +455980,7 @@
   },
   {
    "id": 15756,
-   "symbol": "fn_8008F45C",
+   "symbol": "DBWrite",
    "agent": "all-none-fixed-20260911-codex-1286",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -458500,7 +458500,7 @@
   },
   {
    "id": 15876,
-   "symbol": "fn_8008FC3C",
+   "symbol": "DBGEXIImm",
    "agent": "all-none-fixed-20260911-codex-1406",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -462553,7 +462553,7 @@
   },
   {
    "id": 16069,
-   "symbol": "fn_8008F45C",
+   "symbol": "DBWrite",
    "agent": "all-none-workers-20260911-codex-97",
    "harness": "codex",
    "model": "deepseek-flash",
@@ -532693,7 +532693,7 @@
   },
   {
    "id": 19409,
-   "symbol": "fn_8008F838",
+   "symbol": "DBInitComm",
    "agent": "fleet-v2-cline-1790930094227698572-cline-12",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -538006,7 +538006,7 @@
   },
   {
    "id": 19662,
-   "symbol": "fn_8008F8B0",
+   "symbol": "DBGHandler",
    "agent": "fleet-v2-oc4-1790950466534197019-opencode-2",
    "harness": "opencode",
    "model": "opencode/space-bunny-free",
@@ -541030,7 +541030,7 @@
   },
   {
    "id": 19806,
-   "symbol": "fn_8008FAB4",
+   "symbol": "DBGRead",
    "agent": "fleet-v2-cline-1790961937603539058-cline-5",
    "harness": "cline",
    "model": "stealth/space-bunny-alpha",
@@ -550270,7 +550270,7 @@
   },
   {
    "id": 20246,
-   "symbol": "fn_8008F838",
+   "symbol": "DBInitComm",
    "agent": "fleet-v2-oc2-1790988317524591244-opencode-2",
    "harness": "opencode",
    "model": "opencode/space-bunny-free",
@@ -553504,7 +553504,7 @@
   },
   {
    "id": 20400,
-   "symbol": "fn_8008F8B0",
+   "symbol": "DBGHandler",
    "agent": "fleet-v2-cline-1790997072643187027-cline-3",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -555604,7 +555604,7 @@
   },
   {
    "id": 20500,
-   "symbol": "fn_8008FB90",
+   "symbol": "DBGReadMailbox",
    "agent": "fleet-v2-gpt-1791003067092181582-codex-3",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -557284,7 +557284,7 @@
   },
   {
    "id": 20580,
-   "symbol": "fn_8008F9D8",
+   "symbol": "DBGWrite",
    "agent": "fleet-v2-gpt-1791011777727762358-codex-3",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -557725,7 +557725,7 @@
   },
   {
    "id": 20601,
-   "symbol": "fn_8008F92C",
+   "symbol": "DBGReadStatus",
    "agent": "fleet-v2-gpt-1791012392227570601-codex-4",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -558775,7 +558775,7 @@
   },
   {
    "id": 20651,
-   "symbol": "fn_8008F8B0",
+   "symbol": "DBGHandler",
    "agent": "fleet-v2-gpt-1791014336792482335-codex-1",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -559258,7 +559258,7 @@
   },
   {
    "id": 20674,
-   "symbol": "fn_8008FAB4",
+   "symbol": "DBGRead",
    "agent": "fleet-v2-gpt-1791015290766380747-codex-2",
    "harness": "codex",
    "model": "gpt-6.1-sol",
@@ -567826,7 +567826,7 @@
   },
   {
    "id": 21082,
-   "symbol": "fn_8008F45C",
+   "symbol": "DBWrite",
    "agent": "fleet-v2-oc1-1791050944432201077-opencode-2",
    "harness": "opencode",
    "model": null,
@@ -567994,7 +567994,7 @@
   },
   {
    "id": 21090,
-   "symbol": "fn_8008F45C",
+   "symbol": "DBWrite",
    "agent": "fleet-v2-oc1-1791051467208682694-opencode-1",
    "harness": "opencode",
    "model": null,
@@ -577801,7 +577801,7 @@
   },
   {
    "id": 21557,
-   "symbol": "fn_8008F45C",
+   "symbol": "DBWrite",
    "agent": "fleet-v2-oc4-1791089807153026472-opencode-1",
    "harness": "opencode",
    "model": null,
@@ -586789,7 +586789,7 @@
   },
   {
    "id": 21985,
-   "symbol": "fn_8008FC3C",
+   "symbol": "DBGEXIImm",
    "agent": "fleet-v2-oc1-1791142545016849782-opencode-1",
    "harness": "opencode",
    "model": null,
@@ -600397,7 +600397,7 @@
   },
   {
    "id": 22633,
-   "symbol": "fn_8008FC3C",
+   "symbol": "DBGEXIImm",
    "agent": "fleet-v2-oc1-1791222135431030626-opencode-5",
    "harness": "opencode",
    "model": null,
@@ -601384,7 +601384,7 @@
   },
   {
    "id": 22680,
-   "symbol": "fn_8008FC3C",
+   "symbol": "DBGEXIImm",
    "agent": "fleet-v2-oc1-1791381122898597397-opencode-3",
    "harness": "opencode",
    "model": null,
@@ -605353,7 +605353,7 @@
   },
   {
    "id": 22869,
-   "symbol": "fn_8008FC3C",
+   "symbol": "DBGEXIImm",
    "agent": "fleet-v2-oc2-1791475756033700568-opencode-1",
    "harness": "opencode",
    "model": null,
@@ -613942,7 +613942,7 @@
   },
   {
    "id": 23278,
-   "symbol": "fn_8008FC3C",
+   "symbol": "DBGEXIImm",
    "agent": "deterministic-fixup",
    "harness": "fixup",
    "model": null,
@@ -621208,7 +621208,7 @@
   },
   {
    "id": 23624,
-   "symbol": "fn_8008F838",
+   "symbol": "DBInitComm",
    "agent": "fleet-v2-gpt-1791749180100254802-codex-2",
    "harness": "codex",
    "model": "gpt-6-luna",
@@ -633409,7 +633409,7 @@
   },
   {
    "id": 24205,
-   "symbol": "fn_8008F45C",
+   "symbol": "DBWrite",
    "agent": "hermes-fresh-unwritten",
    "harness": null,
    "model": null,
@@ -633724,7 +633724,7 @@
   },
   {
    "id": 24220,
-   "symbol": "fn_8008F45C",
+   "symbol": "DBWrite",
    "agent": "hermes-manual-closure",
    "harness": null,
    "model": null,
@@ -648466,7 +648466,7 @@
   },
   {
    "id": 24922,
-   "symbol": "fn_8008F838",
+   "symbol": "DBInitComm",
    "agent": "claude",
    "harness": null,
    "model": null,
@@ -648508,7 +648508,7 @@
   },
   {
    "id": 24924,
-   "symbol": "fn_8008F8B0",
+   "symbol": "DBGHandler",
    "agent": "claude",
    "harness": null,
    "model": null,
@@ -650860,7 +650860,7 @@
   },
   {
    "id": 25036,
-   "symbol": "fn_8008F92C",
+   "symbol": "DBGReadStatus",
    "agent": "sourcealign",
    "harness": "fzgx",
    "model": "none",
@@ -650881,7 +650881,7 @@
   },
   {
    "id": 25037,
-   "symbol": "fn_8008F9D8",
+   "symbol": "DBGWrite",
    "agent": "sourcealign",
    "harness": "fzgx",
    "model": "none",
@@ -650902,7 +650902,7 @@
   },
   {
    "id": 25038,
-   "symbol": "fn_8008FAB4",
+   "symbol": "DBGRead",
    "agent": "sourcealign",
    "harness": "fzgx",
    "model": "none",
@@ -650923,7 +650923,7 @@
   },
   {
    "id": 25039,
-   "symbol": "fn_8008FB90",
+   "symbol": "DBGReadMailbox",
    "agent": "sourcealign",
    "harness": "fzgx",
    "model": "none",
@@ -651847,7 +651847,7 @@
   },
   {
    "id": 25083,
-   "symbol": "fn_8008F45C",
+   "symbol": "DBWrite",
    "agent": "agy-manual",
    "harness": null,
    "model": null,
