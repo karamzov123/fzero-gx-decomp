@@ -1234,5 +1234,13 @@
       "sha256": "5a16839bbd68f04778689e7aa4d4921dd030d9f37a6beffb4cf5b72161e3d6a4",
       "evidence": "Retail 0x8003BD78..0x8003BE1C, the alpha variant of fn_8003BCE4 (same frameless paired-single shape); previously a verified standalone .s unit, moved into its translation unit as a CodeWarrior asm function with identical bytes (docs/findings/gfze01-assembly-origin-audit.md#hvqm4-ps)."
     }
+  ],
+  "src/dol/trk/flush_cache.c": [
+    {
+      "symbol": "fn_8008AFF0",
+      "form": "asm-function",
+      "sha256": "a16343de035e0908503df120fd358c0e49cba035ac20854ed3b0e52c9f39bf87",
+      "evidence": "MetroTRK flush_cache.c writes TRK_flush_cache as a CodeWarrior asm function (nofralloc): retail 0x8008AFF0..0x8008B028 aligns the range down to 8 bytes and runs dcbst/dcbf/sync/icbi per line, then isync, with no compiler frame (cache-control instructions MWCC never emits from C). It was a standalone .s unit; the TU holds only this function."
+    }
   ]
 }

@@ -1161,7 +1161,7 @@ dol/mtx/mtx.c:
 	.text       start:0x80015B24 end:0x80015D7C align:4
 	.sdata2     start:0x801A6F48 end:0x801A6F60 align:8
 
-dol/fn_8008AFF0.c:
+dol/trk/flush_cache.c:
 	.text       start:0x8008AFF0 end:0x8008B028 align:4
 
 dol/runtime/runtime.c:

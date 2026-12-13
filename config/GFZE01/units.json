@@ -4331,14 +4331,13 @@
   },
   {
     "module": "main",
-    "source": "dol/fn_8008AFF0.c",
+    "source": "dol/trk/flush_cache.c",
     "symbols": [
       "fn_8008AFF0"
     ],
     "status": "matching",
-    "mw_version": null,
-    "extra_cflags": [],
-    "asm": true
+    "mw_version": "GC/1.3.2",
+    "extra_cflags": []
   },
   {
     "module": "main",
